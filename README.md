@@ -1,5 +1,12 @@
 # polmorfex
 
+## Źródła danych
+
+Zewnętrzne zasoby morfologiczne dla języka polskiego są przechowywane osobno
+dla każdego źródła w [`data/sources/`](data/sources/README.md) wraz z
+plikami metadanych `SOURCE.yaml` (pochodzenie, commit/wersja, licencja,
+cytowanie i sumy kontrolne SHA-256).
+
 ## Pre-commit (obowiązkowy)
 
 Każdy commit i push przechodzi przez [pre-commit](https://pre-commit.com/)

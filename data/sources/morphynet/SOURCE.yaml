@@ -1,0 +1,57 @@
+id: morphynet
+name: MorphyNet
+language: pl
+iso639_3: pol
+upstream:
+  repository: https://github.com/kbatsuren/MorphyNet
+  branch: main
+  commit: 378144f64df58c78db5245af19d16a511ccecf3a
+  imported_at: "2026-12-13"
+license:
+  spdx: CC-BY-SA-3.0
+  url: https://creativecommons.org/licenses/by-sa/3.0/
+citation:
+  authors: "Khuyagbaatar Batsuren, Gábor Bella, Fausto Giunchiglia"
+  title: >-
+    MorphyNet: a Large Multilingual Database of Derivational and
+    Inflectional Morphology
+  venue: SIGMORPHON 2021
+  url: https://aclanthology.org/2021.sigmorphon-1.5/
+files:
+  - path: pol.derivational.v1.tsv
+    upstream_path: pol/pol.derivational.v1.tsv
+    url: >-
+      https://raw.githubusercontent.com/kbatsuren/MorphyNet/378144f64df58c78db5245af19d16a511ccecf3a/pol/pol.derivational.v1.tsv
+    sha256: 98e38d08941449f4dbc0a24ab83f40236b5a442fb48f495179f8075da55890a2
+    bytes: 2101424
+    rows: 58711
+    kind: derivational
+    format: tsv
+    encoding: utf-8
+    has_header: false
+    columns:
+      - source_word
+      - target_word
+      - source_pos
+      - target_pos
+      - morpheme
+      - affix_type
+    stats:
+      unique_source_words: 30872
+      unique_target_words: 56366
+      unique_morphemes: 440
+      affix_types:
+        suffix: 51338
+        prefix: 7373
+notes:
+  - >-
+    Upstream README lists Polish inflectional data (36,940 words, 663,545
+    forms), but pol.inflectional.v1.tsv was never uploaded to the repository
+    (see https://github.com/kbatsuren/MorphyNet/issues/9). Only derivational
+    data is available here.
+  - >-
+    Unlike the 7-column example table in the upstream README, the TSV file
+    contains 6 columns and omits the leading language column.
+  - >-
+    Stored verbatim without modifications so the SHA-256 checksum matches
+    upstream.

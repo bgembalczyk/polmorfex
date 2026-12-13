@@ -1,2 +1,2 @@
 [files]
-extend-exclude = ["uv.lock", ".venv", ".claude"]
+extend-exclude = ["uv.lock", ".venv", ".claude", "data/sources/**/*.tsv"]
