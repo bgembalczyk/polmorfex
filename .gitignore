@@ -13,6 +13,7 @@ data/stages/*/identity_forms.tsv
 data/stages/*/derivations.tsv
 data/stages/*/ambiguous.tsv
 data/stages/*/deferred/multi_lemma_inflections.tsv
+data/stages/*/charts/*.html
 data/stages/**/*.tsv.gz
 data/stages/**/*.jsonl
 data/stages/**/*.parquet

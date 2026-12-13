@@ -12,6 +12,10 @@ from polmorfex.stages.stage01_base_lemmas import (
 from polmorfex.stages.stage01_base_lemmas import (
     build_stage01,
 )
+from polmorfex.stages.stage02_charts import (
+    DEFAULT_CHARTS_DIR,
+    build_stage02_charts,
+)
 from polmorfex.stages.stage02_word_relations import (
     DEFAULT_OUTPUT_DIR as STAGE02_OUTPUT_DIR,
 )
@@ -108,6 +112,31 @@ def _build_parser() -> argparse.ArgumentParser:
         default=STAGE01_OUTPUT_DIR,
         help="Directory containing Stage 01 lemmas.tsv.",
     )
+
+    charts = subparsers.add_parser(
+        "charts",
+        help=(
+            "Generate interactive Plotly HTML dashboards for Stage 02 "
+            "derivations.tsv and inflections.tsv."
+        ),
+    )
+    charts.add_argument(
+        "--stage02-dir",
+        type=Path,
+        default=STAGE02_OUTPUT_DIR,
+        help="Directory containing Stage 02 TSV tables.",
+    )
+    charts.add_argument(
+        "--output-dir",
+        type=Path,
+        default=DEFAULT_CHARTS_DIR,
+        help="Output directory for generated HTML chart dashboards.",
+    )
+    charts.add_argument(
+        "--cdn",
+        action="store_true",
+        help="Reference Plotly.js from CDN instead of embedding it offline.",
+    )
     return parser
 
 
@@ -161,6 +190,21 @@ def main(argv: Sequence[str] | None = None) -> None:
             f"{res02.deferred_multi_lemma_inflections} -> "
             f"{res02.deferred_multi_lemma_path}\n"
             f"  summary:              {res02.summary_path}\n"
+        )
+        return
+
+    if args.command == "charts":
+        chart_res = build_stage02_charts(
+            stage02_dir=args.stage02_dir,
+            output_dir=args.output_dir,
+            include_plotlyjs="cdn" if args.cdn else True,
+        )
+        sys.stdout.write(
+            f"charts complete in {chart_res.elapsed_seconds:.2f}s:\n"
+            f"  derivations ({chart_res.derivations_pairs} pairs) -> "
+            f"{chart_res.derivations_html}\n"
+            f"  inflections ({chart_res.inflections_pairs} pairs) -> "
+            f"{chart_res.inflections_html}\n"
         )
         return
 
