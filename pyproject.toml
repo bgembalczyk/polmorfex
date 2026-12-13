@@ -7,13 +7,16 @@ authors = [
     { name = "bgembalczyk", email = "bartosz.gembalczyk.stud@pw.edu.pl" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "PyYAML>=6,<7",
+]
 
 [dependency-groups]
 dev = [
     "pytest>=8,<10",
     "ruff>=0.14,<1",
     "mypy>=2.4.1",
+    "types-pyyaml>=6.0.12.20261206",
     "pre-commit>=4,<5",
 ]
 

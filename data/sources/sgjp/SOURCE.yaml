@@ -1,0 +1,51 @@
+id: sgjp
+name: SGJP (Słownik gramatyczny języka polskiego)
+language: pl
+iso639_3: pol
+upstream:
+  website: https://sgjp.pl/
+  morfeusz_page: https://morfeusz.sgjp.pl/
+  release: "20261115"
+  dict_id: pl.sgjp.sgjp-2026.11.16
+  imported_at: "2026-12-13"
+license:
+  spdx: BSD-2-Clause
+  note: >-
+    Full BSD-2-Clause copyright notice is embedded in the #<COPYRIGHT> header
+    block of sgjp-20261115.tab.gz.
+citation:
+  authors: >-
+    Zygmunt Saloni, Marcin Woliński, Robert Wołosz, Włodzimierz Gruszczyński,
+    Danuta Skowrońska, Zbigniew Bronk, Witold Kieraś
+  title: Słownik gramatyczny języka polskiego (SGJP)
+  url: https://sgjp.pl/
+files:
+  - path: sgjp-20261115.tab.gz
+    storage: external
+    url: https://download.sgjp.pl/morfeusz/20261115/sgjp-20261115.tab.gz
+    sha256: fda1147c04425101c41753645ec430473289a0ae521c612c00b52540e01f3ee9
+    bytes: 42691385
+    kind: inflectional_dictionary
+    format: tab.gz
+    encoding: utf-8
+    has_header: false
+    comment_header: "#!DICT-ID and #<COPYRIGHT>...#</COPYRIGHT> block"
+    columns:
+      - form
+      - lemma
+      - tag
+      - name_category
+      - qualifier
+    stats:
+      rows: 7458563
+      unique_forms: 5028891
+      unique_lemmas: 387401
+notes:
+  - >-
+    Stored externally (downloaded into data/downloads/sgjp/ via
+    `uv run polmorfex fetch --source sgjp`) because the compressed archive
+    is 42.7 MB and several hundred MB uncompressed.
+  - >-
+    Contains flat inflected word forms mapped to homonym-disambiguated lemmas
+    and NKJP/SGJP morphosyntactic tags (no explicit morph boundaries; stems
+    and inflectional endings can be derived from full lemma paradigms).

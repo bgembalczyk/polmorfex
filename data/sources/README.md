@@ -1,17 +1,34 @@
 # Źródła danych językowych
 
-Katalog `data/sources/` przechowuje surowe dane wejściowe pobrane z zewnętrznych
-zasobów dla języka polskiego. Każde źródło ma własny podkatalog
-`data/sources/<id>/` zawierający:
+Katalog `data/sources/` przechowuje katalog i metadane zasobów wejściowych
+dla języka polskiego. Każde źródło ma własny podkatalog `data/sources/<id>/`
+zawierający:
 
 - `SOURCE.yaml` — metadane pochodzenia (repozytorium/URL, przypięty commit lub
   wersja, data importu, licencja, cytowanie, suma kontrolna SHA-256, schemat
   pliku i uwagi),
-- oryginalne pliki ze źródła, zapisane bez modyfikacji (zgodne z SHA-256).
+- oryginalne pliki ze źródła (`storage: git`, domyślne) zapisane w repozytorium
+  bez modyfikacji — albo oznaczenie `storage: external` dla dużych słowników
+  pobieranych lokalnie do ignorowanego katalogu `data/downloads/<id>/`.
+
+## Pobieranie i weryfikacja źródeł
+
+```sh
+# Pobierz brakujące zewnętrzne źródła (SGJP, PoliMorf) i zweryfikuj SHA-256:
+uv run polmorfex fetch
+
+# Pobierz tylko wybrane źródło:
+uv run polmorfex fetch --source sgjp
+
+# Zweryfikuj sumy SHA-256 obecnych plików bez pobierania:
+uv run polmorfex verify
+```
 
 ## Zaimportowane źródła
 
-| ID | Źródło | Zakres (PL) | Pliki | Licencja | Manifest |
-| --- | --- | --- | --- | --- | --- |
-| `morphynet` | [MorphyNet](https://github.com/kbatsuren/MorphyNet) | Morfologia derywacyjna (58 711 par, 440 afiksów; brak danych fleksyjnych w upstream — issue #9) | [`pol.derivational.v1.tsv`](morphynet/pol.derivational.v1.tsv) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [`morphynet/SOURCE.yaml`](morphynet/SOURCE.yaml) |
-| `unisegments_metamorphosis` | [UniSegments 1.5](http://hdl.handle.net/11234/1-6130) (`pol-Metamorphosis`) | Pełna ręczna segmentacja 200 form odmienionych (granice morfów bez etykiet typów, z UPOS, `UD_feats` i `PPM`) | [`pol-Metamorphosis.useg`](unisegments_metamorphosis/pol-Metamorphosis.useg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [`unisegments_metamorphosis/SOURCE.yaml`](unisegments_metamorphosis/SOURCE.yaml) |
+| ID | Źródło | Przechowywanie | Zakres (PL) | Pliki | Licencja | Manifest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `morphynet` | [MorphyNet](https://github.com/kbatsuren/MorphyNet) | git | Morfologia derywacyjna (58 711 par, 440 afiksów; brak danych fleksyjnych w upstream — issue #9) | [`pol.derivational.v1.tsv`](morphynet/pol.derivational.v1.tsv) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [`morphynet/SOURCE.yaml`](morphynet/SOURCE.yaml) |
+| `unisegments_metamorphosis` | [UniSegments 1.5](http://hdl.handle.net/11234/1-6130) (`pol-Metamorphosis`) | git | Pełna ręczna segmentacja 200 form odmienionych (granice morfów bez etykiet typów, z UPOS, `UD_feats` i `PPM`) | [`pol-Metamorphosis.useg`](unisegments_metamorphosis/pol-Metamorphosis.useg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [`unisegments_metamorphosis/SOURCE.yaml`](unisegments_metamorphosis/SOURCE.yaml) |
+| `sgjp` | [SGJP](https://sgjp.pl/) (`20261115`) | external (`data/downloads/sgjp/`) | Słownik fleksyjny SGJP (7 458 563 wiersze, 5 028 891 form, 387 401 lematów; brak jawnych granic morfów) | `sgjp-20261115.tab.gz` | BSD-2-Clause | [`sgjp/SOURCE.yaml`](sgjp/SOURCE.yaml) |
+| `polimorf` | [PoliMorf](https://zil.ipipan.waw.pl/PoliMorf) (`20261115`) | external (`data/downloads/polimorf/`) | Słownik fleksyjny SGJP + Morfologik (8 505 685 wierszy, 5 459 492 formy, 389 822 lematy; brak jawnych granic morfów) | `polimorf-20261115.tab.gz` | BSD-2-Clause | [`polimorf/SOURCE.yaml`](polimorf/SOURCE.yaml) |

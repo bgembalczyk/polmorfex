@@ -1,0 +1,54 @@
+id: polimorf
+name: PoliMorf (SGJP + Morfologik)
+language: pl
+iso639_3: pol
+upstream:
+  website: https://zil.ipipan.waw.pl/PoliMorf
+  morfeusz_page: https://morfeusz.sgjp.pl/
+  release: "20261115"
+  dict_id: pl.waw.ipipan.polimorf-2026.11.16
+  imported_at: "2026-12-13"
+license:
+  spdx: BSD-2-Clause
+  note: >-
+    Full BSD-2-Clause copyright notice is embedded in the #<COPYRIGHT> header
+    block of polimorf-20261115.tab.gz.
+citation:
+  authors: >-
+    Marcin Woliński, Marcin Miłkowski, Maciej Ogrodniczuk, Adam
+    Przepiórkowski, Łukasz Szałkiewicz
+  title: "PoliMorf: a (not so) new open morphological dictionary for Polish"
+  venue: LREC 2012
+  url: https://aclanthology.org/L12-1107/
+files:
+  - path: polimorf-20261115.tab.gz
+    storage: external
+    url: https://download.sgjp.pl/morfeusz/20261115/polimorf-20261115.tab.gz
+    sha256: 86c79247811e6c7b735475effd818ee7b421ae3b53288a02ab3fa526a48ecf0e
+    bytes: 47390358
+    kind: inflectional_dictionary
+    format: tab.gz
+    encoding: utf-8
+    has_header: false
+    comment_header: "#!DICT-ID and #<COPYRIGHT>...#</COPYRIGHT> block"
+    columns:
+      - form
+      - lemma
+      - tag
+      - name_category
+      - qualifier
+    stats:
+      rows: 8505685
+      unique_forms: 5459492
+      unique_lemmas: 389822
+notes:
+  - >-
+    Stored externally (downloaded into data/downloads/polimorf/ via
+    `uv run polmorfex fetch --source polimorf`) because the compressed
+    archive is 47.4 MB and several hundred MB uncompressed.
+  - >-
+    Supersedes both the archival PoliMorf-0.6.7 (2014) and PoliMorfologik
+    2.1 (2016) releases by merging current SGJP and Morfologik dictionaries.
+  - >-
+    Contains flat inflected word forms mapped to lemmas and NKJP/SGJP
+    morphosyntactic tags (no explicit morph boundaries).

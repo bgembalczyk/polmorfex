@@ -1,0 +1,137 @@
+"""Tests for source manifest loading, fetching, and verification."""
+
+import hashlib
+from pathlib import Path
+
+import pytest
+
+from polmorfex.sources import (
+    SourceError,
+    compute_sha256,
+    discover_manifests,
+    load_manifest,
+    sync_sources,
+)
+
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+_SOURCES_DIR = _REPO_ROOT / "data" / "sources"
+
+
+def test_repo_manifests_parse_and_git_files_match_sha256() -> None:
+    """All committed repository manifests parse and git files verify."""
+    manifests = discover_manifests(_SOURCES_DIR)
+    ids = {manifest.source_id for manifest in manifests}
+    assert {
+        "morphynet",
+        "unisegments_metamorphosis",
+        "sgjp",
+        "polimorf",
+    } <= ids
+
+    git_ids = {
+        manifest.source_id
+        for manifest in manifests
+        if all(item.storage == "git" for item in manifest.files)
+    }
+    report = sync_sources(
+        _SOURCES_DIR,
+        _REPO_ROOT / "data" / "downloads",
+        source_ids=git_ids,
+        verify_only=True,
+    )
+    assert report
+    assert all(line.startswith("ok: ") for line in report)
+
+
+def test_sync_sources_downloads_and_caches_external_file(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """External files download once, verify SHA-256, then use cache."""
+    payload = b"kot\tkot\tsubst:sg:nom:m2\t\t\n"
+    digest = hashlib.sha256(payload).hexdigest()
+
+    sources_dir = tmp_path / "sources"
+    downloads_dir = tmp_path / "downloads"
+    src_dir = sources_dir / "demo"
+    src_dir.mkdir(parents=True)
+    (src_dir / "SOURCE.yaml").write_text(
+        "\n".join(
+            [
+                "id: demo",
+                "name: Demo Source",
+                "files:",
+                "  - path: demo.tab",
+                "    storage: external",
+                "    url: https://example.test/demo.tab",
+                f"    sha256: {digest}",
+                f"    bytes: {len(payload)}",
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    calls: list[str] = []
+
+    def fake_download(url: str, destination: Path) -> None:
+        calls.append(url)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(payload)
+
+    monkeypatch.setattr("polmorfex.sources.download_file", fake_download)
+
+    first = sync_sources(sources_dir, downloads_dir)
+    assert first == ["downloaded: demo/demo.tab"]
+    assert calls == ["https://example.test/demo.tab"]
+    assert compute_sha256(downloads_dir / "demo" / "demo.tab") == digest
+
+    second = sync_sources(sources_dir, downloads_dir)
+    assert second == ["ok (cached): demo/demo.tab"]
+    assert len(calls) == 1
+
+
+def test_sync_sources_rejects_checksum_mismatch(tmp_path: Path) -> None:
+    """Verification fails loudly if a committed file is corrupted."""
+    sources_dir = tmp_path / "sources"
+    src_dir = sources_dir / "broken"
+    src_dir.mkdir(parents=True)
+    (src_dir / "sample.tsv").write_text("abc\n", encoding="utf-8")
+    (src_dir / "SOURCE.yaml").write_text(
+        "\n".join(
+            [
+                "id: broken",
+                "name: Broken",
+                "files:",
+                "  - path: sample.tsv",
+                '    sha256: "' + "0" * 64 + '"',
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    with pytest.raises(SourceError, match="SHA-256 mismatch"):
+        sync_sources(sources_dir, tmp_path / "downloads", verify_only=True)
+
+
+def test_load_manifest_rejects_external_without_url(tmp_path: Path) -> None:
+    """External file entries without a URL fail manifest validation."""
+    manifest_path = tmp_path / "SOURCE.yaml"
+    manifest_path.write_text(
+        "\n".join(
+            [
+                "id: bad",
+                "name: Bad",
+                "files:",
+                "  - path: data.gz",
+                "    storage: external",
+                "    sha256: " + "a" * 64,
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    with pytest.raises(SourceError, match="requires a 'url'"):
+        load_manifest(manifest_path)
