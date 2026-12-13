@@ -3,6 +3,7 @@ globs:
 ignores:
   - ".venv/**"
   - ".claude/**"
+  - "agents/**"
   - "node_modules/**"
 config:
   default: true

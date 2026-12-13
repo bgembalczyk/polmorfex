@@ -3,6 +3,7 @@ ignore: |
   .venv/
   .claude/
   .ruff_cache/
+  agents/
 rules:
   line-length:
     max: 140

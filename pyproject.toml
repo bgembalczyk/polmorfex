@@ -33,7 +33,7 @@ testpaths = ["tests"]
 [tool.ruff]
 target-version = "py314"
 line-length = 79
-extend-exclude = [".claude"]
+extend-exclude = [".claude", "agents"]
 
 [tool.ruff.lint]
 # Strictest setting: every rule is on unless it is ignored (with a reason) below.
