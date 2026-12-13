@@ -74,10 +74,12 @@ class Stage02Result:
     inflections_path: Path
     derivations_path: Path
     ambiguous_path: Path
+    deferred_path: Path
     summary_path: Path
     inflection_pairs: int
     derivation_pairs: int
     ambiguous_pairs: int
+    deferred_conflicting_morphemes: int
     removed_by_rule: dict[str, int]
     inflections_sha256: str
     derivations_sha256: str
@@ -670,6 +672,97 @@ def _write_ambiguous_table(
     }
 
 
+def _has_conflicting_morpheme(metas: set[DerivMeta]) -> bool:
+    morphemes = {meta[0] for meta in metas}
+    affix_types = {meta[1] for meta in metas}
+    return len(morphemes) > 1 or len(affix_types) > 1
+
+
+def _write_deferred_conflicts(
+    output_dir: Path,
+    deferred_rows: list[tuple[Pair, str, int, int, set[DerivMeta]]],
+) -> dict[str, object]:
+    deferred_dir = output_dir / "deferred"
+    deferred_dir.mkdir(parents=True, exist_ok=True)
+    out_path = deferred_dir / "conflicting_morphemes.tsv"
+    columns = [
+        "word",
+        "base_lemma",
+        "origin_table",
+        "morpheme",
+        "affix_type",
+        "source_pos",
+        "target_pos",
+        "inflection_sources",
+        "derivation_sources",
+    ]
+    by_origin: Counter[str] = Counter()
+    with out_path.open("w", encoding="utf-8", newline="\n") as out:
+        out.write("\t".join(columns) + "\n")
+        for (word, lemma), origin, infl_mask, deriv_mask, metas in sorted(
+            deferred_rows,
+            key=lambda row: row[0],
+        ):
+            by_origin[origin] += 1
+            morph, atype, src_pos, tgt_pos = _format_deriv_meta(metas)
+            out.write(
+                f"{word}\t{lemma}\t{origin}\t{morph}\t{atype}\t"
+                f"{src_pos}\t{tgt_pos}\t{_format_sources(infl_mask)}\t"
+                f"{_format_sources(deriv_mask)}\n"
+            )
+
+    return {
+        "name": "conflicting_morphemes",
+        "description": (
+            "Pairs with multiple conflicting morpheme or affix_type "
+            "annotations in derivational sources, set aside for later "
+            "resolution rather than deleted."
+        ),
+        "storage": "git",
+        "file": f"deferred/{out_path.name}",
+        "columns": columns,
+        "deferred_count": len(deferred_rows),
+        "by_origin_table": {
+            "derivations": by_origin["derivations"],
+            "ambiguous": by_origin["ambiguous"],
+        },
+        "bytes": out_path.stat().st_size,
+        "sha256": compute_sha256(out_path),
+    }
+
+
+def _partition_relations(
+    clean_infl: dict[Pair, int],
+    raw_deriv: dict[Pair, tuple[int, set[DerivMeta]]],
+) -> tuple[
+    dict[Pair, int],
+    dict[Pair, tuple[int, set[DerivMeta]]],
+    dict[Pair, tuple[int, int, set[DerivMeta]]],
+    list[tuple[Pair, str, int, int, set[DerivMeta]]],
+]:
+    overlap = set(clean_infl) & set(raw_deriv)
+    only_infl = {p: m for p, m in clean_infl.items() if p not in overlap}
+    only_deriv: dict[Pair, tuple[int, set[DerivMeta]]] = {}
+    ambiguous: dict[Pair, tuple[int, int, set[DerivMeta]]] = {}
+    deferred: list[tuple[Pair, str, int, int, set[DerivMeta]]] = []
+
+    for pair, (deriv_mask, metas) in raw_deriv.items():
+        if pair in overlap:
+            infl_mask = clean_infl[pair]
+            if _has_conflicting_morpheme(metas):
+                deferred.append(
+                    (pair, "ambiguous", infl_mask, deriv_mask, metas)
+                )
+            else:
+                ambiguous[pair] = (infl_mask, deriv_mask, metas)
+        elif _has_conflicting_morpheme(metas):
+            deferred.append((pair, "derivations", 0, deriv_mask, metas))
+        else:
+            only_deriv[pair] = (deriv_mask, metas)
+
+    return only_infl, only_deriv, ambiguous, deferred
+
+
 def build_stage02(
     options: Stage02Options | None = None,
     *,
@@ -696,12 +789,9 @@ def build_stage02(
     for pair, mask in rej_deriv.items():
         rejected_all[pair] = rejected_all.get(pair, 0) | mask
 
-    overlap = set(clean_infl) & set(raw_deriv)
-    only_infl = {p: m for p, m in clean_infl.items() if p not in overlap}
-    only_deriv = {p: v for p, v in raw_deriv.items() if p not in overlap}
-    ambiguous = {
-        p: (clean_infl[p], raw_deriv[p][0], raw_deriv[p][1]) for p in overlap
-    }
+    only_infl, only_deriv, ambiguous, deferred_conflicts = (
+        _partition_relations(clean_infl, raw_deriv)
+    )
 
     opts.output_dir.mkdir(parents=True, exist_ok=True)
     removed_by_rule, rule_summaries = _write_removed_logs(
@@ -709,6 +799,10 @@ def build_stage02(
         matched_by_rule,
         rejected_all,
         opts.max_removed_rows,
+    )
+    deferred_summary = _write_deferred_conflicts(
+        opts.output_dir,
+        deferred_conflicts,
     )
     infl_summary = _write_inflections_table(
         opts.output_dir,
@@ -735,7 +829,8 @@ def build_stage02(
             "lemmas: pure inflectional pairs (inflections.tsv), pure "
             "derivational pairs (derivations.tsv), and overlapping pairs "
             "present in both inflectional and derivational sources "
-            "(ambiguous.tsv)."
+            "(ambiguous.tsv). Pairs with conflicting morpheme annotations "
+            "are deferred to deferred/conflicting_morphemes.tsv."
         ),
         "upstream_stage": {
             "stage": "01_base_lemmas",
@@ -747,6 +842,9 @@ def build_stage02(
             "inflections": infl_summary,
             "derivations": deriv_summary,
             "ambiguous": ambig_summary,
+        },
+        "deferred": {
+            "rules": [deferred_summary],
         },
         "filtering": {
             "rules": rule_summaries,
@@ -761,10 +859,14 @@ def build_stage02(
         inflections_path=opts.output_dir / "inflections.tsv",
         derivations_path=opts.output_dir / "derivations.tsv",
         ambiguous_path=opts.output_dir / "ambiguous.tsv",
+        deferred_path=(
+            opts.output_dir / "deferred" / "conflicting_morphemes.tsv"
+        ),
         summary_path=summary_path,
         inflection_pairs=len(only_infl),
         derivation_pairs=len(only_deriv),
         ambiguous_pairs=len(ambiguous),
+        deferred_conflicting_morphemes=len(deferred_conflicts),
         removed_by_rule=removed_by_rule,
         inflections_sha256=str(infl_summary["sha256"]),
         derivations_sha256=str(deriv_summary["sha256"]),
@@ -786,6 +888,8 @@ def main() -> None:
         f"{result.derivations_path}\n"
         f"  ambiguous:   {result.ambiguous_pairs} -> "
         f"{result.ambiguous_path}\n"
+        f"  deferred:    {result.deferred_conflicting_morphemes} -> "
+        f"{result.deferred_path}\n"
         f"  summary:     {result.summary_path}\n"
     )
 

@@ -151,6 +151,8 @@ def main(argv: Sequence[str] | None = None) -> None:
             f"{res02.derivations_path}\n"
             f"  ambiguous:   {res02.ambiguous_pairs} -> "
             f"{res02.ambiguous_path}\n"
+            f"  deferred:    {res02.deferred_conflicting_morphemes} -> "
+            f"{res02.deferred_path}\n"
             f"  summary:     {res02.summary_path}\n"
         )
         return

@@ -397,7 +397,6 @@ dołmanik	dołman	ik	suffix	N	N	morphynet
 dołożyć	łożyć	do	prefix	V	V	morphynet
 dołączyć	łączyć	do	prefix	V	V	morphynet
 doświadczalnictwo	doświadczalny	ctwo	suffix	J	N	morphynet
-dożywotnik	dożywotni	ik,nik	suffix	J	N	morphynet
 drabiniasty	drabina	asty	suffix	N	J	morphynet
 dragantowy	dragant	owy	suffix	N	J	morphynet
 drapieżnica	drapieżny	ica	suffix	J	N	morphynet
@@ -701,7 +700,6 @@ kalamburowy	kalambur	owy	suffix	N	J	morphynet
 kalandrować	kalander	ować	suffix	N	V	morphynet
 kalifornijczyk	kalifornia	czyk	suffix	N	N	morphynet
 kalinówka	kalina	ówka	suffix	N	N	morphynet
-kaloryczny	kaloria	ny,yczny	suffix	N	J	morphynet
 kalwinistyczny	kalwinista	yczny	suffix	N	J	morphynet
 kameryzacja	kameryzować	cja	suffix	V	N	morphynet
 kamerzysta	kamera	ysta	suffix	N	N	morphynet
@@ -953,7 +951,6 @@ maklerstwo	makler	stwo	suffix	N	N	morphynet
 makroglej	glej	makro	prefix	N	N	morphynet
 maksymalizować	maksymalizacja	ować	suffix	N	V	morphynet
 malabijczyk	malabijski	czyk	suffix	J	N	morphynet
-malaryczny	malaria	ny,yczny	suffix	N	J	morphynet
 malejczyk	malejski	czyk	suffix	J	N	morphynet
 maltanka	malta	anka	suffix	N	N	morphynet
 manifestować	manifest	ować	suffix	N	V	morphynet
@@ -1000,7 +997,6 @@ messynka	messyńczyk	ka	suffix	N	N	morphynet
 metaloznawstwo	metaloznawca	stwo	suffix	N	N	morphynet
 metrykalny	metryka	alny	suffix	N	J	morphynet
 mezolityczny	mezolit	yczny	suffix	N	J	morphynet
-mezozoiczny	mezozoik	iczny,ny	suffix	N	J	morphynet
 michałkowy	michałek	owy	suffix	N	J	morphynet
 michałowy	michał	owy	suffix	N	J	morphynet
 miednica	miedź	nica	suffix	N	N	morphynet
@@ -1082,7 +1078,6 @@ napierdalanka	napierdalać	anka	suffix	V	N	morphynet
 narka	nara	ka	suffix	N	N	morphynet
 narkoleptyczny	narkoleptyk	ny	suffix	N	J	morphynet
 narzutowy	narzuta	owy	suffix	N	J	morphynet
-narzędnik	narzędzie	nik,ny	suffix	N	N	morphynet
 naskoczyć	skoczyć	na	prefix	V	V	morphynet
 naszukać	szukać	na	prefix	V	V	morphynet
 natarczywość	natarczywy	ość	suffix	J	N	morphynet
@@ -1193,7 +1188,6 @@ notariuszka	notariusz	ka	suffix	N	N	morphynet
 nowiutki	nowy	utki	suffix	J	J	morphynet
 nowogwinejka	nowogwinejczyk	ka	suffix	N	N	morphynet
 nośny	nosić	ny	suffix	V	J	morphynet
-nożyczki	nożyce	ek,ki	suffix	N	N	morphynet
 nudystyczny	nudysta	yczny	suffix	N	J	morphynet
 nudziarstwo	nudziarz	stwo	suffix	N	N	morphynet
 nurcik	nurt	ik	suffix	N	N	morphynet
@@ -1317,7 +1311,6 @@ oślepić	ślepić	o	prefix	V	V	morphynet
 oślica	oślę	ica	suffix	N	N	morphynet
 ośmiorniczka	ośmiornica	ka	suffix	N	N	morphynet
 oświetlać	oświetlić	ać	suffix	V	V	morphynet
-pacnąć	pac	n,nąć	suffix	N	V	morphynet
 paintballowy	paintball	owy	suffix	N	J	morphynet
 pajacyk	pajac	yk	suffix	N	N	morphynet
 pająkowy	pająk	owy	suffix	N	J	morphynet
@@ -1519,7 +1512,6 @@ pozimowy	zimowy	po	prefix	J	J	morphynet
 poznaczyć	znaczyć	po	prefix	V	V	morphynet
 pozwalać	zwolić	po	prefix	V	V	morphynet
 położnica	położyć	nica	suffix	V	N	morphynet
-położnictwo	położnik	ctwo,stwo	suffix	N	N	morphynet
 pośrednictwo	pośrednik	ctwo	suffix	N	N	morphynet
 pośredniczy	pośrednik	czy	suffix	N	J	morphynet
 pożądliwość	pożądliwy	ość	suffix	J	N	morphynet
@@ -1780,7 +1772,6 @@ schylać	schylić	ać	suffix	V	V	morphynet
 schłostać	chłostać	s	prefix	V	V	morphynet
 scjentologiczny	scjentologia	iczny	suffix	N	J	morphynet
 scrollowanie	scrollować	anie	suffix	V	N	morphynet
-scyzoryk	scyzor	ik,yk	suffix	N	N	morphynet
 sczepiać	czepiać	s	prefix	U,V	V	morphynet
 sebastianowo	sebastianowy	o	suffix	J	N	morphynet
 sejsmograficzny	sejsmografia	iczny	suffix	N	J	morphynet
@@ -1806,7 +1797,6 @@ siergiejewna	siergiejewicz	na	suffix	N	N	morphynet
 sierocość	sierocy	ość	suffix	J	N	morphynet
 sieweczka	siewka	eczka	suffix	N	N	morphynet
 sikoreczka	sikorka	eczka	suffix	N	N	morphynet
-silnie	silny	e,ie	suffix	J	R	morphynet
 singapurczyk	singapur	czyk	suffix	N	N	morphynet
 sinica	siny	ica	suffix	J	N	morphynet
 sinusoidalny	sinusoida	alny	suffix	N	J	morphynet
@@ -1826,7 +1816,6 @@ skonstatować	konstatować	s	prefix	V	V	morphynet
 skreślić	kreślić	s	prefix	V	V	morphynet
 skromnisia	skromny	isia	suffix	J	N	morphynet
 skrupulatka	skrupulatny	ka	suffix	J	N	morphynet
-skrywać	skryć	wać,ywać	suffix	V	V	morphynet
 skrzesać	krzesać	s	prefix	V	V	morphynet
 skrzyżować	krzyżować	s	prefix	V	V	morphynet
 skurwysyństwo	skurwysyński	stwo	suffix	J	N	morphynet
@@ -1858,7 +1847,6 @@ sondażowy	sondaż	owy	suffix	N	J	morphynet
 sortować	sort	ować	suffix	N	V	morphynet
 sosenka	sosna	ka	suffix	N	N	morphynet
 spacerowy	spacer	owy	suffix	N	J	morphynet
-spadkobierczyni	spadkobierca	czyni,yni	suffix	N	N	morphynet
 spadziowy	spadź	owy	suffix	N	J	morphynet
 sparsować	parsować	s	prefix	V	V	morphynet
 spastyczność	spastyczny	ość	suffix	J	N	morphynet
@@ -2173,7 +2161,6 @@ wielkanocnica	wielkanocny	ica	suffix	J	N	morphynet
 wielkanocny	wielkanoc	ny	suffix	N	J	morphynet
 wielojęzyczność	wielojęzyczny	ość	suffix	J	N	morphynet
 wielokomórkowiec	wielokomórkowy	iec	suffix	J	N	morphynet
-wielokrotnie	wielokrotny	e,ie	suffix	N	R	morphynet
 wielopiętrowość	wielopiętrowy	ość	suffix	J	N	morphynet
 wielopłatowiec	wielopłat	owiec	suffix	N	N	morphynet
 wielożeństwo	wielożenny	stwo	suffix	J	N	morphynet
@@ -2407,7 +2394,6 @@ zupina	zupa	ina	suffix	N	N	morphynet
 zupny	zupa	ny	suffix	N	J	morphynet
 zwardonianka	zwardonianin	ka	suffix	N	N	morphynet
 zwasalizowanie	wasalizowanie	z	prefix	N	N	morphynet
-zwierzchnik	zwierzchni	ik,nik	suffix	J	N	morphynet
 zwiewność	zwiewny	ość	suffix	J	N	morphynet
 związkowiec	związek	owiec	suffix	N	N	morphynet
 zwodzenie	zwodzony	enie	suffix	J	N	morphynet
@@ -2428,7 +2414,6 @@ złotek	złoty	ek	suffix	J	N	morphynet
 ławicowy	ławica	owy	suffix	N	J	morphynet
 łazienkowy	łazienka	owy	suffix	N	J	morphynet
 łazienniczka	łaziennik	ka	suffix	N	N	morphynet
-łaźbiec	łaźbić	ec,iec	suffix	V	N	morphynet
 łemkini	łemko	ini	suffix	N	N	morphynet
 łobuzować	łobuz	ować	suffix	N	V	morphynet
 łodziaczek	łodziak	ek	suffix	N	N	morphynet

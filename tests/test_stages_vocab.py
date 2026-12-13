@@ -27,6 +27,10 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
         "słowo\tsłownik\tN\tN\tnik\tsuffix\n"
         "Dom\tDomek\tN\tN\tek\tsuffix\n"
         "pisać\tpisanie\tV\tN\tnie\tsuffix\n"
+        "bić\tbicie\tV\tN\tcie\tsuffix\n"
+        "bić\tbicie\tV\tN\tie\tsuffix\n"
+        "dołek\tdołeczek\tN\tN\teczek\tsuffix\n"
+        "dołek\tdołeczek\tN\tN\tek\tsuffix\n"
         "*kъrčь\t-anka\tN\tN\tka\tsuffix\n"
         "слово\t#tag\tN\tN\tg\tsuffix\n"
         "σκοπέω\t+że\tV\tN\tże\tsuffix\n",
@@ -51,6 +55,7 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
         "słowa\tsłowo:s1\tsubst:pl:nom:n:ncol\t\t\n"
         "słownika\tsłownik\tsubst:sg:gen:m3\t\t\n"
         "pisanie\tpisać\tger:sg:nom:n:imperf:aff\t\t\n"
+        "bicie\tbić\tger:sg:nom:n:imperf:aff\t\t\n"
         "mamy\tmama\tsubst:pl:nom:f\t\t\n"
         "mamy\tmieć\tfin:pl:pri:imperf\t\t\n"
         "Dom\tdom\tsubst:sg:nom:m3\t\t\n",
@@ -315,6 +320,36 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
         "morphynet",
     ]
 
+    # Conflicting-morpheme pairs are deferred rather than removed.
+    assert ("bicie", "bić") not in ambig_rows
+    assert ("dołeczek", "dołek") not in deriv_rows
+    deferred_lines = res_seq.deferred_path.read_text(
+        encoding="utf-8"
+    ).splitlines()
+    deferred_rows = {
+        (cols[0], cols[1]): cols[2:]
+        for cols in (line.split("\t") for line in deferred_lines[1:])
+    }
+    assert deferred_rows[("bicie", "bić")] == [
+        "ambiguous",
+        "cie,ie",
+        "suffix",
+        "V",
+        "N",
+        "sgjp",
+        "morphynet",
+    ]
+    assert deferred_rows[("dołeczek", "dołek")] == [
+        "derivations",
+        "eczek,ek",
+        "suffix",
+        "N",
+        "N",
+        "",
+        "morphynet",
+    ]
+    assert res_seq.deferred_conflicting_morphemes == len(deferred_rows)
+
     assert in_pair_sample("Słowa", "Słowo", 10) == in_pair_sample(
         "słowa",
         "słowo",
@@ -329,3 +364,6 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     assert summary["tables"]["inflections"]["rows"] == len(infl_rows)
     assert summary["tables"]["derivations"]["rows"] == len(deriv_rows)
     assert summary["tables"]["ambiguous"]["rows"] == len(ambig_rows)
+    assert summary["deferred"]["rules"][0]["deferred_count"] == len(
+        deferred_rows
+    )
