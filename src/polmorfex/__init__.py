@@ -12,10 +12,10 @@ from polmorfex.stages.stage01_base_lemmas import (
 from polmorfex.stages.stage01_base_lemmas import (
     build_stage01,
 )
-from polmorfex.stages.stage02_unique_words import (
+from polmorfex.stages.stage02_word_relations import (
     DEFAULT_OUTPUT_DIR as STAGE02_OUTPUT_DIR,
 )
-from polmorfex.stages.stage02_unique_words import (
+from polmorfex.stages.stage02_word_relations import (
     Stage02Options,
     build_stage02,
 )
@@ -96,7 +96,10 @@ def _build_parser() -> argparse.ArgumentParser:
 
     stage02 = subparsers.add_parser(
         "stage02",
-        help="Build Stage 02 unique words from Stage 01 base lemmas.",
+        help=(
+            "Build Stage 02 inflection, derivation, and ambiguous tables "
+            "from Stage 01 base lemmas."
+        ),
     )
     _add_stage_args(stage02, STAGE02_OUTPUT_DIR)
     stage02.add_argument(
@@ -118,8 +121,19 @@ def main(argv: Sequence[str] | None = None) -> None:
             output_dir=args.output_dir,
             workers=args.workers,
         )
-    elif args.command == "stage02":
-        result = build_stage02(
+        sys.stdout.write(
+            f"stage01 complete in {result.elapsed_seconds:.2f}s "
+            f"({result.workers} workers): "
+            f"{result.total_unique} unique items "
+            f"(merged {result.case_variants_merged} case variants, "
+            f"removed {result.total_removed}) -> {result.data_path}\n"
+            f"Sample ({result.sample_rows} rows) -> {result.sample_path}\n"
+            f"Summary -> {result.summary_path}\n"
+        )
+        return
+
+    if args.command == "stage02":
+        res02 = build_stage02(
             Stage02Options(
                 stage01_dir=args.stage01_dir,
                 sources_dir=args.sources_dir,
@@ -128,18 +142,16 @@ def main(argv: Sequence[str] | None = None) -> None:
             ),
             workers=args.workers,
         )
-    else:
-        result = None
-
-    if result is not None:
         sys.stdout.write(
-            f"{args.command} complete in {result.elapsed_seconds:.2f}s "
-            f"({result.workers} workers): "
-            f"{result.total_unique} unique items "
-            f"(merged {result.case_variants_merged} case variants, "
-            f"removed {result.total_removed}) -> {result.data_path}\n"
-            f"Sample ({result.sample_rows} rows) -> {result.sample_path}\n"
-            f"Summary -> {result.summary_path}\n"
+            f"stage02 complete in {res02.elapsed_seconds:.2f}s "
+            f"({res02.workers} workers):\n"
+            f"  inflections: {res02.inflection_pairs} -> "
+            f"{res02.inflections_path}\n"
+            f"  derivations: {res02.derivation_pairs} -> "
+            f"{res02.derivations_path}\n"
+            f"  ambiguous:   {res02.ambiguous_pairs} -> "
+            f"{res02.ambiguous_path}\n"
+            f"  summary:     {res02.summary_path}\n"
         )
         return
 

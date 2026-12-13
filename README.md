@@ -26,13 +26,20 @@ czyszczenia także `removed/<reguła>.tsv`).
   homonimów `:...`) ze wszystkich 5 źródeł (`lemmas.tsv`,
   [`sample.tsv`](data/stages/01_base_lemmas/sample.tsv),
   [`SUMMARY.yaml`](data/stages/01_base_lemmas/SUMMARY.yaml)).
-- **Etap 02 — wszystkie unikatowe słowa**
-  (`data/stages/02_unique_words/`): budowany na bazie zaakceptowanych lematów
-  z Etapu 01 (`lemmas.tsv`) — rozszerza je o formy odmienione z pozostałych
-  źródeł, stosuje te same reguły czyszczenia oraz odrzuca formy z lematami
-  spoza Etapu 01 (`words.tsv`,
-  [`sample.tsv`](data/stages/02_unique_words/sample.tsv),
-  [`SUMMARY.yaml`](data/stages/02_unique_words/SUMMARY.yaml)).
+- **Etap 02 — relacje słów (`data/stages/02_word_relations/`)**:
+  budowany na bazie zaakceptowanych lematów z Etapu 01 (`lemmas.tsv`), z
+  rozbiciem na trzy rozłączne tabele:
+  - `inflections.tsv` — pary wyłącznie fleksyjne (`word → base_lemma`, próbka
+    [`sample_inflections.tsv`](data/stages/02_word_relations/sample_inflections.tsv)),
+  - `derivations.tsv` — pary wyłącznie słowotwórcze z MorphyNet (`word ←
+    base_lemma` wraz z afiksem i POS, próbka
+    [`sample_derivations.tsv`](data/stages/02_word_relations/sample_derivations.tsv)),
+  - `ambiguous.tsv` — pary występujące jednocześnie w źródłach fleksyjnych i
+    słowotwórczych (np. odsłowniki `ger`, imiesłowy, homografy jak `adriana ←
+    adrian`; próbka
+    [`sample_ambiguous.tsv`](data/stages/02_word_relations/sample_ambiguous.tsv)),
+  - oraz [`SUMMARY.yaml`](data/stages/02_word_relations/SUMMARY.yaml) i
+    katalog `removed/`.
 
 ```sh
 uv run polmorfex stage01

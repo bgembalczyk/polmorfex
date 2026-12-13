@@ -7,6 +7,9 @@ __pycache__/
 data/downloads/
 data/stages/*/lemmas.tsv
 data/stages/*/words.tsv
+data/stages/*/inflections.tsv
+data/stages/*/derivations.tsv
+data/stages/*/ambiguous.tsv
 data/stages/**/*.tsv.gz
 data/stages/**/*.jsonl
 data/stages/**/*.parquet

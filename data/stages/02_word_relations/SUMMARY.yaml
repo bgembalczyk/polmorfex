@@ -1,0 +1,136 @@
+stage: 02_word_relations
+case_normalization: lowercase
+description: 'Disjoint relational pair tables derived from Stage 01 base lemmas: pure
+  inflectional pairs (inflections.tsv), pure derivational pairs (derivations.tsv),
+  and overlapping pairs present in both inflectional and derivational sources (ambiguous.tsv).'
+upstream_stage:
+  stage: 01_base_lemmas
+  file: data/stages/01_base_lemmas/lemmas.tsv
+  lemmas: 403119
+  sha256: 04c6d94d7f139d4f0612e1c9299a24600eb7d2e01c3eeb92b62e9b11cd0b4e12
+tables:
+  inflections:
+    path: inflections.tsv
+    storage: local
+    rows: 5617834
+    identity_pairs: 386207
+    non_identity_pairs: 5231627
+    bytes: 201228779
+    sha256: baa55c5e92739f9318774db7f8aab7f28d19cb156875a0a1b2bb39f71215ac62
+    columns:
+    - word
+    - base_lemma
+    - in_metamorphosis
+    - in_sgjp
+    - in_polimorf
+    - in_nkjp1m
+    - source_count
+    per_source:
+      unisegments_metamorphosis: 200
+      sgjp: 5171404
+      polimorf: 5606298
+      nkjp1m: 125644
+    sample_file:
+      path: sample_inflections.tsv
+      storage: git
+      selection: blake2b(word + tab + base_lemma) % 1500 == 0
+      columns:
+      - word
+      - base_lemma
+      - sources
+      rows: 3785
+      bytes: 149088
+      sha256: b555d2dee4320386ebae8e9466d9d71188921a7f13ba5e7b995ae392cd98a588
+  derivations:
+    path: derivations.tsv
+    storage: local
+    rows: 50400
+    bytes: 2300121
+    sha256: 85005879ea7d82fbf6db5aef83bd557fc565a7458fce1add95a676655c88d2f8
+    columns:
+    - word
+    - base_lemma
+    - morpheme
+    - affix_type
+    - source_pos
+    - target_pos
+    - sources
+    sample_file:
+      path: sample_derivations.tsv
+      storage: git
+      selection: blake2b(word + tab + base_lemma) % 20 == 0
+      columns:
+      - word
+      - base_lemma
+      - morpheme
+      - affix_type
+      - source_pos
+      - target_pos
+      - sources
+      rows: 2488
+      bytes: 114015
+      sha256: 4fbd651405176b6295585496247d83df6a6fc2ea3944289d0ca73ca2e0226719
+  ambiguous:
+    path: ambiguous.tsv
+    storage: local
+    rows: 7635
+    bytes: 478606
+    sha256: 7c02b93fd5b92d30e892cb2d4a0f0f9387418863d2c8653221575f589fddf163
+    columns:
+    - word
+    - base_lemma
+    - morpheme
+    - affix_type
+    - source_pos
+    - target_pos
+    - inflection_sources
+    - derivation_sources
+    sample_file:
+      path: sample_ambiguous.tsv
+      storage: git
+      selection: blake2b(word + tab + base_lemma) % 5 == 0
+      columns:
+      - word
+      - base_lemma
+      - morpheme
+      - affix_type
+      - source_pos
+      - target_pos
+      - inflection_sources
+      - derivation_sources
+      rows: 1497
+      bytes: 93691
+      sha256: 29321f5a1b2fa272702553bbd64e83c3ebcc5ac98924ca57c2b415e32b6b0e57
+filtering:
+  rules:
+  - name: contains_cyrillic
+    description: Exclude entries containing any Cyrillic character.
+    removed_count: 0
+    file: removed/contains_cyrillic.tsv
+    written_rows: 0
+    truncated: false
+  - name: contains_non_latin_letter
+    description: Exclude entries containing any non-Latin letter.
+    removed_count: 1
+    file: removed/contains_non_latin_letter.tsv
+    written_rows: 1
+    truncated: false
+  - name: starts_with_punctuation
+    description: Exclude entries starting with Unicode punctuation.
+    removed_count: 4
+    file: removed/starts_with_punctuation.tsv
+    written_rows: 4
+    truncated: false
+  - name: starts_with_symbol
+    description: Exclude entries starting with a Unicode symbol.
+    removed_count: 0
+    file: removed/starts_with_symbol.tsv
+    written_rows: 0
+    truncated: false
+  - name: lemma_not_in_stage01
+    description: Exclude pairs whose word or base lemma was not accepted in Stage
+      01.
+    removed_count: 64
+    file: removed/lemma_not_in_stage01.tsv
+    written_rows: 64
+    truncated: false
