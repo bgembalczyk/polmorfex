@@ -8,7 +8,7 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
-    "plotly>=6,<8",
+    "networkx>=3.4,<4",
     "PyYAML>=6,<7",
 ]
 
@@ -19,7 +19,7 @@ dev = [
     "mypy>=2.4.1",
     "types-pyyaml>=6.0.12.20261206",
     "pre-commit>=4,<5",
-    "plotly-stubs>=0.1",
+    "types-networkx>=3.4",
 ]
 
 [project.scripts]

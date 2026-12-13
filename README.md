@@ -55,13 +55,13 @@ czyszczenia także `removed/<reguła>.tsv`).
 ```sh
 uv run polmorfex stage01
 uv run polmorfex stage02
-uv run polmorfex charts
+uv run polmorfex graphs
 ```
 
-Polecenie `polmorfex charts` generuje lokalne, interaktywne raporty HTML
-(Plotly, działające również offline; opcja `--cdn` dla lekkich plików) dla
-`derivations.tsv` oraz `inflections.tsv` w katalogu
-`data/stages/02_word_relations/charts/`.
+Polecenie `polmorfex graphs` generuje lokalne, interaktywne **grafy
+skierowane** HTML (NetworkX + `vis-network`) dla `derivations.tsv` oraz
+`inflections.tsv` w katalogu `data/stages/02_word_relations/graphs/` (można
+dodać `--word <słowo>`, aby skupić widok na wybranej rodzinie/lematu).
 
 ## Pre-commit (obowiązkowy)
 

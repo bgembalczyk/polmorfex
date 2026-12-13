@@ -12,9 +12,13 @@ from polmorfex.stages.stage01_base_lemmas import (
 from polmorfex.stages.stage01_base_lemmas import (
     build_stage01,
 )
-from polmorfex.stages.stage02_charts import (
-    DEFAULT_CHARTS_DIR,
-    build_stage02_charts,
+from polmorfex.stages.stage02_graphs import (
+    DEFAULT_GRAPHS_DIR,
+    DEFAULT_TOP_DERIV_COMPONENTS,
+    DEFAULT_TOP_INFL_MULTILEVEL,
+    DEFAULT_TOP_INFL_PARADIGMS,
+    GraphBuildOptions,
+    build_stage02_graphs,
 )
 from polmorfex.stages.stage02_word_relations import (
     DEFAULT_OUTPUT_DIR as STAGE02_OUTPUT_DIR,
@@ -113,29 +117,49 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Directory containing Stage 01 lemmas.tsv.",
     )
 
-    charts = subparsers.add_parser(
-        "charts",
+    graphs = subparsers.add_parser(
+        "graphs",
         help=(
-            "Generate interactive Plotly HTML dashboards for Stage 02 "
-            "derivations.tsv and inflections.tsv."
+            "Generate interactive directed-graph HTML explorers (NetworkX + "
+            "vis-network) for Stage 02 derivations.tsv and inflections.tsv."
         ),
     )
-    charts.add_argument(
+    graphs.add_argument(
         "--stage02-dir",
         type=Path,
         default=STAGE02_OUTPUT_DIR,
         help="Directory containing Stage 02 TSV tables.",
     )
-    charts.add_argument(
+    graphs.add_argument(
         "--output-dir",
         type=Path,
-        default=DEFAULT_CHARTS_DIR,
-        help="Output directory for generated HTML chart dashboards.",
+        default=DEFAULT_GRAPHS_DIR,
+        help="Output directory for generated HTML directed graphs.",
     )
-    charts.add_argument(
-        "--cdn",
-        action="store_true",
-        help="Reference Plotly.js from CDN instead of embedding it offline.",
+    graphs.add_argument(
+        "--top-deriv",
+        type=int,
+        default=DEFAULT_TOP_DERIV_COMPONENTS,
+        help="Number of largest derivational components to include.",
+    )
+    graphs.add_argument(
+        "--top-infl-multilevel",
+        type=int,
+        default=DEFAULT_TOP_INFL_MULTILEVEL,
+        help="Number of multi-level inflection components to include.",
+    )
+    graphs.add_argument(
+        "--top-infl-paradigms",
+        type=int,
+        default=DEFAULT_TOP_INFL_PARADIGMS,
+        help="Number of largest single-lemma paradigms to include.",
+    )
+    graphs.add_argument(
+        "--word",
+        action="append",
+        dest="words",
+        default=[],
+        help="Ensure components containing this word are included & focused.",
     )
     return parser
 
@@ -193,18 +217,26 @@ def main(argv: Sequence[str] | None = None) -> None:
         )
         return
 
-    if args.command == "charts":
-        chart_res = build_stage02_charts(
-            stage02_dir=args.stage02_dir,
-            output_dir=args.output_dir,
-            include_plotlyjs="cdn" if args.cdn else True,
+    if args.command == "graphs":
+        graph_res = build_stage02_graphs(
+            GraphBuildOptions(
+                stage02_dir=args.stage02_dir,
+                output_dir=args.output_dir,
+                top_deriv_components=args.top_deriv,
+                top_infl_multilevel=args.top_infl_multilevel,
+                top_infl_paradigms=args.top_infl_paradigms,
+                focus_words=tuple(args.words),
+            )
         )
         sys.stdout.write(
-            f"charts complete in {chart_res.elapsed_seconds:.2f}s:\n"
-            f"  derivations ({chart_res.derivations_pairs} pairs) -> "
-            f"{chart_res.derivations_html}\n"
-            f"  inflections ({chart_res.inflections_pairs} pairs) -> "
-            f"{chart_res.inflections_html}\n"
+            f"graphs complete in {graph_res.elapsed_seconds:.2f}s:\n"
+            f"  derivations ({graph_res.derivations_components} components, "
+            f"{graph_res.derivations_total_nodes} nodes / "
+            f"{graph_res.derivations_total_edges} edges) -> "
+            f"{graph_res.derivations_html}\n"
+            f"  inflections ({graph_res.inflections_components} components, "
+            f"{graph_res.inflections_multilevel_total} multi-level total) -> "
+            f"{graph_res.inflections_html}\n"
         )
         return
 
