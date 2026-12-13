@@ -1,9 +1,8 @@
 stage: 02_unique_words
 mode: words
 case_normalization: lowercase
-description: All unique lowercase alphabetic words (Stage 01 base lemmas plus inflected
-  forms whose base lemma is in Stage 01), applying the same non-Latin, punctuation,
-  and symbol filters.
+description: All unique lowercase alphabetic words derived from Stage 01 base lemmas,
+  annotated with inflectional base lemma(s) and MorphyNet derivational parent lemma(s).
 upstream_stage:
   stage: 01_base_lemmas
   file: data/stages/01_base_lemmas/lemmas.tsv
@@ -14,10 +13,12 @@ output_file:
   storage: local
   format: tsv
   encoding: utf-8
-  bytes: 139951389
-  sha256: f7a59c9c6225a3b0e3fb29863133551e43c3218ec857c4b20f8b030ce40adb6d
+  bytes: 221027823
+  sha256: 77e8400dc37582625834e0e73d0311fa674ed54ac0747d83c72a026f9e3946ea
   columns:
   - word
+  - lemmas
+  - deriv_parents
   - in_morphynet
   - in_metamorphosis
   - in_sgjp
@@ -30,16 +31,21 @@ sample_file:
   selection: blake2b(item.lower()) % 1500 == 0
   columns:
   - word
+  - lemmas
+  - deriv_parents
   - sources
   rows: 3682
-  bytes: 102851
-  sha256: a2364ec4e70c7c57cce4791cb4895034ed8c1897247f9325c945f82bfec921e1
+  bytes: 158346
+  sha256: 830e1aab9e0c5d044310cf1e7947d1bec4c5d3f5a666e2634b341e86518ee748
 stats:
   total_exact_case: 5583250
   case_variants_merged: 208364
   total_before_filter: 5374923
   total_removed_unique: 42
   total_unique: 5374881
+  words_with_lemmas: 5374881
+  words_with_multiple_lemmas: 246030
+  words_with_deriv_parents: 1022915
   per_source:
     morphynet: 74486
     unisegments_metamorphosis: 295
