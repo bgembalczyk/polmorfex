@@ -11,7 +11,9 @@ from polmorfex.stages.common import (
     StageResult,
     build_vocabulary_stage,
     contains_cyrillic,
+    contains_non_latin_letter,
     starts_with_punctuation,
+    starts_with_symbol,
 )
 
 DEFAULT_OUTPUT_DIR = Path("data/stages/01_base_lemmas")
@@ -24,9 +26,19 @@ STAGE01_FILTERS: tuple[FilterRule, ...] = (
         matches=contains_cyrillic,
     ),
     FilterRule(
+        name="contains_non_latin_letter",
+        description="Exclude lemmas containing any non-Latin letter.",
+        matches=contains_non_latin_letter,
+    ),
+    FilterRule(
         name="starts_with_punctuation",
         description="Exclude lemmas starting with Unicode punctuation.",
         matches=starts_with_punctuation,
+    ),
+    FilterRule(
+        name="starts_with_symbol",
+        description="Exclude lemmas starting with a Unicode symbol.",
+        matches=starts_with_symbol,
     ),
 )
 
@@ -45,8 +57,8 @@ def build_stage01(
         description=(
             "All unique alphabetic base lemmas (homonym suffixes stripped, "
             "exact case) collected across all 5 imported Polish datasets, "
-            "excluding entries containing Cyrillic or starting with "
-            "punctuation."
+            "excluding entries with non-Latin letters (Cyrillic, Greek, etc.) "
+            "or starting with punctuation or symbols."
         ),
         mode="lemmas",
         item_column="lemma",

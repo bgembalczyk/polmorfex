@@ -1,15 +1,15 @@
 stage: 01_base_lemmas
 mode: lemmas
 description: All unique alphabetic base lemmas (homonym suffixes stripped, exact case)
-  collected across all 5 imported Polish datasets, excluding entries containing Cyrillic
-  or starting with punctuation.
+  collected across all 5 imported Polish datasets, excluding entries with non-Latin
+  letters (Cyrillic, Greek, etc.) or starting with punctuation or symbols.
 output_file:
   path: lemmas.tsv
   storage: local
   format: tsv
   encoding: utf-8
-  bytes: 15056783
-  sha256: 0bc191af7d44524ede9e9b4506d354aae4a005e3b66beea9cc7a538e578200f2
+  bytes: 15056657
+  sha256: c837aed7a0a4781c9952ad62ef0b667835130222f1c15e0d08344cfa1304dcab
   columns:
   - lemma
   - lemma_lower
@@ -23,22 +23,22 @@ sample_file:
   path: sample.tsv
   storage: git
   selection: all items with source_count == 5 plus blake2b(item) % 100 == 0
-  rows: 4092
-  bytes: 148597
-  sha256: d78777d68f8675354b79a1f6f2aae5f900f56e0e3a4a24fc25d73b40876d09d8
+  rows: 4091
+  bytes: 148571
+  sha256: 370cd9d3cdcbd9e730eabd4ac413b9108be747b0e8d127b57802b3729b0d56a5
 stats:
   total_before_filter: 414020
-  total_removed_unique: 31
-  total_unique: 413989
-  total_unique_lower: 403124
+  total_removed_unique: 36
+  total_unique: 413984
+  total_unique_lower: 403119
   per_source:
-    morphynet: 74963
+    morphynet: 74962
     unisegments_metamorphosis: 170
     sgjp: 348421
     polimorf: 389822
-    nkjp1m: 51479
+    nkjp1m: 51475
   by_source_count:
-    '1': 61317
+    '1': 61312
     '2': 280506
     '3': 46272
     '4': 25760
@@ -49,8 +49,8 @@ stats:
     morphynet+sgjp+polimorf: 31141
     morphynet+sgjp+polimorf+nkjp1m: 25732
     sgjp+polimorf+nkjp1m: 15030
-    morphynet: 14846
-    nkjp1m: 9226
+    morphynet: 14845
+    nkjp1m: 9222
     morphynet+polimorf: 2921
     polimorf+nkjp1m: 1138
     morphynet+unisegments_metamorphosis+sgjp+polimorf+nkjp1m: 134
@@ -63,8 +63,8 @@ stats:
     unisegments_metamorphosis+polimorf: 1
 filtering:
   total_before_filter: 414020
-  total_removed_unique: 31
-  total_after_filter: 413989
+  total_removed_unique: 36
+  total_after_filter: 413984
   rules:
   - name: contains_cyrillic
     description: Exclude lemmas containing any Cyrillic character.
@@ -72,9 +72,21 @@ filtering:
     file: removed/contains_cyrillic.tsv
     written_rows: 3
     truncated: false
+  - name: contains_non_latin_letter
+    description: Exclude lemmas containing any non-Latin letter.
+    removed_count: 4
+    file: removed/contains_non_latin_letter.tsv
+    written_rows: 4
+    truncated: false
   - name: starts_with_punctuation
     description: Exclude lemmas starting with Unicode punctuation.
     removed_count: 31
     file: removed/starts_with_punctuation.tsv
     written_rows: 31
+    truncated: false
+  - name: starts_with_symbol
+    description: Exclude lemmas starting with a Unicode symbol.
+    removed_count: 4
+    file: removed/starts_with_symbol.tsv
+    written_rows: 4
     truncated: false

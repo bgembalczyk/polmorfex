@@ -21,7 +21,8 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
     (sources_dir / "morphynet" / "pol.derivational.v1.tsv").write_text(
         "słowo\tsłownik\tN\tN\tnik\tsuffix\n"
         "*kъrčь\t-anka\tN\tN\tka\tsuffix\n"
-        "слово\t#tag\tN\tN\tg\tsuffix\n",
+        "слово\t#tag\tN\tN\tg\tsuffix\n"
+        "σκοπέω\t+że\tV\tN\tże\tsuffix\n",
         encoding="utf-8",
     )
 
@@ -122,29 +123,36 @@ def test_stage01_collects_only_base_lemmas_and_matches_parallel(
     assert "-anka" not in rows
     assert "слово" not in rows
     assert "#tag" not in rows
+    assert "σκοπέω" not in rows
+    assert "+że" not in rows
 
     # Removed entries must be recorded per rule.
     expected_cyr = {"*kъrčь", "слово"}
+    expected_non_latin = {"*kъrčь", "слово", "σκοπέω"}
     expected_punct = {"*kъrčь", "-anka", "#tag"}
-    assert res_seq.total_removed == len(expected_cyr | expected_punct)
+    expected_sym = {"+że"}
+    all_expected = (
+        expected_cyr | expected_non_latin | expected_punct | expected_sym
+    )
+    assert res_seq.total_removed == len(all_expected)
     assert res_seq.removed_by_rule == {
         "contains_cyrillic": len(expected_cyr),
+        "contains_non_latin_letter": len(expected_non_latin),
         "starts_with_punctuation": len(expected_punct),
+        "starts_with_symbol": len(expected_sym),
     }
-    cyr_removed = (
-        (tmp_path / "out_seq" / "removed" / "contains_cyrillic.tsv")
-        .read_text(encoding="utf-8")
-        .splitlines()
-    )
-    assert {line.split("\t")[0] for line in cyr_removed[1:]} == expected_cyr
-    punct_removed = (
-        (tmp_path / "out_seq" / "removed" / "starts_with_punctuation.tsv")
-        .read_text(encoding="utf-8")
-        .splitlines()
-    )
-    assert {
-        line.split("\t")[0] for line in punct_removed[1:]
-    } == expected_punct
+    for rule_name, expected in (
+        ("contains_cyrillic", expected_cyr),
+        ("contains_non_latin_letter", expected_non_latin),
+        ("starts_with_punctuation", expected_punct),
+        ("starts_with_symbol", expected_sym),
+    ):
+        removed_lines = (
+            (tmp_path / "out_seq" / "removed" / f"{rule_name}.tsv")
+            .read_text(encoding="utf-8")
+            .splitlines()
+        )
+        assert {line.split("\t")[0] for line in removed_lines[1:]} == expected
 
     # Base lemmas MUST be present with exact source flags.
     assert rows["słowo"][2:] == ["1", "1", "1", "1", "1", "5"]

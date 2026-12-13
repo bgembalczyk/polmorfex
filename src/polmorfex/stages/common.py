@@ -56,9 +56,21 @@ def contains_cyrillic(item: str) -> bool:
     return any("CYRILLIC" in unicodedata.name(ch, "") for ch in item)
 
 
+def contains_non_latin_letter(item: str) -> bool:
+    """Return True if ``item`` contains any non-Latin letter."""
+    return any(
+        ch.isalpha() and "LATIN" not in unicodedata.name(ch, "") for ch in item
+    )
+
+
 def starts_with_punctuation(item: str) -> bool:
     """Return True if ``item`` starts with Unicode punctuation."""
     return bool(item) and unicodedata.category(item[0]).startswith("P")
+
+
+def starts_with_symbol(item: str) -> bool:
+    """Return True if ``item`` starts with a Unicode symbol."""
+    return bool(item) and unicodedata.category(item[0]).startswith("S")
 
 
 @dataclass(frozen=True, slots=True)
