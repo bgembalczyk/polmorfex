@@ -58,10 +58,10 @@ uv run polmorfex stage02
 uv run polmorfex graphs
 ```
 
-Polecenie `polmorfex graphs` generuje lokalne, interaktywne **grafy
-skierowane** HTML (NetworkX + `vis-network`) dla `derivations.tsv` oraz
-`inflections.tsv` w katalogu `data/stages/02_word_relations/graphs/` (można
-dodać `--word <słowo>`, aby skupić widok na wybranej rodzinie/lematu).
+Polecenie `polmorfex graphs` generuje interaktywne **grafy skierowane** w
+**NetworkX + Bokeh** (zapis HTML przez `bokeh.io.save` w
+`data/stages/02_word_relations/graphs/`, z opcjonalnym `--word <słowo>` lub
+uruchomieniem pełnego serwera Bokeh na żywo przez `polmorfex graphs --serve`).
 
 ## Pre-commit (obowiązkowy)
 

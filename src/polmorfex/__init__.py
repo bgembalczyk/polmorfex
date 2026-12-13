@@ -14,11 +14,13 @@ from polmorfex.stages.stage01_base_lemmas import (
 )
 from polmorfex.stages.stage02_graphs import (
     DEFAULT_GRAPHS_DIR,
-    DEFAULT_TOP_DERIV_COMPONENTS,
+    DEFAULT_SERVER_PORT,
+    DEFAULT_TOP_DERIV_TABS,
     DEFAULT_TOP_INFL_MULTILEVEL,
     DEFAULT_TOP_INFL_PARADIGMS,
     GraphBuildOptions,
     build_stage02_graphs,
+    serve_stage02_graphs,
 )
 from polmorfex.stages.stage02_word_relations import (
     DEFAULT_OUTPUT_DIR as STAGE02_OUTPUT_DIR,
@@ -120,8 +122,8 @@ def _build_parser() -> argparse.ArgumentParser:
     graphs = subparsers.add_parser(
         "graphs",
         help=(
-            "Generate interactive directed-graph HTML explorers (NetworkX + "
-            "vis-network) for Stage 02 derivations.tsv and inflections.tsv."
+            "Build interactive directed graphs with NetworkX + Bokeh "
+            "(export HTML or launch Bokeh Server with --serve)."
         ),
     )
     graphs.add_argument(
@@ -134,12 +136,12 @@ def _build_parser() -> argparse.ArgumentParser:
         "--output-dir",
         type=Path,
         default=DEFAULT_GRAPHS_DIR,
-        help="Output directory for generated HTML directed graphs.",
+        help="Output directory for exported Bokeh HTML graphs.",
     )
     graphs.add_argument(
         "--top-deriv",
         type=int,
-        default=DEFAULT_TOP_DERIV_COMPONENTS,
+        default=DEFAULT_TOP_DERIV_TABS,
         help="Number of largest derivational components to include.",
     )
     graphs.add_argument(
@@ -159,7 +161,23 @@ def _build_parser() -> argparse.ArgumentParser:
         action="append",
         dest="words",
         default=[],
-        help="Ensure components containing this word are included & focused.",
+        help="Ensure components containing this word are included first.",
+    )
+    graphs.add_argument(
+        "--cdn",
+        action="store_true",
+        help="Use Bokeh CDN resources instead of standalone inline JS.",
+    )
+    graphs.add_argument(
+        "--serve",
+        action="store_true",
+        help="Launch an interactive Bokeh Server web app for all words.",
+    )
+    graphs.add_argument(
+        "--port",
+        type=int,
+        default=DEFAULT_SERVER_PORT,
+        help="Port for Bokeh Server when --serve is passed.",
     )
     return parser
 
@@ -218,6 +236,12 @@ def main(argv: Sequence[str] | None = None) -> None:
         return
 
     if args.command == "graphs":
+        if args.serve:
+            sys.stdout.write(
+                f"Starting Bokeh Server on http://localhost:{args.port}/ ...\n"
+            )
+            serve_stage02_graphs(args.stage02_dir, port=args.port)
+            return
         graph_res = build_stage02_graphs(
             GraphBuildOptions(
                 stage02_dir=args.stage02_dir,
@@ -226,15 +250,16 @@ def main(argv: Sequence[str] | None = None) -> None:
                 top_infl_multilevel=args.top_infl_multilevel,
                 top_infl_paradigms=args.top_infl_paradigms,
                 focus_words=tuple(args.words),
+                use_cdn=args.cdn,
             )
         )
         sys.stdout.write(
             f"graphs complete in {graph_res.elapsed_seconds:.2f}s:\n"
-            f"  derivations ({graph_res.derivations_components} components, "
+            f"  derivations ({graph_res.derivations_components} tabs, "
             f"{graph_res.derivations_total_nodes} nodes / "
             f"{graph_res.derivations_total_edges} edges) -> "
             f"{graph_res.derivations_html}\n"
-            f"  inflections ({graph_res.inflections_components} components, "
+            f"  inflections ({graph_res.inflections_components} tabs, "
             f"{graph_res.inflections_multilevel_total} multi-level total) -> "
             f"{graph_res.inflections_html}\n"
         )

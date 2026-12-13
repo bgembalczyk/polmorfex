@@ -1,4 +1,4 @@
-"""Tests for Stage 02 interactive directed-graph HTML explorers."""
+"""Tests for Stage 02 interactive directed graphs (NetworkX + Bokeh)."""
 
 from typing import TYPE_CHECKING
 
@@ -56,10 +56,10 @@ def test_build_derivations_digraph_preserves_direction_and_attrs(
     assert graph.edges["biec", "przebiec"]["affix_type"] == "prefix"
 
 
-def test_build_stage02_graphs_renders_directed_html_and_detects_cycles(
+def test_build_stage02_graphs_exports_bokeh_html_with_cycles(
     tmp_path: Path,
 ) -> None:
-    """Export vis-network HTML for derivations and inflection cycles."""
+    """Export Bokeh directed-graph HTML for derivations and cycles."""
     stage02_dir = tmp_path / "stage02"
     _write_fixture_stage02(stage02_dir)
 
@@ -71,6 +71,7 @@ def test_build_stage02_graphs_renders_directed_html_and_detects_cycles(
             top_infl_multilevel=10,
             top_infl_paradigms=10,
             focus_words=("dom",),
+            use_cdn=True,
         )
     )
 
@@ -84,12 +85,11 @@ def test_build_stage02_graphs_renders_directed_html_and_detects_cycles(
     deriv_html = res.derivations_html.read_text(encoding="utf-8")
     infl_html = res.inflections_html.read_text(encoding="utf-8")
 
-    assert "vis-network" in deriv_html
+    assert "Bokeh" in deriv_html
     assert "domeczek" in deriv_html
-    assert '"-eczek"' in deriv_html
-    assert '"prze-"' in deriv_html
+    assert "-eczek" in deriv_html
+    assert "prze-" in deriv_html
 
-    assert "vis-network" in infl_html
+    assert "Bokeh" in infl_html
     assert "abaka" in infl_html
-    assert '"has_cycle": true' in infl_html
-    assert '"focus_word": "dom"' in infl_html
+    assert "[cycle]" in infl_html
