@@ -1,11 +1,13 @@
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 
 from holoviews import Element, Graph
 
 def datashade(
     obj: Element,
     *,
+    aggregator: object = ...,
     cmap: Sequence[str] | str | None = None,
+    color_key: Mapping[str, str] | Sequence[str] | None = None,
     width: int = ...,
     height: int = ...,
     dynamic: bool = ...,

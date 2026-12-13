@@ -15,9 +15,6 @@ from polmorfex.stages.stage01_base_lemmas import (
 from polmorfex.stages.stage02_graphs import (
     DEFAULT_GRAPHS_DIR,
     DEFAULT_SERVER_PORT,
-    DEFAULT_TOP_DERIV_TABS,
-    DEFAULT_TOP_INFL_MULTILEVEL,
-    DEFAULT_TOP_INFL_PARADIGMS,
     GraphBuildOptions,
     build_stage02_graphs,
     serve_stage02_graphs,
@@ -139,29 +136,11 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Output directory for exported Bokeh HTML graphs.",
     )
     graphs.add_argument(
-        "--top-deriv",
-        type=int,
-        default=DEFAULT_TOP_DERIV_TABS,
-        help="Number of largest derivational components to include.",
-    )
-    graphs.add_argument(
-        "--top-infl-multilevel",
-        type=int,
-        default=DEFAULT_TOP_INFL_MULTILEVEL,
-        help="Number of multi-level inflection components to include.",
-    )
-    graphs.add_argument(
-        "--top-infl-paradigms",
-        type=int,
-        default=DEFAULT_TOP_INFL_PARADIGMS,
-        help="Number of largest single-lemma paradigms to include.",
-    )
-    graphs.add_argument(
         "--word",
         action="append",
         dest="words",
         default=[],
-        help="Ensure components containing this word are included first.",
+        help="Add a directed vector focus tab for this word.",
     )
     graphs.add_argument(
         "--cdn",
@@ -247,21 +226,18 @@ def main(argv: Sequence[str] | None = None) -> None:
             GraphBuildOptions(
                 stage02_dir=args.stage02_dir,
                 output_dir=args.output_dir,
-                top_deriv_components=args.top_deriv,
-                top_infl_multilevel=args.top_infl_multilevel,
-                top_infl_paradigms=args.top_infl_paradigms,
                 focus_words=tuple(args.words),
                 use_cdn=args.cdn,
             )
         )
         sys.stdout.write(
             f"graphs complete in {graph_res.elapsed_seconds:.2f}s:\n"
-            f"  derivations ({graph_res.derivations_components} tabs, "
-            f"{graph_res.derivations_total_nodes} nodes / "
-            f"{graph_res.derivations_total_edges} edges) -> "
+            f"  derivations ({graph_res.derivations_nodes} nodes / "
+            f"{graph_res.derivations_edges} edges) -> "
             f"{graph_res.derivations_html}\n"
-            f"  inflections ({graph_res.inflections_components} tabs, "
-            f"{graph_res.inflections_multilevel_total} multi-level total) -> "
+            f"  inflections ({graph_res.inflections_lemmas} lemmas / "
+            f"{graph_res.inflections_edges} edges, "
+            f"{graph_res.inflections_multilevel_total} multi-level) -> "
             f"{graph_res.inflections_html}\n"
         )
         return

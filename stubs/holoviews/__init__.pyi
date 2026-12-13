@@ -1,6 +1,7 @@
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
 import pandas as pd
+from holoviews import streams as streams
 
 class Element:
     def opts(self, *args: object, **kwargs: object) -> Element: ...
@@ -9,6 +10,15 @@ class Element:
 
 class Overlay(Element): ...
 class Layout(Element): ...
+
+class DynamicMap(Element):
+    def __init__(
+        self,
+        callback: Callable[..., Element],
+        *,
+        streams: Sequence[object] = ...,
+        **params: object,
+    ) -> None: ...
 
 class Nodes(Element):
     def __init__(
@@ -20,6 +30,15 @@ class Nodes(Element):
     ) -> None: ...
 
 class Points(Element):
+    def __init__(
+        self,
+        data: pd.DataFrame,
+        kdims: Sequence[str] | None = None,
+        vdims: Sequence[str] | None = None,
+        **params: object,
+    ) -> None: ...
+
+class Segments(Element):
     def __init__(
         self,
         data: pd.DataFrame,

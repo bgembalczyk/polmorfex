@@ -58,11 +58,12 @@ uv run polmorfex stage02
 uv run polmorfex graphs
 ```
 
-Polecenie `polmorfex graphs` generuje interaktywne **grafy skierowane** w
-**rustworkx + HoloViews + Datashader** (zakładka pełnego grafu zrasteryzowana
-przez Datashader + zakładki wektorowych grafów skierowanych `hv.Graph` w
-`data/stages/02_word_relations/graphs/`, z opcjonalnym `--word <słowo>` lub
-dynamicznym serwerem HoloViz Panel przez `polmorfex graphs --serve`).
+Polecenie `polmorfex graphs` buduje pełnoskalowe **grafy skierowane** w
+**rustworkx + HoloViews + Datashader** (czysty raster Datashadera dla całych
+50 tys. krawędzi `derivations.tsv` i całych 4,81 mln krawędzi `inflections.tsv`
+w `data/stages/02_word_relations/graphs/`, z opcjonalnym `--word <słowo>` albo
+dynamiczną re-rasteryzacją i etykietami po zbliżeniu przez
+`polmorfex graphs --serve`).
 
 ## Pre-commit (obowiązkowy)
 

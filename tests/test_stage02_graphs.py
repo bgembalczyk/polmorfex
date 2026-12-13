@@ -72,17 +72,19 @@ def test_build_stage02_graphs_exports_holoviews_datashader_html(
         GraphBuildOptions(
             stage02_dir=stage02_dir,
             output_dir=tmp_path / "graphs",
-            top_deriv_components=10,
-            top_infl_multilevel=10,
-            top_infl_paradigms=10,
-            focus_words=("dom",),
+            focus_words=("dom", "abak"),
             use_cdn=True,
         )
     )
 
-    expected_components = 2
-    assert res.derivations_components == expected_components
-    assert res.inflections_components == expected_components
+    expected_deriv_nodes = 6
+    expected_deriv_edges = 4
+    expected_infl_lemmas = 3
+    expected_infl_edges = 6
+    assert res.derivations_nodes == expected_deriv_nodes
+    assert res.derivations_edges == expected_deriv_edges
+    assert res.inflections_lemmas == expected_infl_lemmas
+    assert res.inflections_edges == expected_infl_edges
     assert res.inflections_multilevel_total == 1
     assert res.derivations_html.is_file()
     assert res.inflections_html.is_file()
@@ -93,8 +95,7 @@ def test_build_stage02_graphs_exports_holoviews_datashader_html(
     assert "Datashader" in deriv_html
     assert "domeczek" in deriv_html
     assert "-eczek" in deriv_html
-    assert "prze-" in deriv_html
 
     assert "Datashader" in infl_html
     assert "abaka" in infl_html
-    assert "[cycle]" in infl_html
+    assert "Full 4.81M Graph" in infl_html
