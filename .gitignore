@@ -9,6 +9,7 @@ data/downloads/
 data/stages/*/lemmas.tsv
 data/stages/*/words.tsv
 data/stages/*/inflections.tsv
+data/stages/*/identity_forms.tsv
 data/stages/*/derivations.tsv
 data/stages/*/ambiguous.tsv
 data/stages/**/*.tsv.gz

@@ -28,9 +28,13 @@ czyszczenia także `removed/<reguła>.tsv`).
   [`SUMMARY.yaml`](data/stages/01_base_lemmas/SUMMARY.yaml)).
 - **Etap 02 — relacje słów (`data/stages/02_word_relations/`)**:
   budowany na bazie zaakceptowanych lematów z Etapu 01 (`lemmas.tsv`), z
-  rozbiciem na trzy rozłączne tabele:
-  - `inflections.tsv` — pary wyłącznie fleksyjne (`word → base_lemma`, próbka
+  rozbiciem na rozłączne tabele:
+  - `inflections.tsv` — nietożsamościowe pary wyłącznie fleksyjne
+    (`word → base_lemma`, `word != base_lemma`, próbka
     [`sample_inflections.tsv`](data/stages/02_word_relations/sample_inflections.tsv)),
+  - `identity_forms.tsv` — wyrazy bazowe / formy tożsamościowe
+    (`word == base_lemma`, próbka
+    [`sample_identity_forms.tsv`](data/stages/02_word_relations/sample_identity_forms.tsv)),
   - `derivations.tsv` — pary wyłącznie słowotwórcze z MorphyNet (`word ←
     base_lemma` wraz z afiksem i POS, próbka
     [`sample_derivations.tsv`](data/stages/02_word_relations/sample_derivations.tsv)),

@@ -147,6 +147,8 @@ def main(argv: Sequence[str] | None = None) -> None:
             f"({res02.workers} workers):\n"
             f"  inflections:        {res02.inflection_pairs} -> "
             f"{res02.inflections_path}\n"
+            f"  identity_forms:     {res02.identity_forms} -> "
+            f"{res02.identity_forms_path}\n"
             f"  derivations:        {res02.derivation_pairs} -> "
             f"{res02.derivations_path}\n"
             f"  ambiguous:          {res02.ambiguous_pairs} -> "

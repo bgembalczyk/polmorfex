@@ -218,6 +218,13 @@ def test_canary_sample_is_case_and_context_invariant() -> None:
     )
 
 
+def _read_single_table(path: Path) -> dict[str, list[str]]:
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return {
+        cols[0]: cols[1:] for cols in (line.split("\t") for line in lines[1:])
+    }
+
+
 def _read_pair_table(path: Path) -> dict[tuple[str, str], list[str]]:
     lines = path.read_text(encoding="utf-8").splitlines()
     return {
@@ -226,98 +233,12 @@ def _read_pair_table(path: Path) -> dict[tuple[str, str], list[str]]:
     }
 
 
-def test_stage02_splits_inflections_derivations_and_ambiguous(
-    tmp_path: Path,
+def _assert_deferred_rows(
+    morph_rows: dict[tuple[str, str], list[str]],
+    pos_rows: dict[tuple[str, str], list[str]],
+    deriv_rows: dict[tuple[str, str], list[str]],
+    ambig_rows: dict[tuple[str, str], list[str]],
 ) -> None:
-    """Stage 02 splits pairs into three disjoint relation tables."""
-    sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
-    stage01_dir = tmp_path / "stage01"
-    build_stage01(
-        sources_dir=sources_dir,
-        downloads_dir=downloads_dir,
-        output_dir=stage01_dir,
-        sample_modulus=10,
-        workers=1,
-    )
-
-    res_seq = build_stage02(
-        Stage02Options(
-            stage01_dir=stage01_dir,
-            sources_dir=sources_dir,
-            downloads_dir=downloads_dir,
-            output_dir=tmp_path / "out_seq",
-            inflection_sample_modulus=5,
-            derivation_sample_modulus=2,
-            ambiguous_sample_modulus=1,
-        ),
-        workers=1,
-    )
-    res_par = build_stage02(
-        Stage02Options(
-            stage01_dir=stage01_dir,
-            sources_dir=sources_dir,
-            downloads_dir=downloads_dir,
-            output_dir=tmp_path / "out_par",
-            inflection_sample_modulus=5,
-            derivation_sample_modulus=2,
-            ambiguous_sample_modulus=1,
-        ),
-        workers=4,
-    )
-
-    assert res_seq.inflections_sha256 == res_par.inflections_sha256
-    assert res_seq.derivations_sha256 == res_par.derivations_sha256
-    assert res_seq.ambiguous_sha256 == res_par.ambiguous_sha256
-
-    infl_rows = _read_pair_table(res_seq.inflections_path)
-    deriv_rows = _read_pair_table(res_seq.derivations_path)
-    ambig_rows = _read_pair_table(res_seq.ambiguous_path)
-    morph_rows = _read_pair_table(res_seq.deferred_morphemes_path)
-    pos_rows = _read_pair_table(res_seq.deferred_pos_path)
-
-    # Three tables must be pairwise disjoint.
-    assert set(infl_rows).isdisjoint(deriv_rows)
-    assert set(infl_rows).isdisjoint(ambig_rows)
-    assert set(deriv_rows).isdisjoint(ambig_rows)
-
-    # Pure inflections (including homographic pairs as separate rows).
-    assert infl_rows[("słowa", "słowo")] == ["0", "1", "1", "1", "3"]
-    assert infl_rows[("słownika", "słownik")] == ["0", "1", "0", "0", "1"]
-    for present in (
-        ("mamy", "mama"),
-        ("mamy", "mieć"),
-        ("chciałabym", "chcieć"),
-        ("że", "że"),
-    ):
-        assert present in infl_rows
-    for absent in (("że", "+ż"), ("μm", "dom"), ("10-tą", "10")):
-        assert absent not in infl_rows
-
-    # Pure derivations and ambiguous pairs.
-    assert deriv_rows[("słownik", "słowo")] == [
-        "nik",
-        "suffix",
-        "N",
-        "N",
-        "morphynet",
-    ]
-    assert deriv_rows[("domek", "dom")] == [
-        "ek",
-        "suffix",
-        "N",
-        "N",
-        "morphynet",
-    ]
-    assert ambig_rows[("pisanie", "pisać")] == [
-        "nie",
-        "suffix",
-        "V",
-        "N",
-        "sgjp",
-        "morphynet",
-    ]
-
-    # Conflicting-morpheme and conflicting-POS pairs are deferred.
     assert ("bicie", "bić") not in ambig_rows
     assert ("dołeczek", "dołek") not in deriv_rows
     assert ("badany", "badać") not in ambig_rows
@@ -358,6 +279,115 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
         "",
         "morphynet",
     ]
+
+
+def test_stage02_splits_inflections_derivations_and_ambiguous(
+    tmp_path: Path,
+) -> None:
+    """Stage 02 splits pairs into disjoint relation tables."""
+    sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
+    stage01_dir = tmp_path / "stage01"
+    build_stage01(
+        sources_dir=sources_dir,
+        downloads_dir=downloads_dir,
+        output_dir=stage01_dir,
+        sample_modulus=10,
+        workers=1,
+    )
+
+    res_seq = build_stage02(
+        Stage02Options(
+            stage01_dir=stage01_dir,
+            sources_dir=sources_dir,
+            downloads_dir=downloads_dir,
+            output_dir=tmp_path / "out_seq",
+            inflection_sample_modulus=5,
+            identity_sample_modulus=1,
+            derivation_sample_modulus=2,
+            ambiguous_sample_modulus=1,
+        ),
+        workers=1,
+    )
+    res_par = build_stage02(
+        Stage02Options(
+            stage01_dir=stage01_dir,
+            sources_dir=sources_dir,
+            downloads_dir=downloads_dir,
+            output_dir=tmp_path / "out_par",
+            inflection_sample_modulus=5,
+            identity_sample_modulus=1,
+            derivation_sample_modulus=2,
+            ambiguous_sample_modulus=1,
+        ),
+        workers=4,
+    )
+
+    assert res_seq.inflections_sha256 == res_par.inflections_sha256
+    assert res_seq.identity_forms_sha256 == res_par.identity_forms_sha256
+    assert res_seq.derivations_sha256 == res_par.derivations_sha256
+    assert res_seq.ambiguous_sha256 == res_par.ambiguous_sha256
+
+    infl_rows = _read_pair_table(res_seq.inflections_path)
+    ident_rows = _read_single_table(res_seq.identity_forms_path)
+    deriv_rows = _read_pair_table(res_seq.derivations_path)
+    ambig_rows = _read_pair_table(res_seq.ambiguous_path)
+    morph_rows = _read_pair_table(res_seq.deferred_morphemes_path)
+    pos_rows = _read_pair_table(res_seq.deferred_pos_path)
+
+    # Tables are disjoint and inflections exclude word == base_lemma.
+    assert set(infl_rows).isdisjoint(deriv_rows)
+    assert set(infl_rows).isdisjoint(ambig_rows)
+    assert set(deriv_rows).isdisjoint(ambig_rows)
+    assert all(word != lemma for word, lemma in infl_rows)
+
+    # Pure non-identity inflections and separated identity forms.
+    assert infl_rows[("słowa", "słowo")] == ["0", "1", "1", "1", "3"]
+    assert infl_rows[("słownika", "słownik")] == ["0", "1", "0", "0", "1"]
+    for present in (
+        ("mamy", "mama"),
+        ("mamy", "mieć"),
+        ("chciałabym", "chcieć"),
+    ):
+        assert present in infl_rows
+    for absent in (
+        ("że", "że"),
+        ("dom", "dom"),
+        ("że", "+ż"),
+        ("μm", "dom"),
+        ("10-tą", "10"),
+    ):
+        assert absent not in infl_rows
+    assert ident_rows == {
+        "dom": ["0", "1", "0", "1", "2"],
+        "że": ["0", "0", "0", "1", "1"],
+    }
+
+    # Pure derivations and ambiguous pairs.
+    assert deriv_rows[("słownik", "słowo")] == [
+        "nik",
+        "suffix",
+        "N",
+        "N",
+        "morphynet",
+    ]
+    assert deriv_rows[("domek", "dom")] == [
+        "ek",
+        "suffix",
+        "N",
+        "N",
+        "morphynet",
+    ]
+    assert ambig_rows[("pisanie", "pisać")] == [
+        "nie",
+        "suffix",
+        "V",
+        "N",
+        "sgjp",
+        "morphynet",
+    ]
+
+    # Conflicting-morpheme and conflicting-POS pairs are deferred.
+    _assert_deferred_rows(morph_rows, pos_rows, deriv_rows, ambig_rows)
     assert res_seq.deferred_conflicting_morphemes == len(morph_rows)
     assert res_seq.deferred_conflicting_pos == len(pos_rows)
 
@@ -373,6 +403,12 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     assert summary["stage"] == "02_word_relations"
     assert summary["upstream_stage"]["stage"] == "01_base_lemmas"
     assert summary["tables"]["inflections"]["rows"] == len(infl_rows)
+    assert summary["tables"]["identity_forms"]["rows"] == len(ident_rows)
+    assert (
+        summary["tables"]["identity_forms"]["isolated_without_other_relations"]
+        == 1
+    )
+    assert summary["tables"]["identity_forms"]["also_in_relations"] == 1
     assert summary["tables"]["derivations"]["rows"] == len(deriv_rows)
     assert summary["tables"]["ambiguous"]["rows"] == len(ambig_rows)
     assert summary["deferred"]["rules"][0]["deferred_count"] == len(morph_rows)

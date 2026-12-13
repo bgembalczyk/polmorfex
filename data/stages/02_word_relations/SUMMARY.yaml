@@ -1,8 +1,9 @@
 stage: 02_word_relations
 case_normalization: lowercase
-description: 'Disjoint relational pair tables derived from Stage 01 base lemmas: pure
-  inflectional pairs (inflections.tsv), pure derivational pairs (derivations.tsv),
-  and overlapping pairs present in both inflectional and derivational sources (ambiguous.tsv).
+description: 'Disjoint relational pair tables derived from Stage 01 base lemmas: non-identity
+  inflectional pairs (inflections.tsv), self-referential identity forms where word
+  == base_lemma (identity_forms.tsv), pure derivational pairs (derivations.tsv), and
+  overlapping pairs present in both inflectional and derivational sources (ambiguous.tsv).
   Pairs with conflicting morpheme or POS annotations are deferred under deferred/.'
 upstream_stage:
   stage: 01_base_lemmas
@@ -13,11 +14,9 @@ tables:
   inflections:
     path: inflections.tsv
     storage: local
-    rows: 5617834
-    identity_pairs: 386207
-    non_identity_pairs: 5231627
-    bytes: 201228779
-    sha256: baa55c5e92739f9318774db7f8aab7f28d19cb156875a0a1b2bb39f71215ac62
+    rows: 5231627
+    bytes: 187856617
+    sha256: 02ae165ee6caf82a15c70058a5a76857695430cd90ba004eacbb5da0951987e6
     columns:
     - word
     - base_lemma
@@ -27,10 +26,10 @@ tables:
     - in_nkjp1m
     - source_count
     per_source:
-      unisegments_metamorphosis: 200
-      sgjp: 5171404
-      polimorf: 5606298
-      nkjp1m: 125644
+      unisegments_metamorphosis: 128
+      sgjp: 4831557
+      polimorf: 5226285
+      nkjp1m: 95438
     sample_file:
       path: sample_inflections.tsv
       storage: git
@@ -39,9 +38,39 @@ tables:
       - word
       - base_lemma
       - sources
-      rows: 3785
-      bytes: 149088
-      sha256: b555d2dee4320386ebae8e9466d9d71188921a7f13ba5e7b995ae392cd98a588
+      rows: 3521
+      bytes: 139084
+      sha256: d5edde5552093dfac0dde990008e0d196c28f238a242f4f0aa2c16cb4581da2c
+  identity_forms:
+    path: identity_forms.tsv
+    storage: local
+    rows: 386207
+    isolated_without_other_relations: 22668
+    also_in_relations: 363539
+    bytes: 8617181
+    sha256: 52c6577d71946fd9893b99f92d98b378cfabd23daea6f790b6596e077fe7863b
+    columns:
+    - word
+    - in_metamorphosis
+    - in_sgjp
+    - in_polimorf
+    - in_nkjp1m
+    - source_count
+    per_source:
+      unisegments_metamorphosis: 72
+      sgjp: 339847
+      polimorf: 380013
+      nkjp1m: 30206
+    sample_file:
+      path: sample_identity_forms.tsv
+      storage: git
+      selection: blake2b(word.lower()) % 100 == 0
+      columns:
+      - word
+      - sources
+      rows: 3745
+      bytes: 98132
+      sha256: 5941f1ff730a2a563ddeed06189106039cf2c5344e99f056a8bcef3c7ffbaa91
   derivations:
     path: derivations.tsv
     storage: local
