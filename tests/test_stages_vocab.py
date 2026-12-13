@@ -1,0 +1,173 @@
+"""Tests for Stage 01 (base lemmas) and Stage 02 (unique words)."""
+
+import gzip
+import json
+from typing import TYPE_CHECKING
+
+import yaml
+
+from polmorfex.stages.stage01_base_lemmas import build_stage01
+from polmorfex.stages.stage02_unique_words import build_stage02
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+
+def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
+    sources_dir = root / "sources"
+    downloads_dir = root / "downloads"
+
+    (sources_dir / "morphynet").mkdir(parents=True)
+    (sources_dir / "morphynet" / "pol.derivational.v1.tsv").write_text(
+        "słowo\tsłownik\tN\tN\tnik\tsuffix\n",
+        encoding="utf-8",
+    )
+
+    (sources_dir / "unisegments_metamorphosis").mkdir(parents=True)
+    (
+        sources_dir / "unisegments_metamorphosis" / "pol-Metamorphosis.useg"
+    ).write_text(
+        "chciałabym\tchcieć|by|być\tVERB|AUX|AUX\tchci + a\t{}\n"
+        "słowem\tsłowo\tNOUN\tsłow + em\t{}\n",
+        encoding="utf-8",
+    )
+
+    (downloads_dir / "sgjp").mkdir(parents=True)
+    (downloads_dir / "sgjp" / "sgjp-20261115.tab").write_text(
+        "#!DICT-ID test\n"
+        "#<COPYRIGHT>\n"
+        "Copyright notice line\n"
+        "#</COPYRIGHT>\n"
+        "słowa\tsłowo:s1\tsubst:pl:nom:n:ncol\t\t\n"
+        "Dom\tdom\tsubst:sg:nom:m3\t\t\n",
+        encoding="utf-8",
+    )
+
+    (downloads_dir / "polimorf").mkdir(parents=True)
+    with gzip.open(
+        downloads_dir / "polimorf" / "polimorf-20261115.tab.gz",
+        "wt",
+        encoding="utf-8",
+    ) as gz:
+        gz.write(
+            "#<COPYRIGHT>\nNotice\n#</COPYRIGHT>\n"
+            "słowa\tsłowo\tsubst:pl:nom:n:ncol\t\t\n"
+            "ekstry\tekstra\tadj\t\t\n"
+        )
+
+    (downloads_dir / "nkjp1m").mkdir(parents=True)
+    for split, tokens, lemmas in (
+        ("train", ["Dom", ",", "123", "słowa"], ["dom", ",", "123", "słowo"]),
+        ("dev", ["chciałabym"], ["chcieć"]),
+        ("test", ["tylko_forma"], ["tylko_lemat"]),
+    ):
+        (downloads_dir / "nkjp1m" / f"nkjp1m_{split}.jsonl").write_text(
+            json.dumps({"tokens": tokens, "lemmas": lemmas}) + "\n",
+            encoding="utf-8",
+        )
+
+    return sources_dir, downloads_dir
+
+
+def test_stage01_collects_only_base_lemmas_and_matches_parallel(
+    tmp_path: Path,
+) -> None:
+    """Stage 01 collects only base lemmas and matches across workers."""
+    sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
+    res_seq = build_stage01(
+        sources_dir=sources_dir,
+        downloads_dir=downloads_dir,
+        output_dir=tmp_path / "out_seq",
+        sample_modulus=10,
+        workers=1,
+    )
+    res_par = build_stage01(
+        sources_dir=sources_dir,
+        downloads_dir=downloads_dir,
+        output_dir=tmp_path / "out_par",
+        sample_modulus=10,
+        workers=4,
+    )
+
+    assert res_seq.data_sha256 == res_par.data_sha256
+    assert res_seq.sample_sha256 == res_par.sample_sha256
+
+    lines = res_seq.data_path.read_text(encoding="utf-8").splitlines()
+    assert lines[0].split("\t") == [
+        "lemma",
+        "lemma_lower",
+        "in_morphynet",
+        "in_metamorphosis",
+        "in_sgjp",
+        "in_polimorf",
+        "in_nkjp1m",
+        "source_count",
+    ]
+    rows = {line.split("\t")[0]: line.split("\t") for line in lines[1:]}
+
+    # Inflected forms must NOT be present in Stage 01.
+    assert "słowa" not in rows
+    assert "słowem" not in rows
+    assert "chciałabym" not in rows
+    assert "Dom" not in rows
+    assert "ekstry" not in rows
+    assert "tylko_forma" not in rows
+    assert "," not in rows
+    assert "123" not in rows
+
+    # Base lemmas MUST be present with exact source flags.
+    assert rows["słowo"][2:] == ["1", "1", "1", "1", "1", "5"]
+    assert rows["słownik"][2:] == ["1", "0", "0", "0", "0", "1"]
+    assert rows["chcieć"][2:] == ["0", "1", "0", "0", "1", "2"]
+    assert rows["dom"][2:] == ["0", "0", "1", "0", "1", "2"]
+    assert rows["ekstra"][2:] == ["0", "0", "0", "1", "0", "1"]
+    assert rows["tylko_lemat"][2:] == ["0", "0", "0", "0", "1", "1"]
+
+    # Items with source_count == 5 are always included in sample.tsv.
+    sample_lines = res_seq.sample_path.read_text(encoding="utf-8").splitlines()
+    sample_items = {line.split("\t")[0] for line in sample_lines[1:]}
+    assert "słowo" in sample_items
+
+    summary = yaml.safe_load(res_seq.summary_path.read_text(encoding="utf-8"))
+    assert summary["stage"] == "01_base_lemmas"
+    assert summary["stats"]["total_unique"] == len(rows)
+
+
+def test_stage02_collects_forms_and_lemmas_and_matches_parallel(
+    tmp_path: Path,
+) -> None:
+    """Stage 02 collects both forms and base lemmas across workers."""
+    sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
+    res_seq = build_stage02(
+        sources_dir=sources_dir,
+        downloads_dir=downloads_dir,
+        output_dir=tmp_path / "out_seq",
+        sample_modulus=10,
+        workers=1,
+    )
+    res_par = build_stage02(
+        sources_dir=sources_dir,
+        downloads_dir=downloads_dir,
+        output_dir=tmp_path / "out_par",
+        sample_modulus=10,
+        workers=4,
+    )
+
+    assert res_seq.data_sha256 == res_par.data_sha256
+    assert res_seq.sample_sha256 == res_par.sample_sha256
+
+    lines = res_seq.data_path.read_text(encoding="utf-8").splitlines()
+    assert lines[0].split("\t")[0] == "word"
+    rows = {line.split("\t")[0]: line.split("\t") for line in lines[1:]}
+
+    assert rows["słowo"][2:] == ["1", "1", "1", "1", "1", "5"]
+    assert rows["słowa"][2:] == ["0", "0", "1", "1", "1", "3"]
+    assert rows["chciałabym"][2:] == ["0", "1", "0", "0", "1", "2"]
+    assert rows["Dom"][2:] == ["0", "0", "1", "0", "1", "2"]
+    assert rows["dom"][2:] == ["0", "0", "1", "0", "1", "2"]
+    assert "tylko_forma" in rows
+    assert "tylko_lemat" in rows
+
+    summary = yaml.safe_load(res_seq.summary_path.read_text(encoding="utf-8"))
+    assert summary["stage"] == "02_unique_words"
+    assert summary["stats"]["total_unique"] == len(rows)

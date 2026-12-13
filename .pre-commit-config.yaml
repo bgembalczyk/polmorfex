@@ -61,16 +61,16 @@ repos:
     hooks:
       - id: codespell
         args: [--ignore-words=.codespell-ignore.txt, --check-filenames, --check-hidden]
-        # Docs are written in Polish and data/sources holds Polish lexicons;
+        # Docs are written in Polish and data/ holds Polish lexicons/samples;
         # the dictionaries are English-only.
-        exclude: ^(uv\.lock|.*\.md|data/sources/.+\.(tsv|csv|txt|useg))$
+        exclude: ^(uv\.lock|.*\.md|data/(sources|stages)/.+\.(tsv|csv|txt|useg))$
 
   - repo: https://github.com/crate-ci/typos
     rev: v1.53.0
     hooks:
       - id: typos
         args: [--force-exclude]
-        exclude: ^(.*\.md|data/sources/.+\.(tsv|csv|txt|useg))$
+        exclude: ^(.*\.md|data/(sources|stages)/.+\.(tsv|csv|txt|useg))$
 
   # ---------------------------------------------------------------- config / docs / containers
   - repo: https://github.com/adrienverge/yamllint

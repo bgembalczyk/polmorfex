@@ -6,10 +6,17 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from polmorfex.sources import SourceError, sync_sources
-from polmorfex.stages.stage01_unique_words import (
-    DEFAULT_OUTPUT_DIR,
-    Stage01Paths,
+from polmorfex.stages.stage01_base_lemmas import (
+    DEFAULT_OUTPUT_DIR as STAGE01_OUTPUT_DIR,
+)
+from polmorfex.stages.stage01_base_lemmas import (
     build_stage01,
+)
+from polmorfex.stages.stage02_unique_words import (
+    DEFAULT_OUTPUT_DIR as STAGE02_OUTPUT_DIR,
+)
+from polmorfex.stages.stage02_unique_words import (
+    build_stage02,
 )
 
 if TYPE_CHECKING:
@@ -17,6 +24,36 @@ if TYPE_CHECKING:
 
 _DEFAULT_SOURCES_DIR = Path("data/sources")
 _DEFAULT_DOWNLOADS_DIR = Path("data/downloads")
+
+
+def _add_stage_args(
+    parser: argparse.ArgumentParser,
+    default_output: Path,
+) -> None:
+    parser.add_argument(
+        "--sources-dir",
+        type=Path,
+        default=_DEFAULT_SOURCES_DIR,
+        help="Directory containing committed source files.",
+    )
+    parser.add_argument(
+        "--downloads-dir",
+        type=Path,
+        default=_DEFAULT_DOWNLOADS_DIR,
+        help="Directory containing downloaded source files.",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=default_output,
+        help="Output directory for stage artifacts.",
+    )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=None,
+        help="Number of worker processes (defaults to all CPU cores).",
+    )
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -52,54 +89,36 @@ def _build_parser() -> argparse.ArgumentParser:
 
     stage01 = subparsers.add_parser(
         "stage01",
-        help="Build Stage 01 dataset of all unique words across sources.",
+        help="Build Stage 01 dataset of all unique base lemmas.",
     )
-    stage01.add_argument(
-        "--sources-dir",
-        type=Path,
-        default=_DEFAULT_SOURCES_DIR,
-        help="Directory containing committed source files.",
+    _add_stage_args(stage01, STAGE01_OUTPUT_DIR)
+
+    stage02 = subparsers.add_parser(
+        "stage02",
+        help="Build Stage 02 dataset of all unique words (forms + lemmas).",
     )
-    stage01.add_argument(
-        "--downloads-dir",
-        type=Path,
-        default=_DEFAULT_DOWNLOADS_DIR,
-        help="Directory containing downloaded source files.",
-    )
-    stage01.add_argument(
-        "--output-dir",
-        type=Path,
-        default=DEFAULT_OUTPUT_DIR,
-        help="Output directory for words.tsv and SUMMARY.yaml.",
-    )
-    stage01.add_argument(
-        "--workers",
-        type=int,
-        default=None,
-        help="Number of worker processes (defaults to all CPU cores).",
-    )
+    _add_stage_args(stage02, STAGE02_OUTPUT_DIR)
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> None:
     """Run the polmorfex CLI."""
     args = _build_parser().parse_args(argv)
-    if args.command == "stage01":
-        result = build_stage01(
-            Stage01Paths(
-                sources_dir=args.sources_dir,
-                downloads_dir=args.downloads_dir,
-                output_dir=args.output_dir,
-            ),
+    if args.command in ("stage01", "stage02"):
+        builder = build_stage01 if args.command == "stage01" else build_stage02
+        result = builder(
+            sources_dir=args.sources_dir,
+            downloads_dir=args.downloads_dir,
+            output_dir=args.output_dir,
             workers=args.workers,
         )
         sys.stdout.write(
-            f"Stage 01 complete in {result.elapsed_seconds:.2f}s "
+            f"{args.command} complete in {result.elapsed_seconds:.2f}s "
             f"({result.workers} workers): "
-            f"{result.total_unique_words} unique words "
-            f"({result.total_unique_lower} lowercase) -> "
-            f"{result.words_path}\n"
-            f"Summary written to {result.summary_path}\n"
+            f"{result.total_unique} unique items "
+            f"({result.total_unique_lower} lowercase) -> {result.data_path}\n"
+            f"Sample ({result.sample_rows} rows) -> {result.sample_path}\n"
+            f"Summary -> {result.summary_path}\n"
         )
         return
 

@@ -1,18 +1,19 @@
-"""Stage 01: collect all unique words across imported sources."""
+"""Shared parallel collection, sampling, and summary helpers."""
 
 import gzip
 import hashlib
 import json
 import os
-import sys
 import time
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TextIO
+from typing import Literal, TextIO
 
 import yaml
+
+CollectMode = Literal["lemmas", "words"]
 
 BIT_MORPHYNET = 1 << 0
 BIT_METAMORPHOSIS = 1 << 1
@@ -30,42 +31,62 @@ SOURCE_BITS: tuple[tuple[str, int], ...] = (
 
 _CHUNK_SIZE = 1024 * 1024
 _MIN_PARALLEL_BYTES = 4 * 1024 * 1024
+_ALL_SOURCES_COUNT = len(SOURCE_BITS)
 
 DEFAULT_SOURCES_DIR = Path("data/sources")
 DEFAULT_DOWNLOADS_DIR = Path("data/downloads")
-DEFAULT_OUTPUT_DIR = Path("data/stages/01_unique_words")
 
 
 @dataclass(frozen=True, slots=True)
-class Stage01Paths:
-    """Input and output directories for Stage 01."""
+class StageConfig:
+    """Configuration for building a vocabulary stage."""
 
+    stage_name: str
+    description: str
+    mode: CollectMode
+    item_column: str
+    output_filename: str
+    sample_modulus: int
     sources_dir: Path = DEFAULT_SOURCES_DIR
     downloads_dir: Path = DEFAULT_DOWNLOADS_DIR
-    output_dir: Path = DEFAULT_OUTPUT_DIR
+    output_dir: Path = Path("data/stages")
 
 
 @dataclass(frozen=True, slots=True)
-class Stage01Result:
-    """Summary of a completed Stage 01 build."""
+class StageResult:
+    """Summary of a completed vocabulary stage build."""
 
-    words_path: Path
+    data_path: Path
+    sample_path: Path
     summary_path: Path
-    total_unique_words: int
+    total_unique: int
     total_unique_lower: int
-    words_sha256: str
+    sample_rows: int
+    data_sha256: str
+    sample_sha256: str
     elapsed_seconds: float
     workers: int
 
 
-def _is_word(token: str) -> bool:
+def is_word(token: str) -> bool:
+    """Return True if ``token`` has at least one alphabetic char."""
     return any(ch.isalpha() for ch in token)
 
 
 def _add_to_set(target: set[str], raw: str) -> None:
     token = raw.strip()
-    if token and _is_word(token):
+    if token and is_word(token):
         target.add(token)
+
+
+def in_canary_sample(item: str, source_count: int, modulus: int) -> bool:
+    """Return True if ``item`` belongs to the deterministic sample."""
+    if source_count == _ALL_SOURCES_COUNT:
+        return True
+    if modulus <= 1:
+        return True
+    digest = hashlib.blake2b(item.encode("utf-8"), digest_size=8).digest()
+    return int.from_bytes(digest, "big") % modulus == 0
 
 
 def _find_tab_data_offset(plain_path: Path) -> int:
@@ -128,12 +149,17 @@ def _worker_morphynet(tsv_path: Path) -> tuple[int, set[str]]:
     return BIT_MORPHYNET, found
 
 
-def _worker_metamorphosis(useg_path: Path) -> tuple[int, set[str]]:
+def _worker_metamorphosis(
+    useg_path: Path,
+    *,
+    include_forms: bool,
+) -> tuple[int, set[str]]:
     found: set[str] = set()
     with useg_path.open("r", encoding="utf-8") as handle:
         for line in handle:
             parts = line.rstrip("\r\n").split("\t")
-            _add_to_set(found, parts[0])
+            if include_forms:
+                _add_to_set(found, parts[0])
             for lemma_part in parts[1].split("|"):
                 _add_to_set(found, lemma_part)
     return BIT_METAMORPHOSIS, found
@@ -144,6 +170,8 @@ def _worker_tab_chunk(
     start: int,
     end: int,
     bit: int,
+    *,
+    include_forms: bool,
 ) -> tuple[int, set[str]]:
     found: set[str] = set()
     with plain_path.open("rb") as handle:
@@ -153,12 +181,18 @@ def _worker_tab_chunk(
         if not line or line.startswith("#"):
             continue
         parts = line.split("\t")
-        _add_to_set(found, parts[0])
+        if include_forms:
+            _add_to_set(found, parts[0])
         _add_to_set(found, parts[1].split(":", 1)[0])
     return bit, found
 
 
-def _worker_tab_gz(gz_path: Path, bit: int) -> tuple[int, set[str]]:
+def _worker_tab_gz(
+    gz_path: Path,
+    bit: int,
+    *,
+    include_forms: bool,
+) -> tuple[int, set[str]]:
     found: set[str] = set()
     in_copyright = False
     with gzip.open(gz_path, "rt", encoding="utf-8") as handle:
@@ -172,17 +206,23 @@ def _worker_tab_gz(gz_path: Path, bit: int) -> tuple[int, set[str]]:
             if in_copyright or line.startswith("#") or not line.strip():
                 continue
             parts = line.rstrip("\r\n").split("\t")
-            _add_to_set(found, parts[0])
+            if include_forms:
+                _add_to_set(found, parts[0])
             _add_to_set(found, parts[1].split(":", 1)[0])
     return bit, found
 
 
-def _collect_nkjp_stream(handle: TextIO) -> set[str]:
+def _collect_nkjp_stream(
+    handle: TextIO,
+    *,
+    include_forms: bool,
+) -> set[str]:
     found: set[str] = set()
     for line in handle:
         record = json.loads(line)
-        for token in record["tokens"]:
-            _add_to_set(found, token)
+        if include_forms:
+            for token in record["tokens"]:
+                _add_to_set(found, token)
         for lemma in record["lemmas"]:
             _add_to_set(found, lemma.split(":", 1)[0])
     return found
@@ -192,6 +232,8 @@ def _worker_nkjp_chunk(
     plain_path: Path,
     start: int,
     end: int,
+    *,
+    include_forms: bool,
 ) -> tuple[int, set[str]]:
     found: set[str] = set()
     with plain_path.open("rb") as handle:
@@ -201,33 +243,39 @@ def _worker_nkjp_chunk(
         if not line:
             continue
         record = json.loads(line)
-        for token in record["tokens"]:
-            _add_to_set(found, token)
+        if include_forms:
+            for token in record["tokens"]:
+                _add_to_set(found, token)
         for lemma in record["lemmas"]:
             _add_to_set(found, lemma.split(":", 1)[0])
     return BIT_NKJP1M, found
 
 
-def _worker_nkjp_gz(gz_path: Path) -> tuple[int, set[str]]:
+def _worker_nkjp_gz(
+    gz_path: Path,
+    *,
+    include_forms: bool,
+) -> tuple[int, set[str]]:
     with gzip.open(gz_path, "rt", encoding="utf-8") as handle:
-        return BIT_NKJP1M, _collect_nkjp_stream(handle)
+        return BIT_NKJP1M, _collect_nkjp_stream(
+            handle,
+            include_forms=include_forms,
+        )
 
 
-def _merge_results(
-    results: list[tuple[int, set[str]]],
-) -> dict[str, int]:
-    words: dict[str, int] = {}
+def _merge_results(results: list[tuple[int, set[str]]]) -> dict[str, int]:
+    merged: dict[str, int] = {}
     for bit, found in results:
         for token in found:
-            words[token] = words.get(token, 0) | bit
-    return words
+            merged[token] = merged.get(token, 0) | bit
+    return merged
 
 
 def _build_tasks(
-    cfg: Stage01Paths,
+    cfg: StageConfig,
     workers: int,
 ) -> list[tuple[object, ...]]:
-    """Build worker task tuples across all 5 sources."""
+    include_forms = cfg.mode == "words"
     tasks: list[tuple[object, ...]] = [
         (
             "morphynet",
@@ -238,6 +286,7 @@ def _build_tasks(
             cfg.sources_dir
             / "unisegments_metamorphosis"
             / "pol-Metamorphosis.useg",
+            include_forms,
         ),
     ]
     tab_chunks = max(1, workers // 2) if workers > 1 else 1
@@ -258,11 +307,11 @@ def _build_tasks(
         if plain.is_file():
             offset = _find_tab_data_offset(plain)
             tasks.extend(
-                ("tab_chunk", plain, start, end, bit)
+                ("tab_chunk", plain, start, end, bit, include_forms)
                 for start, end in _split_byte_ranges(plain, offset, tab_chunks)
             )
         elif gz.is_file():
-            tasks.append(("tab_gz", gz, bit))
+            tasks.append(("tab_gz", gz, bit, include_forms))
         else:
             msg = f"Neither {plain} nor {gz} exists"
             raise FileNotFoundError(msg)
@@ -273,11 +322,11 @@ def _build_tasks(
         gz = nkjp_dir / f"nkjp1m_{split}.jsonl.gz"
         if plain.is_file():
             tasks.extend(
-                ("nkjp_chunk", plain, start, end)
+                ("nkjp_chunk", plain, start, end, include_forms)
                 for start, end in _split_byte_ranges(plain, 0, nkjp_chunks)
             )
         elif gz.is_file():
-            tasks.append(("nkjp_gz", gz))
+            tasks.append(("nkjp_gz", gz, include_forms))
         else:
             msg = f"Neither {plain} nor {gz} exists"
             raise FileNotFoundError(msg)
@@ -288,39 +337,58 @@ def _run_task(task: tuple[object, ...]) -> tuple[int, set[str]]:
     kind = task[0]
     if kind == "morphynet" and isinstance(task[1], Path):
         return _worker_morphynet(task[1])
-    if kind == "metamorphosis" and isinstance(task[1], Path):
-        return _worker_metamorphosis(task[1])
+    if (
+        kind == "metamorphosis"
+        and isinstance(task[1], Path)
+        and isinstance(task[2], bool)
+    ):
+        return _worker_metamorphosis(task[1], include_forms=task[2])
     if (
         kind == "tab_chunk"
         and isinstance(task[1], Path)
         and isinstance(task[2], int)
         and isinstance(task[3], int)
         and isinstance(task[4], int)
+        and isinstance(task[5], bool)
     ):
-        return _worker_tab_chunk(task[1], task[2], task[3], task[4])
+        return _worker_tab_chunk(
+            task[1],
+            task[2],
+            task[3],
+            task[4],
+            include_forms=task[5],
+        )
     if (
         kind == "tab_gz"
         and isinstance(task[1], Path)
         and isinstance(task[2], int)
+        and isinstance(task[3], bool)
     ):
-        return _worker_tab_gz(task[1], task[2])
+        return _worker_tab_gz(task[1], task[2], include_forms=task[3])
     if (
         kind == "nkjp_chunk"
         and isinstance(task[1], Path)
         and isinstance(task[2], int)
         and isinstance(task[3], int)
+        and isinstance(task[4], bool)
     ):
-        return _worker_nkjp_chunk(task[1], task[2], task[3])
-    if kind == "nkjp_gz" and isinstance(task[1], Path):
-        return _worker_nkjp_gz(task[1])
-    msg = f"Invalid stage01 task: {task!r}"
+        return _worker_nkjp_chunk(
+            task[1],
+            task[2],
+            task[3],
+            include_forms=task[4],
+        )
+    if (
+        kind == "nkjp_gz"
+        and isinstance(task[1], Path)
+        and isinstance(task[2], bool)
+    ):
+        return _worker_nkjp_gz(task[1], include_forms=task[2])
+    msg = f"Invalid stage task: {task!r}"
     raise ValueError(msg)
 
 
-def _collect_all_words(
-    cfg: Stage01Paths,
-    workers: int,
-) -> dict[str, int]:
+def _collect_items(cfg: StageConfig, workers: int) -> dict[str, int]:
     tasks = _build_tasks(cfg, workers)
     if workers <= 1:
         return _merge_results([_run_task(task) for task in tasks])
@@ -332,7 +400,8 @@ def _mask_label(mask: int) -> str:
     return "+".join(name for name, bit in SOURCE_BITS if mask & bit)
 
 
-def _compute_sha256(file_path: Path) -> str:
+def compute_sha256(file_path: Path) -> str:
+    """Compute lowercase hex SHA-256 of ``file_path``."""
     digest = hashlib.sha256()
     with file_path.open("rb") as handle:
         while chunk := handle.read(_CHUNK_SIZE):
@@ -340,39 +409,54 @@ def _compute_sha256(file_path: Path) -> str:
     return digest.hexdigest()
 
 
-def build_stage01(
-    paths: Stage01Paths | None = None,
+def build_vocabulary_stage(
+    cfg: StageConfig,
     *,
     workers: int | None = None,
-) -> Stage01Result:
-    """Collect unique words across all 5 sources and write outputs."""
+) -> StageResult:
+    """Collect unique lemmas or words and write stage artifacts."""
     t0 = time.perf_counter()
-    cfg = paths if paths is not None else Stage01Paths()
     worker_count = (
         max(1, workers) if workers is not None else max(1, os.cpu_count() or 1)
     )
-    words = _collect_all_words(cfg, worker_count)
+    items = _collect_items(cfg, worker_count)
 
     cfg.output_dir.mkdir(parents=True, exist_ok=True)
-    words_path = cfg.output_dir / "words.tsv"
+    data_path = cfg.output_dir / cfg.output_filename
+    sample_path = cfg.output_dir / "sample.tsv"
     summary_path = cfg.output_dir / "SUMMARY.yaml"
+
+    columns = [
+        cfg.item_column,
+        f"{cfg.item_column}_lower",
+        "in_morphynet",
+        "in_metamorphosis",
+        "in_sgjp",
+        "in_polimorf",
+        "in_nkjp1m",
+        "source_count",
+    ]
+    header_line = "\t".join(columns) + "\n"
 
     per_source: Counter[str] = Counter()
     by_source_count: Counter[int] = Counter()
     by_combination: Counter[int] = Counter()
     lower_set: set[str] = set()
+    sample_rows = 0
 
     ordered = sorted(
-        words.items(), key=lambda pair: (pair[0].lower(), pair[0])
+        items.items(),
+        key=lambda pair: (pair[0].lower(), pair[0]),
     )
 
-    with words_path.open("w", encoding="utf-8", newline="\n") as out:
-        out.write(
-            "word\tword_lower\tin_morphynet\tin_metamorphosis\t"
-            "in_sgjp\tin_polimorf\tin_nkjp1m\tsource_count\n"
-        )
-        for word, mask in ordered:
-            lower = word.lower()
+    with (
+        data_path.open("w", encoding="utf-8", newline="\n") as data_out,
+        sample_path.open("w", encoding="utf-8", newline="\n") as sample_out,
+    ):
+        data_out.write(header_line)
+        sample_out.write(header_line)
+        for item, mask in ordered:
+            lower = item.lower()
             lower_set.add(lower)
             count = mask.bit_count()
             by_source_count[count] += 1
@@ -380,8 +464,8 @@ def build_stage01(
             for name, bit in SOURCE_BITS:
                 if mask & bit:
                     per_source[name] += 1
-            out.write(
-                f"{word}\t{lower}\t"
+            row = (
+                f"{item}\t{lower}\t"
                 f"{1 if mask & BIT_MORPHYNET else 0}\t"
                 f"{1 if mask & BIT_METAMORPHOSIS else 0}\t"
                 f"{1 if mask & BIT_SGJP else 0}\t"
@@ -389,34 +473,41 @@ def build_stage01(
                 f"{1 if mask & BIT_NKJP1M else 0}\t"
                 f"{count}\n"
             )
+            data_out.write(row)
+            if in_canary_sample(item, count, cfg.sample_modulus):
+                sample_out.write(row)
+                sample_rows += 1
 
-    words_sha256 = _compute_sha256(words_path)
+    data_sha256 = compute_sha256(data_path)
+    sample_sha256 = compute_sha256(sample_path)
     elapsed = round(time.perf_counter() - t0, 2)
+
     summary = {
-        "stage": "01_unique_words",
-        "description": (
-            "All unique alphabetic words (forms and base lemmas, exact case) "
-            "collected across all 5 imported Polish datasets."
-        ),
+        "stage": cfg.stage_name,
+        "mode": cfg.mode,
+        "description": cfg.description,
         "output_file": {
-            "path": words_path.name,
+            "path": data_path.name,
+            "storage": "local",
             "format": "tsv",
             "encoding": "utf-8",
-            "bytes": words_path.stat().st_size,
-            "sha256": words_sha256,
-            "columns": [
-                "word",
-                "word_lower",
-                "in_morphynet",
-                "in_metamorphosis",
-                "in_sgjp",
-                "in_polimorf",
-                "in_nkjp1m",
-                "source_count",
-            ],
+            "bytes": data_path.stat().st_size,
+            "sha256": data_sha256,
+            "columns": columns,
+        },
+        "sample_file": {
+            "path": sample_path.name,
+            "storage": "git",
+            "selection": (
+                "all items with source_count == 5 plus blake2b(item) "
+                f"% {cfg.sample_modulus} == 0"
+            ),
+            "rows": sample_rows,
+            "bytes": sample_path.stat().st_size,
+            "sha256": sample_sha256,
         },
         "stats": {
-            "total_unique_words": len(ordered),
+            "total_unique": len(ordered),
             "total_unique_lower": len(lower_set),
             "per_source": {name: per_source[name] for name, _ in SOURCE_BITS},
             "by_source_count": {
@@ -433,28 +524,15 @@ def build_stage01(
         encoding="utf-8",
     )
 
-    return Stage01Result(
-        words_path=words_path,
+    return StageResult(
+        data_path=data_path,
+        sample_path=sample_path,
         summary_path=summary_path,
-        total_unique_words=len(ordered),
+        total_unique=len(ordered),
         total_unique_lower=len(lower_set),
-        words_sha256=words_sha256,
+        sample_rows=sample_rows,
+        data_sha256=data_sha256,
+        sample_sha256=sample_sha256,
         elapsed_seconds=elapsed,
         workers=worker_count,
     )
-
-
-def main() -> None:
-    """Run Stage 01 builder with default repository paths."""
-    result = build_stage01()
-    sys.stdout.write(
-        f"Stage 01 complete in {result.elapsed_seconds:.2f}s "
-        f"({result.workers} workers): "
-        f"{result.total_unique_words} unique words "
-        f"({result.total_unique_lower} lowercase) -> {result.words_path}\n"
-        f"Summary written to {result.summary_path}\n"
-    )
-
-
-if __name__ == "__main__":
-    main()

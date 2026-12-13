@@ -1,0 +1,60 @@
+stage: 01_base_lemmas
+mode: lemmas
+description: All unique alphabetic base lemmas (homonym suffixes stripped, exact case)
+  collected across all 5 imported Polish datasets.
+output_file:
+  path: lemmas.tsv
+  storage: local
+  format: tsv
+  encoding: utf-8
+  bytes: 15057675
+  sha256: ac3aa222f6d2552f66206f2c33a4389679d7aec3eabcd42b4760a93fd01a1527
+  columns:
+  - lemma
+  - lemma_lower
+  - in_morphynet
+  - in_metamorphosis
+  - in_sgjp
+  - in_polimorf
+  - in_nkjp1m
+  - source_count
+sample_file:
+  path: sample.tsv
+  storage: git
+  selection: all items with source_count == 5 plus blake2b(item) % 100 == 0
+  rows: 4092
+  bytes: 148597
+  sha256: d78777d68f8675354b79a1f6f2aae5f900f56e0e3a4a24fc25d73b40876d09d8
+stats:
+  total_unique: 414020
+  total_unique_lower: 403154
+  per_source:
+    morphynet: 74984
+    unisegments_metamorphosis: 170
+    sgjp: 348421
+    polimorf: 389822
+    nkjp1m: 51489
+  by_source_count:
+    '1': 61348
+    '2': 280506
+    '3': 46272
+    '4': 25760
+    '5': 134
+  by_source_combination:
+    sgjp+polimorf: 276355
+    polimorf: 37241
+    morphynet+sgjp+polimorf: 31141
+    morphynet+sgjp+polimorf+nkjp1m: 25732
+    sgjp+polimorf+nkjp1m: 15030
+    morphynet: 14867
+    nkjp1m: 9236
+    morphynet+polimorf: 2921
+    polimorf+nkjp1m: 1138
+    morphynet+unisegments_metamorphosis+sgjp+polimorf+nkjp1m: 134
+    morphynet+polimorf+nkjp1m: 100
+    morphynet+nkjp1m: 89
+    unisegments_metamorphosis+sgjp+polimorf+nkjp1m: 28
+    unisegments_metamorphosis: 4
+    unisegments_metamorphosis+nkjp1m: 2
+    unisegments_metamorphosis+sgjp+polimorf: 1
+    unisegments_metamorphosis+polimorf: 1

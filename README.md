@@ -16,14 +16,25 @@ uv run polmorfex fetch
 
 ## Etapy budowy zbioru (`data/stages/`)
 
-- **Etap 01 — wszystkie unikatowe słowa** (`data/stages/01_unique_words/`):
-  zbiera wszystkie unikatowe słowa (formy i lematy bazowe) ze wszystkich 5
-  źródeł z flagami obecności w każdym źródle (`words.tsv`, ignorowany w Gicie)
-  oraz zapisuje podsumowanie do repozytorium
-  ([`SUMMARY.yaml`](data/stages/01_unique_words/SUMMARY.yaml)).
+Każdy etap zapisuje pełny plik lokalnie (ignorowany w Gicie) oraz commitowane
+artefakty do podglądu i wizualizacji: `SUMMARY.yaml` (rozkłady i statystyki)
+oraz deterministyczną próbkę kontrolną `sample.tsv` (w kolejnych etapach
+czyszczenia także `removed/<reguła>.tsv`).
+
+- **Etap 01 — wszystkie unikatowe lematy bazowe**
+  (`data/stages/01_base_lemmas/`): wyłącznie lematy bazowe (bez dopisków
+  homonimów `:...`) ze wszystkich 5 źródeł (`lemmas.tsv`,
+  [`sample.tsv`](data/stages/01_base_lemmas/sample.tsv),
+  [`SUMMARY.yaml`](data/stages/01_base_lemmas/SUMMARY.yaml)).
+- **Etap 02 — wszystkie unikatowe słowa**
+  (`data/stages/02_unique_words/`): pełny zbiór unikatowych słów (formy
+  odmienione i lematy bazowe) ze wszystkich 5 źródeł (`words.tsv`,
+  [`sample.tsv`](data/stages/02_unique_words/sample.tsv),
+  [`SUMMARY.yaml`](data/stages/02_unique_words/SUMMARY.yaml)).
 
 ```sh
 uv run polmorfex stage01
+uv run polmorfex stage02
 ```
 
 ## Pre-commit (obowiązkowy)
