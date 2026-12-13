@@ -1,18 +1,19 @@
 stage: 01_base_lemmas
 mode: lemmas
-description: All unique alphabetic base lemmas (homonym suffixes stripped, exact case)
-  collected across all 5 imported Polish datasets, excluding entries with non-Latin
-  letters (Cyrillic, Greek, etc.) or starting with punctuation or symbols.
+case_normalization: lowercase
+description: All unique lowercase alphabetic base lemmas (homonym suffixes stripped,
+  case variants merged) collected across all 5 imported Polish datasets, excluding
+  entries with non-Latin letters (Cyrillic, Greek, etc.) or starting with punctuation
+  or symbols.
 output_file:
   path: lemmas.tsv
   storage: local
   format: tsv
   encoding: utf-8
-  bytes: 15056657
-  sha256: c837aed7a0a4781c9952ad62ef0b667835130222f1c15e0d08344cfa1304dcab
+  bytes: 9794443
+  sha256: 04c6d94d7f139d4f0612e1c9299a24600eb7d2e01c3eeb92b62e9b11cd0b4e12
   columns:
   - lemma
-  - lemma_lower
   - in_morphynet
   - in_metamorphosis
   - in_sgjp
@@ -23,48 +24,49 @@ sample_file:
   path: sample.tsv
   storage: git
   selection: all items with source_count == 5 plus blake2b(item) % 100 == 0
-  rows: 4091
-  bytes: 148571
-  sha256: 370cd9d3cdcbd9e730eabd4ac413b9108be747b0e8d127b57802b3729b0d56a5
+  rows: 4044
+  bytes: 98061
+  sha256: 58967fe24be2b329ee2dc730a21c246b13035bd0538eec93037e721696af4a4c
 stats:
-  total_before_filter: 414020
-  total_removed_unique: 36
-  total_unique: 413984
-  total_unique_lower: 403119
+  total_exact_case: 414020
+  case_variants_merged: 10866
+  total_before_filter: 403154
+  total_removed_unique: 35
+  total_unique: 403119
   per_source:
-    morphynet: 74962
+    morphynet: 74486
     unisegments_metamorphosis: 170
-    sgjp: 348421
-    polimorf: 389822
-    nkjp1m: 51475
+    sgjp: 340007
+    polimorf: 380172
+    nkjp1m: 50185
   by_source_count:
-    '1': 61312
-    '2': 280506
-    '3': 46272
-    '4': 25760
+    '1': 58974
+    '2': 272608
+    '3': 45452
+    '4': 25951
     '5': 134
   by_source_combination:
-    sgjp+polimorf: 276355
-    polimorf: 37241
-    morphynet+sgjp+polimorf: 31141
-    morphynet+sgjp+polimorf+nkjp1m: 25732
-    sgjp+polimorf+nkjp1m: 15030
-    morphynet: 14845
-    nkjp1m: 9222
-    morphynet+polimorf: 2921
-    polimorf+nkjp1m: 1138
+    sgjp+polimorf: 268572
+    polimorf: 36114
+    morphynet+sgjp+polimorf: 30952
+    morphynet+sgjp+polimorf+nkjp1m: 25923
+    morphynet: 14485
+    sgjp+polimorf+nkjp1m: 14397
+    nkjp1m: 8371
+    morphynet+polimorf: 2805
+    polimorf+nkjp1m: 1143
     morphynet+unisegments_metamorphosis+sgjp+polimorf+nkjp1m: 134
-    morphynet+polimorf+nkjp1m: 100
-    morphynet+nkjp1m: 89
+    morphynet+polimorf+nkjp1m: 102
+    morphynet+nkjp1m: 85
     unisegments_metamorphosis+sgjp+polimorf+nkjp1m: 28
     unisegments_metamorphosis: 4
     unisegments_metamorphosis+nkjp1m: 2
     unisegments_metamorphosis+sgjp+polimorf: 1
     unisegments_metamorphosis+polimorf: 1
 filtering:
-  total_before_filter: 414020
-  total_removed_unique: 36
-  total_after_filter: 413984
+  total_before_filter: 403154
+  total_removed_unique: 35
+  total_after_filter: 403119
   rules:
   - name: contains_cyrillic
     description: Exclude lemmas containing any Cyrillic character.
@@ -80,9 +82,9 @@ filtering:
     truncated: false
   - name: starts_with_punctuation
     description: Exclude lemmas starting with Unicode punctuation.
-    removed_count: 31
+    removed_count: 30
     file: removed/starts_with_punctuation.tsv
-    written_rows: 31
+    written_rows: 30
     truncated: false
   - name: starts_with_symbol
     description: Exclude lemmas starting with a Unicode symbol.

@@ -55,10 +55,10 @@ def build_stage01(
     cfg = StageConfig(
         stage_name="01_base_lemmas",
         description=(
-            "All unique alphabetic base lemmas (homonym suffixes stripped, "
-            "exact case) collected across all 5 imported Polish datasets, "
-            "excluding entries with non-Latin letters (Cyrillic, Greek, etc.) "
-            "or starting with punctuation or symbols."
+            "All unique lowercase alphabetic base lemmas (homonym suffixes "
+            "stripped, case variants merged) collected across all 5 imported "
+            "Polish datasets, excluding entries with non-Latin letters "
+            "(Cyrillic, Greek, etc.) or starting with punctuation or symbols."
         ),
         mode="lemmas",
         item_column="lemma",
@@ -79,7 +79,7 @@ def main() -> None:
         f"Stage 01 complete in {result.elapsed_seconds:.2f}s "
         f"({result.workers} workers): "
         f"{result.total_unique} unique base lemmas "
-        f"({result.total_unique_lower} lowercase, "
+        f"(merged {result.case_variants_merged} case variants, "
         f"removed {result.total_removed}) -> {result.data_path}\n"
         f"Sample ({result.sample_rows} rows) -> {result.sample_path}\n"
         f"Summary -> {result.summary_path}\n"

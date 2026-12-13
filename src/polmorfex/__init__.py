@@ -116,7 +116,7 @@ def main(argv: Sequence[str] | None = None) -> None:
             f"{args.command} complete in {result.elapsed_seconds:.2f}s "
             f"({result.workers} workers): "
             f"{result.total_unique} unique items "
-            f"({result.total_unique_lower} lowercase, "
+            f"(merged {result.case_variants_merged} case variants, "
             f"removed {result.total_removed}) -> {result.data_path}\n"
             f"Sample ({result.sample_rows} rows) -> {result.sample_path}\n"
             f"Summary -> {result.summary_path}\n"

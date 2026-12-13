@@ -1,32 +1,31 @@
-lemma	lemma_lower	in_morphynet	in_metamorphosis	in_sgjp	in_polimorf	in_nkjp1m	source_count
-#serbia	#serbia	0	0	0	0	1	1
-(C)Maciek	(c)maciek	0	0	0	0	1	1
-*cupnǫti	*cupnǫti	1	0	0	0	0	1
-*dovoliti	*dovoliti	1	0	0	0	0	1
-*dušiti	*dušiti	1	0	0	0	0	1
-*děti	*děti	1	0	0	0	0	1
-*ględati	*ględati	1	0	0	0	0	1
-*goditi	*goditi	1	0	0	0	0	1
-*krotiti	*krotiti	1	0	0	0	0	1
-*kъrčь	*kъrčь	1	0	0	0	0	1
-*lětěti	*lětěti	1	0	0	0	0	1
-*prętati	*prętati	1	0	0	0	0	1
-*pěvati	*pěvati	1	0	0	0	0	1
-*rǫgati	*rǫgati	1	0	0	0	0	1
-*stǫpiti	*stǫpiti	1	0	0	0	0	1
-*sъnǫti	*sъnǫti	1	0	0	0	0	1
-*sъpnǫti	*sъpnǫti	1	0	0	0	0	1
-*věditi	*věditi	1	0	0	0	0	1
-*věsiti	*věsiti	1	0	0	0	0	1
--anin	-anin	1	0	0	0	0	1
--anka	-anka	1	0	0	0	0	1
--kształtny	-kształtny	1	0	0	0	0	1
--ski	-ski	0	0	0	0	1	1
-...ewski	...ewski	0	0	0	0	1	1
-.pl	.pl	0	0	0	0	1	1
-;d	;d	0	0	0	0	1	1
-;ddd	;ddd	0	0	0	0	1	1
-;P	;p	0	0	0	0	1	1
-;p	;p	0	0	0	0	1	1
-;P)))	;p)))	0	0	0	0	1	1
-[[nie]] [[wierać]]	[[nie]] [[wierać]]	1	0	0	0	0	1
+lemma	in_morphynet	in_metamorphosis	in_sgjp	in_polimorf	in_nkjp1m	source_count
+#serbia	0	0	0	0	1	1
+(c)maciek	0	0	0	0	1	1
+*cupnǫti	1	0	0	0	0	1
+*dovoliti	1	0	0	0	0	1
+*dušiti	1	0	0	0	0	1
+*děti	1	0	0	0	0	1
+*ględati	1	0	0	0	0	1
+*goditi	1	0	0	0	0	1
+*krotiti	1	0	0	0	0	1
+*kъrčь	1	0	0	0	0	1
+*lětěti	1	0	0	0	0	1
+*prętati	1	0	0	0	0	1
+*pěvati	1	0	0	0	0	1
+*rǫgati	1	0	0	0	0	1
+*stǫpiti	1	0	0	0	0	1
+*sъnǫti	1	0	0	0	0	1
+*sъpnǫti	1	0	0	0	0	1
+*věditi	1	0	0	0	0	1
+*věsiti	1	0	0	0	0	1
+-anin	1	0	0	0	0	1
+-anka	1	0	0	0	0	1
+-kształtny	1	0	0	0	0	1
+-ski	0	0	0	0	1	1
+...ewski	0	0	0	0	1	1
+.pl	0	0	0	0	1	1
+;d	0	0	0	0	1	1
+;ddd	0	0	0	0	1	1
+;p	0	0	0	0	1	1
+;p)))	0	0	0	0	1	1
+[[nie]] [[wierać]]	1	0	0	0	0	1

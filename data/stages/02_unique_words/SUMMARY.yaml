@@ -1,17 +1,17 @@
 stage: 02_unique_words
 mode: words
-description: All unique alphabetic words (inflected forms and base lemmas, exact case)
-  collected across all 5 imported Polish datasets.
+case_normalization: lowercase
+description: All unique lowercase alphabetic words (inflected forms and base lemmas,
+  case variants merged) collected across all 5 imported Polish datasets.
 output_file:
   path: words.tsv
   storage: local
   format: tsv
   encoding: utf-8
-  bytes: 219291527
-  sha256: 6283d9fb798aac49431e76f312ee74fcfb9be69e9a3697fceb872aa1683aed20
+  bytes: 139952696
+  sha256: 7f14a9f588d2066f223b8f82ccbe9ecadc332e1a55d715f3f620b61f1426a440
   columns:
   - word
-  - word_lower
   - in_morphynet
   - in_metamorphosis
   - in_sgjp
@@ -22,40 +22,43 @@ sample_file:
   path: sample.tsv
   storage: git
   selection: all items with source_count == 5 plus blake2b(item) % 1500 == 0
-  rows: 3846
-  bytes: 152259
-  sha256: f2484bef2874788e346206caab98fcc461e81d46363b8a36c523cb88dddda043
+  rows: 3820
+  bytes: 98700
+  sha256: 9d12a36efcb9631c5713d1d48de0d191b2f3c89fd43b0edf8d94172d0be122a8
 stats:
-  total_unique: 5499738
-  total_unique_lower: 5374949
+  total_exact_case: 5499738
+  case_variants_merged: 124789
+  total_before_filter: 5374949
+  total_removed_unique: 0
+  total_unique: 5374949
   per_source:
-    morphynet: 74984
-    unisegments_metamorphosis: 303
-    sgjp: 5029041
-    polimorf: 5459641
-    nkjp1m: 162557
+    morphynet: 74508
+    unisegments_metamorphosis: 295
+    sgjp: 4935152
+    polimorf: 5353837
+    nkjp1m: 143804
   by_source_count:
-    '1': 466967
-    '2': 4866161
-    '3': 139341
-    '4': 27131
+    '1': 436327
+    '2': 4772283
+    '3': 138791
+    '4': 27410
     '5': 138
   by_source_combination:
-    sgjp+polimorf: 4861145
-    polimorf: 426955
-    sgjp+polimorf+nkjp1m: 103311
-    morphynet+sgjp+polimorf: 35931
-    nkjp1m: 29770
-    morphynet+sgjp+polimorf+nkjp1m: 26984
-    morphynet: 8847
-    morphynet+polimorf: 2904
-    polimorf+nkjp1m: 2026
+    sgjp+polimorf: 4767526
+    polimorf: 415282
+    sgjp+polimorf+nkjp1m: 103016
+    morphynet+sgjp+polimorf: 35677
+    morphynet+sgjp+polimorf+nkjp1m: 27263
+    nkjp1m: 11171
+    morphynet: 8487
+    morphynet+polimorf: 2782
+    polimorf+nkjp1m: 1907
     sgjp: 1381
     unisegments_metamorphosis+sgjp+polimorf+nkjp1m: 146
     morphynet+unisegments_metamorphosis+sgjp+polimorf+nkjp1m: 138
-    morphynet+polimorf+nkjp1m: 97
-    morphynet+nkjp1m: 82
-    unisegments_metamorphosis: 14
+    morphynet+polimorf+nkjp1m: 96
+    morphynet+nkjp1m: 64
+    unisegments_metamorphosis: 6
     unisegments_metamorphosis+sgjp+polimorf: 2
     sgjp+nkjp1m: 2
     morphynet+unisegments_metamorphosis+sgjp+polimorf: 1

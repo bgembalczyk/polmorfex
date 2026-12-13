@@ -20,6 +20,7 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
     (sources_dir / "morphynet").mkdir(parents=True)
     (sources_dir / "morphynet" / "pol.derivational.v1.tsv").write_text(
         "słowo\tsłownik\tN\tN\tnik\tsuffix\n"
+        "Dom\tDomek\tN\tN\tek\tsuffix\n"
         "*kъrčь\t-anka\tN\tN\tka\tsuffix\n"
         "слово\t#tag\tN\tN\tg\tsuffix\n"
         "σκοπέω\t+że\tV\tN\tże\tsuffix\n",
@@ -98,7 +99,6 @@ def test_stage01_collects_only_base_lemmas_and_matches_parallel(
     lines = res_seq.data_path.read_text(encoding="utf-8").splitlines()
     assert lines[0].split("\t") == [
         "lemma",
-        "lemma_lower",
         "in_morphynet",
         "in_metamorphosis",
         "in_sgjp",
@@ -113,6 +113,7 @@ def test_stage01_collects_only_base_lemmas_and_matches_parallel(
     assert "słowem" not in rows
     assert "chciałabym" not in rows
     assert "Dom" not in rows
+    assert "Domek" not in rows
     assert "ekstry" not in rows
     assert "tylko_forma" not in rows
     assert "," not in rows
@@ -154,13 +155,15 @@ def test_stage01_collects_only_base_lemmas_and_matches_parallel(
         )
         assert {line.split("\t")[0] for line in removed_lines[1:]} == expected
 
-    # Base lemmas MUST be present with exact source flags.
-    assert rows["słowo"][2:] == ["1", "1", "1", "1", "1", "5"]
-    assert rows["słownik"][2:] == ["1", "0", "0", "0", "0", "1"]
-    assert rows["chcieć"][2:] == ["0", "1", "0", "0", "1", "2"]
-    assert rows["dom"][2:] == ["0", "0", "1", "0", "1", "2"]
-    assert rows["ekstra"][2:] == ["0", "0", "0", "1", "0", "1"]
-    assert rows["tylko_lemat"][2:] == ["0", "0", "0", "0", "1", "1"]
+    # Base lemmas MUST be lowercase with merged source flags.
+    assert rows["słowo"][1:] == ["1", "1", "1", "1", "1", "5"]
+    assert rows["słownik"][1:] == ["1", "0", "0", "0", "0", "1"]
+    assert rows["chcieć"][1:] == ["0", "1", "0", "0", "1", "2"]
+    assert rows["dom"][1:] == ["1", "0", "1", "0", "1", "3"]
+    assert rows["domek"][1:] == ["1", "0", "0", "0", "0", "1"]
+    assert rows["ekstra"][1:] == ["0", "0", "0", "1", "0", "1"]
+    assert rows["tylko_lemat"][1:] == ["0", "0", "0", "0", "1", "1"]
+    assert res_seq.case_variants_merged == 1
 
     # Items with source_count == 5 are always included in sample.tsv.
     sample_lines = res_seq.sample_path.read_text(encoding="utf-8").splitlines()
@@ -199,13 +202,14 @@ def test_stage02_collects_forms_and_lemmas_and_matches_parallel(
     assert lines[0].split("\t")[0] == "word"
     rows = {line.split("\t")[0]: line.split("\t") for line in lines[1:]}
 
-    assert rows["słowo"][2:] == ["1", "1", "1", "1", "1", "5"]
-    assert rows["słowa"][2:] == ["0", "0", "1", "1", "1", "3"]
-    assert rows["chciałabym"][2:] == ["0", "1", "0", "0", "1", "2"]
-    assert rows["Dom"][2:] == ["0", "0", "1", "0", "1", "2"]
-    assert rows["dom"][2:] == ["0", "0", "1", "0", "1", "2"]
+    assert rows["słowo"][1:] == ["1", "1", "1", "1", "1", "5"]
+    assert rows["słowa"][1:] == ["0", "0", "1", "1", "1", "3"]
+    assert rows["chciałabym"][1:] == ["0", "1", "0", "0", "1", "2"]
+    assert "Dom" not in rows
+    assert rows["dom"][1:] == ["1", "0", "1", "0", "1", "3"]
     assert "tylko_forma" in rows
     assert "tylko_lemat" in rows
+    assert res_seq.case_variants_merged == 1
 
     summary = yaml.safe_load(res_seq.summary_path.read_text(encoding="utf-8"))
     assert summary["stage"] == "02_unique_words"

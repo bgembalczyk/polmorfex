@@ -97,10 +97,11 @@ class StageResult:
     data_path: Path
     sample_path: Path
     summary_path: Path
+    total_exact_case: int
+    case_variants_merged: int
     total_before_filter: int
     total_removed: int
     total_unique: int
-    total_unique_lower: int
     sample_rows: int
     removed_by_rule: dict[str, int]
     data_sha256: str
@@ -304,12 +305,17 @@ def _worker_nkjp_gz(
         )
 
 
-def _merge_results(results: list[tuple[int, set[str]]]) -> dict[str, int]:
+def _merge_results(
+    results: list[tuple[int, set[str]]],
+) -> tuple[dict[str, int], int]:
+    exact_seen: set[str] = set()
     merged: dict[str, int] = {}
     for bit, found in results:
+        exact_seen.update(found)
         for token in found:
-            merged[token] = merged.get(token, 0) | bit
-    return merged
+            key = token.lower()
+            merged[key] = merged.get(key, 0) | bit
+    return merged, len(exact_seen)
 
 
 def _build_tasks(
@@ -429,7 +435,10 @@ def _run_task(task: tuple[object, ...]) -> tuple[int, set[str]]:
     raise ValueError(msg)
 
 
-def _collect_items(cfg: StageConfig, workers: int) -> dict[str, int]:
+def _collect_items(
+    cfg: StageConfig,
+    workers: int,
+) -> tuple[dict[str, int], int]:
     tasks = _build_tasks(cfg, workers)
     if workers <= 1:
         return _merge_results([_run_task(task) for task in tasks])
@@ -451,10 +460,9 @@ def compute_sha256(file_path: Path) -> str:
 
 
 def _format_row(item: str, mask: int) -> str:
-    lower = item.lower()
     count = mask.bit_count()
     return (
-        f"{item}\t{lower}\t"
+        f"{item}\t"
         f"{1 if mask & BIT_MORPHYNET else 0}\t"
         f"{1 if mask & BIT_METAMORPHOSIS else 0}\t"
         f"{1 if mask & BIT_SGJP else 0}\t"
@@ -531,7 +539,7 @@ def build_vocabulary_stage(
     worker_count = (
         max(1, workers) if workers is not None else max(1, os.cpu_count() or 1)
     )
-    items = _collect_items(cfg, worker_count)
+    items, total_exact_case = _collect_items(cfg, worker_count)
 
     cfg.output_dir.mkdir(parents=True, exist_ok=True)
     data_path = cfg.output_dir / cfg.output_filename
@@ -540,7 +548,6 @@ def build_vocabulary_stage(
 
     columns = [
         cfg.item_column,
-        f"{cfg.item_column}_lower",
         "in_morphynet",
         "in_metamorphosis",
         "in_sgjp",
@@ -550,11 +557,9 @@ def build_vocabulary_stage(
     ]
     header_line = "\t".join(columns) + "\n"
 
-    ordered_all = sorted(
-        items.items(),
-        key=lambda pair: (pair[0].lower(), pair[0]),
-    )
+    ordered_all = sorted(items.items())
     total_before_filter = len(ordered_all)
+    case_variants_merged = total_exact_case - total_before_filter
     ordered, removed_by_rule, rule_summaries = _apply_filters(
         ordered_all,
         cfg,
@@ -565,7 +570,6 @@ def build_vocabulary_stage(
     per_source: Counter[str] = Counter()
     by_source_count: Counter[int] = Counter()
     by_combination: Counter[int] = Counter()
-    lower_set: set[str] = set()
     sample_rows = 0
 
     with (
@@ -575,7 +579,6 @@ def build_vocabulary_stage(
         data_out.write(header_line)
         sample_out.write(header_line)
         for item, mask in ordered:
-            lower_set.add(item.lower())
             count = mask.bit_count()
             by_source_count[count] += 1
             by_combination[mask] += 1
@@ -595,6 +598,7 @@ def build_vocabulary_stage(
     summary: dict[str, object] = {
         "stage": cfg.stage_name,
         "mode": cfg.mode,
+        "case_normalization": "lowercase",
         "description": cfg.description,
         "output_file": {
             "path": data_path.name,
@@ -617,10 +621,11 @@ def build_vocabulary_stage(
             "sha256": sample_sha256,
         },
         "stats": {
+            "total_exact_case": total_exact_case,
+            "case_variants_merged": case_variants_merged,
             "total_before_filter": total_before_filter,
             "total_removed_unique": total_removed,
             "total_unique": len(ordered),
-            "total_unique_lower": len(lower_set),
             "per_source": {name: per_source[name] for name, _ in SOURCE_BITS},
             "by_source_count": {
                 str(k): by_source_count[k] for k in sorted(by_source_count)
@@ -647,10 +652,11 @@ def build_vocabulary_stage(
         data_path=data_path,
         sample_path=sample_path,
         summary_path=summary_path,
+        total_exact_case=total_exact_case,
+        case_variants_merged=case_variants_merged,
         total_before_filter=total_before_filter,
         total_removed=total_removed,
         total_unique=len(ordered),
-        total_unique_lower=len(lower_set),
         sample_rows=sample_rows,
         removed_by_rule=removed_by_rule,
         data_sha256=data_sha256,

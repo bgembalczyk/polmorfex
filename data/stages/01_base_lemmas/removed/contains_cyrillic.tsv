@@ -1,4 +1,4 @@
-lemma	lemma_lower	in_morphynet	in_metamorphosis	in_sgjp	in_polimorf	in_nkjp1m	source_count
-*kъrčь	*kъrčь	1	0	0	0	0	1
-*sъnǫti	*sъnǫti	1	0	0	0	0	1
-*sъpnǫti	*sъpnǫti	1	0	0	0	0	1
+lemma	in_morphynet	in_metamorphosis	in_sgjp	in_polimorf	in_nkjp1m	source_count
+*kъrčь	1	0	0	0	0	1
+*sъnǫti	1	0	0	0	0	1
+*sъpnǫti	1	0	0	0	0	1

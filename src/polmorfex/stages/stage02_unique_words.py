@@ -27,8 +27,9 @@ def build_stage02(
     cfg = StageConfig(
         stage_name="02_unique_words",
         description=(
-            "All unique alphabetic words (inflected forms and base lemmas, "
-            "exact case) collected across all 5 imported Polish datasets."
+            "All unique lowercase alphabetic words (inflected forms and base "
+            "lemmas, case variants merged) collected across all 5 imported "
+            "Polish datasets."
         ),
         mode="words",
         item_column="word",
@@ -48,7 +49,8 @@ def main() -> None:
         f"Stage 02 complete in {result.elapsed_seconds:.2f}s "
         f"({result.workers} workers): "
         f"{result.total_unique} unique words "
-        f"({result.total_unique_lower} lowercase) -> {result.data_path}\n"
+        f"(merged {result.case_variants_merged} case variants, "
+        f"removed {result.total_removed}) -> {result.data_path}\n"
         f"Sample ({result.sample_rows} rows) -> {result.sample_path}\n"
         f"Summary -> {result.summary_path}\n"
     )
