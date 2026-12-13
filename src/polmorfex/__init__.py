@@ -122,8 +122,8 @@ def _build_parser() -> argparse.ArgumentParser:
     graphs = subparsers.add_parser(
         "graphs",
         help=(
-            "Build interactive directed graphs with NetworkX + Bokeh "
-            "(export HTML or launch Bokeh Server with --serve)."
+            "Build interactive directed graphs with rustworkx, HoloViews, "
+            "and Datashader (export HTML or serve dynamically with --serve)."
         ),
     )
     graphs.add_argument(
@@ -171,13 +171,13 @@ def _build_parser() -> argparse.ArgumentParser:
     graphs.add_argument(
         "--serve",
         action="store_true",
-        help="Launch an interactive Bokeh Server web app for all words.",
+        help="Launch a live HoloViz Panel app with dynamic Datashader zoom.",
     )
     graphs.add_argument(
         "--port",
         type=int,
         default=DEFAULT_SERVER_PORT,
-        help="Port for Bokeh Server when --serve is passed.",
+        help="Port for HoloViz Panel server when --serve is passed.",
     )
     return parser
 
@@ -238,7 +238,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     if args.command == "graphs":
         if args.serve:
             sys.stdout.write(
-                f"Starting Bokeh Server on http://localhost:{args.port}/ ...\n"
+                "Starting HoloViz Panel on "
+                f"http://localhost:{args.port}/ ...\n"
             )
             serve_stage02_graphs(args.stage02_dir, port=args.port)
             return

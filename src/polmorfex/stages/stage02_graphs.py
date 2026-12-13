@@ -1,51 +1,39 @@
-"""Interactive directed graphs built with NetworkX and Bokeh."""
+"""Directed graphs built with rustworkx, HoloViews, and Datashader."""
 
+import math
 import time
 from collections import Counter, defaultdict, deque
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-import networkx as nx
-from bokeh.application import Application
-from bokeh.application.handlers.function import FunctionHandler
-from bokeh.io import save
-from bokeh.layouts import column, row
-from bokeh.models import (
-    ColumnDataSource,
-    HoverTool,
-    MultiLine,
-    NodesAndLinkedEdges,
-    Scatter,
-    TabPanel,
-    Tabs,
-)
-from bokeh.models.annotations import Arrow, LabelSet, VeeHead
-from bokeh.models.widgets import (
-    DataTable,
-    RadioButtonGroup,
-    Select,
-    TableColumn,
-    TextInput,
-)
-from bokeh.plotting import figure, from_networkx
+import holoviews as hv
+import pandas as pd
+import rustworkx as rx
 from bokeh.resources import CDN, INLINE
-from bokeh.server.server import Server
+from datashader.layout import forceatlas2_layout
+from holoviews.operation.datashader import datashade, dynspread
+from panel import (
+    Column,
+    Row,
+    Tabs,
+    bind,
+    serve,
+    widgets,
+)
+from panel import (
+    extension as panel_extension,
+)
 
 from polmorfex.stages.stage02_word_relations import (
     DEFAULT_OUTPUT_DIR as DEFAULT_STAGE02_DIR,
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
     from pathlib import Path
 
-    from bokeh.document import Document
-    from bokeh.models.layouts import Row
-    from bokeh.models.plots import Plot
-
 DEFAULT_GRAPHS_DIR = DEFAULT_STAGE02_DIR / "graphs"
-DEFAULT_TOP_DERIV_TABS = 25
-DEFAULT_TOP_INFL_MULTILEVEL = 20
+DEFAULT_TOP_DERIV_TABS = 20
+DEFAULT_TOP_INFL_MULTILEVEL = 15
 DEFAULT_TOP_INFL_PARADIGMS = 5
 DEFAULT_SERVER_PORT = 5006
 
@@ -53,12 +41,17 @@ _SOURCE_SHORT: tuple[str, ...] = ("meta", "sgjp", "polimorf", "nkjp1m")
 _MIN_MULTI_PARENTS = 2
 _MAX_TITLE_ROOTS = 3
 _MAX_EDGE_LABELS = 140
-_ARROW_STEM_START = 0.14
-_ARROW_BACKOFF = 0.06
-_ARROW_HEAD_SIZE = 9
-_GRAPH_WIDTH = 940
+_MAX_OVERVIEW_HOVER_NODES = 1200
+_TWO_NODE_COMP = 2
+_GRAPH_WIDTH = 920
 _GRAPH_HEIGHT = 640
+_OVERVIEW_WIDTH = 1280
+_OVERVIEW_HEIGHT = 760
 _TABLE_WIDTH = 420
+_TILE_SPACING = 3.2
+_SPRING_ITERS_OVERVIEW = 25
+_SPRING_ITERS_DETAIL = 60
+_FA2_ITERS = 40
 
 _POS_COLORS: dict[str, str] = {
     "N": "#2563eb",
@@ -70,8 +63,27 @@ _POS_COLORS: dict[str, str] = {
 
 
 @dataclass(frozen=True, slots=True)
+class DerivNode:
+    """Node payload in the derivations ``rustworkx.PyDiGraph``."""
+
+    word: str
+    pos: str
+
+
+@dataclass(frozen=True, slots=True)
+class DerivEdge:
+    """Edge payload in the derivations ``rustworkx.PyDiGraph``."""
+
+    morpheme: str
+    affix_type: str
+    source_pos: str
+    target_pos: str
+    sources: str
+
+
+@dataclass(frozen=True, slots=True)
 class GraphBuildOptions:
-    """Parameters controlling Bokeh directed-graph generation."""
+    """Parameters controlling Stage 02 directed-graph generation."""
 
     stage02_dir: Path = DEFAULT_STAGE02_DIR
     output_dir: Path = DEFAULT_GRAPHS_DIR
@@ -84,7 +96,7 @@ class GraphBuildOptions:
 
 @dataclass(frozen=True, slots=True)
 class Stage02GraphsResult:
-    """Summary of generated Bokeh directed-graph HTML files."""
+    """Summary of exported rustworkx + HoloViews + Datashader graphs."""
 
     derivations_html: Path
     inflections_html: Path
@@ -97,429 +109,517 @@ class Stage02GraphsResult:
 
 
 @dataclass(frozen=True, slots=True)
-class _ComponentEntry:
-    """Selected directed subgraph with display title and metadata."""
+class _DerivEntry:
+    """Selected derivational component ready for HoloViews rendering."""
 
     title: str
     subtitle: str
-    graph: nx.DiGraph[str]
-    mode: str
+    graph: rx.PyDiGraph[DerivNode, DerivEdge]
     has_cycle: bool
 
 
-def build_derivations_digraph(tsv_path: Path) -> nx.DiGraph[str]:
-    """Build a directed NetworkX graph ``base_lemma -> word``."""
-    graph: nx.DiGraph[str] = nx.DiGraph()
+@dataclass(frozen=True, slots=True)
+class _InflEntry:
+    """Selected inflectional component ready for HoloViews rendering."""
+
+    title: str
+    subtitle: str
+    graph: rx.PyDiGraph[str, str]
+    has_cycle: bool
+
+
+def _init_holoviz() -> None:
+    hv.extension("bokeh")
+    panel_extension()
+
+
+def build_derivations_digraph(
+    tsv_path: Path,
+) -> rx.PyDiGraph[DerivNode, DerivEdge]:
+    """Build a ``rustworkx.PyDiGraph`` (``base_lemma -> word``)."""
+    graph: rx.PyDiGraph[DerivNode, DerivEdge] = rx.PyDiGraph()
+    node_idx: dict[str, int] = {}
     with tsv_path.open("r", encoding="utf-8") as handle:
         handle.readline()
         for line in handle:
             word, lemma, morph, atype, src_pos, tgt_pos, sources = line.rstrip(
                 "\r\n"
             ).split("\t")
-            if lemma not in graph:
-                graph.add_node(lemma, pos=src_pos)
-            if word not in graph:
-                graph.add_node(word, pos=tgt_pos)
+            src_id = node_idx.get(lemma)
+            if src_id is None:
+                src_id = graph.add_node(DerivNode(word=lemma, pos=src_pos))
+                node_idx[lemma] = src_id
+            tgt_id = node_idx.get(word)
+            if tgt_id is None:
+                tgt_id = graph.add_node(DerivNode(word=word, pos=tgt_pos))
+                node_idx[word] = tgt_id
             else:
-                graph.nodes[word]["pos"] = tgt_pos
+                graph[tgt_id] = DerivNode(word=word, pos=tgt_pos)
             graph.add_edge(
-                lemma,
-                word,
-                morpheme=morph,
-                affix_type=atype,
-                source_pos=src_pos,
-                target_pos=tgt_pos,
-                sources=sources,
+                src_id,
+                tgt_id,
+                DerivEdge(
+                    morpheme=morph,
+                    affix_type=atype,
+                    source_pos=src_pos,
+                    target_pos=tgt_pos,
+                    sources=sources,
+                ),
             )
     return graph
 
 
-def _cycle_edges(subgraph: nx.DiGraph[str]) -> set[tuple[str, str]]:
-    edges: set[tuple[str, str]] = set()
-    for cycle in nx.simple_cycles(subgraph):
+def _cycle_edges_rx[N, E](
+    graph: rx.PyDiGraph[N, E],
+) -> set[tuple[int, int]]:
+    edges: set[tuple[int, int]] = set()
+    for cycle in rx.simple_cycles(graph):
         size = len(cycle)
         for idx, node in enumerate(cycle):
             edges.add((node, cycle[(idx + 1) % size]))
     return edges
 
 
-def _assign_hierarchy_layers(graph: nx.DiGraph[str]) -> None:
-    roots = [n for n in graph.nodes if graph.in_degree(n) == 0]
+def _hierarchical_layout_rx[N, E](
+    graph: rx.PyDiGraph[N, E],
+) -> dict[int, tuple[float, float]]:
+    nodes = list(graph.node_indices())
+    roots = [n for n in nodes if graph.in_degree(n) == 0]
     if not roots:
-        roots = sorted(
-            graph.nodes,
-            key=lambda n: (-int(graph.out_degree(n)), n),
-        )[:1]
-    layers: dict[str, int] = dict.fromkeys(roots, 0)
-    queue: deque[str] = deque(roots)
+        roots = sorted(nodes, key=lambda n: -graph.out_degree(n))[:1]
+
+    layers: dict[int, int] = dict.fromkeys(roots, 0)
+    queue: deque[int] = deque(roots)
     while queue:
         cur = queue.popleft()
-        next_layer = layers[cur] + 1
-        for nxt in graph.successors(cur):
+        nxt_layer = layers[cur] + 1
+        for nxt in graph.successor_indices(cur):
             if nxt not in layers:
-                layers[nxt] = next_layer
+                layers[nxt] = nxt_layer
                 queue.append(nxt)
-    for node in graph.nodes:
-        graph.nodes[node]["layer"] = layers.get(node, 0)
+
+    by_layer: dict[int, list[int]] = defaultdict(list)
+    for node in nodes:
+        by_layer[layers.get(node, 0)].append(node)
+
+    coords: dict[int, tuple[float, float]] = {}
+    max_layer = max(by_layer) if by_layer else 0
+    for layer_idx, members in by_layer.items():
+        x_val = (layer_idx / max(1, max_layer)) * 2.0 - 1.0
+        count = len(members)
+        for rank, node in enumerate(members):
+            y_val = (
+                0.0 if count == 1 else 1.0 - (2.0 * rank / max(1, count - 1))
+            )
+            coords[node] = (x_val, y_val)
+    return coords
 
 
-def _compute_layout(
-    graph: nx.DiGraph[str],
+def _compute_rx_layout[N, E](
+    graph: rx.PyDiGraph[N, E],
     layout_name: str,
-) -> dict[int | str, Sequence[float]]:
+) -> dict[int, tuple[float, float]]:
     if layout_name == "hierarchical-lr":
-        _assign_hierarchy_layers(graph)
-        raw = nx.multipartite_layout(
+        return _hierarchical_layout_rx(graph)
+    if layout_name == "forceatlas2":
+        nodes = list(graph.node_indices())
+        edges = list(graph.edge_list())
+        seed_pos = rx.spring_layout(
             graph,
-            subset_key="layer",
-            align="vertical",
+            seed=42,
+            num_iter=_SPRING_ITERS_OVERVIEW,
         )
-        return {n: (float(xy[0]), float(xy[1])) for n, xy in raw.items()}
-    if layout_name == "hierarchical-td":
-        _assign_hierarchy_layers(graph)
-        raw = nx.multipartite_layout(
-            graph,
-            subset_key="layer",
-            align="horizontal",
+        nodes_df = pd.DataFrame(
+            {
+                "name": nodes,
+                "x": [float(seed_pos[n][0]) for n in nodes],
+                "y": [float(seed_pos[n][1]) for n in nodes],
+            }
         )
-        return {n: (float(xy[0]), -float(xy[1])) for n, xy in raw.items()}
-    if layout_name == "circular":
-        raw = nx.circular_layout(graph)
-        return {n: (float(xy[0]), float(xy[1])) for n, xy in raw.items()}
-    raw = nx.spring_layout(graph, seed=42)
-    return {n: (float(xy[0]), float(xy[1])) for n, xy in raw.items()}
+        edges_df = pd.DataFrame(
+            {
+                "source": [u for u, _ in edges],
+                "target": [v for _, v in edges],
+            }
+        )
+        fa_df = forceatlas2_layout(
+            nodes_df,
+            edges_df,
+            iterations=_FA2_ITERS,
+            seed=42,
+        )
+        return {
+            int(row_name): (float(row_x), float(row_y))
+            for row_name, row_x, row_y in zip(
+                fa_df["name"].tolist(),
+                fa_df["x"].tolist(),
+                fa_df["y"].tolist(),
+                strict=True,
+            )
+        }
+    raw = rx.spring_layout(graph, seed=42, num_iter=_SPRING_ITERS_DETAIL)
+    return {n: (float(raw[n][0]), float(raw[n][1])) for n in raw}
 
 
-def _annotate_derivation_graph(
-    subgraph: nx.DiGraph[str],
-) -> tuple[nx.DiGraph[str], bool]:
-    styled: nx.DiGraph[str] = subgraph.copy()
-    cyc_edges = _cycle_edges(styled)
+def _tiled_overview_layout[N, E](
+    graph: rx.PyDiGraph[N, E],
+    comps: list[set[int]],
+) -> dict[int, tuple[float, float]]:
+    cols = max(1, math.ceil(math.sqrt(len(comps))))
+    coords: dict[int, tuple[float, float]] = {}
+    for comp_idx, comp in enumerate(comps):
+        cx = (comp_idx % cols) * _TILE_SPACING
+        cy = -(comp_idx // cols) * _TILE_SPACING
+        ordered = sorted(comp)
+        if len(ordered) == _TWO_NODE_COMP:
+            coords[ordered[0]] = (cx - 0.65, cy)
+            coords[ordered[1]] = (cx + 0.65, cy)
+        else:
+            sub = graph.subgraph(ordered)
+            pos = rx.spring_layout(
+                sub,
+                seed=42,
+                num_iter=_SPRING_ITERS_OVERVIEW,
+            )
+            for local_i, orig_i in enumerate(ordered):
+                coords[orig_i] = (
+                    cx + float(pos[local_i][0]),
+                    cy + float(pos[local_i][1]),
+                )
+    return coords
+
+
+def _deriv_frames(
+    graph: rx.PyDiGraph[DerivNode, DerivEdge],
+    coords: dict[int, tuple[float, float]],
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    cyc_edges = _cycle_edges_rx(graph)
     cyc_nodes = {u for edge in cyc_edges for u in edge}
-    for node in styled.nodes:
-        pos = str(styled.nodes[node].get("pos", "U"))
-        in_deg = int(styled.in_degree(node))
-        out_deg = int(styled.out_degree(node))
-        is_root = in_deg == 0
+    node_ids = list(graph.node_indices())
+
+    n_rows: list[dict[str, object]] = []
+    for nid in node_ids:
+        payload = graph[nid]
+        in_d = graph.in_degree(nid)
+        out_d = graph.out_degree(nid)
         role = (
             "root"
-            if is_root
-            else ("multi-parent" if in_deg >= _MIN_MULTI_PARENTS else "node")
+            if in_d == 0
+            else ("multi-parent" if in_d >= _MIN_MULTI_PARENTS else "node")
         )
-        border = "#ef4444" if node in cyc_nodes else "#0f172a"
-        if in_deg >= _MIN_MULTI_PARENTS and node not in cyc_nodes:
-            border = "#eab308"
-        styled.nodes[node]["color"] = _POS_COLORS.get(pos, "#64748b")
-        styled.nodes[node]["border"] = border
-        styled.nodes[node]["size"] = 20 if is_root else 14
-        styled.nodes[node]["role"] = role
-        styled.nodes[node]["in_deg"] = in_deg
-        styled.nodes[node]["out_deg"] = out_deg
-        styled.nodes[node]["pos_tag"] = pos
+        color = (
+            "#ef4444"
+            if nid in cyc_nodes
+            else _POS_COLORS.get(payload.pos, "#64748b")
+        )
+        n_rows.append(
+            {
+                "x": coords[nid][0],
+                "y": coords[nid][1],
+                "index": nid,
+                "word": payload.word,
+                "pos": payload.pos,
+                "role": role,
+                "in_deg": in_d,
+                "out_deg": out_d,
+                "color": color,
+                "size": 16 if in_d == 0 else 11,
+            }
+        )
 
-    for src, tgt, attrs in styled.edges(data=True):
-        atype = str(attrs["affix_type"])
-        morph = str(attrs["morpheme"])
-        label = f"-{morph}" if atype == "suffix" else f"{morph}-"
+    e_rows: list[dict[str, object]] = []
+    mid_rows: list[dict[str, object]] = []
+    for src, tgt, edge in graph.weighted_edge_list():
+        lbl = (
+            f"-{edge.morpheme}"
+            if edge.affix_type == "suffix"
+            else f"{edge.morpheme}-"
+        )
         in_cyc = (src, tgt) in cyc_edges
-        attrs["edge_label"] = label
-        attrs["color"] = (
+        color = (
             "#ef4444"
             if in_cyc
-            else ("#2563eb" if atype == "suffix" else "#d97706")
+            else ("#2563eb" if edge.affix_type == "suffix" else "#d97706")
         )
-        attrs["width"] = 2.5 if in_cyc else 1.5
-        attrs["in_cycle"] = "yes" if in_cyc else "no"
-    return styled, bool(cyc_edges)
+        e_rows.append(
+            {
+                "source": src,
+                "target": tgt,
+                "base_lemma": graph[src].word,
+                "word": graph[tgt].word,
+                "morpheme": lbl,
+                "pos": f"{edge.source_pos}→{edge.target_pos}",
+                "color": color,
+            }
+        )
+        mid_rows.append(
+            {
+                "x": (coords[src][0] + coords[tgt][0]) / 2.0,
+                "y": (coords[src][1] + coords[tgt][1]) / 2.0,
+                "label": lbl,
+            }
+        )
+    return pd.DataFrame(n_rows), pd.DataFrame(e_rows), pd.DataFrame(mid_rows)
 
 
-def _annotate_inflection_graph(
-    subgraph: nx.DiGraph[str],
-) -> tuple[nx.DiGraph[str], bool]:
-    styled: nx.DiGraph[str] = subgraph.copy()
-    cyc_edges = _cycle_edges(styled)
+def _infl_frames(
+    graph: rx.PyDiGraph[str, str],
+    coords: dict[int, tuple[float, float]],
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    cyc_edges = _cycle_edges_rx(graph)
     cyc_nodes = {u for edge in cyc_edges for u in edge}
-    for node in styled.nodes:
-        in_deg = int(styled.in_degree(node))
-        out_deg = int(styled.out_degree(node))
-        in_cyc = node in cyc_nodes
-        if in_cyc:
-            color, border, role, size = "#dc2626", "#7f1d1d", "cycle", 20
-        elif in_deg > 0 and out_deg > 0:
-            color, border, role, size = "#d97706", "#78350f", "bridge", 19
-        elif out_deg > 0:
-            color, border, role, size = "#2563eb", "#1e3a8a", "base lemma", 18
-        else:
-            color, border, role, size = "#64748b", "#334155", "form", 11
-        styled.nodes[node]["color"] = color
-        styled.nodes[node]["border"] = border
-        styled.nodes[node]["size"] = size
-        styled.nodes[node]["role"] = role
-        styled.nodes[node]["in_deg"] = in_deg
-        styled.nodes[node]["out_deg"] = out_deg
-        styled.nodes[node]["pos_tag"] = role
+    node_ids = list(graph.node_indices())
 
-    for src, tgt, attrs in styled.edges(data=True):
+    n_rows: list[dict[str, object]] = []
+    for nid in node_ids:
+        in_d = graph.in_degree(nid)
+        out_d = graph.out_degree(nid)
+        if nid in cyc_nodes:
+            role, color, size = "cycle", "#dc2626", 16
+        elif in_d > 0 and out_d > 0:
+            role, color, size = "bridge", "#d97706", 15
+        elif out_d > 0:
+            role, color, size = "base lemma", "#2563eb", 15
+        else:
+            role, color, size = "form", "#64748b", 9
+        n_rows.append(
+            {
+                "x": coords[nid][0],
+                "y": coords[nid][1],
+                "index": nid,
+                "word": graph[nid],
+                "role": role,
+                "in_deg": in_d,
+                "out_deg": out_d,
+                "color": color,
+                "size": size,
+            }
+        )
+
+    e_rows: list[dict[str, object]] = []
+    for src, tgt, srcs in graph.weighted_edge_list():
         in_cyc = (src, tgt) in cyc_edges
-        is_bridge = styled.out_degree(tgt) > 0
-        attrs["edge_label"] = ""
-        attrs["color"] = (
+        is_bridge = graph.out_degree(tgt) > 0
+        color = (
             "#dc2626" if in_cyc else ("#d97706" if is_bridge else "#94a3b8")
         )
-        attrs["width"] = 2.6 if (in_cyc or is_bridge) else 1.1
-        attrs["in_cycle"] = "yes" if in_cyc else "no"
-    return styled, bool(cyc_edges)
-
-
-def _build_edge_table(graph: nx.DiGraph[str], mode: str) -> DataTable:
-    if mode == "derivations":
-        rows = sorted(graph.edges(data=True))
-        source = ColumnDataSource(
-            data={
-                "base_lemma": [u for u, _, _ in rows],
-                "word": [v for _, v, _ in rows],
-                "morpheme": [str(a["edge_label"]) for _, _, a in rows],
-                "pos": [
-                    f"{a['source_pos']}→{a['target_pos']}" for _, _, a in rows
-                ],
+        e_rows.append(
+            {
+                "source": src,
+                "target": tgt,
+                "base_lemma": graph[src],
+                "word": graph[tgt],
+                "sources": srcs,
+                "cycle": "yes" if in_cyc else "no",
+                "color": color,
             }
         )
-        columns = [
-            TableColumn(field="base_lemma", title="Base lemma"),
-            TableColumn(field="word", title="Derived word"),
-            TableColumn(field="morpheme", title="Morpheme", width=85),
-            TableColumn(field="pos", title="POS", width=65),
-        ]
-    else:
-        rows = sorted(graph.edges(data=True))
-        source = ColumnDataSource(
-            data={
-                "base_lemma": [u for u, _, _ in rows],
-                "word": [v for _, v, _ in rows],
-                "sources": [str(a["sources"]) for _, _, a in rows],
-                "cycle": [str(a["in_cycle"]) for _, _, a in rows],
-            }
-        )
-        columns = [
-            TableColumn(field="base_lemma", title="Base lemma"),
-            TableColumn(field="word", title="Inflected form"),
-            TableColumn(field="sources", title="Sources"),
-            TableColumn(field="cycle", title="Cycle", width=55),
-        ]
-    return DataTable(
-        source=source,
-        columns=columns,
-        width=_TABLE_WIDTH,
-        height=_GRAPH_HEIGHT,
-        index_position=None,
-        sortable=True,
-    )
+    return pd.DataFrame(n_rows), pd.DataFrame(e_rows)
 
 
-def _add_arrows_and_labels(
-    plot: Plot,
-    graph: nx.DiGraph[str],
-    pos: dict[int | str, Sequence[float]],
-    mode: str,
-) -> None:
-    xs_start: list[float] = []
-    ys_start: list[float] = []
-    xs_end: list[float] = []
-    ys_end: list[float] = []
-    mid_x: list[float] = []
-    mid_y: list[float] = []
-    mid_lbl: list[str] = []
-
-    for src, tgt, attrs in graph.edges(data=True):
-        x0, y0 = float(pos[src][0]), float(pos[src][1])
-        x1, y1 = float(pos[tgt][0]), float(pos[tgt][1])
-        dx, dy = x1 - x0, y1 - y0
-        xs_start.append(x1 - dx * _ARROW_STEM_START)
-        ys_start.append(y1 - dy * _ARROW_STEM_START)
-        xs_end.append(x1 - dx * _ARROW_BACKOFF)
-        ys_end.append(y1 - dy * _ARROW_BACKOFF)
-        if mode == "derivations":
-            mid_x.append((x0 + x1) / 2.0)
-            mid_y.append((y0 + y1) / 2.0)
-            mid_lbl.append(str(attrs.get("edge_label", "")))
-
-    arrow_src = ColumnDataSource(
-        data={
-            "xs": xs_start,
-            "ys": ys_start,
-            "xe": xs_end,
-            "ye": ys_end,
-        }
-    )
-    plot.add_layout(
-        Arrow(
-            end=VeeHead(
-                size=_ARROW_HEAD_SIZE,
-                fill_color="#334155",
-                line_color="#334155",
-            ),
-            x_start="xs",
-            y_start="ys",
-            x_end="xe",
-            y_end="ye",
-            source=arrow_src,
-        )
-    )
-
-    node_list = list(graph.nodes)
-    label_src = ColumnDataSource(
-        data={
-            "x": [float(pos[n][0]) for n in node_list],
-            "y": [float(pos[n][1]) for n in node_list],
-            "text": node_list,
-        }
-    )
-    plot.add_layout(
-        LabelSet(
-            x="x",
-            y="y",
-            text="text",
-            source=label_src,
-            y_offset=9,
-            text_align="center",
-            text_font_size="10px",
-            text_color="#0f172a",
-        )
-    )
-
-    if mode == "derivations" and len(mid_lbl) <= _MAX_EDGE_LABELS:
-        edge_lbl_src = ColumnDataSource(
-            data={"x": mid_x, "y": mid_y, "text": mid_lbl}
-        )
-        plot.add_layout(
-            LabelSet(
-                x="x",
-                y="y",
-                text="text",
-                source=edge_lbl_src,
-                text_align="center",
-                text_font_size="9px",
-                text_color="#475569",
-            )
-        )
-
-
-def build_bokeh_component_view(
-    entry: _ComponentEntry,
+def _render_deriv_component(
+    entry: _DerivEntry,
     *,
     layout_name: str = "hierarchical-lr",
 ) -> Row:
-    """Build a Bokeh figure and DataTable for one directed component."""
-    pos = _compute_layout(entry.graph, layout_name)
-    plot = figure(
+    coords = _compute_rx_layout(entry.graph, layout_name)
+    nodes_df, edges_df, mid_df = _deriv_frames(entry.graph, coords)
+    nodes = hv.Nodes(
+        nodes_df,
+        kdims=["x", "y", "index"],
+        vdims=["word", "pos", "role", "in_deg", "out_deg", "color", "size"],
+    )
+    hv_graph = hv.Graph(
+        (edges_df, nodes),
+        kdims=["source", "target"],
+        vdims=["morpheme", "pos", "color"],
+    ).opts(
         title=f"{entry.title} — {entry.subtitle}",
+        directed=True,
+        arrowhead_length=0.035,
+        node_color="color",
+        node_size="size",
+        edge_color="color",
+        edge_line_width=1.8,
+        edge_alpha=0.8,
+        inspection_policy="nodes",
+        selection_policy="nodes",
+        tools=["hover", "tap"],
+        active_tools=["wheel_zoom"],
+        xaxis=None,
+        yaxis=None,
         width=_GRAPH_WIDTH,
         height=_GRAPH_HEIGHT,
-        tools="pan,wheel_zoom,box_zoom,tap,reset,save",
-        active_scroll="wheel_zoom",
     )
-    plot.axis.visible = False
-    plot.grid.visible = False
+    node_labels = hv.Labels(
+        nodes_df,
+        kdims=["x", "y"],
+        vdims=["word"],
+    ).opts(yoffset=0.06, text_font_size="8.5pt", text_color="#0f172a")
+    overlay = hv_graph * node_labels
+    if len(mid_df) <= _MAX_EDGE_LABELS:
+        edge_labels = hv.Labels(
+            mid_df,
+            kdims=["x", "y"],
+            vdims=["label"],
+        ).opts(text_font_size="7.5pt", text_color="#475569")
+        overlay = overlay * edge_labels
 
-    renderer = from_networkx(entry.graph, pos)
-    renderer.node_renderer.glyph = Scatter(
-        size="size",
-        fill_color="color",
-        line_color="border",
-        line_width=2,
-    )
-    renderer.node_renderer.selection_glyph = Scatter(
-        size="size",
-        fill_color="#facc15",
-        line_color="#0f172a",
-        line_width=3,
-    )
-    renderer.node_renderer.hover_glyph = Scatter(
-        size="size",
-        fill_color="#38bdf8",
-        line_color="#0f172a",
-        line_width=2.5,
-    )
-    renderer.edge_renderer.glyph = MultiLine(
-        line_color="color",
-        line_alpha=0.75,
-        line_width="width",
-    )
-    renderer.edge_renderer.selection_glyph = MultiLine(
-        line_color="#1d4ed8",
-        line_width=3,
-    )
-    renderer.edge_renderer.hover_glyph = MultiLine(
-        line_color="#f59e0b",
-        line_width=3,
-    )
-    renderer.selection_policy = NodesAndLinkedEdges()
-    renderer.inspection_policy = NodesAndLinkedEdges()
-    plot.renderers.append(renderer)
-
-    plot.add_tools(
-        HoverTool(
-            renderers=[renderer.node_renderer],
-            tooltips=[
-                ("Word", "@index"),
-                ("Role", "@role"),
-                ("Tag", "@pos_tag"),
-                ("Parents (in)", "@in_deg"),
-                ("Children (out)", "@out_deg"),
-            ],
-        )
-    )
-    _add_arrows_and_labels(plot, entry.graph, pos, entry.mode)
-    table = _build_edge_table(entry.graph, entry.mode)
-    return row(plot, table)
+    table = hv.Table(
+        edges_df[["base_lemma", "word", "morpheme", "pos"]],
+        kdims=["base_lemma", "word"],
+        vdims=["morpheme", "pos"],
+    ).opts(width=_TABLE_WIDTH, height=_GRAPH_HEIGHT)
+    return Row(overlay, table)
 
 
-def _make_deriv_entry(subgraph: nx.DiGraph[str]) -> _ComponentEntry:
-    styled, has_cycle = _annotate_derivation_graph(subgraph)
-    roots = sorted(n for n in styled.nodes if styled.in_degree(n) == 0)
-    seeds = roots[:_MAX_TITLE_ROOTS] or sorted(styled.nodes)[:2]
+def _render_infl_component(
+    entry: _InflEntry,
+    *,
+    layout_name: str = "spring",
+) -> Row:
+    coords = _compute_rx_layout(entry.graph, layout_name)
+    nodes_df, edges_df = _infl_frames(entry.graph, coords)
+    nodes = hv.Nodes(
+        nodes_df,
+        kdims=["x", "y", "index"],
+        vdims=["word", "role", "in_deg", "out_deg", "color", "size"],
+    )
+    hv_graph = hv.Graph(
+        (edges_df, nodes),
+        kdims=["source", "target"],
+        vdims=["sources", "cycle", "color"],
+    ).opts(
+        title=f"{entry.title} — {entry.subtitle}",
+        directed=True,
+        arrowhead_length=0.03,
+        node_color="color",
+        node_size="size",
+        edge_color="color",
+        edge_line_width=1.5,
+        edge_alpha=0.75,
+        inspection_policy="nodes",
+        selection_policy="nodes",
+        tools=["hover", "tap"],
+        active_tools=["wheel_zoom"],
+        xaxis=None,
+        yaxis=None,
+        width=_GRAPH_WIDTH,
+        height=_GRAPH_HEIGHT,
+    )
+    node_labels = hv.Labels(
+        nodes_df,
+        kdims=["x", "y"],
+        vdims=["word"],
+    ).opts(yoffset=0.05, text_font_size="8pt", text_color="#0f172a")
+    table = hv.Table(
+        edges_df[["base_lemma", "word", "sources", "cycle"]],
+        kdims=["base_lemma", "word"],
+        vdims=["sources", "cycle"],
+    ).opts(width=_TABLE_WIDTH, height=_GRAPH_HEIGHT)
+    return Row(hv_graph * node_labels, table)
+
+
+def _build_datashader_overview(
+    nodes_df: pd.DataFrame,
+    edges_df: pd.DataFrame,
+    title: str,
+    *,
+    dynamic: bool,
+) -> hv.Overlay:
+    nodes = hv.Nodes(
+        nodes_df[["x", "y", "index"]],
+        kdims=["x", "y", "index"],
+    )
+    graph = hv.Graph(
+        (edges_df[["source", "target"]], nodes),
+        kdims=["source", "target"],
+    )
+    shaded = dynspread(
+        datashade(
+            graph,
+            cmap=["#93c5fd", "#2563eb", "#1e3a8a"],
+            width=_OVERVIEW_WIDTH,
+            height=_OVERVIEW_HEIGHT,
+            dynamic=dynamic,
+            min_alpha=90,
+        ),
+        threshold=0.5,
+        max_px=2,
+        dynamic=dynamic,
+    ).opts(
+        title=title,
+        width=_OVERVIEW_WIDTH,
+        height=_OVERVIEW_HEIGHT,
+        xaxis=None,
+        yaxis=None,
+        active_tools=["wheel_zoom"],
+    )
+    hub_df = nodes_df.nlargest(_MAX_OVERVIEW_HOVER_NODES, "out_deg")
+    hub_points = hv.Points(
+        hub_df,
+        kdims=["x", "y"],
+        vdims=["word", "role", "in_deg", "out_deg", "color"],
+    ).opts(
+        color="color",
+        size=6,
+        alpha=0.85,
+        tools=["hover"],
+    )
+    return shaded * hub_points
+
+
+def _make_deriv_entry(
+    graph: rx.PyDiGraph[DerivNode, DerivEdge],
+    comp: set[int],
+) -> _DerivEntry:
+    sub = graph.subgraph(sorted(comp))
+    cyc = _cycle_edges_rx(sub)
+    roots = sorted(
+        sub[n].word for n in sub.node_indices() if sub.in_degree(n) == 0
+    )
+    seeds = (
+        roots[:_MAX_TITLE_ROOTS]
+        or sorted(sub[n].word for n in sub.node_indices())[:2]
+    )
     title = ", ".join(seeds)
     if len(roots) > _MAX_TITLE_ROOTS:
         title += f" (+{len(roots) - _MAX_TITLE_ROOTS})"
-    if has_cycle:
+    if cyc:
         title += " [cycle]"
     subtitle = (
-        f"{styled.number_of_nodes()} nodes, "
-        f"{styled.number_of_edges()} edges, {len(roots)} root(s)"
+        f"{sub.num_nodes()} nodes, {sub.num_edges()} edges, "
+        f"{len(roots)} root(s)"
     )
-    return _ComponentEntry(
+    return _DerivEntry(
         title=title,
         subtitle=subtitle,
-        graph=styled,
-        mode="derivations",
-        has_cycle=has_cycle,
+        graph=sub,
+        has_cycle=bool(cyc),
     )
 
 
 def _select_derivation_entries(
-    graph: nx.DiGraph[str],
+    graph: rx.PyDiGraph[DerivNode, DerivEdge],
+    comps: list[set[int]],
     top_n: int,
     focus_words: tuple[str, ...],
-) -> list[_ComponentEntry]:
-    components = sorted(
-        nx.weakly_connected_components(graph),
-        key=lambda comp: (-len(comp), min(comp)),
-    )
-    selected_indices: list[int] = []
+) -> list[_DerivEntry]:
+    selected: list[int] = []
     seen: set[int] = set()
     focus_set = {w.strip().lower() for w in focus_words if w.strip()}
-    for idx, comp in enumerate(components):
-        if focus_set and (comp & focus_set):
-            selected_indices.append(idx)
-            seen.add(idx)
-    for idx in range(min(top_n, len(components))):
+    if focus_set:
+        word_to_idx = {graph[n].word: n for n in graph.node_indices()}
+        target_ids = {word_to_idx[w] for w in focus_set if w in word_to_idx}
+        for idx, comp in enumerate(comps):
+            if comp & target_ids:
+                selected.append(idx)
+                seen.add(idx)
+    for idx in range(min(top_n, len(comps))):
         if idx not in seen:
-            selected_indices.append(idx)
+            selected.append(idx)
             seen.add(idx)
-    return [
-        _make_deriv_entry(graph.subgraph(components[idx]).copy())
-        for idx in selected_indices
-    ]
+    return [_make_deriv_entry(graph, comps[idx]) for idx in selected]
 
 
 def _format_source_flags(flags: tuple[str, str, str, str]) -> str:
@@ -552,30 +652,23 @@ def _scan_inflections_index(
     return out_counts, lemma_edges
 
 
-def _find_lemma_components(
+def _build_lemma_skeleton(
     lemma_edges: list[tuple[str, str]],
-) -> list[list[str]]:
-    undir: dict[str, set[str]] = defaultdict(set)
+) -> tuple[rx.PyDiGraph[str, str], list[set[int]]]:
+    skel: rx.PyDiGraph[str, str] = rx.PyDiGraph()
+    idx_of: dict[str, int] = {}
     for src, tgt in lemma_edges:
-        undir[src].add(tgt)
-        undir[tgt].add(src)
-    visited: set[str] = set()
-    comps: list[list[str]] = []
-    for node in sorted(undir):
-        if node in visited:
-            continue
-        queue: deque[str] = deque([node])
-        visited.add(node)
-        comp: list[str] = []
-        while queue:
-            cur = queue.popleft()
-            comp.append(cur)
-            for nxt in undir[cur]:
-                if nxt not in visited:
-                    visited.add(nxt)
-                    queue.append(nxt)
-        comps.append(comp)
-    return comps
+        s_id = idx_of.get(src)
+        if s_id is None:
+            s_id = skel.add_node(src)
+            idx_of[src] = s_id
+        t_id = idx_of.get(tgt)
+        if t_id is None:
+            t_id = skel.add_node(tgt)
+            idx_of[tgt] = t_id
+        skel.add_edge(s_id, t_id, "bridge")
+    comps = [set(c) for c in rx.weakly_connected_components(skel)]
+    return skel, comps
 
 
 def _resolve_focus_lemmas(
@@ -585,14 +678,14 @@ def _resolve_focus_lemmas(
 ) -> list[str]:
     if not focus_set:
         return []
-    focus_lemmas = set(focus_set & known_lemmas)
+    found = set(focus_set & known_lemmas)
     with tsv_path.open("r", encoding="utf-8") as handle:
         handle.readline()
         for line in handle:
             word, lemma, *_ = line.rstrip("\r\n").split("\t")
             if word in focus_set:
-                focus_lemmas.add(lemma)
-    return sorted(focus_lemmas)
+                found.add(lemma)
+    return sorted(found)
 
 
 def _collect_edges_for_lemmas(
@@ -612,64 +705,72 @@ def _collect_edges_for_lemmas(
 
 
 def _make_infl_entry(
-    subgraph: nx.DiGraph[str],
+    edges_by_lemma: dict[str, list[tuple[str, str]]],
+    group: set[str],
     category: str,
-) -> _ComponentEntry:
-    styled, has_cycle = _annotate_inflection_graph(subgraph)
-    lemmas = sorted(n for n in styled.nodes if styled.out_degree(n) > 0)
+) -> _InflEntry | None:
+    sub: rx.PyDiGraph[str, str] = rx.PyDiGraph()
+    idx_of: dict[str, int] = {}
+    for lemma in sorted(group):
+        for word, srcs in edges_by_lemma.get(lemma, ()):
+            s_id = idx_of.get(lemma)
+            if s_id is None:
+                s_id = sub.add_node(lemma)
+                idx_of[lemma] = s_id
+            t_id = idx_of.get(word)
+            if t_id is None:
+                t_id = sub.add_node(word)
+                idx_of[word] = t_id
+            sub.add_edge(s_id, t_id, srcs)
+    if sub.num_edges() == 0:
+        return None
+    cyc = _cycle_edges_rx(sub)
+    lemmas = sorted(
+        sub[n] for n in sub.node_indices() if sub.out_degree(n) > 0
+    )
     roots = sorted(
-        n
-        for n in styled.nodes
-        if styled.in_degree(n) == 0 and styled.out_degree(n) > 0
+        sub[n]
+        for n in sub.node_indices()
+        if sub.in_degree(n) == 0 and sub.out_degree(n) > 0
     )
     seeds = roots[:_MAX_TITLE_ROOTS] or lemmas[:_MAX_TITLE_ROOTS]
     title = ", ".join(seeds)
     if len(lemmas) > len(seeds):
         title += f" (+{len(lemmas) - len(seeds)})"
-    if has_cycle:
+    if cyc:
         title += " [cycle]"
     subtitle = (
         f"{category} | {len(lemmas)} lemma(s), "
-        f"{styled.number_of_nodes()} nodes, "
-        f"{styled.number_of_edges()} edges"
+        f"{sub.num_nodes()} nodes, {sub.num_edges()} edges"
     )
-    return _ComponentEntry(
+    return _InflEntry(
         title=title,
         subtitle=subtitle,
-        graph=styled,
-        mode="inflections",
-        has_cycle=has_cycle,
+        graph=sub,
+        has_cycle=bool(cyc),
     )
-
-
-def _build_inflection_entries(
-    tsv_path: Path,
-    selected_groups: list[tuple[str, set[str]]],
-    used_lemmas: set[str],
-) -> list[_ComponentEntry]:
-    edges_by_lemma = _collect_edges_for_lemmas(tsv_path, used_lemmas)
-    entries: list[_ComponentEntry] = []
-    for category, group in selected_groups:
-        sub: nx.DiGraph[str] = nx.DiGraph()
-        for lemma in sorted(group):
-            for word, srcs in edges_by_lemma.get(lemma, ()):
-                sub.add_edge(lemma, word, sources=srcs)
-        if sub.number_of_edges() > 0:
-            entries.append(_make_infl_entry(sub, category))
-    return entries
 
 
 def _select_inflection_entries(
     tsv_path: Path,
     opts: GraphBuildOptions,
-) -> tuple[list[_ComponentEntry], int]:
+) -> tuple[
+    list[_InflEntry],
+    rx.PyDiGraph[str, str],
+    list[set[int]],
+]:
     out_counts, lemma_edges = _scan_inflections_index(tsv_path)
-    multi_comps = _find_lemma_components(lemma_edges)
-    multi_comps.sort(
-        key=lambda c: (-len(c), -sum(out_counts[x] for x in c), min(c))
+    skel, raw_comps = _build_lemma_skeleton(lemma_edges)
+    skel_comps = sorted(
+        raw_comps,
+        key=lambda c: (
+            -len(c),
+            -sum(out_counts[skel[n]] for n in c),
+            min(skel[n] for n in c),
+        ),
     )
-    lemma_to_multi = {
-        lemma: idx for idx, comp in enumerate(multi_comps) for lemma in comp
+    lemma_to_comp = {
+        skel[n]: idx for idx, comp in enumerate(skel_comps) for n in comp
     }
 
     selected_groups: list[tuple[str, set[str]]] = []
@@ -679,95 +780,138 @@ def _select_inflection_entries(
     for lemma in _resolve_focus_lemmas(tsv_path, focus_set, set(out_counts)):
         if lemma in used_lemmas:
             continue
-        if lemma in lemma_to_multi:
-            group = set(multi_comps[lemma_to_multi[lemma]])
+        if lemma in lemma_to_comp:
+            group = {skel[n] for n in skel_comps[lemma_to_comp[lemma]]}
             selected_groups.append(("focus / multi-level", group))
             used_lemmas |= group
         else:
             selected_groups.append(("focus paradigm", {lemma}))
             used_lemmas.add(lemma)
 
-    for comp in multi_comps[: opts.top_infl_multilevel]:
-        group = set(comp)
+    for comp in skel_comps[: opts.top_infl_multilevel]:
+        group = {skel[n] for n in comp}
         if not (group & used_lemmas):
             selected_groups.append(("multi-level", group))
             used_lemmas |= group
 
-    added_paradigms = 0
+    added = 0
     for lemma, _ in out_counts.most_common():
-        if added_paradigms >= opts.top_infl_paradigms:
+        if added >= opts.top_infl_paradigms:
             break
         if lemma not in used_lemmas:
             selected_groups.append(("large paradigm", {lemma}))
             used_lemmas.add(lemma)
-            added_paradigms += 1
+            added += 1
 
-    return (
-        _build_inflection_entries(tsv_path, selected_groups, used_lemmas),
-        len(multi_comps),
+    edges_by_lemma = _collect_edges_for_lemmas(tsv_path, used_lemmas)
+    entries = [
+        entry
+        for category, group in selected_groups
+        if (entry := _make_infl_entry(edges_by_lemma, group, category))
+        is not None
+    ]
+    return entries, skel, skel_comps
+
+
+def _build_deriv_overview(
+    graph: rx.PyDiGraph[DerivNode, DerivEdge],
+    comps: list[set[int]],
+    *,
+    dynamic: bool,
+) -> hv.Overlay:
+    coords = _tiled_overview_layout(graph, comps)
+    nodes_df, edges_df, _ = _deriv_frames(graph, coords)
+    return _build_datashader_overview(
+        nodes_df,
+        edges_df,
+        title=(
+            f"All Derivations ({graph.num_nodes():,} nodes, "
+            f"{graph.num_edges():,} edges, {len(comps):,} families) — "
+            "Datashader"
+        ),
+        dynamic=dynamic,
     )
 
 
-def _save_tabs_html(
-    entries: list[_ComponentEntry],
-    out_path: Path,
-    title: str,
+def _build_infl_overview(
+    skel: rx.PyDiGraph[str, str],
+    comps: list[set[int]],
     *,
-    layout_name: str,
-    use_cdn: bool,
-) -> None:
-    panels = [
-        TabPanel(
-            child=build_bokeh_component_view(entry, layout_name=layout_name),
-            title=entry.title,
-        )
-        for entry in entries
-    ]
-    resources = CDN if use_cdn else INLINE
-    save(
-        Tabs(tabs=panels),
-        filename=out_path,
-        resources=resources,
-        title=title,
+    dynamic: bool,
+) -> hv.Overlay:
+    coords = _tiled_overview_layout(skel, comps)
+    nodes_df, edges_df = _infl_frames(skel, coords)
+    return _build_datashader_overview(
+        nodes_df,
+        edges_df,
+        title=(
+            f"All Multi-Level Inflection Chains & Cycles "
+            f"({skel.num_nodes():,} bridge lemmas, {skel.num_edges():,} "
+            f"edges, {len(comps):,} components) — Datashader"
+        ),
+        dynamic=dynamic,
     )
 
 
 def build_stage02_graphs(
     options: GraphBuildOptions | None = None,
 ) -> Stage02GraphsResult:
-    """Export Stage 02 directed graphs via Bokeh ``save``."""
+    """Export Stage 02 directed graphs (rustworkx + HoloViews)."""
     t0 = time.perf_counter()
+    _init_holoviz()
     opts = options if options is not None else GraphBuildOptions()
     opts.output_dir.mkdir(parents=True, exist_ok=True)
+    resources = CDN if opts.use_cdn else INLINE
 
     deriv_graph = build_derivations_digraph(
         opts.stage02_dir / "derivations.tsv"
     )
+    deriv_comps = sorted(
+        (set(c) for c in rx.weakly_connected_components(deriv_graph)),
+        key=lambda c: (-len(c), min(deriv_graph[n].word for n in c)),
+    )
     deriv_entries = _select_derivation_entries(
         deriv_graph,
+        deriv_comps,
         opts.top_deriv_components,
         opts.focus_words,
     )
+    deriv_tabs = Tabs(
+        (
+            "Full Graph (Datashader)",
+            _build_deriv_overview(deriv_graph, deriv_comps, dynamic=False),
+        ),
+        *[
+            (entry.title, _render_deriv_component(entry))
+            for entry in deriv_entries
+        ],
+    )
     deriv_html = opts.output_dir / "derivations_graph.html"
-    _save_tabs_html(
-        deriv_entries,
+    deriv_tabs.save(
         deriv_html,
-        title="Stage 02 — Derivations Directed Graphs (Bokeh + NetworkX)",
-        layout_name="hierarchical-lr",
-        use_cdn=opts.use_cdn,
+        title="Stage 02 — Derivations (rustworkx + HoloViews + Datashader)",
+        resources=resources,
     )
 
-    infl_entries, total_multilevel = _select_inflection_entries(
+    infl_entries, skel, skel_comps = _select_inflection_entries(
         opts.stage02_dir / "inflections.tsv",
         opts,
     )
+    infl_tabs = Tabs(
+        (
+            "All Chains & Cycles (Datashader)",
+            _build_infl_overview(skel, skel_comps, dynamic=False),
+        ),
+        *[
+            (entry.title, _render_infl_component(entry))
+            for entry in infl_entries
+        ],
+    )
     infl_html = opts.output_dir / "inflections_graph.html"
-    _save_tabs_html(
-        infl_entries,
+    infl_tabs.save(
         infl_html,
-        title="Stage 02 — Inflections Directed Graphs (Bokeh + NetworkX)",
-        layout_name="spring",
-        use_cdn=opts.use_cdn,
+        title="Stage 02 — Inflections (rustworkx + HoloViews + Datashader)",
+        resources=resources,
     )
 
     return Stage02GraphsResult(
@@ -775,169 +919,119 @@ def build_stage02_graphs(
         inflections_html=infl_html,
         derivations_components=len(deriv_entries),
         inflections_components=len(infl_entries),
-        derivations_total_nodes=deriv_graph.number_of_nodes(),
-        derivations_total_edges=deriv_graph.number_of_edges(),
-        inflections_multilevel_total=total_multilevel,
+        derivations_total_nodes=deriv_graph.num_nodes(),
+        derivations_total_edges=deriv_graph.num_edges(),
+        inflections_multilevel_total=len(skel_comps),
         elapsed_seconds=round(time.perf_counter() - t0, 2),
     )
 
 
 @dataclass(frozen=True, slots=True)
-class _ServerIndex:
-    """Preloaded indices backing the interactive Bokeh Server app."""
+class _LiveGraphStore:
+    """In-memory rustworkx indices for the live HoloViz Panel app."""
 
-    deriv_graph: nx.DiGraph[str]
-    deriv_entries: list[_ComponentEntry]
-    deriv_word_to_comp: dict[str, set[str]]
+    deriv_graph: rx.PyDiGraph[DerivNode, DerivEdge]
+    deriv_comps: list[set[int]]
+    deriv_entries: list[_DerivEntry]
+    deriv_word_to_comp: dict[str, set[int]]
     infl_path: Path
-    infl_entries: list[_ComponentEntry]
+    infl_entries: list[_InflEntry]
+    infl_skel: rx.PyDiGraph[str, str]
+    infl_skel_comps: list[set[int]]
     infl_counts: Counter[str]
-    infl_lemma_to_comp: dict[str, set[str]]
+    infl_lemma_to_group: dict[str, set[str]]
 
-    def entries_for(self, mode_idx: int) -> list[_ComponentEntry]:
-        return self.deriv_entries if mode_idx == 0 else self.infl_entries
-
-    def lookup_word(
-        self, mode_idx: int, raw_query: str
-    ) -> _ComponentEntry | None:
-        query = raw_query.strip().lower()
-        if not query:
-            return None
-        if mode_idx == 0:
-            comp = self.deriv_word_to_comp.get(query)
-            if comp is None:
-                return None
-            return _make_deriv_entry(self.deriv_graph.subgraph(comp).copy())
-        lemmas = _resolve_focus_lemmas(
-            self.infl_path,
-            {query},
-            set(self.infl_counts),
+    def render_view(
+        self,
+        mode: str,
+        *,
+        show_overview: bool,
+        layout_name: str,
+        comp_title: str,
+        word_query: str,
+    ) -> object:
+        if show_overview:
+            if mode == "Derivations":
+                return _build_deriv_overview(
+                    self.deriv_graph,
+                    self.deriv_comps,
+                    dynamic=True,
+                )
+            return _build_infl_overview(
+                self.infl_skel,
+                self.infl_skel_comps,
+                dynamic=True,
+            )
+        query = word_query.strip().lower()
+        if mode == "Derivations":
+            if query and query in self.deriv_word_to_comp:
+                entry = _make_deriv_entry(
+                    self.deriv_graph,
+                    self.deriv_word_to_comp[query],
+                )
+                return _render_deriv_component(entry, layout_name=layout_name)
+            match = next(
+                (e for e in self.deriv_entries if e.title == comp_title),
+                self.deriv_entries[0],
+            )
+            return _render_deriv_component(match, layout_name=layout_name)
+        if query:
+            lemmas = _resolve_focus_lemmas(
+                self.infl_path,
+                {query},
+                set(self.infl_counts),
+            )
+            if lemmas:
+                group = self.infl_lemma_to_group.get(lemmas[0], {lemmas[0]})
+                edges_by = _collect_edges_for_lemmas(self.infl_path, group)
+                found = _make_infl_entry(edges_by, group, "search")
+                if found is not None:
+                    return _render_infl_component(
+                        found,
+                        layout_name=layout_name,
+                    )
+        match_i = next(
+            (e for e in self.infl_entries if e.title == comp_title),
+            self.infl_entries[0],
         )
-        if not lemmas:
-            return None
-        lemma = lemmas[0]
-        group = self.infl_lemma_to_comp.get(lemma, {lemma})
-        built = _build_inflection_entries(
-            self.infl_path,
-            [("search", group)],
-            group,
-        )
-        return built[0] if built else None
+        return _render_infl_component(match_i, layout_name=layout_name)
 
 
-def _load_server_index(stage02_dir: Path) -> _ServerIndex:
+def _load_live_store(stage02_dir: Path) -> _LiveGraphStore:
     deriv_graph = build_derivations_digraph(stage02_dir / "derivations.tsv")
+    deriv_comps = sorted(
+        (set(c) for c in rx.weakly_connected_components(deriv_graph)),
+        key=lambda c: (-len(c), min(deriv_graph[n].word for n in c)),
+    )
     deriv_entries = _select_derivation_entries(
         deriv_graph,
+        deriv_comps,
         DEFAULT_TOP_DERIV_TABS,
         (),
     )
+    deriv_word_to_comp = {
+        deriv_graph[n].word: comp for comp in deriv_comps for n in comp
+    }
     infl_path = stage02_dir / "inflections.tsv"
-    infl_entries, _ = _select_inflection_entries(
+    infl_counts, _ = _scan_inflections_index(infl_path)
+    infl_entries, skel, skel_comps = _select_inflection_entries(
         infl_path,
         GraphBuildOptions(stage02_dir=stage02_dir),
     )
-    deriv_word_to_comp = {
-        word: comp
-        for comp in nx.weakly_connected_components(deriv_graph)
-        for word in comp
+    infl_lemma_to_group = {
+        skel[n]: {skel[m] for m in comp} for comp in skel_comps for n in comp
     }
-    infl_counts, infl_lemma_edges = _scan_inflections_index(infl_path)
-    infl_lemma_to_comp = {
-        lemma: set(comp)
-        for comp in _find_lemma_components(infl_lemma_edges)
-        for lemma in comp
-    }
-    return _ServerIndex(
+    return _LiveGraphStore(
         deriv_graph=deriv_graph,
+        deriv_comps=deriv_comps,
         deriv_entries=deriv_entries,
         deriv_word_to_comp=deriv_word_to_comp,
         infl_path=infl_path,
         infl_entries=infl_entries,
+        infl_skel=skel,
+        infl_skel_comps=skel_comps,
         infl_counts=infl_counts,
-        infl_lemma_to_comp=infl_lemma_to_comp,
-    )
-
-
-def _attach_bokeh_doc(doc: Document, index: _ServerIndex) -> None:
-    doc.title = "polmorfex — Interactive Directed Graphs (Bokeh)"
-    mode_toggle = RadioButtonGroup(
-        labels=["Derivations", "Inflections"],
-        active=0,
-    )
-    layout_options: list[str | tuple[object, str]] = [
-        ("hierarchical-lr", "Hierarchical (Left → Right)"),
-        ("hierarchical-td", "Hierarchical (Top → Down)"),
-        ("spring", "Spring (Force-directed)"),
-        ("circular", "Circular"),
-    ]
-    layout_select = Select(
-        title="NetworkX Layout",
-        value="hierarchical-lr",
-        options=layout_options,
-    )
-    initial_options: list[str | tuple[object, str]] = [
-        (str(idx), entry.title)
-        for idx, entry in enumerate(index.deriv_entries)
-    ]
-    comp_select = Select(
-        title="Top Components",
-        value="0",
-        options=initial_options,
-    )
-    word_input = TextInput(
-        title="Jump to any word (press Enter)",
-        placeholder="e.g. pisać, dom, być, abak...",
-    )
-    view_box = column(
-        build_bokeh_component_view(
-            index.deriv_entries[0],
-            layout_name=layout_select.value,
-        )
-    )
-
-    def _render(entry: _ComponentEntry) -> None:
-        view_box.children = [
-            build_bokeh_component_view(
-                entry,
-                layout_name=layout_select.value,
-            )
-        ]
-
-    def _active_mode() -> int:
-        return mode_toggle.active if mode_toggle.active is not None else 0
-
-    def _on_mode_change(_attr: str, _old: object, _new: object) -> None:
-        active = _active_mode()
-        entries = index.entries_for(active)
-        new_options: list[str | tuple[object, str]] = [
-            (str(idx), entry.title) for idx, entry in enumerate(entries)
-        ]
-        comp_select.options = new_options
-        comp_select.value = "0"
-        layout_select.value = "hierarchical-lr" if active == 0 else "spring"
-        _render(entries[0])
-
-    def _on_select_change(_attr: str, _old: object, _new: object) -> None:
-        entries = index.entries_for(_active_mode())
-        idx = int(comp_select.value)
-        if 0 <= idx < len(entries):
-            _render(entries[idx])
-
-    def _on_word_submit(_attr: str, _old: object, new: str) -> None:
-        entry = index.lookup_word(_active_mode(), new)
-        if entry is not None:
-            _render(entry)
-
-    mode_toggle.on_change("active", _on_mode_change)
-    comp_select.on_change("value", _on_select_change)
-    layout_select.on_change("value", _on_select_change)
-    word_input.on_change("value", _on_word_submit)
-    doc.add_root(
-        column(
-            row(mode_toggle, comp_select, layout_select, word_input),
-            view_box,
-        )
+        infl_lemma_to_group=infl_lemma_to_group,
     )
 
 
@@ -946,12 +1040,73 @@ def serve_stage02_graphs(
     *,
     port: int = DEFAULT_SERVER_PORT,
 ) -> None:
-    """Start a local Bokeh Server app to explore any word live."""
-    index = _load_server_index(stage02_dir)
-    app = Application(
-        FunctionHandler(lambda doc: _attach_bokeh_doc(doc, index))
+    """Start a HoloViz Panel server with dynamic Datashader zooming."""
+    _init_holoviz()
+    store = _load_live_store(stage02_dir)
+
+    mode_w = widgets.RadioButtonGroup(
+        name="Dataset",
+        options=["Derivations", "Inflections"],
+        value="Derivations",
     )
-    server = Server({"/": app}, port=port)
-    server.start()
-    server.io_loop.add_callback(server.show, "/")
-    server.io_loop.start()
+    overview_w = widgets.Checkbox(
+        name="Full Graph (Dynamic Datashader)",
+        value=True,
+    )
+    layout_w = widgets.Select(
+        name="Layout",
+        options=["hierarchical-lr", "spring", "forceatlas2"],
+        value="hierarchical-lr",
+    )
+    comp_w = widgets.Select(
+        name="Top Component",
+        options=[e.title for e in store.deriv_entries],
+        value=store.deriv_entries[0].title,
+    )
+    word_w = widgets.TextInput(
+        name="Jump to any word",
+        placeholder="e.g. pisać, dom, być, abak...",
+    )
+
+    def _bound_view(
+        mode: str,
+        *,
+        show_overview: bool,
+        layout_name: str,
+        comp_title: str,
+        word_query: str,
+    ) -> object:
+        titles = (
+            [e.title for e in store.deriv_entries]
+            if mode == "Derivations"
+            else [e.title for e in store.infl_entries]
+        )
+        if list(comp_w.options) != titles:
+            comp_w.options = titles
+            comp_w.value = titles[0]
+        return store.render_view(
+            mode,
+            show_overview=show_overview,
+            layout_name=layout_name,
+            comp_title=comp_title,
+            word_query=word_query,
+        )
+
+    view = bind(
+        _bound_view,
+        mode=mode_w,
+        show_overview=overview_w,
+        layout_name=layout_w,
+        comp_title=comp_w,
+        word_query=word_w,
+    )
+    app = Column(
+        Row(mode_w, overview_w, layout_w, comp_w, word_w),
+        view,
+    )
+    serve(
+        app,
+        port=port,
+        show=True,
+        title="polmorfex — rustworkx + HoloViews + Datashader",
+    )

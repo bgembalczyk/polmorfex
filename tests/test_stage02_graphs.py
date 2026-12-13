@@ -1,4 +1,4 @@
-"""Tests for Stage 02 interactive directed graphs (NetworkX + Bokeh)."""
+"""Tests for Stage 02 directed graphs (rustworkx + HoloViews)."""
 
 from typing import TYPE_CHECKING
 
@@ -36,10 +36,10 @@ def _write_fixture_stage02(stage02_dir: Path) -> None:
     )
 
 
-def test_build_derivations_digraph_preserves_direction_and_attrs(
+def test_build_derivations_digraph_uses_rustworkx_direction(
     tmp_path: Path,
 ) -> None:
-    """Derivations DiGraph uses base_lemma -> word direction."""
+    """Derivations PyDiGraph uses base_lemma -> word direction."""
     stage02_dir = tmp_path / "stage02"
     _write_fixture_stage02(stage02_dir)
 
@@ -47,19 +47,24 @@ def test_build_derivations_digraph_preserves_direction_and_attrs(
 
     expected_nodes = 6
     expected_edges = 4
-    assert graph.number_of_nodes() == expected_nodes
-    assert graph.number_of_edges() == expected_edges
-    assert graph.has_edge("dom", "domek")
-    assert graph.has_edge("domek", "domeczek")
-    assert not graph.has_edge("domek", "dom")
-    assert graph.edges["dom", "domek"]["morpheme"] == "ek"
-    assert graph.edges["biec", "przebiec"]["affix_type"] == "prefix"
+    assert graph.num_nodes() == expected_nodes
+    assert graph.num_edges() == expected_edges
+
+    idx_of = {graph[n].word: n for n in graph.node_indices()}
+    assert graph.has_edge(idx_of["dom"], idx_of["domek"])
+    assert graph.has_edge(idx_of["domek"], idx_of["domeczek"])
+    assert not graph.has_edge(idx_of["domek"], idx_of["dom"])
+    assert graph.get_edge_data(idx_of["dom"], idx_of["domek"]).morpheme == "ek"
+    assert (
+        graph.get_edge_data(idx_of["biec"], idx_of["przebiec"]).affix_type
+        == "prefix"
+    )
 
 
-def test_build_stage02_graphs_exports_bokeh_html_with_cycles(
+def test_build_stage02_graphs_exports_holoviews_datashader_html(
     tmp_path: Path,
 ) -> None:
-    """Export Bokeh directed-graph HTML for derivations and cycles."""
+    """Export HoloViews + Datashader directed graphs for both tables."""
     stage02_dir = tmp_path / "stage02"
     _write_fixture_stage02(stage02_dir)
 
@@ -85,11 +90,11 @@ def test_build_stage02_graphs_exports_bokeh_html_with_cycles(
     deriv_html = res.derivations_html.read_text(encoding="utf-8")
     infl_html = res.inflections_html.read_text(encoding="utf-8")
 
-    assert "Bokeh" in deriv_html
+    assert "Datashader" in deriv_html
     assert "domeczek" in deriv_html
     assert "-eczek" in deriv_html
     assert "prze-" in deriv_html
 
-    assert "Bokeh" in infl_html
+    assert "Datashader" in infl_html
     assert "abaka" in infl_html
     assert "[cycle]" in infl_html
