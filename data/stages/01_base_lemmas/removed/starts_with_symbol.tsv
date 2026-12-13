@@ -1,5 +1,5 @@
-lemma	in_morphynet	in_metamorphosis	in_sgjp	in_polimorf	in_nkjp1m	source_count
-+ć	0	0	0	0	1	1
-+ż	0	0	0	0	1	1
-+że	0	0	0	0	1	1
-`cause	0	0	0	0	1	1
+lemma	sources
++ć	nkjp1m
++ż	nkjp1m
++że	nkjp1m
+`cause	nkjp1m

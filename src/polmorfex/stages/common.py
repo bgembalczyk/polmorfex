@@ -35,7 +35,6 @@ SOURCE_BITS: tuple[tuple[str, int], ...] = (
 
 _CHUNK_SIZE = 1024 * 1024
 _MIN_PARALLEL_BYTES = 4 * 1024 * 1024
-_ALL_SOURCES_COUNT = len(SOURCE_BITS)
 DEFAULT_MAX_REMOVED_ROWS = 5000
 
 DEFAULT_SOURCES_DIR = Path("data/sources")
@@ -121,13 +120,18 @@ def _add_to_set(target: set[str], raw: str) -> None:
         target.add(token)
 
 
-def in_canary_sample(item: str, source_count: int, modulus: int) -> bool:
-    """Return True if ``item`` belongs to the deterministic sample."""
-    if source_count == _ALL_SOURCES_COUNT:
-        return True
+def in_canary_sample(item: str, modulus: int) -> bool:
+    """Return True if ``item`` belongs to the stable canary sample.
+
+    Selection depends only on ``item.lower()`` and ``modulus`` so the
+    sampled key set never shifts when sources or filters change.
+    """
     if modulus <= 1:
         return True
-    digest = hashlib.blake2b(item.encode("utf-8"), digest_size=8).digest()
+    digest = hashlib.blake2b(
+        item.lower().encode("utf-8"),
+        digest_size=8,
+    ).digest()
     return int.from_bytes(digest, "big") % modulus == 0
 
 
@@ -459,6 +463,10 @@ def compute_sha256(file_path: Path) -> str:
     return digest.hexdigest()
 
 
+def _format_sources(mask: int) -> str:
+    return ",".join(sorted(name for name, bit in SOURCE_BITS if mask & bit))
+
+
 def _format_row(item: str, mask: int) -> str:
     count = mask.bit_count()
     return (
@@ -472,10 +480,14 @@ def _format_row(item: str, mask: int) -> str:
     )
 
 
+def _format_compact_row(item: str, mask: int) -> str:
+    return f"{item}\t{_format_sources(mask)}\n"
+
+
 def _apply_filters(
     ordered: list[tuple[str, int]],
     cfg: StageConfig,
-    header_line: str,
+    compact_header: str,
 ) -> tuple[
     list[tuple[str, int]],
     dict[str, int],
@@ -513,9 +525,9 @@ def _apply_filters(
         out_path = removed_dir / f"{rule.name}.tsv"
         written = matches[: cfg.max_removed_rows]
         with out_path.open("w", encoding="utf-8", newline="\n") as out:
-            out.write(header_line)
+            out.write(compact_header)
             for item, mask in written:
-                out.write(_format_row(item, mask))
+                out.write(_format_compact_row(item, mask))
         rule_summaries.append(
             {
                 "name": rule.name,
@@ -556,6 +568,8 @@ def build_vocabulary_stage(
         "source_count",
     ]
     header_line = "\t".join(columns) + "\n"
+    compact_columns = [cfg.item_column, "sources"]
+    compact_header = "\t".join(compact_columns) + "\n"
 
     ordered_all = sorted(items.items())
     total_before_filter = len(ordered_all)
@@ -563,7 +577,7 @@ def build_vocabulary_stage(
     ordered, removed_by_rule, rule_summaries = _apply_filters(
         ordered_all,
         cfg,
-        header_line,
+        compact_header,
     )
     total_removed = total_before_filter - len(ordered)
 
@@ -577,7 +591,7 @@ def build_vocabulary_stage(
         sample_path.open("w", encoding="utf-8", newline="\n") as sample_out,
     ):
         data_out.write(header_line)
-        sample_out.write(header_line)
+        sample_out.write(compact_header)
         for item, mask in ordered:
             count = mask.bit_count()
             by_source_count[count] += 1
@@ -585,10 +599,9 @@ def build_vocabulary_stage(
             for name, bit in SOURCE_BITS:
                 if mask & bit:
                     per_source[name] += 1
-            row = _format_row(item, mask)
-            data_out.write(row)
-            if in_canary_sample(item, count, cfg.sample_modulus):
-                sample_out.write(row)
+            data_out.write(_format_row(item, mask))
+            if in_canary_sample(item, cfg.sample_modulus):
+                sample_out.write(_format_compact_row(item, mask))
                 sample_rows += 1
 
     data_sha256 = compute_sha256(data_path)
@@ -613,9 +626,9 @@ def build_vocabulary_stage(
             "path": sample_path.name,
             "storage": "git",
             "selection": (
-                "all items with source_count == 5 plus blake2b(item) "
-                f"% {cfg.sample_modulus} == 0"
+                f"blake2b(item.lower()) % {cfg.sample_modulus} == 0"
             ),
+            "columns": compact_columns,
             "rows": sample_rows,
             "bytes": sample_path.stat().st_size,
             "sha256": sample_sha256,

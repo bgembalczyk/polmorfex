@@ -23,10 +23,13 @@ output_file:
 sample_file:
   path: sample.tsv
   storage: git
-  selection: all items with source_count == 5 plus blake2b(item) % 100 == 0
-  rows: 4044
-  bytes: 98061
-  sha256: 58967fe24be2b329ee2dc730a21c246b13035bd0538eec93037e721696af4a4c
+  selection: blake2b(item.lower()) % 100 == 0
+  columns:
+  - lemma
+  - sources
+  rows: 3914
+  bytes: 108748
+  sha256: 96f31a356df3a2debdf18486de773df2bd637427c0ea6fbf87f1fd967c8f503d
 stats:
   total_exact_case: 414020
   case_variants_merged: 10866

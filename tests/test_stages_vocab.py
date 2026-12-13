@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 import yaml
 
+from polmorfex.stages.common import in_canary_sample
 from polmorfex.stages.stage01_base_lemmas import build_stage01
 from polmorfex.stages.stage02_unique_words import build_stage02
 
@@ -108,24 +109,25 @@ def test_stage01_collects_only_base_lemmas_and_matches_parallel(
     ]
     rows = {line.split("\t")[0]: line.split("\t") for line in lines[1:]}
 
-    # Inflected forms must NOT be present in Stage 01.
-    assert "słowa" not in rows
-    assert "słowem" not in rows
-    assert "chciałabym" not in rows
-    assert "Dom" not in rows
-    assert "Domek" not in rows
-    assert "ekstry" not in rows
-    assert "tylko_forma" not in rows
-    assert "," not in rows
-    assert "123" not in rows
-
-    # Filtered non-Polish entries must NOT be present in Stage 01.
-    assert "*kъrčь" not in rows
-    assert "-anka" not in rows
-    assert "слово" not in rows
-    assert "#tag" not in rows
-    assert "σκοπέω" not in rows
-    assert "+że" not in rows
+    # Inflected forms and filtered non-Polish entries must be absent.
+    for excluded in (
+        "słowa",
+        "słowem",
+        "chciałabym",
+        "Dom",
+        "Domek",
+        "ekstry",
+        "tylko_forma",
+        ",",
+        "123",
+        "*kъrčь",
+        "-anka",
+        "слово",
+        "#tag",
+        "σκοπέω",
+        "+że",
+    ):
+        assert excluded not in rows
 
     # Removed entries must be recorded per rule.
     expected_cyr = {"*kъrčь", "слово"}
@@ -165,14 +167,32 @@ def test_stage01_collects_only_base_lemmas_and_matches_parallel(
     assert rows["tylko_lemat"][1:] == ["0", "0", "0", "0", "1", "1"]
     assert res_seq.case_variants_merged == 1
 
-    # Items with source_count == 5 are always included in sample.tsv.
+    # Sample uses stable 2-column format (lemma, sources).
     sample_lines = res_seq.sample_path.read_text(encoding="utf-8").splitlines()
-    sample_items = {line.split("\t")[0] for line in sample_lines[1:]}
-    assert "słowo" in sample_items
+    assert sample_lines[0] == "lemma\tsources"
+    sample_rows = dict(line.split("\t") for line in sample_lines[1:])
+    for lemma in rows:
+        if in_canary_sample(lemma, 10):
+            assert lemma in sample_rows
+        else:
+            assert lemma not in sample_rows
 
     summary = yaml.safe_load(res_seq.summary_path.read_text(encoding="utf-8"))
     assert summary["stage"] == "01_base_lemmas"
     assert summary["stats"]["total_unique"] == len(rows)
+
+
+def test_canary_sample_is_case_and_context_invariant() -> None:
+    """Canary membership depends only on lowercased word and modulus."""
+    modulus = 100
+    assert in_canary_sample("Polska", modulus) == in_canary_sample(
+        "polska",
+        modulus,
+    )
+    assert in_canary_sample("ABBA", modulus) == in_canary_sample(
+        "abba",
+        modulus,
+    )
 
 
 def test_stage02_collects_forms_and_lemmas_and_matches_parallel(
