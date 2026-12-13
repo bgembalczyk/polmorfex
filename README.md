@@ -14,6 +14,18 @@ Gicie; pobierz je lokalnie i zweryfikuj sumy kontrolne poleceniem:
 uv run polmorfex fetch
 ```
 
+## Etapy budowy zbioru (`data/stages/`)
+
+- **Etap 01 — wszystkie unikatowe słowa** (`data/stages/01_unique_words/`):
+  zbiera wszystkie unikatowe słowa (formy i lematy bazowe) ze wszystkich 5
+  źródeł z flagami obecności w każdym źródle (`words.tsv`, ignorowany w Gicie)
+  oraz zapisuje podsumowanie do repozytorium
+  ([`SUMMARY.yaml`](data/stages/01_unique_words/SUMMARY.yaml)).
+
+```sh
+uv run polmorfex stage01
+```
+
 ## Pre-commit (obowiązkowy)
 
 Każdy commit i push przechodzi przez [pre-commit](https://pre-commit.com/)

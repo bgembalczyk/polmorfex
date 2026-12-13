@@ -1,0 +1,54 @@
+stage: 01_unique_words
+description: All unique alphabetic words (forms and base lemmas, exact case) collected
+  across all 5 imported Polish datasets.
+output_file:
+  path: words.tsv
+  format: tsv
+  encoding: utf-8
+  bytes: 219291527
+  sha256: 6283d9fb798aac49431e76f312ee74fcfb9be69e9a3697fceb872aa1683aed20
+  columns:
+  - word
+  - word_lower
+  - in_morphynet
+  - in_metamorphosis
+  - in_sgjp
+  - in_polimorf
+  - in_nkjp1m
+  - source_count
+stats:
+  total_unique_words: 5499738
+  total_unique_lower: 5374949
+  per_source:
+    morphynet: 74984
+    unisegments_metamorphosis: 303
+    sgjp: 5029041
+    polimorf: 5459641
+    nkjp1m: 162557
+  by_source_count:
+    '1': 466967
+    '2': 4866161
+    '3': 139341
+    '4': 27131
+    '5': 138
+  by_source_combination:
+    sgjp+polimorf: 4861145
+    polimorf: 426955
+    sgjp+polimorf+nkjp1m: 103311
+    morphynet+sgjp+polimorf: 35931
+    nkjp1m: 29770
+    morphynet+sgjp+polimorf+nkjp1m: 26984
+    morphynet: 8847
+    morphynet+polimorf: 2904
+    polimorf+nkjp1m: 2026
+    sgjp: 1381
+    unisegments_metamorphosis+sgjp+polimorf+nkjp1m: 146
+    morphynet+unisegments_metamorphosis+sgjp+polimorf+nkjp1m: 138
+    morphynet+polimorf+nkjp1m: 97
+    morphynet+nkjp1m: 82
+    unisegments_metamorphosis: 14
+    unisegments_metamorphosis+sgjp+polimorf: 2
+    sgjp+nkjp1m: 2
+    morphynet+unisegments_metamorphosis+sgjp+polimorf: 1
+    unisegments_metamorphosis+nkjp1m: 1
+    unisegments_metamorphosis+polimorf: 1

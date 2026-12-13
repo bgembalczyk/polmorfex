@@ -5,3 +5,7 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 data/downloads/
+data/stages/**/*.tsv
+data/stages/**/*.tsv.gz
+data/stages/**/*.jsonl
+data/stages/**/*.parquet
