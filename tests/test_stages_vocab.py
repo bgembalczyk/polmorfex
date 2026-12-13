@@ -281,6 +281,29 @@ def _assert_deferred_rows(
     ]
 
 
+def _assert_stage02_summary(
+    summary_path: Path,
+    counts: dict[str, int],
+) -> None:
+    summary = yaml.safe_load(summary_path.read_text(encoding="utf-8"))
+    assert summary["stage"] == "02_word_relations"
+    assert summary["upstream_stage"]["stage"] == "01_base_lemmas"
+    assert summary["tables"]["inflections"]["rows"] == counts["infl"]
+    assert summary["tables"]["identity_forms"]["rows"] == counts["ident"]
+    assert (
+        summary["tables"]["identity_forms"]["isolated_without_other_relations"]
+        == 1
+    )
+    assert summary["tables"]["identity_forms"]["also_in_relations"] == 1
+    assert summary["tables"]["derivations"]["rows"] == counts["deriv"]
+    assert summary["tables"]["ambiguous"]["rows"] == counts["ambig"]
+    rules = summary["deferred"]["rules"]
+    assert rules[0]["deferred_count"] == counts["morph"]
+    assert rules[1]["deferred_count"] == counts["pos"]
+    assert rules[2]["deferred_count"] == counts["multi"]
+    assert rules[2]["unique_words"] == counts["multi_words"]
+
+
 def test_stage02_splits_inflections_derivations_and_ambiguous(
     tmp_path: Path,
 ) -> None:
@@ -303,6 +326,7 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
             output_dir=tmp_path / "out_seq",
             inflection_sample_modulus=5,
             identity_sample_modulus=1,
+            multi_lemma_sample_modulus=1,
             derivation_sample_modulus=2,
             ambiguous_sample_modulus=1,
         ),
@@ -316,6 +340,7 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
             output_dir=tmp_path / "out_par",
             inflection_sample_modulus=5,
             identity_sample_modulus=1,
+            multi_lemma_sample_modulus=1,
             derivation_sample_modulus=2,
             ambiguous_sample_modulus=1,
         ),
@@ -326,29 +351,39 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     assert res_seq.identity_forms_sha256 == res_par.identity_forms_sha256
     assert res_seq.derivations_sha256 == res_par.derivations_sha256
     assert res_seq.ambiguous_sha256 == res_par.ambiguous_sha256
+    assert (
+        res_seq.deferred_multi_lemma_sha256
+        == res_par.deferred_multi_lemma_sha256
+    )
 
     infl_rows = _read_pair_table(res_seq.inflections_path)
     ident_rows = _read_single_table(res_seq.identity_forms_path)
+    multi_rows = _read_pair_table(res_seq.deferred_multi_lemma_path)
     deriv_rows = _read_pair_table(res_seq.derivations_path)
     ambig_rows = _read_pair_table(res_seq.ambiguous_path)
     morph_rows = _read_pair_table(res_seq.deferred_morphemes_path)
     pos_rows = _read_pair_table(res_seq.deferred_pos_path)
 
-    # Tables are disjoint and inflections exclude word == base_lemma.
+    # Tables are disjoint; inflections are 1-to-1 and word != lemma.
     assert set(infl_rows).isdisjoint(deriv_rows)
     assert set(infl_rows).isdisjoint(ambig_rows)
+    assert set(infl_rows).isdisjoint(multi_rows)
     assert set(deriv_rows).isdisjoint(ambig_rows)
     assert all(word != lemma for word, lemma in infl_rows)
+    assert len({word for word, _ in infl_rows}) == len(infl_rows)
 
-    # Pure non-identity inflections and separated identity forms.
+    # Unambiguous inflections, identity forms, and deferred multi-lemma.
     assert infl_rows[("słowa", "słowo")] == ["0", "1", "1", "1", "3"]
     assert infl_rows[("słownika", "słownik")] == ["0", "1", "0", "0", "1"]
-    for present in (
+    for multi_pair in (
         ("mamy", "mama"),
         ("mamy", "mieć"),
         ("chciałabym", "chcieć"),
+        ("chciałabym", "by"),
+        ("chciałabym", "być"),
     ):
-        assert present in infl_rows
+        assert multi_pair in multi_rows
+        assert multi_pair not in infl_rows
     for absent in (
         ("że", "że"),
         ("dom", "dom"),
@@ -399,17 +434,16 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     assert res_seq.removed_by_rule["contains_non_latin_letter"] == 1
     assert res_seq.removed_by_rule["lemma_not_in_stage01"] >= 1
 
-    summary = yaml.safe_load(res_seq.summary_path.read_text(encoding="utf-8"))
-    assert summary["stage"] == "02_word_relations"
-    assert summary["upstream_stage"]["stage"] == "01_base_lemmas"
-    assert summary["tables"]["inflections"]["rows"] == len(infl_rows)
-    assert summary["tables"]["identity_forms"]["rows"] == len(ident_rows)
-    assert (
-        summary["tables"]["identity_forms"]["isolated_without_other_relations"]
-        == 1
+    _assert_stage02_summary(
+        res_seq.summary_path,
+        {
+            "infl": len(infl_rows),
+            "ident": len(ident_rows),
+            "deriv": len(deriv_rows),
+            "ambig": len(ambig_rows),
+            "morph": len(morph_rows),
+            "pos": len(pos_rows),
+            "multi": len(multi_rows),
+            "multi_words": len({word for word, _ in multi_rows}),
+        },
     )
-    assert summary["tables"]["identity_forms"]["also_in_relations"] == 1
-    assert summary["tables"]["derivations"]["rows"] == len(deriv_rows)
-    assert summary["tables"]["ambiguous"]["rows"] == len(ambig_rows)
-    assert summary["deferred"]["rules"][0]["deferred_count"] == len(morph_rows)
-    assert summary["deferred"]["rules"][1]["deferred_count"] == len(pos_rows)

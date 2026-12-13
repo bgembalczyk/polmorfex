@@ -153,11 +153,14 @@ def main(argv: Sequence[str] | None = None) -> None:
             f"{res02.derivations_path}\n"
             f"  ambiguous:          {res02.ambiguous_pairs} -> "
             f"{res02.ambiguous_path}\n"
-            f"  deferred morphemes: {res02.deferred_conflicting_morphemes} -> "
-            f"{res02.deferred_morphemes_path}\n"
-            f"  deferred pos:       {res02.deferred_conflicting_pos} -> "
+            f"  deferred morphemes:   {res02.deferred_conflicting_morphemes} "
+            f"-> {res02.deferred_morphemes_path}\n"
+            f"  deferred pos:         {res02.deferred_conflicting_pos} -> "
             f"{res02.deferred_pos_path}\n"
-            f"  summary:            {res02.summary_path}\n"
+            f"  deferred multi-lemma: "
+            f"{res02.deferred_multi_lemma_inflections} -> "
+            f"{res02.deferred_multi_lemma_path}\n"
+            f"  summary:              {res02.summary_path}\n"
         )
         return
 

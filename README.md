@@ -29,8 +29,9 @@ czyszczenia także `removed/<reguła>.tsv`).
 - **Etap 02 — relacje słów (`data/stages/02_word_relations/`)**:
   budowany na bazie zaakceptowanych lematów z Etapu 01 (`lemmas.tsv`), z
   rozbiciem na rozłączne tabele:
-  - `inflections.tsv` — nietożsamościowe pary wyłącznie fleksyjne
-    (`word → base_lemma`, `word != base_lemma`, próbka
+  - `inflections.tsv` — jednoznaczne, nietożsamościowe pary wyłącznie
+    fleksyjne (`word → base_lemma`, `word != base_lemma`, dokładnie jeden
+    `base_lemma` na słowo; próbka
     [`sample_inflections.tsv`](data/stages/02_word_relations/sample_inflections.tsv)),
   - `identity_forms.tsv` — wyrazy bazowe / formy tożsamościowe
     (`word == base_lemma`, próbka
@@ -43,10 +44,13 @@ czyszczenia także `removed/<reguła>.tsv`).
     adrian`; próbka
     [`sample_ambiguous.tsv`](data/stages/02_word_relations/sample_ambiguous.tsv)),
   - oraz [`SUMMARY.yaml`](data/stages/02_word_relations/SUMMARY.yaml),
-    odłożone konflikty
-    [`deferred/conflicting_morphemes.tsv`](data/stages/02_word_relations/deferred/conflicting_morphemes.tsv)
-    i [`deferred/conflicting_pos.tsv`](data/stages/02_word_relations/deferred/conflicting_pos.tsv)
-    oraz katalog trwałych odrzutów `removed/`.
+    odłożone do późniejszego rozstrzygnięcia:
+    [`deferred/conflicting_morphemes.tsv`](data/stages/02_word_relations/deferred/conflicting_morphemes.tsv),
+    [`deferred/conflicting_pos.tsv`](data/stages/02_word_relations/deferred/conflicting_pos.tsv)
+    oraz lokalny `deferred/multi_lemma_inflections.tsv` (pary fleksyjne dla
+    słów o >1 `base_lemma`, próbka
+    [`deferred/sample_multi_lemma_inflections.tsv`](data/stages/02_word_relations/deferred/sample_multi_lemma_inflections.tsv)),
+    a także katalog trwałych odrzutów `removed/`.
 
 ```sh
 uv run polmorfex stage01

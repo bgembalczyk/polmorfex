@@ -38,6 +38,7 @@ from polmorfex.stages.stage01_base_lemmas import (
 DEFAULT_OUTPUT_DIR = Path("data/stages/02_word_relations")
 DEFAULT_INFLECTION_MODULUS = 1500
 DEFAULT_IDENTITY_MODULUS = 100
+DEFAULT_MULTI_LEMMA_MODULUS = 150
 DEFAULT_DERIVATION_MODULUS = 20
 DEFAULT_AMBIGUOUS_MODULUS = 5
 
@@ -65,6 +66,7 @@ class Stage02Options:
     output_dir: Path = DEFAULT_OUTPUT_DIR
     inflection_sample_modulus: int = DEFAULT_INFLECTION_MODULUS
     identity_sample_modulus: int = DEFAULT_IDENTITY_MODULUS
+    multi_lemma_sample_modulus: int = DEFAULT_MULTI_LEMMA_MODULUS
     derivation_sample_modulus: int = DEFAULT_DERIVATION_MODULUS
     ambiguous_sample_modulus: int = DEFAULT_AMBIGUOUS_MODULUS
     max_removed_rows: int = DEFAULT_MAX_REMOVED_ROWS
@@ -80,6 +82,7 @@ class Stage02Result:
     ambiguous_path: Path
     deferred_morphemes_path: Path
     deferred_pos_path: Path
+    deferred_multi_lemma_path: Path
     summary_path: Path
     inflection_pairs: int
     identity_forms: int
@@ -87,11 +90,13 @@ class Stage02Result:
     ambiguous_pairs: int
     deferred_conflicting_morphemes: int
     deferred_conflicting_pos: int
+    deferred_multi_lemma_inflections: int
     removed_by_rule: dict[str, int]
     inflections_sha256: str
     identity_forms_sha256: str
     derivations_sha256: str
     ambiguous_sha256: str
+    deferred_multi_lemma_sha256: str
     elapsed_seconds: float
     workers: int
 
@@ -492,32 +497,32 @@ def _write_removed_logs(
     return removed_counts, summaries
 
 
-def _write_inflections_table(
-    output_dir: Path,
+_INFLECTION_COLUMNS = [
+    "word",
+    "base_lemma",
+    "in_metamorphosis",
+    "in_sgjp",
+    "in_polimorf",
+    "in_nkjp1m",
+    "source_count",
+]
+_INFLECTION_SAMPLE_COLUMNS = ["word", "base_lemma", "sources"]
+
+
+def _write_inflection_tsv(
+    data_path: Path,
+    sample_path: Path,
     pairs: dict[Pair, int],
     sample_modulus: int,
-) -> dict[str, object]:
-    data_path = output_dir / "inflections.tsv"
-    sample_path = output_dir / "sample_inflections.tsv"
-    columns = [
-        "word",
-        "base_lemma",
-        "in_metamorphosis",
-        "in_sgjp",
-        "in_polimorf",
-        "in_nkjp1m",
-        "source_count",
-    ]
-    sample_columns = ["word", "base_lemma", "sources"]
+) -> tuple[Counter[str], int]:
     per_source: Counter[str] = Counter()
     sample_rows = 0
-
     with (
         data_path.open("w", encoding="utf-8", newline="\n") as data_out,
         sample_path.open("w", encoding="utf-8", newline="\n") as sample_out,
     ):
-        data_out.write("\t".join(columns) + "\n")
-        sample_out.write("\t".join(sample_columns) + "\n")
+        data_out.write("\t".join(_INFLECTION_COLUMNS) + "\n")
+        sample_out.write("\t".join(_INFLECTION_SAMPLE_COLUMNS) + "\n")
         for (word, lemma), mask in sorted(pairs.items()):
             for name, bit in _INFLECTION_SOURCE_BITS:
                 if mask & bit:
@@ -534,14 +539,29 @@ def _write_inflections_table(
             if in_pair_sample(word, lemma, sample_modulus):
                 sample_out.write(f"{word}\t{lemma}\t{_format_sources(mask)}\n")
                 sample_rows += 1
+    return per_source, sample_rows
 
+
+def _write_inflections_table(
+    output_dir: Path,
+    pairs: dict[Pair, int],
+    sample_modulus: int,
+) -> dict[str, object]:
+    data_path = output_dir / "inflections.tsv"
+    sample_path = output_dir / "sample_inflections.tsv"
+    per_source, sample_rows = _write_inflection_tsv(
+        data_path,
+        sample_path,
+        pairs,
+        sample_modulus,
+    )
     return {
         "path": data_path.name,
         "storage": "local",
         "rows": len(pairs),
         "bytes": data_path.stat().st_size,
         "sha256": compute_sha256(data_path),
-        "columns": columns,
+        "columns": list(_INFLECTION_COLUMNS),
         "per_source": {
             name: per_source[name] for name, _ in _INFLECTION_SOURCE_BITS
         },
@@ -551,7 +571,55 @@ def _write_inflections_table(
             "selection": (
                 f"blake2b(word + tab + base_lemma) % {sample_modulus} == 0"
             ),
-            "columns": sample_columns,
+            "columns": list(_INFLECTION_SAMPLE_COLUMNS),
+            "rows": sample_rows,
+            "bytes": sample_path.stat().st_size,
+            "sha256": compute_sha256(sample_path),
+        },
+    }
+
+
+def _write_multi_lemma_inflections_file(
+    output_dir: Path,
+    pairs: dict[Pair, int],
+    sample_modulus: int,
+) -> dict[str, object]:
+    deferred_dir = output_dir / "deferred"
+    deferred_dir.mkdir(parents=True, exist_ok=True)
+    data_path = deferred_dir / "multi_lemma_inflections.tsv"
+    sample_path = deferred_dir / "sample_multi_lemma_inflections.tsv"
+    per_source, sample_rows = _write_inflection_tsv(
+        data_path,
+        sample_path,
+        pairs,
+        sample_modulus,
+    )
+    unique_words = len({word for word, _ in pairs})
+    return {
+        "name": "multi_lemma_inflections",
+        "description": (
+            "Non-identity inflectional pairs whose word maps to more than "
+            "one base_lemma (homographs, gendered surname pairs, "
+            "participle/adjective doublets, abbreviations, and corpus "
+            "artifacts), set aside for later disambiguation."
+        ),
+        "storage": "local",
+        "file": f"deferred/{data_path.name}",
+        "columns": list(_INFLECTION_COLUMNS),
+        "deferred_count": len(pairs),
+        "unique_words": unique_words,
+        "bytes": data_path.stat().st_size,
+        "sha256": compute_sha256(data_path),
+        "per_source": {
+            name: per_source[name] for name, _ in _INFLECTION_SOURCE_BITS
+        },
+        "sample_file": {
+            "path": f"deferred/{sample_path.name}",
+            "storage": "git",
+            "selection": (
+                f"blake2b(word + tab + base_lemma) % {sample_modulus} == 0"
+            ),
+            "columns": list(_INFLECTION_SAMPLE_COLUMNS),
             "rows": sample_rows,
             "bytes": sample_path.stat().st_size,
             "sha256": compute_sha256(sample_path),
@@ -826,6 +894,7 @@ class _PartitionedRelations:
     ambiguous: dict[Pair, tuple[int, int, set[DerivMeta]]]
     deferred_morph: list[DeferredRow]
     deferred_pos: list[DeferredRow]
+    deferred_multi_lemma_infl: dict[Pair, int]
 
 
 def _partition_relations(
@@ -833,7 +902,7 @@ def _partition_relations(
     raw_deriv: dict[Pair, tuple[int, set[DerivMeta]]],
 ) -> _PartitionedRelations:
     overlap = set(clean_infl) & set(raw_deriv)
-    only_infl: dict[Pair, int] = {}
+    non_identity_infl: dict[Pair, int] = {}
     identity_forms: dict[str, int] = {}
     for pair, mask in clean_infl.items():
         if pair in overlap:
@@ -841,6 +910,15 @@ def _partition_relations(
         word, lemma = pair
         if word == lemma:
             identity_forms[word] = mask
+        else:
+            non_identity_infl[pair] = mask
+
+    word_counts = Counter(word for word, _ in non_identity_infl)
+    only_infl: dict[Pair, int] = {}
+    multi_lemma_infl: dict[Pair, int] = {}
+    for pair, mask in non_identity_infl.items():
+        if word_counts[pair[0]] > 1:
+            multi_lemma_infl[pair] = mask
         else:
             only_infl[pair] = mask
 
@@ -868,12 +946,16 @@ def _partition_relations(
         ambiguous=ambiguous,
         deferred_morph=deferred_morph,
         deferred_pos=deferred_pos,
+        deferred_multi_lemma_infl=multi_lemma_infl,
     )
 
 
 def _collect_related_words(part: _PartitionedRelations) -> set[str]:
     related: set[str] = set()
     for word, lemma in part.inflections:
+        related.add(word)
+        related.add(lemma)
+    for word, lemma in part.deferred_multi_lemma_infl:
         related.add(word)
         related.add(lemma)
     for word, lemma in part.derivations:
@@ -947,6 +1029,11 @@ def build_stage02(
         ),
         part.deferred_pos,
     )
+    deferred_multi_summary = _write_multi_lemma_inflections_file(
+        opts.output_dir,
+        part.deferred_multi_lemma_infl,
+        opts.multi_lemma_sample_modulus,
+    )
     infl_summary = _write_inflections_table(
         opts.output_dir,
         part.inflections,
@@ -975,13 +1062,13 @@ def build_stage02(
         "case_normalization": "lowercase",
         "description": (
             "Disjoint relational pair tables derived from Stage 01 base "
-            "lemmas: non-identity inflectional pairs (inflections.tsv), "
-            "self-referential identity forms where word == base_lemma "
-            "(identity_forms.tsv), pure derivational pairs "
+            "lemmas: unambiguous non-identity inflectional pairs "
+            "(inflections.tsv), self-referential identity forms where word "
+            "== base_lemma (identity_forms.tsv), pure derivational pairs "
             "(derivations.tsv), and overlapping pairs present in both "
             "inflectional and derivational sources (ambiguous.tsv). "
-            "Pairs with conflicting morpheme or POS annotations are "
-            "deferred under deferred/."
+            "Multi-lemma inflectional pairs and pairs with conflicting "
+            "morpheme or POS annotations are deferred under deferred/."
         ),
         "upstream_stage": {
             "stage": "01_base_lemmas",
@@ -996,7 +1083,11 @@ def build_stage02(
             "ambiguous": ambig_summary,
         },
         "deferred": {
-            "rules": [deferred_morph_summary, deferred_pos_summary],
+            "rules": [
+                deferred_morph_summary,
+                deferred_pos_summary,
+                deferred_multi_summary,
+            ],
         },
         "filtering": {
             "rules": rule_summaries,
@@ -1018,6 +1109,9 @@ def build_stage02(
         deferred_pos_path=(
             opts.output_dir / "deferred" / "conflicting_pos.tsv"
         ),
+        deferred_multi_lemma_path=(
+            opts.output_dir / "deferred" / "multi_lemma_inflections.tsv"
+        ),
         summary_path=summary_path,
         inflection_pairs=len(part.inflections),
         identity_forms=len(part.identity_forms),
@@ -1025,11 +1119,13 @@ def build_stage02(
         ambiguous_pairs=len(part.ambiguous),
         deferred_conflicting_morphemes=len(part.deferred_morph),
         deferred_conflicting_pos=len(part.deferred_pos),
+        deferred_multi_lemma_inflections=len(part.deferred_multi_lemma_infl),
         removed_by_rule=removed_by_rule,
         inflections_sha256=str(infl_summary["sha256"]),
         identity_forms_sha256=str(ident_summary["sha256"]),
         derivations_sha256=str(deriv_summary["sha256"]),
         ambiguous_sha256=str(ambig_summary["sha256"]),
+        deferred_multi_lemma_sha256=str(deferred_multi_summary["sha256"]),
         elapsed_seconds=round(time.perf_counter() - t0, 2),
         workers=worker_count,
     )
@@ -1041,19 +1137,21 @@ def main() -> None:
     sys.stdout.write(
         f"Stage 02 complete in {result.elapsed_seconds:.2f}s "
         f"({result.workers} workers):\n"
-        f"  inflections:        {result.inflection_pairs} -> "
+        f"  inflections:          {result.inflection_pairs} -> "
         f"{result.inflections_path}\n"
-        f"  identity_forms:     {result.identity_forms} -> "
+        f"  identity_forms:       {result.identity_forms} -> "
         f"{result.identity_forms_path}\n"
-        f"  derivations:        {result.derivation_pairs} -> "
+        f"  derivations:          {result.derivation_pairs} -> "
         f"{result.derivations_path}\n"
-        f"  ambiguous:          {result.ambiguous_pairs} -> "
+        f"  ambiguous:            {result.ambiguous_pairs} -> "
         f"{result.ambiguous_path}\n"
-        f"  deferred morphemes: {result.deferred_conflicting_morphemes} -> "
+        f"  deferred morphemes:   {result.deferred_conflicting_morphemes} -> "
         f"{result.deferred_morphemes_path}\n"
-        f"  deferred pos:       {result.deferred_conflicting_pos} -> "
+        f"  deferred pos:         {result.deferred_conflicting_pos} -> "
         f"{result.deferred_pos_path}\n"
-        f"  summary:            {result.summary_path}\n"
+        f"  deferred multi-lemma: {result.deferred_multi_lemma_inflections} "
+        f"-> {result.deferred_multi_lemma_path}\n"
+        f"  summary:              {result.summary_path}\n"
     )
 
 
