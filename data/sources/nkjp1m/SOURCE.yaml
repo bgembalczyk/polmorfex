@@ -1,0 +1,93 @@
+id: nkjp1m
+name: NKJP1M (National Corpus of Polish 1M manually annotated subcorpus)
+language: pl
+iso639_3: pol
+upstream:
+  dataset: https://huggingface.co/datasets/ipipan/nkjp1m
+  homepage: http://clip.ipipan.waw.pl/NationalCorpusOfPolish
+  version: "1.3.2"
+  commit: 1152a890467f6698fe8ba8c25dfe4040147811d1
+  last_modified: "2026-07-24"
+  imported_at: "2026-12-13"
+license:
+  spdx: CC-BY-4.0
+  url: https://creativecommons.org/licenses/by/4.0/
+citation:
+  corpus:
+    editors: >-
+      Adam Przepiórkowski, Mirosław Bańko, Rafał L. Górski,
+      Barbara Lewandowska-Tomaszczyk
+    title: Narodowy Korpus Języka Polskiego
+    publisher: Wydawnictwo Naukowe PWN
+    year: 2012
+    url: http://nkjp.pl/settings/papers/NKJP_ksiazka.pdf
+  annotation_scheme:
+    authors: "Witold Kieraś, Marcin Woliński, Bartłomiej Nitoń"
+    title: >-
+      Nowe wielowarstwowe znakowanie lingwistyczne zrównoważonego
+      Narodowego Korpusu Języka Polskiego
+    journal: Język Polski
+    year: 2021
+    doi: https://doi.org/10.31286/JP.101.2.5
+files:
+  - path: nkjp1m_train.jsonl.gz
+    storage: external
+    split: train
+    url: >-
+      https://huggingface.co/datasets/ipipan/nkjp1m/resolve/1152a890467f6698fe8ba8c25dfe4040147811d1/nkjp1m_train.jsonl.gz
+    sha256: 0e8be5abb512038748e6455e921522407907908721740bb40e239ad67c07f52f
+    bytes: 13012927
+    format: jsonl.gz
+    encoding: utf-8
+    stats:
+      sentences: 68943
+      tokens: 978368
+  - path: nkjp1m_dev.jsonl.gz
+    storage: external
+    split: validation
+    url: >-
+      https://huggingface.co/datasets/ipipan/nkjp1m/resolve/1152a890467f6698fe8ba8c25dfe4040147811d1/nkjp1m_dev.jsonl.gz
+    sha256: d48908499859eb91b1f9e990a2bee4327d792d90aaa868e6db6f7218c9c3f34b
+    bytes: 1494335
+    format: jsonl.gz
+    encoding: utf-8
+    stats:
+      sentences: 7755
+      tokens: 112454
+  - path: nkjp1m_test.jsonl.gz
+    storage: external
+    split: test
+    url: >-
+      https://huggingface.co/datasets/ipipan/nkjp1m/resolve/1152a890467f6698fe8ba8c25dfe4040147811d1/nkjp1m_test.jsonl.gz
+    sha256: 6ed6552621810cec7bffee4ab00911087aade269d7d82b80341310262b92b75d
+    bytes: 1659747
+    format: jsonl.gz
+    encoding: utf-8
+    stats:
+      sentences: 8964
+      tokens: 125059
+schema:
+  fields:
+    - nkjp_text
+    - nkjp_par
+    - nkjp_sent
+    - tokens
+    - lemmas
+    - cposes
+    - poses
+    - tags
+    - nps
+    - nkjp_ids
+notes:
+  - >-
+    Stored externally (downloaded into data/downloads/nkjp1m/ via
+    `uv run polmorfex fetch --source nkjp1m`).
+  - >-
+    Manually disambiguated 1M-token balanced Polish corpus (NKJP1M-SGJP)
+    aligned with the Morfeusz 2 / SGJP tagset (1,019 tags, 40 flexemic
+    classes, 13 coarse POS classes).
+  - >-
+    Tokens follow NKJP segmentation (splitting agglutinative clitics such as
+    -em/-eś/-śmy/-ście and particle `by`, marked with `nps: true`), providing
+    real-world token frequencies, disambiguated lemmas, and morphosyntactic
+    tags in context.

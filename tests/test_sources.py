@@ -26,6 +26,7 @@ def test_repo_manifests_parse_and_git_files_match_sha256() -> None:
         "unisegments_metamorphosis",
         "sgjp",
         "polimorf",
+        "nkjp1m",
     } <= ids
 
     git_ids = {

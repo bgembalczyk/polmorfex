@@ -7,8 +7,8 @@ dla każdego źródła w [`data/sources/`](data/sources/README.md) wraz z
 plikami metadanych `SOURCE.yaml` (pochodzenie, commit/wersja, licencja,
 cytowanie i sumy kontrolne SHA-256).
 
-Duże słowniki fleksyjne (`sgjp`, `polimorf`) nie są trzymane w Gicie; pobierz
-je lokalnie i zweryfikuj sumy kontrolne poleceniem:
+Duże zbiory zewnętrzne (`sgjp`, `polimorf`, `nkjp1m`) nie są trzymane w
+Gicie; pobierz je lokalnie i zweryfikuj sumy kontrolne poleceniem:
 
 ```sh
 uv run polmorfex fetch
