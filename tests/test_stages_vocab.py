@@ -8,7 +8,10 @@ import yaml
 
 from polmorfex.stages.common import in_canary_sample
 from polmorfex.stages.stage01_base_lemmas import build_stage01
-from polmorfex.stages.stage02_unique_words import build_stage02
+from polmorfex.stages.stage02_unique_words import (
+    Stage02Options,
+    build_stage02,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -62,8 +65,12 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
 
     (downloads_dir / "nkjp1m").mkdir(parents=True)
     for split, tokens, lemmas in (
-        ("train", ["Dom", ",", "123", "słowa"], ["dom", ",", "123", "słowo"]),
-        ("dev", ["chciałabym"], ["chcieć"]),
+        (
+            "train",
+            ["Dom", ",", "123", "słowa", "10-tą", "μm", "(c)maćka"],
+            ["dom", ",", "123", "słowo", "10", "dom", "(c)maciek"],
+        ),
+        ("dev", ["chciałabym", "że", "że"], ["chcieć", "+ż", "że"]),
         ("test", ["tylko_forma"], ["tylko_lemat"]),
     ):
         (downloads_dir / "nkjp1m" / f"nkjp1m_{split}.jsonl").write_text(
@@ -132,8 +139,8 @@ def test_stage01_collects_only_base_lemmas_and_matches_parallel(
     # Removed entries must be recorded per rule.
     expected_cyr = {"*kъrčь", "слово"}
     expected_non_latin = {"*kъrčь", "слово", "σκοπέω"}
-    expected_punct = {"*kъrčь", "-anka", "#tag"}
-    expected_sym = {"+że"}
+    expected_punct = {"*kъrčь", "-anka", "#tag", "(c)maciek"}
+    expected_sym = {"+że", "+ż"}
     all_expected = (
         expected_cyr | expected_non_latin | expected_punct | expected_sym
     )
@@ -195,23 +202,38 @@ def test_canary_sample_is_case_and_context_invariant() -> None:
     )
 
 
-def test_stage02_collects_forms_and_lemmas_and_matches_parallel(
+def test_stage02_derives_from_stage01_and_applies_same_filters(
     tmp_path: Path,
 ) -> None:
-    """Stage 02 collects both forms and base lemmas across workers."""
+    """Stage 02 builds on Stage 01 lemmas and enforces same filters."""
     sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
-    res_seq = build_stage02(
+    stage01_dir = tmp_path / "stage01"
+    build_stage01(
         sources_dir=sources_dir,
         downloads_dir=downloads_dir,
-        output_dir=tmp_path / "out_seq",
+        output_dir=stage01_dir,
         sample_modulus=10,
         workers=1,
     )
+
+    res_seq = build_stage02(
+        Stage02Options(
+            stage01_dir=stage01_dir,
+            sources_dir=sources_dir,
+            downloads_dir=downloads_dir,
+            output_dir=tmp_path / "out_seq",
+            sample_modulus=10,
+        ),
+        workers=1,
+    )
     res_par = build_stage02(
-        sources_dir=sources_dir,
-        downloads_dir=downloads_dir,
-        output_dir=tmp_path / "out_par",
-        sample_modulus=10,
+        Stage02Options(
+            stage01_dir=stage01_dir,
+            sources_dir=sources_dir,
+            downloads_dir=downloads_dir,
+            output_dir=tmp_path / "out_par",
+            sample_modulus=10,
+        ),
         workers=4,
     )
 
@@ -229,8 +251,19 @@ def test_stage02_collects_forms_and_lemmas_and_matches_parallel(
     assert rows["dom"][1:] == ["1", "0", "1", "0", "1", "3"]
     assert "tylko_forma" in rows
     assert "tylko_lemat" in rows
-    assert res_seq.case_variants_merged == 1
+    # "że" appeared under both rejected "+ż" and accepted "że".
+    assert "że" in rows
+
+    # Filtered forms and orphan forms (lemma outside Stage 01) vanish.
+    for excluded in ("*kъrčь", "-anka", "μm", "10-tą", "(c)maćka", "+ż"):
+        assert excluded not in rows
+
+    assert res_seq.removed_by_rule["contains_non_latin_letter"] == 1
+    assert res_seq.removed_by_rule["lemma_not_in_stage01"] == len(
+        {"10-tą", "(c)maćka"}
+    )
 
     summary = yaml.safe_load(res_seq.summary_path.read_text(encoding="utf-8"))
     assert summary["stage"] == "02_unique_words"
+    assert summary["upstream_stage"]["stage"] == "01_base_lemmas"
     assert summary["stats"]["total_unique"] == len(rows)

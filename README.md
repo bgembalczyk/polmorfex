@@ -27,8 +27,10 @@ czyszczenia także `removed/<reguła>.tsv`).
   [`sample.tsv`](data/stages/01_base_lemmas/sample.tsv),
   [`SUMMARY.yaml`](data/stages/01_base_lemmas/SUMMARY.yaml)).
 - **Etap 02 — wszystkie unikatowe słowa**
-  (`data/stages/02_unique_words/`): pełny zbiór unikatowych słów (formy
-  odmienione i lematy bazowe) ze wszystkich 5 źródeł (`words.tsv`,
+  (`data/stages/02_unique_words/`): budowany na bazie zaakceptowanych lematów
+  z Etapu 01 (`lemmas.tsv`) — rozszerza je o formy odmienione z pozostałych
+  źródeł, stosuje te same reguły czyszczenia oraz odrzuca formy z lematami
+  spoza Etapu 01 (`words.tsv`,
   [`sample.tsv`](data/stages/02_unique_words/sample.tsv),
   [`SUMMARY.yaml`](data/stages/02_unique_words/SUMMARY.yaml)).
 

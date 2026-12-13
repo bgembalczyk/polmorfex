@@ -6,41 +6,14 @@ from pathlib import Path
 from polmorfex.stages.common import (
     DEFAULT_DOWNLOADS_DIR,
     DEFAULT_SOURCES_DIR,
-    FilterRule,
+    STANDARD_FILTERS,
     StageConfig,
     StageResult,
     build_vocabulary_stage,
-    contains_cyrillic,
-    contains_non_latin_letter,
-    starts_with_punctuation,
-    starts_with_symbol,
 )
 
 DEFAULT_OUTPUT_DIR = Path("data/stages/01_base_lemmas")
 DEFAULT_SAMPLE_MODULUS = 100
-
-STAGE01_FILTERS: tuple[FilterRule, ...] = (
-    FilterRule(
-        name="contains_cyrillic",
-        description="Exclude lemmas containing any Cyrillic character.",
-        matches=contains_cyrillic,
-    ),
-    FilterRule(
-        name="contains_non_latin_letter",
-        description="Exclude lemmas containing any non-Latin letter.",
-        matches=contains_non_latin_letter,
-    ),
-    FilterRule(
-        name="starts_with_punctuation",
-        description="Exclude lemmas starting with Unicode punctuation.",
-        matches=starts_with_punctuation,
-    ),
-    FilterRule(
-        name="starts_with_symbol",
-        description="Exclude lemmas starting with a Unicode symbol.",
-        matches=starts_with_symbol,
-    ),
-)
 
 
 def build_stage01(
@@ -67,7 +40,7 @@ def build_stage01(
         sources_dir=sources_dir,
         downloads_dir=downloads_dir,
         output_dir=output_dir,
-        filters=STAGE01_FILTERS,
+        filters=STANDARD_FILTERS,
     )
     return build_vocabulary_stage(cfg, workers=workers)
 

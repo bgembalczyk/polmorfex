@@ -16,6 +16,7 @@ from polmorfex.stages.stage02_unique_words import (
     DEFAULT_OUTPUT_DIR as STAGE02_OUTPUT_DIR,
 )
 from polmorfex.stages.stage02_unique_words import (
+    Stage02Options,
     build_stage02,
 )
 
@@ -95,23 +96,42 @@ def _build_parser() -> argparse.ArgumentParser:
 
     stage02 = subparsers.add_parser(
         "stage02",
-        help="Build Stage 02 dataset of all unique words (forms + lemmas).",
+        help="Build Stage 02 unique words from Stage 01 base lemmas.",
     )
     _add_stage_args(stage02, STAGE02_OUTPUT_DIR)
+    stage02.add_argument(
+        "--stage01-dir",
+        type=Path,
+        default=STAGE01_OUTPUT_DIR,
+        help="Directory containing Stage 01 lemmas.tsv.",
+    )
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> None:
     """Run the polmorfex CLI."""
     args = _build_parser().parse_args(argv)
-    if args.command in ("stage01", "stage02"):
-        builder = build_stage01 if args.command == "stage01" else build_stage02
-        result = builder(
+    if args.command == "stage01":
+        result = build_stage01(
             sources_dir=args.sources_dir,
             downloads_dir=args.downloads_dir,
             output_dir=args.output_dir,
             workers=args.workers,
         )
+    elif args.command == "stage02":
+        result = build_stage02(
+            Stage02Options(
+                stage01_dir=args.stage01_dir,
+                sources_dir=args.sources_dir,
+                downloads_dir=args.downloads_dir,
+                output_dir=args.output_dir,
+            ),
+            workers=args.workers,
+        )
+    else:
+        result = None
+
+    if result is not None:
         sys.stdout.write(
             f"{args.command} complete in {result.elapsed_seconds:.2f}s "
             f"({result.workers} workers): "

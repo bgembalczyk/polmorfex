@@ -72,6 +72,30 @@ def starts_with_symbol(item: str) -> bool:
     return bool(item) and unicodedata.category(item[0]).startswith("S")
 
 
+STANDARD_FILTERS: tuple[FilterRule, ...] = (
+    FilterRule(
+        name="contains_cyrillic",
+        description="Exclude entries containing any Cyrillic character.",
+        matches=contains_cyrillic,
+    ),
+    FilterRule(
+        name="contains_non_latin_letter",
+        description="Exclude entries containing any non-Latin letter.",
+        matches=contains_non_latin_letter,
+    ),
+    FilterRule(
+        name="starts_with_punctuation",
+        description="Exclude entries starting with Unicode punctuation.",
+        matches=starts_with_punctuation,
+    ),
+    FilterRule(
+        name="starts_with_symbol",
+        description="Exclude entries starting with a Unicode symbol.",
+        matches=starts_with_symbol,
+    ),
+)
+
+
 @dataclass(frozen=True, slots=True)
 class StageConfig:
     """Configuration for building a vocabulary stage."""
@@ -135,7 +159,8 @@ def in_canary_sample(item: str, modulus: int) -> bool:
     return int.from_bytes(digest, "big") % modulus == 0
 
 
-def _find_tab_data_offset(plain_path: Path) -> int:
+def find_tab_data_offset(plain_path: Path) -> int:
+    """Return byte offset of the first data row in a Morfeusz tab."""
     in_copyright = False
     offset = 0
     with plain_path.open("rb") as handle:
@@ -155,11 +180,12 @@ def _find_tab_data_offset(plain_path: Path) -> int:
     return offset
 
 
-def _split_byte_ranges(
+def split_byte_ranges(
     file_path: Path,
     start_offset: int,
     num_chunks: int,
 ) -> list[tuple[int, int]]:
+    """Split ``file_path`` into newline-aligned byte ranges."""
     file_size = file_path.stat().st_size
     if file_size <= start_offset:
         return []
@@ -356,10 +382,10 @@ def _build_tasks(
         ),
     ):
         if plain.is_file():
-            offset = _find_tab_data_offset(plain)
+            offset = find_tab_data_offset(plain)
             tasks.extend(
                 ("tab_chunk", plain, start, end, bit, include_forms)
-                for start, end in _split_byte_ranges(plain, offset, tab_chunks)
+                for start, end in split_byte_ranges(plain, offset, tab_chunks)
             )
         elif gz.is_file():
             tasks.append(("tab_gz", gz, bit, include_forms))
@@ -374,7 +400,7 @@ def _build_tasks(
         if plain.is_file():
             tasks.extend(
                 ("nkjp_chunk", plain, start, end, include_forms)
-                for start, end in _split_byte_ranges(plain, 0, nkjp_chunks)
+                for start, end in split_byte_ranges(plain, 0, nkjp_chunks)
             )
         elif gz.is_file():
             tasks.append(("nkjp_gz", gz, include_forms))
@@ -488,12 +514,14 @@ def _apply_filters(
     ordered: list[tuple[str, int]],
     cfg: StageConfig,
     compact_header: str,
+    *,
+    extra_removed: dict[str, tuple[str, dict[str, int]]] | None = None,
 ) -> tuple[
     list[tuple[str, int]],
     dict[str, int],
     list[dict[str, object]],
 ]:
-    if not cfg.filters:
+    if not cfg.filters and not extra_removed:
         return ordered, {}, []
 
     kept: list[tuple[str, int]] = []
@@ -512,17 +540,28 @@ def _apply_filters(
 
     removed_dir = cfg.output_dir / "removed"
     removed_dir.mkdir(parents=True, exist_ok=True)
-    expected_names = {f"{rule.name}.tsv" for rule in cfg.filters}
+    extra_rules = extra_removed or {}
+    expected_names = {f"{rule.name}.tsv" for rule in cfg.filters} | {
+        f"{name}.tsv" for name in extra_rules
+    }
     for existing in removed_dir.glob("*.tsv"):
         if existing.name not in expected_names:
             existing.unlink()
 
     removed_counts: dict[str, int] = {}
     rule_summaries: list[dict[str, object]] = []
-    for rule in cfg.filters:
-        matches = matched_by_rule[rule.name]
-        removed_counts[rule.name] = len(matches)
-        out_path = removed_dir / f"{rule.name}.tsv"
+    all_rule_outputs: list[tuple[str, str, list[tuple[str, int]]]] = [
+        (rule.name, rule.description, matched_by_rule[rule.name])
+        for rule in cfg.filters
+    ]
+    all_rule_outputs.extend(
+        (name, desc, sorted(bucket.items()))
+        for name, (desc, bucket) in extra_rules.items()
+    )
+
+    for name, description, matches in all_rule_outputs:
+        removed_counts[name] = len(matches)
+        out_path = removed_dir / f"{name}.tsv"
         written = matches[: cfg.max_removed_rows]
         with out_path.open("w", encoding="utf-8", newline="\n") as out:
             out.write(compact_header)
@@ -530,8 +569,8 @@ def _apply_filters(
                 out.write(_format_compact_row(item, mask))
         rule_summaries.append(
             {
-                "name": rule.name,
-                "description": rule.description,
+                "name": name,
+                "description": description,
                 "removed_count": len(matches),
                 "file": f"removed/{out_path.name}",
                 "written_rows": len(written),
@@ -541,18 +580,54 @@ def _apply_filters(
     return kept, removed_counts, rule_summaries
 
 
-def build_vocabulary_stage(
-    cfg: StageConfig,
-    *,
-    workers: int | None = None,
-) -> StageResult:
-    """Collect unique lemmas or words and write stage artifacts."""
-    t0 = time.perf_counter()
-    worker_count = (
-        max(1, workers) if workers is not None else max(1, os.cpu_count() or 1)
-    )
-    items, total_exact_case = _collect_items(cfg, worker_count)
+def load_stage_tsv(tsv_path: Path) -> dict[str, int]:
+    """Load a stage TSV into an ``{item: bitmask}`` mapping."""
+    if not tsv_path.is_file():
+        msg = (
+            f"Required input stage file not found: {tsv_path}. "
+            "Run the preceding stage first."
+        )
+        raise FileNotFoundError(msg)
+    items: dict[str, int] = {}
+    with tsv_path.open("r", encoding="utf-8") as handle:
+        header = handle.readline().rstrip("\r\n").split("\t")
+        bit_cols = [
+            (idx, bit)
+            for idx, col in enumerate(header)
+            for name, bit in SOURCE_BITS
+            if col == f"in_{name}"
+        ]
+        # Fallback alias for in_metamorphosis -> BIT_METAMORPHOSIS
+        if not any(bit == BIT_METAMORPHOSIS for _, bit in bit_cols):
+            for idx, col in enumerate(header):
+                if col == "in_metamorphosis":
+                    bit_cols.append((idx, BIT_METAMORPHOSIS))
+        for line in handle:
+            parts = line.rstrip("\r\n").split("\t")
+            mask = 0
+            for idx, bit in bit_cols:
+                if parts[idx] == "1":
+                    mask |= bit
+            items[parts[0]] = mask
+    return items
 
+
+@dataclass(frozen=True, slots=True)
+class StageWriteRequest:
+    """Inputs for writing filtered stage outputs and summary."""
+
+    cfg: StageConfig
+    items: dict[str, int]
+    total_exact_case: int
+    elapsed_start: float
+    worker_count: int
+    extra_removed: dict[str, tuple[str, dict[str, int]]] | None = None
+    upstream_stage: dict[str, object] | None = None
+
+
+def write_stage_outputs(req: StageWriteRequest) -> StageResult:
+    """Filter items and write TSV, sample, removed logs, and summary."""
+    cfg = req.cfg
     cfg.output_dir.mkdir(parents=True, exist_ok=True)
     data_path = cfg.output_dir / cfg.output_filename
     sample_path = cfg.output_dir / "sample.tsv"
@@ -571,15 +646,22 @@ def build_vocabulary_stage(
     compact_columns = [cfg.item_column, "sources"]
     compact_header = "\t".join(compact_columns) + "\n"
 
-    ordered_all = sorted(items.items())
+    ordered_all = sorted(req.items.items())
     total_before_filter = len(ordered_all)
-    case_variants_merged = total_exact_case - total_before_filter
+    case_variants_merged = max(0, req.total_exact_case - total_before_filter)
     ordered, removed_by_rule, rule_summaries = _apply_filters(
         ordered_all,
         cfg,
         compact_header,
+        extra_removed=req.extra_removed,
     )
-    total_removed = total_before_filter - len(ordered)
+    extra_unique_removed: set[str] = set()
+    if req.extra_removed:
+        for _, bucket in req.extra_removed.values():
+            extra_unique_removed.update(bucket)
+    total_removed = (total_before_filter - len(ordered)) + len(
+        extra_unique_removed
+    )
 
     per_source: Counter[str] = Counter()
     by_source_count: Counter[int] = Counter()
@@ -606,52 +688,54 @@ def build_vocabulary_stage(
 
     data_sha256 = compute_sha256(data_path)
     sample_sha256 = compute_sha256(sample_path)
-    elapsed = round(time.perf_counter() - t0, 2)
+    elapsed = round(time.perf_counter() - req.elapsed_start, 2)
 
     summary: dict[str, object] = {
         "stage": cfg.stage_name,
         "mode": cfg.mode,
         "case_normalization": "lowercase",
         "description": cfg.description,
-        "output_file": {
-            "path": data_path.name,
-            "storage": "local",
-            "format": "tsv",
-            "encoding": "utf-8",
-            "bytes": data_path.stat().st_size,
-            "sha256": data_sha256,
-            "columns": columns,
+    }
+    if req.upstream_stage is not None:
+        summary["upstream_stage"] = req.upstream_stage
+    summary["output_file"] = {
+        "path": data_path.name,
+        "storage": "local",
+        "format": "tsv",
+        "encoding": "utf-8",
+        "bytes": data_path.stat().st_size,
+        "sha256": data_sha256,
+        "columns": columns,
+    }
+    summary["sample_file"] = {
+        "path": sample_path.name,
+        "storage": "git",
+        "selection": f"blake2b(item.lower()) % {cfg.sample_modulus} == 0",
+        "columns": compact_columns,
+        "rows": sample_rows,
+        "bytes": sample_path.stat().st_size,
+        "sha256": sample_sha256,
+    }
+    summary["stats"] = {
+        "total_exact_case": req.total_exact_case,
+        "case_variants_merged": case_variants_merged,
+        "total_before_filter": total_before_filter + len(extra_unique_removed),
+        "total_removed_unique": total_removed,
+        "total_unique": len(ordered),
+        "per_source": {name: per_source[name] for name, _ in SOURCE_BITS},
+        "by_source_count": {
+            str(k): by_source_count[k] for k in sorted(by_source_count)
         },
-        "sample_file": {
-            "path": sample_path.name,
-            "storage": "git",
-            "selection": (
-                f"blake2b(item.lower()) % {cfg.sample_modulus} == 0"
-            ),
-            "columns": compact_columns,
-            "rows": sample_rows,
-            "bytes": sample_path.stat().st_size,
-            "sha256": sample_sha256,
-        },
-        "stats": {
-            "total_exact_case": total_exact_case,
-            "case_variants_merged": case_variants_merged,
-            "total_before_filter": total_before_filter,
-            "total_removed_unique": total_removed,
-            "total_unique": len(ordered),
-            "per_source": {name: per_source[name] for name, _ in SOURCE_BITS},
-            "by_source_count": {
-                str(k): by_source_count[k] for k in sorted(by_source_count)
-            },
-            "by_source_combination": {
-                _mask_label(mask): count
-                for mask, count in by_combination.most_common()
-            },
+        "by_source_combination": {
+            _mask_label(mask): count
+            for mask, count in by_combination.most_common()
         },
     }
     if rule_summaries:
         summary["filtering"] = {
-            "total_before_filter": total_before_filter,
+            "total_before_filter": (
+                total_before_filter + len(extra_unique_removed)
+            ),
             "total_removed_unique": total_removed,
             "total_after_filter": len(ordered),
             "rules": rule_summaries,
@@ -665,9 +749,9 @@ def build_vocabulary_stage(
         data_path=data_path,
         sample_path=sample_path,
         summary_path=summary_path,
-        total_exact_case=total_exact_case,
+        total_exact_case=req.total_exact_case,
         case_variants_merged=case_variants_merged,
-        total_before_filter=total_before_filter,
+        total_before_filter=total_before_filter + len(extra_unique_removed),
         total_removed=total_removed,
         total_unique=len(ordered),
         sample_rows=sample_rows,
@@ -675,5 +759,27 @@ def build_vocabulary_stage(
         data_sha256=data_sha256,
         sample_sha256=sample_sha256,
         elapsed_seconds=elapsed,
-        workers=worker_count,
+        workers=req.worker_count,
+    )
+
+
+def build_vocabulary_stage(
+    cfg: StageConfig,
+    *,
+    workers: int | None = None,
+) -> StageResult:
+    """Collect unique lemmas or words and write stage artifacts."""
+    t0 = time.perf_counter()
+    worker_count = (
+        max(1, workers) if workers is not None else max(1, os.cpu_count() or 1)
+    )
+    items, total_exact_case = _collect_items(cfg, worker_count)
+    return write_stage_outputs(
+        StageWriteRequest(
+            cfg=cfg,
+            items=items,
+            total_exact_case=total_exact_case,
+            elapsed_start=t0,
+            worker_count=worker_count,
+        )
     )
