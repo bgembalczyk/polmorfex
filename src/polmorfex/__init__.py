@@ -145,15 +145,17 @@ def main(argv: Sequence[str] | None = None) -> None:
         sys.stdout.write(
             f"stage02 complete in {res02.elapsed_seconds:.2f}s "
             f"({res02.workers} workers):\n"
-            f"  inflections: {res02.inflection_pairs} -> "
+            f"  inflections:        {res02.inflection_pairs} -> "
             f"{res02.inflections_path}\n"
-            f"  derivations: {res02.derivation_pairs} -> "
+            f"  derivations:        {res02.derivation_pairs} -> "
             f"{res02.derivations_path}\n"
-            f"  ambiguous:   {res02.ambiguous_pairs} -> "
+            f"  ambiguous:          {res02.ambiguous_pairs} -> "
             f"{res02.ambiguous_path}\n"
-            f"  deferred:    {res02.deferred_conflicting_morphemes} -> "
-            f"{res02.deferred_path}\n"
-            f"  summary:     {res02.summary_path}\n"
+            f"  deferred morphemes: {res02.deferred_conflicting_morphemes} -> "
+            f"{res02.deferred_morphemes_path}\n"
+            f"  deferred pos:       {res02.deferred_conflicting_pos} -> "
+            f"{res02.deferred_pos_path}\n"
+            f"  summary:            {res02.summary_path}\n"
         )
         return
 

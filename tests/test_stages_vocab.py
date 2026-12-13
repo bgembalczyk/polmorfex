@@ -31,6 +31,10 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
         "bić\tbicie\tV\tN\tie\tsuffix\n"
         "dołek\tdołeczek\tN\tN\teczek\tsuffix\n"
         "dołek\tdołeczek\tN\tN\tek\tsuffix\n"
+        "badać\tbadany\tV\tU\tany\tsuffix\n"
+        "badać\tbadany\tV\tN\tany\tsuffix\n"
+        "bednarz\tbednarski\tN\tJ\tski\tsuffix\n"
+        "bednarz\tbednarski\tN\tN\tski\tsuffix\n"
         "*kъrčь\t-anka\tN\tN\tka\tsuffix\n"
         "слово\t#tag\tN\tN\tg\tsuffix\n"
         "σκοπέω\t+że\tV\tN\tże\tsuffix\n",
@@ -56,6 +60,7 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
         "słownika\tsłownik\tsubst:sg:gen:m3\t\t\n"
         "pisanie\tpisać\tger:sg:nom:n:imperf:aff\t\t\n"
         "bicie\tbić\tger:sg:nom:n:imperf:aff\t\t\n"
+        "badany\tbadać\tppas:sg:nom:m1:imperf:aff\t\t\n"
         "mamy\tmama\tsubst:pl:nom:f\t\t\n"
         "mamy\tmieć\tfin:pl:pri:imperf\t\t\n"
         "Dom\tdom\tsubst:sg:nom:m3\t\t\n",
@@ -213,6 +218,14 @@ def test_canary_sample_is_case_and_context_invariant() -> None:
     )
 
 
+def _read_pair_table(path: Path) -> dict[tuple[str, str], list[str]]:
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return {
+        (cols[0], cols[1]): cols[2:]
+        for cols in (line.split("\t") for line in lines[1:])
+    }
+
+
 def test_stage02_splits_inflections_derivations_and_ambiguous(
     tmp_path: Path,
 ) -> None:
@@ -256,27 +269,11 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     assert res_seq.derivations_sha256 == res_par.derivations_sha256
     assert res_seq.ambiguous_sha256 == res_par.ambiguous_sha256
 
-    infl_lines = res_seq.inflections_path.read_text(
-        encoding="utf-8"
-    ).splitlines()
-    infl_rows = {
-        (cols[0], cols[1]): cols[2:]
-        for cols in (line.split("\t") for line in infl_lines[1:])
-    }
-    deriv_lines = res_seq.derivations_path.read_text(
-        encoding="utf-8"
-    ).splitlines()
-    deriv_rows = {
-        (cols[0], cols[1]): cols[2:]
-        for cols in (line.split("\t") for line in deriv_lines[1:])
-    }
-    ambig_lines = res_seq.ambiguous_path.read_text(
-        encoding="utf-8"
-    ).splitlines()
-    ambig_rows = {
-        (cols[0], cols[1]): cols[2:]
-        for cols in (line.split("\t") for line in ambig_lines[1:])
-    }
+    infl_rows = _read_pair_table(res_seq.inflections_path)
+    deriv_rows = _read_pair_table(res_seq.derivations_path)
+    ambig_rows = _read_pair_table(res_seq.ambiguous_path)
+    morph_rows = _read_pair_table(res_seq.deferred_morphemes_path)
+    pos_rows = _read_pair_table(res_seq.deferred_pos_path)
 
     # Three tables must be pairwise disjoint.
     assert set(infl_rows).isdisjoint(deriv_rows)
@@ -286,15 +283,17 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     # Pure inflections (including homographic pairs as separate rows).
     assert infl_rows[("słowa", "słowo")] == ["0", "1", "1", "1", "3"]
     assert infl_rows[("słownika", "słownik")] == ["0", "1", "0", "0", "1"]
-    assert ("mamy", "mama") in infl_rows
-    assert ("mamy", "mieć") in infl_rows
-    assert ("chciałabym", "chcieć") in infl_rows
-    assert ("że", "że") in infl_rows
-    assert ("że", "+ż") not in infl_rows
-    assert ("μm", "dom") not in infl_rows
-    assert ("10-tą", "10") not in infl_rows
+    for present in (
+        ("mamy", "mama"),
+        ("mamy", "mieć"),
+        ("chciałabym", "chcieć"),
+        ("że", "że"),
+    ):
+        assert present in infl_rows
+    for absent in (("że", "+ż"), ("μm", "dom"), ("10-tą", "10")):
+        assert absent not in infl_rows
 
-    # Pure derivations from MorphyNet.
+    # Pure derivations and ambiguous pairs.
     assert deriv_rows[("słownik", "słowo")] == [
         "nik",
         "suffix",
@@ -309,8 +308,6 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
         "N",
         "morphynet",
     ]
-
-    # Overlapping inflection+derivation pair goes to ambiguous.tsv.
     assert ambig_rows[("pisanie", "pisać")] == [
         "nie",
         "suffix",
@@ -320,17 +317,12 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
         "morphynet",
     ]
 
-    # Conflicting-morpheme pairs are deferred rather than removed.
+    # Conflicting-morpheme and conflicting-POS pairs are deferred.
     assert ("bicie", "bić") not in ambig_rows
     assert ("dołeczek", "dołek") not in deriv_rows
-    deferred_lines = res_seq.deferred_path.read_text(
-        encoding="utf-8"
-    ).splitlines()
-    deferred_rows = {
-        (cols[0], cols[1]): cols[2:]
-        for cols in (line.split("\t") for line in deferred_lines[1:])
-    }
-    assert deferred_rows[("bicie", "bić")] == [
+    assert ("badany", "badać") not in ambig_rows
+    assert ("bednarski", "bednarz") not in deriv_rows
+    assert morph_rows[("bicie", "bić")] == [
         "ambiguous",
         "cie,ie",
         "suffix",
@@ -339,7 +331,7 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
         "sgjp",
         "morphynet",
     ]
-    assert deferred_rows[("dołeczek", "dołek")] == [
+    assert morph_rows[("dołeczek", "dołek")] == [
         "derivations",
         "eczek,ek",
         "suffix",
@@ -348,7 +340,26 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
         "",
         "morphynet",
     ]
-    assert res_seq.deferred_conflicting_morphemes == len(deferred_rows)
+    assert pos_rows[("badany", "badać")] == [
+        "ambiguous",
+        "any",
+        "suffix",
+        "V",
+        "N,U",
+        "sgjp",
+        "morphynet",
+    ]
+    assert pos_rows[("bednarski", "bednarz")] == [
+        "derivations",
+        "ski",
+        "suffix",
+        "N",
+        "J,N",
+        "",
+        "morphynet",
+    ]
+    assert res_seq.deferred_conflicting_morphemes == len(morph_rows)
+    assert res_seq.deferred_conflicting_pos == len(pos_rows)
 
     assert in_pair_sample("Słowa", "Słowo", 10) == in_pair_sample(
         "słowa",
@@ -364,6 +375,5 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     assert summary["tables"]["inflections"]["rows"] == len(infl_rows)
     assert summary["tables"]["derivations"]["rows"] == len(deriv_rows)
     assert summary["tables"]["ambiguous"]["rows"] == len(ambig_rows)
-    assert summary["deferred"]["rules"][0]["deferred_count"] == len(
-        deferred_rows
-    )
+    assert summary["deferred"]["rules"][0]["deferred_count"] == len(morph_rows)
+    assert summary["deferred"]["rules"][1]["deferred_count"] == len(pos_rows)

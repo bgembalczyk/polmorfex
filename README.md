@@ -39,9 +39,10 @@ czyszczenia także `removed/<reguła>.tsv`).
     adrian`; próbka
     [`sample_ambiguous.tsv`](data/stages/02_word_relations/sample_ambiguous.tsv)),
   - oraz [`SUMMARY.yaml`](data/stages/02_word_relations/SUMMARY.yaml),
-    odłożone konflikty morfemowe
+    odłożone konflikty
     [`deferred/conflicting_morphemes.tsv`](data/stages/02_word_relations/deferred/conflicting_morphemes.tsv)
-    i katalog trwałych odrzutów `removed/`.
+    i [`deferred/conflicting_pos.tsv`](data/stages/02_word_relations/deferred/conflicting_pos.tsv)
+    oraz katalog trwałych odrzutów `removed/`.
 
 ```sh
 uv run polmorfex stage01

@@ -52,13 +52,23 @@ class FilterRule:
 
 def contains_cyrillic(item: str) -> bool:
     """Return True if ``item`` contains any Cyrillic character."""
-    return any("CYRILLIC" in unicodedata.name(ch, "") for ch in item)
+    if item.isascii():
+        return False
+    return any(
+        not ch.isascii() and "CYRILLIC" in unicodedata.name(ch, "")
+        for ch in item
+    )
 
 
 def contains_non_latin_letter(item: str) -> bool:
     """Return True if ``item`` contains any non-Latin letter."""
+    if item.isascii():
+        return False
     return any(
-        ch.isalpha() and "LATIN" not in unicodedata.name(ch, "") for ch in item
+        not ch.isascii()
+        and ch.isalpha()
+        and "LATIN" not in unicodedata.name(ch, "")
+        for ch in item
     )
 
 

@@ -3,7 +3,7 @@ case_normalization: lowercase
 description: 'Disjoint relational pair tables derived from Stage 01 base lemmas: pure
   inflectional pairs (inflections.tsv), pure derivational pairs (derivations.tsv),
   and overlapping pairs present in both inflectional and derivational sources (ambiguous.tsv).
-  Pairs with conflicting morpheme annotations are deferred to deferred/conflicting_morphemes.tsv.'
+  Pairs with conflicting morpheme or POS annotations are deferred under deferred/.'
 upstream_stage:
   stage: 01_base_lemmas
   file: data/stages/01_base_lemmas/lemmas.tsv
@@ -45,9 +45,9 @@ tables:
   derivations:
     path: derivations.tsv
     storage: local
-    rows: 50078
-    bytes: 2284149
-    sha256: bb53c2413f3eeea4ea1391abe338b892f5c5720f885f0aa690d2266743f79bc0
+    rows: 49959
+    bytes: 2279011
+    sha256: a415174ca09f375344754d9245809a5d7fc75b6497180da234a1a921baa21527
     columns:
     - word
     - base_lemma
@@ -68,15 +68,15 @@ tables:
       - source_pos
       - target_pos
       - sources
-      rows: 2473
-      bytes: 113282
-      sha256: 2266350d5350dfde169de9ba42dcdbcaec7293b13dbaec136dc8f130a0aff322
+      rows: 2469
+      bytes: 113100
+      sha256: 431c09800fd581be5d69782d7303c3d70cbe934cee0155c39d2e879395b2ea6a
   ambiguous:
     path: ambiguous.tsv
     storage: local
-    rows: 7627
-    bytes: 478066
-    sha256: c2eafaa96210c72f6973fa9387e17e8e905b2368547714db2d18b6d0826afcdc
+    rows: 7611
+    bytes: 477075
+    sha256: 9d51036a0fc0412bd7531da18c9244f907f5afe459182804f92a1d418bf9c68c
     columns:
     - word
     - base_lemma
@@ -99,9 +99,9 @@ tables:
       - target_pos
       - inflection_sources
       - derivation_sources
-      rows: 1495
-      bytes: 93563
-      sha256: e97be12743edfd915889c9fbdf3dab0b7756d23122678a0470ae341c388396b4
+      rows: 1490
+      bytes: 93249
+      sha256: 566961785fa06242db324ff4f7ef7a0185c3bd51633fe0da21c6b5d429547140
 deferred:
   rules:
   - name: conflicting_morphemes
@@ -125,6 +125,27 @@ deferred:
       ambiguous: 8
     bytes: 20887
     sha256: 8b213c457aa97ff2ccd42257a23b17633201d1d04a9976a78f9cc6a9d0bf29bf
+  - name: conflicting_pos
+    description: Pairs with matching morpheme and affix_type but multiple source_pos
+      or target_pos annotations in derivational sources, set aside for later resolution.
+    storage: git
+    file: deferred/conflicting_pos.tsv
+    columns:
+    - word
+    - base_lemma
+    - origin_table
+    - morpheme
+    - affix_type
+    - source_pos
+    - target_pos
+    - inflection_sources
+    - derivation_sources
+    deferred_count: 135
+    by_origin_table:
+      derivations: 119
+      ambiguous: 16
+    bytes: 7945
+    sha256: 13c0a613b4b2e74836910d091e117913de46562629e28970de70734f4225cf81
 filtering:
   rules:
   - name: contains_cyrillic
