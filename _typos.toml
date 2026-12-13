@@ -1,2 +1,11 @@
 [files]
-extend-exclude = ["uv.lock", ".venv", ".claude", "data/sources/**/*.tsv"]
+extend-exclude = [
+    "uv.lock",
+    ".venv",
+    ".claude",
+    "data/sources/**/*.tsv",
+    "data/sources/**/*.useg",
+]
+
+[default.extend-words]
+useg = "useg"

@@ -1,0 +1,63 @@
+id: unisegments_metamorphosis
+name: UniSegments 1.5 - pol-Metamorphosis
+language: pl
+iso639_3: pol
+upstream:
+  collection: Universal Segmentations 1.5 (UniSegments 1.5)
+  handle: http://hdl.handle.net/11234/1-6130
+  project_page: https://ufal.mff.cuni.cz/universal-segmentations
+  archive: UniSegments-1.5-public.tar.gz
+  archive_url: >-
+    https://lindat.mff.cuni.cz/repository/bitstreams/5be88600-8eff-4d4b-b8e7-d2b9437d464b/download
+  release_date: "2026-03-25"
+  imported_at: "2026-12-13"
+license:
+  spdx: CC-BY-SA-4.0
+  url: https://creativecommons.org/licenses/by-sa/4.0/
+citation:
+  authors: >-
+    Vojtěch John, Zdeněk Žabokrtský, Benjamin Reeves, Magda Ševčíková, et al.
+  title: Universal Segmentations 1.5 (UniSegments 1.5)
+  venue: LINDAT/CLARIAH-CZ, UFAL, Charles University
+  year: 2026
+  url: http://hdl.handle.net/11234/1-6130
+files:
+  - path: pol-Metamorphosis.useg
+    upstream_path: >-
+      universal-segmentations-1.5/data/pol-Metamorphosis/pol-Metamorphosis.useg
+    sha256: 03c05b614ecdf4cbe4d159f7221c39d4cdabf1506006f5a7d4cb840bd0d5a8b7
+    bytes: 49724
+    rows: 200
+    kind: full_morphological_segmentation
+    annotation: manual
+    completeness: complete
+    morph_type_labels: false
+    format: useg
+    encoding: utf-8
+    has_header: false
+    columns:
+      - form
+      - lemma
+      - upos
+      - segmentation
+      - annotation_json
+  - path: LICENSE.txt
+    upstream_path: >-
+      universal-segmentations-1.5/data/pol-Metamorphosis/LICENSE.txt
+    sha256: dbd177567574d9c0efa14f863136e550b92537a02025378f7e8000573db6aa08
+    bytes: 152
+notes:
+  - >-
+    Manual, complete morphological segmentation of 200 inflected Polish
+    word forms (pilot1 Metamorphosis batch) with UPOS, UD_feats and PPM
+    frequency.
+  - >-
+    Contains morph boundaries/spans (1 to 6 morphs per word) without morph
+    type tags (no root/prefix/suffix/ending labels).
+  - >-
+    The other Polish dataset in UniSegments 1.5 (pol-Morphynet, 58,711 rows)
+    was intentionally skipped because it is derived from the same MorphyNet
+    file already imported under data/sources/morphynet/.
+  - >-
+    Stored verbatim without modifications so SHA-256 checksums match
+    upstream.
