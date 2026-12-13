@@ -5,13 +5,17 @@ import hashlib
 import json
 import os
 import time
+import unicodedata
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal, TextIO
+from typing import TYPE_CHECKING, Literal, TextIO
 
 import yaml
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 CollectMode = Literal["lemmas", "words"]
 
@@ -32,9 +36,29 @@ SOURCE_BITS: tuple[tuple[str, int], ...] = (
 _CHUNK_SIZE = 1024 * 1024
 _MIN_PARALLEL_BYTES = 4 * 1024 * 1024
 _ALL_SOURCES_COUNT = len(SOURCE_BITS)
+DEFAULT_MAX_REMOVED_ROWS = 5000
 
 DEFAULT_SOURCES_DIR = Path("data/sources")
 DEFAULT_DOWNLOADS_DIR = Path("data/downloads")
+
+
+@dataclass(frozen=True, slots=True)
+class FilterRule:
+    """Named exclusion rule applied to collected stage items."""
+
+    name: str
+    description: str
+    matches: Callable[[str], bool]
+
+
+def contains_cyrillic(item: str) -> bool:
+    """Return True if ``item`` contains any Cyrillic character."""
+    return any("CYRILLIC" in unicodedata.name(ch, "") for ch in item)
+
+
+def starts_with_punctuation(item: str) -> bool:
+    """Return True if ``item`` starts with Unicode punctuation."""
+    return bool(item) and unicodedata.category(item[0]).startswith("P")
 
 
 @dataclass(frozen=True, slots=True)
@@ -50,6 +74,8 @@ class StageConfig:
     sources_dir: Path = DEFAULT_SOURCES_DIR
     downloads_dir: Path = DEFAULT_DOWNLOADS_DIR
     output_dir: Path = Path("data/stages")
+    filters: tuple[FilterRule, ...] = ()
+    max_removed_rows: int = DEFAULT_MAX_REMOVED_ROWS
 
 
 @dataclass(frozen=True, slots=True)
@@ -59,9 +85,12 @@ class StageResult:
     data_path: Path
     sample_path: Path
     summary_path: Path
+    total_before_filter: int
+    total_removed: int
     total_unique: int
     total_unique_lower: int
     sample_rows: int
+    removed_by_rule: dict[str, int]
     data_sha256: str
     sample_sha256: str
     elapsed_seconds: float
@@ -409,6 +438,77 @@ def compute_sha256(file_path: Path) -> str:
     return digest.hexdigest()
 
 
+def _format_row(item: str, mask: int) -> str:
+    lower = item.lower()
+    count = mask.bit_count()
+    return (
+        f"{item}\t{lower}\t"
+        f"{1 if mask & BIT_MORPHYNET else 0}\t"
+        f"{1 if mask & BIT_METAMORPHOSIS else 0}\t"
+        f"{1 if mask & BIT_SGJP else 0}\t"
+        f"{1 if mask & BIT_POLIMORF else 0}\t"
+        f"{1 if mask & BIT_NKJP1M else 0}\t"
+        f"{count}\n"
+    )
+
+
+def _apply_filters(
+    ordered: list[tuple[str, int]],
+    cfg: StageConfig,
+    header_line: str,
+) -> tuple[
+    list[tuple[str, int]],
+    dict[str, int],
+    list[dict[str, object]],
+]:
+    if not cfg.filters:
+        return ordered, {}, []
+
+    kept: list[tuple[str, int]] = []
+    matched_by_rule: dict[str, list[tuple[str, int]]] = {
+        rule.name: [] for rule in cfg.filters
+    }
+
+    for item, mask in ordered:
+        excluded = False
+        for rule in cfg.filters:
+            if rule.matches(item):
+                matched_by_rule[rule.name].append((item, mask))
+                excluded = True
+        if not excluded:
+            kept.append((item, mask))
+
+    removed_dir = cfg.output_dir / "removed"
+    removed_dir.mkdir(parents=True, exist_ok=True)
+    expected_names = {f"{rule.name}.tsv" for rule in cfg.filters}
+    for existing in removed_dir.glob("*.tsv"):
+        if existing.name not in expected_names:
+            existing.unlink()
+
+    removed_counts: dict[str, int] = {}
+    rule_summaries: list[dict[str, object]] = []
+    for rule in cfg.filters:
+        matches = matched_by_rule[rule.name]
+        removed_counts[rule.name] = len(matches)
+        out_path = removed_dir / f"{rule.name}.tsv"
+        written = matches[: cfg.max_removed_rows]
+        with out_path.open("w", encoding="utf-8", newline="\n") as out:
+            out.write(header_line)
+            for item, mask in written:
+                out.write(_format_row(item, mask))
+        rule_summaries.append(
+            {
+                "name": rule.name,
+                "description": rule.description,
+                "removed_count": len(matches),
+                "file": f"removed/{out_path.name}",
+                "written_rows": len(written),
+                "truncated": len(matches) > len(written),
+            }
+        )
+    return kept, removed_counts, rule_summaries
+
+
 def build_vocabulary_stage(
     cfg: StageConfig,
     *,
@@ -438,16 +538,23 @@ def build_vocabulary_stage(
     ]
     header_line = "\t".join(columns) + "\n"
 
+    ordered_all = sorted(
+        items.items(),
+        key=lambda pair: (pair[0].lower(), pair[0]),
+    )
+    total_before_filter = len(ordered_all)
+    ordered, removed_by_rule, rule_summaries = _apply_filters(
+        ordered_all,
+        cfg,
+        header_line,
+    )
+    total_removed = total_before_filter - len(ordered)
+
     per_source: Counter[str] = Counter()
     by_source_count: Counter[int] = Counter()
     by_combination: Counter[int] = Counter()
     lower_set: set[str] = set()
     sample_rows = 0
-
-    ordered = sorted(
-        items.items(),
-        key=lambda pair: (pair[0].lower(), pair[0]),
-    )
 
     with (
         data_path.open("w", encoding="utf-8", newline="\n") as data_out,
@@ -456,23 +563,14 @@ def build_vocabulary_stage(
         data_out.write(header_line)
         sample_out.write(header_line)
         for item, mask in ordered:
-            lower = item.lower()
-            lower_set.add(lower)
+            lower_set.add(item.lower())
             count = mask.bit_count()
             by_source_count[count] += 1
             by_combination[mask] += 1
             for name, bit in SOURCE_BITS:
                 if mask & bit:
                     per_source[name] += 1
-            row = (
-                f"{item}\t{lower}\t"
-                f"{1 if mask & BIT_MORPHYNET else 0}\t"
-                f"{1 if mask & BIT_METAMORPHOSIS else 0}\t"
-                f"{1 if mask & BIT_SGJP else 0}\t"
-                f"{1 if mask & BIT_POLIMORF else 0}\t"
-                f"{1 if mask & BIT_NKJP1M else 0}\t"
-                f"{count}\n"
-            )
+            row = _format_row(item, mask)
             data_out.write(row)
             if in_canary_sample(item, count, cfg.sample_modulus):
                 sample_out.write(row)
@@ -482,7 +580,7 @@ def build_vocabulary_stage(
     sample_sha256 = compute_sha256(sample_path)
     elapsed = round(time.perf_counter() - t0, 2)
 
-    summary = {
+    summary: dict[str, object] = {
         "stage": cfg.stage_name,
         "mode": cfg.mode,
         "description": cfg.description,
@@ -507,6 +605,8 @@ def build_vocabulary_stage(
             "sha256": sample_sha256,
         },
         "stats": {
+            "total_before_filter": total_before_filter,
+            "total_removed_unique": total_removed,
             "total_unique": len(ordered),
             "total_unique_lower": len(lower_set),
             "per_source": {name: per_source[name] for name, _ in SOURCE_BITS},
@@ -519,6 +619,13 @@ def build_vocabulary_stage(
             },
         },
     }
+    if rule_summaries:
+        summary["filtering"] = {
+            "total_before_filter": total_before_filter,
+            "total_removed_unique": total_removed,
+            "total_after_filter": len(ordered),
+            "rules": rule_summaries,
+        }
     summary_path.write_text(
         yaml.safe_dump(summary, sort_keys=False, allow_unicode=True),
         encoding="utf-8",
@@ -528,9 +635,12 @@ def build_vocabulary_stage(
         data_path=data_path,
         sample_path=sample_path,
         summary_path=summary_path,
+        total_before_filter=total_before_filter,
+        total_removed=total_removed,
         total_unique=len(ordered),
         total_unique_lower=len(lower_set),
         sample_rows=sample_rows,
+        removed_by_rule=removed_by_rule,
         data_sha256=data_sha256,
         sample_sha256=sample_sha256,
         elapsed_seconds=elapsed,

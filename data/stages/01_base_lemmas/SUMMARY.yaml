@@ -1,14 +1,15 @@
 stage: 01_base_lemmas
 mode: lemmas
 description: All unique alphabetic base lemmas (homonym suffixes stripped, exact case)
-  collected across all 5 imported Polish datasets.
+  collected across all 5 imported Polish datasets, excluding entries containing Cyrillic
+  or starting with punctuation.
 output_file:
   path: lemmas.tsv
   storage: local
   format: tsv
   encoding: utf-8
-  bytes: 15057675
-  sha256: ac3aa222f6d2552f66206f2c33a4389679d7aec3eabcd42b4760a93fd01a1527
+  bytes: 15056783
+  sha256: 0bc191af7d44524ede9e9b4506d354aae4a005e3b66beea9cc7a538e578200f2
   columns:
   - lemma
   - lemma_lower
@@ -26,16 +27,18 @@ sample_file:
   bytes: 148597
   sha256: d78777d68f8675354b79a1f6f2aae5f900f56e0e3a4a24fc25d73b40876d09d8
 stats:
-  total_unique: 414020
-  total_unique_lower: 403154
+  total_before_filter: 414020
+  total_removed_unique: 31
+  total_unique: 413989
+  total_unique_lower: 403124
   per_source:
-    morphynet: 74984
+    morphynet: 74963
     unisegments_metamorphosis: 170
     sgjp: 348421
     polimorf: 389822
-    nkjp1m: 51489
+    nkjp1m: 51479
   by_source_count:
-    '1': 61348
+    '1': 61317
     '2': 280506
     '3': 46272
     '4': 25760
@@ -46,8 +49,8 @@ stats:
     morphynet+sgjp+polimorf: 31141
     morphynet+sgjp+polimorf+nkjp1m: 25732
     sgjp+polimorf+nkjp1m: 15030
-    morphynet: 14867
-    nkjp1m: 9236
+    morphynet: 14846
+    nkjp1m: 9226
     morphynet+polimorf: 2921
     polimorf+nkjp1m: 1138
     morphynet+unisegments_metamorphosis+sgjp+polimorf+nkjp1m: 134
@@ -58,3 +61,20 @@ stats:
     unisegments_metamorphosis+nkjp1m: 2
     unisegments_metamorphosis+sgjp+polimorf: 1
     unisegments_metamorphosis+polimorf: 1
+filtering:
+  total_before_filter: 414020
+  total_removed_unique: 31
+  total_after_filter: 413989
+  rules:
+  - name: contains_cyrillic
+    description: Exclude lemmas containing any Cyrillic character.
+    removed_count: 3
+    file: removed/contains_cyrillic.tsv
+    written_rows: 3
+    truncated: false
+  - name: starts_with_punctuation
+    description: Exclude lemmas starting with Unicode punctuation.
+    removed_count: 31
+    file: removed/starts_with_punctuation.tsv
+    written_rows: 31
+    truncated: false

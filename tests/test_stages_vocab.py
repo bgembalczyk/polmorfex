@@ -19,7 +19,9 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
 
     (sources_dir / "morphynet").mkdir(parents=True)
     (sources_dir / "morphynet" / "pol.derivational.v1.tsv").write_text(
-        "słowo\tsłownik\tN\tN\tnik\tsuffix\n",
+        "słowo\tsłownik\tN\tN\tnik\tsuffix\n"
+        "*kъrčь\t-anka\tN\tN\tka\tsuffix\n"
+        "слово\t#tag\tN\tN\tg\tsuffix\n",
         encoding="utf-8",
     )
 
@@ -114,6 +116,35 @@ def test_stage01_collects_only_base_lemmas_and_matches_parallel(
     assert "tylko_forma" not in rows
     assert "," not in rows
     assert "123" not in rows
+
+    # Filtered non-Polish entries must NOT be present in Stage 01.
+    assert "*kъrčь" not in rows
+    assert "-anka" not in rows
+    assert "слово" not in rows
+    assert "#tag" not in rows
+
+    # Removed entries must be recorded per rule.
+    expected_cyr = {"*kъrčь", "слово"}
+    expected_punct = {"*kъrčь", "-anka", "#tag"}
+    assert res_seq.total_removed == len(expected_cyr | expected_punct)
+    assert res_seq.removed_by_rule == {
+        "contains_cyrillic": len(expected_cyr),
+        "starts_with_punctuation": len(expected_punct),
+    }
+    cyr_removed = (
+        (tmp_path / "out_seq" / "removed" / "contains_cyrillic.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert {line.split("\t")[0] for line in cyr_removed[1:]} == expected_cyr
+    punct_removed = (
+        (tmp_path / "out_seq" / "removed" / "starts_with_punctuation.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert {
+        line.split("\t")[0] for line in punct_removed[1:]
+    } == expected_punct
 
     # Base lemmas MUST be present with exact source flags.
     assert rows["słowo"][2:] == ["1", "1", "1", "1", "1", "5"]

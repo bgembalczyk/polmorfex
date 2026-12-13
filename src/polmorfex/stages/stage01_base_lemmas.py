@@ -6,13 +6,29 @@ from pathlib import Path
 from polmorfex.stages.common import (
     DEFAULT_DOWNLOADS_DIR,
     DEFAULT_SOURCES_DIR,
+    FilterRule,
     StageConfig,
     StageResult,
     build_vocabulary_stage,
+    contains_cyrillic,
+    starts_with_punctuation,
 )
 
 DEFAULT_OUTPUT_DIR = Path("data/stages/01_base_lemmas")
 DEFAULT_SAMPLE_MODULUS = 100
+
+STAGE01_FILTERS: tuple[FilterRule, ...] = (
+    FilterRule(
+        name="contains_cyrillic",
+        description="Exclude lemmas containing any Cyrillic character.",
+        matches=contains_cyrillic,
+    ),
+    FilterRule(
+        name="starts_with_punctuation",
+        description="Exclude lemmas starting with Unicode punctuation.",
+        matches=starts_with_punctuation,
+    ),
+)
 
 
 def build_stage01(
@@ -23,12 +39,14 @@ def build_stage01(
     sample_modulus: int = DEFAULT_SAMPLE_MODULUS,
     workers: int | None = None,
 ) -> StageResult:
-    """Build Stage 01 dataset containing all unique base lemmas."""
+    """Build Stage 01 dataset containing filtered unique base lemmas."""
     cfg = StageConfig(
         stage_name="01_base_lemmas",
         description=(
             "All unique alphabetic base lemmas (homonym suffixes stripped, "
-            "exact case) collected across all 5 imported Polish datasets."
+            "exact case) collected across all 5 imported Polish datasets, "
+            "excluding entries containing Cyrillic or starting with "
+            "punctuation."
         ),
         mode="lemmas",
         item_column="lemma",
@@ -37,6 +55,7 @@ def build_stage01(
         sources_dir=sources_dir,
         downloads_dir=downloads_dir,
         output_dir=output_dir,
+        filters=STAGE01_FILTERS,
     )
     return build_vocabulary_stage(cfg, workers=workers)
 
@@ -48,7 +67,8 @@ def main() -> None:
         f"Stage 01 complete in {result.elapsed_seconds:.2f}s "
         f"({result.workers} workers): "
         f"{result.total_unique} unique base lemmas "
-        f"({result.total_unique_lower} lowercase) -> {result.data_path}\n"
+        f"({result.total_unique_lower} lowercase, "
+        f"removed {result.total_removed}) -> {result.data_path}\n"
         f"Sample ({result.sample_rows} rows) -> {result.sample_path}\n"
         f"Summary -> {result.summary_path}\n"
     )
