@@ -1,2 +1,8 @@
+"""Polmorfex package."""
+
+import sys
+
+
 def main() -> None:
-    print("Hello from polmorfex!")
+    """Run the polmorfex CLI entrypoint."""
+    sys.stdout.write("Hello from polmorfex!\n")

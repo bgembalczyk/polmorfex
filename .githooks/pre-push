@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+unset SKIP PRE_COMMIT_ALLOW_NO_CONFIG
+hook_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec uv run --locked pre-commit hook-impl \
+    --config=.pre-commit-config.yaml --hook-type=pre-push \
+    --hook-dir "$hook_dir" -- "$@"

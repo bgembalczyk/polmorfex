@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+unset SKIP PRE_COMMIT_ALLOW_NO_CONFIG
+exec uv run --locked pre-commit run --hook-stage pre-commit

@@ -1,16 +1,12 @@
-# This is a sample Python script.
+"""Sample entry script for polmorfex."""
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
-
-
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+import sys
 
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
+def print_hi(name: str) -> None:
+    """Write a greeting for ``name`` to standard output."""
+    sys.stdout.write(f"Hi, {name}\n")
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+
+if __name__ == "__main__":
+    print_hi("PyCharm")

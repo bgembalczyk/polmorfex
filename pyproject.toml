@@ -9,9 +9,75 @@ authors = [
 requires-python = ">=3.14"
 dependencies = []
 
+[dependency-groups]
+dev = [
+    "pytest>=8,<10",
+    "ruff>=0.14,<1",
+    "mypy>=2.4.1",
+    "pre-commit>=4,<5",
+]
+
 [project.scripts]
 polmorfex = "polmorfex:main"
 
 [build-system]
 requires = ["uv_build>=0.13.15,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 79
+extend-exclude = [".claude"]
+
+[tool.ruff.lint]
+# Strictest setting: every rule is on unless it is ignored (with a reason) below.
+select = ["ALL"]
+ignore = [
+    "CPY",     # no copyright headers; licensing is decided at open-sourcing
+    "D203",    # incompatible with D211 (kept)
+    "D213",    # incompatible with D212 (kept)
+    "COM812",  # conflicts with the ruff formatter
+    "ISC001",  # conflicts with the ruff formatter
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "ARG"]
+
+[tool.ruff.lint.pycodestyle]
+# PEP 8: docstrings and comments are limited to 72 characters.
+max-doc-length = 72
+
+[tool.ruff.lint.isort]
+known-first-party = ["polmorfex"]
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+ignore_missing_imports = false
+warn_unreachable = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_any_unimported = true
+enable_error_code = [
+    "deprecated",
+    "exhaustive-match",
+    "explicit-override",
+    "ignore-without-code",
+    "mutable-override",
+    "possibly-undefined",
+    "redundant-expr",
+    "redundant-self",
+    "truthy-bool",
+    "truthy-iterable",
+    "unimported-reveal",
+    "unused-awaitable",
+    "unused-ignore",
+]
+show_error_codes = true
+pretty = true
