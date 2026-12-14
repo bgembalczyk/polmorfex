@@ -30,6 +30,7 @@ from polmorfex.stages.common import (
     is_word,
     load_stage_tsv,
     split_byte_ranges,
+    split_lines,
 )
 from polmorfex.stages.stage01_base_lemmas import (
     DEFAULT_OUTPUT_DIR as DEFAULT_STAGE01_DIR,
@@ -174,7 +175,7 @@ def _worker_tab_chunk(
     with plain_path.open("rb") as handle:
         handle.seek(start)
         raw_block = handle.read(end - start)
-    for line in raw_block.decode("utf-8").splitlines():
+    for line in split_lines(raw_block):
         if not line or line.startswith("#"):
             continue
         parts = line.split("\t")
@@ -224,7 +225,7 @@ def _worker_nkjp_chunk(
     with plain_path.open("rb") as handle:
         handle.seek(start)
         raw_block = handle.read(end - start)
-    for line in raw_block.decode("utf-8").splitlines():
+    for line in split_lines(raw_block):
         if not line:
             continue
         record = json.loads(line)

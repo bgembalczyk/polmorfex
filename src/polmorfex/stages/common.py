@@ -221,6 +221,15 @@ def split_byte_ranges(
     return ranges
 
 
+def split_lines(block: bytes) -> list[str]:
+    """Split on newlines only, unlike ``str.splitlines``.
+
+    Unicode separators such as U+2028 are valid inside JSON strings.
+    """
+    text = block.decode("utf-8").replace("\r\n", "\n")
+    return text.removesuffix("\n").split("\n")
+
+
 def _worker_morphynet(tsv_path: Path) -> tuple[int, set[str]]:
     found: set[str] = set()
     with tsv_path.open("r", encoding="utf-8") as handle:
@@ -259,7 +268,7 @@ def _worker_tab_chunk(
     with plain_path.open("rb") as handle:
         handle.seek(start)
         raw_block = handle.read(end - start)
-    for line in raw_block.decode("utf-8").splitlines():
+    for line in split_lines(raw_block):
         if not line or line.startswith("#"):
             continue
         parts = line.split("\t")
@@ -321,7 +330,7 @@ def _worker_nkjp_chunk(
     with plain_path.open("rb") as handle:
         handle.seek(start)
         raw_block = handle.read(end - start)
-    for line in raw_block.decode("utf-8").splitlines():
+    for line in split_lines(raw_block):
         if not line:
             continue
         record = json.loads(line)

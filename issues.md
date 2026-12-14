@@ -116,7 +116,7 @@ Numery linii odnoszą się do commita `11001ae`.
 
 ### Błędy
 
-- [ ] Rozpakowane `.jsonl` są dzielone przez `str.splitlines()` (`:227`),
+- [x] Rozpakowane `.jsonl` są dzielone przez `str.splitlines()` (`:227`),
   który tnie też na U+2028 wewnątrz napisu JSON. Ten sam rekord przechodzi
   z `.gz`, a z `.jsonl` daje `JSONDecodeError`. Dzielić tylko po `\n`. To samo
   w `:177` i w `common.py` (`:262`, `:324`). Nie sprawdzono, czy U+2028
