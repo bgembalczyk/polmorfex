@@ -671,7 +671,7 @@ cisowaty	cis+owaty				cis	stem	owaty	suffix
 ciąć	ci+ąć				ci	stem	ąć	suffix
 ciążenie	ciąż+enie				ciąż	stem	enie	suffix
 ciężkawo	ciężkaw+o				ciężkaw	stem	o	suffix
-clownada	clown+ada				clown	stem	ada	suffix
+clownada	clown+ada	clown+ad+a			clown	stem	ad	suffix	a	suffix
 cmentarny	cmentar+ny				cmentar	stem	ny	suffix
 cnotka	cnot+ka				cnot	stem	ka	suffix
 cofnąć	cof+nąć				cof	stem	nąć	suffix
@@ -720,7 +720,7 @@ czesadło	czesa+dło				czesa	stem	dło	suffix
 czeski	czesk+i				czesk	stem	i	suffix
 czesławek	czesław+ek				czesław	stem	ek	suffix
 czipowanie	czipow+anie				czipow	stem	anie	suffix
-czoczkula	czoczk+ula				czoczk	stem	ula	suffix
+czoczkula	czoczk+ula	czoczk+ul+a			czoczk	stem	ul	suffix	a	suffix
 czołowo	czołow+o				czołow	stem	o	suffix
 czołówkowy	czołówk+owy				czołówk	stem	owy	suffix
 czterdziestoczterolatek	czterdziestoczterolat+ek				czterdziestoczterolat	stem	ek	suffix
@@ -789,7 +789,7 @@ depilator	depil+ator				depil	stem	ator	suffix
 depilowanie	depilow+anie				depilow	stem	anie	suffix
 deprecjonować	deprecjonow+ać				deprecjonow	stem	ać	suffix
 deptacz	dept+acz				dept	stem	acz	suffix
-deptanka	dept+anka				dept	stem	anka	suffix
+deptanka	dept+anka	dept+an+ka			dept	stem	an	suffix	ka	suffix
 deskryptywizm	deskryptyw+izm				deskryptyw	stem	izm	suffix
 despotyzm	despot+yzm				despot	stem	yzm	suffix
 detaliczny	detal+iczny				detal	stem	iczny	suffix
@@ -1133,7 +1133,7 @@ flakonik	flakon+ik				flakon	stem	ik	suffix
 flanela	flanel+a				flanel	stem	a	suffix
 flankowanie	flankow+anie				flankow	stem	anie	suffix
 flegmatyczność	flegmatyczn+ość				flegmatyczn	stem	ość	suffix
-flegmisty	flegm+isty				flegm	stem	isty	suffix
+flegmisty	flegm+isty	flegm+ist+y			flegm	stem	ist	suffix	y	suffix
 fleksa	fleks+a				fleks	stem	a	suffix
 fleksitarianizm	fleksitarian+izm				fleksitarian	stem	izm	suffix
 fleksograficzny	fleksograf+iczny				fleksograf	stem	iczny	suffix
@@ -1699,7 +1699,7 @@ kochaneczka	kochan+eczka				kochan	stem	eczka	suffix
 kochać	koch+ać				koch	stem	ać	suffix
 kociarnia	kociar+nia				kociar	stem	nia	suffix
 kokainistka	kokainist+ka				kokainist	stem	ka	suffix
-kokosanka	kokos+anka				kokos	stem	anka	suffix
+kokosanka	kokos+anka	kokos+an+ka			kokos	stem	an	suffix	ka	suffix
 kokosek	kokos+ek				kokos	stem	ek	suffix
 kolaboratywnie	kolaboratywn+ie				kolaboratywn	stem	ie	suffix
 kolbowy	kolb+owy				kolb	stem	owy	suffix
@@ -1806,7 +1806,7 @@ kotwicowisko	kotwicow+isko				kotwicow	stem	isko	suffix
 kozetkowy	kozetk+owy				kozetk	stem	owy	suffix
 kołnierzówka	kołnierz+ówka				kołnierz	stem	ówka	suffix
 kołtunić	kołtun+ić				kołtun	stem	ić	suffix
-kołysanka	kołys+anka				kołys	stem	anka	suffix
+kołysanka	kołys+anka	kołys+an+ka			kołys	stem	an	suffix	ka	suffix
 koński	koń+ski				koń	stem	ski	suffix
 kościeliszczanka	kościeliszczan+ka				kościeliszczan	stem	ka	suffix
 kościotrupi	kościotrup+i				kościotrup	stem	i	suffix
@@ -2817,7 +2817,7 @@ perfuma	perfum+a				perfum	stem	a	suffix
 periodyczny	periodyczn+y				periodyczn	stem	y	suffix
 periodyk	period+yk				period	stem	yk	suffix
 peronistyczny	peronist+yczny				peronist	stem	yczny	suffix
-persjanka	persj+anka				persj	stem	anka	suffix
+persjanka	persj+anka	persj+an+ka			persj	stem	an	suffix	ka	suffix
 perski	pers+ki				pers	stem	ki	suffix
 personalnie	personaln+ie				personaln	stem	ie	suffix
 perwersyjny	perwersyjn+y				perwersyjn	stem	y	suffix
@@ -2936,7 +2936,7 @@ podkastowy	podkast+owy				podkast	stem	owy	suffix
 podkleić	pod+kleić	pod+kle+ić			pod	prefix	kle	stem	ić	suffix
 podkowa	podkow+a				podkow	stem	a	suffix
 podkówka	podków+ka				podków	stem	ka	suffix
-podlasianka	podlasi+anka				podlasi	stem	anka	suffix
+podlasianka	podlasi+anka	podlasi+an+ka			podlasi	stem	an	suffix	ka	suffix
 podmokłość	podmokł+ość				podmokł	stem	ość	suffix
 podmuchiwać	podmuch+iwać				podmuch	stem	iwać	suffix
 podnasierdziowo	podnasierdziow+o				podnasierdziow	stem	o	suffix
@@ -3120,7 +3120,7 @@ pozwanie	pozw+anie				pozw	stem	anie	suffix
 pozycjonowanie	pozycjonow+anie				pozycjonow	stem	anie	suffix
 pozycjonować	pozycjonow+ać				pozycjonow	stem	ać	suffix
 pozłotnik	pozłotni+k				pozłotni	stem	k	suffix
-połabianka	połabi+anka				połabi	stem	anka	suffix
+połabianka	połabi+anka	połabi+an+ka			połabi	stem	an	suffix	ka	suffix
 połowica	połow+ica				połow	stem	ica	suffix
 połowicznie	połowiczn+ie				połowiczn	stem	ie	suffix
 połyskliwy	połysk+liwy				połysk	stem	liwy	suffix
@@ -3610,7 +3610,7 @@ ryczałtować	ryczałt+ować				ryczałt	stem	ować	suffix
 rygorysta	rygor+ysta				rygor	stem	ysta	suffix
 rygorystyczny	rygorystyczn+y				rygorystyczn	stem	y	suffix
 ryksza	ryksz+a				ryksz	stem	a	suffix
-rymowanka	rymow+anka				rymow	stem	anka	suffix
+rymowanka	rymow+anka	rymow+an+ka			rymow	stem	an	suffix	ka	suffix
 rynologiczny	rynolog+iczny				rynolog	stem	iczny	suffix
 rysik	rys+ik				rys	stem	ik	suffix
 rysowany	rysow+any				rysow	stem	any	suffix
@@ -3628,7 +3628,7 @@ rzykanie	rzyk+anie				rzyk	stem	anie	suffix
 rzymski	rzym+ski				rzym	stem	ski	suffix
 równomiernie	równomiern+ie				równomiern	stem	ie	suffix
 róża	róż+a				róż	stem	a	suffix
-różanka	róż+anka				róż	stem	anka	suffix
+różanka	róż+anka	róż+an+ka			róż	stem	an	suffix	ka	suffix
 różniczkowanie	różniczkow+anie				różniczkow	stem	anie	suffix
 różnie	różn+ie				różn	stem	ie	suffix
 różnolistny	różnolistn+y				różnolistn	stem	y	suffix
@@ -3761,7 +3761,7 @@ skowronek	skowron+ek				skowron	stem	ek	suffix
 skrajnia	skraj+nia				skraj	stem	nia	suffix
 skrajnie	skrajn+ie				skrajn	stem	ie	suffix
 skreczowanie	skreczow+anie				skreczow	stem	anie	suffix
-skrobanka	skrob+anka				skrob	stem	anka	suffix
+skrobanka	skrob+anka	skrob+an+ka			skrob	stem	an	suffix	ka	suffix
 skrybek	skryb+ek				skryb	stem	ek	suffix
 skrytobójczy	skrytobójcz+y				skrytobójcz	stem	y	suffix
 skrytość	skryt+ość				skryt	stem	ość	suffix
@@ -3950,7 +3950,7 @@ systemowy	system+owy				system	stem	owy	suffix
 szabasowanie	szabasow+anie				szabasow	stem	anie	suffix
 szabaśny	szabaśn+y				szabaśn	stem	y	suffix
 szablista	szabl+ista				szabl	stem	ista	suffix
-szablisty	szabl+isty				szabl	stem	isty	suffix
+szablisty	szabl+isty	szabl+ist+y			szabl	stem	ist	suffix	y	suffix
 szacowność	szacown+ość				szacown	stem	ość	suffix
 szafarstwo	szafar+stwo				szafar	stem	stwo	suffix
 szafirowo	szafirow+o				szafirow	stem	o	suffix
@@ -4158,7 +4158,7 @@ triadyczny	triad+yczny				triad	stem	yczny	suffix
 trnawianka	trnawian+ka				trnawian	stem	ka	suffix
 trockistka	trockist+ka				trockist	stem	ka	suffix
 trojaki	trojak+i	troja+k+i	troj+a+k+i		troj	stem	a	suffix	k	suffix	i	suffix
-trojanka	troj+anka				troj	stem	anka	suffix
+trojanka	troj+anka	troj+an+ka			troj	stem	an	suffix	ka	suffix
 tromtadracki	tromtadra+cki				tromtadra	stem	cki	suffix
 tropienie	tropi+enie				tropi	stem	enie	suffix
 troskliwie	troskliw+ie				troskliw	stem	ie	suffix
@@ -4469,7 +4469,7 @@ wojski	woj+ski				woj	stem	ski	suffix
 wojsława	wojsław+a				wojsław	stem	a	suffix
 wokalizm	wokal+izm				wokal	stem	izm	suffix
 wolnomularz	wolnomular+z				wolnomular	stem	z	suffix
-woltanka	wolt+anka				wolt	stem	anka	suffix
+woltanka	wolt+anka	wolt+an+ka			wolt	stem	an	suffix	ka	suffix
 wonnie	wonn+ie				wonn	stem	ie	suffix
 wopistówka	wopist+ówka				wopist	stem	ówka	suffix
 woskarz	wosk+arz				wosk	stem	arz	suffix
@@ -4564,7 +4564,7 @@ wykształcić	wykształc+ić				wykształc	stem	ić	suffix
 wykurwić	wy+kurwić				wy	prefix	kurwić	stem
 wyleczenie	wylecz+enie				wylecz	stem	enie	suffix
 wyleźć	wy+leźć				wy	prefix	leźć	stem
-wyliczanka	wylicz+anka				wylicz	stem	anka	suffix
+wyliczanka	wylicz+anka	wylicz+an+ka			wylicz	stem	an	suffix	ka	suffix
 wylotówka	wylot+ówka	wy+lot+ówka			wy	prefix	lot	stem	ówka	suffix
 wylutować	wy+lutować				wy	prefix	lutować	stem
 wylęg	wy+lęg				wy	prefix	lęg	stem
@@ -4650,7 +4650,7 @@ wójcikowa	wójcik+owa				wójcik	stem	owa	suffix
 wąsisko	wąs+isko				wąs	stem	isko	suffix
 wąskość	wąsk+ość				wąsk	stem	ość	suffix
 wędliniarski	wędliniar+ski				wędliniar	stem	ski	suffix
-wędzigrosz	wędzi+grosz				wędzi	stem	grosz	suffix
+wędzigrosz	wędzi+grosz	wędzi+gros+z			wędzi	stem	gros	suffix	z	suffix
 wędzonka	wędzon+ka				wędzon	stem	ka	suffix
 węglowodanowy	węglowodan+owy				węglowodan	stem	owy	suffix
 węgorzewianin	węgorzewian+in				węgorzewian	stem	in	suffix
@@ -4716,7 +4716,7 @@ zaimpregnowanie	za+impregnowanie				za	prefix	impregnowanie	stem
 zaintonowanie	zaintonow+anie				zaintonow	stem	anie	suffix
 zairczyk	zair+czyk				zair	stem	czyk	suffix
 zajebanie	zajeb+anie				zajeb	stem	anie	suffix
-zajebisty	zajeb+isty				zajeb	stem	isty	suffix
+zajebisty	zajeb+isty	zajeb+ist+y			zajeb	stem	ist	suffix	y	suffix
 zajefajnie	zajefajn+ie				zajefajn	stem	ie	suffix
 zajumać	zajum+ać				zajum	stem	ać	suffix
 zającowa	zając+owa				zając	stem	owa	suffix
@@ -4983,7 +4983,7 @@ złuszczyć	z+łuszczyć	z+łuszcz+yć			z	prefix	łuszcz	stem	yć	suffix
 ścierwo	ścierw+o				ścierw	stem	o	suffix
 ścieśnić	ścieśni+ć				ścieśni	stem	ć	suffix
 ścinka	ścin+ka				ścin	stem	ka	suffix
-ścięgnisty	ścięgn+isty				ścięgn	stem	isty	suffix
+ścięgnisty	ścięgn+isty	ścięgn+ist+y			ścięgn	stem	ist	suffix	y	suffix
 śladówka	ślad+ówka				ślad	stem	ówka	suffix
 śledzionowy	śledzion+owy				śledzion	stem	owy	suffix
 ślepa	ślep+a				ślep	stem	a	suffix

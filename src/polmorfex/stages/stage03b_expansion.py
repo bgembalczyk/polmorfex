@@ -1,9 +1,10 @@
 """Stage 03b: split further the stems that are words split by Stage 03a.
 
 ``ręcznik+owy`` becomes ``ręcz+nik+owy`` because Stage 03a also has
-``ręcz+nik``. Only stems are expanded, never affixes, and only from the
-two split tables, so deferred splits are not used. Both tables end up in
-one list.
+``ręcz+nik``. After the stems, a prefix that is a word of the prefix
+table and a suffix that is a word of the suffix table are split too.
+Only the two split tables are used, never the deferred splits. Both end
+up in one list.
 
 Each row is the word, then its split after each successive cut
 (``anty+kopernikowski``, ``anty+kopernik+owski``; empty cells when there
@@ -76,6 +77,24 @@ def expander(splits: Splits) -> Callable[[str], tuple[Morphs, ...]]:
     return expand
 
 
+def split_affixes(
+    steps: tuple[Morphs, ...], splits: Splits
+) -> tuple[Morphs, ...]:
+    """Append a step for every affix its own table splits."""
+    morphs = list(steps[-1])
+    index = 0
+    while index < len(morphs):
+        morph, kind = morphs[index]
+        affix_type, head, tail = splits.get(morph, ("", "", ""))
+        if affix_type == kind:
+            # Both halves stay on the same side of the stem.
+            morphs[index : index + 1] = [(head, kind), (tail, kind)]
+            steps = (*steps, tuple(morphs))
+        else:
+            index += 1
+    return steps
+
+
 @dataclass(frozen=True, slots=True)
 class Stage03bOptions:
     """Paths and sampling parameters for Stage 03b."""
@@ -112,9 +131,14 @@ def build_stage03b(options: Stage03bOptions | None = None) -> Stage03bResult:
     sample: list[str] = []
     expanded = 0
     cuts_per_word: Counter[int] = Counter()
-    depth = max((len(expand(word)) for word in splits), default=0)
-    for word in sorted(splits):
-        steps = expand(word)
+    all_steps = {
+        word: split_affixes(expand(word), splits) for word in sorted(splits)
+    }
+    affixes_split = sum(
+        len(steps) > len(expand(word)) for word, steps in all_steps.items()
+    )
+    depth = max(map(len, all_steps.values()), default=0)
+    for word, steps in all_steps.items():
         cuts_per_word[len(steps)] += 1
         expanded += len(steps) > 1
         history = [
@@ -138,11 +162,12 @@ def build_stage03b(options: Stage03bOptions | None = None) -> Stage03bResult:
     summary = {
         "stage": "03b_expanded_segmentations",
         "description": (
-            "Stage 03a splits in which a stem that is itself a split "
-            "word is replaced by its morphs, recursively."
+            "Stage 03a splits in which a stem, prefix or suffix that is "
+            "itself a split word is replaced by its morphs, recursively."
         ),
         "words": len(rows),
         "words_expanded": expanded,
+        "words_with_affixes_split": affixes_split,
         "words_by_number_of_cuts": dict(sorted(cuts_per_word.items())),
         "tables": {
             "segmentations": {
