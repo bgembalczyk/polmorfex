@@ -4,12 +4,18 @@
 ``ręcz+nik``. Only stems are expanded, never affixes, and only from the
 two split tables, so deferred splits are not used. Both tables end up in
 one list.
+
+Each row is the word followed by a (morph, type) pair per morph. The
+types are ``prefix``, ``suffix``, ``stem`` and ``other_affix``: what a
+suffix cut leaves on the base word, such as the ``ać`` of
+``abdykow+ać``, which no source names as a suffix of that word.
 """
 
 import time
 from collections import Counter
 from dataclasses import dataclass
 from functools import cache
+from itertools import chain
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -19,6 +25,9 @@ from polmorfex.sources import compute_sha256
 from polmorfex.stages.output import read_columns
 from polmorfex.stages.sampling import in_canary_sample
 from polmorfex.stages.stage02_tables import write_tsv
+from polmorfex.stages.stage02_word_relations import (
+    DEFAULT_OUTPUT_DIR as DEFAULT_STAGE02_DIR,
+)
 from polmorfex.stages.stage03a_segmentation import (
     DEFAULT_OUTPUT_DIR as DEFAULT_STAGE03A_DIR,
 )
@@ -28,11 +37,13 @@ if TYPE_CHECKING:
 
 DEFAULT_OUTPUT_DIR = Path("data/stages/03b_expanded_segmentations")
 _SEPARATOR = "+"
-_COLUMNS = ["word", "morphs"]
+_INPUT_COLUMNS = ["word", "morphs"]
 _AFFIX_TYPES = ("prefix", "suffix")
 
 # A word's Stage 03a split: affix type and the two morphs.
 type Splits = dict[str, tuple[str, str, str]]
+# Pairs of a morph and its type, left to right.
+type Morphs = tuple[tuple[str, str], ...]
 
 
 def load_splits(stage03a_dir: Path) -> Splits:
@@ -40,7 +51,7 @@ def load_splits(stage03a_dir: Path) -> Splits:
     splits: Splits = {}
     for affix_type in _AFFIX_TYPES:
         path = stage03a_dir / f"{affix_type}_segmentations.tsv"
-        for word, morphs in read_columns(path, _COLUMNS):
+        for word, morphs in read_columns(path, _INPUT_COLUMNS):
             if word in splits:
                 msg = f"'{word}' is split twice; second time in {path}"
                 raise ValueError(msg)
@@ -49,18 +60,34 @@ def load_splits(stage03a_dir: Path) -> Splits:
     return splits
 
 
-def expander(splits: Splits) -> Callable[[str], tuple[str, ...]]:
+def load_suffixed(stage02_dir: Path) -> set[tuple[str, str]]:
+    """Read the (word, suffix) pairs that Stage 02 annotates."""
+    columns = ("word", "morpheme", "affix_type")
+    return {
+        (word, morpheme)
+        for name in ("derivations.tsv", "ambiguous.tsv")
+        for word, morpheme, affix_type in read_columns(
+            stage02_dir / name, columns
+        )
+        if affix_type == "suffix"
+    }
+
+
+def expander(
+    splits: Splits, suffixed: set[tuple[str, str]]
+) -> Callable[[str], Morphs]:
     """Return a function splitting a word as far as ``splits`` allow."""
 
     @cache
-    def expand(word: str) -> tuple[str, ...]:
+    def expand(word: str) -> Morphs:
         if word not in splits:
-            return (word,)
+            return ((word, "stem"),)
         affix_type, head, tail = splits[word]
         # A stem is shorter than its word, so the recursion ends.
         if affix_type == "prefix":
-            return (head, *expand(tail))
-        return (*expand(head), tail)
+            return ((head, "prefix"), *expand(tail))
+        kind = "suffix" if (word, tail) in suffixed else "other_affix"
+        return (*expand(head), (tail, kind))
 
     return expand
 
@@ -69,6 +96,7 @@ def expander(splits: Splits) -> Callable[[str], tuple[str, ...]]:
 class Stage03bOptions:
     """Paths and sampling parameters for Stage 03b."""
 
+    stage02_dir: Path = DEFAULT_STAGE02_DIR
     stage03a_dir: Path = DEFAULT_STAGE03A_DIR
     output_dir: Path = DEFAULT_OUTPUT_DIR
     sample_modulus: int = 10
@@ -96,7 +124,7 @@ def build_stage03b(options: Stage03bOptions | None = None) -> Stage03bResult:
     summary_path.unlink(missing_ok=True)
 
     splits = load_splits(opts.stage03a_dir)
-    expand = expander(splits)
+    expand = expander(splits, load_suffixed(opts.stage02_dir))
     rows: list[str] = []
     sample: list[str] = []
     expanded = 0
@@ -105,14 +133,19 @@ def build_stage03b(options: Stage03bOptions | None = None) -> Stage03bResult:
         morphs = expand(word)
         cuts_per_word[len(morphs) - 1] += 1
         expanded += len(morphs) > 2  # noqa: PLR2004
-        row = f"{word}\t{_SEPARATOR.join(morphs)}"
+        row = "\t".join((word, *chain.from_iterable(morphs)))
         rows.append(row)
         if in_canary_sample(word, opts.sample_modulus):
             sample.append(row)
+    columns = ["word"]
+    for number in range(1, max(cuts_per_word, default=0) + 2):
+        columns += [f"morph_{number}", f"type_{number}"]
     path = out / "segmentations.tsv"
     sample_path = out / "sample_segmentations.tsv"
-    write_tsv(path, _COLUMNS, rows)
-    write_tsv(sample_path, _COLUMNS, sample)
+    # Rows are not padded: trailing tabs would be stripped from the
+    # committed sample by the whitespace hook.
+    write_tsv(path, columns, rows)
+    write_tsv(sample_path, columns, sample)
 
     summary = {
         "stage": "03b_expanded_segmentations",
@@ -128,7 +161,7 @@ def build_stage03b(options: Stage03bOptions | None = None) -> Stage03bResult:
                 "path": path.name,
                 "rows": len(rows),
                 "sha256": compute_sha256(path),
-                "columns": list(_COLUMNS),
+                "columns": columns,
                 "sample_file": {
                     "path": sample_path.name,
                     "rows": len(sample),

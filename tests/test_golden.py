@@ -109,6 +109,7 @@ def test_stage_outputs_match_golden_hashes(
 
     build_stage03b(
         Stage03bOptions(
+            stage02_dir=out / "02",
             stage03a_dir=out / "03a",
             output_dir=out / "03b",
             sample_modulus=1,

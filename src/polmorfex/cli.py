@@ -170,7 +170,9 @@ def _cmd_stage03a(args: argparse.Namespace) -> None:
 def _cmd_stage03b(args: argparse.Namespace) -> None:
     result = build_stage03b(
         Stage03bOptions(
-            stage03a_dir=args.stage03a_dir, output_dir=args.output_dir
+            stage02_dir=args.stage02_dir,
+            stage03a_dir=args.stage03a_dir,
+            output_dir=args.output_dir,
         )
     )
     sys.stdout.write(
@@ -402,6 +404,12 @@ def _build_parser() -> argparse.ArgumentParser:
         epilog=_PATHS_NOTE,
     )
     stage03b.set_defaults(handler=_cmd_stage03b)
+    stage03b.add_argument(
+        "--stage02-dir",
+        type=Path,
+        default=STAGE02_OUTPUT_DIR,
+        help="Directory containing Stage 02 TSV tables.",
+    )
     stage03b.add_argument(
         "--stage03a-dir",
         type=Path,
