@@ -248,3 +248,36 @@ Numery linii odnoszą się do commita `11001ae`.
 
 Własnej abstrakcji nad bibliotekami grafów, zmiany biblioteki wizualizacji,
 budowania JS.
+
+## `stages/stage01_base_lemmas.py` — przegląd kodu (2026-12-14)
+
+Numery linii odnoszą się do commita `11001ae`. Sam plik (63 linie) jest
+czytelny; błędów w nim nie znaleziono.
+
+### Do poprawy w pliku
+
+- [ ] `main()` i `__main__` (`:48-63`) powielają wypisywanie z CLI. Usunąć,
+  jak w etapie 02.
+- [ ] Nazwa `lemmas.tsv` (`:38`) jest powtórzona na sztywno w
+  `stage02_word_relations.py` (`:987`). Wydzielić `LEMMAS_FILENAME`.
+- [ ] Opis (`:30-35`) ma na sztywno „all 5 imported Polish datasets” i trafia
+  do `SUMMARY.yaml`. Liczbę brać z `len(SOURCE_BITS)`.
+- [ ] `build_stage01` bierze pięć osobnych argumentów, a etapy 02 i grafy
+  klasę opcji. Ujednolicić.
+
+### Zbędna ogólność w `common.py`
+
+Etap 01 to jedyny użytkownik `build_vocabulary_stage`, więc poniższe jest
+nieużywane w `src` i `tests`:
+
+- [ ] tryb `mode="words"` i parametr `include_forms` we wszystkich parserach,
+- [ ] `extra_removed` i `upstream_stage`,
+- [ ] `StageWriteRequest` jako osobny etap przekazywania do
+  `write_stage_outputs`.
+
+Usunąć przed wydzieleniem `stages/readers.py`; czytniki i tak mają zwracać
+`(forma, lemat)`.
+
+### Czego nie dodawać
+
+Klasy bazowej etapu ani rejestru etapów.
