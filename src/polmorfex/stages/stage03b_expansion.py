@@ -6,18 +6,20 @@ table and a suffix that is a word of the suffix table are split too.
 Only the two split tables are used, never the deferred splits. Both end
 up in one list.
 
-Each row is the word, then its split after each successive cut
-(``anty+kopernikowski``, ``anty+kopernik+owski``; empty cells when there
-are fewer), then a (morph, type) pair per morph of the last split. The
+Each row is the word, then its split after each successive cut (empty
+cells when there are fewer), then a (morph, type) pair per morph of the
+last split. The cuts are ordered so that each one takes off the longest
+fragment still possible (``ameryk+anka``, then ``ameryk+an+ka``). The
 types are ``stem``, ``prefix`` (cut off before the stem) and ``suffix``
 (cut off after it).
 """
 
 import time
+from bisect import bisect, insort
 from collections import Counter
 from dataclasses import dataclass
 from functools import cache
-from itertools import chain
+from itertools import accumulate, chain, pairwise
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -59,40 +61,66 @@ def load_splits(stage03a_dir: Path) -> Splits:
     return splits
 
 
-def expander(splits: Splits) -> Callable[[str], tuple[Morphs, ...]]:
-    """Return a function giving a word's splits, each one cut finer."""
+def expander(splits: Splits) -> Callable[[str], Morphs]:
+    """Return a function splitting a stem as far as ``splits`` allow."""
 
     @cache
-    def expand(word: str) -> tuple[Morphs, ...]:
+    def expand(word: str) -> Morphs:
         if word not in splits:
-            return ()
+            return ((word, "stem"),)
         affix_type, head, tail = splits[word]
-        affix, rest = (head, tail) if affix_type == "prefix" else (tail, head)
         # A stem is shorter than its word, so the recursion ends.
-        inner = (((rest, "stem"),), *expand(rest))
         if affix_type == "prefix":
-            return tuple(((affix, affix_type), *morphs) for morphs in inner)
-        return tuple((*morphs, (affix, affix_type)) for morphs in inner)
+            return ((head, "prefix"), *expand(tail))
+        return (*expand(head), (tail, "suffix"))
 
     return expand
 
 
-def split_affixes(
-    steps: tuple[Morphs, ...], splits: Splits
-) -> tuple[Morphs, ...]:
-    """Append a step for every affix its own table splits."""
-    morphs = list(steps[-1])
-    index = 0
-    while index < len(morphs):
-        morph, kind = morphs[index]
+def split_affixes(morphs: Morphs, splits: Splits) -> Morphs:
+    """Split every affix that its own table splits."""
+
+    def split(morph: str, kind: str) -> Morphs:
         affix_type, head, tail = splits.get(morph, ("", "", ""))
-        if affix_type == kind:
-            # Both halves stay on the same side of the stem.
-            morphs[index : index + 1] = [(head, kind), (tail, kind)]
-            steps = (*steps, tuple(morphs))
-        else:
-            index += 1
-    return steps
+        if kind == "stem" or affix_type != kind:
+            return ((morph, kind),)
+        # Both halves stay on the same side of the stem.
+        return (*split(head, kind), *split(tail, kind))
+
+    return tuple(chain.from_iterable(split(*pair) for pair in morphs))
+
+
+def cut_history(morphs: Morphs) -> list[str]:
+    """Return the split after each cut, longest fragment first.
+
+    A cut takes the part of a block away from the stem, or the longer
+    part of a block of affixes. Ties go to the leftmost cut.
+    """
+    words = [morph for morph, _ in morphs]
+    stem = [kind for _, kind in morphs].index("stem")
+    ends = [0, *accumulate(map(len, words))]
+    bounds = [0, len(words)]
+
+    def fragment(cut: int) -> int:
+        right = bisect(bounds, cut)
+        start, end = bounds[right - 1], bounds[right]
+        before, after = ends[cut] - ends[start], ends[end] - ends[cut]
+        if start <= stem < cut:
+            return after
+        if cut <= stem < end:
+            return before
+        return max(before, after)
+
+    history: list[str] = []
+    free = list(range(1, len(words)))
+    while free:
+        best = max(free, key=fragment)
+        free.remove(best)
+        insort(bounds, best)
+        history.append(
+            _SEPARATOR.join("".join(words[a:b]) for a, b in pairwise(bounds))
+        )
+    return history
 
 
 @dataclass(frozen=True, slots=True)
@@ -131,21 +159,20 @@ def build_stage03b(options: Stage03bOptions | None = None) -> Stage03bResult:
     sample: list[str] = []
     expanded = 0
     cuts_per_word: Counter[int] = Counter()
-    all_steps = {
-        word: split_affixes(expand(word), splits) for word in sorted(splits)
+    stemmed = {word: expand(word) for word in sorted(splits)}
+    split = {
+        word: split_affixes(morphs, splits) for word, morphs in stemmed.items()
     }
     affixes_split = sum(
-        len(steps) > len(expand(word)) for word, steps in all_steps.items()
+        len(morphs) > len(stemmed[word]) for word, morphs in split.items()
     )
-    depth = max(map(len, all_steps.values()), default=0)
-    for word, steps in all_steps.items():
-        cuts_per_word[len(steps)] += 1
-        expanded += len(steps) > 1
-        history = [
-            _SEPARATOR.join(morph for morph, _ in morphs) for morphs in steps
-        ]
-        history += [""] * (depth - len(steps))
-        row = "\t".join((word, *history, *chain.from_iterable(steps[-1])))
+    depth = max(map(len, split.values()), default=1) - 1
+    for word, morphs in split.items():
+        history = cut_history(morphs)
+        cuts_per_word[len(history)] += 1
+        expanded += len(history) > 1
+        history += [""] * (depth - len(history))
+        row = "\t".join((word, *history, *chain.from_iterable(morphs)))
         rows.append(row)
         if in_canary_sample(word, opts.sample_modulus):
             sample.append(row)

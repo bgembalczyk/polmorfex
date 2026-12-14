@@ -79,7 +79,8 @@ czyszczenia także `removed/<reguła>.tsv`).
   przyrostki, które są słowami listy przyrostkowej (`an+ka`); obie części
   zachowują typ. Jedna lista `segmentations.tsv` dla słów z
   obu list 3a: słowo, kolejne rozkłady (`split_N`, po jednym cięciu więcej:
-  `anty+kopernikowski`, `anty+kopernik+owski`), a potem pary (`morph_N`, `type_N`) od lewej; typ to
+  kolejność taka, by każde cięcie odcinało jak najdłuższy fragment:
+  `ameryk+anka`, `ameryk+an+ka`), a potem pary (`morph_N`, `type_N`) od lewej; typ to
   `stem` (temat), `prefix` (odcięty przed tematem) albo `suffix` (odcięty za
   tematem). Próbka:
   [`sample_segmentations.tsv`](data/stages/03b_expanded_segmentations/sample_segmentations.tsv).

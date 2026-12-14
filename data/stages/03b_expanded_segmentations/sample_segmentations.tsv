@@ -17,14 +17,14 @@ abstynent	abstynen+t				abstynen	stem	t	suffix
 absurdalnie	absurdaln+ie				absurdaln	stem	ie	suffix
 achajka	achaj+ka				achaj	stem	ka	suffix
 achanie	ach+anie				ach	stem	anie	suffix
-adach	ada+ch	ad+a+ch			ad	stem	a	suffix	ch	suffix
+adach	ad+ach	ad+a+ch			ad	stem	a	suffix	ch	suffix
 adamentny	adament+ny				adament	stem	ny	suffix
 adampolanin	adampolan+in				adampolan	stem	in	suffix
 adapterowy	adapter+owy				adapter	stem	owy	suffix
 addisabebka	addisabeb+ka				addisabeb	stem	ka	suffix
-adiustatorka	adiustator+ka	adiust+ator+ka			adiust	stem	ator	suffix	ka	suffix
-adiutantka	adiutant+ka	adiutan+t+ka			adiutan	stem	t	suffix	ka	suffix
-adiutantura	adiutant+ura	adiutan+t+ura			adiutan	stem	t	suffix	ura	suffix
+adiustatorka	adiust+atorka	adiust+ator+ka			adiust	stem	ator	suffix	ka	suffix
+adiutantka	adiutan+tka	adiutan+t+ka			adiutan	stem	t	suffix	ka	suffix
+adiutantura	adiutan+tura	adiutan+t+ura			adiutan	stem	t	suffix	ura	suffix
 administracyjny	administracyjn+y				administracyjn	stem	y	suffix
 admirałka	admirał+ka				admirał	stem	ka	suffix
 adoracja	ador+acja				ador	stem	acja	suffix
@@ -47,7 +47,7 @@ afrykanologia	afrykanolog+ia				afrykanolog	stem	ia	suffix
 afrykańskość	afrykańsk+ość				afrykańsk	stem	ość	suffix
 agatowy	agat+owy				agat	stem	owy	suffix
 agenturowy	agentur+owy				agentur	stem	owy	suffix
-agitatorka	agitator+ka	agit+ator+ka			agit	stem	ator	suffix	ka	suffix
+agitatorka	agit+atorka	agit+ator+ka			agit	stem	ator	suffix	ka	suffix
 agnostycystyczny	agnostycystyczn+y				agnostycystyczn	stem	y	suffix
 agnostyczny	agnostyczn+y				agnostyczn	stem	y	suffix
 agrafkowy	agrafk+owy				agrafk	stem	owy	suffix
@@ -107,14 +107,14 @@ amatorsko	amatorsk+o				amatorsk	stem	o	suffix
 ambicjonalny	ambicjonaln+y				ambicjonaln	stem	y	suffix
 ambrozjowy	ambrozj+owy				ambrozj	stem	owy	suffix
 ambulansowy	ambulans+owy				ambulans	stem	owy	suffix
-amerykanin	amerykan+in	ameryk+an+in			ameryk	stem	an	suffix	in	suffix
+amerykanin	ameryk+anin	ameryk+an+in			ameryk	stem	an	suffix	in	suffix
 amerykanizowanie	amerykanizow+anie				amerykanizow	stem	anie	suffix
 amerykański	amerykańsk+i				amerykańsk	stem	i	suffix
 amidować	amid+ować				amid	stem	ować	suffix
 amisz	ami+sz				ami	stem	sz	suffix
 ammańczyk	ammań+czyk				ammań	stem	czyk	suffix
 amorytka	amoryt+ka				amoryt	stem	ka	suffix
-analizatorski	analizator+ski	analiz+ator+ski			analiz	stem	ator	suffix	ski	suffix
+analizatorski	analiz+atorski	analiz+ator+ski			analiz	stem	ator	suffix	ski	suffix
 analność	analn+ość				analn	stem	ość	suffix
 analny	analn+y				analn	stem	y	suffix
 analogowo	analogow+o				analogow	stem	o	suffix
@@ -155,7 +155,7 @@ antyamerykański	anty+amerykański	anty+amerykańsk+i			anty	prefix	amerykańsk	
 antyarubańskość	antyarubańsk+ość				antyarubańsk	stem	ość	suffix
 antybanglijski	antybanglijsk+i				antybanglijsk	stem	i	suffix
 antybarbadyjskość	antybarbadyjsk+ość				antybarbadyjsk	stem	ość	suffix
-antybohaterski	antybohater+ski	anty+bohater+ski			anty	prefix	bohater	stem	ski	suffix
+antybohaterski	anty+bohaterski	anty+bohater+ski			anty	prefix	bohater	stem	ski	suffix
 antyboliwijskość	antyboliwijsk+ość				antyboliwijsk	stem	ość	suffix
 antybrazylijskość	antybrazylijsk+ość				antybrazylijsk	stem	ość	suffix
 antybretoński	anty+bretoński	anty+bretońsk+i			anty	prefix	bretońsk	stem	i	suffix
@@ -377,7 +377,7 @@ bezdymny	bezdymn+y				bezdymn	stem	y	suffix
 bezgotówkowy	bezgotówkow+y				bezgotówkow	stem	y	suffix
 bezideowiec	bezideow+iec				bezideow	stem	iec	suffix
 bezideowy	bezideow+y				bezideow	stem	y	suffix
-bezmózgi	bezmózg+i	bez+mózg+i			bez	prefix	mózg	stem	i	suffix
+bezmózgi	bez+mózgi	bez+mózg+i			bez	prefix	mózg	stem	i	suffix
 bezprawność	bezprawn+ość				bezprawn	stem	ość	suffix
 bezproblemowo	bezproblemow+o				bezproblemow	stem	o	suffix
 bezprogramowy	bezprogramow+y				bezprogramow	stem	y	suffix
@@ -399,7 +399,7 @@ bezwiórowy	bezwiórow+y				bezwiórow	stem	y	suffix
 bezwodność	bezwodn+ość				bezwodn	stem	ość	suffix
 bezwonnie	bezwonn+ie				bezwonn	stem	ie	suffix
 bezwstyd	bez+wstyd				bez	prefix	wstyd	stem
-bezwstydnik	bezwstyd+nik	bez+wstyd+nik			bez	prefix	wstyd	stem	nik	suffix
+bezwstydnik	bez+wstydnik	bez+wstyd+nik			bez	prefix	wstyd	stem	nik	suffix
 bezwęch	bez+węch				bez	prefix	węch	stem
 bezzasadność	bezzasadn+ość				bezzasadn	stem	ość	suffix
 bezzębność	bezzębn+ość				bezzębn	stem	ość	suffix
@@ -528,7 +528,7 @@ bulimia	bulim+ia				bulim	stem	ia	suffix
 bulwarówka	bulwar+ówka				bulwar	stem	ówka	suffix
 bulwka	bulw+ka				bulw	stem	ka	suffix
 bumblować	bumblow+ać				bumblow	stem	ać	suffix
-buractwo	bura+ctwo	bur+a+ctwo			bur	stem	a	suffix	ctwo	suffix
+buractwo	bur+actwo	bur+a+ctwo			bur	stem	a	suffix	ctwo	suffix
 burczenie	burcz+enie				burcz	stem	enie	suffix
 buriatka	buriat+ka				buriat	stem	ka	suffix
 burmistrzować	burmistrz+ować				burmistrz	stem	ować	suffix
@@ -540,7 +540,7 @@ burza	burz+a				burz	stem	a	suffix
 burzyciel	burzy+ciel				burzy	stem	ciel	suffix
 burżujski	burżuj+ski				burżuj	stem	ski	suffix
 buziuchna	buzi+uchna				buzi	stem	uchna	suffix
-bykowaty	byk+owaty	by+k+owaty			by	stem	k	suffix	owaty	suffix
+bykowaty	by+kowaty	by+k+owaty			by	stem	k	suffix	owaty	suffix
 bywały	byw+ały				byw	stem	ały	suffix
 bzdurstwo	bzdur+stwo				bzdur	stem	stwo	suffix
 bzyczeć	bzycz+eć				bzycz	stem	eć	suffix
@@ -554,7 +554,7 @@ błogostanik	błogostan+ik				błogostan	stem	ik	suffix
 błotko	błot+ko				błot	stem	ko	suffix
 błyskawicznie	błyskawiczn+ie				błyskawiczn	stem	ie	suffix
 błyskawiczny	błyskawiczn+y				błyskawiczn	stem	y	suffix
-capienie	capi+enie	cap+i+enie			cap	stem	i	suffix	enie	suffix
+capienie	cap+ienie	cap+i+enie			cap	stem	i	suffix	enie	suffix
 caravaggionista	caravaggionist+a				caravaggionist	stem	a	suffix
 carvingowy	carving+owy				carving	stem	owy	suffix
 cateringowy	catering+owy				catering	stem	owy	suffix
@@ -568,7 +568,7 @@ celebrowanie	celebrow+anie				celebrow	stem	anie	suffix
 celtowy	celt+owy				celt	stem	owy	suffix
 cennik	cen+nik				cen	stem	nik	suffix
 centylowy	centyl+owy				centyl	stem	owy	suffix
-centymetrowy	centymetr+owy	centy+metr+owy			centy	prefix	metr	stem	owy	suffix
+centymetrowy	centy+metrowy	centy+metr+owy			centy	prefix	metr	stem	owy	suffix
 cepeliowy	cepeli+owy				cepeli	stem	owy	suffix
 ceperka	ceper+ka				ceper	stem	ka	suffix
 cepowy	cep+owy				cep	stem	owy	suffix
@@ -608,7 +608,7 @@ chmureczka	chmur+eczka				chmur	stem	eczka	suffix
 chmurowy	chmur+owy				chmur	stem	owy	suffix
 chociebużanin	chociebużan+in				chociebużan	stem	in	suffix
 chodelica	chodel+ica				chodel	stem	ica	suffix
-chodnikowy	chodnik+owy	chod+nik+owy			chod	stem	nik	suffix	owy	suffix
+chodnikowy	chod+nikowy	chod+nik+owy			chod	stem	nik	suffix	owy	suffix
 chodziarski	chodziar+ski				chodziar	stem	ski	suffix
 choja	choj+a				choj	stem	a	suffix
 chojniczanin	chojniczan+in				chojniczan	stem	in	suffix
@@ -655,7 +655,7 @@ ciasny	ciasn+y				ciasn	stem	y	suffix
 ciastkarz	ciastk+arz				ciastk	stem	arz	suffix
 cicho	cich+o				cich	stem	o	suffix
 cichobieżność	cichobieżn+ość				cichobieżn	stem	ość	suffix
-cichusieńki	cichusi+eńki	cich+usi+eńki			cich	stem	usi	suffix	eńki	suffix
+cichusieńki	cich+usieńki	cich+usi+eńki			cich	stem	usi	suffix	eńki	suffix
 cichuśko	cich+uśko				cich	stem	uśko	suffix
 ciechosława	ciechosław+a				ciechosław	stem	a	suffix
 ciekawski	ciekawsk+i				ciekawsk	stem	i	suffix
@@ -707,7 +707,7 @@ czarność	czarn+ość				czarn	stem	ość	suffix
 czarująco	czarując+o				czarując	stem	o	suffix
 czasownik	czasow+nik				czasow	stem	nik	suffix
 czasówka	czas+ówka				czas	stem	ówka	suffix
-czcicielka	czciciel+ka	czci+ciel+ka			czci	stem	ciel	suffix	ka	suffix
+czcicielka	czci+cielka	czci+ciel+ka			czci	stem	ciel	suffix	ka	suffix
 czechizowanie	czechizow+anie				czechizow	stem	anie	suffix
 czekanik	czekan+ik				czekan	stem	ik	suffix
 czekoladownia	czekolad+ownia				czekolad	stem	ownia	suffix
@@ -756,7 +756,7 @@ debarkować	debark+ować				debark	stem	ować	suffix
 debilka	debil+ka				debil	stem	ka	suffix
 debiutancki	debiutan+cki				debiutan	stem	cki	suffix
 decydencki	decyden+cki				decyden	stem	cki	suffix
-decymetrowy	decymetr+owy	decy+metr+owy			decy	prefix	metr	stem	owy	suffix
+decymetrowy	decy+metrowy	decy+metr+owy			decy	prefix	metr	stem	owy	suffix
 deewangelizowanie	deewangelizow+anie				deewangelizow	stem	anie	suffix
 deficytowy	deficyt+owy				deficyt	stem	owy	suffix
 definiowanie	definiow+anie				definiow	stem	anie	suffix
@@ -766,7 +766,7 @@ deistka	deist+ka				deist	stem	ka	suffix
 dejmosowy	dejmos+owy				dejmos	stem	owy	suffix
 dekatyzować	dekatyz+ować				dekatyz	stem	ować	suffix
 dekatyzy	dekatyz+y				dekatyz	stem	y	suffix
-deklamatoryczny	deklamator+yczny	deklam+ator+yczny			deklam	stem	ator	suffix	yczny	suffix
+deklamatoryczny	deklam+atoryczny	deklam+ator+yczny			deklam	stem	ator	suffix	yczny	suffix
 deklarować	deklarow+ać				deklarow	stem	ać	suffix
 deklinować	deklinow+ać				deklinow	stem	ać	suffix
 dekoltować	dekolt+ować				dekolt	stem	ować	suffix
@@ -836,14 +836,14 @@ dominikańskość	dominikańsk+ość				dominikańsk	stem	ość	suffix
 domyślać	domyśl+ać				domyśl	stem	ać	suffix
 domyślenie	domyśl+enie				domyśl	stem	enie	suffix
 doniczkowiec	doniczk+owiec				doniczk	stem	owiec	suffix
-donosicielski	donosiciel+ski	donosi+ciel+ski			donosi	stem	ciel	suffix	ski	suffix
+donosicielski	donosi+cielski	donosi+ciel+ski			donosi	stem	ciel	suffix	ski	suffix
 dopełnianie	dopełni+anie				dopełni	stem	anie	suffix
 dopiec	do+piec				do	prefix	piec	stem
 dopowiedzieć	do+powiedzieć				do	prefix	powiedzieć	stem
 dopracowywać	dopracow+ywać				dopracow	stem	ywać	suffix
 doprowadzanie	doprowadz+anie				doprowadz	stem	anie	suffix
 dopuszczalnie	dopuszczaln+ie				dopuszczaln	stem	ie	suffix
-dopłynąć	do+płynąć	do+pły+nąć			do	prefix	pły	stem	nąć	suffix
+dopłynąć	dopły+nąć	do+pły+nąć			do	prefix	pły	stem	nąć	suffix
 dopływowy	dopływ+owy				dopływ	stem	owy	suffix
 doradczy	dorad+czy				dorad	stem	czy	suffix
 dorodność	dorodn+ość				dorodn	stem	ość	suffix
@@ -945,7 +945,7 @@ dysertować	dysert+ować				dysert	stem	ować	suffix
 dysfunkcyjność	dysfunkcyjn+ość				dysfunkcyjn	stem	ość	suffix
 dysgrafia	dysgraf+ia				dysgraf	stem	ia	suffix
 dyskietka	dyskietk+a				dyskietk	stem	a	suffix
-dyskomfortowy	dyskomfort+owy	dys+komfort+owy			dys	prefix	komfort	stem	owy	suffix
+dyskomfortowy	dys+komfortowy	dys+komfort+owy			dys	prefix	komfort	stem	owy	suffix
 dyskutant	dyskut+ant				dyskut	stem	ant	suffix
 dyspozycyjnie	dyspozycyjn+ie				dyspozycyjn	stem	ie	suffix
 dysputownik	dysput+ownik				dysput	stem	ownik	suffix
@@ -959,7 +959,7 @@ dyżurna	dyżurn+a				dyżurn	stem	a	suffix
 dziabka	dziab+ka				dziab	stem	ka	suffix
 dziadzia	dziadzi+a				dziadzi	stem	a	suffix
 dziara	dziar+a				dziar	stem	a	suffix
-działaczka	działacz+ka	dział+acz+ka			dział	stem	acz	suffix	ka	suffix
+działaczka	dział+aczka	dział+acz+ka			dział	stem	acz	suffix	ka	suffix
 działdowianin	działdowian+in				działdowian	stem	in	suffix
 działdowianka	działdowian+ka				działdowian	stem	ka	suffix
 działko	dział+ko				dział	stem	ko	suffix
@@ -980,10 +980,10 @@ dziewięciostopniowy	dziewięciostopniow+y				dziewięciostopniow	stem	y	suffix
 dziewiętnastolatka	dziewiętnastolat+ka				dziewiętnastolat	stem	ka	suffix
 dziewięćdziesiątkowy	dziewięćdziesiątk+owy				dziewięćdziesiątk	stem	owy	suffix
 dziewięćdziesięciopięciolatek	dziewięćdziesięciopięciolat+ek				dziewięćdziesięciopięciolat	stem	ek	suffix
-dziki	dzik+i	dzi+k+i			dzi	stem	k	suffix	i	suffix
+dziki	dzi+ki	dzi+k+i			dzi	stem	k	suffix	i	suffix
 dziobaty	dziob+aty				dziob	stem	aty	suffix
 dzióbak	dziób+ak				dziób	stem	ak	suffix
-dzięciołowaty	dzięcioł+owaty	dzięci+oł+owaty			dzięci	stem	oł	suffix	owaty	suffix
+dzięciołowaty	dzięci+ołowaty	dzięci+oł+owaty			dzięci	stem	oł	suffix	owaty	suffix
 dzięciur	dzięci+ur				dzięci	stem	ur	suffix
 dziękówka	dzięków+ka				dzięków	stem	ka	suffix
 dzwonek	dzwon+ek				dzwon	stem	ek	suffix
@@ -992,7 +992,7 @@ düsseldorfczyk	düsseldorf+czyk				düsseldorf	stem	czyk	suffix
 dąbrowa	dąbrow+a				dąbrow	stem	a	suffix
 dąbrówka	dąbrów+ka				dąbrów	stem	ka	suffix
 długopisik	długopis+ik				długopis	stem	ik	suffix
-długoszowski	długosz+owski	dług+osz+owski			dług	stem	osz	suffix	owski	suffix
+długoszowski	dług+oszowski	dług+osz+owski			dług	stem	osz	suffix	owski	suffix
 długotrwały	długotrwał+y				długotrwał	stem	y	suffix
 dźganie	dźg+anie				dźg	stem	anie	suffix
 dźgnąć	dźg+nąć				dźg	stem	nąć	suffix
@@ -1024,7 +1024,7 @@ ekspansywność	ekspansywn+ość				ekspansywn	stem	ość	suffix
 ekspercki	eksper+cki				eksper	stem	cki	suffix
 ekspert	eksper+t				eksper	stem	t	suffix
 eksperymentalista	eksperymental+ista				eksperymental	stem	ista	suffix
-eksperymentatorka	eksperymentator+ka	eksperyment+ator+ka			eksperyment	stem	ator	suffix	ka	suffix
+eksperymentatorka	eksperyment+atorka	eksperyment+ator+ka			eksperyment	stem	ator	suffix	ka	suffix
 ekstraordynacyjnie	ekstraordynacyjn+ie				ekstraordynacyjn	stem	ie	suffix
 ekszakonnica	ekszakonni+ca				ekszakonni	stem	ca	suffix
 ekumeniczność	ekumeniczn+ość				ekumeniczn	stem	ość	suffix
@@ -1098,7 +1098,7 @@ fararz	far+arz				far	stem	arz	suffix
 farba	farb+a				farb	stem	a	suffix
 farciarka	farciar+ka				farciar	stem	ka	suffix
 farma	farm+a				farm	stem	a	suffix
-farmerstwo	farmer+stwo	farm+er+stwo			farm	stem	er	suffix	stwo	suffix
+farmerstwo	farm+erstwo	farm+er+stwo			farm	stem	er	suffix	stwo	suffix
 farorz	far+orz				far	stem	orz	suffix
 fasowacz	fasow+acz				fasow	stem	acz	suffix
 fatum	fat+um				fat	stem	um	suffix
@@ -1174,7 +1174,7 @@ frazesik	frazes+ik				frazes	stem	ik	suffix
 frenetyczność	frenetyczn+ość				frenetyczn	stem	ość	suffix
 frenologiczny	frenolog+iczny				frenolog	stem	iczny	suffix
 frezowanie	frezow+anie				frezow	stem	anie	suffix
-frontonowy	fronton+owy	front+on+owy			front	stem	on	suffix	owy	suffix
+frontonowy	front+onowy	front+on+owy			front	stem	on	suffix	owy	suffix
 froterowanie	froterow+anie				froterow	stem	anie	suffix
 frustrować	frustrow+ać				frustrow	stem	ać	suffix
 frydmanianka	frydmanian+ka				frydmanian	stem	ka	suffix
@@ -1215,8 +1215,8 @@ gaskonia	gaskon+ia				gaskon	stem	ia	suffix
 gawalewiczowa	gawalewicz+owa				gawalewicz	stem	owa	suffix
 gawialowy	gawial+owy				gawial	stem	owy	suffix
 gaworzenie	gaworz+enie				gaworz	stem	enie	suffix
-gawroniątko	gawroni+ątko	gawron+i+ątko			gawron	stem	i	suffix	ątko	suffix
-gawronię	gawroni+ę	gawron+i+ę			gawron	stem	i	suffix	ę	suffix
+gawroniątko	gawron+iątko	gawron+i+ątko			gawron	stem	i	suffix	ątko	suffix
+gawronię	gawron+ię	gawron+i+ę			gawron	stem	i	suffix	ę	suffix
 gała	gał+a				gał	stem	a	suffix
 gałęzatkowiec	gałęzatk+owiec				gałęzatk	stem	owiec	suffix
 gałęziak	gałęzi+ak				gałęzi	stem	ak	suffix
@@ -1261,8 +1261,8 @@ gotówka	gotówk+a				gotówk	stem	a	suffix
 gołdapa	gołdap+a				gołdap	stem	a	suffix
 gra	gr+a				gr	stem	a	suffix
 grabież	grabi+eż				grabi	stem	eż	suffix
-grabieżca	grabież+ca	grabi+eż+ca			grabi	stem	eż	suffix	ca	suffix
-grabieżyć	grabież+yć	grabi+eż+yć			grabi	stem	eż	suffix	yć	suffix
+grabieżca	grabi+eżca	grabi+eż+ca			grabi	stem	eż	suffix	ca	suffix
+grabieżyć	grabi+eżyć	grabi+eż+yć			grabi	stem	eż	suffix	yć	suffix
 gracjanek	gracjan+ek				gracjan	stem	ek	suffix
 gracko	grack+o				grack	stem	o	suffix
 gradologiczny	gradolog+iczny				gradolog	stem	iczny	suffix
@@ -1375,7 +1375,7 @@ hipotekować	hipotek+ować				hipotek	stem	ować	suffix
 hipotermia	hipoterm+ia				hipoterm	stem	ia	suffix
 histopatologiczny	histopatologiczn+y				histopatologiczn	stem	y	suffix
 hobbit	hobbi+t				hobbi	stem	t	suffix
-hodowlany	hodowla+ny	hodowl+a+ny			hodowl	stem	a	suffix	ny	suffix
+hodowlany	hodowl+any	hodowl+a+ny			hodowl	stem	a	suffix	ny	suffix
 hodyszewianka	hodyszewian+ka				hodyszewian	stem	ka	suffix
 hokeistka	hokeist+ka				hokeist	stem	ka	suffix
 holik	hol+ik				hol	stem	ik	suffix
@@ -1424,13 +1424,13 @@ iksiński	iksińsk+i				iksińsk	stem	i	suffix
 iliryjka	iliryj+ka				iliryj	stem	ka	suffix
 ilościowo	ilościow+o				ilościow	stem	o	suffix
 iluminatorstwo	iluminator+stwo				iluminator	stem	stwo	suffix
-ilustratorski	ilustrator+ski	ilustr+ator+ski			ilustr	stem	ator	suffix	ski	suffix
+ilustratorski	ilustr+atorski	ilustr+ator+ski			ilustr	stem	ator	suffix	ski	suffix
 iluzjonistka	iluzjonist+ka				iluzjonist	stem	ka	suffix
 imitatywny	imitatywn+y				imitatywn	stem	y	suffix
 impasować	impas+ować				impas	stem	ować	suffix
 impasowy	impas+owy				impas	stem	owy	suffix
 imperatorski	imperator+ski				imperator	stem	ski	suffix
-importerski	importer+ski	import+er+ski			import	stem	er	suffix	ski	suffix
+importerski	import+erski	import+er+ski			import	stem	er	suffix	ski	suffix
 imprymowanie	imprymow+anie				imprymow	stem	anie	suffix
 indoeuropeistka	indoeuropeist+ka				indoeuropeist	stem	ka	suffix
 indoeuropejka	indoeuropej+ka				indoeuropej	stem	ka	suffix
@@ -1482,7 +1482,7 @@ iłówczanin	iłówczan+in				iłówczan	stem	in	suffix
 iżora	iżor+a				iżor	stem	a	suffix
 jabłecznik	jabłeczn+ik				jabłeczn	stem	ik	suffix
 jachnikowa	jachnik+owa				jachnik	stem	owa	suffix
-jachtingowy	jachting+owy	jacht+ing+owy			jacht	stem	ing	suffix	owy	suffix
+jachtingowy	jacht+ingowy	jacht+ing+owy			jacht	stem	ing	suffix	owy	suffix
 jadalniany	jadalnia+ny				jadalnia	stem	ny	suffix
 jadanie	jad+anie				jad	stem	anie	suffix
 jadowitość	jadowit+ość				jadowit	stem	ość	suffix
@@ -1493,22 +1493,22 @@ jajorodność	jajorodn+ość				jajorodn	stem	ość	suffix
 jajowy	jaj+owy				jaj	stem	owy	suffix
 jajożyworodny	jajożyworodn+y				jajożyworodn	stem	y	suffix
 jaki	jak+i				jak	stem	i	suffix
-jakikolwiek	jaki+kolwiek	jak+i+kolwiek			jak	stem	i	suffix	kolwiek	suffix
+jakikolwiek	jak+ikolwiek	jak+i+kolwiek			jak	stem	i	suffix	kolwiek	suffix
 jakościowy	jakościow+y				jakościow	stem	y	suffix
 jamalny	jam+alny				jam	stem	alny	suffix
 jambiczny	jamb+iczny				jamb	stem	iczny	suffix
 jamnica	jamni+ca				jamni	stem	ca	suffix
 jamniczy	jamni+czy				jamni	stem	czy	suffix
-janeczek	jan+eczek	ja+n+eczek			ja	stem	n	suffix	eczek	suffix
-janek	jan+ek	ja+n+ek			ja	stem	n	suffix	ek	suffix
-janik	jan+ik	ja+n+ik			ja	stem	n	suffix	ik	suffix
+janeczek	ja+neczek	ja+n+eczek			ja	stem	n	suffix	eczek	suffix
+janek	ja+nek	ja+n+ek			ja	stem	n	suffix	ek	suffix
+janik	ja+nik	ja+n+ik			ja	stem	n	suffix	ik	suffix
 janinka	janin+ka				janin	stem	ka	suffix
 japienie	japi+enie				japi	stem	enie	suffix
 japonistka	japonist+ka				japonist	stem	ka	suffix
 japonka	japon+ka				japon	stem	ka	suffix
 japońskość	japońsk+ość				japońsk	stem	ość	suffix
 jarmarkowy	jarmark+owy				jarmark	stem	owy	suffix
-jarosławska	jarosław+ska	jar+osław+ska			jar	stem	osław	suffix	ska	suffix
+jarosławska	jar+osławska	jar+osław+ska			jar	stem	osław	suffix	ska	suffix
 jasnofioletowo	jasnofioletow+o				jasnofioletow	stem	o	suffix
 jazgotać	jazgot+ać				jazgot	stem	ać	suffix
 jaćwieski	jaćwiesk+i				jaćwiesk	stem	i	suffix
@@ -1580,7 +1580,7 @@ kamieniarstwo	kamieniar+stwo				kamieniar	stem	stwo	suffix
 kamieniarz	kamieniar+z				kamieniar	stem	z	suffix
 kamienować	kamienow+ać				kamienow	stem	ać	suffix
 kamionka	kamionk+a				kamionk	stem	a	suffix
-kamratka	kamrat+ka	kamra+t+ka			kamra	stem	t	suffix	ka	suffix
+kamratka	kamra+tka	kamra+t+ka			kamra	stem	t	suffix	ka	suffix
 kancerogenność	kancerogenn+ość				kancerogenn	stem	ość	suffix
 kancjonałowy	kancjonał+owy				kancjonał	stem	owy	suffix
 kandydatka	kandydat+ka				kandydat	stem	ka	suffix
@@ -1652,7 +1652,7 @@ kieszonka	kieszonk+a				kieszonk	stem	a	suffix
 kieżmarczanin	kieżmarczan+in				kieżmarczan	stem	in	suffix
 kijek	kij+ek				kij	stem	ek	suffix
 kilimek	kilim+ek				kilim	stem	ek	suffix
-kilogramowy	kilogram+owy	kilo+gram+owy			kilo	prefix	gram	stem	owy	suffix
+kilogramowy	kilo+gramowy	kilo+gram+owy			kilo	prefix	gram	stem	owy	suffix
 kilowat	kilo+wat				kilo	prefix	wat	stem
 kilowoltowy	kilowolt+owy				kilowolt	stem	owy	suffix
 kima	kim+a				kim	stem	a	suffix
@@ -1675,7 +1675,7 @@ klaustrofobik	klaustrofob+ik				klaustrofob	stem	ik	suffix
 klechdarz	klechd+arz				klechd	stem	arz	suffix
 klecić	klec+ić				klec	stem	ić	suffix
 klejnotka	klejnot+ka				klejnot	stem	ka	suffix
-klejowy	klej+owy	kle+j+owy			kle	stem	j	suffix	owy	suffix
+klejowy	kle+jowy	kle+j+owy			kle	stem	j	suffix	owy	suffix
 klepanie	klep+anie				klep	stem	anie	suffix
 klerykałka	klerykał+ka				klerykał	stem	ka	suffix
 kliencki	klien+cki				klien	stem	cki	suffix
@@ -1713,9 +1713,9 @@ koluwialny	koluwi+alny				koluwi	stem	alny	suffix
 kolędowanie	kolędow+anie				kolędow	stem	anie	suffix
 kombajner	kombajn+er				kombajn	stem	er	suffix
 kombatancki	kombatan+cki				kombatan	stem	cki	suffix
-kombatantka	kombatant+ka	kombatan+t+ka			kombatan	stem	t	suffix	ka	suffix
+kombatantka	kombatan+tka	kombatan+t+ka			kombatan	stem	t	suffix	ka	suffix
 komenda	komend+a				komend	stem	a	suffix
-komentatorstwo	komentator+stwo	koment+ator+stwo			koment	stem	ator	suffix	stwo	suffix
+komentatorstwo	koment+atorstwo	koment+ator+stwo			koment	stem	ator	suffix	stwo	suffix
 komercjalizacja	komercjaliz+acja				komercjaliz	stem	acja	suffix
 komercyjnie	komercyjn+ie				komercyjn	stem	ie	suffix
 komicznie	komiczn+ie				komiczn	stem	ie	suffix
@@ -1733,7 +1733,7 @@ kompetycja	kompet+ycja				kompet	stem	ycja	suffix
 kompleksik	kompleks+ik				kompleks	stem	ik	suffix
 komplementarnie	komplementarn+ie				komplementarn	stem	ie	suffix
 komplementować	komplement+ować				komplement	stem	ować	suffix
-kompresorowy	kompresor+owy	kompres+or+owy			kompres	stem	or	suffix	owy	suffix
+kompresorowy	kompres+orowy	kompres+or+owy			kompres	stem	or	suffix	owy	suffix
 kompromisowy	kompromis+owy				kompromis	stem	owy	suffix
 komturia	komtur+ia				komtur	stem	ia	suffix
 komturstwo	komtur+stwo				komtur	stem	stwo	suffix
@@ -1746,7 +1746,7 @@ konfraterski	konfrater+ski				konfrater	stem	ski	suffix
 koniara	koniar+a				koniar	stem	a	suffix
 koniewiczowa	koniewicz+owa				koniewicz	stem	owa	suffix
 konkludowanie	konkludow+anie				konkludow	stem	anie	suffix
-konserwatorka	konserwator+ka	konserw+ator+ka			konserw	stem	ator	suffix	ka	suffix
+konserwatorka	konserw+atorka	konserw+ator+ka			konserw	stem	ator	suffix	ka	suffix
 konserwatyzm	konserwat+yzm				konserwat	stem	yzm	suffix
 konsola	konsol+a				konsol	stem	a	suffix
 konspiracyjność	konspiracyjn+ość				konspiracyjn	stem	ość	suffix
@@ -1775,7 +1775,7 @@ kopiowanie	kopiow+anie				kopiow	stem	anie	suffix
 kopiowy	kopi+owy				kopi	stem	owy	suffix
 koralowina	koral+owina				koral	stem	owina	suffix
 korczyć	korcz+yć				korcz	stem	yć	suffix
-korektorski	korektor+ski	korekt+or+ski			korekt	stem	or	suffix	ski	suffix
+korektorski	korekt+orski	korekt+or+ski			korekt	stem	or	suffix	ski	suffix
 korelować	korel+ować				korel	stem	ować	suffix
 korepetytorka	korepetytor+ka				korepetytor	stem	ka	suffix
 kornelia	kornel+ia				kornel	stem	ia	suffix
@@ -1812,10 +1812,10 @@ kościeliszczanka	kościeliszczan+ka				kościeliszczan	stem	ka	suffix
 kościotrupi	kościotrup+i				kościotrup	stem	i	suffix
 koźminianin	koźminian+in				koźminian	stem	in	suffix
 krabik	krab+ik				krab	stem	ik	suffix
-krajanka	krajan+ka	kraj+an+ka			kraj	stem	an	suffix	ka	suffix
+krajanka	kraj+anka	kraj+an+ka			kraj	stem	an	suffix	ka	suffix
 kramarka	kram+arka				kram	stem	arka	suffix
 kraski	krask+i				krask	stem	i	suffix
-krasnalek	krasnal+ek	krasn+al+ek			krasn	stem	al	suffix	ek	suffix
+krasnalek	krasn+alek	krasn+al+ek			krasn	stem	al	suffix	ek	suffix
 krasomówczy	krasomów+czy				krasomów	stem	czy	suffix
 kraterek	krater+ek				krater	stem	ek	suffix
 kraulistka	kraulist+ka				kraulist	stem	ka	suffix
@@ -1895,7 +1895,7 @@ kurkuma	kurkum+a				kurkum	stem	a	suffix
 kurlandia	kurland+ia				kurland	stem	ia	suffix
 kurnik	kur+nik				kur	stem	nik	suffix
 kurtażowy	kurtaż+owy				kurtaż	stem	owy	suffix
-kurwienie	kurwi+enie	kurw+i+enie			kurw	stem	i	suffix	enie	suffix
+kurwienie	kurw+ienie	kurw+i+enie			kurw	stem	i	suffix	enie	suffix
 kuszetka	kuszetk+a				kuszetk	stem	a	suffix
 kusznictwo	kuszni+ctwo				kuszni	stem	ctwo	suffix
 kutnerek	kutner+ek				kutner	stem	ek	suffix
@@ -1905,7 +1905,7 @@ kwantowo	kwantow+o				kwantow	stem	o	suffix
 kwarcowy	kwarc+owy				kwarc	stem	owy	suffix
 kwasek	kwas+ek				kwas	stem	ek	suffix
 kwestionować	kwestionow+ać				kwestionow	stem	ać	suffix
-kwiaciarniany	kwiaciarnia+ny	kwiaciar+nia+ny			kwiaciar	stem	nia	suffix	ny	suffix
+kwiaciarniany	kwiaciar+niany	kwiaciar+nia+ny			kwiaciar	stem	nia	suffix	ny	suffix
 kwiaton	kwiat+on				kwiat	stem	on	suffix
 kwiczeć	kwicz+eć				kwicz	stem	eć	suffix
 kwiecisto	kwiecist+o				kwiecist	stem	o	suffix
@@ -2041,7 +2041,7 @@ mandatariuszka	mandatariusz+ka				mandatariusz	stem	ka	suffix
 mandatowy	mandat+owy				mandat	stem	owy	suffix
 mandolinistka	mandolinist+ka				mandolinist	stem	ka	suffix
 mania	mani+a				mani	stem	a	suffix
-maniacki	mania+cki	mani+a+cki			mani	stem	a	suffix	cki	suffix
+maniacki	mani+acki	mani+a+cki			mani	stem	a	suffix	cki	suffix
 manifestacyjnie	manifestacyjn+ie				manifestacyjn	stem	ie	suffix
 manifestacyjność	manifestacyjn+ość				manifestacyjn	stem	ość	suffix
 manipularz	manipul+arz				manipul	stem	arz	suffix
@@ -2053,7 +2053,7 @@ marginesowy	margines+owy				margines	stem	owy	suffix
 marionetkowo	marionetkow+o				marionetkow	stem	o	suffix
 mariuszówna	mariusz+ówna				mariusz	stem	ówna	suffix
 marketing	market+ing				market	stem	ing	suffix
-marketingowiec	marketing+owiec	market+ing+owiec			market	stem	ing	suffix	owiec	suffix
+marketingowiec	market+ingowiec	market+ing+owiec			market	stem	ing	suffix	owiec	suffix
 markietanka	markietan+ka				markietan	stem	ka	suffix
 markiza	markiz+a				markiz	stem	a	suffix
 marksistowsko	marksistowsk+o				marksistowsk	stem	o	suffix
@@ -2082,7 +2082,7 @@ mała	mał+a				mał	stem	a	suffix
 małostkowy	małostkow+y				małostkow	stem	y	suffix
 małpowaty	małpow+aty				małpow	stem	aty	suffix
 mały	mał+y				mał	stem	y	suffix
-mańkutka	mańkut+ka	mańku+t+ka			mańku	stem	t	suffix	ka	suffix
+mańkutka	mańku+tka	mańku+t+ka			mańku	stem	t	suffix	ka	suffix
 maślany	maślan+y				maślan	stem	y	suffix
 mbabanejczyk	mbabanej+czyk				mbabanej	stem	czyk	suffix
 mebelek	mebel+ek				mebel	stem	ek	suffix
@@ -2114,10 +2114,10 @@ miasteczkowy	miasteczk+owy				miasteczk	stem	owy	suffix
 miażdżycowo	miażdżycow+o				miażdżycow	stem	o	suffix
 micha	mi+cha				mi	stem	cha	suffix
 midgardczyk	midgard+czyk				midgard	stem	czyk	suffix
-miecznikowa	miecznik+owa	miecz+nik+owa			miecz	stem	nik	suffix	owa	suffix
+miecznikowa	miecz+nikowa	miecz+nik+owa			miecz	stem	nik	suffix	owa	suffix
 miedziakowy	miedziak+owy				miedziak	stem	owy	suffix
 miedziować	miedziow+ać				miedziow	stem	ać	suffix
-miejscownikowy	miejscownik+owy	miejsc+ownik+owy			miejsc	stem	ownik	suffix	owy	suffix
+miejscownikowy	miejsc+ownikowy	miejsc+ownik+owy			miejsc	stem	ownik	suffix	owy	suffix
 miejscówka	miejsc+ówka				miejsc	stem	ówka	suffix
 mielczanka	mielczan+ka				mielczan	stem	ka	suffix
 mielnianka	mielnian+ka				mielnian	stem	ka	suffix
@@ -2180,7 +2180,7 @@ molekularny	molekularn+y				molekularn	stem	y	suffix
 molo	mol+o				mol	stem	o	suffix
 monastycznie	monastyczn+ie				monastyczn	stem	ie	suffix
 monia	moni+a				moni	stem	a	suffix
-monitoringowy	monitoring+owy	monitor+ing+owy			monitor	stem	ing	suffix	owy	suffix
+monitoringowy	monitor+ingowy	monitor+ing+owy			monitor	stem	ing	suffix	owy	suffix
 monopolik	monopol+ik				monopol	stem	ik	suffix
 monopolizm	monopol+izm				monopol	stem	izm	suffix
 monopolka	monopol+ka				monopol	stem	ka	suffix
@@ -2189,7 +2189,7 @@ monoteletyczny	monotelet+yczny				monotelet	stem	yczny	suffix
 monrowijczyk	monrowij+czyk				monrowij	stem	czyk	suffix
 monrowijka	monrowij+ka				monrowij	stem	ka	suffix
 monrowijski	monrowij+ski				monrowij	stem	ski	suffix
-montażowy	montaż+owy	mont+aż+owy			mont	stem	aż	suffix	owy	suffix
+montażowy	mont+ażowy	mont+aż+owy			mont	stem	aż	suffix	owy	suffix
 moralizm	moral+izm				moral	stem	izm	suffix
 morderca	morder+ca				morder	stem	ca	suffix
 mordka	mord+ka				mord	stem	ka	suffix
@@ -2216,7 +2216,7 @@ murzynek	murzyn+ek				murzyn	stem	ek	suffix
 muskowitowy	muskowit+owy				muskowit	stem	owy	suffix
 muszelka	muszelk+a				muszelk	stem	a	suffix
 muszelkowaty	muszelk+owaty				muszelk	stem	owaty	suffix
-muszkieteria	muszkieter+ia	muszkiet+er+ia			muszkiet	stem	er	suffix	ia	suffix
+muszkieteria	muszkiet+eria	muszkiet+er+ia			muszkiet	stem	er	suffix	ia	suffix
 muszlowy	muszl+owy				muszl	stem	owy	suffix
 musztarda	musztard+a				musztard	stem	a	suffix
 musztardnica	musztard+nica				musztard	stem	nica	suffix
@@ -2246,7 +2246,7 @@ nabożnik	nabożn+ik				nabożn	stem	ik	suffix
 nacinanie	nacin+anie				nacin	stem	anie	suffix
 nacjonalistyczność	nacjonalistyczn+ość				nacjonalistyczn	stem	ość	suffix
 naczynko	naczyn+ko				naczyn	stem	ko	suffix
-nadajnikowy	nadajnik+owy	nadajni+k+owy			nadajni	stem	k	suffix	owy	suffix
+nadajnikowy	nadajni+kowy	nadajni+k+owy			nadajni	stem	k	suffix	owy	suffix
 nadgorliwiec	nad+gorliwiec				nad	prefix	gorliwiec	stem
 nadgraniczny	nad+graniczny				nad	prefix	graniczny	stem
 nadjechać	nad+jechać	nad+jech+ać			nad	prefix	jech	stem	ać	suffix
@@ -2266,7 +2266,7 @@ nadwyrężyć	nadwyręż+yć				nadwyręż	stem	yć	suffix
 nadwyżkowy	nadwyżk+owy				nadwyżk	stem	owy	suffix
 nadymać	nadym+ać				nadym	stem	ać	suffix
 nadziemski	nad+ziemski				nad	prefix	ziemski	stem
-nafaszerowanie	na+faszerowanie	na+faszerow+anie			na	prefix	faszerow	stem	anie	suffix
+nafaszerowanie	nafaszerow+anie	na+faszerow+anie			na	prefix	faszerow	stem	anie	suffix
 naftalina	naftalin+a				naftalin	stem	a	suffix
 naganność	nagann+ość				nagann	stem	ość	suffix
 naglądanie	nagląd+anie				nagląd	stem	anie	suffix
@@ -2303,7 +2303,7 @@ narodowy	narodow+y				narodow	stem	y	suffix
 narożnik	narożn+ik				narożn	stem	ik	suffix
 narracyjnie	narracyjn+ie				narracyjn	stem	ie	suffix
 narzeczeństwo	narzeczeń+stwo				narzeczeń	stem	stwo	suffix
-narzutka	narzut+ka	na+rzut+ka			na	prefix	rzut	stem	ka	suffix
+narzutka	na+rzutka	na+rzut+ka			na	prefix	rzut	stem	ka	suffix
 narzutowy	narzut+owy	na+rzut+owy			na	prefix	rzut	stem	owy	suffix
 nasadzić	na+sadzić	na+sadz+ić			na	prefix	sadz	stem	ić	suffix
 nasiono	nasion+o				nasion	stem	o	suffix
@@ -2313,7 +2313,7 @@ nastawnica	nastawni+ca				nastawni	stem	ca	suffix
 nastrajać	nastraj+ać				nastraj	stem	ać	suffix
 nastukiwać	nastuk+iwać				nastuk	stem	iwać	suffix
 naszkicować	na+szkicować				na	prefix	szkicować	stem
-natrzeć	na+trzeć	na+tr+zeć			na	prefix	tr	stem	zeć	suffix
+natrzeć	natr+zeć	na+tr+zeć			na	prefix	tr	stem	zeć	suffix
 natręt	natrę+t				natrę	stem	t	suffix
 natrętnica	natrętn+ica				natrętn	stem	ica	suffix
 naturalnie	naturaln+ie				naturaln	stem	ie	suffix
@@ -2351,7 +2351,7 @@ niebieskopopielato	niebieskopopielat+o				niebieskopopielat	stem	o	suffix
 niebieskopurpurowy	niebieskopurpurow+y				niebieskopurpurow	stem	y	suffix
 niebieskozielonkawy	niebieskozielonkaw+y				niebieskozielonkaw	stem	y	suffix
 niebogi	niebog+i				niebog	stem	i	suffix
-niebłąkanie	nie+błąkanie	nie+błąk+anie			nie	prefix	błąk	stem	anie	suffix
+niebłąkanie	niebłąk+anie	nie+błąk+anie			nie	prefix	błąk	stem	anie	suffix
 niechlujka	niechluj+ka				niechluj	stem	ka	suffix
 niecnie	niecn+ie				niecn	stem	ie	suffix
 niecnotnik	niecnot+nik				niecnot	stem	nik	suffix
@@ -2397,7 +2397,7 @@ nieoszczędność	nieoszczędn+ość				nieoszczędn	stem	ość	suffix
 nieoświecanie	nie+oświecanie				nie	prefix	oświecanie	stem
 niepalny	nie+palny				nie	prefix	palny	stem
 niepewność	niepewn+ość				niepewn	stem	ość	suffix
-niepełnoletniość	niepełnoletni+ość	niepełnoletn+i+ość			niepełnoletn	stem	i	suffix	ość	suffix
+niepełnoletniość	niepełnoletn+iość	niepełnoletn+i+ość			niepełnoletn	stem	i	suffix	ość	suffix
 niepochrapywanie	nie+pochrapywanie				nie	prefix	pochrapywanie	stem
 niepodzielność	niepodzieln+ość				niepodzieln	stem	ość	suffix
 niepokornie	niepokorn+ie				niepokorn	stem	ie	suffix
@@ -2439,14 +2439,14 @@ niewdzięczność	niewdzięczn+ość				niewdzięczn	stem	ość	suffix
 niewgrywanie	nie+wgrywanie				nie	prefix	wgrywanie	stem
 niewidoma	niewidom+a				niewidom	stem	a	suffix
 niewizytowanie	nie+wizytowanie				nie	prefix	wizytowanie	stem
-niewpierdalanie	nie+wpierdalanie	nie+wpierdal+anie			nie	prefix	wpierdal	stem	anie	suffix
+niewpierdalanie	niewpierdal+anie	nie+wpierdal+anie			nie	prefix	wpierdal	stem	anie	suffix
 niewrażliwy	niewrażliw+y				niewrażliw	stem	y	suffix
 niewybuch	nie+wybuch				nie	prefix	wybuch	stem
 niewydolny	nie+wydolny				nie	prefix	wydolny	stem
 niewymagający	nie+wymagający	nie+wymagając+y			nie	prefix	wymagając	stem	y	suffix
 niewyobrażalnie	niewyobrażaln+ie				niewyobrażaln	stem	ie	suffix
 niewyrobiony	nie+wyrobiony				nie	prefix	wyrobiony	stem
-niewyświechtanie	nie+wyświechtanie	nie+wyświecht+anie			nie	prefix	wyświecht	stem	anie	suffix
+niewyświechtanie	niewyświecht+anie	nie+wyświecht+anie			nie	prefix	wyświecht	stem	anie	suffix
 niewyżyty	nie+wyżyty				nie	prefix	wyżyty	stem
 niezachwianie	niezachwian+ie				niezachwian	stem	ie	suffix
 niezapominajkowy	niezapominajk+owy				niezapominajk	stem	owy	suffix
@@ -2465,7 +2465,7 @@ niklować	niklow+ać				niklow	stem	ać	suffix
 nikotynowy	nikotyn+owy				nikotyn	stem	owy	suffix
 nikły	nikł+y				nikł	stem	y	suffix
 nilus	nil+us				nil	stem	us	suffix
-niżby	niż+by	ni+ż+by			ni	stem	ż	suffix	by	suffix
+niżby	ni+żby	ni+ż+by			ni	stem	ż	suffix	by	suffix
 nobilitacja	nobilit+acja				nobilit	stem	acja	suffix
 nomada	nomad+a				nomad	stem	a	suffix
 nomadka	nomad+ka				nomad	stem	ka	suffix
@@ -2530,7 +2530,7 @@ obłazić	ob+łazić				ob	prefix	łazić	stem
 ocalenie	ocal+enie				ocal	stem	enie	suffix
 ochojczanka	ochojczan+ka				ochojczan	stem	ka	suffix
 ociec	o+ciec				o	prefix	ciec	stem
-ocielić	o+cielić	o+ciel+ić			o	prefix	ciel	stem	ić	suffix
+ocielić	ociel+ić	o+ciel+ić			o	prefix	ciel	stem	ić	suffix
 oczarowanie	oczarow+anie				oczarow	stem	anie	suffix
 oczyszczanie	oczyszcz+anie				oczyszcz	stem	anie	suffix
 odbłysnąć	od+błysnąć				od	prefix	błysnąć	stem
@@ -2556,10 +2556,10 @@ odlewny	odlew+ny				odlew	stem	ny	suffix
 odmienianie	odmieni+anie				odmieni	stem	anie	suffix
 odmieniać	odmieni+ać				odmieni	stem	ać	suffix
 odmowa	odmow+a				odmow	stem	a	suffix
-odnaleźć	od+naleźć	od+na+leźć			od	prefix	na	prefix	leźć	stem
+odnaleźć	odna+leźć	od+na+leźć			od	prefix	na	prefix	leźć	stem
 odosobniony	odosobni+ony				odosobni	stem	ony	suffix
 odpalenie	odpal+enie				odpal	stem	enie	suffix
-odpełznąć	od+pełznąć	od+pełz+nąć			od	prefix	pełz	stem	nąć	suffix
+odpełznąć	odpełz+nąć	od+pełz+nąć			od	prefix	pełz	stem	nąć	suffix
 odpoczywanie	odpoczyw+anie				odpoczyw	stem	anie	suffix
 odpowiedzialność	odpowiedzialn+ość				odpowiedzialn	stem	ość	suffix
 odprowadzanie	odprowadz+anie				odprowadz	stem	anie	suffix
@@ -2567,7 +2567,7 @@ odprężenie	odpręż+enie				odpręż	stem	enie	suffix
 odpychająco	odpychając+o				odpychając	stem	o	suffix
 odpędzać	odpędz+ać				odpędz	stem	ać	suffix
 odpłacać	odpłac+ać				odpłac	stem	ać	suffix
-odpłynąć	od+płynąć	od+pły+nąć			od	prefix	pły	stem	nąć	suffix
+odpłynąć	odpły+nąć	od+pły+nąć			od	prefix	pły	stem	nąć	suffix
 odpływanie	odpływ+anie				odpływ	stem	anie	suffix
 odpływowy	odpływ+owy				odpływ	stem	owy	suffix
 odradzać	odradz+ać				odradz	stem	ać	suffix
@@ -2596,7 +2596,7 @@ odwiedzenie	odwiedz+enie				odwiedz	stem	enie	suffix
 odwoływanie	odwoływ+anie				odwoływ	stem	anie	suffix
 odznaczanie	odznacz+anie				odznacz	stem	anie	suffix
 odznaczeniowy	odznaczeni+owy				odznaczeni	stem	owy	suffix
-odąć	o+dąć	o+d+ąć			o	prefix	d	stem	ąć	suffix
+odąć	od+ąć	o+d+ąć			o	prefix	d	stem	ąć	suffix
 odłożenie	odłoż+enie				odłoż	stem	enie	suffix
 odśnieżać	odśnież+ać				odśnież	stem	ać	suffix
 odśrodkowość	odśrodkow+ość				odśrodkow	stem	ość	suffix
@@ -2622,7 +2622,7 @@ okorowanie	okorow+anie				okorow	stem	anie	suffix
 okorowywanie	okorowyw+anie				okorowyw	stem	anie	suffix
 okropnica	okropn+ica				okropn	stem	ica	suffix
 okropny	okropn+y				okropn	stem	y	suffix
-okruszyć	o+kruszyć	o+krusz+yć			o	prefix	krusz	stem	yć	suffix
+okruszyć	okrusz+yć	o+krusz+yć			o	prefix	krusz	stem	yć	suffix
 okrążanie	okrąż+anie				okrąż	stem	anie	suffix
 okrętnik	okręt+nik				okręt	stem	nik	suffix
 oksytoniczność	oksytoniczn+ość				oksytoniczn	stem	ość	suffix
@@ -2649,7 +2649,7 @@ opancerzanie	opancerz+anie				opancerz	stem	anie	suffix
 opancerzać	opancerz+ać				opancerz	stem	ać	suffix
 oparcie	o+parcie				o	prefix	parcie	stem
 opat	opa+t				opa	stem	t	suffix
-opatrzeć	o+patrzeć	o+patrz+eć			o	prefix	patrz	stem	eć	suffix
+opatrzeć	opatrz+eć	o+patrz+eć			o	prefix	patrz	stem	eć	suffix
 opicie	o+picie				o	prefix	picie	stem
 opiekun	opiek+un				opiek	stem	un	suffix
 opiewanie	opiew+anie				opiew	stem	anie	suffix
@@ -2683,7 +2683,7 @@ osiołek	osioł+ek				osioł	stem	ek	suffix
 osiąść	o+siąść				o	prefix	siąść	stem
 oskarżyciel	oskarży+ciel				oskarży	stem	ciel	suffix
 ospowaty	osp+owaty				osp	stem	owaty	suffix
-ostrokrzewowaty	ostrokrzew+owaty	ostro+krzew+owaty	ostro+krz+ew+owaty		ostro	prefix	krz	stem	ew	suffix	owaty	suffix
+ostrokrzewowaty	ostrokrz+ewowaty	ostro+krz+ewowaty	ostro+krz+ew+owaty		ostro	prefix	krz	stem	ew	suffix	owaty	suffix
 ostrokąt	ostro+kąt				ostro	prefix	kąt	stem
 ostrosłup	ostro+słup				ostro	prefix	słup	stem
 ostrożnik	ostrożn+ik				ostrożn	stem	ik	suffix
@@ -2700,7 +2700,7 @@ oszczerstwo	oszczer+stwo				oszczer	stem	stwo	suffix
 osąd	o+sąd				o	prefix	sąd	stem
 otaklowanie	otaklow+anie				otaklow	stem	anie	suffix
 otoskopia	otoskop+ia				otoskop	stem	ia	suffix
-otrzepać	o+trzepać	o+trzep+ać			o	prefix	trzep	stem	ać	suffix
+otrzepać	otrzep+ać	o+trzep+ać			o	prefix	trzep	stem	ać	suffix
 otrębowy	otręb+owy				otręb	stem	owy	suffix
 otwieracz	otwier+acz				otwier	stem	acz	suffix
 otępiały	otępi+ały				otępi	stem	ały	suffix
@@ -2710,7 +2710,7 @@ owocność	owocn+ość				owocn	stem	ość	suffix
 owocówka	owoc+ówka				owoc	stem	ówka	suffix
 owolaktarianin	owolaktarian+in				owolaktarian	stem	in	suffix
 owsica	owsi+ca				owsi	stem	ca	suffix
-owsikowy	owsik+owy	owsi+k+owy			owsi	stem	k	suffix	owy	suffix
+owsikowy	owsi+kowy	owsi+k+owy			owsi	stem	k	suffix	owy	suffix
 ozdobność	ozdobn+ość				ozdobn	stem	ość	suffix
 ozdrowienie	ozdrowien+ie				ozdrowien	stem	ie	suffix
 ozeaszek	ozeasz+ek				ozeasz	stem	ek	suffix
@@ -2740,7 +2740,7 @@ palestyńskość	palestyńsk+ość				palestyńsk	stem	ość	suffix
 paletowiec	palet+owiec				palet	stem	owiec	suffix
 paletyzowanie	paletyzow+anie				paletyzow	stem	anie	suffix
 palikirski	palikir+ski				palikir	stem	ski	suffix
-palikowy	palik+owy	pal+ik+owy			pal	stem	ik	suffix	owy	suffix
+palikowy	pal+ikowy	pal+ik+owy			pal	stem	ik	suffix	owy	suffix
 palinologia	palinolog+ia				palinolog	stem	ia	suffix
 palisada	palisad+a				palisad	stem	a	suffix
 palnikowy	palnik+owy				palnik	stem	owy	suffix
@@ -2777,20 +2777,20 @@ parterowy	parter+owy				parter	stem	owy	suffix
 partyjeczka	partyj+eczka				partyj	stem	eczka	suffix
 paryż	pary+ż				pary	stem	ż	suffix
 parzysto	parzyst+o				parzyst	stem	o	suffix
-parędziesiąt	parę+dziesiąt	par+ę+dziesiąt			par	stem	ę	suffix	dziesiąt	suffix
-paręnaście	parę+naście	par+ę+naście			par	stem	ę	suffix	naście	suffix
+parędziesiąt	par+ędziesiąt	par+ę+dziesiąt			par	stem	ę	suffix	dziesiąt	suffix
+paręnaście	par+ęnaście	par+ę+naście			par	stem	ę	suffix	naście	suffix
 pasażerski	pasażer+ski				pasażer	stem	ski	suffix
 pasek	pas+ek				pas	stem	ek	suffix
 pasożyctwo	pasoży+ctwo				pasoży	stem	ctwo	suffix
-pasożytka	pasożyt+ka	pasoży+t+ka			pasoży	stem	t	suffix	ka	suffix
-pasożytny	pasożyt+ny	pasoży+t+ny			pasoży	stem	t	suffix	ny	suffix
+pasożytka	pasoży+tka	pasoży+t+ka			pasoży	stem	t	suffix	ka	suffix
+pasożytny	pasoży+tny	pasoży+t+ny			pasoży	stem	t	suffix	ny	suffix
 passusik	passus+ik				passus	stem	ik	suffix
 pastafarianin	pastafarian+in				pastafarian	stem	in	suffix
 pastuszka	pastusz+ka				pastusz	stem	ka	suffix
 pasyjny	pasyjn+y				pasyjn	stem	y	suffix
 pasywnie	pasywn+ie				pasywn	stem	ie	suffix
 patefonowy	patefon+owy				patefon	stem	owy	suffix
-patelniany	patelnia+ny	patel+nia+ny			patel	stem	nia	suffix	ny	suffix
+patelniany	patel+niany	patel+nia+ny			patel	stem	nia	suffix	ny	suffix
 patriarcha	patriarch+a				patriarch	stem	a	suffix
 patriarchalność	patriarchaln+ość				patriarchaln	stem	ość	suffix
 patriotyzm	patriot+yzm				patriot	stem	yzm	suffix
@@ -2802,7 +2802,7 @@ pałkarski	pałkar+ski				pałkar	stem	ski	suffix
 pałowanie	pałow+anie				pałow	stem	anie	suffix
 pecyna	pecyn+a				pecyn	stem	a	suffix
 pecynowy	pecyn+owy				pecyn	stem	owy	suffix
-pedałek	pedał+ek	ped+ał+ek			ped	stem	ał	suffix	ek	suffix
+pedałek	ped+ałek	ped+ał+ek			ped	stem	ał	suffix	ek	suffix
 pedałowanie	pedałow+anie				pedałow	stem	anie	suffix
 pedofilka	pedofil+ka				pedofil	stem	ka	suffix
 pekińczyk	pekiń+czyk				pekiń	stem	czyk	suffix
@@ -2847,7 +2847,7 @@ pierdolec	pierdol+ec				pierdol	stem	ec	suffix
 pierdolenie	pierdol+enie				pierdol	stem	enie	suffix
 pierdolony	pierdol+ony				pierdol	stem	ony	suffix
 pierdoła	pierdoł+a				pierdoł	stem	a	suffix
-pierdzielnąć	pierdziel+nąć	pierdzi+el+nąć			pierdzi	stem	el	suffix	nąć	suffix
+pierdzielnąć	pierdzi+elnąć	pierdzi+el+nąć			pierdzi	stem	el	suffix	nąć	suffix
 piernikarstwo	piernikar+stwo				piernikar	stem	stwo	suffix
 pierogownica	pierogow+nica				pierogow	stem	nica	suffix
 pierwszorzędność	pierwszorzędn+ość				pierwszorzędn	stem	ość	suffix
@@ -2869,7 +2869,7 @@ pitolić	pitol+ić				pitol	stem	ić	suffix
 piwiarniany	piwiarnia+ny				piwiarnia	stem	ny	suffix
 piwonia	piwoni+a				piwoni	stem	a	suffix
 piwoniowaty	piwoni+owaty				piwoni	stem	owaty	suffix
-piwoszka	piwosz+ka	piw+osz+ka			piw	stem	osz	suffix	ka	suffix
+piwoszka	piw+oszka	piw+osz+ka			piw	stem	osz	suffix	ka	suffix
 pizganie	pizg+anie				pizg	stem	anie	suffix
 pizzer	pizz+er				pizz	stem	er	suffix
 pięciokrotnie	pięciokrotn+ie				pięciokrotn	stem	ie	suffix
@@ -2884,7 +2884,7 @@ pięćdziesięciopięciolatek	pięćdziesięciopięciolat+ek				pięćdziesięci
 piłowanie	piłow+anie				piłow	stem	anie	suffix
 piżmak	piżm+ak				piżm	stem	ak	suffix
 plagiator	plagiat+or				plagiat	stem	or	suffix
-plagiatorstwo	plagiator+stwo	plagiat+or+stwo			plagiat	stem	or	suffix	stwo	suffix
+plagiatorstwo	plagiat+orstwo	plagiat+or+stwo			plagiat	stem	or	suffix	stwo	suffix
 plakieta	plakiet+a				plakiet	stem	a	suffix
 plandemia	plandem+ia				plandem	stem	ia	suffix
 plantować	plant+ować				plant	stem	ować	suffix
@@ -2942,12 +2942,12 @@ podmuchiwać	podmuch+iwać				podmuch	stem	iwać	suffix
 podnasierdziowo	podnasierdziow+o				podnasierdziow	stem	o	suffix
 podnasierdziowy	podnasierdziow+y				podnasierdziow	stem	y	suffix
 podnośnica	podnośni+ca				podnośni	stem	ca	suffix
-podnośnikowy	podnośnik+owy	podnośni+k+owy			podnośni	stem	k	suffix	owy	suffix
+podnośnikowy	podnośni+kowy	podnośni+k+owy			podnośni	stem	k	suffix	owy	suffix
 podoić	po+doić	po+do+ić			po	prefix	do	stem	ić	suffix
 podologia	podolog+ia				podolog	stem	ia	suffix
 podopieczność	podopieczn+ość				podopieczn	stem	ość	suffix
 podpisanie	podpis+anie				podpis	stem	anie	suffix
-podporucznikowa	podporucznik+owa	pod+porucznik+owa	pod+porucz+nik+owa		pod	prefix	porucz	stem	nik	suffix	owa	suffix
+podporucznikowa	podporucz+nikowa	pod+porucz+nikowa	pod+porucz+nik+owa		pod	prefix	porucz	stem	nik	suffix	owa	suffix
 podraciborski	pod+raciborski				pod	prefix	raciborski	stem
 podrasowanie	podrasow+anie				podrasow	stem	anie	suffix
 podrdzewieć	pod+rdzewieć				pod	prefix	rdzewieć	stem
@@ -2959,8 +2959,8 @@ podrzucanie	podrzuc+anie				podrzuc	stem	anie	suffix
 podrzynać	podrzyn+ać				podrzyn	stem	ać	suffix
 podsekretarz	pod+sekretarz	pod+sekretar+z			pod	prefix	sekretar	stem	z	suffix
 podstawić	pod+stawić				pod	prefix	stawić	stem
-podstawówkowiczka	podstawówkowicz+ka	podstawówk+owicz+ka			podstawówk	stem	owicz	suffix	ka	suffix
-podstemplowanie	pod+stemplowanie	pod+stemplow+anie			pod	prefix	stemplow	stem	anie	suffix
+podstawówkowiczka	podstawówk+owiczka	podstawówk+owicz+ka			podstawówk	stem	owicz	suffix	ka	suffix
+podstemplowanie	podstemplow+anie	pod+stemplow+anie			pod	prefix	stemplow	stem	anie	suffix
 podszewka	podszewk+a				podszewk	stem	a	suffix
 poduchowaty	poduch+owaty				poduch	stem	owaty	suffix
 poduszeczkowaty	poduszeczk+owaty				poduszeczk	stem	owaty	suffix
@@ -2992,7 +2992,7 @@ pogezania	pogezan+ia				pogezan	stem	ia	suffix
 pogorzelisko	pogorzel+isko				pogorzel	stem	isko	suffix
 pogotować	po+gotować	po+gotow+ać			po	prefix	gotow	stem	ać	suffix
 pogromca	pogrom+ca				pogrom	stem	ca	suffix
-pogłoska	pogłos+ka	po+głos+ka			po	prefix	głos	stem	ka	suffix
+pogłoska	po+głoska	po+głos+ka			po	prefix	głos	stem	ka	suffix
 pojednywać	pojedn+ywać				pojedn	stem	ywać	suffix
 pojemność	pojemn+ość				pojemn	stem	ość	suffix
 pokopać	po+kopać	po+kop+ać			po	prefix	kop	stem	ać	suffix
@@ -3004,7 +3004,7 @@ pokruszyć	po+kruszyć	po+krusz+yć			po	prefix	krusz	stem	yć	suffix
 pokrzywa	pokrzyw+a				pokrzyw	stem	a	suffix
 pokrzywowy	pokrzyw+owy				pokrzyw	stem	owy	suffix
 pokucie	pokuci+e				pokuci	stem	e	suffix
-pokurwowanie	po+kurwowanie	po+kurwow+anie			po	prefix	kurwow	stem	anie	suffix
+pokurwowanie	pokurwow+anie	po+kurwow+anie			po	prefix	kurwow	stem	anie	suffix
 pokwaśnieć	po+kwaśnieć				po	prefix	kwaśnieć	stem
 pokładówka	pokład+ówka				pokład	stem	ówka	suffix
 pokłusować	po+kłusować				po	prefix	kłusować	stem
@@ -3023,7 +3023,7 @@ poluźniać	poluźni+ać				poluźni	stem	ać	suffix
 pomarańczarnia	pomarańcz+arnia				pomarańcz	stem	arnia	suffix
 pomarszczenie	pomarszcz+enie				pomarszcz	stem	enie	suffix
 pomarudzić	po+marudzić	po+marudz+ić			po	prefix	marudz	stem	ić	suffix
-pomarzenie	po+marzenie	po+marz+enie			po	prefix	marz	stem	enie	suffix
+pomarzenie	pomarz+enie	po+marz+enie			po	prefix	marz	stem	enie	suffix
 pomazać	po+mazać	po+maz+ać			po	prefix	maz	stem	ać	suffix
 pomiarowy	pomiar+owy				pomiar	stem	owy	suffix
 pominąć	po+minąć				po	prefix	minąć	stem
@@ -3031,7 +3031,7 @@ pomocniczka	pomocn+iczka				pomocn	stem	iczka	suffix
 pomocniczość	pomocnicz+ość				pomocnicz	stem	ość	suffix
 pomocowy	pomoc+owy				pomoc	stem	owy	suffix
 pomorzanka	pomorzan+ka				pomorzan	stem	ka	suffix
-pomówienie	po+mówienie	po+mówi+enie			po	prefix	mówi	stem	enie	suffix
+pomówienie	pomówi+enie	po+mówi+enie			po	prefix	mówi	stem	enie	suffix
 ponadprzeciętność	ponadprzeciętn+ość				ponadprzeciętn	stem	ość	suffix
 ponikło	ponikł+o				ponikł	stem	o	suffix
 poniżanie	poniż+anie				poniż	stem	anie	suffix
@@ -3040,7 +3040,7 @@ ponuractwo	ponura+ctwo				ponura	stem	ctwo	suffix
 ponuro	ponur+o				ponur	stem	o	suffix
 ponętny	ponętn+y				ponętn	stem	y	suffix
 poopalać	poopal+ać				poopal	stem	ać	suffix
-poorlicki	po+orlicki	po+orli+cki	po+orl+i+cki		po	prefix	orl	stem	i	suffix	cki	suffix
+poorlicki	poorl+icki	poorl+i+cki	po+orl+i+cki		po	prefix	orl	stem	i	suffix	cki	suffix
 popadia	popadi+a				popadi	stem	a	suffix
 popasać	po+pasać	po+pas+ać			po	prefix	pas	stem	ać	suffix
 popielnik	popielni+k				popielni	stem	k	suffix
@@ -3052,7 +3052,7 @@ popowski	pop+owski				pop	stem	owski	suffix
 poprawiny	popraw+iny				popraw	stem	iny	suffix
 poprawnościowo	poprawnościow+o				poprawnościow	stem	o	suffix
 poprzecznica	poprzecz+nica				poprzecz	stem	nica	suffix
-poprzednio	poprzedni+o	po+przedni+o			po	prefix	przedni	stem	o	suffix
+poprzednio	po+przednio	po+przedni+o			po	prefix	przedni	stem	o	suffix
 poprzedzenie	poprzedz+enie				poprzedz	stem	enie	suffix
 popychacz	popych+acz				popych	stem	acz	suffix
 popylanie	popyl+anie				popyl	stem	anie	suffix
@@ -3068,12 +3068,12 @@ porozwiązywać	po+rozwiązywać				po	prefix	rozwiązywać	stem
 portiera	portier+a				portier	stem	a	suffix
 portrecistka	portrecist+ka				portrecist	stem	ka	suffix
 portugalsko	portugalsk+o				portugalsk	stem	o	suffix
-porucznikowski	porucznik+owski	porucz+nik+owski			porucz	stem	nik	suffix	owski	suffix
+porucznikowski	porucz+nikowski	porucz+nik+owski			porucz	stem	nik	suffix	owski	suffix
 porzucony	porzuc+ony				porzuc	stem	ony	suffix
 porównanie	porówn+anie				porówn	stem	anie	suffix
 poróżnić	po+różnić				po	prefix	różnić	stem
 poręcznie	poręczn+ie				poręczn	stem	ie	suffix
-posiadaczka	posiadacz+ka	posiad+acz+ka			posiad	stem	acz	suffix	ka	suffix
+posiadaczka	posiad+aczka	posiad+acz+ka			posiad	stem	acz	suffix	ka	suffix
 posikać	po+sikać	po+sik+ać			po	prefix	sik	stem	ać	suffix
 poskramiać	poskrami+ać				poskrami	stem	ać	suffix
 pospieszać	pospiesz+ać				pospiesz	stem	ać	suffix
@@ -3099,7 +3099,7 @@ powabność	powabn+ość				powabn	stem	ość	suffix
 powała	pował+a				pował	stem	a	suffix
 powieka	powiek+a				powiek	stem	a	suffix
 powiernictwo	powierni+ctwo				powierni	stem	ctwo	suffix
-powierzchniowy	powierzchni+owy	powierzchn+i+owy			powierzchn	stem	i	suffix	owy	suffix
+powierzchniowy	powierzchn+iowy	powierzchn+i+owy			powierzchn	stem	i	suffix	owy	suffix
 powierzenie	powierz+enie				powierz	stem	enie	suffix
 powiewanie	powiew+anie	po+wiew+anie			po	prefix	wiew	stem	anie	suffix
 powieściopisarstwo	powieściopisar+stwo				powieściopisar	stem	stwo	suffix
@@ -3129,9 +3129,9 @@ poślubiać	poślubi+ać				poślubi	stem	ać	suffix
 poślubny	po+ślubny				po	prefix	ślubny	stem
 pośmiertny	pośmiertn+y				pośmiertn	stem	y	suffix
 pośpieszać	pośpiesz+ać				pośpiesz	stem	ać	suffix
-pośrednik	pośredni+k	po+średni+k	po+średn+i+k		po	prefix	średn	stem	i	suffix	k	suffix
+pośrednik	po+średnik	po+średn+ik	po+średn+i+k		po	prefix	średn	stem	i	suffix	k	suffix
 poświadczanie	poświadcz+anie				poświadcz	stem	anie	suffix
-pożarek	pożar+ek	po+żar+ek			po	prefix	żar	stem	ek	suffix
+pożarek	po+żarek	po+żar+ek			po	prefix	żar	stem	ek	suffix
 pożegnalny	pożegn+alny				pożegn	stem	alny	suffix
 pożerca	pożer+ca				pożer	stem	ca	suffix
 pożytecznie	pożyteczn+ie				pożyteczn	stem	ie	suffix
@@ -3142,7 +3142,7 @@ praforma	pra+forma	pra+form+a			pra	prefix	form	stem	a	suffix
 prakontynent	pra+kontynent				pra	prefix	kontynent	stem
 pralnica	pralni+ca				pralni	stem	ca	suffix
 praojczyzna	pra+ojczyzna				pra	prefix	ojczyzna	stem
-prasowaczka	prasowacz+ka	prasow+acz+ka			prasow	stem	acz	suffix	ka	suffix
+prasowaczka	prasow+aczka	prasow+acz+ka			prasow	stem	acz	suffix	ka	suffix
 prasowarka	prasow+arka				prasow	stem	arka	suffix
 prawdomówny	prawdomówn+y				prawdomówn	stem	y	suffix
 prawicowo	prawicow+o				prawicow	stem	o	suffix
@@ -3161,11 +3161,11 @@ pretekstowy	pretekst+owy				pretekst	stem	owy	suffix
 prezydentka	prezydent+ka				prezydent	stem	ka	suffix
 probabilistycznie	probabilistyczn+ie				probabilistyczn	stem	ie	suffix
 probangladeski	pro+bangladeski				pro	prefix	bangladeski	stem
-probantka	probant+ka	prob+ant+ka			prob	stem	ant	suffix	ka	suffix
+probantka	prob+antka	prob+ant+ka			prob	stem	ant	suffix	ka	suffix
 problemik	problem+ik				problem	stem	ik	suffix
 proca	proc+a				proc	stem	a	suffix
 procarski	procar+ski				procar	stem	ski	suffix
-procederek	proceder+ek	proced+er+ek			proced	stem	er	suffix	ek	suffix
+procederek	proced+erek	proced+er+ek			proced	stem	er	suffix	ek	suffix
 producencki	producen+cki				producen	stem	cki	suffix
 producent	producen+t				producen	stem	t	suffix
 produkowanie	produkow+anie				produkow	stem	anie	suffix
@@ -3195,11 +3195,11 @@ protokolantka	protokolant+ka				protokolant	stem	ka	suffix
 protoplasta	protoplast+a				protoplast	stem	a	suffix
 proweniencyjnie	proweniencyjn+ie				proweniencyjn	stem	ie	suffix
 prowentowy	prowent+owy				prowent	stem	owy	suffix
-prowiantowa	prowiant+owa	prowian+t+owa			prowian	stem	t	suffix	owa	suffix
+prowiantowa	prowian+towa	prowian+t+owa			prowian	stem	t	suffix	owa	suffix
 prowincjonalnie	prowincjonaln+ie				prowincjonaln	stem	ie	suffix
 prowizorycznie	prowizoryczn+ie				prowizoryczn	stem	ie	suffix
 prowizoryczny	prowizoryczn+y				prowizoryczn	stem	y	suffix
-prowokatorski	prowokator+ski	prowok+ator+ski			prowok	stem	ator	suffix	ski	suffix
+prowokatorski	prowok+atorski	prowok+ator+ski			prowok	stem	ator	suffix	ski	suffix
 pruderyjny	pruderyjn+y				pruderyjn	stem	y	suffix
 prywaciarski	prywaciar+ski				prywaciar	stem	ski	suffix
 prywatność	prywatn+ość				prywatn	stem	ość	suffix
@@ -3234,7 +3234,7 @@ przedmiotowo	przedmiotow+o				przedmiotow	stem	o	suffix
 przedmorze	przed+morze				przed	prefix	morze	stem
 przedostać	prze+dostać				prze	prefix	dostać	stem
 przedpotopowość	przedpotopow+ość				przedpotopow	stem	ość	suffix
-przedstawicielski	przedstawiciel+ski	przedstawi+ciel+ski			przedstawi	stem	ciel	suffix	ski	suffix
+przedstawicielski	przedstawi+cielski	przedstawi+ciel+ski			przedstawi	stem	ciel	suffix	ski	suffix
 przedstawienie	przedstawi+enie				przedstawi	stem	enie	suffix
 przedszkolak	przedszkol+ak				przedszkol	stem	ak	suffix
 przedszkole	przedszkol+e				przedszkol	stem	e	suffix
@@ -3270,7 +3270,7 @@ przemienienie	przemieni+enie				przemieni	stem	enie	suffix
 przemierzać	przemierz+ać				przemierz	stem	ać	suffix
 przemijanie	przemij+anie				przemij	stem	anie	suffix
 przemyśl	przemy+śl				przemy	stem	śl	suffix
-przemyślenie	przemyśl+enie	przemy+śl+enie			przemy	stem	śl	suffix	enie	suffix
+przemyślenie	przemy+ślenie	przemy+śl+enie			przemy	stem	śl	suffix	enie	suffix
 przemyślność	przemyśln+ość				przemyśln	stem	ość	suffix
 przenikanie	przenik+anie				przenik	stem	anie	suffix
 przenikliwość	przenikliw+ość				przenikliw	stem	ość	suffix
@@ -3303,7 +3303,7 @@ przetrzymywanie	przetrzymyw+anie				przetrzymyw	stem	anie	suffix
 przetwornik	przetwor+nik				przetwor	stem	nik	suffix
 przewiercanie	przewierc+anie				przewierc	stem	anie	suffix
 przewlekany	przewlekan+y				przewlekan	stem	y	suffix
-przewodnictwo	przewodni+ctwo	przewodn+i+ctwo			przewodn	stem	i	suffix	ctwo	suffix
+przewodnictwo	przewodn+ictwo	przewodn+i+ctwo			przewodn	stem	i	suffix	ctwo	suffix
 przewrócenie	przewróc+enie				przewróc	stem	enie	suffix
 przewyższać	przewyższ+ać				przewyższ	stem	ać	suffix
 przezorna	przezorn+a				przezorn	stem	a	suffix
@@ -3414,14 +3414,14 @@ półgłupek	pół+głupek	pół+głup+ek			pół	prefix	głup	stem	ek	suffix
 półkolonie	pół+kolonie				pół	prefix	kolonie	stem
 półkomfort	pół+komfort				pół	prefix	komfort	stem
 półletalny	pół+letalny	pół+letaln+y			pół	prefix	letaln	stem	y	suffix
-półmetalowy	półmetal+owy	pół+metal+owy			pół	prefix	metal	stem	owy	suffix
+półmetalowy	pół+metalowy	pół+metal+owy			pół	prefix	metal	stem	owy	suffix
 półperuka	pół+peruka	pół+peruk+a			pół	prefix	peruk	stem	a	suffix
 półsuchość	półsuch+ość				półsuch	stem	ość	suffix
 półwyblinka	pół+wyblinka				pół	prefix	wyblinka	stem
 półzwierzęcość	półzwierzęc+ość				półzwierzęc	stem	ość	suffix
 półzwierzęcy	półzwierzęc+y				półzwierzęc	stem	y	suffix
 pąsowienie	pąsowi+enie				pąsowi	stem	enie	suffix
-pęcherzykowy	pęcherzyk+owy	pęcherz+yk+owy			pęcherz	stem	yk	suffix	owy	suffix
+pęcherzykowy	pęcherz+ykowy	pęcherz+yk+owy			pęcherz	stem	yk	suffix	owy	suffix
 pęcznieć	pęczni+eć				pęczni	stem	eć	suffix
 pędzelek	pędzel+ek				pędzel	stem	ek	suffix
 pędzenie	pędz+enie				pędz	stem	enie	suffix
@@ -3456,8 +3456,8 @@ randkowicz	randk+owicz				randk	stem	owicz	suffix
 ranga	rang+a				rang	stem	a	suffix
 ranguńczyk	ranguń+czyk				ranguń	stem	czyk	suffix
 rankingowy	ranking+owy				ranking	stem	owy	suffix
-raperka	raper+ka	rap+er+ka			rap	stem	er	suffix	ka	suffix
-raperski	raper+ski	rap+er+ski			rap	stem	er	suffix	ski	suffix
+raperka	rap+erka	rap+er+ka			rap	stem	er	suffix	ka	suffix
+raperski	rap+erski	rap+er+ski			rap	stem	er	suffix	ski	suffix
 rasistka	rasist+ka				rasist	stem	ka	suffix
 ratowanie	ratow+anie				ratow	stem	anie	suffix
 ratyzboński	ratyzboń+ski				ratyzboń	stem	ski	suffix
@@ -3470,21 +3470,21 @@ redaktorunio	redaktor+unio				redaktor	stem	unio	suffix
 redowy	red+owy				red	stem	owy	suffix
 reemigrować	reemigr+ować				reemigr	stem	ować	suffix
 reflektant	reflekt+ant				reflekt	stem	ant	suffix
-reformatorka	reformator+ka	reform+ator+ka			reform	stem	ator	suffix	ka	suffix
+reformatorka	reform+atorka	reform+ator+ka			reform	stem	ator	suffix	ka	suffix
 reformowanie	reformow+anie				reformow	stem	anie	suffix
 reformowany	reformow+any				reformow	stem	any	suffix
 refrenowy	refren+owy				refren	stem	owy	suffix
 regałowy	regał+owy				regał	stem	owy	suffix
 regułowy	reguł+owy				reguł	stem	owy	suffix
 rehabilitant	rehabilit+ant				rehabilit	stem	ant	suffix
-reindustrializacja	re+industrializacja	re+industrial+izacja			re	prefix	industrial	stem	izacja	suffix
+reindustrializacja	reindustrial+izacja	re+industrial+izacja			re	prefix	industrial	stem	izacja	suffix
 rejestrowy	rejestr+owy				rejestr	stem	owy	suffix
 reklamówka	reklam+ówka				reklam	stem	ówka	suffix
 rekonesansik	rekonesans+ik				rekonesans	stem	ik	suffix
 rekontra	re+kontra	re+kontr+a			re	prefix	kontr	stem	a	suffix
 rekonwalescent	rekonwalescen+t				rekonwalescen	stem	t	suffix
 rekordowo	rekordow+o				rekordow	stem	o	suffix
-rekrutka	rekrut+ka	rekru+t+ka			rekru	stem	t	suffix	ka	suffix
+rekrutka	rekru+tka	rekru+t+ka			rekru	stem	t	suffix	ka	suffix
 rekrutowanie	rekrutow+anie				rekrutow	stem	anie	suffix
 rekwizytor	rekwizyt+or				rekwizyt	stem	or	suffix
 religianctwo	religian+ctwo				religian	stem	ctwo	suffix
@@ -3535,7 +3535,7 @@ rosiczka	rosiczk+a				rosiczk	stem	a	suffix
 rosomakowy	rosomak+owy				rosomak	stem	owy	suffix
 roszakowa	roszak+owa				roszak	stem	owa	suffix
 rotterdamka	rotterdam+ka				rotterdam	stem	ka	suffix
-rozagitowanie	roz+agitowanie	roz+agitow+anie			roz	prefix	agitow	stem	anie	suffix
+rozagitowanie	rozagitow+anie	roz+agitow+anie			roz	prefix	agitow	stem	anie	suffix
 rozbijać	rozbij+ać				rozbij	stem	ać	suffix
 rozboleć	roz+boleć	roz+bol+eć			roz	prefix	bol	stem	eć	suffix
 rozdrobnić	rozdrobni+ć				rozdrobni	stem	ć	suffix
@@ -3560,7 +3560,7 @@ rozożanin	rozożan+in				rozożan	stem	in	suffix
 rozpaczanie	rozpacz+anie				rozpacz	stem	anie	suffix
 rozpaczać	rozpacz+ać				rozpacz	stem	ać	suffix
 rozpadowy	rozpad+owy				rozpad	stem	owy	suffix
-rozpieczętowanie	roz+pieczętowanie	roz+pieczętow+anie			roz	prefix	pieczętow	stem	anie	suffix
+rozpieczętowanie	rozpieczętow+anie	roz+pieczętow+anie			roz	prefix	pieczętow	stem	anie	suffix
 rozplantowanie	rozplantow+anie				rozplantow	stem	anie	suffix
 rozpoznanie	rozpozn+anie				rozpozn	stem	anie	suffix
 rozpościerać	rozpościer+ać				rozpościer	stem	ać	suffix
@@ -3604,7 +3604,7 @@ rusyfikować	rusyfik+ować				rusyfik	stem	ować	suffix
 ruta	rut+a				rut	stem	a	suffix
 rutenista	ruten+ista				ruten	stem	ista	suffix
 rutenowy	ruten+owy				ruten	stem	owy	suffix
-rybacki	ryba+cki	ryb+a+cki			ryb	stem	a	suffix	cki	suffix
+rybacki	ryb+acki	ryb+a+cki			ryb	stem	a	suffix	cki	suffix
 rychło	rychł+o				rychł	stem	o	suffix
 ryczałtować	ryczałt+ować				ryczałt	stem	ować	suffix
 rygorysta	rygor+ysta				rygor	stem	ysta	suffix
@@ -3677,12 +3677,12 @@ satelita	satelit+a				satelit	stem	a	suffix
 saturator	satur+ator				satur	stem	ator	suffix
 scenarzysta	scenarzyst+a				scenarzyst	stem	a	suffix
 scenografka	scenograf+ka				scenograf	stem	ka	suffix
-scharakteryzować	s+charakteryzować	s+charakteryzow+ać			s	prefix	charakteryzow	stem	ać	suffix
+scharakteryzować	scharakteryzow+ać	s+charakteryzow+ać			s	prefix	charakteryzow	stem	ać	suffix
 scheuringowa	scheuring+owa				scheuring	stem	owa	suffix
 schizofrenik	schizofre+nik				schizofre	stem	nik	suffix
 schizować	schiz+ować				schiz	stem	ować	suffix
 schreiberowa	schreiber+owa				schreiber	stem	owa	suffix
-schłodzić	s+chłodzić	s+chłodz+ić			s	prefix	chłodz	stem	ić	suffix
+schłodzić	schłodz+ić	s+chłodz+ić			s	prefix	chłodz	stem	ić	suffix
 scjentyzm	scjent+yzm				scjent	stem	yzm	suffix
 secesjonizm	secesjon+izm				secesjon	stem	izm	suffix
 sedesowy	sedes+owy				sedes	stem	owy	suffix
@@ -3690,9 +3690,9 @@ sejmowy	sejm+owy				sejm	stem	owy	suffix
 sejsmografia	sejsmograf+ia				sejsmograf	stem	ia	suffix
 sekciarskość	sekciarsk+ość				sekciarsk	stem	ość	suffix
 sekować	sekow+ać				sekow	stem	ać	suffix
-sekretarzyna	sekretarz+yna	sekretar+z+yna			sekretar	stem	z	suffix	yna	suffix
+sekretarzyna	sekretar+zyna	sekretar+z+yna			sekretar	stem	z	suffix	yna	suffix
 sekretność	sekretn+ość				sekretn	stem	ość	suffix
-sekserka	sekser+ka	seks+er+ka			seks	stem	er	suffix	ka	suffix
+sekserka	seks+erka	seks+er+ka			seks	stem	er	suffix	ka	suffix
 sekshotelik	sekshotel+ik				sekshotel	stem	ik	suffix
 sekundnik	sekund+nik				sekund	stem	nik	suffix
 sekundować	sekund+ować				sekund	stem	ować	suffix
@@ -3751,7 +3751,7 @@ skautka	skaut+ka				skaut	stem	ka	suffix
 skautowy	skaut+owy				skaut	stem	owy	suffix
 skejting	skejt+ing				skejt	stem	ing	suffix
 skibać	skib+ać				skib	stem	ać	suffix
-sklonować	s+klonować	s+klon+ować			s	prefix	klon	stem	ować	suffix
+sklonować	sklon+ować	s+klon+ować			s	prefix	klon	stem	ować	suffix
 skoligacenie	skoligac+enie				skoligac	stem	enie	suffix
 skombinować	s+kombinować				s	prefix	kombinować	stem
 skorupa	skorup+a				skorup	stem	a	suffix
@@ -3775,7 +3775,7 @@ skrzypki	skrzypk+i				skrzypk	stem	i	suffix
 skrzywiać	skrzywi+ać				skrzywi	stem	ać	suffix
 skrzętność	skrzętn+ość				skrzętn	stem	ość	suffix
 skubnąć	skub+nąć				skub	stem	nąć	suffix
-skulać	s+kulać	s+kul+ać			s	prefix	kul	stem	ać	suffix
+skulać	skul+ać	s+kul+ać			s	prefix	kul	stem	ać	suffix
 skunksowy	skunks+owy				skunks	stem	owy	suffix
 skupina	skup+ina				skup	stem	ina	suffix
 skurkowaniec	skurkowan+iec				skurkowan	stem	iec	suffix
@@ -3831,7 +3831,7 @@ sportsmenka	sportsmen+ka				sportsmen	stem	ka	suffix
 spostrzeganie	spostrzeg+anie				spostrzeg	stem	anie	suffix
 spotęgować	s+potęgować				s	prefix	potęgować	stem
 spoufalanie	spoufal+anie				spoufal	stem	anie	suffix
-spowszednieć	s+powszednieć	s+powszedni+eć			s	prefix	powszedni	stem	eć	suffix
+spowszednieć	spowszedni+eć	s+powszedni+eć			s	prefix	powszedni	stem	eć	suffix
 sprawdzenie	sprawdz+enie				sprawdz	stem	enie	suffix
 sprawiać	sprawi+ać				sprawi	stem	ać	suffix
 sprawka	spraw+ka				spraw	stem	ka	suffix
@@ -3843,7 +3843,7 @@ spryciara	spryciar+a				spryciar	stem	a	suffix
 sprzeczka	sprzecz+ka				sprzecz	stem	ka	suffix
 sprzęgło	sprzęgł+o				sprzęgł	stem	o	suffix
 sprężyca	spręż+yca				spręż	stem	yca	suffix
-spustoszyć	s+pustoszyć	s+pustosz+yć	s+pust+osz+yć		s	prefix	pust	stem	osz	suffix	yć	suffix
+spustoszyć	spust+oszyć	spust+osz+yć	s+pust+osz+yć		s	prefix	pust	stem	osz	suffix	yć	suffix
 spustowy	spust+owy				spust	stem	owy	suffix
 sputnikowy	sputnik+owy				sputnik	stem	owy	suffix
 spółgłoskowy	spółgłosk+owy				spółgłosk	stem	owy	suffix
@@ -3858,9 +3858,9 @@ stado	stad+o				stad	stem	o	suffix
 stalagowy	stalag+owy				stalag	stem	owy	suffix
 staliwo	staliw+o				staliw	stem	o	suffix
 stalowoniebieskość	stalowoniebiesk+ość				stalowoniebiesk	stem	ość	suffix
-stanieć	s+tanieć	s+tani+eć			s	prefix	tani	stem	eć	suffix
-stanisława	stanisław+a	sta+nisław+a			sta	stem	nisław	suffix	a	suffix
-stanisławów	stanisław+ów	sta+nisław+ów			sta	stem	nisław	suffix	ów	suffix
+stanieć	stani+eć	s+tani+eć			s	prefix	tani	stem	eć	suffix
+stanisława	sta+nisława	sta+nisław+a			sta	stem	nisław	suffix	a	suffix
+stanisławów	sta+nisławów	sta+nisław+ów			sta	stem	nisław	suffix	ów	suffix
 starczać	starcz+ać				starcz	stem	ać	suffix
 starka	star+ka				star	stem	ka	suffix
 starodrukowy	starodruk+owy				starodruk	stem	owy	suffix
@@ -3955,7 +3955,7 @@ szacowność	szacown+ość				szacown	stem	ość	suffix
 szafarstwo	szafar+stwo				szafar	stem	stwo	suffix
 szafirowo	szafirow+o				szafirow	stem	o	suffix
 szahidka	szahid+ka				szahid	stem	ka	suffix
-szajbuska	szajbus+ka	szajb+us+ka			szajb	stem	us	suffix	ka	suffix
+szajbuska	szajb+uska	szajb+us+ka			szajb	stem	us	suffix	ka	suffix
 szaletowy	szalet+owy				szalet	stem	owy	suffix
 szalka	szalk+a				szalk	stem	a	suffix
 szalupka	szalup+ka				szalup	stem	ka	suffix
@@ -3987,7 +3987,7 @@ szelągowy	szeląg+owy				szeląg	stem	owy	suffix
 szeptuch	szept+uch				szept	stem	uch	suffix
 szesnastkowy	szesnastk+owy				szesnastk	stem	owy	suffix
 sześcianik	sześcian+ik				sześcian	stem	ik	suffix
-sześciokątny	sześciokąt+ny	sześcio+kąt+ny			sześcio	prefix	kąt	stem	ny	suffix
+sześciokątny	sześcio+kątny	sześcio+kąt+ny			sześcio	prefix	kąt	stem	ny	suffix
 sześciolatek	sześciolat+ek				sześciolat	stem	ek	suffix
 sześciostopniowość	sześciostopniow+ość				sześciostopniow	stem	ość	suffix
 sześćdziesięcioczterolatka	sześćdziesięcioczterolat+ka				sześćdziesięcioczterolat	stem	ka	suffix
@@ -4035,13 +4035,13 @@ szychta	szycht+a				szycht	stem	a	suffix
 szydłówek	szydłów+ek				szydłów	stem	ek	suffix
 szyita	szyit+a				szyit	stem	a	suffix
 szylkretowy	szylkret+owy				szylkret	stem	owy	suffix
-szymonówna	szymon+ówna	szym+on+ówna			szym	stem	on	suffix	ówna	suffix
+szymonówna	szym+onówna	szym+on+ówna			szym	stem	on	suffix	ówna	suffix
 szympansica	szympans+ica				szympans	stem	ica	suffix
 szypułkowy	szypułk+owy				szypułk	stem	owy	suffix
 sówka	sówk+a				sówk	stem	a	suffix
 sądówka	sąd+ówka				sąd	stem	ówka	suffix
 sękowa	sęk+owa				sęk	stem	owa	suffix
-sępienie	sępi+enie	sęp+i+enie			sęp	stem	i	suffix	enie	suffix
+sępienie	sęp+ienie	sęp+i+enie			sęp	stem	i	suffix	enie	suffix
 słabiusieńki	słabiusieńk+i				słabiusieńk	stem	i	suffix
 słabiuśki	słabiuśk+i				słabiuśk	stem	i	suffix
 słoikować	słoik+ować				słoik	stem	ować	suffix
@@ -4068,7 +4068,7 @@ tadżycki	tadżyck+i				tadżyck	stem	i	suffix
 tajnie	tajn+ie				tajn	stem	ie	suffix
 taktowność	taktown+ość				taktown	stem	ość	suffix
 talentowy	talent+owy				talent	stem	owy	suffix
-talerzykowaty	talerzyk+owaty	talerz+yk+owaty			talerz	stem	yk	suffix	owaty	suffix
+talerzykowaty	talerz+ykowaty	talerz+yk+owaty			talerz	stem	yk	suffix	owaty	suffix
 talkowy	talk+owy				talk	stem	owy	suffix
 tallinianin	tallinian+in				tallinian	stem	in	suffix
 talonowy	talon+owy				talon	stem	owy	suffix
@@ -4152,12 +4152,12 @@ trapezowy	trapez+owy				trapez	stem	owy	suffix
 trawsko	traw+sko				traw	stem	sko	suffix
 trema	trem+a				trem	stem	a	suffix
 trenczynianka	trenczynian+ka				trenczynian	stem	ka	suffix
-trenerka	trener+ka	tren+er+ka			tren	stem	er	suffix	ka	suffix
+trenerka	tren+erka	tren+er+ka			tren	stem	er	suffix	ka	suffix
 tresa	tres+a				tres	stem	a	suffix
 triadyczny	triad+yczny				triad	stem	yczny	suffix
 trnawianka	trnawian+ka				trnawian	stem	ka	suffix
 trockistka	trockist+ka				trockist	stem	ka	suffix
-trojaki	trojak+i	troja+k+i	troj+a+k+i		troj	stem	a	suffix	k	suffix	i	suffix
+trojaki	troj+aki	troj+a+ki	troj+a+k+i		troj	stem	a	suffix	k	suffix	i	suffix
 trojanka	troj+anka	troj+an+ka			troj	stem	an	suffix	ka	suffix
 tromtadracki	tromtadra+cki				tromtadra	stem	cki	suffix
 tropienie	tropi+enie				tropi	stem	enie	suffix
@@ -4203,7 +4203,7 @@ turystycznie	turystyczn+ie				turystyczn	stem	ie	suffix
 turystyczny	turystyczn+y				turystyczn	stem	y	suffix
 turówka	tur+ówka				tur	stem	ówka	suffix
 tuszyć	tusz+yć				tusz	stem	yć	suffix
-tułaczka	tułacz+ka	tuł+acz+ka			tuł	stem	acz	suffix	ka	suffix
+tułaczka	tuł+aczka	tuł+acz+ka			tuł	stem	acz	suffix	ka	suffix
 twardnienie	twardni+enie				twardni	stem	enie	suffix
 twardzielka	twardziel+ka				twardziel	stem	ka	suffix
 twardzielować	twardziel+ować				twardziel	stem	ować	suffix
@@ -4213,7 +4213,7 @@ tworzywo	tworz+ywo				tworz	stem	ywo	suffix
 tychy	ty+chy				ty	stem	chy	suffix
 tyczka	tyczk+a				tyczk	stem	a	suffix
 tyczkarka	tyczkar+ka				tyczkar	stem	ka	suffix
-tygrysiątko	tygrysi+ątko	tygrys+i+ątko			tygrys	stem	i	suffix	ątko	suffix
+tygrysiątko	tygrys+iątko	tygrys+i+ątko			tygrys	stem	i	suffix	ątko	suffix
 tykanie	tyk+anie				tyk	stem	anie	suffix
 tynkowanie	tynkow+anie				tynkow	stem	anie	suffix
 typizacja	typ+izacja				typ	stem	izacja	suffix
@@ -4237,21 +4237,21 @@ ubijać	ubij+ać				ubij	stem	ać	suffix
 ubranko	ubran+ko				ubran	stem	ko	suffix
 ubywać	ub+ywać				ub	stem	ywać	suffix
 ucho	uch+o				uch	stem	o	suffix
-uchwycić	u+chwycić	u+chwyc+ić			u	prefix	chwyc	stem	ić	suffix
+uchwycić	uchwyc+ić	u+chwyc+ić			u	prefix	chwyc	stem	ić	suffix
 uchylanie	uchyl+anie				uchyl	stem	anie	suffix
 ucieleśnienie	ucieleśni+enie				ucieleśni	stem	enie	suffix
 uciskowy	ucisk+owy				ucisk	stem	owy	suffix
 uczciwie	uczciw+ie				uczciw	stem	ie	suffix
 uczczenie	u+czczenie				u	prefix	czczenie	stem
 uczelnia	ucz+elnia				ucz	stem	elnia	suffix
-uczelniany	uczelnia+ny	ucz+elnia+ny			ucz	stem	elnia	suffix	ny	suffix
+uczelniany	ucz+elniany	ucz+elnia+ny			ucz	stem	elnia	suffix	ny	suffix
 uczestniczenie	uczestnicz+enie				uczestnicz	stem	enie	suffix
 uczulać	uczul+ać				uczul	stem	ać	suffix
 uczynek	uczyn+ek				uczyn	stem	ek	suffix
 uczłowieczony	uczłowiecz+ony				uczłowiecz	stem	ony	suffix
 uczłowieczyć	uczłowiecz+yć				uczłowiecz	stem	yć	suffix
 udarcie	u+darcie				u	prefix	darcie	stem
-udokumentować	u+dokumentować	u+dokument+ować			u	prefix	dokument	stem	ować	suffix
+udokumentować	udokument+ować	u+dokument+ować			u	prefix	dokument	stem	ować	suffix
 udomowiać	udomowi+ać				udomowi	stem	ać	suffix
 udoskonalać	udoskonal+ać				udoskonal	stem	ać	suffix
 udowodnić	udowodni+ć				udowodni	stem	ć	suffix
@@ -4264,9 +4264,9 @@ ujeźdźczanin	ujeźdźczan+in				ujeźdźczan	stem	in	suffix
 ujkowiczanin	ujkowiczan+in				ujkowiczan	stem	in	suffix
 ukatrupić	ukatrupi+ć				ukatrupi	stem	ć	suffix
 ukierunkowywanie	ukierunkowyw+anie				ukierunkowyw	stem	anie	suffix
-ukleić	u+kleić	u+kle+ić			u	prefix	kle	stem	ić	suffix
+ukleić	ukle+ić	u+kle+ić			u	prefix	kle	stem	ić	suffix
 uklepywać	uklep+ywać				uklep	stem	ywać	suffix
-ukontentować	u+kontentować	u+kontentow+ać			u	prefix	kontentow	stem	ać	suffix
+ukontentować	ukontentow+ać	u+kontentow+ać			u	prefix	kontentow	stem	ać	suffix
 uleczalność	uleczaln+ość				uleczaln	stem	ość	suffix
 ulepszenie	ulepsz+enie				ulepsz	stem	enie	suffix
 ulesianka	ulesian+ka				ulesian	stem	ka	suffix
@@ -4287,13 +4287,13 @@ uniwersalność	uniwersaln+ość				uniwersaln	stem	ość	suffix
 unowocześnienie	unowocześni+enie				unowocześni	stem	enie	suffix
 upadek	upad+ek				upad	stem	ek	suffix
 upadłość	upadł+ość				upadł	stem	ość	suffix
-upchnąć	u+pchnąć	u+pch+nąć			u	prefix	pch	stem	nąć	suffix
+upchnąć	upch+nąć	u+pch+nąć			u	prefix	pch	stem	nąć	suffix
 upiorność	upiorn+ość				upiorn	stem	ość	suffix
 upominanie	upomin+anie				upomin	stem	anie	suffix
 upomnienie	upomni+enie				upomni	stem	enie	suffix
 upozować	u+pozować				u	prefix	pozować	stem
 uprawa	upraw+a				upraw	stem	a	suffix
-uprażyć	u+prażyć	u+praż+yć			u	prefix	praż	stem	yć	suffix
+uprażyć	upraż+yć	u+praż+yć			u	prefix	praż	stem	yć	suffix
 uprowadzać	uprowadz+ać				uprowadz	stem	ać	suffix
 uprzedmiotawianie	uprzedmiotawi+anie				uprzedmiotawi	stem	anie	suffix
 uprzedzanie	uprzedz+anie				uprzedz	stem	anie	suffix
@@ -4311,7 +4311,7 @@ uruchamiać	uruchami+ać				uruchami	stem	ać	suffix
 urzeczywistnianie	urzeczywistni+anie				urzeczywistni	stem	anie	suffix
 urżnąć	u+rżnąć				u	prefix	rżnąć	stem
 usiłować	usiłow+ać				usiłow	stem	ać	suffix
-uskoczyć	u+skoczyć	u+skocz+yć			u	prefix	skocz	stem	yć	suffix
+uskoczyć	uskocz+yć	u+skocz+yć			u	prefix	skocz	stem	yć	suffix
 ustalić	ustal+ić				ustal	stem	ić	suffix
 usteczka	ust+eczka				ust	stem	eczka	suffix
 ustrzec	u+strzec				u	prefix	strzec	stem
@@ -4366,7 +4366,7 @@ warownia	warow+nia				warow	stem	nia	suffix
 warszawa	warszaw+a				warszaw	stem	a	suffix
 warszawka	warszaw+ka				warszaw	stem	ka	suffix
 wartościowy	wartościow+y				wartościow	stem	y	suffix
-wasanna	w+asanna	w+asan+na			w	prefix	asan	stem	na	suffix
+wasanna	wasan+na	w+asan+na			w	prefix	asan	stem	na	suffix
 wata	wat+a				wat	stem	a	suffix
 wazelinować	wazelin+ować				wazelin	stem	ować	suffix
 wałaszyć	wałasz+yć				wałasz	stem	yć	suffix
@@ -4474,8 +4474,8 @@ wonnie	wonn+ie				wonn	stem	ie	suffix
 wopistówka	wopist+ówka				wopist	stem	ówka	suffix
 woskarz	wosk+arz				wosk	stem	arz	suffix
 woźnica	woźnic+a				woźnic	stem	a	suffix
-wpełznąć	w+pełznąć	w+pełz+nąć			w	prefix	pełz	stem	nąć	suffix
-wpieprzyć	w+pieprzyć	w+pieprz+yć			w	prefix	pieprz	stem	yć	suffix
+wpełznąć	wpełz+nąć	w+pełz+nąć			w	prefix	pełz	stem	nąć	suffix
+wpieprzyć	wpieprz+yć	w+pieprz+yć			w	prefix	pieprz	stem	yć	suffix
 wprasowywanie	wprasowyw+anie				wprasowyw	stem	anie	suffix
 wracanie	wrac+anie				wrac	stem	anie	suffix
 wrakowiec	wrak+owiec				wrak	stem	owiec	suffix
@@ -4508,7 +4508,7 @@ wstęga	wstęg+a				wstęg	stem	a	suffix
 wsuwanie	wsuw+anie				wsuw	stem	anie	suffix
 wszechocean	wszech+ocean				wszech	prefix	ocean	stem
 wszechwładczość	wszechwładcz+ość				wszechwładcz	stem	ość	suffix
-wszechświatica	wszechświat+ica	wszech+świat+ica			wszech	prefix	świat	stem	ica	suffix
+wszechświatica	wszech+światica	wszech+świat+ica			wszech	prefix	świat	stem	ica	suffix
 wszeradów	wszerad+ów				wszerad	stem	ów	suffix
 wszyściutko	wszyściutk+o				wszyściutk	stem	o	suffix
 wtrącać	wtrąc+ać				wtrąc	stem	ać	suffix
@@ -4527,7 +4527,7 @@ wycinać	wycin+ać				wycin	stem	ać	suffix
 wycinek	wycin+ek				wycin	stem	ek	suffix
 wyciskacz	wycisk+acz				wycisk	stem	acz	suffix
 wyciulać	wy+ciulać	wy+ciul+ać			wy	prefix	ciul	stem	ać	suffix
-wycyklinowanie	wy+cyklinowanie	wy+cyklinow+anie			wy	prefix	cyklinow	stem	anie	suffix
+wycyklinowanie	wycyklinow+anie	wy+cyklinow+anie			wy	prefix	cyklinow	stem	anie	suffix
 wyczekać	wy+czekać	wy+czek+ać			wy	prefix	czek	stem	ać	suffix
 wyczesać	wy+czesać				wy	prefix	czesać	stem
 wyczesywać	wyczesyw+ać				wyczesyw	stem	ać	suffix
@@ -4541,7 +4541,7 @@ wydrowaty	wydr+owaty				wydr	stem	owaty	suffix
 wydrylować	wy+drylować	wy+drylow+ać			wy	prefix	drylow	stem	ać	suffix
 wydąć	wy+dąć	wy+d+ąć			wy	prefix	d	stem	ąć	suffix
 wydłużony	wydłuż+ony				wydłuż	stem	ony	suffix
-wyedukowanie	wy+edukowanie	wy+edukow+anie			wy	prefix	edukow	stem	anie	suffix
+wyedukowanie	wyedukow+anie	wy+edukow+anie			wy	prefix	edukow	stem	anie	suffix
 wyeksportować	wy+eksportować				wy	prefix	eksportować	stem
 wyfruwać	wy+fruwać	wy+fruw+ać			wy	prefix	fruw	stem	ać	suffix
 wyglądać	wygląd+ać				wygląd	stem	ać	suffix
@@ -4628,13 +4628,13 @@ wytresować	wy+tresować				wy	prefix	tresować	stem
 wytropić	wy+tropić				wy	prefix	tropić	stem
 wytworny	wytworn+y				wytworn	stem	y	suffix
 wytężenie	wytęż+enie				wytęż	stem	enie	suffix
-wywatowanie	wy+watowanie	wy+watow+anie			wy	prefix	watow	stem	anie	suffix
+wywatowanie	wywatow+anie	wy+watow+anie			wy	prefix	watow	stem	anie	suffix
 wywiadowczy	wywiadowcz+y				wywiadowcz	stem	y	suffix
 wywiercać	wywierc+ać				wywierc	stem	ać	suffix
-wywlec	wy+wlec	wy+w+lec			wy	prefix	w	prefix	lec	stem
+wywlec	wyw+lec	wy+w+lec			wy	prefix	w	prefix	lec	stem
 wywyższać	wywyższ+ać				wywyższ	stem	ać	suffix
 wyzwalać	wyzwal+ać				wyzwal	stem	ać	suffix
-wyzyskiwaczka	wyzyskiwacz+ka	wyzyskiw+acz+ka			wyzyskiw	stem	acz	suffix	ka	suffix
+wyzyskiwaczka	wyzyskiw+aczka	wyzyskiw+acz+ka			wyzyskiw	stem	acz	suffix	ka	suffix
 wyćwiczyć	wy+ćwiczyć	wy+ćwicz+yć			wy	prefix	ćwicz	stem	yć	suffix
 wyłysieć	wy+łysieć	wy+łysi+eć			wy	prefix	łysi	stem	eć	suffix
 wyścigówka	wyścig+ówka				wyścig	stem	ówka	suffix
@@ -4655,7 +4655,7 @@ wędzonka	wędzon+ka				wędzon	stem	ka	suffix
 węglowodanowy	węglowodan+owy				węglowodan	stem	owy	suffix
 węgorzewianin	węgorzewian+in				węgorzewian	stem	in	suffix
 węgorzewianka	węgorzewian+ka				węgorzewian	stem	ka	suffix
-węgorzyca	węgorz+yca	węgor+z+yca			węgor	stem	z	suffix	yca	suffix
+węgorzyca	węgor+zyca	węgor+z+yca			węgor	stem	z	suffix	yca	suffix
 wężownica	wężow+nica				wężow	stem	nica	suffix
 władać	wład+ać				wład	stem	ać	suffix
 władca	wład+ca				wład	stem	ca	suffix
@@ -4668,9 +4668,9 @@ włóknina	włókn+ina				włókn	stem	ina	suffix
 włączenie	włącz+enie				włącz	stem	enie	suffix
 ynta	ynt+a				ynt	stem	a	suffix
 zaabsorbowanie	zaabsorbow+anie				zaabsorbow	stem	anie	suffix
-zaadaptowanie	za+adaptowanie	za+adaptow+anie			za	prefix	adaptow	stem	anie	suffix
+zaadaptowanie	zaadaptow+anie	za+adaptow+anie			za	prefix	adaptow	stem	anie	suffix
 zaadoptowanie	zaadoptow+anie				zaadoptow	stem	anie	suffix
-zaakcentowanie	za+akcentowanie	za+akcentow+anie			za	prefix	akcentow	stem	anie	suffix
+zaakcentowanie	zaakcentow+anie	za+akcentow+anie			za	prefix	akcentow	stem	anie	suffix
 zaaklimatyzować	za+aklimatyzować	za+aklimatyzow+ać			za	prefix	aklimatyzow	stem	ać	suffix
 zaakompaniować	za+akompaniować				za	prefix	akompaniować	stem
 zaapelować	za+apelować				za	prefix	apelować	stem
@@ -4695,7 +4695,7 @@ zaczepność	zaczepn+ość				zaczepn	stem	ość	suffix
 zaczerwienić	zaczerwieni+ć				zaczerwieni	stem	ć	suffix
 zacząć	zacz+ąć				zacz	stem	ąć	suffix
 zadebiutować	za+debiutować				za	prefix	debiutować	stem
-zademonstrowanie	za+demonstrowanie	za+demonstrow+anie			za	prefix	demonstrow	stem	anie	suffix
+zademonstrowanie	zademonstrow+anie	za+demonstrow+anie			za	prefix	demonstrow	stem	anie	suffix
 zadowy	zad+owy				zad	stem	owy	suffix
 zadudnienie	za+dudnienie				za	prefix	dudnienie	stem
 zadzianie	zadzi+anie				zadzi	stem	anie	suffix
@@ -4729,7 +4729,7 @@ zakończony	zakończ+ony				zakończ	stem	ony	suffix
 zakrawać	zakraw+ać				zakraw	stem	ać	suffix
 zakrzepowy	zakrzep+owy				zakrzep	stem	owy	suffix
 zakrzywienie	zakrzywi+enie				zakrzywi	stem	enie	suffix
-zaktualizować	z+aktualizować	z+aktualizow+ać			z	prefix	aktualizow	stem	ać	suffix
+zaktualizować	zaktualizow+ać	z+aktualizow+ać			z	prefix	aktualizow	stem	ać	suffix
 zakurzony	zakurz+ony				zakurz	stem	ony	suffix
 zakwasowy	zakwas+owy				zakwas	stem	owy	suffix
 zakwiczeć	za+kwiczeć	za+kwicz+eć			za	prefix	kwicz	stem	eć	suffix
@@ -4752,8 +4752,8 @@ zamierzanie	zamierz+anie				zamierz	stem	anie	suffix
 zamontowywać	zamontow+ywać				zamontow	stem	ywać	suffix
 zamościanka	zamościan+ka				zamościan	stem	ka	suffix
 zamożność	zamożn+ość				zamożn	stem	ość	suffix
-zankietować	z+ankietować	z+ankiet+ować			z	prefix	ankiet	stem	ować	suffix
-zanurkowanie	za+nurkowanie	za+nurkow+anie			za	prefix	nurkow	stem	anie	suffix
+zankietować	zankiet+ować	z+ankiet+ować			z	prefix	ankiet	stem	ować	suffix
+zanurkowanie	zanurkow+anie	za+nurkow+anie			za	prefix	nurkow	stem	anie	suffix
 zapadanie	zapad+anie				zapad	stem	anie	suffix
 zapalczywie	zapalczyw+ie				zapalczyw	stem	ie	suffix
 zapalczywość	zapalczyw+ość				zapalczyw	stem	ość	suffix
@@ -4762,14 +4762,14 @@ zapobiegawczy	zapobiegawcz+y				zapobiegawcz	stem	y	suffix
 zapobiegnąć	zapobieg+nąć				zapobieg	stem	nąć	suffix
 zapominać	zapomin+ać				zapomin	stem	ać	suffix
 zaporożanin	zaporożan+in				zaporożan	stem	in	suffix
-zapoznanie	za+poznanie	za+pozn+anie			za	prefix	pozn	stem	anie	suffix
+zapoznanie	zapozn+anie	za+pozn+anie			za	prefix	pozn	stem	anie	suffix
 zaprzeczać	zaprzecz+ać				zaprzecz	stem	ać	suffix
 zapustnica	zapustn+ica				zapustn	stem	ica	suffix
 zapładnianie	zapładni+anie				zapładni	stem	anie	suffix
 zapłakać	za+płakać	za+płak+ać			za	prefix	płak	stem	ać	suffix
 zarabiać	zarabi+ać				zarabi	stem	ać	suffix
-zaraza	zaraz+a	za+raz+a			za	prefix	raz	stem	a	suffix
-zarazek	zaraz+ek	za+raz+ek			za	prefix	raz	stem	ek	suffix
+zaraza	za+raza	za+raz+a			za	prefix	raz	stem	a	suffix
+zarazek	za+razek	za+raz+ek			za	prefix	raz	stem	ek	suffix
 zarozumiały	zarozumiał+y				zarozumiał	stem	y	suffix
 zarządca	zarząd+ca				zarząd	stem	ca	suffix
 zarządczy	zarząd+czy				zarząd	stem	czy	suffix
@@ -4779,7 +4779,7 @@ zaserwować	za+serwować	za+serwow+ać			za	prefix	serwow	stem	ać	suffix
 zasiedlić	zasiedl+ić				zasiedl	stem	ić	suffix
 zaskakujący	zaskakując+y				zaskakując	stem	y	suffix
 zasklepina	zasklep+ina				zasklep	stem	ina	suffix
-zasmakowanie	za+smakowanie	za+smakow+anie			za	prefix	smakow	stem	anie	suffix
+zasmakowanie	zasmakow+anie	za+smakow+anie			za	prefix	smakow	stem	anie	suffix
 zasnuć	za+snuć				za	prefix	snuć	stem
 zaspoilerować	za+spoilerować				za	prefix	spoilerować	stem
 zasromanie	zasrom+anie				zasrom	stem	anie	suffix
@@ -4808,7 +4808,7 @@ załagodzić	za+łagodzić				za	prefix	łagodzić	stem
 załoga	załog+a				załog	stem	a	suffix
 załomek	załom+ek				załom	stem	ek	suffix
 załomisko	załom+isko				załom	stem	isko	suffix
-załopotanie	za+łopotanie	za+łopot+anie			za	prefix	łopot	stem	anie	suffix
+załopotanie	załopot+anie	za+łopot+anie			za	prefix	łopot	stem	anie	suffix
 założyciel	założy+ciel				założy	stem	ciel	suffix
 załężanka	załężan+ka				załężan	stem	ka	suffix
 zaświatny	zaświat+ny				zaświat	stem	ny	suffix
@@ -4816,7 +4816,7 @@ zaświtać	za+świtać	za+świt+ać			za	prefix	świt	stem	ać	suffix
 zażydzać	zażydz+ać				zażydz	stem	ać	suffix
 zbawczy	zbaw+czy				zbaw	stem	czy	suffix
 zbezcześcenie	zbezcześc+enie				zbezcześc	stem	enie	suffix
-zbiednieć	z+biednieć	z+biedni+eć			z	prefix	biedni	stem	eć	suffix
+zbiednieć	zbiedni+eć	z+biedni+eć			z	prefix	biedni	stem	eć	suffix
 zbieracki	zbiera+cki				zbiera	stem	cki	suffix
 zbieżność	zbieżn+ość				zbieżn	stem	ość	suffix
 zbigniewowy	zbigniew+owy				zbigniew	stem	owy	suffix
@@ -4827,16 +4827,16 @@ zbożowiec	zbożow+iec				zbożow	stem	iec	suffix
 zbrojnik	zbroj+nik				zbroj	stem	nik	suffix
 zbrojownik	zbrojow+nik				zbrojow	stem	nik	suffix
 zbłąkanie	zbłąkan+ie				zbłąkan	stem	ie	suffix
-zczechizowanie	z+czechizowanie	z+czechizow+anie			z	prefix	czechizow	stem	anie	suffix
+zczechizowanie	zczechizow+anie	z+czechizow+anie			z	prefix	czechizow	stem	anie	suffix
 zdecentralizowanie	z+decentralizowanie				z	prefix	decentralizowanie	stem
-zdefraudować	z+defraudować	z+defraud+ować			z	prefix	defraud	stem	ować	suffix
-zdegradowanie	z+degradowanie	z+degradow+anie			z	prefix	degradow	stem	anie	suffix
-zdegradować	z+degradować	z+degradow+ać			z	prefix	degradow	stem	ać	suffix
-zdemonizować	z+demonizować	z+demonizow+ać			z	prefix	demonizow	stem	ać	suffix
+zdefraudować	zdefraud+ować	z+defraud+ować			z	prefix	defraud	stem	ować	suffix
+zdegradowanie	zdegradow+anie	z+degradow+anie			z	prefix	degradow	stem	anie	suffix
+zdegradować	zdegradow+ać	z+degradow+ać			z	prefix	degradow	stem	ać	suffix
+zdemonizować	zdemonizow+ać	z+demonizow+ać			z	prefix	demonizow	stem	ać	suffix
 zderzeniowy	zderzeni+owy				zderzeni	stem	owy	suffix
 zdobny	zdob+ny				zdob	stem	ny	suffix
 zdobywca	zdobyw+ca				zdobyw	stem	ca	suffix
-zdopingować	z+dopingować	z+doping+ować			z	prefix	doping	stem	ować	suffix
+zdopingować	zdoping+ować	z+doping+ować			z	prefix	doping	stem	ować	suffix
 zdradliwie	zdradliw+ie				zdradliw	stem	ie	suffix
 zdrobniały	zdrobniał+y				zdrobniał	stem	y	suffix
 zdrobnienie	zdrobni+enie				zdrobni	stem	enie	suffix
@@ -4848,7 +4848,7 @@ zdążenie	zdąż+enie				zdąż	stem	enie	suffix
 zebuwać	zebuw+ać				zebuw	stem	ać	suffix
 zefiryczny	zefir+yczny				zefir	stem	yczny	suffix
 zejście	zejści+e				zejści	stem	e	suffix
-zenonowa	zenon+owa	zen+on+owa			zen	stem	on	suffix	owa	suffix
+zenonowa	zen+onowa	zen+on+owa			zen	stem	on	suffix	owa	suffix
 zerkanie	zerk+anie				zerk	stem	anie	suffix
 zero	zer+o				zer	stem	o	suffix
 zerowość	zerow+ość				zerow	stem	ość	suffix
@@ -4857,12 +4857,12 @@ zesrywać	zesr+ywać				zesr	stem	ywać	suffix
 zewnętrzny	zewnętrzn+y				zewnętrzn	stem	y	suffix
 zgadzać	zgadz+ać				zgadz	stem	ać	suffix
 zgierzanka	zgierzan+ka				zgierzan	stem	ka	suffix
-zgolić	z+golić	z+gol+ić			z	prefix	gol	stem	ić	suffix
+zgolić	zgol+ić	z+gol+ić			z	prefix	gol	stem	ić	suffix
 zgrabienie	zgrabi+enie				zgrabi	stem	enie	suffix
-zgrzać	z+grzać	z+grz+ać			z	prefix	grz	stem	ać	suffix
+zgrzać	zgrz+ać	z+grz+ać			z	prefix	grz	stem	ać	suffix
 zgrzebny	zgrzebn+y				zgrzebn	stem	y	suffix
 zgubienie	zgubi+enie				zgubi	stem	enie	suffix
-ziarnożerny	ziarno+żerny	ziarn+o+żerny			ziarn	stem	o	suffix	żerny	suffix
+ziarnożerny	ziarn+ożerny	ziarn+o+żerny			ziarn	stem	o	suffix	żerny	suffix
 zielonogórzanin	zielonogórzan+in				zielonogórzan	stem	in	suffix
 ziemniaczany	ziemniaczan+y				ziemniaczan	stem	y	suffix
 ziewiec	ziew+iec				ziew	stem	iec	suffix
@@ -4870,32 +4870,32 @@ zimnotrwałość	zimnotrwał+ość				zimnotrwał	stem	ość	suffix
 zintensyfikowanie	z+intensyfikowanie				z	prefix	intensyfikowanie	stem
 ziołowy	zioł+owy				zioł	stem	owy	suffix
 zjadacz	zjad+acz				zjad	stem	acz	suffix
-zjaśnieć	z+jaśnieć	z+jaśni+eć			z	prefix	jaśni	stem	eć	suffix
+zjaśnieć	zjaśni+eć	z+jaśni+eć			z	prefix	jaśni	stem	eć	suffix
 zjednoczony	zjednocz+ony				zjednocz	stem	ony	suffix
 zlec	z+lec				z	prefix	lec	stem
 zlikwidowanie	zlikwidow+anie				zlikwidow	stem	anie	suffix
-zmalwersować	z+malwersować	z+malwers+ować			z	prefix	malwers	stem	ować	suffix
+zmalwersować	zmalwers+ować	z+malwers+ować			z	prefix	malwers	stem	ować	suffix
 zmanipulować	z+manipulować				z	prefix	manipulować	stem
 zmartwychwstawanie	zmartwychwstaw+anie				zmartwychwstaw	stem	anie	suffix
 zmeliorowanie	z+meliorowanie				z	prefix	meliorowanie	stem
 zmiana	zmian+a				zmian	stem	a	suffix
-zmiażdżyć	z+miażdżyć	z+miażdż+yć			z	prefix	miażdż	stem	yć	suffix
+zmiażdżyć	zmiażdż+yć	z+miażdż+yć			z	prefix	miażdż	stem	yć	suffix
 zmieniać	zmieni+ać				zmieni	stem	ać	suffix
 zmienność	zmienn+ość				zmienn	stem	ość	suffix
 zmierzchowy	zmierzch+owy				zmierzch	stem	owy	suffix
-zmierzić	z+mierzić	z+mierz+ić			z	prefix	mierz	stem	ić	suffix
-zmilknąć	z+milknąć	z+milk+nąć			z	prefix	milk	stem	nąć	suffix
-zmitrężyć	z+mitrężyć	z+mitręż+yć			z	prefix	mitręż	stem	yć	suffix
-zmonetyzować	z+monetyzować	z+monetyzow+ać			z	prefix	monetyzow	stem	ać	suffix
+zmierzić	zmierz+ić	z+mierz+ić			z	prefix	mierz	stem	ić	suffix
+zmilknąć	zmilk+nąć	z+milk+nąć			z	prefix	milk	stem	nąć	suffix
+zmitrężyć	zmitręż+yć	z+mitręż+yć			z	prefix	mitręż	stem	yć	suffix
+zmonetyzować	zmonetyzow+ać	z+monetyzow+ać			z	prefix	monetyzow	stem	ać	suffix
 zmykanie	zmyk+anie				zmyk	stem	anie	suffix
 zmywalnia	zmyw+alnia				zmyw	stem	alnia	suffix
 zmyślać	zmyśl+ać				zmyśl	stem	ać	suffix
 znajomość	znajom+ość				znajom	stem	ość	suffix
 znakomitość	znakomit+ość				znakomit	stem	ość	suffix
-znaturalizować	z+naturalizować	z+naturalizow+ać			z	prefix	naturalizow	stem	ać	suffix
+znaturalizować	znaturalizow+ać	z+naturalizow+ać			z	prefix	naturalizow	stem	ać	suffix
 znieważanie	znieważ+anie				znieważ	stem	anie	suffix
 znikomość	znikom+ość				znikom	stem	ość	suffix
-znormalizować	z+normalizować	z+normalizow+ać			z	prefix	normalizow	stem	ać	suffix
+znormalizować	znormalizow+ać	z+normalizow+ać			z	prefix	normalizow	stem	ać	suffix
 znosić	z+nosić	z+nosi+ć			z	prefix	nosi	stem	ć	suffix
 znośnie	znośn+ie				znośn	stem	ie	suffix
 zobaczenie	zobacz+enie				zobacz	stem	enie	suffix
@@ -4925,7 +4925,7 @@ zwiększać	zwiększ+ać				zwiększ	stem	ać	suffix
 zwodniczo	zwodnicz+o				zwodnicz	stem	o	suffix
 zwolnienie	zwolni+enie				zwolni	stem	enie	suffix
 zwornik	zwor+nik				zwor	stem	nik	suffix
-zwyzywanie	z+wyzywanie	z+wyzyw+anie			z	prefix	wyzyw	stem	anie	suffix
+zwyzywanie	zwyzyw+anie	z+wyzyw+anie			z	prefix	wyzyw	stem	anie	suffix
 zygzakowato	zygzakowat+o				zygzakowat	stem	o	suffix
 zyskownie	zyskown+ie				zyskown	stem	ie	suffix
 zyskowność	zyskown+ość				zyskown	stem	ość	suffix
@@ -4935,7 +4935,7 @@ złotowłosość	złotowłos+ość				złotowłos	stem	ość	suffix
 złowróżbny	złowróżbn+y				złowróżbn	stem	y	suffix
 złośliwie	złośliw+ie				złośliw	stem	ie	suffix
 złośliwość	złośliw+ość				złośliw	stem	ość	suffix
-złuszczyć	z+łuszczyć	z+łuszcz+yć			z	prefix	łuszcz	stem	yć	suffix
+złuszczyć	złuszcz+yć	z+łuszcz+yć			z	prefix	łuszcz	stem	yć	suffix
 ćmawo	ćmaw+o				ćmaw	stem	o	suffix
 ćmiakanie	ćmiak+anie				ćmiak	stem	anie	suffix
 ćmielowianin	ćmielowian+in				ćmielowian	stem	in	suffix
@@ -4961,8 +4961,8 @@ złuszczyć	z+łuszczyć	z+łuszcz+yć			z	prefix	łuszcz	stem	yć	suffix
 łudzić	łudz+ić				łudz	stem	ić	suffix
 ługowy	ług+owy				ług	stem	owy	suffix
 łupek	łup+ek				łup	stem	ek	suffix
-łupieżca	łupież+ca	łup+ież+ca			łup	stem	ież	suffix	ca	suffix
-łupieżowy	łupież+owy	łup+ież+owy			łup	stem	ież	suffix	owy	suffix
+łupieżca	łup+ieżca	łup+ież+ca			łup	stem	ież	suffix	ca	suffix
+łupieżowy	łup+ieżowy	łup+ież+owy			łup	stem	ież	suffix	owy	suffix
 łupinowy	łupin+owy				łupin	stem	owy	suffix
 łuskówka	łusk+ówka				łusk	stem	ówka	suffix
 łuszczyna	łuszczyn+a				łuszczyn	stem	a	suffix
@@ -4976,7 +4976,7 @@ złuszczyć	z+łuszczyć	z+łuszcz+yć			z	prefix	łuszcz	stem	yć	suffix
 łąkarski	łąkar+ski				łąkar	stem	ski	suffix
 łąteczka	łąt+eczka				łąt	stem	eczka	suffix
 łątka	łąt+ka				łąt	stem	ka	suffix
-ścichnąć	ś+cichnąć	ś+cich+nąć			ś	prefix	cich	stem	nąć	suffix
+ścichnąć	ścich+nąć	ś+cich+nąć			ś	prefix	cich	stem	nąć	suffix
 ściemnianie	ściemni+anie				ściemni	stem	anie	suffix
 ścierność	ściern+ość				ściern	stem	ość	suffix
 ścierpieć	ś+cierpieć				ś	prefix	cierpieć	stem
@@ -5012,7 +5012,7 @@ złuszczyć	z+łuszczyć	z+łuszcz+yć			z	prefix	łuszcz	stem	yć	suffix
 śniodać	śniod+ać				śniod	stem	ać	suffix
 śpiewać	śpiew+ać				śpiew	stem	ać	suffix
 śpiewka	śpiew+ka				śpiew	stem	ka	suffix
-średniość	średni+ość	średn+i+ość			średn	stem	i	suffix	ość	suffix
+średniość	średn+iość	średn+i+ość			średn	stem	i	suffix	ość	suffix
 środowy	środ+owy				środ	stem	owy	suffix
 śrubowiec	śrub+owiec				śrub	stem	owiec	suffix
 śrutowiec	śrut+owiec				śrut	stem	owiec	suffix
@@ -5025,7 +5025,7 @@ złuszczyć	z+łuszczyć	z+łuszcz+yć			z	prefix	łuszcz	stem	yć	suffix
 świniowato	świniowat+o				świniowat	stem	o	suffix
 świnić	świn+ić				świn	stem	ić	suffix
 świstawka	świst+awka				świst	stem	awka	suffix
-świstunka	świstun+ka	świst+un+ka			świst	stem	un	suffix	ka	suffix
+świstunka	świst+unka	świst+un+ka			świst	stem	un	suffix	ka	suffix
 świszczypałka	świszczypał+ka				świszczypał	stem	ka	suffix
 święta	święt+a				święt	stem	a	suffix
 świętojebliwie	świętojebliw+ie				świętojebliw	stem	ie	suffix

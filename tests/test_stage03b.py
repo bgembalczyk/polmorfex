@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 
 def test_build_stage03b_substitutes_stem_splits(tmp_path: Path) -> None:
-    """Stems are expanded first, then affixes by their own table."""
+    """Stems and affixes are expanded; long fragments are cut first."""
     stage03a = tmp_path / "03a"
     stage03a.mkdir()
     (stage03a / "prefix_segmentations.tsv").write_text(
@@ -53,12 +53,12 @@ def test_build_stage03b_substitutes_stem_splits(tmp_path: Path) -> None:
         row.split("\t")[0]: [cell for cell in row.split("\t")[1:6] if cell]
         for row in rows
     }
-    assert last["antybohaterski"] == ["antybohater+ski", "anty+bohater+ski"]
+    assert last["antybohaterski"] == ["anty+bohaterski", "anty+bohater+ski"]
     assert last["ny"] == ["n+y"]
     assert last["przeciwpożarny"] == [
-        "przeciw+pożarny",
-        "przeciw+pożar+ny",
-        "przeciw+po+żar+ny",
+        "przeciwpo+żarny",
+        "przeciw+po+żarny",
+        "prze+ciw+po+żarny",
         "prze+ciw+po+żar+ny",
         "prze+ciw+po+żar+n+y",
     ]
