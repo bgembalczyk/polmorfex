@@ -204,16 +204,16 @@ Numery linii odnoszą się do commita `11001ae`.
 
 ### Wydajność (`stages/stage02_graphs.py`)
 
-- [ ] `_cycle_edges_rx` (`:149-157`) wylicza wszystkie cykle proste, co jest
+- [x] `_cycle_edges_rx` (`:149-157`) wylicza wszystkie cykle proste, co jest
   wykładnicze (graf pełny: 9 węzłów 0,18 s, 11 węzłów 18,5 s; to najgorszy
   przypadek, nie obserwacja z danych). Krawędź leży na cyklu, gdy oba końce
   są w tej samej silnie spójnej składowej:
   `rx.strongly_connected_components`, koszt liniowy, ten sam wynik na 300
   losowych grafach bez pętli własnych.
-- [ ] `lemma_to_comp` (`:387-389`) tworzy zbiór dla każdego węzła, więc koszt
+- [x] `lemma_to_comp` (`:387-389`) tworzy zbiór dla każdego węzła, więc koszt
   rośnie kwadratowo ze składową (4000 węzłów: 0,35 s). Mapować węzeł na
   indeks składowej.
-- [ ] `inflections.tsv` jest czytany 3-4 razy. Połączyć przebieg dla
+- [x] `inflections.tsv` jest czytany 3-4 razy. Połączyć przebieg dla
   `focus_words` ze zbieraniem form (nie mierzone).
 
 ### Ograniczenia (`stages/stage02_graphs.py`)
@@ -221,15 +221,15 @@ Numery linii odnoszą się do commita `11001ae`.
 - [ ] HTML pobiera `require.js` i `html-manager@^1.0.1` (wersja nieprzypięta)
   z CDN, więc wymaga internetu. Rozważyć serwowanie ich lokalnie, jak
   `ipysigma.js`.
-- [ ] Graf derywacji pomija pary z `ambiguous.tsv` i `deferred/`, a graf
+- [x] Graf derywacji pomija pary z `ambiguous.tsv` i `deferred/`, a graf
   fleksji pary wielolematowe. Opisać to lub dodać.
 
 ### Reużywalność i podział (`stages/stage02_graphs.py`)
 
-- [ ] Kolumny są czytane pozycyjnie, a nagłówek pomijany bez sprawdzenia.
+- [x] Kolumny są czytane pozycyjnie, a nagłówek pomijany bez sprawdzenia.
   `_SOURCE_SHORT` (`meta`) to osobne nazewnictwo źródeł. Brać nazwy z kolumn
   `in_*` w nagłówku.
-- [ ] Dwa bloki `Sigma(...)` po ok. 25 linii i dwa razy `selected = next(...)`
+- [x] Dwa bloki `Sigma(...)` po ok. 25 linii i dwa razy `selected = next(...)`
   zastąpić jedną funkcją z parametrami stylu.
 - [ ] Podzielić moduł: wczytywanie, układ, renderowanie, serwer HTTP. Po
   wydzieleniu serwera `--serve-only` nie musi ładować `networkx`
@@ -237,7 +237,7 @@ Numery linii odnoszą się do commita `11001ae`.
   `serve_graphs_directory` przenieść do CLI.
 - [ ] `graphs/` leży w katalogu wyjściowym etapu 02. Podmiana całego
   katalogu (propozycja atomowego zapisu) by go usunęła.
-- [ ] Drobne: POS węzła zależy od kolejności wierszy (`:125-134`).
+- [x] Drobne: POS węzła zależy od kolejności wierszy (`:125-134`).
 
 ### Kolejność prac (`stages/stage02_graphs.py`)
 

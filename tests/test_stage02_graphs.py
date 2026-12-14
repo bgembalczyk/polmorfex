@@ -9,11 +9,11 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from polmorfex.stages.graphs_server import create_graphs_server
 from polmorfex.stages.stage02_graphs import (
     GraphBuildOptions,
     build_derivations_digraph,
     build_stage02_graphs,
-    create_graphs_server,
 )
 
 if TYPE_CHECKING:
@@ -184,3 +184,26 @@ def test_focus_word_is_drawn_beyond_paradigm_limit(tmp_path: Path) -> None:
         )
 
     assert "domu" in res.inflections_html.read_text(encoding="utf-8")
+
+
+def test_node_pos_does_not_depend_on_row_order(tmp_path: Path) -> None:
+    """A word's own POS wins whatever the row order."""
+    header = (
+        "word\tbase_lemma\tmorpheme\taffix_type\tsource_pos\t"
+        "target_pos\tsources\n"
+    )
+    rows = [
+        "badany\tbadać\tany\tsuffix\tV\tJ\tmorphynet\n",
+        "badanie\tbadany\tie\tsuffix\tN\tN\tmorphynet\n",
+    ]
+    seen = []
+    for order in (rows, rows[::-1]):
+        path = tmp_path / "derivations.tsv"
+        path.write_text(header + "".join(order), encoding="utf-8")
+        graph = build_derivations_digraph(path)
+        seen.append(
+            {graph[n].word: graph[n].pos for n in graph.node_indices()}
+        )
+
+    assert seen[0] == seen[1]
+    assert seen[0]["badany"] == "J"

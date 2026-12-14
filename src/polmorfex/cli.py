@@ -11,6 +11,11 @@ from polmorfex.stages.common import (
     DEFAULT_DOWNLOADS_DIR,
     DEFAULT_SOURCES_DIR,
 )
+from polmorfex.stages.graphs_server import (
+    DEFAULT_SERVE_HOST,
+    DEFAULT_SERVE_PORT,
+    create_graphs_server,
+)
 from polmorfex.stages.stage01_base_lemmas import (
     DEFAULT_OUTPUT_DIR as STAGE01_OUTPUT_DIR,
 )
@@ -21,11 +26,9 @@ from polmorfex.stages.stage01_base_lemmas import (
 from polmorfex.stages.stage02_graphs import (
     DEFAULT_EXPAND_MULTILEVEL,
     DEFAULT_GRAPHS_DIR,
-    DEFAULT_SERVE_PORT,
     DEFAULT_TOP_PARADIGMS,
     GraphBuildOptions,
     build_stage02_graphs,
-    serve_graphs_directory,
 )
 from polmorfex.stages.stage02_word_relations import (
     DEFAULT_OUTPUT_DIR as STAGE02_OUTPUT_DIR,
@@ -130,6 +133,22 @@ def _cmd_stage02(args: argparse.Namespace) -> None:
     )
 
 
+def _serve_graphs(directory: Path, port: int) -> None:
+    with create_graphs_server(directory, port=port) as server:
+        url = f"http://{DEFAULT_SERVE_HOST}:{int(server.server_address[1])}"
+        sys.stdout.write(
+            f"Serving graphs from {directory.resolve()} at {url}/\n"
+            f"  derivations: {url}/derivations_graph.html\n"
+            f"  inflections: {url}/inflections_graph.html\n"
+            "Press Ctrl+C to stop.\n"
+        )
+        sys.stdout.flush()
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            sys.stdout.write("\nStopped graph server.\n")
+
+
 def _cmd_graphs(args: argparse.Namespace) -> None:
     if not args.serve_only:
         result = build_stage02_graphs(
@@ -156,7 +175,7 @@ def _cmd_graphs(args: argparse.Namespace) -> None:
         if not args.output_dir.is_dir():
             msg = f"graphs directory not found: {args.output_dir}"
             raise FileNotFoundError(msg)
-        serve_graphs_directory(args.output_dir, port=args.port)
+        _serve_graphs(args.output_dir, args.port)
 
 
 def _data_dirs_parser() -> argparse.ArgumentParser:
@@ -200,7 +219,8 @@ def _add_graphs_command(subparsers: _Commands) -> None:
         "graphs",
         help=(
             "Export GPU-rendered WebGL directed graphs (rustworkx + "
-            "ipysigma / Sigma.js) for Stage 02 derivations and inflections."
+            "ipysigma / Sigma.js) for Stage 02 derivations and inflections. "
+            "Ambiguous and deferred pairs are not drawn."
         ),
         epilog=_PATHS_NOTE,
     )
