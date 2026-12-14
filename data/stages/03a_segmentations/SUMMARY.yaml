@@ -1,8 +1,8 @@
 stage: 03a_segmentations
 description: One row per word of the derivational and ambiguous Stage 02 pairs, cut
-  wherever an annotated affix puts a boundary. Pairs whose stem changes are deferred;
-  inflectional pairs are not processed yet.
-words: 63962
+  wherever an annotated affix puts a boundary. Words with more than one cut and pairs
+  whose stem changes are deferred; inflectional pairs are not processed yet.
+words: 57125
 pairs_used:
   derivation: 39587
   ambiguous: 6867
@@ -14,16 +14,16 @@ words_with_several_cuts: 6837
 tables:
   segmentations:
     path: segmentations.tsv
-    rows: 63962
-    bytes: 1480627
-    sha256: 39ce0fba1cd14509e8b8c095391d3c83ab7dcc9b0dd5e1a88c93c829dcdad28c
+    rows: 57125
+    bytes: 1318164
+    sha256: 945551457c7dcd2e450c0e9d2c5d376b84ea78a9db39a90cf89399ce85e425b0
     columns:
     - word
     - morphs
     sample_file:
       path: sample_segmentations.tsv
-      rows: 6435
-      sha256: 8598a7156f66f72310ce7fb733446780599068687db7c32b1765e80ddbb1014d
+      rows: 5752
+      sha256: f104e29f23654a8412bdc60d05259436d80ec0683bff4744be8c15b341b232f1
   alternations:
     path: deferred/alternations.tsv
     rows: 11116
@@ -40,3 +40,11 @@ tables:
       path: deferred/sample_alternations.tsv
       rows: 2246
       sha256: cbf68d031d1ebe582693121f0b7562b437e086eaa42a5f983cd648ce99e6d814
+  several_cuts:
+    path: deferred/several_cuts.tsv
+    rows: 6837
+    bytes: 162475
+    sha256: 6a79f7a8d4306dd0a873cb1b1f4b5b710298f669308cadf460b1d316a430d34d
+    columns:
+    - word
+    - morphs

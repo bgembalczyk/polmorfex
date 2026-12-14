@@ -5,9 +5,10 @@ affix, so stem alternations can be detected. Inflectional pairs are left
 out until their alternations can be detected too.
 
 Every word gets one row. Cuts found for it in different pairs are
-combined: ``stereotyp|owy`` (derived word) and ``stereotypow|y`` (base)
-give ``stereotyp+ow+y``. ``+`` separates morphs and ``0`` is the empty
-ending of a word with no cut at all.
+combined, and a word with more than one cut is deferred:
+``stereotyp|owy`` (derived word) and ``stereotypow|y`` (base) give
+``stereotyp+ow+y``. ``+`` separates morphs and ``0`` is the empty ending
+of a word with no cut at all.
 """
 
 import time
@@ -24,6 +25,7 @@ import yaml
 from polmorfex.sources import compute_sha256
 from polmorfex.stages.output import read_columns
 from polmorfex.stages.sampling import in_canary_sample, in_pair_sample
+from polmorfex.stages.stage02_tables import write_tsv
 from polmorfex.stages.stage02_word_relations import (
     DEFAULT_OUTPUT_DIR as DEFAULT_STAGE02_DIR,
 )
@@ -241,29 +243,41 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
                 cuts[pair.word].add(word_cut)
                 cuts[pair.base].add(base_cut)
 
-        several = 0
+        several: list[str] = []
         for word, positions in sorted(cuts.items()):
-            several += sum(0 < cut < len(word) for cut in positions) > 1
+            morphs = segment(word, positions)
+            if morphs.count(_SEPARATOR) > 1:
+                several.append(f"{word}\t{morphs}")
+                continue
             main.write(
-                (word, segment(word, positions)),
+                (word, morphs),
                 sampled=in_canary_sample(word, opts.sample_modulus),
             )
+    several_path = out / "deferred" / "several_cuts.tsv"
+    write_tsv(several_path, _COLUMNS, several)
 
     summary = {
         "stage": "03a_segmentations",
         "description": (
             "One row per word of the derivational and ambiguous Stage 02 "
             "pairs, cut wherever an annotated affix puts a boundary. "
-            "Pairs whose stem changes are deferred; inflectional pairs "
-            "are not processed yet."
+            "Words with more than one cut and pairs whose stem changes "
+            "are deferred; inflectional pairs are not processed yet."
         ),
         "words": main.rows,
         "pairs_used": dict(segmented),
         "deferred": dict(sorted(deferred.items())),
-        "words_with_several_cuts": several,
+        "words_with_several_cuts": len(several),
         "tables": {
             "segmentations": main.summary(out),
             "alternations": alternations.summary(out),
+            "several_cuts": {
+                "path": several_path.relative_to(out).as_posix(),
+                "rows": len(several),
+                "bytes": several_path.stat().st_size,
+                "sha256": compute_sha256(several_path),
+                "columns": list(_COLUMNS),
+            },
         },
     }
     summary_path.write_text(
@@ -276,6 +290,6 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
         words=main.rows,
         segmented=dict(segmented),
         deferred=dict(sorted(deferred.items())),
-        words_with_several_cuts=several,
+        words_with_several_cuts=len(several),
         elapsed_seconds=round(time.perf_counter() - t0, 2),
     )

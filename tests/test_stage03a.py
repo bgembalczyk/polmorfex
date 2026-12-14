@@ -64,6 +64,12 @@ def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
         derivation_header + "abdykowanie\tabdykować\tanie\tsuffix\n",
         encoding="utf-8",
     )
+    with (stage02 / "derivations.tsv").open("a", encoding="utf-8") as handle:
+        handle.write(
+            "stereotypowy\tstereotyp\towy\tsuffix\n"
+            "stereotypowo\tstereotypowy\to\tsuffix\n"
+        )
+
     result = build_stage03a(
         Stage03aOptions(stage02_dir=stage02, output_dir=tmp_path / "out")
     )
@@ -75,12 +81,19 @@ def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
         "aaronita\taaron+ita",
         "abdykowanie\tabdykow+anie",
         "abdykować\tabdykow+ać",
+        "stereotyp\tstereotyp+0",
+        "stereotypowo\tstereotypow+o",
+    ]
+    several = tmp_path / "out" / "deferred" / "several_cuts.tsv"
+    assert several.read_text(encoding="utf-8").splitlines() == [
+        "word\tmorphs",
+        "stereotypowy\tstereotyp+ow+y",
     ]
     assert result.segmented == {
-        "derivation": 1,
+        "derivation": 3,
         "ambiguous": 1,
     }
     assert result.deferred == {"stem_mismatch": 1}
     alternations = tmp_path / "out" / "deferred" / "alternations.tsv"
     assert "abadanka" in alternations.read_text(encoding="utf-8")
-    assert result.words_with_several_cuts == 0
+    assert result.words_with_several_cuts == 1

@@ -59,6 +59,9 @@ czyszczenia także `removed/<reguła>.tsv`).
   Pary dzielone są według podanego afiksu (`abdykow+anie` / `abdykow+ać`,
   `prze+biec` / `biec+0`), każda osobno. Pary fleksyjne są na razie pominięte,
   bo bez podanego afiksu nie da się w nich wykryć oboczności.
+  - `deferred/several_cuts.tsv` — słowa, które po złączeniu mają więcej niż
+    jedno cięcie; nie ma ich w `segmentations.tsv`
+    ([plik](data/stages/03a_segmentations/deferred/several_cuts.tsv)),
   - `deferred/alternations.tsv` — pary z obocznościami lub niezgodnym afiksem
     (kolumna `reason`).
 
