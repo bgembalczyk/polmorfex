@@ -6,19 +6,21 @@ import time
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from functools import partial
+from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from typing import TYPE_CHECKING
+from pathlib import Path
+from typing import override
+from urllib.parse import urlsplit
 
+import ipysigma
 import networkx as nx
 import rustworkx as rx
 from ipysigma import Sigma
+from ipywidgets.embed import dependency_state, embed_minimal_html
 
 from polmorfex.stages.stage02_word_relations import (
     DEFAULT_OUTPUT_DIR as DEFAULT_STAGE02_DIR,
 )
-
-if TYPE_CHECKING:
-    from pathlib import Path
 
 DEFAULT_GRAPHS_DIR = DEFAULT_STAGE02_DIR / "graphs"
 DEFAULT_EXPAND_MULTILEVEL = 120
@@ -35,6 +37,8 @@ _SPRING_ITERS_LARGE = 80
 _GOLDEN_ANGLE = math.pi * (3.0 - math.sqrt(5.0))
 _BG_DARK = "#0f172a"
 _LABEL_LIGHT = "#f8fafc"
+_FULLSCREEN_HEIGHT = "calc(100vh - 16px)"
+_COORD_DECIMALS = 3
 
 _POS_PALETTE: dict[str, str] = {
     "N": "#38bdf8",
@@ -207,6 +211,29 @@ def _layout_rx_components[N, E](
     return coords
 
 
+def _round_layout(
+    layout: dict[str, tuple[float, float]],
+) -> dict[str, tuple[float, float]]:
+    return {
+        node: (round(x, _COORD_DECIMALS), round(y, _COORD_DECIMALS))
+        for node, (x, y) in layout.items()
+    }
+
+
+def _write_sigma_html(widget: Sigma, out_path: Path, title: str) -> None:
+    try:
+        widget.snapshot = None
+        embed_minimal_html(
+            out_path,
+            views=[widget],
+            title=title,
+            state=dependency_state([widget]),
+            indent=None,
+        )
+    finally:
+        widget.close()
+
+
 def _export_derivations_webgl(
     tsv_path: Path,
     out_path: Path,
@@ -268,13 +295,14 @@ def _export_derivations_webgl(
         ),
         None,
     )
-    Sigma.write_html(
+    title = "Stage 02 — Derivations Directed Graph (WebGL)"
+    widget = Sigma(
         nx_graph,
-        out_path,
-        fullscreen=True,
-        name="Stage 02 — Derivations Directed Graph (WebGL)",
+        height=None,
+        raw_height=_FULLSCREEN_HEIGHT,
+        name=title,
         background_color=_BG_DARK,
-        layout=layout,
+        layout=_round_layout(layout),
         default_edge_type="arrow",
         default_node_label_color=_LABEL_LIGHT,
         clickable_edges=True,
@@ -294,6 +322,7 @@ def _export_derivations_webgl(
         edge_label="morpheme",
         selected_node=selected,
     )
+    _write_sigma_html(widget, out_path, title)
     return rx_graph.num_nodes(), rx_graph.num_edges(), len(comps)
 
 
@@ -525,13 +554,14 @@ def _export_inflections_webgl(
         ),
         None,
     )
-    Sigma.write_html(
+    title = "Stage 02 — Inflections Directed Graph (WebGL)"
+    widget = Sigma(
         nx_graph,
-        out_path,
-        fullscreen=True,
-        name="Stage 02 — Inflections Directed Graph (WebGL)",
+        height=None,
+        raw_height=_FULLSCREEN_HEIGHT,
+        name=title,
         background_color=_BG_DARK,
-        layout=layout,
+        layout=_round_layout(layout),
         default_edge_type="arrow",
         default_node_label_color=_LABEL_LIGHT,
         clickable_edges=True,
@@ -550,6 +580,7 @@ def _export_inflections_webgl(
         edge_size_range=(0.7, 2.8),
         selected_node=selected,
     )
+    _write_sigma_html(widget, out_path, title)
     return (
         nx_graph.number_of_nodes(),
         nx_graph.number_of_edges(),
@@ -592,17 +623,42 @@ def build_stage02_graphs(
     )
 
 
+def _ipysigma_bundle_path() -> Path:
+    return Path(ipysigma.__file__).parent / "nbextension" / "index.js"
+
+
 def create_graphs_server(
     directory: Path,
     *,
     host: str = DEFAULT_SERVE_HOST,
     port: int = DEFAULT_SERVE_PORT,
 ) -> ThreadingHTTPServer:
-    """Create a localhost HTTP server serving exported graph files."""
-    handler = partial(
-        SimpleHTTPRequestHandler,
-        directory=str(directory.resolve()),
-    )
+    """Create a localhost HTTP server serving graphs and ipysigma.js."""
+    root_dir = str(directory.resolve())
+    bundle_bytes = _ipysigma_bundle_path().read_bytes()
+
+    class _GraphsHandler(SimpleHTTPRequestHandler):
+        @override
+        def do_GET(self) -> None:
+            req_path = urlsplit(self.path).path
+            if req_path == "/ipysigma.js":
+                self.send_response(HTTPStatus.OK)
+                self.send_header(
+                    "Content-Type",
+                    "application/javascript; charset=utf-8",
+                )
+                self.send_header("Content-Length", str(len(bundle_bytes)))
+                self.send_header("Cache-Control", "public, max-age=86400")
+                self.end_headers()
+                self.wfile.write(bundle_bytes)
+                return
+            if req_path == "/favicon.ico":
+                self.send_response(HTTPStatus.NO_CONTENT)
+                self.end_headers()
+                return
+            super().do_GET()
+
+    handler = partial(_GraphsHandler, directory=root_dir)
     return ThreadingHTTPServer((host, port), handler)
 
 

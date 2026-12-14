@@ -1,7 +1,10 @@
 """Tests for Stage 02 WebGL directed graphs (rustworkx + ipysigma)."""
 
 import http.client
+import json
+import re
 import threading
+from http import HTTPStatus
 from typing import TYPE_CHECKING
 
 from polmorfex.stages.stage02_graphs import (
@@ -106,11 +109,20 @@ def test_build_stage02_graphs_exports_ipysigma_webgl_html(
     assert "sigma" in infl_html.lower()
     assert "abaka" in infl_html
     assert "cycle" in infl_html
+    assert "domeczek" not in infl_html
+
+    pattern = (
+        r'<script type="application/vnd\.jupyter\.widget-state\+json">'
+        r"(.*?)</script>"
+    )
+    infl_match = re.search(pattern, infl_html, re.DOTALL)
+    assert infl_match is not None
+    infl_state = json.loads(infl_match.group(1))
+    assert len(infl_state["state"]) == 1
 
 
 def test_create_graphs_server_serves_exported_html(tmp_path: Path) -> None:
-    """Localhost HTTP server serves exported HTML graph files."""
-    expected_ok = 200
+    """Localhost HTTP server serves HTML, ipysigma.js, and favicon."""
     (tmp_path / "derivations_graph.html").write_text(
         "<!doctype html><title>test</title>",
         encoding="utf-8",
@@ -124,13 +136,26 @@ def test_create_graphs_server_serves_exported_html(tmp_path: Path) -> None:
             conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
             try:
                 conn.request("GET", "/derivations_graph.html")
-                response = conn.getresponse()
-                body = response.read().decode("utf-8")
+                html_resp = conn.getresponse()
+                html_body = html_resp.read().decode("utf-8")
+
+                conn.request("GET", "/ipysigma.js")
+                js_resp = conn.getresponse()
+                js_type = js_resp.getheader("Content-Type", "")
+                js_body = js_resp.read().decode("utf-8")
+
+                conn.request("GET", "/favicon.ico")
+                fav_resp = conn.getresponse()
+                fav_resp.read()
             finally:
                 conn.close()
         finally:
             server.shutdown()
             thread.join(timeout=5)
 
-    assert response.status == expected_ok
-    assert "<title>test</title>" in body
+    assert html_resp.status == HTTPStatus.OK
+    assert "<title>test</title>" in html_body
+    assert js_resp.status == HTTPStatus.OK
+    assert "javascript" in js_type
+    assert "SigmaModel" in js_body
+    assert fav_resp.status == HTTPStatus.NO_CONTENT
