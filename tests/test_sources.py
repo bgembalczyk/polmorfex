@@ -7,6 +7,8 @@ import pytest
 
 from polmorfex.sources import (
     SourceError,
+    SyncResult,
+    SyncStatus,
     compute_sha256,
     discover_manifests,
     download_file,
@@ -35,14 +37,15 @@ def test_repo_manifests_parse_and_git_files_match_sha256() -> None:
         for manifest in manifests
         if all(item.storage == "git" for item in manifest.files)
     }
-    report = sync_sources(
+    results = sync_sources(
         _SOURCES_DIR,
         _REPO_ROOT / "data" / "downloads",
         source_ids=git_ids,
         verify_only=True,
     )
-    assert report
-    assert all(line.startswith("ok: ") for line in report)
+    statuses = [result.status for result in results]
+    assert statuses
+    assert set(statuses) == {SyncStatus.OK}
 
 
 def test_sync_sources_downloads_and_caches_external_file(
@@ -83,13 +86,13 @@ def test_sync_sources_downloads_and_caches_external_file(
 
     monkeypatch.setattr("polmorfex.sources.download_file", fake_download)
 
-    first = sync_sources(sources_dir, downloads_dir)
-    assert first == ["downloaded: demo/demo.tab"]
+    first = list(sync_sources(sources_dir, downloads_dir))
+    assert first == [SyncResult("demo", "demo.tab", SyncStatus.DOWNLOADED)]
     assert calls == ["https://example.test/demo.tab"]
     assert compute_sha256(downloads_dir / "demo" / "demo.tab") == digest
 
-    second = sync_sources(sources_dir, downloads_dir)
-    assert second == ["ok (cached): demo/demo.tab"]
+    second = list(sync_sources(sources_dir, downloads_dir))
+    assert second == [SyncResult("demo", "demo.tab", SyncStatus.CACHED)]
     assert len(calls) == 1
 
 
@@ -114,7 +117,9 @@ def test_sync_sources_rejects_checksum_mismatch(tmp_path: Path) -> None:
     )
 
     with pytest.raises(SourceError, match="SHA-256 mismatch"):
-        sync_sources(sources_dir, tmp_path / "downloads", verify_only=True)
+        list(
+            sync_sources(sources_dir, tmp_path / "downloads", verify_only=True)
+        )
 
 
 def test_load_manifest_rejects_external_without_url(tmp_path: Path) -> None:
@@ -219,7 +224,7 @@ def test_failed_download_leaves_no_file(
     monkeypatch.setattr("polmorfex.sources.download_file", fake_download)
 
     with pytest.raises(error or SourceError):
-        sync_sources(tmp_path / "sources", tmp_path / "downloads")
+        list(sync_sources(tmp_path / "sources", tmp_path / "downloads"))
     assert list((tmp_path / "downloads" / "demo").iterdir()) == []
 
 

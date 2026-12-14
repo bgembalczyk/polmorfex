@@ -6,11 +6,13 @@ import shutil
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
+from enum import StrEnum
 from typing import TYPE_CHECKING, Literal, cast
 
 import yaml
 
 if TYPE_CHECKING:
+    from collections.abc import Iterator
     from pathlib import Path
 
 type StorageMode = Literal["git", "external"]
@@ -234,46 +236,70 @@ def _is_valid(file_path: Path, item: SourceFile) -> bool:
     return True
 
 
+class SyncStatus(StrEnum):
+    """What happened to one declared file."""
+
+    OK = "ok"
+    CACHED = "ok (cached)"
+    DOWNLOADED = "downloaded"
+
+
+@dataclass(frozen=True, slots=True)
+class SyncResult:
+    """Outcome of synchronising one declared file."""
+
+    source_id: str
+    path: str
+    status: SyncStatus
+
+
+def select_manifests(
+    manifests: list[SourceManifest],
+    source_ids: set[str] | None,
+) -> list[SourceManifest]:
+    """Keep the requested manifests; ``None`` keeps all of them."""
+    if source_ids is None:
+        return manifests
+    unknown = sorted(source_ids - {m.source_id for m in manifests})
+    if unknown:
+        msg = f"Unknown source ID(s): {', '.join(unknown)}"
+        raise SourceError(msg)
+    return [m for m in manifests if m.source_id in source_ids]
+
+
+def sync_file(
+    manifest: SourceManifest,
+    item: SourceFile,
+    downloads_dir: Path,
+    *,
+    verify_only: bool,
+) -> SyncStatus:
+    """Verify one file, downloading it first when allowed and needed."""
+    target = resolve_file_path(manifest, item, downloads_dir)
+    if item.storage != "external" or verify_only:
+        _verify_file(target, item)
+        return SyncStatus.OK
+    if _is_valid(target, item):
+        return SyncStatus.CACHED
+    if item.url is None:
+        msg = f"External file {manifest.source_id}/{item.path} has no URL"
+        raise SourceError(msg)
+    _fetch_verified(item.url, target, item)
+    return SyncStatus.DOWNLOADED
+
+
 def sync_sources(
     sources_dir: Path,
     downloads_dir: Path,
     *,
     source_ids: set[str] | None = None,
     verify_only: bool = False,
-) -> list[str]:
-    """Download external sources unless ``verify_only`` and verify."""
-    manifests = discover_manifests(sources_dir)
-    if source_ids is not None:
-        known = {manifest.source_id for manifest in manifests}
-        unknown = sorted(source_ids - known)
-        if unknown:
-            msg = f"Unknown source ID(s): {', '.join(unknown)}"
-            raise SourceError(msg)
-        manifests = [
-            manifest
-            for manifest in manifests
-            if manifest.source_id in source_ids
-        ]
-
-    report: list[str] = []
+) -> Iterator[SyncResult]:
+    """Sync declared files one by one, yielding each result."""
+    manifests = select_manifests(discover_manifests(sources_dir), source_ids)
     for manifest in manifests:
         for item in manifest.files:
-            target = resolve_file_path(manifest, item, downloads_dir)
-            if item.storage == "external" and not verify_only:
-                if _is_valid(target, item):
-                    report.append(
-                        f"ok (cached): {manifest.source_id}/{item.path}"
-                    )
-                    continue
-                if item.url is None:
-                    msg = (
-                        f"External file {manifest.source_id}/{item.path} "
-                        "has no URL"
-                    )
-                    raise SourceError(msg)
-                _fetch_verified(item.url, target, item)
-                report.append(f"downloaded: {manifest.source_id}/{item.path}")
-            else:
-                _verify_file(target, item)
-                report.append(f"ok: {manifest.source_id}/{item.path}")
-    return report
+            status = sync_file(
+                manifest, item, downloads_dir, verify_only=verify_only
+            )
+            yield SyncResult(manifest.source_id, item.path, status)

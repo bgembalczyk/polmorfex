@@ -29,7 +29,7 @@ Numery linii odnoszą się do commita `11001ae`.
   zachowując obsługę rozpakowanych `.tab` i `.jsonl`.
 - [x] `compute_sha256` i `_CHUNK_SIZE` są zduplikowane w `stages/common.py`.
   Zostawić jedną wersję.
-- [ ] `sync_sources` filtruje, pobiera, weryfikuje i formatuje napisy.
+- [x] `sync_sources` filtruje, pobiera, weryfikuje i formatuje napisy.
   Wydzielić `select_manifests(manifests, ids)` i `sync_file(...) -> Status`
   (`StrEnum`: `OK`, `CACHED`, `DOWNLOADED`); teksty raportu składać w CLI.
 - [ ] Opcjonalnie, gdy moduł urośnie: podział na `manifest.py` (model

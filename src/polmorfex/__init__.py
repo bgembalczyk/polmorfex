@@ -289,8 +289,11 @@ def _run(args: argparse.Namespace) -> None:
         verify_only=verify_only,
     )
 
-    for line in report:
-        sys.stdout.write(f"{line}\n")
+    for result in report:
+        sys.stdout.write(
+            f"{result.status}: {result.source_id}/{result.path}\n"
+        )
+        sys.stdout.flush()
 
 
 def main(argv: Sequence[str] | None = None) -> None:
