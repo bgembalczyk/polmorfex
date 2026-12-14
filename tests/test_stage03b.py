@@ -30,18 +30,8 @@ def test_build_stage03b_substitutes_stem_splits(tmp_path: Path) -> None:
         encoding="utf-8",
     )
 
-    stage02 = tmp_path / "02"
-    stage02.mkdir()
-    header = "word\tmorpheme\taffix_type\n"
-    (stage02 / "derivations.tsv").write_text(
-        header + "antybohaterski\tski\tsuffix\npożarny\tny\tsuffix\n",
-        encoding="utf-8",
-    )
-    (stage02 / "ambiguous.tsv").write_text(header, encoding="utf-8")
-
     result = build_stage03b(
         Stage03bOptions(
-            stage02_dir=stage02,
             stage03a_dir=stage03a,
             output_dir=tmp_path / "out",
         )
@@ -77,4 +67,5 @@ def test_build_stage03b_substitutes_stem_splits(tmp_path: Path) -> None:
         "ny",
         "suffix",
     ]
+    assert rows[2].split("\t")[4:] == ["n", "stem", "y", "suffix"]
     assert result.expanded == len(["ski", "pożarny", "przeciwpożarny"])

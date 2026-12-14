@@ -12,7 +12,7 @@ tables:
   segmentations:
     path: segmentations.tsv
     rows: 50364
-    sha256: f875eca91b6c901db9dc5fc0de2c23838118d3c7a99a44ec0c4d9d5ec3612b73
+    sha256: 903c943e0a35204ba2d3997bb318a279fc619d8d87d098e8bde761cbae08a5c6
     columns:
     - word
     - split_1
@@ -32,4 +32,4 @@ tables:
     sample_file:
       path: sample_segmentations.tsv
       rows: 5104
-      sha256: dc2597f67d460ad48560f3064a4e754261d30184fcd857ec455aba1e3dad93c9
+      sha256: 9227710b3350901beb0e852350dc0fdfc28bdd3b4e4d7a73a924256946d8cb01

@@ -8,9 +8,8 @@ one list.
 Each row is the word, then its split after each successive cut
 (``anty+kopernikowski``, ``anty+kopernik+owski``; empty cells when there
 are fewer), then a (morph, type) pair per morph of the last split. The
-types are ``prefix``, ``suffix``, ``stem`` and ``other_affix``: what a
-suffix cut leaves on the base word, such as the ``ać`` of
-``abdykow+ać``, which no source names as a suffix of that word.
+types are ``stem``, ``prefix`` (cut off before the stem) and ``suffix``
+(cut off after it).
 """
 
 import time
@@ -27,9 +26,6 @@ from polmorfex.sources import compute_sha256
 from polmorfex.stages.output import read_columns
 from polmorfex.stages.sampling import in_canary_sample
 from polmorfex.stages.stage02_tables import write_tsv
-from polmorfex.stages.stage02_word_relations import (
-    DEFAULT_OUTPUT_DIR as DEFAULT_STAGE02_DIR,
-)
 from polmorfex.stages.stage03a_segmentation import (
     DEFAULT_OUTPUT_DIR as DEFAULT_STAGE03A_DIR,
 )
@@ -62,22 +58,7 @@ def load_splits(stage03a_dir: Path) -> Splits:
     return splits
 
 
-def load_suffixed(stage02_dir: Path) -> set[tuple[str, str]]:
-    """Read the (word, suffix) pairs that Stage 02 annotates."""
-    columns = ("word", "morpheme", "affix_type")
-    return {
-        (word, morpheme)
-        for name in ("derivations.tsv", "ambiguous.tsv")
-        for word, morpheme, affix_type in read_columns(
-            stage02_dir / name, columns
-        )
-        if affix_type == "suffix"
-    }
-
-
-def expander(
-    splits: Splits, suffixed: set[tuple[str, str]]
-) -> Callable[[str], tuple[Morphs, ...]]:
+def expander(splits: Splits) -> Callable[[str], tuple[Morphs, ...]]:
     """Return a function giving a word's splits, each one cut finer."""
 
     @cache
@@ -85,16 +66,12 @@ def expander(
         if word not in splits:
             return ()
         affix_type, head, tail = splits[word]
-        if affix_type == "prefix":
-            affix, rest = (head, "prefix"), tail
-        else:
-            kind = "suffix" if (word, tail) in suffixed else "other_affix"
-            affix, rest = (tail, kind), head
+        affix, rest = (head, tail) if affix_type == "prefix" else (tail, head)
         # A stem is shorter than its word, so the recursion ends.
         inner = (((rest, "stem"),), *expand(rest))
         if affix_type == "prefix":
-            return tuple((affix, *morphs) for morphs in inner)
-        return tuple((*morphs, affix) for morphs in inner)
+            return tuple(((affix, affix_type), *morphs) for morphs in inner)
+        return tuple((*morphs, (affix, affix_type)) for morphs in inner)
 
     return expand
 
@@ -103,7 +80,6 @@ def expander(
 class Stage03bOptions:
     """Paths and sampling parameters for Stage 03b."""
 
-    stage02_dir: Path = DEFAULT_STAGE02_DIR
     stage03a_dir: Path = DEFAULT_STAGE03A_DIR
     output_dir: Path = DEFAULT_OUTPUT_DIR
     sample_modulus: int = 10
@@ -131,7 +107,7 @@ def build_stage03b(options: Stage03bOptions | None = None) -> Stage03bResult:
     summary_path.unlink(missing_ok=True)
 
     splits = load_splits(opts.stage03a_dir)
-    expand = expander(splits, load_suffixed(opts.stage02_dir))
+    expand = expander(splits)
     rows: list[str] = []
     sample: list[str] = []
     expanded = 0
