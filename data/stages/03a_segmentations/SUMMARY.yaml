@@ -1,10 +1,10 @@
 stage: 03a_segmentations
 description: One row per word of the derivational and ambiguous Stage 02 pairs, cut
-  wherever an annotated affix puts a boundary. Words with more than one cut and pairs
-  whose stem changes are deferred; inflectional pairs are not processed yet.
+  wherever an annotated affix puts a boundary. Words with no cut or several, and pairs
+  whose stem changes, are deferred; inflectional pairs are not processed yet.
 words:
-  prefix: 5706
-  suffix: 51604
+  prefix: 4532
+  suffix: 45832
 pairs_used:
   derivation: 39587
   ambiguous: 6867
@@ -13,31 +13,32 @@ deferred:
   prefix_mismatch: 213
   stem_mismatch: 10860
 words_with_several_cuts: 6837
+words_with_no_cut: 6761
 tables:
   prefix_segmentations:
     path: prefix_segmentations.tsv
-    rows: 5706
-    bytes: 135352
-    sha256: 138052d6124065cff827272f00ed10a1a915c60b52eb9300825d516d3442efd2
+    rows: 4532
+    bytes: 110104
+    sha256: d0fc83b01efee34af67b43798bf833baca3831be36a44385decb006f391fc71c
     columns:
     - word
     - morphs
     sample_file:
       path: sample_prefix_segmentations.tsv
-      rows: 552
-      sha256: 5eb8fa6678fa6157090256e1779d11caffeffd098aebabcd70522ee63ef234c1
+      rows: 431
+      sha256: f193539e7978e804113c2a113ebbca11fed812957dfc4aeca6061592888c109f
   suffix_segmentations:
     path: suffix_segmentations.tsv
-    rows: 51604
-    bytes: 1185580
-    sha256: 2df68c332347b1807cb29ea8e175873e898183381d4cc16edb7528cd615d0605
+    rows: 45832
+    bytes: 1084270
+    sha256: 6101823abb3e346ead9d4406a335738d4e1428ded2bdcc7eeb2b5a46f01dc482
     columns:
     - word
     - morphs
     sample_file:
       path: sample_suffix_segmentations.tsv
-      rows: 5218
-      sha256: 4581fe7f2c6aae0dd70fefe252685258702f61c6c7ef1129ee981a4813847fe4
+      rows: 4673
+      sha256: 671c3093e020ead668671367b3469f6d50c42bb8d1377138e448338283619899
   alternations:
     path: deferred/alternations.tsv
     rows: 11116
@@ -59,6 +60,14 @@ tables:
     rows: 6837
     bytes: 162475
     sha256: 6a79f7a8d4306dd0a873cb1b1f4b5b710298f669308cadf460b1d316a430d34d
+    columns:
+    - word
+    - morphs
+  no_cut:
+    path: deferred/no_cut.tsv
+    rows: 6761
+    bytes: 123814
+    sha256: 9af36b20952166a6159998f71fc41f887621bcaf56f3580b371a2fefb114c52e
     columns:
     - word
     - morphs

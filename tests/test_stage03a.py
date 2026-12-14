@@ -78,18 +78,22 @@ def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
     prefixes = result.prefixes_path.read_text(encoding="utf-8")
     assert prefixes.splitlines() == [
         "word\tmorphs",
-        "biec\tbiec+0",
         "przebiec\tprze+biec",
     ]
     suffixes = result.suffixes_path.read_text(encoding="utf-8")
     assert suffixes.splitlines() == [
         "word\tmorphs",
-        "aaron\taaron+0",
         "aaronita\taaron+ita",
         "abdykowanie\tabdykow+anie",
         "abdykować\tabdykow+ać",
-        "stereotyp\tstereotyp+0",
         "stereotypowo\tstereotypow+o",
+    ]
+    uncut = tmp_path / "out" / "deferred" / "no_cut.tsv"
+    assert uncut.read_text(encoding="utf-8").splitlines() == [
+        "word\tmorphs",
+        "aaron\taaron+0",
+        "biec\tbiec+0",
+        "stereotyp\tstereotyp+0",
     ]
     several = tmp_path / "out" / "deferred" / "several_cuts.tsv"
     assert several.read_text(encoding="utf-8").splitlines() == [

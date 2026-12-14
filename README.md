@@ -57,11 +57,12 @@ czyszczenia także `removed/<reguła>.tsv`).
   [`sample_prefix_segmentations.tsv`](data/stages/03a_segmentations/sample_prefix_segmentations.tsv))
   i `suffix_segmentations.tsv` (próbka
   [`sample_suffix_segmentations.tsv`](data/stages/03a_segmentations/sample_suffix_segmentations.tsv));
-  `+` oddziela morfy, `0` to końcówka zerowa słowa bez żadnego cięcia.
-  Cięcia wynikają z podanego afiksu (`abdykow+anie`, `prze+biec`). Baza pary
-  przedrostkowej bez własnego cięcia (`biec+0`) trafia na listę
-  przedrostkową. Pary fleksyjne są na razie pominięte, bo bez podanego
+  `+` oddziela morfy. Cięcia wynikają z podanego afiksu (`abdykow+anie`,
+  `prze+biec`). Pary fleksyjne są na razie pominięte, bo bez podanego
   afiksu nie da się w nich wykryć oboczności.
+  - `deferred/no_cut.tsv` — słowa bez żadnego cięcia (`biec+0`), `0` to
+    końcówka zerowa
+    ([plik](data/stages/03a_segmentations/deferred/no_cut.tsv)),
   - `deferred/several_cuts.tsv` — słowa, które po złączeniu mają więcej niż
     jedno cięcie; nie ma ich w żadnej z dwóch list
     ([plik](data/stages/03a_segmentations/deferred/several_cuts.tsv)),

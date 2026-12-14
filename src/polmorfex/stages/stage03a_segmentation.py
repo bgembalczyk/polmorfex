@@ -11,8 +11,7 @@ combined, and a word with more than one cut is deferred:
 of a word with no cut at all.
 
 Prefix and suffix splits go to separate tables, chosen by the affix
-that made the cut; an uncut word goes to the table of each pair type it
-is in.
+that made the cut. Words with no cut are listed separately.
 """
 
 import time
@@ -116,6 +115,7 @@ class Stage03aResult:
     segmented: dict[str, int]
     deferred: dict[str, int]
     words_with_several_cuts: int
+    words_with_no_cut: int
     elapsed_seconds: float
 
 
@@ -192,6 +192,42 @@ def _affixed_pairs(path: Path, relation: str) -> Iterator[_Pair]:
         yield _Pair(word, base, relation, morpheme, affix_type, split)
 
 
+def _sort_words(
+    cuts: dict[str, set[int]],
+    cut_types: dict[str, set[str]],
+    tables: dict[str, _Table],
+    sample_modulus: int,
+) -> tuple[list[str], list[str]]:
+    """Write words with one cut; return the rows with more or none."""
+    several: list[str] = []
+    uncut: list[str] = []
+    for word, positions in sorted(cuts.items()):
+        morphs = segment(word, positions)
+        if morphs.count(_SEPARATOR) > 1:
+            several.append(f"{word}\t{morphs}")
+        elif word not in cut_types:
+            uncut.append(f"{word}\t{morphs}")
+        else:
+            for affix_type in cut_types[word]:
+                tables[affix_type].write(
+                    (word, morphs),
+                    sampled=in_canary_sample(word, sample_modulus),
+                )
+    return several, uncut
+
+
+def _write_list(root: Path, path: Path, rows: list[str]) -> dict[str, object]:
+    """Write a deferred word list and describe it for the summary."""
+    write_tsv(path, _COLUMNS, rows)
+    return {
+        "path": path.relative_to(root).as_posix(),
+        "rows": len(rows),
+        "bytes": path.stat().st_size,
+        "sha256": compute_sha256(path),
+        "columns": list(_COLUMNS),
+    }
+
+
 def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
     """Split derivational and ambiguous pairs."""
     t0 = time.perf_counter()
@@ -209,7 +245,6 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
     deferred: Counter[str] = Counter()
     cuts: defaultdict[str, set[int]] = defaultdict(set)
     cut_types: defaultdict[str, set[str]] = defaultdict(set)
-    seen_types: defaultdict[str, set[str]] = defaultdict(set)
 
     with ExitStack() as stack:
         tables = {
@@ -255,30 +290,23 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
                     (pair.word, pair.base), split, strict=True
                 ):
                     cuts[word].add(cut)
-                    seen_types[word].add(pair.affix_type)
                     if 0 < cut < len(word):
                         cut_types[word].add(pair.affix_type)
 
-        several: list[str] = []
-        for word, positions in sorted(cuts.items()):
-            morphs = segment(word, positions)
-            if morphs.count(_SEPARATOR) > 1:
-                several.append(f"{word}\t{morphs}")
-                continue
-            for affix_type in cut_types.get(word) or seen_types[word]:
-                tables[affix_type].write(
-                    (word, morphs),
-                    sampled=in_canary_sample(word, opts.sample_modulus),
-                )
+        several, uncut = _sort_words(
+            cuts, cut_types, tables, opts.sample_modulus
+        )
     several_path = out / "deferred" / "several_cuts.tsv"
-    write_tsv(several_path, _COLUMNS, several)
+    uncut_path = out / "deferred" / "no_cut.tsv"
+    several_summary = _write_list(out, several_path, several)
+    uncut_summary = _write_list(out, uncut_path, uncut)
 
     summary = {
         "stage": "03a_segmentations",
         "description": (
             "One row per word of the derivational and ambiguous Stage 02 "
             "pairs, cut wherever an annotated affix puts a boundary. "
-            "Words with more than one cut and pairs whose stem changes "
+            "Words with no cut or several, and pairs whose stem changes, "
             "are deferred; inflectional pairs are not processed yet."
         ),
         "words": {
@@ -287,17 +315,13 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
         "pairs_used": dict(segmented),
         "deferred": dict(sorted(deferred.items())),
         "words_with_several_cuts": len(several),
+        "words_with_no_cut": len(uncut),
         "tables": {
             "prefix_segmentations": tables["prefix"].summary(out),
             "suffix_segmentations": tables["suffix"].summary(out),
             "alternations": alternations.summary(out),
-            "several_cuts": {
-                "path": several_path.relative_to(out).as_posix(),
-                "rows": len(several),
-                "bytes": several_path.stat().st_size,
-                "sha256": compute_sha256(several_path),
-                "columns": list(_COLUMNS),
-            },
+            "several_cuts": several_summary,
+            "no_cut": uncut_summary,
         },
     }
     summary_path.write_text(
@@ -313,5 +337,6 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
         segmented=dict(segmented),
         deferred=dict(sorted(deferred.items())),
         words_with_several_cuts=len(several),
+        words_with_no_cut=len(uncut),
         elapsed_seconds=round(time.perf_counter() - t0, 2),
     )

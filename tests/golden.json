@@ -24,12 +24,13 @@
   "02/sample_derivations.tsv": "37e7efb6530e9ca4a403c97606cb3b263242a171919d3316566d5c74f28baa42",
   "02/sample_identity_forms.tsv": "65b299ffd8f4fef5e8ab40331890c4db66bb060e7de4bc261e48eaa1cf00efee",
   "02/sample_inflections.tsv": "0b484738353b9037c71f61bda40fe56a5ad452b9df44e49f67cc1d1633ef97f8",
-  "03a/SUMMARY.yaml": "526cbe6138bb0d1a7a37a5a0edb83e3e2366c44655047c822b20d5d9140f77be",
+  "03a/SUMMARY.yaml": "4824ac4505520d151fa3195428be0790c40ca8c42fe5a2278c1658f5255551bb",
   "03a/deferred/alternations.tsv": "008367670746706e8b90fe8e6088a0acfb3487b6ece6dba7dc08ed38edb5065c",
+  "03a/deferred/no_cut.tsv": "d5e16720321ec746e5d6b6d2a1f853bc7d453b6a2f5f323a4074fa722fb1fdc0",
   "03a/deferred/sample_alternations.tsv": "008367670746706e8b90fe8e6088a0acfb3487b6ece6dba7dc08ed38edb5065c",
   "03a/deferred/several_cuts.tsv": "2a9085ddd301aeffc0e9bbbd91427975130d9f968e8849204526ed3e0ba30e3d",
   "03a/prefix_segmentations.tsv": "2a9085ddd301aeffc0e9bbbd91427975130d9f968e8849204526ed3e0ba30e3d",
   "03a/sample_prefix_segmentations.tsv": "2a9085ddd301aeffc0e9bbbd91427975130d9f968e8849204526ed3e0ba30e3d",
-  "03a/sample_suffix_segmentations.tsv": "1dda9b2d5e69c6bd6219b1cd4275bd90cd7057c98062b0996c56076dff627157",
-  "03a/suffix_segmentations.tsv": "1dda9b2d5e69c6bd6219b1cd4275bd90cd7057c98062b0996c56076dff627157"
+  "03a/sample_suffix_segmentations.tsv": "715e1bca26769b0dc5ee57d80be6da842787bd6377eeb5623cec846b804e378e",
+  "03a/suffix_segmentations.tsv": "715e1bca26769b0dc5ee57d80be6da842787bd6377eeb5623cec846b804e378e"
 }
