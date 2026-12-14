@@ -2,6 +2,7 @@
 
 import hashlib
 import re
+import shutil
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
@@ -12,7 +13,7 @@ import yaml
 if TYPE_CHECKING:
     from pathlib import Path
 
-StorageMode = Literal["git", "external"]
+type StorageMode = Literal["git", "external"]
 
 _CHUNK_SIZE = 1024 * 1024
 _TIMEOUT_SECONDS = 60
@@ -161,11 +162,8 @@ def resolve_file_path(
 
 def compute_sha256(file_path: Path) -> str:
     """Compute the lowercase hex SHA-256 digest of ``file_path``."""
-    digest = hashlib.sha256()
     with file_path.open("rb") as handle:
-        while chunk := handle.read(_CHUNK_SIZE):
-            digest.update(chunk)
-    return digest.hexdigest()
+        return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
 def _validate_url(url: str) -> None:
@@ -191,8 +189,7 @@ def download_file(url: str, destination: Path) -> None:
             ) as response,
             destination.open("wb") as output,
         ):
-            while chunk := response.read(_CHUNK_SIZE):
-                output.write(chunk)
+            shutil.copyfileobj(response, output, _CHUNK_SIZE)
     except OSError as exc:
         msg = f"Download failed for '{url}': {exc}"
         raise SourceError(msg) from exc
@@ -229,6 +226,14 @@ def _verify_file(file_path: Path, item: SourceFile) -> None:
         raise SourceError(msg)
 
 
+def _is_valid(file_path: Path, item: SourceFile) -> bool:
+    try:
+        _verify_file(file_path, item)
+    except SourceError:
+        return False
+    return True
+
+
 def sync_sources(
     sources_dir: Path,
     downloads_dir: Path,
@@ -255,8 +260,7 @@ def sync_sources(
         for item in manifest.files:
             target = resolve_file_path(manifest, item, downloads_dir)
             if item.storage == "external" and not verify_only:
-                if target.is_file() and compute_sha256(target) == item.sha256:
-                    _verify_file(target, item)
+                if _is_valid(target, item):
                     report.append(
                         f"ok (cached): {manifest.source_id}/{item.path}"
                     )

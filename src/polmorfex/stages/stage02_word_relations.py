@@ -13,6 +13,7 @@ from pathlib import Path
 
 import yaml
 
+from polmorfex.sources import compute_sha256
 from polmorfex.stages.common import (
     BIT_METAMORPHOSIS,
     BIT_MORPHYNET,
@@ -24,7 +25,6 @@ from polmorfex.stages.common import (
     DEFAULT_SOURCES_DIR,
     SOURCE_BITS,
     STANDARD_FILTERS,
-    compute_sha256,
     find_tab_data_offset,
     in_canary_sample,
     is_word,

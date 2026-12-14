@@ -14,6 +14,8 @@ from typing import TYPE_CHECKING, Literal, TextIO
 
 import yaml
 
+from polmorfex.sources import compute_sha256
+
 if TYPE_CHECKING:
     from collections.abc import Callable
 
@@ -33,7 +35,6 @@ SOURCE_BITS: tuple[tuple[str, int], ...] = (
     ("nkjp1m", BIT_NKJP1M),
 )
 
-_CHUNK_SIZE = 1024 * 1024
 _MIN_PARALLEL_BYTES = 4 * 1024 * 1024
 DEFAULT_MAX_REMOVED_ROWS = 5000
 
@@ -505,15 +506,6 @@ def _collect_items(
 
 def _mask_label(mask: int) -> str:
     return "+".join(name for name, bit in SOURCE_BITS if mask & bit)
-
-
-def compute_sha256(file_path: Path) -> str:
-    """Compute lowercase hex SHA-256 of ``file_path``."""
-    digest = hashlib.sha256()
-    with file_path.open("rb") as handle:
-        while chunk := handle.read(_CHUNK_SIZE):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def _format_sources(mask: int) -> str:

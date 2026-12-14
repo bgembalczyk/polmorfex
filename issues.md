@@ -27,7 +27,7 @@ Numery linii odnoszą się do commita `11001ae`.
   i `stages/stage02_word_relations.py` mają na sztywno nazwy plików
   (np. `sgjp-20261115.tab.gz`). Użyć `load_manifest` i `resolve_file_path`,
   zachowując obsługę rozpakowanych `.tab` i `.jsonl`.
-- [ ] `compute_sha256` i `_CHUNK_SIZE` są zduplikowane w `stages/common.py`.
+- [x] `compute_sha256` i `_CHUNK_SIZE` są zduplikowane w `stages/common.py`.
   Zostawić jedną wersję.
 - [ ] `sync_sources` filtruje, pobiera, weryfikuje i formatuje napisy.
   Wydzielić `select_manifests(manifests, ids)` i `sync_file(...) -> Status`
@@ -37,14 +37,14 @@ Numery linii odnoszą się do commita `11001ae`.
 
 ### Współczesny Python
 
-- [ ] `type StorageMode = Literal["git", "external"]` (PEP 695) albo `StrEnum`.
-- [ ] `hashlib.file_digest(handle, "sha256")` zamiast własnej pętli.
-- [ ] `shutil.copyfileobj(response, output)` zamiast pętli w `download_file`.
+- [x] `type StorageMode = Literal["git", "external"]` (PEP 695) albo `StrEnum`.
+- [x] `hashlib.file_digest(handle, "sha256")` zamiast własnej pętli.
+- [x] `shutil.copyfileobj(response, output)` zamiast pętli w `download_file`.
 - [x] `urlopen(url, timeout=60)` bez osobnego `Request` (jeden `noqa` mniej).
 
 ### Drobne
 
-- [ ] Plik z cache jest hashowany dwa razy (`:228-229`). Sprawdzić rozmiar,
+- [x] Plik z cache jest hashowany dwa razy (`:228-229`). Sprawdzić rozmiar,
   potem hashować raz.
 - [ ] `if item.url is None` (`:234`) to w praktyce martwy kod, służy tylko
   zawężeniu typu.
