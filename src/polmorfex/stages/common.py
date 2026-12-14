@@ -665,6 +665,9 @@ def write_stage_outputs(req: StageWriteRequest) -> StageResult:
     data_path = cfg.output_dir / cfg.output_filename
     sample_path = cfg.output_dir / "sample.tsv"
     summary_path = cfg.output_dir / "SUMMARY.yaml"
+    # ponytail: an interrupted run has no SUMMARY.yaml, but its tables
+    # may be a mix of old and new; swap files atomically if it matters.
+    summary_path.unlink(missing_ok=True)
 
     columns = [
         cfg.item_column,

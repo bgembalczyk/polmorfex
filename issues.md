@@ -121,7 +121,7 @@ Numery linii odnoszą się do commita `11001ae`.
   z `.gz`, a z `.jsonl` daje `JSONDecodeError`. Dzielić tylko po `\n`. To samo
   w `:177` i w `common.py` (`:262`, `:324`). Nie sprawdzono, czy U+2028
   występuje w prawdziwych danych (brak ich w `data/downloads`).
-- [ ] Wyniki są zapisywane nieatomowo. Przerwany przebieg zostawia mieszankę
+- [x] Wyniki są zapisywane nieatomowo. Przerwany przebieg zostawia mieszankę
   nowych i starych tabel oraz stary `SUMMARY.yaml`. Pisać do katalogu
   tymczasowego i podmienić na końcu (albo najpierw usuwać `SUMMARY.yaml`).
 - [ ] Do ustalenia: czy para tożsamościowa liczy się do wielu lematów?
@@ -295,8 +295,9 @@ w sekcjach etapów 01 i 02.
 - [x] Uszkodzony wiersz źródła daje `IndexError` bez nazwy pliku i numeru
   linii (`parts[1]`, `:230`, `:268`, `:293`). Zgłaszać błąd z tym
   kontekstem.
-- [ ] Zapis wyników etapu 01 jest nieatomowy (`:681-756`), tak jak w etapie
-  02.
+- [x] Zapis wyników etapu 01 jest nieatomowy (`:681-756`), tak jak w etapie
+  02. Przerwany przebieg nie zostawia już `SUMMARY.yaml`; tabele nadal mogą
+  być wymieszane.
 
 ### Nazwy i maski źródeł
 

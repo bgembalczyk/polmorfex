@@ -4,6 +4,7 @@ import gzip
 import json
 from typing import TYPE_CHECKING
 
+import pytest
 import yaml
 
 from polmorfex.stages.common import in_canary_sample
@@ -447,3 +448,46 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
             "multi_words": len({word for word, _ in multi_rows}),
         },
     )
+
+
+def test_interrupted_build_leaves_no_stale_summary(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A failed rerun must not keep the previous SUMMARY.yaml."""
+    sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
+
+    def run_both() -> None:
+        build_stage01(
+            sources_dir=sources_dir,
+            downloads_dir=downloads_dir,
+            output_dir=tmp_path / "s1",
+            workers=1,
+        )
+        build_stage02(
+            Stage02Options(
+                stage01_dir=tmp_path / "s1",
+                sources_dir=sources_dir,
+                downloads_dir=downloads_dir,
+                output_dir=tmp_path / "s2",
+            ),
+            workers=1,
+        )
+
+    def interrupt(*_: object) -> None:
+        raise KeyboardInterrupt
+
+    run_both()
+    with monkeypatch.context() as patch:
+        patch.setattr(
+            "polmorfex.stages.stage02_word_relations._write_ambiguous_table",
+            interrupt,
+        )
+        with pytest.raises(KeyboardInterrupt):
+            run_both()
+    assert not (tmp_path / "s2" / "SUMMARY.yaml").exists()
+
+    monkeypatch.setattr("polmorfex.stages.common.compute_sha256", interrupt)
+    with pytest.raises(KeyboardInterrupt):
+        run_both()
+    assert not (tmp_path / "s1" / "SUMMARY.yaml").exists()

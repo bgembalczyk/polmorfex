@@ -1017,6 +1017,9 @@ def build_stage02(
     related_words = _collect_related_words(part)
 
     opts.output_dir.mkdir(parents=True, exist_ok=True)
+    # ponytail: an interrupted run has no SUMMARY.yaml, but its tables
+    # may be a mix of old and new; swap files atomically if it matters.
+    (opts.output_dir / "SUMMARY.yaml").unlink(missing_ok=True)
     removed_by_rule, rule_summaries = _write_removed_logs(
         opts.output_dir,
         matched_by_rule,
