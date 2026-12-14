@@ -8,6 +8,7 @@ from polmorfex.stages.stage03a_segmentation import (
     Reason,
     Stage03aOptions,
     build_stage03a,
+    segment,
     split_prefix,
     split_suffix,
 )
@@ -19,13 +20,8 @@ if TYPE_CHECKING:
 @pytest.mark.parametrize(
     ("word", "base", "suffix", "expected"),
     [
-        (
-            "abdykowanie",
-            "abdykować",
-            "anie",
-            ("abdykow+anie", "abdykow+ać"),
-        ),
-        ("aaronita", "aaron", "ita", ("aaron+ita", "aaron+0")),
+        ("abdykowanie", "abdykować", "anie", (7, 7)),
+        ("aaronita", "aaron", "ita", (5, 5)),
         ("abadanka", "abadańczyk", "ka", Reason.STEM_MISMATCH),
         ("amerykanka", "ameryka", "an", Reason.AFFIX_NOT_IN_WORD),
     ],
@@ -34,7 +30,7 @@ def test_split_suffix(
     word: str,
     base: str,
     suffix: str,
-    expected: tuple[str, str] | Reason,
+    expected: tuple[int, int] | Reason,
 ) -> None:
     """Suffixed words split only when the stem is unchanged."""
     assert split_suffix(word, base, suffix) == expected
@@ -42,11 +38,15 @@ def test_split_suffix(
 
 def test_split_prefix() -> None:
     """Prefixed words split only when the base is unchanged."""
-    assert split_prefix("przebiec", "biec", "prze") == (
-        "prze+biec",
-        "biec+0",
-    )
+    assert split_prefix("przebiec", "biec", "prze") == (4, 4)
     assert split_prefix("dojść", "iść", "do") is Reason.PREFIX_MISMATCH
+
+
+def test_segment_combines_cuts() -> None:
+    """All cuts of a word end up in one split; none means ``+0``."""
+    assert segment("stereotypowy", {9, 11}) == "stereotyp+ow+y"
+    assert segment("aaron", {5}) == "aaron+0"
+    assert segment("przebiec", {4, 8}) == "prze+biec"
 
 
 def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
@@ -69,9 +69,13 @@ def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
     )
 
     rows = result.segmentations_path.read_text(encoding="utf-8").splitlines()
-    assert rows[1] == (
-        "aaronita\taaron+ita\taaron\taaron+0\tderivation\tsuffix"
-    )
+    assert rows == [
+        "word\tmorphs",
+        "aaron\taaron+0",
+        "aaronita\taaron+ita",
+        "abdykowanie\tabdykow+anie",
+        "abdykować\tabdykow+ać",
+    ]
     assert result.segmented == {
         "derivation": 1,
         "ambiguous": 1,
@@ -79,4 +83,4 @@ def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
     assert result.deferred == {"stem_mismatch": 1}
     alternations = tmp_path / "out" / "deferred" / "alternations.tsv"
     assert "abadanka" in alternations.read_text(encoding="utf-8")
-    assert result.lemmas_with_conflicting_splits == 0
+    assert result.words_with_several_cuts == 0

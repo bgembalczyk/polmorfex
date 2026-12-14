@@ -1,32 +1,29 @@
 stage: 03a_segmentations
-description: Morph splits of derivational and ambiguous Stage 02 pairs, using the
-  annotated affix. Pairs whose stem changes are deferred; inflectional pairs are not
-  processed yet.
-segmented:
+description: One row per word of the derivational and ambiguous Stage 02 pairs, cut
+  wherever an annotated affix puts a boundary. Pairs whose stem changes are deferred;
+  inflectional pairs are not processed yet.
+words: 63962
+pairs_used:
   derivation: 39587
   ambiguous: 6867
 deferred:
   affix_not_in_word: 43
   prefix_mismatch: 213
   stem_mismatch: 10860
-lemmas_with_conflicting_splits: 2797
+words_with_several_cuts: 6837
 tables:
   segmentations:
     path: segmentations.tsv
-    rows: 46454
-    bytes: 2884505
-    sha256: 9e01fb4e560b1cc0e432f04baf8b40eba98e623e48a6ad0f0e813953353cfde7
+    rows: 63962
+    bytes: 1480627
+    sha256: 39ce0fba1cd14509e8b8c095391d3c83ab7dcc9b0dd5e1a88c93c829dcdad28c
     columns:
     - word
-    - word_morphs
-    - base_lemma
-    - base_morphs
-    - relation
-    - affix_type
+    - morphs
     sample_file:
       path: sample_segmentations.tsv
-      rows: 3309
-      sha256: 2adbb22c4f4740b4e3b68ebcc2b8edfdfe351ef81fa3958aa205bb73cd6a1f94
+      rows: 6435
+      sha256: 8598a7156f66f72310ce7fb733446780599068687db7c32b1765e80ddbb1014d
   alternations:
     path: deferred/alternations.tsv
     rows: 11116

@@ -147,10 +147,10 @@ def _cmd_stage03a(args: argparse.Namespace) -> None:
     )
     sys.stdout.write(
         f"stage03a complete in {result.elapsed_seconds:.2f}s:\n"
-        f"  segmented: {result.segmented}\n"
+        f"  words:      {result.words} "
+        f"({result.words_with_several_cuts} with several cuts)\n"
+        f"  pairs used: {result.segmented}\n"
         f"  deferred:  {result.deferred}\n"
-        f"  lemmas with conflicting splits: "
-        f"{result.lemmas_with_conflicting_splits}\n"
         f"  -> {result.segmentations_path}\n"
         f"Summary -> {result.summary_path}\n"
     )

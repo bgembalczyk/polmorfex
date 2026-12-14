@@ -4,14 +4,18 @@ Only ``derivations.tsv`` and ``ambiguous.tsv`` are used: they name the
 affix, so stem alternations can be detected. Inflectional pairs are left
 out until their alternations can be detected too.
 
-``+`` separates morphs and ``0`` is the empty ending.
+Every word gets one row. Cuts found for it in different pairs are
+combined: ``stereotyp|owy`` (derived word) and ``stereotypow|y`` (base)
+give ``stereotyp+ow+y``. ``+`` separates morphs and ``0`` is the empty
+ending of a word with no cut at all.
 """
 
 import time
-from collections import Counter
+from collections import Counter, defaultdict
 from contextlib import ExitStack
 from dataclasses import dataclass
 from enum import StrEnum
+from itertools import pairwise
 from pathlib import Path
 from typing import TYPE_CHECKING, TextIO
 
@@ -19,7 +23,7 @@ import yaml
 
 from polmorfex.sources import compute_sha256
 from polmorfex.stages.output import read_columns
-from polmorfex.stages.sampling import in_pair_sample
+from polmorfex.stages.sampling import in_canary_sample, in_pair_sample
 from polmorfex.stages.stage02_word_relations import (
     DEFAULT_OUTPUT_DIR as DEFAULT_STAGE02_DIR,
 )
@@ -30,14 +34,7 @@ if TYPE_CHECKING:
 DEFAULT_OUTPUT_DIR = Path("data/stages/03a_segmentations")
 _SEPARATOR = "+"
 _EMPTY = "0"
-_COLUMNS = [
-    "word",
-    "word_morphs",
-    "base_lemma",
-    "base_morphs",
-    "relation",
-    "affix_type",
-]
+_COLUMNS = ["word", "morphs"]
 _DEFERRED_COLUMNS = [
     "word",
     "base_lemma",
@@ -57,11 +54,9 @@ class Reason(StrEnum):
     PLUS_IN_WORD = "plus_in_word"
 
 
-type Split = tuple[str, str]
-
-
-def _join(*morphs: str) -> str:
-    return _SEPARATOR.join(morphs)
+# Cut positions in the word and in its base lemma. A position equal to
+# the length of the string means no cut there.
+type Split = tuple[int, int]
 
 
 def split_suffix(word: str, base: str, suffix: str) -> Split | Reason:
@@ -71,7 +66,7 @@ def split_suffix(word: str, base: str, suffix: str) -> Split | Reason:
         return Reason.AFFIX_NOT_IN_WORD
     if not base.startswith(stem):
         return Reason.STEM_MISMATCH
-    return _join(stem, suffix), _join(stem, base[len(stem) :] or _EMPTY)
+    return len(stem), len(stem)
 
 
 def split_prefix(word: str, base: str, prefix: str) -> Split | Reason:
@@ -80,7 +75,16 @@ def split_prefix(word: str, base: str, prefix: str) -> Split | Reason:
         return Reason.AFFIX_NOT_IN_WORD
     if word != prefix + base:
         return Reason.PREFIX_MISMATCH
-    return _join(prefix, base), _join(base, _EMPTY)
+    return len(prefix), len(base)
+
+
+def segment(word: str, cuts: set[int]) -> str:
+    """Render ``word`` cut at every position in ``cuts``."""
+    inner = sorted(cut for cut in cuts if 0 < cut < len(word))
+    if not inner:
+        return _SEPARATOR.join((word, _EMPTY))
+    bounds = [0, *inner, len(word)]
+    return _SEPARATOR.join(word[start:end] for start, end in pairwise(bounds))
 
 
 @dataclass(frozen=True, slots=True)
@@ -89,8 +93,7 @@ class Stage03aOptions:
 
     stage02_dir: Path = DEFAULT_STAGE02_DIR
     output_dir: Path = DEFAULT_OUTPUT_DIR
-    derivation_sample_modulus: int = 20
-    ambiguous_sample_modulus: int = 5
+    sample_modulus: int = 10
     alternation_sample_modulus: int = 5
 
 
@@ -100,9 +103,10 @@ class Stage03aResult:
 
     segmentations_path: Path
     summary_path: Path
+    words: int
     segmented: dict[str, int]
     deferred: dict[str, int]
-    lemmas_with_conflicting_splits: int
+    words_with_several_cuts: int
     elapsed_seconds: float
 
 
@@ -189,19 +193,12 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
     summary_path.unlink(missing_ok=True)
 
     sources = (
-        (
-            _affixed_pairs(opts.stage02_dir / "derivations.tsv", "derivation"),
-            opts.derivation_sample_modulus,
-        ),
-        (
-            _affixed_pairs(opts.stage02_dir / "ambiguous.tsv", "ambiguous"),
-            opts.ambiguous_sample_modulus,
-        ),
+        _affixed_pairs(opts.stage02_dir / "derivations.tsv", "derivation"),
+        _affixed_pairs(opts.stage02_dir / "ambiguous.tsv", "ambiguous"),
     )
     segmented: Counter[str] = Counter()
     deferred: Counter[str] = Counter()
-    base_splits: dict[str, str] = {}
-    conflicting: set[str] = set()
+    cuts: defaultdict[str, set[int]] = defaultdict(set)
 
     with ExitStack() as stack:
         main = _Table(
@@ -216,7 +213,7 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
             out / "deferred" / "sample_alternations.tsv",
             _DEFERRED_COLUMNS,
         )
-        for pairs, modulus in sources:
+        for pairs in sources:
             for pair in pairs:
                 split = pair.split
                 if _SEPARATOR in pair.word or _SEPARATOR in pair.base:
@@ -240,33 +237,30 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
                     )
                     continue
                 segmented[pair.relation] += 1
-                word_morphs, base_morphs = split
-                if base_splits.setdefault(pair.base, base_morphs) != (
-                    base_morphs
-                ):
-                    conflicting.add(pair.base)
-                main.write(
-                    (
-                        pair.word,
-                        word_morphs,
-                        pair.base,
-                        base_morphs,
-                        pair.relation,
-                        pair.affix_type,
-                    ),
-                    sampled=in_pair_sample(pair.word, pair.base, modulus),
-                )
+                word_cut, base_cut = split
+                cuts[pair.word].add(word_cut)
+                cuts[pair.base].add(base_cut)
+
+        several = 0
+        for word, positions in sorted(cuts.items()):
+            several += sum(0 < cut < len(word) for cut in positions) > 1
+            main.write(
+                (word, segment(word, positions)),
+                sampled=in_canary_sample(word, opts.sample_modulus),
+            )
 
     summary = {
         "stage": "03a_segmentations",
         "description": (
-            "Morph splits of derivational and ambiguous Stage 02 pairs, "
-            "using the annotated affix. Pairs whose stem changes are "
-            "deferred; inflectional pairs are not processed yet."
+            "One row per word of the derivational and ambiguous Stage 02 "
+            "pairs, cut wherever an annotated affix puts a boundary. "
+            "Pairs whose stem changes are deferred; inflectional pairs "
+            "are not processed yet."
         ),
-        "segmented": dict(segmented),
+        "words": main.rows,
+        "pairs_used": dict(segmented),
         "deferred": dict(sorted(deferred.items())),
-        "lemmas_with_conflicting_splits": len(conflicting),
+        "words_with_several_cuts": several,
         "tables": {
             "segmentations": main.summary(out),
             "alternations": alternations.summary(out),
@@ -279,8 +273,9 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
     return Stage03aResult(
         segmentations_path=main.path,
         summary_path=summary_path,
+        words=main.rows,
         segmented=dict(segmented),
         deferred=dict(sorted(deferred.items())),
-        lemmas_with_conflicting_splits=len(conflicting),
+        words_with_several_cuts=several,
         elapsed_seconds=round(time.perf_counter() - t0, 2),
     )
