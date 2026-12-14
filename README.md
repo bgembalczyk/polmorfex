@@ -71,11 +71,21 @@ czyszczenia także `removed/<reguła>.tsv`).
     ([plik](data/stages/03a_segmentations/deferred/several_cuts.tsv)),
   - `deferred/alternations.tsv` — pary z obocznościami lub niezgodnym afiksem
     (kolumna `reason`).
+- **Etap 03b — dalsze cięcie tematów
+  (`data/stages/03b_expanded_segmentations/`)**: jeśli temat z etapu 3a sam
+  ma tam rozkład, jest on podstawiany, także wielokrotnie (`ręcznik+owy`
+  staje się `ręcz+nik+owy`). Dwie listy (`word`, `morphs`) z podziałem jak w
+  3a: `prefix_segmentations.tsv` (próbka
+  [`sample_prefix_segmentations.tsv`](data/stages/03b_expanded_segmentations/sample_prefix_segmentations.tsv))
+  i `suffix_segmentations.tsv` (próbka
+  [`sample_suffix_segmentations.tsv`](data/stages/03b_expanded_segmentations/sample_suffix_segmentations.tsv)).
+  Rozkłady odłożone w 3a nie są używane.
 
 ```sh
 uv run polmorfex stage01
 uv run polmorfex stage02
 uv run polmorfex stage03a
+uv run polmorfex stage03b
 uv run polmorfex graphs --serve
 ```
 

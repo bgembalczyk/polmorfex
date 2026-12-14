@@ -44,6 +44,13 @@ from polmorfex.stages.stage03a_segmentation import (
     Stage03aOptions,
     build_stage03a,
 )
+from polmorfex.stages.stage03b_expansion import (
+    DEFAULT_OUTPUT_DIR as STAGE03B_OUTPUT_DIR,
+)
+from polmorfex.stages.stage03b_expansion import (
+    Stage03bOptions,
+    build_stage03b,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -156,6 +163,22 @@ def _cmd_stage03a(args: argparse.Namespace) -> None:
         f"  deferred:  {result.deferred}\n"
         f"  -> {result.prefixes_path}\n"
         f"  -> {result.suffixes_path}\n"
+        f"Summary -> {result.summary_path}\n"
+    )
+
+
+def _cmd_stage03b(args: argparse.Namespace) -> None:
+    result = build_stage03b(
+        Stage03bOptions(
+            stage03a_dir=args.stage03a_dir, output_dir=args.output_dir
+        )
+    )
+    sys.stdout.write(
+        f"stage03b complete in {result.elapsed_seconds:.2f}s:\n"
+        f"  words:         {result.words}\n"
+        f"  expanded:      {result.expanded}\n"
+        f"  cuts per word: {result.cuts_per_word}\n"
+        f"  -> {result.output_dir}\n"
         f"Summary -> {result.summary_path}\n"
     )
 
@@ -370,6 +393,25 @@ def _build_parser() -> argparse.ArgumentParser:
         "--output-dir",
         type=Path,
         default=STAGE03A_OUTPUT_DIR,
+        help="Output directory for stage artifacts.",
+    )
+
+    stage03b = subparsers.add_parser(
+        "stage03b",
+        help="Split further the stems that are split words.",
+        epilog=_PATHS_NOTE,
+    )
+    stage03b.set_defaults(handler=_cmd_stage03b)
+    stage03b.add_argument(
+        "--stage03a-dir",
+        type=Path,
+        default=STAGE03A_OUTPUT_DIR,
+        help="Directory containing Stage 03a TSV tables.",
+    )
+    stage03b.add_argument(
+        "--output-dir",
+        type=Path,
+        default=STAGE03B_OUTPUT_DIR,
         help="Output directory for stage artifacts.",
     )
 

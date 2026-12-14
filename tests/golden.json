@@ -35,5 +35,10 @@
   "03a/sample_suffix_segmentations.tsv": "715e1bca26769b0dc5ee57d80be6da842787bd6377eeb5623cec846b804e378e",
   "03a/stems.tsv": "5cf7fdedf55146f58975533e54f00043c3e743d455807e25e8e9a35f60c5d2d3",
   "03a/suffix_segmentations.tsv": "715e1bca26769b0dc5ee57d80be6da842787bd6377eeb5623cec846b804e378e",
-  "03a/suffixes.tsv": "c4459c56b605656847d99e3aafd8876434cd3ee17e8f78e5fd8242ac35277c01"
+  "03a/suffixes.tsv": "c4459c56b605656847d99e3aafd8876434cd3ee17e8f78e5fd8242ac35277c01",
+  "03b/SUMMARY.yaml": "010d1105ceac50fa654d6748b78d97b4f872d7b015d97e5972208005515fe3bb",
+  "03b/prefix_segmentations.tsv": "2a9085ddd301aeffc0e9bbbd91427975130d9f968e8849204526ed3e0ba30e3d",
+  "03b/sample_prefix_segmentations.tsv": "2a9085ddd301aeffc0e9bbbd91427975130d9f968e8849204526ed3e0ba30e3d",
+  "03b/sample_suffix_segmentations.tsv": "715e1bca26769b0dc5ee57d80be6da842787bd6377eeb5623cec846b804e378e",
+  "03b/suffix_segmentations.tsv": "715e1bca26769b0dc5ee57d80be6da842787bd6377eeb5623cec846b804e378e"
 }
