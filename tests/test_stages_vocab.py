@@ -357,22 +357,22 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
         )
     )
 
-    assert res_seq.inflections_sha256 == res_par.inflections_sha256
-    assert res_seq.identity_forms_sha256 == res_par.identity_forms_sha256
-    assert res_seq.derivations_sha256 == res_par.derivations_sha256
-    assert res_seq.ambiguous_sha256 == res_par.ambiguous_sha256
+    assert res_seq.inflections.sha256 == res_par.inflections.sha256
+    assert res_seq.identity_forms.sha256 == res_par.identity_forms.sha256
+    assert res_seq.derivations.sha256 == res_par.derivations.sha256
+    assert res_seq.ambiguous.sha256 == res_par.ambiguous.sha256
     assert (
-        res_seq.deferred_multi_lemma_sha256
-        == res_par.deferred_multi_lemma_sha256
+        res_seq.deferred_multi_lemma.sha256
+        == res_par.deferred_multi_lemma.sha256
     )
 
-    infl_rows = _read_pair_table(res_seq.inflections_path)
-    ident_rows = _read_single_table(res_seq.identity_forms_path)
-    multi_rows = _read_pair_table(res_seq.deferred_multi_lemma_path)
-    deriv_rows = _read_pair_table(res_seq.derivations_path)
-    ambig_rows = _read_pair_table(res_seq.ambiguous_path)
-    morph_rows = _read_pair_table(res_seq.deferred_morphemes_path)
-    pos_rows = _read_pair_table(res_seq.deferred_pos_path)
+    infl_rows = _read_pair_table(res_seq.inflections.path)
+    ident_rows = _read_single_table(res_seq.identity_forms.path)
+    multi_rows = _read_pair_table(res_seq.deferred_multi_lemma.path)
+    deriv_rows = _read_pair_table(res_seq.derivations.path)
+    ambig_rows = _read_pair_table(res_seq.ambiguous.path)
+    morph_rows = _read_pair_table(res_seq.deferred_morphemes.path)
+    pos_rows = _read_pair_table(res_seq.deferred_pos.path)
 
     # Tables are disjoint; inflections are 1-to-1 and word != lemma.
     assert set(infl_rows).isdisjoint(deriv_rows)
@@ -433,8 +433,8 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
 
     # Conflicting-morpheme and conflicting-POS pairs are deferred.
     _assert_deferred_rows(morph_rows, pos_rows, deriv_rows, ambig_rows)
-    assert res_seq.deferred_conflicting_morphemes == len(morph_rows)
-    assert res_seq.deferred_conflicting_pos == len(pos_rows)
+    assert res_seq.deferred_morphemes.rows == len(morph_rows)
+    assert res_seq.deferred_pos.rows == len(pos_rows)
 
     assert in_pair_sample("Słowa", "Słowo", 10) == in_pair_sample(
         "słowa",

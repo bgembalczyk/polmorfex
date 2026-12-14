@@ -7,7 +7,10 @@ import time
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
+from itertools import chain
+from operator import itemgetter
 from pathlib import Path
+from typing import TYPE_CHECKING, NamedTuple
 
 import yaml
 
@@ -23,6 +26,8 @@ from polmorfex.stages.common import (
     DEFAULT_SOURCES_DIR,
     LEMMAS_FILENAME,
     STANDARD_FILTERS,
+    RemovedRule,
+    apply_filters,
     find_tab_data_offset,
     format_sources,
     in_canary_sample,
@@ -30,10 +35,14 @@ from polmorfex.stages.common import (
     load_stage_tsv,
     split_byte_ranges,
     split_lines,
+    write_removed_logs,
 )
 from polmorfex.stages.stage01_base_lemmas import (
     DEFAULT_OUTPUT_DIR as DEFAULT_STAGE01_DIR,
 )
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
 
 DEFAULT_OUTPUT_DIR = Path("data/stages/02_word_relations")
 DEFAULT_INFLECTION_MODULUS = 1500
@@ -44,7 +53,6 @@ DEFAULT_AMBIGUOUS_MODULUS = 5
 _MORPHYNET_COLUMNS = 6
 
 type Pair = tuple[str, str]
-type DerivMeta = tuple[str, str, str, str]
 type WorkerOutput = tuple[int, set[Pair], set[Pair]]
 
 _INFLECTION_SOURCE_BITS: tuple[tuple[str, int], ...] = (
@@ -55,6 +63,34 @@ _INFLECTION_SOURCE_BITS: tuple[tuple[str, int], ...] = (
 )
 
 _WORKER_STATE: dict[str, frozenset[str]] = {}
+
+
+class DerivMeta(NamedTuple):
+    """One derivational annotation of a pair."""
+
+    morpheme: str
+    affix_type: str
+    source_pos: str
+    target_pos: str
+
+
+class DeferredRow(NamedTuple):
+    """A pair set aside because its annotations conflict."""
+
+    pair: Pair
+    origin: str
+    inflection_mask: int
+    derivation_mask: int
+    metas: set[DerivMeta]
+
+
+@dataclass(frozen=True, slots=True)
+class TableInfo:
+    """One written table."""
+
+    path: Path
+    rows: int
+    sha256: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -78,27 +114,15 @@ class Stage02Options:
 class Stage02Result:
     """Summary of a completed Stage 02 build."""
 
-    inflections_path: Path
-    identity_forms_path: Path
-    derivations_path: Path
-    ambiguous_path: Path
-    deferred_morphemes_path: Path
-    deferred_pos_path: Path
-    deferred_multi_lemma_path: Path
+    inflections: TableInfo
+    identity_forms: TableInfo
+    derivations: TableInfo
+    ambiguous: TableInfo
+    deferred_morphemes: TableInfo
+    deferred_pos: TableInfo
+    deferred_multi_lemma: TableInfo
     summary_path: Path
-    inflection_pairs: int
-    identity_forms: int
-    derivation_pairs: int
-    ambiguous_pairs: int
-    deferred_conflicting_morphemes: int
-    deferred_conflicting_pos: int
-    deferred_multi_lemma_inflections: int
     removed_by_rule: dict[str, int]
-    inflections_sha256: str
-    identity_forms_sha256: str
-    derivations_sha256: str
-    ambiguous_sha256: str
-    deferred_multi_lemma_sha256: str
     elapsed_seconds: float
     workers: int
 
@@ -132,13 +156,8 @@ def in_pair_sample(word: str, base_lemma: str, modulus: int) -> bool:
     return in_canary_sample(f"{word}\t{base_lemma}", modulus)
 
 
-def _init_allowed_lemmas(stage01_lemmas_path: Path) -> None:
-    lemmas: set[str] = set()
-    with stage01_lemmas_path.open("r", encoding="utf-8") as handle:
-        handle.readline()
-        for line in handle:
-            lemmas.add(line.split("\t", 1)[0])
-    _WORKER_STATE["allowed"] = frozenset(lemmas)
+def _init_allowed_lemmas(allowed: frozenset[str]) -> None:
+    _WORKER_STATE["allowed"] = allowed
 
 
 def _worker_metamorphosis(
@@ -384,7 +403,7 @@ def _load_morphynet_derivations(
                 and source_lemma in allowed
                 and target_lemma in allowed
             ):
-                meta: DerivMeta = (morph, atype, sp, tp)
+                meta = DerivMeta(morph, atype, sp, tp)
                 if pair not in kept:
                     kept[pair] = (BIT_MORPHYNET, {meta})
                 else:
@@ -396,29 +415,26 @@ def _load_morphynet_derivations(
     return kept, rejected
 
 
-def _format_deriv_meta(metas: set[DerivMeta]) -> tuple[str, str, str, str]:
-    ordered = sorted(metas)
-    morphemes = ",".join(dict.fromkeys(m[0] for m in ordered))
-    affix_types = ",".join(dict.fromkeys(m[1] for m in ordered))
-    source_pos = ",".join(dict.fromkeys(m[2] for m in ordered))
-    target_pos = ",".join(dict.fromkeys(m[3] for m in ordered))
-    return morphemes, affix_types, source_pos, target_pos
+def _format_deriv_meta(metas: set[DerivMeta]) -> str:
+    """Return the four annotation columns, tab-separated."""
+    columns = zip(*sorted(metas), strict=True)
+    return "\t".join(",".join(dict.fromkeys(column)) for column in columns)
 
 
 def _collect_inflections(
     opts: Stage02Options,
-    stage01_path: Path,
+    allowed: frozenset[str],
     worker_count: int,
 ) -> tuple[dict[Pair, int], dict[Pair, int]]:
     tasks = _build_tasks(opts.sources_dir, opts.downloads_dir, worker_count)
     if worker_count <= 1:
-        _init_allowed_lemmas(stage01_path)
+        _init_allowed_lemmas(allowed)
         outputs = [_run_task(task) for task in tasks]
     else:
         with ProcessPoolExecutor(
             max_workers=worker_count,
             initializer=_init_allowed_lemmas,
-            initargs=(stage01_path,),
+            initargs=(allowed,),
         ) as pool:
             outputs = list(pool.map(_run_task, tasks))
 
@@ -432,176 +448,131 @@ def _collect_inflections(
     return kept_pairs, rejected_pairs
 
 
-def _filter_inflection_pairs(
-    infl_pairs: dict[Pair, int],
-) -> tuple[dict[Pair, int], dict[str, list[tuple[Pair, int]]]]:
-    matched_by_rule: dict[str, list[tuple[Pair, int]]] = {
-        rule.name: [] for rule in STANDARD_FILTERS
-    }
-    filtered: dict[Pair, int] = {}
-    for pair, mask in infl_pairs.items():
-        word = pair[0]
-        excluded = False
-        for rule in STANDARD_FILTERS:
-            if rule.matches(word):
-                matched_by_rule[rule.name].append((pair, mask))
-                excluded = True
-        if not excluded:
-            filtered[pair] = mask
-    for matches in matched_by_rule.values():
-        matches.sort()
-    return filtered, matched_by_rule
-
-
-def _write_removed_logs(
-    output_dir: Path,
-    matched_by_rule: dict[str, list[tuple[Pair, int]]],
-    rejected_lemmas: dict[Pair, int],
-    max_rows: int,
-) -> tuple[dict[str, int], list[dict[str, object]]]:
-    removed_dir = output_dir / "removed"
-    removed_dir.mkdir(parents=True, exist_ok=True)
-    all_rules: list[tuple[str, str, list[tuple[Pair, int]]]] = [
-        (rule.name, rule.description, matched_by_rule[rule.name])
-        for rule in STANDARD_FILTERS
-    ]
-    all_rules.append(
-        (
-            "lemma_not_in_stage01",
-            (
-                "Exclude pairs whose word or base lemma was not accepted "
-                "in Stage 01."
-            ),
-            sorted(rejected_lemmas.items()),
-        )
-    )
-    expected = {f"{name}.tsv" for name, _, _ in all_rules}
-    for existing in removed_dir.glob("*.tsv"):
-        if existing.name not in expected:
-            existing.unlink()
-
-    removed_counts: dict[str, int] = {}
-    summaries: list[dict[str, object]] = []
-    for name, description, matches in all_rules:
-        removed_counts[name] = len(matches)
-        out_path = removed_dir / f"{name}.tsv"
-        written = matches[:max_rows]
-        with out_path.open("w", encoding="utf-8", newline="\n") as out:
-            out.write("word\tbase_lemma\tsources\n")
-            for (word, lemma), mask in written:
-                out.write(f"{word}\t{lemma}\t{format_sources(mask)}\n")
-        summaries.append(
-            {
-                "name": name,
-                "description": description,
-                "removed_count": len(matches),
-                "file": f"removed/{out_path.name}",
-                "written_rows": len(written),
-                "truncated": len(matches) > len(written),
-            }
-        )
-    return removed_counts, summaries
-
-
-_INFLECTION_COLUMNS = [
-    "word",
-    "base_lemma",
+_INFLECTION_FLAG_COLUMNS = [
     "in_metamorphosis",
     "in_sgjp",
     "in_polimorf",
     "in_nkjp1m",
     "source_count",
 ]
-_INFLECTION_SAMPLE_COLUMNS = ["word", "base_lemma", "sources"]
+_INFLECTION_COLUMNS = ["word", "base_lemma", *_INFLECTION_FLAG_COLUMNS]
+_DERIVATION_COLUMNS = [
+    "word",
+    "base_lemma",
+    "morpheme",
+    "affix_type",
+    "source_pos",
+    "target_pos",
+]
+_PAIR_SELECTION = "blake2b(word + tab + base_lemma) % {} == 0"
 
 
-def _write_inflection_tsv(
+def _flags(mask: int) -> str:
+    bits = "\t".join(
+        "1" if mask & bit else "0" for _, bit in _INFLECTION_SOURCE_BITS
+    )
+    return f"{bits}\t{mask.bit_count()}"
+
+
+def _per_source(masks: Iterable[int]) -> dict[str, int]:
+    counts: Counter[str] = Counter()
+    for mask in masks:
+        for name, bit in _INFLECTION_SOURCE_BITS:
+            if mask & bit:
+                counts[name] += 1
+    return {name: counts[name] for name, _ in _INFLECTION_SOURCE_BITS}
+
+
+def _write_tsv(path: Path, columns: list[str], rows: Iterable[str]) -> None:
+    with path.open("w", encoding="utf-8", newline="\n") as out:
+        out.write("\t".join(columns) + "\n")
+        out.writelines(f"{row}\n" for row in rows)
+
+
+def _sample_info(
+    path: Path,
+    label: str,
+    selection: str,
+    columns: list[str],
+    rows: list[str],
+) -> dict[str, object]:
+    _write_tsv(path, columns, rows)
+    return {
+        "path": label,
+        "storage": "git",
+        "selection": selection,
+        "columns": list(columns),
+        "rows": len(rows),
+        "bytes": path.stat().st_size,
+        "sha256": compute_sha256(path),
+    }
+
+
+def _table_info(path: Path, rows: int) -> TableInfo:
+    return TableInfo(path, rows, compute_sha256(path))
+
+
+def _write_inflection_files(
     data_path: Path,
-    sample_path: Path,
     pairs: dict[Pair, int],
-    sample_modulus: int,
-) -> tuple[Counter[str], int]:
-    per_source: Counter[str] = Counter()
-    sample_rows = 0
-    with (
-        data_path.open("w", encoding="utf-8", newline="\n") as data_out,
-        sample_path.open("w", encoding="utf-8", newline="\n") as sample_out,
-    ):
-        data_out.write("\t".join(_INFLECTION_COLUMNS) + "\n")
-        sample_out.write("\t".join(_INFLECTION_SAMPLE_COLUMNS) + "\n")
-        for (word, lemma), mask in sorted(pairs.items()):
-            for name, bit in _INFLECTION_SOURCE_BITS:
-                if mask & bit:
-                    per_source[name] += 1
-            count = mask.bit_count()
-            data_out.write(
-                f"{word}\t{lemma}\t"
-                f"{1 if mask & BIT_METAMORPHOSIS else 0}\t"
-                f"{1 if mask & BIT_SGJP else 0}\t"
-                f"{1 if mask & BIT_POLIMORF else 0}\t"
-                f"{1 if mask & BIT_NKJP1M else 0}\t"
-                f"{count}\n"
-            )
-            if in_pair_sample(word, lemma, sample_modulus):
-                sample_out.write(f"{word}\t{lemma}\t{format_sources(mask)}\n")
-                sample_rows += 1
-    return per_source, sample_rows
+    modulus: int,
+    sample_prefix: str = "",
+) -> tuple[TableInfo, dict[str, object]]:
+    ordered = sorted(pairs.items())
+    _write_tsv(
+        data_path,
+        _INFLECTION_COLUMNS,
+        (f"{word}\t{lemma}\t{_flags(m)}" for (word, lemma), m in ordered),
+    )
+    sample_path = data_path.with_name(f"sample_{data_path.name}")
+    sample = _sample_info(
+        sample_path,
+        sample_prefix + sample_path.name,
+        _PAIR_SELECTION.format(modulus),
+        ["word", "base_lemma", "sources"],
+        [
+            f"{word}\t{lemma}\t{format_sources(mask)}"
+            for (word, lemma), mask in ordered
+            if in_pair_sample(word, lemma, modulus)
+        ],
+    )
+    return _table_info(data_path, len(pairs)), sample
 
 
 def _write_inflections_table(
     output_dir: Path,
     pairs: dict[Pair, int],
-    sample_modulus: int,
-) -> dict[str, object]:
-    data_path = output_dir / "inflections.tsv"
-    sample_path = output_dir / "sample_inflections.tsv"
-    per_source, sample_rows = _write_inflection_tsv(
-        data_path,
-        sample_path,
-        pairs,
-        sample_modulus,
+    modulus: int,
+) -> tuple[TableInfo, dict[str, object]]:
+    info, sample = _write_inflection_files(
+        output_dir / "inflections.tsv", pairs, modulus
     )
-    return {
-        "path": data_path.name,
+    return info, {
+        "path": info.path.name,
         "storage": "local",
-        "rows": len(pairs),
-        "bytes": data_path.stat().st_size,
-        "sha256": compute_sha256(data_path),
+        "rows": info.rows,
+        "bytes": info.path.stat().st_size,
+        "sha256": info.sha256,
         "columns": list(_INFLECTION_COLUMNS),
-        "per_source": {
-            name: per_source[name] for name, _ in _INFLECTION_SOURCE_BITS
-        },
-        "sample_file": {
-            "path": sample_path.name,
-            "storage": "git",
-            "selection": (
-                f"blake2b(word + tab + base_lemma) % {sample_modulus} == 0"
-            ),
-            "columns": list(_INFLECTION_SAMPLE_COLUMNS),
-            "rows": sample_rows,
-            "bytes": sample_path.stat().st_size,
-            "sha256": compute_sha256(sample_path),
-        },
+        "per_source": _per_source(pairs.values()),
+        "sample_file": sample,
     }
 
 
 def _write_multi_lemma_inflections_file(
     output_dir: Path,
     pairs: dict[Pair, int],
-    sample_modulus: int,
-) -> dict[str, object]:
+    modulus: int,
+) -> tuple[TableInfo, dict[str, object]]:
     deferred_dir = output_dir / "deferred"
     deferred_dir.mkdir(parents=True, exist_ok=True)
-    data_path = deferred_dir / "multi_lemma_inflections.tsv"
-    sample_path = deferred_dir / "sample_multi_lemma_inflections.tsv"
-    per_source, sample_rows = _write_inflection_tsv(
-        data_path,
-        sample_path,
+    info, sample = _write_inflection_files(
+        deferred_dir / "multi_lemma_inflections.tsv",
         pairs,
-        sample_modulus,
+        modulus,
+        "deferred/",
     )
-    unique_words = len({word for word, _ in pairs})
-    return {
+    return info, {
         "name": "multi_lemma_inflections",
         "description": (
             "Non-identity inflectional pairs whose word maps to more than "
@@ -610,232 +581,147 @@ def _write_multi_lemma_inflections_file(
             "artifacts), set aside for later disambiguation."
         ),
         "storage": "local",
-        "file": f"deferred/{data_path.name}",
+        "file": f"deferred/{info.path.name}",
         "columns": list(_INFLECTION_COLUMNS),
-        "deferred_count": len(pairs),
-        "unique_words": unique_words,
-        "bytes": data_path.stat().st_size,
-        "sha256": compute_sha256(data_path),
-        "per_source": {
-            name: per_source[name] for name, _ in _INFLECTION_SOURCE_BITS
-        },
-        "sample_file": {
-            "path": f"deferred/{sample_path.name}",
-            "storage": "git",
-            "selection": (
-                f"blake2b(word + tab + base_lemma) % {sample_modulus} == 0"
-            ),
-            "columns": list(_INFLECTION_SAMPLE_COLUMNS),
-            "rows": sample_rows,
-            "bytes": sample_path.stat().st_size,
-            "sha256": compute_sha256(sample_path),
-        },
+        "deferred_count": info.rows,
+        "unique_words": len({word for word, _ in pairs}),
+        "bytes": info.path.stat().st_size,
+        "sha256": info.sha256,
+        "per_source": _per_source(pairs.values()),
+        "sample_file": sample,
     }
 
 
 def _write_identity_forms_table(
     output_dir: Path,
     forms: dict[str, int],
-    sample_modulus: int,
+    modulus: int,
     related_words: set[str],
-) -> dict[str, object]:
+) -> tuple[TableInfo, dict[str, object]]:
     data_path = output_dir / "identity_forms.tsv"
-    sample_path = output_dir / "sample_identity_forms.tsv"
-    columns = [
-        "word",
-        "in_metamorphosis",
-        "in_sgjp",
-        "in_polimorf",
-        "in_nkjp1m",
-        "source_count",
-    ]
-    sample_columns = ["word", "sources"]
-    per_source: Counter[str] = Counter()
-    isolated = 0
-    also_in_relations = 0
-    sample_rows = 0
-
-    with (
-        data_path.open("w", encoding="utf-8", newline="\n") as data_out,
-        sample_path.open("w", encoding="utf-8", newline="\n") as sample_out,
-    ):
-        data_out.write("\t".join(columns) + "\n")
-        sample_out.write("\t".join(sample_columns) + "\n")
-        for word, mask in sorted(forms.items()):
-            if word in related_words:
-                also_in_relations += 1
-            else:
-                isolated += 1
-            for name, bit in _INFLECTION_SOURCE_BITS:
-                if mask & bit:
-                    per_source[name] += 1
-            count = mask.bit_count()
-            data_out.write(
-                f"{word}\t"
-                f"{1 if mask & BIT_METAMORPHOSIS else 0}\t"
-                f"{1 if mask & BIT_SGJP else 0}\t"
-                f"{1 if mask & BIT_POLIMORF else 0}\t"
-                f"{1 if mask & BIT_NKJP1M else 0}\t"
-                f"{count}\n"
-            )
-            if in_canary_sample(word, sample_modulus):
-                sample_out.write(f"{word}\t{format_sources(mask)}\n")
-                sample_rows += 1
-
-    return {
+    ordered = sorted(forms.items())
+    columns = ["word", *_INFLECTION_FLAG_COLUMNS]
+    _write_tsv(
+        data_path,
+        columns,
+        (f"{word}\t{_flags(mask)}" for word, mask in ordered),
+    )
+    sample_path = output_dir / f"sample_{data_path.name}"
+    sample = _sample_info(
+        sample_path,
+        sample_path.name,
+        f"blake2b(word.lower()) % {modulus} == 0",
+        ["word", "sources"],
+        [
+            f"{word}\t{format_sources(mask)}"
+            for word, mask in ordered
+            if in_canary_sample(word, modulus)
+        ],
+    )
+    info = _table_info(data_path, len(forms))
+    related = len(forms.keys() & related_words)
+    return info, {
         "path": data_path.name,
         "storage": "local",
-        "rows": len(forms),
-        "isolated_without_other_relations": isolated,
-        "also_in_relations": also_in_relations,
+        "rows": info.rows,
+        "isolated_without_other_relations": info.rows - related,
+        "also_in_relations": related,
         "bytes": data_path.stat().st_size,
-        "sha256": compute_sha256(data_path),
+        "sha256": info.sha256,
         "columns": columns,
-        "per_source": {
-            name: per_source[name] for name, _ in _INFLECTION_SOURCE_BITS
-        },
-        "sample_file": {
-            "path": sample_path.name,
-            "storage": "git",
-            "selection": f"blake2b(word.lower()) % {sample_modulus} == 0",
-            "columns": sample_columns,
-            "rows": sample_rows,
-            "bytes": sample_path.stat().st_size,
-            "sha256": compute_sha256(sample_path),
-        },
+        "per_source": _per_source(forms.values()),
+        "sample_file": sample,
+    }
+
+
+def _write_relation_table(
+    data_path: Path,
+    columns: list[str],
+    rows: list[tuple[Pair, str]],
+    modulus: int,
+) -> tuple[TableInfo, dict[str, object]]:
+    """Write a derivation-like table whose sample repeats whole rows."""
+    _write_tsv(data_path, columns, (row for _, row in rows))
+    sample_path = data_path.with_name(f"sample_{data_path.name}")
+    sample = _sample_info(
+        sample_path,
+        sample_path.name,
+        _PAIR_SELECTION.format(modulus),
+        columns,
+        [row for pair, row in rows if in_pair_sample(*pair, modulus)],
+    )
+    info = _table_info(data_path, len(rows))
+    return info, {
+        "path": data_path.name,
+        "storage": "local",
+        "rows": info.rows,
+        "bytes": data_path.stat().st_size,
+        "sha256": info.sha256,
+        "columns": columns,
+        "sample_file": sample,
     }
 
 
 def _write_derivations_table(
     output_dir: Path,
     pairs: dict[Pair, tuple[int, set[DerivMeta]]],
-    sample_modulus: int,
-) -> dict[str, object]:
-    data_path = output_dir / "derivations.tsv"
-    sample_path = output_dir / "sample_derivations.tsv"
-    columns = [
-        "word",
-        "base_lemma",
-        "morpheme",
-        "affix_type",
-        "source_pos",
-        "target_pos",
-        "sources",
-    ]
-    sample_rows = 0
-
-    with (
-        data_path.open("w", encoding="utf-8", newline="\n") as data_out,
-        sample_path.open("w", encoding="utf-8", newline="\n") as sample_out,
-    ):
-        header = "\t".join(columns) + "\n"
-        data_out.write(header)
-        sample_out.write(header)
-        for (word, lemma), (mask, metas) in sorted(pairs.items()):
-            morph, atype, src_pos, tgt_pos = _format_deriv_meta(metas)
-            row = (
-                f"{word}\t{lemma}\t{morph}\t{atype}\t"
-                f"{src_pos}\t{tgt_pos}\t{format_sources(mask)}\n"
-            )
-            data_out.write(row)
-            if in_pair_sample(word, lemma, sample_modulus):
-                sample_out.write(row)
-                sample_rows += 1
-
-    return {
-        "path": data_path.name,
-        "storage": "local",
-        "rows": len(pairs),
-        "bytes": data_path.stat().st_size,
-        "sha256": compute_sha256(data_path),
-        "columns": columns,
-        "sample_file": {
-            "path": sample_path.name,
-            "storage": "git",
-            "selection": (
-                f"blake2b(word + tab + base_lemma) % {sample_modulus} == 0"
+    modulus: int,
+) -> tuple[TableInfo, dict[str, object]]:
+    rows = [
+        (
+            pair,
+            "\t".join(
+                (*pair, _format_deriv_meta(metas), format_sources(mask))
             ),
-            "columns": list(columns),
-            "rows": sample_rows,
-            "bytes": sample_path.stat().st_size,
-            "sha256": compute_sha256(sample_path),
-        },
-    }
+        )
+        for pair, (mask, metas) in sorted(pairs.items())
+    ]
+    columns = [*_DERIVATION_COLUMNS, "sources"]
+    return _write_relation_table(
+        output_dir / "derivations.tsv", columns, rows, modulus
+    )
 
 
 def _write_ambiguous_table(
     output_dir: Path,
     pairs: dict[Pair, tuple[int, int, set[DerivMeta]]],
-    sample_modulus: int,
-) -> dict[str, object]:
-    data_path = output_dir / "ambiguous.tsv"
-    sample_path = output_dir / "sample_ambiguous.tsv"
+    modulus: int,
+) -> tuple[TableInfo, dict[str, object]]:
+    rows = [
+        (
+            pair,
+            "\t".join(
+                (
+                    *pair,
+                    _format_deriv_meta(metas),
+                    format_sources(inflection_mask),
+                    format_sources(derivation_mask),
+                )
+            ),
+        )
+        for pair, (inflection_mask, derivation_mask, metas) in sorted(
+            pairs.items()
+        )
+    ]
     columns = [
-        "word",
-        "base_lemma",
-        "morpheme",
-        "affix_type",
-        "source_pos",
-        "target_pos",
+        *_DERIVATION_COLUMNS,
         "inflection_sources",
         "derivation_sources",
     ]
-    sample_rows = 0
-
-    with (
-        data_path.open("w", encoding="utf-8", newline="\n") as data_out,
-        sample_path.open("w", encoding="utf-8", newline="\n") as sample_out,
-    ):
-        header = "\t".join(columns) + "\n"
-        data_out.write(header)
-        sample_out.write(header)
-        for (word, lemma), (infl_mask, deriv_mask, metas) in sorted(
-            pairs.items()
-        ):
-            morph, atype, src_pos, tgt_pos = _format_deriv_meta(metas)
-            row = (
-                f"{word}\t{lemma}\t{morph}\t{atype}\t{src_pos}\t{tgt_pos}\t"
-                f"{format_sources(infl_mask)}\t"
-                f"{format_sources(deriv_mask)}\n"
-            )
-            data_out.write(row)
-            if in_pair_sample(word, lemma, sample_modulus):
-                sample_out.write(row)
-                sample_rows += 1
-
-    return {
-        "path": data_path.name,
-        "storage": "local",
-        "rows": len(pairs),
-        "bytes": data_path.stat().st_size,
-        "sha256": compute_sha256(data_path),
-        "columns": columns,
-        "sample_file": {
-            "path": sample_path.name,
-            "storage": "git",
-            "selection": (
-                f"blake2b(word + tab + base_lemma) % {sample_modulus} == 0"
-            ),
-            "columns": list(columns),
-            "rows": sample_rows,
-            "bytes": sample_path.stat().st_size,
-            "sha256": compute_sha256(sample_path),
-        },
-    }
-
-
-type DeferredRow = tuple[Pair, str, int, int, set[DerivMeta]]
+    return _write_relation_table(
+        output_dir / "ambiguous.tsv", columns, rows, modulus
+    )
 
 
 def _has_conflicting_morpheme(metas: set[DerivMeta]) -> bool:
-    morphemes = {meta[0] for meta in metas}
-    affix_types = {meta[1] for meta in metas}
+    morphemes = {meta.morpheme for meta in metas}
+    affix_types = {meta.affix_type for meta in metas}
     return len(morphemes) > 1 or len(affix_types) > 1
 
 
 def _has_conflicting_pos(metas: set[DerivMeta]) -> bool:
-    source_poses = {meta[2] for meta in metas}
-    target_poses = {meta[3] for meta in metas}
+    source_poses = {meta.source_pos for meta in metas}
+    target_poses = {meta.target_pos for meta in metas}
     return len(source_poses) > 1 or len(target_poses) > 1
 
 
@@ -844,7 +730,7 @@ def _write_deferred_file(
     name: str,
     description: str,
     deferred_rows: list[DeferredRow],
-) -> dict[str, object]:
+) -> tuple[TableInfo, dict[str, object]]:
     deferred_dir = output_dir / "deferred"
     deferred_dir.mkdir(parents=True, exist_ok=True)
     out_path = deferred_dir / f"{name}.tsv"
@@ -859,34 +745,37 @@ def _write_deferred_file(
         "inflection_sources",
         "derivation_sources",
     ]
-    by_origin: Counter[str] = Counter()
-    with out_path.open("w", encoding="utf-8", newline="\n") as out:
-        out.write("\t".join(columns) + "\n")
-        for (word, lemma), origin, infl_mask, deriv_mask, metas in sorted(
-            deferred_rows,
-            key=lambda row: row[0],
-        ):
-            by_origin[origin] += 1
-            morph, atype, src_pos, tgt_pos = _format_deriv_meta(metas)
-            out.write(
-                f"{word}\t{lemma}\t{origin}\t{morph}\t{atype}\t"
-                f"{src_pos}\t{tgt_pos}\t{format_sources(infl_mask)}\t"
-                f"{format_sources(deriv_mask)}\n"
+    _write_tsv(
+        out_path,
+        columns,
+        (
+            "\t".join(
+                (
+                    *row.pair,
+                    row.origin,
+                    _format_deriv_meta(row.metas),
+                    format_sources(row.inflection_mask),
+                    format_sources(row.derivation_mask),
+                )
             )
-
-    return {
+            for row in sorted(deferred_rows, key=lambda row: row.pair)
+        ),
+    )
+    by_origin = Counter(row.origin for row in deferred_rows)
+    info = _table_info(out_path, len(deferred_rows))
+    return info, {
         "name": name,
         "description": description,
         "storage": "git",
         "file": f"deferred/{out_path.name}",
         "columns": columns,
-        "deferred_count": len(deferred_rows),
+        "deferred_count": info.rows,
         "by_origin_table": {
             "derivations": by_origin["derivations"],
             "ambiguous": by_origin["ambiguous"],
         },
         "bytes": out_path.stat().st_size,
-        "sha256": compute_sha256(out_path),
+        "sha256": info.sha256,
     }
 
 
@@ -939,9 +828,13 @@ def _partition_relations(
         origin = "ambiguous" if pair in overlap else "derivations"
         infl_mask = clean_infl[pair] if pair in overlap else 0
         if _has_conflicting_morpheme(metas):
-            deferred_morph.append((pair, origin, infl_mask, deriv_mask, metas))
+            deferred_morph.append(
+                DeferredRow(pair, origin, infl_mask, deriv_mask, metas)
+            )
         elif _has_conflicting_pos(metas):
-            deferred_pos.append((pair, origin, infl_mask, deriv_mask, metas))
+            deferred_pos.append(
+                DeferredRow(pair, origin, infl_mask, deriv_mask, metas)
+            )
         elif pair in overlap:
             ambiguous[pair] = (infl_mask, deriv_mask, metas)
         else:
@@ -959,113 +852,85 @@ def _partition_relations(
 
 
 def _collect_related_words(part: _PartitionedRelations) -> set[str]:
-    related: set[str] = set()
-    for word, lemma in part.inflections:
-        related.add(word)
-        related.add(lemma)
-    for word, lemma in part.deferred_multi_lemma_infl:
-        related.add(word)
-        related.add(lemma)
-    for word, lemma in part.derivations:
-        related.add(word)
-        related.add(lemma)
-    for word, lemma in part.ambiguous:
-        related.add(word)
-        related.add(lemma)
-    for (word, lemma), _, _, _, _ in part.deferred_morph:
-        related.add(word)
-        related.add(lemma)
-    for (word, lemma), _, _, _, _ in part.deferred_pos:
-        related.add(word)
-        related.add(lemma)
-    return related
-
-
-def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
-    """Build Stage 02 inflection, derivation, and ambiguous tables."""
-    t0 = time.perf_counter()
-    opts = options if options is not None else Stage02Options()
-    worker_count = (
-        max(1, opts.workers)
-        if opts.workers is not None
-        else max(1, os.cpu_count() or 1)
-    )
-    stage01_path = opts.stage01_dir / LEMMAS_FILENAME
-    stage01_items = load_stage_tsv(stage01_path)
-    allowed_lemmas = frozenset(stage01_items)
-
-    raw_infl, rej_infl = _collect_inflections(opts, stage01_path, worker_count)
-    raw_deriv, rej_deriv = _load_morphynet_derivations(
-        opts.sources_dir,
-        allowed_lemmas,
-    )
-
-    clean_infl, matched_by_rule = _filter_inflection_pairs(raw_infl)
-    rejected_all = dict(rej_infl)
-    for pair, mask in rej_deriv.items():
-        rejected_all[pair] = rejected_all.get(pair, 0) | mask
-
-    part = _partition_relations(clean_infl, raw_deriv)
-    related_words = _collect_related_words(part)
-
-    opts.output_dir.mkdir(parents=True, exist_ok=True)
-    # ponytail: an interrupted run has no SUMMARY.yaml, but its tables
-    # may be a mix of old and new; swap files atomically if it matters.
-    (opts.output_dir / "SUMMARY.yaml").unlink(missing_ok=True)
-    removed_by_rule, rule_summaries = _write_removed_logs(
-        opts.output_dir,
-        matched_by_rule,
-        rejected_all,
-        opts.max_removed_rows,
-    )
-    deferred_morph_summary = _write_deferred_file(
-        opts.output_dir,
-        "conflicting_morphemes",
-        (
-            "Pairs with multiple conflicting morpheme or affix_type "
-            "annotations in derivational sources, set aside for later "
-            "resolution rather than deleted."
-        ),
-        part.deferred_morph,
-    )
-    deferred_pos_summary = _write_deferred_file(
-        opts.output_dir,
-        "conflicting_pos",
-        (
-            "Pairs with matching morpheme and affix_type but multiple "
-            "source_pos or target_pos annotations in derivational sources, "
-            "set aside for later resolution."
-        ),
-        part.deferred_pos,
-    )
-    deferred_multi_summary = _write_multi_lemma_inflections_file(
-        opts.output_dir,
-        part.deferred_multi_lemma_infl,
-        opts.multi_lemma_sample_modulus,
-    )
-    infl_summary = _write_inflections_table(
-        opts.output_dir,
+    pairs = chain(
         part.inflections,
-        opts.inflection_sample_modulus,
-    )
-    ident_summary = _write_identity_forms_table(
-        opts.output_dir,
-        part.identity_forms,
-        opts.identity_sample_modulus,
-        related_words,
-    )
-    deriv_summary = _write_derivations_table(
-        opts.output_dir,
+        part.deferred_multi_lemma_infl,
         part.derivations,
-        opts.derivation_sample_modulus,
-    )
-    ambig_summary = _write_ambiguous_table(
-        opts.output_dir,
         part.ambiguous,
-        opts.ambiguous_sample_modulus,
+        (row.pair for row in part.deferred_morph),
+        (row.pair for row in part.deferred_pos),
+    )
+    return set(chain.from_iterable(pairs))
+
+
+@dataclass(frozen=True, slots=True)
+class _Written:
+    """Table handles and their ``SUMMARY.yaml`` sections."""
+
+    inflections: tuple[TableInfo, dict[str, object]]
+    identity_forms: tuple[TableInfo, dict[str, object]]
+    derivations: tuple[TableInfo, dict[str, object]]
+    ambiguous: tuple[TableInfo, dict[str, object]]
+    deferred_morphemes: tuple[TableInfo, dict[str, object]]
+    deferred_pos: tuple[TableInfo, dict[str, object]]
+    deferred_multi_lemma: tuple[TableInfo, dict[str, object]]
+
+
+def _write_tables(
+    opts: Stage02Options, part: _PartitionedRelations
+) -> _Written:
+    out = opts.output_dir
+    return _Written(
+        deferred_morphemes=_write_deferred_file(
+            out,
+            "conflicting_morphemes",
+            (
+                "Pairs with multiple conflicting morpheme or affix_type "
+                "annotations in derivational sources, set aside for later "
+                "resolution rather than deleted."
+            ),
+            part.deferred_morph,
+        ),
+        deferred_pos=_write_deferred_file(
+            out,
+            "conflicting_pos",
+            (
+                "Pairs with matching morpheme and affix_type but multiple "
+                "source_pos or target_pos annotations in derivational "
+                "sources, set aside for later resolution."
+            ),
+            part.deferred_pos,
+        ),
+        deferred_multi_lemma=_write_multi_lemma_inflections_file(
+            out,
+            part.deferred_multi_lemma_infl,
+            opts.multi_lemma_sample_modulus,
+        ),
+        inflections=_write_inflections_table(
+            out, part.inflections, opts.inflection_sample_modulus
+        ),
+        identity_forms=_write_identity_forms_table(
+            out,
+            part.identity_forms,
+            opts.identity_sample_modulus,
+            _collect_related_words(part),
+        ),
+        derivations=_write_derivations_table(
+            out, part.derivations, opts.derivation_sample_modulus
+        ),
+        ambiguous=_write_ambiguous_table(
+            out, part.ambiguous, opts.ambiguous_sample_modulus
+        ),
     )
 
-    summary_path = opts.output_dir / "SUMMARY.yaml"
+
+def _write_summary(
+    summary_path: Path,
+    stage01_path: Path,
+    lemma_count: int,
+    written: _Written,
+    rule_summaries: list[dict[str, object]],
+) -> None:
     summary = {
         "stage": "02_word_relations",
         "case_normalization": "lowercase",
@@ -1082,20 +947,20 @@ def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
         "upstream_stage": {
             "stage": "01_base_lemmas",
             "file": str(stage01_path),
-            "lemmas": len(stage01_items),
+            "lemmas": lemma_count,
             "sha256": compute_sha256(stage01_path),
         },
         "tables": {
-            "inflections": infl_summary,
-            "identity_forms": ident_summary,
-            "derivations": deriv_summary,
-            "ambiguous": ambig_summary,
+            "inflections": written.inflections[1],
+            "identity_forms": written.identity_forms[1],
+            "derivations": written.derivations[1],
+            "ambiguous": written.ambiguous[1],
         },
         "deferred": {
             "rules": [
-                deferred_morph_summary,
-                deferred_pos_summary,
-                deferred_multi_summary,
+                written.deferred_morphemes[1],
+                written.deferred_pos[1],
+                written.deferred_multi_lemma[1],
             ],
         },
         "filtering": {
@@ -1107,34 +972,68 @@ def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
         encoding="utf-8",
     )
 
+
+def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
+    """Build Stage 02 inflection, derivation, and ambiguous tables."""
+    t0 = time.perf_counter()
+    opts = options if options is not None else Stage02Options()
+    worker_count = (
+        max(1, opts.workers)
+        if opts.workers is not None
+        else max(1, os.cpu_count() or 1)
+    )
+    stage01_path = opts.stage01_dir / LEMMAS_FILENAME
+    allowed = load_stage_tsv(stage01_path)
+
+    raw_infl, rej_infl = _collect_inflections(opts, allowed, worker_count)
+    raw_deriv, rej_deriv = _load_morphynet_derivations(
+        opts.sources_dir, allowed
+    )
+    kept, removed = apply_filters(
+        raw_infl.items(), STANDARD_FILTERS, itemgetter(0)
+    )
+    for rule in removed:
+        rule.matches.sort()
+    rejected = dict(rej_infl)
+    for pair, mask in rej_deriv.items():
+        rejected[pair] = rejected.get(pair, 0) | mask
+    removed.append(
+        RemovedRule(
+            "lemma_not_in_stage01",
+            "Exclude pairs whose word or base lemma was not accepted "
+            "in Stage 01.",
+            sorted(rejected.items()),
+        )
+    )
+    part = _partition_relations(dict(kept), raw_deriv)
+
+    opts.output_dir.mkdir(parents=True, exist_ok=True)
+    summary_path = opts.output_dir / "SUMMARY.yaml"
+    # ponytail: an interrupted run has no SUMMARY.yaml, but its tables
+    # may be a mix of old and new; swap files atomically if it matters.
+    summary_path.unlink(missing_ok=True)
+    removed_by_rule, rule_summaries = write_removed_logs(
+        opts.output_dir,
+        removed,
+        key_header="word\tbase_lemma",
+        key_text="\t".join,
+        max_rows=opts.max_removed_rows,
+    )
+    written = _write_tables(opts, part)
+    _write_summary(
+        summary_path, stage01_path, len(allowed), written, rule_summaries
+    )
+
     return Stage02Result(
-        inflections_path=opts.output_dir / "inflections.tsv",
-        identity_forms_path=opts.output_dir / "identity_forms.tsv",
-        derivations_path=opts.output_dir / "derivations.tsv",
-        ambiguous_path=opts.output_dir / "ambiguous.tsv",
-        deferred_morphemes_path=(
-            opts.output_dir / "deferred" / "conflicting_morphemes.tsv"
-        ),
-        deferred_pos_path=(
-            opts.output_dir / "deferred" / "conflicting_pos.tsv"
-        ),
-        deferred_multi_lemma_path=(
-            opts.output_dir / "deferred" / "multi_lemma_inflections.tsv"
-        ),
+        inflections=written.inflections[0],
+        identity_forms=written.identity_forms[0],
+        derivations=written.derivations[0],
+        ambiguous=written.ambiguous[0],
+        deferred_morphemes=written.deferred_morphemes[0],
+        deferred_pos=written.deferred_pos[0],
+        deferred_multi_lemma=written.deferred_multi_lemma[0],
         summary_path=summary_path,
-        inflection_pairs=len(part.inflections),
-        identity_forms=len(part.identity_forms),
-        derivation_pairs=len(part.derivations),
-        ambiguous_pairs=len(part.ambiguous),
-        deferred_conflicting_morphemes=len(part.deferred_morph),
-        deferred_conflicting_pos=len(part.deferred_pos),
-        deferred_multi_lemma_inflections=len(part.deferred_multi_lemma_infl),
         removed_by_rule=removed_by_rule,
-        inflections_sha256=str(infl_summary["sha256"]),
-        identity_forms_sha256=str(ident_summary["sha256"]),
-        derivations_sha256=str(deriv_summary["sha256"]),
-        ambiguous_sha256=str(ambig_summary["sha256"]),
-        deferred_multi_lemma_sha256=str(deferred_multi_summary["sha256"]),
         elapsed_seconds=round(time.perf_counter() - t0, 2),
         workers=worker_count,
     )

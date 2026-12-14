@@ -10,7 +10,7 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NamedTuple
 
 import yaml
 
@@ -104,6 +104,14 @@ STANDARD_FILTERS: tuple[FilterRule, ...] = (
         matches=starts_with_symbol,
     ),
 )
+
+
+class RemovedRule[K](NamedTuple):
+    """Items removed by one rule."""
+
+    name: str
+    description: str
+    matches: list[tuple[K, int]]
 
 
 @dataclass(frozen=True, slots=True)
@@ -465,55 +473,55 @@ def _format_compact_row(item: str, mask: int) -> str:
     return f"{item}\t{format_sources(mask)}\n"
 
 
-def _apply_filters(
-    ordered: list[tuple[str, int]],
-    cfg: StageConfig,
-    compact_header: str,
-) -> tuple[
-    list[tuple[str, int]],
-    dict[str, int],
-    list[dict[str, object]],
-]:
-    if not cfg.filters:
-        return ordered, {}, []
-
-    kept: list[tuple[str, int]] = []
-    matched_by_rule: dict[str, list[tuple[str, int]]] = {
-        rule.name: [] for rule in cfg.filters
-    }
-
+def apply_filters[K](
+    ordered: Iterable[tuple[K, int]],
+    filters: tuple[FilterRule, ...],
+    word_of: Callable[[K], str],
+) -> tuple[list[tuple[K, int]], list[RemovedRule[K]]]:
+    """Split items into kept ones and per-rule removed ones."""
+    removed: list[RemovedRule[K]] = [
+        RemovedRule(rule.name, rule.description, []) for rule in filters
+    ]
+    kept: list[tuple[K, int]] = []
     for item, mask in ordered:
+        word = word_of(item)
         excluded = False
-        for rule in cfg.filters:
-            if rule.matches(item):
-                matched_by_rule[rule.name].append((item, mask))
+        for rule, bucket in zip(filters, removed, strict=True):
+            if rule.matches(word):
+                bucket.matches.append((item, mask))
                 excluded = True
         if not excluded:
             kept.append((item, mask))
+    return kept, removed
 
-    removed_dir = cfg.output_dir / "removed"
+
+def write_removed_logs[K](
+    output_dir: Path,
+    removed: list[RemovedRule[K]],
+    *,
+    key_header: str,
+    key_text: Callable[[K], str],
+    max_rows: int,
+) -> tuple[dict[str, int], list[dict[str, object]]]:
+    """Write ``removed/<rule>.tsv`` files and return their summaries."""
+    removed_dir = output_dir / "removed"
     removed_dir.mkdir(parents=True, exist_ok=True)
-    expected_names = {f"{rule.name}.tsv" for rule in cfg.filters}
+    expected = {f"{rule.name}.tsv" for rule in removed}
     for existing in removed_dir.glob("*.tsv"):
-        if existing.name not in expected_names:
+        if existing.name not in expected:
             existing.unlink()
 
-    removed_counts: dict[str, int] = {}
-    rule_summaries: list[dict[str, object]] = []
-    all_rule_outputs: list[tuple[str, str, list[tuple[str, int]]]] = [
-        (rule.name, rule.description, matched_by_rule[rule.name])
-        for rule in cfg.filters
-    ]
-
-    for name, description, matches in all_rule_outputs:
-        removed_counts[name] = len(matches)
+    counts: dict[str, int] = {}
+    summaries: list[dict[str, object]] = []
+    for name, description, matches in removed:
+        counts[name] = len(matches)
         out_path = removed_dir / f"{name}.tsv"
-        written = matches[: cfg.max_removed_rows]
+        written = matches[:max_rows]
         with out_path.open("w", encoding="utf-8", newline="\n") as out:
-            out.write(compact_header)
-            for item, mask in written:
-                out.write(_format_compact_row(item, mask))
-        rule_summaries.append(
+            out.write(f"{key_header}\tsources\n")
+            for key, mask in written:
+                out.write(f"{key_text(key)}\t{format_sources(mask)}\n")
+        summaries.append(
             {
                 "name": name,
                 "description": description,
@@ -523,32 +531,21 @@ def _apply_filters(
                 "truncated": len(matches) > len(written),
             }
         )
-    return kept, removed_counts, rule_summaries
+    return counts, summaries
 
 
-def load_stage_tsv(tsv_path: Path) -> dict[str, int]:
-    """Load a stage TSV into an ``{item: bitmask}`` mapping."""
+def load_stage_tsv(tsv_path: Path) -> frozenset[str]:
+    """Load the items (first column) of a stage TSV."""
     if not tsv_path.is_file():
         msg = (
             f"Required input stage file not found: {tsv_path}. "
             "Run the preceding stage first."
         )
         raise FileNotFoundError(msg)
-    items: dict[str, int] = {}
+    items: set[str] = set()
     with tsv_path.open("r", encoding="utf-8") as handle:
         header = handle.readline().rstrip("\r\n").split("\t")
-        bit_cols = [
-            (idx, bit)
-            for idx, col in enumerate(header)
-            for name, bit in SOURCE_BITS
-            if col == f"in_{name}"
-        ]
-        # Fallback alias for in_metamorphosis -> BIT_METAMORPHOSIS
-        if not any(bit == BIT_METAMORPHOSIS for _, bit in bit_cols):
-            for idx, col in enumerate(header):
-                if col == "in_metamorphosis":
-                    bit_cols.append((idx, BIT_METAMORPHOSIS))
-        if not bit_cols:
+        if not any(column.startswith("in_") for column in header):
             msg = f"No in_<source> columns in header of {tsv_path}"
             raise ValueError(msg)
         for number, line in enumerate(handle, start=2):
@@ -556,12 +553,8 @@ def load_stage_tsv(tsv_path: Path) -> dict[str, int]:
             if len(parts) != len(header):
                 msg = f"Malformed row at {tsv_path}:{number}"
                 raise ValueError(msg)
-            mask = 0
-            for idx, bit in bit_cols:
-                if parts[idx] == "1":
-                    mask |= bit
-            items[parts[0]] = mask
-    return items
+            items.add(parts[0])
+    return frozenset(items)
 
 
 def write_stage_outputs(
@@ -597,10 +590,13 @@ def write_stage_outputs(
     ordered_all = sorted(items.items())
     total_before_filter = len(ordered_all)
     case_variants_merged = max(0, total_exact_case - total_before_filter)
-    ordered, removed_by_rule, rule_summaries = _apply_filters(
-        ordered_all,
-        cfg,
-        compact_header,
+    ordered, removed = apply_filters(ordered_all, cfg.filters, str)
+    removed_by_rule, rule_summaries = write_removed_logs(
+        cfg.output_dir,
+        removed,
+        key_header=cfg.item_column,
+        key_text=str,
+        max_rows=cfg.max_removed_rows,
     )
     total_removed = total_before_filter - len(ordered)
 

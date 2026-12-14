@@ -135,7 +135,7 @@ Numery linii odnoszą się do commita `11001ae`.
 - [ ] `handle.read(end - start)` z `decode` i `splitlines` (`:176`, `:226`)
   trzyma w pamięci cały fragment w kilku kopiach; przy 1-3 procesach to cały
   plik `.tab`. Czytać linia po linii.
-- [ ] `lemmas.tsv` jest czytany dwa razy (`:988` i `_init_allowed_lemmas`),
+- [x] `lemmas.tsv` jest czytany dwa razy (`:988` i `_init_allowed_lemmas`),
   w każdym procesie ponownie.
 
 ### Reużywalność (`stages/stage02_word_relations.py`)
@@ -150,9 +150,9 @@ Numery linii odnoszą się do commita `11001ae`.
   `initializer` i przekazywać `allowed` przy wywołaniu w procesie.
 - [x] `_format_sources` (`:389`) jest identyczne w `common.py`,
   a `in_pair_sample(w, l, m)` to `in_canary_sample(f"{w}\t{l}", m)`.
-- [ ] Filtrowanie i zapis `removed/` (`:429-497`) powiela
+- [x] Filtrowanie i zapis `removed/` (`:429-497`) powiela
   `common._apply_filters`.
-- [ ] Pięć funkcji zapisu tabel (`:512-884`) różni się głównie kolumnami.
+- [x] Pięć funkcji zapisu tabel (`:512-884`) różni się głównie kolumnami.
   Jedna `write_table(path, columns, rows)` i jedna funkcja opisu pliku
   (`bytes`, `sha256`, `rows`).
 
@@ -160,17 +160,17 @@ Numery linii odnoszą się do commita `11001ae`.
 
 - [ ] Plik ma 1159 linii. Po wydzieleniu czytników podzielić resztę na
   zbieranie, partycjonowanie i zapis.
-- [ ] `DerivMeta` i `DeferredRow` jako `NamedTuple` zamiast `meta[0..3]`
+- [x] `DerivMeta` i `DeferredRow` jako `NamedTuple` zamiast `meta[0..3]`
   i rozpakowania `_, _, _, _`.
-- [ ] `dict[str, object]` w opisach tabel wymusza `str(summary["sha256"])`
+- [x] `dict[str, object]` w opisach tabel wymusza `str(summary["sha256"])`
   (`:1124-1128`). Użyć `TypedDict` lub dataclass.
-- [ ] `Stage02Result` ma 22 pola. Wprowadzić dataclass `TableInfo` (`path`,
+- [x] `Stage02Result` ma 22 pola. Wprowadzić dataclass `TableInfo` (`path`,
   `rows`, `sha256`) i po jednym typowanym polu na tabelę. Zmienia to CLI
   i testy.
-- [ ] Przed zmianą nazw uwzględnić zależności: `stage02_graphs.py` importuje
+- [x] Przed zmianą nazw uwzględnić zależności: `stage02_graphs.py` importuje
   `DEFAULT_OUTPUT_DIR`, a testy `Stage02Options`, `build_stage02`
   i `in_pair_sample`.
-- [ ] `build_stage02` (`:976-1131`) liczy, zapisuje i buduje `SUMMARY`.
+- [x] `build_stage02` (`:976-1131`) liczy, zapisuje i buduje `SUMMARY`.
   Rozdzielić.
 - [x] `main()` i `__main__` (`:1134-1159`) powielają wypisywanie z CLI.
   Usunąć.
@@ -307,7 +307,7 @@ w sekcjach etapów 01 i 02.
   główną ścieżką.
 - [ ] Zastąpić `BIT_*` i `SOURCE_BITS` przez `enum.IntFlag` z nazwą kolumny.
   Z niego generować nagłówki i wiersze (`:506-516`, `:646-654`).
-- [ ] Stage 02 używa z `load_stage_tsv` tylko kluczy i liczności (`:988`,
+- [x] Stage 02 używa z `load_stage_tsv` tylko kluczy i liczności (`:988`,
   `:1076` w `stage02_word_relations.py`), więc odczyt masek można usunąć.
 - [x] `_mask_label` (`:489`) i `_format_sources` (`:502`) robią niemal to
   samo z innym separatorem i kolejnością.
