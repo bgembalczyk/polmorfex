@@ -108,6 +108,9 @@ def load_manifest(manifest_path: Path) -> SourceManifest:
     data = cast("dict[object, object]", raw)
 
     source_id = _require_str(data, "id", ctx)
+    if source_id != manifest_path.parent.name:
+        msg = f"Manifest {ctx}: 'id' must equal its directory name"
+        raise SourceError(msg)
     name = _require_str(data, "name", ctx)
     raw_files = data.get("files")
     if not isinstance(raw_files, list) or not raw_files:

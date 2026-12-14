@@ -6,7 +6,7 @@ Numery linii odnoszą się do commita `11001ae`.
 
 ### Błędy
 
-- [ ] `id: ../../esc` w manifeście wychodzi poza `downloads_dir`, bo kontrola
+- [x] `id: ../../esc` w manifeście wychodzi poza `downloads_dir`, bo kontrola
   ścieżki liczy bazę już z `source_id` (`:133-140`). Wymagać
   `id == manifest_path.parent.name`; wykryje to też powtórzone `id`.
 - [ ] Po błędzie SHA-256 zły plik zostaje pod docelową ścieżką (`:240-241`),

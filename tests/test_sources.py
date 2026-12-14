@@ -118,7 +118,8 @@ def test_sync_sources_rejects_checksum_mismatch(tmp_path: Path) -> None:
 
 def test_load_manifest_rejects_external_without_url(tmp_path: Path) -> None:
     """External file entries without a URL fail manifest validation."""
-    manifest_path = tmp_path / "SOURCE.yaml"
+    manifest_path = tmp_path / "bad" / "SOURCE.yaml"
+    manifest_path.parent.mkdir()
     manifest_path.write_text(
         "\n".join(
             [
@@ -158,4 +159,14 @@ def test_load_manifest_rejects_malformed_sha256(tmp_path: Path) -> None:
     manifest_path = _write_manifest(tmp_path / "demo", "demo", "zz")
 
     with pytest.raises(SourceError, match="Invalid 'sha256'"):
+        load_manifest(manifest_path)
+
+
+def test_load_manifest_rejects_id_that_escapes_directory(
+    tmp_path: Path,
+) -> None:
+    """The id names the download folder, so it cannot contain a path."""
+    manifest_path = _write_manifest(tmp_path / "demo", "../../esc")
+
+    with pytest.raises(SourceError, match="must equal its directory"):
         load_manifest(manifest_path)
