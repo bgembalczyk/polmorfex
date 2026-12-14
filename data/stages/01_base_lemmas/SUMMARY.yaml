@@ -72,25 +72,25 @@ filtering:
   total_after_filter: 403119
   rules:
   - name: contains_cyrillic
-    description: Exclude lemmas containing any Cyrillic character.
+    description: Exclude entries containing any Cyrillic character.
     removed_count: 3
     file: removed/contains_cyrillic.tsv
     written_rows: 3
     truncated: false
   - name: contains_non_latin_letter
-    description: Exclude lemmas containing any non-Latin letter.
+    description: Exclude entries containing any non-Latin letter.
     removed_count: 4
     file: removed/contains_non_latin_letter.tsv
     written_rows: 4
     truncated: false
   - name: starts_with_punctuation
-    description: Exclude lemmas starting with Unicode punctuation.
+    description: Exclude entries starting with Unicode punctuation.
     removed_count: 30
     file: removed/starts_with_punctuation.tsv
     written_rows: 30
     truncated: false
   - name: starts_with_symbol
-    description: Exclude lemmas starting with a Unicode symbol.
+    description: Exclude entries starting with a Unicode symbol.
     removed_count: 4
     file: removed/starts_with_symbol.tsv
     written_rows: 4
