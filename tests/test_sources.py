@@ -136,3 +136,26 @@ def test_load_manifest_rejects_external_without_url(tmp_path: Path) -> None:
 
     with pytest.raises(SourceError, match="requires a 'url'"):
         load_manifest(manifest_path)
+
+
+def _write_manifest(
+    directory: Path,
+    source_id: str,
+    sha256: str = "a" * 64,
+) -> Path:
+    directory.mkdir(parents=True, exist_ok=True)
+    manifest_path = directory / "SOURCE.yaml"
+    manifest_path.write_text(
+        f"id: {source_id}\nname: X\nfiles:\n"
+        f"  - path: data.tsv\n    sha256: '{sha256}'\n",
+        encoding="utf-8",
+    )
+    return manifest_path
+
+
+def test_load_manifest_rejects_malformed_sha256(tmp_path: Path) -> None:
+    """A digest that is not 64 hex chars fails at parse time."""
+    manifest_path = _write_manifest(tmp_path / "demo", "demo", "zz")
+
+    with pytest.raises(SourceError, match="Invalid 'sha256'"):
+        load_manifest(manifest_path)

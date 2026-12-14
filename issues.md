@@ -17,7 +17,7 @@ Numery linii odnoszą się do commita `11001ae`.
 - [ ] Zepsuty YAML rzuca `ParserError` (`:98`), a CLI łapie tylko
   `SourceError`. To samo z `OSError` i błędami sieci (`:170`). Opakować
   w `SourceError`.
-- [ ] `sha256: zz` przechodzi parsowanie (`:59`). Walidować
+- [x] `sha256: zz` przechodzi parsowanie (`:59`). Walidować
   `re.fullmatch(r"[0-9a-f]{64}", ...)`.
 - [ ] `urlopen` bez `timeout` może wisieć bez końca (`:170`).
 

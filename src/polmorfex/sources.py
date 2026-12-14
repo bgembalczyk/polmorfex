@@ -1,6 +1,7 @@
 """Manifest loading, downloading, and hash verification for sources."""
 
 import hashlib
+import re
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
@@ -15,6 +16,7 @@ StorageMode = Literal["git", "external"]
 
 _CHUNK_SIZE = 1024 * 1024
 _ALLOWED_SCHEMES = frozenset({"http", "https"})
+_SHA256_RE = re.compile(r"[0-9a-f]{64}")
 
 
 class SourceError(RuntimeError):
@@ -57,6 +59,9 @@ def _parse_file_entry(raw: object, ctx: str) -> SourceFile:
     entry = cast("dict[object, object]", raw)
     path = _require_str(entry, "path", ctx)
     sha256 = _require_str(entry, "sha256", ctx).lower()
+    if not _SHA256_RE.fullmatch(sha256):
+        msg = f"Invalid 'sha256' for '{path}' in {ctx}"
+        raise SourceError(msg)
 
     raw_storage = entry.get("storage", "git")
     if raw_storage not in ("git", "external"):
