@@ -7,12 +7,12 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 import datashader as ds
+import datashader.transfer_functions as tf
 import holoviews as hv
 import numpy as np
 import pandas as pd
 import rustworkx as rx
 from bokeh.resources import CDN, INLINE
-from holoviews.operation.datashader import datashade, dynspread
 from panel import (
     Column,
     Row,
@@ -128,7 +128,7 @@ class Stage02GraphsResult:
 
 @dataclass(frozen=True, slots=True)
 class _RasterGraphData:
-    """Precomputed 2D coordinates for fast Datashader rendering."""
+    """Y-sorted 2D coordinates for fast O(log N) Datashader slicing."""
 
     title: str
     nodes_df: pd.DataFrame
@@ -136,6 +136,31 @@ class _RasterGraphData:
     cluster_labels_df: pd.DataFrame
     edge_colors: dict[str, str]
     node_colors: dict[str, str]
+
+
+def _make_sorted_raster(
+    title: str,
+    nodes_df: pd.DataFrame,
+    edges_df: pd.DataFrame,
+    cluster_labels_df: pd.DataFrame,
+    palettes: tuple[dict[str, str], dict[str, str]],
+) -> _RasterGraphData:
+    edge_colors, node_colors = palettes
+    return _RasterGraphData(
+        title=title,
+        nodes_df=nodes_df.sort_values("y", kind="mergesort").reset_index(
+            drop=True
+        ),
+        edges_df=edges_df.sort_values("y0", kind="mergesort").reset_index(
+            drop=True
+        ),
+        cluster_labels_df=cluster_labels_df.sort_values(
+            "y",
+            kind="mergesort",
+        ).reset_index(drop=True),
+        edge_colors=edge_colors,
+        node_colors=node_colors,
+    )
 
 
 def _init_holoviz() -> None:
@@ -343,13 +368,12 @@ def build_derivations_raster_data(
         "blue=suffix, orange=prefix, red=cycle"
     )
     return (
-        _RasterGraphData(
-            title=title,
-            nodes_df=nodes_df,
-            edges_df=edges_df,
-            cluster_labels_df=cluster_labels_df,
-            edge_colors=_DERIV_EDGE_COLORS,
-            node_colors=_DERIV_NODE_COLORS,
+        _make_sorted_raster(
+            title,
+            nodes_df,
+            edges_df,
+            cluster_labels_df,
+            (_DERIV_EDGE_COLORS, _DERIV_NODE_COLORS),
         ),
         graph,
         comps,
@@ -531,16 +555,15 @@ def build_inflections_raster_data(
             "label": [r[2] for r in cluster_rows],
         }
     )
-    full_raster = _RasterGraphData(
-        title=(
+    full_raster = _make_sorted_raster(
+        (
             f"Inflections Full Directed Graph ({len(all_lemmas):,} lemmas, "
             f"{len(df):,} edges) — blue=leaf, orange=bridge, red=cycle"
         ),
-        nodes_df=all_nodes_df,
-        edges_df=all_edges_df,
-        cluster_labels_df=full_clusters_df,
-        edge_colors=_INFL_EDGE_COLORS,
-        node_colors=_INFL_NODE_COLORS,
+        all_nodes_df,
+        all_edges_df,
+        full_clusters_df,
+        (_INFL_EDGE_COLORS, _INFL_NODE_COLORS),
     )
 
     # Compact bridge & cycle skeleton view (10.6k components).
@@ -608,17 +631,16 @@ def build_inflections_raster_data(
             ],
         }
     )
-    skel_raster = _RasterGraphData(
-        title=(
+    skel_raster = _make_sorted_raster(
+        (
             f"Inflections Chains & Cycles ({skel.num_nodes():,} lemmas, "
             f"{skel.num_edges():,} edges, {len(multi_comps):,} components) — "
             "orange=bridge, red=cycle"
         ),
-        nodes_df=skel_nodes_df,
-        edges_df=skel_edges_df,
-        cluster_labels_df=skel_clusters_df,
-        edge_colors=_INFL_EDGE_COLORS,
-        node_colors=_INFL_NODE_COLORS,
+        skel_nodes_df,
+        skel_edges_df,
+        skel_clusters_df,
+        (_INFL_EDGE_COLORS, _INFL_NODE_COLORS),
     )
     return full_raster, skel_raster, skel, multi_comps
 
@@ -652,60 +674,75 @@ def _initial_viewport(
     )
 
 
+def _slice_xy(
+    frame: pd.DataFrame,
+    y_col: str,
+    x_col: str,
+    bounds: tuple[tuple[float, float], tuple[float, float]],
+    pad: float,
+) -> pd.DataFrame:
+    xr, yr = bounds
+    y_arr = frame[y_col].to_numpy()
+    i0 = int(np.searchsorted(y_arr, yr[0] - pad, side="left"))
+    i1 = int(np.searchsorted(y_arr, yr[1] + pad, side="right"))
+    if i0 >= i1:
+        return frame.iloc[0:0]
+    x_arr = frame[x_col].to_numpy()[i0:i1]
+    mask = (x_arr >= xr[0] - pad) & (x_arr <= xr[1] + pad)
+    return frame.iloc[i0:i1][mask]
+
+
+def _render_single_pass_rgb(
+    data: _RasterGraphData,
+    xr: tuple[float, float],
+    yr: tuple[float, float],
+) -> tuple[hv.RGB, pd.DataFrame, pd.DataFrame]:
+    sub_e = _slice_xy(data.edges_df, "y0", "x0", (xr, yr), pad=2.5)
+    sub_n = _slice_xy(data.nodes_df, "y", "x", (xr, yr), pad=1.2)
+    sub_c = _slice_xy(data.cluster_labels_df, "y", "x", (xr, yr), pad=1.5)
+
+    cvs = ds.Canvas(
+        plot_width=_CANVAS_WIDTH,
+        plot_height=_CANVAS_HEIGHT,
+        x_range=xr,
+        y_range=yr,
+    )
+    e_agg = cvs.line(
+        sub_e,
+        x=["x0", "x1"],
+        y=["y0", "y1"],
+        axis=1,
+        agg=ds.count_cat("kind"),
+    )
+    e_img = tf.shade(e_agg, color_key=data.edge_colors, min_alpha=150)
+    p_agg = cvs.points(sub_n, "x", "y", agg=ds.count_cat("role"))
+    p_img = tf.spread(
+        tf.shade(p_agg, color_key=data.node_colors, min_alpha=200),
+        px=2,
+    )
+    stacked = tf.set_background(tf.stack(e_img, p_img), "#0f172a")
+    rgba = np.flipud(
+        stacked.data.view(np.uint8).reshape(
+            stacked.shape[0],
+            stacked.shape[1],
+            4,
+        )
+    )
+    rgb = hv.RGB(rgba, bounds=(xr[0], yr[0], xr[1], yr[1]))
+    return rgb, sub_n, sub_c
+
+
 def build_datashader_view(
     data: _RasterGraphData,
     *,
     dynamic: bool,
     zoom_top_families: bool = True,
 ) -> hv.Element:
-    """Render Datashader edges and nodes with zoom-adaptive labels."""
+    """Render single-pass spatially-indexed Datashader + WebGL graph."""
     x_bounds, y_bounds = _initial_viewport(
         data,
         zoom_top_families=zoom_top_families,
     )
-    segs = hv.Segments(
-        data.edges_df,
-        kdims=["x0", "y0", "x1", "y1"],
-        vdims=["kind"],
-    )
-    pts = hv.Points(
-        data.nodes_df[["x", "y", "role"]],
-        kdims=["x", "y"],
-        vdims=["role"],
-    )
-    edge_img = dynspread(
-        datashade(
-            segs,
-            aggregator=ds.count_cat("kind"),
-            color_key=data.edge_colors,
-            width=_CANVAS_WIDTH,
-            height=_CANVAS_HEIGHT,
-            x_range=x_bounds,
-            y_range=y_bounds,
-            dynamic=dynamic,
-            min_alpha=140,
-        ),
-        threshold=0.5,
-        max_px=2,
-        dynamic=dynamic,
-    ).opts(show_legend=False)
-    node_img = dynspread(
-        datashade(
-            pts,
-            aggregator=ds.count_cat("role"),
-            color_key=data.node_colors,
-            width=_CANVAS_WIDTH,
-            height=_CANVAS_HEIGHT,
-            x_range=x_bounds,
-            y_range=y_bounds,
-            dynamic=dynamic,
-            min_alpha=180,
-        ),
-        threshold=0.4,
-        max_px=3,
-        dynamic=dynamic,
-    ).opts(show_legend=False)
-
     overlay_opts: dict[str, object] = {
         "title": data.title,
         "width": _CANVAS_WIDTH,
@@ -716,18 +753,13 @@ def build_datashader_view(
         "xaxis": None,
         "yaxis": None,
         "active_tools": ["wheel_zoom"],
+        "backend_opts": {"plot.output_backend": "webgl"},
     }
 
     if not dynamic:
-        cl_df = data.cluster_labels_df
-        in_view = cl_df[
-            (cl_df["x"] >= x_bounds[0])
-            & (cl_df["x"] <= x_bounds[1])
-            & (cl_df["y"] >= y_bounds[0])
-            & (cl_df["y"] <= y_bounds[1])
-        ].head(_MAX_ZOOM_CLUSTER_LABELS)
+        rgb, _, sub_c = _render_single_pass_rgb(data, x_bounds, y_bounds)
         cl_labels = hv.Labels(
-            in_view,
+            sub_c.head(_MAX_ZOOM_CLUSTER_LABELS),
             kdims=["x", "y"],
             vdims=["label"],
         ).opts(
@@ -735,72 +767,54 @@ def build_datashader_view(
             text_font_size="10pt",
             text_font_style="bold",
         )
-        return (edge_img * node_img * cl_labels).opts(**overlay_opts)
+        return (rgb * cl_labels).opts(**overlay_opts)
 
-    nodes_df = data.nodes_df
-    clusters_df = data.cluster_labels_df
+    empty_nodes = data.nodes_df.iloc[0:0]
+    empty_clusters = data.cluster_labels_df.iloc[0:0]
 
-    def _zoom_overlay(
+    def _dynamic_frame(
         x_range: tuple[float, float] | None,
         y_range: tuple[float, float] | None,
     ) -> hv.Overlay:
         xr = x_range if x_range is not None else x_bounds
         yr = y_range if y_range is not None else y_bounds
-        n_mask = (
-            (nodes_df["x"] >= xr[0])
-            & (nodes_df["x"] <= xr[1])
-            & (nodes_df["y"] >= yr[0])
-            & (nodes_df["y"] <= yr[1])
-        )
-        vis_nodes = nodes_df[n_mask]
-        if 0 < len(vis_nodes) <= _MAX_ZOOM_WORD_LABELS:
+        rgb, sub_n, sub_c = _render_single_pass_rgb(data, xr, yr)
+        if 0 < len(sub_n) <= _MAX_ZOOM_WORD_LABELS:
             v_pts = hv.Points(
-                vis_nodes,
+                sub_n,
                 kdims=["x", "y"],
                 vdims=["word", "pos", "role", "in_deg", "out_deg"],
             ).opts(size=7, color="#f8fafc", alpha=0.85, tools=["hover"])
             v_lbl = hv.Labels(
-                vis_nodes,
+                sub_n,
                 kdims=["x", "y"],
                 vdims=["word"],
             ).opts(text_color="#f8fafc", text_font_size="9pt", yoffset=0.07)
-            return v_pts * v_lbl
-
-        c_mask = (
-            (clusters_df["x"] >= xr[0])
-            & (clusters_df["x"] <= xr[1])
-            & (clusters_df["y"] >= yr[0])
-            & (clusters_df["y"] <= yr[1])
-        )
-        vis_clusters = clusters_df[c_mask]
+            return rgb * v_pts * v_lbl
         empty_pts = hv.Points(
-            nodes_df.iloc[0:0],
+            empty_nodes,
             kdims=["x", "y"],
             vdims=["word", "pos", "role", "in_deg", "out_deg"],
         ).opts(size=6, color="#f8fafc", tools=["hover"])
-        if 0 < len(vis_clusters) <= _MAX_ZOOM_CLUSTER_LABELS:
-            c_lbl = hv.Labels(
-                vis_clusters,
-                kdims=["x", "y"],
-                vdims=["label"],
-            ).opts(
-                text_color="#e2e8f0",
-                text_font_size="10pt",
-                text_font_style="bold",
-            )
-            return empty_pts * c_lbl
-        empty_lbl = hv.Labels(
-            clusters_df.iloc[0:0],
+        lbl_df = (
+            sub_c
+            if 0 < len(sub_c) <= _MAX_ZOOM_CLUSTER_LABELS
+            else empty_clusters
+        )
+        c_lbl = hv.Labels(
+            lbl_df,
             kdims=["x", "y"],
             vdims=["label"],
-        ).opts(text_color="#e2e8f0", text_font_size="10pt")
-        return empty_pts * empty_lbl
+        ).opts(
+            text_color="#e2e8f0",
+            text_font_size="10pt",
+            text_font_style="bold",
+        )
+        return rgb * empty_pts * c_lbl
 
-    range_stream = hv.streams.RangeXY(source=edge_img)
-    return (
-        edge_img
-        * node_img
-        * hv.DynamicMap(_zoom_overlay, streams=[range_stream])
+    return hv.DynamicMap(
+        _dynamic_frame,
+        streams=[hv.streams.RangeXY()],
     ).opts(**overlay_opts)
 
 

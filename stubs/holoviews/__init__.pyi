@@ -38,6 +38,15 @@ class Points(Element):
         **params: object,
     ) -> None: ...
 
+class RGB(Element):
+    def __init__(
+        self,
+        data: object,
+        *,
+        bounds: tuple[float, float, float, float] | None = None,
+        **params: object,
+    ) -> None: ...
+
 class Segments(Element):
     def __init__(
         self,
