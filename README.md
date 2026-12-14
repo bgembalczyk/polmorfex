@@ -52,15 +52,18 @@ czyszczenia także `removed/<reguła>.tsv`).
     [`deferred/sample_multi_lemma_inflections.tsv`](data/stages/02_word_relations/deferred/sample_multi_lemma_inflections.tsv)),
     a także katalog trwałych odrzutów `removed/`.
 - **Etap 03a — podział na morfy (`data/stages/03a_segmentations/`)**:
-  jedna lista `segmentations.tsv` (`word`, `word_morphs`, `base_lemma`,
-  `base_morphs`, `relation`, `affix_type`) z tabel `derivations.tsv` i
-  `ambiguous.tsv`; `+` oddziela morfy, `0` to końcówka zerowa (próbka
-  [`sample_segmentations.tsv`](data/stages/03a_segmentations/sample_segmentations.tsv)).
-  Pary dzielone są według podanego afiksu (`abdykow+anie` / `abdykow+ać`,
-  `prze+biec` / `biec+0`), każda osobno. Pary fleksyjne są na razie pominięte,
-  bo bez podanego afiksu nie da się w nich wykryć oboczności.
+  dwie listy po jednym słowie w wierszu (`word`, `morphs`) z tabel
+  `derivations.tsv` i `ambiguous.tsv`: `prefix_segmentations.tsv` (próbka
+  [`sample_prefix_segmentations.tsv`](data/stages/03a_segmentations/sample_prefix_segmentations.tsv))
+  i `suffix_segmentations.tsv` (próbka
+  [`sample_suffix_segmentations.tsv`](data/stages/03a_segmentations/sample_suffix_segmentations.tsv));
+  `+` oddziela morfy, `0` to końcówka zerowa słowa bez żadnego cięcia.
+  Cięcia wynikają z podanego afiksu (`abdykow+anie`, `prze+biec`). Baza pary
+  przedrostkowej bez własnego cięcia (`biec+0`) trafia na listę
+  przedrostkową. Pary fleksyjne są na razie pominięte, bo bez podanego
+  afiksu nie da się w nich wykryć oboczności.
   - `deferred/several_cuts.tsv` — słowa, które po złączeniu mają więcej niż
-    jedno cięcie; nie ma ich w `segmentations.tsv`
+    jedno cięcie; nie ma ich w żadnej z dwóch list
     ([plik](data/stages/03a_segmentations/deferred/several_cuts.tsv)),
   - `deferred/alternations.tsv` — pary z obocznościami lub niezgodnym afiksem
     (kolumna `reason`).

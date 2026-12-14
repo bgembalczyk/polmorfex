@@ -57,7 +57,8 @@ def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
     (stage02 / "derivations.tsv").write_text(
         derivation_header
         + "aaronita\taaron\tita\tsuffix\n"
-        + "abadanka\tabadańczyk\tka\tsuffix\n",
+        + "abadanka\tabadańczyk\tka\tsuffix\n"
+        + "przebiec\tbiec\tprze\tprefix\n",
         encoding="utf-8",
     )
     (stage02 / "ambiguous.tsv").write_text(
@@ -74,8 +75,14 @@ def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
         Stage03aOptions(stage02_dir=stage02, output_dir=tmp_path / "out")
     )
 
-    rows = result.segmentations_path.read_text(encoding="utf-8").splitlines()
-    assert rows == [
+    prefixes = result.prefixes_path.read_text(encoding="utf-8")
+    assert prefixes.splitlines() == [
+        "word\tmorphs",
+        "biec\tbiec+0",
+        "przebiec\tprze+biec",
+    ]
+    suffixes = result.suffixes_path.read_text(encoding="utf-8")
+    assert suffixes.splitlines() == [
         "word\tmorphs",
         "aaron\taaron+0",
         "aaronita\taaron+ita",
@@ -90,7 +97,7 @@ def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
         "stereotypowy\tstereotyp+ow+y",
     ]
     assert result.segmented == {
-        "derivation": 3,
+        "derivation": 4,
         "ambiguous": 1,
     }
     assert result.deferred == {"stem_mismatch": 1}

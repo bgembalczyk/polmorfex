@@ -9,6 +9,10 @@ combined, and a word with more than one cut is deferred:
 ``stereotyp|owy`` (derived word) and ``stereotypow|y`` (base) give
 ``stereotyp+ow+y``. ``+`` separates morphs and ``0`` is the empty ending
 of a word with no cut at all.
+
+Prefix and suffix splits go to separate tables, chosen by the affix
+that made the cut; an uncut word goes to the table of each pair type it
+is in.
 """
 
 import time
@@ -37,6 +41,7 @@ DEFAULT_OUTPUT_DIR = Path("data/stages/03a_segmentations")
 _SEPARATOR = "+"
 _EMPTY = "0"
 _COLUMNS = ["word", "morphs"]
+_AFFIX_TYPES = ("prefix", "suffix")
 _DEFERRED_COLUMNS = [
     "word",
     "base_lemma",
@@ -103,9 +108,11 @@ class Stage03aOptions:
 class Stage03aResult:
     """Summary of a completed Stage 03a build."""
 
-    segmentations_path: Path
+    prefixes_path: Path
+    suffixes_path: Path
     summary_path: Path
-    words: int
+    prefix_words: int
+    suffix_words: int
     segmented: dict[str, int]
     deferred: dict[str, int]
     words_with_several_cuts: int
@@ -201,14 +208,19 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
     segmented: Counter[str] = Counter()
     deferred: Counter[str] = Counter()
     cuts: defaultdict[str, set[int]] = defaultdict(set)
+    cut_types: defaultdict[str, set[str]] = defaultdict(set)
+    seen_types: defaultdict[str, set[str]] = defaultdict(set)
 
     with ExitStack() as stack:
-        main = _Table(
-            stack,
-            out / "segmentations.tsv",
-            out / "sample_segmentations.tsv",
-            _COLUMNS,
-        )
+        tables = {
+            affix_type: _Table(
+                stack,
+                out / f"{affix_type}_segmentations.tsv",
+                out / f"sample_{affix_type}_segmentations.tsv",
+                _COLUMNS,
+            )
+            for affix_type in _AFFIX_TYPES
+        }
         alternations = _Table(
             stack,
             out / "deferred" / "alternations.tsv",
@@ -239,9 +251,13 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
                     )
                     continue
                 segmented[pair.relation] += 1
-                word_cut, base_cut = split
-                cuts[pair.word].add(word_cut)
-                cuts[pair.base].add(base_cut)
+                for word, cut in zip(
+                    (pair.word, pair.base), split, strict=True
+                ):
+                    cuts[word].add(cut)
+                    seen_types[word].add(pair.affix_type)
+                    if 0 < cut < len(word):
+                        cut_types[word].add(pair.affix_type)
 
         several: list[str] = []
         for word, positions in sorted(cuts.items()):
@@ -249,10 +265,11 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
             if morphs.count(_SEPARATOR) > 1:
                 several.append(f"{word}\t{morphs}")
                 continue
-            main.write(
-                (word, morphs),
-                sampled=in_canary_sample(word, opts.sample_modulus),
-            )
+            for affix_type in cut_types.get(word) or seen_types[word]:
+                tables[affix_type].write(
+                    (word, morphs),
+                    sampled=in_canary_sample(word, opts.sample_modulus),
+                )
     several_path = out / "deferred" / "several_cuts.tsv"
     write_tsv(several_path, _COLUMNS, several)
 
@@ -264,12 +281,15 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
             "Words with more than one cut and pairs whose stem changes "
             "are deferred; inflectional pairs are not processed yet."
         ),
-        "words": main.rows,
+        "words": {
+            affix_type: table.rows for affix_type, table in tables.items()
+        },
         "pairs_used": dict(segmented),
         "deferred": dict(sorted(deferred.items())),
         "words_with_several_cuts": len(several),
         "tables": {
-            "segmentations": main.summary(out),
+            "prefix_segmentations": tables["prefix"].summary(out),
+            "suffix_segmentations": tables["suffix"].summary(out),
             "alternations": alternations.summary(out),
             "several_cuts": {
                 "path": several_path.relative_to(out).as_posix(),
@@ -285,9 +305,11 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
         encoding="utf-8",
     )
     return Stage03aResult(
-        segmentations_path=main.path,
+        prefixes_path=tables["prefix"].path,
+        suffixes_path=tables["suffix"].path,
         summary_path=summary_path,
-        words=main.rows,
+        prefix_words=tables["prefix"].rows,
+        suffix_words=tables["suffix"].rows,
         segmented=dict(segmented),
         deferred=dict(sorted(deferred.items())),
         words_with_several_cuts=len(several),
