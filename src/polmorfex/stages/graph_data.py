@@ -1,15 +1,15 @@
 """Load Stage 02 tables as graphs and rows."""
 
 from dataclasses import dataclass
-from operator import itemgetter
 from typing import TYPE_CHECKING
 
 import rustworkx as rx
 
+from polmorfex.stages.output import read_columns
 from polmorfex.stages.source_flags import SourceFlag
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator, Sequence
+    from collections.abc import Iterator
     from pathlib import Path
 
 
@@ -32,26 +32,6 @@ class DerivEdge:
     sources: str
 
 
-def _read_columns(
-    tsv_path: Path,
-    names: Sequence[str],
-) -> Iterator[tuple[str, ...]]:
-    """Yield the requested columns of each row, found by header name."""
-    with tsv_path.open("r", encoding="utf-8") as handle:
-        header = handle.readline().rstrip("\r\n").split("\t")
-        missing = [name for name in names if name not in header]
-        if missing:
-            msg = f"{tsv_path} lacks columns: {', '.join(missing)}"
-            raise ValueError(msg)
-        pick = itemgetter(*[header.index(name) for name in names])
-        for number, line in enumerate(handle, start=2):
-            parts = line.rstrip("\r\n").split("\t")
-            if len(parts) != len(header):
-                msg = f"Malformed row at {tsv_path}:{number}"
-                raise ValueError(msg)
-            yield pick(parts)
-
-
 def build_derivations_digraph(
     tsv_path: Path,
 ) -> rx.PyDiGraph[DerivNode, DerivEdge]:
@@ -65,7 +45,7 @@ def build_derivations_digraph(
         "target_pos",
         "sources",
     )
-    rows = list(_read_columns(tsv_path, columns))
+    rows = list(read_columns(tsv_path, columns))
     # A word's own POS wins over the POS it has as a base; ties are
     # broken alphabetically so row order never matters.
     pos_of: dict[str, str] = {}
@@ -118,13 +98,13 @@ class Inflections:
 
     def pairs(self) -> Iterator[tuple[str, ...]]:
         """Yield ``(word, base_lemma)``."""
-        return _read_columns(self.tsv_path, ("word", "base_lemma"))
+        return read_columns(self.tsv_path, ("word", "base_lemma"))
 
     def rows(self) -> Iterator[tuple[str, str, str]]:
         """Yield ``(word, base_lemma, sources)``."""
         columns = {source.source_id: source.column for source in SourceFlag}
         flags = [columns[name] for name in self.source_names]
-        for word, lemma, *values in _read_columns(
+        for word, lemma, *values in read_columns(
             self.tsv_path, ["word", "base_lemma", *flags]
         ):
             sources = ",".join(

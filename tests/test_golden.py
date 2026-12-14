@@ -17,6 +17,10 @@ from polmorfex.stages.stage02_word_relations import (
     Stage02Options,
     build_stage02,
 )
+from polmorfex.stages.stage03a_segmentation import (
+    Stage03aOptions,
+    build_stage03a,
+)
 from tests.test_stages_vocab import _create_fixture_sources
 
 _GOLDEN = Path(__file__).with_name("golden.json")
@@ -87,6 +91,18 @@ def test_stage_outputs_match_golden_hashes(
             ambiguous_sample_modulus=1,
             max_removed_rows=1,
             workers=workers,
+        )
+    )
+
+    build_stage03a(
+        Stage03aOptions(
+            stage02_dir=out / "02",
+            output_dir=out / "03a",
+            inflection_sample_modulus=1,
+            derivation_sample_modulus=1,
+            ambiguous_sample_modulus=1,
+            alternation_sample_modulus=1,
+            no_prefix_sample_modulus=1,
         )
     )
 

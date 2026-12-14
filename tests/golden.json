@@ -23,5 +23,12 @@
   "02/sample_ambiguous.tsv": "3174dd60bc9043af1b47800247788f7baf97b1abe5bf5c6c2078c92653ab5c99",
   "02/sample_derivations.tsv": "37e7efb6530e9ca4a403c97606cb3b263242a171919d3316566d5c74f28baa42",
   "02/sample_identity_forms.tsv": "65b299ffd8f4fef5e8ab40331890c4db66bb060e7de4bc261e48eaa1cf00efee",
-  "02/sample_inflections.tsv": "0b484738353b9037c71f61bda40fe56a5ad452b9df44e49f67cc1d1633ef97f8"
+  "02/sample_inflections.tsv": "0b484738353b9037c71f61bda40fe56a5ad452b9df44e49f67cc1d1633ef97f8",
+  "03a/SUMMARY.yaml": "c8db1bfdc7d9e1ab2369590846618b7606fb4c9c57d3c0a1a63e07d41e4b9029",
+  "03a/deferred/alternations.tsv": "008367670746706e8b90fe8e6088a0acfb3487b6ece6dba7dc08ed38edb5065c",
+  "03a/deferred/no_common_prefix.tsv": "008367670746706e8b90fe8e6088a0acfb3487b6ece6dba7dc08ed38edb5065c",
+  "03a/deferred/sample_alternations.tsv": "008367670746706e8b90fe8e6088a0acfb3487b6ece6dba7dc08ed38edb5065c",
+  "03a/deferred/sample_no_common_prefix.tsv": "008367670746706e8b90fe8e6088a0acfb3487b6ece6dba7dc08ed38edb5065c",
+  "03a/sample_segmentations.tsv": "f15c0090b7246dbd1d524efb1512f742bb1161a3dfdffca16d1655e7da2c1579",
+  "03a/segmentations.tsv": "f15c0090b7246dbd1d524efb1512f742bb1161a3dfdffca16d1655e7da2c1579"
 }

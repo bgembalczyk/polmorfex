@@ -1,5 +1,6 @@
 """Reading and writing files that stages hand to each other."""
 
+from operator import itemgetter
 from typing import TYPE_CHECKING
 
 from polmorfex.stages.source_flags import (
@@ -7,7 +8,7 @@ from polmorfex.stages.source_flags import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Iterator, Sequence
     from pathlib import Path
 
     from polmorfex.stages.filters import RemovedRule
@@ -17,6 +18,26 @@ DEFAULT_MAX_REMOVED_ROWS = 5000
 
 
 LEMMAS_FILENAME = "lemmas.tsv"
+
+
+def read_columns(
+    tsv_path: Path,
+    names: Sequence[str],
+) -> Iterator[tuple[str, ...]]:
+    """Yield the requested columns of each row, found by header name."""
+    with tsv_path.open("r", encoding="utf-8") as handle:
+        header = handle.readline().rstrip("\r\n").split("\t")
+        missing = [name for name in names if name not in header]
+        if missing:
+            msg = f"{tsv_path} lacks columns: {', '.join(missing)}"
+            raise ValueError(msg)
+        pick = itemgetter(*[header.index(name) for name in names])
+        for number, line in enumerate(handle, start=2):
+            parts = line.rstrip("\r\n").split("\t")
+            if len(parts) != len(header):
+                msg = f"Malformed row at {tsv_path}:{number}"
+                raise ValueError(msg)
+            yield pick(parts)
 
 
 def write_removed_logs[K](

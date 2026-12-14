@@ -37,6 +37,13 @@ from polmorfex.stages.stage02_word_relations import (
     Stage02Options,
     build_stage02,
 )
+from polmorfex.stages.stage03a_segmentation import (
+    DEFAULT_OUTPUT_DIR as STAGE03A_OUTPUT_DIR,
+)
+from polmorfex.stages.stage03a_segmentation import (
+    Stage03aOptions,
+    build_stage03a,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -129,6 +136,23 @@ def _cmd_stage02(args: argparse.Namespace) -> None:
         f"  deferred multi-lemma: {result.deferred_multi_lemma.rows} -> "
         f"{result.deferred_multi_lemma.path}\n"
         f"  summary:              {result.summary_path}\n"
+    )
+
+
+def _cmd_stage03a(args: argparse.Namespace) -> None:
+    result = build_stage03a(
+        Stage03aOptions(
+            stage02_dir=args.stage02_dir, output_dir=args.output_dir
+        )
+    )
+    sys.stdout.write(
+        f"stage03a complete in {result.elapsed_seconds:.2f}s:\n"
+        f"  segmented: {result.segmented}\n"
+        f"  deferred:  {result.deferred}\n"
+        f"  lemmas with conflicting splits: "
+        f"{result.lemmas_with_conflicting_splits}\n"
+        f"  -> {result.segmentations_path}\n"
+        f"Summary -> {result.summary_path}\n"
     )
 
 
@@ -324,6 +348,25 @@ def _build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=STAGE01_OUTPUT_DIR,
         help="Directory containing Stage 01 lemmas.tsv.",
+    )
+
+    stage03a = subparsers.add_parser(
+        "stage03a",
+        help="Split Stage 02 word pairs into morphs.",
+        epilog=_PATHS_NOTE,
+    )
+    stage03a.set_defaults(handler=_cmd_stage03a)
+    stage03a.add_argument(
+        "--stage02-dir",
+        type=Path,
+        default=STAGE02_OUTPUT_DIR,
+        help="Directory containing Stage 02 TSV tables.",
+    )
+    stage03a.add_argument(
+        "--output-dir",
+        type=Path,
+        default=STAGE03A_OUTPUT_DIR,
+        help="Output directory for stage artifacts.",
     )
 
     _add_graphs_command(subparsers)

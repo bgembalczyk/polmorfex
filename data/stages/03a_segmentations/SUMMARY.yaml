@@ -1,0 +1,64 @@
+stage: 03a_segmentations
+description: Morph splits of Stage 02 pairs. Derivational and ambiguous pairs use
+  the annotated affix and are deferred when the stem changes; inflectional pairs are
+  split after their longest common prefix.
+segmented:
+  derivation: 39587
+  ambiguous: 6867
+  inflection: 4222008
+deferred:
+  affix_not_in_word: 43
+  no_common_prefix: 587986
+  plus_in_word: 1
+  prefix_mismatch: 213
+  stem_mismatch: 10860
+lemmas_with_conflicting_splits: 180351
+tables:
+  segmentations:
+    path: segmentations.tsv
+    rows: 4268462
+    bytes: 307481989
+    sha256: 5cc1804b745b19ff750a9788daebb170e50ea4ca95c336dc892f3bd9c5d4c33c
+    columns:
+    - word
+    - word_morphs
+    - base_lemma
+    - base_morphs
+    - relation
+    - affix_type
+    sample_file:
+      path: sample_segmentations.tsv
+      rows: 6149
+      sha256: 7446de9070b3bbf4b539a8ba6ecc92f66674b52fc8a1f35158e4711fa8d07d39
+  alternations:
+    path: deferred/alternations.tsv
+    rows: 11116
+    bytes: 620184
+    sha256: d5759531942dbb217f6e16bb61584243c0c658b103fce0562294b9c03f27d11c
+    columns:
+    - word
+    - base_lemma
+    - relation
+    - morpheme
+    - affix_type
+    - reason
+    sample_file:
+      path: deferred/sample_alternations.tsv
+      rows: 2246
+      sha256: cbf68d031d1ebe582693121f0b7562b437e086eaa42a5f983cd648ce99e6d814
+  no_common_prefix:
+    path: deferred/no_common_prefix.tsv
+    rows: 587987
+    bytes: 38519606
+    sha256: bd89b7c7d6f4acce832850f4e6017636667065be71ee8bb3f659e606857d5049
+    columns:
+    - word
+    - base_lemma
+    - relation
+    - morpheme
+    - affix_type
+    - reason
+    sample_file:
+      path: deferred/sample_no_common_prefix.tsv
+      rows: 1920
+      sha256: f5e29e872552ce941bc3d28fafea689f6e593b2f9187fe860f7ae2fc908140c5
