@@ -52,7 +52,7 @@ Numery linii odnoszą się do commita `11001ae`.
 
 ### Testy do dopisania
 
-- [ ] Zły `id`, zepsuty YAML, brak katalogu, zły format SHA-256, nieudane
+- [x] Zły `id`, zepsuty YAML, brak katalogu, zły format SHA-256, nieudane
   pobranie nie zostawia pliku.
 
 ### Czego nie dodawać
@@ -103,7 +103,7 @@ Numery linii odnoszą się do commita `11001ae`.
 
 ### Testy do dopisania
 
-- [ ] CLI nie ma testów. Dodać: parsowanie podkomend, złe `--workers`
+- [x] CLI nie ma testów. Dodać: parsowanie podkomend, złe `--workers`
   i `--port`, brak danych wejściowych daje `error: ...` i kod 1.
 
 ### Czego nie dodawać
@@ -321,7 +321,7 @@ w sekcjach etapów 01 i 02.
 
 ### Testy
 
-- [ ] Testy nigdy nie dzielą pliku na więcej niż jeden fragment, bo fixture
+- [x] Testy nigdy nie dzielą pliku na więcej niż jeden fragment, bo fixture
   są mniejsze niż `_MIN_PARALLEL_BYTES` (4 MB). Dodać test
   `split_byte_ranges` z obniżonym progiem. Sam podział przeszedł 500
   losowych prób.
