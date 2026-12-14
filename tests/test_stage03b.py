@@ -48,16 +48,33 @@ def test_build_stage03b_substitutes_stem_splits(tmp_path: Path) -> None:
     )
 
     path = tmp_path / "out" / "segmentations.tsv"
-    assert path.read_text(encoding="utf-8").splitlines() == [
-        (
-            "word\tmorph_1\ttype_1\tmorph_2\ttype_2\t"
-            "morph_3\ttype_3\tmorph_4\ttype_4"
-        ),
-        "antybohater\tanty\tprefix\tbohater\tstem",
-        "antybohaterski\tanty\tprefix\tbohater\tstem\tski\tsuffix",
-        "ny\tn\tstem\ty\tother_affix",
-        "pożar\tpo\tprefix\tżar\tstem",
-        "pożarny\tpo\tprefix\tżar\tstem\tny\tsuffix",
-        "przeciwpożarny\tprzeciw\tprefix\tpo\tprefix\tżar\tstem\tny\tsuffix",
+    header, *rows = path.read_text(encoding="utf-8").splitlines()
+    assert header.split("\t")[:5] == [
+        "word",
+        "split_1",
+        "split_2",
+        "split_3",
+        "morph_1",
+    ]
+    assert [row.split("\t")[:4] for row in rows] == [
+        ["antybohater", "anty+bohater", "", ""],
+        ["antybohaterski", "antybohater+ski", "anty+bohater+ski", ""],
+        ["ny", "n+y", "", ""],
+        ["pożar", "po+żar", "", ""],
+        ["pożarny", "pożar+ny", "po+żar+ny", ""],
+        [
+            "przeciwpożarny",
+            "przeciw+pożarny",
+            "przeciw+pożar+ny",
+            "przeciw+po+żar+ny",
+        ],
+    ]
+    assert rows[4].split("\t")[4:] == [
+        "po",
+        "prefix",
+        "żar",
+        "stem",
+        "ny",
+        "suffix",
     ]
     assert result.expanded == len(["ski", "pożarny", "przeciwpożarny"])

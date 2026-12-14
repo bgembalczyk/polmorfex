@@ -5,7 +5,9 @@
 two split tables, so deferred splits are not used. Both tables end up in
 one list.
 
-Each row is the word followed by a (morph, type) pair per morph. The
+Each row is the word, then its split after each successive cut
+(``anty+kopernikowski``, ``anty+kopernik+owski``; empty cells when there
+are fewer), then a (morph, type) pair per morph of the last split. The
 types are ``prefix``, ``suffix``, ``stem`` and ``other_affix``: what a
 suffix cut leaves on the base word, such as the ``ać`` of
 ``abdykow+ać``, which no source names as a suffix of that word.
@@ -75,19 +77,24 @@ def load_suffixed(stage02_dir: Path) -> set[tuple[str, str]]:
 
 def expander(
     splits: Splits, suffixed: set[tuple[str, str]]
-) -> Callable[[str], Morphs]:
-    """Return a function splitting a word as far as ``splits`` allow."""
+) -> Callable[[str], tuple[Morphs, ...]]:
+    """Return a function giving a word's splits, each one cut finer."""
 
     @cache
-    def expand(word: str) -> Morphs:
+    def expand(word: str) -> tuple[Morphs, ...]:
         if word not in splits:
-            return ((word, "stem"),)
+            return ()
         affix_type, head, tail = splits[word]
-        # A stem is shorter than its word, so the recursion ends.
         if affix_type == "prefix":
-            return ((head, "prefix"), *expand(tail))
-        kind = "suffix" if (word, tail) in suffixed else "other_affix"
-        return (*expand(head), (tail, kind))
+            affix, rest = (head, "prefix"), tail
+        else:
+            kind = "suffix" if (word, tail) in suffixed else "other_affix"
+            affix, rest = (tail, kind), head
+        # A stem is shorter than its word, so the recursion ends.
+        inner = (((rest, "stem"),), *expand(rest))
+        if affix_type == "prefix":
+            return tuple((affix, *morphs) for morphs in inner)
+        return tuple((*morphs, affix) for morphs in inner)
 
     return expand
 
@@ -129,21 +136,26 @@ def build_stage03b(options: Stage03bOptions | None = None) -> Stage03bResult:
     sample: list[str] = []
     expanded = 0
     cuts_per_word: Counter[int] = Counter()
+    depth = max((len(expand(word)) for word in splits), default=0)
     for word in sorted(splits):
-        morphs = expand(word)
-        cuts_per_word[len(morphs) - 1] += 1
-        expanded += len(morphs) > 2  # noqa: PLR2004
-        row = "\t".join((word, *chain.from_iterable(morphs)))
+        steps = expand(word)
+        cuts_per_word[len(steps)] += 1
+        expanded += len(steps) > 1
+        history = [
+            _SEPARATOR.join(morph for morph, _ in morphs) for morphs in steps
+        ]
+        history += [""] * (depth - len(steps))
+        row = "\t".join((word, *history, *chain.from_iterable(steps[-1])))
         rows.append(row)
         if in_canary_sample(word, opts.sample_modulus):
             sample.append(row)
-    columns = ["word"]
-    for number in range(1, max(cuts_per_word, default=0) + 2):
+    columns = ["word", *(f"split_{number}" for number in range(1, depth + 1))]
+    for number in range(1, depth + 2):
         columns += [f"morph_{number}", f"type_{number}"]
     path = out / "segmentations.tsv"
     sample_path = out / "sample_segmentations.tsv"
-    # Rows are not padded: trailing tabs would be stripped from the
-    # committed sample by the whitespace hook.
+    # Morph pairs are not padded: the whitespace hook would strip the
+    # trailing tabs from the committed sample.
     write_tsv(path, columns, rows)
     write_tsv(sample_path, columns, sample)
 
