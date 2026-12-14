@@ -289,9 +289,9 @@ def _run(args: argparse.Namespace) -> None:
         verify_only=verify_only,
     )
 
-    for result in report:
+    for synced in report:
         sys.stdout.write(
-            f"{result.status}: {result.source_id}/{result.path}\n"
+            f"{synced.status}: {synced.source_id}/{synced.path}\n"
         )
         sys.stdout.flush()
 

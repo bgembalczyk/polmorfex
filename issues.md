@@ -4,7 +4,7 @@
 
 Numery linii odnoszą się do commita `11001ae`.
 
-### Błędy
+### Błędy (`sources.py`)
 
 - [x] `id: ../../esc` w manifeście wychodzi poza `downloads_dir`, bo kontrola
   ścieżki liczy bazę już z `source_id` (`:133-140`). Wymagać
@@ -21,7 +21,7 @@ Numery linii odnoszą się do commita `11001ae`.
   `re.fullmatch(r"[0-9a-f]{64}", ...)`.
 - [x] `urlopen` bez `timeout` może wisieć bez końca (`:170`).
 
-### Reużywalność i podział
+### Reużywalność i podział (`sources.py`)
 
 - [ ] Etapy omijają manifesty: `stages/common.py`
   i `stages/stage02_word_relations.py` mają na sztywno nazwy plików
@@ -35,14 +35,14 @@ Numery linii odnoszą się do commita `11001ae`.
 - [ ] Opcjonalnie, gdy moduł urośnie: podział na `manifest.py` (model
   i parsowanie) oraz `fetch.py` (sieć i weryfikacja).
 
-### Współczesny Python
+### Współczesny Python (`sources.py`)
 
 - [x] `type StorageMode = Literal["git", "external"]` (PEP 695) albo `StrEnum`.
 - [x] `hashlib.file_digest(handle, "sha256")` zamiast własnej pętli.
 - [x] `shutil.copyfileobj(response, output)` zamiast pętli w `download_file`.
 - [x] `urlopen(url, timeout=60)` bez osobnego `Request` (jeden `noqa` mniej).
 
-### Drobne
+### Drobne (`sources.py`)
 
 - [x] Plik z cache jest hashowany dwa razy (`:228-229`). Sprawdzić rozmiar,
   potem hashować raz.
@@ -50,12 +50,12 @@ Numery linii odnoszą się do commita `11001ae`.
   zawężeniu typu.
 - [x] `except Exception` nie sprząta `.part` po Ctrl-C.
 
-### Testy do dopisania
+### Testy do dopisania (`sources.py`)
 
 - [x] Zły `id`, zepsuty YAML, brak katalogu, zły format SHA-256, nieudane
   pobranie nie zostawia pliku.
 
-### Czego nie dodawać
+### Czego nie dodawać (`sources.py`)
 
 Pydantic, `Protocol` dla downloadera, hierarchii klas. Ręczna walidacja
 wystarczy po dokręceniu.
@@ -64,7 +64,7 @@ wystarczy po dokręceniu.
 
 Numery linii odnoszą się do commita `11001ae`.
 
-### Błędy
+### Błędy (`__init__.py`)
 
 - [x] Błędy etapów kończą się tracebackiem (`stage01`, `stage02`, `graphs`);
   `SourceError` jest łapany tylko dla `fetch` i `verify` (`:221-280`). Łapać
@@ -77,7 +77,7 @@ Numery linii odnoszą się do commita `11001ae`.
 - [x] `verify --sources-dir <nieistniejący>` kończy się kodem 0 bez żadnego
   komunikatu. Przyczyna i poprawka w `sources.py` (sekcja wyżej).
 
-### Podział
+### Podział (`__init__.py`)
 
 - [ ] `__init__.py` to całe CLI i importuje wszystkie etapy, więc
   `import polmorfex.sources` ładuje też `networkx`, `rustworkx`, `ipysigma`
@@ -91,7 +91,7 @@ Numery linii odnoszą się do commita `11001ae`.
 - [ ] `_DEFAULT_SOURCES_DIR` i `_DEFAULT_DOWNLOADS_DIR` powielają stałe
   z `stages/common.py`. Zostawić jedną definicję w lekkim module.
 
-### Drobne
+### Drobne (`__init__.py`)
 
 - [ ] `--serve` i `--serve-only` powinny być w grupie wzajemnie wykluczającej.
 - [ ] `graph_res`, `res02`, `result`: ujednolicić nazwy.
@@ -101,12 +101,12 @@ Numery linii odnoszą się do commita `11001ae`.
 - [ ] Domyślne ścieżki są względne wobec katalogu roboczego. Napisać to
   w `--help`.
 
-### Testy do dopisania
+### Testy do dopisania (`__init__.py`)
 
 - [x] CLI nie ma testów. Dodać: parsowanie podkomend, złe `--workers`
   i `--port`, brak danych wejściowych daje `error: ...` i kod 1.
 
-### Czego nie dodawać
+### Czego nie dodawać (`__init__.py`)
 
 `click`, `typer`, klas komend, rejestru pluginów. `argparse` wystarczy.
 
@@ -114,7 +114,7 @@ Numery linii odnoszą się do commita `11001ae`.
 
 Numery linii odnoszą się do commita `11001ae`.
 
-### Błędy
+### Błędy (`stages/stage02_word_relations.py`)
 
 - [x] Rozpakowane `.jsonl` są dzielone przez `str.splitlines()` (`:227`),
   który tnie też na U+2028 wewnątrz napisu JSON. Ten sam rekord przechodzi
@@ -130,7 +130,7 @@ Numery linii odnoszą się do commita `11001ae`.
   lemat. Dla `rad`→`rad` i `rad`→`rada` druga para zostaje w `inflections`.
   Zachowanie bez zmian, utrwalone testem i komentarzem.
 
-### Wydajność (z lektury kodu, nie mierzone)
+### Wydajność (z lektury kodu, nie mierzone) (`stages/stage02_word_relations.py`)
 
 - [ ] `handle.read(end - start)` z `decode` i `splitlines` (`:176`, `:226`)
   trzyma w pamięci cały fragment w kilku kopiach; przy 1-3 procesach to cały
@@ -138,7 +138,7 @@ Numery linii odnoszą się do commita `11001ae`.
 - [ ] `lemmas.tsv` jest czytany dwa razy (`:988` i `_init_allowed_lemmas`),
   w każdym procesie ponownie.
 
-### Reużywalność
+### Reużywalność (`stages/stage02_word_relations.py`)
 
 - [ ] Parsery źródeł i `_build_tasks` są napisane drugi raz względem
   `common.py`. Wydzielić `stages/readers.py`: po jednej funkcji na format,
@@ -156,7 +156,7 @@ Numery linii odnoszą się do commita `11001ae`.
   Jedna `write_table(path, columns, rows)` i jedna funkcja opisu pliku
   (`bytes`, `sha256`, `rows`).
 
-### Podział i typy
+### Podział i typy (`stages/stage02_word_relations.py`)
 
 - [ ] Plik ma 1159 linii. Po wydzieleniu czytników podzielić resztę na
   zbieranie, partycjonowanie i zapis.
@@ -175,13 +175,13 @@ Numery linii odnoszą się do commita `11001ae`.
 - [ ] `main()` i `__main__` (`:1134-1159`) powielają wypisywanie z CLI.
   Usunąć.
 
-### Kolejność prac
+### Kolejność prac (`stages/stage02_word_relations.py`)
 
 1. Test zgodności: skróty SHA-256 wszystkich plików wyjściowych na fixture.
 2. Poprawki błędów.
 3. `readers.py`, potem wspólny zapis, na końcu podział pliku.
 
-### Czego nie dodawać
+### Czego nie dodawać (`stages/stage02_word_relations.py`)
 
 pandas, polars, klas bazowych czytników ani rejestru pluginów.
 
@@ -189,7 +189,7 @@ pandas, polars, klas bazowych czytników ani rejestru pluginów.
 
 Numery linii odnoszą się do commita `11001ae`.
 
-### Błędy
+### Błędy (`stages/stage02_graphs.py`)
 
 - [x] `--word` jest po cichu ignorowane, gdy lemat słowa nie należy do
   szkieletu ani do `top_paradigms`. Trafia do `expanded` (`:391-397`), ale
@@ -202,7 +202,7 @@ Numery linii odnoszą się do commita `11001ae`.
   `expand_multilevel=-1` działa jak `[:-1]`, czyli „wszystkie bez
   ostatniego” (`:399`, `:405`).
 
-### Wydajność
+### Wydajność (`stages/stage02_graphs.py`)
 
 - [ ] `_cycle_edges_rx` (`:149-157`) wylicza wszystkie cykle proste, co jest
   wykładnicze (graf pełny: 9 węzłów 0,18 s, 11 węzłów 18,5 s; to najgorszy
@@ -216,7 +216,7 @@ Numery linii odnoszą się do commita `11001ae`.
 - [ ] `inflections.tsv` jest czytany 3-4 razy. Połączyć przebieg dla
   `focus_words` ze zbieraniem form (nie mierzone).
 
-### Ograniczenia
+### Ograniczenia (`stages/stage02_graphs.py`)
 
 - [ ] HTML pobiera `require.js` i `html-manager@^1.0.1` (wersja nieprzypięta)
   z CDN, więc wymaga internetu. Rozważyć serwowanie ich lokalnie, jak
@@ -224,7 +224,7 @@ Numery linii odnoszą się do commita `11001ae`.
 - [ ] Graf derywacji pomija pary z `ambiguous.tsv` i `deferred/`, a graf
   fleksji pary wielolematowe. Opisać to lub dodać.
 
-### Reużywalność i podział
+### Reużywalność i podział (`stages/stage02_graphs.py`)
 
 - [ ] Kolumny są czytane pozycyjnie, a nagłówek pomijany bez sprawdzenia.
   `_SOURCE_SHORT` (`meta`) to osobne nazewnictwo źródeł. Brać nazwy z kolumn
@@ -239,13 +239,13 @@ Numery linii odnoszą się do commita `11001ae`.
   katalogu (propozycja atomowego zapisu) by go usunęła.
 - [ ] Drobne: POS węzła zależy od kolejności wierszy (`:125-134`).
 
-### Kolejność prac
+### Kolejność prac (`stages/stage02_graphs.py`)
 
 1. Test i poprawka `--word`.
 2. Silnie spójne składowe zamiast wyliczania cykli.
 3. Parsowanie po nagłówku, wspólna funkcja `Sigma`, wydzielenie serwera.
 
-### Czego nie dodawać
+### Czego nie dodawać (`stages/stage02_graphs.py`)
 
 Własnej abstrakcji nad bibliotekami grafów, zmiany biblioteki wizualizacji,
 budowania JS.
@@ -255,7 +255,7 @@ budowania JS.
 Numery linii odnoszą się do commita `11001ae`. Sam plik (63 linie) jest
 czytelny; błędów w nim nie znaleziono.
 
-### Do poprawy w pliku
+### Do poprawy w pliku (`stages/stage01_base_lemmas.py`)
 
 - [ ] `main()` i `__main__` (`:48-63`) powielają wypisywanie z CLI. Usunąć,
   jak w etapie 02.
@@ -266,7 +266,7 @@ czytelny; błędów w nim nie znaleziono.
 - [ ] `build_stage01` bierze pięć osobnych argumentów, a etapy 02 i grafy
   klasę opcji. Ujednolicić.
 
-### Zbędna ogólność w `common.py`
+### Zbędna ogólność w `common.py` (`stages/stage01_base_lemmas.py`)
 
 Etap 01 to jedyny użytkownik `build_vocabulary_stage`, więc poniższe jest
 nieużywane w `src` i `tests`:
@@ -279,7 +279,7 @@ nieużywane w `src` i `tests`:
 Usunąć przed wydzieleniem `stages/readers.py`; czytniki i tak mają zwracać
 `(forma, lemat)`.
 
-### Czego nie dodawać
+### Czego nie dodawać (`stages/stage01_base_lemmas.py`)
 
 Klasy bazowej etapu ani rejestru etapów.
 
@@ -289,7 +289,7 @@ Numery linii odnoszą się do commita `11001ae`. Duplikaty parserów,
 `compute_sha256`, `_format_sources`, U+2028 i zbędna ogólność są opisane
 w sekcjach etapów 01 i 02.
 
-### Błędy i kruchość
+### Błędy i kruchość (`stages/common.py`)
 
 - [x] `load_stage_tsv` (`:593-622`) nie sprawdza nagłówka. Plik z kolumnami
   `x`, `y` daje po cichu `{'foo': 0}`; za krótki wiersz daje `IndexError`.
@@ -300,7 +300,7 @@ w sekcjach etapów 01 i 02.
   02. Przerwany przebieg nie zostawia już `SUMMARY.yaml`; tabele nadal mogą
   być wymieszane.
 
-### Nazwy i maski źródeł
+### Nazwy i maski źródeł (`stages/common.py`)
 
 - [ ] Kolumna nazywa się `in_metamorphosis`, a źródło
   `unisegments_metamorphosis`, więc „fallback” (`:610-614`) jest w praktyce
@@ -312,26 +312,26 @@ w sekcjach etapów 01 i 02.
 - [ ] `_mask_label` (`:489`) i `_format_sources` (`:502`) robią niemal to
   samo z innym separatorem i kolejnością.
 
-### Wydajność i współczesny Python (z lektury kodu, nie mierzone)
+### Wydajność i współczesny Python (z lektury kodu, nie mierzone) (`stages/common.py`)
 
 - [ ] `list(pool.map(...))` (`:486`) i `exact_seen` trzymają naraz wszystkie
   zbiory z procesów. Scalać wyniki z iteratora, bez `list`.
 - [ ] `os.process_cpu_count()` zamiast `os.cpu_count()` (`:784`); liczbę
   procesów ustalać w jednym miejscu dla obu etapów.
 
-### Testy
+### Testy (`stages/common.py`)
 
 - [x] Testy nigdy nie dzielą pliku na więcej niż jeden fragment, bo fixture
   są mniejsze niż `_MIN_PARALLEL_BYTES` (4 MB). Dodać test
   `split_byte_ranges` z obniżonym progiem. Sam podział przeszedł 500
   losowych prób.
 
-### Podział
+### Podział (`stages/common.py`)
 
 - [ ] Rozdzielić na: `sources_flags.py` (`IntFlag`), `filters.py`,
   `sampling.py`, `readers.py` (parsery i podział na fragmenty),
   `output.py` (zapis TSV, `removed/`, `SUMMARY.yaml`).
 
-### Czego nie dodawać
+### Czego nie dodawać (`stages/common.py`)
 
 pandas, klas bazowych, rejestru filtrów. `FilterRule` z funkcją wystarczy.
