@@ -108,3 +108,67 @@ Numery linii odnoszą się do commita `11001ae`.
 ### Czego nie dodawać
 
 `click`, `typer`, klas komend, rejestru pluginów. `argparse` wystarczy.
+
+## `stages/stage02_word_relations.py` — przegląd kodu (2026-12-14)
+
+Numery linii odnoszą się do commita `11001ae`.
+
+### Błędy
+
+- [ ] Rozpakowane `.jsonl` są dzielone przez `str.splitlines()` (`:227`),
+  który tnie też na U+2028 wewnątrz napisu JSON. Ten sam rekord przechodzi
+  z `.gz`, a z `.jsonl` daje `JSONDecodeError`. Dzielić tylko po `\n`. To samo
+  w `:177` i w `common.py` (`:262`, `:324`). Nie sprawdzono, czy U+2028
+  występuje w prawdziwych danych (brak ich w `data/downloads`).
+- [ ] Wyniki są zapisywane nieatomowo. Przerwany przebieg zostawia mieszankę
+  nowych i starych tabel oraz stary `SUMMARY.yaml`. Pisać do katalogu
+  tymczasowego i podmienić na końcu (albo najpierw usuwać `SUMMARY.yaml`).
+
+### Wydajność (z lektury kodu, nie mierzone)
+
+- [ ] `handle.read(end - start)` z `decode` i `splitlines` (`:176`, `:226`)
+  trzyma w pamięci cały fragment w kilku kopiach; przy 1-3 procesach to cały
+  plik `.tab`. Czytać linia po linii.
+- [ ] `lemmas.tsv` jest czytany dwa razy (`:988` i `_init_allowed_lemmas`),
+  w każdym procesie ponownie.
+
+### Reużywalność
+
+- [ ] Parsery źródeł i `_build_tasks` są napisane drugi raz względem
+  `common.py`. Wydzielić `stages/readers.py`: po jednej funkcji na format,
+  zwracającej `(forma, lemat)`, używanej przez etapy 01 i 02.
+- [ ] `_run_task` i krotki `tuple[object, ...]` z łańcuchem `isinstance`
+  (`:324-353`) są zbędne. Zadanie jako `functools.partial` funkcji modułowej
+  da się przekazać do procesu i nie gubi typów.
+- [ ] `_format_sources` (`:389`) jest identyczne w `common.py`,
+  a `in_pair_sample(w, l, m)` to `in_canary_sample(f"{w}\t{l}", m)`.
+- [ ] Filtrowanie i zapis `removed/` (`:429-497`) powiela
+  `common._apply_filters`.
+- [ ] Pięć funkcji zapisu tabel (`:512-884`) różni się głównie kolumnami.
+  Jedna `write_table(path, columns, rows)` i jedna funkcja opisu pliku
+  (`bytes`, `sha256`, `rows`).
+
+### Podział i typy
+
+- [ ] Plik ma 1159 linii. Po wydzieleniu czytników podzielić resztę na
+  zbieranie, partycjonowanie i zapis.
+- [ ] `DerivMeta` i `DeferredRow` jako `NamedTuple` zamiast `meta[0..3]`
+  i rozpakowania `_, _, _, _`.
+- [ ] `dict[str, object]` w opisach tabel wymusza `str(summary["sha256"])`
+  (`:1124-1128`). Użyć `TypedDict` lub dataclass.
+- [ ] `Stage02Result` ma 22 pola równoległe dla tabel. Zastąpić słownikiem
+  opisów tabel.
+- [ ] `build_stage02` (`:976-1131`) liczy, zapisuje i buduje `SUMMARY`.
+  Rozdzielić.
+- [ ] `main()` i `__main__` (`:1134-1159`) powielają wypisywanie z CLI.
+  Usunąć.
+
+### Kolejność prac
+
+1. Test zgodności: skróty SHA-256 wszystkich plików wyjściowych na fixture.
+2. Poprawki błędów.
+3. `readers.py`, potem wspólny zapis, na końcu podział pliku.
+
+### Czego nie dodawać
+
+pandas, polars, klas bazowych czytników ani rejestru pluginów.
