@@ -62,7 +62,7 @@ czyszczenia także `removed/<reguła>.tsv`).
   żadnego cięcia (np. `biec`), sama kolumna `word`. Z dwóch pierwszych list
   powstają [`prefixes.tsv`](data/stages/03a_segmentations/prefixes.tsv),
   [`suffixes.tsv`](data/stages/03a_segmentations/suffixes.tsv) i
-  [`roots.tsv`](data/stages/03a_segmentations/roots.tsv) (`morph`, `words`:
+  [`stems.tsv`](data/stages/03a_segmentations/stems.tsv) (`morph`, `words`:
   w ilu słowach występuje). Cięcia wynikają z podanego afiksu (`abdykow+anie`,
   `prze+biec`). Pary fleksyjne są na razie pominięte, bo bez podanego
   afiksu nie da się w nich wykryć oboczności.

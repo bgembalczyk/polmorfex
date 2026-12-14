@@ -11,7 +11,7 @@ combined, and a word with more than one cut is deferred:
 
 Prefix and suffix splits go to separate tables, chosen by the affix
 that made the cut. Words with no cut are listed separately as plain
-words. The prefixes, suffixes and roots of the two split tables are
+words. The prefixes, suffixes and stems of the two split tables are
 listed with the number of words each occurs in.
 """
 
@@ -41,7 +41,7 @@ DEFAULT_OUTPUT_DIR = Path("data/stages/03a_segmentations")
 _SEPARATOR = "+"
 _COLUMNS = ["word", "morphs"]
 _AFFIX_TYPES = ("prefix", "suffix")
-_MORPH_LISTS = ("prefixes", "suffixes", "roots")
+_MORPH_LISTS = ("prefixes", "suffixes", "stems")
 _DEFERRED_COLUMNS = [
     "word",
     "base_lemma",
@@ -217,9 +217,9 @@ def _sort_words(
                 head, tail = morphs.split(_SEPARATOR)
                 if affix_type == "prefix":
                     morph_counts["prefixes"][head] += 1
-                    morph_counts["roots"][tail] += 1
+                    morph_counts["stems"][tail] += 1
                 else:
-                    morph_counts["roots"][head] += 1
+                    morph_counts["stems"][head] += 1
                     morph_counts["suffixes"][tail] += 1
     return several, uncut
 

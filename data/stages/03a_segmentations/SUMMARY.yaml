@@ -86,8 +86,8 @@ tables:
     columns:
     - morph
     - words
-  roots:
-    path: roots.tsv
+  stems:
+    path: stems.tsv
     rows: 25862
     bytes: 278755
     sha256: ab18c9f04c5fe800cfe315ccb8bdb042425c7742edab5887f736bd0a31c86471
