@@ -70,7 +70,8 @@ Numery linii odnoszą się do commita `11001ae`.
   `SourceError` jest łapany tylko dla `fetch` i `verify` (`:221-280`). Łapać
   `SourceError`, `OSError` i `ValueError` w jednym miejscu w `main`.
 - [ ] `--workers -3` jest przyjmowane i po cichu zamieniane na 1. Dodać typ
-  `positive_int`.
+  `positive_int`. To samo dla `--top-paradigms` i `--expand-multilevel`
+  (patrz sekcja `stage02_graphs.py`).
 - [ ] `--port 99999` kończy się `OverflowError` z tracebackiem. Walidować
   zakres 0-65535.
 - [ ] `verify --sources-dir <nieistniejący>` kończy się kodem 0 bez żadnego
@@ -182,3 +183,68 @@ Numery linii odnoszą się do commita `11001ae`.
 ### Czego nie dodawać
 
 pandas, polars, klas bazowych czytników ani rejestru pluginów.
+
+## `stages/stage02_graphs.py` — przegląd kodu (2026-12-14)
+
+Numery linii odnoszą się do commita `11001ae`.
+
+### Błędy
+
+- [ ] `--word` jest po cichu ignorowane, gdy lemat słowa nie należy do
+  szkieletu ani do `top_paradigms`. Trafia do `expanded` (`:391-397`), ale
+  żadna pętla rysująca go nie obejmuje (`:523`, `:532`). Sprawdzone:
+  `--word domu` przy `top_paradigms=1`. Na prawdziwych danych (4,8 mln par,
+  120 paradygmatów) dotyczy to większości słów. Dopisać takie lematy do
+  `standalone_paradigms` poza limitem i ostrzegać, gdy słowa nie ma w TSV.
+  Test tego nie łapie, bo `dom` mieści się w top 10.
+- [ ] Ujemne `top_paradigms` usuwa wszystkie paradygmaty, a
+  `expand_multilevel=-1` działa jak `[:-1]`, czyli „wszystkie bez
+  ostatniego” (`:399`, `:405`).
+
+### Wydajność
+
+- [ ] `_cycle_edges_rx` (`:149-157`) wylicza wszystkie cykle proste, co jest
+  wykładnicze (graf pełny: 9 węzłów 0,18 s, 11 węzłów 18,5 s; to najgorszy
+  przypadek, nie obserwacja z danych). Krawędź leży na cyklu, gdy oba końce
+  są w tej samej silnie spójnej składowej:
+  `rx.strongly_connected_components`, koszt liniowy, ten sam wynik na 300
+  losowych grafach bez pętli własnych.
+- [ ] `lemma_to_comp` (`:387-389`) tworzy zbiór dla każdego węzła, więc koszt
+  rośnie kwadratowo ze składową (4000 węzłów: 0,35 s). Mapować węzeł na
+  indeks składowej.
+- [ ] `inflections.tsv` jest czytany 3-4 razy. Połączyć przebieg dla
+  `focus_words` ze zbieraniem form (nie mierzone).
+
+### Ograniczenia
+
+- [ ] HTML pobiera `require.js` i `html-manager@^1.0.1` (wersja nieprzypięta)
+  z CDN, więc wymaga internetu. Rozważyć serwowanie ich lokalnie, jak
+  `ipysigma.js`.
+- [ ] Graf derywacji pomija pary z `ambiguous.tsv` i `deferred/`, a graf
+  fleksji pary wielolematowe. Opisać to lub dodać.
+
+### Reużywalność i podział
+
+- [ ] Kolumny są czytane pozycyjnie, a nagłówek pomijany bez sprawdzenia.
+  `_SOURCE_SHORT` (`meta`) to osobne nazewnictwo źródeł. Brać nazwy z kolumn
+  `in_*` w nagłówku.
+- [ ] Dwa bloki `Sigma(...)` po ok. 25 linii i dwa razy `selected = next(...)`
+  zastąpić jedną funkcją z parametrami stylu.
+- [ ] Podzielić moduł: wczytywanie, układ, renderowanie, serwer HTTP. Po
+  wydzieleniu serwera `--serve-only` nie musi ładować `networkx`
+  i `rustworkx` (patrz sekcja `__init__.py`). Wypisywanie z
+  `serve_graphs_directory` przenieść do CLI.
+- [ ] `graphs/` leży w katalogu wyjściowym etapu 02. Podmiana całego
+  katalogu (propozycja atomowego zapisu) by go usunęła.
+- [ ] Drobne: POS węzła zależy od kolejności wierszy (`:125-134`).
+
+### Kolejność prac
+
+1. Test i poprawka `--word`.
+2. Silnie spójne składowe zamiast wyliczania cykli.
+3. Parsowanie po nagłówku, wspólna funkcja `Sigma`, wydzielenie serwera.
+
+### Czego nie dodawać
+
+Własnej abstrakcji nad bibliotekami grafów, zmiany biblioteki wizualizacji,
+budowania JS.
