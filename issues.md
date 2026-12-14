@@ -124,6 +124,8 @@ Numery linii odnoszą się do commita `11001ae`.
 - [x] Wyniki są zapisywane nieatomowo. Przerwany przebieg zostawia mieszankę
   nowych i starych tabel oraz stary `SUMMARY.yaml`. Pisać do katalogu
   tymczasowego i podmienić na końcu (albo najpierw usuwać `SUMMARY.yaml`).
+  Częściowo: przerwany przebieg nie zostawia już `SUMMARY.yaml`; tabele
+  nadal mogą być wymieszane.
 - [ ] Do ustalenia: czy para tożsamościowa liczy się do wielu lematów?
   `word_counts` (`:916`) pomija pary `word == lemma`, więc dla `rad`→`rad`
   i `rad`→`rada` pierwsza trafia do `identity_forms`, a druga do

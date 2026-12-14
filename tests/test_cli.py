@@ -54,3 +54,13 @@ def test_missing_input_is_reported_without_traceback(
 
     assert exit_info.value.code == 1
     assert capsys.readouterr().err.startswith("error: ")
+
+
+def test_non_integer_option_has_readable_error(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Argparse must not print the internal type function."""
+    with pytest.raises(SystemExit):
+        main(["stage01", "--workers", "abc"])
+
+    assert "invalid integer: 'abc'" in capsys.readouterr().err
