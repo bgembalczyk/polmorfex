@@ -290,9 +290,9 @@ w sekcjach etapów 01 i 02.
 
 ### Błędy i kruchość
 
-- [ ] `load_stage_tsv` (`:593-622`) nie sprawdza nagłówka. Plik z kolumnami
+- [x] `load_stage_tsv` (`:593-622`) nie sprawdza nagłówka. Plik z kolumnami
   `x`, `y` daje po cichu `{'foo': 0}`; za krótki wiersz daje `IndexError`.
-- [ ] Uszkodzony wiersz źródła daje `IndexError` bez nazwy pliku i numeru
+- [x] Uszkodzony wiersz źródła daje `IndexError` bez nazwy pliku i numeru
   linii (`parts[1]`, `:230`, `:268`, `:293`). Zgłaszać błąd z tym
   kontekstem.
 - [ ] Zapis wyników etapu 01 jest nieatomowy (`:681-756`), tak jak w etapie

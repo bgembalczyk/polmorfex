@@ -430,6 +430,14 @@ def _build_tasks(
 
 
 def _run_task(task: tuple[object, ...]) -> tuple[int, set[str]]:
+    try:
+        return _dispatch_task(task)
+    except (IndexError, KeyError, ValueError) as exc:
+        msg = f"Malformed input in task {task!r}: {exc!r}"
+        raise ValueError(msg) from exc
+
+
+def _dispatch_task(task: tuple[object, ...]) -> tuple[int, set[str]]:
     kind = task[0]
     if kind == "morphynet" and isinstance(task[1], Path):
         return _worker_morphynet(task[1])
@@ -621,8 +629,14 @@ def load_stage_tsv(tsv_path: Path) -> dict[str, int]:
             for idx, col in enumerate(header):
                 if col == "in_metamorphosis":
                     bit_cols.append((idx, BIT_METAMORPHOSIS))
-        for line in handle:
+        if not bit_cols:
+            msg = f"No in_<source> columns in header of {tsv_path}"
+            raise ValueError(msg)
+        for number, line in enumerate(handle, start=2):
             parts = line.rstrip("\r\n").split("\t")
+            if len(parts) != len(header):
+                msg = f"Malformed row at {tsv_path}:{number}"
+                raise ValueError(msg)
             mask = 0
             for idx, bit in bit_cols:
                 if parts[idx] == "1":

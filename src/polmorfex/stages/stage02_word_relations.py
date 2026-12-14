@@ -42,6 +42,7 @@ DEFAULT_IDENTITY_MODULUS = 100
 DEFAULT_MULTI_LEMMA_MODULUS = 150
 DEFAULT_DERIVATION_MODULUS = 20
 DEFAULT_AMBIGUOUS_MODULUS = 5
+_MORPHYNET_COLUMNS = 6
 
 type Pair = tuple[str, str]
 type DerivMeta = tuple[str, str, str, str]
@@ -323,6 +324,14 @@ def _build_tasks(
 
 
 def _run_task(task: tuple[object, ...]) -> WorkerOutput:
+    try:
+        return _dispatch_task(task)
+    except (IndexError, KeyError, ValueError) as exc:
+        msg = f"Malformed input in task {task!r}: {exc!r}"
+        raise ValueError(msg) from exc
+
+
+def _dispatch_task(task: tuple[object, ...]) -> WorkerOutput:
     allowed = _WORKER_STATE["allowed"]
     kind = task[0]
     if kind == "metamorphosis" and isinstance(task[1], Path):
@@ -362,8 +371,12 @@ def _load_morphynet_derivations(
     rejected: dict[Pair, int] = {}
     tsv_path = sources_dir / "morphynet" / "pol.derivational.v1.tsv"
     with tsv_path.open("r", encoding="utf-8") as handle:
-        for line in handle:
-            sw, tw, sp, tp, morph, atype = line.rstrip("\r\n").split("\t")
+        for number, line in enumerate(handle, start=1):
+            parts = line.rstrip("\r\n").split("\t")
+            if len(parts) != _MORPHYNET_COLUMNS:
+                msg = f"Malformed row at {tsv_path}:{number}"
+                raise ValueError(msg)
+            sw, tw, sp, tp, morph, atype = parts
             source_lemma = sw.strip().lower()
             target_lemma = tw.strip().lower()
             if not target_lemma or not is_word(target_lemma):
