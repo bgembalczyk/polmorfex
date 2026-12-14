@@ -54,3 +54,16 @@ def test_broken_source_row_names_the_file(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match=r"broken\.tab"):
         common._run_task(task)  # noqa: SLF001
+
+
+def test_identity_pair_does_not_make_word_ambiguous() -> None:
+    """Only non-identity pairs count towards multi-lemma deferral."""
+    pairs = {("rad", "rad"): 4, ("rad", "rada"): 4}
+
+    part = stage02_word_relations._partition_relations(  # noqa: SLF001
+        pairs, {}
+    )
+
+    assert part.inflections == {("rad", "rada"): 4}
+    assert part.identity_forms == {"rad": 4}
+    assert not part.deferred_multi_lemma_infl

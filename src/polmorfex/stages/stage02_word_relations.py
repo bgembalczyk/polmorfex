@@ -927,6 +927,8 @@ def _partition_relations(
         else:
             non_identity_infl[pair] = mask
 
+    # Identity pairs deliberately do not count as a second lemma:
+    # "rad" -> "rada" stays unambiguous next to "rad" -> "rad".
     word_counts = Counter(word for word, _ in non_identity_infl)
     only_infl: dict[Pair, int] = {}
     multi_lemma_infl: dict[Pair, int] = {}

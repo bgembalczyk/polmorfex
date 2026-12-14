@@ -126,10 +126,9 @@ Numery linii odnoszą się do commita `11001ae`.
   tymczasowego i podmienić na końcu (albo najpierw usuwać `SUMMARY.yaml`).
   Częściowo: przerwany przebieg nie zostawia już `SUMMARY.yaml`; tabele
   nadal mogą być wymieszane.
-- [ ] Do ustalenia: czy para tożsamościowa liczy się do wielu lematów?
-  `word_counts` (`:916`) pomija pary `word == lemma`, więc dla `rad`→`rad`
-  i `rad`→`rada` pierwsza trafia do `identity_forms`, a druga do
-  `inflections` jako jednoznaczna (sprawdzone na `_partition_relations`).
+- [x] Ustalone (2026-12-14): para tożsamościowa nie liczy się jako drugi
+  lemat. Dla `rad`→`rad` i `rad`→`rada` druga para zostaje w `inflections`.
+  Zachowanie bez zmian, utrwalone testem i komentarzem.
 
 ### Wydajność (z lektury kodu, nie mierzone)
 
