@@ -123,6 +123,10 @@ Numery linii odnoszą się do commita `11001ae`.
 - [ ] Wyniki są zapisywane nieatomowo. Przerwany przebieg zostawia mieszankę
   nowych i starych tabel oraz stary `SUMMARY.yaml`. Pisać do katalogu
   tymczasowego i podmienić na końcu (albo najpierw usuwać `SUMMARY.yaml`).
+- [ ] Do ustalenia: czy para tożsamościowa liczy się do wielu lematów?
+  `word_counts` (`:916`) pomija pary `word == lemma`, więc dla `rad`→`rad`
+  i `rad`→`rada` pierwsza trafia do `identity_forms`, a druga do
+  `inflections` jako jednoznaczna (sprawdzone na `_partition_relations`).
 
 ### Wydajność (z lektury kodu, nie mierzone)
 
@@ -139,7 +143,9 @@ Numery linii odnoszą się do commita `11001ae`.
   zwracającej `(forma, lemat)`, używanej przez etapy 01 i 02.
 - [ ] `_run_task` i krotki `tuple[object, ...]` z łańcuchem `isinstance`
   (`:324-353`) są zbędne. Zadanie jako `functools.partial` funkcji modułowej
-  da się przekazać do procesu i nie gubi typów.
+  da się przekazać do procesu i nie gubi typów. Nie wiązać w nim `allowed`,
+  bo zbiór lematów byłby serializowany dla każdego zadania: zostawić
+  `initializer` i przekazywać `allowed` przy wywołaniu w procesie.
 - [ ] `_format_sources` (`:389`) jest identyczne w `common.py`,
   a `in_pair_sample(w, l, m)` to `in_canary_sample(f"{w}\t{l}", m)`.
 - [ ] Filtrowanie i zapis `removed/` (`:429-497`) powiela
@@ -156,8 +162,12 @@ Numery linii odnoszą się do commita `11001ae`.
   i rozpakowania `_, _, _, _`.
 - [ ] `dict[str, object]` w opisach tabel wymusza `str(summary["sha256"])`
   (`:1124-1128`). Użyć `TypedDict` lub dataclass.
-- [ ] `Stage02Result` ma 22 pola równoległe dla tabel. Zastąpić słownikiem
-  opisów tabel.
+- [ ] `Stage02Result` ma 22 pola. Wprowadzić dataclass `TableInfo` (`path`,
+  `rows`, `sha256`) i po jednym typowanym polu na tabelę. Zmienia to CLI
+  i testy.
+- [ ] Przed zmianą nazw uwzględnić zależności: `stage02_graphs.py` importuje
+  `DEFAULT_OUTPUT_DIR`, a testy `Stage02Options`, `build_stage02`
+  i `in_pair_sample`.
 - [ ] `build_stage02` (`:976-1131`) liczy, zapisuje i buduje `SUMMARY`.
   Rozdzielić.
 - [ ] `main()` i `__main__` (`:1134-1159`) powielają wypisywanie z CLI.
