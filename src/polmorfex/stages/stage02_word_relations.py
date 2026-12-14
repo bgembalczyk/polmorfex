@@ -1,10 +1,8 @@
 """Stage 02: build inflection, derivation, and ambiguous pair tables."""
 
 import gzip
-import hashlib
 import json
 import os
-import sys
 import time
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
@@ -23,9 +21,10 @@ from polmorfex.stages.common import (
     DEFAULT_DOWNLOADS_DIR,
     DEFAULT_MAX_REMOVED_ROWS,
     DEFAULT_SOURCES_DIR,
-    SOURCE_BITS,
+    LEMMAS_FILENAME,
     STANDARD_FILTERS,
     find_tab_data_offset,
+    format_sources,
     in_canary_sample,
     is_word,
     load_stage_tsv,
@@ -129,11 +128,7 @@ class _PairAccumulator:
 
 def in_pair_sample(word: str, base_lemma: str, modulus: int) -> bool:
     """Return True if ``(word, base_lemma)`` is in the canary sample."""
-    if modulus <= 1:
-        return True
-    key = f"{word.lower()}\t{base_lemma.lower()}".encode()
-    digest = hashlib.blake2b(key, digest_size=8).digest()
-    return int.from_bytes(digest, "big") % modulus == 0
+    return in_canary_sample(f"{word}\t{base_lemma}", modulus)
 
 
 def _init_allowed_lemmas(stage01_lemmas_path: Path) -> None:
@@ -400,10 +395,6 @@ def _load_morphynet_derivations(
     return kept, rejected
 
 
-def _format_sources(mask: int) -> str:
-    return ",".join(sorted(name for name, bit in SOURCE_BITS if mask & bit))
-
-
 def _format_deriv_meta(metas: set[DerivMeta]) -> tuple[str, str, str, str]:
     ordered = sorted(metas)
     morphemes = ",".join(dict.fromkeys(m[0] for m in ordered))
@@ -497,7 +488,7 @@ def _write_removed_logs(
         with out_path.open("w", encoding="utf-8", newline="\n") as out:
             out.write("word\tbase_lemma\tsources\n")
             for (word, lemma), mask in written:
-                out.write(f"{word}\t{lemma}\t{_format_sources(mask)}\n")
+                out.write(f"{word}\t{lemma}\t{format_sources(mask)}\n")
         summaries.append(
             {
                 "name": name,
@@ -551,7 +542,7 @@ def _write_inflection_tsv(
                 f"{count}\n"
             )
             if in_pair_sample(word, lemma, sample_modulus):
-                sample_out.write(f"{word}\t{lemma}\t{_format_sources(mask)}\n")
+                sample_out.write(f"{word}\t{lemma}\t{format_sources(mask)}\n")
                 sample_rows += 1
     return per_source, sample_rows
 
@@ -687,7 +678,7 @@ def _write_identity_forms_table(
                 f"{count}\n"
             )
             if in_canary_sample(word, sample_modulus):
-                sample_out.write(f"{word}\t{_format_sources(mask)}\n")
+                sample_out.write(f"{word}\t{format_sources(mask)}\n")
                 sample_rows += 1
 
     return {
@@ -743,7 +734,7 @@ def _write_derivations_table(
             morph, atype, src_pos, tgt_pos = _format_deriv_meta(metas)
             row = (
                 f"{word}\t{lemma}\t{morph}\t{atype}\t"
-                f"{src_pos}\t{tgt_pos}\t{_format_sources(mask)}\n"
+                f"{src_pos}\t{tgt_pos}\t{format_sources(mask)}\n"
             )
             data_out.write(row)
             if in_pair_sample(word, lemma, sample_modulus):
@@ -803,8 +794,8 @@ def _write_ambiguous_table(
             morph, atype, src_pos, tgt_pos = _format_deriv_meta(metas)
             row = (
                 f"{word}\t{lemma}\t{morph}\t{atype}\t{src_pos}\t{tgt_pos}\t"
-                f"{_format_sources(infl_mask)}\t"
-                f"{_format_sources(deriv_mask)}\n"
+                f"{format_sources(infl_mask)}\t"
+                f"{format_sources(deriv_mask)}\n"
             )
             data_out.write(row)
             if in_pair_sample(word, lemma, sample_modulus):
@@ -878,8 +869,8 @@ def _write_deferred_file(
             morph, atype, src_pos, tgt_pos = _format_deriv_meta(metas)
             out.write(
                 f"{word}\t{lemma}\t{origin}\t{morph}\t{atype}\t"
-                f"{src_pos}\t{tgt_pos}\t{_format_sources(infl_mask)}\t"
-                f"{_format_sources(deriv_mask)}\n"
+                f"{src_pos}\t{tgt_pos}\t{format_sources(infl_mask)}\t"
+                f"{format_sources(deriv_mask)}\n"
             )
 
     return {
@@ -1000,7 +991,7 @@ def build_stage02(
     worker_count = (
         max(1, workers) if workers is not None else max(1, os.cpu_count() or 1)
     )
-    stage01_path = opts.stage01_dir / "lemmas.tsv"
+    stage01_path = opts.stage01_dir / LEMMAS_FILENAME
     stage01_items = load_stage_tsv(stage01_path)
     allowed_lemmas = frozenset(stage01_items)
 
@@ -1148,31 +1139,3 @@ def build_stage02(
         elapsed_seconds=round(time.perf_counter() - t0, 2),
         workers=worker_count,
     )
-
-
-def main() -> None:
-    """Run Stage 02 builder with default repository paths."""
-    result = build_stage02()
-    sys.stdout.write(
-        f"Stage 02 complete in {result.elapsed_seconds:.2f}s "
-        f"({result.workers} workers):\n"
-        f"  inflections:          {result.inflection_pairs} -> "
-        f"{result.inflections_path}\n"
-        f"  identity_forms:       {result.identity_forms} -> "
-        f"{result.identity_forms_path}\n"
-        f"  derivations:          {result.derivation_pairs} -> "
-        f"{result.derivations_path}\n"
-        f"  ambiguous:            {result.ambiguous_pairs} -> "
-        f"{result.ambiguous_path}\n"
-        f"  deferred morphemes:   {result.deferred_conflicting_morphemes} -> "
-        f"{result.deferred_morphemes_path}\n"
-        f"  deferred pos:         {result.deferred_conflicting_pos} -> "
-        f"{result.deferred_pos_path}\n"
-        f"  deferred multi-lemma: {result.deferred_multi_lemma_inflections} "
-        f"-> {result.deferred_multi_lemma_path}\n"
-        f"  summary:              {result.summary_path}\n"
-    )
-
-
-if __name__ == "__main__":
-    main()

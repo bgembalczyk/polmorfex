@@ -35,6 +35,7 @@ SOURCE_BITS: tuple[tuple[str, int], ...] = (
 
 _MIN_PARALLEL_BYTES = 4 * 1024 * 1024
 DEFAULT_MAX_REMOVED_ROWS = 5000
+LEMMAS_FILENAME = "lemmas.tsv"
 
 DEFAULT_SOURCES_DIR = Path("data/sources")
 DEFAULT_DOWNLOADS_DIR = Path("data/downloads")
@@ -437,12 +438,14 @@ def _collect_items(
         return _merge_results(list(pool.map(_run_task, tasks)))
 
 
-def _mask_label(mask: int) -> str:
-    return "+".join(name for name, bit in SOURCE_BITS if mask & bit)
+def source_names(mask: int) -> list[str]:
+    """Return names of the sources set in ``mask``, in bit order."""
+    return [name for name, bit in SOURCE_BITS if mask & bit]
 
 
-def _format_sources(mask: int) -> str:
-    return ",".join(sorted(name for name, bit in SOURCE_BITS if mask & bit))
+def format_sources(mask: int) -> str:
+    """Format ``mask`` as the value of a ``sources`` column."""
+    return ",".join(sorted(source_names(mask)))
 
 
 def _format_row(item: str, mask: int) -> str:
@@ -459,7 +462,7 @@ def _format_row(item: str, mask: int) -> str:
 
 
 def _format_compact_row(item: str, mask: int) -> str:
-    return f"{item}\t{_format_sources(mask)}\n"
+    return f"{item}\t{format_sources(mask)}\n"
 
 
 def _apply_filters(
@@ -663,7 +666,7 @@ def write_stage_outputs(
             str(k): by_source_count[k] for k in sorted(by_source_count)
         },
         "by_source_combination": {
-            _mask_label(mask): count
+            "+".join(source_names(mask)): count
             for mask, count in by_combination.most_common()
         },
     }

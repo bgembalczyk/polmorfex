@@ -148,7 +148,7 @@ Numery linii odnoszą się do commita `11001ae`.
   da się przekazać do procesu i nie gubi typów. Nie wiązać w nim `allowed`,
   bo zbiór lematów byłby serializowany dla każdego zadania: zostawić
   `initializer` i przekazywać `allowed` przy wywołaniu w procesie.
-- [ ] `_format_sources` (`:389`) jest identyczne w `common.py`,
+- [x] `_format_sources` (`:389`) jest identyczne w `common.py`,
   a `in_pair_sample(w, l, m)` to `in_canary_sample(f"{w}\t{l}", m)`.
 - [ ] Filtrowanie i zapis `removed/` (`:429-497`) powiela
   `common._apply_filters`.
@@ -172,7 +172,7 @@ Numery linii odnoszą się do commita `11001ae`.
   i `in_pair_sample`.
 - [ ] `build_stage02` (`:976-1131`) liczy, zapisuje i buduje `SUMMARY`.
   Rozdzielić.
-- [ ] `main()` i `__main__` (`:1134-1159`) powielają wypisywanie z CLI.
+- [x] `main()` i `__main__` (`:1134-1159`) powielają wypisywanie z CLI.
   Usunąć.
 
 ### Kolejność prac (`stages/stage02_word_relations.py`)
@@ -257,11 +257,11 @@ czytelny; błędów w nim nie znaleziono.
 
 ### Do poprawy w pliku (`stages/stage01_base_lemmas.py`)
 
-- [ ] `main()` i `__main__` (`:48-63`) powielają wypisywanie z CLI. Usunąć,
+- [x] `main()` i `__main__` (`:48-63`) powielają wypisywanie z CLI. Usunąć,
   jak w etapie 02.
-- [ ] Nazwa `lemmas.tsv` (`:38`) jest powtórzona na sztywno w
+- [x] Nazwa `lemmas.tsv` (`:38`) jest powtórzona na sztywno w
   `stage02_word_relations.py` (`:987`). Wydzielić `LEMMAS_FILENAME`.
-- [ ] Opis (`:30-35`) ma na sztywno „all 5 imported Polish datasets” i trafia
+- [x] Opis (`:30-35`) ma na sztywno „all 5 imported Polish datasets” i trafia
   do `SUMMARY.yaml`. Liczbę brać z `len(SOURCE_BITS)`.
 - [ ] `build_stage01` bierze pięć osobnych argumentów, a etapy 02 i grafy
   klasę opcji. Ujednolicić.
@@ -309,7 +309,7 @@ w sekcjach etapów 01 i 02.
   Z niego generować nagłówki i wiersze (`:506-516`, `:646-654`).
 - [ ] Stage 02 używa z `load_stage_tsv` tylko kluczy i liczności (`:988`,
   `:1076` w `stage02_word_relations.py`), więc odczyt masek można usunąć.
-- [ ] `_mask_label` (`:489`) i `_format_sources` (`:502`) robią niemal to
+- [x] `_mask_label` (`:489`) i `_format_sources` (`:502`) robią niemal to
   samo z innym separatorem i kolejnością.
 
 ### Wydajność i współczesny Python (z lektury kodu, nie mierzone) (`stages/common.py`)
