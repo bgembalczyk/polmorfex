@@ -70,3 +70,27 @@ tables:
     sha256: 6ba83ddfd4aed8929c2ad7a625b0d8fb9bf85e7a3f5a7537411626d27d76c8a8
     columns:
     - word
+  prefixes:
+    path: prefixes.tsv
+    rows: 138
+    bytes: 1049
+    sha256: a7c665059e11555460350fcbca9daf38c40e91253c3eb89fd48b488a001a8f10
+    columns:
+    - morph
+    - words
+  suffixes:
+    path: suffixes.tsv
+    rows: 327
+    bytes: 2387
+    sha256: 4cfa03f6ebf92494275c9001c792b4261b1ee365013b6ee2a2582291d85da4c0
+    columns:
+    - morph
+    - words
+  roots:
+    path: roots.tsv
+    rows: 25862
+    bytes: 278755
+    sha256: ab18c9f04c5fe800cfe315ccb8bdb042425c7742edab5887f736bd0a31c86471
+    columns:
+    - morph
+    - words

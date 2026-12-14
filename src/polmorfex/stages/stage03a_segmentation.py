@@ -11,7 +11,8 @@ combined, and a word with more than one cut is deferred:
 
 Prefix and suffix splits go to separate tables, chosen by the affix
 that made the cut. Words with no cut are listed separately as plain
-words.
+words. The prefixes, suffixes and roots of the two split tables are
+listed with the number of words each occurs in.
 """
 
 import time
@@ -40,6 +41,7 @@ DEFAULT_OUTPUT_DIR = Path("data/stages/03a_segmentations")
 _SEPARATOR = "+"
 _COLUMNS = ["word", "morphs"]
 _AFFIX_TYPES = ("prefix", "suffix")
+_MORPH_LISTS = ("prefixes", "suffixes", "roots")
 _DEFERRED_COLUMNS = [
     "word",
     "base_lemma",
@@ -113,6 +115,7 @@ class Stage03aResult:
     deferred: dict[str, int]
     words_with_several_cuts: int
     words_with_no_cut: int
+    morphs: dict[str, int]
     elapsed_seconds: float
 
 
@@ -193,6 +196,7 @@ def _sort_words(
     cuts: dict[str, set[int]],
     cut_types: dict[str, set[str]],
     tables: dict[str, _Table],
+    morph_counts: dict[str, Counter[str]],
     sample_modulus: int,
 ) -> tuple[list[str], list[str]]:
     """Write words with one cut; return the rows with more or none."""
@@ -210,6 +214,13 @@ def _sort_words(
                     (word, morphs),
                     sampled=in_canary_sample(word, sample_modulus),
                 )
+                head, tail = morphs.split(_SEPARATOR)
+                if affix_type == "prefix":
+                    morph_counts["prefixes"][head] += 1
+                    morph_counts["roots"][tail] += 1
+                else:
+                    morph_counts["roots"][head] += 1
+                    morph_counts["suffixes"][tail] += 1
     return several, uncut
 
 
@@ -292,13 +303,26 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
                     if 0 < cut < len(word):
                         cut_types[word].add(pair.affix_type)
 
+        morph_counts: dict[str, Counter[str]] = {
+            name: Counter() for name in _MORPH_LISTS
+        }
         several, uncut = _sort_words(
-            cuts, cut_types, tables, opts.sample_modulus
+            cuts, cut_types, tables, morph_counts, opts.sample_modulus
         )
     several_path = out / "deferred" / "several_cuts.tsv"
     uncut_path = out / "no_cut.tsv"
     several_summary = _write_list(out, several_path, _COLUMNS, several)
     uncut_summary = _write_list(out, uncut_path, ["word"], uncut)
+
+    morph_summaries = {
+        name: _write_list(
+            out,
+            out / f"{name}.tsv",
+            ["morph", "words"],
+            [f"{morph}\t{words}" for morph, words in sorted(counts.items())],
+        )
+        for name, counts in morph_counts.items()
+    }
 
     summary = {
         "stage": "03a_segmentations",
@@ -321,6 +345,7 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
             "alternations": alternations.summary(out),
             "several_cuts": several_summary,
             "no_cut": uncut_summary,
+            **morph_summaries,
         },
     }
     summary_path.write_text(
@@ -337,5 +362,6 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
         deferred=dict(sorted(deferred.items())),
         words_with_several_cuts=len(several),
         words_with_no_cut=len(uncut),
+        morphs={name: len(counts) for name, counts in morph_counts.items()},
         elapsed_seconds=round(time.perf_counter() - t0, 2),
     )

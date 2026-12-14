@@ -151,6 +151,7 @@ def _cmd_stage03a(args: argparse.Namespace) -> None:
         f"{result.suffix_words} suffix, "
         f"{result.words_with_no_cut} uncut (deferred with several cuts: "
         f"{result.words_with_several_cuts})\n"
+        f"  morphs:     {result.morphs}\n"
         f"  pairs used: {result.segmented}\n"
         f"  deferred:  {result.deferred}\n"
         f"  -> {result.prefixes_path}\n"

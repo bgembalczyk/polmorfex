@@ -100,6 +100,17 @@ def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
         "word\tmorphs",
         "stereotypowy\tstereotyp+ow+y",
     ]
+    lists = {
+        name: (tmp_path / "out" / f"{name}.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()[1:]
+        for name in ("prefixes", "suffixes", "roots")
+    }
+    assert lists == {
+        "prefixes": ["prze\t1"],
+        "suffixes": ["anie\t1", "ać\t1", "ita\t1", "o\t1"],
+        "roots": ["aaron\t1", "abdykow\t2", "biec\t1", "stereotypow\t1"],
+    }
     assert result.segmented == {
         "derivation": 4,
         "ambiguous": 1,
