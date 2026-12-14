@@ -1,11 +1,14 @@
 """Tests for Stage 02 WebGL directed graphs (rustworkx + ipysigma)."""
 
+import http.client
+import threading
 from typing import TYPE_CHECKING
 
 from polmorfex.stages.stage02_graphs import (
     GraphBuildOptions,
     build_derivations_digraph,
     build_stage02_graphs,
+    create_graphs_server,
 )
 
 if TYPE_CHECKING:
@@ -103,3 +106,31 @@ def test_build_stage02_graphs_exports_ipysigma_webgl_html(
     assert "sigma" in infl_html.lower()
     assert "abaka" in infl_html
     assert "cycle" in infl_html
+
+
+def test_create_graphs_server_serves_exported_html(tmp_path: Path) -> None:
+    """Localhost HTTP server serves exported HTML graph files."""
+    expected_ok = 200
+    (tmp_path / "derivations_graph.html").write_text(
+        "<!doctype html><title>test</title>",
+        encoding="utf-8",
+    )
+
+    with create_graphs_server(tmp_path, port=0) as server:
+        port = int(server.server_address[1])
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+            try:
+                conn.request("GET", "/derivations_graph.html")
+                response = conn.getresponse()
+                body = response.read().decode("utf-8")
+            finally:
+                conn.close()
+        finally:
+            server.shutdown()
+            thread.join(timeout=5)
+
+    assert response.status == expected_ok
+    assert "<title>test</title>" in body

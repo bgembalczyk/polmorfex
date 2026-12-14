@@ -15,9 +15,11 @@ from polmorfex.stages.stage01_base_lemmas import (
 from polmorfex.stages.stage02_graphs import (
     DEFAULT_EXPAND_MULTILEVEL,
     DEFAULT_GRAPHS_DIR,
+    DEFAULT_SERVE_PORT,
     DEFAULT_TOP_PARADIGMS,
     GraphBuildOptions,
     build_stage02_graphs,
+    serve_graphs_directory,
 )
 from polmorfex.stages.stage02_word_relations import (
     DEFAULT_OUTPUT_DIR as STAGE02_OUTPUT_DIR,
@@ -154,7 +156,54 @@ def _build_parser() -> argparse.ArgumentParser:
         default=[],
         help="Ensure this word is expanded and highlighted on open.",
     )
+    graphs.add_argument(
+        "--serve",
+        action="store_true",
+        help="Start a local HTTP server after generating HTML graphs.",
+    )
+    graphs.add_argument(
+        "--serve-only",
+        action="store_true",
+        help="Serve existing HTML graphs from --output-dir without rebuild.",
+    )
+    graphs.add_argument(
+        "--port",
+        type=int,
+        default=DEFAULT_SERVE_PORT,
+        help="Localhost HTTP port used with --serve or --serve-only.",
+    )
     return parser
+
+
+def _run_graphs(args: argparse.Namespace) -> None:
+    if not args.serve_only:
+        graph_res = build_stage02_graphs(
+            GraphBuildOptions(
+                stage02_dir=args.stage02_dir,
+                output_dir=args.output_dir,
+                expand_multilevel=args.expand_multilevel,
+                top_paradigms=args.top_paradigms,
+                focus_words=tuple(args.words),
+            )
+        )
+        sys.stdout.write(
+            f"graphs complete in {graph_res.elapsed_seconds:.2f}s:\n"
+            f"  derivations ({graph_res.derivations_nodes} nodes / "
+            f"{graph_res.derivations_edges} edges / "
+            f"{graph_res.derivations_families} families) -> "
+            f"{graph_res.derivations_html}\n"
+            f"  inflections ({graph_res.inflections_nodes} nodes / "
+            f"{graph_res.inflections_edges} edges, "
+            f"{graph_res.inflections_multilevel_total} multi-level total) -> "
+            f"{graph_res.inflections_html}\n"
+        )
+    if args.serve or args.serve_only:
+        if not args.output_dir.is_dir():
+            sys.stderr.write(
+                f"error: graphs directory not found: {args.output_dir}\n"
+            )
+            raise SystemExit(1)
+        serve_graphs_directory(args.output_dir, port=args.port)
 
 
 def main(argv: Sequence[str] | None = None) -> None:
@@ -211,26 +260,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         return
 
     if args.command == "graphs":
-        graph_res = build_stage02_graphs(
-            GraphBuildOptions(
-                stage02_dir=args.stage02_dir,
-                output_dir=args.output_dir,
-                expand_multilevel=args.expand_multilevel,
-                top_paradigms=args.top_paradigms,
-                focus_words=tuple(args.words),
-            )
-        )
-        sys.stdout.write(
-            f"graphs complete in {graph_res.elapsed_seconds:.2f}s:\n"
-            f"  derivations ({graph_res.derivations_nodes} nodes / "
-            f"{graph_res.derivations_edges} edges / "
-            f"{graph_res.derivations_families} families) -> "
-            f"{graph_res.derivations_html}\n"
-            f"  inflections ({graph_res.inflections_nodes} nodes / "
-            f"{graph_res.inflections_edges} edges, "
-            f"{graph_res.inflections_multilevel_total} multi-level total) -> "
-            f"{graph_res.inflections_html}\n"
-        )
+        _run_graphs(args)
         return
 
     source_ids = set(args.sources) if args.sources else None

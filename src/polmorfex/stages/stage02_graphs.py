@@ -1,9 +1,12 @@
 """GPU-rendered WebGL directed graphs (rustworkx + ipysigma)."""
 
 import math
+import sys
 import time
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from typing import TYPE_CHECKING
 
 import networkx as nx
@@ -20,6 +23,8 @@ if TYPE_CHECKING:
 DEFAULT_GRAPHS_DIR = DEFAULT_STAGE02_DIR / "graphs"
 DEFAULT_EXPAND_MULTILEVEL = 120
 DEFAULT_TOP_PARADIGMS = 120
+DEFAULT_SERVE_HOST = "127.0.0.1"
+DEFAULT_SERVE_PORT = 8000
 
 _SOURCE_SHORT: tuple[str, ...] = ("meta", "sgjp", "polimorf", "nkjp1m")
 _MIN_MULTI_PARENTS = 2
@@ -585,3 +590,40 @@ def build_stage02_graphs(
         inflections_multilevel_total=i_multi,
         elapsed_seconds=round(time.perf_counter() - t0, 2),
     )
+
+
+def create_graphs_server(
+    directory: Path,
+    *,
+    host: str = DEFAULT_SERVE_HOST,
+    port: int = DEFAULT_SERVE_PORT,
+) -> ThreadingHTTPServer:
+    """Create a localhost HTTP server serving exported graph files."""
+    handler = partial(
+        SimpleHTTPRequestHandler,
+        directory=str(directory.resolve()),
+    )
+    return ThreadingHTTPServer((host, port), handler)
+
+
+def serve_graphs_directory(
+    directory: Path,
+    *,
+    host: str = DEFAULT_SERVE_HOST,
+    port: int = DEFAULT_SERVE_PORT,
+) -> None:
+    """Serve exported WebGL HTML graphs over localhost HTTP."""
+    with create_graphs_server(directory, host=host, port=port) as server:
+        actual_port = int(server.server_address[1])
+        base_url = f"http://{host}:{actual_port}"
+        sys.stdout.write(
+            f"Serving graphs from {directory.resolve()} at {base_url}/\n"
+            f"  derivations: {base_url}/derivations_graph.html\n"
+            f"  inflections: {base_url}/inflections_graph.html\n"
+            "Press Ctrl+C to stop.\n"
+        )
+        sys.stdout.flush()
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            sys.stdout.write("\nStopped graph server.\n")
