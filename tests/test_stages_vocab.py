@@ -8,7 +8,10 @@ import pytest
 import yaml
 
 from polmorfex.stages.common import in_canary_sample
-from polmorfex.stages.stage01_base_lemmas import build_stage01
+from polmorfex.stages.stage01_base_lemmas import (
+    Stage01Options,
+    build_stage01,
+)
 from polmorfex.stages.stage02_word_relations import (
     Stage02Options,
     build_stage02,
@@ -104,18 +107,22 @@ def test_stage01_collects_only_base_lemmas_and_matches_parallel(
     """Stage 01 collects only base lemmas and matches across workers."""
     sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
     res_seq = build_stage01(
-        sources_dir=sources_dir,
-        downloads_dir=downloads_dir,
-        output_dir=tmp_path / "out_seq",
-        sample_modulus=10,
-        workers=1,
+        Stage01Options(
+            sources_dir=sources_dir,
+            downloads_dir=downloads_dir,
+            output_dir=tmp_path / "out_seq",
+            sample_modulus=10,
+            workers=1,
+        )
     )
     res_par = build_stage01(
-        sources_dir=sources_dir,
-        downloads_dir=downloads_dir,
-        output_dir=tmp_path / "out_par",
-        sample_modulus=10,
-        workers=4,
+        Stage01Options(
+            sources_dir=sources_dir,
+            downloads_dir=downloads_dir,
+            output_dir=tmp_path / "out_par",
+            sample_modulus=10,
+            workers=4,
+        )
     )
 
     assert res_seq.data_sha256 == res_par.data_sha256
@@ -312,11 +319,13 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
     stage01_dir = tmp_path / "stage01"
     build_stage01(
-        sources_dir=sources_dir,
-        downloads_dir=downloads_dir,
-        output_dir=stage01_dir,
-        sample_modulus=10,
-        workers=1,
+        Stage01Options(
+            sources_dir=sources_dir,
+            downloads_dir=downloads_dir,
+            output_dir=stage01_dir,
+            sample_modulus=10,
+            workers=1,
+        )
     )
 
     res_seq = build_stage02(
@@ -330,8 +339,8 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
             multi_lemma_sample_modulus=1,
             derivation_sample_modulus=2,
             ambiguous_sample_modulus=1,
-        ),
-        workers=1,
+            workers=1,
+        )
     )
     res_par = build_stage02(
         Stage02Options(
@@ -344,8 +353,8 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
             multi_lemma_sample_modulus=1,
             derivation_sample_modulus=2,
             ambiguous_sample_modulus=1,
-        ),
-        workers=4,
+            workers=4,
+        )
     )
 
     assert res_seq.inflections_sha256 == res_par.inflections_sha256
@@ -459,10 +468,12 @@ def test_interrupted_build_leaves_no_stale_summary(
 
     def run_both() -> None:
         build_stage01(
-            sources_dir=sources_dir,
-            downloads_dir=downloads_dir,
-            output_dir=tmp_path / "s1",
-            workers=1,
+            Stage01Options(
+                sources_dir=sources_dir,
+                downloads_dir=downloads_dir,
+                output_dir=tmp_path / "s1",
+                workers=1,
+            )
         )
         build_stage02(
             Stage02Options(
@@ -470,8 +481,8 @@ def test_interrupted_build_leaves_no_stale_summary(
                 sources_dir=sources_dir,
                 downloads_dir=downloads_dir,
                 output_dir=tmp_path / "s2",
-            ),
-            workers=1,
+                workers=1,
+            )
         )
 
     def interrupt(*_: object) -> None:

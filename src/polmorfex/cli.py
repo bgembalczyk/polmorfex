@@ -1,0 +1,321 @@
+"""Command-line interface of polmorfex."""
+
+import argparse
+import sys
+from functools import partial
+from pathlib import Path
+from typing import TYPE_CHECKING
+
+from polmorfex.sources import SourceError, sync_sources
+from polmorfex.stages.common import (
+    DEFAULT_DOWNLOADS_DIR,
+    DEFAULT_SOURCES_DIR,
+)
+from polmorfex.stages.stage01_base_lemmas import (
+    DEFAULT_OUTPUT_DIR as STAGE01_OUTPUT_DIR,
+)
+from polmorfex.stages.stage01_base_lemmas import (
+    Stage01Options,
+    build_stage01,
+)
+from polmorfex.stages.stage02_graphs import (
+    DEFAULT_EXPAND_MULTILEVEL,
+    DEFAULT_GRAPHS_DIR,
+    DEFAULT_SERVE_PORT,
+    DEFAULT_TOP_PARADIGMS,
+    GraphBuildOptions,
+    build_stage02_graphs,
+    serve_graphs_directory,
+)
+from polmorfex.stages.stage02_word_relations import (
+    DEFAULT_OUTPUT_DIR as STAGE02_OUTPUT_DIR,
+)
+from polmorfex.stages.stage02_word_relations import (
+    Stage02Options,
+    build_stage02,
+)
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+
+    # argparse exposes no public name for the subparsers action.
+    type _Commands = argparse._SubParsersAction[  # noqa: SLF001
+        argparse.ArgumentParser
+    ]
+
+_MAX_PORT = 65535
+_PATHS_NOTE = "Default paths are relative to the current directory."
+
+
+def _int_in_range(value: str, low: int, high: int | None = None) -> int:
+    try:
+        number = int(value)
+    except ValueError:
+        msg = f"invalid integer: {value!r}"
+        raise argparse.ArgumentTypeError(msg) from None
+    if number < low or (high is not None and number > high):
+        msg = f"{number} is out of range"
+        raise argparse.ArgumentTypeError(msg)
+    return number
+
+
+_positive_int = partial(_int_in_range, low=1)
+_non_negative_int = partial(_int_in_range, low=0)
+_port = partial(_int_in_range, low=0, high=_MAX_PORT)
+
+
+def _cmd_sync(args: argparse.Namespace) -> None:
+    results = sync_sources(
+        args.sources_dir,
+        args.downloads_dir,
+        source_ids=set(args.sources) if args.sources else None,
+        verify_only=args.command == "verify",
+    )
+    for result in results:
+        sys.stdout.write(
+            f"{result.status}: {result.source_id}/{result.path}\n"
+        )
+        sys.stdout.flush()
+
+
+def _cmd_stage01(args: argparse.Namespace) -> None:
+    result = build_stage01(
+        Stage01Options(
+            sources_dir=args.sources_dir,
+            downloads_dir=args.downloads_dir,
+            output_dir=args.output_dir,
+            workers=args.workers,
+        )
+    )
+    sys.stdout.write(
+        f"stage01 complete in {result.elapsed_seconds:.2f}s "
+        f"({result.workers} workers): "
+        f"{result.total_unique} unique items "
+        f"(merged {result.case_variants_merged} case variants, "
+        f"removed {result.total_removed}) -> {result.data_path}\n"
+        f"Sample ({result.sample_rows} rows) -> {result.sample_path}\n"
+        f"Summary -> {result.summary_path}\n"
+    )
+
+
+def _cmd_stage02(args: argparse.Namespace) -> None:
+    result = build_stage02(
+        Stage02Options(
+            stage01_dir=args.stage01_dir,
+            sources_dir=args.sources_dir,
+            downloads_dir=args.downloads_dir,
+            output_dir=args.output_dir,
+            workers=args.workers,
+        )
+    )
+    sys.stdout.write(
+        f"stage02 complete in {result.elapsed_seconds:.2f}s "
+        f"({result.workers} workers):\n"
+        f"  inflections:        {result.inflection_pairs} -> "
+        f"{result.inflections_path}\n"
+        f"  identity_forms:     {result.identity_forms} -> "
+        f"{result.identity_forms_path}\n"
+        f"  derivations:        {result.derivation_pairs} -> "
+        f"{result.derivations_path}\n"
+        f"  ambiguous:          {result.ambiguous_pairs} -> "
+        f"{result.ambiguous_path}\n"
+        f"  deferred morphemes:   {result.deferred_conflicting_morphemes} "
+        f"-> {result.deferred_morphemes_path}\n"
+        f"  deferred pos:         {result.deferred_conflicting_pos} -> "
+        f"{result.deferred_pos_path}\n"
+        f"  deferred multi-lemma: "
+        f"{result.deferred_multi_lemma_inflections} -> "
+        f"{result.deferred_multi_lemma_path}\n"
+        f"  summary:              {result.summary_path}\n"
+    )
+
+
+def _cmd_graphs(args: argparse.Namespace) -> None:
+    if not args.serve_only:
+        result = build_stage02_graphs(
+            GraphBuildOptions(
+                stage02_dir=args.stage02_dir,
+                output_dir=args.output_dir,
+                expand_multilevel=args.expand_multilevel,
+                top_paradigms=args.top_paradigms,
+                focus_words=tuple(args.words),
+            )
+        )
+        sys.stdout.write(
+            f"graphs complete in {result.elapsed_seconds:.2f}s:\n"
+            f"  derivations ({result.derivations_nodes} nodes / "
+            f"{result.derivations_edges} edges / "
+            f"{result.derivations_families} families) -> "
+            f"{result.derivations_html}\n"
+            f"  inflections ({result.inflections_nodes} nodes / "
+            f"{result.inflections_edges} edges, "
+            f"{result.inflections_multilevel_total} multi-level total) -> "
+            f"{result.inflections_html}\n"
+        )
+    if args.serve or args.serve_only:
+        if not args.output_dir.is_dir():
+            msg = f"graphs directory not found: {args.output_dir}"
+            raise FileNotFoundError(msg)
+        serve_graphs_directory(args.output_dir, port=args.port)
+
+
+def _data_dirs_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument(
+        "--sources-dir",
+        type=Path,
+        default=DEFAULT_SOURCES_DIR,
+        help="Directory with committed sources and SOURCE.yaml manifests.",
+    )
+    parser.add_argument(
+        "--downloads-dir",
+        type=Path,
+        default=DEFAULT_DOWNLOADS_DIR,
+        help="Directory for externally downloaded source files.",
+    )
+    return parser
+
+
+def _stage_parser(default_output: Path) -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        add_help=False, parents=[_data_dirs_parser()]
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=default_output,
+        help="Output directory for stage artifacts.",
+    )
+    parser.add_argument(
+        "--workers",
+        type=_positive_int,
+        default=None,
+        help="Number of worker processes (defaults to all CPU cores).",
+    )
+    return parser
+
+
+def _add_graphs_command(subparsers: _Commands) -> None:
+    graphs = subparsers.add_parser(
+        "graphs",
+        help=(
+            "Export GPU-rendered WebGL directed graphs (rustworkx + "
+            "ipysigma / Sigma.js) for Stage 02 derivations and inflections."
+        ),
+        epilog=_PATHS_NOTE,
+    )
+    graphs.set_defaults(handler=_cmd_graphs)
+    graphs.add_argument(
+        "--stage02-dir",
+        type=Path,
+        default=STAGE02_OUTPUT_DIR,
+        help="Directory containing Stage 02 TSV tables.",
+    )
+    graphs.add_argument(
+        "--output-dir",
+        type=Path,
+        default=DEFAULT_GRAPHS_DIR,
+        help="Output directory for exported WebGL HTML graphs.",
+    )
+    graphs.add_argument(
+        "--expand-multilevel",
+        type=_non_negative_int,
+        default=DEFAULT_EXPAND_MULTILEVEL,
+        help="Number of top multi-level inflection components to expand.",
+    )
+    graphs.add_argument(
+        "--top-paradigms",
+        type=_non_negative_int,
+        default=DEFAULT_TOP_PARADIGMS,
+        help="Number of largest standalone paradigms to include.",
+    )
+    graphs.add_argument(
+        "--word",
+        action="append",
+        dest="words",
+        default=[],
+        help="Ensure this word is expanded and highlighted on open.",
+    )
+    serve = graphs.add_mutually_exclusive_group()
+    serve.add_argument(
+        "--serve",
+        action="store_true",
+        help="Start a local HTTP server after generating HTML graphs.",
+    )
+    serve.add_argument(
+        "--serve-only",
+        action="store_true",
+        help="Serve existing HTML graphs from --output-dir without rebuild.",
+    )
+    graphs.add_argument(
+        "--port",
+        type=_port,
+        default=DEFAULT_SERVE_PORT,
+        help="Localhost HTTP port used with --serve or --serve-only.",
+    )
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="polmorfex",
+        description="Manage sources and build Polish morphological datasets.",
+        epilog=_PATHS_NOTE,
+        suggest_on_error=True,
+    )
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    for command, help_text in (
+        ("fetch", "Download external sources and verify all SHA-256 hashes."),
+        ("verify", "Verify SHA-256 hashes of declared source files."),
+    ):
+        sync = subparsers.add_parser(
+            command,
+            help=help_text,
+            parents=[_data_dirs_parser()],
+            epilog=_PATHS_NOTE,
+        )
+        sync.set_defaults(handler=_cmd_sync)
+        sync.add_argument(
+            "--source",
+            action="append",
+            dest="sources",
+            help="Limit operation to one or more source IDs.",
+        )
+
+    stage01 = subparsers.add_parser(
+        "stage01",
+        help="Build Stage 01 dataset of all unique base lemmas.",
+        parents=[_stage_parser(STAGE01_OUTPUT_DIR)],
+        epilog=_PATHS_NOTE,
+    )
+    stage01.set_defaults(handler=_cmd_stage01)
+
+    stage02 = subparsers.add_parser(
+        "stage02",
+        help=(
+            "Build Stage 02 inflection, derivation, and ambiguous tables "
+            "from Stage 01 base lemmas."
+        ),
+        parents=[_stage_parser(STAGE02_OUTPUT_DIR)],
+        epilog=_PATHS_NOTE,
+    )
+    stage02.set_defaults(handler=_cmd_stage02)
+    stage02.add_argument(
+        "--stage01-dir",
+        type=Path,
+        default=STAGE01_OUTPUT_DIR,
+        help="Directory containing Stage 01 lemmas.tsv.",
+    )
+
+    _add_graphs_command(subparsers)
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> None:
+    """Run the polmorfex CLI."""
+    args = _build_parser().parse_args(argv)
+    try:
+        args.handler(args)
+    except (SourceError, OSError, ValueError) as exc:
+        sys.stderr.write(f"error: {exc}\n")
+        raise SystemExit(1) from exc

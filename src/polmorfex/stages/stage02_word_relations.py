@@ -71,6 +71,7 @@ class Stage02Options:
     derivation_sample_modulus: int = DEFAULT_DERIVATION_MODULUS
     ambiguous_sample_modulus: int = DEFAULT_AMBIGUOUS_MODULUS
     max_removed_rows: int = DEFAULT_MAX_REMOVED_ROWS
+    workers: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -980,16 +981,14 @@ def _collect_related_words(part: _PartitionedRelations) -> set[str]:
     return related
 
 
-def build_stage02(
-    options: Stage02Options | None = None,
-    *,
-    workers: int | None = None,
-) -> Stage02Result:
+def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
     """Build Stage 02 inflection, derivation, and ambiguous tables."""
     t0 = time.perf_counter()
     opts = options if options is not None else Stage02Options()
     worker_count = (
-        max(1, workers) if workers is not None else max(1, os.cpu_count() or 1)
+        max(1, opts.workers)
+        if opts.workers is not None
+        else max(1, os.cpu_count() or 1)
     )
     stage01_path = opts.stage01_dir / LEMMAS_FILENAME
     stage01_items = load_stage_tsv(stage01_path)

@@ -1,10 +1,12 @@
 """Tests for command-line argument validation and error reporting."""
 
+import subprocess
+import sys
 from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex import main
+from polmorfex.cli import main
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -64,3 +66,30 @@ def test_non_integer_option_has_readable_error(
         main(["stage01", "--workers", "abc"])
 
     assert "invalid integer: 'abc'" in capsys.readouterr().err
+
+
+def test_serve_and_serve_only_are_exclusive(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """The two serving modes cannot be combined."""
+    with pytest.raises(SystemExit):
+        main(["graphs", "--serve", "--serve-only"])
+
+    assert "not allowed with" in capsys.readouterr().err
+
+
+def test_package_is_runnable_and_light_to_import() -> None:
+    """``python -m`` works; sources need no graph libraries."""
+    subprocess.run(
+        [sys.executable, "-m", "polmorfex", "--help"],
+        check=True,
+        capture_output=True,
+    )
+    probe = "import sys, polmorfex.sources; print('networkx' in sys.modules)"
+    result = subprocess.run(  # noqa: S603
+        [sys.executable, "-c", probe],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    assert result.stdout.strip() == "False"

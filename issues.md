@@ -79,26 +79,26 @@ Numery linii odnoszą się do commita `11001ae`.
 
 ### Podział (`__init__.py`)
 
-- [ ] `__init__.py` to całe CLI i importuje wszystkie etapy, więc
+- [x] `__init__.py` to całe CLI i importuje wszystkie etapy, więc
   `import polmorfex.sources` ładuje też `networkx`, `rustworkx`, `ipysigma`
   i `IPython` (ok. 295 ms, z czego samo `sources` ok. 37 ms). Przenieść CLI do
   `cli.py`, w `__init__.py` zostawić docstring, a w `pyproject.toml` ustawić
   `polmorfex = "polmorfex.cli:main"`.
-- [ ] Drabinę `if args.command == ...` zastąpić funkcjami `_cmd_fetch`,
+- [x] Drabinę `if args.command == ...` zastąpić funkcjami `_cmd_fetch`,
   `_cmd_stage01` itd. podpiętymi przez `set_defaults(handler=...)`.
-- [ ] `--sources-dir` i `--downloads-dir` są zdefiniowane dwa razy. Wydzielić
+- [x] `--sources-dir` i `--downloads-dir` są zdefiniowane dwa razy. Wydzielić
   parser nadrzędny i użyć `parents=[...]`.
-- [ ] `_DEFAULT_SOURCES_DIR` i `_DEFAULT_DOWNLOADS_DIR` powielają stałe
+- [x] `_DEFAULT_SOURCES_DIR` i `_DEFAULT_DOWNLOADS_DIR` powielają stałe
   z `stages/common.py`. Zostawić jedną definicję w lekkim module.
 
 ### Drobne (`__init__.py`)
 
-- [ ] `--serve` i `--serve-only` powinny być w grupie wzajemnie wykluczającej.
-- [ ] `graph_res`, `res02`, `result`: ujednolicić nazwy.
-- [ ] `build_stage02` dostaje `workers` obok `Stage02Options`, a
+- [x] `--serve` i `--serve-only` powinny być w grupie wzajemnie wykluczającej.
+- [x] `graph_res`, `res02`, `result`: ujednolicić nazwy.
+- [x] `build_stage02` dostaje `workers` obok `Stage02Options`, a
   `build_stage02_graphs` wszystko w opcjach. Ujednolicić.
-- [ ] Brak `__main__.py`, więc `python -m polmorfex` nie działa.
-- [ ] Domyślne ścieżki są względne wobec katalogu roboczego. Napisać to
+- [x] Brak `__main__.py`, więc `python -m polmorfex` nie działa.
+- [x] Domyślne ścieżki są względne wobec katalogu roboczego. Napisać to
   w `--help`.
 
 ### Testy do dopisania (`__init__.py`)
@@ -263,7 +263,7 @@ czytelny; błędów w nim nie znaleziono.
   `stage02_word_relations.py` (`:987`). Wydzielić `LEMMAS_FILENAME`.
 - [x] Opis (`:30-35`) ma na sztywno „all 5 imported Polish datasets” i trafia
   do `SUMMARY.yaml`. Liczbę brać z `len(SOURCE_BITS)`.
-- [ ] `build_stage01` bierze pięć osobnych argumentów, a etapy 02 i grafy
+- [x] `build_stage01` bierze pięć osobnych argumentów, a etapy 02 i grafy
   klasę opcji. Ujednolicić.
 
 ### Zbędna ogólność w `common.py` (`stages/stage01_base_lemmas.py`)

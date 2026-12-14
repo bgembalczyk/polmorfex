@@ -9,7 +9,10 @@ import pytest
 import yaml
 
 from polmorfex.stages import common
-from polmorfex.stages.stage01_base_lemmas import build_stage01
+from polmorfex.stages.stage01_base_lemmas import (
+    Stage01Options,
+    build_stage01,
+)
 from polmorfex.stages.stage02_word_relations import (
     Stage02Options,
     build_stage02,
@@ -61,10 +64,12 @@ def test_stage_outputs_match_golden_hashes(
         _set_compression(downloads_dir, compressed=compressed)
     out = tmp_path / "out"
     build_stage01(
-        sources_dir=sources_dir,
-        downloads_dir=downloads_dir,
-        output_dir=out / "01",
-        workers=workers,
+        Stage01Options(
+            sources_dir=sources_dir,
+            downloads_dir=downloads_dir,
+            output_dir=out / "01",
+            workers=workers,
+        )
     )
     build_stage02(
         Stage02Options(
@@ -72,8 +77,8 @@ def test_stage_outputs_match_golden_hashes(
             sources_dir=sources_dir,
             downloads_dir=downloads_dir,
             output_dir=out / "02",
-        ),
-        workers=workers,
+            workers=workers,
+        )
     )
 
     actual = {
