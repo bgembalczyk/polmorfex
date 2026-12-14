@@ -2,6 +2,7 @@
 
 import argparse
 import sys
+from functools import partial
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -34,6 +35,20 @@ if TYPE_CHECKING:
 
 _DEFAULT_SOURCES_DIR = Path("data/sources")
 _DEFAULT_DOWNLOADS_DIR = Path("data/downloads")
+_MAX_PORT = 65535
+
+
+def _int_in_range(value: str, low: int, high: int | None = None) -> int:
+    number = int(value)
+    if number < low or (high is not None and number > high):
+        msg = f"{number} is out of range"
+        raise argparse.ArgumentTypeError(msg)
+    return number
+
+
+_positive_int = partial(_int_in_range, low=1)
+_non_negative_int = partial(_int_in_range, low=0)
+_port = partial(_int_in_range, low=0, high=_MAX_PORT)
 
 
 def _add_stage_args(
@@ -60,7 +75,7 @@ def _add_stage_args(
     )
     parser.add_argument(
         "--workers",
-        type=int,
+        type=_positive_int,
         default=None,
         help="Number of worker processes (defaults to all CPU cores).",
     )
@@ -139,13 +154,13 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     graphs.add_argument(
         "--expand-multilevel",
-        type=int,
+        type=_non_negative_int,
         default=DEFAULT_EXPAND_MULTILEVEL,
         help="Number of top multi-level inflection components to expand.",
     )
     graphs.add_argument(
         "--top-paradigms",
-        type=int,
+        type=_non_negative_int,
         default=DEFAULT_TOP_PARADIGMS,
         help="Number of largest standalone paradigms to include.",
     )
@@ -168,7 +183,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     graphs.add_argument(
         "--port",
-        type=int,
+        type=_port,
         default=DEFAULT_SERVE_PORT,
         help="Localhost HTTP port used with --serve or --serve-only.",
     )

@@ -69,10 +69,10 @@ Numery linii odnoszą się do commita `11001ae`.
 - [ ] Błędy etapów kończą się tracebackiem (`stage01`, `stage02`, `graphs`);
   `SourceError` jest łapany tylko dla `fetch` i `verify` (`:221-280`). Łapać
   `SourceError`, `OSError` i `ValueError` w jednym miejscu w `main`.
-- [ ] `--workers -3` jest przyjmowane i po cichu zamieniane na 1. Dodać typ
+- [x] `--workers -3` jest przyjmowane i po cichu zamieniane na 1. Dodać typ
   `positive_int`. To samo dla `--top-paradigms` i `--expand-multilevel`
   (patrz sekcja `stage02_graphs.py`).
-- [ ] `--port 99999` kończy się `OverflowError` z tracebackiem. Walidować
+- [x] `--port 99999` kończy się `OverflowError` z tracebackiem. Walidować
   zakres 0-65535.
 - [x] `verify --sources-dir <nieistniejący>` kończy się kodem 0 bez żadnego
   komunikatu. Przyczyna i poprawka w `sources.py` (sekcja wyżej).
@@ -197,7 +197,7 @@ Numery linii odnoszą się do commita `11001ae`.
   120 paradygmatów) dotyczy to większości słów. Dopisać takie lematy do
   `standalone_paradigms` poza limitem i ostrzegać, gdy słowa nie ma w TSV.
   Test tego nie łapie, bo `dom` mieści się w top 10.
-- [ ] Ujemne `top_paradigms` usuwa wszystkie paradygmaty, a
+- [x] Ujemne `top_paradigms` usuwa wszystkie paradygmaty, a
   `expand_multilevel=-1` działa jak `[:-1]`, czyli „wszystkie bez
   ostatniego” (`:399`, `:405`).
 
