@@ -15,6 +15,7 @@ if TYPE_CHECKING:
 StorageMode = Literal["git", "external"]
 
 _CHUNK_SIZE = 1024 * 1024
+_TIMEOUT_SECONDS = 60
 _ALLOWED_SCHEMES = frozenset({"http", "https"})
 _SHA256_RE = re.compile(r"[0-9a-f]{64}")
 
@@ -175,22 +176,36 @@ def _validate_url(url: str) -> None:
 
 
 def download_file(url: str, destination: Path) -> None:
-    """Download ``url`` atomically to ``destination``."""
+    """Download ``url`` to ``destination``.
+
+    Not atomic: callers pass a temporary path and rename it after
+    verification.
+    """
     _validate_url(url)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    part_path = destination.with_name(f"{destination.name}.part")
     try:
-        request = urllib.request.Request(url)  # noqa: S310
         with (
-            urllib.request.urlopen(request) as response,  # noqa: S310
-            part_path.open("wb") as output,
+            urllib.request.urlopen(  # noqa: S310
+                url,
+                timeout=_TIMEOUT_SECONDS,
+            ) as response,
+            destination.open("wb") as output,
         ):
             while chunk := response.read(_CHUNK_SIZE):
                 output.write(chunk)
-        part_path.replace(destination)
-    except Exception:
+    except OSError as exc:
+        msg = f"Download failed for '{url}': {exc}"
+        raise SourceError(msg) from exc
+
+
+def _fetch_verified(url: str, target: Path, item: SourceFile) -> None:
+    part_path = target.with_name(f"{target.name}.part")
+    try:
+        download_file(url, part_path)
+        _verify_file(part_path, item)
+        part_path.replace(target)
+    finally:
         part_path.unlink(missing_ok=True)
-        raise
 
 
 def _verify_file(file_path: Path, item: SourceFile) -> None:
@@ -252,8 +267,7 @@ def sync_sources(
                         "has no URL"
                     )
                     raise SourceError(msg)
-                download_file(item.url, target)
-                _verify_file(target, item)
+                _fetch_verified(item.url, target, item)
                 report.append(f"downloaded: {manifest.source_id}/{item.path}")
             else:
                 _verify_file(target, item)

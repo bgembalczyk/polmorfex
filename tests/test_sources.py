@@ -9,6 +9,7 @@ from polmorfex.sources import (
     SourceError,
     compute_sha256,
     discover_manifests,
+    download_file,
     load_manifest,
     sync_sources,
 )
@@ -187,3 +188,54 @@ def test_discover_manifests_rejects_missing_directory(
     """Verifying nothing must not look like success."""
     with pytest.raises(SourceError, match=r"No SOURCE\.yaml"):
         discover_manifests(tmp_path / "nope")
+
+
+def _write_external_manifest(sources_dir: Path, url: str) -> None:
+    directory = sources_dir / "demo"
+    directory.mkdir(parents=True)
+    (directory / "SOURCE.yaml").write_text(
+        "id: demo\nname: X\nfiles:\n"
+        f"  - path: demo.tab\n    storage: external\n    url: {url}\n"
+        f"    sha256: '{'a' * 64}'\n",
+        encoding="utf-8",
+    )
+
+
+@pytest.mark.parametrize("error", [None, KeyboardInterrupt])
+def test_failed_download_leaves_no_file(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    error: type[BaseException] | None,
+) -> None:
+    """A corrupt or interrupted download never reaches the target."""
+    _write_external_manifest(tmp_path / "sources", "https://example.test/x")
+
+    def fake_download(url: str, destination: Path) -> None:
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(b"bad")
+        if error is not None:
+            raise error
+
+    monkeypatch.setattr("polmorfex.sources.download_file", fake_download)
+
+    with pytest.raises(error or SourceError):
+        sync_sources(tmp_path / "sources", tmp_path / "downloads")
+    assert list((tmp_path / "downloads" / "demo").iterdir()) == []
+
+
+def test_download_network_error_is_source_error(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Network failures surface as SourceError with a timeout set."""
+    seen: list[float] = []
+
+    def fake_urlopen(url: str, timeout: float) -> None:
+        seen.append(timeout)
+        raise TimeoutError
+
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+
+    with pytest.raises(SourceError, match="Download failed"):
+        download_file("https://example.test/x", tmp_path / "x")
+    assert seen == [60]

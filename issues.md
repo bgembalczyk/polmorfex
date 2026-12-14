@@ -9,17 +9,17 @@ Numery linii odnoszą się do commita `11001ae`.
 - [x] `id: ../../esc` w manifeście wychodzi poza `downloads_dir`, bo kontrola
   ścieżki liczy bazę już z `source_id` (`:133-140`). Wymagać
   `id == manifest_path.parent.name`; wykryje to też powtórzone `id`.
-- [ ] Po błędzie SHA-256 zły plik zostaje pod docelową ścieżką (`:240-241`),
+- [x] Po błędzie SHA-256 zły plik zostaje pod docelową ścieżką (`:240-241`),
   a etapy czytają go bez sprawdzania. Weryfikować `.part`, potem `replace`.
 - [x] Nieistniejący `sources_dir` daje `[]` (`:123`), więc `verify` kończy się
   sukcesem bez sprawdzenia czegokolwiek. Rzucać `SourceError`, gdy brak
   manifestów.
-- [ ] Zepsuty YAML rzuca `ParserError` (`:98`), a CLI łapie tylko
+- [x] Zepsuty YAML rzuca `ParserError` (`:98`), a CLI łapie tylko
   `SourceError`. To samo z `OSError` i błędami sieci (`:170`). Opakować
   w `SourceError`.
 - [x] `sha256: zz` przechodzi parsowanie (`:59`). Walidować
   `re.fullmatch(r"[0-9a-f]{64}", ...)`.
-- [ ] `urlopen` bez `timeout` może wisieć bez końca (`:170`).
+- [x] `urlopen` bez `timeout` może wisieć bez końca (`:170`).
 
 ### Reużywalność i podział
 
@@ -40,7 +40,7 @@ Numery linii odnoszą się do commita `11001ae`.
 - [ ] `type StorageMode = Literal["git", "external"]` (PEP 695) albo `StrEnum`.
 - [ ] `hashlib.file_digest(handle, "sha256")` zamiast własnej pętli.
 - [ ] `shutil.copyfileobj(response, output)` zamiast pętli w `download_file`.
-- [ ] `urlopen(url, timeout=60)` bez osobnego `Request` (jeden `noqa` mniej).
+- [x] `urlopen(url, timeout=60)` bez osobnego `Request` (jeden `noqa` mniej).
 
 ### Drobne
 
@@ -48,7 +48,7 @@ Numery linii odnoszą się do commita `11001ae`.
   potem hashować raz.
 - [ ] `if item.url is None` (`:234`) to w praktyce martwy kod, służy tylko
   zawężeniu typu.
-- [ ] `except Exception` nie sprząta `.part` po Ctrl-C.
+- [x] `except Exception` nie sprząta `.part` po Ctrl-C.
 
 ### Testy do dopisania
 
