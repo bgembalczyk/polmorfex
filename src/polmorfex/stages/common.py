@@ -1,18 +1,22 @@
 """Shared filtering, sampling, and summary helpers."""
 
-import hashlib
 import time
-import unicodedata
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, NamedTuple
+from typing import TYPE_CHECKING
 
 import yaml
 
 from polmorfex.sources import compute_sha256
+from polmorfex.stages.filters import FilterRule, apply_filters
+from polmorfex.stages.output import (
+    DEFAULT_MAX_REMOVED_ROWS,
+    write_removed_logs,
+)
 from polmorfex.stages.parallel import parallel_map, worker_count
 from polmorfex.stages.readers import SourceInput, find_inputs
+from polmorfex.stages.sampling import in_canary_sample
 from polmorfex.stages.source_flags import (
     ALL_SOURCES,
     flag_columns,
@@ -22,86 +26,11 @@ from polmorfex.stages.source_flags import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable
+    from collections.abc import Iterable
 
-DEFAULT_MAX_REMOVED_ROWS = 5000
-LEMMAS_FILENAME = "lemmas.tsv"
 
 DEFAULT_SOURCES_DIR = Path("data/sources")
 DEFAULT_DOWNLOADS_DIR = Path("data/downloads")
-
-
-@dataclass(frozen=True, slots=True)
-class FilterRule:
-    """Named exclusion rule applied to collected stage items."""
-
-    name: str
-    description: str
-    matches: Callable[[str], bool]
-
-
-def contains_cyrillic(item: str) -> bool:
-    """Return True if ``item`` contains any Cyrillic character."""
-    if item.isascii():
-        return False
-    return any(
-        not ch.isascii() and "CYRILLIC" in unicodedata.name(ch, "")
-        for ch in item
-    )
-
-
-def contains_non_latin_letter(item: str) -> bool:
-    """Return True if ``item`` contains any non-Latin letter."""
-    if item.isascii():
-        return False
-    return any(
-        not ch.isascii()
-        and ch.isalpha()
-        and "LATIN" not in unicodedata.name(ch, "")
-        for ch in item
-    )
-
-
-def starts_with_punctuation(item: str) -> bool:
-    """Return True if ``item`` starts with Unicode punctuation."""
-    return bool(item) and unicodedata.category(item[0]).startswith("P")
-
-
-def starts_with_symbol(item: str) -> bool:
-    """Return True if ``item`` starts with a Unicode symbol."""
-    return bool(item) and unicodedata.category(item[0]).startswith("S")
-
-
-STANDARD_FILTERS: tuple[FilterRule, ...] = (
-    FilterRule(
-        name="contains_cyrillic",
-        description="Exclude entries containing any Cyrillic character.",
-        matches=contains_cyrillic,
-    ),
-    FilterRule(
-        name="contains_non_latin_letter",
-        description="Exclude entries containing any non-Latin letter.",
-        matches=contains_non_latin_letter,
-    ),
-    FilterRule(
-        name="starts_with_punctuation",
-        description="Exclude entries starting with Unicode punctuation.",
-        matches=starts_with_punctuation,
-    ),
-    FilterRule(
-        name="starts_with_symbol",
-        description="Exclude entries starting with a Unicode symbol.",
-        matches=starts_with_symbol,
-    ),
-)
-
-
-class RemovedRule[K](NamedTuple):
-    """Items removed by one rule."""
-
-    name: str
-    description: str
-    matches: list[tuple[K, int]]
 
 
 @dataclass(frozen=True, slots=True)
@@ -151,21 +80,6 @@ def _add_to_set(target: set[str], raw: str) -> None:
         target.add(token)
 
 
-def in_canary_sample(item: str, modulus: int) -> bool:
-    """Return True if ``item`` belongs to the stable canary sample.
-
-    Selection depends only on ``item.lower()`` and ``modulus`` so the
-    sampled key set never shifts when sources or filters change.
-    """
-    if modulus <= 1:
-        return True
-    digest = hashlib.blake2b(
-        item.lower().encode("utf-8"),
-        digest_size=8,
-    ).digest()
-    return int.from_bytes(digest, "big") % modulus == 0
-
-
 def _collect_items_from(source: SourceInput) -> tuple[int, set[str]]:
     found: set[str] = set()
     for _, lemmas in source.records():
@@ -199,90 +113,6 @@ def _collect_items(
 
 def _format_compact_row(item: str, mask: int) -> str:
     return f"{item}\t{format_sources(mask)}\n"
-
-
-def apply_filters[K](
-    ordered: Iterable[tuple[K, int]],
-    filters: tuple[FilterRule, ...],
-    word_of: Callable[[K], str],
-) -> tuple[list[tuple[K, int]], list[RemovedRule[K]]]:
-    """Split items into kept ones and per-rule removed ones."""
-    removed: list[RemovedRule[K]] = [
-        RemovedRule(rule.name, rule.description, []) for rule in filters
-    ]
-    kept: list[tuple[K, int]] = []
-    for item, mask in ordered:
-        word = word_of(item)
-        excluded = False
-        for rule, bucket in zip(filters, removed, strict=True):
-            if rule.matches(word):
-                bucket.matches.append((item, mask))
-                excluded = True
-        if not excluded:
-            kept.append((item, mask))
-    return kept, removed
-
-
-def write_removed_logs[K](
-    output_dir: Path,
-    removed: list[RemovedRule[K]],
-    *,
-    key_header: str,
-    key_text: Callable[[K], str],
-    max_rows: int,
-) -> tuple[dict[str, int], list[dict[str, object]]]:
-    """Write ``removed/<rule>.tsv`` files and return their summaries."""
-    removed_dir = output_dir / "removed"
-    removed_dir.mkdir(parents=True, exist_ok=True)
-    expected = {f"{rule.name}.tsv" for rule in removed}
-    for existing in removed_dir.glob("*.tsv"):
-        if existing.name not in expected:
-            existing.unlink()
-
-    counts: dict[str, int] = {}
-    summaries: list[dict[str, object]] = []
-    for name, description, matches in removed:
-        counts[name] = len(matches)
-        out_path = removed_dir / f"{name}.tsv"
-        written = matches[:max_rows]
-        with out_path.open("w", encoding="utf-8", newline="\n") as out:
-            out.write(f"{key_header}\tsources\n")
-            for key, mask in written:
-                out.write(f"{key_text(key)}\t{format_sources(mask)}\n")
-        summaries.append(
-            {
-                "name": name,
-                "description": description,
-                "removed_count": len(matches),
-                "file": f"removed/{out_path.name}",
-                "written_rows": len(written),
-                "truncated": len(matches) > len(written),
-            }
-        )
-    return counts, summaries
-
-
-def load_stage_tsv(tsv_path: Path) -> frozenset[str]:
-    """Load the items (first column) of a stage TSV."""
-    if not tsv_path.is_file():
-        msg = (
-            f"Required input stage file not found: {tsv_path}. "
-            "Run the preceding stage first."
-        )
-        raise FileNotFoundError(msg)
-    items: set[str] = set()
-    with tsv_path.open("r", encoding="utf-8") as handle:
-        header = handle.readline().rstrip("\r\n").split("\t")
-        if not any(column.startswith("in_") for column in header):
-            msg = f"No in_<source> columns in header of {tsv_path}"
-            raise ValueError(msg)
-        for number, line in enumerate(handle, start=2):
-            parts = line.rstrip("\r\n").split("\t")
-            if len(parts) != len(header):
-                msg = f"Malformed row at {tsv_path}:{number}"
-                raise ValueError(msg)
-            items.add(parts[0])
-    return frozenset(items)
 
 
 def write_stage_outputs(

@@ -34,6 +34,7 @@ Numery linii odnoszą się do commita `11001ae`.
   (`StrEnum`: `OK`, `CACHED`, `DOWNLOADED`); teksty raportu składać w CLI.
 - [ ] Opcjonalnie, gdy moduł urośnie: podział na `manifest.py` (model
   i parsowanie) oraz `fetch.py` (sieć i weryfikacja).
+  Odłożone: `sources.py` ma 305 linii, podział nic teraz nie daje.
 
 ### Współczesny Python (`sources.py`)
 
@@ -48,6 +49,8 @@ Numery linii odnoszą się do commita `11001ae`.
   potem hashować raz.
 - [ ] `if item.url is None` (`:234`) to w praktyce martwy kod, służy tylko
   zawężeniu typu.
+  Odłożone: warunek zawęża typ dla `mypy`; bez niego trzeba
+  rozbić `SourceFile` na dwie klasy.
 - [x] `except Exception` nie sprząta `.part` po Ctrl-C.
 
 ### Testy do dopisania (`sources.py`)
@@ -158,7 +161,7 @@ Numery linii odnoszą się do commita `11001ae`.
 
 ### Podział i typy (`stages/stage02_word_relations.py`)
 
-- [ ] Plik ma 1159 linii. Po wydzieleniu czytników podzielić resztę na
+- [x] Plik ma 1159 linii. Po wydzieleniu czytników podzielić resztę na
   zbieranie, partycjonowanie i zapis.
 - [x] `DerivMeta` i `DeferredRow` jako `NamedTuple` zamiast `meta[0..3]`
   i rozpakowania `_, _, _, _`.
@@ -221,6 +224,8 @@ Numery linii odnoszą się do commita `11001ae`.
 - [ ] HTML pobiera `require.js` i `html-manager@^1.0.1` (wersja nieprzypięta)
   z CDN, więc wymaga internetu. Rozważyć serwowanie ich lokalnie, jak
   `ipysigma.js`.
+  Odłożone: wymaga dołączenia cudzych plików JS do repozytorium, czyli
+  decyzji o licencjach i rozmiarze.
 - [x] Graf derywacji pomija pary z `ambiguous.tsv` i `deferred/`, a graf
   fleksji pary wielolematowe. Opisać to lub dodać.
 
@@ -231,12 +236,13 @@ Numery linii odnoszą się do commita `11001ae`.
   `in_*` w nagłówku.
 - [x] Dwa bloki `Sigma(...)` po ok. 25 linii i dwa razy `selected = next(...)`
   zastąpić jedną funkcją z parametrami stylu.
-- [ ] Podzielić moduł: wczytywanie, układ, renderowanie, serwer HTTP. Po
+- [x] Podzielić moduł: wczytywanie, układ, renderowanie, serwer HTTP. Po
   wydzieleniu serwera `--serve-only` nie musi ładować `networkx`
   i `rustworkx` (patrz sekcja `__init__.py`). Wypisywanie z
   `serve_graphs_directory` przenieść do CLI.
 - [ ] `graphs/` leży w katalogu wyjściowym etapu 02. Podmiana całego
   katalogu (propozycja atomowego zapisu) by go usunęła.
+  Odłożone: nie dotyczy, dopóki nie ma podmiany całego katalogu.
 - [x] Drobne: POS węzła zależy od kolejności wierszy (`:125-134`).
 
 ### Kolejność prac (`stages/stage02_graphs.py`)
@@ -328,10 +334,21 @@ w sekcjach etapów 01 i 02.
 
 ### Podział (`stages/common.py`)
 
-- [ ] Rozdzielić na: `sources_flags.py` (`IntFlag`), `filters.py`,
+- [x] Rozdzielić na: `sources_flags.py` (`IntFlag`), `filters.py`,
   `sampling.py`, `readers.py` (parsery i podział na fragmenty),
   `output.py` (zapis TSV, `removed/`, `SUMMARY.yaml`).
 
 ### Czego nie dodawać (`stages/common.py`)
 
 pandas, klas bazowych, rejestru filtrów. `FilterRule` z funkcją wystarczy.
+
+## Stan po wdrożeniu (2026-12-14)
+
+Częściowo zrobione, mimo odhaczenia:
+
+- `--serve-only` nadal importuje `networkx` i `rustworkx`, bo `cli.py`
+  importuje etapy na starcie. Leniwy import wymagałby przeniesienia stałych.
+- Etap 01 scala wyniki z procesów na bieżąco, ale `exact_seen` nadal trzyma
+  wszystkie formy, bo potrzebuje ich licznik wariantów wielkości liter.
+- Przerwany przebieg etapów 01 i 02 nie zostawia `SUMMARY.yaml`, ale tabele
+  mogą być wymieszane.

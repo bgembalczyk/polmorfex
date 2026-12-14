@@ -6,12 +6,12 @@ from pathlib import Path
 from polmorfex.stages.common import (
     DEFAULT_DOWNLOADS_DIR,
     DEFAULT_SOURCES_DIR,
-    LEMMAS_FILENAME,
-    STANDARD_FILTERS,
     StageConfig,
     StageResult,
     build_vocabulary_stage,
 )
+from polmorfex.stages.filters import STANDARD_FILTERS
+from polmorfex.stages.output import LEMMAS_FILENAME
 from polmorfex.stages.source_flags import SourceFlag
 
 DEFAULT_OUTPUT_DIR = Path("data/stages/01_base_lemmas")

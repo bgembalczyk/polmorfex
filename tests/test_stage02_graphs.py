@@ -9,10 +9,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from polmorfex.stages.graph_data import build_derivations_digraph
 from polmorfex.stages.graphs_server import create_graphs_server
 from polmorfex.stages.stage02_graphs import (
     GraphBuildOptions,
-    build_derivations_digraph,
     build_stage02_graphs,
 )
 

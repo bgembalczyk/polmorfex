@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 import pytest
 import yaml
 
-from polmorfex.stages.common import in_canary_sample
+from polmorfex.stages.sampling import in_canary_sample, in_pair_sample
 from polmorfex.stages.stage01_base_lemmas import (
     Stage01Options,
     build_stage01,
@@ -15,7 +15,6 @@ from polmorfex.stages.stage01_base_lemmas import (
 from polmorfex.stages.stage02_word_relations import (
     Stage02Options,
     build_stage02,
-    in_pair_sample,
 )
 
 if TYPE_CHECKING:
@@ -521,7 +520,7 @@ def test_interrupted_build_leaves_no_stale_summary(
     run_both()
     with monkeypatch.context() as patch:
         patch.setattr(
-            "polmorfex.stages.stage02_word_relations._write_ambiguous_table",
+            "polmorfex.stages.stage02_tables._write_ambiguous_table",
             interrupt,
         )
         with pytest.raises(KeyboardInterrupt):

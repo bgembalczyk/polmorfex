@@ -5,9 +5,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.stages import common, stage02_word_relations
+from polmorfex.stages.output import load_stage_tsv
 from polmorfex.stages.readers import SourceInput, parse_nkjp, parse_tab
 from polmorfex.stages.source_flags import SourceFlag
+from polmorfex.stages.stage02_partition import partition_relations
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -39,7 +40,7 @@ def test_load_stage_tsv_rejects_malformed_file(
     path.write_text(content, encoding="utf-8")
 
     with pytest.raises(ValueError, match=r"lemmas\.tsv"):
-        common.load_stage_tsv(path)
+        load_stage_tsv(path)
 
 
 def test_broken_source_row_names_the_file(tmp_path: Path) -> None:
@@ -56,9 +57,7 @@ def test_identity_pair_does_not_make_word_ambiguous() -> None:
     """Only non-identity pairs count towards multi-lemma deferral."""
     pairs = {("rad", "rad"): 4, ("rad", "rada"): 4}
 
-    part = stage02_word_relations._partition_relations(  # noqa: SLF001
-        pairs, {}
-    )
+    part = partition_relations(pairs, {})
 
     assert part.inflections == {("rad", "rada"): 4}
     assert part.identity_forms == {"rad": 4}
