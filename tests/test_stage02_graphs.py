@@ -7,6 +7,8 @@ import threading
 from http import HTTPStatus
 from typing import TYPE_CHECKING
 
+import pytest
+
 from polmorfex.stages.stage02_graphs import (
     GraphBuildOptions,
     build_derivations_digraph,
@@ -164,3 +166,21 @@ def test_create_graphs_server_serves_exported_html(tmp_path: Path) -> None:
     assert "javascript" in js_type
     assert "SigmaModel" in js_body
     assert fav_resp.status == HTTPStatus.NO_CONTENT
+
+
+def test_focus_word_is_drawn_beyond_paradigm_limit(tmp_path: Path) -> None:
+    """``--word`` shows a form whose paradigm is outside the top N."""
+    stage02_dir = tmp_path / "stage02"
+    _write_fixture_stage02(stage02_dir)
+
+    with pytest.warns(UserWarning, match="nieznane"):
+        res = build_stage02_graphs(
+            GraphBuildOptions(
+                stage02_dir=stage02_dir,
+                output_dir=tmp_path / "graphs",
+                top_paradigms=0,
+                focus_words=("domu", "nieznane"),
+            )
+        )
+
+    assert "domu" in res.inflections_html.read_text(encoding="utf-8")

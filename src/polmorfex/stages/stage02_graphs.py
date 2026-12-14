@@ -3,6 +3,7 @@
 import math
 import sys
 import time
+import warnings
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from functools import partial
@@ -375,6 +376,25 @@ def _scan_inflections_skeleton(
     return out_counts, skel, comps
 
 
+def _find_focus_lemmas(tsv_path: Path, focus_set: set[str]) -> set[str]:
+    """Return lemmas of the requested words, warn about unknown ones."""
+    if not focus_set:
+        return set()
+    lemmas: set[str] = set()
+    found: set[str] = set()
+    with tsv_path.open("r", encoding="utf-8") as handle:
+        handle.readline()
+        for line in handle:
+            word, lemma, *_ = line.rstrip("\r\n").split("\t")
+            if word in focus_set or lemma in focus_set:
+                found |= focus_set & {word, lemma}
+                lemmas.add(lemma)
+    for missing in sorted(focus_set - found):
+        msg = f"--word '{missing}' not found in {tsv_path.name}"
+        warnings.warn(msg, stacklevel=2)
+    return lemmas
+
+
 def _collect_expanded_lemmas(
     tsv_path: Path,
     opts: GraphBuildOptions,
@@ -388,13 +408,9 @@ def _collect_expanded_lemmas(
         skel[n]: {skel[m] for m in comp} for comp in skel_comps for n in comp
     }
 
-    if focus_set:
-        with tsv_path.open("r", encoding="utf-8") as handle:
-            handle.readline()
-            for line in handle:
-                word, lemma, *_ = line.rstrip("\r\n").split("\t")
-                if word in focus_set or lemma in focus_set:
-                    expanded |= lemma_to_comp.get(lemma, {lemma})
+    focus_lemmas = _find_focus_lemmas(tsv_path, focus_set)
+    for lemma in focus_lemmas:
+        expanded |= lemma_to_comp.get(lemma, {lemma})
 
     for comp in skel_comps[: opts.expand_multilevel]:
         expanded |= {skel[n] for n in comp}
@@ -407,6 +423,10 @@ def _collect_expanded_lemmas(
         if lemma not in skel_lemmas:
             expanded.add(lemma)
             standalone_paradigms.append(lemma)
+    # Requested words are drawn even beyond the top_paradigms limit.
+    standalone_paradigms.extend(
+        sorted(focus_lemmas - skel_lemmas - set(standalone_paradigms))
+    )
 
     forms_by_lemma: dict[str, list[tuple[str, str]]] = defaultdict(list)
     with tsv_path.open("r", encoding="utf-8") as handle:

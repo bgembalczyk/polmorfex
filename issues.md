@@ -190,7 +190,7 @@ Numery linii odnoszą się do commita `11001ae`.
 
 ### Błędy
 
-- [ ] `--word` jest po cichu ignorowane, gdy lemat słowa nie należy do
+- [x] `--word` jest po cichu ignorowane, gdy lemat słowa nie należy do
   szkieletu ani do `top_paradigms`. Trafia do `expanded` (`:391-397`), ale
   żadna pętla rysująca go nie obejmuje (`:523`, `:532`). Sprawdzone:
   `--word domu` przy `top_paradigms=1`. Na prawdziwych danych (4,8 mln par,
