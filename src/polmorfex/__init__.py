@@ -13,11 +13,11 @@ from polmorfex.stages.stage01_base_lemmas import (
     build_stage01,
 )
 from polmorfex.stages.stage02_graphs import (
+    DEFAULT_EXPAND_MULTILEVEL,
     DEFAULT_GRAPHS_DIR,
-    DEFAULT_SERVER_PORT,
+    DEFAULT_TOP_PARADIGMS,
     GraphBuildOptions,
     build_stage02_graphs,
-    serve_stage02_graphs,
 )
 from polmorfex.stages.stage02_word_relations import (
     DEFAULT_OUTPUT_DIR as STAGE02_OUTPUT_DIR,
@@ -119,8 +119,8 @@ def _build_parser() -> argparse.ArgumentParser:
     graphs = subparsers.add_parser(
         "graphs",
         help=(
-            "Build interactive directed graphs with rustworkx, HoloViews, "
-            "and Datashader (export HTML or serve dynamically with --serve)."
+            "Export GPU-rendered WebGL directed graphs (rustworkx + "
+            "ipysigma / Sigma.js) for Stage 02 derivations and inflections."
         ),
     )
     graphs.add_argument(
@@ -133,30 +133,26 @@ def _build_parser() -> argparse.ArgumentParser:
         "--output-dir",
         type=Path,
         default=DEFAULT_GRAPHS_DIR,
-        help="Output directory for exported Bokeh HTML graphs.",
+        help="Output directory for exported WebGL HTML graphs.",
+    )
+    graphs.add_argument(
+        "--expand-multilevel",
+        type=int,
+        default=DEFAULT_EXPAND_MULTILEVEL,
+        help="Number of top multi-level inflection components to expand.",
+    )
+    graphs.add_argument(
+        "--top-paradigms",
+        type=int,
+        default=DEFAULT_TOP_PARADIGMS,
+        help="Number of largest standalone paradigms to include.",
     )
     graphs.add_argument(
         "--word",
         action="append",
         dest="words",
         default=[],
-        help="Add a directed vector focus tab for this word.",
-    )
-    graphs.add_argument(
-        "--cdn",
-        action="store_true",
-        help="Use Bokeh CDN resources instead of standalone inline JS.",
-    )
-    graphs.add_argument(
-        "--serve",
-        action="store_true",
-        help="Launch a live HoloViz Panel app with dynamic Datashader zoom.",
-    )
-    graphs.add_argument(
-        "--port",
-        type=int,
-        default=DEFAULT_SERVER_PORT,
-        help="Port for HoloViz Panel server when --serve is passed.",
+        help="Ensure this word is expanded and highlighted on open.",
     )
     return parser
 
@@ -215,29 +211,24 @@ def main(argv: Sequence[str] | None = None) -> None:
         return
 
     if args.command == "graphs":
-        if args.serve:
-            sys.stdout.write(
-                "Starting HoloViz Panel on "
-                f"http://localhost:{args.port}/ ...\n"
-            )
-            serve_stage02_graphs(args.stage02_dir, port=args.port)
-            return
         graph_res = build_stage02_graphs(
             GraphBuildOptions(
                 stage02_dir=args.stage02_dir,
                 output_dir=args.output_dir,
+                expand_multilevel=args.expand_multilevel,
+                top_paradigms=args.top_paradigms,
                 focus_words=tuple(args.words),
-                use_cdn=args.cdn,
             )
         )
         sys.stdout.write(
             f"graphs complete in {graph_res.elapsed_seconds:.2f}s:\n"
             f"  derivations ({graph_res.derivations_nodes} nodes / "
-            f"{graph_res.derivations_edges} edges) -> "
+            f"{graph_res.derivations_edges} edges / "
+            f"{graph_res.derivations_families} families) -> "
             f"{graph_res.derivations_html}\n"
-            f"  inflections ({graph_res.inflections_lemmas} lemmas / "
+            f"  inflections ({graph_res.inflections_nodes} nodes / "
             f"{graph_res.inflections_edges} edges, "
-            f"{graph_res.inflections_multilevel_total} multi-level) -> "
+            f"{graph_res.inflections_multilevel_total} multi-level total) -> "
             f"{graph_res.inflections_html}\n"
         )
         return

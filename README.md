@@ -58,12 +58,11 @@ uv run polmorfex stage02
 uv run polmorfex graphs
 ```
 
-Polecenie `polmorfex graphs` buduje pełnoskalowe **grafy skierowane** w
-**rustworkx + HoloViews + Datashader** (czysty raster Datashadera dla całych
-50 tys. krawędzi `derivations.tsv` i całych 4,81 mln krawędzi `inflections.tsv`
-w `data/stages/02_word_relations/graphs/`, z opcjonalnym `--word <słowo>` albo
-dynamiczną re-rasteryzacją i etykietami po zbliżeniu przez
-`polmorfex graphs --serve`).
+Polecenie `polmorfex graphs` eksportuje pełnoekranowe, akcelerowane GPU (WebGL)
+**grafy skierowane** w **rustworkx + ipysigma (Sigma.js)** do samodzielnych
+plików HTML w `data/stages/02_word_relations/graphs/` (bez serwera, z
+wyszukiwarką słów, klikalną legendą, panelem inspektora i strzałkami
+kierunkowymi; opcjonalnie `--word <słowo>` wyróżnia wybrany wyraz).
 
 ## Pre-commit (obowiązkowy)
 

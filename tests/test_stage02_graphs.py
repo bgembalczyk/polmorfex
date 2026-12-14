@@ -1,4 +1,4 @@
-"""Tests for Stage 02 directed graphs (rustworkx + HoloViews)."""
+"""Tests for Stage 02 WebGL directed graphs (rustworkx + ipysigma)."""
 
 from typing import TYPE_CHECKING
 
@@ -61,10 +61,10 @@ def test_build_derivations_digraph_uses_rustworkx_direction(
     )
 
 
-def test_build_stage02_graphs_exports_holoviews_datashader_html(
+def test_build_stage02_graphs_exports_ipysigma_webgl_html(
     tmp_path: Path,
 ) -> None:
-    """Export HoloViews + Datashader directed graphs for both tables."""
+    """Export ipysigma WebGL HTML for derivations and cycles."""
     stage02_dir = tmp_path / "stage02"
     _write_fixture_stage02(stage02_dir)
 
@@ -72,18 +72,21 @@ def test_build_stage02_graphs_exports_holoviews_datashader_html(
         GraphBuildOptions(
             stage02_dir=stage02_dir,
             output_dir=tmp_path / "graphs",
-            focus_words=("dom", "abak"),
-            use_cdn=True,
+            expand_multilevel=10,
+            top_paradigms=10,
+            focus_words=("dom",),
         )
     )
 
     expected_deriv_nodes = 6
     expected_deriv_edges = 4
-    expected_infl_lemmas = 3
+    expected_deriv_families = 2
+    expected_infl_nodes = 7
     expected_infl_edges = 6
     assert res.derivations_nodes == expected_deriv_nodes
     assert res.derivations_edges == expected_deriv_edges
-    assert res.inflections_lemmas == expected_infl_lemmas
+    assert res.derivations_families == expected_deriv_families
+    assert res.inflections_nodes == expected_infl_nodes
     assert res.inflections_edges == expected_infl_edges
     assert res.inflections_multilevel_total == 1
     assert res.derivations_html.is_file()
@@ -92,10 +95,11 @@ def test_build_stage02_graphs_exports_holoviews_datashader_html(
     deriv_html = res.derivations_html.read_text(encoding="utf-8")
     infl_html = res.inflections_html.read_text(encoding="utf-8")
 
-    assert "Datashader" in deriv_html
+    assert "sigma" in deriv_html.lower()
     assert "domeczek" in deriv_html
     assert "-eczek" in deriv_html
+    assert "prze-" in deriv_html
 
-    assert "Datashader" in infl_html
+    assert "sigma" in infl_html.lower()
     assert "abaka" in infl_html
-    assert "Full 4.81M Graph" in infl_html
+    assert "cycle" in infl_html
