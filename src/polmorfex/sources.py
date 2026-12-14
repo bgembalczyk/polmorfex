@@ -100,8 +100,12 @@ def _parse_file_entry(raw: object, ctx: str) -> SourceFile:
 
 def load_manifest(manifest_path: Path) -> SourceManifest:
     """Load and validate a single ``SOURCE.yaml`` manifest."""
-    raw = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
     ctx = str(manifest_path)
+    try:
+        raw = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, yaml.YAMLError) as exc:
+        msg = f"Cannot read manifest {ctx}: {exc}"
+        raise SourceError(msg) from exc
     if not isinstance(raw, dict):
         msg = f"Manifest {ctx} must contain a top-level mapping"
         raise SourceError(msg)
@@ -129,6 +133,9 @@ def load_manifest(manifest_path: Path) -> SourceManifest:
 def discover_manifests(sources_dir: Path) -> list[SourceManifest]:
     """Discover and parse all ``SOURCE.yaml`` manifests."""
     paths = sorted(sources_dir.glob("*/SOURCE.yaml"))
+    if not paths:
+        msg = f"No SOURCE.yaml manifests found in {sources_dir}"
+        raise SourceError(msg)
     return [load_manifest(path) for path in paths]
 
 

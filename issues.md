@@ -11,7 +11,7 @@ Numery linii odnoszą się do commita `11001ae`.
   `id == manifest_path.parent.name`; wykryje to też powtórzone `id`.
 - [ ] Po błędzie SHA-256 zły plik zostaje pod docelową ścieżką (`:240-241`),
   a etapy czytają go bez sprawdzania. Weryfikować `.part`, potem `replace`.
-- [ ] Nieistniejący `sources_dir` daje `[]` (`:123`), więc `verify` kończy się
+- [x] Nieistniejący `sources_dir` daje `[]` (`:123`), więc `verify` kończy się
   sukcesem bez sprawdzenia czegokolwiek. Rzucać `SourceError`, gdy brak
   manifestów.
 - [ ] Zepsuty YAML rzuca `ParserError` (`:98`), a CLI łapie tylko
@@ -74,7 +74,7 @@ Numery linii odnoszą się do commita `11001ae`.
   (patrz sekcja `stage02_graphs.py`).
 - [ ] `--port 99999` kończy się `OverflowError` z tracebackiem. Walidować
   zakres 0-65535.
-- [ ] `verify --sources-dir <nieistniejący>` kończy się kodem 0 bez żadnego
+- [x] `verify --sources-dir <nieistniejący>` kończy się kodem 0 bez żadnego
   komunikatu. Przyczyna i poprawka w `sources.py` (sekcja wyżej).
 
 ### Podział

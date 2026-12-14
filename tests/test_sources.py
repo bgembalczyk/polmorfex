@@ -170,3 +170,20 @@ def test_load_manifest_rejects_id_that_escapes_directory(
 
     with pytest.raises(SourceError, match="must equal its directory"):
         load_manifest(manifest_path)
+
+
+def test_load_manifest_wraps_broken_yaml(tmp_path: Path) -> None:
+    """Unparsable YAML is reported as a SourceError."""
+    manifest_path = tmp_path / "SOURCE.yaml"
+    manifest_path.write_text("a: [", encoding="utf-8")
+
+    with pytest.raises(SourceError, match="Cannot read manifest"):
+        load_manifest(manifest_path)
+
+
+def test_discover_manifests_rejects_missing_directory(
+    tmp_path: Path,
+) -> None:
+    """Verifying nothing must not look like success."""
+    with pytest.raises(SourceError, match=r"No SOURCE\.yaml"):
+        discover_manifests(tmp_path / "nope")
