@@ -1,0 +1,85 @@
+"""Byte-level regression test for Stage 01 and Stage 02 artifacts."""
+
+import gzip
+import hashlib
+import json
+from pathlib import Path
+
+import pytest
+import yaml
+
+from polmorfex.stages import common
+from polmorfex.stages.stage01_base_lemmas import build_stage01
+from polmorfex.stages.stage02_word_relations import (
+    Stage02Options,
+    build_stage02,
+)
+from tests.test_stages_vocab import _create_fixture_sources
+
+_GOLDEN = Path(__file__).with_name("golden.json")
+
+
+def _digest(path: Path) -> str:
+    data = path.read_bytes()
+    if path.name == "SUMMARY.yaml":
+        summary = yaml.safe_load(data)
+        # The only absolute path in any artifact.
+        summary.get("upstream_stage", {}).pop("file", None)
+        data = json.dumps(summary, ensure_ascii=False).encode()
+    return hashlib.sha256(data).hexdigest()
+
+
+def _set_compression(downloads_dir: Path, *, compressed: bool) -> None:
+    for path in sorted(downloads_dir.rglob("*")):
+        if not path.is_file() or (path.suffix == ".gz") == compressed:
+            continue
+        if compressed:
+            target = path.with_name(f"{path.name}.gz")
+            target.write_bytes(gzip.compress(path.read_bytes()))
+        else:
+            path.with_suffix("").write_bytes(
+                gzip.decompress(path.read_bytes())
+            )
+        path.unlink()
+
+
+@pytest.mark.parametrize(
+    ("workers", "compressed"),
+    [(1, None), (8, False), (8, True)],
+)
+def test_stage_outputs_match_golden_hashes(
+    workers: int,
+    compressed: bool | None,  # noqa: FBT001
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Outputs do not depend on workers, chunking or compression."""
+    # Force several byte ranges even for tiny fixtures.
+    monkeypatch.setattr(common, "_MIN_PARALLEL_BYTES", 0)
+    sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
+    if compressed is not None:
+        _set_compression(downloads_dir, compressed=compressed)
+    out = tmp_path / "out"
+    build_stage01(
+        sources_dir=sources_dir,
+        downloads_dir=downloads_dir,
+        output_dir=out / "01",
+        workers=workers,
+    )
+    build_stage02(
+        Stage02Options(
+            stage01_dir=out / "01",
+            sources_dir=sources_dir,
+            downloads_dir=downloads_dir,
+            output_dir=out / "02",
+        ),
+        workers=workers,
+    )
+
+    actual = {
+        path.relative_to(out).as_posix(): _digest(path)
+        for path in sorted(out.rglob("*"))
+        if path.is_file()
+    }
+
+    assert actual == json.loads(_GOLDEN.read_text(encoding="utf-8"))
