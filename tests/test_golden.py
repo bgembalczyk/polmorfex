@@ -68,6 +68,7 @@ def test_stage_outputs_match_golden_hashes(
             sources_dir=sources_dir,
             downloads_dir=downloads_dir,
             output_dir=out / "01",
+            sample_modulus=1,
             workers=workers,
         )
     )
@@ -77,6 +78,14 @@ def test_stage_outputs_match_golden_hashes(
             sources_dir=sources_dir,
             downloads_dir=downloads_dir,
             output_dir=out / "02",
+            # Sample everything and truncate removed/ so that both
+            # paths are covered by the hashes.
+            inflection_sample_modulus=1,
+            identity_sample_modulus=1,
+            multi_lemma_sample_modulus=1,
+            derivation_sample_modulus=1,
+            ambiguous_sample_modulus=1,
+            max_removed_rows=1,
             workers=workers,
         )
     )
