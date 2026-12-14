@@ -119,6 +119,11 @@ def test_build_stage02_graphs_exports_ipysigma_webgl_html(
     assert infl_match is not None
     infl_state = json.loads(infl_match.group(1))
     assert len(infl_state["state"]) == 1
+    model_state = next(iter(infl_state["state"].values()))["state"]
+    sample_pos = model_state["layout"]["abaka"]
+    assert isinstance(sample_pos, dict)
+    assert isinstance(sample_pos["x"], int | float)
+    assert isinstance(sample_pos["y"], int | float)
 
 
 def test_create_graphs_server_serves_exported_html(tmp_path: Path) -> None:

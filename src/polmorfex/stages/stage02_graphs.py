@@ -211,11 +211,11 @@ def _layout_rx_components[N, E](
     return coords
 
 
-def _round_layout(
+def _to_sigma_layout(
     layout: dict[str, tuple[float, float]],
-) -> dict[str, tuple[float, float]]:
+) -> dict[str, dict[str, float]]:
     return {
-        node: (round(x, _COORD_DECIMALS), round(y, _COORD_DECIMALS))
+        node: {"x": round(x, _COORD_DECIMALS), "y": round(y, _COORD_DECIMALS)}
         for node, (x, y) in layout.items()
     }
 
@@ -302,7 +302,7 @@ def _export_derivations_webgl(
         raw_height=_FULLSCREEN_HEIGHT,
         name=title,
         background_color=_BG_DARK,
-        layout=_round_layout(layout),
+        layout=_to_sigma_layout(layout),
         default_edge_type="arrow",
         default_node_label_color=_LABEL_LIGHT,
         clickable_edges=True,
@@ -561,7 +561,7 @@ def _export_inflections_webgl(
         raw_height=_FULLSCREEN_HEIGHT,
         name=title,
         background_color=_BG_DARK,
-        layout=_round_layout(layout),
+        layout=_to_sigma_layout(layout),
         default_edge_type="arrow",
         default_node_label_color=_LABEL_LIGHT,
         clickable_edges=True,
