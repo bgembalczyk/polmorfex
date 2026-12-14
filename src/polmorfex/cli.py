@@ -148,9 +148,9 @@ def _cmd_stage03a(args: argparse.Namespace) -> None:
     sys.stdout.write(
         f"stage03a complete in {result.elapsed_seconds:.2f}s:\n"
         f"  words:      {result.prefix_words} prefix, "
-        f"{result.suffix_words} suffix (deferred: "
-        f"{result.words_with_several_cuts} with several cuts, "
-        f"{result.words_with_no_cut} with none)\n"
+        f"{result.suffix_words} suffix, "
+        f"{result.words_with_no_cut} uncut (deferred with several cuts: "
+        f"{result.words_with_several_cuts})\n"
         f"  pairs used: {result.segmented}\n"
         f"  deferred:  {result.deferred}\n"
         f"  -> {result.prefixes_path}\n"

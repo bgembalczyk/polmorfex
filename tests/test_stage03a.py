@@ -88,7 +88,7 @@ def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
         "abdykować\tabdykow+ać",
         "stereotypowo\tstereotypow+o",
     ]
-    uncut = tmp_path / "out" / "deferred" / "no_cut.tsv"
+    uncut = tmp_path / "out" / "no_cut.tsv"
     assert uncut.read_text(encoding="utf-8").splitlines() == [
         "word\tmorphs",
         "aaron\taaron+0",

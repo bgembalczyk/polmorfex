@@ -217,7 +217,7 @@ def _sort_words(
 
 
 def _write_list(root: Path, path: Path, rows: list[str]) -> dict[str, object]:
-    """Write a deferred word list and describe it for the summary."""
+    """Write a plain word list and describe it for the summary."""
     write_tsv(path, _COLUMNS, rows)
     return {
         "path": path.relative_to(root).as_posix(),
@@ -297,7 +297,7 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
             cuts, cut_types, tables, opts.sample_modulus
         )
     several_path = out / "deferred" / "several_cuts.tsv"
-    uncut_path = out / "deferred" / "no_cut.tsv"
+    uncut_path = out / "no_cut.tsv"
     several_summary = _write_list(out, several_path, several)
     uncut_summary = _write_list(out, uncut_path, uncut)
 

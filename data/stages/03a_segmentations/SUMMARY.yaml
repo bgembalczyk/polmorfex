@@ -64,7 +64,7 @@ tables:
     - word
     - morphs
   no_cut:
-    path: deferred/no_cut.tsv
+    path: no_cut.tsv
     rows: 6761
     bytes: 123814
     sha256: 9af36b20952166a6159998f71fc41f887621bcaf56f3580b371a2fefb114c52e
