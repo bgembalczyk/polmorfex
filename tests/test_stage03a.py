@@ -43,9 +43,9 @@ def test_split_prefix() -> None:
 
 
 def test_segment_combines_cuts() -> None:
-    """All cuts of a word end up in one split; none means ``+0``."""
+    """All cuts of a word end up in one split."""
     assert segment("stereotypowy", {9, 11}) == "stereotyp+ow+y"
-    assert segment("aaron", {5}) == "aaron+0"
+    assert segment("aaron", {5}) == "aaron"
     assert segment("przebiec", {4, 8}) == "prze+biec"
 
 
@@ -90,10 +90,10 @@ def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
     ]
     uncut = tmp_path / "out" / "no_cut.tsv"
     assert uncut.read_text(encoding="utf-8").splitlines() == [
-        "word\tmorphs",
-        "aaron\taaron+0",
-        "biec\tbiec+0",
-        "stereotyp\tstereotyp+0",
+        "word",
+        "aaron",
+        "biec",
+        "stereotyp",
     ]
     several = tmp_path / "out" / "deferred" / "several_cuts.tsv"
     assert several.read_text(encoding="utf-8").splitlines() == [

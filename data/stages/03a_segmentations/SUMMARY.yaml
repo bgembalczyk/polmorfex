@@ -66,8 +66,7 @@ tables:
   no_cut:
     path: no_cut.tsv
     rows: 6761
-    bytes: 123814
-    sha256: 9af36b20952166a6159998f71fc41f887621bcaf56f3580b371a2fefb114c52e
+    bytes: 55145
+    sha256: 6ba83ddfd4aed8929c2ad7a625b0d8fb9bf85e7a3f5a7537411626d27d76c8a8
     columns:
     - word
-    - morphs

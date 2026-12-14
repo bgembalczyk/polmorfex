@@ -59,7 +59,7 @@ czyszczenia także `removed/<reguła>.tsv`).
   [`sample_suffix_segmentations.tsv`](data/stages/03a_segmentations/sample_suffix_segmentations.tsv));
   `+` oddziela morfy. Trzecia lista,
   [`no_cut.tsv`](data/stages/03a_segmentations/no_cut.tsv), to słowa bez
-  żadnego cięcia (`biec+0`, `0` to końcówka zerowa). Cięcia wynikają z podanego afiksu (`abdykow+anie`,
+  żadnego cięcia (np. `biec`), sama kolumna `word`. Cięcia wynikają z podanego afiksu (`abdykow+anie`,
   `prze+biec`). Pary fleksyjne są na razie pominięte, bo bez podanego
   afiksu nie da się w nich wykryć oboczności.
   - `deferred/several_cuts.tsv` — słowa, które po złączeniu mają więcej niż

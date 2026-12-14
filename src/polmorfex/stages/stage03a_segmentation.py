@@ -7,11 +7,11 @@ out until their alternations can be detected too.
 Every word gets one row. Cuts found for it in different pairs are
 combined, and a word with more than one cut is deferred:
 ``stereotyp|owy`` (derived word) and ``stereotypow|y`` (base) give
-``stereotyp+ow+y``. ``+`` separates morphs and ``0`` is the empty ending
-of a word with no cut at all.
+``stereotyp+ow+y``. ``+`` separates morphs.
 
 Prefix and suffix splits go to separate tables, chosen by the affix
-that made the cut. Words with no cut are listed separately.
+that made the cut. Words with no cut are listed separately as plain
+words.
 """
 
 import time
@@ -38,7 +38,6 @@ if TYPE_CHECKING:
 
 DEFAULT_OUTPUT_DIR = Path("data/stages/03a_segmentations")
 _SEPARATOR = "+"
-_EMPTY = "0"
 _COLUMNS = ["word", "morphs"]
 _AFFIX_TYPES = ("prefix", "suffix")
 _DEFERRED_COLUMNS = [
@@ -85,10 +84,8 @@ def split_prefix(word: str, base: str, prefix: str) -> Split | Reason:
 
 
 def segment(word: str, cuts: set[int]) -> str:
-    """Render ``word`` cut at every position in ``cuts``."""
+    """Render ``word`` cut at every position in ``cuts`` inside it."""
     inner = sorted(cut for cut in cuts if 0 < cut < len(word))
-    if not inner:
-        return _SEPARATOR.join((word, _EMPTY))
     bounds = [0, *inner, len(word)]
     return _SEPARATOR.join(word[start:end] for start, end in pairwise(bounds))
 
@@ -206,7 +203,7 @@ def _sort_words(
         if morphs.count(_SEPARATOR) > 1:
             several.append(f"{word}\t{morphs}")
         elif word not in cut_types:
-            uncut.append(f"{word}\t{morphs}")
+            uncut.append(word)
         else:
             for affix_type in cut_types[word]:
                 tables[affix_type].write(
@@ -216,15 +213,17 @@ def _sort_words(
     return several, uncut
 
 
-def _write_list(root: Path, path: Path, rows: list[str]) -> dict[str, object]:
+def _write_list(
+    root: Path, path: Path, columns: list[str], rows: list[str]
+) -> dict[str, object]:
     """Write a plain word list and describe it for the summary."""
-    write_tsv(path, _COLUMNS, rows)
+    write_tsv(path, columns, rows)
     return {
         "path": path.relative_to(root).as_posix(),
         "rows": len(rows),
         "bytes": path.stat().st_size,
         "sha256": compute_sha256(path),
-        "columns": list(_COLUMNS),
+        "columns": list(columns),
     }
 
 
@@ -298,8 +297,8 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
         )
     several_path = out / "deferred" / "several_cuts.tsv"
     uncut_path = out / "no_cut.tsv"
-    several_summary = _write_list(out, several_path, several)
-    uncut_summary = _write_list(out, uncut_path, uncut)
+    several_summary = _write_list(out, several_path, _COLUMNS, several)
+    uncut_summary = _write_list(out, uncut_path, ["word"], uncut)
 
     summary = {
         "stage": "03a_segmentations",
