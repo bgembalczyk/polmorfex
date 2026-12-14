@@ -53,16 +53,14 @@ czyszczenia także `removed/<reguła>.tsv`).
     a także katalog trwałych odrzutów `removed/`.
 - **Etap 03a — podział na morfy (`data/stages/03a_segmentations/`)**:
   jedna lista `segmentations.tsv` (`word`, `word_morphs`, `base_lemma`,
-  `base_morphs`, `relation`, `affix_type`) z tabel Etapu 02; `+` oddziela
-  morfy, `0` to końcówka zerowa (próbka
+  `base_morphs`, `relation`, `affix_type`) z tabel `derivations.tsv` i
+  `ambiguous.tsv`; `+` oddziela morfy, `0` to końcówka zerowa (próbka
   [`sample_segmentations.tsv`](data/stages/03a_segmentations/sample_segmentations.tsv)).
-  Derywacje i pary wieloznaczne dzielone są według podanego afiksu
-  (`abdykow+anie` / `abdykow+ać`, `prze+biec` / `biec+0`), a fleksyjne po
-  najdłuższym wspólnym początku (`aborcyjn+a` / `aborcyjn+y`). Każda para
-  jest dzielona osobno.
-  - `deferred/alternations.tsv` — derywacje i pary wieloznaczne z
-    obocznościami lub niezgodnym afiksem (kolumna `reason`),
-  - `deferred/no_common_prefix.tsv` — pary fleksyjne bez wspólnego początku.
+  Pary dzielone są według podanego afiksu (`abdykow+anie` / `abdykow+ać`,
+  `prze+biec` / `biec+0`), każda osobno. Pary fleksyjne są na razie pominięte,
+  bo bez podanego afiksu nie da się w nich wykryć oboczności.
+  - `deferred/alternations.tsv` — pary z obocznościami lub niezgodnym afiksem
+    (kolumna `reason`).
 
 ```sh
 uv run polmorfex stage01

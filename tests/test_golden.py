@@ -98,11 +98,9 @@ def test_stage_outputs_match_golden_hashes(
         Stage03aOptions(
             stage02_dir=out / "02",
             output_dir=out / "03a",
-            inflection_sample_modulus=1,
             derivation_sample_modulus=1,
             ambiguous_sample_modulus=1,
             alternation_sample_modulus=1,
-            no_prefix_sample_modulus=1,
         )
     )
 

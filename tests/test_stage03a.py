@@ -8,7 +8,6 @@ from polmorfex.stages.stage03a_segmentation import (
     Reason,
     Stage03aOptions,
     build_stage03a,
-    split_inflection,
     split_prefix,
     split_suffix,
 )
@@ -50,16 +49,6 @@ def test_split_prefix() -> None:
     assert split_prefix("dojść", "iść", "do") is Reason.PREFIX_MISMATCH
 
 
-def test_split_inflection() -> None:
-    """Forms split after their longest common prefix."""
-    assert split_inflection("aborcyjna", "aborcyjny") == (
-        "aborcyjn+a",
-        "aborcyjn+y",
-    )
-    assert split_inflection("domami", "dom") == ("dom+ami", "dom+0")
-    assert split_inflection("lata", "rok") is Reason.NO_COMMON_PREFIX
-
-
 def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
     """Alternations go to their own list, not into the splits."""
     stage02 = tmp_path / "stage02"
@@ -75,11 +64,6 @@ def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
         derivation_header + "abdykowanie\tabdykować\tanie\tsuffix\n",
         encoding="utf-8",
     )
-    (stage02 / "inflections.tsv").write_text(
-        "word\tbase_lemma\naaronem\taaron\naaronów\taaron\nlata\trok\n",
-        encoding="utf-8",
-    )
-
     result = build_stage03a(
         Stage03aOptions(stage02_dir=stage02, output_dir=tmp_path / "out")
     )
@@ -91,9 +75,8 @@ def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
     assert result.segmented == {
         "derivation": 1,
         "ambiguous": 1,
-        "inflection": 2,
     }
-    assert result.deferred == {"no_common_prefix": 1, "stem_mismatch": 1}
+    assert result.deferred == {"stem_mismatch": 1}
     alternations = tmp_path / "out" / "deferred" / "alternations.tsv"
     assert "abadanka" in alternations.read_text(encoding="utf-8")
     assert result.lemmas_with_conflicting_splits == 0

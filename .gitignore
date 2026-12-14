@@ -16,7 +16,6 @@ data/stages/*/deferred/multi_lemma_inflections.tsv
 data/stages/*/graphs/*.html
 data/stages/*/segmentations.tsv
 data/stages/*/deferred/alternations.tsv
-data/stages/*/deferred/no_common_prefix.tsv
 data/stages/**/*.tsv.gz
 data/stages/**/*.jsonl
 data/stages/**/*.parquet

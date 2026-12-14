@@ -1,10 +1,12 @@
-"""Stage 03a: split Stage 02 word pairs into morphs.
+"""Stage 03a: split Stage 02 pairs with a known affix into morphs.
 
-Each pair is split on its own, so two pairs may split the same lemma
-differently. ``+`` separates morphs and ``0`` is the empty ending.
+Only ``derivations.tsv`` and ``ambiguous.tsv`` are used: they name the
+affix, so stem alternations can be detected. Inflectional pairs are left
+out until their alternations can be detected too.
+
+``+`` separates morphs and ``0`` is the empty ending.
 """
 
-import os
 import time
 from collections import Counter
 from contextlib import ExitStack
@@ -52,7 +54,6 @@ class Reason(StrEnum):
     STEM_MISMATCH = "stem_mismatch"
     PREFIX_MISMATCH = "prefix_mismatch"
     AFFIX_NOT_IN_WORD = "affix_not_in_word"
-    NO_COMMON_PREFIX = "no_common_prefix"
     PLUS_IN_WORD = "plus_in_word"
 
 
@@ -82,30 +83,15 @@ def split_prefix(word: str, base: str, prefix: str) -> Split | Reason:
     return _join(prefix, base), _join(base, _EMPTY)
 
 
-def split_inflection(word: str, base: str) -> Split | Reason:
-    """Split both forms after their longest common prefix."""
-    # Character-wise on purpose; commonpath() compares path components.
-    stem = os.path.commonprefix([word, base])  # noqa: RUF071
-    if not stem:
-        return Reason.NO_COMMON_PREFIX
-    size = len(stem)
-    return (
-        _join(stem, word[size:] or _EMPTY),
-        _join(stem, base[size:] or _EMPTY),
-    )
-
-
 @dataclass(frozen=True, slots=True)
 class Stage03aOptions:
     """Paths and sampling parameters for Stage 03a."""
 
     stage02_dir: Path = DEFAULT_STAGE02_DIR
     output_dir: Path = DEFAULT_OUTPUT_DIR
-    inflection_sample_modulus: int = 1500
     derivation_sample_modulus: int = 20
     ambiguous_sample_modulus: int = 5
     alternation_sample_modulus: int = 5
-    no_prefix_sample_modulus: int = 300
 
 
 @dataclass(frozen=True, slots=True)
@@ -193,14 +179,8 @@ def _affixed_pairs(path: Path, relation: str) -> Iterator[_Pair]:
         yield _Pair(word, base, relation, morpheme, affix_type, split)
 
 
-def _inflection_pairs(path: Path) -> Iterator[_Pair]:
-    for word, base in read_columns(path, ("word", "base_lemma")):
-        split = split_inflection(word, base)
-        yield _Pair(word, base, "inflection", "", "ending", split)
-
-
 def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
-    """Split derivational, ambiguous, and inflectional pairs."""
+    """Split derivational and ambiguous pairs."""
     t0 = time.perf_counter()
     opts = options if options is not None else Stage03aOptions()
     out = opts.output_dir
@@ -216,10 +196,6 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
         (
             _affixed_pairs(opts.stage02_dir / "ambiguous.tsv", "ambiguous"),
             opts.ambiguous_sample_modulus,
-        ),
-        (
-            _inflection_pairs(opts.stage02_dir / "inflections.tsv"),
-            opts.inflection_sample_modulus,
         ),
     )
     segmented: Counter[str] = Counter()
@@ -240,12 +216,6 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
             out / "deferred" / "sample_alternations.tsv",
             _DEFERRED_COLUMNS,
         )
-        no_prefix = _Table(
-            stack,
-            out / "deferred" / "no_common_prefix.tsv",
-            out / "deferred" / "sample_no_common_prefix.tsv",
-            _DEFERRED_COLUMNS,
-        )
         for pairs, modulus in sources:
             for pair in pairs:
                 split = pair.split
@@ -253,21 +223,20 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
                     split = Reason.PLUS_IN_WORD
                 if isinstance(split, Reason):
                     deferred[split.value] += 1
-                    table, step = (
-                        (no_prefix, opts.no_prefix_sample_modulus)
-                        if pair.relation == "inflection"
-                        else (alternations, opts.alternation_sample_modulus)
-                    )
-                    table.write(
+                    alternations.write(
                         (
                             pair.word,
                             pair.base,
                             pair.relation,
-                            pair.morpheme or "-",
+                            pair.morpheme,
                             pair.affix_type,
                             split.value,
                         ),
-                        sampled=in_pair_sample(pair.word, pair.base, step),
+                        sampled=in_pair_sample(
+                            pair.word,
+                            pair.base,
+                            opts.alternation_sample_modulus,
+                        ),
                     )
                     continue
                 segmented[pair.relation] += 1
@@ -291,10 +260,9 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
     summary = {
         "stage": "03a_segmentations",
         "description": (
-            "Morph splits of Stage 02 pairs. Derivational and ambiguous "
-            "pairs use the annotated affix and are deferred when the stem "
-            "changes; inflectional pairs are split after their longest "
-            "common prefix."
+            "Morph splits of derivational and ambiguous Stage 02 pairs, "
+            "using the annotated affix. Pairs whose stem changes are "
+            "deferred; inflectional pairs are not processed yet."
         ),
         "segmented": dict(segmented),
         "deferred": dict(sorted(deferred.items())),
@@ -302,7 +270,6 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
         "tables": {
             "segmentations": main.summary(out),
             "alternations": alternations.summary(out),
-            "no_common_prefix": no_prefix.summary(out),
         },
     }
     summary_path.write_text(
