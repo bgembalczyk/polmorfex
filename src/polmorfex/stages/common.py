@@ -1,13 +1,9 @@
-"""Shared parallel collection, sampling, and summary helpers."""
+"""Shared filtering, sampling, and summary helpers."""
 
-import gzip
 import hashlib
-import json
-import os
 import time
 import unicodedata
 from collections import Counter
-from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, NamedTuple
@@ -15,9 +11,10 @@ from typing import TYPE_CHECKING, NamedTuple
 import yaml
 
 from polmorfex.sources import compute_sha256
+from polmorfex.stages.parallel import parallel_map, worker_count
+from polmorfex.stages.readers import SourceInput, find_inputs
 from polmorfex.stages.source_flags import (
     ALL_SOURCES,
-    SourceFlag,
     flag_columns,
     format_flags,
     format_sources,
@@ -27,7 +24,6 @@ from polmorfex.stages.source_flags import (
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable
 
-_MIN_PARALLEL_BYTES = 4 * 1024 * 1024
 DEFAULT_MAX_REMOVED_ROWS = 5000
 LEMMAS_FILENAME = "lemmas.tsv"
 
@@ -170,153 +166,16 @@ def in_canary_sample(item: str, modulus: int) -> bool:
     return int.from_bytes(digest, "big") % modulus == 0
 
 
-def find_tab_data_offset(plain_path: Path) -> int:
-    """Return byte offset of the first data row in a Morfeusz tab."""
-    in_copyright = False
-    offset = 0
-    with plain_path.open("rb") as handle:
-        while line := handle.readline():
-            if line.startswith(b"#<COPYRIGHT>"):
-                in_copyright = True
-                offset = handle.tell()
-                continue
-            if line.startswith(b"#</COPYRIGHT>"):
-                in_copyright = False
-                offset = handle.tell()
-                continue
-            if in_copyright or line.startswith(b"#") or not line.strip():
-                offset = handle.tell()
-                continue
-            break
-    return offset
-
-
-def split_byte_ranges(
-    file_path: Path,
-    start_offset: int,
-    num_chunks: int,
-) -> list[tuple[int, int]]:
-    """Split ``file_path`` into newline-aligned byte ranges."""
-    file_size = file_path.stat().st_size
-    if file_size <= start_offset:
-        return []
-    span = file_size - start_offset
-    if num_chunks <= 1 or span < _MIN_PARALLEL_BYTES:
-        return [(start_offset, file_size)]
-
-    step = max(1, span // num_chunks)
-    ranges: list[tuple[int, int]] = []
-    with file_path.open("rb") as handle:
-        cursor = start_offset
-        while cursor < file_size:
-            target_end = min(file_size, cursor + step)
-            if target_end < file_size:
-                handle.seek(target_end)
-                handle.readline()
-                end = handle.tell()
-            else:
-                end = file_size
-            if end > cursor:
-                ranges.append((cursor, end))
-            cursor = end
-    return ranges
-
-
-def split_lines(block: bytes) -> list[str]:
-    """Split on newlines only, unlike ``str.splitlines``.
-
-    Unicode separators such as U+2028 are valid inside JSON strings.
-    """
-    text = block.decode("utf-8").replace("\r\n", "\n")
-    return text.removesuffix("\n").split("\n")
-
-
-def _worker_morphynet(tsv_path: Path) -> tuple[int, set[str]]:
+def _collect_items_from(source: SourceInput) -> tuple[int, set[str]]:
     found: set[str] = set()
-    with tsv_path.open("r", encoding="utf-8") as handle:
-        for line in handle:
-            parts = line.rstrip("\r\n").split("\t")
-            _add_to_set(found, parts[0])
-            _add_to_set(found, parts[1])
-    return SourceFlag.MORPHYNET, found
-
-
-def _worker_metamorphosis(useg_path: Path) -> tuple[int, set[str]]:
-    found: set[str] = set()
-    with useg_path.open("r", encoding="utf-8") as handle:
-        for line in handle:
-            parts = line.rstrip("\r\n").split("\t")
-            for lemma_part in parts[1].split("|"):
-                _add_to_set(found, lemma_part)
-    return SourceFlag.UNISEGMENTS_METAMORPHOSIS, found
-
-
-def _worker_tab_chunk(
-    plain_path: Path,
-    start: int,
-    end: int,
-    bit: int,
-) -> tuple[int, set[str]]:
-    found: set[str] = set()
-    with plain_path.open("rb") as handle:
-        handle.seek(start)
-        raw_block = handle.read(end - start)
-    for line in split_lines(raw_block):
-        if not line or line.startswith("#"):
-            continue
-        parts = line.split("\t")
-        _add_to_set(found, parts[1].split(":", 1)[0])
-    return bit, found
-
-
-def _worker_tab_gz(
-    gz_path: Path,
-    bit: int,
-) -> tuple[int, set[str]]:
-    found: set[str] = set()
-    in_copyright = False
-    with gzip.open(gz_path, "rt", encoding="utf-8") as handle:
-        for line in handle:
-            if line.startswith("#<COPYRIGHT>"):
-                in_copyright = True
-                continue
-            if line.startswith("#</COPYRIGHT>"):
-                in_copyright = False
-                continue
-            if in_copyright or line.startswith("#") or not line.strip():
-                continue
-            parts = line.rstrip("\r\n").split("\t")
-            _add_to_set(found, parts[1].split(":", 1)[0])
-    return bit, found
-
-
-def _collect_nkjp_stream(handle: Iterable[str]) -> set[str]:
-    found: set[str] = set()
-    for line in handle:
-        record = json.loads(line)
-        for lemma in record["lemmas"]:
-            _add_to_set(found, lemma.split(":", 1)[0])
-    return found
-
-
-def _worker_nkjp_chunk(
-    plain_path: Path,
-    start: int,
-    end: int,
-) -> tuple[int, set[str]]:
-    with plain_path.open("rb") as handle:
-        handle.seek(start)
-        raw_block = handle.read(end - start)
-    return SourceFlag.NKJP1M, _collect_nkjp_stream(split_lines(raw_block))
-
-
-def _worker_nkjp_gz(gz_path: Path) -> tuple[int, set[str]]:
-    with gzip.open(gz_path, "rt", encoding="utf-8") as handle:
-        return SourceFlag.NKJP1M, _collect_nkjp_stream(handle)
+    for _, lemmas in source.records():
+        for lemma in lemmas:
+            _add_to_set(found, lemma)
+    return source.source, found
 
 
 def _merge_results(
-    results: list[tuple[int, set[str]]],
+    results: Iterable[tuple[int, set[str]]],
 ) -> tuple[dict[str, int], int]:
     exact_seen: set[str] = set()
     merged: dict[str, int] = {}
@@ -328,116 +187,14 @@ def _merge_results(
     return merged, len(exact_seen)
 
 
-def _build_tasks(
-    cfg: StageConfig,
-    workers: int,
-) -> list[tuple[object, ...]]:
-    tasks: list[tuple[object, ...]] = [
-        (
-            "morphynet",
-            cfg.sources_dir / "morphynet" / "pol.derivational.v1.tsv",
-        ),
-        (
-            "metamorphosis",
-            cfg.sources_dir
-            / "unisegments_metamorphosis"
-            / "pol-Metamorphosis.useg",
-        ),
-    ]
-    tab_chunks = max(1, workers // 2) if workers > 1 else 1
-    nkjp_chunks = max(1, workers // 4) if workers > 1 else 1
-
-    for plain, gz, bit in (
-        (
-            cfg.downloads_dir / "sgjp" / "sgjp-20261115.tab",
-            cfg.downloads_dir / "sgjp" / "sgjp-20261115.tab.gz",
-            SourceFlag.SGJP,
-        ),
-        (
-            cfg.downloads_dir / "polimorf" / "polimorf-20261115.tab",
-            cfg.downloads_dir / "polimorf" / "polimorf-20261115.tab.gz",
-            SourceFlag.POLIMORF,
-        ),
-    ):
-        if plain.is_file():
-            offset = find_tab_data_offset(plain)
-            tasks.extend(
-                ("tab_chunk", plain, start, end, bit)
-                for start, end in split_byte_ranges(plain, offset, tab_chunks)
-            )
-        elif gz.is_file():
-            tasks.append(("tab_gz", gz, bit))
-        else:
-            msg = f"Neither {plain} nor {gz} exists"
-            raise FileNotFoundError(msg)
-
-    nkjp_dir = cfg.downloads_dir / "nkjp1m"
-    for split in ("train", "dev", "test"):
-        plain = nkjp_dir / f"nkjp1m_{split}.jsonl"
-        gz = nkjp_dir / f"nkjp1m_{split}.jsonl.gz"
-        if plain.is_file():
-            tasks.extend(
-                ("nkjp_chunk", plain, start, end)
-                for start, end in split_byte_ranges(plain, 0, nkjp_chunks)
-            )
-        elif gz.is_file():
-            tasks.append(("nkjp_gz", gz))
-        else:
-            msg = f"Neither {plain} nor {gz} exists"
-            raise FileNotFoundError(msg)
-    return tasks
-
-
-def _run_task(task: tuple[object, ...]) -> tuple[int, set[str]]:
-    try:
-        return _dispatch_task(task)
-    except (IndexError, KeyError, ValueError) as exc:
-        msg = f"Malformed input in task {task!r}: {exc!r}"
-        raise ValueError(msg) from exc
-
-
-def _dispatch_task(task: tuple[object, ...]) -> tuple[int, set[str]]:
-    kind = task[0]
-    if kind == "morphynet" and isinstance(task[1], Path):
-        return _worker_morphynet(task[1])
-    if kind == "metamorphosis" and isinstance(task[1], Path):
-        return _worker_metamorphosis(task[1])
-    if (
-        kind == "tab_chunk"
-        and isinstance(task[1], Path)
-        and isinstance(task[2], int)
-        and isinstance(task[3], int)
-        and isinstance(task[4], int)
-    ):
-        return _worker_tab_chunk(task[1], task[2], task[3], task[4])
-    if (
-        kind == "tab_gz"
-        and isinstance(task[1], Path)
-        and isinstance(task[2], int)
-    ):
-        return _worker_tab_gz(task[1], task[2])
-    if (
-        kind == "nkjp_chunk"
-        and isinstance(task[1], Path)
-        and isinstance(task[2], int)
-        and isinstance(task[3], int)
-    ):
-        return _worker_nkjp_chunk(task[1], task[2], task[3])
-    if kind == "nkjp_gz" and isinstance(task[1], Path):
-        return _worker_nkjp_gz(task[1])
-    msg = f"Invalid stage task: {task!r}"
-    raise ValueError(msg)
-
-
 def _collect_items(
     cfg: StageConfig,
     workers: int,
 ) -> tuple[dict[str, int], int]:
-    tasks = _build_tasks(cfg, workers)
-    if workers <= 1:
-        return _merge_results([_run_task(task) for task in tasks])
-    with ProcessPoolExecutor(max_workers=workers) as pool:
-        return _merge_results(list(pool.map(_run_task, tasks)))
+    inputs = find_inputs(
+        cfg.sources_dir, cfg.downloads_dir, workers, ALL_SOURCES
+    )
+    return _merge_results(parallel_map(_collect_items_from, inputs, workers))
 
 
 def _format_compact_row(item: str, mask: int) -> str:
@@ -667,14 +424,12 @@ def build_vocabulary_stage(
 ) -> StageResult:
     """Collect unique base lemmas and write stage artifacts."""
     t0 = time.perf_counter()
-    worker_count = (
-        max(1, workers) if workers is not None else max(1, os.cpu_count() or 1)
-    )
-    items, total_exact_case = _collect_items(cfg, worker_count)
+    count = worker_count(workers)
+    items, total_exact_case = _collect_items(cfg, count)
     return write_stage_outputs(
         cfg,
         items,
         total_exact_case=total_exact_case,
         elapsed_start=t0,
-        worker_count=worker_count,
+        worker_count=count,
     )

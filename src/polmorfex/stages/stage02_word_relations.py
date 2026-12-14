@@ -1,11 +1,7 @@
 """Stage 02: build inflection, derivation, and ambiguous pair tables."""
 
-import gzip
-import json
-import os
 import time
 from collections import Counter
-from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 from itertools import chain
 from operator import itemgetter
@@ -14,7 +10,7 @@ from typing import TYPE_CHECKING, NamedTuple
 
 import yaml
 
-from polmorfex.sources import compute_sha256
+from polmorfex.sources import compute_sha256, load_manifest
 from polmorfex.stages.common import (
     DEFAULT_DOWNLOADS_DIR,
     DEFAULT_MAX_REMOVED_ROWS,
@@ -23,14 +19,13 @@ from polmorfex.stages.common import (
     STANDARD_FILTERS,
     RemovedRule,
     apply_filters,
-    find_tab_data_offset,
     in_canary_sample,
     is_word,
     load_stage_tsv,
-    split_byte_ranges,
-    split_lines,
     write_removed_logs,
 )
+from polmorfex.stages.parallel import parallel_map, worker_count
+from polmorfex.stages.readers import SourceInput, declared_files, find_inputs
 from polmorfex.stages.source_flags import (
     INFLECTION_SOURCES,
     SourceFlag,
@@ -155,222 +150,18 @@ def _init_allowed_lemmas(allowed: frozenset[str]) -> None:
     _WORKER_STATE["allowed"] = allowed
 
 
-def _worker_metamorphosis(
-    useg_path: Path,
-    allowed: frozenset[str],
-) -> WorkerOutput:
-    acc = _PairAccumulator()
-    with useg_path.open("r", encoding="utf-8") as handle:
-        for line in handle:
-            parts = line.rstrip("\r\n").split("\t")
-            lemma_parts = [
-                part.strip().lower()
-                for part in parts[1].split("|")
-                if part.strip()
-            ]
-            lemma_allowed = bool(lemma_parts) and all(
-                part in allowed for part in lemma_parts
-            )
-            acc.record(parts[0], lemma_parts, lemma_allowed=lemma_allowed)
-    return SourceFlag.UNISEGMENTS_METAMORPHOSIS, acc.kept, acc.rejected
-
-
-def _worker_tab_chunk(
-    plain_path: Path,
-    start: int,
-    end: int,
-    bit: int,
-    allowed: frozenset[str],
-) -> WorkerOutput:
-    acc = _PairAccumulator()
-    with plain_path.open("rb") as handle:
-        handle.seek(start)
-        raw_block = handle.read(end - start)
-    for line in split_lines(raw_block):
-        if not line or line.startswith("#"):
-            continue
-        parts = line.split("\t")
-        base_lemma = parts[1].split(":", 1)[0].strip().lower()
-        acc.record(
-            parts[0],
-            [base_lemma],
-            lemma_allowed=base_lemma in allowed,
-        )
-    return bit, acc.kept, acc.rejected
-
-
-def _worker_tab_gz(
-    gz_path: Path,
-    bit: int,
-    allowed: frozenset[str],
-) -> WorkerOutput:
-    acc = _PairAccumulator()
-    in_copyright = False
-    with gzip.open(gz_path, "rt", encoding="utf-8") as handle:
-        for line in handle:
-            if line.startswith("#<COPYRIGHT>"):
-                in_copyright = True
-                continue
-            if line.startswith("#</COPYRIGHT>"):
-                in_copyright = False
-                continue
-            if in_copyright or line.startswith("#") or not line.strip():
-                continue
-            parts = line.rstrip("\r\n").split("\t")
-            base_lemma = parts[1].split(":", 1)[0].strip().lower()
-            acc.record(
-                parts[0],
-                [base_lemma],
-                lemma_allowed=base_lemma in allowed,
-            )
-    return bit, acc.kept, acc.rejected
-
-
-def _worker_nkjp_chunk(
-    plain_path: Path,
-    start: int,
-    end: int,
-    allowed: frozenset[str],
-) -> WorkerOutput:
-    acc = _PairAccumulator()
-    with plain_path.open("rb") as handle:
-        handle.seek(start)
-        raw_block = handle.read(end - start)
-    for line in split_lines(raw_block):
-        if not line:
-            continue
-        record = json.loads(line)
-        for token, lemma in zip(
-            record["tokens"],
-            record["lemmas"],
-            strict=True,
-        ):
-            base_lemma = lemma.split(":", 1)[0].strip().lower()
-            acc.record(
-                token,
-                [base_lemma],
-                lemma_allowed=base_lemma in allowed,
-            )
-    return SourceFlag.NKJP1M, acc.kept, acc.rejected
-
-
-def _worker_nkjp_gz(
-    gz_path: Path,
-    allowed: frozenset[str],
-) -> WorkerOutput:
-    acc = _PairAccumulator()
-    with gzip.open(gz_path, "rt", encoding="utf-8") as handle:
-        for line in handle:
-            record = json.loads(line)
-            for token, lemma in zip(
-                record["tokens"],
-                record["lemmas"],
-                strict=True,
-            ):
-                base_lemma = lemma.split(":", 1)[0].strip().lower()
-                acc.record(
-                    token,
-                    [base_lemma],
-                    lemma_allowed=base_lemma in allowed,
-                )
-    return SourceFlag.NKJP1M, acc.kept, acc.rejected
-
-
-def _build_tasks(
-    sources_dir: Path,
-    downloads_dir: Path,
-    workers: int,
-) -> list[tuple[object, ...]]:
-    tasks: list[tuple[object, ...]] = [
-        (
-            "metamorphosis",
-            sources_dir
-            / "unisegments_metamorphosis"
-            / "pol-Metamorphosis.useg",
-        ),
-    ]
-    tab_chunks = max(1, workers // 2) if workers > 1 else 1
-    nkjp_chunks = max(1, workers // 4) if workers > 1 else 1
-
-    for plain, gz, bit in (
-        (
-            downloads_dir / "sgjp" / "sgjp-20261115.tab",
-            downloads_dir / "sgjp" / "sgjp-20261115.tab.gz",
-            SourceFlag.SGJP,
-        ),
-        (
-            downloads_dir / "polimorf" / "polimorf-20261115.tab",
-            downloads_dir / "polimorf" / "polimorf-20261115.tab.gz",
-            SourceFlag.POLIMORF,
-        ),
-    ):
-        if plain.is_file():
-            offset = find_tab_data_offset(plain)
-            tasks.extend(
-                ("tab_chunk", plain, start, end, bit)
-                for start, end in split_byte_ranges(plain, offset, tab_chunks)
-            )
-        elif gz.is_file():
-            tasks.append(("tab_gz", gz, bit))
-        else:
-            msg = f"Neither {plain} nor {gz} exists"
-            raise FileNotFoundError(msg)
-
-    nkjp_dir = downloads_dir / "nkjp1m"
-    for split in ("train", "dev", "test"):
-        plain = nkjp_dir / f"nkjp1m_{split}.jsonl"
-        gz = nkjp_dir / f"nkjp1m_{split}.jsonl.gz"
-        if plain.is_file():
-            tasks.extend(
-                ("nkjp_chunk", plain, start, end)
-                for start, end in split_byte_ranges(plain, 0, nkjp_chunks)
-            )
-        elif gz.is_file():
-            tasks.append(("nkjp_gz", gz))
-        else:
-            msg = f"Neither {plain} nor {gz} exists"
-            raise FileNotFoundError(msg)
-    return tasks
-
-
-def _run_task(task: tuple[object, ...]) -> WorkerOutput:
-    try:
-        return _dispatch_task(task)
-    except (IndexError, KeyError, ValueError) as exc:
-        msg = f"Malformed input in task {task!r}: {exc!r}"
-        raise ValueError(msg) from exc
-
-
-def _dispatch_task(task: tuple[object, ...]) -> WorkerOutput:
+def _collect_pairs(source: SourceInput) -> WorkerOutput:
     allowed = _WORKER_STATE["allowed"]
-    kind = task[0]
-    if kind == "metamorphosis" and isinstance(task[1], Path):
-        return _worker_metamorphosis(task[1], allowed)
-    if (
-        kind == "tab_chunk"
-        and isinstance(task[1], Path)
-        and isinstance(task[2], int)
-        and isinstance(task[3], int)
-        and isinstance(task[4], int)
-    ):
-        return _worker_tab_chunk(task[1], task[2], task[3], task[4], allowed)
-    if (
-        kind == "tab_gz"
-        and isinstance(task[1], Path)
-        and isinstance(task[2], int)
-    ):
-        return _worker_tab_gz(task[1], task[2], allowed)
-    if (
-        kind == "nkjp_chunk"
-        and isinstance(task[1], Path)
-        and isinstance(task[2], int)
-        and isinstance(task[3], int)
-    ):
-        return _worker_nkjp_chunk(task[1], task[2], task[3], allowed)
-    if kind == "nkjp_gz" and isinstance(task[1], Path):
-        return _worker_nkjp_gz(task[1], allowed)
-    msg = f"Invalid stage02 task: {task!r}"
-    raise ValueError(msg)
+    acc = _PairAccumulator()
+    for form, raw_lemmas in source.records():
+        lemmas = [
+            lemma.strip().lower() for lemma in raw_lemmas if lemma.strip()
+        ]
+        lemma_allowed = bool(lemmas) and all(
+            lemma in allowed for lemma in lemmas
+        )
+        acc.record(form, lemmas, lemma_allowed=lemma_allowed)
+    return source.source, acc.kept, acc.rejected
 
 
 def _load_morphynet_derivations(
@@ -379,7 +170,11 @@ def _load_morphynet_derivations(
 ) -> tuple[dict[Pair, tuple[int, set[DerivMeta]]], dict[Pair, int]]:
     kept: dict[Pair, tuple[int, set[DerivMeta]]] = {}
     rejected: dict[Pair, int] = {}
-    tsv_path = sources_dir / "morphynet" / "pol.derivational.v1.tsv"
+    manifest = load_manifest(
+        sources_dir / SourceFlag.MORPHYNET.source_id / "SOURCE.yaml"
+    )
+    # MorphyNet is committed, so no downloads directory is involved.
+    (tsv_path,) = declared_files(manifest, sources_dir, ".tsv")
     with tsv_path.open("r", encoding="utf-8") as handle:
         for number, line in enumerate(handle, start=1):
             parts = line.rstrip("\r\n").split("\t")
@@ -419,19 +214,20 @@ def _format_deriv_meta(metas: set[DerivMeta]) -> str:
 def _collect_inflections(
     opts: Stage02Options,
     allowed: frozenset[str],
-    worker_count: int,
+    workers: int,
 ) -> tuple[dict[Pair, int], dict[Pair, int]]:
-    tasks = _build_tasks(opts.sources_dir, opts.downloads_dir, worker_count)
-    if worker_count <= 1:
-        _init_allowed_lemmas(allowed)
-        outputs = [_run_task(task) for task in tasks]
-    else:
-        with ProcessPoolExecutor(
-            max_workers=worker_count,
-            initializer=_init_allowed_lemmas,
-            initargs=(allowed,),
-        ) as pool:
-            outputs = list(pool.map(_run_task, tasks))
+    inputs = find_inputs(
+        opts.sources_dir,
+        opts.downloads_dir,
+        workers,
+        INFLECTION_SOURCES,
+    )
+    outputs = parallel_map(
+        _collect_pairs,
+        inputs,
+        workers,
+        setup=(_init_allowed_lemmas, (allowed,)),
+    )
 
     kept_pairs: dict[Pair, int] = {}
     rejected_pairs: dict[Pair, int] = {}
@@ -966,15 +762,11 @@ def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
     """Build Stage 02 inflection, derivation, and ambiguous tables."""
     t0 = time.perf_counter()
     opts = options if options is not None else Stage02Options()
-    worker_count = (
-        max(1, opts.workers)
-        if opts.workers is not None
-        else max(1, os.cpu_count() or 1)
-    )
+    count = worker_count(opts.workers)
     stage01_path = opts.stage01_dir / LEMMAS_FILENAME
     allowed = load_stage_tsv(stage01_path)
 
-    raw_infl, rej_infl = _collect_inflections(opts, allowed, worker_count)
+    raw_infl, rej_infl = _collect_inflections(opts, allowed, count)
     raw_deriv, rej_deriv = _load_morphynet_derivations(
         opts.sources_dir, allowed
     )
@@ -1024,5 +816,5 @@ def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
         summary_path=summary_path,
         removed_by_rule=removed_by_rule,
         elapsed_seconds=round(time.perf_counter() - t0, 2),
-        workers=worker_count,
+        workers=count,
     )

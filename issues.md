@@ -23,7 +23,7 @@ Numery linii odnoszą się do commita `11001ae`.
 
 ### Reużywalność i podział (`sources.py`)
 
-- [ ] Etapy omijają manifesty: `stages/common.py`
+- [x] Etapy omijają manifesty: `stages/common.py`
   i `stages/stage02_word_relations.py` mają na sztywno nazwy plików
   (np. `sgjp-20261115.tab.gz`). Użyć `load_manifest` i `resolve_file_path`,
   zachowując obsługę rozpakowanych `.tab` i `.jsonl`.
@@ -132,7 +132,7 @@ Numery linii odnoszą się do commita `11001ae`.
 
 ### Wydajność (z lektury kodu, nie mierzone) (`stages/stage02_word_relations.py`)
 
-- [ ] `handle.read(end - start)` z `decode` i `splitlines` (`:176`, `:226`)
+- [x] `handle.read(end - start)` z `decode` i `splitlines` (`:176`, `:226`)
   trzyma w pamięci cały fragment w kilku kopiach; przy 1-3 procesach to cały
   plik `.tab`. Czytać linia po linii.
 - [x] `lemmas.tsv` jest czytany dwa razy (`:988` i `_init_allowed_lemmas`),
@@ -140,10 +140,10 @@ Numery linii odnoszą się do commita `11001ae`.
 
 ### Reużywalność (`stages/stage02_word_relations.py`)
 
-- [ ] Parsery źródeł i `_build_tasks` są napisane drugi raz względem
+- [x] Parsery źródeł i `_build_tasks` są napisane drugi raz względem
   `common.py`. Wydzielić `stages/readers.py`: po jednej funkcji na format,
   zwracającej `(forma, lemat)`, używanej przez etapy 01 i 02.
-- [ ] `_run_task` i krotki `tuple[object, ...]` z łańcuchem `isinstance`
+- [x] `_run_task` i krotki `tuple[object, ...]` z łańcuchem `isinstance`
   (`:324-353`) są zbędne. Zadanie jako `functools.partial` funkcji modułowej
   da się przekazać do procesu i nie gubi typów. Nie wiązać w nim `allowed`,
   bo zbiór lematów byłby serializowany dla każdego zadania: zostawić
@@ -314,9 +314,9 @@ w sekcjach etapów 01 i 02.
 
 ### Wydajność i współczesny Python (z lektury kodu, nie mierzone) (`stages/common.py`)
 
-- [ ] `list(pool.map(...))` (`:486`) i `exact_seen` trzymają naraz wszystkie
+- [x] `list(pool.map(...))` (`:486`) i `exact_seen` trzymają naraz wszystkie
   zbiory z procesów. Scalać wyniki z iteratora, bez `list`.
-- [ ] `os.process_cpu_count()` zamiast `os.cpu_count()` (`:784`); liczbę
+- [x] `os.process_cpu_count()` zamiast `os.cpu_count()` (`:784`); liczbę
   procesów ustalać w jednym miejscu dla obu etapów.
 
 ### Testy (`stages/common.py`)

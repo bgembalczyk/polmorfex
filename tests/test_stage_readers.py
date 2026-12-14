@@ -6,6 +6,8 @@ from typing import TYPE_CHECKING
 import pytest
 
 from polmorfex.stages import common, stage02_word_relations
+from polmorfex.stages.readers import SourceInput, parse_nkjp, parse_tab
+from polmorfex.stages.source_flags import SourceFlag
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -17,15 +19,11 @@ def test_plain_jsonl_keeps_unicode_line_separator(tmp_path: Path) -> None:
     record = {"tokens": ["a\u2028b"], "lemmas": ["x"]}
     line = json.dumps(record, ensure_ascii=False) + "\r\n"
     path.write_bytes(line.encode())
-    size = path.stat().st_size
-
-    _, found = common._worker_nkjp_chunk(path, 0, size)  # noqa: SLF001
-    _, kept, _ = stage02_word_relations._worker_nkjp_chunk(  # noqa: SLF001
-        path, 0, size, frozenset({"x"})
+    source = SourceInput(
+        SourceFlag.NKJP1M, parse_nkjp, path, (0, path.stat().st_size)
     )
 
-    assert found == {"x"}
-    assert kept == {("a\u2028b", "x")}
+    assert list(source.records()) == [("a\u2028b", ["x"])]
 
 
 @pytest.mark.parametrize(
@@ -48,10 +46,10 @@ def test_broken_source_row_names_the_file(tmp_path: Path) -> None:
     """A row without enough columns reports which file is broken."""
     path = tmp_path / "broken.tab"
     path.write_text("onlyform\n", encoding="utf-8")
-    task = ("tab_chunk", path, 0, path.stat().st_size, 4)
+    source = SourceInput(SourceFlag.SGJP, parse_tab, path)
 
     with pytest.raises(ValueError, match=r"broken\.tab"):
-        common._run_task(task)  # noqa: SLF001
+        list(source.records())
 
 
 def test_identity_pair_does_not_make_word_ambiguous() -> None:

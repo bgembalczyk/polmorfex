@@ -98,7 +98,37 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
             encoding="utf-8",
         )
 
+    for source_id, names, storage in (
+        ("morphynet", ["pol.derivational.v1.tsv"], "git"),
+        ("unisegments_metamorphosis", ["pol-Metamorphosis.useg"], "git"),
+        ("sgjp", ["sgjp-20261115.tab.gz"], "external"),
+        ("polimorf", ["polimorf-20261115.tab.gz"], "external"),
+        (
+            "nkjp1m",
+            [f"nkjp1m_{s}.jsonl.gz" for s in ("train", "dev", "test")],
+            "external",
+        ),
+    ):
+        _write_manifest(sources_dir / source_id, names, storage)
+
     return sources_dir, downloads_dir
+
+
+def _write_manifest(directory: Path, names: list[str], storage: str) -> None:
+    directory.mkdir(parents=True, exist_ok=True)
+    files = [
+        {
+            "path": name,
+            "storage": storage,
+            "url": f"https://example.test/{name}",
+            "sha256": "0" * 64,
+        }
+        for name in names
+    ]
+    manifest = {"id": directory.name, "name": directory.name, "files": files}
+    (directory / "SOURCE.yaml").write_text(
+        yaml.safe_dump(manifest), encoding="utf-8"
+    )
 
 
 def test_stage01_collects_only_base_lemmas_and_matches_parallel(
