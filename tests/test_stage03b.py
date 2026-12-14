@@ -34,18 +34,14 @@ def test_build_stage03b_substitutes_stem_splits(tmp_path: Path) -> None:
         Stage03bOptions(stage03a_dir=stage03a, output_dir=tmp_path / "out")
     )
 
-    def rows(name: str) -> list[str]:
-        path = tmp_path / "out" / f"{name}_segmentations.tsv"
-        return path.read_text(encoding="utf-8").splitlines()[1:]
-
-    assert rows("prefix") == [
+    path = tmp_path / "out" / "segmentations.tsv"
+    assert path.read_text(encoding="utf-8").splitlines() == [
+        "word\tmorphs",
         "antybohater\tanty+bohater",
+        "antybohaterski\tanty+bohater+ski",
+        "ny\tn+y",
         "pożar\tpo+żar",
+        "pożarny\tpo+żar+ny",
         "przeciwpożarny\tprzeciw+po+żar+ny",
     ]
-    assert rows("suffix") == [
-        "antybohaterski\tanty+bohater+ski",
-        "pożarny\tpo+żar+ny",
-        "ny\tn+y",
-    ]
-    assert result.expanded == {"prefix": 1, "suffix": 2}
+    assert result.expanded == len(["ski", "pożarny", "przeciwpożarny"])

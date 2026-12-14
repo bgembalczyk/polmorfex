@@ -1,37 +1,22 @@
 stage: 03b_expanded_segmentations
 description: Stage 03a splits in which a stem that is itself a split word is replaced
   by its morphs, recursively.
-words:
-  prefix: 4532
-  suffix: 45832
-words_expanded:
-  prefix: 1936
-  suffix: 1447
+words: 50364
+words_expanded: 3383
 words_by_number_of_cuts:
   1: 46981
   2: 3288
   3: 94
   4: 1
 tables:
-  prefix_segmentations:
-    path: prefix_segmentations.tsv
-    rows: 4532
-    sha256: 54003550c8443a288e93d7bb57403ddaeaf502e6e8a2d6c3f22cbfb5d23c42c3
+  segmentations:
+    path: segmentations.tsv
+    rows: 50364
+    sha256: 683970f572a79e13570a7696d8162a06c869981887b45d88c02cee8f3e3ba85e
     columns:
     - word
     - morphs
     sample_file:
-      path: sample_prefix_segmentations.tsv
-      rows: 431
-      sha256: 3f58a828f8337e35532034b01f52d462fe662c612d4d6bc7c2945824c7832540
-  suffix_segmentations:
-    path: suffix_segmentations.tsv
-    rows: 45832
-    sha256: 921e3738ff0dfdd35f2418bf6590bcc84b0856ead9dcfe7981defe8f34c065a2
-    columns:
-    - word
-    - morphs
-    sample_file:
-      path: sample_suffix_segmentations.tsv
-      rows: 4673
-      sha256: e95e416e2691cde041965604878bc4bf14681af0d81265a2c836ab4db3e85083
+      path: sample_segmentations.tsv
+      rows: 5104
+      sha256: f6984a294da5540f2a2060e43c71fc0af9dd9244b74387b465c56ca006766450

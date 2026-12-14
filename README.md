@@ -74,11 +74,9 @@ czyszczenia także `removed/<reguła>.tsv`).
 - **Etap 03b — dalsze cięcie tematów
   (`data/stages/03b_expanded_segmentations/`)**: jeśli temat z etapu 3a sam
   ma tam rozkład, jest on podstawiany, także wielokrotnie (`ręcznik+owy`
-  staje się `ręcz+nik+owy`). Dwie listy (`word`, `morphs`) z podziałem jak w
-  3a: `prefix_segmentations.tsv` (próbka
-  [`sample_prefix_segmentations.tsv`](data/stages/03b_expanded_segmentations/sample_prefix_segmentations.tsv))
-  i `suffix_segmentations.tsv` (próbka
-  [`sample_suffix_segmentations.tsv`](data/stages/03b_expanded_segmentations/sample_suffix_segmentations.tsv)).
+  staje się `ręcz+nik+owy`). Jedna lista `segmentations.tsv` (`word`,
+  `morphs`) dla słów z obu list 3a (próbka
+  [`sample_segmentations.tsv`](data/stages/03b_expanded_segmentations/sample_segmentations.tsv)).
   Rozkłady odłożone w 3a nie są używane.
 
 ```sh

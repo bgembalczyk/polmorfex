@@ -2,8 +2,8 @@
 
 ``ręcznik+owy`` becomes ``ręcz+nik+owy`` because Stage 03a also has
 ``ręcz+nik``. Only stems are expanded, never affixes, and only from the
-two split tables, so deferred splits are not used. A word stays in the
-table (prefix or suffix) of its Stage 03a cut.
+two split tables, so deferred splits are not used. Both tables end up in
+one list.
 """
 
 import time
@@ -80,8 +80,8 @@ class Stage03bResult:
 
     output_dir: Path
     summary_path: Path
-    words: dict[str, int]
-    expanded: dict[str, int]
+    words: int
+    expanded: int
     cuts_per_word: dict[int, int]
     elapsed_seconds: float
 
@@ -97,42 +97,22 @@ def build_stage03b(options: Stage03bOptions | None = None) -> Stage03bResult:
 
     splits = load_splits(opts.stage03a_dir)
     expand = expander(splits)
-    words: dict[str, int] = {}
-    expanded: dict[str, int] = {}
+    rows: list[str] = []
+    sample: list[str] = []
+    expanded = 0
     cuts_per_word: Counter[int] = Counter()
-    tables: dict[str, object] = {}
-
-    for affix_type in _AFFIX_TYPES:
-        rows: list[str] = []
-        sample: list[str] = []
-        changed = 0
-        for word, (kind, _, _) in splits.items():
-            if kind != affix_type:
-                continue
-            morphs = expand(word)
-            cuts_per_word[len(morphs) - 1] += 1
-            changed += len(morphs) > 2  # noqa: PLR2004
-            row = f"{word}\t{_SEPARATOR.join(morphs)}"
-            rows.append(row)
-            if in_canary_sample(word, opts.sample_modulus):
-                sample.append(row)
-        words[affix_type] = len(rows)
-        expanded[affix_type] = changed
-        path = out / f"{affix_type}_segmentations.tsv"
-        sample_path = out / f"sample_{path.name}"
-        write_tsv(path, _COLUMNS, rows)
-        write_tsv(sample_path, _COLUMNS, sample)
-        tables[f"{affix_type}_segmentations"] = {
-            "path": path.name,
-            "rows": len(rows),
-            "sha256": compute_sha256(path),
-            "columns": list(_COLUMNS),
-            "sample_file": {
-                "path": sample_path.name,
-                "rows": len(sample),
-                "sha256": compute_sha256(sample_path),
-            },
-        }
+    for word in sorted(splits):
+        morphs = expand(word)
+        cuts_per_word[len(morphs) - 1] += 1
+        expanded += len(morphs) > 2  # noqa: PLR2004
+        row = f"{word}\t{_SEPARATOR.join(morphs)}"
+        rows.append(row)
+        if in_canary_sample(word, opts.sample_modulus):
+            sample.append(row)
+    path = out / "segmentations.tsv"
+    sample_path = out / "sample_segmentations.tsv"
+    write_tsv(path, _COLUMNS, rows)
+    write_tsv(sample_path, _COLUMNS, sample)
 
     summary = {
         "stage": "03b_expanded_segmentations",
@@ -140,10 +120,22 @@ def build_stage03b(options: Stage03bOptions | None = None) -> Stage03bResult:
             "Stage 03a splits in which a stem that is itself a split "
             "word is replaced by its morphs, recursively."
         ),
-        "words": words,
+        "words": len(rows),
         "words_expanded": expanded,
         "words_by_number_of_cuts": dict(sorted(cuts_per_word.items())),
-        "tables": tables,
+        "tables": {
+            "segmentations": {
+                "path": path.name,
+                "rows": len(rows),
+                "sha256": compute_sha256(path),
+                "columns": list(_COLUMNS),
+                "sample_file": {
+                    "path": sample_path.name,
+                    "rows": len(sample),
+                    "sha256": compute_sha256(sample_path),
+                },
+            },
+        },
     }
     summary_path.write_text(
         yaml.safe_dump(summary, sort_keys=False, allow_unicode=True),
@@ -152,7 +144,7 @@ def build_stage03b(options: Stage03bOptions | None = None) -> Stage03bResult:
     return Stage03bResult(
         output_dir=out,
         summary_path=summary_path,
-        words=words,
+        words=len(rows),
         expanded=expanded,
         cuts_per_word=dict(sorted(cuts_per_word.items())),
         elapsed_seconds=round(time.perf_counter() - t0, 2),
