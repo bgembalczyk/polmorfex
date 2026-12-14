@@ -1,8 +1,13 @@
 """Tests for command-line argument validation and error reporting."""
 
+from typing import TYPE_CHECKING
+
 import pytest
 
 from polmorfex import main
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 _USAGE_ERROR = 2
 
@@ -27,3 +32,25 @@ def test_out_of_range_numbers_are_usage_errors(
 
     assert exit_info.value.code == _USAGE_ERROR
     assert "out of range" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        ["stage02", "--stage01-dir"],
+        ["graphs", "--stage02-dir"],
+    ],
+)
+def test_missing_input_is_reported_without_traceback(
+    command: list[str],
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """A stage with no input prints ``error: ...`` and exits 1."""
+    argv = [*command, str(tmp_path / "nope"), "--output-dir", str(tmp_path)]
+
+    with pytest.raises(SystemExit) as exit_info:
+        main(argv)
+
+    assert exit_info.value.code == 1
+    assert capsys.readouterr().err.startswith("error: ")

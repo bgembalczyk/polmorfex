@@ -66,7 +66,7 @@ Numery linii odnoszą się do commita `11001ae`.
 
 ### Błędy
 
-- [ ] Błędy etapów kończą się tracebackiem (`stage01`, `stage02`, `graphs`);
+- [x] Błędy etapów kończą się tracebackiem (`stage01`, `stage02`, `graphs`);
   `SourceError` jest łapany tylko dla `fetch` i `verify` (`:221-280`). Łapać
   `SourceError`, `OSError` i `ValueError` w jednym miejscu w `main`.
 - [x] `--workers -3` jest przyjmowane i po cichu zamieniane na 1. Dodać typ

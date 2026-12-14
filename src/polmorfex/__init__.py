@@ -221,9 +221,7 @@ def _run_graphs(args: argparse.Namespace) -> None:
         serve_graphs_directory(args.output_dir, port=args.port)
 
 
-def main(argv: Sequence[str] | None = None) -> None:
-    """Run the polmorfex CLI."""
-    args = _build_parser().parse_args(argv)
+def _run(args: argparse.Namespace) -> None:
     if args.command == "stage01":
         result = build_stage01(
             sources_dir=args.sources_dir,
@@ -280,16 +278,22 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     source_ids = set(args.sources) if args.sources else None
     verify_only = args.command == "verify"
-    try:
-        report = sync_sources(
-            args.sources_dir,
-            args.downloads_dir,
-            source_ids=source_ids,
-            verify_only=verify_only,
-        )
-    except SourceError as exc:
-        sys.stderr.write(f"error: {exc}\n")
-        raise SystemExit(1) from exc
+    report = sync_sources(
+        args.sources_dir,
+        args.downloads_dir,
+        source_ids=source_ids,
+        verify_only=verify_only,
+    )
 
     for line in report:
         sys.stdout.write(f"{line}\n")
+
+
+def main(argv: Sequence[str] | None = None) -> None:
+    """Run the polmorfex CLI."""
+    args = _build_parser().parse_args(argv)
+    try:
+        _run(args)
+    except (SourceError, OSError, ValueError) as exc:
+        sys.stderr.write(f"error: {exc}\n")
+        raise SystemExit(1) from exc
