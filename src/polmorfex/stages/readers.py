@@ -22,7 +22,6 @@ type Record = tuple[str, list[str]]
 type Parser = Callable[[Iterable[str]], Iterator[Record]]
 
 _MIN_PARALLEL_BYTES = 4 * 1024 * 1024
-_MORPHYNET_COLUMNS = 6
 
 
 def parse_morphynet(lines: Iterable[str]) -> Iterator[Record]:

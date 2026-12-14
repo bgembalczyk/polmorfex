@@ -6,6 +6,8 @@ from typing import TYPE_CHECKING
 
 import rustworkx as rx
 
+from polmorfex.stages.source_flags import SourceFlag
+
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
     from pathlib import Path
@@ -110,11 +112,8 @@ class Inflections:
         """Read the source columns from the header."""
         with tsv_path.open("r", encoding="utf-8") as handle:
             header = handle.readline().rstrip("\r\n").split("\t")
-        names = tuple(
-            column.removeprefix("in_")
-            for column in header
-            if column.startswith("in_")
-        )
+        ids = {source.column: source.source_id for source in SourceFlag}
+        names = tuple(ids[column] for column in header if column in ids)
         return cls(tsv_path, names)
 
     def pairs(self) -> Iterator[tuple[str, ...]]:
@@ -123,7 +122,8 @@ class Inflections:
 
     def rows(self) -> Iterator[tuple[str, str, str]]:
         """Yield ``(word, base_lemma, sources)``."""
-        flags = [f"in_{name}" for name in self.source_names]
+        columns = {source.source_id: source.column for source in SourceFlag}
+        flags = [columns[name] for name in self.source_names]
         for word, lemma, *values in _read_columns(
             self.tsv_path, ["word", "base_lemma", *flags]
         ):
