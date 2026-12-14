@@ -271,9 +271,9 @@ czytelny; błędów w nim nie znaleziono.
 Etap 01 to jedyny użytkownik `build_vocabulary_stage`, więc poniższe jest
 nieużywane w `src` i `tests`:
 
-- [ ] tryb `mode="words"` i parametr `include_forms` we wszystkich parserach,
-- [ ] `extra_removed` i `upstream_stage`,
-- [ ] `StageWriteRequest` jako osobny etap przekazywania do
+- [x] tryb `mode="words"` i parametr `include_forms` we wszystkich parserach,
+- [x] `extra_removed` i `upstream_stage`,
+- [x] `StageWriteRequest` jako osobny etap przekazywania do
   `write_stage_outputs`.
 
 Usunąć przed wydzieleniem `stages/readers.py`; czytniki i tak mają zwracać

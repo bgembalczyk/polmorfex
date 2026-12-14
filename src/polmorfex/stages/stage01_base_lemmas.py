@@ -33,7 +33,6 @@ def build_stage01(
             "Polish datasets, excluding entries with non-Latin letters "
             "(Cyrillic, Greek, etc.) or starting with punctuation or symbols."
         ),
-        mode="lemmas",
         item_column="lemma",
         output_filename="lemmas.tsv",
         sample_modulus=sample_modulus,

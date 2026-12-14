@@ -19,14 +19,12 @@ def test_plain_jsonl_keeps_unicode_line_separator(tmp_path: Path) -> None:
     path.write_bytes(line.encode())
     size = path.stat().st_size
 
-    _, found = common._worker_nkjp_chunk(  # noqa: SLF001
-        path, 0, size, include_forms=True
-    )
+    _, found = common._worker_nkjp_chunk(path, 0, size)  # noqa: SLF001
     _, kept, _ = stage02_word_relations._worker_nkjp_chunk(  # noqa: SLF001
         path, 0, size, frozenset({"x"})
     )
 
-    assert found == {"a\u2028b", "x"}
+    assert found == {"x"}
     assert kept == {("a\u2028b", "x")}
 
 
@@ -50,7 +48,7 @@ def test_broken_source_row_names_the_file(tmp_path: Path) -> None:
     """A row without enough columns reports which file is broken."""
     path = tmp_path / "broken.tab"
     path.write_text("onlyform\n", encoding="utf-8")
-    task = ("tab_chunk", path, 0, path.stat().st_size, 4, False)
+    task = ("tab_chunk", path, 0, path.stat().st_size, 4)
 
     with pytest.raises(ValueError, match=r"broken\.tab"):
         common._run_task(task)  # noqa: SLF001

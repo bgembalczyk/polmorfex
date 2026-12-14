@@ -10,16 +10,14 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Literal, TextIO
+from typing import TYPE_CHECKING
 
 import yaml
 
 from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
-
-CollectMode = Literal["lemmas", "words"]
+    from collections.abc import Callable, Iterable
 
 BIT_MORPHYNET = 1 << 0
 BIT_METAMORPHOSIS = 1 << 1
@@ -109,11 +107,10 @@ STANDARD_FILTERS: tuple[FilterRule, ...] = (
 
 @dataclass(frozen=True, slots=True)
 class StageConfig:
-    """Configuration for building a vocabulary stage."""
+    """Configuration for building the base-lemma stage."""
 
     stage_name: str
     description: str
-    mode: CollectMode
     item_column: str
     output_filename: str
     sample_modulus: int
@@ -241,17 +238,11 @@ def _worker_morphynet(tsv_path: Path) -> tuple[int, set[str]]:
     return BIT_MORPHYNET, found
 
 
-def _worker_metamorphosis(
-    useg_path: Path,
-    *,
-    include_forms: bool,
-) -> tuple[int, set[str]]:
+def _worker_metamorphosis(useg_path: Path) -> tuple[int, set[str]]:
     found: set[str] = set()
     with useg_path.open("r", encoding="utf-8") as handle:
         for line in handle:
             parts = line.rstrip("\r\n").split("\t")
-            if include_forms:
-                _add_to_set(found, parts[0])
             for lemma_part in parts[1].split("|"):
                 _add_to_set(found, lemma_part)
     return BIT_METAMORPHOSIS, found
@@ -262,8 +253,6 @@ def _worker_tab_chunk(
     start: int,
     end: int,
     bit: int,
-    *,
-    include_forms: bool,
 ) -> tuple[int, set[str]]:
     found: set[str] = set()
     with plain_path.open("rb") as handle:
@@ -273,8 +262,6 @@ def _worker_tab_chunk(
         if not line or line.startswith("#"):
             continue
         parts = line.split("\t")
-        if include_forms:
-            _add_to_set(found, parts[0])
         _add_to_set(found, parts[1].split(":", 1)[0])
     return bit, found
 
@@ -282,8 +269,6 @@ def _worker_tab_chunk(
 def _worker_tab_gz(
     gz_path: Path,
     bit: int,
-    *,
-    include_forms: bool,
 ) -> tuple[int, set[str]]:
     found: set[str] = set()
     in_copyright = False
@@ -298,23 +283,14 @@ def _worker_tab_gz(
             if in_copyright or line.startswith("#") or not line.strip():
                 continue
             parts = line.rstrip("\r\n").split("\t")
-            if include_forms:
-                _add_to_set(found, parts[0])
             _add_to_set(found, parts[1].split(":", 1)[0])
     return bit, found
 
 
-def _collect_nkjp_stream(
-    handle: TextIO,
-    *,
-    include_forms: bool,
-) -> set[str]:
+def _collect_nkjp_stream(handle: Iterable[str]) -> set[str]:
     found: set[str] = set()
     for line in handle:
         record = json.loads(line)
-        if include_forms:
-            for token in record["tokens"]:
-                _add_to_set(found, token)
         for lemma in record["lemmas"]:
             _add_to_set(found, lemma.split(":", 1)[0])
     return found
@@ -324,35 +300,16 @@ def _worker_nkjp_chunk(
     plain_path: Path,
     start: int,
     end: int,
-    *,
-    include_forms: bool,
 ) -> tuple[int, set[str]]:
-    found: set[str] = set()
     with plain_path.open("rb") as handle:
         handle.seek(start)
         raw_block = handle.read(end - start)
-    for line in split_lines(raw_block):
-        if not line:
-            continue
-        record = json.loads(line)
-        if include_forms:
-            for token in record["tokens"]:
-                _add_to_set(found, token)
-        for lemma in record["lemmas"]:
-            _add_to_set(found, lemma.split(":", 1)[0])
-    return BIT_NKJP1M, found
+    return BIT_NKJP1M, _collect_nkjp_stream(split_lines(raw_block))
 
 
-def _worker_nkjp_gz(
-    gz_path: Path,
-    *,
-    include_forms: bool,
-) -> tuple[int, set[str]]:
+def _worker_nkjp_gz(gz_path: Path) -> tuple[int, set[str]]:
     with gzip.open(gz_path, "rt", encoding="utf-8") as handle:
-        return BIT_NKJP1M, _collect_nkjp_stream(
-            handle,
-            include_forms=include_forms,
-        )
+        return BIT_NKJP1M, _collect_nkjp_stream(handle)
 
 
 def _merge_results(
@@ -372,7 +329,6 @@ def _build_tasks(
     cfg: StageConfig,
     workers: int,
 ) -> list[tuple[object, ...]]:
-    include_forms = cfg.mode == "words"
     tasks: list[tuple[object, ...]] = [
         (
             "morphynet",
@@ -383,7 +339,6 @@ def _build_tasks(
             cfg.sources_dir
             / "unisegments_metamorphosis"
             / "pol-Metamorphosis.useg",
-            include_forms,
         ),
     ]
     tab_chunks = max(1, workers // 2) if workers > 1 else 1
@@ -404,11 +359,11 @@ def _build_tasks(
         if plain.is_file():
             offset = find_tab_data_offset(plain)
             tasks.extend(
-                ("tab_chunk", plain, start, end, bit, include_forms)
+                ("tab_chunk", plain, start, end, bit)
                 for start, end in split_byte_ranges(plain, offset, tab_chunks)
             )
         elif gz.is_file():
-            tasks.append(("tab_gz", gz, bit, include_forms))
+            tasks.append(("tab_gz", gz, bit))
         else:
             msg = f"Neither {plain} nor {gz} exists"
             raise FileNotFoundError(msg)
@@ -419,11 +374,11 @@ def _build_tasks(
         gz = nkjp_dir / f"nkjp1m_{split}.jsonl.gz"
         if plain.is_file():
             tasks.extend(
-                ("nkjp_chunk", plain, start, end, include_forms)
+                ("nkjp_chunk", plain, start, end)
                 for start, end in split_byte_ranges(plain, 0, nkjp_chunks)
             )
         elif gz.is_file():
-            tasks.append(("nkjp_gz", gz, include_forms))
+            tasks.append(("nkjp_gz", gz))
         else:
             msg = f"Neither {plain} nor {gz} exists"
             raise FileNotFoundError(msg)
@@ -442,53 +397,31 @@ def _dispatch_task(task: tuple[object, ...]) -> tuple[int, set[str]]:
     kind = task[0]
     if kind == "morphynet" and isinstance(task[1], Path):
         return _worker_morphynet(task[1])
-    if (
-        kind == "metamorphosis"
-        and isinstance(task[1], Path)
-        and isinstance(task[2], bool)
-    ):
-        return _worker_metamorphosis(task[1], include_forms=task[2])
+    if kind == "metamorphosis" and isinstance(task[1], Path):
+        return _worker_metamorphosis(task[1])
     if (
         kind == "tab_chunk"
         and isinstance(task[1], Path)
         and isinstance(task[2], int)
         and isinstance(task[3], int)
         and isinstance(task[4], int)
-        and isinstance(task[5], bool)
     ):
-        return _worker_tab_chunk(
-            task[1],
-            task[2],
-            task[3],
-            task[4],
-            include_forms=task[5],
-        )
+        return _worker_tab_chunk(task[1], task[2], task[3], task[4])
     if (
         kind == "tab_gz"
         and isinstance(task[1], Path)
         and isinstance(task[2], int)
-        and isinstance(task[3], bool)
     ):
-        return _worker_tab_gz(task[1], task[2], include_forms=task[3])
+        return _worker_tab_gz(task[1], task[2])
     if (
         kind == "nkjp_chunk"
         and isinstance(task[1], Path)
         and isinstance(task[2], int)
         and isinstance(task[3], int)
-        and isinstance(task[4], bool)
     ):
-        return _worker_nkjp_chunk(
-            task[1],
-            task[2],
-            task[3],
-            include_forms=task[4],
-        )
-    if (
-        kind == "nkjp_gz"
-        and isinstance(task[1], Path)
-        and isinstance(task[2], bool)
-    ):
-        return _worker_nkjp_gz(task[1], include_forms=task[2])
+        return _worker_nkjp_chunk(task[1], task[2], task[3])
+    if kind == "nkjp_gz" and isinstance(task[1], Path):
+        return _worker_nkjp_gz(task[1])
     msg = f"Invalid stage task: {task!r}"
     raise ValueError(msg)
 
@@ -533,14 +466,12 @@ def _apply_filters(
     ordered: list[tuple[str, int]],
     cfg: StageConfig,
     compact_header: str,
-    *,
-    extra_removed: dict[str, tuple[str, dict[str, int]]] | None = None,
 ) -> tuple[
     list[tuple[str, int]],
     dict[str, int],
     list[dict[str, object]],
 ]:
-    if not cfg.filters and not extra_removed:
+    if not cfg.filters:
         return ordered, {}, []
 
     kept: list[tuple[str, int]] = []
@@ -559,10 +490,7 @@ def _apply_filters(
 
     removed_dir = cfg.output_dir / "removed"
     removed_dir.mkdir(parents=True, exist_ok=True)
-    extra_rules = extra_removed or {}
-    expected_names = {f"{rule.name}.tsv" for rule in cfg.filters} | {
-        f"{name}.tsv" for name in extra_rules
-    }
+    expected_names = {f"{rule.name}.tsv" for rule in cfg.filters}
     for existing in removed_dir.glob("*.tsv"):
         if existing.name not in expected_names:
             existing.unlink()
@@ -573,10 +501,6 @@ def _apply_filters(
         (rule.name, rule.description, matched_by_rule[rule.name])
         for rule in cfg.filters
     ]
-    all_rule_outputs.extend(
-        (name, desc, sorted(bucket.items()))
-        for name, (desc, bucket) in extra_rules.items()
-    )
 
     for name, description, matches in all_rule_outputs:
         removed_counts[name] = len(matches)
@@ -637,22 +561,15 @@ def load_stage_tsv(tsv_path: Path) -> dict[str, int]:
     return items
 
 
-@dataclass(frozen=True, slots=True)
-class StageWriteRequest:
-    """Inputs for writing filtered stage outputs and summary."""
-
-    cfg: StageConfig
-    items: dict[str, int]
-    total_exact_case: int
-    elapsed_start: float
-    worker_count: int
-    extra_removed: dict[str, tuple[str, dict[str, int]]] | None = None
-    upstream_stage: dict[str, object] | None = None
-
-
-def write_stage_outputs(req: StageWriteRequest) -> StageResult:
+def write_stage_outputs(
+    cfg: StageConfig,
+    items: dict[str, int],
+    *,
+    total_exact_case: int,
+    elapsed_start: float,
+    worker_count: int,
+) -> StageResult:
     """Filter items and write TSV, sample, removed logs, and summary."""
-    cfg = req.cfg
     cfg.output_dir.mkdir(parents=True, exist_ok=True)
     data_path = cfg.output_dir / cfg.output_filename
     sample_path = cfg.output_dir / "sample.tsv"
@@ -674,22 +591,15 @@ def write_stage_outputs(req: StageWriteRequest) -> StageResult:
     compact_columns = [cfg.item_column, "sources"]
     compact_header = "\t".join(compact_columns) + "\n"
 
-    ordered_all = sorted(req.items.items())
+    ordered_all = sorted(items.items())
     total_before_filter = len(ordered_all)
-    case_variants_merged = max(0, req.total_exact_case - total_before_filter)
+    case_variants_merged = max(0, total_exact_case - total_before_filter)
     ordered, removed_by_rule, rule_summaries = _apply_filters(
         ordered_all,
         cfg,
         compact_header,
-        extra_removed=req.extra_removed,
     )
-    extra_unique_removed: set[str] = set()
-    if req.extra_removed:
-        for _, bucket in req.extra_removed.values():
-            extra_unique_removed.update(bucket)
-    total_removed = (total_before_filter - len(ordered)) + len(
-        extra_unique_removed
-    )
+    total_removed = total_before_filter - len(ordered)
 
     per_source: Counter[str] = Counter()
     by_source_count: Counter[int] = Counter()
@@ -716,16 +626,14 @@ def write_stage_outputs(req: StageWriteRequest) -> StageResult:
 
     data_sha256 = compute_sha256(data_path)
     sample_sha256 = compute_sha256(sample_path)
-    elapsed = round(time.perf_counter() - req.elapsed_start, 2)
+    elapsed = round(time.perf_counter() - elapsed_start, 2)
 
     summary: dict[str, object] = {
         "stage": cfg.stage_name,
-        "mode": cfg.mode,
+        "mode": "lemmas",
         "case_normalization": "lowercase",
         "description": cfg.description,
     }
-    if req.upstream_stage is not None:
-        summary["upstream_stage"] = req.upstream_stage
     summary["output_file"] = {
         "path": data_path.name,
         "storage": "local",
@@ -745,9 +653,9 @@ def write_stage_outputs(req: StageWriteRequest) -> StageResult:
         "sha256": sample_sha256,
     }
     summary["stats"] = {
-        "total_exact_case": req.total_exact_case,
+        "total_exact_case": total_exact_case,
         "case_variants_merged": case_variants_merged,
-        "total_before_filter": total_before_filter + len(extra_unique_removed),
+        "total_before_filter": total_before_filter,
         "total_removed_unique": total_removed,
         "total_unique": len(ordered),
         "per_source": {name: per_source[name] for name, _ in SOURCE_BITS},
@@ -761,9 +669,7 @@ def write_stage_outputs(req: StageWriteRequest) -> StageResult:
     }
     if rule_summaries:
         summary["filtering"] = {
-            "total_before_filter": (
-                total_before_filter + len(extra_unique_removed)
-            ),
+            "total_before_filter": total_before_filter,
             "total_removed_unique": total_removed,
             "total_after_filter": len(ordered),
             "rules": rule_summaries,
@@ -777,9 +683,9 @@ def write_stage_outputs(req: StageWriteRequest) -> StageResult:
         data_path=data_path,
         sample_path=sample_path,
         summary_path=summary_path,
-        total_exact_case=req.total_exact_case,
+        total_exact_case=total_exact_case,
         case_variants_merged=case_variants_merged,
-        total_before_filter=total_before_filter + len(extra_unique_removed),
+        total_before_filter=total_before_filter,
         total_removed=total_removed,
         total_unique=len(ordered),
         sample_rows=sample_rows,
@@ -787,7 +693,7 @@ def write_stage_outputs(req: StageWriteRequest) -> StageResult:
         data_sha256=data_sha256,
         sample_sha256=sample_sha256,
         elapsed_seconds=elapsed,
-        workers=req.worker_count,
+        workers=worker_count,
     )
 
 
@@ -796,18 +702,16 @@ def build_vocabulary_stage(
     *,
     workers: int | None = None,
 ) -> StageResult:
-    """Collect unique lemmas or words and write stage artifacts."""
+    """Collect unique base lemmas and write stage artifacts."""
     t0 = time.perf_counter()
     worker_count = (
         max(1, workers) if workers is not None else max(1, os.cpu_count() or 1)
     )
     items, total_exact_case = _collect_items(cfg, worker_count)
     return write_stage_outputs(
-        StageWriteRequest(
-            cfg=cfg,
-            items=items,
-            total_exact_case=total_exact_case,
-            elapsed_start=t0,
-            worker_count=worker_count,
-        )
+        cfg,
+        items,
+        total_exact_case=total_exact_case,
+        elapsed_start=t0,
+        worker_count=worker_count,
     )
