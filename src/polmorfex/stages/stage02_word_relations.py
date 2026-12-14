@@ -16,11 +16,6 @@ import yaml
 
 from polmorfex.sources import compute_sha256
 from polmorfex.stages.common import (
-    BIT_METAMORPHOSIS,
-    BIT_MORPHYNET,
-    BIT_NKJP1M,
-    BIT_POLIMORF,
-    BIT_SGJP,
     DEFAULT_DOWNLOADS_DIR,
     DEFAULT_MAX_REMOVED_ROWS,
     DEFAULT_SOURCES_DIR,
@@ -29,13 +24,20 @@ from polmorfex.stages.common import (
     RemovedRule,
     apply_filters,
     find_tab_data_offset,
-    format_sources,
     in_canary_sample,
     is_word,
     load_stage_tsv,
     split_byte_ranges,
     split_lines,
     write_removed_logs,
+)
+from polmorfex.stages.source_flags import (
+    INFLECTION_SOURCES,
+    SourceFlag,
+    flag_columns,
+    format_flags,
+    format_sources,
+    source_names,
 )
 from polmorfex.stages.stage01_base_lemmas import (
     DEFAULT_OUTPUT_DIR as DEFAULT_STAGE01_DIR,
@@ -54,13 +56,6 @@ _MORPHYNET_COLUMNS = 6
 
 type Pair = tuple[str, str]
 type WorkerOutput = tuple[int, set[Pair], set[Pair]]
-
-_INFLECTION_SOURCE_BITS: tuple[tuple[str, int], ...] = (
-    ("unisegments_metamorphosis", BIT_METAMORPHOSIS),
-    ("sgjp", BIT_SGJP),
-    ("polimorf", BIT_POLIMORF),
-    ("nkjp1m", BIT_NKJP1M),
-)
 
 _WORKER_STATE: dict[str, frozenset[str]] = {}
 
@@ -177,7 +172,7 @@ def _worker_metamorphosis(
                 part in allowed for part in lemma_parts
             )
             acc.record(parts[0], lemma_parts, lemma_allowed=lemma_allowed)
-    return BIT_METAMORPHOSIS, acc.kept, acc.rejected
+    return SourceFlag.UNISEGMENTS_METAMORPHOSIS, acc.kept, acc.rejected
 
 
 def _worker_tab_chunk(
@@ -256,7 +251,7 @@ def _worker_nkjp_chunk(
                 [base_lemma],
                 lemma_allowed=base_lemma in allowed,
             )
-    return BIT_NKJP1M, acc.kept, acc.rejected
+    return SourceFlag.NKJP1M, acc.kept, acc.rejected
 
 
 def _worker_nkjp_gz(
@@ -278,7 +273,7 @@ def _worker_nkjp_gz(
                     [base_lemma],
                     lemma_allowed=base_lemma in allowed,
                 )
-    return BIT_NKJP1M, acc.kept, acc.rejected
+    return SourceFlag.NKJP1M, acc.kept, acc.rejected
 
 
 def _build_tasks(
@@ -301,12 +296,12 @@ def _build_tasks(
         (
             downloads_dir / "sgjp" / "sgjp-20261115.tab",
             downloads_dir / "sgjp" / "sgjp-20261115.tab.gz",
-            BIT_SGJP,
+            SourceFlag.SGJP,
         ),
         (
             downloads_dir / "polimorf" / "polimorf-20261115.tab",
             downloads_dir / "polimorf" / "polimorf-20261115.tab.gz",
-            BIT_POLIMORF,
+            SourceFlag.POLIMORF,
         ),
     ):
         if plain.is_file():
@@ -405,13 +400,13 @@ def _load_morphynet_derivations(
             ):
                 meta = DerivMeta(morph, atype, sp, tp)
                 if pair not in kept:
-                    kept[pair] = (BIT_MORPHYNET, {meta})
+                    kept[pair] = (SourceFlag.MORPHYNET, {meta})
                 else:
                     mask, metas = kept[pair]
                     metas.add(meta)
-                    kept[pair] = (mask | BIT_MORPHYNET, metas)
+                    kept[pair] = (mask | SourceFlag.MORPHYNET, metas)
             elif source_lemma != target_lemma:
-                rejected[pair] = rejected.get(pair, 0) | BIT_MORPHYNET
+                rejected[pair] = rejected.get(pair, 0) | SourceFlag.MORPHYNET
     return kept, rejected
 
 
@@ -448,13 +443,7 @@ def _collect_inflections(
     return kept_pairs, rejected_pairs
 
 
-_INFLECTION_FLAG_COLUMNS = [
-    "in_metamorphosis",
-    "in_sgjp",
-    "in_polimorf",
-    "in_nkjp1m",
-    "source_count",
-]
+_INFLECTION_FLAG_COLUMNS = flag_columns(INFLECTION_SOURCES)
 _INFLECTION_COLUMNS = ["word", "base_lemma", *_INFLECTION_FLAG_COLUMNS]
 _DERIVATION_COLUMNS = [
     "word",
@@ -467,20 +456,14 @@ _DERIVATION_COLUMNS = [
 _PAIR_SELECTION = "blake2b(word + tab + base_lemma) % {} == 0"
 
 
-def _flags(mask: int) -> str:
-    bits = "\t".join(
-        "1" if mask & bit else "0" for _, bit in _INFLECTION_SOURCE_BITS
-    )
-    return f"{bits}\t{mask.bit_count()}"
-
-
 def _per_source(masks: Iterable[int]) -> dict[str, int]:
     counts: Counter[str] = Counter()
     for mask in masks:
-        for name, bit in _INFLECTION_SOURCE_BITS:
-            if mask & bit:
-                counts[name] += 1
-    return {name: counts[name] for name, _ in _INFLECTION_SOURCE_BITS}
+        counts.update(source_names(mask))
+    return {
+        source.source_id: counts[source.source_id]
+        for source in INFLECTION_SOURCES
+    }
 
 
 def _write_tsv(path: Path, columns: list[str], rows: Iterable[str]) -> None:
@@ -522,7 +505,10 @@ def _write_inflection_files(
     _write_tsv(
         data_path,
         _INFLECTION_COLUMNS,
-        (f"{word}\t{lemma}\t{_flags(m)}" for (word, lemma), m in ordered),
+        (
+            f"{word}\t{lemma}\t{format_flags(m, INFLECTION_SOURCES)}"
+            for (word, lemma), m in ordered
+        ),
     )
     sample_path = data_path.with_name(f"sample_{data_path.name}")
     sample = _sample_info(
@@ -604,7 +590,10 @@ def _write_identity_forms_table(
     _write_tsv(
         data_path,
         columns,
-        (f"{word}\t{_flags(mask)}" for word, mask in ordered),
+        (
+            f"{word}\t{format_flags(mask, INFLECTION_SOURCES)}"
+            for word, mask in ordered
+        ),
     )
     sample_path = output_dir / f"sample_{data_path.name}"
     sample = _sample_info(

@@ -7,12 +7,12 @@ from polmorfex.stages.common import (
     DEFAULT_DOWNLOADS_DIR,
     DEFAULT_SOURCES_DIR,
     LEMMAS_FILENAME,
-    SOURCE_BITS,
     STANDARD_FILTERS,
     StageConfig,
     StageResult,
     build_vocabulary_stage,
 )
+from polmorfex.stages.source_flags import SourceFlag
 
 DEFAULT_OUTPUT_DIR = Path("data/stages/01_base_lemmas")
 DEFAULT_SAMPLE_MODULUS = 100
@@ -37,7 +37,7 @@ def build_stage01(options: Stage01Options | None = None) -> StageResult:
         description=(
             "All unique lowercase alphabetic base lemmas (homonym suffixes "
             f"stripped, case variants merged) collected across all "
-            f"{len(SOURCE_BITS)} imported "
+            f"{len(SourceFlag)} imported "
             "Polish datasets, excluding entries with non-Latin letters "
             "(Cyrillic, Greek, etc.) or starting with punctuation or symbols."
         ),

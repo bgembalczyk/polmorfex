@@ -302,10 +302,10 @@ w sekcjach etapów 01 i 02.
 
 ### Nazwy i maski źródeł (`stages/common.py`)
 
-- [ ] Kolumna nazywa się `in_metamorphosis`, a źródło
+- [x] Kolumna nazywa się `in_metamorphosis`, a źródło
   `unisegments_metamorphosis`, więc „fallback” (`:610-614`) jest w praktyce
   główną ścieżką.
-- [ ] Zastąpić `BIT_*` i `SOURCE_BITS` przez `enum.IntFlag` z nazwą kolumny.
+- [x] Zastąpić `BIT_*` i `SOURCE_BITS` przez `enum.IntFlag` z nazwą kolumny.
   Z niego generować nagłówki i wiersze (`:506-516`, `:646-654`).
 - [x] Stage 02 używa z `load_stage_tsv` tylko kluczy i liczności (`:988`,
   `:1076` w `stage02_word_relations.py`), więc odczyt masek można usunąć.

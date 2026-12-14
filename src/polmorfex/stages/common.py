@@ -15,23 +15,17 @@ from typing import TYPE_CHECKING, NamedTuple
 import yaml
 
 from polmorfex.sources import compute_sha256
+from polmorfex.stages.source_flags import (
+    ALL_SOURCES,
+    SourceFlag,
+    flag_columns,
+    format_flags,
+    format_sources,
+    source_names,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable
-
-BIT_MORPHYNET = 1 << 0
-BIT_METAMORPHOSIS = 1 << 1
-BIT_SGJP = 1 << 2
-BIT_POLIMORF = 1 << 3
-BIT_NKJP1M = 1 << 4
-
-SOURCE_BITS: tuple[tuple[str, int], ...] = (
-    ("morphynet", BIT_MORPHYNET),
-    ("unisegments_metamorphosis", BIT_METAMORPHOSIS),
-    ("sgjp", BIT_SGJP),
-    ("polimorf", BIT_POLIMORF),
-    ("nkjp1m", BIT_NKJP1M),
-)
 
 _MIN_PARALLEL_BYTES = 4 * 1024 * 1024
 DEFAULT_MAX_REMOVED_ROWS = 5000
@@ -244,7 +238,7 @@ def _worker_morphynet(tsv_path: Path) -> tuple[int, set[str]]:
             parts = line.rstrip("\r\n").split("\t")
             _add_to_set(found, parts[0])
             _add_to_set(found, parts[1])
-    return BIT_MORPHYNET, found
+    return SourceFlag.MORPHYNET, found
 
 
 def _worker_metamorphosis(useg_path: Path) -> tuple[int, set[str]]:
@@ -254,7 +248,7 @@ def _worker_metamorphosis(useg_path: Path) -> tuple[int, set[str]]:
             parts = line.rstrip("\r\n").split("\t")
             for lemma_part in parts[1].split("|"):
                 _add_to_set(found, lemma_part)
-    return BIT_METAMORPHOSIS, found
+    return SourceFlag.UNISEGMENTS_METAMORPHOSIS, found
 
 
 def _worker_tab_chunk(
@@ -313,12 +307,12 @@ def _worker_nkjp_chunk(
     with plain_path.open("rb") as handle:
         handle.seek(start)
         raw_block = handle.read(end - start)
-    return BIT_NKJP1M, _collect_nkjp_stream(split_lines(raw_block))
+    return SourceFlag.NKJP1M, _collect_nkjp_stream(split_lines(raw_block))
 
 
 def _worker_nkjp_gz(gz_path: Path) -> tuple[int, set[str]]:
     with gzip.open(gz_path, "rt", encoding="utf-8") as handle:
-        return BIT_NKJP1M, _collect_nkjp_stream(handle)
+        return SourceFlag.NKJP1M, _collect_nkjp_stream(handle)
 
 
 def _merge_results(
@@ -357,12 +351,12 @@ def _build_tasks(
         (
             cfg.downloads_dir / "sgjp" / "sgjp-20261115.tab",
             cfg.downloads_dir / "sgjp" / "sgjp-20261115.tab.gz",
-            BIT_SGJP,
+            SourceFlag.SGJP,
         ),
         (
             cfg.downloads_dir / "polimorf" / "polimorf-20261115.tab",
             cfg.downloads_dir / "polimorf" / "polimorf-20261115.tab.gz",
-            BIT_POLIMORF,
+            SourceFlag.POLIMORF,
         ),
     ):
         if plain.is_file():
@@ -444,29 +438,6 @@ def _collect_items(
         return _merge_results([_run_task(task) for task in tasks])
     with ProcessPoolExecutor(max_workers=workers) as pool:
         return _merge_results(list(pool.map(_run_task, tasks)))
-
-
-def source_names(mask: int) -> list[str]:
-    """Return names of the sources set in ``mask``, in bit order."""
-    return [name for name, bit in SOURCE_BITS if mask & bit]
-
-
-def format_sources(mask: int) -> str:
-    """Format ``mask`` as the value of a ``sources`` column."""
-    return ",".join(sorted(source_names(mask)))
-
-
-def _format_row(item: str, mask: int) -> str:
-    count = mask.bit_count()
-    return (
-        f"{item}\t"
-        f"{1 if mask & BIT_MORPHYNET else 0}\t"
-        f"{1 if mask & BIT_METAMORPHOSIS else 0}\t"
-        f"{1 if mask & BIT_SGJP else 0}\t"
-        f"{1 if mask & BIT_POLIMORF else 0}\t"
-        f"{1 if mask & BIT_NKJP1M else 0}\t"
-        f"{count}\n"
-    )
 
 
 def _format_compact_row(item: str, mask: int) -> str:
@@ -574,15 +545,7 @@ def write_stage_outputs(
     # may be a mix of old and new; swap files atomically if it matters.
     summary_path.unlink(missing_ok=True)
 
-    columns = [
-        cfg.item_column,
-        "in_morphynet",
-        "in_metamorphosis",
-        "in_sgjp",
-        "in_polimorf",
-        "in_nkjp1m",
-        "source_count",
-    ]
+    columns = [cfg.item_column, *flag_columns(ALL_SOURCES)]
     header_line = "\t".join(columns) + "\n"
     compact_columns = [cfg.item_column, "sources"]
     compact_header = "\t".join(compact_columns) + "\n"
@@ -615,10 +578,8 @@ def write_stage_outputs(
             count = mask.bit_count()
             by_source_count[count] += 1
             by_combination[mask] += 1
-            for name, bit in SOURCE_BITS:
-                if mask & bit:
-                    per_source[name] += 1
-            data_out.write(_format_row(item, mask))
+            per_source.update(source_names(mask))
+            data_out.write(f"{item}\t{format_flags(mask, ALL_SOURCES)}\n")
             if in_canary_sample(item, cfg.sample_modulus):
                 sample_out.write(_format_compact_row(item, mask))
                 sample_rows += 1
@@ -657,7 +618,10 @@ def write_stage_outputs(
         "total_before_filter": total_before_filter,
         "total_removed_unique": total_removed,
         "total_unique": len(ordered),
-        "per_source": {name: per_source[name] for name, _ in SOURCE_BITS},
+        "per_source": {
+            source.source_id: per_source[source.source_id]
+            for source in ALL_SOURCES
+        },
         "by_source_count": {
             str(k): by_source_count[k] for k in sorted(by_source_count)
         },
