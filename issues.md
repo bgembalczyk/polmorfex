@@ -281,3 +281,55 @@ Usunąć przed wydzieleniem `stages/readers.py`; czytniki i tak mają zwracać
 ### Czego nie dodawać
 
 Klasy bazowej etapu ani rejestru etapów.
+
+## `stages/common.py` — przegląd kodu (2026-12-14)
+
+Numery linii odnoszą się do commita `11001ae`. Duplikaty parserów,
+`compute_sha256`, `_format_sources`, U+2028 i zbędna ogólność są opisane
+w sekcjach etapów 01 i 02.
+
+### Błędy i kruchość
+
+- [ ] `load_stage_tsv` (`:593-622`) nie sprawdza nagłówka. Plik z kolumnami
+  `x`, `y` daje po cichu `{'foo': 0}`; za krótki wiersz daje `IndexError`.
+- [ ] Uszkodzony wiersz źródła daje `IndexError` bez nazwy pliku i numeru
+  linii (`parts[1]`, `:230`, `:268`, `:293`). Zgłaszać błąd z tym
+  kontekstem.
+- [ ] Zapis wyników etapu 01 jest nieatomowy (`:681-756`), tak jak w etapie
+  02.
+
+### Nazwy i maski źródeł
+
+- [ ] Kolumna nazywa się `in_metamorphosis`, a źródło
+  `unisegments_metamorphosis`, więc „fallback” (`:610-614`) jest w praktyce
+  główną ścieżką.
+- [ ] Zastąpić `BIT_*` i `SOURCE_BITS` przez `enum.IntFlag` z nazwą kolumny.
+  Z niego generować nagłówki i wiersze (`:506-516`, `:646-654`).
+- [ ] Stage 02 używa z `load_stage_tsv` tylko kluczy i liczności (`:988`,
+  `:1076` w `stage02_word_relations.py`), więc odczyt masek można usunąć.
+- [ ] `_mask_label` (`:489`) i `_format_sources` (`:502`) robią niemal to
+  samo z innym separatorem i kolejnością.
+
+### Wydajność i współczesny Python (z lektury kodu, nie mierzone)
+
+- [ ] `list(pool.map(...))` (`:486`) i `exact_seen` trzymają naraz wszystkie
+  zbiory z procesów. Scalać wyniki z iteratora, bez `list`.
+- [ ] `os.process_cpu_count()` zamiast `os.cpu_count()` (`:784`); liczbę
+  procesów ustalać w jednym miejscu dla obu etapów.
+
+### Testy
+
+- [ ] Testy nigdy nie dzielą pliku na więcej niż jeden fragment, bo fixture
+  są mniejsze niż `_MIN_PARALLEL_BYTES` (4 MB). Dodać test
+  `split_byte_ranges` z obniżonym progiem. Sam podział przeszedł 500
+  losowych prób.
+
+### Podział
+
+- [ ] Rozdzielić na: `sources_flags.py` (`IntFlag`), `filters.py`,
+  `sampling.py`, `readers.py` (parsery i podział na fragmenty),
+  `output.py` (zapis TSV, `removed/`, `SUMMARY.yaml`).
+
+### Czego nie dodawać
+
+pandas, klas bazowych, rejestru filtrów. `FilterRule` z funkcją wystarczy.
