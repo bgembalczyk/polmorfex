@@ -24,6 +24,7 @@ from panel import (
 from panel import (
     extension as panel_extension,
 )
+from panel.pane import HoloViews
 
 from polmorfex.stages.stage02_word_relations import (
     DEFAULT_OUTPUT_DIR as DEFAULT_STAGE02_DIR,
@@ -38,15 +39,19 @@ DEFAULT_SERVER_PORT = 5006
 _MIN_MULTI_PARENTS = 2
 _TWO_NODE_COMP = 2
 _MAX_TITLE_ROOTS = 3
-_MAX_ZOOM_LABELS = 140
+_MAX_ZOOM_WORD_LABELS = 180
+_MAX_ZOOM_CLUSTER_LABELS = 45
+_TOP_PICKER_COMPONENTS = 40
 _CANVAS_WIDTH = 1360
 _CANVAS_HEIGHT = 820
-_DETAIL_WIDTH = 920
-_DETAIL_HEIGHT = 640
-_TABLE_WIDTH = 420
-_TILE_SPACING = 3.2
-_SPRING_ITERS_OVERVIEW = 22
-_SPRING_ITERS_DETAIL = 60
+_DETAIL_WIDTH = 1040
+_DETAIL_HEIGHT = 760
+_TABLE_WIDTH = 400
+_TILE_SPACING = 3.8
+_DEFAULT_TILE_COLS = 4
+_DEFAULT_TILE_ROWS = 3
+_SPRING_ITERS_OVERVIEW = 25
+_SPRING_ITERS_DETAIL = 65
 
 _DERIV_EDGE_COLORS: dict[str, str] = {
     "suffix": "#38bdf8",
@@ -70,11 +75,11 @@ _INFL_NODE_COLORS: dict[str, str] = {
     "cycle": "#ef4444",
 }
 _POS_COLORS: dict[str, str] = {
-    "N": "#2563eb",
-    "V": "#059669",
-    "J": "#d97706",
-    "R": "#7c3aed",
-    "U": "#64748b",
+    "N": "#3b82f6",
+    "V": "#10b981",
+    "J": "#f59e0b",
+    "R": "#a855f7",
+    "U": "#94a3b8",
 }
 
 
@@ -128,6 +133,7 @@ class _RasterGraphData:
     title: str
     nodes_df: pd.DataFrame
     edges_df: pd.DataFrame
+    cluster_labels_df: pd.DataFrame
     edge_colors: dict[str, str]
     node_colors: dict[str, str]
 
@@ -187,16 +193,18 @@ def _cycle_edges_rx[N, E](
 def _tiled_rx_layout[N, E](
     graph: rx.PyDiGraph[N, E],
     comps: list[set[int]],
-) -> dict[int, tuple[float, float]]:
+) -> tuple[dict[int, tuple[float, float]], list[tuple[float, float]]]:
     cols = max(1, math.ceil(math.sqrt(len(comps))))
     coords: dict[int, tuple[float, float]] = {}
+    centers: list[tuple[float, float]] = []
     for comp_idx, comp in enumerate(comps):
         cx = (comp_idx % cols) * _TILE_SPACING
         cy = -(comp_idx // cols) * _TILE_SPACING
+        centers.append((cx, cy))
         ordered = sorted(comp)
         if len(ordered) == _TWO_NODE_COMP:
-            coords[ordered[0]] = (cx - 0.65, cy)
-            coords[ordered[1]] = (cx + 0.65, cy)
+            coords[ordered[0]] = (cx - 0.75, cy)
+            coords[ordered[1]] = (cx + 0.75, cy)
         else:
             sub = graph.subgraph(ordered)
             pos = rx.spring_layout(
@@ -206,10 +214,10 @@ def _tiled_rx_layout[N, E](
             )
             for local_i, orig_i in enumerate(ordered):
                 coords[orig_i] = (
-                    cx + float(pos[local_i][0]),
-                    cy + float(pos[local_i][1]),
+                    cx + float(pos[local_i][0]) * 1.15,
+                    cy + float(pos[local_i][1]) * 1.15,
                 )
-    return coords
+    return coords, centers
 
 
 def _hierarchical_layout_rx[N, E](
@@ -245,6 +253,15 @@ def _hierarchical_layout_rx[N, E](
     return coords
 
 
+def _deriv_comp_label(
+    graph: rx.PyDiGraph[DerivNode, DerivEdge],
+    comp: set[int],
+) -> str:
+    roots = sorted(graph[n].word for n in comp if graph.in_degree(n) == 0)
+    seeds = roots[:2] or sorted(graph[n].word for n in comp)[:2]
+    return f"{', '.join(seeds)} ({len(comp)})"
+
+
 def build_derivations_raster_data(
     tsv_path: Path,
 ) -> tuple[
@@ -258,7 +275,7 @@ def build_derivations_raster_data(
         (set(c) for c in rx.weakly_connected_components(graph)),
         key=lambda c: (-len(c), min(graph[n].word for n in c)),
     )
-    coords = _tiled_rx_layout(graph, comps)
+    coords, centers = _tiled_rx_layout(graph, comps)
     cyc_edges = _cycle_edges_rx(graph)
     cyc_nodes = {u for edge in cyc_edges for u in edge}
 
@@ -312,16 +329,25 @@ def build_derivations_raster_data(
             ),
         }
     )
+
+    cluster_labels_df = pd.DataFrame(
+        {
+            "x": np.array([c[0] for c in centers], dtype=np.float32),
+            "y": np.array([c[1] + 1.45 for c in centers], dtype=np.float32),
+            "label": [_deriv_comp_label(graph, comp) for comp in comps],
+        }
+    )
     title = (
-        f"Derivations Full Directed Graph — {graph.num_nodes():,} nodes, "
-        f"{graph.num_edges():,} edges, {len(comps):,} families "
-        "(blue=suffix, orange=prefix, red=cycle)"
+        f"Derivations Directed Graph ({graph.num_nodes():,} nodes, "
+        f"{graph.num_edges():,} edges, {len(comps):,} families) — "
+        "blue=suffix, orange=prefix, red=cycle"
     )
     return (
         _RasterGraphData(
             title=title,
             nodes_df=nodes_df,
             edges_df=edges_df,
+            cluster_labels_df=cluster_labels_df,
             edge_colors=_DERIV_EDGE_COLORS,
             node_colors=_DERIV_NODE_COLORS,
         ),
@@ -365,7 +391,7 @@ def _layout_inflection_lemmas(
     skel: rx.PyDiGraph[str, None],
     multi_comps: list[set[int]],
     lemma_counts: pd.Series[int],
-) -> tuple[dict[str, tuple[float, float]], list[str]]:
+) -> tuple[dict[str, tuple[float, float]], list[tuple[float, float, str]]]:
     multi_lemmas = {skel[n] for comp in multi_comps for n in comp}
     star_lemmas = [
         str(lemma)
@@ -376,6 +402,7 @@ def _layout_inflection_lemmas(
     cols = max(1, math.ceil(math.sqrt(total_tiles)))
 
     lemma_xy: dict[str, tuple[float, float]] = {}
+    cluster_rows: list[tuple[float, float, str]] = []
     tile_k = 0
     for comp in multi_comps:
         cx = (tile_k % cols) * _TILE_SPACING
@@ -386,15 +413,23 @@ def _layout_inflection_lemmas(
         pos = rx.spring_layout(sub, seed=42, num_iter=_SPRING_ITERS_OVERVIEW)
         for local_i, orig_i in enumerate(ordered):
             lemma_xy[skel[orig_i]] = (
-                cx + float(pos[local_i][0]) * 0.85,
-                cy + float(pos[local_i][1]) * 0.85,
+                cx + float(pos[local_i][0]) * 0.95,
+                cy + float(pos[local_i][1]) * 0.95,
             )
+        seeds = sorted(skel[n] for n in comp)[:2]
+        cluster_rows.append(
+            (cx, cy + 1.45, f"{', '.join(seeds)} ({len(comp)}L)")
+        )
+
     for lemma in star_lemmas:
         cx = (tile_k % cols) * _TILE_SPACING
         cy = -(tile_k // cols) * _TILE_SPACING
         tile_k += 1
         lemma_xy[lemma] = (cx, cy)
-    return lemma_xy, star_lemmas
+        cluster_rows.append(
+            (cx, cy + 1.35, f"{lemma} ({int(lemma_counts[lemma])})")
+        )
+    return lemma_xy, cluster_rows
 
 
 def build_inflections_raster_data(
@@ -416,13 +451,16 @@ def build_inflections_raster_data(
     )
     skel, multi_comps, cyc_pairs = _build_inflections_skeleton(df)
     lemma_counts = df["base_lemma"].value_counts()
-    lemma_xy, _ = _layout_inflection_lemmas(skel, multi_comps, lemma_counts)
+    lemma_xy, cluster_rows = _layout_inflection_lemmas(
+        skel,
+        multi_comps,
+        lemma_counts,
+    )
 
-    # Vectorized coordinates for all 4.81M edges.
     ranks = df.groupby("base_lemma").cumcount().to_numpy(dtype=np.float32)
     degs = df["base_lemma"].map(lemma_counts).to_numpy(dtype=np.int32)
     angles = (2.0 * np.pi) * (ranks / np.maximum(1, degs).astype(np.float32))
-    radii = np.where(degs <= 1, 0.5, 0.9).astype(np.float32)
+    radii = np.where(degs <= 1, 0.55, 1.05).astype(np.float32)
 
     lx = pd.Series({k: v[0] for k, v in lemma_xy.items()}, dtype="float32")
     ly = pd.Series({k: v[1] for k, v in lemma_xy.items()}, dtype="float32")
@@ -486,21 +524,27 @@ def build_inflections_raster_data(
             ),
         }
     )
-
+    full_clusters_df = pd.DataFrame(
+        {
+            "x": np.array([r[0] for r in cluster_rows], dtype=np.float32),
+            "y": np.array([r[1] for r in cluster_rows], dtype=np.float32),
+            "label": [r[2] for r in cluster_rows],
+        }
+    )
     full_raster = _RasterGraphData(
         title=(
-            f"Inflections Full Directed Graph — {len(all_lemmas):,} lemmas, "
-            f"{len(df):,} edges, {len(multi_comps):,} multi-level components "
-            "(blue=leaf, orange=bridge, red=cycle)"
+            f"Inflections Full Directed Graph ({len(all_lemmas):,} lemmas, "
+            f"{len(df):,} edges) — blue=leaf, orange=bridge, red=cycle"
         ),
         nodes_df=all_nodes_df,
         edges_df=all_edges_df,
+        cluster_labels_df=full_clusters_df,
         edge_colors=_INFL_EDGE_COLORS,
         node_colors=_INFL_NODE_COLORS,
     )
 
     # Compact bridge & cycle skeleton view (10.6k components).
-    skel_coords = _tiled_rx_layout(skel, multi_comps)
+    skel_coords, skel_centers = _tiled_rx_layout(skel, multi_comps)
     skel_n_ids = list(skel.node_indices())
     skel_roles = [
         "cycle"
@@ -552,42 +596,73 @@ def build_inflections_raster_data(
             ),
         }
     )
+    skel_clusters_df = pd.DataFrame(
+        {
+            "x": np.array([c[0] for c in skel_centers], dtype=np.float32),
+            "y": np.array(
+                [c[1] + 1.45 for c in skel_centers], dtype=np.float32
+            ),
+            "label": [
+                f"{', '.join(sorted(skel[n] for n in comp)[:2])} ({len(comp)})"
+                for comp in multi_comps
+            ],
+        }
+    )
     skel_raster = _RasterGraphData(
         title=(
-            f"Inflections Multi-Level Chains & Cycles — "
-            f"{skel.num_nodes():,} bridge lemmas, {skel.num_edges():,} edges, "
-            f"{len(multi_comps):,} components (orange=bridge, red=cycle)"
+            f"Inflections Chains & Cycles ({skel.num_nodes():,} lemmas, "
+            f"{skel.num_edges():,} edges, {len(multi_comps):,} components) — "
+            "orange=bridge, red=cycle"
         ),
         nodes_df=skel_nodes_df,
         edges_df=skel_edges_df,
+        cluster_labels_df=skel_clusters_df,
         edge_colors=_INFL_EDGE_COLORS,
         node_colors=_INFL_NODE_COLORS,
     )
     return full_raster, skel_raster, skel, multi_comps
 
 
-def _padded_bounds(
-    low: float,
-    high: float,
-) -> tuple[float, float]:
+def _padded_bounds(low: float, high: float) -> tuple[float, float]:
     span = high - low
     pad = max(1.0, span * 0.03)
     return (low - pad, high + pad)
+
+
+def _initial_viewport(
+    data: _RasterGraphData,
+    *,
+    zoom_top_families: bool,
+) -> tuple[tuple[float, float], tuple[float, float]]:
+    x_min = float(min(data.edges_df["x0"].min(), data.edges_df["x1"].min()))
+    x_max = float(max(data.edges_df["x0"].max(), data.edges_df["x1"].max()))
+    y_min = float(min(data.edges_df["y0"].min(), data.edges_df["y1"].min()))
+    y_max = float(max(data.edges_df["y0"].max(), data.edges_df["y1"].max()))
+    full_x = _padded_bounds(x_min, x_max)
+    full_y = _padded_bounds(y_min, y_max)
+    if not zoom_top_families:
+        return full_x, full_y
+    top_x_end = min(full_x[1], _DEFAULT_TILE_COLS * _TILE_SPACING - 1.5)
+    top_y_start = max(full_y[0], -(_DEFAULT_TILE_ROWS * _TILE_SPACING) + 1.5)
+    if top_x_end <= full_x[0] + 1.0 or full_y[1] <= top_y_start + 1.0:
+        return full_x, full_y
+    return (max(full_x[0], -2.0), top_x_end), (
+        top_y_start,
+        min(full_y[1], 2.2),
+    )
 
 
 def build_datashader_view(
     data: _RasterGraphData,
     *,
     dynamic: bool,
+    zoom_top_families: bool = True,
 ) -> hv.Element:
-    """Render a pure Datashader edge+node raster with zoom-in labels."""
-    x_min = float(min(data.edges_df["x0"].min(), data.edges_df["x1"].min()))
-    x_max = float(max(data.edges_df["x0"].max(), data.edges_df["x1"].max()))
-    y_min = float(min(data.edges_df["y0"].min(), data.edges_df["y1"].min()))
-    y_max = float(max(data.edges_df["y0"].max(), data.edges_df["y1"].max()))
-    x_bounds = _padded_bounds(x_min, x_max)
-    y_bounds = _padded_bounds(y_min, y_max)
-
+    """Render Datashader edges and nodes with zoom-adaptive labels."""
+    x_bounds, y_bounds = _initial_viewport(
+        data,
+        zoom_top_families=zoom_top_families,
+    )
     segs = hv.Segments(
         data.edges_df,
         kdims=["x0", "y0", "x1", "y1"],
@@ -608,12 +683,12 @@ def build_datashader_view(
             x_range=x_bounds,
             y_range=y_bounds,
             dynamic=dynamic,
-            min_alpha=120,
+            min_alpha=140,
         ),
         threshold=0.5,
         max_px=2,
         dynamic=dynamic,
-    )
+    ).opts(show_legend=False)
     node_img = dynspread(
         datashade(
             pts,
@@ -624,67 +699,109 @@ def build_datashader_view(
             x_range=x_bounds,
             y_range=y_bounds,
             dynamic=dynamic,
-            min_alpha=160,
+            min_alpha=180,
         ),
         threshold=0.4,
         max_px=3,
         dynamic=dynamic,
     ).opts(show_legend=False)
-    base = (edge_img.opts(show_legend=False) * node_img).opts(
-        title=data.title,
-        width=_CANVAS_WIDTH,
-        height=_CANVAS_HEIGHT,
-        bgcolor="#0f172a",
-        xaxis=None,
-        yaxis=None,
-        active_tools=["wheel_zoom"],
-    )
+
+    overlay_opts: dict[str, object] = {
+        "title": data.title,
+        "width": _CANVAS_WIDTH,
+        "height": _CANVAS_HEIGHT,
+        "xlim": x_bounds,
+        "ylim": y_bounds,
+        "bgcolor": "#0f172a",
+        "xaxis": None,
+        "yaxis": None,
+        "active_tools": ["wheel_zoom"],
+    }
+
     if not dynamic:
-        return base
+        cl_df = data.cluster_labels_df
+        in_view = cl_df[
+            (cl_df["x"] >= x_bounds[0])
+            & (cl_df["x"] <= x_bounds[1])
+            & (cl_df["y"] >= y_bounds[0])
+            & (cl_df["y"] <= y_bounds[1])
+        ].head(_MAX_ZOOM_CLUSTER_LABELS)
+        cl_labels = hv.Labels(
+            in_view,
+            kdims=["x", "y"],
+            vdims=["label"],
+        ).opts(
+            text_color="#e2e8f0",
+            text_font_size="10pt",
+            text_font_style="bold",
+        )
+        return (edge_img * node_img * cl_labels).opts(**overlay_opts)
 
     nodes_df = data.nodes_df
+    clusters_df = data.cluster_labels_df
 
-    def _zoom_labels(
+    def _zoom_overlay(
         x_range: tuple[float, float] | None,
         y_range: tuple[float, float] | None,
     ) -> hv.Overlay:
+        xr = x_range if x_range is not None else x_bounds
+        yr = y_range if y_range is not None else y_bounds
+        n_mask = (
+            (nodes_df["x"] >= xr[0])
+            & (nodes_df["x"] <= xr[1])
+            & (nodes_df["y"] >= yr[0])
+            & (nodes_df["y"] <= yr[1])
+        )
+        vis_nodes = nodes_df[n_mask]
+        if 0 < len(vis_nodes) <= _MAX_ZOOM_WORD_LABELS:
+            v_pts = hv.Points(
+                vis_nodes,
+                kdims=["x", "y"],
+                vdims=["word", "pos", "role", "in_deg", "out_deg"],
+            ).opts(size=7, color="#f8fafc", alpha=0.85, tools=["hover"])
+            v_lbl = hv.Labels(
+                vis_nodes,
+                kdims=["x", "y"],
+                vdims=["word"],
+            ).opts(text_color="#f8fafc", text_font_size="9pt", yoffset=0.07)
+            return v_pts * v_lbl
+
+        c_mask = (
+            (clusters_df["x"] >= xr[0])
+            & (clusters_df["x"] <= xr[1])
+            & (clusters_df["y"] >= yr[0])
+            & (clusters_df["y"] <= yr[1])
+        )
+        vis_clusters = clusters_df[c_mask]
         empty_pts = hv.Points(
             nodes_df.iloc[0:0],
             kdims=["x", "y"],
             vdims=["word", "pos", "role", "in_deg", "out_deg"],
-        ).opts(size=7, color="#f8fafc", tools=["hover"])
+        ).opts(size=6, color="#f8fafc", tools=["hover"])
+        if 0 < len(vis_clusters) <= _MAX_ZOOM_CLUSTER_LABELS:
+            c_lbl = hv.Labels(
+                vis_clusters,
+                kdims=["x", "y"],
+                vdims=["label"],
+            ).opts(
+                text_color="#e2e8f0",
+                text_font_size="10pt",
+                text_font_style="bold",
+            )
+            return empty_pts * c_lbl
         empty_lbl = hv.Labels(
-            nodes_df.iloc[0:0],
+            clusters_df.iloc[0:0],
             kdims=["x", "y"],
-            vdims=["word"],
-        ).opts(text_color="#f8fafc", text_font_size="9pt", yoffset=0.08)
-        if x_range is None or y_range is None:
-            return empty_pts * empty_lbl
-        x0_r, x1_r = x_range
-        y0_r, y1_r = y_range
-        mask = (
-            (nodes_df["x"] >= x0_r)
-            & (nodes_df["x"] <= x1_r)
-            & (nodes_df["y"] >= y0_r)
-            & (nodes_df["y"] <= y1_r)
-        )
-        visible = nodes_df[mask]
-        if len(visible) == 0 or len(visible) > _MAX_ZOOM_LABELS:
-            return empty_pts * empty_lbl
-        v_pts = hv.Points(
-            visible,
-            kdims=["x", "y"],
-            vdims=["word", "pos", "role", "in_deg", "out_deg"],
-        ).opts(size=7, color="#f8fafc", alpha=0.9, tools=["hover"])
-        v_lbl = hv.Labels(
-            visible,
-            kdims=["x", "y"],
-            vdims=["word"],
-        ).opts(text_color="#f8fafc", text_font_size="9pt", yoffset=0.08)
-        return v_pts * v_lbl
+            vdims=["label"],
+        ).opts(text_color="#e2e8f0", text_font_size="10pt")
+        return empty_pts * empty_lbl
 
     range_stream = hv.streams.RangeXY(source=edge_img)
-    return base * hv.DynamicMap(_zoom_labels, streams=[range_stream])
+    return (
+        edge_img
+        * node_img
+        * hv.DynamicMap(_zoom_overlay, streams=[range_stream])
+    ).opts(**overlay_opts)
 
 
 def _render_focus_deriv_component(
@@ -704,7 +821,7 @@ def _render_focus_deriv_component(
             "index": n_ids,
             "word": [sub[n].word for n in n_ids],
             "pos": [sub[n].pos for n in n_ids],
-            "color": [_POS_COLORS.get(sub[n].pos, "#64748b") for n in n_ids],
+            "color": [_POS_COLORS.get(sub[n].pos, "#94a3b8") for n in n_ids],
         }
     )
     weighted = sub.weighted_edge_list()
@@ -723,7 +840,7 @@ def _render_focus_deriv_component(
             "color": [
                 "#ef4444"
                 if (u, v) in cyc
-                else ("#2563eb" if e.affix_type == "suffix" else "#d97706")
+                else ("#38bdf8" if e.affix_type == "suffix" else "#f59e0b")
                 for u, v, e in weighted
             ],
         }
@@ -738,32 +855,41 @@ def _render_focus_deriv_component(
         kdims=["source", "target"],
         vdims=["morpheme", "color"],
     ).opts(
-        title=(
-            f"Focus: {title} ({sub.num_nodes()} nodes, "
-            f"{sub.num_edges()} edges)"
-        ),
         directed=True,
         arrowhead_length=0.035,
         node_color="color",
-        node_size=13,
+        node_size=14,
         edge_color="color",
+        edge_line_width=1.8,
         tools=["hover", "tap"],
         active_tools=["wheel_zoom"],
-        xaxis=None,
-        yaxis=None,
-        width=_DETAIL_WIDTH,
-        height=_DETAIL_HEIGHT,
     )
     labels = hv.Labels(nodes_df, kdims=["x", "y"], vdims=["word"]).opts(
         yoffset=0.06,
-        text_font_size="8.5pt",
+        text_font_size="9pt",
+        text_color="#f8fafc",
+    )
+    composed = (hv_graph * labels).opts(
+        title=(
+            f"Directed family: {title} ({sub.num_nodes()} nodes, "
+            f"{sub.num_edges()} edges)"
+        ),
+        width=_DETAIL_WIDTH,
+        height=_DETAIL_HEIGHT,
+        bgcolor="#0f172a",
+        xaxis=None,
+        yaxis=None,
+        active_tools=["wheel_zoom"],
     )
     table = hv.Table(
         edges_df[["base_lemma", "word", "morpheme"]],
         kdims=["base_lemma", "word"],
         vdims=["morpheme"],
     ).opts(width=_TABLE_WIDTH, height=_DETAIL_HEIGHT)
-    return f"Focus: {title}", Row(hv_graph * labels, table)
+    return f"Focus: {title}", Row(
+        HoloViews(composed),
+        HoloViews(table),
+    )
 
 
 def _render_focus_infl_component(
@@ -803,7 +929,7 @@ def _render_focus_infl_component(
             "color": [
                 "#ef4444"
                 if n in cyc_nodes
-                else ("#2563eb" if sub.out_degree(n) > 0 else "#64748b")
+                else ("#3b82f6" if sub.out_degree(n) > 0 else "#94a3b8")
                 for n in n_ids
             ],
         }
@@ -830,31 +956,39 @@ def _render_focus_infl_component(
         kdims=["source", "target"],
         vdims=["color"],
     ).opts(
-        title=(
-            f"Focus: {label} ({sub.num_nodes()} nodes, "
-            f"{sub.num_edges()} edges)"
-        ),
         directed=True,
         arrowhead_length=0.03,
         node_color="color",
-        node_size=11,
+        node_size=12,
         edge_color="color",
         tools=["hover", "tap"],
         active_tools=["wheel_zoom"],
-        xaxis=None,
-        yaxis=None,
-        width=_DETAIL_WIDTH,
-        height=_DETAIL_HEIGHT,
     )
     labels = hv.Labels(nodes_df, kdims=["x", "y"], vdims=["word"]).opts(
         yoffset=0.05,
-        text_font_size="8pt",
+        text_font_size="8.5pt",
+        text_color="#f8fafc",
+    )
+    composed = (hv_graph * labels).opts(
+        title=(
+            f"Directed inflection: {label} ({sub.num_nodes()} nodes, "
+            f"{sub.num_edges()} edges)"
+        ),
+        width=_DETAIL_WIDTH,
+        height=_DETAIL_HEIGHT,
+        bgcolor="#0f172a",
+        xaxis=None,
+        yaxis=None,
+        active_tools=["wheel_zoom"],
     )
     table = hv.Table(
         edges_df[["base_lemma", "word"]],
         kdims=["base_lemma", "word"],
     ).opts(width=_TABLE_WIDTH, height=_DETAIL_HEIGHT)
-    return f"Focus: {label}", Row(hv_graph * labels, table)
+    return f"Focus: {label}", Row(
+        HoloViews(composed),
+        HoloViews(table),
+    )
 
 
 def _find_focus_infl_tabs(
@@ -904,8 +1038,24 @@ def build_stage02_graphs(
     )
     deriv_tabs_list: list[tuple[str, object]] = [
         (
-            "Full Graph (Datashader)",
-            build_datashader_view(deriv_raster, dynamic=False),
+            "Top Families (Datashader)",
+            HoloViews(
+                build_datashader_view(
+                    deriv_raster,
+                    dynamic=False,
+                    zoom_top_families=True,
+                )
+            ),
+        ),
+        (
+            "Full Map (Datashader)",
+            HoloViews(
+                build_datashader_view(
+                    deriv_raster,
+                    dynamic=False,
+                    zoom_top_families=False,
+                )
+            ),
         ),
     ]
     focus_set = {w.strip().lower() for w in opts.focus_words if w.strip()}
@@ -932,12 +1082,24 @@ def build_stage02_graphs(
     )
     infl_tabs_list: list[tuple[str, object]] = [
         (
-            "Full 4.81M Graph (Datashader)",
-            build_datashader_view(full_infl, dynamic=False),
+            "Top Bridges & Cycles (Datashader)",
+            HoloViews(
+                build_datashader_view(
+                    skel_infl,
+                    dynamic=False,
+                    zoom_top_families=True,
+                )
+            ),
         ),
         (
-            "All Bridges & Cycles (Datashader)",
-            build_datashader_view(skel_infl, dynamic=False),
+            "Full 4.81M Graph (Datashader)",
+            HoloViews(
+                build_datashader_view(
+                    full_infl,
+                    dynamic=False,
+                    zoom_top_families=True,
+                )
+            ),
         ),
         *_find_focus_infl_tabs(infl_path, opts.focus_words, skel, skel_comps),
     ]
@@ -960,13 +1122,63 @@ def build_stage02_graphs(
     )
 
 
-def serve_stage02_graphs(
-    stage02_dir: Path = DEFAULT_STAGE02_DIR,
-    *,
-    port: int = DEFAULT_SERVER_PORT,
-) -> None:
-    """Serve live dynamic Datashader zooming over Stage 02 graphs."""
-    _init_holoviz()
+@dataclass(frozen=True, slots=True)
+class _LiveIndex:
+    """Preloaded graphs and Datashader views for ``--serve``."""
+
+    deriv_graph: rx.PyDiGraph[DerivNode, DerivEdge]
+    deriv_word_to_comp: dict[str, set[int]]
+    top_deriv_labels: dict[str, set[int]]
+    infl_path: Path
+    skel: rx.PyDiGraph[str, None]
+    skel_comps: list[set[int]]
+    top_infl_labels: dict[str, set[str]]
+    views: dict[str, hv.Element]
+
+    def resolve_subgraph(
+        self,
+        *,
+        is_deriv: bool,
+        picked: str,
+        word_query: str,
+    ) -> object | None:
+        query = word_query.strip().lower()
+        if query:
+            if is_deriv:
+                comp = self.deriv_word_to_comp.get(query)
+                if comp is not None:
+                    return _render_focus_deriv_component(
+                        self.deriv_graph,
+                        comp,
+                    )[1]
+            else:
+                tabs = _find_focus_infl_tabs(
+                    self.infl_path,
+                    (query,),
+                    self.skel,
+                    self.skel_comps,
+                )
+                if tabs:
+                    return tabs[0][1]
+        if picked == "(Datashader map)":
+            return None
+        if is_deriv and picked in self.top_deriv_labels:
+            return _render_focus_deriv_component(
+                self.deriv_graph,
+                self.top_deriv_labels[picked],
+            )[1]
+        if not is_deriv and picked in self.top_infl_labels:
+            rendered = _render_focus_infl_component(
+                self.infl_path,
+                self.top_infl_labels[picked],
+                picked,
+            )
+            if rendered is not None:
+                return rendered[1]
+        return None
+
+
+def _load_live_index(stage02_dir: Path) -> _LiveIndex:
     deriv_raster, deriv_graph, deriv_comps = build_derivations_raster_data(
         stage02_dir / "derivations.tsv"
     )
@@ -974,55 +1186,97 @@ def serve_stage02_graphs(
     full_infl, skel_infl, skel, skel_comps = build_inflections_raster_data(
         infl_path
     )
-    deriv_word_to_comp = {
-        deriv_graph[n].word: comp for comp in deriv_comps for n in comp
-    }
-    views: dict[str, hv.Element] = {
-        "Derivations (Full 50k edges)": build_datashader_view(
-            deriv_raster,
-            dynamic=True,
-        ),
-        "Inflections (Full 4.81M edges)": build_datashader_view(
-            full_infl,
-            dynamic=True,
-        ),
-        "Inflections (Bridges & Cycles)": build_datashader_view(
-            skel_infl,
-            dynamic=True,
-        ),
-    }
+    return _LiveIndex(
+        deriv_graph=deriv_graph,
+        deriv_word_to_comp={
+            deriv_graph[n].word: comp for comp in deriv_comps for n in comp
+        },
+        top_deriv_labels={
+            _deriv_comp_label(deriv_graph, comp): comp
+            for comp in deriv_comps[:_TOP_PICKER_COMPONENTS]
+        },
+        infl_path=infl_path,
+        skel=skel,
+        skel_comps=skel_comps,
+        top_infl_labels={
+            f"{', '.join(sorted(skel[n] for n in comp)[:2])} ({len(comp)}L)": {
+                skel[n] for n in comp
+            }
+            for comp in skel_comps[:_TOP_PICKER_COMPONENTS]
+        },
+        views={
+            "Derivations — Top Families (50k dynamic)": build_datashader_view(
+                deriv_raster,
+                dynamic=True,
+                zoom_top_families=True,
+            ),
+            "Inflections — Bridges & Cycles (dynamic)": build_datashader_view(
+                skel_infl,
+                dynamic=True,
+                zoom_top_families=True,
+            ),
+            "Inflections — Full 4.81M Graph (dynamic)": build_datashader_view(
+                full_infl,
+                dynamic=True,
+                zoom_top_families=True,
+            ),
+        },
+    )
+
+
+def serve_stage02_graphs(
+    stage02_dir: Path = DEFAULT_STAGE02_DIR,
+    *,
+    port: int = DEFAULT_SERVER_PORT,
+) -> None:
+    """Serve live dynamic Datashader zooming over Stage 02 graphs."""
+    _init_holoviz()
+    idx = _load_live_index(stage02_dir)
 
     dataset_w = widgets.RadioButtonGroup(
         name="Graph",
-        options=list(views),
-        value="Derivations (Full 50k edges)",
+        options=list(idx.views),
+        value="Derivations — Top Families (50k dynamic)",
+    )
+    picker_w = widgets.Select(
+        name="Directed subgraph (optional)",
+        options=["(Datashader map)", *idx.top_deriv_labels],
+        value="(Datashader map)",
     )
     word_w = widgets.TextInput(
-        name="Inspect word subgraph (clear for full Datashader map)",
+        name="Inspect any word (clear for map)",
         placeholder="e.g. pisać, dom, być, abak...",
     )
 
-    def _active_view(dataset: str, word_query: str) -> object:
-        query = word_query.strip().lower()
-        if query:
-            if dataset.startswith("Derivations"):
-                comp = deriv_word_to_comp.get(query)
-                if comp is not None:
-                    return _render_focus_deriv_component(deriv_graph, comp)[1]
-            else:
-                tabs = _find_focus_infl_tabs(
-                    infl_path,
-                    (query,),
-                    skel,
-                    skel_comps,
-                )
-                if tabs:
-                    return tabs[0][1]
-        return views[dataset]
+    def _active_view(
+        dataset: str,
+        picked: str,
+        word_query: str,
+    ) -> object:
+        is_deriv = dataset.startswith("Derivations")
+        expected_opts = [
+            "(Datashader map)",
+            *(idx.top_deriv_labels if is_deriv else idx.top_infl_labels),
+        ]
+        if list(picker_w.options) != expected_opts:
+            picker_w.options = expected_opts
+            picker_w.value = "(Datashader map)"
+            picked = "(Datashader map)"
+        sub = idx.resolve_subgraph(
+            is_deriv=is_deriv,
+            picked=picked,
+            word_query=word_query,
+        )
+        return sub if sub is not None else HoloViews(idx.views[dataset])
 
     app = Column(
-        Row(dataset_w, word_w),
-        bind(_active_view, dataset=dataset_w, word_query=word_w),
+        Row(dataset_w, picker_w, word_w),
+        bind(
+            _active_view,
+            dataset=dataset_w,
+            picked=picker_w,
+            word_query=word_w,
+        ),
     )
     serve(
         app,
