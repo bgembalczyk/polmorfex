@@ -334,6 +334,7 @@ dozorczyni	dozorca	derivation	yni	suffix	stem_mismatch
 dołek	dół	derivation	ek	suffix	stem_mismatch
 doświadczalnictwo	doświadczalny	derivation	ctwo	suffix	stem_mismatch
 drabiniasty	drabina	derivation	asty	suffix	stem_mismatch
+drewniany	drewno	derivation	any	suffix	stem_mismatch
 drobiazgowicz	drobiazg	derivation	wicz	suffix	stem_mismatch
 drobiowy	drób	derivation	owy	suffix	stem_mismatch
 drobniutki	drobny	derivation	utki	suffix	stem_mismatch
@@ -1056,6 +1057,7 @@ nowohuciański	nowohucianin	derivation	ski	suffix	stem_mismatch
 nośnik	nosić	derivation	nik	suffix	stem_mismatch
 nośny	nosić	derivation	ny	suffix	stem_mismatch
 nożowniczka	nożownik	derivation	ka	suffix	stem_mismatch
+nożyczki	nożyce	derivation	ki	suffix	stem_mismatch
 nubijczyk	nubia	derivation	czyk	suffix	stem_mismatch
 numeański	numeanin	derivation	ski	suffix	stem_mismatch
 numeracja	numerować	derivation	cja	suffix	stem_mismatch
@@ -1407,6 +1409,7 @@ puszczać	puścić	derivation	ać	suffix	stem_mismatch
 puszczykówko	puszczykowo	derivation	ko	suffix	stem_mismatch
 pułkowniczyć	pułkownik	derivation	yć	suffix	stem_mismatch
 pylica	pył	derivation	ica	suffix	stem_mismatch
+pójść	iść	derivation	pó	prefix	prefix_mismatch
 półpięterko	półpiętro	derivation	ko	suffix	stem_mismatch
 pędzić	pęd	derivation	ić	suffix	stem_mismatch
 pętaczek	pętak	derivation	ek	suffix	stem_mismatch
@@ -1813,6 +1816,7 @@ ważka	waga	derivation	ka	suffix	stem_mismatch
 ważki	waga	derivation	ki	suffix	stem_mismatch
 ważniaczka	ważniak	derivation	ka	suffix	stem_mismatch
 wchłaniać	wchłonąć	derivation	ać	suffix	stem_mismatch
+wcześnie	wczesny	derivation	ie	suffix	stem_mismatch
 wegetacyjny	wegetacja	derivation	ny	suffix	stem_mismatch
 wegetariański	wegetarianin	derivation	ski	suffix	stem_mismatch
 wellingtonka	wellingtończyk	derivation	ka	suffix	stem_mismatch
@@ -2055,6 +2059,7 @@ złodziejaszkowaty	złodziejaszek	derivation	owaty	suffix	stem_mismatch
 śląszczyzna	śląski	derivation	yzna	suffix	stem_mismatch
 śmiałostka	śmiały	derivation	ka	suffix	stem_mismatch
 śmieszka	śmiech	derivation	ka	suffix	stem_mismatch
+śmietnik	śmieć	derivation	nik	suffix	stem_mismatch
 śmigiel	śmigać	derivation	el	suffix	stem_mismatch
 śniadaniówka	śniadaniowy	derivation	ka	suffix	stem_mismatch
 śpioch	spać	derivation	och	suffix	stem_mismatch

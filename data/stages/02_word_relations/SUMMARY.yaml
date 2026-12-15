@@ -75,9 +75,9 @@ tables:
   derivations:
     path: derivations.tsv
     storage: local
-    rows: 49959
-    bytes: 2279011
-    sha256: a415174ca09f375344754d9245809a5d7fc75b6497180da234a1a921baa21527
+    rows: 50232
+    bytes: 2291814
+    sha256: cf49958b1ef0e025c1c0f22d1e7de2436f9940d38fcac2ed2ae6b027b9c4b3f0
     columns:
     - word
     - base_lemma
@@ -98,15 +98,15 @@ tables:
       - source_pos
       - target_pos
       - sources
-      rows: 2469
-      bytes: 113100
-      sha256: 431c09800fd581be5d69782d7303c3d70cbe934cee0155c39d2e879395b2ea6a
+      rows: 2480
+      bytes: 113602
+      sha256: 9a475c817dac4bdfb9541a03880625b76a7c6fa38542ce5f9c0de54ffa20c8df
   ambiguous:
     path: ambiguous.tsv
     storage: local
-    rows: 7611
-    bytes: 477075
-    sha256: 9d51036a0fc0412bd7531da18c9244f907f5afe459182804f92a1d418bf9c68c
+    rows: 7617
+    bytes: 477460
+    sha256: 74e3b7fb3200406750cb42f183ec630d6d9df7190461380e57ca8b2ed06e09df
     columns:
     - word
     - base_lemma
@@ -129,9 +129,9 @@ tables:
       - target_pos
       - inflection_sources
       - derivation_sources
-      rows: 1490
-      bytes: 93249
-      sha256: 566961785fa06242db324ff4f7ef7a0185c3bd51633fe0da21c6b5d429547140
+      rows: 1491
+      bytes: 93306
+      sha256: ca7baea93886f3b9bb685997c921a4b1686b3b691b5880994455177c7a189dac
 deferred:
   rules:
   - name: conflicting_morphemes
@@ -149,12 +149,12 @@ deferred:
     - target_pos
     - inflection_sources
     - derivation_sources
-    deferred_count: 330
+    deferred_count: 50
     by_origin_table:
-      derivations: 322
-      ambiguous: 8
-    bytes: 20887
-    sha256: 8b213c457aa97ff2ccd42257a23b17633201d1d04a9976a78f9cc6a9d0bf29bf
+      derivations: 48
+      ambiguous: 2
+    bytes: 3169
+    sha256: 839911bac5609b2539492a0cff2a6b416799e60afb1616e0176d303be1d3625c
   - name: conflicting_pos
     description: Pairs with matching morpheme and affix_type but multiple source_pos
       or target_pos annotations in derivational sources, set aside for later resolution.
@@ -170,12 +170,12 @@ deferred:
     - target_pos
     - inflection_sources
     - derivation_sources
-    deferred_count: 135
+    deferred_count: 136
     by_origin_table:
-      derivations: 119
+      derivations: 120
       ambiguous: 16
-    bytes: 7945
-    sha256: 13c0a613b4b2e74836910d091e117913de46562629e28970de70734f4225cf81
+    bytes: 8002
+    sha256: 0a461bcafa1b625d89e17b613355ab477ad805b1b9755cbc23a5c95e8ffc1052
   - name: multi_lemma_inflections
     description: Non-identity inflectional pairs whose word maps to more than one
       base_lemma (homographs, gendered surname pairs, participle/adjective doublets,

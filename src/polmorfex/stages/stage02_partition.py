@@ -33,6 +33,56 @@ def _has_conflicting_morpheme(metas: set[DerivMeta]) -> bool:
     return len(morphemes) > 1 or len(affix_types) > 1
 
 
+def _resolve_morpheme_conflict(
+    pair: Pair, metas: set[DerivMeta]
+) -> set[DerivMeta]:
+    """Cautiously narrow conflicting morphemes of one affix type.
+
+    Keep only candidates matching ``word``. Resolve automatically when:
+    - exactly one candidate matches ``word``,
+    - exactly one matching candidate aligns cleanly with ``base_lemma``,
+    - none align cleanly (stem alternation) and one matching candidate
+      is strictly longest.
+
+    Leave ambiguous multi-clean pairs (e.g. ``biernik <- bierny`` with
+    ``ik,nik``) unchanged so they stay deferred.
+    """
+    affix_types = {meta.affix_type for meta in metas}
+    if len(affix_types) != 1:
+        return metas
+    affix_type = next(iter(affix_types))
+    word, base = pair
+    candidates = sorted({meta.morpheme for meta in metas})
+
+    if affix_type == "suffix":
+        matching = [
+            m for m in candidates if word.endswith(m) and len(m) < len(word)
+        ]
+        clean = [m for m in matching if base.startswith(word.removesuffix(m))]
+    elif affix_type == "prefix":
+        matching = [
+            m for m in candidates if word.startswith(m) and len(m) < len(word)
+        ]
+        clean = [m for m in matching if word == m + base]
+    else:
+        return metas
+
+    chosen: str | None = None
+    if len(matching) == 1:
+        chosen = matching[0]
+    elif len(clean) == 1:
+        chosen = clean[0]
+    elif not clean and matching:
+        max_len = max(len(m) for m in matching)
+        longest = [m for m in matching if len(m) == max_len]
+        if len(longest) == 1:
+            chosen = longest[0]
+
+    if chosen is None:
+        return metas
+    return {meta for meta in metas if meta.morpheme == chosen}
+
+
 def _has_conflicting_pos(metas: set[DerivMeta]) -> bool:
     source_poses = {meta.source_pos for meta in metas}
     target_poses = {meta.target_pos for meta in metas}
@@ -85,9 +135,14 @@ def partition_relations(
     deferred_morph: list[DeferredRow] = []
     deferred_pos: list[DeferredRow] = []
 
-    for pair, (deriv_mask, metas) in raw_deriv.items():
+    for pair, (deriv_mask, raw_metas) in raw_deriv.items():
         origin = "ambiguous" if pair in overlap else "derivations"
         infl_mask = clean_infl[pair] if pair in overlap else 0
+        metas = (
+            _resolve_morpheme_conflict(pair, raw_metas)
+            if _has_conflicting_morpheme(raw_metas)
+            else raw_metas
+        )
         if _has_conflicting_morpheme(metas):
             deferred_morph.append(
                 DeferredRow(pair, origin, infl_mask, deriv_mask, metas)

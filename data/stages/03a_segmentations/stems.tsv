@@ -198,10 +198,11 @@ adźiwik	2
 adżar	2
 aerob	1
 aerodynamiczn	2
+aerofotogrametr	2
 aerograf	1
 aeroklub	1
 aerolog	2
-aerometr	1
+aerometr	2
 aeronaut	2
 aerosol	1
 aerostatyczn	2
@@ -210,7 +211,8 @@ aerotyczn	3
 aerozol	2
 afabularn	2
 afanit	1
-afatyczn	2
+afat	2
+afatyczn	1
 afektacyjn	2
 afektow	1
 afektowan	1
@@ -279,8 +281,9 @@ agnack	1
 agnacyjn	2
 agnat	2
 agnoskow	2
+agnost	2
 agnostycystyczn	2
-agnostyczn	2
+agnostyczn	1
 agon	2
 agopsowicz	1
 agor	2
@@ -394,7 +397,8 @@ aksjolog	1
 aksjologiczn	2
 aksjomatyczn	1
 akson	1
-aksonometryczn	2
+aksonometr	1
+aksonometryczn	1
 akt	2
 aktor	3
 aktorsk	1
@@ -489,7 +493,7 @@ aldoz	2
 ale	1
 aleator	2
 aleatoryczn	2
-alegor	1
+alegor	2
 alegoryczn	2
 alegorystyczn	2
 alej	4
@@ -557,6 +561,7 @@ alkoholizow	2
 alkomat	1
 allantoin	2
 allegrowicz	1
+allelopat	2
 allochromat	2
 allochton	1
 allogam	2
@@ -593,6 +598,7 @@ alternatyw	2
 alternatywn	2
 alterocentr	1
 alterocentryczn	2
+altimetr	2
 altowiolinist	2
 altowiolist	2
 altru	1
@@ -760,6 +766,7 @@ aneksjon	2
 anektow	2
 anem	2
 anemiczn	2
+anemochor	2
 anemogam	2
 anemolog	2
 anemometr	2
@@ -861,11 +868,13 @@ antretenow	2
 antropocen	1
 antropocentr	1
 antropocentryczn	1
+antropochor	2
 antropofag	2
 antropofob	2
 antropogeniczn	2
 antropogeograf	2
 antropolog	3
+antropometr	2
 antropomorf	3
 antropomorfiz	2
 antroponim	2
@@ -1095,7 +1104,8 @@ antypapiesk	1
 antypapuańsk	2
 antyparagwajsk	2
 antypasat	1
-antypatyczn	3
+antypat	1
+antypatyczn	2
 antypaństwow	2
 antypersk	2
 antyperuwiańsk	2
@@ -1194,11 +1204,12 @@ apartament	2
 apartheid	1
 apartn	2
 apasz	3
+apat	1
 apate	1
 apateist	1
 apateistyczn	1
 apatryd	2
-apatyczn	3
+apatyczn	2
 apatyczni	2
 apatyt	1
 apeks	1
@@ -1291,8 +1302,8 @@ architraw	1
 archiw	2
 archiwaln	2
 archiwariusz	1
-archiwist	1
-archiwistyczn	2
+archiwist	2
+archiwistyczn	1
 archiwizow	1
 archon	2
 archont	1
@@ -1384,6 +1395,7 @@ artur	4
 artykuł	1
 artykułow	1
 artykułować	1
+artyler	2
 artylerzyst	2
 artyst	2
 artystyczn	1
@@ -1393,7 +1405,7 @@ aryj	2
 aryjsk	2
 aryl	2
 arystokrat	2
-arystokratyczn	3
+arystokratyczn	2
 arytm	1
 arytmetycz	1
 arytmetyczn	1
@@ -1456,6 +1468,7 @@ astrolab	1
 astrolog	2
 astrologiczn	2
 astrologow	1
+astrometr	2
 astronaut	2
 astronom	2
 astronomiczn	1
@@ -1464,7 +1477,8 @@ astygmatyczn	2
 asuań	2
 asuncioń	2
 asygnować	1
-asymetryczn	3
+asymetr	1
+asymetryczn	2
 asymil	2
 asymilacyjn	2
 asymilowanie	1
@@ -1500,6 +1514,7 @@ atlantycki	1
 atlas	1
 atlet	4
 atletyczn	2
+atmosfer	2
 atom	1
 atomist	1
 atomow	1
@@ -1582,7 +1597,7 @@ autorytarn	2
 autorytatywn	3
 autoryzow	3
 autoryzować	1
-autostop	1
+autostop	2
 autostopowicz	2
 autostrad	3
 autoteliczn	3
@@ -1655,7 +1670,7 @@ babsk	1
 babul	2
 babuw	2
 baby-sitter	1
-bac	3
+bac	4
 bach	1
 bachmann	1
 bachor	1
@@ -1912,6 +1927,7 @@ baton	1
 batoż	4
 batożyć	2
 batracholog	2
+batymetr	2
 batyskaf	1
 batyst	1
 baumfeld	1
@@ -1957,7 +1973,7 @@ bałwan	3
 bałwanieć	1
 bałwanić	1
 bałwochwal	2
-bałwochwalcz	3
+bałwochwalcz	2
 bałyk	1
 bałys	1
 bałzukiewicz	1
@@ -2151,7 +2167,7 @@ bezołowiow	2
 bezpardonow	3
 bezpartyjn	1
 bezpańsk	2
-bezpaństwow	2
+bezpaństwow	3
 bezpieczeń	2
 bezpieczn	4
 bezpiecznia	2
@@ -2245,6 +2261,7 @@ bełtanie	1
 bełtać	2
 beżow	2
 bhutan	1
+bi	2
 biad	2
 biafr	2
 biathlon	2
@@ -2300,7 +2317,7 @@ bidet	1
 bidon	1
 biec	15
 bieczan	2
-bied	4
+bied	5
 bieda	1
 biedaszyb	1
 biedermeier	1
@@ -2356,6 +2373,7 @@ bieżąc	2
 bifob	2
 big	1
 biga	1
+bigam	2
 bigamist	2
 biglow	2
 bigos	2
@@ -2440,7 +2458,7 @@ biurokratyczn	2
 biurokratyczni	2
 biurow	1
 biustonosz	1
-biwak	1
+biwak	2
 biwakow	1
 biwakować	1
 biwakowicz	1
@@ -2555,6 +2573,7 @@ bojkotowanie	1
 bojkotować	1
 bojler	1
 bojow	5
+bojown	1
 bojówk	1
 bojówkar	2
 bok	1
@@ -2643,7 +2662,7 @@ bozon	1
 boćwin	2
 boń	2
 bośni	2
-boż	6
+boż	7
 bożen	2
 bożogrob	1
 bożogrobsk	1
@@ -2685,7 +2704,7 @@ brater	1
 bratersk	1
 bratnal	1
 bratobój	2
-bratobójcz	2
+bratobójcz	1
 bratysław	2
 bratysławian	2
 braun	2
@@ -2849,7 +2868,7 @@ buch	2
 buchalter	2
 buchani	1
 buchar	3
-bucht	2
+bucht	3
 bucz	2
 bud	2
 budapeszteń	2
@@ -2919,6 +2938,7 @@ bunkier	1
 bunsch	1
 buntow	2
 buntować	1
+buntown	1
 buntownicz	2
 bur	6
 bura	1
@@ -3202,7 +3222,7 @@ cesarzewicz	1
 cetnar	1
 cetolog	2
 cetyn	3
-cew	1
+cew	2
 cewk	1
 cewnik	1
 cez	1
@@ -3315,6 +3335,7 @@ chlapać	2
 chlast	2
 chlać	8
 chleb	6
+chlebodaw	2
 chlebow	1
 chlew	4
 chlip	3
@@ -3360,7 +3381,8 @@ choleryzow	2
 cholesterol	1
 cholesteryn	2
 cholew	3
-chomicz	2
+chomi	1
+chomicz	1
 chomik	3
 chomikow	1
 chomikować	1
@@ -3488,7 +3510,7 @@ chwastobójcz	2
 chwat	3
 chwi	2
 chwiejn	3
-chwil	4
+chwil	5
 chwilow	2
 chwost	3
 chwyc	2
@@ -3511,7 +3533,7 @@ chęcinian	2
 chędog	2
 chędoż	2
 chędoży	1
-chętn	2
+chętn	3
 chętność	1
 chęć	1
 chłept	2
@@ -3540,7 +3562,7 @@ ciap	7
 ciapat	3
 ciasn	4
 ciast	3
-ciasteczk	2
+ciasteczk	1
 ciastk	2
 ciał	2
 ciało	2
@@ -3647,7 +3669,7 @@ cięgł	2
 cięt	1
 ciężar	3
 ciężarn	1
-ciężarów	2
+ciężarów	1
 ciężk	3
 ciężkaw	1
 ciężkostrawn	2
@@ -4009,7 +4031,7 @@ czytelnia	1
 czytnik	1
 czytyw	1
 czyśc	2
-czyści	1
+czyści	2
 czyściciel	1
 czyścioch	1
 czyściosz	2
@@ -4344,7 +4366,8 @@ deszcz	5
 deszczow	1
 desztaplow	2
 deszyfr	2
-detal	2
+detal	1
+detaliczn	1
 detalist	1
 detektor	1
 detergent	1
@@ -4535,7 +4558,7 @@ dokument	4
 dokumentować	1
 dokąd	1
 dokład	3
-dokładn	1
+dokładn	2
 dol	1
 dola	1
 dolar	1
@@ -4611,7 +4634,7 @@ dopytywanie	1
 dopłac	2
 dopływ	2
 dor	1
-dorad	2
+dorad	3
 doradz	3
 dorast	2
 doraźn	2
@@ -4696,6 +4719,7 @@ dozorc	2
 dozow	3
 dozwol	1
 dozymetr	3
+doł	2
 dołać	2
 dołek	1
 dołman	1
@@ -4722,7 +4746,7 @@ dramat	1
 dramatopisar	4
 dramaturg	1
 dramaturgiczn	2
-dramatyczn	3
+dramatyczn	2
 drap	7
 drapać	2
 draperi	3
@@ -4963,6 +4987,7 @@ dychać	1
 dychotom	1
 dychotomiczn	1
 dydak	1
+dydakt	1
 dydaktycz	1
 dydaktyczn	1
 dydycz	1
@@ -4994,7 +5019,8 @@ dymark	2
 dymi	1
 dynamiczn	3
 dynamit	1
-dynastyczn	3
+dynast	1
+dynastyczn	2
 dynd	2
 dyngus	4
 dyni	4
@@ -5003,7 +5029,7 @@ dyniow	2
 dynks	1
 dyplom	3
 dyplomat	2
-dyplomatyczn	2
+dyplomatyczn	1
 dyptyk	1
 dyr	3
 dyrdymał	2
@@ -5020,6 +5046,7 @@ dyschrom	2
 dyscyplin	2
 dyscyplinow	1
 dysert	2
+dysfor	2
 dysfunkcyjn	3
 dysgraf	3
 dysharmon	1
@@ -5094,11 +5121,11 @@ działon	1
 dzicz	5
 dzid	2
 dzidzi	2
-dzieci	3
+dzieci	4
 dziecin	3
 dziecinn	2
 dzieciobój	2
-dzieciobójcz	2
+dzieciobójcz	1
 dzieciorób	1
 dzieciąt	1
 dziecięc	1
@@ -5209,8 +5236,8 @@ dzięcioł	3
 dziękczynn	3
 dziękow	2
 dzięków	3
-dzwon	5
-dzwonecz	2
+dzwon	6
+dzwonecz	1
 dzwoni	1
 dzwonienie	7
 dzwonić	8
@@ -5331,7 +5358,8 @@ egin	2
 egipcjan	2
 egiptolog	2
 ego	1
-egocentryczn	3
+egocentr	1
+egocentryczn	2
 egoist	1
 egoistyczn	2
 egot	3
@@ -5465,7 +5493,7 @@ elektrolit	1
 elektrolityczn	1
 elektromechaniczn	2
 elektromechanik	1
-elektron	1
+elektron	3
 elektrostatyczn	2
 elektrownia	1
 elektrowstrząs	1
@@ -5522,15 +5550,17 @@ emocjonaln	3
 emocjonow	2
 emotikon	1
 emotywn	2
-empatyczn	2
-empir	4
+empat	1
+empatyczn	1
+empir	5
 empiryczn	1
 empor	2
 empora	1
 emul	2
 en	1
 encefalograf	2
-encyklopedyczn	2
+encykloped	1
+encyklopedyczn	1
 encyklopedyst	2
 ende	2
 endemiczn	2
@@ -5590,8 +5620,9 @@ erfurt	2
 ergatyw	1
 ergonom	2
 ernestyn	3
+erot	1
 erotoman	2
-erotyczn	2
+erotyczn	1
 erudyt	2
 erupcyjn	2
 erwin	3
@@ -5659,11 +5690,13 @@ etymolog	1
 etymologiczn	1
 etymologiczny	1
 eubej	2
+eucharyst	2
 eudajmon	2
 eufem	1
 eufemiczn	1
 eufemistyczn	2
 eufon	2
+eufor	2
 eugenik	1
 eugeniusz	1
 eukaliptus	1
@@ -5802,6 +5835,7 @@ fanfaron	1
 fangrat	1
 fanianowian	2
 fant	1
+fantasmagor	2
 fantast	2
 fantastyczn	3
 fantazj	2
@@ -5886,6 +5920,7 @@ federal	1
 federaliz	1
 fedr	1
 fedrow	1
+feer	2
 fejkow	1
 fekal	2
 felczer	3
@@ -6017,7 +6052,7 @@ fioletowaw	1
 fiolk	2
 fiord	1
 fioł	1
-firan	2
+firan	3
 fircyk	3
 firlejan	2
 firm	3
@@ -6042,7 +6077,7 @@ fizyka	1
 fizykaln	2
 fińsk	2
 fla	1
-flag	4
+flag	5
 flak	1
 flakon	1
 flamand	2
@@ -6053,7 +6088,7 @@ flandryj	2
 flanel	2
 flank	2
 flankow	1
-flasz	1
+flasz	2
 flaszk	1
 flausz	1
 flawonoid	1
@@ -6164,7 +6199,7 @@ fortun	4
 fortuniak	1
 fortunn	2
 fortyfik	2
-forum	1
+forum	2
 forytow	2
 fos	2
 fosfor	4
@@ -6230,7 +6265,7 @@ fraszk	2
 frater	1
 fraternizow	2
 fraz	3
-frazeolog	2
+frazeolog	3
 frazes	2
 frednowian	2
 fredropolan	2
@@ -6476,7 +6511,7 @@ gazowanie	1
 gazowany	1
 gazować	1
 gazyfikowanie	1
-gał	1
+gał	2
 gałgan	1
 gałganiar	2
 gałk	1
@@ -6508,7 +6543,7 @@ gener	1
 generacja	1
 general	2
 generalizow	2
-generaln	1
+generaln	2
 generator	2
 generał	1
 generał-gubernator	1
@@ -6852,7 +6887,8 @@ grawit	2
 grawitacyjn	2
 grać	6
 grażyn	2
-greck	3
+gre	1
+greck	2
 grecki	1
 grecyzow	2
 grecyzowanie	1
@@ -7020,7 +7056,7 @@ gustow	1
 gustown	2
 gut	1
 guwerner	2
-guz	4
+guz	5
 guzdr	2
 guzik	3
 guzikar	2
@@ -7063,7 +7099,8 @@ gón	1
 gór	5
 góral	3
 górn	1
-górnicz	2
+górni	1
+górnicz	1
 górnolotn	3
 górnołużyczan	2
 górol	1
@@ -7136,6 +7173,7 @@ głów	1
 główk	1
 główkow	2
 główkować	1
+główn	2
 głąb	1
 głęb	1
 głębin	1
@@ -7369,6 +7407,7 @@ heroin	2
 heroinist	1
 herold	3
 herpetolog	2
+herstor	2
 herszt	1
 herytier	2
 heterogeniczn	2
@@ -7420,6 +7459,7 @@ hiperton	2
 hipertrof	1
 hipertroficzn	1
 hipis	2
+hipnoped	2
 hipnotyczn	2
 hipnotyzer	3
 hipoalergiczn	2
@@ -7444,7 +7484,6 @@ histogram	1
 histolog	1
 histologiczn	1
 histopatologiczn	2
-historia	1
 historiograf	2
 historiozof	2
 historyczn	3
@@ -7585,7 +7624,7 @@ hurt	2
 hurtow	1
 husar	3
 husowian	2
-husyt	2
+husyt	3
 huszczan	2
 huszlewian	2
 hut	1
@@ -7886,6 +7925,7 @@ interesow	1
 interesown	3
 interesując	2
 interfejs	1
+interferometr	2
 interferon	1
 interkal	2
 interlokutor	1
@@ -7966,6 +8006,7 @@ iryzowanie	1
 irządzan	2
 isfahań	2
 isk	2
+iskier	2
 iskr	3
 iskrzynian	2
 islam	5
@@ -8293,7 +8334,7 @@ jeździć	1
 jeż	9
 jeżdż	2
 jeżyc	1
-jeżyn	3
+jeżyn	2
 jeżyć	1
 jidysz	3
 jim	2
@@ -8372,6 +8413,7 @@ jut	2
 jutland	2
 jutr	3
 jutrosinian	2
+jutrz	1
 jutrzen	1
 jutrzenk	1
 juwenali	2
@@ -8458,6 +8500,7 @@ kajak	3
 kajakar	2
 kajać	1
 kajdan	3
+kajetan	1
 kajeń	2
 kajfasz	1
 kajmak	1
@@ -8506,8 +8549,9 @@ kalkul	1
 kalkulator	3
 kalkulow	1
 kalmar	2
+kalor	1
 kaloria	1
-kaloryczn	3
+kaloryczn	2
 kaloryfer	2
 kalorymetryczn	2
 kalumni	2
@@ -8836,8 +8880,8 @@ katechizow	2
 katechizować	1
 katechumen	2
 katedr	2
-kategori	2
-kategoryczn	3
+kategori	1
+kategoryczn	2
 kategoryz	2
 katering	1
 katharewus	2
@@ -8867,7 +8911,7 @@ kawał	1
 kawałkow	2
 kawałkowanie	1
 kawałkować	1
-kawiar	4
+kawiar	5
 kawiarnia	1
 kawior	2
 kawosz	1
@@ -8918,9 +8962,11 @@ kiciorow	2
 kiczowat	2
 kiec	2
 kiedy	1
+kiel	2
 kielczan	3
 kielczyk	1
 kielich	3
+kielisz	2
 kiep	1
 kiepsk	1
 kier	2
@@ -9167,7 +9213,7 @@ kobył	3
 koc	3
 kocan	2
 koch	2
-kochan	4
+kochan	5
 kochać	1
 kochliw	1
 koci	2
@@ -9366,6 +9412,7 @@ komparatywn	1
 kompas	2
 kompatriot	3
 kompatybiln	2
+kompendi	2
 kompensacyjn	2
 kompensow	2
 kompet	2
@@ -9413,7 +9460,7 @@ komunikant	1
 komunikatywn	2
 komunikow	1
 komunist	1
-komunistyczn	2
+komunistyczn	1
 komunizacja	1
 komunizm	1
 komunizow	2
@@ -9447,6 +9494,7 @@ kondens	2
 kondensat	1
 kondensator	2
 kondom	1
+kondomini	2
 kondotier	3
 kondukt	1
 konduktor	2
@@ -9492,7 +9540,7 @@ koniar	2
 koniczyn	4
 konidi	2
 koniecpol	1
-konieczn	2
+konieczn	3
 konieczny	1
 koniewicz	1
 koninian	2
@@ -9739,7 +9787,8 @@ kosior	1
 kosić	2
 kosm	1
 kosmat	4
-kosmetyczn	3
+kosmet	1
+kosmetyczn	2
 kosmetyk	1
 kosmiczn	3
 kosmit	1
@@ -10081,7 +10130,7 @@ krzyżów	1
 krzyżówk	2
 krzyżówkowicz	1
 krócić	1
-król	3
+król	4
 królew	2
 królewicz	3
 królewsk	3
@@ -10135,7 +10184,7 @@ książ	3
 książeczk	1
 książkow	2
 księg	3
-księgar	3
+księgar	4
 księgarnia	1
 księgarz	1
 księgow	3
@@ -10301,9 +10350,9 @@ kusi	2
 kusiciel	2
 kusić	2
 kustosz	1
-kusz	1
+kusz	2
 kuszetk	2
-kuszni	3
+kuszni	2
 kut	1
 kutas	6
 kutner	4
@@ -10485,7 +10534,7 @@ lament	1
 lamer	2
 lamersk	2
 laminar	2
-lamp	5
+lamp	6
 lampartow	1
 lampartować	1
 lampion	2
@@ -10510,7 +10559,7 @@ larwaln	1
 laryngolog	1
 laryngologiczn	1
 laryngoskop	2
-las	2
+las	3
 laser	2
 laserow	2
 lasostep	1
@@ -10520,7 +10569,7 @@ lasować	1
 lastrykar	4
 lasztów	2
 lat	9
-latar	1
+latar	2
 latark	1
 latarni	4
 latarnia	2
@@ -10903,7 +10952,7 @@ lucjusz	2
 lud	2
 ludmił	2
 ludn	1
-ludobój	2
+ludobój	3
 ludoman	2
 ludow	1
 ludożer	3
@@ -11012,7 +11061,7 @@ madziarofil	2
 madziaryz	2
 madżong	2
 mafijn	3
-mag	2
+mag	3
 magazyn	3
 magazynow	2
 magazynowanie	1
@@ -11110,7 +11159,7 @@ malachiasz	1
 malachitow	2
 malagij	2
 malakolog	2
-malar	2
+malar	4
 malarsk	2
 malawij	2
 malbor	3
@@ -11230,7 +11279,7 @@ margrab	2
 margrabi	2
 marian	6
 mariasz	1
-mariawit	2
+mariawit	3
 mariensztacian	2
 mariensztack	2
 marihuan	4
@@ -11314,7 +11363,7 @@ marzyciel	2
 marzycielsk	1
 marzyć	3
 marż	2
-mas	4
+mas	5
 masaj	1
 masakr	2
 masakrować	1
@@ -11323,7 +11372,7 @@ masar	4
 masaż	3
 masażyst	1
 maseruan	2
-mask	2
+mask	1
 maskarad	2
 maskat	2
 maskot	2
@@ -11379,7 +11428,7 @@ matern	2
 mateusiak	1
 mateusz	4
 matka	1
-matkobój	2
+matkobój	3
 matkow	1
 matkowanie	1
 matow	4
@@ -11507,7 +11556,8 @@ meliorowanie	1
 melis	3
 melit	2
 melizmat	1
-melodyczn	3
+melod	1
+melodyczn	2
 melodyjn	3
 meloman	2
 melon	1
@@ -11595,6 +11645,7 @@ mezalians	1
 mezolit	1
 mezopotam	3
 mezosfer	2
+mezozo	2
 mezzosopran	1
 mezzosopranist	1
 meński	1
@@ -11644,12 +11695,14 @@ miecz	3
 miecznik	2
 mieczysław	1
 mied	1
+miedn	1
+miedni	1
 miednic	1
 miedz	2
 miedziak	1
 miedziow	2
 miedzuch	1
-miejsc	3
+miejsc	2
 miejscow	3
 miejscownik	1
 miejsk	2
@@ -11804,6 +11857,7 @@ miodosyt	2
 miodow	3
 miodożer	1
 mion	1
+miopat	2
 miot	2
 miotacz	1
 miotełk	2
@@ -11853,6 +11907,7 @@ mizernieć	1
 mizi	3
 mizianie	1
 miziać	1
+mizoandr	2
 mizogin	5
 miąć	2
 miąższ	2
@@ -11864,6 +11919,7 @@ międol	2
 międzyakt	1
 międzyczas	1
 międzymiastow	2
+międzynarod	1
 międzynarodow	3
 międzypaństwow	2
 międzyplanetarn	2
@@ -11888,6 +11944,7 @@ miłosiern	3
 miłow	2
 miłościan	2
 miłościw	2
+miłośn	1
 miłośni	2
 miń	2
 mińszczan	2
@@ -12011,10 +12068,12 @@ monitor	3
 monitoring	1
 monochromatyczn	3
 monocykl	2
+monod	2
 monofiletyczn	2
 monofob	2
 monoftong	1
 monoftongiz	1
+monogam	2
 monogamist	2
 monograf	1
 monograficzn	1
@@ -12059,7 +12118,7 @@ moralizow	1
 moraln	2
 moraw	6
 morawski	1
-mord	4
+mord	5
 morder	2
 mordercz	1
 mordoklej	2
@@ -12240,7 +12299,7 @@ mućk	2
 muł	4
 muślin	1
 muży	2
-my	3
+my	4
 myc	1
 mycie	1
 mydl	1
@@ -12319,7 +12378,7 @@ młodzież	1
 młodzieżow	3
 młodziut	2
 młokos	2
-młot	7
+młot	8
 młotk	1
 młotkow	2
 młyn	5
@@ -12438,7 +12497,7 @@ nagrob	3
 nagrobkar	2
 nagrod	2
 nagrodz	1
-nagryw	4
+nagryw	3
 nagrz	1
 nagus	1
 nagusieńk	2
@@ -12591,8 +12650,8 @@ narzek	4
 narzuc	2
 narzut	3
 narząd	1
+narzęd	1
 narzędnik	1
-narzędzi	1
 narzędzie	1
 narzędziow	1
 nasad	2
@@ -12654,7 +12713,7 @@ naucz	4
 nauczy	1
 nauczyciel	2
 nauczycielsk	1
-nauk	2
+nauk	1
 naukow	2
 nauru	1
 nauszni	2
@@ -12876,7 +12935,7 @@ nieforemn	1
 nieformaln	3
 niefortunn	2
 niegodn	2
-niegodziw	3
+niegodziw	4
 niegościnn	3
 niegroźn	2
 niegrzeczn	2
@@ -12920,7 +12979,7 @@ niemczenie	1
 niemczeć	1
 niemetal	2
 niemi	2
-niemieck	3
+niemieck	2
 niemiecki	1
 niemierzaln	1
 niemił	1
@@ -13141,7 +13200,8 @@ niewielk	1
 niewiern	3
 niewierząc	1
 niewinn	2
-niewol	3
+niewol	2
+niewolni	1
 niewolnicz	2
 niewprawn	1
 niewrażliw	3
@@ -13454,7 +13514,7 @@ obdarow	2
 obdarowyw	1
 obdart	2
 obdarz	2
-obecn	2
+obecn	3
 obejmow	2
 obejrz	2
 obelisk	1
@@ -13722,8 +13782,8 @@ oddych	1
 oddział	3
 oddziaływ	2
 oddziel	3
-oddzieln	1
-odebr	2
+oddzieln	2
+odebr	1
 odejmow	2
 oderotyzow	2
 oderw	1
@@ -13789,7 +13849,7 @@ odmroz	1
 odmówi	1
 odmóżdż	3
 odnawi	4
-odnawialn	2
+odnawialn	1
 odnotow	1
 odnotowyw	1
 odnow	1
@@ -13876,10 +13936,10 @@ odtwórcz	2
 odurz	4
 odwadni	2
 odważ	2
-odważn	1
+odważn	2
 odwet	3
 odwieczn	2
-odwiedz	4
+odwiedz	5
 odwieszanie	1
 odwilż	4
 odwirowanie	1
@@ -13970,7 +14030,7 @@ ohyd	3
 ohydn	2
 ojc	2
 ojciec	1
-ojcobój	2
+ojcobój	3
 ojczyzna	1
 okal	2
 okalecz	3
@@ -14007,7 +14067,7 @@ okresow	2
 określ	5
 określon	1
 okroj	1
-okropn	5
+okropn	6
 okropnie	1
 okruch	2
 okrutn	5
@@ -14534,7 +14594,8 @@ ośmiofazow	2
 ośmiokrotn	3
 ośmiokątn	1
 ośmiolat	2
-ośmiorni	2
+ośmior	1
+ośmiorni	1
 ośmiostopniow	2
 ośmiotysięczn	2
 ośmiowiersz	1
@@ -14906,7 +14967,7 @@ pat	1
 patagon	2
 patchwork	1
 patefon	2
-patel	2
+patel	3
 patelnia	1
 patent	1
 pater	3
@@ -14965,7 +15026,7 @@ pałacz	1
 pałasz	1
 pałaszowanie	1
 pałaszować	1
-pałeczk	2
+pałeczk	1
 pałk	2
 pałkar	1
 pałow	1
@@ -15291,7 +15352,7 @@ piktogram	1
 pikus	1
 pil	2
 pilić	1
-piln	2
+piln	4
 pilnikar	4
 pilnow	1
 pilnować	4
@@ -15920,6 +15981,7 @@ polesk	2
 poletk	2
 polew	5
 poliamoryczn	3
+poliandr	2
 polibazyt	1
 polichrom	2
 policj	2
@@ -15931,7 +15993,8 @@ policzalny	1
 policzan	2
 policzkować	1
 polietylen	1
-poligamiczn	3
+poligam	1
+poligamiczn	2
 poligamist	2
 poligin	2
 poliglot	4
@@ -16041,7 +16104,8 @@ poncz	1
 ponidzian	2
 ponikł	2
 poniż	4
-ponow	2
+ponow	1
+ponown	1
 ponowoczesn	1
 pons	1
 ponsow	1
@@ -16075,7 +16139,8 @@ popioł	2
 popis	1
 popiskiw	2
 popkultur	2
-popleczni	2
+popleczn	1
+popleczni	1
 poplon	1
 popowicz	1
 popraw	4
@@ -16086,6 +16151,7 @@ poprawnościow	3
 poprowadz	1
 poprzecz	2
 poprzeczn	1
+poprzedn	2
 poprzedni	1
 poprzedz	3
 popsow	2
@@ -16306,7 +16372,7 @@ powal	3
 powarkiwanie	1
 pował	2
 poważ	2
-poważn	1
+poważn	2
 poważnieć	1
 powchowicz	1
 powetowany	1
@@ -16322,11 +16388,12 @@ powiek	2
 powiel	2
 powielacz	1
 powier	1
+powiern	1
 powierni	3
 powierz	3
 powierzchn	1
 powierzchni	1
-powierzchown	2
+powierzchown	3
 powierzy	1
 powietrz	1
 powietrzn	2
@@ -16419,8 +16486,8 @@ połowiczn	3
 połowić	1
 połowni	1
 położ	2
-położn	2
-położni	1
+położn	1
+położni	2
 połudn	1
 południ	2
 południkow	1
@@ -16468,6 +16535,7 @@ pracochłonn	2
 pracow	2
 pracować	7
 pracowit	1
+pracown	1
 pracowni	1
 pracownia	1
 pradawn	3
@@ -16547,7 +16615,7 @@ prefekt	1
 prefektur	1
 preferow	2
 prefiks	2
-prehistoryczn	2
+prehistoryczn	1
 prekariusz	1
 prekonizow	2
 prekursor	3
@@ -16587,6 +16655,7 @@ prezenter	2
 prezentow	1
 prezentować	1
 prezes	5
+prezyden	2
 prezydencj	2
 prezydent	4
 priorytetow	1
@@ -16639,7 +16708,8 @@ profesjonalny	1
 profesor	5
 profet	3
 profil	2
-profilaktyczn	3
+profilakt	1
+profilaktyczn	2
 profit	1
 prognat	2
 prognost	3
@@ -16714,7 +16784,7 @@ propozycja	1
 propsow	2
 propsować	1
 proro	3
-prorocz	2
+prorocz	1
 prorodzinn	2
 prorok	2
 prorokow	1
@@ -16744,7 +16814,7 @@ protekcjonaln	2
 protektorat	1
 protest	1
 protestan	1
-protestant	1
+protestant	2
 protestow	1
 protestować	2
 protetyk	1
@@ -16783,6 +16853,7 @@ prowokow	1
 proza	1
 prozaiczn	3
 prozelit	3
+prozod	2
 prościut	2
 prośnian	2
 pruderyjn	3
@@ -16970,7 +17041,7 @@ przegr	1
 przegradz	2
 przegran	1
 przegrod	2
-przegryw	2
+przegryw	1
 przegryz	2
 przegrz	1
 przegrzew	2
@@ -16989,7 +17060,7 @@ przejeżdż	2
 przejmow	2
 przejmując	2
 przejrz	2
-przejrzał	2
+przejrzał	1
 przejrzyst	2
 przejęzycz	3
 przejści	1
@@ -17051,6 +17122,7 @@ przemyc	2
 przemysł	1
 przemysław	4
 przemysłow	2
+przemytn	1
 przemytni	1
 przemytnicz	1
 przemyw	1
@@ -17413,6 +17485,8 @@ przywróc	1
 przywróci	1
 przywód	2
 przywłaszcz	3
+przywłaszczy	1
+przyzn	1
 przyznaw	1
 przyzwoit	3
 przyzwol	2
@@ -17443,7 +17517,7 @@ próchn	1
 próchni	1
 próchnic	1
 próżn	2
-próżni	1
+próżni	2
 próżnia	2
 próżniacz	2
 próżniow	1
@@ -17461,6 +17535,7 @@ pręt	2
 prężyć	2
 psalm	1
 psalmist	1
+psalmod	2
 psamit	1
 psałterz	1
 psefit	1
@@ -17487,11 +17562,12 @@ pstr	2
 pstrokat	3
 pstrąg	3
 psuć	3
+psych	1
 psychaste	2
 psychasteniczn	2
 psychiatr	2
 psychiatryczn	2
-psychiczn	4
+psychiczn	3
 psychoanalityczn	2
 psychoanaliz	1
 psychofizjolog	2
@@ -17543,7 +17619,7 @@ pudełk	3
 pudełkowanie	1
 pudrow	3
 pudrowanie	2
-pudł	2
+pudł	1
 pudłow	1
 pudłowanie	2
 pudłować	1
@@ -17609,7 +17685,7 @@ puzonist	1
 pułap	1
 pułapk	2
 puławian	2
-pułk	1
+pułk	2
 pułkownik	3
 pułkownikow	1
 pułtuszczan	2
@@ -17672,7 +17748,7 @@ półwytrawn	2
 półzwierzęc	3
 późn	3
 pąch	1
-pącz	2
+pącz	3
 pączk	1
 pączkow	1
 pąk	1
@@ -17775,6 +17851,7 @@ rabin	3
 rabina	2
 rabow	1
 rabować	1
+rac	2
 rach	1
 rachel	2
 rachityczn	3
@@ -17888,6 +17965,7 @@ rating	1
 ratow	1
 ratowanie	1
 ratować	1
+ratown	1
 ratowni	2
 ratrak	1
 ratrakowanie	1
@@ -18002,7 +18080,7 @@ regotyz	2
 regresywn	2
 regul	1
 regulaminow	1
-regularn	2
+regularn	3
 regulow	2
 regulować	4
 reguł	3
@@ -18192,7 +18270,7 @@ ripost	2
 roaming	1
 roast	1
 rob	3
-roba	1
+roba	2
 robaczyw	2
 robal	1
 rober	1
@@ -18252,7 +18330,7 @@ rolad	2
 roland	1
 rolk	2
 roller	1
-roln	1
+roln	2
 rolni	1
 rolnicz	1
 rolow	2
@@ -18635,6 +18713,7 @@ ryksz	2
 rymar	4
 rymow	2
 rymować	1
+ryn	2
 rynn	2
 rynolog	2
 rynsztok	1
@@ -18678,7 +18757,8 @@ rzednieć	1
 rzednąć	1
 rzekom	3
 rzem	2
-rzemieślni	3
+rzemieśln	1
+rzemieślni	2
 rzep	5
 rzepak	1
 rzesk	3
@@ -18858,7 +18938,7 @@ samizdat	1
 samo	2
 samobieżn	2
 samobój	2
-samobójcz	2
+samobójcz	1
 samobójczy	1
 samoczynn	1
 samodział	3
@@ -18929,7 +19009,7 @@ sarkastyczn	3
 sarkofag	1
 sarkopen	2
 sarmack	3
-sarmat	2
+sarmat	3
 sarn	3
 sasin	1
 satan	1
@@ -18964,6 +19044,7 @@ sceniczn	2
 scenograf	2
 scenograficzn	1
 scenopis	1
+scept	2
 sceptyczn	3
 schab	3
 schemat	2
@@ -18997,6 +19078,7 @@ scjent	2
 scjentolog	2
 scrapbooking	1
 scrollow	2
+scyzor	1
 sczerni	1
 sczes	1
 sczesyw	1
@@ -19024,6 +19106,7 @@ sejsmiczn	3
 sejsmograf	2
 sejsmokardiograf	2
 sejsmolog	2
+sejsmonast	2
 sejsmoodporn	2
 sejsmoskop	1
 sekciar	3
@@ -19237,7 +19320,7 @@ sikh	1
 sikkim	2
 sikor	4
 silić	3
-siln	3
+siln	4
 silni	2
 silnik	1
 silos	3
@@ -19262,7 +19345,7 @@ siostrzan	2
 sirot	2
 sit	4
 sitk	1
-sitow	2
+sitow	1
 siur	3
 siurpryz	2
 siusi	3
@@ -19391,7 +19474,7 @@ skryb	2
 skrypt	1
 skryt	3
 skrytobój	2
-skrytobójcz	2
+skrytobójcz	1
 skryw	2
 skrzek	2
 skrzekliw	2
@@ -19446,7 +19529,7 @@ skórk	1
 skórować	1
 skórzast	2
 skąd	3
-skąp	4
+skąp	5
 skąpoobjawow	2
 skład	6
 składan	1
@@ -19539,11 +19622,11 @@ sobótk	2
 sochaczewian	2
 socjal	2
 socjalist	1
-socjalistyczn	3
+socjalistyczn	2
 socjaln	1
 socjolog	2
 socjologiczn	1
-socjopat	2
+socjopat	3
 socynian	3
 socynist	2
 socynjan	3
@@ -19627,12 +19710,14 @@ sołda	3
 sołtys	9
 sośnierz	1
 sp	2
-spacer	4
+spacer	5
 spacerować	1
 spacerowicz	1
 spacj	2
 spacyfikow	2
 spad	3
+spadkobier	2
+spadkodaw	2
 spadochron	2
 spadochroniar	4
 spaj	2
@@ -19662,10 +19747,12 @@ specjalizować	1
 specjaln	2
 specjalnie	1
 specjalny	1
-specyficzn	3
+specyf	1
+specyficzn	2
 spedalanie	1
 spektakularn	3
 spektr	2
+spektrometr	2
 spekul	1
 spekulacyjn	2
 spekulan	2
@@ -19711,7 +19798,7 @@ spisywanie	1
 spitalanie	1
 spizgan	2
 spiłow	2
-spiżar	2
+spiżar	3
 spiżarnia	1
 spiżow	1
 splajtow	2
@@ -19890,6 +19977,7 @@ stadion	1
 stadn	1
 stadnin	1
 staffow	2
+staj	2
 stajer	1
 stal	3
 stalag	1
@@ -19951,6 +20039,7 @@ stary	1
 starz	2
 starzeni	2
 stasiak	1
+stat	2
 stateczn	3
 statuetk	2
 statut	1
@@ -19996,6 +20085,7 @@ stepowanie	1
 ster	3
 stercz	3
 stereofoniczn	3
+stereometr	2
 stereotyp	6
 stereotypow	2
 stern	1
@@ -20012,6 +20102,7 @@ stochastyczn	2
 stoczni	1
 stoi	2
 stoisk	2
+stoj	2
 stok	2
 stokrotk	2
 stolar	4
@@ -20054,7 +20145,7 @@ strajkować	2
 strasbur	2
 strasz	3
 straszliw	3
-straszn	2
+straszn	3
 straszy	1
 straszyć	4
 strat	1
@@ -20090,6 +20181,7 @@ strom	4
 stron	3
 stroni	1
 stronian	2
+stronn	1
 stronni	1
 stronnicz	2
 stront	1
@@ -20136,7 +20228,8 @@ stróm	1
 stróż	7
 strąc	1
 strąk	1
-stręcz	2
+stręcz	1
+stręczy	1
 stręczyciel	3
 stręczyć	2
 strętw	2
@@ -20226,7 +20319,7 @@ suk	1
 sukces	1
 sukcesor	1
 sukcesywn	3
-sukien	1
+sukien	2
 sukienk	1
 sukni	2
 sukryj	3
@@ -20260,6 +20353,7 @@ surinam	2
 surinamski	1
 surogat	3
 surow	4
+surowi	1
 surowic	1
 surreal	1
 surrealist	1
@@ -20346,7 +20440,8 @@ sym	1
 symbol	1
 symboliczn	3
 symbolizow	2
-symetryczn	3
+symetr	1
+symetryczn	2
 symetryst	2
 symferopol	3
 symfo	1
@@ -20400,7 +20495,8 @@ synteza	2
 syntezator	1
 syp	4
 sypać	7
-sypi	4
+sypi	3
+sypial	1
 sypialnia	1
 sypk	3
 syrach	1
@@ -20441,7 +20537,7 @@ szacht	1
 szacow	1
 szacown	1
 szadz	2
-szaf	2
+szaf	3
 szafar	6
 szafarz	1
 szafiast	2
@@ -20490,7 +20586,7 @@ szansonist	2
 szant	2
 szantaż	2
 szantażow	1
-szantażyst	2
+szantażyst	1
 szaperonow	2
 szar	6
 szaram	2
@@ -20526,7 +20622,7 @@ szałamaj	2
 szałaput	2
 szałas	3
 szałwi	2
-szcz	2
+szcz	3
 szczakiel	1
 szczap	2
 szczaw	3
@@ -20537,7 +20633,7 @@ szczebiot	3
 szczebrzeszynian	2
 szczecin	3
 szczecinian	2
-szczególn	2
+szczególn	3
 szczególny	2
 szczegół	1
 szczegółow	2
@@ -20569,6 +20665,7 @@ szczotkowanie	1
 szczotkować	1
 szczudł	3
 szczun	1
+szczupa	2
 szczupak	2
 szczupł	3
 szczur	1
@@ -20667,9 +20764,9 @@ szkicować	1
 szkielet	3
 szkier	1
 szkieł	1
-szklan	2
+szklan	3
 szklankow	1
-szklar	3
+szklar	4
 szklarni	2
 szklarnia	1
 szklarskoporębian	2
@@ -20719,7 +20816,7 @@ szmacian	2
 szmaciar	1
 szmaciarsk	1
 szmal	1
-szmalcowni	3
+szmalcowni	2
 szmaragd	3
 szmaragdow	2
 szmat	3
@@ -20949,6 +21046,7 @@ szynk	3
 szynszyl	3
 szypszyn	3
 szypułk	3
+szysz	1
 szyszk	3
 szyszynk	2
 szyć	3
@@ -20994,7 +21092,7 @@ słoik	2
 słom	1
 słomian	2
 słomk	1
-słon	4
+słon	6
 słonaw	1
 słoneczn	4
 słonecznikow	1
@@ -21051,6 +21149,7 @@ słynąć	1
 słysz	2
 słyszaln	1
 słyszeć	3
+t	1
 tabak	2
 tabakier	3
 tabel	1
@@ -21094,9 +21193,9 @@ taksonom	2
 taksyderm	2
 taksówk	1
 taksówkar	2
-takt	2
-taktown	3
-taktyczn	2
+takt	3
+taktown	2
+taktyczn	1
 tal	1
 talar	2
 talent	1
@@ -21223,7 +21322,7 @@ tczew	1
 tczewian	2
 te	1
 team	1
-teatraln	3
+teatraln	2
 tebań	2
 technet	1
 techniczn	3
@@ -21231,7 +21330,7 @@ technik	1
 technokrat	4
 technolog	1
 technologiczn	1
-teczk	2
+teczk	1
 teflon	2
 teherań	2
 teist	2
@@ -21261,7 +21360,7 @@ telemarketing	1
 teleolog	2
 telepajęczar	3
 telepat	2
-telepatyczn	2
+telepatyczn	1
 teleport	1
 telerecording	1
 telerekording	1
@@ -21368,8 +21467,8 @@ tioarsenian	1
 tir	2
 tirań	2
 tiul	1
-tk	3
-tka	1
+tk	2
+tka	2
 tkacz	2
 tkanin	2
 tkank	2
@@ -21664,7 +21763,8 @@ trycholog	2
 trydencki	1
 trydent	2
 tryftong	1
-trygonometryczn	2
+trygonometr	1
+trygonometryczn	1
 tryk	1
 tryliard	1
 trylion	2
@@ -21766,7 +21866,7 @@ trącić	6
 trąd	1
 trądzik	1
 tub	4
-tubaln	3
+tubaln	2
 tuber	2
 tubyl	1
 tubylcz	1
@@ -21923,6 +22023,7 @@ tęsknienie	1
 tęsknić	2
 tęsknot	1
 tętn	2
+tętni	1
 tęż	5
 tężeć	1
 tężyć	1
@@ -22080,7 +22181,7 @@ ukonkretni	2
 ukończ	1
 ukośn	3
 ukradkow	3
-ukrain	4
+ukrain	5
 ukrainoznaw	3
 ukraińsk	3
 ukrwi	2
@@ -22274,7 +22375,8 @@ urlop	2
 urlopow	1
 urlopowicz	1
 urn	2
-urocz	2
+uro	1
+urocz	1
 uroczyst	2
 urod	2
 urodz	1
@@ -22434,7 +22536,7 @@ uzbekistan	1
 uzd	2
 uzdolni	2
 uzdrawi	3
-uzdrowi	1
+uzdrowi	2
 uzdrowiciel	2
 uzdrowiskow	1
 uzewnętrzni	2
@@ -22642,7 +22744,7 @@ wazeliniar	3
 wazeliniarsk	1
 wazon	2
 waćpan	2
-wał	3
+wał	4
 wałasz	2
 wałbrzy	2
 wałbrzyszan	2
@@ -22866,7 +22968,7 @@ wielogłow	2
 wielojęzyczn	3
 wielokolorow	1
 wielokomórkow	3
-wielokrotn	2
+wielokrotn	3
 wielokrotność	1
 wielokształtn	2
 wielokulturow	3
@@ -23147,6 +23249,7 @@ wojewoda	1
 wojewodzicowicz	1
 wojow	1
 wojować	1
+wojown	1
 wojownicz	2
 wojskow	2
 wojsław	1
@@ -23236,7 +23339,7 @@ wrog	3
 wron	5
 wronk	1
 wrot	2
-wrotk	2
+wrotk	3
 wrotkar	4
 wrz	3
 wrzask	1
@@ -23281,7 +23384,7 @@ wspomag	1
 wspomin	2
 wspominać	1
 wspomnieni	1
-wspóln	2
+wspóln	3
 wspólni	2
 wspólnot	1
 współautor	3
@@ -23320,6 +23423,7 @@ wstukiw	1
 wstyd	1
 wstydliw	2
 wstąpi	2
+wstąż	2
 wstęg	3
 wstęp	2
 wstępn	1
@@ -23424,7 +23528,7 @@ wyci	1
 wycieczk	2
 wycieczkow	1
 wyciek	3
-wycier	2
+wycier	3
 wycieńcz	3
 wycin	5
 wycinank	2
@@ -23490,7 +23594,7 @@ wygon	1
 wygoni	1
 wygooglow	2
 wygr	2
-wygryw	2
+wygryw	1
 wygrzeb	2
 wygrzewanie	1
 wygugl	1
@@ -23567,7 +23671,7 @@ wykuwanie	1
 wykwintn	4
 wykwit	2
 wykład	4
-wykładow	1
+wykładow	2
 wykładzin	2
 wyl	1
 wylecz	1
@@ -23937,6 +24041,7 @@ wędkować	1
 wędlin	2
 wędliniar	2
 wędrow	2
+wędrown	1
 wędrowni	1
 wędrówk	1
 wędz	3
@@ -23961,7 +24066,7 @@ węzeł	1
 wężow	3
 wężowat	2
 wężyk	3
-wład	7
+wład	8
 władcz	2
 władysław	1
 władysławian	2
@@ -23972,7 +24077,7 @@ własnoręczn	2
 własow	2
 właz	2
 właściciel	3
-właściw	2
+właściw	3
 wło	1
 włochat	3
 włocław	2
@@ -24200,7 +24305,8 @@ zakwasz	2
 zakwit	2
 zakąsk	2
 zakąt	2
-zakład	5
+zakład	4
+zakładn	1
 zakładowy	1
 zakłaman	2
 zakłóc	3
@@ -24559,6 +24665,7 @@ zbieżn	3
 zbigniew	5
 zbij	3
 zbiorcz	3
+zbiorn	2
 zbiornik	2
 zbiorow	3
 zbiorowisk	1
@@ -24963,6 +25070,7 @@ zrówn	2
 zrównoważ	4
 zręczn	3
 zstąpi	1
+zstęp	2
 zsyp	2
 zsyłanie	1
 zszyw	3
@@ -25194,7 +25302,8 @@ zżydz	1
 łapówk	1
 łapówkar	2
 łas	2
-łasic	2
+łasi	1
+łasic	1
 łaska	1
 łaskaw	3
 łaskot	3
@@ -25358,7 +25467,7 @@ zżydz	1
 ściemni	4
 ścienny	1
 ściep	2
-ścier	3
+ścier	4
 ścieraln	1
 ścierać	1
 ściern	3
@@ -25371,8 +25480,7 @@ zżydz	1
 ścigaj	1
 ścigać	1
 ścin	4
-ścis	1
-ścisk	4
+ścisk	3
 ścisnąć	1
 ścisz	1
 ścisł	2
@@ -25398,7 +25506,8 @@ zżydz	1
 śleput	2
 śliczn	3
 śliczniutk	2
-ślimacz	3
+ślima	1
+ślimacz	2
 ślimak	2
 ślin	4
 ślini	1
@@ -25417,6 +25526,7 @@ zżydz	1
 śluzow	1
 śluzowat	1
 śląsk	4
+śląz	2
 śmi	2
 śmiać	2
 śmiał	4
@@ -25486,6 +25596,7 @@ zżydz	1
 śródręcz	3
 śródstop	3
 śródziemnomorsk	2
+świ	1
 świadcz	2
 świadczyć	1
 świade	2
@@ -25503,7 +25614,7 @@ zżydz	1
 świder	1
 świdniczan	2
 świdw	2
-świec	5
+świec	4
 świecian	2
 świecić	1
 świeck	2
@@ -25571,7 +25682,7 @@ zżydz	1
 ździer	2
 źdźbł	2
 źle	1
-źreb	3
+źreb	4
 źrebi	2
 źrebięc	1
 źrenic	2

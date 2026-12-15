@@ -392,9 +392,7 @@ def build_stage03b(options: Stage03bOptions | None = None) -> Stage03bResult:
     ordered = sorted(words)
 
     known = frozenset(
-        words
-        | _column(opts.stage03a_dir / "no_cut.tsv", "word")
-        | _column(opts.stage03a_dir / "deferred" / "several_cuts.tsv", "word")
+        words | _column(opts.stage03a_dir / "no_cut.tsv", "word")
     )
     index = _WordIndex(
         pref_splits=pref_splits,

@@ -12,6 +12,10 @@ from polmorfex.stages.stage01_base_lemmas import (
     Stage01Options,
     build_stage01,
 )
+from polmorfex.stages.stage02_partition import (
+    DerivMeta,
+    partition_relations,
+)
 from polmorfex.stages.stage02_word_relations import (
     Stage02Options,
     build_stage02,
@@ -276,28 +280,24 @@ def _assert_deferred_rows(
     deriv_rows: dict[tuple[str, str], list[str]],
     ambig_rows: dict[tuple[str, str], list[str]],
 ) -> None:
-    assert ("bicie", "bić") not in ambig_rows
-    assert ("dołeczek", "dołek") not in deriv_rows
     assert ("badany", "badać") not in ambig_rows
     assert ("bednarski", "bednarz") not in deriv_rows
-    assert morph_rows[("bicie", "bić")] == [
-        "ambiguous",
-        "cie,ie",
+    assert ambig_rows[("bicie", "bić")] == [
+        "cie",
         "suffix",
         "V",
         "N",
         "sgjp",
         "morphynet",
     ]
-    assert morph_rows[("dołeczek", "dołek")] == [
-        "derivations",
-        "eczek,ek",
+    assert deriv_rows[("dołeczek", "dołek")] == [
+        "eczek",
         "suffix",
         "N",
         "N",
-        "",
         "morphynet",
     ]
+    assert not morph_rows
     assert pos_rows[("badany", "badać")] == [
         "ambiguous",
         "any",
@@ -531,3 +531,59 @@ def test_interrupted_build_leaves_no_stale_summary(
     with pytest.raises(KeyboardInterrupt):
         run_both()
     assert not (tmp_path / "s1" / "SUMMARY.yaml").exists()
+
+
+def test_partition_relations_cautiously_resolves_morpheme_conflicts() -> None:
+    """Resolve safe morpheme conflicts and keep multi-clean ties."""
+    raw_deriv = {
+        ("bacówka", "baca"): (
+            1,
+            {
+                DerivMeta("owy", "suffix", "N", "N"),
+                DerivMeta("ówka", "suffix", "N", "N"),
+            },
+        ),
+        ("odebrać", "brać"): (
+            1,
+            {
+                DerivMeta("od", "prefix", "V", "V"),
+                DerivMeta("ode", "prefix", "V", "V"),
+            },
+        ),
+        ("drewniany", "drewno"): (
+            1,
+            {
+                DerivMeta("any", "suffix", "N", "J"),
+                DerivMeta("ny", "suffix", "N", "J"),
+            },
+        ),
+        ("odesłać", "słać"): (
+            1,
+            {
+                DerivMeta("od", "prefix", "V", "V"),
+                DerivMeta("ode", "prefix", "U", "V"),
+                DerivMeta("ode", "prefix", "V", "V"),
+            },
+        ),
+        ("biernik", "bierny"): (
+            1,
+            {
+                DerivMeta("ik", "suffix", "J", "N"),
+                DerivMeta("nik", "suffix", "J", "N"),
+            },
+        ),
+    }
+
+    part = partition_relations({}, raw_deriv)
+
+    assert part.derivations[("bacówka", "baca")][1] == {
+        DerivMeta("ówka", "suffix", "N", "N")
+    }
+    assert part.derivations[("odebrać", "brać")][1] == {
+        DerivMeta("ode", "prefix", "V", "V")
+    }
+    assert part.derivations[("drewniany", "drewno")][1] == {
+        DerivMeta("any", "suffix", "N", "J")
+    }
+    assert [row.pair for row in part.deferred_pos] == [("odesłać", "słać")]
+    assert [row.pair for row in part.deferred_morph] == [("biernik", "bierny")]

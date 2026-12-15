@@ -85,6 +85,7 @@ def test_build_stage03b_filters_false_positives_and_splits_interfixes(
     stage03a.mkdir()
     (stage03a / "prefix_segmentations.tsv").write_text(
         "word\tmorphs\n"
+        "autostrzykawka\tauto+strzykawka\n"
         "centymetr\tcenty+metr\n"
         "długopęd\tdługo+pęd\n"
         "nadużyć\tnad+użyć\n"
@@ -109,17 +110,17 @@ def test_build_stage03b_filters_false_positives_and_splits_interfixes(
     )
     (stage03a / "deferred").mkdir()
     (stage03a / "deferred" / "several_cuts.tsv").write_text(
-        "word\tmorphs\n", encoding="utf-8"
+        "word\tmorphs\nstrzykawka\tstrzyk+aw+ka\n", encoding="utf-8"
     )
     (stage03a / "stems.tsv").write_text(
         "morph\twords\n"
-        "akr\t1\nazot\t1\nbić\t1\nbon\t1\nborsuk\t1\nbrzuch\t1\n"
+        "akr\t1\naut\t1\nazot\t1\nbić\t1\nbon\t1\nborsuk\t1\nbrzuch\t1\n"
         "cent\t1\ndług\t1\nekonom\t1\nmetr\t1\nmówca\t1\nnad\t1\n"
-        "pęd\t1\npor\t1\nsik\t1\nwat\t1\nwiec\t1\nżyć\t1\n",
+        "pęd\t1\npor\t1\nsik\t1\nstrzykawka\t1\nwat\t1\nwiec\t1\nżyć\t1\n",
         encoding="utf-8",
     )
     (stage03a / "prefixes.tsv").write_text(
-        "morph\twords\ncenty\t1\ndługo\t1\nnad\t1\npo\t1\n",
+        "morph\twords\nauto\t1\ncenty\t1\ndługo\t1\nnad\t1\npo\t1\n",
         encoding="utf-8",
     )
 

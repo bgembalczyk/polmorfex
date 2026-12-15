@@ -1,4 +1,6 @@
 word	before	chain	after	stems
+aksonometria		akson+o+metr	ia	2
+aksonometrycznie		akson+o+metr	ycznie	2
 aktotwórca		akt+o+twór	ca	2
 aktotwórczo		akt+o+twór	czo	2
 aktynolitowy		aktyn+o+lit	owy	2
@@ -30,13 +32,16 @@ automatyzm		aut+o+mat	yzm	2
 autoplagiat		aut+o+plagiat		2
 autoportret		aut+o+portret		2
 autoportretowy		aut+o+portret	owy	2
+autostopowicz		aut+o+stop	owicz	2
+autostopowiczka		aut+o+stop	owiczka	2
+autostopowiczowy		aut+o+stop	owiczowy	2
 autostopowy		aut+o+stop	owy	2
-autostrzykawka		aut+o+strzykawka		2
 autoszrot		aut+o+szrot		2
 bankomatowy		bank+o+mat	owy	2
 barograficzny		bar+o+graf	iczny	2
 barometryczny		bar+o+metr	yczny	2
 bratobójca		brat+o+bój	ca	2
+bratobójczo		brat+o+bój	czo	2
 bratobójstwo		brat+o+bój	stwo	2
 brzuchomówca		brzuch+o+mówca		2
 carobójca		car+o+bój	ca	2
@@ -82,10 +87,10 @@ gramofonowy		gram+o+fon	owy	2
 głowocis		głow+o+cis		2
 głowotułów		głow+o+tułów		2
 jasnobrzuchy		jasn+o+brzuch	y	2
-jasnobrązowy		jasn+o+brązowy		2
+jasnobrązowy		jasn+o+brąz	owy	2
 jasnoczerwony		jasn+o+czerwony		2
 jasnopopielaty		jasn+o+popielaty		2
-jasnoróżowy		jasn+o+różowy		2
+jasnoróżowy		jasn+o+róż	owy	2
 jasnoszary		jasn+o+szary		2
 jasnowidz		jasn+o+widz		2
 jasnozielony		jasn+o+zielony		2
@@ -93,8 +98,6 @@ jasnożółty		jasn+o+żółty		2
 jednoaktowy		jedn+o+aktowy		2
 jednokolorowo		jedn+o+kolor	owo	2
 jednolitość		jedn+o+lit	ość	2
-jednopartyjny		jedn+o+partyjny		2
-jednopiętrowy		jedn+o+piętrowy		2
 jednoróg		jedn+o+róg		2
 jednospójny		jedn+o+spójny		2
 jednośladowiec		jedn+o+ślad	owiec	2
@@ -140,6 +143,7 @@ lokomotywka		lok+o+motyw	ka	2
 lokomotywownia		lok+o+motyw	ownia	2
 lokomotywowy		lok+o+motyw	owy	2
 ludobójca		lud+o+bój	ca	2
+ludobójczy		lud+o+bój	czy	2
 ludobójstwo		lud+o+bój	stwo	2
 ludożerca		lud+o+żer	ca	2
 ludożerczy		lud+o+żer	czy	2
@@ -215,13 +219,22 @@ prototypownia		prot+o+typ	ownia	2
 prototypowość		prot+o+typ	owość	2
 protozoologia		prot+o+zoolog	ia	2
 protozoologiczny		prot+o+zoolog	iczny	2
+przedsamobójczy	przed	sam+o+bój	czy	2
 przykręgosłupowy	przy	kręg+o+słup	owy	2
+psychofizjologia		psych+o+fizjolog	ia	2
+psychofizjologiczny		psych+o+fizjolog	iczny	2
+psychopata		psych+o+pat	a	2
+psychopatka		psych+o+pat	ka	2
+psychopatycznie		psych+o+pat	ycznie	2
+psychosocjologia		psych+o+socjolog	ia	2
+psychosocjologiczny		psych+o+socjolog	iczny	2
+psychosomatyka		psych+o+somatyka		2
+psychoterapia		psych+o+terapia		2
 radioaktywność		radi+o+aktywność		2
 radiobusola		radi+o+busola		2
 radioizotop		radi+o+izotop		2
 radiokompas		radi+o+kompas		2
 radiokomunikacja		radi+o+komunikacja		2
-radiolatarnia		radi+o+latarnia		2
 radiolokacja		radi+o+lokacja		2
 radiomagnetofonik		radi+o+magnetofon	ik	2
 radiometryczny		radi+o+metr	yczny	2
@@ -239,6 +252,7 @@ równonocny		równ+o+noc	ny	2
 równowaga		równ+o+waga		2
 równoważenie		równ+o+ważenie		2
 samobójca		sam+o+bój	ca	2
+samobójczo		sam+o+bój	czo	2
 samobójstwo		sam+o+bój	stwo	2
 samochód		sam+o+chód		2
 samoczynnie		sam+o+czyn	nie	2
@@ -273,7 +287,6 @@ serowarnia		ser+o+war	nia	2
 serowarski		ser+o+war	ski	2
 serowarstwo		ser+o+war	stwo	2
 staroczeski		star+o+czeski		2
-starogrecki		star+o+grecki		2
 staronordycki		star+o+nordycki		2
 staropruski		star+o+pruski		2
 starosłowiański		star+o+słowiański		2

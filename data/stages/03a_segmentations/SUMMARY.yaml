@@ -3,23 +3,23 @@ description: One row per word of the derivational and ambiguous Stage 02 pairs, 
   wherever an annotated affix puts a boundary. Words with no cut or several, and pairs
   whose stem changes, are deferred; inflectional pairs are not processed yet.
 words:
-  prefix: 4532
-  suffix: 45832
+  prefix: 4531
+  suffix: 46018
 pairs_used:
-  derivation: 39587
-  ambiguous: 6867
+  derivation: 39839
+  ambiguous: 6871
 deferred:
   affix_not_in_word: 43
-  prefix_mismatch: 213
-  stem_mismatch: 10860
-words_with_several_cuts: 6837
-words_with_no_cut: 6761
+  prefix_mismatch: 214
+  stem_mismatch: 10882
+words_with_several_cuts: 6922
+words_with_no_cut: 6748
 tables:
   prefix_segmentations:
     path: prefix_segmentations.tsv
-    rows: 4532
-    bytes: 110104
-    sha256: d0fc83b01efee34af67b43798bf833baca3831be36a44385decb006f391fc71c
+    rows: 4531
+    bytes: 110079
+    sha256: 354dca2e7928b70f9f644d73c06071accb599f9efffda0bd1d5f18591eeed79c
     columns:
     - word
     - morphs
@@ -29,21 +29,21 @@ tables:
       sha256: f193539e7978e804113c2a113ebbca11fed812957dfc4aeca6061592888c109f
   suffix_segmentations:
     path: suffix_segmentations.tsv
-    rows: 45832
-    bytes: 1084270
-    sha256: 6101823abb3e346ead9d4406a335738d4e1428ded2bdcc7eeb2b5a46f01dc482
+    rows: 46018
+    bytes: 1088596
+    sha256: 39b35ea6415d99661a7911c2e66a70d68ed987b840e8220517fbbcee72243acf
     columns:
     - word
     - morphs
     sample_file:
       path: sample_suffix_segmentations.tsv
-      rows: 4673
-      sha256: 671c3093e020ead668671367b3469f6d50c42bb8d1377138e448338283619899
+      rows: 4691
+      sha256: b2f2b017a35f359a5ca969b9a3743e15bb1fdb9656a08ae96a2d7aa01b190386
   alternations:
     path: deferred/alternations.tsv
-    rows: 11116
-    bytes: 620184
-    sha256: d5759531942dbb217f6e16bb61584243c0c658b103fce0562294b9c03f27d11c
+    rows: 11139
+    bytes: 621439
+    sha256: c7d5a72f74077a8ab463fe2ad7c0f73e6a6a84e6cf09efeac0a8e015bf714632
     columns:
     - word
     - base_lemma
@@ -53,44 +53,44 @@ tables:
     - reason
     sample_file:
       path: deferred/sample_alternations.tsv
-      rows: 2246
-      sha256: cbf68d031d1ebe582693121f0b7562b437e086eaa42a5f983cd648ce99e6d814
+      rows: 2251
+      sha256: f4c3632068e157e8562b15db1153d4b5c00f3c3972f9cb607664518b1da8730a
   several_cuts:
     path: deferred/several_cuts.tsv
-    rows: 6837
-    bytes: 162475
-    sha256: 6a79f7a8d4306dd0a873cb1b1f4b5b710298f669308cadf460b1d316a430d34d
+    rows: 6922
+    bytes: 164562
+    sha256: c2497a3f88e39bfeb0e40a7080422d997492f4fbf6fec9e4cbf6ee2aa9102723
     columns:
     - word
     - morphs
   no_cut:
     path: no_cut.tsv
-    rows: 6761
-    bytes: 55145
-    sha256: 6ba83ddfd4aed8929c2ad7a625b0d8fb9bf85e7a3f5a7537411626d27d76c8a8
+    rows: 6748
+    bytes: 55008
+    sha256: 9b9e73cb8446eea7c3b48da3c9abfbecab1b8d0c8334fc09df23845091b8a692
     columns:
     - word
   prefixes:
     path: prefixes.tsv
     rows: 138
     bytes: 1049
-    sha256: a7c665059e11555460350fcbca9daf38c40e91253c3eb89fd48b488a001a8f10
+    sha256: f8c808d8f2f895907096202a3d272f7183995b11af2f0e3aab618a0d97aff715
     columns:
     - morph
     - words
   suffixes:
     path: suffixes.tsv
-    rows: 327
-    bytes: 2387
-    sha256: 4cfa03f6ebf92494275c9001c792b4261b1ee365013b6ee2a2582291d85da4c0
+    rows: 333
+    bytes: 2431
+    sha256: fd8948360c3e2dc4344160bee0b856db43555895760668d6fa21efd9d89b9d80
     columns:
     - morph
     - words
   stems:
     path: stems.tsv
-    rows: 25862
-    bytes: 278755
-    sha256: ab18c9f04c5fe800cfe315ccb8bdb042425c7742edab5887f736bd0a31c86471
+    rows: 25973
+    bytes: 279852
+    sha256: 9c86029021602c1bc900918d3823375acd0615513914bb752b2d54526f4d30d9
     columns:
     - morph
     - words
