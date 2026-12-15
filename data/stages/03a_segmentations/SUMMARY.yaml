@@ -1,14 +1,15 @@
 stage: 03a_segmentations
 description: One row per word of the derivational and ambiguous Stage 02 pairs, cut
-  wherever an annotated affix puts a boundary. Words with no cut or several, and pairs
-  whose stem changes, are deferred; inflectional pairs are not processed yet.
+  wherever an annotated affix puts a boundary. Words with several cuts are deferred
+  under deferred/; pairs whose stem changes (alternations) live under linguistic/;
+  inflectional pairs are not processed yet.
 words:
   prefix: 4577
   suffix: 45932
 pairs_used:
   derivation: 39877
   ambiguous: 6883
-deferred:
+linguistic:
   affix_not_in_word: 43
   prefix_mismatch: 214
   stem_mismatch: 10889
@@ -40,7 +41,7 @@ tables:
       rows: 4688
       sha256: 604936223dccb160b2ba3fc43f55f66341d04ab22e4e90f108ac692bde97f343
   alternations:
-    path: deferred/alternations.tsv
+    path: linguistic/alternations.tsv
     rows: 11146
     bytes: 621814
     sha256: 0b895b484e34f7089c92a54f00b46b5e7ddbfbc7bb25d9edc05472262b246824
@@ -52,7 +53,7 @@ tables:
     - affix_type
     - reason
     sample_file:
-      path: deferred/sample_alternations.tsv
+      path: linguistic/sample_alternations.tsv
       rows: 2254
       sha256: 16957ec052d2e74db7090cd165de701bc5a4631c622dbb26c7e705ebf5f9f4b9
   several_cuts:

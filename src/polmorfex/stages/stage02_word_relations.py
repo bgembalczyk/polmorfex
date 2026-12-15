@@ -89,13 +89,13 @@ class Stage02Result:
     identity_forms: TableInfo
     derivations: TableInfo
     ambiguous: TableInfo
-    deferred_morphemes: TableInfo
-    deferred_pos: TableInfo
+    linguistic_morphemes: TableInfo
+    linguistic_pos: TableInfo
+    linguistic_multi_lemma: TableInfo
     deferred_proper_names: TableInfo
     deferred_archaic: TableInfo
     deferred_dialect: TableInfo
     deferred_rare: TableInfo
-    deferred_multi_lemma: TableInfo
     summary_path: Path
     removed_by_rule: dict[str, int]
     elapsed_seconds: float
@@ -320,13 +320,13 @@ def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
         identity_forms=written.identity_forms[0],
         derivations=written.derivations[0],
         ambiguous=written.ambiguous[0],
-        deferred_morphemes=written.deferred_morphemes[0],
-        deferred_pos=written.deferred_pos[0],
+        linguistic_morphemes=written.linguistic_morphemes[0],
+        linguistic_pos=written.linguistic_pos[0],
+        linguistic_multi_lemma=written.linguistic_multi_lemma[0],
         deferred_proper_names=written.deferred_proper_names[0],
         deferred_archaic=written.deferred_archaic[0],
         deferred_dialect=written.deferred_dialect[0],
         deferred_rare=written.deferred_rare[0],
-        deferred_multi_lemma=written.deferred_multi_lemma[0],
         summary_path=summary_path,
         removed_by_rule=removed_by_rule,
         elapsed_seconds=round(time.perf_counter() - t0, 2),

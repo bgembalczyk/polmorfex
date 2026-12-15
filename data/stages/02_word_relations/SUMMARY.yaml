@@ -4,8 +4,8 @@ description: 'Disjoint relational pair tables derived from Stage 01 base lemmas:
   non-identity inflectional pairs (inflections.tsv), self-referential identity forms
   where word == base_lemma (identity_forms.tsv), pure derivational pairs (derivations.tsv),
   and overlapping pairs present in both inflectional and derivational sources (ambiguous.tsv).
-  Multi-lemma inflectional pairs and pairs with conflicting morpheme or POS annotations
-  are deferred under deferred/.'
+  Clean categories set aside for later stages live under deferred/; conflicts requiring
+  linguistic knowledge live under linguistic/.'
 upstream_stage:
   stage: 01_base_lemmas
   file: data/stages/01_base_lemmas/lemmas.tsv
@@ -134,48 +134,6 @@ tables:
       sha256: e1674979ba5df8afb0a43d065dfbab45ad7a63b124aa99e2e9953b790002d795
 deferred:
   rules:
-  - name: conflicting_morphemes
-    description: Pairs with multiple conflicting morpheme or affix_type annotations
-      in derivational sources, set aside for later resolution rather than deleted.
-    storage: git
-    file: deferred/conflicting_morphemes.tsv
-    columns:
-    - word
-    - base_lemma
-    - origin_table
-    - morpheme
-    - affix_type
-    - source_pos
-    - target_pos
-    - inflection_sources
-    - derivation_sources
-    deferred_count: 118
-    by_origin_table:
-      derivations: 116
-      ambiguous: 2
-    bytes: 7515
-    sha256: bdefbdc826a75b46d0960bd61680c98e69b46aef2506a19fc2325ebc6456300e
-  - name: conflicting_pos
-    description: Pairs with matching morpheme and affix_type but multiple source_pos
-      or target_pos annotations in derivational sources, set aside for later resolution.
-    storage: git
-    file: deferred/conflicting_pos.tsv
-    columns:
-    - word
-    - base_lemma
-    - origin_table
-    - morpheme
-    - affix_type
-    - source_pos
-    - target_pos
-    - inflection_sources
-    - derivation_sources
-    deferred_count: 11
-    by_origin_table:
-      derivations: 10
-      ambiguous: 1
-    bytes: 737
-    sha256: dec137c7ef61cd1d5ccd5a382bd88c68ee252b912ad5e1c12adcffbde3f7f0b6
   - name: proper_name_inflections
     description: Non-identity inflectional pairs whose Morfeusz semantic label is
       exclusively a proper name (e.g. nazwisko, imię, nazwa_geograficzna), set aside
@@ -310,12 +268,57 @@ deferred:
       rows: 296
       bytes: 11673
       sha256: 6cfc757ba10a3dfde8515b47c3015ffb8a6d2cb8678b8db925a99d5d3176e41d
+linguistic:
+  rules:
+  - name: conflicting_morphemes
+    description: Pairs with multiple conflicting morpheme or affix_type annotations
+      in derivational sources requiring linguistic knowledge (alternations or suffix-boundary
+      rules).
+    storage: git
+    file: linguistic/conflicting_morphemes.tsv
+    columns:
+    - word
+    - base_lemma
+    - origin_table
+    - morpheme
+    - affix_type
+    - source_pos
+    - target_pos
+    - inflection_sources
+    - derivation_sources
+    rows: 118
+    by_origin_table:
+      derivations: 116
+      ambiguous: 2
+    bytes: 7515
+    sha256: bdefbdc826a75b46d0960bd61680c98e69b46aef2506a19fc2325ebc6456300e
+  - name: conflicting_pos
+    description: Pairs with matching morpheme and affix_type whose POS remains genuinely
+      multi-categorical in SGJP/PoliMorf, requiring linguistic disambiguation.
+    storage: git
+    file: linguistic/conflicting_pos.tsv
+    columns:
+    - word
+    - base_lemma
+    - origin_table
+    - morpheme
+    - affix_type
+    - source_pos
+    - target_pos
+    - inflection_sources
+    - derivation_sources
+    rows: 11
+    by_origin_table:
+      derivations: 10
+      ambiguous: 1
+    bytes: 737
+    sha256: dec137c7ef61cd1d5ccd5a382bd88c68ee252b912ad5e1c12adcffbde3f7f0b6
   - name: multi_lemma_inflections
-    description: Remaining common-word non-identity inflectional pairs whose word
-      maps to more than one base_lemma (homographs and participle/adjective doublets),
-      set aside for later disambiguation.
+    description: Remaining contemporary common-word non-identity inflectional pairs
+      whose word maps to more than one base_lemma (homographs requiring linguistic
+      context).
     storage: local
-    file: deferred/multi_lemma_inflections.tsv
+    file: linguistic/multi_lemma_inflections.tsv
     columns:
     - word
     - base_lemma
@@ -324,7 +327,7 @@ deferred:
     - in_polimorf
     - in_nkjp1m
     - source_count
-    deferred_count: 79186
+    rows: 79186
     unique_words: 38467
     bytes: 2495588
     sha256: 48f41f764b1a397332e57b0b57f66fc3d7c7c95881e853d81fc720919f716746
@@ -334,7 +337,7 @@ deferred:
       polimorf: 79090
       nkjp1m: 4878
     sample_file:
-      path: deferred/sample_multi_lemma_inflections.tsv
+      path: linguistic/sample_multi_lemma_inflections.tsv
       storage: git
       selection: blake2b(word + tab + base_lemma) % 150 == 0
       columns:

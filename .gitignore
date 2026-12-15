@@ -12,7 +12,7 @@ data/stages/*/inflections.tsv
 data/stages/*/identity_forms.tsv
 data/stages/*/derivations.tsv
 data/stages/*/ambiguous.tsv
-data/stages/*/deferred/multi_lemma_inflections.tsv
+data/stages/*/linguistic/multi_lemma_inflections.tsv
 data/stages/*/deferred/proper_name_inflections.tsv
 data/stages/*/deferred/archaic_inflections.tsv
 data/stages/*/deferred/dialect_inflections.tsv
@@ -21,7 +21,7 @@ data/stages/*/graphs/*.html
 data/stages/*/segmentations.tsv
 data/stages/*/prefix_segmentations.tsv
 data/stages/*/suffix_segmentations.tsv
-data/stages/*/deferred/alternations.tsv
+data/stages/*/linguistic/alternations.tsv
 data/stages/**/*.tsv.gz
 data/stages/**/*.jsonl
 data/stages/**/*.parquet

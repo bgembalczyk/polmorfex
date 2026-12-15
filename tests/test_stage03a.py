@@ -124,7 +124,7 @@ def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
         "derivation": 4,
         "ambiguous": 1,
     }
-    assert result.deferred == {"stem_mismatch": 1}
-    alternations = tmp_path / "out" / "deferred" / "alternations.tsv"
+    assert result.linguistic == {"stem_mismatch": 1}
+    alternations = tmp_path / "out" / "linguistic" / "alternations.tsv"
     assert "abadanka" in alternations.read_text(encoding="utf-8")
     assert result.words_with_several_cuts == 1

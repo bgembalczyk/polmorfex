@@ -114,7 +114,7 @@ class Stage03aResult:
     prefix_words: int
     suffix_words: int
     segmented: dict[str, int]
-    deferred: dict[str, int]
+    linguistic: dict[str, int]
     words_with_several_cuts: int
     words_with_no_cut: int
     morphs: dict[str, int]
@@ -230,6 +230,7 @@ def _write_list(
     root: Path, path: Path, columns: list[str], rows: list[str]
 ) -> dict[str, object]:
     """Write a plain word list and describe it for the summary."""
+    path.parent.mkdir(parents=True, exist_ok=True)
     write_tsv(path, columns, rows)
     return {
         "path": path.relative_to(root).as_posix(),
@@ -254,7 +255,7 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
         _affixed_pairs(opts.stage02_dir / "ambiguous.tsv", "ambiguous"),
     )
     segmented: Counter[str] = Counter()
-    deferred: Counter[str] = Counter()
+    linguistic: Counter[str] = Counter()
     cuts: defaultdict[str, set[int]] = defaultdict(set)
     cut_types: defaultdict[str, set[str]] = defaultdict(set)
 
@@ -270,8 +271,8 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
         }
         alternations = _Table(
             stack,
-            out / "deferred" / "alternations.tsv",
-            out / "deferred" / "sample_alternations.tsv",
+            out / "linguistic" / "alternations.tsv",
+            out / "linguistic" / "sample_alternations.tsv",
             _DEFERRED_COLUMNS,
         )
         for pairs in sources:
@@ -280,7 +281,7 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
                 if _SEPARATOR in pair.word or _SEPARATOR in pair.base:
                     split = Reason.PLUS_IN_WORD
                 if isinstance(split, Reason):
-                    deferred[split.value] += 1
+                    linguistic[split.value] += 1
                     alternations.write(
                         (
                             pair.word,
@@ -335,14 +336,15 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
         "description": (
             "One row per word of the derivational and ambiguous Stage 02 "
             "pairs, cut wherever an annotated affix puts a boundary. "
-            "Words with no cut or several, and pairs whose stem changes, "
-            "are deferred; inflectional pairs are not processed yet."
+            "Words with several cuts are deferred under deferred/; pairs "
+            "whose stem changes (alternations) live under linguistic/; "
+            "inflectional pairs are not processed yet."
         ),
         "words": {
             affix_type: table.rows for affix_type, table in tables.items()
         },
         "pairs_used": dict(segmented),
-        "deferred": dict(sorted(deferred.items())),
+        "linguistic": dict(sorted(linguistic.items())),
         "words_with_several_cuts": len(several),
         "words_with_no_cut": len(uncut),
         "tables": {
@@ -366,7 +368,7 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
         prefix_words=tables["prefix"].rows,
         suffix_words=tables["suffix"].rows,
         segmented=dict(segmented),
-        deferred=dict(sorted(deferred.items())),
+        linguistic=dict(sorted(linguistic.items())),
         words_with_several_cuts=len(several),
         words_with_no_cut=len(uncut),
         morphs={name: len(counts) for name, counts in morph_counts.items()},

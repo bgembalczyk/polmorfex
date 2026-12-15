@@ -159,28 +159,29 @@ def _write_inflections_table(
     }
 
 
-def _write_deferred_inflections_file(
-    output_dir: Path,
+def _write_queued_inflections_file(
+    queue_dir: Path,
     name: str,
     description: str,
     pairs: dict[Pair, int],
     modulus: int,
 ) -> tuple[TableInfo, dict[str, object]]:
-    deferred_dir = output_dir / "deferred"
-    deferred_dir.mkdir(parents=True, exist_ok=True)
+    queue_dir.mkdir(parents=True, exist_ok=True)
+    subdir = queue_dir.name
     info, sample = _write_inflection_files(
-        deferred_dir / f"{name}.tsv",
+        queue_dir / f"{name}.tsv",
         pairs,
         modulus,
-        "deferred/",
+        f"{subdir}/",
     )
+    count_key = "deferred_count" if subdir == "deferred" else "rows"
     return info, {
         "name": name,
         "description": description,
         "storage": "local",
-        "file": f"deferred/{info.path.name}",
+        "file": f"{subdir}/{info.path.name}",
         "columns": list(_INFLECTION_COLUMNS),
-        "deferred_count": info.rows,
+        count_key: info.rows,
         "unique_words": len({word for word, _ in pairs}),
         "bytes": info.path.stat().st_size,
         "sha256": info.sha256,
@@ -313,15 +314,15 @@ def _write_ambiguous_table(
     )
 
 
-def _write_deferred_file(
-    output_dir: Path,
+def _write_conflict_file(
+    queue_dir: Path,
     name: str,
     description: str,
-    deferred_rows: list[DeferredRow],
+    conflict_rows: list[DeferredRow],
 ) -> tuple[TableInfo, dict[str, object]]:
-    deferred_dir = output_dir / "deferred"
-    deferred_dir.mkdir(parents=True, exist_ok=True)
-    out_path = deferred_dir / f"{name}.tsv"
+    queue_dir.mkdir(parents=True, exist_ok=True)
+    subdir = queue_dir.name
+    out_path = queue_dir / f"{name}.tsv"
     columns = [
         "word",
         "base_lemma",
@@ -346,18 +347,19 @@ def _write_deferred_file(
                     format_sources(row.derivation_mask),
                 )
             )
-            for row in sorted(deferred_rows, key=lambda row: row.pair)
+            for row in sorted(conflict_rows, key=lambda row: row.pair)
         ),
     )
-    by_origin = Counter(row.origin for row in deferred_rows)
-    info = _table_info(out_path, len(deferred_rows))
+    by_origin = Counter(row.origin for row in conflict_rows)
+    info = _table_info(out_path, len(conflict_rows))
+    count_key = "deferred_count" if subdir == "deferred" else "rows"
     return info, {
         "name": name,
         "description": description,
         "storage": "git",
-        "file": f"deferred/{out_path.name}",
+        "file": f"{subdir}/{out_path.name}",
         "columns": columns,
-        "deferred_count": info.rows,
+        count_key: info.rows,
         "by_origin_table": {
             "derivations": by_origin["derivations"],
             "ambiguous": by_origin["ambiguous"],
@@ -375,41 +377,54 @@ class Written:
     identity_forms: tuple[TableInfo, dict[str, object]]
     derivations: tuple[TableInfo, dict[str, object]]
     ambiguous: tuple[TableInfo, dict[str, object]]
-    deferred_morphemes: tuple[TableInfo, dict[str, object]]
-    deferred_pos: tuple[TableInfo, dict[str, object]]
+    linguistic_morphemes: tuple[TableInfo, dict[str, object]]
+    linguistic_pos: tuple[TableInfo, dict[str, object]]
+    linguistic_multi_lemma: tuple[TableInfo, dict[str, object]]
     deferred_proper_names: tuple[TableInfo, dict[str, object]]
     deferred_archaic: tuple[TableInfo, dict[str, object]]
     deferred_dialect: tuple[TableInfo, dict[str, object]]
     deferred_rare: tuple[TableInfo, dict[str, object]]
-    deferred_multi_lemma: tuple[TableInfo, dict[str, object]]
 
 
 def write_tables(opts: Stage02Options, part: PartitionedRelations) -> Written:
-    """Write every table and deferred queue."""
+    """Write every table, deferred queue, and linguistic queue."""
     out = opts.output_dir
+    deferred_dir = out / "deferred"
+    linguistic_dir = out / "linguistic"
     return Written(
-        deferred_morphemes=_write_deferred_file(
-            out,
+        linguistic_morphemes=_write_conflict_file(
+            linguistic_dir,
             "conflicting_morphemes",
             (
                 "Pairs with multiple conflicting morpheme or affix_type "
-                "annotations in derivational sources, set aside for later "
-                "resolution rather than deleted."
+                "annotations in derivational sources requiring linguistic "
+                "knowledge (alternations or suffix-boundary rules)."
             ),
             part.deferred_morph,
         ),
-        deferred_pos=_write_deferred_file(
-            out,
+        linguistic_pos=_write_conflict_file(
+            linguistic_dir,
             "conflicting_pos",
             (
-                "Pairs with matching morpheme and affix_type but multiple "
-                "source_pos or target_pos annotations in derivational "
-                "sources, set aside for later resolution."
+                "Pairs with matching morpheme and affix_type whose POS "
+                "remains genuinely multi-categorical in SGJP/PoliMorf, "
+                "requiring linguistic disambiguation."
             ),
             part.deferred_pos,
         ),
-        deferred_proper_names=_write_deferred_inflections_file(
-            out,
+        linguistic_multi_lemma=_write_queued_inflections_file(
+            linguistic_dir,
+            "multi_lemma_inflections",
+            (
+                "Remaining contemporary common-word non-identity inflectional "
+                "pairs whose word maps to more than one base_lemma "
+                "(homographs requiring linguistic context)."
+            ),
+            part.deferred_multi_lemma_infl,
+            opts.multi_lemma_sample_modulus,
+        ),
+        deferred_proper_names=_write_queued_inflections_file(
+            deferred_dir,
             "proper_name_inflections",
             (
                 "Non-identity inflectional pairs whose Morfeusz semantic "
@@ -419,8 +434,8 @@ def write_tables(opts: Stage02Options, part: PartitionedRelations) -> Written:
             part.deferred_proper_name_infl,
             opts.proper_name_sample_modulus,
         ),
-        deferred_archaic=_write_deferred_inflections_file(
-            out,
+        deferred_archaic=_write_queued_inflections_file(
+            deferred_dir,
             "archaic_inflections",
             (
                 "Multi-lemma inflectional pairs marked exclusively with "
@@ -430,8 +445,8 @@ def write_tables(opts: Stage02Options, part: PartitionedRelations) -> Written:
             part.deferred_archaic_infl,
             opts.archaic_sample_modulus,
         ),
-        deferred_dialect=_write_deferred_inflections_file(
-            out,
+        deferred_dialect=_write_queued_inflections_file(
+            deferred_dir,
             "dialect_inflections",
             (
                 "Multi-lemma inflectional pairs marked exclusively with "
@@ -441,8 +456,8 @@ def write_tables(opts: Stage02Options, part: PartitionedRelations) -> Written:
             part.deferred_dialect_infl,
             opts.dialect_sample_modulus,
         ),
-        deferred_rare=_write_deferred_inflections_file(
-            out,
+        deferred_rare=_write_queued_inflections_file(
+            deferred_dir,
             "rare_inflections",
             (
                 "Multi-lemma inflectional pairs marked exclusively with "
@@ -451,18 +466,6 @@ def write_tables(opts: Stage02Options, part: PartitionedRelations) -> Written:
             ),
             part.deferred_rare_infl,
             opts.rare_sample_modulus,
-        ),
-        deferred_multi_lemma=_write_deferred_inflections_file(
-            out,
-            "multi_lemma_inflections",
-            (
-                "Remaining common-word non-identity inflectional pairs whose "
-                "word maps to more than one base_lemma (homographs and "
-                "participle/adjective doublets), set aside for later "
-                "disambiguation."
-            ),
-            part.deferred_multi_lemma_infl,
-            opts.multi_lemma_sample_modulus,
         ),
         inflections=_write_inflections_table(
             out, part.inflections, opts.inflection_sample_modulus
@@ -500,8 +503,9 @@ def write_summary(
             "== base_lemma (identity_forms.tsv), pure derivational pairs "
             "(derivations.tsv), and overlapping pairs present in both "
             "inflectional and derivational sources (ambiguous.tsv). "
-            "Multi-lemma inflectional pairs and pairs with conflicting "
-            "morpheme or POS annotations are deferred under deferred/."
+            "Clean categories set aside for later stages live under "
+            "deferred/; conflicts requiring linguistic knowledge live "
+            "under linguistic/."
         ),
         "upstream_stage": {
             "stage": "01_base_lemmas",
@@ -517,13 +521,17 @@ def write_summary(
         },
         "deferred": {
             "rules": [
-                written.deferred_morphemes[1],
-                written.deferred_pos[1],
                 written.deferred_proper_names[1],
                 written.deferred_archaic[1],
                 written.deferred_dialect[1],
                 written.deferred_rare[1],
-                written.deferred_multi_lemma[1],
+            ],
+        },
+        "linguistic": {
+            "rules": [
+                written.linguistic_morphemes[1],
+                written.linguistic_pos[1],
+                written.linguistic_multi_lemma[1],
             ],
         },
         "filtering": {

@@ -337,15 +337,16 @@ def _assert_stage02_summary(
     assert summary["tables"]["identity_forms"]["also_in_relations"] == 1
     assert summary["tables"]["derivations"]["rows"] == counts["deriv"]
     assert summary["tables"]["ambiguous"]["rows"] == counts["ambig"]
-    rules = summary["deferred"]["rules"]
-    assert rules[0]["deferred_count"] == counts["morph"]
-    assert rules[1]["deferred_count"] == counts["pos"]
-    assert rules[2]["deferred_count"] == counts["proper"]
-    assert rules[3]["deferred_count"] == counts["archaic"]
-    assert rules[4]["deferred_count"] == counts["dialect"]
-    assert rules[5]["deferred_count"] == counts["rare"]
-    assert rules[6]["deferred_count"] == counts["multi"]
-    assert rules[6]["unique_words"] == counts["multi_words"]
+    deferred_rules = summary["deferred"]["rules"]
+    assert deferred_rules[0]["deferred_count"] == counts["proper"]
+    assert deferred_rules[1]["deferred_count"] == counts["archaic"]
+    assert deferred_rules[2]["deferred_count"] == counts["dialect"]
+    assert deferred_rules[3]["deferred_count"] == counts["rare"]
+    linguistic_rules = summary["linguistic"]["rules"]
+    assert linguistic_rules[0]["rows"] == counts["morph"]
+    assert linguistic_rules[1]["rows"] == counts["pos"]
+    assert linguistic_rules[2]["rows"] == counts["multi"]
+    assert linguistic_rules[2]["unique_words"] == counts["multi_words"]
 
 
 def test_stage02_splits_inflections_derivations_and_ambiguous(
@@ -402,18 +403,18 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
         == res_par.deferred_proper_names.sha256
     )
     assert (
-        res_seq.deferred_multi_lemma.sha256
-        == res_par.deferred_multi_lemma.sha256
+        res_seq.linguistic_multi_lemma.sha256
+        == res_par.linguistic_multi_lemma.sha256
     )
 
     infl_rows = _read_pair_table(res_seq.inflections.path)
     ident_rows = _read_single_table(res_seq.identity_forms.path)
     proper_rows = _read_pair_table(res_seq.deferred_proper_names.path)
-    multi_rows = _read_pair_table(res_seq.deferred_multi_lemma.path)
+    multi_rows = _read_pair_table(res_seq.linguistic_multi_lemma.path)
     deriv_rows = _read_pair_table(res_seq.derivations.path)
     ambig_rows = _read_pair_table(res_seq.ambiguous.path)
-    morph_rows = _read_pair_table(res_seq.deferred_morphemes.path)
-    pos_rows = _read_pair_table(res_seq.deferred_pos.path)
+    morph_rows = _read_pair_table(res_seq.linguistic_morphemes.path)
+    pos_rows = _read_pair_table(res_seq.linguistic_pos.path)
 
     # Tables are disjoint; inflections are 1-to-1 and word != lemma.
     assert set(infl_rows).isdisjoint(deriv_rows)
@@ -472,10 +473,10 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
         "morphynet",
     ]
 
-    # Conflicting-morpheme and conflicting-POS pairs are deferred.
+    # Conflicting-morpheme and conflicting-POS pairs go to linguistic/.
     _assert_deferred_rows(morph_rows, pos_rows, deriv_rows, ambig_rows)
-    assert res_seq.deferred_morphemes.rows == len(morph_rows)
-    assert res_seq.deferred_pos.rows == len(pos_rows)
+    assert res_seq.linguistic_morphemes.rows == len(morph_rows)
+    assert res_seq.linguistic_pos.rows == len(pos_rows)
 
     assert in_pair_sample("Słowa", "Słowo", 10) == in_pair_sample(
         "słowa",
