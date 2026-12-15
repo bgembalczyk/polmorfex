@@ -159,27 +159,24 @@ def _write_inflections_table(
     }
 
 
-def _write_multi_lemma_inflections_file(
+def _write_deferred_inflections_file(
     output_dir: Path,
+    name: str,
+    description: str,
     pairs: dict[Pair, int],
     modulus: int,
 ) -> tuple[TableInfo, dict[str, object]]:
     deferred_dir = output_dir / "deferred"
     deferred_dir.mkdir(parents=True, exist_ok=True)
     info, sample = _write_inflection_files(
-        deferred_dir / "multi_lemma_inflections.tsv",
+        deferred_dir / f"{name}.tsv",
         pairs,
         modulus,
         "deferred/",
     )
     return info, {
-        "name": "multi_lemma_inflections",
-        "description": (
-            "Non-identity inflectional pairs whose word maps to more than "
-            "one base_lemma (homographs, gendered surname pairs, "
-            "participle/adjective doublets, abbreviations, and corpus "
-            "artifacts), set aside for later disambiguation."
-        ),
+        "name": name,
+        "description": description,
         "storage": "local",
         "file": f"deferred/{info.path.name}",
         "columns": list(_INFLECTION_COLUMNS),
@@ -380,6 +377,7 @@ class Written:
     ambiguous: tuple[TableInfo, dict[str, object]]
     deferred_morphemes: tuple[TableInfo, dict[str, object]]
     deferred_pos: tuple[TableInfo, dict[str, object]]
+    deferred_proper_names: tuple[TableInfo, dict[str, object]]
     deferred_multi_lemma: tuple[TableInfo, dict[str, object]]
 
 
@@ -407,8 +405,26 @@ def write_tables(opts: Stage02Options, part: PartitionedRelations) -> Written:
             ),
             part.deferred_pos,
         ),
-        deferred_multi_lemma=_write_multi_lemma_inflections_file(
+        deferred_proper_names=_write_deferred_inflections_file(
             out,
+            "proper_name_inflections",
+            (
+                "Non-identity inflectional pairs whose Morfeusz semantic "
+                "label is exclusively a proper name (e.g. nazwisko, imię, "
+                "nazwa_geograficzna), set aside from common-word inflections."
+            ),
+            part.deferred_proper_name_infl,
+            opts.proper_name_sample_modulus,
+        ),
+        deferred_multi_lemma=_write_deferred_inflections_file(
+            out,
+            "multi_lemma_inflections",
+            (
+                "Remaining common-word non-identity inflectional pairs whose "
+                "word maps to more than one base_lemma (homographs and "
+                "participle/adjective doublets), set aside for later "
+                "disambiguation."
+            ),
             part.deferred_multi_lemma_infl,
             opts.multi_lemma_sample_modulus,
         ),
@@ -467,6 +483,7 @@ def write_summary(
             "rules": [
                 written.deferred_morphemes[1],
                 written.deferred_pos[1],
+                written.deferred_proper_names[1],
                 written.deferred_multi_lemma[1],
             ],
         },

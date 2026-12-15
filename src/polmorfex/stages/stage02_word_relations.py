@@ -34,6 +34,7 @@ from polmorfex.stages.stage01_base_lemmas import (
 from polmorfex.stages.stage02_partition import (
     DerivMeta,
     Pair,
+    is_abbreviation_only,
     partition_relations,
 )
 from polmorfex.stages.stage02_tables import (
@@ -45,12 +46,13 @@ from polmorfex.stages.stage02_tables import (
 DEFAULT_OUTPUT_DIR = Path("data/stages/02_word_relations")
 DEFAULT_INFLECTION_MODULUS = 1500
 DEFAULT_IDENTITY_MODULUS = 100
+DEFAULT_PROPER_NAME_MODULUS = 1500
 DEFAULT_MULTI_LEMMA_MODULUS = 150
 DEFAULT_DERIVATION_MODULUS = 20
 DEFAULT_AMBIGUOUS_MODULUS = 5
 _MORPHYNET_COLUMNS = 6
 
-type WorkerOutput = tuple[int, set[Pair], set[Pair]]
+type WorkerOutput = tuple[int, dict[Pair, int], set[Pair]]
 
 _WORKER_STATE: dict[str, frozenset[str]] = {}
 
@@ -65,6 +67,7 @@ class Stage02Options:
     output_dir: Path = DEFAULT_OUTPUT_DIR
     inflection_sample_modulus: int = DEFAULT_INFLECTION_MODULUS
     identity_sample_modulus: int = DEFAULT_IDENTITY_MODULUS
+    proper_name_sample_modulus: int = DEFAULT_PROPER_NAME_MODULUS
     multi_lemma_sample_modulus: int = DEFAULT_MULTI_LEMMA_MODULUS
     derivation_sample_modulus: int = DEFAULT_DERIVATION_MODULUS
     ambiguous_sample_modulus: int = DEFAULT_AMBIGUOUS_MODULUS
@@ -82,6 +85,7 @@ class Stage02Result:
     ambiguous: TableInfo
     deferred_morphemes: TableInfo
     deferred_pos: TableInfo
+    deferred_proper_names: TableInfo
     deferred_multi_lemma: TableInfo
     summary_path: Path
     removed_by_rule: dict[str, int]
@@ -93,13 +97,14 @@ class Stage02Result:
 class _PairAccumulator:
     """Per-worker accumulator of kept and rejected word-lemma pairs."""
 
-    kept: set[Pair] = field(default_factory=set)
+    kept: dict[Pair, int] = field(default_factory=dict)
     rejected: set[Pair] = field(default_factory=set)
 
     def record(
         self,
         raw_form: str,
         lemmas: list[str],
+        meta: int,
         *,
         lemma_allowed: bool,
     ) -> None:
@@ -107,10 +112,15 @@ class _PairAccumulator:
         if not token or not is_word(token):
             return
         lower = token.lower()
-        target = self.kept if lemma_allowed else self.rejected
-        for lemma in lemmas:
-            if lemma:
-                target.add((lower, lemma))
+        if lemma_allowed:
+            for lemma in lemmas:
+                if lemma:
+                    pair = (lower, lemma)
+                    self.kept[pair] = self.kept.get(pair, 0) | meta
+        else:
+            for lemma in lemmas:
+                if lemma:
+                    self.rejected.add((lower, lemma))
 
 
 def _init_allowed_lemmas(allowed: frozenset[str]) -> None:
@@ -120,14 +130,14 @@ def _init_allowed_lemmas(allowed: frozenset[str]) -> None:
 def _collect_pairs(source: SourceInput) -> WorkerOutput:
     allowed = _WORKER_STATE["allowed"]
     acc = _PairAccumulator()
-    for form, raw_lemmas in source.records():
+    for form, raw_lemmas, meta in source.annotated_records():
         lemmas = [
             lemma.strip().lower() for lemma in raw_lemmas if lemma.strip()
         ]
         lemma_allowed = bool(lemmas) and all(
             lemma in allowed for lemma in lemmas
         )
-        acc.record(form, lemmas, lemma_allowed=lemma_allowed)
+        acc.record(form, lemmas, meta, lemma_allowed=lemma_allowed)
     return source.source, acc.kept, acc.rejected
 
 
@@ -176,7 +186,7 @@ def _collect_inflections(
     opts: Stage02Options,
     allowed: frozenset[str],
     workers: int,
-) -> tuple[dict[Pair, int], dict[Pair, int]]:
+) -> tuple[dict[Pair, int], dict[Pair, int], dict[Pair, int]]:
     inputs = find_inputs(
         opts.sources_dir,
         opts.downloads_dir,
@@ -191,13 +201,30 @@ def _collect_inflections(
     )
 
     kept_pairs: dict[Pair, int] = {}
+    kept_meta: dict[Pair, int] = {}
     rejected_pairs: dict[Pair, int] = {}
     for bit, kept, rejected in outputs:
-        for pair in kept:
+        for pair, meta in kept.items():
             kept_pairs[pair] = kept_pairs.get(pair, 0) | bit
+            kept_meta[pair] = kept_meta.get(pair, 0) | meta
         for pair in rejected:
             rejected_pairs[pair] = rejected_pairs.get(pair, 0) | bit
-    return kept_pairs, rejected_pairs
+    return kept_pairs, kept_meta, rejected_pairs
+
+
+def _split_abbreviations(
+    kept: list[tuple[Pair, int]],
+    infl_meta: dict[Pair, int],
+) -> tuple[dict[Pair, int], list[tuple[Pair, int]]]:
+    non_abbrev: dict[Pair, int] = {}
+    abbrevs: list[tuple[Pair, int]] = []
+    for pair, mask in kept:
+        if is_abbreviation_only(infl_meta.get(pair, 0)):
+            abbrevs.append((pair, mask))
+        else:
+            non_abbrev[pair] = mask
+    abbrevs.sort()
+    return non_abbrev, abbrevs
 
 
 def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
@@ -208,7 +235,7 @@ def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
     stage01_path = opts.stage01_dir / LEMMAS_FILENAME
     allowed = load_stage_tsv(stage01_path)
 
-    raw_infl, rej_infl = _collect_inflections(opts, allowed, count)
+    raw_infl, infl_meta, rej_infl = _collect_inflections(opts, allowed, count)
     raw_deriv, rej_deriv = _load_morphynet_derivations(
         opts.sources_dir, allowed
     )
@@ -228,7 +255,31 @@ def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
             sorted(rejected.items()),
         )
     )
-    part = partition_relations(dict(kept), raw_deriv)
+    clean_infl, abbrev_matches = _split_abbreviations(kept, infl_meta)
+    removed.append(
+        RemovedRule(
+            "abbreviation",
+            "Exclude inflectional pairs whose POS tag is exclusively brev.",
+            abbrev_matches,
+        )
+    )
+    part = partition_relations(clean_infl, raw_deriv, infl_meta)
+    removed.append(
+        RemovedRule(
+            "nkjp1m_only_conflict",
+            "Exclude NKJP1M-only inflectional pairs conflicting with a "
+            "dictionary source on the same word.",
+            sorted(part.removed_nkjp_conflicts.items()),
+        )
+    )
+    removed.append(
+        RemovedRule(
+            "polimorf_only_conflict",
+            "Exclude PoliMorf-only inflectional pairs conflicting with SGJP "
+            "on the same word.",
+            sorted(part.removed_polimorf_conflicts.items()),
+        )
+    )
 
     opts.output_dir.mkdir(parents=True, exist_ok=True)
     summary_path = opts.output_dir / "SUMMARY.yaml"
@@ -254,6 +305,7 @@ def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
         ambiguous=written.ambiguous[0],
         deferred_morphemes=written.deferred_morphemes[0],
         deferred_pos=written.deferred_pos[0],
+        deferred_proper_names=written.deferred_proper_names[0],
         deferred_multi_lemma=written.deferred_multi_lemma[0],
         summary_path=summary_path,
         removed_by_rule=removed_by_rule,

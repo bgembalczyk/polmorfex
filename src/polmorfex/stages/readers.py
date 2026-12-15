@@ -7,6 +7,7 @@ folding and filtering are up to each stage.
 import gzip
 import json
 from dataclasses import dataclass
+from enum import IntFlag
 from typing import TYPE_CHECKING
 
 from polmorfex.sources import load_manifest, resolve_file_path
@@ -20,8 +21,55 @@ if TYPE_CHECKING:
 
 type Record = tuple[str, list[str]]
 type Parser = Callable[[Iterable[str]], Iterator[Record]]
+type AnnotatedRecord = tuple[str, list[str], int]
 
 _MIN_PARALLEL_BYTES = 4 * 1024 * 1024
+_TAB_TAG_COL = 2
+_TAB_SEMANTIC_COL = 3
+
+
+class InflectionMeta(IntFlag):
+    """Per-pair source metadata flags collected in Stage 02."""
+
+    NONE = 0
+    HAS_BREV = 1 << 0
+    HAS_NON_BREV = 1 << 1
+    HAS_PROPER = 1 << 2
+    HAS_COMMON = 1 << 3
+
+
+def _tab_meta(parts: list[str]) -> int:
+    pos = (
+        parts[_TAB_TAG_COL].split(":", 1)[0]
+        if len(parts) > _TAB_TAG_COL
+        else ""
+    )
+    meta = (
+        InflectionMeta.HAS_BREV
+        if pos == "brev"
+        else InflectionMeta.HAS_NON_BREV
+    )
+    sem = (
+        parts[_TAB_SEMANTIC_COL].strip()
+        if len(parts) > _TAB_SEMANTIC_COL
+        else ""
+    )
+    if not sem or "nazwa_pospolita" in sem.split("|"):
+        meta |= InflectionMeta.HAS_COMMON
+    else:
+        meta |= InflectionMeta.HAS_PROPER
+    return int(meta)
+
+
+def _iter_tab_rows(lines: Iterable[str]) -> Iterator[list[str]]:
+    in_copyright = False
+    for line in lines:
+        if line.startswith("#<COPYRIGHT>"):
+            in_copyright = True
+        elif line.startswith("#</COPYRIGHT>"):
+            in_copyright = False
+        elif not (in_copyright or line.startswith("#") or not line.strip()):
+            yield line.split("\t")
 
 
 def parse_morphynet(lines: Iterable[str]) -> Iterator[Record]:
@@ -40,15 +88,14 @@ def parse_metamorphosis(lines: Iterable[str]) -> Iterator[Record]:
 
 def parse_tab(lines: Iterable[str]) -> Iterator[Record]:
     """Parse a Morfeusz dictionary, skipping comments and copyright."""
-    in_copyright = False
-    for line in lines:
-        if line.startswith("#<COPYRIGHT>"):
-            in_copyright = True
-        elif line.startswith("#</COPYRIGHT>"):
-            in_copyright = False
-        elif not (in_copyright or line.startswith("#") or not line.strip()):
-            parts = line.split("\t")
-            yield parts[0], [parts[1].split(":", 1)[0]]
+    for parts in _iter_tab_rows(lines):
+        yield parts[0], [parts[1].split(":", 1)[0]]
+
+
+def parse_tab_annotated(lines: Iterable[str]) -> Iterator[AnnotatedRecord]:
+    """Parse Morfeusz rows with POS and proper-name metadata flags."""
+    for parts in _iter_tab_rows(lines):
+        yield parts[0], [parts[1].split(":", 1)[0]], _tab_meta(parts)
 
 
 def parse_nkjp(lines: Iterable[str]) -> Iterator[Record]:
@@ -61,6 +108,37 @@ def parse_nkjp(lines: Iterable[str]) -> Iterator[Record]:
             sentence["tokens"], sentence["lemmas"], strict=True
         ):
             yield token, [lemma.split(":", 1)[0]]
+
+
+def parse_nkjp_annotated(lines: Iterable[str]) -> Iterator[AnnotatedRecord]:
+    """Parse NKJP1M JSON lines with ``brev`` POS flags when present."""
+    for line in lines:
+        if not line:
+            continue
+        sentence = json.loads(line)
+        poses = sentence.get("poses")
+        tokens = sentence["tokens"]
+        lemmas = sentence["lemmas"]
+        if poses is None:
+            for token, lemma in zip(tokens, lemmas, strict=True):
+                yield token, [lemma.split(":", 1)[0]], int(InflectionMeta.NONE)
+        else:
+            for token, lemma, pos in zip(tokens, lemmas, poses, strict=True):
+                flag = (
+                    InflectionMeta.HAS_BREV
+                    if pos == "brev"
+                    else InflectionMeta.HAS_NON_BREV
+                )
+                yield token, [lemma.split(":", 1)[0]], int(flag)
+
+
+def parse_metamorphosis_annotated(
+    lines: Iterable[str],
+) -> Iterator[AnnotatedRecord]:
+    """Parse UniSegments rows marked as non-abbreviations."""
+    flag = int(InflectionMeta.HAS_NON_BREV)
+    for form, lemmas in parse_metamorphosis(lines):
+        yield form, lemmas, flag
 
 
 def _lines(path: Path, span: tuple[int, int] | None) -> Iterator[str]:
@@ -91,6 +169,27 @@ class SourceInput:
         """Read and parse the input."""
         try:
             yield from self.parser(_lines(self.path, self.span))
+        except (IndexError, KeyError, ValueError) as exc:
+            where = f"{self.path} (bytes {self.span})"
+            msg = f"Malformed input in {where}: {exc!r}"
+            raise ValueError(msg) from exc
+
+    def annotated_records(self) -> Iterator[AnnotatedRecord]:
+        """Read and parse the input with ``InflectionMeta`` flags."""
+        annotated_parsers: dict[
+            Parser, Callable[[Iterable[str]], Iterator[AnnotatedRecord]]
+        ] = {
+            parse_tab: parse_tab_annotated,
+            parse_nkjp: parse_nkjp_annotated,
+            parse_metamorphosis: parse_metamorphosis_annotated,
+        }
+        parser = annotated_parsers.get(self.parser)
+        try:
+            if parser is not None:
+                yield from parser(_lines(self.path, self.span))
+            else:
+                for form, lemmas in self.parser(_lines(self.path, self.span)):
+                    yield form, lemmas, int(InflectionMeta.NONE)
         except (IndexError, KeyError, ValueError) as exc:
             where = f"{self.path} (bytes {self.span})"
             msg = f"Malformed input in {where}: {exc!r}"

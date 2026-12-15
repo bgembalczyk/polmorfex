@@ -7,13 +7,16 @@ from typing import TYPE_CHECKING
 import pytest
 import yaml
 
+from polmorfex.stages.readers import InflectionMeta
 from polmorfex.stages.sampling import in_canary_sample, in_pair_sample
+from polmorfex.stages.source_flags import SourceFlag
 from polmorfex.stages.stage01_base_lemmas import (
     Stage01Options,
     build_stage01,
 )
 from polmorfex.stages.stage02_partition import (
     DerivMeta,
+    is_abbreviation_only,
     partition_relations,
 )
 from polmorfex.stages.stage02_word_relations import (
@@ -339,8 +342,9 @@ def _assert_stage02_summary(
     rules = summary["deferred"]["rules"]
     assert rules[0]["deferred_count"] == counts["morph"]
     assert rules[1]["deferred_count"] == counts["pos"]
-    assert rules[2]["deferred_count"] == counts["multi"]
-    assert rules[2]["unique_words"] == counts["multi_words"]
+    assert rules[2]["deferred_count"] == counts["proper"]
+    assert rules[3]["deferred_count"] == counts["multi"]
+    assert rules[3]["unique_words"] == counts["multi_words"]
 
 
 def test_stage02_splits_inflections_derivations_and_ambiguous(
@@ -393,12 +397,17 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     assert res_seq.derivations.sha256 == res_par.derivations.sha256
     assert res_seq.ambiguous.sha256 == res_par.ambiguous.sha256
     assert (
+        res_seq.deferred_proper_names.sha256
+        == res_par.deferred_proper_names.sha256
+    )
+    assert (
         res_seq.deferred_multi_lemma.sha256
         == res_par.deferred_multi_lemma.sha256
     )
 
     infl_rows = _read_pair_table(res_seq.inflections.path)
     ident_rows = _read_single_table(res_seq.identity_forms.path)
+    proper_rows = _read_pair_table(res_seq.deferred_proper_names.path)
     multi_rows = _read_pair_table(res_seq.deferred_multi_lemma.path)
     deriv_rows = _read_pair_table(res_seq.derivations.path)
     ambig_rows = _read_pair_table(res_seq.ambiguous.path)
@@ -484,6 +493,7 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
             "ambig": len(ambig_rows),
             "morph": len(morph_rows),
             "pos": len(pos_rows),
+            "proper": len(proper_rows),
             "multi": len(multi_rows),
             "multi_words": len({word for word, _ in multi_rows}),
         },
@@ -633,3 +643,60 @@ def test_partition_relations_cautiously_resolves_morpheme_conflicts() -> None:
         ("pudełko", "pudło"),
         ("teczka", "teka"),
     ]
+
+
+def test_partition_relations_defers_proper_names_and_drops_conflicts() -> None:
+    """Defer proper names and drop NKJP/PoliMorf multi-lemma noise."""
+    sgjp = int(SourceFlag.SGJP)
+    polimorf = int(SourceFlag.POLIMORF)
+    nkjp = int(SourceFlag.NKJP1M)
+    common = int(InflectionMeta.HAS_NON_BREV | InflectionMeta.HAS_COMMON)
+    proper = int(InflectionMeta.HAS_NON_BREV | InflectionMeta.HAS_PROPER)
+
+    clean_infl = {
+        ("ablewskich", "ablewska"): sgjp | polimorf,
+        ("ablewskich", "ablewski"): sgjp | polimorf,
+        ("kota", "kot"): sgjp | polimorf,
+        ("kota", "kot_nazwisko"): sgjp,
+        ("acha", "achać"): sgjp | polimorf,
+        ("acha", "aha"): nkjp,
+        ("acetylowi", "acetyl"): sgjp | polimorf,
+        ("acetylowi", "acetylowy"): polimorf,
+        ("mamy", "mama"): sgjp | polimorf,
+        ("mamy", "mieć"): sgjp | polimorf,
+    }
+    infl_meta = {
+        ("ablewskich", "ablewska"): proper,
+        ("ablewskich", "ablewski"): proper,
+        ("kota", "kot"): common,
+        ("kota", "kot_nazwisko"): proper,
+        ("acha", "achać"): common,
+        ("acha", "aha"): int(InflectionMeta.HAS_NON_BREV),
+        ("acetylowi", "acetyl"): common,
+        ("acetylowi", "acetylowy"): common,
+        ("mamy", "mama"): common,
+        ("mamy", "mieć"): common,
+    }
+
+    part = partition_relations(clean_infl, {}, infl_meta)
+
+    assert set(part.deferred_proper_name_infl) == {
+        ("ablewskich", "ablewska"),
+        ("ablewskich", "ablewski"),
+        ("kota", "kot_nazwisko"),
+    }
+    assert set(part.removed_nkjp_conflicts) == {("acha", "aha")}
+    assert set(part.removed_polimorf_conflicts) == {("acetylowi", "acetylowy")}
+    assert set(part.inflections) == {
+        ("kota", "kot"),
+        ("acha", "achać"),
+        ("acetylowi", "acetyl"),
+    }
+    assert set(part.deferred_multi_lemma_infl) == {
+        ("mamy", "mama"),
+        ("mamy", "mieć"),
+    }
+    assert is_abbreviation_only(int(InflectionMeta.HAS_BREV))
+    assert not is_abbreviation_only(
+        int(InflectionMeta.HAS_BREV | InflectionMeta.HAS_NON_BREV)
+    )

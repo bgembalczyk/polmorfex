@@ -138,9 +138,11 @@ def _cmd_stage02(args: argparse.Namespace) -> None:
         f"{result.ambiguous.path}\n"
         f"  deferred morphemes:   {result.deferred_morphemes.rows} "
         f"-> {result.deferred_morphemes.path}\n"
-        f"  deferred pos:         {result.deferred_pos.rows} -> "
+        f"  deferred pos:          {result.deferred_pos.rows} -> "
         f"{result.deferred_pos.path}\n"
-        f"  deferred multi-lemma: {result.deferred_multi_lemma.rows} -> "
+        f"  deferred proper names: {result.deferred_proper_names.rows} -> "
+        f"{result.deferred_proper_names.path}\n"
+        f"  deferred multi-lemma:  {result.deferred_multi_lemma.rows} -> "
         f"{result.deferred_multi_lemma.path}\n"
         f"  summary:              {result.summary_path}\n"
     )

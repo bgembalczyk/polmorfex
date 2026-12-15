@@ -1,9 +1,12 @@
 """Split Stage 02 pairs into disjoint tables and queues."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from itertools import chain
 from typing import NamedTuple
+
+from polmorfex.stages.readers import InflectionMeta
+from polmorfex.stages.source_flags import SourceFlag
 
 type Pair = tuple[str, str]
 _POLISH_VOWELS = frozenset("aąeęioóuy")
@@ -126,6 +129,20 @@ def _has_conflicting_pos(metas: set[DerivMeta]) -> bool:
     return len(source_poses) > 1 or len(target_poses) > 1
 
 
+def is_proper_name_only(meta: int) -> bool:
+    """Return True if Morfeusz only tagged this pair as proper name."""
+    return bool(meta & InflectionMeta.HAS_PROPER) and not bool(
+        meta & InflectionMeta.HAS_COMMON
+    )
+
+
+def is_abbreviation_only(meta: int) -> bool:
+    """Return True if every POS-tagged observation of pair is brev."""
+    return bool(meta & InflectionMeta.HAS_BREV) and not bool(
+        meta & InflectionMeta.HAS_NON_BREV
+    )
+
+
 @dataclass(slots=True)
 class PartitionedRelations:
     """Disjoint Stage 02 tables and deferred queues."""
@@ -136,37 +153,62 @@ class PartitionedRelations:
     ambiguous: dict[Pair, tuple[int, int, set[DerivMeta]]]
     deferred_morph: list[DeferredRow]
     deferred_pos: list[DeferredRow]
+    deferred_proper_name_infl: dict[Pair, int]
     deferred_multi_lemma_infl: dict[Pair, int]
+    removed_nkjp_conflicts: dict[Pair, int]
+    removed_polimorf_conflicts: dict[Pair, int]
 
 
-def partition_relations(
+def _resolve_source_conflicts(
+    common_infl: dict[Pair, int],
+) -> tuple[dict[Pair, int], dict[Pair, int], dict[Pair, int]]:
+    """Drop NKJP1M-only and PoliMorf-only pairs on multi-lemma words."""
+    by_word: defaultdict[str, list[tuple[Pair, int]]] = defaultdict(list)
+    for pair, mask in common_infl.items():
+        by_word[pair[0]].append((pair, mask))
+
+    remaining: dict[Pair, int] = {}
+    removed_nkjp: dict[Pair, int] = {}
+    removed_polimorf: dict[Pair, int] = {}
+
+    for entries in by_word.values():
+        if len(entries) == 1:
+            pair, mask = entries[0]
+            remaining[pair] = mask
+            continue
+
+        has_dict = any(mask & ~SourceFlag.NKJP1M for _, mask in entries)
+        after_nkjp: list[tuple[Pair, int]] = []
+        for pair, mask in entries:
+            if has_dict and mask == SourceFlag.NKJP1M:
+                removed_nkjp[pair] = mask
+            else:
+                after_nkjp.append((pair, mask))
+
+        if len(after_nkjp) > 1 and any(
+            mask & SourceFlag.SGJP for _, mask in after_nkjp
+        ):
+            for pair, mask in after_nkjp:
+                if mask == SourceFlag.POLIMORF:
+                    removed_polimorf[pair] = mask
+                else:
+                    remaining[pair] = mask
+        else:
+            remaining.update(after_nkjp)
+
+    return remaining, removed_nkjp, removed_polimorf
+
+
+def _partition_derivations(
     clean_infl: dict[Pair, int],
     raw_deriv: dict[Pair, tuple[int, set[DerivMeta]]],
-) -> PartitionedRelations:
-    """Split pairs into the Stage 02 tables and queues."""
-    overlap = set(clean_infl) & set(raw_deriv)
-    non_identity_infl: dict[Pair, int] = {}
-    identity_forms: dict[str, int] = {}
-    for pair, mask in clean_infl.items():
-        if pair in overlap:
-            continue
-        word, lemma = pair
-        if word == lemma:
-            identity_forms[word] = mask
-        else:
-            non_identity_infl[pair] = mask
-
-    # Identity pairs deliberately do not count as a second lemma:
-    # "rad" -> "rada" stays unambiguous next to "rad" -> "rad".
-    word_counts = Counter(word for word, _ in non_identity_infl)
-    only_infl: dict[Pair, int] = {}
-    multi_lemma_infl: dict[Pair, int] = {}
-    for pair, mask in non_identity_infl.items():
-        if word_counts[pair[0]] > 1:
-            multi_lemma_infl[pair] = mask
-        else:
-            only_infl[pair] = mask
-
+    overlap: set[Pair],
+) -> tuple[
+    dict[Pair, tuple[int, set[DerivMeta]]],
+    dict[Pair, tuple[int, int, set[DerivMeta]]],
+    list[DeferredRow],
+    list[DeferredRow],
+]:
     only_deriv: dict[Pair, tuple[int, set[DerivMeta]]] = {}
     ambiguous: dict[Pair, tuple[int, int, set[DerivMeta]]] = {}
     deferred_morph: list[DeferredRow] = []
@@ -192,6 +234,49 @@ def partition_relations(
             ambiguous[pair] = (infl_mask, deriv_mask, metas)
         else:
             only_deriv[pair] = (deriv_mask, metas)
+    return only_deriv, ambiguous, deferred_morph, deferred_pos
+
+
+def partition_relations(
+    clean_infl: dict[Pair, int],
+    raw_deriv: dict[Pair, tuple[int, set[DerivMeta]]],
+    infl_meta: dict[Pair, int] | None = None,
+) -> PartitionedRelations:
+    """Split pairs into the Stage 02 tables and queues."""
+    meta_by_pair = infl_meta if infl_meta is not None else {}
+    overlap = set(clean_infl) & set(raw_deriv)
+    common_infl: dict[Pair, int] = {}
+    proper_name_infl: dict[Pair, int] = {}
+    identity_forms: dict[str, int] = {}
+    for pair, mask in clean_infl.items():
+        if pair in overlap:
+            continue
+        word, lemma = pair
+        if word == lemma:
+            identity_forms[word] = mask
+        elif is_proper_name_only(meta_by_pair.get(pair, 0)):
+            proper_name_infl[pair] = mask
+        else:
+            common_infl[pair] = mask
+
+    resolved_infl, removed_nkjp, removed_polimorf = _resolve_source_conflicts(
+        common_infl
+    )
+
+    # Identity pairs deliberately do not count as a second lemma:
+    # "rad" -> "rada" stays unambiguous next to "rad" -> "rad".
+    word_counts = Counter(word for word, _ in resolved_infl)
+    only_infl: dict[Pair, int] = {}
+    multi_lemma_infl: dict[Pair, int] = {}
+    for pair, mask in resolved_infl.items():
+        if word_counts[pair[0]] > 1:
+            multi_lemma_infl[pair] = mask
+        else:
+            only_infl[pair] = mask
+
+    only_deriv, ambiguous, deferred_morph, deferred_pos = (
+        _partition_derivations(clean_infl, raw_deriv, overlap)
+    )
 
     return PartitionedRelations(
         inflections=only_infl,
@@ -200,7 +285,10 @@ def partition_relations(
         ambiguous=ambiguous,
         deferred_morph=deferred_morph,
         deferred_pos=deferred_pos,
+        deferred_proper_name_infl=proper_name_infl,
         deferred_multi_lemma_infl=multi_lemma_infl,
+        removed_nkjp_conflicts=removed_nkjp,
+        removed_polimorf_conflicts=removed_polimorf,
     )
 
 
@@ -208,6 +296,7 @@ def collect_related_words(part: PartitionedRelations) -> set[str]:
     """Return words taking part in any non-identity relation."""
     pairs = chain(
         part.inflections,
+        part.deferred_proper_name_infl,
         part.deferred_multi_lemma_infl,
         part.derivations,
         part.ambiguous,

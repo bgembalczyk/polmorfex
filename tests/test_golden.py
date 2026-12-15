@@ -90,6 +90,7 @@ def test_stage_outputs_match_golden_hashes(
             # paths are covered by the hashes.
             inflection_sample_modulus=1,
             identity_sample_modulus=1,
+            proper_name_sample_modulus=1,
             multi_lemma_sample_modulus=1,
             derivation_sample_modulus=1,
             ambiguous_sample_modulus=1,
