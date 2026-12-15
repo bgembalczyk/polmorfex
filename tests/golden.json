@@ -37,8 +37,9 @@
   "03a/stems.tsv": "5cf7fdedf55146f58975533e54f00043c3e743d455807e25e8e9a35f60c5d2d3",
   "03a/suffix_segmentations.tsv": "715e1bca26769b0dc5ee57d80be6da842787bd6377eeb5623cec846b804e378e",
   "03a/suffixes.tsv": "c4459c56b605656847d99e3aafd8876434cd3ee17e8f78e5fd8242ac35277c01",
-  "03b/SUMMARY.yaml": "387b69b38788114d7a30ffcd370ec0f276e4248030c0caba54ddc578a1e7da78",
-  "03b/compounds.tsv": "73163ac8d4f102962cc983bb163a7fa6f385225f9ade77a21d67f62fd2f030b3",
+  "03b/SUMMARY.yaml": "9fa0e16ea970fe3cd947e23faa3c79ad684cb8307707907220b254583f34278c",
+  "03b/compounds_o.tsv": "73163ac8d4f102962cc983bb163a7fa6f385225f9ade77a21d67f62fd2f030b3",
+  "03b/compounds_other.tsv": "73163ac8d4f102962cc983bb163a7fa6f385225f9ade77a21d67f62fd2f030b3",
   "03b/sample_words.tsv": "77d01fb1fb8e0ade9273f889dd5c3293fafb999a303459cf3a16ede8dbe2cbd8",
   "03b/words.tsv": "77d01fb1fb8e0ade9273f889dd5c3293fafb999a303459cf3a16ede8dbe2cbd8"
 }

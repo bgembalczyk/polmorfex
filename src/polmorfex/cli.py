@@ -171,6 +171,7 @@ def _cmd_stage03b(args: argparse.Namespace) -> None:
     result = build_stage03b(
         Stage03bOptions(
             stage03a_dir=args.stage03a_dir,
+            stage02_dir=args.stage02_dir,
             output_dir=args.output_dir,
             min_stem_length=args.min_stem_length,
             zero_interfix=args.zero_interfix,
@@ -181,6 +182,8 @@ def _cmd_stage03b(args: argparse.Namespace) -> None:
         f"  words: {result.words}\n"
         f"  compounds: {result.compounds}\n"
         f"  -> {result.words_path}\n"
+        f"  -> {result.compounds_o_path}\n"
+        f"  -> {result.compounds_other_path}\n"
         f"Summary -> {result.summary_path}\n"
     )
 
@@ -420,6 +423,12 @@ def _build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=STAGE03A_OUTPUT_DIR,
         help="Directory containing Stage 03a TSV tables.",
+    )
+    stage03b.add_argument(
+        "--stage02-dir",
+        type=Path,
+        default=STAGE02_OUTPUT_DIR,
+        help="Directory containing Stage 02 TSV tables for ancestry checks.",
     )
     stage03b.add_argument(
         "--output-dir",
