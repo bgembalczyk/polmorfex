@@ -141,6 +141,7 @@ def test_build_stage03b_filters_false_positives_and_splits_interfixes(
         "brzuchomówca\t\tbrzuch+o+mówca\t\t2",
         "długopęd\t\tdług+o+pęd\t\t2",
     ]
+    assert result.compounds_other_path.parent.name == "deferred"
     assert other_rows == [
         "word\tbefore\tchain\tafter\tstems",
         "centymetr\t\tcent+y+metr\t\t2",

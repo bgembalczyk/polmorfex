@@ -12,7 +12,7 @@ whose boundaries agree with Stage 03a/02 morphology:
 
 Results are written to two separate tables: ``compounds_o.tsv`` (only
 the ``-o-`` interfix, including Stage 03a combining stems before ``-o``)
-and ``compounds_other.tsv`` (all remaining interfixes).
+and ``deferred/compounds_other.tsv`` (all remaining interfixes).
 """
 
 import time
@@ -343,10 +343,10 @@ def _format_compound_row(word: str, match: Chain) -> str:
 
 
 def _table_summary(
-    path: Path, rows: int, columns: list[str]
+    root: Path, path: Path, rows: int, columns: list[str]
 ) -> dict[str, object]:
     return {
-        "path": path.name,
+        "path": path.relative_to(root).as_posix(),
         "rows": rows,
         "sha256": compute_sha256(path),
         "columns": list(columns),
@@ -380,6 +380,7 @@ def build_stage03b(options: Stage03bOptions | None = None) -> Stage03bResult:
     summary_path = out / "SUMMARY.yaml"
     summary_path.unlink(missing_ok=True)
     (out / "compounds.tsv").unlink(missing_ok=True)
+    (out / "compounds_other.tsv").unlink(missing_ok=True)
 
     pref_splits = _read_splits(opts.stage03a_dir / _TABLES[0])
     suf_splits = _read_splits(opts.stage03a_dir / _TABLES[1])
@@ -443,7 +444,8 @@ def build_stage03b(options: Stage03bOptions | None = None) -> Stage03bResult:
     words_path = out / "words.tsv"
     sample_path = out / "sample_words.tsv"
     compounds_o_path = out / "compounds_o.tsv"
-    compounds_other_path = out / "compounds_other.tsv"
+    compounds_other_path = out / "deferred" / "compounds_other.tsv"
+    compounds_other_path.parent.mkdir(parents=True, exist_ok=True)
     sample = [w for w in ordered if in_canary_sample(w, opts.sample_modulus)]
 
     write_tsv(compounds_o_path, _COMPOUND_COLUMNS, compounds_o)
@@ -457,7 +459,7 @@ def build_stage03b(options: Stage03bOptions | None = None) -> Stage03bResult:
         "description": (
             "Words listed in the Stage 03a prefix and suffix segmentation "
             "tables, with morphologically aligned interfix compounds split "
-            "into -o- and other interfixes."
+            "into -o- and deferred other interfixes."
         ),
         "words": len(ordered),
         "words_per_table": per_table,
@@ -468,7 +470,7 @@ def build_stage03b(options: Stage03bOptions | None = None) -> Stage03bResult:
         "zero_interfix": opts.zero_interfix,
         "tables": {
             "words": {
-                **_table_summary(words_path, len(ordered), ["word"]),
+                **_table_summary(out, words_path, len(ordered), ["word"]),
                 "sample_file": {
                     "path": sample_path.name,
                     "rows": len(sample),
@@ -476,10 +478,13 @@ def build_stage03b(options: Stage03bOptions | None = None) -> Stage03bResult:
                 },
             },
             "compounds_o": _table_summary(
-                compounds_o_path, len(compounds_o), _COMPOUND_COLUMNS
+                out, compounds_o_path, len(compounds_o), _COMPOUND_COLUMNS
             ),
             "compounds_other": _table_summary(
-                compounds_other_path, len(compounds_other), _COMPOUND_COLUMNS
+                out,
+                compounds_other_path,
+                len(compounds_other),
+                _COMPOUND_COLUMNS,
             ),
         },
     }
