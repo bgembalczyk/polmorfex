@@ -63,7 +63,8 @@ czyszczenia także `removed/<reguła>.tsv`).
   powstają [`prefixes.tsv`](data/stages/03a_segmentations/prefixes.tsv),
   [`suffixes.tsv`](data/stages/03a_segmentations/suffixes.tsv) i
   [`stems.tsv`](data/stages/03a_segmentations/stems.tsv) (`morph`, `words`:
-  w ilu słowach występuje). Cięcia wynikają z podanego afiksu (`abdykow+anie`,
+  w ilu słowach występuje). Do tego [`interfixes.tsv`](data/stages/03a_segmentations/interfixes.tsv):
+  interfiksy polskie `o`, `i`, `y`, `u` i `0` (pusty). Cięcia wynikają z podanego afiksu (`abdykow+anie`,
   `prze+biec`). Pary fleksyjne są na razie pominięte, bo bez podanego
   afiksu nie da się w nich wykryć oboczności.
   - `deferred/several_cuts.tsv` — słowa, które po złączeniu mają więcej niż

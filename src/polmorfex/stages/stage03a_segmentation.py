@@ -42,6 +42,8 @@ _SEPARATOR = "+"
 _COLUMNS = ["word", "morphs"]
 _AFFIX_TYPES = ("prefix", "suffix")
 _MORPH_LISTS = ("prefixes", "suffixes", "stems")
+# The Polish interfixes; ``0`` is the empty one.
+INTERFIXES = ("o", "i", "y", "u", "0")
 _DEFERRED_COLUMNS = [
     "word",
     "base_lemma",
@@ -324,6 +326,10 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
         for name, counts in morph_counts.items()
     }
 
+    interfixes_summary = _write_list(
+        out, out / "interfixes.tsv", ["interfix"], list(INTERFIXES)
+    )
+
     summary = {
         "stage": "03a_segmentations",
         "description": (
@@ -346,6 +352,7 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
             "several_cuts": several_summary,
             "no_cut": uncut_summary,
             **morph_summaries,
+            "interfixes": interfixes_summary,
         },
     }
     summary_path.write_text(

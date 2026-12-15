@@ -111,6 +111,15 @@ def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
         "suffixes": ["anie\t1", "ać\t1", "ita\t1", "o\t1"],
         "stems": ["aaron\t1", "abdykow\t2", "biec\t1", "stereotypow\t1"],
     }
+    interfixes = tmp_path / "out" / "interfixes.tsv"
+    assert interfixes.read_text(encoding="utf-8").splitlines() == [
+        "interfix",
+        "o",
+        "i",
+        "y",
+        "u",
+        "0",
+    ]
     assert result.segmented == {
         "derivation": 4,
         "ambiguous": 1,

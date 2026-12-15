@@ -94,3 +94,10 @@ tables:
     columns:
     - morph
     - words
+  interfixes:
+    path: interfixes.tsv
+    rows: 5
+    bytes: 19
+    sha256: 6989049f85db01aa2e28ec84babfe0dd7c6eddcb120ca868fb269c3da092c8e0
+    columns:
+    - interfix
