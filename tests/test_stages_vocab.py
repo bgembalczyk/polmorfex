@@ -584,6 +584,27 @@ def test_partition_relations_cautiously_resolves_morpheme_conflicts() -> None:
                 DerivMeta("nik", "suffix", "J", "N"),
             },
         ),
+        ("bigamiczny", "bigamia"): (
+            1,
+            {
+                DerivMeta("iczny", "suffix", "N", "J"),
+                DerivMeta("ny", "suffix", "N", "J"),
+            },
+        ),
+        ("przyznanie", "przyznać"): (
+            1,
+            {
+                DerivMeta("anie", "suffix", "V", "N"),
+                DerivMeta("enie", "suffix", "V", "N"),
+            },
+        ),
+        ("stały", "stać"): (
+            1,
+            {
+                DerivMeta("ały", "suffix", "V", "J"),
+                DerivMeta("ły", "suffix", "V", "J"),
+            },
+        ),
         ("pudełko", "pudło"): (
             1,
             {
@@ -635,12 +656,21 @@ def test_partition_relations_cautiously_resolves_morpheme_conflicts() -> None:
     assert part.derivations[("czyściciel", "czyścić")][1] == {
         DerivMeta("ciel", "suffix", "V", "N")
     }
+    assert part.derivations[("biernik", "bierny")][1] == {
+        DerivMeta("ik", "suffix", "J", "N")
+    }
+    assert part.derivations[("bigamiczny", "bigamia")][1] == {
+        DerivMeta("iczny", "suffix", "N", "J")
+    }
+    assert part.derivations[("przyznanie", "przyznać")][1] == {
+        DerivMeta("anie", "suffix", "V", "N")
+    }
     assert [row.pair for row in part.deferred_pos] == [("odesłać", "słać")]
     assert sorted(row.pair for row in part.deferred_morph) == [
-        ("biernik", "bierny"),
         ("chomiczy", "chomik"),
         ("mycie", "myć"),
         ("pudełko", "pudło"),
+        ("stały", "stać"),
         ("teczka", "teka"),
     ]
 

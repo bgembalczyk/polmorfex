@@ -657,6 +657,7 @@ cierpiętniczy	cierpiętni+cz+y
 cierpkawy	cierpk+aw+y
 cierpliwy	cierp+liw+y
 ciułać	ciuł+a+ć
+ciągnąć	ciąg+n+ąć
 ciągły	ciąg+ł+y
 cięty	ci+ęt+y
 ciężarny	ciężar+n+y
@@ -884,6 +885,7 @@ dostawa	dost+aw+a
 dostawać	dosta+w+ać
 dostawczy	dostaw+cz+y
 dostać	do+st+a+ć
+dostojnik	dostojn+i+k
 dostosować	do+stosow+ać
 dostosowywać	dostosow+yw+ać
 dostrzegalny	dostrzeg+aln+y
@@ -1825,6 +1827,7 @@ krasny	kras+n+y
 kratka	krat+k+a
 kraulista	kraul+ist+a
 krawiec	kraw+ie+c
+krawiecki	krawie+c+ki
 kreacjonista	kreacjon+ist+a
 kredka	kred+k+a
 kremowy	krem+ow+y
@@ -1964,7 +1967,7 @@ legalny	legal+n+y
 lekarski	lekar+sk+i
 lekarz	lek+ar+z
 lekceważący	lekceważ+ąc+y
-leksykalny	leksykal+n+y
+leksykalny	leksyk+al+n+y
 leksykograficzny	leksykograf+iczn+y
 leksykologiczny	leksykolog+iczn+y
 leniuchować	leniuch+ow+ać
@@ -2039,6 +2042,7 @@ luksusowy	luksus+ow+y
 lustrować	lustr+ow+ać
 luteranin	luter+an+in
 lutnia	lutn+i+a
+lutnik	lutn+i+k
 lutnisty	lutn+ist+y
 lutować	lut+ow+ać
 lutownica	lutow+ni+ca
@@ -2672,6 +2676,7 @@ niezadowolony	nie+zadowol+ony
 niezaradny	nie+zaradn+y
 niezborny	nie+zborn+y
 niezbywalny	nie+zbywaln+y
+niezbędnik	niezbędn+i+k
 niezbędny	nie+zbędn+y
 niezdarny	niezdar+n+y
 niezdatny	nie+zdatn+y
@@ -2920,6 +2925,7 @@ odmierzyć	od+mierz+yć
 odmowny	odmow+n+y
 odmrozić	od+mroz+ić
 odmówić	od+mówi+ć
+odnawialny	odnawi+aln+y
 odnotować	od+notow+ać
 odnotowywać	odnotow+yw+ać
 odnowienie	odnowi+eni+e
@@ -3548,6 +3554,7 @@ polerować	poler+ow+ać
 poleski	pole+sk+i
 policzalny	policz+aln+y
 policzyć	po+licz+yć
+poligamiczny	poligam+iczn+y
 poligrafia	poligraf+i+a
 politeista	polite+ist+a
 politeizm	poli+te+izm
@@ -3608,6 +3615,7 @@ poprawka	popraw+k+a
 poprawny	popraw+n+y
 poprowadzić	po+prowadz+ić
 poprzeczny	poprzecz+n+y
+poprzedni	po+przedn+i
 popularyzować	popularyz+ow+ać
 populista	popul+ist+a
 populistyczny	populist+yczn+y
@@ -3773,6 +3781,8 @@ pościelić	po+ściel+ić
 pościelówa	pościel+ów+a
 pośpieszny	pośpiesz+n+y
 pośpieszyć	po+śpiesz+yć
+pośredni	po+średn+i
+pośrednik	pośredn+i+k
 poświęcenie	po+święc+enie
 poświęcić	po+święc+ić
 pożarnik	pożar+ni+k
@@ -4182,7 +4192,7 @@ przywracać	przy+wrac+ać
 przywrócić	przy+wróc+i+ć
 przywłaszczyć	przy+właszcz+y+ć
 przyznawać	przyzna+w+ać
-przyznać	przy+zna+ć
+przyznać	przy+zn+a+ć
 przyłapać	przy+łap+ać
 przyłączyć	przy+łącz+yć
 próbka	prób+k+a
@@ -4217,6 +4227,8 @@ purpurowy	purpur+ow+y
 purpuryna	purpur+yn+a
 purysta	pur+yst+a
 purystyczny	puryst+yczn+y
+pustelnia	pust+eln+ia
+pustelnik	pusteln+i+k
 pustka	pu+st+k+a
 pustynny	pustyn+n+y
 puszczalski	puszcz+al+sk+i
@@ -5254,6 +5266,7 @@ trójka	trój+k+a
 trójkątny	trójkąt+n+y
 trąbić	trąb+i+ć
 trąbka	trąb+k+a
+tubalny	tub+aln+y
 tubylczy	tubyl+cz+y
 tupanie	tup+an+ie
 turbina	turb+in+a
@@ -5917,7 +5930,7 @@ wyrzynarka	wyrzyn+ar+ka
 wyrządzić	wy+rządz+ić
 wyrównać	wy+równ+ać
 wyrównywać	wyrówn+yw+ać
-wyróżnić	wy+różni+ć
+wyróżnić	wy+różn+i+ć
 wysadzić	wy+sadz+ić
 wysiadać	wy+siad+ać
 wysiadywać	wysiad+yw+ać
@@ -6676,6 +6689,7 @@ zweryfikowanie	z+weryfikow+anie
 zweryfikować	z+weryfikow+ać
 zwiastować	zwiast+ow+ać
 zwiać	z+wi+ać
+zwierzchnik	zwierzchn+i+k
 zwierzyna	zwierz+yn+a
 zwierzęcy	zwierz+ęc+y
 zwiewać	z+wiew+ać
@@ -6819,6 +6833,7 @@ zżydzieć	z+żydz+ieć
 śpiewak	śpiew+a+k
 śpiewny	śpiew+n+y
 średnica	średni+c+a
+średnik	średn+i+k
 średniowieczny	średniowiecz+n+y
 średniówka	średni+ówk+a
 środowisko	środ+owisk+o

@@ -2353,7 +2353,7 @@ bieliźniar	3
 bieliźniarsk	1
 bielszczan	2
 bierk	2
-biern	3
+biern	4
 bierna	3
 biernik	1
 bierzmow	2
@@ -2371,6 +2371,7 @@ bieżąc	2
 bifob	2
 big	1
 biga	1
+bigam	2
 bigamist	2
 biglow	2
 bigos	2
@@ -3647,8 +3648,9 @@ ciuła	1
 ciułacz	1
 ciułanie	1
 ciułać	1
-ciąg	5
+ciąg	4
 ciąganie	1
+ciągn	1
 ciągnik	1
 ciągnięcie	1
 ciągnąć	6
@@ -4672,7 +4674,7 @@ dostawać	1
 dostawcz	1
 dostać	1
 dostojn	3
-dostojni	2
+dostojni	1
 dostosow	2
 dostosowany	1
 dostosowyw	1
@@ -4725,6 +4727,7 @@ doświadcz	5
 doświadczaln	2
 doż	1
 dożyln	2
+dożywotn	2
 dożywotni	1
 draban	2
 drabin	1
@@ -6254,7 +6257,7 @@ fraszk	2
 frater	1
 fraternizow	2
 fraz	3
-frazeolog	2
+frazeolog	3
 frazes	2
 frednowian	2
 fredropolan	2
@@ -9797,7 +9800,7 @@ kostaryk	1
 kostarykan	1
 kostiumow	4
 kostk	2
-kostn	2
+kostn	3
 kostnieć	1
 kostrzew	2
 kostrzynian	2
@@ -9914,7 +9917,7 @@ kraulist	1
 kraw	3
 krawat	3
 krawczewicz	1
-krawie	2
+krawie	1
 krawędziow	2
 krawężnik	1
 krałz	2
@@ -10980,7 +10983,7 @@ lut	2
 luter	2
 luteran	2
 lutet	1
-lutni	4
+lutni	3
 lutnist	2
 lutow	4
 lutować	10
@@ -12054,6 +12057,7 @@ monofiletyczn	2
 monofob	2
 monoftong	1
 monoftongiz	1
+monogam	2
 monogamist	2
 monograf	1
 monograficzn	1
@@ -13210,7 +13214,7 @@ niezawodn	3
 niezborn	1
 niezbywaln	2
 niezbędn	2
-niezbędni	2
+niezbędni	1
 niezdar	1
 niezdarn	2
 niezdatn	1
@@ -13828,7 +13832,7 @@ odmroz	1
 odmówi	1
 odmóżdż	3
 odnawi	4
-odnawialn	2
+odnawialn	1
 odnotow	1
 odnotowyw	1
 odnow	1
@@ -13853,6 +13857,7 @@ odpokutow	1
 odpolszcz	3
 odporn	3
 odpowiad	1
+odpowiedn	2
 odpowiedni	3
 odpowiedz	1
 odpowiedzialn	3
@@ -13918,7 +13923,7 @@ odważ	2
 odważn	2
 odwet	3
 odwieczn	2
-odwiedz	4
+odwiedz	5
 odwieszanie	1
 odwilż	4
 odwirowanie	1
@@ -15896,7 +15901,7 @@ pojebanie	1
 pojech	2
 pojedn	1
 pojedyncz	3
-pojemn	2
+pojemn	3
 pojemnik	2
 pojmow	2
 pojutrz	2
@@ -15972,7 +15977,8 @@ policzalny	1
 policzan	2
 policzkować	1
 polietylen	1
-poligamiczn	3
+poligam	1
+poligamiczn	2
 poligamist	2
 poligin	2
 poliglot	4
@@ -16128,6 +16134,7 @@ poprawnościow	3
 poprowadz	1
 poprzecz	2
 poprzeczn	1
+poprzedn	1
 poprzedni	1
 poprzedz	3
 popsow	2
@@ -16483,7 +16490,7 @@ pośmierdywanie	1
 pośmiertn	2
 pośpiesz	2
 pośpieszn	1
-pośredni	6
+pośredni	5
 pośrednicz	2
 pośród	1
 poświadcz	2
@@ -16979,7 +16986,8 @@ przedefiniow	2
 przedgór	2
 przedkład	2
 przedmiotow	2
-przedni	3
+przedn	2
+przedni	2
 przedobjawow	2
 przedobrz	3
 przedpotopow	3
@@ -17457,6 +17465,7 @@ przywróci	1
 przywód	2
 przywłaszcz	3
 przywłaszczy	1
+przyzn	1
 przyznaw	1
 przyzwoit	3
 przyzwol	2
@@ -17625,9 +17634,9 @@ purystyczn	1
 purytańsk	2
 pusań	2
 push-up	1
-pust	7
+pust	6
 pustak	1
-pustelni	4
+pustelni	3
 pustk	1
 pustosz	2
 pustoszeć	1
@@ -19266,7 +19275,7 @@ sielankow	2
 siemianowiczan	2
 sieneń	2
 sienkiewicz	1
-sienn	2
+sienn	3
 siennik	1
 sieradzan	2
 siergiejew	2
@@ -20967,7 +20976,7 @@ szybk	3
 szybkostrzeln	2
 szybkościow	4
 szybolet	1
-szybow	3
+szybow	4
 szybować	1
 szycht	2
 szycie	1
@@ -21822,7 +21831,7 @@ trącić	6
 trąd	1
 trądzik	1
 tub	4
-tubaln	3
+tubaln	2
 tuber	2
 tubyl	1
 tubylcz	1
@@ -22134,7 +22143,7 @@ ukochan	1
 ukojony	1
 ukonkretni	2
 ukończ	1
-ukośn	3
+ukośn	4
 ukradkow	3
 ukrain	5
 ukrainoznaw	3
@@ -23481,7 +23490,7 @@ wyci	1
 wycieczk	2
 wycieczkow	1
 wyciek	3
-wycier	2
+wycier	3
 wycieńcz	3
 wycin	5
 wycinank	2
@@ -23769,6 +23778,7 @@ wyrzynar	1
 wyrządz	3
 wyrówn	1
 wyrównyw	1
+wyróżn	1
 wyróżni	3
 wysadz	3
 wysadzanie	1
@@ -25055,7 +25065,7 @@ zwiercan	1
 zwierciadł	3
 zwierz	7
 zwierzchn	2
-zwierzchni	3
+zwierzchni	2
 zwierzyn	1
 zwierzęc	2
 zwietrzelin	2
@@ -25523,7 +25533,7 @@ zżydz	1
 śpiąc	2
 śpiączk	2
 średn	2
-średni	5
+średni	3
 średnic	3
 średniowiecz	1
 średniowieczn	1

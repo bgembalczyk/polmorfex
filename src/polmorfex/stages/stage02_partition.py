@@ -45,23 +45,53 @@ def _lcp_len(left: str, right: str) -> int:
     return index
 
 
+def _is_inflectional_tail(tail: str, source_poses: set[str]) -> bool:
+    """Return True if dropped base tail drops no stem consonants."""
+    if not tail or all(ch in _POLISH_VOWELS for ch in tail):
+        return True
+    return (
+        source_poses == {"V"}
+        and tail.endswith("ć")
+        and all(ch in _POLISH_VOWELS for ch in tail[:-1])
+    )
+
+
 def _suffix_resolution_safe(
     word: str,
     base: str,
     chosen: str,
     chosen_metas: set[DerivMeta],
 ) -> bool:
-    """Reject suffix cuts eating into LCP or non-verb consonant."""
+    """Reject suffix cuts eating stem consonants from base."""
     stem = word.removesuffix(chosen)
     if not base.startswith(stem):
         return True
-    if len(stem) < _lcp_len(word, base):
-        return False
     tail = base[len(stem) :]
     source_poses = {meta.source_pos for meta in chosen_metas}
+    if len(stem) < _lcp_len(word, base):
+        return _is_inflectional_tail(tail, source_poses)
     return not (
         len(tail) == 1 and tail not in _POLISH_VOWELS and source_poses != {"V"}
     )
+
+
+def _narrow_clean_suffixes(
+    word: str,
+    base: str,
+    clean: list[str],
+    metas: set[DerivMeta],
+) -> list[str]:
+    if len(clean) <= 1:
+        return clean
+    narrowed = [
+        morph
+        for morph in clean
+        if _is_inflectional_tail(
+            base[len(word.removesuffix(morph)) :],
+            {meta.source_pos for meta in metas if meta.morpheme == morph},
+        )
+    ]
+    return narrowed if len(narrowed) == 1 else clean
 
 
 def _pick_cautious_affix(matching: list[str], clean: list[str]) -> str | None:
@@ -84,13 +114,15 @@ def _resolve_morpheme_conflict(
 
     Keep only candidates matching ``word``. Resolve automatically when:
     - exactly one candidate matches ``word``,
-    - exactly one matching candidate aligns cleanly with ``base_lemma``,
+    - exactly one matching candidate aligns cleanly with ``base_lemma``
+      (narrowing multiple clean suffix candidates to the unique one
+      preserving all stem consonants, if any),
     - none align cleanly (stem alternation) and one matching candidate
       is strictly longest.
 
-    For clean suffix splits, also require preserving ``lcp(word, base)``
-    and not dropping a single consonant from a base whose ``source_pos``
-    is not confirmed to be ``V``.
+    For clean suffix splits, cuts shorter than ``lcp(word, base)`` are
+    allowed only when the dropped tail is vowel-only (or verb ``-Vć``),
+    and dropping a single consonant from a non-``V`` base is rejected.
     """
     affix_types = {meta.affix_type for meta in metas}
     if len(affix_types) != 1:
@@ -103,7 +135,12 @@ def _resolve_morpheme_conflict(
         matching = [
             m for m in candidates if word.endswith(m) and len(m) < len(word)
         ]
-        clean = [m for m in matching if base.startswith(word.removesuffix(m))]
+        clean = _narrow_clean_suffixes(
+            word,
+            base,
+            [m for m in matching if base.startswith(word.removesuffix(m))],
+            metas,
+        )
     elif affix_type == "prefix":
         matching = [
             m for m in candidates if word.startswith(m) and len(m) < len(word)
