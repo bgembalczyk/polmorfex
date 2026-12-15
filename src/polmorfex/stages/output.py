@@ -1,6 +1,5 @@
 """Reading and writing files that stages hand to each other."""
 
-from operator import itemgetter
 from typing import TYPE_CHECKING
 
 from polmorfex.stages.source_flags import (
@@ -31,13 +30,13 @@ def read_columns(
         if missing:
             msg = f"{tsv_path} lacks columns: {', '.join(missing)}"
             raise ValueError(msg)
-        pick = itemgetter(*[header.index(name) for name in names])
+        indexes = [header.index(name) for name in names]
         for number, line in enumerate(handle, start=2):
             parts = line.rstrip("\r\n").split("\t")
             if len(parts) != len(header):
                 msg = f"Malformed row at {tsv_path}:{number}"
                 raise ValueError(msg)
-            yield pick(parts)
+            yield tuple(parts[index] for index in indexes)
 
 
 def write_removed_logs[K](

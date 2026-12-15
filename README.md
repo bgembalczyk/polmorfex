@@ -75,7 +75,12 @@ czyszczenia także `removed/<reguła>.tsv`).
 - **Etap 03b — lista słów (`data/stages/03b_words/`)**: słowa z
   `prefix_segmentations.tsv` i `suffix_segmentations.tsv` etapu 3a w jednej
   posortowanej liście `words.tsv` (próbka
-  [`sample_words.tsv`](data/stages/03b_words/sample_words.tsv)).
+  [`sample_words.tsv`](data/stages/03b_words/sample_words.tsv)). Do tego
+  [`compounds.tsv`](data/stages/03b_words/compounds.tsv): słowa z dwoma lub
+  więcej tematami rozdzielonymi interfiksem (`aut+o+plagiat`), tzn. postaci
+  `fragment (temat interfiks)+ temat fragment`; liczą się tylko tematy
+  będące same słowami, o długości co najmniej 3 (`--min-stem-length`);
+  pusty interfiks `0` dopiero z `--zero-interfix`.
 
 ```sh
 uv run polmorfex stage01

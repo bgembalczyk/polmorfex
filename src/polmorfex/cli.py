@@ -170,12 +170,16 @@ def _cmd_stage03a(args: argparse.Namespace) -> None:
 def _cmd_stage03b(args: argparse.Namespace) -> None:
     result = build_stage03b(
         Stage03bOptions(
-            stage03a_dir=args.stage03a_dir, output_dir=args.output_dir
+            stage03a_dir=args.stage03a_dir,
+            output_dir=args.output_dir,
+            min_stem_length=args.min_stem_length,
+            zero_interfix=args.zero_interfix,
         )
     )
     sys.stdout.write(
         f"stage03b complete in {result.elapsed_seconds:.2f}s:\n"
         f"  words: {result.words}\n"
+        f"  compounds: {result.compounds}\n"
         f"  -> {result.words_path}\n"
         f"Summary -> {result.summary_path}\n"
     )
@@ -400,6 +404,17 @@ def _build_parser() -> argparse.ArgumentParser:
         epilog=_PATHS_NOTE,
     )
     stage03b.set_defaults(handler=_cmd_stage03b)
+    stage03b.add_argument(
+        "--min-stem-length",
+        type=int,
+        default=3,
+        help="Shortest stem counted in a compound.",
+    )
+    stage03b.add_argument(
+        "--zero-interfix",
+        action="store_true",
+        help="Also accept stems joined without an interfix.",
+    )
     stage03b.add_argument(
         "--stage03a-dir",
         type=Path,
