@@ -6,6 +6,7 @@ from itertools import chain
 from typing import NamedTuple
 
 type Pair = tuple[str, str]
+_POLISH_VOWELS = frozenset("aąeęioóuy")
 
 
 class DerivMeta(NamedTuple):
@@ -33,6 +34,46 @@ def _has_conflicting_morpheme(metas: set[DerivMeta]) -> bool:
     return len(morphemes) > 1 or len(affix_types) > 1
 
 
+def _lcp_len(left: str, right: str) -> int:
+    limit = min(len(left), len(right))
+    index = 0
+    while index < limit and left[index] == right[index]:
+        index += 1
+    return index
+
+
+def _suffix_resolution_safe(
+    word: str,
+    base: str,
+    chosen: str,
+    chosen_metas: set[DerivMeta],
+) -> bool:
+    """Reject suffix cuts eating into LCP or non-verb consonant."""
+    stem = word.removesuffix(chosen)
+    if not base.startswith(stem):
+        return True
+    if len(stem) < _lcp_len(word, base):
+        return False
+    tail = base[len(stem) :]
+    source_poses = {meta.source_pos for meta in chosen_metas}
+    return not (
+        len(tail) == 1 and tail not in _POLISH_VOWELS and source_poses != {"V"}
+    )
+
+
+def _pick_cautious_affix(matching: list[str], clean: list[str]) -> str | None:
+    if len(matching) == 1:
+        return matching[0]
+    if len(clean) == 1:
+        return clean[0]
+    if not clean and matching:
+        max_len = max(len(m) for m in matching)
+        longest = [m for m in matching if len(m) == max_len]
+        if len(longest) == 1:
+            return longest[0]
+    return None
+
+
 def _resolve_morpheme_conflict(
     pair: Pair, metas: set[DerivMeta]
 ) -> set[DerivMeta]:
@@ -44,8 +85,9 @@ def _resolve_morpheme_conflict(
     - none align cleanly (stem alternation) and one matching candidate
       is strictly longest.
 
-    Leave ambiguous multi-clean pairs (e.g. ``biernik <- bierny`` with
-    ``ik,nik``) unchanged so they stay deferred.
+    For clean suffix splits, also require preserving ``lcp(word, base)``
+    and not dropping a single consonant from a base whose ``source_pos``
+    is not confirmed to be ``V``.
     """
     affix_types = {meta.affix_type for meta in metas}
     if len(affix_types) != 1:
@@ -67,20 +109,15 @@ def _resolve_morpheme_conflict(
     else:
         return metas
 
-    chosen: str | None = None
-    if len(matching) == 1:
-        chosen = matching[0]
-    elif len(clean) == 1:
-        chosen = clean[0]
-    elif not clean and matching:
-        max_len = max(len(m) for m in matching)
-        longest = [m for m in matching if len(m) == max_len]
-        if len(longest) == 1:
-            chosen = longest[0]
-
+    chosen = _pick_cautious_affix(matching, clean)
     if chosen is None:
         return metas
-    return {meta for meta in metas if meta.morpheme == chosen}
+    chosen_metas = {meta for meta in metas if meta.morpheme == chosen}
+    if affix_type == "suffix" and not _suffix_resolution_safe(
+        word, base, chosen, chosen_metas
+    ):
+        return metas
+    return chosen_metas
 
 
 def _has_conflicting_pos(metas: set[DerivMeta]) -> bool:

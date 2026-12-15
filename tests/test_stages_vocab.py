@@ -280,6 +280,7 @@ def _assert_deferred_rows(
     deriv_rows: dict[tuple[str, str], list[str]],
     ambig_rows: dict[tuple[str, str], list[str]],
 ) -> None:
+    assert ("dołeczek", "dołek") not in deriv_rows
     assert ("badany", "badać") not in ambig_rows
     assert ("bednarski", "bednarz") not in deriv_rows
     assert ambig_rows[("bicie", "bić")] == [
@@ -290,14 +291,15 @@ def _assert_deferred_rows(
         "sgjp",
         "morphynet",
     ]
-    assert deriv_rows[("dołeczek", "dołek")] == [
-        "eczek",
+    assert morph_rows[("dołeczek", "dołek")] == [
+        "derivations",
+        "eczek,ek",
         "suffix",
         "N",
         "N",
+        "",
         "morphynet",
     ]
-    assert not morph_rows
     assert pos_rows[("badany", "badać")] == [
         "ambiguous",
         "any",
@@ -572,6 +574,41 @@ def test_partition_relations_cautiously_resolves_morpheme_conflicts() -> None:
                 DerivMeta("nik", "suffix", "J", "N"),
             },
         ),
+        ("pudełko", "pudło"): (
+            1,
+            {
+                DerivMeta("dełko", "suffix", "N", "N"),
+                DerivMeta("ko", "suffix", "N", "N"),
+            },
+        ),
+        ("teczka", "teka"): (
+            1,
+            {
+                DerivMeta("eczka", "suffix", "N", "N"),
+                DerivMeta("ka", "suffix", "N", "N"),
+            },
+        ),
+        ("chomiczy", "chomik"): (
+            1,
+            {
+                DerivMeta("czy", "suffix", "N", "J"),
+                DerivMeta("y", "suffix", "N", "J"),
+            },
+        ),
+        ("czyściciel", "czyścić"): (
+            1,
+            {
+                DerivMeta("ciel", "suffix", "V", "N"),
+                DerivMeta("el", "suffix", "V", "N"),
+            },
+        ),
+        ("mycie", "myć"): (
+            1,
+            {
+                DerivMeta("cie", "suffix", "U", "N"),
+                DerivMeta("ie", "suffix", "U", "N"),
+            },
+        ),
     }
 
     part = partition_relations({}, raw_deriv)
@@ -585,5 +622,14 @@ def test_partition_relations_cautiously_resolves_morpheme_conflicts() -> None:
     assert part.derivations[("drewniany", "drewno")][1] == {
         DerivMeta("any", "suffix", "N", "J")
     }
+    assert part.derivations[("czyściciel", "czyścić")][1] == {
+        DerivMeta("ciel", "suffix", "V", "N")
+    }
     assert [row.pair for row in part.deferred_pos] == [("odesłać", "słać")]
-    assert [row.pair for row in part.deferred_morph] == [("biernik", "bierny")]
+    assert sorted(row.pair for row in part.deferred_morph) == [
+        ("biernik", "bierny"),
+        ("chomiczy", "chomik"),
+        ("mycie", "myć"),
+        ("pudełko", "pudło"),
+        ("teczka", "teka"),
+    ]

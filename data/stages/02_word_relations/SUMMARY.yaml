@@ -75,9 +75,9 @@ tables:
   derivations:
     path: derivations.tsv
     storage: local
-    rows: 50232
-    bytes: 2291814
-    sha256: cf49958b1ef0e025c1c0f22d1e7de2436f9940d38fcac2ed2ae6b027b9c4b3f0
+    rows: 50135
+    bytes: 2287240
+    sha256: 658df61cf3ab0b39e0a1b8dadfd6f120a69b7ad9a6abde46238abab6ebd244cc
     columns:
     - word
     - base_lemma
@@ -98,15 +98,15 @@ tables:
       - source_pos
       - target_pos
       - sources
-      rows: 2480
-      bytes: 113602
-      sha256: 9a475c817dac4bdfb9541a03880625b76a7c6fa38542ce5f9c0de54ffa20c8df
+      rows: 2477
+      bytes: 113447
+      sha256: ecc092fd0f9cfb8274688526da729dfca7266765803bd3178438424d5433242f
   ambiguous:
     path: ambiguous.tsv
     storage: local
-    rows: 7617
-    bytes: 477460
-    sha256: 74e3b7fb3200406750cb42f183ec630d6d9df7190461380e57ca8b2ed06e09df
+    rows: 7616
+    bytes: 477392
+    sha256: 4d21734c3d6dc22d98c9c45985f694797e7553fcef9bf988e53ebf6b6a50da8b
     columns:
     - word
     - base_lemma
@@ -149,12 +149,12 @@ deferred:
     - target_pos
     - inflection_sources
     - derivation_sources
-    deferred_count: 50
+    deferred_count: 148
     by_origin_table:
-      derivations: 48
-      ambiguous: 2
-    bytes: 3169
-    sha256: 839911bac5609b2539492a0cff2a6b416799e60afb1616e0176d303be1d3625c
+      derivations: 145
+      ambiguous: 3
+    bytes: 9376
+    sha256: 22fbcd895637b27ebd781118930f7ffd5ea1be0961f174f3375580c1a1805bf8
   - name: conflicting_pos
     description: Pairs with matching morpheme and affix_type but multiple source_pos
       or target_pos annotations in derivational sources, set aside for later resolution.
