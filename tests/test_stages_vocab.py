@@ -341,8 +341,11 @@ def _assert_stage02_summary(
     assert rules[0]["deferred_count"] == counts["morph"]
     assert rules[1]["deferred_count"] == counts["pos"]
     assert rules[2]["deferred_count"] == counts["proper"]
-    assert rules[3]["deferred_count"] == counts["multi"]
-    assert rules[3]["unique_words"] == counts["multi_words"]
+    assert rules[3]["deferred_count"] == counts["archaic"]
+    assert rules[4]["deferred_count"] == counts["dialect"]
+    assert rules[5]["deferred_count"] == counts["rare"]
+    assert rules[6]["deferred_count"] == counts["multi"]
+    assert rules[6]["unique_words"] == counts["multi_words"]
 
 
 def test_stage02_splits_inflections_derivations_and_ambiguous(
@@ -492,6 +495,9 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
             "morph": len(morph_rows),
             "pos": len(pos_rows),
             "proper": len(proper_rows),
+            "archaic": res_seq.deferred_archaic.rows,
+            "dialect": res_seq.deferred_dialect.rows,
+            "rare": res_seq.deferred_rare.rows,
             "multi": len(multi_rows),
             "multi_words": len({word for word, _ in multi_rows}),
         },
@@ -931,3 +937,65 @@ def test_partition_relations_resolves_pos_conflicts_from_data() -> None:
         ("krewny", "krew"),
         ("wiadomo", "wiadomy"),
     ]
+
+
+def test_partition_relations_defers_qualified_conflicts_and_pacta() -> None:
+    """Defer qualified conflicts to buckets and resolve pacta chains."""
+    sgjp = int(SourceFlag.SGJP)
+    rows = list(
+        parse_tab_annotated(
+            [
+                "absurdach\tabsurd\tsubst:pl:loc:m3\t\t",
+                "absurdach\tabsurdum\tsubst:pl:loc:n\t\tdaw.",
+                "bozi\tbozia\tsubst:sg:gen:f\t\t",
+                "bozi\tbozio\tsubst:sg:gen:m1\t\tindyw.",
+                "addendach\taddenda\tsubst:pl:loc:n\t\t",
+                "addendach\taddend\tsubst:pl:loc:m3\t\trzad.,term.",
+                "samotny_dawny\tdawny_lemat\tsubst:sg:nom:m3\t\tdaw.",
+                "oba_dawne\tlemat1\tsubst:pl:nom:m3\t\tdaw.",
+                "oba_dawne\tlemat2\tsubst:pl:nom:m3\t\tprzest.",
+                "absorbujący\tabsorbować\tpact:sg:nom:m1:imperf:aff\t\t",
+                "absorbująco\tabsorbować\tpacta:imperf:aff\t\t",
+                "absorbująco\tabsorbujący\tadja\t\t",
+                "buczenie\tbuczeć\tger:sg:nom:n:imperf:aff\t\t",
+                "buczenie\tbuczyć\tger:sg:nom:n:imperf:aff\t\tdaw.",
+                "buczenia\tbuczenie\tsubst:sg:gen:n\t\t",
+                "buczenia\tbuczeć\tger:sg:gen:n:imperf:aff\t\t",
+                "buczenia\tbuczyć\tger:sg:gen:n:imperf:aff\t\tdaw.",
+            ]
+        )
+    )
+    clean_infl: dict[tuple[str, str], int] = {}
+    infl_meta: dict[tuple[str, str], int] = {}
+    for form, lemmas, meta in rows:
+        pair = (form, lemmas[0])
+        clean_infl[pair] = sgjp
+        infl_meta[pair] = infl_meta.get(pair, 0) | meta
+
+    part = partition_relations(clean_infl, {}, infl_meta)
+
+    assert set(part.deferred_archaic_infl) == {
+        ("absurdach", "absurdum"),
+        ("buczenie", "buczyć"),
+        ("buczenia", "buczyć"),
+    }
+    assert set(part.deferred_dialect_infl) == {("bozi", "bozio")}
+    assert set(part.deferred_rare_infl) == {("addendach", "addend")}
+    assert ("absurdach", "absurd") in part.inflections
+    assert ("bozi", "bozia") in part.inflections
+    assert ("addendach", "addenda") in part.inflections
+    # Unambiguous archaic pair stays in inflections.tsv (no conflict).
+    assert ("samotny_dawny", "dawny_lemat") in part.inflections
+    # All-archaic multi-lemma word stays in deferred_multi_lemma_infl.
+    assert set(part.deferred_multi_lemma_infl) == {
+        ("oba_dawne", "lemat1"),
+        ("oba_dawne", "lemat2"),
+    }
+    # pacta+adja and cascaded buczenie->buczenia chains resolve cleanly.
+    assert ("absorbująco", "absorbujący") in part.inflections
+    assert ("buczenie", "buczeć") in part.inflections
+    assert ("buczenia", "buczenie") in part.inflections
+    assert set(part.removed_participle_gerund_shortcuts) == {
+        ("absorbująco", "absorbować"),
+        ("buczenia", "buczeć"),
+    }

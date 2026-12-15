@@ -378,6 +378,9 @@ class Written:
     deferred_morphemes: tuple[TableInfo, dict[str, object]]
     deferred_pos: tuple[TableInfo, dict[str, object]]
     deferred_proper_names: tuple[TableInfo, dict[str, object]]
+    deferred_archaic: tuple[TableInfo, dict[str, object]]
+    deferred_dialect: tuple[TableInfo, dict[str, object]]
+    deferred_rare: tuple[TableInfo, dict[str, object]]
     deferred_multi_lemma: tuple[TableInfo, dict[str, object]]
 
 
@@ -415,6 +418,39 @@ def write_tables(opts: Stage02Options, part: PartitionedRelations) -> Written:
             ),
             part.deferred_proper_name_infl,
             opts.proper_name_sample_modulus,
+        ),
+        deferred_archaic=_write_deferred_inflections_file(
+            out,
+            "archaic_inflections",
+            (
+                "Multi-lemma inflectional pairs marked exclusively with "
+                "archaic/obsolete Morfeusz qualifiers (daw., przest., arch., "
+                "niezal.) conflicting with a contemporary lemma."
+            ),
+            part.deferred_archaic_infl,
+            opts.archaic_sample_modulus,
+        ),
+        deferred_dialect=_write_deferred_inflections_file(
+            out,
+            "dialect_inflections",
+            (
+                "Multi-lemma inflectional pairs marked exclusively with "
+                "dialectal/regional Morfeusz qualifiers (gwar., indyw., "
+                "reg.) conflicting with a contemporary lemma."
+            ),
+            part.deferred_dialect_infl,
+            opts.dialect_sample_modulus,
+        ),
+        deferred_rare=_write_deferred_inflections_file(
+            out,
+            "rare_inflections",
+            (
+                "Multi-lemma inflectional pairs marked exclusively with "
+                "rare/historical Morfeusz qualifiers (rzad., hist.) "
+                "conflicting with a contemporary lemma."
+            ),
+            part.deferred_rare_infl,
+            opts.rare_sample_modulus,
         ),
         deferred_multi_lemma=_write_deferred_inflections_file(
             out,
@@ -484,6 +520,9 @@ def write_summary(
                 written.deferred_morphemes[1],
                 written.deferred_pos[1],
                 written.deferred_proper_names[1],
+                written.deferred_archaic[1],
+                written.deferred_dialect[1],
+                written.deferred_rare[1],
                 written.deferred_multi_lemma[1],
             ],
         },

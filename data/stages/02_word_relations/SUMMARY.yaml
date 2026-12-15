@@ -15,9 +15,9 @@ tables:
   inflections:
     path: inflections.tsv
     storage: local
-    rows: 4356300
-    bytes: 161151219
-    sha256: 4e38b2e0bab445ff9db6b4718be8c401be26d80dba5b0dbd714e06c7daa64930
+    rows: 4370670
+    bytes: 161615348
+    sha256: ccd81598e26b7c5d64a606ad82711329fe14eec7e8c52dfcbbe2d24a91b96a3b
     columns:
     - word
     - base_lemma
@@ -27,10 +27,10 @@ tables:
     - in_nkjp1m
     - source_count
     per_source:
-      unisegments_metamorphosis: 104
-      sgjp: 4019435
-      polimorf: 4351527
-      nkjp1m: 81228
+      unisegments_metamorphosis: 107
+      sgjp: 4033805
+      polimorf: 4365896
+      nkjp1m: 82309
     sample_file:
       path: sample_inflections.tsv
       storage: git
@@ -39,9 +39,9 @@ tables:
       - word
       - base_lemma
       - sources
-      rows: 2907
-      bytes: 117915
-      sha256: 9f2068a0404e65a817e92a3a92fa74ae62b5cd7b3d36f3385c63d4fded2fdc01
+      rows: 2925
+      bytes: 118595
+      sha256: da7b767778568ddce47382f4a02efdfea1628c181a66cd74125dd8674b79fb38
   identity_forms:
     path: identity_forms.tsv
     storage: local
@@ -210,6 +210,106 @@ deferred:
       rows: 493
       bytes: 16671
       sha256: acc79be33e2ab7e0f9959aed9b7248e88ab72e0348e88d71fa1bf9c131b389ea
+  - name: archaic_inflections
+    description: Multi-lemma inflectional pairs marked exclusively with archaic/obsolete
+      Morfeusz qualifiers (daw., przest., arch., niezal.) conflicting with a contemporary
+      lemma.
+    storage: local
+    file: deferred/archaic_inflections.tsv
+    columns:
+    - word
+    - base_lemma
+    - in_metamorphosis
+    - in_sgjp
+    - in_polimorf
+    - in_nkjp1m
+    - source_count
+    deferred_count: 11366
+    unique_words: 11006
+    bytes: 356508
+    sha256: 52ea8407920c379a4a20a1c13e6e32cf445ccb0b27d64a04a95a78d183838335
+    per_source:
+      unisegments_metamorphosis: 0
+      sgjp: 11366
+      polimorf: 11366
+      nkjp1m: 57
+    sample_file:
+      path: deferred/sample_archaic_inflections.tsv
+      storage: git
+      selection: blake2b(word + tab + base_lemma) % 50 == 0
+      columns:
+      - word
+      - base_lemma
+      - sources
+      rows: 227
+      bytes: 8078
+      sha256: f3023453d361c4d777cc05fd5a4b671ed89d5bd1b3b91d03a02b01c2d17d57ae
+  - name: dialect_inflections
+    description: Multi-lemma inflectional pairs marked exclusively with dialectal/regional
+      Morfeusz qualifiers (gwar., indyw., reg.) conflicting with a contemporary lemma.
+    storage: local
+    file: deferred/dialect_inflections.tsv
+    columns:
+    - word
+    - base_lemma
+    - in_metamorphosis
+    - in_sgjp
+    - in_polimorf
+    - in_nkjp1m
+    - source_count
+    deferred_count: 846
+    unique_words: 835
+    bytes: 25483
+    sha256: 8461122ce9ddb03ad579538cdfd84734c97f2eaa2313add2bced6cab407e9686
+    per_source:
+      unisegments_metamorphosis: 0
+      sgjp: 846
+      polimorf: 845
+      nkjp1m: 3
+    sample_file:
+      path: deferred/sample_dialect_inflections.tsv
+      storage: git
+      selection: blake2b(word + tab + base_lemma) % 5 == 0
+      columns:
+      - word
+      - base_lemma
+      - sources
+      rows: 176
+      bytes: 6020
+      sha256: ff507a14b8e34d6059b20cf718e239cf6822e587667aa510f39a7d204e968170
+  - name: rare_inflections
+    description: Multi-lemma inflectional pairs marked exclusively with rare/historical
+      Morfeusz qualifiers (rzad., hist.) conflicting with a contemporary lemma.
+    storage: local
+    file: deferred/rare_inflections.tsv
+    columns:
+    - word
+    - base_lemma
+    - in_metamorphosis
+    - in_sgjp
+    - in_polimorf
+    - in_nkjp1m
+    - source_count
+    deferred_count: 2746
+    unique_words: 2742
+    bytes: 95259
+    sha256: 55072dc4c2da9cab3b24a595e2290677837a1c89b2983f44a73a2fd32b7e8824
+    per_source:
+      unisegments_metamorphosis: 0
+      sgjp: 2746
+      polimorf: 2746
+      nkjp1m: 16
+    sample_file:
+      path: deferred/sample_rare_inflections.tsv
+      storage: git
+      selection: blake2b(word + tab + base_lemma) % 10 == 0
+      columns:
+      - word
+      - base_lemma
+      - sources
+      rows: 296
+      bytes: 11673
+      sha256: 6cfc757ba10a3dfde8515b47c3015ffb8a6d2cb8678b8db925a99d5d3176e41d
   - name: multi_lemma_inflections
     description: Remaining common-word non-identity inflectional pairs whose word
       maps to more than one base_lemma (homographs and participle/adjective doublets),
@@ -224,15 +324,15 @@ deferred:
     - in_polimorf
     - in_nkjp1m
     - source_count
-    deferred_count: 109394
-    unique_words: 52837
-    bytes: 3466653
-    sha256: 0babca96a28030e7dbf94414b76eebe7f7ab95fcbe3eeac24fc699641e285f38
+    deferred_count: 79186
+    unique_words: 38467
+    bytes: 2495588
+    sha256: 48f41f764b1a397332e57b0b57f66fc3d7c7c95881e853d81fc720919f716746
     per_source:
-      unisegments_metamorphosis: 24
-      sgjp: 106679
-      polimorf: 109296
-      nkjp1m: 6059
+      unisegments_metamorphosis: 21
+      sgjp: 76471
+      polimorf: 79090
+      nkjp1m: 4878
     sample_file:
       path: deferred/sample_multi_lemma_inflections.tsv
       storage: git
@@ -241,9 +341,9 @@ deferred:
       - word
       - base_lemma
       - sources
-      rows: 747
-      bytes: 26949
-      sha256: aadd7ceafb872a784c938e684ebae1488878a0e16136f12d04fe4658247bb893
+      rows: 521
+      bytes: 18708
+      sha256: cf50e89b9b4922773bbdf9983a3ee32aa0325c53f767c82884dbfc57e4a44336
 filtering:
   rules:
   - name: contains_cyrillic
@@ -300,7 +400,7 @@ filtering:
   - name: participle_gerund_shortcut
     description: Exclude direct verb->form participle/gerund shortcuts when an unambiguous
       intermediate lemma exists in Stage 02.
-    removed_count: 38835
+    removed_count: 39715
     file: removed/participle_gerund_shortcut.tsv
     written_rows: 5000
     truncated: true

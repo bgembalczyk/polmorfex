@@ -14,6 +14,9 @@ data/stages/*/derivations.tsv
 data/stages/*/ambiguous.tsv
 data/stages/*/deferred/multi_lemma_inflections.tsv
 data/stages/*/deferred/proper_name_inflections.tsv
+data/stages/*/deferred/archaic_inflections.tsv
+data/stages/*/deferred/dialect_inflections.tsv
+data/stages/*/deferred/rare_inflections.tsv
 data/stages/*/graphs/*.html
 data/stages/*/segmentations.tsv
 data/stages/*/prefix_segmentations.tsv

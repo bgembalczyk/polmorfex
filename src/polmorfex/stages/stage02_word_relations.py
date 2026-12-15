@@ -47,6 +47,9 @@ DEFAULT_OUTPUT_DIR = Path("data/stages/02_word_relations")
 DEFAULT_INFLECTION_MODULUS = 1500
 DEFAULT_IDENTITY_MODULUS = 100
 DEFAULT_PROPER_NAME_MODULUS = 1500
+DEFAULT_ARCHAIC_MODULUS = 50
+DEFAULT_DIALECT_MODULUS = 5
+DEFAULT_RARE_MODULUS = 10
 DEFAULT_MULTI_LEMMA_MODULUS = 150
 DEFAULT_DERIVATION_MODULUS = 20
 DEFAULT_AMBIGUOUS_MODULUS = 5
@@ -68,6 +71,9 @@ class Stage02Options:
     inflection_sample_modulus: int = DEFAULT_INFLECTION_MODULUS
     identity_sample_modulus: int = DEFAULT_IDENTITY_MODULUS
     proper_name_sample_modulus: int = DEFAULT_PROPER_NAME_MODULUS
+    archaic_sample_modulus: int = DEFAULT_ARCHAIC_MODULUS
+    dialect_sample_modulus: int = DEFAULT_DIALECT_MODULUS
+    rare_sample_modulus: int = DEFAULT_RARE_MODULUS
     multi_lemma_sample_modulus: int = DEFAULT_MULTI_LEMMA_MODULUS
     derivation_sample_modulus: int = DEFAULT_DERIVATION_MODULUS
     ambiguous_sample_modulus: int = DEFAULT_AMBIGUOUS_MODULUS
@@ -86,6 +92,9 @@ class Stage02Result:
     deferred_morphemes: TableInfo
     deferred_pos: TableInfo
     deferred_proper_names: TableInfo
+    deferred_archaic: TableInfo
+    deferred_dialect: TableInfo
+    deferred_rare: TableInfo
     deferred_multi_lemma: TableInfo
     summary_path: Path
     removed_by_rule: dict[str, int]
@@ -314,6 +323,9 @@ def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
         deferred_morphemes=written.deferred_morphemes[0],
         deferred_pos=written.deferred_pos[0],
         deferred_proper_names=written.deferred_proper_names[0],
+        deferred_archaic=written.deferred_archaic[0],
+        deferred_dialect=written.deferred_dialect[0],
+        deferred_rare=written.deferred_rare[0],
         deferred_multi_lemma=written.deferred_multi_lemma[0],
         summary_path=summary_path,
         removed_by_rule=removed_by_rule,

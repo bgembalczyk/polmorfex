@@ -26,10 +26,14 @@ type AnnotatedRecord = tuple[str, list[str], int]
 _MIN_PARALLEL_BYTES = 4 * 1024 * 1024
 _TAB_TAG_COL = 2
 _TAB_SEMANTIC_COL = 3
+_TAB_QUALIFIER_COL = 4
 _GER_TAG_MIN_PARTS = 3
 _PARTICIPLE_TAG_MIN_PARTS = 4
-_PARTICIPLE_GERUND_POS = frozenset({"ger", "pact", "ppas"})
-_NOMINAL_MODIFIER_POS = frozenset({"adj", "subst", "adv"})
+_PARTICIPLE_GERUND_POS = frozenset({"ger", "pact", "pacta", "ppas"})
+_NOMINAL_MODIFIER_POS = frozenset({"adj", "adja", "subst", "adv"})
+_ARCHAIC_QUALIFIERS = frozenset({"daw.", "przest.", "arch.", "niezal."})
+_DIALECT_QUALIFIERS = frozenset({"gwar.", "indyw.", "reg."})
+_RARE_QUALIFIERS = frozenset({"rzad.", "hist."})
 _COARSE_NOUN_POS = frozenset({"subst", "depr"})
 _COARSE_ADJ_POS = frozenset({"adj", "adja", "adjp", "adjc"})
 _COARSE_VERB_POS = frozenset(
@@ -66,6 +70,10 @@ class InflectionMeta(IntFlag):
     LEMMA_POS_J = 1 << 9
     LEMMA_POS_R = 1 << 10
     LEMMA_POS_V = 1 << 11
+    HAS_QUAL_ARCHAIC = 1 << 12
+    HAS_QUAL_DIALECT = 1 << 13
+    HAS_QUAL_RARE = 1 << 14
+    HAS_UNQUALIFIED = 1 << 15
 
 
 def _is_base_participle_gerund_tag(parts: list[str]) -> bool:
@@ -117,6 +125,24 @@ def _common_lemma_pos_flag(pos: str) -> InflectionMeta:
     return InflectionMeta.NONE
 
 
+def _qualifier_meta(raw_qual: str) -> InflectionMeta:
+    if not raw_qual:
+        return InflectionMeta.HAS_UNQUALIFIED
+    tokens = {
+        tok.strip()
+        for part in raw_qual.split("|")
+        for tok in part.split(",")
+        if tok.strip()
+    }
+    if tokens & _ARCHAIC_QUALIFIERS:
+        return InflectionMeta.HAS_QUAL_ARCHAIC
+    if tokens & _DIALECT_QUALIFIERS:
+        return InflectionMeta.HAS_QUAL_DIALECT
+    if tokens & _RARE_QUALIFIERS:
+        return InflectionMeta.HAS_QUAL_RARE
+    return InflectionMeta.HAS_UNQUALIFIED
+
+
 def _tab_meta(parts: list[str]) -> int:
     tag = parts[_TAB_TAG_COL] if len(parts) > _TAB_TAG_COL else ""
     meta = _tag_pos_meta(tag)
@@ -130,6 +156,12 @@ def _tab_meta(parts: list[str]) -> int:
         meta |= _common_lemma_pos_flag(tag.split(":", 1)[0])
     else:
         meta |= InflectionMeta.HAS_PROPER
+    qual = (
+        parts[_TAB_QUALIFIER_COL].strip()
+        if len(parts) > _TAB_QUALIFIER_COL
+        else ""
+    )
+    meta |= _qualifier_meta(qual)
     return int(meta)
 
 

@@ -255,6 +255,18 @@ def _is_base_participle_gerund(meta: int) -> bool:
     return bool(meta & InflectionMeta.HAS_BASE_PARTICIPLE_GERUND)
 
 
+def _qualifier_bucket(meta: int) -> str | None:
+    if meta & InflectionMeta.HAS_UNQUALIFIED:
+        return None
+    if meta & InflectionMeta.HAS_QUAL_ARCHAIC:
+        return "archaic"
+    if meta & InflectionMeta.HAS_QUAL_DIALECT:
+        return "dialect"
+    if meta & InflectionMeta.HAS_QUAL_RARE:
+        return "rare"
+    return None
+
+
 @dataclass(slots=True)
 class PartitionedRelations:
     """Disjoint Stage 02 tables and deferred queues."""
@@ -266,10 +278,68 @@ class PartitionedRelations:
     deferred_morph: list[DeferredRow]
     deferred_pos: list[DeferredRow]
     deferred_proper_name_infl: dict[Pair, int]
+    deferred_archaic_infl: dict[Pair, int]
+    deferred_dialect_infl: dict[Pair, int]
+    deferred_rare_infl: dict[Pair, int]
     deferred_multi_lemma_infl: dict[Pair, int]
     removed_nkjp_conflicts: dict[Pair, int]
     removed_polimorf_conflicts: dict[Pair, int]
     removed_participle_gerund_shortcuts: dict[Pair, int]
+
+
+@dataclass(slots=True)
+class _QualifiedSplit:
+    promoted: dict[Pair, int]
+    remaining: dict[Pair, int]
+    archaic: dict[Pair, int]
+    dialect: dict[Pair, int]
+    rare: dict[Pair, int]
+
+
+def _resolve_qualified_multi_lemma(
+    multi_lemma_infl: dict[Pair, int],
+    meta_by_pair: dict[Pair, int],
+) -> _QualifiedSplit:
+    """Defer archaic/dialect/rare pairs conflicting with modern ones."""
+    by_word: defaultdict[str, list[tuple[Pair, int]]] = defaultdict(list)
+    for pair, mask in multi_lemma_infl.items():
+        by_word[pair[0]].append((pair, mask))
+
+    promoted: dict[Pair, int] = {}
+    remaining: dict[Pair, int] = {}
+    buckets: dict[str, dict[Pair, int]] = {
+        "archaic": {},
+        "dialect": {},
+        "rare": {},
+    }
+
+    for entries in by_word.values():
+        unqualified: list[tuple[Pair, int]] = []
+        qualified: list[tuple[Pair, int, str]] = []
+        for pair, mask in entries:
+            bucket = _qualifier_bucket(meta_by_pair.get(pair, 0))
+            if bucket is None:
+                unqualified.append((pair, mask))
+            else:
+                qualified.append((pair, mask, bucket))
+        if not unqualified or not qualified:
+            remaining.update(entries)
+            continue
+        for pair, mask, bucket in qualified:
+            buckets[bucket][pair] = mask
+        if len(unqualified) == 1:
+            pair, mask = unqualified[0]
+            promoted[pair] = mask
+        else:
+            remaining.update(unqualified)
+
+    return _QualifiedSplit(
+        promoted=promoted,
+        remaining=remaining,
+        archaic=buckets["archaic"],
+        dialect=buckets["dialect"],
+        rare=buckets["rare"],
+    )
 
 
 def _resolve_source_conflicts(
@@ -475,6 +545,21 @@ def partition_relations(
     )
     only_infl.update(promoted_infl)
 
+    qual = _resolve_qualified_multi_lemma(multi_lemma_infl, meta_by_pair)
+    only_infl.update(qual.promoted)
+    multi_lemma_infl = qual.remaining
+
+    if qual.promoted:
+        active_links.update(promoted_infl)
+        active_links.update(qual.promoted)
+        cascaded_infl, multi_lemma_infl, cascaded_shortcuts = (
+            _resolve_participle_gerund_chains(
+                multi_lemma_infl, active_links, meta_by_pair
+            )
+        )
+        only_infl.update(cascaded_infl)
+        removed_shortcuts.update(cascaded_shortcuts)
+
     return PartitionedRelations(
         inflections=only_infl,
         identity_forms=identity_forms,
@@ -483,6 +568,9 @@ def partition_relations(
         deferred_morph=deferred_morph,
         deferred_pos=deferred_pos,
         deferred_proper_name_infl=proper_name_infl,
+        deferred_archaic_infl=qual.archaic,
+        deferred_dialect_infl=qual.dialect,
+        deferred_rare_infl=qual.rare,
         deferred_multi_lemma_infl=multi_lemma_infl,
         removed_nkjp_conflicts=removed_nkjp,
         removed_polimorf_conflicts=removed_polimorf,
@@ -495,6 +583,9 @@ def collect_related_words(part: PartitionedRelations) -> set[str]:
     pairs = chain(
         part.inflections,
         part.deferred_proper_name_infl,
+        part.deferred_archaic_infl,
+        part.deferred_dialect_infl,
+        part.deferred_rare_infl,
         part.deferred_multi_lemma_infl,
         part.derivations,
         part.ambiguous,
