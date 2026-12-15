@@ -26,6 +26,10 @@ type AnnotatedRecord = tuple[str, list[str], int]
 _MIN_PARALLEL_BYTES = 4 * 1024 * 1024
 _TAB_TAG_COL = 2
 _TAB_SEMANTIC_COL = 3
+_GER_TAG_MIN_PARTS = 3
+_PARTICIPLE_TAG_MIN_PARTS = 4
+_PARTICIPLE_GERUND_POS = frozenset({"ger", "pact", "ppas"})
+_NOMINAL_MODIFIER_POS = frozenset({"adj", "subst", "adv"})
 
 
 class InflectionMeta(IntFlag):
@@ -36,19 +40,52 @@ class InflectionMeta(IntFlag):
     HAS_NON_BREV = 1 << 1
     HAS_PROPER = 1 << 2
     HAS_COMMON = 1 << 3
+    HAS_PARTICIPLE_GERUND = 1 << 4
+    HAS_NON_PARTICIPLE_GERUND = 1 << 5
+    HAS_NOMINAL_MODIFIER = 1 << 6
+    HAS_BASE_PARTICIPLE_GERUND = 1 << 7
 
 
-def _tab_meta(parts: list[str]) -> int:
-    pos = (
-        parts[_TAB_TAG_COL].split(":", 1)[0]
-        if len(parts) > _TAB_TAG_COL
-        else ""
-    )
+def _is_base_participle_gerund_tag(parts: list[str]) -> bool:
+    pos = parts[0]
+    if pos == "ger":
+        return (
+            len(parts) >= _GER_TAG_MIN_PARTS
+            and parts[1] == "sg"
+            and "nom" in parts[2].split(".")
+        )
+    if pos in {"pact", "ppas"}:
+        return (
+            len(parts) >= _PARTICIPLE_TAG_MIN_PARTS
+            and parts[1] == "sg"
+            and "nom" in parts[2].split(".")
+            and "m1" in parts[3].split(".")
+        )
+    return False
+
+
+def _tag_pos_meta(tag: str) -> InflectionMeta:
+    parts = tag.split(":")
+    pos = parts[0]
     meta = (
         InflectionMeta.HAS_BREV
         if pos == "brev"
         else InflectionMeta.HAS_NON_BREV
     )
+    if pos in _PARTICIPLE_GERUND_POS:
+        meta |= InflectionMeta.HAS_PARTICIPLE_GERUND
+        if _is_base_participle_gerund_tag(parts):
+            meta |= InflectionMeta.HAS_BASE_PARTICIPLE_GERUND
+    elif pos:
+        meta |= InflectionMeta.HAS_NON_PARTICIPLE_GERUND
+        if pos in _NOMINAL_MODIFIER_POS:
+            meta |= InflectionMeta.HAS_NOMINAL_MODIFIER
+    return meta
+
+
+def _tab_meta(parts: list[str]) -> int:
+    tag = parts[_TAB_TAG_COL] if len(parts) > _TAB_TAG_COL else ""
+    meta = _tag_pos_meta(tag)
     sem = (
         parts[_TAB_SEMANTIC_COL].strip()
         if len(parts) > _TAB_SEMANTIC_COL
@@ -111,25 +148,24 @@ def parse_nkjp(lines: Iterable[str]) -> Iterator[Record]:
 
 
 def parse_nkjp_annotated(lines: Iterable[str]) -> Iterator[AnnotatedRecord]:
-    """Parse NKJP1M JSON lines with ``brev`` POS flags when present."""
+    """Parse NKJP1M JSON lines with POS/tag metadata flags."""
     for line in lines:
         if not line:
             continue
         sentence = json.loads(line)
-        poses = sentence.get("poses")
+        tags = sentence.get("tags") or sentence.get("poses")
         tokens = sentence["tokens"]
         lemmas = sentence["lemmas"]
-        if poses is None:
+        if tags is None:
             for token, lemma in zip(tokens, lemmas, strict=True):
                 yield token, [lemma.split(":", 1)[0]], int(InflectionMeta.NONE)
         else:
-            for token, lemma, pos in zip(tokens, lemmas, poses, strict=True):
-                flag = (
-                    InflectionMeta.HAS_BREV
-                    if pos == "brev"
-                    else InflectionMeta.HAS_NON_BREV
+            for token, lemma, tag in zip(tokens, lemmas, tags, strict=True):
+                yield (
+                    token,
+                    [lemma.split(":", 1)[0]],
+                    int(_tag_pos_meta(tag)),
                 )
-                yield token, [lemma.split(":", 1)[0]], int(flag)
 
 
 def parse_metamorphosis_annotated(

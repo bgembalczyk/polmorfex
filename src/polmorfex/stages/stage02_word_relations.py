@@ -280,6 +280,14 @@ def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
             sorted(part.removed_polimorf_conflicts.items()),
         )
     )
+    removed.append(
+        RemovedRule(
+            "participle_gerund_shortcut",
+            "Exclude direct verb->form participle/gerund shortcuts when an "
+            "unambiguous intermediate lemma exists in Stage 02.",
+            sorted(part.removed_participle_gerund_shortcuts.items()),
+        )
+    )
 
     opts.output_dir.mkdir(parents=True, exist_ok=True)
     summary_path = opts.output_dir / "SUMMARY.yaml"

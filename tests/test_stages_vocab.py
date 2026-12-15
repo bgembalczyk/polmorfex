@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 import pytest
 import yaml
 
-from polmorfex.stages.readers import InflectionMeta
+from polmorfex.stages.readers import InflectionMeta, parse_tab_annotated
 from polmorfex.stages.sampling import in_canary_sample, in_pair_sample
 from polmorfex.stages.source_flags import SourceFlag
 from polmorfex.stages.stage01_base_lemmas import (
@@ -700,3 +700,129 @@ def test_partition_relations_defers_proper_names_and_drops_conflicts() -> None:
     assert not is_abbreviation_only(
         int(InflectionMeta.HAS_BREV | InflectionMeta.HAS_NON_BREV)
     )
+
+
+def test_partition_relations_resolves_participle_gerund_chains() -> None:
+    """Resolve verified verb -> participle/gerund -> form chains."""
+    sgjp = int(SourceFlag.SGJP)
+    base_pg = int(
+        InflectionMeta.HAS_NON_BREV
+        | InflectionMeta.HAS_COMMON
+        | InflectionMeta.HAS_PARTICIPLE_GERUND
+        | InflectionMeta.HAS_BASE_PARTICIPLE_GERUND
+    )
+    pg_only = int(
+        InflectionMeta.HAS_NON_BREV
+        | InflectionMeta.HAS_COMMON
+        | InflectionMeta.HAS_PARTICIPLE_GERUND
+    )
+    nominal = int(
+        InflectionMeta.HAS_NON_BREV
+        | InflectionMeta.HAS_COMMON
+        | InflectionMeta.HAS_NON_PARTICIPLE_GERUND
+        | InflectionMeta.HAS_NOMINAL_MODIFIER
+    )
+
+    clean_infl = {
+        # Valid 2-step chain: absorbować -> absorbujący -> absorbująca
+        ("absorbujący", "absorbować"): sgjp,
+        ("absorbująca", "absorbować"): sgjp,
+        ("absorbująca", "absorbujący"): sgjp,
+        # Valid 3->1 chain via inflections + ambiguous
+        ("dudnienie", "dudnieć"): sgjp,
+        ("dudnienie", "dudnić"): sgjp,
+        ("dudnienia", "dudnienie"): sgjp,
+        ("dudnienia", "dudnieć"): sgjp,
+        ("dudnienia", "dudnić"): sgjp,
+        # Oblique gerund homograph (bania -> bać is NOT base nom.sg)
+        ("bania", "bać"): sgjp,
+        ("baniach", "bania"): sgjp,
+        ("baniach", "bać"): sgjp,
+        # True homograph without intermediate link (czekan != czekać)
+        ("czekana", "czekan"): sgjp,
+        ("czekana", "czekać"): sgjp,
+        # 3-lemma with two non-shortcut lemmas remains deferred
+        ("ankietowany", "ankietować"): sgjp,
+        ("ankietowane", "ankietowana"): sgjp,
+        ("ankietowane", "ankietowany"): sgjp,
+        ("ankietowane", "ankietować"): sgjp,
+        # Deferred intermediate link must NOT be used
+        ("badany", "badać"): sgjp,
+        ("badana", "badany"): sgjp,
+        ("badana", "badać"): sgjp,
+    }
+    raw_deriv = {
+        ("dudnienie", "dudnić"): (
+            int(SourceFlag.MORPHYNET),
+            {DerivMeta("enie", "suffix", "V", "N")},
+        ),
+        ("badany", "badać"): (
+            int(SourceFlag.MORPHYNET),
+            {
+                DerivMeta("any", "suffix", "V", "U"),
+                DerivMeta("any", "suffix", "V", "N"),
+            },
+        ),
+    }
+    infl_meta = {
+        ("absorbujący", "absorbować"): base_pg,
+        ("absorbująca", "absorbować"): pg_only,
+        ("absorbująca", "absorbujący"): nominal,
+        ("dudnienie", "dudnieć"): base_pg,
+        ("dudnienie", "dudnić"): base_pg,
+        ("dudnienia", "dudnienie"): nominal,
+        ("dudnienia", "dudnieć"): pg_only,
+        ("dudnienia", "dudnić"): pg_only,
+        ("bania", "bać"): pg_only,
+        ("baniach", "bania"): nominal,
+        ("baniach", "bać"): pg_only,
+        ("czekana", "czekan"): nominal,
+        ("czekana", "czekać"): pg_only,
+        ("ankietowany", "ankietować"): base_pg,
+        ("ankietowane", "ankietowana"): nominal,
+        ("ankietowane", "ankietowany"): nominal,
+        ("ankietowane", "ankietować"): pg_only,
+        ("badany", "badać"): base_pg,
+        ("badana", "badany"): nominal,
+        ("badana", "badać"): pg_only,
+    }
+
+    part = partition_relations(clean_infl, raw_deriv, infl_meta)
+
+    assert ("absorbująca", "absorbujący") in part.inflections
+    assert ("dudnienia", "dudnienie") in part.inflections
+    assert set(part.removed_participle_gerund_shortcuts) == {
+        ("absorbująca", "absorbować"),
+        ("dudnienia", "dudnieć"),
+        ("dudnienia", "dudnić"),
+    }
+    assert set(part.deferred_multi_lemma_infl) == {
+        ("baniach", "bania"),
+        ("baniach", "bać"),
+        ("czekana", "czekan"),
+        ("czekana", "czekać"),
+        ("ankietowane", "ankietowana"),
+        ("ankietowane", "ankietowany"),
+        ("ankietowane", "ankietować"),
+        ("badana", "badany"),
+        ("badana", "badać"),
+    }
+
+
+def test_parse_tab_annotated_distinguishes_base_participle_gerund() -> None:
+    """Only nominative singular ger/pact/ppas tags set base PG flag."""
+    rows = list(
+        parse_tab_annotated(
+            [
+                "pisanie\tpisać\tger:sg:nom.acc:n:imperf:aff\t\t",
+                "bania\tbać\tger:sg:gen:n:imperf:aff\t\t",
+                "absorbujący\tabsorbować\tpact:sg:nom:m1.m2:imperf:aff\t\t",
+                "jęta\tjąć\tppas:sg:nom.voc:f:perf:aff\t\t",
+            ]
+        )
+    )
+    by_form = {form: meta for form, _, meta in rows}
+    assert by_form["pisanie"] & InflectionMeta.HAS_BASE_PARTICIPLE_GERUND
+    assert not (by_form["bania"] & InflectionMeta.HAS_BASE_PARTICIPLE_GERUND)
+    assert by_form["absorbujący"] & InflectionMeta.HAS_BASE_PARTICIPLE_GERUND
+    assert not (by_form["jęta"] & InflectionMeta.HAS_BASE_PARTICIPLE_GERUND)

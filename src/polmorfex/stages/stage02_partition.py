@@ -143,6 +143,22 @@ def is_abbreviation_only(meta: int) -> bool:
     )
 
 
+def _is_participle_gerund_only(meta: int) -> bool:
+    return bool(meta & InflectionMeta.HAS_PARTICIPLE_GERUND) and not bool(
+        meta & InflectionMeta.HAS_NON_PARTICIPLE_GERUND
+    )
+
+
+def _is_nominal_modifier_only(meta: int) -> bool:
+    return bool(meta & InflectionMeta.HAS_NOMINAL_MODIFIER) and not bool(
+        meta & InflectionMeta.HAS_PARTICIPLE_GERUND
+    )
+
+
+def _is_base_participle_gerund(meta: int) -> bool:
+    return bool(meta & InflectionMeta.HAS_BASE_PARTICIPLE_GERUND)
+
+
 @dataclass(slots=True)
 class PartitionedRelations:
     """Disjoint Stage 02 tables and deferred queues."""
@@ -157,6 +173,7 @@ class PartitionedRelations:
     deferred_multi_lemma_infl: dict[Pair, int]
     removed_nkjp_conflicts: dict[Pair, int]
     removed_polimorf_conflicts: dict[Pair, int]
+    removed_participle_gerund_shortcuts: dict[Pair, int]
 
 
 def _resolve_source_conflicts(
@@ -237,6 +254,67 @@ def _partition_derivations(
     return only_deriv, ambiguous, deferred_morph, deferred_pos
 
 
+def _participle_shortcuts_for_word(
+    entries: list[tuple[Pair, int]],
+    active_links: set[Pair],
+    meta_by_pair: dict[Pair, int],
+) -> set[Pair]:
+    intermediates = [
+        pair[1]
+        for pair, _ in entries
+        if _is_nominal_modifier_only(meta_by_pair.get(pair, 0))
+    ]
+    if not intermediates:
+        return set()
+
+    shortcuts: set[Pair] = set()
+    for pair, _ in entries:
+        if not _is_participle_gerund_only(meta_by_pair.get(pair, 0)):
+            continue
+        verb = pair[1]
+        if any(
+            (inter, verb) in active_links
+            and _is_base_participle_gerund(meta_by_pair.get((inter, verb), 0))
+            for inter in intermediates
+            if inter != verb
+        ):
+            shortcuts.add(pair)
+    return shortcuts
+
+
+def _resolve_participle_gerund_chains(
+    multi_lemma_infl: dict[Pair, int],
+    active_links: set[Pair],
+    meta_by_pair: dict[Pair, int],
+) -> tuple[dict[Pair, int], dict[Pair, int], dict[Pair, int]]:
+    """Promote unambiguous verb -> participle/gerund -> word chains."""
+    by_word: defaultdict[str, list[tuple[Pair, int]]] = defaultdict(list)
+    for pair, mask in multi_lemma_infl.items():
+        by_word[pair[0]].append((pair, mask))
+
+    promoted: dict[Pair, int] = {}
+    remaining: dict[Pair, int] = {}
+    removed_shortcuts: dict[Pair, int] = {}
+
+    for entries in by_word.values():
+        shortcuts = _participle_shortcuts_for_word(
+            entries, active_links, meta_by_pair
+        )
+        kept = [
+            (pair, mask) for pair, mask in entries if pair not in shortcuts
+        ]
+        if shortcuts and len(kept) == 1:
+            kept_pair, kept_mask = kept[0]
+            promoted[kept_pair] = kept_mask
+            removed_shortcuts.update(
+                (pair, mask) for pair, mask in entries if pair in shortcuts
+            )
+        else:
+            remaining.update(entries)
+
+    return promoted, remaining, removed_shortcuts
+
+
 def partition_relations(
     clean_infl: dict[Pair, int],
     raw_deriv: dict[Pair, tuple[int, set[DerivMeta]]],
@@ -278,6 +356,14 @@ def partition_relations(
         _partition_derivations(clean_infl, raw_deriv, overlap)
     )
 
+    active_links = set(only_infl) | set(only_deriv) | set(ambiguous)
+    promoted_infl, multi_lemma_infl, removed_shortcuts = (
+        _resolve_participle_gerund_chains(
+            multi_lemma_infl, active_links, meta_by_pair
+        )
+    )
+    only_infl.update(promoted_infl)
+
     return PartitionedRelations(
         inflections=only_infl,
         identity_forms=identity_forms,
@@ -289,6 +375,7 @@ def partition_relations(
         deferred_multi_lemma_infl=multi_lemma_infl,
         removed_nkjp_conflicts=removed_nkjp,
         removed_polimorf_conflicts=removed_polimorf,
+        removed_participle_gerund_shortcuts=removed_shortcuts,
     )
 
 

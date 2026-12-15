@@ -15,9 +15,9 @@ tables:
   inflections:
     path: inflections.tsv
     storage: local
-    rows: 4317792
-    bytes: 159724612
-    sha256: 5ddbba8b4662744b603402a21d6ded78c38b4f557e38849dfa0576f54bbf3607
+    rows: 4356251
+    bytes: 161149806
+    sha256: 6f47434afb347945d4f5caf024bdd855c3e46f3e7a7e46f96039c2fb362dd1f1
     columns:
     - word
     - base_lemma
@@ -27,10 +27,10 @@ tables:
     - in_nkjp1m
     - source_count
     per_source:
-      unisegments_metamorphosis: 101
-      sgjp: 3981039
-      polimorf: 4313019
-      nkjp1m: 78214
+      unisegments_metamorphosis: 104
+      sgjp: 4019386
+      polimorf: 4351478
+      nkjp1m: 81215
     sample_file:
       path: sample_inflections.tsv
       storage: git
@@ -39,9 +39,9 @@ tables:
       - word
       - base_lemma
       - sources
-      rows: 2888
-      bytes: 117133
-      sha256: 65d324991cbcec7e9db1030d15cf401487540e3cd8ba24b7a9acc633331d1dfb
+      rows: 2907
+      bytes: 117915
+      sha256: 9f2068a0404e65a817e92a3a92fa74ae62b5cd7b3d36f3385c63d4fded2fdc01
   identity_forms:
     path: identity_forms.tsv
     storage: local
@@ -224,15 +224,15 @@ deferred:
     - in_polimorf
     - in_nkjp1m
     - source_count
-    deferred_count: 186737
-    unique_words: 91345
-    bytes: 6247802
-    sha256: be6d59a0ba785ba493b1c56a2261fb920d735b1c98041d6d9578ba0e01ee1b85
+    deferred_count: 109501
+    unique_words: 52886
+    bytes: 3469710
+    sha256: 0c27a7fd54b353a3d264181e528eb665d21c4d9625b357437bc2aa7887e14e84
     per_source:
-      unisegments_metamorphosis: 27
-      sgjp: 183798
-      polimorf: 186639
-      nkjp1m: 11278
+      unisegments_metamorphosis: 24
+      sgjp: 106786
+      polimorf: 109403
+      nkjp1m: 6084
     sample_file:
       path: deferred/sample_multi_lemma_inflections.tsv
       storage: git
@@ -241,9 +241,9 @@ deferred:
       - word
       - base_lemma
       - sources
-      rows: 1256
-      bytes: 47372
-      sha256: ad9b0f538641b78567cfc0690d201debf52cfcc06a23efd09cb7bdc27bfc92e6
+      rows: 747
+      bytes: 26949
+      sha256: aadd7ceafb872a784c938e684ebae1488878a0e16136f12d04fe4658247bb893
 filtering:
   rules:
   - name: contains_cyrillic
@@ -295,5 +295,12 @@ filtering:
       the same word.
     removed_count: 6962
     file: removed/polimorf_only_conflict.tsv
+    written_rows: 5000
+    truncated: true
+  - name: participle_gerund_shortcut
+    description: Exclude direct verb->form participle/gerund shortcuts when an unambiguous
+      intermediate lemma exists in Stage 02.
+    removed_count: 38777
+    file: removed/participle_gerund_shortcut.tsv
     written_rows: 5000
     truncated: true
