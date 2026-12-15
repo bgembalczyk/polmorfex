@@ -284,10 +284,17 @@ def _assert_deferred_rows(
     ambig_rows: dict[tuple[str, str], list[str]],
 ) -> None:
     assert ("dołeczek", "dołek") not in deriv_rows
-    assert ("badany", "badać") not in ambig_rows
     assert ("bednarski", "bednarz") not in deriv_rows
     assert ambig_rows[("bicie", "bić")] == [
         "cie",
+        "suffix",
+        "V",
+        "N",
+        "sgjp",
+        "morphynet",
+    ]
+    assert ambig_rows[("badany", "badać")] == [
+        "any",
         "suffix",
         "V",
         "N",
@@ -301,15 +308,6 @@ def _assert_deferred_rows(
         "N",
         "N",
         "",
-        "morphynet",
-    ]
-    assert pos_rows[("badany", "badać")] == [
-        "ambiguous",
-        "any",
-        "suffix",
-        "V",
-        "N,U",
-        "sgjp",
         "morphynet",
     ]
     assert pos_rows[("bednarski", "bednarz")] == [
@@ -665,7 +663,10 @@ def test_partition_relations_cautiously_resolves_morpheme_conflicts() -> None:
     assert part.derivations[("przyznanie", "przyznać")][1] == {
         DerivMeta("anie", "suffix", "V", "N")
     }
-    assert [row.pair for row in part.deferred_pos] == [("odesłać", "słać")]
+    assert part.derivations[("odesłać", "słać")][1] == {
+        DerivMeta("ode", "prefix", "V", "V")
+    }
+    assert part.deferred_pos == []
     assert sorted(row.pair for row in part.deferred_morph) == [
         ("chomiczy", "chomik"),
         ("mycie", "myć"),
@@ -789,7 +790,7 @@ def test_partition_relations_resolves_participle_gerund_chains() -> None:
         ("badany", "badać"): (
             int(SourceFlag.MORPHYNET),
             {
-                DerivMeta("any", "suffix", "V", "U"),
+                DerivMeta("any", "suffix", "V", "J"),
                 DerivMeta("any", "suffix", "V", "N"),
             },
         ),
@@ -856,3 +857,77 @@ def test_parse_tab_annotated_distinguishes_base_participle_gerund() -> None:
     assert not (by_form["bania"] & InflectionMeta.HAS_BASE_PARTICIPLE_GERUND)
     assert by_form["absorbujący"] & InflectionMeta.HAS_BASE_PARTICIPLE_GERUND
     assert not (by_form["jęta"] & InflectionMeta.HAS_BASE_PARTICIPLE_GERUND)
+
+
+def test_partition_relations_resolves_pos_conflicts_from_data() -> None:
+    """Resolve U-unknown POS and narrow conflicts via SGJP POS."""
+    rows = list(
+        parse_tab_annotated(
+            [
+                "bednarski\tbednarski\tadj:sg:nom:m1:pos\t\t",
+                "bednarskiego\tbednarski\tsubst:sg:gen:m1\tnazwisko\t",
+                "pobić\tpobić\tinf:perf\t\t",
+                "krewny\tkrewny\tadj:sg:nom:m1:pos\t\t",
+                "krewny\tkrewny\tsubst:sg:nom:m1\t\t",
+                "wiadomo\twiadomo\tpred\t\t",
+            ]
+        )
+    )
+    infl_meta: dict[tuple[str, str], int] = {}
+    for form, lemmas, meta in rows:
+        pair = (form, lemmas[0])
+        infl_meta[pair] = infl_meta.get(pair, 0) | meta
+
+    raw_deriv = {
+        ("dociec", "ciec"): (
+            1,
+            {
+                DerivMeta("do", "prefix", "U", "V"),
+                DerivMeta("do", "prefix", "V", "V"),
+            },
+        ),
+        ("bednarski", "bednarz"): (
+            1,
+            {
+                DerivMeta("ski", "suffix", "N", "J"),
+                DerivMeta("ski", "suffix", "N", "N"),
+            },
+        ),
+        ("pobić", "bić"): (
+            1,
+            {
+                DerivMeta("po", "prefix", "V", "N"),
+                DerivMeta("po", "prefix", "V", "V"),
+            },
+        ),
+        ("krewny", "krew"): (
+            1,
+            {
+                DerivMeta("ny", "suffix", "N", "J"),
+                DerivMeta("ny", "suffix", "N", "N"),
+            },
+        ),
+        ("wiadomo", "wiadomy"): (
+            1,
+            {
+                DerivMeta("o", "suffix", "J", "R"),
+                DerivMeta("o", "suffix", "J", "V"),
+            },
+        ),
+    }
+
+    part = partition_relations({}, raw_deriv, infl_meta)
+
+    assert part.derivations[("dociec", "ciec")][1] == {
+        DerivMeta("do", "prefix", "V", "V")
+    }
+    assert part.derivations[("bednarski", "bednarz")][1] == {
+        DerivMeta("ski", "suffix", "N", "J")
+    }
+    assert part.derivations[("pobić", "bić")][1] == {
+        DerivMeta("po", "prefix", "V", "V")
+    }
+    assert sorted(row.pair for row in part.deferred_pos) == [
+        ("krewny", "krew"),
+        ("wiadomo", "wiadomy"),
+    ]

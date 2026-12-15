@@ -589,6 +589,7 @@ irytacja	irytować	derivation	cja	suffix	stem_mismatch
 istryjczyk	istria	derivation	czyk	suffix	stem_mismatch
 izolacjonista	izolacja	derivation	ista	suffix	stem_mismatch
 iłżecka	iłża	derivation	cka	suffix	stem_mismatch
+iłżecki	iłża	derivation	cki	suffix	stem_mismatch
 jacusiowy	jacuś	derivation	owy	suffix	stem_mismatch
 jaglany	jagła	derivation	any	suffix	stem_mismatch
 jaglarz	jagła	derivation	arz	suffix	stem_mismatch
@@ -1703,6 +1704,7 @@ tahitanka	tahitańczyk	derivation	ka	suffix	stem_mismatch
 tajniaczek	tajniak	derivation	ek	suffix	stem_mismatch
 tanzańczyk	tanzania	derivation	czyk	suffix	stem_mismatch
 tarlak	tarło	derivation	ak	suffix	stem_mismatch
+tarnowski	tarnów	derivation	ski	suffix	stem_mismatch
 taryfiarz	taryfa	derivation	arz	suffix	stem_mismatch
 tchórzostwo	tchórz	derivation	stwo	suffix	stem_mismatch
 teksanka	teksańczyk	derivation	ka	suffix	stem_mismatch
@@ -2206,6 +2208,7 @@ uzdrawiający	uzdrawiać	ambiguous	ący	suffix	stem_mismatch
 uśmierzający	uśmierzać	ambiguous	ący	suffix	stem_mismatch
 walnięty	walnąć	ambiguous	ęty	suffix	stem_mismatch
 wampirzy	wampir	ambiguous	y	suffix	stem_mismatch
+wkurwiający	wkurwiać	ambiguous	ący	suffix	stem_mismatch
 wpadnięcie	wpaść	ambiguous	ęcie	suffix	stem_mismatch
 wsiąknięcie	wsiąknąć	ambiguous	ęcie	suffix	stem_mismatch
 wsparcie	wesprzeć	ambiguous	ie	suffix	stem_mismatch

@@ -30,6 +30,24 @@ _GER_TAG_MIN_PARTS = 3
 _PARTICIPLE_TAG_MIN_PARTS = 4
 _PARTICIPLE_GERUND_POS = frozenset({"ger", "pact", "ppas"})
 _NOMINAL_MODIFIER_POS = frozenset({"adj", "subst", "adv"})
+_COARSE_NOUN_POS = frozenset({"subst", "depr"})
+_COARSE_ADJ_POS = frozenset({"adj", "adja", "adjp", "adjc"})
+_COARSE_VERB_POS = frozenset(
+    {
+        "bedzie",
+        "fin",
+        "ger",
+        "imps",
+        "impt",
+        "inf",
+        "pact",
+        "pant",
+        "pcon",
+        "ppas",
+        "praet",
+        "winien",
+    }
+)
 
 
 class InflectionMeta(IntFlag):
@@ -44,6 +62,10 @@ class InflectionMeta(IntFlag):
     HAS_NON_PARTICIPLE_GERUND = 1 << 5
     HAS_NOMINAL_MODIFIER = 1 << 6
     HAS_BASE_PARTICIPLE_GERUND = 1 << 7
+    LEMMA_POS_N = 1 << 8
+    LEMMA_POS_J = 1 << 9
+    LEMMA_POS_R = 1 << 10
+    LEMMA_POS_V = 1 << 11
 
 
 def _is_base_participle_gerund_tag(parts: list[str]) -> bool:
@@ -83,6 +105,18 @@ def _tag_pos_meta(tag: str) -> InflectionMeta:
     return meta
 
 
+def _common_lemma_pos_flag(pos: str) -> InflectionMeta:
+    if pos in _COARSE_NOUN_POS:
+        return InflectionMeta.LEMMA_POS_N
+    if pos in _COARSE_ADJ_POS:
+        return InflectionMeta.LEMMA_POS_J
+    if pos == "adv":
+        return InflectionMeta.LEMMA_POS_R
+    if pos in _COARSE_VERB_POS:
+        return InflectionMeta.LEMMA_POS_V
+    return InflectionMeta.NONE
+
+
 def _tab_meta(parts: list[str]) -> int:
     tag = parts[_TAB_TAG_COL] if len(parts) > _TAB_TAG_COL else ""
     meta = _tag_pos_meta(tag)
@@ -93,6 +127,7 @@ def _tab_meta(parts: list[str]) -> int:
     )
     if not sem or "nazwa_pospolita" in sem.split("|"):
         meta |= InflectionMeta.HAS_COMMON
+        meta |= _common_lemma_pos_flag(tag.split(":", 1)[0])
     else:
         meta |= InflectionMeta.HAS_PROPER
     return int(meta)

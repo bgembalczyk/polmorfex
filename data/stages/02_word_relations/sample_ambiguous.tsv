@@ -376,6 +376,7 @@ korzeniowo	korzeniowy	o	suffix	J	R	polimorf,sgjp	morphynet
 kołatek	kołatka	ek	suffix	N	N	polimorf,sgjp	morphynet
 kołysany	kołysać	any	suffix	V	J	nkjp1m,polimorf,sgjp	morphynet
 końcowo	końcowy	o	suffix	J	R	polimorf,sgjp	morphynet
+kościelna	kościelny	a	suffix	J	N	nkjp1m,polimorf,sgjp	morphynet
 kpienie	kpić	enie	suffix	V	N	polimorf,sgjp	morphynet
 kremowo	kremowy	o	suffix	J	R	polimorf,sgjp	morphynet
 kreowanie	kreować	anie	suffix	V	N	nkjp1m,polimorf,sgjp	morphynet
@@ -432,6 +433,7 @@ martwo	martwy	o	suffix	J	R	polimorf,sgjp	morphynet
 masturbowanie	masturbować	anie	suffix	V	N	polimorf,sgjp	morphynet
 matowienie	matowieć	enie	suffix	V	N	polimorf,sgjp	morphynet
 mazurzenie	mazurzyć	enie	suffix	V	N	polimorf,sgjp	morphynet
+mało	mały	o	suffix	J	R	polimorf,sgjp	morphynet
 małpowanie	małpować	anie	suffix	V	N	polimorf,sgjp	morphynet
 mdlenie	mdleć	enie	suffix	V	N	polimorf,sgjp	morphynet
 mejlowo	mejlowy	o	suffix	J	R	polimorf,sgjp	morphynet
@@ -468,6 +470,7 @@ męczący	męczyć	ący	suffix	V	J	nkjp1m,polimorf,sgjp	morphynet
 mżysto	mżysty	o	suffix	J	R	polimorf,sgjp	morphynet
 nabycie	nabyć	ie	suffix	V	N	nkjp1m,polimorf,sgjp	morphynet
 nabywanie	nabywać	anie	suffix	V	N	nkjp1m,polimorf,sgjp	morphynet
+nacechowany	nacechować	any	suffix	V	J	polimorf,sgjp	morphynet
 nadfioletowo	nadfioletowy	o	suffix	J	R	polimorf,sgjp	morphynet
 nadpicie	nadpić	ie	suffix	V	N	polimorf,sgjp	morphynet
 nadrabianie	nadrabiać	anie	suffix	V	N	polimorf,sgjp	morphynet
@@ -1145,6 +1148,7 @@ wilgotno	wilgotny	o	suffix	J	R	polimorf,sgjp	morphynet
 winszowanie	winszować	anie	suffix	V	N	polimorf,sgjp	morphynet
 witanie	witać	anie	suffix	V	N	polimorf,sgjp	morphynet
 wiwatowanie	wiwatować	anie	suffix	V	N	polimorf,sgjp	morphynet
+wkurwiający	wkurwiać	ący	suffix	V	J	polimorf,sgjp	morphynet
 wkurzenie	wkurzyć	enie	suffix	V	N	polimorf,sgjp	morphynet
 wlewanie	wlewać	anie	suffix	V	N	polimorf,sgjp	morphynet
 wojciechów	wojciech	ów	suffix	N	N	polimorf,sgjp	morphynet
@@ -1397,6 +1401,7 @@ zjarany	zjarać	any	suffix	V	J	polimorf,sgjp	morphynet
 zjazdowo	zjazdowy	o	suffix	J	R	polimorf,sgjp	morphynet
 zjebany	zjebać	any	suffix	V	J	polimorf,sgjp	morphynet
 zjednanie	zjednać	anie	suffix	V	N	polimorf,sgjp	morphynet
+zjełczały	zjełczeć	ały	suffix	V	J	polimorf,sgjp	morphynet
 zlikwidowanie	zlikwidować	anie	suffix	V	N	nkjp1m,polimorf,sgjp	morphynet
 zlustrowanie	zlustrować	anie	suffix	V	N	nkjp1m,polimorf,sgjp	morphynet
 zmarła	zmarły	a	suffix	N	N	nkjp1m,polimorf,sgjp	morphynet

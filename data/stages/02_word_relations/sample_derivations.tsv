@@ -1134,6 +1134,7 @@ nienażarty	nażarty	nie	prefix	J	J	morphynet
 nieodpartość	nieodparty	ość	suffix	J	N	morphynet
 nieodpłatny	odpłatny	nie	prefix	J	J	morphynet
 nieodzownie	nieodzowny	ie	suffix	J	R	morphynet
+nieopisany	opisany	nie	prefix	J	J	morphynet
 nieoświecanie	oświecanie	nie	prefix	N	N	morphynet
 niepestkowanie	pestkowanie	nie	prefix	N	N	morphynet
 niepodfruwanie	podfruwanie	nie	prefix	N	N	morphynet
@@ -1620,6 +1621,7 @@ przymiotnik	przymiotny	ik	suffix	J	N	morphynet
 przymusowy	przymus	owy	suffix	N	J	morphynet
 przypadać	padać	przy	prefix	V	V	morphynet
 przypiekać	przypiec	ać	suffix	V	V	morphynet
+przypisać	pisać	przy	prefix	V	V	morphynet
 przyprasować	prasować	przy	prefix	V	V	morphynet
 przyprawnik	przyprawa	nik	suffix	N	N	morphynet
 przyprawowy	przyprawa	owy	suffix	N	J	morphynet
@@ -1777,6 +1779,7 @@ schłostać	chłostać	s	prefix	V	V	morphynet
 scjentologiczny	scjentologia	iczny	suffix	N	J	morphynet
 scrollowanie	scrollować	anie	suffix	V	N	morphynet
 scyzoryk	scyzor	yk	suffix	N	N	morphynet
+sczepiać	czepiać	s	prefix	V	V	morphynet
 sebastianowo	sebastianowy	o	suffix	J	N	morphynet
 sejsmograficzny	sejsmografia	iczny	suffix	N	J	morphynet
 sekrecik	sekret	ik	suffix	N	N	morphynet
@@ -2284,6 +2287,7 @@ zachowawczy	zachować	czy	suffix	V	J	morphynet
 zaciszny	zacisze	ny	suffix	N	J	morphynet
 zacofanie	zacofany	ie	suffix	J	N	morphynet
 zaczarować	czarować	za	prefix	V	V	morphynet
+zaczepiać	czepiać	za	prefix	V	V	morphynet
 zaczepienie	zaczepiać	enie	suffix	V	N	morphynet
 zadaniowy	zadanie	owy	suffix	N	J	morphynet
 zadarcie	darcie	za	prefix	N	N	morphynet

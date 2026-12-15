@@ -10,6 +10,12 @@ from polmorfex.stages.source_flags import SourceFlag
 
 type Pair = tuple[str, str]
 _POLISH_VOWELS = frozenset("aąeęioóuy")
+_LEMMA_POS_FLAGS: tuple[tuple[InflectionMeta, str], ...] = (
+    (InflectionMeta.LEMMA_POS_N, "N"),
+    (InflectionMeta.LEMMA_POS_J, "J"),
+    (InflectionMeta.LEMMA_POS_R, "R"),
+    (InflectionMeta.LEMMA_POS_V, "V"),
+)
 
 
 class DerivMeta(NamedTuple):
@@ -166,6 +172,59 @@ def _has_conflicting_pos(metas: set[DerivMeta]) -> bool:
     return len(source_poses) > 1 or len(target_poses) > 1
 
 
+def _collect_common_lemma_pos(
+    meta_by_pair: dict[Pair, int],
+    needed: set[str],
+) -> dict[str, set[str]]:
+    if not needed or not meta_by_pair:
+        return {}
+    masks: dict[str, int] = {}
+    for (_, lemma), meta in meta_by_pair.items():
+        if lemma in needed:
+            masks[lemma] = masks.get(lemma, 0) | meta
+    return {
+        lemma: {code for flag, code in _LEMMA_POS_FLAGS if mask & flag}
+        for lemma, mask in masks.items()
+    }
+
+
+def _narrow_pos_values(
+    values: set[str],
+    dict_pos: set[str],
+) -> set[str]:
+    narrowed = values - {"U"} if len(values) > 1 else values
+    if len(narrowed) > 1 and dict_pos:
+        matched = narrowed & dict_pos
+        if len(matched) == 1:
+            return matched
+    return narrowed
+
+
+def _resolve_pos_conflict(
+    pair: Pair,
+    metas: set[DerivMeta],
+    lemma_pos: dict[str, set[str]],
+) -> set[DerivMeta]:
+    """Narrow conflicting POS via MorphyNet U-drop and SGJP POS."""
+    word, base = pair
+    source_poses = _narrow_pos_values(
+        {meta.source_pos for meta in metas},
+        lemma_pos.get(base, set()),
+    )
+    target_poses = _narrow_pos_values(
+        {meta.target_pos for meta in metas},
+        lemma_pos.get(word, set()),
+    )
+    if len(source_poses) != 1 or len(target_poses) != 1:
+        return metas
+    source_pos = next(iter(source_poses))
+    target_pos = next(iter(target_poses))
+    return {
+        DerivMeta(meta.morpheme, meta.affix_type, source_pos, target_pos)
+        for meta in metas
+    }
+
+
 def is_proper_name_only(meta: int) -> bool:
     """Return True if Morfeusz only tagged this pair as proper name."""
     return bool(meta & InflectionMeta.HAS_PROPER) and not bool(
@@ -257,6 +316,7 @@ def _partition_derivations(
     clean_infl: dict[Pair, int],
     raw_deriv: dict[Pair, tuple[int, set[DerivMeta]]],
     overlap: set[Pair],
+    meta_by_pair: dict[Pair, int],
 ) -> tuple[
     dict[Pair, tuple[int, set[DerivMeta]]],
     dict[Pair, tuple[int, int, set[DerivMeta]]],
@@ -268,6 +328,8 @@ def _partition_derivations(
     deferred_morph: list[DeferredRow] = []
     deferred_pos: list[DeferredRow] = []
 
+    resolved_morph: list[tuple[Pair, str, int, int, set[DerivMeta]]] = []
+    pos_conflict_lemmas: set[str] = set()
     for pair, (deriv_mask, raw_metas) in raw_deriv.items():
         origin = "ambiguous" if pair in overlap else "derivations"
         infl_mask = clean_infl[pair] if pair in overlap else 0
@@ -280,7 +342,19 @@ def _partition_derivations(
             deferred_morph.append(
                 DeferredRow(pair, origin, infl_mask, deriv_mask, metas)
             )
-        elif _has_conflicting_pos(metas):
+            continue
+        if _has_conflicting_pos(metas):
+            pos_conflict_lemmas.update(pair)
+        resolved_morph.append((pair, origin, infl_mask, deriv_mask, metas))
+
+    lemma_pos = _collect_common_lemma_pos(meta_by_pair, pos_conflict_lemmas)
+    for pair, origin, infl_mask, deriv_mask, raw_metas in resolved_morph:
+        metas = (
+            _resolve_pos_conflict(pair, raw_metas, lemma_pos)
+            if _has_conflicting_pos(raw_metas)
+            else raw_metas
+        )
+        if _has_conflicting_pos(metas):
             deferred_pos.append(
                 DeferredRow(pair, origin, infl_mask, deriv_mask, metas)
             )
@@ -390,7 +464,7 @@ def partition_relations(
             only_infl[pair] = mask
 
     only_deriv, ambiguous, deferred_morph, deferred_pos = (
-        _partition_derivations(clean_infl, raw_deriv, overlap)
+        _partition_derivations(clean_infl, raw_deriv, overlap, meta_by_pair)
     )
 
     active_links = set(only_infl) | set(only_deriv) | set(ambiguous)
