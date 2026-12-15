@@ -21,7 +21,7 @@ from polmorfex.stages.stage03a_segmentation import (
     Stage03aOptions,
     build_stage03a,
 )
-from polmorfex.stages.stage03b_expansion import (
+from polmorfex.stages.stage03b_words import (
     Stage03bOptions,
     build_stage03b,
 )

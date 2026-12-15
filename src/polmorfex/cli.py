@@ -44,10 +44,10 @@ from polmorfex.stages.stage03a_segmentation import (
     Stage03aOptions,
     build_stage03a,
 )
-from polmorfex.stages.stage03b_expansion import (
+from polmorfex.stages.stage03b_words import (
     DEFAULT_OUTPUT_DIR as STAGE03B_OUTPUT_DIR,
 )
-from polmorfex.stages.stage03b_expansion import (
+from polmorfex.stages.stage03b_words import (
     Stage03bOptions,
     build_stage03b,
 )
@@ -175,10 +175,8 @@ def _cmd_stage03b(args: argparse.Namespace) -> None:
     )
     sys.stdout.write(
         f"stage03b complete in {result.elapsed_seconds:.2f}s:\n"
-        f"  words:         {result.words}\n"
-        f"  expanded:      {result.expanded}\n"
-        f"  cuts per word: {result.cuts_per_word}\n"
-        f"  -> {result.output_dir}\n"
+        f"  words: {result.words}\n"
+        f"  -> {result.words_path}\n"
         f"Summary -> {result.summary_path}\n"
     )
 
@@ -398,7 +396,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
     stage03b = subparsers.add_parser(
         "stage03b",
-        help="Split further the stems that are split words.",
+        help="List the words split in Stage 03a.",
         epilog=_PATHS_NOTE,
     )
     stage03b.set_defaults(handler=_cmd_stage03b)

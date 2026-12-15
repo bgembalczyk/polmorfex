@@ -1,0 +1,17 @@
+stage: 03b_words
+description: Words listed in the Stage 03a prefix and suffix segmentation tables.
+words: 50364
+words_per_table:
+  prefix_segmentations.tsv: 4532
+  suffix_segmentations.tsv: 45832
+tables:
+  words:
+    path: words.tsv
+    rows: 50364
+    sha256: a1387632586d1ffd61d4ae97599dc068e65692faca7906dae0dbb6b97e49686c
+    columns:
+    - word
+    sample_file:
+      path: sample_words.tsv
+      rows: 5104
+      sha256: 87743cfd6fd0eead3fbba1f3ec6dbf318eb95e1c980feae81cf98086e2984053

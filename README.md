@@ -72,20 +72,10 @@ czyszczenia także `removed/<reguła>.tsv`).
     ([plik](data/stages/03a_segmentations/deferred/several_cuts.tsv)),
   - `deferred/alternations.tsv` — pary z obocznościami lub niezgodnym afiksem
     (kolumna `reason`).
-- **Etap 03b — dalsze cięcie tematów
-  (`data/stages/03b_expanded_segmentations/`)**: jeśli temat z etapu 3a sam
-  ma tam rozkład, jest on podstawiany, także wielokrotnie (`ręcznik+owy`
-  staje się `ręcz+nik+owy`). Po tematach cięte są tak samo
-  przedrostki, które są słowami listy przedrostkowej 3a (`po+nad`), i
-  przyrostki, które są słowami listy przyrostkowej (`an+ka`); obie części
-  zachowują typ. Jedna lista `segmentations.tsv` dla słów z
-  obu list 3a: słowo, kolejne rozkłady (`split_N`, po jednym cięciu więcej:
-  kolejność taka, by każde cięcie odcinało jak najdłuższy fragment:
-  `ameryk+anka`, `ameryk+an+ka`), a potem pary (`morph_N`, `type_N`) od lewej; typ to
-  `stem` (temat), `prefix` (odcięty przed tematem) albo `suffix` (odcięty za
-  tematem). Próbka:
-  [`sample_segmentations.tsv`](data/stages/03b_expanded_segmentations/sample_segmentations.tsv).
-  Rozkłady odłożone w 3a nie są używane.
+- **Etap 03b — lista słów (`data/stages/03b_words/`)**: słowa z
+  `prefix_segmentations.tsv` i `suffix_segmentations.tsv` etapu 3a w jednej
+  posortowanej liście `words.tsv` (próbka
+  [`sample_words.tsv`](data/stages/03b_words/sample_words.tsv)).
 
 ```sh
 uv run polmorfex stage01
