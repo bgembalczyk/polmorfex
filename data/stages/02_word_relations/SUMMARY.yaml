@@ -46,8 +46,8 @@ tables:
     path: identity_forms.tsv
     storage: local
     rows: 386171
-    isolated_without_other_relations: 22734
-    also_in_relations: 363437
+    isolated_without_other_relations: 22721
+    also_in_relations: 363450
     bytes: 8616686
     sha256: cbdcc31b6a41715c1f66b8aa74c27fafa88be2c9eece352180e365a68ef7ac76
     columns:
@@ -268,6 +268,39 @@ deferred:
       rows: 296
       bytes: 11673
       sha256: 6cfc757ba10a3dfde8515b47c3015ffb8a6d2cb8678b8db925a99d5d3176e41d
+  - name: polimorf_only_conflict
+    description: PoliMorf-only inflectional pairs conflicting with SGJP on the same
+      word, set aside for later review.
+    storage: local
+    file: deferred/polimorf_only_conflict.tsv
+    columns:
+    - word
+    - base_lemma
+    - in_metamorphosis
+    - in_sgjp
+    - in_polimorf
+    - in_nkjp1m
+    - source_count
+    deferred_count: 6962
+    unique_words: 6934
+    bytes: 232932
+    sha256: 3c1e1216d3ead1ed0f1d2990987e5e3dd64c5d5acd65e1c2e08d3824b03523e5
+    per_source:
+      unisegments_metamorphosis: 0
+      sgjp: 0
+      polimorf: 6962
+      nkjp1m: 0
+    sample_file:
+      path: deferred/sample_polimorf_only_conflict.tsv
+      storage: git
+      selection: blake2b(word + tab + base_lemma) % 25 == 0
+      columns:
+      - word
+      - base_lemma
+      - sources
+      rows: 308
+      bytes: 10145
+      sha256: 3c7ac0d78c979913c71c2c8d6b8ff6298f1cb85e5b9fb905b2210d533a99a175
 linguistic:
   rules:
   - name: conflicting_morphemes
@@ -393,13 +426,6 @@ filtering:
     file: removed/nkjp1m_only_conflict.tsv
     written_rows: 151
     truncated: false
-  - name: polimorf_only_conflict
-    description: Exclude PoliMorf-only inflectional pairs conflicting with SGJP on
-      the same word.
-    removed_count: 6962
-    file: removed/polimorf_only_conflict.tsv
-    written_rows: 5000
-    truncated: true
   - name: participle_gerund_shortcut
     description: Exclude direct verb->form participle/gerund shortcuts when an unambiguous
       intermediate lemma exists in Stage 02.

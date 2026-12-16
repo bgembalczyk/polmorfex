@@ -281,9 +281,9 @@ class PartitionedRelations:
     deferred_archaic_infl: dict[Pair, int]
     deferred_dialect_infl: dict[Pair, int]
     deferred_rare_infl: dict[Pair, int]
+    deferred_polimorf_conflicts: dict[Pair, int]
     deferred_multi_lemma_infl: dict[Pair, int]
     removed_nkjp_conflicts: dict[Pair, int]
-    removed_polimorf_conflicts: dict[Pair, int]
     removed_participle_gerund_shortcuts: dict[Pair, int]
 
 
@@ -571,9 +571,9 @@ def partition_relations(
         deferred_archaic_infl=qual.archaic,
         deferred_dialect_infl=qual.dialect,
         deferred_rare_infl=qual.rare,
+        deferred_polimorf_conflicts=removed_polimorf,
         deferred_multi_lemma_infl=multi_lemma_infl,
         removed_nkjp_conflicts=removed_nkjp,
-        removed_polimorf_conflicts=removed_polimorf,
         removed_participle_gerund_shortcuts=removed_shortcuts,
     )
 
@@ -586,6 +586,7 @@ def collect_related_words(part: PartitionedRelations) -> set[str]:
         part.deferred_archaic_infl,
         part.deferred_dialect_infl,
         part.deferred_rare_infl,
+        part.deferred_polimorf_conflicts,
         part.deferred_multi_lemma_infl,
         part.derivations,
         part.ambiguous,

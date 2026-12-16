@@ -342,6 +342,7 @@ def _assert_stage02_summary(
     assert deferred_rules[1]["deferred_count"] == counts["archaic"]
     assert deferred_rules[2]["deferred_count"] == counts["dialect"]
     assert deferred_rules[3]["deferred_count"] == counts["rare"]
+    assert deferred_rules[4]["deferred_count"] == counts["polimorf"]
     linguistic_rules = summary["linguistic"]["rules"]
     assert linguistic_rules[0]["rows"] == counts["morph"]
     assert linguistic_rules[1]["rows"] == counts["pos"]
@@ -499,6 +500,7 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
             "archaic": res_seq.deferred_archaic.rows,
             "dialect": res_seq.deferred_dialect.rows,
             "rare": res_seq.deferred_rare.rows,
+            "polimorf": res_seq.deferred_polimorf_conflicts.rows,
             "multi": len(multi_rows),
             "multi_words": len({word for word, _ in multi_rows}),
         },
@@ -724,7 +726,9 @@ def test_partition_relations_defers_proper_names_and_drops_conflicts() -> None:
         ("kota", "kot_nazwisko"),
     }
     assert set(part.removed_nkjp_conflicts) == {("acha", "aha")}
-    assert set(part.removed_polimorf_conflicts) == {("acetylowi", "acetylowy")}
+    assert set(part.deferred_polimorf_conflicts) == {
+        ("acetylowi", "acetylowy")
+    }
     assert set(part.inflections) == {
         ("kota", "kot"),
         ("acha", "achać"),

@@ -94,6 +94,7 @@ def test_stage_outputs_match_golden_hashes(
             archaic_sample_modulus=1,
             dialect_sample_modulus=1,
             rare_sample_modulus=1,
+            polimorf_conflict_sample_modulus=1,
             multi_lemma_sample_modulus=1,
             derivation_sample_modulus=1,
             ambiguous_sample_modulus=1,

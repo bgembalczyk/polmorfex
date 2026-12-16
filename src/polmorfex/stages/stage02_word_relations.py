@@ -50,6 +50,7 @@ DEFAULT_PROPER_NAME_MODULUS = 1500
 DEFAULT_ARCHAIC_MODULUS = 50
 DEFAULT_DIALECT_MODULUS = 5
 DEFAULT_RARE_MODULUS = 10
+DEFAULT_POLIMORF_CONFLICT_MODULUS = 25
 DEFAULT_MULTI_LEMMA_MODULUS = 150
 DEFAULT_DERIVATION_MODULUS = 20
 DEFAULT_AMBIGUOUS_MODULUS = 5
@@ -74,6 +75,7 @@ class Stage02Options:
     archaic_sample_modulus: int = DEFAULT_ARCHAIC_MODULUS
     dialect_sample_modulus: int = DEFAULT_DIALECT_MODULUS
     rare_sample_modulus: int = DEFAULT_RARE_MODULUS
+    polimorf_conflict_sample_modulus: int = DEFAULT_POLIMORF_CONFLICT_MODULUS
     multi_lemma_sample_modulus: int = DEFAULT_MULTI_LEMMA_MODULUS
     derivation_sample_modulus: int = DEFAULT_DERIVATION_MODULUS
     ambiguous_sample_modulus: int = DEFAULT_AMBIGUOUS_MODULUS
@@ -96,6 +98,7 @@ class Stage02Result:
     deferred_archaic: TableInfo
     deferred_dialect: TableInfo
     deferred_rare: TableInfo
+    deferred_polimorf_conflicts: TableInfo
     summary_path: Path
     removed_by_rule: dict[str, int]
     elapsed_seconds: float
@@ -283,14 +286,6 @@ def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
     )
     removed.append(
         RemovedRule(
-            "polimorf_only_conflict",
-            "Exclude PoliMorf-only inflectional pairs conflicting with SGJP "
-            "on the same word.",
-            sorted(part.removed_polimorf_conflicts.items()),
-        )
-    )
-    removed.append(
-        RemovedRule(
             "participle_gerund_shortcut",
             "Exclude direct verb->form participle/gerund shortcuts when an "
             "unambiguous intermediate lemma exists in Stage 02.",
@@ -327,6 +322,7 @@ def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
         deferred_archaic=written.deferred_archaic[0],
         deferred_dialect=written.deferred_dialect[0],
         deferred_rare=written.deferred_rare[0],
+        deferred_polimorf_conflicts=written.deferred_polimorf_conflicts[0],
         summary_path=summary_path,
         removed_by_rule=removed_by_rule,
         elapsed_seconds=round(time.perf_counter() - t0, 2),

@@ -384,6 +384,7 @@ class Written:
     deferred_archaic: tuple[TableInfo, dict[str, object]]
     deferred_dialect: tuple[TableInfo, dict[str, object]]
     deferred_rare: tuple[TableInfo, dict[str, object]]
+    deferred_polimorf_conflicts: tuple[TableInfo, dict[str, object]]
 
 
 def write_tables(opts: Stage02Options, part: PartitionedRelations) -> Written:
@@ -467,6 +468,16 @@ def write_tables(opts: Stage02Options, part: PartitionedRelations) -> Written:
             part.deferred_rare_infl,
             opts.rare_sample_modulus,
         ),
+        deferred_polimorf_conflicts=_write_queued_inflections_file(
+            deferred_dir,
+            "polimorf_only_conflict",
+            (
+                "PoliMorf-only inflectional pairs conflicting with SGJP on "
+                "the same word, set aside for later review."
+            ),
+            part.deferred_polimorf_conflicts,
+            opts.polimorf_conflict_sample_modulus,
+        ),
         inflections=_write_inflections_table(
             out, part.inflections, opts.inflection_sample_modulus
         ),
@@ -525,6 +536,7 @@ def write_summary(
                 written.deferred_archaic[1],
                 written.deferred_dialect[1],
                 written.deferred_rare[1],
+                written.deferred_polimorf_conflicts[1],
             ],
         },
         "linguistic": {
