@@ -19,9 +19,6 @@ _USAGE_ERROR = 2
     [
         ["stage01", "--workers", "-3"],
         ["stage01", "--workers", "0"],
-        ["graphs", "--top-paradigms", "-1"],
-        ["graphs", "--expand-multilevel", "-1"],
-        ["graphs", "--serve-only", "--port", "99999"],
     ],
 )
 def test_out_of_range_numbers_are_usage_errors(
@@ -40,7 +37,6 @@ def test_out_of_range_numbers_are_usage_errors(
     "command",
     [
         ["stage02", "--stage01-dir"],
-        ["graphs", "--stage02-dir"],
     ],
 )
 def test_missing_input_is_reported_without_traceback(
@@ -68,28 +64,10 @@ def test_non_integer_option_has_readable_error(
     assert "invalid integer: 'abc'" in capsys.readouterr().err
 
 
-def test_serve_and_serve_only_are_exclusive(
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    """The two serving modes cannot be combined."""
-    with pytest.raises(SystemExit):
-        main(["graphs", "--serve", "--serve-only"])
-
-    assert "not allowed with" in capsys.readouterr().err
-
-
-def test_package_is_runnable_and_light_to_import() -> None:
-    """``python -m`` works; sources need no graph libraries."""
+def test_package_is_runnable() -> None:
+    """``python -m polmorfex`` works."""
     subprocess.run(
         [sys.executable, "-m", "polmorfex", "--help"],
         check=True,
         capture_output=True,
     )
-    probe = "import sys, polmorfex.sources; print('networkx' in sys.modules)"
-    result = subprocess.run(  # noqa: S603
-        [sys.executable, "-c", probe],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-    assert result.stdout.strip() == "False"

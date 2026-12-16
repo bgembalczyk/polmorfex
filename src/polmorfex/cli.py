@@ -11,24 +11,12 @@ from polmorfex.stages.common import (
     DEFAULT_DOWNLOADS_DIR,
     DEFAULT_SOURCES_DIR,
 )
-from polmorfex.stages.graphs_server import (
-    DEFAULT_SERVE_HOST,
-    DEFAULT_SERVE_PORT,
-    create_graphs_server,
-)
 from polmorfex.stages.stage01_base_lemmas import (
     DEFAULT_OUTPUT_DIR as STAGE01_OUTPUT_DIR,
 )
 from polmorfex.stages.stage01_base_lemmas import (
     Stage01Options,
     build_stage01,
-)
-from polmorfex.stages.stage02_graphs import (
-    DEFAULT_EXPAND_MULTILEVEL,
-    DEFAULT_GRAPHS_DIR,
-    DEFAULT_TOP_PARADIGMS,
-    GraphBuildOptions,
-    build_stage02_graphs,
 )
 from polmorfex.stages.stage02_word_relations import (
     DEFAULT_OUTPUT_DIR as STAGE02_OUTPUT_DIR,
@@ -69,12 +57,6 @@ from polmorfex.stages.stage04_morphs import (
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    # argparse exposes no public name for the subparsers action.
-    type _Commands = argparse._SubParsersAction[  # noqa: SLF001
-        argparse.ArgumentParser
-    ]
-
-_MAX_PORT = 65535
 _PATHS_NOTE = "Default paths are relative to the current directory."
 
 
@@ -91,8 +73,6 @@ def _int_in_range(value: str, low: int, high: int | None = None) -> int:
 
 
 _positive_int = partial(_int_in_range, low=1)
-_non_negative_int = partial(_int_in_range, low=0)
-_port = partial(_int_in_range, low=0, high=_MAX_PORT)
 
 
 def _cmd_sync(args: argparse.Namespace) -> None:
@@ -268,51 +248,6 @@ def _cmd_stage04(args: argparse.Namespace) -> None:
     )
 
 
-def _serve_graphs(directory: Path, port: int) -> None:
-    with create_graphs_server(directory, port=port) as server:
-        url = f"http://{DEFAULT_SERVE_HOST}:{int(server.server_address[1])}"
-        sys.stdout.write(
-            f"Serving graphs from {directory.resolve()} at {url}/\n"
-            f"  derivations: {url}/derivations_graph.html\n"
-            f"  inflections: {url}/inflections_graph.html\n"
-            "Press Ctrl+C to stop.\n"
-        )
-        sys.stdout.flush()
-        try:
-            server.serve_forever()
-        except KeyboardInterrupt:
-            sys.stdout.write("\nStopped graph server.\n")
-
-
-def _cmd_graphs(args: argparse.Namespace) -> None:
-    if not args.serve_only:
-        result = build_stage02_graphs(
-            GraphBuildOptions(
-                stage02_dir=args.stage02_dir,
-                output_dir=args.output_dir,
-                expand_multilevel=args.expand_multilevel,
-                top_paradigms=args.top_paradigms,
-                focus_words=tuple(args.words),
-            )
-        )
-        sys.stdout.write(
-            f"graphs complete in {result.elapsed_seconds:.2f}s:\n"
-            f"  derivations ({result.derivations_nodes} nodes / "
-            f"{result.derivations_edges} edges / "
-            f"{result.derivations_families} families) -> "
-            f"{result.derivations_html}\n"
-            f"  inflections ({result.inflections_nodes} nodes / "
-            f"{result.inflections_edges} edges, "
-            f"{result.inflections_multilevel_total} multi-level total) -> "
-            f"{result.inflections_html}\n"
-        )
-    if args.serve or args.serve_only:
-        if not args.output_dir.is_dir():
-            msg = f"graphs directory not found: {args.output_dir}"
-            raise FileNotFoundError(msg)
-        _serve_graphs(args.output_dir, args.port)
-
-
 def _data_dirs_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument(
@@ -347,67 +282,6 @@ def _stage_parser(default_output: Path) -> argparse.ArgumentParser:
         help="Number of worker processes (defaults to all CPU cores).",
     )
     return parser
-
-
-def _add_graphs_command(subparsers: _Commands) -> None:
-    graphs = subparsers.add_parser(
-        "graphs",
-        help=(
-            "Export GPU-rendered WebGL directed graphs (rustworkx + "
-            "ipysigma / Sigma.js) for Stage 02 derivations and inflections. "
-            "Ambiguous and deferred pairs are not drawn."
-        ),
-        epilog=_PATHS_NOTE,
-    )
-    graphs.set_defaults(handler=_cmd_graphs)
-    graphs.add_argument(
-        "--stage02-dir",
-        type=Path,
-        default=STAGE02_OUTPUT_DIR,
-        help="Directory containing Stage 02 TSV tables.",
-    )
-    graphs.add_argument(
-        "--output-dir",
-        type=Path,
-        default=DEFAULT_GRAPHS_DIR,
-        help="Output directory for exported WebGL HTML graphs.",
-    )
-    graphs.add_argument(
-        "--expand-multilevel",
-        type=_non_negative_int,
-        default=DEFAULT_EXPAND_MULTILEVEL,
-        help="Number of top multi-level inflection components to expand.",
-    )
-    graphs.add_argument(
-        "--top-paradigms",
-        type=_non_negative_int,
-        default=DEFAULT_TOP_PARADIGMS,
-        help="Number of largest standalone paradigms to include.",
-    )
-    graphs.add_argument(
-        "--word",
-        action="append",
-        dest="words",
-        default=[],
-        help="Ensure this word is expanded and highlighted on open.",
-    )
-    serve = graphs.add_mutually_exclusive_group()
-    serve.add_argument(
-        "--serve",
-        action="store_true",
-        help="Start a local HTTP server after generating HTML graphs.",
-    )
-    serve.add_argument(
-        "--serve-only",
-        action="store_true",
-        help="Serve existing HTML graphs from --output-dir without rebuild.",
-    )
-    graphs.add_argument(
-        "--port",
-        type=_port,
-        default=DEFAULT_SERVE_PORT,
-        help="Localhost HTTP port used with --serve or --serve-only.",
-    )
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -597,7 +471,6 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Output directory for stage artifacts.",
     )
 
-    _add_graphs_command(subparsers)
     return parser
 
 

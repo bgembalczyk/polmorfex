@@ -18,7 +18,6 @@ data/stages/*/deferred/archaic_inflections.tsv
 data/stages/*/deferred/dialect_inflections.tsv
 data/stages/*/deferred/rare_inflections.tsv
 data/stages/*/deferred/polimorf_only_conflict.tsv
-data/stages/*/graphs/*.html
 data/stages/*/segmentations.tsv
 data/stages/*/prefix_segmentations.tsv
 data/stages/*/suffix_segmentations.tsv

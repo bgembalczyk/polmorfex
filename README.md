@@ -87,17 +87,7 @@ uv run polmorfex stage01
 uv run polmorfex stage02
 uv run polmorfex stage03a
 uv run polmorfex stage03b
-uv run polmorfex graphs --serve
 ```
-
-Polecenie `polmorfex graphs` eksportuje pełnoekranowe, akcelerowane GPU (WebGL)
-**grafy skierowane** w **rustworkx + ipysigma (Sigma.js)** do samodzielnych
-plików HTML w `data/stages/02_word_relations/graphs/` (z wyszukiwarką słów,
-klikalną legendą, panelem inspektora i strzałkami kierunkowymi; opcjonalnie
-`--word <słowo>` wyróżnia wybrany wyraz). Flagi `--serve` (po wygenerowaniu)
-i `--serve-only` (bez ponownego budowania, domyślny port `--port 8000`)
-udostępniają pliki po `http://127.0.0.1:8000/`, co omija blokadę protokołu
-`file://` w przeglądarkach działających w sandboxie (np. Flatpak).
 
 ## Pre-commit (obowiązkowy)
 
