@@ -242,16 +242,37 @@ def format_source_mask(mask: int) -> str:
     return _MASK_TO_STR[mask]
 
 
+@dataclass(frozen=True, slots=True)
+class Stage03aSplits:
+    """Active Stage 03a segmentation maps for span construction."""
+
+    prefix: dict[str, str]
+    suffix: dict[str, str]
+    prefix_suffix: dict[str, str]
+
+
 def build_lemma_spans(
     word: str,
-    prefix_03a: dict[str, str],
-    suffix_03a: dict[str, str],
+    splits_03a: Stage03aSplits,
     compounds_03b: dict[str, tuple[str, str, str]],
 ) -> tuple[TypedSpan, ...]:
     """Build character-level typed spans for a Stage 03a/03b word."""
     if word in compounds_03b:
-        return _compound_spans(compounds_03b[word], suffix_03a.get(word))
-    pref_morphs = prefix_03a.get(word)
+        return _compound_spans(
+            compounds_03b[word],
+            _suffix_cut_for_word(word, splits_03a),
+        )
+    ps_morphs = splits_03a.prefix_suffix.get(word)
+    if ps_morphs is not None:
+        pref_part, stem_part, suff_part = ps_morphs.split(SEPARATOR)
+        p_end = len(pref_part)
+        s_start = p_end + len(stem_part)
+        return (
+            TypedSpan(0, p_end, "prefix", pref_part),
+            TypedSpan(p_end, s_start, "stem"),
+            TypedSpan(s_start, len(word), "suffix", suff_part),
+        )
+    pref_morphs = splits_03a.prefix.get(word)
     if pref_morphs is not None:
         prefix_part, _ = pref_morphs.split(SEPARATOR, 1)
         cut = len(prefix_part)
@@ -259,7 +280,7 @@ def build_lemma_spans(
             TypedSpan(0, cut, "prefix", prefix_part),
             TypedSpan(cut, len(word), "stem"),
         )
-    suff_morphs = suffix_03a.get(word)
+    suff_morphs = splits_03a.suffix.get(word)
     if suff_morphs is not None:
         stem_part, suffix_part = suff_morphs.split(SEPARATOR, 1)
         cut = len(stem_part)
@@ -270,9 +291,24 @@ def build_lemma_spans(
     return (TypedSpan(0, len(word), "stem"),)
 
 
+def _suffix_cut_for_word(
+    word: str,
+    splits_03a: Stage03aSplits,
+) -> tuple[int, str] | None:
+    suff_morphs = splits_03a.suffix.get(word)
+    if suff_morphs is not None:
+        stem_part, suffix_part = suff_morphs.split(SEPARATOR, 1)
+        return len(stem_part), suffix_part
+    ps_morphs = splits_03a.prefix_suffix.get(word)
+    if ps_morphs is not None:
+        pref_part, stem_part, suffix_part = ps_morphs.split(SEPARATOR)
+        return len(pref_part) + len(stem_part), suffix_part
+    return None
+
+
 def _compound_spans(
     compound: tuple[str, str, str],
-    suff_morphs: str | None,
+    suffix_cut: tuple[int, str] | None,
 ) -> tuple[TypedSpan, ...]:
     before, chain, after = compound
     spans: list[TypedSpan] = []
@@ -286,9 +322,8 @@ def _compound_spans(
         pos += len(part)
     if after:
         spans.append(TypedSpan(pos, pos + len(after), "suffix", after))
-    if suff_morphs is not None:
-        stem_part, suffix_part = suff_morphs.split(SEPARATOR, 1)
-        cut = len(stem_part)
+    if suffix_cut is not None:
+        cut, suffix_part = suffix_cut
         refined: list[TypedSpan] = []
         for span in spans:
             if span.start < cut < span.end:
@@ -515,11 +550,18 @@ _INFL_SOURCES = frozenset(
         "03c_inflection",
         "03c_propagated_prefix",
         "03c_propagated_suffix",
+        "03c_propagated_prefix_suffix",
         "03c_propagated_compound",
     }
 )
 _DERIV_ONLY_SOURCES = frozenset(
-    {"03b_compound", "03a_prefix", "03a_suffix", "03a_no_cut"}
+    {
+        "03b_compound",
+        "03a_prefix",
+        "03a_suffix",
+        "03a_prefix_suffix",
+        "03a_no_cut",
+    }
 )
 
 

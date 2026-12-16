@@ -50,7 +50,7 @@ def test_segment_combines_cuts() -> None:
 
 
 def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
-    """Alternations go to their own list, not into the splits."""
+    """Route direct, prefix+suffix, deferred, and linguistic cuts."""
     stage02 = tmp_path / "stage02"
     stage02.mkdir()
     derivation_header = "word\tbase_lemma\tmorpheme\taffix_type\n"
@@ -58,18 +58,28 @@ def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
         derivation_header
         + "aaronita\taaron\tita\tsuffix\n"
         + "abadanka\tabadańczyk\tka\tsuffix\n"
-        + "przebiec\tbiec\tprze\tprefix\n",
+        + "przebiec\tbiec\tprze\tprefix\n"
+        # Group 1: direct suffix + base_end -> direct suffix wins
+        + "stereotypowy\tstereotyp\towy\tsuffix\n"
+        + "stereotypowo\tstereotypowy\to\tsuffix\n"
+        # Group 2: direct prefix + suffix -> prefix_suffix table
+        + "bezczynność\tczynność\tbez\tprefix\n"
+        + "bezczynność\tbezczynny\tość\tsuffix\n"
+        # Group 3: 2 direct suffixes -> deferred/several_cuts.tsv
+        + "barwnik\tbarwa\tnik\tsuffix\n"
+        + "barwnik\tbarwny\tik\tsuffix\n"
+        # Group 4: 0 direct + >=2 base_end -> linguistic/ambiguous_cuts
+        + "decha\tdeska\tcha\tsuffix\n"
+        + "deseczka\tdeska\teczka\tsuffix\n"
+        # Group 5: 2 direct prefixes -> linguistic/ambiguous_cuts
+        + "podrobić\tdrobić\tpo\tprefix\n"
+        + "podrobić\trobić\tpod\tprefix\n",
         encoding="utf-8",
     )
     (stage02 / "ambiguous.tsv").write_text(
         derivation_header + "abdykowanie\tabdykować\tanie\tsuffix\n",
         encoding="utf-8",
     )
-    with (stage02 / "derivations.tsv").open("a", encoding="utf-8") as handle:
-        handle.write(
-            "stereotypowy\tstereotyp\towy\tsuffix\n"
-            "stereotypowo\tstereotypowy\to\tsuffix\n"
-        )
 
     result = build_stage03a(
         Stage03aOptions(stage02_dir=stage02, output_dir=tmp_path / "out")
@@ -86,19 +96,39 @@ def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
         "aaronita\taaron+ita",
         "abdykowanie\tabdykow+anie",
         "abdykować\tabdykow+ać",
+        "barwa\tbarw+a",
+        "barwny\tbarwn+y",
+        "bezczynny\tbezczynn+y",
+        "decha\tde+cha",
+        "deseczka\tdes+eczka",
         "stereotypowo\tstereotypow+o",
+        "stereotypowy\tstereotyp+owy",
+    ]
+    prefix_suffix = result.prefix_suffix_path.read_text(encoding="utf-8")
+    assert prefix_suffix.splitlines() == [
+        "word\tmorphs",
+        "bezczynność\tbez+czynn+ość",
     ]
     uncut = tmp_path / "out" / "no_cut.tsv"
     assert uncut.read_text(encoding="utf-8").splitlines() == [
         "word",
         "aaron",
         "biec",
+        "czynność",
+        "drobić",
+        "robić",
         "stereotyp",
     ]
     several = tmp_path / "out" / "deferred" / "several_cuts.tsv"
     assert several.read_text(encoding="utf-8").splitlines() == [
         "word\tmorphs",
-        "stereotypowy\tstereotyp+ow+y",
+        "barwnik\tbarw+n+ik",
+    ]
+    ambiguous = tmp_path / "out" / "linguistic" / "ambiguous_cuts.tsv"
+    assert ambiguous.read_text(encoding="utf-8").splitlines() == [
+        "word\tmorphs\treason",
+        "deska\tde+s+ka\tmultiple_base_cuts",
+        "podrobić\tpo+d+robić\tmultiple_prefix_cuts",
     ]
     lists = {
         name: (tmp_path / "out" / f"{name}.tsv")
@@ -106,11 +136,10 @@ def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
         .splitlines()[1:]
         for name in ("prefixes", "suffixes", "stems")
     }
-    assert lists == {
-        "prefixes": ["prze\t1"],
-        "suffixes": ["anie\t1", "ać\t1", "ita\t1", "o\t1"],
-        "stems": ["aaron\t1", "abdykow\t2", "biec\t1", "stereotypow\t1"],
-    }
+    assert lists["prefixes"] == ["bez\t1", "prze\t1"]
+    assert "owy\t1" in lists["suffixes"]
+    assert "ość\t1" in lists["suffixes"]
+    assert "czynn\t1" in lists["stems"]
     interfixes = tmp_path / "out" / "interfixes.tsv"
     assert interfixes.read_text(encoding="utf-8").splitlines() == [
         "interfix",
@@ -121,10 +150,15 @@ def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
         "0",
     ]
     assert result.segmented == {
-        "derivation": 4,
+        "derivation": 12,
         "ambiguous": 1,
     }
     assert result.linguistic == {"stem_mismatch": 1}
+    assert result.ambiguous_cuts == {
+        "multiple_base_cuts": 1,
+        "multiple_prefix_cuts": 1,
+    }
     alternations = tmp_path / "out" / "linguistic" / "alternations.tsv"
     assert "abadanka" in alternations.read_text(encoding="utf-8")
+    assert result.prefix_suffix_words == 1
     assert result.words_with_several_cuts == 1

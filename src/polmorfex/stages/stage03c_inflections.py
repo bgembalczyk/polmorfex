@@ -206,7 +206,11 @@ def _load_base_cuts(
 ) -> dict[str, set[int]]:
     """Combine morpheme boundaries from Stage 03a and Stage 03b."""
     cuts_by_word: defaultdict[str, set[int]] = defaultdict(set)
-    for filename in ("prefix_segmentations.tsv", "suffix_segmentations.tsv"):
+    for filename in (
+        "prefix_segmentations.tsv",
+        "suffix_segmentations.tsv",
+        "prefix_suffix_segmentations.tsv",
+    ):
         path = stage03a_dir / filename
         if not path.is_file():
             continue

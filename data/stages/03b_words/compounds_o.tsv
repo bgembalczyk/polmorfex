@@ -1,8 +1,13 @@
 word	before	chain	after	stems
+akcentologia		akcent+o+log	ia	2
+akcentologiczny		akcent+o+log	iczny	2
+akropolski		akr+o+polski		2
 aksonometria		akson+o+metr	ia	2
 aksonometrycznie		akson+o+metr	ycznie	2
+aksonometryczny		akson+o+metr	yczny	2
 aktotwórca		akt+o+twór	ca	2
 aktotwórczo		akt+o+twór	czo	2
+aktotwórczy		akt+o+twór	czy	2
 aktynolitowy		aktyn+o+lit	owy	2
 aktynometria		aktyn+o+metr	ia	2
 aktynometryczny		aktyn+o+metr	yczny	2
@@ -10,13 +15,16 @@ anarchokapitalizm		anarch+o+kapitalizm		2
 anarchokolektywizm		anarch+o+kolektywizm		2
 anarchokomunizm		anarch+o+komunizm		2
 anarchosyndykalista		anarch+o+syndyk	alista	2
-anatomopatologiczny		anatom+o+patolog	iczny	2
+anarchosyndykalizm		anarch+o+syndykalizm		2
+anatomopatologiczny		anatom+o+pat+o+log	iczny	3
 angloarabski		angl+o+arab	ski	2
 arsenopirytowy		arsen+o+piryt	owy	2
 asfaltobetonowy		asfalt+o+beton	owy	2
 autobiografia		aut+o+biograf	ia	2
 autobiograficznie		aut+o+biograf	icznie	2
 autobiograficzność		aut+o+biograf	iczność	2
+autobiograficzny		aut+o+biograf	iczny	2
+autobusik		aut+o+bus	ik	2
 autobusowy		aut+o+bus	owy	2
 autocenzura		aut+o+cenzura		2
 autodefenestracja		aut+o+defenestracja		2
@@ -25,9 +33,11 @@ autografia		aut+o+graf	ia	2
 autograficzny		aut+o+graf	iczny	2
 autografować		aut+o+graf	ować	2
 autokorelacja		aut+o+korelacja		2
+autokrytyczny		aut+o+krytyczny		2
 automatowy		aut+o+mat	owy	2
 automatycznie		aut+o+mat	ycznie	2
 automatyczność		aut+o+mat	yczność	2
+automatyczny		aut+o+mat	yczny	2
 automatyzm		aut+o+mat	yzm	2
 autoplagiat		aut+o+plagiat		2
 autoportret		aut+o+portret		2
@@ -39,6 +49,8 @@ autostopowy		aut+o+stop	owy	2
 autoszrot		aut+o+szrot		2
 bankomatowy		bank+o+mat	owy	2
 barograficzny		bar+o+graf	iczny	2
+barologia		bar+o+log	ia	2
+barologiczny		bar+o+log	iczny	2
 barometryczny		bar+o+metr	yczny	2
 bratobójca		brat+o+bój	ca	2
 bratobójstwo		brat+o+bój	stwo	2
@@ -48,7 +60,12 @@ carobójczy		car+o+bój	czy	2
 carobójstwo		car+o+bój	stwo	2
 celofanik		cel+o+fan	ik	2
 celofanowy		cel+o+fan	owy	2
+charakterologia		charakter+o+log	ia	2
+charakterologiczny		charakter+o+log	iczny	2
+chopinologia		chopin+o+log	ia	2
+chopinologiczny		chopin+o+log	iczny	2
 chromosfera		chrom+o+sfera		2
+chromosferyczny		chrom+o+sferyczny		2
 chromosomalny		chrom+o+som	alny	2
 chromosomowy		chrom+o+som	owy	2
 ciemnoczerwony		ciemn+o+czerwony		2
@@ -56,8 +73,14 @@ ciemnopopielaty		ciemn+o+popielaty		2
 ciemnozielony		ciemn+o+zielony		2
 ciemnożółty		ciemn+o+żółty		2
 cyklotronowy		cykl+o+tron	owy	2
+defektologia		defekt+o+log	ia	2
+defektologiczny		defekt+o+log	iczny	2
 defektoskopia		defekt+o+skop	ia	2
 defektoskopowy		defekt+o+skop	owy	2
+demonologia		demon+o+log	ia	2
+demonologiczny		demon+o+log	iczny	2
+dialektologia		dialekt+o+log	ia	2
+dialektologiczny		dialekt+o+log	iczny	2
 domofonik		dom+o+fon	ik	2
 dyskoteka		dysk+o+tek	a	2
 dyskotekowy		dysk+o+tek	owy	2
@@ -65,45 +88,83 @@ dziwożona		dziw+o+żona		2
 długopęd		dług+o+pęd		2
 długotrwały		dług+o+trwały		2
 długowieczny		dług+o+wieczny		2
+etruskologia		etrusk+o+log	ia	2
+etruskologiczny		etrusk+o+log	iczny	2
 euroamerykanin		eur+o+amerykan	in	2
 euroamerykanka		eur+o+amerykan	ka	2
+eurodeputowany		eur+o+deputowany		2
 eurodolarowy		eur+o+dolar	owy	2
 eurojenowy		eur+o+jen	owy	2
+europarlamentarzysta		eur+o+parlamentarzysta		2
 europoseł		eur+o+poseł		2
 eurowaluta		eur+o+waluta		2
+faktoringowy		fakt+o+ring	owy	2
+fenomenologia		fenomen+o+log	ia	2
+fenomenologicznie		fenomen+o+log	icznie	2
+fenomenologiczny		fenomen+o+log	iczny	2
 filmografia		film+o+graf	ia	2
 filmograficzny		film+o+graf	iczny	2
 fleksografia		fleks+o+graf	ia	2
 fleksograficzny		fleks+o+graf	iczny	2
 fonografia		fon+o+graf	ia	2
 fonograficzny		fon+o+graf	iczny	2
+fonologia		fon+o+log	ia	2
+fonologicznie		fon+o+log	icznie	2
+fonologiczność		fon+o+log	iczność	2
+fonologiczny		fon+o+log	iczny	2
 fonometria		fon+o+metr	ia	2
 fonometryczny		fon+o+metr	yczny	2
 gazociągowy		gaz+o+ciąg	owy	2
-genotypowy		gen+o+typ	owy	2
+genotypowy		gen+o+typowy		2
+gradologia		grad+o+log	ia	2
+gradologiczny		grad+o+log	iczny	2
+grafologia		graf+o+log	ia	2
+grafologicznie		graf+o+log	icznie	2
+grafologiczny		graf+o+log	iczny	2
 gramofonik		gram+o+fon	ik	2
 gramofonowy		gram+o+fon	owy	2
 głowocis		głow+o+cis		2
 głowotułów		głow+o+tułów		2
+herbologia		herb+o+log	ia	2
+herbologiczny		herb+o+log	iczny	2
+histopatologia	histo	pat+o+log	ia	2
+indologia		ind+o+log	ia	2
+islamofaszyzm		islam+o+faszyzm		2
 jasnobrzuchy		jasn+o+brzuch	y	2
-jasnobrązowy		jasn+o+brąz	owy	2
+jasnobrązowy		jasn+o+brązowy		2
 jasnoczerwony		jasn+o+czerwony		2
 jasnopopielaty		jasn+o+popielaty		2
-jasnoróżowy		jasn+o+róż	owy	2
+jasnoróżowy		jasn+o+różowy		2
 jasnoszary		jasn+o+szary		2
 jasnowidz		jasn+o+widz		2
 jasnozielony		jasn+o+zielony		2
 jasnożółty		jasn+o+żółty		2
 jednoaktowy		jedn+o+aktowy		2
+jednobarwny		jedn+o+barwny		2
 jednokolorowo		jedn+o+kolor	owo	2
+jednokolorowy		jedn+o+kolorowy		2
 jednolitość		jedn+o+lit	ość	2
+jednolity		jedn+o+lity		2
+jednopienny		jedn+o+pienny		2
+jednopiętrowy		jedn+o+piętrowy		2
+jednorodny		jedn+o+rodny		2
 jednoróg		jedn+o+róg		2
+jednoręczny		jedn+o+ręczny		2
 jednospójny		jedn+o+spójny		2
 jednośladowiec		jedn+o+ślad	owiec	2
 jednośladowy		jedn+o+ślad	owy	2
 jonosfera		jon+o+sfera		2
+jonosferyczny		jon+o+sferyczny		2
+józefologia		józef+o+log	ia	2
+józefologiczny		józef+o+log	iczny	2
+karpologia		karp+o+log	ia	2
+karpologiczny		karp+o+log	iczny	2
+klimatologia		klimat+o+log	ia	2
+klimatologiczny		klimat+o+log	iczny	2
 kolorofonik		kolor+o+fon	ik	2
 koszokopowy		kosz+o+kop	owy	2
+kosztorysować		koszt+o+rysować		2
+kosztorysowy		koszt+o+rys	owy	2
 krasomówca		kras+o+mówca		2
 krokodylek		krok+o+dyl	ek	2
 krokodyli		krok+o+dyl	i	2
@@ -125,18 +186,29 @@ kręgosłupowy		kręg+o+słup	owy	2
 kserografia		kser+o+graf	ia	2
 kserograficzny		kser+o+graf	iczny	2
 kserografować		kser+o+graf	ować	2
+kserokopia		kser+o+kopia		2
 kserosera		kser+o+sera		2
 kwiatostanowy		kwiat+o+stan	owy	2
 lasostepowy		las+o+step	owy	2
 leksykografia		leksyk+o+graf	ia	2
 leksykograficznie		leksyk+o+graf	icznie	2
+leksykograficzny		leksyk+o+graf	iczny	2
 leksykografka		leksyk+o+graf	ka	2
+leksykologia		leksyk+o+log	ia	2
+leksykologicznie		leksyk+o+log	icznie	2
+leksykologiczny		leksyk+o+log	iczny	2
+leworęczny		lew+o+ręczny		2
 listopadowa		list+o+pad	owa	2
 listopadowy		list+o+pad	owy	2
+litografia		lit+o+graf	ia	2
 litograficzny		lit+o+graf	iczny	2
 litografika		lit+o+graf	ika	2
 litografka		lit+o+graf	ka	2
+litologia		lit+o+log	ia	2
+litologiczny		lit+o+log	iczny	2
 litosfera		lit+o+sfera		2
+litosferyczny		lit+o+sferyczny		2
+logogramowy		log+o+gram	owy	2
 lokomotywa		lok+o+motyw	a	2
 lokomotywka		lok+o+motyw	ka	2
 lokomotywownia		lok+o+motyw	ownia	2
@@ -149,6 +221,11 @@ ludożerstwo		lud+o+żer	stwo	2
 małopolska		mał+o+polska		2
 meroplanktoniczny		mer+o+plankton	iczny	2
 metaloplastyka		metal+o+plastyk	a	2
+meteorologia		meteor+o+log	ia	2
+meteorologiczny		meteor+o+log	iczny	2
+metrologia		metr+o+log	ia	2
+metrologiczny		metr+o+log	iczny	2
+mikrobiologia		mikr+o+biolog	ia	2
 mikrobiologiczny		mikr+o+biolog	iczny	2
 mikrobiolożka		mikr+o+biolożka		2
 mikrobusik		mikr+o+bus	ik	2
@@ -173,26 +250,46 @@ mikroprogram		mikr+o+program		2
 mikroprzedsiębiorstwo		mikr+o+przedsiębiorstwo		2
 mikrosera		mikr+o+sera		2
 mikroskopowanie		mikr+o+skop	owanie	2
+mikroskopować		mikr+o+skop	ować	2
 mikroskopowy		mikr+o+skop	owy	2
 mikrotoponimia		mikr+o+toponim	ia	2
 mikrotoponimiczny		mikr+o+toponim	iczny	2
+mitologia		mit+o+log	ia	2
+mitologicznie		mit+o+log	icznie	2
+mitologiczność		mit+o+log	iczność	2
+mitologiczny		mit+o+log	iczny	2
+mitologizacja		mit+o+log	izacja	2
+mitologizm		mit+o+log	izm	2
+mitologizować		mit+o+log	izować	2
 monitoringowy		monit+o+ring	owy	2
 mordokleja		mord+o+klej	a	2
 mordoklejka		mord+o+klej	ka	2
+motocyklista		mot+o+cykl	ista	2
 motocyklistka		mot+o+cykl	istka	2
 motocyklowy		mot+o+cykl	owy	2
 motorower		mot+o+rower		2
 motorowerowy		mot+o+rower	owy	2
+muzykologia		muzyk+o+log	ia	2
+muzykologiczny		muzyk+o+log	iczny	2
+niejednolitość	nie	jedn+o+lit	ość	2
+niejednoznaczny	nie	jedn+o+znaczny		2
+nierównoległy	nie	równ+o+legły		2
 nierównowaga	nie	równ+o+waga		2
+norwidologia		norwid+o+log	ia	2
+norwidologiczny		norwid+o+log	iczny	2
 nowogrecki		now+o+grecki		2
 nowogródek		now+o+gród	ek	2
 nowomowa		now+o+mowa		2
+nowoorleański		now+o+orleański		2
 noworocznik		now+o+rocznik		2
+noworoczny		now+o+roczny		2
 nowosadowa		now+o+sad	owa	2
 nowotwór		now+o+twór		2
 oceanografia		ocean+o+graf	ia	2
 oceanograficzny		ocean+o+graf	iczny	2
 oceanografka		ocean+o+graf	ka	2
+oceanologia		ocean+o+log	ia	2
+oceanologiczny		ocean+o+log	iczny	2
 ostrokrzew		ostr+o+krzew		2
 ostrokrzewowaty		ostr+o+krzew	owaty	2
 ostrokrzewowiec		ostr+o+krzew	owiec	2
@@ -203,18 +300,28 @@ ostronosek		ostr+o+nos	ek	2
 ostrosłup		ostr+o+słup		2
 ostrosłupowy		ostr+o+słup	owy	2
 ostrołukowy		ostr+o+łuk	owy	2
+parazytologia		parazyt+o+log	ia	2
+parazytologiczny		parazyt+o+log	iczny	2
 patocelebryta		pat+o+celebryt	a	2
 patocelebrytka		pat+o+celebryt	ka	2
 patogenia		pat+o+gen	ia	2
 patogeniczny		pat+o+gen	iczny	2
 patogenny		pat+o+gen	ny	2
+patologia		pat+o+log	ia	2
+patologicznie		pat+o+log	icznie	2
+patologiczność		pat+o+log	iczność	2
+patologiczny		pat+o+log	iczny	2
+pierworodny		pierw+o+rodny		2
 pierwowzór		pierw+o+wzór		2
+postanowić	po	stan+o+wić		2
+potoczysty		pot+o+czysty		2
 praindoeuropejski	pra	ind+o+europejski		2
 protobułgarka		prot+o+bułgar	ka	2
 protokółować		prot+o+kół	ować	2
 prototypować		prot+o+typ	ować	2
 prototypownia		prot+o+typ	ownia	2
 prototypowość		prot+o+typ	owość	2
+prototypowy		prot+o+typowy		2
 protozoologia		prot+o+zoolog	ia	2
 protozoologiczny		prot+o+zoolog	iczny	2
 przykręgosłupowy	przy	kręg+o+słup	owy	2
@@ -223,6 +330,10 @@ radiobusola		radi+o+busola		2
 radioizotop		radi+o+izotop		2
 radiokompas		radi+o+kompas		2
 radiokomunikacja		radi+o+komunikacja		2
+radiolatarnia		radi+o+latarnia		2
+radiologia		radi+o+log	ia	2
+radiologicznie		radi+o+log	icznie	2
+radiologiczny		radi+o+log	iczny	2
 radiolokacja		radi+o+lokacja		2
 radiomagnetofonik		radi+o+magnetofon	ik	2
 radiometryczny		radi+o+metr	yczny	2
@@ -234,15 +345,21 @@ rentgenografia		rentgen+o+graf	ia	2
 rentgenograficzny		rentgen+o+graf	iczny	2
 rentgenokinematografia		rentgen+o+kinematograf	ia	2
 rentgenokinematograficzny		rentgen+o+kinematograf	iczny	2
+rentgenologia		rentgen+o+log	ia	2
+rentgenologicznie		rentgen+o+log	icznie	2
+rentgenologiczny		rentgen+o+log	iczny	2
 rentgenometria		rentgen+o+metr	ia	2
 rodonitowy		rod+o+nit	owy	2
+równoległy		równ+o+legły		2
 równonocny		równ+o+noc	ny	2
 równowaga		równ+o+waga		2
 równoważenie		równ+o+ważenie		2
+równoważyć		równ+o+ważyć		2
 samobójca		sam+o+bój	ca	2
 samobójstwo		sam+o+bój	stwo	2
 samochód		sam+o+chód		2
 samoczynnie		sam+o+czyn	nie	2
+samoczynny		sam+o+czynny		2
 samodyfuzja		sam+o+dyfuzja		2
 samodziałek		sam+o+dział	ek	2
 samodziałka		sam+o+dział	ka	2
@@ -250,13 +367,16 @@ samodziałowy		sam+o+dział	owy	2
 samogwałt		sam+o+gwałt		2
 samoizolacja		sam+o+izolacja		2
 samokontrola		sam+o+kontrola		2
+samokrytyczny		sam+o+krytyczny		2
 samokrytyka		sam+o+krytyka		2
 samolot		sam+o+lot		2
 samolotowy		sam+o+lot	owy	2
+samoobsługa		sam+o+obsługa		2
 samopoczucie		sam+o+poczucie		2
 samopomoc		sam+o+pomoc		2
 samopomocowy		sam+o+pomoc	owy	2
 samoprzylepny		sam+o+przylepny		2
+samorodny		sam+o+rodny		2
 samorząd		sam+o+rząd		2
 samorządny		sam+o+rząd	ny	2
 samorządowiec		sam+o+rząd	owiec	2
@@ -266,45 +386,77 @@ samostrzał		sam+o+strzał		2
 samowarek		sam+o+war	ek	2
 samowarowy		sam+o+war	owy	2
 samowiedza		sam+o+wiedza		2
+samowola		sam+o+wola		2
 samozadowolenie		sam+o+zadowolenie		2
 selenografia		selen+o+graf	ia	2
 selenograficzny		selen+o+graf	iczny	2
 selenografka		selen+o+graf	ka	2
+selenologia		selen+o+log	ia	2
+selenologiczny		selen+o+log	iczny	2
+serologia		ser+o+log	ia	2
+serologiczny		ser+o+log	iczny	2
 serowarnia		ser+o+war	nia	2
 serowarski		ser+o+war	ski	2
 serowarstwo		ser+o+war	stwo	2
+sowietologia		sowiet+o+log	ia	2
+sowietologiczny		sowiet+o+log	iczny	2
 staroczeski		star+o+czeski		2
+starodawny		star+o+dawny		2
+starodrukowy		star+o+druk	owy	2
 starogrecki		star+o+grecki		2
+staromodny		star+o+modny		2
 staronordycki		star+o+nordycki		2
+staropolski		star+o+polski		2
 staropruski		star+o+pruski		2
 starosłowiański		star+o+słowiański		2
+staroświecki		star+o+świecki		2
 synobójca		syn+o+bój	ca	2
 synobójczy		syn+o+bój	czy	2
 synobójstwo		syn+o+bój	stwo	2
 szmatogłowa		szmat+o+głowa		2
+terminologia		termin+o+log	ia	2
+terminologicznie		termin+o+log	icznie	2
+terminologiczny		termin+o+log	iczny	2
 topografia		top+o+graf	ia	2
 topograficznie		top+o+graf	icznie	2
+topograficzny		top+o+graf	iczny	2
+topologia		top+o+log	ia	2
+topologiczny		top+o+log	iczny	2
 troposfera		trop+o+sfera		2
+troposferyczny		trop+o+sferyczny		2
 turbosprężarka		turb+o+sprężarka		2
 typografia		typ+o+graf	ia	2
 typograficznie		typ+o+graf	icznie	2
+typograficzny		typ+o+graf	iczny	2
+typologia		typ+o+log	ia	2
+typologicznie		typ+o+log	icznie	2
+typologiczny		typ+o+log	iczny	2
+ustanowić	u	stan+o+wić		2
 widłoróg		widł+o+róg		2
 widłoząb		widł+o+ząb		2
 wielkomiejski		wielk+o+miejski		2
 wielkopolska		wielk+o+polska		2
 wielkorak		wielk+o+rak		2
+wirusologia		wirus+o+log	ia	2
+wirusologiczny		wirus+o+log	iczny	2
 wodociąg		wod+o+ciąg		2
 wodociągowy		wod+o+ciąg	owy	2
 wododział		wod+o+dział		2
 wodogrzmot		wod+o+grzmot		2
+wodolecznictwo		wod+o+lecznictwo		2
 wodolot		wod+o+lot		2
 wodomózgowie		wod+o+mózgowie		2
 wodowskazowy		wod+o+wskaz	owy	2
 zadowalanie		zad+o+wal	anie	2
 zadowalać		zad+o+wal	ać	2
+zastanowić	za	stan+o+wić		2
 zlewozmywakowy		zlew+o+zmywak	owy	2
+znakomitość		znak+o+mit	ość	2
+znakomity		znak+o+mit	y	2
 zrównoważenie	z	równ+o+ważenie		2
+zrównoważyć	z	równ+o+ważyć		2
 ładowareczka		ład+o+war	eczka	2
+światopoglądowy		świat+o+pogląd	owy	2
 żydożerca		żyd+o+żer	ca	2
 żydożerczy		żyd+o+żer	czy	2
 żydożerstwo		żyd+o+żer	stwo	2

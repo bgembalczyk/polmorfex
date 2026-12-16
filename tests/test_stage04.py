@@ -52,6 +52,7 @@ def _setup_fixture_stages(tmp_path: Path) -> Stage04Options:
             "antybiga\t1\t0\t0\t0\t0\t1",
             "bez\t0\t0\t1\t1\t1\t3",
             "bezdomny\t1\t0\t1\t1\t1\t4",
+            "bezczynność\t1\t0\t1\t1\t1\t4",
             "domowy\t1\t0\t1\t1\t1\t4",
             "nie\t0\t0\t1\t1\t1\t3",
             "o\t0\t0\t1\t1\t1\t3",
@@ -67,6 +68,7 @@ def _setup_fixture_stages(tmp_path: Path) -> Stage04Options:
         [
             "abak\tabaka\t0\t1\t1\t0\t2",
             "anarchokapitalizmu\tanarchokapitalizm\t0\t1\t1\t0\t2",
+            "bezczynności\tbezczynność\t0\t1\t1\t1\t3",
             "domowego\tdomowy\t0\t1\t1\t1\t3",
             "niebezdomnego\tbezdomny\t0\t1\t1\t1\t3",
             "słownikami\tsłownik\t0\t1\t1\t1\t3",
@@ -81,6 +83,7 @@ def _setup_fixture_stages(tmp_path: Path) -> Stage04Options:
             "abaka\t0\t1\t1\t0\t2\tN",
             "aczkolwiek\t0\t1\t1\t1\t3\t",
             "anarchokapitalizm\t0\t1\t1\t0\t2\tN",
+            "bezczynność\t0\t1\t1\t1\t3\tN",
             "bezdomny\t0\t1\t1\t1\t3\tJ",
             "domowy\t0\t1\t1\t1\t3\tJ",
             "niebezdomnie\t0\t1\t1\t0\t2\tR",
@@ -95,6 +98,8 @@ def _setup_fixture_stages(tmp_path: Path) -> Stage04Options:
         [
             "anarchokapitalizm\tanarchokapital\tizm\tsuffix\tN\tN\tmorphynet",
             "antybiga\tbiga\tanty\tprefix\tN\tN\tmorphynet",
+            "bezczynność\tczynność\tbez\tprefix\tN\tN\tmorphynet",
+            "bezczynność\tbezczynny\tość\tsuffix\tJ\tN\tmorphynet",
             "bezdomny\tdomny\tbez\tprefix\tJ\tJ\tmorphynet",
             "domowy\tdom\towy\tsuffix\tN\tJ\tmorphynet",
             "słownik\tsłowo\tnik\tsuffix\tN\tN\tmorphynet",
@@ -127,6 +132,13 @@ def _setup_fixture_stages(tmp_path: Path) -> Stage04Options:
         ],
     )
     _write_tsv(
+        s3a / "prefix_suffix_segmentations.tsv",
+        "word\tmorphs",
+        [
+            "bezczynność\tbez+czynn+ość",
+        ],
+    )
+    _write_tsv(
         s3a / "no_cut.tsv",
         "word",
         ["abdruk"],
@@ -149,6 +161,7 @@ def _setup_fixture_stages(tmp_path: Path) -> Stage04Options:
                 "anarchokapitalizmu\tanarchokapitalizm\t\t"
                 "anarchokapitalizm\tu\tanarchokapitalizm+u"
             ),
+            "bezczynności\tbezczynność\t\tbezczynnośc\ti\tbezczynnośc+i",
             "domowego\tdomowy\t\tdomow\tego\tdomow+ego",
             "niebezdomnego\tbezdomny\tnie\tbezdomn\tego\tnie+bezdomn+ego",
             "słownikami\tsłownik\t\tsłownik\tami\tsłownik+ami",
@@ -233,6 +246,22 @@ def test_stage04_word_decompositions_and_invariants(
         == "03c_propagated_compound"
     )
 
+    assert (
+        words[("bezczynności", "bezczynność")]["morphs"] == "bez+czynn+ośc+i"
+    )
+    assert (
+        words[("bezczynności", "bezczynność")]["morph_types"]
+        == "prefix+stem+suffix+ending"
+    )
+    assert (
+        words[("bezczynności", "bezczynność")]["analysis_source"]
+        == "03c_propagated_prefix_suffix"
+    )
+    assert (
+        words[("bezczynność", "bezczynność")]["analysis_source"]
+        == "03a_prefix_suffix"
+    )
+
     assert words[("niebezdomnie", "bezdomny")]["morphs"] == "nie+bez+domn+ie"
     assert (
         words[("niebezdomnie", "bezdomny")]["morph_types"]
@@ -281,7 +310,7 @@ def test_stage04_morph_inventory_tables(tmp_path: Path) -> None:
     roles = _read_by_key(result.morph_roles_path)
 
     assert prefixes[("bez",)]["kind"] == "derivational"
-    assert prefixes[("bez",)]["deriv_source_pos"] == "J:1"
+    assert prefixes[("bez",)]["deriv_source_pos"] == "J:2,N:1"
     assert prefixes[("bez",)]["is_stage01_lemma"] == "1"
     assert prefixes[("nie",)]["kind"] == "inflectional"
     assert prefixes[("nie",)]["infl_words"] == "2"

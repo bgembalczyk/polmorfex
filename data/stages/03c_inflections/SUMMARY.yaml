@@ -17,7 +17,7 @@ stats:
   citation_rows: 262620
   prefixed_rows: 537296
   zero_ending_rows: 123305
-  propagated_rows: 703862
+  propagated_rows: 910979
   adverb_rows: 14463
   uninflected_rows: 8096
   unique_stems: 252535
@@ -44,9 +44,9 @@ tables:
   propagated_segmentations:
     path: propagated_segmentations.tsv
     storage: local
-    rows: 703862
-    bytes: 36227318
-    sha256: 5fc14dc951e3a96b584d9601a76a6be791dcd3cc4cd6b88cca0f95b5aba5caad
+    rows: 910979
+    bytes: 47063377
+    sha256: fcdea0fbb05349c36b477a0048f5f93d888aadd25a5d5815104c8a48ad2e508b
     columns:
     - word
     - base_lemma
@@ -55,14 +55,14 @@ tables:
     sample_file:
       path: sample_propagated_segmentations.tsv
       storage: git
-      rows: 2309
-      sha256: 948086a7d78483da3c75852a96109608897bdf9338d239078fad48ded7d5d742
+      rows: 3005
+      sha256: 4f27825d5848c31ba5f4a681411da15a427d3e4f557f7e643badbfa24d056dfa
   adverb_segmentations:
     path: adverb_segmentations.tsv
     storage: local
     rows: 14463
-    bytes: 1122022
-    sha256: de2e2e16235f8aeb9ed3e807fc45b8964043e8755f0c624e76dcb0d6e2b452ab
+    bytes: 1122189
+    sha256: 853dee8ab3bc60680a705730bc472eaab8eceb105e037f59ec016ac6f3234422
     columns:
     - word
     - base_adj
@@ -75,7 +75,7 @@ tables:
       path: sample_adverb_segmentations.tsv
       storage: git
       rows: 269
-      sha256: 1b1f91f52120cd659026639bc68786b0869fc135cb988ad271cda297222795be
+      sha256: 683d7f1bbf81fe9e34ae16de69799ca6ed840c5c8048017407c2d5b9b71a4243
   uninflected_words:
     path: uninflected_words.tsv
     storage: local

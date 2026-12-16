@@ -161,13 +161,16 @@ def _cmd_stage03a(args: argparse.Namespace) -> None:
         f"stage03a complete in {result.elapsed_seconds:.2f}s:\n"
         f"  words:      {result.prefix_words} prefix, "
         f"{result.suffix_words} suffix, "
-        f"{result.words_with_no_cut} uncut (deferred with several cuts: "
-        f"{result.words_with_several_cuts})\n"
+        f"{result.prefix_suffix_words} prefix+suffix, "
+        f"{result.words_with_no_cut} uncut (deferred several cuts: "
+        f"{result.words_with_several_cuts}, linguistic ambiguous cuts: "
+        f"{result.ambiguous_cuts})\n"
         f"  morphs:     {result.morphs}\n"
         f"  pairs used: {result.segmented}\n"
         f"  linguistic: {result.linguistic}\n"
         f"  -> {result.prefixes_path}\n"
         f"  -> {result.suffixes_path}\n"
+        f"  -> {result.prefix_suffix_path}\n"
         f"Summary -> {result.summary_path}\n"
     )
 

@@ -54,6 +54,7 @@ from polmorfex.stages.stage04_stats import (
     DerivPosIndex,
     MorphCollector,
     MorphPiece,
+    Stage03aSplits,
     TypedSpan,
     WordRecord,
     build_lemma_spans,
@@ -127,8 +128,7 @@ class _UpstreamContext:
     deriv_sources: dict[str, int]
     deriv_pos: DerivPosIndex
     word_target_pos: dict[str, str]
-    prefix_03a: dict[str, str]
-    suffix_03a: dict[str, str]
+    splits_03a: Stage03aSplits
     no_cut_03a: set[str]
     compounds_03b: dict[str, tuple[str, str, str]]
     lemma_spans: dict[str, tuple[TypedSpan, ...]]
@@ -237,8 +237,7 @@ def _load_stage03ab(
     stage03a_dir: Path,
     stage03b_dir: Path,
 ) -> tuple[
-    dict[str, str],
-    dict[str, str],
+    Stage03aSplits,
     set[str],
     dict[str, tuple[str, str, str]],
     dict[str, tuple[TypedSpan, ...]],
@@ -261,6 +260,13 @@ def _load_stage03ab(
         if suffix_path.is_file()
         else {}
     )
+    ps_path = stage03a_dir / "prefix_suffix_segmentations.tsv"
+    ps_03a = (
+        {row[0]: row[1] for row in read_columns(ps_path, ("word", "morphs"))}
+        if ps_path.is_file()
+        else {}
+    )
+    splits_03a = Stage03aSplits(prefix_03a, suffix_03a, ps_03a)
     nocut_path = stage03a_dir / "no_cut.tsv"
     no_cut_03a = (
         {row[0] for row in read_columns(nocut_path, ("word",))}
@@ -278,12 +284,14 @@ def _load_stage03ab(
         if comp_path.is_file()
         else {}
     )
-    segmented_words = set(prefix_03a) | set(suffix_03a) | set(compounds_03b)
+    segmented_words = (
+        set(prefix_03a) | set(suffix_03a) | set(ps_03a) | set(compounds_03b)
+    )
     lemma_spans = {
-        word: build_lemma_spans(word, prefix_03a, suffix_03a, compounds_03b)
+        word: build_lemma_spans(word, splits_03a, compounds_03b)
         for word in segmented_words
     }
-    return prefix_03a, suffix_03a, no_cut_03a, compounds_03b, lemma_spans
+    return splits_03a, no_cut_03a, compounds_03b, lemma_spans
 
 
 def _load_upstream_context(opts: Stage04Options) -> _UpstreamContext:
@@ -293,8 +301,7 @@ def _load_upstream_context(opts: Stage04Options) -> _UpstreamContext:
         opts.stage02_dir
     )
     (
-        prefix_03a,
-        suffix_03a,
+        splits_03a,
         no_cut_03a,
         compounds_03b,
         lemma_spans,
@@ -305,8 +312,7 @@ def _load_upstream_context(opts: Stage04Options) -> _UpstreamContext:
         deriv_sources=deriv_sources,
         deriv_pos=deriv_pos,
         word_target_pos=word_target_pos,
-        prefix_03a=prefix_03a,
-        suffix_03a=suffix_03a,
+        splits_03a=splits_03a,
         no_cut_03a=no_cut_03a,
         compounds_03b=compounds_03b,
         lemma_spans=lemma_spans,
@@ -385,9 +391,11 @@ def _classify_propagated(
         piece.role == "interfix" for piece in clipped
     ):
         return "03c_propagated_compound"
-    if lemma in ctx.prefix_03a and any(
-        piece.role == "prefix" for piece in clipped
-    ):
+    has_prefix = any(piece.role == "prefix" for piece in clipped)
+    has_suffix = any(piece.role == "suffix" for piece in clipped)
+    if has_prefix and has_suffix:
+        return "03c_propagated_prefix_suffix"
+    if has_prefix:
         return "03c_propagated_prefix"
     return "03c_propagated_suffix"
 
@@ -525,10 +533,13 @@ def _iter_stage03ab_only(
         if word in ctx.compounds_03b and spans is not None:
             analysis_source = "03b_compound"
             pieces = tuple(clip_spans(word, spans, propagated=False))
-        elif word in ctx.prefix_03a and spans is not None:
+        elif word in ctx.splits_03a.prefix_suffix and spans is not None:
+            analysis_source = "03a_prefix_suffix"
+            pieces = tuple(clip_spans(word, spans, propagated=False))
+        elif word in ctx.splits_03a.prefix and spans is not None:
             analysis_source = "03a_prefix"
             pieces = tuple(clip_spans(word, spans, propagated=False))
-        elif word in ctx.suffix_03a and spans is not None:
+        elif word in ctx.splits_03a.suffix and spans is not None:
             analysis_source = "03a_suffix"
             pieces = tuple(clip_spans(word, spans, propagated=False))
         else:
@@ -578,6 +589,10 @@ def _upstream_digests(opts: Stage04Options) -> dict[str, dict[str, object]]:
         (
             "03a_segmentations/suffix_segmentations.tsv",
             opts.stage03a_dir / "suffix_segmentations.tsv",
+        ),
+        (
+            "03a_segmentations/prefix_suffix_segmentations.tsv",
+            opts.stage03a_dir / "prefix_suffix_segmentations.tsv",
         ),
         ("03a_segmentations/no_cut.tsv", opts.stage03a_dir / "no_cut.tsv"),
         ("03b_words/compounds_o.tsv", opts.stage03b_dir / "compounds_o.tsv"),
@@ -670,8 +685,9 @@ def build_stage04(options: Stage04Options | None = None) -> Stage04Result:
 
     ctx = _load_upstream_context(opts)
     stage03ab_words = (
-        set(ctx.prefix_03a)
-        | set(ctx.suffix_03a)
+        set(ctx.splits_03a.prefix)
+        | set(ctx.splits_03a.suffix)
+        | set(ctx.splits_03a.prefix_suffix)
         | ctx.no_cut_03a
         | set(ctx.compounds_03b)
     )

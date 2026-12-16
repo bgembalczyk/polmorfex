@@ -35,7 +35,11 @@ from polmorfex.stages.stage03a_segmentation import (
 from polmorfex.stages.stage03a_segmentation import INTERFIXES
 
 DEFAULT_OUTPUT_DIR = Path("data/stages/03b_words")
-_TABLES = ("prefix_segmentations.tsv", "suffix_segmentations.tsv")
+_TABLES = (
+    "prefix_segmentations.tsv",
+    "suffix_segmentations.tsv",
+    "prefix_suffix_segmentations.tsv",
+)
 _STAGE02_FILES = ("derivations.tsv", "ambiguous.tsv")
 _COMPOUND_COLUMNS = ["word", "before", "chain", "after", "stems"]
 _O_INTERFIX = "o"
@@ -84,8 +88,7 @@ class _Boundaries:
     suf_starts: frozenset[int]
     pref_cuts: frozenset[int]
     suf_at: dict[int, frozenset[str]]
-    direct_kind: str
-    direct_cut: int
+    direct_cuts: tuple[tuple[str, int], ...]
 
 
 @dataclass(frozen=True, slots=True)
@@ -198,6 +201,22 @@ def _expand_boundary_state(
     return next_states
 
 
+def _read_prefix_suffix_splits(
+    path: Path,
+    pref_splits: dict[str, tuple[str, str]],
+    suf_splits: dict[str, tuple[str, str]],
+) -> int:
+    if not path.is_file():
+        return 0
+    count = 0
+    for word, morphs in read_columns(path, ("word", "morphs")):
+        pref, stem, suf = morphs.split("+")
+        pref_splits[word] = (pref, stem + suf)
+        suf_splits[word] = (pref + stem, suf)
+        count += 1
+    return count
+
+
 def _collect_boundaries(word: str, index: _WordIndex) -> _Boundaries:
     """Gather valid prefix/suffix boundaries from Stage 03a and 02."""
     acc = _BoundaryAcc(
@@ -207,12 +226,11 @@ def _collect_boundaries(word: str, index: _WordIndex) -> _Boundaries:
         suf_at=defaultdict(set),
     )
 
+    direct_cuts: list[tuple[str, int]] = []
     if word in index.pref_splits:
-        direct_kind = "prefix"
-        direct_cut = len(index.pref_splits[word][0])
-    else:
-        direct_kind = "suffix"
-        direct_cut = len(index.suf_splits[word][0])
+        direct_cuts.append(("prefix", len(index.pref_splits[word][0])))
+    if word in index.suf_splits:
+        direct_cuts.append(("suffix", len(index.suf_splits[word][0])))
 
     initial = (word, 0, len(word))
     visited: set[tuple[str, int, int]] = {initial}
@@ -229,8 +247,7 @@ def _collect_boundaries(word: str, index: _WordIndex) -> _Boundaries:
         suf_starts=frozenset(acc.suf_starts),
         pref_cuts=frozenset(acc.pref_cuts),
         suf_at={pos: frozenset(morphs) for pos, morphs in acc.suf_at.items()},
-        direct_kind=direct_kind,
-        direct_cut=direct_cut,
+        direct_cuts=tuple(direct_cuts),
     )
 
 
@@ -251,18 +268,17 @@ def _valid_chain_end(
         pos += len(part)
         chain_bounds.add(pos)
 
-    direct_cut = boundaries.direct_cut
-    if not (start < direct_cut < end) or direct_cut in chain_bounds:
-        return True
-
     last_stem = parts[-1]
     last_start = end - len(last_stem)
-    if boundaries.direct_kind != "suffix" or not (
-        last_start < direct_cut < end
-    ):
-        return False
-    split = suf_splits.get(last_stem)
-    return split is not None and len(split[0]) == direct_cut - last_start
+    for direct_kind, direct_cut in boundaries.direct_cuts:
+        if not (start < direct_cut < end) or direct_cut in chain_bounds:
+            continue
+        if direct_kind != "suffix" or not (last_start < direct_cut < end):
+            return False
+        split = suf_splits.get(last_stem)
+        if split is None or len(split[0]) != direct_cut - last_start:
+            return False
+    return True
 
 
 def _interfix_allowed(
@@ -388,6 +404,11 @@ def build_stage03b(options: Stage03bOptions | None = None) -> Stage03bResult:
         _TABLES[0]: len(pref_splits),
         _TABLES[1]: len(suf_splits),
     }
+    pref_suf_count = _read_prefix_suffix_splits(
+        opts.stage03a_dir / _TABLES[2], pref_splits, suf_splits
+    )
+    if pref_suf_count or (opts.stage03a_dir / _TABLES[2]).is_file():
+        per_table[_TABLES[2]] = pref_suf_count
     words = set(pref_splits) | set(suf_splits)
     ordered = sorted(words)
 

@@ -21,6 +21,7 @@ data/stages/*/deferred/polimorf_only_conflict.tsv
 data/stages/*/segmentations.tsv
 data/stages/*/prefix_segmentations.tsv
 data/stages/*/suffix_segmentations.tsv
+data/stages/*/prefix_suffix_segmentations.tsv
 data/stages/*/inflection_segmentations.tsv
 data/stages/*/propagated_segmentations.tsv
 data/stages/*/adverb_segmentations.tsv

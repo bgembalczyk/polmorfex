@@ -2,32 +2,33 @@ stage: 03b_words
 description: Words listed in the Stage 03a prefix and suffix segmentation tables,
   with morphologically aligned interfix compounds split into -o- and deferred other
   interfixes.
-words: 50509
+words: 56707
 words_per_table:
-  prefix_segmentations.tsv: 4577
-  suffix_segmentations.tsv: 45932
+  prefix_segmentations.tsv: 6440
+  suffix_segmentations.tsv: 49700
+  prefix_suffix_segmentations.tsv: 567
 compounds:
-  o: 309
-  other: 60
-stems_that_are_words: 8384
+  o: 461
+  other: 77
+stems_that_are_words: 9727
 o_combining_stems: 20
 min_stem_length: 3
 zero_interfix: false
 tables:
   words:
     path: words.tsv
-    rows: 50509
-    sha256: 2104eab5560205a7a16b8972eb106475ad1f7d862e3783b473898517143c652b
+    rows: 56707
+    sha256: e60e9461fb75b51cacaf00c4f9c01005cc6da4869174b31787cdd85a54c10f99
     columns:
     - word
     sample_file:
       path: sample_words.tsv
-      rows: 5122
-      sha256: 32c85b3520057cf2b182b549b3e2dc40215609eeb4e919ee39c1ed1f8ae9479b
+      rows: 5726
+      sha256: dfadaab06bedef1c217afa996dacb6c2b29709228a6e52e79d0cfecc52036048
   compounds_o:
     path: compounds_o.tsv
-    rows: 309
-    sha256: 3fcc49f9fa900c8dbf4d0c2f18b1ce15a4fcaf816cdc5c8de4861b5ef9a15523
+    rows: 461
+    sha256: d136de1fbbca124785b961b8f7ae94477ced72bcccd519b8a2cbf66f0739c4ee
     columns:
     - word
     - before
@@ -36,8 +37,8 @@ tables:
     - stems
   compounds_other:
     path: deferred/compounds_other.tsv
-    rows: 60
-    sha256: 992c6bfe28c30679a2ec2a6afe778511b18f9c35e92761e10be8cb55da012aaa
+    rows: 77
+    sha256: 549195baca93d90bebdd64a226e8c5f0d5c56c4bb7ee805d082a39bf2fc1fb77
     columns:
     - word
     - before

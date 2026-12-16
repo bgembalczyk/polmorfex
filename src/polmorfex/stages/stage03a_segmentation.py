@@ -4,15 +4,21 @@ Only ``derivations.tsv`` and ``ambiguous.tsv`` are used: they name the
 affix, so stem alternations can be detected. Inflectional pairs are left
 out until their alternations can be detected too.
 
-Every word gets one row. Cuts found for it in different pairs are
-combined, and a word with more than one cut is deferred:
-``stereotyp|owy`` (derived word) and ``stereotypow|y`` (base) give
-``stereotyp+ow+y``. ``+`` separates morphs.
+Every word gets one row. Direct cuts on the derived word itself
+(``prefix`` or ``suffix``) take priority over reverse ``base_end`` cuts
+projected back from child derivations:
 
-Prefix and suffix splits go to separate tables, chosen by the affix
-that made the cut. Words with no cut are listed separately as plain
-words. The prefixes, suffixes and stems of the two split tables are
-listed with the number of words each occurs in.
+- One direct prefix cut -> ``prefix_segmentations.tsv``.
+- One direct suffix cut (or, when a word has no direct cuts, a single
+  reverse ``base_end`` cut) -> ``suffix_segmentations.tsv``.
+- One direct prefix cut and one non-overlapping direct suffix cut ->
+  ``prefix_suffix_segmentations.tsv``.
+- Multiple direct suffix cuts -> ``deferred/several_cuts.tsv``.
+- Multiple reverse ``base_end`` cuts with no direct cut, multiple
+  direct prefix cuts, or overlapping affixes ->
+  ``linguistic/ambiguous_cuts.tsv`` (alongside stem/prefix alternations
+  in ``linguistic/alternations.tsv``).
+- Words with no cut -> ``no_cut.tsv``.
 """
 
 import time
@@ -40,10 +46,11 @@ if TYPE_CHECKING:
 DEFAULT_OUTPUT_DIR = Path("data/stages/03a_segmentations")
 _SEPARATOR = "+"
 _COLUMNS = ["word", "morphs"]
-_AFFIX_TYPES = ("prefix", "suffix")
+_AFFIX_TYPES = ("prefix", "suffix", "prefix_suffix")
 _MORPH_LISTS = ("prefixes", "suffixes", "stems")
 # The Polish interfixes; ``0`` is the empty one.
 INTERFIXES = ("o", "i", "y", "u", "0")
+_AMBIGUOUS_CUT_COLUMNS = ["word", "morphs", "reason"]
 _DEFERRED_COLUMNS = [
     "word",
     "base_lemma",
@@ -110,11 +117,14 @@ class Stage03aResult:
 
     prefixes_path: Path
     suffixes_path: Path
+    prefix_suffix_path: Path
     summary_path: Path
     prefix_words: int
     suffix_words: int
+    prefix_suffix_words: int
     segmented: dict[str, int]
     linguistic: dict[str, int]
+    ambiguous_cuts: dict[str, int]
     words_with_several_cuts: int
     words_with_no_cut: int
     morphs: dict[str, int]
@@ -194,36 +204,121 @@ def _affixed_pairs(path: Path, relation: str) -> Iterator[_Pair]:
         yield _Pair(word, base, relation, morpheme, affix_type, split)
 
 
+@dataclass(slots=True)
+class _CutSets:
+    all_words: set[str]
+    direct_prefix: defaultdict[str, set[int]]
+    direct_suffix: defaultdict[str, set[int]]
+    base_end: defaultdict[str, set[int]]
+
+
+@dataclass(slots=True)
+class _SortedOutputs:
+    several: list[str]
+    uncut: list[str]
+    ambiguous: list[str]
+    ambiguous_reasons: Counter[str]
+
+
+@dataclass(slots=True)
+class _SortContext:
+    tables: dict[str, _Table]
+    morph_counts: dict[str, Counter[str]]
+    sample_modulus: int
+    out: _SortedOutputs
+
+
+def _classify_direct_word(
+    word: str,
+    prefs: set[int],
+    suffs: set[int],
+    sctx: _SortContext,
+) -> None:
+    out = sctx.out
+    if len(prefs) > 1:
+        morphs = segment(word, prefs | suffs)
+        out.ambiguous.append(f"{word}\t{morphs}\tmultiple_prefix_cuts")
+        out.ambiguous_reasons["multiple_prefix_cuts"] += 1
+        return
+    if len(suffs) > 1:
+        morphs = segment(word, prefs | suffs)
+        out.several.append(f"{word}\t{morphs}")
+        return
+    if len(prefs) == 1 and not suffs:
+        morphs = segment(word, prefs)
+        sctx.tables["prefix"].write(
+            (word, morphs),
+            sampled=in_canary_sample(word, sctx.sample_modulus),
+        )
+        head, tail = morphs.split(_SEPARATOR)
+        sctx.morph_counts["prefixes"][head] += 1
+        sctx.morph_counts["stems"][tail] += 1
+        return
+    if len(suffs) == 1 and not prefs:
+        morphs = segment(word, suffs)
+        sctx.tables["suffix"].write(
+            (word, morphs),
+            sampled=in_canary_sample(word, sctx.sample_modulus),
+        )
+        head, tail = morphs.split(_SEPARATOR)
+        sctx.morph_counts["stems"][head] += 1
+        sctx.morph_counts["suffixes"][tail] += 1
+        return
+    p_cut = next(iter(prefs))
+    s_cut = next(iter(suffs))
+    if p_cut >= s_cut:
+        morphs = segment(word, prefs | suffs)
+        out.ambiguous.append(f"{word}\t{morphs}\toverlapping_affixes")
+        out.ambiguous_reasons["overlapping_affixes"] += 1
+        return
+    morphs = segment(word, {p_cut, s_cut})
+    sctx.tables["prefix_suffix"].write(
+        (word, morphs),
+        sampled=in_canary_sample(word, sctx.sample_modulus),
+    )
+    pref_part, stem_part, suff_part = morphs.split(_SEPARATOR)
+    sctx.morph_counts["prefixes"][pref_part] += 1
+    sctx.morph_counts["stems"][stem_part] += 1
+    sctx.morph_counts["suffixes"][suff_part] += 1
+
+
 def _sort_words(
-    cuts: dict[str, set[int]],
-    cut_types: dict[str, set[str]],
+    cut_sets: _CutSets,
     tables: dict[str, _Table],
     morph_counts: dict[str, Counter[str]],
     sample_modulus: int,
-) -> tuple[list[str], list[str]]:
-    """Write words with one cut; return the rows with more or none."""
-    several: list[str] = []
-    uncut: list[str] = []
-    for word, positions in sorted(cuts.items()):
-        morphs = segment(word, positions)
-        if morphs.count(_SEPARATOR) > 1:
-            several.append(f"{word}\t{morphs}")
-        elif word not in cut_types:
-            uncut.append(word)
+) -> _SortedOutputs:
+    """Route every word to active, deferred, or linguistic outputs."""
+    out = _SortedOutputs(
+        several=[],
+        uncut=[],
+        ambiguous=[],
+        ambiguous_reasons=Counter(),
+    )
+    sctx = _SortContext(tables, morph_counts, sample_modulus, out)
+    for word in sorted(cut_sets.all_words):
+        prefs = cut_sets.direct_prefix.get(word, set())
+        suffs = cut_sets.direct_suffix.get(word, set())
+        if prefs or suffs:
+            _classify_direct_word(word, prefs, suffs, sctx)
+            continue
+        bases = cut_sets.base_end.get(word, set())
+        if not bases:
+            out.uncut.append(word)
+        elif len(bases) == 1:
+            morphs = segment(word, bases)
+            tables["suffix"].write(
+                (word, morphs),
+                sampled=in_canary_sample(word, sample_modulus),
+            )
+            head, tail = morphs.split(_SEPARATOR)
+            morph_counts["stems"][head] += 1
+            morph_counts["suffixes"][tail] += 1
         else:
-            for affix_type in cut_types[word]:
-                tables[affix_type].write(
-                    (word, morphs),
-                    sampled=in_canary_sample(word, sample_modulus),
-                )
-                head, tail = morphs.split(_SEPARATOR)
-                if affix_type == "prefix":
-                    morph_counts["prefixes"][head] += 1
-                    morph_counts["stems"][tail] += 1
-                else:
-                    morph_counts["stems"][head] += 1
-                    morph_counts["suffixes"][tail] += 1
-    return several, uncut
+            morphs = segment(word, bases)
+            out.ambiguous.append(f"{word}\t{morphs}\tmultiple_base_cuts")
+            out.ambiguous_reasons["multiple_base_cuts"] += 1
+    return out
 
 
 def _write_list(
@@ -256,8 +351,12 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
     )
     segmented: Counter[str] = Counter()
     linguistic: Counter[str] = Counter()
-    cuts: defaultdict[str, set[int]] = defaultdict(set)
-    cut_types: defaultdict[str, set[str]] = defaultdict(set)
+    cut_sets = _CutSets(
+        all_words=set(),
+        direct_prefix=defaultdict(set),
+        direct_suffix=defaultdict(set),
+        base_end=defaultdict(set),
+    )
 
     with ExitStack() as stack:
         tables = {
@@ -299,23 +398,33 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
                     )
                     continue
                 segmented[pair.relation] += 1
-                for word, cut in zip(
-                    (pair.word, pair.base), split, strict=True
-                ):
-                    cuts[word].add(cut)
-                    if 0 < cut < len(word):
-                        cut_types[word].add(pair.affix_type)
+                word_cut, base_cut = split
+                cut_sets.all_words.add(pair.word)
+                cut_sets.all_words.add(pair.base)
+                if 0 < word_cut < len(pair.word):
+                    if pair.affix_type == "prefix":
+                        cut_sets.direct_prefix[pair.word].add(word_cut)
+                    else:
+                        cut_sets.direct_suffix[pair.word].add(word_cut)
+                if 0 < base_cut < len(pair.base):
+                    cut_sets.base_end[pair.base].add(base_cut)
 
         morph_counts: dict[str, Counter[str]] = {
             name: Counter() for name in _MORPH_LISTS
         }
-        several, uncut = _sort_words(
-            cuts, cut_types, tables, morph_counts, opts.sample_modulus
+        sorted_out = _sort_words(
+            cut_sets, tables, morph_counts, opts.sample_modulus
         )
     several_path = out / "deferred" / "several_cuts.tsv"
+    ambiguous_path = out / "linguistic" / "ambiguous_cuts.tsv"
     uncut_path = out / "no_cut.tsv"
-    several_summary = _write_list(out, several_path, _COLUMNS, several)
-    uncut_summary = _write_list(out, uncut_path, ["word"], uncut)
+    several_summary = _write_list(
+        out, several_path, _COLUMNS, sorted_out.several
+    )
+    ambiguous_summary = _write_list(
+        out, ambiguous_path, _AMBIGUOUS_CUT_COLUMNS, sorted_out.ambiguous
+    )
+    uncut_summary = _write_list(out, uncut_path, ["word"], sorted_out.uncut)
 
     morph_summaries = {
         name: _write_list(
@@ -335,22 +444,33 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
         "stage": "03a_segmentations",
         "description": (
             "One row per word of the derivational and ambiguous Stage 02 "
-            "pairs, cut wherever an annotated affix puts a boundary. "
-            "Words with several cuts are deferred under deferred/; pairs "
-            "whose stem changes (alternations) live under linguistic/; "
-            "inflectional pairs are not processed yet."
+            "pairs, prioritizing direct word affixes over reverse base-end "
+            "cuts. Words with a single prefix, a single suffix, or one "
+            "non-overlapping prefix+suffix pair go to active tables; words "
+            "with multiple direct suffix cuts go to deferred/; alternations "
+            "and ambiguous cuts (multiple base-end or prefix cuts) live "
+            "under linguistic/."
         ),
         "words": {
             affix_type: table.rows for affix_type, table in tables.items()
         },
         "pairs_used": dict(segmented),
-        "linguistic": dict(sorted(linguistic.items())),
-        "words_with_several_cuts": len(several),
-        "words_with_no_cut": len(uncut),
+        "linguistic": {
+            "alternations": dict(sorted(linguistic.items())),
+            "ambiguous_cuts": dict(
+                sorted(sorted_out.ambiguous_reasons.items())
+            ),
+        },
+        "words_with_several_cuts": len(sorted_out.several),
+        "words_with_no_cut": len(sorted_out.uncut),
         "tables": {
             "prefix_segmentations": tables["prefix"].summary(out),
             "suffix_segmentations": tables["suffix"].summary(out),
+            "prefix_suffix_segmentations": tables["prefix_suffix"].summary(
+                out
+            ),
             "alternations": alternations.summary(out),
+            "ambiguous_cuts": ambiguous_summary,
             "several_cuts": several_summary,
             "no_cut": uncut_summary,
             **morph_summaries,
@@ -364,13 +484,16 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
     return Stage03aResult(
         prefixes_path=tables["prefix"].path,
         suffixes_path=tables["suffix"].path,
+        prefix_suffix_path=tables["prefix_suffix"].path,
         summary_path=summary_path,
         prefix_words=tables["prefix"].rows,
         suffix_words=tables["suffix"].rows,
+        prefix_suffix_words=tables["prefix_suffix"].rows,
         segmented=dict(segmented),
         linguistic=dict(sorted(linguistic.items())),
-        words_with_several_cuts=len(several),
-        words_with_no_cut=len(uncut),
+        ambiguous_cuts=dict(sorted(sorted_out.ambiguous_reasons.items())),
+        words_with_several_cuts=len(sorted_out.several),
+        words_with_no_cut=len(sorted_out.uncut),
         morphs={name: len(counts) for name, counts in morph_counts.items()},
         elapsed_seconds=round(time.perf_counter() - t0, 2),
     )
