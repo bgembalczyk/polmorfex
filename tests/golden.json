@@ -54,5 +54,17 @@
   "03b/compounds_o.tsv": "73163ac8d4f102962cc983bb163a7fa6f385225f9ade77a21d67f62fd2f030b3",
   "03b/deferred/compounds_other.tsv": "73163ac8d4f102962cc983bb163a7fa6f385225f9ade77a21d67f62fd2f030b3",
   "03b/sample_words.tsv": "d2d020aa113cff37d5f34962caedad984bd15ecf07471ddc0bfacc15cfcc2334",
-  "03b/words.tsv": "d2d020aa113cff37d5f34962caedad984bd15ecf07471ddc0bfacc15cfcc2334"
+  "03b/words.tsv": "d2d020aa113cff37d5f34962caedad984bd15ecf07471ddc0bfacc15cfcc2334",
+  "03c/SUMMARY.yaml": "612c3b9402b64787d2e31f81baada3fd09208107b71ab65c02e84391a764fff9",
+  "03c/deferred/non_alphabetic_endings.tsv": "f1e344326f3d95b0d0ac19286ac08f2c122b34f77f436071eaf4d6ebcb64a0eb",
+  "03c/deferred/sample_non_alphabetic_endings.tsv": "f1e344326f3d95b0d0ac19286ac08f2c122b34f77f436071eaf4d6ebcb64a0eb",
+  "03c/endings.tsv": "0e9811716d14bffcb5d096ad34176c9920d4dc16353922ee6116cab3065f7dd8",
+  "03c/inflection_segmentations.tsv": "77a6b350bd8c724f80d7150dad527c3565ca6b900cb9336bfcec1509c38352a8",
+  "03c/linguistic/alternations.tsv": "504808d6006882adad93452571c28c3ff01df9a044efd1e239044e1a64189f1e",
+  "03c/linguistic/sample_alternations.tsv": "504808d6006882adad93452571c28c3ff01df9a044efd1e239044e1a64189f1e",
+  "03c/prefixes.tsv": "852b4fb3329a487e2a6aa42ea32f9f441e46db5066e61297b2db8275cd4a57d2",
+  "03c/propagated_segmentations.tsv": "8dc991d9474d510540bba1a11b4124d050aed22ad992dbec6b1c4913ed390d19",
+  "03c/sample_inflection_segmentations.tsv": "77a6b350bd8c724f80d7150dad527c3565ca6b900cb9336bfcec1509c38352a8",
+  "03c/sample_propagated_segmentations.tsv": "8dc991d9474d510540bba1a11b4124d050aed22ad992dbec6b1c4913ed390d19",
+  "03c/stems.tsv": "e5822511fa66df64ad2b7d357c5f55f79e004eb03f7179f663b0510f25c5c931"
 }

@@ -1,0 +1,119 @@
+stage: 03c_inflections
+description: Consonant-preserving inflectional segmentation of Stage 02 inflections.tsv
+  with data-driven paradigm prefix discovery (nie+, naj+) and propagation of Stage
+  03a/03b derivational and compound cuts onto clean inflected forms.
+upstream_stage:
+  stage: 02_word_relations
+  file: data/stages/02_word_relations/inflections.tsv
+  rows: 4370670
+  sha256: ccd81598e26b7c5d64a606ad82711329fe14eec7e8c52dfcbbe2d24a91b96a3b
+discovered_prefixes:
+- naj
+- nie
+stats:
+  clean_rows: 3576092
+  prefixed_rows: 537296
+  zero_ending_rows: 18046
+  propagated_rows: 668603
+  unique_stems: 180642
+  unique_endings: 1234
+tables:
+  inflection_segmentations:
+    path: inflection_segmentations.tsv
+    storage: local
+    rows: 3576092
+    bytes: 207963787
+    sha256: 6d181ecc47222de5e6751349a35f41b431085ded4838adec63ae9354224611aa
+    columns:
+    - word
+    - base_lemma
+    - prefix
+    - stem
+    - ending
+    - morphs
+    sample_file:
+      path: sample_inflection_segmentations.tsv
+      storage: git
+      rows: 2395
+      sha256: db983ac6c92a86c1f5b805e47f0d2bb6266ef197b20b15a1c6ca59269b0f7724
+  propagated_segmentations:
+    path: propagated_segmentations.tsv
+    storage: local
+    rows: 668603
+    bytes: 34568226
+    sha256: ece4ce7320605c8bd7d9b1298ce1d0353ec4066889df63e2678529c81cd4387c
+    columns:
+    - word
+    - base_lemma
+    - base_morphs
+    - morphs
+    sample_file:
+      path: sample_propagated_segmentations.tsv
+      storage: git
+      rows: 2191
+      sha256: 7ff53057d981ef24c92b4a21c25b679511a57d6df095af54be80da40fb4cbb82
+  prefixes:
+    path: prefixes.tsv
+    storage: git
+    rows: 2
+    bytes: 33
+    sha256: fea5eae0638153789256f322f89de3eb430207ae7ac785b91c4291753499d4b0
+    columns:
+    - morph
+    - words
+  endings:
+    path: endings.tsv
+    storage: git
+    rows: 1234
+    bytes: 12614
+    sha256: cee71a6ad5b844bb15eac2ada1cc0c15a905325ff7354c4a9771f71d359b4396
+    columns:
+    - morph
+    - words
+  stems:
+    path: stems.tsv
+    storage: local
+    rows: 180642
+    bytes: 2459971
+    sha256: 3103528bbba4dc08c55a3741b78339e501067c66a831121ef4ddaf4231c61f73
+    columns:
+    - morph
+    - words
+deferred:
+  non_alphabetic_endings:
+    path: deferred/non_alphabetic_endings.tsv
+    storage: local
+    rows: 1524
+    bytes: 44192
+    sha256: 5251b7e091089e13d8142e9f5375850a4e6b5d5fd776c996523cda32390e50b3
+    columns:
+    - word
+    - base_lemma
+    - prefix
+    - stem
+    - ending
+    sample_file:
+      path: deferred/sample_non_alphabetic_endings.tsv
+      storage: git
+      rows: 160
+      sha256: 00ce9924e52dbb462e6bda2a250ea141fd0ead611706962bf9c1ced73698b395
+linguistic:
+  reasons:
+    short_stem: 3197
+    stem_alternation: 789857
+  alternations:
+    path: linguistic/alternations.tsv
+    storage: local
+    rows: 793054
+    bytes: 47488187
+    sha256: 799f18ddc969e4bb411e6314f371e428c65ea1118b2186c92535dd46dd50060e
+    columns:
+    - word
+    - base_lemma
+    - stem
+    - reason
+    sample_file:
+      path: linguistic/sample_alternations.tsv
+      storage: git
+      rows: 1618
+      sha256: 9334e26b8e93b36c024473d12ca849f09073fb0e90fbfbd750b3be0903b2581d

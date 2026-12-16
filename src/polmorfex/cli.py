@@ -51,6 +51,13 @@ from polmorfex.stages.stage03b_words import (
     Stage03bOptions,
     build_stage03b,
 )
+from polmorfex.stages.stage03c_inflections import (
+    DEFAULT_OUTPUT_DIR as STAGE03C_OUTPUT_DIR,
+)
+from polmorfex.stages.stage03c_inflections import (
+    Stage03cOptions,
+    build_stage03c,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -195,6 +202,32 @@ def _cmd_stage03b(args: argparse.Namespace) -> None:
         f"  -> {result.words_path}\n"
         f"  -> {result.compounds_o_path}\n"
         f"  -> {result.compounds_other_path}\n"
+        f"Summary -> {result.summary_path}\n"
+    )
+
+
+def _cmd_stage03c(args: argparse.Namespace) -> None:
+    result = build_stage03c(
+        Stage03cOptions(
+            stage02_dir=args.stage02_dir,
+            stage03a_dir=args.stage03a_dir,
+            stage03b_dir=args.stage03b_dir,
+            output_dir=args.output_dir,
+        )
+    )
+    sys.stdout.write(
+        f"stage03c complete in {result.elapsed_seconds:.2f}s:\n"
+        f"  clean rows:   {result.clean_rows} "
+        f"(prefixed: {result.prefixed_rows}, "
+        f"zero-ending: {result.zero_ending_rows})\n"
+        f"  propagated:   {result.propagated_rows} -> "
+        f"{result.propagated_path}\n"
+        f"  morphs:       prefixes={result.prefixes}, "
+        f"stems={result.unique_stems}, endings={result.unique_endings}\n"
+        f"  deferred:     non_alphabetic={result.non_alpha_rows} -> "
+        f"{result.non_alpha_path}\n"
+        f"  linguistic:   {result.linguistic} -> {result.alternations_path}\n"
+        f"  -> {result.segmentations_path}\n"
         f"Summary -> {result.summary_path}\n"
     )
 
@@ -445,6 +478,40 @@ def _build_parser() -> argparse.ArgumentParser:
         "--output-dir",
         type=Path,
         default=STAGE03B_OUTPUT_DIR,
+        help="Output directory for stage artifacts.",
+    )
+
+    stage03c = subparsers.add_parser(
+        "stage03c",
+        help=(
+            "Segment Stage 02 inflections without stem alternations and "
+            "propagate Stage 03a/03b cuts."
+        ),
+        epilog=_PATHS_NOTE,
+    )
+    stage03c.set_defaults(handler=_cmd_stage03c)
+    stage03c.add_argument(
+        "--stage02-dir",
+        type=Path,
+        default=STAGE02_OUTPUT_DIR,
+        help="Directory containing Stage 02 inflections.tsv.",
+    )
+    stage03c.add_argument(
+        "--stage03a-dir",
+        type=Path,
+        default=STAGE03A_OUTPUT_DIR,
+        help="Directory containing Stage 03a segmentation tables.",
+    )
+    stage03c.add_argument(
+        "--stage03b-dir",
+        type=Path,
+        default=STAGE03B_OUTPUT_DIR,
+        help="Directory containing Stage 03b compounds_o.tsv.",
+    )
+    stage03c.add_argument(
+        "--output-dir",
+        type=Path,
+        default=STAGE03C_OUTPUT_DIR,
         help="Output directory for stage artifacts.",
     )
 
