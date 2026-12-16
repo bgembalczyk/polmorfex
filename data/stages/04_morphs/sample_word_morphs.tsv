@@ -332,6 +332,7 @@ haratnęłabym	haratnąć	haratn+ęłabym	stem+ending	2	03c_inflection	0	V	polim
 harcopem	harcop	harcop+em	stem+ending	2	03c_inflection	0	N	polimorf,sgjp
 harmonogramowanym	harmonogramować	harmonogram+ow+anym	stem+suffix+ending	3	03c_propagated_suffix	0	V	polimorf,sgjp
 hartownio	hartownia	hartown+io	stem+ending	2	03c_inflection	0	N	polimorf,sgjp
+hdl-e	hdl	hdl+-+e	stem+separator+ending	3	03c_inflection	0	N	polimorf,sgjp
 heblówka	heblówka	heblówk+a	stem+ending	2	03c_inflection	1	N	polimorf,sgjp
 hecownikami	hecownik	hecownik+ami	stem+ending	2	03c_inflection	0	N	polimorf,sgjp
 hepaniom	hepać	hep+aniom	stem+ending	2	03c_inflection	0	V	polimorf,sgjp
@@ -1940,6 +1941,7 @@ salwadorką	salwadorka	salwador+k+ą	stem+suffix+ending	3	03c_propagated_suffix	
 samonagrzewając	samonagrzewać	samonagrzew+ając	stem+ending	2	03c_inflection	0	V	polimorf,sgjp
 samonapędzalibyście	samonapędzać	samonapędz+alibyście	stem+ending	2	03c_inflection	0	V	polimorf,sgjp
 samostarty	samostart	samostart+y	stem+ending	2	03c_inflection	0	N	polimorf
+sample’a	sample	sample+’+a	stem+separator+ending	3	03c_inflection	0	N	polimorf
 saprokolach	saprokol	saprokol+ach	stem+ending	2	03c_inflection	0	N	polimorf
 sauną	sauna	saun+ą	stem+ending	2	03c_inflection	0	N	polimorf,sgjp
 schronowa	schronowy	schron+ow+a	stem+suffix+ending	3	03c_propagated_suffix	0	J	polimorf,sgjp
@@ -2167,6 +2169,7 @@ umilknęłyby	umilknąć	u+milkn+ęłyby	prefix+stem+ending	3	03c_propagated_pre
 umizg	umizg	umizg	stem	1	03c_inflection	1	N	polimorf,sgjp
 umocnieniem	umocnienie	umocni+en+iem	stem+suffix+ending	3	03c_propagated_suffix	0	N	polimorf,sgjp
 umordowałaby	umordować	umordow+ałaby	stem+ending	2	03c_inflection	0	V	polimorf,sgjp
+umts-u	umts	umts+-+u	stem+separator+ending	3	03c_inflection	0	N	polimorf,sgjp
 umęczała	umęczać	umęcz+ała	stem+ending	2	03c_inflection	0	V	polimorf,sgjp
 uniedostępniliście	uniedostępnić	uniedostępn+iliście	stem+ending	2	03c_inflection	0	V	polimorf,sgjp
 uniemożebnionymi	uniemożebnić	uniemożebn+ionymi	stem+ending	2	03c_inflection	0	V	polimorf,sgjp

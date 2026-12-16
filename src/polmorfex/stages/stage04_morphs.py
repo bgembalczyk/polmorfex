@@ -105,6 +105,7 @@ class Stage04Result:
     prefixes_path: Path
     suffixes_path: Path
     interfixes_path: Path
+    separators_path: Path
     endings_path: Path
     stems_path: Path
     morph_roles_path: Path
@@ -115,6 +116,7 @@ class Stage04Result:
     prefixes: int
     suffixes: int
     interfixes: int
+    separators: int
     endings: int
     stems: int
     multi_role_morphs: int
@@ -411,8 +413,8 @@ def _iter_inflections(
     infl_iter = _iter_stage02_infl_masks(stage02_dir)
     current_infl = next(infl_iter, None)
 
-    for word, lemma, prefix, stem, ending in read_columns(
-        path, ("word", "base_lemma", "prefix", "stem", "ending")
+    for word, lemma, prefix, stem, separator, ending in read_columns(
+        path, ("word", "base_lemma", "prefix", "stem", "separator", "ending")
     ):
         is_citation = word == lemma
         if is_citation:
@@ -442,6 +444,8 @@ def _iter_inflections(
         else:
             pieces.append(MorphPiece(morph=stem, role="stem"))
             analysis_source = "03c_inflection"
+        if separator:
+            pieces.append(MorphPiece(morph=separator, role="separator"))
         if ending:
             pieces.append(MorphPiece(morph=ending, role="ending"))
 
@@ -729,6 +733,7 @@ def build_stage04(options: Stage04Options | None = None) -> Stage04Result:
         prefixes_path=out / "prefixes.tsv",
         suffixes_path=out / "suffixes.tsv",
         interfixes_path=out / "interfixes.tsv",
+        separators_path=out / "separators.tsv",
         endings_path=out / "endings.tsv",
         stems_path=out / "stems.tsv",
         morph_roles_path=out / "morph_roles.tsv",
@@ -739,6 +744,7 @@ def build_stage04(options: Stage04Options | None = None) -> Stage04Result:
         prefixes=len(collector.prefixes),
         suffixes=len(collector.suffixes),
         interfixes=len(collector.interfixes),
+        separators=len(collector.separators),
         endings=len(collector.endings),
         stems=len(collector.stems),
         multi_role_morphs=collector.multi_role_morphs,

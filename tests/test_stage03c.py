@@ -66,8 +66,8 @@ def test_stage03c_segments_inflections_and_propagates_cuts(
             # Noun ending in -ć must NOT strip -ć (ć->ci is alternation)
             "sieci\tsieć\t0\t1\t1\t0\t2",
             "sieciach\tsieć\t0\t1\t1\t0\t2",
-            # Non-alphabetic ending deferred
-            "abs-em\tabs\t0\t1\t1\t0\t2",
+            # Remaining non-alphabetic ending deferred
+            "dwu-\tdwa\t0\t1\t1\t0\t2",
             # Short stem (< 2) sent to linguistic/alternations.tsv
             "mnie\tja\t0\t1\t1\t0\t2",
             # Adjective paradigm for deadjectival adverb test
@@ -138,22 +138,36 @@ def test_stage03c_segments_inflections_and_propagates_cuts(
     non_alpha = _read_table(result.non_alpha_path)
 
     # Clean inflection & citation segmentations
-    assert seg[("słownika", "słownik")] == ["", "słownik", "a", "słownik+a"]
-    assert seg[("abak", "abaka")] == ["", "abak", "", "abak"]
-    assert seg[("abaka", "abaka")] == ["", "abak", "a", "abak+a"]
-    assert seg[("czytać", "czytać")] == ["", "czyt", "ać", "czyt+ać"]
-    assert seg[("bezdomny", "bezdomny")] == ["", "bezdomn", "y", "bezdomn+y"]
-    assert seg[("matki", "matka")] == ["", "matk", "i", "matk+i"]
-    assert seg[("czytam", "czytać")] == ["", "czyt", "am", "czyt+am"]
+    assert seg[("słownika", "słownik")] == [
+        "",
+        "słownik",
+        "",
+        "a",
+        "słownik+a",
+    ]
+    assert seg[("abak", "abaka")] == ["", "abak", "", "", "abak"]
+    assert seg[("abaka", "abaka")] == ["", "abak", "", "a", "abak+a"]
+    assert seg[("czytać", "czytać")] == ["", "czyt", "", "ać", "czyt+ać"]
+    assert seg[("bezdomny", "bezdomny")] == [
+        "",
+        "bezdomn",
+        "",
+        "y",
+        "bezdomn+y",
+    ]
+    assert seg[("matki", "matka")] == ["", "matk", "", "i", "matk+i"]
+    assert seg[("czytam", "czytać")] == ["", "czyt", "", "am", "czyt+am"]
     assert seg[("nieczytający", "czytać")] == [
         "nie",
         "czyt",
+        "",
         "ający",
         "nie+czyt+ający",
     ]
     assert seg[("niebezdomnego", "bezdomny")] == [
         "nie",
         "bezdomn",
+        "",
         "ego",
         "nie+bezdomn+ego",
     ]
@@ -193,8 +207,8 @@ def test_stage03c_segments_inflections_and_propagates_cuts(
     assert "bocianowo" not in adv
     assert "bocianowo" not in uninfl
 
-    # Non-alphabetic ending deferred; alternations in linguistic/
-    assert non_alpha == {("abs-em", "abs"): ["", "abs", "-em"]}
+    # Remaining non-alpha deferred; alternations in linguistic/
+    assert non_alpha == {("dwu-", "dwa"): ["", "dw", "u-"]}
     assert alt == {
         ("matce", "matka"): ["matk", "stem_alternation"],
         ("sieci", "sieć"): ["sieć", "stem_alternation"],
@@ -217,3 +231,64 @@ def test_stage03c_segments_inflections_and_propagates_cuts(
     assert summary["stats"]["propagated_rows"] == len(prop)
     assert summary["stats"]["adverb_rows"] == len(adv)
     assert summary["stats"]["uninflected_rows"] == len(uninfl)
+
+
+def test_stage03c_handles_separators_and_removes_urls(
+    tmp_path: Path,
+) -> None:
+    """Segment hyphen/apostrophe endings and move URLs to removed/."""
+    s2 = tmp_path / "02"
+    s3a = tmp_path / "03a"
+    s3b = tmp_path / "03b"
+    out = tmp_path / "03c"
+    apos = "\u2019"
+
+    _write_tsv(
+        s2 / "inflections.tsv",
+        "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
+        "in_nkjp1m\tsource_count",
+        [
+            "abs-em\tabs\t0\t1\t1\t0\t2",
+            f"allemande{apos}a\tallemande\t0\t1\t1\t0\t2",
+            "dj'ami\tdj\t0\t1\t1\t0\t2",
+            "fam-ach\tfama\t0\t1\t1\t0\t2",
+            "http://example.org\thttp\t0\t1\t1\t0\t2",
+            "news:pl.test\tnews\t0\t1\t1\t0\t2",
+            "dwu-\tdwa\t0\t1\t1\t0\t2",
+        ],
+    )
+
+    result = build_stage03c(
+        Stage03cOptions(
+            stage02_dir=s2,
+            stage03a_dir=s3a,
+            stage03b_dir=s3b,
+            output_dir=out,
+            segmentation_sample_modulus=1,
+            non_alpha_sample_modulus=1,
+        )
+    )
+
+    seg = _read_table(result.segmentations_path)
+    assert seg[("abs-em", "abs")] == ["", "abs", "-", "em", "abs+-+em"]
+    assert seg[(f"allemande{apos}a", "allemande")] == [
+        "",
+        "allemande",
+        apos,
+        "a",
+        f"allemande+{apos}+a",
+    ]
+    assert seg[("dj'ami", "dj")] == ["", "dj", "'", "ami", "dj+'+ami"]
+    assert seg[("fam-ach", "fama")] == ["", "fam", "-", "ach", "fam+-+ach"]
+
+    assert _read_table(result.non_alpha_path) == {
+        ("dwu-", "dwa"): ["", "dw", "u-"]
+    }
+    removed_urls = _read_single_table(result.removed_urls_path)
+    assert removed_urls == {
+        "http://example.org": ["http"],
+        "news:pl.test": ["news"],
+    }
+    assert result.separated_rows == len(seg)
+    assert result.separators == {"'": 1, "-": 2, apos: 1}
+    assert result.removed_url_rows == len(removed_urls)

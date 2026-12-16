@@ -84,7 +84,7 @@ dziej	derivational	dziej	20	2	2	20	0	0	2	N:2	N:2	N:20	11.30	3	0	stem	koło+dziej
 dziesiąt	derivational	dziesiąt	2	2	2	2	0	0	2	N:2	N:2	N:2	12.50	2	0	stem	parę+dziesiąt,kilka+dziesiąt
 dł	derivational_clipped	dło	210	30	30	210	0	0	30	V:29,J:1	N:30	N:210	8.59	18	0	-	by+dł+a,by+dł+o,my+dł+a,my+dł+o,by+dł+em
 dło	derivational	dło	6	6	6	0	0	0	6	V:6	N:6	N:6	8.17	0	0	-	dusi+dło,jeba+dło,czesa+dło,kurwi+dło,posuwa+dło
-e	derivational	e	27	27	27	0	0	0	27	J:4	N:2,R:2	N:10,proper:5,R:4,J:2	7.22	12	1	ending	al+e,grabi+e,onlin+e,pierz+e,możliw+e
+e	derivational	e	63	32	32	36	0	0	32	J:4	N:2,R:2	N:45,proper:6,R:4,J:2	8.52	15	1	ending	al+e,grabi+e,onlin+e,pierz+e,hous+e+'+u
 ec	derivational	ec	38	38	38	30	0	0	38	N:22,V:7,J:2,U:1	N:30	N:32,proper:6	7.71	9	0	-	pal+ec,wuj+ec,koni+ec,dunaj+ec,hamul+ec
 eczek	derivational	eczek	20	20	20	10	0	0	20	N:20	N:20	N:18,proper:2	9.35	2	0	-	syn+eczek,anioł+eczek,bar+eczek,dom+eczek,jan+eczek
 eczk	derivational_clipped	eczka,eczki,eczko	1883	241	241	1883	0	0	241	N:239,J:2,V:1	N:239,J:2	N:1861,J:22	10.48	108	0	-	bab+eczk+a,baj+eczk+a,baj+eczk+i,baj+eczk+ą,baj+eczk+ę
@@ -300,7 +300,7 @@ uśka	derivational	uśka	1	1	1	0	0	0	1	N:1	N:1	proper:1	7.00	0	0	-	dan+uśka
 w	derivational_clipped	wa,wać	7037	84	84	7037	0	0	66	V:83,U:3,N:1	V:82,N:1,U:1	V:7028,N:9	11.57	403	1	prefix,stem	czu+w+a,da+w+aj,da+w+ać,da+w+ał,pły+w+a
 wicz	derivational	wicz	11	2	2	10	0	0	2	N:2	N:2	N:10,proper:1	10.82	0	0	-	manko+wicz,manko+wicz+a,manko+wicz+e,manko+wicz+u,manko+wicz+em
 wód	derivational	wód	2	2	2	2	0	0	2	N:2	N:2	N:2	8.50	0	0	stem	jajo+wód,światło+wód
-y	derivational	y	158	158	158	0	0	1	158	N:14,J:1,V:1	J:16	proper:34,J:14,N:13	9.91	35	1	ending	nut+y,aten+y,azor+y,hobb+y,jerz+y
+y	derivational	y	159	159	159	1	0	1	159	N:14,J:1,V:1	J:16	proper:34,J:15,N:13	9.90	36	1	ending	nut+y,aten+y,azor+y,hobb+y,jerz+y
 yc	derivational,derivational_clipped	yc,yca	190	20	20	189	0	0	20	N:13,V:4,J:3	N:20	N:190	9.04	15	0	-	car+yc+a,wież+yc,księż+yc,księż+yc+a,księż+yc+e
 yca	derivational	yca	1	1	1	0	0	0	1	N:1	N:1	N:1	6.00	0	0	-	jeż+yca
 ych	derivational	ych	3	3	3	0	0	0	3	V:3	N:3	proper:2,N:1	7.67	0	0	ending	burz+ych,kurcz+ych,wyleż+ych

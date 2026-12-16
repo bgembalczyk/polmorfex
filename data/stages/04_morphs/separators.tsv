@@ -1,0 +1,4 @@
+morph	total_words	unique_lemmas	unique_stems	unique_endings	word_pos_dist	avg_word_len	nkjp1m_words	examples
+'	76	73	71	9	proper:31,N:9,J:1	8.96	76	aws+'+u,bush+'+a,dj+'+ami,gale+'+a,onr+'+em
+-	894	122	122	30	N:874,proper:5	6.45	49	dj+-+a,pr+-+u,wf+-+u,jkm+-+a,lid+-+u
+’	511	69	66	13	N:503,proper:1	10.66	9	eam+’+u,duke+’+a,dewey+’+a,coudry+’+ego,legendre+’+a

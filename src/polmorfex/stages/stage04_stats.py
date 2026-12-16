@@ -113,6 +113,17 @@ ENDING_COLUMNS = [
     "other_roles",
     "examples",
 ]
+SEPARATOR_COLUMNS = [
+    "morph",
+    "total_words",
+    "unique_lemmas",
+    "unique_stems",
+    "unique_endings",
+    "word_pos_dist",
+    "avg_word_len",
+    "nkjp1m_words",
+    "examples",
+]
 STEM_COLUMNS = [
     "morph",
     "total_words",
@@ -502,6 +513,20 @@ class EndingStats:
 
 
 @dataclass(slots=True)
+class SeparatorStats:
+    """Aggregated metadata for an orthographic separator morph."""
+
+    total_words: int = 0
+    lemmas: set[str] = field(default_factory=set)
+    stems: set[str] = field(default_factory=set)
+    endings: set[str] = field(default_factory=set)
+    word_pos: Counter[str] = field(default_factory=Counter)
+    word_len_sum: int = 0
+    nkjp1m_words: int = 0
+    examples: list[tuple[int, int, str]] = field(default_factory=list)
+
+
+@dataclass(slots=True)
 class StemStats:
     """Aggregated metadata for a single stem morph."""
 
@@ -581,6 +606,9 @@ class MorphCollector:
         self.interfixes: defaultdict[str, InterfixStats] = defaultdict(
             InterfixStats
         )
+        self.separators: defaultdict[str, SeparatorStats] = defaultdict(
+            SeparatorStats
+        )
         self.endings: defaultdict[str, EndingStats] = defaultdict(EndingStats)
         self.stems: defaultdict[str, StemStats] = defaultdict(StemStats)
         self.by_analysis_source: Counter[str] = Counter()
@@ -652,6 +680,8 @@ class MorphCollector:
                 self._record_suffix(idx, piece, rctx)
             elif piece.role == "interfix":
                 self._record_interfix(idx, piece, rctx)
+            elif piece.role == "separator":
+                self._record_separator(idx, piece, rctx)
             elif piece.role == "ending":
                 self._record_ending(idx, piece, rctx)
             else:
@@ -749,6 +779,26 @@ class MorphCollector:
             st.nkjp1m_words += 1
         _add_example(st.examples, rctx.example, _INTERFIX_EXAMPLE_LIMIT)
 
+    def _record_separator(
+        self,
+        idx: int,
+        piece: MorphPiece,
+        rctx: _RecordContext,
+    ) -> None:
+        rec = rctx.rec
+        st = self.separators[intern(piece.morph)]
+        st.total_words += 1
+        st.lemmas.add(rec.base_lemma)
+        if idx > 0:
+            st.stems.add(rec.pieces[idx - 1].morph)
+        if idx + 1 < len(rec.pieces):
+            st.endings.add(rec.pieces[idx + 1].morph)
+        _add_pos(st.word_pos, rec.pos)
+        st.word_len_sum += len(rec.word)
+        if rctx.in_nkjp:
+            st.nkjp1m_words += 1
+        _add_example(st.examples, rctx.example, _DEFAULT_EXAMPLE_LIMIT)
+
     def _record_ending(
         self,
         idx: int,
@@ -764,7 +814,10 @@ class MorphCollector:
             st.inflected_words += 1
         st.lemmas.add(rec.base_lemma)
         if idx > 0:
-            st.stems.add(rec.pieces[idx - 1].morph)
+            prev = idx - 1
+            if prev > 0 and rec.pieces[prev].role == "separator":
+                prev -= 1
+            st.stems.add(rec.pieces[prev].morph)
         if rec.has_infl_prefix:
             st.prefixed_words += 1
         _add_pos(st.word_pos, rec.pos)
@@ -859,6 +912,7 @@ class MorphCollector:
             "prefixes": self._write_prefixes(output_dir, role_sets),
             "suffixes": self._write_suffixes(output_dir, role_sets),
             "interfixes": self._write_interfixes(output_dir, role_sets),
+            "separators": self._write_separators(output_dir),
             "endings": self._write_endings(output_dir, role_sets),
             "stems": self._write_stems(
                 output_dir, role_sets, stem_sample_modulus
@@ -981,6 +1035,35 @@ class MorphCollector:
             )
         return _save_table(
             output_dir, output_dir / "interfixes.tsv", INTERFIX_COLUMNS, rows
+        )
+
+    def _write_separators(
+        self,
+        output_dir: Path,
+    ) -> dict[str, object]:
+        rows: list[str] = []
+        for morph, st in sorted(self.separators.items()):
+            avg_len = f"{st.word_len_sum / st.total_words:.2f}"
+            rows.append(
+                "\t".join(
+                    (
+                        morph,
+                        str(st.total_words),
+                        str(len(st.lemmas)),
+                        str(len(st.stems)),
+                        str(len(st.endings)),
+                        _format_counter(st.word_pos),
+                        avg_len,
+                        str(st.nkjp1m_words),
+                        _format_examples(st.examples),
+                    )
+                )
+            )
+        return _save_table(
+            output_dir,
+            output_dir / "separators.tsv",
+            SEPARATOR_COLUMNS,
+            rows,
         )
 
     def _write_endings(
@@ -1188,6 +1271,10 @@ class MorphCollector:
             "interfixes": {
                 "total": len(self.interfixes),
                 "morphs": sorted(self.interfixes),
+            },
+            "separators": {
+                "total": len(self.separators),
+                "morphs": sorted(self.separators),
             },
             "endings": {
                 "total": len(self.endings),

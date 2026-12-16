@@ -22,8 +22,15 @@ For each ``base_lemma`` paradigm in ``inflections.tsv``:
   ``identity_forms.tsv`` matching a unique ``-y``/``-i`` adjective stem
   with ``-ie``/``-o`` go to ``adverb_segmentations.tsv``; remaining
   common uninflected words go to ``uninflected_words.tsv``.
-- Forms with non-alphabetic endings (e.g. ``abs-em``, ``dj'ami``) go to
-  ``deferred/non_alphabetic_endings.tsv``.
+- Forms with an orthographic separator (hyphen or apostrophe) between
+  ``base_lemma`` (or ``stem``) and an alphabetic ending (e.g.
+  ``abs-em``, ``dj'ami``) are segmented into
+  ``stem + separator + ending`` right inside
+  ``inflection_segmentations.tsv``.
+- Corpus URI/URL entries (e.g. ``http://...``, ``news:...``) go to
+  ``removed/urls.tsv``.
+- Remaining forms with non-alphabetic endings (e.g. ``dwu-``,
+  ``fajerwerk''``) go to ``deferred/non_alphabetic_endings.tsv``.
 - Forms with stem alternations or stems shorter than ``min_stem_length``
   go to ``linguistic/alternations.tsv``.
 """
@@ -69,9 +76,18 @@ DEFAULT_NON_ALPHA_MODULUS = 10
 _SEPARATOR = "+"
 _POLISH_VOWELS = frozenset("aąeęioóuy")
 _ADVERB_SUFFIXES = ("ie", "o")
+_ORTHO_SEPARATORS = ("-", "'", "\u2019")
 _MAX_PREFIX_LEN = 4
 _MIN_INFINITIVE_LEN = 2
-_INFL_COLUMNS = ["word", "base_lemma", "prefix", "stem", "ending", "morphs"]
+_INFL_COLUMNS = [
+    "word",
+    "base_lemma",
+    "prefix",
+    "stem",
+    "separator",
+    "ending",
+    "morphs",
+]
 _PROP_COLUMNS = ["word", "base_lemma", "base_morphs", "morphs"]
 _ADV_COLUMNS = [
     "word",
@@ -85,6 +101,7 @@ _ADV_COLUMNS = [
 _UNINFLECTED_COLUMNS = ["word", "pos"]
 _ALT_COLUMNS = ["word", "base_lemma", "stem", "reason"]
 _NON_ALPHA_COLUMNS = ["word", "base_lemma", "prefix", "stem", "ending"]
+_URL_COLUMNS = ["word", "base_lemma"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -116,17 +133,21 @@ class Stage03cResult:
     uninflected_path: Path
     alternations_path: Path
     non_alpha_path: Path
+    removed_urls_path: Path
     summary_path: Path
     clean_rows: int
     citation_rows: int
     prefixed_rows: int
+    separated_rows: int
     zero_ending_rows: int
     propagated_rows: int
     adverb_rows: int
     uninflected_rows: int
     non_alpha_rows: int
+    removed_url_rows: int
     linguistic: dict[str, int]
     prefixes: dict[str, int]
+    separators: dict[str, int]
     unique_stems: int
     unique_endings: int
     elapsed_seconds: float
@@ -292,6 +313,32 @@ def _base_stem(lemma: str, forms: set[str]) -> str:
     return stem
 
 
+def _is_url_token(word: str, ending: str) -> bool:
+    """Return True if ``word`` is a corpus URI/URL artifact."""
+    return "://" in word or (ending.startswith(":") and "." in ending)
+
+
+def _split_separated_inflection(
+    word: str,
+    lemma: str,
+    prefix: str,
+    stem: str,
+    ending: str,
+) -> tuple[str, str, str] | None:
+    """Split ``(stem, sep, ending)`` around a hyphen or apostrophe."""
+    body = word[len(prefix) :]
+    for sep in _ORTHO_SEPARATORS:
+        if body.startswith(lemma + sep):
+            tail = body[len(lemma) + 1 :]
+            if tail and tail.isalpha():
+                return lemma, sep, tail
+    if len(ending) > 1 and ending[0] in _ORTHO_SEPARATORS:
+        tail = ending[1:]
+        if tail.isalpha():
+            return stem, ending[0], tail
+    return None
+
+
 def _split_inflection(
     word: str,
     lemma: str,
@@ -377,11 +424,14 @@ def _write_count_list(
 class _BuildCounters:
     citation: int = 0
     prefixed: int = 0
+    separated: int = 0
     zero_ending: int = 0
     linguistic: Counter[str] = field(default_factory=Counter)
     prefixes: Counter[str] = field(default_factory=Counter)
+    separators: Counter[str] = field(default_factory=Counter)
     stems: Counter[str] = field(default_factory=Counter)
     endings: Counter[str] = field(default_factory=Counter)
+    removed_urls: list[str] = field(default_factory=list)
 
 
 @dataclass(slots=True)
@@ -406,10 +456,10 @@ class _ProcessingContext:
 
 def _render_propagated(
     word: str,
-    parts: tuple[str, str, str],
+    parts: tuple[str, str, str, str],
     lemma_cuts: set[int] | None,
 ) -> str:
-    prefix, stem, ending = parts
+    prefix, stem, separator, ending = parts
     offset = len(prefix)
     combined_cuts = (
         {offset + cut for cut in lemma_cuts if 0 < cut < len(stem)}
@@ -418,14 +468,17 @@ def _render_propagated(
     )
     if prefix:
         combined_cuts.add(offset)
-    if ending:
+    if separator:
+        combined_cuts.add(offset + len(stem))
+        combined_cuts.add(offset + len(stem) + len(separator))
+    elif ending:
         combined_cuts.add(offset + len(stem))
     return _render_cuts(word, combined_cuts)
 
 
 def _write_propagated(
     pair: tuple[str, str],
-    parts: tuple[str, str, str],
+    parts: tuple[str, str, str, str],
     ctx: _ProcessingContext,
 ) -> None:
     word, lemma = pair
@@ -472,17 +525,28 @@ def _process_pair(pair: tuple[str, str], ctx: _ProcessingContext) -> None:
         return
 
     prefix, ending = split
+    separator = ""
     if ending and not ending.isalpha():
-        ctx.tables.non_alpha.write(
-            (word, lemma, prefix, stem, ending),
-            sampled=in_pair_sample(word, lemma, opts.non_alpha_sample_modulus),
+        if _is_url_token(word, ending):
+            ctx.counters.removed_urls.append(f"{word}\t{lemma}")
+            return
+        sep_split = _split_separated_inflection(
+            word, lemma, prefix, stem, ending
         )
-        return
+        if sep_split is None:
+            ctx.tables.non_alpha.write(
+                (word, lemma, prefix, stem, ending),
+                sampled=in_pair_sample(
+                    word, lemma, opts.non_alpha_sample_modulus
+                ),
+            )
+            return
+        stem, separator, ending = sep_split
 
-    parts = [part for part in (prefix, stem, ending) if part]
+    parts = [part for part in (prefix, stem, separator, ending) if part]
     morphs = _SEPARATOR.join(parts)
     ctx.tables.segmentations.write(
-        (word, lemma, prefix, stem, ending, morphs),
+        (word, lemma, prefix, stem, separator, ending, morphs),
         sampled=in_pair_sample(word, lemma, opts.segmentation_sample_modulus),
     )
     if word == lemma:
@@ -490,12 +554,15 @@ def _process_pair(pair: tuple[str, str], ctx: _ProcessingContext) -> None:
     if prefix:
         ctx.counters.prefixed += 1
         ctx.counters.prefixes[prefix] += 1
+    if separator:
+        ctx.counters.separated += 1
+        ctx.counters.separators[separator] += 1
     if not ending:
         ctx.counters.zero_ending += 1
     ctx.counters.stems[stem] += 1
     ctx.counters.endings[ending] += 1
 
-    _write_propagated(pair, (prefix, stem, ending), ctx)
+    _write_propagated(pair, (prefix, stem, separator, ending), ctx)
 
 
 def _process_uninflected_identities(
@@ -523,7 +590,7 @@ def _process_uninflected_identities(
                 )
                 propagated = _render_propagated(
                     word,
-                    (prefix, stem, suffix),
+                    (prefix, stem, "", suffix),
                     ctx.base_cuts.get(base_adj),
                 )
                 ctx.tables.adverbs.write(
@@ -631,6 +698,17 @@ def build_stage03c(options: Stage03cOptions | None = None) -> Stage03cResult:
     stems_summary = _write_count_list(
         out, out / "stems.tsv", counters.stems, "local"
     )
+    removed_urls_path = out / "removed" / "urls.tsv"
+    removed_urls_path.parent.mkdir(parents=True, exist_ok=True)
+    write_tsv(removed_urls_path, _URL_COLUMNS, counters.removed_urls)
+    removed_urls_summary = {
+        "path": removed_urls_path.relative_to(out).as_posix(),
+        "storage": "git",
+        "rows": len(counters.removed_urls),
+        "bytes": removed_urls_path.stat().st_size,
+        "sha256": compute_sha256(removed_urls_path),
+        "columns": list(_URL_COLUMNS),
+    }
 
     summary = {
         "stage": "03c_inflections",
@@ -638,8 +716,9 @@ def build_stage03c(options: Stage03cOptions | None = None) -> Stage03cResult:
             "Consonant-preserving inflectional segmentation of Stage 02 "
             "inflections.tsv and citation forms from identity_forms.tsv, "
             "with data-driven paradigm prefix discovery (nie+, naj+), "
+            "orthographic separator handling (hyphen/apostrophe), "
             "propagation of Stage 03a/03b cuts, and deadjectival adverb "
-            "segmentation for uninflected adverbs."
+            "uninflected adverbs."
         ),
         "upstream_stage": {
             "stage": "02_word_relations",
@@ -653,6 +732,8 @@ def build_stage03c(options: Stage03cOptions | None = None) -> Stage03cResult:
             "clean_rows": tables.segmentations.rows,
             "citation_rows": counters.citation,
             "prefixed_rows": counters.prefixed,
+            "separated_rows": counters.separated,
+            "separators": dict(sorted(counters.separators.items())),
             "zero_ending_rows": counters.zero_ending,
             "propagated_rows": tables.propagated.rows,
             "adverb_rows": tables.adverbs.rows,
@@ -676,6 +757,9 @@ def build_stage03c(options: Stage03cOptions | None = None) -> Stage03cResult:
             "reasons": dict(sorted(counters.linguistic.items())),
             "alternations": tables.alternations.summary(out),
         },
+        "removed": {
+            "urls": removed_urls_summary,
+        },
     }
     summary_path.write_text(
         yaml.safe_dump(summary, sort_keys=False, allow_unicode=True),
@@ -688,17 +772,21 @@ def build_stage03c(options: Stage03cOptions | None = None) -> Stage03cResult:
         uninflected_path=tables.uninflected.path,
         alternations_path=tables.alternations.path,
         non_alpha_path=tables.non_alpha.path,
+        removed_urls_path=removed_urls_path,
         summary_path=summary_path,
         clean_rows=tables.segmentations.rows,
         citation_rows=counters.citation,
         prefixed_rows=counters.prefixed,
+        separated_rows=counters.separated,
         zero_ending_rows=counters.zero_ending,
         propagated_rows=tables.propagated.rows,
         adverb_rows=tables.adverbs.rows,
         uninflected_rows=tables.uninflected.rows,
         non_alpha_rows=tables.non_alpha.rows,
+        removed_url_rows=len(counters.removed_urls),
         linguistic=dict(sorted(counters.linguistic.items())),
         prefixes=dict(sorted(counters.prefixes.items())),
+        separators=dict(sorted(counters.separators.items())),
         unique_stems=len(counters.stems),
         unique_endings=len(counters.endings),
         elapsed_seconds=round(time.perf_counter() - t0, 2),

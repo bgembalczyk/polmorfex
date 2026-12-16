@@ -67,6 +67,7 @@ def _setup_fixture_stages(tmp_path: Path) -> Stage04Options:
         "in_nkjp1m\tsource_count",
         [
             "abak\tabaka\t0\t1\t1\t0\t2",
+            "abs-em\tabs\t0\t1\t1\t1\t3",
             "anarchokapitalizmu\tanarchokapitalizm\t0\t1\t1\t0\t2",
             "bezczynności\tbezczynność\t0\t1\t1\t1\t3",
             "domowego\tdomowy\t0\t1\t1\t1\t3",
@@ -81,6 +82,7 @@ def _setup_fixture_stages(tmp_path: Path) -> Stage04Options:
         [
             "abak\t0\t1\t1\t0\t2\tN",
             "abaka\t0\t1\t1\t0\t2\tN",
+            "abs\t0\t1\t1\t1\t3\tN",
             "aczkolwiek\t0\t1\t1\t1\t3\t",
             "anarchokapitalizm\t0\t1\t1\t0\t2\tN",
             "bezczynność\t0\t1\t1\t1\t3\tN",
@@ -153,18 +155,19 @@ def _setup_fixture_stages(tmp_path: Path) -> Stage04Options:
     )
     _write_tsv(
         s3c / "inflection_segmentations.tsv",
-        "word\tbase_lemma\tprefix\tstem\tending\tmorphs",
+        "word\tbase_lemma\tprefix\tstem\tseparator\tending\tmorphs",
         [
-            "abak\tabak\t\tabak\t\tabak",
-            "abak\tabaka\t\tabak\t\tabak",
+            "abak\tabak\t\tabak\t\t\tabak",
+            "abak\tabaka\t\tabak\t\t\tabak",
+            "abs-em\tabs\t\tabs\t-\tem\tabs+-+em",
             (
                 "anarchokapitalizmu\tanarchokapitalizm\t\t"
-                "anarchokapitalizm\tu\tanarchokapitalizm+u"
+                "anarchokapitalizm\t\tu\tanarchokapitalizm+u"
             ),
-            "bezczynności\tbezczynność\t\tbezczynnośc\ti\tbezczynnośc+i",
-            "domowego\tdomowy\t\tdomow\tego\tdomow+ego",
-            "niebezdomnego\tbezdomny\tnie\tbezdomn\tego\tnie+bezdomn+ego",
-            "słownikami\tsłownik\t\tsłownik\tami\tsłownik+ami",
+            "bezczynności\tbezczynność\t\tbezczynnośc\t\ti\tbezczynnośc+i",
+            "domowego\tdomowy\t\tdomow\t\tego\tdomow+ego",
+            ("niebezdomnego\tbezdomny\tnie\tbezdomn\t\tego\tnie+bezdomn+ego"),
+            "słownikami\tsłownik\t\tsłownik\t\tami\tsłownik+ami",
         ],
     )
     _write_tsv(
@@ -214,6 +217,10 @@ def test_stage04_word_decompositions_and_invariants(
     assert ("abak", "abaka") in words
     assert result.dual_analysis_words == 1
     assert result.unique_words == len({w for w, _ in words})
+
+    assert words[("abs-em", "abs")]["morphs"] == "abs+-+em"
+    assert words[("abs-em", "abs")]["morph_types"] == "stem+separator+ending"
+    assert words[("abs-em", "abs")]["analysis_source"] == "03c_inflection"
 
     assert words[("niebezdomnego", "bezdomny")]["morphs"] == "nie+bez+domn+ego"
     assert (
@@ -305,6 +312,7 @@ def test_stage04_morph_inventory_tables(tmp_path: Path) -> None:
     prefixes = _read_by_key(result.prefixes_path)
     suffixes = _read_by_key(result.suffixes_path)
     interfixes = _read_by_key(result.interfixes_path)
+    separators = _read_by_key(result.separators_path)
     endings = _read_by_key(result.endings_path)
     stems = _read_by_key(result.stems_path)
     roles = _read_by_key(result.morph_roles_path)
@@ -325,6 +333,10 @@ def test_stage04_morph_inventory_tables(tmp_path: Path) -> None:
     assert interfixes[("o",)]["compound_lemmas"] == "2"
     assert interfixes[("o",)]["unique_left_stems"] == "2"
     assert interfixes[("o",)]["other_roles"] == "suffix"
+
+    assert separators[("-",)]["total_words"] == "1"
+    assert separators[("-",)]["unique_stems"] == "1"
+    assert separators[("-",)]["unique_endings"] == "1"
 
     assert endings[("0",)]["total_words"] == "2"
     assert endings[("0",)]["citation_words"] == "1"
