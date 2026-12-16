@@ -1,0 +1,103 @@
+"""Which sources an item came from, as a bit mask."""
+
+from enum import IntFlag
+from typing import TYPE_CHECKING
+
+from polmorfex.core.morphology import EMPTY_CELL
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
+
+
+class SourceFlag(IntFlag):
+    """One bit per imported source; names are the manifest ids."""
+
+    MORPHYNET = 1 << 0
+    UNISEGMENTS_METAMORPHOSIS = 1 << 1
+    SGJP = 1 << 2
+    POLIMORF = 1 << 3
+    NKJP1M = 1 << 4
+
+    @property
+    def source_id(self) -> str:
+        """Directory name of the source."""
+        return str(self.name).lower()
+
+    @property
+    def short_name(self) -> str:
+        """Source name as used in the ``in_<name>`` columns."""
+        return self.source_id.removeprefix("unisegments_")
+
+    @property
+    def column(self) -> str:
+        """Name of the flag column in the stage tables."""
+        return f"in_{self.short_name}"
+
+
+ALL_SOURCES: tuple[SourceFlag, ...] = tuple(SourceFlag)
+# MorphyNet is derivational only, so it never marks inflections.
+INFLECTION_SOURCES: tuple[SourceFlag, ...] = ALL_SOURCES[1:]
+
+_MASKS = range(1 << len(ALL_SOURCES))
+_FULL_NAMES = tuple(
+    ",".join(sorted(s.source_id for s in ALL_SOURCES if mask & s))
+    for mask in _MASKS
+)
+_SHORT_NAMES = tuple(
+    ",".join(sorted(s.short_name for s in ALL_SOURCES if mask & s))
+    or EMPTY_CELL
+    for mask in _MASKS
+)
+_MASK_BY_NAME: dict[str, SourceFlag] = {
+    name: source
+    for source in ALL_SOURCES
+    for name in (source.source_id, source.short_name)
+}
+
+
+def source_names(mask: int) -> list[str]:
+    """Return ids of the sources set in ``mask``, in bit order."""
+    return [source.source_id for source in ALL_SOURCES if mask & source]
+
+
+def format_sources(mask: int) -> str:
+    """Format ``mask`` as the value of a ``sources`` column."""
+    return _FULL_NAMES[mask]
+
+
+def format_short_sources(mask: int) -> str:
+    """Format ``mask`` with short names and ``-`` for none."""
+    return _SHORT_NAMES[mask]
+
+
+def flag_columns(sources: tuple[SourceFlag, ...]) -> list[str]:
+    """Return the 0/1 column names followed by ``source_count``."""
+    return [*(source.column for source in sources), "source_count"]
+
+
+def format_flags(mask: int, sources: tuple[SourceFlag, ...]) -> str:
+    """Return the values matching :func:`flag_columns`."""
+    bits = "\t".join("1" if mask & source else "0" for source in sources)
+    return f"{bits}\t{mask.bit_count()}"
+
+
+def mask_from_flags(
+    cells: Iterable[str],
+    sources: tuple[SourceFlag, ...],
+) -> int:
+    """Pack ``0``/``1`` source flag cells matching ``sources``."""
+    mask = 0
+    for source, cell in zip(sources, cells, strict=True):
+        if cell == "1":
+            mask |= source
+    return mask
+
+
+def mask_from_csv(sources: str) -> int:
+    """Pack a comma-separated source string into a bit mask."""
+    mask = 0
+    for token in sources.split(","):
+        source = _MASK_BY_NAME.get(token.strip())
+        if source is not None:
+            mask |= source
+    return mask

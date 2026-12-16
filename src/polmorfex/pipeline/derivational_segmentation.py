@@ -1,4 +1,4 @@
-"""Stage 03a: split Stage 02 pairs with a known affix into morphs.
+"""Split derivational pairs with a known affix into morphs.
 
 Only ``derivations.tsv`` and ``ambiguous.tsv`` are used: they name the
 affix, so stem alternations can be detected. Inflectional pairs are left
@@ -25,31 +25,50 @@ import time
 from collections import Counter, defaultdict
 from contextlib import ExitStack
 from dataclasses import dataclass
-from enum import StrEnum
-from itertools import pairwise
-from pathlib import Path
-from typing import TYPE_CHECKING, TextIO
+from typing import TYPE_CHECKING
 
-import yaml
-
-from polmorfex.sources import compute_sha256
-from polmorfex.stages.output import read_columns
-from polmorfex.stages.sampling import in_canary_sample, in_pair_sample
-from polmorfex.stages.stage02_tables import write_tsv
-from polmorfex.stages.stage02_word_relations import (
-    DEFAULT_OUTPUT_DIR as DEFAULT_STAGE02_DIR,
+from polmorfex.core.io import (
+    SampledTsvWriter,
+    prepare_output_dir,
+    read_columns,
+    write_count_table,
+    write_summary_yaml,
+    write_tsv_summary,
 )
+from polmorfex.core.morphology import (
+    INTERFIXES,
+    MORPH_SEPARATOR,
+    SplitReason,
+    render_cuts,
+    split_prefix,
+    split_suffix,
+)
+from polmorfex.core.paths import (
+    AMBIGUOUS_FILENAME,
+    DEFAULT_DERIVATIONAL_SEG_DIR,
+    DEFAULT_WORD_RELATIONS_DIR,
+    DERIVATIONAL_SEG_DIRNAME,
+    DERIVATIONS_FILENAME,
+    NO_CUT_FILENAME,
+    PREFIX_SEGMENTATIONS_FILENAME,
+    PREFIX_SUFFIX_SEGMENTATIONS_FILENAME,
+    SUFFIX_SEGMENTATIONS_FILENAME,
+)
+from polmorfex.core.sampling import in_canary_sample, in_pair_sample
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
+    from pathlib import Path
 
-DEFAULT_OUTPUT_DIR = Path("data/stages/03a_segmentations")
-_SEPARATOR = "+"
+    from polmorfex.core.morphology import Split
+
 _COLUMNS = ["word", "morphs"]
-_AFFIX_TYPES = ("prefix", "suffix", "prefix_suffix")
+_TABLE_FILENAMES = {
+    "prefix": PREFIX_SEGMENTATIONS_FILENAME,
+    "suffix": SUFFIX_SEGMENTATIONS_FILENAME,
+    "prefix_suffix": PREFIX_SUFFIX_SEGMENTATIONS_FILENAME,
+}
 _MORPH_LISTS = ("prefixes", "suffixes", "stems")
-# The Polish interfixes; ``0`` is the empty one.
-INTERFIXES = ("o", "i", "y", "u", "0")
 _AMBIGUOUS_CUT_COLUMNS = ["word", "morphs", "reason"]
 _DEFERRED_COLUMNS = [
     "word",
@@ -61,59 +80,19 @@ _DEFERRED_COLUMNS = [
 ]
 
 
-class Reason(StrEnum):
-    """Why a pair could not be split."""
-
-    STEM_MISMATCH = "stem_mismatch"
-    PREFIX_MISMATCH = "prefix_mismatch"
-    AFFIX_NOT_IN_WORD = "affix_not_in_word"
-    PLUS_IN_WORD = "plus_in_word"
-
-
-# Cut positions in the word and in its base lemma. A position equal to
-# the length of the string means no cut there.
-type Split = tuple[int, int]
-
-
-def split_suffix(word: str, base: str, suffix: str) -> Split | Reason:
-    """``word = stem + suffix``; the stem must also start ``base``."""
-    stem = word.removesuffix(suffix)
-    if stem == word or not stem:
-        return Reason.AFFIX_NOT_IN_WORD
-    if not base.startswith(stem):
-        return Reason.STEM_MISMATCH
-    return len(stem), len(stem)
-
-
-def split_prefix(word: str, base: str, prefix: str) -> Split | Reason:
-    """``word = prefix + base``, with the base unchanged."""
-    if word == prefix or not word.startswith(prefix):
-        return Reason.AFFIX_NOT_IN_WORD
-    if word != prefix + base:
-        return Reason.PREFIX_MISMATCH
-    return len(prefix), len(base)
-
-
-def segment(word: str, cuts: set[int]) -> str:
-    """Render ``word`` cut at every position in ``cuts`` inside it."""
-    inner = sorted(cut for cut in cuts if 0 < cut < len(word))
-    bounds = [0, *inner, len(word)]
-    return _SEPARATOR.join(word[start:end] for start, end in pairwise(bounds))
-
-
 @dataclass(frozen=True, slots=True)
-class Stage03aOptions:
-    """Paths and sampling parameters for Stage 03a."""
+class DerivationalSegmentationOptions:
+    """Paths and sampling parameters for derivational segmentation."""
 
-    stage02_dir: Path = DEFAULT_STAGE02_DIR
-    output_dir: Path = DEFAULT_OUTPUT_DIR
+    word_relations_dir: Path = DEFAULT_WORD_RELATIONS_DIR
+    output_dir: Path = DEFAULT_DERIVATIONAL_SEG_DIR
     sample_modulus: int = 10
     alternation_sample_modulus: int = 5
 
 
 @dataclass(frozen=True, slots=True)
-class Stage03aResult:
-    """Summary of a completed Stage 03a build."""
+class DerivationalSegmentationResult:
+    """Summary of a completed derivational segmentation."""
 
     prefixes_path: Path
     suffixes_path: Path
@@ -131,56 +110,6 @@ class Stage03aResult:
     elapsed_seconds: float
 
 
-class _Table:
-    """A TSV written row by row, together with its canary sample."""
-
-    def __init__(
-        self,
-        stack: ExitStack,
-        path: Path,
-        sample_path: Path,
-        columns: list[str],
-    ) -> None:
-        self.path = path
-        self.sample_path = sample_path
-        self.columns = columns
-        self.rows = 0
-        self.sample_rows = 0
-        self._full = self._open(stack, path)
-        self._sample = self._open(stack, sample_path)
-
-    def _open(self, stack: ExitStack, path: Path) -> TextIO:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        handle = stack.enter_context(
-            path.open("w", encoding="utf-8", newline="\n")
-        )
-        handle.write("\t".join(self.columns) + "\n")
-        return handle
-
-    def write(self, values: tuple[str, ...], *, sampled: bool) -> None:
-        line = "\t".join(values) + "\n"
-        self._full.write(line)
-        self.rows += 1
-        if sampled:
-            self._sample.write(line)
-            self.sample_rows += 1
-
-    def summary(self, root: Path) -> dict[str, object]:
-        """Describe the closed files for ``SUMMARY.yaml``."""
-        return {
-            "path": self.path.relative_to(root).as_posix(),
-            "rows": self.rows,
-            "bytes": self.path.stat().st_size,
-            "sha256": compute_sha256(self.path),
-            "columns": list(self.columns),
-            "sample_file": {
-                "path": self.sample_path.relative_to(root).as_posix(),
-                "rows": self.sample_rows,
-                "sha256": compute_sha256(self.sample_path),
-            },
-        }
-
-
 @dataclass(frozen=True, slots=True)
 class _Pair:
     word: str
@@ -188,7 +117,7 @@ class _Pair:
     relation: str
     morpheme: str
     affix_type: str
-    split: Split | Reason
+    split: Split | SplitReason
 
 
 def _affixed_pairs(path: Path, relation: str) -> Iterator[_Pair]:
@@ -222,7 +151,7 @@ class _SortedOutputs:
 
 @dataclass(slots=True)
 class _SortContext:
-    tables: dict[str, _Table]
+    tables: dict[str, SampledTsvWriter]
     morph_counts: dict[str, Counter[str]]
     sample_modulus: int
     out: _SortedOutputs
@@ -236,47 +165,47 @@ def _classify_direct_word(
 ) -> None:
     out = sctx.out
     if len(prefs) > 1:
-        morphs = segment(word, prefs | suffs)
+        morphs = render_cuts(word, prefs | suffs)
         out.ambiguous.append(f"{word}\t{morphs}\tmultiple_prefix_cuts")
         out.ambiguous_reasons["multiple_prefix_cuts"] += 1
         return
     if len(suffs) > 1:
-        morphs = segment(word, prefs | suffs)
+        morphs = render_cuts(word, prefs | suffs)
         out.several.append(f"{word}\t{morphs}")
         return
     if len(prefs) == 1 and not suffs:
-        morphs = segment(word, prefs)
+        morphs = render_cuts(word, prefs)
         sctx.tables["prefix"].write(
             (word, morphs),
             sampled=in_canary_sample(word, sctx.sample_modulus),
         )
-        head, tail = morphs.split(_SEPARATOR)
+        head, tail = morphs.split(MORPH_SEPARATOR)
         sctx.morph_counts["prefixes"][head] += 1
         sctx.morph_counts["stems"][tail] += 1
         return
     if len(suffs) == 1 and not prefs:
-        morphs = segment(word, suffs)
+        morphs = render_cuts(word, suffs)
         sctx.tables["suffix"].write(
             (word, morphs),
             sampled=in_canary_sample(word, sctx.sample_modulus),
         )
-        head, tail = morphs.split(_SEPARATOR)
+        head, tail = morphs.split(MORPH_SEPARATOR)
         sctx.morph_counts["stems"][head] += 1
         sctx.morph_counts["suffixes"][tail] += 1
         return
     p_cut = next(iter(prefs))
     s_cut = next(iter(suffs))
     if p_cut >= s_cut:
-        morphs = segment(word, prefs | suffs)
+        morphs = render_cuts(word, prefs | suffs)
         out.ambiguous.append(f"{word}\t{morphs}\toverlapping_affixes")
         out.ambiguous_reasons["overlapping_affixes"] += 1
         return
-    morphs = segment(word, {p_cut, s_cut})
+    morphs = render_cuts(word, {p_cut, s_cut})
     sctx.tables["prefix_suffix"].write(
         (word, morphs),
         sampled=in_canary_sample(word, sctx.sample_modulus),
     )
-    pref_part, stem_part, suff_part = morphs.split(_SEPARATOR)
+    pref_part, stem_part, suff_part = morphs.split(MORPH_SEPARATOR)
     sctx.morph_counts["prefixes"][pref_part] += 1
     sctx.morph_counts["stems"][stem_part] += 1
     sctx.morph_counts["suffixes"][suff_part] += 1
@@ -284,7 +213,7 @@ def _classify_direct_word(
 
 def _sort_words(
     cut_sets: _CutSets,
-    tables: dict[str, _Table],
+    tables: dict[str, SampledTsvWriter],
     morph_counts: dict[str, Counter[str]],
     sample_modulus: int,
 ) -> _SortedOutputs:
@@ -306,49 +235,39 @@ def _sort_words(
         if not bases:
             out.uncut.append(word)
         elif len(bases) == 1:
-            morphs = segment(word, bases)
+            morphs = render_cuts(word, bases)
             tables["suffix"].write(
                 (word, morphs),
                 sampled=in_canary_sample(word, sample_modulus),
             )
-            head, tail = morphs.split(_SEPARATOR)
+            head, tail = morphs.split(MORPH_SEPARATOR)
             morph_counts["stems"][head] += 1
             morph_counts["suffixes"][tail] += 1
         else:
-            morphs = segment(word, bases)
+            morphs = render_cuts(word, bases)
             out.ambiguous.append(f"{word}\t{morphs}\tmultiple_base_cuts")
             out.ambiguous_reasons["multiple_base_cuts"] += 1
     return out
 
 
-def _write_list(
-    root: Path, path: Path, columns: list[str], rows: list[str]
-) -> dict[str, object]:
-    """Write a plain word list and describe it for the summary."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    write_tsv(path, columns, rows)
-    return {
-        "path": path.relative_to(root).as_posix(),
-        "rows": len(rows),
-        "bytes": path.stat().st_size,
-        "sha256": compute_sha256(path),
-        "columns": list(columns),
-    }
+def _record_cuts(pair: _Pair, split: Split, cut_sets: _CutSets) -> None:
+    word_cut, base_cut = split
+    cut_sets.all_words.add(pair.word)
+    cut_sets.all_words.add(pair.base)
+    if 0 < word_cut < len(pair.word):
+        if pair.affix_type == "prefix":
+            cut_sets.direct_prefix[pair.word].add(word_cut)
+        else:
+            cut_sets.direct_suffix[pair.word].add(word_cut)
+    if 0 < base_cut < len(pair.base):
+        cut_sets.base_end[pair.base].add(base_cut)
 
 
-def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
-    """Split derivational and ambiguous pairs."""
-    t0 = time.perf_counter()
-    opts = options if options is not None else Stage03aOptions()
-    out = opts.output_dir
-    out.mkdir(parents=True, exist_ok=True)
-    summary_path = out / "SUMMARY.yaml"
-    summary_path.unlink(missing_ok=True)
-
-    sources = (
-        _affixed_pairs(opts.stage02_dir / "derivations.tsv", "derivation"),
-        _affixed_pairs(opts.stage02_dir / "ambiguous.tsv", "ambiguous"),
-    )
+def _collect_cuts(
+    opts: DerivationalSegmentationOptions,
+    alternations: SampledTsvWriter,
+) -> tuple[_CutSets, Counter[str], Counter[str]]:
+    """Collect cuts for pairs; unsplittable pairs go to alternations."""
     segmented: Counter[str] = Counter()
     linguistic: Counter[str] = Counter()
     cut_sets = _CutSets(
@@ -357,91 +276,102 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
         direct_suffix=defaultdict(set),
         base_end=defaultdict(set),
     )
+    sources = (
+        _affixed_pairs(
+            opts.word_relations_dir / DERIVATIONS_FILENAME, "derivation"
+        ),
+        _affixed_pairs(
+            opts.word_relations_dir / AMBIGUOUS_FILENAME, "ambiguous"
+        ),
+    )
+    for pairs in sources:
+        for pair in pairs:
+            split = pair.split
+            if MORPH_SEPARATOR in pair.word or MORPH_SEPARATOR in pair.base:
+                split = SplitReason.PLUS_IN_WORD
+            if isinstance(split, SplitReason):
+                linguistic[split.value] += 1
+                alternations.write(
+                    (
+                        pair.word,
+                        pair.base,
+                        pair.relation,
+                        pair.morpheme,
+                        pair.affix_type,
+                        split.value,
+                    ),
+                    sampled=in_pair_sample(
+                        pair.word,
+                        pair.base,
+                        opts.alternation_sample_modulus,
+                    ),
+                )
+                continue
+            segmented[pair.relation] += 1
+            _record_cuts(pair, split, cut_sets)
+    return cut_sets, segmented, linguistic
+
+
+def segment_derivations(
+    options: DerivationalSegmentationOptions | None = None,
+) -> DerivationalSegmentationResult:
+    """Split derivational and ambiguous pairs into morphs."""
+    t0 = time.perf_counter()
+    opts = (
+        options if options is not None else DerivationalSegmentationOptions()
+    )
+    out = opts.output_dir
+    summary_path = prepare_output_dir(out)
 
     with ExitStack() as stack:
         tables = {
-            affix_type: _Table(
+            affix_type: SampledTsvWriter(
                 stack,
-                out / f"{affix_type}_segmentations.tsv",
-                out / f"sample_{affix_type}_segmentations.tsv",
+                out / filename,
+                out / f"sample_{filename}",
                 _COLUMNS,
             )
-            for affix_type in _AFFIX_TYPES
+            for affix_type, filename in _TABLE_FILENAMES.items()
         }
-        alternations = _Table(
+        alternations = SampledTsvWriter(
             stack,
             out / "linguistic" / "alternations.tsv",
             out / "linguistic" / "sample_alternations.tsv",
             _DEFERRED_COLUMNS,
         )
-        for pairs in sources:
-            for pair in pairs:
-                split = pair.split
-                if _SEPARATOR in pair.word or _SEPARATOR in pair.base:
-                    split = Reason.PLUS_IN_WORD
-                if isinstance(split, Reason):
-                    linguistic[split.value] += 1
-                    alternations.write(
-                        (
-                            pair.word,
-                            pair.base,
-                            pair.relation,
-                            pair.morpheme,
-                            pair.affix_type,
-                            split.value,
-                        ),
-                        sampled=in_pair_sample(
-                            pair.word,
-                            pair.base,
-                            opts.alternation_sample_modulus,
-                        ),
-                    )
-                    continue
-                segmented[pair.relation] += 1
-                word_cut, base_cut = split
-                cut_sets.all_words.add(pair.word)
-                cut_sets.all_words.add(pair.base)
-                if 0 < word_cut < len(pair.word):
-                    if pair.affix_type == "prefix":
-                        cut_sets.direct_prefix[pair.word].add(word_cut)
-                    else:
-                        cut_sets.direct_suffix[pair.word].add(word_cut)
-                if 0 < base_cut < len(pair.base):
-                    cut_sets.base_end[pair.base].add(base_cut)
-
+        cut_sets, segmented, linguistic = _collect_cuts(opts, alternations)
         morph_counts: dict[str, Counter[str]] = {
             name: Counter() for name in _MORPH_LISTS
         }
         sorted_out = _sort_words(
             cut_sets, tables, morph_counts, opts.sample_modulus
         )
-    several_path = out / "deferred" / "several_cuts.tsv"
-    ambiguous_path = out / "linguistic" / "ambiguous_cuts.tsv"
-    uncut_path = out / "no_cut.tsv"
-    several_summary = _write_list(
-        out, several_path, _COLUMNS, sorted_out.several
-    )
-    ambiguous_summary = _write_list(
-        out, ambiguous_path, _AMBIGUOUS_CUT_COLUMNS, sorted_out.ambiguous
-    )
-    uncut_summary = _write_list(out, uncut_path, ["word"], sorted_out.uncut)
 
+    several_summary = write_tsv_summary(
+        out,
+        out / "deferred" / "several_cuts.tsv",
+        _COLUMNS,
+        sorted_out.several,
+    )
+    ambiguous_summary = write_tsv_summary(
+        out,
+        out / "linguistic" / "ambiguous_cuts.tsv",
+        _AMBIGUOUS_CUT_COLUMNS,
+        sorted_out.ambiguous,
+    )
+    uncut_summary = write_tsv_summary(
+        out, out / NO_CUT_FILENAME, ["word"], sorted_out.uncut
+    )
     morph_summaries = {
-        name: _write_list(
-            out,
-            out / f"{name}.tsv",
-            ["morph", "words"],
-            [f"{morph}\t{words}" for morph, words in sorted(counts.items())],
-        )
+        name: write_count_table(out, out / f"{name}.tsv", counts)
         for name, counts in morph_counts.items()
     }
-
-    interfixes_summary = _write_list(
+    interfixes_summary = write_tsv_summary(
         out, out / "interfixes.tsv", ["interfix"], list(INTERFIXES)
     )
 
     summary = {
-        "stage": "03a_segmentations",
+        "stage": DERIVATIONAL_SEG_DIRNAME,
         "description": (
             "One row per word of the derivational and ambiguous Stage 02 "
             "pairs, prioritizing direct word affixes over reverse base-end "
@@ -477,11 +407,8 @@ def build_stage03a(options: Stage03aOptions | None = None) -> Stage03aResult:
             "interfixes": interfixes_summary,
         },
     }
-    summary_path.write_text(
-        yaml.safe_dump(summary, sort_keys=False, allow_unicode=True),
-        encoding="utf-8",
-    )
-    return Stage03aResult(
+    write_summary_yaml(summary_path, summary)
+    return DerivationalSegmentationResult(
         prefixes_path=tables["prefix"].path,
         suffixes_path=tables["suffix"].path,
         prefix_suffix_path=tables["prefix_suffix"].path,

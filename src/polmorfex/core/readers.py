@@ -10,8 +10,8 @@ from dataclasses import dataclass
 from enum import IntFlag
 from typing import TYPE_CHECKING
 
+from polmorfex.core.source_flags import SourceFlag
 from polmorfex.sources import load_manifest, resolve_file_path
-from polmorfex.stages.source_flags import SourceFlag
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
@@ -21,7 +21,6 @@ if TYPE_CHECKING:
 
 type Record = tuple[str, list[str]]
 type Parser = Callable[[Iterable[str]], Iterator[Record]]
-type AnnotatedRecord = tuple[str, list[str], int]
 type RichRecord = tuple[str, list[str], int, str]
 
 _MIN_PARALLEL_BYTES = 4 * 1024 * 1024
@@ -198,10 +197,12 @@ def parse_tab(lines: Iterable[str]) -> Iterator[Record]:
         yield parts[0], [parts[1].split(":", 1)[0]]
 
 
-def parse_tab_annotated(lines: Iterable[str]) -> Iterator[AnnotatedRecord]:
+def parse_tab_annotated(
+    lines: Iterable[str],
+) -> Iterator[tuple[str, list[str], int]]:
     """Parse Morfeusz rows with POS and proper-name metadata flags."""
-    for parts in _iter_tab_rows(lines):
-        yield parts[0], [parts[1].split(":", 1)[0]], _tab_meta(parts)
+    for form, lemmas, meta, _ in parse_tab_rich(lines):
+        yield form, lemmas, meta
 
 
 def parse_tab_rich(lines: Iterable[str]) -> Iterator[RichRecord]:
@@ -221,12 +222,6 @@ def parse_nkjp(lines: Iterable[str]) -> Iterator[Record]:
             sentence["tokens"], sentence["lemmas"], strict=True
         ):
             yield token, [lemma.split(":", 1)[0]]
-
-
-def parse_nkjp_annotated(lines: Iterable[str]) -> Iterator[AnnotatedRecord]:
-    """Parse NKJP1M JSON lines with POS/tag metadata flags."""
-    for form, lemmas, meta, _ in parse_nkjp_rich(lines):
-        yield form, lemmas, meta
 
 
 def parse_nkjp_rich(lines: Iterable[str]) -> Iterator[RichRecord]:
@@ -256,20 +251,30 @@ def parse_nkjp_rich(lines: Iterable[str]) -> Iterator[RichRecord]:
                 )
 
 
-def parse_metamorphosis_annotated(
-    lines: Iterable[str],
-) -> Iterator[AnnotatedRecord]:
-    """Parse UniSegments rows marked as non-abbreviations."""
-    flag = int(InflectionMeta.HAS_NON_BREV)
-    for form, lemmas in parse_metamorphosis(lines):
-        yield form, lemmas, flag
-
-
 def parse_metamorphosis_rich(lines: Iterable[str]) -> Iterator[RichRecord]:
     """Parse UniSegments rows with non-brev flag and empty tag."""
     flag = int(InflectionMeta.HAS_NON_BREV)
     for form, lemmas in parse_metamorphosis(lines):
         yield form, lemmas, flag, ""
+
+
+def _plain_as_rich(
+    parser: Parser,
+) -> Callable[[Iterable[str]], Iterator[RichRecord]]:
+    def parse(lines: Iterable[str]) -> Iterator[RichRecord]:
+        for form, lemmas in parser(lines):
+            yield form, lemmas, int(InflectionMeta.NONE), ""
+
+    return parse
+
+
+_RICH_PARSERS: dict[
+    Parser, Callable[[Iterable[str]], Iterator[RichRecord]]
+] = {
+    parse_tab: parse_tab_rich,
+    parse_nkjp: parse_nkjp_rich,
+    parse_metamorphosis: parse_metamorphosis_rich,
+}
 
 
 def _lines(path: Path, span: tuple[int, int] | None) -> Iterator[str]:
@@ -296,56 +301,27 @@ class SourceInput:
     path: Path
     span: tuple[int, int] | None = None
 
-    def records(self) -> Iterator[Record]:
-        """Read and parse the input."""
+    def _parse[T](
+        self,
+        parser: Callable[[Iterable[str]], Iterator[T]],
+    ) -> Iterator[T]:
         try:
-            yield from self.parser(_lines(self.path, self.span))
+            yield from parser(_lines(self.path, self.span))
         except (IndexError, KeyError, ValueError) as exc:
             where = f"{self.path} (bytes {self.span})"
             msg = f"Malformed input in {where}: {exc!r}"
             raise ValueError(msg) from exc
 
-    def annotated_records(self) -> Iterator[AnnotatedRecord]:
-        """Read and parse the input with ``InflectionMeta`` flags."""
-        annotated_parsers: dict[
-            Parser, Callable[[Iterable[str]], Iterator[AnnotatedRecord]]
-        ] = {
-            parse_tab: parse_tab_annotated,
-            parse_nkjp: parse_nkjp_annotated,
-            parse_metamorphosis: parse_metamorphosis_annotated,
-        }
-        parser = annotated_parsers.get(self.parser)
-        try:
-            if parser is not None:
-                yield from parser(_lines(self.path, self.span))
-            else:
-                for form, lemmas in self.parser(_lines(self.path, self.span)):
-                    yield form, lemmas, int(InflectionMeta.NONE)
-        except (IndexError, KeyError, ValueError) as exc:
-            where = f"{self.path} (bytes {self.span})"
-            msg = f"Malformed input in {where}: {exc!r}"
-            raise ValueError(msg) from exc
+    def records(self) -> Iterator[Record]:
+        """Read and parse the input."""
+        return self._parse(self.parser)
 
     def rich_records(self) -> Iterator[RichRecord]:
         """Read and parse with ``InflectionMeta`` flags and raw tag."""
-        rich_parsers: dict[
-            Parser, Callable[[Iterable[str]], Iterator[RichRecord]]
-        ] = {
-            parse_tab: parse_tab_rich,
-            parse_nkjp: parse_nkjp_rich,
-            parse_metamorphosis: parse_metamorphosis_rich,
-        }
-        parser = rich_parsers.get(self.parser)
-        try:
-            if parser is not None:
-                yield from parser(_lines(self.path, self.span))
-            else:
-                for form, lemmas in self.parser(_lines(self.path, self.span)):
-                    yield form, lemmas, int(InflectionMeta.NONE), ""
-        except (IndexError, KeyError, ValueError) as exc:
-            where = f"{self.path} (bytes {self.span})"
-            msg = f"Malformed input in {where}: {exc!r}"
-            raise ValueError(msg) from exc
+        parser = _RICH_PARSERS.get(self.parser)
+        if parser is not None:
+            return self._parse(parser)
+        return self._parse(_plain_as_rich(self.parser))
 
 
 def find_tab_data_offset(plain_path: Path) -> int:

@@ -1,15 +1,19 @@
 """Split Stage 02 pairs into disjoint tables and queues."""
 
-from collections import Counter, defaultdict
+from collections import Counter
 from dataclasses import dataclass
 from itertools import chain
 from typing import NamedTuple
 
-from polmorfex.stages.readers import InflectionMeta
-from polmorfex.stages.source_flags import SourceFlag
+from polmorfex.core.morphology import (
+    POLISH_VOWELS,
+    Pair,
+    group_pairs_by_word,
+    lcp_len,
+)
+from polmorfex.core.readers import InflectionMeta
+from polmorfex.core.source_flags import SourceFlag
 
-type Pair = tuple[str, str]
-_POLISH_VOWELS = frozenset("aąeęioóuy")
 _LEMMA_POS_FLAGS: tuple[tuple[InflectionMeta, str], ...] = (
     (InflectionMeta.LEMMA_POS_N, "N"),
     (InflectionMeta.LEMMA_POS_J, "J"),
@@ -43,22 +47,14 @@ def _has_conflicting_morpheme(metas: set[DerivMeta]) -> bool:
     return len(morphemes) > 1 or len(affix_types) > 1
 
 
-def _lcp_len(left: str, right: str) -> int:
-    limit = min(len(left), len(right))
-    index = 0
-    while index < limit and left[index] == right[index]:
-        index += 1
-    return index
-
-
 def _is_inflectional_tail(tail: str, source_poses: set[str]) -> bool:
     """Return True if dropped base tail drops no stem consonants."""
-    if not tail or all(ch in _POLISH_VOWELS for ch in tail):
+    if not tail or all(ch in POLISH_VOWELS for ch in tail):
         return True
     return (
         source_poses == {"V"}
         and tail.endswith("ć")
-        and all(ch in _POLISH_VOWELS for ch in tail[:-1])
+        and all(ch in POLISH_VOWELS for ch in tail[:-1])
     )
 
 
@@ -74,10 +70,10 @@ def _suffix_resolution_safe(
         return True
     tail = base[len(stem) :]
     source_poses = {meta.source_pos for meta in chosen_metas}
-    if len(stem) < _lcp_len(word, base):
+    if len(stem) < lcp_len(word, base):
         return _is_inflectional_tail(tail, source_poses)
     return not (
-        len(tail) == 1 and tail not in _POLISH_VOWELS and source_poses != {"V"}
+        len(tail) == 1 and tail not in POLISH_VOWELS and source_poses != {"V"}
     )
 
 
@@ -311,9 +307,7 @@ def _resolve_qualified_multi_lemma(
     meta_by_pair: dict[Pair, int],
 ) -> _QualifiedSplit:
     """Defer archaic/dialect/rare pairs conflicting with modern ones."""
-    by_word: defaultdict[str, list[tuple[Pair, int]]] = defaultdict(list)
-    for pair, mask in multi_lemma_infl.items():
-        by_word[pair[0]].append((pair, mask))
+    by_word = group_pairs_by_word(multi_lemma_infl)
 
     promoted: dict[Pair, int] = {}
     remaining: dict[Pair, int] = {}
@@ -356,9 +350,7 @@ def _resolve_source_conflicts(
     common_infl: dict[Pair, int],
 ) -> tuple[dict[Pair, int], dict[Pair, int], dict[Pair, int]]:
     """Drop NKJP1M-only and PoliMorf-only pairs on multi-lemma words."""
-    by_word: defaultdict[str, list[tuple[Pair, int]]] = defaultdict(list)
-    for pair, mask in common_infl.items():
-        by_word[pair[0]].append((pair, mask))
+    by_word = group_pairs_by_word(common_infl)
 
     remaining: dict[Pair, int] = {}
     removed_nkjp: dict[Pair, int] = {}
@@ -479,9 +471,7 @@ def _resolve_participle_gerund_chains(
     meta_by_pair: dict[Pair, int],
 ) -> tuple[dict[Pair, int], dict[Pair, int], dict[Pair, int]]:
     """Promote unambiguous verb -> participle/gerund -> word chains."""
-    by_word: defaultdict[str, list[tuple[Pair, int]]] = defaultdict(list)
-    for pair, mask in multi_lemma_infl.items():
-        by_word[pair[0]].append((pair, mask))
+    by_word = group_pairs_by_word(multi_lemma_infl)
 
     promoted: dict[Pair, int] = {}
     remaining: dict[Pair, int] = {}
@@ -506,7 +496,7 @@ def _resolve_participle_gerund_chains(
     return promoted, remaining, removed_shortcuts
 
 
-def partition_relations(
+def partition_word_relations(
     clean_infl: dict[Pair, int],
     raw_deriv: dict[Pair, tuple[int, set[DerivMeta]]],
     infl_meta: dict[Pair, int] | None = None,

@@ -4,9 +4,10 @@ from typing import TYPE_CHECKING
 
 import yaml
 
-from polmorfex.stages.stage03c_inflections import (
-    Stage03cOptions,
-    build_stage03c,
+from polmorfex.core.io import write_tsv
+from polmorfex.pipeline.inflectional_segmentation import (
+    InflectionalSegmentationOptions,
+    segment_inflections,
 )
 
 if TYPE_CHECKING:
@@ -14,8 +15,7 @@ if TYPE_CHECKING:
 
 
 def _write_tsv(path: Path, header: str, rows: list[str]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join([header, *rows]) + "\n", encoding="utf-8")
+    write_tsv(path, header.split("\t"), rows)
 
 
 def _read_table(path: Path) -> dict[tuple[str, str], list[str]]:
@@ -114,11 +114,11 @@ def test_stage03c_segments_inflections_and_propagates_cuts(
         ["anarchokapitalizm\t\tanarch+o+kapitalizm\t\t2"],
     )
 
-    result = build_stage03c(
-        Stage03cOptions(
-            stage02_dir=s2,
-            stage03a_dir=s3a,
-            stage03b_dir=s3b,
+    result = segment_inflections(
+        InflectionalSegmentationOptions(
+            word_relations_dir=s2,
+            derivations_seg_dir=s3a,
+            compounds_dir=s3b,
             output_dir=out,
             min_prefix_lemmas=2,
             segmentation_sample_modulus=1,
@@ -262,11 +262,11 @@ def test_stage03c_handles_separators_and_removes_urls(
         ],
     )
 
-    result = build_stage03c(
-        Stage03cOptions(
-            stage02_dir=s2,
-            stage03a_dir=s3a,
-            stage03b_dir=s3b,
+    result = segment_inflections(
+        InflectionalSegmentationOptions(
+            word_relations_dir=s2,
+            derivations_seg_dir=s3a,
+            compounds_dir=s3b,
             output_dir=out,
             segmentation_sample_modulus=1,
             non_alpha_sample_modulus=1,
@@ -353,11 +353,11 @@ def test_stage03c_peels_verb_clitics_and_segments_proper_names(
         ["wyczytać\twy+czytać"],
     )
 
-    result = build_stage03c(
-        Stage03cOptions(
-            stage02_dir=s2,
-            stage03a_dir=s3a,
-            stage03b_dir=s3b,
+    result = segment_inflections(
+        InflectionalSegmentationOptions(
+            word_relations_dir=s2,
+            derivations_seg_dir=s3a,
+            compounds_dir=s3b,
             output_dir=out,
             min_prefix_lemmas=2,
             min_clitic_lemmas=1,

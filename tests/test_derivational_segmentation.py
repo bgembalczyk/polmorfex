@@ -4,13 +4,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.stages.stage03a_segmentation import (
-    Reason,
-    Stage03aOptions,
-    build_stage03a,
-    segment,
+from polmorfex.core.morphology import (
+    SplitReason,
+    render_cuts,
     split_prefix,
     split_suffix,
+)
+from polmorfex.pipeline.derivational_segmentation import (
+    DerivationalSegmentationOptions,
+    segment_derivations,
 )
 
 if TYPE_CHECKING:
@@ -22,15 +24,15 @@ if TYPE_CHECKING:
     [
         ("abdykowanie", "abdykować", "anie", (7, 7)),
         ("aaronita", "aaron", "ita", (5, 5)),
-        ("abadanka", "abadańczyk", "ka", Reason.STEM_MISMATCH),
-        ("amerykanka", "ameryka", "an", Reason.AFFIX_NOT_IN_WORD),
+        ("abadanka", "abadańczyk", "ka", SplitReason.STEM_MISMATCH),
+        ("amerykanka", "ameryka", "an", SplitReason.AFFIX_NOT_IN_WORD),
     ],
 )
 def test_split_suffix(
     word: str,
     base: str,
     suffix: str,
-    expected: tuple[int, int] | Reason,
+    expected: tuple[int, int] | SplitReason,
 ) -> None:
     """Suffixed words split only when the stem is unchanged."""
     assert split_suffix(word, base, suffix) == expected
@@ -39,17 +41,19 @@ def test_split_suffix(
 def test_split_prefix() -> None:
     """Prefixed words split only when the base is unchanged."""
     assert split_prefix("przebiec", "biec", "prze") == (4, 4)
-    assert split_prefix("dojść", "iść", "do") is Reason.PREFIX_MISMATCH
+    assert split_prefix("dojść", "iść", "do") is SplitReason.PREFIX_MISMATCH
 
 
-def test_segment_combines_cuts() -> None:
+def test_render_cuts_combines_cuts() -> None:
     """All cuts of a word end up in one split."""
-    assert segment("stereotypowy", {9, 11}) == "stereotyp+ow+y"
-    assert segment("aaron", {5}) == "aaron"
-    assert segment("przebiec", {4, 8}) == "prze+biec"
+    assert render_cuts("stereotypowy", {9, 11}) == "stereotyp+ow+y"
+    assert render_cuts("aaron", {5}) == "aaron"
+    assert render_cuts("przebiec", {4, 8}) == "prze+biec"
 
 
-def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
+def test_segment_derivations_separates_deferred_pairs(
+    tmp_path: Path,
+) -> None:
     """Route direct, prefix+suffix, deferred, and linguistic cuts."""
     stage02 = tmp_path / "stage02"
     stage02.mkdir()
@@ -81,8 +85,10 @@ def test_build_stage03a_separates_deferred_pairs(tmp_path: Path) -> None:
         encoding="utf-8",
     )
 
-    result = build_stage03a(
-        Stage03aOptions(stage02_dir=stage02, output_dir=tmp_path / "out")
+    result = segment_derivations(
+        DerivationalSegmentationOptions(
+            word_relations_dir=stage02, output_dir=tmp_path / "out"
+        )
     )
 
     prefixes = result.prefixes_path.read_text(encoding="utf-8")

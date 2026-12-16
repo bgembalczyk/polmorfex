@@ -1,47 +1,47 @@
-"""Write the Stage 02 tables and their SUMMARY.yaml."""
-
-from typing import TYPE_CHECKING
-
-from polmorfex.stages.sampling import in_canary_sample, in_pair_sample
-from polmorfex.stages.stage02_partition import (
-    DeferredRow,
-    DerivMeta,
-    Pair,
-    PartitionedRelations,
-    collect_related_words,
-)
-
-if TYPE_CHECKING:
-    from pathlib import Path
-
-    from polmorfex.stages.stage02_word_relations import Stage02Options
+"""Write the word-relation tables and their SUMMARY.yaml."""
 
 from collections import Counter
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-import yaml
-
-from polmorfex.sources import compute_sha256
-from polmorfex.stages.source_flags import (
+from polmorfex.core.io import (
+    TableInfo,
+    table_info,
+    write_summary_yaml,
+    write_tsv,
+)
+from polmorfex.core.morphology import EMPTY_CELL
+from polmorfex.core.paths import (
+    BASE_LEMMAS_DIRNAME,
+    WORD_RELATIONS_DIRNAME,
+)
+from polmorfex.core.sampling import (
+    ITEM_SELECTION_FMT,
+    PAIR_SELECTION_FMT,
+    in_canary_sample,
+    in_pair_sample,
+)
+from polmorfex.core.source_flags import (
     INFLECTION_SOURCES,
     flag_columns,
     format_flags,
     format_sources,
     source_names,
 )
+from polmorfex.pipeline.relation_partition import collect_related_words
+from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
+    from pathlib import Path
 
-
-@dataclass(frozen=True, slots=True)
-class TableInfo:
-    """One written table."""
-
-    path: Path
-    rows: int
-    sha256: str
+    from polmorfex.core.morphology import Pair
+    from polmorfex.pipeline.relation_partition import (
+        DeferredRow,
+        DerivMeta,
+        PartitionedRelations,
+    )
+    from polmorfex.pipeline.word_relations import WordRelationsOptions
 
 
 def _format_deriv_meta(metas: set[DerivMeta]) -> str:
@@ -55,7 +55,6 @@ _INFLECTION_FLAG_COLUMNS = flag_columns(INFLECTION_SOURCES)
 
 _INFLECTION_COLUMNS = ["word", "base_lemma", *_INFLECTION_FLAG_COLUMNS]
 _ACTIVE_INFLECTION_COLUMNS = [*_INFLECTION_COLUMNS, "nkjp1m_freq", "tags"]
-_EMPTY_TAGS = "-"
 
 
 @dataclass(frozen=True, slots=True)
@@ -76,9 +75,6 @@ _DERIVATION_COLUMNS = [
 ]
 
 
-_PAIR_SELECTION = "blake2b(word + tab + base_lemma) % {} == 0"
-
-
 def _per_source(masks: Iterable[int]) -> dict[str, int]:
     counts: Counter[str] = Counter()
     for mask in masks:
@@ -87,13 +83,6 @@ def _per_source(masks: Iterable[int]) -> dict[str, int]:
         source.source_id: counts[source.source_id]
         for source in INFLECTION_SOURCES
     }
-
-
-def write_tsv(path: Path, columns: list[str], rows: Iterable[str]) -> None:
-    """Write a header and tab-separated rows."""
-    with path.open("w", encoding="utf-8", newline="\n") as out:
-        out.write("\t".join(columns) + "\n")
-        out.writelines(f"{row}\n" for row in rows)
 
 
 def _sample_info(
@@ -113,10 +102,6 @@ def _sample_info(
         "bytes": path.stat().st_size,
         "sha256": compute_sha256(path),
     }
-
-
-def _table_info(path: Path, rows: int) -> TableInfo:
-    return TableInfo(path, rows, compute_sha256(path))
 
 
 def _write_inflection_files(
@@ -145,7 +130,7 @@ def _write_inflection_files(
             (
                 f"{word}\t{lemma}\t{format_flags(m, INFLECTION_SOURCES)}\t"
                 f"{freqs.get((word, lemma), 0)}\t"
-                f"{tags.get((word, lemma), _EMPTY_TAGS)}"
+                f"{tags.get((word, lemma), EMPTY_CELL)}"
                 for (word, lemma), m in ordered
             ),
         )
@@ -153,7 +138,7 @@ def _write_inflection_files(
     sample = _sample_info(
         sample_path,
         sample_prefix + sample_path.name,
-        _PAIR_SELECTION.format(modulus),
+        PAIR_SELECTION_FMT.format(modulus),
         ["word", "base_lemma", "sources"],
         [
             f"{word}\t{lemma}\t{format_sources(mask)}"
@@ -161,7 +146,7 @@ def _write_inflection_files(
             if in_pair_sample(word, lemma, modulus)
         ],
     )
-    return _table_info(data_path, len(pairs)), sample
+    return table_info(data_path, len(pairs)), sample
 
 
 def _write_active_inflections_table(
@@ -243,7 +228,7 @@ def _write_identity_forms_table(
             f"{word}\t{format_flags(mask, INFLECTION_SOURCES)}\t"
             f"{identity_pos.get(word, '')}\t"
             f"{freqs.get((word, word), 0)}\t"
-            f"{tags.get((word, word), _EMPTY_TAGS)}"
+            f"{tags.get((word, word), EMPTY_CELL)}"
             for word, mask in ordered
         ),
     )
@@ -251,7 +236,7 @@ def _write_identity_forms_table(
     sample = _sample_info(
         sample_path,
         sample_path.name,
-        f"blake2b(word.lower()) % {modulus} == 0",
+        ITEM_SELECTION_FMT.format(item="word", modulus=modulus),
         ["word", "sources"],
         [
             f"{word}\t{format_sources(mask)}"
@@ -259,7 +244,7 @@ def _write_identity_forms_table(
             if in_canary_sample(word, modulus)
         ],
     )
-    info = _table_info(data_path, len(forms))
+    info = table_info(data_path, len(forms))
     related = len(forms.keys() & related_words)
     return info, {
         "path": data_path.name,
@@ -287,11 +272,11 @@ def _write_relation_table(
     sample = _sample_info(
         sample_path,
         sample_path.name,
-        _PAIR_SELECTION.format(modulus),
+        PAIR_SELECTION_FMT.format(modulus),
         columns,
         [row for pair, row in rows if in_pair_sample(*pair, modulus)],
     )
-    info = _table_info(data_path, len(rows))
+    info = table_info(data_path, len(rows))
     return info, {
         "path": data_path.name,
         "storage": "local",
@@ -391,7 +376,7 @@ def _write_conflict_file(
         ),
     )
     by_origin = Counter(row.origin for row in conflict_rows)
-    info = _table_info(out_path, len(conflict_rows))
+    info = table_info(out_path, len(conflict_rows))
     count_key = "deferred_count" if subdir == "deferred" else "rows"
     return info, {
         "name": name,
@@ -410,7 +395,7 @@ def _write_conflict_file(
 
 
 @dataclass(frozen=True, slots=True)
-class Written:
+class WrittenRelationTables:
     """Table handles and their ``SUMMARY.yaml`` sections."""
 
     inflections: tuple[TableInfo, dict[str, object]]
@@ -428,17 +413,17 @@ class Written:
     deferred_polimorf_conflicts: tuple[TableInfo, dict[str, object]]
 
 
-def write_tables(
-    opts: Stage02Options,
+def write_relation_tables(
+    opts: WordRelationsOptions,
     part: PartitionedRelations,
     annotations: PairAnnotations | None = None,
-) -> Written:
+) -> WrittenRelationTables:
     """Write every table, deferred queue, and linguistic queue."""
     out = opts.output_dir
     deferred_dir = out / "deferred"
     linguistic_dir = out / "linguistic"
     ann = annotations if annotations is not None else PairAnnotations({}, {})
-    return Written(
+    return WrittenRelationTables(
         linguistic_morphemes=_write_conflict_file(
             linguistic_dir,
             "conflicting_morphemes",
@@ -551,16 +536,16 @@ def write_tables(
     )
 
 
-def write_summary(
+def write_relations_summary(
     summary_path: Path,
     stage01_path: Path,
     lemma_count: int,
-    written: Written,
+    written: WrittenRelationTables,
     rule_summaries: list[dict[str, object]],
 ) -> None:
     """Write ``SUMMARY.yaml`` describing the written tables."""
     summary = {
-        "stage": "02_word_relations",
+        "stage": WORD_RELATIONS_DIRNAME,
         "case_normalization": "lowercase",
         "description": (
             "Disjoint relational pair tables derived from Stage 01 base "
@@ -574,7 +559,7 @@ def write_summary(
             "under linguistic/."
         ),
         "upstream_stage": {
-            "stage": "01_base_lemmas",
+            "stage": BASE_LEMMAS_DIRNAME,
             "file": str(stage01_path),
             "lemmas": lemma_count,
             "sha256": compute_sha256(stage01_path),
@@ -606,7 +591,4 @@ def write_summary(
             "rules": rule_summaries,
         },
     }
-    summary_path.write_text(
-        yaml.safe_dump(summary, sort_keys=False, allow_unicode=True),
-        encoding="utf-8",
-    )
+    write_summary_yaml(summary_path, summary)

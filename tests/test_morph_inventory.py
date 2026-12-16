@@ -1,21 +1,24 @@
-"""Tests for Stage 04 word decompositions and morph inventories."""
+"""Tests for word decompositions, morph inventories, and runner."""
 
 from typing import TYPE_CHECKING
 
 import yaml
 
-from polmorfex.stages.stage04_morphs import (
-    Stage04Options,
-    build_stage04,
+from polmorfex.core.io import write_tsv
+from polmorfex.pipeline import (
+    MorphInventoryOptions,
+    PipelineOptions,
+    build_morph_inventory,
+    run_pipeline,
 )
+from tests.test_base_lemmas_and_relations import _create_fixture_sources
 
 if TYPE_CHECKING:
     from pathlib import Path
 
 
 def _write_tsv(path: Path, header: str, rows: list[str]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join([header, *rows]) + "\n", encoding="utf-8")
+    write_tsv(path, header.split("\t"), rows)
 
 
 def _read_by_key(
@@ -32,7 +35,7 @@ def _read_by_key(
     return result
 
 
-def _setup_fixture_stages(tmp_path: Path) -> Stage04Options:
+def _setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
     s1 = tmp_path / "01"
     s2 = tmp_path / "02"
     s3a = tmp_path / "03a"
@@ -211,24 +214,24 @@ def _setup_fixture_stages(tmp_path: Path) -> Stage04Options:
         "word\tpos",
         ["aczkolwiek\t-"],
     )
-    return Stage04Options(
-        stage01_dir=s1,
-        stage02_dir=s2,
-        stage03a_dir=s3a,
-        stage03b_dir=s3b,
-        stage03c_dir=s3c,
+    return MorphInventoryOptions(
+        base_lemmas_dir=s1,
+        word_relations_dir=s2,
+        derivations_seg_dir=s3a,
+        compounds_dir=s3b,
+        inflections_seg_dir=s3c,
         output_dir=out,
         word_sample_modulus=1,
         stem_sample_modulus=1,
     )
 
 
-def test_stage04_word_decompositions_and_invariants(
+def test_morph_inventory_word_decompositions_and_invariants(
     tmp_path: Path,
 ) -> None:
     """Verify typed word decompositions, origins, and invariants."""
     opts = _setup_fixture_stages(tmp_path)
-    result = build_stage04(opts)
+    result = build_morph_inventory(opts)
     words = _read_by_key(result.word_morphs_path, key_cols=2)
 
     for (word, _lemma), row in words.items():
@@ -328,10 +331,10 @@ def test_stage04_word_decompositions_and_invariants(
     assert words[("abdruk", "abdruk")]["analysis_source"] == "03a_no_cut"
 
 
-def test_stage04_morph_inventory_tables(tmp_path: Path) -> None:
+def test_morph_inventory_tables(tmp_path: Path) -> None:
     """Verify per-morph metadata tables, roles, and SUMMARY.yaml."""
     opts = _setup_fixture_stages(tmp_path)
-    result = build_stage04(opts)
+    result = build_morph_inventory(opts)
 
     words = _read_by_key(result.word_morphs_path, key_cols=2)
     prefixes = _read_by_key(result.prefixes_path)
@@ -385,10 +388,12 @@ def test_stage04_morph_inventory_tables(tmp_path: Path) -> None:
     assert summary["morph_inventory"]["interfixes"]["morphs"] == ["o"]
 
 
-def test_stage04_clitics_proper_names_and_nkjp_freq(tmp_path: Path) -> None:
+def test_morph_inventory_clitics_proper_names_and_nkjp_freq(
+    tmp_path: Path,
+) -> None:
     """Verify clitics, proper names, tags, and NKJP1M frequencies."""
     opts = _setup_fixture_stages(tmp_path)
-    result = build_stage04(opts)
+    result = build_morph_inventory(opts)
 
     words = _read_by_key(result.word_morphs_path, key_cols=2)
     separators = _read_by_key(result.separators_path)
@@ -420,3 +425,26 @@ def test_stage04_clitics_proper_names_and_nkjp_freq(tmp_path: Path) -> None:
     assert clitics[("m",)]["unique_endings"] == "1"
     assert endings[("ego",)]["gram_classes"] == "adj:2"
     assert endings[("ego",)]["nkjp1m_freq_sum"] == "14"
+
+
+def test_run_pipeline_executes_all_steps_end_to_end(tmp_path: Path) -> None:
+    """``run_pipeline`` creates all six step summaries cleanly."""
+    sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
+    stages_dir = tmp_path / "stages"
+
+    result = run_pipeline(
+        PipelineOptions(
+            sources_dir=sources_dir,
+            downloads_dir=downloads_dir,
+            stages_dir=stages_dir,
+            workers=1,
+        )
+    )
+
+    assert result.base_lemmas.summary_path.is_file()
+    assert result.word_relations.summary_path.is_file()
+    assert result.derivations.summary_path.is_file()
+    assert result.compounds.summary_path.is_file()
+    assert result.inflections.summary_path.is_file()
+    assert result.morph_inventory.summary_path.is_file()
+    assert result.morph_inventory.word_rows > 0

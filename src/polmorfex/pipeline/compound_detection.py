@@ -1,4 +1,4 @@
-"""Stage 03b: Stage 03a words and filtered interfix compounds.
+"""List derivationally segmented words and find interfix compounds.
 
 A compound is a word of the form ``before (stem interfix)+ stem after``
 whose boundaries agree with Stage 03a/02 morphology:
@@ -18,48 +18,61 @@ and ``deferred/compounds_other.tsv`` (all remaining interfixes).
 import time
 from collections import defaultdict
 from dataclasses import dataclass
-from pathlib import Path
+from typing import TYPE_CHECKING
 
-import yaml
-
+from polmorfex.core.io import (
+    prepare_output_dir,
+    read_column_set,
+    read_columns,
+    write_summary_yaml,
+    write_tsv,
+    write_tsv_summary,
+)
+from polmorfex.core.morphology import (
+    INTERFIXES,
+    MORPH_SEPARATOR,
+    O_INTERFIX,
+    SplitReason,
+    split_prefix,
+    split_suffix,
+)
+from polmorfex.core.paths import (
+    COMPOUNDS_DIRNAME,
+    COMPOUNDS_O_FILENAME,
+    DEFAULT_COMPOUNDS_DIR,
+    DEFAULT_DERIVATIONAL_SEG_DIR,
+    DEFAULT_WORD_RELATIONS_DIR,
+    DERIV_RELATION_FILES,
+    DERIV_SEGMENTATION_FILES,
+    NO_CUT_FILENAME,
+    PREFIXES_FILENAME,
+    STEMS_FILENAME,
+)
+from polmorfex.core.sampling import in_canary_sample
 from polmorfex.sources import compute_sha256
-from polmorfex.stages.output import read_columns
-from polmorfex.stages.sampling import in_canary_sample
-from polmorfex.stages.stage02_tables import write_tsv
-from polmorfex.stages.stage02_word_relations import (
-    DEFAULT_OUTPUT_DIR as DEFAULT_STAGE02_DIR,
-)
-from polmorfex.stages.stage03a_segmentation import (
-    DEFAULT_OUTPUT_DIR as DEFAULT_STAGE03A_DIR,
-)
-from polmorfex.stages.stage03a_segmentation import INTERFIXES
 
-DEFAULT_OUTPUT_DIR = Path("data/stages/03b_words")
-_TABLES = (
-    "prefix_segmentations.tsv",
-    "suffix_segmentations.tsv",
-    "prefix_suffix_segmentations.tsv",
-)
-_STAGE02_FILES = ("derivations.tsv", "ambiguous.tsv")
+if TYPE_CHECKING:
+    from pathlib import Path
+
+_PREFIX_TABLE, _SUFFIX_TABLE, _PREFIX_SUFFIX_TABLE = DERIV_SEGMENTATION_FILES
 _COMPOUND_COLUMNS = ["word", "before", "chain", "after", "stems"]
-_O_INTERFIX = "o"
 
 
 @dataclass(frozen=True, slots=True)
-class Stage03bOptions:
-    """Paths and sampling parameters for Stage 03b."""
+class CompoundDetectionOptions:
+    """Paths and parameters for compound detection."""
 
-    stage03a_dir: Path = DEFAULT_STAGE03A_DIR
-    stage02_dir: Path | None = DEFAULT_STAGE02_DIR
-    output_dir: Path = DEFAULT_OUTPUT_DIR
+    derivations_seg_dir: Path = DEFAULT_DERIVATIONAL_SEG_DIR
+    word_relations_dir: Path | None = DEFAULT_WORD_RELATIONS_DIR
+    output_dir: Path = DEFAULT_COMPOUNDS_DIR
     sample_modulus: int = 10
     min_stem_length: int = 3
     zero_interfix: bool = False
 
 
 @dataclass(frozen=True, slots=True)
-class Stage03bResult:
-    """Summary of a completed Stage 03b build."""
+class CompoundDetectionResult:
+    """Summary of a completed compound detection."""
 
     words_path: Path
     compounds_o_path: Path
@@ -100,7 +113,7 @@ class _ChainConfig:
     min_stem_length: int
 
 
-def find_chain(
+def find_compound_chain(
     word: str,
     stems: frozenset[str],
     interfixes: tuple[str, ...],
@@ -129,27 +142,23 @@ def find_chain(
     return best
 
 
-def _column(path: Path, name: str) -> set[str]:
-    return {value for (value,) in read_columns(path, (name,))}
-
-
 def _read_splits(path: Path) -> dict[str, tuple[str, str]]:
     splits: dict[str, tuple[str, str]] = {}
     for word, morphs in read_columns(path, ("word", "morphs")):
-        head, tail = morphs.split("+")
+        head, tail = morphs.split(MORPH_SEPARATOR)
         splits[word] = (head, tail)
     return splits
 
 
-def _load_stage02_parents(
-    stage02_dir: Path | None,
+def _load_relation_parents(
+    word_relations_dir: Path | None,
 ) -> dict[str, tuple[_ParentRel, ...]]:
-    if stage02_dir is None:
+    if word_relations_dir is None:
         return {}
     grouped: defaultdict[str, list[_ParentRel]] = defaultdict(list)
     cols = ("word", "base_lemma", "morpheme", "affix_type")
-    for filename in _STAGE02_FILES:
-        path = stage02_dir / filename
+    for filename in DERIV_RELATION_FILES:
+        path = word_relations_dir / filename
         if not path.is_file():
             continue
         for word, base, morpheme, affix_type in read_columns(path, cols):
@@ -186,15 +195,17 @@ def _expand_boundary_state(
         if head in index.known:
             next_states.append((head, off, cut_pos))
     for base, morph, atype in index.parents_02.get(cur, ()):
-        if atype == "prefix" and cur == morph + base:
-            new_off = off + len(morph)
-            acc.pref_ends.add(new_off)
-            acc.pref_cuts.add(new_off)
-            next_states.append((base, new_off, end))
+        if atype == "prefix":
+            split = split_prefix(cur, base, morph)
+            if not isinstance(split, SplitReason):
+                new_off = off + split[0]
+                acc.pref_ends.add(new_off)
+                acc.pref_cuts.add(new_off)
+                next_states.append((base, new_off, end))
         elif atype == "suffix":
-            stem = cur.removesuffix(morph)
-            if stem != cur and stem and base.startswith(stem):
-                cut_pos = off + len(stem)
+            split = split_suffix(cur, base, morph)
+            if not isinstance(split, SplitReason):
+                cut_pos = off + split[0]
                 acc.suf_starts.add(cut_pos)
                 acc.suf_at[cut_pos].add(morph)
                 next_states.append((base, off, off + len(base)))
@@ -210,7 +221,7 @@ def _read_prefix_suffix_splits(
         return 0
     count = 0
     for word, morphs in read_columns(path, ("word", "morphs")):
-        pref, stem, suf = morphs.split("+")
+        pref, stem, suf = morphs.split(MORPH_SEPARATOR)
         pref_splits[word] = (pref, stem + suf)
         suf_splits[word] = (pref + stem, suf)
         count += 1
@@ -351,92 +362,103 @@ def _format_compound_row(word: str, match: Chain) -> str:
         (
             word,
             word[:start],
-            "+".join(parts),
+            MORPH_SEPARATOR.join(parts),
             word[end:],
             str((len(parts) + 1) // 2),
         )
     )
 
 
-def _table_summary(
-    root: Path, path: Path, rows: int, columns: list[str]
+def _listing_summary(
+    root: Path,
+    path: Path,
+    columns: list[str],
+    rows: list[str],
 ) -> dict[str, object]:
-    return {
-        "path": path.relative_to(root).as_posix(),
-        "rows": rows,
-        "sha256": compute_sha256(path),
-        "columns": list(columns),
-    }
+    summary = write_tsv_summary(root, path, columns, rows)
+    summary.pop("bytes", None)
+    return summary
 
 
 def _o_combining_stems(
-    stage03a_dir: Path,
+    derivations_seg_dir: Path,
     all_stems: set[str],
     min_stem_length: int,
 ) -> frozenset[str]:
-    prefixes_path = stage03a_dir / "prefixes.tsv"
+    prefixes_path = derivations_seg_dir / PREFIXES_FILENAME
     if not prefixes_path.is_file():
         return frozenset()
-    prefixes = _column(prefixes_path, "morph")
+    prefixes = read_column_set(prefixes_path, "morph")
     return frozenset(
         prefix[:-1]
         for prefix in prefixes
-        if prefix.endswith(_O_INTERFIX)
+        if prefix.endswith(O_INTERFIX)
         and len(prefix) - 1 >= min_stem_length
         and prefix[:-1] in all_stems
     )
 
 
-def build_stage03b(options: Stage03bOptions | None = None) -> Stage03bResult:
-    """List Stage 03a words and filtered compounds split by interfix."""
+def _load_splits(
+    opts: CompoundDetectionOptions,
+) -> tuple[
+    dict[str, tuple[str, str]], dict[str, tuple[str, str]], dict[str, int]
+]:
+    """Read the prefix/suffix splits and count words per table."""
+    seg_dir = opts.derivations_seg_dir
+    pref_splits = _read_splits(seg_dir / _PREFIX_TABLE)
+    suf_splits = _read_splits(seg_dir / _SUFFIX_TABLE)
+    per_table = {
+        _PREFIX_TABLE: len(pref_splits),
+        _SUFFIX_TABLE: len(suf_splits),
+    }
+    both_path = seg_dir / _PREFIX_SUFFIX_TABLE
+    both_count = _read_prefix_suffix_splits(both_path, pref_splits, suf_splits)
+    if both_count or both_path.is_file():
+        per_table[_PREFIX_SUFFIX_TABLE] = both_count
+    return pref_splits, suf_splits, per_table
+
+
+def detect_compounds(
+    options: CompoundDetectionOptions | None = None,
+) -> CompoundDetectionResult:
+    """List derivationally split words and compounds by interfix."""
     t0 = time.perf_counter()
-    opts = options if options is not None else Stage03bOptions()
+    opts = options if options is not None else CompoundDetectionOptions()
     out = opts.output_dir
-    out.mkdir(parents=True, exist_ok=True)
-    summary_path = out / "SUMMARY.yaml"
-    summary_path.unlink(missing_ok=True)
+    summary_path = prepare_output_dir(out)
     (out / "compounds.tsv").unlink(missing_ok=True)
     (out / "compounds_other.tsv").unlink(missing_ok=True)
 
-    pref_splits = _read_splits(opts.stage03a_dir / _TABLES[0])
-    suf_splits = _read_splits(opts.stage03a_dir / _TABLES[1])
-    per_table = {
-        _TABLES[0]: len(pref_splits),
-        _TABLES[1]: len(suf_splits),
-    }
-    pref_suf_count = _read_prefix_suffix_splits(
-        opts.stage03a_dir / _TABLES[2], pref_splits, suf_splits
-    )
-    if pref_suf_count or (opts.stage03a_dir / _TABLES[2]).is_file():
-        per_table[_TABLES[2]] = pref_suf_count
+    seg_dir = opts.derivations_seg_dir
+    pref_splits, suf_splits, per_table = _load_splits(opts)
     words = set(pref_splits) | set(suf_splits)
     ordered = sorted(words)
 
     known = frozenset(
-        words | _column(opts.stage03a_dir / "no_cut.tsv", "word")
+        words | read_column_set(seg_dir / NO_CUT_FILENAME, "word")
     )
     index = _WordIndex(
         pref_splits=pref_splits,
         suf_splits=suf_splits,
         known=known,
-        parents_02=_load_stage02_parents(opts.stage02_dir),
+        parents_02=_load_relation_parents(opts.word_relations_dir),
     )
 
-    all_stems = _column(opts.stage03a_dir / "stems.tsv", "morph")
+    all_stems = read_column_set(seg_dir / STEMS_FILENAME, "morph")
     word_stems = frozenset(all_stems & known)
     o_stems = word_stems | _o_combining_stems(
-        opts.stage03a_dir, all_stems, opts.min_stem_length
+        seg_dir, all_stems, opts.min_stem_length
     )
     other_interfixes = tuple(
         "" if interfix == "0" else interfix
         for interfix in INTERFIXES
-        if interfix != _O_INTERFIX and (interfix != "0" or opts.zero_interfix)
+        if interfix != O_INTERFIX and (interfix != "0" or opts.zero_interfix)
     )
     cfg_o = _ChainConfig(
         first_stems=o_stems,
         last_stems=word_stems,
         continue_stems=o_stems | word_stems,
-        interfixes=(_O_INTERFIX,),
+        interfixes=(O_INTERFIX,),
         min_stem_length=opts.min_stem_length,
     )
     cfg_other = _ChainConfig(
@@ -462,19 +484,14 @@ def build_stage03b(options: Stage03bOptions | None = None) -> Stage03bResult:
 
     words_path = out / "words.tsv"
     sample_path = out / "sample_words.tsv"
-    compounds_o_path = out / "compounds_o.tsv"
+    compounds_o_path = out / COMPOUNDS_O_FILENAME
     compounds_other_path = out / "deferred" / "compounds_other.tsv"
-    compounds_other_path.parent.mkdir(parents=True, exist_ok=True)
     sample = [w for w in ordered if in_canary_sample(w, opts.sample_modulus)]
-
-    write_tsv(compounds_o_path, _COMPOUND_COLUMNS, compounds_o)
-    write_tsv(compounds_other_path, _COMPOUND_COLUMNS, compounds_other)
-    write_tsv(words_path, ["word"], ordered)
     write_tsv(sample_path, ["word"], sample)
 
     counts = {"o": len(compounds_o), "other": len(compounds_other)}
     summary = {
-        "stage": "03b_words",
+        "stage": COMPOUNDS_DIRNAME,
         "description": (
             "Words listed in the Stage 03a prefix and suffix segmentation "
             "tables, with morphologically aligned interfix compounds split "
@@ -489,29 +506,26 @@ def build_stage03b(options: Stage03bOptions | None = None) -> Stage03bResult:
         "zero_interfix": opts.zero_interfix,
         "tables": {
             "words": {
-                **_table_summary(out, words_path, len(ordered), ["word"]),
+                **_listing_summary(out, words_path, ["word"], ordered),
                 "sample_file": {
                     "path": sample_path.name,
                     "rows": len(sample),
                     "sha256": compute_sha256(sample_path),
                 },
             },
-            "compounds_o": _table_summary(
-                out, compounds_o_path, len(compounds_o), _COMPOUND_COLUMNS
+            "compounds_o": _listing_summary(
+                out, compounds_o_path, _COMPOUND_COLUMNS, compounds_o
             ),
-            "compounds_other": _table_summary(
+            "compounds_other": _listing_summary(
                 out,
                 compounds_other_path,
-                len(compounds_other),
                 _COMPOUND_COLUMNS,
+                compounds_other,
             ),
         },
     }
-    summary_path.write_text(
-        yaml.safe_dump(summary, sort_keys=False, allow_unicode=True),
-        encoding="utf-8",
-    )
-    return Stage03bResult(
+    write_summary_yaml(summary_path, summary)
+    return CompoundDetectionResult(
         words_path=words_path,
         compounds_o_path=compounds_o_path,
         compounds_other_path=compounds_other_path,

@@ -1,4 +1,4 @@
-"""Tests for command-line argument validation and error reporting."""
+"""Tests for command-line argument validation, aliases, and errors."""
 
 import subprocess
 import sys
@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.cli import main
+from polmorfex.cli import _build_parser, main
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -17,15 +17,17 @@ _USAGE_ERROR = 2
 @pytest.mark.parametrize(
     "argv",
     [
+        ["base-lemmas", "--workers", "-3"],
+        ["base-lemmas", "--workers", "0"],
         ["stage01", "--workers", "-3"],
-        ["stage01", "--workers", "0"],
+        ["run", "--workers", "0"],
     ],
 )
 def test_out_of_range_numbers_are_usage_errors(
     argv: list[str],
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    """Bad numeric options fail in argparse, not deep in a stage."""
+    """Bad numeric options fail in argparse, not deep in a step."""
     with pytest.raises(SystemExit) as exit_info:
         main(argv)
 
@@ -36,6 +38,7 @@ def test_out_of_range_numbers_are_usage_errors(
 @pytest.mark.parametrize(
     "command",
     [
+        ["word-relations", "--base-lemmas-dir"],
         ["stage02", "--stage01-dir"],
     ],
 )
@@ -44,7 +47,7 @@ def test_missing_input_is_reported_without_traceback(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    """A stage with no input prints ``error: ...`` and exits 1."""
+    """A step with no input prints ``error: ...`` and exits 1."""
     argv = [*command, str(tmp_path / "nope"), "--output-dir", str(tmp_path)]
 
     with pytest.raises(SystemExit) as exit_info:
@@ -59,9 +62,19 @@ def test_non_integer_option_has_readable_error(
 ) -> None:
     """Argparse must not print the internal type function."""
     with pytest.raises(SystemExit):
-        main(["stage01", "--workers", "abc"])
+        main(["base-lemmas", "--workers", "abc"])
 
     assert "invalid integer: 'abc'" in capsys.readouterr().err
+
+
+def test_domain_and_stage_aliases_parse() -> None:
+    """Domain commands, legacy ``stage*`` aliases, and ``run`` parse."""
+    parser = _build_parser()
+    assert parser.parse_args(["run", "--workers", "2"]).command == "run"
+    assert parser.parse_args(["stage01"]).command == "stage01"
+    assert parser.parse_args(["base-lemmas"]).command == "base-lemmas"
+    args = parser.parse_args(["stage03b", "--stage03a-dir", "custom_dir"])
+    assert str(args.derivations_seg_dir) == "custom_dir"
 
 
 def test_package_is_runnable() -> None:

@@ -1,51 +1,49 @@
-"""Stage 02: build inflection, derivation, and ambiguous pair tables."""
+"""Build inflection, derivation, and ambiguous word-relation tables."""
 
 import time
 from dataclasses import dataclass, field
 from operator import itemgetter
-from pathlib import Path
 from sys import intern
+from typing import TYPE_CHECKING
 
-from polmorfex.sources import load_manifest
-from polmorfex.stages.common import (
-    DEFAULT_DOWNLOADS_DIR,
-    DEFAULT_SOURCES_DIR,
-    is_word,
-)
-from polmorfex.stages.filters import (
+from polmorfex.core.filters import (
     STANDARD_FILTERS,
     RemovedRule,
     apply_filters,
 )
-from polmorfex.stages.output import (
+from polmorfex.core.io import (
     DEFAULT_MAX_REMOVED_ROWS,
-    LEMMAS_FILENAME,
-    load_stage_tsv,
+    TableInfo,
+    load_lemma_set,
+    prepare_output_dir,
     write_removed_logs,
 )
-from polmorfex.stages.parallel import parallel_map, worker_count
-from polmorfex.stages.readers import SourceInput, declared_files, find_inputs
-from polmorfex.stages.source_flags import (
-    INFLECTION_SOURCES,
-    SourceFlag,
+from polmorfex.core.morphology import Pair, is_word
+from polmorfex.core.parallel import parallel_map, worker_count
+from polmorfex.core.paths import (
+    DEFAULT_BASE_LEMMAS_DIR,
+    DEFAULT_DOWNLOADS_DIR,
+    DEFAULT_SOURCES_DIR,
+    DEFAULT_WORD_RELATIONS_DIR,
+    LEMMAS_FILENAME,
 )
-from polmorfex.stages.stage01_base_lemmas import (
-    DEFAULT_OUTPUT_DIR as DEFAULT_STAGE01_DIR,
-)
-from polmorfex.stages.stage02_partition import (
+from polmorfex.core.readers import SourceInput, declared_files, find_inputs
+from polmorfex.core.source_flags import INFLECTION_SOURCES, SourceFlag
+from polmorfex.pipeline.relation_partition import (
     DerivMeta,
-    Pair,
     is_abbreviation_only,
-    partition_relations,
+    partition_word_relations,
 )
-from polmorfex.stages.stage02_tables import (
+from polmorfex.pipeline.relation_tables import (
     PairAnnotations,
-    TableInfo,
-    write_summary,
-    write_tables,
+    write_relation_tables,
+    write_relations_summary,
 )
+from polmorfex.sources import load_manifest
 
-DEFAULT_OUTPUT_DIR = Path("data/stages/02_word_relations")
+if TYPE_CHECKING:
+    from pathlib import Path
+
 DEFAULT_INFLECTION_MODULUS = 1500
 DEFAULT_IDENTITY_MODULUS = 100
 DEFAULT_PROPER_NAME_MODULUS = 1500
@@ -70,13 +68,13 @@ _WORKER_STATE: dict[str, frozenset[str]] = {}
 
 
 @dataclass(frozen=True, slots=True)
-class Stage02Options:
-    """Paths and sampling parameters for Stage 02."""
+class WordRelationsOptions:
+    """Paths and sampling parameters for the word relations."""
 
-    stage01_dir: Path = DEFAULT_STAGE01_DIR
+    base_lemmas_dir: Path = DEFAULT_BASE_LEMMAS_DIR
     sources_dir: Path = DEFAULT_SOURCES_DIR
     downloads_dir: Path = DEFAULT_DOWNLOADS_DIR
-    output_dir: Path = DEFAULT_OUTPUT_DIR
+    output_dir: Path = DEFAULT_WORD_RELATIONS_DIR
     inflection_sample_modulus: int = DEFAULT_INFLECTION_MODULUS
     identity_sample_modulus: int = DEFAULT_IDENTITY_MODULUS
     proper_name_sample_modulus: int = DEFAULT_PROPER_NAME_MODULUS
@@ -92,8 +90,8 @@ class Stage02Options:
 
 
 @dataclass(frozen=True, slots=True)
-class Stage02Result:
-    """Summary of a completed Stage 02 build."""
+class WordRelationsResult:
+    """Summary of a completed word-relations build."""
 
     inflections: TableInfo
     proper_name_inflections: TableInfo
@@ -235,7 +233,7 @@ def _merge_tag_strings(left: str, right: str) -> str:
 
 
 def _collect_inflections(
-    opts: Stage02Options,
+    opts: WordRelationsOptions,
     allowed: frozenset[str],
     workers: int,
 ) -> tuple[
@@ -300,13 +298,15 @@ def _split_abbreviations(
     return non_abbrev, abbrevs
 
 
-def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
-    """Build Stage 02 inflection, derivation, and ambiguous tables."""
+def build_word_relations(
+    options: WordRelationsOptions | None = None,
+) -> WordRelationsResult:
+    """Build the inflection, derivation, and ambiguous tables."""
     t0 = time.perf_counter()
-    opts = options if options is not None else Stage02Options()
+    opts = options if options is not None else WordRelationsOptions()
     count = worker_count(opts.workers)
-    stage01_path = opts.stage01_dir / LEMMAS_FILENAME
-    allowed = load_stage_tsv(stage01_path)
+    lemmas_path = opts.base_lemmas_dir / LEMMAS_FILENAME
+    allowed = load_lemma_set(lemmas_path)
 
     raw_infl, infl_meta, annotations, rej_infl = _collect_inflections(
         opts, allowed, count
@@ -338,7 +338,7 @@ def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
             abbrev_matches,
         )
     )
-    part = partition_relations(clean_infl, raw_deriv, infl_meta)
+    part = partition_word_relations(clean_infl, raw_deriv, infl_meta)
     removed.append(
         RemovedRule(
             "nkjp1m_only_conflict",
@@ -356,11 +356,7 @@ def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
         )
     )
 
-    opts.output_dir.mkdir(parents=True, exist_ok=True)
-    summary_path = opts.output_dir / "SUMMARY.yaml"
-    # ponytail: an interrupted run has no SUMMARY.yaml, but its tables
-    # may be a mix of old and new; swap files atomically if it matters.
-    summary_path.unlink(missing_ok=True)
+    summary_path = prepare_output_dir(opts.output_dir)
     removed_by_rule, rule_summaries = write_removed_logs(
         opts.output_dir,
         removed,
@@ -368,12 +364,12 @@ def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
         key_text="\t".join,
         max_rows=opts.max_removed_rows,
     )
-    written = write_tables(opts, part, annotations)
-    write_summary(
-        summary_path, stage01_path, len(allowed), written, rule_summaries
+    written = write_relation_tables(opts, part, annotations)
+    write_relations_summary(
+        summary_path, lemmas_path, len(allowed), written, rule_summaries
     )
 
-    return Stage02Result(
+    return WordRelationsResult(
         inflections=written.inflections[0],
         proper_name_inflections=written.proper_name_inflections[0],
         identity_forms=written.identity_forms[0],

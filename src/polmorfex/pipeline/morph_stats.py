@@ -1,41 +1,30 @@
-"""Morph typing, statistics, and table writers for Stage 04."""
+"""Morph typing, statistics, and table writers for morph inventory."""
 
 from collections import Counter, defaultdict
+from contextlib import ExitStack
 from dataclasses import dataclass, field
 from sys import intern
 from typing import TYPE_CHECKING
 
-from polmorfex.sources import compute_sha256
-from polmorfex.stages.sampling import in_canary_sample
-from polmorfex.stages.stage02_tables import write_tsv
+from polmorfex.core.io import (
+    SampledTsvWriter,
+    write_tsv_summary,
+)
+from polmorfex.core.morphology import (
+    EMPTY_CELL,
+    MORPH_SEPARATOR,
+    ZERO_ENDING,
+)
+from polmorfex.core.paths import STEMS_FILENAME
+from polmorfex.core.sampling import in_canary_sample
+from polmorfex.core.source_flags import (
+    SourceFlag,
+    format_short_sources,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from pathlib import Path
-
-SEPARATOR = "+"
-ZERO_ENDING = "0"
-EMPTY_CELL = "-"
-
-BIT_METAMORPHOSIS = 1
-BIT_MORPHYNET = 2
-BIT_NKJP1M = 4
-BIT_POLIMORF = 8
-BIT_SGJP = 16
-
-_SOURCE_BITS: tuple[tuple[int, str], ...] = (
-    (BIT_METAMORPHOSIS, "metamorphosis"),
-    (BIT_MORPHYNET, "morphynet"),
-    (BIT_NKJP1M, "nkjp1m"),
-    (BIT_POLIMORF, "polimorf"),
-    (BIT_SGJP, "sgjp"),
-)
-_SOURCE_NAME_TO_BIT: dict[str, int] = {name: bit for bit, name in _SOURCE_BITS}
-_SOURCE_NAME_TO_BIT["unisegments_metamorphosis"] = BIT_METAMORPHOSIS
-_MASK_TO_STR: tuple[str, ...] = tuple(
-    ",".join(name for bit, name in _SOURCE_BITS if mask & bit) or EMPTY_CELL
-    for mask in range(1 << len(_SOURCE_BITS))
-)
 
 _DEFAULT_EXAMPLE_LIMIT = 5
 _INTERFIX_EXAMPLE_LIMIT = 10
@@ -183,7 +172,7 @@ MORPH_ROLES_COLUMNS = [
 
 @dataclass(frozen=True, slots=True)
 class TypedSpan:
-    """Character span inside a 03a/03b lemma with its morph role."""
+    """Character span inside a base lemma with its morph role."""
 
     start: int
     end: int
@@ -203,7 +192,7 @@ class MorphPiece:
 
 @dataclass(frozen=True, slots=True)
 class WordRecord:
-    """Complete decomposed word record streamed into Stage 04 tables."""
+    """Complete decomposed word record streamed into morph tables."""
 
     word: str
     base_lemma: str
@@ -219,11 +208,11 @@ class WordRecord:
 
     def morphs_str(self) -> str:
         """Render surface morphs joined by ``+``."""
-        return SEPARATOR.join(piece.morph for piece in self.pieces)
+        return MORPH_SEPARATOR.join(piece.morph for piece in self.pieces)
 
     def types_str(self) -> str:
         """Render aligned morph roles joined by ``+``."""
-        return SEPARATOR.join(piece.role for piece in self.pieces)
+        return MORPH_SEPARATOR.join(piece.role for piece in self.pieces)
 
     def as_tsv_tuple(self) -> tuple[str, ...]:
         """Serialize record into a ``word_morphs.tsv`` row."""
@@ -236,110 +225,32 @@ class WordRecord:
             self.analysis_source,
             "1" if self.is_citation else "0",
             self.pos or EMPTY_CELL,
-            format_source_mask(self.source_mask),
+            format_short_sources(self.source_mask),
             str(self.nkjp1m_freq),
             self.tags or EMPTY_CELL,
         )
 
 
-def source_mask_from_flags(
-    *,
-    metamorphosis: str = "0",
-    morphynet: str = "0",
-    nkjp1m: str = "0",
-    polimorf: str = "0",
-    sgjp: str = "0",
-) -> int:
-    """Pack Stage 01/02 ``0``/``1`` source flags into a bitmask."""
-    mask = 0
-    if metamorphosis == "1":
-        mask |= BIT_METAMORPHOSIS
-    if morphynet == "1":
-        mask |= BIT_MORPHYNET
-    if nkjp1m == "1":
-        mask |= BIT_NKJP1M
-    if polimorf == "1":
-        mask |= BIT_POLIMORF
-    if sgjp == "1":
-        mask |= BIT_SGJP
-    return mask
-
-
-def source_mask_from_csv(sources: str) -> int:
-    """Pack a comma-separated source string into a bitmask."""
-    mask = 0
-    for token in sources.split(","):
-        bit = _SOURCE_NAME_TO_BIT.get(token.strip())
-        if bit is not None:
-            mask |= bit
-    return mask
-
-
-def format_source_mask(mask: int) -> str:
-    """Decode a 5-bit source mask to sorted comma-separated names."""
-    return _MASK_TO_STR[mask]
-
-
 @dataclass(frozen=True, slots=True)
-class Stage03aSplits:
-    """Active Stage 03a segmentation maps for span construction."""
+class DerivationalSplits:
+    """Active derivational segmentation maps for span construction."""
 
     prefix: dict[str, str]
     suffix: dict[str, str]
     prefix_suffix: dict[str, str]
 
 
-def build_lemma_spans(
-    word: str,
-    splits_03a: Stage03aSplits,
-    compounds_03b: dict[str, tuple[str, str, str]],
-) -> tuple[TypedSpan, ...]:
-    """Build character-level typed spans for a Stage 03a/03b word."""
-    if word in compounds_03b:
-        return _compound_spans(
-            compounds_03b[word],
-            _suffix_cut_for_word(word, splits_03a),
-        )
-    ps_morphs = splits_03a.prefix_suffix.get(word)
-    if ps_morphs is not None:
-        pref_part, stem_part, suff_part = ps_morphs.split(SEPARATOR)
-        p_end = len(pref_part)
-        s_start = p_end + len(stem_part)
-        return (
-            TypedSpan(0, p_end, "prefix", pref_part),
-            TypedSpan(p_end, s_start, "stem"),
-            TypedSpan(s_start, len(word), "suffix", suff_part),
-        )
-    pref_morphs = splits_03a.prefix.get(word)
-    if pref_morphs is not None:
-        prefix_part, _ = pref_morphs.split(SEPARATOR, 1)
-        cut = len(prefix_part)
-        return (
-            TypedSpan(0, cut, "prefix", prefix_part),
-            TypedSpan(cut, len(word), "stem"),
-        )
-    suff_morphs = splits_03a.suffix.get(word)
-    if suff_morphs is not None:
-        stem_part, suffix_part = suff_morphs.split(SEPARATOR, 1)
-        cut = len(stem_part)
-        return (
-            TypedSpan(0, cut, "stem"),
-            TypedSpan(cut, len(word), "suffix", suffix_part),
-        )
-    return (TypedSpan(0, len(word), "stem"),)
-
-
 def _suffix_cut_for_word(
     word: str,
-    splits_03a: Stage03aSplits,
+    splits: DerivationalSplits,
 ) -> tuple[int, str] | None:
-    suff_morphs = splits_03a.suffix.get(word)
+    suff_morphs = splits.suffix.get(word)
     if suff_morphs is not None:
-        stem_part, suffix_part = suff_morphs.split(SEPARATOR, 1)
+        stem_part, suffix_part = suff_morphs.split(MORPH_SEPARATOR, 1)
         return len(stem_part), suffix_part
-    ps_morphs = splits_03a.prefix_suffix.get(word)
+    ps_morphs = splits.prefix_suffix.get(word)
     if ps_morphs is not None:
-        pref_part, stem_part, suffix_part = ps_morphs.split(SEPARATOR)
+        pref_part, stem_part, suffix_part = ps_morphs.split(MORPH_SEPARATOR)
         return len(pref_part) + len(stem_part), suffix_part
     return None
 
@@ -354,7 +265,7 @@ def _compound_spans(
     if before:
         spans.append(TypedSpan(pos, pos + len(before), "prefix", before))
         pos += len(before)
-    for idx, part in enumerate(chain.split(SEPARATOR)):
+    for idx, part in enumerate(chain.split(MORPH_SEPARATOR)):
         role = "stem" if idx % 2 == 0 else "interfix"
         spans.append(TypedSpan(pos, pos + len(part), role))
         pos += len(part)
@@ -373,6 +284,46 @@ def _compound_spans(
                 refined.append(span)
         spans = refined
     return tuple(spans)
+
+
+def build_lemma_spans(
+    word: str,
+    deriv_splits: DerivationalSplits,
+    compounds: dict[str, tuple[str, str, str]],
+) -> tuple[TypedSpan, ...]:
+    """Build character-level typed spans for a derived/compound word."""
+    if word in compounds:
+        return _compound_spans(
+            compounds[word],
+            _suffix_cut_for_word(word, deriv_splits),
+        )
+    ps_morphs = deriv_splits.prefix_suffix.get(word)
+    if ps_morphs is not None:
+        pref_part, stem_part, suff_part = ps_morphs.split(MORPH_SEPARATOR)
+        p_end = len(pref_part)
+        s_start = p_end + len(stem_part)
+        return (
+            TypedSpan(0, p_end, "prefix", pref_part),
+            TypedSpan(p_end, s_start, "stem"),
+            TypedSpan(s_start, len(word), "suffix", suff_part),
+        )
+    pref_morphs = deriv_splits.prefix.get(word)
+    if pref_morphs is not None:
+        prefix_part, _ = pref_morphs.split(MORPH_SEPARATOR, 1)
+        cut = len(prefix_part)
+        return (
+            TypedSpan(0, cut, "prefix", prefix_part),
+            TypedSpan(cut, len(word), "stem"),
+        )
+    suff_morphs = deriv_splits.suffix.get(word)
+    if suff_morphs is not None:
+        stem_part, suffix_part = suff_morphs.split(MORPH_SEPARATOR, 1)
+        cut = len(stem_part)
+        return (
+            TypedSpan(0, cut, "stem"),
+            TypedSpan(cut, len(word), "suffix", suffix_part),
+        )
+    return (TypedSpan(0, len(word), "stem"),)
 
 
 def clip_spans(
@@ -484,117 +435,113 @@ def _other_roles(
 
 
 @dataclass(slots=True)
-class PrefixStats:
+class BaseMorphStats:
+    """Common usage metrics tracked for every morph role."""
+
+    total_words: int = 0
+    lemmas: set[str] = field(default_factory=set)
+    word_pos: Counter[str] = field(default_factory=Counter)
+    word_len_sum: int = 0
+    nkjp1m_words: int = 0
+    nkjp1m_freq_sum: int = 0
+    examples: list[_ExampleKey] = field(default_factory=list)
+
+    def record_common(
+        self,
+        rctx: _RecordContext,
+        *,
+        example_limit: int = _DEFAULT_EXAMPLE_LIMIT,
+    ) -> None:
+        """Accumulate counts, POS, word length, frequency, examples."""
+        rec = rctx.rec
+        self.total_words += 1
+        self.lemmas.add(rec.base_lemma)
+        _add_pos(self.word_pos, rec.pos)
+        self.word_len_sum += len(rec.word)
+        if rctx.in_nkjp:
+            self.nkjp1m_words += 1
+        self.nkjp1m_freq_sum += rec.nkjp1m_freq
+        _add_example(self.examples, rctx.example, example_limit)
+
+    def usage_columns(self) -> tuple[str, str, str, str]:
+        """Format shared trailing usage columns for TSV output."""
+        avg_len = f"{self.word_len_sum / self.total_words:.2f}"
+        return (
+            _format_counter(self.word_pos),
+            avg_len,
+            str(self.nkjp1m_words),
+            str(self.nkjp1m_freq_sum),
+        )
+
+
+@dataclass(slots=True)
+class PrefixStats(BaseMorphStats):
     """Aggregated metadata for a single prefix morph."""
 
     kinds: set[str] = field(default_factory=set)
-    total_words: int = 0
-    lemmas: set[str] = field(default_factory=set)
     deriv_lemmas: set[str] = field(default_factory=set)
     infl_words: int = 0
     propagated_words: int = 0
     adverb_words: int = 0
     compound_words: int = 0
     next_morphs: set[str] = field(default_factory=set)
-    word_pos: Counter[str] = field(default_factory=Counter)
-    word_len_sum: int = 0
-    nkjp1m_words: int = 0
-    nkjp1m_freq_sum: int = 0
-    examples: list[_ExampleKey] = field(default_factory=list)
 
 
 @dataclass(slots=True)
-class SuffixStats:
+class SuffixStats(BaseMorphStats):
     """Aggregated metadata for a single surface suffix morph."""
 
     kinds: set[str] = field(default_factory=set)
     canonical_forms: set[str] = field(default_factory=set)
-    total_words: int = 0
-    lemmas: set[str] = field(default_factory=set)
     deriv_lemmas: set[str] = field(default_factory=set)
     propagated_words: int = 0
     adverb_words: int = 0
     compound_words: int = 0
     prev_morphs: set[str] = field(default_factory=set)
-    word_pos: Counter[str] = field(default_factory=Counter)
-    word_len_sum: int = 0
-    nkjp1m_words: int = 0
-    nkjp1m_freq_sum: int = 0
-    examples: list[_ExampleKey] = field(default_factory=list)
 
 
 @dataclass(slots=True)
-class InterfixStats:
+class InterfixStats(BaseMorphStats):
     """Aggregated metadata for a single compound interfix morph."""
 
-    total_words: int = 0
-    lemmas: set[str] = field(default_factory=set)
     compound_lemmas: set[str] = field(default_factory=set)
     propagated_words: int = 0
     left_stems: set[str] = field(default_factory=set)
     right_stems: set[str] = field(default_factory=set)
-    word_pos: Counter[str] = field(default_factory=Counter)
-    word_len_sum: int = 0
-    nkjp1m_words: int = 0
-    nkjp1m_freq_sum: int = 0
-    examples: list[_ExampleKey] = field(default_factory=list)
 
 
 @dataclass(slots=True)
-class EndingStats:
+class EndingStats(BaseMorphStats):
     """Aggregated metadata for a single inflectional ending morph."""
 
-    total_words: int = 0
     citation_words: int = 0
     inflected_words: int = 0
-    lemmas: set[str] = field(default_factory=set)
     stems: set[str] = field(default_factory=set)
     prefixed_words: int = 0
     gram_classes: Counter[str] = field(default_factory=Counter)
-    word_pos: Counter[str] = field(default_factory=Counter)
-    word_len_sum: int = 0
-    nkjp1m_words: int = 0
-    nkjp1m_freq_sum: int = 0
-    examples: list[_ExampleKey] = field(default_factory=list)
 
 
 @dataclass(slots=True)
-class CliticStats:
+class CliticStats(BaseMorphStats):
     """Aggregated metadata for an agglutinative clitic morph."""
 
-    total_words: int = 0
-    lemmas: set[str] = field(default_factory=set)
     stems: set[str] = field(default_factory=set)
     endings: set[str] = field(default_factory=set)
     gram_classes: Counter[str] = field(default_factory=Counter)
-    word_pos: Counter[str] = field(default_factory=Counter)
-    word_len_sum: int = 0
-    nkjp1m_words: int = 0
-    nkjp1m_freq_sum: int = 0
-    examples: list[_ExampleKey] = field(default_factory=list)
 
 
 @dataclass(slots=True)
-class SeparatorStats:
+class SeparatorStats(BaseMorphStats):
     """Aggregated metadata for an orthographic separator morph."""
 
-    total_words: int = 0
-    lemmas: set[str] = field(default_factory=set)
     stems: set[str] = field(default_factory=set)
     endings: set[str] = field(default_factory=set)
-    word_pos: Counter[str] = field(default_factory=Counter)
-    word_len_sum: int = 0
-    nkjp1m_words: int = 0
-    nkjp1m_freq_sum: int = 0
-    examples: list[_ExampleKey] = field(default_factory=list)
 
 
 @dataclass(slots=True)
-class StemStats:
+class StemStats(BaseMorphStats):
     """Aggregated metadata for a single stem morph."""
 
-    total_words: int = 0
-    lemmas: set[str] = field(default_factory=set)
     infl_words: int = 0
     deriv_only_words: int = 0
     compound_left_words: int = 0
@@ -604,16 +551,11 @@ class StemStats:
     prefixes: set[str] = field(default_factory=set)
     suffixes: set[str] = field(default_factory=set)
     endings: set[str] = field(default_factory=set)
-    word_pos: Counter[str] = field(default_factory=Counter)
-    word_len_sum: int = 0
-    nkjp1m_words: int = 0
-    nkjp1m_freq_sum: int = 0
-    examples: list[_ExampleKey] = field(default_factory=list)
 
 
 @dataclass(frozen=True, slots=True)
 class DerivPosIndex:
-    """Stage 02 derivational ``source_pos``/``target_pos`` by lemma."""
+    """Derivational ``source_pos``/``target_pos`` by lemma."""
 
     source_pos: dict[str, set[str]]
     target_pos: dict[str, set[str]]
@@ -656,15 +598,15 @@ _DERIV_ONLY_SOURCES = frozenset(
 
 
 class MorphCollector:
-    """Accumulate per-morph stats and write Stage 04 morph tables."""
+    """Accumulate per-morph stats and write morph inventory tables."""
 
     def __init__(
         self,
-        stage01_lemmas: set[str],
+        base_lemmas: set[str],
         deriv_pos: DerivPosIndex,
     ) -> None:
         """Initialize empty morph stat accumulators."""
-        self.stage01_lemmas = stage01_lemmas
+        self.base_lemmas = base_lemmas
         self.deriv_pos = deriv_pos
         self.prefixes: defaultdict[str, PrefixStats] = defaultdict(PrefixStats)
         self.suffixes: defaultdict[str, SuffixStats] = defaultdict(SuffixStats)
@@ -691,7 +633,7 @@ class MorphCollector:
         self._last_word_counted_dual = False
 
     def _build_record_context(self, rec: WordRecord) -> _RecordContext:
-        in_nkjp = bool(rec.source_mask & BIT_NKJP1M)
+        in_nkjp = bool(rec.source_mask & SourceFlag.NKJP1M)
         word_prefixes = [
             intern(p.morph) for p in rec.pieces if p.role == "prefix"
         ]
@@ -745,7 +687,8 @@ class MorphCollector:
         rctx = self._build_record_context(rec)
         self._update_word_counters(rec, in_nkjp=rctx.in_nkjp)
         if rec.zero_ending:
-            self._record_zero_ending(rctx)
+            stem = rec.pieces[-1].morph if rec.pieces else None
+            self._record_ending_occurrence(ZERO_ENDING, stem, rctx)
         for idx, piece in enumerate(rec.pieces):
             if piece.role == "prefix":
                 self._record_prefix(idx, piece, rctx)
@@ -758,7 +701,8 @@ class MorphCollector:
             elif piece.role == "clitic":
                 self._record_clitic(piece, rctx)
             elif piece.role == "ending":
-                self._record_ending(idx, piece, rctx)
+                stem = _ending_stem(idx, rec.pieces)
+                self._record_ending_occurrence(intern(piece.morph), stem, rctx)
             else:
                 self._record_stem(idx, piece, rctx)
 
@@ -770,8 +714,7 @@ class MorphCollector:
     ) -> None:
         rec = rctx.rec
         st = self.prefixes[intern(piece.morph)]
-        st.total_words += 1
-        st.lemmas.add(rec.base_lemma)
+        st.record_common(rctx)
         if piece.origin == "inflectional":
             st.kinds.add("inflectional")
             st.infl_words += 1
@@ -786,12 +729,6 @@ class MorphCollector:
             st.compound_words += 1
         if idx + 1 < len(rec.pieces):
             st.next_morphs.add(rec.pieces[idx + 1].morph)
-        _add_pos(st.word_pos, rec.pos)
-        st.word_len_sum += len(rec.word)
-        if rctx.in_nkjp:
-            st.nkjp1m_words += 1
-        st.nkjp1m_freq_sum += rec.nkjp1m_freq
-        _add_example(st.examples, rctx.example, _DEFAULT_EXAMPLE_LIMIT)
 
     def _record_suffix(
         self,
@@ -801,8 +738,7 @@ class MorphCollector:
     ) -> None:
         rec = rctx.rec
         st = self.suffixes[intern(piece.morph)]
-        st.total_words += 1
-        st.lemmas.add(rec.base_lemma)
+        st.record_common(rctx)
         if piece.origin == "adverbial":
             st.kinds.add("adverbial")
             st.adverb_words += 1
@@ -826,12 +762,6 @@ class MorphCollector:
             st.compound_words += 1
         if idx > 0:
             st.prev_morphs.add(rec.pieces[idx - 1].morph)
-        _add_pos(st.word_pos, rec.pos)
-        st.word_len_sum += len(rec.word)
-        if rctx.in_nkjp:
-            st.nkjp1m_words += 1
-        st.nkjp1m_freq_sum += rec.nkjp1m_freq
-        _add_example(st.examples, rctx.example, _DEFAULT_EXAMPLE_LIMIT)
 
     def _record_interfix(
         self,
@@ -841,8 +771,7 @@ class MorphCollector:
     ) -> None:
         rec = rctx.rec
         st = self.interfixes[intern(piece.morph)]
-        st.total_words += 1
-        st.lemmas.add(rec.base_lemma)
+        st.record_common(rctx, example_limit=_INTERFIX_EXAMPLE_LIMIT)
         st.compound_lemmas.add(rec.base_lemma)
         if rctx.is_infl or rctx.is_adverb:
             st.propagated_words += 1
@@ -850,12 +779,6 @@ class MorphCollector:
             st.left_stems.add(rec.pieces[idx - 1].morph)
         if idx + 1 < len(rec.pieces):
             st.right_stems.add(rec.pieces[idx + 1].morph)
-        _add_pos(st.word_pos, rec.pos)
-        st.word_len_sum += len(rec.word)
-        if rctx.in_nkjp:
-            st.nkjp1m_words += 1
-        st.nkjp1m_freq_sum += rec.nkjp1m_freq
-        _add_example(st.examples, rctx.example, _INTERFIX_EXAMPLE_LIMIT)
 
     def _record_separator(
         self,
@@ -865,18 +788,11 @@ class MorphCollector:
     ) -> None:
         rec = rctx.rec
         st = self.separators[intern(piece.morph)]
-        st.total_words += 1
-        st.lemmas.add(rec.base_lemma)
+        st.record_common(rctx)
         if idx > 0:
             st.stems.add(rec.pieces[idx - 1].morph)
         if idx + 1 < len(rec.pieces):
             st.endings.add(rec.pieces[idx + 1].morph)
-        _add_pos(st.word_pos, rec.pos)
-        st.word_len_sum += len(rec.word)
-        if rctx.in_nkjp:
-            st.nkjp1m_words += 1
-        st.nkjp1m_freq_sum += rec.nkjp1m_freq
-        _add_example(st.examples, rctx.example, _DEFAULT_EXAMPLE_LIMIT)
 
     def _record_clitic(
         self,
@@ -885,70 +801,32 @@ class MorphCollector:
     ) -> None:
         rec = rctx.rec
         st = self.clitics[intern(piece.morph)]
-        st.total_words += 1
-        st.lemmas.add(rec.base_lemma)
+        st.record_common(rctx)
         for p in rec.pieces:
             if p.role == "stem":
                 st.stems.add(p.morph)
             elif p.role == "ending":
                 st.endings.add(p.morph)
         _add_gram_classes(st.gram_classes, rec.tags)
-        _add_pos(st.word_pos, rec.pos)
-        st.word_len_sum += len(rec.word)
-        if rctx.in_nkjp:
-            st.nkjp1m_words += 1
-        st.nkjp1m_freq_sum += rec.nkjp1m_freq
-        _add_example(st.examples, rctx.example, _DEFAULT_EXAMPLE_LIMIT)
 
-    def _record_ending(
+    def _record_ending_occurrence(
         self,
-        idx: int,
-        piece: MorphPiece,
+        ending: str,
+        stem: str | None,
         rctx: _RecordContext,
     ) -> None:
         rec = rctx.rec
-        st = self.endings[intern(piece.morph)]
-        st.total_words += 1
+        st = self.endings[ending]
+        st.record_common(rctx)
         if rec.is_citation:
             st.citation_words += 1
         else:
             st.inflected_words += 1
-        st.lemmas.add(rec.base_lemma)
-        if idx > 0:
-            prev = idx - 1
-            if prev > 0 and rec.pieces[prev].role == "separator":
-                prev -= 1
-            st.stems.add(rec.pieces[prev].morph)
+        if stem is not None:
+            st.stems.add(stem)
         if rec.has_infl_prefix:
             st.prefixed_words += 1
         _add_gram_classes(st.gram_classes, rec.tags)
-        _add_pos(st.word_pos, rec.pos)
-        st.word_len_sum += len(rec.word)
-        if rctx.in_nkjp:
-            st.nkjp1m_words += 1
-        st.nkjp1m_freq_sum += rec.nkjp1m_freq
-        _add_example(st.examples, rctx.example, _DEFAULT_EXAMPLE_LIMIT)
-
-    def _record_zero_ending(self, rctx: _RecordContext) -> None:
-        rec = rctx.rec
-        st = self.endings[ZERO_ENDING]
-        st.total_words += 1
-        if rec.is_citation:
-            st.citation_words += 1
-        else:
-            st.inflected_words += 1
-        st.lemmas.add(rec.base_lemma)
-        if rec.pieces:
-            st.stems.add(rec.pieces[-1].morph)
-        if rec.has_infl_prefix:
-            st.prefixed_words += 1
-        _add_gram_classes(st.gram_classes, rec.tags)
-        _add_pos(st.word_pos, rec.pos)
-        st.word_len_sum += len(rec.word)
-        if rctx.in_nkjp:
-            st.nkjp1m_words += 1
-        st.nkjp1m_freq_sum += rec.nkjp1m_freq
-        _add_example(st.examples, rctx.example, _DEFAULT_EXAMPLE_LIMIT)
 
     def _record_stem(
         self,
@@ -958,8 +836,7 @@ class MorphCollector:
     ) -> None:
         rec = rctx.rec
         st = self.stems[piece.morph]
-        st.total_words += 1
-        st.lemmas.add(rec.base_lemma)
+        st.record_common(rctx)
         if rctx.is_infl:
             st.infl_words += 1
         elif rctx.is_deriv_only:
@@ -978,12 +855,6 @@ class MorphCollector:
         st.prefixes.update(rctx.word_prefixes)
         st.suffixes.update(rctx.word_suffixes)
         st.endings.update(rctx.word_endings)
-        _add_pos(st.word_pos, rec.pos)
-        st.word_len_sum += len(rec.word)
-        if rctx.in_nkjp:
-            st.nkjp1m_words += 1
-        st.nkjp1m_freq_sum += rec.nkjp1m_freq
-        _add_example(st.examples, rctx.example, _DEFAULT_EXAMPLE_LIMIT)
 
     def _role_sets(self) -> dict[str, set[str]]:
         return {
@@ -1013,7 +884,7 @@ class MorphCollector:
         output_dir: Path,
         stem_sample_modulus: int,
     ) -> tuple[dict[str, dict[str, object]], dict[str, object]]:
-        """Write all six morph tables and return summary metadata."""
+        """Write all eight morph tables and return summary metadata."""
         role_sets = self._role_sets()
         tables: dict[str, dict[str, object]] = {
             "prefixes": self._write_prefixes(output_dir, role_sets),
@@ -1035,7 +906,7 @@ class MorphCollector:
         output_dir: Path,
         role_sets: dict[str, set[str]],
     ) -> dict[str, object]:
-        rows: list[str] = []
+        rows = []
         for morph, st in sorted(self.prefixes.items()):
             kind = (
                 "both"
@@ -1043,7 +914,6 @@ class MorphCollector:
                 else ",".join(sorted(st.kinds))
             )
             src_pos, tgt_pos = self._deriv_pos_counts(st.deriv_lemmas)
-            avg_len = f"{st.word_len_sum / st.total_words:.2f}"
             rows.append(
                 "\t".join(
                     (
@@ -1059,18 +929,19 @@ class MorphCollector:
                         str(len(st.next_morphs)),
                         src_pos,
                         tgt_pos,
-                        _format_counter(st.word_pos),
-                        avg_len,
-                        str(st.nkjp1m_words),
-                        str(st.nkjp1m_freq_sum),
-                        "1" if morph in self.stage01_lemmas else "0",
+                        *st.usage_columns(),
+                        "1" if morph in self.base_lemmas else "0",
                         _other_roles(morph, "prefix", role_sets),
                         _format_examples(st.examples),
                     )
                 )
             )
-        return _save_table(
-            output_dir, output_dir / "prefixes.tsv", PREFIX_COLUMNS, rows
+        return write_tsv_summary(
+            output_dir,
+            output_dir / "prefixes.tsv",
+            PREFIX_COLUMNS,
+            rows,
+            storage="git",
         )
 
     def _write_suffixes(
@@ -1078,7 +949,7 @@ class MorphCollector:
         output_dir: Path,
         role_sets: dict[str, set[str]],
     ) -> dict[str, object]:
-        rows: list[str] = []
+        rows = []
         for morph, st in sorted(self.suffixes.items()):
             src_pos, tgt_pos = self._deriv_pos_counts(st.deriv_lemmas)
             canon = (
@@ -1086,7 +957,6 @@ class MorphCollector:
                 if st.canonical_forms
                 else EMPTY_CELL
             )
-            avg_len = f"{st.word_len_sum / st.total_words:.2f}"
             rows.append(
                 "\t".join(
                     (
@@ -1102,18 +972,19 @@ class MorphCollector:
                         str(len(st.prev_morphs)),
                         src_pos,
                         tgt_pos,
-                        _format_counter(st.word_pos),
-                        avg_len,
-                        str(st.nkjp1m_words),
-                        str(st.nkjp1m_freq_sum),
-                        "1" if morph in self.stage01_lemmas else "0",
+                        *st.usage_columns(),
+                        "1" if morph in self.base_lemmas else "0",
                         _other_roles(morph, "suffix", role_sets),
                         _format_examples(st.examples),
                     )
                 )
             )
-        return _save_table(
-            output_dir, output_dir / "suffixes.tsv", SUFFIX_COLUMNS, rows
+        return write_tsv_summary(
+            output_dir,
+            output_dir / "suffixes.tsv",
+            SUFFIX_COLUMNS,
+            rows,
+            storage="git",
         )
 
     def _write_interfixes(
@@ -1121,61 +992,53 @@ class MorphCollector:
         output_dir: Path,
         role_sets: dict[str, set[str]],
     ) -> dict[str, object]:
-        rows: list[str] = []
-        for morph, st in sorted(self.interfixes.items()):
-            avg_len = f"{st.word_len_sum / st.total_words:.2f}"
-            rows.append(
-                "\t".join(
-                    (
-                        morph,
-                        str(st.total_words),
-                        str(len(st.lemmas)),
-                        str(len(st.compound_lemmas)),
-                        str(st.propagated_words),
-                        str(len(st.left_stems)),
-                        str(len(st.right_stems)),
-                        _format_counter(st.word_pos),
-                        avg_len,
-                        str(st.nkjp1m_words),
-                        str(st.nkjp1m_freq_sum),
-                        "1" if morph in self.stage01_lemmas else "0",
-                        _other_roles(morph, "interfix", role_sets),
-                        _format_examples(st.examples),
-                    )
+        rows = [
+            "\t".join(
+                (
+                    morph,
+                    str(st.total_words),
+                    str(len(st.lemmas)),
+                    str(len(st.compound_lemmas)),
+                    str(st.propagated_words),
+                    str(len(st.left_stems)),
+                    str(len(st.right_stems)),
+                    *st.usage_columns(),
+                    "1" if morph in self.base_lemmas else "0",
+                    _other_roles(morph, "interfix", role_sets),
+                    _format_examples(st.examples),
                 )
             )
-        return _save_table(
-            output_dir, output_dir / "interfixes.tsv", INTERFIX_COLUMNS, rows
+            for morph, st in sorted(self.interfixes.items())
+        ]
+        return write_tsv_summary(
+            output_dir,
+            output_dir / "interfixes.tsv",
+            INTERFIX_COLUMNS,
+            rows,
+            storage="git",
         )
 
-    def _write_separators(
-        self,
-        output_dir: Path,
-    ) -> dict[str, object]:
-        rows: list[str] = []
-        for morph, st in sorted(self.separators.items()):
-            avg_len = f"{st.word_len_sum / st.total_words:.2f}"
-            rows.append(
-                "\t".join(
-                    (
-                        morph,
-                        str(st.total_words),
-                        str(len(st.lemmas)),
-                        str(len(st.stems)),
-                        str(len(st.endings)),
-                        _format_counter(st.word_pos),
-                        avg_len,
-                        str(st.nkjp1m_words),
-                        str(st.nkjp1m_freq_sum),
-                        _format_examples(st.examples),
-                    )
+    def _write_separators(self, output_dir: Path) -> dict[str, object]:
+        rows = [
+            "\t".join(
+                (
+                    morph,
+                    str(st.total_words),
+                    str(len(st.lemmas)),
+                    str(len(st.stems)),
+                    str(len(st.endings)),
+                    *st.usage_columns(),
+                    _format_examples(st.examples),
                 )
             )
-        return _save_table(
+            for morph, st in sorted(self.separators.items())
+        ]
+        return write_tsv_summary(
             output_dir,
             output_dir / "separators.tsv",
             SEPARATOR_COLUMNS,
             rows,
+            storage="git",
         )
 
     def _write_clitics(
@@ -1183,30 +1046,29 @@ class MorphCollector:
         output_dir: Path,
         role_sets: dict[str, set[str]],
     ) -> dict[str, object]:
-        rows: list[str] = []
-        for morph, st in sorted(self.clitics.items()):
-            avg_len = f"{st.word_len_sum / st.total_words:.2f}"
-            rows.append(
-                "\t".join(
-                    (
-                        morph,
-                        str(st.total_words),
-                        str(len(st.lemmas)),
-                        str(len(st.stems)),
-                        str(len(st.endings)),
-                        _format_counter(st.gram_classes),
-                        _format_counter(st.word_pos),
-                        avg_len,
-                        str(st.nkjp1m_words),
-                        str(st.nkjp1m_freq_sum),
-                        "1" if morph in self.stage01_lemmas else "0",
-                        _other_roles(morph, "clitic", role_sets),
-                        _format_examples(st.examples),
-                    )
+        rows = [
+            "\t".join(
+                (
+                    morph,
+                    str(st.total_words),
+                    str(len(st.lemmas)),
+                    str(len(st.stems)),
+                    str(len(st.endings)),
+                    _format_counter(st.gram_classes),
+                    *st.usage_columns(),
+                    "1" if morph in self.base_lemmas else "0",
+                    _other_roles(morph, "clitic", role_sets),
+                    _format_examples(st.examples),
                 )
             )
-        return _save_table(
-            output_dir, output_dir / "clitics.tsv", CLITIC_COLUMNS, rows
+            for morph, st in sorted(self.clitics.items())
+        ]
+        return write_tsv_summary(
+            output_dir,
+            output_dir / "clitics.tsv",
+            CLITIC_COLUMNS,
+            rows,
+            storage="git",
         )
 
     def _write_endings(
@@ -1214,9 +1076,8 @@ class MorphCollector:
         output_dir: Path,
         role_sets: dict[str, set[str]],
     ) -> dict[str, object]:
-        rows: list[str] = []
+        rows = []
         for morph, st in sorted(self.endings.items()):
-            avg_len = f"{st.word_len_sum / st.total_words:.2f}"
             other = (
                 EMPTY_CELL
                 if morph == ZERO_ENDING
@@ -1225,7 +1086,7 @@ class MorphCollector:
             is_lemma = (
                 "0"
                 if morph == ZERO_ENDING
-                else ("1" if morph in self.stage01_lemmas else "0")
+                else ("1" if morph in self.base_lemmas else "0")
             )
             rows.append(
                 "\t".join(
@@ -1238,18 +1099,19 @@ class MorphCollector:
                         str(len(st.stems)),
                         str(st.prefixed_words),
                         _format_counter(st.gram_classes),
-                        _format_counter(st.word_pos),
-                        avg_len,
-                        str(st.nkjp1m_words),
-                        str(st.nkjp1m_freq_sum),
+                        *st.usage_columns(),
                         is_lemma,
                         other,
                         _format_examples(st.examples),
                     )
                 )
             )
-        return _save_table(
-            output_dir, output_dir / "endings.tsv", ENDING_COLUMNS, rows
+        return write_tsv_summary(
+            output_dir,
+            output_dir / "endings.tsv",
+            ENDING_COLUMNS,
+            rows,
+            storage="git",
         )
 
     def _write_stems(
@@ -1258,66 +1120,36 @@ class MorphCollector:
         role_sets: dict[str, set[str]],
         sample_modulus: int,
     ) -> dict[str, object]:
-        path = output_dir / "stems.tsv"
-        sample_path = output_dir / "sample_stems.tsv"
-        total_rows = 0
-        sample_rows = 0
-        header = "\t".join(STEM_COLUMNS) + "\n"
-        with (
-            path.open("w", encoding="utf-8", newline="\n") as full_handle,
-            sample_path.open(
-                "w", encoding="utf-8", newline="\n"
-            ) as sample_handle,
-        ):
-            full_handle.write(header)
-            sample_handle.write(header)
+        with ExitStack() as stack:
+            writer = SampledTsvWriter(
+                stack,
+                output_dir / STEMS_FILENAME,
+                output_dir / f"sample_{STEMS_FILENAME}",
+                STEM_COLUMNS,
+            )
             for morph, st in sorted(self.stems.items()):
-                avg_len = f"{st.word_len_sum / st.total_words:.2f}"
-                line = (
-                    "\t".join(
-                        (
-                            morph,
-                            str(st.total_words),
-                            str(len(st.lemmas)),
-                            str(st.infl_words),
-                            str(st.deriv_only_words),
-                            str(st.compound_left_words),
-                            str(st.compound_right_words),
-                            str(st.adverb_words),
-                            str(st.uninflected_words),
-                            str(len(st.prefixes)),
-                            str(len(st.suffixes)),
-                            str(len(st.endings)),
-                            _format_counter(st.word_pos),
-                            avg_len,
-                            str(st.nkjp1m_words),
-                            str(st.nkjp1m_freq_sum),
-                            "1" if morph in self.stage01_lemmas else "0",
-                            _other_roles(morph, "stem", role_sets),
-                            _format_examples(st.examples),
-                        )
-                    )
-                    + "\n"
+                writer.write(
+                    (
+                        morph,
+                        str(st.total_words),
+                        str(len(st.lemmas)),
+                        str(st.infl_words),
+                        str(st.deriv_only_words),
+                        str(st.compound_left_words),
+                        str(st.compound_right_words),
+                        str(st.adverb_words),
+                        str(st.uninflected_words),
+                        str(len(st.prefixes)),
+                        str(len(st.suffixes)),
+                        str(len(st.endings)),
+                        *st.usage_columns(),
+                        "1" if morph in self.base_lemmas else "0",
+                        _other_roles(morph, "stem", role_sets),
+                        _format_examples(st.examples),
+                    ),
+                    sampled=in_canary_sample(morph, sample_modulus),
                 )
-                full_handle.write(line)
-                total_rows += 1
-                if in_canary_sample(morph, sample_modulus):
-                    sample_handle.write(line)
-                    sample_rows += 1
-        return {
-            "path": path.relative_to(output_dir).as_posix(),
-            "storage": "local",
-            "rows": total_rows,
-            "bytes": path.stat().st_size,
-            "sha256": compute_sha256(path),
-            "columns": list(STEM_COLUMNS),
-            "sample_file": {
-                "path": sample_path.relative_to(output_dir).as_posix(),
-                "storage": "git",
-                "rows": sample_rows,
-                "sha256": compute_sha256(sample_path),
-            },
-        }
+        return writer.summary(output_dir, storage="local")
 
     def _write_morph_roles(
         self,
@@ -1372,16 +1204,17 @@ class MorphCollector:
                         str(sf_cnt),
                         str(e_cnt),
                         str(c_cnt),
-                        "1" if morph in self.stage01_lemmas else "0",
+                        "1" if morph in self.base_lemmas else "0",
                     )
                 )
             )
         self.multi_role_morphs = len(rows)
-        return _save_table(
+        return write_tsv_summary(
             output_dir,
             output_dir / "morph_roles.tsv",
             MORPH_ROLES_COLUMNS,
             rows,
+            storage="git",
         )
 
     def _build_inventory(
@@ -1437,7 +1270,7 @@ class MorphCollector:
             "stems": {
                 "total": len(self.stems),
                 "stems_that_are_stage01_lemmas": sum(
-                    1 for morph in self.stems if morph in self.stage01_lemmas
+                    1 for morph in self.stems if morph in self.base_lemmas
                 ),
             },
             "multi_role_morphs": {
@@ -1450,7 +1283,7 @@ class MorphCollector:
         """Return word coverage and pattern stats for SUMMARY.yaml."""
         top_patterns = dict(self.by_morph_pattern.most_common(_TOP_PATTERNS))
         return {
-            "stage01_lemmas": len(self.stage01_lemmas),
+            "stage01_lemmas": len(self.base_lemmas),
             "supported_word_rows": self.total_rows,
             "supported_unique_words": self.unique_words,
             "dual_analysis_words": self.dual_analysis_words,
@@ -1468,19 +1301,10 @@ class MorphCollector:
         }
 
 
-def _save_table(
-    root: Path,
-    path: Path,
-    columns: list[str],
-    rows: list[str],
-) -> dict[str, object]:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    write_tsv(path, columns, rows)
-    return {
-        "path": path.relative_to(root).as_posix(),
-        "storage": "git",
-        "rows": len(rows),
-        "bytes": path.stat().st_size,
-        "sha256": compute_sha256(path),
-        "columns": list(columns),
-    }
+def _ending_stem(idx: int, pieces: tuple[MorphPiece, ...]) -> str | None:
+    if idx <= 0:
+        return None
+    prev = idx - 1
+    if prev > 0 and pieces[prev].role == "separator":
+        prev -= 1
+    return pieces[prev].morph

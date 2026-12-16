@@ -1,4 +1,4 @@
-"""Stage 03c: segment inflections and propagate Stage 03a/03b cuts.
+"""Segment inflections and propagate derivational and compound cuts.
 
 Reads strictly backward from ``02_word_relations/inflections.tsv``,
 ``02_word_relations/identity_forms.tsv``,
@@ -46,30 +46,54 @@ import time
 from collections import Counter, defaultdict
 from contextlib import ExitStack
 from dataclasses import dataclass, field
-from itertools import pairwise
-from pathlib import Path
-from typing import TYPE_CHECKING, TextIO
+from typing import TYPE_CHECKING
 
-import yaml
-
+from polmorfex.core.io import (
+    SampledTsvWriter,
+    prepare_output_dir,
+    read_columns,
+    read_key_value_map,
+    read_tsv_header,
+    write_count_table,
+    write_summary_yaml,
+    write_tsv_summary,
+)
+from polmorfex.core.morphology import (
+    ADVERB_SUFFIXES,
+    EMPTY_CELL,
+    ORTHO_SEPARATORS,
+    POLISH_VOWELS,
+    cut_positions,
+    join_morphs,
+    render_cuts,
+)
+from polmorfex.core.paths import (
+    ADVERB_SEGMENTATIONS_FILENAME,
+    COMPOUNDS_O_FILENAME,
+    DEFAULT_COMPOUNDS_DIR,
+    DEFAULT_DERIVATIONAL_SEG_DIR,
+    DEFAULT_INFLECTIONAL_SEG_DIR,
+    DEFAULT_WORD_RELATIONS_DIR,
+    DERIV_RELATION_FILES,
+    DERIV_SEGMENTATION_FILES,
+    IDENTITY_FORMS_FILENAME,
+    INFLECTION_SEGMENTATIONS_FILENAME,
+    INFLECTIONAL_SEG_DIRNAME,
+    INFLECTIONS_FILENAME,
+    PREFIXES_FILENAME,
+    PROPAGATED_SEGMENTATIONS_FILENAME,
+    PROPER_INFLECTION_SEGMENTATIONS_FILENAME,
+    PROPER_NAME_INFLECTIONS_FILENAME,
+    STEMS_FILENAME,
+    UNINFLECTED_WORDS_FILENAME,
+)
+from polmorfex.core.sampling import in_canary_sample, in_pair_sample
 from polmorfex.sources import compute_sha256
-from polmorfex.stages.output import read_columns
-from polmorfex.stages.sampling import in_canary_sample, in_pair_sample
-from polmorfex.stages.stage02_tables import write_tsv
-from polmorfex.stages.stage02_word_relations import (
-    DEFAULT_OUTPUT_DIR as DEFAULT_STAGE02_DIR,
-)
-from polmorfex.stages.stage03a_segmentation import (
-    DEFAULT_OUTPUT_DIR as DEFAULT_STAGE03A_DIR,
-)
-from polmorfex.stages.stage03b_words import (
-    DEFAULT_OUTPUT_DIR as DEFAULT_STAGE03B_DIR,
-)
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
+    from pathlib import Path
 
-DEFAULT_OUTPUT_DIR = Path("data/stages/03c_inflections")
 DEFAULT_MIN_PREFIX_LEMMAS = 100
 DEFAULT_MIN_STEM_LENGTH = 2
 DEFAULT_MIN_ADVERB_STEM_LENGTH = 3
@@ -80,10 +104,6 @@ DEFAULT_UNINFLECTED_MODULUS = 25
 DEFAULT_ALTERNATION_MODULUS = 500
 DEFAULT_NON_ALPHA_MODULUS = 10
 
-_SEPARATOR = "+"
-_POLISH_VOWELS = frozenset("aąeęioóuy")
-_ADVERB_SUFFIXES = ("ie", "o")
-_ORTHO_SEPARATORS = ("-", "'", "\u2019")
 _MAX_PREFIX_LEN = 4
 _MAX_CLITIC_LEN = 5
 _MIN_INFINITIVE_LEN = 2
@@ -114,13 +134,13 @@ _URL_COLUMNS = ["word", "base_lemma"]
 
 
 @dataclass(frozen=True, slots=True)
-class Stage03cOptions:
-    """Paths and thresholds for Stage 03c."""
+class InflectionalSegmentationOptions:
+    """Paths and thresholds for inflectional segmentation."""
 
-    stage02_dir: Path = DEFAULT_STAGE02_DIR
-    stage03a_dir: Path = DEFAULT_STAGE03A_DIR
-    stage03b_dir: Path = DEFAULT_STAGE03B_DIR
-    output_dir: Path = DEFAULT_OUTPUT_DIR
+    word_relations_dir: Path = DEFAULT_WORD_RELATIONS_DIR
+    derivations_seg_dir: Path = DEFAULT_DERIVATIONAL_SEG_DIR
+    compounds_dir: Path = DEFAULT_COMPOUNDS_DIR
+    output_dir: Path = DEFAULT_INFLECTIONAL_SEG_DIR
     min_prefix_lemmas: int = DEFAULT_MIN_PREFIX_LEMMAS
     min_clitic_lemmas: int = DEFAULT_MIN_PREFIX_LEMMAS
     min_stem_length: int = DEFAULT_MIN_STEM_LENGTH
@@ -135,8 +155,8 @@ class Stage03cOptions:
 
 
 @dataclass(frozen=True, slots=True)
-class Stage03cResult:
-    """Summary of a completed Stage 03c build."""
+class InflectionalSegmentationResult:
+    """Summary of a completed inflectional segmentation."""
 
     segmentations_path: Path
     proper_segmentations_path: Path
@@ -168,112 +188,40 @@ class Stage03cResult:
     elapsed_seconds: float
 
 
-class _SampledTable:
-    """A TSV streamed row by row with a deterministic sample."""
-
-    def __init__(
-        self,
-        stack: ExitStack,
-        path: Path,
-        sample_path: Path,
-        columns: list[str],
-    ) -> None:
-        self.path = path
-        self.sample_path = sample_path
-        self.columns = columns
-        self.rows = 0
-        self.sample_rows = 0
-        self._full = self._open(stack, path)
-        self._sample = self._open(stack, sample_path)
-
-    def _open(self, stack: ExitStack, path: Path) -> TextIO:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        handle = stack.enter_context(
-            path.open("w", encoding="utf-8", newline="\n")
-        )
-        handle.write("\t".join(self.columns) + "\n")
-        return handle
-
-    def write(self, values: tuple[str, ...], *, sampled: bool) -> None:
-        line = "\t".join(values) + "\n"
-        self._full.write(line)
-        self.rows += 1
-        if sampled:
-            self._sample.write(line)
-            self.sample_rows += 1
-
-    def summary(self, root: Path, storage: str = "local") -> dict[str, object]:
-        """Describe the closed files for ``SUMMARY.yaml``."""
-        return {
-            "path": self.path.relative_to(root).as_posix(),
-            "storage": storage,
-            "rows": self.rows,
-            "bytes": self.path.stat().st_size,
-            "sha256": compute_sha256(self.path),
-            "columns": list(self.columns),
-            "sample_file": {
-                "path": self.sample_path.relative_to(root).as_posix(),
-                "storage": "git",
-                "rows": self.sample_rows,
-                "sha256": compute_sha256(self.sample_path),
-            },
-        }
-
-
-def _cut_positions(morphs: str) -> set[int]:
-    positions: set[int] = set()
-    cursor = 0
-    parts = morphs.split(_SEPARATOR)
-    for part in parts[:-1]:
-        cursor += len(part)
-        positions.add(cursor)
-    return positions
-
-
-def _render_cuts(word: str, cuts: Iterable[int]) -> str:
-    inner = sorted({cut for cut in cuts if 0 < cut < len(word)})
-    bounds = [0, *inner, len(word)]
-    return _SEPARATOR.join(word[start:end] for start, end in pairwise(bounds))
-
-
 def _load_base_cuts(
-    stage03a_dir: Path,
-    stage03b_dir: Path,
+    derivations_seg_dir: Path,
+    compounds_dir: Path,
 ) -> dict[str, set[int]]:
-    """Combine morpheme boundaries from Stage 03a and Stage 03b."""
+    """Combine morpheme boundaries of derivations and compounds."""
     cuts_by_word: defaultdict[str, set[int]] = defaultdict(set)
-    for filename in (
-        "prefix_segmentations.tsv",
-        "suffix_segmentations.tsv",
-        "prefix_suffix_segmentations.tsv",
-    ):
-        path = stage03a_dir / filename
+    for filename in DERIV_SEGMENTATION_FILES:
+        path = derivations_seg_dir / filename
         if not path.is_file():
             continue
         for word, morphs in read_columns(path, ("word", "morphs")):
-            cuts_by_word[word].update(_cut_positions(morphs))
+            cuts_by_word[word].update(cut_positions(morphs))
 
-    compounds_path = stage03b_dir / "compounds_o.tsv"
+    compounds_path = compounds_dir / COMPOUNDS_O_FILENAME
     if compounds_path.is_file():
         for word, before, chain, after in read_columns(
             compounds_path, ("word", "before", "chain", "after")
         ):
-            parts = [part for part in (before, chain, after) if part]
-            cuts_by_word[word].update(_cut_positions(_SEPARATOR.join(parts)))
+            morphs = join_morphs((before, chain, after))
+            cuts_by_word[word].update(cut_positions(morphs))
     return dict(cuts_by_word)
 
 
-def _load_identity_forms(stage02_dir: Path) -> dict[str, str]:
-    path = stage02_dir / "identity_forms.tsv"
+def _load_identity_pos(word_relations_dir: Path) -> dict[str, str]:
+    path = word_relations_dir / IDENTITY_FORMS_FILENAME
     if not path.is_file():
         return {}
-    return {row[0]: row[1] for row in read_columns(path, ("word", "pos"))}
+    return read_key_value_map(path, "word", "pos")
 
 
-def _load_active_deriv_words(stage02_dir: Path) -> set[str]:
+def _load_active_deriv_words(word_relations_dir: Path) -> set[str]:
     words: set[str] = set()
-    for filename in ("derivations.tsv", "ambiguous.tsv"):
-        path = stage02_dir / filename
+    for filename in DERIV_RELATION_FILES:
+        path = word_relations_dir / filename
         if not path.is_file():
             continue
         for word, lemma in read_columns(path, ("word", "base_lemma")):
@@ -292,8 +240,7 @@ def _load_tagged_pairs(
 ) -> tuple[list[tuple[str, str]], dict[tuple[str, str], str]]:
     if not path.is_file():
         return [], {}
-    with path.open("r", encoding="utf-8") as handle:
-        header = handle.readline().rstrip("\r\n").split("\t")
+    header = read_tsv_header(path)
     pairs: list[tuple[str, str]] = []
     tags_by_pair: dict[tuple[str, str], str] = {}
     if "tags" in header:
@@ -302,7 +249,7 @@ def _load_tagged_pairs(
         ):
             pair = (word, lemma)
             pairs.append(pair)
-            if tags and tags != "-":
+            if tags and tags != EMPTY_CELL:
                 tags_by_pair[pair] = tags
     else:
         for word, lemma in read_columns(path, ("word", "base_lemma")):
@@ -491,7 +438,7 @@ def _is_verb_infinitive_paradigm(lemma: str, forms: set[str]) -> bool:
 def _base_stem(lemma: str, forms: set[str]) -> str:
     """Compute the consonant-preserving stem of ``lemma``."""
     stem = lemma[:-1] if _is_verb_infinitive_paradigm(lemma, forms) else lemma
-    while len(stem) > 1 and stem[-1] in _POLISH_VOWELS:
+    while len(stem) > 1 and stem[-1] in POLISH_VOWELS:
         stem = stem[:-1]
     return stem
 
@@ -510,12 +457,12 @@ def _split_separated_inflection(
 ) -> tuple[str, str, str] | None:
     """Split ``(stem, sep, ending)`` around a hyphen or apostrophe."""
     body = word[len(prefix) :]
-    for sep in _ORTHO_SEPARATORS:
+    for sep in ORTHO_SEPARATORS:
         if body.startswith(lemma + sep):
             tail = body[len(lemma) + 1 :]
             if tail and tail.isalpha():
                 return lemma, sep, tail
-    if len(ending) > 1 and ending[0] in _ORTHO_SEPARATORS:
+    if len(ending) > 1 and ending[0] in ORTHO_SEPARATORS:
         tail = ending[1:]
         if tail.isalpha():
             return stem, ending[0], tail
@@ -572,7 +519,7 @@ def _match_deadjectival_adverb(
         if word.startswith(prefix) and len(word) > len(prefix) + 2
     )
     for prefix, rest in candidates:
-        for suffix in _ADVERB_SUFFIXES:
+        for suffix in ADVERB_SUFFIXES:
             if not rest.endswith(suffix):
                 continue
             stem = rest.removesuffix(suffix)
@@ -582,25 +529,6 @@ def _match_deadjectival_adverb(
             if base_adj is not None:
                 return base_adj, prefix, stem, suffix
     return None
-
-
-def _write_count_list(
-    root: Path,
-    path: Path,
-    counts: Counter[str],
-    storage: str,
-) -> dict[str, object]:
-    rows = [f"{morph}\t{count}" for morph, count in sorted(counts.items())]
-    path.parent.mkdir(parents=True, exist_ok=True)
-    write_tsv(path, ["morph", "words"], rows)
-    return {
-        "path": path.relative_to(root).as_posix(),
-        "storage": storage,
-        "rows": len(rows),
-        "bytes": path.stat().st_size,
-        "sha256": compute_sha256(path),
-        "columns": ["morph", "words"],
-    }
 
 
 @dataclass(slots=True)
@@ -621,13 +549,13 @@ class _BuildCounters:
 
 @dataclass(slots=True)
 class _OutputTables:
-    segmentations: _SampledTable
-    proper_segmentations: _SampledTable
-    propagated: _SampledTable
-    adverbs: _SampledTable
-    uninflected: _SampledTable
-    non_alpha: _SampledTable
-    alternations: _SampledTable
+    segmentations: SampledTsvWriter
+    proper_segmentations: SampledTsvWriter
+    propagated: SampledTsvWriter
+    adverbs: SampledTsvWriter
+    uninflected: SampledTsvWriter
+    non_alpha: SampledTsvWriter
+    alternations: SampledTsvWriter
 
 
 @dataclass(slots=True)
@@ -640,7 +568,7 @@ class _ProcessingContext:
     base_cuts: dict[str, set[int]]
     tables: _OutputTables
     counters: _BuildCounters
-    opts: Stage03cOptions
+    opts: InflectionalSegmentationOptions
 
 
 def _render_propagated(
@@ -669,7 +597,7 @@ def _render_propagated(
     for clitic in clitics:
         combined_cuts.add(cursor)
         cursor += len(clitic)
-    return _render_cuts(word, combined_cuts)
+    return render_cuts(word, combined_cuts)
 
 
 def _write_propagated(
@@ -685,7 +613,7 @@ def _write_propagated(
         (
             word,
             lemma,
-            _render_cuts(lemma, lemma_cuts),
+            render_cuts(lemma, lemma_cuts),
             _render_propagated(word, parts, lemma_cuts),
         ),
         sampled=in_pair_sample(
@@ -780,9 +708,7 @@ def _process_pair(
         )
 
     all_parts = (prefix, stem, separator, ending, clitics)
-    morphs = _SEPARATOR.join(
-        part for part in (prefix, stem, separator, ending, *clitics) if part
-    )
+    morphs = join_morphs((prefix, stem, separator, ending, *clitics))
     target_table = (
         ctx.tables.proper_segmentations
         if is_proper
@@ -801,7 +727,7 @@ def _process_pair(
             stem,
             separator,
             ending,
-            _SEPARATOR.join(clitics),
+            join_morphs(clitics),
             morphs,
         ),
         sampled=in_pair_sample(word, lemma, modulus),
@@ -831,9 +757,7 @@ def _process_uninflected_identities(
             )
             if match is not None:
                 base_adj, prefix, stem, suffix = match
-                morphs = _SEPARATOR.join(
-                    part for part in (prefix, stem, suffix) if part
-                )
+                morphs = join_morphs((prefix, stem, suffix))
                 propagated = _render_propagated(
                     word,
                     (prefix, stem, "", suffix, ()),
@@ -845,37 +769,82 @@ def _process_uninflected_identities(
                 )
                 continue
         ctx.tables.uninflected.write(
-            (word, pos or "-"),
+            (word, pos or EMPTY_CELL),
             sampled=in_canary_sample(word, opts.uninflected_sample_modulus),
         )
 
 
-def build_stage03c(options: Stage03cOptions | None = None) -> Stage03cResult:
-    """Segment Stage 02 inflections and propagate Stage 03a/03b cuts."""
-    t0 = time.perf_counter()
-    opts = options if options is not None else Stage03cOptions()
-    out = opts.output_dir
-    out.mkdir(parents=True, exist_ok=True)
-    summary_path = out / "SUMMARY.yaml"
-    summary_path.unlink(missing_ok=True)
+def _open_tables(
+    stack: ExitStack,
+    out: Path,
+) -> _OutputTables:
+    def table(
+        name: str, columns: list[str], subdir: str = ""
+    ) -> SampledTsvWriter:
+        directory = out / subdir
+        return SampledTsvWriter(
+            stack, directory / name, directory / f"sample_{name}", columns
+        )
 
-    infl_path = opts.stage02_dir / "inflections.tsv"
-    proper_path = opts.stage02_dir / "proper_name_inflections.tsv"
+    return _OutputTables(
+        segmentations=table(INFLECTION_SEGMENTATIONS_FILENAME, _INFL_COLUMNS),
+        proper_segmentations=table(
+            PROPER_INFLECTION_SEGMENTATIONS_FILENAME, _INFL_COLUMNS
+        ),
+        propagated=table(PROPAGATED_SEGMENTATIONS_FILENAME, _PROP_COLUMNS),
+        adverbs=table(ADVERB_SEGMENTATIONS_FILENAME, _ADV_COLUMNS),
+        uninflected=table(UNINFLECTED_WORDS_FILENAME, _UNINFLECTED_COLUMNS),
+        non_alpha=table(
+            "non_alphabetic_endings.tsv", _NON_ALPHA_COLUMNS, "deferred"
+        ),
+        alternations=table("alternations.tsv", _ALT_COLUMNS, "linguistic"),
+    )
+
+
+def _group_paradigms(pairs: Iterable[tuple[str, str]]) -> dict[str, set[str]]:
+    paradigms: defaultdict[str, set[str]] = defaultdict(set)
+    for word, lemma in pairs:
+        paradigms[lemma].add(word)
+    return paradigms
+
+
+def _description() -> str:
+    return (
+        "Consonant-preserving inflectional segmentation of Stage 02 "
+        "inflections.tsv, proper_name_inflections.tsv, and citation "
+        "forms from identity_forms.tsv, with data-driven paradigm "
+        "prefix discovery (nie+, naj+), agglutinative verb clitic "
+        "peeling (+by, +m, +ś, +em, +eś, +śmy, +ście), orthographic "
+        "separator handling (hyphen/apostrophe), propagation of Stage "
+        "03a/03b cuts, and deadjectival adverb segmentation."
+    )
+
+
+def segment_inflections(
+    options: InflectionalSegmentationOptions | None = None,
+) -> InflectionalSegmentationResult:
+    """Segment inflections and propagate derivational/compound cuts."""
+    t0 = time.perf_counter()
+    opts = (
+        options if options is not None else InflectionalSegmentationOptions()
+    )
+    out = opts.output_dir
+    summary_path = prepare_output_dir(out)
+    relations = opts.word_relations_dir
+
+    infl_path = relations / INFLECTIONS_FILENAME
+    proper_path = relations / PROPER_NAME_INFLECTIONS_FILENAME
     pairs, tags_by_pair = _load_tagged_pairs(infl_path)
     proper_pairs, _ = _load_tagged_pairs(proper_path)
 
-    paradigms: defaultdict[str, set[str]] = defaultdict(set)
-    active_words = _load_active_deriv_words(opts.stage02_dir)
+    paradigms = _group_paradigms(pairs)
+    active_words = _load_active_deriv_words(relations)
     for word, lemma in pairs:
-        paradigms[lemma].add(word)
         active_words.add(word)
         active_words.add(lemma)
+    proper_paradigms = _group_paradigms(proper_pairs)
 
-    proper_paradigms: defaultdict[str, set[str]] = defaultdict(set)
-    for word, lemma in proper_pairs:
-        proper_paradigms[lemma].add(word)
-
-    identity_pos = _load_identity_forms(opts.stage02_dir)
+    identity_pos = _load_identity_pos(relations)
     citation_pairs = [
         (word, word) for word in sorted(identity_pos) if word in paradigms
     ]
@@ -900,54 +869,11 @@ def build_stage03c(options: Stage03cOptions | None = None) -> Stage03cResult:
         for lemma, forms in proper_paradigms.items()
     }
     adj_by_stem = _build_adj_stem_map(stems_by_lemma, identity_pos)
-    base_cuts = _load_base_cuts(opts.stage03a_dir, opts.stage03b_dir)
+    base_cuts = _load_base_cuts(opts.derivations_seg_dir, opts.compounds_dir)
     counters = _BuildCounters()
 
     with ExitStack() as stack:
-        tables = _OutputTables(
-            segmentations=_SampledTable(
-                stack,
-                out / "inflection_segmentations.tsv",
-                out / "sample_inflection_segmentations.tsv",
-                _INFL_COLUMNS,
-            ),
-            proper_segmentations=_SampledTable(
-                stack,
-                out / "proper_inflection_segmentations.tsv",
-                out / "sample_proper_inflection_segmentations.tsv",
-                _INFL_COLUMNS,
-            ),
-            propagated=_SampledTable(
-                stack,
-                out / "propagated_segmentations.tsv",
-                out / "sample_propagated_segmentations.tsv",
-                _PROP_COLUMNS,
-            ),
-            adverbs=_SampledTable(
-                stack,
-                out / "adverb_segmentations.tsv",
-                out / "sample_adverb_segmentations.tsv",
-                _ADV_COLUMNS,
-            ),
-            uninflected=_SampledTable(
-                stack,
-                out / "uninflected_words.tsv",
-                out / "sample_uninflected_words.tsv",
-                _UNINFLECTED_COLUMNS,
-            ),
-            non_alpha=_SampledTable(
-                stack,
-                out / "deferred" / "non_alphabetic_endings.tsv",
-                out / "deferred" / "sample_non_alphabetic_endings.tsv",
-                _NON_ALPHA_COLUMNS,
-            ),
-            alternations=_SampledTable(
-                stack,
-                out / "linguistic" / "alternations.tsv",
-                out / "linguistic" / "sample_alternations.tsv",
-                _ALT_COLUMNS,
-            ),
-        )
+        tables = _open_tables(stack, out)
         ctx = _ProcessingContext(
             stems_by_lemma=stems_by_lemma,
             prefixes=prefixes,
@@ -978,41 +904,30 @@ def build_stage03c(options: Stage03cOptions | None = None) -> Stage03cResult:
             identity_pos, active_words, adj_by_stem, ctx
         )
 
-    prefixes_summary = _write_count_list(
-        out, out / "prefixes.tsv", counters.prefixes, "git"
+    prefixes_summary = write_count_table(
+        out, out / PREFIXES_FILENAME, counters.prefixes, storage="git"
     )
-    clitics_summary = _write_count_list(
-        out, out / "clitics.tsv", counters.clitics, "git"
+    clitics_summary = write_count_table(
+        out, out / "clitics.tsv", counters.clitics, storage="git"
     )
-    endings_summary = _write_count_list(
-        out, out / "endings.tsv", counters.endings, "git"
+    endings_summary = write_count_table(
+        out, out / "endings.tsv", counters.endings, storage="git"
     )
-    stems_summary = _write_count_list(
-        out, out / "stems.tsv", counters.stems, "local"
+    stems_summary = write_count_table(
+        out, out / STEMS_FILENAME, counters.stems, storage="local"
     )
     removed_urls_path = out / "removed" / "urls.tsv"
-    removed_urls_path.parent.mkdir(parents=True, exist_ok=True)
-    write_tsv(removed_urls_path, _URL_COLUMNS, counters.removed_urls)
-    removed_urls_summary = {
-        "path": removed_urls_path.relative_to(out).as_posix(),
-        "storage": "git",
-        "rows": len(counters.removed_urls),
-        "bytes": removed_urls_path.stat().st_size,
-        "sha256": compute_sha256(removed_urls_path),
-        "columns": list(_URL_COLUMNS),
-    }
+    removed_urls_summary = write_tsv_summary(
+        out,
+        removed_urls_path,
+        _URL_COLUMNS,
+        counters.removed_urls,
+        storage="git",
+    )
 
     summary = {
-        "stage": "03c_inflections",
-        "description": (
-            "Consonant-preserving inflectional segmentation of Stage 02 "
-            "inflections.tsv, proper_name_inflections.tsv, and citation "
-            "forms from identity_forms.tsv, with data-driven paradigm "
-            "prefix discovery (nie+, naj+), agglutinative verb clitic "
-            "peeling (+by, +m, +ś, +em, +eś, +śmy, +ście), orthographic "
-            "separator handling (hyphen/apostrophe), propagation of Stage "
-            "03a/03b cuts, and deadjectival adverb segmentation."
-        ),
+        "stage": INFLECTIONAL_SEG_DIRNAME,
+        "description": _description(),
         "upstream_stage": {
             "stage": "02_word_relations",
             "file": str(infl_path),
@@ -1044,34 +959,41 @@ def build_stage03c(options: Stage03cOptions | None = None) -> Stage03cResult:
             "unique_endings": len(counters.endings),
         },
         "tables": {
-            "inflection_segmentations": tables.segmentations.summary(out),
-            "proper_inflection_segmentations": (
-                tables.proper_segmentations.summary(out)
+            "inflection_segmentations": tables.segmentations.summary(
+                out, storage="local"
             ),
-            "propagated_segmentations": tables.propagated.summary(out),
-            "adverb_segmentations": tables.adverbs.summary(out),
-            "uninflected_words": tables.uninflected.summary(out),
+            "proper_inflection_segmentations": (
+                tables.proper_segmentations.summary(out, storage="local")
+            ),
+            "propagated_segmentations": tables.propagated.summary(
+                out, storage="local"
+            ),
+            "adverb_segmentations": tables.adverbs.summary(
+                out, storage="local"
+            ),
+            "uninflected_words": tables.uninflected.summary(
+                out, storage="local"
+            ),
             "prefixes": prefixes_summary,
             "clitics": clitics_summary,
             "endings": endings_summary,
             "stems": stems_summary,
         },
         "deferred": {
-            "non_alphabetic_endings": tables.non_alpha.summary(out),
+            "non_alphabetic_endings": tables.non_alpha.summary(
+                out, storage="local"
+            ),
         },
         "linguistic": {
             "reasons": dict(sorted(counters.linguistic.items())),
-            "alternations": tables.alternations.summary(out),
+            "alternations": tables.alternations.summary(out, storage="local"),
         },
         "removed": {
             "urls": removed_urls_summary,
         },
     }
-    summary_path.write_text(
-        yaml.safe_dump(summary, sort_keys=False, allow_unicode=True),
-        encoding="utf-8",
-    )
-    return Stage03cResult(
+    write_summary_yaml(summary_path, summary)
+    return InflectionalSegmentationResult(
         segmentations_path=tables.segmentations.path,
         proper_segmentations_path=tables.proper_segmentations.path,
         propagated_path=tables.propagated.path,

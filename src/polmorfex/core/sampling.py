@@ -2,6 +2,9 @@
 
 import hashlib
 
+ITEM_SELECTION_FMT = "blake2b({item}.lower()) % {modulus} == 0"
+PAIR_SELECTION_FMT = "blake2b(word + tab + base_lemma) % {} == 0"
+
 
 def in_canary_sample(item: str, modulus: int) -> bool:
     """Return True if ``item`` belongs to the stable canary sample.

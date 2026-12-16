@@ -2,17 +2,17 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.stages.stage03b_words import (
-    Stage03bOptions,
-    build_stage03b,
-    find_chain,
+from polmorfex.pipeline.compound_detection import (
+    CompoundDetectionOptions,
+    detect_compounds,
+    find_compound_chain,
 )
 
 if TYPE_CHECKING:
     from pathlib import Path
 
 
-def test_build_stage03b_lists_words_of_both_tables(tmp_path: Path) -> None:
+def test_detect_compounds_lists_words_of_both_tables(tmp_path: Path) -> None:
     """Words of both tables end up in one sorted list."""
     stage03a = tmp_path / "03a"
     stage03a.mkdir()
@@ -38,19 +38,24 @@ def test_build_stage03b_lists_words_of_both_tables(tmp_path: Path) -> None:
         "morph\twords\npo\t1\n", encoding="utf-8"
     )
 
-    result = build_stage03b(
-        Stage03bOptions(
-            stage03a_dir=stage03a,
-            stage02_dir=None,
+    result = detect_compounds(
+        CompoundDetectionOptions(
+            derivations_seg_dir=stage03a,
+            word_relations_dir=None,
             output_dir=tmp_path / "out",
         )
     )
 
     lines = result.words_path.read_text(encoding="utf-8").splitlines()
     assert lines == ["word", "aaronita", "abdykować", "pożar"]
-    chain = find_chain("autoplagiat", frozenset({"aut", "plagiat"}), ("o",), 3)
+    chain = find_compound_chain(
+        "autoplagiat", frozenset({"aut", "plagiat"}), ("o",), 3
+    )
     assert chain == (0, 11, ("aut", "o", "plagiat"))
-    assert find_chain("autoplagiat", frozenset({"aut"}), ("o",), 3) is None
+    assert (
+        find_compound_chain("autoplagiat", frozenset({"aut"}), ("o",), 3)
+        is None
+    )
     header = ["word\tbefore\tchain\tafter\tstems"]
     o_lines = result.compounds_o_path.read_text(encoding="utf-8").splitlines()
     other_lines = result.compounds_other_path.read_text(
@@ -62,7 +67,7 @@ def test_build_stage03b_lists_words_of_both_tables(tmp_path: Path) -> None:
     assert result.words["total"] == len(lines) - 1
 
 
-def test_build_stage03b_filters_false_positives_and_splits_interfixes(
+def test_detect_compounds_filters_false_positives_and_splits_interfixes(
     tmp_path: Path,
 ) -> None:
     """Filter bad cuts and suffixes at interfixes; split o vs other."""
@@ -124,10 +129,10 @@ def test_build_stage03b_filters_false_positives_and_splits_interfixes(
         encoding="utf-8",
     )
 
-    result = build_stage03b(
-        Stage03bOptions(
-            stage03a_dir=stage03a,
-            stage02_dir=stage02,
+    result = detect_compounds(
+        CompoundDetectionOptions(
+            derivations_seg_dir=stage03a,
+            word_relations_dir=stage02,
             output_dir=tmp_path / "out",
         )
     )

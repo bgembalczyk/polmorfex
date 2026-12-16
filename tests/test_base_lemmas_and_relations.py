@@ -7,21 +7,21 @@ from typing import TYPE_CHECKING
 import pytest
 import yaml
 
-from polmorfex.stages.readers import InflectionMeta, parse_tab_annotated
-from polmorfex.stages.sampling import in_canary_sample, in_pair_sample
-from polmorfex.stages.source_flags import SourceFlag
-from polmorfex.stages.stage01_base_lemmas import (
-    Stage01Options,
-    build_stage01,
+from polmorfex.core.readers import InflectionMeta, parse_tab_annotated
+from polmorfex.core.sampling import in_canary_sample, in_pair_sample
+from polmorfex.core.source_flags import SourceFlag
+from polmorfex.pipeline.base_lemmas import (
+    BaseLemmasOptions,
+    collect_base_lemmas,
 )
-from polmorfex.stages.stage02_partition import (
+from polmorfex.pipeline.relation_partition import (
     DerivMeta,
     is_abbreviation_only,
-    partition_relations,
+    partition_word_relations,
 )
-from polmorfex.stages.stage02_word_relations import (
-    Stage02Options,
-    build_stage02,
+from polmorfex.pipeline.word_relations import (
+    WordRelationsOptions,
+    build_word_relations,
 )
 
 if TYPE_CHECKING:
@@ -142,8 +142,8 @@ def test_stage01_collects_only_base_lemmas_and_matches_parallel(
 ) -> None:
     """Stage 01 collects only base lemmas and matches across workers."""
     sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
-    res_seq = build_stage01(
-        Stage01Options(
+    res_seq = collect_base_lemmas(
+        BaseLemmasOptions(
             sources_dir=sources_dir,
             downloads_dir=downloads_dir,
             output_dir=tmp_path / "out_seq",
@@ -151,8 +151,8 @@ def test_stage01_collects_only_base_lemmas_and_matches_parallel(
             workers=1,
         )
     )
-    res_par = build_stage01(
-        Stage01Options(
+    res_par = collect_base_lemmas(
+        BaseLemmasOptions(
             sources_dir=sources_dir,
             downloads_dir=downloads_dir,
             output_dir=tmp_path / "out_par",
@@ -360,8 +360,8 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     """Stage 02 splits pairs into disjoint relation tables."""
     sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
     stage01_dir = tmp_path / "stage01"
-    build_stage01(
-        Stage01Options(
+    collect_base_lemmas(
+        BaseLemmasOptions(
             sources_dir=sources_dir,
             downloads_dir=downloads_dir,
             output_dir=stage01_dir,
@@ -370,9 +370,9 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
         )
     )
 
-    res_seq = build_stage02(
-        Stage02Options(
-            stage01_dir=stage01_dir,
+    res_seq = build_word_relations(
+        WordRelationsOptions(
+            base_lemmas_dir=stage01_dir,
             sources_dir=sources_dir,
             downloads_dir=downloads_dir,
             output_dir=tmp_path / "out_seq",
@@ -384,9 +384,9 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
             workers=1,
         )
     )
-    res_par = build_stage02(
-        Stage02Options(
-            stage01_dir=stage01_dir,
+    res_par = build_word_relations(
+        WordRelationsOptions(
+            base_lemmas_dir=stage01_dir,
             sources_dir=sources_dir,
             downloads_dir=downloads_dir,
             output_dir=tmp_path / "out_par",
@@ -540,17 +540,17 @@ def test_interrupted_build_leaves_no_stale_summary(
     sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
 
     def run_both() -> None:
-        build_stage01(
-            Stage01Options(
+        collect_base_lemmas(
+            BaseLemmasOptions(
                 sources_dir=sources_dir,
                 downloads_dir=downloads_dir,
                 output_dir=tmp_path / "s1",
                 workers=1,
             )
         )
-        build_stage02(
-            Stage02Options(
-                stage01_dir=tmp_path / "s1",
+        build_word_relations(
+            WordRelationsOptions(
+                base_lemmas_dir=tmp_path / "s1",
                 sources_dir=sources_dir,
                 downloads_dir=downloads_dir,
                 output_dir=tmp_path / "s2",
@@ -564,14 +564,16 @@ def test_interrupted_build_leaves_no_stale_summary(
     run_both()
     with monkeypatch.context() as patch:
         patch.setattr(
-            "polmorfex.stages.stage02_tables._write_ambiguous_table",
+            "polmorfex.pipeline.relation_tables._write_ambiguous_table",
             interrupt,
         )
         with pytest.raises(KeyboardInterrupt):
             run_both()
     assert not (tmp_path / "s2" / "SUMMARY.yaml").exists()
 
-    monkeypatch.setattr("polmorfex.stages.common.compute_sha256", interrupt)
+    monkeypatch.setattr(
+        "polmorfex.pipeline.base_lemmas.compute_sha256", interrupt
+    )
     with pytest.raises(KeyboardInterrupt):
         run_both()
     assert not (tmp_path / "s1" / "SUMMARY.yaml").exists()
@@ -674,7 +676,7 @@ def test_partition_relations_cautiously_resolves_morpheme_conflicts() -> None:
         ),
     }
 
-    part = partition_relations({}, raw_deriv)
+    part = partition_word_relations({}, raw_deriv)
 
     assert part.derivations[("bacówka", "baca")][1] == {
         DerivMeta("ówka", "suffix", "N", "N")
@@ -745,7 +747,7 @@ def test_partition_relations_defers_proper_names_and_drops_conflicts() -> None:
         ("mamy", "mieć"): common,
     }
 
-    part = partition_relations(clean_infl, {}, infl_meta)
+    part = partition_word_relations(clean_infl, {}, infl_meta)
 
     assert set(part.proper_name_inflections) == {("krakowa", "kraków")}
     assert set(part.deferred_proper_name_infl) == {
@@ -857,7 +859,7 @@ def test_partition_relations_resolves_participle_gerund_chains() -> None:
         ("badana", "badać"): pg_only,
     }
 
-    part = partition_relations(clean_infl, raw_deriv, infl_meta)
+    part = partition_word_relations(clean_infl, raw_deriv, infl_meta)
 
     assert ("absorbująca", "absorbujący") in part.inflections
     assert ("dudnienia", "dudnienie") in part.inflections
@@ -955,7 +957,7 @@ def test_partition_relations_resolves_pos_conflicts_from_data() -> None:
         ),
     }
 
-    part = partition_relations({}, raw_deriv, infl_meta)
+    part = partition_word_relations({}, raw_deriv, infl_meta)
 
     assert part.derivations[("dociec", "ciec")][1] == {
         DerivMeta("do", "prefix", "V", "V")
@@ -1005,7 +1007,7 @@ def test_partition_relations_defers_qualified_conflicts_and_pacta() -> None:
         clean_infl[pair] = sgjp
         infl_meta[pair] = infl_meta.get(pair, 0) | meta
 
-    part = partition_relations(clean_infl, {}, infl_meta)
+    part = partition_word_relations(clean_infl, {}, infl_meta)
 
     assert set(part.deferred_archaic_infl) == {
         ("absurdach", "absurdum"),
