@@ -26,6 +26,13 @@ def _read_table(path: Path) -> dict[tuple[str, str], list[str]]:
     }
 
 
+def _read_single_table(path: Path) -> dict[str, list[str]]:
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return {
+        cols[0]: cols[1:] for cols in (line.split("\t") for line in lines[1:])
+    }
+
+
 def test_stage03c_segments_inflections_and_propagates_cuts(
     tmp_path: Path,
 ) -> None:
@@ -63,6 +70,29 @@ def test_stage03c_segments_inflections_and_propagates_cuts(
             "abs-em\tabs\t0\t1\t1\t0\t2",
             # Short stem (< 2) sent to linguistic/alternations.tsv
             "mnie\tja\t0\t1\t1\t0\t2",
+            # Adjective paradigm for deadjectival adverb test
+            "abiogennego\tabiogenny\t0\t1\t1\t0\t2",
+            "bocianowego\tbocianowy\t0\t1\t1\t0\t2",
+        ],
+    )
+    _write_tsv(
+        s2 / "identity_forms.tsv",
+        "word\tin_metamorphosis\tin_sgjp\tin_polimorf\tin_nkjp1m\t"
+        "source_count\tpos",
+        [
+            "abaka\t0\t1\t1\t0\t2\tN",
+            "czytać\t0\t1\t1\t0\t2\tV",
+            "słownik\t0\t1\t1\t0\t2\tN",
+            "bezdomny\t0\t1\t1\t0\t2\tJ",
+            "abiogenny\t0\t1\t1\t0\t2\tJ",
+            "bocianowy\t0\t1\t1\t0\t2\tJ",
+            # Uninflected deadjectival adverbs (direct + nie- prefixed)
+            "abiogennie\t0\t1\t1\t0\t2\tR",
+            "niebezdomnie\t0\t1\t1\t0\t2\tR",
+            # Proper-name town matching stem+o must NOT match as adv
+            "bocianowo\t0\t1\t1\t0\t2\tproper",
+            # True uninflected function word
+            "aczkolwiek\t0\t1\t1\t0\t2\t",
         ],
     )
     _write_tsv(
@@ -93,6 +123,8 @@ def test_stage03c_segments_inflections_and_propagates_cuts(
             min_prefix_lemmas=2,
             segmentation_sample_modulus=1,
             propagated_sample_modulus=1,
+            adverb_sample_modulus=1,
+            uninflected_sample_modulus=1,
             alternation_sample_modulus=1,
             non_alpha_sample_modulus=1,
         )
@@ -100,12 +132,17 @@ def test_stage03c_segments_inflections_and_propagates_cuts(
 
     seg = _read_table(result.segmentations_path)
     prop = _read_table(result.propagated_path)
+    adv = _read_single_table(result.adverbs_path)
+    uninfl = _read_single_table(result.uninflected_path)
     alt = _read_table(result.alternations_path)
     non_alpha = _read_table(result.non_alpha_path)
 
-    # Clean inflection segmentations
+    # Clean inflection & citation segmentations
     assert seg[("słownika", "słownik")] == ["", "słownik", "a", "słownik+a"]
     assert seg[("abak", "abaka")] == ["", "abak", "", "abak"]
+    assert seg[("abaka", "abaka")] == ["", "abak", "a", "abak+a"]
+    assert seg[("czytać", "czytać")] == ["", "czyt", "ać", "czyt+ać"]
+    assert seg[("bezdomny", "bezdomny")] == ["", "bezdomn", "y", "bezdomn+y"]
     assert seg[("matki", "matka")] == ["", "matk", "i", "matk+i"]
     assert seg[("czytam", "czytać")] == ["", "czyt", "am", "czyt+am"]
     assert seg[("nieczytający", "czytać")] == [
@@ -131,6 +168,30 @@ def test_stage03c_segments_inflections_and_propagates_cuts(
         "bez+domny",
         "nie+bez+domn+ego",
     ]
+    assert prop[("bezdomny", "bezdomny")] == ["bez+domny", "bez+domn+y"]
+
+    # Deadjectival adverbs & uninflected words (proper names excluded)
+    assert adv == {
+        "abiogennie": [
+            "abiogenny",
+            "",
+            "abiogenn",
+            "ie",
+            "abiogenn+ie",
+            "abiogenn+ie",
+        ],
+        "niebezdomnie": [
+            "bezdomny",
+            "nie",
+            "bezdomn",
+            "ie",
+            "nie+bezdomn+ie",
+            "nie+bez+domn+ie",
+        ],
+    }
+    assert uninfl == {"aczkolwiek": ["-"]}
+    assert "bocianowo" not in adv
+    assert "bocianowo" not in uninfl
 
     # Non-alphabetic ending deferred; alternations in linguistic/
     assert non_alpha == {("abs-em", "abs"): ["", "abs", "-em"]}
@@ -140,8 +201,13 @@ def test_stage03c_segments_inflections_and_propagates_cuts(
         ("sieciach", "sieć"): ["sieć", "stem_alternation"],
         ("mnie", "ja"): ["j", "short_stem"],
     }
+    assert result.citation_rows == len(
+        {"abaka", "czytać", "słownik", "bezdomny", "abiogenny", "bocianowy"}
+    )
+    assert result.adverb_rows == len(adv)
+    assert result.uninflected_rows == len(uninfl)
     assert result.prefixes == {"nie": 2}
-    assert result.zero_ending_rows == 1
+    assert result.zero_ending_rows == len({"abak", "słownik"})
     assert result.linguistic == {"short_stem": 1, "stem_alternation": 3}
 
     summary = yaml.safe_load(result.summary_path.read_text(encoding="utf-8"))
@@ -149,3 +215,5 @@ def test_stage03c_segments_inflections_and_propagates_cuts(
     assert summary["discovered_prefixes"] == ["nie"]
     assert summary["stats"]["clean_rows"] == len(seg)
     assert summary["stats"]["propagated_rows"] == len(prop)
+    assert summary["stats"]["adverb_rows"] == len(adv)
+    assert summary["stats"]["uninflected_rows"] == len(uninfl)

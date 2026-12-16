@@ -1,6 +1,8 @@
 """Stage 03c: segment inflections and propagate Stage 03a/03b cuts.
 
 Reads strictly backward from ``02_word_relations/inflections.tsv``,
+``02_word_relations/identity_forms.tsv``,
+``02_word_relations/{derivations,ambiguous}.tsv``,
 ``03a_segmentations/{prefix,suffix}_segmentations.tsv`` and
 ``03b_words/compounds_o.tsv``. Never reads ``deferred/`` or
 ``linguistic/``.
@@ -11,9 +13,15 @@ For each ``base_lemma`` paradigm in ``inflections.tsv``:
 - The consonant-preserving base stem strips trailing Polish vowels
   (and infinitive ``-ć`` on verb paradigms, identified purely by forms
   extending ``lemma[:-1]`` without ``ć -> ci`` palatalization).
+- Citation forms from ``identity_forms.tsv`` whose lemma has a paradigm
+  in ``inflections.tsv`` are segmented right alongside inflected forms.
 - Forms preserving all stem consonants with pure alphabetic endings go
   to ``inflection_segmentations.tsv`` (and, when ``base_lemma`` has
   Stage 03a/03b cuts, to ``propagated_segmentations.tsv``).
+- Common uninflected adverbs (``pos`` containing ``R``) from
+  ``identity_forms.tsv`` matching a unique ``-y``/``-i`` adjective stem
+  with ``-ie``/``-o`` go to ``adverb_segmentations.tsv``; remaining
+  common uninflected words go to ``uninflected_words.tsv``.
 - Forms with non-alphabetic endings (e.g. ``abs-em``, ``dj'ami``) go to
   ``deferred/non_alphabetic_endings.tsv``.
 - Forms with stem alternations or stems shorter than ``min_stem_length``
@@ -32,7 +40,7 @@ import yaml
 
 from polmorfex.sources import compute_sha256
 from polmorfex.stages.output import read_columns
-from polmorfex.stages.sampling import in_pair_sample
+from polmorfex.stages.sampling import in_canary_sample, in_pair_sample
 from polmorfex.stages.stage02_tables import write_tsv
 from polmorfex.stages.stage02_word_relations import (
     DEFAULT_OUTPUT_DIR as DEFAULT_STAGE02_DIR,
@@ -50,17 +58,31 @@ if TYPE_CHECKING:
 DEFAULT_OUTPUT_DIR = Path("data/stages/03c_inflections")
 DEFAULT_MIN_PREFIX_LEMMAS = 100
 DEFAULT_MIN_STEM_LENGTH = 2
+DEFAULT_MIN_ADVERB_STEM_LENGTH = 3
 DEFAULT_SEGMENTATION_MODULUS = 1500
 DEFAULT_PROPAGATED_MODULUS = 300
+DEFAULT_ADVERB_MODULUS = 50
+DEFAULT_UNINFLECTED_MODULUS = 25
 DEFAULT_ALTERNATION_MODULUS = 500
 DEFAULT_NON_ALPHA_MODULUS = 10
 
 _SEPARATOR = "+"
 _POLISH_VOWELS = frozenset("aąeęioóuy")
+_ADVERB_SUFFIXES = ("ie", "o")
 _MAX_PREFIX_LEN = 4
 _MIN_INFINITIVE_LEN = 2
 _INFL_COLUMNS = ["word", "base_lemma", "prefix", "stem", "ending", "morphs"]
 _PROP_COLUMNS = ["word", "base_lemma", "base_morphs", "morphs"]
+_ADV_COLUMNS = [
+    "word",
+    "base_adj",
+    "prefix",
+    "stem",
+    "suffix",
+    "morphs",
+    "propagated_morphs",
+]
+_UNINFLECTED_COLUMNS = ["word", "pos"]
 _ALT_COLUMNS = ["word", "base_lemma", "stem", "reason"]
 _NON_ALPHA_COLUMNS = ["word", "base_lemma", "prefix", "stem", "ending"]
 
@@ -75,8 +97,11 @@ class Stage03cOptions:
     output_dir: Path = DEFAULT_OUTPUT_DIR
     min_prefix_lemmas: int = DEFAULT_MIN_PREFIX_LEMMAS
     min_stem_length: int = DEFAULT_MIN_STEM_LENGTH
+    min_adverb_stem_length: int = DEFAULT_MIN_ADVERB_STEM_LENGTH
     segmentation_sample_modulus: int = DEFAULT_SEGMENTATION_MODULUS
     propagated_sample_modulus: int = DEFAULT_PROPAGATED_MODULUS
+    adverb_sample_modulus: int = DEFAULT_ADVERB_MODULUS
+    uninflected_sample_modulus: int = DEFAULT_UNINFLECTED_MODULUS
     alternation_sample_modulus: int = DEFAULT_ALTERNATION_MODULUS
     non_alpha_sample_modulus: int = DEFAULT_NON_ALPHA_MODULUS
 
@@ -87,13 +112,18 @@ class Stage03cResult:
 
     segmentations_path: Path
     propagated_path: Path
+    adverbs_path: Path
+    uninflected_path: Path
     alternations_path: Path
     non_alpha_path: Path
     summary_path: Path
     clean_rows: int
+    citation_rows: int
     prefixed_rows: int
     zero_ending_rows: int
     propagated_rows: int
+    adverb_rows: int
+    uninflected_rows: int
     non_alpha_rows: int
     linguistic: dict[str, int]
     prefixes: dict[str, int]
@@ -193,6 +223,25 @@ def _load_base_cuts(
     return dict(cuts_by_word)
 
 
+def _load_identity_forms(stage02_dir: Path) -> dict[str, str]:
+    path = stage02_dir / "identity_forms.tsv"
+    if not path.is_file():
+        return {}
+    return {row[0]: row[1] for row in read_columns(path, ("word", "pos"))}
+
+
+def _load_active_deriv_words(stage02_dir: Path) -> set[str]:
+    words: set[str] = set()
+    for filename in ("derivations.tsv", "ambiguous.tsv"):
+        path = stage02_dir / filename
+        if not path.is_file():
+            continue
+        for word, lemma in read_columns(path, ("word", "base_lemma")):
+            words.add(word)
+            words.add(lemma)
+    return words
+
+
 def _discover_paradigm_prefixes(
     paradigms: dict[str, set[str]],
     min_lemmas: int,
@@ -258,6 +307,49 @@ def _split_inflection(
     return None
 
 
+def _build_adj_stem_map(
+    stems_by_lemma: dict[str, str],
+    identity_pos: dict[str, str],
+) -> dict[str, str]:
+    """Map clean stems to their unique SGJP/PoliMorf adjective lemma."""
+    by_stem: defaultdict[str, set[str]] = defaultdict(set)
+    for lemma, stem in stems_by_lemma.items():
+        poses = identity_pos.get(lemma, "").split(",")
+        if "J" in poses and lemma in {f"{stem}y", f"{stem}i"}:
+            by_stem[stem].add(lemma)
+    return {
+        stem: next(iter(lemmas))
+        for stem, lemmas in by_stem.items()
+        if len(lemmas) == 1
+    }
+
+
+def _match_deadjectival_adverb(
+    word: str,
+    adj_by_stem: dict[str, str],
+    prefixes: tuple[str, ...],
+    min_stem_length: int,
+) -> tuple[str, str, str, str] | None:
+    """Match an uninflected adverb to ``(adj, pref, stem, suf)``."""
+    candidates: list[tuple[str, str]] = [("", word)]
+    candidates.extend(
+        (prefix, word[len(prefix) :])
+        for prefix in prefixes
+        if word.startswith(prefix) and len(word) > len(prefix) + 2
+    )
+    for prefix, rest in candidates:
+        for suffix in _ADVERB_SUFFIXES:
+            if not rest.endswith(suffix):
+                continue
+            stem = rest.removesuffix(suffix)
+            if len(stem) < min_stem_length:
+                continue
+            base_adj = adj_by_stem.get(stem)
+            if base_adj is not None:
+                return base_adj, prefix, stem, suffix
+    return None
+
+
 def _write_count_list(
     root: Path,
     path: Path,
@@ -279,6 +371,7 @@ def _write_count_list(
 
 @dataclass(slots=True)
 class _BuildCounters:
+    citation: int = 0
     prefixed: int = 0
     zero_ending: int = 0
     linguistic: Counter[str] = field(default_factory=Counter)
@@ -291,6 +384,8 @@ class _BuildCounters:
 class _OutputTables:
     segmentations: _SampledTable
     propagated: _SampledTable
+    adverbs: _SampledTable
+    uninflected: _SampledTable
     non_alpha: _SampledTable
     alternations: _SampledTable
 
@@ -305,28 +400,40 @@ class _ProcessingContext:
     opts: Stage03cOptions
 
 
+def _render_propagated(
+    word: str,
+    parts: tuple[str, str, str],
+    lemma_cuts: set[int] | None,
+) -> str:
+    prefix, stem, ending = parts
+    offset = len(prefix)
+    combined_cuts = (
+        {offset + cut for cut in lemma_cuts if 0 < cut < len(stem)}
+        if lemma_cuts
+        else set()
+    )
+    if prefix:
+        combined_cuts.add(offset)
+    if ending:
+        combined_cuts.add(offset + len(stem))
+    return _render_cuts(word, combined_cuts)
+
+
 def _write_propagated(
     pair: tuple[str, str],
     parts: tuple[str, str, str],
     ctx: _ProcessingContext,
 ) -> None:
     word, lemma = pair
-    prefix, stem, ending = parts
     lemma_cuts = ctx.base_cuts.get(lemma)
     if not lemma_cuts:
         return
-    offset = len(prefix)
-    combined_cuts = {offset + cut for cut in lemma_cuts if 0 < cut < len(stem)}
-    if prefix:
-        combined_cuts.add(offset)
-    if ending:
-        combined_cuts.add(offset + len(stem))
     ctx.tables.propagated.write(
         (
             word,
             lemma,
             _render_cuts(lemma, lemma_cuts),
-            _render_cuts(word, combined_cuts),
+            _render_propagated(word, parts, lemma_cuts),
         ),
         sampled=in_pair_sample(
             word, lemma, ctx.opts.propagated_sample_modulus
@@ -374,6 +481,8 @@ def _process_pair(pair: tuple[str, str], ctx: _ProcessingContext) -> None:
         (word, lemma, prefix, stem, ending, morphs),
         sampled=in_pair_sample(word, lemma, opts.segmentation_sample_modulus),
     )
+    if word == lemma:
+        ctx.counters.citation += 1
     if prefix:
         ctx.counters.prefixed += 1
         ctx.counters.prefixes[prefix] += 1
@@ -383,6 +492,45 @@ def _process_pair(pair: tuple[str, str], ctx: _ProcessingContext) -> None:
     ctx.counters.endings[ending] += 1
 
     _write_propagated(pair, (prefix, stem, ending), ctx)
+
+
+def _process_uninflected_identities(
+    identity_pos: dict[str, str],
+    active_words: set[str],
+    adj_by_stem: dict[str, str],
+    ctx: _ProcessingContext,
+) -> None:
+    opts = ctx.opts
+    for word, pos in sorted(identity_pos.items()):
+        if word in active_words or pos == "proper":
+            continue
+        poses = pos.split(",")
+        if "R" in poses:
+            match = _match_deadjectival_adverb(
+                word,
+                adj_by_stem,
+                ctx.prefixes,
+                opts.min_adverb_stem_length,
+            )
+            if match is not None:
+                base_adj, prefix, stem, suffix = match
+                morphs = _SEPARATOR.join(
+                    part for part in (prefix, stem, suffix) if part
+                )
+                propagated = _render_propagated(
+                    word,
+                    (prefix, stem, suffix),
+                    ctx.base_cuts.get(base_adj),
+                )
+                ctx.tables.adverbs.write(
+                    (word, base_adj, prefix, stem, suffix, morphs, propagated),
+                    sampled=in_canary_sample(word, opts.adverb_sample_modulus),
+                )
+                continue
+        ctx.tables.uninflected.write(
+            (word, pos or "-"),
+            sampled=in_canary_sample(word, opts.uninflected_sample_modulus),
+        )
 
 
 def build_stage03c(options: Stage03cOptions | None = None) -> Stage03cResult:
@@ -397,14 +545,23 @@ def build_stage03c(options: Stage03cOptions | None = None) -> Stage03cResult:
     infl_path = opts.stage02_dir / "inflections.tsv"
     pairs: list[tuple[str, str]] = []
     paradigms: defaultdict[str, set[str]] = defaultdict(set)
+    active_words = _load_active_deriv_words(opts.stage02_dir)
     for word, lemma in read_columns(infl_path, ("word", "base_lemma")):
         pairs.append((word, lemma))
         paradigms[lemma].add(word)
+        active_words.add(word)
+        active_words.add(lemma)
+
+    identity_pos = _load_identity_forms(opts.stage02_dir)
+    citation_pairs = [
+        (word, word) for word in sorted(identity_pos) if word in paradigms
+    ]
 
     prefixes = _discover_paradigm_prefixes(paradigms, opts.min_prefix_lemmas)
     stems_by_lemma = {
         lemma: _base_stem(lemma, forms) for lemma, forms in paradigms.items()
     }
+    adj_by_stem = _build_adj_stem_map(stems_by_lemma, identity_pos)
     base_cuts = _load_base_cuts(opts.stage03a_dir, opts.stage03b_dir)
     counters = _BuildCounters()
 
@@ -421,6 +578,18 @@ def build_stage03c(options: Stage03cOptions | None = None) -> Stage03cResult:
                 out / "propagated_segmentations.tsv",
                 out / "sample_propagated_segmentations.tsv",
                 _PROP_COLUMNS,
+            ),
+            adverbs=_SampledTable(
+                stack,
+                out / "adverb_segmentations.tsv",
+                out / "sample_adverb_segmentations.tsv",
+                _ADV_COLUMNS,
+            ),
+            uninflected=_SampledTable(
+                stack,
+                out / "uninflected_words.tsv",
+                out / "sample_uninflected_words.tsv",
+                _UNINFLECTED_COLUMNS,
             ),
             non_alpha=_SampledTable(
                 stack,
@@ -443,8 +612,11 @@ def build_stage03c(options: Stage03cOptions | None = None) -> Stage03cResult:
             counters=counters,
             opts=opts,
         )
-        for pair in pairs:
+        for pair in sorted((*pairs, *citation_pairs)):
             _process_pair(pair, ctx)
+        _process_uninflected_identities(
+            identity_pos, active_words, adj_by_stem, ctx
+        )
 
     prefixes_summary = _write_count_list(
         out, out / "prefixes.tsv", counters.prefixes, "git"
@@ -460,28 +632,35 @@ def build_stage03c(options: Stage03cOptions | None = None) -> Stage03cResult:
         "stage": "03c_inflections",
         "description": (
             "Consonant-preserving inflectional segmentation of Stage 02 "
-            "inflections.tsv with data-driven paradigm prefix discovery "
-            "(nie+, naj+) and propagation of Stage 03a/03b derivational and "
-            "compound cuts onto clean inflected forms."
+            "inflections.tsv and citation forms from identity_forms.tsv, "
+            "with data-driven paradigm prefix discovery (nie+, naj+), "
+            "propagation of Stage 03a/03b cuts, and deadjectival adverb "
+            "segmentation for uninflected adverbs."
         ),
         "upstream_stage": {
             "stage": "02_word_relations",
             "file": str(infl_path),
-            "rows": len(pairs),
+            "inflection_rows": len(pairs),
+            "citation_rows": len(citation_pairs),
             "sha256": compute_sha256(infl_path),
         },
         "discovered_prefixes": list(prefixes),
         "stats": {
             "clean_rows": tables.segmentations.rows,
+            "citation_rows": counters.citation,
             "prefixed_rows": counters.prefixed,
             "zero_ending_rows": counters.zero_ending,
             "propagated_rows": tables.propagated.rows,
+            "adverb_rows": tables.adverbs.rows,
+            "uninflected_rows": tables.uninflected.rows,
             "unique_stems": len(counters.stems),
             "unique_endings": len(counters.endings),
         },
         "tables": {
             "inflection_segmentations": tables.segmentations.summary(out),
             "propagated_segmentations": tables.propagated.summary(out),
+            "adverb_segmentations": tables.adverbs.summary(out),
+            "uninflected_words": tables.uninflected.summary(out),
             "prefixes": prefixes_summary,
             "endings": endings_summary,
             "stems": stems_summary,
@@ -501,13 +680,18 @@ def build_stage03c(options: Stage03cOptions | None = None) -> Stage03cResult:
     return Stage03cResult(
         segmentations_path=tables.segmentations.path,
         propagated_path=tables.propagated.path,
+        adverbs_path=tables.adverbs.path,
+        uninflected_path=tables.uninflected.path,
         alternations_path=tables.alternations.path,
         non_alpha_path=tables.non_alpha.path,
         summary_path=summary_path,
         clean_rows=tables.segmentations.rows,
+        citation_rows=counters.citation,
         prefixed_rows=counters.prefixed,
         zero_ending_rows=counters.zero_ending,
         propagated_rows=tables.propagated.rows,
+        adverb_rows=tables.adverbs.rows,
+        uninflected_rows=tables.uninflected.rows,
         non_alpha_rows=tables.non_alpha.rows,
         linguistic=dict(sorted(counters.linguistic.items())),
         prefixes=dict(sorted(counters.prefixes.items())),

@@ -446,8 +446,8 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     ):
         assert absent not in infl_rows
     assert ident_rows == {
-        "dom": ["0", "1", "0", "1", "2"],
-        "że": ["0", "0", "0", "1", "1"],
+        "dom": ["0", "1", "0", "1", "2", "N"],
+        "że": ["0", "0", "0", "1", "1", ""],
     }
 
     # Pure derivations and ambiguous pairs.

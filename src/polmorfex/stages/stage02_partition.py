@@ -267,12 +267,21 @@ def _qualifier_bucket(meta: int) -> str | None:
     return None
 
 
+def format_identity_pos(meta: int) -> str:
+    """Format coarse SGJP/PoliMorf POS (or proper) for identity form."""
+    if is_proper_name_only(meta):
+        return "proper"
+    codes = sorted(code for flag, code in _LEMMA_POS_FLAGS if meta & flag)
+    return ",".join(codes)
+
+
 @dataclass(slots=True)
 class PartitionedRelations:
     """Disjoint Stage 02 tables and deferred queues."""
 
     inflections: dict[Pair, int]
     identity_forms: dict[str, int]
+    identity_pos: dict[str, str]
     derivations: dict[Pair, tuple[int, set[DerivMeta]]]
     ambiguous: dict[Pair, tuple[int, int, set[DerivMeta]]]
     deferred_morph: list[DeferredRow]
@@ -507,12 +516,14 @@ def partition_relations(
     common_infl: dict[Pair, int] = {}
     proper_name_infl: dict[Pair, int] = {}
     identity_forms: dict[str, int] = {}
+    identity_pos: dict[str, str] = {}
     for pair, mask in clean_infl.items():
         if pair in overlap:
             continue
         word, lemma = pair
         if word == lemma:
             identity_forms[word] = mask
+            identity_pos[word] = format_identity_pos(meta_by_pair.get(pair, 0))
         elif is_proper_name_only(meta_by_pair.get(pair, 0)):
             proper_name_infl[pair] = mask
         else:
@@ -563,6 +574,7 @@ def partition_relations(
     return PartitionedRelations(
         inflections=only_infl,
         identity_forms=identity_forms,
+        identity_pos=identity_pos,
         derivations=only_deriv,
         ambiguous=ambiguous,
         deferred_morph=deferred_morph,

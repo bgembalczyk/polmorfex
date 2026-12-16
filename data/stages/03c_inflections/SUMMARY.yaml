@@ -1,29 +1,34 @@
 stage: 03c_inflections
 description: Consonant-preserving inflectional segmentation of Stage 02 inflections.tsv
-  with data-driven paradigm prefix discovery (nie+, naj+) and propagation of Stage
-  03a/03b derivational and compound cuts onto clean inflected forms.
+  and citation forms from identity_forms.tsv, with data-driven paradigm prefix discovery
+  (nie+, naj+), propagation of Stage 03a/03b cuts, and deadjectival adverb segmentation
+  for uninflected adverbs.
 upstream_stage:
   stage: 02_word_relations
   file: data/stages/02_word_relations/inflections.tsv
-  rows: 4370670
+  inflection_rows: 4370670
+  citation_rows: 262692
   sha256: ccd81598e26b7c5d64a606ad82711329fe14eec7e8c52dfcbbe2d24a91b96a3b
 discovered_prefixes:
 - naj
 - nie
 stats:
-  clean_rows: 3576092
+  clean_rows: 3838712
+  citation_rows: 262620
   prefixed_rows: 537296
-  zero_ending_rows: 18046
-  propagated_rows: 668603
-  unique_stems: 180642
-  unique_endings: 1234
+  zero_ending_rows: 123305
+  propagated_rows: 703862
+  adverb_rows: 14463
+  uninflected_rows: 8096
+  unique_stems: 252535
+  unique_endings: 1254
 tables:
   inflection_segmentations:
     path: inflection_segmentations.tsv
     storage: local
-    rows: 3576092
-    bytes: 207963787
-    sha256: 6d181ecc47222de5e6751349a35f41b431085ded4838adec63ae9354224611aa
+    rows: 3838712
+    bytes: 222615764
+    sha256: ee4fca18f4a08cdd48397068a07d4f732f8a95d2b0e923d7a1478e518f839215
     columns:
     - word
     - base_lemma
@@ -34,14 +39,14 @@ tables:
     sample_file:
       path: sample_inflection_segmentations.tsv
       storage: git
-      rows: 2395
-      sha256: db983ac6c92a86c1f5b805e47f0d2bb6266ef197b20b15a1c6ca59269b0f7724
+      rows: 2562
+      sha256: b007116a74b3b081ec564cc31e351a77fa16d1a1010a29192310e779dfece3c4
   propagated_segmentations:
     path: propagated_segmentations.tsv
     storage: local
-    rows: 668603
-    bytes: 34568226
-    sha256: ece4ce7320605c8bd7d9b1298ce1d0353ec4066889df63e2678529c81cd4387c
+    rows: 703862
+    bytes: 36227318
+    sha256: 5fc14dc951e3a96b584d9601a76a6be791dcd3cc4cd6b88cca0f95b5aba5caad
     columns:
     - word
     - base_lemma
@@ -50,8 +55,41 @@ tables:
     sample_file:
       path: sample_propagated_segmentations.tsv
       storage: git
-      rows: 2191
-      sha256: 7ff53057d981ef24c92b4a21c25b679511a57d6df095af54be80da40fb4cbb82
+      rows: 2309
+      sha256: 948086a7d78483da3c75852a96109608897bdf9338d239078fad48ded7d5d742
+  adverb_segmentations:
+    path: adverb_segmentations.tsv
+    storage: local
+    rows: 14463
+    bytes: 1122022
+    sha256: de2e2e16235f8aeb9ed3e807fc45b8964043e8755f0c624e76dcb0d6e2b452ab
+    columns:
+    - word
+    - base_adj
+    - prefix
+    - stem
+    - suffix
+    - morphs
+    - propagated_morphs
+    sample_file:
+      path: sample_adverb_segmentations.tsv
+      storage: git
+      rows: 269
+      sha256: 1b1f91f52120cd659026639bc68786b0869fc135cb988ad271cda297222795be
+  uninflected_words:
+    path: uninflected_words.tsv
+    storage: local
+    rows: 8096
+    bytes: 82895
+    sha256: 8f7dade282ac42b25f4ccb100058edf6a5d1fe2d4e45c337e03795a8b86c8a85
+    columns:
+    - word
+    - pos
+    sample_file:
+      path: sample_uninflected_words.tsv
+      storage: git
+      rows: 315
+      sha256: e0b17e0ad82794f25668b80587039f34492d3c46e0f42cbe8e1178a051e0964b
   prefixes:
     path: prefixes.tsv
     storage: git
@@ -64,18 +102,18 @@ tables:
   endings:
     path: endings.tsv
     storage: git
-    rows: 1234
-    bytes: 12614
-    sha256: cee71a6ad5b844bb15eac2ada1cc0c15a905325ff7354c4a9771f71d359b4396
+    rows: 1254
+    bytes: 12764
+    sha256: 8321566af81f0c544b236a65d0c17eb169c543a1ee6a973600b549dc27c93c90
     columns:
     - morph
     - words
   stems:
     path: stems.tsv
     storage: local
-    rows: 180642
-    bytes: 2459971
-    sha256: 3103528bbba4dc08c55a3741b78339e501067c66a831121ef4ddaf4231c61f73
+    rows: 252535
+    bytes: 3833995
+    sha256: 90aaff3bbce35a5bcc78c1c789d621e4cfe77e37b4cf42a54f794152bb2ea9a6
     columns:
     - morph
     - words
@@ -99,14 +137,14 @@ deferred:
       sha256: 00ce9924e52dbb462e6bda2a250ea141fd0ead611706962bf9c1ced73698b395
 linguistic:
   reasons:
-    short_stem: 3197
+    short_stem: 3269
     stem_alternation: 789857
   alternations:
     path: linguistic/alternations.tsv
     storage: local
-    rows: 793054
-    bytes: 47488187
-    sha256: 799f18ddc969e4bb411e6314f371e428c65ea1118b2186c92535dd46dd50060e
+    rows: 793126
+    bytes: 47489774
+    sha256: 604e326e01f24d5ba771d5e5f24612db9f44b796a2f08a8874e8bca2ddbb0434
     columns:
     - word
     - base_lemma

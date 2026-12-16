@@ -134,6 +134,8 @@ def test_stage_outputs_match_golden_hashes(
             min_prefix_lemmas=1,
             segmentation_sample_modulus=1,
             propagated_sample_modulus=1,
+            adverb_sample_modulus=1,
+            uninflected_sample_modulus=1,
             alternation_sample_modulus=1,
             non_alpha_sample_modulus=1,
         )

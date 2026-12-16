@@ -24,6 +24,8 @@ data/stages/*/prefix_segmentations.tsv
 data/stages/*/suffix_segmentations.tsv
 data/stages/*/inflection_segmentations.tsv
 data/stages/*/propagated_segmentations.tsv
+data/stages/*/adverb_segmentations.tsv
+data/stages/*/uninflected_words.tsv
 data/stages/*/deferred/non_alphabetic_endings.tsv
 data/stages/*/linguistic/alternations.tsv
 data/stages/03c_inflections/stems.tsv

@@ -1,6 +1,6 @@
 morph	words
-	18046
-a	110647
+	123305
+a	140753
 aa	3
 aaają	2
 aach	3
@@ -14,7 +14,7 @@ aciom	1
 acią	2
 adzą	26
 aem	3
-ai	31
+ai	33
 aia	5
 aiach	2
 aiami	2
@@ -35,6 +35,7 @@ aisz	33
 aiu	2
 aiwszy	30
 aiów	2
+aić	33
 aił	33
 aiła	33
 aiłaby	33
@@ -130,6 +131,7 @@ anym	28100
 anymi	28102
 aną	28111
 anę	21
+ao	3
 aom	3
 asz	6730
 ata	8
@@ -139,7 +141,8 @@ atom	1
 atów	1
 au	3
 awszy	8094
-aya	11
+ay	17
+aya	13
 ayach	16
 ayami	16
 aye	16
@@ -152,6 +155,7 @@ ayu	15
 ayów	14
 ayą	2
 ayę	2
+ać	17882
 ał	18299
 ała	18089
 ałaby	18304
@@ -186,19 +190,19 @@ ciami	4
 cie	3827
 ciom	4
 cią	4
-e	74931
-ea	6
+e	75600
+ea	60
 each	59
 eami	59
 ech	2
 ecie	144
-ee	49
+ee	51
 eee	1
 eeeeee	1
 eem	5
 ego	64224
 ei	66
-eia	1
+eia	2
 eiach	1
 eiami	1
 eicie	21
@@ -215,6 +219,7 @@ eiom	1
 eisz	21
 eiwszy	19
 eią	1
+eić	21
 eię	1
 eił	21
 eiła	21
@@ -300,13 +305,14 @@ enie	6912
 eniem	7223
 eniom	7222
 eniu	7223
-eo	49
+eo	54
 eom	59
 eowi	2
 eowie	2
 esz	144
 etu	1
 eu	3
+ey	10
 eya	9
 eyach	8
 eyami	8
@@ -318,6 +324,7 @@ eyu	8
 eyów	8
 eów	10
 eą	50
+eć	689
 eę	50
 eń	7228
 eś	7
@@ -327,8 +334,8 @@ go	1
 h	2
 hh	1
 hów	1
-i	76247
-ia	5042
+i	96008
+ia	9829
 iach	7611
 iacie	1481
 iaj	1481
@@ -377,6 +384,7 @@ ianymi	2853
 ianą	2853
 iasz	1481
 iawszy	938
+iać	1553
 iał	2439
 iała	1943
 iałaby	2439
@@ -413,7 +421,7 @@ iciem	107
 iciom	107
 iciu	107
 icią	1
-ie	42473
+ie	46120
 iech	2
 ieci	1
 ieciach	1
@@ -477,8 +485,9 @@ ieniom	4788
 ieniu	4803
 ies	2
 iesz	1532
+ieć	1069
 ień	4787
-ii	3332
+ii	3334
 iich	2
 iim	2
 iimi	2
@@ -518,7 +527,7 @@ iliśmy	4399
 im	19224
 imi	19185
 imy	4438
-io	4956
+io	5034
 iom	7611
 ion	18
 iona	3476
@@ -574,6 +583,7 @@ iącymi	759
 iącą	759
 iąt	48
 iąwszy	55
+iąć	55
 iął	55
 iąłby	55
 iąłbym	55
@@ -581,8 +591,8 @@ iąłbyś	55
 iąłem	55
 iąłeś	55
 iąść	1
-ić	60
-ię	7369
+ić	4468
+ię	7437
 ięci	1380
 ięcia	2295
 ięciach	2245
@@ -697,9 +707,11 @@ nącym	2
 nącymi	2
 nącą	2
 nę	43
-o	69376
+o	73707
+oa	5
 oach	5
 oami	5
+oea	2
 oeach	2
 oeami	2
 oee	2
@@ -709,6 +721,7 @@ oeom	2
 oeą	2
 oeę	2
 oi	122
+oia	1
 oiach	1
 oiami	1
 oicie	133
@@ -725,6 +738,7 @@ oiom	1
 oisz	133
 oiwszy	103
 oią	1
+oić	116
 oię	1
 oił	116
 oiła	116
@@ -811,7 +825,7 @@ oro	1
 os	1
 owi	29200
 owie	2123
-oy	2
+oy	9
 oya	5
 oyach	7
 oyami	7
@@ -841,7 +855,8 @@ szymi	469
 szą	471
 sów	1
 ta	2
-u	38992
+u	38993
+ua	4
 uach	4
 uami	4
 uci	222
@@ -852,7 +867,8 @@ ucie	226
 uciem	235
 uciom	235
 uciu	235
-ui	5
+ue	1
+ui	7
 uich	2
 uicie	1
 uili	1
@@ -866,6 +882,7 @@ uimi	2
 uimy	1
 uisz	1
 uiwszy	1
+uić	1
 uił	1
 uiła	1
 uiłaby	1
@@ -959,7 +976,7 @@ uuuuuuuuu	1
 uwszy	115
 uy	4
 uą	4
-uć	126
+uć	253
 uę	4
 uł	126
 uła	126
@@ -985,7 +1002,8 @@ ułybyście	127
 ułybyśmy	127
 ułyście	127
 ułyśmy	127
-y	33736
+y	98209
+ya	1
 ych	63289
 yci	118
 ycia	162
@@ -996,7 +1014,7 @@ yciem	162
 yciom	162
 yciu	162
 yego	2
-yi	2
+yi	6
 yich	4
 yim	4
 yimi	4
@@ -1051,7 +1069,7 @@ ytymi	120
 ytą	120
 ywszy	1474
 yą	1
-yć	93
+yć	1970
 ył	1877
 yła	1872
 yłaby	1874
@@ -1173,13 +1191,15 @@ zę	391
 ądźmy	15
 ąt	57
 ąwszy	1268
+ąć	1328
 ął	1329
 ąłby	1328
 ąłbym	1328
 ąłbyś	1328
 ąłem	1329
 ąłeś	1328
-ę	34737
+ć	98
+ę	34795
 ęci	92
 ęcia	163
 ęciach	107

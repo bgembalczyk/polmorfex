@@ -193,17 +193,19 @@ def _write_queued_inflections_file(
 def _write_identity_forms_table(
     output_dir: Path,
     forms: dict[str, int],
+    identity_pos: dict[str, str],
     modulus: int,
     related_words: set[str],
 ) -> tuple[TableInfo, dict[str, object]]:
     data_path = output_dir / "identity_forms.tsv"
     ordered = sorted(forms.items())
-    columns = ["word", *_INFLECTION_FLAG_COLUMNS]
+    columns = ["word", *_INFLECTION_FLAG_COLUMNS, "pos"]
     write_tsv(
         data_path,
         columns,
         (
-            f"{word}\t{format_flags(mask, INFLECTION_SOURCES)}"
+            f"{word}\t{format_flags(mask, INFLECTION_SOURCES)}\t"
+            f"{identity_pos.get(word, '')}"
             for word, mask in ordered
         ),
     )
@@ -484,6 +486,7 @@ def write_tables(opts: Stage02Options, part: PartitionedRelations) -> Written:
         identity_forms=_write_identity_forms_table(
             out,
             part.identity_forms,
+            part.identity_pos,
             opts.identity_sample_modulus,
             collect_related_words(part),
         ),

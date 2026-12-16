@@ -48,8 +48,8 @@ tables:
     rows: 386171
     isolated_without_other_relations: 22721
     also_in_relations: 363450
-    bytes: 8616686
-    sha256: cbdcc31b6a41715c1f66b8aa74c27fafa88be2c9eece352180e365a68ef7ac76
+    bytes: 9813708
+    sha256: 046a67943bd2577b6c99eae2d532378952209505f2c9529d16ac050c1ca2617a
     columns:
     - word
     - in_metamorphosis
@@ -57,6 +57,7 @@ tables:
     - in_polimorf
     - in_nkjp1m
     - source_count
+    - pos
     per_source:
       unisegments_metamorphosis: 72
       sgjp: 339847
