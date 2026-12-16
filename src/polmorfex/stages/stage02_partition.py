@@ -280,6 +280,7 @@ class PartitionedRelations:
     """Disjoint Stage 02 tables and deferred queues."""
 
     inflections: dict[Pair, int]
+    proper_name_inflections: dict[Pair, int]
     identity_forms: dict[str, int]
     identity_pos: dict[str, str]
     derivations: dict[Pair, tuple[int, set[DerivMeta]]]
@@ -571,15 +572,29 @@ def partition_relations(
         only_infl.update(cascaded_infl)
         removed_shortcuts.update(cascaded_shortcuts)
 
+    proper_word_counts = Counter(word for word, _ in proper_name_infl)
+    active_common_words = {word for word, _ in only_infl}
+    active_proper_infl: dict[Pair, int] = {}
+    deferred_proper_infl: dict[Pair, int] = {}
+    for pair, mask in proper_name_infl.items():
+        if (
+            proper_word_counts[pair[0]] == 1
+            and pair[0] not in active_common_words
+        ):
+            active_proper_infl[pair] = mask
+        else:
+            deferred_proper_infl[pair] = mask
+
     return PartitionedRelations(
         inflections=only_infl,
+        proper_name_inflections=active_proper_infl,
         identity_forms=identity_forms,
         identity_pos=identity_pos,
         derivations=only_deriv,
         ambiguous=ambiguous,
         deferred_morph=deferred_morph,
         deferred_pos=deferred_pos,
-        deferred_proper_name_infl=proper_name_infl,
+        deferred_proper_name_infl=deferred_proper_infl,
         deferred_archaic_infl=qual.archaic,
         deferred_dialect_infl=qual.dialect,
         deferred_rare_infl=qual.rare,
@@ -594,6 +609,7 @@ def collect_related_words(part: PartitionedRelations) -> set[str]:
     """Return words taking part in any non-identity relation."""
     pairs = chain(
         part.inflections,
+        part.proper_name_inflections,
         part.deferred_proper_name_infl,
         part.deferred_archaic_infl,
         part.deferred_dialect_infl,

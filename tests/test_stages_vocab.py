@@ -329,6 +329,10 @@ def _assert_stage02_summary(
     assert summary["stage"] == "02_word_relations"
     assert summary["upstream_stage"]["stage"] == "01_base_lemmas"
     assert summary["tables"]["inflections"]["rows"] == counts["infl"]
+    assert (
+        summary["tables"]["proper_name_inflections"]["rows"]
+        == counts["proper_active"]
+    )
     assert summary["tables"]["identity_forms"]["rows"] == counts["ident"]
     assert (
         summary["tables"]["identity_forms"]["isolated_without_other_relations"]
@@ -396,6 +400,10 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     )
 
     assert res_seq.inflections.sha256 == res_par.inflections.sha256
+    assert (
+        res_seq.proper_name_inflections.sha256
+        == res_par.proper_name_inflections.sha256
+    )
     assert res_seq.identity_forms.sha256 == res_par.identity_forms.sha256
     assert res_seq.derivations.sha256 == res_par.derivations.sha256
     assert res_seq.ambiguous.sha256 == res_par.ambiguous.sha256
@@ -426,8 +434,24 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     assert len({word for word, _ in infl_rows}) == len(infl_rows)
 
     # Unambiguous inflections, identity forms, and deferred multi-lemma.
-    assert infl_rows[("słowa", "słowo")] == ["0", "1", "1", "1", "3"]
-    assert infl_rows[("słownika", "słownik")] == ["0", "1", "0", "0", "1"]
+    assert infl_rows[("słowa", "słowo")] == [
+        "0",
+        "1",
+        "1",
+        "1",
+        "3",
+        "1",
+        "subst:pl:nom:n:ncol",
+    ]
+    assert infl_rows[("słownika", "słownik")] == [
+        "0",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "subst:sg:gen:m3",
+    ]
     for multi_pair in (
         ("mamy", "mama"),
         ("mamy", "mieć"),
@@ -446,8 +470,8 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     ):
         assert absent not in infl_rows
     assert ident_rows == {
-        "dom": ["0", "1", "0", "1", "2", "N"],
-        "że": ["0", "0", "0", "1", "1", ""],
+        "dom": ["0", "1", "0", "1", "2", "N", "1", "subst:sg:nom:m3"],
+        "że": ["0", "0", "0", "1", "1", "", "1", "-"],
     }
 
     # Pure derivations and ambiguous pairs.
@@ -491,6 +515,7 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
         res_seq.summary_path,
         {
             "infl": len(infl_rows),
+            "proper_active": res_seq.proper_name_inflections.rows,
             "ident": len(ident_rows),
             "deriv": len(deriv_rows),
             "ambig": len(ambig_rows),
@@ -696,6 +721,7 @@ def test_partition_relations_defers_proper_names_and_drops_conflicts() -> None:
     clean_infl = {
         ("ablewskich", "ablewska"): sgjp | polimorf,
         ("ablewskich", "ablewski"): sgjp | polimorf,
+        ("krakowa", "kraków"): sgjp | polimorf,
         ("kota", "kot"): sgjp | polimorf,
         ("kota", "kot_nazwisko"): sgjp,
         ("acha", "achać"): sgjp | polimorf,
@@ -708,6 +734,7 @@ def test_partition_relations_defers_proper_names_and_drops_conflicts() -> None:
     infl_meta = {
         ("ablewskich", "ablewska"): proper,
         ("ablewskich", "ablewski"): proper,
+        ("krakowa", "kraków"): proper,
         ("kota", "kot"): common,
         ("kota", "kot_nazwisko"): proper,
         ("acha", "achać"): common,
@@ -720,6 +747,7 @@ def test_partition_relations_defers_proper_names_and_drops_conflicts() -> None:
 
     part = partition_relations(clean_infl, {}, infl_meta)
 
+    assert set(part.proper_name_inflections) == {("krakowa", "kraków")}
     assert set(part.deferred_proper_name_infl) == {
         ("ablewskich", "ablewska"),
         ("ablewskich", "ablewski"),

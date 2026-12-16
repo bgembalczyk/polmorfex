@@ -1,121 +1,120 @@
-morph	kind	total_words	unique_lemmas	deriv_lemmas	infl_words	propagated_words	adverb_words	compound_words	unique_next_morphs	deriv_source_pos	deriv_target_pos	word_pos_dist	avg_word_len	nkjp1m_words	is_stage01_lemma	other_roles	examples
-a	derivational	37	4	4	0	36	0	0	4	J:4	J:4	J:37	10.92	2	1	suffix,ending	a+społeczn+e,a+sferyczn+ych,a+cykliczn+a,a+cykliczn+e,a+cykliczn+i
-aero	derivational	9	1	1	0	9	0	0	1	N:1	N:1	N:9	11.44	0	0	-	aero+statyk,aero+statyk+a,aero+statyk+i,aero+statyk+o,aero+statyk+ą
-anty	derivational	353	59	59	0	326	1	0	59	N:33,J:30	J:30,N:30	N:235,J:117,R:1	13.48	21	1	-	anty+gen+y,anty+gen+em,anty+gen+ów,anty+radar,anty+cząstk+i
-archi	derivational	20	3	3	0	19	0	0	3	N:3	N:3	N:20	12.95	2	0	-	archi+diecezj+i,archi+katedr+ze,archi+katedr,archi+katedr+a,archi+katedr+o
-arcy	derivational	39	6	6	0	38	0	0	6	N:6	N:6	N:39	11.33	10	1	stem	arcy+dzieł,arcy+biskup,arcy+dzieł+a,arcy+dzieł+o,arcy+biskup+a
-auto	derivational	1	1	1	0	0	0	0	1	N:1	N:1	N:1	14.00	0	1	-	auto+strzykawka
-bez	derivational	568	54	54	0	566	2	0	54	J:39,N:18	J:38,N:16	J:454,N:118,R:2	11.72	75	1	stem	bez+ład,bez+sens,bez+cenn+e,bez+cenn+ą,bez+ludn+a
-bio	derivational	55	6	6	0	55	0	0	6	N:6	N:6	N:55	10.15	1	0	-	bio+chem+ii,bio+gaz,bio+gaz+u,bio+gaz+y,bio+sfer
-centy	derivational	9	1	1	0	9	0	0	1	N:1	N:1	N:9	10.78	2	0	-	centy+metr+y,centy+metr+ów,centy+metr,centy+metr+a,centy+metr+em
-co	derivational	60	5	5	0	60	0	0	5	J:5	J:5	J:60	11.03	18	1	stem	co+roczn+a,co+roczn+e,co+roczn+ą,co+dzienn+a,co+dzienn+e
-cyber	derivational	9	3	3	0	8	0	0	3	N:3	N:3	N:9	13.22	0	0	-	cyber+atak,cyber+przemoc,cyber+przemoc+e,cyber+przemoc+y,cyber+przemoc+ą
-cztero	derivational	10	2	2	0	9	0	0	2	N:2	N:2	N:10	10.90	0	0	-	cztero+suw,cztero+suw+u,cztero+suw+y,cztero+suw+em,cztero+suw+ie
-czworo	derivational	18	2	2	0	18	0	0	2	N:2	N:2	N:18	10.94	1	0	-	czworo+kąt,czworo+bok,czworo+bok+i,czworo+bok+u,czworo+kąt+a
-de	derivational	58	9	9	0	55	0	0	9	N:9,V:3	N:9	N:58	12.69	3	1	stem	de+kolonizacj+i,de+komunizacj+i,de+komunizacj+ą,de+sorpcj+a,de+sorpcj+e
-decy	derivational	29	3	3	0	29	0	0	3	N:3	N:3	N:29	9.41	1	0	-	decy+bel+i,decy+bel,decy+bel+a,decy+bel+e,decy+bel+u
-deka	derivational	9	1	1	0	9	0	0	1	N:1	N:1	N:9	9.78	1	1	-	deka+gram+a,deka+gram,deka+gram+y,deka+gram+em,deka+gram+ie
-do	derivational	12206	195	195	0	12200	2	0	189	V:183,J:6,N:6,U:5	V:189,J:6	V:12143,J:61,R:2	11.13	497	1	stem	do+d+a,do+b+ił,do+b+ył,do+d+aj,do+d+am
-dwu	derivational	79	11	11	0	77	1	0	11	N:8,J:3	N:8,J:3	N:42,J:36,R:1	10.90	6	0	-	dwu+tlenek,dwu+partyjn+y,dwu+tygodnik+a,dwu+tygodnik+i,dwu+tygodnik+u
-dwój	derivational	7	1	1	0	7	0	0	1	N:1	N:1	N:7	12.86	0	0	stem	dwój+myślen+ia,dwój+myślen+ie,dwój+myślen+iu,dwój+myślen+iem,dwój+myślen+iom
-dys	derivational	28	3	3	0	28	0	0	3	N:3	N:3	N:28	11.00	2	1	-	dys+komfort,dys+harmon+ia,dys+honor,dys+honor+u,dys+honor+y
-dziesięcio	derivational	12	1	1	0	12	0	0	1	J:1	J:1	J:12	19.83	0	0	-	dziesięcio+tysięczn+a,dziesięcio+tysięczn+e,dziesięcio+tysięczn+i,dziesięcio+tysięczn+o,dziesięcio+tysięczn+y
-eko	derivational	19	3	3	0	18	0	0	3	N:3	N:3	N:19	11.16	4	1	stem	eko+system,eko+system+u,eko+system+y,eko+system+ami,eko+polityk
-eks	derivational	11	2	2	0	11	0	0	2	N:2	N:2	N:11	7.36	0	1	stem	eks+mąż,eks+żon,eks+żon+a,eks+żon+o,eks+żon+y
-elektro	derivational	8	1	1	0	8	0	0	1	N:1	N:1	N:8	16.62	0	1	stem	elektro+narzędz+i,elektro+narzędz+ia,elektro+narzędz+ie,elektro+narzędz+iu,elektro+narzędz+iem
-foto	derivational	19	2	2	0	19	0	0	2	N:2	N:2	N:19	11.58	4	1	stem	foto+montaż,foto+montaż+e,foto+syntez+y,foto+montaż+em,foto+syntez
-geo	derivational	21	3	3	0	20	0	0	3	N:3	N:3	N:21	12.33	0	0	-	geo+klimat,geo+synklin,geo+synklin+a,geo+synklin+o,geo+synklin+y
-giga	derivational	10	2	2	0	9	0	0	2	N:2	N:2	N:10	9.70	1	1	-	giga+dżul,giga+bajt,giga+bajt+a,giga+bajt+y,giga+bajt+em
-hekto	derivational	19	2	2	0	19	0	0	2	N:2	N:2	N:19	11.79	3	0	-	hekto+litr+y,hekto+litr+ów,hekto+paskal+i,hekto+litr,hekto+litr+a
-hiper	derivational	10	3	3	0	9	0	0	3	N:3	N:3	N:10	11.00	0	0	-	hiper+sfera,hiper+łącz+a,hiper+łącz+e,hiper+łącz+u,hiper+łącz+y
-histo	derivational	10	1	1	0	10	0	10	1	N:1	N:1	N:10	14.50	0	0	-	histo+pat+o+log+ia,histo+pat+o+log+ie,histo+pat+o+log+ii,histo+pat+o+log+ij,histo+pat+o+log+io
-hydro	derivational	45	5	5	0	44	0	0	5	N:3,J:2	N:3,J:2	J:24,N:21	12.96	0	0	-	hydro+sera,hydro+sfer,hydro+sfer+a,hydro+sfer+o,hydro+sfer+y
-info	derivational	10	1	1	0	10	0	0	1	N:1	N:1	N:10	9.50	1	1	stem	info+lin+ię,info+lin+ia,info+lin+ie,info+lin+ii,info+lin+ij
-infra	derivational	12	1	1	0	12	0	0	1	J:1	J:1	J:12	13.83	0	0	-	infra+czerwon+a,infra+czerwon+e,infra+czerwon+i,infra+czerwon+o,infra+czerwon+y
-jedno	derivational	12	1	1	0	12	0	0	1	J:1	J:1	J:12	13.83	0	1	-	jedno+partyjn+a,jedno+partyjn+e,jedno+partyjn+i,jedno+partyjn+o,jedno+partyjn+y
-kilo	derivational	67	7	7	0	67	0	0	7	N:6,J:1	N:7	N:67	10.04	8	1	stem	kilo+gram,kilo+bajt+y,kilo+gram+a,kilo+gram+y,kilo+gram+ie
-ko	derivational	71	8	8	0	70	0	0	8	N:8,J:1	N:7,J:1	N:59,J:12	11.11	3	1	stem,suffix	ko+sinus,ko+sinus+a,ko+egzystencj+a,ko+enzym,ko+enzym+u
-kontr	derivational	65	8	8	0	64	0	0	8	N:8	N:8	N:65	15.00	5	1	stem	kontr+wywiad,kontr+wywiad+u,kontr+argument+ów,kontr+propozycj+ę,kontr+manifestacj+ę
-krio	derivational	20	2	2	0	20	0	0	2	N:2	N:2	N:20	10.50	0	0	-	krio+sfer,krio+sfer+a,krio+sfer+o,krio+sfer+y,krio+sfer+ą
-krypto	derivational	10	2	2	0	9	0	0	2	N:2	N:2	N:10	12.50	1	0	-	krypto+graf+ii,krypto+graf+ia,krypto+graf+ij,krypto+graf+io,krypto+graf+ią
-ksero	derivational	8	1	1	0	8	0	0	1	N:1	N:1	N:8	13.62	0	1	-	ksero+kopi+ark+a,ksero+kopi+ark+i,ksero+kopi+ark+o,ksero+kopi+ark+ą,ksero+kopi+ark+ę
-makro	derivational	32	6	6	0	29	0	0	6	N:6	N:6	N:32	11.97	0	1	-	makro+faun,makro+glej,makro+faun+a,makro+faun+o,makro+faun+y
-mano	derivational	11	1	1	0	11	0	0	1	N:1	N:1	N:11	9.82	0	0	-	mano+metr,mano+metr+a,mano+metr+u,mano+metr+y,mano+metr+em
-mega	derivational	40	5	5	0	39	0	0	5	N:5	N:5	N:40	9.35	3	1	stem	mega+bajt+y,mega+wat+ów,mega+bajt+ów,mega+ton,mega+wat
-mili	derivational	39	5	5	0	38	0	0	5	N:5	N:5	N:39	10.23	5	0	-	mili+metr,mili+litr+a,mili+litr+ze,mili+litr+ów,mili+metr+ów
-mini	derivational	18	2	2	0	18	0	0	2	N:2	N:2	N:18	13.44	1	1	stem	mini+spódniczk+a,mini+fontann,mini+fontann+a,mini+fontann+o,mini+fontann+y
-między	derivational	76	7	7	0	76	0	0	7	J:5,N:2	J:5,N:2	J:59,N:17	14.99	16	1	stem	między+plon,między+wojenn+e,między+mózgow+ie,między+narodow+a,między+narodow+e
-mono	derivational	21	3	3	0	21	0	0	3	N:3	N:3	N:21	10.67	2	1	-	mono+teizm,mono+part+ią,mono+part+ia,mono+part+ie,mono+part+ii
-na	derivational	15681	257	257	0	15665	0	0	240	V:241,N:40,U:8	V:235,N:22,U:2	V:15574,N:107	11.25	523	1	suffix	na+d+a,na+b+ić,na+b+ił,na+b+yć,na+b+ył
-nad	derivational	3177	101	101	0	3158	1	0	99	V:41,J:34,N:27,R:1	V:41,J:32,N:26,R:2	V:2763,J:281,N:130,R:3	11.98	74	1	stem	nad+p+ił,nad+gon+i,nad+rob+i,nad+wag+ę,nad+bieg+a
-nade	derivational	71	1	1	0	71	0	0	1	U:1	V:1	V:71	11.37	7	0	-	nade+sł+ali,nade+sł+ana,nade+sł+ane,nade+sł+ano,nade+sł+any
-naj	both	11314	2053	2	11312	0	0	44	1581	J:1,R:1	J:1,R:1	J:10188,R:1126,N:617	15.91	323	1	stem	naj+pierw,naj+czul+ej,naj+młod+si,naj+now+sza,naj+now+sze
-nano	derivational	21	3	3	0	20	0	0	3	N:3	N:3	N:21	10.86	1	0	-	nano+metr+ów,nano+metr,nano+metr+a,nano+metr+y,nano+metr+em
-neo	derivational	96	15	15	0	90	0	0	14	N:15,J:1	N:15	N:96	13.36	2	1	stem	neo+gotyk+u,neo+prezbiter,neo+gotyk,neo+gotyk+i,neo+heptan
-neuro	derivational	5	1	1	0	5	0	0	1	N:1	N:1	N:5	15.80	0	0	-	neuro+cybernetyk,neuro+cybernetyk+a,neuro+cybernetyk+o,neuro+cybernetyk+ą,neuro+cybernetyk+ę
-niby	derivational	39	7	7	0	37	0	0	7	N:7	N:7	N:39	10.10	0	1	stem	niby+lis,niby+błon,niby+liść,niby+błon+a,niby+błon+o
-nie	both	530364	28731	393	526000	4309	108	260	22386	J:308,N:92,R:13,V:3	J:294,N:84,R:13,V:3	V:526029,J:3935,N:479,R:139	14.97	894	1	ending	nie+byt,nie+cn+ą,nie+moc,nie+raz,nie+zł+a
-non	derivational	1	1	1	0	0	0	0	1	N:1	N:1	N:1	8.00	0	1	stem	non+teizm
-o	derivational	13482	242	242	0	13465	0	0	227	V:214,N:58,U:4,J:1	V:208,N:34	V:13284,N:244,R:1	10.59	608	1	interfix,suffix,ending	o+b+ić,o+cen,o+d+ął,o+l+ał,o+pad
-ob	derivational	6640	99	99	0	6636	0	0	94	V:95,N:7,U:4	V:99	V:6640	10.97	144	1	stem,suffix	ob+j+ąć,ob+j+ął,ob+l+ał,ob+lec,ob+c+iąć
-obe	derivational	301	7	7	0	300	0	0	7	V:7	V:7	V:301	10.60	9	0	-	obe+rw+ać,obe+rw+ał,obe+rw+ie,obe+drz+eć,obe+rw+ało
-obu	derivational	25	2	2	0	25	1	0	2	J:2	J:2	J:24,R:1	11.76	0	0	stem	obu+ręczn+a,obu+ręczn+e,obu+ręczn+i,obu+ręczn+o,obu+ręczn+y
-od	derivational	13790	229	229	0	13779	0	0	217	V:200,N:38,U:7,J:5	V:200,N:24,J:5	V:13556,N:141,J:93	11.55	593	1	stem	od+d+a,od+b+ić,od+b+ił,od+b+yć,od+b+ył
-ode	derivational	919	15	15	0	919	0	0	15	V:15,N:1	V:15	V:919	10.96	51	0	-	ode+gr+a,ode+rw+ę,ode+br+ać,ode+br+ał,ode+gr+ać
-około	derivational	48	5	5	0	47	0	0	5	J:5	J:5	J:48	14.52	1	1	-	około+biegunow+ych,około+ustny,około+porodow+a,około+porodow+e,około+porodow+i
-para	derivational	11	3	3	0	10	0	0	3	N:3	N:3	N:11	13.18	0	1	-	para+orgazm,para+podium,para+dokument,para+dokument+u,para+dokument+y
-penta	derivational	1	1	1	0	0	0	0	1	N:1	N:1	N:1	11.00	0	0	-	penta+tlenek
-piro	derivational	5	1	1	0	5	0	0	1	N:1	N:1	N:5	11.80	0	0	-	piro+technik,piro+technik+a,piro+technik+o,piro+technik+ą,piro+technik+ę
-pięcio	derivational	19	2	2	0	19	0	0	2	N:2	N:2	N:19	11.21	0	0	-	pięcio+kąt,pięcio+kąt+a,pięcio+kąt+y,pięcio+kąt+em,pięcio+kąt+om
-pneumo	derivational	10	1	1	0	10	0	0	1	N:1	N:1	N:10	11.90	0	0	-	pneumo+graf,pneumo+graf+u,pneumo+graf+y,pneumo+graf+em,pneumo+graf+ie
-po	derivational	29770	588	588	0	29715	6	69	538	V:475,N:102,J:62,U:14	V:453,N:74,J:59,U:4	V:28784,J:579,N:465,R:6,U:4,proper:1	11.70	1572	1	stem	po+d+a,po+b+ił,po+b+yć,po+b+ył,po+byt
-pod	derivational	8725	238	238	0	8669	2	0	225	V:127,J:63,N:57,U:3	V:127,J:61,N:50	V:8179,N:304,J:251,R:2	12.27	349	1	stem	pod+d+a,pod+b+ić,pod+d+am,pod+d+ać,pod+d+ał
-pode	derivational	675	12	12	0	675	0	0	12	V:11,U:1	V:12	V:675	12.05	9	0	-	pode+rw+ać,pode+rw+ał,pode+sł+ać,pode+sł+ał,pode+rw+ali
-poli	derivational	39	4	4	0	39	0	0	4	N:4	N:4	N:39	12.10	1	0	-	poli+teizm,poli+amid,poli+amid+u,poli+amid+y,poli+amid+em
-ponad	derivational	49	4	4	0	49	1	0	4	J:4	J:4	J:48,R:1	14.82	3	1	-	ponad+partyjn+ym,ponad+dźwiękow+ym,ponad+przeciętn+ymi,ponad+partyjn+a,ponad+partyjn+e
-post	derivational	22	4	4	0	20	0	0	4	N:4	N:4	N:22	13.68	0	1	stem	post+fiks,post+fiks+u,post+fiks+y,post+fiks+em,post+fiks+ie
-poza	derivational	84	8	8	0	83	0	0	8	J:8	J:8	J:84	12.80	10	1	-	poza+rządow+e,poza+rządow+ej,poza+rządow+ym,poza+szkoln+ej,poza+rządow+ych
-pra	derivational	213	29	29	0	210	0	12	28	N:23,J:6	N:23,J:6	N:164,J:49	10.63	13	0	stem	pra+wnuk,pra+dawn+e,pra+star+e,pra+star+y,pra+star+ą
-pre	derivational	20	3	3	0	19	0	0	3	N:3	N:3	N:20	10.25	1	0	-	pre+histor+ia,pre+fiks,pre+fiks+u,pre+fiks+y,pre+fiks+em
-pro	derivational	66	22	22	0	48	0	0	22	J:22	J:22	J:66	13.55	0	1	stem	pro+czeski,pro+azerski,pro+serbski,pro+indyjski,pro+rosyjsk+a
-prze	derivational	18855	330	330	0	18824	1	0	307	V:285,N:52,J:15,U:9,R:8	V:276,N:33,J:13,R:8,U:1	V:18464,J:231,N:166,R:9	13.57	868	1	-	prze+to,prze+b+ić,prze+b+ił,prze+b+yć,prze+gr+a
-przeciw	derivational	343	17	17	0	338	0	0	16	J:8,N:6,V:3	J:8,N:6,V:3	V:243,J:60,N:40	16.87	20	1	stem	przeciw+ciał,przeciw+wag+a,przeciw+wag+ą,przeciw+ciał+a,przeciw+bólow+e
-przed	derivational	647	60	60	0	627	1	0	60	J:42,N:15,V:4	J:42,N:14,V:4	J:314,V:250,N:82,R:1	14.29	92	1	stem	przed+mow+y,przed+staw,przed+łoż+ę,przed+mow+ie,przed+mówc+a
-przy	derivational	12907	237	237	0	12889	1	12	221	V:194,N:32,J:28,U:4	V:192,J:27,N:18	V:12537,J:275,N:94,R:1	13.31	533	1	-	przy+d+a,przy+b+ił,przy+b+ył,przy+d+ać,przy+d+ał
-pseudo	derivational	18	10	10	0	9	0	0	10	N:10	N:10	N:18	12.56	1	1	-	pseudo+nauk+i,pseudo+nauk,pseudo+nauk+a,pseudo+nauk+o,pseudo+nauk+ą
-psycho	derivational	34	4	4	0	34	0	0	4	N:4	N:4	N:34	13.50	2	0	-	psycho+analiz+y,psycho+analiz+ą,psycho+fizyk,psycho+analiz,psycho+fizyk+a
-pół	derivational	370	52	52	0	357	2	0	49	N:41,J:16	N:36,J:16	N:205,J:163,R:2	10.33	24	1	stem	pół+mrok,pół+tusz,pół+finał,pół+mrok+u,pół+noc+n+a
-re	derivational	221	21	21	0	218	0	0	21	N:20,V:3	N:20,V:1	N:151,V:70	13.79	21	1	-	re+lokacj+a,re+animacj+a,re+animacj+i,re+aktywacj+i,re+inkarnacj+a
-roz	derivational	13810	231	231	0	13800	0	0	214	V:210,N:36,U:6,J:2	V:210,N:21	V:13673,N:137	12.42	477	1	stem	roz+b+ić,roz+b+ił,roz+d+ać,roz+d+ał,roz+l+ał
-roze	derivational	677	12	12	0	677	0	0	12	V:11,U:1	V:12	V:677	11.66	31	0	-	roze+gr+a,roze+br+ać,roze+br+ał,roze+gr+ał,roze+rw+ać
-s	derivational	17681	315	315	0	17647	0	0	273	V:297,N:61,U:3,J:1	V:267,N:48	V:17503,N:178	12.07	800	1	stem,suffix,ending	s+k+uć,s+pęd,s+kon+a,s+kr+ył,s+kup+i
-sfigmo	derivational	19	2	2	0	19	0	0	2	N:2	N:2	N:19	14.00	0	0	-	sfigmo+graf,sfigmo+graf+u,sfigmo+graf+y,sfigmo+graf+em,sfigmo+graf+om
-siedmio	derivational	1	1	1	0	0	0	0	1	N:1	N:1	proper:1	11.00	0	0	-	siedmio+gród
-socjo	derivational	9	1	1	0	9	0	0	1	N:1	N:1	N:9	16.44	0	0	-	socjo+lingwistyk,socjo+lingwistyk+a,socjo+lingwistyk+i,socjo+lingwistyk+o,socjo+lingwistyk+ą
-stu	derivational	24	2	2	0	24	0	0	2	J:2	J:2	J:24	12.83	0	1	-	stu+hektarow+a,stu+hektarow+e,stu+hektarow+i,stu+hektarow+o,stu+hektarow+y
-sub	derivational	48	5	5	0	48	0	0	4	N:5	N:5	N:48	11.98	4	1	stem	sub+kultur,sub+kultur+y,sub+kultur+ą,sub+kontynent,sub+tropik
-super	derivational	71	10	10	0	68	0	0	10	N:10	N:10	N:71	13.17	7	1	stem	super+market+u,super+market+y,super+market+ów,super+mocarstw,super+market+ach
-sześcio	derivational	18	2	2	0	18	0	0	2	N:2	N:2	N:18	11.94	0	0	-	sześcio+kąt,sześcio+pak,sześcio+kąt+a,sześcio+kąt+y,sześcio+pak+i
-tele	derivational	64	7	7	0	64	0	0	7	N:7	N:7	N:64	12.25	4	1	stem	tele+widz+em,tele+widz+ów,tele+turniej,tele+widz+owie,tele+widz
-tera	derivational	9	1	1	0	9	0	0	1	N:1	N:1	N:9	9.89	0	1	-	tera+bajt,tera+bajt+a,tera+bajt+y,tera+bajt+em,tera+bajt+om
-trans	derivational	48	4	4	0	48	0	0	4	J:4,N:1	J:4	J:48	15.83	0	1	stem	trans+jordańsk+a,trans+jordańsk+i,trans+jordańsk+o,trans+jordańsk+u,trans+jordańsk+ą
-trój	derivational	29	6	6	0	27	0	0	6	N:6	N:6	N:29	9.69	5	0	stem	trój+kąt,trój+kąt+a,trój+kąt+em,trój+miast+a,trój+miast+o
-u	derivational	16552	300	300	0	16527	0	76	270	V:281,N:49,U:7	V:263,N:37,U:2	V:16406,N:145,R:7,proper:1	10.55	907	1	ending	u+b+ić,u+d+ać,u+d+ał,u+j+ąć,u+j+ął
-w	derivational	8187	143	143	0	8181	0	0	129	V:120,N:26,U:5,J:4	V:123,N:17,J:5	V:8053,N:111,J:23	10.15	422	1	stem,suffix	w+b+ić,w+b+ił,w+l+ać,w+l+ał,w+lec
-we	derivational	8	1	1	0	8	0	0	1	U:1	V:1	V:8	8.00	0	1	-	we+drz+e,we+drz+eć,we+drz+yj,we+drz+emy,we+drz+esz
-wes	derivational	66	2	2	0	66	0	0	2	V:2	V:2	V:66	11.89	5	1	stem	wes+prz+e,wes+prz+eć,wes+tchn+ął,wes+tchn+ęła,wes+tchn+ąwszy
-wez	derivational	49	1	1	0	49	0	0	1	V:1	V:1	V:49	10.41	2	0	-	wez+br+ała,wez+br+ania,wez+br+ać,wez+br+ał,wez+br+ań
-wice	derivational	81	9	9	0	81	0	0	9	N:9	N:9	N:81	13.88	24	1	-	wice+prezes,wice+premier,wice+prezes+a,wice+dyrektor,wice+minister
-wielo	derivational	57	6	6	0	56	0	0	6	J:4,N:2	J:4,N:2	J:47,N:10	13.33	2	0	-	wielo+kąt+ów,wielo+partyjn+ego,wielo+kąt,wielo+ząb,wielo+kąt+a
-ws	derivational	455	9	9	0	454	0	0	9	V:9,N:1	V:9	V:455	11.56	49	0	stem	ws+p+iąć,ws+p+iął,ws+kaz+ać,ws+kaz+ał,ws+pomn+ą
-współ	derivational	877	31	31	0	874	0	0	28	N:18,V:14,J:4	N:16,V:12,J:3	V:722,N:119,J:36	15.12	50	0	-	współ+cz+uć,współ+cz+uł,współ+ż+yje,współ+brzm+i,współ+cz+uje
-wszech	derivational	72	8	8	0	71	0	0	7	N:5,J:4	J:4,N:4	N:48,J:36	12.42	13	0	-	wszech+moc+y,wszech+świat,wszech+obecn+a,wszech+obecn+e,wszech+obecn+y
-wy	derivational	32551	550	550	0	32499	0	0	500	V:520,N:87,U:5,J:1	V:487,N:63	V:32300,N:250,proper:1	11.82	1515	1	-	wy+d+a,wy+b+ij,wy+b+ić,wy+b+ił,wy+baw
-wz	derivational	804	14	14	0	804	0	0	13	V:13,U:1	V:14	V:804	10.88	51	0	stem	wz+b+ić,wz+b+ił,wz+móc,wz+b+iły,wz+d+ęte
-wś	derivational	47	1	1	0	47	0	0	1	U:1	V:1	V:47	11.96	0	1	stem	wś+ciec,wś+ciec+z,wś+ciec+ze,wś+ciec+zeń,wś+ciec+zmy
-z	derivational	24073	452	452	0	24007	0	58	394	V:425,N:76,U:8,J:4	V:381,N:68,J:3,U:2	V:23885,N:173,J:14,R:1	12.31	1024	1	suffix,ending	z+d+a,z+b+ić,z+b+yć,z+b+ył,z+baw
-za	derivational	36256	650	650	0	36199	1	69	582	V:605,N:107,J:16,U:12	V:564,N:72,J:14	V:35852,N:355,J:163,R:2	12.22	1716	1	stem	za+d+a,za+ćm,za+b+ij,za+b+ić,za+b+ił
-ze	derivational	2403	41	41	0	2403	0	0	39	V:41,N:1	V:41	V:2403	11.38	91	0	suffix,ending	ze+zn+a,ze+żr+ą,ze+br+ać,ze+br+ał,ze+chc+e
-zoo	derivational	9	1	1	0	9	0	0	1	N:1	N:1	N:9	12.56	0	1	stem	zoo+geograf+ia,zoo+geograf+ii,zoo+geograf+ij,zoo+geograf+io,zoo+geograf+ią
-ś	derivational	606	12	12	0	606	0	0	11	V:11,J:1,N:1	V:11,J:1	V:593,J:13	10.63	56	1	suffix	ś+c+iąć,ś+c+iął,ś+c+ięła,ś+cisk+a,ś+ciąg+a
-śród	derivational	18	3	3	0	18	0	0	3	N:3	N:3	N:18	11.00	0	1	-	śród+głos,śród+głos+u,śród+głos+y,śród+tułów,śród+głos+em
+morph	kind	total_words	unique_lemmas	deriv_lemmas	infl_words	propagated_words	adverb_words	compound_words	unique_next_morphs	deriv_source_pos	deriv_target_pos	word_pos_dist	avg_word_len	nkjp1m_words	nkjp1m_freq_sum	is_stage01_lemma	other_roles	examples
+a	derivational	37	4	4	0	36	0	0	4	J:4	J:4	J:37	10.92	2	2	1	suffix,ending	a+społeczn+e,a+sferyczn+ych,a+cykliczn+a,a+cykliczn+e,a+cykliczn+i
+aero	derivational	9	1	1	0	9	0	0	1	N:1	N:1	N:9	11.44	0	0	0	-	aero+statyk,aero+statyk+a,aero+statyk+i,aero+statyk+o,aero+statyk+ą
+anty	derivational	353	59	59	0	326	1	0	59	N:33,J:30	J:30,N:30	N:235,J:117,R:1	13.48	21	30	1	-	anty+koncepcj+i,anty+gen+y,anty+gen+ów,anty+bakteryjn+ym,anty+amerykańsk+iej
+archi	derivational	20	3	3	0	19	0	0	3	N:3	N:3	N:20	12.95	2	6	0	-	archi+diecezj+i,archi+katedr+ze,archi+katedr,archi+katedr+a,archi+katedr+o
+arcy	derivational	39	6	6	0	38	0	0	6	N:6	N:6	N:39	11.33	10	45	1	stem	arcy+biskup,arcy+biskup+a,arcy+dzieł+a,arcy+dzieł,arcy+dzieł+o
+auto	derivational	1	1	1	0	0	0	0	1	N:1	N:1	N:1	14.00	0	0	1	-	auto+strzykawka
+bez	derivational	568	54	54	0	566	2	0	54	J:39,N:18	J:38,N:16	J:454,N:118,R:2	11.72	75	161	1	stem	bez+względn+ej,bez+płatn+e,bez+płatn+ego,bez+względn+a,bez+względn+ą
+bio	derivational	55	6	6	0	55	0	0	6	N:6	N:6	N:55	10.15	1	2	0	-	bio+chem+ii,bio+gaz,bio+gaz+u,bio+gaz+y,bio+sfer
+centy	derivational	9	1	1	0	9	0	0	1	N:1	N:1	N:9	10.78	2	12	0	-	centy+metr+ów,centy+metr+y,centy+metr,centy+metr+a,centy+metr+em
+co	derivational	60	5	5	0	60	0	0	5	J:5	J:5	J:60	11.03	18	62	1	stem	co+dzienn+e,co+dzienn+ego,co+dzienn+ej,co+dzienn+ym,co+dzienn+ych
+cyber	derivational	9	3	3	0	8	0	0	3	N:3	N:3	N:9	13.22	0	0	0	-	cyber+atak,cyber+przemoc,cyber+przemoc+e,cyber+przemoc+y,cyber+przemoc+ą
+cztero	derivational	10	2	2	0	9	0	0	2	N:2	N:2	N:10	10.90	0	0	0	-	cztero+suw,cztero+suw+u,cztero+suw+y,cztero+suw+em,cztero+suw+ie
+czworo	derivational	18	2	2	0	18	0	0	2	N:2	N:2	N:18	10.94	1	1	0	-	czworo+kąt,czworo+bok,czworo+bok+i,czworo+bok+u,czworo+kąt+a
+de	derivational	58	9	9	0	55	0	0	9	N:9,V:3	N:9	N:58	12.69	3	4	1	stem	de+komunizacj+i,de+kolonizacj+i,de+komunizacj+ą,de+sorpcj+a,de+sorpcj+e
+decy	derivational	29	3	3	0	29	0	0	3	N:3	N:3	N:29	9.41	1	1	0	-	decy+bel+i,decy+bel,decy+bel+a,decy+bel+e,decy+bel+u
+deka	derivational	9	1	1	0	9	0	0	1	N:1	N:1	N:9	9.78	1	1	1	-	deka+gram+a,deka+gram,deka+gram+y,deka+gram+em,deka+gram+ie
+do	derivational	12206	195	195	0	12200	2	0	189	V:183,J:6,N:6,U:5	V:189,J:6	V:12143,J:61,R:2	11.13	497	1807	1	stem	do+st+ał,do+d+ać,do+st+ać,do+d+ał,do+prowadz+ić
+dwu	derivational	79	11	11	0	77	1	0	11	N:8,J:3	N:8,J:3	N:42,J:36,R:1	10.90	6	7	0	-	dwu+tygodnik+a,dwu+tlenek,dwu+partyjn+y,dwu+tygodnik+i,dwu+tygodnik+u
+dwój	derivational	7	1	1	0	7	0	0	1	N:1	N:1	N:7	12.86	0	0	0	stem	dwój+myślen+ia,dwój+myślen+ie,dwój+myślen+iu,dwój+myślen+iem,dwój+myślen+iom
+dys	derivational	28	3	3	0	28	0	0	3	N:3	N:3	N:28	11.00	2	3	1	stem	dys+komfort,dys+harmon+ia,dys+honor,dys+honor+u,dys+honor+y
+dziesięcio	derivational	12	1	1	0	12	0	0	1	J:1	J:1	J:12	19.83	0	0	0	-	dziesięcio+tysięczn+a,dziesięcio+tysięczn+e,dziesięcio+tysięczn+i,dziesięcio+tysięczn+o,dziesięcio+tysięczn+y
+eko	derivational	19	3	3	0	18	0	0	3	N:3	N:3	N:19	11.16	4	5	1	stem	eko+system,eko+system+u,eko+system+y,eko+system+ami,eko+polityk
+eks	derivational	11	2	2	0	11	0	0	2	N:2	N:2	N:11	7.36	0	0	1	stem	eks+mąż,eks+żon,eks+żon+a,eks+żon+o,eks+żon+y
+elektro	derivational	8	1	1	0	8	0	0	1	N:1	N:1	N:8	16.62	0	0	1	stem	elektro+narzędz+i,elektro+narzędz+ia,elektro+narzędz+ie,elektro+narzędz+iu,elektro+narzędz+iem
+foto	derivational	19	2	2	0	19	0	0	2	N:2	N:2	N:19	11.58	4	4	1	stem	foto+montaż,foto+montaż+e,foto+syntez+y,foto+montaż+em,foto+syntez
+geo	derivational	21	3	3	0	20	0	0	3	N:3	N:3	N:21	12.33	0	0	0	-	geo+klimat,geo+synklin,geo+synklin+a,geo+synklin+o,geo+synklin+y
+giga	derivational	10	2	2	0	9	0	0	2	N:2	N:2	N:10	9.70	1	0	1	-	giga+dżul,giga+bajt,giga+bajt+a,giga+bajt+y,giga+bajt+em
+hekto	derivational	19	2	2	0	19	0	0	2	N:2	N:2	N:19	11.79	3	3	0	-	hekto+litr+y,hekto+litr+ów,hekto+paskal+i,hekto+litr,hekto+litr+a
+hiper	derivational	10	3	3	0	9	0	0	3	N:3	N:3	N:10	11.00	0	0	0	-	hiper+sfera,hiper+łącz+a,hiper+łącz+e,hiper+łącz+u,hiper+łącz+y
+histo	derivational	10	1	1	0	10	0	10	1	N:1	N:1	N:10	14.50	0	0	0	-	histo+pat+o+log+ia,histo+pat+o+log+ie,histo+pat+o+log+ii,histo+pat+o+log+ij,histo+pat+o+log+io
+hydro	derivational	45	5	5	0	44	0	0	5	N:3,J:2	N:3,J:2	J:24,N:21	12.96	0	0	0	-	hydro+sera,hydro+sfer,hydro+sfer+a,hydro+sfer+o,hydro+sfer+y
+info	derivational	10	1	1	0	10	0	0	1	N:1	N:1	N:10	9.50	1	1	1	stem	info+lin+ię,info+lin+ia,info+lin+ie,info+lin+ii,info+lin+ij
+infra	derivational	12	1	1	0	12	0	0	1	J:1	J:1	J:12	13.83	0	0	0	-	infra+czerwon+a,infra+czerwon+e,infra+czerwon+i,infra+czerwon+o,infra+czerwon+y
+jedno	derivational	12	1	1	0	12	0	0	1	J:1	J:1	J:12	13.83	0	0	1	-	jedno+partyjn+a,jedno+partyjn+e,jedno+partyjn+i,jedno+partyjn+o,jedno+partyjn+y
+kilo	derivational	67	7	7	0	67	0	0	7	N:6,J:1	N:7	N:67	10.04	8	35	1	stem	kilo+gram+ów,kilo+gram,kilo+gram+a,kilo+bajt+y,kilo+gram+y
+ko	derivational	71	8	8	0	70	0	0	8	N:8,J:1	N:7,J:1	N:59,J:12	11.11	3	3	1	stem,suffix	ko+sinus,ko+sinus+a,ko+egzystencj+a,ko+enzym,ko+enzym+u
+kontr	derivational	65	8	8	0	64	0	0	8	N:8	N:8	N:65	15.00	5	9	1	stem	kontr+wywiad+u,kontr+propozycj+ę,kontr+wywiad,kontr+argument+ów,kontr+manifestacj+ę
+krio	derivational	20	2	2	0	20	0	0	2	N:2	N:2	N:20	10.50	0	0	0	-	krio+sfer,krio+sfer+a,krio+sfer+o,krio+sfer+y,krio+sfer+ą
+krypto	derivational	10	2	2	0	9	0	0	2	N:2	N:2	N:10	12.50	1	1	0	-	krypto+graf+ii,krypto+graf+ia,krypto+graf+ij,krypto+graf+io,krypto+graf+ią
+ksero	derivational	8	1	1	0	8	0	0	1	N:1	N:1	N:8	13.62	0	0	1	-	ksero+kopi+ark+a,ksero+kopi+ark+i,ksero+kopi+ark+o,ksero+kopi+ark+ą,ksero+kopi+ark+ę
+makro	derivational	32	6	6	0	29	0	0	6	N:6	N:6	N:32	11.97	0	0	1	-	makro+faun,makro+glej,makro+faun+a,makro+faun+o,makro+faun+y
+mano	derivational	11	1	1	0	11	0	0	1	N:1	N:1	N:11	9.82	0	0	0	-	mano+metr,mano+metr+a,mano+metr+u,mano+metr+y,mano+metr+em
+mega	derivational	40	5	5	0	39	0	0	5	N:5	N:5	N:40	9.35	3	4	1	stem	mega+bajt+ów,mega+bajt+y,mega+wat+ów,mega+ton,mega+wat
+mili	derivational	39	5	5	0	38	0	0	5	N:5	N:5	N:39	10.23	5	8	0	-	mili+litr+ze,mili+litr+ów,mili+metr+ów,mili+metr,mili+litr+a
+mini	derivational	18	2	2	0	18	0	0	2	N:2	N:2	N:18	13.44	1	1	1	stem	mini+spódniczk+a,mini+fontann,mini+fontann+a,mini+fontann+o,mini+fontann+y
+między	derivational	76	7	7	0	76	0	0	7	J:5,N:2	J:5,N:2	J:59,N:17	14.99	16	192	1	stem	między+narodow+ej,między+narodow+ych,między+narodow+e,między+narodow+ego,między+narodow+ym
+mono	derivational	21	3	3	0	21	0	0	3	N:3	N:3	N:21	10.67	2	2	1	-	mono+teizm,mono+part+ią,mono+part+ia,mono+part+ie,mono+part+ii
+na	derivational	15681	257	257	0	15665	0	0	240	V:241,N:40,U:8	V:235,N:22,U:2	V:15574,N:107	11.25	523	1962	1	suffix	na+leż+y,na+pis+ał,na+leż+ało,na+leż+ą,na+pis+ać
+nad	derivational	3177	101	101	0	3158	1	0	99	V:41,J:34,N:27,R:1	V:41,J:32,N:26,R:2	V:2763,J:281,N:130,R:3	11.98	74	131	1	stem	nad+chodz+i,nad+zwyczaj,nad+chodz+ących,nad+wag+ę,nad+używ+ać
+nade	derivational	71	1	1	0	71	0	0	1	U:1	V:1	V:71	11.37	7	11	0	-	nade+sł+ali,nade+sł+anych,nade+sł+ana,nade+sł+ane,nade+sł+ano
+naj	both	11314	2053	2	11312	0	0	44	1581	J:1,R:1	J:1,R:1	J:10188,R:1126,N:617	15.91	323	1322	1	stem	naj+bardz+iej,naj+pierw,naj+ważn+iejsze,naj+ważn+iejszych,naj+wyraźn+iej
+nano	derivational	21	3	3	0	20	0	0	3	N:3	N:3	N:21	10.86	1	1	0	-	nano+metr+ów,nano+metr,nano+metr+a,nano+metr+y,nano+metr+em
+neo	derivational	96	15	15	0	90	0	0	14	N:15,J:1	N:15	N:96	13.36	2	2	1	stem	neo+gotyk+u,neo+prezbiter,neo+gotyk,neo+gotyk+i,neo+heptan
+neuro	derivational	5	1	1	0	5	0	0	1	N:1	N:1	N:5	15.80	0	0	0	-	neuro+cybernetyk,neuro+cybernetyk+a,neuro+cybernetyk+o,neuro+cybernetyk+ą,neuro+cybernetyk+ę
+niby	derivational	39	7	7	0	37	0	0	7	N:7	N:7	N:39	10.10	0	0	1	stem	niby+lis,niby+błon,niby+liść,niby+błon+a,niby+błon+o
+nie	both	530364	28731	393	526000	4309	108	260	22386	J:308,N:92,R:13,V:3	J:294,N:84,R:13,V:3	V:526029,J:3935,N:479,R:139	14.97	894	2338	1	ending	nie+wiel+e,nie+raz,nie+możliw+e,nie+zbędn+e,nie+zbyt
+non	derivational	1	1	1	0	0	0	0	1	N:1	N:1	N:1	8.00	0	0	1	stem	non+teizm
+o	derivational	13482	242	242	0	13465	0	0	227	V:214,N:58,U:4,J:1	V:208,N:34	V:13284,N:244,R:1	10.59	608	3880	1	interfix,suffix,ending	o+raz,o+powiad+a,o+trzym+ał,o+świadcz+ył,o+cen+y
+ob	derivational	6640	99	99	0	6636	0	0	94	V:95,N:7,U:4	V:99	V:6640	10.97	144	320	1	stem,suffix	ob+j+ął,ob+chodz+i,ob+j+ęte,ob+j+ąć,ob+raz+ić
+obe	derivational	301	7	7	0	300	0	0	7	V:7	V:7	V:301	10.60	9	10	0	-	obe+rw+ał,obe+rw+ać,obe+rw+ie,obe+drz+eć,obe+rw+ało
+obu	derivational	25	2	2	0	25	1	0	2	J:2	J:2	J:24,R:1	11.76	0	0	0	stem	obu+ręczn+a,obu+ręczn+e,obu+ręczn+i,obu+ręczn+o,obu+ręczn+y
+od	derivational	13790	229	229	0	13779	0	0	217	V:200,N:38,U:7,J:5	V:200,N:24,J:5	V:13556,N:141,J:93	11.55	593	2368	1	stem	od+powiad+a,od+b+ędzie,od+powiedz+iał,od+b+yła,od+by+w+a
+ode	derivational	919	15	15	0	919	0	0	15	V:15,N:1	V:15	V:919	10.96	51	192	0	-	ode+zw+ał,ode+br+ać,ode+br+ał,ode+zw+ała,ode+br+ali
+około	derivational	48	5	5	0	47	0	0	5	J:5	J:5	J:48	14.52	1	2	1	-	około+biegunow+ych,około+ustny,około+porodow+a,około+porodow+e,około+porodow+i
+para	derivational	11	3	3	0	10	0	0	3	N:3	N:3	N:11	13.18	0	0	1	-	para+orgazm,para+podium,para+dokument,para+dokument+u,para+dokument+y
+penta	derivational	1	1	1	0	0	0	0	1	N:1	N:1	N:1	11.00	0	0	0	-	penta+tlenek
+piro	derivational	5	1	1	0	5	0	0	1	N:1	N:1	N:5	11.80	0	0	0	-	piro+technik,piro+technik+a,piro+technik+o,piro+technik+ą,piro+technik+ę
+pięcio	derivational	19	2	2	0	19	0	0	2	N:2	N:2	N:19	11.21	0	0	0	-	pięcio+kąt,pięcio+kąt+a,pięcio+kąt+y,pięcio+kąt+em,pięcio+kąt+om
+pneumo	derivational	10	1	1	0	10	0	0	1	N:1	N:1	N:10	11.90	0	0	0	-	pneumo+graf,pneumo+graf+u,pneumo+graf+y,pneumo+graf+em,pneumo+graf+ie
+po	derivational	29770	588	588	0	29715	6	69	538	V:475,N:102,J:62,U:14	V:453,N:74,J:59,U:4	V:28784,J:579,N:465,R:6,U:4,proper:1	11.70	1572	9292	1	stem	po+wiedz+iał,po+nad,po+wiedz+ieć,po+wiedz+iała,po+przez
+pod	derivational	8725	238	238	0	8669	2	0	225	V:127,J:63,N:57,U:3	V:127,J:61,N:50	V:8179,N:304,J:251,R:2	12.27	349	1469	1	stem	pod+czas,pod+nieś+ć,pod+j+ął,pod+j+ąć,pod+pis+ał
+pode	derivational	675	12	12	0	675	0	0	12	V:11,U:1	V:12	V:675	12.05	9	17	0	-	pode+rw+ał,pode+rw+ała,pode+rw+ać,pode+sł+ać,pode+sł+ał
+poli	derivational	39	4	4	0	39	0	0	4	N:4	N:4	N:39	12.10	1	2	0	-	poli+teizm,poli+amid,poli+amid+u,poli+amid+y,poli+amid+em
+ponad	derivational	49	4	4	0	49	1	0	4	J:4	J:4	J:48,R:1	14.82	3	3	1	-	ponad+partyjn+ym,ponad+dźwiękow+ym,ponad+przeciętn+ymi,ponad+partyjn+a,ponad+partyjn+e
+post	derivational	22	4	4	0	20	0	0	4	N:4	N:4	N:22	13.68	0	0	1	stem	post+fiks,post+fiks+u,post+fiks+y,post+fiks+em,post+fiks+ie
+poza	derivational	84	8	8	0	83	0	0	8	J:8	J:8	J:84	12.80	10	20	1	-	poza+rządow+ych,poza+rządow+ymi,poza+rządow+e,poza+szkoln+ego,poza+lekcyjn+ych
+pra	derivational	213	29	29	0	210	0	12	28	N:23,J:6	N:23,J:6	N:164,J:49	10.63	13	14	0	stem	pra+dziad+a,pra+wnuk,pra+dawn+e,pra+star+e,pra+star+y
+pre	derivational	20	3	3	0	19	0	0	3	N:3	N:3	N:20	10.25	1	1	0	-	pre+histor+ia,pre+fiks,pre+fiks+u,pre+fiks+y,pre+fiks+em
+pro	derivational	66	22	22	0	48	0	0	22	J:22	J:22	J:66	13.55	0	0	1	stem	pro+czeski,pro+azerski,pro+serbski,pro+indyjski,pro+rosyjsk+a
+prze	derivational	18855	330	330	0	18824	1	0	307	V:285,N:52,J:15,U:9,R:8	V:276,N:33,J:13,R:8,U:1	V:18464,J:231,N:166,R:9	13.57	868	2732	1	-	prze+kon+ać,prze+st+ał,prze+kaz+ał,prze+znacz+one,prze+prowadz+ić
+przeciw	derivational	343	17	17	0	338	0	0	16	J:8,N:6,V:3	J:8,N:6,V:3	V:243,J:60,N:40	16.87	20	39	1	stem	przeciw+staw+ić,przeciw+ciał,przeciw+dział+ać,przeciw+staw+iają,przeciw+ciał+a
+przed	derivational	647	60	60	0	627	1	0	60	J:42,N:15,V:4	J:42,N:14,V:4	J:314,V:250,N:82,R:1	14.29	92	406	1	stem	przed+staw+ia,przed+staw+ił,przed+staw+ić,przed+staw+iony,przed+staw+ionego
+przy	derivational	12907	237	237	0	12889	1	12	221	V:194,N:32,J:28,U:4	V:192,J:27,N:18	V:12537,J:275,N:94,R:1	13.31	533	2043	1	-	przy+j+ął,przy+zn+ał,przy+jech+ał,przy+j+ąć,przy+chodz+i
+pseudo	derivational	18	10	10	0	9	0	0	10	N:10	N:10	N:18	12.56	1	1	1	-	pseudo+nauk+i,pseudo+nauk,pseudo+nauk+a,pseudo+nauk+o,pseudo+nauk+ą
+psycho	derivational	34	4	4	0	34	0	0	4	N:4	N:4	N:34	13.50	2	2	0	-	psycho+analiz+y,psycho+analiz+ą,psycho+fizyk,psycho+analiz,psycho+fizyk+a
+pół	derivational	370	52	52	0	357	2	0	49	N:41,J:16	N:36,J:16	N:205,J:163,R:2	10.33	24	93	1	stem	pół+noc+n+ej,pół+noc+n+o,pół+noc+n+y,pół+noc+n+ą,pół+noc+n+a
+re	derivational	221	21	21	0	218	0	0	21	N:20,V:3	N:20,V:1	N:151,V:70	13.79	21	71	1	-	re+strukturyzacj+i,re+prywatyzacj+i,re+konstrukcj+i,re+strukturyzacj+ę,re+negocjacj+i
+roz	derivational	13810	231	231	0	13800	0	0	214	V:210,N:36,U:6,J:2	V:210,N:21	V:13673,N:137	12.42	477	1839	1	stem	roz+um+iem,roz+mow+y,roz+pocz+ął,roz+maw+iać,roz+mow+ę
+roze	derivational	677	12	12	0	677	0	0	12	V:11,U:1	V:12	V:677	11.66	31	62	0	-	roze+gr+ał,roze+br+ać,roze+br+ał,roze+gr+ali,roze+gr+ała
+s	derivational	17681	315	315	0	17647	0	0	273	V:297,N:61,U:3,J:1	V:267,N:48	V:17503,N:178	12.07	800	3085	1	stem,suffix,ending	s+twierdz+ił,s+pokój,s+potk+ał,s+pośród,s+trac+ił
+sfigmo	derivational	19	2	2	0	19	0	0	2	N:2	N:2	N:19	14.00	0	0	0	-	sfigmo+graf,sfigmo+graf+u,sfigmo+graf+y,sfigmo+graf+em,sfigmo+graf+om
+socjo	derivational	9	1	1	0	9	0	0	1	N:1	N:1	N:9	16.44	0	0	0	-	socjo+lingwistyk,socjo+lingwistyk+a,socjo+lingwistyk+i,socjo+lingwistyk+o,socjo+lingwistyk+ą
+stu	derivational	24	2	2	0	24	0	0	2	J:2	J:2	J:24	12.83	0	0	1	-	stu+hektarow+a,stu+hektarow+e,stu+hektarow+i,stu+hektarow+o,stu+hektarow+y
+sub	derivational	48	5	5	0	48	0	0	4	N:5	N:5	N:48	11.98	4	4	1	stem	sub+kultur,sub+kultur+y,sub+kultur+ą,sub+kontynent,sub+tropik
+super	derivational	71	10	10	0	68	0	0	10	N:10	N:10	N:71	13.17	7	12	1	stem	super+market+ów,super+market+u,super+market+y,super+mocarstw+em,super+mocarstw
+sześcio	derivational	18	2	2	0	18	0	0	2	N:2	N:2	N:18	11.94	0	0	0	-	sześcio+kąt,sześcio+pak,sześcio+kąt+a,sześcio+kąt+y,sześcio+pak+i
+tele	derivational	64	7	7	0	64	0	0	7	N:7	N:7	N:64	12.25	4	5	1	stem	tele+widz+ów,tele+widz+em,tele+turniej,tele+widz+owie,tele+widz
+tera	derivational	9	1	1	0	9	0	0	1	N:1	N:1	N:9	9.89	0	0	1	-	tera+bajt,tera+bajt+a,tera+bajt+y,tera+bajt+em,tera+bajt+om
+trans	derivational	48	4	4	0	48	0	0	4	J:4,N:1	J:4	J:48	15.83	0	0	1	stem	trans+jordańsk+a,trans+jordańsk+i,trans+jordańsk+o,trans+jordańsk+u,trans+jordańsk+ą
+trój	derivational	29	6	6	0	27	0	0	6	N:6	N:6	N:29	9.69	5	10	0	stem	trój+miast+a,trój+kąt,trój+kąt+a,trój+kąt+em,trój+miast+o
+u	derivational	16551	299	299	0	16527	0	76	269	V:280,N:49,U:7	V:262,N:37,U:2	V:16406,N:145,R:7	10.55	907	3615	1	ending	u+wag+ę,u+wag+i,u+rząd,u+zn+ał,u+słysz+ał
+w	derivational	8187	143	143	0	8181	0	0	129	V:120,N:26,U:5,J:4	V:123,N:17,J:5	V:8053,N:111,J:23	10.15	422	1509	1	stem,suffix	w+spóln+ego,w+chodz+i,w+spóln+e,w+st+ał,w+nos+i
+we	derivational	8	1	1	0	8	0	0	1	U:1	V:1	V:8	8.00	0	0	1	-	we+drz+e,we+drz+eć,we+drz+yj,we+drz+emy,we+drz+esz
+wes	derivational	66	2	2	0	66	0	0	2	V:2	V:2	V:66	11.89	5	38	1	stem	wes+tchn+ął,wes+tchn+ęła,wes+prz+eć,wes+prz+e,wes+tchn+ąwszy
+wez	derivational	49	1	1	0	49	0	0	1	V:1	V:1	V:49	10.41	2	3	0	-	wez+br+ania,wez+br+ała,wez+br+ać,wez+br+ał,wez+br+ań
+wice	derivational	81	9	9	0	81	0	0	9	N:9	N:9	N:81	13.88	24	170	1	-	wice+minister,wice+prezes,wice+premier,wice+prezydent,wice+premier+a
+wielo	derivational	57	6	6	0	56	0	0	6	J:4,N:2	J:4,N:2	J:47,N:10	13.33	2	2	0	-	wielo+kąt+ów,wielo+partyjn+ego,wielo+kąt,wielo+ząb,wielo+kąt+a
+ws	derivational	455	9	9	0	454	0	0	9	V:9,N:1	V:9	V:455	11.56	49	278	0	stem	ws+trzym+ał,ws+kaz+ał,ws+trzym+ało,ws+pomn+iał,ws+pomn+iany
+współ	derivational	877	31	31	0	874	0	0	28	N:18,V:14,J:4	N:16,V:12,J:3	V:722,N:119,J:36	15.12	50	211	0	-	współ+prac+y,współ+prac+ę,współ+prac+a,współ+prac+ow+ał,współ+prac+ow+ać
+wszech	derivational	72	8	8	0	71	0	0	7	N:5,J:4	J:4,N:4	N:48,J:36	12.42	13	37	0	-	wszech+świat+a,wszech+świat,wszech+mogąc+ym,wszech+obecn+a,wszech+obecn+y
+wy	derivational	32550	549	549	0	32499	0	0	499	V:520,N:86,U:5,J:1	V:487,N:62	V:32300,N:249,proper:1	11.82	1515	4928	1	-	wy+starcz+y,wy+nos+i,wy+da+w+ało,wy+chodz+i,wy+d+ał
+wz	derivational	804	14	14	0	804	0	0	13	V:13,U:1	V:14	V:804	10.88	51	142	0	stem	wz+rusz+ył,wz+budz+iła,wz+rusz+yła,wz+budz+ić,wz+nieś+ć
+wś	derivational	47	1	1	0	47	0	0	1	U:1	V:1	V:47	11.96	0	0	1	stem	wś+ciec,wś+ciec+z,wś+ciec+ze,wś+ciec+zeń,wś+ciec+zmy
+z	derivational	24073	452	452	0	24007	0	58	394	V:425,N:76,U:8,J:4	V:381,N:68,J:3,U:2	V:23885,N:173,J:14,R:1	12.31	1024	6450	1	suffix,ending	z+ost+ał,z+ost+ała,z+rob+ić,z+ost+ały,z+ost+ało
+za	derivational	36256	650	650	0	36199	1	69	582	V:605,N:107,J:16,U:12	V:564,N:72,J:14	V:35852,N:355,J:163,R:2	12.22	1716	6454	1	stem	za+raz,za+tem,za+kres+ie,za+leż+y,za+pyt+ał
+ze	derivational	2403	41	41	0	2403	0	0	39	V:41,N:1	V:41	V:2403	11.38	91	301	0	ending	ze+chc+e,ze+br+anych,ze+rw+ał,ze+br+ał,ze+br+ali
+zoo	derivational	9	1	1	0	9	0	0	1	N:1	N:1	N:9	12.56	0	0	1	stem	zoo+geograf+ia,zoo+geograf+ii,zoo+geograf+ij,zoo+geograf+io,zoo+geograf+ią
+ś	derivational	606	12	12	0	606	0	0	11	V:11,J:1,N:1	V:11,J:1	V:593,J:13	10.63	56	146	1	suffix,clitic	ś+wiadom+y,ś+ciąg+n+ąć,ś+wiadom+e,ś+ciąg+n+ął,ś+ciąg+a
+śród	derivational	18	3	3	0	18	0	0	3	N:3	N:3	N:18	11.00	0	0	1	stem	śród+głos,śród+głos+u,śród+głos+y,śród+tułów,śród+głos+em

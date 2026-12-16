@@ -64,33 +64,47 @@ def _setup_fixture_stages(tmp_path: Path) -> Stage04Options:
     _write_tsv(
         s2 / "inflections.tsv",
         "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
-        "in_nkjp1m\tsource_count",
+        "in_nkjp1m\tsource_count\tnkjp1m_freq\ttags",
         [
-            "abak\tabaka\t0\t1\t1\t0\t2",
-            "abs-em\tabs\t0\t1\t1\t1\t3",
-            "anarchokapitalizmu\tanarchokapitalizm\t0\t1\t1\t0\t2",
-            "bezczynności\tbezczynność\t0\t1\t1\t1\t3",
-            "domowego\tdomowy\t0\t1\t1\t1\t3",
-            "niebezdomnego\tbezdomny\t0\t1\t1\t1\t3",
-            "słownikami\tsłownik\t0\t1\t1\t1\t3",
+            "abak\tabaka\t0\t1\t1\t0\t2\t0\tsubst:pl:gen:f",
+            "abs-em\tabs\t0\t1\t1\t1\t3\t3\tsubst:sg:inst:m3",
+            (
+                "anarchokapitalizmu\tanarchokapitalizm\t0\t1\t1\t0\t2\t0\t"
+                "subst:sg:gen:m3"
+            ),
+            "bezczynności\tbezczynność\t0\t1\t1\t1\t3\t7\tsubst:sg:gen:f",
+            "czytałabym\tczytać\t0\t1\t1\t1\t3\t42\tcond:sg:f:imperf:pri",
+            "domowego\tdomowy\t0\t1\t1\t1\t3\t12\tadj:sg:gen:m1:pos",
+            "niebezdomnego\tbezdomny\t0\t1\t1\t1\t3\t2\tadj:sg:gen:m1:pos",
+            "słownikami\tsłownik\t0\t1\t1\t1\t3\t5\tsubst:pl:inst:m3",
+        ],
+    )
+    _write_tsv(
+        s2 / "proper_name_inflections.tsv",
+        "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
+        "in_nkjp1m\tsource_count\tnkjp1m_freq\ttags",
+        [
+            "warszawy\twarszawa\t0\t1\t1\t1\t3\t19\tsubst:sg:gen:f",
         ],
     )
     _write_tsv(
         s2 / "identity_forms.tsv",
         "word\tin_metamorphosis\tin_sgjp\tin_polimorf\tin_nkjp1m\t"
-        "source_count\tpos",
+        "source_count\tpos\tnkjp1m_freq\ttags",
         [
-            "abak\t0\t1\t1\t0\t2\tN",
-            "abaka\t0\t1\t1\t0\t2\tN",
-            "abs\t0\t1\t1\t1\t3\tN",
-            "aczkolwiek\t0\t1\t1\t1\t3\t",
-            "anarchokapitalizm\t0\t1\t1\t0\t2\tN",
-            "bezczynność\t0\t1\t1\t1\t3\tN",
-            "bezdomny\t0\t1\t1\t1\t3\tJ",
-            "domowy\t0\t1\t1\t1\t3\tJ",
-            "niebezdomnie\t0\t1\t1\t0\t2\tR",
-            "słownik\t0\t1\t1\t1\t3\tN",
-            "szybko\t0\t1\t1\t1\t3\tR",
+            "abak\t0\t1\t1\t0\t2\tN\t0\tsubst:sg:nom:m3",
+            "abaka\t0\t1\t1\t0\t2\tN\t0\tsubst:sg:nom:f",
+            "abs\t0\t1\t1\t1\t3\tN\t1\tsubst:sg:nom:m3",
+            "aczkolwiek\t0\t1\t1\t1\t3\t\t9\tconj",
+            "anarchokapitalizm\t0\t1\t1\t0\t2\tN\t0\tsubst:sg:nom:m3",
+            "bezczynność\t0\t1\t1\t1\t3\tN\t4\tsubst:sg:nom:f",
+            "bezdomny\t0\t1\t1\t1\t3\tJ\t6\tadj:sg:nom:m1:pos",
+            "czytać\t0\t1\t1\t1\t3\tV\t11\tinf:imperf",
+            "domowy\t0\t1\t1\t1\t3\tJ\t8\tadj:sg:nom:m1:pos",
+            "niebezdomnie\t0\t1\t1\t0\t2\tR\t0\tadv:pos",
+            "słownik\t0\t1\t1\t1\t3\tN\t10\tsubst:sg:nom:m3",
+            "szybko\t0\t1\t1\t1\t3\tR\t25\tadv:pos",
+            "warszawa\t0\t1\t1\t1\t3\tproper\t30\tsubst:sg:nom:f",
         ],
     )
     _write_tsv(
@@ -155,19 +169,30 @@ def _setup_fixture_stages(tmp_path: Path) -> Stage04Options:
     )
     _write_tsv(
         s3c / "inflection_segmentations.tsv",
-        "word\tbase_lemma\tprefix\tstem\tseparator\tending\tmorphs",
+        "word\tbase_lemma\tprefix\tstem\tseparator\tending\tclitics\tmorphs",
         [
-            "abak\tabak\t\tabak\t\t\tabak",
-            "abak\tabaka\t\tabak\t\t\tabak",
-            "abs-em\tabs\t\tabs\t-\tem\tabs+-+em",
+            "abak\tabak\t\tabak\t\t\t\tabak",
+            "abak\tabaka\t\tabak\t\t\t\tabak",
+            "abs-em\tabs\t\tabs\t-\tem\t\tabs+-+em",
             (
                 "anarchokapitalizmu\tanarchokapitalizm\t\t"
-                "anarchokapitalizm\t\tu\tanarchokapitalizm+u"
+                "anarchokapitalizm\t\tu\t\tanarchokapitalizm+u"
             ),
-            "bezczynności\tbezczynność\t\tbezczynnośc\t\ti\tbezczynnośc+i",
-            "domowego\tdomowy\t\tdomow\t\tego\tdomow+ego",
-            ("niebezdomnego\tbezdomny\tnie\tbezdomn\t\tego\tnie+bezdomn+ego"),
-            "słownikami\tsłownik\t\tsłownik\t\tami\tsłownik+ami",
+            "bezczynności\tbezczynność\t\tbezczynnośc\t\ti\t\tbezczynnośc+i",
+            "czytałabym\tczytać\t\tczyt\t\tała\tby+m\tczyt+ała+by+m",
+            "domowego\tdomowy\t\tdomow\t\tego\t\tdomow+ego",
+            (
+                "niebezdomnego\tbezdomny\tnie\tbezdomn\t\tego\t\tnie+bezdomn+ego"
+            ),
+            "słownikami\tsłownik\t\tsłownik\t\tami\t\tsłownik+ami",
+        ],
+    )
+    _write_tsv(
+        s3c / "proper_inflection_segmentations.tsv",
+        "word\tbase_lemma\tprefix\tstem\tseparator\tending\tclitics\tmorphs",
+        [
+            "warszawa\twarszawa\t\twarszaw\t\ta\t\twarszaw+a",
+            "warszawy\twarszawa\t\twarszaw\t\ty\t\twarszaw+y",
         ],
     )
     _write_tsv(
@@ -352,8 +377,46 @@ def test_stage04_morph_inventory_tables(tmp_path: Path) -> None:
     assert roles[("o",)]["roles"] == "interfix,suffix"
     assert roles[("o",)]["interfix_words"] == "3"
     assert roles[("o",)]["suffix_words"] == "1"
+    assert roles[("o",)]["clitic_words"] == "0"
 
     summary = yaml.safe_load(result.summary_path.read_text(encoding="utf-8"))
     assert summary["stage"] == "04_morphs"
     assert summary["pipeline_coverage"]["supported_word_rows"] == len(words)
     assert summary["morph_inventory"]["interfixes"]["morphs"] == ["o"]
+
+
+def test_stage04_clitics_proper_names_and_nkjp_freq(tmp_path: Path) -> None:
+    """Verify clitics, proper names, tags, and NKJP1M frequencies."""
+    opts = _setup_fixture_stages(tmp_path)
+    result = build_stage04(opts)
+
+    words = _read_by_key(result.word_morphs_path, key_cols=2)
+    separators = _read_by_key(result.separators_path)
+    clitics = _read_by_key(result.clitics_path)
+    endings = _read_by_key(result.endings_path)
+
+    assert words[("abs-em", "abs")]["nkjp1m_freq"] == "3"
+    assert words[("abs-em", "abs")]["tags"] == "subst:sg:inst:m3"
+    assert words[("czytałabym", "czytać")]["morphs"] == "czyt+ała+by+m"
+    assert (
+        words[("czytałabym", "czytać")]["morph_types"]
+        == "stem+ending+clitic+clitic"
+    )
+    assert words[("czytałabym", "czytać")]["nkjp1m_freq"] == "42"
+    assert words[("czytałabym", "czytać")]["tags"] == "cond:sg:f:imperf:pri"
+
+    assert words[("warszawy", "warszawa")]["morphs"] == "warszaw+y"
+    assert (
+        words[("warszawy", "warszawa")]["analysis_source"]
+        == "03c_proper_inflection"
+    )
+    assert words[("warszawy", "warszawa")]["pos"] == "proper"
+    assert words[("warszawy", "warszawa")]["nkjp1m_freq"] == "19"
+
+    assert separators[("-",)]["nkjp1m_freq_sum"] == "3"
+    assert clitics[("by",)]["total_words"] == "1"
+    assert clitics[("by",)]["gram_classes"] == "cond:1"
+    assert clitics[("by",)]["nkjp1m_freq_sum"] == "42"
+    assert clitics[("m",)]["unique_endings"] == "1"
+    assert endings[("ego",)]["gram_classes"] == "adj:2"
+    assert endings[("ego",)]["nkjp1m_freq_sum"] == "14"

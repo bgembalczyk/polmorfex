@@ -3,21 +3,23 @@
 Reads strictly backward from active (non-``deferred/``,
 non-``linguistic/``) outputs of Stages 01, 02, 03a, 03b, and 03c:
 - ``01_base_lemmas/lemmas.tsv``
-- ``02_word_relations/{inflections,identity_forms,derivations,
-  ambiguous}.tsv``
+- ``02_word_relations/{inflections,proper_name_inflections,
+  identity_forms,derivations,ambiguous}.tsv``
 - ``03a_segmentations/{prefix_segmentations,suffix_segmentations,
-  no_cut}.tsv``
+  prefix_suffix_segmentations,no_cut}.tsv``
 - ``03b_words/compounds_o.tsv``
-- ``03c_inflections/{inflection_segmentations,adverb_segmentations,
+- ``03c_inflections/{inflection_segmentations,
+  proper_inflection_segmentations,adverb_segmentations,
   uninflected_words}.tsv``
 
 Produces:
 - ``word_morphs.tsv`` (+ deterministic ``sample_word_morphs.tsv``):
   unified typed morph decompositions for every supported word across
-  Stages 03a, 03b, and 03c.
+  Stages 03a, 03b, and 03c, with NKJP1M frequencies and full tags.
 - ``prefixes.tsv``, ``suffixes.tsv``, ``interfixes.tsv``,
-  ``endings.tsv``, ``stems.tsv`` (+ ``sample_stems.tsv``), and
-  ``morph_roles.tsv``: rich per-morph-type metadata tables.
+  ``separators.tsv``, ``clitics.tsv``, ``endings.tsv``, ``stems.tsv``
+  (+ ``sample_stems.tsv``), and ``morph_roles.tsv``: rich
+  per-morph-type metadata tables.
 - ``SUMMARY.yaml``: cross-stage coverage, morph inventory statistics,
   and SHA-256 hashes of all Stage 04 artifacts.
 """
@@ -80,7 +82,14 @@ WORD_MORPHS_COLUMNS = [
     "is_citation_form",
     "pos",
     "sources",
+    "nkjp1m_freq",
+    "tags",
 ]
+
+type _IdentityMeta = tuple[int, str, int, str]
+type _InflMeta = tuple[int, int, str]
+_EMPTY_ID: _IdentityMeta = (0, "", 0, "")
+_EMPTY_INFL: _InflMeta = (0, 0, "")
 
 
 @dataclass(frozen=True, slots=True)
@@ -106,6 +115,7 @@ class Stage04Result:
     suffixes_path: Path
     interfixes_path: Path
     separators_path: Path
+    clitics_path: Path
     endings_path: Path
     stems_path: Path
     morph_roles_path: Path
@@ -117,6 +127,7 @@ class Stage04Result:
     suffixes: int
     interfixes: int
     separators: int
+    clitics: int
     endings: int
     stems: int
     multi_role_morphs: int
@@ -126,7 +137,7 @@ class Stage04Result:
 @dataclass(slots=True)
 class _UpstreamContext:
     stage01_masks: dict[str, int]
-    identity_meta: dict[str, tuple[int, str]]
+    identity_meta: dict[str, _IdentityMeta]
     deriv_sources: dict[str, int]
     deriv_pos: DerivPosIndex
     word_target_pos: dict[str, str]
@@ -162,13 +173,23 @@ def _load_stage01_masks(stage01_dir: Path) -> dict[str, int]:
     return masks
 
 
-def _load_identity_meta(stage02_dir: Path) -> dict[str, tuple[int, str]]:
+def _tsv_header(path: Path) -> set[str]:
+    with path.open("r", encoding="utf-8") as handle:
+        first = handle.readline().rstrip("\r\n")
+    return set(first.split("\t")) if first else set()
+
+
+def _clean_tags(raw: str) -> str:
+    return "" if not raw or raw == EMPTY_CELL else raw
+
+
+def _load_identity_meta(stage02_dir: Path) -> dict[str, _IdentityMeta]:
     path = stage02_dir / "identity_forms.tsv"
     if not path.is_file():
         return {}
-    meta: dict[str, tuple[int, str]] = {}
-    for row in read_columns(
-        path,
+    header = _tsv_header(path)
+    has_rich = {"nkjp1m_freq", "tags"} <= header
+    columns: tuple[str, ...] = (
         (
             "word",
             "in_metamorphosis",
@@ -176,15 +197,30 @@ def _load_identity_meta(stage02_dir: Path) -> dict[str, tuple[int, str]]:
             "in_polimorf",
             "in_nkjp1m",
             "pos",
-        ),
-    ):
+            "nkjp1m_freq",
+            "tags",
+        )
+        if has_rich
+        else (
+            "word",
+            "in_metamorphosis",
+            "in_sgjp",
+            "in_polimorf",
+            "in_nkjp1m",
+            "pos",
+        )
+    )
+    meta: dict[str, _IdentityMeta] = {}
+    for row in read_columns(path, columns):
         mask = source_mask_from_flags(
             metamorphosis=row[1],
             sgjp=row[2],
             polimorf=row[3],
             nkjp1m=row[4],
         )
-        meta[row[0]] = (mask, row[5])
+        freq = int(row[6]) if has_rich and row[6] else 0
+        tags = _clean_tags(row[7]) if has_rich else ""
+        meta[row[0]] = (mask, row[5], freq, tags)
     return meta
 
 
@@ -330,6 +366,7 @@ def _find_seen_03ab_in_03c(
         return seen
     for filename in (
         "inflection_segmentations.tsv",
+        "proper_inflection_segmentations.tsv",
         "adverb_segmentations.tsv",
         "uninflected_words.tsv",
     ):
@@ -342,14 +379,14 @@ def _find_seen_03ab_in_03c(
     return seen
 
 
-def _iter_stage02_infl_masks(
-    stage02_dir: Path,
-) -> Iterator[tuple[tuple[str, str], int]]:
-    path = stage02_dir / "inflections.tsv"
+def _iter_stage02_infl_meta(
+    path: Path,
+) -> Iterator[tuple[tuple[str, str], _InflMeta]]:
     if not path.is_file():
         return
-    for row in read_columns(
-        path,
+    header = _tsv_header(path)
+    has_rich = {"nkjp1m_freq", "tags"} <= header
+    columns: tuple[str, ...] = (
         (
             "word",
             "base_lemma",
@@ -357,17 +394,29 @@ def _iter_stage02_infl_masks(
             "in_sgjp",
             "in_polimorf",
             "in_nkjp1m",
-        ),
-    ):
-        yield (
-            (row[0], row[1]),
-            source_mask_from_flags(
-                metamorphosis=row[2],
-                sgjp=row[3],
-                polimorf=row[4],
-                nkjp1m=row[5],
-            ),
+            "nkjp1m_freq",
+            "tags",
         )
+        if has_rich
+        else (
+            "word",
+            "base_lemma",
+            "in_metamorphosis",
+            "in_sgjp",
+            "in_polimorf",
+            "in_nkjp1m",
+        )
+    )
+    for row in read_columns(path, columns):
+        mask = source_mask_from_flags(
+            metamorphosis=row[2],
+            sgjp=row[3],
+            polimorf=row[4],
+            nkjp1m=row[5],
+        )
+        freq = int(row[6]) if has_rich and row[6] else 0
+        tags = _clean_tags(row[7]) if has_rich else ""
+        yield (row[0], row[1]), (mask, freq, tags)
 
 
 def _lookup_pos(
@@ -376,9 +425,9 @@ def _lookup_pos(
     ctx: _UpstreamContext,
 ) -> str:
     if word == base_lemma:
-        id_pos = ctx.identity_meta.get(word, (0, ""))[1]
+        id_pos = ctx.identity_meta.get(word, _EMPTY_ID)[1]
         return id_pos or ctx.word_target_pos.get(word, "")
-    id_pos = ctx.identity_meta.get(base_lemma, (0, ""))[1]
+    id_pos = ctx.identity_meta.get(base_lemma, _EMPTY_ID)[1]
     return id_pos or ctx.word_target_pos.get(base_lemma, "")
 
 
@@ -402,6 +451,35 @@ def _classify_propagated(
     return "03c_propagated_suffix"
 
 
+def _iter_infl_rows(
+    path: Path,
+) -> Iterator[tuple[str, str, str, str, str, str, str]]:
+    has_clitics = "clitics" in _tsv_header(path)
+    columns: tuple[str, ...] = (
+        (
+            "word",
+            "base_lemma",
+            "prefix",
+            "stem",
+            "separator",
+            "ending",
+            "clitics",
+        )
+        if has_clitics
+        else ("word", "base_lemma", "prefix", "stem", "separator", "ending")
+    )
+    for row in read_columns(path, columns):
+        yield (
+            row[0],
+            row[1],
+            row[2],
+            row[3],
+            row[4],
+            row[5],
+            row[6] if has_clitics else "",
+        )
+
+
 def _iter_inflections(
     stage02_dir: Path,
     stage03c_dir: Path,
@@ -410,25 +488,30 @@ def _iter_inflections(
     path = stage03c_dir / "inflection_segmentations.tsv"
     if not path.is_file():
         return
-    infl_iter = _iter_stage02_infl_masks(stage02_dir)
+    infl_iter = _iter_stage02_infl_meta(stage02_dir / "inflections.tsv")
     current_infl = next(infl_iter, None)
 
-    for word, lemma, prefix, stem, separator, ending in read_columns(
-        path, ("word", "base_lemma", "prefix", "stem", "separator", "ending")
-    ):
+    for (
+        word,
+        lemma,
+        prefix,
+        stem,
+        separator,
+        ending,
+        clitics_col,
+    ) in _iter_infl_rows(path):
         is_citation = word == lemma
         if is_citation:
-            mask = ctx.identity_meta.get(word, (0, ""))[
-                0
-            ] | ctx.deriv_sources.get(word, 0)
+            id_mask, _, freq, tags = ctx.identity_meta.get(word, _EMPTY_ID)
+            mask = id_mask | ctx.deriv_sources.get(word, 0)
         else:
             key = (word, lemma)
             while current_infl is not None and current_infl[0] < key:
                 current_infl = next(infl_iter, None)
-            mask = (
+            mask, freq, tags = (
                 current_infl[1]
                 if current_infl is not None and current_infl[0] == key
-                else 0
+                else _EMPTY_INFL
             )
 
         pieces: list[MorphPiece] = []
@@ -448,6 +531,12 @@ def _iter_inflections(
             pieces.append(MorphPiece(morph=separator, role="separator"))
         if ending:
             pieces.append(MorphPiece(morph=ending, role="ending"))
+        if clitics_col:
+            pieces.extend(
+                MorphPiece(morph=clitic, role="clitic")
+                for clitic in clitics_col.split("+")
+                if clitic
+            )
 
         yield WordRecord(
             word=word,
@@ -457,6 +546,75 @@ def _iter_inflections(
             is_citation=is_citation,
             pos=_lookup_pos(word, lemma, ctx),
             source_mask=mask,
+            nkjp1m_freq=freq,
+            tags=tags,
+            zero_ending=not ending,
+            has_infl_prefix=bool(prefix),
+        )
+
+
+def _iter_proper_inflections(
+    stage02_dir: Path,
+    stage03c_dir: Path,
+    ctx: _UpstreamContext,
+) -> Iterator[WordRecord]:
+    path = stage03c_dir / "proper_inflection_segmentations.tsv"
+    if not path.is_file():
+        return
+    infl_iter = _iter_stage02_infl_meta(
+        stage02_dir / "proper_name_inflections.tsv"
+    )
+    current_infl = next(infl_iter, None)
+
+    for (
+        word,
+        lemma,
+        prefix,
+        stem,
+        separator,
+        ending,
+        clitics_col,
+    ) in _iter_infl_rows(path):
+        is_citation = word == lemma
+        if is_citation:
+            mask, _, freq, tags = ctx.identity_meta.get(word, _EMPTY_ID)
+        else:
+            key = (word, lemma)
+            while current_infl is not None and current_infl[0] < key:
+                current_infl = next(infl_iter, None)
+            mask, freq, tags = (
+                current_infl[1]
+                if current_infl is not None and current_infl[0] == key
+                else _EMPTY_INFL
+            )
+
+        pieces: list[MorphPiece] = []
+        if prefix:
+            pieces.append(
+                MorphPiece(morph=prefix, role="prefix", origin="inflectional")
+            )
+        pieces.append(MorphPiece(morph=stem, role="stem"))
+        if separator:
+            pieces.append(MorphPiece(morph=separator, role="separator"))
+        if ending:
+            pieces.append(MorphPiece(morph=ending, role="ending"))
+        if clitics_col:
+            pieces.extend(
+                MorphPiece(morph=clitic, role="clitic")
+                for clitic in clitics_col.split("+")
+                if clitic
+            )
+
+        yield WordRecord(
+            word=word,
+            base_lemma=lemma,
+            pieces=tuple(pieces),
+            analysis_source="03c_proper_inflection",
+            is_citation=is_citation,
+            pos="proper",
+            source_mask=mask,
+            nkjp1m_freq=freq,
+            tags=tags,
             zero_ending=not ending,
             has_infl_prefix=bool(prefix),
         )
@@ -495,7 +653,7 @@ def _iter_adverbs(
                 canonical=suffix,
             )
         )
-        id_mask, id_pos = ctx.identity_meta.get(word, (0, ""))
+        id_mask, id_pos, freq, tags = ctx.identity_meta.get(word, _EMPTY_ID)
         yield WordRecord(
             word=word,
             base_lemma=base_adj,
@@ -504,6 +662,8 @@ def _iter_adverbs(
             is_citation=False,
             pos=id_pos or "R",
             source_mask=id_mask | ctx.stage01_masks.get(word, 0),
+            nkjp1m_freq=freq,
+            tags=tags,
             has_infl_prefix=bool(prefix),
         )
 
@@ -516,7 +676,7 @@ def _iter_uninflected(
     if not path.is_file():
         return
     for word, pos in read_columns(path, ("word", "pos")):
-        id_mask = ctx.identity_meta.get(word, (0, ""))[0]
+        id_mask, _, freq, tags = ctx.identity_meta.get(word, _EMPTY_ID)
         yield WordRecord(
             word=word,
             base_lemma=word,
@@ -525,6 +685,8 @@ def _iter_uninflected(
             is_citation=True,
             pos="" if pos == EMPTY_CELL else pos,
             source_mask=id_mask | ctx.stage01_masks.get(word, 0),
+            nkjp1m_freq=freq,
+            tags=tags,
         )
 
 
@@ -550,7 +712,7 @@ def _iter_stage03ab_only(
             analysis_source = "03a_no_cut"
             pieces = (MorphPiece(morph=word, role="stem"),)
 
-        id_mask = ctx.identity_meta.get(word, (0, ""))[0]
+        id_mask, _, freq, tags = ctx.identity_meta.get(word, _EMPTY_ID)
         mask = (
             id_mask
             | ctx.deriv_sources.get(word, 0)
@@ -564,6 +726,8 @@ def _iter_stage03ab_only(
             is_citation=True,
             pos=_lookup_pos(word, word, ctx),
             source_mask=mask,
+            nkjp1m_freq=freq,
+            tags=tags,
         )
 
 
@@ -573,6 +737,10 @@ def _upstream_digests(opts: Stage04Options) -> dict[str, dict[str, object]]:
         (
             "02_word_relations/inflections.tsv",
             opts.stage02_dir / "inflections.tsv",
+        ),
+        (
+            "02_word_relations/proper_name_inflections.tsv",
+            opts.stage02_dir / "proper_name_inflections.tsv",
         ),
         (
             "02_word_relations/identity_forms.tsv",
@@ -603,6 +771,10 @@ def _upstream_digests(opts: Stage04Options) -> dict[str, dict[str, object]]:
         (
             "03c_inflections/inflection_segmentations.tsv",
             opts.stage03c_dir / "inflection_segmentations.tsv",
+        ),
+        (
+            "03c_inflections/proper_inflection_segmentations.tsv",
+            opts.stage03c_dir / "proper_inflection_segmentations.tsv",
         ),
         (
             "03c_inflections/adverb_segmentations.tsv",
@@ -637,6 +809,7 @@ def _stream_word_morphs(
 
     streams = (
         _iter_inflections(opts.stage02_dir, opts.stage03c_dir, ctx),
+        _iter_proper_inflections(opts.stage02_dir, opts.stage03c_dir, ctx),
         _iter_adverbs(opts.stage03c_dir, ctx),
         _iter_uninflected(opts.stage03c_dir, ctx),
         _iter_stage03ab_only(stage03ab_only, ctx),
@@ -714,9 +887,9 @@ def build_stage04(options: Stage04Options | None = None) -> Stage04Result:
         "stage": "04_morphs",
         "description": (
             "Unified typed word-to-morph decompositions across all active "
-            "Stages 03a, 03b, and 03c outputs, plus rich per-morph-type "
-            "inventories (prefixes, suffixes, interfixes, endings, stems, "
-            "and multi-role morphs)."
+            "Stages 03a, 03b, and 03c outputs (including proper names, "
+            "agglutinative verb clitics, NKJP1M frequencies, and full "
+            "grammatical tags), plus rich per-morph-type inventories."
         ),
         "upstream_inputs": _upstream_digests(opts),
         "pipeline_coverage": collector.coverage_summary(),
@@ -734,6 +907,7 @@ def build_stage04(options: Stage04Options | None = None) -> Stage04Result:
         suffixes_path=out / "suffixes.tsv",
         interfixes_path=out / "interfixes.tsv",
         separators_path=out / "separators.tsv",
+        clitics_path=out / "clitics.tsv",
         endings_path=out / "endings.tsv",
         stems_path=out / "stems.tsv",
         morph_roles_path=out / "morph_roles.tsv",
@@ -745,6 +919,7 @@ def build_stage04(options: Stage04Options | None = None) -> Stage04Result:
         suffixes=len(collector.suffixes),
         interfixes=len(collector.interfixes),
         separators=len(collector.separators),
+        clitics=len(collector.clitics),
         endings=len(collector.endings),
         stems=len(collector.stems),
         multi_role_morphs=collector.multi_role_morphs,

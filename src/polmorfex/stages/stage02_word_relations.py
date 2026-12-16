@@ -4,6 +4,7 @@ import time
 from dataclasses import dataclass, field
 from operator import itemgetter
 from pathlib import Path
+from sys import intern
 
 from polmorfex.sources import load_manifest
 from polmorfex.stages.common import (
@@ -38,6 +39,7 @@ from polmorfex.stages.stage02_partition import (
     partition_relations,
 )
 from polmorfex.stages.stage02_tables import (
+    PairAnnotations,
     TableInfo,
     write_summary,
     write_tables,
@@ -56,7 +58,13 @@ DEFAULT_DERIVATION_MODULUS = 20
 DEFAULT_AMBIGUOUS_MODULUS = 5
 _MORPHYNET_COLUMNS = 6
 
-type WorkerOutput = tuple[int, dict[Pair, int], set[Pair]]
+type WorkerOutput = tuple[
+    int,
+    dict[Pair, int],
+    dict[Pair, int],
+    dict[Pair, str],
+    set[Pair],
+]
 
 _WORKER_STATE: dict[str, frozenset[str]] = {}
 
@@ -88,6 +96,7 @@ class Stage02Result:
     """Summary of a completed Stage 02 build."""
 
     inflections: TableInfo
+    proper_name_inflections: TableInfo
     identity_forms: TableInfo
     derivations: TableInfo
     ambiguous: TableInfo
@@ -109,14 +118,17 @@ class Stage02Result:
 class _PairAccumulator:
     """Per-worker accumulator of kept and rejected word-lemma pairs."""
 
+    count_freq: bool = False
     kept: dict[Pair, int] = field(default_factory=dict)
+    freq: dict[Pair, int] = field(default_factory=dict)
+    tags: dict[Pair, set[str]] = field(default_factory=dict)
     rejected: set[Pair] = field(default_factory=set)
 
     def record(
         self,
         raw_form: str,
         lemmas: list[str],
-        meta: int,
+        meta_and_tag: tuple[int, str],
         *,
         lemma_allowed: bool,
     ) -> None:
@@ -124,11 +136,22 @@ class _PairAccumulator:
         if not token or not is_word(token):
             return
         lower = token.lower()
+        meta, raw_tag = meta_and_tag
+        tag = intern(raw_tag) if raw_tag else ""
         if lemma_allowed:
             for lemma in lemmas:
-                if lemma:
-                    pair = (lower, lemma)
-                    self.kept[pair] = self.kept.get(pair, 0) | meta
+                if not lemma:
+                    continue
+                pair = (lower, lemma)
+                self.kept[pair] = self.kept.get(pair, 0) | meta
+                if self.count_freq:
+                    self.freq[pair] = self.freq.get(pair, 0) + 1
+                if tag:
+                    existing = self.tags.get(pair)
+                    if existing is None:
+                        self.tags[pair] = {tag}
+                    else:
+                        existing.add(tag)
         else:
             for lemma in lemmas:
                 if lemma:
@@ -141,16 +164,25 @@ def _init_allowed_lemmas(allowed: frozenset[str]) -> None:
 
 def _collect_pairs(source: SourceInput) -> WorkerOutput:
     allowed = _WORKER_STATE["allowed"]
-    acc = _PairAccumulator()
-    for form, raw_lemmas, meta in source.annotated_records():
+    acc = _PairAccumulator(count_freq=source.source == SourceFlag.NKJP1M)
+    for form, raw_lemmas, meta, raw_tag in source.rich_records():
         lemmas = [
             lemma.strip().lower() for lemma in raw_lemmas if lemma.strip()
         ]
         lemma_allowed = bool(lemmas) and all(
             lemma in allowed for lemma in lemmas
         )
-        acc.record(form, lemmas, meta, lemma_allowed=lemma_allowed)
-    return source.source, acc.kept, acc.rejected
+        acc.record(
+            form,
+            lemmas,
+            (meta, raw_tag),
+            lemma_allowed=lemma_allowed,
+        )
+    packed_tags = {
+        pair: intern("|".join(sorted(tag_set)))
+        for pair, tag_set in acc.tags.items()
+    }
+    return source.source, acc.kept, acc.freq, packed_tags, acc.rejected
 
 
 def _load_morphynet_derivations(
@@ -194,11 +226,24 @@ def _load_morphynet_derivations(
     return kept, rejected
 
 
+def _merge_tag_strings(left: str, right: str) -> str:
+    if left == right:
+        return left
+    merged = set(left.split("|"))
+    merged.update(right.split("|"))
+    return intern("|".join(sorted(merged)))
+
+
 def _collect_inflections(
     opts: Stage02Options,
     allowed: frozenset[str],
     workers: int,
-) -> tuple[dict[Pair, int], dict[Pair, int], dict[Pair, int]]:
+) -> tuple[
+    dict[Pair, int],
+    dict[Pair, int],
+    PairAnnotations,
+    dict[Pair, int],
+]:
     inputs = find_inputs(
         opts.sources_dir,
         opts.downloads_dir,
@@ -214,14 +259,30 @@ def _collect_inflections(
 
     kept_pairs: dict[Pair, int] = {}
     kept_meta: dict[Pair, int] = {}
+    kept_freq: dict[Pair, int] = {}
+    kept_tags: dict[Pair, str] = {}
     rejected_pairs: dict[Pair, int] = {}
-    for bit, kept, rejected in outputs:
+    for bit, kept, freq, tags, rejected in outputs:
         for pair, meta in kept.items():
             kept_pairs[pair] = kept_pairs.get(pair, 0) | bit
             kept_meta[pair] = kept_meta.get(pair, 0) | meta
+        for pair, count in freq.items():
+            kept_freq[pair] = kept_freq.get(pair, 0) + count
+        for pair, tag_str in tags.items():
+            prev = kept_tags.get(pair)
+            kept_tags[pair] = (
+                intern(tag_str)
+                if prev is None
+                else _merge_tag_strings(prev, tag_str)
+            )
         for pair in rejected:
             rejected_pairs[pair] = rejected_pairs.get(pair, 0) | bit
-    return kept_pairs, kept_meta, rejected_pairs
+    return (
+        kept_pairs,
+        kept_meta,
+        PairAnnotations(kept_freq, kept_tags),
+        rejected_pairs,
+    )
 
 
 def _split_abbreviations(
@@ -247,7 +308,9 @@ def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
     stage01_path = opts.stage01_dir / LEMMAS_FILENAME
     allowed = load_stage_tsv(stage01_path)
 
-    raw_infl, infl_meta, rej_infl = _collect_inflections(opts, allowed, count)
+    raw_infl, infl_meta, annotations, rej_infl = _collect_inflections(
+        opts, allowed, count
+    )
     raw_deriv, rej_deriv = _load_morphynet_derivations(
         opts.sources_dir, allowed
     )
@@ -305,13 +368,14 @@ def build_stage02(options: Stage02Options | None = None) -> Stage02Result:
         key_text="\t".join,
         max_rows=opts.max_removed_rows,
     )
-    written = write_tables(opts, part)
+    written = write_tables(opts, part, annotations)
     write_summary(
         summary_path, stage01_path, len(allowed), written, rule_summaries
     )
 
     return Stage02Result(
         inflections=written.inflections[0],
+        proper_name_inflections=written.proper_name_inflections[0],
         identity_forms=written.identity_forms[0],
         derivations=written.derivations[0],
         ambiguous=written.ambiguous[0],

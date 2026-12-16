@@ -16,8 +16,8 @@ tables:
     path: inflections.tsv
     storage: local
     rows: 4370670
-    bytes: 161615348
-    sha256: ccd81598e26b7c5d64a606ad82711329fe14eec7e8c52dfcbbe2d24a91b96a3b
+    bytes: 316604607
+    sha256: 1e72d8f36e3747a843faaff36329e8ba4b3781a6bfc717ec520e5efcc64da6f9
     columns:
     - word
     - base_lemma
@@ -26,6 +26,8 @@ tables:
     - in_polimorf
     - in_nkjp1m
     - source_count
+    - nkjp1m_freq
+    - tags
     per_source:
       unisegments_metamorphosis: 107
       sgjp: 4033805
@@ -42,14 +44,46 @@ tables:
       rows: 2925
       bytes: 118595
       sha256: da7b767778568ddce47382f4a02efdfea1628c181a66cd74125dd8674b79fb38
+  proper_name_inflections:
+    path: proper_name_inflections.tsv
+    storage: local
+    rows: 532537
+    bytes: 28538230
+    sha256: 5bdf52029b20ed60ef0fa1799fb07bb58b03b1ce9bc80063558e4009afde637a
+    columns:
+    - word
+    - base_lemma
+    - in_metamorphosis
+    - in_sgjp
+    - in_polimorf
+    - in_nkjp1m
+    - source_count
+    - nkjp1m_freq
+    - tags
+    per_source:
+      unisegments_metamorphosis: 0
+      sgjp: 485673
+      polimorf: 532535
+      nkjp1m: 4267
+    sample_file:
+      path: sample_proper_name_inflections.tsv
+      storage: git
+      selection: blake2b(word + tab + base_lemma) % 1500 == 0
+      columns:
+      - word
+      - base_lemma
+      - sources
+      rows: 364
+      bytes: 12184
+      sha256: f9619b1862d4b483f80fe846f2ccd653fe33066c1090d6f3c894d6df84d8e1a4
   identity_forms:
     path: identity_forms.tsv
     storage: local
     rows: 386171
     isolated_without_other_relations: 22721
     also_in_relations: 363450
-    bytes: 9813708
-    sha256: 046a67943bd2577b6c99eae2d532378952209505f2c9529d16ac050c1ca2617a
+    bytes: 22662372
+    sha256: 5420aed64390beda4973c11dd2bcf5156a3e8b5641be2d826cd66ae5e5b360a1
     columns:
     - word
     - in_metamorphosis
@@ -58,6 +92,8 @@ tables:
     - in_nkjp1m
     - source_count
     - pos
+    - nkjp1m_freq
+    - tags
     per_source:
       unisegments_metamorphosis: 72
       sgjp: 339847
@@ -136,9 +172,8 @@ tables:
 deferred:
   rules:
   - name: proper_name_inflections
-    description: Non-identity inflectional pairs whose Morfeusz semantic label is
-      exclusively a proper name (e.g. nazwisko, imię, nazwa_geograficzna), set aside
-      from common-word inflections.
+    description: Multi-lemma or common-word-colliding proper-name inflectional pairs
+      set aside from active proper-name inflections.
     storage: local
     file: deferred/proper_name_inflections.tsv
     columns:
@@ -149,15 +184,15 @@ deferred:
     - in_polimorf
     - in_nkjp1m
     - source_count
-    deferred_count: 719222
-    unique_words: 638542
-    bytes: 21628130
-    sha256: 0b5b61270aa010d57e4aed38d19e2f2564da9c5deab0e211e4a068f51f83810a
+    deferred_count: 186685
+    unique_words: 106005
+    bytes: 5740019
+    sha256: 0f30d4526423e3112db1e76e20ac16ffc32b86af1454067071b73d5b94ba1b0e
     per_source:
       unisegments_metamorphosis: 0
-      sgjp: 666273
-      polimorf: 719218
-      nkjp1m: 5261
+      sgjp: 180600
+      polimorf: 186683
+      nkjp1m: 994
     sample_file:
       path: deferred/sample_proper_name_inflections.tsv
       storage: git
@@ -166,9 +201,9 @@ deferred:
       - word
       - base_lemma
       - sources
-      rows: 493
-      bytes: 16671
-      sha256: acc79be33e2ab7e0f9959aed9b7248e88ab72e0348e88d71fa1bf9c131b389ea
+      rows: 129
+      bytes: 4511
+      sha256: c6b2b3075360366e50aefa85a0488b8ae18ac48e82730588a68a81fe4a438c35
   - name: archaic_inflections
     description: Multi-lemma inflectional pairs marked exclusively with archaic/obsolete
       Morfeusz qualifiers (daw., przest., arch., niezal.) conflicting with a contemporary

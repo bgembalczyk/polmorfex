@@ -40,7 +40,7 @@ _MASK_TO_STR: tuple[str, ...] = tuple(
 _DEFAULT_EXAMPLE_LIMIT = 5
 _INTERFIX_EXAMPLE_LIMIT = 10
 _MIN_MULTI_ROLES = 2
-_ROLE_ORDER = ("prefix", "stem", "interfix", "suffix", "ending")
+_ROLE_ORDER = ("prefix", "stem", "interfix", "suffix", "ending", "clitic")
 _TOP_PATTERNS = 20
 
 PREFIX_COLUMNS = [
@@ -59,6 +59,7 @@ PREFIX_COLUMNS = [
     "word_pos_dist",
     "avg_word_len",
     "nkjp1m_words",
+    "nkjp1m_freq_sum",
     "is_stage01_lemma",
     "other_roles",
     "examples",
@@ -79,6 +80,7 @@ SUFFIX_COLUMNS = [
     "word_pos_dist",
     "avg_word_len",
     "nkjp1m_words",
+    "nkjp1m_freq_sum",
     "is_stage01_lemma",
     "other_roles",
     "examples",
@@ -94,6 +96,7 @@ INTERFIX_COLUMNS = [
     "word_pos_dist",
     "avg_word_len",
     "nkjp1m_words",
+    "nkjp1m_freq_sum",
     "is_stage01_lemma",
     "other_roles",
     "examples",
@@ -106,9 +109,26 @@ ENDING_COLUMNS = [
     "unique_lemmas",
     "unique_stems",
     "prefixed_words",
+    "gram_classes",
     "word_pos_dist",
     "avg_word_len",
     "nkjp1m_words",
+    "nkjp1m_freq_sum",
+    "is_stage01_lemma",
+    "other_roles",
+    "examples",
+]
+CLITIC_COLUMNS = [
+    "morph",
+    "total_words",
+    "unique_lemmas",
+    "unique_stems",
+    "unique_endings",
+    "gram_classes",
+    "word_pos_dist",
+    "avg_word_len",
+    "nkjp1m_words",
+    "nkjp1m_freq_sum",
     "is_stage01_lemma",
     "other_roles",
     "examples",
@@ -122,6 +142,7 @@ SEPARATOR_COLUMNS = [
     "word_pos_dist",
     "avg_word_len",
     "nkjp1m_words",
+    "nkjp1m_freq_sum",
     "examples",
 ]
 STEM_COLUMNS = [
@@ -140,6 +161,7 @@ STEM_COLUMNS = [
     "word_pos_dist",
     "avg_word_len",
     "nkjp1m_words",
+    "nkjp1m_freq_sum",
     "is_stage01_lemma",
     "other_roles",
     "examples",
@@ -154,6 +176,7 @@ MORPH_ROLES_COLUMNS = [
     "interfix_words",
     "suffix_words",
     "ending_words",
+    "clitic_words",
     "is_stage01_lemma",
 ]
 
@@ -189,6 +212,8 @@ class WordRecord:
     is_citation: bool
     pos: str
     source_mask: int
+    nkjp1m_freq: int = 0
+    tags: str = ""
     zero_ending: bool = False
     has_infl_prefix: bool = False
 
@@ -201,7 +226,7 @@ class WordRecord:
         return SEPARATOR.join(piece.role for piece in self.pieces)
 
     def as_tsv_tuple(self) -> tuple[str, ...]:
-        """Serialize record into a 9-column ``word_morphs.tsv`` row."""
+        """Serialize record into a ``word_morphs.tsv`` row."""
         return (
             self.word,
             self.base_lemma,
@@ -212,6 +237,8 @@ class WordRecord:
             "1" if self.is_citation else "0",
             self.pos or EMPTY_CELL,
             format_source_mask(self.source_mask),
+            str(self.nkjp1m_freq),
+            self.tags or EMPTY_CELL,
         )
 
 
@@ -392,12 +419,15 @@ def clip_spans(
     return pieces
 
 
+type _ExampleKey = tuple[int, int, int, str]
+
+
 def _add_example(
-    examples: list[tuple[int, int, str]],
-    candidate: tuple[int, int, str],
+    examples: list[_ExampleKey],
+    candidate: _ExampleKey,
     limit: int,
 ) -> None:
-    if any(item[2] == candidate[2] for item in examples):
+    if any(item[3] == candidate[3] for item in examples):
         return
     if len(examples) < limit:
         examples.append(candidate)
@@ -415,10 +445,10 @@ def _format_counter(counts: Counter[str]) -> str:
     return ",".join(f"{key}:{count}" for key, count in items)
 
 
-def _format_examples(examples: list[tuple[int, int, str]]) -> str:
+def _format_examples(examples: list[_ExampleKey]) -> str:
     if not examples:
         return EMPTY_CELL
-    return ",".join(item[2] for item in examples)
+    return ",".join(item[3] for item in examples)
 
 
 def _add_pos(counter: Counter[str], pos: str) -> None:
@@ -427,6 +457,17 @@ def _add_pos(counter: Counter[str], pos: str) -> None:
     for tag in pos.split(","):
         if tag:
             counter[intern(tag)] += 1
+
+
+def _add_gram_classes(counter: Counter[str], tags: str) -> None:
+    if not tags or tags == EMPTY_CELL:
+        return
+    seen: set[str] = set()
+    for tag in tags.split("|"):
+        head = tag.split(":", 1)[0]
+        if head and head not in seen:
+            seen.add(head)
+            counter[intern(head)] += 1
 
 
 def _other_roles(
@@ -458,7 +499,8 @@ class PrefixStats:
     word_pos: Counter[str] = field(default_factory=Counter)
     word_len_sum: int = 0
     nkjp1m_words: int = 0
-    examples: list[tuple[int, int, str]] = field(default_factory=list)
+    nkjp1m_freq_sum: int = 0
+    examples: list[_ExampleKey] = field(default_factory=list)
 
 
 @dataclass(slots=True)
@@ -477,7 +519,8 @@ class SuffixStats:
     word_pos: Counter[str] = field(default_factory=Counter)
     word_len_sum: int = 0
     nkjp1m_words: int = 0
-    examples: list[tuple[int, int, str]] = field(default_factory=list)
+    nkjp1m_freq_sum: int = 0
+    examples: list[_ExampleKey] = field(default_factory=list)
 
 
 @dataclass(slots=True)
@@ -493,7 +536,8 @@ class InterfixStats:
     word_pos: Counter[str] = field(default_factory=Counter)
     word_len_sum: int = 0
     nkjp1m_words: int = 0
-    examples: list[tuple[int, int, str]] = field(default_factory=list)
+    nkjp1m_freq_sum: int = 0
+    examples: list[_ExampleKey] = field(default_factory=list)
 
 
 @dataclass(slots=True)
@@ -506,10 +550,28 @@ class EndingStats:
     lemmas: set[str] = field(default_factory=set)
     stems: set[str] = field(default_factory=set)
     prefixed_words: int = 0
+    gram_classes: Counter[str] = field(default_factory=Counter)
     word_pos: Counter[str] = field(default_factory=Counter)
     word_len_sum: int = 0
     nkjp1m_words: int = 0
-    examples: list[tuple[int, int, str]] = field(default_factory=list)
+    nkjp1m_freq_sum: int = 0
+    examples: list[_ExampleKey] = field(default_factory=list)
+
+
+@dataclass(slots=True)
+class CliticStats:
+    """Aggregated metadata for an agglutinative clitic morph."""
+
+    total_words: int = 0
+    lemmas: set[str] = field(default_factory=set)
+    stems: set[str] = field(default_factory=set)
+    endings: set[str] = field(default_factory=set)
+    gram_classes: Counter[str] = field(default_factory=Counter)
+    word_pos: Counter[str] = field(default_factory=Counter)
+    word_len_sum: int = 0
+    nkjp1m_words: int = 0
+    nkjp1m_freq_sum: int = 0
+    examples: list[_ExampleKey] = field(default_factory=list)
 
 
 @dataclass(slots=True)
@@ -523,7 +585,8 @@ class SeparatorStats:
     word_pos: Counter[str] = field(default_factory=Counter)
     word_len_sum: int = 0
     nkjp1m_words: int = 0
-    examples: list[tuple[int, int, str]] = field(default_factory=list)
+    nkjp1m_freq_sum: int = 0
+    examples: list[_ExampleKey] = field(default_factory=list)
 
 
 @dataclass(slots=True)
@@ -544,7 +607,8 @@ class StemStats:
     word_pos: Counter[str] = field(default_factory=Counter)
     word_len_sum: int = 0
     nkjp1m_words: int = 0
-    examples: list[tuple[int, int, str]] = field(default_factory=list)
+    nkjp1m_freq_sum: int = 0
+    examples: list[_ExampleKey] = field(default_factory=list)
 
 
 @dataclass(frozen=True, slots=True)
@@ -558,7 +622,7 @@ class DerivPosIndex:
 @dataclass(frozen=True, slots=True)
 class _RecordContext:
     rec: WordRecord
-    example: tuple[int, int, str]
+    example: _ExampleKey
     in_nkjp: bool
     is_compound: bool
     is_adverb: bool
@@ -573,6 +637,7 @@ class _RecordContext:
 _INFL_SOURCES = frozenset(
     {
         "03c_inflection",
+        "03c_proper_inflection",
         "03c_propagated_prefix",
         "03c_propagated_suffix",
         "03c_propagated_prefix_suffix",
@@ -609,6 +674,7 @@ class MorphCollector:
         self.separators: defaultdict[str, SeparatorStats] = defaultdict(
             SeparatorStats
         )
+        self.clitics: defaultdict[str, CliticStats] = defaultdict(CliticStats)
         self.endings: defaultdict[str, EndingStats] = defaultdict(EndingStats)
         self.stems: defaultdict[str, StemStats] = defaultdict(StemStats)
         self.by_analysis_source: Counter[str] = Counter()
@@ -617,6 +683,7 @@ class MorphCollector:
         self.total_rows = 0
         self.citation_rows = 0
         self.nkjp1m_rows = 0
+        self.nkjp1m_freq_total = 0
         self.unique_words = 0
         self.dual_analysis_words = 0
         self.multi_role_morphs = 0
@@ -638,7 +705,12 @@ class MorphCollector:
             word_endings.append(ZERO_ENDING)
         return _RecordContext(
             rec=rec,
-            example=(0 if in_nkjp else 1, len(rec.word), rec.morphs_str()),
+            example=(
+                0 if in_nkjp else 1,
+                -rec.nkjp1m_freq,
+                len(rec.word),
+                rec.morphs_str(),
+            ),
             in_nkjp=in_nkjp,
             is_compound="compound" in rec.analysis_source,
             is_adverb="adverb" in rec.analysis_source,
@@ -663,6 +735,7 @@ class MorphCollector:
             self.citation_rows += 1
         if in_nkjp:
             self.nkjp1m_rows += 1
+        self.nkjp1m_freq_total += rec.nkjp1m_freq
         self.by_analysis_source[rec.analysis_source] += 1
         self.by_morph_count[len(rec.pieces)] += 1
         self.by_morph_pattern[rec.types_str()] += 1
@@ -682,6 +755,8 @@ class MorphCollector:
                 self._record_interfix(idx, piece, rctx)
             elif piece.role == "separator":
                 self._record_separator(idx, piece, rctx)
+            elif piece.role == "clitic":
+                self._record_clitic(piece, rctx)
             elif piece.role == "ending":
                 self._record_ending(idx, piece, rctx)
             else:
@@ -715,6 +790,7 @@ class MorphCollector:
         st.word_len_sum += len(rec.word)
         if rctx.in_nkjp:
             st.nkjp1m_words += 1
+        st.nkjp1m_freq_sum += rec.nkjp1m_freq
         _add_example(st.examples, rctx.example, _DEFAULT_EXAMPLE_LIMIT)
 
     def _record_suffix(
@@ -754,6 +830,7 @@ class MorphCollector:
         st.word_len_sum += len(rec.word)
         if rctx.in_nkjp:
             st.nkjp1m_words += 1
+        st.nkjp1m_freq_sum += rec.nkjp1m_freq
         _add_example(st.examples, rctx.example, _DEFAULT_EXAMPLE_LIMIT)
 
     def _record_interfix(
@@ -777,6 +854,7 @@ class MorphCollector:
         st.word_len_sum += len(rec.word)
         if rctx.in_nkjp:
             st.nkjp1m_words += 1
+        st.nkjp1m_freq_sum += rec.nkjp1m_freq
         _add_example(st.examples, rctx.example, _INTERFIX_EXAMPLE_LIMIT)
 
     def _record_separator(
@@ -797,6 +875,29 @@ class MorphCollector:
         st.word_len_sum += len(rec.word)
         if rctx.in_nkjp:
             st.nkjp1m_words += 1
+        st.nkjp1m_freq_sum += rec.nkjp1m_freq
+        _add_example(st.examples, rctx.example, _DEFAULT_EXAMPLE_LIMIT)
+
+    def _record_clitic(
+        self,
+        piece: MorphPiece,
+        rctx: _RecordContext,
+    ) -> None:
+        rec = rctx.rec
+        st = self.clitics[intern(piece.morph)]
+        st.total_words += 1
+        st.lemmas.add(rec.base_lemma)
+        for p in rec.pieces:
+            if p.role == "stem":
+                st.stems.add(p.morph)
+            elif p.role == "ending":
+                st.endings.add(p.morph)
+        _add_gram_classes(st.gram_classes, rec.tags)
+        _add_pos(st.word_pos, rec.pos)
+        st.word_len_sum += len(rec.word)
+        if rctx.in_nkjp:
+            st.nkjp1m_words += 1
+        st.nkjp1m_freq_sum += rec.nkjp1m_freq
         _add_example(st.examples, rctx.example, _DEFAULT_EXAMPLE_LIMIT)
 
     def _record_ending(
@@ -820,10 +921,12 @@ class MorphCollector:
             st.stems.add(rec.pieces[prev].morph)
         if rec.has_infl_prefix:
             st.prefixed_words += 1
+        _add_gram_classes(st.gram_classes, rec.tags)
         _add_pos(st.word_pos, rec.pos)
         st.word_len_sum += len(rec.word)
         if rctx.in_nkjp:
             st.nkjp1m_words += 1
+        st.nkjp1m_freq_sum += rec.nkjp1m_freq
         _add_example(st.examples, rctx.example, _DEFAULT_EXAMPLE_LIMIT)
 
     def _record_zero_ending(self, rctx: _RecordContext) -> None:
@@ -839,10 +942,12 @@ class MorphCollector:
             st.stems.add(rec.pieces[-1].morph)
         if rec.has_infl_prefix:
             st.prefixed_words += 1
+        _add_gram_classes(st.gram_classes, rec.tags)
         _add_pos(st.word_pos, rec.pos)
         st.word_len_sum += len(rec.word)
         if rctx.in_nkjp:
             st.nkjp1m_words += 1
+        st.nkjp1m_freq_sum += rec.nkjp1m_freq
         _add_example(st.examples, rctx.example, _DEFAULT_EXAMPLE_LIMIT)
 
     def _record_stem(
@@ -877,6 +982,7 @@ class MorphCollector:
         st.word_len_sum += len(rec.word)
         if rctx.in_nkjp:
             st.nkjp1m_words += 1
+        st.nkjp1m_freq_sum += rec.nkjp1m_freq
         _add_example(st.examples, rctx.example, _DEFAULT_EXAMPLE_LIMIT)
 
     def _role_sets(self) -> dict[str, set[str]]:
@@ -886,6 +992,7 @@ class MorphCollector:
             "interfix": set(self.interfixes),
             "suffix": set(self.suffixes),
             "ending": {m for m in self.endings if m != ZERO_ENDING},
+            "clitic": set(self.clitics),
         }
 
     def _deriv_pos_counts(
@@ -913,6 +1020,7 @@ class MorphCollector:
             "suffixes": self._write_suffixes(output_dir, role_sets),
             "interfixes": self._write_interfixes(output_dir, role_sets),
             "separators": self._write_separators(output_dir),
+            "clitics": self._write_clitics(output_dir, role_sets),
             "endings": self._write_endings(output_dir, role_sets),
             "stems": self._write_stems(
                 output_dir, role_sets, stem_sample_modulus
@@ -954,6 +1062,7 @@ class MorphCollector:
                         _format_counter(st.word_pos),
                         avg_len,
                         str(st.nkjp1m_words),
+                        str(st.nkjp1m_freq_sum),
                         "1" if morph in self.stage01_lemmas else "0",
                         _other_roles(morph, "prefix", role_sets),
                         _format_examples(st.examples),
@@ -996,6 +1105,7 @@ class MorphCollector:
                         _format_counter(st.word_pos),
                         avg_len,
                         str(st.nkjp1m_words),
+                        str(st.nkjp1m_freq_sum),
                         "1" if morph in self.stage01_lemmas else "0",
                         _other_roles(morph, "suffix", role_sets),
                         _format_examples(st.examples),
@@ -1027,6 +1137,7 @@ class MorphCollector:
                         _format_counter(st.word_pos),
                         avg_len,
                         str(st.nkjp1m_words),
+                        str(st.nkjp1m_freq_sum),
                         "1" if morph in self.stage01_lemmas else "0",
                         _other_roles(morph, "interfix", role_sets),
                         _format_examples(st.examples),
@@ -1055,6 +1166,7 @@ class MorphCollector:
                         _format_counter(st.word_pos),
                         avg_len,
                         str(st.nkjp1m_words),
+                        str(st.nkjp1m_freq_sum),
                         _format_examples(st.examples),
                     )
                 )
@@ -1064,6 +1176,37 @@ class MorphCollector:
             output_dir / "separators.tsv",
             SEPARATOR_COLUMNS,
             rows,
+        )
+
+    def _write_clitics(
+        self,
+        output_dir: Path,
+        role_sets: dict[str, set[str]],
+    ) -> dict[str, object]:
+        rows: list[str] = []
+        for morph, st in sorted(self.clitics.items()):
+            avg_len = f"{st.word_len_sum / st.total_words:.2f}"
+            rows.append(
+                "\t".join(
+                    (
+                        morph,
+                        str(st.total_words),
+                        str(len(st.lemmas)),
+                        str(len(st.stems)),
+                        str(len(st.endings)),
+                        _format_counter(st.gram_classes),
+                        _format_counter(st.word_pos),
+                        avg_len,
+                        str(st.nkjp1m_words),
+                        str(st.nkjp1m_freq_sum),
+                        "1" if morph in self.stage01_lemmas else "0",
+                        _other_roles(morph, "clitic", role_sets),
+                        _format_examples(st.examples),
+                    )
+                )
+            )
+        return _save_table(
+            output_dir, output_dir / "clitics.tsv", CLITIC_COLUMNS, rows
         )
 
     def _write_endings(
@@ -1094,9 +1237,11 @@ class MorphCollector:
                         str(len(st.lemmas)),
                         str(len(st.stems)),
                         str(st.prefixed_words),
+                        _format_counter(st.gram_classes),
                         _format_counter(st.word_pos),
                         avg_len,
                         str(st.nkjp1m_words),
+                        str(st.nkjp1m_freq_sum),
                         is_lemma,
                         other,
                         _format_examples(st.examples),
@@ -1146,6 +1291,7 @@ class MorphCollector:
                             _format_counter(st.word_pos),
                             avg_len,
                             str(st.nkjp1m_words),
+                            str(st.nkjp1m_freq_sum),
                             "1" if morph in self.stage01_lemmas else "0",
                             _other_roles(morph, "stem", role_sets),
                             _format_examples(st.examples),
@@ -1209,7 +1355,10 @@ class MorphCollector:
                 if morph in self.endings and morph != ZERO_ENDING
                 else 0
             )
-            total = p_cnt + st_cnt + i_cnt + sf_cnt + e_cnt
+            c_cnt = (
+                self.clitics[morph].total_words if morph in self.clitics else 0
+            )
+            total = p_cnt + st_cnt + i_cnt + sf_cnt + e_cnt + c_cnt
             rows.append(
                 "\t".join(
                     (
@@ -1222,6 +1371,7 @@ class MorphCollector:
                         str(i_cnt),
                         str(sf_cnt),
                         str(e_cnt),
+                        str(c_cnt),
                         "1" if morph in self.stage01_lemmas else "0",
                     )
                 )
@@ -1276,6 +1426,10 @@ class MorphCollector:
                 "total": len(self.separators),
                 "morphs": sorted(self.separators),
             },
+            "clitics": {
+                "total": len(self.clitics),
+                "morphs": sorted(self.clitics),
+            },
             "endings": {
                 "total": len(self.endings),
                 "includes_zero_ending": ZERO_ENDING in self.endings,
@@ -1302,6 +1456,7 @@ class MorphCollector:
             "dual_analysis_words": self.dual_analysis_words,
             "citation_rows": self.citation_rows,
             "nkjp1m_rows": self.nkjp1m_rows,
+            "nkjp1m_freq_total": self.nkjp1m_freq_total,
             "by_analysis_source": dict(
                 sorted(self.by_analysis_source.items())
             ),

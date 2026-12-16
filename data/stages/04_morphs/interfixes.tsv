@@ -1,2 +1,2 @@
-morph	total_words	unique_lemmas	compound_lemmas	propagated_words	unique_left_stems	unique_right_stems	word_pos_dist	avg_word_len	nkjp1m_words	is_stage01_lemma	other_roles	examples
-o	4572	458	458	4483	115	190	J:2040,N:1636,V:866,R:38,proper:1	13.33	315	1	prefix,suffix,ending	sam+o+lot,dysk+o+tek,now+o+twór,radi+o+wóz,sam+o+chód,sam+o+lot+u,sam+o+lot+y,sam+o+rząd,sam+o+wol+a,u+stan+o+w+i
+morph	total_words	unique_lemmas	compound_lemmas	propagated_words	unique_left_stems	unique_right_stems	word_pos_dist	avg_word_len	nkjp1m_words	nkjp1m_freq_sum	is_stage01_lemma	other_roles	examples
+o	4571	457	457	4483	115	189	J:2040,N:1636,V:866,R:38	13.33	314	1208	1	prefix,suffix,ending	sam+o+chód,po+stan+o+w+ił,sam+o+rząd+u,po+stan+o+w+ili,po+stan+o+w+iła,sam+o+lot+u,aut+o+mat+yczn+ie,sam+o+lot,równ+o+wag+i,sam+o+rząd+ow+ych

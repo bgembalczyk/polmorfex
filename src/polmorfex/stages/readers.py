@@ -22,6 +22,7 @@ if TYPE_CHECKING:
 type Record = tuple[str, list[str]]
 type Parser = Callable[[Iterable[str]], Iterator[Record]]
 type AnnotatedRecord = tuple[str, list[str], int]
+type RichRecord = tuple[str, list[str], int, str]
 
 _MIN_PARALLEL_BYTES = 4 * 1024 * 1024
 _TAB_TAG_COL = 2
@@ -39,6 +40,7 @@ _COARSE_ADJ_POS = frozenset({"adj", "adja", "adjp", "adjc"})
 _COARSE_VERB_POS = frozenset(
     {
         "bedzie",
+        "cond",
         "fin",
         "ger",
         "imps",
@@ -202,6 +204,13 @@ def parse_tab_annotated(lines: Iterable[str]) -> Iterator[AnnotatedRecord]:
         yield parts[0], [parts[1].split(":", 1)[0]], _tab_meta(parts)
 
 
+def parse_tab_rich(lines: Iterable[str]) -> Iterator[RichRecord]:
+    """Parse Morfeusz rows with metadata flags and raw tag."""
+    for parts in _iter_tab_rows(lines):
+        tag = parts[_TAB_TAG_COL].strip() if len(parts) > _TAB_TAG_COL else ""
+        yield parts[0], [parts[1].split(":", 1)[0]], _tab_meta(parts), tag
+
+
 def parse_nkjp(lines: Iterable[str]) -> Iterator[Record]:
     """Parse NKJP1M JSON lines, one sentence per line."""
     for line in lines:
@@ -216,6 +225,12 @@ def parse_nkjp(lines: Iterable[str]) -> Iterator[Record]:
 
 def parse_nkjp_annotated(lines: Iterable[str]) -> Iterator[AnnotatedRecord]:
     """Parse NKJP1M JSON lines with POS/tag metadata flags."""
+    for form, lemmas, meta, _ in parse_nkjp_rich(lines):
+        yield form, lemmas, meta
+
+
+def parse_nkjp_rich(lines: Iterable[str]) -> Iterator[RichRecord]:
+    """Parse NKJP1M JSON lines with metadata flags and raw tag."""
     for line in lines:
         if not line:
             continue
@@ -225,13 +240,19 @@ def parse_nkjp_annotated(lines: Iterable[str]) -> Iterator[AnnotatedRecord]:
         lemmas = sentence["lemmas"]
         if tags is None:
             for token, lemma in zip(tokens, lemmas, strict=True):
-                yield token, [lemma.split(":", 1)[0]], int(InflectionMeta.NONE)
+                yield (
+                    token,
+                    [lemma.split(":", 1)[0]],
+                    int(InflectionMeta.NONE),
+                    "",
+                )
         else:
             for token, lemma, tag in zip(tokens, lemmas, tags, strict=True):
                 yield (
                     token,
                     [lemma.split(":", 1)[0]],
                     int(_tag_pos_meta(tag)),
+                    tag,
                 )
 
 
@@ -242,6 +263,13 @@ def parse_metamorphosis_annotated(
     flag = int(InflectionMeta.HAS_NON_BREV)
     for form, lemmas in parse_metamorphosis(lines):
         yield form, lemmas, flag
+
+
+def parse_metamorphosis_rich(lines: Iterable[str]) -> Iterator[RichRecord]:
+    """Parse UniSegments rows with non-brev flag and empty tag."""
+    flag = int(InflectionMeta.HAS_NON_BREV)
+    for form, lemmas in parse_metamorphosis(lines):
+        yield form, lemmas, flag, ""
 
 
 def _lines(path: Path, span: tuple[int, int] | None) -> Iterator[str]:
@@ -293,6 +321,27 @@ class SourceInput:
             else:
                 for form, lemmas in self.parser(_lines(self.path, self.span)):
                     yield form, lemmas, int(InflectionMeta.NONE)
+        except (IndexError, KeyError, ValueError) as exc:
+            where = f"{self.path} (bytes {self.span})"
+            msg = f"Malformed input in {where}: {exc!r}"
+            raise ValueError(msg) from exc
+
+    def rich_records(self) -> Iterator[RichRecord]:
+        """Read and parse with ``InflectionMeta`` flags and raw tag."""
+        rich_parsers: dict[
+            Parser, Callable[[Iterable[str]], Iterator[RichRecord]]
+        ] = {
+            parse_tab: parse_tab_rich,
+            parse_nkjp: parse_nkjp_rich,
+            parse_metamorphosis: parse_metamorphosis_rich,
+        }
+        parser = rich_parsers.get(self.parser)
+        try:
+            if parser is not None:
+                yield from parser(_lines(self.path, self.span))
+            else:
+                for form, lemmas in self.parser(_lines(self.path, self.span)):
+                    yield form, lemmas, int(InflectionMeta.NONE), ""
         except (IndexError, KeyError, ValueError) as exc:
             where = f"{self.path} (bytes {self.span})"
             msg = f"Malformed input in {where}: {exc!r}"

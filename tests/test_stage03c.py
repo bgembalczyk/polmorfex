@@ -143,25 +143,28 @@ def test_stage03c_segments_inflections_and_propagates_cuts(
         "słownik",
         "",
         "a",
+        "",
         "słownik+a",
     ]
-    assert seg[("abak", "abaka")] == ["", "abak", "", "", "abak"]
-    assert seg[("abaka", "abaka")] == ["", "abak", "", "a", "abak+a"]
-    assert seg[("czytać", "czytać")] == ["", "czyt", "", "ać", "czyt+ać"]
+    assert seg[("abak", "abaka")] == ["", "abak", "", "", "", "abak"]
+    assert seg[("abaka", "abaka")] == ["", "abak", "", "a", "", "abak+a"]
+    assert seg[("czytać", "czytać")] == ["", "czyt", "", "ać", "", "czyt+ać"]
     assert seg[("bezdomny", "bezdomny")] == [
         "",
         "bezdomn",
         "",
         "y",
+        "",
         "bezdomn+y",
     ]
-    assert seg[("matki", "matka")] == ["", "matk", "", "i", "matk+i"]
-    assert seg[("czytam", "czytać")] == ["", "czyt", "", "am", "czyt+am"]
+    assert seg[("matki", "matka")] == ["", "matk", "", "i", "", "matk+i"]
+    assert seg[("czytam", "czytać")] == ["", "czyt", "", "am", "", "czyt+am"]
     assert seg[("nieczytający", "czytać")] == [
         "nie",
         "czyt",
         "",
         "ający",
+        "",
         "nie+czyt+ający",
     ]
     assert seg[("niebezdomnego", "bezdomny")] == [
@@ -169,6 +172,7 @@ def test_stage03c_segments_inflections_and_propagates_cuts(
         "bezdomn",
         "",
         "ego",
+        "",
         "nie+bezdomn+ego",
     ]
 
@@ -270,16 +274,17 @@ def test_stage03c_handles_separators_and_removes_urls(
     )
 
     seg = _read_table(result.segmentations_path)
-    assert seg[("abs-em", "abs")] == ["", "abs", "-", "em", "abs+-+em"]
+    assert seg[("abs-em", "abs")] == ["", "abs", "-", "em", "", "abs+-+em"]
     assert seg[(f"allemande{apos}a", "allemande")] == [
         "",
         "allemande",
         apos,
         "a",
+        "",
         f"allemande+{apos}+a",
     ]
-    assert seg[("dj'ami", "dj")] == ["", "dj", "'", "ami", "dj+'+ami"]
-    assert seg[("fam-ach", "fama")] == ["", "fam", "-", "ach", "fam+-+ach"]
+    assert seg[("dj'ami", "dj")] == ["", "dj", "'", "ami", "", "dj+'+ami"]
+    assert seg[("fam-ach", "fama")] == ["", "fam", "-", "ach", "", "fam+-+ach"]
 
     assert _read_table(result.non_alpha_path) == {
         ("dwu-", "dwa"): ["", "dw", "u-"]
@@ -292,3 +297,132 @@ def test_stage03c_handles_separators_and_removes_urls(
     assert result.separated_rows == len(seg)
     assert result.separators == {"'": 1, "-": 2, apos: 1}
     assert result.removed_url_rows == len(removed_urls)
+
+
+def test_stage03c_peels_verb_clitics_and_segments_proper_names(
+    tmp_path: Path,
+) -> None:
+    """Discover verb clitics and segment active proper names."""
+    s2 = tmp_path / "02"
+    s3a = tmp_path / "03a"
+    s3b = tmp_path / "03b"
+    out = tmp_path / "03c"
+
+    _write_tsv(
+        s2 / "inflections.tsv",
+        "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
+        "in_nkjp1m\tsource_count\tnkjp1m_freq\ttags",
+        [
+            "czytał\tczytać\t0\t1\t1\t0\t2\t0\tpraet:sg:m1:imperf",
+            "czytałem\tczytać\t0\t1\t1\t1\t3\t5\tpraet:sg:m1:imperf:pri",
+            "czytała\tczytać\t0\t1\t1\t0\t2\t0\tpraet:sg:f:imperf",
+            "czytałaby\tczytać\t0\t1\t1\t0\t2\t0\tcond:sg:f:imperf",
+            "czytałabym\tczytać\t0\t1\t1\t1\t3\t2\tcond:sg:f:imperf:pri",
+            "czytali\tczytać\t0\t1\t1\t0\t2\t0\tpraet:pl:m1:imperf",
+            "czytaliśmy\tczytać\t0\t1\t1\t0\t2\t0\tpraet:pl:m1:imperf:pri",
+            "wyczytała\twyczytać\t0\t1\t1\t0\t2\t0\tpraet:sg:f:perf",
+            "wyczytałaby\twyczytać\t0\t1\t1\t0\t2\t0\tcond:sg:f:perf",
+            "wyczytałabym\twyczytać\t0\t1\t1\t0\t2\t0\tcond:sg:f:perf:pri",
+            # Missing feminine base must NOT discover aby/am
+            "biegał\tbiegać\t0\t1\t1\t0\t2\t0\tpraet:sg:m1.m2.m3:imperf",
+            "biegałaby\tbiegać\t0\t1\t1\t0\t2\t0\tcond:sg:f:imperf",
+            "biegałam\tbiegać\t0\t1\t1\t0\t2\t0\tpraet:sg:f:imperf:pri",
+            "dobrym\tdobry\t0\t1\t1\t1\t3\t10\tadj:sg:inst:m1:pos",
+        ],
+    )
+    _write_tsv(
+        s2 / "proper_name_inflections.tsv",
+        "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
+        "in_nkjp1m\tsource_count\tnkjp1m_freq\ttags",
+        [
+            "warszawy\twarszawa\t0\t1\t1\t1\t3\t20\tsubst:sg:gen:f",
+            "krakowa\tkraków\t0\t1\t1\t1\t3\t15\tsubst:sg:gen:m3",
+        ],
+    )
+    _write_tsv(
+        s2 / "identity_forms.tsv",
+        "word\tin_metamorphosis\tin_sgjp\tin_polimorf\tin_nkjp1m\t"
+        "source_count\tpos\tnkjp1m_freq\ttags",
+        [
+            "warszawa\t0\t1\t1\t1\t3\tproper\t30\tsubst:sg:nom:f",
+        ],
+    )
+    _write_tsv(
+        s3a / "prefix_segmentations.tsv",
+        "word\tmorphs",
+        ["wyczytać\twy+czytać"],
+    )
+
+    result = build_stage03c(
+        Stage03cOptions(
+            stage02_dir=s2,
+            stage03a_dir=s3a,
+            stage03b_dir=s3b,
+            output_dir=out,
+            min_prefix_lemmas=2,
+            min_clitic_lemmas=1,
+            segmentation_sample_modulus=1,
+            proper_sample_modulus=1,
+            propagated_sample_modulus=1,
+            alternation_sample_modulus=1,
+        )
+    )
+
+    seg = _read_table(result.segmentations_path)
+    prop = _read_table(result.propagated_path)
+    proper = _read_table(result.proper_segmentations_path)
+    alt = _read_table(result.alternations_path)
+
+    assert seg[("czytałabym", "czytać")] == [
+        "",
+        "czyt",
+        "",
+        "ała",
+        "by+m",
+        "czyt+ała+by+m",
+    ]
+    assert seg[("czytałem", "czytać")] == [
+        "",
+        "czyt",
+        "",
+        "ał",
+        "em",
+        "czyt+ał+em",
+    ]
+    assert seg[("czytaliśmy", "czytać")] == [
+        "",
+        "czyt",
+        "",
+        "ali",
+        "śmy",
+        "czyt+ali+śmy",
+    ]
+    assert seg[("biegałaby", "biegać")] == [
+        "",
+        "bieg",
+        "",
+        "ała",
+        "by",
+        "bieg+ała+by",
+    ]
+    assert seg[("biegałam", "biegać")] == [
+        "",
+        "bieg",
+        "",
+        "ała",
+        "m",
+        "bieg+ała+m",
+    ]
+    assert seg[("dobrym", "dobry")] == ["", "dobr", "", "ym", "", "dobr+ym"]
+    assert prop[("wyczytałabym", "wyczytać")] == [
+        "wy+czytać",
+        "wy+czyt+ała+by+m",
+    ]
+
+    assert proper == {
+        ("warszawa", "warszawa"): ["", "warszaw", "", "a", "", "warszaw+a"],
+        ("warszawy", "warszawa"): ["", "warszaw", "", "y", "", "warszaw+y"],
+    }
+    assert ("krakowa", "kraków") in alt
+    assert result.proper_clean_rows == len(proper)
+    assert result.clitics == {"by": 5, "em": 1, "m": 3, "śmy": 1}

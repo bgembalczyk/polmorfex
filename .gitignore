@@ -9,6 +9,7 @@ data/downloads/
 data/stages/*/lemmas.tsv
 data/stages/*/words.tsv
 data/stages/*/inflections.tsv
+data/stages/*/proper_name_inflections.tsv
 data/stages/*/identity_forms.tsv
 data/stages/*/derivations.tsv
 data/stages/*/ambiguous.tsv
@@ -23,6 +24,7 @@ data/stages/*/prefix_segmentations.tsv
 data/stages/*/suffix_segmentations.tsv
 data/stages/*/prefix_suffix_segmentations.tsv
 data/stages/*/inflection_segmentations.tsv
+data/stages/*/proper_inflection_segmentations.tsv
 data/stages/*/propagated_segmentations.tsv
 data/stages/*/adverb_segmentations.tsv
 data/stages/*/uninflected_words.tsv

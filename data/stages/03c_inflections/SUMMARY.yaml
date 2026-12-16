@@ -1,39 +1,62 @@
 stage: 03c_inflections
-description: Consonant-preserving inflectional segmentation of Stage 02 inflections.tsv
-  and citation forms from identity_forms.tsv, with data-driven paradigm prefix discovery
-  (nie+, naj+), orthographic separator handling (hyphen/apostrophe), propagation of
-  Stage 03a/03b cuts, and deadjectival adverb uninflected adverbs.
+description: Consonant-preserving inflectional segmentation of Stage 02 inflections.tsv,
+  proper_name_inflections.tsv, and citation forms from identity_forms.tsv, with data-driven
+  paradigm prefix discovery (nie+, naj+), agglutinative verb clitic peeling (+by,
+  +m, +ś, +em, +eś, +śmy, +ście), orthographic separator handling (hyphen/apostrophe),
+  propagation of Stage 03a/03b cuts, and deadjectival adverb segmentation.
 upstream_stage:
   stage: 02_word_relations
   file: data/stages/02_word_relations/inflections.tsv
   inflection_rows: 4370670
+  proper_inflection_rows: 532537
   citation_rows: 262692
-  sha256: ccd81598e26b7c5d64a606ad82711329fe14eec7e8c52dfcbbe2d24a91b96a3b
+  proper_citation_rows: 80199
+  sha256: 1e72d8f36e3747a843faaff36329e8ba4b3781a6bfc717ec520e5efcc64da6f9
 discovered_prefixes:
 - naj
 - nie
+discovered_clitics:
+  conditional:
+  - by
+  personal:
+  - ście
+  - śmy
+  - em
+  - eś
+  - m
+  - ś
 stats:
   clean_rows: 3840193
-  citation_rows: 262620
+  proper_clean_rows: 524188
+  citation_rows: 342799
   prefixed_rows: 537296
-  separated_rows: 1481
+  separated_rows: 5898
   separators:
     '''': 76
-    '-': 894
-    ’: 511
-  zero_ending_rows: 123305
+    '-': 4046
+    ’: 1776
+  clitic_rows: 720143
+  clitics:
+    by: 432125
+    em: 28683
+    eś: 28697
+    m: 143447
+    ś: 143485
+    ście: 115887
+    śmy: 115890
+  zero_ending_rows: 170230
   propagated_rows: 911016
   adverb_rows: 14463
   uninflected_rows: 8096
-  unique_stems: 252668
-  unique_endings: 1261
+  unique_stems: 315138
+  unique_endings: 1095
 tables:
   inflection_segmentations:
     path: inflection_segmentations.tsv
     storage: local
     rows: 3840193
-    bytes: 226514531
-    sha256: 67411b886bc1243a11b8190573ea32c714a175b5e211a8da9890a4cc04ab9ef5
+    bytes: 231651017
+    sha256: 76bf2543686829fc16cc94a5a1f62efe73654bc57c0989b3907b3976e4294595
     columns:
     - word
     - base_lemma
@@ -41,18 +64,39 @@ tables:
     - stem
     - separator
     - ending
+    - clitics
     - morphs
     sample_file:
       path: sample_inflection_segmentations.tsv
       storage: git
       rows: 2565
-      sha256: 5e096e67811f749950ec264f3d55c19b5c93ca721981347ad7a24f683932cb12
+      sha256: cea14c31000b160b4a438065b99cf19b8b77ee5f702e33faf136f54c72eb034b
+  proper_inflection_segmentations:
+    path: proper_inflection_segmentations.tsv
+    storage: local
+    rows: 524188
+    bytes: 24099667
+    sha256: 8b5facfbf42ac99bc931cbae48c067f02eac3344ee0e9e3d2bac48345941afb3
+    columns:
+    - word
+    - base_lemma
+    - prefix
+    - stem
+    - separator
+    - ending
+    - clitics
+    - morphs
+    sample_file:
+      path: sample_proper_inflection_segmentations.tsv
+      storage: git
+      rows: 363
+      sha256: 479cc127b400f943058cd1b8219c932ea5750f000a00e438fd2fd8c3ed06b679
   propagated_segmentations:
     path: propagated_segmentations.tsv
     storage: local
     rows: 911016
-    bytes: 47064993
-    sha256: 784f607943ed42129e10016e5f263fad5cf4f0570d77c37827e3f6beb7e14086
+    bytes: 47361115
+    sha256: 632ca9ea73b3048586f4dd13f6cf71c167ea5fdc77f8ef5d3878b9a2dff9a456
     columns:
     - word
     - base_lemma
@@ -62,7 +106,7 @@ tables:
       path: sample_propagated_segmentations.tsv
       storage: git
       rows: 3005
-      sha256: 4f27825d5848c31ba5f4a681411da15a427d3e4f557f7e643badbfa24d056dfa
+      sha256: 12e9b9ca5998278336d4aaa3de843e2f57b01d765a35e04312394def5e0a0749
   adverb_segmentations:
     path: adverb_segmentations.tsv
     storage: local
@@ -105,21 +149,30 @@ tables:
     columns:
     - morph
     - words
+  clitics:
+    path: clitics.tsv
+    storage: git
+    rows: 7
+    bytes: 85
+    sha256: cd94efe812f607b0cce6ab9fd55a5b9c5bcf10d714b5f8befa7242c9ea8b5d07
+    columns:
+    - morph
+    - words
   endings:
     path: endings.tsv
     storage: git
-    rows: 1261
-    bytes: 12816
-    sha256: fa044b6a5edb6d6cc0e639478467f333597aaaa697099831b5e08a34c18b059b
+    rows: 1095
+    bytes: 10082
+    sha256: 935e99003dccb2225de563bb4380f5382b0578658380cacdc67a2a25a32837e7
     columns:
     - morph
     - words
   stems:
     path: stems.tsv
     storage: local
-    rows: 252668
-    bytes: 3835388
-    sha256: e6a388890aa24641c2a32c69d3abe62a16a63a62aba891aa485f1737567b13e1
+    rows: 315138
+    bytes: 4545504
+    sha256: de99800a3f9c76734e0e53203c4c030b26bf34890bd1819b84d18b2aee6928d3
     columns:
     - morph
     - words
@@ -127,9 +180,9 @@ deferred:
   non_alphabetic_endings:
     path: deferred/non_alphabetic_endings.tsv
     storage: local
-    rows: 8
-    bytes: 265
-    sha256: 502172ae9f9203d7f0bf50eed425f9d63ff923220ec03896f4526a8594ae5799
+    rows: 16
+    bytes: 431
+    sha256: 9e7050d2e3447b0d53d37534c9ac3f637bd8d12a515811aac26dd463cb53792f
     columns:
     - word
     - base_lemma
@@ -139,18 +192,18 @@ deferred:
     sample_file:
       path: deferred/sample_non_alphabetic_endings.tsv
       storage: git
-      rows: 0
-      sha256: f1e344326f3d95b0d0ac19286ac08f2c122b34f77f436071eaf4d6ebcb64a0eb
+      rows: 2
+      sha256: c725932c36519265756f1d2de2946e3f6de9386d08c8dacc093c11b635bd0d88
 linguistic:
   reasons:
-    short_stem: 3269
-    stem_alternation: 789857
+    short_stem: 3459
+    stem_alternation: 878207
   alternations:
     path: linguistic/alternations.tsv
     storage: local
-    rows: 793126
-    bytes: 47489774
-    sha256: 604e326e01f24d5ba771d5e5f24612db9f44b796a2f08a8874e8bca2ddbb0434
+    rows: 881666
+    bytes: 51547621
+    sha256: f509bcd2b609fb9a4426315a4fa1f322e8d0f6ac7674f6ebae6b192edaf1d923
     columns:
     - word
     - base_lemma
@@ -159,8 +212,8 @@ linguistic:
     sample_file:
       path: linguistic/sample_alternations.tsv
       storage: git
-      rows: 1618
-      sha256: 9334e26b8e93b36c024473d12ca849f09073fb0e90fbfbd750b3be0903b2581d
+      rows: 1807
+      sha256: ec12af118bb410e05a7493932b5c0bf35994e59eae7987873f6249bbca2628c6
 removed:
   urls:
     path: removed/urls.tsv

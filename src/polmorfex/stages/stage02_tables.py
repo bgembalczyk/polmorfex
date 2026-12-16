@@ -54,6 +54,16 @@ _INFLECTION_FLAG_COLUMNS = flag_columns(INFLECTION_SOURCES)
 
 
 _INFLECTION_COLUMNS = ["word", "base_lemma", *_INFLECTION_FLAG_COLUMNS]
+_ACTIVE_INFLECTION_COLUMNS = [*_INFLECTION_COLUMNS, "nkjp1m_freq", "tags"]
+_EMPTY_TAGS = "-"
+
+
+@dataclass(frozen=True, slots=True)
+class PairAnnotations:
+    """Per-pair NKJP1M token frequencies and grammatical tags."""
+
+    nkjp_freq: dict[Pair, int]
+    tags: dict[Pair, str]
 
 
 _DERIVATION_COLUMNS = [
@@ -114,16 +124,31 @@ def _write_inflection_files(
     pairs: dict[Pair, int],
     modulus: int,
     sample_prefix: str = "",
+    annotations: PairAnnotations | None = None,
 ) -> tuple[TableInfo, dict[str, object]]:
     ordered = sorted(pairs.items())
-    write_tsv(
-        data_path,
-        _INFLECTION_COLUMNS,
-        (
-            f"{word}\t{lemma}\t{format_flags(m, INFLECTION_SOURCES)}"
-            for (word, lemma), m in ordered
-        ),
-    )
+    if annotations is None:
+        write_tsv(
+            data_path,
+            _INFLECTION_COLUMNS,
+            (
+                f"{word}\t{lemma}\t{format_flags(m, INFLECTION_SOURCES)}"
+                for (word, lemma), m in ordered
+            ),
+        )
+    else:
+        freqs = annotations.nkjp_freq
+        tags = annotations.tags
+        write_tsv(
+            data_path,
+            _ACTIVE_INFLECTION_COLUMNS,
+            (
+                f"{word}\t{lemma}\t{format_flags(m, INFLECTION_SOURCES)}\t"
+                f"{freqs.get((word, lemma), 0)}\t"
+                f"{tags.get((word, lemma), _EMPTY_TAGS)}"
+                for (word, lemma), m in ordered
+            ),
+        )
     sample_path = data_path.with_name(f"sample_{data_path.name}")
     sample = _sample_info(
         sample_path,
@@ -139,13 +164,14 @@ def _write_inflection_files(
     return _table_info(data_path, len(pairs)), sample
 
 
-def _write_inflections_table(
-    output_dir: Path,
+def _write_active_inflections_table(
+    data_path: Path,
     pairs: dict[Pair, int],
     modulus: int,
+    annotations: PairAnnotations,
 ) -> tuple[TableInfo, dict[str, object]]:
     info, sample = _write_inflection_files(
-        output_dir / "inflections.tsv", pairs, modulus
+        data_path, pairs, modulus, annotations=annotations
     )
     return info, {
         "path": info.path.name,
@@ -153,7 +179,7 @@ def _write_inflections_table(
         "rows": info.rows,
         "bytes": info.path.stat().st_size,
         "sha256": info.sha256,
-        "columns": list(_INFLECTION_COLUMNS),
+        "columns": list(_ACTIVE_INFLECTION_COLUMNS),
         "per_source": _per_source(pairs.values()),
         "sample_file": sample,
     }
@@ -192,20 +218,32 @@ def _write_queued_inflections_file(
 
 def _write_identity_forms_table(
     output_dir: Path,
-    forms: dict[str, int],
-    identity_pos: dict[str, str],
+    part: PartitionedRelations,
     modulus: int,
-    related_words: set[str],
+    annotations: PairAnnotations,
 ) -> tuple[TableInfo, dict[str, object]]:
     data_path = output_dir / "identity_forms.tsv"
+    forms = part.identity_forms
+    identity_pos = part.identity_pos
+    related_words = collect_related_words(part)
+    freqs = annotations.nkjp_freq
+    tags = annotations.tags
     ordered = sorted(forms.items())
-    columns = ["word", *_INFLECTION_FLAG_COLUMNS, "pos"]
+    columns = [
+        "word",
+        *_INFLECTION_FLAG_COLUMNS,
+        "pos",
+        "nkjp1m_freq",
+        "tags",
+    ]
     write_tsv(
         data_path,
         columns,
         (
             f"{word}\t{format_flags(mask, INFLECTION_SOURCES)}\t"
-            f"{identity_pos.get(word, '')}"
+            f"{identity_pos.get(word, '')}\t"
+            f"{freqs.get((word, word), 0)}\t"
+            f"{tags.get((word, word), _EMPTY_TAGS)}"
             for word, mask in ordered
         ),
     )
@@ -376,6 +414,7 @@ class Written:
     """Table handles and their ``SUMMARY.yaml`` sections."""
 
     inflections: tuple[TableInfo, dict[str, object]]
+    proper_name_inflections: tuple[TableInfo, dict[str, object]]
     identity_forms: tuple[TableInfo, dict[str, object]]
     derivations: tuple[TableInfo, dict[str, object]]
     ambiguous: tuple[TableInfo, dict[str, object]]
@@ -389,11 +428,16 @@ class Written:
     deferred_polimorf_conflicts: tuple[TableInfo, dict[str, object]]
 
 
-def write_tables(opts: Stage02Options, part: PartitionedRelations) -> Written:
+def write_tables(
+    opts: Stage02Options,
+    part: PartitionedRelations,
+    annotations: PairAnnotations | None = None,
+) -> Written:
     """Write every table, deferred queue, and linguistic queue."""
     out = opts.output_dir
     deferred_dir = out / "deferred"
     linguistic_dir = out / "linguistic"
+    ann = annotations if annotations is not None else PairAnnotations({}, {})
     return Written(
         linguistic_morphemes=_write_conflict_file(
             linguistic_dir,
@@ -430,9 +474,9 @@ def write_tables(opts: Stage02Options, part: PartitionedRelations) -> Written:
             deferred_dir,
             "proper_name_inflections",
             (
-                "Non-identity inflectional pairs whose Morfeusz semantic "
-                "label is exclusively a proper name (e.g. nazwisko, imię, "
-                "nazwa_geograficzna), set aside from common-word inflections."
+                "Multi-lemma or common-word-colliding proper-name "
+                "inflectional pairs set aside from active proper-name "
+                "inflections."
             ),
             part.deferred_proper_name_infl,
             opts.proper_name_sample_modulus,
@@ -480,15 +524,23 @@ def write_tables(opts: Stage02Options, part: PartitionedRelations) -> Written:
             part.deferred_polimorf_conflicts,
             opts.polimorf_conflict_sample_modulus,
         ),
-        inflections=_write_inflections_table(
-            out, part.inflections, opts.inflection_sample_modulus
+        inflections=_write_active_inflections_table(
+            out / "inflections.tsv",
+            part.inflections,
+            opts.inflection_sample_modulus,
+            ann,
+        ),
+        proper_name_inflections=_write_active_inflections_table(
+            out / "proper_name_inflections.tsv",
+            part.proper_name_inflections,
+            opts.proper_name_sample_modulus,
+            ann,
         ),
         identity_forms=_write_identity_forms_table(
             out,
-            part.identity_forms,
-            part.identity_pos,
+            part,
             opts.identity_sample_modulus,
-            collect_related_words(part),
+            ann,
         ),
         derivations=_write_derivations_table(
             out, part.derivations, opts.derivation_sample_modulus
@@ -529,6 +581,7 @@ def write_summary(
         },
         "tables": {
             "inflections": written.inflections[1],
+            "proper_name_inflections": written.proper_name_inflections[1],
             "identity_forms": written.identity_forms[1],
             "derivations": written.derivations[1],
             "ambiguous": written.ambiguous[1],
