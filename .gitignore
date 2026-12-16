@@ -29,6 +29,8 @@ data/stages/*/uninflected_words.tsv
 data/stages/*/deferred/non_alphabetic_endings.tsv
 data/stages/*/linguistic/alternations.tsv
 data/stages/03c_inflections/stems.tsv
+data/stages/04_morphs/word_morphs.tsv
+data/stages/04_morphs/stems.tsv
 data/stages/**/*.tsv.gz
 data/stages/**/*.jsonl
 data/stages/**/*.parquet

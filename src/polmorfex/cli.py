@@ -58,6 +58,13 @@ from polmorfex.stages.stage03c_inflections import (
     Stage03cOptions,
     build_stage03c,
 )
+from polmorfex.stages.stage04_morphs import (
+    DEFAULT_OUTPUT_DIR as STAGE04_OUTPUT_DIR,
+)
+from polmorfex.stages.stage04_morphs import (
+    Stage04Options,
+    build_stage04,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -232,6 +239,31 @@ def _cmd_stage03c(args: argparse.Namespace) -> None:
         f"{result.non_alpha_path}\n"
         f"  linguistic:   {result.linguistic} -> {result.alternations_path}\n"
         f"  -> {result.segmentations_path}\n"
+        f"Summary -> {result.summary_path}\n"
+    )
+
+
+def _cmd_stage04(args: argparse.Namespace) -> None:
+    result = build_stage04(
+        Stage04Options(
+            stage01_dir=args.stage01_dir,
+            stage02_dir=args.stage02_dir,
+            stage03a_dir=args.stage03a_dir,
+            stage03b_dir=args.stage03b_dir,
+            stage03c_dir=args.stage03c_dir,
+            output_dir=args.output_dir,
+        )
+    )
+    sys.stdout.write(
+        f"stage04 complete in {result.elapsed_seconds:.2f}s:\n"
+        f"  word_morphs: {result.word_rows} rows "
+        f"({result.unique_words} unique words, "
+        f"{result.dual_analysis_words} dual-analysis) -> "
+        f"{result.word_morphs_path}\n"
+        f"  morphs:      prefixes={result.prefixes}, "
+        f"suffixes={result.suffixes}, interfixes={result.interfixes}, "
+        f"endings={result.endings}, stems={result.stems}, "
+        f"multi_role={result.multi_role_morphs}\n"
         f"Summary -> {result.summary_path}\n"
     )
 
@@ -516,6 +548,52 @@ def _build_parser() -> argparse.ArgumentParser:
         "--output-dir",
         type=Path,
         default=STAGE03C_OUTPUT_DIR,
+        help="Output directory for stage artifacts.",
+    )
+
+    stage04 = subparsers.add_parser(
+        "stage04",
+        help=(
+            "Build unified word-to-morph decompositions and rich "
+            "per-morph-type tables from Stages 01-03c."
+        ),
+        epilog=_PATHS_NOTE,
+    )
+    stage04.set_defaults(handler=_cmd_stage04)
+    stage04.add_argument(
+        "--stage01-dir",
+        type=Path,
+        default=STAGE01_OUTPUT_DIR,
+        help="Directory containing Stage 01 lemmas.tsv.",
+    )
+    stage04.add_argument(
+        "--stage02-dir",
+        type=Path,
+        default=STAGE02_OUTPUT_DIR,
+        help="Directory containing Stage 02 TSV tables.",
+    )
+    stage04.add_argument(
+        "--stage03a-dir",
+        type=Path,
+        default=STAGE03A_OUTPUT_DIR,
+        help="Directory containing Stage 03a segmentation tables.",
+    )
+    stage04.add_argument(
+        "--stage03b-dir",
+        type=Path,
+        default=STAGE03B_OUTPUT_DIR,
+        help="Directory containing Stage 03b compounds_o.tsv.",
+    )
+    stage04.add_argument(
+        "--stage03c-dir",
+        type=Path,
+        default=STAGE03C_OUTPUT_DIR,
+        help="Directory containing Stage 03c segmentation tables.",
+    )
+    stage04.add_argument(
+        "--output-dir",
+        type=Path,
+        default=STAGE04_OUTPUT_DIR,
         help="Output directory for stage artifacts.",
     )
 

@@ -29,6 +29,10 @@ from polmorfex.stages.stage03c_inflections import (
     Stage03cOptions,
     build_stage03c,
 )
+from polmorfex.stages.stage04_morphs import (
+    Stage04Options,
+    build_stage04,
+)
 from tests.test_stages_vocab import _create_fixture_sources
 
 _GOLDEN = Path(__file__).with_name("golden.json")
@@ -138,6 +142,19 @@ def test_stage_outputs_match_golden_hashes(
             uninflected_sample_modulus=1,
             alternation_sample_modulus=1,
             non_alpha_sample_modulus=1,
+        )
+    )
+
+    build_stage04(
+        Stage04Options(
+            stage01_dir=out / "01",
+            stage02_dir=out / "02",
+            stage03a_dir=out / "03a",
+            stage03b_dir=out / "03b",
+            stage03c_dir=out / "03c",
+            output_dir=out / "04",
+            word_sample_modulus=1,
+            stem_sample_modulus=1,
         )
     )
 
