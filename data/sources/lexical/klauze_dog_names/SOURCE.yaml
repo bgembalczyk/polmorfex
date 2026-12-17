@@ -1,0 +1,53 @@
+id: klauze_dog_names
+name: Nazwy ras psów w socjolekcie miłośników psów
+language: pl
+iso639_3: pol
+upstream:
+  website: https://pressto.amu.edu.pl/index.php/pspsj/article/view/11993
+  imported_at: "2026-12-17"
+license:
+  name: Creative Commons Attribution-NoDerivatives 4.0 International
+  url: https://creativecommons.org/licenses/by-nd/4.0/
+  note: >-
+    As stated on the article page. Keep anything extracted from the
+    article local; do not commit it.
+citation:
+  authors: Małgorzata Klauze
+  title: >-
+    Językowe sposoby kreowania nazw ras psów w socjolekcie miłośników
+    psów (uwagi na podstawie materiału zebranego z forów internetowych
+    przeznaczonych dla miłośników psów)
+  journal: Poznańskie Studia Polonistyczne. Seria Językoznawcza
+  volume: 24
+  issue: 2
+  pages: "217-232"
+  year: 2017
+  doi: 10.14746/pspsj.2017.24.2.13
+files:
+  - path: article.pdf
+    storage: external
+    url: >-
+      https://pressto.amu.edu.pl/index.php/pspsj/article/download/11993/11854
+    sha256: 02dbff22a2a8d5bfc14ae1104473ffea68681647cce92fa5a3dd091afd3780fa
+    bytes: 283569
+    kind: article
+    format: pdf
+    stats:
+      pages: 16
+notes:
+  - >-
+    Unofficial dog breed names with the breed they stand for, grouped by
+    how they are formed: suffixes, suffixes for bitches, acronyms,
+    clippings, ellipses, paradigmatic derivation and new meanings.
+  - >-
+    names.tsv next to the download is a local transcription of those
+    lists (columns derivative, gloss, type, affix; 109 rows), made from
+    pdftotext -layout output. fetch does not create it. type follows the
+    article's sections; affix is empty where the article names none.
+    Phrases such as "lampart Bałkanów" are left out.
+  - >-
+    The article analyses 213 names (163 formed words, 45 new meanings, 5
+    phrases) and prints only examples of them.
+  - >-
+    The gloss is the breed name, often several words, so not every pair
+    is a plain base and derivative relation. Not used by the pipeline yet.
