@@ -1,0 +1,51 @@
+id: it_english_borrowings
+name: English > Polish borrowings in IT
+language: pl
+iso639_3: pol
+upstream:
+  repository: https://github.com/krzwierz79/IT_english_borrowings
+  commit: 6f041fc9c0c821aef66fa653fa0af978eb631bed
+  imported_at: "2026-12-17"
+license:
+  spdx: GPL-3.0-only
+  url: https://www.gnu.org/licenses/gpl-3.0.html
+  file: LICENSE.txt
+citation:
+  authors: krzwierz79 and contributors
+  title: English > Polish borrowings in IT
+  url: https://github.com/krzwierz79/IT_english_borrowings
+files:
+  - path: borrowings.tsv
+    sha256: b14b78aef61d2b8e5c854eea80a865ae57dbf3bfe4427b91ee25c3fe657725be
+    bytes: 5581
+    rows: 150
+    kind: loanword_list
+    format: tsv
+    encoding: utf-8
+    has_header: true
+    columns:
+      - english
+      - polonized
+      - polish_equivalent
+  - path: LICENSE.txt
+    sha256: 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+    bytes: 35149
+    kind: license
+    format: txt
+    encoding: utf-8
+  - path: upstream-readme.txt
+    storage: external
+    url: >-
+      https://raw.githubusercontent.com/krzwierz79/IT_english_borrowings/6f041fc9c0c821aef66fa653fa0af978eb631bed/README.md
+    sha256: a89fd6ad762396fdb593b68cd4390c6ff31657760268ec2060fa6455c2256b4f
+    bytes: 7663
+    kind: original_source
+    format: markdown
+    encoding: utf-8
+notes:
+  - >-
+    On 2026-12-17 polmorfex extracted the upstream README table to TSV,
+    trimmed cell padding and replaced four stray pipes inside English
+    terms with spaces. Original spellings, variants, and six empty
+    cells in the polonized column are preserved. The upstream Markdown is
+    cached with a .txt extension to preserve its bytes during linting.
