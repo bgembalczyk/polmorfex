@@ -1,0 +1,49 @@
+id: ccpl
+name: Corpus of the Colloquial Polish Language
+language: pl
+iso639_3: pol
+upstream:
+  website: http://hdl.handle.net/11321/637
+  repository: CLARIN-PL
+  version: "3.05"
+  published: "2019-04-03"
+  imported_at: "2026-12-17"
+license:
+  spdx: CC-BY-4.0
+  url: https://creativecommons.org/licenses/by/4.0/
+citation:
+  authors: >-
+    Marcin Oleksy, Daria Dominiak, Anita Wróż, Wioleta Kobylińska,
+    Dagmara Kałkus, Kamila Zielińska, Dominika Fikus, Wiktor
+    Walentynowicz
+  title: Corpus of the Colloquial Polish Language
+  publisher: SentiOne
+  year: 2019
+  url: http://hdl.handle.net/11321/637
+files:
+  - path: ccpl-3.05.zip
+    storage: external
+    url: >-
+      https://clarin-pl.eu/server/api/core/bitstreams/03e7b5ce-91e6-4123-b764-e3b5bcf85ab8/content
+    sha256: 988939ac82ec2db1e86e95c693326cdd83753a33211a2535e9b3eed1c8596406
+    bytes: 7390199
+    kind: annotated_corpus
+    format: zip
+    encoding: utf-8
+    stats:
+      documents: 7561
+      unparsable_documents: 10
+      tokens: 400604
+notes:
+  - >-
+    Not used by the pipeline yet. One CCL XML file per document; each
+    token has its form, lemma, NKJP tag and organisation and location
+    name annotations. There is no morpheme segmentation.
+  - >-
+    The stats count tokens of the documents that parse.
+  - >-
+    Upstream name: "CCPL - anonimizacja_xml_out_ver(3.05).zip". The
+    annotation guidelines are a separate PDF in the same record.
+  - >-
+    User-generated content: treat it as possibly holding personal data
+    despite the anonymisation named in the upstream file.
