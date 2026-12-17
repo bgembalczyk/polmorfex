@@ -33,9 +33,9 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
     sources_dir = root / "sources"
     downloads_dir = root / "downloads"
 
-    (sources_dir / "morfs" / "morphynet").mkdir(parents=True)
+    (sources_dir / "lexical" / "morphynet").mkdir(parents=True)
     (
-        sources_dir / "morfs" / "morphynet" / "pol.derivational.v1.tsv"
+        sources_dir / "lexical" / "morphynet" / "pol.derivational.v1.tsv"
     ).write_text(
         "słowo\tsłownik\tN\tN\tnik\tsuffix\n"
         "Dom\tDomek\tN\tN\tek\tsuffix\n"
@@ -54,10 +54,10 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
         encoding="utf-8",
     )
 
-    (sources_dir / "morfs" / "unisegments_metamorphosis").mkdir(parents=True)
+    (sources_dir / "lexical" / "unisegments_metamorphosis").mkdir(parents=True)
     (
         sources_dir
-        / "morfs"
+        / "lexical"
         / "unisegments_metamorphosis"
         / "pol-Metamorphosis.useg"
     ).write_text(
@@ -66,8 +66,8 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
         encoding="utf-8",
     )
 
-    (downloads_dir / "morfs" / "sgjp").mkdir(parents=True)
-    (downloads_dir / "morfs" / "sgjp" / "sgjp-20261115.tab").write_text(
+    (downloads_dir / "lexical" / "sgjp").mkdir(parents=True)
+    (downloads_dir / "lexical" / "sgjp" / "sgjp-20261115.tab").write_text(
         "#!DICT-ID test\n"
         "#<COPYRIGHT>\n"
         "Copyright notice line\n"
@@ -83,9 +83,9 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
         encoding="utf-8",
     )
 
-    (downloads_dir / "morfs" / "polimorf").mkdir(parents=True)
+    (downloads_dir / "lexical" / "polimorf").mkdir(parents=True)
     with gzip.open(
-        downloads_dir / "morfs" / "polimorf" / "polimorf-20261115.tab.gz",
+        downloads_dir / "lexical" / "polimorf" / "polimorf-20261115.tab.gz",
         "wt",
         encoding="utf-8",
     ) as gz:
@@ -95,7 +95,7 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
             "ekstry\tekstra\tadj\t\t\n"
         )
 
-    (downloads_dir / "morfs" / "nkjp1m").mkdir(parents=True)
+    (downloads_dir / "lexical" / "nkjp1m").mkdir(parents=True)
     for split, tokens, lemmas in (
         (
             "train",
@@ -106,29 +106,29 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
         ("test", ["tylko_forma"], ["tylko_lemat"]),
     ):
         (
-            downloads_dir / "morfs" / "nkjp1m" / f"nkjp1m_{split}.jsonl"
+            downloads_dir / "lexical" / "nkjp1m" / f"nkjp1m_{split}.jsonl"
         ).write_text(
             json.dumps({"tokens": tokens, "lemmas": lemmas}) + "\n",
             encoding="utf-8",
         )
 
-    (downloads_dir / "morfs" / "polish_wfn").mkdir(parents=True)
+    (downloads_dir / "lexical" / "polish_wfn").mkdir(parents=True)
     with zipfile.ZipFile(
-        downloads_dir / "morfs" / "polish_wfn" / "polish-wfn-0.5.zip", "w"
+        downloads_dir / "lexical" / "polish_wfn" / "polish-wfn-0.5.zip", "w"
     ) as archive:
         archive.writestr(
             "polish-wfn-0.5/polish-wfn.tsv",
             "0\tdom\tdom\t\t\n1\tdomek\tdomek\t\t0\n2\tmama\tmama\t\t0\n",
         )
 
-    (sources_dir / "morfs" / "wiktionary_prefixes").mkdir(parents=True)
+    (sources_dir / "lexical" / "wiktionary_prefixes").mkdir(parents=True)
     (
-        sources_dir / "morfs" / "wiktionary_prefixes" / "prefixes.tsv"
+        sources_dir / "lexical" / "wiktionary_prefixes" / "prefixes.tsv"
     ).write_text("prefix\tsources\narcy\ten\n", encoding="utf-8")
 
-    (sources_dir / "morfs" / "wiktionary_suffixes").mkdir(parents=True)
+    (sources_dir / "lexical" / "wiktionary_suffixes").mkdir(parents=True)
     (
-        sources_dir / "morfs" / "wiktionary_suffixes" / "suffixes.tsv"
+        sources_dir / "lexical" / "wiktionary_suffixes" / "suffixes.tsv"
     ).write_text(
         "suffix\tsources\tkind\nyszcze\ten\tsuffix\n", encoding="utf-8"
     )
@@ -147,7 +147,7 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
             "external",
         ),
     ):
-        directory = sources_dir / "morfs" / source_id
+        directory = sources_dir / "lexical" / source_id
         _write_manifest(directory, names, storage)
 
     return sources_dir, downloads_dir

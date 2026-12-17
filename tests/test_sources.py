@@ -60,7 +60,7 @@ def test_sync_sources_downloads_and_caches_external_file(
 
     sources_dir = tmp_path / "sources"
     downloads_dir = tmp_path / "downloads"
-    src_dir = sources_dir / "morfs" / "demo"
+    src_dir = sources_dir / "lexical" / "demo"
     src_dir.mkdir(parents=True)
     (src_dir / "SOURCE.yaml").write_text(
         "\n".join(
@@ -92,7 +92,8 @@ def test_sync_sources_downloads_and_caches_external_file(
     assert first == [SyncResult("demo", "demo.tab", SyncStatus.DOWNLOADED)]
     assert calls == ["https://example.test/demo.tab"]
     assert (
-        compute_sha256(downloads_dir / "morfs" / "demo" / "demo.tab") == digest
+        compute_sha256(downloads_dir / "lexical" / "demo" / "demo.tab")
+        == digest
     )
 
     second = list(sync_sources(sources_dir, downloads_dir))
@@ -103,7 +104,7 @@ def test_sync_sources_downloads_and_caches_external_file(
 def test_sync_sources_rejects_checksum_mismatch(tmp_path: Path) -> None:
     """Verification fails loudly if a committed file is corrupted."""
     sources_dir = tmp_path / "sources"
-    src_dir = sources_dir / "morfs" / "broken"
+    src_dir = sources_dir / "lexical" / "broken"
     src_dir.mkdir(parents=True)
     (src_dir / "sample.tsv").write_text("abc\n", encoding="utf-8")
     (src_dir / "SOURCE.yaml").write_text(
@@ -200,7 +201,7 @@ def test_discover_manifests_rejects_missing_directory(
 
 
 def _write_external_manifest(sources_dir: Path, url: str) -> None:
-    directory = sources_dir / "morfs" / "demo"
+    directory = sources_dir / "lexical" / "demo"
     directory.mkdir(parents=True)
     (directory / "SOURCE.yaml").write_text(
         "id: demo\nname: X\nfiles:\n"
@@ -229,7 +230,7 @@ def test_failed_download_leaves_no_file(
 
     with pytest.raises(error or SourceError):
         list(sync_sources(tmp_path / "sources", tmp_path / "downloads"))
-    assert list((tmp_path / "downloads" / "morfs" / "demo").iterdir()) == []
+    assert list((tmp_path / "downloads" / "lexical" / "demo").iterdir()) == []
 
 
 def test_download_network_error_is_source_error(
@@ -255,7 +256,7 @@ def test_find_manifest_rejects_id_present_in_two_groups(
 ) -> None:
     """A source id belongs to exactly one group."""
     _write_external_manifest(tmp_path, "https://example.test/x")
-    shutil.copytree(tmp_path / "morfs", tmp_path / "other")
+    shutil.copytree(tmp_path / "lexical", tmp_path / "other")
 
     with pytest.raises(SourceError, match="found 2"):
         find_manifest(tmp_path, "demo")

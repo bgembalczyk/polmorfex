@@ -3,8 +3,8 @@
 ## Źródła danych
 
 Zewnętrzne zasoby morfologiczne dla języka polskiego są przechowywane osobno
-dla każdego źródła w [`data/sources/`](data/sources/README.md) (obecnie
-wszystkie w grupie `morfs/`) wraz z
+dla każdego źródła w [`data/sources/`](data/sources/README.md) w grupach
+`lexical/` (metadane o słowach) i `texts/` (same teksty), wraz z
 plikami metadanych `SOURCE.yaml` (pochodzenie, commit/wersja, licencja,
 cytowanie i sumy kontrolne SHA-256).
 

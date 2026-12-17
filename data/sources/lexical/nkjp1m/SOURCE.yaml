@@ -80,7 +80,7 @@ schema:
     - nkjp_ids
 notes:
   - >-
-    Stored externally (downloaded into data/downloads/morfs/nkjp1m/ via
+    Stored externally (downloaded into data/downloads/lexical/nkjp1m/ via
     `uv run polmorfex fetch --source nkjp1m`).
   - >-
     Manually disambiguated 1M-token balanced Polish corpus (NKJP1M-SGJP)

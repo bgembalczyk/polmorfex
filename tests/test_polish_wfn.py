@@ -31,7 +31,7 @@ _NODES = (
 
 
 def _sources(root: Path) -> None:
-    root /= "morfs"
+    root /= "lexical"
     suffixes = root / "wiktionary_suffixes"
     suffixes.mkdir(parents=True)
     (suffixes / "SOURCE.yaml").write_text(
