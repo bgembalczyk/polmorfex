@@ -11,7 +11,7 @@ from enum import IntFlag
 from typing import TYPE_CHECKING
 
 from polmorfex.core.source_flags import SourceFlag
-from polmorfex.sources import load_manifest, resolve_file_path
+from polmorfex.sources import find_manifest, resolve_file_path
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
@@ -431,9 +431,7 @@ def find_inputs(
     inputs: list[SourceInput] = []
     for source in sources:
         parser, suffix, chunks = plan[source]
-        manifest = load_manifest(
-            sources_dir / source.source_id / "SOURCE.yaml"
-        )
+        manifest = find_manifest(sources_dir, source.source_id)
         for path in declared_files(manifest, downloads_dir, suffix):
             if chunks:
                 inputs += _split_input(source, parser, path, chunks)

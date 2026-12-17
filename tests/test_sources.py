@@ -1,6 +1,7 @@
 """Tests for source manifest loading, fetching, and verification."""
 
 import hashlib
+import shutil
 from pathlib import Path
 
 import pytest
@@ -12,6 +13,7 @@ from polmorfex.sources import (
     compute_sha256,
     discover_manifests,
     download_file,
+    find_manifest,
     load_manifest,
     sync_sources,
 )
@@ -58,7 +60,7 @@ def test_sync_sources_downloads_and_caches_external_file(
 
     sources_dir = tmp_path / "sources"
     downloads_dir = tmp_path / "downloads"
-    src_dir = sources_dir / "demo"
+    src_dir = sources_dir / "morfs" / "demo"
     src_dir.mkdir(parents=True)
     (src_dir / "SOURCE.yaml").write_text(
         "\n".join(
@@ -89,7 +91,9 @@ def test_sync_sources_downloads_and_caches_external_file(
     first = list(sync_sources(sources_dir, downloads_dir))
     assert first == [SyncResult("demo", "demo.tab", SyncStatus.DOWNLOADED)]
     assert calls == ["https://example.test/demo.tab"]
-    assert compute_sha256(downloads_dir / "demo" / "demo.tab") == digest
+    assert (
+        compute_sha256(downloads_dir / "morfs" / "demo" / "demo.tab") == digest
+    )
 
     second = list(sync_sources(sources_dir, downloads_dir))
     assert second == [SyncResult("demo", "demo.tab", SyncStatus.CACHED)]
@@ -99,7 +103,7 @@ def test_sync_sources_downloads_and_caches_external_file(
 def test_sync_sources_rejects_checksum_mismatch(tmp_path: Path) -> None:
     """Verification fails loudly if a committed file is corrupted."""
     sources_dir = tmp_path / "sources"
-    src_dir = sources_dir / "broken"
+    src_dir = sources_dir / "morfs" / "broken"
     src_dir.mkdir(parents=True)
     (src_dir / "sample.tsv").write_text("abc\n", encoding="utf-8")
     (src_dir / "SOURCE.yaml").write_text(
@@ -196,7 +200,7 @@ def test_discover_manifests_rejects_missing_directory(
 
 
 def _write_external_manifest(sources_dir: Path, url: str) -> None:
-    directory = sources_dir / "demo"
+    directory = sources_dir / "morfs" / "demo"
     directory.mkdir(parents=True)
     (directory / "SOURCE.yaml").write_text(
         "id: demo\nname: X\nfiles:\n"
@@ -225,7 +229,7 @@ def test_failed_download_leaves_no_file(
 
     with pytest.raises(error or SourceError):
         list(sync_sources(tmp_path / "sources", tmp_path / "downloads"))
-    assert list((tmp_path / "downloads" / "demo").iterdir()) == []
+    assert list((tmp_path / "downloads" / "morfs" / "demo").iterdir()) == []
 
 
 def test_download_network_error_is_source_error(
@@ -244,3 +248,14 @@ def test_download_network_error_is_source_error(
     with pytest.raises(SourceError, match="Download failed"):
         download_file("https://example.test/x", tmp_path / "x")
     assert seen == [60]
+
+
+def test_find_manifest_rejects_id_present_in_two_groups(
+    tmp_path: Path,
+) -> None:
+    """A source id belongs to exactly one group."""
+    _write_external_manifest(tmp_path, "https://example.test/x")
+    shutil.copytree(tmp_path / "morfs", tmp_path / "other")
+
+    with pytest.raises(SourceError, match="found 2"):
+        find_manifest(tmp_path, "demo")

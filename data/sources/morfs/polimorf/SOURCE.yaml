@@ -43,7 +43,7 @@ files:
       unique_lemmas: 389822
 notes:
   - >-
-    Stored externally (downloaded into data/downloads/polimorf/ via
+    Stored externally (downloaded into data/downloads/morfs/polimorf/ via
     `uv run polmorfex fetch --source polimorf`) because the compressed
     archive is 47.4 MB and several hundred MB uncompressed.
   - >-

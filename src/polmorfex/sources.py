@@ -135,12 +135,27 @@ def load_manifest(manifest_path: Path) -> SourceManifest:
 
 
 def discover_manifests(sources_dir: Path) -> list[SourceManifest]:
-    """Discover and parse all ``SOURCE.yaml`` manifests."""
-    paths = sorted(sources_dir.glob("*/SOURCE.yaml"))
+    """Discover and parse all ``SOURCE.yaml`` manifests.
+
+    Sources live in ``<sources_dir>/<group>/<id>/``.
+    """
+    paths = sorted(sources_dir.glob("*/*/SOURCE.yaml"))
     if not paths:
         msg = f"No SOURCE.yaml manifests found in {sources_dir}"
         raise SourceError(msg)
     return [load_manifest(path) for path in paths]
+
+
+def find_manifest(sources_dir: Path, source_id: str) -> SourceManifest:
+    """Load the manifest of ``source_id``, whatever its group."""
+    paths = sorted(sources_dir.glob(f"*/{source_id}/SOURCE.yaml"))
+    if len(paths) != 1:
+        msg = (
+            f"Expected one SOURCE.yaml for '{source_id}' in {sources_dir}, "
+            f"found {len(paths)}"
+        )
+        raise SourceError(msg)
+    return load_manifest(paths[0])
 
 
 def resolve_file_path(
@@ -150,7 +165,7 @@ def resolve_file_path(
 ) -> Path:
     """Return the local filesystem path for a declared source file."""
     base = (
-        downloads_dir / manifest.source_id
+        downloads_dir / manifest.directory.parent.name / manifest.source_id
         if item.storage == "external"
         else manifest.directory
     )

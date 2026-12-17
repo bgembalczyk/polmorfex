@@ -57,7 +57,7 @@ notes:
   - >-
     The other Polish dataset in UniSegments 1.5 (pol-Morphynet, 58,711 rows)
     was intentionally skipped because it is derived from the same MorphyNet
-    file already imported under data/sources/morphynet/.
+    file already imported under data/sources/morfs/morphynet/.
   - >-
     Stored verbatim without modifications so SHA-256 checksums match
     upstream.

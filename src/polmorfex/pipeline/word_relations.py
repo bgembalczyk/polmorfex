@@ -40,7 +40,7 @@ from polmorfex.pipeline.relation_tables import (
     write_relation_tables,
     write_relations_summary,
 )
-from polmorfex.sources import load_manifest
+from polmorfex.sources import find_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -190,9 +190,7 @@ def _load_morphynet_derivations(
 ) -> tuple[dict[Pair, tuple[int, set[DerivMeta]]], dict[Pair, int]]:
     kept: dict[Pair, tuple[int, set[DerivMeta]]] = {}
     rejected: dict[Pair, int] = {}
-    manifest = load_manifest(
-        sources_dir / SourceFlag.MORPHYNET.source_id / "SOURCE.yaml"
-    )
+    manifest = find_manifest(sources_dir, SourceFlag.MORPHYNET.source_id)
     # MorphyNet is committed, so no downloads directory is involved.
     (tsv_path,) = declared_files(manifest, sources_dir, ".tsv")
     with tsv_path.open("r", encoding="utf-8") as handle:

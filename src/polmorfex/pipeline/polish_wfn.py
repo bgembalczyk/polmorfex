@@ -20,7 +20,7 @@ from polmorfex.core.readers import declared_files
 from polmorfex.core.sampling import in_pair_sample
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.pipeline.relation_partition import DerivMeta
-from polmorfex.sources import load_manifest
+from polmorfex.sources import find_manifest
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -47,7 +47,7 @@ def _read_affixes(
     trusted: set[tuple[str, str]] = set()
     untrusted: dict[tuple[str, str], str] = {}
     for source_id, affix_type in _AFFIX_LISTS:
-        manifest = load_manifest(sources_dir / source_id / "SOURCE.yaml")
+        manifest = find_manifest(sources_dir, source_id)
         (path,) = declared_files(manifest, sources_dir, ".tsv")
         # Only the suffix table says what kind of entry a row is.
         kind = ("kind",) if affix_type == "suffix" else ()
@@ -102,9 +102,7 @@ def merge_polish_wfn(
     allowed: frozenset[str],
 ) -> list[tuple[Pair, str]]:
     """Add usable links to ``derivations``; return the deferred ones."""
-    manifest = load_manifest(
-        sources_dir / SourceFlag.POLISH_WFN.source_id / "SOURCE.yaml"
-    )
+    manifest = find_manifest(sources_dir, SourceFlag.POLISH_WFN.source_id)
     (path,) = declared_files(manifest, downloads_dir, ".zip")
     known = {
         (meta.morpheme, meta.affix_type)
