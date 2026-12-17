@@ -114,7 +114,13 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
             "0\tdom\tdom\t\t\n1\tdomek\tdomek\t\t0\n2\tmama\tmama\t\t0\n",
         )
 
+    (sources_dir / "wiktionary_prefixes").mkdir(parents=True)
+    (sources_dir / "wiktionary_prefixes" / "prefixes.txt").write_text(
+        "arcy\n", encoding="utf-8"
+    )
+
     for source_id, names, storage in (
+        ("wiktionary_prefixes", ["prefixes.txt"], "git"),
         ("polish_wfn", ["polish-wfn-0.5.zip"], "external"),
         ("morphynet", ["pol.derivational.v1.tsv"], "git"),
         ("unisegments_metamorphosis", ["pol-Metamorphosis.useg"], "git"),

@@ -23,10 +23,19 @@ _NODES = (
     ("domisko", "0"),
     ("dam", "0"),
     ("domik", "0"),
+    ("arcydom", "0"),
 )
 
 
 def _sources(root: Path) -> None:
+    prefixes = root / "wiktionary_prefixes"
+    prefixes.mkdir(parents=True)
+    (prefixes / "SOURCE.yaml").write_text(
+        "id: wiktionary_prefixes\nname: Prefixes\nfiles:\n"
+        f"  - path: prefixes.txt\n    sha256: '{'0' * 64}'\n",
+        encoding="utf-8",
+    )
+    (prefixes / "prefixes.txt").write_text("arcy\n", encoding="utf-8")
     source = root / "polish_wfn"
     source.mkdir(parents=True)
     (source / "SOURCE.yaml").write_text(
@@ -64,6 +73,10 @@ def test_only_known_affixes_are_added(tmp_path: Path) -> None:
     assert derivations["podomek", "domek"] == (
         wfn,
         {DerivMeta("po", "prefix", "U", "U")},
+    )
+    assert derivations["arcydom", "dom"] == (
+        wfn,
+        {DerivMeta("arcy", "prefix", "U", "U")},
     )
     assert dict(deferred) == {
         ("dam", "dom"): "no_concatenation",

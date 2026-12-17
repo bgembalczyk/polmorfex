@@ -337,7 +337,7 @@ filhellenisty	filhellenista	filhellenist+y	stem+ending	2	03c_inflection	0	N	poli
 filimoniuki	filimoniuk	filimoniuk+i	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	depr:pl:nom.acc.voc:m2
 filoktet	filoktet	filoktet	stem	1	03a_no_cut	1	-	morphynet	0	-
 firsiukach	firsiuk	firsiuk+ach	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:pl:loc:m1
-fitocenoza	fitocenoza	fitocenoz+a	stem+ending	2	03c_inflection	1	N	polimorf,sgjp	0	subst:sg:nom:f
+fitocenoza	fitocenoza	fito+cenoz+a	prefix+stem+ending	3	03c_propagated_prefix	1	N	polimorf,polish_wfn,sgjp	0	subst:sg:nom:f
 fiukałyśmy	fiukać	fiuk+ały+śmy	stem+ending+clitic	3	03c_inflection	0	V	polimorf,sgjp	0	praet:pl:m2.m3.f.n:pri:imperf
 flagellantkach	flagellantka	flagellantk+ach	stem+ending	2	03c_inflection	0	N	polimorf	0	subst:pl:loc:f
 flamandii	flamandia	flamand+ii	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:pl:gen:f|subst:sg:dat.loc:f|subst:sg:gen:f
@@ -1344,7 +1344,7 @@ niespągowym	niespągowy	niespągow+ym	stem+ending	2	03c_inflection	0	J	polimorf
 niestaffordzkiemu	niestaffordzki	niestaffordzk+iemu	stem+ending	2	03c_inflection	0	J	polimorf	0	adj:sg:dat:m1.m2.m3.n:pos
 niestaplowe	niestaplowy	niestaplow+e	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adj:pl:acc:m2.m3.f.n:pos|adj:pl:nom.voc:m2.m3.f.n:pos|adj:sg:acc:n:pos|adj:sg:nom.voc:n:pos
 niestarząca	starzyć	nie+starz+ąca	prefix+stem+ending	3	03c_inflection	0	V	polimorf,sgjp	0	pact:sg:nom.voc:f:imperf:neg
-niestenografowany	stenografować	nie+stenograf+ow+any	prefix+stem+suffix+ending	4	03c_propagated_suffix	0	V	polimorf,sgjp	0	ppas:sg:acc:m3:imperf:neg|ppas:sg:nom.voc:m1.m2.m3:imperf:neg
+niestenografowany	stenografować	nie+sten+o+graf+ow+any	prefix+stem+interfix+stem+suffix+ending	6	03c_propagated_compound	0	V	polimorf,sgjp	0	ppas:sg:acc:m3:imperf:neg|ppas:sg:nom.voc:m1.m2.m3:imperf:neg
 niestrefowymi	niestrefowy	niestrefow+ymi	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adj:pl:inst:m1.m2.m3.f.n:pos
 niestrycharsko	niestrycharski	niestrycharsk+o	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adja
 niestróżącą	stróżyć	nie+stróż+ącą	prefix+stem+ending	3	03c_inflection	0	V	polimorf,sgjp	0	pact:sg:acc.inst:f:imperf:neg

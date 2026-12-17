@@ -19,7 +19,9 @@ Tabele w `data/stages/` od etapu 02 zawierają materiał z
 (Mateusz Lango) na licencji
 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/):
 tylko do użytku niekomercyjnego, z uznaniem autorstwa i na tych samych
-warunkach.
+warunkach. Lista prefiksów pochodzi z
+[English Wiktionary](https://en.wiktionary.org/wiki/Category:Polish_prefixes)
+(CC BY-SA 4.0).
 
 ## Etapy budowy zbioru (`data/stages/`)
 

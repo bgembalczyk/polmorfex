@@ -1,7 +1,8 @@
 """Turn Polish Word-Formation Network links into derivation pairs.
 
 The network names no affix, so a link is used only when one word is
-the other plus a prefix or suffix that MorphyNet already knows.
+the other plus a prefix or suffix that MorphyNet already knows, or a
+prefix listed by English Wiktionary.
 MorphyNet annotations always win. Everything else is deferred.
 """
 
@@ -23,6 +24,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
     from pathlib import Path
 
+_PREFIX_SOURCE = "wiktionary_prefixes"
 _MEMBER = "polish-wfn-0.5/polish-wfn.tsv"
 _COLUMNS = 5
 _NEGATION = "nie"
@@ -30,6 +32,14 @@ _UNKNOWN_POS = "U"
 _SAMPLE_MODULUS = 100
 
 type Derivations = dict[Pair, tuple[int, set[DerivMeta]]]
+
+
+def _read_prefixes(sources_dir: Path) -> set[tuple[str, str]]:
+    """Return the Wiktionary prefixes as ``(affix, affix_type)``."""
+    manifest = load_manifest(sources_dir / _PREFIX_SOURCE / "SOURCE.yaml")
+    (path,) = declared_files(manifest, sources_dir, ".txt")
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return {(line, "prefix") for line in lines if line}
 
 
 def _read_links(path: Path) -> Iterator[Pair]:
@@ -80,6 +90,7 @@ def merge_polish_wfn(
         for _, metas in derivations.values()
         for meta in metas
     }
+    known |= _read_prefixes(sources_dir)
     # A second cut of the same type would spoil MorphyNet's one.
     taken = {
         (word, meta.affix_type)

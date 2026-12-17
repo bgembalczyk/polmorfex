@@ -1,0 +1,27 @@
+id: wiktionary_prefixes
+name: English Wiktionary - Category Polish prefixes
+language: pl
+iso639_3: pol
+upstream:
+  page: https://en.wiktionary.org/wiki/Category:Polish_prefixes
+  api: >-
+    https://en.wiktionary.org/w/api.php?action=query&list=categorymembers&cmtitle=Category:Polish_prefixes&cmlimit=500
+  imported_at: "2026-12-17"
+license:
+  spdx: CC-BY-SA-4.0
+  url: https://creativecommons.org/licenses/by-sa/4.0/
+citation:
+  authors: English Wiktionary contributors
+files:
+  - path: prefixes.txt
+    sha256: 6432380b60b3f380811aa2684de14f552b824522c0d5c643c051dc51c236d700
+    bytes: 1580
+    rows: 293
+    kind: prefix_list
+    format: txt
+    encoding: utf-8
+notes:
+  - >-
+    Titles of the category's pages, lowercased, without the trailing
+    hyphen, sorted. Used only as extra known prefixes for Polish WFN
+    links.

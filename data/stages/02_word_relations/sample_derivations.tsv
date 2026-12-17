@@ -60,6 +60,8 @@ angloarabski	angloarab	ski	suffix	N	J	morphynet,polish_wfn
 animatorka	animator	ka	suffix	N	N	morphynet,polish_wfn
 aniołek	anioł	ek	suffix	N	N	morphynet,polish_wfn
 aniołowa	anioł	owa	suffix	N	N	morphynet
+anizotropia	izotropia	an	prefix	U	U	polish_wfn
+ankarski	karski	an	prefix	U	U	polish_wfn
 ankieter	ankieta	er	suffix	N	N	morphynet,polish_wfn
 anortytowy	anortyt	owy	suffix	N	J	morphynet
 antologiczny	antologia	iczny	suffix	N	J	morphynet,polish_wfn
@@ -231,6 +233,7 @@ bieliźniarka	bieliźniarz	ka	suffix	N	N	morphynet
 bieliźniarski	bieliźniarz	ski	suffix	N	J	morphynet
 bieżnikownia	bieżnik	ownia	suffix	N	N	morphynet
 bilansówka	bilans	ówka	suffix	N	N	morphynet,polish_wfn
+biliterowy	literowy	bi	prefix	U	U	polish_wfn
 bioderko	biodro	ko	suffix	N	N	morphynet
 biogrupa	grupa	bio	prefix	U	U	polish_wfn
 bioklimat	klimat	bio	prefix	U	U	polish_wfn
@@ -440,6 +443,7 @@ diablica	diabeł	ica	suffix	N	N	morphynet,polish_wfn
 diaboliczność	diaboliczny	ość	suffix	J	N	morphynet,polish_wfn
 dialogować	dialog	ować	suffix	N	V	morphynet,polish_wfn
 dickensowski	dickens	owski	suffix	U	U	polish_wfn
+disacharyd	sacharyd	di	prefix	U	U	polish_wfn
 dmuchawa	dmuchać	awa	suffix	V	N	morphynet
 dniówka	dzień	ówka	suffix	N	N	morphynet,polish_wfn
 dobrodziejka	dobrodziej	ka	suffix	N	N	morphynet,polish_wfn
@@ -563,9 +567,13 @@ elfica	elf	ica	suffix	N	N	morphynet
 emerytura	emeryt	ura	suffix	N	N	morphynet
 emigrancki	emigrant	cki	suffix	N	J	morphynet,polish_wfn
 encyklopedystka	encyklopedysta	ka	suffix	N	N	morphynet
+endomitoza	mitoza	endo	prefix	U	U	polish_wfn
 entomologiczny	entomologia	iczny	suffix	N	J	morphynet,polish_wfn
 epidemiologiczny	epidemiologia	iczny	suffix	N	J	morphynet,polish_wfn
 epileptyczny	epileptyk	ny	suffix	N	J	morphynet
+epipaleolit	paleolit	epi	prefix	U	U	polish_wfn
+epipelagial	pelagial	epi	prefix	U	U	polish_wfn
+ergosterol	sterol	ergo	prefix	U	U	polish_wfn
 erotyczność	erotyczny	ość	suffix	J	N	morphynet,polish_wfn
 erywańczyk	erywański	czyk	suffix	J	N	morphynet
 esemesek	esemes	ek	suffix	N	N	morphynet
@@ -574,6 +582,7 @@ eskadrowy	eskadra	owy	suffix	N	J	morphynet
 estrogenny	estrogen	ny	suffix	N	J	morphynet
 etenowy	eten	owy	suffix	N	J	morphynet
 eteromanka	eteromania	ka	suffix	N	N	morphynet
+etnomuzykolog	muzykolog	etno	prefix	U	U	polish_wfn
 eurokratka	eurokrata	ka	suffix	N	N	morphynet
 europarlamentarzystka	europarlamentarzysta	ka	suffix	N	N	morphynet
 europowy	europ	owy	suffix	N	J	morphynet
@@ -608,7 +617,9 @@ filmówka	film	ówka	suffix	N	N	morphynet,polish_wfn
 filozofować	filozof	ować	suffix	N	V	morphynet,polish_wfn
 fioletowieć	fioletowy	eć	suffix	J	V	morphynet
 firmamencik	firmament	ik	suffix	N	N	morphynet
+fitopatolog	patolog	fito	prefix	U	U	polish_wfn
 fitoplanktonowy	fitoplankton	owy	suffix	N	J	morphynet
+fitoterapia	terapia	fito	prefix	U	U	polish_wfn
 fitotronika	fitotron	ika	suffix	U	U	polish_wfn
 fiucik	fiut	ik	suffix	N	N	morphynet
 fizol	fizyczny	ol	suffix	J	N	morphynet
@@ -624,6 +635,7 @@ flizować	fliza	ować	suffix	N	V	morphynet
 foczka	foczy	ka	suffix	J	N	morphynet
 fokusowy	fokus	owy	suffix	U	U	polish_wfn
 folusznik	folusz	nik	suffix	U	U	polish_wfn
+fonoamator	amator	fono	prefix	U	U	polish_wfn
 foremnikowy	foremnik	owy	suffix	U	U	polish_wfn
 foremność	foremny	ość	suffix	J	N	morphynet,polish_wfn
 forhendowy	forhend	owy	suffix	N	J	morphynet
@@ -755,6 +767,7 @@ hebdowianka	hebdowianin	ka	suffix	N	N	morphynet
 hedonistycznie	hedonistyczny	ie	suffix	J	R	morphynet,polish_wfn
 heliotropowy	heliotrop	owy	suffix	U	U	polish_wfn
 hellenistyczny	hellenista	yczny	suffix	N	J	morphynet,polish_wfn
+hemikryptofit	kryptofit	hemi	prefix	U	U	polish_wfn
 heraklityzm	heraklit	yzm	suffix	U	U	polish_wfn
 heretycki	heretyk	cki	suffix	N	J	morphynet
 hermafrodytyzm	hermafrodyta	yzm	suffix	N	N	morphynet
@@ -795,6 +808,7 @@ imiennictwo	imiennik	ctwo	suffix	N	N	morphynet
 imiennik	imię	nik	suffix	N	N	morphynet
 imienny	imię	ny	suffix	N	J	morphynet
 imigrantka	imigrant	ka	suffix	N	N	morphynet,polish_wfn
+immanuel	manuel	im	prefix	U	U	polish_wfn
 immelmann	immelman	n	suffix	U	U	polish_wfn
 immoralistyczny	immoralista	yczny	suffix	N	J	morphynet
 imperatorowy	imperator	owy	suffix	U	U	polish_wfn
@@ -857,6 +871,7 @@ jodek	jod	ek	suffix	N	N	morphynet
 jonizacja	jonizować	cja	suffix	V	N	morphynet,polish_wfn
 jubileuszować	jubileusz	ować	suffix	N	V	morphynet
 jubileuszowy	jubileusz	owy	suffix	N	J	morphynet,polish_wfn
+judeochrześcijanin	chrześcijanin	judeo	prefix	U	U	polish_wfn
 junacki	junak	cki	suffix	N	J	morphynet,polish_wfn
 jurostwo	jur	stwo	suffix	N	N	morphynet
 józefówna	józef	ówna	suffix	N	N	morphynet
@@ -1054,6 +1069,7 @@ królewiczowa	królewicz	owa	suffix	N	N	morphynet
 królewiczowy	królewicz	owy	suffix	U	U	polish_wfn
 kręgarz	kręg	arz	suffix	N	N	morphynet
 krępawy	krępy	awy	suffix	J	J	morphynet
+ksenoprzeszczep	przeszczep	kseno	prefix	U	U	polish_wfn
 kształtownica	kształtować	nica	suffix	V	N	morphynet
 kubek	kuba	ek	suffix	N	N	morphynet
 kudłacić	kudłaty	ić	suffix	J	V	morphynet

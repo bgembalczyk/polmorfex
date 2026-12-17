@@ -13,6 +13,7 @@ aegikranion	10	1	10	0	0	0	0	0	0	0	10	N:10	12.90	0	0	1	-	aegikranion,aegikranion+
 aer	10	1	10	0	0	0	0	0	0	0	10	N:10	5.50	0	0	0	-	aer+ia,aer+ie,aer+ii,aer+io,aer+ią
 aerotaksj	9	1	9	0	0	0	0	0	0	0	9	N:9	10.56	0	0	0	-	aerotaksj+a,aerotaksj+e,aerotaksj+i,aerotaksj+o,aerotaksj+ą
 aerozolowość	1	1	1	0	0	0	0	0	0	0	1	N:1	12.00	0	0	1	-	aerozolowość
+afrykańskość	1	1	1	0	0	0	0	0	1	0	1	N:1	15.00	0	0	1	-	pan+afrykańskość
 aglomeracyjność	1	1	1	0	0	0	0	0	0	0	1	N:1	15.00	0	0	1	-	aglomeracyjność
 agrarn	12	1	12	0	0	0	0	0	0	0	12	J:12	7.83	2	2	0	-	agrarn+ej,agrarn+ego,agrarn+a,agrarn+e,agrarn+i
 akerman	12	1	12	0	0	0	0	0	0	0	12	proper:12	9.00	0	0	1	-	akerman,akerman+a,akerman+u,akerman+y,akerman+em
@@ -122,7 +123,7 @@ białorybic	10	1	10	0	0	0	0	0	0	0	10	N:10	11.40	0	0	0	-	białorybic,białorybic+
 bibliotekarskość	1	1	1	0	0	0	0	0	0	0	1	N:1	16.00	0	0	1	-	bibliotekarskość
 biedow	201	5	200	1	0	0	0	0	4	1	36	V:191,proper:9,N:1	13.80	0	0	0	-	biedow,biedow+a,biedow+o,biedow+u,biedow+em
 bilick	6	2	6	0	0	0	0	0	0	0	6	proper:6	8.33	0	0	0	-	bilick+a,bilick+i,bilick+ą,bilick+iej,bilick+iego
-bimetal	41	4	41	0	0	0	0	0	0	3	21	J:23,N:18	11.27	0	0	1	-	bimetal,bimetal+e,bimetal+i,bimetal+u,bimetal+em
+bimetal	33	3	33	0	0	0	0	0	0	3	21	J:23,N:10	11.91	0	0	1	-	bimetal+izm,bimetal+ow+a,bimetal+ow+e,bimetal+ow+o,bimetal+ow+y
 bindek	1	1	1	0	0	0	0	0	0	0	1	proper:1	6.00	0	0	1	-	bindek
 biol	10	1	10	0	0	0	0	0	0	0	10	N:10	5.40	0	0	0	-	biol,biol+a,biol+e,biol+i,biol+o
 biolik	11	1	11	0	0	0	0	0	0	0	11	proper:11	8.09	0	0	1	-	biolik,biolik+a,biolik+i,biolik+u,biolik+om
@@ -556,7 +557,7 @@ grotmarsel	1	1	1	0	0	0	0	0	0	0	1	N:1	10.00	0	0	1	-	grotmarsel
 grotnik	10	2	10	0	0	0	0	0	0	0	8	proper:10	8.60	0	0	1	-	grotnik,grotnik+a,grotnik+i,grotnik+u,grotnik+ów
 gruzełek	1	1	1	0	0	0	0	0	0	0	1	N:1	8.00	0	0	1	-	gruzełek
 gryczkowsk	6	2	6	0	0	0	0	0	0	0	6	proper:6	12.33	0	0	0	-	gryczkowsk+a,gryczkowsk+i,gryczkowsk+ą,gryczkowsk+iej,gryczkowsk+iego
-gryf	20	3	19	1	0	0	0	0	0	1	19	J:10,N:10	6.25	3	4	1	-	gryf,gryf+a,gryf+ami,gryf+i,gryf+u
+gryf	30	4	29	1	0	0	0	0	1	1	21	N:20,J:10	7.47	3	4	1	-	gryf,gryf+a,gryf+ami,gryf+i,gryf+u
 grynszpan	21	3	20	1	0	0	0	0	0	2	19	J:11,N:10	11.90	0	0	1	-	grynszpan,grynszpan+u,grynszpan+y,grynszpan+em,grynszpan+ie
 grywalność	1	1	1	0	0	0	0	0	0	0	1	N:1	10.00	0	0	1	-	grywalność
 grzebiuszczek	1	1	1	0	0	0	0	0	0	0	1	N:1	13.00	0	0	1	-	grzebiuszczek
@@ -946,7 +947,7 @@ machlojstw	9	1	9	0	0	0	0	0	0	0	9	N:9	11.67	0	0	0	-	machlojstw,machlojstw+a,machl
 maciąg	11	3	10	1	0	0	0	0	0	1	8	proper:10,N:1	7.36	1	1	1	-	maciąg+a,maciąg,maciąg+o,maciąg+u,maciąg+ą
 magdaleniec	1	1	1	0	0	0	0	0	0	0	1	proper:1	11.00	0	0	1	-	magdaleniec
 maglarstw	9	1	9	0	0	0	0	0	0	0	9	N:9	10.67	0	0	0	-	maglarstw,maglarstw+a,maglarstw+o,maglarstw+u,maglarstw+em
-magnetowid	20	2	20	0	0	0	0	0	0	1	19	J:11,N:9	13.00	1	2	1	-	magnetowid+y,magnetowid,magnetowid+u,magnetowid+em,magnetowid+om
+magnetowid	9	1	9	0	0	0	0	0	0	0	9	N:9	11.89	1	2	1	-	magnetowid+y,magnetowid,magnetowid+u,magnetowid+em,magnetowid+om
 magnezjow	12	1	12	0	0	0	0	0	0	0	12	J:12	10.83	0	0	0	-	magnezjow+a,magnezjow+e,magnezjow+i,magnezjow+o,magnezjow+y
 magnezoorganiczn	12	1	12	0	0	0	0	0	0	0	12	J:12	17.83	0	0	0	-	magnezoorganiczn+a,magnezoorganiczn+e,magnezoorganiczn+i,magnezoorganiczn+o,magnezoorganiczn+y
 maigret	10	1	10	0	0	0	0	0	0	0	10	proper:10	9.10	0	0	1	-	maigret,maigret+a,maigret+y,maigret+em,maigret+om
@@ -987,7 +988,7 @@ mechanoskopijn	12	1	12	0	0	0	0	0	0	0	12	J:12	15.83	0	0	0	-	mechanoskopijn+a,mech
 medyczk	8	1	8	0	0	0	0	0	0	0	8	N:8	8.62	0	0	0	-	medyczk+a,medyczk+i,medyczk+o,medyczk+ą,medyczk+ę
 melchior	16	5	12	4	0	0	0	0	0	4	12	N:13,proper:2,J:1	10.25	1	1	1	-	melchior+a,melchior,melchior+u,melchior+y,melchior+ek
 melioracyjność	2	2	2	0	0	0	0	0	1	0	1	N:2	15.00	0	0	1	-	melioracyjność,po+melioracyjność
-mer	30	4	29	1	1	0	0	0	0	2	23	J:13,N:12,proper:5	6.87	3	4	1	-	mer,mer+a,mer+o,mer+u,mer+y
+mer	40	5	39	1	1	0	0	0	1	2	23	N:22,J:13,proper:5	6.88	3	4	1	-	mer,mer+a,mer+o,mer+u,mer+y
 merkantylizm	10	1	10	0	0	0	0	0	1	0	10	N:10	16.90	0	0	1	-	neo+merkantylizm,neo+merkantylizm+u,neo+merkantylizm+y,neo+merkantylizm+em,neo+merkantylizm+ie
 merkaptyd	10	1	10	0	0	0	0	0	0	0	10	N:10	11.00	0	0	1	-	merkaptyd,merkaptyd+u,merkaptyd+y,merkaptyd+em,merkaptyd+om
 merowskość	1	1	1	0	0	0	0	0	0	0	1	N:1	10.00	0	0	1	-	merowskość
@@ -2104,7 +2105,6 @@ prokreacyjn	13	1	12	0	0	0	1	0	0	1	12	J:12,R:1	12.85	2	2	0	-	prokreacyjn+e,prokre
 propylen	20	2	20	0	0	0	0	0	0	1	19	J:11,N:9	10.95	0	0	1	-	propylen,propylen+u,propylen+y,propylen+em,propylen+ie
 prosiaczkowat	11	1	11	0	0	0	0	0	0	0	11	J:11	14.91	0	0	0	-	prosiaczkowat+a,prosiaczkowat+e,prosiaczkowat+o,prosiaczkowat+y,prosiaczkowat+ą
 protobułgar	1	1	0	1	0	0	0	0	0	0	0	-	11.00	0	0	1	-	protobułgar
-protogalaktyk	9	1	9	0	0	0	0	0	0	0	9	N:9	14.44	0	0	0	-	protogalaktyk,protogalaktyk+a,protogalaktyk+i,protogalaktyk+o,protogalaktyk+ą
 protonem	9	1	9	0	0	0	0	0	0	0	9	N:9	9.67	0	0	0	-	protonem+a,protonem+o,protonem+y,protonem+ą,protonem+ę
 prowansal	18	2	18	0	0	0	0	0	0	2	13	N:18	13.44	0	0	0	-	prowansal+k+a,prowansal+k+i,prowansal+k+o,prowansal+k+ą,prowansal+k+ę
 prozodyst	9	1	9	0	0	0	0	0	0	0	9	N:9	10.67	0	0	0	-	prozodyst+a,prozodyst+o,prozodyst+y,prozodyst+ą,prozodyst+ę
@@ -2164,7 +2164,7 @@ puczyłowsk	6	2	6	0	0	0	0	0	0	0	6	proper:6	12.33	0	0	0	-	puczyłowsk+a,puczyłow
 pudełkowanie	2	2	0	2	0	0	0	0	1	0	0	N:1	13.50	0	0	1	-	pudełkowanie,nie+pudełkowanie
 puentylist	9	1	9	0	0	0	0	0	0	0	9	N:9	11.67	0	0	0	-	puentylist+a,puentylist+o,puentylist+y,puentylist+ą,puentylist+ę
 pukinin	10	1	10	0	0	0	0	0	0	0	10	proper:10	8.90	0	0	1	-	pukinin,pukinin+a,pukinin+y,pukinin+em,pukinin+ie
-punkcj	9	1	9	0	0	0	0	0	0	0	9	N:9	7.56	0	0	0	-	punkcj+a,punkcj+e,punkcj+i,punkcj+o,punkcj+ą
+punkcj	18	2	18	0	0	0	0	0	1	0	9	N:18	10.06	0	0	0	-	punkcj+a,punkcj+e,punkcj+i,punkcj+o,punkcj+ą
 puzdrowsk	6	2	6	0	0	0	0	0	0	0	6	proper:6	11.33	0	0	0	-	puzdrowsk+a,puzdrowsk+i,puzdrowsk+ą,puzdrowsk+iej,puzdrowsk+iego
 puławian	13	2	13	0	0	0	0	0	0	2	12	N:13	11.00	0	0	0	-	puławian+in,puławian+k+a,puławian+k+i,puławian+k+o,puławian+k+ą
 pyrc	10	1	10	0	0	0	0	0	0	0	10	proper:10	6.10	0	0	1	-	pyrc,pyrc+a,pyrc+u,pyrc+em,pyrc+om
