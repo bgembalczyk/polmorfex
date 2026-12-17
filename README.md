@@ -6,14 +6,16 @@ Zewnętrzne zasoby morfologiczne dla języka polskiego są przechowywane osobno
 dla każdego źródła w [`data/sources/`](data/sources/README.md) w grupach
 `lexical/` (metadane o słowach) i `texts/` (same teksty), wraz z
 plikami metadanych `SOURCE.yaml` (pochodzenie, commit/wersja, licencja,
-cytowanie i sumy kontrolne SHA-256).
+cytowanie i sumy kontrolne).
 
-Zbiory zewnętrzne (`sgjp`, `polimorf`, `nkjp1m`, `polish_wfn`) nie są trzymane w
-Gicie; pobierz je lokalnie i zweryfikuj sumy kontrolne poleceniem:
+Zbiory zewnętrzne pobierz lokalnie i zweryfikuj ich sumy kontrolne poleceniem:
 
 ```sh
 uv run polmorfex fetch
 ```
+
+Polecenie `uv run polmorfex fetch --source plwiktionary` sprawdza aktualny zrzut
+treści polskiego Wikisłownika i pobiera go, gdy lokalny plik wymaga aktualizacji.
 
 Tabele w `data/stages/` od etapu 02 zawierają materiał z
 [Polish Word-Formation Network](https://ufal.mff.cuni.cz/derinet)

@@ -1,0 +1,32 @@
+id: plwiktionary
+name: Polski Wikisłownik
+language: mul
+iso639_3: mul
+upstream:
+  website: https://pl.wiktionary.org/
+  dumps: https://dumps.wikimedia.org/plwiktionary/
+  release: latest
+license:
+  spdx: CC-BY-SA-4.0
+  url: https://creativecommons.org/licenses/by-sa/4.0/
+  note: Additional terms may apply to individual entries.
+citation:
+  authors: Wiktionary contributors
+  title: Wikisłownik, wolny słownik wielojęzyczny
+  url: https://pl.wiktionary.org/
+files:
+  - path: plwiktionary-latest-pages-articles.xml.bz2
+    storage: external
+    url: >-
+      https://dumps.wikimedia.org/plwiktionary/latest/plwiktionary-latest-pages-articles.xml.bz2
+    sha1sums_url: >-
+      https://dumps.wikimedia.org/plwiktionary/latest/plwiktionary-latest-sha1sums.txt
+    kind: dictionary_dump
+    format: xml.bz2
+    encoding: utf-8
+notes:
+  - >-
+    Contains current wikitext revisions from the multilingual Polish edition,
+    including entries in languages other than Polish.
+  - >-
+    The source downloader stores the original compressed XML.

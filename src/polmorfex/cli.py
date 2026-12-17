@@ -310,8 +310,8 @@ def _parallel_stage_parser(default_output: Path) -> argparse.ArgumentParser:
 
 def _add_sync_commands(add_parser: AddParser) -> None:
     for command, help_text in (
-        ("fetch", "Download external sources and verify all SHA-256 hashes."),
-        ("verify", "Verify SHA-256 hashes of declared source files."),
+        ("fetch", "Download external sources and verify checksums."),
+        ("verify", "Verify checksums of declared source files."),
     ):
         sync = add_parser(
             command,

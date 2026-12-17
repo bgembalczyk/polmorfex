@@ -7,8 +7,8 @@ anotowane korpusy) i [`texts/`](texts/README.md) (same teksty, na razie
 pusta). Podkatalog źródła zawiera:
 
 - `SOURCE.yaml` — metadane pochodzenia (repozytorium/URL, przypięty commit lub
-  wersja, data importu, licencja, cytowanie, suma kontrolna SHA-256, schemat
-  pliku i uwagi),
+  wersja, data importu, licencja, cytowanie, suma kontrolna lub adres listy
+  sum, schemat pliku i uwagi),
 - oryginalne pliki ze źródła (`storage: git`, domyślne) zapisane w repozytorium
   bez modyfikacji — albo oznaczenie `storage: external` dla dużych słowników
   pobieranych lokalnie do ignorowanego katalogu `data/downloads/<grupa>/<id>/`.
@@ -16,15 +16,22 @@ pusta). Podkatalog źródła zawiera:
 ## Pobieranie i weryfikacja źródeł
 
 ```sh
-# Pobierz brakujące zewnętrzne źródła (SGJP, PoliMorf) i zweryfikuj SHA-256:
+# Pobierz brakujące lub zaktualizowane źródła i zweryfikuj sumy:
 uv run polmorfex fetch
 
 # Pobierz tylko wybrane źródło:
 uv run polmorfex fetch --source sgjp
 
-# Zweryfikuj sumy SHA-256 obecnych plików bez pobierania:
+# Sprawdź najnowszą wersję polskiego Wikisłownika i pobierz ją w razie potrzeby:
+uv run polmorfex fetch --source plwiktionary
+
+# Zweryfikuj sumy obecnych plików bez pobierania zbiorów:
 uv run polmorfex verify
 ```
+
+Dla `plwiktionary` oba polecenia sprawdzają bieżącą sumę SHA-1 z Wikimedia.
+Plik jest wymieniany po pomyślnej weryfikacji. Zrzut służy jako źródło do
+pobrania i wymaga osobnego odczytu XML.
 
 ## Zaimportowane źródła
 
@@ -38,3 +45,4 @@ uv run polmorfex verify
 | `polish_wfn` | [Polish WFN](https://ufal.mff.cuni.cz/derinet) (`0.5`) | external (`data/downloads/lexical/polish_wfn/`) | Sieć relacji słowotwórczych (189 217 par, bez afiksów i części mowy); użyte tylko pary różniące się znanym afiksem | `polish-wfn-0.5.zip` | [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) | [`lexical/polish_wfn/SOURCE.yaml`](lexical/polish_wfn/SOURCE.yaml) |
 | `wiktionary_prefixes` | Wikisłowniki [en](https://en.wiktionary.org/wiki/Category:Polish_prefixes) i [pl](https://pl.wiktionary.org/wiki/Kategoria:J%C4%99zyk_polski_-_przedrostki) | git | 317 prefiksów z metadanymi; dodatkowe „znane prefiksy” dla par Polish WFN | [`prefixes.tsv`](lexical/wiktionary_prefixes/prefixes.tsv) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [`lexical/wiktionary_prefixes/SOURCE.yaml`](lexical/wiktionary_prefixes/SOURCE.yaml) |
 | `wiktionary_suffixes` | Wikisłowniki en ([sufiksy](https://en.wiktionary.org/wiki/Category:Polish_suffixes), [formy](https://en.wiktionary.org/wiki/Category:Polish_suffix_forms)) i [pl](https://pl.wiktionary.org/wiki/Kategoria:J%C4%99zyk_polski_-_przyrostki) | git | 3461 sufiksów i form z metadanymi; dodatkowe „znane sufiksy” dla par Polish WFN | [`suffixes.tsv`](lexical/wiktionary_suffixes/suffixes.tsv) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [`lexical/wiktionary_suffixes/SOURCE.yaml`](lexical/wiktionary_suffixes/SOURCE.yaml) |
+| `plwiktionary` | [Polski Wikisłownik](https://dumps.wikimedia.org/plwiktionary/) | external (`data/downloads/lexical/plwiktionary/`) | Najnowszy zrzut treści wielojęzycznego słownika | `plwiktionary-latest-pages-articles.xml.bz2` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [`lexical/plwiktionary/SOURCE.yaml`](lexical/plwiktionary/SOURCE.yaml) |

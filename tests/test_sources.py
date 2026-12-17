@@ -1,8 +1,10 @@
 """Tests for source manifest loading, fetching, and verification."""
 
 import hashlib
+import io
 import shutil
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -18,6 +20,9 @@ from polmorfex.sources import (
     sync_sources,
 )
 
+if TYPE_CHECKING:
+    from urllib.request import Request
+
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 _SOURCES_DIR = _REPO_ROOT / "data" / "sources"
 
@@ -32,6 +37,7 @@ def test_repo_manifests_parse_and_git_files_match_sha256() -> None:
         "sgjp",
         "polimorf",
         "nkjp1m",
+        "plwiktionary",
     } <= ids
 
     git_ids = {
@@ -99,6 +105,65 @@ def test_sync_sources_downloads_and_caches_external_file(
     second = list(sync_sources(sources_dir, downloads_dir))
     assert second == [SyncResult("demo", "demo.tab", SyncStatus.CACHED)]
     assert len(calls) == 1
+
+
+def test_sync_sources_refreshes_latest_dump(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Fetch updates the dump after checking the latest digest."""
+    manifest = find_manifest(_SOURCES_DIR, "plwiktionary")
+    (item,) = manifest.files
+    assert item.url
+    assert item.sha1sums_url
+    sources_dir = tmp_path / "sources"
+    shutil.copytree(
+        manifest.directory, sources_dir / "lexical" / manifest.source_id
+    )
+    downloads_dir = tmp_path / "downloads"
+    target = downloads_dir / "lexical" / manifest.source_id / item.path
+    requests: list[str] = []
+    release = "20261201"
+    published = archive = b"first dump"
+
+    def fake_urlopen(request: Request, *, timeout: float) -> io.BytesIO:
+        assert timeout > 0
+        assert request.get_header("User-agent", "").startswith("polmorfex ")
+        url = request.full_url
+        requests.append(url)
+        if url == item.sha1sums_url:
+            digest = hashlib.sha1(published, usedforsecurity=False).hexdigest()
+            name = item.path.replace("latest", release)
+            return io.BytesIO(f"{digest}  {name}\n".encode())
+        assert url == item.url
+        return io.BytesIO(archive)
+
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+
+    assert next(sync_sources(sources_dir, downloads_dir)).status == (
+        SyncStatus.DOWNLOADED
+    )
+    assert target.read_bytes() == published
+    assert next(sync_sources(sources_dir, downloads_dir)).status == (
+        SyncStatus.CACHED
+    )
+    assert requests == [item.sha1sums_url, item.url, item.sha1sums_url]
+
+    release = "20270101"
+    published = b"second dump"
+    with pytest.raises(SourceError, match="SHA-1 mismatch"):
+        list(sync_sources(sources_dir, downloads_dir))
+    assert target.read_bytes() == archive
+    assert list(target.parent.iterdir()) == [target]
+
+    archive = published
+    assert next(sync_sources(sources_dir, downloads_dir)).status == (
+        SyncStatus.DOWNLOADED
+    )
+    assert target.read_bytes() == published
+    assert (
+        next(sync_sources(sources_dir, downloads_dir, verify_only=True)).status
+        == SyncStatus.OK
+    )
 
 
 def test_sync_sources_rejects_checksum_mismatch(tmp_path: Path) -> None:
@@ -240,7 +305,7 @@ def test_download_network_error_is_source_error(
     """Network failures surface as SourceError with a timeout set."""
     seen: list[float] = []
 
-    def fake_urlopen(url: str, timeout: float) -> None:
+    def fake_urlopen(request: Request, timeout: float) -> None:
         seen.append(timeout)
         raise TimeoutError
 

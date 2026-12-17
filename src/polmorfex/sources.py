@@ -3,17 +3,18 @@
 import hashlib
 import re
 import shutil
+import tempfile
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from enum import StrEnum
+from pathlib import Path
 from typing import TYPE_CHECKING, Literal, cast
 
 import yaml
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
-    from pathlib import Path
 
 type StorageMode = Literal["git", "external"]
 
@@ -21,6 +22,7 @@ _CHUNK_SIZE = 1024 * 1024
 _TIMEOUT_SECONDS = 60
 _ALLOWED_SCHEMES = frozenset({"http", "https"})
 _SHA256_RE = re.compile(r"[0-9a-f]{64}")
+_USER_AGENT = "polmorfex (https://github.com/bgembalczyk/polmorfex)"
 
 
 class SourceError(RuntimeError):
@@ -32,10 +34,11 @@ class SourceFile:
     """Single file entry declared in a ``SOURCE.yaml`` manifest."""
 
     path: str
-    sha256: str
+    sha256: str | None
     storage: StorageMode = "git"
     url: str | None = None
     expected_bytes: int | None = None
+    sha1sums_url: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -56,22 +59,39 @@ def _require_str(mapping: dict[object, object], key: str, ctx: str) -> str:
     return value
 
 
+def _parse_checksums(
+    entry: dict[object, object], path: str, storage: StorageMode, ctx: str
+) -> tuple[str | None, str | None]:
+    if "sha1sums_url" in entry:
+        sha1sums_url = _require_str(entry, "sha1sums_url", ctx)
+        if storage != "external" or "sha256" in entry:
+            msg = (
+                f"'sha1sums_url' for '{path}' in {ctx} requires "
+                "external storage and no 'sha256'"
+            )
+            raise SourceError(msg)
+        return None, sha1sums_url
+
+    sha256 = _require_str(entry, "sha256", ctx).lower()
+    if not _SHA256_RE.fullmatch(sha256):
+        msg = f"Invalid 'sha256' for '{path}' in {ctx}"
+        raise SourceError(msg)
+    return sha256, None
+
+
 def _parse_file_entry(raw: object, ctx: str) -> SourceFile:
     if not isinstance(raw, dict):
         msg = f"File entry in {ctx} must be a mapping"
         raise SourceError(msg)
     entry = cast("dict[object, object]", raw)
     path = _require_str(entry, "path", ctx)
-    sha256 = _require_str(entry, "sha256", ctx).lower()
-    if not _SHA256_RE.fullmatch(sha256):
-        msg = f"Invalid 'sha256' for '{path}' in {ctx}"
-        raise SourceError(msg)
-
     raw_storage = entry.get("storage", "git")
     if raw_storage not in ("git", "external"):
         msg = f"Unsupported storage '{raw_storage}' for '{path}' in {ctx}"
         raise SourceError(msg)
     storage: StorageMode = raw_storage
+
+    sha256, sha1sums_url = _parse_checksums(entry, path, storage, ctx)
 
     raw_url = entry.get("url")
     url: str | None = None
@@ -99,6 +119,7 @@ def _parse_file_entry(raw: object, ctx: str) -> SourceFile:
         storage=storage,
         url=url,
         expected_bytes=expected_bytes,
+        sha1sums_url=sha1sums_url,
     )
 
 
@@ -179,15 +200,22 @@ def resolve_file_path(
 
 def compute_sha256(file_path: Path) -> str:
     """Compute the lowercase hex SHA-256 digest of ``file_path``."""
+    return _compute_digest(file_path, "sha256")
+
+
+def _compute_digest(file_path: Path, algorithm: str) -> str:
     with file_path.open("rb") as handle:
-        return hashlib.file_digest(handle, "sha256").hexdigest()
+        return hashlib.file_digest(handle, algorithm).hexdigest()
 
 
-def _validate_url(url: str) -> None:
+def _source_request(url: str) -> urllib.request.Request:
     scheme = urllib.parse.urlsplit(url).scheme.lower()
     if scheme not in _ALLOWED_SCHEMES:
         msg = f"Unsupported URL scheme '{scheme}' in '{url}'"
         raise SourceError(msg)
+    return urllib.request.Request(  # noqa: S310
+        url, headers={"User-Agent": _USER_AGENT}
+    )
 
 
 def download_file(url: str, destination: Path) -> None:
@@ -196,12 +224,12 @@ def download_file(url: str, destination: Path) -> None:
     Not atomic: callers pass a temporary path and rename it after
     verification.
     """
-    _validate_url(url)
+    request = _source_request(url)
     destination.parent.mkdir(parents=True, exist_ok=True)
     try:
         with (
             urllib.request.urlopen(  # noqa: S310
-                url,
+                request,
                 timeout=_TIMEOUT_SECONDS,
             ) as response,
             destination.open("wb") as output,
@@ -212,17 +240,51 @@ def download_file(url: str, destination: Path) -> None:
         raise SourceError(msg) from exc
 
 
-def _fetch_verified(url: str, target: Path, item: SourceFile) -> None:
-    part_path = target.with_name(f"{target.name}.part")
+def _latest_sha1(checksum_url: str, file_url: str) -> str:
+    request = _source_request(checksum_url)
     try:
+        with urllib.request.urlopen(  # noqa: S310
+            request, timeout=_TIMEOUT_SECONDS
+        ) as response:
+            data = response.read(_CHUNK_SIZE + 1)
+        if len(data) > _CHUNK_SIZE:
+            msg = f"Checksum list is too large: '{checksum_url}'"
+            raise SourceError(msg)
+        contents = data.decode("utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        msg = f"Cannot read checksums from '{checksum_url}': {exc}"
+        raise SourceError(msg) from exc
+
+    filename = urllib.parse.urlsplit(file_url).path.rsplit("/", 1)[-1]
+    # Wikimedia lists dated filenames even under /latest/.
+    filename_pattern = re.escape(filename).replace(
+        re.escape("-latest-"), r"-[0-9]{8}-"
+    )
+    matches: list[str] = re.findall(
+        rf"^([0-9a-f]{{40}})[ \t]+\*?{filename_pattern}\r?$",
+        contents,
+        flags=re.MULTILINE,
+    )
+    if len(matches) != 1:
+        msg = f"Expected one SHA-1 for '{filename}' in '{checksum_url}'"
+        raise SourceError(msg)
+    return matches[0]
+
+
+def _fetch_verified(
+    url: str, target: Path, item: SourceFile, algorithm: str, digest: str
+) -> None:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=target.parent) as temporary:
+        part_path = Path(temporary) / target.name
         download_file(url, part_path)
-        _verify_file(part_path, item)
+        _verify_file(part_path, item, algorithm, digest)
         part_path.replace(target)
-    finally:
-        part_path.unlink(missing_ok=True)
 
 
-def _verify_file(file_path: Path, item: SourceFile) -> None:
+def _verify_file(
+    file_path: Path, item: SourceFile, algorithm: str, digest: str
+) -> None:
     if not file_path.is_file():
         msg = f"Missing source file: {file_path}"
         raise SourceError(msg)
@@ -234,18 +296,20 @@ def _verify_file(file_path: Path, item: SourceFile) -> None:
                 f"expected {item.expected_bytes}, got {actual_bytes}"
             )
             raise SourceError(msg)
-    actual_sha = compute_sha256(file_path)
-    if actual_sha != item.sha256:
+    actual = _compute_digest(file_path, algorithm)
+    if actual != digest:
         msg = (
-            f"SHA-256 mismatch for {file_path}: "
-            f"expected {item.sha256}, got {actual_sha}"
+            f"SHA-{algorithm[3:]} mismatch for {file_path}: "
+            f"expected {digest}, got {actual}"
         )
         raise SourceError(msg)
 
 
-def _is_valid(file_path: Path, item: SourceFile) -> bool:
+def _is_valid(
+    file_path: Path, item: SourceFile, algorithm: str, digest: str
+) -> bool:
     try:
-        _verify_file(file_path, item)
+        _verify_file(file_path, item, algorithm, digest)
     except SourceError:
         return False
     return True
@@ -291,15 +355,23 @@ def sync_file(
 ) -> SyncStatus:
     """Verify one file, downloading it first when allowed and needed."""
     target = resolve_file_path(manifest, item, downloads_dir)
+    algorithm = "sha256"
+    digest = item.sha256
+    if item.sha1sums_url is not None and item.url is not None:
+        algorithm = "sha1"
+        digest = _latest_sha1(item.sha1sums_url, item.url)
+    if digest is None:
+        msg = f"Missing checksum for {manifest.source_id}/{item.path}"
+        raise SourceError(msg)
     if item.storage != "external" or verify_only:
-        _verify_file(target, item)
+        _verify_file(target, item, algorithm, digest)
         return SyncStatus.OK
-    if _is_valid(target, item):
+    if _is_valid(target, item, algorithm, digest):
         return SyncStatus.CACHED
     if item.url is None:
         msg = f"External file {manifest.source_id}/{item.path} has no URL"
         raise SourceError(msg)
-    _fetch_verified(item.url, target, item)
+    _fetch_verified(item.url, target, item, algorithm, digest)
     return SyncStatus.DOWNLOADED
 
 
