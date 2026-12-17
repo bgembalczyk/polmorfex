@@ -1,0 +1,54 @@
+id: zabawa_english_loans
+name: English lexical loans in informal Polish of computer users
+language: pl
+iso639_3: pol
+upstream:
+  website: https://doi.org/10.31261/PN.4301
+  imported_at: "2026-12-17"
+license:
+  spdx: CC-BY-SA-4.0
+  url: https://creativecommons.org/licenses/by-sa/4.0/
+citation:
+  authors: Marcin Zabawa
+  title: >-
+    English Lexical Loans in Informal Polish of Computer Users
+  publisher: Wydawnictwo Uniwersytetu Śląskiego
+  year: 2025
+  isbn: "978-83-226-4578-9"
+  url: https://doi.org/10.31261/PN.4301
+files:
+  - path: loans.tsv
+    sha256: b69dfd21daa6c312d237334d65d84f94dc6ce6ac1dd4748ee5fc56ef9cdd35bb
+    bytes: 12881
+    rows: 548
+    kind: loanword_list
+    format: tsv
+    encoding: utf-8
+    has_header: true
+    columns:
+      - loan
+      - english_model
+      - tokens
+  - path: book.pdf
+    storage: external
+    url: >-
+      https://monograph.us.edu.pl/index.php/wydawnictwo/catalog/download/PN.4301/493/313
+    sha256: dc6a91d4f3e53dc3f72f5cb4ca947e9cd58011641f8311aa33da07ddd66b4347
+    bytes: 3583571
+    kind: monograph
+    format: pdf
+notes:
+  - >-
+    loans.tsv is Table 4.1 of the book (PDF pages 234-249), extracted with
+    pdfplumber. Changes: wrapped cells are joined, the invisible hyphen of
+    the typesetting is written as "-" and thousands separators are
+    removed. Spellings and models are otherwise verbatim, so one cell may
+    list several variants and a model may carry a remark in parentheses.
+  - >-
+    tokens counts occurrences in the author's forum corpus, derivatives
+    included. The column sums to 42686; the book states 42666.
+  - >-
+    The entries in chapter 3 also describe meanings and derivatives; they
+    are not extracted.
+  - >-
+    Not used by the pipeline yet.
