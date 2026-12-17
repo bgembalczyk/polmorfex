@@ -5,7 +5,7 @@ iso639_3: pol
 upstream:
   website: http://hdl.handle.net/11321/637
   repository: CLARIN-PL
-  version: "3.05"
+  version: rev_2
   published: "2019-04-03"
   imported_at: "2026-12-17"
 license:
@@ -21,29 +21,29 @@ citation:
   year: 2019
   url: http://hdl.handle.net/11321/637
 files:
-  - path: ccpl-3.05.zip
+  - path: CCPL_rev_2.zip
     storage: external
     url: >-
-      https://clarin-pl.eu/server/api/core/bitstreams/03e7b5ce-91e6-4123-b764-e3b5bcf85ab8/content
-    sha256: 988939ac82ec2db1e86e95c693326cdd83753a33211a2535e9b3eed1c8596406
-    bytes: 7390199
+      https://clarin-pl.eu/server/api/core/bitstreams/bd779430-0fbd-4b38-9bd1-477a0336fda2/content
+    sha256: fe540e193f3b31f3e5a2769881e7a047718e208011d932dea6fee297a4a36abf
+    bytes: 9646556
     kind: annotated_corpus
     format: zip
     encoding: utf-8
     stats:
-      documents: 7561
-      unparsable_documents: 10
-      tokens: 400604
+      documents: 6755
+      sentences: 23988
+      tokens: 400264
+      tokens_with_multiple_selected_analyses: 1028
+      incomplete_tokens_with_one_selected_analysis: 5
 notes:
   - >-
-    Not used by the pipeline yet. One CCL XML file per document; each
-    token has its form, lemma, NKJP tag and organisation and location
-    name annotations. There is no morpheme segmentation.
+    Fetched as CCL XML, with one XML file per document. Fields include
+    token form, lemma, NKJP tag, and named entity annotations.
   - >-
-    The stats count tokens of the documents that parse.
+    Counts cover all CCL documents in the archive and exclude the AppleDouble
+    files in the __MACOSX directory.
   - >-
-    Upstream name: "CCPL - anonimizacja_xml_out_ver(3.05).zip". The
-    annotation guidelines are a separate PDF in the same record.
+    The annotation guidelines are a separate PDF in the same record.
   - >-
-    User-generated content: treat it as possibly holding personal data
-    despite the anonymisation named in the upstream file.
+    User-generated content may contain personal data.
