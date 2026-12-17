@@ -1,9 +1,9 @@
 """Turn Polish Word-Formation Network links into derivation pairs.
 
 The network names no affix, so a link is used only when one word is
-the other plus a prefix or suffix that MorphyNet already knows, or a
-prefix listed by the English or Polish Wiktionary. A short prefix that
-only the Polish one lists is not trusted unless MorphyNet has it.
+the other plus a prefix or suffix that MorphyNet already knows or that
+the English or Polish Wiktionary lists. A short affix that only the
+Polish one lists is not trusted unless MorphyNet has it.
 MorphyNet annotations always win. Everything else is deferred.
 """
 
@@ -25,7 +25,10 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
     from pathlib import Path
 
-_PREFIX_SOURCE = "wiktionary_prefixes"
+_AFFIX_LISTS = (
+    ("wiktionary_prefixes", "prefix"),
+    ("wiktionary_suffixes", "suffix"),
+)
 _MEMBER = "polish-wfn-0.5/polish-wfn.tsv"
 _COLUMNS = 5
 _NEGATION = "nie"
@@ -36,18 +39,19 @@ _SAMPLE_MODULUS = 100
 type Derivations = dict[Pair, tuple[int, set[DerivMeta]]]
 
 
-def _read_prefixes(
+def _read_affixes(
     sources_dir: Path,
 ) -> tuple[set[tuple[str, str]], set[tuple[str, str]]]:
-    """Return trusted and untrusted Wiktionary prefixes as affixes."""
-    manifest = load_manifest(sources_dir / _PREFIX_SOURCE / "SOURCE.yaml")
-    (path,) = declared_files(manifest, sources_dir, ".tsv")
+    """Return the trusted and untrusted Wiktionary affixes."""
     trusted: set[tuple[str, str]] = set()
     untrusted: set[tuple[str, str]] = set()
-    for name, listed_in in read_columns(path, ("prefix", "sources")):
-        short = len(name) < _MIN_PL_ONLY_LENGTH
-        target = untrusted if short and listed_in == "pl" else trusted
-        target.add((name, "prefix"))
+    for source_id, affix_type in _AFFIX_LISTS:
+        manifest = load_manifest(sources_dir / source_id / "SOURCE.yaml")
+        (path,) = declared_files(manifest, sources_dir, ".tsv")
+        for name, listed_in in read_columns(path, (affix_type, "sources")):
+            short = len(name) < _MIN_PL_ONLY_LENGTH
+            target = untrusted if short and listed_in == "pl" else trusted
+            target.add((name, affix_type))
     return trusted, untrusted
 
 
@@ -99,7 +103,7 @@ def merge_polish_wfn(
         for _, metas in derivations.values()
         for meta in metas
     }
-    trusted, untrusted = _read_prefixes(sources_dir)
+    trusted, untrusted = _read_affixes(sources_dir)
     known |= trusted
     # A second cut of the same type would spoil MorphyNet's one.
     taken = {
@@ -125,7 +129,7 @@ def merge_polish_wfn(
             reason = "negation"
         elif affix not in known:
             reason = (
-                "pl_only_short_prefix"
+                "pl_only_short_affix"
                 if affix in untrusted
                 else "unknown_affix"
             )

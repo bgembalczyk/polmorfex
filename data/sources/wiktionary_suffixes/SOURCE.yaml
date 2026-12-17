@@ -1,0 +1,48 @@
+id: wiktionary_suffixes
+name: Polish suffixes from English and Polish Wiktionary
+language: pl
+iso639_3: pol
+upstream:
+  en_category: https://en.wiktionary.org/wiki/Category:Polish_suffixes
+  en_forms_category: https://en.wiktionary.org/wiki/Category:Polish_suffix_forms
+  pl_category: >-
+    https://pl.wiktionary.org/wiki/Kategoria:J%C4%99zyk_polski_-_przyrostki
+  imported_at: "2026-12-17"
+license:
+  spdx: CC-BY-SA-4.0
+  url: https://creativecommons.org/licenses/by-sa/4.0/
+citation:
+  authors: English and Polish Wiktionary contributors
+files:
+  - path: suffixes.tsv
+    sha256: bb2ccc6e3b4b8906cb718e1224a24369a71d474c28137677a7816358685e9a81
+    bytes: 270886
+    rows: 3461
+    kind: suffix_list
+    format: tsv
+    encoding: utf-8
+    has_header: true
+    columns:
+      - suffix
+      - kind
+      - variants
+      - meaning_en
+      - meaning_pl
+      - source_languages
+      - etymology_pl
+      - examples
+      - sources
+      - revid_en
+      - revid_pl
+notes:
+  - >-
+    Extracted from the wikitext of the category members (MediaWiki API);
+    templates are simplified to plain text. revid_en and revid_pl name
+    the page revisions used. "-" marks an empty cell.
+  - >-
+    kind is suffix, suffix_form (an inflected form of a suffix) or both.
+    pl.wiktionary has no category of suffix forms.
+  - >-
+    The pipeline uses the suffix and sources columns: the suffixes are
+    extra known affixes for Polish WFN links, except those under four
+    letters listed only by pl.wiktionary (unless MorphyNet has them).

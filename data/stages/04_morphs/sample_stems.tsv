@@ -59,7 +59,6 @@ aramowicz	11	1	11	0	0	0	0	0	0	0	11	proper:11	11.00	0	0	1	-	aramowicz,aramowicz+a
 arkon	12	2	12	0	0	0	0	0	0	0	12	proper:10	6.58	2	3	0	-	arkon+ia,arkon+ii,arkon,arkon+a,arkon+o
 arsenosiarczek	1	1	1	0	0	0	0	0	0	0	1	N:1	14.00	0	0	1	-	arsenosiarczek
 arteterap	10	1	10	0	0	0	0	0	0	0	10	N:10	11.50	0	0	0	-	arteterap+ia,arteterap+ie,arteterap+ii,arteterap+ij,arteterap+io
-asfalten	10	1	10	0	0	0	0	0	0	0	10	N:10	9.90	0	0	1	-	asfalten,asfalten+u,asfalten+y,asfalten+em,asfalten+ie
 astrotaksj	9	1	9	0	0	0	0	0	0	0	9	N:9	11.56	0	0	0	-	astrotaksj+a,astrotaksj+e,astrotaksj+i,astrotaksj+o,astrotaksj+ą
 astrowatość	1	1	1	0	0	0	0	0	0	0	1	N:1	11.00	0	0	1	-	astrowatość
 asyst	78	2	78	0	0	0	0	0	1	1	35	V:69,N:9	11.71	3	3	0	-	asyst+a,asyst+y,asyst+ow+ał,asyst,asyst+o
@@ -351,7 +350,6 @@ dudzik	11	1	11	0	0	0	0	0	0	0	11	proper:11	8.09	0	0	1	-	dudzik,dudzik+a,dudzik+i,
 dulewsk	6	2	6	0	0	0	0	0	0	0	6	proper:6	9.33	0	0	0	-	dulewsk+a,dulewsk+i,dulewsk+ą,dulewsk+iej,dulewsk+iego
 dulębiank	8	1	8	0	0	0	0	0	0	0	8	proper:8	10.62	0	0	0	-	dulębiank+a,dulębiank+i,dulębiank+o,dulębiank+ą,dulębiank+ę
 dunkow	7	1	7	0	0	0	0	0	0	0	7	proper:7	7.86	0	0	0	-	dunkow+a,dunkow+e,dunkow+ą,dunkow+ej,dunkow+ym
-duumwirat	9	1	9	0	0	0	0	0	0	0	9	N:9	10.89	0	0	1	-	duumwirat,duumwirat+u,duumwirat+y,duumwirat+em,duumwirat+om
 dworcow	34	3	34	0	0	0	0	0	2	0	12	J:34	10.94	3	5	0	-	dworcow+ej,dworcow+y,dworcow+ym,dworcow+a,dworcow+e
 dwt	1	1	0	0	0	0	0	1	0	0	0	-	3.00	1	1	1	-	dwt
 dwuazotyp	10	1	10	0	0	0	0	0	0	0	10	N:10	11.50	0	0	0	-	dwuazotyp+ia,dwuazotyp+ie,dwuazotyp+ii,dwuazotyp+ij,dwuazotyp+io
@@ -1011,7 +1009,6 @@ milwicz	11	1	11	0	0	0	0	0	0	0	11	proper:11	9.00	0	0	1	-	milwicz,milwicz+a,milwic
 minibazar	10	1	10	0	0	0	0	0	0	0	10	N:10	10.90	0	0	1	-	minibazar,minibazar+u,minibazar+y,minibazar+em,minibazar+om
 miniparlament	1	1	1	0	0	0	0	0	0	0	1	-	14.00	1	1	1	-	miniparlament+u
 minięt	5	1	5	0	0	0	0	0	0	0	5	proper:5	7.80	0	0	0	-	minięt,minięt+a,minięt+om,minięt+ach,minięt+ami
-minoryt	9	1	9	0	0	0	0	0	0	0	9	N:9	8.67	0	0	0	-	minoryt+a,minoryt+o,minoryt+y,minoryt+ą,minoryt+ę
 miodonośność	1	1	1	0	0	0	0	0	0	0	1	N:1	12.00	0	0	1	-	miodonośność
 miologiczność	1	1	1	0	0	0	0	0	0	0	1	N:1	13.00	0	0	1	-	miologiczność
 mion	21	2	21	0	0	0	0	0	0	1	20	J:11,N:10	6.95	0	0	1	-	mion,mion+u,mion+y,mion+em,mion+ie
@@ -1971,7 +1968,7 @@ partenogenez	10	1	10	0	0	0	0	0	0	0	10	N:10	13.50	0	0	0	-	partenogenez,partenogen
 parysowskość	1	1	1	0	0	0	0	0	0	0	1	N:1	12.00	0	0	1	-	parysowskość
 passus	11	2	10	1	0	0	0	0	0	1	10	N:11	7.91	1	1	1	-	passus,passus+u,passus+y,passus+em,passus+ie
 pastuszkow	11	1	11	0	0	0	0	0	0	0	11	J:11	11.91	0	0	0	-	pastuszkow+a,pastuszkow+e,pastuszkow+o,pastuszkow+y,pastuszkow+ą
-patat	10	1	10	0	0	0	0	0	0	0	10	N:10	6.80	0	0	1	-	patat,patat+a,patat+u,patat+y,patat+em
+patat	11	2	10	1	0	0	0	0	0	1	10	N:10,U:1	6.82	0	0	1	-	patat,patat+a,patat+u,patat+y,patat+aj
 patrick	11	1	11	0	0	0	0	0	0	0	11	proper:11	9.09	0	0	1	-	patrick,patrick+a,patrick+i,patrick+u,patrick+om
 patrzałk	4	1	4	0	0	0	0	0	0	0	4	N:4	10.25	0	0	0	-	patrzałk+i,patrzałk+om,patrzałk+ach,patrzałk+ami
 patyck	6	2	6	0	0	0	0	0	0	0	6	proper:6	8.33	0	0	0	-	patyck+a,patyck+i,patyck+ą,patyck+iej,patyck+iego

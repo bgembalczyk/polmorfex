@@ -47,7 +47,7 @@ dia	derivational	20	3	3	0	20	0	0	3	U:3	U:3	N:20	13.00	0	0	1	stem	dia+pozytyw,dia
 do	derivational	20685	373	373	0	20677	3	0	362	V:190,U:183,N:10,J:7	V:192,U:178,J:11,N:2	V:19843,J:689,N:148,R:4,U:1	11.71	571	2369	1	stem	do+st+ał,do+tycz+y,do+tycz+ące,do+tycz+ących,do+d+ać
 dwu	derivational	1271	128	128	0	1269	2	13	126	U:117,N:9,J:6	U:117,N:12,J:3	J:1073,N:196,R:2	11.93	39	48	0	-	dwu+metrow+a,dwu+osobow+e,dwu+osobow+y,dwu+poziomow+y,dwu+tygodnik+a
 dwój	derivational	7	1	1	0	7	0	0	1	N:1	N:1	N:7	12.86	0	0	0	stem	dwój+myślen+ia,dwój+myślen+ie,dwój+myślen+iu,dwój+myślen+iem,dwój+myślen+iom
-dy	derivational	347	20	20	0	347	0	0	20	U:20	U:20	V:187,N:160	11.87	21	373	0	-	dy+rektor,dy+rektor+a,dy+rekcj+i,dy+rektor+em,dy+rekcj+a
+dy	derivational	347	20	20	0	347	0	0	20	U:20	U:20	V:187,N:160	11.87	21	373	0	suffix	dy+rektor,dy+rektor+a,dy+rekcj+i,dy+rektor+em,dy+rekcj+a
 dys	derivational	208	16	16	0	208	0	9	16	U:13,N:4	U:13,N:3,V:1	N:138,V:70	14.15	8	32	1	stem	dys+pozycj+i,dys+komfort,dys+pozycj+e,dys+harmon+ia,dys+pozycj+ach
 dziesięcio	derivational	12	1	1	0	12	0	0	1	J:1	J:1	J:12	19.83	0	0	0	-	dziesięcio+tysięczn+a,dziesięcio+tysięczn+e,dziesięcio+tysięczn+i,dziesięcio+tysięczn+o,dziesięcio+tysięczn+y
 długo	derivational	23	2	2	0	23	0	0	2	U:2	U:2	J:23	14.35	0	0	1	stem	długo+ogonkow+a,długo+ogonkow+e,długo+ogonkow+i,długo+ogonkow+o,długo+ogonkow+y
@@ -91,7 +91,7 @@ homo	derivational	67	6	6	0	67	0	0	6	U:6	U:6	J:48,N:19	13.42	3	6	1	stem	homo+seks
 hurra	derivational	31	5	5	0	31	0	0	5	U:5,J:1	U:5,N:1	N:31	15.48	0	0	1	stem	hurra+optymizm,hurra+patriot+a,hurra+patriot+o,hurra+patriot+y,hurra+patriot+ą
 hydro	derivational	221	23	23	0	220	0	20	23	U:18,N:3,J:2	U:18,N:3,J:2	N:173,J:48	15.16	0	0	0	-	hydro+sera,hydro+sfer,hydro+sfer+a,hydro+sfer+o,hydro+sfer+y
 hylo	derivational	10	1	1	0	10	0	0	1	U:1	U:1	N:10	12.50	0	0	0	-	hylo+biolog+ia,hylo+biolog+ie,hylo+biolog+ii,hylo+biolog+ij,hylo+biolog+io
-im	derivational	234	13	13	0	234	1	0	13	U:13,N:1	U:13,N:1	V:141,N:68,J:24,R:1	14.61	7	9	1	stem,ending	im+plant,im+matrykulacj+i,im+presj+a,im+presj+e,im+presj+om
+im	derivational	234	13	13	0	234	1	0	13	U:13,N:1	U:13,N:1	V:141,N:68,J:24,R:1	14.61	7	9	1	stem,suffix,ending	im+plant,im+matrykulacj+i,im+presj+a,im+presj+e,im+presj+om
 indo	derivational	9	1	1	0	9	0	0	1	U:1	U:1	N:9	16.56	0	0	0	-	indo+europeizacj+a,indo+europeizacj+e,indo+europeizacj+i,indo+europeizacj+o,indo+europeizacj+ą
 info	derivational	19	2	2	0	19	0	0	2	N:1,U:1	N:1,U:1	N:19	10.42	1	1	1	stem	info+lin+ię,info+lin+ia,info+lin+ie,info+lin+ii,info+lin+ij
 infra	derivational	23	3	3	0	23	0	0	3	U:2,J:1	U:2,J:1	J:12,N:11	14.09	4	27	0	-	infra+struktur+y,infra+struktur+ą,infra+struktur+a,infra+struktur+ę,infra+czerwień
@@ -126,7 +126,7 @@ multi	derivational	71	8	8	0	71	0	0	8	U:8	U:8	N:71	16.38	2	2	1	stem	multi+witamin
 na	derivational	51681	916	916	0	51660	5	58	888	U:667,V:247,N:48,J:7,R:1	U:661,V:238,N:34,J:7	V:50602,J:585,N:490,R:20	12.09	647	2636	1	suffix	na+leż+y,na+pis+ał,na+rodow+ej,na+leż+ało,na+rodow+ego
 nad	derivational	7537	300	300	0	7517	0	0	293	U:199,V:43,J:39,N:27,R:1	U:199,V:43,J:32,N:31,R:2	V:5937,J:1030,N:567,R:3	12.43	102	166	1	stem	nad+chodz+i,nad+zwyczaj,nad+chodz+ących,nad+wag+ę,nad+używ+ać
 nade	derivational	151	2	2	0	151	0	0	2	U:2	U:1,V:1	V:151	11.23	8	12	0	-	nade+sł+ali,nade+sł+anych,nade+sł+ana,nade+sł+ane,nade+sł+ano
-naj	both	11318	2057	6	11312	2	0	90	1487	U:4,J:1,R:1	U:4,J:1,R:1	J:10188,R:1127,N:619,U:1	15.91	325	1381	1	stem	naj+bardz+iej,naj+pierw,naj+ważn+iejsze,naj+więcej,naj+ważn+iejszych
+naj	both	11318	2057	6	11312	2	0	90	1488	U:4,J:1,R:1	U:4,J:1,R:1	J:10188,R:1127,N:619,U:1	15.91	325	1381	1	stem	naj+bardz+iej,naj+pierw,naj+ważn+iejsze,naj+więcej,naj+ważn+iejszych
 nano	derivational	62	7	7	0	61	0	0	7	U:4,N:3	U:4,N:3	N:62	12.47	1	1	0	-	nano+metr+ów,nano+metr,nano+metr+a,nano+metr+y,nano+maszyn
 nekro	derivational	19	2	2	0	19	0	0	2	U:2	U:2	N:19	13.16	0	0	0	-	nekro+biznes,nekro+biznes+u,nekro+biznes+y,nekro+ceramik,nekro+biznes+em
 neo	derivational	600	66	66	0	594	0	33	63	U:49,N:16,J:1	U:49,N:15,J:1	N:480,J:120	13.92	3	3	1	stem	neo+gotyk+u,neo+prezbiter,neo+renesans+u,neo+gotyk,neo+gotyk+i
@@ -181,7 +181,7 @@ przy	derivational	20489	491	491	0	20471	2	24	474	U:262,V:194,J:32,N:32	U:258,V:1
 pseudo	derivational	71	15	15	0	62	0	0	15	N:10,U:5	N:10,U:5	N:47,J:24	14.79	4	6	1	-	pseudo+kibic+ów,pseudo+nauk+i,pseudo+kibic+e,pseudo+kibic+om,pseudo+nauk
 psycho	derivational	91	9	9	0	91	1	0	9	N:5,U:5	U:5,N:4,J:1	N:54,J:36,R:1	14.34	3	3	0	-	psycho+analiz+y,psycho+analiz+ą,psycho+społeczn+ych,psycho+fizyk,psycho+analiz
 pół	derivational	2046	209	209	0	2032	15	53	203	U:157,N:43,J:17	U:157,N:37,J:17,R:1	J:1074,N:720,V:230,R:16,U:6	11.79	43	113	1	stem	pół+noc+n+ej,pół+noc+n+o,pół+noc+n+y,pół+noc+n+ą,pół+noc+n+a
-radio	derivational	90	10	10	0	90	0	0	10	U:10	U:10	N:78,J:12	17.33	3	4	1	-	radio+komitet+u,radio+galaktyk+a,radio+odbiornik+a,radio+komitet,radio+galaktyk
+radio	derivational	90	10	10	0	90	0	0	10	U:10	U:10	N:78,J:12	17.33	3	4	1	stem	radio+komitet+u,radio+galaktyk+a,radio+odbiornik+a,radio+komitet,radio+galaktyk
 re	derivational	3568	162	162	0	3565	0	0	160	U:141,N:35,V:6	U:141,N:26,V:12,J:1	V:2520,N:952,J:96	14.40	106	310	1	-	re+strukturyzacj+i,re+prezentacj+i,re+zerw+y,re+kompensat+y,re+prezentacj+a
 roz	derivational	34708	571	571	0	34698	1	80	549	U:348,V:213,N:38,J:4	U:342,V:213,N:25	V:34317,N:335,J:55,R:1	13.14	536	1915	1	stem	roz+um+iem,roz+mow+y,roz+pocz+ął,roz+maw+iać,roz+mow+ę
 roze	derivational	677	12	12	0	677	0	0	12	V:11,U:1	V:12	V:677	11.66	31	62	0	-	roze+gr+ał,roze+br+ać,roze+br+ał,roze+gr+ali,roze+gr+ała
@@ -204,7 +204,7 @@ trans	derivational	638	42	42	0	638	3	0	42	U:38,J:5,N:3	U:38,J:4,V:2,N:1	V:352,J:
 trzy	derivational	449	43	43	0	449	0	12	43	U:43,J:1	U:43,R:1	J:406,N:38,R:5,U:5	12.73	17	33	1	-	trzy+naśc+ie,trzy+dniow+ą,trzy+dniow+e,trzy+dniow+y,trzy+dniow+ej
 trój	derivational	477	50	50	0	475	1	0	50	U:44,N:7,J:1	U:44,N:7,J:1	J:344,N:132,R:1	12.98	13	21	0	stem	trój+miast+a,trój+stronn+a,trój+kąt,trój+kąt+a,trój+stronn+ej
 tyflo	derivational	9	1	1	0	9	0	0	1	U:1	U:1	N:9	15.44	0	0	0	-	tyflo+pedagogik,tyflo+pedagogik+a,tyflo+pedagogik+i,tyflo+pedagogik+o,tyflo+pedagogik+ą
-u	derivational	57753	1164	1164	0	57705	3	324	1013	U:871,V:321,N:85,J:39	U:866,V:282,N:87,J:31,R:14	V:55164,N:1465,J:1175,R:49,proper:4,U:3	11.23	1501	6913	1	stem,ending	u+staw+y,u+dział,u+wag+ę,u+sa,u+mow+y
+u	derivational	57753	1164	1164	0	57705	3	324	1013	U:871,V:321,N:85,J:39	U:866,V:282,N:87,J:31,R:14	V:55164,N:1465,J:1175,R:49,proper:4,U:3	11.23	1501	6913	1	stem,suffix,ending	u+staw+y,u+dział,u+wag+ę,u+sa,u+mow+y
 w	derivational	20290	432	432	0	20259	0	0	406	U:294,V:130,N:32,J:5	U:289,V:127,N:26,J:7	V:19239,N:650,J:386,R:23,U:7,proper:4	10.58	633	3553	1	stem,suffix	w+raz,w+od+y,w+rażen+ie,w+prost,w+szelk+ie
 we	derivational	670	14	14	0	670	0	0	14	U:14	U:13,V:1	V:641,N:29	10.36	6	8	1	-	we+pchn+ąć,we+pchn+ęli,we+tkn+ąć,we+tkn+ął,we+pchn+ął
 wes	derivational	66	2	2	0	66	0	0	2	V:2	V:2	V:66	11.89	5	38	1	stem	wes+tchn+ął,wes+tchn+ęła,wes+prz+eć,wes+prz+e,wes+tchn+ąwszy

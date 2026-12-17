@@ -2417,7 +2417,7 @@ trakt	trakt	trakt	stem	1	03c_inflection	1	N	nkjp1m,polimorf,sgjp	2	subst:sg:nom.
 transfigurowanymi	transfigurować	trans+figurow+anymi	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	ppas:pl:inst:m1.m2.m3.f.n:imperf:aff
 translokowałybyśmy	translokować	trans+lok+ow+ały+by+śmy	prefix+stem+suffix+ending+clitic+clitic	6	03c_propagated_prefix_suffix	0	V	polimorf,sgjp	0	cond:pl:m2.m3.f.n:pri:imperf
 transwertorem	transwertor	transwertor+em	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:sg:inst:m3
-tranzytywna	tranzytywny	tranzytywn+a	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adj:sg:nom.voc:f:pos
+tranzytywna	tranzytywny	tranzyt+ywn+a	stem+suffix+ending	3	03c_propagated_suffix	0	J	polimorf,sgjp	0	adj:sg:nom.voc:f:pos
 trefunkowej	trefunkowy	trefunkow+ej	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adj:sg:dat:f:pos|adj:sg:gen:f:pos|adj:sg:loc:f:pos
 treki	trek	trek+i	stem+ending	2	03c_inflection	0	N	polimorf	0	subst:pl:nom.acc.voc:m3
 triesteńczyki	triesteńczyk	triesteń+czyk+i	stem+suffix+ending	3	03c_propagated_suffix	0	N	polimorf	0	depr:pl:nom.acc.voc:m2

@@ -25,10 +25,21 @@ _NODES = (
     ("domik", "0"),
     ("arcydom", "0"),
     ("perdom", "0"),
+    ("domyszcze", "0"),
 )
 
 
 def _sources(root: Path) -> None:
+    suffixes = root / "wiktionary_suffixes"
+    suffixes.mkdir(parents=True)
+    (suffixes / "SOURCE.yaml").write_text(
+        "id: wiktionary_suffixes\nname: Suffixes\nfiles:\n"
+        f"  - path: suffixes.tsv\n    sha256: '{'0' * 64}'\n",
+        encoding="utf-8",
+    )
+    (suffixes / "suffixes.tsv").write_text(
+        "suffix\tsources\nyszcze\ten\n", encoding="utf-8"
+    )
     prefixes = root / "wiktionary_prefixes"
     prefixes.mkdir(parents=True)
     (prefixes / "SOURCE.yaml").write_text(
@@ -81,12 +92,16 @@ def test_only_known_affixes_are_added(tmp_path: Path) -> None:
         wfn,
         {DerivMeta("arcy", "prefix", "U", "U")},
     )
+    assert derivations["domyszcze", "dom"] == (
+        wfn,
+        {DerivMeta("yszcze", "suffix", "U", "U")},
+    )
     assert dict(deferred) == {
         ("dam", "dom"): "no_concatenation",
         ("domik", "dom"): "morphynet_priority",
         ("domisko", "dom"): "unknown_affix",
         ("niedomek", "domek"): "negation",
-        ("perdom", "dom"): "pl_only_short_prefix",
+        ("perdom", "dom"): "pl_only_short_affix",
     }
 
 

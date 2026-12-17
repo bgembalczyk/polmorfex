@@ -7,97 +7,97 @@ upstream_inputs:
     bytes: 9794443
     sha256: 04c6d94d7f139d4f0612e1c9299a24600eb7d2e01c3eeb92b62e9b11cd0b4e12
   02_word_relations/inflections.tsv:
-    bytes: 316586675
-    sha256: a2cc82a52c1a1bd81d22cd4604598744098dbecad3678bce00d61d1927dfba57
+    bytes: 316586631
+    sha256: 3b5ec797770b42f576145f26095e5e85e21f306e8cc5a02594e4d61585f486a9
   02_word_relations/proper_name_inflections.tsv:
-    bytes: 28533259
-    sha256: d9ff7469997e028572f6c95b60d0c32b526d2488953e97530a238330d0443287
+    bytes: 28533204
+    sha256: 0c937fe554bbc95c19736f55ac142141cca5501e72b9b3e6d16e1cc24d295f19
   02_word_relations/identity_forms.tsv:
     bytes: 22662372
     sha256: 5420aed64390beda4973c11dd2bcf5156a3e8b5641be2d826cd66ae5e5b360a1
   02_word_relations/derivations.tsv:
-    bytes: 3607399
-    sha256: 752acd0e003f36a0db05b9e8bbd00a83dc2e8b9d1f0d03b107b8f583b56fb5a0
+    bytes: 3623892
+    sha256: 94725897447a132b3e710c83a1ce1e55398a76de72fbd9e8ff782e47536fbfaf
   02_word_relations/ambiguous.tsv:
-    bytes: 532357
-    sha256: e046c8c642d0f337ad4f24ca6a34ecb5bf1b4e8f4e9882527409d17b636ffeb7
+    bytes: 532475
+    sha256: 3dba986461dc52c6dd6d11b3abbd223b232054b8f592c3bad64c02ecae6a32c1
   03a_segmentations/prefix_segmentations.tsv:
     bytes: 574198
     sha256: 77d7e56234a88247c15cca3f1212ab9302ec126c00aa52ab1d39da0d104d251f
   03a_segmentations/suffix_segmentations.tsv:
-    bytes: 1249718
-    sha256: c6f2acc359887a3c2e993c531d47b035c4e82e3446846a50a372d6bb882d0206
+    bytes: 1257542
+    sha256: 0bff03db7fe6e35f146cc16f29993f70e6bd8c4139ca88e771861a2bd9b5cca9
   03a_segmentations/prefix_suffix_segmentations.tsv:
     bytes: 38474
     sha256: edc41730cd1e8c888fbf2cc50483991a21beaeb606f6a78bf91c4201367a8d9b
   03a_segmentations/no_cut.tsv:
-    bytes: 52301
-    sha256: 9affae46e17b63dc5265ca6583669046b796fcb133995fe1df7c7ec838c760ec
+    bytes: 52071
+    sha256: 8cd7eb9db2064e6992f71fa049c156b740bf50ba432b683558355d1793f6be93
   03b_words/compounds_o.tsv:
-    bytes: 42376
-    sha256: fad8ff9d3a101f25e2ac6b222da10bedad95f3dcf449e25571fa9cdff1500788
+    bytes: 42558
+    sha256: c84db72ed92600e9130d7513a1fe2435a49735f131921dce25919e44ebb3c54b
   03c_inflections/inflection_segmentations.tsv:
-    bytes: 231637704
-    sha256: e976ea6ce344532da738ced389d3d18bd9880524d30de425f30b5cbe2cf636ee
+    bytes: 231637665
+    sha256: 41fbf5bb2601799738ea5ab4d2e1620a0daa749765f2628f540ebd290639c847
   03c_inflections/proper_inflection_segmentations.tsv:
-    bytes: 24095645
-    sha256: b2ecd999267378f66e94906b80e614123b46c75a9dae8c0377a7af393b3fc5db
+    bytes: 24095591
+    sha256: a2e9afa658d67454cbac8e46b407ee0be3c24655e08a1a33f619058b7d208110
   03c_inflections/adverb_segmentations.tsv:
-    bytes: 1118840
-    sha256: d988d83b8f9e0fb32001f0bda1e0139618614847fd499e1415ae525bb71cad9b
+    bytes: 1118846
+    sha256: 878b70c82f187803db430475c35268efeac4f3273f632a7915f0983d3e1c9f95
   03c_inflections/uninflected_words.tsv:
-    bytes: 79825
-    sha256: f7d34a29d0e270ebf8bb1efb7c958ba49d6760b03c29843b9e3fe50d84ca5bdb
+    bytes: 79605
+    sha256: b7117fa0ae0e75a80856f514323ff0a5f5c4172050db1208e0ca118ceb72711f
 pipeline_coverage:
   stage01_lemmas: 403119
-  supported_word_rows: 4399933
-  supported_unique_words: 4385407
-  dual_analysis_words: 14526
-  citation_rows: 364395
-  nkjp1m_rows: 103776
-  nkjp1m_freq_total: 583218
+  supported_word_rows: 4399927
+  supported_unique_words: 4385404
+  dual_analysis_words: 14523
+  citation_rows: 364391
+  nkjp1m_rows: 103774
+  nkjp1m_freq_total: 583201
   by_analysis_source:
     03a_no_cut: 468
     03a_prefix: 700
     03a_prefix_suffix: 232
-    03a_suffix: 12318
+    03a_suffix: 12335
     03b_compound: 122
-    03c_adverb: 13786
-    03c_adverb_propagated: 619
-    03c_inflection: 2494937
-    03c_propagated_compound: 15166
+    03c_adverb: 13780
+    03c_adverb_propagated: 625
+    03c_inflection: 2491768
+    03c_propagated_compound: 15209
     03c_propagated_prefix: 963073
     03c_propagated_prefix_suffix: 17594
-    03c_propagated_suffix: 349085
-    03c_proper_inflection: 524082
-    03c_uninflected: 7751
+    03c_propagated_suffix: 352210
+    03c_proper_inflection: 524081
+    03c_uninflected: 7730
   by_morph_count:
-    '1': 160709
-    '2': 2258202
-    '3': 1205233
-    '4': 617035
-    '5': 154409
+    '1': 160502
+    '2': 2255513
+    '3': 1208001
+    '4': 617115
+    '5': 154451
     '6': 3496
     '7': 739
     '8': 110
   top_morph_patterns:
-    stem+ending: 2214358
-    prefix+stem+ending: 723778
-    stem+suffix+ending: 260945
-    stem+ending+clitic: 213278
+    stem+ending: 2211473
+    prefix+stem+ending: 723729
+    stem+suffix+ending: 263786
+    stem+ending+clitic: 213248
     prefix+prefix+stem+ending: 209460
     prefix+stem+ending+clitic: 188383
-    stem: 160709
-    stem+ending+clitic+clitic: 142199
+    stem: 160502
+    stem+ending+clitic+clitic: 142179
     prefix+stem+ending+clitic+clitic: 125598
-    prefix+stem+suffix+ending: 42952
-    stem+suffix: 36458
-    stem+suffix+ending+clitic: 27078
-    stem+suffix+ending+clitic+clitic: 18052
+    prefix+stem+suffix+ending: 43001
+    stem+suffix: 36654
+    stem+suffix+ending+clitic: 27108
+    stem+suffix+ending+clitic+clitic: 18072
     prefix+stem: 7386
-    stem+interfix+stem+ending: 6703
+    stem+interfix+stem+ending: 6723
     stem+separator+ending: 5834
-    stem+interfix+stem+suffix+ending: 3351
+    stem+interfix+stem+suffix+ending: 3373
     prefix+prefix+stem+suffix+ending: 3158
     prefix+stem+suffix+ending+clitic: 2265
     prefix+stem+interfix+stem+ending: 1516
@@ -108,12 +108,12 @@ morph_inventory:
       both: 2
       derivational: 224
   suffixes:
-    total: 338
+    total: 386
     by_kind:
       adverbial,derivational: 2
-      derivational: 204
-      derivational,derivational_clipped: 36
-      derivational_clipped: 96
+      derivational: 218
+      derivational,derivational_clipped: 57
+      derivational_clipped: 109
   interfixes:
     total: 1
     morphs:
@@ -138,21 +138,21 @@ morph_inventory:
     total: 1095
     includes_zero_ending: true
   stems:
-    total: 290095
-    stems_that_are_stage01_lemmas: 138609
+    total: 289905
+    stems_that_are_stage01_lemmas: 138561
   multi_role_morphs:
-    total: 295
+    total: 318
     by_role_count:
-      '2': 263
-      '3': 26
-      '4': 6
+      '2': 283
+      '3': 27
+      '4': 8
 tables:
   word_morphs:
     path: word_morphs.tsv
     storage: local
-    rows: 4399933
-    bytes: 574313918
-    sha256: 56df1f77f91c02380752789d38501662b86cdf57a2910cb08fa6f47ed361db04
+    rows: 4399927
+    bytes: 574364105
+    sha256: bcf3493eb795d9dcffdca2882e133038f0091d507eaf36450365568c32c7a5dc
     columns:
     - word
     - base_lemma
@@ -169,13 +169,13 @@ tables:
       path: sample_word_morphs.tsv
       storage: git
       rows: 2953
-      sha256: 2116d558a71bc2fbfe520fc5552e21972f46490781881dd3d7cfe8610082244a
+      sha256: 95282a78439844f353c26bfecbb25106fa9048b7a2a2dd86d8f38ef26fa78e55
   prefixes:
     path: prefixes.tsv
     storage: git
     rows: 226
-    bytes: 34966
-    sha256: 4da7b37fddb701205ecb838e7acd2856d302a7229fc55b20f9c7472d327e9b1e
+    bytes: 34988
+    sha256: eb446f7d55eb5b68b0f8e6b215606f1ec5381ce227f2b986ab9052ca68204509
     columns:
     - morph
     - kind
@@ -199,9 +199,9 @@ tables:
   suffixes:
     path: suffixes.tsv
     storage: git
-    rows: 338
-    bytes: 46247
-    sha256: d89702cf0ce50e05f1d583e5557d1a87df6b77e10d2c1d8cbf83029e00b65397
+    rows: 386
+    bytes: 53174
+    sha256: e59a98b7bc075400e0ef4e7774a52d5522abd84e2a769efeb28bc2e7326f2368
     columns:
     - morph
     - kind
@@ -227,7 +227,7 @@ tables:
     storage: git
     rows: 1
     bytes: 435
-    sha256: a0404d87bced6e30adcdbf9f3f5e2313fce54781dc5d68c0e0a3faded4122191
+    sha256: 2f6d7b1f3cb82c8d3b9bc3845c98aa1bd3cb5dc279b5b97380d7688ed53870e2
     columns:
     - morph
     - total_words
@@ -265,7 +265,7 @@ tables:
     storage: git
     rows: 7
     bytes: 1130
-    sha256: 804118ec7d41efd0e90d01e5600f400b13c7a55d008dc31de61d4fe8333f3dba
+    sha256: 6a08d2ba9e6a9ea05316d9fdb2bcb65f417e1b0d8f0eafcf645d80692e2c1eee
     columns:
     - morph
     - total_words
@@ -284,8 +284,8 @@ tables:
     path: endings.tsv
     storage: git
     rows: 1095
-    bytes: 115772
-    sha256: e9d9605c610d21778f010ba73937fe90fdc15825c2c31ad70b8aa830c75a3bdd
+    bytes: 115806
+    sha256: c575ab76d976802ccac5b06cb7b66b0439f43493b08096ddbf650947a24fd88f
     columns:
     - morph
     - total_words
@@ -305,9 +305,9 @@ tables:
   stems:
     path: stems.tsv
     storage: local
-    rows: 290095
-    bytes: 30668749
-    sha256: 56c34e71a8913435b0c409566aa52658dfab118e3f003edaaa11c2f80c96bd98
+    rows: 289905
+    bytes: 30649517
+    sha256: 8acfbf1ad97ff227891457445c01cb1dfb2449362ea6325400284edc8bef433c
     columns:
     - morph
     - total_words
@@ -331,14 +331,14 @@ tables:
     sample_file:
       path: sample_stems.tsv
       storage: git
-      rows: 2894
-      sha256: 6c53eda10157ad204b47b91a15f4847e0a6b226748dd51eb680963904adcbcfc
+      rows: 2891
+      sha256: ca655c0c3e54039dd17fc11bd12a8f6c1777f846e06b027e6f8d482d29645ff1
   morph_roles:
     path: morph_roles.tsv
     storage: git
-    rows: 295
-    bytes: 12078
-    sha256: 180821ab938ec2c7ec78042d3f2306a7a31473a9f7d6a0340b95a2b3acdc2a31
+    rows: 318
+    bytes: 12996
+    sha256: 7e776d64d7af36de2f7d5d28998a4027abe7c25e154638302e0abf5b8394359d
     columns:
     - morph
     - role_count

@@ -4,7 +4,7 @@ abszyt	absyd	no_concatenation
 agonalny	agonia	no_concatenation
 aktynometryczność	aktynometryczny	no_concatenation
 alinearnie	alinearny	no_concatenation
-alterować	terować	pl_only_short_prefix
+alterować	terować	pl_only_short_affix
 amnestyczny	amnezja	no_concatenation
 amstaff	staff	unknown_affix
 amsterdamskość	amsterdamski	no_concatenation
@@ -135,7 +135,6 @@ falangistowskość	falangistowski	no_concatenation
 fartowność	fartowny	no_concatenation
 febryczność	febryczny	no_concatenation
 federalistyczny	federalista	no_concatenation
-federatywny	federat	unknown_affix
 fetyszystyczny	fetyszysta	no_concatenation
 fiołkowość	fiołkowy	no_concatenation
 flamandzkość	flamandzki	no_concatenation
@@ -1342,7 +1341,6 @@ warzelniczy	warzelnictwo	no_concatenation
 wesołkowatość	wesołkowaty	no_concatenation
 wewnątrzredakcyjność	wewnątrzredakcyjny	no_concatenation
 wewnątrzrodzinny	rodzina	no_concatenation
-wezyrat	wezyr	unknown_affix
 wielkonasienność	wielkonasienny	no_concatenation
 wielkonieszawsko	wielkonieszawski	no_concatenation
 wielkostołeczność	wielkostołeczny	no_concatenation
@@ -1410,7 +1408,6 @@ zwijarka	zwijać	no_concatenation
 śmigle	śmigły	no_concatenation
 średnicomierz	mierzyć	no_concatenation
 śródmięśniowość	śródmięśniowy	no_concatenation
-światle	świat	unknown_affix
 świdrzańsko	świdrzański	no_concatenation
 świątyniowy	świątynia	no_concatenation
 żabikowski	żabikowo	no_concatenation

@@ -322,6 +322,7 @@ ceperski	ceper	ski	suffix	N	J	morphynet
 cetnarowy	cetnar	owy	suffix	N	J	morphynet,polish_wfn
 cetyniec	cetyna	iec	suffix	N	N	morphynet
 cetynowy	cetyna	owy	suffix	N	J	morphynet,polish_wfn
+cezaryjski	cezar	yjski	suffix	U	U	polish_wfn
 chalcedonowy	chalcedon	owy	suffix	N	J	morphynet
 charkowianka	charkowianin	ka	suffix	N	N	morphynet
 chartumczyk	chartumski	czyk	suffix	J	N	morphynet
@@ -537,6 +538,7 @@ dziedzińcowy	dziedziniec	owy	suffix	N	J	morphynet,polish_wfn
 dziesiątek	dziesiąty	ek	suffix	J	N	morphynet
 dziesięciogroszówka	dziesięciogroszowy	ka	suffix	J	N	morphynet
 dziewięćdziesięciosiedmiolatka	dziewięćdziesięciosiedmiolatek	ka	suffix	N	N	morphynet
+dziełowy	dzieło	wy	suffix	U	U	polish_wfn
 dziobówka	dziobowy	ka	suffix	J	N	morphynet
 dziwaczeć	dziwak	eć	suffix	N	V	morphynet
 dziwkarz	dziwka	arz	suffix	N	N	morphynet,polish_wfn
@@ -604,6 +606,7 @@ faszynowy	faszyna	owy	suffix	N	J	morphynet,polish_wfn
 fatalność	fatalny	ość	suffix	J	N	morphynet,polish_wfn
 fauxbourdonowy	fauxbourdon	owy	suffix	N	J	morphynet
 faworytalny	faworyt	alny	suffix	N	J	morphynet
+federatywny	federat	ywny	suffix	U	U	polish_wfn
 fejletonista	fejleton	ista	suffix	U	U	polish_wfn
 fenylowy	fenyl	owy	suffix	U	U	polish_wfn
 festynować	festyn	ować	suffix	U	U	polish_wfn
@@ -643,6 +646,7 @@ formalistyczność	formalistyczny	ość	suffix	J	N	morphynet,polish_wfn
 formalizacja	formalny	izacja	suffix	J	N	morphynet
 fornirowy	fornir	owy	suffix	N	J	morphynet,polish_wfn
 fortyfikacyjny	fortyfikacja	ny	suffix	N	J	morphynet,polish_wfn
+fosgenit	fosgen	it	suffix	U	U	polish_wfn
 fotochemia	chemia	foto	prefix	U	U	polish_wfn
 fotodokumentacja	dokumentacja	foto	prefix	U	U	polish_wfn
 fotografista	fotograf	ista	suffix	U	U	polish_wfn
@@ -696,6 +700,7 @@ gigancki	gigant	cki	suffix	N	J	morphynet
 gigantyczny	gigant	yczny	suffix	N	J	morphynet
 gilotyniarz	gilotyna	arz	suffix	N	N	morphynet
 gitarka	gitara	ka	suffix	N	N	morphynet
+glaukonityt	glaukonit	yt	suffix	U	U	polish_wfn
 gleboznawstwo	gleboznawca	stwo	suffix	N	N	morphynet
 glejtować	glejt	ować	suffix	U	U	polish_wfn
 globalizować	globalizacja	ować	suffix	N	V	morphynet
@@ -745,6 +750,7 @@ gwałcić	gwałt	ić	suffix	N	V	morphynet
 gwinejski	gwinea	ski	suffix	N	J	morphynet,polish_wfn
 górnołużyczanka	górnołużyczanin	ka	suffix	N	N	morphynet
 górolka	górol	ka	suffix	N	N	morphynet
+gówniarzeria	gówniarz	eria	suffix	U	U	polish_wfn
 gąsienicowy	gąsienica	owy	suffix	N	J	morphynet,polish_wfn
 gąszczak	gąszcz	ak	suffix	N	N	morphynet
 gębaty	gęba	aty	suffix	N	J	morphynet
@@ -1064,6 +1070,7 @@ krytyczka	krytyka	ka	suffix	N	N	morphynet
 krzyczek	krzyczeć	ek	suffix	V	N	morphynet
 krzyczeć	krzyk	eć	suffix	N	V	morphynet
 krzywić	krzywy	ić	suffix	J	V	morphynet,polish_wfn
+krzyżowe	krzyż	owe	suffix	U	U	polish_wfn
 krzyżyna	krzyż	yna	suffix	U	U	polish_wfn
 królewiczowa	królewicz	owa	suffix	N	N	morphynet
 królewiczowy	królewicz	owy	suffix	U	U	polish_wfn
@@ -1088,6 +1095,7 @@ kwalifikować	kwalifikacja	ować	suffix	N	V	morphynet
 kwestionariuszowy	kwestionariusz	owy	suffix	N	J	morphynet,polish_wfn
 kwestować	kwesta	ować	suffix	N	V	morphynet
 kwiatostanowy	kwiatostan	owy	suffix	N	J	morphynet,polish_wfn
+kwitariusz	kwit	ariusz	suffix	U	U	polish_wfn
 kynologiczny	kynologia	iczny	suffix	N	J	morphynet,polish_wfn
 kółeczko	kółko	eczko	suffix	N	N	morphynet,polish_wfn
 kąteczek	kątek	ek	suffix	N	N	morphynet,polish_wfn
@@ -1188,6 +1196,7 @@ manipulatorski	manipulator	ski	suffix	U	U	polish_wfn
 mannowiec	manna	owiec	suffix	N	N	morphynet
 mantrować	mantra	ować	suffix	N	V	morphynet
 manuskryptowy	manuskrypt	owy	suffix	N	J	morphynet,polish_wfn
+maranta	maran	ta	suffix	U	U	polish_wfn
 maratonik	maraton	ik	suffix	N	N	morphynet
 marblitowy	marblit	owy	suffix	U	U	polish_wfn
 marcinowicz	marcin	wicz	suffix	N	N	morphynet
@@ -1891,6 +1900,7 @@ pomierzać	mierzać	po	prefix	U	U	polish_wfn
 pomierzyć	mierzyć	po	prefix	V	V	morphynet,polish_wfn
 pomlaskać	mlaskać	po	prefix	U	U	polish_wfn
 pomnożyciel	mnożyciel	po	prefix	U	U	polish_wfn
+pomocne	pomoc	ne	suffix	U	U	polish_wfn
 pomologia	pomolog	ia	suffix	N	N	morphynet
 pomysłowość	pomysłowy	ość	suffix	J	N	morphynet
 pomysłowy	mysłowy	po	prefix	U	U	polish_wfn
@@ -2512,6 +2522,7 @@ scrollowanie	scrollować	anie	suffix	V	N	morphynet
 scyzoryk	scyzor	yk	suffix	N	N	morphynet
 sczepiać	czepiać	s	prefix	V	V	morphynet,polish_wfn
 sebastianowo	sebastianowy	o	suffix	J	N	morphynet
+segmentarny	segment	arny	suffix	U	U	polish_wfn
 sejsmograficzny	sejsmografia	iczny	suffix	N	J	morphynet,polish_wfn
 sekrecik	sekret	ik	suffix	N	N	morphynet,polish_wfn
 seksować	seks	ować	suffix	N	V	morphynet,polish_wfn
@@ -2525,6 +2536,7 @@ sentymentalnie	sentymentalny	ie	suffix	J	R	morphynet,polish_wfn
 sepulkować	sepulka	ować	suffix	N	V	morphynet
 serafińska	serafin	ska	suffix	N	N	morphynet
 serenka	serena	ka	suffix	N	N	morphynet
+serpentynit	serpentyn	it	suffix	U	U	polish_wfn
 sesyjka	sesja	ka	suffix	N	N	morphynet,polish_wfn
 sfarbować	farbować	s	prefix	U	U	polish_wfn
 sfeminizować	feminizować	s	prefix	V	V	morphynet,polish_wfn
@@ -2700,6 +2712,7 @@ suchańskość	uchańskość	s	prefix	U	U	polish_wfn
 suczy	suka	y	suffix	N	J	morphynet
 sukienkowy	sukienka	owy	suffix	N	J	morphynet,polish_wfn
 sukulentny	sukulent	ny	suffix	N	J	morphynet
+sumeryjski	sumer	yjski	suffix	U	U	polish_wfn
 sumka	suma	ka	suffix	N	N	morphynet
 superekspres	ekspres	super	prefix	U	U	polish_wfn
 superheterodyna	heterodyna	super	prefix	U	U	polish_wfn
@@ -3040,6 +3053,7 @@ wermachtowiec	wermacht	owiec	suffix	U	U	polish_wfn
 wermachtowski	wermachtowiec	ski	suffix	N	J	morphynet
 wermutowy	wermut	owy	suffix	N	J	morphynet
 weselny	wesele	ny	suffix	N	J	morphynet,polish_wfn
+wezyrat	wezyr	at	suffix	U	U	polish_wfn
 wgramolić	gramolić	w	prefix	U	U	polish_wfn
 wgrywać	wygrać	wać	suffix	V	V	morphynet
 wgryzoń	gryzoń	w	prefix	U	U	polish_wfn
@@ -3400,6 +3414,7 @@ zarubrykować	rubrykować	za	prefix	U	U	polish_wfn
 zarządca	rządca	za	prefix	U	U	polish_wfn
 zarządzać	zarządzić	ać	suffix	V	V	morphynet,polish_wfn
 zaręczyny	zaręczyć	yny	suffix	V	N	morphynet
+zarękawie	zaręka	wie	suffix	U	U	polish_wfn
 zasadowica	zasadowy	ica	suffix	J	N	morphynet
 zasiedzieć	siedzieć	za	prefix	U	U	polish_wfn
 zasiewny	siewny	za	prefix	U	U	polish_wfn
@@ -3632,6 +3647,7 @@ zżelaźnieć	żelaźnieć	z	prefix	U	U	polish_wfn
 śródgłosowy	śródgłos	owy	suffix	N	J	morphynet,polish_wfn
 świadectwo	świadek	ctwo	suffix	N	N	morphynet,polish_wfn
 światełeczko	światełko	eczko	suffix	N	N	morphynet,polish_wfn
+światle	świat	le	suffix	U	U	polish_wfn
 świerszczykowy	świerszczyk	owy	suffix	N	J	morphynet
 świeżuteńki	świeżutki	eńki	suffix	J	J	morphynet
 świniowatość	świniowaty	ość	suffix	J	N	morphynet,polish_wfn

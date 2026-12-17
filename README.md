@@ -19,7 +19,7 @@ Tabele w `data/stages/` od etapu 02 zawierają materiał z
 (Mateusz Lango) na licencji
 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/):
 tylko do użytku niekomercyjnego, z uznaniem autorstwa i na tych samych
-warunkach. Tabela prefiksów pochodzi z
+warunkach. Tabele prefiksów i sufiksów pochodzą z
 [angielskiego](https://en.wiktionary.org/wiki/Category:Polish_prefixes)
 i polskiego Wikisłownika (CC BY-SA 4.0).
 

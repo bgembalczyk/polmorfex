@@ -7,11 +7,11 @@ description: Consonant-preserving inflectional segmentation of Stage 02 inflecti
 upstream_stage:
   stage: 02_word_relations
   file: data/stages/02_word_relations/inflections.tsv
-  inflection_rows: 4370336
-  proper_inflection_rows: 532437
+  inflection_rows: 4370335
+  proper_inflection_rows: 532436
   citation_rows: 262694
   proper_citation_rows: 80202
-  sha256: a2cc82a52c1a1bd81d22cd4604598744098dbecad3678bce00d61d1927dfba57
+  sha256: 3b5ec797770b42f576145f26095e5e85e21f306e8cc5a02594e4d61585f486a9
 discovered_prefixes:
 - naj
 - nie
@@ -26,8 +26,8 @@ discovered_clitics:
   - m
   - ś
 stats:
-  clean_rows: 3839855
-  proper_clean_rows: 524082
+  clean_rows: 3839854
+  proper_clean_rows: 524081
   citation_rows: 342804
   prefixed_rows: 537296
   separated_rows: 5898
@@ -45,18 +45,18 @@ stats:
     ście: 115887
     śmy: 115890
   zero_ending_rows: 170232
-  propagated_rows: 1615642
+  propagated_rows: 1618514
   adverb_rows: 14405
-  uninflected_rows: 7751
+  uninflected_rows: 7730
   unique_stems: 315141
   unique_endings: 1095
 tables:
   inflection_segmentations:
     path: inflection_segmentations.tsv
     storage: local
-    rows: 3839855
-    bytes: 231637704
-    sha256: e976ea6ce344532da738ced389d3d18bd9880524d30de425f30b5cbe2cf636ee
+    rows: 3839854
+    bytes: 231637665
+    sha256: 41fbf5bb2601799738ea5ab4d2e1620a0daa749765f2628f540ebd290639c847
     columns:
     - word
     - base_lemma
@@ -74,9 +74,9 @@ tables:
   proper_inflection_segmentations:
     path: proper_inflection_segmentations.tsv
     storage: local
-    rows: 524082
-    bytes: 24095645
-    sha256: b2ecd999267378f66e94906b80e614123b46c75a9dae8c0377a7af393b3fc5db
+    rows: 524081
+    bytes: 24095591
+    sha256: a2e9afa658d67454cbac8e46b407ee0be3c24655e08a1a33f619058b7d208110
     columns:
     - word
     - base_lemma
@@ -94,9 +94,9 @@ tables:
   propagated_segmentations:
     path: propagated_segmentations.tsv
     storage: local
-    rows: 1615642
-    bytes: 87790580
-    sha256: 246a04029a2f5c6cfcaa0efc4fbec94b1803aa4bc1c736c3949d6fd7b48ebe9d
+    rows: 1618514
+    bytes: 87931484
+    sha256: cad1bf464ec0cf3e64b08ae7d2c56dd71d39c2fa7d89ed99c80fe3d65210ec20
     columns:
     - word
     - base_lemma
@@ -105,14 +105,14 @@ tables:
     sample_file:
       path: sample_propagated_segmentations.tsv
       storage: git
-      rows: 5312
-      sha256: a338421a960a3bde96ce133f5b4823acc4ac2efc95fe511dc1b0a46eaa8fcbe5
+      rows: 5323
+      sha256: 2e9b7163550abad3fc1109ec2877f790ca19ac4ee088e213311a914ad8d5a8f4
   adverb_segmentations:
     path: adverb_segmentations.tsv
     storage: local
     rows: 14405
-    bytes: 1118840
-    sha256: d988d83b8f9e0fb32001f0bda1e0139618614847fd499e1415ae525bb71cad9b
+    bytes: 1118846
+    sha256: 878b70c82f187803db430475c35268efeac4f3273f632a7915f0983d3e1c9f95
     columns:
     - word
     - base_adj
@@ -129,9 +129,9 @@ tables:
   uninflected_words:
     path: uninflected_words.tsv
     storage: local
-    rows: 7751
-    bytes: 79825
-    sha256: f7d34a29d0e270ebf8bb1efb7c958ba49d6760b03c29843b9e3fe50d84ca5bdb
+    rows: 7730
+    bytes: 79605
+    sha256: b7117fa0ae0e75a80856f514323ff0a5f5c4172050db1208e0ca118ceb72711f
     columns:
     - word
     - pos
@@ -163,7 +163,7 @@ tables:
     storage: git
     rows: 1095
     bytes: 10082
-    sha256: 2395472463974d29a8a60ed0b9f0cb3f90375e927ccef1c9a598ae4f6a4a970c
+    sha256: 2d475e2c1407a6e9747d8e136afce05d2cfeae118876563a35ca7cbbe4905a0b
     columns:
     - morph
     - words
@@ -171,8 +171,8 @@ tables:
     path: stems.tsv
     storage: local
     rows: 315141
-    bytes: 4545483
-    sha256: df43b096d816abb637030a5c1eded1401e1e87841deaf7d19cb2558199d3a3dc
+    bytes: 4545482
+    sha256: 450f82211a83dd0d506e510461dd6e386beb8f5e3fda12d37deab48c15f0193e
     columns:
     - morph
     - words
