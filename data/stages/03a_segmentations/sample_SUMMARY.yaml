@@ -47,9 +47,9 @@ tables:
   sample_interfixes.tsv:
     path: sample_interfixes.tsv
     storage: git
-    rows: 0
-    bytes: 17
-    sha256: ec148818f8662afb6e9ce3cc66b4c5f059bcf0fbd59c0f6afbb3249c4abc46db
+    rows: 5
+    bytes: 77
+    sha256: 2fb31486e85db9721283042f906e0bec49bb2e21ba7dbb2b190b5271851838d2
     columns:
     - interfix
     - sources

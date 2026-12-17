@@ -30,6 +30,8 @@ if TYPE_CHECKING:
 
 FULL_SAMPLE_LIMIT = 1000
 DEFAULT_SAMPLE_MODULUS = 100
+# Source name of rows defined by this project rather than imported.
+PROJECT_SOURCE = "polmorfex"
 _COUNT_COLUMNS = ("morph", "words")
 
 
@@ -219,6 +221,7 @@ class TsvSampling:
     public_sources: int
     modulus: int = DEFAULT_SAMPLE_MODULUS
     key_columns: int = 1
+    constants: bool = False
 
 
 def write_tsv_summary(
@@ -236,6 +239,7 @@ def write_tsv_summary(
             columns,
             public_sources=sampling.public_sources,
         )
+        table.constants = sampling.constants
         for row in rows:
             text, mask = (row, 0) if isinstance(row, str) else row
             values = tuple(text.split("\t"))
@@ -282,6 +286,7 @@ class SampledTsvWriter:
         self._csv = csv
         self._flags = flags
         self._public = public_sources
+        self.constants = False
         self._compact = tuple(columns.index(col) for col in compact)
         self.sample_columns = list(compact or columns)
         if compact or (not csv and not flags):
@@ -311,6 +316,8 @@ class SampledTsvWriter:
         values: tuple[str, ...],
         sources: int,
     ) -> list[str] | None:
+        if self.constants:
+            return [*values, PROJECT_SOURCE]
         result = list(values)
         mask = sources & self._public
         flag_mask = 0

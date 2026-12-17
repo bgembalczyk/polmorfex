@@ -36,7 +36,9 @@ Wiersz próbki musi mieć co najmniej jedno źródło ze znaną licencją
 dopuszczającą modyfikację i redystrybucję w dowolnym celu. Sprawdzane są
 identyfikatory SPDX w manifestach `SOURCE.yaml`. W próbce podawane są
 tylko źródła spełniające ten warunek, zgodnie z
-[definicją otwartości](https://opendefinition.org/od/). Tabele do 1000
+[definicją otwartości](https://opendefinition.org/od/). Stałe zdefiniowane
+w projekcie (np. interfiksy) też są publiczne i mają źródło `polmorfex`.
+Tabele do 1000
 wierszy danych włącznie zawierają w próbce wszystkie takie wiersze.
 Powyżej tego progu działa deterministyczne próbkowanie haszem BLAKE2b,
 z dotychczasową proporcją dla tabel, które już miały próbki.

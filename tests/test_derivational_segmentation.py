@@ -158,6 +158,8 @@ def test_segment_derivations_separates_deferred_pairs(
         "u",
         "0",
     ]
+    sample = interfixes.with_name("sample_interfixes.tsv")
+    assert sample.read_text(encoding="utf-8").splitlines()[1] == "o\tpolmorfex"
     assert result.segmented == {
         "derivation": 12,
         "ambiguous": 1,

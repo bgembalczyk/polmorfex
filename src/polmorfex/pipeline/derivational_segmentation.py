@@ -474,7 +474,7 @@ def segment_derivations(
         out / "interfixes.tsv",
         ["interfix"],
         INTERFIXES,
-        TsvSampling(public_sources, opts.sample_modulus),
+        TsvSampling(public_sources, opts.sample_modulus, constants=True),
     )
 
     summary = {
