@@ -24,6 +24,7 @@ _NODES = (
     ("dam", "0"),
     ("domik", "0"),
     ("arcydom", "0"),
+    ("perdom", "0"),
 )
 
 
@@ -35,7 +36,9 @@ def _sources(root: Path) -> None:
         f"  - path: prefixes.tsv\n    sha256: '{'0' * 64}'\n",
         encoding="utf-8",
     )
-    (prefixes / "prefixes.tsv").write_text("prefix\narcy\n", encoding="utf-8")
+    (prefixes / "prefixes.tsv").write_text(
+        "prefix\tsources\narcy\ten,pl\nper\tpl\n", encoding="utf-8"
+    )
     source = root / "polish_wfn"
     source.mkdir(parents=True)
     (source / "SOURCE.yaml").write_text(
@@ -83,6 +86,7 @@ def test_only_known_affixes_are_added(tmp_path: Path) -> None:
         ("domik", "dom"): "morphynet_priority",
         ("domisko", "dom"): "unknown_affix",
         ("niedomek", "domek"): "negation",
+        ("perdom", "dom"): "pl_only_short_prefix",
     }
 
 

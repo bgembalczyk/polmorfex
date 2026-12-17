@@ -2,7 +2,7 @@ morph	role_count	roles	total_words	prefix_words	stem_words	interfix_words	suffix
 a	3	prefix,suffix,ending	191955	1303	0	0	322	190330	0	1
 ach	2	stem,ending	102517	0	85	0	0	102432	0	1
 achn	2	stem,suffix	94	0	58	0	36	0	0	0
-acj	2	stem,suffix	1753	0	1	0	1752	0	0	0
+acj	2	stem,suffix	1762	0	1	0	1761	0	0	0
 acz	2	stem,suffix	2367	0	2	0	2365	0	0	1
 ad	2	stem,suffix	1129	0	25	0	1104	0	0	1
 afro	2	prefix,stem	13	12	1	0	0	0	0	1
@@ -10,7 +10,7 @@ agro	2	prefix,stem	76	75	1	0	0	0	0	1
 ai	2	stem,ending	38	0	1	0	0	37	0	1
 aj	3	stem,suffix,ending	6853	0	1	0	1	6851	0	1
 ak	2	stem,suffix	2059	0	82	0	1977	0	0	1
-al	3	prefix,stem,suffix	424	131	121	0	172	0	0	1
+al	2	stem,suffix	293	0	121	0	172	0	0	1
 ale	2	stem,ending	4	0	1	0	0	3	0	1
 ali	2	stem,ending	107180	0	18	0	0	107162	0	1
 am	2	stem,ending	6762	0	30	0	0	6732	0	1
@@ -123,7 +123,7 @@ it	2	stem,suffix	254	0	10	0	244	0	0	1
 ita	2	suffix,ending	62	0	0	0	3	59	0	1
 iw	2	stem,suffix	2703	0	16	0	2687	0	0	0
 iz	2	stem,suffix	88	0	18	0	70	0	0	1
-izm	2	stem,suffix	3461	0	30	0	3431	0	0	1
+izm	2	stem,suffix	3471	0	30	0	3441	0	0	1
 ić	2	suffix,ending	4502	0	0	0	34	4468	0	0
 ił	2	stem,ending	26522	0	126	0	0	26396	0	1
 j	3	stem,suffix,ending	1132	0	1040	0	91	1	0	1
@@ -202,7 +202,6 @@ oś	2	stem,suffix	10	0	9	0	1	0	0	1
 ość	2	stem,suffix	3336	0	2	0	3334	0	0	1
 pa	2	prefix,stem	238	236	2	0	0	0	0	1
 pan	2	prefix,stem	609	180	429	0	0	0	0	1
-per	2	prefix,stem	326	305	21	0	0	0	0	1
 pis	2	stem,suffix	1425	0	1415	0	10	0	0	1
 po	2	prefix,stem	180546	180545	1	0	0	0	0	1
 pod	2	prefix,stem	15172	15086	86	0	0	0	0	1
@@ -241,7 +240,6 @@ ta	2	stem,ending	3	0	1	0	0	2	0	1
 tele	2	prefix,stem	368	367	1	0	0	0	0	1
 tk	2	stem,suffix	570	0	562	0	8	0	0	1
 trans	2	prefix,stem	667	638	29	0	0	0	0	1
-tri	2	prefix,stem	23	10	13	0	0	0	0	1
 trój	2	prefix,stem	501	477	24	0	0	0	0	0
 ty	2	stem,suffix	114	0	113	0	1	0	0	1
 u	3	prefix,stem,ending	116480	57753	13	0	0	58714	0	1

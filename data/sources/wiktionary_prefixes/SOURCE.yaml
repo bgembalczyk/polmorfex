@@ -44,5 +44,6 @@ notes:
     examples are words from the usage examples that start with the
     prefix or one of its variants.
   - >-
-    The pipeline uses only the prefix column, as extra known prefixes for
-    Polish WFN links.
+    The pipeline uses the prefix and sources columns: the prefixes are
+    extra known affixes for Polish WFN links, except those under four
+    letters listed only by pl.wiktionary (unless MorphyNet has them).

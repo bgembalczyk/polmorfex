@@ -2,29 +2,29 @@ stage: 03b_words
 description: Words listed in the Stage 03a prefix and suffix segmentation tables,
   with morphologically aligned interfix compounds split into -o- and deferred other
   interfixes.
-words: 77848
+words: 77837
 words_per_table:
-  prefix_segmentations.tsv: 22958
-  suffix_segmentations.tsv: 53355
-  prefix_suffix_segmentations.tsv: 1535
+  prefix_segmentations.tsv: 22944
+  suffix_segmentations.tsv: 53362
+  prefix_suffix_segmentations.tsv: 1531
 compounds:
   o: 1260
   other: 138
-stems_that_are_words: 14211
+stems_that_are_words: 14208
 o_combining_stems: 43
 min_stem_length: 3
 zero_interfix: false
 tables:
   words:
     path: words.tsv
-    rows: 77848
-    sha256: f355d92b988e1d515c4b28bacfd65065b9499a7fbd55f9ede0d6a63ed41a69b0
+    rows: 77837
+    sha256: ffff5696aad942f77c076ff55a0a7cb4d22d5bf868524f8dfc612f38124d8577
     columns:
     - word
     sample_file:
       path: sample_words.tsv
-      rows: 7819
-      sha256: 35e572523fbde4c19c0b2454bbafdc3312757ffbc37cff560efd3dee851dc1bf
+      rows: 7817
+      sha256: 5d680ed741fe1f0f8516ef219e1a45ccc40797c0404dc7e188ff3bcb6bbb0686
   compounds_o:
     path: compounds_o.tsv
     rows: 1260

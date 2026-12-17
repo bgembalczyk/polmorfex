@@ -2,7 +2,8 @@
 
 The network names no affix, so a link is used only when one word is
 the other plus a prefix or suffix that MorphyNet already knows, or a
-prefix listed by the English or Polish Wiktionary.
+prefix listed by the English or Polish Wiktionary. A short prefix that
+only the Polish one lists is not trusted unless MorphyNet has it.
 MorphyNet annotations always win. Everything else is deferred.
 """
 
@@ -12,7 +13,7 @@ from collections import Counter
 from contextlib import ExitStack
 from typing import TYPE_CHECKING
 
-from polmorfex.core.io import SampledTsvWriter, read_column_set
+from polmorfex.core.io import SampledTsvWriter, read_columns
 from polmorfex.core.morphology import Pair, is_word
 from polmorfex.core.readers import declared_files
 from polmorfex.core.sampling import in_pair_sample
@@ -29,16 +30,25 @@ _MEMBER = "polish-wfn-0.5/polish-wfn.tsv"
 _COLUMNS = 5
 _NEGATION = "nie"
 _UNKNOWN_POS = "U"
+_MIN_PL_ONLY_LENGTH = 4
 _SAMPLE_MODULUS = 100
 
 type Derivations = dict[Pair, tuple[int, set[DerivMeta]]]
 
 
-def _read_prefixes(sources_dir: Path) -> set[tuple[str, str]]:
-    """Return the Wiktionary prefixes as ``(affix, affix_type)``."""
+def _read_prefixes(
+    sources_dir: Path,
+) -> tuple[set[tuple[str, str]], set[tuple[str, str]]]:
+    """Return trusted and untrusted Wiktionary prefixes as affixes."""
     manifest = load_manifest(sources_dir / _PREFIX_SOURCE / "SOURCE.yaml")
     (path,) = declared_files(manifest, sources_dir, ".tsv")
-    return {(name, "prefix") for name in read_column_set(path, "prefix")}
+    trusted: set[tuple[str, str]] = set()
+    untrusted: set[tuple[str, str]] = set()
+    for name, listed_in in read_columns(path, ("prefix", "sources")):
+        short = len(name) < _MIN_PL_ONLY_LENGTH
+        target = untrusted if short and listed_in == "pl" else trusted
+        target.add((name, "prefix"))
+    return trusted, untrusted
 
 
 def _read_links(path: Path) -> Iterator[Pair]:
@@ -89,7 +99,8 @@ def merge_polish_wfn(
         for _, metas in derivations.values()
         for meta in metas
     }
-    known |= _read_prefixes(sources_dir)
+    trusted, untrusted = _read_prefixes(sources_dir)
+    known |= trusted
     # A second cut of the same type would spoil MorphyNet's one.
     taken = {
         (word, meta.affix_type)
@@ -113,7 +124,11 @@ def merge_polish_wfn(
         elif affix == (_NEGATION, "prefix"):
             reason = "negation"
         elif affix not in known:
-            reason = "unknown_affix"
+            reason = (
+                "pl_only_short_prefix"
+                if affix in untrusted
+                else "unknown_affix"
+            )
         elif (word, affix[1]) in taken:
             reason = "morphynet_priority"
         else:

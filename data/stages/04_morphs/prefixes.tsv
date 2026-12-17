@@ -4,7 +4,6 @@ aero	derivational	85	10	10	0	85	0	0	10	U:9,N:1	U:9,N:1	N:85	13.78	0	0	0	-	aero+s
 afro	derivational	12	1	1	0	12	0	0	1	U:1	U:1	J:12	19.17	0	0	1	stem	afro+chrześcijańsk+a,afro+chrześcijańsk+i,afro+chrześcijańsk+o,afro+chrześcijańsk+u,afro+chrześcijańsk+ą
 agro	derivational	75	10	10	0	75	0	0	10	U:10,N:2	U:10,N:2	N:75	12.72	3	3	1	stem	agro+cenoz,agro+biznes+u,agro+cenoz+ach,agro+biznes,agro+cenoz+a
 akwa	derivational	10	1	1	0	10	0	0	1	U:1	U:1	N:10	11.50	0	0	0	-	akwa+kultur,akwa+kultur+a,akwa+kultur+o,akwa+kultur+y,akwa+kultur+ą
-al	derivational	131	7	7	0	131	0	0	7	U:7,N:3	U:7,J:1,N:1,V:1	V:70,N:49,J:12	11.11	5	8	1	stem,suffix	al+bańsk+ich,al+bańsk+iej,al+bańsk+ie,al+bańsk+im,al+truizm+em
 algo	derivational	19	2	2	0	19	0	0	2	U:2,N:1	U:2,N:1	N:19	12.95	0	0	0	-	algo+terap+ia,algo+terap+ie,algo+terap+ii,algo+terap+ij,algo+terap+io
 alo	derivational	19	2	2	0	19	0	0	2	U:2	U:2	N:19	12.21	0	0	1	-	alo+plastyk,alo+centryzm,alo+plastyk+a,alo+plastyk+i,alo+plastyk+o
 ambi	derivational	21	2	2	0	21	0	0	2	U:2,N:1	U:2,J:1	J:12,N:9	13.14	1	1	0	-	ambi+walentn+ym,ambi+walentn+a,ambi+walentn+e,ambi+walentn+i,ambi+walentn+o
@@ -134,7 +133,7 @@ neo	derivational	600	66	66	0	594	0	33	63	U:49,N:16,J:1	U:49,N:15,J:1	N:480,J:120
 neuro	derivational	122	12	12	0	122	1	0	12	U:11,N:1	U:11,N:1	N:109,J:12,R:1	15.07	1	1	0	-	neuro+chirurg,neuro+chem+ia,neuro+chem+ie,neuro+chem+ii,neuro+chem+ij
 ni	derivational	28	3	3	0	28	0	0	3	U:3	U:3	N:28	7.79	2	3	1	stem,suffix	ni+sz,ni+sz+ą,ni+sz+a,ni+sz+e,ni+sz+o
 niby	derivational	49	9	9	0	47	0	0	9	N:7,U:2	N:7,U:2	N:49	10.22	0	0	1	stem	niby+lis,niby+błon,niby+liść,niby+błon+a,niby+błon+o
-nie	both	530365	28732	394	526000	4310	108	1162	14923	J:309,N:92,R:13,V:3	J:294,N:85,R:13,V:3	V:526029,J:3935,N:480,R:139	14.97	894	2338	1	ending	nie+wiel+e,nie+raz,nie+możliw+e,nie+zbędn+e,nie+zbyt
+nie	both	530365	28732	394	526000	4310	108	1162	14926	J:309,N:92,R:13,V:3	J:294,N:85,R:13,V:3	V:526029,J:3935,N:480,R:139	14.97	894	2338	1	ending	nie+wiel+e,nie+raz,nie+możliw+e,nie+zbędn+e,nie+zbyt
 niedo	derivational	17	3	3	0	17	0	0	3	U:3	U:3	N:17	12.41	0	0	0	-	niedo+czas,niedo+czas+u,niedo+czas+y,niedo+lisek,niedo+czas+em
 non	derivational	23	3	3	0	22	0	0	3	N:2,U:2	U:2,J:1,N:1	J:12,N:11	16.65	0	0	1	stem	non+teizm,non+konformizm,non+konformizm+u,non+konformizm+y,non+konformizm+em
 nowo	derivational	107	16	16	0	107	0	0	16	U:16,N:1	U:16,N:1	J:83,N:47	12.97	6	7	1	-	nowo+sądeck+iego,nowo+grodzk+ą,nowo+solsk+im,nowo+sądeck+i,nowo+sądeck+ie
@@ -159,7 +158,6 @@ pan	derivational	180	19	19	0	180	1	0	19	U:19	U:19	J:96,N:83,R:1	12.99	0	0	1	stem
 para	derivational	225	24	24	0	224	3	0	23	U:21,N:4,J:1	U:21,N:4,J:1	N:138,J:84,R:3	13.72	10	30	1	-	para+metr+y,para+metr+ów,para+metr,para+normaln+ych,para+metr+u
 pato	derivational	10	2	2	0	10	0	0	2	U:2	U:2	N:10	13.90	0	0	0	-	pato+logizacj+a,pato+logizacj+e,pato+logizacj+i,pato+logizacj+o,pato+logizacj+ą
 penta	derivational	1	1	1	0	0	0	0	1	N:1	N:1	N:1	11.00	0	0	0	-	penta+tlenek
-per	derivational	305	9	9	0	305	0	0	9	U:9,N:2	U:9,V:2	V:258,N:47	13.67	5	5	1	stem	per+turbacj+e,per+turbacj+i,per+for+ow+anej,per+kolator+ach,per+traktow+ali
 pery	derivational	49	5	5	0	49	0	0	5	U:5	U:5	N:49	10.33	0	0	0	-	pery+cykl,pery+fraz,pery+metr,pery+styl,pery+cykl+e
 piro	derivational	15	2	2	0	15	0	0	2	N:1,U:1	N:1,U:1	N:15	13.60	0	0	0	-	piro+technik,piro+technik+a,piro+technik+o,piro+technik+ą,piro+technik+ę
 pięcio	derivational	30	3	3	0	30	0	0	3	N:2,U:1	N:2,U:1	N:19,J:11	12.93	0	0	0	-	pięcio+kąt,pięcio+kąt+a,pięcio+kąt+y,pięcio+kąt+em,pięcio+kąt+om
@@ -203,7 +201,6 @@ tera	derivational	9	1	1	0	9	0	0	1	N:1	N:1	N:9	9.89	0	0	1	-	tera+bajt,tera+bajt+a
 termo	derivational	81	8	8	0	81	0	0	8	U:8	U:8	N:57,J:24	15.95	0	0	0	-	termo+higrograf,termo+higrometr,termo+nuklearn+a,termo+nuklearn+e,termo+nuklearn+i
 tetra	derivational	10	1	1	0	10	0	0	1	U:1	U:1	N:10	12.50	1	1	1	-	tetra+cyklin+ę,tetra+cyklin,tetra+cyklin+a,tetra+cyklin+o,tetra+cyklin+y
 trans	derivational	638	42	42	0	638	3	0	42	U:38,J:5,N:3	U:38,J:4,V:2,N:1	V:352,J:168,N:115,R:3	16.00	13	29	1	stem	trans+formacj+i,trans+atlantyk,trans+formacj+a,trans+atlantyk+a,trans+formacj+ą
-tri	derivational	10	1	1	0	10	0	0	1	U:1	U:1	N:10	13.00	0	0	1	stem	tri+gliceryd,tri+gliceryd+u,tri+gliceryd+y,tri+gliceryd+em,tri+gliceryd+om
 trzy	derivational	449	43	43	0	449	0	12	43	U:43,J:1	U:43,R:1	J:406,N:38,R:5,U:5	12.73	17	33	1	-	trzy+naśc+ie,trzy+dniow+ą,trzy+dniow+e,trzy+dniow+y,trzy+dniow+ej
 trój	derivational	477	50	50	0	475	1	0	50	U:44,N:7,J:1	U:44,N:7,J:1	J:344,N:132,R:1	12.98	13	21	0	stem	trój+miast+a,trój+stronn+a,trój+kąt,trój+kąt+a,trój+stronn+ej
 tyflo	derivational	9	1	1	0	9	0	0	1	U:1	U:1	N:9	15.44	0	0	0	-	tyflo+pedagogik,tyflo+pedagogik+a,tyflo+pedagogik+i,tyflo+pedagogik+o,tyflo+pedagogik+ą

@@ -45,7 +45,7 @@ stats:
     ście: 115887
     śmy: 115890
   zero_ending_rows: 170232
-  propagated_rows: 1615837
+  propagated_rows: 1615642
   adverb_rows: 14405
   uninflected_rows: 7751
   unique_stems: 315141
@@ -94,9 +94,9 @@ tables:
   propagated_segmentations:
     path: propagated_segmentations.tsv
     storage: local
-    rows: 1615837
-    bytes: 87802102
-    sha256: 4b460045be1c51b84377bd26a9fecd512edbcc3c8272216f7c2d92e3317f2dea
+    rows: 1615642
+    bytes: 87790580
+    sha256: 246a04029a2f5c6cfcaa0efc4fbec94b1803aa4bc1c736c3949d6fd7b48ebe9d
     columns:
     - word
     - base_lemma
@@ -106,7 +106,7 @@ tables:
       path: sample_propagated_segmentations.tsv
       storage: git
       rows: 5312
-      sha256: 27aab356709d5e7c97cc566cacb92f4587059d126261ccea35115af771d7630f
+      sha256: a338421a960a3bde96ce133f5b4823acc4ac2efc95fe511dc1b0a46eaa8fcbe5
   adverb_segmentations:
     path: adverb_segmentations.tsv
     storage: local
