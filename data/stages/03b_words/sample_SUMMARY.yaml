@@ -1,0 +1,37 @@
+stage: 03b_words
+tables:
+  deferred/sample_compounds_other.tsv:
+    path: deferred/sample_compounds_other.tsv
+    storage: git
+    rows: 87
+    bytes: 3462
+    sha256: 4b1b7081e8dd2a058f0066ed1ebf024a23446a35df600a0d34cc04f7d6d286fa
+    columns:
+    - word
+    - before
+    - chain
+    - after
+    - stems
+    - sources
+  sample_compounds_o.tsv:
+    path: sample_compounds_o.tsv
+    storage: git
+    rows: 66
+    bytes: 2908
+    sha256: e0ce3e75ceaf3d30672e7994d97c2adfb2a3b460751417495556975878aa4f88
+    columns:
+    - word
+    - before
+    - chain
+    - after
+    - stems
+    - sources
+  sample_words.tsv:
+    path: sample_words.tsv
+    storage: git
+    rows: 5599
+    bytes: 119881
+    sha256: 14e3b41970bcc44508689105085f0b56776e8d5b514482a3a53b2cee83bb8de0
+    columns:
+    - word
+    - sources

@@ -1,0 +1,243 @@
+stage: 02_word_relations
+tables:
+  deferred/sample_archaic_inflections.tsv:
+    path: deferred/sample_archaic_inflections.tsv
+    storage: git
+    rows: 597
+    bytes: 17544
+    sha256: 3afd4084d84fa93af687c94fabbf441e5d4b8a6aeb735a2c0f86d2d28f96915a
+    columns:
+    - word
+    - base_lemma
+    - sources
+  deferred/sample_dialect_inflections.tsv:
+    path: deferred/sample_dialect_inflections.tsv
+    storage: git
+    rows: 839
+    bytes: 28623
+    sha256: 73c8d4c7d37022fc506281b6a0257855f87eec367762d1b5bc6930478b16a059
+    columns:
+    - word
+    - base_lemma
+    - sources
+  deferred/sample_polimorf_only_conflict.tsv:
+    path: deferred/sample_polimorf_only_conflict.tsv
+    storage: git
+    rows: 308
+    bytes: 10145
+    sha256: 3c7ac0d78c979913c71c2c8d6b8ff6298f1cb85e5b9fb905b2210d533a99a175
+    columns:
+    - word
+    - base_lemma
+    - sources
+  deferred/sample_polish_wfn.tsv:
+    path: deferred/sample_polish_wfn.tsv
+    storage: git
+    rows: 0
+    bytes: 31
+    sha256: 73108f3e350cf7632ff93824130d4cd64eac538b9ffde32fd250d7bcf55a029c
+    columns:
+    - word
+    - base_lemma
+    - reason
+    - sources
+  deferred/sample_proper_name_inflections.tsv:
+    path: deferred/sample_proper_name_inflections.tsv
+    storage: git
+    rows: 129
+    bytes: 4511
+    sha256: c6b2b3075360366e50aefa85a0488b8ae18ac48e82730588a68a81fe4a438c35
+    columns:
+    - word
+    - base_lemma
+    - sources
+  deferred/sample_rare_inflections.tsv:
+    path: deferred/sample_rare_inflections.tsv
+    storage: git
+    rows: 295
+    bytes: 11640
+    sha256: e5c604988e19afa45019bf821af3d170ee28f7b5831056264ec4af0248280bd3
+    columns:
+    - word
+    - base_lemma
+    - sources
+  linguistic/sample_conflicting_morphemes.tsv:
+    path: linguistic/sample_conflicting_morphemes.tsv
+    storage: git
+    rows: 118
+    bytes: 7643
+    sha256: 8775744003592ce858dcbc47a8cad9dfe7330195340bdf94e7f501293fed2244
+    columns:
+    - word
+    - base_lemma
+    - origin_table
+    - morpheme
+    - affix_type
+    - source_pos
+    - target_pos
+    - inflection_sources
+    - derivation_sources
+  linguistic/sample_conflicting_pos.tsv:
+    path: linguistic/sample_conflicting_pos.tsv
+    storage: git
+    rows: 11
+    bytes: 747
+    sha256: 5d7f21e7a5b9494e4ab869adfe056da7cfe48b61f1d9ea29bd9fb7d7eab4a7fc
+    columns:
+    - word
+    - base_lemma
+    - origin_table
+    - morpheme
+    - affix_type
+    - source_pos
+    - target_pos
+    - inflection_sources
+    - derivation_sources
+  linguistic/sample_multi_lemma_inflections.tsv:
+    path: linguistic/sample_multi_lemma_inflections.tsv
+    storage: git
+    rows: 521
+    bytes: 18870
+    sha256: 862cc8d9a8912e77967f35697df21bf8125b7fe0c34aadfeafec5329a469e86b
+    columns:
+    - word
+    - base_lemma
+    - sources
+  removed/sample_abbreviation.tsv:
+    path: removed/sample_abbreviation.tsv
+    storage: git
+    rows: 1
+    bytes: 43
+    sha256: 7b4d264993d9653ff53dd681d35d58cf1382ff436fcbeded8fb364d603f572bc
+    columns:
+    - word
+    - base_lemma
+    - sources
+  removed/sample_contains_cyrillic.tsv:
+    path: removed/sample_contains_cyrillic.tsv
+    storage: git
+    rows: 0
+    bytes: 24
+    sha256: cd163f0cc4146adb9bd502b646404049fbfa324df11d547171d90fb132bb126b
+    columns:
+    - word
+    - base_lemma
+    - sources
+  removed/sample_contains_non_latin_letter.tsv:
+    path: removed/sample_contains_non_latin_letter.tsv
+    storage: git
+    rows: 1
+    bytes: 45
+    sha256: d9f2feef5922b076a4532bd22e792728167f76171d88b449a49a0401354da7db
+    columns:
+    - word
+    - base_lemma
+    - sources
+  removed/sample_lemma_not_in_stage01.tsv:
+    path: removed/sample_lemma_not_in_stage01.tsv
+    storage: git
+    rows: 68
+    bytes: 1615
+    sha256: baea8ed7c0d66591ed4aadc4464c68ae7af45b08cf5d18a1a798388aeeaeb232
+    columns:
+    - word
+    - base_lemma
+    - sources
+  removed/sample_nkjp1m_only_conflict.tsv:
+    path: removed/sample_nkjp1m_only_conflict.tsv
+    storage: git
+    rows: 157
+    bytes: 3637
+    sha256: 62ce0f75f1ebb44050b405fb912e6ad1c19bbadb248043902d0c88fe671f56d7
+    columns:
+    - word
+    - base_lemma
+    - sources
+  removed/sample_participle_gerund_shortcut.tsv:
+    path: removed/sample_participle_gerund_shortcut.tsv
+    storage: git
+    rows: 32
+    bytes: 1293
+    sha256: 6e9a2363214f3b6e5659ef418d195d125f11bab4731e2b6a2e8efe4d1239d10c
+    columns:
+    - word
+    - base_lemma
+    - sources
+  removed/sample_starts_with_punctuation.tsv:
+    path: removed/sample_starts_with_punctuation.tsv
+    storage: git
+    rows: 5
+    bytes: 124
+    sha256: bac72e0ecb8a3a3972bafc2cb73dd8512113e1596321ea628ee33fca6ddfbe14
+    columns:
+    - word
+    - base_lemma
+    - sources
+  removed/sample_starts_with_symbol.tsv:
+    path: removed/sample_starts_with_symbol.tsv
+    storage: git
+    rows: 0
+    bytes: 24
+    sha256: cd163f0cc4146adb9bd502b646404049fbfa324df11d547171d90fb132bb126b
+    columns:
+    - word
+    - base_lemma
+    - sources
+  sample_ambiguous.tsv:
+    path: sample_ambiguous.tsv
+    storage: git
+    rows: 1612
+    bytes: 99848
+    sha256: dee72a07db1ab2a05a99ea6acf9a1f2fddd1bb31e5cb8511767dee3dbea3f7b8
+    columns:
+    - word
+    - base_lemma
+    - morpheme
+    - affix_type
+    - source_pos
+    - target_pos
+    - inflection_sources
+    - derivation_sources
+  sample_derivations.tsv:
+    path: sample_derivations.tsv
+    storage: git
+    rows: 2483
+    bytes: 113715
+    sha256: 28b714457faecb753fab77536f6e6d7740a35fd52e56198b7042a1d824cbf4f1
+    columns:
+    - word
+    - base_lemma
+    - morpheme
+    - affix_type
+    - source_pos
+    - target_pos
+    - sources
+  sample_identity_forms.tsv:
+    path: sample_identity_forms.tsv
+    storage: git
+    rows: 3745
+    bytes: 98876
+    sha256: 47852de729a657f92077c4960a4f3d13b95a25da38381f6809f61809317a8dd6
+    columns:
+    - word
+    - sources
+  sample_inflections.tsv:
+    path: sample_inflections.tsv
+    storage: git
+    rows: 2925
+    bytes: 118847
+    sha256: 1ef9d7379c7d9ff8282b0b689d1da029aecb0ba231d75a50619b39ca6a6c5ee3
+    columns:
+    - word
+    - base_lemma
+    - sources
+  sample_proper_name_inflections.tsv:
+    path: sample_proper_name_inflections.tsv
+    storage: git
+    rows: 364
+    bytes: 12196
+    sha256: dd64ff71a6200d251a94824e12badda1cda522b894076a18141536426385ae27
+    columns:
+    - word
+    - base_lemma
+    - sources

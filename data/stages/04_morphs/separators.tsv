@@ -1,4 +1,0 @@
-morph	total_words	unique_lemmas	unique_stems	unique_endings	word_pos_dist	avg_word_len	nkjp1m_words	nkjp1m_freq_sum	examples
-'	76	73	71	9	proper:31,N:9,J:1	8.96	76	88	george+'+a,lawrence+'+a,blake+'+a,gaulle+'+a,tony+'+ego
--	4046	469	464	39	proper:3157,N:874	6.60	100	162	pis+-+u,prl+-+u,sms+-+a,big+-+u,zus+-+u
-’	1776	235	233	17	proper:1266,N:503	10.39	12	13	savoir-vivre+’+u,eam+’+u,duke+’+a,dewey+’+a,harry+’+ego

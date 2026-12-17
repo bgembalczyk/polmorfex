@@ -32,6 +32,7 @@ from typing import TYPE_CHECKING
 
 from polmorfex.core.io import (
     SampledTsvWriter,
+    TsvSampling,
     prepare_output_dir,
     read_columns,
     write_count_table,
@@ -49,6 +50,7 @@ from polmorfex.core.morphology import (
 from polmorfex.core.paths import (
     AMBIGUOUS_FILENAME,
     DEFAULT_DERIVATIONAL_SEG_DIR,
+    DEFAULT_SOURCES_DIR,
     DEFAULT_WORD_RELATIONS_DIR,
     DERIVATIONAL_SEG_DIRNAME,
     DERIVATIONS_FILENAME,
@@ -58,7 +60,12 @@ from polmorfex.core.paths import (
     SUFFIX_SEGMENTATIONS_FILENAME,
 )
 from polmorfex.core.sampling import in_canary_sample, in_pair_sample
-from polmorfex.core.source_flags import SourceFlag
+from polmorfex.core.source_flags import (
+    SourceFlag,
+    format_sources,
+    mask_from_csv,
+    public_source_mask,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -66,14 +73,14 @@ if TYPE_CHECKING:
 
     from polmorfex.core.morphology import Split
 
-_COLUMNS = ["word", "morphs"]
+_COLUMNS = ["word", "morphs", "sources"]
 _TABLE_FILENAMES = {
     "prefix": PREFIX_SEGMENTATIONS_FILENAME,
     "suffix": SUFFIX_SEGMENTATIONS_FILENAME,
     "prefix_suffix": PREFIX_SUFFIX_SEGMENTATIONS_FILENAME,
 }
 _MORPH_LISTS = ("prefixes", "suffixes", "stems")
-_AMBIGUOUS_CUT_COLUMNS = ["word", "morphs", "reason"]
+_AMBIGUOUS_CUT_COLUMNS = ["word", "morphs", "reason", "sources"]
 _DEFERRED_COLUMNS = [
     "word",
     "base_lemma",
@@ -90,6 +97,7 @@ class DerivationalSegmentationOptions:
 
     word_relations_dir: Path = DEFAULT_WORD_RELATIONS_DIR
     output_dir: Path = DEFAULT_DERIVATIONAL_SEG_DIR
+    sources_dir: Path = DEFAULT_SOURCES_DIR
     sample_modulus: int = 10
     alternation_sample_modulus: int = 5
 
@@ -122,7 +130,7 @@ class _Pair:
     morpheme: str
     affix_type: str
     split: Split | SplitReason
-    covers_base: bool
+    sources: int
 
 
 def _affixed_pairs(
@@ -145,9 +153,14 @@ def _affixed_pairs(
         else:
             msg = f"Unsupported affix_type '{affix_type}' in {path}"
             raise ValueError(msg)
-        covers_base = sources != SourceFlag.POLISH_WFN.source_id
         yield _Pair(
-            word, base, relation, morpheme, affix_type, split, covers_base
+            word,
+            base,
+            relation,
+            morpheme,
+            affix_type,
+            split,
+            mask_from_csv(sources),
         )
 
 
@@ -158,6 +171,9 @@ class _CutSets:
     direct_suffix: defaultdict[str, set[int]]
     base_end: defaultdict[str, set[int]]
     wfn_bases: set[str]
+    word_sources: defaultdict[str, int]
+    direct_sources: defaultdict[str, int]
+    base_sources: defaultdict[str, int]
 
 
 @dataclass(slots=True)
@@ -172,68 +188,81 @@ class _SortedOutputs:
 class _SortContext:
     tables: dict[str, SampledTsvWriter]
     morph_counts: dict[str, Counter[str]]
+    morph_sources: dict[str, dict[str, int]]
     sample_modulus: int
     out: _SortedOutputs
+
+    def record_morph(self, name: str, morph: str, sources: int) -> None:
+        self.morph_counts[name][morph] += 1
+        masks = self.morph_sources[name]
+        masks[morph] = masks.get(morph, 0) | sources
 
 
 def _classify_direct_word(
     word: str,
     prefs: set[int],
     suffs: set[int],
+    sources: int,
     sctx: _SortContext,
 ) -> None:
     out = sctx.out
+    source_text = format_sources(sources)
     if len(prefs) > 1:
         morphs = render_cuts(word, prefs | suffs)
-        out.ambiguous.append(f"{word}\t{morphs}\tmultiple_prefix_cuts")
+        out.ambiguous.append(
+            f"{word}\t{morphs}\tmultiple_prefix_cuts\t{source_text}"
+        )
         out.ambiguous_reasons["multiple_prefix_cuts"] += 1
         return
     if len(suffs) > 1:
         morphs = render_cuts(word, prefs | suffs)
-        out.several.append(f"{word}\t{morphs}")
+        out.several.append(f"{word}\t{morphs}\t{source_text}")
         return
     if len(prefs) == 1 and not suffs:
         morphs = render_cuts(word, prefs)
         sctx.tables["prefix"].write(
-            (word, morphs),
+            (word, morphs, source_text),
             sampled=in_canary_sample(word, sctx.sample_modulus),
         )
         head, tail = morphs.split(MORPH_SEPARATOR)
-        sctx.morph_counts["prefixes"][head] += 1
-        sctx.morph_counts["stems"][tail] += 1
+        sctx.record_morph("prefixes", head, sources)
+        sctx.record_morph("stems", tail, sources)
         return
     if len(suffs) == 1 and not prefs:
         morphs = render_cuts(word, suffs)
         sctx.tables["suffix"].write(
-            (word, morphs),
+            (word, morphs, source_text),
             sampled=in_canary_sample(word, sctx.sample_modulus),
         )
         head, tail = morphs.split(MORPH_SEPARATOR)
-        sctx.morph_counts["stems"][head] += 1
-        sctx.morph_counts["suffixes"][tail] += 1
+        sctx.record_morph("stems", head, sources)
+        sctx.record_morph("suffixes", tail, sources)
         return
     p_cut = next(iter(prefs))
     s_cut = next(iter(suffs))
     if p_cut >= s_cut:
         morphs = render_cuts(word, prefs | suffs)
-        out.ambiguous.append(f"{word}\t{morphs}\toverlapping_affixes")
+        out.ambiguous.append(
+            f"{word}\t{morphs}\toverlapping_affixes\t{source_text}"
+        )
         out.ambiguous_reasons["overlapping_affixes"] += 1
         return
     morphs = render_cuts(word, {p_cut, s_cut})
     sctx.tables["prefix_suffix"].write(
-        (word, morphs),
+        (word, morphs, source_text),
         sampled=in_canary_sample(word, sctx.sample_modulus),
     )
     pref_part, stem_part, suff_part = morphs.split(MORPH_SEPARATOR)
-    sctx.morph_counts["prefixes"][pref_part] += 1
-    sctx.morph_counts["stems"][stem_part] += 1
-    sctx.morph_counts["suffixes"][suff_part] += 1
+    sctx.record_morph("prefixes", pref_part, sources)
+    sctx.record_morph("stems", stem_part, sources)
+    sctx.record_morph("suffixes", suff_part, sources)
 
 
 def _sort_words(
     cut_sets: _CutSets,
     tables: dict[str, SampledTsvWriter],
     morph_counts: dict[str, Counter[str]],
+    morph_sources: dict[str, dict[str, int]],
     sample_modulus: int,
 ) -> _SortedOutputs:
     """Route every word to active, deferred, or linguistic outputs."""
@@ -243,28 +272,37 @@ def _sort_words(
         ambiguous=[],
         ambiguous_reasons=Counter(),
     )
-    sctx = _SortContext(tables, morph_counts, sample_modulus, out)
+    sctx = _SortContext(
+        tables, morph_counts, morph_sources, sample_modulus, out
+    )
     for word in sorted(cut_sets.all_words):
         prefs = cut_sets.direct_prefix.get(word, set())
         suffs = cut_sets.direct_suffix.get(word, set())
         if prefs or suffs:
-            _classify_direct_word(word, prefs, suffs, sctx)
+            _classify_direct_word(
+                word, prefs, suffs, cut_sets.direct_sources[word], sctx
+            )
             continue
         bases = cut_sets.base_end.get(word, set())
+        sources = cut_sets.base_sources[word]
         if not bases:
-            out.uncut.append(word)
+            out.uncut.append(
+                f"{word}\t{format_sources(cut_sets.word_sources[word])}"
+            )
         elif len(bases) == 1:
             morphs = render_cuts(word, bases)
             tables["suffix"].write(
-                (word, morphs),
+                (word, morphs, format_sources(sources)),
                 sampled=in_canary_sample(word, sample_modulus),
             )
             head, tail = morphs.split(MORPH_SEPARATOR)
-            morph_counts["stems"][head] += 1
-            morph_counts["suffixes"][tail] += 1
+            sctx.record_morph("stems", head, sources)
+            sctx.record_morph("suffixes", tail, sources)
         else:
             morphs = render_cuts(word, bases)
-            out.ambiguous.append(f"{word}\t{morphs}\tmultiple_base_cuts")
+            out.ambiguous.append(
+                f"{word}\t{morphs}\tmultiple_base_cuts\t{format_sources(sources)}"
+            )
             out.ambiguous_reasons["multiple_base_cuts"] += 1
     return out
 
@@ -272,17 +310,21 @@ def _sort_words(
 def _record_cuts(pair: _Pair, split: Split, cut_sets: _CutSets) -> None:
     word_cut, base_cut = split
     cut_sets.all_words.add(pair.word)
-    if pair.covers_base:
+    cut_sets.word_sources[pair.word] |= pair.sources
+    if pair.sources != SourceFlag.POLISH_WFN:
         cut_sets.all_words.add(pair.base)
+        cut_sets.word_sources[pair.base] |= pair.sources
     else:
         cut_sets.wfn_bases.add(pair.base)
     if 0 < word_cut < len(pair.word):
+        cut_sets.direct_sources[pair.word] |= pair.sources
         if pair.affix_type == "prefix":
             cut_sets.direct_prefix[pair.word].add(word_cut)
         else:
             cut_sets.direct_suffix[pair.word].add(word_cut)
     if 0 < base_cut < len(pair.base):
         cut_sets.base_end[pair.base].add(base_cut)
+        cut_sets.base_sources[pair.base] |= pair.sources
 
 
 def _collect_cuts(
@@ -298,6 +340,9 @@ def _collect_cuts(
         direct_suffix=defaultdict(set),
         base_end=defaultdict(set),
         wfn_bases=set(),
+        word_sources=defaultdict(int),
+        direct_sources=defaultdict(int),
+        base_sources=defaultdict(int),
     )
     sources = (
         _affixed_pairs(
@@ -327,6 +372,7 @@ def _collect_cuts(
                         pair.affix_type,
                         split.value,
                     ),
+                    sources=pair.sources,
                     sampled=in_pair_sample(
                         pair.word,
                         pair.base,
@@ -349,29 +395,36 @@ def segment_derivations(
     )
     out = opts.output_dir
     summary_path = prepare_output_dir(out)
+    public_sources = public_source_mask(opts.sources_dir)
 
     with ExitStack() as stack:
         tables = {
             affix_type: SampledTsvWriter(
                 stack,
-                out / filename,
-                out / f"sample_{filename}",
+                (out / filename, out / f"sample_{filename}"),
                 _COLUMNS,
+                public_sources=public_sources,
             )
             for affix_type, filename in _TABLE_FILENAMES.items()
         }
         alternations = SampledTsvWriter(
             stack,
-            out / "linguistic" / "alternations.tsv",
-            out / "linguistic" / "sample_alternations.tsv",
+            (
+                out / "linguistic" / "alternations.tsv",
+                out / "linguistic" / "sample_alternations.tsv",
+            ),
             _DEFERRED_COLUMNS,
+            public_sources=public_sources,
         )
         cut_sets, segmented, linguistic = _collect_cuts(opts, alternations)
         morph_counts: dict[str, Counter[str]] = {
             name: Counter() for name in _MORPH_LISTS
         }
+        morph_sources: dict[str, dict[str, int]] = {
+            name: {} for name in _MORPH_LISTS
+        }
         sorted_out = _sort_words(
-            cut_sets, tables, morph_counts, opts.sample_modulus
+            cut_sets, tables, morph_counts, morph_sources, opts.sample_modulus
         )
 
     several_summary = write_tsv_summary(
@@ -379,29 +432,49 @@ def segment_derivations(
         out / "deferred" / "several_cuts.tsv",
         _COLUMNS,
         sorted_out.several,
+        TsvSampling(public_sources, opts.sample_modulus),
     )
     ambiguous_summary = write_tsv_summary(
         out,
         out / "linguistic" / "ambiguous_cuts.tsv",
         _AMBIGUOUS_CUT_COLUMNS,
         sorted_out.ambiguous,
+        TsvSampling(public_sources, opts.sample_modulus),
     )
     wfn_bases = sorted(cut_sets.wfn_bases - cut_sets.all_words)
     wfn_bases_summary = write_tsv_summary(
         out,
         out / "deferred" / "wfn_only_bases.tsv",
-        ["word"],
-        wfn_bases,
+        ["word", "sources"],
+        (
+            f"{word}\t{format_sources(SourceFlag.POLISH_WFN)}"
+            for word in wfn_bases
+        ),
+        TsvSampling(public_sources, opts.sample_modulus),
     )
     uncut_summary = write_tsv_summary(
-        out, out / NO_CUT_FILENAME, ["word"], sorted_out.uncut
+        out,
+        out / NO_CUT_FILENAME,
+        ["word", "sources"],
+        sorted_out.uncut,
+        TsvSampling(public_sources, opts.sample_modulus),
     )
     morph_summaries = {
-        name: write_count_table(out, out / f"{name}.tsv", counts)
+        name: write_count_table(
+            out,
+            out / f"{name}.tsv",
+            counts,
+            morph_sources[name],
+            TsvSampling(public_sources, opts.sample_modulus),
+        )
         for name, counts in morph_counts.items()
     }
     interfixes_summary = write_tsv_summary(
-        out, out / "interfixes.tsv", ["interfix"], list(INTERFIXES)
+        out,
+        out / "interfixes.tsv",
+        ["interfix"],
+        INTERFIXES,
+        TsvSampling(public_sources, opts.sample_modulus),
     )
 
     summary = {

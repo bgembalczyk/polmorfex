@@ -8,6 +8,7 @@ import pytest
 
 from polmorfex.core.io import (
     SampledTsvWriter,
+    TsvSampling,
     load_lemma_set,
     read_column_set,
     read_key_value_map,
@@ -119,14 +120,16 @@ def test_morphology_and_io_helpers(tmp_path: Path) -> None:
     with ExitStack() as stack:
         writer = SampledTsvWriter(
             stack,
-            out / "items.tsv",
-            out / "sample_items.tsv",
+            (out / "items.tsv", out / "sample_items.tsv"),
             ["word", "morphs"],
+            public_sources=SourceFlag.SGJP,
         )
-        writer.write(("kot", "kot"), sampled=True)
-        writer.write(("pies", "pies"), sampled=False)
+        writer.write(("kot", "kot"), sampled=False, sources=SourceFlag.SGJP)
+        writer.write(
+            ("pies", "pies"), sampled=True, sources=SourceFlag.POLISH_WFN
+        )
 
-    summary = writer.summary(out, storage="local")
+    summary = writer.summary(out)
     sample_info = summary["sample_file"]
     assert isinstance(sample_info, dict)
     assert summary["rows"] == len(("kot", "pies"))
@@ -135,6 +138,11 @@ def test_morphology_and_io_helpers(tmp_path: Path) -> None:
         "storage": "git",
         "rows": _EXPECTED_SAMPLE_ROWS,
         "sha256": sample_info["sha256"],
+        "bytes": (out / "sample_items.tsv").stat().st_size,
+        "columns": ["word", "morphs", "sources"],
+    }
+    assert read_key_value_map(out / "sample_items.tsv", "word", "sources") == {
+        "kot": "sgjp",
     }
     assert read_column_set(out / "items.tsv", "word") == {"kot", "pies"}
     assert read_key_value_map(out / "items.tsv", "word", "morphs") == {
@@ -142,6 +150,27 @@ def test_morphology_and_io_helpers(tmp_path: Path) -> None:
         "pies": "pies",
     }
     plain = write_tsv_summary(
-        out, out / "list.tsv", ["word"], ["kot"], storage="git"
+        out,
+        out / "list.tsv",
+        ["word"],
+        [("kot", SourceFlag.SGJP)],
+        TsvSampling(SourceFlag.SGJP),
     )
     assert plain["rows"] == _EXPECTED_SAMPLE_ROWS
+
+
+@pytest.mark.parametrize(("rows", "expected"), [(1000, 1000), (1001, 0)])
+def test_sample_keeps_every_row_up_to_the_limit(
+    tmp_path: Path, rows: int, expected: int
+) -> None:
+    """Small tables are sampled whole, larger ones only by hash."""
+    with ExitStack() as stack:
+        writer = SampledTsvWriter(
+            stack,
+            (tmp_path / "t.tsv", tmp_path / "sample_t.tsv"),
+            ["word"],
+            public_sources=SourceFlag.SGJP,
+        )
+        for i in range(rows):
+            writer.write((str(i),), sampled=False, sources=SourceFlag.SGJP)
+    assert writer.sample_rows == expected

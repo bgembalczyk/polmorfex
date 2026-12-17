@@ -7,7 +7,9 @@ from sys import intern
 from typing import TYPE_CHECKING
 
 from polmorfex.core.io import (
+    DEFAULT_SAMPLE_MODULUS,
     SampledTsvWriter,
+    TsvSampling,
     write_tsv_summary,
 )
 from polmorfex.core.morphology import (
@@ -23,7 +25,7 @@ from polmorfex.core.source_flags import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Iterable, Mapping, Sequence
     from pathlib import Path
 
 _DEFAULT_EXAMPLE_LIMIT = 5
@@ -370,7 +372,7 @@ def clip_spans(
     return pieces
 
 
-type _ExampleKey = tuple[int, int, int, str]
+type _ExampleKey = tuple[int, int, int, str, int]
 
 
 def _add_example(
@@ -378,8 +380,10 @@ def _add_example(
     candidate: _ExampleKey,
     limit: int,
 ) -> None:
-    if any(item[3] == candidate[3] for item in examples):
-        return
+    for index, item in enumerate(examples):
+        if item[3] == candidate[3]:
+            examples[index] = (*item[:4], item[4] | candidate[4])
+            return
     if len(examples) < limit:
         examples.append(candidate)
         examples.sort()
@@ -445,6 +449,7 @@ class BaseMorphStats:
     nkjp1m_words: int = 0
     nkjp1m_freq_sum: int = 0
     examples: list[_ExampleKey] = field(default_factory=list)
+    sources: int = 0
 
     def record_common(
         self,
@@ -455,6 +460,7 @@ class BaseMorphStats:
         """Accumulate counts, POS, word length, frequency, examples."""
         rec = rctx.rec
         self.total_words += 1
+        self.sources |= rec.source_mask
         self.lemmas.add(rec.base_lemma)
         _add_pos(self.word_pos, rec.pos)
         self.word_len_sum += len(rec.word)
@@ -604,10 +610,12 @@ class MorphCollector:
         self,
         base_lemmas: set[str],
         deriv_pos: DerivPosIndex,
+        public_sources: int,
     ) -> None:
         """Initialize empty morph stat accumulators."""
         self.base_lemmas = base_lemmas
         self.deriv_pos = deriv_pos
+        self.public_sources = public_sources
         self.prefixes: defaultdict[str, PrefixStats] = defaultdict(PrefixStats)
         self.suffixes: defaultdict[str, SuffixStats] = defaultdict(SuffixStats)
         self.interfixes: defaultdict[str, InterfixStats] = defaultdict(
@@ -652,6 +660,7 @@ class MorphCollector:
                 -rec.nkjp1m_freq,
                 len(rec.word),
                 rec.morphs_str(),
+                rec.source_mask,
             ),
             in_nkjp=in_nkjp,
             is_compound="compound" in rec.analysis_source,
@@ -901,6 +910,40 @@ class MorphCollector:
         inventory = self._build_inventory(role_sets)
         return tables, inventory
 
+    def _write_role_table(
+        self,
+        path: Path,
+        columns: Sequence[str],
+        rows: Iterable[str],
+        stats: Mapping[str, BaseMorphStats],
+        modulus: int = DEFAULT_SAMPLE_MODULUS,
+    ) -> dict[str, object]:
+        with ExitStack() as stack:
+            table = SampledTsvWriter(
+                stack,
+                (path, path.with_name(f"sample_{path.name}")),
+                columns,
+                public_sources=self.public_sources,
+            )
+            for row in rows:
+                values = tuple(row.split("\t"))
+                morph = values[0]
+                stat = stats[morph]
+                sample_examples = _format_examples(
+                    [
+                        example
+                        for example in stat.examples
+                        if example[4] & self.public_sources
+                    ]
+                )
+                table.write(
+                    values,
+                    sampled=in_canary_sample(morph, modulus),
+                    sources=stat.sources,
+                    sample_values=(*values[:-1], sample_examples),
+                )
+        return table.summary(path.parent)
+
     def _write_prefixes(
         self,
         output_dir: Path,
@@ -936,12 +979,11 @@ class MorphCollector:
                     )
                 )
             )
-        return write_tsv_summary(
-            output_dir,
+        return self._write_role_table(
             output_dir / "prefixes.tsv",
             PREFIX_COLUMNS,
             rows,
-            storage="git",
+            self.prefixes,
         )
 
     def _write_suffixes(
@@ -979,12 +1021,11 @@ class MorphCollector:
                     )
                 )
             )
-        return write_tsv_summary(
-            output_dir,
+        return self._write_role_table(
             output_dir / "suffixes.tsv",
             SUFFIX_COLUMNS,
             rows,
-            storage="git",
+            self.suffixes,
         )
 
     def _write_interfixes(
@@ -1010,12 +1051,11 @@ class MorphCollector:
             )
             for morph, st in sorted(self.interfixes.items())
         ]
-        return write_tsv_summary(
-            output_dir,
+        return self._write_role_table(
             output_dir / "interfixes.tsv",
             INTERFIX_COLUMNS,
             rows,
-            storage="git",
+            self.interfixes,
         )
 
     def _write_separators(self, output_dir: Path) -> dict[str, object]:
@@ -1033,12 +1073,11 @@ class MorphCollector:
             )
             for morph, st in sorted(self.separators.items())
         ]
-        return write_tsv_summary(
-            output_dir,
+        return self._write_role_table(
             output_dir / "separators.tsv",
             SEPARATOR_COLUMNS,
             rows,
-            storage="git",
+            self.separators,
         )
 
     def _write_clitics(
@@ -1063,12 +1102,11 @@ class MorphCollector:
             )
             for morph, st in sorted(self.clitics.items())
         ]
-        return write_tsv_summary(
-            output_dir,
+        return self._write_role_table(
             output_dir / "clitics.tsv",
             CLITIC_COLUMNS,
             rows,
-            storage="git",
+            self.clitics,
         )
 
     def _write_endings(
@@ -1106,12 +1144,11 @@ class MorphCollector:
                     )
                 )
             )
-        return write_tsv_summary(
-            output_dir,
+        return self._write_role_table(
             output_dir / "endings.tsv",
             ENDING_COLUMNS,
             rows,
-            storage="git",
+            self.endings,
         )
 
     def _write_stems(
@@ -1120,36 +1157,36 @@ class MorphCollector:
         role_sets: dict[str, set[str]],
         sample_modulus: int,
     ) -> dict[str, object]:
-        with ExitStack() as stack:
-            writer = SampledTsvWriter(
-                stack,
-                output_dir / STEMS_FILENAME,
-                output_dir / f"sample_{STEMS_FILENAME}",
-                STEM_COLUMNS,
-            )
-            for morph, st in sorted(self.stems.items()):
-                writer.write(
-                    (
-                        morph,
-                        str(st.total_words),
-                        str(len(st.lemmas)),
-                        str(st.infl_words),
-                        str(st.deriv_only_words),
-                        str(st.compound_left_words),
-                        str(st.compound_right_words),
-                        str(st.adverb_words),
-                        str(st.uninflected_words),
-                        str(len(st.prefixes)),
-                        str(len(st.suffixes)),
-                        str(len(st.endings)),
-                        *st.usage_columns(),
-                        "1" if morph in self.base_lemmas else "0",
-                        _other_roles(morph, "stem", role_sets),
-                        _format_examples(st.examples),
-                    ),
-                    sampled=in_canary_sample(morph, sample_modulus),
+        rows = (
+            "\t".join(
+                (
+                    morph,
+                    str(st.total_words),
+                    str(len(st.lemmas)),
+                    str(st.infl_words),
+                    str(st.deriv_only_words),
+                    str(st.compound_left_words),
+                    str(st.compound_right_words),
+                    str(st.adverb_words),
+                    str(st.uninflected_words),
+                    str(len(st.prefixes)),
+                    str(len(st.suffixes)),
+                    str(len(st.endings)),
+                    *st.usage_columns(),
+                    "1" if morph in self.base_lemmas else "0",
+                    _other_roles(morph, "stem", role_sets),
+                    _format_examples(st.examples),
                 )
-        return writer.summary(output_dir, storage="local")
+            )
+            for morph, st in sorted(self.stems.items())
+        )
+        return self._write_role_table(
+            output_dir / STEMS_FILENAME,
+            STEM_COLUMNS,
+            rows,
+            self.stems,
+            sample_modulus,
+        )
 
     def _write_morph_roles(
         self,
@@ -1159,11 +1196,22 @@ class MorphCollector:
         all_morphs: set[str] = set()
         for morphs in role_sets.values():
             all_morphs.update(morphs)
-        rows: list[str] = []
+        rows: list[tuple[str, int]] = []
+        role_stats: dict[str, Mapping[str, BaseMorphStats]] = {
+            "prefix": self.prefixes,
+            "stem": self.stems,
+            "interfix": self.interfixes,
+            "suffix": self.suffixes,
+            "ending": self.endings,
+            "clitic": self.clitics,
+        }
         for morph in sorted(all_morphs):
             roles = [role for role in _ROLE_ORDER if morph in role_sets[role]]
             if len(roles) < _MIN_MULTI_ROLES:
                 continue
+            sources = 0
+            for role in roles:
+                sources |= role_stats[role][morph].sources
             p_cnt = (
                 self.prefixes[morph].total_words
                 if morph in self.prefixes
@@ -1191,30 +1239,29 @@ class MorphCollector:
                 self.clitics[morph].total_words if morph in self.clitics else 0
             )
             total = p_cnt + st_cnt + i_cnt + sf_cnt + e_cnt + c_cnt
-            rows.append(
-                "\t".join(
-                    (
-                        morph,
-                        str(len(roles)),
-                        ",".join(roles),
-                        str(total),
-                        str(p_cnt),
-                        str(st_cnt),
-                        str(i_cnt),
-                        str(sf_cnt),
-                        str(e_cnt),
-                        str(c_cnt),
-                        "1" if morph in self.base_lemmas else "0",
-                    )
+            row = "\t".join(
+                (
+                    morph,
+                    str(len(roles)),
+                    ",".join(roles),
+                    str(total),
+                    str(p_cnt),
+                    str(st_cnt),
+                    str(i_cnt),
+                    str(sf_cnt),
+                    str(e_cnt),
+                    str(c_cnt),
+                    "1" if morph in self.base_lemmas else "0",
                 )
             )
+            rows.append((row, sources))
         self.multi_role_morphs = len(rows)
         return write_tsv_summary(
             output_dir,
             output_dir / "morph_roles.tsv",
             MORPH_ROLES_COLUMNS,
             rows,
-            storage="git",
+            TsvSampling(self.public_sources),
         )
 
     def _build_inventory(

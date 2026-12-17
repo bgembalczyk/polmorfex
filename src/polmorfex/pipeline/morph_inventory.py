@@ -28,6 +28,7 @@ from polmorfex.core.paths import (
     DEFAULT_DERIVATIONAL_SEG_DIR,
     DEFAULT_INFLECTIONAL_SEG_DIR,
     DEFAULT_MORPH_INVENTORY_DIR,
+    DEFAULT_SOURCES_DIR,
     DEFAULT_WORD_RELATIONS_DIR,
     DERIVATIONAL_SEG_DIRNAME,
     DERIVATIONS_FILENAME,
@@ -53,6 +54,7 @@ from polmorfex.core.source_flags import (
     LEMMA_SOURCES,
     mask_from_csv,
     mask_from_flags,
+    public_source_mask,
 )
 from polmorfex.pipeline.morph_stats import (
     DerivationalSplits,
@@ -103,6 +105,7 @@ class MorphInventoryOptions:
     compounds_dir: Path = DEFAULT_COMPOUNDS_DIR
     inflections_seg_dir: Path = DEFAULT_INFLECTIONAL_SEG_DIR
     output_dir: Path = DEFAULT_MORPH_INVENTORY_DIR
+    sources_dir: Path = DEFAULT_SOURCES_DIR
     word_sample_modulus: int = DEFAULT_WORD_SAMPLE_MODULUS
     stem_sample_modulus: int = DEFAULT_STEM_SAMPLE_MODULUS
 
@@ -700,6 +703,7 @@ def _stream_word_morphs(
     ctx: _UpstreamContext,
     collector: MorphCollector,
     deriv_compound_only: list[str],
+    public_sources: int,
 ) -> dict[str, object]:
     out = opts.output_dir
     streams = (
@@ -727,9 +731,12 @@ def _stream_word_morphs(
     with ExitStack() as stack:
         writer = SampledTsvWriter(
             stack,
-            out / WORD_MORPHS_FILENAME,
-            out / f"sample_{WORD_MORPHS_FILENAME}",
+            (
+                out / WORD_MORPHS_FILENAME,
+                out / f"sample_{WORD_MORPHS_FILENAME}",
+            ),
             WORD_MORPHS_COLUMNS,
+            public_sources=public_sources,
         )
         for rec in merged:
             collector.record(rec)
@@ -739,7 +746,7 @@ def _stream_word_morphs(
                     rec.word, rec.base_lemma, opts.word_sample_modulus
                 ),
             )
-    return writer.summary(out, storage="local")
+    return writer.summary(out)
 
 
 def build_morph_inventory(
@@ -764,9 +771,12 @@ def build_morph_inventory(
     )
     deriv_compound_only = sorted(deriv_compound_words - seen_in_infl)
 
-    collector = MorphCollector(set(ctx.base_lemma_masks), ctx.deriv_pos)
+    public_sources = public_source_mask(opts.sources_dir)
+    collector = MorphCollector(
+        set(ctx.base_lemma_masks), ctx.deriv_pos, public_sources
+    )
     word_morphs_summary = _stream_word_morphs(
-        opts, ctx, collector, deriv_compound_only
+        opts, ctx, collector, deriv_compound_only, public_sources
     )
     morph_tables, morph_inventory = collector.write_morph_tables(
         out, opts.stem_sample_modulus

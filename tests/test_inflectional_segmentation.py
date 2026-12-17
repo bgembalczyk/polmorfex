@@ -291,8 +291,8 @@ def test_stage03c_handles_separators_and_removes_urls(
     }
     removed_urls = _read_single_table(result.removed_urls_path)
     assert removed_urls == {
-        "http://example.org": ["http"],
-        "news:pl.test": ["news"],
+        "http://example.org": ["http", "polimorf,sgjp"],
+        "news:pl.test": ["news", "polimorf,sgjp"],
     }
     assert result.separated_rows == len(seg)
     assert result.separators == {"'": 1, "-": 2, apos: 1}

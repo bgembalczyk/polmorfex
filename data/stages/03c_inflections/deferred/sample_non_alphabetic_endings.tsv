@@ -1,3 +1,17 @@
-word	base_lemma	prefix	stem	ending
-ike-o	ikea		ik	e-o
-ike-ą	ikea		ik	e-ą
+word	base_lemma	prefix	stem	ending	sources
+dwu-	dwa		dw	u-	nkjp1m
+fajerwerk''	fajerwerk		fajerwerk	''	nkjp1m
+heis`a	heis		heis	`a	nkjp1m
+hosty-i	hostia		host	y-i	nkjp1m
+kilku-	kilku		kilk	u-	nkjp1m
+polsko-	polski		polsk	o-	nkjp1m
+pseudo-	pseudo		pseud	o-	nkjp1m
+usprawiedliwie(a)nie	usprawiedliwić		usprawiedliw	ie(a)nie	nkjp1m
+ike-ach	ikea		ik	e-ach	polimorf,sgjp
+ike-ami	ikea		ik	e-ami	polimorf,sgjp
+ike-e	ikea		ik	e-e	polimorf,sgjp
+ike-i	ikea		ik	e-i	polimorf,sgjp
+ike-o	ikea		ik	e-o	polimorf,sgjp
+ike-om	ikea		ik	e-om	polimorf,sgjp
+ike-ą	ikea		ik	e-ą	polimorf,sgjp
+ike-ę	ikea		ik	e-ę	polimorf,sgjp

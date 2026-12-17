@@ -1,0 +1,124 @@
+stage: 03a_segmentations
+tables:
+  deferred/sample_several_cuts.tsv:
+    path: deferred/sample_several_cuts.tsv
+    storage: git
+    rows: 182
+    bytes: 6117
+    sha256: 0ecacf929e1b12f0eafb16344b8375e0898403cba656fa0bcf4995d52f447adb
+    columns:
+    - word
+    - morphs
+    - sources
+  deferred/sample_wfn_only_bases.tsv:
+    path: deferred/sample_wfn_only_bases.tsv
+    storage: git
+    rows: 0
+    bytes: 13
+    sha256: 5b95893f47837c851c5e2c505634f4f18016ad46bb6c9a03f801020eee280e2f
+    columns:
+    - word
+    - sources
+  linguistic/sample_alternations.tsv:
+    path: linguistic/sample_alternations.tsv
+    storage: git
+    rows: 2254
+    bytes: 148487
+    sha256: f886a98ce2645bd7063f543eb52eba6b36afd748bb4a8ced6369314e5bb6f42f
+    columns:
+    - word
+    - base_lemma
+    - relation
+    - morpheme
+    - affix_type
+    - reason
+    - sources
+  linguistic/sample_ambiguous_cuts.tsv:
+    path: linguistic/sample_ambiguous_cuts.tsv
+    storage: git
+    rows: 523
+    bytes: 26904
+    sha256: 7e0ccf193d97f327e36c0ca9149d78e350f4f7375c1b7eaf5a63c37ba7ac10eb
+    columns:
+    - word
+    - morphs
+    - reason
+    - sources
+  sample_interfixes.tsv:
+    path: sample_interfixes.tsv
+    storage: git
+    rows: 0
+    bytes: 17
+    sha256: ec148818f8662afb6e9ce3cc66b4c5f059bcf0fbd59c0f6afbb3249c4abc46db
+    columns:
+    - interfix
+    - sources
+  sample_no_cut.tsv:
+    path: sample_no_cut.tsv
+    storage: git
+    rows: 618
+    bytes: 11236
+    sha256: 30f81900f10ceba6b9f654220dfbb0e3e2cdc3c101a3f0f11cc87e60649c60de
+    columns:
+    - word
+    - sources
+  sample_prefix_segmentations.tsv:
+    path: sample_prefix_segmentations.tsv
+    storage: git
+    rows: 617
+    bytes: 21139
+    sha256: 3268ee391fb4fab0f241d8d6cbcd793b7887ae7aff6018c664223b53b7457dfe
+    columns:
+    - word
+    - morphs
+    - sources
+  sample_prefix_suffix_segmentations.tsv:
+    path: sample_prefix_suffix_segmentations.tsv
+    storage: git
+    rows: 174
+    bytes: 6070
+    sha256: 7b1d975704fef6e416c7d1f16a70bb06761d0ab5fe35b72d350b71a05e13973f
+    columns:
+    - word
+    - morphs
+    - sources
+  sample_prefixes.tsv:
+    path: sample_prefixes.tsv
+    storage: git
+    rows: 153
+    bytes: 2765
+    sha256: eb4539c46c6d84dae587b75975dae3cf4b918f82718fc3e3c99276d66e45b833
+    columns:
+    - morph
+    - words
+    - sources
+  sample_stems.tsv:
+    path: sample_stems.tsv
+    storage: git
+    rows: 2673
+    bytes: 55637
+    sha256: 58f5a203ad7dd8c5e6991f47926870bc3500ddbad64697f3e698695893b71562
+    columns:
+    - morph
+    - words
+    - sources
+  sample_suffix_segmentations.tsv:
+    path: sample_suffix_segmentations.tsv
+    storage: git
+    rows: 4808
+    bytes: 162370
+    sha256: 8b4f4559a4eab6daeaa02d5e1812442e68fb20dcedae56b5b64cfca9652a4c38
+    columns:
+    - word
+    - morphs
+    - sources
+  sample_suffixes.tsv:
+    path: sample_suffixes.tsv
+    storage: git
+    rows: 340
+    bytes: 5917
+    sha256: 31e4de3e041f54a1c91d8a178d4d874352483f237ed595398e9aaf34010d9269
+    columns:
+    - morph
+    - words
+    - sources

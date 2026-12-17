@@ -49,6 +49,7 @@ class SourceManifest:
     name: str
     directory: Path
     files: tuple[SourceFile, ...]
+    license_spdx: str | None = None
 
 
 def _require_str(mapping: dict[object, object], key: str, ctx: str) -> str:
@@ -147,11 +148,14 @@ def load_manifest(manifest_path: Path) -> SourceManifest:
         raise SourceError(msg)
 
     files = tuple(_parse_file_entry(item, ctx) for item in raw_files)
+    license_info = data.get("license")
+    spdx = license_info.get("spdx") if isinstance(license_info, dict) else None
     return SourceManifest(
         source_id=source_id,
         name=name,
         directory=manifest_path.parent,
         files=files,
+        license_spdx=spdx if isinstance(spdx, str) else None,
     )
 
 

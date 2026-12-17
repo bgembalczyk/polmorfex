@@ -143,6 +143,7 @@ def _cmd_word_relations(args: argparse.Namespace) -> None:
 def _cmd_segment_derivations(args: argparse.Namespace) -> None:
     result = segment_derivations(
         DerivationalSegmentationOptions(
+            sources_dir=args.sources_dir,
             word_relations_dir=args.word_relations_dir,
             output_dir=args.output_dir,
         )
@@ -168,6 +169,7 @@ def _cmd_segment_derivations(args: argparse.Namespace) -> None:
 def _cmd_detect_compounds(args: argparse.Namespace) -> None:
     result = detect_compounds(
         CompoundDetectionOptions(
+            sources_dir=args.sources_dir,
             derivations_seg_dir=args.derivations_seg_dir,
             word_relations_dir=args.word_relations_dir,
             output_dir=args.output_dir,
@@ -189,6 +191,7 @@ def _cmd_detect_compounds(args: argparse.Namespace) -> None:
 def _cmd_segment_inflections(args: argparse.Namespace) -> None:
     result = segment_inflections(
         InflectionalSegmentationOptions(
+            sources_dir=args.sources_dir,
             word_relations_dir=args.word_relations_dir,
             derivations_seg_dir=args.derivations_seg_dir,
             compounds_dir=args.compounds_dir,
@@ -226,6 +229,7 @@ def _cmd_segment_inflections(args: argparse.Namespace) -> None:
 def _cmd_morph_inventory(args: argparse.Namespace) -> None:
     result = build_morph_inventory(
         MorphInventoryOptions(
+            sources_dir=args.sources_dir,
             base_lemmas_dir=args.base_lemmas_dir,
             word_relations_dir=args.word_relations_dir,
             derivations_seg_dir=args.derivations_seg_dir,
@@ -272,13 +276,20 @@ def _cmd_run(args: argparse.Namespace) -> None:
     )
 
 
-def _data_dirs_parser() -> argparse.ArgumentParser:
+def _sources_dir_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument(
         "--sources-dir",
         type=Path,
         default=DEFAULT_SOURCES_DIR,
         help="Directory with committed sources and SOURCE.yaml manifests.",
+    )
+    return parser
+
+
+def _data_dirs_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        add_help=False, parents=[_sources_dir_parser()]
     )
     parser.add_argument(
         "--downloads-dir",
@@ -364,6 +375,7 @@ def _add_segmentation_commands(add_parser: AddParser) -> None:
         "segment-derivations",
         aliases=["stage03a"],
         help="Split derivational word pairs into morphs.",
+        parents=[_sources_dir_parser()],
         epilog=_PATHS_NOTE,
     )
     deriv_cmd.set_defaults(handler=_cmd_segment_derivations)
@@ -386,6 +398,7 @@ def _add_segmentation_commands(add_parser: AddParser) -> None:
         "detect-compounds",
         aliases=["stage03b"],
         help="List segmented words and detect interfix compounds.",
+        parents=[_sources_dir_parser()],
         epilog=_PATHS_NOTE,
     )
     comp_cmd.set_defaults(handler=_cmd_detect_compounds)
@@ -430,6 +443,7 @@ def _add_segmentation_commands(add_parser: AddParser) -> None:
             "Segment inflections without stem alternations and propagate "
             "derivational/compound cuts."
         ),
+        parents=[_sources_dir_parser()],
         epilog=_PATHS_NOTE,
     )
     infl_cmd.set_defaults(handler=_cmd_segment_inflections)
@@ -473,6 +487,7 @@ def _add_inventory_and_run_commands(add_parser: AddParser) -> None:
             "Build unified word-to-morph decompositions and rich "
             "per-morph-type inventory tables."
         ),
+        parents=[_sources_dir_parser()],
         epilog=_PATHS_NOTE,
     )
     inv_cmd.set_defaults(handler=_cmd_morph_inventory)

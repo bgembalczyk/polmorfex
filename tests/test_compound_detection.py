@@ -56,7 +56,7 @@ def test_detect_compounds_lists_words_of_both_tables(tmp_path: Path) -> None:
         find_compound_chain("autoplagiat", frozenset({"aut"}), ("o",), 3)
         is None
     )
-    header = ["word\tbefore\tchain\tafter\tstems"]
+    header = ["word\tbefore\tchain\tafter\tstems\tsources"]
     o_lines = result.compounds_o_path.read_text(encoding="utf-8").splitlines()
     other_lines = result.compounds_other_path.read_text(
         encoding="utf-8"
@@ -143,13 +143,13 @@ def test_detect_compounds_filters_false_positives_and_splits_interfixes(
     ).splitlines()
 
     assert o_rows == [
-        "word\tbefore\tchain\tafter\tstems",
-        "brzuchomówca\t\tbrzuch+o+mówca\t\t2",
-        "długopęd\t\tdług+o+pęd\t\t2",
+        "word\tbefore\tchain\tafter\tstems\tsources",
+        "brzuchomówca\t\tbrzuch+o+mówca\t\t2\t",
+        "długopęd\t\tdług+o+pęd\t\t2\t",
     ]
     assert result.compounds_other_path.parent.name == "deferred"
     assert other_rows == [
-        "word\tbefore\tchain\tafter\tstems",
-        "centymetr\t\tcent+y+metr\t\t2",
+        "word\tbefore\tchain\tafter\tstems\tsources",
+        "centymetr\t\tcent+y+metr\t\t2\t",
     ]
     assert result.compounds == {"o": 2, "other": 1}

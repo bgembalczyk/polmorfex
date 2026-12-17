@@ -1,14 +1,17 @@
 """Write the word-relation tables and their SUMMARY.yaml."""
 
 from collections import Counter
+from contextlib import ExitStack
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from polmorfex.core.io import (
+    SampledTsvWriter,
     TableInfo,
+    TsvSampling,
     table_info,
     write_summary_yaml,
-    write_tsv,
+    write_tsv_summary,
 )
 from polmorfex.core.morphology import EMPTY_CELL
 from polmorfex.core.paths import (
@@ -16,8 +19,6 @@ from polmorfex.core.paths import (
     WORD_RELATIONS_DIRNAME,
 )
 from polmorfex.core.sampling import (
-    ITEM_SELECTION_FMT,
-    PAIR_SELECTION_FMT,
     in_canary_sample,
     in_pair_sample,
 )
@@ -85,68 +86,40 @@ def _per_source(masks: Iterable[int]) -> dict[str, int]:
     }
 
 
-def _sample_info(
-    path: Path,
-    label: str,
-    selection: str,
-    columns: list[str],
-    rows: list[str],
-) -> dict[str, object]:
-    write_tsv(path, columns, rows)
-    return {
-        "path": label,
-        "storage": "git",
-        "selection": selection,
-        "columns": list(columns),
-        "rows": len(rows),
-        "bytes": path.stat().st_size,
-        "sha256": compute_sha256(path),
-    }
-
-
 def _write_inflection_files(
     data_path: Path,
     pairs: dict[Pair, int],
-    modulus: int,
-    sample_prefix: str = "",
+    sampling: TsvSampling,
+    root: Path,
     annotations: PairAnnotations | None = None,
 ) -> tuple[TableInfo, dict[str, object]]:
-    ordered = sorted(pairs.items())
-    if annotations is None:
-        write_tsv(
-            data_path,
-            _INFLECTION_COLUMNS,
-            (
-                f"{word}\t{lemma}\t{format_flags(m, INFLECTION_SOURCES)}"
-                for (word, lemma), m in ordered
-            ),
-        )
-    else:
-        freqs = annotations.nkjp_freq
-        tags = annotations.tags
-        write_tsv(
-            data_path,
-            _ACTIVE_INFLECTION_COLUMNS,
-            (
-                f"{word}\t{lemma}\t{format_flags(m, INFLECTION_SOURCES)}\t"
-                f"{freqs.get((word, lemma), 0)}\t"
-                f"{tags.get((word, lemma), EMPTY_CELL)}"
-                for (word, lemma), m in ordered
-            ),
-        )
-    sample_path = data_path.with_name(f"sample_{data_path.name}")
-    sample = _sample_info(
-        sample_path,
-        sample_prefix + sample_path.name,
-        PAIR_SELECTION_FMT.format(modulus),
-        ["word", "base_lemma", "sources"],
-        [
-            f"{word}\t{lemma}\t{format_sources(mask)}"
-            for (word, lemma), mask in ordered
-            if in_pair_sample(word, lemma, modulus)
-        ],
+    columns = (
+        _INFLECTION_COLUMNS
+        if annotations is None
+        else _ACTIVE_INFLECTION_COLUMNS
     )
-    return table_info(data_path, len(pairs)), sample
+    with ExitStack() as stack:
+        table = SampledTsvWriter(
+            stack,
+            (data_path, data_path.with_name(f"sample_{data_path.name}")),
+            columns,
+            public_sources=sampling.public_sources,
+            compact=("word", "base_lemma"),
+        )
+        for pair, mask in sorted(pairs.items()):
+            values = (
+                *pair,
+                *format_flags(mask, INFLECTION_SOURCES).split("\t"),
+            )
+            if annotations is not None:
+                values += (
+                    str(annotations.nkjp_freq.get(pair, 0)),
+                    annotations.tags.get(pair, EMPTY_CELL),
+                )
+            table.write(
+                values, sampled=in_pair_sample(*pair, sampling.modulus)
+            )
+    return table_info(data_path, table.rows), table.summary(root)
 
 
 def _write_active_inflections_table(
@@ -154,20 +127,17 @@ def _write_active_inflections_table(
     pairs: dict[Pair, int],
     modulus: int,
     annotations: PairAnnotations,
+    public_sources: int,
 ) -> tuple[TableInfo, dict[str, object]]:
-    info, sample = _write_inflection_files(
-        data_path, pairs, modulus, annotations=annotations
+    info, summary = _write_inflection_files(
+        data_path,
+        pairs,
+        TsvSampling(public_sources, modulus, key_columns=2),
+        data_path.parent,
+        annotations,
     )
-    return info, {
-        "path": info.path.name,
-        "storage": "local",
-        "rows": info.rows,
-        "bytes": info.path.stat().st_size,
-        "sha256": info.sha256,
-        "columns": list(_ACTIVE_INFLECTION_COLUMNS),
-        "per_source": _per_source(pairs.values()),
-        "sample_file": sample,
-    }
+    summary["per_source"] = _per_source(pairs.values())
+    return info, summary
 
 
 def _write_queued_inflections_file(
@@ -175,29 +145,23 @@ def _write_queued_inflections_file(
     name: str,
     description: str,
     pairs: dict[Pair, int],
-    modulus: int,
+    sampling: TsvSampling,
 ) -> tuple[TableInfo, dict[str, object]]:
-    queue_dir.mkdir(parents=True, exist_ok=True)
-    subdir = queue_dir.name
-    info, sample = _write_inflection_files(
+    info, summary = _write_inflection_files(
         queue_dir / f"{name}.tsv",
         pairs,
-        modulus,
-        f"{subdir}/",
+        sampling,
+        queue_dir.parent,
     )
-    count_key = "deferred_count" if subdir == "deferred" else "rows"
+    count_key = "deferred_count" if queue_dir.name == "deferred" else "rows"
     return info, {
+        **summary,
         "name": name,
         "description": description,
-        "storage": "local",
-        "file": f"{subdir}/{info.path.name}",
-        "columns": list(_INFLECTION_COLUMNS),
+        "file": summary["path"],
         count_key: info.rows,
         "unique_words": len({word for word, _ in pairs}),
-        "bytes": info.path.stat().st_size,
-        "sha256": info.sha256,
         "per_source": _per_source(pairs.values()),
-        "sample_file": sample,
     }
 
 
@@ -206,14 +170,10 @@ def _write_identity_forms_table(
     part: PartitionedRelations,
     modulus: int,
     annotations: PairAnnotations,
+    public_sources: int,
 ) -> tuple[TableInfo, dict[str, object]]:
-    data_path = output_dir / "identity_forms.tsv"
+    path = output_dir / "identity_forms.tsv"
     forms = part.identity_forms
-    identity_pos = part.identity_pos
-    related_words = collect_related_words(part)
-    freqs = annotations.nkjp_freq
-    tags = annotations.tags
-    ordered = sorted(forms.items())
     columns = [
         "word",
         *_INFLECTION_FLAG_COLUMNS,
@@ -221,70 +181,32 @@ def _write_identity_forms_table(
         "nkjp1m_freq",
         "tags",
     ]
-    write_tsv(
-        data_path,
-        columns,
-        (
-            f"{word}\t{format_flags(mask, INFLECTION_SOURCES)}\t"
-            f"{identity_pos.get(word, '')}\t"
-            f"{freqs.get((word, word), 0)}\t"
-            f"{tags.get((word, word), EMPTY_CELL)}"
-            for word, mask in ordered
-        ),
-    )
-    sample_path = output_dir / f"sample_{data_path.name}"
-    sample = _sample_info(
-        sample_path,
-        sample_path.name,
-        ITEM_SELECTION_FMT.format(item="word", modulus=modulus),
-        ["word", "sources"],
-        [
-            f"{word}\t{format_sources(mask)}"
-            for word, mask in ordered
-            if in_canary_sample(word, modulus)
-        ],
-    )
-    info = table_info(data_path, len(forms))
-    related = len(forms.keys() & related_words)
+    with ExitStack() as stack:
+        table = SampledTsvWriter(
+            stack,
+            (path, path.with_name(f"sample_{path.name}")),
+            columns,
+            public_sources=public_sources,
+            compact=("word",),
+        )
+        for word, mask in sorted(forms.items()):
+            table.write(
+                (
+                    word,
+                    *format_flags(mask, INFLECTION_SOURCES).split("\t"),
+                    part.identity_pos.get(word, ""),
+                    str(annotations.nkjp_freq.get((word, word), 0)),
+                    annotations.tags.get((word, word), EMPTY_CELL),
+                ),
+                sampled=in_canary_sample(word, modulus),
+            )
+    info = table_info(path, table.rows)
+    related = len(forms.keys() & collect_related_words(part))
     return info, {
-        "path": data_path.name,
-        "storage": "local",
-        "rows": info.rows,
+        **table.summary(output_dir),
         "isolated_without_other_relations": info.rows - related,
         "also_in_relations": related,
-        "bytes": data_path.stat().st_size,
-        "sha256": info.sha256,
-        "columns": columns,
         "per_source": _per_source(forms.values()),
-        "sample_file": sample,
-    }
-
-
-def _write_relation_table(
-    data_path: Path,
-    columns: list[str],
-    rows: list[tuple[Pair, str]],
-    modulus: int,
-) -> tuple[TableInfo, dict[str, object]]:
-    """Write a derivation-like table whose sample repeats whole rows."""
-    write_tsv(data_path, columns, (row for _, row in rows))
-    sample_path = data_path.with_name(f"sample_{data_path.name}")
-    sample = _sample_info(
-        sample_path,
-        sample_path.name,
-        PAIR_SELECTION_FMT.format(modulus),
-        columns,
-        [row for pair, row in rows if in_pair_sample(*pair, modulus)],
-    )
-    info = table_info(data_path, len(rows))
-    return info, {
-        "path": data_path.name,
-        "storage": "local",
-        "rows": info.rows,
-        "bytes": data_path.stat().st_size,
-        "sha256": info.sha256,
-        "columns": columns,
-        "sample_file": sample,
     }
 
 
@@ -292,38 +214,38 @@ def _write_derivations_table(
     output_dir: Path,
     pairs: dict[Pair, tuple[int, set[DerivMeta]]],
     modulus: int,
+    public_sources: int,
 ) -> tuple[TableInfo, dict[str, object]]:
     rows = [
-        (
-            pair,
-            "\t".join(
-                (*pair, _format_deriv_meta(metas), format_sources(mask))
-            ),
-        )
+        "\t".join((*pair, _format_deriv_meta(metas), format_sources(mask)))
         for pair, (mask, metas) in sorted(pairs.items())
     ]
     columns = [*_DERIVATION_COLUMNS, "sources"]
-    return _write_relation_table(
-        output_dir / "derivations.tsv", columns, rows, modulus
+    path = output_dir / "derivations.tsv"
+    summary = write_tsv_summary(
+        output_dir,
+        path,
+        columns,
+        rows,
+        TsvSampling(public_sources, modulus, key_columns=2),
     )
+    return table_info(path, len(rows)), summary
 
 
 def _write_ambiguous_table(
     output_dir: Path,
     pairs: dict[Pair, tuple[int, int, set[DerivMeta]]],
     modulus: int,
+    public_sources: int,
 ) -> tuple[TableInfo, dict[str, object]]:
     rows = [
-        (
-            pair,
-            "\t".join(
-                (
-                    *pair,
-                    _format_deriv_meta(metas),
-                    format_sources(inflection_mask),
-                    format_sources(derivation_mask),
-                )
-            ),
+        "\t".join(
+            (
+                *pair,
+                _format_deriv_meta(metas),
+                format_sources(inflection_mask),
+                format_sources(derivation_mask),
+            )
         )
         for pair, (inflection_mask, derivation_mask, metas) in sorted(
             pairs.items()
@@ -334,9 +256,15 @@ def _write_ambiguous_table(
         "inflection_sources",
         "derivation_sources",
     ]
-    return _write_relation_table(
-        output_dir / "ambiguous.tsv", columns, rows, modulus
+    path = output_dir / "ambiguous.tsv"
+    summary = write_tsv_summary(
+        output_dir,
+        path,
+        columns,
+        rows,
+        TsvSampling(public_sources, modulus, key_columns=2),
     )
+    return table_info(path, len(rows)), summary
 
 
 def _write_conflict_file(
@@ -344,6 +272,7 @@ def _write_conflict_file(
     name: str,
     description: str,
     conflict_rows: list[DeferredRow],
+    sampling: TsvSampling,
 ) -> tuple[TableInfo, dict[str, object]]:
     queue_dir.mkdir(parents=True, exist_ok=True)
     subdir = queue_dir.name
@@ -359,7 +288,8 @@ def _write_conflict_file(
         "inflection_sources",
         "derivation_sources",
     ]
-    write_tsv(
+    summary = write_tsv_summary(
+        queue_dir.parent,
         out_path,
         columns,
         (
@@ -374,6 +304,7 @@ def _write_conflict_file(
             )
             for row in sorted(conflict_rows, key=lambda row: row.pair)
         ),
+        sampling,
     )
     by_origin = Counter(row.origin for row in conflict_rows)
     info = table_info(out_path, len(conflict_rows))
@@ -381,16 +312,13 @@ def _write_conflict_file(
     return info, {
         "name": name,
         "description": description,
-        "storage": "git",
-        "file": f"{subdir}/{out_path.name}",
-        "columns": columns,
+        **summary,
+        "file": summary["path"],
         count_key: info.rows,
         "by_origin_table": {
             "derivations": by_origin["derivations"],
             "ambiguous": by_origin["ambiguous"],
         },
-        "bytes": out_path.stat().st_size,
-        "sha256": info.sha256,
     }
 
 
@@ -416,13 +344,13 @@ class WrittenRelationTables:
 def write_relation_tables(
     opts: WordRelationsOptions,
     part: PartitionedRelations,
-    annotations: PairAnnotations | None = None,
+    annotations: PairAnnotations,
+    public_sources: int,
 ) -> WrittenRelationTables:
     """Write every table, deferred queue, and linguistic queue."""
     out = opts.output_dir
     deferred_dir = out / "deferred"
     linguistic_dir = out / "linguistic"
-    ann = annotations if annotations is not None else PairAnnotations({}, {})
     return WrittenRelationTables(
         linguistic_morphemes=_write_conflict_file(
             linguistic_dir,
@@ -433,6 +361,9 @@ def write_relation_tables(
                 "knowledge (alternations or suffix-boundary rules)."
             ),
             part.deferred_morph,
+            TsvSampling(
+                public_sources, opts.derivation_sample_modulus, key_columns=2
+            ),
         ),
         linguistic_pos=_write_conflict_file(
             linguistic_dir,
@@ -443,6 +374,9 @@ def write_relation_tables(
                 "requiring linguistic disambiguation."
             ),
             part.deferred_pos,
+            TsvSampling(
+                public_sources, opts.derivation_sample_modulus, key_columns=2
+            ),
         ),
         linguistic_multi_lemma=_write_queued_inflections_file(
             linguistic_dir,
@@ -453,7 +387,9 @@ def write_relation_tables(
                 "(homographs requiring linguistic context)."
             ),
             part.deferred_multi_lemma_infl,
-            opts.multi_lemma_sample_modulus,
+            TsvSampling(
+                public_sources, opts.multi_lemma_sample_modulus, key_columns=2
+            ),
         ),
         deferred_proper_names=_write_queued_inflections_file(
             deferred_dir,
@@ -464,7 +400,9 @@ def write_relation_tables(
                 "inflections."
             ),
             part.deferred_proper_name_infl,
-            opts.proper_name_sample_modulus,
+            TsvSampling(
+                public_sources, opts.proper_name_sample_modulus, key_columns=2
+            ),
         ),
         deferred_archaic=_write_queued_inflections_file(
             deferred_dir,
@@ -476,7 +414,9 @@ def write_relation_tables(
                 "with a contemporary lemma."
             ),
             part.deferred_archaic_infl,
-            opts.archaic_sample_modulus,
+            TsvSampling(
+                public_sources, opts.archaic_sample_modulus, key_columns=2
+            ),
         ),
         deferred_dialect=_write_queued_inflections_file(
             deferred_dir,
@@ -487,7 +427,9 @@ def write_relation_tables(
                 "reg.) conflicting with a contemporary lemma."
             ),
             part.deferred_dialect_infl,
-            opts.dialect_sample_modulus,
+            TsvSampling(
+                public_sources, opts.dialect_sample_modulus, key_columns=2
+            ),
         ),
         deferred_rare=_write_queued_inflections_file(
             deferred_dir,
@@ -498,7 +440,9 @@ def write_relation_tables(
                 "conflicting with a contemporary lemma."
             ),
             part.deferred_rare_infl,
-            opts.rare_sample_modulus,
+            TsvSampling(
+                public_sources, opts.rare_sample_modulus, key_columns=2
+            ),
         ),
         deferred_polimorf_conflicts=_write_queued_inflections_file(
             deferred_dir,
@@ -508,31 +452,41 @@ def write_relation_tables(
                 "the same word, set aside for later review."
             ),
             part.deferred_polimorf_conflicts,
-            opts.polimorf_conflict_sample_modulus,
+            TsvSampling(
+                public_sources,
+                opts.polimorf_conflict_sample_modulus,
+                key_columns=2,
+            ),
         ),
         inflections=_write_active_inflections_table(
             out / "inflections.tsv",
             part.inflections,
             opts.inflection_sample_modulus,
-            ann,
+            annotations,
+            public_sources,
         ),
         proper_name_inflections=_write_active_inflections_table(
             out / "proper_name_inflections.tsv",
             part.proper_name_inflections,
             opts.proper_name_sample_modulus,
-            ann,
+            annotations,
+            public_sources,
         ),
         identity_forms=_write_identity_forms_table(
             out,
             part,
             opts.identity_sample_modulus,
-            ann,
+            annotations,
+            public_sources,
         ),
         derivations=_write_derivations_table(
-            out, part.derivations, opts.derivation_sample_modulus
+            out,
+            part.derivations,
+            opts.derivation_sample_modulus,
+            public_sources,
         ),
         ambiguous=_write_ambiguous_table(
-            out, part.ambiguous, opts.ambiguous_sample_modulus
+            out, part.ambiguous, opts.ambiguous_sample_modulus, public_sources
         ),
     )
 

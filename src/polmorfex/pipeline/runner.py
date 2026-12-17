@@ -105,12 +105,14 @@ def run_pipeline(options: PipelineOptions | None = None) -> PipelineResult:
     )
     deriv_res = segment_derivations(
         DerivationalSegmentationOptions(
+            sources_dir=opts.sources_dir,
             word_relations_dir=relations_dir,
             output_dir=deriv_seg_dir,
         )
     )
     compounds_res = detect_compounds(
         CompoundDetectionOptions(
+            sources_dir=opts.sources_dir,
             derivations_seg_dir=deriv_seg_dir,
             word_relations_dir=relations_dir,
             output_dir=compounds_dir,
@@ -118,6 +120,7 @@ def run_pipeline(options: PipelineOptions | None = None) -> PipelineResult:
     )
     infl_res = segment_inflections(
         InflectionalSegmentationOptions(
+            sources_dir=opts.sources_dir,
             word_relations_dir=relations_dir,
             derivations_seg_dir=deriv_seg_dir,
             compounds_dir=compounds_dir,
@@ -126,6 +129,7 @@ def run_pipeline(options: PipelineOptions | None = None) -> PipelineResult:
     )
     inventory_res = build_morph_inventory(
         MorphInventoryOptions(
+            sources_dir=opts.sources_dir,
             base_lemmas_dir=base_dir,
             word_relations_dir=relations_dir,
             derivations_seg_dir=deriv_seg_dir,

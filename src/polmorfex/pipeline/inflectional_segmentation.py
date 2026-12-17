@@ -50,9 +50,11 @@ from typing import TYPE_CHECKING
 
 from polmorfex.core.io import (
     SampledTsvWriter,
+    TsvSampling,
     prepare_output_dir,
     read_columns,
     read_key_value_map,
+    read_source_masks,
     read_tsv_header,
     write_count_table,
     write_summary_yaml,
@@ -73,6 +75,7 @@ from polmorfex.core.paths import (
     DEFAULT_COMPOUNDS_DIR,
     DEFAULT_DERIVATIONAL_SEG_DIR,
     DEFAULT_INFLECTIONAL_SEG_DIR,
+    DEFAULT_SOURCES_DIR,
     DEFAULT_WORD_RELATIONS_DIR,
     DERIV_RELATION_FILES,
     DERIV_SEGMENTATION_FILES,
@@ -88,6 +91,12 @@ from polmorfex.core.paths import (
     UNINFLECTED_WORDS_FILENAME,
 )
 from polmorfex.core.sampling import in_canary_sample, in_pair_sample
+from polmorfex.core.source_flags import (
+    INFLECTION_SOURCES,
+    format_sources,
+    mask_from_flags,
+    public_source_mask,
+)
 from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
@@ -130,7 +139,7 @@ _ADV_COLUMNS = [
 _UNINFLECTED_COLUMNS = ["word", "pos"]
 _ALT_COLUMNS = ["word", "base_lemma", "stem", "reason"]
 _NON_ALPHA_COLUMNS = ["word", "base_lemma", "prefix", "stem", "ending"]
-_URL_COLUMNS = ["word", "base_lemma"]
+_URL_COLUMNS = ["word", "base_lemma", "sources"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -141,6 +150,7 @@ class InflectionalSegmentationOptions:
     derivations_seg_dir: Path = DEFAULT_DERIVATIONAL_SEG_DIR
     compounds_dir: Path = DEFAULT_COMPOUNDS_DIR
     output_dir: Path = DEFAULT_INFLECTIONAL_SEG_DIR
+    sources_dir: Path = DEFAULT_SOURCES_DIR
     min_prefix_lemmas: int = DEFAULT_MIN_PREFIX_LEMMAS
     min_clitic_lemmas: int = DEFAULT_MIN_PREFIX_LEMMAS
     min_stem_length: int = DEFAULT_MIN_STEM_LENGTH
@@ -237,23 +247,23 @@ type _VerbBuckets = dict[str, dict[_SlotKey, set[str]]]
 
 def _load_tagged_pairs(
     path: Path,
-) -> tuple[list[tuple[str, str]], dict[tuple[str, str], str]]:
+) -> tuple[list[tuple[str, str, int]], dict[tuple[str, str], str]]:
     if not path.is_file():
         return [], {}
     header = read_tsv_header(path)
-    pairs: list[tuple[str, str]] = []
+    sources = tuple(
+        source for source in INFLECTION_SOURCES if source.column in header
+    )
+    flags = tuple(source.column for source in sources)
+    tags = ("tags",) if "tags" in header else ()
+    columns = ("word", "base_lemma", *tags, *flags)
+    pairs: list[tuple[str, str, int]] = []
     tags_by_pair: dict[tuple[str, str], str] = {}
-    if "tags" in header:
-        for word, lemma, tags in read_columns(
-            path, ("word", "base_lemma", "tags")
-        ):
-            pair = (word, lemma)
-            pairs.append(pair)
-            if tags and tags != EMPTY_CELL:
-                tags_by_pair[pair] = tags
-    else:
-        for word, lemma in read_columns(path, ("word", "base_lemma")):
-            pairs.append((word, lemma))
+    for word, lemma, *tail in read_columns(path, columns):
+        mask = mask_from_flags(tail[len(tags) :], sources)
+        pairs.append((word, lemma, mask))
+        if tags and tail[0] and tail[0] != EMPTY_CELL:
+            tags_by_pair[word, lemma] = tail[0]
     return pairs, tags_by_pair
 
 
@@ -545,6 +555,15 @@ class _BuildCounters:
     stems: Counter[str] = field(default_factory=Counter)
     endings: Counter[str] = field(default_factory=Counter)
     removed_urls: list[str] = field(default_factory=list)
+    morph_sources: defaultdict[str, dict[str, int]] = field(
+        default_factory=lambda: defaultdict(dict)
+    )
+
+    def record_morph(self, name: str, morph: str, sources: int) -> None:
+        counts: Counter[str] = getattr(self, name)
+        counts[morph] += 1
+        masks = self.morph_sources[name]
+        masks[morph] = masks.get(morph, 0) | sources
 
 
 @dataclass(slots=True)
@@ -603,6 +622,7 @@ def _render_propagated(
 def _write_propagated(
     pair: tuple[str, str],
     parts: tuple[str, str, str, str, tuple[str, ...]],
+    sources: int,
     ctx: _ProcessingContext,
 ) -> None:
     word, lemma = pair
@@ -616,6 +636,7 @@ def _write_propagated(
             render_cuts(lemma, lemma_cuts),
             _render_propagated(word, parts, lemma_cuts),
         ),
+        sources=sources,
         sampled=in_pair_sample(
             word, lemma, ctx.opts.propagated_sample_modulus
         ),
@@ -626,6 +647,7 @@ def _record_clean_counters(
     pair: tuple[str, str],
     parts: tuple[str, str, str, str, tuple[str, ...]],
     counters: _BuildCounters,
+    sources: int,
 ) -> None:
     word, lemma = pair
     prefix, stem, separator, ending, clitics = parts
@@ -633,22 +655,23 @@ def _record_clean_counters(
         counters.citation += 1
     if prefix:
         counters.prefixed += 1
-        counters.prefixes[prefix] += 1
+        counters.record_morph("prefixes", prefix, sources)
     if separator:
         counters.separated += 1
         counters.separators[separator] += 1
     if clitics:
         counters.clitic_rows += 1
         for clitic in clitics:
-            counters.clitics[clitic] += 1
+            counters.record_morph("clitics", clitic, sources)
     if not ending:
         counters.zero_ending += 1
-    counters.stems[stem] += 1
-    counters.endings[ending] += 1
+    counters.record_morph("stems", stem, sources)
+    counters.record_morph("endings", ending, sources)
 
 
 def _process_pair(
     pair: tuple[str, str],
+    sources: int,
     ctx: _ProcessingContext,
     *,
     is_proper: bool = False,
@@ -661,6 +684,7 @@ def _process_pair(
         ctx.counters.linguistic["short_stem"] += 1
         ctx.tables.alternations.write(
             (word, lemma, stem, "short_stem"),
+            sources=sources,
             sampled=in_pair_sample(
                 word, lemma, opts.alternation_sample_modulus
             ),
@@ -672,6 +696,7 @@ def _process_pair(
         ctx.counters.linguistic["stem_alternation"] += 1
         ctx.tables.alternations.write(
             (word, lemma, stem, "stem_alternation"),
+            sources=sources,
             sampled=in_pair_sample(
                 word, lemma, opts.alternation_sample_modulus
             ),
@@ -682,7 +707,9 @@ def _process_pair(
     separator = ""
     if ending and not ending.isalpha():
         if _is_url_token(word, ending):
-            ctx.counters.removed_urls.append(f"{word}\t{lemma}")
+            ctx.counters.removed_urls.append(
+                f"{word}\t{lemma}\t{format_sources(sources)}"
+            )
             return
         sep_split = _split_separated_inflection(
             word, lemma, prefix, stem, ending
@@ -690,6 +717,7 @@ def _process_pair(
         if sep_split is None:
             ctx.tables.non_alpha.write(
                 (word, lemma, prefix, stem, ending),
+                sources=sources,
                 sampled=in_pair_sample(
                     word, lemma, opts.non_alpha_sample_modulus
                 ),
@@ -731,22 +759,25 @@ def _process_pair(
             morphs,
         ),
         sampled=in_pair_sample(word, lemma, modulus),
+        sources=sources,
     )
-    _record_clean_counters(pair, all_parts, ctx.counters)
+    _record_clean_counters(pair, all_parts, ctx.counters, sources)
     if not is_proper:
-        _write_propagated(pair, all_parts, ctx)
+        _write_propagated(pair, all_parts, sources, ctx)
 
 
 def _process_uninflected_identities(
-    identity_pos: dict[str, str],
+    identities: dict[str, str],
+    identity_sources: dict[tuple[str, ...], int],
     active_words: set[str],
     adj_by_stem: dict[str, str],
     ctx: _ProcessingContext,
 ) -> None:
     opts = ctx.opts
-    for word, pos in sorted(identity_pos.items()):
+    for word, pos in sorted(identities.items()):
         if word in active_words or pos == "proper":
             continue
+        sources = identity_sources.get((word,), 0)
         poses = pos.split(",")
         if "R" in poses:
             match = _match_deadjectival_adverb(
@@ -765,11 +796,13 @@ def _process_uninflected_identities(
                 )
                 ctx.tables.adverbs.write(
                     (word, base_adj, prefix, stem, suffix, morphs, propagated),
+                    sources=sources,
                     sampled=in_canary_sample(word, opts.adverb_sample_modulus),
                 )
                 continue
         ctx.tables.uninflected.write(
             (word, pos or EMPTY_CELL),
+            sources=sources,
             sampled=in_canary_sample(word, opts.uninflected_sample_modulus),
         )
 
@@ -777,13 +810,17 @@ def _process_uninflected_identities(
 def _open_tables(
     stack: ExitStack,
     out: Path,
+    public_sources: int,
 ) -> _OutputTables:
     def table(
         name: str, columns: list[str], subdir: str = ""
     ) -> SampledTsvWriter:
         directory = out / subdir
         return SampledTsvWriter(
-            stack, directory / name, directory / f"sample_{name}", columns
+            stack,
+            (directory / name, directory / f"sample_{name}"),
+            columns,
+            public_sources=public_sources,
         )
 
     return _OutputTables(
@@ -830,6 +867,7 @@ def segment_inflections(
     )
     out = opts.output_dir
     summary_path = prepare_output_dir(out)
+    public_sources = public_source_mask(opts.sources_dir)
     relations = opts.word_relations_dir
 
     infl_path = relations / INFLECTIONS_FILENAME
@@ -837,19 +875,26 @@ def segment_inflections(
     pairs, tags_by_pair = _load_tagged_pairs(infl_path)
     proper_pairs, _ = _load_tagged_pairs(proper_path)
 
-    paradigms = _group_paradigms(pairs)
+    paradigms = _group_paradigms((w, lemma) for w, lemma, _ in pairs)
     active_words = _load_active_deriv_words(relations)
-    for word, lemma in pairs:
+    for word, lemma, _ in pairs:
         active_words.add(word)
         active_words.add(lemma)
-    proper_paradigms = _group_paradigms(proper_pairs)
+    proper_paradigms = _group_paradigms(
+        (w, lemma) for w, lemma, _ in proper_pairs
+    )
 
     identity_pos = _load_identity_pos(relations)
+    identity_sources = read_source_masks(
+        relations / IDENTITY_FORMS_FILENAME, ("word",)
+    )
     citation_pairs = [
-        (word, word) for word in sorted(identity_pos) if word in paradigms
+        (word, word, identity_sources.get((word,), 0))
+        for word in sorted(identity_pos)
+        if word in paradigms
     ]
     proper_citation_pairs = [
-        (word, word)
+        (word, word, identity_sources.get((word,), 0))
         for word, pos in sorted(identity_pos.items())
         if pos == "proper"
         and word in proper_paradigms
@@ -873,7 +918,7 @@ def segment_inflections(
     counters = _BuildCounters()
 
     with ExitStack() as stack:
-        tables = _open_tables(stack, out)
+        tables = _open_tables(stack, out, public_sources)
         ctx = _ProcessingContext(
             stems_by_lemma=stems_by_lemma,
             prefixes=prefixes,
@@ -885,8 +930,8 @@ def segment_inflections(
             counters=counters,
             opts=opts,
         )
-        for pair in sorted((*pairs, *citation_pairs)):
-            _process_pair(pair, ctx, is_proper=False)
+        for word, lemma, mask in sorted((*pairs, *citation_pairs)):
+            _process_pair((word, lemma), mask, ctx, is_proper=False)
         proper_ctx = _ProcessingContext(
             stems_by_lemma=proper_stems,
             prefixes=(),
@@ -898,23 +943,41 @@ def segment_inflections(
             counters=counters,
             opts=opts,
         )
-        for pair in sorted((*proper_pairs, *proper_citation_pairs)):
-            _process_pair(pair, proper_ctx, is_proper=True)
+        for word, lemma, mask in sorted(
+            (*proper_pairs, *proper_citation_pairs)
+        ):
+            _process_pair((word, lemma), mask, proper_ctx, is_proper=True)
         _process_uninflected_identities(
-            identity_pos, active_words, adj_by_stem, ctx
+            identity_pos, identity_sources, active_words, adj_by_stem, ctx
         )
 
     prefixes_summary = write_count_table(
-        out, out / PREFIXES_FILENAME, counters.prefixes, storage="git"
+        out,
+        out / PREFIXES_FILENAME,
+        counters.prefixes,
+        counters.morph_sources["prefixes"],
+        TsvSampling(public_sources, opts.uninflected_sample_modulus),
     )
     clitics_summary = write_count_table(
-        out, out / "clitics.tsv", counters.clitics, storage="git"
+        out,
+        out / "clitics.tsv",
+        counters.clitics,
+        counters.morph_sources["clitics"],
+        TsvSampling(public_sources, opts.uninflected_sample_modulus),
     )
     endings_summary = write_count_table(
-        out, out / "endings.tsv", counters.endings, storage="git"
+        out,
+        out / "endings.tsv",
+        counters.endings,
+        counters.morph_sources["endings"],
+        TsvSampling(public_sources, opts.uninflected_sample_modulus),
     )
     stems_summary = write_count_table(
-        out, out / STEMS_FILENAME, counters.stems, storage="local"
+        out,
+        out / STEMS_FILENAME,
+        counters.stems,
+        counters.morph_sources["stems"],
+        TsvSampling(public_sources, opts.uninflected_sample_modulus),
     )
     removed_urls_path = out / "removed" / "urls.tsv"
     removed_urls_summary = write_tsv_summary(
@@ -922,7 +985,9 @@ def segment_inflections(
         removed_urls_path,
         _URL_COLUMNS,
         counters.removed_urls,
-        storage="git",
+        TsvSampling(
+            public_sources, opts.non_alpha_sample_modulus, key_columns=2
+        ),
     )
 
     summary = {
@@ -959,34 +1024,24 @@ def segment_inflections(
             "unique_endings": len(counters.endings),
         },
         "tables": {
-            "inflection_segmentations": tables.segmentations.summary(
-                out, storage="local"
-            ),
+            "inflection_segmentations": tables.segmentations.summary(out),
             "proper_inflection_segmentations": (
-                tables.proper_segmentations.summary(out, storage="local")
+                tables.proper_segmentations.summary(out)
             ),
-            "propagated_segmentations": tables.propagated.summary(
-                out, storage="local"
-            ),
-            "adverb_segmentations": tables.adverbs.summary(
-                out, storage="local"
-            ),
-            "uninflected_words": tables.uninflected.summary(
-                out, storage="local"
-            ),
+            "propagated_segmentations": tables.propagated.summary(out),
+            "adverb_segmentations": tables.adverbs.summary(out),
+            "uninflected_words": tables.uninflected.summary(out),
             "prefixes": prefixes_summary,
             "clitics": clitics_summary,
             "endings": endings_summary,
             "stems": stems_summary,
         },
         "deferred": {
-            "non_alphabetic_endings": tables.non_alpha.summary(
-                out, storage="local"
-            ),
+            "non_alphabetic_endings": tables.non_alpha.summary(out),
         },
         "linguistic": {
             "reasons": dict(sorted(counters.linguistic.items())),
-            "alternations": tables.alternations.summary(out, storage="local"),
+            "alternations": tables.alternations.summary(out),
         },
         "removed": {
             "urls": removed_urls_summary,

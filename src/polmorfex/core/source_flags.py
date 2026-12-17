@@ -4,9 +4,11 @@ from enum import IntFlag
 from typing import TYPE_CHECKING
 
 from polmorfex.core.morphology import EMPTY_CELL
+from polmorfex.sources import load_manifest
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
+    from pathlib import Path
 
 
 class SourceFlag(IntFlag):
@@ -110,5 +112,31 @@ def mask_from_csv(sources: str) -> int:
     for token in sources.split(","):
         source = _MASK_BY_NAME.get(token.strip())
         if source is not None:
+            mask |= source
+    return mask
+
+
+# SPDX IDs of open licenses used by project sources.
+_PUBLIC_LICENSES = frozenset(
+    {
+        "BSD-2-Clause",
+        "CC0-1.0",
+        "CC-BY-4.0",
+        "CC-BY-SA-3.0",
+        "CC-BY-SA-4.0",
+        "GPL-3.0-only",
+    }
+)
+
+
+def public_source_mask(sources_dir: Path) -> int:
+    """Read which pipeline sources declare an accepted open license."""
+    mask = 0
+    for source in ALL_SOURCES:
+        path = sources_dir / "lexical" / source.source_id / "SOURCE.yaml"
+        if (
+            path.is_file()
+            and load_manifest(path).license_spdx in _PUBLIC_LICENSES
+        ):
             mask |= source
     return mask

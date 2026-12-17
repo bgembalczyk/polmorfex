@@ -1,0 +1,146 @@
+stage: 03c_inflections
+tables:
+  deferred/sample_non_alphabetic_endings.tsv:
+    path: deferred/sample_non_alphabetic_endings.tsv
+    storage: git
+    rows: 16
+    bytes: 607
+    sha256: fc9ad74aaa90c8a5250e12b7e99b7e8f839f1ceafbed5018de6ca14c76fc8efd
+    columns:
+    - word
+    - base_lemma
+    - prefix
+    - stem
+    - ending
+    - sources
+  linguistic/sample_alternations.tsv:
+    path: linguistic/sample_alternations.tsv
+    storage: git
+    rows: 1807
+    bytes: 130829
+    sha256: 8a18266b46e8cdd41d46f2cd4268bae039886c2b5157cfb06cacdaf40057d6df
+    columns:
+    - word
+    - base_lemma
+    - stem
+    - reason
+    - sources
+  removed/sample_urls.tsv:
+    path: removed/sample_urls.tsv
+    storage: git
+    rows: 35
+    bytes: 1779
+    sha256: 51a7cdaed2c98e49df2beabf0f40ac2ace44eeca344aa461254a2ac776191d90
+    columns:
+    - word
+    - base_lemma
+    - sources
+  sample_adverb_segmentations.tsv:
+    path: sample_adverb_segmentations.tsv
+    storage: git
+    rows: 268
+    bytes: 24516
+    sha256: 02631650e5d7e16e1ccf5bfee40cf8c9451a126621140cbaaf0fa2b77c0920bb
+    columns:
+    - word
+    - base_adj
+    - prefix
+    - stem
+    - suffix
+    - morphs
+    - propagated_morphs
+    - sources
+  sample_clitics.tsv:
+    path: sample_clitics.tsv
+    storage: git
+    rows: 7
+    bytes: 217
+    sha256: 29be63392a570bfc9d816d343e249b3867986fc7b0b67b41a961f219156c69c8
+    columns:
+    - morph
+    - words
+    - sources
+  sample_endings.tsv:
+    path: sample_endings.tsv
+    storage: git
+    rows: 39
+    bytes: 1204
+    sha256: 4b577f519c1825c2558e763c46e4d4a3e62cb63a84081a49254607ac50050951
+    columns:
+    - morph
+    - words
+    - sources
+  sample_inflection_segmentations.tsv:
+    path: sample_inflection_segmentations.tsv
+    storage: git
+    rows: 2565
+    bytes: 189331
+    sha256: 576581b47b339908954a9f3660014c184ab019db7062130f721a0e2489c3f95f
+    columns:
+    - word
+    - base_lemma
+    - prefix
+    - stem
+    - separator
+    - ending
+    - clitics
+    - morphs
+    - sources
+  sample_prefixes.tsv:
+    path: sample_prefixes.tsv
+    storage: git
+    rows: 2
+    bytes: 95
+    sha256: a22377a853e1431e71902fb93505b16b7ac3172aed952f22acfe35967ff853d7
+    columns:
+    - morph
+    - words
+    - sources
+  sample_propagated_segmentations.tsv:
+    path: sample_propagated_segmentations.tsv
+    storage: git
+    rows: 5322
+    bytes: 365878
+    sha256: 8504511b3bc410def44c238ed69657c1299898aa9a23b6a89f9bb74774ec84f1
+    columns:
+    - word
+    - base_lemma
+    - base_morphs
+    - morphs
+    - sources
+  sample_proper_inflection_segmentations.tsv:
+    path: sample_proper_inflection_segmentations.tsv
+    storage: git
+    rows: 363
+    bytes: 21693
+    sha256: 52b5d4f8a473a2e2345872d890b9052e964b9a29a398292208872a555a268441
+    columns:
+    - word
+    - base_lemma
+    - prefix
+    - stem
+    - separator
+    - ending
+    - clitics
+    - morphs
+    - sources
+  sample_stems.tsv:
+    path: sample_stems.tsv
+    storage: git
+    rows: 12514
+    bytes: 361956
+    sha256: a3a632b001444e45179c6536e4d81843f78c0c1c29778f897b40c5dac18d13b7
+    columns:
+    - morph
+    - words
+    - sources
+  sample_uninflected_words.tsv:
+    path: sample_uninflected_words.tsv
+    storage: git
+    rows: 301
+    bytes: 6166
+    sha256: 34be07b4914c6839cf96644adb67fcb2708925a85b87851a1c2ff960135018d3
+    columns:
+    - word
+    - pos
+    - sources

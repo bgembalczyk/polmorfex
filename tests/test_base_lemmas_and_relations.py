@@ -225,7 +225,16 @@ def _write_manifest(directory: Path, names: list[str], storage: str) -> None:
         }
         for name in names
     ]
-    manifest = {"id": directory.name, "name": directory.name, "files": files}
+    manifest = {
+        "id": directory.name,
+        "name": directory.name,
+        "license": {
+            "spdx": "CC-BY-NC-SA-3.0"
+            if directory.name == "polish_wfn"
+            else "CC-BY-4.0"
+        },
+        "files": files,
+    }
     (directory / "SOURCE.yaml").write_text(
         yaml.safe_dump(manifest), encoding="utf-8"
     )
@@ -335,11 +344,7 @@ def test_stage01_collects_only_base_lemmas_and_matches_parallel(
     sample_lines = res_seq.sample_path.read_text(encoding="utf-8").splitlines()
     assert sample_lines[0] == "lemma\tsources"
     sample_rows = dict(line.split("\t") for line in sample_lines[1:])
-    for lemma in rows:
-        if in_canary_sample(lemma, 10):
-            assert lemma in sample_rows
-        else:
-            assert lemma not in sample_rows
+    assert sample_rows.keys() == rows.keys()
 
     summary = yaml.safe_load(res_seq.summary_path.read_text(encoding="utf-8"))
     assert summary["stage"] == "01_base_lemmas"

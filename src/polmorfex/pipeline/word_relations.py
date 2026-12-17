@@ -12,8 +12,8 @@ from polmorfex.core.filters import (
     apply_filters,
 )
 from polmorfex.core.io import (
-    DEFAULT_MAX_REMOVED_ROWS,
     TableInfo,
+    TsvSampling,
     load_lemma_set,
     prepare_output_dir,
     write_removed_logs,
@@ -28,7 +28,11 @@ from polmorfex.core.paths import (
     LEMMAS_FILENAME,
 )
 from polmorfex.core.readers import SourceInput, declared_files, find_inputs
-from polmorfex.core.source_flags import INFLECTION_SOURCES, SourceFlag
+from polmorfex.core.source_flags import (
+    INFLECTION_SOURCES,
+    SourceFlag,
+    public_source_mask,
+)
 from polmorfex.pipeline.polish_wfn import merge_polish_wfn, write_wfn_deferred
 from polmorfex.pipeline.relation_partition import (
     DerivMeta,
@@ -86,7 +90,6 @@ class WordRelationsOptions:
     multi_lemma_sample_modulus: int = DEFAULT_MULTI_LEMMA_MODULUS
     derivation_sample_modulus: int = DEFAULT_DERIVATION_MODULUS
     ambiguous_sample_modulus: int = DEFAULT_AMBIGUOUS_MODULUS
-    max_removed_rows: int = DEFAULT_MAX_REMOVED_ROWS
     workers: int | None = None
 
 
@@ -359,15 +362,20 @@ def build_word_relations(
     )
 
     summary_path = prepare_output_dir(opts.output_dir)
+    public_sources = public_source_mask(opts.sources_dir)
     removed_by_rule, rule_summaries = write_removed_logs(
         opts.output_dir,
         removed,
         key_header="word\tbase_lemma",
         key_text="\t".join,
-        max_rows=opts.max_removed_rows,
+        sampling=TsvSampling(
+            public_sources, opts.inflection_sample_modulus, key_columns=2
+        ),
     )
-    written = write_relation_tables(opts, part, annotations)
-    wfn_summary = write_wfn_deferred(opts.output_dir, wfn_deferred)
+    written = write_relation_tables(opts, part, annotations, public_sources)
+    wfn_summary = write_wfn_deferred(
+        opts.output_dir, wfn_deferred, public_sources
+    )
     write_relations_summary(
         summary_path,
         (lemmas_path, len(allowed)),

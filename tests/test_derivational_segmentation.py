@@ -96,48 +96,48 @@ def test_segment_derivations_separates_deferred_pairs(
 
     prefixes = result.prefixes_path.read_text(encoding="utf-8")
     assert prefixes.splitlines() == [
-        "word\tmorphs",
-        "przebiec\tprze+biec",
+        "word\tmorphs\tsources",
+        "przebiec\tprze+biec\tmorphynet",
     ]
     suffixes = result.suffixes_path.read_text(encoding="utf-8")
     assert suffixes.splitlines() == [
-        "word\tmorphs",
-        "aaronita\taaron+ita",
-        "abdykowanie\tabdykow+anie",
-        "abdykować\tabdykow+ać",
-        "barwa\tbarw+a",
-        "barwny\tbarwn+y",
-        "bezczynny\tbezczynn+y",
-        "decha\tde+cha",
-        "deseczka\tdes+eczka",
-        "stereotypowo\tstereotypow+o",
-        "stereotypowy\tstereotyp+owy",
+        "word\tmorphs\tsources",
+        "aaronita\taaron+ita\tmorphynet",
+        "abdykowanie\tabdykow+anie\tmorphynet",
+        "abdykować\tabdykow+ać\tmorphynet",
+        "barwa\tbarw+a\tmorphynet",
+        "barwny\tbarwn+y\tmorphynet",
+        "bezczynny\tbezczynn+y\tmorphynet",
+        "decha\tde+cha\tmorphynet",
+        "deseczka\tdes+eczka\tmorphynet",
+        "stereotypowo\tstereotypow+o\tmorphynet",
+        "stereotypowy\tstereotyp+owy\tmorphynet",
     ]
     prefix_suffix = result.prefix_suffix_path.read_text(encoding="utf-8")
     assert prefix_suffix.splitlines() == [
-        "word\tmorphs",
-        "bezczynność\tbez+czynn+ość",
+        "word\tmorphs\tsources",
+        "bezczynność\tbez+czynn+ość\tmorphynet",
     ]
     uncut = tmp_path / "out" / "no_cut.tsv"
     assert uncut.read_text(encoding="utf-8").splitlines() == [
-        "word",
-        "aaron",
-        "biec",
-        "czynność",
-        "drobić",
-        "robić",
-        "stereotyp",
+        "word\tsources",
+        "aaron\tmorphynet",
+        "biec\tmorphynet",
+        "czynność\tmorphynet",
+        "drobić\tmorphynet",
+        "robić\tmorphynet",
+        "stereotyp\tmorphynet",
     ]
     several = tmp_path / "out" / "deferred" / "several_cuts.tsv"
     assert several.read_text(encoding="utf-8").splitlines() == [
-        "word\tmorphs",
-        "barwnik\tbarw+n+ik",
+        "word\tmorphs\tsources",
+        "barwnik\tbarw+n+ik\tmorphynet",
     ]
     ambiguous = tmp_path / "out" / "linguistic" / "ambiguous_cuts.tsv"
     assert ambiguous.read_text(encoding="utf-8").splitlines() == [
-        "word\tmorphs\treason",
-        "deska\tde+s+ka\tmultiple_base_cuts",
-        "podrobić\tpo+d+robić\tmultiple_prefix_cuts",
+        "word\tmorphs\treason\tsources",
+        "deska\tde+s+ka\tmultiple_base_cuts\tmorphynet",
+        "podrobić\tpo+d+robić\tmultiple_prefix_cuts\tmorphynet",
     ]
     lists = {
         name: (tmp_path / "out" / f"{name}.tsv")

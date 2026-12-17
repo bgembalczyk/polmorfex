@@ -21,11 +21,12 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from polmorfex.core.io import (
+    TsvSampling,
     prepare_output_dir,
     read_column_set,
     read_columns,
+    read_source_masks,
     write_summary_yaml,
-    write_tsv,
     write_tsv_summary,
 )
 from polmorfex.core.morphology import (
@@ -41,6 +42,7 @@ from polmorfex.core.paths import (
     COMPOUNDS_O_FILENAME,
     DEFAULT_COMPOUNDS_DIR,
     DEFAULT_DERIVATIONAL_SEG_DIR,
+    DEFAULT_SOURCES_DIR,
     DEFAULT_WORD_RELATIONS_DIR,
     DERIV_RELATION_FILES,
     DERIV_SEGMENTATION_FILES,
@@ -48,8 +50,7 @@ from polmorfex.core.paths import (
     PREFIXES_FILENAME,
     STEMS_FILENAME,
 )
-from polmorfex.core.sampling import in_canary_sample
-from polmorfex.sources import compute_sha256
+from polmorfex.core.source_flags import format_sources, public_source_mask
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -65,6 +66,7 @@ class CompoundDetectionOptions:
     derivations_seg_dir: Path = DEFAULT_DERIVATIONAL_SEG_DIR
     word_relations_dir: Path | None = DEFAULT_WORD_RELATIONS_DIR
     output_dir: Path = DEFAULT_COMPOUNDS_DIR
+    sources_dir: Path = DEFAULT_SOURCES_DIR
     sample_modulus: int = 10
     min_stem_length: int = 3
     zero_interfix: bool = False
@@ -369,17 +371,6 @@ def _format_compound_row(word: str, match: Chain) -> str:
     )
 
 
-def _listing_summary(
-    root: Path,
-    path: Path,
-    columns: list[str],
-    rows: list[str],
-) -> dict[str, object]:
-    summary = write_tsv_summary(root, path, columns, rows)
-    summary.pop("bytes", None)
-    return summary
-
-
 def _o_combining_stems(
     derivations_seg_dir: Path,
     all_stems: set[str],
@@ -426,6 +417,7 @@ def detect_compounds(
     opts = options if options is not None else CompoundDetectionOptions()
     out = opts.output_dir
     summary_path = prepare_output_dir(out)
+    public_sources = public_source_mask(opts.sources_dir)
     (out / "compounds.tsv").unlink(missing_ok=True)
     (out / "compounds_other.tsv").unlink(missing_ok=True)
 
@@ -433,6 +425,12 @@ def detect_compounds(
     pref_splits, suf_splits, per_table = _load_splits(opts)
     words = set(pref_splits) | set(suf_splits)
     ordered = sorted(words)
+    masks: defaultdict[str, int] = defaultdict(int)
+    for name in (_PREFIX_TABLE, _SUFFIX_TABLE, _PREFIX_SUFFIX_TABLE):
+        for (word,), mask in read_source_masks(
+            seg_dir / name, ("word",)
+        ).items():
+            masks[word] |= mask
 
     known = frozenset(
         words | read_column_set(seg_dir / NO_CUT_FILENAME, "word")
@@ -472,23 +470,24 @@ def detect_compounds(
     compounds_o: list[str] = []
     compounds_other: list[str] = []
     for word in ordered:
+        sources = format_sources(masks[word])
         boundaries = _collect_boundaries(word, index)
         match_o = _find_filtered_chain(word, boundaries, suf_splits, cfg_o)
         if match_o is not None:
-            compounds_o.append(_format_compound_row(word, match_o))
+            compounds_o.append(
+                f"{_format_compound_row(word, match_o)}\t{sources}"
+            )
         match_other = _find_filtered_chain(
             word, boundaries, suf_splits, cfg_other
         )
         if match_other is not None:
-            compounds_other.append(_format_compound_row(word, match_other))
+            compounds_other.append(
+                f"{_format_compound_row(word, match_other)}\t{sources}"
+            )
 
     words_path = out / "words.tsv"
-    sample_path = out / "sample_words.tsv"
     compounds_o_path = out / COMPOUNDS_O_FILENAME
     compounds_other_path = out / "deferred" / "compounds_other.tsv"
-    sample = [w for w in ordered if in_canary_sample(w, opts.sample_modulus)]
-    write_tsv(sample_path, ["word"], sample)
-
     counts = {"o": len(compounds_o), "other": len(compounds_other)}
     summary = {
         "stage": COMPOUNDS_DIRNAME,
@@ -505,22 +504,26 @@ def detect_compounds(
         "min_stem_length": opts.min_stem_length,
         "zero_interfix": opts.zero_interfix,
         "tables": {
-            "words": {
-                **_listing_summary(out, words_path, ["word"], ordered),
-                "sample_file": {
-                    "path": sample_path.name,
-                    "rows": len(sample),
-                    "sha256": compute_sha256(sample_path),
-                },
-            },
-            "compounds_o": _listing_summary(
-                out, compounds_o_path, _COMPOUND_COLUMNS, compounds_o
+            "words": write_tsv_summary(
+                out,
+                words_path,
+                ["word"],
+                ((word, masks[word]) for word in ordered),
+                TsvSampling(public_sources, opts.sample_modulus),
             ),
-            "compounds_other": _listing_summary(
+            "compounds_o": write_tsv_summary(
+                out,
+                compounds_o_path,
+                [*_COMPOUND_COLUMNS, "sources"],
+                compounds_o,
+                TsvSampling(public_sources, opts.sample_modulus),
+            ),
+            "compounds_other": write_tsv_summary(
                 out,
                 compounds_other_path,
-                _COMPOUND_COLUMNS,
+                [*_COMPOUND_COLUMNS, "sources"],
                 compounds_other,
+                TsvSampling(public_sources, opts.sample_modulus),
             ),
         },
     }

@@ -147,21 +147,25 @@ def merge_polish_wfn(
 
 
 def write_wfn_deferred(
-    output_dir: Path, deferred: list[tuple[Pair, str]]
+    output_dir: Path, deferred: list[tuple[Pair, str]], public_sources: int
 ) -> dict[str, object]:
     """Write ``deferred/polish_wfn.tsv`` and return its summary."""
     deferred_dir = output_dir / "deferred"
     with ExitStack() as stack:
         table = SampledTsvWriter(
             stack,
-            deferred_dir / "polish_wfn.tsv",
-            deferred_dir / "sample_polish_wfn.tsv",
+            (
+                deferred_dir / "polish_wfn.tsv",
+                deferred_dir / "sample_polish_wfn.tsv",
+            ),
             ["word", "base_lemma", "reason"],
+            public_sources=public_sources,
         )
         for (word, base), reason in deferred:
             table.write(
                 (word, base, reason),
                 sampled=in_pair_sample(word, base, _SAMPLE_MODULUS),
+                sources=SourceFlag.POLISH_WFN,
             )
     reasons = Counter(reason for _, reason in deferred)
     return {
@@ -172,5 +176,5 @@ def write_wfn_deferred(
         ),
         "deferred_count": len(deferred),
         "by_reason": dict(sorted(reasons.items())),
-        **table.summary(output_dir, storage="local"),
+        **table.summary(output_dir),
     }

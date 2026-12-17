@@ -129,9 +129,12 @@ def test_wfn_only_base_is_not_reported_as_uncut(tmp_path: Path) -> None:
     )
 
     no_cut = (tmp_path / "03a" / "no_cut.tsv").read_text(encoding="utf-8")
-    assert no_cut.splitlines() == ["word", "dom"]
+    assert no_cut.splitlines() == [
+        "word\tsources",
+        "dom\tmorphynet,polish_wfn",
+    ]
     deferred = tmp_path / "03a" / "deferred" / "wfn_only_bases.tsv"
     assert deferred.read_text(encoding="utf-8").splitlines() == [
-        "word",
-        "budynek",
+        "word\tsources",
+        "budynek\tpolish_wfn",
     ]

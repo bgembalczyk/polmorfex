@@ -86,8 +86,6 @@ def test_stage_outputs_match_golden_hashes(
             sources_dir=sources_dir,
             downloads_dir=downloads_dir,
             output_dir=out / "02",
-            # Sample everything and truncate removed/ so that both
-            # paths are covered by the hashes.
             inflection_sample_modulus=1,
             identity_sample_modulus=1,
             proper_name_sample_modulus=1,
@@ -98,13 +96,13 @@ def test_stage_outputs_match_golden_hashes(
             multi_lemma_sample_modulus=1,
             derivation_sample_modulus=1,
             ambiguous_sample_modulus=1,
-            max_removed_rows=1,
             workers=workers,
         )
     )
 
     segment_derivations(
         DerivationalSegmentationOptions(
+            sources_dir=sources_dir,
             word_relations_dir=out / "02",
             output_dir=out / "03a",
             sample_modulus=1,
@@ -114,6 +112,7 @@ def test_stage_outputs_match_golden_hashes(
 
     detect_compounds(
         CompoundDetectionOptions(
+            sources_dir=sources_dir,
             derivations_seg_dir=out / "03a",
             word_relations_dir=out / "02",
             output_dir=out / "03b",
@@ -123,6 +122,7 @@ def test_stage_outputs_match_golden_hashes(
 
     segment_inflections(
         InflectionalSegmentationOptions(
+            sources_dir=sources_dir,
             word_relations_dir=out / "02",
             derivations_seg_dir=out / "03a",
             compounds_dir=out / "03b",
@@ -141,6 +141,7 @@ def test_stage_outputs_match_golden_hashes(
 
     build_morph_inventory(
         MorphInventoryOptions(
+            sources_dir=sources_dir,
             base_lemmas_dir=out / "01",
             word_relations_dir=out / "02",
             derivations_seg_dir=out / "03a",

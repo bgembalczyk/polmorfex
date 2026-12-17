@@ -1,0 +1,204 @@
+stage: 04_morphs
+tables:
+  sample_clitics.tsv:
+    path: sample_clitics.tsv
+    storage: git
+    rows: 7
+    bytes: 1268
+    sha256: e1396037c3d4bf719dec137149e0c72559330fe62d16f690dfdc272547ae78e8
+    columns:
+    - morph
+    - total_words
+    - unique_lemmas
+    - unique_stems
+    - unique_endings
+    - gram_classes
+    - word_pos_dist
+    - avg_word_len
+    - nkjp1m_words
+    - nkjp1m_freq_sum
+    - is_stage01_lemma
+    - other_roles
+    - examples
+    - sources
+  sample_endings.tsv:
+    path: sample_endings.tsv
+    storage: git
+    rows: 16
+    bytes: 2080
+    sha256: c0671056fa27bb35d40da3c5401b676242dbce68db34eab5972af702cd6f20de
+    columns:
+    - morph
+    - total_words
+    - citation_words
+    - inflected_words
+    - unique_lemmas
+    - unique_stems
+    - prefixed_words
+    - gram_classes
+    - word_pos_dist
+    - avg_word_len
+    - nkjp1m_words
+    - nkjp1m_freq_sum
+    - is_stage01_lemma
+    - other_roles
+    - examples
+    - sources
+  sample_interfixes.tsv:
+    path: sample_interfixes.tsv
+    storage: git
+    rows: 1
+    bytes: 480
+    sha256: 2eaee94c5b83147967e23d9fa72be4369ad86b37344c6c44f2e388b077f845f3
+    columns:
+    - morph
+    - total_words
+    - unique_lemmas
+    - compound_lemmas
+    - propagated_words
+    - unique_left_stems
+    - unique_right_stems
+    - word_pos_dist
+    - avg_word_len
+    - nkjp1m_words
+    - nkjp1m_freq_sum
+    - is_stage01_lemma
+    - other_roles
+    - examples
+    - sources
+  sample_morph_roles.tsv:
+    path: sample_morph_roles.tsv
+    storage: git
+    rows: 309
+    bytes: 24187
+    sha256: 7d6187ff11d92c277b5e19777e93b2c435f24db9c22e699f800ea7cd5698bee9
+    columns:
+    - morph
+    - role_count
+    - roles
+    - total_words
+    - prefix_words
+    - stem_words
+    - interfix_words
+    - suffix_words
+    - ending_words
+    - clitic_words
+    - is_stage01_lemma
+    - sources
+  sample_prefixes.tsv:
+    path: sample_prefixes.tsv
+    storage: git
+    rows: 226
+    bytes: 40909
+    sha256: fb8a82099920661a10da8a577d00ae318a83d0feb19c4ef81a3754ce8232a7fc
+    columns:
+    - morph
+    - kind
+    - total_words
+    - unique_lemmas
+    - deriv_lemmas
+    - infl_words
+    - propagated_words
+    - adverb_words
+    - compound_words
+    - unique_next_morphs
+    - deriv_source_pos
+    - deriv_target_pos
+    - word_pos_dist
+    - avg_word_len
+    - nkjp1m_words
+    - nkjp1m_freq_sum
+    - is_stage01_lemma
+    - other_roles
+    - examples
+    - sources
+  sample_separators.tsv:
+    path: sample_separators.tsv
+    storage: git
+    rows: 3
+    bytes: 485
+    sha256: f691bbac615e846682e71a6b678b4307ca55d669a4997ad5e10ca047a5448717
+    columns:
+    - morph
+    - total_words
+    - unique_lemmas
+    - unique_stems
+    - unique_endings
+    - word_pos_dist
+    - avg_word_len
+    - nkjp1m_words
+    - nkjp1m_freq_sum
+    - examples
+    - sources
+  sample_stems.tsv:
+    path: sample_stems.tsv
+    storage: git
+    rows: 2892
+    bytes: 348537
+    sha256: acff8bd6d027104208d0b8f55cc08b0e9b5fc9a321ce4d9c260569a7da845bcc
+    columns:
+    - morph
+    - total_words
+    - unique_lemmas
+    - infl_words
+    - deriv_only_words
+    - compound_left_words
+    - compound_right_words
+    - adverb_words
+    - uninflected_words
+    - unique_prefixes
+    - unique_suffixes
+    - unique_endings
+    - word_pos_dist
+    - avg_word_len
+    - nkjp1m_words
+    - nkjp1m_freq_sum
+    - is_stage01_lemma
+    - other_roles
+    - examples
+    - sources
+  sample_suffixes.tsv:
+    path: sample_suffixes.tsv
+    storage: git
+    rows: 370
+    bytes: 61215
+    sha256: 325ec22b2d464927e831efb1f0ba3ab62a5cad0a0699404d7cec95ee517b3377
+    columns:
+    - morph
+    - kind
+    - canonical_forms
+    - total_words
+    - unique_lemmas
+    - deriv_lemmas
+    - propagated_words
+    - adverb_words
+    - compound_words
+    - unique_prev_morphs
+    - deriv_source_pos
+    - deriv_target_pos
+    - word_pos_dist
+    - avg_word_len
+    - nkjp1m_words
+    - nkjp1m_freq_sum
+    - is_stage01_lemma
+    - other_roles
+    - examples
+    - sources
+  sample_word_morphs.tsv:
+    path: sample_word_morphs.tsv
+    storage: git
+    rows: 2953
+    bytes: 383882
+    sha256: a44115a2338287d8c06ce1631660d6b8d33d3bc01803e12ee065aff44f447d13
+    columns:
+    - word
+    - base_lemma
+    - morphs
+    - morph_types
+    - morph_count
+    - analysis_source
+    - is_citation_form
+    - pos
+    - sources
+    - nkjp1m_freq
+    - tags

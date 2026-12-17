@@ -2,12 +2,14 @@
 
 import time
 from collections import Counter
+from contextlib import ExitStack
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from polmorfex.core.filters import STANDARD_FILTERS, apply_filters
 from polmorfex.core.io import (
-    DEFAULT_MAX_REMOVED_ROWS,
+    SampledTsvWriter,
+    TsvSampling,
     prepare_output_dir,
     write_removed_logs,
     write_summary_yaml,
@@ -22,12 +24,12 @@ from polmorfex.core.paths import (
     LEMMAS_FILENAME,
 )
 from polmorfex.core.readers import SourceInput, find_inputs
-from polmorfex.core.sampling import ITEM_SELECTION_FMT, in_canary_sample
+from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import (
     LEMMA_SOURCES,
     flag_columns,
     format_flags,
-    format_sources,
+    public_source_mask,
     source_names,
 )
 from polmorfex.sources import compute_sha256
@@ -49,7 +51,6 @@ class BaseLemmasOptions:
     downloads_dir: Path = DEFAULT_DOWNLOADS_DIR
     output_dir: Path = DEFAULT_BASE_LEMMAS_DIR
     sample_modulus: int = DEFAULT_SAMPLE_MODULUS
-    max_removed_rows: int = DEFAULT_MAX_REMOVED_ROWS
     workers: int | None = None
 
 
@@ -130,68 +131,52 @@ def collect_base_lemmas(
     sample_path = opts.output_dir / _SAMPLE_FILENAME
 
     columns = [_ITEM_COLUMN, *flag_columns(LEMMA_SOURCES)]
-    compact_columns = [_ITEM_COLUMN, "sources"]
 
     ordered_all = sorted(items.items())
     total_before_filter = len(ordered_all)
     case_variants_merged = max(0, total_exact_case - total_before_filter)
     ordered, removed = apply_filters(ordered_all, STANDARD_FILTERS, str)
+    public_sources = public_source_mask(opts.sources_dir)
     removed_by_rule, rule_summaries = write_removed_logs(
         opts.output_dir,
         removed,
         key_header=_ITEM_COLUMN,
         key_text=str,
-        max_rows=opts.max_removed_rows,
+        sampling=TsvSampling(public_sources, opts.sample_modulus),
     )
     total_removed = total_before_filter - len(ordered)
 
     per_source: Counter[str] = Counter()
     by_source_count: Counter[int] = Counter()
     by_combination: Counter[int] = Counter()
-    sample_rows = 0
-
-    with (
-        data_path.open("w", encoding="utf-8", newline="\n") as data_out,
-        sample_path.open("w", encoding="utf-8", newline="\n") as sample_out,
-    ):
-        data_out.write("\t".join(columns) + "\n")
-        sample_out.write("\t".join(compact_columns) + "\n")
+    with ExitStack() as stack:
+        table = SampledTsvWriter(
+            stack,
+            (data_path, sample_path),
+            columns,
+            public_sources=public_sources,
+            compact=(_ITEM_COLUMN,),
+        )
         for item, mask in ordered:
             by_source_count[mask.bit_count()] += 1
             by_combination[mask] += 1
             per_source.update(source_names(mask))
-            data_out.write(f"{item}\t{format_flags(mask, LEMMA_SOURCES)}\n")
-            if in_canary_sample(item, opts.sample_modulus):
-                sample_out.write(f"{item}\t{format_sources(mask)}\n")
-                sample_rows += 1
+            table.write(
+                (item, *format_flags(mask, LEMMA_SOURCES).split("\t")),
+                sampled=in_canary_sample(item, opts.sample_modulus),
+            )
 
     data_sha256 = compute_sha256(data_path)
     sample_sha256 = compute_sha256(sample_path)
+    files = table.summary(opts.output_dir)
+    sample = files.pop("sample_file")
     summary: dict[str, object] = {
         "stage": BASE_LEMMAS_DIRNAME,
         "mode": "lemmas",
         "case_normalization": "lowercase",
         "description": _description(),
-        "output_file": {
-            "path": data_path.name,
-            "storage": "local",
-            "format": "tsv",
-            "encoding": "utf-8",
-            "bytes": data_path.stat().st_size,
-            "sha256": data_sha256,
-            "columns": columns,
-        },
-        "sample_file": {
-            "path": sample_path.name,
-            "storage": "git",
-            "selection": ITEM_SELECTION_FMT.format(
-                item="item", modulus=opts.sample_modulus
-            ),
-            "columns": compact_columns,
-            "rows": sample_rows,
-            "bytes": sample_path.stat().st_size,
-            "sha256": sample_sha256,
-        },
+        "output_file": files,
+        "sample_file": sample,
         "stats": {
             "total_exact_case": total_exact_case,
             "case_variants_merged": case_variants_merged,
@@ -229,7 +214,7 @@ def collect_base_lemmas(
         total_before_filter=total_before_filter,
         total_removed=total_removed,
         total_unique=len(ordered),
-        sample_rows=sample_rows,
+        sample_rows=table.sample_rows,
         removed_by_rule=removed_by_rule,
         data_sha256=data_sha256,
         sample_sha256=sample_sha256,
