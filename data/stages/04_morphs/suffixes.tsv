@@ -1,7 +1,7 @@
 morph	kind	canonical_forms	total_words	unique_lemmas	deriv_lemmas	propagated_words	adverb_words	compound_words	unique_prev_morphs	deriv_source_pos	deriv_target_pos	word_pos_dist	avg_word_len	nkjp1m_words	nkjp1m_freq_sum	is_stage01_lemma	other_roles	examples
 a	derivational	a	322	322	322	0	0	4	322	J:114,N:78,U:26	N:183,U:26,J:9	N:202,U:9,proper:8,J:1,R:1	7.79	101	827	1	prefix,ending	trzeb+a,studi+a,wol+a,dal+a,mał+a
 achn	derivational_clipped	achny	36	3	3	36	0	0	3	J:3	J:3	J:36	10.17	1	1	0	stem	dług+achn+e,dług+achn+a,dług+achn+i,dług+achn+o,dług+achn+y
-acj	derivational_clipped	acja	1761	197	197	1761	0	0	197	V:24	N:24	N:1761	11.52	277	1431	0	stem	sytu+acj+i,sytu+acj+a,sytu+acj+ę,prywatyz+acj+i,sytu+acj+ach
+acj	derivational_clipped	acja	1752	196	196	1752	0	0	196	V:24	N:24	N:1752	11.52	275	1429	0	stem	sytu+acj+i,sytu+acj+a,sytu+acj+ę,prywatyz+acj+i,sytu+acj+ach
 acja	derivational	acja	6	6	6	0	0	0	6	-	-	-	11.00	0	0	1	-	insult+acja,reoper+acja,gotycyz+acja,preawiz+acja,regotyz+acja
 acz	derivational	acz	2365	233	233	2348	0	0	229	V:202,N:35,U:11	N:230,U:11	N:2365	10.18	117	357	1	stem	dział+acz+y,dział+acz+e,dział+acz,słuch+acz+y,dział+acz+a
 aczk	derivational_clipped	aczka	244	31	31	244	0	0	31	V:29,N:3,J:2,U:1	N:31,U:1	N:244	10.50	7	15	0	-	biał+aczk+ę,biał+aczk+i,żebr+aczk+a,biał+aczk+ą,żebr+aczk+i
@@ -9,7 +9,7 @@ aczka	derivational	aczka	7	7	7	0	0	0	7	V:7	N:7	N:7	10.14	0	0	0	-	ss+aczka,sik+ac
 ad	derivational_clipped	ada,adać	1104	29	29	1104	0	0	26	N:17,V:10,U:2	N:17,V:10,U:2	V:914,N:190	10.22	60	98	1	stem	od+p+ad+a,blok+ad+y,o+p+ad+ają,z+j+ad+a,blok+ad+a
 aj	derivational	aj	1	1	1	0	0	0	1	-	-	R:1	5.00	1	383	1	stem,ending	tut+aj
 ak	derivational	ak	1977	220	220	1956	0	0	212	N:112,V:59,J:35,U:30	N:197,U:30	N:1973,R:1	8.94	200	953	1	stem	po+l+ak+ów,chłop+ak,zn+ak,po+l+ak,now+ak
-al	derivational,derivational_clipped	al,ala,alista	172	18	18	171	0	9	18	N:14,J:3,U:1	N:17,U:1	N:172	8.60	19	42	1	stem	seri+al,gór+al,seri+al+u,gór+al+i,drw+al
+al	derivational,derivational_clipped	al,ala,alista	172	18	18	171	0	9	18	N:14,J:3,U:1	N:17,U:1	N:172	8.60	19	42	1	prefix,stem	seri+al,gór+al,seri+al+u,gór+al+i,drw+al
 aln	derivational_clipped	alnia,alny	4340	351	351	4280	60	24	336	N:204,V:123,U:30,J:2	J:291,N:37,U:30	J:3954,N:403,R:60	11.92	445	1176	0	-	indywidu+aln+ych,region+aln+ej,region+aln+ego,terytori+aln+ego,norm+aln+y
 alnia	derivational	alnia	3	3	3	0	0	0	3	V:3	N:3	N:3	8.67	0	0	0	-	jeb+alnia,sik+alnia,słuch+alnia
 alnic	derivational_clipped	alnica	40	4	4	40	0	0	4	V:4	N:4	N:40	9.65	1	2	0	-	kraj+alnic+e,drg+alnic,kaz+alnic,rąb+alnic,drg+alnic+a
@@ -56,7 +56,7 @@ aśn	derivational_clipped	aśny	12	1	1	12	0	0	1	J:1	J:1	J:12	8.83	0	0	0	-	grub+a
 aż	derivational	aż	155	17	17	155	0	0	17	U:10,V:1	U:10,N:1	N:155	8.81	25	212	1	stem	s+przed+aż+y,s+przed+aż,mont+aż,mont+aż+u,report+aż
 b	derivational_clipped	ba	79	8	8	79	0	0	8	V:7,U:1	N:7,U:1	N:79	7.77	40	853	1	stem	służ+b+y,licz+b+a,licz+b+y,choro+b+y,licz+b+ę
 by	derivational	by	7	7	7	0	0	0	7	U:5,N:2	U:7	U:7	6.71	4	45	1	stem,clitic	czyż+by,jeśli+by,niech+by,jeżeli+by,niż+by
-c	derivational,derivational_clipped	c,ca,cia,cie,cio	1925	202	202	1925	0	160	180	N:90,V:55,U:21,J:2	N:138,U:20	N:1925	9.37	300	1581	1	stem	kierow+c+a,kierow+c+y,bab+c+ia,kierow+c+ów,zastęp+c+a
+c	derivational,derivational_clipped	c,ca,cia,cie,cio	1925	202	202	1925	0	170	179	N:90,V:55,U:21,J:2	N:138,U:20	N:1925	9.37	300	1581	1	stem	kierow+c+a,kierow+c+y,bab+c+ia,kierow+c+ów,zastęp+c+a
 ca	derivational	ca	15	15	15	0	0	2	15	N:9	N:9	N:9	9.60	0	0	0	-	choj+ca,twer+ca,chemi+ca,bogobój+ca,dalaśni+ca
 ch	derivational,derivational_clipped	ch,cha,cho	425	52	52	424	0	0	50	N:46,U:3,J:1	N:47,U:3	N:424,proper:1	6.98	45	139	1	stem,ending	grze+ch+u,grze+ch,mu+ch+a,mu+ch+y,grze+ch+y
 cha	derivational	cha	2	2	2	0	0	0	2	N:2	N:2	N:2	8.50	0	0	1	-	sne+cha,trzydzie+cha
@@ -123,7 +123,7 @@ iec	derivational	iec	271	271	271	229	0	1	269	J:145,N:85,V:17,U:12	N:237,U:12	N:2
 ieć	derivational	ieć	1	1	1	0	0	0	1	J:1	V:1	V:1	9.00	0	0	0	ending	brodac+ieć
 ień	derivational	ień	7	7	7	7	0	0	7	-	-	N:7	7.29	5	44	0	ending	kam+ień,płom+ień,strum+ień,prom+ień,jęczm+ień
 ież	derivational	ież	9	1	1	9	0	0	1	V:1	N:1	N:9	7.67	1	1	0	-	łup+ież+u,łup+ież,łup+ież+e,łup+ież+y,łup+ież+em
-ik	derivational,derivational_clipped	ik,ika	4813	651	651	4649	0	61	636	N:431,J:126,U:105,V:28	N:560,U:105	N:4813	9.85	308	964	0	stem	czyteln+ik+ów,dzienn+ik,naczeln+ik,dzienn+ik+a,dzienn+ik+u
+ik	derivational,derivational_clipped	ik,ika	4813	651	651	4649	0	61	635	N:431,J:126,U:106,V:28	N:560,U:106	N:4813	9.85	308	964	0	stem	czyteln+ik+ów,dzienn+ik,naczeln+ik,dzienn+ik+a,dzienn+ik+u
 in	derivational,derivational_clipped	in,ina,ini,iny	3843	871	871	3570	0	11	867	N:90,V:33,U:20,J:18	N:133,U:20	N:3571	11.62	175	851	1	stem	rodz+in+y,rodz+in+a,rodz+in,rodz+in+ie,rośl+in
 ina	derivational	ina	39	39	39	0	0	0	39	N:35,J:3,V:1	N:39	N:39	8.69	0	0	1	-	gac+ina,giz+ina,wiz+ina,kemp+ina,kurw+ina
 ing	derivational	ing	214	29	29	209	0	1	28	N:22,U:7	N:22,U:7	N:214	10.64	6	16	1	stem	market+ing+u,monitor+ing,monitor+ing+u,market+ing,skaut+ing+u
@@ -141,9 +141,9 @@ ita	derivational	ita	3	3	3	0	0	0	3	N:3	N:3	N:3	7.33	0	0	1	ending	edom+ita,gryf+i
 iw	derivational_clipped	iwać,iwo,iwy	2687	55	55	2687	0	0	50	V:37,N:16,U:6,J:2	V:37,N:15,U:6,J:3	V:2476,N:131,J:85	13.40	59	144	0	stem	pal+iw,pal+iw+a,pal+iw+o,u+zysk+iw+ania,po+zysk+iw+ania
 iwać	derivational	iwać	2	2	2	0	0	0	2	N:1,V:1	V:2	V:2	10.00	0	0	0	-	nastuk+iwać,odcisk+iwać
 iz	derivational	izować	70	1	1	70	0	70	1	N:1	V:1	V:70	16.37	1	1	1	stem	mit+o+log+iz+ow+ane,mit+o+log+iz+ow+ać,mit+o+log+iz+ow+ał,mit+o+log+iz+ow+ań,mit+o+log+iz+ow+ali
-izacj	derivational_clipped	izacja	693	77	77	693	0	18	76	N:39,J:34,U:5,V:4	N:73,U:5	N:693	13.31	33	66	0	-	lokal+izacj+i,specjal+izacj+ę,specjal+izacj+i,lokal+izacj+ę,lokal+izacj+a
+izacj	derivational_clipped	izacja	693	77	77	693	0	18	75	N:39,J:34,U:6,V:4	N:73,U:6	N:693	13.31	33	66	0	-	lokal+izacj+i,specjal+izacj+ę,specjal+izacj+i,lokal+izacj+ę,lokal+izacj+a
 izacja	derivational	izacja	3	3	3	0	0	0	3	N:2,J:1	N:3	N:3	13.33	0	0	0	-	barok+izacja,piksel+izacja,pentekostal+izacja
-izm	derivational	izm	3441	364	364	3419	0	40	359	N:107,J:79,U:57	N:184,U:57	N:3434	12.11	172	424	1	stem	socjal+izm+u,komun+izm+u,organ+izm+u,organ+izm,komun+izm
+izm	derivational	izm	3431	363	363	3409	0	40	358	N:107,J:79,U:57	N:184,U:57	N:3424	12.12	171	423	1	stem	socjal+izm+u,komun+izm+u,organ+izm+u,organ+izm,komun+izm
 izn	derivational_clipped	izna	135	15	15	135	0	0	15	J:10,V:5,N:2	N:15	N:135	9.11	21	61	0	-	biel+izn+a,biel+izn+ę,biel+izn+y,darow+izn+y,darow+izn
 izow	derivational_clipped	izować	816	12	12	816	0	284	9	U:11,N:1	U:11,V:1	V:816	16.32	3	3	0	-	styl+izow+ana,styl+izow+anych,z+mit+o+log+izow+anych,jon+izow+ać,jon+izow+ał
 ić	derivational	ić	34	34	34	0	0	0	34	N:16	V:16	V:16	7.24	1	0	0	ending	ma+ić,do+ić,lis+ić,żul+ić,hejc+ić
@@ -167,7 +167,7 @@ liwy	derivational	liwy	3	3	3	0	0	0	3	N:2,V:1	J:3	J:3	9.33	0	0	0	-	kokot+liwy,skw
 m	derivational,derivational_clipped	m,mo	51	7	7	51	0	0	7	U:5,V:1	U:5,N:1	N:51	8.88	7	144	1	stem,ending,clitic	pis+m+a,pis+m+o,pis+m,pis+m+em,monstru+m
 mierz	derivational	mierz	11	1	1	11	0	0	1	N:1	N:1	N:11	13.73	1	1	0	stem	światło+mierz,światło+mierz+a,światło+mierz+e,światło+mierz+u,światło+mierz+y
 mrat	derivational	mrat	9	1	1	9	0	0	1	-	-	N:9	7.89	0	0	0	-	ga+mrat,ga+mrat+a,ga+mrat+y,ga+mrat+em,ga+mrat+om
-n	derivational,derivational_clipped	na,ni,nia,nie,ność,ny,nąć	28299	1177	1177	28218	79	157	1053	N:699,V:314,U:223,J:47,R:7	J:668,U:222,N:173,V:164,R:2	J:13830,V:12636,N:2327,R:83	10.95	2304	9530	1	stem	woj+n+y,ostat+n+ich,kolej+n+e,kolej+n+y,ostat+n+i
+n	derivational,derivational_clipped	na,ni,nia,nie,ność,ny,nąć	28299	1177	1177	28218	79	163	1052	N:699,V:314,U:223,J:47,R:7	J:668,U:222,N:173,V:164,R:2	J:13830,V:12636,N:2327,R:83	10.95	2304	9530	1	stem	woj+n+y,ostat+n+ich,kolej+n+e,kolej+n+y,ostat+n+i
 na	derivational	na	4	4	4	0	0	0	4	N:4	N:4	N:4	8.25	0	0	1	prefix	juno+na,zuch+na,gracjan+na,siergiejew+na
 naśc	derivational_clipped	naście	6	2	2	6	0	0	2	N:2	N:2	N:6	13.00	1	85	0	stem	kilka+naśc+ie,parę+naśc+ie,kilka+naśc+ioro,kilka+naśc+iorga,kilka+naśc+iorgu
 ni	derivational	ni	2	2	2	0	0	0	2	N:2	J:2	J:2	8.50	0	0	1	prefix,stem	wyrch+ni,burgrabi+ni
@@ -205,7 +205,7 @@ osz	derivational	osz	199	21	21	196	0	0	21	N:11,J:10,U:1	N:21,U:1	N:199	8.65	6	12
 osław	derivational	osław	2	2	2	0	0	0	2	-	-	-	10.00	0	0	0	stem	kwiat+osław,kwiet+osław
 ot	derivational,derivational_clipped	ot,ota	416	46	46	416	0	0	45	J:26,N:14,V:6,U:3	N:44,U:3	N:416	8.07	49	165	1	stem	w+spóln+ot+y,głup+ot+a,głup+ot+y,w+spóln+ot+a,cn+ot+y
 ota	derivational	ota	4	4	4	0	0	0	4	J:2,N:1,V:1	N:4	N:4	7.50	0	0	0	-	epir+ota,such+ota,czyst+ota,krzip+ota
-ow	derivational,derivational_clipped	owa,owanie,ować,owie,owiec,owo,owość,owy	150407	6813	6813	150380	20	2273	5948	N:5209,U:1707,J:30,V:23,R:8	J:3995,U:1706,V:1208,N:40,R:4	V:90739,J:59360,N:959,R:24	12.04	4119	10819	1	stem	świat+ow+ej,prób+ow+ał,państw+ow+ej,państw+ow+ych,finans+ow+ych
+ow	derivational,derivational_clipped	owa,owanie,ować,owie,owiec,owo,owość,owy	150407	6813	6813	150380	20	2295	5944	N:5209,U:1710,J:30,V:23,R:8	J:3995,U:1709,V:1208,N:40,R:4	V:90739,J:59360,N:959,R:24	12.04	4119	10819	1	stem	świat+ow+ej,prób+ow+ał,państw+ow+ej,państw+ow+ych,finans+ow+ych
 owa	derivational	owa	460	460	460	0	0	1	460	N:460	N:460	N:460	10.37	5	3	1	-	singer+owa,radziwiłł+owa,romanowicz+owa,woźniak+owa,florczak+owa
 owat	derivational_clipped	owaty	3472	334	334	3472	0	22	334	N:294,U:40,J:1	J:295,U:40	J:3472	11.58	18	23	0	-	szpak+owat+y,por+owat+y,chrop+owat+ym,haczyk+owat+ym,łuk+owat+y
 owaty	derivational	owaty	56	56	56	0	0	1	56	N:56	J:56	J:56	10.80	0	0	0	-	byk+owaty,goj+owaty,kuc+owaty,luj+owaty,suk+owaty
@@ -223,11 +223,11 @@ ownia	derivational	ownia	7	7	7	0	0	0	7	N:7	N:7	N:7	10.71	0	0	1	-	sod+ownia,cwel+
 ownik	derivational	ownik	305	38	38	297	0	0	38	N:33,U:5	N:33,U:5	N:305	11.11	4	33	0	-	pułk+ownik,pułk+ownik+a,pułk+ownik+u,pułk+ownik+iem,cum+ownik
 owsk	derivational_clipped	owski	2869	240	240	2869	0	0	240	N:137,U:103	J:137,U:103	J:2869	12.94	103	200	0	-	żyd+owsk+iej,żyd+owsk+ich,żyd+owsk+ie,żyd+owsk+iego,żak+owsk+i
 owski	derivational	owski	18	18	18	0	0	1	18	N:18	J:18	J:18	13.44	0	0	0	-	geek+owski,grand+owski,skejt+owski,delfin+owski,papist+owski
-owy	derivational	owy	1018	1018	1018	0	0	10	1016	N:1016,J:2	J:1015,N:3	J:1014,N:3,proper:1	9.84	7	0	0	-	filip+owy,wanad+owy,gąsior+owy,poster+owy,syrenk+owy
+owy	derivational	owy	1018	1018	1018	0	0	11	1016	N:1016,J:2	J:1015,N:3	J:1014,N:3,proper:1	9.84	7	0	0	-	filip+owy,wanad+owy,gąsior+owy,poster+owy,syrenk+owy
 oł	derivational	oł	27	3	3	27	0	0	3	U:1,V:1	N:1,U:1	N:27	9.89	3	4	0	-	kwicz+oł,kwicz+oł+y,dzięci+oł+a,dzięci+oł,kwicz+oł+a
 oń	derivational	oń	13	12	12	8	0	0	12	N:6,J:5,U:1	N:11,U:1	N:13	6.69	0	0	0	-	tur+oń,łys+oń,bieg+oń,chud+oń,srog+oń
 oś	derivational	oś	1	1	1	1	0	0	1	N:1	N:1	N:1	6.00	0	0	1	stem	żonk+oś
-ość	derivational	ość	3334	3334	3334	3050	0	27	3222	J:3267,U:217,N:27,V:1	N:3280,U:217	N:3334	11.93	472	2883	1	stem	większ+ość,możliw+ość,mił+ość,wart+ość,solidarn+ość
+ość	derivational	ość	3334	3334	3334	3050	0	29	3221	J:3267,U:218,N:27,V:1	N:3280,U:218	N:3334	11.93	472	2883	1	stem	większ+ość,możliw+ość,mił+ość,wart+ość,solidarn+ość
 pcj	derivational_clipped	pcja	9	1	1	9	0	0	1	-	-	N:9	10.56	1	2	0	-	reasum+pcj+ę,reasum+pcj+a,reasum+pcj+e,reasum+pcj+i,reasum+pcj+o
 pis	derivational	pis	10	1	1	10	0	0	1	J:1,R:1	N:1	N:10	10.90	1	2	1	stem	brudno+pis+u,brudno+pis,brudno+pis+y,brudno+pis+em,brudno+pis+ie
 podobn	derivational_clipped	podobny	12	1	1	12	0	0	1	U:1	U:1	J:12	13.83	0	0	0	stem	drewno+podobn+a,drewno+podobn+e,drewno+podobn+i,drewno+podobn+o,drewno+podobn+y
@@ -286,7 +286,7 @@ ycj	derivational_clipped	ycja	27	3	3	27	0	0	3	-	-	N:27	10.89	10	136	0	-	inwest+y
 ycyn	derivational_clipped	ycyna	10	1	1	10	0	0	1	-	-	N:10	8.50	5	34	0	-	med+ycyn+y,med+ycyn+ie,med+ycyn+a,med+ycyn+ę,med+ycyn+ą
 yczk	derivational_clipped	yczka	72	9	9	72	0	0	9	N:9	N:9	N:72	9.74	5	5	0	-	róż+yczk+ą,róż+yczk+ę,dusz+yczk+i,wież+yczk+a,wież+yczk+ą
 yczka	derivational	yczka	1	1	1	0	0	0	1	N:1	N:1	N:1	12.00	0	0	0	-	pediatr+yczka
-yczn	derivational,derivational_clipped	ycznie,yczność,yczny	5036	397	397	4953	81	268	370	N:342,U:54,J:5,V:1	J:343,U:54,N:2,R:2	J:4951,R:83,N:2	14.25	325	966	0	-	demokrat+yczn+ej,aut+o+mat+yczn+ie,med+yczn+ej,fiz+yczn+ej,med+yczn+ych
+yczn	derivational,derivational_clipped	ycznie,yczność,yczny	5036	397	397	4953	81	292	368	N:342,U:54,J:5,V:1	J:343,U:54,N:2,R:2	J:4951,R:83,N:2	14.25	325	966	0	-	demokrat+yczn+ej,aut+o+mat+yczn+ie,med+yczn+ej,fiz+yczn+ej,med+yczn+ych
 yczny	derivational	yczny	43	43	43	0	0	1	43	N:43	J:43	J:43	14.35	0	0	0	-	aur+yczny,gamet+yczny,barist+yczny,geofit+yczny,cenobit+yczny
 yk	derivational	yk	1358	156	156	1347	0	6	156	N:107,U:41,V:9	N:115,U:41	N:1358	10.18	100	451	0	-	jęz+yk+a,jęz+yk,jęz+yk+u,jęz+yk+iem,jęz+yk+ów
 yn	derivational_clipped	yna,yni,yny	568	61	61	568	0	0	59	N:29,U:19,J:7,V:6	N:42,U:19	N:568	10.59	25	55	0	ending	zwierz+yn+y,wyż+yn+ie,kończ+yn,kończ+yn+y,mistrz+yn+i
@@ -300,7 +300,7 @@ ysz	derivational	ysz	21	2	2	21	0	0	2	J:1,V:1	N:2	N:21	9.14	6	24	0	ending	przyb+y
 yt	derivational_clipped	yty	11	1	1	11	0	0	1	V:1	J:1	J:11	8.91	6	16	0	-	należ+yt+ej,należ+yt+y,należ+yt+ą,należ+yt+ym,należ+yt+ego
 yw	derivational_clipped	ywać,ywo,ywy	14477	201	201	14477	0	0	190	V:200,U:16,N:1	V:197,U:16,N:3,J:1	V:14416,J:34,N:27	13.93	451	1123	0	-	wykon+yw+ania,wykon+yw+ać,przekon+yw+ał,po+kaz+yw+ał,rozwiąz+yw+ania
 ywać	derivational	ywać	1	1	1	0	0	0	1	V:1	V:1	V:1	11.00	0	0	0	-	podrept+ywać
-yzm	derivational	yzm	1861	197	197	1849	0	51	192	N:97,U:40	N:97,U:40	N:1859	11.71	64	108	0	-	patriot+yzm,patriot+yzm+u,terror+yzm,terror+yzm+em,fasz+yzm+u
+yzm	derivational	yzm	1851	196	196	1839	0	51	191	N:97,U:40	N:97,U:40	N:1849	11.68	64	108	0	-	patriot+yzm,patriot+yzm+u,terror+yzm,terror+yzm+em,fasz+yzm+u
 yzn	derivational_clipped	yzna	36	4	4	36	0	0	4	J:3,N:2	N:4	N:36	10.69	2	2	0	-	dzicz+yzn+y,starsz+yzn+a,dzicz+yzn,dzicz+yzn+a,dzicz+yzn+o
 yć	derivational	yć	8	8	8	0	0	0	8	N:2	V:2	V:2	8.00	0	0	0	ending	ploż+yć,korcz+yć,omurz+yć,pszcz+yć,ubacz+yć
 z	derivational,derivational_clipped	z,ze,zeć,zić,zyć	2067	191	191	2052	0	20	189	N:85,V:1	N:85,V:1	N:1848,V:206	10.32	197	1017	1	prefix,stem,ending	żołnier+z+y,fundus+z+u,sekretar+z,fundus+z,fundus+z+y

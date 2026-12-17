@@ -112,9 +112,9 @@ tables:
   derivations:
     path: derivations.tsv
     storage: local
-    rows: 72910
-    bytes: 3602208
-    sha256: 2fd4c20d86d4abdedc2d32da2b7fe7467c087b091b383a69150fc5075b47841f
+    rows: 73027
+    bytes: 3608213
+    sha256: 144794b7e59cfa5d127af755766c5ccdd79cf3c53c58b46c0241ba01d8db3bf6
     columns:
     - word
     - base_lemma
@@ -135,9 +135,9 @@ tables:
       - source_pos
       - target_pos
       - sources
-      rows: 3666
-      bytes: 181306
-      sha256: c72d1f797c103551b44f028de5a81e5abd16c3c44fad234abeeab31887409319
+      rows: 3670
+      bytes: 181512
+      sha256: d66fc9b699d39e489ae13d01d5cbdf6ecd87d7ae7a6d43185d27ecf448201977
   ambiguous:
     path: ambiguous.tsv
     storage: local
@@ -340,18 +340,18 @@ deferred:
   - name: polish_wfn
     description: Polish WFN links without a usable known affix, set aside for later
       review.
-    deferred_count: 140640
+    deferred_count: 140523
     by_reason:
       lemma_not_in_stage01: 703
       morphynet_priority: 566
       negation: 75795
       no_concatenation: 59024
-      unknown_affix: 4552
+      unknown_affix: 4435
     path: deferred/polish_wfn.tsv
     storage: local
-    rows: 140640
-    bytes: 5614517
-    sha256: 8aabec99b417642b31cb219f55dd7a94c2768a15c18e91048a2331d80518cc21
+    rows: 140523
+    bytes: 5610065
+    sha256: b13e16dcd0b7a263955b613cdf7c0c770975b00d4235d26e5c661137e8d7d2d5
     columns:
     - word
     - base_lemma
@@ -359,8 +359,8 @@ deferred:
     sample_file:
       path: deferred/sample_polish_wfn.tsv
       storage: git
-      rows: 1421
-      sha256: 95c81245f98a5c810ef9957f1bf7413bf0aed0f36d947d2c513d0d6b97f0b544
+      rows: 1419
+      sha256: 2af1ce8234df6a3828d8d335b57bdefef00e2ec688d721b5db80011d3365fa77
 linguistic:
   rules:
   - name: conflicting_morphemes

@@ -115,12 +115,12 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
         )
 
     (sources_dir / "wiktionary_prefixes").mkdir(parents=True)
-    (sources_dir / "wiktionary_prefixes" / "prefixes.txt").write_text(
-        "arcy\n", encoding="utf-8"
+    (sources_dir / "wiktionary_prefixes" / "prefixes.tsv").write_text(
+        "prefix\narcy\n", encoding="utf-8"
     )
 
     for source_id, names, storage in (
-        ("wiktionary_prefixes", ["prefixes.txt"], "git"),
+        ("wiktionary_prefixes", ["prefixes.tsv"], "git"),
         ("polish_wfn", ["polish-wfn-0.5.zip"], "external"),
         ("morphynet", ["pol.derivational.v1.tsv"], "git"),
         ("unisegments_metamorphosis", ["pol-Metamorphosis.useg"], "git"),

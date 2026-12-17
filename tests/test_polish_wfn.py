@@ -32,10 +32,10 @@ def _sources(root: Path) -> None:
     prefixes.mkdir(parents=True)
     (prefixes / "SOURCE.yaml").write_text(
         "id: wiktionary_prefixes\nname: Prefixes\nfiles:\n"
-        f"  - path: prefixes.txt\n    sha256: '{'0' * 64}'\n",
+        f"  - path: prefixes.tsv\n    sha256: '{'0' * 64}'\n",
         encoding="utf-8",
     )
-    (prefixes / "prefixes.txt").write_text("arcy\n", encoding="utf-8")
+    (prefixes / "prefixes.tsv").write_text("prefix\narcy\n", encoding="utf-8")
     source = root / "polish_wfn"
     source.mkdir(parents=True)
     (source / "SOURCE.yaml").write_text(

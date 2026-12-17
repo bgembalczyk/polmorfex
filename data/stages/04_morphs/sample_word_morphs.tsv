@@ -1939,7 +1939,7 @@ prasolów	prasol	prasol+ów	stem+ending	2	03c_proper_inflection	0	proper	polimor
 prawdziwi	prawdziwy	prawdziw+i	stem+ending	2	03c_inflection	0	J	nkjp1m,polimorf,sgjp	7	adj:pl:nom.voc:m1:pos|adj:pl:nom:m1:pos
 prawiłbym	prawić	praw+ił+by+m	stem+ending+clitic+clitic	4	03c_inflection	0	V	polimorf,sgjp	0	cond:sg:m1.m2.m3:pri:imperf
 prawnopaństwowa	prawnopaństwowy	prawnopaństwow+a	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adj:sg:nom.voc:f:pos
-prawowitszymi	prawowity	prawowit+szymi	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adj:pl:inst:m1.m2.m3.f.n:com
+prawowitszymi	prawowity	praw+o+wit+szymi	stem+interfix+stem+ending	4	03c_propagated_compound	0	J	polimorf,sgjp	0	adj:pl:inst:m1.m2.m3.f.n:com
 preliminaryjność	preliminaryjność	preliminaryjność	stem	1	03c_inflection	1	N	polimorf,sgjp	0	subst:sg:acc:f|subst:sg:nom:f
 prezbiteriańskiemu	prezbiteriański	prezbiteriańsk+iemu	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adj:sg:dat:m1.m2.m3.n:pos
 probabilistyczne	probabilistyczny	probabilistyczn+e	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adj:pl:acc:m2.m3.f.n:pos|adj:pl:nom.voc:m2.m3.f.n:pos|adj:sg:acc:n:pos|adj:sg:nom.voc:n:pos

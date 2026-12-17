@@ -1,27 +1,48 @@
 id: wiktionary_prefixes
-name: English Wiktionary - Category Polish prefixes
+name: Polish prefixes from English and Polish Wiktionary
 language: pl
 iso639_3: pol
 upstream:
-  page: https://en.wiktionary.org/wiki/Category:Polish_prefixes
-  api: >-
-    https://en.wiktionary.org/w/api.php?action=query&list=categorymembers&cmtitle=Category:Polish_prefixes&cmlimit=500
+  en_category: https://en.wiktionary.org/wiki/Category:Polish_prefixes
+  pl_category: >-
+    https://pl.wiktionary.org/wiki/Kategoria:J%C4%99zyk_polski_-_przedrostki
   imported_at: "2026-12-17"
 license:
   spdx: CC-BY-SA-4.0
   url: https://creativecommons.org/licenses/by-sa/4.0/
 citation:
-  authors: English Wiktionary contributors
+  authors: English and Polish Wiktionary contributors
 files:
-  - path: prefixes.txt
-    sha256: 6432380b60b3f380811aa2684de14f552b824522c0d5c643c051dc51c236d700
-    bytes: 1580
-    rows: 293
+  - path: prefixes.tsv
+    sha256: dbe1df14c175366c415fc0a7c1b137d3ba19cc2b922fc9437cfb6b4db93f1ada
+    bytes: 49304
+    rows: 317
     kind: prefix_list
-    format: txt
+    format: tsv
     encoding: utf-8
+    has_header: true
+    columns:
+      - prefix
+      - variants
+      - meaning_en
+      - meaning_pl
+      - source_languages
+      - etymology_pl
+      - examples
+      - sources
+      - revid_en
+      - revid_pl
 notes:
   - >-
-    Titles of the category's pages, lowercased, without the trailing
-    hyphen, sorted. Used only as extra known prefixes for Polish WFN
-    links.
+    Extracted from the wikitext of the category members (MediaWiki API);
+    templates are simplified to plain text. revid_en and revid_pl name
+    the page revisions used. "-" marks an empty cell.
+  - >-
+    source_languages are the en.wiktionary language codes; etymology_pl
+    is the pl.wiktionary text.
+  - >-
+    examples are words from the usage examples that start with the
+    prefix or one of its variants.
+  - >-
+    The pipeline uses only the prefix column, as extra known prefixes for
+    Polish WFN links.

@@ -40,6 +40,7 @@ algorytmiczny	algorytm	iczny	suffix	N	J	morphynet,polish_wfn
 allantoinowy	allantoina	owy	suffix	N	J	morphynet
 allochtonizm	allochton	izm	suffix	U	U	polish_wfn
 alternacyjny	alternacja	ny	suffix	N	J	morphynet,polish_wfn
+alterować	terować	al	prefix	U	U	polish_wfn
 aluminiować	aluminium	ować	suffix	N	V	morphynet,polish_wfn
 ambarasować	ambaras	ować	suffix	N	V	morphynet,polish_wfn
 ambasadorka	ambasador	ka	suffix	N	N	morphynet,polish_wfn
@@ -2874,6 +2875,7 @@ trylionowy	trylion	owy	suffix	N	J	morphynet
 trzeciorzędowy	trzeciorzęd	owy	suffix	N	J	morphynet,polish_wfn
 trzmielec	trzmiel	ec	suffix	N	N	morphynet
 trzydziestopięciolatka	trzydziestopięciolatek	ka	suffix	N	N	morphynet
+trzygroszówka	groszówka	trzy	prefix	U	U	polish_wfn
 trójgłoska	trójgłos	ka	suffix	U	U	polish_wfn
 trójosiowy	osiowy	trój	prefix	U	U	polish_wfn
 trójpasmówka	trójpasmowy	ka	suffix	J	N	morphynet
@@ -3093,6 +3095,8 @@ wpisywać	wpisać	ywać	suffix	V	V	morphynet
 wpompować	pompować	w	prefix	U	U	polish_wfn
 wprasowanie	prasowanie	w	prefix	N	N	morphynet
 wprawnie	wprawny	ie	suffix	J	R	morphynet,polish_wfn
+wpółchłopski	chłopski	wpół	prefix	U	U	polish_wfn
+wpółposępny	posępny	wpół	prefix	U	U	polish_wfn
 wpółprzymknięty	półprzymknięty	w	prefix	U	U	polish_wfn
 wpółżywy	półżywy	w	prefix	U	U	polish_wfn
 wrażliwy	wrazić	liwy	suffix	V	J	morphynet

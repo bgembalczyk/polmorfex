@@ -2,7 +2,7 @@
 
 The network names no affix, so a link is used only when one word is
 the other plus a prefix or suffix that MorphyNet already knows, or a
-prefix listed by English Wiktionary.
+prefix listed by the English or Polish Wiktionary.
 MorphyNet annotations always win. Everything else is deferred.
 """
 
@@ -12,7 +12,7 @@ from collections import Counter
 from contextlib import ExitStack
 from typing import TYPE_CHECKING
 
-from polmorfex.core.io import SampledTsvWriter
+from polmorfex.core.io import SampledTsvWriter, read_column_set
 from polmorfex.core.morphology import Pair, is_word
 from polmorfex.core.readers import declared_files
 from polmorfex.core.sampling import in_pair_sample
@@ -37,9 +37,8 @@ type Derivations = dict[Pair, tuple[int, set[DerivMeta]]]
 def _read_prefixes(sources_dir: Path) -> set[tuple[str, str]]:
     """Return the Wiktionary prefixes as ``(affix, affix_type)``."""
     manifest = load_manifest(sources_dir / _PREFIX_SOURCE / "SOURCE.yaml")
-    (path,) = declared_files(manifest, sources_dir, ".txt")
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return {(line, "prefix") for line in lines if line}
+    (path,) = declared_files(manifest, sources_dir, ".tsv")
+    return {(name, "prefix") for name in read_column_set(path, "prefix")}
 
 
 def _read_links(path: Path) -> Iterator[Pair]:
