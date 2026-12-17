@@ -1,9 +1,10 @@
 stage: 01_words
 stats:
-  total_words: 5395863
+  total_words: 5396471
   words_listed_as_lemma: 413879
   total_removed_unique: 56
   per_source:
+    ban_pl_vulgarisms: 6482
     korba: 104503
     morphynet: 74486
     nkjp1m: 143772
@@ -12,10 +13,11 @@ stats:
     sgjp: 4935147
     unisegments_metamorphosis: 295
   only_in_source:
+    ban_pl_vulgarisms: 608
     korba: 20380
-    morphynet: 8371
+    morphynet: 8367
     nkjp1m: 10911
-    polimorf: 414642
+    polimorf: 414430
     polish_wfn: 577
     sgjp: 1380
     unisegments_metamorphosis: 3
@@ -60,8 +62,8 @@ tables:
     path: sample_words.tsv
     storage: git
     rows: 1843
-    bytes: 175886
-    sha256: 668e642bb49fdd066fd843a6424d04d6f86babd0dd63ef1a33c58f35beac50e2
+    bytes: 175958
+    sha256: e48b4942450bb13b9e32410097494e783f4e02bc6f791726b73281cb7d7c8d2c
     columns:
     - word
     - sources

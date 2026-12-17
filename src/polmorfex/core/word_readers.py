@@ -19,7 +19,7 @@ from polmorfex.core.readers import (
     parse_tab,
 )
 from polmorfex.core.source_flags import LEMMA_SOURCES, SourceFlag
-from polmorfex.sources import find_manifest
+from polmorfex.sources import find_manifest, resolve_file_path
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
@@ -134,6 +134,39 @@ def _wfn(path: Path) -> Iterator[Entry]:
                 yield Entry(parts[1])
 
 
+def _vulgarisms(paths: tuple[Path, ...]) -> Iterator[Entry]:
+    for line in _text_lines(paths[0]):
+        yield Entry(line.strip(), qualifiers="wulg.")
+
+
+def _text_lines(path: Path) -> Iterator[str]:
+    with path.open(encoding="utf-8") as handle:
+        yield from handle
+
+
+# Sources read only for the word list: the manifest files to read and
+# their reader. A source without a manifest is left out.
+_OTHER_SOURCES: dict[
+    str, tuple[tuple[str, ...], Callable[[tuple[Path, ...]], Iterator[Entry]]]
+] = {
+    "ban_pl_vulgarisms": (("polish_vulgarisms.txt",), _vulgarisms),
+}
+
+
+def _other_inputs(
+    sources_dir: Path, downloads_dir: Path
+) -> Iterator[tuple[str, Reader]]:
+    for source_id, (names, reader) in _OTHER_SOURCES.items():
+        if not any(sources_dir.glob(f"*/{source_id}/SOURCE.yaml")):
+            continue
+        manifest = find_manifest(sources_dir, source_id)
+        paths = {
+            item.path: resolve_file_path(manifest, item, downloads_dir)
+            for item in manifest.files
+        }
+        yield source_id, partial(reader, tuple(paths[name] for name in names))
+
+
 def word_inputs(
     sources_dir: Path, downloads_dir: Path, workers: int
 ) -> list[tuple[str, Reader]]:
@@ -148,4 +181,5 @@ def word_inputs(
     manifest = find_manifest(sources_dir, wfn)
     (path,) = declared_files(manifest, downloads_dir, ".zip")
     inputs.append((wfn, partial(_wfn, path)))
+    inputs.extend(_other_inputs(sources_dir, downloads_dir))
     return inputs

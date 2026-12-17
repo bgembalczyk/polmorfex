@@ -523,7 +523,7 @@ namarzającym	polimorf,sgjp	-	namarzać	pact:pl:dat:m1.m2.m3.f.n:imperf:aff|pact
 namiotłaś	polimorf,sgjp	-	namieść	praet:sg:f:sec:perf	-	-	-	-	lower	-
 namiętnicę	polimorf,sgjp	-	namiętnica	subst:sg:acc:f	-	-	-	-	lower	-
 namotaliśmy	polimorf,sgjp	-	namotać	praet:pl:m1:pri:perf	-	-	-	-	lower	-
-napierdalało	polimorf,sgjp	-	napierdalać	praet:sg:n:imperf|praet:sg:n:ter:imperf	-	wulg.	-	-	lower	-
+napierdalało	ban_pl_vulgarisms,polimorf,sgjp	-	napierdalać	praet:sg:n:imperf|praet:sg:n:ter:imperf	-	wulg.	-	-	lower	-
 naplotą	polimorf,sgjp	-	napleść	fin:pl:ter:perf	-	-	-	-	lower	-
 napoczynanie	polimorf,sgjp	-	napoczynać	ger:sg:nom.acc:n:imperf:aff	-	-	-	-	lower	-
 napotnieniom	polimorf,sgjp	-	napotnieć	ger:pl:dat:n:perf:aff	-	-	-	-	lower	-
@@ -1032,7 +1032,7 @@ olśnąłem	polimorf,sgjp	-	olśnąć	praet:sg:m1.m2.m3:pri:perf	-	daw.	-	-	lowe
 omieczyńska	polimorf,sgjp	polimorf,sgjp	omieczyńska	subst:sg:nom:f|subst:sg:voc:f	nazwisko	-	-	-	title	-
 opadzinowy	polimorf,sgjp	polimorf,sgjp	opadzinowy	adj:sg:acc:m3:pos|adj:sg:nom.voc:m1.m2.m3:pos	-	-	-	-	lower	-
 opasując	polimorf,sgjp	-	opasywać	pcon:imperf	-	-	-	-	lower	-
-opierdala	polimorf,sgjp	-	opierdalać	fin:sg:ter:imperf	-	wulg.	-	-	lower	-
+opierdala	ban_pl_vulgarisms,polimorf,sgjp	-	opierdalać	fin:sg:ter:imperf	-	wulg.	-	-	lower	-
 opisach	nkjp1m,polimorf,sgjp	-	opis	subst:pl:loc:m3	-	-	-	-	lower	nkjp1m=2
 opięłaby	polimorf,sgjp	-	opiąć	cond:sg:f:ter:perf	-	-	-	-	lower	-
 opornicą	polimorf,sgjp	-	opornica	subst:sg:inst:f	-	-	-	-	lower	-
@@ -1263,7 +1263,7 @@ przynajmujące	polimorf,sgjp	-	przynajmować	pact:pl:nom.acc.voc:m2.m3.f.n:imper
 przynudzić	polimorf,sgjp	polimorf,sgjp	przynudzić	inf:perf	-	-	-	-	lower	-
 przyoczko	morphynet,polimorf,sgjp	morphynet,polimorf,sgjp	przyoczko	subst:sg:nom.acc.voc:n:ncol	-	-	-	przy:prefix	lower	-
 przypadująca	polimorf,sgjp	-	przypadywać	pact:sg:nom.voc:f:imperf:aff	-	-	-	-	lower	-
-przypierdoliłybyście	polimorf,sgjp	-	przypierdolić	cond:pl:m2.m3.f.n:sec:perf	-	wulg.	-	-	lower	-
+przypierdoliłybyście	ban_pl_vulgarisms,polimorf,sgjp	-	przypierdolić	cond:pl:m2.m3.f.n:sec:perf	-	wulg.	-	-	lower	-
 przypierdzieliłybyśmy	polimorf,sgjp	-	przypierdzielić	cond:pl:m2.m3.f.n:pri:perf	-	euf.	-	-	lower	-
 przyplątującą	polimorf,sgjp	-	przyplątywać	pact:sg:acc.inst:f:imperf:aff	-	-	-	-	lower	-
 przyprasowaliby	polimorf,sgjp	-	przyprasować	cond:pl:m1:ter:perf	-	-	-	-	lower	-
@@ -1652,7 +1652,7 @@ wyparskiwałyby	polimorf,sgjp	-	wyparskiwać	cond:pl:m2.m3.f.n:ter:imperf	-	-	-	
 wypasających	polimorf,sgjp	-	wypasać	pact:pl:acc:m1:imperf:aff|pact:pl:gen.loc:m1.m2.m3.f.n:imperf:aff	-	-	-	-	lower	-
 wypasywanej	polimorf,sgjp	-	wypasywać	ppas:sg:gen.dat.loc:f:imperf:aff	-	rzad.	-	-	lower	-
 wypestkujesz	polimorf,sgjp	-	wypestkować	fin:sg:sec:perf	-	-	-	-	lower	-
-wypierdolonych	polimorf,sgjp	-	wypierdolić	ppas:pl:acc:m1:perf:aff|ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff	-	wulg.	-	-	lower	-
+wypierdolonych	ban_pl_vulgarisms,polimorf,sgjp	-	wypierdolić	ppas:pl:acc:m1:perf:aff|ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff	-	wulg.	-	-	lower	-
 wyposadzkuj	polimorf,sgjp	-	wyposadzkować	impt:sg:sec:perf	-	daw.	-	-	lower	-
 wypożyczonemu	polimorf,sgjp	-	wypożyczyć	ppas:sg:dat:m1.m2.m3.n:perf:aff	-	-	-	-	lower	-
 wypłomieniałabym	polimorf,sgjp	-	wypłomieniać	cond:sg:f:pri:imperf	-	poet.	-	-	lower	-
