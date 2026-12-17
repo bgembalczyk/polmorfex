@@ -12,9 +12,11 @@ haseł lub etykiety pozalingwistyczne, np. sentyment). Podkatalog źródła zawi
 - `SOURCE.yaml` — metadane pochodzenia (repozytorium/URL, przypięty commit lub
   wersja, data importu, licencja, cytowanie, suma kontrolna lub adres listy
   sum, schemat pliku i uwagi),
-- oryginalne pliki ze źródła (`storage: git`, domyślne) zapisane w repozytorium
-  bez modyfikacji — albo oznaczenie `storage: external` dla dużych słowników
-  pobieranych lokalnie do ignorowanego katalogu `data/downloads/<grupa>/<id>/`.
+- pliki zapisane w repozytorium (`storage: git`, domyślne) albo dane spoza
+  Gita w `data/downloads/<grupa>/<id>/`. `storage: external` oznacza plik
+  pobierany z URL. `storage: local` oznacza lokalnie przygotowany zbiór,
+  np. plik złożony z wielu stron HTML. `fetch` sprawdza jego sumę, gdy plik
+  jest dostępny. `verify` zgłasza brak zadeklarowanego pliku.
 
 ## Pobieranie i weryfikacja źródeł
 
@@ -113,3 +115,4 @@ polecenie.
 | `psychatog_mtg_slang` | [Psychatog.pl](https://psychatog.pl/jak-zaczac/slownik-slangu-magicowego/) | external (`data/downloads/texts/psychatog_mtg_slang/`) | Słownik slangu magicowego ze strony, czytany jako tekst | `page.json` | brak otwartej licencji | [`texts/psychatog_mtg_slang/SOURCE.yaml`](texts/psychatog_mtg_slang/SOURCE.yaml) |
 | `zabawa_english_loans` | [M. Zabawa, *English Lexical Loans in Informal Polish of Computer Users*](https://doi.org/10.31261/PN.4301) (2025) | git (`loans.tsv`), external (`data/downloads/lexical/zabawa_english_loans/`) | 548 zapożyczeń z angielskiego: polski zapis, angielski wzór, liczba wystąpień | `loans.tsv`, `book.pdf` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [`lexical/zabawa_english_loans/SOURCE.yaml`](lexical/zabawa_english_loans/SOURCE.yaml) |
 | `it_english_borrowings` | [English > Polish borrowings in IT](https://github.com/krzwierz79/IT_english_borrowings) | git (`borrowings.tsv`, `LICENSE.txt`), external (`data/downloads/lexical/it_english_borrowings/`) | 150 angielskich terminów IT, ich spolszczenia i polskie odpowiedniki | `borrowings.tsv`, `upstream-readme.txt` | [GNU GPL v3](https://www.gnu.org/licenses/gpl-3.0.html) | [`lexical/it_english_borrowings/SOURCE.yaml`](lexical/it_english_borrowings/SOURCE.yaml) |
+| `slangu_pl` | [Slangu.pl](https://www.slangu.pl/) | local (`data/downloads/texts/slangu_pl/`) | 392 hasła slangu z definicjami, przykładami i tagami, stan z 2026-12-17 | `entries.jsonl` | brak deklaracji (`NOASSERTION`) | [`texts/slangu_pl/SOURCE.yaml`](texts/slangu_pl/SOURCE.yaml) |

@@ -16,7 +16,7 @@ import yaml
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-type StorageMode = Literal["git", "external"]
+type StorageMode = Literal["git", "external", "local"]
 
 _CHUNK_SIZE = 1024 * 1024
 _TIMEOUT_SECONDS = 60
@@ -86,7 +86,7 @@ def _parse_file_entry(raw: object, ctx: str) -> SourceFile:
     entry = cast("dict[object, object]", raw)
     path = _require_str(entry, "path", ctx)
     raw_storage = entry.get("storage", "git")
-    if raw_storage not in ("git", "external"):
+    if raw_storage not in ("git", "external", "local"):
         msg = f"Unsupported storage '{raw_storage}' for '{path}' in {ctx}"
         raise SourceError(msg)
     storage: StorageMode = raw_storage
@@ -187,7 +187,7 @@ def resolve_file_path(
     """Return the local filesystem path for a declared source file."""
     base = (
         downloads_dir / manifest.directory.parent.name / manifest.source_id
-        if item.storage == "external"
+        if item.storage != "git"
         else manifest.directory
     )
     resolved_base = base.resolve()
@@ -321,6 +321,7 @@ class SyncStatus(StrEnum):
     OK = "ok"
     CACHED = "ok (cached)"
     DOWNLOADED = "downloaded"
+    LOCAL_MISSING = "local copy missing"
 
 
 @dataclass(frozen=True, slots=True)
@@ -355,6 +356,8 @@ def sync_file(
 ) -> SyncStatus:
     """Verify one file, downloading it first when allowed and needed."""
     target = resolve_file_path(manifest, item, downloads_dir)
+    if item.storage == "local" and not verify_only and not target.exists():
+        return SyncStatus.LOCAL_MISSING
     algorithm = "sha256"
     digest = item.sha256
     if item.sha1sums_url is not None and item.url is not None:

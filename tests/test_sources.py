@@ -107,6 +107,37 @@ def test_sync_sources_downloads_and_caches_external_file(
     assert len(calls) == 1
 
 
+def test_sync_sources_checks_local_snapshot(tmp_path: Path) -> None:
+    """Fetch can continue when a local snapshot is absent."""
+    data = b'{"headword": "siema"}\n'
+    digest = hashlib.sha256(data).hexdigest()
+    sources_dir = tmp_path / "sources"
+    downloads_dir = tmp_path / "downloads"
+    source_dir = sources_dir / "texts" / "demo"
+    source_dir.mkdir(parents=True)
+    (source_dir / "SOURCE.yaml").write_text(
+        "id: demo\nname: Demo\nfiles:\n"
+        "  - path: entries.jsonl\n    storage: local\n"
+        f"    sha256: {digest}\n",
+        encoding="utf-8",
+    )
+    assert list(sync_sources(sources_dir, downloads_dir)) == [
+        SyncResult("demo", "entries.jsonl", SyncStatus.LOCAL_MISSING)
+    ]
+    with pytest.raises(SourceError, match="Missing source file"):
+        list(sync_sources(sources_dir, downloads_dir, verify_only=True))
+
+    target = downloads_dir / "texts" / "demo" / "entries.jsonl"
+    target.parent.mkdir(parents=True)
+    target.write_bytes(data)
+    expected = [SyncResult("demo", "entries.jsonl", SyncStatus.OK)]
+    assert list(sync_sources(sources_dir, downloads_dir)) == expected
+    assert (
+        list(sync_sources(sources_dir, downloads_dir, verify_only=True))
+        == expected
+    )
+
+
 def test_sync_sources_refreshes_latest_dump(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

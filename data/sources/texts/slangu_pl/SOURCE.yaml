@@ -1,0 +1,42 @@
+id: slangu_pl
+name: Słownik Slangu.pl
+language: pl
+iso639_3: pol
+upstream:
+  website: https://www.slangu.pl/
+  captured_at: "2026-12-17"
+license:
+  spdx: NOASSERTION
+  note: The public pages carry the Slangu.pl copyright line.
+citation:
+  authors: Slangu.pl
+  title: Słownik Slangu.pl
+  url: https://www.slangu.pl/
+files:
+  - path: entries.jsonl
+    storage: local
+    sha256: 4fafe45c383bf810e9ada81f4864a3ad0c4188cbbdc14b1fffd4a63879cb0867
+    bytes: 148051
+    kind: dictionary_snapshot
+    format: jsonl
+    encoding: utf-8
+    columns:
+      - id
+      - headword
+      - published_at
+      - definition
+      - examples
+      - tags
+      - meaning_labels
+      - url
+    stats:
+      rows: 392
+      rows_with_examples: 367
+notes:
+  - >-
+    All 392 public entry IDs in the counter at capture time. Entries
+    were found through the alphabet pages, tags, and links between
+    entries with the public profanity filter set to show all.
+  - >-
+    One entry per JSONL row, sorted by ID. Definition and example blocks
+    are plain text. A separate public URL is recorded for each entry.
