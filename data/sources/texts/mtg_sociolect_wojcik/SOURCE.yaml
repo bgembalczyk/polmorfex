@@ -1,0 +1,40 @@
+id: mtg_sociolect_wojcik
+name: Socjolekt polskich graczy Magic the Gathering
+language: pl
+iso639_3: pol
+upstream:
+  website: https://psychatog.pl/jak-zaczac/slownik-slangu-magicowego/
+  imported_at: "2026-12-17"
+license:
+  spdx: NOASSERTION
+  note: >-
+    No licence is stated. Keep the file and anything extracted from it
+    local; do not commit them.
+citation:
+  authors: Armin Wójcik
+  title: >-
+    Socjolekt polskich graczy Magic: the Gathering. Słownik socjolektu
+    związanego z grą Magic: the Gathering
+  type: bachelor's thesis, supervised by dr Piotr Fliciński
+  year: 2015
+  place: Poznań
+files:
+  - path: slownik.pdf
+    storage: external
+    url: >-
+      https://psychatog.pl/wp-content/uploads/2021/02/Slownik-socjolektu-MtG-Armin-Wojcik.pdf
+    sha256: 8c2baade86ae8b03ee78a8ad6fcb3ab636823f97e04e595e990f3be3dc0604b3
+    bytes: 783805
+    kind: dictionary_document
+    format: pdf
+    stats:
+      pages: 44
+notes:
+  - >-
+    Used as plain text: slang entries with definitions and example
+    sentences. About 17 700 words.
+  - >-
+    slownik.txt next to the download was made with
+    pdftotext -enc UTF-8 -nopgbrk slownik.pdf - |
+    sed -E '/^[[:space:]]*[0-9]+[[:space:]]*$/d' > slownik.txt
+    (poppler); fetch does not create it.
