@@ -1,0 +1,56 @@
+id: obserwatorium_uw
+name: Słownik neologizmów polskich Obserwatorium Językowego UW
+language: pl
+iso639_3: pol
+upstream:
+  website: https://obserwatoriumjezykowe.uw.edu.pl/hasla/
+  api: https://obserwatoriumjezykowe.uw.edu.pl/wp-json/wp/v2/entry
+  sitemap: https://obserwatoriumjezykowe.uw.edu.pl/wp-sitemap.xml
+  editorial_guide: https://obserwatoriumjezykowe.uw.edu.pl/zasady-opisu-hasel/
+  captured_at: "2026-12-17"
+license:
+  spdx: NOASSERTION
+  terms: https://obserwatoriumjezykowe.uw.edu.pl/jak-dzialamy/
+  note: Section 7 explains how to cite individual entries.
+citation:
+  authors: Obserwatorium Językowe Uniwersytetu Warszawskiego
+  title: Słownik neologizmów polskich
+  url: https://obserwatoriumjezykowe.uw.edu.pl/hasla/
+files:
+  - path: entries.jsonl
+    storage: local
+    sha256: 4273904bb29360b00dbb508916a80f75919ada8bf0dc4752dead16581543ba2f
+    bytes: 17523134
+    kind: dictionary_snapshot
+    format: jsonl
+    encoding: utf-8
+    columns:
+      - id
+      - headword
+      - url
+      - tags
+      - fields
+      - senses
+    stats:
+      rows: 2901
+      senses: 2576
+      rows_with_definitions: 2338
+      rows_with_multiple_senses: 191
+      rows_with_grammar: 374
+      rows_with_word_formation: 350
+      rows_with_origin: 729
+      headwords_recovered_from_definition: 3
+      rows_retrieved_by_id: 17
+notes:
+  - >-
+    One record per published entry ID, sorted by ID. The complete ID set
+    was verified against the public REST API. Entries with shared or
+    broken permalinks could be retrieved by ID, recorded in lookup_url.
+  - >-
+    Fields retain the editorial labels, text, tags and links, as well
+    as inline HTML where present. Senses retain their order and fields.
+    The two Google shortcuts were omitted. Entry fields preserve the
+    contributor and editor credits provided by the site.
+  - >-
+    Blank headwords recovered from the emphasized word in the definition
+    and confirmed by the upstream slug are marked with headword_source.
