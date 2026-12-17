@@ -44,5 +44,8 @@ notes:
     użycia" heading into definition and examples; without the heading all
     of it is in definition.
   - >-
+    The site counts more words per entry than the text has; two entries
+    compared with their pages differ only by the omitted heading.
+  - >-
     Origin and word formation are described in running prose, not in
     fields. Not used by the pipeline yet.
