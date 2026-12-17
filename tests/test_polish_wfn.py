@@ -26,6 +26,7 @@ _NODES = (
     ("arcydom", "0"),
     ("perdom", "0"),
     ("domyszcze", "0"),
+    ("domasa", "0"),
 )
 
 
@@ -38,7 +39,8 @@ def _sources(root: Path) -> None:
         encoding="utf-8",
     )
     (suffixes / "suffixes.tsv").write_text(
-        "suffix\tsources\nyszcze\ten\n", encoding="utf-8"
+        "suffix\tsources\tkind\nyszcze\ten\tsuffix\nasa\ten\tsuffix_form\n",
+        encoding="utf-8",
     )
     prefixes = root / "wiktionary_prefixes"
     prefixes.mkdir(parents=True)
@@ -98,6 +100,7 @@ def test_only_known_affixes_are_added(tmp_path: Path) -> None:
     )
     assert dict(deferred) == {
         ("dam", "dom"): "no_concatenation",
+        ("domasa", "dom"): "suffix_form_only",
         ("domik", "dom"): "morphynet_priority",
         ("domisko", "dom"): "unknown_affix",
         ("niedomek", "domek"): "negation",

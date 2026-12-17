@@ -121,7 +121,7 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
 
     (sources_dir / "wiktionary_suffixes").mkdir(parents=True)
     (sources_dir / "wiktionary_suffixes" / "suffixes.tsv").write_text(
-        "suffix\tsources\nyszcze\ten\n", encoding="utf-8"
+        "suffix\tsources\tkind\nyszcze\ten\tsuffix\n", encoding="utf-8"
     )
 
     for source_id, names, storage in (

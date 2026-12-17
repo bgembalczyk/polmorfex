@@ -538,7 +538,6 @@ dziedzińcowy	dziedziniec	owy	suffix	N	J	morphynet,polish_wfn
 dziesiątek	dziesiąty	ek	suffix	J	N	morphynet
 dziesięciogroszówka	dziesięciogroszowy	ka	suffix	J	N	morphynet
 dziewięćdziesięciosiedmiolatka	dziewięćdziesięciosiedmiolatek	ka	suffix	N	N	morphynet
-dziełowy	dzieło	wy	suffix	U	U	polish_wfn
 dziobówka	dziobowy	ka	suffix	J	N	morphynet
 dziwaczeć	dziwak	eć	suffix	N	V	morphynet
 dziwkarz	dziwka	arz	suffix	N	N	morphynet,polish_wfn
@@ -1070,7 +1069,6 @@ krytyczka	krytyka	ka	suffix	N	N	morphynet
 krzyczek	krzyczeć	ek	suffix	V	N	morphynet
 krzyczeć	krzyk	eć	suffix	N	V	morphynet
 krzywić	krzywy	ić	suffix	J	V	morphynet,polish_wfn
-krzyżowe	krzyż	owe	suffix	U	U	polish_wfn
 krzyżyna	krzyż	yna	suffix	U	U	polish_wfn
 królewiczowa	królewicz	owa	suffix	N	N	morphynet
 królewiczowy	królewicz	owy	suffix	U	U	polish_wfn
@@ -1196,7 +1194,6 @@ manipulatorski	manipulator	ski	suffix	U	U	polish_wfn
 mannowiec	manna	owiec	suffix	N	N	morphynet
 mantrować	mantra	ować	suffix	N	V	morphynet
 manuskryptowy	manuskrypt	owy	suffix	N	J	morphynet,polish_wfn
-maranta	maran	ta	suffix	U	U	polish_wfn
 maratonik	maraton	ik	suffix	N	N	morphynet
 marblitowy	marblit	owy	suffix	U	U	polish_wfn
 marcinowicz	marcin	wicz	suffix	N	N	morphynet
@@ -1900,7 +1897,6 @@ pomierzać	mierzać	po	prefix	U	U	polish_wfn
 pomierzyć	mierzyć	po	prefix	V	V	morphynet,polish_wfn
 pomlaskać	mlaskać	po	prefix	U	U	polish_wfn
 pomnożyciel	mnożyciel	po	prefix	U	U	polish_wfn
-pomocne	pomoc	ne	suffix	U	U	polish_wfn
 pomologia	pomolog	ia	suffix	N	N	morphynet
 pomysłowość	pomysłowy	ość	suffix	J	N	morphynet
 pomysłowy	mysłowy	po	prefix	U	U	polish_wfn
@@ -3414,7 +3410,6 @@ zarubrykować	rubrykować	za	prefix	U	U	polish_wfn
 zarządca	rządca	za	prefix	U	U	polish_wfn
 zarządzać	zarządzić	ać	suffix	V	V	morphynet,polish_wfn
 zaręczyny	zaręczyć	yny	suffix	V	N	morphynet
-zarękawie	zaręka	wie	suffix	U	U	polish_wfn
 zasadowica	zasadowy	ica	suffix	J	N	morphynet
 zasiedzieć	siedzieć	za	prefix	U	U	polish_wfn
 zasiewny	siewny	za	prefix	U	U	polish_wfn
@@ -3647,7 +3642,6 @@ zżelaźnieć	żelaźnieć	z	prefix	U	U	polish_wfn
 śródgłosowy	śródgłos	owy	suffix	N	J	morphynet,polish_wfn
 świadectwo	świadek	ctwo	suffix	N	N	morphynet,polish_wfn
 światełeczko	światełko	eczko	suffix	N	N	morphynet,polish_wfn
-światle	świat	le	suffix	U	U	polish_wfn
 świerszczykowy	świerszczyk	owy	suffix	N	J	morphynet
 świeżuteńki	świeżutki	eńki	suffix	J	J	morphynet
 świniowatość	świniowaty	ość	suffix	J	N	morphynet,polish_wfn

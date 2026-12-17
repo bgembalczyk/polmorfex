@@ -1,11 +1,11 @@
 morph	total_words	citation_words	inflected_words	unique_lemmas	unique_stems	prefixed_words	gram_classes	word_pos_dist	avg_word_len	nkjp1m_words	nkjp1m_freq_sum	is_stage01_lemma	other_roles	examples
-0	170232	138804	31428	170207	150119	25	subst:165853,impt:3674,inf:485,xxs:266,adj:159,interj:86,xxx:76,num:54,ger:50,adv:38,depr:29,numcomp:23,prep:20,frag:17,part:16,brev:11,pred:9,winien:7,conj:6,adjc:3,comp:2,adja:1,ppron3:1,praet:1	N:118637,proper:46998,V:4192,J:156,R:60,U:14	10.09	9205	86692	0	-	jak,od,prze+z,też,ten
-a	190330	52033	138297	190291	160931	0	subst:102500,adj:81209,fin:6594,adjp:741,depr:68,xxs:49,num:21,interj:20,xxx:16,adv:4,frag:4,pred:4,prep:4,winien:3,part:2,numcomp:1,ppas:1,ppron3:1,praet:1	J:81160,N:52609,proper:49807,V:6600,R:26,U:3	10.42	9902	48278	1	prefix,suffix	któr+a,dw+a,kil+k+a,on+a,pan+a
+0	170232	138804	31428	170207	150142	25	subst:165853,impt:3674,inf:485,xxs:266,adj:159,interj:86,xxx:76,num:54,ger:50,adv:38,depr:29,numcomp:23,prep:20,frag:17,part:16,brev:11,pred:9,winien:7,conj:6,adjc:3,comp:2,adja:1,ppron3:1,praet:1	N:118637,proper:46998,V:4192,J:156,R:60,U:14	10.09	9205	86692	0	-	jak,od,prze+z,też,ten
+a	190330	52033	138297	190291	160979	0	subst:102500,adj:81209,fin:6594,adjp:741,depr:68,xxs:49,num:21,interj:20,xxx:16,adv:4,frag:4,pred:4,prep:4,winien:3,part:2,numcomp:1,ppas:1,ppron3:1,praet:1	J:81160,N:52609,proper:49807,V:6600,R:26,U:3	10.42	9902	48278	1	prefix,suffix	któr+a,dw+a,kil+k+a,on+a,pan+a
 aa	4	1	3	4	4	0	subst:4	N:3,proper:1	5.75	0	0	1	-	kak+aa,mac+aa,mak+aa,nauzyk+aa
 aaają	2	0	2	2	2	0	fin:2	V:2	8.50	2	4	0	-	puk+aaają,s+tuk+aaają
 aach	4	0	4	4	4	0	subst:4	N:3,proper:1	7.75	0	0	0	-	kak+aach,mac+aach,mak+aach,nauzyk+aach
 aami	4	0	4	4	4	0	subst:4	N:3,proper:1	7.75	0	0	0	-	kak+aami,mac+aami,mak+aami,nauzyk+aami
-ach	102432	0	102432	102376	88988	0	subst:102432	N:62435,proper:39971,R:59,J:19,V:4	11.00	1259	3802	1	stem	s+praw+ach,czas+ach,kraj+ach,miejsc+ach,miast+ach
+ach	102432	0	102432	102376	89022	0	subst:102432	N:62435,proper:39971,R:59,J:19,V:4	11.00	1259	3802	1	stem	s+praw+ach,czas+ach,kraj+ach,miejsc+ach,miast+ach
 aci	1	0	1	1	1	0	subst:1	N:1,V:1	7.00	1	98	0	-	po+st+aci
 aciach	1	0	1	1	1	0	subst:1	N:1,V:1	10.00	1	4	0	-	po+st+aciach
 aciami	2	0	2	2	2	0	subst:2	N:2,V:2	9.00	1	2	0	-	po+st+aciami,br+aciami
@@ -85,7 +85,7 @@ ala	2	0	2	2	2	0	praet:2	V:2	9.50	2	2	1	-	na+pis+ala,prze+czyt+ala
 ale	3	0	3	3	3	0	subst:3	N:3	6.00	0	0	1	stem	kak+ale,mac+ale,mak+ale
 ali	107162	0	107162	17881	10312	0	cond:53634,praet:53528	V:107159,N:12	14.30	887	2514	1	stem	z+ost+ali,o+trzym+ali,za+trzym+ali,pis+ali,s+potk+ali
 am	6732	0	6732	6732	4215	0	fin:6728,winien:4	V:6730,J:4,N:3	8.66	348	1708	1	stem	pamięt+am,przeprasz+am,uważ+am,z+n+am,stwierdz+am
-ami	102438	0	102438	102381	88990	0	subst:102438	N:62441,proper:39980,R:59,J:19,V:4	11.00	1258	2783	1	stem	czas+ami,przepis+ami,nog+ami,głow+ami,osob+ami
+ami	102438	0	102438	102381	89023	0	subst:102438	N:62441,proper:39980,R:59,J:19,V:4	11.00	1258	2783	1	stem	czas+ami,przepis+ami,nog+ami,głow+ami,osob+ami
 amy	6729	0	6729	6729	4210	0	fin:6729	V:6729,N:1	9.66	272	699	0	-	z+n+amy,zaprasz+amy,uważ+amy,czek+amy,słuch+amy
 ana	28108	0	28108	14097	8362	14021	ppas:28108	V:28107,N:2	12.62	393	698	1	prefix,stem	z+w+ana,wy+mag+ana,prze+kaz+ana,po+d+ana,s+kierow+ana
 ane	28108	0	28108	14089	8364	14021	ppas:28108	V:28100,N:2	12.62	636	1472	0	-	przy+gotow+ane,z+w+ane,na+pis+ane,s+kierow+ane,wy+kon+ane
@@ -171,7 +171,7 @@ ciami	4	0	4	4	3	0	subst:4	N:4,V:4	10.00	1	1	0	-	prze+paś+ciami,p+aś+ciami,napa
 cie	3828	0	3828	3828	1594	0	impt:3827,subst:2	V:3827,N:3,proper:1	9.66	29	46	1	stem	wierz+cie,mów+cie,wy+bacz+cie,z+obacz+cie,z+ostaw+cie
 ciom	4	0	4	4	3	0	subst:4	N:4,V:4	9.00	0	0	0	-	p+aś+ciom,napaś+ciom,za+paś+ciom,prze+paś+ciom
 cią	4	0	4	4	3	0	subst:4	N:4,V:4	8.00	2	3	0	-	prze+paś+cią,za+paś+cią,p+aś+cią,napaś+cią
-e	87792	4154	83638	87729	75415	0	adj:63692,subst:20716,depr:10875,fin:132,adv:70,xxs:20,prep:15,num:5,interj:4,winien:4,xxx:4,frag:1,part:1,ppron3:1	J:63610,proper:12196,N:11909,V:139,R:78,U:9	11.62	3708	21076	1	prefix,suffix	któr+e,dobrz+e,wiel+e,tyl+e,miejsc+e
+e	87792	4154	83638	87729	75445	0	adj:63692,subst:20716,depr:10875,fin:132,adv:70,xxs:20,prep:15,num:5,interj:4,winien:4,xxx:4,frag:1,part:1,ppron3:1	J:63610,proper:12196,N:11909,V:139,R:78,U:9	11.62	3708	21076	1	prefix,suffix	któr+e,dobrz+e,wiel+e,tyl+e,miejsc+e
 ea	82	75	7	82	81	0	subst:82,depr:3	N:59,proper:22,J:2	6.89	8	27	0	-	id+ea,kor+ea,ik+ea,salom+ea,gwin+ea
 each	79	0	79	79	79	0	subst:79	N:59,proper:20,J:2	8.78	1	1	0	-	id+each,eg+each,ik+each,alb+each,alt+each
 eami	79	0	79	79	79	0	subst:79	N:59,proper:20,J:2	8.78	1	1	0	-	id+eami,eg+eami,ik+eami,alb+eami,alt+eami
@@ -185,7 +185,7 @@ eego	2	0	2	2	2	0	subst:2	proper:2	9.00	0	0	0	-	thomm+eego,toynb+eego
 eem	8	0	8	8	8	0	subst:8	N:5,proper:3,J:2	7.50	1	1	0	-	rom+eem,rod+eem,vid+eem,wid+eem,thomm+eem
 eemi	1	0	1	1	1	0	subst:1	proper:1	9.00	0	0	0	-	toynb+eemi
 eemu	2	0	2	2	2	0	subst:2	proper:2	9.00	0	0	0	-	thomm+eemu,toynb+eemu
-ego	65170	0	65170	65159	55099	0	adj:64092,subst:1890	J:64056,proper:937,N:644,R:3	14.37	1905	7470	1	stem,suffix	któr+ego,inn+ego,sam+ego,każd+ego,cał+ego
+ego	65170	0	65170	65159	55123	0	adj:64092,subst:1890	J:64056,proper:937,N:644,R:3	14.37	1905	7470	1	stem	któr+ego,inn+ego,sam+ego,każd+ego,cał+ego
 ei	84	0	84	84	70	0	subst:65,fin:19	N:47,V:19,proper:18	6.51	8	50	1	stem	id+ei,kor+ei,nic+ei,erytr+ei,ik+ei
 eia	2	1	1	2	2	0	subst:2	N:1,proper:1	6.00	1	1	0	-	bal+eia,chr+eia
 eiach	1	0	1	1	1	0	subst:1	N:1	8.00	0	0	0	-	chr+eiach
@@ -205,7 +205,7 @@ eił	126	0	126	21	5	0	cond:63,praet:63	V:126	8.86	6	7	0	-	na+kl+eił,s+kl+eił,z
 eiła	126	0	126	21	5	0	cond:63,praet:63	V:126	9.52	3	3	0	-	s+kl+eiła,roz+kl+eiła,przy+kl+eiła,kl+eiła,ol+eiła
 eiło	126	0	126	21	5	0	cond:63,praet:63	V:126	9.52	0	0	0	-	kl+eiło,ol+eiło,kl+eiło+m,kl+eiło+ś,o+kl+eiło
 eiły	126	0	126	21	5	0	cond:63,praet:63	V:126	11.19	2	2	0	-	kl+eiły,wykol+eiły,ol+eiły,o+kl+eiły,s+kl+eiły
-ej	64927	0	64927	64870	54763	63	adj:63770,subst:695,impt:329,adv:120,num:13	J:63716,proper:570,N:370,V:329,R:123,U:2	13.40	1921	7750	1	stem,suffix	któr+ej,nasz+ej,cał+ej,sam+ej,każd+ej
+ej	64927	0	64927	64870	54784	63	adj:63770,subst:695,impt:329,adv:120,num:13	J:63716,proper:570,N:370,V:329,R:123,U:2	13.40	1921	7750	1	stem,suffix	któr+ej,nasz+ej,cał+ej,sam+ej,każd+ej
 ejcie	365	0	365	365	173	0	impt:365	V:365	10.92	0	0	0	-	kl+ejcie,tl+ejcie,u+l+ejcie,w+l+ejcie,z+l+ejcie
 eje	342	0	342	342	168	0	fin:342	V:342	9.06	15	27	0	-	mal+eje,grz+eje,za+l+eje,droż+eje,starz+eje
 ejecie	345	0	345	345	168	0	fin:345	V:345	12.03	0	0	0	-	o+l+ejecie,tl+ejecie,u+l+ejecie,w+l+ejecie,z+l+ejecie
@@ -247,10 +247,10 @@ ejącymi	192	0	192	97	97	95	pact:192	V:192	13.83	0	0	0	-	kl+ejącymi,ol+ejącymi
 ejącą	192	0	192	97	97	95	pact:192	V:192	11.83	2	2	0	-	kl+ejącą,biel+ejącą,ol+ejącą,tl+ejącą,źr+ejącą
 eję	364	0	364	364	173	0	fin:364	V:364	8.93	5	7	0	-	do+l+eję,grz+eję,kl+eję,w+l+eję,o+szal+eję
 eli	3914	0	3914	653	294	0	cond:1959,praet:1955	V:3914	12.66	22	109	1	stem	myśl+eli,u+słysz+eli,słysz+eli,s+pojrz+eli,milcz+eli
-em	50702	0	50702	50634	46041	0	subst:50693,winien:7,adj:2,num:2	N:28709,proper:21891,R:42,J:22,V:10	9.99	1820	6074	1	stem,suffix,clitic	czas+em,raz+em,cel+em,praw+em,sąd+em
+em	50702	0	50702	50634	46049	0	subst:50693,winien:7,adj:2,num:2	N:28709,proper:21891,R:42,J:22,V:10	9.99	1820	6074	1	stem,suffix,clitic	czas+em,raz+em,cel+em,praw+em,sąd+em
 ema	2	0	2	2	2	0	num:2	-	7.00	2	35	0	-	trz+ema,czter+ema
 emi	2	0	2	2	2	0	subst:2	proper:2	7.00	0	0	1	stem	ren+emi,swayz+emi
-emu	65103	0	65103	65097	55038	0	adj:64054,subst:1852,adjp:2	J:64053,proper:931,N:644,R:3	14.38	196	393	1	stem	któr+emu,każd+emu,sam+emu,właściw+emu,był+emu
+emu	65103	0	65103	65097	55062	0	adj:64054,subst:1852,adjp:2	J:64053,proper:931,N:644,R:3	14.38	196	393	1	stem	któr+emu,każd+emu,sam+emu,właściw+emu,był+emu
 emy	145	0	145	145	45	0	fin:145	V:145	8.26	5	82	0	-	chc+emy,do+trz+emy,za+trz+emy,ze+chc+emy,pode+prz+emy
 en	4	0	4	4	4	0	adj:4	J:4,N:1	7.50	1	1	1	stem,suffix	każd+en,któr+en,niekażd+en,niektór+en
 eni	5207	0	5207	2630	1107	2586	ppas:5207	V:5207	11.28	63	91	1	stem	za+skocz+eni,za+chwyc+eni,ob+darz+eni,wy+rzuc+eni,sądz+eni
@@ -301,8 +301,8 @@ go	8	0	8	8	8	0	subst:8	proper:8	9.75	1	1	1	stem	rené+go,andré+go,barrès+’+g
 h	2	0	2	2	2	0	interj:2	-	3.50	2	3	1	stem	eh+h,ech+h
 hh	1	0	1	1	1	0	interj:1	-	4.00	1	1	0	-	uh+hh
 hów	1	0	1	1	1	0	subst:1	N:1	6.00	1	1	0	-	got+hów
-i	121194	32682	88512	121185	103347	0	adj:64028,subst:46346,depr:11717,fin:4044,xxs:7,num:3,adv:1,interj:1,ppron3:1,prep:1,romandig:1	J:63983,N:28149,proper:25185,V:4044,R:7	11.03	4582	27029	1	stem,suffix	mów+i,pan+i,tak+i,chodz+i,on+i
-ia	11147	5636	5511	11147	9171	0	subst:8843,fin:1455,adj:846,xxs:7,num:2,frag:1,interj:1	N:7469,V:1455,proper:1333,J:809,R:39	10.29	1473	9812	1	stem,suffix	życ+ia,zdrow+ia,pyt+an+ia,mieszk+an+ia,dział+an+ia
+i	121194	32682	88512	121185	103378	0	adj:64028,subst:46346,depr:11717,fin:4044,xxs:7,num:3,adv:1,interj:1,ppron3:1,prep:1,romandig:1	J:63983,N:28149,proper:25185,V:4044,R:7	11.03	4582	27029	1	stem,suffix	mów+i,pan+i,tak+i,chodz+i,on+i
+ia	11147	5636	5511	11147	9172	0	subst:8843,fin:1455,adj:846,xxs:7,num:2,frag:1,interj:1	N:7469,V:1455,proper:1333,J:809,R:39	10.29	1473	9812	1	stem,suffix	życ+ia,zdrow+ia,pyt+an+ia,mieszk+an+ia,dział+an+ia
 iach	8821	0	8821	8821	7207	0	subst:8821	N:7610,proper:1210,R:39	12.29	190	504	0	-	drzw+iach,kategor+iach,dział+an+iach,spotk+an+iach,kwest+iach
 iacie	1481	0	1481	1481	1222	0	fin:1481	V:1481	12.14	9	9	0	-	czep+iacie,ocen+iacie,staw+iacie,usyp+iacie,za+rab+iacie
 iaj	1481	0	1481	1481	1222	0	impt:1481	V:1481	10.14	17	21	0	-	roz+maw+iaj,staw+iaj,po+rozmaw+iaj,obaw+iaj,ocen+iaj
@@ -363,7 +363,7 @@ iciem	107	0	107	60	16	60	ger:107	V:107,N:2	10.16	0	0	0	-	gn+iciem,o+p+iciem,ow+i
 iciom	107	0	107	60	16	60	ger:107,subst:1	V:107,N:2	10.16	0	0	0	-	gn+iciom,o+p+iciom,ow+iciom,s+p+iciom,u+b+iciom
 iciu	107	0	107	60	16	60	ger:107	V:107,N:2	9.16	0	0	0	-	gn+iciu,o+p+iciu,ow+iciu,s+p+iciu,u+b+iciu
 icią	1	0	1	1	1	0	subst:1	N:1,V:1	6.00	0	0	0	-	z+w+icią
-ie	56503	4204	52299	56473	48716	0	subst:34858,adj:18981,depr:1962,fin:1425,adv:1006,num:18,part:13,interj:4,conj:2,xxs:2,adja:1,siebie:1	N:24786,J:18963,proper:10321,V:1425,R:1029,U:2	11.02	3095	22385	1	stem,suffix	tak+ie,sieb+ie,życ+ie,s+praw+ie,oczywiśc+ie
+ie	56503	4204	52299	56473	48727	0	subst:34858,adj:18981,depr:1962,fin:1425,adv:1006,num:18,part:13,interj:4,conj:2,xxs:2,adja:1,siebie:1	N:24786,J:18963,proper:10321,V:1425,R:1029,U:2	11.02	3095	22385	1	stem,suffix	tak+ie,sieb+ie,życ+ie,s+praw+ie,oczywiśc+ie
 iech	14	0	14	14	14	0	subst:14	proper:12,N:2	9.07	0	0	0	-	lur+iech,barr+iech,hipp+iech,musk+iech,stev+iech
 ieci	1	0	1	1	1	0	subst:1	N:1,V:1	7.00	0	0	0	-	po+m+ieci
 ieciach	1	0	1	1	1	0	subst:1	N:1,V:1	10.00	0	0	0	-	po+m+ieciach
@@ -372,7 +372,7 @@ iecie	1532	0	1532	1532	631	0	fin:1532,depr:1,subst:1	V:1532,N:1	11.08	4	6	0	-	ro
 ieciom	1	0	1	1	1	0	subst:1	N:1,V:1	9.00	0	0	0	-	po+m+ieciom
 ieciów	1	0	1	1	1	0	subst:1	N:1,V:1	8.00	0	0	0	-	śm+ieciów
 iecią	1	0	1	1	1	0	subst:1	N:1,V:1	8.00	0	0	0	-	po+m+iecią
-iego	31066	0	31066	31066	28790	0	adj:19179,subst:13498	J:19129,proper:11787,N:136,R:1	13.96	1145	3634	0	-	tak+iego,pol+sk+iego,wielk+iego,ostat+n+iego,warszaw+sk+iego
+iego	31067	0	31067	31067	28791	0	adj:19179,subst:13499	J:19129,proper:11788,N:136,R:1	13.96	1145	3634	0	-	tak+iego,pol+sk+iego,wielk+iego,ostat+n+iego,warszaw+sk+iego
 iej	33490	0	33490	32543	29832	1048	adj:19126,subst:11564,adv:1996,impt:802,num:1,xxs:1	J:19080,proper:11560,R:1997,V:802,N:103	12.87	807	4903	0	-	bardz+iej,późn+iej,wcześn+iej,naj+bardz+iej,pol+sk+iej
 iejcie	976	0	976	976	537	0	impt:976	V:976,N:1	12.47	0	0	0	-	dz+iejcie,o+w+iejcie,op+iejcie,os+iejcie,oz+iejcie
 ieje	968	0	968	968	538	0	fin:968	V:968	10.48	31	292	0	-	istn+ieje,dz+ieje,śm+ieje,widn+ieje,topn+ieje
@@ -462,7 +462,7 @@ ijącą	2	0	2	1	1	1	pact:2	V:2	8.50	1	1	0	-	gn+ijącą,nie+gn+ijącą
 iję	59	0	59	59	16	0	fin:59	V:59,N:1	6.49	6	13	0	-	za+b+iję,wy+p+iję,od+b+iję,roz+b+iję,s+p+iję
 il	1	0	1	1	1	0	praet:1	V:1	6.00	1	1	1	stem	traf+il
 ili	26383	0	26383	4399	2059	0	cond:13197,praet:13186	V:26383,N:6	12.89	356	1280	1	-	mów+ili,z+rob+ili,rob+ili,po+stan+o+w+ili,kup+ili
-im	19578	0	19578	19578	17318	0	adj:19182,subst:1974,fin:2	J:19157,proper:354,N:107,V:2,R:1	12.78	545	1966	1	prefix,stem,suffix	tak+im,jak+im,pol+sk+im,ostat+n+im,wielk+im
+im	19578	0	19578	19578	17318	0	adj:19182,subst:1974,fin:2	J:19157,proper:354,N:107,V:2,R:1	12.78	545	1966	1	prefix,stem	tak+im,jak+im,pol+sk+im,ostat+n+im,wielk+im
 imi	19539	0	19539	19539	17280	0	adj:19160,subst:1957	J:19157,proper:354,N:98,R:1	13.78	97	237	0	-	tak+imi,pol+sk+imi,jak+imi,w+szelk+imi,ostat+n+imi
 imy	4438	0	4438	4438	2064	0	fin:4438	V:4438	9.59	134	545	0	-	mus+imy,mów+imy,pros+imy,widz+imy,rob+imy
 io	5822	189	5633	5822	5175	0	subst:5435,adja:378,adv:10,xxs:2	N:4637,proper:803,J:378,R:10	10.16	30	414	1	stem	ostatn+io,odpowiedn+io,bezpośredn+io,rad+io,głup+io
@@ -559,7 +559,7 @@ iło	26403	0	26403	4408	2065	0	cond:13206,praet:13197	V:26403,N:6	11.22	224	684	
 iły	26393	0	26393	4399	2059	0	cond:13197,praet:13196	V:26393,N:6	12.88	259	578	1	-	po+jaw+iły,traf+iły,stanow+iły,z+mien+iły,do+prowadz+iły
 j	1	0	1	1	1	0	subst:1	proper:1	7.00	0	0	1	stem,suffix	manggh+j
 ka	1	0	1	1	1	0	praet:1	V:1	6.00	1	1	1	stem,suffix	s+pyt+ka
-l	1	0	1	1	1	0	subst:1	proper:1	6.00	1	1	1	stem,suffix	adjan+l
+l	1	0	1	1	1	0	subst:1	proper:1	6.00	1	1	1	stem	adjan+l
 li	501	0	501	84	10	0	cond:252,praet:249	V:501,N:24	11.16	25	140	1	stem	z+naleź+li,od+nieś+li,od+naleź+li,przy+wieź+li,wy+wieź+li
 m	11	0	11	11	11	0	subst:8,interj:3	proper:8	7.45	3	4	1	stem,suffix,clitic	hm+m,mhm+m,yhm+m,andré+m,gaudí+m
 mi	20	0	20	20	18	0	subst:20	N:19,proper:1	7.40	4	18	1	stem	dłoń+mi,gość+mi,liść+mi,koń+mi,dań+mi
@@ -596,7 +596,7 @@ nącym	2	0	2	1	1	1	pact:2	V:2	8.50	0	0	0	-	kl+nącym,nie+kl+nącym
 nącymi	2	0	2	1	1	1	pact:2	V:2	9.50	0	0	0	-	kl+nącymi,nie+kl+nącymi
 nącą	2	0	2	1	1	1	pact:2	V:2	7.50	0	0	0	-	kl+nącą,nie+kl+nącą
 nę	43	0	43	43	11	0	fin:43	V:43	5.93	3	13	0	-	zacz+nę,roz+pocz+nę,s+pocz+nę,kl+nę,o+p+nę
-o	87988	9086	78902	87980	67634	1	subst:48232,adja:39609,adv:185,depr:91,xxs:10,adj:7,part:7,num:6,numcomp:6,xxx:4,conj:3,prep:2,comp:1,fin:1,interj:1,ppron3:1,pred:1	J:39609,N:34351,proper:14283,R:195,U:1,V:1	9.87	1032	14431	1	prefix,interfix,suffix	tylk+o,bardz+o,kt+o,alb+o,duż+o
+o	87988	9086	78902	87980	67674	1	subst:48232,adja:39609,adv:185,depr:91,xxs:10,adj:7,part:7,num:6,numcomp:6,xxx:4,conj:3,prep:2,comp:1,fin:1,interj:1,ppron3:1,pred:1	J:39609,N:34351,proper:14283,R:195,U:1,V:1	9.87	1032	14431	1	prefix,interfix,suffix	tylk+o,bardz+o,kt+o,alb+o,duż+o
 oa	6	6	0	6	6	0	subst:6	N:5,proper:1	7.17	0	0	0	-	st+oa,kwin+oa,metaz+oa,sinal+oa,protoz+oa
 oach	7	0	7	7	7	0	subst:7	N:5,proper:2	9.00	0	0	0	-	st+oach,kwin+oach,monr+oach,metaz+oach,sinal+oach
 oami	7	0	7	7	7	0	subst:7	N:5,proper:2	9.00	0	0	0	-	st+oami,kwin+oami,monr+oami,metaz+oami,sinal+oami
@@ -671,7 +671,7 @@ ojącym	27	0	27	14	12	13	pact:27	V:27	10.26	0	0	0	-	br+ojącym,dw+ojącym,gn+oj�
 ojącymi	27	0	27	14	12	13	pact:27	V:27	11.26	0	0	0	-	br+ojącymi,dw+ojącymi,gn+ojącymi,kr+ojącymi,sw+ojącymi
 ojącą	27	0	27	14	12	13	pact:27	V:27	9.26	0	0	0	-	br+ojącą,dw+ojącą,gn+ojącą,kr+ojącą,sw+ojącą
 oję	131	0	131	131	48	0	fin:131	V:131,N:1	6.98	4	14	0	-	s+t+oję,po+kr+oję,po+st+oję,rozdw+oję,br+oję
-om	102189	0	102189	102134	88758	0	subst:102186,num:3	N:62387,proper:39797,R:59,J:19,V:4,U:1	10.01	494	955	1	stem,suffix	osob+om,pracownik+om,dziennik+arz+om,po+l+ak+om,kobiet+om
+om	102190	0	102190	102135	88793	0	subst:102187,num:3	N:62388,proper:39797,R:59,J:19,V:4,U:1	10.01	494	955	1	stem,suffix	osob+om,pracownik+om,dziennik+arz+om,po+l+ak+om,kobiet+om
 oma	13	0	13	13	12	0	num:12,subst:1	R:4,N:3,U:2	6.92	6	89	1	-	dw+oma,kil+k+oma,wiel+oma,ręk+oma,par+oma
 ona	5230	0	5230	2642	1112	2590	ppas:5229,subst:1	V:5229,proper:1	11.27	180	350	1	-	za+łoż+ona,prze+znacz+ona,prze+prowadz+ona,w+prowadz+ona,za+skocz+ona
 onach	1	0	1	1	1	0	subst:1	proper:1	8.00	0	0	0	-	ger+onach
@@ -709,7 +709,7 @@ otowi	7	0	7	7	7	0	subst:7	proper:7	8.71	0	0	0	-	bj+-+otowi,uj+-+otowi,frj+-+otow
 otu	7	0	7	7	7	0	subst:7	proper:7	6.71	0	0	0	-	bj+-+otu,uj+-+otu,frj+-+otu,ibj+-+otu,icj+-+otu
 oty	7	0	7	7	7	0	subst:7	proper:7	6.71	0	0	0	-	bj+-+oty,uj+-+oty,frj+-+oty,ibj+-+oty,icj+-+oty
 otów	7	0	7	7	7	0	subst:7	proper:7	7.71	0	0	0	-	bj+-+otów,uj+-+otów,frj+-+otów,ibj+-+otów,icj+-+otów
-owi	55836	0	55836	55779	50782	0	subst:55835,xxs:1	N:29301,proper:26479,R:17,J:10,V:3	11.06	394	641	0	-	człowie+k+owi,prezydent+owi,syn+owi,prokurator+owi,andrzej+owi
+owi	55836	0	55836	55779	50787	0	subst:55835,xxs:1	N:29301,proper:26479,R:17,J:10,V:3	11.06	394	641	0	-	człowie+k+owi,prezydent+owi,syn+owi,prokurator+owi,andrzej+owi
 owie	31455	0	31455	31453	31244	0	subst:31455	proper:29330,N:2113,J:15,R:1	11.06	93	322	0	suffix	pan+owie,szef+owie,senat+or+owie,pasażer+owie,wid+z+owie
 oy	16	13	3	16	16	0	subst:16	N:9,proper:7	6.25	1	1	0	-	playb+oy,br+oy,st+oy,lir+oy,mcc+oy
 oya	12	1	11	12	12	0	subst:12	proper:7,N:5	6.83	2	3	0	-	nag+oya,playb+oya,br+oya,lir+oya,mcc+oya
@@ -744,7 +744,7 @@ szymi	469	0	469	235	153	234	adj:469	J:469,N:37	13.86	6	9	0	-	naj+now+szymi,słab
 szą	472	0	472	237	155	236	adj:472	J:471,N:39	11.84	13	20	0	-	naj+star+szą,młod+szą,słab+szą,naj+now+szą,xxi+-+szą
 sów	1	0	1	1	1	0	subst:1	N:1	9.00	1	1	0	-	raptor+sów
 ta	2	0	2	2	2	0	impt:1,subst:1	V:1	10.00	2	2	1	stem	szczyp+ta,creutzfeld+ta
-u	58714	1	58713	58660	50779	0	subst:49458,adjp:9242,num:12,numcomp:9,xxs:2,fin:1,interj:1	N:29836,proper:19573,J:9259,R:49,V:6,U:2	9.34	2375	20121	1	prefix,stem,suffix	rok+u,dom+u,czas+u,wiel+u,prost+u
+u	58714	1	58713	58660	50785	0	subst:49458,adjp:9242,num:12,numcomp:9,xxs:2,fin:1,interj:1	N:29836,proper:19573,J:9259,R:49,V:6,U:2	9.34	2375	20121	1	prefix,stem,suffix	rok+u,dom+u,czas+u,wiel+u,prost+u
 ua	17	17	0	17	17	0	subst:17	proper:13,N:4	6.65	2	3	0	-	gen+ua,antig+ua,sk+ua,pap+ua,avar+ua
 uach	19	0	19	19	19	0	subst:19	proper:15,N:4	8.68	0	0	0	-	sk+uach,gen+uach,joz+uach,pap+uach,avar+uach
 uai	1	0	1	1	1	0	subst:1	proper:1	7.00	0	0	0	-	arag+uai
@@ -875,11 +875,11 @@ uł	761	0	761	127	50	0	cond:381,praet:380	V:761	7.88	18	142	1	suffix	cz+uł,po+c
 uła	761	0	761	127	50	0	cond:381,praet:380	V:761	8.55	14	46	0	-	po+cz+uła,po+ps+uła,od+cz+uła,sn+uła,wy+cz+uła
 uło	759	0	759	127	50	0	cond:381,praet:378	V:759	8.55	4	6	0	-	za+tr+uło,ze+ps+uło,po+ps+uło,za+sn+uło,kl+uło
 uły	760	0	760	127	50	0	cond:381,praet:379	V:760	10.22	5	6	0	-	sn+uły,pr+uły,po+ps+uły,wy+cz+uły,za+szcz+uły
-y	116678	66335	50343	116632	100100	0	adj:64111,subst:40953,depr:17127,fin:1852,num:13,adv:2,comp:1,interj:1,numcomp:1,part:1,xxx:1	J:64109,N:32752,proper:18360,V:1854,R:22,U:2	10.68	5652	37591	1	suffix	któr+y,żeb+y,prac+y,u+staw+y,trz+y
+y	116678	66335	50343	116632	100149	0	adj:64111,subst:40953,depr:17127,fin:1852,num:13,adv:2,comp:1,interj:1,numcomp:1,part:1,xxx:1	J:64109,N:32752,proper:18360,V:1854,R:22,U:2	10.68	5652	37591	1	suffix	któr+y,żeb+y,prac+y,u+staw+y,trz+y
 ya	5	3	2	5	5	0	subst:5	proper:4	6.00	2	3	0	-	laton+ya,od+ya,nag+ya,kodal+ya,zápol+ya
 yach	5	0	5	5	5	0	subst:5	proper:5	7.60	0	0	0	-	od+yach,nag+yach,sel+yach,kodal+yach,zápol+yach
 yami	5	0	5	5	5	0	subst:5	proper:5	7.60	0	0	0	-	od+yami,nag+yami,sel+yami,kodal+yami,zápol+yami
-ych	64027	0	64027	64027	54204	0	adj:63093,subst:1444,ppas:1	J:63045,proper:738,N:438,R:3	14.43	2254	9537	0	suffix	któr+ych,inn+ych,złot+ych,różn+ych,niektór+ych
+ych	64027	0	64027	64027	54228	0	adj:63093,subst:1444,ppas:1	J:63045,proper:738,N:438,R:3	14.43	2254	9537	0	suffix	któr+ych,inn+ych,złot+ych,różn+ych,niektór+ych
 yci	118	0	118	63	16	57	ppas:118	V:118	8.24	1	1	0	-	u+kr+yci,o+m+yci,u+m+yci,w+r+yci,z+b+yci
 ycia	162	0	162	94	22	93	ger:162	V:162	9.27	9	19	0	-	od+b+ycia,u+m+ycia,po+zb+ycia,prze+b+ycia,kr+ycia
 yciach	162	0	162	94	22	93	ger:162	V:162	11.27	0	0	0	-	kr+yciach,o+m+yciach,o+ż+yciach,ot+yciach,u+b+yciach
@@ -928,8 +928,8 @@ yjącymi	5	0	5	3	3	2	pact:5	V:5	11.80	1	1	0	-	kr+yjącymi,sz+yjącymi,nie+sz+yj�
 yjącą	5	0	5	3	3	2	pact:5	V:5	9.80	0	0	0	-	kr+yjącą,sz+yjącą,nie+sz+yjącą,współ+ż+yjącą,nie+współ+ż+yjącą
 yję	79	0	79	79	19	0	fin:79	V:79	6.62	3	6	0	-	u+ż+yję,prze+ż+yję,do+ż+yję,kr+yję,o+m+yję
 yli	11235	0	11235	1874	834	0	cond:5622,praet:5613	V:11235	13.22	160	503	0	-	rusz+yli,z+dąż+yli,z+dob+yli,z+łoż+yli,zauważ+yli
-ym	64020	0	64020	64020	54199	0	adj:63089,subst:1444	J:63045,proper:737,N:439,R:3	13.43	1697	5761	1	stem	któr+ym,sam+ym,każd+ym,inn+ym,cał+ym
-ymi	63983	0	63983	63983	54162	0	adj:63053,subst:1442	J:63045,proper:737,N:438,R:3	14.43	540	1107	0	-	inn+ymi,któr+ymi,różn+ymi,licz+n+ymi,specjaln+ymi
+ym	64020	0	64020	64020	54223	0	adj:63089,subst:1444	J:63045,proper:737,N:439,R:3	13.43	1697	5761	1	stem	któr+ym,sam+ym,każd+ym,inn+ym,cał+ym
+ymi	63983	0	63983	63983	54186	0	adj:63053,subst:1442	J:63045,proper:737,N:438,R:3	14.43	540	1107	0	-	inn+ymi,któr+ymi,różn+ymi,licz+n+ymi,specjaln+ymi
 ymy	2014	0	2014	2014	908	0	fin:2014	V:2014	10.01	67	167	0	-	z+obacz+ymy,słysz+ymy,ciesz+ymy,licz+ymy,z+dąż+ymy
 yn	1	0	1	1	1	0	adj:1	J:1	17.00	1	1	0	suffix	małomiasteczkow+yn
 yo	2	0	2	2	2	0	subst:2	proper:2	5.50	0	0	0	-	od+yo,zápol+yo
@@ -1037,8 +1037,8 @@ zę	391	0	391	391	156	0	fin:391	V:391	7.80	28	799	0	-	pros+zę,mus+zę,pis+zę,p
 ójcie	133	0	133	133	48	0	impt:133	V:133,N:1	8.97	1	1	0	-	s+t+ójcie,br+ójcie,dw+ójcie,gn+ójcie,kr+ójcie
 ójmy	133	0	133	133	48	0	impt:133	V:133,N:1	7.97	1	1	0	-	s+t+ójmy,br+ójmy,dw+ójmy,gn+ójmy,kr+ójmy
 óm	2	0	2	2	2	0	num:2	-	5.50	1	6	0	-	dw+óm,obydw+óm
-ów	65213	0	65213	65155	59312	0	subst:65213	proper:32636,N:32513,R:23,J:19,V:5	9.68	1991	9770	1	stem,suffix	pracownik+ów,po+l+ak+ów,dolar+ów,finans+ów,przepis+ów
-ą	138967	0	138967	138960	116568	0	adj:81836,subst:52230,fin:4900,num:2	J:81798,N:30125,proper:22371,V:4900,R:10	10.95	3854	11976	0	-	któr+ą,cał+ą,chc+ą,jak+ą,głow+ą
+ów	65213	0	65213	65155	59328	0	subst:65213	proper:32636,N:32513,R:23,J:19,V:5	9.68	1991	9770	1	stem,suffix	pracownik+ów,po+l+ak+ów,dolar+ów,finans+ów,przepis+ów
+ą	138967	0	138967	138960	116610	0	adj:81836,subst:52230,fin:4900,num:2	J:81798,N:30125,proper:22371,V:4900,R:10	10.95	3854	11976	0	-	któr+ą,cał+ą,chc+ą,jak+ą,głow+ą
 ąc	892	0	892	892	804	0	pcon:892	V:892	7.65	103	386	0	suffix	chc+ąc,widz+ąc,licz+ąc,wiedz+ąc,wy+chodz+ąc
 ąca	1607	0	1607	809	740	798	pact:1607	V:1607	10.17	17	39	0	-	do+tycz+ąca,pły+n+ąca,po+chodz+ąca,towarzysz+ąca,dziel+ąca
 ące	1599	0	1599	805	736	796	pact:1599	V:1599	10.18	41	175	0	-	do+tycz+ące,po+chodz+ące,za+chodz+ące,pły+n+ące,towarzysz+ące
@@ -1060,7 +1060,7 @@ zę	391	0	391	391	156	0	fin:391	V:391	7.80	28	799	0	-	pros+zę,mus+zę,pis+zę,p
 ął	7969	0	7969	1329	585	0	praet:3985,cond:3984	V:7968	10.15	250	1541	0	-	zacz+ął,przy+j+ął,roz+pocz+ął,stan+ął,z+gin+ął
 ąłem	1	0	1	1	1	0	praet:1	-	9.00	1	1	0	-	trąbn+ąłem
 ć	98	98	0	98	14	0	inf:98,subst:4	V:98,N:4	6.93	41	400	0	suffix	z+naleź+ć,pod+nieś+ć,przy+nieś+ć,od+naleź+ć,od+nieś+ć
-ę	45309	58	45251	45302	34982	0	subst:40316,fin:4989,num:2,adj:1,adv:1,impt:1,interj:1	N:29738,proper:10513,V:4989,R:5,J:2	8.76	2455	12628	0	suffix	chwil+ę,u+wag+ę,myśl+ę,prac+ę,s+praw+ę
+ę	45309	58	45251	45302	34997	0	subst:40316,fin:4989,num:2,adj:1,adv:1,impt:1,interj:1	N:29738,proper:10513,V:4989,R:5,J:2	8.76	2455	12628	0	suffix	chwil+ę,u+wag+ę,myśl+ę,prac+ę,s+praw+ę
 ęci	92	0	92	47	17	45	ppas:92	V:92	8.50	3	5	0	-	u+j+ęci,ob+j+ęci,na+j+ęci,u+ż+ęci,z+d+ęci
 ęcia	163	0	163	119	71	63	ger:107,subst:56	V:107,N:56	9.82	3	21	0	-	wszcz+ęcia,zwierz+ęcia,nie+przy+j+ęcia,u+ż+ęcia,w+ż+ęcia
 ęciach	107	0	107	63	18	63	ger:107	V:107	11.77	0	0	0	-	u+ż+ęciach,w+ż+ęciach,z+d+ęciach,z+j+ęciach,z+ż+ęciach

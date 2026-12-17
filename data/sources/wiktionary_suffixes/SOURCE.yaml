@@ -45,4 +45,5 @@ notes:
   - >-
     The pipeline uses the suffix and sources columns: the suffixes are
     extra known affixes for Polish WFN links, except those under four
-    letters listed only by pl.wiktionary (unless MorphyNet has them).
+    letters listed only by pl.wiktionary and entries whose kind is only
+    suffix_form (unless MorphyNet has them).

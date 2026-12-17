@@ -3,7 +3,8 @@
 The network names no affix, so a link is used only when one word is
 the other plus a prefix or suffix that MorphyNet already knows or that
 the English or Polish Wiktionary lists. A short affix that only the
-Polish one lists is not trusted unless MorphyNet has it.
+Polish one lists, and an entry that is only an inflected form of a
+suffix, are not trusted unless MorphyNet has them.
 MorphyNet annotations always win. Everything else is deferred.
 """
 
@@ -41,17 +42,24 @@ type Derivations = dict[Pair, tuple[int, set[DerivMeta]]]
 
 def _read_affixes(
     sources_dir: Path,
-) -> tuple[set[tuple[str, str]], set[tuple[str, str]]]:
-    """Return the trusted and untrusted Wiktionary affixes."""
+) -> tuple[set[tuple[str, str]], dict[tuple[str, str], str]]:
+    """Return trusted affixes, and why the other ones are not."""
     trusted: set[tuple[str, str]] = set()
-    untrusted: set[tuple[str, str]] = set()
+    untrusted: dict[tuple[str, str], str] = {}
     for source_id, affix_type in _AFFIX_LISTS:
         manifest = load_manifest(sources_dir / source_id / "SOURCE.yaml")
         (path,) = declared_files(manifest, sources_dir, ".tsv")
-        for name, listed_in in read_columns(path, (affix_type, "sources")):
-            short = len(name) < _MIN_PL_ONLY_LENGTH
-            target = untrusted if short and listed_in == "pl" else trusted
-            target.add((name, affix_type))
+        # Only the suffix table says what kind of entry a row is.
+        kind = ("kind",) if affix_type == "suffix" else ()
+        columns = (affix_type, "sources", *kind)
+        for name, listed_in, *kinds in read_columns(path, columns):
+            affix = (name, affix_type)
+            if kinds == ["suffix_form"]:
+                untrusted[affix] = "suffix_form_only"
+            elif len(name) < _MIN_PL_ONLY_LENGTH and listed_in == "pl":
+                untrusted[affix] = "pl_only_short_affix"
+            else:
+                trusted.add(affix)
     return trusted, untrusted
 
 
@@ -128,11 +136,7 @@ def merge_polish_wfn(
         elif affix == (_NEGATION, "prefix"):
             reason = "negation"
         elif affix not in known:
-            reason = (
-                "pl_only_short_affix"
-                if affix in untrusted
-                else "unknown_affix"
-            )
+            reason = untrusted.get(affix, "unknown_affix")
         elif (word, affix[1]) in taken:
             reason = "morphynet_priority"
         else:

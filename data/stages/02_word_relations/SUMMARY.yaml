@@ -15,9 +15,9 @@ tables:
   inflections:
     path: inflections.tsv
     storage: local
-    rows: 4370335
-    bytes: 316586631
-    sha256: 3b5ec797770b42f576145f26095e5e85e21f306e8cc5a02594e4d61585f486a9
+    rows: 4370336
+    bytes: 316586675
+    sha256: a2cc82a52c1a1bd81d22cd4604598744098dbecad3678bce00d61d1927dfba57
     columns:
     - word
     - base_lemma
@@ -30,8 +30,8 @@ tables:
     - tags
     per_source:
       unisegments_metamorphosis: 107
-      sgjp: 4033470
-      polimorf: 4365561
+      sgjp: 4033471
+      polimorf: 4365562
       nkjp1m: 82269
     sample_file:
       path: sample_inflections.tsv
@@ -47,9 +47,9 @@ tables:
   proper_name_inflections:
     path: proper_name_inflections.tsv
     storage: local
-    rows: 532436
-    bytes: 28533204
-    sha256: 0c937fe554bbc95c19736f55ac142141cca5501e72b9b3e6d16e1cc24d295f19
+    rows: 532437
+    bytes: 28533259
+    sha256: d9ff7469997e028572f6c95b60d0c32b526d2488953e97530a238330d0443287
     columns:
     - word
     - base_lemma
@@ -62,8 +62,8 @@ tables:
     - tags
     per_source:
       unisegments_metamorphosis: 0
-      sgjp: 485577
-      polimorf: 532434
+      sgjp: 485578
+      polimorf: 532435
       nkjp1m: 4263
     sample_file:
       path: sample_proper_name_inflections.tsv
@@ -80,8 +80,8 @@ tables:
     path: identity_forms.tsv
     storage: local
     rows: 386171
-    isolated_without_other_relations: 22385
-    also_in_relations: 363786
+    isolated_without_other_relations: 22389
+    also_in_relations: 363782
     bytes: 22662372
     sha256: 5420aed64390beda4973c11dd2bcf5156a3e8b5641be2d826cd66ae5e5b360a1
     columns:
@@ -112,9 +112,9 @@ tables:
   derivations:
     path: derivations.tsv
     storage: local
-    rows: 73384
-    bytes: 3623892
-    sha256: 94725897447a132b3e710c83a1ce1e55398a76de72fbd9e8ff782e47536fbfaf
+    rows: 73275
+    bytes: 3619189
+    sha256: 45a50f81c58d5c9074508c27e7baee6f25b80d9881e56d56f065e9e0b48dbe16
     columns:
     - word
     - base_lemma
@@ -135,15 +135,15 @@ tables:
       - source_pos
       - target_pos
       - sources
-      rows: 3685
-      bytes: 182171
-      sha256: 208b7ea2b504cd58ea442f8eb679abad9f39c9133c5618ce6d13a6718f3a4b39
+      rows: 3679
+      bytes: 181921
+      sha256: 93d0d401a9a61e9ce661a3643a539ff7d0539ff287b6fdc627b99a5d6937622f
   ambiguous:
     path: ambiguous.tsv
     storage: local
-    rows: 8183
-    bytes: 532475
-    sha256: 3dba986461dc52c6dd6d11b3abbd223b232054b8f592c3bad64c02ecae6a32c1
+    rows: 8181
+    bytes: 532357
+    sha256: e046c8c642d0f337ad4f24ca6a34ecb5bf1b4e8f4e9882527409d17b636ffeb7
     columns:
     - word
     - base_lemma
@@ -340,19 +340,20 @@ deferred:
   - name: polish_wfn
     description: Polish WFN links without a usable known affix, set aside for later
       review.
-    deferred_count: 140164
+    deferred_count: 140275
     by_reason:
       lemma_not_in_stage01: 703
-      morphynet_priority: 592
+      morphynet_priority: 585
       negation: 75795
       no_concatenation: 59024
       pl_only_short_affix: 18
+      suffix_form_only: 118
       unknown_affix: 4032
     path: deferred/polish_wfn.tsv
     storage: local
-    rows: 140164
-    bytes: 5598879
-    sha256: 9d98164d1c53a343aab09f4c2d90f9f5ee85923edffd3d6ed09d9aeecb7771cf
+    rows: 140275
+    bytes: 5602713
+    sha256: 01c83751f5cb4f9a65fa6c0030602053faaa23ba4abd293a613b0ed445561dbb
     columns:
     - word
     - base_lemma
@@ -360,8 +361,8 @@ deferred:
     sample_file:
       path: deferred/sample_polish_wfn.tsv
       storage: git
-      rows: 1417
-      sha256: c9762519ffb8f86277f38d8ed9c2a31e95dac94a5cc837061b31642890848542
+      rows: 1418
+      sha256: c8d2eeff0f4fce50a252eb24bf1bfbab34916dd0587197fa317a7c17da8be2cf
 linguistic:
   rules:
   - name: conflicting_morphemes
