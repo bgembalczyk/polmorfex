@@ -53,6 +53,7 @@ blacheccy	polimorf,sgjp	-	blachecki	subst:pl:nom.voc:m1	nazwisko	-	-	-	title	-
 blachurą	polimorf,sgjp	-	blachura	subst:sg:inst:f|subst:sg:inst:m1	nazwisko	-	-	-	title	-
 bledniałoby	polimorf,sgjp	-	blednieć	cond:sg:n:ter:imperf	-	-	-	-	lower	-
 blichującą	polimorf,sgjp	-	blichować	pact:sg:acc.inst:f:imperf:aff	-	-	-	-	lower	-
+blu-ray	ccpl	ccpl	-	-	-	-	-	-	-	-
 blumkowski	polimorf,sgjp	polimorf,sgjp	blumkowski	subst:sg:nom:m1|subst:sg:voc:m1	nazwisko	-	-	-	title	-
 boliwariańska	polimorf,sgjp	-	boliwariański	adj:sg:nom.voc:f:pos	-	-	-	-	lower	-
 borysewach	polimorf,sgjp	-	borysew	subst:pl:loc:m3	nazwa_geograficzna	-	-	-	title	-
@@ -76,7 +77,7 @@ celerowie	polimorf,sgjp	-	celer	subst:pl:nom.voc:m1	nazwisko	-	-	-	title	-
 cerberowskim	polimorf,sgjp	-	cerberowski	adj:pl:dat:m1.m2.m3.f.n:pos|adj:sg:inst:m1.m2.m3.n:pos|adj:sg:loc:m1.m2.m3.n:pos	-	-	-	-	lower	-
 ceremoniarsku	polimorf,sgjp	-	ceremoniarski	adjp:dat	-	-	-	-	lower	-
 certyfikacją	polimorf,sgjp	-	certyfikacja	subst:sg:inst:f	-	-	-	-	lower	-
-cha	korba,nkjp1m,polimorf,sgjp	korba,nkjp1m,polimorf,sgjp	cha	interj	-	-	-	-	lower|title	korba=3|nkjp1m=3
+cha	ccpl,korba,nkjp1m,polimorf,sgjp	ccpl,korba,nkjp1m,polimorf,sgjp	cha	interj|xxx	-	-	-	-	lower|title	ccpl=1|korba=3|nkjp1m=3
 chandrujemy	polimorf,sgjp	-	chandrować	fin:pl:pri:imperf	-	indyw.	-	-	lower	-
 chlubotałabyś	polimorf,sgjp	-	chlubotać	cond:sg:f:sec:imperf	-	-	-	-	lower	-
 chmielników	polimorf,sgjp	-	chmielnik	subst:pl:gen.acc:m1|subst:pl:gen:m3	nazwa_geograficzna|nazwisko	zwykle_lp	-	-	lower|title	-
@@ -101,6 +102,7 @@ cierpnęłaś	polimorf,sgjp	-	cierpnąć	praet:sg:f:sec:imperf	-	rzad.	-	-	lower
 cipcię	polimorf	-	cipcia	subst:sg:acc:f	-	-	-	-	lower	-
 cisieńskości	polimorf,sgjp	-	cisieńskość	subst:pl:gen:f|subst:pl:nom.acc.voc:f|subst:sg:dat.loc:f|subst:sg:gen:f|subst:sg:voc:f	-	-	-	-	lower	-
 cofnymi	polimorf,sgjp	-	cofny	adj:pl:inst:m1.m2.m3.f.n:pos|subst:pl:inst:m2	-	-	-	-	lower	-
+comments	ccpl	ccpl	comments	xxx	-	-	-	-	lower	ccpl=1
 cudzołożyłem	polimorf,sgjp	-	cudzołożyć	praet:sg:m1.m2.m3:pri:imperf	-	-	-	-	lower	-
 cudzącego	polimorf,sgjp	-	cudzić	pact:sg:acc:m1.m2:imperf:aff|pact:sg:gen:m1.m2.m3.n:imperf:aff	-	daw.	-	-	lower	-
 cukrowaciałbym	polimorf,sgjp	-	cukrowacieć	cond:sg:m1.m2.m3:pri:imperf	-	-	-	-	lower	-
@@ -137,7 +139,7 @@ diuperom	polimorf,sgjp	-	diupero	subst:pl:dat:m1	nazwisko	-	-	-	title	-
 dobranowskimi	polimorf,sgjp	-	dobranowska|dobranowski	subst:pl:inst:f|subst:pl:inst:m1	nazwisko	-	-	-	title	-
 doczuciem	polimorf,sgjp	-	doczuć	ger:sg:inst:n:perf:aff	-	rzad.	-	-	lower	-
 dogasającą	polimorf,sgjp	-	dogasać	pact:sg:acc.inst:f:imperf:aff	-	-	-	-	lower	-
-doi	korba,polimorf,sgjp	-	doić	fin:sg:ter:imperf	-	-	-	-	lower	korba=1
+doi	ccpl,korba,polimorf,sgjp	-	doić	fin:sg:ter:imperf	-	-	-	-	lower	ccpl=1|korba=1
 dojebywaniu	polimorf,sgjp	-	dojebywać	ger:sg:dat.loc:n:imperf:aff	-	wulg.	-	-	lower	-
 dokumentowanych	polimorf,sgjp	-	dokumentować	ppas:pl:acc:m1:imperf:aff|ppas:pl:gen.loc:m1.m2.m3.f.n:imperf:aff	-	-	-	-	lower	-
 dolnobrzeskość	polimorf,sgjp	polimorf,sgjp	dolnobrzeskość	subst:sg:acc:f|subst:sg:nom:f	-	-	-	-	lower	-
@@ -196,7 +198,7 @@ energiochłonno	polimorf,sgjp	-	energiochłonny	adja	-	-	-	-	lower	-
 engelmannów	polimorf	-	engelmann	subst:pl:gen.acc:m1	nazwisko	-	-	-	title	-
 esperantystki	polimorf,sgjp	-	esperantystka	subst:pl:nom.acc.voc:f|subst:sg:gen:f	-	-	-	-	lower	-
 eure	polimorf	polimorf	eure	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:n:ncol	nazwa_geograficzna	zwykle_lp	-	-	title	-
-ewakuować	korba,morphynet,nkjp1m,polimorf,sgjp	korba,morphynet,nkjp1m,polimorf,sgjp	ewakuować	inf:imperf|inf:imperf.perf|inf:perf	-	-	-	-	lower	korba=1|nkjp1m=2
+ewakuować	ccpl,korba,morphynet,nkjp1m,polimorf,sgjp	ccpl,korba,morphynet,nkjp1m,polimorf,sgjp	ewakuować	inf:imperf|inf:imperf.perf|inf:perf	-	-	-	-	lower	korba=1|nkjp1m=2
 ewodie	polimorf,sgjp	-	ewodia	subst:pl:nom.acc.voc:f	imię	-	-	-	title	-
 expresy	polimorf,sgjp	-	expres	subst:pl:nom.acc.voc:m3	-	-	-	-	lower	-
 fakturowalibyście	polimorf,sgjp	-	fakturować	cond:pl:m1:sec:imperf	-	-	-	-	lower	-
@@ -268,7 +270,7 @@ hasiów	polimorf,sgjp	-	haś	subst:pl:gen.acc:m1	nazwisko	-	-	-	title	-
 higrometru	polimorf,sgjp	-	higrometr	subst:sg:gen:m3	-	-	-	-	lower	-
 hipnoanalgezją	polimorf	-	hipnoanalgezja	subst:sg:inst:f	-	-	-	-	lower	-
 hipnodramo	polimorf	-	hipnodrama	subst:sg:voc:f	-	-	-	-	lower	-
-hipoteza	nkjp1m,polimorf,sgjp	nkjp1m,polimorf,sgjp	hipoteza	subst:sg:nom:f	-	-	-	-	lower	nkjp1m=1
+hipoteza	ccpl,nkjp1m,polimorf,sgjp	ccpl,nkjp1m,polimorf,sgjp	hipoteza	subst:sg:nom:f	-	-	-	-	lower	nkjp1m=1
 hismatach	polimorf	-	hismat	subst:pl:loc:m3	-	-	-	-	lower	-
 holyfieldów	polimorf	-	holyfield	subst:pl:gen.acc:m1	nazwisko	-	-	-	title	-
 homeryzowałaby	polimorf,sgjp	-	homeryzować	cond:sg:f:ter:imperf	-	-	-	-	lower	-
@@ -395,7 +397,7 @@ lafajetowami	polimorf,sgjp	-	lafajetowo	subst:pl:inst:n:ncol	nazwa_geograficzna	
 lakierniczościami	polimorf,sgjp	-	lakierniczość	subst:pl:inst:f	-	-	-	-	lower	-
 landszaftowe	polimorf,sgjp	-	landszaftowy	adj:pl:acc:m2.m3.f.n:pos|adj:pl:nom.voc:m2.m3.f.n:pos|adj:sg:acc:n:pos|adj:sg:nom.voc:n:pos	-	przest.	-	-	lower	-
 laskowcom	polimorf,sgjp	-	laskowiec	subst:pl:dat:m3	nazwa_geograficzna	zwykle_lp	-	-	title	-
-late	nkjp1m	nkjp1m	late	xxx	-	-	-	-	lower	nkjp1m=1
+late	ccpl,nkjp1m	ccpl,nkjp1m	late	subst:sg:acc:m3|xxx	-	-	-	-	lower	ccpl=1|nkjp1m=1
 laurowy	korba,morphynet,nkjp1m,polimorf,sgjp	korba,morphynet,nkjp1m,polimorf,sgjp	laurowy	adj:sg:acc:m3:pos|adj:sg:nom.voc:m1.m2.m3:pos	-	-	-	owy:suffix	lower	nkjp1m=1
 leciuśkością	polimorf,sgjp	-	leciuśkość	subst:sg:inst:f	-	-	-	-	lower	-
 lecznik	polimorf,sgjp	polimorf,sgjp	lecznik	subst:sg:nom:m1	-	indyw.	-	-	lower	-
@@ -483,7 +485,7 @@ mrągowiuszowi	polimorf	-	mrągowiusz	subst:sg:dat:m1	nazwisko	-	-	-	title	-
 mszczonowskiemu	polimorf,sgjp	-	mszczonowski	adj:sg:dat:m1.m2.m3.n:pos	-	-	-	-	lower	-
 muchalskie	polimorf,sgjp	-	muchalska|muchalski	depr:pl:nom.acc.voc:m2|subst:pl:nom.acc.voc:f	nazwisko	-	-	-	title	-
 multipleksowałybyśmy	polimorf	-	multipleksować	cond:pl:m2.m3.f.n:pri:imperf	-	-	-	-	lower	-
-muszą	korba,nkjp1m,polimorf,sgjp	-	musieć|musić|musza|muszy	adj:sg:acc:f:pos|adj:sg:inst:f:pos|fin:pl:ter:imperf|subst:sg:inst:f	-	daw.	-	-	lower|title	korba=77|nkjp1m=146
+muszą	ccpl,korba,nkjp1m,polimorf,sgjp	-	musieć|musić|musza|muszy	adj:sg:acc:f:pos|adj:sg:inst:f:pos|fin:pl:ter:imperf|subst:sg:inst:f	-	daw.	-	-	lower|title	ccpl=25|korba=77|nkjp1m=146
 myjki	polimorf,sgjp	-	myjka	subst:pl:nom.acc.voc:f|subst:sg:gen:f	-	-	-	-	lower	-
 męskonieżywotne	polimorf,sgjp	-	męskonieżywotny	adj:pl:acc:m2.m3.f.n:pos|adj:pl:nom.voc:m2.m3.f.n:pos|adj:sg:acc:n:pos|adj:sg:nom.voc:n:pos	-	jęz.	-	-	lower	-
 mętniące	polimorf,sgjp	-	mętnić	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff|pact:sg:nom.acc.voc:n:imperf:aff	-	indyw.	-	-	lower	-
@@ -534,12 +536,13 @@ naszczycie	polimorf,sgjp	-	naszczać	fin:pl:sec:perf	-	pot.	-	-	lower	-
 naszkliłaś	polimorf,sgjp	-	naszklić	praet:sg:f:sec:perf	-	-	-	-	lower	-
 natańczyłaś	polimorf,sgjp	-	natańczyć	praet:sg:f:sec:perf	-	-	-	-	lower	-
 natrafiałaś	polimorf,sgjp	-	natrafiać	praet:sg:f:sec:imperf	-	-	-	-	lower	-
+naturals	ccpl	ccpl	naturals	subst:sg:nom:n	-	-	-	-	title	ccpl=1
 nawiązywaniem	polimorf,sgjp	-	nawiązywać	ger:sg:inst:n:imperf:aff	-	-	-	-	lower	-
 nawytyka	polimorf,sgjp	-	nawytykać	fin:sg:ter:perf	-	rzad.	-	-	lower	-
 nazachwycałbym	polimorf,sgjp	-	nazachwycać	cond:sg:m1.m2.m3:pri:perf	-	-	-	-	lower	-
 nazamawiaj	polimorf,sgjp	-	nazamawiać	impt:sg:sec:perf	-	-	-	-	lower	-
 nazuciach	polimorf,sgjp	-	nazuć	ger:pl:loc:n:perf:aff	-	daw.	-	-	lower	-
-nazwać	korba,morphynet,nkjp1m,polimorf,sgjp	korba,morphynet,nkjp1m,polimorf,sgjp	nazwać	inf:perf	-	-	-	ać:suffix|na:prefix	lower	korba=22|nkjp1m=26
+nazwać	ccpl,korba,morphynet,nkjp1m,polimorf,sgjp	ccpl,korba,morphynet,nkjp1m,polimorf,sgjp	nazwać	inf:perf	-	-	-	ać:suffix|na:prefix	lower	ccpl=8|korba=22|nkjp1m=26
 naładowałyby	polimorf,sgjp	-	naładować	cond:pl:m2.m3.f.n:ter:perf	-	-	-	-	lower	-
 nażerujesz	polimorf,sgjp	-	nażerować	fin:sg:sec:perf	-	-	-	-	lower	-
 nażętej	polimorf,sgjp	-	nażąć	ppas:sg:gen.dat.loc:f:perf:aff	-	-	-	-	lower	-
@@ -1107,7 +1110,7 @@ pocierałoś	polimorf,sgjp	-	pocierać	praet:sg:n:sec:imperf	-	-	-	-	lower	-
 pociskowej	polimorf,sgjp	-	pociskowy	adj:sg:dat:f:pos|adj:sg:gen:f:pos|adj:sg:loc:f:pos	-	-	-	-	lower	-
 podchyliły	polimorf,sgjp	-	podchylić	praet:pl:m2.m3.f.n:perf|praet:pl:m2.m3.f.n:ter:perf	-	-	-	-	lower	-
 podczyszczenia	polimorf,sgjp	-	podczyścić	ger:pl:nom.acc:n:perf:aff|ger:sg:gen:n:perf:aff	-	-	-	-	lower	-
-poddawać	korba,morphynet,nkjp1m,polimorf,sgjp	korba,morphynet,nkjp1m,polimorf,sgjp	poddawać	inf:imperf	-	-	-	pod:prefix	lower	korba=1|nkjp1m=4
+poddawać	ccpl,korba,morphynet,nkjp1m,polimorf,sgjp	ccpl,korba,morphynet,nkjp1m,polimorf,sgjp	poddawać	inf:imperf	-	-	-	pod:prefix	lower	korba=1|nkjp1m=4
 poddymałyśmy	polimorf,sgjp	-	poddymać	praet:pl:m2.m3.f.n:pri:imperf	-	przest.	-	-	lower	-
 podgniciem	polimorf,sgjp	-	podgnić	ger:sg:inst:n:perf:aff	-	-	-	-	lower	-
 podgrabiami	polimorf,sgjp	-	podgrabie	subst:pl:inst:n:ncol	człon_nazwy_geograficznej	-	-	-	title	-
@@ -1144,7 +1147,7 @@ polanin	korba,nkjp1m,polimorf,sgjp	korba,nkjp1m,polimorf,sgjp	polanin	subst:sg.p
 polaryskop	polimorf	polimorf	polaryskop	subst:sg:nom.acc:m3	-	-	-	-	lower	-
 policzbować	polimorf,sgjp	polimorf,sgjp	policzbować	inf:perf	-	daw.	-	-	lower	-
 politruku	polimorf,sgjp	-	politruk	subst:sg:loc:m1|subst:sg:voc:m1	-	pot.	-	-	lower	-
-politykiem	nkjp1m,polimorf,sgjp	-	polityk	subst:sg:inst:m1	-	-	-	-	lower	nkjp1m=13
+politykiem	ccpl,nkjp1m,polimorf,sgjp	-	polityk	subst:sg:inst:m1	-	-	-	-	lower	ccpl=1|nkjp1m=13
 polon	morphynet,polimorf,sgjp	morphynet,polimorf,sgjp	polon	subst:sg:nom.acc:m3	-	-	-	-	lower	-
 polonofobiom	polimorf,sgjp	-	polonofobia	subst:pl:dat:f	-	-	-	-	lower	-
 poluchach	polimorf,sgjp	-	poluch	subst:pl:loc:m2	-	-	-	-	lower	-
@@ -1359,7 +1362,7 @@ rybonukleaz	polimorf,sgjp	-	rybonukleaza	subst:pl:gen:f	-	-	-	-	lower	-
 ryple	polimorf,sgjp	-	rypel	depr:pl:nom.acc.voc:m2	nazwisko	-	-	-	title	-
 ryzowałeś	polimorf,sgjp	-	ryzować	praet:sg:m1.m2.m3:sec:imperf	-	-	-	-	lower	-
 rzakt	polimorf,sgjp	-	rzakta	subst:pl:gen:f	nazwa_geograficzna	-	-	-	title	-
-rzekę	korba,nkjp1m,polimorf,sgjp	-	rzec|rzeka	fin:sg:pri:biasp|fin:sg:pri:imperf|fin:sg:pri:perf|subst:sg:acc:f	człon_nazwy_geograficznej	daw.|niezal.	-	-	lower|title	korba=85|nkjp1m=11
+rzekę	ccpl,korba,nkjp1m,polimorf,sgjp	-	rzec|rzeka	fin:sg:pri:biasp|fin:sg:pri:imperf|fin:sg:pri:perf|subst:sg:acc:f	człon_nazwy_geograficznej	daw.|niezal.	-	-	lower|title	ccpl=1|korba=85|nkjp1m=11
 rzeszutku	polimorf,sgjp	-	rzeszutek	subst:sg:loc:m1|subst:sg:voc:m1	nazwisko	-	-	-	title	-
 rzeźnictwu	polimorf,sgjp	-	rzeźnictwo	subst:sg:dat:n:ncol	-	-	-	-	lower	-
 rzeżączkę	polimorf,sgjp	-	rzeżączka	subst:sg:acc:f	-	med.	-	-	lower	-
@@ -1756,7 +1759,7 @@ zaznawaną	polimorf,sgjp	-	zaznawać	ppas:sg:acc.inst:f:imperf:aff	-	-	-	-	lower
 zażywiłyście	polimorf,sgjp	-	zażywić	praet:pl:m2.m3.f.n:sec:perf	-	daw.	-	-	lower	-
 zażyznieniom	polimorf,sgjp	-	zażyznić	ger:pl:dat:n:perf:aff	-	daw.	-	-	lower	-
 zbiedniłobym	polimorf,sgjp	-	zbiednić	cond:sg:n:pri:perf	-	daw.	-	-	lower	-
-zbierane	korba,nkjp1m,polimorf,sgjp	-	zbierać	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff|ppas:pl:nom:f:imperf:aff|ppas:pl:nom:m3:imperf:aff|ppas:pl:nom:m:imperf:aff:pos|ppas:pl:nom:n:imperf:aff|ppas:pl:nom:n:imperf:aff:pos|ppas:sg:nom.acc.voc:n:imperf:aff|ppas:sg:nom:n:imperf:aff:pos	-	-	-	-	lower	korba=4|nkjp1m=5
+zbierane	ccpl,korba,nkjp1m,polimorf,sgjp	-	zbierać	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff|ppas:pl:nom:f:imperf:aff|ppas:pl:nom:m3:imperf:aff|ppas:pl:nom:m:imperf:aff:pos|ppas:pl:nom:n:imperf:aff|ppas:pl:nom:n:imperf:aff:pos|ppas:sg:nom.acc.voc:n:imperf:aff|ppas:sg:nom:n:imperf:aff:pos	-	-	-	-	lower	ccpl=1|korba=4|nkjp1m=5
 zbroniliśmy	polimorf,sgjp	-	zbronić	praet:pl:m1:pri:perf	-	daw.	-	-	lower	-
 zbuchtuj	polimorf,sgjp	-	zbuchtować	impt:sg:sec:perf	-	łow.|żegl.	-	-	lower	-
 zbydlęcaniami	polimorf,sgjp	-	zbydlęcać	ger:pl:inst:n:imperf:aff	-	-	-	-	lower	-
@@ -1811,7 +1814,7 @@ zweganizowałem	polimorf,sgjp	-	zweganizować	praet:sg:m1.m2.m3:pri:perf	-	-	-	-
 zwieźli	polimorf,sgjp	-	zwieźć	praet:pl:m1:perf|praet:pl:m1:ter:perf	-	-	-	-	lower	-
 zwizualizowały	polimorf,sgjp	-	zwizualizować	praet:pl:m2.m3.f.n:perf|praet:pl:m2.m3.f.n:ter:perf	-	-	-	-	lower	-
 zwroszonych	polimorf,sgjp	-	zwroszyć	ppas:pl:acc:m1:perf:aff|ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff	-	rzad.	-	-	lower	-
-złapie	nkjp1m,polimorf,sgjp	-	złapać	fin:sg:ter:perf	-	-	-	-	lower	nkjp1m=6
+złapie	ccpl,nkjp1m,polimorf,sgjp	-	złapać	fin:sg:ter:perf	-	-	-	-	lower	ccpl=1|nkjp1m=6
 złorzeczącego	korba,polimorf,sgjp	-	złorzeczyć	pact:sg:acc:m1.m2:imperf:aff|pact:sg:gen:m1.m2.m3.n:imperf:aff|pact:sg:gen:m:imperf:aff:pos	-	-	-	-	lower	korba=1
 złotopodobnej	polimorf	-	złotopodobny	adj:sg:dat:f:pos|adj:sg:gen:f:pos|adj:sg:loc:f:pos	-	-	-	-	lower	-
 ładowarkozmywarkami	polimorf	-	ładowarkozmywarka	subst:pl:inst:f	-	-	-	-	lower	-

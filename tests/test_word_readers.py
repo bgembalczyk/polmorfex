@@ -1,5 +1,6 @@
 """Tests for the readers of sources used only by the word list."""
 
+import zipfile
 from typing import TYPE_CHECKING
 
 from polmorfex.core.word_readers import _OTHER_SOURCES, Entry
@@ -24,3 +25,30 @@ def test_vulgarisms_are_marked(tmp_path: Path) -> None:
         Entry("chuj", qualifiers="wulg."),
         Entry("chuja", qualifiers="wulg."),
     ]
+
+
+def test_ccpl_counts_a_shared_document_once(tmp_path: Path) -> None:
+    """Both releases are read; macOS resource forks are not."""
+    _, reader = _OTHER_SOURCES["ccpl"]
+    xml = (
+        "<chunkList><tok><orth>leci</orth>"
+        '<lex disamb="1"><base>lecie\u0107</base><ctag>fin</ctag></lex>'
+        "</tok></chunkList>"
+    )
+    paths = (tmp_path / "new.zip", tmp_path / "old.zip")
+    for path in paths:
+        with zipfile.ZipFile(path, "w") as archive:
+            archive.writestr(f"{path.stem}/1.ann.xml", xml)
+            archive.writestr(f"__MACOSX/{path.stem}/._1.ann.xml", "junk")
+    assert list(reader(paths)) == [
+        Entry("leci", "lecie\u0107", "fin", token=True)
+    ]
+
+
+def test_ccpl_keeps_the_words_of_a_broken_document(tmp_path: Path) -> None:
+    """Some documents are not well-formed XML."""
+    _, reader = _OTHER_SOURCES["ccpl"]
+    path = tmp_path / "a.zip"
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("a/1.ann.xml", "<tok><orth>jest</orth><base>M/base>")
+    assert list(reader((path,))) == [Entry("jest", token=True)]

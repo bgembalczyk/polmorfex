@@ -1,7 +1,10 @@
 """Readers yielding each source's words and what it says of them."""
 
+import html
 import io
 import json
+import re
+import xml.etree.ElementTree as ET
 import zipfile
 from functools import partial
 from typing import TYPE_CHECKING, NamedTuple
@@ -139,6 +142,43 @@ def _vulgarisms(paths: tuple[Path, ...]) -> Iterator[Entry]:
         yield Entry(line.strip(), qualifiers="wulg.")
 
 
+def _ccpl(paths: tuple[Path, ...]) -> Iterator[Entry]:
+    """Read CCPL; a document found in both releases is counted once."""
+    seen: set[str] = set()
+    for path in paths:
+        with zipfile.ZipFile(path) as archive:
+            for member in archive.namelist():
+                document = member.rsplit("/", 1)[-1]
+                if (
+                    not document.endswith(".ann.xml")
+                    or document.startswith("._")
+                    or document in seen
+                ):
+                    continue
+                seen.add(document)
+                yield from _ccl_document(archive.read(member))
+
+
+def _ccl_document(xml: bytes) -> Iterator[Entry]:
+    try:
+        # Archive integrity is verified by SHA-256.
+        root = ET.fromstring(xml)  # noqa: S314
+    except ET.ParseError:
+        # A few hand-edited documents are broken: keep their words.
+        for orth in re.findall(r"<orth>([^<]*)</orth>", xml.decode()):
+            yield Entry(html.unescape(orth), token=True)
+    else:
+        yield from map(_ccl_token, root.iter("tok"))
+
+
+def _ccl_token(token: ET.Element) -> Entry:
+    lex = token.find("lex[@disamb='1']")
+    lex = token.find("lex") if lex is None else lex
+    lemma = "" if lex is None else lex.findtext("base", "")
+    tag = "" if lex is None else lex.findtext("ctag", "")
+    return Entry(token.findtext("orth", ""), lemma, tag, token=True)
+
+
 def _text_lines(path: Path) -> Iterator[str]:
     with path.open(encoding="utf-8") as handle:
         yield from handle
@@ -150,6 +190,8 @@ _OTHER_SOURCES: dict[
     str, tuple[tuple[str, ...], Callable[[tuple[Path, ...]], Iterator[Entry]]]
 ] = {
     "ban_pl_vulgarisms": (("polish_vulgarisms.txt",), _vulgarisms),
+    # The newer release first.
+    "ccpl": (("CCPL_rev_2.zip", "ccpl-3.05.zip"), _ccpl),
 }
 
 
