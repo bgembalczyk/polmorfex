@@ -5,7 +5,6 @@ iso639_3: pol
 upstream:
   website: http://hdl.handle.net/11321/637
   repository: CLARIN-PL
-  version: rev_2
   published: "2019-04-03"
   imported_at: "2026-12-17"
 license:
@@ -23,6 +22,7 @@ citation:
 files:
   - path: CCPL_rev_2.zip
     storage: external
+    version: rev_2
     url: >-
       https://clarin-pl.eu/server/api/core/bitstreams/bd779430-0fbd-4b38-9bd1-477a0336fda2/content
     sha256: fe540e193f3b31f3e5a2769881e7a047718e208011d932dea6fee297a4a36abf
@@ -36,13 +36,28 @@ files:
       tokens: 400264
       tokens_with_multiple_selected_analyses: 1028
       incomplete_tokens_with_one_selected_analysis: 5
+  - path: ccpl-3.05.zip
+    storage: external
+    version: "3.05"
+    url: >-
+      https://clarin-pl.eu/server/api/core/bitstreams/03e7b5ce-91e6-4123-b764-e3b5bcf85ab8/content
+    sha256: 988939ac82ec2db1e86e95c693326cdd83753a33211a2535e9b3eed1c8596406
+    bytes: 7390199
+    kind: annotated_corpus
+    format: zip
+    encoding: utf-8
+    stats:
+      documents: 7561
+      unparsable_documents: 10
+      tokens: 400604
 notes:
   - >-
     Fetched as CCL XML, with one XML file per document. Fields include
     token form, lemma, NKJP tag, and named entity annotations.
   - >-
-    Counts cover all CCL documents in the archive and exclude the AppleDouble
-    files in the __MACOSX directory.
+    The versions share 5,987 document IDs. The rev_2 counts exclude the
+    AppleDouble files in __MACOSX. The 3.05 token count covers the XML
+    documents that parse.
   - >-
     The annotation guidelines are a separate PDF in the same record.
   - >-

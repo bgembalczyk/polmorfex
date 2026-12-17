@@ -2,9 +2,12 @@
 
 Katalog `data/sources/` przechowuje katalog i metadane zasobów wejściowych
 dla języka polskiego. Każde źródło ma własny podkatalog `data/sources/<grupa>/<id>/`.
-Grupy to `lexical/` (zbiory z metadanymi o słowach: słowniki, listy,
-anotowane korpusy) i [`texts/`](texts/README.md) (same teksty, na razie
-pusta). Podkatalog źródła zawiera:
+Grupy to `lexical/` (zbiory z metadanymi gramatycznymi, morfologicznymi lub
+słowotwórczymi: słowniki fleksyjne, sieci derywacyjne, listy afiksów,
+etymologie, korpusy anotowane morfologicznie) oraz
+[`texts/`](texts/README.md) (korpusy tekstowe i zasoby bez analizy
+gramatycznej czy słowotwórczej — również wtedy, gdy zawierają same definicje
+haseł lub etykiety pozalingwistyczne, np. sentyment). Podkatalog źródła zawiera:
 
 - `SOURCE.yaml` — metadane pochodzenia (repozytorium/URL, przypięty commit lub
   wersja, data importu, licencja, cytowanie, suma kontrolna lub adres listy
@@ -101,4 +104,5 @@ polecenie.
 | `plwiktionary` | [Polski Wikisłownik](https://dumps.wikimedia.org/plwiktionary/) | external (`data/downloads/lexical/plwiktionary/`) | Najnowszy zrzut treści wielojęzycznego słownika | `plwiktionary-latest-pages-articles.xml.bz2` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [`lexical/plwiktionary/SOURCE.yaml`](lexical/plwiktionary/SOURCE.yaml) |
 | `kaikki_plwiktionary` | [Kaikki](https://kaikki.org/plwiktionary/) | external (`data/downloads/lexical/kaikki_plwiktionary/`) | Polskie hasła polskiego Wikisłownika (126 815): etymologie, wyrazy pokrewne, formy, przykłady zdań | `plwiktionary-pl.jsonl.gz` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [`lexical/kaikki_plwiktionary/SOURCE.yaml`](lexical/kaikki_plwiktionary/SOURCE.yaml) |
 | `kaikki_enwiktionary` | [Kaikki](https://kaikki.org/dictionary/Polish/) | external (`data/downloads/lexical/kaikki_enwiktionary/`) | Polskie hasła angielskiego Wikisłownika (200 176): rozbiory morfologiczne w etymologiach, formy, przykłady zdań | `enwiktionary-pl.jsonl.gz` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [`lexical/kaikki_enwiktionary/SOURCE.yaml`](lexical/kaikki_enwiktionary/SOURCE.yaml) |
-| `ccpl` | [Corpus of the Colloquial Polish Language](https://hdl.handle.net/11321/637) (`rev_2`) | external (`data/downloads/lexical/ccpl/`) | Ręcznie tagowany korpus języka potocznego z sieci (400 264 tokeny w 6 755 dokumentach; lematy, tagi NKJP, anotacje nazw własnych) | `CCPL_rev_2.zip` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [`lexical/ccpl/SOURCE.yaml`](lexical/ccpl/SOURCE.yaml) |
+| `ccpl` | [Corpus of the Colloquial Polish Language](https://hdl.handle.net/11321/637) (`rev_2`, `3.05`) | external (`data/downloads/lexical/ccpl/`) | Ręcznie tagowany korpus języka potocznego z sieci. Dwie wersje mają 5 987 wspólnych identyfikatorów dokumentów. | `CCPL_rev_2.zip`, `ccpl-3.05.zip` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [`lexical/ccpl/SOURCE.yaml`](lexical/ccpl/SOURCE.yaml) |
+| `polish_youth_slang_classification` | [Polish Youth Slang Classification](https://huggingface.co/datasets/jziebura/polish_youth_slang_classification) | external (`data/downloads/texts/polish_youth_slang_classification/`) | Przykłady użycia polskiego slangu młodzieżowego z definicjami i sentymentem (5 422 wiersze, 4 040 haseł; bez anotacji gramatycznej/słowotwórczej) | `{train,validation,test}.parquet` | brak deklaracji w repo HF (`NOASSERTION`) | [`texts/polish_youth_slang_classification/SOURCE.yaml`](texts/polish_youth_slang_classification/SOURCE.yaml) |
