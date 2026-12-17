@@ -4,7 +4,8 @@
 
 Zewnętrzne zasoby morfologiczne dla języka polskiego są przechowywane osobno
 dla każdego źródła w [`data/sources/`](data/sources/README.md) w grupach
-`lexical/` (metadane o słowach) i `texts/` (same teksty), wraz z
+`lexical/` (metadane gramatyczne, morfologiczne lub słowotwórcze) i `texts/`
+(teksty i zasoby bez analizy gramatycznej czy słowotwórczej), wraz z
 plikami metadanych `SOURCE.yaml` (pochodzenie, commit/wersja, licencja,
 cytowanie i sumy kontrolne).
 
