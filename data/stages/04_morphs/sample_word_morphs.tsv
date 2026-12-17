@@ -22,7 +22,7 @@ amonalu	amonal	amonal+u	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:s
 angelicznymi	angeliczny	angeliczn+ymi	stem+ending	2	03c_inflection	0	J	polimorf	0	adj:pl:inst:m1.m2.m3.f.n:pos
 annińskimi	anniński	annińsk+imi	stem+ending	2	03c_inflection	0	J	polimorf	0	adj:pl:inst:m1.m2.m3.f.n:pos
 anoreksyjny	anoreksyjny	anoreksyjn+y	stem+ending	2	03c_inflection	1	J	polimorf	0	adj:sg:acc:m3:pos|adj:sg:nom.voc:m1.m2.m3:pos
-antecesory	antecesor	antecesor+y	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	depr:pl:nom.acc.voc:m2
+antecesory	antecesor	antecesor+y	stem+ending	2	03c_inflection	0	N	korba,polimorf,sgjp	0	depr:pl:nom.acc.voc:m2|subst:pl:acc:m
 antropoidów	antropoid	antropoid+ów	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:pl:gen:m2
 antropopatyzmu	antropopatyzm	antropopatyzm+u	stem+ending	2	03c_inflection	0	N	polimorf	0	subst:sg:gen:m3
 antyestetyczno	antyestetyczny	antyestetyczn+o	stem+ending	2	03c_inflection	0	J	polimorf	0	adja
@@ -82,7 +82,7 @@ bierzwienna	bierzwienna	bierzwienn+a	stem+ending	2	03c_proper_inflection	1	prope
 bilminach	bilminy	bilmin+ach	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:pl:loc:n:pt
 bimbrownictw	bimbrownictwo	bimbrowni+ctw	stem+suffix	2	03c_propagated_suffix	0	N	polimorf,sgjp	0	subst:pl:gen:n:ncol
 biniasy	binias	binias+y	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	depr:pl:nom.acc.voc:m2
-bladych	blady	blad+ych	stem+ending	2	03c_inflection	0	J	nkjp1m,polimorf,sgjp	1	adj:pl:acc:m1:pos|adj:pl:gen:f:pos|adj:pl:gen:m1.m2.m3.f.n:pos|adj:pl:loc:m1.m2.m3.f.n:pos|subst:pl:gen.acc:m1|subst:pl:loc:m1
+bladych	blady	blad+ych	stem+ending	2	03c_inflection	0	J	korba,nkjp1m,polimorf,sgjp	1	adj:pl:acc:m1:pos|adj:pl:gen:f:pos|adj:pl:gen:m1.m2.m3.f.n:pos|adj:pl:loc:m1.m2.m3.f.n:pos|subst:pl:gen.acc:m1|subst:pl:loc:m1
 bladzisynowie	bladzisyn	bladzisyn+owie	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:pl:nom.voc:m1
 blanżerowałybyśmy	blanżerować	blanżerow+ały+by+śmy	stem+ending+clitic+clitic	4	03c_inflection	0	V	polimorf,sgjp	0	cond:pl:m2.m3.f.n:pri:imperf
 bluzgnęłoby	bluzgnąć	bluzg+n+ęło+by	stem+suffix+ending+clitic	4	03c_propagated_suffix	0	V	polimorf,sgjp	0	cond:sg:n:ter:perf
@@ -90,7 +90,7 @@ bobrowaniach	bobrować	bobrow+aniach	stem+ending	2	03c_inflection	0	V	polimorf,s
 bocianiaku	bocianiak	bocianiak+u	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:sg:loc:m1|subst:sg:voc:m1
 bogdziunowi	bogdziun	bogdziun+owi	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:sg:dat:m1
 bohaterki	bohaterka	bohater+k+i	stem+suffix+ending	3	03c_propagated_suffix	0	N	nkjp1m,polimorf,sgjp	5	subst:pl:nom.acc.voc:f|subst:pl:nom:f|subst:sg:gen:f
-bojarem	bojar	bojar+em	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:sg:inst:m1
+bojarem	bojar	bojar+em	stem+ending	2	03c_inflection	0	N	korba,polimorf,sgjp	0	subst:sg:inst:m|subst:sg:inst:m1
 bolebor	bolebor	bolebor	stem	1	03c_proper_inflection	1	proper	polimorf,sgjp	0	subst:sg:nom:m1
 bolejących	bolejący	bolejąc+ych	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adj:pl:acc:m1:pos|adj:pl:gen:m1.m2.m3.f.n:pos|adj:pl:loc:m1.m2.m3.f.n:pos
 bombomiotowi	bombomiot	bombomiot+owi	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:sg:dat:m3
@@ -324,7 +324,7 @@ europejczykowi	europejczyk	eur+o+pejczyk+owi	stem+interfix+stem+ending	4	03c_pro
 fakcyjnemu	fakcyjny	fakcyjn+emu	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adj:sg:dat:m1.m2.m3.n:pos
 falbaneczkach	falbaneczka	falbaneczk+ach	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:pl:loc:f
 farszami	farsz	farsz+ami	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:pl:inst:m3
-feba	feb	feb+a	stem+ending	2	03c_proper_inflection	0	proper	polimorf	0	subst:sg:gen.acc:m1
+feba	feb	feb+a	stem+ending	2	03c_proper_inflection	0	proper	korba,polimorf	0	subst:sg:acc:manim2|subst:sg:gen.acc:m1|subst:sg:gen:m
 fedderem	fedder	fedder+em	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:sg:inst:m1
 felinologiczna	felinologiczny	felinolog+iczn+a	stem+suffix+ending	3	03c_propagated_suffix	0	J	polimorf	0	adj:sg:nom.voc:f:pos
 felisiak	felisiak	felisiak	stem	1	03c_proper_inflection	1	proper	polimorf,sgjp	0	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f|subst:sg:nom:m1
@@ -479,7 +479,7 @@ iwaszkiewiczowi	iwaszkiewicz	iwaszkiewicz+owi	stem+ending	2	03c_proper_inflectio
 izodynamę	izodynama	izodynam+ę	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:sg:acc:f
 izograficznych	izograficzny	izograficzn+ych	stem+ending	2	03c_inflection	0	J	polimorf	0	adj:pl:acc:m1:pos|adj:pl:gen:m1.m2.m3.f.n:pos|adj:pl:loc:m1.m2.m3.f.n:pos
 jadane	jadać	j+ad+ane	stem+suffix+ending	3	03c_propagated_suffix	0	V	polimorf,sgjp	0	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff|ppas:sg:nom.acc.voc:n:imperf:aff
-jajowym	jajowy	jaj+ow+ym	stem+suffix+ending	3	03c_propagated_suffix	0	J	polimorf,sgjp	0	adj:pl:dat:m1.m2.m3.f.n:pos|adj:sg:inst:m1.m2.m3.n:pos|adj:sg:loc:m1.m2.m3.n:pos
+jajowym	jajowy	jaj+ow+ym	stem+suffix+ending	3	03c_propagated_suffix	0	J	korba,polimorf,sgjp	0	adj:pl:dat:m1.m2.m3.f.n:pos|adj:sg:inst:m1.m2.m3.n:pos|adj:sg:inst:n:pos|adj:sg:loc:m1.m2.m3.n:pos
 jakuszków	jakuszko	jakuszk+ów	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:pl:gen.acc:m1
 jamrowskiego	jamrowski	jamrowsk+iego	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:sg:gen.acc:m1
 janikulowie	janikula	janikul+owie	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:pl:nom.voc:m1
@@ -574,7 +574,7 @@ kolejkami	kolejka	kolej+k+ami	stem+suffix+ending	3	03c_propagated_suffix	0	N	pol
 kolejorzom	kolejorz	kolejorz+om	stem+ending	2	03c_proper_inflection	0	proper	polimorf	0	subst:pl:dat:m2
 kolonijnymi	kolonijny	kolonijn+ymi	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adj:pl:inst:m1.m2.m3.f.n:pos
 komisantki	komisantka	komisant+k+i	stem+suffix+ending	3	03c_propagated_suffix	0	N	polimorf,sgjp	0	subst:pl:nom.acc.voc:f|subst:sg:gen:f
-kompanijkę	kompanijka	kompanijk+ę	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:sg:acc:f
+kompanijkę	kompanijka	kompanijk+ę	stem+ending	2	03c_inflection	0	N	korba,polimorf,sgjp	0	subst:sg:acc:f
 kompartmentowymi	kompartmentowy	kompartmentow+ymi	stem+ending	2	03c_inflection	0	J	polimorf	0	adj:pl:inst:m1.m2.m3.f.n:pos
 komponentem	komponent	komponent+em	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:sg:inst:m3
 komunalką	komunalka	komunalk+ą	stem+ending	2	03c_inflection	0	N	polimorf	0	subst:sg:inst:f
@@ -651,7 +651,7 @@ kętrzyńskich	kętrzyński	kętrzyńsk+ich	stem+ending	2	03c_inflection	0	J	pol
 kłapakami	kłapak	kłapak+ami	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:pl:inst:m3
 kłapcińska	kłapcińska	kłapcińsk+a	stem+ending	2	03c_proper_inflection	1	proper	polimorf,sgjp	0	subst:sg:nom:f|subst:sg:voc:f
 kłobiem	kłobie	kłob+iem	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:sg:inst:n:ncol
-kłopotami	kłopot	kłopot+ami	stem+ending	2	03c_inflection	0	N	nkjp1m,polimorf,sgjp	2	subst:pl:inst:m1|subst:pl:inst:m3
+kłopotami	kłopot	kłopot+ami	stem+ending	2	03c_inflection	0	N	korba,nkjp1m,polimorf,sgjp	2	subst:pl:inst:m|subst:pl:inst:m1|subst:pl:inst:m3
 lagerami	lager	lager+ami	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:pl:inst:m2|subst:pl:inst:m3
 laktowegetarianizmami	laktowegetarianizm	laktowegetarianizm+ami	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:pl:inst:m3
 lansowały	lansować	lans+ow+ały	stem+suffix+ending	3	03c_propagated_suffix	0	V	polimorf,sgjp	0	praet:pl:m2.m3.f.n:imperf|praet:pl:m2.m3.f.n:ter:imperf
@@ -710,7 +710,7 @@ mercowie	merc	merc+owie	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sg
 merseburska	merseburski	mersebursk+a	stem+ending	2	03c_inflection	0	J	polimorf	0	adj:sg:nom.voc:f:pos
 metafaza	metafaza	metafaz+a	stem+ending	2	03c_inflection	1	N	polimorf,sgjp	0	subst:sg:nom:f
 mialeń	mialić	mial+eń	stem+ending	2	03c_inflection	0	V	polimorf,sgjp	0	ger:pl:gen:n:imperf:aff
-miastem	miasto	miast+em	stem+ending	2	03c_inflection	0	N	nkjp1m,polimorf,sgjp	27	subst:sg:inst:n:ncol
+miastem	miasto	miast+em	stem+ending	2	03c_inflection	0	N	korba,nkjp1m,polimorf,sgjp	27	subst:sg:inst:n|subst:sg:inst:n:ncol
 miczurinowskich	miczurinowski	miczurin+owsk+ich	stem+suffix+ending	3	03c_propagated_suffix	0	J	polimorf,sgjp	0	adj:pl:acc:m1:pos|adj:pl:gen:m1.m2.m3.f.n:pos|adj:pl:loc:m1.m2.m3.f.n:pos
 mielnikowach	mielnikow	mielnikow+ach	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:pl:loc:m1
 mielusy	mielus	mielus+y	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	depr:pl:nom.acc.voc:m2
@@ -752,7 +752,7 @@ musaka	musaka	musak+a	stem+ending	2	03c_inflection	1	N	polimorf,sgjp	0	subst:sg:
 mydlnicę	mydlnica	mydlnic+ę	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:sg:acc:f
 myknęliby	myknąć	mykn+ęli+by	stem+ending+clitic	3	03c_inflection	0	V	polimorf,sgjp	0	cond:pl:m1:ter:perf
 myliłbyś	mylić	myl+ił+by+ś	stem+ending+clitic+clitic	4	03c_inflection	0	V	polimorf,sgjp	0	cond:sg:m1.m2.m3:sec:imperf
-mylą	mylić	myl+ą	stem+ending	2	03c_inflection	0	V	nkjp1m,polimorf,sgjp	3	fin:pl:ter:imperf
+mylą	mylić	myl+ą	stem+ending	2	03c_inflection	0	V	korba,nkjp1m,polimorf,sgjp	3	fin:pl:ter:imperf
 mączlikowatym	mączlikowaty	mączlik+owat+ym	stem+suffix+ending	3	03c_propagated_suffix	0	J	polimorf,sgjp	0	adj:pl:dat:m1.m2.m3.f.n:pos|adj:sg:inst:m1.m2.m3.n:pos|adj:sg:loc:m1.m2.m3.n:pos
 męcona	męcić	męc+ona	stem+ending	2	03c_inflection	0	V	polimorf,sgjp	0	ppas:sg:nom.voc:f:imperf:aff
 męczykowskiego	męczykowski	męczykowsk+iego	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:sg:gen.acc:m1
@@ -763,7 +763,7 @@ młóćb	młóćba	młóćb	stem	1	03c_inflection	0	N	polimorf,sgjp	0	subst:pl:g
 nabajdurzenia	nabajdurzyć	na+bajdurz+enia	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	ger:pl:nom.acc:n:perf:aff|ger:sg:gen:n:perf:aff
 nabechtaliby	nabechtać	na+becht+ali+by	prefix+stem+ending+clitic	4	03c_propagated_prefix	0	V	polimorf,sgjp	0	cond:pl:m1:ter:perf
 nabożeństwami	nabożeństwo	nabożeństw+ami	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:pl:inst:n:ncol
-nabrzeżach	nabrzeże	nabrzeż+ach	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:pl:loc:n:ncol
+nabrzeżach	nabrzeże	nabrzeż+ach	stem+ending	2	03c_inflection	0	N	korba,polimorf,sgjp	0	subst:pl:loc:n|subst:pl:loc:n:ncol
 nabłyszczań	nabłyszczać	nabłyszcz+ań	stem+ending	2	03c_inflection	0	V	polimorf,sgjp	0	ger:pl:gen:n:imperf:aff
 nabłąkaliśmy	nabłąkać	na+błąk+ali+śmy	prefix+stem+ending+clitic	4	03c_propagated_prefix	0	V	polimorf,sgjp	0	praet:pl:m1:pri:perf
 nacharkałyby	nacharkać	na+chark+ały+by	prefix+stem+ending+clitic	4	03c_propagated_prefix	0	V	polimorf,sgjp	0	cond:pl:m2.m3.f.n:ter:perf
@@ -1225,7 +1225,7 @@ nieporozciąganą	porozciągać	nie+po+rozciąg+aną	prefix+prefix+stem+ending	4
 nieporuszliwy	nieporuszliwy	nieporuszliw+y	stem+ending	2	03c_inflection	1	J	polimorf,sgjp	0	adj:sg:acc:m3:pos|adj:sg:nom.voc:m1.m2.m3:pos
 nieposegregowanym	posegregować	nie+po+segregow+anym	prefix+prefix+stem+ending	4	03c_propagated_prefix	0	V	polimorf,sgjp	0	ppas:pl:dat:m1.m2.m3.f.n:perf:neg|ppas:sg:inst.loc:m1.m2.m3.n:perf:neg
 nieposennymi	nieposenny	nieposenn+ymi	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adj:pl:inst:m1.m2.m3.f.n:pos
-niepospolitym	niepospolity	nie+pospolit+ym	prefix+stem+ending	3	03c_propagated_prefix	0	J	polimorf,sgjp	0	adj:pl:dat:m1.m2.m3.f.n:pos|adj:sg:inst:m1.m2.m3.n:pos|adj:sg:loc:m1.m2.m3.n:pos
+niepospolitym	niepospolity	nie+pospolit+ym	prefix+stem+ending	3	03c_propagated_prefix	0	J	korba,polimorf,sgjp	0	adj:pl:dat:m1.m2.m3.f.n:pos|adj:sg:inst:m1.m2.m3.n:pos|adj:sg:inst:m:pos|adj:sg:loc:m1.m2.m3.n:pos
 niepowichrzenia	powichrzyć	nie+po+wichrz+enia	prefix+prefix+stem+ending	4	03c_propagated_prefix	0	V	polimorf,sgjp	0	ger:pl:nom.acc:n:perf:neg|ger:sg:gen:n:perf:neg
 niepowyjaławianiom	powyjaławiać	nie+po+wyjaław+ianiom	prefix+prefix+stem+ending	4	03c_propagated_prefix	0	V	polimorf,sgjp	0	ger:pl:dat:n:perf:neg
 niepowysypywane	powysypywać	nie+po+wysypyw+ane	prefix+prefix+stem+ending	4	03c_propagated_prefix	0	V	polimorf,sgjp	0	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:neg|ppas:sg:nom.acc.voc:n:perf:neg
@@ -1673,7 +1673,7 @@ opłyniętego	opłynąć	o+płyn+iętego	prefix+stem+ending	3	03c_propagated_pre
 oranjestadczyków	oranjestadczyk	oranjestad+czyk+ów	stem+suffix+ending	3	03c_propagated_suffix	0	N	polimorf	0	subst:pl:gen.acc:m1
 orańskiego	orański	orań+sk+iego	stem+suffix+ending	3	03c_propagated_suffix	0	J	nkjp1m,polimorf,sgjp	2	adj:sg:acc:m1.m2:pos|adj:sg:gen:m1.m2.m3.n:pos|adj:sg:gen:m1:pos|subst:sg:gen:m1
 ordakowi	ordak	ordak+owi	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:sg:dat:m1
-ordynata	ordynat	ordynat+a	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:sg:gen.acc:m1
+ordynata	ordynat	ordynat+a	stem+ending	2	03c_inflection	0	N	korba,polimorf,sgjp	0	subst:sg:acc:manim2|subst:sg:gen.acc:m1|subst:sg:gen:m
 orfinów	orfin	orfin+ów	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:pl:gen.acc:m1
 organoidu	organoid	organoid+u	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:sg:gen:m3
 ornamentowałam	ornamentować	ornament+ow+ała+m	stem+suffix+ending+clitic	4	03c_propagated_suffix	0	V	polimorf,sgjp	0	praet:sg:f:pri:imperf
@@ -1692,7 +1692,7 @@ oszpecali	oszpecać	oszpec+ali	stem+ending	2	03c_inflection	0	V	polimorf,sgjp	0	
 oszukańczymi	oszukańczy	oszukańcz+ymi	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adj:pl:inst:m1.m2.m3.f.n:pos
 osłowic	osłowice	osłowic	stem	1	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:pl:gen:n:pt
 otrupiony	otrupić	o+trup+iony	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	ppas:sg:acc:m3:perf:aff|ppas:sg:nom.voc:m1.m2.m3:perf:aff
-otrzymała	otrzymać	o+trzym+ała	prefix+stem+ending	3	03c_propagated_prefix	0	V	nkjp1m,polimorf,sgjp	39	praet:sg:f:perf|praet:sg:f:ter:perf
+otrzymała	otrzymać	o+trzym+ała	prefix+stem+ending	3	03c_propagated_prefix	0	V	korba,nkjp1m,polimorf,sgjp	39	praet:sg:f:perf|praet:sg:f:ter:perf
 otępiający	otępiający	otępiając+y	stem+ending	2	03c_inflection	1	J	polimorf,sgjp	0	adj:pl:nom.voc:m1:pos|adj:sg:acc:m3:pos|adj:sg:nom.voc:m1.m2.m3:pos
 owidziałoś	owidzieć	o+widz+iało+ś	prefix+stem+ending+clitic	4	03c_propagated_prefix	0	V	polimorf,sgjp	0	praet:sg:n:sec:perf
 ozonosferę	ozonosfera	ozonosfer+ę	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:sg:acc:f
@@ -1727,10 +1727,10 @@ pedologiach	pedologia	pedolog+iach	stem+ending	2	03c_inflection	0	N	polimorf,sgj
 pellet	pellet	pellet	stem	1	03c_inflection	1	N	polimorf,sgjp	0	subst:sg:nom.acc:m3
 pendlowalibyście	pendlować	pendlow+ali+by+ście	stem+ending+clitic+clitic	4	03c_inflection	0	V	polimorf,sgjp	0	cond:pl:m1:sec:imperf
 perejesławów	perejesław	perejesław+ów	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:pl:gen:m3
-perełki	perełka	perełk+i	stem+ending	2	03c_inflection	0	N	nkjp1m,polimorf,sgjp	1	depr:pl:nom.acc.voc:m2|subst:pl:nom.acc.voc:f|subst:sg:gen:f|subst:sg:gen:m1
+perełki	perełka	perełk+i	stem+ending	2	03c_inflection	0	N	korba,nkjp1m,polimorf,sgjp	1	depr:pl:nom.acc.voc:m2|subst:pl:acc:f|subst:pl:nom.acc.voc:f|subst:sg:gen:f|subst:sg:gen:m1
 perfekcjonistyczną	perfekcjonistyczny	perfekcjonistyczn+ą	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adj:sg:acc:f:pos|adj:sg:inst:f:pos
 perkolacyjnym	perkolacyjny	perkolacyjn+ym	stem+ending	2	03c_inflection	0	J	polimorf	0	adj:pl:dat:m1.m2.m3.f.n:pos|adj:sg:inst:m1.m2.m3.n:pos|adj:sg:loc:m1.m2.m3.n:pos
-perski	perski	pers+k+i	stem+suffix+ending	3	03c_propagated_suffix	1	J,N	morphynet,nkjp1m,polimorf,sgjp	3	adj:sg:acc:m3:pos|adj:sg:nom.voc:m1.m2.m3:pos|adj:sg:nom:m2:pos|adj:sg:nom:m3:pos|subst:sg:nom.acc:m3|subst:sg:nom:m1|subst:sg:voc:m1|subst:sg:voc:m3
+perski	perski	pers+k+i	stem+suffix+ending	3	03c_propagated_suffix	1	J,N	korba,morphynet,nkjp1m,polimorf,sgjp	3	adj:sg:acc:m3:pos|adj:sg:nom.voc:m1.m2.m3:pos|adj:sg:nom:m2:pos|adj:sg:nom:m3:pos|adj:sg:nom:m:pos|subst:sg:nom.acc:m3|subst:sg:nom:m1|subst:sg:voc:m1|subst:sg:voc:m3
 peryfrazowałyśmy	peryfrazować	peryfraz+ow+ały+śmy	stem+suffix+ending+clitic	4	03c_propagated_suffix	0	V	polimorf,sgjp	0	praet:pl:m2.m3.f.n:pri:imperf
 perymetrycznym	perymetryczny	perymetr+yczn+ym	stem+suffix+ending	3	03c_propagated_suffix	0	J	polimorf,sgjp	0	adj:pl:dat:m1.m2.m3.f.n:pos|adj:sg:inst:m1.m2.m3.n:pos|adj:sg:loc:m1.m2.m3.n:pos
 peryspermowi	perysperm	perysperm+owi	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:sg:dat:m3
@@ -1774,7 +1774,7 @@ pocierpałbym	pocierpać	pocierp+ał+by+m	stem+ending+clitic+clitic	4	03c_inflec
 pocwałowanie	pocwałować	po+cwałow+anie	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	ger:sg:nom.acc:n:perf:aff
 poczczonego	poczcić	po+czc+zonego	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	ppas:sg:acc:m1.m2:perf:aff|ppas:sg:gen:m1.m2.m3.n:perf:aff
 poczesanymi	poczesać	po+czes+anymi	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	ppas:pl:inst:m1.m2.m3.f.n:perf:aff
-poczobuttach	poczobutt	poczobutt+ach	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:pl:loc:m1
+poczobuttach	poczobutt	poczobutt+ach	stem+ending	2	03c_proper_inflection	0	proper	korba,polimorf,sgjp	0	subst:pl:loc:m|subst:pl:loc:m1
 poczynilibyście	poczynić	po+czyn+ili+by+ście	prefix+stem+ending+clitic+clitic	5	03c_propagated_prefix	0	V	polimorf,sgjp	0	cond:pl:m1:sec:perf
 podarciach	podarcie	po+darc+iach	prefix+stem+ending	3	03c_propagated_prefix	0	N	polimorf,sgjp	0	subst:pl:loc:n:ncol
 podborowiskami	podborowisko	podborowisk+ami	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:pl:inst:n:ncol
@@ -1911,7 +1911,7 @@ powalaliście	powalać	po+wal+ali+ście	prefix+stem+ending+clitic	4	03c_propagat
 powariowała	powariować	po+wariow+ała	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	praet:sg:f:perf|praet:sg:f:ter:perf
 powiadomionego	powiadomić	powiadom+ionego	stem+ending	2	03c_inflection	0	V	polimorf,sgjp	0	ppas:sg:acc:m1.m2:perf:aff|ppas:sg:gen:m1.m2.m3.n:perf:aff
 powieszaniem	powieszać	po+wiesz+aniem	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	ger:sg:inst:n:perf:aff
-powinęła	powinąć	po+win+ęła	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	praet:sg:f:perf|praet:sg:f:ter:perf
+powinęła	powinąć	po+win+ęła	prefix+stem+ending	3	03c_propagated_prefix	0	V	korba,polimorf,sgjp	0	praet:sg:f:perf|praet:sg:f:ter:perf
 powolnieją	powolnieć	po+woln+ieją	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	fin:pl:ter:imperf
 powpinanie	powpinać	po+wpin+anie	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	ger:sg:nom.acc:n:perf:aff
 powstrzymująco	powstrzymujący	powstrzymując+o	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adja
@@ -1931,12 +1931,12 @@ pozakazywaniami	pozakazywać	po+zakazyw+aniami	prefix+stem+ending	3	03c_propagat
 pozaprowadza	pozaprowadzać	po+zaprowadz+a	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	fin:sg:ter:perf
 pozioma	poziomy	poziom+a	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adj:sg:nom.voc:f:pos
 pozrzekałabym	pozrzekać	po+zrzek+ała+by+m	prefix+stem+ending+clitic+clitic	5	03c_propagated_prefix	0	V	polimorf,sgjp	0	cond:sg:f:pri:perf
-pozwoliła	pozwolić	po+zwol+iła	prefix+stem+ending	3	03c_propagated_prefix	0	V	nkjp1m,polimorf,sgjp	15	praet:sg:f:perf|praet:sg:f:ter:perf
+pozwoliła	pozwolić	po+zwol+iła	prefix+stem+ending	3	03c_propagated_prefix	0	V	korba,nkjp1m,polimorf,sgjp	15	praet:sg:f:perf|praet:sg:f:ter:perf
 pośledzonych	pośledzić	po+śledz+onych	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	ppas:pl:acc:m1:perf:aff|ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff
 pożniwnej	pożniwny	po+żniwn+ej	prefix+stem+ending	3	03c_propagated_prefix	0	J	polimorf,sgjp	0	adj:sg:dat:f:pos|adj:sg:gen:f:pos|adj:sg:loc:f:pos
 prandot	prandota	prandot	stem	1	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:pl:gen:f
 prasolów	prasol	prasol+ów	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:pl:gen.acc:m1
-prawdziwi	prawdziwy	prawdziw+i	stem+ending	2	03c_inflection	0	J	nkjp1m,polimorf,sgjp	7	adj:pl:nom.voc:m1:pos|adj:pl:nom:m1:pos
+prawdziwi	prawdziwy	prawdziw+i	stem+ending	2	03c_inflection	0	J	korba,nkjp1m,polimorf,sgjp	7	adj:pl:nom.voc:m1:pos|adj:pl:nom:m1:pos|adj:pl:nom:manim1:pos
 prawiłbym	prawić	praw+ił+by+m	stem+ending+clitic+clitic	4	03c_inflection	0	V	polimorf,sgjp	0	cond:sg:m1.m2.m3:pri:imperf
 prawnopaństwowa	prawnopaństwowy	prawnopaństwow+a	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adj:sg:nom.voc:f:pos
 prawowitszymi	prawowity	praw+o+wit+szymi	stem+interfix+stem+ending	4	03c_propagated_compound	0	J	polimorf,sgjp	0	adj:pl:inst:m1.m2.m3.f.n:com
@@ -1965,7 +1965,7 @@ przeciwwymiotną	przeciwwymiotny	przeciwwymiotn+ą	stem+ending	2	03c_inflection	
 przeczekałyby	przeczekać	prze+czek+ały+by	prefix+stem+ending+clitic	4	03c_propagated_prefix	0	V	polimorf,sgjp	0	cond:pl:m2.m3.f.n:ter:perf
 przeczesywaną	przeczesywać	przeczesyw+aną	stem+ending	2	03c_inflection	0	V	polimorf,sgjp	0	ppas:sg:acc.inst:f:imperf:aff
 przeczyszczałyśmy	przeczyszczać	przeczyszcz+ały+śmy	stem+ending+clitic	3	03c_inflection	0	V	polimorf,sgjp	0	praet:pl:m2.m3.f.n:pri:imperf
-przeczytane	przeczytać	prze+czyt+ane	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:aff|ppas:sg:nom.acc.voc:n:perf:aff
+przeczytane	przeczytać	prze+czyt+ane	prefix+stem+ending	3	03c_propagated_prefix	0	V	korba,polimorf,sgjp	0	ppas:pl:acc:m:perf:aff:pos|ppas:pl:nom.acc.voc:m2.m3.f.n:perf:aff|ppas:sg:nom.acc.voc:n:perf:aff
 przedhistoryczni	przedhistoryczny	przed+historyczn+i	prefix+stem+ending	3	03c_propagated_prefix	0	J	polimorf,sgjp	0	adj:pl:nom.voc:m1:pos
 przedmurami	przedmur	przedmur+ami	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:pl:inst:m3
 przefaksowywałom	przefaksowywać	przefaksowyw+ało+m	stem+ending+clitic	3	03c_inflection	0	V	polimorf,sgjp	0	praet:sg:n:pri:imperf
@@ -2017,15 +2017,15 @@ przesłyszałeś	przesłyszeć	prze+słysz+ał+eś	prefix+stem+ending+clitic	4	0
 przetasowywałaś	przetasowywać	przetasowyw+ała+ś	stem+ending+clitic	3	03c_inflection	0	V	polimorf,sgjp	0	praet:sg:f:sec:imperf
 przetrzepywał	przetrzepywać	przetrzepyw+ał	stem+ending	2	03c_inflection	0	V	polimorf,sgjp	0	praet:sg:m1.m2.m3:imperf|praet:sg:m1.m2.m3:ter:imperf
 przetrząsaczozgrabiarką	przetrząsaczozgrabiarka	przetrząsaczozgrabiark+ą	stem+ending	2	03c_inflection	0	N	polimorf	0	subst:sg:inst:f
-przetwarza	przetwarzać	przetwarz+a	stem+ending	2	03c_inflection	0	V	polimorf,sgjp	0	fin:sg:ter:imperf
+przetwarza	przetwarzać	przetwarz+a	stem+ending	2	03c_inflection	0	V	korba,polimorf,sgjp	0	fin:sg:ter:imperf
 przewieszonych	przewiesić	przewies+zonych	stem+ending	2	03c_inflection	0	V	polimorf,sgjp	0	ppas:pl:acc:m1:perf:aff|ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff
 przewodzicielami	przewodziciel	prze+wodziciel+ami	prefix+stem+ending	3	03c_propagated_prefix	0	N	polimorf,sgjp	0	subst:pl:inst:m1
 przewróciłyby	przewrócić	prze+wróc+iły+by	prefix+stem+ending+clitic	4	03c_propagated_prefix	0	V	polimorf,sgjp	0	cond:pl:m2.m3.f.n:ter:perf
 przewzinałybyście	przewzinać	przewzin+ały+by+ście	stem+ending+clitic+clitic	4	03c_inflection	0	V	polimorf,sgjp	0	cond:pl:m2.m3.f.n:sec:imperf
-przezornym	przezorny	przezorn+ym	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adj:pl:dat:m1.m2.m3.f.n:pos|adj:sg:inst:m1.m2.m3.n:pos|adj:sg:loc:m1.m2.m3.n:pos
+przezornym	przezorny	przezorn+ym	stem+ending	2	03c_inflection	0	J	korba,polimorf,sgjp	0	adj:pl:dat:m1.m2.m3.f.n:pos|adj:sg:inst:m1.m2.m3.n:pos|adj:sg:inst:n:pos|adj:sg:loc:m1.m2.m3.n:pos|adj:sg:loc:n:pos
 przełknięty	przełknąć	przełkn+ięty	stem+ending	2	03c_inflection	0	V	polimorf,sgjp	0	ppas:sg:acc:m3:perf:aff|ppas:sg:nom.voc:m1.m2.m3:perf:aff
 przełzawcie	przełzawić	prze+łzaw+cie	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	impt:pl:sec:perf
-prześladowaniu	prześladowanie	prześladow+an+iu	stem+suffix+ending	3	03c_propagated_suffix	0	N	polimorf,sgjp	0	subst:sg:dat:n:ncol|subst:sg:loc:n:ncol
+prześladowaniu	prześladowanie	prześladow+an+iu	stem+suffix+ending	3	03c_propagated_suffix	0	N	korba,polimorf,sgjp	0	subst:sg:dat:n:ncol|subst:sg:loc:n|subst:sg:loc:n:ncol
 prześladownicze	prześladowniczy	prześladownicz+e	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adj:pl:acc:m2.m3.f.n:pos|adj:pl:nom.voc:m2.m3.f.n:pos|adj:sg:acc:n:pos|adj:sg:nom.voc:n:pos
 prześlizgające	prześlizgać	prze+ślizg+ające	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff|pact:sg:nom.acc.voc:n:imperf:aff
 prześwięcałobyś	prześwięcać	prześwięc+ało+by+ś	stem+ending+clitic+clitic	4	03c_inflection	0	V	polimorf,sgjp	0	cond:sg:n:sec:imperf
@@ -2034,7 +2034,7 @@ przybłąkałyście	przybłąkać	przy+błąk+ały+ście	prefix+stem+ending+clit
 przychodowaliście	przychodować	przychodow+ali+ście	stem+ending+clitic	3	03c_inflection	0	V	polimorf,sgjp	0	praet:pl:m1:sec:imperf.perf
 przycumowywaliby	przycumowywać	przycumowyw+ali+by	stem+ending+clitic	3	03c_inflection	0	V	polimorf,sgjp	0	cond:pl:m1:ter:imperf
 przydybywalibyście	przydybywać	przydybyw+ali+by+ście	stem+ending+clitic+clitic	4	03c_inflection	0	V	polimorf,sgjp	0	cond:pl:m1:sec:imperf
-przyganiaczów	przyganiacz	przyganiacz+ów	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:pl:gen.acc:m1
+przyganiaczów	przyganiacz	przyganiacz+ów	stem+ending	2	03c_inflection	0	N	korba,polimorf,sgjp	0	subst:pl:gen.acc:m1|subst:pl:gen:m
 przyganicie	przyganić	przygan+icie	stem+ending	2	03c_inflection	0	V	polimorf,sgjp	0	fin:pl:sec:perf
 przygasiliśmy	przygasić	przygas+ili+śmy	stem+ending+clitic	3	03c_inflection	0	V	polimorf,sgjp	0	praet:pl:m1:pri:perf
 przygodzice	przygodzice	przygodzic+e	stem+ending	2	03c_proper_inflection	1	proper	polimorf,sgjp	0	subst:pl:nom.acc.voc:n:pt
@@ -2055,7 +2055,7 @@ przyprzęgnięto	przyprzęgnąć	przyprzęgn+ięto	stem+ending	2	03c_inflection	
 przypławiałyby	przypławiać	przypław+iały+by	stem+ending+clitic	3	03c_inflection	0	V	polimorf,sgjp	0	cond:pl:m2.m3.f.n:ter:imperf
 przyschnijcie	przyschnąć	przy+schn+ijcie	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	impt:pl:sec:perf
 przysmaczałobyś	przysmaczać	przysmacz+ało+by+ś	stem+ending+clitic+clitic	4	03c_inflection	0	V	polimorf,sgjp	0	cond:sg:n:sec:imperf
-przystawą	przystawa	przystaw+ą	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:sg:inst:f
+przystawą	przystawa	przystaw+ą	stem+ending	2	03c_inflection	0	N	korba,polimorf,sgjp	0	subst:sg:inst:f
 przystemplowaniom	przystemplować	przy+stemplow+aniom	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	ger:pl:dat:n:perf:aff
 przystrzygałeś	przystrzygać	przystrzyg+ał+eś	stem+ending+clitic	3	03c_inflection	0	V	polimorf,sgjp	0	praet:sg:m1.m2.m3:sec:imperf
 przyszczykiwałam	przyszczykiwać	przyszczykiw+ała+m	stem+ending+clitic	3	03c_inflection	0	V	polimorf,sgjp	0	praet:sg:f:pri:imperf
@@ -2097,7 +2097,7 @@ radawami	radawa	radaw+ami	stem+ending	2	03c_proper_inflection	0	proper	polimorf,
 radczakowi	radczak	radczak+owi	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:sg:dat:m1
 radiantom	radiant	radi+ant+om	stem+suffix+ending	3	03c_propagated_suffix	0	N	polimorf,sgjp	0	subst:pl:dat:m3
 radojew	radojewo	radojew	stem	1	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:pl:gen:n:ncol
-radośnie	radośnie	radośn+ie	stem+ending	2	03c_inflection	1	R	morphynet,nkjp1m,polimorf,sgjp	8	adv:pos
+radośnie	radośnie	radośn+ie	stem+ending	2	03c_inflection	1	R	korba,morphynet,nkjp1m,polimorf,sgjp	8	adv:pos
 raneckiego	ranecki	raneck+iego	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:sg:gen.acc:m1
 rdzeniowaliście	rdzeniować	rdzeniow+ali+ście	stem+ending+clitic	3	03c_inflection	0	V	polimorf,sgjp	0	praet:pl:m1:sec:imperf
 reklamowanemu	reklamować	reklam+ow+anemu	stem+suffix+ending	3	03c_propagated_suffix	0	V	polimorf,sgjp	0	ppas:sg:dat:m1.m2.m3.n:imperf:aff
@@ -2107,7 +2107,7 @@ remleinowie	remlein	remlein+owie	stem+ending	2	03c_proper_inflection	0	proper	po
 rentgenometrami	rentgenometr	rentgenometr+ami	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:pl:inst:m3
 repertuarowej	repertuarowy	repertuar+ow+ej	stem+suffix+ending	3	03c_propagated_suffix	0	J	polimorf,sgjp	0	adj:sg:dat:f:pos|adj:sg:gen:f:pos|adj:sg:loc:f:pos
 reprywatyzowanymi	reprywatyzować	re+prywatyz+ow+anymi	prefix+stem+suffix+ending	4	03c_propagated_prefix_suffix	0	V	polimorf,sgjp	0	ppas:pl:inst:m1.m2.m3.f.n:imperf.perf:aff
-reputacją	reputacja	reputacj+ą	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:sg:inst:f
+reputacją	reputacja	reputacj+ą	stem+ending	2	03c_inflection	0	N	korba,polimorf,sgjp	0	subst:sg:acc:f|subst:sg:inst:f
 resorowniom	resorownia	resorown+iom	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:pl:dat:f
 resorpcja	resorpcja	resorpcj+a	stem+ending	2	03c_inflection	1	N	polimorf,sgjp	0	subst:sg:nom:f
 restaurowałabym	restaurować	restaur+ow+ała+by+m	stem+suffix+ending+clitic+clitic	5	03c_propagated_suffix	0	V	polimorf,sgjp	0	cond:sg:f:pri:imperf
@@ -2194,7 +2194,7 @@ rzuciłbym	rzucić	rzuc+ił+by+m	stem+ending+clitic+clitic	4	03c_inflection	0	V	
 rząśnicko	rząśnicki	rząśnick+o	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adja
 rólką	rólka	rólk+ą	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:sg:inst:f|subst:sg:inst:m1
 równinni	równinny	równin+n+i	stem+suffix+ending	3	03c_propagated_suffix	0	J	polimorf,sgjp	0	adj:pl:nom.voc:m1:pos
-rózg	rózga	rózg	stem	1	03c_inflection	0	N	polimorf,sgjp	0	subst:pl:gen:f
+rózg	rózga	rózg	stem	1	03c_inflection	0	N	korba,polimorf,sgjp	0	subst:pl:gen:f
 różowaty	różowaty	róż+owat+y	stem+suffix+ending	3	03c_propagated_suffix	1	J	morphynet,polimorf,sgjp	0	adj:sg:acc:m3:pos|adj:sg:nom.voc:m1.m2.m3:pos
 rąbnęła	rąbnąć	rąb+n+ęła	stem+suffix+ending	3	03c_propagated_suffix	0	V	polimorf,sgjp	0	praet:sg:f:perf|praet:sg:f:ter:perf
 rżnęłabyś	rżnąć	rżn+ęła+by+ś	stem+ending+clitic+clitic	4	03c_inflection	0	V	polimorf,sgjp	0	cond:sg:f:sec:imperf|cond:sg:f:sec:perf
@@ -2217,7 +2217,7 @@ schronowa	schronowy	schron+ow+a	stem+suffix+ending	3	03c_propagated_suffix	0	J	p
 scyntylacyjność	scyntylacyjność	scyntylacyjność	stem	1	03c_inflection	1	N	polimorf,sgjp	0	subst:sg:acc:f|subst:sg:nom:f
 seksuologowie	seksuolog	seksuolog+owie	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:pl:nom.voc:m1
 sekularyzowało	sekularyzować	sekularyz+ow+ało	stem+suffix+ending	3	03c_propagated_suffix	0	V	polimorf,sgjp	0	praet:sg:n:imperf|praet:sg:n:ter:imperf
-sekundowała	sekundować	sekund+ow+ała	stem+suffix+ending	3	03c_propagated_suffix	0	V	polimorf,sgjp	0	praet:sg:f:imperf|praet:sg:f:ter:imperf
+sekundowała	sekundować	sekund+ow+ała	stem+suffix+ending	3	03c_propagated_suffix	0	V	korba,polimorf,sgjp	0	praet:sg:f:imperf|praet:sg:f:ter:imperf
 selentom	selenta	selent+om	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:pl:dat:f|subst:pl:dat:m1
 seligo	seliga	selig+o	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:sg:voc:f|subst:sg:voc:m1
 senatoria	senatoria	senator+ia	stem+ending	2	03c_inflection	1	N	morphynet,polimorf,sgjp	0	subst:sg:nom:f
@@ -2251,7 +2251,7 @@ skorciłbyś	skorcić	s+korc+ił+by+ś	prefix+stem+ending+clitic+clitic	5	03c_pr
 skosztowano	skosztować	s+kosztow+ano	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	imps:perf
 skowytnęliście	skowytnąć	skowyt+n+ęli+ście	stem+suffix+ending+clitic	4	03c_propagated_suffix	0	V	polimorf,sgjp	0	praet:pl:m1:sec:perf
 skościałemu	skościały	skościał+emu	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adj:sg:dat:m1.m2.m3.n:pos
-skrapiają	skrapiać	skrap+iają	stem+ending	2	03c_inflection	0	V	polimorf,sgjp	0	fin:pl:ter:imperf
+skrapiają	skrapiać	skrap+iają	stem+ending	2	03c_inflection	0	V	korba,polimorf,sgjp	0	fin:pl:ter:imperf
 skruszanymi	skruszać	skrusz+anymi	stem+ending	2	03c_inflection	0	V	polimorf,sgjp	0	ppas:pl:inst:m1.m2.m3.f.n:imperf:aff
 skryminalizowali	skryminalizować	s+kryminalizow+ali	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	praet:pl:m1:perf|praet:pl:m1:ter:perf
 skrzyżowaniom	skrzyżowanie	s+krzyżow+an+iom	prefix+stem+suffix+ending	4	03c_propagated_prefix_suffix	0	N	polimorf,sgjp	0	subst:pl:dat:n:ncol
@@ -2260,7 +2260,7 @@ skułoby	skuć	s+k+uło+by	prefix+stem+ending+clitic	4	03c_propagated_prefix	0	V
 skwitalibyśmy	skwitać	skwit+ali+by+śmy	stem+ending+clitic+clitic	4	03c_inflection	0	V	polimorf,sgjp	0	cond:pl:m1:pri:imperf
 skóropodobnego	skóropodobny	skóropodobn+ego	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adj:sg:acc:m1.m2:pos|adj:sg:gen:m1.m2.m3.n:pos
 skórowaniami	skórować	skór+ow+aniami	stem+suffix+ending	3	03c_propagated_suffix	0	V	polimorf,sgjp	0	ger:pl:inst:n:imperf:aff
-składamy	składać	skład+amy	stem+ending	2	03c_inflection	0	V	nkjp1m,polimorf,sgjp	6	fin:pl:pri:imperf
+składamy	składać	skład+amy	stem+ending	2	03c_inflection	0	V	korba,nkjp1m,polimorf,sgjp	6	fin:pl:pri:imperf
 skłamałom	skłamać	s+kłam+ało+m	prefix+stem+ending+clitic	4	03c_propagated_prefix	0	V	polimorf,sgjp	0	praet:sg:n:pri:perf
 smaragdytami	smaragdyt	smaragdyt+ami	stem+ending	2	03c_inflection	0	N	polimorf	0	subst:pl:inst:m3
 smitsonitów	smitsonit	smitsonit+ów	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:pl:gen:m3
@@ -2413,7 +2413,7 @@ topikową	topikowy	topikow+ą	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	a
 topowa	topowy	top+ow+a	stem+suffix+ending	3	03c_propagated_suffix	0	J	polimorf,sgjp	0	adj:sg:nom.voc:f:pos
 trabzońskich	trabzoński	trabzońsk+ich	stem+ending	2	03c_inflection	0	J	polimorf	0	adj:pl:acc:m1:pos|adj:pl:gen:m1.m2.m3.f.n:pos|adj:pl:loc:m1.m2.m3.f.n:pos
 trajdaj	trajdać	trajd+aj	stem+ending	2	03c_inflection	0	V	polimorf,sgjp	0	impt:sg:sec:imperf
-trakt	trakt	trakt	stem	1	03c_inflection	1	N	nkjp1m,polimorf,sgjp	2	subst:sg:nom.acc:m3|subst:sg:nom:m3
+trakt	trakt	trakt	stem	1	03c_inflection	1	N	korba,nkjp1m,polimorf,sgjp	2	subst:sg:acc:m|subst:sg:nom.acc:m3|subst:sg:nom:m|subst:sg:nom:m3
 transfigurowanymi	transfigurować	trans+figurow+anymi	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	ppas:pl:inst:m1.m2.m3.f.n:imperf:aff
 translokowałybyśmy	translokować	trans+lok+ow+ały+by+śmy	prefix+stem+suffix+ending+clitic+clitic	6	03c_propagated_prefix_suffix	0	V	polimorf,sgjp	0	cond:pl:m2.m3.f.n:pri:imperf
 transwertorem	transwertor	transwertor+em	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:sg:inst:m3
@@ -2457,7 +2457,7 @@ ubrudzając	ubrudzać	ubrudz+ając	stem+ending	2	03c_inflection	0	V	polimorf,sgj
 ubysławicom	ubysławice	ubysławic+om	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:pl:dat:n:pt
 ucapcie	ucapić	u+cap+cie	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	impt:pl:sec:perf
 uchybiałom	uchybiać	u+chyb+iało+m	prefix+stem+ending+clitic	4	03c_propagated_prefix	0	V	polimorf,sgjp	0	praet:sg:n:pri:imperf
-uczczenia	uczcić	u+czc+zenia	prefix+stem+ending	3	03c_propagated_prefix	0	V	nkjp1m,polimorf,sgjp	4	ger:pl:nom.acc:n:perf:aff|ger:sg:gen:n:perf:aff
+uczczenia	uczcić	u+czc+zenia	prefix+stem+ending	3	03c_propagated_prefix	0	V	korba,nkjp1m,polimorf,sgjp	4	ger:pl:acc:n:perf:aff|ger:pl:nom.acc:n:perf:aff|ger:sg:gen:n:perf:aff
 uczłowieczyłbyś	uczłowieczyć	uczłowiecz+ył+by+ś	stem+ending+clitic+clitic	4	03c_inflection	0	V	polimorf,sgjp	0	cond:sg:m1.m2.m3:sec:perf
 udelikaciliście	udelikacić	u+delikac+ili+ście	prefix+stem+ending+clitic	4	03c_propagated_prefix	0	V	polimorf,sgjp	0	praet:pl:m1:sec:perf
 udeptywana	udeptywać	udeptyw+ana	stem+ending	2	03c_inflection	0	V	polimorf,sgjp	0	ppas:sg:nom.voc:f:imperf:aff
@@ -2613,7 +2613,7 @@ wszystkożercą	wszystkożerca	wszystko+żerc+ą	stem+suffix+ending	3	03c_propag
 wtarabanił	wtarabanić	w+taraban+ił	prefix+stem+ending	3	03c_propagated_prefix	0	V	nkjp1m,polimorf,sgjp	1	praet:sg:m1.m2.m3:perf|praet:sg:m1.m2.m3:ter:perf|praet:sg:m1:perf
 wtentegowywane	wtentegowywać	wtentegowyw+ane	stem+ending	2	03c_inflection	0	V	polimorf	0	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff|ppas:sg:nom.acc.voc:n:imperf:aff
 wtranżolenia	wtranżolić	wtranżol+enia	stem+ending	2	03c_inflection	0	V	polimorf,sgjp	0	ger:pl:nom.acc:n:perf:aff|ger:sg:gen:n:perf:aff
-wtrącaj	wtrącać	wtrąc+aj	stem+ending	2	03c_inflection	0	V	nkjp1m,polimorf,sgjp	1	impt:sg:sec:imperf
+wtrącaj	wtrącać	wtrąc+aj	stem+ending	2	03c_inflection	0	V	korba,nkjp1m,polimorf,sgjp	1	impt:sg:sec:imperf
 wtulę	wtulić	w+tul+ę	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	fin:sg:pri:perf
 wtłuczenia	wtłuc	w+tłuc+zenia	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	ger:pl:nom.acc:n:perf:aff|ger:sg:gen:n:perf:aff
 wurst	wurst	wurst	stem	1	03c_proper_inflection	1	proper	polimorf,sgjp	0	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f|subst:sg:nom:m1
@@ -2633,7 +2633,7 @@ wydozowałabym	wydozować	wy+dozow+ała+by+m	prefix+stem+ending+clitic+clitic	5	
 wydziwowałbym	wydziwować	wy+dziwow+ał+by+m	prefix+stem+ending+clitic+clitic	5	03c_propagated_prefix	0	V	polimorf,sgjp	0	cond:sg:m1.m2.m3:pri:perf
 wyelegantowanym	wyelegantować	wy+elegantow+anym	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	ppas:pl:dat:m1.m2.m3.f.n:perf:aff|ppas:sg:inst.loc:m1.m2.m3.n:perf:aff
 wyfruwającymi	wyfruwać	wy+fruw+ającymi	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	pact:pl:inst:m1.m2.m3.f.n:imperf:aff
-wyglądał	wyglądać	wygląd+ał	stem+ending	2	03c_inflection	0	V	nkjp1m,polimorf,sgjp	30	praet:sg:m1.m2.m3:imperf|praet:sg:m1.m2.m3:ter:imperf|praet:sg:m1:imperf|praet:sg:m3:imperf
+wyglądał	wyglądać	wygląd+ał	stem+ending	2	03c_inflection	0	V	korba,nkjp1m,polimorf,sgjp	30	praet:sg:m1.m2.m3:imperf|praet:sg:m1.m2.m3:ter:imperf|praet:sg:m1:imperf|praet:sg:m3:imperf|praet:sg:m:imperf
 wygmerawszy	wygmerać	wy+gmer+awszy	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	pant:perf
 wygoni	wygonić	wy+gon+i	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	fin:sg:ter:perf
 wygrabiłyście	wygrabić	wy+grab+iły+ście	prefix+stem+ending+clitic	4	03c_propagated_prefix	0	V	polimorf,sgjp	0	praet:pl:m2.m3.f.n:sec:perf
@@ -2822,7 +2822,7 @@ zbieżysta	zbieżysty	zbieżyst+a	stem+ending	2	03c_inflection	0	J	polimorf,sgjp
 zbirożach	zbiroża	zbiroż+ach	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:pl:loc:f
 zbisurmaniłom	zbisurmanić	z+bisurman+iło+m	prefix+stem+ending+clitic	4	03c_propagated_prefix	0	V	polimorf,sgjp	0	praet:sg:n:pri:perf
 zblokowawszy	zblokować	z+blokow+awszy	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	pant:perf
-zbrodnie	zbrodnia	z+brodn+ie	prefix+stem+ending	3	03c_propagated_prefix	0	N	nkjp1m,polimorf,sgjp	6	subst:pl:acc:f|subst:pl:nom.acc.voc:f|subst:pl:nom:f
+zbrodnie	zbrodnia	z+brodn+ie	prefix+stem+ending	3	03c_propagated_prefix	0	N	korba,nkjp1m,polimorf,sgjp	6	subst:pl:acc:f|subst:pl:nom.acc.voc:f|subst:pl:nom:f
 zbudowanemu	zbudować	z+budow+anemu	prefix+stem+ending	3	03c_propagated_prefix	0	V	nkjp1m,polimorf,sgjp	1	ppas:sg:dat:m1.m2.m3.n:perf:aff|ppas:sg:dat:m3:perf:aff
 zbułgaryzowałybyśmy	zbułgaryzować	zbułgaryzow+ały+by+śmy	stem+ending+clitic+clitic	4	03c_inflection	0	V	polimorf	0	cond:pl:m2.m3.f.n:pri:perf
 zbóstwiły	zbóstwić	z+bóstw+iły	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	praet:pl:m2.m3.f.n:perf|praet:pl:m2.m3.f.n:ter:perf
@@ -2830,7 +2830,7 @@ zdeformowałem	zdeformować	z+deformow+ał+em	prefix+stem+ending+clitic	4	03c_pr
 zdeptywałbyś	zdeptywać	zdeptyw+ał+by+ś	stem+ending+clitic+clitic	4	03c_inflection	0	V	polimorf,sgjp	0	cond:sg:m1.m2.m3:sec:imperf
 zdezynfekowana	zdezynfekować	z+dezynfekow+ana	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	ppas:sg:nom.voc:f:perf:aff
 zdobywałobym	zdobywać	z+doby+w+ało+by+m	prefix+stem+suffix+ending+clitic+clitic	6	03c_propagated_prefix_suffix	0	V	polimorf,sgjp	0	cond:sg:n:pri:imperf
-zdolny	zdolny	z+doln+y	prefix+stem+ending	3	03c_propagated_prefix	1	J	morphynet,nkjp1m,polimorf,polish_wfn,sgjp	12	adj:sg:acc:m3:pos|adj:sg:nom.voc:m1.m2.m3:pos|adj:sg:nom:m1:pos|adj:sg:nom:m3:pos
+zdolny	zdolny	z+doln+y	prefix+stem+ending	3	03c_propagated_prefix	1	J	korba,morphynet,nkjp1m,polimorf,polish_wfn,sgjp	12	adj:sg:acc:m3:pos|adj:sg:nom.voc:m1.m2.m3:pos|adj:sg:nom:m1:pos|adj:sg:nom:m3:pos|adj:sg:nom:m:pos
 zdrażając	zdrażać	zdraż+ając	stem+ending	2	03c_inflection	0	V	polimorf,sgjp	0	pcon:imperf
 zdręczyłyby	zdręczyć	z+dręcz+yły+by	prefix+stem+ending+clitic	4	03c_propagated_prefix	0	V	polimorf,sgjp	0	cond:pl:m2.m3.f.n:ter:perf
 zdzimirów	zdzimir	zdzimir+ów	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:pl:gen.acc:m1
@@ -2869,7 +2869,7 @@ zlichwiałem	zlichwiać	zlichw+iał+em	stem+ending+clitic	3	03c_inflection	0	V	p
 zliczaniu	zliczanie	zliczan+iu	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:sg:dat:n:ncol|subst:sg:loc:n:ncol
 zlombardowań	zlombardować	z+lombardow+ań	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	ger:pl:gen:n:perf:aff
 zlotkowanie	zlotkować	zlotkow+anie	stem+ending	2	03c_inflection	0	V	polimorf,sgjp	0	ger:sg:nom.acc:n:perf:aff
-zlustrowawszy	zlustrować	z+lustrow+awszy	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	pant:perf
+zlustrowawszy	zlustrować	z+lustrow+awszy	prefix+stem+ending	3	03c_propagated_prefix	0	V	korba,polimorf,sgjp	0	pant:perf
 zmaglowali	zmaglować	z+maglow+ali	prefix+stem+ending	3	03c_propagated_prefix	0	V	polimorf,sgjp	0	praet:pl:m1:perf|praet:pl:m1:ter:perf
 zmniejszyli	zmniejszyć	z+mniejsz+yli	prefix+stem+ending	3	03c_propagated_prefix	0	V	nkjp1m,polimorf,sgjp	1	praet:pl:m1:perf|praet:pl:m1:ter:perf
 zmniszelibyśmy	zmniszeć	z+mnisz+eli+by+śmy	prefix+stem+ending+clitic+clitic	5	03c_propagated_prefix	0	V	polimorf,sgjp	0	cond:pl:m1:pri:perf
@@ -2910,7 +2910,7 @@ złowróżbnymi	złowróżbny	złowróżbn+ymi	stem+ending	2	03c_inflection	0	J	
 łaneckiemu	łanecki	łaneck+iemu	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:sg:dat:m1
 łazorze	łazor	łazor+ze	stem+ending	2	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:sg:loc:m1|subst:sg:voc:m1
 łubow	łubowo	łubow	stem	1	03c_proper_inflection	0	proper	polimorf,sgjp	0	subst:pl:gen:n:ncol
-łucką	łucki	łuck+ą	stem+ending	2	03c_inflection	0	J	polimorf,sgjp	0	adj:sg:acc:f:pos|adj:sg:inst:f:pos
+łucką	łucki	łuck+ą	stem+ending	2	03c_inflection	0	J	korba,polimorf,sgjp	0	adj:sg:acc:f:pos|adj:sg:inst:f:pos
 łucznicze	łuczniczy	łuczni+cz+e	stem+suffix+ending	3	03c_propagated_suffix	0	J	polimorf,sgjp	0	adj:pl:acc:m2.m3.f.n:pos|adj:pl:nom.voc:m2.m3.f.n:pos|adj:sg:acc:n:pos|adj:sg:nom.voc:n:pos
 łuczywach	łuczywo	łuczyw+ach	stem+ending	2	03c_inflection	0	N	polimorf,sgjp	0	subst:pl:loc:m1|subst:pl:loc:n:ncol
 łydkowa	łydkowy	łydk+ow+a	stem+suffix+ending	3	03c_propagated_suffix	0	J	polimorf,sgjp	0	adj:sg:nom.voc:f:pos

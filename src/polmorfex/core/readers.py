@@ -6,6 +6,8 @@ folding and filtering are up to each stage.
 
 import gzip
 import json
+import xml.etree.ElementTree as ET
+import zipfile
 from dataclasses import dataclass
 from enum import IntFlag
 from typing import TYPE_CHECKING
@@ -251,6 +253,114 @@ def parse_nkjp_rich(lines: Iterable[str]) -> Iterator[RichRecord]:
                 )
 
 
+_TEI_NS = "{http://www.tei-c.org/ns/1.0}"
+_XML_ID_ATTR = "{http://www.w3.org/XML/1998/namespace}id"
+_KORBA_MORPH_SUFFIX = "ann_morphosyntax.xml"
+
+
+def _collect_korba_msds(
+    interps_elem: ET.Element,
+) -> dict[str, tuple[str, str, str]]:
+    msds: dict[str, tuple[str, str, str]] = {}
+    for lex in interps_elem:
+        base = ""
+        ctag = ""
+        for field in lex:
+            fname = field.attrib.get("name")
+            if fname == "base":
+                elem = field.find(f"{_TEI_NS}string")
+                if elem is not None and elem.text:
+                    base = elem.text
+            elif fname == "ctag":
+                sym = field.find(f"{_TEI_NS}symbol")
+                if sym is not None:
+                    ctag = sym.attrib.get("value", "")
+            elif fname == "msd":
+                for sym in field.iter(f"{_TEI_NS}symbol"):
+                    msd_id = sym.attrib.get(_XML_ID_ATTR)
+                    if msd_id:
+                        msds[msd_id] = (
+                            base,
+                            ctag,
+                            sym.attrib.get("value", ""),
+                        )
+    return msds
+
+
+def _parse_korba_disamb(disamb_elem: ET.Element) -> tuple[str | None, str]:
+    choice_id: str | None = None
+    interp = ""
+    report = disamb_elem.find(f"{_TEI_NS}fs")
+    if report is None:
+        return None, ""
+    for field in report:
+        fname = field.attrib.get("name")
+        if fname == "choice":
+            fval = field.attrib.get("fVal", "")
+            if fval.startswith("#"):
+                choice_id = fval[1:]
+        elif fname == "interpretation":
+            elem = field.find(f"{_TEI_NS}string")
+            if elem is not None and elem.text:
+                interp = elem.text
+    return choice_id, interp
+
+
+def _korba_segment_record(seg: ET.Element) -> RichRecord | None:
+    fs = seg.find(f"{_TEI_NS}fs")
+    if fs is None:
+        return None
+    orth = ""
+    msds: dict[str, tuple[str, str, str]] = {}
+    choice_id: str | None = None
+    interp = ""
+    for field in fs:
+        fname = field.attrib.get("name")
+        if fname == "orth":
+            elem = field.find(f"{_TEI_NS}string")
+            if elem is not None and elem.text:
+                orth = elem.text
+        elif fname == "interps":
+            msds = _collect_korba_msds(field)
+        elif fname == "disamb":
+            choice_id, interp = _parse_korba_disamb(field)
+    if choice_id and choice_id in msds:
+        base, ctag, msd = msds[choice_id]
+        tag = f"{ctag}:{msd}" if msd else ctag
+    elif interp:
+        parts = interp.split(":")
+        base = parts[0]
+        tag = ":".join(parts[1:])
+    else:
+        return None
+    lemma = base.split(":", 1)[0]
+    meta = int(_tag_pos_meta(tag) | InflectionMeta.HAS_QUAL_ARCHAIC)
+    return orth, [lemma], meta, tag
+
+
+def parse_korba_xml(xml_bytes: bytes) -> Iterator[RichRecord]:
+    """Parse one KORBA TEI ``ann_morphosyntax.xml`` document."""
+    # Archive integrity is verified by SHA-256 before reading.
+    root = ET.fromstring(xml_bytes)  # noqa: S314
+    for seg in root.iter(f"{_TEI_NS}seg"):
+        record = _korba_segment_record(seg)
+        if record is not None:
+            yield record
+
+
+def parse_korba(lines: Iterable[str]) -> Iterator[Record]:
+    """Parse one KORBA TEI XML stream into plain ``(form, lemmas)``."""
+    payload = "\n".join(lines).encode("utf-8")
+    for form, lemmas, _, _ in parse_korba_xml(payload):
+        yield form, lemmas
+
+
+def parse_korba_rich(lines: Iterable[str]) -> Iterator[RichRecord]:
+    """Parse one KORBA TEI XML stream with archaic metadata and tag."""
+    payload = "\n".join(lines).encode("utf-8")
+    yield from parse_korba_xml(payload)
+
+
 def parse_metamorphosis_rich(lines: Iterable[str]) -> Iterator[RichRecord]:
     """Parse UniSegments rows with non-brev flag and empty tag."""
     flag = int(InflectionMeta.HAS_NON_BREV)
@@ -274,6 +384,7 @@ _RICH_PARSERS: dict[
     parse_tab: parse_tab_rich,
     parse_nkjp: parse_nkjp_rich,
     parse_metamorphosis: parse_metamorphosis_rich,
+    parse_korba: parse_korba_rich,
 }
 
 
@@ -294,12 +405,13 @@ def _lines(path: Path, span: tuple[int, int] | None) -> Iterator[str]:
 
 @dataclass(frozen=True, slots=True)
 class SourceInput:
-    """One file, or one byte range of it, to be read by a worker."""
+    """One file, byte range, or zip member slice for a worker."""
 
     source: SourceFlag
     parser: Parser
     path: Path
     span: tuple[int, int] | None = None
+    members: tuple[str, ...] | None = None
 
     def _parse[T](
         self,
@@ -312,12 +424,29 @@ class SourceInput:
             msg = f"Malformed input in {where}: {exc!r}"
             raise ValueError(msg) from exc
 
+    def _iter_korba_zip(self) -> Iterator[RichRecord]:
+        assert self.members is not None  # noqa: S101
+        with zipfile.ZipFile(self.path) as archive:
+            for member in self.members:
+                try:
+                    yield from parse_korba_xml(archive.read(member))
+                except (ET.ParseError, KeyError, ValueError) as exc:
+                    where = f"{self.path}:{member}"
+                    msg = f"Malformed input in {where}: {exc!r}"
+                    raise ValueError(msg) from exc
+
     def records(self) -> Iterator[Record]:
         """Read and parse the input."""
-        return self._parse(self.parser)
+        if self.members is not None:
+            for form, lemmas, _, _ in self._iter_korba_zip():
+                yield form, lemmas
+            return
+        yield from self._parse(self.parser)
 
     def rich_records(self) -> Iterator[RichRecord]:
         """Read and parse with ``InflectionMeta`` flags and raw tag."""
+        if self.members is not None:
+            return self._iter_korba_zip()
         parser = _RICH_PARSERS.get(self.parser)
         if parser is not None:
             return self._parse(parser)
@@ -410,6 +539,33 @@ def _split_input(
     raise FileNotFoundError(msg)
 
 
+def _split_zip_members(
+    source: SourceFlag,
+    parser: Parser,
+    archive_path: Path,
+    chunks: int,
+) -> list[SourceInput]:
+    if not archive_path.is_file():
+        msg = f"Archive {archive_path} does not exist"
+        raise FileNotFoundError(msg)
+    with zipfile.ZipFile(archive_path) as archive:
+        members = sorted(
+            name
+            for name in archive.namelist()
+            if name.endswith(_KORBA_MORPH_SUFFIX)
+        )
+    if not members:
+        msg = f"No {_KORBA_MORPH_SUFFIX} files found in {archive_path}"
+        raise ValueError(msg)
+    bucket_count = max(1, min(chunks, len(members)))
+    # Round-robin distributes large and small XML files evenly.
+    buckets = [tuple(members[i::bucket_count]) for i in range(bucket_count)]
+    return [
+        SourceInput(source, parser, archive_path, members=bucket)
+        for bucket in buckets
+    ]
+
+
 def find_inputs(
     sources_dir: Path,
     downloads_dir: Path,
@@ -427,13 +583,16 @@ def find_inputs(
         SourceFlag.SGJP: (parse_tab, ".tab.gz", max(1, workers // 2)),
         SourceFlag.POLIMORF: (parse_tab, ".tab.gz", max(1, workers // 2)),
         SourceFlag.NKJP1M: (parse_nkjp, ".jsonl.gz", max(1, workers // 4)),
+        SourceFlag.KORBA: (parse_korba, ".zip", max(1, workers)),
     }
     inputs: list[SourceInput] = []
     for source in sources:
         parser, suffix, chunks = plan[source]
         manifest = find_manifest(sources_dir, source.source_id)
         for path in declared_files(manifest, downloads_dir, suffix):
-            if chunks:
+            if suffix == ".zip":
+                inputs += _split_zip_members(source, parser, path, chunks)
+            elif chunks:
                 inputs += _split_input(source, parser, path, chunks)
             else:
                 inputs.append(SourceInput(source, parser, path))

@@ -38,7 +38,7 @@ wstecz aktywne wyniki poprzedników.
 - **01 — lematy bazowe (`data/stages/01_base_lemmas/`)** (`base-lemmas`, alias `stage01`):
   wszystkie unikatowe lematy bazowe (bez dopisków homonimów `:...`, po
   ujednoliceniu wielkości liter i odfiltrowaniu znaków spoza alfabetu
-  łacińskiego) ze wszystkich 5 źródeł (`lemmas.tsv`,
+  łacińskiego) ze wszystkich 6 źródeł lematów (w tym KORBA; `lemmas.tsv`,
   [`sample.tsv`](data/stages/01_base_lemmas/sample.tsv),
   [`SUMMARY.yaml`](data/stages/01_base_lemmas/SUMMARY.yaml)).
 - **02 — relacje słów (`data/stages/02_word_relations/`)** (`word-relations`, alias `stage02`):
@@ -56,7 +56,8 @@ wstecz aktywne wyniki poprzedników.
   - `ambiguous.tsv` — pary obecne jednocześnie w źródłach fleksyjnych
     i słowotwórczych (próbka [`sample_ambiguous.tsv`](data/stages/02_word_relations/sample_ambiguous.tsv)),
   - oraz [`SUMMARY.yaml`](data/stages/02_word_relations/SUMMARY.yaml), kolejki
-    `deferred/` (m.in. formy dawne, gwarowe, rzadkie, kolidujące nazwy własne),
+    `deferred/` (m.in. formy dawne — w tym wszystkie pary wyłącznie z KORBA —
+    oraz gwarowe, rzadkie i kolidujące nazwy własne),
     `linguistic/` (konflikty morfów/POS oraz wielolematowe homografy) i trwałe
     odrzuty w `removed/`.
 - **03a — segmentacja słowotwórcza (`data/stages/03a_segmentations/`)** (`segment-derivations`, alias `stage03a`):

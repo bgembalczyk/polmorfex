@@ -346,6 +346,9 @@ def _resolve_qualified_multi_lemma(
     )
 
 
+_NON_DICT_SOURCES = SourceFlag.NKJP1M | SourceFlag.KORBA
+
+
 def _resolve_source_conflicts(
     common_infl: dict[Pair, int],
 ) -> tuple[dict[Pair, int], dict[Pair, int], dict[Pair, int]]:
@@ -362,10 +365,10 @@ def _resolve_source_conflicts(
             remaining[pair] = mask
             continue
 
-        has_dict = any(mask & ~SourceFlag.NKJP1M for _, mask in entries)
+        has_dict = any(mask & ~_NON_DICT_SOURCES for _, mask in entries)
         after_nkjp: list[tuple[Pair, int]] = []
         for pair, mask in entries:
-            if has_dict and mask == SourceFlag.NKJP1M:
+            if has_dict and (mask & ~SourceFlag.KORBA) == SourceFlag.NKJP1M:
                 removed_nkjp[pair] = mask
             else:
                 after_nkjp.append((pair, mask))
@@ -374,7 +377,7 @@ def _resolve_source_conflicts(
             mask & SourceFlag.SGJP for _, mask in after_nkjp
         ):
             for pair, mask in after_nkjp:
-                if mask == SourceFlag.POLIMORF:
+                if (mask & ~SourceFlag.KORBA) == SourceFlag.POLIMORF:
                     removed_polimorf[pair] = mask
                 else:
                     remaining[pair] = mask
@@ -496,6 +499,19 @@ def _resolve_participle_gerund_chains(
     return promoted, remaining, removed_shortcuts
 
 
+def _split_korba_archaic(
+    clean_infl: dict[Pair, int],
+) -> tuple[dict[Pair, int], dict[Pair, int]]:
+    contemporary: dict[Pair, int] = {}
+    korba_only: dict[Pair, int] = {}
+    for pair, mask in clean_infl.items():
+        if mask == SourceFlag.KORBA:
+            korba_only[pair] = mask
+        else:
+            contemporary[pair] = mask
+    return contemporary, korba_only
+
+
 def partition_word_relations(
     clean_infl: dict[Pair, int],
     raw_deriv: dict[Pair, tuple[int, set[DerivMeta]]],
@@ -503,12 +519,14 @@ def partition_word_relations(
 ) -> PartitionedRelations:
     """Split pairs into the Stage 02 tables and queues."""
     meta_by_pair = infl_meta if infl_meta is not None else {}
-    overlap = set(clean_infl) & set(raw_deriv)
+    contemporary_infl, korba_archaic = _split_korba_archaic(clean_infl)
+
+    overlap = set(contemporary_infl) & set(raw_deriv)
     common_infl: dict[Pair, int] = {}
     proper_name_infl: dict[Pair, int] = {}
     identity_forms: dict[str, int] = {}
     identity_pos: dict[str, str] = {}
-    for pair, mask in clean_infl.items():
+    for pair, mask in contemporary_infl.items():
         if pair in overlap:
             continue
         word, lemma = pair
@@ -536,7 +554,9 @@ def partition_word_relations(
             only_infl[pair] = mask
 
     only_deriv, ambiguous, deferred_morph, deferred_pos = (
-        _partition_derivations(clean_infl, raw_deriv, overlap, meta_by_pair)
+        _partition_derivations(
+            contemporary_infl, raw_deriv, overlap, meta_by_pair
+        )
     )
 
     active_links = set(only_infl) | set(only_deriv) | set(ambiguous)
@@ -585,7 +605,7 @@ def partition_word_relations(
         deferred_morph=deferred_morph,
         deferred_pos=deferred_pos,
         deferred_proper_name_infl=deferred_proper_infl,
-        deferred_archaic_infl=qual.archaic,
+        deferred_archaic_infl={**qual.archaic, **korba_archaic},
         deferred_dialect_infl=qual.dialect,
         deferred_rare_infl=qual.rare,
         deferred_polimorf_conflicts=removed_polimorf,

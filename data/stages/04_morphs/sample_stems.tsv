@@ -56,7 +56,7 @@ apriorystyczn	13	1	12	0	0	0	1	0	0	1	12	J:12,R:1	14.85	0	0	0	-	apriorystyczn+a,ap
 aprowizatork	8	1	8	0	0	0	0	0	0	0	8	N:8	13.62	0	0	0	-	aprowizatork+a,aprowizatork+i,aprowizatork+o,aprowizatork+ą,aprowizatork+ę
 apuchtin	1	1	1	0	0	0	0	0	0	0	1	-	9.00	1	1	1	-	apuchtin+a
 aramowicz	11	1	11	0	0	0	0	0	0	0	11	proper:11	11.00	0	0	1	-	aramowicz,aramowicz+a,aramowicz+e,aramowicz+u,aramowicz+em
-arkon	12	2	12	0	0	0	0	0	0	0	12	proper:10	6.58	2	3	0	-	arkon+ia,arkon+ii,arkon,arkon+a,arkon+o
+arkon	12	2	12	0	0	0	0	0	0	0	12	proper:10	6.58	2	3	1	-	arkon+ia,arkon+ii,arkon,arkon+a,arkon+o
 arsenosiarczek	1	1	1	0	0	0	0	0	0	0	1	N:1	14.00	0	0	1	-	arsenosiarczek
 arteterap	10	1	10	0	0	0	0	0	0	0	10	N:10	11.50	0	0	0	-	arteterap+ia,arteterap+ie,arteterap+ii,arteterap+ij,arteterap+io
 astrotaksj	9	1	9	0	0	0	0	0	0	0	9	N:9	11.56	0	0	0	-	astrotaksj+a,astrotaksj+e,astrotaksj+i,astrotaksj+o,astrotaksj+ą
@@ -411,7 +411,7 @@ emetyczn	12	1	12	0	0	0	0	0	0	0	12	J:12	9.83	0	0	0	-	emetyczn+a,emetyczn+e,emetyc
 emilcin	10	1	10	0	0	0	0	0	0	0	10	proper:10	8.90	0	0	1	-	emilcin,emilcin+a,emilcin+y,emilcin+em,emilcin+ie
 emiliuszek	1	1	1	0	0	0	0	0	0	0	1	proper:1	10.00	0	0	1	-	emiliuszek
 empetrójk	8	1	8	0	0	0	0	0	0	0	8	N:8	10.62	0	0	0	-	empetrójk+a,empetrójk+i,empetrójk+o,empetrójk+ą,empetrójk+ę
-empir	68	7	68	0	0	0	0	0	0	5	32	N:44,J:24	9.10	5	7	0	-	empir+yczn+e,empir+yczn+ych,empir+ow+a,empir+yzm+u,empir+ow+ego
+empir	68	7	68	0	0	0	0	0	0	5	32	N:44,J:24	9.10	5	7	1	-	empir+yczn+e,empir+yczn+ych,empir+ow+a,empir+yzm+u,empir+ow+ego
 energomontaż	10	1	10	0	0	0	0	0	0	0	10	N:10	13.80	0	0	1	-	energomontaż,energomontaż+e,energomontaż+u,energomontaż+y,energomontaż+em
 entuzjazmowaność	1	1	1	0	0	0	0	0	0	0	1	N:1	16.00	0	0	1	-	entuzjazmowaność
 entymemat	9	1	9	0	0	0	0	0	0	0	9	N:9	10.89	0	0	1	-	entymemat,entymemat+u,entymemat+y,entymemat+em,entymemat+om

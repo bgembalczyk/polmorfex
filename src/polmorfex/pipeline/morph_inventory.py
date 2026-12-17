@@ -176,11 +176,13 @@ def _load_identity_meta(word_relations_dir: Path) -> dict[str, _IdentityMeta]:
         else ("word", *flag_cols, "pos")
     )
     meta: dict[str, _IdentityMeta] = {}
+    flag_end = 1 + len(flag_cols)
     for row in read_columns(path, columns):
-        mask = mask_from_flags(row[1:5], INFLECTION_SOURCES)
-        freq = int(row[6]) if has_rich and row[6] else 0
-        tags = _clean_tags(row[7]) if has_rich else ""
-        meta[row[0]] = (mask, row[5], freq, tags)
+        mask = mask_from_flags(row[1:flag_end], INFLECTION_SOURCES)
+        pos = row[flag_end]
+        freq = int(row[flag_end + 1]) if has_rich and row[flag_end + 1] else 0
+        tags = _clean_tags(row[flag_end + 2]) if has_rich else ""
+        meta[row[0]] = (mask, pos, freq, tags)
     return meta
 
 
@@ -342,10 +344,11 @@ def _iter_relation_infl_meta(
         if has_rich
         else ("word", "base_lemma", *flag_cols)
     )
+    flag_end = 2 + len(flag_cols)
     for row in read_columns(path, columns):
-        mask = mask_from_flags(row[2:6], INFLECTION_SOURCES)
-        freq = int(row[6]) if has_rich and row[6] else 0
-        tags = _clean_tags(row[7]) if has_rich else ""
+        mask = mask_from_flags(row[2:flag_end], INFLECTION_SOURCES)
+        freq = int(row[flag_end]) if has_rich and row[flag_end] else 0
+        tags = _clean_tags(row[flag_end + 1]) if has_rich else ""
         yield (row[0], row[1]), (mask, freq, tags)
 
 

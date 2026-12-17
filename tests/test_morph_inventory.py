@@ -46,68 +46,68 @@ def _setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
     _write_tsv(
         s1 / "lemmas.tsv",
         "lemma\tin_morphynet\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
-        "in_nkjp1m\tsource_count",
+        "in_nkjp1m\tin_korba\tsource_count",
         [
-            "abak\t0\t0\t1\t1\t0\t2",
-            "abaka\t0\t0\t1\t1\t0\t2",
-            "aczkolwiek\t0\t0\t1\t1\t1\t3",
-            "anarchokapitalizm\t1\t0\t1\t1\t0\t3",
-            "antybiga\t1\t0\t0\t0\t0\t1",
-            "bez\t0\t0\t1\t1\t1\t3",
-            "bezdomny\t1\t0\t1\t1\t1\t4",
-            "bezczynność\t1\t0\t1\t1\t1\t4",
-            "domowy\t1\t0\t1\t1\t1\t4",
-            "nie\t0\t0\t1\t1\t1\t3",
-            "o\t0\t0\t1\t1\t1\t3",
-            "słownik\t1\t0\t1\t1\t1\t4",
-            "szybki\t0\t0\t1\t1\t1\t3",
-            "szybko\t0\t0\t1\t1\t1\t3",
+            "abak\t0\t0\t1\t1\t0\t0\t2",
+            "abaka\t0\t0\t1\t1\t0\t0\t2",
+            "aczkolwiek\t0\t0\t1\t1\t1\t0\t3",
+            "anarchokapitalizm\t1\t0\t1\t1\t0\t0\t3",
+            "antybiga\t1\t0\t0\t0\t0\t0\t1",
+            "bez\t0\t0\t1\t1\t1\t0\t3",
+            "bezdomny\t1\t0\t1\t1\t1\t0\t4",
+            "bezczynność\t1\t0\t1\t1\t1\t0\t4",
+            "domowy\t1\t0\t1\t1\t1\t0\t4",
+            "nie\t0\t0\t1\t1\t1\t0\t3",
+            "o\t0\t0\t1\t1\t1\t0\t3",
+            "słownik\t1\t0\t1\t1\t1\t0\t4",
+            "szybki\t0\t0\t1\t1\t1\t0\t3",
+            "szybko\t0\t0\t1\t1\t1\t0\t3",
         ],
     )
     _write_tsv(
         s2 / "inflections.tsv",
         "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
-        "in_nkjp1m\tsource_count\tnkjp1m_freq\ttags",
+        "in_nkjp1m\tin_korba\tsource_count\tnkjp1m_freq\ttags",
         [
-            "abak\tabaka\t0\t1\t1\t0\t2\t0\tsubst:pl:gen:f",
-            "abs-em\tabs\t0\t1\t1\t1\t3\t3\tsubst:sg:inst:m3",
+            "abak\tabaka\t0\t1\t1\t0\t0\t2\t0\tsubst:pl:gen:f",
+            "abs-em\tabs\t0\t1\t1\t1\t0\t3\t3\tsubst:sg:inst:m3",
             (
-                "anarchokapitalizmu\tanarchokapitalizm\t0\t1\t1\t0\t2\t0\t"
+                "anarchokapitalizmu\tanarchokapitalizm\t0\t1\t1\t0\t0\t2\t0\t"
                 "subst:sg:gen:m3"
             ),
-            "bezczynności\tbezczynność\t0\t1\t1\t1\t3\t7\tsubst:sg:gen:f",
-            "czytałabym\tczytać\t0\t1\t1\t1\t3\t42\tcond:sg:f:imperf:pri",
-            "domowego\tdomowy\t0\t1\t1\t1\t3\t12\tadj:sg:gen:m1:pos",
-            "niebezdomnego\tbezdomny\t0\t1\t1\t1\t3\t2\tadj:sg:gen:m1:pos",
-            "słownikami\tsłownik\t0\t1\t1\t1\t3\t5\tsubst:pl:inst:m3",
+            "bezczynności\tbezczynność\t0\t1\t1\t1\t0\t3\t7\tsubst:sg:gen:f",
+            "czytałabym\tczytać\t0\t1\t1\t1\t0\t3\t42\tcond:sg:f:imperf:pri",
+            "domowego\tdomowy\t0\t1\t1\t1\t0\t3\t12\tadj:sg:gen:m1:pos",
+            "niebezdomnego\tbezdomny\t0\t1\t1\t1\t0\t3\t2\tadj:sg:gen:m1:pos",
+            "słownikami\tsłownik\t0\t1\t1\t1\t0\t3\t5\tsubst:pl:inst:m3",
         ],
     )
     _write_tsv(
         s2 / "proper_name_inflections.tsv",
         "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
-        "in_nkjp1m\tsource_count\tnkjp1m_freq\ttags",
+        "in_nkjp1m\tin_korba\tsource_count\tnkjp1m_freq\ttags",
         [
-            "warszawy\twarszawa\t0\t1\t1\t1\t3\t19\tsubst:sg:gen:f",
+            "warszawy\twarszawa\t0\t1\t1\t1\t0\t3\t19\tsubst:sg:gen:f",
         ],
     )
     _write_tsv(
         s2 / "identity_forms.tsv",
-        "word\tin_metamorphosis\tin_sgjp\tin_polimorf\tin_nkjp1m\t"
+        "word\tin_metamorphosis\tin_sgjp\tin_polimorf\tin_nkjp1m\tin_korba\t"
         "source_count\tpos\tnkjp1m_freq\ttags",
         [
-            "abak\t0\t1\t1\t0\t2\tN\t0\tsubst:sg:nom:m3",
-            "abaka\t0\t1\t1\t0\t2\tN\t0\tsubst:sg:nom:f",
-            "abs\t0\t1\t1\t1\t3\tN\t1\tsubst:sg:nom:m3",
-            "aczkolwiek\t0\t1\t1\t1\t3\t\t9\tconj",
-            "anarchokapitalizm\t0\t1\t1\t0\t2\tN\t0\tsubst:sg:nom:m3",
-            "bezczynność\t0\t1\t1\t1\t3\tN\t4\tsubst:sg:nom:f",
-            "bezdomny\t0\t1\t1\t1\t3\tJ\t6\tadj:sg:nom:m1:pos",
-            "czytać\t0\t1\t1\t1\t3\tV\t11\tinf:imperf",
-            "domowy\t0\t1\t1\t1\t3\tJ\t8\tadj:sg:nom:m1:pos",
-            "niebezdomnie\t0\t1\t1\t0\t2\tR\t0\tadv:pos",
-            "słownik\t0\t1\t1\t1\t3\tN\t10\tsubst:sg:nom:m3",
-            "szybko\t0\t1\t1\t1\t3\tR\t25\tadv:pos",
-            "warszawa\t0\t1\t1\t1\t3\tproper\t30\tsubst:sg:nom:f",
+            "abak\t0\t1\t1\t0\t0\t2\tN\t0\tsubst:sg:nom:m3",
+            "abaka\t0\t1\t1\t0\t0\t2\tN\t0\tsubst:sg:nom:f",
+            "abs\t0\t1\t1\t1\t0\t3\tN\t1\tsubst:sg:nom:m3",
+            "aczkolwiek\t0\t1\t1\t1\t0\t3\t\t9\tconj",
+            "anarchokapitalizm\t0\t1\t1\t0\t0\t2\tN\t0\tsubst:sg:nom:m3",
+            "bezczynność\t0\t1\t1\t1\t0\t3\tN\t4\tsubst:sg:nom:f",
+            "bezdomny\t0\t1\t1\t1\t0\t3\tJ\t6\tadj:sg:nom:m1:pos",
+            "czytać\t0\t1\t1\t1\t0\t3\tV\t11\tinf:imperf",
+            "domowy\t0\t1\t1\t1\t0\t3\tJ\t8\tadj:sg:nom:m1:pos",
+            "niebezdomnie\t0\t1\t1\t0\t0\t2\tR\t0\tadv:pos",
+            "słownik\t0\t1\t1\t1\t0\t3\tN\t10\tsubst:sg:nom:m3",
+            "szybko\t0\t1\t1\t1\t0\t3\tR\t25\tadv:pos",
+            "warszawa\t0\t1\t1\t1\t0\t3\tproper\t30\tsubst:sg:nom:f",
         ],
     )
     _write_tsv(

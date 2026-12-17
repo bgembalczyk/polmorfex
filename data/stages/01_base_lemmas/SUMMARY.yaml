@@ -2,7 +2,7 @@ stage: 01_base_lemmas
 mode: lemmas
 case_normalization: lowercase
 description: All unique lowercase alphabetic base lemmas (homonym suffixes stripped,
-  case variants merged) collected across all 5 imported Polish datasets, excluding
+  case variants merged) collected across all 6 imported Polish datasets, excluding
   entries with non-Latin letters (Cyrillic, Greek, etc.) or starting with punctuation
   or symbols.
 output_file:
@@ -10,8 +10,8 @@ output_file:
   storage: local
   format: tsv
   encoding: utf-8
-  bytes: 9794443
-  sha256: 04c6d94d7f139d4f0612e1c9299a24600eb7d2e01c3eeb92b62e9b11cd0b4e12
+  bytes: 10854103
+  sha256: 6221b02b77c3bd088b603a39c532d8e6168f3e62a9d189b7f6e6d63fb06524cc
   columns:
   - lemma
   - in_morphynet
@@ -19,6 +19,7 @@ output_file:
   - in_sgjp
   - in_polimorf
   - in_nkjp1m
+  - in_korba
   - source_count
 sample_file:
   path: sample.tsv
@@ -27,61 +28,78 @@ sample_file:
   columns:
   - lemma
   - sources
-  rows: 3914
-  bytes: 108748
-  sha256: 96f31a356df3a2debdf18486de773df2bd637427c0ea6fbf87f1fd967c8f503d
+  rows: 4034
+  bytes: 112042
+  sha256: b46c4f0975f9dfb9d5d5b98e819a67eed1197e0f63befad1907a553f7371d797
 stats:
-  total_exact_case: 414020
-  case_variants_merged: 10866
-  total_before_filter: 403154
-  total_removed_unique: 35
-  total_unique: 403119
+  total_exact_case: 425596
+  case_variants_merged: 11680
+  total_before_filter: 413916
+  total_removed_unique: 37
+  total_unique: 413879
   per_source:
     morphynet: 74486
     unisegments_metamorphosis: 170
     sgjp: 340007
     polimorf: 380172
     nkjp1m: 50185
+    korba: 34645
   by_source_count:
-    '1': 58974
-    '2': 272608
-    '3': 45452
-    '4': 25951
-    '5': 134
+    '1': 69052
+    '2': 266868
+    '3': 46141
+    '4': 20761
+    '5': 10932
+    '6': 125
   by_source_combination:
-    sgjp+polimorf: 268572
-    polimorf: 36114
-    morphynet+sgjp+polimorf: 30952
-    morphynet+sgjp+polimorf+nkjp1m: 25923
-    morphynet: 14485
-    sgjp+polimorf+nkjp1m: 14397
-    nkjp1m: 8371
-    morphynet+polimorf: 2805
-    polimorf+nkjp1m: 1143
-    morphynet+unisegments_metamorphosis+sgjp+polimorf+nkjp1m: 134
-    morphynet+polimorf+nkjp1m: 102
-    morphynet+nkjp1m: 85
-    unisegments_metamorphosis+sgjp+polimorf+nkjp1m: 28
-    unisegments_metamorphosis: 4
+    sgjp+polimorf: 262235
+    polimorf: 35830
+    morphynet+sgjp+polimorf: 27898
+    morphynet+sgjp+polimorf+nkjp1m: 15024
+    morphynet: 14316
+    sgjp+polimorf+nkjp1m: 11721
+    morphynet+sgjp+polimorf+nkjp1m+korba: 10899
+    korba: 10760
+    nkjp1m: 8144
+    sgjp+polimorf+korba: 6337
+    morphynet+sgjp+polimorf+korba: 3054
+    morphynet+polimorf: 2781
+    sgjp+polimorf+nkjp1m+korba: 2676
+    polimorf+nkjp1m: 1091
+    polimorf+korba: 284
+    nkjp1m+korba: 227
+    morphynet+korba: 169
+    morphynet+unisegments_metamorphosis+sgjp+polimorf+nkjp1m+korba: 125
+    morphynet+polimorf+nkjp1m: 99
+    morphynet+nkjp1m: 76
+    polimorf+nkjp1m+korba: 52
+    unisegments_metamorphosis+sgjp+polimorf+nkjp1m+korba: 24
+    morphynet+polimorf+korba: 24
+    morphynet+unisegments_metamorphosis+sgjp+polimorf+nkjp1m: 9
+    morphynet+nkjp1m+korba: 9
+    unisegments_metamorphosis+sgjp+polimorf+nkjp1m: 4
+    morphynet+polimorf+nkjp1m+korba: 3
+    unisegments_metamorphosis: 2
+    unisegments_metamorphosis+korba: 2
     unisegments_metamorphosis+nkjp1m: 2
     unisegments_metamorphosis+sgjp+polimorf: 1
     unisegments_metamorphosis+polimorf: 1
 filtering:
-  total_before_filter: 403154
-  total_removed_unique: 35
-  total_after_filter: 403119
+  total_before_filter: 413916
+  total_removed_unique: 37
+  total_after_filter: 413879
   rules:
   - name: contains_cyrillic
     description: Exclude entries containing any Cyrillic character.
-    removed_count: 3
+    removed_count: 4
     file: removed/contains_cyrillic.tsv
-    written_rows: 3
+    written_rows: 4
     truncated: false
   - name: contains_non_latin_letter
     description: Exclude entries containing any non-Latin letter.
-    removed_count: 4
+    removed_count: 5
     file: removed/contains_non_latin_letter.tsv
-    written_rows: 4
+    written_rows: 5
     truncated: false
   - name: starts_with_punctuation
     description: Exclude entries starting with Unicode punctuation.
@@ -91,7 +109,7 @@ filtering:
     truncated: false
   - name: starts_with_symbol
     description: Exclude entries starting with a Unicode symbol.
-    removed_count: 4
+    removed_count: 5
     file: removed/starts_with_symbol.tsv
-    written_rows: 4
+    written_rows: 5
     truncated: false

@@ -18,6 +18,7 @@ class SourceFlag(IntFlag):
     POLIMORF = 1 << 3
     NKJP1M = 1 << 4
     POLISH_WFN = 1 << 5
+    KORBA = 1 << 6
 
     @property
     def source_id(self) -> str:
@@ -43,6 +44,7 @@ LEMMA_SOURCES: tuple[SourceFlag, ...] = (
     SourceFlag.SGJP,
     SourceFlag.POLIMORF,
     SourceFlag.NKJP1M,
+    SourceFlag.KORBA,
 )
 # MorphyNet is derivational only, so it never marks inflections.
 INFLECTION_SOURCES: tuple[SourceFlag, ...] = LEMMA_SOURCES[1:]

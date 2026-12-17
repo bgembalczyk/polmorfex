@@ -112,6 +112,66 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
             encoding="utf-8",
         )
 
+    (downloads_dir / "lexical" / "korba").mkdir(parents=True)
+    with zipfile.ZipFile(
+        downloads_dir / "lexical" / "korba" / "korba_xml.zip", "w"
+    ) as archive:
+        archive.writestr(
+            "TEI/TEI_korba1/Doc1/ann_morphosyntax.xml",
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<teiCorpus xmlns="http://www.tei-c.org/ns/1.0">'
+            "<TEI><text><body><p><s>"
+            '<seg><fs type="morph">'
+            '<f name="orth"><string>słowa</string></f>'
+            '<f name="interps"><fs type="lex">'
+            '<f name="base"><string>słowo</string></f>'
+            '<f name="ctag"><symbol value="subst"/></f>'
+            '<f name="msd"><symbol xml:id="m1" value="pl:nom:n:ncol"/></f>'
+            "</fs></f>"
+            '<f name="disamb"><fs type="tool_report">'
+            '<f name="choice" fVal="#m1"/>'
+            "</fs></f>"
+            "</fs></seg>"
+            '<seg><fs type="morph">'
+            '<f name="orth"><string>bydź</string></f>'
+            '<f name="interps"><fs type="lex">'
+            '<f name="base"><string>być</string></f>'
+            '<f name="ctag"><symbol value="inf"/></f>'
+            '<f name="msd"><symbol xml:id="m2" value="imperf"/></f>'
+            "</fs></f>"
+            '<f name="disamb"><fs type="tool_report">'
+            '<f name="choice" fVal="#m2"/>'
+            "</fs></f>"
+            "</fs></seg>"
+            '<seg><fs type="morph">'
+            '<f name="orth"><string>pominięte</string></f>'
+            '<f name="interps"><fs type="lex">'
+            '<f name="base"><string>pominąć</string></f>'
+            '<f name="ctag"><symbol value="ppas"/></f>'
+            '<f name="msd"><symbol xml:id="m3" value="sg:nom:n"/></f>'
+            "</fs></f>"
+            "</fs></seg>"
+            "</s></p></body></text></TEI></teiCorpus>",
+        )
+        archive.writestr(
+            "TEI/TEI_korba2/Doc2/ann_morphosyntax.xml",
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<teiCorpus xmlns="http://www.tei-c.org/ns/1.0">'
+            "<TEI><text><body><p><s>"
+            '<seg><fs type="morph">'
+            '<f name="orth"><string>azali</string></f>'
+            '<f name="interps"><fs type="lex">'
+            '<f name="base"><string>azali</string></f>'
+            '<f name="ctag"><symbol value="part"/></f>'
+            '<f name="msd"><symbol xml:id="m4" value=""/></f>'
+            "</fs></f>"
+            '<f name="disamb"><fs type="tool_report">'
+            '<f name="choice" fVal="#m4"/>'
+            "</fs></f>"
+            "</fs></seg>"
+            "</s></p></body></text></TEI></teiCorpus>",
+        )
+
     (downloads_dir / "lexical" / "polish_wfn").mkdir(parents=True)
     with zipfile.ZipFile(
         downloads_dir / "lexical" / "polish_wfn" / "polish-wfn-0.5.zip", "w"
@@ -146,6 +206,7 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
             [f"nkjp1m_{s}.jsonl.gz" for s in ("train", "dev", "test")],
             "external",
         ),
+        ("korba", ["korba_xml.zip"], "external"),
     ):
         directory = sources_dir / "lexical" / source_id
         _write_manifest(directory, names, storage)
@@ -205,6 +266,7 @@ def test_stage01_collects_only_base_lemmas_and_matches_parallel(
         "in_sgjp",
         "in_polimorf",
         "in_nkjp1m",
+        "in_korba",
         "source_count",
     ]
     rows = {line.split("\t")[0]: line.split("\t") for line in lines[1:]}
@@ -258,13 +320,15 @@ def test_stage01_collects_only_base_lemmas_and_matches_parallel(
         assert {line.split("\t")[0] for line in removed_lines[1:]} == expected
 
     # Base lemmas MUST be lowercase with merged source flags.
-    assert rows["słowo"][1:] == ["1", "1", "1", "1", "1", "5"]
-    assert rows["słownik"][1:] == ["1", "0", "1", "0", "0", "2"]
-    assert rows["chcieć"][1:] == ["0", "1", "0", "0", "1", "2"]
-    assert rows["dom"][1:] == ["1", "0", "1", "0", "1", "3"]
-    assert rows["domek"][1:] == ["1", "0", "0", "0", "0", "1"]
-    assert rows["ekstra"][1:] == ["0", "0", "0", "1", "0", "1"]
-    assert rows["tylko_lemat"][1:] == ["0", "0", "0", "0", "1", "1"]
+    assert rows["słowo"][1:] == ["1", "1", "1", "1", "1", "1", "6"]
+    assert rows["słownik"][1:] == ["1", "0", "1", "0", "0", "0", "2"]
+    assert rows["chcieć"][1:] == ["0", "1", "0", "0", "1", "0", "2"]
+    assert rows["dom"][1:] == ["1", "0", "1", "0", "1", "0", "3"]
+    assert rows["domek"][1:] == ["1", "0", "0", "0", "0", "0", "1"]
+    assert rows["ekstra"][1:] == ["0", "0", "0", "1", "0", "0", "1"]
+    assert rows["tylko_lemat"][1:] == ["0", "0", "0", "0", "1", "0", "1"]
+    assert rows["azali"][1:] == ["0", "0", "0", "0", "0", "1", "1"]
+    assert "pominąć" not in rows
     assert res_seq.case_variants_merged == 1
 
     # Sample uses stable 2-column format (lemma, sources).
@@ -472,7 +536,8 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
         "1",
         "1",
         "1",
-        "3",
+        "1",
+        "4",
         "1",
         "subst:pl:nom:n:ncol",
     ]
@@ -481,10 +546,15 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
         "1",
         "0",
         "0",
+        "0",
         "1",
         "0",
         "subst:sg:gen:m3",
     ]
+    archaic_rows = _read_pair_table(res_seq.deferred_archaic.path)
+    assert set(archaic_rows) == {("bydź", "być"), ("azali", "azali")}
+    assert ("bydź", "być") not in infl_rows
+    assert "azali" not in ident_rows
     for multi_pair in (
         ("mamy", "mama"),
         ("mamy", "mieć"),
@@ -503,8 +573,8 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     ):
         assert absent not in infl_rows
     assert ident_rows == {
-        "dom": ["0", "1", "0", "1", "2", "N", "1", "subst:sg:nom:m3"],
-        "że": ["0", "0", "0", "1", "1", "", "1", "-"],
+        "dom": ["0", "1", "0", "1", "0", "2", "N", "1", "subst:sg:nom:m3"],
+        "że": ["0", "0", "0", "1", "0", "1", "", "1", "-"],
     }
 
     # Pure derivations and ambiguous pairs.
@@ -1066,4 +1136,46 @@ def test_partition_relations_defers_qualified_conflicts_and_pacta() -> None:
     assert set(part.removed_participle_gerund_shortcuts) == {
         ("absorbująco", "absorbować"),
         ("buczenia", "buczeć"),
+    }
+
+
+def test_partition_relations_defers_all_korba_only_pairs() -> None:
+    """Defer every KORBA-only pair as archaic before partitioning."""
+    sgjp = int(SourceFlag.SGJP)
+    polimorf = int(SourceFlag.POLIMORF)
+    nkjp = int(SourceFlag.NKJP1M)
+    korba = int(SourceFlag.KORBA)
+    morphynet = int(SourceFlag.MORPHYNET)
+    clean_infl = {
+        ("bydź", "być"): korba,
+        ("azali", "azali"): korba,
+        ("domu", "dom"): sgjp | korba,
+        ("domek", "dom"): korba,
+        ("sporny", "lemat_sgjp"): sgjp,
+        ("sporny", "lemat_polimorf"): polimorf | korba,
+        ("sporny", "lemat_nkjp"): nkjp | korba,
+    }
+    raw_deriv = {
+        ("domek", "dom"): (morphynet, {DerivMeta("ek", "suffix", "N", "N")}),
+    }
+
+    part = partition_word_relations(clean_infl, raw_deriv)
+
+    assert part.inflections == {
+        ("domu", "dom"): sgjp | korba,
+        ("sporny", "lemat_sgjp"): sgjp,
+    }
+    assert part.identity_forms == {}
+    assert ("domek", "dom") in part.derivations
+    assert not part.ambiguous
+    assert part.deferred_polimorf_conflicts == {
+        ("sporny", "lemat_polimorf"): polimorf | korba,
+    }
+    assert part.removed_nkjp_conflicts == {
+        ("sporny", "lemat_nkjp"): nkjp | korba,
+    }
+    assert part.deferred_archaic_infl == {
+        ("bydź", "być"): korba,
+        ("azali", "azali"): korba,
+        ("domek", "dom"): korba,
     }

@@ -470,9 +470,10 @@ def write_relation_tables(
             deferred_dir,
             "archaic_inflections",
             (
-                "Multi-lemma inflectional pairs marked exclusively with "
-                "archaic/obsolete Morfeusz qualifiers (daw., przest., arch., "
-                "niezal.) conflicting with a contemporary lemma."
+                "Historical KORBA-only pairs and multi-lemma inflectional "
+                "pairs marked exclusively with archaic/obsolete Morfeusz "
+                "qualifiers (daw., przest., arch., niezal.) conflicting "
+                "with a contemporary lemma."
             ),
             part.deferred_archaic_infl,
             opts.archaic_sample_modulus,

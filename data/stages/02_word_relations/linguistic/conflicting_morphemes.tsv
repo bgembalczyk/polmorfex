@@ -85,7 +85,7 @@ spadkodawczyni	spadkodawca	derivations	czyni,yni	suffix	N	N		morphynet,polish_wf
 specyficzny	specyfika	derivations	iczny,ny	suffix	N	J		morphynet
 spożywać	spożyć	derivations	wać,ywać	suffix	V	V		morphynet
 stateczek	statek	derivations	eczek,ek	suffix	N	N		morphynet
-stały	stać	ambiguous	ały,ły	suffix	V	J	nkjp1m,polimorf,sgjp	morphynet
+stały	stać	ambiguous	ały,ły	suffix	V	J	korba,nkjp1m,polimorf,sgjp	morphynet
 stojaczek	stojak	derivations	aczek,ek	suffix	N	N		morphynet,polish_wfn
 stronniczka	stronnik	derivations	iczka,ka	suffix	N	N		morphynet,polish_wfn
 surowiczy	surowica	derivations	czy,y	suffix	N	J		morphynet,polish_wfn
@@ -94,7 +94,7 @@ taktyczny	taktyka	derivations	ny,yczny	suffix	N	J		morphynet,polish_wfn
 teczka	teka	derivations	eczka,ka	suffix	N	N		morphynet
 tkacki	tkacz	derivations	cki,ski	suffix	N	J		morphynet,polish_wfn
 torbacz	torba	derivations	acz,cz	suffix	N	N		morphynet,polish_wfn
-trwały	trwać	ambiguous	ały,ły	suffix	V	J,V	nkjp1m,polimorf,sgjp	morphynet,polish_wfn
+trwały	trwać	ambiguous	ały,ły	suffix	V	J,V	korba,nkjp1m,polimorf,sgjp	morphynet,polish_wfn
 tętniczka	tętnica	derivations	iczka,ka	suffix	N	N		morphynet,polish_wfn
 tętniczy	tętnica	derivations	czy,y	suffix	N	J		morphynet,polish_wfn
 uroczy	urok	derivations	czy,y	suffix	N	J		morphynet
