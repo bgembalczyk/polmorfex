@@ -29,6 +29,7 @@ from polmorfex.core.paths import (
 )
 from polmorfex.core.readers import SourceInput, declared_files, find_inputs
 from polmorfex.core.source_flags import INFLECTION_SOURCES, SourceFlag
+from polmorfex.pipeline.polish_wfn import merge_polish_wfn, write_wfn_deferred
 from polmorfex.pipeline.relation_partition import (
     DerivMeta,
     is_abbreviation_only,
@@ -314,6 +315,9 @@ def build_word_relations(
     raw_deriv, rej_deriv = _load_morphynet_derivations(
         opts.sources_dir, allowed
     )
+    wfn_deferred = merge_polish_wfn(
+        raw_deriv, opts.sources_dir, opts.downloads_dir, allowed
+    )
     kept, removed = apply_filters(
         raw_infl.items(), STANDARD_FILTERS, itemgetter(0)
     )
@@ -365,8 +369,13 @@ def build_word_relations(
         max_rows=opts.max_removed_rows,
     )
     written = write_relation_tables(opts, part, annotations)
+    wfn_summary = write_wfn_deferred(opts.output_dir, wfn_deferred)
     write_relations_summary(
-        summary_path, lemmas_path, len(allowed), written, rule_summaries
+        summary_path,
+        (lemmas_path, len(allowed)),
+        written,
+        rule_summaries,
+        wfn_summary,
     )
 
     return WordRelationsResult(

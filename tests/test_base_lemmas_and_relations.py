@@ -2,6 +2,7 @@
 
 import gzip
 import json
+import zipfile
 from typing import TYPE_CHECKING
 
 import pytest
@@ -104,7 +105,17 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
             encoding="utf-8",
         )
 
+    (downloads_dir / "polish_wfn").mkdir(parents=True)
+    with zipfile.ZipFile(
+        downloads_dir / "polish_wfn" / "polish-wfn-0.5.zip", "w"
+    ) as archive:
+        archive.writestr(
+            "polish-wfn-0.5/polish-wfn.tsv",
+            "0\tdom\tdom\t\t\n1\tdomek\tdomek\t\t0\n2\tmama\tmama\t\t0\n",
+        )
+
     for source_id, names, storage in (
+        ("polish_wfn", ["polish-wfn-0.5.zip"], "external"),
         ("morphynet", ["pol.derivational.v1.tsv"], "git"),
         ("unisegments_metamorphosis", ["pol-Metamorphosis.useg"], "git"),
         ("sgjp", ["sgjp-20261115.tab.gz"], "external"),
@@ -487,7 +498,7 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
         "suffix",
         "N",
         "N",
-        "morphynet",
+        "morphynet,polish_wfn",
     ]
     assert ambig_rows[("pisanie", "pisać")] == [
         "nie",

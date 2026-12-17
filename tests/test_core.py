@@ -20,8 +20,8 @@ from polmorfex.core.morphology import (
 )
 from polmorfex.core.readers import SourceInput, parse_nkjp, parse_tab
 from polmorfex.core.source_flags import (
-    ALL_SOURCES,
     INFLECTION_SOURCES,
+    LEMMA_SOURCES,
     SourceFlag,
     format_short_sources,
     format_sources,
@@ -89,7 +89,7 @@ def test_identity_pair_does_not_make_word_ambiguous() -> None:
 
 def test_source_flags_formatting_and_parsing() -> None:
     """Round-trip source masks via flags, CSV, and formatters."""
-    mask = mask_from_flags(("0", "1", "1", "0", "1"), ALL_SOURCES)
+    mask = mask_from_flags(("0", "1", "1", "0", "1"), LEMMA_SOURCES)
     assert mask == (
         SourceFlag.UNISEGMENTS_METAMORPHOSIS
         | SourceFlag.SGJP

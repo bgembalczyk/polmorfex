@@ -17,6 +17,7 @@ class SourceFlag(IntFlag):
     SGJP = 1 << 2
     POLIMORF = 1 << 3
     NKJP1M = 1 << 4
+    POLISH_WFN = 1 << 5
 
     @property
     def source_id(self) -> str:
@@ -35,8 +36,16 @@ class SourceFlag(IntFlag):
 
 
 ALL_SOURCES: tuple[SourceFlag, ...] = tuple(SourceFlag)
+# Sources of lemmas; Polish WFN only links lemmas listed elsewhere.
+LEMMA_SOURCES: tuple[SourceFlag, ...] = (
+    SourceFlag.MORPHYNET,
+    SourceFlag.UNISEGMENTS_METAMORPHOSIS,
+    SourceFlag.SGJP,
+    SourceFlag.POLIMORF,
+    SourceFlag.NKJP1M,
+)
 # MorphyNet is derivational only, so it never marks inflections.
-INFLECTION_SOURCES: tuple[SourceFlag, ...] = ALL_SOURCES[1:]
+INFLECTION_SOURCES: tuple[SourceFlag, ...] = LEMMA_SOURCES[1:]
 
 _MASKS = range(1 << len(ALL_SOURCES))
 _FULL_NAMES = tuple(

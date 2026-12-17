@@ -15,9 +15,9 @@ tables:
   inflections:
     path: inflections.tsv
     storage: local
-    rows: 4370670
-    bytes: 316604607
-    sha256: 1e72d8f36e3747a843faaff36329e8ba4b3781a6bfc717ec520e5efcc64da6f9
+    rows: 4370336
+    bytes: 316586675
+    sha256: a2cc82a52c1a1bd81d22cd4604598744098dbecad3678bce00d61d1927dfba57
     columns:
     - word
     - base_lemma
@@ -30,9 +30,9 @@ tables:
     - tags
     per_source:
       unisegments_metamorphosis: 107
-      sgjp: 4033805
-      polimorf: 4365896
-      nkjp1m: 82309
+      sgjp: 4033471
+      polimorf: 4365562
+      nkjp1m: 82269
     sample_file:
       path: sample_inflections.tsv
       storage: git
@@ -47,9 +47,9 @@ tables:
   proper_name_inflections:
     path: proper_name_inflections.tsv
     storage: local
-    rows: 532537
-    bytes: 28538230
-    sha256: 5bdf52029b20ed60ef0fa1799fb07bb58b03b1ce9bc80063558e4009afde637a
+    rows: 532437
+    bytes: 28533259
+    sha256: d9ff7469997e028572f6c95b60d0c32b526d2488953e97530a238330d0443287
     columns:
     - word
     - base_lemma
@@ -62,9 +62,9 @@ tables:
     - tags
     per_source:
       unisegments_metamorphosis: 0
-      sgjp: 485673
-      polimorf: 532535
-      nkjp1m: 4267
+      sgjp: 485578
+      polimorf: 532435
+      nkjp1m: 4263
     sample_file:
       path: sample_proper_name_inflections.tsv
       storage: git
@@ -80,8 +80,8 @@ tables:
     path: identity_forms.tsv
     storage: local
     rows: 386171
-    isolated_without_other_relations: 22721
-    also_in_relations: 363450
+    isolated_without_other_relations: 22398
+    also_in_relations: 363773
     bytes: 22662372
     sha256: 5420aed64390beda4973c11dd2bcf5156a3e8b5641be2d826cd66ae5e5b360a1
     columns:
@@ -112,9 +112,9 @@ tables:
   derivations:
     path: derivations.tsv
     storage: local
-    rows: 50274
-    bytes: 2293060
-    sha256: 96e99f783f10be18f3485b5791ba0344b1d729b54dd39a3ad2f60c9ceacd6dc0
+    rows: 72509
+    bytes: 3582509
+    sha256: 47177c7835c539edea0d00c090131b4e30c719b9a1a6e014e7fec5519f04115d
     columns:
     - word
     - base_lemma
@@ -135,15 +135,15 @@ tables:
       - source_pos
       - target_pos
       - sources
-      rows: 2483
-      bytes: 113715
-      sha256: 28b714457faecb753fab77536f6e6d7740a35fd52e56198b7042a1d824cbf4f1
+      rows: 3650
+      bytes: 180544
+      sha256: a0a677c378d7614bae555cf263cd25fd74ff0c89262beda20dc009102e6d2dca
   ambiguous:
     path: ambiguous.tsv
     storage: local
-    rows: 7632
-    bytes: 478366
-    sha256: 4df5ed5319ca8cf4b6844cfb950bff714ee05501f26dc93c36910cab9979c95f
+    rows: 8181
+    bytes: 532357
+    sha256: e046c8c642d0f337ad4f24ca6a34ecb5bf1b4e8f4e9882527409d17b636ffeb7
     columns:
     - word
     - base_lemma
@@ -166,9 +166,9 @@ tables:
       - target_pos
       - inflection_sources
       - derivation_sources
-      rows: 1496
-      bytes: 93610
-      sha256: e1674979ba5df8afb0a43d065dfbab45ad7a63b124aa99e2e9953b790002d795
+      rows: 1612
+      bytes: 105005
+      sha256: cb0b5155de6ed52ee5ea6d7c46dc424b15840459130fbca9eddf9b150a4a7a45
 deferred:
   rules:
   - name: proper_name_inflections
@@ -184,15 +184,15 @@ deferred:
     - in_polimorf
     - in_nkjp1m
     - source_count
-    deferred_count: 186685
-    unique_words: 106005
-    bytes: 5740019
-    sha256: 0f30d4526423e3112db1e76e20ac16ffc32b86af1454067071b73d5b94ba1b0e
+    deferred_count: 186635
+    unique_words: 105969
+    bytes: 5738842
+    sha256: 725f8ad9a86eb63f21c42f8f2d1014e3bac60609fd23ffef54501e88adf66414
     per_source:
       unisegments_metamorphosis: 0
-      sgjp: 180600
-      polimorf: 186683
-      nkjp1m: 994
+      sgjp: 180553
+      polimorf: 186633
+      nkjp1m: 992
     sample_file:
       path: deferred/sample_proper_name_inflections.tsv
       storage: git
@@ -218,14 +218,14 @@ deferred:
     - in_polimorf
     - in_nkjp1m
     - source_count
-    deferred_count: 11366
-    unique_words: 11006
-    bytes: 356508
-    sha256: 52ea8407920c379a4a20a1c13e6e32cf445ccb0b27d64a04a95a78d183838335
+    deferred_count: 11357
+    unique_words: 10997
+    bytes: 356294
+    sha256: 6e1bcb81891b52f10721467338fd455f7a4f3728013068b316b5248b2fa56016
     per_source:
       unisegments_metamorphosis: 0
-      sgjp: 11366
-      polimorf: 11366
+      sgjp: 11357
+      polimorf: 11357
       nkjp1m: 57
     sample_file:
       path: deferred/sample_archaic_inflections.tsv
@@ -251,14 +251,14 @@ deferred:
     - in_polimorf
     - in_nkjp1m
     - source_count
-    deferred_count: 846
-    unique_words: 835
-    bytes: 25483
-    sha256: 8461122ce9ddb03ad579538cdfd84734c97f2eaa2313add2bced6cab407e9686
+    deferred_count: 841
+    unique_words: 830
+    bytes: 25356
+    sha256: 8527d07144cfde5c43da25641ce3b30c81efec2ea8b4699ed70ffdccde10959d
     per_source:
       unisegments_metamorphosis: 0
-      sgjp: 846
-      polimorf: 845
+      sgjp: 841
+      polimorf: 840
       nkjp1m: 3
     sample_file:
       path: deferred/sample_dialect_inflections.tsv
@@ -268,9 +268,9 @@ deferred:
       - word
       - base_lemma
       - sources
-      rows: 176
-      bytes: 6020
-      sha256: ff507a14b8e34d6059b20cf718e239cf6822e587667aa510f39a7d204e968170
+      rows: 175
+      bytes: 5992
+      sha256: 7fe6c4022c1f1657017e4954ec90f50889e3c1c9ce7953a389c7fbd06b7ba3f7
   - name: rare_inflections
     description: Multi-lemma inflectional pairs marked exclusively with rare/historical
       Morfeusz qualifiers (rzad., hist.) conflicting with a contemporary lemma.
@@ -284,14 +284,14 @@ deferred:
     - in_polimorf
     - in_nkjp1m
     - source_count
-    deferred_count: 2746
-    unique_words: 2742
-    bytes: 95259
-    sha256: 55072dc4c2da9cab3b24a595e2290677837a1c89b2983f44a73a2fd32b7e8824
+    deferred_count: 2744
+    unique_words: 2740
+    bytes: 95212
+    sha256: 8328d5e3de17a401de6edac5f5ef6a7eafa299c7e1c6939366c5731775a16134
     per_source:
       unisegments_metamorphosis: 0
-      sgjp: 2746
-      polimorf: 2746
+      sgjp: 2744
+      polimorf: 2744
       nkjp1m: 16
     sample_file:
       path: deferred/sample_rare_inflections.tsv
@@ -317,14 +317,14 @@ deferred:
     - in_polimorf
     - in_nkjp1m
     - source_count
-    deferred_count: 6962
-    unique_words: 6934
-    bytes: 232932
-    sha256: 3c1e1216d3ead1ed0f1d2990987e5e3dd64c5d5acd65e1c2e08d3824b03523e5
+    deferred_count: 6961
+    unique_words: 6933
+    bytes: 232911
+    sha256: 24ed593a8ccff7ef7e541776f0a964c211a1e2975d80d85d288d4716e12ac8e2
     per_source:
       unisegments_metamorphosis: 0
       sgjp: 0
-      polimorf: 6962
+      polimorf: 6961
       nkjp1m: 0
     sample_file:
       path: deferred/sample_polimorf_only_conflict.tsv
@@ -337,6 +337,30 @@ deferred:
       rows: 308
       bytes: 10145
       sha256: 3c7ac0d78c979913c71c2c8d6b8ff6298f1cb85e5b9fb905b2210d533a99a175
+  - name: polish_wfn
+    description: Polish WFN links without a usable known affix, set aside for later
+      review.
+    deferred_count: 141041
+    by_reason:
+      lemma_not_in_stage01: 703
+      morphynet_priority: 566
+      negation: 75795
+      no_concatenation: 59024
+      unknown_affix: 4953
+    path: deferred/polish_wfn.tsv
+    storage: local
+    rows: 141041
+    bytes: 5629133
+    sha256: eef21a485810b576b5b2b97f465026ec16e8b09f72ad2aa44ac7319f1679b3a5
+    columns:
+    - word
+    - base_lemma
+    - reason
+    sample_file:
+      path: deferred/sample_polish_wfn.tsv
+      storage: git
+      rows: 1423
+      sha256: aa2358e1c04eed1241fe53841d3fe7f2c77d88b911edbf85d0cf64a872bcaadc
 linguistic:
   rules:
   - name: conflicting_morphemes
@@ -359,8 +383,8 @@ linguistic:
     by_origin_table:
       derivations: 116
       ambiguous: 2
-    bytes: 7515
-    sha256: bdefbdc826a75b46d0960bd61680c98e69b46aef2506a19fc2325ebc6456300e
+    bytes: 8285
+    sha256: e8a35965bbf9a4c5c27965ad235ceabd23cccf8cd39479f61a0a110130b6d502
   - name: conflicting_pos
     description: Pairs with matching morpheme and affix_type whose POS remains genuinely
       multi-categorical in SGJP/PoliMorf, requiring linguistic disambiguation.
@@ -380,8 +404,8 @@ linguistic:
     by_origin_table:
       derivations: 10
       ambiguous: 1
-    bytes: 737
-    sha256: dec137c7ef61cd1d5ccd5a382bd88c68ee252b912ad5e1c12adcffbde3f7f0b6
+    bytes: 825
+    sha256: 6f842e0767045ae74e06b05766914a91315e86e80288d3bf79af3f774c24ae1b
   - name: multi_lemma_inflections
     description: Remaining contemporary common-word non-identity inflectional pairs
       whose word maps to more than one base_lemma (homographs requiring linguistic
@@ -396,15 +420,15 @@ linguistic:
     - in_polimorf
     - in_nkjp1m
     - source_count
-    rows: 79186
-    unique_words: 38467
-    bytes: 2495588
-    sha256: 48f41f764b1a397332e57b0b57f66fc3d7c7c95881e853d81fc720919f716746
+    rows: 79138
+    unique_words: 38444
+    bytes: 2494561
+    sha256: 6c110814c707a82891573e4c2bb042308a6a1b1b9dad4116b966aa8be31ed3b1
     per_source:
       unisegments_metamorphosis: 21
-      sgjp: 76471
-      polimorf: 79090
-      nkjp1m: 4878
+      sgjp: 76423
+      polimorf: 79042
+      nkjp1m: 4865
     sample_file:
       path: linguistic/sample_multi_lemma_inflections.tsv
       storage: git
@@ -458,14 +482,14 @@ filtering:
   - name: nkjp1m_only_conflict
     description: Exclude NKJP1M-only inflectional pairs conflicting with a dictionary
       source on the same word.
-    removed_count: 151
+    removed_count: 150
     file: removed/nkjp1m_only_conflict.tsv
-    written_rows: 151
+    written_rows: 150
     truncated: false
   - name: participle_gerund_shortcut
     description: Exclude direct verb->form participle/gerund shortcuts when an unambiguous
       intermediate lemma exists in Stage 02.
-    removed_count: 39715
+    removed_count: 39716
     file: removed/participle_gerund_shortcut.tsv
     written_rows: 5000
     truncated: true

@@ -1,0 +1,35 @@
+id: polish_wfn
+name: Polish Word-Formation Network 0.5
+language: pl
+iso639_3: pol
+upstream:
+  project_page: https://ufal.mff.cuni.cz/derinet
+  version: "0.5"
+  imported_at: "2026-12-17"
+license:
+  spdx: CC-BY-NC-SA-3.0
+  url: https://creativecommons.org/licenses/by-nc-sa/3.0/
+  note: >-
+    As published on the DeriNet and Universal Derivations pages
+    (checked 2026-12-17). The README inside the archive says
+    Attribution-NoDerivs 3.0, the licence those pages give for the
+    Spanish network.
+citation:
+  authors: "Mateusz Lango, Magda Ševčíková, Zdeněk Žabokrtský"
+  title: >-
+    Semi-Automatic Construction of Word-Formation Networks (for Polish
+    and Spanish)
+  venue: LREC 2018
+files:
+  - path: polish-wfn-0.5.zip
+    storage: external
+    url: https://ufal.mff.cuni.cz/~vidra/derinet/polish-wfn-0.5.zip
+    sha256: 12a152118f0f37cf4897bb8ef0bb65d482444a37e9a63fb1acf12aa579cf72b1
+    bytes: 2335508
+    kind: derivational
+    format: zip
+    encoding: utf-8
+notes:
+  - >-
+    Links carry no affix or POS. Only pairs differing by a MorphyNet
+    prefix or suffix are used; bare `nie-` pairs are deferred.

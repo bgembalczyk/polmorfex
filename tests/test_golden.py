@@ -40,7 +40,9 @@ def _digest(path: Path) -> str:
 
 def _set_compression(downloads_dir: Path, *, compressed: bool) -> None:
     for path in sorted(downloads_dir.rglob("*")):
-        if not path.is_file() or (path.suffix == ".gz") == compressed:
+        if not path.is_file() or path.suffix == ".zip":
+            continue
+        if (path.suffix == ".gz") == compressed:
             continue
         if compressed:
             target = path.with_name(f"{path.name}.gz")

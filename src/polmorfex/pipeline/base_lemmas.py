@@ -24,8 +24,7 @@ from polmorfex.core.paths import (
 from polmorfex.core.readers import SourceInput, find_inputs
 from polmorfex.core.sampling import ITEM_SELECTION_FMT, in_canary_sample
 from polmorfex.core.source_flags import (
-    ALL_SOURCES,
-    SourceFlag,
+    LEMMA_SOURCES,
     flag_columns,
     format_flags,
     format_sources,
@@ -102,7 +101,7 @@ def _collect_lemmas(
     workers: int,
 ) -> tuple[dict[str, int], int]:
     inputs = find_inputs(
-        opts.sources_dir, opts.downloads_dir, workers, ALL_SOURCES
+        opts.sources_dir, opts.downloads_dir, workers, LEMMA_SOURCES
     )
     return _merge_results(parallel_map(_collect_lemmas_from, inputs, workers))
 
@@ -111,7 +110,7 @@ def _description() -> str:
     return (
         "All unique lowercase alphabetic base lemmas (homonym suffixes "
         "stripped, case variants merged) collected across all "
-        f"{len(SourceFlag)} imported "
+        f"{len(LEMMA_SOURCES)} imported "
         "Polish datasets, excluding entries with non-Latin letters "
         "(Cyrillic, Greek, etc.) or starting with punctuation or symbols."
     )
@@ -130,7 +129,7 @@ def collect_base_lemmas(
     data_path = opts.output_dir / LEMMAS_FILENAME
     sample_path = opts.output_dir / _SAMPLE_FILENAME
 
-    columns = [_ITEM_COLUMN, *flag_columns(ALL_SOURCES)]
+    columns = [_ITEM_COLUMN, *flag_columns(LEMMA_SOURCES)]
     compact_columns = [_ITEM_COLUMN, "sources"]
 
     ordered_all = sorted(items.items())
@@ -161,7 +160,7 @@ def collect_base_lemmas(
             by_source_count[mask.bit_count()] += 1
             by_combination[mask] += 1
             per_source.update(source_names(mask))
-            data_out.write(f"{item}\t{format_flags(mask, ALL_SOURCES)}\n")
+            data_out.write(f"{item}\t{format_flags(mask, LEMMA_SOURCES)}\n")
             if in_canary_sample(item, opts.sample_modulus):
                 sample_out.write(f"{item}\t{format_sources(mask)}\n")
                 sample_rows += 1
@@ -201,7 +200,7 @@ def collect_base_lemmas(
             "total_unique": len(ordered),
             "per_source": {
                 source.source_id: per_source[source.source_id]
-                for source in ALL_SOURCES
+                for source in LEMMA_SOURCES
             },
             "by_source_count": {
                 str(k): by_source_count[k] for k in sorted(by_source_count)

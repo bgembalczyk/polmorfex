@@ -538,12 +538,13 @@ def write_relation_tables(
 
 def write_relations_summary(
     summary_path: Path,
-    stage01_path: Path,
-    lemma_count: int,
+    upstream: tuple[Path, int],
     written: WrittenRelationTables,
     rule_summaries: list[dict[str, object]],
+    wfn_summary: dict[str, object],
 ) -> None:
     """Write ``SUMMARY.yaml`` describing the written tables."""
+    stage01_path, lemma_count = upstream
     summary = {
         "stage": WORD_RELATIONS_DIRNAME,
         "case_normalization": "lowercase",
@@ -578,6 +579,7 @@ def write_relations_summary(
                 written.deferred_dialect[1],
                 written.deferred_rare[1],
                 written.deferred_polimorf_conflicts[1],
+                wfn_summary,
             ],
         },
         "linguistic": {

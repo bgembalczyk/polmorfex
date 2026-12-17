@@ -49,8 +49,8 @@ from polmorfex.core.paths import (
 )
 from polmorfex.core.sampling import in_pair_sample
 from polmorfex.core.source_flags import (
-    ALL_SOURCES,
     INFLECTION_SOURCES,
+    LEMMA_SOURCES,
     mask_from_csv,
     mask_from_flags,
 )
@@ -152,9 +152,9 @@ def _load_base_lemma_masks(base_lemmas_dir: Path) -> dict[str, int]:
     path = base_lemmas_dir / LEMMAS_FILENAME
     if not path.is_file():
         return {}
-    cols = ("lemma", *(source.column for source in ALL_SOURCES))
+    cols = ("lemma", *(source.column for source in LEMMA_SOURCES))
     return {
-        row[0]: mask_from_flags(row[1:], ALL_SOURCES)
+        row[0]: mask_from_flags(row[1:], LEMMA_SOURCES)
         for row in read_columns(path, cols)
     }
 

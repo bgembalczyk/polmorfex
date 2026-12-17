@@ -7,12 +7,19 @@ dla każdego źródła w [`data/sources/`](data/sources/README.md) wraz z
 plikami metadanych `SOURCE.yaml` (pochodzenie, commit/wersja, licencja,
 cytowanie i sumy kontrolne SHA-256).
 
-Duże zbiory zewnętrzne (`sgjp`, `polimorf`, `nkjp1m`) nie są trzymane w
+Zbiory zewnętrzne (`sgjp`, `polimorf`, `nkjp1m`, `polish_wfn`) nie są trzymane w
 Gicie; pobierz je lokalnie i zweryfikuj sumy kontrolne poleceniem:
 
 ```sh
 uv run polmorfex fetch
 ```
+
+Tabele w `data/stages/` od etapu 02 zawierają materiał z
+[Polish Word-Formation Network](https://ufal.mff.cuni.cz/derinet)
+(Mateusz Lango) na licencji
+[CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/):
+tylko do użytku niekomercyjnego, z uznaniem autorstwa i na tych samych
+warunkach.
 
 ## Etapy budowy zbioru (`data/stages/`)
 
@@ -37,7 +44,8 @@ wstecz aktywne wyniki poprzedników.
     nazw własnych (próbka [`sample_proper_name_inflections.tsv`](data/stages/02_word_relations/sample_proper_name_inflections.tsv)),
   - `identity_forms.tsv` — formy tożsamościowe `word == base_lemma` z grubym
     POS (próbka [`sample_identity_forms.tsv`](data/stages/02_word_relations/sample_identity_forms.tsv)),
-  - `derivations.tsv` — czyste pary słowotwórcze z MorphyNet (próbka
+  - `derivations.tsv` — czyste pary słowotwórcze z MorphyNet i Polish WFN
+    (próbka
     [`sample_derivations.tsv`](data/stages/02_word_relations/sample_derivations.tsv)),
   - `ambiguous.tsv` — pary obecne jednocześnie w źródłach fleksyjnych
     i słowotwórczych (próbka [`sample_ambiguous.tsv`](data/stages/02_word_relations/sample_ambiguous.tsv)),

@@ -1,8 +1,8 @@
 morph	total_words	unique_lemmas	unique_stems	unique_endings	gram_classes	word_pos_dist	avg_word_len	nkjp1m_words	nkjp1m_freq_sum	is_stage01_lemma	other_roles	examples
-by	432125	29157	22734	58	cond:432125	V:432125,N:72	13.65	0	0	1	stem,suffix	ak+ał+by,br+ał+by,cl+ił+by,cz+uł+by,db+ał+by
-em	28683	28683	22645	11	praet:28683	V:28683,N:4	11.52	1	1	1	suffix,ending	ogląd+ał+em,ak+ał+em,br+ał+em,cl+ił+em,cz+uł+em
-eś	28697	28697	22652	11	praet:28697	V:28697,N:4	11.51	0	0	1	ending	ak+ał+eś,br+ał+eś,cl+ił+eś,cz+uł+eś,db+ał+eś
-m	143447	28697	22652	33	cond:86090,praet:57357	V:143447,N:20	12.52	3	3	1	stem,suffix,ending	lub+iła+m,słysz+ała+m,prób+ow+ała+m,ak+ała+m,ak+ało+m
-ś	143485	28697	22652	33	cond:86091,praet:57394	V:143485,N:20	12.51	0	0	1	prefix,suffix	ak+ała+ś,ak+ało+ś,br+ała+ś,br+ało+ś,cl+iła+ś
-ście	115887	29136	22716	25	cond:57945,praet:57942	V:115887,N:24	15.50	0	0	0	-	ak+ali+ście,ak+ały+ście,br+ali+ście,br+ały+ście,cl+ili+ście
-śmy	115890	29136	22716	25	cond:57945,praet:57945	V:115890,N:24	14.50	0	0	1	-	ak+ali+śmy,ak+ały+śmy,br+ali+śmy,br+ały+śmy,cl+ili+śmy
+by	432125	29157	16333	58	cond:432125	V:432125,N:72	13.65	0	0	1	stem,suffix	ak+ał+by,br+ał+by,cl+ił+by,cz+uł+by,db+ał+by
+em	28683	28683	16230	11	praet:28683	V:28683,N:4	11.52	1	1	1	stem,suffix,ending	ogląd+ał+em,ak+ał+em,br+ał+em,cl+ił+em,cz+uł+em
+eś	28697	28697	16234	11	praet:28697	V:28697,N:4	11.51	0	0	1	ending	ak+ał+eś,br+ał+eś,cl+ił+eś,cz+uł+eś,db+ał+eś
+m	143447	28697	16234	33	cond:86090,praet:57357	V:143447,N:20	12.52	3	3	1	stem,suffix,ending	lub+iła+m,słysz+ała+m,prób+ow+ała+m,ak+ała+m,ak+ało+m
+ś	143485	28697	16234	33	cond:86091,praet:57394	V:143485,N:20	12.51	0	0	1	prefix,suffix	ak+ała+ś,ak+ało+ś,br+ała+ś,br+ało+ś,cl+iła+ś
+ście	115887	29136	16323	25	cond:57945,praet:57942	V:115887,N:24	15.50	0	0	0	-	ak+ali+ście,ak+ały+ście,br+ali+ście,br+ały+ście,cl+ili+ście
+śmy	115890	29136	16323	25	cond:57945,praet:57945	V:115890,N:24	14.50	0	0	1	-	ak+ali+śmy,ak+ały+śmy,br+ali+śmy,br+ały+śmy,cl+ili+śmy
