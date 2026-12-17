@@ -1,0 +1,41 @@
+id: kaikki_enwiktionary
+name: "Kaikki: Polish entries of the English Wiktionary"
+language: pl
+iso639_3: pol
+upstream:
+  website: https://kaikki.org/dictionary/Polish/
+  wiktionary_dump: "2026-10-01"
+  extracted_at: "2026-10-30"
+  imported_at: "2026-12-17"
+license:
+  spdx: CC-BY-SA-4.0
+  url: https://creativecommons.org/licenses/by-sa/4.0/
+  note: Wiktionary content, also available under the GFDL.
+citation:
+  authors: Tatu Ylonen; Wiktionary contributors
+  title: >-
+    Wiktextract: Wiktionary as Machine-Readable Structured Data
+  venue: LREC 2022
+files:
+  - path: enwiktionary-pl.jsonl.gz
+    storage: external
+    url: >-
+      https://kaikki.org/dictionary/Polish/kaikki.org-dictionary-Polish.jsonl.gz
+    sha256: c620e7fc1fe4287720cbb72939e5fa0e4cd95797c1719a5c480b16de5d959bd0
+    bytes: 89394855
+    kind: dictionary_extract
+    format: jsonl.gz
+    encoding: utf-8
+    stats:
+      entries: 200176
+notes:
+  - >-
+    Not used by the pipeline yet. Usage example sentences are inside the
+    entries (senses[].examples) and can later feed a texts/ source.
+  - >-
+    Kaikki marks this per-language file as deprecated and overwrites it
+    in place. If it disappears, filter lang_code == "pl" out of
+    https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz
+  - >-
+    Full instructions: data/sources/README.md, section
+    "Gdy pliki Kaikki znikną lub się zmienią".

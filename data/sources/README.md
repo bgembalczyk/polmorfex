@@ -33,6 +33,59 @@ Dla `plwiktionary` oba polecenia sprawdzają bieżącą sumę SHA-1 z Wikimedia.
 Plik jest wymieniany po pomyślnej weryfikacji. Zrzut służy jako źródło do
 pobrania i wymaga osobnego odczytu XML.
 
+## Gdy pliki Kaikki znikną lub się zmienią
+
+Kaikki nadpisuje pliki pod tym samym adresem, a oba pliki z samymi
+polskimi hasłami oznacza jako przeznaczone do usunięcia. Polecenie
+`fetch` zatrzymuje się na pierwszym błędzie, a `kaikki_*` są na początku
+listy, więc pozostałe źródła pobieraj wtedy z `--source`.
+
+**Suma się nie zgadza (nowa wersja pod tym samym adresem).** Pobierz plik
+ręcznie i wpisz nowe `sha256`, `bytes` i daty w `SOURCE.yaml`:
+
+```sh
+cd data/downloads/lexical/kaikki_enwiktionary
+curl -sSfL -o enwiktionary-pl.jsonl.gz \
+  https://kaikki.org/dictionary/Polish/kaikki.org-dictionary-Polish.jsonl.gz
+shasum -a 256 enwiktionary-pl.jsonl.gz
+wc -c enwiktionary-pl.jsonl.gz
+```
+
+**Plik zniknął (404).** Pobierz surowy zrzut i zostaw tylko hasła polskie:
+
+| Źródło | Surowy plik (wszystkie języki) | Rozmiar `.gz` |
+| --- | --- | --- |
+| `kaikki_plwiktionary` | <https://kaikki.org/plwiktionary/raw-wiktextract-data.jsonl.gz> | ok. 138 MB |
+| `kaikki_enwiktionary` | <https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz> | ok. 2,9 GB |
+
+```sh
+set -o pipefail
+curl -sSfL https://kaikki.org/plwiktionary/raw-wiktextract-data.jsonl.gz |
+  gunzip |
+  uv run python -X utf8 -c '
+import json, sys
+for line in sys.stdin:
+    if json.loads(line).get("lang_code") == "pl":
+        sys.stdout.write(line)
+' |
+  gzip > data/downloads/lexical/kaikki_plwiktionary/plwiktionary-pl.jsonl.gz
+```
+
+Potem wpisz nowe `sha256` i `bytes`, a w `url` adres surowego pliku.
+`fetch` nie filtruje, więc na świeżym klonie trzeba najpierw wykonać to
+polecenie.
+
+- Dla polskiego Wikisłownika surowy zrzut z 2026-12-01 miał tyle samo
+  polskich haseł, etymologii, powiązań, form i przykładów co plik
+  `język polski`. Dla angielskiego tego nie porównano.
+- Zapasowo polską edycję podaje też
+  <https://kaikki.org/dictionary/downloads/pl/pl-extract.jsonl.gz>.
+  To polski Wikisłownik, nie polskie hasła angielskiego.
+- W ostateczności zostaje zrzut XML (`plwiktionary` albo zrzut
+  angielskiego Wikisłownika z <https://dumps.wikimedia.org/enwiktionary/>)
+  przetworzony lokalnie narzędziem
+  [wiktextract](https://github.com/tatuylonen/wiktextract).
+
 ## Zaimportowane źródła
 
 | ID | Źródło | Przechowywanie | Zakres (PL) | Pliki | Licencja | Manifest |
@@ -46,3 +99,5 @@ pobrania i wymaga osobnego odczytu XML.
 | `wiktionary_prefixes` | Wikisłowniki [en](https://en.wiktionary.org/wiki/Category:Polish_prefixes) i [pl](https://pl.wiktionary.org/wiki/Kategoria:J%C4%99zyk_polski_-_przedrostki) | git | 317 prefiksów z metadanymi; dodatkowe „znane prefiksy” dla par Polish WFN | [`prefixes.tsv`](lexical/wiktionary_prefixes/prefixes.tsv) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [`lexical/wiktionary_prefixes/SOURCE.yaml`](lexical/wiktionary_prefixes/SOURCE.yaml) |
 | `wiktionary_suffixes` | Wikisłowniki en ([sufiksy](https://en.wiktionary.org/wiki/Category:Polish_suffixes), [formy](https://en.wiktionary.org/wiki/Category:Polish_suffix_forms)) i [pl](https://pl.wiktionary.org/wiki/Kategoria:J%C4%99zyk_polski_-_przyrostki) | git | 3461 sufiksów i form z metadanymi; dodatkowe „znane sufiksy” dla par Polish WFN | [`suffixes.tsv`](lexical/wiktionary_suffixes/suffixes.tsv) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [`lexical/wiktionary_suffixes/SOURCE.yaml`](lexical/wiktionary_suffixes/SOURCE.yaml) |
 | `plwiktionary` | [Polski Wikisłownik](https://dumps.wikimedia.org/plwiktionary/) | external (`data/downloads/lexical/plwiktionary/`) | Najnowszy zrzut treści wielojęzycznego słownika | `plwiktionary-latest-pages-articles.xml.bz2` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [`lexical/plwiktionary/SOURCE.yaml`](lexical/plwiktionary/SOURCE.yaml) |
+| `kaikki_plwiktionary` | [Kaikki](https://kaikki.org/plwiktionary/) | external (`data/downloads/lexical/kaikki_plwiktionary/`) | Polskie hasła polskiego Wikisłownika (126 815): etymologie, wyrazy pokrewne, formy, przykłady zdań | `plwiktionary-pl.jsonl.gz` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [`lexical/kaikki_plwiktionary/SOURCE.yaml`](lexical/kaikki_plwiktionary/SOURCE.yaml) |
+| `kaikki_enwiktionary` | [Kaikki](https://kaikki.org/dictionary/Polish/) | external (`data/downloads/lexical/kaikki_enwiktionary/`) | Polskie hasła angielskiego Wikisłownika (200 176): rozbiory morfologiczne w etymologiach, formy, przykłady zdań | `enwiktionary-pl.jsonl.gz` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [`lexical/kaikki_enwiktionary/SOURCE.yaml`](lexical/kaikki_enwiktionary/SOURCE.yaml) |
