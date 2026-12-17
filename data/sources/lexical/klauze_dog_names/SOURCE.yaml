@@ -6,7 +6,7 @@ upstream:
   website: https://pressto.amu.edu.pl/index.php/pspsj/article/view/11993
   imported_at: "2026-12-17"
 license:
-  name: Creative Commons Attribution-NoDerivatives 4.0 International
+  spdx: CC-BY-ND-4.0
   url: https://creativecommons.org/licenses/by-nd/4.0/
   note: >-
     As stated on the article page. Keep anything extracted from the

@@ -9,6 +9,10 @@ extend-exclude = [
     "data/stages/**/*.tsv",
 ]
 
+[default]
+# SPDX ids of Creative Commons licences are not words.
+extend-ignore-re = ["spdx: CC-[A-Za-z0-9.-]+"]
+
 [default.extend-words]
 Nowe = "Nowe"
 tekst = "tekst"
