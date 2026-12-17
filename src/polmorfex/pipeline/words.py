@@ -227,7 +227,10 @@ def _merge_bucket(
                 )
             if rules:
                 continue
-            stats.update(f"source:{name}" for name in sources.split(","))
+            names = sources.split(",")
+            stats.update(f"source:{name}" for name in names)
+            if len(names) == 1:
+                stats[f"only:{names[0]}"] += 1
             stats["lemmas"] += row.split("\t")[2] != EMPTY_CELL
             out.write(f"{row}{_PART_SEPARATOR}{shown}\n")
     return part, removed, stats
@@ -262,6 +265,14 @@ def _write_table(
                 sampled=in_canary_sample(values[0], modulus),
             )
     return table.summary(root), table.sample_rows
+
+
+def _counted(stats: Counter[str], prefix: str) -> dict[str, int]:
+    return {
+        key.removeprefix(prefix): count
+        for key, count in sorted(stats.items())
+        if key.startswith(prefix)
+    }
 
 
 def collect_words(options: WordsOptions | None = None) -> WordsResult:
@@ -342,14 +353,13 @@ def collect_words(options: WordsOptions | None = None) -> WordsResult:
                 "total_words": total_words,
                 "words_listed_as_lemma": stats["lemmas"],
                 "total_removed_unique": total_removed,
-                "per_source": {
-                    key.removeprefix("source:"): count
-                    for key, count in sorted(stats.items())
-                    if key.startswith("source:")
-                },
+                "per_source": _counted(stats, "source:"),
+                "only_in_source": _counted(stats, "only:"),
             },
             "removed": {"rules": rule_summaries},
         },
+        # Counts only, so the effect of a source shows in Git.
+        public_keys=("stats",),
     )
     return WordsResult(
         data_path=data_path,

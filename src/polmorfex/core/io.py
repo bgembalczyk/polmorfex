@@ -66,7 +66,9 @@ def prepare_output_dir(output_dir: Path) -> Path:
 
 
 def write_summary_yaml(
-    summary_path: Path, summary: Mapping[str, object]
+    summary_path: Path,
+    summary: Mapping[str, object],
+    public_keys: tuple[str, ...] = (),
 ) -> None:
     """Write ``summary`` as a ``SUMMARY.yaml``."""
     summary_path.write_text(
@@ -89,6 +91,7 @@ def write_summary_yaml(
     collect(dict(summary))
     sample = {
         "stage": summary["stage"],
+        **{key: summary[key] for key in public_keys},
         "tables": dict(sorted(samples.items())),
     }
     summary_path.with_name(f"sample_{summary_path.name}").write_text(

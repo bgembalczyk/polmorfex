@@ -1,4 +1,24 @@
 stage: 01_words
+stats:
+  total_words: 5395863
+  words_listed_as_lemma: 413879
+  total_removed_unique: 56
+  per_source:
+    korba: 104503
+    morphynet: 74486
+    nkjp1m: 143772
+    polimorf: 5353832
+    polish_wfn: 261217
+    sgjp: 4935147
+    unisegments_metamorphosis: 295
+  only_in_source:
+    korba: 20380
+    morphynet: 8371
+    nkjp1m: 10911
+    polimorf: 414642
+    polish_wfn: 577
+    sgjp: 1380
+    unisegments_metamorphosis: 3
 tables:
   removed/sample_contains_cyrillic.tsv:
     path: removed/sample_contains_cyrillic.tsv

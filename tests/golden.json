@@ -1,5 +1,5 @@
 {
-  "01/SUMMARY.yaml": "4f88bd58a25458bb734a34defc60fdd86128a86d8760c041d855d2824730171b",
+  "01/SUMMARY.yaml": "ff3b03c86e2ebccb5ea60a5655ac2207a7b3a708bbd5d48a0d455ed35538d0b0",
   "01/removed/contains_cyrillic.tsv": "4ccc9435812d9e4f2146fb861029eacd31a2f00fd74bd8ef216ac334355bccf9",
   "01/removed/contains_non_latin_letter.tsv": "1d40f7f41e0eb468446f23bd28086faa0b34c8623a24f681d494741fc1a431b1",
   "01/removed/sample_contains_cyrillic.tsv": "4ccc9435812d9e4f2146fb861029eacd31a2f00fd74bd8ef216ac334355bccf9",
@@ -8,7 +8,7 @@
   "01/removed/sample_starts_with_symbol.tsv": "705bb43b564d1797dd66ddbce8721ebd18de75b541223b715e4a72b4559fa1c2",
   "01/removed/starts_with_punctuation.tsv": "8fccb9bdcfa20778d7020da2d34b2e31a24a6b3e9b915637440a0911b48af15f",
   "01/removed/starts_with_symbol.tsv": "705bb43b564d1797dd66ddbce8721ebd18de75b541223b715e4a72b4559fa1c2",
-  "01/sample_SUMMARY.yaml": "c830ae18784578c7b833d1752b9eff3dfa9346f04863227b03ba7183a5819c59",
+  "01/sample_SUMMARY.yaml": "c62322543b8e495a7385811e28dc42c774be1d244adc46dc27738d0bca0f57a6",
   "01/sample_words.tsv": "ab920ea4d73c9f32761e565f82f8463965f0101056599464e4cdb5da097d1d3b",
   "01/words.tsv": "e75a0a29c75df941bb7b53232c1f239ef5b864b11e5691090f29890ed190822d",
   "02/SUMMARY.yaml": "6f6b7b8497453d43877b527beb20386b037431f71a366a3deca69d578763c0c5",
