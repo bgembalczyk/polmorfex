@@ -24,6 +24,7 @@ from polmorfex.pipeline.word_relations import (
     WordRelationsOptions,
     build_word_relations,
 )
+from polmorfex.pipeline.words import WordsOptions, collect_words
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -240,32 +241,40 @@ def _write_manifest(directory: Path, names: list[str], storage: str) -> None:
     )
 
 
-def test_stage01_collects_only_base_lemmas_and_matches_parallel(
+def test_stage03a_collects_only_base_lemmas_of_the_word_list(
     tmp_path: Path,
 ) -> None:
     """Stage 01 collects only base lemmas and matches across workers."""
     sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
-    res_seq = collect_base_lemmas(
-        BaseLemmasOptions(
-            sources_dir=sources_dir,
-            downloads_dir=downloads_dir,
-            output_dir=tmp_path / "out_seq",
-            sample_modulus=10,
-            workers=1,
+    results = []
+    for name, workers in (("seq", 1), ("par", 4)):
+        words = collect_words(
+            WordsOptions(
+                sources_dir=sources_dir,
+                downloads_dir=downloads_dir,
+                output_dir=tmp_path / f"words_{name}",
+                sample_modulus=10,
+                workers=workers,
+            )
         )
-    )
-    res_par = collect_base_lemmas(
-        BaseLemmasOptions(
-            sources_dir=sources_dir,
-            downloads_dir=downloads_dir,
-            output_dir=tmp_path / "out_par",
-            sample_modulus=10,
-            workers=4,
+        lemmas = collect_base_lemmas(
+            BaseLemmasOptions(
+                words_dir=tmp_path / f"words_{name}",
+                sources_dir=sources_dir,
+                output_dir=tmp_path / f"out_{name}",
+                sample_modulus=10,
+            )
         )
-    )
+        results.append((words, lemmas))
+    (words_seq, res_seq), (words_par, res_par) = results
 
-    assert res_seq.data_sha256 == res_par.data_sha256
-    assert res_seq.sample_sha256 == res_par.sample_sha256
+    for seq, par in (
+        (words_seq.data_path, words_par.data_path),
+        (words_seq.sample_path, words_par.sample_path),
+        (res_seq.data_path, res_par.data_path),
+        (res_seq.sample_path, res_par.sample_path),
+    ):
+        assert seq.read_bytes() == par.read_bytes()
 
     lines = res_seq.data_path.read_text(encoding="utf-8").splitlines()
     assert lines[0].split("\t") == [
@@ -302,19 +311,13 @@ def test_stage01_collects_only_base_lemmas_and_matches_parallel(
 
     # Removed entries must be recorded per rule.
     expected_cyr = {"*kъrčь", "слово"}
-    expected_non_latin = {"*kъrčь", "слово", "σκοπέω"}
-    expected_punct = {"*kъrčь", "-anka", "#tag", "(c)maciek"}
+    expected_non_latin = {"*kъrčь", "слово", "σκοπέω", "μm"}
+    expected_punct = {"*kъrčь", "-anka", "#tag", "(c)maciek", "(c)maćka"}
     expected_sym = {"+że", "+ż"}
     all_expected = (
         expected_cyr | expected_non_latin | expected_punct | expected_sym
     )
-    assert res_seq.total_removed == len(all_expected)
-    assert res_seq.removed_by_rule == {
-        "contains_cyrillic": len(expected_cyr),
-        "contains_non_latin_letter": len(expected_non_latin),
-        "starts_with_punctuation": len(expected_punct),
-        "starts_with_symbol": len(expected_sym),
-    }
+    assert words_seq.total_removed == len(all_expected)
     for rule_name, expected in (
         ("contains_cyrillic", expected_cyr),
         ("contains_non_latin_letter", expected_non_latin),
@@ -322,7 +325,7 @@ def test_stage01_collects_only_base_lemmas_and_matches_parallel(
         ("starts_with_symbol", expected_sym),
     ):
         removed_lines = (
-            (tmp_path / "out_seq" / "removed" / f"{rule_name}.tsv")
+            (tmp_path / "words_seq" / "removed" / f"{rule_name}.tsv")
             .read_text(encoding="utf-8")
             .splitlines()
         )
@@ -338,7 +341,6 @@ def test_stage01_collects_only_base_lemmas_and_matches_parallel(
     assert rows["tylko_lemat"][1:] == ["0", "0", "0", "0", "1", "0", "1"]
     assert rows["azali"][1:] == ["0", "0", "0", "0", "0", "1", "1"]
     assert "pominąć" not in rows
-    assert res_seq.case_variants_merged == 1
 
     # Sample uses stable 2-column format (lemma, sources).
     sample_lines = res_seq.sample_path.read_text(encoding="utf-8").splitlines()
@@ -347,7 +349,7 @@ def test_stage01_collects_only_base_lemmas_and_matches_parallel(
     assert sample_rows.keys() == rows.keys()
 
     summary = yaml.safe_load(res_seq.summary_path.read_text(encoding="utf-8"))
-    assert summary["stage"] == "01_base_lemmas"
+    assert summary["stage"] == "03a_base_lemmas"
     assert summary["stats"]["total_unique"] == len(rows)
 
 
@@ -429,7 +431,7 @@ def _assert_stage02_summary(
 ) -> None:
     summary = yaml.safe_load(summary_path.read_text(encoding="utf-8"))
     assert summary["stage"] == "02_word_relations"
-    assert summary["upstream_stage"]["stage"] == "01_base_lemmas"
+    assert summary["upstream_stage"]["stage"] == "01_words"
     assert summary["tables"]["inflections"]["rows"] == counts["infl"]
     assert (
         summary["tables"]["proper_name_inflections"]["rows"]
@@ -462,19 +464,18 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     """Stage 02 splits pairs into disjoint relation tables."""
     sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
     stage01_dir = tmp_path / "stage01"
-    collect_base_lemmas(
-        BaseLemmasOptions(
+    collect_words(
+        WordsOptions(
             sources_dir=sources_dir,
             downloads_dir=downloads_dir,
             output_dir=stage01_dir,
-            sample_modulus=10,
             workers=1,
         )
     )
 
     res_seq = build_word_relations(
         WordRelationsOptions(
-            base_lemmas_dir=stage01_dir,
+            words_dir=stage01_dir,
             sources_dir=sources_dir,
             downloads_dir=downloads_dir,
             output_dir=tmp_path / "out_seq",
@@ -488,7 +489,7 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     )
     res_par = build_word_relations(
         WordRelationsOptions(
-            base_lemmas_dir=stage01_dir,
+            words_dir=stage01_dir,
             sources_dir=sources_dir,
             downloads_dir=downloads_dir,
             output_dir=tmp_path / "out_par",
@@ -648,8 +649,8 @@ def test_interrupted_build_leaves_no_stale_summary(
     sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
 
     def run_both() -> None:
-        collect_base_lemmas(
-            BaseLemmasOptions(
+        collect_words(
+            WordsOptions(
                 sources_dir=sources_dir,
                 downloads_dir=downloads_dir,
                 output_dir=tmp_path / "s1",
@@ -658,7 +659,7 @@ def test_interrupted_build_leaves_no_stale_summary(
         )
         build_word_relations(
             WordRelationsOptions(
-                base_lemmas_dir=tmp_path / "s1",
+                words_dir=tmp_path / "s1",
                 sources_dir=sources_dir,
                 downloads_dir=downloads_dir,
                 output_dir=tmp_path / "s2",
@@ -679,9 +680,7 @@ def test_interrupted_build_leaves_no_stale_summary(
             run_both()
     assert not (tmp_path / "s2" / "SUMMARY.yaml").exists()
 
-    monkeypatch.setattr(
-        "polmorfex.pipeline.base_lemmas.compute_sha256", interrupt
-    )
+    monkeypatch.setattr("polmorfex.pipeline.words._write_table", interrupt)
     with pytest.raises(KeyboardInterrupt):
         run_both()
     assert not (tmp_path / "s1" / "SUMMARY.yaml").exists()

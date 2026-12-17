@@ -14,18 +14,18 @@ from polmorfex.core.filters import (
 from polmorfex.core.io import (
     TableInfo,
     TsvSampling,
-    load_lemma_set,
+    load_lemma_masks,
     prepare_output_dir,
     write_removed_logs,
 )
 from polmorfex.core.morphology import Pair, is_word
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import (
-    DEFAULT_BASE_LEMMAS_DIR,
     DEFAULT_DOWNLOADS_DIR,
     DEFAULT_SOURCES_DIR,
     DEFAULT_WORD_RELATIONS_DIR,
-    LEMMAS_FILENAME,
+    DEFAULT_WORDS_DIR,
+    WORDS_FILENAME,
 )
 from polmorfex.core.readers import SourceInput, declared_files, find_inputs
 from polmorfex.core.source_flags import (
@@ -76,7 +76,7 @@ _WORKER_STATE: dict[str, frozenset[str]] = {}
 class WordRelationsOptions:
     """Paths and sampling parameters for the word relations."""
 
-    base_lemmas_dir: Path = DEFAULT_BASE_LEMMAS_DIR
+    words_dir: Path = DEFAULT_WORDS_DIR
     sources_dir: Path = DEFAULT_SOURCES_DIR
     downloads_dir: Path = DEFAULT_DOWNLOADS_DIR
     output_dir: Path = DEFAULT_WORD_RELATIONS_DIR
@@ -307,8 +307,8 @@ def build_word_relations(
     t0 = time.perf_counter()
     opts = options if options is not None else WordRelationsOptions()
     count = worker_count(opts.workers)
-    lemmas_path = opts.base_lemmas_dir / LEMMAS_FILENAME
-    allowed = load_lemma_set(lemmas_path)
+    words_path = opts.words_dir / WORDS_FILENAME
+    allowed = frozenset(load_lemma_masks(words_path))
 
     raw_infl, infl_meta, annotations, rej_infl = _collect_inflections(
         opts, allowed, count
@@ -378,7 +378,7 @@ def build_word_relations(
     )
     write_relations_summary(
         summary_path,
-        (lemmas_path, len(allowed)),
+        (words_path, len(allowed)),
         written,
         rule_summaries,
         wfn_summary,

@@ -1,4 +1,4 @@
-stage: 03a_segmentations
+stage: 03b_segmentations
 tables:
   deferred/sample_several_cuts.tsv:
     path: deferred/sample_several_cuts.tsv

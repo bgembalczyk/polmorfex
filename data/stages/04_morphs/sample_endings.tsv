@@ -1,4 +1,4 @@
-morph	total_words	citation_words	inflected_words	unique_lemmas	unique_stems	prefixed_words	gram_classes	word_pos_dist	avg_word_len	nkjp1m_words	nkjp1m_freq_sum	is_stage01_lemma	other_roles	examples	sources
+morph	total_words	citation_words	inflected_words	unique_lemmas	unique_stems	prefixed_words	gram_classes	word_pos_dist	avg_word_len	nkjp1m_words	nkjp1m_freq_sum	is_base_lemma	other_roles	examples	sources
 aję	32	0	32	32	21	0	fin:32	V:32	7.44	1	1	0	-	przyzwycz+aję,cz+aję,og+aję,u+g+aję,u+m+aję	korba,nkjp1m,polimorf,sgjp
 atami	1	0	1	1	1	0	subst:1	N:1	11.00	0	0	0	-	dilemm+atami	polimorf,sgjp
 eisz	21	0	21	21	5	0	fin:21	V:21	7.86	0	0	0	-	kl+eisz,ol+eisz,o+kl+eisz,s+kl+eisz,u+kl+eisz	polimorf,sgjp

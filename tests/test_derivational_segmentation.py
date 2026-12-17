@@ -1,4 +1,4 @@
-"""Tests for Stage 03a morph segmentation."""
+"""Tests for Stage 03b morph segmentation."""
 
 from typing import TYPE_CHECKING
 

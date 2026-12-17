@@ -51,7 +51,7 @@ PREFIX_COLUMNS = [
     "avg_word_len",
     "nkjp1m_words",
     "nkjp1m_freq_sum",
-    "is_stage01_lemma",
+    "is_base_lemma",
     "other_roles",
     "examples",
 ]
@@ -72,7 +72,7 @@ SUFFIX_COLUMNS = [
     "avg_word_len",
     "nkjp1m_words",
     "nkjp1m_freq_sum",
-    "is_stage01_lemma",
+    "is_base_lemma",
     "other_roles",
     "examples",
 ]
@@ -88,7 +88,7 @@ INTERFIX_COLUMNS = [
     "avg_word_len",
     "nkjp1m_words",
     "nkjp1m_freq_sum",
-    "is_stage01_lemma",
+    "is_base_lemma",
     "other_roles",
     "examples",
 ]
@@ -105,7 +105,7 @@ ENDING_COLUMNS = [
     "avg_word_len",
     "nkjp1m_words",
     "nkjp1m_freq_sum",
-    "is_stage01_lemma",
+    "is_base_lemma",
     "other_roles",
     "examples",
 ]
@@ -120,7 +120,7 @@ CLITIC_COLUMNS = [
     "avg_word_len",
     "nkjp1m_words",
     "nkjp1m_freq_sum",
-    "is_stage01_lemma",
+    "is_base_lemma",
     "other_roles",
     "examples",
 ]
@@ -153,7 +153,7 @@ STEM_COLUMNS = [
     "avg_word_len",
     "nkjp1m_words",
     "nkjp1m_freq_sum",
-    "is_stage01_lemma",
+    "is_base_lemma",
     "other_roles",
     "examples",
 ]
@@ -168,7 +168,7 @@ MORPH_ROLES_COLUMNS = [
     "suffix_words",
     "ending_words",
     "clitic_words",
-    "is_stage01_lemma",
+    "is_base_lemma",
 ]
 
 
@@ -584,21 +584,21 @@ class _RecordContext:
 
 _INFL_SOURCES = frozenset(
     {
-        "03c_inflection",
-        "03c_proper_inflection",
-        "03c_propagated_prefix",
-        "03c_propagated_suffix",
-        "03c_propagated_prefix_suffix",
-        "03c_propagated_compound",
+        "03d_inflection",
+        "03d_proper_inflection",
+        "03d_propagated_prefix",
+        "03d_propagated_suffix",
+        "03d_propagated_prefix_suffix",
+        "03d_propagated_compound",
     }
 )
 _DERIV_ONLY_SOURCES = frozenset(
     {
-        "03b_compound",
-        "03a_prefix",
-        "03a_suffix",
-        "03a_prefix_suffix",
-        "03a_no_cut",
+        "03c_compound",
+        "03b_prefix",
+        "03b_suffix",
+        "03b_prefix_suffix",
+        "03b_no_cut",
     }
 )
 
@@ -667,7 +667,7 @@ class MorphCollector:
             is_adverb="adverb" in rec.analysis_source,
             is_infl=rec.analysis_source in _INFL_SOURCES,
             is_deriv_only=rec.analysis_source in _DERIV_ONLY_SOURCES,
-            is_uninflected=rec.analysis_source == "03c_uninflected",
+            is_uninflected=rec.analysis_source == "03d_uninflected",
             word_prefixes=word_prefixes,
             word_suffixes=word_suffixes,
             word_endings=word_endings,
@@ -1316,7 +1316,7 @@ class MorphCollector:
             },
             "stems": {
                 "total": len(self.stems),
-                "stems_that_are_stage01_lemmas": sum(
+                "stems_that_are_base_lemmas": sum(
                     1 for morph in self.stems if morph in self.base_lemmas
                 ),
             },
@@ -1330,7 +1330,7 @@ class MorphCollector:
         """Return word coverage and pattern stats for SUMMARY.yaml."""
         top_patterns = dict(self.by_morph_pattern.most_common(_TOP_PATTERNS))
         return {
-            "stage01_lemmas": len(self.base_lemmas),
+            "base_lemmas": len(self.base_lemmas),
             "supported_word_rows": self.total_rows,
             "supported_unique_words": self.unique_words,
             "dual_analysis_words": self.dual_analysis_words,

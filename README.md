@@ -43,14 +43,20 @@ wierszy danych włącznie zawierają w próbce wszystkie takie wiersze.
 Powyżej tego progu działa deterministyczne próbkowanie haszem BLAKE2b,
 z dotychczasową proporcją dla tabel, które już miały próbki.
 
-- **01 — lematy bazowe (`data/stages/01_base_lemmas/`)** (`base-lemmas`, alias `stage01`):
-  wszystkie unikatowe lematy bazowe (bez dopisków homonimów `:...`, po
-  ujednoliceniu wielkości liter i odfiltrowaniu znaków spoza alfabetu
-  łacińskiego) ze wszystkich 6 źródeł lematów (w tym KORBA; `lemmas.tsv`,
-  [`sample.tsv`](data/stages/01_base_lemmas/sample.tsv),
-  [`sample_SUMMARY.yaml`](data/stages/01_base_lemmas/sample_SUMMARY.yaml)).
+- **01 — lista słów (`data/stages/01_words/`)** (`words`, alias `stage01`):
+  każdy unikatowy zapis (małymi literami) ze wszystkich źródeł potoku,
+  z połączonymi metadanymi w `words.tsv`
+  ([`sample_words.tsv`](data/stages/01_words/sample_words.tsv),
+  [`sample_SUMMARY.yaml`](data/stages/01_words/sample_SUMMARY.yaml)).
+  Jedna kolumna na rodzaj informacji, wartości łączone `|`: `sources`,
+  `lemma_in` (źródła, które podają słowo jako lemat), `lemmas`, `pos`
+  (pełne tagi Morfeusza; samo `N`/`J`/`R`/`V`, gdy żadne źródło nie ma
+  pełnego), `name_types`, `qualifiers`, `segmentations` (UniSegments),
+  `affixes` (MorphyNet), `casing` i `freq` (wystąpienia w korpusach).
+  Segmenty aglutynacyjne (`m`, `śmy`) nie są słowami i nie trafiają na listę.
 - **02 — relacje słów (`data/stages/02_word_relations/`)** (`word-relations`, alias `stage02`):
-  rozłączne tabele par na bazie lematów z etapu 01, wzbogacone o frekwencje
+  rozłączne tabele par na bazie lematów z listy słów etapu 01
+  (kolumna `lemma_in`, 6 źródeł lematów), wzbogacone o frekwencje
   NKJP1M i pełne tagi gramatyczne:
   - `inflections.tsv` — jednoznaczne, nietożsamościowe pary fleksyjne
     wyrazów pospolitych (próbka [`sample_inflections.tsv`](data/stages/02_word_relations/sample_inflections.tsv)),
@@ -68,33 +74,38 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
     oraz gwarowe, rzadkie i kolidujące nazwy własne),
     `linguistic/` (konflikty morfów/POS oraz wielolematowe homografy) i trwałe
     odrzuty w `removed/`.
-- **03a — segmentacja słowotwórcza (`data/stages/03a_segmentations/`)** (`segment-derivations`, alias `stage03a`):
+- **03a — lematy bazowe (`data/stages/03a_base_lemmas/`)** (`base-lemmas`, alias `stage03a`):
+  słowa z etapu 01, które źródła lematów (w tym KORBA) podają jako lematy
+  (`lemmas.tsv`,
+  [`sample_lemmas.tsv`](data/stages/03a_base_lemmas/sample_lemmas.tsv),
+  [`sample_SUMMARY.yaml`](data/stages/03a_base_lemmas/sample_SUMMARY.yaml)).
+- **03b — segmentacja słowotwórcza (`data/stages/03b_segmentations/`)** (`segment-derivations`, alias `stage03b`):
   cięcie par z `derivations.tsv` i `ambiguous.tsv` po jawnych afiksach (bez
   oboczności) na `prefix_segmentations.tsv`, `suffix_segmentations.tsv`,
   `prefix_suffix_segmentations.tsv` i `no_cut.tsv`, listy morfów
-  ([`sample_prefixes.tsv`](data/stages/03a_segmentations/sample_prefixes.tsv),
-  [`sample_suffixes.tsv`](data/stages/03a_segmentations/sample_suffixes.tsv),
-  [`sample_stems.tsv`](data/stages/03a_segmentations/sample_stems.tsv),
-  [`sample_interfixes.tsv`](data/stages/03a_segmentations/sample_interfixes.tsv)) oraz
-  [`sample_SUMMARY.yaml`](data/stages/03a_segmentations/sample_SUMMARY.yaml). Cięcia
+  ([`sample_prefixes.tsv`](data/stages/03b_segmentations/sample_prefixes.tsv),
+  [`sample_suffixes.tsv`](data/stages/03b_segmentations/sample_suffixes.tsv),
+  [`sample_stems.tsv`](data/stages/03b_segmentations/sample_stems.tsv),
+  [`sample_interfixes.tsv`](data/stages/03b_segmentations/sample_interfixes.tsv)) oraz
+  [`sample_SUMMARY.yaml`](data/stages/03b_segmentations/sample_SUMMARY.yaml). Cięcia
   wielokrotne są odkładane do `deferred/several_cuts.tsv` (próbka
-  [`sample_several_cuts.tsv`](data/stages/03a_segmentations/deferred/sample_several_cuts.tsv)),
+  [`sample_several_cuts.tsv`](data/stages/03b_segmentations/deferred/sample_several_cuts.tsv)),
   niecięte słowa bazowe znane tylko z Polish WFN do
   `deferred/wfn_only_bases.tsv` (próbka
-  [`sample_wfn_only_bases.tsv`](data/stages/03a_segmentations/deferred/sample_wfn_only_bases.tsv)),
+  [`sample_wfn_only_bases.tsv`](data/stages/03b_segmentations/deferred/sample_wfn_only_bases.tsv)),
   a oboczności i niejednoznaczne cięcia do `linguistic/`.
-- **03b — złożenia (`data/stages/03b_words/`)** (`detect-compounds`, alias `stage03b`):
-  lista słów z etapu 03a oraz złożenia z interfiksami zgodne z granicami
-  morfologicznymi 03a/02: [`sample_compounds_o.tsv`](data/stages/03b_words/sample_compounds_o.tsv)
-  (wrostek `-o-`) i [`deferred/sample_compounds_other.tsv`](data/stages/03b_words/deferred/sample_compounds_other.tsv)
-  ([`sample_SUMMARY.yaml`](data/stages/03b_words/sample_SUMMARY.yaml)).
-- **03c — segmentacja fleksyjna (`data/stages/03c_inflections/`)** (`segment-inflections`, alias `stage03c`):
+- **03c — złożenia (`data/stages/03c_words/`)** (`detect-compounds`, alias `stage03c`):
+  lista słów z etapu 03b oraz złożenia z interfiksami zgodne z granicami
+  morfologicznymi 03b/02: [`sample_compounds_o.tsv`](data/stages/03c_words/sample_compounds_o.tsv)
+  (wrostek `-o-`) i [`deferred/sample_compounds_other.tsv`](data/stages/03c_words/deferred/sample_compounds_other.tsv)
+  ([`sample_SUMMARY.yaml`](data/stages/03c_words/sample_SUMMARY.yaml)).
+- **03d — segmentacja fleksyjna (`data/stages/03d_inflections/`)** (`segment-inflections`, alias `stage03d`):
   segmentacja bezobocznościowa z `inflections.tsv`, `proper_name_inflections.tsv`
   i `identity_forms.tsv` z wykrywaniem prefiksów (`nie+`, `naj+`), separatorów
   ortograficznych (`-`, `'`, `’`), klityk czasownikowych (`+by`, `+m`, `+ś`,
   `+em`, `+eś`, `+śmy`, `+ście`), przysłówków odprzymiotnikowych oraz
-  propagacją cięć 03a/03b (`propagated_segmentations.tsv`,
-  [`sample_SUMMARY.yaml`](data/stages/03c_inflections/sample_SUMMARY.yaml)).
+  propagacją cięć 03b/03c (`propagated_segmentations.tsv`,
+  [`sample_SUMMARY.yaml`](data/stages/03d_inflections/sample_SUMMARY.yaml)).
 - **04 — inwentarz morfów (`data/stages/04_morphs/`)** (`morph-inventory`, alias `stage04`):
   ujednolicona tabela rozkładów obsługiwanych słów (`word_morphs.tsv`, próbka
   [`sample_word_morphs.tsv`](data/stages/04_morphs/sample_word_morphs.tsv))
@@ -107,9 +118,10 @@ Uruchomienie całego potoku albo poszczególnych kroków:
 ```sh
 uv run polmorfex run
 
-# lub pojedyncze kroki (stare aliasy stage01..stage04 nadal działają):
-uv run polmorfex base-lemmas
+# lub pojedyncze kroki (aliasy `stage*` odpowiadają numerom etapów):
+uv run polmorfex words
 uv run polmorfex word-relations
+uv run polmorfex base-lemmas
 uv run polmorfex segment-derivations
 uv run polmorfex detect-compounds
 uv run polmorfex segment-inflections

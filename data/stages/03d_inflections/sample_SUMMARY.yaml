@@ -1,4 +1,4 @@
-stage: 03c_inflections
+stage: 03d_inflections
 tables:
   deferred/sample_non_alphabetic_endings.tsv:
     path: deferred/sample_non_alphabetic_endings.tsv

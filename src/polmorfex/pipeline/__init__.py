@@ -37,6 +37,11 @@ from polmorfex.pipeline.word_relations import (
     WordRelationsResult,
     build_word_relations,
 )
+from polmorfex.pipeline.words import (
+    WordsOptions,
+    WordsResult,
+    collect_words,
+)
 
 __all__ = [
     "BaseLemmasOptions",
@@ -54,9 +59,12 @@ __all__ = [
     "PipelineResult",
     "WordRelationsOptions",
     "WordRelationsResult",
+    "WordsOptions",
+    "WordsResult",
     "build_morph_inventory",
     "build_word_relations",
     "collect_base_lemmas",
+    "collect_words",
     "detect_compounds",
     "find_compound_chain",
     "run_pipeline",

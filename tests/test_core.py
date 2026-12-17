@@ -9,7 +9,7 @@ import pytest
 from polmorfex.core.io import (
     SampledTsvWriter,
     TsvSampling,
-    load_lemma_set,
+    load_lemma_masks,
     read_column_set,
     read_key_value_map,
     write_tsv_summary,
@@ -55,7 +55,7 @@ def test_plain_jsonl_keeps_unicode_line_separator(tmp_path: Path) -> None:
     "content",
     ["x\ty\nfoo\t1\n", "lemma\tin_sgjp\nfoo\n"],
 )
-def test_load_lemma_set_rejects_malformed_file(
+def test_load_lemma_masks_rejects_malformed_file(
     content: str,
     tmp_path: Path,
 ) -> None:
@@ -64,7 +64,7 @@ def test_load_lemma_set_rejects_malformed_file(
     path.write_text(content, encoding="utf-8")
 
     with pytest.raises(ValueError, match=r"lemmas\.tsv"):
-        load_lemma_set(path)
+        load_lemma_masks(path)
 
 
 def test_broken_source_row_names_the_file(tmp_path: Path) -> None:

@@ -23,6 +23,7 @@ from polmorfex.pipeline import (
     segment_derivations,
     segment_inflections,
 )
+from polmorfex.pipeline.words import WordsOptions, collect_words
 from tests.test_base_lemmas_and_relations import _create_fixture_sources
 
 _GOLDEN = Path(__file__).with_name("golden.json")
@@ -71,8 +72,8 @@ def test_stage_outputs_match_golden_hashes(
     if compressed is not None:
         _set_compression(downloads_dir, compressed=compressed)
     out = tmp_path / "out"
-    collect_base_lemmas(
-        BaseLemmasOptions(
+    collect_words(
+        WordsOptions(
             sources_dir=sources_dir,
             downloads_dir=downloads_dir,
             output_dir=out / "01",
@@ -82,7 +83,7 @@ def test_stage_outputs_match_golden_hashes(
     )
     build_word_relations(
         WordRelationsOptions(
-            base_lemmas_dir=out / "01",
+            words_dir=out / "01",
             sources_dir=sources_dir,
             downloads_dir=downloads_dir,
             output_dir=out / "02",
@@ -100,11 +101,20 @@ def test_stage_outputs_match_golden_hashes(
         )
     )
 
+    collect_base_lemmas(
+        BaseLemmasOptions(
+            words_dir=out / "01",
+            sources_dir=sources_dir,
+            output_dir=out / "03a",
+            sample_modulus=1,
+        )
+    )
+
     segment_derivations(
         DerivationalSegmentationOptions(
             sources_dir=sources_dir,
             word_relations_dir=out / "02",
-            output_dir=out / "03a",
+            output_dir=out / "03b",
             sample_modulus=1,
             alternation_sample_modulus=1,
         )
@@ -113,9 +123,9 @@ def test_stage_outputs_match_golden_hashes(
     detect_compounds(
         CompoundDetectionOptions(
             sources_dir=sources_dir,
-            derivations_seg_dir=out / "03a",
+            derivations_seg_dir=out / "03b",
             word_relations_dir=out / "02",
-            output_dir=out / "03b",
+            output_dir=out / "03c",
             sample_modulus=1,
         )
     )
@@ -124,9 +134,9 @@ def test_stage_outputs_match_golden_hashes(
         InflectionalSegmentationOptions(
             sources_dir=sources_dir,
             word_relations_dir=out / "02",
-            derivations_seg_dir=out / "03a",
-            compounds_dir=out / "03b",
-            output_dir=out / "03c",
+            derivations_seg_dir=out / "03b",
+            compounds_dir=out / "03c",
+            output_dir=out / "03d",
             min_prefix_lemmas=1,
             min_clitic_lemmas=1,
             segmentation_sample_modulus=1,
@@ -142,11 +152,11 @@ def test_stage_outputs_match_golden_hashes(
     build_morph_inventory(
         MorphInventoryOptions(
             sources_dir=sources_dir,
-            base_lemmas_dir=out / "01",
+            base_lemmas_dir=out / "03a",
             word_relations_dir=out / "02",
-            derivations_seg_dir=out / "03a",
-            compounds_dir=out / "03b",
-            inflections_seg_dir=out / "03c",
+            derivations_seg_dir=out / "03b",
+            compounds_dir=out / "03c",
+            inflections_seg_dir=out / "03d",
             output_dir=out / "04",
             word_sample_modulus=1,
             stem_sample_modulus=1,

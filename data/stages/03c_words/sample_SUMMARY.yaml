@@ -1,4 +1,4 @@
-stage: 03b_words
+stage: 03c_words
 tables:
   deferred/sample_compounds_other.tsv:
     path: deferred/sample_compounds_other.tsv

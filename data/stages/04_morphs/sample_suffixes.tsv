@@ -1,4 +1,4 @@
-morph	kind	canonical_forms	total_words	unique_lemmas	deriv_lemmas	propagated_words	adverb_words	compound_words	unique_prev_morphs	deriv_source_pos	deriv_target_pos	word_pos_dist	avg_word_len	nkjp1m_words	nkjp1m_freq_sum	is_stage01_lemma	other_roles	examples	sources
+morph	kind	canonical_forms	total_words	unique_lemmas	deriv_lemmas	propagated_words	adverb_words	compound_words	unique_prev_morphs	deriv_source_pos	deriv_target_pos	word_pos_dist	avg_word_len	nkjp1m_words	nkjp1m_freq_sum	is_base_lemma	other_roles	examples	sources
 a	derivational	a	322	322	322	0	0	4	322	J:114,N:78,U:26	N:183,U:26,J:9	N:202,U:9,proper:8,J:1,R:1	7.79	101	827	1	prefix,ending	trzeb+a,studi+a,wol+a,dal+a,mał+a	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
 achn	derivational_clipped	achny	36	3	3	36	0	0	3	J:3	J:3	J:36	10.17	1	1	0	stem	dług+achn+e,dług+achn+a,dług+achn+i,dług+achn+o,dług+achn+y	morphynet,nkjp1m,polimorf,sgjp
 acj	derivational_clipped	acja	1761	197	197	1761	0	0	197	V:24	N:24	N:1761	11.52	277	1431	0	stem	sytu+acj+i,sytu+acj+a,sytu+acj+ę,prywatyz+acj+i,sytu+acj+ach	korba,morphynet,nkjp1m,polimorf,sgjp

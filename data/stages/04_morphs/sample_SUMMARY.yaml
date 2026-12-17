@@ -4,8 +4,8 @@ tables:
     path: sample_clitics.tsv
     storage: git
     rows: 7
-    bytes: 1268
-    sha256: e1396037c3d4bf719dec137149e0c72559330fe62d16f690dfdc272547ae78e8
+    bytes: 1265
+    sha256: c8c4e3de3cd92c9844d5fbc37bf83f944e755c5a7194fa0e53bab5122bc30263
     columns:
     - morph
     - total_words
@@ -17,7 +17,7 @@ tables:
     - avg_word_len
     - nkjp1m_words
     - nkjp1m_freq_sum
-    - is_stage01_lemma
+    - is_base_lemma
     - other_roles
     - examples
     - sources
@@ -25,8 +25,8 @@ tables:
     path: sample_endings.tsv
     storage: git
     rows: 16
-    bytes: 2080
-    sha256: c0671056fa27bb35d40da3c5401b676242dbce68db34eab5972af702cd6f20de
+    bytes: 2077
+    sha256: 7f134f831f5993d3a5caea48618bc6f0ea2bf212db7422fb625fe6841da12304
     columns:
     - morph
     - total_words
@@ -40,7 +40,7 @@ tables:
     - avg_word_len
     - nkjp1m_words
     - nkjp1m_freq_sum
-    - is_stage01_lemma
+    - is_base_lemma
     - other_roles
     - examples
     - sources
@@ -48,8 +48,8 @@ tables:
     path: sample_interfixes.tsv
     storage: git
     rows: 1
-    bytes: 480
-    sha256: 2eaee94c5b83147967e23d9fa72be4369ad86b37344c6c44f2e388b077f845f3
+    bytes: 477
+    sha256: ad3005aff45f91f2e3e3bd3789761eab95b1f59dfb523c38ad07ff7f8b43c1c2
     columns:
     - morph
     - total_words
@@ -62,7 +62,7 @@ tables:
     - avg_word_len
     - nkjp1m_words
     - nkjp1m_freq_sum
-    - is_stage01_lemma
+    - is_base_lemma
     - other_roles
     - examples
     - sources
@@ -70,8 +70,8 @@ tables:
     path: sample_morph_roles.tsv
     storage: git
     rows: 309
-    bytes: 24187
-    sha256: 7d6187ff11d92c277b5e19777e93b2c435f24db9c22e699f800ea7cd5698bee9
+    bytes: 24184
+    sha256: 11143134d9f30cc2142e6e2161832fb0718537d8cc49746a38cf0dcbfd909ad2
     columns:
     - morph
     - role_count
@@ -83,14 +83,14 @@ tables:
     - suffix_words
     - ending_words
     - clitic_words
-    - is_stage01_lemma
+    - is_base_lemma
     - sources
   sample_prefixes.tsv:
     path: sample_prefixes.tsv
     storage: git
     rows: 226
-    bytes: 40909
-    sha256: fb8a82099920661a10da8a577d00ae318a83d0feb19c4ef81a3754ce8232a7fc
+    bytes: 40906
+    sha256: 91b804ebe2a9357803ec802f8b3f6e3019cf86365681af3705698e4a84865110
     columns:
     - morph
     - kind
@@ -108,7 +108,7 @@ tables:
     - avg_word_len
     - nkjp1m_words
     - nkjp1m_freq_sum
-    - is_stage01_lemma
+    - is_base_lemma
     - other_roles
     - examples
     - sources
@@ -134,8 +134,8 @@ tables:
     path: sample_stems.tsv
     storage: git
     rows: 2892
-    bytes: 348537
-    sha256: acff8bd6d027104208d0b8f55cc08b0e9b5fc9a321ce4d9c260569a7da845bcc
+    bytes: 348534
+    sha256: 4bddb77ed824f3c935de8fdaf0b83149949550e294f927b4d5d1cffce751b7f4
     columns:
     - morph
     - total_words
@@ -153,7 +153,7 @@ tables:
     - avg_word_len
     - nkjp1m_words
     - nkjp1m_freq_sum
-    - is_stage01_lemma
+    - is_base_lemma
     - other_roles
     - examples
     - sources
@@ -161,8 +161,8 @@ tables:
     path: sample_suffixes.tsv
     storage: git
     rows: 370
-    bytes: 61215
-    sha256: 325ec22b2d464927e831efb1f0ba3ab62a5cad0a0699404d7cec95ee517b3377
+    bytes: 61212
+    sha256: f60e55cae7bc9e4b6536f38e9198e659a202ac112296551950132a90e2aeb786
     columns:
     - morph
     - kind
@@ -180,7 +180,7 @@ tables:
     - avg_word_len
     - nkjp1m_words
     - nkjp1m_freq_sum
-    - is_stage01_lemma
+    - is_base_lemma
     - other_roles
     - examples
     - sources
@@ -189,7 +189,7 @@ tables:
     storage: git
     rows: 2953
     bytes: 383882
-    sha256: a44115a2338287d8c06ce1631660d6b8d33d3bc01803e12ee065aff44f447d13
+    sha256: 104490f88a4b830afcce37494d3e418d1cb179d4b6b7336dbc9c58d3e0dd23e1
     columns:
     - word
     - base_lemma

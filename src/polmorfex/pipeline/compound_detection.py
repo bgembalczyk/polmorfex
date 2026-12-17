@@ -1,17 +1,17 @@
 """List derivationally segmented words and find interfix compounds.
 
 A compound is a word of the form ``before (stem interfix)+ stem after``
-whose boundaries agree with Stage 03a/02 morphology:
+whose boundaries agree with Stage 03b/02 morphology:
 
-- ``before`` is empty or ends at a real Stage 03a/02 prefix boundary;
-- ``after`` is empty or starts at a real Stage 03a/02 suffix boundary;
-- no interfix starts a Stage 03a/02 suffix (e.g. ``-owiec``, ``-owaty``)
-  or immediately follows a Stage 03a/02 prefix (e.g. ``nad+użyć``);
-- a Stage 03a cut inside a chain stem is only accepted inside the final
+- ``before`` is empty or ends at a real Stage 03b/02 prefix boundary;
+- ``after`` is empty or starts at a real Stage 03b/02 suffix boundary;
+- no interfix starts a Stage 03b/02 suffix (e.g. ``-owiec``, ``-owaty``)
+  or immediately follows a Stage 03b/02 prefix (e.g. ``nad+użyć``);
+- a Stage 03b cut inside a chain stem is only accepted inside the final
   stem when that stem carries the same suffix cut on its own.
 
 Results are written to two separate tables: ``compounds_o.tsv`` (only
-the ``-o-`` interfix, including Stage 03a combining stems before ``-o``)
+the ``-o-`` interfix, including Stage 03b combining stems before ``-o``)
 and ``deferred/compounds_other.tsv`` (all remaining interfixes).
 """
 
@@ -231,7 +231,7 @@ def _read_prefix_suffix_splits(
 
 
 def _collect_boundaries(word: str, index: _WordIndex) -> _Boundaries:
-    """Gather valid prefix/suffix boundaries from Stage 03a and 02."""
+    """Gather valid prefix/suffix boundaries from Stage 03b and 02."""
     acc = _BoundaryAcc(
         pref_ends={0},
         suf_starts={len(word)},
@@ -271,7 +271,7 @@ def _valid_chain_end(
     boundaries: _Boundaries,
     suf_splits: dict[str, tuple[str, str]],
 ) -> bool:
-    """Check Stage 03a/02 boundary and cut alignment for a candidate."""
+    """Check Stage 03b/02 boundary and cut alignment for a candidate."""
     if end not in boundaries.suf_starts:
         return False
 
@@ -492,7 +492,7 @@ def detect_compounds(
     summary = {
         "stage": COMPOUNDS_DIRNAME,
         "description": (
-            "Words listed in the Stage 03a prefix and suffix segmentation "
+            "Words listed in the Stage 03b prefix and suffix segmentation "
             "tables, with morphologically aligned interfix compounds split "
             "into -o- and deferred other interfixes."
         ),

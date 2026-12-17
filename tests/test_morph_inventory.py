@@ -38,9 +38,9 @@ def _read_by_key(
 def _setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
     s1 = tmp_path / "01"
     s2 = tmp_path / "02"
-    s3a = tmp_path / "03a"
-    s3b = tmp_path / "03b"
-    s3c = tmp_path / "03c"
+    s3a = tmp_path / "03b"
+    s3b = tmp_path / "03c"
+    s3c = tmp_path / "03d"
     out = tmp_path / "04"
 
     _write_tsv(
@@ -248,7 +248,7 @@ def test_morph_inventory_word_decompositions_and_invariants(
 
     assert words[("abs-em", "abs")]["morphs"] == "abs+-+em"
     assert words[("abs-em", "abs")]["morph_types"] == "stem+separator+ending"
-    assert words[("abs-em", "abs")]["analysis_source"] == "03c_inflection"
+    assert words[("abs-em", "abs")]["analysis_source"] == "03d_inflection"
 
     assert words[("niebezdomnego", "bezdomny")]["morphs"] == "nie+bez+domn+ego"
     assert (
@@ -257,7 +257,7 @@ def test_morph_inventory_word_decompositions_and_invariants(
     )
     assert (
         words[("niebezdomnego", "bezdomny")]["analysis_source"]
-        == "03c_propagated_prefix"
+        == "03d_propagated_prefix"
     )
     assert words[("niebezdomnego", "bezdomny")]["pos"] == "J"
 
@@ -265,7 +265,7 @@ def test_morph_inventory_word_decompositions_and_invariants(
     assert words[("domowego", "domowy")]["morph_types"] == "stem+suffix+ending"
     assert (
         words[("domowego", "domowy")]["analysis_source"]
-        == "03c_propagated_suffix"
+        == "03d_propagated_suffix"
     )
 
     assert (
@@ -278,7 +278,7 @@ def test_morph_inventory_word_decompositions_and_invariants(
     )
     assert (
         words[("anarchokapitalizmu", "anarchokapitalizm")]["analysis_source"]
-        == "03c_propagated_compound"
+        == "03d_propagated_compound"
     )
 
     assert (
@@ -290,11 +290,11 @@ def test_morph_inventory_word_decompositions_and_invariants(
     )
     assert (
         words[("bezczynności", "bezczynność")]["analysis_source"]
-        == "03c_propagated_prefix_suffix"
+        == "03d_propagated_prefix_suffix"
     )
     assert (
         words[("bezczynność", "bezczynność")]["analysis_source"]
-        == "03a_prefix_suffix"
+        == "03b_prefix_suffix"
     )
 
     assert words[("niebezdomnie", "bezdomny")]["morphs"] == "nie+bez+domn+ie"
@@ -304,14 +304,14 @@ def test_morph_inventory_word_decompositions_and_invariants(
     )
     assert (
         words[("niebezdomnie", "bezdomny")]["analysis_source"]
-        == "03c_adverb_propagated"
+        == "03d_adverb_propagated"
     )
 
     assert words[("szybko", "szybki")]["morphs"] == "szybk+o"
     assert words[("szybko", "szybki")]["morph_types"] == "stem+suffix"
-    assert words[("szybko", "szybki")]["analysis_source"] == "03c_adverb"
+    assert words[("szybko", "szybki")]["analysis_source"] == "03d_adverb"
     assert words[("aczkolwiek", "aczkolwiek")]["analysis_source"] == (
-        "03c_uninflected"
+        "03d_uninflected"
     )
     assert (
         words[("anarchokapitalizm", "anarchokapitalizm")]["morphs"]
@@ -319,16 +319,16 @@ def test_morph_inventory_word_decompositions_and_invariants(
     )
     assert (
         words[("anarchokapitalizm", "anarchokapitalizm")]["analysis_source"]
-        == "03b_compound"
+        == "03c_compound"
     )
     assert words[("autostop", "autostop")]["morphs"] == "aut+o+stop"
     assert (
         words[("autostop", "autostop")]["morph_types"] == "stem+interfix+stem"
     )
-    assert words[("autostop", "autostop")]["analysis_source"] == "03b_compound"
-    assert words[("antybiga", "antybiga")]["analysis_source"] == "03a_prefix"
-    assert words[("kociak", "kociak")]["analysis_source"] == "03a_suffix"
-    assert words[("abdruk", "abdruk")]["analysis_source"] == "03a_no_cut"
+    assert words[("autostop", "autostop")]["analysis_source"] == "03c_compound"
+    assert words[("antybiga", "antybiga")]["analysis_source"] == "03b_prefix"
+    assert words[("kociak", "kociak")]["analysis_source"] == "03b_suffix"
+    assert words[("abdruk", "abdruk")]["analysis_source"] == "03b_no_cut"
 
 
 def test_morph_inventory_tables(tmp_path: Path) -> None:
@@ -347,7 +347,7 @@ def test_morph_inventory_tables(tmp_path: Path) -> None:
 
     assert prefixes[("bez",)]["kind"] == "derivational"
     assert prefixes[("bez",)]["deriv_source_pos"] == "J:2,N:1"
-    assert prefixes[("bez",)]["is_stage01_lemma"] == "1"
+    assert prefixes[("bez",)]["is_base_lemma"] == "1"
     assert prefixes[("nie",)]["kind"] == "inflectional"
     assert prefixes[("nie",)]["infl_words"] == "2"
 
@@ -413,7 +413,7 @@ def test_morph_inventory_clitics_proper_names_and_nkjp_freq(
     assert words[("warszawy", "warszawa")]["morphs"] == "warszaw+y"
     assert (
         words[("warszawy", "warszawa")]["analysis_source"]
-        == "03c_proper_inflection"
+        == "03d_proper_inflection"
     )
     assert words[("warszawy", "warszawa")]["pos"] == "proper"
     assert words[("warszawy", "warszawa")]["nkjp1m_freq"] == "19"

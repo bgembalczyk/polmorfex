@@ -1,4 +1,4 @@
-morph	total_words	unique_lemmas	infl_words	deriv_only_words	compound_left_words	compound_right_words	adverb_words	uninflected_words	unique_prefixes	unique_suffixes	unique_endings	word_pos_dist	avg_word_len	nkjp1m_words	nkjp1m_freq_sum	is_stage01_lemma	other_roles	examples	sources
+morph	total_words	unique_lemmas	infl_words	deriv_only_words	compound_left_words	compound_right_words	adverb_words	uninflected_words	unique_prefixes	unique_suffixes	unique_endings	word_pos_dist	avg_word_len	nkjp1m_words	nkjp1m_freq_sum	is_base_lemma	other_roles	examples	sources
 50-lec	2	1	2	0	0	0	0	0	0	0	2	-	8.00	2	6	0	-	50-lec+ie,50-lec+ia	nkjp1m
 aasen	11	1	11	0	0	0	0	0	0	0	11	proper:11	7.09	0	0	1	-	aasen,aasen+a,aasen+y,aasen+em,aasen+ie	polimorf
 abecadłow	1	1	0	1	0	0	0	0	0	1	0	R:1	10.00	0	0	0	-	abecadłow+o	morphynet,polimorf,sgjp

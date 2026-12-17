@@ -1,0 +1,11 @@
+stage: 03a_base_lemmas
+tables:
+  sample_lemmas.tsv:
+    path: sample_lemmas.tsv
+    storage: git
+    rows: 4034
+    bytes: 112042
+    sha256: b46c4f0975f9dfb9d5d5b98e819a67eed1197e0f63befad1907a553f7371d797
+    columns:
+    - lemma
+    - sources

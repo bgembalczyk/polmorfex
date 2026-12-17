@@ -14,6 +14,7 @@ from polmorfex.core.paths import (
     INFLECTIONAL_SEG_DIRNAME,
     MORPH_INVENTORY_DIRNAME,
     WORD_RELATIONS_DIRNAME,
+    WORDS_DIRNAME,
 )
 from polmorfex.pipeline.base_lemmas import (
     BaseLemmasOptions,
@@ -45,6 +46,11 @@ from polmorfex.pipeline.word_relations import (
     WordRelationsResult,
     build_word_relations,
 )
+from polmorfex.pipeline.words import (
+    WordsOptions,
+    WordsResult,
+    collect_words,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -64,8 +70,9 @@ class PipelineOptions:
 class PipelineResult:
     """Results collected from every step of a full pipeline run."""
 
-    base_lemmas: BaseLemmasResult
+    words: WordsResult
     word_relations: WordRelationsResult
+    base_lemmas: BaseLemmasResult
     derivations: DerivationalSegmentationResult
     compounds: CompoundDetectionResult
     inflections: InflectionalSegmentationResult
@@ -79,6 +86,7 @@ def run_pipeline(options: PipelineOptions | None = None) -> PipelineResult:
     opts = options if options is not None else PipelineOptions()
     stages = opts.stages_dir
 
+    words_dir = stages / WORDS_DIRNAME
     base_dir = stages / BASE_LEMMAS_DIRNAME
     relations_dir = stages / WORD_RELATIONS_DIRNAME
     deriv_seg_dir = stages / DERIVATIONAL_SEG_DIRNAME
@@ -86,21 +94,28 @@ def run_pipeline(options: PipelineOptions | None = None) -> PipelineResult:
     infl_seg_dir = stages / INFLECTIONAL_SEG_DIRNAME
     inventory_dir = stages / MORPH_INVENTORY_DIRNAME
 
-    base_res = collect_base_lemmas(
-        BaseLemmasOptions(
+    words_res = collect_words(
+        WordsOptions(
             sources_dir=opts.sources_dir,
             downloads_dir=opts.downloads_dir,
-            output_dir=base_dir,
+            output_dir=words_dir,
             workers=opts.workers,
         )
     )
     relations_res = build_word_relations(
         WordRelationsOptions(
-            base_lemmas_dir=base_dir,
+            words_dir=words_dir,
             sources_dir=opts.sources_dir,
             downloads_dir=opts.downloads_dir,
             output_dir=relations_dir,
             workers=opts.workers,
+        )
+    )
+    base_res = collect_base_lemmas(
+        BaseLemmasOptions(
+            words_dir=words_dir,
+            sources_dir=opts.sources_dir,
+            output_dir=base_dir,
         )
     )
     deriv_res = segment_derivations(
@@ -139,8 +154,9 @@ def run_pipeline(options: PipelineOptions | None = None) -> PipelineResult:
         )
     )
     return PipelineResult(
-        base_lemmas=base_res,
+        words=words_res,
         word_relations=relations_res,
+        base_lemmas=base_res,
         derivations=deriv_res,
         compounds=compounds_res,
         inflections=infl_res,

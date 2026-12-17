@@ -1,4 +1,4 @@
-"""Tests for Stage 03c inflectional segmentation and propagation."""
+"""Tests for Stage 03d inflectional segmentation and propagation."""
 
 from typing import TYPE_CHECKING
 
@@ -33,24 +33,24 @@ def _read_single_table(path: Path) -> dict[str, list[str]]:
     }
 
 
-def test_stage03c_segments_inflections_and_propagates_cuts(
+def test_stage03d_segments_inflections_and_propagates_cuts(
     tmp_path: Path,
 ) -> None:
     """Split clean inflections, discover prefixes, propagate cuts."""
     s2 = tmp_path / "02"
-    s3a = tmp_path / "03a"
-    s3b = tmp_path / "03b"
-    out = tmp_path / "03c"
+    s3a = tmp_path / "03b"
+    s3b = tmp_path / "03c"
+    out = tmp_path / "03d"
 
     _write_tsv(
         s2 / "inflections.tsv",
         "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
         "in_nkjp1m\tsource_count",
         [
-            # Clean noun + propagated Stage 03a suffix cut
+            # Clean noun + propagated Stage 03b suffix cut
             "słownika\tsłownik\t0\t1\t1\t0\t2",
             "słownikami\tsłownik\t0\t1\t1\t0\t2",
-            # Clean compound + propagated Stage 03b + 03a cuts
+            # Clean compound + propagated Stage 03c + 03b cuts
             "anarchokapitalizmu\tanarchokapitalizm\t0\t1\t1\t0\t2",
             # Zero-ending form (abaka -> abak) + alternation (matce)
             "abak\tabaka\t0\t1\t1\t0\t2",
@@ -60,7 +60,7 @@ def test_stage03c_segments_inflections_and_propagates_cuts(
             "czytam\tczytać\t0\t1\t1\t0\t2",
             "czytający\tczytać\t0\t1\t1\t0\t2",
             "nieczytający\tczytać\t0\t1\t1\t0\t2",
-            # Adjective with Stage 03a prefix cut + nie- prefix
+            # Adjective with Stage 03b prefix cut + nie- prefix
             "bezdomnego\tbezdomny\t0\t1\t1\t0\t2",
             "niebezdomnego\tbezdomny\t0\t1\t1\t0\t2",
             # Noun ending in -ć must NOT strip -ć (ć->ci is alternation)
@@ -176,7 +176,7 @@ def test_stage03c_segments_inflections_and_propagates_cuts(
         "nie+bezdomn+ego",
     ]
 
-    # Propagated multi-layer segmentations from Stage 03a/03b
+    # Propagated multi-layer segmentations from Stage 03b/03c
     assert prop[("słownikami", "słownik")] == ["słow+nik", "słow+nik+ami"]
     assert prop[("anarchokapitalizmu", "anarchokapitalizm")] == [
         "anarch+o+kapital+izm",
@@ -229,7 +229,7 @@ def test_stage03c_segments_inflections_and_propagates_cuts(
     assert result.linguistic == {"short_stem": 1, "stem_alternation": 3}
 
     summary = yaml.safe_load(result.summary_path.read_text(encoding="utf-8"))
-    assert summary["stage"] == "03c_inflections"
+    assert summary["stage"] == "03d_inflections"
     assert summary["discovered_prefixes"] == ["nie"]
     assert summary["stats"]["clean_rows"] == len(seg)
     assert summary["stats"]["propagated_rows"] == len(prop)
@@ -237,14 +237,14 @@ def test_stage03c_segments_inflections_and_propagates_cuts(
     assert summary["stats"]["uninflected_rows"] == len(uninfl)
 
 
-def test_stage03c_handles_separators_and_removes_urls(
+def test_stage03d_handles_separators_and_removes_urls(
     tmp_path: Path,
 ) -> None:
     """Segment hyphen/apostrophe endings and move URLs to removed/."""
     s2 = tmp_path / "02"
-    s3a = tmp_path / "03a"
-    s3b = tmp_path / "03b"
-    out = tmp_path / "03c"
+    s3a = tmp_path / "03b"
+    s3b = tmp_path / "03c"
+    out = tmp_path / "03d"
     apos = "\u2019"
 
     _write_tsv(
@@ -299,14 +299,14 @@ def test_stage03c_handles_separators_and_removes_urls(
     assert result.removed_url_rows == len(removed_urls)
 
 
-def test_stage03c_peels_verb_clitics_and_segments_proper_names(
+def test_stage03d_peels_verb_clitics_and_segments_proper_names(
     tmp_path: Path,
 ) -> None:
     """Discover verb clitics and segment active proper names."""
     s2 = tmp_path / "02"
-    s3a = tmp_path / "03a"
-    s3b = tmp_path / "03b"
-    out = tmp_path / "03c"
+    s3a = tmp_path / "03b"
+    s3b = tmp_path / "03c"
+    out = tmp_path / "03d"
 
     _write_tsv(
         s2 / "inflections.tsv",

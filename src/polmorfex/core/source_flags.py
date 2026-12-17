@@ -140,3 +140,13 @@ def public_source_mask(sources_dir: Path) -> int:
         ):
             mask |= source
     return mask
+
+
+def public_source_ids(sources_dir: Path) -> frozenset[str]:
+    """Return the ids of all sources declaring an accepted license."""
+    found: set[str] = set()
+    for path in sources_dir.glob("*/*/SOURCE.yaml"):
+        manifest = load_manifest(path)
+        if manifest.license_spdx in _PUBLIC_LICENSES:
+            found.add(manifest.source_id)
+    return frozenset(found)

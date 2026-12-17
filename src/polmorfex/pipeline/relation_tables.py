@@ -15,8 +15,8 @@ from polmorfex.core.io import (
 )
 from polmorfex.core.morphology import EMPTY_CELL
 from polmorfex.core.paths import (
-    BASE_LEMMAS_DIRNAME,
     WORD_RELATIONS_DIRNAME,
+    WORDS_DIRNAME,
 )
 from polmorfex.core.sampling import (
     in_canary_sample,
@@ -515,7 +515,7 @@ def write_relations_summary(
             "under linguistic/."
         ),
         "upstream_stage": {
-            "stage": BASE_LEMMAS_DIRNAME,
+            "stage": WORDS_DIRNAME,
             "file": str(stage01_path),
             "lemmas": lemma_count,
             "sha256": compute_sha256(stage01_path),

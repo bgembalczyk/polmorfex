@@ -1,0 +1,56 @@
+stage: 01_words
+tables:
+  removed/sample_contains_cyrillic.tsv:
+    path: removed/sample_contains_cyrillic.tsv
+    storage: git
+    rows: 5
+    bytes: 101
+    sha256: 18f5def66ef91f2edc3b3a5d7dea21887e5b91f2fb1e52bf01b2fdb273e7d925
+    columns:
+    - word
+    - sources
+  removed/sample_contains_non_latin_letter.tsv:
+    path: removed/sample_contains_non_latin_letter.tsv
+    storage: git
+    rows: 7
+    bytes: 135
+    sha256: eaed18d1f808b9829658b0ed8a9b446b0af6fbfc275457d429581971aa5404f6
+    columns:
+    - word
+    - sources
+  removed/sample_starts_with_punctuation.tsv:
+    path: removed/sample_starts_with_punctuation.tsv
+    storage: git
+    rows: 44
+    bytes: 721
+    sha256: 9222ff46fb105b30ba04f3e6f72c4a097846ecbfa10654124513e49fff5a0918
+    columns:
+    - word
+    - sources
+  removed/sample_starts_with_symbol.tsv:
+    path: removed/sample_starts_with_symbol.tsv
+    storage: git
+    rows: 5
+    bytes: 77
+    sha256: fbbbfca85e417eaa9a518e6e28706fb277e717874c0dfd2b19b0ae5330932120
+    columns:
+    - word
+    - sources
+  sample_words.tsv:
+    path: sample_words.tsv
+    storage: git
+    rows: 1843
+    bytes: 175886
+    sha256: 668e642bb49fdd066fd843a6424d04d6f86babd0dd63ef1a33c58f35beac50e2
+    columns:
+    - word
+    - sources
+    - lemma_in
+    - lemmas
+    - pos
+    - name_types
+    - qualifiers
+    - segmentations
+    - affixes
+    - casing
+    - freq

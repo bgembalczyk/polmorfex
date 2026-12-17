@@ -17,8 +17,8 @@ _USAGE_ERROR = 2
 @pytest.mark.parametrize(
     "argv",
     [
-        ["base-lemmas", "--workers", "-3"],
-        ["base-lemmas", "--workers", "0"],
+        ["words", "--workers", "-3"],
+        ["words", "--workers", "0"],
         ["stage01", "--workers", "-3"],
         ["run", "--workers", "0"],
     ],
@@ -38,7 +38,7 @@ def test_out_of_range_numbers_are_usage_errors(
 @pytest.mark.parametrize(
     "command",
     [
-        ["word-relations", "--base-lemmas-dir"],
+        ["word-relations", "--words-dir"],
         ["stage02", "--stage01-dir"],
     ],
 )
@@ -62,7 +62,7 @@ def test_non_integer_option_has_readable_error(
 ) -> None:
     """Argparse must not print the internal type function."""
     with pytest.raises(SystemExit):
-        main(["base-lemmas", "--workers", "abc"])
+        main(["words", "--workers", "abc"])
 
     assert "invalid integer: 'abc'" in capsys.readouterr().err
 
@@ -73,7 +73,7 @@ def test_domain_and_stage_aliases_parse() -> None:
     assert parser.parse_args(["run", "--workers", "2"]).command == "run"
     assert parser.parse_args(["stage01"]).command == "stage01"
     assert parser.parse_args(["base-lemmas"]).command == "base-lemmas"
-    args = parser.parse_args(["stage03b", "--stage03a-dir", "custom_dir"])
+    args = parser.parse_args(["stage03c", "--stage03b-dir", "custom_dir"])
     assert str(args.derivations_seg_dir) == "custom_dir"
 
 

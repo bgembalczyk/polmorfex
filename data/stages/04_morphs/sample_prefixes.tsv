@@ -1,4 +1,4 @@
-morph	kind	total_words	unique_lemmas	deriv_lemmas	infl_words	propagated_words	adverb_words	compound_words	unique_next_morphs	deriv_source_pos	deriv_target_pos	word_pos_dist	avg_word_len	nkjp1m_words	nkjp1m_freq_sum	is_stage01_lemma	other_roles	examples	sources
+morph	kind	total_words	unique_lemmas	deriv_lemmas	infl_words	propagated_words	adverb_words	compound_words	unique_next_morphs	deriv_source_pos	deriv_target_pos	word_pos_dist	avg_word_len	nkjp1m_words	nkjp1m_freq_sum	is_base_lemma	other_roles	examples	sources
 a	derivational	1303	105	105	0	1292	4	10	105	U:101,J:4,N:3,V:3	U:101,J:5,N:4	N:585,V:418,J:292,U:5,R:4,proper:2	10.39	65	290	1	suffix,ending	a+ha,a+no,a+men,a+trakcj+i,a+trakcj+ą	korba,morphynet,nkjp1m,polimorf,sgjp
 aero	derivational	85	10	10	0	85	0	0	10	U:9,N:1	U:9,N:1	N:85	13.78	0	0	0	-	aero+statyk,aero+kinetyk,aero+statyk+a,aero+statyk+i,aero+statyk+o	morphynet,polimorf,sgjp
 afro	derivational	12	1	1	0	12	0	0	1	U:1	U:1	J:12	19.17	0	0	1	stem	afro+chrześcijańsk+a,afro+chrześcijańsk+i,afro+chrześcijańsk+o,afro+chrześcijańsk+u,afro+chrześcijańsk+ą	polimorf,sgjp

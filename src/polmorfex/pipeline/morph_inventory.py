@@ -371,18 +371,18 @@ def _classify_propagated(
     ctx: _UpstreamContext,
 ) -> str:
     if len(clipped) <= 1:
-        return "03c_inflection"
+        return "03d_inflection"
     if lemma in ctx.compounds and any(
         piece.role == "interfix" for piece in clipped
     ):
-        return "03c_propagated_compound"
+        return "03d_propagated_compound"
     has_prefix = any(piece.role == "prefix" for piece in clipped)
     has_suffix = any(piece.role == "suffix" for piece in clipped)
     if has_prefix and has_suffix:
-        return "03c_propagated_prefix_suffix"
+        return "03d_propagated_prefix_suffix"
     if has_prefix:
-        return "03c_propagated_prefix"
-    return "03c_propagated_suffix"
+        return "03d_propagated_prefix"
+    return "03d_propagated_suffix"
 
 
 @dataclass(frozen=True, slots=True)
@@ -427,7 +427,7 @@ def _assemble_inflection_pieces(
         )
     if proper:
         pieces.append(MorphPiece(morph=row.stem, role="stem"))
-        analysis_source = "03c_proper_inflection"
+        analysis_source = "03d_proper_inflection"
     else:
         spans = ctx.lemma_spans.get(row.lemma)
         if spans is not None:
@@ -436,7 +436,7 @@ def _assemble_inflection_pieces(
             pieces.extend(clipped)
         else:
             pieces.append(MorphPiece(morph=row.stem, role="stem"))
-            analysis_source = "03c_inflection"
+            analysis_source = "03d_inflection"
     if row.separator:
         pieces.append(MorphPiece(morph=row.separator, role="separator"))
     if row.ending:
@@ -527,12 +527,12 @@ def _iter_adverbs(
         if spans is not None:
             clipped = clip_spans(stem, spans, propagated=True)
             analysis_source = (
-                "03c_adverb_propagated" if len(clipped) > 1 else "03c_adverb"
+                "03d_adverb_propagated" if len(clipped) > 1 else "03d_adverb"
             )
             pieces.extend(clipped)
         else:
             pieces.append(MorphPiece(morph=stem, role="stem"))
-            analysis_source = "03c_adverb"
+            analysis_source = "03d_adverb"
         pieces.append(
             MorphPiece(
                 morph=suffix,
@@ -569,7 +569,7 @@ def _iter_uninflected(
             word=word,
             base_lemma=word,
             pieces=(MorphPiece(morph=word, role="stem"),),
-            analysis_source="03c_uninflected",
+            analysis_source="03d_uninflected",
             is_citation=True,
             pos="" if pos == EMPTY_CELL else pos,
             source_mask=id_mask | ctx.base_lemma_masks.get(word, 0),
@@ -585,19 +585,19 @@ def _iter_deriv_and_compound_only(
     for word in words:
         spans = ctx.lemma_spans.get(word)
         if word in ctx.compounds and spans is not None:
-            analysis_source = "03b_compound"
+            analysis_source = "03c_compound"
             pieces = tuple(clip_spans(word, spans, propagated=False))
         elif word in ctx.deriv_splits.prefix_suffix and spans is not None:
-            analysis_source = "03a_prefix_suffix"
+            analysis_source = "03b_prefix_suffix"
             pieces = tuple(clip_spans(word, spans, propagated=False))
         elif word in ctx.deriv_splits.prefix and spans is not None:
-            analysis_source = "03a_prefix"
+            analysis_source = "03b_prefix"
             pieces = tuple(clip_spans(word, spans, propagated=False))
         elif word in ctx.deriv_splits.suffix and spans is not None:
-            analysis_source = "03a_suffix"
+            analysis_source = "03b_suffix"
             pieces = tuple(clip_spans(word, spans, propagated=False))
         else:
-            analysis_source = "03a_no_cut"
+            analysis_source = "03b_no_cut"
             pieces = (MorphPiece(morph=word, role="stem"),)
 
         id_mask, _, freq, tags = ctx.identity_meta.get(word, _EMPTY_ID)
@@ -786,7 +786,7 @@ def build_morph_inventory(
         "stage": MORPH_INVENTORY_DIRNAME,
         "description": (
             "Unified typed word-to-morph decompositions across all active "
-            "Stages 03a, 03b, and 03c outputs (including proper names, "
+            "Stages 03b, 03c, and 03d outputs (including proper names, "
             "agglutinative verb clitics, NKJP1M frequencies, and full "
             "grammatical tags), plus rich per-morph-type inventories."
         ),

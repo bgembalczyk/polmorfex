@@ -16,19 +16,21 @@ from polmorfex.core.paths import (
     DEFAULT_SOURCES_DIR,
     DEFAULT_STAGES_DIR,
     DEFAULT_WORD_RELATIONS_DIR,
+    DEFAULT_WORDS_DIR,
 )
 from polmorfex.pipeline import (
     BaseLemmasOptions,
-    BaseLemmasResult,
     CompoundDetectionOptions,
     DerivationalSegmentationOptions,
     InflectionalSegmentationOptions,
     MorphInventoryOptions,
     PipelineOptions,
     WordRelationsOptions,
+    WordsOptions,
     build_morph_inventory,
     build_word_relations,
     collect_base_lemmas,
+    collect_words,
     detect_compounds,
     run_pipeline,
     segment_derivations,
@@ -72,13 +74,19 @@ def _cmd_sync(args: argparse.Namespace) -> None:
         sys.stdout.flush()
 
 
-def _format_base_lemmas_report(result: BaseLemmasResult) -> str:
-    return (
-        f"base-lemmas complete in {result.elapsed_seconds:.2f}s "
-        f"({result.workers} workers): "
-        f"{result.total_unique} unique items "
-        f"(merged {result.case_variants_merged} case variants, "
-        f"removed {result.total_removed}) -> {result.data_path}\n"
+def _cmd_words(args: argparse.Namespace) -> None:
+    result = collect_words(
+        WordsOptions(
+            sources_dir=args.sources_dir,
+            downloads_dir=args.downloads_dir,
+            output_dir=args.output_dir,
+            workers=args.workers,
+        )
+    )
+    sys.stdout.write(
+        f"words complete in {result.elapsed_seconds:.2f}s "
+        f"({result.workers} workers): {result.total_words} unique words "
+        f"(removed {result.total_removed}) -> {result.data_path}\n"
         f"Sample ({result.sample_rows} rows) -> {result.sample_path}\n"
         f"Summary -> {result.summary_path}\n"
     )
@@ -87,19 +95,23 @@ def _format_base_lemmas_report(result: BaseLemmasResult) -> str:
 def _cmd_base_lemmas(args: argparse.Namespace) -> None:
     result = collect_base_lemmas(
         BaseLemmasOptions(
+            words_dir=args.words_dir,
             sources_dir=args.sources_dir,
-            downloads_dir=args.downloads_dir,
             output_dir=args.output_dir,
-            workers=args.workers,
         )
     )
-    sys.stdout.write(_format_base_lemmas_report(result))
+    sys.stdout.write(
+        f"base-lemmas complete in {result.elapsed_seconds:.2f}s: "
+        f"{result.total_unique} lemmas -> {result.data_path}\n"
+        f"Sample ({result.sample_rows} rows) -> {result.sample_path}\n"
+        f"Summary -> {result.summary_path}\n"
+    )
 
 
 def _cmd_word_relations(args: argparse.Namespace) -> None:
     result = build_word_relations(
         WordRelationsOptions(
-            base_lemmas_dir=args.base_lemmas_dir,
+            words_dir=args.words_dir,
             sources_dir=args.sources_dir,
             downloads_dir=args.downloads_dir,
             output_dir=args.output_dir,
@@ -265,6 +277,7 @@ def _cmd_run(args: argparse.Namespace) -> None:
     inv = result.morph_inventory
     sys.stdout.write(
         f"pipeline complete in {result.elapsed_seconds:.2f}s:\n"
+        f"  words:               {result.words.total_words}\n"
         f"  base lemmas:         {result.base_lemmas.total_unique}\n"
         f"  inflections:         {result.word_relations.inflections.rows}\n"
         f"  proper inflections:  "
@@ -339,41 +352,58 @@ def _add_sync_commands(add_parser: AddParser) -> None:
         )
 
 
+def _words_dir_argument(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--words-dir",
+        "--stage01-dir",
+        dest="words_dir",
+        type=Path,
+        default=DEFAULT_WORDS_DIR,
+        help="Directory containing words.tsv.",
+    )
+
+
 def _add_lexicon_commands(add_parser: AddParser) -> None:
-    base_cmd = add_parser(
-        "base-lemmas",
+    words_cmd = add_parser(
+        "words",
         aliases=["stage01"],
-        help="Collect all unique lowercase base lemmas.",
-        parents=[_parallel_stage_parser(DEFAULT_BASE_LEMMAS_DIR)],
+        help="Collect every word of every source with its metadata.",
+        parents=[_parallel_stage_parser(DEFAULT_WORDS_DIR)],
         epilog=_PATHS_NOTE,
     )
-    base_cmd.set_defaults(handler=_cmd_base_lemmas)
+    words_cmd.set_defaults(handler=_cmd_words)
 
     rel_cmd = add_parser(
         "word-relations",
         aliases=["stage02"],
-        help=(
-            "Build inflection, derivation, and ambiguous tables from "
-            "base lemmas."
-        ),
+        help="Build inflection, derivation, and ambiguous tables.",
         parents=[_parallel_stage_parser(DEFAULT_WORD_RELATIONS_DIR)],
         epilog=_PATHS_NOTE,
     )
     rel_cmd.set_defaults(handler=_cmd_word_relations)
-    rel_cmd.add_argument(
-        "--base-lemmas-dir",
-        "--stage01-dir",
-        dest="base_lemmas_dir",
+    _words_dir_argument(rel_cmd)
+
+    base_cmd = add_parser(
+        "base-lemmas",
+        aliases=["stage03a"],
+        help="Collect the base lemmas from the word list.",
+        parents=[_sources_dir_parser()],
+        epilog=_PATHS_NOTE,
+    )
+    base_cmd.set_defaults(handler=_cmd_base_lemmas)
+    _words_dir_argument(base_cmd)
+    base_cmd.add_argument(
+        "--output-dir",
         type=Path,
         default=DEFAULT_BASE_LEMMAS_DIR,
-        help="Directory containing lemmas.tsv.",
+        help="Output directory for the lemma table.",
     )
 
 
 def _add_segmentation_commands(add_parser: AddParser) -> None:
     deriv_cmd = add_parser(
         "segment-derivations",
-        aliases=["stage03a"],
+        aliases=["stage03b"],
         help="Split derivational word pairs into morphs.",
         parents=[_sources_dir_parser()],
         epilog=_PATHS_NOTE,
@@ -396,7 +426,7 @@ def _add_segmentation_commands(add_parser: AddParser) -> None:
 
     comp_cmd = add_parser(
         "detect-compounds",
-        aliases=["stage03b"],
+        aliases=["stage03c"],
         help="List segmented words and detect interfix compounds.",
         parents=[_sources_dir_parser()],
         epilog=_PATHS_NOTE,
@@ -415,7 +445,7 @@ def _add_segmentation_commands(add_parser: AddParser) -> None:
     )
     comp_cmd.add_argument(
         "--derivations-dir",
-        "--stage03a-dir",
+        "--stage03b-dir",
         dest="derivations_seg_dir",
         type=Path,
         default=DEFAULT_DERIVATIONAL_SEG_DIR,
@@ -438,7 +468,7 @@ def _add_segmentation_commands(add_parser: AddParser) -> None:
 
     infl_cmd = add_parser(
         "segment-inflections",
-        aliases=["stage03c"],
+        aliases=["stage03d"],
         help=(
             "Segment inflections without stem alternations and propagate "
             "derivational/compound cuts."
@@ -457,7 +487,7 @@ def _add_segmentation_commands(add_parser: AddParser) -> None:
     )
     infl_cmd.add_argument(
         "--derivations-dir",
-        "--stage03a-dir",
+        "--stage03b-dir",
         dest="derivations_seg_dir",
         type=Path,
         default=DEFAULT_DERIVATIONAL_SEG_DIR,
@@ -465,7 +495,7 @@ def _add_segmentation_commands(add_parser: AddParser) -> None:
     )
     infl_cmd.add_argument(
         "--compounds-dir",
-        "--stage03b-dir",
+        "--stage03c-dir",
         dest="compounds_dir",
         type=Path,
         default=DEFAULT_COMPOUNDS_DIR,
@@ -493,7 +523,7 @@ def _add_inventory_and_run_commands(add_parser: AddParser) -> None:
     inv_cmd.set_defaults(handler=_cmd_morph_inventory)
     inv_cmd.add_argument(
         "--base-lemmas-dir",
-        "--stage01-dir",
+        "--stage03a-dir",
         dest="base_lemmas_dir",
         type=Path,
         default=DEFAULT_BASE_LEMMAS_DIR,
@@ -509,7 +539,7 @@ def _add_inventory_and_run_commands(add_parser: AddParser) -> None:
     )
     inv_cmd.add_argument(
         "--derivations-dir",
-        "--stage03a-dir",
+        "--stage03b-dir",
         dest="derivations_seg_dir",
         type=Path,
         default=DEFAULT_DERIVATIONAL_SEG_DIR,
@@ -517,7 +547,7 @@ def _add_inventory_and_run_commands(add_parser: AddParser) -> None:
     )
     inv_cmd.add_argument(
         "--compounds-dir",
-        "--stage03b-dir",
+        "--stage03c-dir",
         dest="compounds_dir",
         type=Path,
         default=DEFAULT_COMPOUNDS_DIR,
@@ -525,7 +555,7 @@ def _add_inventory_and_run_commands(add_parser: AddParser) -> None:
     )
     inv_cmd.add_argument(
         "--inflections-dir",
-        "--stage03c-dir",
+        "--stage03d-dir",
         dest="inflections_seg_dir",
         type=Path,
         default=DEFAULT_INFLECTIONAL_SEG_DIR,
@@ -540,7 +570,7 @@ def _add_inventory_and_run_commands(add_parser: AddParser) -> None:
 
     run_cmd = add_parser(
         "run",
-        help="Run all six pipeline steps end-to-end.",
+        help="Run all seven pipeline steps end-to-end.",
         parents=[_data_dirs_parser()],
         epilog=_PATHS_NOTE,
     )
@@ -549,7 +579,7 @@ def _add_inventory_and_run_commands(add_parser: AddParser) -> None:
         "--stages-dir",
         type=Path,
         default=DEFAULT_STAGES_DIR,
-        help="Root output directory containing the six stage subdirectories.",
+        help="Root output directory of the seven stage subdirectories.",
     )
     run_cmd.add_argument(
         "--workers",

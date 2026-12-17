@@ -3,8 +3,8 @@
 Reads strictly backward from ``02_word_relations/inflections.tsv``,
 ``02_word_relations/identity_forms.tsv``,
 ``02_word_relations/{derivations,ambiguous}.tsv``,
-``03a_segmentations/{prefix,suffix}_segmentations.tsv`` and
-``03b_words/compounds_o.tsv``. Never reads ``deferred/`` or
+``03b_segmentations/{prefix,suffix}_segmentations.tsv`` and
+``03c_words/compounds_o.tsv``. Never reads ``deferred/`` or
 ``linguistic/``.
 
 For each ``base_lemma`` paradigm in ``inflections.tsv``:
@@ -24,7 +24,7 @@ For each ``base_lemma`` paradigm in ``inflections.tsv``:
   in ``inflections.tsv`` are segmented right alongside inflected forms.
 - Forms preserving all stem consonants with pure alphabetic endings go
   to ``inflection_segmentations.tsv`` (and, when ``base_lemma`` has
-  Stage 03a/03b cuts, to ``propagated_segmentations.tsv``).
+  Stage 03b/03c cuts, to ``propagated_segmentations.tsv``).
 - Common uninflected adverbs (``pos`` containing ``R``) from
   ``identity_forms.tsv`` matching a unique ``-y``/``-i`` adjective stem
   with ``-ie``/``-o`` go to ``adverb_segmentations.tsv``; remaining
@@ -853,7 +853,7 @@ def _description() -> str:
         "prefix discovery (nie+, naj+), agglutinative verb clitic "
         "peeling (+by, +m, +ś, +em, +eś, +śmy, +ście), orthographic "
         "separator handling (hyphen/apostrophe), propagation of Stage "
-        "03a/03b cuts, and deadjectival adverb segmentation."
+        "03b/03c cuts, and deadjectival adverb segmentation."
     )
 
 

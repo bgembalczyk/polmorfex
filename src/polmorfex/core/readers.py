@@ -128,6 +128,12 @@ def _common_lemma_pos_flag(pos: str) -> InflectionMeta:
     return InflectionMeta.NONE
 
 
+def coarse_pos(tag: str) -> str:
+    """Return ``N``, ``J``, ``R`` or ``V`` for a tag, else nothing."""
+    flag = _common_lemma_pos_flag(tag.split(":", 1)[0])
+    return flag.name.removeprefix("LEMMA_POS_") if flag.name else ""
+
+
 def _qualifier_meta(raw_qual: str) -> InflectionMeta:
     if not raw_qual:
         return InflectionMeta.HAS_UNQUALIFIED
@@ -413,10 +419,11 @@ class SourceInput:
     span: tuple[int, int] | None = None
     members: tuple[str, ...] | None = None
 
-    def _parse[T](
+    def parse_with[T](
         self,
         parser: Callable[[Iterable[str]], Iterator[T]],
     ) -> Iterator[T]:
+        """Read the input through ``parser``."""
         try:
             yield from parser(_lines(self.path, self.span))
         except (IndexError, KeyError, ValueError) as exc:
@@ -441,7 +448,7 @@ class SourceInput:
             for form, lemmas, _, _ in self._iter_korba_zip():
                 yield form, lemmas
             return
-        yield from self._parse(self.parser)
+        yield from self.parse_with(self.parser)
 
     def rich_records(self) -> Iterator[RichRecord]:
         """Read and parse with ``InflectionMeta`` flags and raw tag."""
@@ -449,8 +456,8 @@ class SourceInput:
             return self._iter_korba_zip()
         parser = _RICH_PARSERS.get(self.parser)
         if parser is not None:
-            return self._parse(parser)
-        return self._parse(_plain_as_rich(self.parser))
+            return self.parse_with(parser)
+        return self.parse_with(_plain_as_rich(self.parser))
 
 
 def find_tab_data_offset(plain_path: Path) -> int:

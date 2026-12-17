@@ -1,4 +1,4 @@
-"""Collect all unique base lemmas across the imported sources."""
+"""Collect the base lemmas from the stage 01 word list."""
 
 import time
 from collections import Counter
@@ -6,24 +6,20 @@ from contextlib import ExitStack
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from polmorfex.core.filters import STANDARD_FILTERS, apply_filters
 from polmorfex.core.io import (
     SampledTsvWriter,
-    TsvSampling,
+    load_lemma_masks,
     prepare_output_dir,
-    write_removed_logs,
     write_summary_yaml,
 )
-from polmorfex.core.morphology import is_word
-from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import (
     BASE_LEMMAS_DIRNAME,
     DEFAULT_BASE_LEMMAS_DIR,
-    DEFAULT_DOWNLOADS_DIR,
     DEFAULT_SOURCES_DIR,
+    DEFAULT_WORDS_DIR,
     LEMMAS_FILENAME,
+    WORDS_FILENAME,
 )
-from polmorfex.core.readers import SourceInput, find_inputs
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import (
     LEMMA_SOURCES,
@@ -32,26 +28,22 @@ from polmorfex.core.source_flags import (
     public_source_mask,
     source_names,
 )
-from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
     from pathlib import Path
 
 DEFAULT_SAMPLE_MODULUS = 100
 _ITEM_COLUMN = "lemma"
-_SAMPLE_FILENAME = "sample.tsv"
 
 
 @dataclass(frozen=True, slots=True)
 class BaseLemmasOptions:
     """Paths and parameters for the base-lemma collection."""
 
+    words_dir: Path = DEFAULT_WORDS_DIR
     sources_dir: Path = DEFAULT_SOURCES_DIR
-    downloads_dir: Path = DEFAULT_DOWNLOADS_DIR
     output_dir: Path = DEFAULT_BASE_LEMMAS_DIR
     sample_modulus: int = DEFAULT_SAMPLE_MODULUS
-    workers: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -61,90 +53,22 @@ class BaseLemmasResult:
     data_path: Path
     sample_path: Path
     summary_path: Path
-    total_exact_case: int
-    case_variants_merged: int
-    total_before_filter: int
-    total_removed: int
     total_unique: int
     sample_rows: int
-    removed_by_rule: dict[str, int]
-    data_sha256: str
-    sample_sha256: str
     elapsed_seconds: float
-    workers: int
-
-
-def _collect_lemmas_from(source: SourceInput) -> tuple[int, set[str]]:
-    found: set[str] = set()
-    for _, lemmas in source.records():
-        for lemma in lemmas:
-            token = lemma.strip()
-            if token and is_word(token):
-                found.add(token)
-    return source.source, found
-
-
-def _merge_results(
-    results: Iterable[tuple[int, set[str]]],
-) -> tuple[dict[str, int], int]:
-    exact_seen: set[str] = set()
-    merged: dict[str, int] = {}
-    for bit, found in results:
-        exact_seen.update(found)
-        for token in found:
-            key = token.lower()
-            merged[key] = merged.get(key, 0) | bit
-    return merged, len(exact_seen)
-
-
-def _collect_lemmas(
-    opts: BaseLemmasOptions,
-    workers: int,
-) -> tuple[dict[str, int], int]:
-    inputs = find_inputs(
-        opts.sources_dir, opts.downloads_dir, workers, LEMMA_SOURCES
-    )
-    return _merge_results(parallel_map(_collect_lemmas_from, inputs, workers))
-
-
-def _description() -> str:
-    return (
-        "All unique lowercase alphabetic base lemmas (homonym suffixes "
-        "stripped, case variants merged) collected across all "
-        f"{len(LEMMA_SOURCES)} imported "
-        "Polish datasets, excluding entries with non-Latin letters "
-        "(Cyrillic, Greek, etc.) or starting with punctuation or symbols."
-    )
 
 
 def collect_base_lemmas(
     options: BaseLemmasOptions | None = None,
 ) -> BaseLemmasResult:
-    """Collect the unique base lemmas and write their artifacts."""
+    """Write the words that lemma sources list as lemmas."""
     t0 = time.perf_counter()
     opts = options if options is not None else BaseLemmasOptions()
-    workers = worker_count(opts.workers)
-    items, total_exact_case = _collect_lemmas(opts, workers)
+    items = load_lemma_masks(opts.words_dir / WORDS_FILENAME)
 
     summary_path = prepare_output_dir(opts.output_dir)
     data_path = opts.output_dir / LEMMAS_FILENAME
-    sample_path = opts.output_dir / _SAMPLE_FILENAME
-
-    columns = [_ITEM_COLUMN, *flag_columns(LEMMA_SOURCES)]
-
-    ordered_all = sorted(items.items())
-    total_before_filter = len(ordered_all)
-    case_variants_merged = max(0, total_exact_case - total_before_filter)
-    ordered, removed = apply_filters(ordered_all, STANDARD_FILTERS, str)
-    public_sources = public_source_mask(opts.sources_dir)
-    removed_by_rule, rule_summaries = write_removed_logs(
-        opts.output_dir,
-        removed,
-        key_header=_ITEM_COLUMN,
-        key_text=str,
-        sampling=TsvSampling(public_sources, opts.sample_modulus),
-    )
-    total_removed = total_before_filter - len(ordered)
+    sample_path = opts.output_dir / f"sample_{LEMMAS_FILENAME}"
 
     per_source: Counter[str] = Counter()
     by_source_count: Counter[int] = Counter()
@@ -153,11 +77,11 @@ def collect_base_lemmas(
         table = SampledTsvWriter(
             stack,
             (data_path, sample_path),
-            columns,
-            public_sources=public_sources,
+            [_ITEM_COLUMN, *flag_columns(LEMMA_SOURCES)],
+            public_sources=public_source_mask(opts.sources_dir),
             compact=(_ITEM_COLUMN,),
         )
-        for item, mask in ordered:
+        for item, mask in sorted(items.items()):
             by_source_count[mask.bit_count()] += 1
             by_combination[mask] += 1
             per_source.update(source_names(mask))
@@ -166,58 +90,41 @@ def collect_base_lemmas(
                 sampled=in_canary_sample(item, opts.sample_modulus),
             )
 
-    data_sha256 = compute_sha256(data_path)
-    sample_sha256 = compute_sha256(sample_path)
     files = table.summary(opts.output_dir)
     sample = files.pop("sample_file")
-    summary: dict[str, object] = {
-        "stage": BASE_LEMMAS_DIRNAME,
-        "mode": "lemmas",
-        "case_normalization": "lowercase",
-        "description": _description(),
-        "output_file": files,
-        "sample_file": sample,
-        "stats": {
-            "total_exact_case": total_exact_case,
-            "case_variants_merged": case_variants_merged,
-            "total_before_filter": total_before_filter,
-            "total_removed_unique": total_removed,
-            "total_unique": len(ordered),
-            "per_source": {
-                source.source_id: per_source[source.source_id]
-                for source in LEMMA_SOURCES
-            },
-            "by_source_count": {
-                str(k): by_source_count[k] for k in sorted(by_source_count)
-            },
-            "by_source_combination": {
-                "+".join(source_names(mask)): count
-                for mask, count in by_combination.most_common()
+    write_summary_yaml(
+        summary_path,
+        {
+            "stage": BASE_LEMMAS_DIRNAME,
+            "mode": "lemmas",
+            "description": (
+                "Words of the stage 01 list that the "
+                f"{len(LEMMA_SOURCES)} lemma sources list as lemmas."
+            ),
+            "output_file": files,
+            "sample_file": sample,
+            "stats": {
+                "total_unique": len(items),
+                "per_source": {
+                    source.source_id: per_source[source.source_id]
+                    for source in LEMMA_SOURCES
+                },
+                "by_source_count": {
+                    str(k): by_source_count[k] for k in sorted(by_source_count)
+                },
+                "by_source_combination": {
+                    "+".join(source_names(mask)): count
+                    for mask, count in by_combination.most_common()
+                },
             },
         },
-    }
-    if rule_summaries:
-        summary["filtering"] = {
-            "total_before_filter": total_before_filter,
-            "total_removed_unique": total_removed,
-            "total_after_filter": len(ordered),
-            "rules": rule_summaries,
-        }
-    write_summary_yaml(summary_path, summary)
+    )
 
     return BaseLemmasResult(
         data_path=data_path,
         sample_path=sample_path,
         summary_path=summary_path,
-        total_exact_case=total_exact_case,
-        case_variants_merged=case_variants_merged,
-        total_before_filter=total_before_filter,
-        total_removed=total_removed,
-        total_unique=len(ordered),
+        total_unique=len(items),
         sample_rows=table.sample_rows,
-        removed_by_rule=removed_by_rule,
-        data_sha256=data_sha256,
-        sample_sha256=sample_sha256,
         elapsed_seconds=round(time.perf_counter() - t0, 2),
-        workers=workers,
     )

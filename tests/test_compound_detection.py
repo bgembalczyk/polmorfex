@@ -1,4 +1,4 @@
-"""Tests for Stage 03b word list and filtered compounds."""
+"""Tests for Stage 03c word list and filtered compounds."""
 
 from typing import TYPE_CHECKING
 
@@ -14,33 +14,33 @@ if TYPE_CHECKING:
 
 def test_detect_compounds_lists_words_of_both_tables(tmp_path: Path) -> None:
     """Words of both tables end up in one sorted list."""
-    stage03a = tmp_path / "03a"
-    stage03a.mkdir()
-    (stage03a / "prefix_segmentations.tsv").write_text(
+    stage03b = tmp_path / "03b"
+    stage03b.mkdir()
+    (stage03b / "prefix_segmentations.tsv").write_text(
         "word\tmorphs\npożar\tpo+żar\n", encoding="utf-8"
     )
-    (stage03a / "suffix_segmentations.tsv").write_text(
+    (stage03b / "suffix_segmentations.tsv").write_text(
         "word\tmorphs\naaronita\taaron+ita\nabdykować\tabdykow+ać\n",
         encoding="utf-8",
     )
-    (stage03a / "no_cut.tsv").write_text(
+    (stage03b / "no_cut.tsv").write_text(
         "word\nplagiat\nauto\n", encoding="utf-8"
     )
-    (stage03a / "deferred").mkdir()
-    (stage03a / "deferred" / "several_cuts.tsv").write_text(
+    (stage03b / "deferred").mkdir()
+    (stage03b / "deferred" / "several_cuts.tsv").write_text(
         "word\tmorphs\n", encoding="utf-8"
     )
-    (stage03a / "stems.tsv").write_text(
+    (stage03b / "stems.tsv").write_text(
         "morph\twords\nauto\t1\nplagiat\t1\nabdykow\t1\n",
         encoding="utf-8",
     )
-    (stage03a / "prefixes.tsv").write_text(
+    (stage03b / "prefixes.tsv").write_text(
         "morph\twords\npo\t1\n", encoding="utf-8"
     )
 
     result = detect_compounds(
         CompoundDetectionOptions(
-            derivations_seg_dir=stage03a,
+            derivations_seg_dir=stage03b,
             word_relations_dir=None,
             output_dir=tmp_path / "out",
         )
@@ -86,9 +86,9 @@ def test_detect_compounds_filters_false_positives_and_splits_interfixes(
         encoding="utf-8",
     )
 
-    stage03a = tmp_path / "03a"
-    stage03a.mkdir()
-    (stage03a / "prefix_segmentations.tsv").write_text(
+    stage03b = tmp_path / "03b"
+    stage03b.mkdir()
+    (stage03b / "prefix_segmentations.tsv").write_text(
         "word\tmorphs\n"
         "autostrzykawka\tauto+strzykawka\n"
         "centymetr\tcenty+metr\n"
@@ -97,7 +97,7 @@ def test_detect_compounds_filters_false_positives_and_splits_interfixes(
         "porobić\tpo+robić\n",
         encoding="utf-8",
     )
-    (stage03a / "suffix_segmentations.tsv").write_text(
+    (stage03b / "suffix_segmentations.tsv").write_text(
         "word\tmorphs\n"
         "azotowiec\tazot+owiec\n"
         "bonusik\tbonus+ik\n"
@@ -107,31 +107,31 @@ def test_detect_compounds_filters_false_positives_and_splits_interfixes(
         "mówca\tmów+ca\n",
         encoding="utf-8",
     )
-    (stage03a / "no_cut.tsv").write_text(
+    (stage03b / "no_cut.tsv").write_text(
         "word\n"
         "akr\nazot\nbić\nbon\nborsuk\nbrzuch\ncent\nekonom\nmetr\n"
         "nad\npęd\npor\nsik\nwat\nwiec\nżyć\n",
         encoding="utf-8",
     )
-    (stage03a / "deferred").mkdir()
-    (stage03a / "deferred" / "several_cuts.tsv").write_text(
+    (stage03b / "deferred").mkdir()
+    (stage03b / "deferred" / "several_cuts.tsv").write_text(
         "word\tmorphs\nstrzykawka\tstrzyk+aw+ka\n", encoding="utf-8"
     )
-    (stage03a / "stems.tsv").write_text(
+    (stage03b / "stems.tsv").write_text(
         "morph\twords\n"
         "akr\t1\naut\t1\nazot\t1\nbić\t1\nbon\t1\nborsuk\t1\nbrzuch\t1\n"
         "cent\t1\ndług\t1\nekonom\t1\nmetr\t1\nmówca\t1\nnad\t1\n"
         "pęd\t1\npor\t1\nsik\t1\nstrzykawka\t1\nwat\t1\nwiec\t1\nżyć\t1\n",
         encoding="utf-8",
     )
-    (stage03a / "prefixes.tsv").write_text(
+    (stage03b / "prefixes.tsv").write_text(
         "morph\twords\nauto\t1\ncenty\t1\ndługo\t1\nnad\t1\npo\t1\n",
         encoding="utf-8",
     )
 
     result = detect_compounds(
         CompoundDetectionOptions(
-            derivations_seg_dir=stage03a,
+            derivations_seg_dir=stage03b,
             word_relations_dir=stage02,
             output_dir=tmp_path / "out",
         )

@@ -11,6 +11,7 @@ from polmorfex.core.paths import SUMMARY_FILENAME
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import (
     ALL_SOURCES,
+    LEMMA_SOURCES,
     format_sources,
     mask_from_csv,
 )
@@ -137,27 +138,21 @@ def read_key_value_map(
     }
 
 
-def load_lemma_set(tsv_path: Path) -> frozenset[str]:
-    """Load the items (first column) of a source-flagged stage TSV."""
-    if not tsv_path.is_file():
+def load_lemma_masks(words_path: Path) -> dict[str, int]:
+    """Map words that lemma sources list as lemmas to those sources."""
+    if not words_path.is_file():
         msg = (
-            f"Required input stage file not found: {tsv_path}. "
+            f"Required input stage file not found: {words_path}. "
             "Run the preceding stage first."
         )
         raise FileNotFoundError(msg)
-    items: set[str] = set()
-    with tsv_path.open("r", encoding="utf-8") as handle:
-        header = handle.readline().rstrip("\r\n").split("\t")
-        if not any(column.startswith("in_") for column in header):
-            msg = f"No in_<source> columns in header of {tsv_path}"
-            raise ValueError(msg)
-        for number, line in enumerate(handle, start=2):
-            parts = line.rstrip("\r\n").split("\t")
-            if len(parts) != len(header):
-                msg = f"Malformed row at {tsv_path}:{number}"
-                raise ValueError(msg)
-            items.add(parts[0])
-    return frozenset(items)
+    accepted = sum(LEMMA_SOURCES)
+    masks: dict[str, int] = {}
+    for word, listed in read_columns(words_path, ("word", "lemma_in")):
+        mask = mask_from_csv(listed) & accepted
+        if mask:
+            masks[word] = mask
+    return masks
 
 
 def write_tsv(path: Path, columns: Sequence[str], rows: Iterable[str]) -> None:
@@ -363,13 +358,35 @@ class SampledTsvWriter:
         sample_values: tuple[str, ...] | None = None,
     ) -> None:
         """Write a row and buffer eligible rows up to the limit."""
+        self._emit(
+            values,
+            sampled,
+            lambda: self._public_values(sample_values or values, sources),
+        )
+
+    def write_public(
+        self,
+        values: tuple[str, ...],
+        public: list[str] | None,
+        *,
+        sampled: bool,
+    ) -> None:
+        """Write a row whose sample form the caller already filtered."""
+        self._emit(values, sampled, lambda: public)
+
+    def _emit(
+        self,
+        values: tuple[str, ...],
+        sampled: bool,  # noqa: FBT001
+        public_values: Callable[[], list[str] | None],
+    ) -> None:
         self._full.write("\t".join(values) + "\n")
         self.rows += 1
         if self.rows == FULL_SAMPLE_LIMIT + 1:
             self._finish_sample()
         if self.rows > FULL_SAMPLE_LIMIT and not sampled:
             return
-        public = self._public_values(sample_values or values, sources)
+        public = public_values()
         if public is None:
             return
         line = "\t".join(public) + "\n"
