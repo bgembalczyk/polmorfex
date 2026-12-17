@@ -75,9 +75,11 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   [`sample_stems.tsv`](data/stages/03a_segmentations/sample_stems.tsv),
   [`sample_interfixes.tsv`](data/stages/03a_segmentations/sample_interfixes.tsv)) oraz
   [`sample_SUMMARY.yaml`](data/stages/03a_segmentations/sample_SUMMARY.yaml). Cięcia
-  wielokrotne trafiają do [`deferred/sample_several_cuts.tsv`](data/stages/03a_segmentations/deferred/sample_several_cuts.tsv),
+  wielokrotne są odkładane do `deferred/several_cuts.tsv` (próbka
+  [`sample_several_cuts.tsv`](data/stages/03a_segmentations/deferred/sample_several_cuts.tsv)),
   niecięte słowa bazowe znane tylko z Polish WFN do
-  [`deferred/sample_wfn_only_bases.tsv`](data/stages/03a_segmentations/deferred/sample_wfn_only_bases.tsv),
+  `deferred/wfn_only_bases.tsv` (próbka
+  [`sample_wfn_only_bases.tsv`](data/stages/03a_segmentations/deferred/sample_wfn_only_bases.tsv)),
   a oboczności i niejednoznaczne cięcia do `linguistic/`.
 - **03b — złożenia (`data/stages/03b_words/`)** (`detect-compounds`, alias `stage03b`):
   lista słów z etapu 03a oraz złożenia z interfiksami zgodne z granicami
