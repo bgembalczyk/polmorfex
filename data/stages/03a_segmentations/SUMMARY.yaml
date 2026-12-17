@@ -20,7 +20,8 @@ linguistic:
     multiple_base_cuts: 526
     multiple_prefix_cuts: 2
 words_with_several_cuts: 182
-words_with_no_cut: 13877
+words_with_no_cut: 6416
+wfn_only_bases: 7461
 tables:
   prefix_segmentations:
     path: prefix_segmentations.tsv
@@ -93,9 +94,16 @@ tables:
     - morphs
   no_cut:
     path: no_cut.tsv
-    rows: 13877
-    bytes: 124071
-    sha256: 40dd53be47a868aed76c19aab8c89ef061e47abbb086ecfeebcfad0fbadfa640
+    rows: 6416
+    bytes: 52424
+    sha256: 9dfa17e94fde6ac44528ba855a4c0b72d4f2e8f689b8d332d13a50a3ef8c88cd
+    columns:
+    - word
+  wfn_only_bases:
+    path: deferred/wfn_only_bases.tsv
+    rows: 7461
+    bytes: 71652
+    sha256: 817ae4731bb194c0116c2f0532076e323e4df362db6f6dd63d49ba881a5f3f3f
     columns:
     - word
   prefixes:

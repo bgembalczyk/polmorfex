@@ -57,31 +57,34 @@ def test_segment_derivations_separates_deferred_pairs(
     """Route direct, prefix+suffix, deferred, and linguistic cuts."""
     stage02 = tmp_path / "stage02"
     stage02.mkdir()
-    derivation_header = "word\tbase_lemma\tmorpheme\taffix_type\n"
+    header = "word\tbase_lemma\tmorpheme\taffix_type\t"
     (stage02 / "derivations.tsv").write_text(
-        derivation_header
-        + "aaronita\taaron\tita\tsuffix\n"
-        + "abadanka\tabadańczyk\tka\tsuffix\n"
-        + "przebiec\tbiec\tprze\tprefix\n"
+        header
+        + "sources\n"
+        + "aaronita\taaron\tita\tsuffix\tmorphynet\n"
+        + "abadanka\tabadańczyk\tka\tsuffix\tmorphynet\n"
+        + "przebiec\tbiec\tprze\tprefix\tmorphynet\n"
         # Group 1: direct suffix + base_end -> direct suffix wins
-        + "stereotypowy\tstereotyp\towy\tsuffix\n"
-        + "stereotypowo\tstereotypowy\to\tsuffix\n"
+        + "stereotypowy\tstereotyp\towy\tsuffix\tmorphynet\n"
+        + "stereotypowo\tstereotypowy\to\tsuffix\tmorphynet\n"
         # Group 2: direct prefix + suffix -> prefix_suffix table
-        + "bezczynność\tczynność\tbez\tprefix\n"
-        + "bezczynność\tbezczynny\tość\tsuffix\n"
+        + "bezczynność\tczynność\tbez\tprefix\tmorphynet\n"
+        + "bezczynność\tbezczynny\tość\tsuffix\tmorphynet\n"
         # Group 3: 2 direct suffixes -> deferred/several_cuts.tsv
-        + "barwnik\tbarwa\tnik\tsuffix\n"
-        + "barwnik\tbarwny\tik\tsuffix\n"
+        + "barwnik\tbarwa\tnik\tsuffix\tmorphynet\n"
+        + "barwnik\tbarwny\tik\tsuffix\tmorphynet\n"
         # Group 4: 0 direct + >=2 base_end -> linguistic/ambiguous_cuts
-        + "decha\tdeska\tcha\tsuffix\n"
-        + "deseczka\tdeska\teczka\tsuffix\n"
+        + "decha\tdeska\tcha\tsuffix\tmorphynet\n"
+        + "deseczka\tdeska\teczka\tsuffix\tmorphynet\n"
         # Group 5: 2 direct prefixes -> linguistic/ambiguous_cuts
-        + "podrobić\tdrobić\tpo\tprefix\n"
-        + "podrobić\trobić\tpod\tprefix\n",
+        + "podrobić\tdrobić\tpo\tprefix\tmorphynet\n"
+        + "podrobić\trobić\tpod\tprefix\tmorphynet\n",
         encoding="utf-8",
     )
     (stage02 / "ambiguous.tsv").write_text(
-        derivation_header + "abdykowanie\tabdykować\tanie\tsuffix\n",
+        header
+        + "derivation_sources\n"
+        + "abdykowanie\tabdykować\tanie\tsuffix\tmorphynet\n",
         encoding="utf-8",
     )
 

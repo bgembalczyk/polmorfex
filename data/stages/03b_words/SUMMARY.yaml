@@ -8,10 +8,10 @@ words_per_table:
   suffix_segmentations.tsv: 53404
   prefix_suffix_segmentations.tsv: 1519
 compounds:
-  o: 1709
-  other: 347
-stems_that_are_words: 21398
-o_combining_stems: 19
+  o: 1090
+  other: 138
+stems_that_are_words: 14111
+o_combining_stems: 24
 min_stem_length: 3
 zero_interfix: false
 tables:
@@ -27,8 +27,8 @@ tables:
       sha256: 31c33b121fabd5f49fb388b1c2c73ab8a27755d75fe7d7daf84248bc2e328436
   compounds_o:
     path: compounds_o.tsv
-    rows: 1709
-    sha256: 48a828abdaad57c30824c2078e2a49b89cf37cec46a14342fd50a97d19df00ee
+    rows: 1090
+    sha256: 3bfb82114cf13b8e74d53b2f9d79a5be4a99b2e211801232ecdf4a46e0e6dcec
     columns:
     - word
     - before
@@ -37,8 +37,8 @@ tables:
     - stems
   compounds_other:
     path: deferred/compounds_other.tsv
-    rows: 347
-    sha256: cebea97db0542346f41b56f2d688481fda55f23b349bb9211c24afb5265ee9fa
+    rows: 138
+    sha256: 19dd2c3bb77f2627236c567c0719a447ba976bf83f2691e9f8ac92130cab80eb
     columns:
     - word
     - before

@@ -19,6 +19,9 @@ projected back from child derivations:
   ``linguistic/ambiguous_cuts.tsv`` (alongside stem/prefix alternations
   in ``linguistic/alternations.tsv``).
 - Words with no cut -> ``no_cut.tsv``.
+
+A Polish WFN link names no affix of the base. An uncut base known only
+from such links goes to ``deferred/wfn_only_bases.tsv`` instead.
 """
 
 import time
@@ -55,6 +58,7 @@ from polmorfex.core.paths import (
     SUFFIX_SEGMENTATIONS_FILENAME,
 )
 from polmorfex.core.sampling import in_canary_sample, in_pair_sample
+from polmorfex.core.source_flags import SourceFlag
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -118,11 +122,22 @@ class _Pair:
     morpheme: str
     affix_type: str
     split: Split | SplitReason
+    covers_base: bool
 
 
-def _affixed_pairs(path: Path, relation: str) -> Iterator[_Pair]:
-    columns = ("word", "base_lemma", "morpheme", "affix_type")
-    for word, base, morpheme, affix_type in read_columns(path, columns):
+def _affixed_pairs(
+    path: Path, relation: str, sources_column: str
+) -> Iterator[_Pair]:
+    columns = (
+        "word",
+        "base_lemma",
+        "morpheme",
+        "affix_type",
+        sources_column,
+    )
+    for word, base, morpheme, affix_type, sources in read_columns(
+        path, columns
+    ):
         if affix_type == "suffix":
             split = split_suffix(word, base, morpheme)
         elif affix_type == "prefix":
@@ -130,7 +145,10 @@ def _affixed_pairs(path: Path, relation: str) -> Iterator[_Pair]:
         else:
             msg = f"Unsupported affix_type '{affix_type}' in {path}"
             raise ValueError(msg)
-        yield _Pair(word, base, relation, morpheme, affix_type, split)
+        covers_base = sources != SourceFlag.POLISH_WFN.source_id
+        yield _Pair(
+            word, base, relation, morpheme, affix_type, split, covers_base
+        )
 
 
 @dataclass(slots=True)
@@ -139,6 +157,7 @@ class _CutSets:
     direct_prefix: defaultdict[str, set[int]]
     direct_suffix: defaultdict[str, set[int]]
     base_end: defaultdict[str, set[int]]
+    wfn_bases: set[str]
 
 
 @dataclass(slots=True)
@@ -253,7 +272,10 @@ def _sort_words(
 def _record_cuts(pair: _Pair, split: Split, cut_sets: _CutSets) -> None:
     word_cut, base_cut = split
     cut_sets.all_words.add(pair.word)
-    cut_sets.all_words.add(pair.base)
+    if pair.covers_base:
+        cut_sets.all_words.add(pair.base)
+    else:
+        cut_sets.wfn_bases.add(pair.base)
     if 0 < word_cut < len(pair.word):
         if pair.affix_type == "prefix":
             cut_sets.direct_prefix[pair.word].add(word_cut)
@@ -275,13 +297,18 @@ def _collect_cuts(
         direct_prefix=defaultdict(set),
         direct_suffix=defaultdict(set),
         base_end=defaultdict(set),
+        wfn_bases=set(),
     )
     sources = (
         _affixed_pairs(
-            opts.word_relations_dir / DERIVATIONS_FILENAME, "derivation"
+            opts.word_relations_dir / DERIVATIONS_FILENAME,
+            "derivation",
+            "sources",
         ),
         _affixed_pairs(
-            opts.word_relations_dir / AMBIGUOUS_FILENAME, "ambiguous"
+            opts.word_relations_dir / AMBIGUOUS_FILENAME,
+            "ambiguous",
+            "derivation_sources",
         ),
     )
     for pairs in sources:
@@ -359,6 +386,13 @@ def segment_derivations(
         _AMBIGUOUS_CUT_COLUMNS,
         sorted_out.ambiguous,
     )
+    wfn_bases = sorted(cut_sets.wfn_bases - cut_sets.all_words)
+    wfn_bases_summary = write_tsv_summary(
+        out,
+        out / "deferred" / "wfn_only_bases.tsv",
+        ["word"],
+        wfn_bases,
+    )
     uncut_summary = write_tsv_summary(
         out, out / NO_CUT_FILENAME, ["word"], sorted_out.uncut
     )
@@ -393,6 +427,7 @@ def segment_derivations(
         },
         "words_with_several_cuts": len(sorted_out.several),
         "words_with_no_cut": len(sorted_out.uncut),
+        "wfn_only_bases": len(wfn_bases),
         "tables": {
             "prefix_segmentations": tables["prefix"].summary(out),
             "suffix_segmentations": tables["suffix"].summary(out),
@@ -403,6 +438,7 @@ def segment_derivations(
             "ambiguous_cuts": ambiguous_summary,
             "several_cuts": several_summary,
             "no_cut": uncut_summary,
+            "wfn_only_bases": wfn_bases_summary,
             **morph_summaries,
             "interfixes": interfixes_summary,
         },

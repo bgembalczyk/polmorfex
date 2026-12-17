@@ -63,6 +63,8 @@ wstecz aktywne wyniki poprzedników.
   [`interfixes.tsv`](data/stages/03a_segmentations/interfixes.tsv)) oraz
   [`SUMMARY.yaml`](data/stages/03a_segmentations/SUMMARY.yaml). Cięcia
   wielokrotne trafiają do [`deferred/several_cuts.tsv`](data/stages/03a_segmentations/deferred/several_cuts.tsv),
+  niecięte słowa bazowe znane tylko z Polish WFN do
+  [`deferred/wfn_only_bases.tsv`](data/stages/03a_segmentations/deferred/wfn_only_bases.tsv),
   a oboczności i niejednoznaczne cięcia do `linguistic/`.
 - **03b — złożenia (`data/stages/03b_words/`)** (`detect-compounds`, alias `stage03b`):
   lista słów z etapu 03a oraz złożenia z interfiksami zgodne z granicami

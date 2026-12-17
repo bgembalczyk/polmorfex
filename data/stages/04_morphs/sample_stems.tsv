@@ -16,6 +16,7 @@ aerozolowość	1	1	1	0	0	0	0	0	0	0	1	N:1	12.00	0	0	1	-	aerozolowość
 aglomeracyjność	1	1	1	0	0	0	0	0	0	0	1	N:1	15.00	0	0	1	-	aglomeracyjność
 agrarn	12	1	12	0	0	0	0	0	0	0	12	J:12	7.83	2	2	0	-	agrarn+ej,agrarn+ego,agrarn+a,agrarn+e,agrarn+i
 akerman	12	1	12	0	0	0	0	0	0	0	12	proper:12	9.00	0	0	1	-	akerman,akerman+a,akerman+u,akerman+y,akerman+em
+akrobat	30	3	29	0	0	0	1	0	0	3	17	N:17,J:12,R:1	10.73	1	1	0	-	akrobat+yczn+e,akrobat+a,akrobat+o,akrobat+y,akrobat+ą
 akt	39	8	36	3	3	0	0	0	0	6	21	N:25,J:12,R:1	6.97	9	118	1	-	akt,akt+u,akt+y,akt+ów,akt+em
 akustooptyczność	1	1	1	0	0	0	0	0	0	0	1	N:1	16.00	0	0	1	-	akustooptyczność
 akwarelowość	1	1	1	0	0	0	0	0	0	0	1	N:1	12.00	0	0	1	-	akwarelowość
@@ -173,7 +174,7 @@ burżuj	38	5	38	0	0	0	0	0	0	4	20	N:26,J:12	9.47	1	2	1	-	burżuj,burżuj+u,burżu
 butkiewicz	11	1	11	0	0	0	0	0	0	0	11	proper:11	12.00	0	0	1	-	butkiewicz,butkiewicz+a,butkiewicz+e,butkiewicz+u,butkiewicz+em
 bućk	8	2	8	0	0	0	0	0	0	0	7	proper:8	5.38	0	0	0	-	bućk,bućk+i,bućk+o,bućk+ą,bućk+ę
 bzdurn	4	2	4	0	0	0	0	0	1	1	3	R:3,N:1	9.50	0	0	0	-	bzdurn+ie,bzdurn+iej,bzdurn+ość,naj+bzdurn+iej
-bór	5	5	4	1	0	0	0	0	4	0	1	N:5	4.40	4	63	1	-	wy+bór,bór,po+bór,z+bór,za+bór
+bór	4	4	4	0	0	0	0	0	4	0	1	N:4	4.75	3	59	1	-	wy+bór,po+bór,z+bór,za+bór
 bęś	1	1	1	0	0	0	0	0	0	0	1	N:1	3.00	0	0	1	-	bęś
 bławatkowość	1	1	1	0	0	0	0	0	0	0	1	N:1	12.00	0	0	1	-	bławatkowość
 błazen	13	4	12	1	0	0	0	0	0	3	10	N:13	9.15	2	2	1	-	błazen,błazen+ad+ę,błazen+ad,błazen+ek,błazen+ad+a
@@ -192,7 +193,6 @@ cenzusowiec	1	1	1	0	0	0	0	0	0	0	1	N:1	11.00	0	0	1	-	cenzusowiec
 ceprzysk	9	1	9	0	0	0	0	0	0	0	9	N:9	9.78	0	0	0	-	ceprzysk,ceprzysk+a,ceprzysk+o,ceprzysk+u,ceprzysk+om
 cetnarsk	6	2	6	0	0	0	0	0	0	0	6	proper:6	10.33	0	0	0	-	cetnarsk+a,cetnarsk+i,cetnarsk+ą,cetnarsk+iej,cetnarsk+iego
 cewków	1	1	1	0	0	0	0	0	0	0	1	proper:1	6.00	0	0	1	-	cewków
-cha	1	1	0	1	0	0	0	0	0	0	0	-	3.00	1	3	1	suffix	cha
 chargotliw	13	1	12	0	0	0	1	0	0	1	12	J:12,R:1	11.85	0	0	0	-	chargotliw+a,chargotliw+e,chargotliw+i,chargotliw+o,chargotliw+y
 chartumskość	1	1	1	0	0	0	0	0	0	0	1	N:1	12.00	0	0	1	-	chartumskość
 chat	102	8	101	1	0	0	0	0	2	4	37	V:47,N:35,J:11,proper:9	9.11	7	15	1	-	chat+a,chat+k+a,chat+k+i,chat,chat+ą
@@ -987,7 +987,7 @@ mechanoskopijn	12	1	12	0	0	0	0	0	0	0	12	J:12	15.83	0	0	0	-	mechanoskopijn+a,mech
 medyczk	8	1	8	0	0	0	0	0	0	0	8	N:8	8.62	0	0	0	-	medyczk+a,medyczk+i,medyczk+o,medyczk+ą,medyczk+ę
 melchior	16	5	12	4	0	0	0	0	0	4	12	N:13,proper:2,J:1	10.25	1	1	1	-	melchior+a,melchior,melchior+u,melchior+y,melchior+ek
 melioracyjność	2	2	2	0	0	0	0	0	1	0	1	N:2	15.00	0	0	1	-	melioracyjność,po+melioracyjność
-mer	32	6	29	3	3	0	0	0	0	3	23	J:14,N:13,proper:5	7.09	3	4	1	-	mer,mer+a,mer+o,mer+u,mer+y
+mer	30	4	29	1	1	0	0	0	0	2	23	J:13,N:12,proper:5	6.87	3	4	1	-	mer,mer+a,mer+o,mer+u,mer+y
 merkantylizm	10	1	10	0	0	0	0	0	1	0	10	N:10	16.90	0	0	1	-	neo+merkantylizm,neo+merkantylizm+u,neo+merkantylizm+y,neo+merkantylizm+em,neo+merkantylizm+ie
 merkaptyd	10	1	10	0	0	0	0	0	0	0	10	N:10	11.00	0	0	1	-	merkaptyd,merkaptyd+u,merkaptyd+y,merkaptyd+em,merkaptyd+om
 merowskość	1	1	1	0	0	0	0	0	0	0	1	N:1	10.00	0	0	1	-	merowskość
@@ -2112,7 +2112,7 @@ proćwin	10	1	10	0	0	0	0	0	0	0	10	proper:10	8.90	0	0	1	-	proćwin,proćwin+a,pro
 prusic	5	1	5	0	0	0	0	0	0	0	5	proper:5	7.80	0	0	0	-	prusic,prusic+e,prusic+om,prusic+ach,prusic+ami
 prymityw	74	5	74	0	0	0	0	0	1	4	33	N:40,J:34	13.54	11	18	1	-	prymityw+n+ych,prymityw+y,prymityw+n+e,prymityw+n+i,prymityw+n+ą
 pryszczark	4	1	4	0	0	0	0	0	0	0	4	N:4	11.00	0	0	0	-	pryszczark+a,pryszczark+o,pryszczark+ą,pryszczark+ę
-prysznic	91	3	91	0	71	0	0	0	2	1	45	V:71,J:11,N:9	15.95	2	15	1	-	prysznic,prysznic+em,prysznic+a,prysznic+e,prysznic+u
+prysznic	20	2	20	0	0	0	0	0	0	1	18	J:11,N:9	10.90	2	15	1	-	prysznic,prysznic+em,prysznic+a,prysznic+e,prysznic+u
 przebadyw	70	1	70	0	0	0	0	0	1	0	26	V:70	14.37	0	0	0	-	przebadyw+ać,przebadyw+ał,przebadyw+ań,przebadyw+ali,przebadyw+ana
 przechodz	77	1	77	0	0	0	0	0	2	0	33	V:77	16.12	0	0	0	-	po+przechodz+i,po+przechodz+ą,po+przechodz+ę,po+przechodz+eń,po+przechodz+ić
 przecinacz	19	2	19	0	0	0	0	0	0	1	15	N:19	12.11	0	0	1	-	przecinacz,przecinacz+a,przecinacz+e,przecinacz+u,przecinacz+y
@@ -2377,7 +2377,7 @@ soplicow	1	1	1	0	0	0	0	0	0	0	1	-	9.00	1	1	0	-	soplicow+a
 sosnóweck	12	1	12	0	0	0	0	0	0	0	12	J:12	11.17	0	0	0	-	sosnóweck+a,sosnóweck+i,sosnóweck+o,sosnóweck+u,sosnóweck+ą
 sotyjskość	1	1	1	0	0	0	0	0	0	0	1	N:1	10.00	0	0	1	-	sotyjskość
 sowiźrał	10	1	10	0	0	0	0	0	0	0	10	proper:10	10.10	0	0	1	-	sowiźrał,sowiźrał+a,sowiźrał+y,sowiźrał+em,sowiźrał+om
-sp	565	18	560	5	0	0	0	0	14	1	73	V:525,N:36,proper:4	9.59	25	157	1	-	sp+ać,sp,wy+sp+ie,wy+sp+y,sp+ała
+sp	564	17	560	4	0	0	0	0	14	1	73	V:525,N:36,proper:3	9.61	24	137	1	-	sp+ać,wy+sp+ie,wy+sp+y,sp+ała,wy+sp+ach
 spadkowicz	10	1	10	0	0	0	0	0	0	0	10	N:10	11.80	0	0	1	-	spadkowicz,spadkowicz+a,spadkowicz+e,spadkowicz+u,spadkowicz+em
 spasł	9	1	9	0	0	0	0	0	0	0	9	J:9	7.11	0	0	0	-	spasł+e,spasł+y,spasł+ą,spasł+ej,spasł+ym
 spaśn	12	1	12	0	0	0	0	0	0	0	12	J:12	6.83	0	0	0	-	spaśn+a,spaśn+e,spaśn+i,spaśn+o,spaśn+y
@@ -2464,7 +2464,7 @@ szaraban	11	1	11	0	0	0	0	0	0	0	11	N:11	9.82	0	0	1	-	szaraban,szaraban+a,szaraban
 szarsz	10	1	10	0	0	0	0	0	0	0	10	N:10	7.40	0	0	0	-	szarsz,szarsz+a,szarsz+e,szarsz+o,szarsz+y
 szarż	70	3	70	0	0	0	0	0	1	1	32	V:48,J:12,N:10	10.90	3	3	0	-	szarż+e,szarż+y,szarż+ow+ał,szarż,szarż+a
 szaszłykowość	1	1	1	0	0	0	0	0	0	0	1	N:1	13.00	0	0	1	-	szaszłykowość
-szatr	10	3	9	1	0	0	0	0	0	0	7	N:10	6.00	0	0	1	-	szatr,szatr+a,szatr+o,szatr+u,szatr+y
+szatr	9	2	9	0	0	0	0	0	0	0	7	N:9	6.11	0	0	1	-	szatr+a,szatr+o,szatr+u,szatr+y,szatr+ą
 szczepanik	11	1	11	0	0	0	0	0	0	0	11	proper:11	12.09	1	2	1	-	szczepanik,szczepanik+a,szczepanik+i,szczepanik+u,szczepanik+om
 szczodrzeniec	1	1	1	0	0	0	0	0	0	0	1	N:1	13.00	0	0	1	-	szczodrzeniec
 szczotkark	8	1	8	0	0	0	0	0	0	0	8	N:8	11.62	0	0	0	-	szczotkark+a,szczotkark+i,szczotkark+o,szczotkark+ą,szczotkark+ę
@@ -2518,7 +2518,7 @@ tantuńsk	12	1	12	0	0	0	0	0	0	0	12	J:12	10.17	0	0	0	-	tantuńsk+a,tantuńsk+i,ta
 tarantul	10	1	10	0	0	0	0	0	0	0	10	N:10	9.40	1	4	0	-	tarantul+a,tarantul,tarantul+e,tarantul+i,tarantul+o
 tarasowatość	1	1	1	0	0	0	0	0	0	0	1	N:1	12.00	0	0	1	-	tarasowatość
 targowiczank	8	1	8	0	0	0	0	0	0	0	8	N:8	13.62	0	0	0	-	targowiczank+a,targowiczank+i,targowiczank+o,targowiczank+ą,targowiczank+ę
-tarow	70	1	70	0	0	0	0	0	1	0	26	V:70	10.37	0	0	0	-	tarow+ać,tarow+ał,tarow+ań,tarow+ali,tarow+ana
+tarow	212	3	212	0	0	0	0	0	3	0	27	V:212	11.37	0	0	0	-	tarow+ać,tarow+ał,tarow+ań,s+tarow+ać,s+tarow+ał
 taśt	2	2	0	2	0	0	0	0	0	2	0	N:1	7.00	0	0	0	-	taśt+ać,taśt+anie
 technocentryzm	10	1	10	0	0	0	0	0	0	0	10	N:10	15.90	0	0	1	-	technocentryzm,technocentryzm+u,technocentryzm+y,technocentryzm+em,technocentryzm+ie
 technokratyczność	1	1	1	0	0	0	0	0	0	0	1	N:1	17.00	0	0	1	-	technokratyczność
@@ -2552,7 +2552,7 @@ tombolis	1	1	0	0	0	0	0	1	0	0	0	-	8.00	1	1	1	-	tombolis
 tomińsk	6	2	6	0	0	0	0	0	0	0	6	proper:6	9.33	0	0	0	-	tomińsk+a,tomińsk+i,tomińsk+ą,tomińsk+iej,tomińsk+iego
 tomkiewicz	11	1	11	0	0	0	0	0	0	0	11	proper:11	12.00	0	0	1	-	tomkiewicz,tomkiewicz+a,tomkiewicz+e,tomkiewicz+u,tomkiewicz+em
 topless	10	1	10	0	0	0	0	0	0	0	10	J:10,N:10,R:10	8.90	0	0	1	-	topless,topless+u,topless+y,topless+em,topless+ie
-toponim	9	1	9	0	0	0	0	0	0	0	9	N:9	8.89	0	0	1	-	toponim,toponim+u,toponim+y,toponim+em,toponim+om
+toponim	52	5	52	0	0	22	0	0	0	1	30	N:28,J:24	13.06	0	0	1	-	toponim,toponim+u,toponim+y,toponim+em,toponim+ia
 topos	10	1	10	0	0	0	0	0	0	0	10	N:10	6.90	0	0	1	-	topos,topos+u,topos+y,topos+em,topos+ie
 topólk	8	1	8	0	0	0	0	0	0	0	8	N:8	7.62	0	0	0	-	topólk+a,topólk+i,topólk+o,topólk+ą,topólk+ę
 torakochirurg	33	3	33	0	0	0	0	0	0	1	31	N:21,J:12	16.58	0	0	1	-	torakochirurg,torakochirurg+a,torakochirurg+i,torakochirurg+u,torakochirurg+ia
@@ -2560,6 +2560,7 @@ trac	827	14	826	1	0	0	0	0	11	2	56	V:815,N:8,proper:4	11.16	41	302	0	-	s+trac+ił
 tragant	9	1	9	0	0	0	0	0	0	0	9	N:9	8.89	0	0	1	-	tragant,tragant+u,tragant+y,tragant+em,tragant+om
 trajsel	1	1	1	0	0	0	0	0	0	0	1	N:1	7.00	0	0	1	-	trajsel
 trampingowość	1	1	1	0	0	0	0	0	0	0	1	N:1	13.00	0	0	1	-	trampingowość
+trampolin	11	2	10	1	0	0	0	0	0	1	10	N:10,J:1	10.64	0	0	0	-	trampolin,trampolin+a,trampolin+o,trampolin+y,trampolin+ą
 translekt	9	1	9	0	0	0	0	0	0	0	9	N:9	10.89	0	0	1	-	translekt,translekt+u,translekt+y,translekt+em,translekt+om
 trawers	90	4	89	1	0	0	0	0	1	2	45	V:69,J:11,N:10	13.34	1	1	1	-	trawers+ik,trawers,trawers+u,trawers+y,trawers+em
 tremoland	9	1	9	0	0	0	0	0	0	0	9	N:9	10.78	0	0	0	-	tremoland,tremoland+a,tremoland+o,tremoland+u,tremoland+em

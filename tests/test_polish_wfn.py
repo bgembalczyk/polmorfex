@@ -4,6 +4,10 @@ import zipfile
 from typing import TYPE_CHECKING
 
 from polmorfex.core.source_flags import SourceFlag
+from polmorfex.pipeline.derivational_segmentation import (
+    DerivationalSegmentationOptions,
+    segment_derivations,
+)
 from polmorfex.pipeline.polish_wfn import merge_polish_wfn
 from polmorfex.pipeline.relation_partition import DerivMeta
 
@@ -67,3 +71,31 @@ def test_only_known_affixes_are_added(tmp_path: Path) -> None:
         ("domisko", "dom"): "unknown_affix",
         ("niedomek", "domek"): "negation",
     }
+
+
+def test_wfn_only_base_is_not_reported_as_uncut(tmp_path: Path) -> None:
+    """A WFN link says nothing about the structure of its base."""
+    header = "word\tbase_lemma\tmorpheme\taffix_type\t"
+    (tmp_path / "derivations.tsv").write_text(
+        f"{header}sources\n"
+        "pobudynek\tbudynek\tpo\tprefix\tpolish_wfn\n"
+        "domek\tdom\tek\tsuffix\tmorphynet,polish_wfn\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "ambiguous.tsv").write_text(
+        f"{header}derivation_sources\n", encoding="utf-8"
+    )
+
+    segment_derivations(
+        DerivationalSegmentationOptions(
+            word_relations_dir=tmp_path, output_dir=tmp_path / "03a"
+        )
+    )
+
+    no_cut = (tmp_path / "03a" / "no_cut.tsv").read_text(encoding="utf-8")
+    assert no_cut.splitlines() == ["word", "dom"]
+    deferred = tmp_path / "03a" / "deferred" / "wfn_only_bases.tsv"
+    assert deferred.read_text(encoding="utf-8").splitlines() == [
+        "word",
+        "budynek",
+    ]
