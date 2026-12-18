@@ -1,0 +1,24 @@
+stage: 00b_source_words
+stats:
+  per_source:
+    8tags: 659822
+  total_records: 659822
+tables:
+  8tags/sample_words.tsv:
+    path: 8tags/sample_words.tsv
+    storage: git
+    rows: 0
+    bytes: 98
+    sha256: b3c88eb8e148989fb1d7ca6d6f1a029a61d1f74d77c8c5944ee0a17cae912370
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - token_index
+    - start
+    - end
+    - label
+    - dataset
+    - sources
