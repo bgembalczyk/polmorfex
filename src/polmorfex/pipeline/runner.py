@@ -3,7 +3,7 @@
 import time
 from dataclasses import dataclass
 from functools import partial
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 import yaml
 
@@ -25,26 +25,32 @@ from polmorfex.core.paths import (
 )
 from polmorfex.pipeline.base_lemmas import (
     BaseLemmasOptions,
+    BaseLemmasResult,
     collect_base_lemmas,
 )
 from polmorfex.pipeline.compound_detection import (
     CompoundDetectionOptions,
+    CompoundDetectionResult,
     detect_compounds,
 )
 from polmorfex.pipeline.derivational_segmentation import (
     DerivationalSegmentationOptions,
+    DerivationalSegmentationResult,
     segment_derivations,
 )
 from polmorfex.pipeline.inflectional_segmentation import (
     InflectionalSegmentationOptions,
+    InflectionalSegmentationResult,
     segment_inflections,
 )
 from polmorfex.pipeline.morph_inventory import (
     MorphInventoryOptions,
+    MorphInventoryResult,
     build_morph_inventory,
 )
 from polmorfex.pipeline.parsed_sources import (
     ParsedSourcesOptions,
+    ParsedSourcesResult,
     parse_sources,
 )
 from polmorfex.pipeline.raw_sources import (
@@ -57,10 +63,12 @@ from polmorfex.pipeline.source_words import (
 )
 from polmorfex.pipeline.word_relations import (
     WordRelationsOptions,
+    WordRelationsResult,
     build_word_relations,
 )
 from polmorfex.pipeline.words import (
     WordsOptions,
+    WordsResult,
     collect_words,
 )
 from polmorfex.sources import discover_manifests, select_manifests
@@ -147,10 +155,50 @@ class PipelineOptions:
 
 @dataclass(frozen=True, slots=True)
 class PipelineResult:
-    """Results collected from every step of a full pipeline run."""
+    """Completed stages with named access to stage results."""
 
     stages: dict[str, StageResult]
     elapsed_seconds: float
+
+    @property
+    def parsed_sources(self) -> ParsedSourcesResult:
+        """Return the result of Stage 00c."""
+        return cast("ParsedSourcesResult", self.stages["00c"])
+
+    @property
+    def words(self) -> WordsResult:
+        """Return the result of Stage 01."""
+        return cast("WordsResult", self.stages["01"])
+
+    @property
+    def word_relations(self) -> WordRelationsResult:
+        """Return the result of Stage 02."""
+        return cast("WordRelationsResult", self.stages["02"])
+
+    @property
+    def base_lemmas(self) -> BaseLemmasResult:
+        """Return the result of Stage 03a."""
+        return cast("BaseLemmasResult", self.stages["03a"])
+
+    @property
+    def derivations(self) -> DerivationalSegmentationResult:
+        """Return the result of Stage 03b."""
+        return cast("DerivationalSegmentationResult", self.stages["03b"])
+
+    @property
+    def compounds(self) -> CompoundDetectionResult:
+        """Return the result of Stage 03c."""
+        return cast("CompoundDetectionResult", self.stages["03c"])
+
+    @property
+    def inflections(self) -> InflectionalSegmentationResult:
+        """Return the result of Stage 03d."""
+        return cast("InflectionalSegmentationResult", self.stages["03d"])
+
+    @property
+    def morph_inventory(self) -> MorphInventoryResult:
+        """Return the result of Stage 04."""
+        return cast("MorphInventoryResult", self.stages["04"])
 
 
 def _stage_tasks(

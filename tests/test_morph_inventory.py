@@ -12,7 +12,6 @@ from polmorfex.pipeline import (
     build_morph_inventory,
     run_pipeline,
 )
-from polmorfex.pipeline.morph_inventory import MorphInventoryResult
 from tests.test_base_lemmas_and_relations import _create_fixture_sources
 
 if TYPE_CHECKING:
@@ -458,9 +457,9 @@ def test_run_pipeline_executes_all_steps_end_to_end(tmp_path: Path) -> None:
         stage.summary_path.is_file() for stage in result.stages.values()
     )
 
-    inventory = result.stages["04"]
-    assert isinstance(inventory, MorphInventoryResult)
-    assert inventory.word_rows > 0
+    assert result.parsed_sources.records > 0
+    assert result.morph_inventory.word_rows > 0
+    assert result.morph_inventory.summary_path.is_file()
 
 
 def test_pipeline_selected_sources_and_resume(tmp_path: Path) -> None:
