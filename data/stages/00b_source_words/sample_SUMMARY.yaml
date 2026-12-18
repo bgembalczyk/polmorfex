@@ -4,7 +4,8 @@ stats:
     8tags: 659822
     ban_pl: 886488
     ban_pl_vulgarisms: 6482
-  total_records: 1552792
+    ccpl: 801591
+  total_records: 2354383
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -59,5 +60,26 @@ tables:
     - source_field
     - line
     - text
+    - dataset
+    - sources
+  ccpl/sample_words.tsv:
+    path: ccpl/sample_words.tsv
+    storage: git
+    rows: 259
+    bytes: 133658
+    sha256: 983e799a20079d7c5833fd76d5335a41247328a0d2a9db2d41afc0f628ee9b6f
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - member
+    - sentence_id
+    - token_index
+    - preceding_ns
+    - analyses
+    - token_record
+    - parse_error
     - dataset
     - sources

@@ -705,6 +705,7 @@ _SOURCE_READERS: dict[str, Extractor] = {
     "ban_pl_vulgarisms": partial(
         _native_words, fields=("text",), table="lines"
     ),
+    "ccpl": _ccpl,
 }
 
 
