@@ -383,6 +383,27 @@ def _affix_examples(kind: str, paths: tuple[Path, ...]) -> Iterator[Entry]:
                 yield Entry(_single_word(word), affix=f"{cells[0]}:{kind}")
 
 
+def _json_values(path: Path) -> Iterator[Any]:
+    """Yield the JSON values of a file, on one line or many each."""
+    text = path.read_text(encoding="utf-8").strip()
+    decoder = json.JSONDecoder()
+    position = 0
+    while position < len(text):
+        value, position = decoder.raw_decode(text, position)
+        yield value
+        while position < len(text) and text[position].isspace():
+            position += 1
+
+
+def _slang_dictionary(paths: tuple[Path, ...]) -> Iterator[Entry]:
+    """Read the headwords; definitions and examples describe them."""
+    for entry in _json_values(paths[0]):
+        for word in _variants(entry["headword"], "/"):
+            # ``w/e`` splits into letters; a hyphen starts a suffix.
+            if len(word) > 1 and not word.startswith("-"):
+                yield Entry(word, word, qualifiers="slang")
+
+
 def _text_lines(path: Path) -> Iterator[str]:
     with path.open(encoding="utf-8") as handle:
         yield from handle
@@ -408,6 +429,7 @@ _OTHER_SOURCES: dict[
         ("suffixes.tsv",),
         partial(_affix_examples, "suffix"),
     ),
+    "ojikm_slownik": (("entries.jsonl",), _slang_dictionary),
     "ban_pl_vulgarisms": (("polish_vulgarisms.txt",), _vulgarisms),
     # The newer release first.
     "ccpl": (("CCPL_rev_2.zip", "ccpl-3.05.zip"), _ccpl),
