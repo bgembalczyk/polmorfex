@@ -5,6 +5,9 @@ import json
 import zipfile
 from typing import TYPE_CHECKING
 
+import pyarrow as pa
+import pyarrow.parquet as pq
+
 from polmorfex.core.word_readers import _OTHER_SOURCES, Entry
 
 if TYPE_CHECKING:
@@ -289,3 +292,17 @@ def test_8tags_reads_every_split(tmp_path: Path) -> None:
         '{"sentence": "trzy"}',
     )
     assert [entry.form for entry in entries] == ["raz", "dwa", "trzy"]
+
+
+def test_youth_slang_reads_headwords_and_text(tmp_path: Path) -> None:
+    """Meanings, sources and sentiment are metadata."""
+    path = tmp_path / "a.parquet"
+    row = {"słowo slangowe": "sus/ SUS", "tekst": "To sus", "źródło": "x"}
+    pq.write_table(pa.Table.from_pylist([row]), path)
+    _, reader = _OTHER_SOURCES["polish_youth_slang_classification"]
+    assert list(reader((path,))) == [
+        Entry("sus", "sus", qualifiers="slang"),
+        Entry("SUS", "SUS", qualifiers="slang"),
+        Entry("To", token=True),
+        Entry("sus", token=True),
+    ]

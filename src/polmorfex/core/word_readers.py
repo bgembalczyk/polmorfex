@@ -11,6 +11,8 @@ import zipfile
 from functools import partial
 from typing import TYPE_CHECKING, Any, NamedTuple
 
+import pyarrow.parquet as pq
+
 from polmorfex.core.readers import (
     SourceInput,
     _iter_tab_rows,
@@ -399,10 +401,14 @@ def _json_values(path: Path) -> Iterator[Any]:
 def _slang_dictionary(paths: tuple[Path, ...]) -> Iterator[Entry]:
     """Read the headwords; definitions and examples describe them."""
     for entry in _json_values(paths[0]):
-        for word in _variants(entry["headword"], "/"):
-            # ``w/e`` splits into letters; a hyphen starts a suffix.
-            if len(word) > 1 and not word.startswith("-"):
-                yield Entry(word, word, qualifiers="slang")
+        yield from _slang_headword(entry["headword"])
+
+
+def _slang_headword(headword: str) -> Iterator[Entry]:
+    for word in _variants(headword, "/"):
+        # ``w/e`` splits into letters; a hyphen starts a suffix.
+        if len(word) > 1 and not word.startswith("-"):
+            yield Entry(word, word, qualifiers="slang")
 
 
 # ``Pochodzenie ...`` tags of the UW observatory.
@@ -494,6 +500,15 @@ def _sentences(paths: tuple[Path, ...]) -> Iterator[Entry]:
             yield from _tokens(row["sentence"])
 
 
+def _youth_slang(paths: tuple[Path, ...]) -> Iterator[Entry]:
+    """Read the slang headword and the running text of each row."""
+    for path in paths:
+        table = pq.read_table(path, columns=["słowo slangowe", "tekst"])
+        for row in table.to_pylist():
+            yield from _slang_headword(row["słowo slangowe"] or "")
+            yield from _tokens(row["tekst"] or "")
+
+
 def _text_lines(path: Path) -> Iterator[str]:
     with path.open(encoding="utf-8") as handle:
         yield from handle
@@ -530,6 +545,10 @@ _OTHER_SOURCES: dict[
     "8tags": (
         ("train.jsonl", "validation.jsonl", "test.jsonl"),
         _sentences,
+    ),
+    "polish_youth_slang_classification": (
+        ("train.parquet", "validation.parquet", "test.parquet"),
+        _youth_slang,
     ),
     "ban_pl_vulgarisms": (("polish_vulgarisms.txt",), _vulgarisms),
     # The newer release first.
