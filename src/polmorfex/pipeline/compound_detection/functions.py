@@ -1,23 +1,7 @@
-"""List derivationally segmented words and find interfix compounds.
-
-A compound is a word of the form ``before (stem interfix)+ stem after``
-whose boundaries agree with Stage 03b/02 morphology:
-
-- ``before`` is empty or ends at a real Stage 03b/02 prefix boundary;
-- ``after`` is empty or starts at a real Stage 03b/02 suffix boundary;
-- no interfix starts a Stage 03b/02 suffix (e.g. ``-owiec``, ``-owaty``)
-  or immediately follows a Stage 03b/02 prefix (e.g. ``nad+użyć``);
-- a Stage 03b cut inside a chain stem is only accepted inside the final
-  stem when that stem carries the same suffix cut on its own.
-
-Results are written to two separate tables: ``compounds_o.tsv`` (only
-the ``-o-`` interfix, including Stage 03b combining stems before ``-o``)
-and ``deferred/compounds_other.tsv`` (all remaining interfixes).
-"""
+"""Functions of the ``compound_detection`` stage."""
 
 import time
 from collections import defaultdict
-from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from polmorfex.core.io import (
@@ -40,12 +24,7 @@ from polmorfex.core.morphology import (
 from polmorfex.core.paths import (
     COMPOUNDS_DIRNAME,
     COMPOUNDS_O_FILENAME,
-    DEFAULT_COMPOUNDS_DIR,
-    DEFAULT_DERIVATIONAL_SEG_DIR,
-    DEFAULT_SOURCES_DIR,
-    DEFAULT_WORD_RELATIONS_DIR,
     DERIV_RELATION_FILES,
-    DERIV_SEGMENTATION_FILES,
     NO_CUT_FILENAME,
     PREFIXES_FILENAME,
     STEMS_FILENAME,
@@ -55,64 +34,23 @@ from polmorfex.core.source_flags import format_sources, public_source_mask
 if TYPE_CHECKING:
     from pathlib import Path
 
-_PREFIX_TABLE, _SUFFIX_TABLE, _PREFIX_SUFFIX_TABLE = DERIV_SEGMENTATION_FILES
-_COMPOUND_COLUMNS = ["word", "before", "chain", "after", "stems"]
-
-
-@dataclass(frozen=True, slots=True)
-class CompoundDetectionOptions:
-    """Paths and parameters for compound detection."""
-
-    derivations_seg_dir: Path = DEFAULT_DERIVATIONAL_SEG_DIR
-    word_relations_dir: Path | None = DEFAULT_WORD_RELATIONS_DIR
-    output_dir: Path = DEFAULT_COMPOUNDS_DIR
-    sources_dir: Path = DEFAULT_SOURCES_DIR
-    sample_modulus: int = 10
-    min_stem_length: int = 3
-    zero_interfix: bool = False
-
-
-@dataclass(frozen=True, slots=True)
-class CompoundDetectionResult:
-    """Summary of a completed compound detection."""
-
-    words_path: Path
-    compounds_o_path: Path
-    compounds_other_path: Path
-    summary_path: Path
-    words: dict[str, int]
-    compounds: dict[str, int]
-    elapsed_seconds: float
-
-
-type Chain = tuple[int, int, tuple[str, ...]]  # start, end, stems+interfixes
-type _ParentRel = tuple[str, str, str]  # base_lemma, morpheme, affix_type
-
-
-@dataclass(frozen=True, slots=True)
-class _WordIndex:
-    pref_splits: dict[str, tuple[str, str]]
-    suf_splits: dict[str, tuple[str, str]]
-    known: frozenset[str]
-    parents_02: dict[str, tuple[_ParentRel, ...]]
-
-
-@dataclass(frozen=True, slots=True)
-class _Boundaries:
-    pref_ends: frozenset[int]
-    suf_starts: frozenset[int]
-    pref_cuts: frozenset[int]
-    suf_at: dict[int, frozenset[str]]
-    direct_cuts: tuple[tuple[str, int], ...]
-
-
-@dataclass(frozen=True, slots=True)
-class _ChainConfig:
-    first_stems: frozenset[str]
-    last_stems: frozenset[str]
-    continue_stems: frozenset[str]
-    interfixes: tuple[str, ...]
-    min_stem_length: int
+    from polmorfex.pipeline.compound_detection.types import Chain, ParentRel
+from polmorfex.pipeline.compound_detection._boundaries import _Boundaries
+from polmorfex.pipeline.compound_detection._boundary_acc import _BoundaryAcc
+from polmorfex.pipeline.compound_detection._chain_config import _ChainConfig
+from polmorfex.pipeline.compound_detection._word_index import _WordIndex
+from polmorfex.pipeline.compound_detection.constants import (
+    COMPOUND_COLUMNS,
+    PREFIX_SUFFIX_TABLE,
+    PREFIX_TABLE,
+    SUFFIX_TABLE,
+)
+from polmorfex.pipeline.compound_detection.options import (
+    CompoundDetectionOptions,
+)
+from polmorfex.pipeline.compound_detection.result import (
+    CompoundDetectionResult,
+)
 
 
 def find_compound_chain(
@@ -154,10 +92,10 @@ def _read_splits(path: Path) -> dict[str, tuple[str, str]]:
 
 def _load_relation_parents(
     word_relations_dir: Path | None,
-) -> dict[str, tuple[_ParentRel, ...]]:
+) -> dict[str, tuple[ParentRel, ...]]:
     if word_relations_dir is None:
         return {}
-    grouped: defaultdict[str, list[_ParentRel]] = defaultdict(list)
+    grouped: defaultdict[str, list[ParentRel]] = defaultdict(list)
     cols = ("word", "base_lemma", "morpheme", "affix_type")
     for filename in DERIV_RELATION_FILES:
         path = word_relations_dir / filename
@@ -166,14 +104,6 @@ def _load_relation_parents(
         for word, base, morpheme, affix_type in read_columns(path, cols):
             grouped[word].append((base, morpheme, affix_type))
     return {word: tuple(rels) for word, rels in grouped.items()}
-
-
-@dataclass(slots=True)
-class _BoundaryAcc:
-    pref_ends: set[int]
-    suf_starts: set[int]
-    pref_cuts: set[int]
-    suf_at: defaultdict[int, set[str]]
 
 
 def _expand_boundary_state(
@@ -396,16 +326,16 @@ def _load_splits(
 ]:
     """Read the prefix/suffix splits and count words per table."""
     seg_dir = opts.derivations_seg_dir
-    pref_splits = _read_splits(seg_dir / _PREFIX_TABLE)
-    suf_splits = _read_splits(seg_dir / _SUFFIX_TABLE)
+    pref_splits = _read_splits(seg_dir / PREFIX_TABLE)
+    suf_splits = _read_splits(seg_dir / SUFFIX_TABLE)
     per_table = {
-        _PREFIX_TABLE: len(pref_splits),
-        _SUFFIX_TABLE: len(suf_splits),
+        PREFIX_TABLE: len(pref_splits),
+        SUFFIX_TABLE: len(suf_splits),
     }
-    both_path = seg_dir / _PREFIX_SUFFIX_TABLE
+    both_path = seg_dir / PREFIX_SUFFIX_TABLE
     both_count = _read_prefix_suffix_splits(both_path, pref_splits, suf_splits)
     if both_count or both_path.is_file():
-        per_table[_PREFIX_SUFFIX_TABLE] = both_count
+        per_table[PREFIX_SUFFIX_TABLE] = both_count
     return pref_splits, suf_splits, per_table
 
 
@@ -426,7 +356,7 @@ def detect_compounds(
     words = set(pref_splits) | set(suf_splits)
     ordered = sorted(words)
     masks: defaultdict[str, int] = defaultdict(int)
-    for name in (_PREFIX_TABLE, _SUFFIX_TABLE, _PREFIX_SUFFIX_TABLE):
+    for name in (PREFIX_TABLE, SUFFIX_TABLE, PREFIX_SUFFIX_TABLE):
         for (word,), mask in read_source_masks(
             seg_dir / name, ("word",)
         ).items():
@@ -514,14 +444,14 @@ def detect_compounds(
             "compounds_o": write_tsv_summary(
                 out,
                 compounds_o_path,
-                [*_COMPOUND_COLUMNS, "sources"],
+                [*COMPOUND_COLUMNS, "sources"],
                 compounds_o,
                 TsvSampling(public_sources, opts.sample_modulus),
             ),
             "compounds_other": write_tsv_summary(
                 out,
                 compounds_other_path,
-                [*_COMPOUND_COLUMNS, "sources"],
+                [*COMPOUND_COLUMNS, "sources"],
                 compounds_other,
                 TsvSampling(public_sources, opts.sample_modulus),
             ),
