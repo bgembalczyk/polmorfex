@@ -185,13 +185,14 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
     (sources_dir / "lexical" / "wiktionary_prefixes").mkdir(parents=True)
     (
         sources_dir / "lexical" / "wiktionary_prefixes" / "prefixes.tsv"
-    ).write_text("prefix\tsources\narcy\ten\n", encoding="utf-8")
+    ).write_text("prefix\tsources\texamples\narcy\ten\t-\n", encoding="utf-8")
 
     (sources_dir / "lexical" / "wiktionary_suffixes").mkdir(parents=True)
     (
         sources_dir / "lexical" / "wiktionary_suffixes" / "suffixes.tsv"
     ).write_text(
-        "suffix\tsources\tkind\nyszcze\ten\tsuffix\n", encoding="utf-8"
+        "suffix\tsources\tkind\texamples\nyszcze\ten\tsuffix\t-\n",
+        encoding="utf-8",
     )
 
     for source_id, names, storage in (
