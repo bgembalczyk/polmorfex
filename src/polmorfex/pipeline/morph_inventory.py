@@ -15,6 +15,7 @@ from polmorfex.core.io import (
     read_columns,
     read_key_value_map,
     read_tsv_header,
+    sample_path_of,
     write_summary_yaml,
 )
 from polmorfex.core.morphology import MORPH_SEPARATOR
@@ -734,7 +735,7 @@ def _stream_word_morphs(
             stack,
             (
                 out / WORD_MORPHS_FILENAME,
-                out / f"sample_{WORD_MORPHS_FILENAME}",
+                sample_path_of(out / WORD_MORPHS_FILENAME),
             ),
             WORD_MORPHS_COLUMNS,
             public_sources=public_sources,

@@ -16,7 +16,7 @@ from operator import itemgetter
 from pathlib import Path
 from typing import TYPE_CHECKING, NamedTuple
 
-from polmorfex.core.io import SampledTsvWriter, read_column_set
+from polmorfex.core.io import SampledTsvWriter, read_column_set, sample_path_of
 from polmorfex.core.morphology import MORPH_SEPARATOR, is_word
 from polmorfex.core.parallel import parallel_map
 from polmorfex.core.sampling import in_pair_sample
@@ -184,7 +184,7 @@ def build_relations(
             path = output_dir / RELATIONS_FILENAME
             table = SampledTsvWriter(
                 stack,
-                (path, path.with_name(f"sample_{path.name}")),
+                (path, sample_path_of(path)),
                 RELATION_COLUMNS,
                 public_sources=0,
             )
@@ -225,7 +225,7 @@ def write_outside_log(output_dir: Path, outside: Outside) -> dict[str, object]:
     with ExitStack() as stack:
         table = SampledTsvWriter(
             stack,
-            (path, path.with_name(f"sample_{path.name}")),
+            (path, sample_path_of(path)),
             RELATION_COLUMNS,
             public_sources=0,
         )

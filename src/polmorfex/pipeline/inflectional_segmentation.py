@@ -57,6 +57,7 @@ from polmorfex.core.io import (
     read_key_value_map,
     read_source_masks,
     read_tsv_header,
+    sample_path_of,
     write_count_table,
     write_summary_yaml,
     write_tsv_summary,
@@ -818,7 +819,7 @@ def _open_tables(
         directory = out / subdir
         return SampledTsvWriter(
             stack,
-            (directory / name, directory / f"sample_{name}"),
+            (directory / name, sample_path_of(directory / name)),
             columns,
             public_sources=public_sources,
         )

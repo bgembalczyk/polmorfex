@@ -10,6 +10,7 @@ from polmorfex.core.io import (
     SampledTsvWriter,
     load_lemma_masks,
     prepare_output_dir,
+    sample_path_of,
     write_summary_yaml,
 )
 from polmorfex.core.paths import (
@@ -67,7 +68,7 @@ def collect_base_lemmas(
 
     summary_path = prepare_output_dir(opts.output_dir)
     data_path = opts.output_dir / LEMMAS_FILENAME
-    sample_path = opts.output_dir / f"sample_{LEMMAS_FILENAME}"
+    sample_path = sample_path_of(opts.output_dir / LEMMAS_FILENAME)
 
     per_source: Counter[str] = Counter()
     by_source_count: Counter[int] = Counter()

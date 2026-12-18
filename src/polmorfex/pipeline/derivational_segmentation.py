@@ -35,6 +35,7 @@ from polmorfex.core.io import (
     TsvSampling,
     prepare_output_dir,
     read_columns,
+    sample_path_of,
     write_count_table,
     write_summary_yaml,
     write_tsv_summary,
@@ -401,7 +402,7 @@ def segment_derivations(
         tables = {
             affix_type: SampledTsvWriter(
                 stack,
-                (out / filename, out / f"sample_{filename}"),
+                (out / filename, sample_path_of(out / filename)),
                 _COLUMNS,
                 public_sources=public_sources,
             )

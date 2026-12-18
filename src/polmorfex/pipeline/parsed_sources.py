@@ -14,6 +14,7 @@ import yaml
 from polmorfex.core.io import (
     SampledTsvWriter,
     prepare_output_dir,
+    sample_path_of,
     write_summary_yaml,
 )
 from polmorfex.core.parallel import parallel_map, worker_count
@@ -137,7 +138,7 @@ def _export(
     with ExitStack() as stack:
         table = SampledTsvWriter(
             stack,
-            (path, path.with_name(f"sample_{path.name}")),
+            (path, sample_path_of(path)),
             _COLUMNS,
             public_sources=0,
         )

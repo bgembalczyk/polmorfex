@@ -10,6 +10,7 @@ from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io import (
     SampledTsvWriter,
     TsvSampling,
+    sample_path_of,
     write_tsv_summary,
 )
 from polmorfex.core.morphology import (
@@ -920,7 +921,7 @@ class MorphCollector:
         with ExitStack() as stack:
             table = SampledTsvWriter(
                 stack,
-                (path, path.with_name(f"sample_{path.name}")),
+                (path, sample_path_of(path)),
                 columns,
                 public_sources=self.public_sources,
             )

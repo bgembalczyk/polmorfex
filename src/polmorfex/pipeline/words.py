@@ -26,6 +26,7 @@ from polmorfex.core.filters import WORD_LIST_FILTERS
 from polmorfex.core.io import (
     SampledTsvWriter,
     prepare_output_dir,
+    sample_path_of,
     write_summary_yaml,
 )
 from polmorfex.core.morphology import is_word
@@ -352,7 +353,7 @@ def collect_words(options: WordsOptions | None = None) -> WordsResult:
     )
     public = public_source_ids(opts.sources_dir)
     data_path = out / WORDS_FILENAME
-    sample_path = out / f"sample_{WORDS_FILENAME}"
+    sample_path = sample_path_of(out / WORDS_FILENAME)
 
     removed: Removed = {rule.name: [] for rule in WORD_LIST_FILTERS}
     stats: Counter[str] = Counter()
@@ -385,7 +386,7 @@ def collect_words(options: WordsOptions | None = None) -> WordsResult:
         summary, _ = _write_table(
             (
                 out / "removed" / f"{rule.name}.tsv",
-                out / "removed" / f"sample_{rule.name}.tsv",
+                sample_path_of(out / "removed" / f"{rule.name}.tsv"),
             ),
             ("word", "sources"),
             (

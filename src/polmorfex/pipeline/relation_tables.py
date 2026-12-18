@@ -10,6 +10,7 @@ from polmorfex.core.io import (
     SampledTsvWriter,
     TableInfo,
     TsvSampling,
+    sample_path_of,
     table_info,
     write_summary_yaml,
     write_tsv_summary,
@@ -102,7 +103,7 @@ def _write_inflection_files(
     with ExitStack() as stack:
         table = SampledTsvWriter(
             stack,
-            (data_path, data_path.with_name(f"sample_{data_path.name}")),
+            (data_path, sample_path_of(data_path)),
             columns,
             public_sources=sampling.public_sources,
             compact=("word", "base_lemma"),
@@ -185,7 +186,7 @@ def _write_identity_forms_table(
     with ExitStack() as stack:
         table = SampledTsvWriter(
             stack,
-            (path, path.with_name(f"sample_{path.name}")),
+            (path, sample_path_of(path)),
             columns,
             public_sources=public_sources,
             compact=("word",),

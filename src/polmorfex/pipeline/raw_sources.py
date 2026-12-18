@@ -22,6 +22,7 @@ from typing import TYPE_CHECKING, Any
 from polmorfex.core.io import (
     SampledTsvWriter,
     prepare_output_dir,
+    sample_path_of,
     write_summary_yaml,
 )
 from polmorfex.core.parallel import parallel_map, worker_count
@@ -117,7 +118,7 @@ class _Tables:
             path = self.directory / f"{name}.tsv"
             self.tables[name] = SampledTsvWriter(
                 self.stack,
-                (path, path.with_name(f"sample_{path.name}")),
+                (path, sample_path_of(path)),
                 (*columns, "dataset"),
                 public_sources=0,
             )
