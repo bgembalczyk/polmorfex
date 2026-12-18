@@ -1,5 +1,6 @@
 """Reading and writing the TSV and YAML files stages hand around."""
 
+import re
 from contextlib import ExitStack
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, TextIO
@@ -33,6 +34,7 @@ FULL_SAMPLE_LIMIT = 1000
 DEFAULT_SAMPLE_MODULUS = 100
 # Source name of rows defined by this project rather than imported.
 PROJECT_SOURCE = "polmorfex"
+_EMAIL = re.compile(r"[\w.+-]@[\w-]+\.\w")
 _COUNT_COLUMNS = ("morph", "words")
 
 
@@ -393,6 +395,9 @@ class SampledTsvWriter:
         if public is None:
             return
         line = "\t".join(public) + "\n"
+        # Open-licensed corpora quote addresses of real people.
+        if _EMAIL.search(line):
+            return
         if self.rows <= FULL_SAMPLE_LIMIT:
             self._buffer.append((line, sampled))
         else:

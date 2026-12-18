@@ -2,11 +2,13 @@
 
 import zipfile
 from collections import Counter, defaultdict
+from contextlib import ExitStack
 from typing import TYPE_CHECKING
 
 import pytest
 
 from polmorfex.core.filters import WORD_LIST_FILTERS
+from polmorfex.core.io import SampledTsvWriter
 from polmorfex.core.word_readers import Entry
 from polmorfex.pipeline.words import (
     Facts,
@@ -128,3 +130,14 @@ def test_invisible_characters_and_glued_punctuation_are_cut() -> None:
 def test_word_list_filters(word: str, rules: list[str]) -> None:
     """Junk goes; numbers with endings and leetspeak stay."""
     assert [r.name for r in WORD_LIST_FILTERS if r.matches(word)] == rules
+
+
+def test_e_mail_addresses_never_reach_a_sample(tmp_path: Path) -> None:
+    """Every stage samples through the same writer."""
+    paths = (tmp_path / "full.tsv", tmp_path / "sample.tsv")
+    with ExitStack() as stack:
+        table = SampledTsvWriter(stack, paths, ("word",), public_sources=0)
+        for word in ("kot", "a@b.pl"):
+            table.write_public((word,), [word], sampled=True)
+    assert paths[0].read_text().splitlines()[1:] == ["kot", "a@b.pl"]
+    assert paths[1].read_text().splitlines()[1:] == ["kot"]
