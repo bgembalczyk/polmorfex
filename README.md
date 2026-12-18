@@ -61,6 +61,15 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   (`only_in_source`). Etapy 02–04 korzystają wyłącznie z lematów 6 źródeł
   lematów, więc pozostałe źródła ich nie zmieniają.
 
+  Z listy usuwane są (z zapisem w `removed/`) adresy, e-maile i wzmianki
+  `@konto`, kody i identyfikatory (`tl-wn322g`, `top10`), liczby z
+  jednostką (`200m`), liczby rzymskie, człony z łącznikiem na brzegu
+  (`krwio-`), wpisy wielowyrazowe oraz znaki spoza alfabetu łacińskiego.
+  Zostają liczby z końcówką (`10-latek`, `5ty`) i leetspeak (`p0lski`).
+  Kody, adresy, liczby z jednostką i liczby rzymskie nie są usuwane, gdy
+  podaje je słownik. Logi adresów i kodów mogą zawierać dane osobowe, więc
+  nie trafiają do próbek.
+
   BAN-PL wymaga hasła do archiwum: autorzy podają je w `data/README.md`
   repozytorium zbioru, a czytnik bierze je z pliku
   `data/downloads/texts/ban_pl/password.txt`. Hasło ma powstrzymywać
