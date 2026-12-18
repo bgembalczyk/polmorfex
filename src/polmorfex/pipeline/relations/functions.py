@@ -1,9 +1,4 @@
-"""Relations between the words of Stage 01, one row per pair and kind.
-
-Workers gather ``(word, other, relation)`` per input and spill them
-into buckets by word; each bucket is merged and sorted on its own. The
-tables that later stages read are built apart from this one.
-"""
+"""Functions of the ``relations`` stage."""
 
 import gc
 import heapq
@@ -14,7 +9,7 @@ from contextlib import ExitStack
 from functools import partial
 from operator import itemgetter
 from pathlib import Path
-from typing import TYPE_CHECKING, NamedTuple
+from typing import TYPE_CHECKING
 
 from polmorfex.core.io import SampledTsvWriter, read_column_set, sample_path_of
 from polmorfex.core.morphology import MORPH_SEPARATOR, is_word
@@ -28,48 +23,18 @@ from polmorfex.readers import reader_inputs
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
+    from polmorfex.pipeline.relations.types import Key, Outside
     from polmorfex.pipeline.word_relations import WordRelationsOptions
     from polmorfex.readers import Entry, EntryReader
-
-RELATIONS_FILENAME = "relations.tsv"
-RELATION_COLUMNS = ("word", "other", "relation", "sources")
-# The sources whose relations are read so far.
-RELATION_SOURCES = frozenset(
-    {
-        "morphynet",
-        "obserwatorium_uw",
-        "polish_wfn",
-        "sgjp",
-        "polimorf",
-        "nkjp1m",
-        "korba",
-        "ccpl",
-        "kaikki_enwiktionary",
-        "it_english_borrowings",
-        "kaikki_plwiktionary",
-        "klauze_dog_names",
-        "plwordnet",
-        "unisegments_metamorphosis",
-    }
+from polmorfex.pipeline.relations.constants import (
+    FLUSH_PAIRS,
+    PART_SEPARATOR,
+    RELATION_COLUMNS,
+    RELATION_SOURCES,
+    RELATIONS_FILENAME,
+    SYMMETRIC,
 )
-# Relations without a direction are stored once, in sorted order.
-_SYMMETRIC = frozenset({"family", "synonym", "antonym", "variant", "see_also"})
-_PART_SEPARATOR = "\x1e"
-_FLUSH_PAIRS = 200_000
-
-type Key = tuple[str, str, str]
-
-
-type Outside = list[tuple[tuple[str, ...], list[str] | None, bool]]
-
-
-class Relations(NamedTuple):
-    """What was written, described for the stage summary."""
-
-    table: dict[str, object]
-    stats: dict[str, object]
-    # Rows to log once the stage has cleared its ``removed`` folder.
-    outside: Outside
+from polmorfex.pipeline.relations.relations import Relations
 
 
 def _word(value: str) -> str:
@@ -96,7 +61,7 @@ def entry_relations(entry: Entry) -> Iterator[Key]:
     for raw_word, raw_other, relation in entry.links:
         word, other = _word(raw_word), _word(raw_other)
         if word and other and word != other:
-            if relation in _SYMMETRIC:
+            if relation in SYMMETRIC:
                 word, other = sorted((word, other))
             yield word, other, relation
 
@@ -117,7 +82,7 @@ def _spill(directory: Path, item: tuple[int, tuple[str, EntryReader]]) -> None:
     flushed = 0
     for entry in reader():
         keys.update(entry_relations(entry))
-        if len(keys) >= _FLUSH_PAIRS:
+        if len(keys) >= FLUSH_PAIRS:
             _dump(directory, f"{number:04}.{flushed}-{source_id}", keys)
             flushed += 1
             keys = set()
@@ -140,14 +105,14 @@ def _merge(directory: Path, public: frozenset[str], bucket: int) -> Path:
             sources = found[key]
             shown = ",".join(sorted(sources & public))
             row = "\t".join((*key, ",".join(sorted(sources))))
-            out.write(f"{row}{_PART_SEPARATOR}{shown}\n")
+            out.write(f"{row}{PART_SEPARATOR}{shown}\n")
     return part
 
 
 def _rows(part: Path) -> Iterator[list[str]]:
     with part.open(encoding="utf-8", newline="\n") as handle:
         for line in handle:
-            yield line.rstrip("\n").split(_PART_SEPARATOR)
+            yield line.rstrip("\n").split(PART_SEPARATOR)
 
 
 def build_relations(
