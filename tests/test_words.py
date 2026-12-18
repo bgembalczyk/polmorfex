@@ -4,6 +4,9 @@ import zipfile
 from collections import Counter, defaultdict
 from typing import TYPE_CHECKING
 
+import pytest
+
+from polmorfex.core.filters import WORD_LIST_FILTERS
 from polmorfex.core.word_readers import Entry
 from polmorfex.pipeline.words import (
     Facts,
@@ -15,8 +18,6 @@ from tests.test_base_lemmas_and_relations import _create_fixture_sources
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-    import pytest
 
 
 def _table(path: Path) -> dict[str, dict[str, str]]:
@@ -101,3 +102,29 @@ def test_invisible_characters_and_glued_punctuation_are_cut() -> None:
     for form in ("trzy\u00adcyfrowy", "domu)", "nie?", "rosji/\u2026"):
         _record(Entry(form), "sgjp", facts, Counter())
     assert sorted(facts) == ["domu", "nie", "rosji", "trzycyfrowy"]
+
+
+@pytest.mark.parametrize(
+    ("word", "rules"),
+    [
+        ("a@b.pl", ["url_or_email"]),
+        ("@user", ["starts_with_punctuation", "url_or_email"]),
+        ("www.x.org", ["url_or_email"]),
+        ("tl-wn322g", ["code_or_id"]),
+        ("top10", ["code_or_id"]),
+        ("200m", ["number_with_unit"]),
+        ("1700z\u0142", ["number_with_unit"]),
+        ("xxiv", ["roman_numeral"]),
+        ("krwio-", ["combining_form"]),
+        ("na pewno", ["multiword"]),
+        ("10-latek", []),
+        ("5ty", []),
+        ("p0lski", []),
+        ("j3b4ny", []),
+        ("xd", []),
+        ("bia\u0142o-czerwony", []),
+    ],
+)
+def test_word_list_filters(word: str, rules: list[str]) -> None:
+    """Junk goes; numbers with endings and leetspeak stay."""
+    assert [r.name for r in WORD_LIST_FILTERS if r.matches(word)] == rules

@@ -1,61 +1,79 @@
 stage: 01_words
 stats:
-  total_words: 5642518
-  words_listed_as_lemma: 458951
-  total_removed_unique: 639
+  total_words: 5639536
+  words_listed_as_lemma: 457390
+  total_removed_unique: 3621
   per_source:
-    8tags: 81160
-    ban_pl: 89489
+    8tags: 80667
+    ban_pl: 88768
     ban_pl_vulgarisms: 6482
-    ccpl: 45170
+    ccpl: 44503
     it_english_borrowings: 283
-    kaikki_enwiktionary: 1189644
-    kaikki_plwiktionary: 1002373
+    kaikki_enwiktionary: 1189626
+    kaikki_plwiktionary: 1001896
     klauze_dog_names: 109
-    korba: 104502
-    morphynet: 74486
-    mtg_sociolect_wojcik: 3976
-    nkjp1m: 143767
-    obserwatorium_uw: 2145
-    ojikm_korpus: 9596
-    ojikm_slownik: 445
-    polimorf: 5353832
-    polish_wfn: 261217
-    polish_youth_slang_classification: 18177
-    psychatog_mtg_slang: 2399
-    sgjp: 4935147
-    slangu_pl: 358
+    korba: 104155
+    morphynet: 74455
+    mtg_sociolect_wojcik: 3974
+    nkjp1m: 143341
+    obserwatorium_uw: 2143
+    ojikm_korpus: 9547
+    ojikm_slownik: 443
+    polimorf: 5353698
+    polish_wfn: 261084
+    polish_youth_slang_classification: 18127
+    psychatog_mtg_slang: 2395
+    sgjp: 4935013
+    slangu_pl: 353
     unisegments_metamorphosis: 295
     wiktionary_prefixes: 659
     wiktionary_suffixes: 1069
     zabawa_english_loans: 668
   only_in_source:
-    8tags: 7857
-    ban_pl: 16702
+    8tags: 7527
+    ban_pl: 16143
     ban_pl_vulgarisms: 464
-    ccpl: 3592
+    ccpl: 3043
     it_english_borrowings: 109
-    kaikki_enwiktionary: 66450
-    kaikki_plwiktionary: 129123
+    kaikki_enwiktionary: 66443
+    kaikki_plwiktionary: 128664
     klauze_dog_names: 55
-    korba: 19119
-    morphynet: 826
+    korba: 18809
+    morphynet: 798
     mtg_sociolect_wojcik: 594
-    nkjp1m: 9075
-    obserwatorium_uw: 1225
-    ojikm_korpus: 1114
-    ojikm_slownik: 77
+    nkjp1m: 8766
+    obserwatorium_uw: 1223
+    ojikm_korpus: 1088
+    ojikm_slownik: 76
     polimorf: 361696
-    polish_wfn: 503
-    polish_youth_slang_classification: 2532
-    psychatog_mtg_slang: 166
+    polish_wfn: 502
+    polish_youth_slang_classification: 2517
+    psychatog_mtg_slang: 164
     sgjp: 1373
-    slangu_pl: 26
+    slangu_pl: 23
     unisegments_metamorphosis: 3
     wiktionary_prefixes: 15
     wiktionary_suffixes: 23
     zabawa_english_loans: 253
 tables:
+  removed/sample_code_or_id.tsv:
+    path: removed/sample_code_or_id.tsv
+    storage: git
+    rows: 0
+    bytes: 13
+    sha256: 5b95893f47837c851c5e2c505634f4f18016ad46bb6c9a03f801020eee280e2f
+    columns:
+    - word
+    - sources
+  removed/sample_combining_form.tsv:
+    path: removed/sample_combining_form.tsv
+    storage: git
+    rows: 788
+    bytes: 21469
+    sha256: ed29008fd457eac20091ddc8069d38053242d9df533742430ab0f46301d70d37
+    columns:
+    - word
+    - sources
   removed/sample_contains_cyrillic.tsv:
     path: removed/sample_contains_cyrillic.tsv
     storage: git
@@ -74,12 +92,39 @@ tables:
     columns:
     - word
     - sources
+  removed/sample_multiword.tsv:
+    path: removed/sample_multiword.tsv
+    storage: git
+    rows: 708
+    bytes: 21692
+    sha256: 6a93aa185522c30f0ab51b8a9bdaf9ae9eb41bd3c57e4ac1a7a94a249a121b16
+    columns:
+    - word
+    - sources
+  removed/sample_number_with_unit.tsv:
+    path: removed/sample_number_with_unit.tsv
+    storage: git
+    rows: 96
+    bytes: 961
+    sha256: c5406c886bba712b4c5be1b5cf919fd3d3c34517d208f1979e88495756f74361
+    columns:
+    - word
+    - sources
+  removed/sample_roman_numeral.tsv:
+    path: removed/sample_roman_numeral.tsv
+    storage: git
+    rows: 113
+    bytes: 1534
+    sha256: 6ea3038791cfdbfdebe7a291a1255eabd55dc7d411d4c06c9c444ff4097bf581
+    columns:
+    - word
+    - sources
   removed/sample_starts_with_punctuation.tsv:
     path: removed/sample_starts_with_punctuation.tsv
     storage: git
-    rows: 496
-    bytes: 13907
-    sha256: a596206acd9bd88556599c01e7c6b11cd3d2e585ff7e8c4a2fc79cb03284ed0b
+    rows: 487
+    bytes: 13554
+    sha256: 279918747ef15affb144d180bc4d1c4dff63417b4942d485466f41ed1d54ca7a
     columns:
     - word
     - sources
@@ -89,6 +134,15 @@ tables:
     rows: 6
     bytes: 101
     sha256: 51dacbc938593bf074dae9734446cdaf5b5cbd8b78b8cde09c60d7db52ab27df
+    columns:
+    - word
+    - sources
+  removed/sample_url_or_email.tsv:
+    path: removed/sample_url_or_email.tsv
+    storage: git
+    rows: 0
+    bytes: 13
+    sha256: 5b95893f47837c851c5e2c505634f4f18016ad46bb6c9a03f801020eee280e2f
     columns:
     - word
     - sources

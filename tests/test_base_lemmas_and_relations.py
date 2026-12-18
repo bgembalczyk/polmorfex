@@ -104,7 +104,7 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
             ["dom", ",", "123", "słowo", "10", "dom", "(c)maciek"],
         ),
         ("dev", ["chciałabym", "że", "że"], ["chcieć", "+ż", "że"]),
-        ("test", ["tylko_forma"], ["tylko_lemat"]),
+        ("test", ["tylkoforma"], ["tylkolemat"]),
     ):
         (
             downloads_dir / "lexical" / "nkjp1m" / f"nkjp1m_{split}.jsonl"
@@ -298,7 +298,7 @@ def test_stage03a_collects_only_base_lemmas_of_the_word_list(
         "Dom",
         "Domek",
         "ekstry",
-        "tylko_forma",
+        "tylkoforma",
         ",",
         "123",
         "*kъrčь",
@@ -339,7 +339,7 @@ def test_stage03a_collects_only_base_lemmas_of_the_word_list(
     assert rows["dom"][1:] == ["1", "0", "1", "0", "1", "0", "3"]
     assert rows["domek"][1:] == ["1", "0", "0", "0", "0", "0", "1"]
     assert rows["ekstra"][1:] == ["0", "0", "0", "1", "0", "0", "1"]
-    assert rows["tylko_lemat"][1:] == ["0", "0", "0", "0", "1", "0", "1"]
+    assert rows["tylkolemat"][1:] == ["0", "0", "0", "0", "1", "0", "1"]
     assert rows["azali"][1:] == ["0", "0", "0", "0", "0", "1", "1"]
     assert "pominąć" not in rows
 

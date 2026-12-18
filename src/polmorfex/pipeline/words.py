@@ -21,7 +21,7 @@ from pathlib import Path
 from sys import intern
 from typing import TYPE_CHECKING
 
-from polmorfex.core.filters import STANDARD_FILTERS
+from polmorfex.core.filters import WORD_LIST_FILTERS
 from polmorfex.core.io import (
     SampledTsvWriter,
     prepare_output_dir,
@@ -54,6 +54,18 @@ _GLUED = '?!…:;,)]}/("'
 # Words a worker holds before writing them out; bounds its memory, or
 # the workers together swap.
 _FLUSH_WORDS = 200_000
+# A word one of these lists is spared by some filters.
+_DICTIONARIES = frozenset(
+    {
+        "sgjp",
+        "polimorf",
+        "polish_wfn",
+        "morphynet",
+        "unisegments_metamorphosis",
+        "kaikki_plwiktionary",
+        "kaikki_enwiktionary",
+    }
+)
 # Set-valued columns, in table order.
 _SET_COLUMNS = (
     "sources",
@@ -238,7 +250,7 @@ def _merge_bucket(
             freq[word][source] += count
         path.unlink()
 
-    removed: Removed = {rule.name: [] for rule in STANDARD_FILTERS}
+    removed: Removed = {rule.name: [] for rule in WORD_LIST_FILTERS}
     stats: Counter[str] = Counter()
     part = directory / f"{bucket:02}.tsv"
     with part.open("w", encoding="utf-8", newline="\n") as out:
@@ -258,12 +270,17 @@ def _merge_bucket(
                 if found
                 else ""
             )
-            rules = [rule for rule in STANDARD_FILTERS if rule.matches(word)]
             sources = row.split("\t")[1]
+            listed = not _DICTIONARIES.isdisjoint(sources.split(","))
+            rules = [
+                rule
+                for rule in WORD_LIST_FILTERS
+                if not (listed and rule.spares_listed) and rule.matches(word)
+            ]
+            hidden = not shown or any(rule.local_only for rule in rules)
+            public_sources = "" if hidden else shown.split("\t")[1]
             for rule in rules:
-                removed[rule.name].append(
-                    (word, sources, shown.split("\t")[1] if shown else "")
-                )
+                removed[rule.name].append((word, sources, public_sources))
             if rules:
                 continue
             names = sources.split(",")
@@ -327,7 +344,7 @@ def collect_words(options: WordsOptions | None = None) -> WordsResult:
     data_path = out / WORDS_FILENAME
     sample_path = out / f"sample_{WORDS_FILENAME}"
 
-    removed: Removed = {rule.name: [] for rule in STANDARD_FILTERS}
+    removed: Removed = {rule.name: [] for rule in WORD_LIST_FILTERS}
     stats: Counter[str] = Counter()
     parts: list[Path] = []
     with tempfile.TemporaryDirectory(dir=out) as name:
@@ -353,7 +370,7 @@ def collect_words(options: WordsOptions | None = None) -> WordsResult:
         )
 
     rule_summaries = []
-    for rule in STANDARD_FILTERS:
+    for rule in WORD_LIST_FILTERS:
         rows = sorted(removed[rule.name])
         summary, _ = _write_table(
             (

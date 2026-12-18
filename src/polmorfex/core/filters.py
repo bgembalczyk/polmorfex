@@ -1,5 +1,6 @@
 """Named rules that exclude unwanted items."""
 
+import re
 import unicodedata
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, NamedTuple
@@ -15,6 +16,10 @@ class FilterRule:
     name: str
     description: str
     matches: Callable[[str], bool]
+    # Word list only: keep a word a dictionary has, and keep the log of
+    # removed words out of Git because it may hold personal data.
+    spares_listed: bool = False
+    local_only: bool = False
 
 
 def contains_cyrillic(item: str) -> bool:
@@ -69,6 +74,121 @@ STANDARD_FILTERS: tuple[FilterRule, ...] = (
         name="starts_with_symbol",
         description="Exclude entries starting with a Unicode symbol.",
         matches=starts_with_symbol,
+    ),
+)
+
+
+_URL = re.compile(
+    r"https?:|://|www\.|\S@\S|^@"
+    r"|\.(?:pl|com|net|org|eu|de|ru|uk|info|io|tv|biz|gov|edu)(?:[/:?]|$)"
+)
+_NUMBER = r"\d+(?:[.,]\d+)?"
+_UNITS = (
+    "mm|cm|nm|km|m|dag|kg|mg|g|t|ml|l|ha|zł|zl|gr|pln|usd|eur|mln|mld|tys|k|"
+    "kw|mw|gw|w|v|mah|ah|khz|mhz|ghz|hz|kb|mb|gb|tb|px|p|x|kmh|km/h|mph|"
+    "sek|s|min|h|godz|lat|r|%"
+)
+_NUMBER_WITH_UNIT = re.compile(
+    rf"{_NUMBER}(?:[-x]{_NUMBER})?-?(?:{_UNITS})\.?"
+)
+# A number with an ending or a second part: ``5ty``, ``10-latek``.
+_NUMBER_WORD = re.compile(
+    rf"{_NUMBER}(?:-{_NUMBER})?-?[^\W\d_]+(?:-[^\W\d_]+)*\.?"
+)
+# Leetspeak swaps a letter or two for look-alike digits.
+_LEET_DIGITS = re.compile(r"[013457]{1,2}")
+_ROMAN = re.compile(
+    r"(?=[ivxlcdm]{2})m{0,3}(?:cm|cd|d?c{0,3})"
+    r"(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3})"
+)
+
+
+def is_url_or_email(item: str) -> bool:
+    """Return True for web and e-mail addresses and ``@`` mentions."""
+    return _URL.search(item) is not None
+
+
+def is_number_with_unit(item: str) -> bool:
+    """Return True for amounts such as ``200m`` or ``1700zł``."""
+    return _NUMBER_WITH_UNIT.fullmatch(item) is not None
+
+
+def _is_leet(item: str) -> bool:
+    return (
+        "." not in item
+        and "/" not in item
+        and sum(ch.isalpha() for ch in item) >= 3  # noqa: PLR2004
+        and all(map(_LEET_DIGITS.fullmatch, re.findall(r"\d+", item)))
+        # ``top10`` ends in a number; ``pizd3`` in a letter's stand-in.
+        and re.search(r"\d\d$", item) is None
+    )
+
+
+def is_code_or_id(item: str) -> bool:
+    """Return True for model numbers, identifiers and account names.
+
+    Words with digits are kept when they read as a number with an ending
+    or as leetspeak.
+    """
+    return (
+        any(ch.isdigit() for ch in item)
+        and _NUMBER_WORD.fullmatch(item) is None
+        and not _is_leet(item)
+    )
+
+
+def is_roman_numeral(item: str) -> bool:
+    """Return True for a Roman numeral of two letters or more."""
+    return _ROMAN.fullmatch(item) is not None
+
+
+def is_combining_form(item: str) -> bool:
+    """Return True for a word part, with a hyphen where it joins."""
+    return item.startswith("-") or item.endswith("-")
+
+
+def is_multiword(item: str) -> bool:
+    """Return True if ``item`` holds more than one word."""
+    return " " in item or "_" in item
+
+
+WORD_LIST_FILTERS: tuple[FilterRule, ...] = (
+    *STANDARD_FILTERS,
+    FilterRule(
+        name="url_or_email",
+        description="Exclude web and e-mail addresses and account names.",
+        matches=is_url_or_email,
+        spares_listed=True,
+        local_only=True,
+    ),
+    FilterRule(
+        name="code_or_id",
+        description="Exclude model numbers, identifiers and account names.",
+        matches=is_code_or_id,
+        spares_listed=True,
+        local_only=True,
+    ),
+    FilterRule(
+        name="number_with_unit",
+        description="Exclude numbers glued to a unit of measure.",
+        matches=is_number_with_unit,
+        spares_listed=True,
+    ),
+    FilterRule(
+        name="roman_numeral",
+        description="Exclude Roman numerals that no dictionary lists.",
+        matches=is_roman_numeral,
+        spares_listed=True,
+    ),
+    FilterRule(
+        name="combining_form",
+        description="Exclude parts of words ending or starting in a hyphen.",
+        matches=is_combining_form,
+    ),
+    FilterRule(
+        name="multiword",
+        description="Exclude entries of more than one word.",
+        matches=is_multiword,
     ),
 )
 

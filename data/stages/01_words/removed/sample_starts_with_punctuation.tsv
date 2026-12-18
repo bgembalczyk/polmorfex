@@ -41,7 +41,6 @@ word	sources
 *sъpnǫti	morphynet
 *věditi	morphynet
 *věsiti	morphynet
-,searchweb201602_1_116_10065_117_10068_114_115_113_10084_10083_10080_10082_10081_10060_10061_10062_10056_10055_10054_10059_10099_10078_10079_426_10073_10097_10100_10096_10070_10052_10050_424_10051-10051,searchweb201603_8&btsid=21f17aa9-c43f-491c-ae42-ce16	ccpl
 -(e)m	kaikki_enwiktionary
 -(e)ś	kaikki_enwiktionary
 -(e)ście	kaikki_enwiktionary
@@ -471,7 +470,6 @@ word	sources
 -żerczy	kaikki_plwiktionary
 -żerny	kaikki_plwiktionary
 ...ewski	nkjp1m
-.pl	nkjp1m
 :-d	ccpl,nkjp1m
 :c	ccpl
 :d	ccpl,nkjp1m
@@ -482,13 +480,6 @@ word	sources
 ;d	nkjp1m
 ;ddd	nkjp1m
 ;p	nkjp1m
-@inne	ccpl
-@inne-	ccpl
-@mail	ccpl
-@miejsce	ccpl
-@osoba	ccpl
-@user	ccpl
-@www	ccpl
 [[nie]] [[wierać	morphynet
 {:szablon:zrobionya	kaikki_plwiktionary
 {:szablon:zrobionye	kaikki_plwiktionary
