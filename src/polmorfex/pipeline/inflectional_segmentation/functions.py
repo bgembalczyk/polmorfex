@@ -1,51 +1,8 @@
-"""Segment inflections and propagate derivational and compound cuts.
-
-Reads strictly backward from ``02_word_relations/inflections.tsv``,
-``02_word_relations/identity_forms.tsv``,
-``02_word_relations/{derivations,ambiguous}.tsv``,
-``03b_segmentations/{prefix,suffix}_segmentations.tsv`` and
-``03c_words/compounds_o.tsv``. Never reads ``deferred/`` or
-``linguistic/``.
-
-For each ``base_lemma`` paradigm in ``inflections.tsv``:
-- Productive inflectional prefixes (``nie+``, ``naj+``) are discovered
-  directly from paradigm pairs ``word == prefix + other_form``.
-- Productive agglutinative verb clitics (``+by``, ``+m``, ``+ś``,
-  ``+em``, ``+eś``, ``+śmy``, ``+ście``) are discovered directly from
-  ``praet``/``cond`` paradigm pairs and peeled off the inflectional
-  ending into the ``clitics`` column.
-- Active unambiguous proper-name inflections from Stage 02
-  ``proper_name_inflections.tsv`` are segmented into
-  ``proper_inflection_segmentations.tsv``.
-- The consonant-preserving base stem strips trailing Polish vowels
-  (and infinitive ``-ć`` on verb paradigms, identified purely by forms
-  extending ``lemma[:-1]`` without ``ć -> ci`` palatalization).
-- Citation forms from ``identity_forms.tsv`` whose lemma has a paradigm
-  in ``inflections.tsv`` are segmented right alongside inflected forms.
-- Forms preserving all stem consonants with pure alphabetic endings go
-  to ``inflection_segmentations.tsv`` (and, when ``base_lemma`` has
-  Stage 03b/03c cuts, to ``propagated_segmentations.tsv``).
-- Common uninflected adverbs (``pos`` containing ``R``) from
-  ``identity_forms.tsv`` matching a unique ``-y``/``-i`` adjective stem
-  with ``-ie``/``-o`` go to ``adverb_segmentations.tsv``; remaining
-  common uninflected words go to ``uninflected_words.tsv``.
-- Forms with an orthographic separator (hyphen or apostrophe) between
-  ``base_lemma`` (or ``stem``) and an alphabetic ending (e.g.
-  ``abs-em``, ``dj'ami``) are segmented into
-  ``stem + separator + ending`` right inside
-  ``inflection_segmentations.tsv``.
-- Corpus URI/URL entries (e.g. ``http://...``, ``news:...``) go to
-  ``removed/urls.tsv``.
-- Remaining forms with non-alphabetic endings (e.g. ``dwu-``,
-  ``fajerwerk''``) go to ``deferred/non_alphabetic_endings.tsv``.
-- Forms with stem alternations or stems shorter than ``min_stem_length``
-  go to ``linguistic/alternations.tsv``.
-"""
+"""Functions of the ``inflectional_segmentation`` stage."""
 
 import time
 from collections import Counter, defaultdict
 from contextlib import ExitStack
-from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 from polmorfex.core.constants import EMPTY_CELL
@@ -73,11 +30,6 @@ from polmorfex.core.morphology import (
 from polmorfex.core.paths import (
     ADVERB_SEGMENTATIONS_FILENAME,
     COMPOUNDS_O_FILENAME,
-    DEFAULT_COMPOUNDS_DIR,
-    DEFAULT_DERIVATIONAL_SEG_DIR,
-    DEFAULT_INFLECTIONAL_SEG_DIR,
-    DEFAULT_SOURCES_DIR,
-    DEFAULT_WORD_RELATIONS_DIR,
     DERIV_RELATION_FILES,
     DERIV_SEGMENTATION_FILES,
     IDENTITY_FORMS_FILENAME,
@@ -104,99 +56,38 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
     from pathlib import Path
 
-DEFAULT_MIN_PREFIX_LEMMAS = 100
-DEFAULT_MIN_STEM_LENGTH = 2
-DEFAULT_MIN_ADVERB_STEM_LENGTH = 3
-DEFAULT_SEGMENTATION_MODULUS = 1500
-DEFAULT_PROPAGATED_MODULUS = 300
-DEFAULT_ADVERB_MODULUS = 50
-DEFAULT_UNINFLECTED_MODULUS = 25
-DEFAULT_ALTERNATION_MODULUS = 500
-DEFAULT_NON_ALPHA_MODULUS = 10
-
-_MAX_PREFIX_LEN = 4
-_MAX_CLITIC_LEN = 5
-_MIN_INFINITIVE_LEN = 2
-_INFL_COLUMNS = [
-    "word",
-    "base_lemma",
-    "prefix",
-    "stem",
-    "separator",
-    "ending",
-    "clitics",
-    "morphs",
-]
-_PROP_COLUMNS = ["word", "base_lemma", "base_morphs", "morphs"]
-_ADV_COLUMNS = [
-    "word",
-    "base_adj",
-    "prefix",
-    "stem",
-    "suffix",
-    "morphs",
-    "propagated_morphs",
-]
-_UNINFLECTED_COLUMNS = ["word", "pos"]
-_ALT_COLUMNS = ["word", "base_lemma", "stem", "reason"]
-_NON_ALPHA_COLUMNS = ["word", "base_lemma", "prefix", "stem", "ending"]
-_URL_COLUMNS = ["word", "base_lemma", "sources"]
-
-
-@dataclass(frozen=True, slots=True)
-class InflectionalSegmentationOptions:
-    """Paths and thresholds for inflectional segmentation."""
-
-    word_relations_dir: Path = DEFAULT_WORD_RELATIONS_DIR
-    derivations_seg_dir: Path = DEFAULT_DERIVATIONAL_SEG_DIR
-    compounds_dir: Path = DEFAULT_COMPOUNDS_DIR
-    output_dir: Path = DEFAULT_INFLECTIONAL_SEG_DIR
-    sources_dir: Path = DEFAULT_SOURCES_DIR
-    min_prefix_lemmas: int = DEFAULT_MIN_PREFIX_LEMMAS
-    min_clitic_lemmas: int = DEFAULT_MIN_PREFIX_LEMMAS
-    min_stem_length: int = DEFAULT_MIN_STEM_LENGTH
-    min_adverb_stem_length: int = DEFAULT_MIN_ADVERB_STEM_LENGTH
-    segmentation_sample_modulus: int = DEFAULT_SEGMENTATION_MODULUS
-    proper_sample_modulus: int = DEFAULT_SEGMENTATION_MODULUS
-    propagated_sample_modulus: int = DEFAULT_PROPAGATED_MODULUS
-    adverb_sample_modulus: int = DEFAULT_ADVERB_MODULUS
-    uninflected_sample_modulus: int = DEFAULT_UNINFLECTED_MODULUS
-    alternation_sample_modulus: int = DEFAULT_ALTERNATION_MODULUS
-    non_alpha_sample_modulus: int = DEFAULT_NON_ALPHA_MODULUS
-
-
-@dataclass(frozen=True, slots=True)
-class InflectionalSegmentationResult:
-    """Summary of a completed inflectional segmentation."""
-
-    segmentations_path: Path
-    proper_segmentations_path: Path
-    propagated_path: Path
-    adverbs_path: Path
-    uninflected_path: Path
-    alternations_path: Path
-    non_alpha_path: Path
-    removed_urls_path: Path
-    summary_path: Path
-    clean_rows: int
-    proper_clean_rows: int
-    citation_rows: int
-    prefixed_rows: int
-    separated_rows: int
-    clitic_rows: int
-    zero_ending_rows: int
-    propagated_rows: int
-    adverb_rows: int
-    uninflected_rows: int
-    non_alpha_rows: int
-    removed_url_rows: int
-    linguistic: dict[str, int]
-    prefixes: dict[str, int]
-    separators: dict[str, int]
-    clitics: dict[str, int]
-    unique_stems: int
-    unique_endings: int
-    elapsed_seconds: float
+    from polmorfex.pipeline.inflectional_segmentation.types import (
+        SlotKey,
+        VerbBuckets,
+    )
+from polmorfex.pipeline.inflectional_segmentation._build_counters import (
+    _BuildCounters,
+)
+from polmorfex.pipeline.inflectional_segmentation._output_tables import (
+    _OutputTables,
+)
+from polmorfex.pipeline.inflectional_segmentation._processing_context import (
+    _ProcessingContext,
+)
+from polmorfex.pipeline.inflectional_segmentation.constants import (
+    ADV_COLUMNS,
+    ALT_COLUMNS,
+    INFL_COLUMNS,
+    MAX_CLITIC_LEN,
+    MAX_PREFIX_LEN,
+    MIN_INFINITIVE_LEN,
+    MIN_TAG_PARTS,
+    NON_ALPHA_COLUMNS,
+    PROP_COLUMNS,
+    UNINFLECTED_COLUMNS,
+    URL_COLUMNS,
+)
+from polmorfex.pipeline.inflectional_segmentation.options import (
+    InflectionalSegmentationOptions,
+)
+from polmorfex.pipeline.inflectional_segmentation.result import (
+    InflectionalSegmentationResult,
+)
 
 
 def _load_base_cuts(
@@ -241,11 +132,6 @@ def _load_active_deriv_words(word_relations_dir: Path) -> set[str]:
     return words
 
 
-_MIN_TAG_PARTS = 3
-type _SlotKey = tuple[str, str, str, str]
-type _VerbBuckets = dict[str, dict[_SlotKey, set[str]]]
-
-
 def _load_tagged_pairs(
     path: Path,
 ) -> tuple[list[tuple[str, str, int]], dict[tuple[str, str], str]]:
@@ -270,15 +156,15 @@ def _load_tagged_pairs(
 
 def _collect_verb_buckets(
     tags_by_pair: dict[tuple[str, str], str],
-) -> _VerbBuckets:
+) -> VerbBuckets:
     """Group ``praet`` and ``cond`` forms by person, number, gender."""
-    buckets: defaultdict[str, defaultdict[_SlotKey, set[str]]] = defaultdict(
+    buckets: defaultdict[str, defaultdict[SlotKey, set[str]]] = defaultdict(
         lambda: defaultdict(set)
     )
     for (word, lemma), tag_str in tags_by_pair.items():
         for tag in tag_str.split("|"):
             parts = tag.split(":")
-            if len(parts) < _MIN_TAG_PARTS or parts[0] not in {
+            if len(parts) < MIN_TAG_PARTS or parts[0] not in {
                 "praet",
                 "cond",
             }:
@@ -297,7 +183,7 @@ def _find_suffix_step(
 ) -> set[str]:
     found: set[str] = set()
     for word in forms:
-        for length in range(1, _MAX_CLITIC_LEN + 1):
+        for length in range(1, MAX_CLITIC_LEN + 1):
             if len(word) > length + 1 and word[:-length] in base_forms:
                 found.add(word[-length:])
                 break
@@ -305,7 +191,7 @@ def _find_suffix_step(
 
 
 def _discover_clitics(
-    verb_buckets: _VerbBuckets,
+    verb_buckets: VerbBuckets,
     min_lemmas: int,
 ) -> tuple[tuple[str, ...], tuple[str, ...]]:
     """Discover conditional and personal verb clitics from paradigms."""
@@ -368,7 +254,7 @@ def _match_clitic(
 def _peel_clitics(
     word: str,
     ending: str,
-    buckets: dict[_SlotKey, set[str]] | None,
+    buckets: dict[SlotKey, set[str]] | None,
     cond_clitics: tuple[str, ...],
     person_clitics: tuple[str, ...],
 ) -> tuple[str, tuple[str, ...]]:
@@ -419,7 +305,7 @@ def _discover_paradigm_prefixes(
         for word in forms:
             if word[0] == lemma[0]:
                 continue
-            for length in range(1, _MAX_PREFIX_LEN + 1):
+            for length in range(1, MAX_PREFIX_LEN + 1):
                 if len(word) > length + 1 and word[length:] in all_forms:
                     prefix_lemmas[word[:length]].add(lemma)
                     break
@@ -434,7 +320,7 @@ def _discover_paradigm_prefixes(
 
 def _is_verb_infinitive_paradigm(lemma: str, forms: set[str]) -> bool:
     """Return True if ``lemma`` ending in ``ć`` is an infinitive."""
-    if not lemma.endswith("ć") or len(lemma) < _MIN_INFINITIVE_LEN:
+    if not lemma.endswith("ć") or len(lemma) < MIN_INFINITIVE_LEN:
         return False
     stem_before_c = lemma[:-1]
     cut_index = len(stem_before_c)
@@ -540,55 +426,6 @@ def _match_deadjectival_adverb(
             if base_adj is not None:
                 return base_adj, prefix, stem, suffix
     return None
-
-
-@dataclass(slots=True)
-class _BuildCounters:
-    citation: int = 0
-    prefixed: int = 0
-    separated: int = 0
-    clitic_rows: int = 0
-    zero_ending: int = 0
-    linguistic: Counter[str] = field(default_factory=Counter)
-    prefixes: Counter[str] = field(default_factory=Counter)
-    separators: Counter[str] = field(default_factory=Counter)
-    clitics: Counter[str] = field(default_factory=Counter)
-    stems: Counter[str] = field(default_factory=Counter)
-    endings: Counter[str] = field(default_factory=Counter)
-    removed_urls: list[str] = field(default_factory=list)
-    morph_sources: defaultdict[str, dict[str, int]] = field(
-        default_factory=lambda: defaultdict(dict)
-    )
-
-    def record_morph(self, name: str, morph: str, sources: int) -> None:
-        counts: Counter[str] = getattr(self, name)
-        counts[morph] += 1
-        masks = self.morph_sources[name]
-        masks[morph] = masks.get(morph, 0) | sources
-
-
-@dataclass(slots=True)
-class _OutputTables:
-    segmentations: SampledTsvWriter
-    proper_segmentations: SampledTsvWriter
-    propagated: SampledTsvWriter
-    adverbs: SampledTsvWriter
-    uninflected: SampledTsvWriter
-    non_alpha: SampledTsvWriter
-    alternations: SampledTsvWriter
-
-
-@dataclass(slots=True)
-class _ProcessingContext:
-    stems_by_lemma: dict[str, str]
-    prefixes: tuple[str, ...]
-    cond_clitics: tuple[str, ...]
-    person_clitics: tuple[str, ...]
-    verb_buckets: _VerbBuckets
-    base_cuts: dict[str, set[int]]
-    tables: _OutputTables
-    counters: _BuildCounters
-    opts: InflectionalSegmentationOptions
 
 
 def _render_propagated(
@@ -825,17 +662,17 @@ def _open_tables(
         )
 
     return _OutputTables(
-        segmentations=table(INFLECTION_SEGMENTATIONS_FILENAME, _INFL_COLUMNS),
+        segmentations=table(INFLECTION_SEGMENTATIONS_FILENAME, INFL_COLUMNS),
         proper_segmentations=table(
-            PROPER_INFLECTION_SEGMENTATIONS_FILENAME, _INFL_COLUMNS
+            PROPER_INFLECTION_SEGMENTATIONS_FILENAME, INFL_COLUMNS
         ),
-        propagated=table(PROPAGATED_SEGMENTATIONS_FILENAME, _PROP_COLUMNS),
-        adverbs=table(ADVERB_SEGMENTATIONS_FILENAME, _ADV_COLUMNS),
-        uninflected=table(UNINFLECTED_WORDS_FILENAME, _UNINFLECTED_COLUMNS),
+        propagated=table(PROPAGATED_SEGMENTATIONS_FILENAME, PROP_COLUMNS),
+        adverbs=table(ADVERB_SEGMENTATIONS_FILENAME, ADV_COLUMNS),
+        uninflected=table(UNINFLECTED_WORDS_FILENAME, UNINFLECTED_COLUMNS),
         non_alpha=table(
-            "non_alphabetic_endings.tsv", _NON_ALPHA_COLUMNS, "deferred"
+            "non_alphabetic_endings.tsv", NON_ALPHA_COLUMNS, "deferred"
         ),
-        alternations=table("alternations.tsv", _ALT_COLUMNS, "linguistic"),
+        alternations=table("alternations.tsv", ALT_COLUMNS, "linguistic"),
     )
 
 
@@ -984,7 +821,7 @@ def segment_inflections(
     removed_urls_summary = write_tsv_summary(
         out,
         removed_urls_path,
-        _URL_COLUMNS,
+        URL_COLUMNS,
         counters.removed_urls,
         TsvSampling(
             public_sources, opts.non_alpha_sample_modulus, key_columns=2
