@@ -1,5 +1,457 @@
 # Otwarte sprawy
 
+## Globalny audyt potoku (2026-12-18)
+
+Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
+obsługę źródeł, wejścia i wyjścia, reguły morfologiczne, testy oraz narzędzia
+zewnętrzne. Dotychczasowy rejestr z 14 grudnia znajduje się niżej jako
+historia wcześniejszych prac. Zadania poniżej są uporządkowane według
+priorytetu: P0 — poprawność i spójność danych, P1 — największy potencjał
+redukcji kosztów, P2 — utrzymanie i dalsza optymalizacja.
+
+### Przebieg referencyjny
+
+```sh
+uv run polmorfex run --config pipeline.yaml --workers 16 \
+  --stages-dir /tmp/polmorfex-audit-stages
+```
+
+Konfiguracja obejmuje MorphyNet (jawne afiksy i relacje derywacyjne), SGJP
+(paradygmaty fleksyjne i tagi), UniSegments Metamorphosis (ręczne granice)
+oraz listy prefiksów i sufiksów Wiktionary. Źródła z dużą ilością tekstów
+bez adnotacji pominięto. Nie pobierano i nie rozpakowywano archiwów do
+nowych plików wejściowych. Wykorzystano wcześniej dostępne pliki SGJP.
+Stary układ cache `data/downloads/sgjp` podłączono lokalnym dowiązaniem
+`data/downloads/lexical/sgjp`. Analogicznie podłączono PoliMorf i NKJP1M.
+Wyniki przebiegu zachowano w `data/stages/focused/` (lokalny, ignorowany
+katalog), z kopii `/tmp/polmorfex-audit-stages` i zaktualizowanymi ścieżkami
+referencyjnymi w dwóch podsumowaniach. Dzięki temu stare zbiory i próbki
+pozostają dostępne do porównania. Wznowienie:
+
+```sh
+uv run polmorfex run --from-stage 03a --to-stage 04 \
+  --stages-dir data/stages/focused
+```
+
+Środowisko: Linux x86_64, Python 3.14.10, 32 logiczne CPU, 125 GiB RAM.
+16 workerów, pojedynczy przebieg ze stanem cache systemu plików zastanym
+w chwili uruchomienia. Czas ścienny z `perf_counter` każdego etapu.
+Wskazane niżej funkcje są kandydatami na wąskie gardła z analizy kodu.
+Pomiar etapów nie pozwala przypisać dokładnych procentów poszczególnym
+funkcjom ani oszacować przyspieszenia po migracji.
+
+| Etap | Czas [s] | Udział | Skala | Katalog wyjściowy |
+| --- | ---: | ---: | --- | ---: |
+| 00a | 15.85 | 6.1% | 7 521 283 rekordy | 436 MiB |
+| 00b | 22.04 | 8.5% | 7 581 787 rekordów | 842 MiB |
+| 00c | 38.78 | 15.0% | 7 577 926 rekordów | 829 MiB |
+| 01 | 23.39 | 9.1% | 4 946 533 słowa | 422 MiB |
+| 02 | 68.15 | 26.4% | 4 896 978 relacji ogólnych | 539 MiB |
+| 03a | 3.10 | 1.2% | 357 326 lematów | 9,1 MiB |
+| 03b | 0.36 | 0.1% | 56 701 aktywnych cięć | 3,4 MiB |
+| 03c | 0.56 | 0.2% | 461 złożeń `-o-`, 77 innych | 804 KiB |
+| 03d | 27.15 | 10.5% | 3 496 405 czystych + 478 941 nazw własnych | 319 MiB |
+| 04 | 56.38 | 21.8% | 4 007 278 rozkładów | 483 MiB |
+
+Łącznie **258,05 s (4 min 18 s)**, kod wyjścia 0. Zapisano około 3,8 GiB
+artefaktów. GNU `time` wykazał maksymalny RSS 3 968 636 KiB (~3,79 GiB)
+raportowanego przez GNU `time`; nie jest to pomiar jednoczesnej
+sumy RSS workerów. 04 zawiera 3 993 484 unikatowe słowa, czyli 80,73%
+słów 01, z 13 794 słowami o podwójnej analizie. 02 zawiera 4 896 978
+ogólnych relacji (4 838 974 fleksyjne i 58 004 derywacyjne).
+
+Ranking kosztów: 02 (26,4%), 04 (21,8%), 00c (15,0%), 03d (10,5%),
+01 (9,1%), 00b (8,5%), 00a (6,1%). 02 i 04 łącznie zajmują 48,3%
+czasu. Wszystkie etapy 00 kosztują 76,67 s (29,7%); likwidacja powtórnego
+odczytu źródła i zastąpienie tekstowych pośredników ma tu duży potencjał.
+03b i 03c razem zajmują mniej niż sekundę, więc optymalizacja
+algorytmu rozpoznawania złożeń ma obecnie niski priorytet.
+
+Wszystkie podsumowania zawierają tę samą listę pięciu aktywnych źródeł.
+W `03a` nie pojawiły się lematy z wyłączonych SGJP-alternatyw (PoliMorf,
+NKJP1M, Korba), a 04 ma zerową frekwencję NKJP1M. Są to potwierdzenia
+selekcji, nie pełna walidacja lingwistyczna. Wymaga ona AUD-04 i AUD-06.
+
+### Profil funkcji najwolniejszych etapów
+
+Dodatkowo użyto `cProfile` na tym samym zbiorze, w osobnych katalogach
+wyjściowych, z kodem z commita `b11a1c7`. Czasy skumulowane obejmują funkcje
+potomne, więc nie sumują się bezpośrednio. Profilowanie każdej funkcji
+powoduje zauważalny narzut, dlatego do rankingu etapów użyto przebiegu
+referencyjnego powyżej, a do identyfikacji gorących miejsc profilu.
+
+**04** — 158,15 s wall time pod profilerem (bez: 56,38 s),
+470,95 mln wywołań funkcji, raportowany czas profilu 145,98 s. Wszystkie
+9 tabel wyjściowych mają identyczne SHA-256 z przebiegiem referencyjnym.
+
+| Funkcja | Wywołania | Czas własny [s] | Skumulowany [s] |
+| --- | ---: | ---: | ---: |
+| `_stream_word_morphs` | 1 | 4,20 | 147,63 |
+| `MorphCollector.record` | 4 007 278 | 5,70 | 69,38 |
+| `_iter_inflection_stream` | 3 975 348 | 6,18 | 46,10 |
+| `BaseMorphStats.record_common` | 10 149 601 | 7,99 | 22,76 |
+| `read_columns` | 13 322 703 | 8,35 | 14,53 |
+| `_build_record_context` | 4 007 278 | 5,34 | 13,95 |
+| `_assemble_inflection_pieces` | 3 975 346 | 4,98 | 13,63 |
+| `WordRecord.as_tsv_tuple` | 4 007 278 | 3,25 | 11,37 |
+| `_iter_relation_infl_meta` | 4 520 843 | 3,08 | 10,50 |
+| `morphs_str` | 8 014 556 | 2,15 | 7,81 |
+| `types_str` | 8 014 556 | 2,03 | 7,24 |
+
+`morphs_str` i `types_str` wywołano dokładnie dwa razy na rekord,
+a `record_common` ponad 10 mln razy. 04 jest zdominowany przez agregację,
+rekonstrukcję segmentów i obsługę tekstu. To konkretne uzasadnienie dla
+AUD-14/15 i AUD-08; samo przeniesienie pętli na C++ nie rozwiąże
+powtórnych skanów i renderowania. Największy potencjalny zysk ma
+zmiana kontraktu danych i kolumnowe grupowanie gotowych segmentów.
+
+**02** — 137,79 s wall time pod profilerem (bez: 68,15 s),
+431,21 mln wywołań funkcji, 16 workerów. Profil obejmuje proces nadrzędny
+oraz oczekiwanie na pulę; wnętrze workerów wymaga osobnego profilowania.
+Wszystkie 48 zarejestrowanych tabel i próbek mają identyczne SHA-256
+z przebiegiem referencyjnym.
+
+| Funkcja | Wywołania | Czas własny [s] | Skumulowany [s] |
+| --- | ---: | ---: | ---: |
+| `build_relations` | 1 | 7,78 | 45,63 |
+| `write_relation_tables` | 1 | 0,00 | 33,06 |
+| `parallel_map` | 93 | 0,00 | 28,94 |
+| `_write_inflection_files` | 8 | 5,18 | 20,79 |
+| `ProcessPoolExecutor.shutdown` | 3 | 0,00 | 19,11 |
+| `partition_word_relations` | 1 | 5,83 | 16,73 |
+| `in_pair_sample` | 9 688 711 | 2,19 | 14,93 |
+| `_collect_inflections` | 1 | 0,00 | 14,02 |
+| `apply_filters` | 1 | 4,30 | 13,55 |
+| `in_canary_sample` | 10 126 677 | 7,09 | 13,30 |
+| `read_columns` | 9 896 848 | 5,46 | 9,82 |
+
+Ogólne relacje i przetwarzanie szczegółowych par wykonują odrębne skany.
+Znaczący koszt jest także w zapisie i deterministycznym próbkowaniu,
+filtrowaniu oraz obsłudze puli procesów. W profilu widać 41,8 mln
+wywołań `dict.get` i 35 mln `str.split`. AUD-08/11/12/16 powinny być
+priorytetem przed próbą portowania rozstrzygania relacji do języka
+natywnego. Próbkowanie ma mierzalny koszt, ale jego semantyka jest
+ważna dla powtarzalności i licencji; porównywać hash próbki po zmianach.
+
+Oba dodatkowe profile ukończono z kodem wyjścia 0. Po zachowaniu pełnego
+przebiegu w `data/stages/focused` sprawdzono 178 odcisków SHA-256 plików
+wynikowych i próbek z 10 podsumowań; wszystkie były poprawne. Testy
+regresji dla zmian runnera (`5cfcfc0`): 122 testy zaliczone, w tym
+wieloprocesowość i zgodność wyników z golden hashami.
+
+### Czy jest to rzeczywisty pipeline?
+
+| Etap | Główne wejście | Główne wyjście | Ocena reużycia |
+| --- | --- | --- | --- |
+| 00a | Manifesty, lokalne archiwa, dokumenty | Natywne tabele i metadane | Pierwszy odczyt |
+| 00b | 00a | Tabele słów z identyfikatorem rekordu | Tak, wyłącznie 00a |
+| 00c | Archiwa i pliki źródłowe | Znormalizowane `Entry` | Powtórny odczyt z pominięciem 00a i 00b |
+| 01 | 00c | `words.tsv`, odrzucone słowa | Tak, ale ponowna normalizacja |
+| 02 | 00c, 01, opcjonalnie listy afiksów | Relacje, pary, kolejki konfliktów | Tak, kilka przebiegów po 00c i 01 |
+| 03a | 01 | `lemmas.tsv` | Tak, powtórzenie `load_lemma_masks` z 02 |
+| 03b | 02 | Cięcia derywacyjne, morfy | Tak |
+| 03c | 03b, 02 | Złożenia i lista słów | Tak, ponowne indeksowanie cięć |
+| 03d | 02, 03b, 03c | Cięcia fleksyjne i propagowane | Tak, grupowanie par i ponowny odczyt metadanych |
+| 04 | 03a, 02, 03b, 03c, 03d | Rozkłady i statystyki morfów | Tak, ponowne składanie cięć oraz skan plików |
+
+Etapy 01–04 tworzą DAG z rzeczywistymi zależnościami plikowymi. Największą
+luką jest osobna ścieżka 00a → 00b i niezależna 00c, która utrzymuje drugi
+zestaw czytników źródłowych. W ramach pełnego przebiegu 00a i 00b wykonują
+pracę potrzebną do inspekcji danych, jednak żaden późniejszy etap nie
+korzysta z ich wyników. 03a jest logicznie zależny wyłącznie od 01; można go
+uruchamiać niezależnie od 02. Wszystkie późniejsze zależności należy ocenić
+pod kątem celowego ponownego odczytu (np. strumieniowy join) i rzeczywiście
+powielonych obliczeń.
+
+### P0 — poprawność, zależności i pochodzenie danych
+
+- [ ] **AUD-01 — Połączyć 00a → 00b → 00c.**
+  [`raw_sources.py`](src/polmorfex/pipeline/raw_sources.py),
+  [`source_words.py`](src/polmorfex/pipeline/source_words.py),
+  [`parsed_sources.py`](src/polmorfex/pipeline/parsed_sources.py),
+  [`readers/lexical.py`](src/polmorfex/readers/lexical.py).
+  `parse_sources` wywołuje `reader_inputs` na oryginalnych plikach.
+  Zbudować adaptery normalizujące rekordy 00b, z kluczem pochodzenia
+  `(source, file, table, row, field)`, a w przypadku informacji relacyjnych
+  zachować potrzebne pola 00a. Pilotaż na SGJP i MorphyNet, następnie pozostałe
+  źródła. Zaakceptować po zgodności z golden testami, przy braku odczytu
+  archiwum przez 00c i sprawdzalnej zgodności rekordów ze źródłem.
+- [ ] **AUD-02 — Jednoznaczna identyfikacja i unieważnianie etapów.**
+  [`runner.py`](src/polmorfex/pipeline/runner.py),
+  [`core/io/`](src/polmorfex/core/io/__init__.py).
+  `pipeline_sources` kontroluje listę ID, ale nie wersje danych, parametrów,
+  kodu i konkretnych wejść. Po przebudowie 00c z tymi samymi ID można użyć
+  starego 01 i uzyskać niespójny 02. `prepare_output_dir` usuwa podsumowanie,
+  pozostawiając stare pliki. 00b publikuje podsumowanie po każdym źródle.
+  Zapisywać manifest wykonania zawierający odciski wejść, wersję schematu,
+  parametry, stan ukończenia i hashe wyników. Publikować atomowo cały wynik,
+  blokować równoległy zapis do tego samego katalogu i sprawdzać kompletność
+  przed wznowieniem. Test przerwania i ponownego uruchomienia.
+- [ ] **AUD-03 — Ujednolicić konfigurację źródeł i ich możliwości.**
+  [`core/source_flags/`](src/polmorfex/core/source_flags/__init__.py),
+  [`readers/__init__.py`](src/polmorfex/readers/__init__.py),
+  [`source_words.py`](src/polmorfex/pipeline/source_words.py),
+  [`polish_wfn.py`](src/polmorfex/pipeline/polish_wfn.py).
+  26 identyfikatorów czytników i tylko 7 flag morfologicznych. Wybór źródła
+  do 00c/01 nie gwarantuje wykorzystania jego adnotacji w 02/04. Listy
+  Wiktionary są w 01 jako przykłady, a klasyfikacja afiksów WFN ponownie
+  czyta ich natywne TSV. Powiązać wpis rejestru źródła z manifestem,
+  możliwościami (lematy, fleksja, derywacja, granice, frekwencja), legalnością
+  próbki i adapterami. Konfiguracja powinna mieć zastosowanie także do
+  pojedynczego etapu oraz opcjonalnego `fetch`/`verify`. Użyć tego samego
+  mechanizmu selekcji i sprawdzać nieobsługiwane źródła przed wykonaniem.
+  Testy włączenia/wyłączenia każdego rodzaju danych; brak ukrytych wejść.
+- [ ] **AUD-04 — Wykorzystać bezpośrednio już oznaczone granice morfów.**
+  `UnisegmentsMetamorphosisReader.parse_entries` zapisuje `segmentation`,
+  a `words._record` agreguje ją do `segmentations`. Stage 04 składa cięcia
+  heurystycznie z relacji i wyników 03b–03d; brak jawnej ścieżki przenoszącej
+  ręczny rozkład do wyniku. Analiza formacji i inne typy relacji z Kaikki
+  oraz Słowosieci trafiają do `relations.tsv`, ale nie wszystkie do aktywnych
+  par. Zachować listę segmentów, przedziały Unicode, etykiety, źródło,
+  confidence i powiązane alternatywne analizy. Rozdzielić dane ręcznie
+  oznaczone do ewaluacji na podstawie decyzji o leakage (rodziny lematów).
+  Test porównujący konkretne ręczne segmentacje z wynikiem i raport pokrycia
+  per źródło oraz przyczyna odłożenia każdej adnotacji.
+- [ ] **AUD-05 — Ujednolicić semantykę normalizacji słowa i relacji.**
+  `words.clean_word` (czyszczenie, sufiksy), `relations._word` i
+  `word_relations._collect_pairs` (osobne `strip/lower` i weryfikacja
+  lematów) mogą różnie interpretować wejście. Zaprojektować jeden kanoniczny
+  klucz w 00c, zachować oryginalną formę i homonim, rozważyć NFC z testami
+  znaków łączących, tabulatorów, ukośników, `+` i pustych pól. Zmiany
+  pokrycia dokumentować przed zmianą golden hashy. Sprawdzić również
+  wiele lematów i UPOS w UniSegments (obecnie `UPOS.get(upos)` dla całego
+  pola z potencjalnym `|`).
+- [ ] **AUD-06 — Ochrona sortowania, kluczy i licencji na granicach etapów.**
+  `morph_inventory._iter_inflection_stream` stosuje join po dwóch
+  posortowanych strumieniach, a brak dopasowania daje `_EMPTY_INFL`.
+  Weryfikować monotoniczność, unikatowość wymaganych kluczy, przynależność
+  lematów, rekonstrukcję powierzchni z segmentów oraz liczyć brakujące
+  rekordy. `SampledTsvWriter` i publiczne maski są istotnym mechanizmem
+  projektu. Po zmianie silnika danych zachować projekcję publiczną per
+  fakt, nie tylko per słowo. Dodać test konfliktu źródła publicznego
+  i niepublicznego; próbki nie mogą zawierać metadanych niepublicznych.
+
+### P1 — wydajność i redukcja powtórzeń
+
+- [ ] **AUD-07 — Zmierzyć funkcje oraz skalowanie procesów.**
+  Bazą jest tabela czasów powyżej. W osobnym benchmarku uruchomić
+  1/4/8/16/32 workerów na niezmiennym zbiorze, co najmniej trzy razy;
+  rozdzielić zimny i ciepły cache, CPU, RSS całego drzewa procesów,
+  odczyt/zapis, liczbę plików tymczasowych i liczbę wierszy/s. Zastosować
+  `cProfile` dla sekwencyjnych faz lub `py-spy record --subprocesses`
+  dla całego drzewa. Zapisać wyniki obok użytej konfiguracji i hashy
+  danych. Mierzyć koszt deserializacji osobno od właściwej segmentacji.
+  [py-spy](https://pypi.org/project/py-spy/).
+- [ ] **AUD-08 — Zastąpić tekstowy format roboczy kolumnowym Parquet.**
+  `parsed_sources._encode/_decode` przekształca 14 pól w TSV i JSON dla
+  `links` oraz `inflection`. Każdy odczyt tworzy nowe obiekty `Entry`.
+  00b kopiuje natywne pola i pochodzenie w kolejnych wierszach. 01/02
+  wczytują wszystkie kolumny także wtedy, gdy jest potrzebny ich podzbiór.
+  PyArrow jest już zależnością projektu. Wprowadzić jawny schemat Arrow
+  z typowanymi listami/strukturami, kodem źródła i metą relacji oraz
+  podziałem na źródło/partycję. Próbki TSV generować do ludzkiego przeglądu.
+  Porównać rozmiar, zapis i odczyt `scan` tylko wymaganych kolumn;
+  zachować Unicode, kolejność i identyczną semantykę. Pilotaż SGJP.
+  [Arrow Dataset](https://arrow.apache.org/docs/python/dataset.html).
+- [ ] **AUD-09 — Zrównoleglić 00a/00b/00c i ograniczyć liczbę przejść.**
+  `raw_sources._export` rozdziela pracę po plikach, nie po porcjach dużego
+  pliku; `_export_json` odczytuje wszystkie rekordy dla ustalenia schematu
+  i ponownie dla eksportu, a niektóre źródła trzeci raz dla akapitów.
+  `source_words.export_source_words` sekwencyjnie iteruje po źródłach;
+  `_RawSource.records` buduje słownik z nagłówków dla każdego wiersza.
+  `parse_sources` jawnie wywołuje `reader_inputs(..., 1)` i tworzy zadanie
+  na źródło, dlatego w SGJP jeden proces wykonuje cały eksport.
+  Po AUD-01/AUD-08 przetestować porcje/row groups i batche bez konwersji
+  do obiektów na każdy wiersz. Kolejność deterministyczna po `(file, row)`.
+  Gzip odczytać jednokrotnie, bez obowiązkowych kopii rozpakowanych.
+- [ ] **AUD-10 — Engine SQL/kolumnowy zamiast spill/merge Stage 01.**
+  `words._record` rozbudowuje `dict[str, set[tuple]]`; `_dump` dzieli dane
+  CRC32 na koszyki, serializuje `pickle`; `_merge_bucket` wczytuje je,
+  przechowuje pełne i publiczne fakty, renderuje dwukrotnie tekst,
+  wielokrotnie go dzieli i zapisuje pośrednie TSV. `_write_table` kończy
+  jednowątkowym `heapq.merge`. Po AUD-08 prototyp `GROUP BY word, field,
+  value, source` + deduplikacja, agregacja częstotliwości, filtrowanie
+  oraz deterministyczne sortowanie w DuckDB lub Polars. Zachować publiczny
+  podzbiór i wyjątki dla słownikowych form. Kryterium: równość każdego
+  aktywnego/removed wiersza i próbki, mniej czasu i I/O w benchmarku.
+  [DuckDB](https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads),
+  [Polars](https://docs.pola.rs/user-guide/lazy/using/).
+- [ ] **AUD-11 — Jeden przepływ relacji w Stage 02.**
+  `build_relations` buduje ogólne krawędzie z `entry_relations`, a
+  `_collect_inflections` odczytuje te same dane 00c, ponawia budowę par
+  i przesyła wiele słowników z workerów. Następnie osobny odczyt MorphyNet
+  i WFN. `build_relations` odczytuje `words.tsv`, a
+  `build_word_relations` ponownie ładuje z niego maski lematów.
+  Zmaterializować typed edge facts z typem relacji, tagami i maskami
+  w 00c/01, następnie używać projekcji i agregatów do `relations.tsv`,
+  fleksji i derywacji. Uwzględnić różną semantykę relacji ogólnej i aktywnej;
+  test zgodności (m.in. grupy wielolematowe i frekwencje NKJP).
+  Uniknąć transportu milionów Pythonowych krotek w `ProcessPoolExecutor`.
+- [ ] **AUD-12 — Wspólny indeks lematów i relacji.**
+  `load_lemma_masks` uruchamia się w 02 i 03a; `partition_word_relations`
+  tworzy kolejne mapy, zbiory par i liczniki, a `relation_tables.py` sortuje
+  po partycjonowaniu. Wygenerować tabelę zaakceptowanych lematów jako
+  jeden artefakt z 01 (03a może eksportować jego widok). Wykonać joiny
+  i proste grupowania w DuckDB/Polars, zachować etap rozstrzygania
+  lingwistycznego w funkcjach Pythona. Mierzyć rozmiary pośrednich
+  danych i profil `_resolve_source_conflicts`, `_partition_derivations`,
+  `_resolve_participle_gerund_chains` przed zmianą reguł.
+- [ ] **AUD-13 — Metadane i indeksy w 03d.**
+  `segment_inflections` ładuje `pairs`, `tags_by_pair`, osobne
+  `proper_pairs`, `paradigms`, `proper_paradigms`, `verb_buckets` i
+  `stems_by_lemma` jednocześnie, po czym sortuje złączone listy par z
+  cytatami i wykonuje `_process_pair` sekwencyjnie. `identity_forms.tsv`
+  odczytuje dwa razy dla POS i pochodzenia. Grupować raz po lemacie ze
+  współdzielonymi metadanymi, rozważyć trwały indeks `(lemma, word)` i
+  operacje na partycjach lematów. Odkrywanie klityk i prefiksów wymaga
+  globalnych statystyk; po ich ustaleniu samo cięcie jest kandydatem do
+  równoległości. Zachować uporządkowaną emisję i zliczanie cytatów.
+- [ ] **AUD-14 — Przenieść gotowe, typowane segmenty z 03d do 04.**
+  `morph_inventory._load_upstream_context`, `_find_seen_deriv_in_infl`,
+  `_iter_inflection_stream` i `_upstream_digests` wykonują wielokrotne
+  skany 02/03b/03c/03d. `_assemble_inflection_pieces` rekonstruuje
+  informacje o cięciach, które częściowo wyznacza już 03d w
+  `_render_propagated` i `_write_propagated`. Przechowywać finalne
+  segmenty jako przedziały z typami i kanonicznym morfem; przenieść
+  maski, tagi i frekwencje wierszy 02 do 03d. W 04 agregować i łączyć
+  gotowe analizy (także derywacyjne bez fleksji). Sprawdzić przypadki
+  klityk, prefiksów, złożeń, końcówki zerowej i homografów. Zmniejszyć
+  liczbę skanów bez gubienia metadanych i odmiennych analiz.
+- [ ] **AUD-15 — Agregacje Stage 04 z gotowej tabeli segmentów.**
+  `MorphCollector.record` rozdziela każdą rolę na odrębne liczniki,
+  rankingi i zbiory; `_build_record_context`, `WordRecord.as_tsv_tuple`
+  i `_update_word_counters` powtarzają renderowanie `morphs_str` i
+  `types_str`. Wiele klas statystyk posiada podobne aktualizacje.
+  Wykonać eksplozję listy segmentów w Arrow/DuckDB/Polars i agregację
+  po `(morph, role)`, z sąsiednimi segmentami i rankingiem przykładów.
+  Dla reguł trudnych do wyrażenia w SQL użyć małego, typowanego jądra.
+  Najpierw porównać dokładne liczniki, unikatowe lematy, przykłady,
+  częstości i kanoniczne role z aktualnym 04. W Pythonie bez zmiany formatu
+  można już uniknąć powtórnego renderowania i wspólnych wyliczeń kontekstu.
+- [ ] **AUD-16 — Hashowanie i próbki podczas emisji.**
+  `SampledTsvWriter.summary` ponownie czyta plik pełny i próbkę dla SHA-256,
+  `_upstream_digests` 04 rehashuje 15 wejść, a 03d ponownie hashuje pary.
+  Liczyć hash z dokładnych emitowanych bajtów lub korzystać z manifestu
+  niezmiennego artefaktu, weryfikując przy imporcie/wznowieniu wg AUD-02.
+  Sprawdzić koszt hash vs I/O w profilu; zachować dokładne SHA-256 i
+  deterministyczne próbki. Dla unikatowych kluczy próbkować po stałym
+  identyfikatorze, dla wielokrotnych wierszy zachować dotychczasowy kontrakt.
+
+### P2 — SOLID, DRY, YAGNI, KISS i utrzymanie
+
+- [ ] **AUD-17 — Single Responsibility / rozdzielenie obliczeń od zapisu.**
+  `inflectional_segmentation.py` (1080 linii), `morph_stats.py` (1357),
+  `morph_inventory.py` (823) łączą logikę językową, I/O, statystyki,
+  kontrolę przepływu i raportowanie. Dataclassy opcji, `core/io` i funkcje
+  domenowe są dobrym fundamentem. Ustalić osobne odpowiedzialności
+  obliczeniowe: pozyskanie paradygmatów, odkrycie reguły, deterministyczne
+  cięcie pary, agregacja i zapis. Wyodrębniać tylko moduły z realną
+  granicą danych i testem; zachować publiczne wejścia etapów.
+- [ ] **AUD-18 — Open/Closed i Dependency Inversion w adapterach źródeł.**
+  `READERS`, `_SOURCE_READERS`, `_HEADERLESS`, flagi i dispatch formatów
+  zawierają równoległe rejestry. Dodanie źródła wymaga zmian w wielu
+  miejscach, także w `cli.py` i klasyfikacjach. Ujednolicić konfigurację
+  adapterów poprzez AUD-03. Typowany kontrakt rekordów i artefaktów ma
+  umożliwić wymianę czytnika/engine bez zmian reguł lingwistycznych.
+  LSP: test tych samych aktywnych pól dla czytników bez kompresji,
+  z kompresją oraz adaptera 00b. ISP: osobne małe typy faktu leksykalnego,
+  krawędzi i adnotacji morfów zamiast wymuszania pełnego `Entry` na każdym
+  konsumencie. Unikać hierarchii abstrakcyjnych dla jednego wdrożenia.
+- [ ] **AUD-19 — DRY w serializacji, filtrach i propagacji.**
+  `raw_sources`, `source_words`, `parsed_sources` utrzymują osobne
+  funkcje escape/JSON; `read_columns` działa na prostych TSV, bez wspólnego
+  kontraktu quoting. `words` i `relations` mają zbliżony spill/merge.
+  03b/03c/04 odczytują i interpretują podobne tabele cięć. Wspólny schemat
+  oraz engine z AUD-08/10/11/14 powinny usunąć powtarzające się ścieżki.
+  Przed konsolidacją porównać różnice w publicznych próbkach i wyjątkach
+  językowych; nie zamieniać różnych reguł w jedną na siłę.
+- [ ] **AUD-20 — KISS/YAGNI w orkiestracji i konfiguracji.**
+  `runner.py` ma osobne listy nazw, katalogów, indeksów zależności i
+  fabryk; łatwo o niespójny indeks przy nowym etapie. Zamiast kolejnych
+  ifów użyć jednej jawnej deklaracji zależności po nazwach lub niewielkiego
+  DAG z warunkami aktualności z AUD-02. CLI powiela ścieżki w licznych
+  argumentach i formatowaniu raportów; generować wspólne argumenty tam,
+  gdzie semantyka jest identyczna. Rozważyć czy nadal potrzebne są stare
+  aliasy i bezpośrednie ścieżki czytania źródeł po AUD-01; wycofywać dopiero
+  po sprawdzeniu rzeczywistych wywołań. Usunąć `src/main.py` (szablon IDE)
+  i uporządkować nieaktualne nazwy etapów w dokumentacji/wiki. Nie dodawać
+  serwera, klastra ani kolejnej warstwy ORM bez zmierzonej potrzeby.
+- [ ] **AUD-21 — Algorytm złożeń przed rozszerzeniem natywnym.**
+  `compound_detection._collect_boundaries` wykonuje przejścia po grafie
+  dla każdego słowa, a `_find_filtered_chain` dwukrotnie szuka ścieżek,
+  po `o` i innych interfiksach. Rekurencja bada podciągi i składa krotki.
+  Profilować na długich słowach i danych z rosnącą liczbą złożeń.
+  Przetestować trie/prefiksowe indeksowanie tematów albo DP z pamięcią
+  stanów zawierających potrzebny kontekst granic. Zachować rozstrzygnięcia
+  remisów, wykluczenia morfologiczne oraz bieżący wynik na golden fixtures.
+  Jeśli zysk w całym przebiegu jest mały, utrzymać czytelny Python.
+- [ ] **AUD-22 — Odtwarzalność wydajności i testy kontraktów.**
+  Istnieją golden hashe dla kompresji i liczby workerów, testy reguł
+  i restrykcyjne Ruff/mypy/hooki. Dodać invariant-based testy większych
+  zestawów, w tym dokładne zachowanie częstotliwości, spójność źródeł,
+  kluczy i rekonstrukcji słowa oraz golden fixtures dla nowych źródeł.
+  Benchmark nie powinien zależeć od całych archiwów pobieranych w CI.
+  Używać małego, deterministycznego fixture w CI i lokalnego pełnego
+  datasetu do osobnej bramki wydajności, z mierzalną tolerancją.
+
+### Gotowe rozwiązania i wybór technologii
+
+| Rozwiązanie | Właściwe zastosowanie w projekcie | Ograniczenia i decyzja |
+| --- | --- | --- |
+| [Apache Arrow / Parquet](https://arrow.apache.org/docs/python/generated/pyarrow.dataset.Dataset.html) | Typowane kolumny, listy i struktury, skan batchy, projekcja i filtrowanie, partycje 00c–04 | Pierwszy wybór formatu, PyArrow już w zależnościach. Sprawdzić stabilną kolejność i koszt konwersji tekstu. |
+| [DuckDB](https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads) | 01: DISTINCT, GROUP BY, listy/sortowanie; 02: joiny lematów i krawędzi; 04: agregacja morfów | Lokalny silnik wektorowy, równoległy, spill na dysk dla wielu operatorów; niektóre złożone agregaty nie spillują. Zmierzyć plan, RAM i zgodność semantyki. |
+| [Polars lazy](https://docs.pola.rs/user-guide/lazy/sources_sinks/) | Przetwarzanie tabel w naturalnej składni Pythona, pushdown, streaming, zapisywanie Parquet | Rust pod spodem; sprawdzić, które operacje rzeczywiście uruchamiają się streamingowo. Unikać Python UDF dla każdego wiersza. |
+| [Snakemake](https://snakemake.readthedocs.io/en/stable/executing/cli.html) | DAG etapów i źródeł, ponowne wykonanie po zmianie wejść, kodu lub parametrów | Alternatywa dla rozwoju własnego runnera i cache; ocenić jeden prototyp przed migracją. Koszt dodatkowej zależności i konwencji. |
+| [Dask DataFrame](https://docs.dask.org/en/latest/dataframe-best-practices.html) | Większe zbiory partycjonowane lub wiele maszyn | Shuffle i zarządzanie partycjami; projekt obecnie działa na jednej maszynie z dużym RAM. Odłożyć do potrzeby skalowania horyzontalnego. |
+| [Apache Spark SQL](https://spark.apache.org/docs/latest/sql-performance-tuning) | Dystrybucja zadań, wielowęzłowa analiza korpusów, adaptacja planu | Koszt JVM, klastra i shuffle. Obecne rozmiary uzasadniają najpierw rozwiązania lokalne. |
+
+Arrow i Parquet rozwiązują problem reprezentacji oraz odczytu;
+DuckDB i Polars są kandydatami na silnik wykonujący transformacje.
+Porównywać je na tej samej reprezentacji i tych samych operacjach,
+np. `word → DISTINCT(source, tag)` oraz `(word, lemma) → flagi i tagi`.
+Nie zakładać, że dowolny SQL szybciej obsłuży regułę językową niż Python.
+
+#### Kiedy Cython, C++ lub Rust?
+
+- Python wystarczy do orkiestracji, adapterów niestandardowych źródeł,
+  heurystyk językowych, operacji na małych indeksach i przygotowania
+  zapytań do wydajnego silnika. Strumieniowanie, współdzielone indeksy,
+  unikanie obiektów per wiersz i usunięcie powtórzeń mają pierwszeństwo.
+- [Cython](https://cython.readthedocs.io/en/latest/src/tutorial/profiling_tutorial.html)
+  jest opcją dla profilowanego, stabilnego jądra `_process_pair` lub
+  dopasowania granic, które można reprezentować przez typowane liczby
+  i tablice. Wywoływanie Pythonowych słowników/Unicode w pętli ogranicza
+  potencjalny zysk. Porównać wersję z czystym Pythonem po optymalizacji.
+- [Rust/PyO3](https://pyo3.rs/v0.30.1/parallelism) nadaje się do
+  niezależnego algorytmu segmentacji batchy, indeksu trie lub grafu.
+  Operacje na natywnych danych mogą pracować poza GIL. Koszt to granica
+  FFI, kompilacja i dystrybucja wheels dla Python 3.14. Przekazywać
+  tablice/partycje zamiast milionów wywołań pojedynczej funkcji.
+- [C++/pybind11](https://pybind11.readthedocs.io/en/stable/advanced/misc.html)
+  jest uzasadniony dla gotowej biblioteki natywnej lub jądra ściśle
+  współpracującego z Arrow. Wymaga jawnego zarządzania GIL, pamięcią,
+  opakowaniem i testami ABI. Arrow, DuckDB i Polars już wykorzystują
+  natywne implementacje dla operacji tabelarycznych.
+
+- [ ] **AUD-23 — Benchmark technologii przed zmianą języka.**
+  Na tym samym SGJP oraz pełnej wybranej konfiguracji porównać obecną
+  implementację z Arrow + DuckDB i Arrow + Polars w operacjach 01/02/04.
+  Raportować wall time, CPU, peak RSS całego procesu, I/O, rozmiar
+  artefaktów, zgodność kluczy, masek, tagów i próbki. Ustalić zysk
+  end-to-end przed wyborem silnika. Dopiero gdy profil wykaże znaczący
+  udział czysto algorytmicznej pętli po tych zmianach, porównać ją z
+  Cythonem lub Rustem/C++. Wymagać identycznych wyników i co najmniej
+  20% poprawy całego kosztownego etapu przy akceptowalnym koszcie utrzymania.
+
+#### Sugerowana kolejność realizacji
+
+1. AUD-01–06 oraz 07 — poprawny kontrakt danych i powtarzalny benchmark.
+2. AUD-08–12, 16, 23 (pierwszy prototyp) — usunięcie duplikacji wejść,
+   poprawa formatu i silnika najcięższych operacji tabelarycznych.
+3. AUD-13–15 — segmentacja i statystyki gotowych rozkładów.
+4. AUD-17–22 — refaktoryzacja w ramach wcześniejszych zmian i profil
+   pozostałych kosztów; ewentualne jądro natywne dopiero po pomiarach.
+
 ## `src/polmorfex/sources.py` — przegląd kodu (2026-12-14)
 
 Numery linii odnoszą się do commita `11001ae`.
