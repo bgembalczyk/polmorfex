@@ -540,6 +540,10 @@ def _text_lines(path: Path) -> Iterator[str]:
 _OTHER_SOURCES: dict[
     str, tuple[tuple[str, ...], Callable[[tuple[Path, ...]], Iterator[Entry]]]
 ] = {
+    "plwiktionary": (
+        ("plwiktionary-latest-pages-articles.xml.bz2",),
+        _wiktionary_titles,
+    ),
     "kaikki_plwiktionary": (
         ("plwiktionary-pl.jsonl.gz",),
         partial(_kaikki, form_source="declension"),
@@ -571,10 +575,6 @@ _OTHER_SOURCES: dict[
         ("train.parquet", "validation.parquet", "test.parquet"),
         _youth_slang,
     ),
-    "plwiktionary": (
-        ("plwiktionary-latest-pages-articles.xml.bz2",),
-        _wiktionary_titles,
-    ),
     "ban_pl_vulgarisms": (("polish_vulgarisms.txt",), _vulgarisms),
     # The newer release first.
     "ccpl": (("CCPL_rev_2.zip", "ccpl-3.05.zip"), _ccpl),
@@ -599,7 +599,9 @@ def word_inputs(
     sources_dir: Path, downloads_dir: Path, workers: int
 ) -> list[tuple[str, Reader]]:
     """List ``(source_id, reader)`` pairs, one per parallel job."""
-    inputs: list[tuple[str, Reader]] = [
+    # The slow single files go first, so that they do not finish last.
+    inputs = list(_other_inputs(sources_dir, downloads_dir))
+    inputs += [
         (source.source.source_id, partial(_read_source, source))
         for source in find_inputs(
             sources_dir, downloads_dir, workers, LEMMA_SOURCES
@@ -609,5 +611,4 @@ def word_inputs(
     manifest = find_manifest(sources_dir, wfn)
     (path,) = declared_files(manifest, downloads_dir, ".zip")
     inputs.append((wfn, partial(_wfn, path)))
-    inputs.extend(_other_inputs(sources_dir, downloads_dir))
     return inputs
