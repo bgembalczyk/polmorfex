@@ -25,12 +25,14 @@ class FilterRule:
 
 # Cached per character: looking names up for every word is slow.
 @cache
-def _is_cyrillic_letter(ch: str) -> bool:
+def is_cyrillic_letter(ch: str) -> bool:
+    """Return True if ``ch`` is a Cyrillic character."""
     return not ch.isascii() and "CYRILLIC" in unicodedata.name(ch, "")
 
 
 @cache
-def _is_non_latin_letter(ch: str) -> bool:
+def is_non_latin_letter(ch: str) -> bool:
+    """Return True if ``ch`` is a non-Latin alphabetic character."""
     return (
         not ch.isascii()
         and ch.isalpha()
@@ -42,14 +44,14 @@ def contains_cyrillic(item: str) -> bool:
     """Return True if ``item`` contains any Cyrillic character."""
     if item.isascii():
         return False
-    return any(map(_is_cyrillic_letter, item))
+    return any(map(is_cyrillic_letter, item))
 
 
 def contains_non_latin_letter(item: str) -> bool:
     """Return True if ``item`` contains any non-Latin letter."""
     if item.isascii():
         return False
-    return any(map(_is_non_latin_letter, item))
+    return any(map(is_non_latin_letter, item))
 
 
 def starts_with_punctuation(item: str) -> bool:
@@ -86,26 +88,24 @@ STANDARD_FILTERS: tuple[FilterRule, ...] = (
 )
 
 
-_URL = re.compile(
+URL = re.compile(
     r"https?:|://|www\.|\S@\S|^@"
     r"|\.(?:pl|com|net|org|eu|de|ru|uk|info|io|tv|biz|gov|edu)(?:[/:?]|$)"
 )
-_NUMBER = r"\d+(?:[.,]\d+)?"
-_UNITS = (
+NUMBER = r"\d+(?:[.,]\d+)?"
+UNITS = (
     "mm|cm|nm|km|m|dag|kg|mg|g|t|ml|l|ha|zł|zl|gr|pln|usd|eur|mln|mld|tys|k|"
     "kw|mw|gw|w|v|mah|ah|khz|mhz|ghz|hz|kb|mb|gb|tb|px|p|x|kmh|km/h|mph|"
     "sek|s|min|h|godz|lat|r|%"
 )
-_NUMBER_WITH_UNIT = re.compile(
-    rf"{_NUMBER}(?:[-x]{_NUMBER})?-?(?:{_UNITS})\.?"
-)
+NUMBER_WITH_UNIT = re.compile(rf"{NUMBER}(?:[-x]{NUMBER})?-?(?:{UNITS})\.?")
 # A number with an ending or a second part: ``5ty``, ``10-latek``.
-_NUMBER_WORD = re.compile(
-    rf"{_NUMBER}(?:-{_NUMBER})?-?[^\W\d_]+(?:-[^\W\d_]+)*\.?"
+NUMBER_WORD = re.compile(
+    rf"{NUMBER}(?:-{NUMBER})?-?[^\W\d_]+(?:-[^\W\d_]+)*\.?"
 )
 # Leetspeak swaps a letter or two for look-alike digits.
-_LEET_DIGITS = re.compile(r"[013457]{1,2}")
-_ROMAN = re.compile(
+LEET_DIGITS = re.compile(r"[013457]{1,2}")
+ROMAN = re.compile(
     r"(?=[ivxlcdm]{2})m{0,3}(?:cm|cd|d?c{0,3})"
     r"(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3})"
 )
@@ -113,20 +113,21 @@ _ROMAN = re.compile(
 
 def is_url_or_email(item: str) -> bool:
     """Return True for web and e-mail addresses and ``@`` mentions."""
-    return _URL.search(item) is not None
+    return URL.search(item) is not None
 
 
 def is_number_with_unit(item: str) -> bool:
     """Return True for amounts such as ``200m`` or ``1700zł``."""
-    return _NUMBER_WITH_UNIT.fullmatch(item) is not None
+    return NUMBER_WITH_UNIT.fullmatch(item) is not None
 
 
-def _is_leet(item: str) -> bool:
+def is_leet(item: str) -> bool:
+    """Return True if ``item`` looks like leetspeak with digit swaps."""
     return (
         "." not in item
         and "/" not in item
         and sum(ch.isalpha() for ch in item) >= 3  # noqa: PLR2004
-        and all(map(_LEET_DIGITS.fullmatch, re.findall(r"\d+", item)))
+        and all(map(LEET_DIGITS.fullmatch, re.findall(r"\d+", item)))
         # ``top10`` ends in a number; ``pizd3`` in a letter's stand-in.
         and re.search(r"\d\d$", item) is None
     )
@@ -140,14 +141,14 @@ def is_code_or_id(item: str) -> bool:
     """
     return (
         any(ch.isdigit() for ch in item)
-        and _NUMBER_WORD.fullmatch(item) is None
-        and not _is_leet(item)
+        and NUMBER_WORD.fullmatch(item) is None
+        and not is_leet(item)
     )
 
 
 def is_roman_numeral(item: str) -> bool:
     """Return True for a Roman numeral of two letters or more."""
-    return _ROMAN.fullmatch(item) is not None
+    return ROMAN.fullmatch(item) is not None
 
 
 def is_combining_form(item: str) -> bool:

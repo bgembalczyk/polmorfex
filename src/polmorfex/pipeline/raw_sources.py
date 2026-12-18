@@ -33,7 +33,7 @@ from polmorfex.core.paths import (
 )
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids
-from polmorfex.core.word_readers import _MTG_ENTRY, _json_values
+from polmorfex.core.word_readers import MTG_ENTRY, json_values
 from polmorfex.pipeline.parsed_sources import _escape
 from polmorfex.sources import (
     compute_sha256,
@@ -188,7 +188,7 @@ def _json_records(path: Path) -> Iterator[dict[str, Any]]:
                 if line.strip():
                     yield json.loads(line)
     else:
-        yield from _json_values(path)
+        yield from json_values(path)
 
 
 def _json_table(
@@ -275,7 +275,7 @@ def _export_text(tables: _Tables, path: Path) -> None:
         _text_lines(tables, handle)
     if tables.source == "mtg_sociolect_wojcik":
         text = path.read_text(encoding="utf-8")
-        entries = list(_MTG_ENTRY.finditer(text))
+        entries = list(MTG_ENTRY.finditer(text))
         table = tables.table(
             "dictionary_entries", ("headword", "header", "entry_text")
         )

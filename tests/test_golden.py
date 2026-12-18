@@ -69,7 +69,7 @@ def test_stage_outputs_match_golden_hashes(
 ) -> None:
     """Outputs do not depend on workers, chunking or compression."""
     # Force several byte ranges even for tiny fixtures.
-    monkeypatch.setattr(readers, "_MIN_PARALLEL_BYTES", 0)
+    monkeypatch.setattr(readers, "MIN_PARALLEL_BYTES", 0)
     sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
     if compressed is not None:
         _set_compression(downloads_dir, compressed=compressed)

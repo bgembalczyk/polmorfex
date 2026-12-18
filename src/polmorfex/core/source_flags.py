@@ -56,17 +56,17 @@ LEMMA_SOURCES: tuple[SourceFlag, ...] = (
 # MorphyNet is derivational only, so it never marks inflections.
 INFLECTION_SOURCES: tuple[SourceFlag, ...] = LEMMA_SOURCES[1:]
 
-_MASKS = range(1 << len(ALL_SOURCES))
-_FULL_NAMES = tuple(
+MASKS = range(1 << len(ALL_SOURCES))
+FULL_NAMES = tuple(
     ",".join(sorted(s.source_id for s in ALL_SOURCES if mask & s))
-    for mask in _MASKS
+    for mask in MASKS
 )
-_SHORT_NAMES = tuple(
+SHORT_NAMES = tuple(
     ",".join(sorted(s.short_name for s in ALL_SOURCES if mask & s))
     or EMPTY_CELL
-    for mask in _MASKS
+    for mask in MASKS
 )
-_MASK_BY_NAME: dict[str, SourceFlag] = {
+MASK_BY_NAME: dict[str, SourceFlag] = {
     name: source
     for source in ALL_SOURCES
     for name in (source.source_id, source.short_name)
@@ -80,12 +80,12 @@ def source_names(mask: int) -> list[str]:
 
 def format_sources(mask: int) -> str:
     """Format ``mask`` as the value of a ``sources`` column."""
-    return _FULL_NAMES[mask]
+    return FULL_NAMES[mask]
 
 
 def format_short_sources(mask: int) -> str:
     """Format ``mask`` with short names and ``-`` for none."""
-    return _SHORT_NAMES[mask]
+    return SHORT_NAMES[mask]
 
 
 def flag_columns(sources: tuple[SourceFlag, ...]) -> list[str]:
@@ -116,14 +116,14 @@ def mask_from_csv(sources: str) -> int:
     """Pack a comma-separated source string into a bit mask."""
     mask = 0
     for token in sources.split(","):
-        source = _MASK_BY_NAME.get(token.strip())
+        source = MASK_BY_NAME.get(token.strip())
         if source is not None:
             mask |= source
     return mask
 
 
 # SPDX IDs of open licenses used by project sources.
-_PUBLIC_LICENSES = frozenset(
+PUBLIC_LICENSES = frozenset(
     {
         "BSD-2-Clause",
         "CC0-1.0",
@@ -138,7 +138,7 @@ _PUBLIC_LICENSES = frozenset(
 
 # Openly licensed, but their manifests forbid committing any of their
 # text: offensive posts, anonymised only partly.
-_NEVER_SAMPLED = frozenset({"ban_pl"})
+NEVER_SAMPLED = frozenset({"ban_pl"})
 
 
 def public_source_mask(sources_dir: Path) -> int:
@@ -148,7 +148,7 @@ def public_source_mask(sources_dir: Path) -> int:
         path = sources_dir / "lexical" / source.source_id / "SOURCE.yaml"
         if (
             path.is_file()
-            and load_manifest(path).license_spdx in _PUBLIC_LICENSES
+            and load_manifest(path).license_spdx in PUBLIC_LICENSES
         ):
             mask |= source
     return mask
@@ -159,6 +159,6 @@ def public_source_ids(sources_dir: Path) -> frozenset[str]:
     found: set[str] = set()
     for path in sources_dir.glob("*/*/SOURCE.yaml"):
         manifest = load_manifest(path)
-        if manifest.license_spdx in _PUBLIC_LICENSES:
+        if manifest.license_spdx in PUBLIC_LICENSES:
             found.add(manifest.source_id)
-    return frozenset(found) - _NEVER_SAMPLED
+    return frozenset(found) - NEVER_SAMPLED

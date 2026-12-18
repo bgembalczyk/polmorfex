@@ -24,7 +24,7 @@ from polmorfex.core.paths import (
     PARSED_SOURCES_DIRNAME,
     SUMMARY_FILENAME,
 )
-from polmorfex.core.readers import _lines, split_byte_ranges
+from polmorfex.core.readers import lines, split_byte_ranges
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids
 from polmorfex.core.word_readers import Entry, Reader, word_inputs
@@ -194,7 +194,7 @@ def parse_sources(
 
 
 def _read(path: Path, span: tuple[int, int]) -> Iterator[Entry]:
-    for line in _lines(path, span):
+    for line in lines(path, span):
         yield _decode(line)
 
 

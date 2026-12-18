@@ -25,20 +25,20 @@ type Record = tuple[str, list[str]]
 type Parser = Callable[[Iterable[str]], Iterator[Record]]
 type RichRecord = tuple[str, list[str], int, str]
 
-_MIN_PARALLEL_BYTES = 4 * 1024 * 1024
-_TAB_TAG_COL = 2
-_TAB_SEMANTIC_COL = 3
-_TAB_QUALIFIER_COL = 4
-_GER_TAG_MIN_PARTS = 3
-_PARTICIPLE_TAG_MIN_PARTS = 4
-_PARTICIPLE_GERUND_POS = frozenset({"ger", "pact", "pacta", "ppas"})
-_NOMINAL_MODIFIER_POS = frozenset({"adj", "adja", "subst", "adv"})
-_ARCHAIC_QUALIFIERS = frozenset({"daw.", "przest.", "arch.", "niezal."})
-_DIALECT_QUALIFIERS = frozenset({"gwar.", "indyw.", "reg."})
-_RARE_QUALIFIERS = frozenset({"rzad.", "hist."})
-_COARSE_NOUN_POS = frozenset({"subst", "depr"})
-_COARSE_ADJ_POS = frozenset({"adj", "adja", "adjp", "adjc"})
-_COARSE_VERB_POS = frozenset(
+MIN_PARALLEL_BYTES = 4 * 1024 * 1024
+TAB_TAG_COL = 2
+TAB_SEMANTIC_COL = 3
+TAB_QUALIFIER_COL = 4
+GER_TAG_MIN_PARTS = 3
+PARTICIPLE_TAG_MIN_PARTS = 4
+PARTICIPLE_GERUND_POS = frozenset({"ger", "pact", "pacta", "ppas"})
+NOMINAL_MODIFIER_POS = frozenset({"adj", "adja", "subst", "adv"})
+ARCHAIC_QUALIFIERS = frozenset({"daw.", "przest.", "arch.", "niezal."})
+DIALECT_QUALIFIERS = frozenset({"gwar.", "indyw.", "reg."})
+RARE_QUALIFIERS = frozenset({"rzad.", "hist."})
+COARSE_NOUN_POS = frozenset({"subst", "depr"})
+COARSE_ADJ_POS = frozenset({"adj", "adja", "adjp", "adjc"})
+COARSE_VERB_POS = frozenset(
     {
         "bedzie",
         "cond",
@@ -79,17 +79,18 @@ class InflectionMeta(IntEnum):
     HAS_UNQUALIFIED = 1 << 15
 
 
-def _is_base_participle_gerund_tag(parts: list[str]) -> bool:
+def is_base_participle_gerund_tag(parts: list[str]) -> bool:
+    """Return True if ``parts`` is a citation gerund or participle."""
     pos = parts[0]
     if pos == "ger":
         return (
-            len(parts) >= _GER_TAG_MIN_PARTS
+            len(parts) >= GER_TAG_MIN_PARTS
             and parts[1] == "sg"
             and "nom" in parts[2].split(".")
         )
     if pos in {"pact", "ppas"}:
         return (
-            len(parts) >= _PARTICIPLE_TAG_MIN_PARTS
+            len(parts) >= PARTICIPLE_TAG_MIN_PARTS
             and parts[1] == "sg"
             and "nom" in parts[2].split(".")
             and "m1" in parts[3].split(".")
@@ -97,7 +98,8 @@ def _is_base_participle_gerund_tag(parts: list[str]) -> bool:
     return False
 
 
-def _tag_pos_meta(tag: str) -> int:
+def tag_pos_meta(tag: str) -> int:
+    """Extract POS-derived ``InflectionMeta`` flags from ``tag``."""
     parts = tag.split(":")
     pos = parts[0]
     meta: int = (
@@ -105,36 +107,38 @@ def _tag_pos_meta(tag: str) -> int:
         if pos == "brev"
         else InflectionMeta.HAS_NON_BREV
     )
-    if pos in _PARTICIPLE_GERUND_POS:
+    if pos in PARTICIPLE_GERUND_POS:
         meta |= InflectionMeta.HAS_PARTICIPLE_GERUND
-        if _is_base_participle_gerund_tag(parts):
+        if is_base_participle_gerund_tag(parts):
             meta |= InflectionMeta.HAS_BASE_PARTICIPLE_GERUND
     elif pos:
         meta |= InflectionMeta.HAS_NON_PARTICIPLE_GERUND
-        if pos in _NOMINAL_MODIFIER_POS:
+        if pos in NOMINAL_MODIFIER_POS:
             meta |= InflectionMeta.HAS_NOMINAL_MODIFIER
     return meta
 
 
-def _common_lemma_pos_flag(pos: str) -> InflectionMeta:
-    if pos in _COARSE_NOUN_POS:
+def common_lemma_pos_flag(pos: str) -> InflectionMeta:
+    """Map a Morfeusz POS tag to a coarse ``LEMMA_POS_*`` flag."""
+    if pos in COARSE_NOUN_POS:
         return InflectionMeta.LEMMA_POS_N
-    if pos in _COARSE_ADJ_POS:
+    if pos in COARSE_ADJ_POS:
         return InflectionMeta.LEMMA_POS_J
     if pos == "adv":
         return InflectionMeta.LEMMA_POS_R
-    if pos in _COARSE_VERB_POS:
+    if pos in COARSE_VERB_POS:
         return InflectionMeta.LEMMA_POS_V
     return InflectionMeta.NONE
 
 
 def coarse_pos(tag: str) -> str:
     """Return ``N``, ``J``, ``R`` or ``V`` for a tag, else nothing."""
-    flag = _common_lemma_pos_flag(tag.split(":", 1)[0])
+    flag = common_lemma_pos_flag(tag.split(":", 1)[0])
     return flag.name.removeprefix("LEMMA_POS_") if flag.name else ""
 
 
-def _qualifier_meta(raw_qual: str) -> InflectionMeta:
+def qualifier_meta(raw_qual: str) -> InflectionMeta:
+    """Map dictionary qualifiers to a single ``InflectionMeta`` flag."""
     if not raw_qual:
         return InflectionMeta.HAS_UNQUALIFIED
     tokens = {
@@ -143,38 +147,40 @@ def _qualifier_meta(raw_qual: str) -> InflectionMeta:
         for tok in part.split(",")
         if tok.strip()
     }
-    if tokens & _ARCHAIC_QUALIFIERS:
+    if tokens & ARCHAIC_QUALIFIERS:
         return InflectionMeta.HAS_QUAL_ARCHAIC
-    if tokens & _DIALECT_QUALIFIERS:
+    if tokens & DIALECT_QUALIFIERS:
         return InflectionMeta.HAS_QUAL_DIALECT
-    if tokens & _RARE_QUALIFIERS:
+    if tokens & RARE_QUALIFIERS:
         return InflectionMeta.HAS_QUAL_RARE
     return InflectionMeta.HAS_UNQUALIFIED
 
 
-def _tab_meta(parts: list[str]) -> int:
-    tag = parts[_TAB_TAG_COL] if len(parts) > _TAB_TAG_COL else ""
-    meta = _tag_pos_meta(tag)
+def tab_meta(parts: list[str]) -> int:
+    """Compute ``InflectionMeta`` flags for a Morfeusz tab row."""
+    tag = parts[TAB_TAG_COL] if len(parts) > TAB_TAG_COL else ""
+    meta = tag_pos_meta(tag)
     sem = (
-        parts[_TAB_SEMANTIC_COL].strip()
-        if len(parts) > _TAB_SEMANTIC_COL
+        parts[TAB_SEMANTIC_COL].strip()
+        if len(parts) > TAB_SEMANTIC_COL
         else ""
     )
     if not sem or "nazwa_pospolita" in sem.split("|"):
         meta |= InflectionMeta.HAS_COMMON
-        meta |= _common_lemma_pos_flag(tag.split(":", 1)[0])
+        meta |= common_lemma_pos_flag(tag.split(":", 1)[0])
     else:
         meta |= InflectionMeta.HAS_PROPER
     qual = (
-        parts[_TAB_QUALIFIER_COL].strip()
-        if len(parts) > _TAB_QUALIFIER_COL
+        parts[TAB_QUALIFIER_COL].strip()
+        if len(parts) > TAB_QUALIFIER_COL
         else ""
     )
-    meta |= _qualifier_meta(qual)
+    meta |= qualifier_meta(qual)
     return int(meta)
 
 
-def _iter_tab_rows(lines: Iterable[str]) -> Iterator[list[str]]:
+def iter_tab_rows(lines: Iterable[str]) -> Iterator[list[str]]:
+    """Yield split data rows of a Morfeusz tab, skipping comments."""
     in_copyright = False
     for line in lines:
         if line.startswith("#<COPYRIGHT>"):
@@ -201,7 +207,7 @@ def parse_metamorphosis(lines: Iterable[str]) -> Iterator[Record]:
 
 def parse_tab(lines: Iterable[str]) -> Iterator[Record]:
     """Parse a Morfeusz dictionary, skipping comments and copyright."""
-    for parts in _iter_tab_rows(lines):
+    for parts in iter_tab_rows(lines):
         yield parts[0], [parts[1].split(":", 1)[0]]
 
 
@@ -215,9 +221,9 @@ def parse_tab_annotated(
 
 def parse_tab_rich(lines: Iterable[str]) -> Iterator[RichRecord]:
     """Parse Morfeusz rows with metadata flags and raw tag."""
-    for parts in _iter_tab_rows(lines):
-        tag = parts[_TAB_TAG_COL].strip() if len(parts) > _TAB_TAG_COL else ""
-        yield parts[0], [parts[1].split(":", 1)[0]], _tab_meta(parts), tag
+    for parts in iter_tab_rows(lines):
+        tag = parts[TAB_TAG_COL].strip() if len(parts) > TAB_TAG_COL else ""
+        yield parts[0], [parts[1].split(":", 1)[0]], tab_meta(parts), tag
 
 
 def parse_nkjp(lines: Iterable[str]) -> Iterator[Record]:
@@ -254,19 +260,20 @@ def parse_nkjp_rich(lines: Iterable[str]) -> Iterator[RichRecord]:
                 yield (
                     token,
                     [lemma.split(":", 1)[0]],
-                    int(_tag_pos_meta(tag)),
+                    int(tag_pos_meta(tag)),
                     tag,
                 )
 
 
-_TEI_NS = "{http://www.tei-c.org/ns/1.0}"
-_XML_ID_ATTR = "{http://www.w3.org/XML/1998/namespace}id"
-_KORBA_MORPH_SUFFIX = "ann_morphosyntax.xml"
+TEI_NS = "{http://www.tei-c.org/ns/1.0}"
+XML_ID_ATTR = "{http://www.w3.org/XML/1998/namespace}id"
+KORBA_MORPH_SUFFIX = "ann_morphosyntax.xml"
 
 
-def _collect_korba_msds(
+def collect_korba_msds(
     interps_elem: ET.Element,
 ) -> dict[str, tuple[str, str, str]]:
+    """Map KORBA MSD symbol ids to ``(base, ctag, msd)`` tuples."""
     msds: dict[str, tuple[str, str, str]] = {}
     for lex in interps_elem:
         base = ""
@@ -274,16 +281,16 @@ def _collect_korba_msds(
         for field in lex:
             fname = field.attrib.get("name")
             if fname == "base":
-                elem = field.find(f"{_TEI_NS}string")
+                elem = field.find(f"{TEI_NS}string")
                 if elem is not None and elem.text:
                     base = elem.text
             elif fname == "ctag":
-                sym = field.find(f"{_TEI_NS}symbol")
+                sym = field.find(f"{TEI_NS}symbol")
                 if sym is not None:
                     ctag = sym.attrib.get("value", "")
             elif fname == "msd":
-                for sym in field.iter(f"{_TEI_NS}symbol"):
-                    msd_id = sym.attrib.get(_XML_ID_ATTR)
+                for sym in field.iter(f"{TEI_NS}symbol"):
+                    msd_id = sym.attrib.get(XML_ID_ATTR)
                     if msd_id:
                         msds[msd_id] = (
                             base,
@@ -293,10 +300,11 @@ def _collect_korba_msds(
     return msds
 
 
-def _parse_korba_disamb(disamb_elem: ET.Element) -> tuple[str | None, str]:
+def parse_korba_disamb(disamb_elem: ET.Element) -> tuple[str | None, str]:
+    """Read the disambiguated MSD id and interpretation string."""
     choice_id: str | None = None
     interp = ""
-    report = disamb_elem.find(f"{_TEI_NS}fs")
+    report = disamb_elem.find(f"{TEI_NS}fs")
     if report is None:
         return None, ""
     for field in report:
@@ -306,14 +314,15 @@ def _parse_korba_disamb(disamb_elem: ET.Element) -> tuple[str | None, str]:
             if fval.startswith("#"):
                 choice_id = fval[1:]
         elif fname == "interpretation":
-            elem = field.find(f"{_TEI_NS}string")
+            elem = field.find(f"{TEI_NS}string")
             if elem is not None and elem.text:
                 interp = elem.text
     return choice_id, interp
 
 
-def _korba_segment_record(seg: ET.Element) -> RichRecord | None:
-    fs = seg.find(f"{_TEI_NS}fs")
+def korba_segment_record(seg: ET.Element) -> RichRecord | None:
+    """Parse one KORBA TEI ``<seg>`` element into a ``RichRecord``."""
+    fs = seg.find(f"{TEI_NS}fs")
     if fs is None:
         return None
     orth = ""
@@ -323,13 +332,13 @@ def _korba_segment_record(seg: ET.Element) -> RichRecord | None:
     for field in fs:
         fname = field.attrib.get("name")
         if fname == "orth":
-            elem = field.find(f"{_TEI_NS}string")
+            elem = field.find(f"{TEI_NS}string")
             if elem is not None and elem.text:
                 orth = elem.text
         elif fname == "interps":
-            msds = _collect_korba_msds(field)
+            msds = collect_korba_msds(field)
         elif fname == "disamb":
-            choice_id, interp = _parse_korba_disamb(field)
+            choice_id, interp = parse_korba_disamb(field)
     if choice_id and choice_id in msds:
         base, ctag, msd = msds[choice_id]
         tag = f"{ctag}:{msd}" if msd else ctag
@@ -340,7 +349,7 @@ def _korba_segment_record(seg: ET.Element) -> RichRecord | None:
     else:
         return None
     lemma = base.split(":", 1)[0]
-    meta = int(_tag_pos_meta(tag) | InflectionMeta.HAS_QUAL_ARCHAIC)
+    meta = int(tag_pos_meta(tag) | InflectionMeta.HAS_QUAL_ARCHAIC)
     return orth, [lemma], meta, tag
 
 
@@ -348,8 +357,8 @@ def parse_korba_xml(xml_bytes: bytes) -> Iterator[RichRecord]:
     """Parse one KORBA TEI ``ann_morphosyntax.xml`` document."""
     # Archive integrity is verified by SHA-256 before reading.
     root = ET.fromstring(xml_bytes)  # noqa: S314
-    for seg in root.iter(f"{_TEI_NS}seg"):
-        record = _korba_segment_record(seg)
+    for seg in root.iter(f"{TEI_NS}seg"):
+        record = korba_segment_record(seg)
         if record is not None:
             yield record
 
@@ -374,9 +383,11 @@ def parse_metamorphosis_rich(lines: Iterable[str]) -> Iterator[RichRecord]:
         yield form, lemmas, flag, ""
 
 
-def _plain_as_rich(
+def plain_as_rich(
     parser: Parser,
 ) -> Callable[[Iterable[str]], Iterator[RichRecord]]:
+    """Wrap a plain ``Parser`` to emit empty metadata and tag fields."""
+
     def parse(lines: Iterable[str]) -> Iterator[RichRecord]:
         for form, lemmas in parser(lines):
             yield form, lemmas, int(InflectionMeta.NONE), ""
@@ -384,9 +395,7 @@ def _plain_as_rich(
     return parse
 
 
-_RICH_PARSERS: dict[
-    Parser, Callable[[Iterable[str]], Iterator[RichRecord]]
-] = {
+RICH_PARSERS: dict[Parser, Callable[[Iterable[str]], Iterator[RichRecord]]] = {
     parse_tab: parse_tab_rich,
     parse_nkjp: parse_nkjp_rich,
     parse_metamorphosis: parse_metamorphosis_rich,
@@ -394,7 +403,7 @@ _RICH_PARSERS: dict[
 }
 
 
-def _lines(path: Path, span: tuple[int, int] | None) -> Iterator[str]:
+def lines(path: Path, span: tuple[int, int] | None) -> Iterator[str]:
     """Yield lines split on newlines only (U+2028 stays in the line)."""
     if span is None:
         opener = gzip.open if path.suffix == ".gz" else open
@@ -425,7 +434,7 @@ class SourceInput:
     ) -> Iterator[T]:
         """Read the input through ``parser``."""
         try:
-            yield from parser(_lines(self.path, self.span))
+            yield from parser(lines(self.path, self.span))
         except (IndexError, KeyError, ValueError) as exc:
             where = f"{self.path} (bytes {self.span})"
             msg = f"Malformed input in {where}: {exc!r}"
@@ -454,10 +463,10 @@ class SourceInput:
         """Read and parse with ``InflectionMeta`` flags and raw tag."""
         if self.members is not None:
             return self._iter_korba_zip()
-        parser = _RICH_PARSERS.get(self.parser)
+        parser = RICH_PARSERS.get(self.parser)
         if parser is not None:
             return self.parse_with(parser)
-        return self.parse_with(_plain_as_rich(self.parser))
+        return self.parse_with(plain_as_rich(self.parser))
 
 
 def find_tab_data_offset(plain_path: Path) -> int:
@@ -488,7 +497,7 @@ def split_byte_ranges(
     if file_size <= start_offset:
         return []
     span = file_size - start_offset
-    if num_chunks <= 1 or span < _MIN_PARALLEL_BYTES:
+    if num_chunks <= 1 or span < MIN_PARALLEL_BYTES:
         return [(start_offset, file_size)]
 
     step = max(1, span // num_chunks)
@@ -526,7 +535,7 @@ def declared_files(
     return paths
 
 
-def _split_input(
+def split_input(
     source: SourceFlag,
     parser: Parser,
     packed: Path,
@@ -546,12 +555,13 @@ def _split_input(
     raise FileNotFoundError(msg)
 
 
-def _split_zip_members(
+def split_zip_members(
     source: SourceFlag,
     parser: Parser,
     archive_path: Path,
     chunks: int,
 ) -> list[SourceInput]:
+    """Split KORBA morphosyntax XML members into round-robin chunks."""
     if not archive_path.is_file():
         msg = f"Archive {archive_path} does not exist"
         raise FileNotFoundError(msg)
@@ -559,10 +569,10 @@ def _split_zip_members(
         members = sorted(
             name
             for name in archive.namelist()
-            if name.endswith(_KORBA_MORPH_SUFFIX)
+            if name.endswith(KORBA_MORPH_SUFFIX)
         )
     if not members:
-        msg = f"No {_KORBA_MORPH_SUFFIX} files found in {archive_path}"
+        msg = f"No {KORBA_MORPH_SUFFIX} files found in {archive_path}"
         raise ValueError(msg)
     bucket_count = max(1, min(chunks, len(members)))
     # Round-robin distributes large and small XML files evenly.
@@ -598,9 +608,9 @@ def find_inputs(
         manifest = find_manifest(sources_dir, source.source_id)
         for path in declared_files(manifest, downloads_dir, suffix):
             if suffix == ".zip":
-                inputs += _split_zip_members(source, parser, path, chunks)
+                inputs += split_zip_members(source, parser, path, chunks)
             elif chunks:
-                inputs += _split_input(source, parser, path, chunks)
+                inputs += split_input(source, parser, path, chunks)
             else:
                 inputs.append(SourceInput(source, parser, path))
     return inputs

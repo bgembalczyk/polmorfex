@@ -8,14 +8,14 @@ from typing import TYPE_CHECKING
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from polmorfex.core.word_readers import _OTHER_SOURCES, Entry, _wfn
+from polmorfex.core.word_readers import OTHER_SOURCES, Entry, wfn
 
 if TYPE_CHECKING:
     from pathlib import Path
 
 
 def _read(source_id: str, tmp_path: Path, *contents: str) -> list[Entry]:
-    names, reader = _OTHER_SOURCES[source_id]
+    names, reader = OTHER_SOURCES[source_id]
     paths = []
     for name, content in zip(names, contents, strict=True):
         paths.append(tmp_path / name)
@@ -34,7 +34,7 @@ def test_vulgarisms_are_marked(tmp_path: Path) -> None:
 
 def test_ccpl_counts_a_shared_document_once(tmp_path: Path) -> None:
     """Both releases are read; macOS resource forks are not."""
-    _, reader = _OTHER_SOURCES["ccpl"]
+    _, reader = OTHER_SOURCES["ccpl"]
     xml = (
         "<chunkList><tok><orth>leci</orth>"
         '<lex disamb="1"><base>lecie\u0107</base><ctag>fin</ctag></lex>'
@@ -52,7 +52,7 @@ def test_ccpl_counts_a_shared_document_once(tmp_path: Path) -> None:
 
 def test_ccpl_keeps_the_words_of_a_broken_document(tmp_path: Path) -> None:
     """Some documents are not well-formed XML."""
-    _, reader = _OTHER_SOURCES["ccpl"]
+    _, reader = OTHER_SOURCES["ccpl"]
     path = tmp_path / "a.zip"
     with zipfile.ZipFile(path, "w") as archive:
         archive.writestr("a/1.ann.xml", "<tok><orth>jest</orth><base>M/base>")
@@ -80,7 +80,7 @@ def test_kaikki_skips_what_is_not_a_word(tmp_path: Path) -> None:
     path = tmp_path / "k.jsonl.gz"
     with gzip.open(path, "wt", encoding="utf-8") as handle:
         handle.writelines(f"{json.dumps(entry)}\n" for entry in entries)
-    _, reader = _OTHER_SOURCES["kaikki_plwiktionary"]
+    _, reader = OTHER_SOURCES["kaikki_plwiktionary"]
     assert list(reader((path,))) == [
         Entry(
             "kot",
@@ -121,7 +121,7 @@ def test_english_kaikki_keeps_derivatives_apart(tmp_path: Path) -> None:
     path = tmp_path / "k.jsonl.gz"
     with gzip.open(path, "wt", encoding="utf-8") as handle:
         handle.write(f"{json.dumps(entry)}\n")
-    _, reader = _OTHER_SOURCES["kaikki_enwiktionary"]
+    _, reader = OTHER_SOURCES["kaikki_enwiktionary"]
     assert list(reader((path,))) == [
         Entry(
             "słownik",
@@ -151,7 +151,7 @@ def test_english_kaikki_links_derivatives_and_variants(
     path = tmp_path / "k.jsonl.gz"
     with gzip.open(path, "wt", encoding="utf-8") as handle:
         handle.write(f"{json.dumps(entry)}\n")
-    _, reader = _OTHER_SOURCES["kaikki_enwiktionary"]
+    _, reader = OTHER_SOURCES["kaikki_enwiktionary"]
     assert list(reader((path,))) == [
         Entry(
             "kot",
@@ -175,7 +175,7 @@ def test_wfn_links_a_word_to_its_parent(tmp_path: Path) -> None:
             "polish-wfn-0.5/polish-wfn.tsv",
             "1\tsłowo\tsłowo\t\t\n2\tsłownik\tsłownik\t\t1\n",
         )
-    assert list(_wfn(path)) == [
+    assert list(wfn(path)) == [
         Entry("słowo"),
         Entry("słownik", links=(("słownik", "słowo", "derivation"),)),
     ]
@@ -374,7 +374,7 @@ def test_ban_pl_reads_the_text_column(tmp_path: Path) -> None:
     with zipfile.ZipFile(path, "w") as archive:
         archive.writestr("BAN-PL.csv", "id,Text,Class\n1,dwa s\u0142owa,1\n")
     (tmp_path / "password.txt").write_text("x\n", encoding="utf-8")
-    _, reader = _OTHER_SOURCES["ban_pl"]
+    _, reader = OTHER_SOURCES["ban_pl"]
     assert [entry.form for entry in reader((path,))] == ["dwa", "s\u0142owa"]
 
 
@@ -395,7 +395,7 @@ def test_youth_slang_reads_headwords_and_text(tmp_path: Path) -> None:
     path = tmp_path / "a.parquet"
     row = {"słowo slangowe": "sus/ SUS", "tekst": "To sus", "źródło": "x"}
     pq.write_table(pa.Table.from_pylist([row]), path)
-    _, reader = _OTHER_SOURCES["polish_youth_slang_classification"]
+    _, reader = OTHER_SOURCES["polish_youth_slang_classification"]
     assert list(reader((path,))) == [
         Entry("sus", "sus", qualifiers="slang"),
         Entry("SUS", "SUS", qualifiers="slang"),
@@ -458,7 +458,7 @@ def test_plwordnet_reads_lemmas_qualifiers_and_relations(
     path = tmp_path / "plwordnet.xml.gz"
     with gzip.open(path, "wt", encoding="utf-8") as handle:
         handle.write(xml)
-    _, reader = _OTHER_SOURCES["plwordnet"]
+    _, reader = OTHER_SOURCES["plwordnet"]
     entries = list(reader((path,)))
     words = [entry for entry in entries if entry.form]
     links = [link for entry in entries for link in entry.links]

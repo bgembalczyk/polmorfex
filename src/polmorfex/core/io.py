@@ -35,8 +35,8 @@ FULL_SAMPLE_LIMIT = 1000
 DEFAULT_SAMPLE_MODULUS = 100
 # Source name of rows defined by this project rather than imported.
 PROJECT_SOURCE = "polmorfex"
-_EMAIL = re.compile(r"[\w.+-]@[\w-]+\.\w")
-_COUNT_COLUMNS = ("morph", "words")
+EMAIL = re.compile(r"[\w.+-]@[\w-]+\.\w")
+COUNT_COLUMNS = ("morph", "words")
 
 
 @dataclass(frozen=True, slots=True)
@@ -177,9 +177,10 @@ def write_tsv(path: Path, columns: Sequence[str], rows: Iterable[str]) -> None:
         out.writelines(f"{row}\n" for row in rows)
 
 
-def _source_columns(
+def source_columns(
     columns: Sequence[str],
 ) -> tuple[tuple[int, ...], tuple[tuple[int, int], ...]]:
+    """Return CSV source indices and flag ``(index, bit)`` pairs."""
     csv = tuple(
         i
         for i, col in enumerate(columns)
@@ -201,7 +202,7 @@ def read_source_masks(
     if not path.is_file():
         return {}
     header = read_tsv_header(path)
-    csv, flags = _source_columns(header)
+    csv, flags = source_columns(header)
     if not csv and not flags:
         return {}
     columns = (
@@ -273,7 +274,7 @@ def write_count_table(
         (f"{morph}\t{count}", masks.get(morph, 0))
         for morph, count in sorted(counts.items())
     )
-    return write_tsv_summary(root, path, _COUNT_COLUMNS, rows, sampling)
+    return write_tsv_summary(root, path, COUNT_COLUMNS, rows, sampling)
 
 
 class SampledTsvWriter:
@@ -291,7 +292,7 @@ class SampledTsvWriter:
         """Open both TSVs and set their columns."""
         self.path, self.sample_path = paths
         self.columns = list(columns)
-        csv, flags = _source_columns(columns)
+        csv, flags = source_columns(columns)
         self._csv = csv
         self._flags = flags
         self._public = public_sources
@@ -405,7 +406,7 @@ class SampledTsvWriter:
             return
         line = "\t".join(public) + "\n"
         # Open-licensed corpora quote addresses of real people.
-        if _EMAIL.search(line):
+        if EMAIL.search(line):
             return
         if self.rows <= FULL_SAMPLE_LIMIT:
             self._buffer.append((line, sampled))
