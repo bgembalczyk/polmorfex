@@ -1,16 +1,47 @@
 """Pure morph-cutting helpers."""
 
+import unicodedata
 from collections import defaultdict
 from itertools import pairwise
 from typing import TYPE_CHECKING
 
-from polmorfex.core.morphology.constants import MORPH_SEPARATOR
+from polmorfex.core.morphology.constants import (
+    GLUED,
+    INVISIBLE,
+    MORPH_SEPARATOR,
+    TEMPLATE,
+)
 from polmorfex.core.morphology.split_reason import SplitReason
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
 
     from polmorfex.core.morphology.constants import Pair, Split
+
+
+def clean(value: str) -> str:
+    """Compose, drop invisible characters, collapse breaks and tabs."""
+    text = unicodedata.normalize("NFC", value)
+    return " ".join(INVISIBLE.sub("", text).split())
+
+
+def clean_word(value: str) -> str:
+    """Clean a word and cut what a source glued to its end."""
+    return clean(value).partition(TEMPLATE)[0].rstrip(GLUED)
+
+
+def canonical_word(value: str) -> str:
+    """Return the one key of a word in every table, or nothing.
+
+    The key is the cleaned, lowercase, composed (NFC) form. It is empty
+    if the value holds no letter. Joiners of the later tables stay in
+    the key; Stage 01 removes those words as ``reserved_character``.
+    """
+    word = clean_word(value)
+    if not is_word(word):
+        return ""
+    # Lowering can decompose a letter (``İ``), so compose again.
+    return unicodedata.normalize("NFC", word.lower())
 
 
 def is_word(token: str) -> bool:

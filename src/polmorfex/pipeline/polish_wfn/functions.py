@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io import SampledTsvWriter, read_columns
-from polmorfex.core.morphology import Pair, is_word
+from polmorfex.core.morphology import Pair, canonical_word, is_word
 from polmorfex.core.sampling import in_pair_sample
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.pipeline.relation_partition import DerivMeta
@@ -70,7 +70,7 @@ def read_links(path: Path) -> Iterator[Pair]:
             if len(parts) != COLUMNS:
                 msg = f"Malformed row at {path}:{number}"
                 raise ValueError(msg)
-            node, word, parent = parts[0], parts[1].lower(), parts[4]
+            node, word, parent = parts[0], canonical_word(parts[1]), parts[4]
             words[node] = word
             if parent:
                 links.append((word, parent))

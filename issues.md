@@ -294,7 +294,7 @@ powielonych obliczeń.
   Niezrobione: raport pokrycia relacji Kaikki/Słowosieci, które trafiają
   do `relations.tsv`, ale nie do aktywnych par (wymaga osobnej decyzji,
   zob. AUD-08); etykiety typów morfów (Metamorphosis ich nie ma).
-- [ ] **AUD-05 — Ujednolicić semantykę normalizacji słowa i relacji.**
+- [x] **AUD-05 — Ujednolicić semantykę normalizacji słowa i relacji.**
   `words.clean_word` (czyszczenie, sufiksy), `relations._word` i
   `word_relations._collect_pairs` (osobne `strip/lower` i weryfikacja
   lematów) mogą różnie interpretować wejście. Zaprojektować jeden kanoniczny
@@ -303,6 +303,44 @@ powielonych obliczeń.
   pokrycia dokumentować przed zmianą golden hashy. Sprawdzić również
   wiele lematów i UPOS w UniSegments (obecnie `UPOS.get(upos)` dla całego
   pola z potencjalnym `|`).
+
+  Wdrożenie 2026-12-18: jedna funkcja
+  [`canonical_word`](src/polmorfex/core/morphology/functions.py) (NFC,
+  usunięcie znaków niewidocznych, zwinięcie białych znaków i tabulatorów,
+  odcięcie `{{…` i doklejonej interpunkcji `GLUED`, `lower()`, ponowne NFC;
+  pusty klucz, gdy brak litery) zastąpiła siedem rozbieżnych miejsc:
+  `words.clean_word` + `lower()`, `relations.as_word`, `lemma.strip().lower()`
+  w `collect_pairs`, `PairAccumulator.record`, `load_morphynet_derivations`,
+  `parsed_wfn_links` i `polish_wfn.read_links`. `clean`/`clean_word` oraz
+  stałe `INVISIBLE`/`GLUED` przeniesiono do `core/morphology`; kopie
+  w `words`/`relations` usunięto. Test `tests/test_canonical_word.py` podaje
+  ten sam zestaw wejść (NFD/NFC, tab, nowa linia, miękki łącznik, `/`, `+`,
+  `|`, puste i same spacje, liczby) słowom, relacjom, parom fleksyjnym
+  i MorphyNet i wymaga identycznego klucza. Decyzje: `lower()`, nie
+  `casefold()`; `/` obcinany tylko na końcu (`i/lub` zostaje); `+` i `|`
+  zostają w kluczu, ale nowa reguła Stage 01 `reserved_character`
+  usuwa takie słowa jawnie (raport `01/removed/reserved_character.tsv`),
+  zamiast gubić je po cichu; lemat niebędący słowem nadal powoduje
+  odrzucenie pary i jest wymieniony w raporcie odrzuceń.
+  00c: `Entry` ma pole `homonym` (SGJP/PoliMorf `zamek:s1`, NKJP), tabela
+  `entries.tsv` zachowuje formę i lemat bez zmian i dodaje `homonym`,
+  `form_key`, `lemma_key` (wymaga przebudowy starych `00c_*`). Dalsze
+  etapy nadal liczą klucz z formy (kolumny kluczy są kontrolne), a homonim
+  nie rozróżnia słów od Stage 01 wzwyż. UniSegments: UPOS dzielony po `|`
+  i przypisywany lematom po kolei (`VERB|AUX|AUX` → `V` dla każdego); jeden
+  UPOS obejmuje wszystkie lematy, niezgodna liczba daje brak POS. Zachowanie
+  wielu lematów pinują testy: para jest zachowana tylko, gdy wszystkie
+  lematy są na liście Stage 01.
+  Pokrycie przed zmianą golden hashy: na fixtures zmieniły się tylko
+  kolumna `pos` formy `chciałabym` (pusta → `V`), nowy plik
+  `01/removed/reserved_character.tsv` i podsumowania; zbiory wierszy
+  `01/removed`, `02/removed` i wszystkie tabele 03a–04 są bez zmian. Na
+  pełnych SGJP (7 458 563 wierszy) i PoliMorf (8 505 685) klucze form
+  i lematów nie zmieniły się względem reguły Stage 01; względem
+  reguły par fleksyjnych zmienił się jeden lemat (`tłumaczył(a)` →
+  `tłumaczył(a`, już tak liczony w Stage 01), a w PoliMorf jedna forma ze
+  `+` (`P+R`) trafia teraz do `reserved_character`. NKJP1M, KORBA,
+  MorphyNet, WFN i Wiktionary nie były mierzone na pełnych danych.
 - [ ] **AUD-06 — Ochrona sortowania, kluczy i licencji na granicach etapów.**
   `morph_inventory._iter_inflection_stream` stosuje join po dwóch
   posortowanych strumieniach, a brak dopasowania daje `_EMPTY_INFL`.

@@ -22,7 +22,7 @@ from polmorfex.core.io import (
     write_summary_yaml,
 )
 from polmorfex.core.io.publication import atomic_stage
-from polmorfex.core.morphology import is_word
+from polmorfex.core.morphology import canonical_word, clean, clean_word
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import WORDS_DIRNAME, WORDS_FILENAME
 from polmorfex.core.sampling import in_canary_sample
@@ -32,8 +32,6 @@ from polmorfex.pipeline.words.constants import (
     BUCKETS,
     DICTIONARIES,
     FLUSH_WORDS,
-    GLUED,
-    INVISIBLE,
     PART_SEPARATOR,
     SET_COLUMNS,
     SOURCE_COLUMNS,
@@ -59,33 +57,20 @@ def casing(token: str) -> str:
     return "title" if token.istitle() else "mixed"
 
 
-def clean(value: str) -> str:
-    """Drop invisible characters, collapse line breaks and tabs."""
-    return " ".join(INVISIBLE.sub("", value).split())
-
-
-def clean_word(value: str) -> str:
-    """Clean a word and cut what a source glued to its end."""
-    return clean(value).partition("{{")[0].rstrip(GLUED)
-
-
 def record(entry: Entry, source_id: str, facts: Facts, counts: Counts) -> None:
     """Record the facts and counts of one ``entry``."""
-    lemma = clean_word(entry.lemma)
-    if lemma and is_word(lemma):
-        facts[lemma.lower()].update(
-            (("sources", source_id), ("lemma_in", source_id))
-        )
-    token = clean_word(entry.form)
+    lemma = canonical_word(entry.lemma)
+    if lemma:
+        facts[lemma].update((("sources", source_id), ("lemma_in", source_id)))
+    word = canonical_word(entry.form)
     # Agglutinates (``m``, ``śmy``) are pieces of words, not words.
-    if not token or not is_word(token) or entry.pos.startswith("aglt"):
+    if not word or entry.pos.startswith("aglt"):
         return
-    word = token.lower()
     found = facts[word]
     found.add(("sources", source_id))
-    found.add(("casing", casing(token)))
-    if lemma and is_word(lemma):
-        found.add(("lemmas", intern(lemma.lower())))
+    found.add(("casing", casing(clean_word(entry.form))))
+    if lemma:
+        found.add(("lemmas", intern(lemma)))
     for column, value in (
         ("pos", entry.pos),
         ("name_types", entry.name_type),

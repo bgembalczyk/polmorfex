@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 from sys import intern
 
-from polmorfex.core.morphology import Pair, is_word
+from polmorfex.core.morphology import Pair, canonical_word
 
 
 @dataclass(slots=True)
@@ -25,10 +25,9 @@ class PairAccumulator:
         lemma_allowed: bool,
     ) -> None:
         """Record one form with its lemmas, meta and tag."""
-        token = raw_form.strip()
-        if not token or not is_word(token):
+        lower = canonical_word(raw_form)
+        if not lower:
             return
-        lower = token.lower()
         meta, raw_tag = meta_and_tag
         tag = intern(raw_tag) if raw_tag else ""
         if lemma_allowed:

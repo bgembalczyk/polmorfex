@@ -4,6 +4,7 @@ from polmorfex.core.filters.filter_rule import FilterRule
 from polmorfex.core.filters.functions import (
     contains_cyrillic,
     contains_non_latin_letter,
+    has_reserved_character,
     is_code_or_id,
     is_combining_form,
     is_multiword,
@@ -75,5 +76,10 @@ WORD_LIST_FILTERS: tuple[FilterRule, ...] = (
         name="multiword",
         description="Exclude entries of more than one word.",
         matches=is_multiword,
+    ),
+    FilterRule(
+        name="reserved_character",
+        description="Exclude entries holding a joiner (``+`` or ``|``).",
+        matches=has_reserved_character,
     ),
 )

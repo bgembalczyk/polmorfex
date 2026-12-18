@@ -35,6 +35,8 @@ class Entry(NamedTuple):
     # Original groups and annotations used by morphological analysis.
     inflection: tuple[tuple[str, ...], int, str] | None = None
     base_pos: str = ""
+    # What a source put after ``:`` in a lemma to tell homonyms apart.
+    homonym: str = ""
 
 
 type EntryReader = Callable[[], Iterator[Entry]]

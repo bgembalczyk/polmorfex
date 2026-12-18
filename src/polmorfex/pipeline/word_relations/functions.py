@@ -19,7 +19,7 @@ from polmorfex.core.io import (
     write_removed_logs,
 )
 from polmorfex.core.io.publication import atomic_stage
-from polmorfex.core.morphology import Pair, is_word
+from polmorfex.core.morphology import Pair, canonical_word, clean
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import (
     WORDS_FILENAME,
@@ -87,12 +87,13 @@ def collect_pairs(
     allowed = WORKER_STATE["allowed"]
     acc = PairAccumulator(count_freq=source == SourceFlag.NKJP1M)
     for form, raw_lemmas, meta, raw_tag in reader():
-        lemmas = [
-            lemma.strip().lower() for lemma in raw_lemmas if lemma.strip()
-        ]
-        lemma_allowed = bool(lemmas) and all(
-            lemma in allowed for lemma in lemmas
-        )
+        # A lemma that is not a word makes the pair unallowed, and the
+        # report of rejections still names it.
+        named = [lemma for lemma in raw_lemmas if lemma.strip()]
+        keys = [canonical_word(lemma) for lemma in named]
+        pairs = zip(keys, named, strict=True)
+        lemmas = [key or clean(lemma).lower() for key, lemma in pairs]
+        lemma_allowed = bool(keys) and all(key in allowed for key in keys)
         acc.record(
             form,
             lemmas,
@@ -135,7 +136,7 @@ def parsed_wfn_links(readers: Iterable[EntryReader]) -> Iterator[Pair]:
     for reader in readers:
         for entry in reader():
             for word, base, _ in entry.links:
-                yield word.lower(), base.lower()
+                yield canonical_word(word), canonical_word(base)
 
 
 def load_morphynet_derivations(
@@ -146,9 +147,9 @@ def load_morphynet_derivations(
     kept: dict[Pair, tuple[int, set[DerivMeta]]] = {}
     rejected: dict[Pair, int] = {}
     for sw, tw, sp, tp, morph, atype in rows:
-        source_lemma = sw.strip().lower()
-        target_lemma = tw.strip().lower()
-        if not target_lemma or not is_word(target_lemma):
+        source_lemma = canonical_word(sw)
+        target_lemma = canonical_word(tw)
+        if not target_lemma:
             continue
         pair: Pair = (target_lemma, source_lemma)
         if (

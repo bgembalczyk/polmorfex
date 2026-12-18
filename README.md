@@ -101,7 +101,12 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   Etapy 01 i 02 odczytują te eksporty. 00c korzysta wyłącznie z tabel
   `words.tsv` etapu 00b i manifestów licencji. Pola `source_file`,
   `source_table`, `source_row`, `source_field` identyfikują pierwotny rekord
-  00a. Istniejące pliki 00c bez tych kolumn pozostają czytelne dla 01 i 02.
+  00a. Forma i lemat zostają takie, jak podało źródło; obok są `homonym`
+  (część lematu po `:`, np. `zamek:s1`) oraz kontrolne `form_key` i
+  `lemma_key`, czyli kanoniczny klucz słowa
+  ([`canonical_word`](src/polmorfex/core/morphology/functions.py): NFC,
+  bez znaków niewidocznych, małe litery), którego używają wszystkie etapy.
+  Tabele 00c ze starszym układem kolumn trzeba wygenerować ponownie.
   W starszych tabelach 00b dla CCPL, plWordNet i Psychatog brakuje informacji
   wymaganych przez normalizację; trzeba je ponownie wygenerować.
 - **01 — lista słów (`data/stages/01_words/`)** (`words`, alias `stage01`):

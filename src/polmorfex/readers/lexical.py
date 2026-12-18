@@ -709,6 +709,19 @@ def parse_metamorphosis(lines_iter: Iterable[str]) -> Iterator[Record]:
         yield parts[0], parts[1].split("|")
 
 
+def unisegments_pos(upos: str, count: int) -> list[str]:
+    """Return the coarse POS of each of ``count`` lemmas of a form.
+
+    UniSegments lists one UPOS per lemma (``VERB|AUX|AUX``). A single
+    UPOS covers every lemma; any other number of them is ambiguous, so
+    no lemma gets a POS.
+    """
+    tags = [UPOS.get(item, "") for item in upos.split("|")]
+    if len(tags) == 1:
+        return tags * count
+    return tags if len(tags) == count else [""] * count
+
+
 def parse_metamorphosis_rich(
     lines_iter: Iterable[str],
 ) -> Iterator[RichRecord]:
@@ -1121,11 +1134,12 @@ class UnisegmentsMetamorphosisReader(SourceInputReader):
         for line in lines_iter:
             form, lemmas, upos, segmentation, *_ = line.split("\t")
             group = tuple(lemmas.split("|"))
+            tags = unisegments_pos(upos, len(group))
             for i, lemma in enumerate(group):
                 yield Entry(
                     form,
                     lemma,
-                    UPOS.get(upos, ""),
+                    tags[i],
                     segmentation=segmentation.replace(" ", ""),
                     inflection=(group, int(InflectionMeta.HAS_NON_BREV), "")
                     if i == 0
@@ -1159,13 +1173,15 @@ class TabReader(SourceInputReader):
             "",
             "",
         )[:5]
+        base, _, homonym = lemma.partition(":")
         return Entry(
             form,
-            lemma.split(":", 1)[0],
+            base,
             tag,
             "" if names == COMMON_NAME else names,
             quals.replace(",", "|"),
             inflection=((parts[1].split(":", 1)[0],), tab_meta(parts), tag),
+            homonym=homonym,
         )
 
     @staticmethod
@@ -1212,7 +1228,7 @@ class Nkjp1mReader(SourceInputReader):
         form: str, lemma: str, tag: str, rich_tag: str | None
     ) -> Entry:
         """Normalize one token and its optional rich annotation."""
-        base = lemma.split(":", 1)[0]
+        base, _, homonym = lemma.partition(":")
         meta = tag_pos_meta(rich_tag) if rich_tag is not None else 0
         return Entry(
             form,
@@ -1220,6 +1236,7 @@ class Nkjp1mReader(SourceInputReader):
             tag,
             token=True,
             inflection=((base,), meta, tag if rich_tag is None else rich_tag),
+            homonym=homonym,
         )
 
     @staticmethod

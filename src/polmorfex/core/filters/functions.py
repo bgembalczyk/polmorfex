@@ -13,6 +13,7 @@ from polmorfex.core.filters.constants import (
     URL,
 )
 from polmorfex.core.filters.removed_rule import RemovedRule
+from polmorfex.core.morphology import RESERVED
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable
@@ -117,6 +118,11 @@ def is_combining_form(item: str) -> bool:
 def is_multiword(item: str) -> bool:
     """Return True if ``item`` holds more than one word."""
     return " " in item or "_" in item
+
+
+def has_reserved_character(item: str) -> bool:
+    """Return True if ``item`` holds a joiner of the later tables."""
+    return not RESERVED.isdisjoint(item)
 
 
 def apply_filters[K](

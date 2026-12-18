@@ -18,6 +18,7 @@ from polmorfex.core.io import (
     write_summary_yaml,
 )
 from polmorfex.core.io.publication import atomic_stage
+from polmorfex.core.morphology import canonical_word
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import (
     DEFAULT_PARSED_SOURCES_DIR,
@@ -44,7 +45,8 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
     from pathlib import Path
 
-COLUMNS = (*Entry._fields, "sources")
+KEY_COLUMNS = ("form_key", "lemma_key")
+COLUMNS = (*Entry._fields, *KEY_COLUMNS, "sources")
 PROVENANCE = ("source_file", "source_table", "source_row", "source_field")
 ESCAPE = re.compile(r'[\x00-\x1f"\\]')
 SAMPLE_MODULUS = 3000
@@ -102,6 +104,9 @@ def encode(entry: Entry, source: str) -> tuple[str, ...]:
         if entry.inflection
         else "",
         escape(entry.base_pos),
+        escape(entry.homonym),
+        escape(canonical_word(entry.form)),
+        escape(canonical_word(entry.lemma)),
         source,
     )
 
@@ -136,6 +141,7 @@ def decode(line: str) -> Entry:
         links,
         inflection,
         unescape(parts[12]),
+        unescape(parts[13]),
     )
 
 

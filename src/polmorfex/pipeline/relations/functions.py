@@ -12,12 +12,12 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from polmorfex.core.io import SampledTsvWriter, read_column_set, sample_path_of
-from polmorfex.core.morphology import MORPH_SEPARATOR, is_word
+from polmorfex.core.morphology import MORPH_SEPARATOR, canonical_word
 from polmorfex.core.parallel import parallel_map
 from polmorfex.core.sampling import in_pair_sample
 from polmorfex.core.source_flags import public_source_ids
 from polmorfex.pipeline.parsed_sources import parsed_word_inputs
-from polmorfex.pipeline.words import BUCKETS, bucket_of, clean_word
+from polmorfex.pipeline.words import BUCKETS, bucket_of
 from polmorfex.readers import reader_inputs
 
 if TYPE_CHECKING:
@@ -37,29 +37,23 @@ from polmorfex.pipeline.relations.constants import (
 from polmorfex.pipeline.relations.relations import Relations
 
 
-def as_word(value: str) -> str:
-    """Return ``value`` as a word of the list, or nothing."""
-    cleaned = clean_word(value)
-    return cleaned.lower() if cleaned and is_word(cleaned) else ""
-
-
 def entry_relations(entry: Entry) -> Iterator[Key]:
     """Yield what one occurrence says about two words."""
     # Agglutinates are pieces of words, not words.
     if entry.pos.startswith("aglt"):
         return
-    word = as_word(entry.form)
-    lemma = as_word(entry.lemma)
+    word = canonical_word(entry.form)
+    lemma = canonical_word(entry.lemma)
     if word and lemma and lemma != word:
         yield word, lemma, "inflection"
     # ``base+-suffix`` or ``prefix-+base``: the words are the bases.
     for formation in filter(None, entry.formation.split("|")):
         for part in formation.split(MORPH_SEPARATOR):
             base = "" if part.startswith("-") or part.endswith("-") else part
-            if (base := as_word(base)) and base != word:
+            if (base := canonical_word(base)) and base != word:
                 yield word, base, "derivation"
     for raw_word, raw_other, relation in entry.links:
-        word, other = as_word(raw_word), as_word(raw_other)
+        word, other = canonical_word(raw_word), canonical_word(raw_other)
         if word and other and word != other:
             if relation in SYMMETRIC:
                 word, other = sorted((word, other))
