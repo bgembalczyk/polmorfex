@@ -12,7 +12,7 @@ algorytmizują	kaikki_enwiktionary,polimorf,sgjp	-	algorytmizować	fin:pl:ter:im
 aluminon	kaikki_plwiktionary	-	-	-	-	-	-	-	-	-	lower	-
 ambasadorowaniach	polimorf,sgjp	-	ambasadorować	ger:pl:loc:n:imperf:aff	-	-	-	-	-	-	lower	-
 anachronizmowi	kaikki_enwiktionary,polimorf,sgjp	-	anachronizm	subst:sg:dat:m3	-	-	-	-	-	-	lower	-
-anarchokapitalizm	kaikki_enwiktionary,kaikki_plwiktionary,morphynet	kaikki_enwiktionary,kaikki_plwiktionary,morphynet	anarchokapitalizm	N	-	-	-	anarcho:prefix	anarcho-+kapitalizm	-	lower	-
+anarchokapitalizm	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,plwiktionary	kaikki_enwiktionary,kaikki_plwiktionary,morphynet	anarchokapitalizm	N	-	-	-	anarcho:prefix	anarcho-+kapitalizm	-	lower	-
 antosiach	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	antosia|antoś	subst:pl:loc:f|subst:pl:loc:m1	imię	-	-	-	-	-	title	-
 antybangladeskiemu	kaikki_plwiktionary	-	antybangladeski	J	-	-	-	-	-	-	lower	-
 antychrystowości	polimorf,sgjp	-	antychrystowość	subst:pl:gen:f|subst:pl:nom.acc.voc:f|subst:sg:dat.loc:f|subst:sg:gen:f|subst:sg:voc:f	-	-	-	-	-	-	lower	-
@@ -22,7 +22,7 @@ antysemickości	polimorf,sgjp	-	antysemickość	subst:pl:gen:f|subst:pl:nom.acc.
 antyserbskość	kaikki_plwiktionary,morphynet	morphynet	antyserbskość	N	-	-	-	ość:suffix	-	-	lower	-
 antystenesa	polimorf	-	antystenes	subst:sg:gen.acc:m1	imię	zwykle_lp	-	-	-	-	title	-
 antyszambruj	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	antyszambrować	impt:sg:sec:imperf	-	przest.	-	-	-	-	lower	-
-aor.	kaikki_enwiktionary,kaikki_plwiktionary	kaikki_enwiktionary,kaikki_plwiktionary	aor.	N	-	-	-	-	-	-	lower	-
+aor.	kaikki_enwiktionary,kaikki_plwiktionary,plwiktionary	kaikki_enwiktionary,kaikki_plwiktionary	aor.	N	-	-	-	-	-	-	lower	-
 apteczkom	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	apteczka	subst:pl:dat:f	-	-	-	-	-	-	lower	-
 arbaletu	kaikki_enwiktionary,polimorf,sgjp	-	arbalet	subst:sg:gen:m3	-	-	-	-	-	-	lower	-
 arcydzięglowy	kaikki_plwiktionary,morphynet,polimorf,sgjp	morphynet,polimorf,sgjp	arcydzięglowy	adj:sg:acc:m3:pos|adj:sg:nom.voc:m1.m2.m3:pos	-	-	-	owy:suffix	-	-	lower	-
@@ -62,7 +62,7 @@ blacheccy	polimorf,sgjp	-	blachecki	subst:pl:nom.voc:m1	nazwisko	-	-	-	-	-	title
 blachurą	polimorf,sgjp	-	blachura	subst:sg:inst:f|subst:sg:inst:m1	nazwisko	-	-	-	-	-	title	-
 bledniałoby	polimorf,sgjp	-	blednieć	cond:sg:n:ter:imperf	-	-	-	-	-	-	lower	-
 blichującą	polimorf,sgjp	-	blichować	pact:sg:acc.inst:f:imperf:aff	-	-	-	-	-	-	lower	-
-blu-ray	ccpl,kaikki_enwiktionary,kaikki_plwiktionary	ccpl,kaikki_enwiktionary,kaikki_plwiktionary	blu-ray	N	-	-	-	-	-	en	lower|mixed	-
+blu-ray	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,plwiktionary	ccpl,kaikki_enwiktionary,kaikki_plwiktionary	blu-ray	N	-	-	-	-	-	en	lower|mixed	-
 blumkowski	polimorf,sgjp	polimorf,sgjp	blumkowski	subst:sg:nom:m1|subst:sg:voc:m1	nazwisko	-	-	-	-	-	title	-
 boguszowiczanki	kaikki_plwiktionary	-	boguszowiczanka	N	-	-	-	-	-	-	lower	-
 boliwariańska	polimorf,sgjp	-	boliwariański	adj:sg:nom.voc:f:pos	-	-	-	-	-	-	lower	-
@@ -92,7 +92,7 @@ celerowie	polimorf,sgjp	-	celer	subst:pl:nom.voc:m1	nazwisko	-	-	-	-	-	title	-
 cerberowskim	polimorf,sgjp	-	cerberowski	adj:pl:dat:m1.m2.m3.f.n:pos|adj:sg:inst:m1.m2.m3.n:pos|adj:sg:loc:m1.m2.m3.n:pos	-	-	-	-	-	-	lower	-
 ceremoniarsku	polimorf,sgjp	-	ceremoniarski	adjp:dat	-	-	-	-	-	-	lower	-
 certyfikacją	kaikki_enwiktionary,polimorf,sgjp	-	certyfikacja	subst:sg:inst:f	-	-	-	-	-	-	lower	-
-cha	ccpl,kaikki_plwiktionary,korba,nkjp1m,polimorf,sgjp	ccpl,kaikki_plwiktionary,korba,nkjp1m,polimorf,sgjp	cha	interj|xxx	-	-	-	-	-	-	lower|title	ccpl=1|korba=3|nkjp1m=3
+cha	ccpl,kaikki_plwiktionary,korba,nkjp1m,plwiktionary,polimorf,sgjp	ccpl,kaikki_plwiktionary,korba,nkjp1m,polimorf,sgjp	cha	interj|xxx	-	-	-	-	-	-	lower|title	ccpl=1|korba=3|nkjp1m=3
 chandrujemy	polimorf,sgjp	-	chandrować	fin:pl:pri:imperf	-	indyw.	-	-	-	-	lower	-
 chlubotałabyś	polimorf,sgjp	-	chlubotać	cond:sg:f:sec:imperf	-	-	-	-	-	-	lower	-
 chmielników	kaikki_plwiktionary,polimorf,sgjp	-	chmielnik	subst:pl:gen.acc:m1|subst:pl:gen:m3	nazwa_geograficzna|nazwisko	zwykle_lp	-	-	-	-	lower|title	-
@@ -109,10 +109,10 @@ chwytniejszego	polimorf,sgjp	-	chwytny	adj:sg:acc:m1.m2:com|adj:sg:gen:m1.m2.m3.
 chybotał	kaikki_enwiktionary,nkjp1m,polimorf,sgjp	-	chybotać	praet:sg:m1.m2.m3:imperf|praet:sg:m1.m2.m3:ter:imperf|praet:sg:m3:imperf	-	rzad.	-	-	-	-	lower	nkjp1m=1
 chybowu	polimorf,sgjp	-	chybów	subst:sg:dat:m3	nazwa_geograficzna	arch._(tylko_po_"ku")	-	-	-	-	title	-
 chłepczą	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	chłeptać	fin:pl:ter:imperf	-	-	-	-	-	-	lower	-
-chłopięcość	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,polimorf,sgjp	kaikki_plwiktionary,morphynet,polimorf,sgjp	chłopięcość	subst:sg:acc:f|subst:sg:nom:f	-	-	-	ość:suffix	-	-	lower	-
+chłopięcość	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,plwiktionary,polimorf,sgjp	kaikki_plwiktionary,morphynet,polimorf,sgjp	chłopięcość	subst:sg:acc:f|subst:sg:nom:f	-	-	-	ość:suffix	-	-	lower	-
 ciapanemu	polimorf,sgjp	-	ciapać	ppas:sg:dat:m1.m2.m3.n:imperf:aff	-	-	-	-	-	-	lower	-
 ciekłby	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	ciec|cieknąć	cond:sg:m1.m2.m3:ter:imperf	-	rzad.	-	-	-	-	lower	-
-ciemięga	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,polimorf,sgjp	ciemięga	subst:sg:nom:f|subst:sg:nom:m1	nazwisko	daw.|obraź.|pejor.|pot.	-	-	-	-	lower|title	-
+ciemięga	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,plwiktionary,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,polimorf,sgjp	ciemięga	subst:sg:nom:f|subst:sg:nom:m1	nazwisko	daw.|obraź.|pejor.|pot.	-	-	-	-	lower|title	-
 cierpnęłaś	kaikki_enwiktionary,polimorf,sgjp	-	cierpnąć	praet:sg:f:sec:imperf	-	rzad.	-	-	-	-	lower	-
 cipcię	kaikki_enwiktionary,polimorf	-	cipcia	subst:sg:acc:f	-	-	-	-	-	-	lower	-
 cisieńskości	polimorf,sgjp	-	cisieńskość	subst:pl:gen:f|subst:pl:nom.acc.voc:f|subst:sg:dat.loc:f|subst:sg:gen:f|subst:sg:voc:f	-	-	-	-	-	-	lower	-
@@ -123,7 +123,7 @@ cudzołożyłem	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	cudzoło
 cudzącego	polimorf,sgjp	-	cudzić	pact:sg:acc:m1.m2:imperf:aff|pact:sg:gen:m1.m2.m3.n:imperf:aff	-	daw.	-	-	-	-	lower	-
 cukrowaciałbym	polimorf,sgjp	-	cukrowacieć	cond:sg:m1.m2.m3:pri:imperf	-	-	-	-	-	-	lower	-
 cy-jang	polimorf,sgjp	polimorf,sgjp	cy-jang	subst:sg:nom:m1	nazwisko	-	-	-	-	-	mixed	-
-cyberprzestrzeń	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,polimorf,sgjp	cyberprzestrzeń	subst:sg:acc:f|subst:sg:nom:f	-	przest.	-	cyber:prefix	cyber-+przestrzeń	-	lower	-
+cyberprzestrzeń	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,plwiktionary,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,polimorf,sgjp	cyberprzestrzeń	subst:sg:acc:f|subst:sg:nom:f	-	przest.	-	cyber:prefix	cyber-+przestrzeń	-	lower	-
 cyklad	kaikki_enwiktionary,kaikki_plwiktionary	-	cyklady	N	-	-	-	-	-	-	title	-
 cyreneńskościom	polimorf,sgjp	-	cyreneńskość	subst:pl:dat:f	-	-	-	-	-	-	lower	-
 czajtją	polimorf	-	czajtja	subst:sg:inst:f	-	-	-	-	-	-	lower	-
@@ -133,7 +133,7 @@ czarterowaliście	kaikki_enwiktionary,polimorf,sgjp	-	czarterować	praet:pl:m1:s
 czternastoosobowym	kaikki_plwiktionary,polimorf	-	czternastoosobowy	adj:pl:dat:m1.m2.m3.f.n:pos|adj:sg:inst:m1.m2.m3.n:pos|adj:sg:loc:m1.m2.m3.n:pos	-	-	-	-	-	-	lower	-
 czteroczłonowi	kaikki_plwiktionary,polimorf	-	czteroczłon|czteroczłonowy	J|subst:sg:dat:m3	-	-	-	-	-	-	lower	-
 czwornikowi	polimorf,sgjp	-	czwornik	subst:sg:dat:m3	-	-	-	-	-	-	lower	-
-cążki	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	cążki	subst:pl:nom.acc.voc:n:pt	-	zdrobn.	-	ki:suffix	cęgi+-ki	-	lower	-
+cążki	kaikki_enwiktionary,kaikki_plwiktionary,plwiktionary,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	cążki	subst:pl:nom.acc.voc:n:pt	-	zdrobn.	-	ki:suffix	cęgi+-ki	-	lower	-
 dargiewicza	kaikki_enwiktionary,polimorf,sgjp	-	dargiewicz	subst:sg:gen.acc:m1	nazwisko	-	-	-	-	-	title	-
 darulach	kaikki_enwiktionary,polimorf,sgjp	-	darul	subst:pl:loc:m1	nazwisko	-	-	-	-	-	title	-
 decymującej	polimorf,sgjp	-	decymować	pact:sg:gen.dat.loc:f:imperf:aff	-	daw.	-	-	-	-	lower	-
@@ -150,7 +150,7 @@ deszczochron	polimorf,sgjp	polimorf,sgjp	deszczochron	subst:sg:nom.acc:m3	-	daw.
 deszczystością	polimorf,sgjp	-	deszczystość	subst:sg:inst:f	-	-	-	-	-	-	lower	-
 detonowali	kaikki_enwiktionary,polimorf,sgjp	-	detonować	praet:pl:m1:imperf|praet:pl:m1:ter:imperf	-	-	-	-	-	-	lower	-
 diabolizowałbyś	polimorf,sgjp	-	diabolizować	cond:sg:m1.m2.m3:sec:imperf	-	-	-	-	-	-	lower	-
-dialektyk	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,polimorf,sgjp	dialektyk|dialektyka	subst:pl:gen:f|subst:sg:nom:m|subst:sg:nom:m1	-	pot.	-	-	-	-	lower|title	korba=1
+dialektyk	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,plwiktionary,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,polimorf,sgjp	dialektyk|dialektyka	subst:pl:gen:f|subst:sg:nom:m|subst:sg:nom:m1	-	pot.	-	-	-	-	lower|title	korba=1
 dichroiczno	polimorf	-	dichroiczny	adja	-	-	-	-	-	-	lower	-
 dietylowego	polimorf	-	dietylowy	adj:sg:acc:m1.m2:pos|adj:sg:gen:m1.m2.m3.n:pos	-	-	-	-	-	-	lower	-
 diuperom	polimorf,sgjp	-	diupero	subst:pl:dat:m1	nazwisko	-	-	-	-	-	title	-
@@ -220,7 +220,7 @@ engelmannów	polimorf	-	engelmann	subst:pl:gen.acc:m1	nazwisko	-	-	-	-	-	title	-
 esperantystki	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	esperantystka	subst:pl:nom.acc.voc:f|subst:sg:gen:f	-	-	-	-	-	-	lower	-
 etruskologicznego	kaikki_plwiktionary	-	etruskologiczny	J	-	-	-	-	-	-	lower	-
 eure	polimorf	polimorf	eure	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:n:ncol	nazwa_geograficzna	zwykle_lp	-	-	-	-	title	-
-ewakuować	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	ewakuować	inf:imperf|inf:imperf.perf|inf:perf	-	-	-	ować:suffix	la:ēvacuāre+-ować	-	lower	korba=1|nkjp1m=2
+ewakuować	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,plwiktionary,polimorf,sgjp	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	ewakuować	inf:imperf|inf:imperf.perf|inf:perf	-	-	-	ować:suffix	la:ēvacuāre+-ować	-	lower	korba=1|nkjp1m=2
 ewodie	polimorf,sgjp	-	ewodia	subst:pl:nom.acc.voc:f	imię	-	-	-	-	-	title	-
 expresy	polimorf,sgjp	-	expres	subst:pl:nom.acc.voc:m3	-	-	-	-	-	-	lower	-
 fakturowalibyście	polimorf,sgjp	-	fakturować	cond:pl:m1:sec:imperf	-	-	-	-	-	-	lower	-
@@ -292,11 +292,11 @@ halfwindy	polimorf,sgjp	-	halfwind	subst:pl:nom.acc.voc:m3	-	-	-	-	-	-	lower	-
 halicku	polimorf,sgjp	-	halicki	adjp:dat	-	-	-	-	-	-	lower	-
 harasimie	kaikki_enwiktionary,polimorf,sgjp	-	harasim	subst:sg:loc:m1|subst:sg:voc:m1	nazwisko	-	-	-	-	-	title	-
 hasiów	kaikki_enwiktionary,polimorf,sgjp	-	haś	subst:pl:gen.acc:m1	nazwisko	-	-	-	-	-	title	-
-head-banging	kaikki_plwiktionary	kaikki_plwiktionary	head-banging	N	-	-	-	-	-	-	lower	-
+head-banging	kaikki_plwiktionary,plwiktionary	kaikki_plwiktionary	head-banging	N	-	-	-	-	-	-	lower	-
 higrometru	kaikki_enwiktionary,polimorf,sgjp	-	higrometr	subst:sg:gen:m3	-	-	-	-	-	-	lower	-
 hipnoanalgezją	polimorf	-	hipnoanalgezja	subst:sg:inst:f	-	-	-	-	-	-	lower	-
 hipnodramo	polimorf	-	hipnodrama	subst:sg:voc:f	-	-	-	-	-	-	lower	-
-hipoteza	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,nkjp1m,polimorf,sgjp	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,nkjp1m,polimorf,sgjp	hipoteza	subst:sg:nom:f	-	-	-	-	-	fr	lower	nkjp1m=1
+hipoteza	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,nkjp1m,plwiktionary,polimorf,sgjp	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,nkjp1m,polimorf,sgjp	hipoteza	subst:sg:nom:f	-	-	-	-	-	fr	lower	nkjp1m=1
 hismatach	polimorf	-	hismat	subst:pl:loc:m3	-	-	-	-	-	-	lower	-
 holyfieldów	polimorf	-	holyfield	subst:pl:gen.acc:m1	nazwisko	-	-	-	-	-	title	-
 homeryzowałaby	polimorf,sgjp	-	homeryzować	cond:sg:f:ter:imperf	-	-	-	-	-	-	lower	-
@@ -354,7 +354,7 @@ kapucia	polimorf	-	kapuć	subst:sg:gen.acc:m2|subst:sg:gen:m3	-	-	-	-	-	-	lower	
 karburyzowała	polimorf,sgjp	-	karburyzować	praet:sg:f:imperf|praet:sg:f:ter:imperf	-	-	-	-	-	-	lower	-
 kardanowe	polimorf,sgjp	-	kardanowy	adj:pl:acc:m2.m3.f.n:pos|adj:pl:nom.voc:m2.m3.f.n:pos|adj:sg:acc:n:pos|adj:sg:nom.voc:n:pos	-	-	-	-	-	-	lower	-
 karpikową	polimorf	-	karpikowy	adj:sg:acc:f:pos|adj:sg:inst:f:pos	-	-	-	-	-	-	lower	-
-kartuzja	kaikki_plwiktionary,polimorf,sgjp	kaikki_plwiktionary,polimorf,sgjp	kartuzja	subst:sg:nom:f	-	daw.	-	-	-	-	lower	-
+kartuzja	kaikki_plwiktionary,plwiktionary,polimorf,sgjp	kaikki_plwiktionary,polimorf,sgjp	kartuzja	subst:sg:nom:f	-	daw.	-	-	-	-	lower	-
 katoństwu	polimorf,sgjp	-	katoństwo	subst:sg:dat:n:ncol	-	-	-	-	-	-	lower	-
 kauczukodajno	polimorf,sgjp	-	kauczukodajny	adja	-	-	-	-	-	-	lower	-
 kałęko	polimorf,sgjp	-	kałęka	subst:sg:voc:f|subst:sg:voc:m1	nazwisko	-	-	-	-	-	title	-
@@ -378,7 +378,7 @@ komunikowanej	polimorf,sgjp	-	komunikować	ppas:sg:gen.dat.loc:f:imperf:aff	-	-	
 konceptualizowani	polimorf,sgjp	-	konceptualizować	ppas:pl:nom.voc:m1:imperf:aff	-	-	-	-	-	-	lower	-
 konfirmowałem	polimorf,sgjp	-	konfirmować	praet:sg:m1.m2.m3:pri:imperf.perf	-	-	-	-	-	-	lower	-
 koniugację	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	koniugacja	subst:sg:acc:f	-	jęz.	-	-	-	-	lower	-
-konserwować	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	konserwować	inf:imperf	-	-	-	ować:suffix	la:cōnservō+-ować	-	lower	korba=14|nkjp1m=1
+konserwować	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,plwiktionary,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	konserwować	inf:imperf	-	-	-	ować:suffix	la:cōnservō+-ować	-	lower	korba=14|nkjp1m=1
 konsolidacyjno	polimorf,sgjp	-	konsolidacyjny	adja	-	-	-	-	-	-	lower	-
 konstantyńskim	kaikki_plwiktionary,polimorf,sgjp	-	konstantyński	adj:pl:dat:m1.m2.m3.f.n:pos|adj:sg:inst:m1.m2.m3.n:pos|adj:sg:loc:m1.m2.m3.n:pos	-	-	-	-	-	-	lower	-
 kopiel	polimorf,sgjp	polimorf,sgjp	kopiel	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f|subst:sg:nom:m1	nazwisko	-	-	-	-	-	title	-
@@ -434,11 +434,11 @@ lakierniczościami	polimorf,sgjp	-	lakierniczość	subst:pl:inst:f	-	-	-	-	-	-	l
 landszaftowe	polimorf,sgjp	-	landszaftowy	adj:pl:acc:m2.m3.f.n:pos|adj:pl:nom.voc:m2.m3.f.n:pos|adj:sg:acc:n:pos|adj:sg:nom.voc:n:pos	-	przest.	-	-	-	-	lower	-
 laskowcom	kaikki_enwiktionary,polimorf,sgjp	-	laskowiec	subst:pl:dat:m3	nazwa_geograficzna	zwykle_lp	-	-	-	-	lower|title	-
 late	ccpl,nkjp1m	ccpl,nkjp1m	late	subst:sg:acc:m3|xxx	-	-	-	-	-	-	lower	ccpl=1|nkjp1m=1
-laurowy	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	laurowy	adj:sg:acc:m3:pos|adj:sg:nom.voc:m1.m2.m3:pos	-	-	-	owy:suffix	laur+-owy	-	lower	nkjp1m=1
+laurowy	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,plwiktionary,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	laurowy	adj:sg:acc:m3:pos|adj:sg:nom.voc:m1.m2.m3:pos	-	-	-	owy:suffix	laur+-owy	-	lower	nkjp1m=1
 leciuśkością	polimorf,sgjp	-	leciuśkość	subst:sg:inst:f	-	-	-	-	-	-	lower	-
 lecznik	polimorf,sgjp	polimorf,sgjp	lecznik	subst:sg:nom:m1	-	indyw.	-	-	-	-	lower	-
 libawskim	polimorf,sgjp	-	libawski	adj:pl:dat:m1.m2.m3.f.n:pos|adj:sg:inst:m1.m2.m3.n:pos|adj:sg:loc:m1.m2.m3.n:pos	-	-	-	-	-	-	lower	-
-lichtarz	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	lichtarz	subst:sg:nom.acc:m3	-	rzad.	-	-	-	gmh	lower	-
+lichtarz	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,plwiktionary,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	lichtarz	subst:sg:nom.acc:m3	-	rzad.	-	-	-	gmh	lower	-
 lichtarzy	kaikki_enwiktionary,kaikki_plwiktionary,korba,polimorf,sgjp	-	lichtarz	subst:pl:gen:m|subst:pl:gen:m3	-	-	-	-	-	-	lower|title	korba=2
 liczmańscy	polimorf,sgjp	-	liczmański	adj:pl:nom.voc:m1:pos|subst:pl:nom.voc:m1	nazwisko	-	-	-	-	-	lower|title	-
 liganym	polimorf,sgjp	-	ligać	ppas:pl:dat:m1.m2.m3.f.n:imperf:aff|ppas:sg:inst.loc:m1.m2.m3.n:imperf:aff	-	gwar.	-	-	-	-	lower	-
@@ -460,7 +460,7 @@ ludno	kaikki_enwiktionary,polimorf,sgjp	polimorf,sgjp	ludno|ludny	adja|adv:pos	-
 ludożercą	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	ludożerca	subst:sg:inst:m1	-	-	-	-	-	-	lower	-
 lukańskim	kaikki_plwiktionary	-	lukański	J	-	-	-	-	-	-	lower	-
 lukańską	kaikki_plwiktionary	-	lukański	J	-	-	-	-	-	-	lower	-
-lumbago	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	lumbago	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:n:ncol	-	med.	-	-	-	['la|la	lower	-
+lumbago	kaikki_enwiktionary,kaikki_plwiktionary,plwiktionary,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	lumbago	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:n:ncol	-	med.	-	-	-	['la|la	lower	-
 luminarzowy	korba	korba	-	-	-	-	-	-	-	-	-	-
 lututowsku	polimorf,sgjp	-	lututowski	adjp:dat	-	-	-	-	-	-	lower	-
 luziński	polimorf,sgjp	polimorf,sgjp	luziński	adj:sg:acc:m3:pos|adj:sg:nom.voc:m1.m2.m3:pos|subst:sg:nom:m1|subst:sg:voc:m1	nazwisko	-	-	-	-	-	lower|title	-
@@ -475,7 +475,7 @@ makrosocjologio	polimorf,sgjp	-	makrosocjologia	subst:sg:voc:f	-	-	-	-	-	-	lower
 makselany	polimorf,sgjp	-	makselan	depr:pl:nom.acc.voc:m2	nazwisko	-	-	-	-	-	title	-
 mamertem	polimorf,sgjp	-	mamert	subst:sg:inst:m1	imię	-	-	-	-	-	title	-
 mamlanymi	polimorf,sgjp	-	mamlać|mamleć	ppas:pl:inst:m1.m2.m3.f.n:imperf:aff	-	-	-	-	-	-	lower	-
-mandatowy	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,nkjp1m,polimorf,sgjp	kaikki_plwiktionary,morphynet,nkjp1m,polimorf,sgjp	mandatowy	adj:sg:acc:m3:pos|adj:sg:nom.voc:m1.m2.m3:pos	-	-	-	owy:suffix	-	-	lower	-
+mandatowy	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,nkjp1m,plwiktionary,polimorf,sgjp	kaikki_plwiktionary,morphynet,nkjp1m,polimorf,sgjp	mandatowy	adj:sg:acc:m3:pos|adj:sg:nom.voc:m1.m2.m3:pos	-	-	-	owy:suffix	-	-	lower	-
 mandeistycznego	polimorf	-	mandeistyczny	adj:sg:acc:m1.m2:pos|adj:sg:gen:m1.m2.m3.n:pos	-	-	-	-	-	-	lower	-
 margoninianek	polimorf,sgjp	-	margoninianka	subst:pl:gen:f	-	-	-	-	-	-	lower	-
 marszalce	polimorf,sgjp	-	marszalec	depr:pl:nom.acc.voc:m2	nazwisko	-	-	-	-	-	title	-
@@ -584,7 +584,7 @@ nawytyka	polimorf,sgjp	-	nawytykać	fin:sg:ter:perf	-	rzad.	-	-	-	-	lower	-
 nazachwycałbym	polimorf,sgjp	-	nazachwycać	cond:sg:m1.m2.m3:pri:perf	-	-	-	-	-	-	lower	-
 nazamawiaj	kaikki_enwiktionary,polimorf,sgjp	-	nazamawiać	impt:sg:sec:perf	-	-	-	-	-	-	lower	-
 nazuciach	polimorf,sgjp	-	nazuć	ger:pl:loc:n:perf:aff	-	daw.	-	-	-	-	lower	-
-nazwać	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp,wiktionary_suffixes	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	nazwać	inf:perf	-	-	-	ać:suffix|na:prefix	-	-	lower	ccpl=8|korba=22|nkjp1m=26
+nazwać	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,plwiktionary,polimorf,sgjp,wiktionary_suffixes	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	nazwać	inf:perf	-	-	-	ać:suffix|na:prefix	-	-	lower	ccpl=8|korba=22|nkjp1m=26
 naładowałyby	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	naładować	cond:pl:m2.m3.f.n:ter:perf	-	-	-	-	-	-	lower	-
 nażerujesz	polimorf,sgjp	-	nażerować	fin:sg:sec:perf	-	-	-	-	-	-	lower	-
 nażętej	polimorf,sgjp	-	nażąć	ppas:sg:gen.dat.loc:f:perf:aff	-	-	-	-	-	-	lower	-
@@ -725,7 +725,7 @@ niemoręgowatych	polimorf,sgjp	-	niemoręgowaty	adj:pl:acc:m1:pos|adj:pl:gen:m1.
 niemrowiastość	polimorf,sgjp	polimorf,sgjp	niemrowiastość	subst:sg:acc:f|subst:sg:nom:f	-	-	-	-	-	-	lower	-
 niemumifikowane	kaikki_plwiktionary,polimorf,sgjp	-	mumifikować	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:neg|ppas:sg:nom.acc.voc:n:imperf:neg	-	-	-	-	-	-	lower	-
 nienaddziałowość	polimorf,sgjp	polimorf,sgjp	nienaddziałowość	subst:sg:acc:f|subst:sg:nom:f	-	-	-	-	-	-	lower	-
-nienadpicie	kaikki_plwiktionary,polimorf,sgjp	kaikki_plwiktionary	nadpić|nienadpicie	N|ger:sg:nom.acc:n:perf:neg	-	-	-	-	-	-	lower	-
+nienadpicie	kaikki_plwiktionary,plwiktionary,polimorf,sgjp	kaikki_plwiktionary	nadpić|nienadpicie	N|ger:sg:nom.acc:n:perf:neg	-	-	-	-	-	-	lower	-
 nienaftodajnego	polimorf,sgjp	-	nienaftodajny	adj:sg:acc:m1.m2:pos|adj:sg:gen:m1.m2.m3.n:pos	-	-	-	-	-	-	lower	-
 nienamieszanych	polimorf,sgjp	-	namieszać	ppas:pl:acc:m1:perf:neg|ppas:pl:gen.loc:m1.m2.m3.f.n:perf:neg	-	-	-	-	-	-	lower	-
 nienamocowania	polimorf,sgjp	-	namocować	ger:pl:nom.acc:n:perf:neg|ger:sg:gen:n:perf:neg	-	-	-	-	-	-	lower	-
@@ -886,7 +886,7 @@ niesnowsurfingowi	polimorf	-	niesnowsurfingowy	adj:pl:nom.voc:m1:pos	-	-	-	-	-	-
 niesonetycznościom	polimorf,sgjp	-	niesonetyczność	subst:pl:dat:f	-	-	-	-	-	-	lower	-
 niespytkowickiej	polimorf,sgjp	-	niespytkowicki	adj:sg:dat:f:pos|adj:sg:gen:f:pos|adj:sg:loc:f:pos	-	-	-	-	-	-	lower	-
 niesromowemu	polimorf,sgjp	-	niesromowy	adj:sg:dat:m1.m2.m3.n:pos	-	-	-	-	-	-	lower	-
-niestablicowanie	kaikki_plwiktionary	kaikki_plwiktionary	niestablicowanie|stablicować	N|V	-	-	-	-	-	-	lower	-
+niestablicowanie	kaikki_plwiktionary,plwiktionary	kaikki_plwiktionary	niestablicowanie|stablicować	N|V	-	-	-	-	-	-	lower	-
 niestarokatolickimi	polimorf,sgjp	-	niestarokatolicki	adj:pl:inst:m1.m2.m3.f.n:pos	-	-	-	-	-	-	lower	-
 niestawowa	polimorf,sgjp	-	niestawowy	adj:sg:nom.voc:f:pos	-	-	-	-	-	-	lower	-
 niestelefonizowaniami	polimorf,sgjp	-	stelefonizować	ger:pl:inst:n:perf:neg	-	-	-	-	-	-	lower	-
@@ -939,7 +939,7 @@ niewistowań	polimorf,sgjp	-	wistować	ger:pl:gen:n:imperf:neg	-	-	-	-	-	-	lower
 niewmarzłą	polimorf,sgjp	-	niewmarzły	adj:sg:acc:f:pos|adj:sg:inst:f:pos	-	-	-	-	-	-	lower	-
 niewrzucanej	polimorf,sgjp	-	wrzucać	ppas:sg:gen.dat.loc:f:imperf:neg	-	-	-	-	-	-	lower	-
 niewybalastowanemu	polimorf,sgjp	-	wybalastować	ppas:sg:dat:m1.m2.m3.n:perf:neg	-	mors.	-	-	-	-	lower	-
-niewycieranie	kaikki_plwiktionary,polimorf,sgjp	kaikki_plwiktionary	niewycieranie|wycierać	N|ger:sg:nom.acc:n:imperf:neg	-	-	-	-	-	-	lower	-
+niewycieranie	kaikki_plwiktionary,plwiktionary,polimorf,sgjp	kaikki_plwiktionary	niewycieranie|wycierać	N|ger:sg:nom.acc:n:imperf:neg	-	-	-	-	-	-	lower	-
 niewycyrklona	polimorf,sgjp	-	wycyrklić	ppas:sg:nom.voc:f:perf:neg	-	daw.	-	-	-	-	lower	-
 niewygubieniach	polimorf,sgjp	-	wygubić	ger:pl:loc:n:perf:neg	-	-	-	-	-	-	lower	-
 niewygłaskiwanej	polimorf,sgjp	-	wygłaskiwać	ppas:sg:gen.dat.loc:f:imperf:neg	-	-	-	-	-	-	lower	-
@@ -1009,7 +1009,7 @@ nieścigłą	polimorf,sgjp	-	nieścigły	adj:sg:acc:f:pos|adj:sg:inst:f:pos	-	-	
 nieścięgnowościami	polimorf,sgjp	-	nieścięgnowość	subst:pl:inst:f	-	-	-	-	-	-	lower	-
 nieślizgarskimi	polimorf,sgjp	-	nieślizgarski	adj:pl:inst:m1.m2.m3.f.n:pos	-	-	-	-	-	-	lower	-
 nieśmiejąca	polimorf,sgjp	-	śmiać|śmieć	pact:sg:nom.voc:f:imperf:neg	-	-	-	-	-	-	lower	-
-nieśnieżenie	kaikki_plwiktionary,polimorf,sgjp	kaikki_plwiktionary	nieśnieżenie|śnieżyć	N|ger:sg:nom.acc:n:imperf:neg	-	-	-	-	-	-	lower	-
+nieśnieżenie	kaikki_plwiktionary,plwiktionary,polimorf,sgjp	kaikki_plwiktionary	nieśnieżenie|śnieżyć	N|ger:sg:nom.acc:n:imperf:neg	-	-	-	-	-	-	lower	-
 nieśrodkowodunajskim	polimorf	-	nieśrodkowodunajski	adj:pl:dat:m1.m2.m3.f.n:pos|adj:sg:inst:m1.m2.m3.n:pos|adj:sg:loc:m1.m2.m3.n:pos	-	-	-	-	-	-	lower	-
 nieżywe	kaikki_enwiktionary,kaikki_plwiktionary,korba,polimorf,sgjp	-	nieżywy	adj:pl:acc:f:pos|adj:pl:acc:m2.m3.f.n:pos|adj:pl:acc:m:pos|adj:pl:nom.voc:m2.m3.f.n:pos|adj:sg:acc:n:pos|adj:sg:nom.voc:n:pos	-	-	-	-	-	-	lower|title	korba=3
 nieżółtodziobym	polimorf,sgjp	-	nieżółtodzioby	adj:pl:dat:m1.m2.m3.f.n:pos|adj:sg:inst:m1.m2.m3.n:pos|adj:sg:loc:m1.m2.m3.n:pos	-	-	-	-	-	-	lower	-
@@ -1095,7 +1095,7 @@ organkowcom	polimorf,sgjp	-	organkowiec	subst:pl:dat:m2	-	-	-	-	-	-	lower	-
 orskowi	kaikki_plwiktionary,polimorf,sgjp	-	orsk	subst:sg:dat:m3	nazwa_geograficzna	zwykle_lp	-	-	-	-	title	-
 osedniałym	polimorf,sgjp	-	osedniały	adj:pl:dat:m1.m2.m3.f.n:pos|adj:sg:inst:m1.m2.m3.n:pos|adj:sg:loc:m1.m2.m3.n:pos	-	-	-	-	-	-	lower	-
 osikiwaniem	polimorf,sgjp	-	osikiwać	ger:sg:inst:n:imperf:aff	-	rub.	-	-	-	-	lower	-
-oskardować	kaikki_plwiktionary,polimorf,sgjp	kaikki_plwiktionary,polimorf,sgjp	oskardować	inf:imperf	-	techn.	-	-	-	-	lower	-
+oskardować	kaikki_plwiktionary,plwiktionary,polimorf,sgjp	kaikki_plwiktionary,polimorf,sgjp	oskardować	inf:imperf	-	techn.	-	-	-	-	lower	-
 oskubałabyś	kaikki_enwiktionary,polimorf,sgjp	-	oskubać	cond:sg:f:sec:perf	-	-	-	-	-	-	lower	-
 osmyczona	polimorf,sgjp	-	osmyczyć	ppas:sg:nom.voc:f:perf:aff	-	przest.	-	-	-	-	lower	-
 osteonach	polimorf	-	osteon	subst:pl:loc:m3	-	-	-	-	-	-	lower	-
@@ -1107,9 +1107,9 @@ otrzęsnęłyby	polimorf,sgjp	-	otrzęsnąć	cond:pl:m2.m3.f.n:ter:perf	-	-	-	-	
 owocujemy	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	owocować	fin:pl:pri:imperf	-	-	-	-	-	-	lower	-
 owłaszasz	polimorf,sgjp	-	owłaszać	fin:sg:sec:imperf	-	rzad.	-	-	-	-	lower	-
 oćmiewań	polimorf,sgjp	-	oćmiewać	ger:pl:gen:n:imperf:aff	-	-	-	-	-	-	lower	-
-pabianiczanka	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,polimorf,sgjp	kaikki_plwiktionary,morphynet,polimorf,sgjp	pabianiczanka	subst:sg:nom:f	-	-	-	ka:suffix	-	-	lower	-
+pabianiczanka	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,plwiktionary,polimorf,sgjp	kaikki_plwiktionary,morphynet,polimorf,sgjp	pabianiczanka	subst:sg:nom:f	-	-	-	ka:suffix	-	-	lower	-
 pakoskie	kaikki_plwiktionary,polimorf,sgjp	-	pakoski	adj:pl:acc:m2.m3.f.n:pos|adj:pl:nom.voc:m2.m3.f.n:pos|adj:sg:acc:n:pos|adj:sg:nom.voc:n:pos	-	-	-	-	-	-	lower	-
-palarnia	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,polimorf,sgjp	palarnia	subst:sg:nom:f	-	-	-	arnia:suffix	palić+-arnia	-	lower	-
+palarnia	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,plwiktionary,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,polimorf,sgjp	palarnia	subst:sg:nom:f	-	-	-	arnia:suffix	palić+-arnia	-	lower	-
 paleontologicznej	kaikki_plwiktionary,polimorf,sgjp	-	paleontologiczny	adj:sg:dat:f:pos|adj:sg:gen:f:pos|adj:sg:loc:f:pos	-	-	-	-	-	-	lower	-
 panewniczanom	kaikki_enwiktionary,kaikki_plwiktionary	-	panewniczanin	N	-	-	-	-	-	-	lower	-
 panistrugom	polimorf,sgjp	-	panistruga	subst:pl:dat:f	nazwa_geograficzna	-	-	-	-	-	title	-
@@ -1136,7 +1136,7 @@ peperowskość	polimorf,sgjp	polimorf,sgjp	peperowskość	subst:sg:acc:f|subst:s
 peryblastulą	polimorf	-	peryblastula	subst:sg:inst:f	-	-	-	-	-	-	lower	-
 pettingami	polimorf,sgjp	-	petting	subst:pl:inst:m3	-	-	-	-	-	-	lower	-
 pełnorogiej	polimorf,sgjp	-	pełnorogi	adj:sg:dat:f:pos|adj:sg:gen:f:pos|adj:sg:loc:f:pos	-	-	-	-	-	-	lower	-
-piankowanie	kaikki_plwiktionary,morphynet	kaikki_plwiktionary,morphynet	piankowanie	N	-	-	-	-	-	-	lower	-
+piankowanie	kaikki_plwiktionary,morphynet,plwiktionary	kaikki_plwiktionary,morphynet	piankowanie	N	-	-	-	-	-	-	lower	-
 pianobetonie	polimorf,sgjp	-	pianobeton	subst:sg:loc:m3|subst:sg:voc:m3	-	-	-	-	-	-	lower	-
 pierwszopiętrowością	polimorf,sgjp	-	pierwszopiętrowość	subst:sg:inst:f	-	przest.	-	-	-	-	lower	-
 pietraszewicze	polimorf,sgjp	-	pietraszewicz	depr:pl:nom.acc.voc:m2	nazwisko	-	-	-	-	-	title	-
@@ -1159,7 +1159,7 @@ pocierałoś	kaikki_enwiktionary,polimorf,sgjp	-	pocierać	praet:sg:n:sec:imperf
 pociskowej	polimorf,sgjp	-	pociskowy	adj:sg:dat:f:pos|adj:sg:gen:f:pos|adj:sg:loc:f:pos	-	-	-	-	-	-	lower	-
 podchyliły	kaikki_enwiktionary,polimorf,sgjp	-	podchylić	praet:pl:m2.m3.f.n:perf|praet:pl:m2.m3.f.n:ter:perf	-	-	-	-	-	-	lower	-
 podczyszczenia	polimorf,sgjp	-	podczyścić	ger:pl:nom.acc:n:perf:aff|ger:sg:gen:n:perf:aff	-	-	-	-	-	-	lower	-
-poddawać	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	poddawać	inf:imperf	-	-	-	pod:prefix	pod-+dawać	-	lower	korba=1|nkjp1m=4
+poddawać	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,plwiktionary,polimorf,sgjp	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	poddawać	inf:imperf	-	-	-	pod:prefix	pod-+dawać	-	lower	korba=1|nkjp1m=4
 poddymałyśmy	polimorf,sgjp	-	poddymać	praet:pl:m2.m3.f.n:pri:imperf	-	przest.	-	-	-	-	lower	-
 podgniciem	polimorf,sgjp	-	podgnić	ger:sg:inst:n:perf:aff	-	-	-	-	-	-	lower	-
 podgrabiami	polimorf,sgjp	-	podgrabie	subst:pl:inst:n:ncol	człon_nazwy_geograficznej	-	-	-	-	-	title	-
@@ -1175,7 +1175,7 @@ podręczenia	polimorf,sgjp	-	podręczyć	ger:pl:nom.acc:n:perf:aff|ger:sg:gen:n:
 podszalałe	polimorf,sgjp	-	podszalały	adj:pl:acc:m2.m3.f.n:pos|adj:pl:nom.voc:m2.m3.f.n:pos|adj:sg:acc:n:pos|adj:sg:nom.voc:n:pos	-	-	-	-	-	-	lower	-
 podszeptami	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	podszept	subst:pl:inst:m3	-	-	-	-	-	-	lower	-
 podwodzący	polimorf,sgjp	-	podwodzić	pact:pl:nom.voc:m1:imperf:aff|pact:sg:acc:m3:imperf:aff|pact:sg:nom.voc:m1.m2.m3:imperf:aff	-	daw.	-	-	-	-	lower	-
-podzielać	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	podzielać	inf:imperf	-	daw.	-	ać:suffix	podzielić+-ać	-	lower	-
+podzielać	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,plwiktionary,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	podzielać	inf:imperf	-	daw.	-	ać:suffix	podzielić+-ać	-	lower	-
 podżegaczce	kaikki_enwiktionary,polimorf,sgjp	-	podżegaczka	subst:sg:dat.loc:f	-	-	-	-	-	-	lower	-
 pogodniałaś	polimorf,sgjp	-	pogodnieć	praet:sg:f:sec:imperf	-	-	-	-	-	-	lower	-
 pogorszeliby	polimorf,sgjp	-	pogorszeć	cond:pl:m1:ter:perf	-	daw.	-	-	-	-	lower	-
@@ -1192,12 +1192,12 @@ pokrążyłby	polimorf,sgjp	-	pokrążyć	cond:sg:m1.m2.m3:ter:perf	-	-	-	-	-	-	
 pokrętu	kaikki_enwiktionary,polimorf,sgjp	-	pokręt	subst:sg:gen:m3	-	-	-	-	-	-	lower	-
 pokładano	kaikki_enwiktionary,korba,polimorf,sgjp	-	pokładać	imps:imperf	-	-	-	-	-	-	lower	korba=1
 polaczyka	polimorf,sgjp	-	polaczyk	subst:sg:gen.acc:m1	nazwisko	-	-	-	-	-	title	-
-polanin	kaikki_enwiktionary,kaikki_plwiktionary,korba,nkjp1m,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,korba,nkjp1m,polimorf,sgjp	polanin	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f|subst:sg:nom:m1	nazwisko	etn.	-	-	-	-	title	-
-polaryskop	kaikki_plwiktionary,polimorf	kaikki_plwiktionary,polimorf	polaryskop	subst:sg:nom.acc:m3	-	-	-	-	-	-	lower	-
+polanin	kaikki_enwiktionary,kaikki_plwiktionary,korba,nkjp1m,plwiktionary,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,korba,nkjp1m,polimorf,sgjp	polanin	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f|subst:sg:nom:m1	nazwisko	etn.	-	-	-	-	title	-
+polaryskop	kaikki_plwiktionary,plwiktionary,polimorf	kaikki_plwiktionary,polimorf	polaryskop	subst:sg:nom.acc:m3	-	-	-	-	-	-	lower	-
 policzbować	polimorf,sgjp	polimorf,sgjp	policzbować	inf:perf	-	daw.	-	-	-	-	lower	-
 politruku	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	politruk	subst:sg:loc:m1|subst:sg:voc:m1	-	pot.	-	-	-	-	lower	-
 politykiem	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,nkjp1m,polimorf,sgjp	-	polityk	subst:sg:inst:m1	-	-	-	-	-	-	lower	ccpl=1|nkjp1m=13
-polon	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,polimorf,sgjp	polon	subst:sg:nom.acc:m3	-	-	-	-	-	-	lower	-
+polon	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,plwiktionary,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,polimorf,sgjp	polon	subst:sg:nom.acc:m3	-	-	-	-	-	-	lower	-
 polonofobiom	polimorf,sgjp	-	polonofobia	subst:pl:dat:f	-	-	-	-	-	-	lower	-
 poluchach	kaikki_enwiktionary,polimorf,sgjp	-	poluch	subst:pl:loc:m2	-	-	-	-	-	-	lower|title	-
 poluźnicie	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	poluźnić	fin:pl:sec:perf	-	-	-	-	-	-	lower	-
@@ -1290,7 +1290,7 @@ przekrzykiwaniami	polimorf,sgjp	-	przekrzykiwać	ger:pl:inst:n:imperf:aff	-	-	-	
 przekręcaczów	polimorf,sgjp	-	przekręcacz	subst:pl:gen.acc:m1	-	-	-	-	-	-	lower	-
 przemigałam	polimorf,sgjp	-	przemigać	praet:sg:f:pri:perf	-	-	-	-	-	-	lower	-
 przenocowałam	kaikki_enwiktionary,polimorf,sgjp	-	przenocować	praet:sg:f:pri:perf	-	-	-	-	-	-	lower	-
-przenośnie	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,nkjp1m,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,polimorf,sgjp	przenośnia|przenośnie	adv:pos|subst:pl:nom.acc.voc:f|subst:pl:nom:f	-	-	-	ie:suffix	przenośny+-ie	-	lower	nkjp1m=1
+przenośnie	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,nkjp1m,plwiktionary,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,polimorf,sgjp	przenośnia|przenośnie	adv:pos|subst:pl:nom.acc.voc:f|subst:pl:nom:f	-	-	-	ie:suffix	przenośny+-ie	-	lower	nkjp1m=1
 przenudzilibyśmy	polimorf,sgjp	-	przenudzić	cond:pl:m1:pri:perf	-	-	-	-	-	-	lower	-
 przepierzają	polimorf,sgjp	-	przepierzać	fin:pl:ter:imperf	-	-	-	-	-	-	lower	-
 przepracowano	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	przepracować	imps:perf	-	-	-	-	-	-	lower	-
@@ -1315,7 +1315,7 @@ przykuca	kaikki_enwiktionary,polimorf,sgjp	-	przykucać	fin:sg:ter:imperf	-	-	-	
 przymuliskach	polimorf,sgjp	-	przymulisko	subst:pl:loc:n:ncol	-	-	-	-	-	-	lower	-
 przynajmujące	polimorf,sgjp	-	przynajmować	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff|pact:sg:nom.acc.voc:n:imperf:aff	-	przest.	-	-	-	-	lower	-
 przynudzić	kaikki_plwiktionary,polimorf,sgjp	polimorf,sgjp	przynudzić	inf:perf	-	-	-	-	-	-	lower	-
-przyoczko	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,polimorf,sgjp	przyoczko	subst:sg:nom.acc.voc:n:ncol	-	-	-	przy:prefix	przy-+oczko	-	lower	-
+przyoczko	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,plwiktionary,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,polimorf,sgjp	przyoczko	subst:sg:nom.acc.voc:n:ncol	-	-	-	przy:prefix	przy-+oczko	-	lower	-
 przypadująca	polimorf,sgjp	-	przypadywać	pact:sg:nom.voc:f:imperf:aff	-	-	-	-	-	-	lower	-
 przypierdoliłybyście	ban_pl_vulgarisms,polimorf,sgjp	-	przypierdolić	cond:pl:m2.m3.f.n:sec:perf	-	wulg.	-	-	-	-	lower	-
 przypierdzieliłybyśmy	polimorf,sgjp	-	przypierdzielić	cond:pl:m2.m3.f.n:pri:perf	-	euf.	-	-	-	-	lower	-
@@ -1501,7 +1501,7 @@ strakowska	polimorf,sgjp	polimorf,sgjp	strakowska	subst:sg:nom:f|subst:sg:voc:f	
 strengami	polimorf,sgjp	-	streng	subst:pl:inst:m1	nazwisko	-	-	-	-	-	title	-
 strykowianko	polimorf,sgjp	-	strykowianka	subst:sg:voc:f	-	-	-	-	-	-	lower	-
 strzelinkiem	polimorf,sgjp	-	strzelinko	subst:sg:inst:n:ncol	nazwa_geograficzna	-	-	-	-	-	title	-
-sturzić	kaikki_plwiktionary	kaikki_plwiktionary	sturzić	V	-	-	-	-	-	-	lower	-
+sturzić	kaikki_plwiktionary,plwiktionary	kaikki_plwiktionary	sturzić	V	-	-	-	-	-	-	lower	-
 styszyńskiego	polimorf,sgjp	-	styszyński	subst:sg:gen.acc:m1	nazwisko	-	-	-	-	-	title	-
 stęchnięciami	polimorf,sgjp	-	stęchnąć	ger:pl:inst:n:perf:aff	-	-	-	-	-	-	lower	-
 stępiając	kaikki_enwiktionary,polimorf,sgjp	-	stępiać	pcon:imperf	-	-	-	-	-	-	lower	-
@@ -1526,7 +1526,7 @@ szczuplelibyśmy	kaikki_enwiktionary,polimorf,sgjp	-	szczupleć	cond:pl:m1:pri:i
 szczypiorniach	polimorf,sgjp	-	szczypiornia	subst:pl:loc:f	nazwa_geograficzna	-	-	-	-	-	title	-
 szczędzone	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	szczędzić	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff|ppas:sg:nom.acc.voc:n:imperf:aff	-	-	-	-	-	-	lower	-
 szeferów	polimorf,sgjp	-	szefer	subst:pl:gen.acc:m1	nazwisko	-	-	-	-	-	title	-
-szelma	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	szelma	subst:sg:nom:f|subst:sg:nom:m|subst:sg:nom:m1	-	pot.|slang	-	-	-	de	lower	korba=1
+szelma	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,plwiktionary,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	szelma	subst:sg:nom:f|subst:sg:nom:m|subst:sg:nom:m1	-	pot.|slang	-	-	-	de	lower	korba=1
 szelę	polimorf,sgjp	-	szela	subst:sg:acc:f|subst:sg:acc:m1	nazwisko	-	-	-	-	-	title	-
 szepczyńskiej	polimorf,sgjp	-	szepczyńska	subst:sg:dat.loc:f|subst:sg:gen:f	nazwisko	-	-	-	-	-	title	-
 szerchlowatemu	polimorf,sgjp	-	szerchlowaty	adj:sg:dat:m1.m2.m3.n:pos	-	-	-	-	-	-	lower	-
@@ -1659,7 +1659,7 @@ wojażującym	polimorf,sgjp	-	wojażować	pact:pl:dat:m1.m2.m3.f.n:imperf:aff|pa
 wokalistyczności	polimorf,sgjp	-	wokalistyczność	subst:pl:gen:f|subst:pl:nom.acc.voc:f|subst:sg:dat.loc:f|subst:sg:gen:f|subst:sg:voc:f	-	-	-	-	-	-	lower	-
 wokalistyki	polimorf,sgjp	-	wokalistyka	subst:pl:nom.acc.voc:f|subst:sg:gen:f	-	-	-	-	-	-	lower	-
 wol	nkjp1m,polimorf,sgjp	nkjp1m	wol|wola	subst:pl:gen:f|xxx	nazwa_geograficzna|nazwisko	char.|zwykle_lp	-	-	-	-	lower|title	nkjp1m=1
-worcesterski	kaikki_plwiktionary,polimorf	kaikki_plwiktionary,polimorf	worcesterski	adj:sg:acc:m3:pos|adj:sg:nom.voc:m1.m2.m3:pos	-	-	-	-	-	-	lower	-
+worcesterski	kaikki_plwiktionary,plwiktionary,polimorf	kaikki_plwiktionary,polimorf	worcesterski	adj:sg:acc:m3:pos|adj:sg:nom.voc:m1.m2.m3:pos	-	-	-	-	-	-	lower	-
 workshopom	polimorf	-	workshop	subst:pl:dat:m3	-	-	-	-	-	-	lower	-
 woźniewicze	polimorf,sgjp	-	woźniewicz	depr:pl:nom.acc.voc:m2|subst:pl:nom.voc:m1	nazwisko	-	-	-	-	-	title	-
 wpajamy	kaikki_enwiktionary,polimorf,sgjp	-	wpajać	fin:pl:pri:imperf	-	-	-	-	-	-	lower	-
@@ -1802,7 +1802,7 @@ zaprzeczałaś	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	zaprzecza
 zaprzedawałeś	kaikki_enwiktionary,polimorf,sgjp	-	zaprzedawać	praet:sg:m1.m2.m3:sec:imperf	-	-	-	-	-	-	lower	-
 zapudrowywałobyś	polimorf,sgjp	-	zapudrowywać	cond:sg:n:sec:imperf	-	-	-	-	-	-	lower	-
 zapuszczonymi	kaikki_enwiktionary,polimorf,sgjp	-	zapuszczony|zapuścić	adj:pl:inst:m1.m2.m3.f.n:pos|ppas:pl:inst:m1.m2.m3.f.n:perf:aff	-	-	-	-	-	-	lower	-
-zaraza	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	zaraza	subst:sg:nom:f|subst:sg:nom:m1	nazwisko	pot.	-	-	-	-	lower|title	korba=8|nkjp1m=4
+zaraza	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,plwiktionary,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,nkjp1m,polimorf,sgjp	zaraza	subst:sg:nom:f|subst:sg:nom:m1	nazwisko	pot.	-	-	-	-	lower|title	korba=8|nkjp1m=4
 zaskorupianej	polimorf,sgjp	-	zaskorupiać	ppas:sg:gen.dat.loc:f:imperf:aff	-	-	-	-	-	-	lower	-
 zasuszałabym	polimorf,sgjp	-	zasuszać	cond:sg:f:pri:imperf	-	-	-	-	-	-	lower	-
 zasztyletowałobym	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	zasztyletować	cond:sg:n:pri:perf	-	rzad.	-	-	-	-	lower	-
@@ -1907,7 +1907,7 @@ złotopodobnej	polimorf	-	złotopodobny	adj:sg:dat:f:pos|adj:sg:gen:f:pos|adj:sg
 świeczkowych	polimorf,sgjp	-	świeczkowy	adj:pl:acc:m1:pos|adj:pl:gen:m1.m2.m3.f.n:pos|adj:pl:loc:m1.m2.m3.f.n:pos	-	-	-	-	-	-	lower	-
 świtkowskich	polimorf,sgjp	-	świtkowska|świtkowski	subst:pl:gen.acc:m1|subst:pl:gen:f|subst:pl:loc:f|subst:pl:loc:m1	nazwisko	-	-	-	-	-	title	-
 żabieńcem	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	żabieniec	subst:sg:inst:m3	nazwa_geograficzna	zwykle_lp	-	-	-	-	lower|title	-
-żelazownik	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,polimorf	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,polimorf	żelazownik	subst:sg:nom.acc:m3	-	-	-	ownik:suffix	żelazo+-ownik	-	lower	-
+żelazownik	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,plwiktionary,polimorf	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,polimorf	żelazownik	subst:sg:nom.acc:m3	-	-	-	ownik:suffix	żelazo+-ownik	-	lower	-
 żerku	polimorf,sgjp	-	żerek	subst:sg:loc:m1|subst:sg:voc:m1	nazwisko	-	-	-	-	-	title	-
 żeszczynczance	kaikki_plwiktionary	-	żeszczynczanka	N	-	-	-	-	-	-	lower	-
 żołędziowscy	polimorf,sgjp	-	żołędziowski	subst:pl:nom.voc:m1	nazwisko	-	-	-	-	-	title	-

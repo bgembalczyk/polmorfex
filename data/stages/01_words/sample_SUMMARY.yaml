@@ -1,6 +1,6 @@
 stage: 01_words
 stats:
-  total_words: 5643359
+  total_words: 5643366
   words_listed_as_lemma: 458957
   total_removed_unique: 766
   per_source:
@@ -19,6 +19,7 @@ stats:
     obserwatorium_uw: 2145
     ojikm_korpus: 9596
     ojikm_slownik: 445
+    plwiktionary: 101431
     polimorf: 5353832
     polish_wfn: 261217
     polish_youth_slang_classification: 18178
@@ -31,20 +32,21 @@ stats:
     zabawa_english_loans: 668
   only_in_source:
     8tags: 7852
-    ban_pl: 16698
+    ban_pl: 16696
     ban_pl_vulgarisms: 464
     ccpl: 3594
     it_english_borrowings: 109
     kaikki_enwiktionary: 66474
-    kaikki_plwiktionary: 129613
+    kaikki_plwiktionary: 117522
     klauze_dog_names: 55
     korba: 19118
     morphynet: 826
     mtg_sociolect_wojcik: 906
-    nkjp1m: 9075
+    nkjp1m: 9074
     obserwatorium_uw: 1224
     ojikm_korpus: 1114
     ojikm_slownik: 78
+    plwiktionary: 7
     polimorf: 361792
     polish_wfn: 503
     polish_youth_slang_classification: 2533
@@ -69,8 +71,8 @@ tables:
     path: removed/sample_contains_non_latin_letter.tsv
     storage: git
     rows: 69
-    bytes: 1505
-    sha256: fb6aa326b0583982587def99ce4959cd86e7cdd81411f133141534b1c6f7de10
+    bytes: 1531
+    sha256: 28ccdba5c51dd8e857c10ff019b41e86088d28f9055a3bf39de3311e4f907393
     columns:
     - word
     - sources
@@ -96,8 +98,8 @@ tables:
     path: sample_words.tsv
     storage: git
     rows: 1917
-    bytes: 203720
-    sha256: badc373f4d670963b1d0ce0a0a3d30254cee5580909d6cdfc1f7534ef4e6bc63
+    bytes: 204227
+    sha256: b5217c47a539eb669c37ac69b3a8790c9bdd9744ffade5a600e64d7f9d69122f
     columns:
     - word
     - sources

@@ -1,5 +1,6 @@
 """Readers yielding each source's words and what it says of them."""
 
+import bz2
 import csv
 import gzip
 import html
@@ -509,6 +510,26 @@ def _youth_slang(paths: tuple[Path, ...]) -> Iterator[Entry]:
             yield from _tokens(row["tekst"] or "")
 
 
+# The heading of a Polish entry: ``== kot ({{język polski}}) ==``.
+_POLISH_HEADING = "({{język polski}})"
+
+
+def _wiktionary_titles(paths: tuple[Path, ...]) -> Iterator[Entry]:
+    """Read the one-word titles of pages with a Polish entry."""
+    title = ""
+    # Lines of the dump are enough; no page needs to be parsed.
+    with bz2.open(paths[0], "rt", encoding="utf-8") as handle:
+        for line in handle:
+            if "<title>" in line:
+                title = line.partition("<title>")[2].partition("</title>")[0]
+            elif _POLISH_HEADING in line and title:
+                # Affix pages have a hyphen at the joining end.
+                word = _single_word(html.unescape(title))
+                if word and ":" not in word and word.strip("-") == word:
+                    yield Entry(word)
+                title = ""
+
+
 def _text_lines(path: Path) -> Iterator[str]:
     with path.open(encoding="utf-8") as handle:
         yield from handle
@@ -549,6 +570,10 @@ _OTHER_SOURCES: dict[
     "polish_youth_slang_classification": (
         ("train.parquet", "validation.parquet", "test.parquet"),
         _youth_slang,
+    ),
+    "plwiktionary": (
+        ("plwiktionary-latest-pages-articles.xml.bz2",),
+        _wiktionary_titles,
     ),
     "ban_pl_vulgarisms": (("polish_vulgarisms.txt",), _vulgarisms),
     # The newer release first.
