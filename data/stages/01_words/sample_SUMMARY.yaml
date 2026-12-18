@@ -1,7 +1,7 @@
 stage: 01_words
 stats:
-  total_words: 5610857
-  words_listed_as_lemma: 456262
+  total_words: 5610912
+  words_listed_as_lemma: 456328
   total_removed_unique: 578
   per_source:
     ban_pl_vulgarisms: 6482
@@ -16,23 +16,25 @@ stats:
     polimorf: 5353832
     polish_wfn: 261217
     sgjp: 4935147
+    slangu_pl: 358
     unisegments_metamorphosis: 295
     wiktionary_prefixes: 659
     wiktionary_suffixes: 1069
     zabawa_english_loans: 668
   only_in_source:
     ban_pl_vulgarisms: 522
-    ccpl: 4478
+    ccpl: 4473
     it_english_borrowings: 110
-    kaikki_enwiktionary: 67191
-    kaikki_plwiktionary: 130618
+    kaikki_enwiktionary: 67187
+    kaikki_plwiktionary: 130607
     korba: 19311
     morphynet: 831
-    nkjp1m: 9839
-    ojikm_slownik: 196
-    polimorf: 362838
+    nkjp1m: 9838
+    ojikm_slownik: 178
+    polimorf: 362835
     polish_wfn: 505
     sgjp: 1379
+    slangu_pl: 55
     unisegments_metamorphosis: 3
     wiktionary_prefixes: 15
     wiktionary_suffixes: 25

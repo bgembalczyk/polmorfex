@@ -193,3 +193,13 @@ def test_slang_headwords_split_into_spellings(tmp_path: Path) -> None:
         Entry(word, word, qualifiers="slang")
         for word in ("bejtowa\u0107", "bejt")
     ]
+
+
+def test_slangu_reads_headwords_only(tmp_path: Path) -> None:
+    """Tags and meaning labels are metadata."""
+    entries = _read(
+        "slangu_pl",
+        tmp_path,
+        '{"headword": "Baka", "tags": ["Japonia"], "meaning_labels": ["X"]}',
+    )
+    assert entries == [Entry("Baka", "Baka", qualifiers="slang")]

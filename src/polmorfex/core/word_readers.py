@@ -430,6 +430,7 @@ _OTHER_SOURCES: dict[
         partial(_affix_examples, "suffix"),
     ),
     "ojikm_slownik": (("entries.jsonl",), _slang_dictionary),
+    "slangu_pl": (("entries.jsonl",), _slang_dictionary),
     "ban_pl_vulgarisms": (("polish_vulgarisms.txt",), _vulgarisms),
     # The newer release first.
     "ccpl": (("CCPL_rev_2.zip", "ccpl-3.05.zip"), _ccpl),
