@@ -17,6 +17,8 @@ class SourceSpec:
     flag: SourceFlag | None = None
     # False if its manifest forbids committing any of its text.
     sampled: bool = True
+    # How its morph boundaries were annotated, e.g. ``manual``.
+    annotation: str = ""
 
     @classmethod
     def of(
@@ -24,6 +26,7 @@ class SourceSpec:
         source_id: str,
         *capabilities: Capability,
         sampled: bool = True,
+        annotation: str = "",
     ) -> Self:
         """Build the entry of ``source_id``; every source has words."""
         return cls(
@@ -31,4 +34,5 @@ class SourceSpec:
             frozenset({Capability.WORDS, *capabilities}),
             SourceFlag.__members__.get(source_id.upper()),
             sampled=sampled,
+            annotation=annotation,
         )

@@ -209,6 +209,13 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   oraz bogate tabele typów morfów (`prefixes.tsv`, `suffixes.tsv`,
   `interfixes.tsv`, `separators.tsv`, `clitics.tsv`, `endings.tsv`, `stems.tsv`,
   `morph_roles.tsv`) i [`sample_SUMMARY.yaml`](data/stages/04_morphs/sample_SUMMARY.yaml).
+  Ręczne granice morfów (źródła z możliwością `boundaries`, dziś
+  Metamorphosis) trafiają jawnie do `manual_segmentations.tsv`: lista
+  segmentów, przedziały Unicode, etykiety, źródło, annotator, alternatywne
+  analizy, porównanie z rozkładem heurystycznym oraz podział `eval`/`train`
+  po rodzinach lematów (bez przecieku). Adnotacje, których nie da się
+  przenieść, dostają przyczynę odłożenia, a `SUMMARY.yaml` zawiera pokrycie
+  per źródło. `--without-manual-segmentations` pomija tę ścieżkę.
 
 Uruchomienie całego potoku albo poszczególnych kroków:
 

@@ -255,8 +255,8 @@ powielonych obliczeń.
   list Wiktionary; jest to jawne wejście (`AFFIX_LISTS`) śledzone w manifeście
   wykonania. Włączenie ich do 00c wymaga kolumn `kind` i `sources` w rekordach
   (zob. AUD-04/AUD-08). Możliwość `boundaries` (Metamorphosis) jest
-  zadeklarowana, ale jeszcze nie wykorzystywana (AUD-04).
-- [ ] **AUD-04 — Wykorzystać bezpośrednio już oznaczone granice morfów.**
+  zadeklarowana; wykorzystuje ją Stage 04 (AUD-04).
+- [x] **AUD-04 — Wykorzystać bezpośrednio już oznaczone granice morfów.**
   `UnisegmentsMetamorphosisReader.parse_entries` zapisuje `segmentation`,
   a `words._record` agreguje ją do `segmentations`. Stage 04 składa cięcia
   heurystycznie z relacji i wyników 03b–03d; brak jawnej ścieżki przenoszącej
@@ -267,6 +267,33 @@ powielonych obliczeń.
   oznaczone do ewaluacji na podstawie decyzji o leakage (rodziny lematów).
   Test porównujący konkretne ręczne segmentacje z wynikiem i raport pokrycia
   per źródło oraz przyczyna odłożenia każdej adnotacji.
+
+  Wdrożenie 2026-12-18: Stage 04 ma jawną ścieżkę
+  [`manual_segmentations`](src/polmorfex/pipeline/manual_segmentations/).
+  Czyta natywne tabele 00b źródeł z możliwością `boundaries` (obecnie
+  Metamorphosis; opcja `source_words_dir`, CLI `--source-words-dir`,
+  `--without-manual-segmentations`) i zapisuje `manual_segmentations.tsv`
+  (+ próbkę publiczną zgodną z licencją). Wiersz zawiera listę segmentów,
+  przedziały Unicode każdego segmentu (`0:4+4:6`, przy segmentach
+  nieciągłych `0:2,3:4`), etykiety (z klucza `type`, jeśli źródło go ma),
+  źródło, rodzaj adnotacji z rejestru (`manual`), annotatora, confidence
+  (jeśli źródło go podaje; `PPM` to częstość, nie pewność), alternatywne
+  analizy tej samej formy oraz heurystyczny rozkład Stage 04 z jego
+  pochodzeniem. Status każdej adnotacji to `agrees`, `differs`,
+  `no_heuristic` albo `deferred`; adnotacja odłożona (`invalid_annotation_json`,
+  `no_spans`, `spans_not_a_partition`, `text_differs_from_spans`) ma
+  w kolumnie `reason` swoją przyczynę i nie jest przenoszona. `SUMMARY.yaml`
+  zawiera `manual_segmentations` z pokryciem per źródło (łącznie,
+  przeniesione, przyczyny odłożenia, statusy, podział na zbiory).
+  Podział eval/train jest deterministyczny po rodzinie lematów (formy
+  dzielące lemat, także przez wielolematowe `chcieć|by|być`, zawsze
+  w jednym zbiorze; 1/5 rodzin do `eval`), a raport sprawdza, że żaden
+  lemat nie leży po obu stronach. Dane ręczne nie zmieniają `word_morphs`
+  ani tabel ról; manifest wykonania zależy teraz także od 00b. Nic jeszcze
+  nie uczy się na tych danych – podział jest przygotowany pod ewaluację.
+  Niezrobione: raport pokrycia relacji Kaikki/Słowosieci, które trafiają
+  do `relations.tsv`, ale nie do aktywnych par (wymaga osobnej decyzji,
+  zob. AUD-08); etykiety typów morfów (Metamorphosis ich nie ma).
 - [ ] **AUD-05 — Ujednolicić semantykę normalizacji słowa i relacji.**
   `words.clean_word` (czyszczenie, sufiksy), `relations._word` i
   `word_relations._collect_pairs` (osobne `strip/lower` i weryfikacja

@@ -22,6 +22,7 @@ SOURCES: tuple[SourceSpec, ...] = (
         Capability.INFLECTIONS,
         Capability.RELATIONS,
         Capability.BOUNDARIES,
+        annotation="manual",
     ),
     SourceSpec.of(
         "sgjp",

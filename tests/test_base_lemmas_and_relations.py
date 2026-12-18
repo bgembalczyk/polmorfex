@@ -64,7 +64,9 @@ def create_fixture_sources(root: Path) -> tuple[Path, Path]:
         / "pol-Metamorphosis.useg"
     ).write_text(
         "chciałabym\tchcieć|by|być\tVERB|AUX|AUX\tchci + a\t{}\n"
-        "słowem\tsłowo\tNOUN\tsłow + em\t{}\n",
+        "słowem\tsłowo\tNOUN\tsłow + em\t"
+        '{"annot_name": "fixture", "segmentation": '
+        '[{"span": [0, 1, 2, 3]}, {"span": [4, 5]}]}\n',
         encoding="utf-8",
     )
 

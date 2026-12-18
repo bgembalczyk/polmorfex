@@ -38,6 +38,7 @@ from polmorfex.core.paths import (
     PREFIX_SUFFIX_SEGMENTATIONS_FILENAME,
     PROPER_INFLECTION_SEGMENTATIONS_FILENAME,
     PROPER_NAME_INFLECTIONS_FILENAME,
+    SOURCE_WORDS_DIRNAME,
     SUFFIX_SEGMENTATIONS_FILENAME,
     UNINFLECTED_WORDS_FILENAME,
     WORD_MORPHS_FILENAME,
@@ -50,6 +51,11 @@ from polmorfex.core.source_flags import (
     mask_from_csv,
     mask_from_flags,
     public_source_mask,
+)
+from polmorfex.pipeline.manual_segmentations import (
+    boundary_tables,
+    read_annotations,
+    write_manual_segmentations,
 )
 from polmorfex.pipeline.morph_stats import (
     DerivationalSplits,
@@ -67,6 +73,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
     from pathlib import Path
 
+    from polmorfex.pipeline.manual_segmentations import Heuristic
     from polmorfex.pipeline.morph_inventory.types import IdentityMeta, InflMeta
 from polmorfex.pipeline.morph_inventory.constants import (
     EMPTY_ID,
@@ -625,6 +632,11 @@ def upstream_digests(
             opts.inflections_seg_dir / UNINFLECTED_WORDS_FILENAME,
         ),
     ]
+    if opts.source_words_dir is not None:
+        inputs.extend(
+            (f"{SOURCE_WORDS_DIRNAME}/{source}/{path.name}", path)
+            for source, path in boundary_tables(opts.source_words_dir).items()
+        )
     return {
         label: {
             "bytes": path.stat().st_size,
@@ -640,7 +652,7 @@ def stream_word_morphs(
     ctx: UpstreamContext,
     collector: MorphCollector,
     deriv_compound_only: list[str],
-    public_sources: int,
+    watched: Heuristic,
 ) -> dict[str, object]:
     """Write the word-to-morph table and feed the collector."""
     out = opts.output_dir
@@ -674,10 +686,14 @@ def stream_word_morphs(
                 sample_path_of(out / WORD_MORPHS_FILENAME),
             ),
             WORD_MORPHS_COLUMNS,
-            public_sources=public_sources,
+            public_sources=collector.public_sources,
         )
         for rec in merged:
             collector.record(rec)
+            if rec.word in watched:
+                watched[rec.word].append(
+                    (rec.morphs_str(), rec.analysis_source)
+                )
             writer.write(
                 rec.as_tsv_tuple(),
                 sampled=in_pair_sample(
@@ -714,9 +730,23 @@ def build_morph_inventory(
     collector = MorphCollector(
         set(ctx.base_lemma_masks), ctx.deriv_pos, public_sources
     )
-    word_morphs_summary = stream_word_morphs(
-        opts, ctx, collector, deriv_compound_only, public_sources
+    annotations = (
+        []
+        if opts.source_words_dir is None
+        else read_annotations(opts.source_words_dir)
     )
+    watched: Heuristic = {item.word.lower(): [] for item in annotations}
+    word_morphs_summary = stream_word_morphs(
+        opts, ctx, collector, deriv_compound_only, watched
+    )
+    tables_extra: dict[str, object] = {}
+    manual: dict[str, object] = {"requested": False}
+    if opts.source_words_dir is not None:
+        tables_extra["manual_segmentations"], manual = (
+            write_manual_segmentations(
+                out, annotations, watched, public_sources
+            )
+        )
     morph_tables, morph_inventory = collector.write_morph_tables(
         out, opts.stem_sample_modulus
     )
@@ -731,8 +761,13 @@ def build_morph_inventory(
         ),
         "upstream_inputs": upstream_digests(opts),
         "pipeline_coverage": collector.coverage_summary(),
+        "manual_segmentations": manual,
         "morph_inventory": morph_inventory,
-        "tables": {"word_morphs": word_morphs_summary, **morph_tables},
+        "tables": {
+            "word_morphs": word_morphs_summary,
+            **tables_extra,
+            **morph_tables,
+        },
     }
     write_summary_yaml(summary_path, summary)
 

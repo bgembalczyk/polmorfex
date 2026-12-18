@@ -201,6 +201,7 @@ def test_stage_outputs_match_golden_hashes(
             derivations_seg_dir=out / "03b",
             compounds_dir=out / "03c",
             inflections_seg_dir=out / "03d",
+            source_words_dir=native,
             output_dir=out / "04",
             word_sample_modulus=1,
             stem_sample_modulus=1,

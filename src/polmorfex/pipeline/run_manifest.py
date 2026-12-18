@@ -48,7 +48,12 @@ CODE_GROUPS = {
     "03b": ("derivational_segmentation",),
     "03c": ("compound_detection",),
     "03d": ("inflectional_segmentation",),
-    "04": ("morph_inventory", "morph_stats"),
+    "04": (
+        "morph_inventory",
+        "morph_stats",
+        "manual_segmentations",
+        "source_words.py",
+    ),
 }
 
 

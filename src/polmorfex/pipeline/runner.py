@@ -139,7 +139,7 @@ DEPENDENCIES = (
     (4,),
     (4, 6),
     (4, 6, 7),
-    (4, 5, 6, 7, 8),
+    (1, 4, 5, 6, 7, 8),
 )
 
 
@@ -334,6 +334,7 @@ def stage_tasks(
                 derivations_seg_dir=deriv_seg_dir,
                 compounds_dir=compounds_dir,
                 inflections_seg_dir=infl_seg_dir,
+                source_words_dir=stages / SOURCE_WORDS_DIRNAME,
                 output_dir=inventory_dir,
             ),
         ),

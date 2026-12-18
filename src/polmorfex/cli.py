@@ -341,6 +341,9 @@ def cmd_morph_inventory(args: argparse.Namespace) -> None:
             derivations_seg_dir=args.derivations_seg_dir,
             compounds_dir=args.compounds_dir,
             inflections_seg_dir=args.inflections_seg_dir,
+            source_words_dir=None
+            if args.without_manual_segmentations
+            else args.source_words_dir,
             output_dir=args.output_dir,
         )
     )
@@ -754,6 +757,18 @@ def add_inventory_and_run_commands(add_parser: AddParser) -> None:
         type=Path,
         default=DEFAULT_INFLECTIONAL_SEG_DIR,
         help="Directory containing inflectional segmentation tables.",
+    )
+    inv_cmd.add_argument(
+        "--source-words-dir",
+        "--stage00b-dir",
+        type=Path,
+        default=DEFAULT_SOURCE_WORDS_DIR,
+        help="Directory with the Stage 00b tables of manual boundaries.",
+    )
+    inv_cmd.add_argument(
+        "--without-manual-segmentations",
+        action="store_true",
+        help="Do not read the manual boundaries of Stage 00b.",
     )
     inv_cmd.add_argument(
         "--output-dir",
