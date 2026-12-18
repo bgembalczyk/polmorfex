@@ -60,6 +60,8 @@ _SET_COLUMNS = (
     "qualifiers",
     "segmentations",
     "affixes",
+    "formations",
+    "origin",
     "casing",
 )
 WORD_COLUMNS = ("word", *_SET_COLUMNS, "freq")
@@ -132,6 +134,8 @@ def _record(
         ("qualifiers", entry.qualifiers),
         ("segmentations", entry.segmentation),
         ("affixes", entry.affix),
+        ("formations", entry.formation),
+        ("origin", entry.origin),
     ):
         if value:
             found.update(

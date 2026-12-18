@@ -41,6 +41,8 @@ class Entry(NamedTuple):
     segmentation: str = ""
     affix: str = ""
     token: bool = False  # a running word of a corpus, counted
+    formation: str = ""  # base and formants, joined by "+"
+    origin: str = ""  # codes of the languages it was borrowed from
 
 
 type Reader = Callable[[], Iterator[Entry]]
@@ -222,6 +224,10 @@ _KAIKKI_NOT_FORMS = frozenset(
     {"table-tags", "inflection-template", "class", "romanization"}
 )
 _KAIKKI_WORD_LISTS = ("derived", "related", "synonyms", "antonyms")
+_KAIKKI_INFLECTION = frozenset({"declension", "conjugation", "inflection"})
+# Etymology templates naming the Polish base and formants of a word.
+_KAIKKI_AFFIXED = frozenset({"af", "affix", "surf"})
+_KAIKKI_BORROWED = frozenset({"bor", "bor+", "lbor", "ubor", "slbor"})
 
 
 def _single_word(text: str) -> str:
@@ -236,16 +242,62 @@ def _qualifiers(tags: Iterable[str]) -> str:
         _KAIKKI_QUALIFIERS.get(tag, tag if tag.endswith(".") else "")
         for tag in tags
     }
-    return "|".join(sorted(found - {""}))
+    return _joined(found)
 
 
-def _kaikki(paths: tuple[Path, ...]) -> Iterator[Entry]:
+def _affix_kind(part: str) -> str:
+    if part.startswith("-"):
+        return "interfix" if part.endswith("-") else "suffix"
+    return "prefix" if part.endswith("-") else ""
+
+
+def _etymology(templates: list[dict[str, Any]]) -> tuple[str, str, str]:
+    """Return the formations, affixes and source languages."""
+    formations: set[str] = set()
+    affixes: set[str] = set()
+    origins: set[str] = set()
+    for template in templates:
+        name, args = template["name"], template.get("args", {})
+        numbered = [args[k] for k in sorted(args, key=len) if k.isdigit()]
+        if len(numbered) < 2 or numbered[0] != "pl":  # noqa: PLR2004
+            continue
+        rest = numbered[1:]
+        if name in ("ety", "etymon"):
+            name, rest = rest[0].removeprefix(":"), rest[1:]
+        if name in _KAIKKI_BORROWED:
+            # ``{bor|pl|de|Fahrt}`` or ``{ety|pl|:bor|de:Fahrt}``.
+            code = rest[0].partition(":")[0] if rest else ""
+            origins.add(code)
+        elif name in _KAIKKI_AFFIXED:
+            parts = [part.partition("<")[0] for part in rest]
+            kinds = [(part, _affix_kind(part)) for part in parts if part]
+            if not any(kind for _, kind in kinds):
+                continue
+            # A lone affix names no base.
+            if len(kinds) > 1:
+                formations.add("+".join(part for part, _ in kinds))
+            affixes.update(
+                f"{part.strip('-')}:{kind}" for part, kind in kinds if kind
+            )
+    return _joined(formations), _joined(affixes), _joined(origins)
+
+
+def _joined(values: set[str]) -> str:
+    return "|".join(sorted(values - {""}))
+
+
+def _kaikki(
+    paths: tuple[Path, ...], form_source: str | None = None
+) -> Iterator[Entry]:
+    """Read a Wiktionary edition; ``form_source`` if forms name none."""
     with gzip.open(paths[0], "rt", encoding="utf-8") as handle:
         for line in handle:
-            yield from _kaikki_entry(json.loads(line))
+            yield from _kaikki_entry(json.loads(line), form_source)
 
 
-def _kaikki_entry(data: dict[str, Any]) -> Iterator[Entry]:
+def _kaikki_entry(
+    data: dict[str, Any], form_source: str | None
+) -> Iterator[Entry]:
     headword = _single_word(data["word"])
     if not headword or data.get("pos") in _KAIKKI_SKIPPED:
         return
@@ -258,20 +310,25 @@ def _kaikki_entry(data: dict[str, Any]) -> Iterator[Entry]:
     tags = list(data.get("tags", [])) + list(data.get("raw_tags", []))
     for sense in senses:
         tags += sense.get("tags", []) + sense.get("raw_tags", [])
-    yield Entry(headword, lemma, pos, qualifiers=_qualifiers(tags))
+    formation, affix, origin = _etymology(data.get("etymology_templates", []))
+    yield Entry(
+        headword,
+        lemma,
+        pos,
+        qualifiers=_qualifiers(tags),
+        affix=affix,
+        formation=formation,
+        origin=origin,
+    )
     for form in data.get("forms", []):
         labels = form.get("tags", [])
         word = _single_word(form.get("form", ""))
         if not word or _KAIKKI_NOT_FORMS.intersection(labels):
             continue
-        if "error-unrecognized-form" in labels:
-            continue
-        # The English edition also lists derivatives among the forms.
-        inflected = form.get("source", "declension") in {
-            "declension",
-            "conjugation",
-            "inflection",
-        }
+        # The English edition also lists derivatives among the forms,
+        # outside its inflection tables.
+        inflected = form.get("source", form_source) in _KAIKKI_INFLECTION
+        inflected |= bool({"comparative", "superlative"}.intersection(labels))
         yield Entry(
             word,
             headword if inflected else "",
@@ -294,7 +351,11 @@ def _text_lines(path: Path) -> Iterator[str]:
 _OTHER_SOURCES: dict[
     str, tuple[tuple[str, ...], Callable[[tuple[Path, ...]], Iterator[Entry]]]
 ] = {
-    "kaikki_plwiktionary": (("plwiktionary-pl.jsonl.gz",), _kaikki),
+    "kaikki_plwiktionary": (
+        ("plwiktionary-pl.jsonl.gz",),
+        partial(_kaikki, form_source="declension"),
+    ),
+    "kaikki_enwiktionary": (("enwiktionary-pl.jsonl.gz",), _kaikki),
     "ban_pl_vulgarisms": (("polish_vulgarisms.txt",), _vulgarisms),
     # The newer release first.
     "ccpl": (("CCPL_rev_2.zip", "ccpl-3.05.zip"), _ccpl),

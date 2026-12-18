@@ -1,11 +1,12 @@
 stage: 01_words
 stats:
-  total_words: 5542990
-  words_listed_as_lemma: 438435
-  total_removed_unique: 556
+  total_words: 5610214
+  words_listed_as_lemma: 455607
+  total_removed_unique: 575
   per_source:
     ban_pl_vulgarisms: 6482
     ccpl: 45173
+    kaikki_enwiktionary: 1189669
     kaikki_plwiktionary: 1002559
     korba: 104503
     morphynet: 74486
@@ -15,15 +16,16 @@ stats:
     sgjp: 4935147
     unisegments_metamorphosis: 295
   only_in_source:
-    ban_pl_vulgarisms: 543
-    ccpl: 4614
-    kaikki_plwiktionary: 141632
-    korba: 19738
-    morphynet: 1100
-    nkjp1m: 9981
-    polimorf: 372589
-    polish_wfn: 507
-    sgjp: 1380
+    ban_pl_vulgarisms: 522
+    ccpl: 4536
+    kaikki_enwiktionary: 67224
+    kaikki_plwiktionary: 130700
+    korba: 19313
+    morphynet: 831
+    nkjp1m: 9850
+    polimorf: 362872
+    polish_wfn: 505
+    sgjp: 1379
     unisegments_metamorphosis: 3
 tables:
   removed/sample_contains_cyrillic.tsv:
@@ -47,9 +49,9 @@ tables:
   removed/sample_starts_with_punctuation.tsv:
     path: removed/sample_starts_with_punctuation.tsv
     storage: git
-    rows: 483
-    bytes: 13353
-    sha256: da093945df87c2aab95ff0b909fccb82bf8959c53ad83b61c94c038f80e772e8
+    rows: 502
+    bytes: 13994
+    sha256: 0b12356b55289b41726cf25fd666b72c50d22e3e0f2a853985e17a8a9023bc69
     columns:
     - word
     - sources
@@ -65,9 +67,9 @@ tables:
   sample_words.tsv:
     path: sample_words.tsv
     storage: git
-    rows: 1893
-    bytes: 185752
-    sha256: 783762f2e341c631858ba8eb10bbffba533d70f0d406c01042565f3de8916101
+    rows: 1917
+    bytes: 203700
+    sha256: 758643ba428fd9fcea10b9a10b4e8d760c20f485b426eee60ad601cd279acfdb
     columns:
     - word
     - sources
@@ -78,5 +80,7 @@ tables:
     - qualifiers
     - segmentations
     - affixes
+    - formations
+    - origin
     - casing
     - freq

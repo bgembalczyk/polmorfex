@@ -84,3 +84,44 @@ def test_kaikki_skips_what_is_not_a_word(tmp_path: Path) -> None:
         Entry("kotek", qualifiers="zdrobn."),
         Entry("koci"),
     ]
+
+
+def test_english_kaikki_keeps_derivatives_apart(tmp_path: Path) -> None:
+    """A diminutive is no inflection; etymology gives the formants."""
+    entry = {
+        "word": "słownik",
+        "pos": "noun",
+        "etymology_templates": [
+            {
+                "name": "ety",
+                "args": {
+                    "1": "pl",
+                    "2": ":af",
+                    "3": "słowo",
+                    "4": "-nik<i:1>",
+                },
+            },
+            {"name": "bor", "args": {"1": "pl", "2": "de", "3": "Wort"}},
+            {"name": "af", "args": {"1": "sla-pro", "2": "a", "3": "-b"}},
+        ],
+        "forms": [
+            {"form": "słownika", "source": "declension"},
+            {"form": "słowniczek", "tags": ["diminutive"]},
+        ],
+    }
+    path = tmp_path / "k.jsonl.gz"
+    with gzip.open(path, "wt", encoding="utf-8") as handle:
+        handle.write(f"{json.dumps(entry)}\n")
+    _, reader = _OTHER_SOURCES["kaikki_enwiktionary"]
+    assert list(reader((path,))) == [
+        Entry(
+            "słownik",
+            "słownik",
+            "N",
+            affix="nik:suffix",
+            formation="słowo+-nik",
+            origin="de",
+        ),
+        Entry("słownika", "słownik", "N"),
+        Entry("słowniczek", qualifiers="zdrobn."),
+    ]

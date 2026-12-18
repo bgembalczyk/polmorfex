@@ -1,7 +1,9 @@
 word	sources
 "b	ccpl
 #serbia	nkjp1m
+&c.	kaikki_enwiktionary
 'd	ccpl
+'s-hertogenbosch	kaikki_enwiktionary
 ( ͡° ͜ʖ ͡°)	ccpl
 (8s	kaikki_plwiktionary
 (8s,9s,10r,13s,14s,17r)-17-hydroksy-17-(2-hydroksyacetylo)-10,13-dimetylo-1,2,6,7,8,9,12,14,15,16-dekahydrocyklopenta[a]fenantreno-3,11-dion	kaikki_plwiktionary
@@ -39,8 +41,17 @@ word	sources
 *věditi	morphynet
 *věsiti	morphynet
 ,searchweb201602_1_116_10065_117_10068_114_115_113_10084_10083_10080_10082_10081_10060_10061_10062_10056_10055_10054_10059_10099_10078_10079_426_10073_10097_10100_10096_10070_10052_10050_424_10051-10051,searchweb201603_8&btsid=21f17aa9-c43f-491c-ae42-ce16	ccpl
+-(e)m	kaikki_enwiktionary
+-(e)ś	kaikki_enwiktionary
+-(e)ście	kaikki_enwiktionary
+-(e)śmy	kaikki_enwiktionary
+-(ë)m	kaikki_enwiktionary
 -17-hydroksy-13-metylo-17-prop-1-ynylo-1	kaikki_plwiktionary
 -17β-hydroksy-17-(1-propynylo)estra-4	kaikki_plwiktionary
+-alności	kaikki_enwiktionary
+-alnością	kaikki_enwiktionary
+-alność	kaikki_enwiktionary
+-am	kaikki_enwiktionary
 -anin	morphynet
 -anka	morphynet
 -bioncie	kaikki_plwiktionary
@@ -85,6 +96,7 @@ word	sources
 -em	kaikki_plwiktionary
 -eni	kaikki_plwiktionary
 -eć	kaikki_plwiktionary
+-eś	kaikki_enwiktionary
 -fag	kaikki_plwiktionary
 -faga	kaikki_plwiktionary
 -fagach	kaikki_plwiktionary
@@ -140,7 +152,7 @@ word	sources
 -fobowi	kaikki_plwiktionary
 -fobowie	kaikki_plwiktionary
 -fobów	kaikki_plwiktionary
--fonia	kaikki_plwiktionary
+-fonia	kaikki_enwiktionary,kaikki_plwiktionary
 -foniach	kaikki_plwiktionary
 -foniami	kaikki_plwiktionary
 -fonie	kaikki_plwiktionary
@@ -209,7 +221,7 @@ word	sources
 -kształtny	morphynet
 -lecie	kaikki_plwiktionary
 -letni	kaikki_plwiktionary
--li	kaikki_plwiktionary
+-li	kaikki_enwiktionary,kaikki_plwiktionary
 -literowy	kaikki_plwiktionary
 -lodzy	kaikki_plwiktionary
 -log	kaikki_plwiktionary
@@ -226,6 +238,7 @@ word	sources
 -logów	kaikki_plwiktionary
 -lubny	kaikki_plwiktionary
 -m	kaikki_plwiktionary
+-machać	kaikki_enwiktionary
 -macie	kaikki_plwiktionary
 -man	kaikki_plwiktionary
 -mance	kaikki_plwiktionary
@@ -240,7 +253,7 @@ word	sources
 -mancję	kaikki_plwiktionary
 -mancyj	kaikki_plwiktionary
 -manek	kaikki_plwiktionary
--mania	kaikki_plwiktionary
+-mania	kaikki_enwiktionary,kaikki_plwiktionary
 -manka	kaikki_plwiktionary
 -mankach	kaikki_plwiktionary
 -mankami	kaikki_plwiktionary
@@ -251,7 +264,7 @@ word	sources
 -mankę	kaikki_plwiktionary
 -manta	kaikki_plwiktionary
 -mantka	kaikki_plwiktionary
--mat	kaikki_plwiktionary
+-mat	kaikki_enwiktionary,kaikki_plwiktionary
 -matach	kaikki_plwiktionary
 -matami	kaikki_plwiktionary
 -matem	kaikki_plwiktionary
@@ -281,7 +294,7 @@ word	sources
 -metry	kaikki_plwiktionary
 -metrze	kaikki_plwiktionary
 -metrów	kaikki_plwiktionary
--mierz	kaikki_plwiktionary
+-mierz	kaikki_enwiktionary,kaikki_plwiktionary
 -mierza	kaikki_plwiktionary
 -mierzach	kaikki_plwiktionary
 -mierzami	kaikki_plwiktionary
@@ -294,6 +307,7 @@ word	sources
 -mierzów	kaikki_plwiktionary
 -nauta	kaikki_plwiktionary
 -naście	kaikki_plwiktionary
+-niesprawiedliwie	kaikki_enwiktionary
 -no	kaikki_plwiktionary
 -nąć	kaikki_plwiktionary
 -oczny	kaikki_plwiktionary
@@ -442,10 +456,15 @@ word	sources
 -zaurze	kaikki_plwiktionary
 -zaurów	kaikki_plwiktionary
 -zofia	kaikki_plwiktionary
+-zytło	kaikki_enwiktionary
 -zębny	kaikki_plwiktionary
 -złotowy	kaikki_plwiktionary
 -ąć	kaikki_plwiktionary
 -ć	kaikki_plwiktionary
+-ćwika	kaikki_enwiktionary
+-ś	kaikki_enwiktionary
+-śta	kaikki_enwiktionary
+-śće	kaikki_enwiktionary
 -żer	kaikki_plwiktionary
 -żerca	kaikki_plwiktionary
 -żerczy	kaikki_plwiktionary
