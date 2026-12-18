@@ -1,76 +1,23 @@
-"""Which sources an item came from, as a bit mask."""
+"""Functions converting source bit masks to and from text."""
 
-from enum import IntEnum
 from functools import cache
 from typing import TYPE_CHECKING
 
-from polmorfex.core.morphology import EMPTY_CELL
+from polmorfex.core.source_flags.constants import (
+    ALL_SOURCES,
+    FULL_NAMES,
+    MASK_BY_NAME,
+    NEVER_SAMPLED,
+    PUBLIC_LICENSES,
+    SHORT_NAMES,
+)
 from polmorfex.sources import load_manifest
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from pathlib import Path
 
-
-class SourceFlag(IntEnum):
-    """One bit per imported source; names are the manifest ids.
-
-    Not an ``IntFlag``: combining masks must stay plain ``int``
-    arithmetic, which runs tens of millions of times.
-    """
-
-    MORPHYNET = 1 << 0
-    UNISEGMENTS_METAMORPHOSIS = 1 << 1
-    SGJP = 1 << 2
-    POLIMORF = 1 << 3
-    NKJP1M = 1 << 4
-    POLISH_WFN = 1 << 5
-    KORBA = 1 << 6
-
-    @property
-    def source_id(self) -> str:
-        """Directory name of the source."""
-        return str(self.name).lower()
-
-    @property
-    def short_name(self) -> str:
-        """Source name as used in the ``in_<name>`` columns."""
-        return self.source_id.removeprefix("unisegments_")
-
-    @property
-    def column(self) -> str:
-        """Name of the flag column in the stage tables."""
-        return f"in_{self.short_name}"
-
-
-ALL_SOURCES: tuple[SourceFlag, ...] = tuple(SourceFlag)
-# Sources of lemmas; Polish WFN only links lemmas listed elsewhere.
-LEMMA_SOURCES: tuple[SourceFlag, ...] = (
-    SourceFlag.MORPHYNET,
-    SourceFlag.UNISEGMENTS_METAMORPHOSIS,
-    SourceFlag.SGJP,
-    SourceFlag.POLIMORF,
-    SourceFlag.NKJP1M,
-    SourceFlag.KORBA,
-)
-# MorphyNet is derivational only, so it never marks inflections.
-INFLECTION_SOURCES: tuple[SourceFlag, ...] = LEMMA_SOURCES[1:]
-
-MASKS = range(1 << len(ALL_SOURCES))
-FULL_NAMES = tuple(
-    ",".join(sorted(s.source_id for s in ALL_SOURCES if mask & s))
-    for mask in MASKS
-)
-SHORT_NAMES = tuple(
-    ",".join(sorted(s.short_name for s in ALL_SOURCES if mask & s))
-    or EMPTY_CELL
-    for mask in MASKS
-)
-MASK_BY_NAME: dict[str, SourceFlag] = {
-    name: source
-    for source in ALL_SOURCES
-    for name in (source.source_id, source.short_name)
-}
+    from polmorfex.core.source_flags.source_flag import SourceFlag
 
 
 def source_names(mask: int) -> list[str]:
@@ -120,25 +67,6 @@ def mask_from_csv(sources: str) -> int:
         if source is not None:
             mask |= source
     return mask
-
-
-# SPDX IDs of open licenses used by project sources.
-PUBLIC_LICENSES = frozenset(
-    {
-        "BSD-2-Clause",
-        "CC0-1.0",
-        "CC-BY-4.0",
-        "CC-BY-SA-3.0",
-        "CC-BY-SA-4.0",
-        "GPL-3.0-only",
-        "LicenseRef-plWordNet",
-    }
-)
-
-
-# Openly licensed, but their manifests forbid committing any of their
-# text: offensive posts, anonymised only partly.
-NEVER_SAMPLED = frozenset({"ban_pl"})
 
 
 def public_source_mask(sources_dir: Path) -> int:
