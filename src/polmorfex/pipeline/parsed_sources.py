@@ -41,7 +41,7 @@ _FILENAME = "entries.tsv"
 
 @dataclass(frozen=True, slots=True)
 class ParsedSourcesOptions:
-    """Paths and concurrency for Stage 00b."""
+    """Paths and concurrency for Stage 00c."""
 
     sources_dir: Path = DEFAULT_SOURCES_DIR
     downloads_dir: Path = DEFAULT_DOWNLOADS_DIR
@@ -201,7 +201,7 @@ def _read(path: Path, span: tuple[int, int]) -> Iterator[Entry]:
 def parsed_word_inputs(
     directory: Path, workers: int
 ) -> list[tuple[str, Reader]]:
-    """Read Stage 00b exports in independent, line-aligned ranges."""
+    """Read Stage 00c exports in independent, line-aligned ranges."""
     summary_path = directory / SUMMARY_FILENAME
     summary = yaml.safe_load(summary_path.read_text(encoding="utf-8"))
     inputs: list[tuple[str, Reader]] = []

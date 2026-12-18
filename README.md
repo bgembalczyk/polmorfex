@@ -71,17 +71,19 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   [Próbki i podsumowanie](data/stages/00a_raw_sources/sample_SUMMARY.yaml).
   Ekstrakcja PDF wymaga Popplera (`pdftotext`, `pdfinfo`).
   Etap 00a uruchamia się samodzielnie.
-- **00b — znormalizowane źródła (`data/stages/00b_normalized_sources/`)**
-  (`normalize-sources`, alias `stage00b`): osobny `entries.tsv` dla każdego źródła, z danymi
+- **00b — słowa w źródłach (planowany)**: tabele z wierszami odpowiadającymi
+  słowom, z zachowaniem natywnych pól i wartości każdego źródła przed
+  normalizacją.
+- **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
+  (`normalize-sources`, alias `stage00c`): osobny `entries.tsv` dla każdego źródła, z danymi
   odczytanymi przez czytniki przed scalaniem i filtrowaniem słów. Zachowuje
   formę, lemat, tagi, kwalifikatory, segmentacje, formanty, relacje oraz
   powtarzające się wystąpienia korpusowe. Pola z tabulatorami i znakami
   nowej linii są zapisywane z użyciem znaków ucieczki JSON, a pola
   `links` i `inflection` zawierają dane JSON. Dla każdego źródła powstaje
   `sample_entries.tsv`, a wspólny `SUMMARY.yaml` podaje liczby rekordów.
-  Etapy 01 i 02 odczytują te eksporty. Obecna implementacja 00b korzysta
-  bezpośrednio z czytników źródeł; integracja z eksportami 00a jest osobnym
-  krokiem.
+  Etapy 01 i 02 odczytują te eksporty. Obecna implementacja 00c korzysta
+  bezpośrednio z czytników źródeł. Docelowym wejściem jest planowany etap 00b.
 - **01 — lista słów (`data/stages/01_words/`)** (`words`, alias `stage01`):
   każdy unikatowy zapis (małymi literami) ze wszystkich źródeł z
   `data/sources/` (słowników i tekstów), z połączonymi metadanymi w

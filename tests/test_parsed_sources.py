@@ -1,4 +1,4 @@
-"""Tests for the Stage 00b source exports."""
+"""Tests for the Stage 00c source exports."""
 
 from polmorfex.core.word_readers import Entry
 from polmorfex.pipeline.parsed_sources import _decode, _encode

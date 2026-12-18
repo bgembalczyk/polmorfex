@@ -72,14 +72,14 @@ def test_domain_and_stage_aliases_parse() -> None:
     parser = _build_parser()
     assert parser.parse_args(["run", "--workers", "2"]).command == "run"
     assert parser.parse_args(["stage00a"]).command == "stage00a"
-    assert parser.parse_args(["stage00b"]).command == "stage00b"
+    assert parser.parse_args(["stage00c"]).command == "stage00c"
     assert str(parser.parse_args(["stage01"]).parsed_sources_dir) == (
-        "data/stages/00b_normalized_sources"
+        "data/stages/00c_normalized_sources"
     )
     assert (
         str(
             parser.parse_args(
-                ["stage02", "--stage00b-dir", "custom"]
+                ["stage02", "--stage00c-dir", "custom"]
             ).parsed_sources_dir
         )
         == "custom"
