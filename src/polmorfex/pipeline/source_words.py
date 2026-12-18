@@ -729,6 +729,11 @@ _SOURCE_READERS: dict[str, Extractor] = {
     "sgjp": partial(_native_words, fields=("form",)),
     "slangu_pl": partial(_native_words, fields=("headword",)),
     "unisegments_metamorphosis": partial(_native_words, fields=("form",)),
+    "wiktionary_prefixes": partial(
+        _native_words,
+        fields=("prefix", "variants", "examples"),
+        lists=("variants", "examples"),
+    ),
 }
 
 
