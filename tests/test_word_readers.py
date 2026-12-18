@@ -168,3 +168,13 @@ def test_affix_examples_are_words_and_affixes_are_not(tmp_path: Path) -> None:
         Entry("aspo\u0142eczny", affix="a:prefix"),
         Entry("atypowy", affix="a:prefix"),
     ]
+
+
+def test_suffix_examples_name_their_suffix(tmp_path: Path) -> None:
+    """Rows without examples give nothing."""
+    entries = _read(
+        "wiktionary_suffixes",
+        tmp_path,
+        "suffix\tkind\texamples\nka\tsuffix\tkotka\nach\tsuffix_form\t-\n",
+    )
+    assert entries == [Entry("kotka", affix="ka:suffix")]
