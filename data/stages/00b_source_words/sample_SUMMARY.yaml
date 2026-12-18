@@ -15,7 +15,8 @@ stats:
     nkjp1m: 1215875
     obserwatorium_uw: 2901
     ojikm_korpus: 35468
-  total_records: 11927543
+    ojikm_slownik: 514
+  total_records: 11928057
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -345,5 +346,25 @@ tables:
     - source
     - source_url
     - unit
+    - dataset
+    - sources
+  ojikm_slownik/sample_words.tsv:
+    path: ojikm_slownik/sample_words.tsv
+    storage: git
+    rows: 0
+    bytes: 119
+    sha256: 1d29260f0473bdeb2bc60ef15c4189c6ba0c1d9261aa29b2b60594bafbd29516
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - definition
+    - examples
+    - headword
+    - id
+    - published_at
+    - url
     - dataset
     - sources
