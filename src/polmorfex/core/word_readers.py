@@ -462,6 +462,11 @@ def _wordpress_page(paths: tuple[Path, ...]) -> Iterator[Entry]:
         yield from _tokens(html.unescape(re.sub(r"<[^>]+>", " ", body)))
 
 
+def _plain_text(paths: tuple[Path, ...]) -> Iterator[Entry]:
+    for line in _text_lines(paths[0]):
+        yield from _tokens(line)
+
+
 def _text_lines(path: Path) -> Iterator[str]:
     with path.open(encoding="utf-8") as handle:
         yield from handle
@@ -493,6 +498,7 @@ _OTHER_SOURCES: dict[
     "ojikm_korpus": (("units.jsonl",), _ojikm_corpus),
     "klauze_dog_names": (("names.tsv",), _dog_names),
     "psychatog_mtg_slang": (("page.json",), _wordpress_page),
+    "mtg_sociolect_wojcik": (("slownik.txt",), _plain_text),
     "ban_pl_vulgarisms": (("polish_vulgarisms.txt",), _vulgarisms),
     # The newer release first.
     "ccpl": (("CCPL_rev_2.zip", "ccpl-3.05.zip"), _ccpl),

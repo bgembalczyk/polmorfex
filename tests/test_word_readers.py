@@ -256,3 +256,14 @@ def test_wordpress_page_is_read_without_markup(tmp_path: Path) -> None:
         ' "<p>Ag<strong>gro</strong></p><p>deck</p>"}}',
     )
     assert entries == [Entry("Aggro", token=True), Entry("deck", token=True)]
+
+
+def test_plain_text_is_split_into_words(tmp_path: Path) -> None:
+    """Every word of the text is counted."""
+    entries = _read(
+        "mtg_sociolect_wojcik", tmp_path, "art \u2018ilustracja\u2019\n"
+    )
+    assert entries == [
+        Entry("art", token=True),
+        Entry("ilustracja", token=True),
+    ]
