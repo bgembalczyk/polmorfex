@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 import yaml
 
-from polmorfex.core.io.publication import RUN_MANIFEST_FILENAME, locked_roots
+from polmorfex.core.io import RUN_MANIFEST_FILENAME, locked_roots
 from polmorfex.core.paths import (
     PARSED_SOURCES_DIRNAME,
     RAW_SOURCES_DIRNAME,

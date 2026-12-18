@@ -14,11 +14,11 @@ from polmorfex.core.filters import (
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io import (
     TsvSampling,
+    atomic_stage,
     load_lemma_masks,
     prepare_output_dir,
     write_removed_logs,
 )
-from polmorfex.core.io.publication import atomic_stage
 from polmorfex.core.morphology import Pair, canonical_word, clean
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import (

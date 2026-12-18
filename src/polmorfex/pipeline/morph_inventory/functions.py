@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io import (
     SampledTsvWriter,
+    atomic_stage,
     prepare_output_dir,
     read_column_set,
     read_columns,
@@ -17,7 +18,6 @@ from polmorfex.core.io import (
     sample_path_of,
     write_summary_yaml,
 )
-from polmorfex.core.io.publication import atomic_stage
 from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.core.paths import (
     ADVERB_SEGMENTATIONS_FILENAME,

@@ -6,12 +6,12 @@ from contextlib import ExitStack
 
 from polmorfex.core.io import (
     SampledTsvWriter,
+    atomic_stage,
     load_lemma_masks,
     prepare_output_dir,
     sample_path_of,
     write_summary_yaml,
 )
-from polmorfex.core.io.publication import atomic_stage
 from polmorfex.core.paths import (
     BASE_LEMMAS_DIRNAME,
     LEMMAS_FILENAME,

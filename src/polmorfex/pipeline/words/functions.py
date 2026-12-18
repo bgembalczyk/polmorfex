@@ -17,11 +17,11 @@ from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.filters import WORD_LIST_FILTERS
 from polmorfex.core.io import (
     SampledTsvWriter,
+    atomic_stage,
     prepare_output_dir,
     sample_path_of,
     write_summary_yaml,
 )
-from polmorfex.core.io.publication import atomic_stage
 from polmorfex.core.morphology import canonical_word, clean, clean_word
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import WORDS_DIRNAME, WORDS_FILENAME

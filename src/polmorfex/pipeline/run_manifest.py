@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any
 
 import yaml
 
-from polmorfex.core.io.publication import RUN_MANIFEST_FILENAME
+from polmorfex.core.io.constants import RUN_MANIFEST_FILENAME
 from polmorfex.core.paths import SUMMARY_FILENAME
 from polmorfex.core.source_flags import Capability, sources_with
 from polmorfex.sources import (

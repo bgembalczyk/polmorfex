@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from polmorfex.core.io import (
     SampledTsvWriter,
     TsvSampling,
+    atomic_stage,
     prepare_output_dir,
     read_columns,
     sample_path_of,
@@ -15,7 +16,6 @@ from polmorfex.core.io import (
     write_summary_yaml,
     write_tsv_summary,
 )
-from polmorfex.core.io.publication import atomic_stage
 from polmorfex.core.morphology import (
     INTERFIXES,
     MORPH_SEPARATOR,

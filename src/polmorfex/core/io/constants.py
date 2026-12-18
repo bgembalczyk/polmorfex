@@ -1,6 +1,12 @@
 """Names and patterns shared by the table writers."""
 
 import re
+from contextvars import ContextVar
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+    from pathlib import Path
 
 # Source name of rows defined by this project rather than imported.
 PROJECT_SOURCE = "polmorfex"
@@ -8,3 +14,14 @@ EMAIL = re.compile(r"[\w.+-]@[\w-]+\.\w")
 COUNT_COLUMNS = ("morph", "words")
 # Prefix of the public sample file kept beside a full table.
 SAMPLE_PREFIX = "sample_"
+
+# Constants for atomic publication of stage directories.
+AT_FDCWD = -100
+RENAME_EXCHANGE = 2
+RUN_MANIFEST_FILENAME = "RUN_MANIFEST.yaml"
+HELD_ROOTS: ContextVar[frozenset[Path]] = ContextVar(
+    "held_stage_roots", default=frozenset()
+)
+FINALIZER: ContextVar[Callable[[Path], None] | None] = ContextVar(
+    "stage_finalizer", default=None
+)

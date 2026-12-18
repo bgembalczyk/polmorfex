@@ -50,6 +50,7 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "ARG"]
+"src/polmorfex/core/io/*.py" = ["TC003"]
 
 [tool.ruff.lint.pycodestyle]
 # PEP 8: docstrings and comments are limited to 72 characters.

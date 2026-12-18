@@ -22,11 +22,11 @@ from typing import TYPE_CHECKING, Any
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io import (
     SampledTsvWriter,
+    atomic_stage,
     prepare_output_dir,
     sample_path_of,
     write_summary_yaml,
 )
-from polmorfex.core.io.publication import atomic_stage
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import (
     DEFAULT_DOWNLOADS_DIR,

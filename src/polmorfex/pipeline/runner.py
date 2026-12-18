@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, cast
 
 import yaml
 
-from polmorfex.core.io.publication import locked_roots, stage_finalizer
+from polmorfex.core.io import locked_roots, stage_finalizer
 from polmorfex.core.paths import (
     BASE_LEMMAS_DIRNAME,
     COMPOUNDS_DIRNAME,

@@ -15,8 +15,11 @@ from typing import TYPE_CHECKING, Any
 import yaml
 
 from polmorfex.core.functions import split_tsv_line
-from polmorfex.core.io import SampledTsvWriter, write_summary_yaml
-from polmorfex.core.io.publication import atomic_stage
+from polmorfex.core.io import (
+    SampledTsvWriter,
+    atomic_stage,
+    write_summary_yaml,
+)
 from polmorfex.core.paths import (
     DEFAULT_RAW_SOURCES_DIR,
     DEFAULT_SOURCE_WORDS_DIR,
