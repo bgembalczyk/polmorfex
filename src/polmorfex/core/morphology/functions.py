@@ -1,36 +1,16 @@
-"""Polish morphology constants and pure morph-cutting helpers."""
+"""Pure morph-cutting helpers."""
 
 from collections import defaultdict
-from enum import StrEnum
 from itertools import pairwise
 from typing import TYPE_CHECKING
+
+from polmorfex.core.morphology.constants import MORPH_SEPARATOR
+from polmorfex.core.morphology.split_reason import SplitReason
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
 
-type Pair = tuple[str, str]
-# Cut positions in the word and in its base lemma. A position equal to
-# the length of the string means no cut there.
-type Split = tuple[int, int]
-
-POLISH_VOWELS = frozenset("aąeęioóuy")
-MORPH_SEPARATOR = "+"
-EMPTY_CELL = "-"
-ZERO_ENDING = "0"
-# The Polish interfixes; ``0`` is the empty one.
-INTERFIXES = ("o", "i", "y", "u", "0")
-O_INTERFIX = "o"
-ORTHO_SEPARATORS = ("-", "'", "\u2019")
-ADVERB_SUFFIXES = ("ie", "o")
-
-
-class SplitReason(StrEnum):
-    """Why a pair could not be split."""
-
-    STEM_MISMATCH = "stem_mismatch"
-    PREFIX_MISMATCH = "prefix_mismatch"
-    AFFIX_NOT_IN_WORD = "affix_not_in_word"
-    PLUS_IN_WORD = "plus_in_word"
+    from polmorfex.core.morphology.constants import Pair, Split
 
 
 def is_word(token: str) -> bool:
