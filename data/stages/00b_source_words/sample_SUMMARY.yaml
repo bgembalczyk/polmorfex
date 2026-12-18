@@ -12,7 +12,8 @@ stats:
     korba: 924523
     morphynet: 117422
     mtg_sociolect_wojcik: 24596
-  total_records: 10673299
+    nkjp1m: 1215875
+  total_records: 11889174
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -274,5 +275,29 @@ tables:
     - token_index
     - start
     - end
+    - dataset
+    - sources
+  nkjp1m/sample_words.tsv:
+    path: nkjp1m/sample_words.tsv
+    storage: git
+    rows: 389
+    bytes: 68399
+    sha256: bbeba679b28c87305007022b1f545eacdf8c24099c0d5f810519f0fed0f83159
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - token_index
+    - cposes
+    - lemmas
+    - nkjp_ids
+    - nkjp_par
+    - nkjp_sent
+    - nkjp_text
+    - nps
+    - poses
+    - tags
     - dataset
     - sources
