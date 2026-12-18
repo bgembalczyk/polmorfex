@@ -10,7 +10,8 @@ stats:
     kaikki_plwiktionary: 3866596
     klauze_dog_names: 218
     korba: 924523
-  total_records: 10531281
+    morphynet: 117422
+  total_records: 10648703
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -232,5 +233,25 @@ tables:
     - disamb
     - other_fields
     - segmentation_record
+    - dataset
+    - sources
+  morphynet/sample_words.tsv:
+    path: morphynet/sample_words.tsv
+    storage: git
+    rows: 40
+    bytes: 4707
+    sha256: dd85a50ee321bbfa70d804671651759d2a2a182467f5a1d060861e3860eae017
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - source_word
+    - target_word
+    - source_pos
+    - target_pos
+    - morpheme
+    - affix_type
     - dataset
     - sources
