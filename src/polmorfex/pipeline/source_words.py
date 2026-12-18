@@ -734,6 +734,11 @@ _SOURCE_READERS: dict[str, Extractor] = {
         fields=("prefix", "variants", "examples"),
         lists=("variants", "examples"),
     ),
+    "wiktionary_suffixes": partial(
+        _native_words,
+        fields=("suffix", "variants", "examples"),
+        lists=("variants", "examples"),
+    ),
 }
 
 

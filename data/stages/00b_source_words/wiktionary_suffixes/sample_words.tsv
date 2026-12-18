@@ -1,0 +1,3 @@
+word	source_file	source_table	source_row	source_field	suffix	kind	variants	meaning_en	meaning_pl	source_languages	etymology_pl	examples	sources	revid_en	revid_pl	dataset
+eczkach	suffixes.tsv	records	732	suffix	eczkach	suffix_form	-	noun form of -eczka; noun form of -eczko	-	-	-	-	en	95363812	-	wiktionary_suffixes
+pustkowie	suffixes.tsv	records	2304	examples	owie	suffix,suffix_form	-	forms neuter nouns; noun form of -ów; noun form of -a; noun form of -owo	-	-	-	pustkowie	en	95368568	-	wiktionary_suffixes

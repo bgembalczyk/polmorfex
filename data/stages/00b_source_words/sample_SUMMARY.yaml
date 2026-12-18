@@ -25,7 +25,8 @@ stats:
     slangu_pl: 392
     unisegments_metamorphosis: 200
     wiktionary_prefixes: 1012
-  total_records: 28558205
+    wiktionary_suffixes: 4590
+  total_records: 28562795
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -555,6 +556,30 @@ tables:
     - source_row
     - source_field
     - prefix
+    - variants
+    - meaning_en
+    - meaning_pl
+    - source_languages
+    - etymology_pl
+    - examples
+    - sources
+    - revid_en
+    - revid_pl
+    - dataset
+  wiktionary_suffixes/sample_words.tsv:
+    path: wiktionary_suffixes/sample_words.tsv
+    storage: git
+    rows: 2
+    bytes: 510
+    sha256: 65067d08fe959b08c27e689639c9418eb2835fbc7700b3a3b3b6c5ca0d4f7bd4
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - suffix
+    - kind
     - variants
     - meaning_en
     - meaning_pl
