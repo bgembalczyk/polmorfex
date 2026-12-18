@@ -39,6 +39,7 @@ RELATION_SOURCES = frozenset(
         "nkjp1m",
         "korba",
         "ccpl",
+        "kaikki_enwiktionary",
         "kaikki_plwiktionary",
         "unisegments_metamorphosis",
     }
