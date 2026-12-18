@@ -20,7 +20,7 @@ from polmorfex.core.paths import (
     LEMMAS_FILENAME,
     WORDS_FILENAME,
 )
-from polmorfex.core.sampling import in_canary_sample
+from polmorfex.core.sampling import DEFAULT_SAMPLE_MODULUS, in_canary_sample
 from polmorfex.core.source_flags import (
     LEMMA_SOURCES,
     flag_columns,
@@ -32,7 +32,6 @@ from polmorfex.core.source_flags import (
 if TYPE_CHECKING:
     from pathlib import Path
 
-DEFAULT_SAMPLE_MODULUS = 100
 _ITEM_COLUMN = "lemma"
 
 
