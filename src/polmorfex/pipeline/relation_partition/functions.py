@@ -1,9 +1,7 @@
-"""Split Stage 02 pairs into disjoint tables and queues."""
+"""Functions of the ``relation_partition`` stage."""
 
 from collections import Counter
-from dataclasses import dataclass
 from itertools import chain
-from typing import NamedTuple
 
 from polmorfex.core.morphology import (
     POLISH_VOWELS,
@@ -12,33 +10,19 @@ from polmorfex.core.morphology import (
     lcp_len,
 )
 from polmorfex.core.source_flags import SourceFlag
-from polmorfex.readers import InflectionMeta
-
-_LEMMA_POS_FLAGS: tuple[tuple[InflectionMeta, str], ...] = (
-    (InflectionMeta.LEMMA_POS_N, "N"),
-    (InflectionMeta.LEMMA_POS_J, "J"),
-    (InflectionMeta.LEMMA_POS_R, "R"),
-    (InflectionMeta.LEMMA_POS_V, "V"),
+from polmorfex.pipeline.relation_partition._qualified_split import (
+    _QualifiedSplit,
 )
-
-
-class DerivMeta(NamedTuple):
-    """One derivational annotation of a pair."""
-
-    morpheme: str
-    affix_type: str
-    source_pos: str
-    target_pos: str
-
-
-class DeferredRow(NamedTuple):
-    """A pair set aside because its annotations conflict."""
-
-    pair: Pair
-    origin: str
-    inflection_mask: int
-    derivation_mask: int
-    metas: set[DerivMeta]
+from polmorfex.pipeline.relation_partition.constants import (
+    LEMMA_POS_FLAGS,
+    NON_DICT_SOURCES,
+)
+from polmorfex.pipeline.relation_partition.deferred_row import DeferredRow
+from polmorfex.pipeline.relation_partition.deriv_meta import DerivMeta
+from polmorfex.pipeline.relation_partition.partitioned_relations import (
+    PartitionedRelations,
+)
+from polmorfex.readers import InflectionMeta
 
 
 def _has_conflicting_morpheme(metas: set[DerivMeta]) -> bool:
@@ -179,7 +163,7 @@ def _collect_common_lemma_pos(
         if lemma in needed:
             masks[lemma] = masks.get(lemma, 0) | meta
     return {
-        lemma: {code for flag, code in _LEMMA_POS_FLAGS if mask & flag}
+        lemma: {code for flag, code in LEMMA_POS_FLAGS if mask & flag}
         for lemma, mask in masks.items()
     }
 
@@ -267,39 +251,8 @@ def format_identity_pos(meta: int) -> str:
     """Format coarse SGJP/PoliMorf POS (or proper) for identity form."""
     if is_proper_name_only(meta):
         return "proper"
-    codes = sorted(code for flag, code in _LEMMA_POS_FLAGS if meta & flag)
+    codes = sorted(code for flag, code in LEMMA_POS_FLAGS if meta & flag)
     return ",".join(codes)
-
-
-@dataclass(slots=True)
-class PartitionedRelations:
-    """Disjoint Stage 02 tables and deferred queues."""
-
-    inflections: dict[Pair, int]
-    proper_name_inflections: dict[Pair, int]
-    identity_forms: dict[str, int]
-    identity_pos: dict[str, str]
-    derivations: dict[Pair, tuple[int, set[DerivMeta]]]
-    ambiguous: dict[Pair, tuple[int, int, set[DerivMeta]]]
-    deferred_morph: list[DeferredRow]
-    deferred_pos: list[DeferredRow]
-    deferred_proper_name_infl: dict[Pair, int]
-    deferred_archaic_infl: dict[Pair, int]
-    deferred_dialect_infl: dict[Pair, int]
-    deferred_rare_infl: dict[Pair, int]
-    deferred_polimorf_conflicts: dict[Pair, int]
-    deferred_multi_lemma_infl: dict[Pair, int]
-    removed_nkjp_conflicts: dict[Pair, int]
-    removed_participle_gerund_shortcuts: dict[Pair, int]
-
-
-@dataclass(slots=True)
-class _QualifiedSplit:
-    promoted: dict[Pair, int]
-    remaining: dict[Pair, int]
-    archaic: dict[Pair, int]
-    dialect: dict[Pair, int]
-    rare: dict[Pair, int]
 
 
 def _resolve_qualified_multi_lemma(
@@ -346,9 +299,6 @@ def _resolve_qualified_multi_lemma(
     )
 
 
-_NON_DICT_SOURCES = SourceFlag.NKJP1M | SourceFlag.KORBA
-
-
 def _resolve_source_conflicts(
     common_infl: dict[Pair, int],
 ) -> tuple[dict[Pair, int], dict[Pair, int], dict[Pair, int]]:
@@ -365,7 +315,7 @@ def _resolve_source_conflicts(
             remaining[pair] = mask
             continue
 
-        has_dict = any(mask & ~_NON_DICT_SOURCES for _, mask in entries)
+        has_dict = any(mask & ~NON_DICT_SOURCES for _, mask in entries)
         after_nkjp: list[tuple[Pair, int]] = []
         for pair, mask in entries:
             if has_dict and (mask & ~SourceFlag.KORBA) == SourceFlag.NKJP1M:
