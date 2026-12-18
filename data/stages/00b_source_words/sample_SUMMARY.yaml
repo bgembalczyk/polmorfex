@@ -26,7 +26,8 @@ stats:
     unisegments_metamorphosis: 200
     wiktionary_prefixes: 1012
     wiktionary_suffixes: 4590
-  total_records: 28562795
+    zabawa_english_loans: 1329
+  total_records: 28564124
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -590,3 +591,20 @@ tables:
     - revid_en
     - revid_pl
     - dataset
+  zabawa_english_loans/sample_words.tsv:
+    path: zabawa_english_loans/sample_words.tsv
+    storage: git
+    rows: 1
+    bytes: 210
+    sha256: 7ce7f747e465f73a9d558b0c40a29acb45ddabb4a6e611533cb1391aba3a6b06
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - loan
+    - english_model
+    - tokens
+    - dataset
+    - sources

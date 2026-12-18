@@ -739,6 +739,11 @@ _SOURCE_READERS: dict[str, Extractor] = {
         fields=("suffix", "variants", "examples"),
         lists=("variants", "examples"),
     ),
+    "zabawa_english_loans": partial(
+        _native_words,
+        fields=("loan", "english_model"),
+        lists=("loan", "english_model"),
+    ),
 }
 
 

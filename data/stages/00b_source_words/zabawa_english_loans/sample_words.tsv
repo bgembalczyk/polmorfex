@@ -1,0 +1,2 @@
+word	source_file	source_table	source_row	source_field	loan	english_model	tokens	dataset	sources
+scan	loans.tsv	records	418	loan	skanować/scanować, skan/scan	scan	800	zabawa_english_loans	zabawa_english_loans
