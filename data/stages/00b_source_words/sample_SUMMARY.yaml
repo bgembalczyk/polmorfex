@@ -2,7 +2,8 @@ stage: 00b_source_words
 stats:
   per_source:
     8tags: 659822
-  total_records: 659822
+    ban_pl: 886488
+  total_records: 1546310
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -20,5 +21,26 @@ tables:
     - start
     - end
     - label
+    - dataset
+    - sources
+  ban_pl/sample_words.tsv:
+    path: ban_pl/sample_words.tsv
+    storage: git
+    rows: 0
+    bytes: 127
+    sha256: 0fa18411916f544cead0dd552bbae6afc68dbeea6c299cc4278bab0251996c71
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - token_index
+    - start
+    - end
+    - raw_unnamed_column
+    - id
+    - Class
+    - Reason
     - dataset
     - sources

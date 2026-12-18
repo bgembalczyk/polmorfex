@@ -701,6 +701,7 @@ type Extractor = Callable[[_RawSource, _WordTable], None]
 # Register one source at a time; each has its own native word table.
 _SOURCE_READERS: dict[str, Extractor] = {
     "8tags": partial(_token_words, field="sentence", json_cells=True),
+    "ban_pl": partial(_token_words, field="Text", json_cells=False),
 }
 
 
