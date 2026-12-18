@@ -9,6 +9,7 @@ second time on their own: only they reach the committed sample.
 import gc
 import heapq
 import pickle
+import re
 import tempfile
 import time
 import zlib
@@ -47,6 +48,9 @@ if TYPE_CHECKING:
 DEFAULT_WORD_LIST_MODULUS = 3000
 _BUCKETS = 64
 _PART_SEPARATOR = "\x1e"
+# Soft hyphens and zero-width characters make look-alike duplicates.
+_INVISIBLE = re.compile("[\u00ad\u200b-\u200f\ufe0f]")
+_GLUED = '?!…:;,)]}/("'
 # Words a worker holds before writing them out; bounds its memory, or
 # the workers together swap.
 _FLUSH_WORDS = 200_000
@@ -106,19 +110,24 @@ def _casing(token: str) -> str:
 
 
 def _clean(value: str) -> str:
-    """Collapse line breaks and tabs, which would break the tables."""
-    return " ".join(value.split())
+    """Drop invisible characters, collapse line breaks and tabs."""
+    return " ".join(_INVISIBLE.sub("", value).split())
+
+
+def _clean_word(value: str) -> str:
+    """Clean a word and cut what a source glued to its end."""
+    return _clean(value).partition("{{")[0].rstrip(_GLUED)
 
 
 def _record(
     entry: Entry, source_id: str, facts: Facts, counts: Counts
 ) -> None:
-    lemma = _clean(entry.lemma)
+    lemma = _clean_word(entry.lemma)
     if lemma and is_word(lemma):
         facts[lemma.lower()].update(
             (("sources", source_id), ("lemma_in", source_id))
         )
-    token = _clean(entry.form)
+    token = _clean_word(entry.form)
     # Agglutinates (``m``, ``śmy``) are pieces of words, not words.
     if not token or not is_word(token) or entry.pos.startswith("aglt"):
         return

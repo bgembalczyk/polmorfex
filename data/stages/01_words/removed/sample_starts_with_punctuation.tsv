@@ -1,14 +1,14 @@
 word	sources
 "b	ccpl
-"wstrzyknij"	it_english_borrowings
+"wstrzyknij	it_english_borrowings
 #serbia	nkjp1m
 &c.	kaikki_enwiktionary
 'd	ccpl
 's-hertogenbosch	kaikki_enwiktionary
-( ͡° ͜ʖ ͡°)	ccpl
+( ͡° ͜ʖ ͡°	ccpl
 (8s	kaikki_plwiktionary
 (8s,9s,10r,13s,14s,17r)-17-hydroksy-17-(2-hydroksyacetylo)-10,13-dimetylo-1,2,6,7,8,9,12,14,15,16-dekahydrocyklopenta[a]fenantreno-3,11-dion	kaikki_plwiktionary
-(brak)	kaikki_plwiktionary
+(brak	kaikki_plwiktionary
 (c)maciek	nkjp1m
 (c)maćka	nkjp1m
 (ch₂chcn)ₙ	kaikki_plwiktionary
@@ -475,19 +475,13 @@ word	sources
 :-d	ccpl,nkjp1m
 :c	ccpl
 :d	ccpl,nkjp1m
-:d )	ccpl
+:d 	ccpl
 :dddddd	ccpl
 :o	nkjp1m
-:o(	nkjp1m
-:o)	nkjp1m
-:o))	nkjp1m
-:o))))	nkjp1m
 :p	ccpl,nkjp1m
-:p))))))))	nkjp1m
 ;d	nkjp1m
 ;ddd	nkjp1m
 ;p	nkjp1m
-;p)))	nkjp1m
 @inne	ccpl
 @inne-	ccpl
 @mail	ccpl
@@ -495,10 +489,9 @@ word	sources
 @osoba	ccpl
 @user	ccpl
 @www	ccpl
-[[nie]] [[wierać]]	morphynet
+[[nie]] [[wierać	morphynet
 {:szablon:zrobionya	kaikki_plwiktionary
 {:szablon:zrobionye	kaikki_plwiktionary
-{{{zrobiony}}}	kaikki_plwiktionary
 „skąpiec”	kaikki_plwiktionary
-…pany!	kaikki_plwiktionary
-…rządzi!	kaikki_plwiktionary
+…pany	kaikki_plwiktionary
+…rządzi	kaikki_plwiktionary

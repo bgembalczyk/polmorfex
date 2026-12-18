@@ -1,27 +1,27 @@
 stage: 01_words
 stats:
-  total_words: 5643047
-  words_listed_as_lemma: 458957
-  total_removed_unique: 646
+  total_words: 5642518
+  words_listed_as_lemma: 458951
+  total_removed_unique: 639
   per_source:
     8tags: 81160
     ban_pl: 89489
     ban_pl_vulgarisms: 6482
-    ccpl: 45173
+    ccpl: 45170
     it_english_borrowings: 283
-    kaikki_enwiktionary: 1189669
-    kaikki_plwiktionary: 1002559
+    kaikki_enwiktionary: 1189644
+    kaikki_plwiktionary: 1002373
     klauze_dog_names: 109
-    korba: 104503
+    korba: 104502
     morphynet: 74486
     mtg_sociolect_wojcik: 3976
-    nkjp1m: 143772
+    nkjp1m: 143767
     obserwatorium_uw: 2145
     ojikm_korpus: 9596
     ojikm_slownik: 445
     polimorf: 5353832
     polish_wfn: 261217
-    polish_youth_slang_classification: 18178
+    polish_youth_slang_classification: 18177
     psychatog_mtg_slang: 2399
     sgjp: 4935147
     slangu_pl: 358
@@ -33,21 +33,21 @@ stats:
     8tags: 7857
     ban_pl: 16702
     ban_pl_vulgarisms: 464
-    ccpl: 3596
+    ccpl: 3592
     it_english_borrowings: 109
-    kaikki_enwiktionary: 66475
-    kaikki_plwiktionary: 129615
+    kaikki_enwiktionary: 66450
+    kaikki_plwiktionary: 129123
     klauze_dog_names: 55
-    korba: 19120
+    korba: 19119
     morphynet: 826
     mtg_sociolect_wojcik: 594
-    nkjp1m: 9080
+    nkjp1m: 9075
     obserwatorium_uw: 1225
     ojikm_korpus: 1114
-    ojikm_slownik: 78
-    polimorf: 361793
+    ojikm_slownik: 77
+    polimorf: 361696
     polish_wfn: 503
-    polish_youth_slang_classification: 2533
+    polish_youth_slang_classification: 2532
     psychatog_mtg_slang: 166
     sgjp: 1373
     slangu_pl: 26
@@ -77,9 +77,9 @@ tables:
   removed/sample_starts_with_punctuation.tsv:
     path: removed/sample_starts_with_punctuation.tsv
     storage: git
-    rows: 503
-    bytes: 14029
-    sha256: ffcefff1755a68ff7842c431970057a06beaef71a07def0589e420ccc7811a1c
+    rows: 496
+    bytes: 13907
+    sha256: a596206acd9bd88556599c01e7c6b11cd3d2e585ff7e8c4a2fc79cb03284ed0b
     columns:
     - word
     - sources

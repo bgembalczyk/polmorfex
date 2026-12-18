@@ -93,3 +93,11 @@ def test_flushing_early_does_not_change_the_words(
     whole = run("whole")
     monkeypatch.setattr("polmorfex.pipeline.words._FLUSH_WORDS", 1)
     assert run("parts") == whole
+
+
+def test_invisible_characters_and_glued_punctuation_are_cut() -> None:
+    """A soft hyphen or a bracket must not make a second word."""
+    facts: Facts = defaultdict(set)
+    for form in ("trzy\u00adcyfrowy", "domu)", "nie?", "rosji/\u2026"):
+        _record(Entry(form), "sgjp", facts, Counter())
+    assert sorted(facts) == ["domu", "nie", "rosji", "trzycyfrowy"]
