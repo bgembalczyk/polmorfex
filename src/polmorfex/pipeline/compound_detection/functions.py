@@ -2,7 +2,7 @@
 
 import time
 from collections import defaultdict
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 
 from polmorfex.core.io import (
     TsvSampling,
@@ -307,6 +307,126 @@ def format_compound_row(word: str, match: Chain) -> str:
     )
 
 
+def prepare_compound_detection(
+    opts: CompoundDetectionOptions,
+) -> tuple[Path, Path, Path, Path]:
+    """Prepare output directories and return paths."""
+    out = opts.output_dir
+    summary_path = prepare_output_dir(out)
+    compounds_o_path = out / COMPOUNDS_O_FILENAME
+    compounds_other_path = out / "deferred" / "compounds_other.tsv"
+    # Clean up existing files
+    (out / "compounds.tsv").unlink(missing_ok=True)
+    (out / "compounds_other.tsv").unlink(missing_ok=True)
+    return out, summary_path, compounds_o_path, compounds_other_path
+
+
+def load_morphology_data(
+    opts: CompoundDetectionOptions,
+) -> tuple[
+    dict[str, tuple[str, str]],
+    dict[str, tuple[str, str]],
+    dict[str, int],
+    set[str],
+    frozenset[str],
+    WordIndex,
+    frozenset[str],
+    frozenset[str],
+    dict[str, int],
+]:
+    """Load all morphology data needed for compound detection."""
+    seg_dir = opts.derivations_seg_dir
+    pref_splits, suf_splits, per_table = load_splits(opts)
+    words = set(pref_splits) | set(suf_splits)
+
+    masks: defaultdict[str, int] = defaultdict(int)
+    for name in (PREFIX_TABLE, SUFFIX_TABLE, PREFIX_SUFFIX_TABLE):
+        for (word,), mask in read_source_masks(
+            seg_dir / name, ("word",)
+        ).items():
+            masks[word] |= mask
+
+    known = frozenset(
+        words | read_column_set(seg_dir / NO_CUT_FILENAME, "word")
+    )
+    index = WordIndex(
+        pref_splits=pref_splits,
+        suf_splits=suf_splits,
+        known=known,
+        parents_02=load_relation_parents(opts.word_relations_dir),
+    )
+
+    all_stems = read_column_set(seg_dir / STEMS_FILENAME, "morph")
+    word_stems = frozenset(all_stems & known)
+    o_stems = word_stems | o_combining_stems(
+        seg_dir, all_stems, opts.min_stem_length
+    )
+
+    return (
+        pref_splits,
+        suf_splits,
+        per_table,
+        words,
+        known,
+        index,
+        o_stems,
+        word_stems,
+        dict(masks),
+    )
+
+
+def build_chain_configs(
+    word_stems: frozenset[str],
+    o_stems: frozenset[str],
+    min_stem_length: int,
+    zero_interfix: Literal[True, False],
+) -> tuple[ChainConfig, ChainConfig]:
+    """Build ChainConfig for -o- and other interfixes."""
+    other_interfixes = tuple(
+        "" if interfix == "0" else interfix
+        for interfix in INTERFIXES
+        if interfix != O_INTERFIX and (interfix != "0" or zero_interfix)
+    )
+    cfg_o = ChainConfig(
+        first_stems=o_stems,
+        last_stems=word_stems,
+        continue_stems=o_stems | word_stems,
+        interfixes=(O_INTERFIX,),
+        min_stem_length=min_stem_length,
+    )
+    cfg_other = ChainConfig(
+        first_stems=word_stems,
+        last_stems=word_stems,
+        continue_stems=word_stems,
+        interfixes=other_interfixes,
+        min_stem_length=min_stem_length,
+    )
+    return cfg_o, cfg_other
+
+
+def process_word_for_compounds(
+    word: str,
+    mask: int,
+    boundaries: Boundaries,
+    configs: tuple[ChainConfig, ChainConfig],
+    suf_splits: dict[str, tuple[str, str]],
+) -> tuple[str | None, str | None]:
+    """Process a single word and return compound rows if found."""
+    cfg_o, cfg_other = configs
+    sources = format_sources(mask)
+    match_o = find_filtered_chain(word, boundaries, suf_splits, cfg_o)
+    match_other = find_filtered_chain(word, boundaries, suf_splits, cfg_other)
+
+    row_o = None
+    row_other = None
+    if match_o is not None:
+        row_o = f"{format_compound_row(word, match_o)}\t{sources}"
+    if match_other is not None:
+        row_other = f"{format_compound_row(word, match_other)}\t{sources}"
+
+    return row_o, row_other
+
+
 def o_combining_stems(
     derivations_seg_dir: Path,
     all_stems: set[str],
@@ -353,79 +473,54 @@ def detect_compounds(
     """List derivationally split words and compounds by interfix."""
     t0 = time.perf_counter()
     opts = options if options is not None else CompoundDetectionOptions()
-    out = opts.output_dir
-    summary_path = prepare_output_dir(out)
+
+    # Prepare output
+    (
+        out,
+        summary_path,
+        compounds_o_path,
+        compounds_other_path,
+    ) = prepare_compound_detection(opts)
     public_sources = public_source_mask(opts.sources_dir)
-    (out / "compounds.tsv").unlink(missing_ok=True)
-    (out / "compounds_other.tsv").unlink(missing_ok=True)
 
-    seg_dir = opts.derivations_seg_dir
-    pref_splits, suf_splits, per_table = load_splits(opts)
-    words = set(pref_splits) | set(suf_splits)
+    # Load morphology data
+    (
+        _pref_splits,
+        suf_splits,
+        per_table,
+        words,
+        _known,
+        index,
+        o_stems,
+        word_stems,
+        masks,
+    ) = load_morphology_data(opts)
     ordered = sorted(words)
-    masks: defaultdict[str, int] = defaultdict(int)
-    for name in (PREFIX_TABLE, SUFFIX_TABLE, PREFIX_SUFFIX_TABLE):
-        for (word,), mask in read_source_masks(
-            seg_dir / name, ("word",)
-        ).items():
-            masks[word] |= mask
 
-    known = frozenset(
-        words | read_column_set(seg_dir / NO_CUT_FILENAME, "word")
-    )
-    index = WordIndex(
-        pref_splits=pref_splits,
-        suf_splits=suf_splits,
-        known=known,
-        parents_02=load_relation_parents(opts.word_relations_dir),
+    # Build chain configs
+    cfg_o, cfg_other = build_chain_configs(
+        word_stems, o_stems, opts.min_stem_length, opts.zero_interfix
     )
 
-    all_stems = read_column_set(seg_dir / STEMS_FILENAME, "morph")
-    word_stems = frozenset(all_stems & known)
-    o_stems = word_stems | o_combining_stems(
-        seg_dir, all_stems, opts.min_stem_length
-    )
-    other_interfixes = tuple(
-        "" if interfix == "0" else interfix
-        for interfix in INTERFIXES
-        if interfix != O_INTERFIX and (interfix != "0" or opts.zero_interfix)
-    )
-    cfg_o = ChainConfig(
-        first_stems=o_stems,
-        last_stems=word_stems,
-        continue_stems=o_stems | word_stems,
-        interfixes=(O_INTERFIX,),
-        min_stem_length=opts.min_stem_length,
-    )
-    cfg_other = ChainConfig(
-        first_stems=word_stems,
-        last_stems=word_stems,
-        continue_stems=word_stems,
-        interfixes=other_interfixes,
-        min_stem_length=opts.min_stem_length,
-    )
-
+    # Process words
     compounds_o: list[str] = []
     compounds_other: list[str] = []
     for word in ordered:
-        sources = format_sources(masks[word])
         boundaries = collect_boundaries(word, index)
-        match_o = find_filtered_chain(word, boundaries, suf_splits, cfg_o)
-        if match_o is not None:
-            compounds_o.append(
-                f"{format_compound_row(word, match_o)}\t{sources}"
-            )
-        match_other = find_filtered_chain(
-            word, boundaries, suf_splits, cfg_other
+        row_o, row_other = process_word_for_compounds(
+            word,
+            masks.get(word, 0),
+            boundaries,
+            (cfg_o, cfg_other),
+            suf_splits,
         )
-        if match_other is not None:
-            compounds_other.append(
-                f"{format_compound_row(word, match_other)}\t{sources}"
-            )
+        if row_o is not None:
+            compounds_o.append(row_o)
+        if row_other is not None:
+            compounds_other.append(row_other)
 
+    # Prepare summary
     words_path = out / "words.tsv"
-    compounds_o_path = out / COMPOUNDS_O_FILENAME
-    compounds_other_path = out / "deferred" / "compounds_other.tsv"
     counts = {"o": len(compounds_o), "other": len(compounds_other)}
     summary = {
         "stage": COMPOUNDS_DIRNAME,
@@ -446,7 +541,7 @@ def detect_compounds(
                 out,
                 words_path,
                 ["word"],
-                ((word, masks[word]) for word in ordered),
+                ((word, masks.get(word, 0)) for word in ordered),
                 TsvSampling(public_sources, opts.sample_modulus),
             ),
             "compounds_o": write_tsv_summary(
