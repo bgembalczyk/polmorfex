@@ -1,8 +1,7 @@
-"""Write the word-relation tables and their SUMMARY.yaml."""
+"""Functions of the ``relation_tables`` stage."""
 
 from collections import Counter
 from contextlib import ExitStack
-from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from polmorfex.core.constants import EMPTY_CELL
@@ -25,7 +24,6 @@ from polmorfex.core.sampling import (
 )
 from polmorfex.core.source_flags import (
     INFLECTION_SOURCES,
-    flag_columns,
     format_flags,
     format_sources,
     source_names,
@@ -43,39 +41,26 @@ if TYPE_CHECKING:
         DerivMeta,
         PartitionedRelations,
     )
+    from polmorfex.pipeline.relation_tables.pair_annotations import (
+        PairAnnotations,
+    )
     from polmorfex.pipeline.relations import Relations
     from polmorfex.pipeline.word_relations import WordRelationsOptions
+from polmorfex.pipeline.relation_tables.constants import (
+    ACTIVE_INFLECTION_COLUMNS,
+    DERIVATION_COLUMNS,
+    INFLECTION_COLUMNS,
+    INFLECTION_FLAG_COLUMNS,
+)
+from polmorfex.pipeline.relation_tables.written_relation_tables import (
+    WrittenRelationTables,
+)
 
 
 def _format_deriv_meta(metas: set[DerivMeta]) -> str:
     """Return the four annotation columns, tab-separated."""
     columns = zip(*sorted(metas), strict=True)
     return "\t".join(",".join(dict.fromkeys(column)) for column in columns)
-
-
-_INFLECTION_FLAG_COLUMNS = flag_columns(INFLECTION_SOURCES)
-
-
-_INFLECTION_COLUMNS = ["word", "base_lemma", *_INFLECTION_FLAG_COLUMNS]
-_ACTIVE_INFLECTION_COLUMNS = [*_INFLECTION_COLUMNS, "nkjp1m_freq", "tags"]
-
-
-@dataclass(frozen=True, slots=True)
-class PairAnnotations:
-    """Per-pair NKJP1M token frequencies and grammatical tags."""
-
-    nkjp_freq: dict[Pair, int]
-    tags: dict[Pair, str]
-
-
-_DERIVATION_COLUMNS = [
-    "word",
-    "base_lemma",
-    "morpheme",
-    "affix_type",
-    "source_pos",
-    "target_pos",
-]
 
 
 def _per_source(masks: Iterable[int]) -> dict[str, int]:
@@ -96,9 +81,9 @@ def _write_inflection_files(
     annotations: PairAnnotations | None = None,
 ) -> tuple[TableInfo, dict[str, object]]:
     columns = (
-        _INFLECTION_COLUMNS
+        INFLECTION_COLUMNS
         if annotations is None
-        else _ACTIVE_INFLECTION_COLUMNS
+        else ACTIVE_INFLECTION_COLUMNS
     )
     with ExitStack() as stack:
         table = SampledTsvWriter(
@@ -178,7 +163,7 @@ def _write_identity_forms_table(
     forms = part.identity_forms
     columns = [
         "word",
-        *_INFLECTION_FLAG_COLUMNS,
+        *INFLECTION_FLAG_COLUMNS,
         "pos",
         "nkjp1m_freq",
         "tags",
@@ -222,7 +207,7 @@ def _write_derivations_table(
         "\t".join((*pair, _format_deriv_meta(metas), format_sources(mask)))
         for pair, (mask, metas) in sorted(pairs.items())
     ]
-    columns = [*_DERIVATION_COLUMNS, "sources"]
+    columns = [*DERIVATION_COLUMNS, "sources"]
     path = output_dir / "derivations.tsv"
     summary = write_tsv_summary(
         output_dir,
@@ -254,7 +239,7 @@ def _write_ambiguous_table(
         )
     ]
     columns = [
-        *_DERIVATION_COLUMNS,
+        *DERIVATION_COLUMNS,
         "inflection_sources",
         "derivation_sources",
     ]
@@ -322,25 +307,6 @@ def _write_conflict_file(
             "ambiguous": by_origin["ambiguous"],
         },
     }
-
-
-@dataclass(frozen=True, slots=True)
-class WrittenRelationTables:
-    """Table handles and their ``SUMMARY.yaml`` sections."""
-
-    inflections: tuple[TableInfo, dict[str, object]]
-    proper_name_inflections: tuple[TableInfo, dict[str, object]]
-    identity_forms: tuple[TableInfo, dict[str, object]]
-    derivations: tuple[TableInfo, dict[str, object]]
-    ambiguous: tuple[TableInfo, dict[str, object]]
-    linguistic_morphemes: tuple[TableInfo, dict[str, object]]
-    linguistic_pos: tuple[TableInfo, dict[str, object]]
-    linguistic_multi_lemma: tuple[TableInfo, dict[str, object]]
-    deferred_proper_names: tuple[TableInfo, dict[str, object]]
-    deferred_archaic: tuple[TableInfo, dict[str, object]]
-    deferred_dialect: tuple[TableInfo, dict[str, object]]
-    deferred_rare: tuple[TableInfo, dict[str, object]]
-    deferred_polimorf_conflicts: tuple[TableInfo, dict[str, object]]
 
 
 def write_relation_tables(

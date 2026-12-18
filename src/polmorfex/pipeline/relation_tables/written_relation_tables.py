@@ -1,0 +1,28 @@
+"""The ``WrittenRelationTables`` class."""
+
+from dataclasses import dataclass
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from polmorfex.core.io import (
+        TableInfo,
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class WrittenRelationTables:
+    """Table handles and their ``SUMMARY.yaml`` sections."""
+
+    inflections: tuple[TableInfo, dict[str, object]]
+    proper_name_inflections: tuple[TableInfo, dict[str, object]]
+    identity_forms: tuple[TableInfo, dict[str, object]]
+    derivations: tuple[TableInfo, dict[str, object]]
+    ambiguous: tuple[TableInfo, dict[str, object]]
+    linguistic_morphemes: tuple[TableInfo, dict[str, object]]
+    linguistic_pos: tuple[TableInfo, dict[str, object]]
+    linguistic_multi_lemma: tuple[TableInfo, dict[str, object]]
+    deferred_proper_names: tuple[TableInfo, dict[str, object]]
+    deferred_archaic: tuple[TableInfo, dict[str, object]]
+    deferred_dialect: tuple[TableInfo, dict[str, object]]
+    deferred_rare: tuple[TableInfo, dict[str, object]]
+    deferred_polimorf_conflicts: tuple[TableInfo, dict[str, object]]

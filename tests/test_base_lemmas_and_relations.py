@@ -674,7 +674,7 @@ def test_interrupted_build_leaves_no_stale_summary(
     run_both()
     with monkeypatch.context() as patch:
         patch.setattr(
-            "polmorfex.pipeline.relation_tables._write_ambiguous_table",
+            "polmorfex.pipeline.relation_tables.functions._write_ambiguous_table",
             interrupt,
         )
         with pytest.raises(KeyboardInterrupt):
