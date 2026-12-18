@@ -35,6 +35,7 @@ RELATION_COLUMNS = ("word", "other", "relation", "sources")
 RELATION_SOURCES = frozenset(
     {
         "morphynet",
+        "obserwatorium_uw",
         "polish_wfn",
         "sgjp",
         "polimorf",
@@ -47,7 +48,7 @@ RELATION_SOURCES = frozenset(
     }
 )
 # Relations without a direction are stored once, in sorted order.
-_SYMMETRIC = frozenset({"family", "synonym", "antonym", "variant"})
+_SYMMETRIC = frozenset({"family", "synonym", "antonym", "variant", "see_also"})
 _PART_SEPARATOR = "\x1e"
 _FLUSH_PAIRS = 200_000
 

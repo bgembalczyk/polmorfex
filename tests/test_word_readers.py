@@ -273,6 +273,30 @@ def test_uw_takes_the_origin_from_tags(tmp_path: Path) -> None:
     ]
 
 
+def test_uw_links_cross_references_and_variants(tmp_path: Path) -> None:
+    """Fields of the entry and of its senses name other words."""
+    entries = _read(
+        "obserwatorium_uw",
+        tmp_path,
+        '{"headword": "netoholizm", "tags": [], "fields": [{"label":'
+        ' "Odsyłacze", "text": "por. netoholik, netoholiczka (w zn. 1)"}]'
+        ', "senses": [{"fields": [{"label": "Warianty", "text":'
+        ' "net-oholizm, Net Oholizm"}]}]}\n',
+    )
+    assert entries == [
+        Entry(
+            "netoholizm",
+            "netoholizm",
+            qualifiers="neol.",
+            links=(
+                ("netoholizm", "netoholik", "see_also"),
+                ("netoholizm", "netoholiczka", "see_also"),
+                ("netoholizm", "net-oholizm", "variant"),
+            ),
+        )
+    ]
+
+
 def test_running_text_drops_links_mentions_and_censored_words(
     tmp_path: Path,
 ) -> None:

@@ -1,15 +1,16 @@
 stage: 02_word_relations
 stats:
   words: 5639536
-  words_with_relation: 5585834
+  words_with_relation: 5586934
   per_relation:
     antonym: 17186
     derivation: 253951
     family: 300627
     hypernym: 28660
     inflection: 5483325
+    see_also: 4340
     synonym: 138212
-    variant: 6968
+    variant: 7287
   per_source:
     ccpl: 27958
     kaikki_enwiktionary: 1366606
@@ -17,6 +18,7 @@ stats:
     korba: 73188
     morphynet: 58004
     nkjp1m: 96861
+    obserwatorium_uw: 4668
     polimorf: 5233758
     polish_wfn: 189106
     sgjp: 4838969

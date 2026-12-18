@@ -479,6 +479,23 @@ _UW_ORIGINS = {
 }
 
 
+# Fields of the observatory naming other words, and their relation.
+_UW_LINKS = {"Odsyłacze": "see_also", "Warianty": "variant"}
+_CROSS_REFERENCE = re.compile(r"\b(?:por|zob)\.(?: też)?")
+
+
+def _uw_links(
+    entry: dict[str, Any], word: str
+) -> Iterator[tuple[str, str, str]]:
+    senses = entry.get("senses", [])
+    for holder in (entry, *senses):
+        for field in holder.get("fields", []):
+            if relation := _UW_LINKS.get(field["label"]):
+                text = _CROSS_REFERENCE.sub(" ", field["text"])
+                for other in _variants(text, ",;"):
+                    yield word, other, relation
+
+
 def _uw(paths: tuple[Path, ...]) -> Iterator[Entry]:
     """Read the one-word headwords of new words."""
     for entry in _json_values(paths[0]):
@@ -489,7 +506,13 @@ def _uw(paths: tuple[Path, ...]) -> Iterator[Entry]:
             _UW_ORIGINS.get(tag["label"].removeprefix("Pochodzenie "), "")
             for tag in entry["tags"]
         }
-        yield Entry(word, word, qualifiers="neol.", origin=_joined(origins))
+        yield Entry(
+            word,
+            word,
+            qualifiers="neol.",
+            origin=_joined(origins),
+            links=tuple(_uw_links(entry, word)),
+        )
 
 
 # Links, mentions and censored words are not running text.
