@@ -716,6 +716,7 @@ _SOURCE_READERS: dict[str, Extractor] = {
     "klauze_dog_names": partial(_native_words, fields=("derivative", "gloss")),
     "korba": _korba,
     "morphynet": partial(_native_words, fields=("source_word", "target_word")),
+    "mtg_sociolect_wojcik": _mtg,
 }
 
 

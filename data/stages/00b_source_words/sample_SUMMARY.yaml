@@ -11,7 +11,8 @@ stats:
     klauze_dog_names: 218
     korba: 924523
     morphynet: 117422
-  total_records: 10648703
+    mtg_sociolect_wojcik: 24596
+  total_records: 10673299
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -253,5 +254,25 @@ tables:
     - target_pos
     - morpheme
     - affix_type
+    - dataset
+    - sources
+  mtg_sociolect_wojcik/sample_words.tsv:
+    path: mtg_sociolect_wojcik/sample_words.tsv
+    storage: git
+    rows: 0
+    bytes: 119
+    sha256: db0dc6d6e2989a83fb8439ff6fa2c1286cfd97613123ca0f385ef7804ae890b9
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - headword
+    - header
+    - entry_text
+    - token_index
+    - start
+    - end
     - dataset
     - sources
