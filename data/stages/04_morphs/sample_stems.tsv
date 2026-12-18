@@ -13,7 +13,6 @@ aegikranion	10	1	10	0	0	0	0	0	0	0	10	N:10	12.90	0	0	1	-	aegikranion,aegikranion+
 aer	10	1	10	0	0	0	0	0	0	0	10	N:10	5.50	0	0	0	-	aer+ia,aer+ie,aer+ii,aer+io,aer+ią	korba,polimorf,sgjp
 aerotaksj	9	1	9	0	0	0	0	0	0	0	9	N:9	10.56	0	0	0	-	aerotaksj+a,aerotaksj+e,aerotaksj+i,aerotaksj+o,aerotaksj+ą	polimorf
 aerozolowość	1	1	1	0	0	0	0	0	0	0	1	N:1	12.00	0	0	1	-	aerozolowość	polimorf,sgjp
-afrykańskość	1	1	1	0	0	0	0	0	1	0	1	N:1	15.00	0	0	1	-	pan+afrykańskość	polimorf,sgjp
 aglomeracyjność	1	1	1	0	0	0	0	0	0	0	1	N:1	15.00	0	0	1	-	aglomeracyjność	polimorf,sgjp
 agrarn	12	1	12	0	0	0	0	0	0	0	12	J:12	7.83	2	2	0	-	agrarn+ej,agrarn+ego,agrarn+a,agrarn+e,agrarn+i	nkjp1m,polimorf,sgjp
 akerman	12	1	12	0	0	0	0	0	0	0	12	proper:12	9.00	0	0	1	-	akerman,akerman+a,akerman+u,akerman+y,akerman+em	polimorf,sgjp
@@ -70,7 +69,7 @@ augustow	2	1	2	0	0	0	0	0	0	0	2	proper:2	8.50	0	0	0	-	augustow,augustow+o	polimor
 autobus	9	1	9	0	0	0	0	0	0	0	9	N:9	8.78	8	92	1	-	autobus,autobus+ów,autobus+u,autobus+y,autobus+em	nkjp1m,polimorf,sgjp
 autoidentyfikacj	9	1	9	0	0	0	0	0	0	0	9	N:9	17.56	0	0	0	-	autoidentyfikacj+a,autoidentyfikacj+e,autoidentyfikacj+i,autoidentyfikacj+o,autoidentyfikacj+ą	polimorf
 awentyn	10	1	10	0	0	0	0	0	0	0	10	proper:10	8.90	0	0	1	-	awentyn,awentyn+a,awentyn+y,awentyn+em,awentyn+ie	polimorf,sgjp
-awiz	87	4	87	0	0	0	0	0	1	1	40	V:71,J:11,N:5	10.54	0	0	1	-	awiz,awiz+o,awiz+u,awiz+y,awiz+ow+a	korba,morphynet,polimorf,sgjp
+awiz	87	4	87	0	0	0	0	0	1	1	40	V:71,J:11,N:5	10.54	0	0	1	-	awiz,awiz+o,awiz+u,awiz+y	korba,morphynet,polimorf,sgjp
 azorczyk	10	1	10	0	0	0	0	0	0	0	10	proper:10	9.90	0	0	1	-	azorczyk,azorczyk+a,azorczyk+i,azorczyk+u,azorczyk+om	polimorf
 ałma	1	1	0	0	0	0	0	1	0	0	0	-	4.00	1	1	1	-	ałma	nkjp1m
 baill	8	1	8	0	0	0	0	0	0	0	8	proper:8	7.50	1	1	0	-	baill+y,baill+e,baill+im,baill+ego,baill+emu	nkjp1m,polimorf,sgjp
@@ -122,7 +121,6 @@ białorybic	10	1	10	0	0	0	0	0	0	0	10	N:10	11.40	0	0	0	-	białorybic,białorybic+
 bibliotekarskość	1	1	1	0	0	0	0	0	0	0	1	N:1	16.00	0	0	1	-	bibliotekarskość	polimorf,sgjp
 biedow	201	5	200	1	0	0	0	0	4	1	36	V:191,proper:9,N:1	13.80	0	0	0	-	biedow,biedow+a,biedow+o,biedow+u,biedow+em	morphynet,polimorf,sgjp
 bilick	6	2	6	0	0	0	0	0	0	0	6	proper:6	8.33	0	0	0	-	bilick+a,bilick+i,bilick+ą,bilick+iej,bilick+iego	polimorf,sgjp
-bimetal	33	3	33	0	0	0	0	0	0	3	21	J:23,N:10	11.91	0	0	1	-	bimetal+izm,bimetal+ow+a,bimetal+ow+e,bimetal+ow+o,bimetal+ow+y	polimorf,sgjp
 bindek	1	1	1	0	0	0	0	0	0	0	1	proper:1	6.00	0	0	1	-	bindek	polimorf,sgjp
 biol	10	1	10	0	0	0	0	0	0	0	10	N:10	5.40	0	0	0	-	biol,biol+a,biol+e,biol+i,biol+o	polimorf,sgjp
 biolik	11	1	11	0	0	0	0	0	0	0	11	proper:11	8.09	0	0	1	-	biolik,biolik+a,biolik+i,biolik+u,biolik+om	polimorf,sgjp
@@ -174,7 +172,6 @@ burżuj	38	5	38	0	0	0	0	0	0	4	20	N:26,J:12	9.47	1	2	1	-	burżuj,burżuj+u,burżu
 butkiewicz	11	1	11	0	0	0	0	0	0	0	11	proper:11	12.00	0	0	1	-	butkiewicz,butkiewicz+a,butkiewicz+e,butkiewicz+u,butkiewicz+em	polimorf,sgjp
 bućk	8	2	8	0	0	0	0	0	0	0	7	proper:8	5.38	0	0	0	-	bućk,bućk+i,bućk+o,bućk+ą,bućk+ę	polimorf,sgjp
 bzdurn	4	2	4	0	0	0	0	0	1	1	3	R:3,N:1	9.50	0	0	0	-	bzdurn+ie,bzdurn+iej,bzdurn+ość,naj+bzdurn+iej	morphynet,polimorf,sgjp
-bór	4	4	4	0	0	0	0	0	4	0	1	N:4	4.75	3	59	1	-	wy+bór,po+bór,z+bór,za+bór	korba,nkjp1m,polimorf,sgjp
 bęś	1	1	1	0	0	0	0	0	0	0	1	N:1	3.00	0	0	1	-	bęś	polimorf,sgjp
 bławatkowość	1	1	1	0	0	0	0	0	0	0	1	N:1	12.00	0	0	1	-	bławatkowość	polimorf,sgjp
 błazen	13	4	12	1	0	0	0	0	0	3	10	N:13	9.15	2	2	1	-	błazen,błazen+ad+ę,błazen+ad,błazen+ek,błazen+ad+a	korba,morphynet,nkjp1m,polimorf,sgjp
@@ -195,7 +192,7 @@ cetnarsk	6	2	6	0	0	0	0	0	0	0	6	proper:6	10.33	0	0	0	-	cetnarsk+a,cetnarsk+i,cetn
 cewków	1	1	1	0	0	0	0	0	0	0	1	proper:1	6.00	0	0	1	-	cewków	polimorf,sgjp
 chargotliw	13	1	12	0	0	0	1	0	0	1	12	J:12,R:1	11.85	0	0	0	-	chargotliw+a,chargotliw+e,chargotliw+i,chargotliw+o,chargotliw+y	polimorf,sgjp
 chartumskość	1	1	1	0	0	0	0	0	0	0	1	N:1	12.00	0	0	1	-	chartumskość	polimorf,sgjp
-chat	102	8	101	1	0	0	0	0	2	4	37	V:47,N:35,J:11,proper:9	9.11	7	15	1	-	chat+a,chat+k+a,chat+k+i,chat,chat+ą	korba,morphynet,nkjp1m,polimorf,sgjp
+chat	102	8	101	1	0	0	0	0	2	4	37	V:47,N:35,J:11,proper:9	9.11	7	15	1	-	chat+k+a,chat+k+i,chat	korba,morphynet,nkjp1m,polimorf,sgjp
 chatow	2	2	0	2	0	0	0	0	0	2	0	N:2	9.50	0	0	0	-	chatow+nik,chatow+anie	morphynet,polimorf,sgjp
 chałowat	11	1	11	0	0	0	0	0	0	0	11	J:11	9.91	0	0	0	-	chałowat+a,chałowat+e,chałowat+o,chałowat+y,chałowat+ą	polimorf,sgjp
 chemoterapeutyczn	12	1	12	0	0	0	0	0	0	0	12	J:12	18.83	0	0	0	-	chemoterapeutyczn+a,chemoterapeutyczn+e,chemoterapeutyczn+i,chemoterapeutyczn+o,chemoterapeutyczn+y	polimorf,sgjp
@@ -232,7 +229,6 @@ cieślukowsk	6	2	6	0	0	0	0	0	0	0	6	proper:6	13.33	0	0	0	-	cieślukowsk+a,cieślu
 cieśnik	11	1	11	0	0	0	0	0	0	0	11	proper:11	9.09	0	0	1	-	cieśnik,cieśnik+a,cieśnik+i,cieśnik+u,cieśnik+om	polimorf,sgjp
 cimaszewsk	6	2	6	0	0	0	0	0	0	0	6	proper:6	12.33	0	0	0	-	cimaszewsk+a,cimaszewsk+i,cimaszewsk+ą,cimaszewsk+iej,cimaszewsk+iego	polimorf,sgjp
 ciostek	1	1	1	0	0	0	0	0	0	0	1	proper:1	7.00	0	0	1	-	ciostek	polimorf,sgjp
-ciszek	1	1	1	0	0	0	0	0	1	0	1	N:1	8.00	0	0	1	-	za+ciszek	polimorf,sgjp
 ciszowic	5	1	5	0	0	0	0	0	0	0	5	proper:5	9.80	0	0	0	-	ciszowic,ciszowic+e,ciszowic+om,ciszowic+ach,ciszowic+ami	polimorf,sgjp
 cittagong	9	1	9	0	0	0	0	0	0	0	9	proper:9	11.00	0	0	1	-	cittagong,cittagong+i,cittagong+u,cittagong+om,cittagong+ów	polimorf
 ciukn	80	1	80	0	0	0	0	0	1	0	36	V:80	10.60	0	0	0	-	ciukn+ą,ciukn+ę,ciukn+ie,ciukn+ij,ciukn+ąć	polimorf,sgjp
@@ -243,7 +239,7 @@ cozimow	12	1	12	0	0	0	0	0	0	0	12	J:12	8.83	0	0	0	-	cozimow+a,cozimow+e,cozimow+i
 cudyk	11	1	11	0	0	0	0	0	0	0	11	proper:11	7.09	0	0	1	-	cudyk,cudyk+a,cudyk+i,cudyk+u,cudyk+om	polimorf,sgjp
 cy-jang	11	1	11	0	0	0	0	0	0	0	11	proper:11	9.09	0	0	1	-	cy-jang,cy-jang+a,cy-jang+i,cy-jang+u,cy-jang+om	polimorf,sgjp
 cyberreklam	10	1	10	0	0	0	0	0	0	0	10	N:10	12.50	0	0	0	-	cyberreklam,cyberreklam+a,cyberreklam+o,cyberreklam+y,cyberreklam+ą	polimorf
-cyfrow	236	6	235	1	0	0	0	0	6	1	39	V:212,J:23,R:1	12.85	4	4	0	-	cyfrow+o,dwu+cyfrow+a,dwu+cyfrow+y,od+cyfrow+ać,o+cyfrow+ać	morphynet,nkjp1m,polimorf,sgjp
+cyfrow	236	6	235	1	0	0	0	0	6	1	39	V:212,J:23,R:1	12.85	4	4	0	-	cyfrow+o	morphynet,nkjp1m,polimorf,sgjp
 cyg	10	1	10	0	0	0	0	0	0	0	10	N:9,proper:1	4.50	0	0	0	-	cyg,cyg+a,cyg+i,cyg+o,cyg+ą	korba,polimorf,sgjp
 cyniow	12	1	12	0	0	0	0	0	0	0	12	J:12	7.83	0	0	0	-	cyniow+a,cyniow+e,cyniow+i,cyniow+o,cyniow+y	polimorf
 cyprianów	1	1	1	0	0	0	0	0	0	0	1	proper:1	9.00	0	0	1	-	cyprianów	polimorf,sgjp
@@ -267,7 +263,6 @@ czeski	2	2	0	2	0	0	0	0	2	0	0	J:2	9.50	0	0	1	-	pro+czeski,anty+czeski	morphynet
 czoczk	2	2	0	2	0	0	0	0	0	2	0	N:1	8.00	0	0	0	-	czoczk+a,czoczk+ula	morphynet
 czosnow	2	1	2	0	0	0	0	0	0	0	2	proper:2	7.50	0	0	0	-	czosnow,czosnow+o	polimorf,sgjp
 czterodniow	12	1	12	0	0	0	0	0	0	0	12	J:12	12.83	2	2	0	-	czterodniow+y,czterodniow+ych,czterodniow+a,czterodniow+e,czterodniow+i	nkjp1m,polimorf,sgjp
-czterogłos	11	1	11	0	0	0	0	0	0	1	11	J:11	13.91	0	0	1	-	czterogłos+ow+a,czterogłos+ow+e,czterogłos+ow+o,czterogłos+ow+y,czterogłos+ow+ą	polimorf,sgjp
 czteroklasist	9	1	9	0	0	0	0	0	0	0	9	N:9	14.67	0	0	0	-	czteroklasist+a,czteroklasist+o,czteroklasist+y,czteroklasist+ą,czteroklasist+ę	polimorf,sgjp
 czterozgłoskowiec	1	1	1	0	0	0	0	0	0	0	1	N:1	17.00	0	0	1	-	czterozgłoskowiec	polimorf,sgjp
 czworokanciastość	1	1	1	0	0	0	0	0	0	0	1	N:1	17.00	0	0	1	-	czworokanciastość	polimorf,sgjp
@@ -458,7 +453,6 @@ fosfin	10	1	10	0	0	0	0	0	0	0	10	N:10	7.50	0	0	0	-	fosfin,fosfin+a,fosfin+o,fosfi
 fosforyzującość	1	1	1	0	0	0	0	0	0	0	1	N:1	15.00	0	0	1	-	fosforyzującość	polimorf,sgjp
 fotoamator	11	1	11	0	0	0	0	0	0	0	11	N:11	11.91	1	2	1	-	fotoamator,fotoamator+a,fotoamator+y,fotoamator+em,fotoamator+om	nkjp1m,polimorf,sgjp
 fototek	9	1	9	0	0	0	0	0	0	0	9	N:9	8.44	0	0	0	-	fototek,fototek+a,fototek+i,fototek+o,fototek+ą	polimorf
-frajerow	49	1	49	0	0	0	0	0	2	0	16	V:49	14.35	0	0	0	-	s+frajerow+ać,s+frajerow+ał,s+frajerow+ań,s+frajerow+ali,s+frajerow+ano	polimorf,sgjp
 franckiewicz	11	1	11	0	0	0	0	0	0	0	11	proper:11	14.00	0	0	1	-	franckiewicz,franckiewicz+a,franckiewicz+e,franckiewicz+u,franckiewicz+em	polimorf,sgjp
 francorchamps	1	1	0	0	0	0	0	1	0	0	0	-	13.00	1	1	1	-	francorchamps	nkjp1m
 francus	11	1	11	0	0	0	0	0	0	0	11	proper:11	9.09	0	0	1	-	francus,francus+a,francus+y,francus+em,francus+ie	polimorf,sgjp
@@ -535,7 +529,6 @@ gołubowsk	6	2	6	0	0	0	0	0	0	0	6	proper:6	11.33	0	0	0	-	gołubowsk+a,gołubowsk+
 gościnianin	5	1	5	0	0	0	0	0	0	0	5	N:5	12.60	0	0	1	-	gościnianin,gościnianin+a,gościnianin+em,gościnianin+ie,gościnianin+owi	polimorf,sgjp
 goździelin	10	1	10	0	0	0	0	0	0	0	10	proper:10	11.90	0	0	1	-	goździelin,goździelin+a,goździelin+y,goździelin+em,goździelin+ie	polimorf,sgjp
 grabick	12	1	12	0	0	0	0	0	0	0	12	J:12	9.17	0	0	0	-	grabick+a,grabick+i,grabick+o,grabick+u,grabick+ą	polimorf,sgjp
-gracow	284	4	284	0	0	0	0	0	5	0	27	V:284	13.12	0	0	0	-	u+gracow+ać,u+gracow+ał,u+gracow+ań,po+gracow+ać,po+gracow+ał	polimorf,sgjp
 gradonośność	1	1	1	0	0	0	0	0	0	0	1	N:1	12.00	0	0	1	-	gradonośność	polimorf,sgjp
 grafostw	9	1	9	0	0	0	0	0	0	0	9	N:9	9.67	0	0	0	-	grafostw,grafostw+a,grafostw+o,grafostw+u,grafostw+em	korba,polimorf,sgjp
 granowic	5	1	5	0	0	0	0	0	0	0	5	proper:5	9.80	0	0	0	-	granowic,granowic+e,granowic+om,granowic+ach,granowic+ami	polimorf,sgjp
@@ -548,7 +541,7 @@ groczek	1	1	1	0	0	0	0	0	0	0	1	N:1	7.00	0	0	1	-	groczek	polimorf,sgjp
 grodnic	10	1	10	0	0	0	0	0	0	0	10	proper:10	8.40	0	0	0	-	grodnic,grodnic+a,grodnic+e,grodnic+o,grodnic+y	polimorf,sgjp
 grodźczanin	5	1	5	0	0	0	0	0	0	0	5	N:5	12.60	0	0	1	-	grodźczanin,grodźczanin+a,grodźczanin+em,grodźczanin+ie,grodźczanin+owi	polimorf,sgjp
 gronie	1	1	0	0	0	0	0	1	0	0	0	-	6.00	1	1	1	-	gronie	nkjp1m
-gronostaj	18	3	17	1	0	0	0	0	0	2	15	J:11,N:5,proper:2	11.89	0	0	1	-	gronostaj,gronostaj+a,gronostaj+e,gronostaj+u,gronostaj+em	morphynet,polimorf,sgjp
+gronostaj	18	3	17	1	0	0	0	0	0	2	15	J:11,N:5,proper:2	11.89	0	0	1	-	gronostaj,gronostaj+a,gronostaj+u,gronostaj+em	morphynet,polimorf,sgjp
 gronowianin	5	1	5	0	0	0	0	0	0	0	5	N:5	12.60	0	0	1	-	gronowianin,gronowianin+a,gronowianin+em,gronowianin+ie,gronowianin+owi	polimorf,sgjp
 grotmarsel	1	1	1	0	0	0	0	0	0	0	1	N:1	10.00	0	0	1	-	grotmarsel	polimorf,sgjp
 grotnik	10	2	10	0	0	0	0	0	0	0	8	proper:10	8.60	0	0	1	-	grotnik,grotnik+a,grotnik+i,grotnik+u,grotnik+ów	polimorf,sgjp
@@ -681,7 +674,7 @@ jednoliterow	12	1	12	0	0	0	0	0	0	0	12	J:12	13.83	0	0	0	-	jednoliterow+a,jednolit
 jednomiejscowość	1	1	1	0	0	0	0	0	0	0	1	N:1	16.00	0	0	1	-	jednomiejscowość	polimorf,sgjp
 jednorodzon	11	1	11	0	0	0	0	0	0	0	11	J:11	12.91	0	0	0	-	jednorodzon+a,jednorodzon+e,jednorodzon+o,jednorodzon+y,jednorodzon+ą	korba,polimorf,sgjp
 jednoręczn	1	1	1	0	0	0	0	0	0	1	1	N:1	13.00	0	0	0	-	jednoręczn+ość	morphynet,polimorf,sgjp
-jedwabn	19	5	19	0	0	0	0	0	1	1	16	J:12,proper:6,N:1	10.68	0	0	0	-	jedwabn+a,jedwabn+o,jedwabn+u,jedwabn+y,jedwabn+ę	korba,morphynet,polimorf,sgjp
+jedwabn	19	5	19	0	0	0	0	0	1	1	16	J:12,proper:6,N:1	10.68	0	0	0	-	jedwabn+a,jedwabn+o,jedwabn+u,jedwabn+y,jedwabn+ę	morphynet,polimorf,sgjp
 jemieleńsk	12	1	12	0	0	0	0	0	0	0	12	J:12	12.17	0	0	0	-	jemieleńsk+a,jemieleńsk+i,jemieleńsk+o,jemieleńsk+u,jemieleńsk+ą	polimorf,sgjp
 jitterbug	10	1	10	0	0	0	0	0	0	0	10	N:10	10.90	0	0	1	-	jitterbug,jitterbug+a,jitterbug+i,jitterbug+u,jitterbug+om	polimorf
 jolie	1	1	0	0	0	0	0	1	0	0	0	-	5.00	1	2	1	-	jolie	nkjp1m
@@ -717,7 +710,7 @@ karencyjność	1	1	1	0	0	0	0	0	0	0	1	N:1	12.00	0	0	1	-	karencyjność	polimorf,s
 karość	1	1	1	0	0	0	0	0	0	0	1	N:1	6.00	0	0	1	-	karość	polimorf,sgjp
 kartunowość	1	1	1	0	0	0	0	0	0	0	1	N:1	11.00	0	0	1	-	kartunowość	polimorf,sgjp
 karwacz	11	1	11	0	0	0	0	0	0	0	11	proper:11	8.73	0	0	1	-	karwacz,karwacz+a,karwacz+e,karwacz+u,karwacz+y	polimorf,sgjp
-karykaturow	72	2	71	1	0	0	0	0	2	1	27	V:71,N:1	17.33	0	0	0	-	s+karykaturow+ać,s+karykaturow+ał,s+karykaturow+ań,karykaturow+anie,s+karykaturow+ali	morphynet,polimorf,sgjp
+karykaturow	72	2	71	1	0	0	0	0	2	1	27	V:71,N:1	17.33	0	0	0	-	karykaturow+anie	morphynet,polimorf,sgjp
 kasetofon	10	1	10	0	0	0	0	0	0	0	10	N:10	10.90	0	0	1	-	kasetofon,kasetofon+u,kasetofon+y,kasetofon+em,kasetofon+ie	polimorf,sgjp
 kasiewicz	11	1	11	0	0	0	0	0	0	0	11	proper:11	11.00	0	0	1	-	kasiewicz,kasiewicz+a,kasiewicz+e,kasiewicz+u,kasiewicz+em	polimorf,sgjp
 kaszrut	1	1	1	0	0	0	0	0	0	0	1	-	8.00	1	1	1	-	kaszrut+u	nkjp1m
@@ -733,7 +726,7 @@ keloid	10	1	10	0	0	0	0	0	0	0	10	N:10	8.00	0	0	1	-	keloid,keloid+u,keloid+y,keloi
 kemow	11	1	11	0	0	0	0	0	0	0	11	J:11	6.91	0	0	0	-	kemow+a,kemow+e,kemow+o,kemow+y,kemow+ą	polimorf
 kerosen	10	1	10	0	0	0	0	0	0	0	10	N:10	8.90	0	0	1	-	kerosen,kerosen+u,kerosen+y,kerosen+em,kerosen+ie	polimorf
 keson	83	3	83	0	0	0	0	0	1	1	45	V:63,J:11,N:9	11.37	0	0	1	-	keson,keson+u,keson+y,keson+em,keson+ie	polimorf,sgjp
-kielichowość	2	2	2	0	0	0	0	0	1	0	1	N:2	14.00	0	0	1	-	kielichowość,przy+kielichowość	polimorf,sgjp
+kielichowość	2	2	2	0	0	0	0	0	1	0	1	N:2	14.00	0	0	1	-	kielichowość	polimorf,sgjp
 kiepiel	12	1	12	0	0	0	0	0	0	0	12	proper:12	8.67	0	0	0	-	kiepiel,kiepiel+a,kiepiel+e,kiepiel+i,kiepiel+o	polimorf,sgjp
 kieruzal	11	1	11	0	0	0	0	0	0	0	11	proper:11	10.00	0	0	1	-	kieruzal,kieruzal+a,kieruzal+e,kieruzal+u,kieruzal+em	polimorf,sgjp
 kiełt	10	1	10	0	0	0	0	0	0	0	10	proper:10	7.10	0	0	1	-	kiełt,kiełt+a,kiełt+y,kiełt+em,kiełt+om	polimorf,sgjp
@@ -783,7 +776,7 @@ komentarzowość	1	1	1	0	0	0	0	0	0	0	1	N:1	14.00	0	0	1	-	komentarzowość	polimo
 komercj	9	1	9	0	0	0	0	0	0	0	9	N:9	8.56	2	3	0	-	komercj+i,komercj+ę,komercj+a,komercj+e,komercj+o	nkjp1m,polimorf,sgjp
 kompocik	9	1	9	0	0	0	0	0	0	0	9	N:9	10.00	0	0	1	-	kompocik,kompocik+i,kompocik+u,kompocik+om,kompocik+ów	morphynet,polimorf,sgjp
 komputeroman	10	1	10	0	0	0	0	0	0	0	10	N:10	14.50	0	0	0	-	komputeroman+ia,komputeroman+ie,komputeroman+ii,komputeroman+ij,komputeroman+io	polimorf,sgjp
-koncepcyjność	2	2	2	0	0	0	0	0	1	0	1	N:2	15.00	0	0	1	-	koncepcyjność,anty+koncepcyjność	polimorf,sgjp
+koncepcyjność	2	2	2	0	0	0	0	0	1	0	1	N:2	15.00	0	0	1	-	koncepcyjność	polimorf,sgjp
 koncercik	9	1	9	0	0	0	0	0	0	0	9	N:9	11.00	1	1	1	-	koncercik,koncercik+i,koncercik+u,koncercik+om,koncercik+ów	morphynet,nkjp1m,polimorf,sgjp
 konfucjusz	11	1	11	0	0	0	0	0	0	0	11	proper:11	12.00	1	1	1	-	konfucjusz+a,konfucjusz,konfucjusz+e,konfucjusz+u,konfucjusz+em	korba,nkjp1m,polimorf,sgjp
 koniczuk	11	1	11	0	0	0	0	0	0	0	11	proper:11	10.09	0	0	1	-	koniczuk,koniczuk+a,koniczuk+i,koniczuk+u,koniczuk+om	polimorf,sgjp
@@ -808,7 +801,7 @@ kosmel	12	1	12	0	0	0	0	0	0	0	12	proper:12	7.67	0	0	0	-	kosmel,kosmel+a,kosmel+e,
 kosmopolityzacj	9	1	9	0	0	0	0	0	0	0	9	N:9	16.56	0	0	0	-	kosmopolityzacj+a,kosmopolityzacj+e,kosmopolityzacj+i,kosmopolityzacj+o,kosmopolityzacj+ą	polimorf,sgjp
 kosobudzk	12	1	12	0	0	0	0	0	0	0	12	J:12	11.17	0	0	0	-	kosobudzk+a,kosobudzk+i,kosobudzk+o,kosobudzk+u,kosobudzk+ą	polimorf,sgjp
 kostelnik	11	1	11	0	0	0	0	0	0	0	11	proper:11	11.09	0	0	1	-	kostelnik,kostelnik+a,kostelnik+i,kostelnik+u,kostelnik+om	polimorf,sgjp
-kotew	9	2	9	0	0	0	0	0	0	1	9	N:9	7.33	0	0	1	-	kotew,kotew+k+a,kotew+k+i,kotew+k+o,kotew+k+ą	polimorf,sgjp
+kotew	9	2	9	0	0	0	0	0	0	1	9	N:9	7.33	0	0	1	-	kotew	polimorf,sgjp
 kowalencyjn	12	1	12	0	0	0	0	0	0	0	12	J:12	12.83	0	0	0	-	kowalencyjn+a,kowalencyjn+e,kowalencyjn+i,kowalencyjn+o,kowalencyjn+y	polimorf,sgjp
 kowelskość	1	1	1	0	0	0	0	0	0	0	1	N:1	10.00	0	0	1	-	kowelskość	polimorf,sgjp
 kozaczyńsk	6	2	6	0	0	0	0	0	0	0	6	proper:6	12.33	0	0	0	-	kozaczyńsk+a,kozaczyńsk+i,kozaczyńsk+ą,kozaczyńsk+iej,kozaczyńsk+iego	polimorf,sgjp
@@ -847,7 +840,7 @@ kukaweczk	8	1	8	0	0	0	0	0	0	0	8	N:8	10.62	0	0	0	-	kukaweczk+a,kukaweczk+i,kukawe
 kuklicz	11	1	11	0	0	0	0	0	0	0	11	proper:11	9.00	0	0	1	-	kuklicz,kuklicz+a,kuklicz+e,kuklicz+u,kuklicz+em	polimorf,sgjp
 kulczyc	5	1	5	0	0	0	0	0	0	0	5	proper:5	8.80	0	0	0	-	kulczyc,kulczyc+e,kulczyc+om,kulczyc+ach,kulczyc+ami	polimorf,sgjp
 kulszowość	1	1	1	0	0	0	0	0	0	0	1	N:1	10.00	0	0	1	-	kulszowość	polimorf,sgjp
-kultywator	19	3	18	1	0	0	0	0	0	2	14	N:18,J:1	12.26	0	0	1	-	kultywator,kultywator+a,kultywator+y,kultywator+em,kultywator+k+a	morphynet,polimorf,sgjp
+kultywator	19	3	18	1	0	0	0	0	0	2	14	N:18,J:1	12.26	0	0	1	-	kultywator,kultywator+a,kultywator+y,kultywator+em	morphynet,polimorf,sgjp
 kunar	10	1	10	0	0	0	0	0	0	0	10	proper:10	6.90	0	0	1	-	kunar,kunar+u,kunar+y,kunar+em,kunar+om	polimorf
 kundman	19	2	19	0	0	0	0	0	0	1	14	N:19	9.16	0	0	1	-	kundman,kundman+a,kundman+i,kundman+y,kundman+em	polimorf,sgjp
 kunowość	1	1	1	0	0	0	0	0	0	0	1	N:1	8.00	0	0	1	-	kunowość	polimorf,sgjp
@@ -859,7 +852,7 @@ kurzyk	11	1	11	0	0	0	0	0	0	0	11	proper:11	8.09	0	0	1	-	kurzyk,kurzyk+a,kurzyk+i,
 kusztelak	11	1	11	0	0	0	0	0	0	0	11	proper:11	11.09	0	0	1	-	kusztelak,kusztelak+a,kusztelak+i,kusztelak+u,kusztelak+om	polimorf,sgjp
 kutel	12	1	12	0	0	0	0	0	0	0	12	proper:12	6.67	0	0	0	-	kutel,kutel+a,kutel+e,kutel+i,kutel+o	polimorf,sgjp
 kuziorowicz	11	1	11	0	0	0	0	0	0	0	11	proper:11	13.00	0	0	1	-	kuziorowicz,kuziorowicz+a,kuziorowicz+e,kuziorowicz+u,kuziorowicz+em	polimorf,sgjp
-kułackość	2	2	2	0	0	0	0	0	1	0	1	N:2	10.00	0	0	1	-	kułackość,po+kułackość	polimorf,sgjp
+kułackość	2	2	2	0	0	0	0	0	1	0	1	N:2	10.00	0	0	1	-	kułackość	polimorf,sgjp
 kuśnierkiewicz	11	1	11	0	0	0	0	0	0	0	11	proper:11	16.00	0	0	1	-	kuśnierkiewicz,kuśnierkiewicz+a,kuśnierkiewicz+e,kuśnierkiewicz+u,kuśnierkiewicz+em	polimorf,sgjp
 kużdżał	10	1	10	0	0	0	0	0	0	0	10	proper:10	9.10	0	0	1	-	kużdżał,kużdżał+a,kużdżał+y,kużdżał+em,kużdżał+om	polimorf,sgjp
 kwatermistrzostw	9	1	9	0	0	0	0	0	0	0	9	N:9	17.67	0	0	0	-	kwatermistrzostw,kwatermistrzostw+a,kwatermistrzostw+o,kwatermistrzostw+u,kwatermistrzostw+em	polimorf,sgjp
@@ -984,9 +977,8 @@ mechanist	9	1	9	0	0	0	0	0	0	0	9	N:9	10.67	0	0	0	-	mechanist+a,mechanist+o,mechan
 mechanoskopijn	12	1	12	0	0	0	0	0	0	0	12	J:12	15.83	0	0	0	-	mechanoskopijn+a,mechanoskopijn+e,mechanoskopijn+i,mechanoskopijn+o,mechanoskopijn+y	polimorf,sgjp
 medyczk	8	1	8	0	0	0	0	0	0	0	8	N:8	8.62	0	0	0	-	medyczk+a,medyczk+i,medyczk+o,medyczk+ą,medyczk+ę	polimorf,sgjp
 melchior	16	5	12	4	0	0	0	0	0	4	12	N:13,proper:2,J:1	10.25	1	1	1	-	melchior+a,melchior,melchior+u,melchior+y,melchior+ek	morphynet,nkjp1m,polimorf,sgjp
-melioracyjność	2	2	2	0	0	0	0	0	1	0	1	N:2	15.00	0	0	1	-	melioracyjność,po+melioracyjność	polimorf,sgjp
+melioracyjność	2	2	2	0	0	0	0	0	1	0	1	N:2	15.00	0	0	1	-	melioracyjność	polimorf,sgjp
 mer	40	5	39	1	1	0	0	0	1	2	23	N:22,J:13,proper:5	6.88	3	4	1	-	mer,mer+a,mer+o,mer+u,mer+y	morphynet,nkjp1m,polimorf,sgjp
-merkantylizm	10	1	10	0	0	0	0	0	1	0	10	N:10	16.90	0	0	1	-	neo+merkantylizm,neo+merkantylizm+u,neo+merkantylizm+y,neo+merkantylizm+em,neo+merkantylizm+ie	polimorf,sgjp
 merkaptyd	10	1	10	0	0	0	0	0	0	0	10	N:10	11.00	0	0	1	-	merkaptyd,merkaptyd+u,merkaptyd+y,merkaptyd+em,merkaptyd+om	polimorf
 merowskość	1	1	1	0	0	0	0	0	0	0	1	N:1	10.00	0	0	1	-	merowskość	polimorf,sgjp
 metalogiczność	1	1	1	0	0	0	0	0	0	0	1	N:1	14.00	0	0	1	-	metalogiczność	polimorf,sgjp
@@ -998,7 +990,7 @@ miażdż	262	6	261	1	0	0	0	0	3	3	50	V:240,J:11,N:11	11.79	16	21	0	-	z+miażdż+o
 michowiank	8	1	8	0	0	0	0	0	0	0	8	N:8	11.62	0	0	0	-	michowiank+a,michowiank+i,michowiank+o,michowiank+ą,michowiank+ę	polimorf,sgjp
 miedzichowiank	8	1	8	0	0	0	0	0	0	0	8	N:8	15.62	0	0	0	-	miedzichowiank+a,miedzichowiank+i,miedzichowiank+o,miedzichowiank+ą,miedzichowiank+ę	polimorf,sgjp
 mieszarkow	12	1	12	0	0	0	0	0	0	0	12	J:12	11.83	0	0	0	-	mieszarkow+a,mieszarkow+e,mieszarkow+i,mieszarkow+o,mieszarkow+y	polimorf
-mieszkaniec	4	4	4	0	0	0	0	0	3	0	1	N:4	13.50	1	36	1	-	mieszkaniec,za+mieszkaniec,pra+mieszkaniec,współ+mieszkaniec	korba,nkjp1m,polimorf,sgjp
+mieszkaniec	4	4	4	0	0	0	0	0	3	0	1	N:4	13.50	1	36	1	-	mieszkaniec	korba,nkjp1m,polimorf,sgjp
 mietelsk	6	2	6	0	0	0	0	0	0	0	6	proper:6	10.33	0	0	0	-	mietelsk+a,mietelsk+i,mietelsk+ą,mietelsk+iej,mietelsk+iego	polimorf,sgjp
 mijas	11	1	11	0	0	0	0	0	0	0	11	proper:11	7.09	0	0	1	-	mijas,mijas+a,mijas+y,mijas+em,mijas+ie	polimorf,sgjp
 mikoplazm	10	1	10	0	0	0	0	0	0	0	10	N:10	10.50	0	0	0	-	mikoplazm,mikoplazm+a,mikoplazm+o,mikoplazm+y,mikoplazm+ą	polimorf
@@ -1068,7 +1060,6 @@ nadaktywn	1	1	1	0	0	0	0	0	0	0	1	-	11.00	1	1	0	-	nadaktywn+ym	nkjp1m
 nadarzyck	12	1	12	0	0	0	0	0	0	0	12	J:12	11.17	1	1	0	-	nadarzyck+ich,nadarzyck+a,nadarzyck+i,nadarzyck+o,nadarzyck+u	nkjp1m,polimorf
 nadczołek	1	1	1	0	0	0	0	0	0	0	1	N:1	9.00	0	0	1	-	nadczołek	polimorf,sgjp
 nadpisowość	1	1	1	0	0	0	0	0	0	0	1	N:1	11.00	0	0	1	-	nadpisowość	polimorf,sgjp
-nadreglow	12	1	12	0	0	0	0	0	1	0	12	J:12	12.83	0	0	0	-	po+nadreglow+a,po+nadreglow+e,po+nadreglow+i,po+nadreglow+o,po+nadreglow+y	polimorf,sgjp
 nadąsan	12	1	11	0	0	0	1	0	0	1	11	J:11,R:1	8.83	0	0	0	-	nadąsan+a,nadąsan+e,nadąsan+i,nadąsan+o,nadąsan+y	polimorf,sgjp
 nafałszowyw	70	1	70	0	0	0	0	0	1	0	26	V:70	16.37	0	0	0	-	nafałszowyw+ać,nafałszowyw+ał,nafałszowyw+ań,nafałszowyw+ali,nafałszowyw+ana	polimorf,sgjp
 nagodzińsk	6	2	6	0	0	0	0	0	0	0	6	proper:6	12.33	0	0	0	-	nagodzińsk+a,nagodzińsk+i,nagodzińsk+ą,nagodzińsk+iej,nagodzińsk+iego	polimorf,sgjp
@@ -1079,7 +1070,7 @@ naguszew	9	1	9	0	0	0	0	0	0	0	9	proper:9	9.67	0	0	0	-	naguszew,naguszew+a,nagusze
 najeżdż	101	2	100	1	0	0	0	0	1	1	47	V:100,N:1	12.56	1	1	0	-	najeżdż+a,najeżdż+aj,najeżdż+am,najeżdż+ać,najeżdż+ał	korba,morphynet,nkjp1m,polimorf,sgjp
 należ	102	3	101	0	0	0	1	0	2	3	46	V:78,J:23,R:1	12.63	14	37	0	-	należ+yt+ej,należ+n+e,należ+n+ych,należ+n+ą,należ+n+ej	korba,morphynet,nkjp1m,polimorf,sgjp
 namurmusz	159	2	159	0	0	0	0	0	1	0	72	V:159	14.30	0	0	0	-	namurmusz,namurmusz+a,namurmusz+y,namurmusz+ą,namurmusz+ę	polimorf,sgjp
-napoleońskość	2	2	2	0	0	0	0	0	1	0	1	N:2	14.00	0	0	1	-	napoleońskość,po+napoleońskość	polimorf,sgjp
+napoleońskość	2	2	2	0	0	0	0	0	1	0	1	N:2	14.00	0	0	1	-	napoleońskość	polimorf,sgjp
 napor	6	1	6	0	0	0	0	0	0	0	6	proper:6	6.33	0	0	0	-	napor,napor+a,napor+o,napor+ą,napor+ę	polimorf,sgjp
 narw	11	1	11	0	0	0	0	0	0	1	11	J:11	7.91	1	1	0	-	narw+an+i,narw+an+a,narw+an+e,narw+an+y,narw+an+ą	morphynet,nkjp1m,polimorf,sgjp
 naręczn	12	1	12	0	0	0	0	0	0	0	12	J:12	8.83	0	0	0	-	naręczn+a,naręczn+e,naręczn+i,naręczn+o,naręczn+y	polimorf,sgjp
@@ -1862,7 +1853,7 @@ obliźniak	10	1	10	0	0	0	0	0	0	0	10	proper:10	10.90	0	0	1	-	obliźniak,obliźnia
 obmow	9	1	9	0	0	0	0	0	0	0	9	N:9	6.67	0	0	0	-	obmow+a,obmow+o,obmow+y,obmow+ą,obmow+ę	korba,polimorf,sgjp
 obowiązan	12	1	12	0	0	0	0	0	0	0	12	J:12,N:12	10.83	4	34	0	-	obowiązan+y,obowiązan+i,obowiązan+e,obowiązan+a,obowiązan+o	korba,nkjp1m,polimorf,sgjp
 obrasowyw	70	1	70	0	0	0	0	0	1	0	26	V:70	14.37	0	0	0	-	obrasowyw+ać,obrasowyw+ał,obrasowyw+ań,obrasowyw+ali,obrasowyw+ana	polimorf,sgjp
-obrazow	215	5	214	1	0	0	0	0	4	2	28	V:213,N:1,R:1	13.66	2	3	0	-	obrazow+o,z+obrazow+ał,obrazow+ość,u+obrazow+ać,u+obrazow+ał	morphynet,nkjp1m,polimorf,sgjp
+obrazow	215	5	214	1	0	0	0	0	4	2	28	V:213,N:1,R:1	13.66	2	3	0	-	obrazow+o,obrazow+ość	morphynet,nkjp1m,polimorf,sgjp
 obrus	22	3	22	0	0	0	0	0	0	3	20	J:11,N:11	8.82	0	0	1	-	obrus+ek,obrus+ik,obrus+ik+a,obrus+ik+i,obrus+ik+u	morphynet,polimorf,sgjp
 obrząd	1	1	0	0	0	0	0	1	0	0	0	N:1	6.00	0	0	1	-	obrząd	korba,polimorf,sgjp
 obsadnik	10	1	10	0	0	0	0	0	0	0	10	N:10	9.90	0	0	1	-	obsadnik,obsadnik+a,obsadnik+i,obsadnik+u,obsadnik+om	polimorf,sgjp
@@ -1911,7 +1902,7 @@ opioid	20	2	20	0	0	0	0	0	0	1	19	J:11,N:9	9.00	1	1	1	-	opioid+ów,opioid,opioid+u
 opisow	2	2	1	1	0	0	0	0	0	2	1	N:1,R:1	8.00	0	0	0	-	opisow+o,opisow+ość	morphynet,polimorf,sgjp
 opornik	1	1	0	1	0	0	0	0	0	1	0	J:1	10.00	0	0	1	-	opornik+owy	morphynet
 opromien	192	3	192	0	0	0	0	0	1	0	92	V:192	14.17	2	2	0	-	opromien+iona,opromien+ione,opromien+i,opromien+ia,opromien+ią	nkjp1m,polimorf,sgjp
-orator	39	4	39	0	0	0	0	0	0	2	30	N:27,J:12	8.82	1	1	1	-	orator+sk+im,orator,orator+a,orator+y,orator+em	korba,nkjp1m,polimorf,sgjp
+orator	39	4	39	0	0	0	0	0	0	2	30	N:27,J:12	8.82	1	1	1	-	orator,orator+a,orator+y,orator+em	korba,polimorf,sgjp
 orchowieck	12	1	12	0	0	0	0	0	0	0	12	J:12	12.17	0	0	0	-	orchowieck+a,orchowieck+i,orchowieck+o,orchowieck+u,orchowieck+ą	polimorf,sgjp
 orisul	10	1	10	0	0	0	0	0	0	0	10	N:10	7.80	0	0	1	-	orisul,orisul+e,orisul+i,orisul+u,orisul+em	polimorf
 orońszczanin	5	1	5	0	0	0	0	0	0	0	5	N:5	13.60	0	0	1	-	orońszczanin,orońszczanin+a,orońszczanin+em,orońszczanin+ie,orońszczanin+owi	polimorf,sgjp
@@ -1943,7 +1934,7 @@ ożywiciel	10	1	10	0	0	0	0	0	0	0	10	N:10	10.70	0	0	1	-	ożywiciel,ożywiciel+a,o
 pabiamid	10	1	10	0	0	0	0	0	0	0	10	N:10	10.00	1	1	1	-	pabiamid+em,pabiamid,pabiamid+u,pabiamid+y,pabiamid+om	nkjp1m,polimorf,sgjp
 pachołczość	1	1	1	0	0	0	0	0	0	0	1	N:1	11.00	0	0	1	-	pachołczość	polimorf,sgjp
 padlinow	24	2	24	0	0	0	0	0	1	0	12	J:24	10.83	0	0	0	-	padlinow+a,padlinow+e,padlinow+i,padlinow+o,padlinow+y	polimorf,sgjp
-padwan	9	2	9	0	0	0	0	0	0	0	8	N:9	7.22	0	0	1	-	padwan,padwan+a,padwan+o,padwan+ą,padwan+ę	korba,polimorf,sgjp
+padwan	9	2	9	0	0	0	0	0	0	0	8	N:9	7.22	0	0	1	-	padwan	polimorf,sgjp
 pagóreczek	1	1	1	0	0	0	0	0	0	0	1	N:1	10.00	0	0	1	-	pagóreczek	morphynet,polimorf,sgjp
 pajęck	6	2	6	0	0	0	0	0	0	0	6	proper:6	8.33	0	0	0	-	pajęck+a,pajęck+i,pajęck+ą,pajęck+iej,pajęck+iego	polimorf,sgjp
 paleng	11	1	11	0	0	0	0	0	0	0	11	proper:11	7.73	0	0	0	-	paleng,paleng+a,paleng+i,paleng+o,paleng+ą	polimorf,sgjp
@@ -1968,11 +1959,10 @@ partenogenez	10	1	10	0	0	0	0	0	0	0	10	N:10	13.50	0	0	0	-	partenogenez,partenogen
 parysowskość	1	1	1	0	0	0	0	0	0	0	1	N:1	12.00	0	0	1	-	parysowskość	polimorf,sgjp
 passus	11	2	10	1	0	0	0	0	0	1	10	N:11	7.91	1	1	1	-	passus,passus+u,passus+y,passus+em,passus+ie	morphynet,nkjp1m,polimorf,sgjp
 pastuszkow	11	1	11	0	0	0	0	0	0	0	11	J:11	11.91	0	0	0	-	pastuszkow+a,pastuszkow+e,pastuszkow+o,pastuszkow+y,pastuszkow+ą	morphynet,polimorf
-patat	11	2	10	1	0	0	0	0	0	1	10	N:10,U:1	6.82	0	0	1	-	patat,patat+a,patat+u,patat+y,patat+aj	polimorf,sgjp
+patat	11	2	10	1	0	0	0	0	0	1	10	N:10,U:1	6.82	0	0	1	-	patat,patat+a,patat+u,patat+y	polimorf,sgjp
 patrick	11	1	11	0	0	0	0	0	0	0	11	proper:11	9.09	0	0	1	-	patrick,patrick+a,patrick+i,patrick+u,patrick+om	polimorf,sgjp
 patrzałk	4	1	4	0	0	0	0	0	0	0	4	N:4	10.25	0	0	0	-	patrzałk+i,patrzałk+om,patrzałk+ach,patrzałk+ami	polimorf,sgjp
 patyck	6	2	6	0	0	0	0	0	0	0	6	proper:6	8.33	0	0	0	-	patyck+a,patyck+i,patyck+ą,patyck+iej,patyck+iego	polimorf,sgjp
-pawi	11	1	11	0	0	0	0	0	0	1	11	J:11	7.91	0	0	1	-	pawi+ow+a,pawi+ow+e,pawi+ow+o,pawi+ow+y,pawi+ow+ą	polimorf,sgjp
 pawonkowiank	8	1	8	0	0	0	0	0	0	0	8	N:8	13.62	0	0	0	-	pawonkowiank+a,pawonkowiank+i,pawonkowiank+o,pawonkowiank+ą,pawonkowiank+ę	polimorf,sgjp
 pawłosiowianin	5	1	5	0	0	0	0	0	0	0	5	N:5	15.60	0	0	1	-	pawłosiowianin,pawłosiowianin+a,pawłosiowianin+em,pawłosiowianin+ie,pawłosiowianin+owi	polimorf,sgjp
 pawłowiczczanin	5	1	5	0	0	0	0	0	0	0	5	N:5	16.60	0	0	1	-	pawłowiczczanin,pawłowiczczanin+a,pawłowiczczanin+em,pawłowiczczanin+ie,pawłowiczczanin+owi	polimorf,sgjp
@@ -2015,7 +2005,6 @@ pięcioaktow	12	1	12	0	0	0	0	0	0	0	12	J:12	12.83	0	0	0	-	pięcioaktow+a,pięcioa
 piłk	55	3	55	0	0	0	0	0	1	2	27	V:42,N:11,proper:2	10.78	7	64	0	-	piłk+arz+e,piłk+arz+y,piłk+arz,piłk+arz+a,piłk+arz+em	morphynet,nkjp1m,polimorf,sgjp
 piś	1	1	1	0	0	0	0	0	0	0	1	proper:1	3.00	0	0	1	-	piś	polimorf,sgjp
 pletn	4	1	4	0	0	0	0	0	0	0	4	N:4	7.00	0	0	0	-	pletn+ia,pletn+io,pletn+ią,pletn+ię	polimorf,sgjp
-plonow	49	1	49	0	0	0	0	0	2	0	16	V:49	13.35	0	0	0	-	za+plonow+ać,za+plonow+ał,za+plonow+ań,za+plonow+ali,za+plonow+ano	polimorf,sgjp
 pląsk	4	1	4	0	0	0	0	0	0	0	4	proper:4	6.00	0	0	0	-	pląsk+a,pląsk+o,pląsk+ą,pląsk+ę	polimorf,sgjp
 poborzańsk	12	1	12	0	0	0	0	0	0	0	12	J:12	12.17	0	0	0	-	poborzańsk+a,poborzańsk+i,poborzańsk+o,poborzańsk+u,poborzańsk+ą	polimorf,sgjp
 pobrotyn	11	1	11	0	0	0	0	0	0	0	11	proper:11	10.09	0	0	1	-	pobrotyn,pobrotyn+a,pobrotyn+y,pobrotyn+em,pobrotyn+ie	polimorf,sgjp
@@ -2044,13 +2033,13 @@ podładowyw	70	1	70	0	0	0	0	0	1	0	26	V:70	15.37	0	0	0	-	podładowyw+ać,podłado
 pogodowiec	1	1	1	0	0	0	0	0	0	0	1	N:1	10.00	0	0	1	-	pogodowiec	polimorf,sgjp
 pogodoznawc	10	1	10	0	0	0	0	0	0	0	10	N:10	12.60	0	0	0	-	pogodoznawc+a,pogodoznawc+e,pogodoznawc+o,pogodoznawc+y,pogodoznawc+ą	polimorf,sgjp
 pojemniczek	1	1	1	0	0	0	0	0	0	0	1	N:1	11.00	1	1	1	-	pojemniczek	morphynet,nkjp1m,polimorf,sgjp
-polanin	16	2	16	0	0	0	0	0	1	0	11	N:10,proper:6	9.25	0	0	1	-	polanin,o+polanin,polanin+a,polanin+y,o+polanin+a	korba,polimorf,sgjp
+polanin	16	2	16	0	0	0	0	0	1	0	11	N:10,proper:6	9.25	0	0	1	-	polanin,polanin+a,polanin+y	korba,polimorf,sgjp
 polaryskop	10	1	10	0	0	0	0	0	0	0	10	N:10	11.90	0	0	1	-	polaryskop,polaryskop+u,polaryskop+y,polaryskop+em,polaryskop+ie	polimorf
 polarystyczność	1	1	1	0	0	0	0	0	0	0	1	N:1	15.00	0	0	1	-	polarystyczność	polimorf,sgjp
 poliembrion	10	1	10	0	0	0	0	0	0	0	10	N:10	13.50	0	0	0	-	poliembrion+ia,poliembrion+ie,poliembrion+ii,poliembrion+ij,poliembrion+io	polimorf,sgjp
 polifonist	9	1	9	0	0	0	0	0	0	0	9	N:9	11.67	0	0	0	-	polifonist+a,polifonist+o,polifonist+y,polifonist+ą,polifonist+ę	polimorf,sgjp
 polignot	10	1	10	0	0	0	0	0	0	0	10	proper:10	10.10	0	0	1	-	polignot,polignot+a,polignot+y,polignot+em,polignot+om	polimorf
-polon	50	5	50	0	10	0	0	0	0	4	25	N:41,proper:9	10.42	11	63	1	-	polon+ia,polon+ii,polon+ią,polon+ist+a,polon+ist+ę	korba,morphynet,nkjp1m,polimorf,sgjp
+polon	50	5	50	0	10	0	0	0	0	4	25	N:41,proper:9	10.42	11	63	1	-	polon+ia,polon+ii,polon+ią,polon+ist+a,polon+ist+ę	morphynet,nkjp1m,polimorf,sgjp
 polonocentryczność	1	1	1	0	0	0	0	0	0	0	1	N:1	18.00	0	0	1	-	polonocentryczność	polimorf,sgjp
 ponagl	82	1	82	0	0	0	0	0	1	0	37	V:82	11.12	1	1	0	-	ponagl+ana,ponagl+a,ponagl+aj,ponagl+am,ponagl+ać	morphynet,nkjp1m,polimorf,sgjp
 ponder	11	1	11	0	0	0	0	0	0	0	11	proper:11	8.09	0	0	1	-	ponder,ponder+a,ponder+y,ponder+em,ponder+om	polimorf,sgjp
@@ -2063,7 +2052,7 @@ portorykank	8	1	8	0	0	0	0	0	0	0	8	N:8	12.62	0	0	0	-	portorykank+a,portorykank+i,
 porudz	8	1	8	0	0	0	0	0	0	0	8	proper:8	8.62	0	0	0	-	porudz+i,porudz+ia,porudz+ie,porudz+iu,porudz+iem	polimorf,sgjp
 porywając	11	1	11	0	0	0	0	0	0	0	11	J:11	10.91	2	2	0	-	porywając+a,porywając+e,porywając+o,porywając+y,porywając+ą	morphynet,nkjp1m,polimorf,sgjp
 porzeczniak	10	1	10	0	0	0	0	0	0	0	10	N:10	12.90	0	0	1	-	porzeczniak,porzeczniak+a,porzeczniak+i,porzeczniak+u,porzeczniak+om	polimorf,sgjp
-posadzkowość	2	2	2	0	0	0	0	0	1	0	1	N:2	13.50	0	0	1	-	posadzkowość,nad+posadzkowość	polimorf,sgjp
+posadzkowość	2	2	2	0	0	0	0	0	1	0	1	N:2	13.50	0	0	1	-	posadzkowość	polimorf,sgjp
 posel	26	3	26	0	0	0	0	0	0	2	18	J:12,N:9,proper:5	8.88	8	39	0	-	posel+sk+iego,posel+sk+ich,posel+sk+im,posel+sk+i,posel+sk+ie	korba,morphynet,nkjp1m,polimorf,sgjp
 postumencik	9	1	9	0	0	0	0	0	0	0	9	N:9	13.00	0	0	1	-	postumencik,postumencik+i,postumencik+u,postumencik+om,postumencik+ów	morphynet,polimorf,sgjp
 postyliońskość	1	1	1	0	0	0	0	0	0	0	1	N:1	14.00	0	0	1	-	postyliońskość	polimorf,sgjp
@@ -2071,7 +2060,7 @@ potencjalizacj	9	1	9	0	0	0	0	0	0	0	9	N:9	15.56	0	0	0	-	potencjalizacj+a,potencja
 poter	8	2	8	0	0	0	0	0	0	0	7	proper:8	6.12	0	0	1	-	poter,poter+a,poter+o,poter+ą,poter+ę	polimorf,sgjp
 potoczak	11	1	11	0	0	0	0	0	0	0	11	proper:11	10.09	0	0	1	-	potoczak,potoczak+a,potoczak+i,potoczak+u,potoczak+om	polimorf,sgjp
 potworkowat	11	1	11	0	0	0	0	0	0	0	11	J:11	12.91	0	0	0	-	potworkowat+a,potworkowat+e,potworkowat+o,potworkowat+y,potworkowat+ą	polimorf,sgjp
-pował	10	2	10	0	0	0	0	0	0	0	10	N:5,proper:5	6.70	1	1	1	-	pował+ę,pował,pował+a,pował+o,pował+y	korba,nkjp1m,polimorf,sgjp
+pował	10	2	10	0	0	0	0	0	0	0	10	N:5,proper:5	6.70	1	1	1	-	pował+y	polimorf,sgjp
 powoluteńku	1	1	0	0	0	0	0	1	0	0	0	R:1	11.00	0	0	1	-	powoluteńku	polimorf,sgjp
 powzdychiw	48	1	48	0	0	0	0	0	1	0	15	V:48	15.35	0	0	0	-	powzdychiw+ać,powzdychiw+ał,powzdychiw+ań,powzdychiw+ali,powzdychiw+ano	polimorf,sgjp
 powątpiewalność	1	1	1	0	0	0	0	0	0	0	1	N:1	15.00	0	0	1	-	powątpiewalność	polimorf,sgjp
@@ -2083,7 +2072,6 @@ pozaregulaminowość	1	1	1	0	0	0	0	0	0	0	1	N:1	18.00	0	0	1	-	pozaregulaminowoś�
 pozatechniczn	12	1	12	0	0	0	0	0	0	0	12	J:12	14.83	0	0	0	-	pozatechniczn+a,pozatechniczn+e,pozatechniczn+i,pozatechniczn+o,pozatechniczn+y	polimorf
 pozezdrsk	12	1	12	0	0	0	0	0	0	0	12	J:12	11.17	0	0	0	-	pozezdrsk+a,pozezdrsk+i,pozezdrsk+o,pozezdrsk+u,pozezdrsk+ą	polimorf,sgjp
 pozmarz	58	1	58	0	0	0	0	0	1	0	25	V:58	11.98	0	0	0	-	pozmarz+a,pozmarz+aj,pozmarz+am,pozmarz+ać,pozmarz+ał	polimorf,sgjp
-poznan	7	1	7	0	0	7	0	0	0	0	7	N:7	12.86	0	0	0	-	sam+o+poznan+ia,sam+o+poznan+ie,sam+o+poznan+iu,sam+o+poznan+iem,sam+o+poznan+iom	polimorf,sgjp
 poźnikiewicz	11	1	11	0	0	0	0	0	0	0	11	proper:11	14.00	0	0	1	-	poźnikiewicz,poźnikiewicz+a,poźnikiewicz+e,poźnikiewicz+u,poźnikiewicz+em	polimorf
 pożółtaczkow	12	1	12	0	0	0	0	0	0	0	12	J:12	13.83	0	0	0	-	pożółtaczkow+a,pożółtaczkow+e,pożółtaczkow+i,pożółtaczkow+o,pożółtaczkow+y	polimorf
 pradł	4	1	4	0	0	0	0	0	0	0	4	proper:4	7.25	0	0	0	-	pradł+a,pradł+om,pradł+ach,pradł+ami	polimorf,sgjp
@@ -2091,7 +2079,7 @@ precz	1	1	0	0	0	0	0	1	0	0	0	-	5.00	1	12	1	-	precz	korba,nkjp1m,polimorf,sgjp
 prekluzj	9	1	9	0	0	0	0	0	0	0	9	N:9	9.56	0	0	0	-	prekluzj+a,prekluzj+e,prekluzj+i,prekluzj+o,prekluzj+ą	polimorf,sgjp
 prekursor	40	4	40	0	0	0	0	0	0	3	23	N:28,J:12	12.35	7	10	1	-	prekursor+em,prekursor+ów,prekursor+ami,prekursor+a,prekursor+zy	korba,morphynet,nkjp1m,polimorf,sgjp
 preliberaln	1	1	1	0	0	0	0	0	0	0	1	-	12.00	1	1	0	-	preliberaln+ą	nkjp1m
-preparow	141	2	141	0	0	0	0	0	2	0	27	V:141	14.38	2	2	0	-	wy+preparow+anie,wy+preparow+aniem,preparow+ać,preparow+ał,preparow+ań	korba,nkjp1m,polimorf,sgjp
+preparow	141	2	141	0	0	0	0	0	2	0	27	V:141	14.38	2	2	0	-	preparow+ać,preparow+ał,preparow+ań	korba,polimorf,sgjp
 preponderencj	9	1	9	0	0	0	0	0	0	0	9	N:9	14.56	0	0	0	-	preponderencj+a,preponderencj+e,preponderencj+i,preponderencj+o,preponderencj+ą	polimorf,sgjp
 preromantyczn	12	1	12	0	0	0	0	0	0	0	12	J:12	14.83	0	0	0	-	preromantyczn+a,preromantyczn+e,preromantyczn+i,preromantyczn+o,preromantyczn+y	polimorf,sgjp
 proeksportowość	1	1	1	0	0	0	0	0	0	0	1	N:1	15.00	0	0	1	-	proeksportowość	polimorf,sgjp
@@ -2111,7 +2099,6 @@ prymityw	74	5	74	0	0	0	0	0	1	4	33	N:40,J:34	13.54	11	18	1	-	prymityw+n+ych,prymi
 pryszczark	4	1	4	0	0	0	0	0	0	0	4	N:4	11.00	0	0	0	-	pryszczark+a,pryszczark+o,pryszczark+ą,pryszczark+ę	polimorf,sgjp
 prysznic	20	2	20	0	0	0	0	0	0	1	18	J:11,N:9	10.90	2	15	1	-	prysznic,prysznic+em,prysznic+a,prysznic+e,prysznic+u	morphynet,nkjp1m,polimorf,sgjp
 przebadyw	70	1	70	0	0	0	0	0	1	0	26	V:70	14.37	0	0	0	-	przebadyw+ać,przebadyw+ał,przebadyw+ań,przebadyw+ali,przebadyw+ana	polimorf,sgjp
-przechodz	77	1	77	0	0	0	0	0	2	0	33	V:77	16.12	0	0	0	-	po+przechodz+i,po+przechodz+ą,po+przechodz+ę,po+przechodz+eń,po+przechodz+ić	polimorf,sgjp
 przecinacz	19	2	19	0	0	0	0	0	0	1	15	N:19	12.11	0	0	1	-	przecinacz,przecinacz+a,przecinacz+e,przecinacz+u,przecinacz+y	polimorf,sgjp
 przeciwakustyczn	12	1	12	0	0	0	0	0	0	0	12	J:12	17.83	0	0	0	-	przeciwakustyczn+a,przeciwakustyczn+e,przeciwakustyczn+i,przeciwakustyczn+o,przeciwakustyczn+y	polimorf,sgjp
 przeciwgrzybiczość	1	1	1	0	0	0	0	0	0	0	1	N:1	18.00	0	0	1	-	przeciwgrzybiczość	polimorf,sgjp
@@ -2201,7 +2188,6 @@ redłow	10	1	10	0	0	0	0	0	0	0	10	proper:10	7.70	0	0	0	-	redłow,redłow+a,redło
 regest	10	1	10	0	0	0	0	0	0	0	10	N:10	7.80	0	0	1	-	regest,regest+a,regest+u,regest+y,regest+em	polimorf,sgjp
 regotyz	2	2	0	2	0	0	0	0	0	2	0	V:1	11.00	0	0	0	-	regotyz+acja,regotyz+ować	morphynet
 reizer	11	1	11	0	0	0	0	0	0	0	11	proper:11	8.09	0	0	1	-	reizer,reizer+a,reizer+y,reizer+em,reizer+om	polimorf,sgjp
-rejonizow	71	1	71	0	0	0	0	0	2	0	27	V:71	15.37	0	0	0	-	z+rejonizow+ać,z+rejonizow+ał,z+rejonizow+ań,z+rejonizow+ali,z+rejonizow+ana	polimorf,sgjp
 rejtan	11	1	11	0	0	0	0	0	0	0	11	proper:11	8.09	1	1	1	-	rejtan+a,rejtan,rejtan+y,rejtan+em,rejtan+ie	nkjp1m,polimorf,sgjp
 rejter	11	1	11	0	0	0	0	0	0	0	11	proper:11	8.09	0	0	1	-	rejter,rejter+a,rejter+y,rejter+em,rejter+om	polimorf,sgjp
 rekognoskow	141	2	141	0	0	0	0	0	2	0	27	V:141	16.87	0	0	0	-	rekognoskow+ać,rekognoskow+ał,rekognoskow+ań,rekognoskow+ali,rekognoskow+ana	korba,polimorf,sgjp
@@ -2210,7 +2196,6 @@ rekruckość	1	1	1	0	0	0	0	0	0	0	1	N:1	10.00	0	0	1	-	rekruckość	polimorf,sgjp
 relatywizm	10	1	10	0	0	0	0	0	0	0	10	N:10	11.90	1	1	1	-	relatywizm,relatywizm+u,relatywizm+y,relatywizm+em,relatywizm+ie	nkjp1m,polimorf,sgjp
 remburs	20	2	20	0	0	0	0	0	0	1	19	J:11,N:9	9.95	0	0	1	-	remburs,remburs+u,remburs+y,remburs+em,remburs+ie	polimorf,sgjp
 renomowaność	1	1	1	0	0	0	0	0	0	0	1	N:1	12.00	0	0	1	-	renomowaność	polimorf,sgjp
-reprodukow	71	1	71	0	0	0	0	0	2	0	27	V:71	16.37	0	0	0	-	z+reprodukow+ać,z+reprodukow+ał,z+reprodukow+ań,z+reprodukow+ali,z+reprodukow+ana	polimorf,sgjp
 repubblica	1	1	0	0	0	0	0	1	0	0	0	-	10.00	1	1	1	-	repubblica	nkjp1m
 retkowsk	6	2	6	0	0	0	0	0	0	0	6	proper:6	10.33	0	0	0	-	retkowsk+a,retkowsk+i,retkowsk+ą,retkowsk+iej,retkowsk+iego	polimorf,sgjp
 retoryczn	14	3	13	1	0	0	0	0	0	2	13	J:12,N:1,R:1	10.93	4	15	0	-	retoryczn+e,retoryczn+ie,retoryczn+a,retoryczn+ych,retoryczn+i	morphynet,nkjp1m,polimorf,sgjp
@@ -2288,12 +2273,12 @@ rzepeck	6	2	6	0	0	0	0	0	0	0	6	proper:6	9.33	1	1	0	-	rzepeck+a,rzepeck+i,rzepeck+
 rzepiszczak	11	1	11	0	0	0	0	0	0	0	11	proper:11	13.09	0	0	1	-	rzepiszczak,rzepiszczak+a,rzepiszczak+i,rzepiszczak+u,rzepiszczak+om	polimorf,sgjp
 rzewińsk	12	1	12	0	0	0	0	0	0	0	12	J:12	10.17	0	0	0	-	rzewińsk+a,rzewińsk+i,rzewińsk+o,rzewińsk+u,rzewińsk+ą	polimorf,sgjp
 rzeżyca	1	1	0	0	0	0	0	1	0	0	0	-	7.00	1	2	1	-	rzeżyca	nkjp1m
-rządkowość	3	3	3	0	0	0	0	0	2	0	1	N:3	11.33	0	0	1	-	rządkowość,ob+rządkowość,po+rządkowość	polimorf,sgjp
-rzędow	25	5	23	1	0	0	1	0	2	3	12	J:21,N:2,R:2	8.60	11	31	0	-	u+rzędow+ym,u+rzędow+e,u+rzędow+ych,u+rzędow+o,u+rzędow+a	korba,morphynet,nkjp1m,polimorf,sgjp
+rządkowość	3	3	3	0	0	0	0	0	2	0	1	N:3	11.33	0	0	1	-	rządkowość	polimorf,sgjp
+rzędow	25	5	23	1	0	0	1	0	2	3	12	J:21,N:2,R:2	8.60	11	31	0	-	u+rzędow+o	korba,morphynet,nkjp1m,polimorf,sgjp
 równinność	1	1	1	0	0	0	0	0	0	0	1	N:1	10.00	0	0	1	-	równinność	polimorf,sgjp
 równoboczność	1	1	1	0	0	0	0	0	0	0	1	N:1	13.00	0	0	1	-	równoboczność	polimorf,sgjp
 równometryczność	1	1	1	0	0	0	0	0	0	0	1	N:1	16.00	0	0	1	-	równometryczność	polimorf,sgjp
-rębow	57	6	57	0	0	0	0	0	5	0	12	J:55,proper:2	8.79	1	2	0	-	z+rębow+ej,rębow,rębow+o,w+rębow+a,w+rębow+e	nkjp1m,polimorf,sgjp
+rębow	57	6	57	0	0	0	0	0	5	0	12	J:55,proper:2	8.79	1	2	0	-	rębow,rębow+o	polimorf,sgjp
 rękawicz	18	2	18	0	0	0	0	0	0	2	13	N:18	11.89	4	16	0	-	rękawicz+k+i,rękawicz+k+ę,rękawicz+k+ach,rękawicz+k+ą,rękawicz+k+a	morphynet,nkjp1m,polimorf,sgjp
 sadkówk	8	1	8	0	0	0	0	0	0	0	8	proper:8	8.62	0	0	0	-	sadkówk+a,sadkówk+i,sadkówk+o,sadkówk+ą,sadkówk+ę	polimorf,sgjp
 salbutamol	10	1	10	0	0	0	0	0	0	0	10	N:10	11.80	0	0	1	-	salbutamol,salbutamol+e,salbutamol+i,salbutamol+u,salbutamol+em	polimorf
@@ -2354,7 +2339,7 @@ skąpiutkość	1	1	1	0	0	0	0	0	0	0	1	N:1	11.00	0	0	1	-	skąpiutkość	polimorf,s
 skąpożywn	12	1	12	0	0	0	0	0	0	0	12	J:12	10.83	0	0	0	-	skąpożywn+a,skąpożywn+e,skąpożywn+i,skąpożywn+o,skąpożywn+y	polimorf,sgjp
 slapstickowość	1	1	1	0	0	0	0	0	0	0	1	N:1	14.00	0	0	1	-	slapstickowość	polimorf,sgjp
 smaż	838	15	835	3	0	0	0	0	11	4	62	V:818,N:19,J:1	11.09	18	29	0	-	smaż+yć,smaż+ę,smaż+one,smaż+onych,smaż+enia	korba,morphynet,nkjp1m,polimorf,sgjp
-smoleńskość	2	2	2	0	0	0	0	0	1	0	1	N:2	12.00	0	0	1	-	smoleńskość,po+smoleńskość	polimorf,sgjp
+smoleńskość	2	2	2	0	0	0	0	0	1	0	1	N:2	12.00	0	0	1	-	smoleńskość	polimorf,sgjp
 snopien	7	1	7	0	0	0	0	0	0	0	7	N:7	9.86	0	0	0	-	snopien+ia,snopien+ie,snopien+iu,snopien+iem,snopien+iom	polimorf,sgjp
 sobiersk	6	2	6	0	0	0	0	0	0	0	6	proper:6	10.33	0	0	0	-	sobiersk+a,sobiersk+i,sobiersk+ą,sobiersk+iej,sobiersk+iego	polimorf,sgjp
 sochanowsk	6	2	6	0	0	0	0	0	0	0	6	proper:6	12.33	0	0	0	-	sochanowsk+a,sochanowsk+i,sochanowsk+ą,sochanowsk+iej,sochanowsk+iego	polimorf,sgjp
@@ -2373,7 +2358,7 @@ soplicow	1	1	1	0	0	0	0	0	0	0	1	-	9.00	1	1	0	-	soplicow+a	nkjp1m
 sosnóweck	12	1	12	0	0	0	0	0	0	0	12	J:12	11.17	0	0	0	-	sosnóweck+a,sosnóweck+i,sosnóweck+o,sosnóweck+u,sosnóweck+ą	polimorf,sgjp
 sotyjskość	1	1	1	0	0	0	0	0	0	0	1	N:1	10.00	0	0	1	-	sotyjskość	polimorf,sgjp
 sowiźrał	10	1	10	0	0	0	0	0	0	0	10	proper:10	10.10	0	0	1	-	sowiźrał,sowiźrał+a,sowiźrał+y,sowiźrał+em,sowiźrał+om	polimorf,sgjp
-sp	564	17	560	4	0	0	0	0	14	1	73	V:525,N:36,proper:3	9.61	24	137	1	-	sp+ać,wy+sp+ie,wy+sp+y,sp+ała,wy+sp+ach	korba,morphynet,nkjp1m,polimorf,sgjp
+sp	564	17	560	4	0	0	0	0	14	1	73	V:525,N:36,proper:3	9.61	24	137	1	-	sp+ać,sp+ała	korba,morphynet,nkjp1m,polimorf,sgjp
 spadkowicz	10	1	10	0	0	0	0	0	0	0	10	N:10	11.80	0	0	1	-	spadkowicz,spadkowicz+a,spadkowicz+e,spadkowicz+u,spadkowicz+em	polimorf,sgjp
 spasł	9	1	9	0	0	0	0	0	0	0	9	J:9	7.11	0	0	0	-	spasł+e,spasł+y,spasł+ą,spasł+ej,spasł+ym	polimorf,sgjp
 spaśn	12	1	12	0	0	0	0	0	0	0	12	J:12	6.83	0	0	0	-	spaśn+a,spaśn+e,spaśn+i,spaśn+o,spaśn+y	polimorf,sgjp
@@ -2445,8 +2430,7 @@ sworack	6	2	6	0	0	0	0	0	0	0	6	proper:6	9.33	0	0	0	-	sworack+a,sworack+i,sworack+
 sybaryckość	1	1	1	0	0	0	0	0	0	0	1	N:1	11.00	0	0	1	-	sybaryckość	polimorf,sgjp
 sybiliczn	12	1	12	0	0	0	0	0	0	0	12	J:12	10.83	0	0	0	-	sybiliczn+a,sybiliczn+e,sybiliczn+i,sybiliczn+o,sybiliczn+y	polimorf,sgjp
 syfiast	11	1	11	0	0	0	0	0	0	0	11	J:11	8.91	0	0	0	-	syfiast+a,syfiast+e,syfiast+o,syfiast+y,syfiast+ą	morphynet,polimorf,sgjp
-sympatyczność	1	1	1	0	0	0	0	0	1	0	1	N:1	17.00	0	0	1	-	prze+sympatyczność	polimorf,sgjp
-syntetyk	10	2	10	0	0	0	0	0	0	0	9	N:10	9.30	0	0	1	-	syntetyk,syntetyk+a,syntetyk+o,syntetyk+u,syntetyk+ą	polimorf,sgjp
+syntetyk	10	2	10	0	0	0	0	0	0	0	9	N:10	9.30	0	0	1	-	syntetyk,syntetyk+u	polimorf,sgjp
 sypialnianość	1	1	1	0	0	0	0	0	0	0	1	N:1	13.00	0	0	1	-	sypialnianość	polimorf,sgjp
 syren	27	3	27	0	0	0	0	0	0	1	19	N:17,J:10	7.22	10	12	0	-	syren+ę,syren+k+i,syren,syren+a,syren+y	korba,morphynet,nkjp1m,polimorf,sgjp
 szacherskość	1	1	1	0	0	0	0	0	0	0	1	N:1	12.00	0	0	1	-	szacherskość	polimorf,sgjp
@@ -2459,7 +2443,7 @@ szaraban	11	1	11	0	0	0	0	0	0	0	11	N:11	9.82	0	0	1	-	szaraban,szaraban+a,szaraban
 szarsz	10	1	10	0	0	0	0	0	0	0	10	N:10	7.40	0	0	0	-	szarsz,szarsz+a,szarsz+e,szarsz+o,szarsz+y	polimorf,sgjp
 szarż	70	3	70	0	0	0	0	0	1	1	32	V:48,J:12,N:10	10.90	3	3	0	-	szarż+e,szarż+y,szarż+ow+ał,szarż,szarż+a	korba,morphynet,nkjp1m,polimorf,sgjp
 szaszłykowość	1	1	1	0	0	0	0	0	0	0	1	N:1	13.00	0	0	1	-	szaszłykowość	polimorf,sgjp
-szatr	9	2	9	0	0	0	0	0	0	0	7	N:9	6.11	0	0	1	-	szatr+a,szatr+o,szatr+u,szatr+y,szatr+ą	polimorf,sgjp
+szatr	9	2	9	0	0	0	0	0	0	0	7	N:9	6.11	0	0	1	-	szatr+a,szatr+o,szatr+u	polimorf,sgjp
 szczepanik	11	1	11	0	0	0	0	0	0	0	11	proper:11	12.09	1	2	1	-	szczepanik,szczepanik+a,szczepanik+i,szczepanik+u,szczepanik+om	nkjp1m,polimorf,sgjp
 szczodrzeniec	1	1	1	0	0	0	0	0	0	0	1	N:1	13.00	0	0	1	-	szczodrzeniec	polimorf,sgjp
 szczotkark	8	1	8	0	0	0	0	0	0	0	8	N:8	11.62	0	0	0	-	szczotkark+a,szczotkark+i,szczotkark+o,szczotkark+ą,szczotkark+ę	polimorf,sgjp
@@ -2508,12 +2492,12 @@ słowotwórstw	9	1	9	0	0	0	0	0	0	0	9	N:9	13.67	1	1	0	-	słowotwórstw+o,słowotw
 tabulogram	10	1	10	0	0	0	0	0	0	0	10	N:10	11.90	0	0	1	-	tabulogram,tabulogram+u,tabulogram+y,tabulogram+em,tabulogram+ie	polimorf,sgjp
 tafl	21	2	21	0	0	0	0	0	0	1	16	J:12,N:9	6.86	3	6	0	-	tafl+i,tafl+ę,tafl+e,tafl+a,tafl+o	korba,morphynet,nkjp1m,polimorf,sgjp
 talarczyk	11	1	11	0	0	0	0	0	0	0	11	proper:11	11.09	0	0	1	-	talarczyk,talarczyk+a,talarczyk+i,talarczyk+u,talarczyk+om	polimorf,sgjp
-tambor	14	2	14	0	0	0	0	0	0	1	13	N:14	8.00	0	0	1	-	tambor,tambor+a,tambor+u,tambor+y,tambor+ek	polimorf,sgjp
+tambor	14	2	14	0	0	0	0	0	0	1	13	N:14	8.00	0	0	1	-	tambor,tambor+a,tambor+u,tambor+y	polimorf,sgjp
 tantuńsk	12	1	12	0	0	0	0	0	0	0	12	J:12	10.17	0	0	0	-	tantuńsk+a,tantuńsk+i,tantuńsk+o,tantuńsk+u,tantuńsk+ą	polimorf
 tarantul	10	1	10	0	0	0	0	0	0	0	10	N:10	9.40	1	4	0	-	tarantul+a,tarantul,tarantul+e,tarantul+i,tarantul+o	nkjp1m,polimorf,sgjp
 tarasowatość	1	1	1	0	0	0	0	0	0	0	1	N:1	12.00	0	0	1	-	tarasowatość	polimorf,sgjp
 targowiczank	8	1	8	0	0	0	0	0	0	0	8	N:8	13.62	0	0	0	-	targowiczank+a,targowiczank+i,targowiczank+o,targowiczank+ą,targowiczank+ę	polimorf
-tarow	212	3	212	0	0	0	0	0	3	0	27	V:212	11.37	0	0	0	-	tarow+ać,tarow+ał,tarow+ań,s+tarow+ać,s+tarow+ał	polimorf,sgjp
+tarow	212	3	212	0	0	0	0	0	3	0	27	V:212	11.37	0	0	0	-	tarow+ać,tarow+ał,tarow+ań	polimorf,sgjp
 taśt	2	2	0	2	0	0	0	0	0	2	0	N:1	7.00	0	0	0	-	taśt+ać,taśt+anie	morphynet
 technocentryzm	10	1	10	0	0	0	0	0	0	0	10	N:10	15.90	0	0	1	-	technocentryzm,technocentryzm+u,technocentryzm+y,technocentryzm+em,technocentryzm+ie	polimorf,sgjp
 technokratyczność	1	1	1	0	0	0	0	0	0	0	1	N:1	17.00	0	0	1	-	technokratyczność	polimorf,sgjp
@@ -2524,11 +2508,11 @@ telatynianin	5	1	5	0	0	0	0	0	0	0	5	N:5	13.60	0	0	1	-	telatynianin,telatynianin+a
 teleceptor	10	1	10	0	0	0	0	0	0	0	10	N:10	11.90	0	0	1	-	teleceptor,teleceptor+a,teleceptor+y,teleceptor+em,teleceptor+om	polimorf,sgjp
 teledetekcyjn	13	1	12	0	0	0	1	0	0	1	12	J:12,R:1	14.85	0	0	0	-	teledetekcyjn+a,teledetekcyjn+e,teledetekcyjn+i,teledetekcyjn+o,teledetekcyjn+y	polimorf,sgjp
 teleech	8	1	8	0	0	0	0	0	0	0	8	N:8	8.62	0	0	0	-	teleech,teleech+a,teleech+o,teleech+u,teleech+em	polimorf,sgjp
-telefonizow	141	2	141	0	0	0	0	0	2	0	27	V:141	16.87	0	0	0	-	telefonizow+ać,telefonizow+ał,telefonizow+ań,s+telefonizow+ać,s+telefonizow+ał	polimorf,sgjp
+telefonizow	141	2	141	0	0	0	0	0	2	0	27	V:141	16.87	0	0	0	-	telefonizow+ać,telefonizow+ał,telefonizow+ań	polimorf,sgjp
 telekomunikacyjność	1	1	1	0	0	0	0	0	0	0	1	N:1	19.00	0	0	1	-	telekomunikacyjność	polimorf,sgjp
-templow	23	2	23	0	0	0	0	0	1	0	12	J:23	9.35	0	0	0	-	templow+a,templow+e,templow+i,templow+o,templow+y	morphynet,polimorf,sgjp
+templow	23	2	23	0	0	0	0	0	1	0	12	J:23	9.35	0	0	0	-	templow+a,templow+e,templow+i,templow+o,templow+y	polimorf,sgjp
 tempsk	6	2	6	0	0	0	0	0	0	0	6	proper:6	8.33	0	0	0	-	tempsk+a,tempsk+i,tempsk+ą,tempsk+iej,tempsk+iego	polimorf,sgjp
-teoretyzow	310	5	310	0	0	0	0	0	5	0	27	V:310	17.28	0	0	0	-	teoretyzow+ać,teoretyzow+ał,teoretyzow+ań,s+teoretyzow+ać,s+teoretyzow+ał	polimorf,sgjp
+teoretyzow	310	5	310	0	0	0	0	0	5	0	27	V:310	17.28	0	0	0	-	teoretyzow+ać,teoretyzow+ał,teoretyzow+ań	polimorf,sgjp
 teperek	1	1	1	0	0	0	0	0	0	0	1	proper:1	7.00	0	0	1	-	teperek	polimorf,sgjp
 tequil	9	1	9	0	0	0	0	0	0	0	9	N:9	7.56	0	0	0	-	tequil+a,tequil+e,tequil+i,tequil+o,tequil+ą	polimorf,sgjp
 tercom	1	1	0	0	0	0	0	1	0	0	0	-	6.00	1	1	1	-	tercom	nkjp1m
@@ -2611,7 +2595,7 @@ umasow	80	1	80	0	0	0	0	0	1	0	36	V:80	11.57	0	0	0	-	umasow+i,umasow+ij,umasow+ią
 umiar	9	1	9	0	0	0	0	0	0	0	9	N:9	6.78	3	8	1	-	umiar+u,umiar+em,umiar,umiar+y,umiar+om	nkjp1m,polimorf,sgjp
 unitank	9	1	9	0	0	0	0	0	0	0	9	N:9	9.00	0	0	1	-	unitank,unitank+i,unitank+u,unitank+om,unitank+ów	polimorf,sgjp
 uram	11	1	11	0	0	0	0	0	0	0	11	proper:11	6.09	0	0	1	-	uram,uram+a,uram+y,uram+em,uram+ie	polimorf,sgjp
-uranowość	2	2	2	0	0	0	0	0	1	0	1	N:2	11.50	0	0	1	-	uranowość,trans+uranowość	polimorf,sgjp
+uranowość	2	2	2	0	0	0	0	0	1	0	1	N:2	11.50	0	0	1	-	uranowość	polimorf,sgjp
 urgin	10	1	10	0	0	0	0	0	0	0	10	N:10	7.50	0	0	0	-	urgin+ia,urgin+ie,urgin+ii,urgin+ij,urgin+io	polimorf
 urzędniczyn	11	1	11	0	0	0	0	0	0	0	11	N:11	12.64	0	0	0	-	urzędniczyn+a,urzędniczyn+i,urzędniczyn+o,urzędniczyn+y,urzędniczyn+ą	morphynet,polimorf,sgjp
 usiłow	7	1	7	0	0	0	0	0	0	1	7	N:7	10.86	2	4	0	-	usiłow+an+ia,usiłow+an+ie,usiłow+an+iu,usiłow+an+iem,usiłow+an+iom	korba,morphynet,nkjp1m,polimorf,sgjp
@@ -2627,7 +2611,7 @@ vasar	7	1	7	0	0	0	0	0	0	0	7	proper:7	7.71	0	0	0	-	vasar+i,vasar+ie,vasar+im,vasa
 vergiss	1	1	0	0	0	0	0	1	0	0	0	-	7.00	1	1	1	-	vergiss	nkjp1m
 wabiarz	11	1	11	0	0	0	0	0	0	0	11	N:11	8.73	0	0	1	-	wabiarz,wabiarz+a,wabiarz+e,wabiarz+u,wabiarz+y	polimorf,sgjp
 wabik	1	1	1	0	0	0	0	0	0	0	1	proper:1	9.00	0	0	1	-	wabik+owie	polimorf,sgjp
-wachmajster	9	2	9	0	0	0	0	0	0	1	9	N:9	13.33	0	0	1	-	wachmajster,wachmajster+k+a,wachmajster+k+i,wachmajster+k+o,wachmajster+k+ą	polimorf,sgjp
+wachmajster	9	2	9	0	0	0	0	0	0	1	9	N:9	13.33	0	0	1	-	wachmajster	polimorf,sgjp
 wagowość	1	1	1	0	0	0	0	0	0	0	1	N:1	8.00	0	0	1	-	wagowość	polimorf,sgjp
 wandokanty	1	1	0	0	0	0	0	1	0	0	0	-	10.00	1	1	1	-	wandokanty	nkjp1m
 wardar	10	1	10	0	0	0	0	0	0	0	10	proper:10	7.90	0	0	1	-	wardar,wardar+u,wardar+y,wardar+em,wardar+om	polimorf
@@ -2712,8 +2696,7 @@ wrzecionowiec	1	1	1	0	0	0	0	0	0	0	1	N:1	13.00	0	0	1	-	wrzecionowiec	polimorf,sgj
 wrzesin	6	1	6	0	0	0	0	0	0	0	6	proper:6	8.17	0	0	0	-	wrzesin+a,wrzesin+o,wrzesin+y,wrzesin+ą,wrzesin+ę	polimorf,sgjp
 wrzosownic	10	1	10	0	0	0	0	0	0	0	10	N:10	11.40	0	0	0	-	wrzosownic,wrzosownic+a,wrzosownic+e,wrzosownic+o,wrzosownic+y	polimorf,sgjp
 wręgow	81	2	81	0	0	0	0	0	1	0	37	V:70,J:11	10.90	0	0	0	-	wręgow+a,wręgow+e,wręgow+o,wręgow+y,wręgow+ą	polimorf,sgjp
-wspaniale	1	1	0	1	0	0	0	0	1	0	0	R:1	13.00	0	0	1	-	prze+wspaniale	polimorf,sgjp
-wspaniał	14	4	13	1	0	0	0	0	1	2	13	J:11,N:1,R:1,proper:1	13.21	0	0	0	-	wspaniał+o,wspaniał+ość,wspaniał+owie,prze+wspaniał+a,prze+wspaniał+e	korba,morphynet,polimorf,sgjp
+wspaniał	14	4	13	1	0	0	0	0	1	2	13	J:11,N:1,R:1,proper:1	13.21	0	0	0	-	wspaniał+o,wspaniał+ość,wspaniał+owie	korba,morphynet,polimorf,sgjp
 współbiesiadnictw	9	1	9	0	0	0	0	0	0	0	9	N:9	18.67	0	0	0	-	współbiesiadnictw,współbiesiadnictw+a,współbiesiadnictw+o,współbiesiadnictw+u,współbiesiadnictw+em	polimorf,sgjp
 współznaczn	12	1	12	0	0	0	0	0	0	0	12	J:12	12.83	0	0	0	-	współznaczn+a,współznaczn+e,współznaczn+i,współznaczn+o,współznaczn+y	polimorf
 współżal	9	1	9	0	0	0	0	0	0	0	9	N:9	9.89	0	0	1	-	współżal,współżal+e,współżal+u,współżal+em,współżal+om	polimorf,sgjp
@@ -2731,14 +2714,13 @@ wyklejkow	12	1	12	0	0	0	0	0	0	0	12	J:12	10.83	0	0	0	-	wyklejkow+a,wyklejkow+e,wy
 wykluczon	10	1	10	0	0	0	0	0	0	0	10	J:10	11.00	2	6	0	-	wykluczon+e,wykluczon+y,wykluczon+a,wykluczon+ą,wykluczon+ej	nkjp1m,polimorf,sgjp
 wykończeniówk	8	1	8	0	0	0	0	0	0	0	8	N:8	14.62	1	1	0	-	wykończeniówk+a,wykończeniówk+i,wykończeniówk+o,wykończeniówk+ą,wykończeniówk+ę	nkjp1m,polimorf,sgjp
 wykreśl	181	2	181	0	0	0	0	0	2	0	48	V:181	13.24	2	3	0	-	wykreśl+a,wykreśl+ają,wykreśl+aj,wykreśl+am,wykreśl+ać	morphynet,nkjp1m,polimorf,sgjp
-wykryw	105	4	103	1	0	0	1	0	2	4	55	V:80,J:12,N:12,R:1	12.54	3	3	0	-	wykryw+acz+em,wykryw+acz+e,wykryw+anie,po+wykryw+a,wykryw+acz	morphynet,nkjp1m,polimorf,sgjp
+wykryw	105	4	103	1	0	0	1	0	2	4	55	V:80,J:12,N:12,R:1	12.54	3	3	0	-	wykryw+acz+em,wykryw+acz+e,wykryw+anie,wykryw+acz	morphynet,nkjp1m,polimorf,sgjp
 wylaź	1	1	1	0	0	0	0	0	0	0	1	proper:1	5.00	0	0	1	-	wylaź	polimorf,sgjp
 wylen	75	1	75	0	0	0	0	0	1	0	42	V:75	11.84	0	0	0	-	wylen+ia,wylen+iaj,wylen+iam,wylen+iać,wylen+iań	polimorf,sgjp
-wynurz	80	1	80	0	0	0	0	0	2	0	36	V:80	13.10	0	0	0	-	po+wynurz+a,po+wynurz+aj,po+wynurz+am,po+wynurz+ać,po+wynurz+ał	polimorf,sgjp
 wypolszcz	101	1	101	0	0	0	0	0	1	0	47	V:101	14.56	0	0	0	-	wypolszcz+a,wypolszcz+aj,wypolszcz+am,wypolszcz+ać,wypolszcz+ał	polimorf,sgjp
 wyprodukowyw	70	1	70	0	0	0	0	0	1	0	26	V:70	17.37	0	0	0	-	wyprodukowyw+ać,wyprodukowyw+ał,wyprodukowyw+ań,wyprodukowyw+ali,wyprodukowyw+ana	polimorf,sgjp
-wypust	39	5	39	0	0	0	0	0	1	3	21	N:28,J:11	10.36	0	0	1	-	wypust,wypust+u,wypust+y,wypust+ek,wypust+em	korba,polimorf,sgjp
-wypęd	3	2	3	0	0	0	0	0	0	1	2	proper:2,N:1	6.00	0	0	1	-	wypęd,wypęd+y,wypęd+ek	polimorf,sgjp
+wypust	39	5	39	0	0	0	0	0	1	3	21	N:28,J:11	10.36	0	0	1	-	wypust,wypust+u,wypust+y,wypust+em	korba,polimorf,sgjp
+wypęd	3	2	3	0	0	0	0	0	0	1	2	proper:2,N:1	6.00	0	0	1	-	wypęd,wypęd+y	polimorf,sgjp
 wyrzykiewicz	11	1	11	0	0	0	0	0	0	0	11	proper:11	14.00	0	0	1	-	wyrzykiewicz,wyrzykiewicz+a,wyrzykiewicz+e,wyrzykiewicz+u,wyrzykiewicz+em	polimorf,sgjp
 wysakowsk	6	2	6	0	0	0	0	0	0	0	6	proper:6	11.33	0	0	0	-	wysakowsk+a,wysakowsk+i,wysakowsk+ą,wysakowsk+iej,wysakowsk+iego	polimorf,sgjp
 wysoczyn	10	1	10	0	0	0	0	0	0	0	10	proper:10	9.90	0	0	1	-	wysoczyn,wysoczyn+a,wysoczyn+y,wysoczyn+em,wysoczyn+ie	polimorf,sgjp
@@ -2847,7 +2829,7 @@ złociuśkość	1	1	1	0	0	0	0	0	0	0	1	N:1	11.00	0	0	1	-	złociuśkość	polimorf
 łyskliw	12	1	12	0	0	0	0	0	0	0	12	J:12	8.83	0	0	0	-	łyskliw+a,łyskliw+e,łyskliw+i,łyskliw+o,łyskliw+y	polimorf,sgjp
 łyszkowickość	1	1	1	0	0	0	0	0	0	0	1	N:1	13.00	0	0	1	-	łyszkowickość	polimorf,sgjp
 łyżworolkarz	11	1	11	0	0	0	0	0	0	0	11	N:11	13.73	0	0	1	-	łyżworolkarz,łyżworolkarz+a,łyżworolkarz+e,łyżworolkarz+u,łyżworolkarz+y	polimorf,sgjp
-łój	2	2	2	0	0	0	0	0	1	0	1	N:2	3.50	0	0	1	-	łój,s+łój	polimorf,sgjp
+łój	2	2	2	0	0	0	0	0	1	0	1	N:2	3.50	0	0	1	-	łój	polimorf,sgjp
 łączówk	8	1	8	0	0	0	0	0	0	0	8	N:8	8.62	0	0	0	-	łączówk+a,łączówk+i,łączówk+o,łączówk+ą,łączówk+ę	polimorf,sgjp
 łęczyczank	8	1	8	0	0	0	0	0	0	0	8	N:8	11.62	0	0	0	-	łęczyczank+a,łęczyczank+i,łęczyczank+o,łęczyczank+ą,łęczyczank+ę	polimorf,sgjp
 ślicznius	11	1	11	0	0	0	0	0	0	0	11	J:11	11.55	0	0	0	-	ślicznius+i,ślicznius+ia,ślicznius+ie,ślicznius+im,ślicznius+io	polimorf

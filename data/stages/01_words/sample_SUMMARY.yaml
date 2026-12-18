@@ -1,26 +1,24 @@
 stage: 01_words
 stats:
-  total_words: 5650840
-  words_listed_as_lemma: 475893
-  total_removed_unique: 3442
+  total_words: 5634672
+  words_listed_as_lemma: 475824
+  total_removed_unique: 2871
   per_source:
     8tags: 80683
-    ban_pl: 88781
     ban_pl_vulgarisms: 6482
-    ccpl: 44512
+    ccpl: 44510
     it_english_borrowings: 283
-    kaikki_enwiktionary: 1189626
-    kaikki_plwiktionary: 1001896
-    klauze_dog_names: 109
+    kaikki_enwiktionary: 1189625
+    kaikki_plwiktionary: 1001892
     korba: 104156
     morphynet: 74455
-    mtg_sociolect_wojcik: 3974
-    nkjp1m: 143349
-    obserwatorium_uw: 2143
+    mtg_sociolect_wojcik: 4018
+    nkjp1m: 143344
+    obserwatorium_uw: 2146
     ojikm_korpus: 9548
     ojikm_slownik: 443
     plwordnet: 131915
-    polimorf: 5353698
+    polimorf: 5353697
     polish_wfn: 261084
     polish_youth_slang_classification: 18128
     psychatog_mtg_slang: 2395
@@ -31,32 +29,30 @@ stats:
     wiktionary_suffixes: 1069
     zabawa_english_loans: 668
   only_in_source:
-    8tags: 7450
-    ban_pl: 16105
-    ban_pl_vulgarisms: 463
-    ccpl: 3004
+    8tags: 8068
+    ban_pl_vulgarisms: 507
+    ccpl: 3192
     it_english_borrowings: 108
-    kaikki_enwiktionary: 66104
-    kaikki_plwiktionary: 127073
-    klauze_dog_names: 55
-    korba: 18773
-    morphynet: 784
-    mtg_sociolect_wojcik: 590
-    nkjp1m: 8619
-    obserwatorium_uw: 1166
-    ojikm_korpus: 1080
-    ojikm_slownik: 75
-    plwordnet: 11276
-    polimorf: 358036
+    kaikki_enwiktionary: 66418
+    kaikki_plwiktionary: 127372
+    korba: 18855
+    morphynet: 786
+    mtg_sociolect_wojcik: 599
+    nkjp1m: 8758
+    obserwatorium_uw: 1185
+    ojikm_korpus: 1315
+    ojikm_slownik: 76
+    plwordnet: 11318
+    polimorf: 358246
     polish_wfn: 437
-    polish_youth_slang_classification: 2496
-    psychatog_mtg_slang: 164
-    sgjp: 1373
-    slangu_pl: 22
+    polish_youth_slang_classification: 2822
+    psychatog_mtg_slang: 172
+    sgjp: 1377
+    slangu_pl: 26
     unisegments_metamorphosis: 3
     wiktionary_prefixes: 14
-    wiktionary_suffixes: 23
-    zabawa_english_loans: 248
+    wiktionary_suffixes: 25
+    zabawa_english_loans: 254
 tables:
   removed/sample_code_or_id.tsv:
     path: removed/sample_code_or_id.tsv
@@ -109,6 +105,15 @@ tables:
     rows: 94
     bytes: 937
     sha256: 02d674660e63d9894f25c4a1e270db7fc20ad6453d488ecd575c69993cd351a2
+    columns:
+    - word
+    - sources
+  removed/sample_reserved_character.tsv:
+    path: removed/sample_reserved_character.tsv
+    storage: git
+    rows: 14
+    bytes: 279
+    sha256: f7e65903b187aa9e7df081d31b384105c15a38d3c61c56742692f9e06e2dc7c5
     columns:
     - word
     - sources

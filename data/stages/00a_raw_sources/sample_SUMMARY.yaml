@@ -2,18 +2,16 @@ stage: 00a_raw_sources
 stats:
   per_source:
     8tags: 49373
-    ban_pl: 24000
     ban_pl_vulgarisms: 6482
     ccpl: 62587
     it_english_borrowings: 990
     kaikki_enwiktionary: 200176
     kaikki_plwiktionary: 126815
-    klauze_dog_names: 716
     korba: 1867776
     morphynet: 58711
     mtg_sociolect_wojcik: 4034
     nkjp1m: 85662
-    obserwatorium_uw: 2901
+    obserwatorium_uw: 2903
     ojikm_korpus: 1989
     ojikm_slownik: 514
     plwordnet: 427992
@@ -27,7 +25,7 @@ stats:
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
     zabawa_english_loans: 13804
-  total_records: 19171873
+  total_records: 19147159
 tables:
   8tags/test.jsonl/sample_records.tsv:
     path: 8tags/test.jsonl/sample_records.tsv
@@ -60,20 +58,6 @@ tables:
     columns:
     - label
     - sentence
-    - dataset
-    - sources
-  ban_pl/BAN-PL_2.zip/sample_records.tsv:
-    path: ban_pl/BAN-PL_2.zip/sample_records.tsv
-    storage: git
-    rows: 0
-    bytes: 38
-    sha256: 60a0396eeb0055d66606b347f2e2509d184a4dbacdbe1b975c7edefda8b92817
-    columns:
-    - ''
-    - id
-    - Text
-    - Class
-    - Reason
     - dataset
     - sources
   ban_pl_vulgarisms/polish_vulgarisms.txt/sample_lines.tsv:
@@ -247,42 +231,6 @@ tables:
     - tags
     - translations
     - word
-    - dataset
-    - sources
-  klauze_dog_names/article.pdf/sample_metadata.tsv:
-    path: klauze_dog_names/article.pdf/sample_metadata.tsv
-    storage: git
-    rows: 0
-    bytes: 28
-    sha256: 7f0e11925d786170e70c407da80351063a4ebbd2871e443eaca9f634f428b5df
-    columns:
-    - field
-    - value
-    - dataset
-    - sources
-  klauze_dog_names/article.pdf/sample_page_lines.tsv:
-    path: klauze_dog_names/article.pdf/sample_page_lines.tsv
-    storage: git
-    rows: 0
-    bytes: 31
-    sha256: 2044269c3a12bd864a6eb62df5723e9cc83527163a8dc8f86b8bee6f49b88815
-    columns:
-    - page
-    - line
-    - text
-    - dataset
-    - sources
-  klauze_dog_names/names.tsv/sample_records.tsv:
-    path: klauze_dog_names/names.tsv/sample_records.tsv
-    storage: git
-    rows: 0
-    bytes: 44
-    sha256: d0217da37bd75324598bf134629d79906dc22d761f477cc3a6f2bb4f560bf3ef
-    columns:
-    - derivative
-    - gloss
-    - type
-    - affix
     - dataset
     - sources
   korba/korba_xml.zip/sample_documents.tsv:

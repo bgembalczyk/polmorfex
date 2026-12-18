@@ -29,8 +29,8 @@ tables:
     path: removed/sample_urls.tsv
     storage: git
     rows: 34
-    bytes: 1736
-    sha256: effcd6beb631444206ab65c1fe4360ab4b5a149080aee62e7ba8ca29f8258efe
+    bytes: 1730
+    sha256: 6d9fb2a96c9e8bcfe8163bf3e0be81ced475700384f9d9b2200db38f2a4f7f81
     columns:
     - word
     - base_lemma

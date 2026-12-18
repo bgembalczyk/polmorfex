@@ -1,267 +1,267 @@
-form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	sources
-osobom	osoba	subst:pl:dat:f					1				[["osoba"], 4194, "subst:pl:dat:f"]		korba
-choć	choć	comp					1				[["choć"], 4130, "comp"]		korba
-praw	prawo	subst:pl:gen:n					1				[["prawo"], 4194, "subst:pl:gen:n"]		korba
-Rycerskiemi	rycerski	adj:pl:inst:m:pos					1				[["rycerski"], 4194, "adj:pl:inst:m:pos"]		korba
-puszkarzowi	puszkarz	subst:sg:dat:m					1				[["puszkarz"], 4194, "subst:sg:dat:m"]		korba
-nie	nie	part					1				[["nie"], 4130, "part"]		korba
-króla	król	subst:sg:gen:m					1				[["król"], 4194, "subst:sg:gen:m"]		korba
-rozpędzona	rozpędzić	ppas:sg:nom:f:perf:aff:pos					1				[["rozpędzić"], 4114, "ppas:sg:nom:f:perf:aff:pos"]		korba
-mógł	móc	praet:sg:m:imperf:nagl					1				[["móc"], 4130, "praet:sg:m:imperf:nagl"]		korba
-to	to	part					1				[["to"], 4130, "part"]		korba
-A	a	conj					1				[["a"], 4130, "conj"]		korba
-/	/	interp					1				[["/"], 4130, "interp"]		korba
-usłyszał	usłyszeć	praet:sg:m:perf					1				[["usłyszeć"], 4130, "praet:sg:m:perf"]		korba
-Błogosławieni	błogosławiony	subst:pl:nom:manim1					1				[["błogosławiony"], 4194, "subst:pl:nom:manim1"]		korba
-Janową	janowy	adj:sg:inst:f:pos					1				[["janowy"], 4194, "adj:sg:inst:f:pos"]		korba
-na	na	prep:loc					1				[["na"], 4130, "prep:loc"]		korba
-ochłodziwszy	ochłodzić	pant:perf					1				[["ochłodzić"], 4130, "pant:perf"]		korba
-zaś	zaś	conj					1				[["zaś"], 4130, "conj"]		korba
-którzy	który	adj:pl:nom:manim1:pos					1				[["który"], 4194, "adj:pl:nom:manim1:pos"]		korba
-.	.	interp					1				[["."], 4130, "interp"]		korba
-,	,	interp					1				[[","], 4130, "interp"]		korba
-co	co	subst:sg:acc:n					1				[["co"], 4194, "subst:sg:acc:n"]		korba
-to	ten	adj:sg:nom:n:pos					1				[["ten"], 4194, "adj:sg:nom:n:pos"]		korba
-ludzi	człowiek	subst:pl:gen:m					1				[["człowiek"], 4194, "subst:pl:gen:m"]		korba
-li	li	part					1				[["li"], 4130, "part"]		korba
-?	?	interp					1				[["?"], 4130, "interp"]		korba
-.	.	interp					1				[["."], 4130, "interp"]		korba
-a	a	conj					1				[["a"], 4130, "conj"]		korba
-,	,	interp					1				[[","], 4130, "interp"]		korba
-przez	przez	prep:acc:nwok					1				[["przez"], 4130, "prep:acc:nwok"]		korba
-nie	nie	part					1				[["nie"], 4130, "part"]		korba
-silnych	silny	adj:pl:gen:m:pos					1				[["silny"], 4194, "adj:pl:gen:m:pos"]		korba
-być	być	inf:imperf					1				[["być"], 4130, "inf:imperf"]		korba
-.	.	interp					1				[["."], 4130, "interp"]		korba
-jednak	jednak	conj					1				[["jednak"], 4130, "conj"]		korba
-władzy	władza	subst:sg:gen:f					1				[["władza"], 4194, "subst:sg:gen:f"]		korba
-i	i	conj					1				[["i"], 4130, "conj"]		korba
-)	)	interp					1				[[")"], 4130, "interp"]		korba
-ci	ten	adj:pl:nom:manim1:pos					1				[["ten"], 4194, "adj:pl:nom:manim1:pos"]		korba
-niego	on	ppron3:sg:gen:m:ter:akc:praep					1				[["on"], 4130, "ppron3:sg:gen:m:ter:akc:praep"]		korba
-będzie	być	fut:sg:ter:imperf					1				[["być"], 4130, "fut:sg:ter:imperf"]		korba
-,	,	interp					1				[[","], 4130, "interp"]		korba
-Tatarzyn	Tatarzyn	subst:sg:nom:m					1				[["Tatarzyn"], 4194, "subst:sg:nom:m"]		korba
-przenosząc	przenosić	pcon:imperf					1				[["przenosić"], 4130, "pcon:imperf"]		korba
-które	który	adj:pl:nom:n:pos					1				[["który"], 4194, "adj:pl:nom:n:pos"]		korba
-za	za	prep:inst					1				[["za"], 4130, "prep:inst"]		korba
-dbając	dbać	pcon:imperf					1				[["dbać"], 4130, "pcon:imperf"]		korba
-natłucz	natłuc	impt:sg:sec:perf					1				[["natłuc"], 4130, "impt:sg:sec:perf"]		korba
-chwały	chwała	subst:sg:gen:f					1				[["chwała"], 4194, "subst:sg:gen:f"]		korba
-miecza	miecz	subst:sg:gen:m					1				[["miecz"], 4194, "subst:sg:gen:m"]		korba
-i	i	conj					1				[["i"], 4130, "conj"]		korba
-nie	nie	conj					1				[["nie"], 4130, "conj"]		korba
-się	się	part					1				[["się"], 4130, "part"]		korba
-zamilczeć	zamilczeć	inf:perf					1				[["zamilczeć"], 4130, "inf:perf"]		korba
-przyszli	przyjść	praet:pl:manim1:perf					1				[["przyjść"], 4130, "praet:pl:manim1:perf"]		korba
-/	/	interp					1				[["/"], 4130, "interp"]		korba
-uroda	uroda	subst:sg:nom:f					1				[["uroda"], 4194, "subst:sg:nom:f"]		korba
-sobie	siebie	siebie:dat					1				[["siebie"], 4130, "siebie:dat"]		korba
-rzuca	rzucać	fin:sg:ter:imperf					1				[["rzucać"], 4130, "fin:sg:ter:imperf"]		korba
-Jachali	jachać	praet:pl:manim1:imperf					1				[["jachać"], 4130, "praet:pl:manim1:imperf"]		korba
-za	za	prep:inst					1				[["za"], 4130, "prep:inst"]		korba
-/	/	interp					1				[["/"], 4130, "interp"]		korba
-lub	lub	conj					1				[["lub"], 4130, "conj"]		korba
-ty	ty	ppron12:sg:nom:sec					1				[["ty"], 4130, "ppron12:sg:nom:sec"]		korba
-sposobności	sposobność	subst:sg:gen:f					1				[["sposobność"], 4194, "subst:sg:gen:f"]		korba
-złotych	złoty	subst:pl:loc:m					1				[["złoty"], 4194, "subst:pl:loc:m"]		korba
-,	,	interp					1				[[","], 4130, "interp"]		korba
-której	który	adj:sg:gen:f:pos					1				[["który"], 4194, "adj:sg:gen:f:pos"]		korba
-U	u	prep:gen					1				[["u"], 4130, "prep:gen"]		korba
-tedy	tedy	conj					1				[["tedy"], 4130, "conj"]		korba
-święta	święty	adj:sg:nom:f:pos					1				[["święty"], 4194, "adj:sg:nom:f:pos"]		korba
-porządek	porządek	subst:sg:acc:m					1				[["porządek"], 4194, "subst:sg:acc:m"]		korba
-do	do	prep:gen					1				[["do"], 4130, "prep:gen"]		korba
-dobrze	dobrze	adv:pos					1				[["dobrze"], 4194, "adv:pos"]		korba
-odpędzili	odpędzić	praet:pl:manim1:perf					1				[["odpędzić"], 4130, "praet:pl:manim1:perf"]		korba
-piwa	piwo	subst:sg:gen:n					1				[["piwo"], 4194, "subst:sg:gen:n"]		korba
-ten	ten	adj:sg:acc:m:pos					1				[["ten"], 4194, "adj:sg:acc:m:pos"]		korba
-Steca	Stec	subst:sg:acc:manim2					1				[["Stec"], 4194, "subst:sg:acc:manim2"]		korba
-swoim	swój	adj:sg:inst:m:pos					1				[["swój"], 4194, "adj:sg:inst:m:pos"]		korba
-2	2	dig					1				[["2"], 4130, "dig"]		korba
-Matys	Matys	subst:sg:nom:m					1				[["Matys"], 4194, "subst:sg:nom:m"]		korba
-łaskę	łaska	subst:sg:acc:f					1				[["łaska"], 4194, "subst:sg:acc:f"]		korba
-będę	być	fut:sg:pri:imperf					1				[["być"], 4130, "fut:sg:pri:imperf"]		korba
-i	i	conj					1				[["i"], 4130, "conj"]		korba
-bywały	bywać	praet:pl:m:imperf					1				[["bywać"], 4130, "praet:pl:m:imperf"]		korba
-i	i	conj					1				[["i"], 4130, "conj"]		korba
-tak	tak	conj					1				[["tak"], 4130, "conj"]		korba
-po	po	prep:loc					1				[["po"], 4130, "prep:loc"]		korba
-pokażesz	pokazać	fin:sg:sec:perf					1				[["pokazać"], 4130, "fin:sg:sec:perf"]		korba
-dokąd	dokąd	adv					1				[["dokąd"], 4194, "adv"]		korba
-,	,	interp					1				[[","], 4130, "interp"]		korba
-,	,	interp					1				[[","], 4130, "interp"]		korba
-która	który	adj:sg:nom:f:pos					1				[["który"], 4194, "adj:sg:nom:f:pos"]		korba
-śmy	być	aglt:pl:pri:imperf:nwok					1				[["być"], 4130, "aglt:pl:pri:imperf:nwok"]		korba
-się	się	part					1				[["się"], 4130, "part"]		korba
-pogranicznych	pograniczny	adj:pl:gen:n:pos					1				[["pograniczny"], 4194, "adj:pl:gen:n:pos"]		korba
-pułk	pułk	subst:sg:acc:m					1				[["pułk"], 4194, "subst:sg:acc:m"]		korba
-pod	pod	prep:acc:nwok					1				[["pod"], 4130, "prep:acc:nwok"]		korba
-że	że	comp					1				[["że"], 4130, "comp"]		korba
-.	.	interp					1				[["."], 4130, "interp"]		korba
-Posła	poseł	subst:sg:acc:manim2					1				[["poseł"], 4194, "subst:sg:acc:manim2"]		korba
-ów	ów	adjb:sg:nom:m:pos					1				[["ów"], 4130, "adjb:sg:nom:m:pos"]		korba
-pewnie	pewnie	adv:pos					1				[["pewnie"], 4194, "adv:pos"]		korba
-i	i	conj					1				[["i"], 4130, "conj"]		korba
-saską	saski	adj:sg:acc:f:pos					1				[["saski"], 4194, "adj:sg:acc:f:pos"]		korba
-.	.	interp					1				[["."], 4130, "interp"]		korba
-Jak	jak	adv					1				[["jak"], 4194, "adv"]		korba
-Moskiewskich	moskiewski	adj:pl:loc:f:pos					1				[["moskiewski"], 4194, "adj:pl:loc:f:pos"]		korba
-Dadzą	dać	fin:pl:ter:perf					1				[["dać"], 4130, "fin:pl:ter:perf"]		korba
-:		interp					1				[[""], 4130, "interp"]		korba
-ukoronowanego	ukoronować	ppas:sg:gen:m:perf:aff:pos					1				[["ukoronować"], 4114, "ppas:sg:gen:m:perf:aff:pos"]		korba
-.	.	interp					1				[["."], 4130, "interp"]		korba
-prorok	prorok	subst:sg:nom:m					1				[["prorok"], 4194, "subst:sg:nom:m"]		korba
-”	”	interp					1				[["”"], 4130, "interp"]		korba
-tamten	tamten	subst:sg:nom:m					1				[["tamten"], 4194, "subst:sg:nom:m"]		korba
-Największa	duży	adj:sg:nom:f:sup					1				[["duży"], 4194, "adj:sg:nom:f:sup"]		korba
-ksiądz	ksiądz	subst:sg:nom:m					1				[["ksiądz"], 4194, "subst:sg:nom:m"]		korba
-zasłuży	zasłużyć	fin:sg:ter:perf					1				[["zasłużyć"], 4130, "fin:sg:ter:perf"]		korba
-że	że	comp					1				[["że"], 4130, "comp"]		korba
-o	o	prep:loc					1				[["o"], 4130, "prep:loc"]		korba
-przystąpili	przystąpić	praet:pl:manim1:perf					1				[["przystąpić"], 4130, "praet:pl:manim1:perf"]		korba
-.	.	interp					1				[["."], 4130, "interp"]		korba
-Zieloną	Zielona	subst:sg:acc:f					1				[["Zielona"], 4194, "subst:sg:acc:f"]		korba
-rany	rana	subst:pl:acc:f					1				[["rana"], 4194, "subst:pl:acc:f"]		korba
-twórcy	twórca	subst:sg:gen:m					1				[["twórca"], 4194, "subst:sg:gen:m"]		korba
-jęczeniem	jęczeć	ger:sg:inst:n:imperf:aff					1				[["jęczeć"], 4114, "ger:sg:inst:n:imperf:aff"]		korba
-;	;	interp					1				[[";"], 4130, "interp"]		korba
-doznał	doznać	praet:sg:m:perf					1				[["doznać"], 4130, "praet:sg:m:perf"]		korba
-sejmiki	sejmik	subst:pl:nom:m					1				[["sejmik"], 4194, "subst:pl:nom:m"]		korba
-tam	tam	adv					1				[["tam"], 4194, "adv"]		korba
-relacją	relacja	subst:sg:acc:f					1				[["relacja"], 4194, "subst:sg:acc:f"]		korba
-muszą	musieć	fin:pl:ter:imperf					1				[["musieć"], 4130, "fin:pl:ter:imperf"]		korba
-Niebo	niebo	subst:sg:acc:n					1				[["niebo"], 4194, "subst:sg:acc:n"]		korba
-tedy	tedy	conj					1				[["tedy"], 4130, "conj"]		korba
-za	za	prep:inst					1				[["za"], 4130, "prep:inst"]		korba
-dzieje	dziać	fin:sg:ter:imperf					1				[["dziać"], 4130, "fin:sg:ter:imperf"]		korba
-weszły	wejść	praet:pl:f:perf					1				[["wejść"], 4130, "praet:pl:f:perf"]		korba
-/	/	interp					1				[["/"], 4130, "interp"]		korba
-świętej	święty	adj:sg:gen:f:pos					1				[["święty"], 4194, "adj:sg:gen:f:pos"]		korba
-/	/	interp					1				[["/"], 4130, "interp"]		korba
-po	po	prep:loc					1				[["po"], 4130, "prep:loc"]		korba
-sześci	sześć	num:pl:loc:f					1				[["sześć"], 4130, "num:pl:loc:f"]		korba
-niesłychanym	niesłychany	adj:sg:inst:m:pos					1				[["niesłychany"], 4194, "adj:sg:inst:m:pos"]		korba
-nie	nie	part					1				[["nie"], 4130, "part"]		korba
-wkoło	wkoło	adv					1				[["wkoło"], 4194, "adv"]		korba
-się	się	part					1				[["się"], 4130, "part"]		korba
-i	i	part					1				[["i"], 4130, "part"]		korba
-są	być	fin:pl:ter:imperf					1				[["być"], 4130, "fin:pl:ter:imperf"]		korba
-robotę	robota	subst:sg:acc:f					1				[["robota"], 4194, "subst:sg:acc:f"]		korba
-po	po	prep:loc					1				[["po"], 4130, "prep:loc"]		korba
-Z	z	prep:gen:nwok					1				[["z"], 4130, "prep:gen:nwok"]		korba
-te	ten	adj:sg:nom:n:pos					1				[["ten"], 4194, "adj:sg:nom:n:pos"]		korba
-,	,	interp					1				[[","], 4130, "interp"]		korba
-jako	jako	adv					1				[["jako"], 4194, "adv"]		korba
-w	w	prep:loc:nwok					1				[["w"], 4130, "prep:loc:nwok"]		korba
-MA	MA	brev:npun					1				[["MA"], 4129, "brev:npun"]		korba
-,	,	interp					1				[[","], 4130, "interp"]		korba
-.	.	interp					1				[["."], 4130, "interp"]		korba
-37	37	dig					1				[["37"], 4130, "dig"]		korba
-,	,	interp					1				[[","], 4130, "interp"]		korba
-i	i	conj					1				[["i"], 4130, "conj"]		korba
-.	.	interp					1				[["."], 4130, "interp"]		korba
-należało	należeć	praet:sg:n:imperf					1				[["należeć"], 4130, "praet:sg:n:imperf"]		korba
-.	.	interp					1				[["."], 4130, "interp"]		korba
-czytany	czytać	ppas:sg:nom:m:imperf:aff:pos					1				[["czytać"], 4114, "ppas:sg:nom:m:imperf:aff:pos"]		korba
-będą	być	fut:pl:ter:imperf					1				[["być"], 4130, "fut:pl:ter:imperf"]		korba
-się	się	part					1				[["się"], 4130, "part"]		korba
-miłosierdzie	miłosierdzie	subst:sg:nom:n					1				[["miłosierdzie"], 4194, "subst:sg:nom:n"]		korba
-dowcip	dowcip	subst:sg:nom:m					1				[["dowcip"], 4194, "subst:sg:nom:m"]		korba
-które	który	adj:sg:nom:n:pos					1				[["który"], 4194, "adj:sg:nom:n:pos"]		korba
-Dajcie	dać	impt:pl:sec:perf					1				[["dać"], 4130, "impt:pl:sec:perf"]		korba
-Jakże	jakże	adv					1				[["jakże"], 4194, "adv"]		korba
-dawaj	dawać	impt:sg:sec:imperf					1				[["dawać"], 4130, "impt:sg:sec:imperf"]		korba
-,	,	interp					1				[[","], 4130, "interp"]		korba
-:		interp					1				[[""], 4130, "interp"]		korba
-już	już	part					1				[["już"], 4130, "part"]		korba
-go	on	ppron3:sg:acc:m:ter:nakc:npraep					1				[["on"], 4130, "ppron3:sg:acc:m:ter:nakc:npraep"]		korba
-wdzięczności	wdzięczność	subst:sg:gen:f					1				[["wdzięczność"], 4194, "subst:sg:gen:f"]		korba
-się	się	part					1				[["się"], 4130, "part"]		korba
-zniszczone	zniszczyć	ppas:pl:nom:n:perf:aff:pos					1				[["zniszczyć"], 4114, "ppas:pl:nom:n:perf:aff:pos"]		korba
-Artylerzystów	artylerzysta	subst:pl:gen:m					1				[["artylerzysta"], 4194, "subst:pl:gen:m"]		korba
-Mostu	most	subst:sg:gen:m					1				[["most"], 4194, "subst:sg:gen:m"]		korba
-Zamek	zamek	subst:sg:acc:m					1				[["zamek"], 4194, "subst:sg:acc:m"]		korba
-dawać	dawać	inf:imperf					1				[["dawać"], 4130, "inf:imperf"]		korba
-nadworny	nadworny	adj:sg:nom:m:pos					1				[["nadworny"], 4194, "adj:sg:nom:m:pos"]		korba
-,	,	interp					1				[[","], 4130, "interp"]		korba
-Imię	imię	subst:sg:acc:n					1				[["imię"], 4194, "subst:sg:acc:n"]		korba
-się	się	part					1				[["się"], 4130, "part"]		korba
-jęła	jąć	praet:sg:f:perf					1				[["jąć"], 4130, "praet:sg:f:perf"]		korba
-cud	cud	subst:sg:acc:m					1				[["cud"], 4194, "subst:sg:acc:m"]		korba
-go	on	ppron3:sg:acc:m:ter:nakc:npraep					1				[["on"], 4130, "ppron3:sg:acc:m:ter:nakc:npraep"]		korba
-Młodzież	młodzież	subst:sg:nom:f					1				[["młodzież"], 4194, "subst:sg:nom:f"]		korba
-chorym	chory	subst:pl:dat:m					1				[["chory"], 4194, "subst:pl:dat:m"]		korba
-wszystkim	wszystko	subst:sg:loc:n					1				[["wszystko"], 4194, "subst:sg:loc:n"]		korba
-będą	być	fut:pl:ter:imperf					1				[["być"], 4130, "fut:pl:ter:imperf"]		korba
-A	a	conj					1				[["a"], 4130, "conj"]		korba
-że	ż	part:wok					1				[["ż"], 4130, "part:wok"]		korba
-tentując	tentować	pcon:imperf					1				[["tentować"], 4130, "pcon:imperf"]		korba
-że	że	comp					1				[["że"], 4130, "comp"]		korba
-przy	przy	prep:loc					1				[["przy"], 4130, "prep:loc"]		korba
-Punkta	punkt	subst:pl:nom:m					1				[["punkt"], 4194, "subst:pl:nom:m"]		korba
-zagrodzie	zagroda	subst:sg:loc:f					1				[["zagroda"], 4194, "subst:sg:loc:f"]		korba
-i	i	conj					1				[["i"], 4130, "conj"]		korba
-z	z	prep:inst:nwok					1				[["z"], 4130, "prep:inst:nwok"]		korba
-sprawił	sprawić	praet:sg:m:perf					1				[["sprawić"], 4130, "praet:sg:m:perf"]		korba
-Pana	pan	subst:sg:gen:m					1				[["pan"], 4194, "subst:sg:gen:m"]		korba
-prawie	prawie	part					1				[["prawie"], 4130, "part"]		korba
-tych	ten	adj:pl:gen:n:pos					1				[["ten"], 4194, "adj:pl:gen:n:pos"]		korba
-niemniej	niemało	adv:com					1				[["niemało"], 4194, "adv:com"]		korba
-.	.	interp					1				[["."], 4130, "interp"]		korba
-gwałt	gwałt	subst:sg:nom:m					1				[["gwałt"], 4194, "subst:sg:nom:m"]		korba
-honorem	honor	subst:sg:inst:m					1				[["honor"], 4194, "subst:sg:inst:m"]		korba
-swym	swój	adj:sg:inst:m:pos					1				[["swój"], 4194, "adj:sg:inst:m:pos"]		korba
-niestety	niestety	part					1				[["niestety"], 4130, "part"]		korba
-,	,	interp					1				[[","], 4130, "interp"]		korba
-.	.	interp					1				[["."], 4130, "interp"]		korba
-w	w	prep:loc:nwok					1				[["w"], 4130, "prep:loc:nwok"]		korba
-wstania	wstać	ger:sg:gen:n:perf:aff					1				[["wstać"], 4114, "ger:sg:gen:n:perf:aff"]		korba
-eś	być	aglt:sg:sec:imperf:wok					1				[["być"], 4130, "aglt:sg:sec:imperf:wok"]		korba
-(	(	interp					1				[["("], 4130, "interp"]		korba
-,	,	interp					1				[[","], 4130, "interp"]		korba
-jak	jak	adv:pos					1				[["jak"], 4194, "adv:pos"]		korba
-codziennego	codzienny	adj:sg:gen:m:pos					1				[["codzienny"], 4194, "adj:sg:gen:m:pos"]		korba
-podbicia	podbić	ger:sg:gen:n:perf:aff					1				[["podbić"], 4114, "ger:sg:gen:n:perf:aff"]		korba
-zaś	zaś	conj					1				[["zaś"], 4130, "conj"]		korba
-/	/	interp					1				[["/"], 4130, "interp"]		korba
-Pociej	Pociej	subst:sg:nom:m					1				[["Pociej"], 4194, "subst:sg:nom:m"]		korba
-Sprawiedliwie	sprawiedliwie	adv:pos					1				[["sprawiedliwie"], 4194, "adv:pos"]		korba
-chorowała	chorować	praet:sg:f:imperf					1				[["chorować"], 4130, "praet:sg:f:imperf"]		korba
-muszą	musieć	fin:pl:ter:imperf					1				[["musieć"], 4130, "fin:pl:ter:imperf"]		korba
-słowa	słowo	subst:pl:acc:n					1				[["słowo"], 4194, "subst:pl:acc:n"]		korba
-ci	ty	ppron12:sg:dat:sec:nakc					1				[["ty"], 4130, "ppron12:sg:dat:sec:nakc"]		korba
-,	,	interp					1				[[","], 4130, "interp"]		korba
-nic	nic	subst:sg:gen:n					1				[["nic"], 4194, "subst:sg:gen:n"]		korba
-Zł	złoty	brev:pun					1				[["złoty"], 4129, "brev:pun"]		korba
-obywatelskich	obywatelski	adj:pl:gen:f:pos					1				[["obywatelski"], 4194, "adj:pl:gen:f:pos"]		korba
-owę	ów	adjb:sg:acc:f:pos					1				[["ów"], 4130, "adjb:sg:acc:f:pos"]		korba
-Korzenie	korzeń	subst:pl:acc:m					1				[["korzeń"], 4194, "subst:pl:acc:m"]		korba
-wrzawa	wrzawa	subst:sg:nom:f					1				[["wrzawa"], 4194, "subst:sg:nom:f"]		korba
-przyściem	przyść	ger:sg:inst:n:perf:aff					1				[["przyść"], 4114, "ger:sg:inst:n:perf:aff"]		korba
-Panie	pan	subst:sg:voc:m					1				[["pan"], 4194, "subst:sg:voc:m"]		korba
-grzeszniku	grzesznik	subst:sg:voc:m					1				[["grzesznik"], 4194, "subst:sg:voc:m"]		korba
-które	który	adj:pl:acc:f:pos					1				[["który"], 4194, "adj:pl:acc:f:pos"]		korba
-kiedy	kiedy	adv					1				[["kiedy"], 4194, "adv"]		korba
-trzeba	trzeba	pred					1				[["trzeba"], 4130, "pred"]		korba
-i	i	conj					1				[["i"], 4130, "conj"]		korba
-głowę	głowa	subst:sg:acc:f					1				[["głowa"], 4194, "subst:sg:acc:f"]		korba
-.	.	interp					1				[["."], 4130, "interp"]		korba
-mnie	ja	ppron12:sg:gen:pri:akc					1				[["ja"], 4130, "ppron12:sg:gen:pri:akc"]		korba
-Mądrości	mądrość	subst:sg:gen:f					1				[["mądrość"], 4194, "subst:sg:gen:f"]		korba
-ginie	ginąć	fin:sg:ter:imperf					1				[["ginąć"], 4130, "fin:sg:ter:imperf"]		korba
-Serce	serce	subst:sg:acc:n					1				[["serce"], 4194, "subst:sg:acc:n"]		korba
-i	i	conj					1				[["i"], 4130, "conj"]		korba
-plemię	plemię	subst:sg:acc:n					1				[["plemię"], 4194, "subst:sg:acc:n"]		korba
-,	,	interp					1				[[","], 4130, "interp"]		korba
-Wojewoda	wojewoda	subst:sg:nom:m					1				[["wojewoda"], 4194, "subst:sg:nom:m"]		korba
-zawartą	zawrzeć	ppas:sg:inst:f:perf:aff:pos					1				[["zawrzeć"], 4114, "ppas:sg:inst:f:perf:aff:pos"]		korba
-także	także	part					1				[["także"], 4130, "part"]		korba
-.	.	interp					1				[["."], 4130, "interp"]		korba
-Ale	ale	conj					1				[["ale"], 4130, "conj"]		korba
-jego	on	ppron3:sg:gen:m:ter:akc:npraep					1				[["on"], 4130, "ppron3:sg:gen:m:ter:akc:npraep"]		korba
-.	.	interp					1				[["."], 4130, "interp"]		korba
-Głupie	głupi	adj:pl:nom:f:pos					1				[["głupi"], 4194, "adj:pl:nom:f:pos"]		korba
-Rosja	Rosja	subst:sg:nom:f					1				[["Rosja"], 4194, "subst:sg:nom:f"]		korba
-Koronnemu	koronny	adj:sg:dat:m:pos					1				[["koronny"], 4194, "adj:sg:dat:m:pos"]		korba
-Równego	równy	adj:sg:gen:m:pos					1				[["równy"], 4194, "adj:sg:gen:m:pos"]		korba
+form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	homonym	form_key	lemma_key	sources	source_file	source_table	source_row	source_field
+osobom	osoba	subst:pl:dat:f					1				[["osoba"], 4194, "subst:pl:dat:f"]			osobom	osoba	korba	korba_xml.zip	records	1097	orth
+choć	choć	comp					1				[["choć"], 4130, "comp"]			choć	choć	korba	korba_xml.zip	records	5742	orth
+praw	prawo	subst:pl:gen:n					1				[["prawo"], 4194, "subst:pl:gen:n"]			praw	prawo	korba	korba_xml.zip	records	8384	orth
+Rycerskiemi	rycerski	adj:pl:inst:m:pos					1				[["rycerski"], 4194, "adj:pl:inst:m:pos"]			rycerskiemi	rycerski	korba	korba_xml.zip	records	17974	orth
+puszkarzowi	puszkarz	subst:sg:dat:m					1				[["puszkarz"], 4194, "subst:sg:dat:m"]			puszkarzowi	puszkarz	korba	korba_xml.zip	records	25238	orth
+nie	nie	part					1				[["nie"], 4130, "part"]			nie	nie	korba	korba_xml.zip	records	30373	orth
+króla	król	subst:sg:gen:m					1				[["król"], 4194, "subst:sg:gen:m"]			króla	król	korba	korba_xml.zip	records	35747	orth
+rozpędzona	rozpędzić	ppas:sg:nom:f:perf:aff:pos					1				[["rozpędzić"], 4114, "ppas:sg:nom:f:perf:aff:pos"]			rozpędzona	rozpędzić	korba	korba_xml.zip	records	41767	orth
+mógł	móc	praet:sg:m:imperf:nagl					1				[["móc"], 4130, "praet:sg:m:imperf:nagl"]			mógł	móc	korba	korba_xml.zip	records	42414	orth
+to	to	part					1				[["to"], 4130, "part"]			to	to	korba	korba_xml.zip	records	42433	orth
+A	a	conj					1				[["a"], 4130, "conj"]			a	a	korba	korba_xml.zip	records	53832	orth
+/	/	interp					1				[["/"], 4130, "interp"]					korba	korba_xml.zip	records	60043	orth
+usłyszał	usłyszeć	praet:sg:m:perf					1				[["usłyszeć"], 4130, "praet:sg:m:perf"]			usłyszał	usłyszeć	korba	korba_xml.zip	records	63790	orth
+Błogosławieni	błogosławiony	subst:pl:nom:manim1					1				[["błogosławiony"], 4194, "subst:pl:nom:manim1"]			błogosławieni	błogosławiony	korba	korba_xml.zip	records	69598	orth
+Janową	janowy	adj:sg:inst:f:pos					1				[["janowy"], 4194, "adj:sg:inst:f:pos"]			janową	janowy	korba	korba_xml.zip	records	70001	orth
+na	na	prep:loc					1				[["na"], 4130, "prep:loc"]			na	na	korba	korba_xml.zip	records	70808	orth
+ochłodziwszy	ochłodzić	pant:perf					1				[["ochłodzić"], 4130, "pant:perf"]			ochłodziwszy	ochłodzić	korba	korba_xml.zip	records	72548	orth
+zaś	zaś	conj					1				[["zaś"], 4130, "conj"]			zaś	zaś	korba	korba_xml.zip	records	72782	orth
+którzy	który	adj:pl:nom:manim1:pos					1				[["który"], 4194, "adj:pl:nom:manim1:pos"]			którzy	który	korba	korba_xml.zip	records	78879	orth
+.	.	interp					1				[["."], 4130, "interp"]					korba	korba_xml.zip	records	87922	orth
+,	,	interp					1				[[","], 4130, "interp"]					korba	korba_xml.zip	records	95070	orth
+co	co	subst:sg:acc:n					1				[["co"], 4194, "subst:sg:acc:n"]			co	co	korba	korba_xml.zip	records	101471	orth
+to	ten	adj:sg:nom:n:pos					1				[["ten"], 4194, "adj:sg:nom:n:pos"]			to	ten	korba	korba_xml.zip	records	102828	orth
+ludzi	człowiek	subst:pl:gen:m					1				[["człowiek"], 4194, "subst:pl:gen:m"]			ludzi	człowiek	korba	korba_xml.zip	records	118303	orth
+li	li	part					1				[["li"], 4130, "part"]			li	li	korba	korba_xml.zip	records	155780	orth
+?	?	interp					1				[["?"], 4130, "interp"]					korba	korba_xml.zip	records	159736	orth
+.	.	interp					1				[["."], 4130, "interp"]					korba	korba_xml.zip	records	165980	orth
+a	a	conj					1				[["a"], 4130, "conj"]			a	a	korba	korba_xml.zip	records	173540	orth
+,	,	interp					1				[[","], 4130, "interp"]					korba	korba_xml.zip	records	183915	orth
+przez	przez	prep:acc:nwok					1				[["przez"], 4130, "prep:acc:nwok"]			przez	przez	korba	korba_xml.zip	records	201482	orth
+nie	nie	part					1				[["nie"], 4130, "part"]			nie	nie	korba	korba_xml.zip	records	213931	orth
+silnych	silny	adj:pl:gen:m:pos					1				[["silny"], 4194, "adj:pl:gen:m:pos"]			silnych	silny	korba	korba_xml.zip	records	214606	orth
+być	być	inf:imperf					1				[["być"], 4130, "inf:imperf"]			być	być	korba	korba_xml.zip	records	218267	orth
+.	.	interp					1				[["."], 4130, "interp"]					korba	korba_xml.zip	records	231967	orth
+jednak	jednak	conj					1				[["jednak"], 4130, "conj"]			jednak	jednak	korba	korba_xml.zip	records	234517	orth
+władzy	władza	subst:sg:gen:f					1				[["władza"], 4194, "subst:sg:gen:f"]			władzy	władza	korba	korba_xml.zip	records	235523	orth
+i	i	conj					1				[["i"], 4130, "conj"]			i	i	korba	korba_xml.zip	records	237729	orth
+)	)	interp					1				[[")"], 4130, "interp"]					korba	korba_xml.zip	records	239687	orth
+ci	ten	adj:pl:nom:manim1:pos					1				[["ten"], 4194, "adj:pl:nom:manim1:pos"]			ci	ten	korba	korba_xml.zip	records	250659	orth
+niego	on	ppron3:sg:gen:m:ter:akc:praep					1				[["on"], 4130, "ppron3:sg:gen:m:ter:akc:praep"]			niego	on	korba	korba_xml.zip	records	255173	orth
+będzie	być	fut:sg:ter:imperf					1				[["być"], 4130, "fut:sg:ter:imperf"]			będzie	być	korba	korba_xml.zip	records	267563	orth
+,	,	interp					1				[[","], 4130, "interp"]					korba	korba_xml.zip	records	272993	orth
+Tatarzyn	Tatarzyn	subst:sg:nom:m					1				[["Tatarzyn"], 4194, "subst:sg:nom:m"]			tatarzyn	tatarzyn	korba	korba_xml.zip	records	278201	orth
+przenosząc	przenosić	pcon:imperf					1				[["przenosić"], 4130, "pcon:imperf"]			przenosząc	przenosić	korba	korba_xml.zip	records	282724	orth
+które	który	adj:pl:nom:n:pos					1				[["który"], 4194, "adj:pl:nom:n:pos"]			które	który	korba	korba_xml.zip	records	294889	orth
+za	za	prep:inst					1				[["za"], 4130, "prep:inst"]			za	za	korba	korba_xml.zip	records	305778	orth
+dbając	dbać	pcon:imperf					1				[["dbać"], 4130, "pcon:imperf"]			dbając	dbać	korba	korba_xml.zip	records	312398	orth
+natłucz	natłuc	impt:sg:sec:perf					1				[["natłuc"], 4130, "impt:sg:sec:perf"]			natłucz	natłuc	korba	korba_xml.zip	records	315879	orth
+chwały	chwała	subst:sg:gen:f					1				[["chwała"], 4194, "subst:sg:gen:f"]			chwały	chwała	korba	korba_xml.zip	records	322547	orth
+miecza	miecz	subst:sg:gen:m					1				[["miecz"], 4194, "subst:sg:gen:m"]			miecza	miecz	korba	korba_xml.zip	records	324423	orth
+i	i	conj					1				[["i"], 4130, "conj"]			i	i	korba	korba_xml.zip	records	341212	orth
+nie	nie	conj					1				[["nie"], 4130, "conj"]			nie	nie	korba	korba_xml.zip	records	341228	orth
+się	się	part					1				[["się"], 4130, "part"]			się	się	korba	korba_xml.zip	records	347390	orth
+zamilczeć	zamilczeć	inf:perf					1				[["zamilczeć"], 4130, "inf:perf"]			zamilczeć	zamilczeć	korba	korba_xml.zip	records	352387	orth
+przyszli	przyjść	praet:pl:manim1:perf					1				[["przyjść"], 4130, "praet:pl:manim1:perf"]			przyszli	przyjść	korba	korba_xml.zip	records	353972	orth
+/	/	interp					1				[["/"], 4130, "interp"]					korba	korba_xml.zip	records	354086	orth
+uroda	uroda	subst:sg:nom:f					1				[["uroda"], 4194, "subst:sg:nom:f"]			uroda	uroda	korba	korba_xml.zip	records	361243	orth
+sobie	siebie	siebie:dat					1				[["siebie"], 4130, "siebie:dat"]			sobie	siebie	korba	korba_xml.zip	records	362388	orth
+rzuca	rzucać	fin:sg:ter:imperf					1				[["rzucać"], 4130, "fin:sg:ter:imperf"]			rzuca	rzucać	korba	korba_xml.zip	records	363322	orth
+Jachali	jachać	praet:pl:manim1:imperf					1				[["jachać"], 4130, "praet:pl:manim1:imperf"]			jachali	jachać	korba	korba_xml.zip	records	364116	orth
+za	za	prep:inst					1				[["za"], 4130, "prep:inst"]			za	za	korba	korba_xml.zip	records	370074	orth
+/	/	interp					1				[["/"], 4130, "interp"]					korba	korba_xml.zip	records	385079	orth
+lub	lub	conj					1				[["lub"], 4130, "conj"]			lub	lub	korba	korba_xml.zip	records	399933	orth
+ty	ty	ppron12:sg:nom:sec					1				[["ty"], 4130, "ppron12:sg:nom:sec"]			ty	ty	korba	korba_xml.zip	records	406856	orth
+sposobności	sposobność	subst:sg:gen:f					1				[["sposobność"], 4194, "subst:sg:gen:f"]			sposobności	sposobność	korba	korba_xml.zip	records	409829	orth
+złotych	złoty	subst:pl:loc:m					1				[["złoty"], 4194, "subst:pl:loc:m"]			złotych	złoty	korba	korba_xml.zip	records	430590	orth
+,	,	interp					1				[[","], 4130, "interp"]					korba	korba_xml.zip	records	430898	orth
+której	który	adj:sg:gen:f:pos					1				[["który"], 4194, "adj:sg:gen:f:pos"]			której	który	korba	korba_xml.zip	records	449483	orth
+U	u	prep:gen					1				[["u"], 4130, "prep:gen"]			u	u	korba	korba_xml.zip	records	462179	orth
+tedy	tedy	conj					1				[["tedy"], 4130, "conj"]			tedy	tedy	korba	korba_xml.zip	records	476064	orth
+święta	święty	adj:sg:nom:f:pos					1				[["święty"], 4194, "adj:sg:nom:f:pos"]			święta	święty	korba	korba_xml.zip	records	490440	orth
+porządek	porządek	subst:sg:acc:m					1				[["porządek"], 4194, "subst:sg:acc:m"]			porządek	porządek	korba	korba_xml.zip	records	504117	orth
+do	do	prep:gen					1				[["do"], 4130, "prep:gen"]			do	do	korba	korba_xml.zip	records	507923	orth
+dobrze	dobrze	adv:pos					1				[["dobrze"], 4194, "adv:pos"]			dobrze	dobrze	korba	korba_xml.zip	records	508361	orth
+odpędzili	odpędzić	praet:pl:manim1:perf					1				[["odpędzić"], 4130, "praet:pl:manim1:perf"]			odpędzili	odpędzić	korba	korba_xml.zip	records	538857	orth
+piwa	piwo	subst:sg:gen:n					1				[["piwo"], 4194, "subst:sg:gen:n"]			piwa	piwo	korba	korba_xml.zip	records	543378	orth
+ten	ten	adj:sg:acc:m:pos					1				[["ten"], 4194, "adj:sg:acc:m:pos"]			ten	ten	korba	korba_xml.zip	records	545413	orth
+Steca	Stec	subst:sg:acc:manim2					1				[["Stec"], 4194, "subst:sg:acc:manim2"]			steca	stec	korba	korba_xml.zip	records	555349	orth
+swoim	swój	adj:sg:inst:m:pos					1				[["swój"], 4194, "adj:sg:inst:m:pos"]			swoim	swój	korba	korba_xml.zip	records	557308	orth
+2	2	dig					1				[["2"], 4130, "dig"]					korba	korba_xml.zip	records	564282	orth
+Matys	Matys	subst:sg:nom:m					1				[["Matys"], 4194, "subst:sg:nom:m"]			matys	matys	korba	korba_xml.zip	records	564482	orth
+łaskę	łaska	subst:sg:acc:f					1				[["łaska"], 4194, "subst:sg:acc:f"]			łaskę	łaska	korba	korba_xml.zip	records	576587	orth
+będę	być	fut:sg:pri:imperf					1				[["być"], 4130, "fut:sg:pri:imperf"]			będę	być	korba	korba_xml.zip	records	578607	orth
+i	i	conj					1				[["i"], 4130, "conj"]			i	i	korba	korba_xml.zip	records	579596	orth
+bywały	bywać	praet:pl:m:imperf					1				[["bywać"], 4130, "praet:pl:m:imperf"]			bywały	bywać	korba	korba_xml.zip	records	580520	orth
+i	i	conj					1				[["i"], 4130, "conj"]			i	i	korba	korba_xml.zip	records	588986	orth
+tak	tak	conj					1				[["tak"], 4130, "conj"]			tak	tak	korba	korba_xml.zip	records	589200	orth
+po	po	prep:loc					1				[["po"], 4130, "prep:loc"]			po	po	korba	korba_xml.zip	records	602427	orth
+pokażesz	pokazać	fin:sg:sec:perf					1				[["pokazać"], 4130, "fin:sg:sec:perf"]			pokażesz	pokazać	korba	korba_xml.zip	records	619137	orth
+dokąd	dokąd	adv					1				[["dokąd"], 4194, "adv"]			dokąd	dokąd	korba	korba_xml.zip	records	620118	orth
+,	,	interp					1				[[","], 4130, "interp"]					korba	korba_xml.zip	records	640624	orth
+,	,	interp					1				[[","], 4130, "interp"]					korba	korba_xml.zip	records	645496	orth
+która	który	adj:sg:nom:f:pos					1				[["który"], 4194, "adj:sg:nom:f:pos"]			która	który	korba	korba_xml.zip	records	655321	orth
+śmy	być	aglt:pl:pri:imperf:nwok					1				[["być"], 4130, "aglt:pl:pri:imperf:nwok"]			śmy	być	korba	korba_xml.zip	records	657117	orth
+się	się	part					1				[["się"], 4130, "part"]			się	się	korba	korba_xml.zip	records	667603	orth
+pogranicznych	pograniczny	adj:pl:gen:n:pos					1				[["pograniczny"], 4194, "adj:pl:gen:n:pos"]			pogranicznych	pograniczny	korba	korba_xml.zip	records	668649	orth
+pułk	pułk	subst:sg:acc:m					1				[["pułk"], 4194, "subst:sg:acc:m"]			pułk	pułk	korba	korba_xml.zip	records	671691	orth
+pod	pod	prep:acc:nwok					1				[["pod"], 4130, "prep:acc:nwok"]			pod	pod	korba	korba_xml.zip	records	679741	orth
+że	że	comp					1				[["że"], 4130, "comp"]			że	że	korba	korba_xml.zip	records	680425	orth
+.	.	interp					1				[["."], 4130, "interp"]					korba	korba_xml.zip	records	683579	orth
+Posła	poseł	subst:sg:acc:manim2					1				[["poseł"], 4194, "subst:sg:acc:manim2"]			posła	poseł	korba	korba_xml.zip	records	695204	orth
+ów	ów	adjb:sg:nom:m:pos					1				[["ów"], 4130, "adjb:sg:nom:m:pos"]			ów	ów	korba	korba_xml.zip	records	696340	orth
+pewnie	pewnie	adv:pos					1				[["pewnie"], 4194, "adv:pos"]			pewnie	pewnie	korba	korba_xml.zip	records	698316	orth
+i	i	conj					1				[["i"], 4130, "conj"]			i	i	korba	korba_xml.zip	records	700685	orth
+saską	saski	adj:sg:acc:f:pos					1				[["saski"], 4194, "adj:sg:acc:f:pos"]			saską	saski	korba	korba_xml.zip	records	701696	orth
+.	.	interp					1				[["."], 4130, "interp"]					korba	korba_xml.zip	records	715440	orth
+Jak	jak	adv					1				[["jak"], 4194, "adv"]			jak	jak	korba	korba_xml.zip	records	718407	orth
+Moskiewskich	moskiewski	adj:pl:loc:f:pos					1				[["moskiewski"], 4194, "adj:pl:loc:f:pos"]			moskiewskich	moskiewski	korba	korba_xml.zip	records	726988	orth
+Dadzą	dać	fin:pl:ter:perf					1				[["dać"], 4130, "fin:pl:ter:perf"]			dadzą	dać	korba	korba_xml.zip	records	727510	orth
+:		interp					1				[[""], 4130, "interp"]					korba	korba_xml.zip	records	738366	orth
+ukoronowanego	ukoronować	ppas:sg:gen:m:perf:aff:pos					1				[["ukoronować"], 4114, "ppas:sg:gen:m:perf:aff:pos"]			ukoronowanego	ukoronować	korba	korba_xml.zip	records	746975	orth
+.	.	interp					1				[["."], 4130, "interp"]					korba	korba_xml.zip	records	760566	orth
+prorok	prorok	subst:sg:nom:m					1				[["prorok"], 4194, "subst:sg:nom:m"]			prorok	prorok	korba	korba_xml.zip	records	761147	orth
+”	”	interp					1				[["”"], 4130, "interp"]					korba	korba_xml.zip	records	761661	orth
+tamten	tamten	subst:sg:nom:m					1				[["tamten"], 4194, "subst:sg:nom:m"]			tamten	tamten	korba	korba_xml.zip	records	762072	orth
+Największa	duży	adj:sg:nom:f:sup					1				[["duży"], 4194, "adj:sg:nom:f:sup"]			największa	duży	korba	korba_xml.zip	records	768594	orth
+ksiądz	ksiądz	subst:sg:nom:m					1				[["ksiądz"], 4194, "subst:sg:nom:m"]			ksiądz	ksiądz	korba	korba_xml.zip	records	792917	orth
+zasłuży	zasłużyć	fin:sg:ter:perf					1				[["zasłużyć"], 4130, "fin:sg:ter:perf"]			zasłuży	zasłużyć	korba	korba_xml.zip	records	797018	orth
+że	że	comp					1				[["że"], 4130, "comp"]			że	że	korba	korba_xml.zip	records	805847	orth
+o	o	prep:loc					1				[["o"], 4130, "prep:loc"]			o	o	korba	korba_xml.zip	records	808586	orth
+przystąpili	przystąpić	praet:pl:manim1:perf					1				[["przystąpić"], 4130, "praet:pl:manim1:perf"]			przystąpili	przystąpić	korba	korba_xml.zip	records	814066	orth
+.	.	interp					1				[["."], 4130, "interp"]					korba	korba_xml.zip	records	820846	orth
+Zieloną	Zielona	subst:sg:acc:f					1				[["Zielona"], 4194, "subst:sg:acc:f"]			zieloną	zielona	korba	korba_xml.zip	records	824113	orth
+rany	rana	subst:pl:acc:f					1				[["rana"], 4194, "subst:pl:acc:f"]			rany	rana	korba	korba_xml.zip	records	824322	orth
+twórcy	twórca	subst:sg:gen:m					1				[["twórca"], 4194, "subst:sg:gen:m"]			twórcy	twórca	korba	korba_xml.zip	records	824638	orth
+jęczeniem	jęczeć	ger:sg:inst:n:imperf:aff					1				[["jęczeć"], 4114, "ger:sg:inst:n:imperf:aff"]			jęczeniem	jęczeć	korba	korba_xml.zip	records	830266	orth
+;	;	interp					1				[[";"], 4130, "interp"]					korba	korba_xml.zip	records	867598	orth
+doznał	doznać	praet:sg:m:perf					1				[["doznać"], 4130, "praet:sg:m:perf"]			doznał	doznać	korba	korba_xml.zip	records	870765	orth
+sejmiki	sejmik	subst:pl:nom:m					1				[["sejmik"], 4194, "subst:pl:nom:m"]			sejmiki	sejmik	korba	korba_xml.zip	records	879218	orth
+tam	tam	adv					1				[["tam"], 4194, "adv"]			tam	tam	korba	korba_xml.zip	records	880072	orth
+relacją	relacja	subst:sg:acc:f					1				[["relacja"], 4194, "subst:sg:acc:f"]			relacją	relacja	korba	korba_xml.zip	records	892578	orth
+muszą	musieć	fin:pl:ter:imperf					1				[["musieć"], 4130, "fin:pl:ter:imperf"]			muszą	musieć	korba	korba_xml.zip	records	899573	orth
+Niebo	niebo	subst:sg:acc:n					1				[["niebo"], 4194, "subst:sg:acc:n"]			niebo	niebo	korba	korba_xml.zip	records	908954	orth
+tedy	tedy	conj					1				[["tedy"], 4130, "conj"]			tedy	tedy	korba	korba_xml.zip	records	914047	orth
+za	za	prep:inst					1				[["za"], 4130, "prep:inst"]			za	za	korba	korba_xml.zip	records	916644	orth
+dzieje	dziać	fin:sg:ter:imperf					1				[["dziać"], 4130, "fin:sg:ter:imperf"]			dzieje	dziać	korba	korba_xml.zip	records	928075	orth
+weszły	wejść	praet:pl:f:perf					1				[["wejść"], 4130, "praet:pl:f:perf"]			weszły	wejść	korba	korba_xml.zip	records	947826	orth
+/	/	interp					1				[["/"], 4130, "interp"]					korba	korba_xml.zip	records	948792	orth
+świętej	święty	adj:sg:gen:f:pos					1				[["święty"], 4194, "adj:sg:gen:f:pos"]			świętej	święty	korba	korba_xml.zip	records	955373	orth
+/	/	interp					1				[["/"], 4130, "interp"]					korba	korba_xml.zip	records	956620	orth
+po	po	prep:loc					1				[["po"], 4130, "prep:loc"]			po	po	korba	korba_xml.zip	records	973006	orth
+sześci	sześć	num:pl:loc:f					1				[["sześć"], 4130, "num:pl:loc:f"]			sześci	sześć	korba	korba_xml.zip	records	973930	orth
+niesłychanym	niesłychany	adj:sg:inst:m:pos					1				[["niesłychany"], 4194, "adj:sg:inst:m:pos"]			niesłychanym	niesłychany	korba	korba_xml.zip	records	979993	orth
+nie	nie	part					1				[["nie"], 4130, "part"]			nie	nie	korba	korba_xml.zip	records	980842	orth
+wkoło	wkoło	adv					1				[["wkoło"], 4194, "adv"]			wkoło	wkoło	korba	korba_xml.zip	records	983388	orth
+się	się	part					1				[["się"], 4130, "part"]			się	się	korba	korba_xml.zip	records	985678	orth
+i	i	part					1				[["i"], 4130, "part"]			i	i	korba	korba_xml.zip	records	991427	orth
+są	być	fin:pl:ter:imperf					1				[["być"], 4130, "fin:pl:ter:imperf"]			są	być	korba	korba_xml.zip	records	1015776	orth
+robotę	robota	subst:sg:acc:f					1				[["robota"], 4194, "subst:sg:acc:f"]			robotę	robota	korba	korba_xml.zip	records	1017921	orth
+po	po	prep:loc					1				[["po"], 4130, "prep:loc"]			po	po	korba	korba_xml.zip	records	1024254	orth
+Z	z	prep:gen:nwok					1				[["z"], 4130, "prep:gen:nwok"]			z	z	korba	korba_xml.zip	records	1041785	orth
+te	ten	adj:sg:nom:n:pos					1				[["ten"], 4194, "adj:sg:nom:n:pos"]			te	ten	korba	korba_xml.zip	records	1048397	orth
+,	,	interp					1				[[","], 4130, "interp"]					korba	korba_xml.zip	records	1062221	orth
+jako	jako	adv					1				[["jako"], 4194, "adv"]			jako	jako	korba	korba_xml.zip	records	1064689	orth
+w	w	prep:loc:nwok					1				[["w"], 4130, "prep:loc:nwok"]			w	w	korba	korba_xml.zip	records	1068567	orth
+MA	MA	brev:npun					1				[["MA"], 4129, "brev:npun"]			ma	ma	korba	korba_xml.zip	records	1100043	orth
+,	,	interp					1				[[","], 4130, "interp"]					korba	korba_xml.zip	records	1100139	orth
+.	.	interp					1				[["."], 4130, "interp"]					korba	korba_xml.zip	records	1116073	orth
+37	37	dig					1				[["37"], 4130, "dig"]					korba	korba_xml.zip	records	1123608	orth
+,	,	interp					1				[[","], 4130, "interp"]					korba	korba_xml.zip	records	1126267	orth
+i	i	conj					1				[["i"], 4130, "conj"]			i	i	korba	korba_xml.zip	records	1130225	orth
+.	.	interp					1				[["."], 4130, "interp"]					korba	korba_xml.zip	records	1135652	orth
+należało	należeć	praet:sg:n:imperf					1				[["należeć"], 4130, "praet:sg:n:imperf"]			należało	należeć	korba	korba_xml.zip	records	1135737	orth
+.	.	interp					1				[["."], 4130, "interp"]					korba	korba_xml.zip	records	1138817	orth
+czytany	czytać	ppas:sg:nom:m:imperf:aff:pos					1				[["czytać"], 4114, "ppas:sg:nom:m:imperf:aff:pos"]			czytany	czytać	korba	korba_xml.zip	records	1139945	orth
+będą	być	fut:pl:ter:imperf					1				[["być"], 4130, "fut:pl:ter:imperf"]			będą	być	korba	korba_xml.zip	records	1145601	orth
+się	się	part					1				[["się"], 4130, "part"]			się	się	korba	korba_xml.zip	records	1145646	orth
+miłosierdzie	miłosierdzie	subst:sg:nom:n					1				[["miłosierdzie"], 4194, "subst:sg:nom:n"]			miłosierdzie	miłosierdzie	korba	korba_xml.zip	records	1152820	orth
+dowcip	dowcip	subst:sg:nom:m					1				[["dowcip"], 4194, "subst:sg:nom:m"]			dowcip	dowcip	korba	korba_xml.zip	records	1157992	orth
+które	który	adj:sg:nom:n:pos					1				[["który"], 4194, "adj:sg:nom:n:pos"]			które	który	korba	korba_xml.zip	records	1167743	orth
+Dajcie	dać	impt:pl:sec:perf					1				[["dać"], 4130, "impt:pl:sec:perf"]			dajcie	dać	korba	korba_xml.zip	records	1173218	orth
+Jakże	jakże	adv					1				[["jakże"], 4194, "adv"]			jakże	jakże	korba	korba_xml.zip	records	1173248	orth
+dawaj	dawać	impt:sg:sec:imperf					1				[["dawać"], 4130, "impt:sg:sec:imperf"]			dawaj	dawać	korba	korba_xml.zip	records	1180839	orth
+,	,	interp					1				[[","], 4130, "interp"]					korba	korba_xml.zip	records	1207226	orth
+:		interp					1				[[""], 4130, "interp"]					korba	korba_xml.zip	records	1209028	orth
+już	już	part					1				[["już"], 4130, "part"]			już	już	korba	korba_xml.zip	records	1221607	orth
+go	on	ppron3:sg:acc:m:ter:nakc:npraep					1				[["on"], 4130, "ppron3:sg:acc:m:ter:nakc:npraep"]			go	on	korba	korba_xml.zip	records	1222475	orth
+wdzięczności	wdzięczność	subst:sg:gen:f					1				[["wdzięczność"], 4194, "subst:sg:gen:f"]			wdzięczności	wdzięczność	korba	korba_xml.zip	records	1268916	orth
+się	się	part					1				[["się"], 4130, "part"]			się	się	korba	korba_xml.zip	records	1275861	orth
+zniszczone	zniszczyć	ppas:pl:nom:n:perf:aff:pos					1				[["zniszczyć"], 4114, "ppas:pl:nom:n:perf:aff:pos"]			zniszczone	zniszczyć	korba	korba_xml.zip	records	1286586	orth
+Artylerzystów	artylerzysta	subst:pl:gen:m					1				[["artylerzysta"], 4194, "subst:pl:gen:m"]			artylerzystów	artylerzysta	korba	korba_xml.zip	records	1287273	orth
+Mostu	most	subst:sg:gen:m					1				[["most"], 4194, "subst:sg:gen:m"]			mostu	most	korba	korba_xml.zip	records	1288900	orth
+Zamek	zamek	subst:sg:acc:m					1				[["zamek"], 4194, "subst:sg:acc:m"]			zamek	zamek	korba	korba_xml.zip	records	1292907	orth
+dawać	dawać	inf:imperf					1				[["dawać"], 4130, "inf:imperf"]			dawać	dawać	korba	korba_xml.zip	records	1296243	orth
+nadworny	nadworny	adj:sg:nom:m:pos					1				[["nadworny"], 4194, "adj:sg:nom:m:pos"]			nadworny	nadworny	korba	korba_xml.zip	records	1297522	orth
+,	,	interp					1				[[","], 4130, "interp"]					korba	korba_xml.zip	records	1311726	orth
+Imię	imię	subst:sg:acc:n					1				[["imię"], 4194, "subst:sg:acc:n"]			imię	imię	korba	korba_xml.zip	records	1314183	orth
+się	się	part					1				[["się"], 4130, "part"]			się	się	korba	korba_xml.zip	records	1329723	orth
+jęła	jąć	praet:sg:f:perf					1				[["jąć"], 4130, "praet:sg:f:perf"]			jęła	jąć	korba	korba_xml.zip	records	1331230	orth
+cud	cud	subst:sg:acc:m					1				[["cud"], 4194, "subst:sg:acc:m"]			cud	cud	korba	korba_xml.zip	records	1361940	orth
+go	on	ppron3:sg:acc:m:ter:nakc:npraep					1				[["on"], 4130, "ppron3:sg:acc:m:ter:nakc:npraep"]			go	on	korba	korba_xml.zip	records	1364099	orth
+Młodzież	młodzież	subst:sg:nom:f					1				[["młodzież"], 4194, "subst:sg:nom:f"]			młodzież	młodzież	korba	korba_xml.zip	records	1365257	orth
+chorym	chory	subst:pl:dat:m					1				[["chory"], 4194, "subst:pl:dat:m"]			chorym	chory	korba	korba_xml.zip	records	1370820	orth
+wszystkim	wszystko	subst:sg:loc:n					1				[["wszystko"], 4194, "subst:sg:loc:n"]			wszystkim	wszystko	korba	korba_xml.zip	records	1379769	orth
+będą	być	fut:pl:ter:imperf					1				[["być"], 4130, "fut:pl:ter:imperf"]			będą	być	korba	korba_xml.zip	records	1395299	orth
+A	a	conj					1				[["a"], 4130, "conj"]			a	a	korba	korba_xml.zip	records	1402224	orth
+że	ż	part:wok					1				[["ż"], 4130, "part:wok"]			że	ż	korba	korba_xml.zip	records	1407122	orth
+tentując	tentować	pcon:imperf					1				[["tentować"], 4130, "pcon:imperf"]			tentując	tentować	korba	korba_xml.zip	records	1416925	orth
+że	że	comp					1				[["że"], 4130, "comp"]			że	że	korba	korba_xml.zip	records	1418090	orth
+przy	przy	prep:loc					1				[["przy"], 4130, "prep:loc"]			przy	przy	korba	korba_xml.zip	records	1422857	orth
+Punkta	punkt	subst:pl:nom:m					1				[["punkt"], 4194, "subst:pl:nom:m"]			punkta	punkt	korba	korba_xml.zip	records	1424167	orth
+zagrodzie	zagroda	subst:sg:loc:f					1				[["zagroda"], 4194, "subst:sg:loc:f"]			zagrodzie	zagroda	korba	korba_xml.zip	records	1427866	orth
+i	i	conj					1				[["i"], 4130, "conj"]			i	i	korba	korba_xml.zip	records	1432154	orth
+z	z	prep:inst:nwok					1				[["z"], 4130, "prep:inst:nwok"]			z	z	korba	korba_xml.zip	records	1439806	orth
+sprawił	sprawić	praet:sg:m:perf					1				[["sprawić"], 4130, "praet:sg:m:perf"]			sprawił	sprawić	korba	korba_xml.zip	records	1441653	orth
+Pana	pan	subst:sg:gen:m					1				[["pan"], 4194, "subst:sg:gen:m"]			pana	pan	korba	korba_xml.zip	records	1443109	orth
+prawie	prawie	part					1				[["prawie"], 4130, "part"]			prawie	prawie	korba	korba_xml.zip	records	1450599	orth
+tych	ten	adj:pl:gen:n:pos					1				[["ten"], 4194, "adj:pl:gen:n:pos"]			tych	ten	korba	korba_xml.zip	records	1453073	orth
+niemniej	niemało	adv:com					1				[["niemało"], 4194, "adv:com"]			niemniej	niemało	korba	korba_xml.zip	records	1464087	orth
+.	.	interp					1				[["."], 4130, "interp"]					korba	korba_xml.zip	records	1469384	orth
+gwałt	gwałt	subst:sg:nom:m					1				[["gwałt"], 4194, "subst:sg:nom:m"]			gwałt	gwałt	korba	korba_xml.zip	records	1483330	orth
+honorem	honor	subst:sg:inst:m					1				[["honor"], 4194, "subst:sg:inst:m"]			honorem	honor	korba	korba_xml.zip	records	1497061	orth
+swym	swój	adj:sg:inst:m:pos					1				[["swój"], 4194, "adj:sg:inst:m:pos"]			swym	swój	korba	korba_xml.zip	records	1502037	orth
+niestety	niestety	part					1				[["niestety"], 4130, "part"]			niestety	niestety	korba	korba_xml.zip	records	1503370	orth
+,	,	interp					1				[[","], 4130, "interp"]					korba	korba_xml.zip	records	1511779	orth
+.	.	interp					1				[["."], 4130, "interp"]					korba	korba_xml.zip	records	1516430	orth
+w	w	prep:loc:nwok					1				[["w"], 4130, "prep:loc:nwok"]			w	w	korba	korba_xml.zip	records	1517524	orth
+wstania	wstać	ger:sg:gen:n:perf:aff					1				[["wstać"], 4114, "ger:sg:gen:n:perf:aff"]			wstania	wstać	korba	korba_xml.zip	records	1522946	orth
+eś	być	aglt:sg:sec:imperf:wok					1				[["być"], 4130, "aglt:sg:sec:imperf:wok"]			eś	być	korba	korba_xml.zip	records	1527476	orth
+(	(	interp					1				[["("], 4130, "interp"]					korba	korba_xml.zip	records	1530156	orth
+,	,	interp					1				[[","], 4130, "interp"]					korba	korba_xml.zip	records	1530690	orth
+jak	jak	adv:pos					1				[["jak"], 4194, "adv:pos"]			jak	jak	korba	korba_xml.zip	records	1537463	orth
+codziennego	codzienny	adj:sg:gen:m:pos					1				[["codzienny"], 4194, "adj:sg:gen:m:pos"]			codziennego	codzienny	korba	korba_xml.zip	records	1553408	orth
+podbicia	podbić	ger:sg:gen:n:perf:aff					1				[["podbić"], 4114, "ger:sg:gen:n:perf:aff"]			podbicia	podbić	korba	korba_xml.zip	records	1555008	orth
+zaś	zaś	conj					1				[["zaś"], 4130, "conj"]			zaś	zaś	korba	korba_xml.zip	records	1555082	orth
+/	/	interp					1				[["/"], 4130, "interp"]					korba	korba_xml.zip	records	1555679	orth
+Pociej	Pociej	subst:sg:nom:m					1				[["Pociej"], 4194, "subst:sg:nom:m"]			pociej	pociej	korba	korba_xml.zip	records	1556992	orth
+Sprawiedliwie	sprawiedliwie	adv:pos					1				[["sprawiedliwie"], 4194, "adv:pos"]			sprawiedliwie	sprawiedliwie	korba	korba_xml.zip	records	1573952	orth
+chorowała	chorować	praet:sg:f:imperf					1				[["chorować"], 4130, "praet:sg:f:imperf"]			chorowała	chorować	korba	korba_xml.zip	records	1577403	orth
+muszą	musieć	fin:pl:ter:imperf					1				[["musieć"], 4130, "fin:pl:ter:imperf"]			muszą	musieć	korba	korba_xml.zip	records	1580847	orth
+słowa	słowo	subst:pl:acc:n					1				[["słowo"], 4194, "subst:pl:acc:n"]			słowa	słowo	korba	korba_xml.zip	records	1584799	orth
+ci	ty	ppron12:sg:dat:sec:nakc					1				[["ty"], 4130, "ppron12:sg:dat:sec:nakc"]			ci	ty	korba	korba_xml.zip	records	1588975	orth
+,	,	interp					1				[[","], 4130, "interp"]					korba	korba_xml.zip	records	1592373	orth
+nic	nic	subst:sg:gen:n					1				[["nic"], 4194, "subst:sg:gen:n"]			nic	nic	korba	korba_xml.zip	records	1613673	orth
+Zł	złoty	brev:pun					1				[["złoty"], 4129, "brev:pun"]			zł	złoty	korba	korba_xml.zip	records	1616043	orth
+obywatelskich	obywatelski	adj:pl:gen:f:pos					1				[["obywatelski"], 4194, "adj:pl:gen:f:pos"]			obywatelskich	obywatelski	korba	korba_xml.zip	records	1641897	orth
+owę	ów	adjb:sg:acc:f:pos					1				[["ów"], 4130, "adjb:sg:acc:f:pos"]			owę	ów	korba	korba_xml.zip	records	1642389	orth
+Korzenie	korzeń	subst:pl:acc:m					1				[["korzeń"], 4194, "subst:pl:acc:m"]			korzenie	korzeń	korba	korba_xml.zip	records	1661711	orth
+wrzawa	wrzawa	subst:sg:nom:f					1				[["wrzawa"], 4194, "subst:sg:nom:f"]			wrzawa	wrzawa	korba	korba_xml.zip	records	1663494	orth
+przyściem	przyść	ger:sg:inst:n:perf:aff					1				[["przyść"], 4114, "ger:sg:inst:n:perf:aff"]			przyściem	przyść	korba	korba_xml.zip	records	1665170	orth
+Panie	pan	subst:sg:voc:m					1				[["pan"], 4194, "subst:sg:voc:m"]			panie	pan	korba	korba_xml.zip	records	1667510	orth
+grzeszniku	grzesznik	subst:sg:voc:m					1				[["grzesznik"], 4194, "subst:sg:voc:m"]			grzeszniku	grzesznik	korba	korba_xml.zip	records	1676840	orth
+które	który	adj:pl:acc:f:pos					1				[["który"], 4194, "adj:pl:acc:f:pos"]			które	który	korba	korba_xml.zip	records	1680553	orth
+kiedy	kiedy	adv					1				[["kiedy"], 4194, "adv"]			kiedy	kiedy	korba	korba_xml.zip	records	1683683	orth
+trzeba	trzeba	pred					1				[["trzeba"], 4130, "pred"]			trzeba	trzeba	korba	korba_xml.zip	records	1699974	orth
+i	i	conj					1				[["i"], 4130, "conj"]			i	i	korba	korba_xml.zip	records	1706879	orth
+głowę	głowa	subst:sg:acc:f					1				[["głowa"], 4194, "subst:sg:acc:f"]			głowę	głowa	korba	korba_xml.zip	records	1711668	orth
+.	.	interp					1				[["."], 4130, "interp"]					korba	korba_xml.zip	records	1712725	orth
+mnie	ja	ppron12:sg:gen:pri:akc					1				[["ja"], 4130, "ppron12:sg:gen:pri:akc"]			mnie	ja	korba	korba_xml.zip	records	1716039	orth
+Mądrości	mądrość	subst:sg:gen:f					1				[["mądrość"], 4194, "subst:sg:gen:f"]			mądrości	mądrość	korba	korba_xml.zip	records	1716637	orth
+ginie	ginąć	fin:sg:ter:imperf					1				[["ginąć"], 4130, "fin:sg:ter:imperf"]			ginie	ginąć	korba	korba_xml.zip	records	1724685	orth
+Serce	serce	subst:sg:acc:n					1				[["serce"], 4194, "subst:sg:acc:n"]			serce	serce	korba	korba_xml.zip	records	1732060	orth
+i	i	conj					1				[["i"], 4130, "conj"]			i	i	korba	korba_xml.zip	records	1732552	orth
+plemię	plemię	subst:sg:acc:n					1				[["plemię"], 4194, "subst:sg:acc:n"]			plemię	plemię	korba	korba_xml.zip	records	1743129	orth
+,	,	interp					1				[[","], 4130, "interp"]					korba	korba_xml.zip	records	1757052	orth
+Wojewoda	wojewoda	subst:sg:nom:m					1				[["wojewoda"], 4194, "subst:sg:nom:m"]			wojewoda	wojewoda	korba	korba_xml.zip	records	1774230	orth
+zawartą	zawrzeć	ppas:sg:inst:f:perf:aff:pos					1				[["zawrzeć"], 4114, "ppas:sg:inst:f:perf:aff:pos"]			zawartą	zawrzeć	korba	korba_xml.zip	records	1792762	orth
+także	także	part					1				[["także"], 4130, "part"]			także	także	korba	korba_xml.zip	records	1793589	orth
+.	.	interp					1				[["."], 4130, "interp"]					korba	korba_xml.zip	records	1801549	orth
+Ale	ale	conj					1				[["ale"], 4130, "conj"]			ale	ale	korba	korba_xml.zip	records	1811058	orth
+jego	on	ppron3:sg:gen:m:ter:akc:npraep					1				[["on"], 4130, "ppron3:sg:gen:m:ter:akc:npraep"]			jego	on	korba	korba_xml.zip	records	1817334	orth
+.	.	interp					1				[["."], 4130, "interp"]					korba	korba_xml.zip	records	1821990	orth
+Głupie	głupi	adj:pl:nom:f:pos					1				[["głupi"], 4194, "adj:pl:nom:f:pos"]			głupie	głupi	korba	korba_xml.zip	records	1826135	orth
+Rosja	Rosja	subst:sg:nom:f					1				[["Rosja"], 4194, "subst:sg:nom:f"]			rosja	rosja	korba	korba_xml.zip	records	1847480	orth
+Koronnemu	koronny	adj:sg:dat:m:pos					1				[["koronny"], 4194, "adj:sg:dat:m:pos"]			koronnemu	koronny	korba	korba_xml.zip	records	1855534	orth
+Równego	równy	adj:sg:gen:m:pos					1				[["równy"], 4194, "adj:sg:gen:m:pos"]			równego	równy	korba	korba_xml.zip	records	1856537	orth

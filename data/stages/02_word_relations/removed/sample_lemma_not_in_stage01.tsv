@@ -45,7 +45,6 @@ word	base_lemma	sources
 ;d	;d	nkjp1m
 ;ddd	;ddd	nkjp1m
 ;p	;p	nkjp1m
-;p)))	;p)))	nkjp1m
 `cause	`cause	nkjp1m
 a'la	à la	nkjp1m
 a-	a-	korba
@@ -67,7 +66,6 @@ ap	apokalipsa_świętego_jana	polimorf,sgjp
 apok	apokalipsa_świętego_jana	polimorf,sgjp
 asap	as_soon_as_possible	polimorf,sgjp
 aws-2002	aws-2002	nkjp1m
-b)	b)	nkjp1m
 b-06250	b-06250	nkjp1m
 b-14	b-14	nkjp1m
 b-17	b-17	nkjp1m
@@ -95,6 +93,7 @@ br	bieżący_rok	nkjp1m,polimorf,sgjp
 btw	by_the_way	nkjp1m,polimorf,sgjp
 bw	bóg_wszechmogący	korba
 błp	błogosławionej_pamięci	polimorf,sgjp
+c++	c++	nkjp1m
 c.d.n	ciąg_dalszy_nastąpi	nkjp1m
 c.o	centralne_ogrzewanie	nkjp1m
 c18h28o2	c18h28o2	nkjp1m
@@ -103,6 +102,8 @@ c18h34o2	c18h34o2	nkjp1m
 c2h5oh	c2h5oh	nkjp1m
 c60	c60	nkjp1m
 c70	c70	nkjp1m
+canal+	canal+	nkjp1m
+canale+	canal+	nkjp1m
 ccc	ccc	korba
 ccix	ccix	korba
 ccm	centymetr_sześcienny	nkjp1m
@@ -517,6 +518,7 @@ n.p.m	nad_poziomem_morza	nkjp1m,polimorf,sgjp
 n.t	nowy_testament	nkjp1m
 n/s	nuclear_ship	polimorf,sgjp
 n2	n2	nkjp1m
+na+	na+	nkjp1m
 nadaremny	na darmo	morphynet
 nah	księga_nahuma	polimorf,sgjp
 naprzemienny	na przemian	morphynet
@@ -569,11 +571,12 @@ ostrowiec świętokrzyski	ostrów	morphynet
 oz	księga_ozeasza	polimorf,sgjp
 ośm-	ośm-	korba
 p	list_świętego_piotra	polimorf,sgjp
+p+r	p+r	polimorf
 p-64	p-64	nkjp1m
 p.n.e	przed_naszą_erą	nkjp1m,polimorf,sgjp
 p.n.p	pieśń_nad_pieśniami	polimorf,sgjp
 p.o	pełniący_obowiązki	nkjp1m,polimorf,sgjp
-p.o.n.r.p.im.mjr.h.d.h	polska_organizacja_narodowa_r.p._im._mjr._h._dobrzańskiego_"hubala"	nkjp1m
+p.o.n.r.p.im.mjr.h.d.h	polska_organizacja_narodowa_r.p._im._mjr._h._dobrzańskiego_"hubala	nkjp1m
 p.p.m	pod_poziomem_morza	polimorf,sgjp
 p.s	post_scriptum	korba,nkjp1m
 p.t	pleno_titulo	polimorf,sgjp
@@ -601,7 +604,7 @@ poga-	poga-	korba
 pojawiać się	jawić	morphynet
 pojedyn-	pojedyn-	korba
 pomie-	pomie-	korba
-poniewierać	[[nie]] [[wierać]]	morphynet
+poniewierać	[[nie]] [[wierać	morphynet
 portalpomorza.pl	portalpomorza.pl	nkjp1m
 portalupomorza.pl	portalpomorza.pl	nkjp1m
 posnąć	*sъnǫti	morphynet
@@ -690,11 +693,12 @@ staropanieński	stara panna	morphynet
 staropanieństwo	stara panna	morphynet
 starotestamentowy	stary testament	morphynet
 store.britannica.com	store.britannica.com	nkjp1m
+strona|format	strona|format	nkjp1m
 su-22	su-22	nkjp1m
 swia-	swia-	korba
 syr	księga_syracha	polimorf,sgjp
 szybko.pl	szybko.pl	nkjp1m
-słomą?	słoma ?	korba
+słomą	słoma 	korba
 t-72	t-72	nkjp1m
 t5	t5	nkjp1m
 td	tak_dalej	korba
@@ -718,7 +722,6 @@ tv4	tv4	nkjp1m
 tymo-	tymo-	korba
 tzn	to_znaczy	nkjp1m,polimorf,sgjp
 tzw	tak_zwany	nkjp1m,polimorf,sgjp
-tłum	tłumaczył(a)	polimorf,sgjp
 u2	u2	nkjp1m
 ub.r	ubiegłego_roku	nkjp1m
 ub.r	ubiegły_rok	nkjp1m
@@ -853,7 +856,6 @@ wxlit	wielkie_księstwo_litewskie	polimorf,sgjp
 wyda-	wyda-	korba
 wystąpić	*stǫpiti	morphynet
 wś	wojna_światowa	nkjp1m
-x)	x)	nkjp1m
 x-100	x-100	nkjp1m
 xc	xc	korba
 xci	xci	korba

@@ -1,390 +1,390 @@
-form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	sources
-zamykała	zamykać	praet:sg:f:imperf					1				[["zamykać"], 34, "praet:sg:f:imperf"]		nkjp1m
--	-	interp					1				[["-"], 34, "interp"]		nkjp1m
-,	,	interp					1				[[","], 34, "interp"]		nkjp1m
-drzwi	drzwi	subst:pl:acc:n:pt					1				[["drzwi"], 98, "subst:pl:acc:n:pt"]		nkjp1m
-gwiazdy	gwiazda	subst:pl:nom:f					1				[["gwiazda"], 98, "subst:pl:nom:f"]		nkjp1m
-stał	stać	praet:sg:m3:perf					1				[["stać"], 34, "praet:sg:m3:perf"]		nkjp1m
-miał	mieć	praet:sg:m3:imperf					1				[["mieć"], 34, "praet:sg:m3:imperf"]		nkjp1m
-utratę	utrata	subst:sg:acc:f					1				[["utrata"], 98, "subst:sg:acc:f"]		nkjp1m
-Jahwe	Jahwe	subst:sg:dat:m1					1				[["Jahwe"], 98, "subst:sg:dat:m1"]		nkjp1m
-strzygli	strzyc	praet:pl:m1:imperf					1				[["strzyc"], 34, "praet:pl:m1:imperf"]		nkjp1m
-z	z	prep:inst:nwok					1				[["z"], 34, "prep:inst:nwok"]		nkjp1m
-człowiekiem	człowiek	subst:sg:inst:m1					1				[["człowiek"], 98, "subst:sg:inst:m1"]		nkjp1m
-Marrisona	Marrison	subst:sg:acc:m1					1				[["Marrison"], 98, "subst:sg:acc:m1"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-A	a	conj					1				[["a"], 34, "conj"]		nkjp1m
-ją	on	ppron3:sg:acc:f:ter:akc:npraep					1				[["on"], 34, "ppron3:sg:acc:f:ter:akc:npraep"]		nkjp1m
-krwistych	krwisty	adj:pl:gen:m3:pos					1				[["krwisty"], 98, "adj:pl:gen:m3:pos"]		nkjp1m
-można	można	pred					1				[["można"], 34, "pred"]		nkjp1m
-uzyskać	uzyskać	inf:perf					1				[["uzyskać"], 34, "inf:perf"]		nkjp1m
-perspektywie	perspektywa	subst:sg:loc:f					1				[["perspektywa"], 98, "subst:sg:loc:f"]		nkjp1m
-wagabundy	wagabunda	subst:sg:gen:m1					1				[["wagabunda"], 98, "subst:sg:gen:m1"]		nkjp1m
-inżynierii	inżynieria	subst:sg:dat:f					1				[["inżynieria"], 98, "subst:sg:dat:f"]		nkjp1m
-projekcie	projekt	subst:sg:loc:m3					1				[["projekt"], 98, "subst:sg:loc:m3"]		nkjp1m
-bezdyskusyjnie	bezdyskusyjnie	adv:pos					1				[["bezdyskusyjnie"], 98, "adv:pos"]		nkjp1m
-za	za	part					1				[["za"], 34, "part"]		nkjp1m
-,	,	interp					1				[[","], 34, "interp"]		nkjp1m
-nadarzają	nadarzać	fin:pl:ter:imperf					1				[["nadarzać"], 34, "fin:pl:ter:imperf"]		nkjp1m
-samochodowe	samochodowy	adj:pl:acc:m3:pos					1				[["samochodowy"], 98, "adj:pl:acc:m3:pos"]		nkjp1m
-on	on	ppron3:sg:nom:m1:ter:akc:npraep					1				[["on"], 34, "ppron3:sg:nom:m1:ter:akc:npraep"]		nkjp1m
-i	i	conj					1				[["i"], 34, "conj"]		nkjp1m
-żądni	żądny	adj:pl:nom:m1:pos					1				[["żądny"], 98, "adj:pl:nom:m1:pos"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-wzmiankę	wzmianka	subst:sg:acc:f					1				[["wzmianka"], 98, "subst:sg:acc:f"]		nkjp1m
-mszy	msza	subst:sg:loc:f					1				[["msza"], 98, "subst:sg:loc:f"]		nkjp1m
-)	)	interp					1				[[")"], 34, "interp"]		nkjp1m
-\"	\"	interp					1				[["\""], 34, "interp"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-uważa	uważać	fin:sg:ter:imperf					1				[["uważać"], 34, "fin:sg:ter:imperf"]		nkjp1m
-lecz	lecz	conj					1				[["lecz"], 34, "conj"]		nkjp1m
-aparatu	aparat	subst:sg:gen:m3					1				[["aparat"], 98, "subst:sg:gen:m3"]		nkjp1m
-okazji	okazja	subst:sg:loc:f					1				[["okazja"], 98, "subst:sg:loc:f"]		nkjp1m
-zewnętrzna	zewnętrzny	adj:sg:nom:f:pos					1				[["zewnętrzny"], 98, "adj:sg:nom:f:pos"]		nkjp1m
-Ch	Ch	brev:pun					1				[["Ch"], 33, "brev:pun"]		nkjp1m
-od	od	prep:gen:nwok					1				[["od"], 34, "prep:gen:nwok"]		nkjp1m
-się	się	part					1				[["się"], 34, "part"]		nkjp1m
-pomiędzy	pomiędzy	prep:inst					1				[["pomiędzy"], 34, "prep:inst"]		nkjp1m
-architekt	architekt	subst:sg:nom:m1					1				[["architekt"], 98, "subst:sg:nom:m1"]		nkjp1m
-była	być	praet:sg:f:imperf					1				[["być"], 34, "praet:sg:f:imperf"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-Komitetu	komitet	subst:sg:gen:m3					1				[["komitet"], 98, "subst:sg:gen:m3"]		nkjp1m
-jak	jak	adv:pos					1				[["jak"], 98, "adv:pos"]		nkjp1m
-gorzej	źle	adv:com					1				[["źle"], 98, "adv:com"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-doświadczenia	doświadczenie	subst:sg:gen:n:ncol					1				[["doświadczenie"], 98, "subst:sg:gen:n:ncol"]		nkjp1m
-wyraźną	wyraźny	adj:sg:inst:f:pos					1				[["wyraźny"], 98, "adj:sg:inst:f:pos"]		nkjp1m
-w	w	prep:loc:nwok					1				[["w"], 34, "prep:loc:nwok"]		nkjp1m
-trójwymiarowych	trójwymiarowy	adj:pl:gen:f:pos					1				[["trójwymiarowy"], 98, "adj:pl:gen:f:pos"]		nkjp1m
-wnosiły	wnosić	praet:pl:n:imperf					1				[["wnosić"], 34, "praet:pl:n:imperf"]		nkjp1m
-mamy	mieć	fin:pl:pri:imperf					1				[["mieć"], 34, "fin:pl:pri:imperf"]		nkjp1m
-ponadto	ponadto	part					1				[["ponadto"], 34, "part"]		nkjp1m
-dotyczy	dotyczyć	fin:sg:ter:imperf					1				[["dotyczyć"], 34, "fin:sg:ter:imperf"]		nkjp1m
-zupełnie	zupełnie	adv:pos					1				[["zupełnie"], 98, "adv:pos"]		nkjp1m
-na	na	prep:loc					1				[["na"], 34, "prep:loc"]		nkjp1m
-A	a	conj					1				[["a"], 34, "conj"]		nkjp1m
-działalność	działalność	subst:sg:acc:f					1				[["działalność"], 98, "subst:sg:acc:f"]		nkjp1m
-,	,	interp					1				[[","], 34, "interp"]		nkjp1m
-2002	2002	dig					1				[["2002"], 34, "dig"]		nkjp1m
-to	to	pred					1				[["to"], 34, "pred"]		nkjp1m
-przewieziona	przewieźć	ppas:sg:nom:f:perf:aff					1				[["przewieźć"], 18, "ppas:sg:nom:f:perf:aff"]		nkjp1m
-zachodnim	zachodni	adj:pl:dat:f:pos					1				[["zachodni"], 98, "adj:pl:dat:f:pos"]		nkjp1m
-właśnie	właśnie	part					1				[["właśnie"], 34, "part"]		nkjp1m
-broni	broń	subst:sg:gen:f					1				[["broń"], 98, "subst:sg:gen:f"]		nkjp1m
-Gregory	Gregory	subst:sg:inst:m1					1				[["Gregory"], 98, "subst:sg:inst:m1"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-padok	padok	subst:sg:acc:m3					1				[["padok"], 98, "subst:sg:acc:m3"]		nkjp1m
-dostrzec	dostrzec	inf:perf					1				[["dostrzec"], 34, "inf:perf"]		nkjp1m
-dla	dla	prep:gen					1				[["dla"], 34, "prep:gen"]		nkjp1m
-,	,	interp					1				[[","], 34, "interp"]		nkjp1m
-smakołykami	smakołyk	subst:pl:inst:m3					1				[["smakołyk"], 98, "subst:pl:inst:m3"]		nkjp1m
-prowadzonym	prowadzić	ppas:sg:loc:n:imperf:aff					1				[["prowadzić"], 18, "ppas:sg:loc:n:imperf:aff"]		nkjp1m
-dobre	dobry	adj:sg:acc:n:pos					1				[["dobry"], 98, "adj:sg:acc:n:pos"]		nkjp1m
-bąkam	bąkać	fin:sg:pri:imperf					1				[["bąkać"], 34, "fin:sg:pri:imperf"]		nkjp1m
-z	z	prep:inst:nwok					1				[["z"], 34, "prep:inst:nwok"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-finansową	finansowy	adj:sg:acc:f:pos					1				[["finansowy"], 98, "adj:sg:acc:f:pos"]		nkjp1m
-?	?	interp					1				[["?"], 34, "interp"]		nkjp1m
-córki	córka	subst:sg:gen:f					1				[["córka"], 98, "subst:sg:gen:f"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-,	,	interp					1				[[","], 34, "interp"]		nkjp1m
-(	(	interp					1				[["("], 34, "interp"]		nkjp1m
-temat	temat	subst:sg:acc:m3					1				[["temat"], 98, "subst:sg:acc:m3"]		nkjp1m
-,	,	interp					1				[[","], 34, "interp"]		nkjp1m
-,	,	interp					1				[[","], 34, "interp"]		nkjp1m
-będzie	być	bedzie:sg:ter:imperf					1				[["być"], 34, "bedzie:sg:ter:imperf"]		nkjp1m
-MPEC	MPEC	subst:sg:gen:n:ncol					1				[["MPEC"], 98, "subst:sg:gen:n:ncol"]		nkjp1m
-na	na	prep:loc					1				[["na"], 34, "prep:loc"]		nkjp1m
-Podgórnym	podgórny	adj:sg:loc:n:pos					1				[["podgórny"], 98, "adj:sg:loc:n:pos"]		nkjp1m
-wznoszącym	wznosić	pact:sg:loc:n:imperf:aff					1				[["wznosić"], 18, "pact:sg:loc:n:imperf:aff"]		nkjp1m
-umożliwić	umożliwić	inf:perf					1				[["umożliwić"], 34, "inf:perf"]		nkjp1m
-dofinansowanie	dofinansować	ger:sg:acc:n:perf:aff					1				[["dofinansować"], 18, "ger:sg:acc:n:perf:aff"]		nkjp1m
-czasowe	czasowy	adj:sg:nom:n:pos					1				[["czasowy"], 98, "adj:sg:nom:n:pos"]		nkjp1m
-wiedzy	wiedza	subst:sg:gen:f					1				[["wiedza"], 98, "subst:sg:gen:f"]		nkjp1m
-,	,	interp					1				[[","], 34, "interp"]		nkjp1m
-znaleźli	znaleźć	praet:pl:m1:perf					1				[["znaleźć"], 34, "praet:pl:m1:perf"]		nkjp1m
-to	to	subst:sg:acc:n:ncol					1				[["to"], 98, "subst:sg:acc:n:ncol"]		nkjp1m
-z	z	prep:gen:nwok					1				[["z"], 34, "prep:gen:nwok"]		nkjp1m
-najdroższy	drogi	adj:sg:nom:m3:sup					1				[["drogi"], 98, "adj:sg:nom:m3:sup"]		nkjp1m
-jakie	jaki	adj:pl:nom:m3:pos					1				[["jaki"], 98, "adj:pl:nom:m3:pos"]		nkjp1m
-ETA	ETA	subst:sg:nom:f					1				[["ETA"], 98, "subst:sg:nom:f"]		nkjp1m
-w	w	prep:loc:nwok					1				[["w"], 34, "prep:loc:nwok"]		nkjp1m
-w	w	prep:loc:nwok					1				[["w"], 34, "prep:loc:nwok"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-zamieszki	zamieszki	subst:pl:nom:n:pt					1				[["zamieszki"], 98, "subst:pl:nom:n:pt"]		nkjp1m
-prywatny	prywatny	adj:sg:acc:m3:pos					1				[["prywatny"], 98, "adj:sg:acc:m3:pos"]		nkjp1m
-nadajniki	nadajnik	subst:pl:nom:m3					1				[["nadajnik"], 98, "subst:pl:nom:m3"]		nkjp1m
-przedziału	przedział	subst:sg:gen:m3					1				[["przedział"], 98, "subst:sg:gen:m3"]		nkjp1m
-do	do	prep:gen					1				[["do"], 34, "prep:gen"]		nkjp1m
-,	,	interp					1				[[","], 34, "interp"]		nkjp1m
-–	–	interp					1				[["–"], 34, "interp"]		nkjp1m
-zakładu	zakład	subst:sg:gen:m3					1				[["zakład"], 98, "subst:sg:gen:m3"]		nkjp1m
-wyraz	wyraz	subst:sg:acc:m3					1				[["wyraz"], 98, "subst:sg:acc:m3"]		nkjp1m
-ludzi	człowiek	subst:pl:acc:m1					1				[["człowiek"], 98, "subst:pl:acc:m1"]		nkjp1m
-rzekę	rzeka	subst:sg:acc:f					1				[["rzeka"], 98, "subst:sg:acc:f"]		nkjp1m
-,	,	interp					1				[[","], 34, "interp"]		nkjp1m
-obłażący	obłazić	pact:sg:acc:m3:imperf:aff					1				[["obłazić"], 18, "pact:sg:acc:m3:imperf:aff"]		nkjp1m
-Natychmiast	natychmiast	adv					1				[["natychmiast"], 98, "adv"]		nkjp1m
-Tak	tak	part					1				[["tak"], 34, "part"]		nkjp1m
-zobaczysz	zobaczyć	fin:sg:sec:perf					1				[["zobaczyć"], 34, "fin:sg:sec:perf"]		nkjp1m
-Tak	tak	part					1				[["tak"], 34, "part"]		nkjp1m
-załatwię	załatwić	fin:sg:pri:perf					1				[["załatwić"], 34, "fin:sg:pri:perf"]		nkjp1m
-Postanowił	postanowić	praet:sg:m1:perf					1				[["postanowić"], 34, "praet:sg:m1:perf"]		nkjp1m
-miar	miara	subst:pl:gen:f					1				[["miara"], 98, "subst:pl:gen:f"]		nkjp1m
-zmieszanie	zmieszanie	subst:sg:acc:n:ncol					1				[["zmieszanie"], 98, "subst:sg:acc:n:ncol"]		nkjp1m
-działających	działać	pact:pl:acc:m1:imperf:aff					1				[["działać"], 18, "pact:pl:acc:m1:imperf:aff"]		nkjp1m
-TATO	tato	subst:sg:nom:m1					1				[["tato"], 98, "subst:sg:nom:m1"]		nkjp1m
-zasłonięto	zasłonić	imps:perf					1				[["zasłonić"], 34, "imps:perf"]		nkjp1m
-będzie	być	bedzie:sg:ter:imperf					1				[["być"], 34, "bedzie:sg:ter:imperf"]		nkjp1m
-Chyba	chyba	part					1				[["chyba"], 34, "part"]		nkjp1m
-?	?	interp					1				[["?"], 34, "interp"]		nkjp1m
-rezygnacji	rezygnacja	subst:sg:gen:f					1				[["rezygnacja"], 98, "subst:sg:gen:f"]		nkjp1m
-Blondynka	blondynka	subst:sg:nom:f					1				[["blondynka"], 98, "subst:sg:nom:f"]		nkjp1m
-wzrok	wzrok	subst:sg:nom:m3					1				[["wzrok"], 98, "subst:sg:nom:m3"]		nkjp1m
-\"	\"	interp					1				[["\""], 34, "interp"]		nkjp1m
-będzie	być	bedzie:sg:ter:imperf					1				[["być"], 34, "bedzie:sg:ter:imperf"]		nkjp1m
-fioletowym	fioletowy	adj:sg:loc:m3:pos					1				[["fioletowy"], 98, "adj:sg:loc:m3:pos"]		nkjp1m
-a	a	conj					1				[["a"], 34, "conj"]		nkjp1m
-Przeniosła	przenieść	praet:sg:f:perf					1				[["przenieść"], 34, "praet:sg:f:perf"]		nkjp1m
-toaletowego	toaletowy	adj:sg:gen:m3:pos					1				[["toaletowy"], 98, "adj:sg:gen:m3:pos"]		nkjp1m
-prostych	prosty	adj:pl:gen:f:pos					1				[["prosty"], 98, "adj:pl:gen:f:pos"]		nkjp1m
-w	w	prep:loc:nwok					1				[["w"], 34, "prep:loc:nwok"]		nkjp1m
-ślad	ślad	subst:sg:nom:m3					1				[["ślad"], 98, "subst:sg:nom:m3"]		nkjp1m
-stada	stado	subst:sg:gen:n:ncol					1				[["stado"], 98, "subst:sg:gen:n:ncol"]		nkjp1m
-która	który	adj:sg:nom:f:pos					1				[["który"], 98, "adj:sg:nom:f:pos"]		nkjp1m
-strzelnicy	strzelnica	subst:sg:gen:f					1				[["strzelnica"], 98, "subst:sg:gen:f"]		nkjp1m
-żagiel	żagiel	subst:sg:acc:m3					1				[["żagiel"], 98, "subst:sg:acc:m3"]		nkjp1m
-jeszcze	jeszcze	part					1				[["jeszcze"], 34, "part"]		nkjp1m
-–	–	interp					1				[["–"], 34, "interp"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-małżeństwa	małżeństwo	subst:sg:gen:n:ncol					1				[["małżeństwo"], 98, "subst:sg:gen:n:ncol"]		nkjp1m
-zwrot	zwrot	subst:sg:nom:m3					1				[["zwrot"], 98, "subst:sg:nom:m3"]		nkjp1m
-patrząc	patrzeć	pcon:imperf					1				[["patrzeć"], 34, "pcon:imperf"]		nkjp1m
-synowie	syn	subst:pl:nom:m1					1				[["syn"], 98, "subst:pl:nom:m1"]		nkjp1m
-emira	emir	subst:sg:gen:m1					1				[["emir"], 98, "subst:sg:gen:m1"]		nkjp1m
-?	?	interp					1				[["?"], 34, "interp"]		nkjp1m
-nieporozumień	nieporozumienie	subst:pl:gen:n:ncol					1				[["nieporozumienie"], 98, "subst:pl:gen:n:ncol"]		nkjp1m
-Z	z	prep:gen:nwok					1				[["z"], 34, "prep:gen:nwok"]		nkjp1m
-nic	nic	subst:sg:acc:n:ncol					1				[["nic"], 98, "subst:sg:acc:n:ncol"]		nkjp1m
-rwanej	rwać	ppas:sg:gen:f:imperf:aff					1				[["rwać"], 18, "ppas:sg:gen:f:imperf:aff"]		nkjp1m
-Bug	Bug	subst:sg:nom:m3					1				[["Bug"], 98, "subst:sg:nom:m3"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-pozostaje	pozostawać	fin:sg:ter:imperf					1				[["pozostawać"], 34, "fin:sg:ter:imperf"]		nkjp1m
-końcu	koniec	subst:sg:loc:m3					1				[["koniec"], 98, "subst:sg:loc:m3"]		nkjp1m
-taka	taki	adj:sg:nom:f:pos					1				[["taki"], 98, "adj:sg:nom:f:pos"]		nkjp1m
-studentów	student	subst:pl:gen:m1					1				[["student"], 98, "subst:pl:gen:m1"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-przeszło	przeszło	part					1				[["przeszło"], 34, "part"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-(	(	interp					1				[["("], 34, "interp"]		nkjp1m
-z	z	prep:inst:nwok					1				[["z"], 34, "prep:inst:nwok"]		nkjp1m
-dążenie	dążenie	subst:sg:nom:n:ncol					1				[["dążenie"], 98, "subst:sg:nom:n:ncol"]		nkjp1m
-nowoczesnych	nowoczesny	adj:pl:loc:m3:pos					1				[["nowoczesny"], 98, "adj:pl:loc:m3:pos"]		nkjp1m
-deprawacja	deprawacja	subst:sg:nom:f					1				[["deprawacja"], 98, "subst:sg:nom:f"]		nkjp1m
-w	w	prep:acc:nwok					1				[["w"], 34, "prep:acc:nwok"]		nkjp1m
-,	,	interp					1				[[","], 34, "interp"]		nkjp1m
--	-	interp					1				[["-"], 34, "interp"]		nkjp1m
--	-	interp					1				[["-"], 34, "interp"]		nkjp1m
-85	85	dig					1				[["85"], 34, "dig"]		nkjp1m
-na	na	prep:acc					1				[["na"], 34, "prep:acc"]		nkjp1m
-rodzinnej	rodzinny	adj:sg:loc:f:pos					1				[["rodzinny"], 98, "adj:sg:loc:f:pos"]		nkjp1m
-piciem	pić	ger:sg:inst:n:imperf:aff					1				[["pić"], 18, "ger:sg:inst:n:imperf:aff"]		nkjp1m
-wyrażenia	wyrażenie	subst:sg:gen:n:ncol					1				[["wyrażenie"], 98, "subst:sg:gen:n:ncol"]		nkjp1m
-\"	\"	interp					1				[["\""], 34, "interp"]		nkjp1m
-światowych	światowy	adj:pl:loc:m3:pos					1				[["światowy"], 98, "adj:pl:loc:m3:pos"]		nkjp1m
-przypieczętować	przypieczętować	inf:perf					1				[["przypieczętować"], 34, "inf:perf"]		nkjp1m
-wydarzenia	wydarzenie	subst:pl:nom:n:ncol					1				[["wydarzenie"], 98, "subst:pl:nom:n:ncol"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-oskarżonego	oskarżony	subst:sg:gen:m1					1				[["oskarżony"], 98, "subst:sg:gen:m1"]		nkjp1m
-do	do	prep:gen					1				[["do"], 34, "prep:gen"]		nkjp1m
-kontroler	kontroler	subst:sg:nom:m1					1				[["kontroler"], 98, "subst:sg:nom:m1"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-ust	ustęp	brev:pun					1				[["ustęp"], 33, "brev:pun"]		nkjp1m
-zasiłkami	zasiłek	subst:pl:inst:m3					1				[["zasiłek"], 98, "subst:pl:inst:m3"]		nkjp1m
-mogą	móc	fin:pl:ter:imperf					1				[["móc"], 34, "fin:pl:ter:imperf"]		nkjp1m
-przewlekaniu	przewlekać	ger:sg:dat:n:imperf:aff					1				[["przewlekać"], 18, "ger:sg:dat:n:imperf:aff"]		nkjp1m
-cyfrowy	cyfrowy	adj:sg:nom:m3:pos					1				[["cyfrowy"], 98, "adj:sg:nom:m3:pos"]		nkjp1m
-obowiązki	obowiązek	subst:pl:acc:m3					1				[["obowiązek"], 98, "subst:pl:acc:m3"]		nkjp1m
-kulturalnej	kulturalny	adj:sg:gen:f:pos					1				[["kulturalny"], 98, "adj:sg:gen:f:pos"]		nkjp1m
-później	późno	adv:com					1				[["późno"], 98, "adv:com"]		nkjp1m
-akcyzy	akcyza	subst:sg:gen:f					1				[["akcyza"], 98, "subst:sg:gen:f"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-nie	nie	part					1				[["nie"], 34, "part"]		nkjp1m
-krzesełek	krzesełko	subst:pl:gen:n:ncol					1				[["krzesełko"], 98, "subst:pl:gen:n:ncol"]		nkjp1m
-kwietnia	kwiecień	subst:sg:gen:m3					1				[["kwiecień"], 98, "subst:sg:gen:m3"]		nkjp1m
-Kochanowskimi	Kochanowski	subst:pl:inst:m1					1				[["Kochanowski"], 98, "subst:pl:inst:m1"]		nkjp1m
-o	o	prep:acc					1				[["o"], 34, "prep:acc"]		nkjp1m
-Bailly	Bailly	subst:sg:nom:m1					1				[["Bailly"], 98, "subst:sg:nom:m1"]		nkjp1m
-jasno	jasno	adv:pos					1				[["jasno"], 98, "adv:pos"]		nkjp1m
-politycy	polityk	subst:pl:nom:m1					1				[["polityk"], 98, "subst:pl:nom:m1"]		nkjp1m
-również	również	part					1				[["również"], 34, "part"]		nkjp1m
-wymaga	wymagać	fin:sg:ter:imperf					1				[["wymagać"], 34, "fin:sg:ter:imperf"]		nkjp1m
-PKB	PKB	subst:sg:gen:m3					1				[["PKB"], 98, "subst:sg:gen:m3"]		nkjp1m
-swego	swój	adj:sg:gen:m3:pos					1				[["swój"], 98, "adj:sg:gen:m3:pos"]		nkjp1m
-czasu	czas	subst:sg:gen:m3					1				[["czas"], 98, "subst:sg:gen:m3"]		nkjp1m
-fakcie	fakt	subst:sg:loc:m3					1				[["fakt"], 98, "subst:sg:loc:m3"]		nkjp1m
-88	88	dig					1				[["88"], 34, "dig"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-filarami	filar	subst:pl:inst:m3					1				[["filar"], 98, "subst:pl:inst:m3"]		nkjp1m
-że	że	comp					1				[["że"], 34, "comp"]		nkjp1m
-się	się	part					1				[["się"], 34, "part"]		nkjp1m
-kulturalny	kulturalny	adj:sg:nom:m3:pos					1				[["kulturalny"], 98, "adj:sg:nom:m3:pos"]		nkjp1m
-79	79	dig					1				[["79"], 34, "dig"]		nkjp1m
-o	o	prep:acc					1				[["o"], 34, "prep:acc"]		nkjp1m
-–	–	interp					1				[["–"], 34, "interp"]		nkjp1m
-pan	pan	subst:sg:nom:m1					1				[["pan"], 98, "subst:sg:nom:m1"]		nkjp1m
-mówił	mówić	praet:sg:m1:imperf					1				[["mówić"], 34, "praet:sg:m1:imperf"]		nkjp1m
-nie	nie	part					1				[["nie"], 34, "part"]		nkjp1m
-?	?	interp					1				[["?"], 34, "interp"]		nkjp1m
-,	,	interp					1				[[","], 34, "interp"]		nkjp1m
-rząd	rząd	subst:sg:nom:m3					1				[["rząd"], 98, "subst:sg:nom:m3"]		nkjp1m
-głównego	główny	adj:sg:acc:m1:pos					1				[["główny"], 98, "adj:sg:acc:m1:pos"]		nkjp1m
-tempo	tempo	subst:sg:acc:n:ncol					1				[["tempo"], 98, "subst:sg:acc:n:ncol"]		nkjp1m
-Dziękuję	dziękować	fin:sg:pri:imperf					1				[["dziękować"], 34, "fin:sg:pri:imperf"]		nkjp1m
-sprawy	sprawa	subst:pl:nom:f					1				[["sprawa"], 98, "subst:pl:nom:f"]		nkjp1m
-poprawek	poprawka	subst:pl:gen:f					1				[["poprawka"], 98, "subst:pl:gen:f"]		nkjp1m
-22	22	dig					1				[["22"], 34, "dig"]		nkjp1m
-rolnym	rolny	adj:sg:loc:m3:pos					1				[["rolny"], 98, "adj:sg:loc:m3:pos"]		nkjp1m
-usłyszę	usłyszeć	fin:sg:pri:perf					1				[["usłyszeć"], 34, "fin:sg:pri:perf"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-czwartki	czwartek	subst:pl:acc:m3					1				[["czwartek"], 98, "subst:pl:acc:m3"]		nkjp1m
-tylko	tylko	conj					1				[["tylko"], 34, "conj"]		nkjp1m
-to	to	comp					1				[["to"], 34, "comp"]		nkjp1m
-jakiejś	jakiś	adj:sg:loc:f:pos					1				[["jakiś"], 98, "adj:sg:loc:f:pos"]		nkjp1m
-–	–	interp					1				[["–"], 34, "interp"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-się	się	part					1				[["się"], 34, "part"]		nkjp1m
-–	–	interp					1				[["–"], 34, "interp"]		nkjp1m
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]		nkjp1m
-go	on	ppron3:sg:gen:m1:ter:nakc:npraep					1				[["on"], 34, "ppron3:sg:gen:m1:ter:nakc:npraep"]		nkjp1m
-takie	taki	adj:sg:acc:n:pos					1				[["taki"], 98, "adj:sg:acc:n:pos"]		nkjp1m
-?	?	interp					1				[["?"], 34, "interp"]		nkjp1m
-różne	różny	adj:pl:nom:m3:pos					1				[["różny"], 98, "adj:pl:nom:m3:pos"]		nkjp1m
-w	w	prep:loc:nwok					1				[["w"], 34, "prep:loc:nwok"]		nkjp1m
-nie	nie	part					1				[["nie"], 34, "part"]		nkjp1m
-Nowego	nowy	adj:sg:gen:m3:pos					1				[["nowy"], 98, "adj:sg:gen:m3:pos"]		nkjp1m
-siłą	siła	subst:sg:inst:f					1				[["siła"], 98, "subst:sg:inst:f"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-sprawę	sprawa	subst:sg:acc:f					1				[["sprawa"], 98, "subst:sg:acc:f"]		nkjp1m
-okazać	okazać	inf:perf					1				[["okazać"], 34, "inf:perf"]		nkjp1m
-wieś	wieś	subst:sg:nom:f					1				[["wieś"], 98, "subst:sg:nom:f"]		nkjp1m
-500	500	dig					1				[["500"], 34, "dig"]		nkjp1m
-Urząd	urząd	subst:sg:acc:m3					1				[["urząd"], 98, "subst:sg:acc:m3"]		nkjp1m
-tuż	tuż	adv					1				[["tuż"], 98, "adv"]		nkjp1m
-Nieoficjalnie	nieoficjalnie	adv:pos					1				[["nieoficjalnie"], 98, "adv:pos"]		nkjp1m
-lustracja	lustracja	subst:sg:nom:f					1				[["lustracja"], 98, "subst:sg:nom:f"]		nkjp1m
-w	w	prep:acc:nwok					1				[["w"], 34, "prep:acc:nwok"]		nkjp1m
-sława	sława	subst:sg:nom:f					1				[["sława"], 98, "subst:sg:nom:f"]		nkjp1m
-za	za	prep:acc					1				[["za"], 34, "prep:acc"]		nkjp1m
-Rysiek	Rysiek	subst:sg:nom:m1					1				[["Rysiek"], 98, "subst:sg:nom:m1"]		nkjp1m
-nie	nie	part					1				[["nie"], 34, "part"]		nkjp1m
-przestał	przestać	praet:sg:m1:perf					1				[["przestać"], 34, "praet:sg:m1:perf"]		nkjp1m
-dni	dzień	subst:pl:nom:m3					1				[["dzień"], 98, "subst:pl:nom:m3"]		nkjp1m
-skierowanych	skierować	ppas:pl:gen:n:perf:aff					1				[["skierować"], 18, "ppas:pl:gen:n:perf:aff"]		nkjp1m
-,	,	interp					1				[[","], 34, "interp"]		nkjp1m
-podczas	podczas	prep:gen					1				[["podczas"], 34, "prep:gen"]		nkjp1m
-,	,	interp					1				[[","], 34, "interp"]		nkjp1m
-wniosek	wniosek	subst:sg:nom:m3					1				[["wniosek"], 98, "subst:sg:nom:m3"]		nkjp1m
-na	na	prep:acc					1				[["na"], 34, "prep:acc"]		nkjp1m
-przykład	przykład	subst:sg:acc:m3					1				[["przykład"], 98, "subst:sg:acc:m3"]		nkjp1m
-całości	całość	subst:sg:loc:f					1				[["całość"], 98, "subst:sg:loc:f"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-pytanie	pytanie	subst:sg:nom:n:ncol					1				[["pytanie"], 98, "subst:sg:nom:n:ncol"]		nkjp1m
-to	to	subst:sg:acc:n:ncol					1				[["to"], 98, "subst:sg:acc:n:ncol"]		nkjp1m
-na	na	prep:acc					1				[["na"], 34, "prep:acc"]		nkjp1m
-Tłumek	tłumek	subst:sg:nom:m3					1				[["tłumek"], 98, "subst:sg:nom:m3"]		nkjp1m
-W	w	prep:loc:nwok					1				[["w"], 34, "prep:loc:nwok"]		nkjp1m
-w	w	prep:loc:nwok					1				[["w"], 34, "prep:loc:nwok"]		nkjp1m
-co	co	subst:sg:acc:n:ncol					1				[["co"], 98, "subst:sg:acc:n:ncol"]		nkjp1m
-Jerzy	Jerzy	subst:sg:nom:m1					1				[["Jerzy"], 98, "subst:sg:nom:m1"]		nkjp1m
-kopiec	kopiec	subst:sg:acc:m3					1				[["kopiec"], 98, "subst:sg:acc:m3"]		nkjp1m
-więc	więc	comp					1				[["więc"], 34, "comp"]		nkjp1m
-niż	niż	conj					1				[["niż"], 34, "conj"]		nkjp1m
-nie	nie	part					1				[["nie"], 34, "part"]		nkjp1m
-trzmiele	trzmiel	subst:pl:acc:m2					1				[["trzmiel"], 98, "subst:pl:acc:m2"]		nkjp1m
-,	,	interp					1				[[","], 34, "interp"]		nkjp1m
-odcinku	odcinek	subst:sg:loc:m3					1				[["odcinek"], 98, "subst:sg:loc:m3"]		nkjp1m
-przeżyły	przeżyć	praet:pl:f:perf					1				[["przeżyć"], 34, "praet:pl:f:perf"]		nkjp1m
-że	że	comp					1				[["że"], 34, "comp"]		nkjp1m
-w	w	prep:loc:nwok					1				[["w"], 34, "prep:loc:nwok"]		nkjp1m
-a	a	conj					1				[["a"], 34, "conj"]		nkjp1m
-została	zostać	praet:sg:f:perf					1				[["zostać"], 34, "praet:sg:f:perf"]		nkjp1m
-Działali	działać	praet:pl:m1:imperf					1				[["działać"], 34, "praet:pl:m1:imperf"]		nkjp1m
-dostanie	dostać	fin:sg:ter:perf					1				[["dostać"], 34, "fin:sg:ter:perf"]		nkjp1m
-albo	albo	conj					1				[["albo"], 34, "conj"]		nkjp1m
-m	być	aglt:sg:pri:imperf:nwok					1				[["być"], 34, "aglt:sg:pri:imperf:nwok"]		nkjp1m
-podziału	podział	subst:sg:gen:m3					1				[["podział"], 98, "subst:sg:gen:m3"]		nkjp1m
-w	w	prep:loc:nwok					1				[["w"], 34, "prep:loc:nwok"]		nkjp1m
-współczesnego	współczesny	adj:sg:gen:m3:pos					1				[["współczesny"], 98, "adj:sg:gen:m3:pos"]		nkjp1m
-2006	2006	dig					1				[["2006"], 34, "dig"]		nkjp1m
-giełdach	giełda	subst:pl:loc:f					1				[["giełda"], 98, "subst:pl:loc:f"]		nkjp1m
-do	do	prep:gen					1				[["do"], 34, "prep:gen"]		nkjp1m
-pełno	pełno	adv:pos					1				[["pełno"], 98, "adv:pos"]		nkjp1m
-gminach	gmina	subst:pl:loc:f					1				[["gmina"], 98, "subst:pl:loc:f"]		nkjp1m
-cyklem	cykl	subst:sg:inst:m3					1				[["cykl"], 98, "subst:sg:inst:m3"]		nkjp1m
-pieniądze	pieniądz	subst:pl:acc:m3					1				[["pieniądz"], 98, "subst:pl:acc:m3"]		nkjp1m
-starszym	stary	adj:sg:inst:m1:com					1				[["stary"], 98, "adj:sg:inst:m1:com"]		nkjp1m
-księżach	ksiądz	subst:pl:loc:m1					1				[["ksiądz"], 98, "subst:pl:loc:m1"]		nkjp1m
-własny	własny	adj:sg:acc:m3:pos					1				[["własny"], 98, "adj:sg:acc:m3:pos"]		nkjp1m
-dla	dla	prep:gen					1				[["dla"], 34, "prep:gen"]		nkjp1m
-groził	grozić	praet:sg:m1:imperf					1				[["grozić"], 34, "praet:sg:m1:imperf"]		nkjp1m
-jeśli	jeśli	comp					1				[["jeśli"], 34, "comp"]		nkjp1m
-ogromny	ogromny	adj:sg:nom:m3:pos					1				[["ogromny"], 98, "adj:sg:nom:m3:pos"]		nkjp1m
-1,5	1,5	dig					1				[["1,5"], 34, "dig"]		nkjp1m
-,	,	interp					1				[[","], 34, "interp"]		nkjp1m
-nie	nie	part					1				[["nie"], 34, "part"]		nkjp1m
-dość	dość	part					1				[["dość"], 34, "part"]		nkjp1m
-zwyczajem	zwyczaj	subst:sg:inst:m3					1				[["zwyczaj"], 98, "subst:sg:inst:m3"]		nkjp1m
-a	a	conj					1				[["a"], 34, "conj"]		nkjp1m
-przypadku	przypadek	subst:sg:loc:m3					1				[["przypadek"], 98, "subst:sg:loc:m3"]		nkjp1m
-apteczek	apteczka	subst:pl:gen:f					1				[["apteczka"], 98, "subst:pl:gen:f"]		nkjp1m
-,	,	interp					1				[[","], 34, "interp"]		nkjp1m
-zagrał	zagrać	praet:sg:m1:perf					1				[["zagrać"], 34, "praet:sg:m1:perf"]		nkjp1m
-sprawie	sprawa	subst:sg:loc:f					1				[["sprawa"], 98, "subst:sg:loc:f"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-domek	domek	subst:sg:acc:m3					1				[["domek"], 98, "subst:sg:acc:m3"]		nkjp1m
-kupi	kupić	fin:sg:ter:perf					1				[["kupić"], 34, "fin:sg:ter:perf"]		nkjp1m
-zakończenie	zakończenie	subst:sg:acc:n:ncol					1				[["zakończenie"], 98, "subst:sg:acc:n:ncol"]		nkjp1m
-Otwórzmy	otworzyć	impt:pl:pri:perf					1				[["otworzyć"], 34, "impt:pl:pri:perf"]		nkjp1m
-\"	\"	interp					1				[["\""], 34, "interp"]		nkjp1m
-,	,	interp					1				[[","], 34, "interp"]		nkjp1m
-Ktoś	ktoś	subst:sg:nom:m1					1				[["ktoś"], 98, "subst:sg:nom:m1"]		nkjp1m
-Banicy	Banica	subst:sg:loc:f					1				[["Banica"], 98, "subst:sg:loc:f"]		nkjp1m
-kawiarnianych	kawiarniany	adj:pl:acc:m1:pos					1				[["kawiarniany"], 98, "adj:pl:acc:m1:pos"]		nkjp1m
-,	,	interp					1				[[","], 34, "interp"]		nkjp1m
-nocy	noc	subst:sg:gen:f					1				[["noc"], 98, "subst:sg:gen:f"]		nkjp1m
-będą	być	bedzie:pl:ter:imperf					1				[["być"], 34, "bedzie:pl:ter:imperf"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-całkiem	całkiem	adv					1				[["całkiem"], 98, "adv"]		nkjp1m
-O'Goreck	O'Goreck	subst:sg:nom:m1					1				[["O'Goreck"], 98, "subst:sg:nom:m1"]		nkjp1m
-mogły	móc	praet:pl:f:imperf					1				[["móc"], 34, "praet:pl:f:imperf"]		nkjp1m
-,	,	interp					1				[[","], 34, "interp"]		nkjp1m
-oblicze	oblicze	subst:sg:acc:n:ncol					1				[["oblicze"], 98, "subst:sg:acc:n:ncol"]		nkjp1m
-Dobra	dobro	subst:sg:gen:n:ncol					1				[["dobro"], 98, "subst:sg:gen:n:ncol"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-i	i	conj					1				[["i"], 34, "conj"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-nowoczesny	nowoczesny	adj:sg:nom:m3:pos					1				[["nowoczesny"], 98, "adj:sg:nom:m3:pos"]		nkjp1m
-czerwone	czerwony	adj:pl:nom:m3:pos					1				[["czerwony"], 98, "adj:pl:nom:m3:pos"]		nkjp1m
-kurtkach	kurtka	subst:pl:loc:f					1				[["kurtka"], 98, "subst:pl:loc:f"]		nkjp1m
-pytanie	pytanie	subst:sg:nom:n:ncol					1				[["pytanie"], 98, "subst:sg:nom:n:ncol"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-pruskiej	pruski	adj:sg:gen:f:pos					1				[["pruski"], 98, "adj:sg:gen:f:pos"]		nkjp1m
-ironicznie	ironicznie	adv:pos					1				[["ironicznie"], 98, "adv:pos"]		nkjp1m
-po	po	prep:loc					1				[["po"], 34, "prep:loc"]		nkjp1m
-stale	stale	adv:pos					1				[["stale"], 98, "adv:pos"]		nkjp1m
-Mokotowie	Mokotów	subst:sg:loc:m3					1				[["Mokotów"], 98, "subst:sg:loc:m3"]		nkjp1m
-mogę	móc	fin:sg:pri:imperf					1				[["móc"], 34, "fin:sg:pri:imperf"]		nkjp1m
-,	,	interp					1				[[","], 34, "interp"]		nkjp1m
-.	.	interp					1				[["."], 34, "interp"]		nkjp1m
-Rozumiem	rozumieć	fin:sg:pri:imperf					1				[["rozumieć"], 34, "fin:sg:pri:imperf"]		nkjp1m
-i	i	conj					1				[["i"], 34, "conj"]		nkjp1m
-chcę	chcieć	fin:sg:pri:imperf					1				[["chcieć"], 34, "fin:sg:pri:imperf"]		nkjp1m
-–	–	interp					1				[["–"], 34, "interp"]		nkjp1m
-2006	2006	dig					1				[["2006"], 34, "dig"]		nkjp1m
-ryczałtowy	ryczałtowy	adj:sg:acc:m3:pos					1				[["ryczałtowy"], 98, "adj:sg:acc:m3:pos"]		nkjp1m
-dotychczasowe	dotychczasowy	adj:pl:nom:n:pos					1				[["dotychczasowy"], 98, "adj:pl:nom:n:pos"]		nkjp1m
-Kamil	Kamil	subst:sg:nom:m1					1				[["Kamil"], 98, "subst:sg:nom:m1"]		nkjp1m
-z	z	prep:inst:nwok					1				[["z"], 34, "prep:inst:nwok"]		nkjp1m
-różni	różny	adj:pl:nom:m1:pos					1				[["różny"], 98, "adj:pl:nom:m1:pos"]		nkjp1m
+form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	homonym	form_key	lemma_key	sources	source_file	source_table	source_row	source_field
+zamykała	zamykać	praet:sg:f:imperf					1				[["zamykać"], 34, "praet:sg:f:imperf"]			zamykała	zamykać	nkjp1m	nkjp1m_train.jsonl.gz	records	71	tokens
+-	-	interp					1				[["-"], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	192	tokens
+,	,	interp					1				[[","], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	317	tokens
+drzwi	drzwi	subst:pl:acc:n:pt					1				[["drzwi"], 98, "subst:pl:acc:n:pt"]			drzwi	drzwi	nkjp1m	nkjp1m_train.jsonl.gz	records	544	tokens
+gwiazdy	gwiazda	subst:pl:nom:f					1				[["gwiazda"], 98, "subst:pl:nom:f"]			gwiazdy	gwiazda	nkjp1m	nkjp1m_train.jsonl.gz	records	712	tokens
+stał	stać	praet:sg:m3:perf					1				[["stać"], 34, "praet:sg:m3:perf"]			stał	stać	nkjp1m	nkjp1m_train.jsonl.gz	records	863	tokens
+miał	mieć	praet:sg:m3:imperf					1				[["mieć"], 34, "praet:sg:m3:imperf"]			miał	mieć	nkjp1m	nkjp1m_train.jsonl.gz	records	1084	tokens
+utratę	utrata	subst:sg:acc:f					1				[["utrata"], 98, "subst:sg:acc:f"]			utratę	utrata	nkjp1m	nkjp1m_train.jsonl.gz	records	1180	tokens
+Jahwe	Jahwe	subst:sg:dat:m1					1				[["Jahwe"], 98, "subst:sg:dat:m1"]			jahwe	jahwe	nkjp1m	nkjp1m_train.jsonl.gz	records	1214	tokens
+strzygli	strzyc	praet:pl:m1:imperf					1				[["strzyc"], 34, "praet:pl:m1:imperf"]			strzygli	strzyc	nkjp1m	nkjp1m_train.jsonl.gz	records	1216	tokens
+z	z	prep:inst:nwok					1				[["z"], 34, "prep:inst:nwok"]			z	z	nkjp1m	nkjp1m_train.jsonl.gz	records	1501	tokens
+człowiekiem	człowiek	subst:sg:inst:m1					1				[["człowiek"], 98, "subst:sg:inst:m1"]			człowiekiem	człowiek	nkjp1m	nkjp1m_train.jsonl.gz	records	1664	tokens
+Marrisona	Marrison	subst:sg:acc:m1					1				[["Marrison"], 98, "subst:sg:acc:m1"]			marrisona	marrison	nkjp1m	nkjp1m_train.jsonl.gz	records	1767	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	1918	tokens
+A	a	conj					1				[["a"], 34, "conj"]			a	a	nkjp1m	nkjp1m_train.jsonl.gz	records	1924	tokens
+ją	on	ppron3:sg:acc:f:ter:akc:npraep					1				[["on"], 34, "ppron3:sg:acc:f:ter:akc:npraep"]			ją	on	nkjp1m	nkjp1m_train.jsonl.gz	records	1955	tokens
+krwistych	krwisty	adj:pl:gen:m3:pos					1				[["krwisty"], 98, "adj:pl:gen:m3:pos"]			krwistych	krwisty	nkjp1m	nkjp1m_train.jsonl.gz	records	2023	tokens
+można	można	pred					1				[["można"], 34, "pred"]			można	można	nkjp1m	nkjp1m_train.jsonl.gz	records	2039	tokens
+uzyskać	uzyskać	inf:perf					1				[["uzyskać"], 34, "inf:perf"]			uzyskać	uzyskać	nkjp1m	nkjp1m_train.jsonl.gz	records	2252	tokens
+perspektywie	perspektywa	subst:sg:loc:f					1				[["perspektywa"], 98, "subst:sg:loc:f"]			perspektywie	perspektywa	nkjp1m	nkjp1m_train.jsonl.gz	records	2478	tokens
+wagabundy	wagabunda	subst:sg:gen:m1					1				[["wagabunda"], 98, "subst:sg:gen:m1"]			wagabundy	wagabunda	nkjp1m	nkjp1m_train.jsonl.gz	records	2682	tokens
+inżynierii	inżynieria	subst:sg:dat:f					1				[["inżynieria"], 98, "subst:sg:dat:f"]			inżynierii	inżynieria	nkjp1m	nkjp1m_train.jsonl.gz	records	2868	tokens
+projekcie	projekt	subst:sg:loc:m3					1				[["projekt"], 98, "subst:sg:loc:m3"]			projekcie	projekt	nkjp1m	nkjp1m_train.jsonl.gz	records	2946	tokens
+bezdyskusyjnie	bezdyskusyjnie	adv:pos					1				[["bezdyskusyjnie"], 98, "adv:pos"]			bezdyskusyjnie	bezdyskusyjnie	nkjp1m	nkjp1m_train.jsonl.gz	records	3361	tokens
+za	za	part					1				[["za"], 34, "part"]			za	za	nkjp1m	nkjp1m_train.jsonl.gz	records	4340	tokens
+,	,	interp					1				[[","], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	4482	tokens
+nadarzają	nadarzać	fin:pl:ter:imperf					1				[["nadarzać"], 34, "fin:pl:ter:imperf"]			nadarzają	nadarzać	nkjp1m	nkjp1m_train.jsonl.gz	records	4612	tokens
+samochodowe	samochodowy	adj:pl:acc:m3:pos					1				[["samochodowy"], 98, "adj:pl:acc:m3:pos"]			samochodowe	samochodowy	nkjp1m	nkjp1m_train.jsonl.gz	records	4870	tokens
+on	on	ppron3:sg:nom:m1:ter:akc:npraep					1				[["on"], 34, "ppron3:sg:nom:m1:ter:akc:npraep"]			on	on	nkjp1m	nkjp1m_train.jsonl.gz	records	5285	tokens
+i	i	conj					1				[["i"], 34, "conj"]			i	i	nkjp1m	nkjp1m_train.jsonl.gz	records	5618	tokens
+żądni	żądny	adj:pl:nom:m1:pos					1				[["żądny"], 98, "adj:pl:nom:m1:pos"]			żądni	żądny	nkjp1m	nkjp1m_train.jsonl.gz	records	5887	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	5916	tokens
+wzmiankę	wzmianka	subst:sg:acc:f					1				[["wzmianka"], 98, "subst:sg:acc:f"]			wzmiankę	wzmianka	nkjp1m	nkjp1m_train.jsonl.gz	records	6118	tokens
+mszy	msza	subst:sg:loc:f					1				[["msza"], 98, "subst:sg:loc:f"]			mszy	msza	nkjp1m	nkjp1m_train.jsonl.gz	records	6364	tokens
+)	)	interp					1				[[")"], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	6519	tokens
+\"	\"	interp					1				[["\""], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	6569	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	6692	tokens
+uważa	uważać	fin:sg:ter:imperf					1				[["uważać"], 34, "fin:sg:ter:imperf"]			uważa	uważać	nkjp1m	nkjp1m_train.jsonl.gz	records	6785	tokens
+lecz	lecz	conj					1				[["lecz"], 34, "conj"]			lecz	lecz	nkjp1m	nkjp1m_train.jsonl.gz	records	6837	tokens
+aparatu	aparat	subst:sg:gen:m3					1				[["aparat"], 98, "subst:sg:gen:m3"]			aparatu	aparat	nkjp1m	nkjp1m_train.jsonl.gz	records	6998	tokens
+okazji	okazja	subst:sg:loc:f					1				[["okazja"], 98, "subst:sg:loc:f"]			okazji	okazja	nkjp1m	nkjp1m_train.jsonl.gz	records	7286	tokens
+zewnętrzna	zewnętrzny	adj:sg:nom:f:pos					1				[["zewnętrzny"], 98, "adj:sg:nom:f:pos"]			zewnętrzna	zewnętrzny	nkjp1m	nkjp1m_train.jsonl.gz	records	7435	tokens
+Ch	Ch	brev:pun					1				[["Ch"], 33, "brev:pun"]			ch	ch	nkjp1m	nkjp1m_train.jsonl.gz	records	7566	tokens
+od	od	prep:gen:nwok					1				[["od"], 34, "prep:gen:nwok"]			od	od	nkjp1m	nkjp1m_train.jsonl.gz	records	7736	tokens
+się	się	part					1				[["się"], 34, "part"]			się	się	nkjp1m	nkjp1m_train.jsonl.gz	records	8015	tokens
+pomiędzy	pomiędzy	prep:inst					1				[["pomiędzy"], 34, "prep:inst"]			pomiędzy	pomiędzy	nkjp1m	nkjp1m_train.jsonl.gz	records	8318	tokens
+architekt	architekt	subst:sg:nom:m1					1				[["architekt"], 98, "subst:sg:nom:m1"]			architekt	architekt	nkjp1m	nkjp1m_train.jsonl.gz	records	8479	tokens
+była	być	praet:sg:f:imperf					1				[["być"], 34, "praet:sg:f:imperf"]			była	być	nkjp1m	nkjp1m_train.jsonl.gz	records	8569	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	8803	tokens
+Komitetu	komitet	subst:sg:gen:m3					1				[["komitet"], 98, "subst:sg:gen:m3"]			komitetu	komitet	nkjp1m	nkjp1m_train.jsonl.gz	records	8907	tokens
+jak	jak	adv:pos					1				[["jak"], 98, "adv:pos"]			jak	jak	nkjp1m	nkjp1m_train.jsonl.gz	records	9292	tokens
+gorzej	źle	adv:com					1				[["źle"], 98, "adv:com"]			gorzej	źle	nkjp1m	nkjp1m_train.jsonl.gz	records	9293	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	9434	tokens
+doświadczenia	doświadczenie	subst:sg:gen:n:ncol					1				[["doświadczenie"], 98, "subst:sg:gen:n:ncol"]			doświadczenia	doświadczenie	nkjp1m	nkjp1m_train.jsonl.gz	records	9572	tokens
+wyraźną	wyraźny	adj:sg:inst:f:pos					1				[["wyraźny"], 98, "adj:sg:inst:f:pos"]			wyraźną	wyraźny	nkjp1m	nkjp1m_train.jsonl.gz	records	9628	tokens
+w	w	prep:loc:nwok					1				[["w"], 34, "prep:loc:nwok"]			w	w	nkjp1m	nkjp1m_train.jsonl.gz	records	9639	tokens
+trójwymiarowych	trójwymiarowy	adj:pl:gen:f:pos					1				[["trójwymiarowy"], 98, "adj:pl:gen:f:pos"]			trójwymiarowych	trójwymiarowy	nkjp1m	nkjp1m_train.jsonl.gz	records	9819	tokens
+wnosiły	wnosić	praet:pl:n:imperf					1				[["wnosić"], 34, "praet:pl:n:imperf"]			wnosiły	wnosić	nkjp1m	nkjp1m_train.jsonl.gz	records	9854	tokens
+mamy	mieć	fin:pl:pri:imperf					1				[["mieć"], 34, "fin:pl:pri:imperf"]			mamy	mieć	nkjp1m	nkjp1m_train.jsonl.gz	records	9885	tokens
+ponadto	ponadto	part					1				[["ponadto"], 34, "part"]			ponadto	ponadto	nkjp1m	nkjp1m_train.jsonl.gz	records	9934	tokens
+dotyczy	dotyczyć	fin:sg:ter:imperf					1				[["dotyczyć"], 34, "fin:sg:ter:imperf"]			dotyczy	dotyczyć	nkjp1m	nkjp1m_train.jsonl.gz	records	10053	tokens
+zupełnie	zupełnie	adv:pos					1				[["zupełnie"], 98, "adv:pos"]			zupełnie	zupełnie	nkjp1m	nkjp1m_train.jsonl.gz	records	10602	tokens
+na	na	prep:loc					1				[["na"], 34, "prep:loc"]			na	na	nkjp1m	nkjp1m_train.jsonl.gz	records	10940	tokens
+A	a	conj					1				[["a"], 34, "conj"]			a	a	nkjp1m	nkjp1m_train.jsonl.gz	records	11118	tokens
+działalność	działalność	subst:sg:acc:f					1				[["działalność"], 98, "subst:sg:acc:f"]			działalność	działalność	nkjp1m	nkjp1m_train.jsonl.gz	records	11194	tokens
+,	,	interp					1				[[","], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	11720	tokens
+2002	2002	dig					1				[["2002"], 34, "dig"]					nkjp1m	nkjp1m_train.jsonl.gz	records	11736	tokens
+to	to	pred					1				[["to"], 34, "pred"]			to	to	nkjp1m	nkjp1m_train.jsonl.gz	records	12360	tokens
+przewieziona	przewieźć	ppas:sg:nom:f:perf:aff					1				[["przewieźć"], 18, "ppas:sg:nom:f:perf:aff"]			przewieziona	przewieźć	nkjp1m	nkjp1m_train.jsonl.gz	records	12669	tokens
+zachodnim	zachodni	adj:pl:dat:f:pos					1				[["zachodni"], 98, "adj:pl:dat:f:pos"]			zachodnim	zachodni	nkjp1m	nkjp1m_train.jsonl.gz	records	13261	tokens
+właśnie	właśnie	part					1				[["właśnie"], 34, "part"]			właśnie	właśnie	nkjp1m	nkjp1m_train.jsonl.gz	records	13628	tokens
+broni	broń	subst:sg:gen:f					1				[["broń"], 98, "subst:sg:gen:f"]			broni	broń	nkjp1m	nkjp1m_train.jsonl.gz	records	13992	tokens
+Gregory	Gregory	subst:sg:inst:m1					1				[["Gregory"], 98, "subst:sg:inst:m1"]			gregory	gregory	nkjp1m	nkjp1m_train.jsonl.gz	records	14114	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	14136	tokens
+padok	padok	subst:sg:acc:m3					1				[["padok"], 98, "subst:sg:acc:m3"]			padok	padok	nkjp1m	nkjp1m_train.jsonl.gz	records	15046	tokens
+dostrzec	dostrzec	inf:perf					1				[["dostrzec"], 34, "inf:perf"]			dostrzec	dostrzec	nkjp1m	nkjp1m_train.jsonl.gz	records	15142	tokens
+dla	dla	prep:gen					1				[["dla"], 34, "prep:gen"]			dla	dla	nkjp1m	nkjp1m_train.jsonl.gz	records	15188	tokens
+,	,	interp					1				[[","], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	15496	tokens
+smakołykami	smakołyk	subst:pl:inst:m3					1				[["smakołyk"], 98, "subst:pl:inst:m3"]			smakołykami	smakołyk	nkjp1m	nkjp1m_train.jsonl.gz	records	15556	tokens
+prowadzonym	prowadzić	ppas:sg:loc:n:imperf:aff					1				[["prowadzić"], 18, "ppas:sg:loc:n:imperf:aff"]			prowadzonym	prowadzić	nkjp1m	nkjp1m_train.jsonl.gz	records	15764	tokens
+dobre	dobry	adj:sg:acc:n:pos					1				[["dobry"], 98, "adj:sg:acc:n:pos"]			dobre	dobry	nkjp1m	nkjp1m_train.jsonl.gz	records	15777	tokens
+bąkam	bąkać	fin:sg:pri:imperf					1				[["bąkać"], 34, "fin:sg:pri:imperf"]			bąkam	bąkać	nkjp1m	nkjp1m_train.jsonl.gz	records	16079	tokens
+z	z	prep:inst:nwok					1				[["z"], 34, "prep:inst:nwok"]			z	z	nkjp1m	nkjp1m_train.jsonl.gz	records	16138	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	16188	tokens
+finansową	finansowy	adj:sg:acc:f:pos					1				[["finansowy"], 98, "adj:sg:acc:f:pos"]			finansową	finansowy	nkjp1m	nkjp1m_train.jsonl.gz	records	16232	tokens
+?	?	interp					1				[["?"], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	16407	tokens
+córki	córka	subst:sg:gen:f					1				[["córka"], 98, "subst:sg:gen:f"]			córki	córka	nkjp1m	nkjp1m_train.jsonl.gz	records	16417	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	16879	tokens
+,	,	interp					1				[[","], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	17245	tokens
+(	(	interp					1				[["("], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	17292	tokens
+temat	temat	subst:sg:acc:m3					1				[["temat"], 98, "subst:sg:acc:m3"]			temat	temat	nkjp1m	nkjp1m_train.jsonl.gz	records	17844	tokens
+,	,	interp					1				[[","], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	17975	tokens
+,	,	interp					1				[[","], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	18208	tokens
+będzie	być	bedzie:sg:ter:imperf					1				[["być"], 34, "bedzie:sg:ter:imperf"]			będzie	być	nkjp1m	nkjp1m_train.jsonl.gz	records	18253	tokens
+MPEC	MPEC	subst:sg:gen:n:ncol					1				[["MPEC"], 98, "subst:sg:gen:n:ncol"]			mpec	mpec	nkjp1m	nkjp1m_train.jsonl.gz	records	18513	tokens
+na	na	prep:loc					1				[["na"], 34, "prep:loc"]			na	na	nkjp1m	nkjp1m_train.jsonl.gz	records	18556	tokens
+Podgórnym	podgórny	adj:sg:loc:n:pos					1				[["podgórny"], 98, "adj:sg:loc:n:pos"]			podgórnym	podgórny	nkjp1m	nkjp1m_train.jsonl.gz	records	18631	tokens
+wznoszącym	wznosić	pact:sg:loc:n:imperf:aff					1				[["wznosić"], 18, "pact:sg:loc:n:imperf:aff"]			wznoszącym	wznosić	nkjp1m	nkjp1m_train.jsonl.gz	records	18867	tokens
+umożliwić	umożliwić	inf:perf					1				[["umożliwić"], 34, "inf:perf"]			umożliwić	umożliwić	nkjp1m	nkjp1m_train.jsonl.gz	records	18911	tokens
+dofinansowanie	dofinansować	ger:sg:acc:n:perf:aff					1				[["dofinansować"], 18, "ger:sg:acc:n:perf:aff"]			dofinansowanie	dofinansować	nkjp1m	nkjp1m_train.jsonl.gz	records	18983	tokens
+czasowe	czasowy	adj:sg:nom:n:pos					1				[["czasowy"], 98, "adj:sg:nom:n:pos"]			czasowe	czasowy	nkjp1m	nkjp1m_train.jsonl.gz	records	19298	tokens
+wiedzy	wiedza	subst:sg:gen:f					1				[["wiedza"], 98, "subst:sg:gen:f"]			wiedzy	wiedza	nkjp1m	nkjp1m_train.jsonl.gz	records	19326	tokens
+,	,	interp					1				[[","], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	19380	tokens
+znaleźli	znaleźć	praet:pl:m1:perf					1				[["znaleźć"], 34, "praet:pl:m1:perf"]			znaleźli	znaleźć	nkjp1m	nkjp1m_train.jsonl.gz	records	19457	tokens
+to	to	subst:sg:acc:n:ncol					1				[["to"], 98, "subst:sg:acc:n:ncol"]			to	to	nkjp1m	nkjp1m_train.jsonl.gz	records	19505	tokens
+z	z	prep:gen:nwok					1				[["z"], 34, "prep:gen:nwok"]			z	z	nkjp1m	nkjp1m_train.jsonl.gz	records	19925	tokens
+najdroższy	drogi	adj:sg:nom:m3:sup					1				[["drogi"], 98, "adj:sg:nom:m3:sup"]			najdroższy	drogi	nkjp1m	nkjp1m_train.jsonl.gz	records	19937	tokens
+jakie	jaki	adj:pl:nom:m3:pos					1				[["jaki"], 98, "adj:pl:nom:m3:pos"]			jakie	jaki	nkjp1m	nkjp1m_train.jsonl.gz	records	20247	tokens
+ETA	ETA	subst:sg:nom:f					1				[["ETA"], 98, "subst:sg:nom:f"]			eta	eta	nkjp1m	nkjp1m_train.jsonl.gz	records	20274	tokens
+w	w	prep:loc:nwok					1				[["w"], 34, "prep:loc:nwok"]			w	w	nkjp1m	nkjp1m_train.jsonl.gz	records	20449	tokens
+w	w	prep:loc:nwok					1				[["w"], 34, "prep:loc:nwok"]			w	w	nkjp1m	nkjp1m_train.jsonl.gz	records	20668	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	20992	tokens
+zamieszki	zamieszki	subst:pl:nom:n:pt					1				[["zamieszki"], 98, "subst:pl:nom:n:pt"]			zamieszki	zamieszki	nkjp1m	nkjp1m_train.jsonl.gz	records	21026	tokens
+prywatny	prywatny	adj:sg:acc:m3:pos					1				[["prywatny"], 98, "adj:sg:acc:m3:pos"]			prywatny	prywatny	nkjp1m	nkjp1m_train.jsonl.gz	records	21057	tokens
+nadajniki	nadajnik	subst:pl:nom:m3					1				[["nadajnik"], 98, "subst:pl:nom:m3"]			nadajniki	nadajnik	nkjp1m	nkjp1m_train.jsonl.gz	records	21083	tokens
+przedziału	przedział	subst:sg:gen:m3					1				[["przedział"], 98, "subst:sg:gen:m3"]			przedziału	przedział	nkjp1m	nkjp1m_train.jsonl.gz	records	21319	tokens
+do	do	prep:gen					1				[["do"], 34, "prep:gen"]			do	do	nkjp1m	nkjp1m_train.jsonl.gz	records	21906	tokens
+,	,	interp					1				[[","], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	22023	tokens
+–	–	interp					1				[["–"], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	22271	tokens
+zakładu	zakład	subst:sg:gen:m3					1				[["zakład"], 98, "subst:sg:gen:m3"]			zakładu	zakład	nkjp1m	nkjp1m_train.jsonl.gz	records	22332	tokens
+wyraz	wyraz	subst:sg:acc:m3					1				[["wyraz"], 98, "subst:sg:acc:m3"]			wyraz	wyraz	nkjp1m	nkjp1m_train.jsonl.gz	records	22500	tokens
+ludzi	człowiek	subst:pl:acc:m1					1				[["człowiek"], 98, "subst:pl:acc:m1"]			ludzi	człowiek	nkjp1m	nkjp1m_train.jsonl.gz	records	22687	tokens
+rzekę	rzeka	subst:sg:acc:f					1				[["rzeka"], 98, "subst:sg:acc:f"]			rzekę	rzeka	nkjp1m	nkjp1m_train.jsonl.gz	records	22800	tokens
+,	,	interp					1				[[","], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	22804	tokens
+obłażący	obłazić	pact:sg:acc:m3:imperf:aff					1				[["obłazić"], 18, "pact:sg:acc:m3:imperf:aff"]			obłażący	obłazić	nkjp1m	nkjp1m_train.jsonl.gz	records	22813	tokens
+Natychmiast	natychmiast	adv					1				[["natychmiast"], 98, "adv"]			natychmiast	natychmiast	nkjp1m	nkjp1m_train.jsonl.gz	records	22939	tokens
+Tak	tak	part					1				[["tak"], 34, "part"]			tak	tak	nkjp1m	nkjp1m_train.jsonl.gz	records	24434	tokens
+zobaczysz	zobaczyć	fin:sg:sec:perf					1				[["zobaczyć"], 34, "fin:sg:sec:perf"]			zobaczysz	zobaczyć	nkjp1m	nkjp1m_train.jsonl.gz	records	24559	tokens
+Tak	tak	part					1				[["tak"], 34, "part"]			tak	tak	nkjp1m	nkjp1m_train.jsonl.gz	records	24980	tokens
+załatwię	załatwić	fin:sg:pri:perf					1				[["załatwić"], 34, "fin:sg:pri:perf"]			załatwię	załatwić	nkjp1m	nkjp1m_train.jsonl.gz	records	25033	tokens
+Postanowił	postanowić	praet:sg:m1:perf					1				[["postanowić"], 34, "praet:sg:m1:perf"]			postanowił	postanowić	nkjp1m	nkjp1m_train.jsonl.gz	records	25740	tokens
+miar	miara	subst:pl:gen:f					1				[["miara"], 98, "subst:pl:gen:f"]			miar	miara	nkjp1m	nkjp1m_train.jsonl.gz	records	25941	tokens
+zmieszanie	zmieszanie	subst:sg:acc:n:ncol					1				[["zmieszanie"], 98, "subst:sg:acc:n:ncol"]			zmieszanie	zmieszanie	nkjp1m	nkjp1m_train.jsonl.gz	records	26370	tokens
+działających	działać	pact:pl:acc:m1:imperf:aff					1				[["działać"], 18, "pact:pl:acc:m1:imperf:aff"]			działających	działać	nkjp1m	nkjp1m_train.jsonl.gz	records	26587	tokens
+TATO	tato	subst:sg:nom:m1					1				[["tato"], 98, "subst:sg:nom:m1"]			tato	tato	nkjp1m	nkjp1m_train.jsonl.gz	records	26789	tokens
+zasłonięto	zasłonić	imps:perf					1				[["zasłonić"], 34, "imps:perf"]			zasłonięto	zasłonić	nkjp1m	nkjp1m_train.jsonl.gz	records	27318	tokens
+będzie	być	bedzie:sg:ter:imperf					1				[["być"], 34, "bedzie:sg:ter:imperf"]			będzie	być	nkjp1m	nkjp1m_train.jsonl.gz	records	28122	tokens
+Chyba	chyba	part					1				[["chyba"], 34, "part"]			chyba	chyba	nkjp1m	nkjp1m_train.jsonl.gz	records	28151	tokens
+?	?	interp					1				[["?"], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	28412	tokens
+rezygnacji	rezygnacja	subst:sg:gen:f					1				[["rezygnacja"], 98, "subst:sg:gen:f"]			rezygnacji	rezygnacja	nkjp1m	nkjp1m_train.jsonl.gz	records	28499	tokens
+Blondynka	blondynka	subst:sg:nom:f					1				[["blondynka"], 98, "subst:sg:nom:f"]			blondynka	blondynka	nkjp1m	nkjp1m_train.jsonl.gz	records	29303	tokens
+wzrok	wzrok	subst:sg:nom:m3					1				[["wzrok"], 98, "subst:sg:nom:m3"]			wzrok	wzrok	nkjp1m	nkjp1m_train.jsonl.gz	records	29365	tokens
+\"	\"	interp					1				[["\""], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	29580	tokens
+będzie	być	bedzie:sg:ter:imperf					1				[["być"], 34, "bedzie:sg:ter:imperf"]			będzie	być	nkjp1m	nkjp1m_train.jsonl.gz	records	29629	tokens
+fioletowym	fioletowy	adj:sg:loc:m3:pos					1				[["fioletowy"], 98, "adj:sg:loc:m3:pos"]			fioletowym	fioletowy	nkjp1m	nkjp1m_train.jsonl.gz	records	29750	tokens
+a	a	conj					1				[["a"], 34, "conj"]			a	a	nkjp1m	nkjp1m_train.jsonl.gz	records	29861	tokens
+Przeniosła	przenieść	praet:sg:f:perf					1				[["przenieść"], 34, "praet:sg:f:perf"]			przeniosła	przenieść	nkjp1m	nkjp1m_train.jsonl.gz	records	30135	tokens
+toaletowego	toaletowy	adj:sg:gen:m3:pos					1				[["toaletowy"], 98, "adj:sg:gen:m3:pos"]			toaletowego	toaletowy	nkjp1m	nkjp1m_train.jsonl.gz	records	30958	tokens
+prostych	prosty	adj:pl:gen:f:pos					1				[["prosty"], 98, "adj:pl:gen:f:pos"]			prostych	prosty	nkjp1m	nkjp1m_train.jsonl.gz	records	30990	tokens
+w	w	prep:loc:nwok					1				[["w"], 34, "prep:loc:nwok"]			w	w	nkjp1m	nkjp1m_train.jsonl.gz	records	31191	tokens
+ślad	ślad	subst:sg:nom:m3					1				[["ślad"], 98, "subst:sg:nom:m3"]			ślad	ślad	nkjp1m	nkjp1m_train.jsonl.gz	records	31751	tokens
+stada	stado	subst:sg:gen:n:ncol					1				[["stado"], 98, "subst:sg:gen:n:ncol"]			stada	stado	nkjp1m	nkjp1m_train.jsonl.gz	records	32028	tokens
+która	który	adj:sg:nom:f:pos					1				[["który"], 98, "adj:sg:nom:f:pos"]			która	który	nkjp1m	nkjp1m_train.jsonl.gz	records	32340	tokens
+strzelnicy	strzelnica	subst:sg:gen:f					1				[["strzelnica"], 98, "subst:sg:gen:f"]			strzelnicy	strzelnica	nkjp1m	nkjp1m_train.jsonl.gz	records	32380	tokens
+żagiel	żagiel	subst:sg:acc:m3					1				[["żagiel"], 98, "subst:sg:acc:m3"]			żagiel	żagiel	nkjp1m	nkjp1m_train.jsonl.gz	records	32497	tokens
+jeszcze	jeszcze	part					1				[["jeszcze"], 34, "part"]			jeszcze	jeszcze	nkjp1m	nkjp1m_train.jsonl.gz	records	33751	tokens
+–	–	interp					1				[["–"], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	33764	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	34295	tokens
+małżeństwa	małżeństwo	subst:sg:gen:n:ncol					1				[["małżeństwo"], 98, "subst:sg:gen:n:ncol"]			małżeństwa	małżeństwo	nkjp1m	nkjp1m_train.jsonl.gz	records	34559	tokens
+zwrot	zwrot	subst:sg:nom:m3					1				[["zwrot"], 98, "subst:sg:nom:m3"]			zwrot	zwrot	nkjp1m	nkjp1m_train.jsonl.gz	records	34651	tokens
+patrząc	patrzeć	pcon:imperf					1				[["patrzeć"], 34, "pcon:imperf"]			patrząc	patrzeć	nkjp1m	nkjp1m_train.jsonl.gz	records	34779	tokens
+synowie	syn	subst:pl:nom:m1					1				[["syn"], 98, "subst:pl:nom:m1"]			synowie	syn	nkjp1m	nkjp1m_train.jsonl.gz	records	34932	tokens
+emira	emir	subst:sg:gen:m1					1				[["emir"], 98, "subst:sg:gen:m1"]			emira	emir	nkjp1m	nkjp1m_train.jsonl.gz	records	34937	tokens
+?	?	interp					1				[["?"], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	35006	tokens
+nieporozumień	nieporozumienie	subst:pl:gen:n:ncol					1				[["nieporozumienie"], 98, "subst:pl:gen:n:ncol"]			nieporozumień	nieporozumienie	nkjp1m	nkjp1m_train.jsonl.gz	records	35042	tokens
+Z	z	prep:gen:nwok					1				[["z"], 34, "prep:gen:nwok"]			z	z	nkjp1m	nkjp1m_train.jsonl.gz	records	35170	tokens
+nic	nic	subst:sg:acc:n:ncol					1				[["nic"], 98, "subst:sg:acc:n:ncol"]			nic	nic	nkjp1m	nkjp1m_train.jsonl.gz	records	35173	tokens
+rwanej	rwać	ppas:sg:gen:f:imperf:aff					1				[["rwać"], 18, "ppas:sg:gen:f:imperf:aff"]			rwanej	rwać	nkjp1m	nkjp1m_train.jsonl.gz	records	35363	tokens
+Bug	Bug	subst:sg:nom:m3					1				[["Bug"], 98, "subst:sg:nom:m3"]			bug	bug	nkjp1m	nkjp1m_train.jsonl.gz	records	35501	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	35772	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	35917	tokens
+pozostaje	pozostawać	fin:sg:ter:imperf					1				[["pozostawać"], 34, "fin:sg:ter:imperf"]			pozostaje	pozostawać	nkjp1m	nkjp1m_train.jsonl.gz	records	35919	tokens
+końcu	koniec	subst:sg:loc:m3					1				[["koniec"], 98, "subst:sg:loc:m3"]			końcu	koniec	nkjp1m	nkjp1m_train.jsonl.gz	records	36172	tokens
+taka	taki	adj:sg:nom:f:pos					1				[["taki"], 98, "adj:sg:nom:f:pos"]			taka	taki	nkjp1m	nkjp1m_train.jsonl.gz	records	36996	tokens
+studentów	student	subst:pl:gen:m1					1				[["student"], 98, "subst:pl:gen:m1"]			studentów	student	nkjp1m	nkjp1m_train.jsonl.gz	records	37077	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	37479	tokens
+przeszło	przeszło	part					1				[["przeszło"], 34, "part"]			przeszło	przeszło	nkjp1m	nkjp1m_train.jsonl.gz	records	37499	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	38601	tokens
+(	(	interp					1				[["("], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	38748	tokens
+z	z	prep:inst:nwok					1				[["z"], 34, "prep:inst:nwok"]			z	z	nkjp1m	nkjp1m_train.jsonl.gz	records	38976	tokens
+dążenie	dążenie	subst:sg:nom:n:ncol					1				[["dążenie"], 98, "subst:sg:nom:n:ncol"]			dążenie	dążenie	nkjp1m	nkjp1m_train.jsonl.gz	records	38998	tokens
+nowoczesnych	nowoczesny	adj:pl:loc:m3:pos					1				[["nowoczesny"], 98, "adj:pl:loc:m3:pos"]			nowoczesnych	nowoczesny	nkjp1m	nkjp1m_train.jsonl.gz	records	39026	tokens
+deprawacja	deprawacja	subst:sg:nom:f					1				[["deprawacja"], 98, "subst:sg:nom:f"]			deprawacja	deprawacja	nkjp1m	nkjp1m_train.jsonl.gz	records	39112	tokens
+w	w	prep:acc:nwok					1				[["w"], 34, "prep:acc:nwok"]			w	w	nkjp1m	nkjp1m_train.jsonl.gz	records	39176	tokens
+,	,	interp					1				[[","], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	39204	tokens
+-	-	interp					1				[["-"], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	39639	tokens
+-	-	interp					1				[["-"], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	39690	tokens
+85	85	dig					1				[["85"], 34, "dig"]					nkjp1m	nkjp1m_train.jsonl.gz	records	40070	tokens
+na	na	prep:acc					1				[["na"], 34, "prep:acc"]			na	na	nkjp1m	nkjp1m_train.jsonl.gz	records	40114	tokens
+rodzinnej	rodzinny	adj:sg:loc:f:pos					1				[["rodzinny"], 98, "adj:sg:loc:f:pos"]			rodzinnej	rodzinny	nkjp1m	nkjp1m_train.jsonl.gz	records	41106	tokens
+piciem	pić	ger:sg:inst:n:imperf:aff					1				[["pić"], 18, "ger:sg:inst:n:imperf:aff"]			piciem	pić	nkjp1m	nkjp1m_train.jsonl.gz	records	41163	tokens
+wyrażenia	wyrażenie	subst:sg:gen:n:ncol					1				[["wyrażenie"], 98, "subst:sg:gen:n:ncol"]			wyrażenia	wyrażenie	nkjp1m	nkjp1m_train.jsonl.gz	records	41197	tokens
+\"	\"	interp					1				[["\""], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	41361	tokens
+światowych	światowy	adj:pl:loc:m3:pos					1				[["światowy"], 98, "adj:pl:loc:m3:pos"]			światowych	światowy	nkjp1m	nkjp1m_train.jsonl.gz	records	41614	tokens
+przypieczętować	przypieczętować	inf:perf					1				[["przypieczętować"], 34, "inf:perf"]			przypieczętować	przypieczętować	nkjp1m	nkjp1m_train.jsonl.gz	records	42025	tokens
+wydarzenia	wydarzenie	subst:pl:nom:n:ncol					1				[["wydarzenie"], 98, "subst:pl:nom:n:ncol"]			wydarzenia	wydarzenie	nkjp1m	nkjp1m_train.jsonl.gz	records	42228	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	42349	tokens
+oskarżonego	oskarżony	subst:sg:gen:m1					1				[["oskarżony"], 98, "subst:sg:gen:m1"]			oskarżonego	oskarżony	nkjp1m	nkjp1m_train.jsonl.gz	records	42612	tokens
+do	do	prep:gen					1				[["do"], 34, "prep:gen"]			do	do	nkjp1m	nkjp1m_train.jsonl.gz	records	42631	tokens
+kontroler	kontroler	subst:sg:nom:m1					1				[["kontroler"], 98, "subst:sg:nom:m1"]			kontroler	kontroler	nkjp1m	nkjp1m_train.jsonl.gz	records	42718	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	42741	tokens
+ust	ustęp	brev:pun					1				[["ustęp"], 33, "brev:pun"]			ust	ustęp	nkjp1m	nkjp1m_train.jsonl.gz	records	42797	tokens
+zasiłkami	zasiłek	subst:pl:inst:m3					1				[["zasiłek"], 98, "subst:pl:inst:m3"]			zasiłkami	zasiłek	nkjp1m	nkjp1m_train.jsonl.gz	records	42865	tokens
+mogą	móc	fin:pl:ter:imperf					1				[["móc"], 34, "fin:pl:ter:imperf"]			mogą	móc	nkjp1m	nkjp1m_train.jsonl.gz	records	42987	tokens
+przewlekaniu	przewlekać	ger:sg:dat:n:imperf:aff					1				[["przewlekać"], 18, "ger:sg:dat:n:imperf:aff"]			przewlekaniu	przewlekać	nkjp1m	nkjp1m_train.jsonl.gz	records	43013	tokens
+cyfrowy	cyfrowy	adj:sg:nom:m3:pos					1				[["cyfrowy"], 98, "adj:sg:nom:m3:pos"]			cyfrowy	cyfrowy	nkjp1m	nkjp1m_train.jsonl.gz	records	43059	tokens
+obowiązki	obowiązek	subst:pl:acc:m3					1				[["obowiązek"], 98, "subst:pl:acc:m3"]			obowiązki	obowiązek	nkjp1m	nkjp1m_train.jsonl.gz	records	43238	tokens
+kulturalnej	kulturalny	adj:sg:gen:f:pos					1				[["kulturalny"], 98, "adj:sg:gen:f:pos"]			kulturalnej	kulturalny	nkjp1m	nkjp1m_train.jsonl.gz	records	43264	tokens
+później	późno	adv:com					1				[["późno"], 98, "adv:com"]			później	późno	nkjp1m	nkjp1m_train.jsonl.gz	records	43404	tokens
+akcyzy	akcyza	subst:sg:gen:f					1				[["akcyza"], 98, "subst:sg:gen:f"]			akcyzy	akcyza	nkjp1m	nkjp1m_train.jsonl.gz	records	43473	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	43746	tokens
+nie	nie	part					1				[["nie"], 34, "part"]			nie	nie	nkjp1m	nkjp1m_train.jsonl.gz	records	44117	tokens
+krzesełek	krzesełko	subst:pl:gen:n:ncol					1				[["krzesełko"], 98, "subst:pl:gen:n:ncol"]			krzesełek	krzesełko	nkjp1m	nkjp1m_train.jsonl.gz	records	44292	tokens
+kwietnia	kwiecień	subst:sg:gen:m3					1				[["kwiecień"], 98, "subst:sg:gen:m3"]			kwietnia	kwiecień	nkjp1m	nkjp1m_train.jsonl.gz	records	44323	tokens
+Kochanowskimi	Kochanowski	subst:pl:inst:m1					1				[["Kochanowski"], 98, "subst:pl:inst:m1"]			kochanowskimi	kochanowski	nkjp1m	nkjp1m_train.jsonl.gz	records	44545	tokens
+o	o	prep:acc					1				[["o"], 34, "prep:acc"]			o	o	nkjp1m	nkjp1m_train.jsonl.gz	records	44685	tokens
+Bailly	Bailly	subst:sg:nom:m1					1				[["Bailly"], 98, "subst:sg:nom:m1"]			bailly	bailly	nkjp1m	nkjp1m_train.jsonl.gz	records	44712	tokens
+jasno	jasno	adv:pos					1				[["jasno"], 98, "adv:pos"]			jasno	jasno	nkjp1m	nkjp1m_train.jsonl.gz	records	44868	tokens
+politycy	polityk	subst:pl:nom:m1					1				[["polityk"], 98, "subst:pl:nom:m1"]			politycy	polityk	nkjp1m	nkjp1m_train.jsonl.gz	records	44968	tokens
+również	również	part					1				[["również"], 34, "part"]			również	również	nkjp1m	nkjp1m_train.jsonl.gz	records	45051	tokens
+wymaga	wymagać	fin:sg:ter:imperf					1				[["wymagać"], 34, "fin:sg:ter:imperf"]			wymaga	wymagać	nkjp1m	nkjp1m_train.jsonl.gz	records	45066	tokens
+PKB	PKB	subst:sg:gen:m3					1				[["PKB"], 98, "subst:sg:gen:m3"]			pkb	pkb	nkjp1m	nkjp1m_train.jsonl.gz	records	45248	tokens
+swego	swój	adj:sg:gen:m3:pos					1				[["swój"], 98, "adj:sg:gen:m3:pos"]			swego	swój	nkjp1m	nkjp1m_train.jsonl.gz	records	45743	tokens
+czasu	czas	subst:sg:gen:m3					1				[["czas"], 98, "subst:sg:gen:m3"]			czasu	czas	nkjp1m	nkjp1m_train.jsonl.gz	records	45785	tokens
+fakcie	fakt	subst:sg:loc:m3					1				[["fakt"], 98, "subst:sg:loc:m3"]			fakcie	fakt	nkjp1m	nkjp1m_train.jsonl.gz	records	45789	tokens
+88	88	dig					1				[["88"], 34, "dig"]					nkjp1m	nkjp1m_train.jsonl.gz	records	45805	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	45849	tokens
+filarami	filar	subst:pl:inst:m3					1				[["filar"], 98, "subst:pl:inst:m3"]			filarami	filar	nkjp1m	nkjp1m_train.jsonl.gz	records	46393	tokens
+że	że	comp					1				[["że"], 34, "comp"]			że	że	nkjp1m	nkjp1m_train.jsonl.gz	records	46499	tokens
+się	się	part					1				[["się"], 34, "part"]			się	się	nkjp1m	nkjp1m_train.jsonl.gz	records	46624	tokens
+kulturalny	kulturalny	adj:sg:nom:m3:pos					1				[["kulturalny"], 98, "adj:sg:nom:m3:pos"]			kulturalny	kulturalny	nkjp1m	nkjp1m_train.jsonl.gz	records	46746	tokens
+79	79	dig					1				[["79"], 34, "dig"]					nkjp1m	nkjp1m_train.jsonl.gz	records	46905	tokens
+o	o	prep:acc					1				[["o"], 34, "prep:acc"]			o	o	nkjp1m	nkjp1m_train.jsonl.gz	records	47012	tokens
+–	–	interp					1				[["–"], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	47675	tokens
+pan	pan	subst:sg:nom:m1					1				[["pan"], 98, "subst:sg:nom:m1"]			pan	pan	nkjp1m	nkjp1m_train.jsonl.gz	records	47763	tokens
+mówił	mówić	praet:sg:m1:imperf					1				[["mówić"], 34, "praet:sg:m1:imperf"]			mówił	mówić	nkjp1m	nkjp1m_train.jsonl.gz	records	48935	tokens
+nie	nie	part					1				[["nie"], 34, "part"]			nie	nie	nkjp1m	nkjp1m_train.jsonl.gz	records	48953	tokens
+?	?	interp					1				[["?"], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	49761	tokens
+,	,	interp					1				[[","], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	49820	tokens
+rząd	rząd	subst:sg:nom:m3					1				[["rząd"], 98, "subst:sg:nom:m3"]			rząd	rząd	nkjp1m	nkjp1m_train.jsonl.gz	records	49857	tokens
+głównego	główny	adj:sg:acc:m1:pos					1				[["główny"], 98, "adj:sg:acc:m1:pos"]			głównego	główny	nkjp1m	nkjp1m_train.jsonl.gz	records	49941	tokens
+tempo	tempo	subst:sg:acc:n:ncol					1				[["tempo"], 98, "subst:sg:acc:n:ncol"]			tempo	tempo	nkjp1m	nkjp1m_train.jsonl.gz	records	50230	tokens
+Dziękuję	dziękować	fin:sg:pri:imperf					1				[["dziękować"], 34, "fin:sg:pri:imperf"]			dziękuję	dziękować	nkjp1m	nkjp1m_train.jsonl.gz	records	50354	tokens
+sprawy	sprawa	subst:pl:nom:f					1				[["sprawa"], 98, "subst:pl:nom:f"]			sprawy	sprawa	nkjp1m	nkjp1m_train.jsonl.gz	records	50463	tokens
+poprawek	poprawka	subst:pl:gen:f					1				[["poprawka"], 98, "subst:pl:gen:f"]			poprawek	poprawka	nkjp1m	nkjp1m_train.jsonl.gz	records	51051	tokens
+22	22	dig					1				[["22"], 34, "dig"]					nkjp1m	nkjp1m_train.jsonl.gz	records	51285	tokens
+rolnym	rolny	adj:sg:loc:m3:pos					1				[["rolny"], 98, "adj:sg:loc:m3:pos"]			rolnym	rolny	nkjp1m	nkjp1m_train.jsonl.gz	records	51452	tokens
+usłyszę	usłyszeć	fin:sg:pri:perf					1				[["usłyszeć"], 34, "fin:sg:pri:perf"]			usłyszę	usłyszeć	nkjp1m	nkjp1m_train.jsonl.gz	records	51475	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	51620	tokens
+czwartki	czwartek	subst:pl:acc:m3					1				[["czwartek"], 98, "subst:pl:acc:m3"]			czwartki	czwartek	nkjp1m	nkjp1m_train.jsonl.gz	records	51656	tokens
+tylko	tylko	conj					1				[["tylko"], 34, "conj"]			tylko	tylko	nkjp1m	nkjp1m_train.jsonl.gz	records	52058	tokens
+to	to	comp					1				[["to"], 34, "comp"]			to	to	nkjp1m	nkjp1m_train.jsonl.gz	records	52461	tokens
+jakiejś	jakiś	adj:sg:loc:f:pos					1				[["jakiś"], 98, "adj:sg:loc:f:pos"]			jakiejś	jakiś	nkjp1m	nkjp1m_train.jsonl.gz	records	52477	tokens
+–	–	interp					1				[["–"], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	53084	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	53777	tokens
+się	się	part					1				[["się"], 34, "part"]			się	się	nkjp1m	nkjp1m_train.jsonl.gz	records	54680	tokens
+–	–	interp					1				[["–"], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	55649	tokens
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	nkjp1m_train.jsonl.gz	records	55703	tokens
+go	on	ppron3:sg:gen:m1:ter:nakc:npraep					1				[["on"], 34, "ppron3:sg:gen:m1:ter:nakc:npraep"]			go	on	nkjp1m	nkjp1m_train.jsonl.gz	records	56140	tokens
+takie	taki	adj:sg:acc:n:pos					1				[["taki"], 98, "adj:sg:acc:n:pos"]			takie	taki	nkjp1m	nkjp1m_train.jsonl.gz	records	56691	tokens
+?	?	interp					1				[["?"], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	57030	tokens
+różne	różny	adj:pl:nom:m3:pos					1				[["różny"], 98, "adj:pl:nom:m3:pos"]			różne	różny	nkjp1m	nkjp1m_train.jsonl.gz	records	57317	tokens
+w	w	prep:loc:nwok					1				[["w"], 34, "prep:loc:nwok"]			w	w	nkjp1m	nkjp1m_train.jsonl.gz	records	57579	tokens
+nie	nie	part					1				[["nie"], 34, "part"]			nie	nie	nkjp1m	nkjp1m_train.jsonl.gz	records	58496	tokens
+Nowego	nowy	adj:sg:gen:m3:pos					1				[["nowy"], 98, "adj:sg:gen:m3:pos"]			nowego	nowy	nkjp1m	nkjp1m_train.jsonl.gz	records	58706	tokens
+siłą	siła	subst:sg:inst:f					1				[["siła"], 98, "subst:sg:inst:f"]			siłą	siła	nkjp1m	nkjp1m_train.jsonl.gz	records	58725	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	58919	tokens
+sprawę	sprawa	subst:sg:acc:f					1				[["sprawa"], 98, "subst:sg:acc:f"]			sprawę	sprawa	nkjp1m	nkjp1m_train.jsonl.gz	records	58921	tokens
+okazać	okazać	inf:perf					1				[["okazać"], 34, "inf:perf"]			okazać	okazać	nkjp1m	nkjp1m_train.jsonl.gz	records	58983	tokens
+wieś	wieś	subst:sg:nom:f					1				[["wieś"], 98, "subst:sg:nom:f"]			wieś	wieś	nkjp1m	nkjp1m_train.jsonl.gz	records	59010	tokens
+500	500	dig					1				[["500"], 34, "dig"]					nkjp1m	nkjp1m_train.jsonl.gz	records	59260	tokens
+Urząd	urząd	subst:sg:acc:m3					1				[["urząd"], 98, "subst:sg:acc:m3"]			urząd	urząd	nkjp1m	nkjp1m_train.jsonl.gz	records	59935	tokens
+tuż	tuż	adv					1				[["tuż"], 98, "adv"]			tuż	tuż	nkjp1m	nkjp1m_train.jsonl.gz	records	59956	tokens
+Nieoficjalnie	nieoficjalnie	adv:pos					1				[["nieoficjalnie"], 98, "adv:pos"]			nieoficjalnie	nieoficjalnie	nkjp1m	nkjp1m_train.jsonl.gz	records	60050	tokens
+lustracja	lustracja	subst:sg:nom:f					1				[["lustracja"], 98, "subst:sg:nom:f"]			lustracja	lustracja	nkjp1m	nkjp1m_train.jsonl.gz	records	60182	tokens
+w	w	prep:acc:nwok					1				[["w"], 34, "prep:acc:nwok"]			w	w	nkjp1m	nkjp1m_train.jsonl.gz	records	60214	tokens
+sława	sława	subst:sg:nom:f					1				[["sława"], 98, "subst:sg:nom:f"]			sława	sława	nkjp1m	nkjp1m_train.jsonl.gz	records	60371	tokens
+za	za	prep:acc					1				[["za"], 34, "prep:acc"]			za	za	nkjp1m	nkjp1m_train.jsonl.gz	records	60435	tokens
+Rysiek	Rysiek	subst:sg:nom:m1					1				[["Rysiek"], 98, "subst:sg:nom:m1"]			rysiek	rysiek	nkjp1m	nkjp1m_train.jsonl.gz	records	60861	tokens
+nie	nie	part					1				[["nie"], 34, "part"]			nie	nie	nkjp1m	nkjp1m_train.jsonl.gz	records	60887	tokens
+przestał	przestać	praet:sg:m1:perf					1				[["przestać"], 34, "praet:sg:m1:perf"]			przestał	przestać	nkjp1m	nkjp1m_train.jsonl.gz	records	61310	tokens
+dni	dzień	subst:pl:nom:m3					1				[["dzień"], 98, "subst:pl:nom:m3"]			dni	dzień	nkjp1m	nkjp1m_train.jsonl.gz	records	61543	tokens
+skierowanych	skierować	ppas:pl:gen:n:perf:aff					1				[["skierować"], 18, "ppas:pl:gen:n:perf:aff"]			skierowanych	skierować	nkjp1m	nkjp1m_train.jsonl.gz	records	61754	tokens
+,	,	interp					1				[[","], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	61772	tokens
+podczas	podczas	prep:gen					1				[["podczas"], 34, "prep:gen"]			podczas	podczas	nkjp1m	nkjp1m_train.jsonl.gz	records	61802	tokens
+,	,	interp					1				[[","], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	62010	tokens
+wniosek	wniosek	subst:sg:nom:m3					1				[["wniosek"], 98, "subst:sg:nom:m3"]			wniosek	wniosek	nkjp1m	nkjp1m_train.jsonl.gz	records	62076	tokens
+na	na	prep:acc					1				[["na"], 34, "prep:acc"]			na	na	nkjp1m	nkjp1m_train.jsonl.gz	records	62182	tokens
+przykład	przykład	subst:sg:acc:m3					1				[["przykład"], 98, "subst:sg:acc:m3"]			przykład	przykład	nkjp1m	nkjp1m_train.jsonl.gz	records	62214	tokens
+całości	całość	subst:sg:loc:f					1				[["całość"], 98, "subst:sg:loc:f"]			całości	całość	nkjp1m	nkjp1m_train.jsonl.gz	records	62609	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	62612	tokens
+pytanie	pytanie	subst:sg:nom:n:ncol					1				[["pytanie"], 98, "subst:sg:nom:n:ncol"]			pytanie	pytanie	nkjp1m	nkjp1m_train.jsonl.gz	records	62743	tokens
+to	to	subst:sg:acc:n:ncol					1				[["to"], 98, "subst:sg:acc:n:ncol"]			to	to	nkjp1m	nkjp1m_train.jsonl.gz	records	63049	tokens
+na	na	prep:acc					1				[["na"], 34, "prep:acc"]			na	na	nkjp1m	nkjp1m_train.jsonl.gz	records	63225	tokens
+Tłumek	tłumek	subst:sg:nom:m3					1				[["tłumek"], 98, "subst:sg:nom:m3"]			tłumek	tłumek	nkjp1m	nkjp1m_train.jsonl.gz	records	63342	tokens
+W	w	prep:loc:nwok					1				[["w"], 34, "prep:loc:nwok"]			w	w	nkjp1m	nkjp1m_train.jsonl.gz	records	63446	tokens
+w	w	prep:loc:nwok					1				[["w"], 34, "prep:loc:nwok"]			w	w	nkjp1m	nkjp1m_train.jsonl.gz	records	63551	tokens
+co	co	subst:sg:acc:n:ncol					1				[["co"], 98, "subst:sg:acc:n:ncol"]			co	co	nkjp1m	nkjp1m_train.jsonl.gz	records	63764	tokens
+Jerzy	Jerzy	subst:sg:nom:m1					1				[["Jerzy"], 98, "subst:sg:nom:m1"]			jerzy	jerzy	nkjp1m	nkjp1m_train.jsonl.gz	records	63793	tokens
+kopiec	kopiec	subst:sg:acc:m3					1				[["kopiec"], 98, "subst:sg:acc:m3"]			kopiec	kopiec	nkjp1m	nkjp1m_train.jsonl.gz	records	63796	tokens
+więc	więc	comp					1				[["więc"], 34, "comp"]			więc	więc	nkjp1m	nkjp1m_train.jsonl.gz	records	63976	tokens
+niż	niż	conj					1				[["niż"], 34, "conj"]			niż	niż	nkjp1m	nkjp1m_train.jsonl.gz	records	64533	tokens
+nie	nie	part					1				[["nie"], 34, "part"]			nie	nie	nkjp1m	nkjp1m_train.jsonl.gz	records	64829	tokens
+trzmiele	trzmiel	subst:pl:acc:m2					1				[["trzmiel"], 98, "subst:pl:acc:m2"]			trzmiele	trzmiel	nkjp1m	nkjp1m_train.jsonl.gz	records	65318	tokens
+,	,	interp					1				[[","], 34, "interp"]					nkjp1m	nkjp1m_train.jsonl.gz	records	65837	tokens
+odcinku	odcinek	subst:sg:loc:m3					1				[["odcinek"], 98, "subst:sg:loc:m3"]			odcinku	odcinek	nkjp1m	nkjp1m_train.jsonl.gz	records	65923	tokens
+przeżyły	przeżyć	praet:pl:f:perf					1				[["przeżyć"], 34, "praet:pl:f:perf"]			przeżyły	przeżyć	nkjp1m	nkjp1m_train.jsonl.gz	records	65984	tokens
+że	że	comp					1				[["że"], 34, "comp"]			że	że	nkjp1m	nkjp1m_train.jsonl.gz	records	66237	tokens
+w	w	prep:loc:nwok					1				[["w"], 34, "prep:loc:nwok"]			w	w	nkjp1m	nkjp1m_train.jsonl.gz	records	66877	tokens
+a	a	conj					1				[["a"], 34, "conj"]			a	a	nkjp1m	nkjp1m_train.jsonl.gz	records	67426	tokens
+została	zostać	praet:sg:f:perf					1				[["zostać"], 34, "praet:sg:f:perf"]			została	zostać	nkjp1m	nkjp1m_train.jsonl.gz	records	67975	tokens
+Działali	działać	praet:pl:m1:imperf					1				[["działać"], 34, "praet:pl:m1:imperf"]			działali	działać	nkjp1m	nkjp1m_train.jsonl.gz	records	68175	tokens
+dostanie	dostać	fin:sg:ter:perf					1				[["dostać"], 34, "fin:sg:ter:perf"]			dostanie	dostać	nkjp1m	nkjp1m_train.jsonl.gz	records	68281	tokens
+albo	albo	conj					1				[["albo"], 34, "conj"]			albo	albo	nkjp1m	nkjp1m_train.jsonl.gz	records	68888	tokens
+m	być	aglt:sg:pri:imperf:nwok					1				[["być"], 34, "aglt:sg:pri:imperf:nwok"]			m	być	nkjp1m	nkjp1m_dev.jsonl.gz	records	78	tokens
+podziału	podział	subst:sg:gen:m3					1				[["podział"], 98, "subst:sg:gen:m3"]			podziału	podział	nkjp1m	nkjp1m_dev.jsonl.gz	records	378	tokens
+w	w	prep:loc:nwok					1				[["w"], 34, "prep:loc:nwok"]			w	w	nkjp1m	nkjp1m_dev.jsonl.gz	records	526	tokens
+współczesnego	współczesny	adj:sg:gen:m3:pos					1				[["współczesny"], 98, "adj:sg:gen:m3:pos"]			współczesnego	współczesny	nkjp1m	nkjp1m_dev.jsonl.gz	records	760	tokens
+2006	2006	dig					1				[["2006"], 34, "dig"]					nkjp1m	nkjp1m_dev.jsonl.gz	records	804	tokens
+giełdach	giełda	subst:pl:loc:f					1				[["giełda"], 98, "subst:pl:loc:f"]			giełdach	giełda	nkjp1m	nkjp1m_dev.jsonl.gz	records	926	tokens
+do	do	prep:gen					1				[["do"], 34, "prep:gen"]			do	do	nkjp1m	nkjp1m_dev.jsonl.gz	records	977	tokens
+pełno	pełno	adv:pos					1				[["pełno"], 98, "adv:pos"]			pełno	pełno	nkjp1m	nkjp1m_dev.jsonl.gz	records	989	tokens
+gminach	gmina	subst:pl:loc:f					1				[["gmina"], 98, "subst:pl:loc:f"]			gminach	gmina	nkjp1m	nkjp1m_dev.jsonl.gz	records	1109	tokens
+cyklem	cykl	subst:sg:inst:m3					1				[["cykl"], 98, "subst:sg:inst:m3"]			cyklem	cykl	nkjp1m	nkjp1m_dev.jsonl.gz	records	1126	tokens
+pieniądze	pieniądz	subst:pl:acc:m3					1				[["pieniądz"], 98, "subst:pl:acc:m3"]			pieniądze	pieniądz	nkjp1m	nkjp1m_dev.jsonl.gz	records	1156	tokens
+starszym	stary	adj:sg:inst:m1:com					1				[["stary"], 98, "adj:sg:inst:m1:com"]			starszym	stary	nkjp1m	nkjp1m_dev.jsonl.gz	records	1169	tokens
+księżach	ksiądz	subst:pl:loc:m1					1				[["ksiądz"], 98, "subst:pl:loc:m1"]			księżach	ksiądz	nkjp1m	nkjp1m_dev.jsonl.gz	records	1196	tokens
+własny	własny	adj:sg:acc:m3:pos					1				[["własny"], 98, "adj:sg:acc:m3:pos"]			własny	własny	nkjp1m	nkjp1m_dev.jsonl.gz	records	1369	tokens
+dla	dla	prep:gen					1				[["dla"], 34, "prep:gen"]			dla	dla	nkjp1m	nkjp1m_dev.jsonl.gz	records	1374	tokens
+groził	grozić	praet:sg:m1:imperf					1				[["grozić"], 34, "praet:sg:m1:imperf"]			groził	grozić	nkjp1m	nkjp1m_dev.jsonl.gz	records	1655	tokens
+jeśli	jeśli	comp					1				[["jeśli"], 34, "comp"]			jeśli	jeśli	nkjp1m	nkjp1m_dev.jsonl.gz	records	1779	tokens
+ogromny	ogromny	adj:sg:nom:m3:pos					1				[["ogromny"], 98, "adj:sg:nom:m3:pos"]			ogromny	ogromny	nkjp1m	nkjp1m_dev.jsonl.gz	records	2175	tokens
+1,5	1,5	dig					1				[["1,5"], 34, "dig"]					nkjp1m	nkjp1m_dev.jsonl.gz	records	2319	tokens
+,	,	interp					1				[[","], 34, "interp"]					nkjp1m	nkjp1m_dev.jsonl.gz	records	2689	tokens
+nie	nie	part					1				[["nie"], 34, "part"]			nie	nie	nkjp1m	nkjp1m_dev.jsonl.gz	records	3145	tokens
+dość	dość	part					1				[["dość"], 34, "part"]			dość	dość	nkjp1m	nkjp1m_dev.jsonl.gz	records	3693	tokens
+zwyczajem	zwyczaj	subst:sg:inst:m3					1				[["zwyczaj"], 98, "subst:sg:inst:m3"]			zwyczajem	zwyczaj	nkjp1m	nkjp1m_dev.jsonl.gz	records	3993	tokens
+a	a	conj					1				[["a"], 34, "conj"]			a	a	nkjp1m	nkjp1m_dev.jsonl.gz	records	4087	tokens
+przypadku	przypadek	subst:sg:loc:m3					1				[["przypadek"], 98, "subst:sg:loc:m3"]			przypadku	przypadek	nkjp1m	nkjp1m_dev.jsonl.gz	records	4620	tokens
+apteczek	apteczka	subst:pl:gen:f					1				[["apteczka"], 98, "subst:pl:gen:f"]			apteczek	apteczka	nkjp1m	nkjp1m_dev.jsonl.gz	records	4877	tokens
+,	,	interp					1				[[","], 34, "interp"]					nkjp1m	nkjp1m_dev.jsonl.gz	records	4928	tokens
+zagrał	zagrać	praet:sg:m1:perf					1				[["zagrać"], 34, "praet:sg:m1:perf"]			zagrał	zagrać	nkjp1m	nkjp1m_dev.jsonl.gz	records	5015	tokens
+sprawie	sprawa	subst:sg:loc:f					1				[["sprawa"], 98, "subst:sg:loc:f"]			sprawie	sprawa	nkjp1m	nkjp1m_dev.jsonl.gz	records	5367	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_dev.jsonl.gz	records	5925	tokens
+domek	domek	subst:sg:acc:m3					1				[["domek"], 98, "subst:sg:acc:m3"]			domek	domek	nkjp1m	nkjp1m_dev.jsonl.gz	records	6156	tokens
+kupi	kupić	fin:sg:ter:perf					1				[["kupić"], 34, "fin:sg:ter:perf"]			kupi	kupić	nkjp1m	nkjp1m_dev.jsonl.gz	records	6181	tokens
+zakończenie	zakończenie	subst:sg:acc:n:ncol					1				[["zakończenie"], 98, "subst:sg:acc:n:ncol"]			zakończenie	zakończenie	nkjp1m	nkjp1m_dev.jsonl.gz	records	6789	tokens
+Otwórzmy	otworzyć	impt:pl:pri:perf					1				[["otworzyć"], 34, "impt:pl:pri:perf"]			otwórzmy	otworzyć	nkjp1m	nkjp1m_dev.jsonl.gz	records	6821	tokens
+\"	\"	interp					1				[["\""], 34, "interp"]					nkjp1m	nkjp1m_dev.jsonl.gz	records	7076	tokens
+,	,	interp					1				[[","], 34, "interp"]					nkjp1m	nkjp1m_dev.jsonl.gz	records	7396	tokens
+Ktoś	ktoś	subst:sg:nom:m1					1				[["ktoś"], 98, "subst:sg:nom:m1"]			ktoś	ktoś	nkjp1m	nkjp1m_test.jsonl.gz	records	436	tokens
+Banicy	Banica	subst:sg:loc:f					1				[["Banica"], 98, "subst:sg:loc:f"]			banicy	banica	nkjp1m	nkjp1m_test.jsonl.gz	records	517	tokens
+kawiarnianych	kawiarniany	adj:pl:acc:m1:pos					1				[["kawiarniany"], 98, "adj:pl:acc:m1:pos"]			kawiarnianych	kawiarniany	nkjp1m	nkjp1m_test.jsonl.gz	records	734	tokens
+,	,	interp					1				[[","], 34, "interp"]					nkjp1m	nkjp1m_test.jsonl.gz	records	977	tokens
+nocy	noc	subst:sg:gen:f					1				[["noc"], 98, "subst:sg:gen:f"]			nocy	noc	nkjp1m	nkjp1m_test.jsonl.gz	records	1177	tokens
+będą	być	bedzie:pl:ter:imperf					1				[["być"], 34, "bedzie:pl:ter:imperf"]			będą	być	nkjp1m	nkjp1m_test.jsonl.gz	records	1538	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_test.jsonl.gz	records	1595	tokens
+całkiem	całkiem	adv					1				[["całkiem"], 98, "adv"]			całkiem	całkiem	nkjp1m	nkjp1m_test.jsonl.gz	records	1888	tokens
+O'Goreck	O'Goreck	subst:sg:nom:m1					1				[["O'Goreck"], 98, "subst:sg:nom:m1"]			o'goreck	o'goreck	nkjp1m	nkjp1m_test.jsonl.gz	records	1930	tokens
+mogły	móc	praet:pl:f:imperf					1				[["móc"], 34, "praet:pl:f:imperf"]			mogły	móc	nkjp1m	nkjp1m_test.jsonl.gz	records	2054	tokens
+,	,	interp					1				[[","], 34, "interp"]					nkjp1m	nkjp1m_test.jsonl.gz	records	2083	tokens
+oblicze	oblicze	subst:sg:acc:n:ncol					1				[["oblicze"], 98, "subst:sg:acc:n:ncol"]			oblicze	oblicze	nkjp1m	nkjp1m_test.jsonl.gz	records	2203	tokens
+Dobra	dobro	subst:sg:gen:n:ncol					1				[["dobro"], 98, "subst:sg:gen:n:ncol"]			dobra	dobro	nkjp1m	nkjp1m_test.jsonl.gz	records	2254	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_test.jsonl.gz	records	2601	tokens
+i	i	conj					1				[["i"], 34, "conj"]			i	i	nkjp1m	nkjp1m_test.jsonl.gz	records	2729	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_test.jsonl.gz	records	2975	tokens
+nowoczesny	nowoczesny	adj:sg:nom:m3:pos					1				[["nowoczesny"], 98, "adj:sg:nom:m3:pos"]			nowoczesny	nowoczesny	nkjp1m	nkjp1m_test.jsonl.gz	records	3010	tokens
+czerwone	czerwony	adj:pl:nom:m3:pos					1				[["czerwony"], 98, "adj:pl:nom:m3:pos"]			czerwone	czerwony	nkjp1m	nkjp1m_test.jsonl.gz	records	3908	tokens
+kurtkach	kurtka	subst:pl:loc:f					1				[["kurtka"], 98, "subst:pl:loc:f"]			kurtkach	kurtka	nkjp1m	nkjp1m_test.jsonl.gz	records	4104	tokens
+pytanie	pytanie	subst:sg:nom:n:ncol					1				[["pytanie"], 98, "subst:sg:nom:n:ncol"]			pytanie	pytanie	nkjp1m	nkjp1m_test.jsonl.gz	records	4992	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_test.jsonl.gz	records	5019	tokens
+pruskiej	pruski	adj:sg:gen:f:pos					1				[["pruski"], 98, "adj:sg:gen:f:pos"]			pruskiej	pruski	nkjp1m	nkjp1m_test.jsonl.gz	records	5229	tokens
+ironicznie	ironicznie	adv:pos					1				[["ironicznie"], 98, "adv:pos"]			ironicznie	ironicznie	nkjp1m	nkjp1m_test.jsonl.gz	records	5421	tokens
+po	po	prep:loc					1				[["po"], 34, "prep:loc"]			po	po	nkjp1m	nkjp1m_test.jsonl.gz	records	5574	tokens
+stale	stale	adv:pos					1				[["stale"], 98, "adv:pos"]			stale	stale	nkjp1m	nkjp1m_test.jsonl.gz	records	5579	tokens
+Mokotowie	Mokotów	subst:sg:loc:m3					1				[["Mokotów"], 98, "subst:sg:loc:m3"]			mokotowie	mokotów	nkjp1m	nkjp1m_test.jsonl.gz	records	5934	tokens
+mogę	móc	fin:sg:pri:imperf					1				[["móc"], 34, "fin:sg:pri:imperf"]			mogę	móc	nkjp1m	nkjp1m_test.jsonl.gz	records	6035	tokens
+,	,	interp					1				[[","], 34, "interp"]					nkjp1m	nkjp1m_test.jsonl.gz	records	6162	tokens
+.	.	interp					1				[["."], 34, "interp"]					nkjp1m	nkjp1m_test.jsonl.gz	records	6406	tokens
+Rozumiem	rozumieć	fin:sg:pri:imperf					1				[["rozumieć"], 34, "fin:sg:pri:imperf"]			rozumiem	rozumieć	nkjp1m	nkjp1m_test.jsonl.gz	records	6477	tokens
+i	i	conj					1				[["i"], 34, "conj"]			i	i	nkjp1m	nkjp1m_test.jsonl.gz	records	6557	tokens
+chcę	chcieć	fin:sg:pri:imperf					1				[["chcieć"], 34, "fin:sg:pri:imperf"]			chcę	chcieć	nkjp1m	nkjp1m_test.jsonl.gz	records	7103	tokens
+–	–	interp					1				[["–"], 34, "interp"]					nkjp1m	nkjp1m_test.jsonl.gz	records	7938	tokens
+2006	2006	dig					1				[["2006"], 34, "dig"]					nkjp1m	nkjp1m_test.jsonl.gz	records	8003	tokens
+ryczałtowy	ryczałtowy	adj:sg:acc:m3:pos					1				[["ryczałtowy"], 98, "adj:sg:acc:m3:pos"]			ryczałtowy	ryczałtowy	nkjp1m	nkjp1m_test.jsonl.gz	records	8184	tokens
+dotychczasowe	dotychczasowy	adj:pl:nom:n:pos					1				[["dotychczasowy"], 98, "adj:pl:nom:n:pos"]			dotychczasowe	dotychczasowy	nkjp1m	nkjp1m_test.jsonl.gz	records	8237	tokens
+Kamil	Kamil	subst:sg:nom:m1					1				[["Kamil"], 98, "subst:sg:nom:m1"]			kamil	kamil	nkjp1m	nkjp1m_test.jsonl.gz	records	8361	tokens
+z	z	prep:inst:nwok					1				[["z"], 34, "prep:inst:nwok"]			z	z	nkjp1m	nkjp1m_test.jsonl.gz	records	8788	tokens
+różni	różny	adj:pl:nom:m1:pos					1				[["różny"], 98, "adj:pl:nom:m1:pos"]			różni	różny	nkjp1m	nkjp1m_test.jsonl.gz	records	8906	tokens

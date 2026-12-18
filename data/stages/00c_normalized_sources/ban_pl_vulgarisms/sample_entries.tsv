@@ -1,4 +1,4 @@
-form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	sources
-nawpierdalalibyście				wulg.			0						ban_pl_vulgarisms
-opierdalałyście				wulg.			0						ban_pl_vulgarisms
-upierdoliłaby				wulg.			0						ban_pl_vulgarisms
+form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	homonym	form_key	lemma_key	sources	source_file	source_table	source_row	source_field
+nawpierdalalibyście				wulg.			0							nawpierdalalibyście		ban_pl_vulgarisms	polish_vulgarisms.txt	lines	1010	text
+opierdalałyście				wulg.			0							opierdalałyście		ban_pl_vulgarisms	polish_vulgarisms.txt	lines	3040	text
+upierdoliłaby				wulg.			0							upierdoliłaby		ban_pl_vulgarisms	polish_vulgarisms.txt	lines	5222	text

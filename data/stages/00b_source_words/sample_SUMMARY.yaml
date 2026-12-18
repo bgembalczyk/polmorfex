@@ -2,32 +2,30 @@ stage: 00b_source_words
 stats:
   per_source:
     8tags: 659822
-    ban_pl: 886488
     ban_pl_vulgarisms: 6482
-    ccpl: 801591
+    ccpl: 801596
     it_english_borrowings: 513
     kaikki_enwiktionary: 3385048
     kaikki_plwiktionary: 3866596
-    klauze_dog_names: 218
     korba: 924523
     morphynet: 117422
     mtg_sociolect_wojcik: 24596
     nkjp1m: 1215875
-    obserwatorium_uw: 2901
+    obserwatorium_uw: 2903
     ojikm_korpus: 35468
     ojikm_slownik: 514
     plwordnet: 297734
     polimorf: 8505685
     polish_wfn: 262887
     polish_youth_slang_classification: 96065
-    psychatog_mtg_slang: 7610
+    psychatog_mtg_slang: 13376
     sgjp: 7458563
     slangu_pl: 392
     unisegments_metamorphosis: 200
     wiktionary_prefixes: 1012
     wiktionary_suffixes: 4590
     zabawa_english_loans: 1329
-  total_records: 28564124
+  total_records: 27683191
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -45,27 +43,6 @@ tables:
     - start
     - end
     - label
-    - dataset
-    - sources
-  ban_pl/sample_words.tsv:
-    path: ban_pl/sample_words.tsv
-    storage: git
-    rows: 0
-    bytes: 127
-    sha256: 0fa18411916f544cead0dd552bbae6afc68dbeea6c299cc4278bab0251996c71
-    columns:
-    - word
-    - source_file
-    - source_table
-    - source_row
-    - source_field
-    - token_index
-    - start
-    - end
-    - raw_unnamed_column
-    - id
-    - Class
-    - Reason
     - dataset
     - sources
   ban_pl_vulgarisms/sample_words.tsv:
@@ -88,8 +65,8 @@ tables:
     path: ccpl/sample_words.tsv
     storage: git
     rows: 259
-    bytes: 133658
-    sha256: 983e799a20079d7c5833fd76d5335a41247328a0d2a9db2d41afc0f628ee9b6f
+    bytes: 132630
+    sha256: 60ee8232ca1c5116eb9bd5f6a993f51b1b7bfe3876b389e34152dde35741264e
     columns:
     - word
     - source_file
@@ -206,24 +183,6 @@ tables:
     - tags
     - translations
     - raw_word
-    - dataset
-    - sources
-  klauze_dog_names/sample_words.tsv:
-    path: klauze_dog_names/sample_words.tsv
-    storage: git
-    rows: 0
-    bytes: 98
-    sha256: 3798f266c5221ad5840a7dab83ccb6363ddd2df9562e436a088475000daf3490
-    columns:
-    - word
-    - source_file
-    - source_table
-    - source_row
-    - source_field
-    - derivative
-    - gloss
-    - type
-    - affix
     - dataset
     - sources
   korba/sample_words.tsv:
@@ -383,8 +342,8 @@ tables:
     path: plwordnet/sample_words.tsv
     storage: git
     rows: 45
-    bytes: 115571
-    sha256: 2925763c52b727b596600f4fa7faa0feccc11a4871265a7cfa0f2de82726696f
+    bytes: 116208
+    sha256: c61c3099d161c8c31fee0f2b347538ed3b62d55027dc2468dc61bdafb480099c
     columns:
     - word
     - source_file
@@ -399,6 +358,8 @@ tables:
     - synset_id
     - sense
     - synset
+    - synset_position
+    - synset_row
     - entry
     - dataset
     - sources

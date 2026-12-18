@@ -1,146 +1,146 @@
-form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	sources
-i	i	conj					1						ccpl
-Po	po	prep:acc					1						ccpl
-,	,	interp					1						ccpl
-secondsJan	secondsjan	brev:pun					1						ccpl
-odkrycie	odkrycie	subst:sg:acc:n					1						ccpl
-zobaczymy	zobaczyć	fin:pl:pri:perf					1						ccpl
-,	,	interp					1						ccpl
-@miejsce	@miejsce	adj:sg:gen:n:pos					1						ccpl
-kartę	karta	subst:sg:acc:f					1						ccpl
-telefonicznie	telefonicznie	adv:pos					1						ccpl
-Router	router	subst:sg:nom:m3					1						ccpl
-dla	dla	prep:gen					1						ccpl
-zwyczajny	zwyczajny	adj:sg:acc:m3:pos					1						ccpl
-chwyt	chwyt	subst:sg:nom:m3					1						ccpl
-(	(	interp					1						ccpl
-naturalny	naturalny	adj:sg:acc:m3:pos					1						ccpl
-czynnego	czynny	adj:sg:gen:m3:pos					1						ccpl
-konta	konto	subst:pl:nom:n					1						ccpl
-sztuki	sztuka	subst:sg:gen:f					1						ccpl
-,	,	interp					1						ccpl
-tam	tam	adv					1						ccpl
-w	w	prep:loc:nwok					1						ccpl
-Specyfikacja	specyfikacja	subst:sg:nom:f					1						ccpl
-4	4	num:pl:acc:m3:rec					1						ccpl
-mBank	mBank	subst:sg:nom:m3					1						ccpl
-✮	✮	interp					1						ccpl
-są	być	fin:pl:ter:imperf					1						ccpl
-,	,	interp					1						ccpl
-|	|	interp					1						ccpl
-,	,	interp					1						ccpl
-śp	świętej pamięci	brev:pun					1						ccpl
-,	,	interp					1						ccpl
-do	do	prep:gen					1						ccpl
-w	w	prep:loc:nwok					1						ccpl
--	-	blank					1						ccpl
-kanał	kanał	subst:sg:acc:m3					1						ccpl
-smsd	smsd	subst:sg:nom:m3					1						ccpl
-zakładania	zakładać	ger:sg:gen:n:imperf:aff					1						ccpl
-roku	rok	subst:sg:loc:m3					1						ccpl
-wieloletniego	wieloletni	adj:sg:acc:m1:pos					1						ccpl
-przewalutowanie	przewalutować	ger:sg:acc:n:perf:aff					1						ccpl
-czy	czy	conj					1						ccpl
-nic	nic	subst:sg:gen:n					1						ccpl
-in	in	xxx					1						ccpl
-online	online	adv					1						ccpl
-tekstu	tekst	subst:sg:gen:m3					1						ccpl
-mam	mieć	fin:sg:pri:imperf					1						ccpl
-.	.	interp					1						ccpl
-.	.	blank					1						ccpl
-pięknych	piękny	adj:pl:loc:m3:pos					1						ccpl
-imieniem	imię	subst:sg:inst:n					1						ccpl
-Patryk	Patryk	subst:sg:nom:m1					1						ccpl
-kapryśną	kapryśny	adj:sg:acc:f:pos					1						ccpl
-powodów	powód	subst:pl:gen:m3					1						ccpl
-z	z	prep:inst:nwok					1						ccpl
-^	^	interp					1						ccpl
-!	!	interp					1						ccpl
-konta	konto	subst:sg:gen:n					1						ccpl
-coraz	coraz	adv					1						ccpl
-pieniądze	pieniądz	subst:pl:acc:m3					1						ccpl
-.	.	interp					1						ccpl
-o	o	prep:loc					1						ccpl
-dni	dzień	subst:pl:acc:m3					1						ccpl
-@	@	interp					1						ccpl
-Nagle	nagle	adv:pos					1						ccpl
-@osoba	@osoba	subst:sg:gen:m1					1						ccpl
-najwłaściwszego	właściwy	adj:sg:gen:m3:sup					1						ccpl
-Super	super	adj:sg:nom:f:pos					1						ccpl
-wpłacić	wpłacić	inf:perf					1						ccpl
-obietnicą	obietnica	subst:sg:inst:f					1						ccpl
-kłód	kłoda	subst:pl:gen:f					1						ccpl
-w	w	prep:loc:nwok					1						ccpl
-lepiej	dobrze	adv:com					1						ccpl
-A	a	conj					1						ccpl
-#	#	interp					1						ccpl
-UE	UE	subst:sg:gen:f					1						ccpl
-opakowania	opakowanie	subst:sg:gen:n					1						ccpl
-nowa	nowy	adj:sg:nom:f:pos					1						ccpl
-stracili	stracić	praet:pl:m1:perf					1						ccpl
-.	.	interp					1						ccpl
-w	w	prep:loc:nwok					1						ccpl
-.	.	interp					1						ccpl
-2	2	subst:pl:gen:f					1						ccpl
-jeszcze	jeszcze	qub					1						ccpl
-piecze	piec	fin:sg:ter:imperf					1						ccpl
-chociaż	chociaż	comp					1						ccpl
-bo	bo	comp					1						ccpl
-OPERACJA	operacja	subst:sg:nom:f					1						ccpl
-to	to	pred					1						ccpl
-za	za	prep:acc					1						ccpl
-blokady	blokada	subst:sg:gen:f					1						ccpl
-,	,	interp					1						ccpl
-kulka	kulka	subst:sg:nom:f					1						ccpl
-@www	@www	subst:sg:nom:m3					1						ccpl
-potrafi	potrafić	fin:sg:ter:imperf					1						ccpl
-się	się	qub					1						ccpl
-)	)	interp					1						ccpl
-#	#	interp					1						ccpl
-jest	być	fin:sg:ter:imperf					1						ccpl
-od	od	prep:gen:nwok					1						ccpl
-Takie	taki	adj:pl:acc:m3:pos					1						ccpl
-nie	nie	qub					1						ccpl
-opłaty	opłata	subst:pl:acc:f					1						ccpl
-8	8	num:pl:gen:m2:congr					1						ccpl
-wpływała	wpływać	praet:sg:f:imperf					1						ccpl
-twarzy	twarz	subst:sg:loc:f					1						ccpl
-nie	nie	qub					1						ccpl
-zapach	zapach	subst:sg:nom:m3					1						ccpl
-zostawiamy	zostawiać	fin:pl:pri:imperf					1						ccpl
-,	,	interp					1						ccpl
-nie	nie	qub					1						ccpl
-Jasny	jasny	adj:sg:nom:m3:pos					1						ccpl
-w	w	prep:loc:nwok					1						ccpl
-brać	brać	inf:imperf					1						ccpl
-.	.	interp					1						ccpl
-dla	dla	prep:gen					1						ccpl
-wygląda	wyglądać	fin:sg:ter:imperf					1						ccpl
-w	w	prep:acc:nwok					1						ccpl
-Obecny	obecny	adj:sg:nom:m3:pos					1						ccpl
-tą	ten	adj:sg:inst:f:pos					1						ccpl
-,	,	interp					1						ccpl
-moje	mój	adj:sg:acc:n:pos					1						ccpl
-podpisał	podpisać	praet:sg:m1:perf					1						ccpl
-jego	on	ppron3:sg:gen:m3:ter:akc:npraep					1						ccpl
-rysowanki	rysowanka	subst:pl:nom:f					1						ccpl
-przelewu	przelew	subst:sg:gen:m3					1						ccpl
-można	można	pred					1						ccpl
-od	od	prep:gen:nwok					1						ccpl
-najpierw	najpierw	adv					1						ccpl
-spełnia	spełniać	fin:sg:ter:imperf					1						ccpl
-numerów	numer	subst:pl:gen:m3					1						ccpl
-z	z	prep:inst:nwok					1						ccpl
-Oczywiście	oczywiście	qub					1						ccpl
-@osoba	@osoba	subst:sg:voc:m1					1						ccpl
-,	,	interp					1						ccpl
-najprędzej	prędko	adv:sup					1						ccpl
-dla	dla	prep:gen					1						ccpl
-sytuacja	sytuacja	subst:sg:nom:f					1						ccpl
-konta	konto	subst:sg:gen:n					1						ccpl
-A	a	conj					1						ccpl
-problem	problem	subst:sg:nom:m3					1						ccpl
-(	(	interp					1						ccpl
-mieć	mieć	inf:imperf					1						ccpl
-raz	raz	subst:sg:nom:m3					1						ccpl
-Dokument	dokument	subst:sg:nom:m3					1						ccpl
+form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	homonym	form_key	lemma_key	sources	source_file	source_table	source_row	source_field
+i	i	conj					1							i	i	ccpl	CCPL_rev_2.zip	records	61	tok.orth
+Po	po	prep:acc					1							po	po	ccpl	CCPL_rev_2.zip	records	166	tok.orth
+,	,	interp					1									ccpl	CCPL_rev_2.zip	records	306	tok.orth
+secondsJan	secondsjan	brev:pun					1							secondsjan	secondsjan	ccpl	CCPL_rev_2.zip	records	455	tok.orth
+odkrycie	odkrycie	subst:sg:acc:n					1							odkrycie	odkrycie	ccpl	CCPL_rev_2.zip	records	522	tok.orth
+zobaczymy	zobaczyć	fin:pl:pri:perf					1							zobaczymy	zobaczyć	ccpl	CCPL_rev_2.zip	records	650	tok.orth
+,	,	interp					1									ccpl	CCPL_rev_2.zip	records	840	tok.orth
+@miejsce	@miejsce	adj:sg:gen:n:pos					1							@miejsce	@miejsce	ccpl	CCPL_rev_2.zip	records	931	tok.orth
+kartę	karta	subst:sg:acc:f					1							kartę	karta	ccpl	CCPL_rev_2.zip	records	987	tok.orth
+telefonicznie	telefonicznie	adv:pos					1							telefonicznie	telefonicznie	ccpl	CCPL_rev_2.zip	records	988	tok.orth
+Router	router	subst:sg:nom:m3					1							router	router	ccpl	CCPL_rev_2.zip	records	1306	tok.orth
+dla	dla	prep:gen					1							dla	dla	ccpl	CCPL_rev_2.zip	records	1487	tok.orth
+zwyczajny	zwyczajny	adj:sg:acc:m3:pos					1							zwyczajny	zwyczajny	ccpl	CCPL_rev_2.zip	records	1589	tok.orth
+chwyt	chwyt	subst:sg:nom:m3					1							chwyt	chwyt	ccpl	CCPL_rev_2.zip	records	1757	tok.orth
+(	(	interp					1									ccpl	CCPL_rev_2.zip	records	1765	tok.orth
+naturalny	naturalny	adj:sg:acc:m3:pos					1							naturalny	naturalny	ccpl	CCPL_rev_2.zip	records	1791	tok.orth
+czynnego	czynny	adj:sg:gen:m3:pos					1							czynnego	czynny	ccpl	CCPL_rev_2.zip	records	1822	tok.orth
+konta	konto	subst:pl:nom:n					1							konta	konto	ccpl	CCPL_rev_2.zip	records	1833	tok.orth
+sztuki	sztuka	subst:sg:gen:f					1							sztuki	sztuka	ccpl	CCPL_rev_2.zip	records	2010	tok.orth
+,	,	interp					1									ccpl	CCPL_rev_2.zip	records	2236	tok.orth
+tam	tam	adv					1							tam	tam	ccpl	CCPL_rev_2.zip	records	2476	tok.orth
+w	w	prep:loc:nwok					1							w	w	ccpl	CCPL_rev_2.zip	records	2669	tok.orth
+Specyfikacja	specyfikacja	subst:sg:nom:f					1							specyfikacja	specyfikacja	ccpl	CCPL_rev_2.zip	records	2738	tok.orth
+4	4	num:pl:acc:m3:rec					1									ccpl	CCPL_rev_2.zip	records	3134	tok.orth
+mBank	mBank	subst:sg:nom:m3					1							mbank	mbank	ccpl	CCPL_rev_2.zip	records	4083	tok.orth
+✮	✮	interp					1									ccpl	CCPL_rev_2.zip	records	4226	tok.orth
+są	być	fin:pl:ter:imperf					1							są	być	ccpl	CCPL_rev_2.zip	records	4346	tok.orth
+,	,	interp					1									ccpl	CCPL_rev_2.zip	records	4573	tok.orth
+|	|	interp					1									ccpl	CCPL_rev_2.zip	records	5055	tok.orth
+,	,	interp					1									ccpl	CCPL_rev_2.zip	records	5447	tok.orth
+śp	świętej pamięci	brev:pun					1							śp	świętej pamięci	ccpl	CCPL_rev_2.zip	records	5697	tok.orth
+,	,	interp					1									ccpl	CCPL_rev_2.zip	records	5720	tok.orth
+do	do	prep:gen					1							do	do	ccpl	CCPL_rev_2.zip	records	5889	tok.orth
+w	w	prep:loc:nwok					1							w	w	ccpl	CCPL_rev_2.zip	records	6116	tok.orth
+-	-	blank					1									ccpl	CCPL_rev_2.zip	records	6284	tok.orth
+kanał	kanał	subst:sg:acc:m3					1							kanał	kanał	ccpl	CCPL_rev_2.zip	records	6339	tok.orth
+smsd	smsd	subst:sg:nom:m3					1							smsd	smsd	ccpl	CCPL_rev_2.zip	records	6432	tok.orth
+zakładania	zakładać	ger:sg:gen:n:imperf:aff					1							zakładania	zakładać	ccpl	CCPL_rev_2.zip	records	6498	tok.orth
+roku	rok	subst:sg:loc:m3					1							roku	rok	ccpl	CCPL_rev_2.zip	records	6542	tok.orth
+wieloletniego	wieloletni	adj:sg:acc:m1:pos					1							wieloletniego	wieloletni	ccpl	CCPL_rev_2.zip	records	6663	tok.orth
+przewalutowanie	przewalutować	ger:sg:acc:n:perf:aff					1							przewalutowanie	przewalutować	ccpl	CCPL_rev_2.zip	records	6905	tok.orth
+czy	czy	conj					1							czy	czy	ccpl	CCPL_rev_2.zip	records	7061	tok.orth
+nic	nic	subst:sg:gen:n					1							nic	nic	ccpl	CCPL_rev_2.zip	records	7187	tok.orth
+in	in	xxx					1							in	in	ccpl	CCPL_rev_2.zip	records	7363	tok.orth
+online	online	adv					1							online	online	ccpl	CCPL_rev_2.zip	records	7686	tok.orth
+tekstu	tekst	subst:sg:gen:m3					1							tekstu	tekst	ccpl	CCPL_rev_2.zip	records	7973	tok.orth
+mam	mieć	fin:sg:pri:imperf					1							mam	mieć	ccpl	CCPL_rev_2.zip	records	8144	tok.orth
+.	.	interp					1									ccpl	CCPL_rev_2.zip	records	8211	tok.orth
+.	.	blank					1									ccpl	CCPL_rev_2.zip	records	8432	tok.orth
+pięknych	piękny	adj:pl:loc:m3:pos					1							pięknych	piękny	ccpl	CCPL_rev_2.zip	records	8530	tok.orth
+imieniem	imię	subst:sg:inst:n					1							imieniem	imię	ccpl	CCPL_rev_2.zip	records	8928	tok.orth
+Patryk	Patryk	subst:sg:nom:m1					1							patryk	patryk	ccpl	CCPL_rev_2.zip	records	8929	tok.orth
+kapryśną	kapryśny	adj:sg:acc:f:pos					1							kapryśną	kapryśny	ccpl	CCPL_rev_2.zip	records	9087	tok.orth
+powodów	powód	subst:pl:gen:m3					1							powodów	powód	ccpl	CCPL_rev_2.zip	records	9245	tok.orth
+z	z	prep:inst:nwok					1							z	z	ccpl	CCPL_rev_2.zip	records	9299	tok.orth
+^	^	interp					1									ccpl	CCPL_rev_2.zip	records	9308	tok.orth
+!	!	interp					1									ccpl	CCPL_rev_2.zip	records	9473	tok.orth
+konta	konto	subst:sg:gen:n					1							konta	konto	ccpl	CCPL_rev_2.zip	records	9511	tok.orth
+coraz	coraz	adv					1							coraz	coraz	ccpl	CCPL_rev_2.zip	records	9543	tok.orth
+pieniądze	pieniądz	subst:pl:acc:m3					1							pieniądze	pieniądz	ccpl	CCPL_rev_2.zip	records	9594	tok.orth
+.	.	interp					1									ccpl	CCPL_rev_2.zip	records	9740	tok.orth
+o	o	prep:loc					1							o	o	ccpl	CCPL_rev_2.zip	records	10186	tok.orth
+dni	dzień	subst:pl:acc:m3					1							dni	dzień	ccpl	CCPL_rev_2.zip	records	10578	tok.orth
+@	@	interp					1									ccpl	CCPL_rev_2.zip	records	10737	tok.orth
+Nagle	nagle	adv:pos					1							nagle	nagle	ccpl	CCPL_rev_2.zip	records	10825	tok.orth
+@osoba	@osoba	subst:sg:gen:m1					1							@osoba	@osoba	ccpl	CCPL_rev_2.zip	records	11376	tok.orth
+najwłaściwszego	właściwy	adj:sg:gen:m3:sup					1							najwłaściwszego	właściwy	ccpl	CCPL_rev_2.zip	records	11392	tok.orth
+Super	super	adj:sg:nom:f:pos					1							super	super	ccpl	CCPL_rev_2.zip	records	11974	tok.orth
+wpłacić	wpłacić	inf:perf					1							wpłacić	wpłacić	ccpl	CCPL_rev_2.zip	records	12189	tok.orth
+obietnicą	obietnica	subst:sg:inst:f					1							obietnicą	obietnica	ccpl	CCPL_rev_2.zip	records	12579	tok.orth
+kłód	kłoda	subst:pl:gen:f					1							kłód	kłoda	ccpl	CCPL_rev_2.zip	records	12943	tok.orth
+w	w	prep:loc:nwok					1							w	w	ccpl	CCPL_rev_2.zip	records	13295	tok.orth
+lepiej	dobrze	adv:com					1							lepiej	dobrze	ccpl	CCPL_rev_2.zip	records	13408	tok.orth
+A	a	conj					1							a	a	ccpl	CCPL_rev_2.zip	records	13434	tok.orth
+#	#	interp					1									ccpl	CCPL_rev_2.zip	records	14236	tok.orth
+UE	UE	subst:sg:gen:f					1							ue	ue	ccpl	CCPL_rev_2.zip	records	14328	tok.orth
+opakowania	opakowanie	subst:sg:gen:n					1							opakowania	opakowanie	ccpl	CCPL_rev_2.zip	records	14376	tok.orth
+nowa	nowy	adj:sg:nom:f:pos					1							nowa	nowy	ccpl	CCPL_rev_2.zip	records	14687	tok.orth
+stracili	stracić	praet:pl:m1:perf					1							stracili	stracić	ccpl	CCPL_rev_2.zip	records	14738	tok.orth
+.	.	interp					1									ccpl	CCPL_rev_2.zip	records	14933	tok.orth
+w	w	prep:loc:nwok					1							w	w	ccpl	CCPL_rev_2.zip	records	14947	tok.orth
+.	.	interp					1									ccpl	CCPL_rev_2.zip	records	15241	tok.orth
+2	2	subst:pl:gen:f					1									ccpl	CCPL_rev_2.zip	records	15291	tok.orth
+jeszcze	jeszcze	qub					1							jeszcze	jeszcze	ccpl	CCPL_rev_2.zip	records	15328	tok.orth
+piecze	piec	fin:sg:ter:imperf					1							piecze	piec	ccpl	CCPL_rev_2.zip	records	15383	tok.orth
+chociaż	chociaż	comp					1							chociaż	chociaż	ccpl	CCPL_rev_2.zip	records	15546	tok.orth
+bo	bo	comp					1							bo	bo	ccpl	CCPL_rev_2.zip	records	15560	tok.orth
+OPERACJA	operacja	subst:sg:nom:f					1							operacja	operacja	ccpl	CCPL_rev_2.zip	records	16000	tok.orth
+to	to	pred					1							to	to	ccpl	CCPL_rev_2.zip	records	16394	tok.orth
+za	za	prep:acc					1							za	za	ccpl	CCPL_rev_2.zip	records	16447	tok.orth
+blokady	blokada	subst:sg:gen:f					1							blokady	blokada	ccpl	CCPL_rev_2.zip	records	17016	tok.orth
+,	,	interp					1									ccpl	CCPL_rev_2.zip	records	17171	tok.orth
+kulka	kulka	subst:sg:nom:f					1							kulka	kulka	ccpl	CCPL_rev_2.zip	records	17452	tok.orth
+@www	@www	subst:sg:nom:m3					1							@www	@www	ccpl	CCPL_rev_2.zip	records	17495	tok.orth
+potrafi	potrafić	fin:sg:ter:imperf					1							potrafi	potrafić	ccpl	CCPL_rev_2.zip	records	17829	tok.orth
+się	się	qub					1							się	się	ccpl	CCPL_rev_2.zip	records	17867	tok.orth
+)	)	interp					1									ccpl	CCPL_rev_2.zip	records	17939	tok.orth
+#	#	interp					1									ccpl	CCPL_rev_2.zip	records	18170	tok.orth
+jest	być	fin:sg:ter:imperf					1							jest	być	ccpl	CCPL_rev_2.zip	records	18207	tok.orth
+od	od	prep:gen:nwok					1							od	od	ccpl	CCPL_rev_2.zip	records	18300	tok.orth
+Takie	taki	adj:pl:acc:m3:pos					1							takie	taki	ccpl	CCPL_rev_2.zip	records	18595	tok.orth
+nie	nie	qub					1							nie	nie	ccpl	CCPL_rev_2.zip	records	18630	tok.orth
+opłaty	opłata	subst:pl:acc:f					1							opłaty	opłata	ccpl	CCPL_rev_2.zip	records	18700	tok.orth
+8	8	num:pl:gen:m2:congr					1									ccpl	CCPL_rev_2.zip	records	18752	tok.orth
+wpływała	wpływać	praet:sg:f:imperf					1							wpływała	wpływać	ccpl	CCPL_rev_2.zip	records	18785	tok.orth
+twarzy	twarz	subst:sg:loc:f					1							twarzy	twarz	ccpl	CCPL_rev_2.zip	records	19156	tok.orth
+nie	nie	qub					1							nie	nie	ccpl	CCPL_rev_2.zip	records	19198	tok.orth
+zapach	zapach	subst:sg:nom:m3					1							zapach	zapach	ccpl	CCPL_rev_2.zip	records	19539	tok.orth
+zostawiamy	zostawiać	fin:pl:pri:imperf					1							zostawiamy	zostawiać	ccpl	CCPL_rev_2.zip	records	19568	tok.orth
+,	,	interp					1									ccpl	CCPL_rev_2.zip	records	19769	tok.orth
+nie	nie	qub					1							nie	nie	ccpl	CCPL_rev_2.zip	records	19980	tok.orth
+Jasny	jasny	adj:sg:nom:m3:pos					1							jasny	jasny	ccpl	CCPL_rev_2.zip	records	20337	tok.orth
+w	w	prep:loc:nwok					1							w	w	ccpl	CCPL_rev_2.zip	records	20370	tok.orth
+brać	brać	inf:imperf					1							brać	brać	ccpl	CCPL_rev_2.zip	records	20396	tok.orth
+.	.	interp					1									ccpl	CCPL_rev_2.zip	records	20427	tok.orth
+dla	dla	prep:gen					1							dla	dla	ccpl	CCPL_rev_2.zip	records	20662	tok.orth
+wygląda	wyglądać	fin:sg:ter:imperf					1							wygląda	wyglądać	ccpl	CCPL_rev_2.zip	records	21232	tok.orth
+w	w	prep:acc:nwok					1							w	w	ccpl	CCPL_rev_2.zip	records	21396	tok.orth
+Obecny	obecny	adj:sg:nom:m3:pos					1							obecny	obecny	ccpl	CCPL_rev_2.zip	records	21642	tok.orth
+tą	ten	adj:sg:inst:f:pos					1							tą	ten	ccpl	CCPL_rev_2.zip	records	21712	tok.orth
+,	,	interp					1									ccpl	CCPL_rev_2.zip	records	21850	tok.orth
+moje	mój	adj:sg:acc:n:pos					1							moje	mój	ccpl	CCPL_rev_2.zip	records	22015	tok.orth
+podpisał	podpisać	praet:sg:m1:perf					1							podpisał	podpisać	ccpl	CCPL_rev_2.zip	records	22113	tok.orth
+jego	on	ppron3:sg:gen:m3:ter:akc:npraep					1							jego	on	ccpl	CCPL_rev_2.zip	records	22113	tok.orth
+rysowanki	rysowanka	subst:pl:nom:f					1							rysowanki	rysowanka	ccpl	CCPL_rev_2.zip	records	22134	tok.orth
+przelewu	przelew	subst:sg:gen:m3					1							przelewu	przelew	ccpl	CCPL_rev_2.zip	records	22243	tok.orth
+można	można	pred					1							można	można	ccpl	CCPL_rev_2.zip	records	23277	tok.orth
+od	od	prep:gen:nwok					1							od	od	ccpl	CCPL_rev_2.zip	records	23356	tok.orth
+najpierw	najpierw	adv					1							najpierw	najpierw	ccpl	CCPL_rev_2.zip	records	23580	tok.orth
+spełnia	spełniać	fin:sg:ter:imperf					1							spełnia	spełniać	ccpl	CCPL_rev_2.zip	records	23595	tok.orth
+numerów	numer	subst:pl:gen:m3					1							numerów	numer	ccpl	CCPL_rev_2.zip	records	23948	tok.orth
+z	z	prep:inst:nwok					1							z	z	ccpl	ccpl-3.05.zip	records	887	tok.orth
+Oczywiście	oczywiście	qub					1							oczywiście	oczywiście	ccpl	ccpl-3.05.zip	records	3374	tok.orth
+@osoba	@osoba	subst:sg:voc:m1					1							@osoba	@osoba	ccpl	ccpl-3.05.zip	records	4702	tok.orth
+,	,	interp					1									ccpl	ccpl-3.05.zip	records	6028	tok.orth
+najprędzej	prędko	adv:sup					1							najprędzej	prędko	ccpl	ccpl-3.05.zip	records	9246	tok.orth
+dla	dla	prep:gen					1							dla	dla	ccpl	ccpl-3.05.zip	records	14691	tok.orth
+sytuacja	sytuacja	subst:sg:nom:f					1							sytuacja	sytuacja	ccpl	ccpl-3.05.zip	records	14923	tok.orth
+konta	konto	subst:sg:gen:n					1							konta	konto	ccpl	ccpl-3.05.zip	records	16457	tok.orth
+A	a	conj					1							a	a	ccpl	ccpl-3.05.zip	records	16906	tok.orth
+problem	problem	subst:sg:nom:m3					1							problem	problem	ccpl	ccpl-3.05.zip	records	21654	tok.orth
+(	(	interp					1									ccpl	ccpl-3.05.zip	records	22046	tok.orth
+mieć	mieć	inf:imperf					1							mieć	mieć	ccpl	ccpl-3.05.zip	records	23290	tok.orth
+raz	raz	subst:sg:nom:m3					1							raz	raz	ccpl	ccpl-3.05.zip	records	23581	tok.orth
+Dokument	dokument	subst:sg:nom:m3					1							dokument	dokument	ccpl	ccpl-3.05.zip	records	23927	tok.orth

@@ -1,26 +1,25 @@
 stage: 02_word_relations
 stats:
-  words: 5650840
-  words_with_relation: 5597872
+  words: 5634672
+  words_with_relation: 5597839
   per_relation:
-    antonym: 21931
-    derivation: 255456
-    family: 320931
+    antonym: 21930
+    derivation: 255430
+    family: 320930
     hypernym: 299720
-    inflection: 5483328
-    see_also: 4340
-    synonym: 178529
+    inflection: 5483325
+    see_also: 4339
+    synonym: 178524
     variant: 7287
   per_source:
-    ccpl: 27958
+    ccpl: 27956
     it_english_borrowings: 150
-    kaikki_enwiktionary: 1366723
-    kaikki_plwiktionary: 1227208
-    klauze_dog_names: 19
+    kaikki_enwiktionary: 1366712
+    kaikki_plwiktionary: 1227205
     korba: 73191
     morphynet: 58004
-    nkjp1m: 96861
-    obserwatorium_uw: 4668
+    nkjp1m: 96860
+    obserwatorium_uw: 4667
     plwordnet: 384307
     polimorf: 5233758
     polish_wfn: 189106
@@ -163,9 +162,9 @@ tables:
   removed/sample_lemma_not_in_stage01.tsv:
     path: removed/sample_lemma_not_in_stage01.tsv
     storage: git
-    rows: 935
-    bytes: 26858
-    sha256: bd8edff173977a92651418cc22cd10bf87892e5067748b5e0af3e006d1f020b1
+    rows: 937
+    bytes: 26898
+    sha256: aa6d2871b1ef3c31b8d8865558888306ebd3792c23b0a1a3ccd10666eb4d9739
     columns:
     - word
     - base_lemma

@@ -1,2 +1,2 @@
-form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	sources
-kociątko						ątko:suffix	0						wiktionary_suffixes
+form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	homonym	form_key	lemma_key	sources	source_file	source_table	source_row	source_field
+kociątko						ątko:suffix	0							kociątko		wiktionary_suffixes	suffixes.tsv	records	3405	examples

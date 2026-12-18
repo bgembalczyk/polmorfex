@@ -25,8 +25,8 @@ tables:
     path: sample_endings.tsv
     storage: git
     rows: 16
-    bytes: 2077
-    sha256: 7f134f831f5993d3a5caea48618bc6f0ea2bf212db7422fb625fe6841da12304
+    bytes: 1968
+    sha256: 0372b799d8fbf81a4d6cbf2a7807e36b06e83965c8303899ad9526049cf7fca7
     columns:
     - morph
     - total_words
@@ -48,8 +48,8 @@ tables:
     path: sample_interfixes.tsv
     storage: git
     rows: 1
-    bytes: 477
-    sha256: ad3005aff45f91f2e3e3bd3789761eab95b1f59dfb523c38ad07ff7f8b43c1c2
+    bytes: 463
+    sha256: 80b5526ac255f0727592658fc067643429687aa12b7e1b466333df932f7f08b7
     columns:
     - morph
     - total_words
@@ -66,12 +66,35 @@ tables:
     - other_roles
     - examples
     - sources
+  sample_manual_segmentations.tsv:
+    path: sample_manual_segmentations.tsv
+    storage: git
+    rows: 200
+    bytes: 36525
+    sha256: 32055e86c6f7585d2a1b4cad50a0c720c092fa8e5457a97b32bc732821cd7868
+    columns:
+    - word
+    - lemmas
+    - pos
+    - segments
+    - spans
+    - labels
+    - morph_count
+    - sources
+    - annotation
+    - annotator
+    - confidence
+    - alternatives
+    - split
+    - status
+    - reason
+    - heuristic
   sample_morph_roles.tsv:
     path: sample_morph_roles.tsv
     storage: git
-    rows: 308
-    bytes: 24122
-    sha256: 1483da5aea196c00f4f52694c12f2fa6807a64202f7db74429b4a6bf4fb99e5f
+    rows: 307
+    bytes: 23757
+    sha256: 472b8a500a6346907bd45c88a909ce1ff85a3a38a96887ce12c4abf7cc4ca7f9
     columns:
     - morph
     - role_count
@@ -88,9 +111,9 @@ tables:
   sample_prefixes.tsv:
     path: sample_prefixes.tsv
     storage: git
-    rows: 226
-    bytes: 40895
-    sha256: 56d27189dbdecebd50472db6def610574fe4ee211cff5f80867c426f4080b673
+    rows: 130
+    bytes: 22281
+    sha256: 917797ba78ebb98e005eb010221ba514b9e74885deac3cf42f35f51266aa1f1e
     columns:
     - morph
     - kind
@@ -133,9 +156,9 @@ tables:
   sample_stems.tsv:
     path: sample_stems.tsv
     storage: git
-    rows: 2889
-    bytes: 348378
-    sha256: a13d8646923f7b03a99ac2d5521a9b4a15e7d7a578a14fe8301136ee5a259738
+    rows: 2871
+    bytes: 344978
+    sha256: f7f90e7d4b24b77c795a62f2113cb914f1847e220360c47c2e3bffd123963b27
     columns:
     - morph
     - total_words
@@ -160,9 +183,9 @@ tables:
   sample_suffixes.tsv:
     path: sample_suffixes.tsv
     storage: git
-    rows: 367
-    bytes: 60913
-    sha256: eefeb549ea522c2ee68d48a4bf165a919e06bb68c4ca34a95bf4115ae8db03a4
+    rows: 333
+    bytes: 54547
+    sha256: 3110b65617d518d194c929fb7e69e4f6bb6500dbec67639d82c66fed1b65e976
     columns:
     - morph
     - kind
@@ -187,9 +210,9 @@ tables:
   sample_word_morphs.tsv:
     path: sample_word_morphs.tsv
     storage: git
-    rows: 2953
-    bytes: 383882
-    sha256: 104490f88a4b830afcce37494d3e418d1cb179d4b6b7336dbc9c58d3e0dd23e1
+    rows: 2460
+    bytes: 314228
+    sha256: edf14e088b9f4cb085dd1cf303d4fb90ee7a00d38128a57ce966b81f65fed015
     columns:
     - word
     - base_lemma
