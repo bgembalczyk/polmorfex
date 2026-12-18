@@ -20,7 +20,8 @@ stats:
     polimorf: 8505685
     polish_wfn: 262887
     polish_youth_slang_classification: 96065
-  total_records: 21090428
+    psychatog_mtg_slang: 7610
+  total_records: 21098038
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -455,5 +456,25 @@ tables:
     - powiązana data
     - tekst
     - sentyment
+    - dataset
+    - sources
+  psychatog_mtg_slang/sample_words.tsv:
+    path: psychatog_mtg_slang/sample_words.tsv
+    storage: git
+    rows: 0
+    bytes: 117
+    sha256: 198484560e7cef59a79aa4fcb7797136d5773cf5a9be7e0eba0a85ed9ae8b802
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - page_id
+    - paragraph
+    - strong
+    - token_index
+    - start
+    - end
     - dataset
     - sources
