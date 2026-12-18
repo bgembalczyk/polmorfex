@@ -90,6 +90,18 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
     [`sample_derivations.tsv`](data/stages/02_word_relations/sample_derivations.tsv)),
   - `ambiguous.tsv` — pary obecne jednocześnie w źródłach fleksyjnych
     i słowotwórczych (próbka [`sample_ambiguous.tsv`](data/stages/02_word_relations/sample_ambiguous.tsv)),
+  - `relations.tsv` — osobno od tabel powyżej, wszystkie relacje między
+    dowolnymi dwoma słowami z etapu 01, ze wszystkich źródeł z `lexical/`:
+    kolumny `word`, `other`, `relation`, `sources`. Rodzaje: `inflection`
+    (forma → lemat), `derivation` (pochodne → baza, z MorphyNet, Polish WFN,
+    etymologii i list Wiktionary, nazw psów), `family` (słowa pokrewne),
+    `synonym`, `antonym`, `hypernym` (słowo → nadrzędne), `variant`
+    (warianty zapisu) i `see_also` (odsyłacze UW). Rodzaje bez kierunku
+    zapisane są raz, w kolejności alfabetycznej. Etapy 03 i 04 jej nie
+    czytają. Liczby słów z relacją, rodzajów i źródeł są w
+    `sample_SUMMARY.yaml` (próbka
+    [`sample_relations.tsv`](data/stages/02_word_relations/sample_relations.tsv)).
+    Relacje ze słowem spoza listy etapu 01 trafiają do `removed/`,
   - oraz [`sample_SUMMARY.yaml`](data/stages/02_word_relations/sample_SUMMARY.yaml), kolejki
     `deferred/` (m.in. formy dawne — w tym wszystkie pary wyłącznie z KORBA —
     oraz gwarowe, rzadkie i kolidujące nazwy własne),
