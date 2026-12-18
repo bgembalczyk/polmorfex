@@ -1,7 +1,6 @@
-"""Build inflection, derivation, and ambiguous word-relation tables."""
+"""Functions of the ``word_relations`` stage."""
 
 import time
-from dataclasses import dataclass, field
 from functools import partial
 from operator import itemgetter
 from sys import intern
@@ -14,7 +13,6 @@ from polmorfex.core.filters import (
 )
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io import (
-    TableInfo,
     TsvSampling,
     load_lemma_masks,
     prepare_output_dir,
@@ -23,10 +21,6 @@ from polmorfex.core.io import (
 from polmorfex.core.morphology import Pair, is_word
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import (
-    DEFAULT_DOWNLOADS_DIR,
-    DEFAULT_SOURCES_DIR,
-    DEFAULT_WORD_RELATIONS_DIR,
-    DEFAULT_WORDS_DIR,
     WORDS_FILENAME,
 )
 from polmorfex.core.source_flags import (
@@ -54,126 +48,25 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
     from pathlib import Path
 
+    from polmorfex.pipeline.word_relations.types import WorkerOutput
     from polmorfex.readers import EntryReader, RichRecord
-
-DEFAULT_INFLECTION_MODULUS = 1500
-DEFAULT_IDENTITY_MODULUS = 100
-DEFAULT_PROPER_NAME_MODULUS = 1500
-DEFAULT_ARCHAIC_MODULUS = 50
-DEFAULT_DIALECT_MODULUS = 5
-DEFAULT_RARE_MODULUS = 10
-DEFAULT_POLIMORF_CONFLICT_MODULUS = 25
-DEFAULT_MULTI_LEMMA_MODULUS = 150
-DEFAULT_DERIVATION_MODULUS = 20
-DEFAULT_AMBIGUOUS_MODULUS = 5
-# Millions of pairs: a couple of thousand reach the committed sample.
-DEFAULT_RELATION_MODULUS = 3000
-_MORPHYNET_COLUMNS = 6
-
-type WorkerOutput = tuple[
-    int,
-    dict[Pair, int],
-    dict[Pair, int],
-    dict[Pair, str],
-    set[Pair],
-]
-
-_WORKER_STATE: dict[str, frozenset[str]] = {}
-
-
-@dataclass(frozen=True, slots=True)
-class WordRelationsOptions:
-    """Paths and sampling parameters for the word relations."""
-
-    words_dir: Path = DEFAULT_WORDS_DIR
-    sources_dir: Path = DEFAULT_SOURCES_DIR
-    downloads_dir: Path = DEFAULT_DOWNLOADS_DIR
-    output_dir: Path = DEFAULT_WORD_RELATIONS_DIR
-    inflection_sample_modulus: int = DEFAULT_INFLECTION_MODULUS
-    identity_sample_modulus: int = DEFAULT_IDENTITY_MODULUS
-    proper_name_sample_modulus: int = DEFAULT_PROPER_NAME_MODULUS
-    archaic_sample_modulus: int = DEFAULT_ARCHAIC_MODULUS
-    dialect_sample_modulus: int = DEFAULT_DIALECT_MODULUS
-    rare_sample_modulus: int = DEFAULT_RARE_MODULUS
-    polimorf_conflict_sample_modulus: int = DEFAULT_POLIMORF_CONFLICT_MODULUS
-    multi_lemma_sample_modulus: int = DEFAULT_MULTI_LEMMA_MODULUS
-    derivation_sample_modulus: int = DEFAULT_DERIVATION_MODULUS
-    ambiguous_sample_modulus: int = DEFAULT_AMBIGUOUS_MODULUS
-    relation_sample_modulus: int = DEFAULT_RELATION_MODULUS
-    workers: int | None = None
-    parsed_sources_dir: Path | None = None
-
-
-@dataclass(frozen=True, slots=True)
-class WordRelationsResult:
-    """Summary of a completed word-relations build."""
-
-    inflections: TableInfo
-    proper_name_inflections: TableInfo
-    identity_forms: TableInfo
-    derivations: TableInfo
-    ambiguous: TableInfo
-    linguistic_morphemes: TableInfo
-    linguistic_pos: TableInfo
-    linguistic_multi_lemma: TableInfo
-    deferred_proper_names: TableInfo
-    deferred_archaic: TableInfo
-    deferred_dialect: TableInfo
-    deferred_rare: TableInfo
-    deferred_polimorf_conflicts: TableInfo
-    summary_path: Path
-    removed_by_rule: dict[str, int]
-    relations: dict[str, object]
-    elapsed_seconds: float
-    workers: int
-
-
-@dataclass(slots=True)
-class _PairAccumulator:
-    """Per-worker accumulator of kept and rejected word-lemma pairs."""
-
-    count_freq: bool = False
-    kept: dict[Pair, int] = field(default_factory=dict)
-    freq: dict[Pair, int] = field(default_factory=dict)
-    tags: dict[Pair, set[str]] = field(default_factory=dict)
-    rejected: set[Pair] = field(default_factory=set)
-
-    def record(
-        self,
-        raw_form: str,
-        lemmas: list[str],
-        meta_and_tag: tuple[int, str],
-        *,
-        lemma_allowed: bool,
-    ) -> None:
-        token = raw_form.strip()
-        if not token or not is_word(token):
-            return
-        lower = token.lower()
-        meta, raw_tag = meta_and_tag
-        tag = intern(raw_tag) if raw_tag else ""
-        if lemma_allowed:
-            for lemma in lemmas:
-                if not lemma:
-                    continue
-                pair = (lower, lemma)
-                self.kept[pair] = self.kept.get(pair, 0) | meta
-                if self.count_freq:
-                    self.freq[pair] = self.freq.get(pair, 0) + 1
-                if tag:
-                    existing = self.tags.get(pair)
-                    if existing is None:
-                        self.tags[pair] = {tag}
-                    else:
-                        existing.add(tag)
-        else:
-            for lemma in lemmas:
-                if lemma:
-                    self.rejected.add((lower, lemma))
+from polmorfex.pipeline.word_relations._pair_accumulator import (
+    _PairAccumulator,
+)
+from polmorfex.pipeline.word_relations.constants import (
+    MORPHYNET_COLUMNS,
+    WORKER_STATE,
+)
+from polmorfex.pipeline.word_relations.word_relations_options import (
+    WordRelationsOptions,
+)
+from polmorfex.pipeline.word_relations.word_relations_result import (
+    WordRelationsResult,
+)
 
 
 def _init_allowed_lemmas(allowed: frozenset[str]) -> None:
-    _WORKER_STATE["allowed"] = allowed
+    WORKER_STATE["allowed"] = allowed
 
 
 def _rich_records(reader: EntryReader) -> Iterator[RichRecord]:
@@ -187,7 +80,7 @@ def _collect_pairs(
     item: tuple[SourceFlag, Callable[[], Iterator[RichRecord]]],
 ) -> WorkerOutput:
     source, reader = item
-    allowed = _WORKER_STATE["allowed"]
+    allowed = WORKER_STATE["allowed"]
     acc = _PairAccumulator(count_freq=source == SourceFlag.NKJP1M)
     for form, raw_lemmas, meta, raw_tag in reader():
         lemmas = [
@@ -215,7 +108,7 @@ def _morphynet_rows(sources_dir: Path) -> Iterator[tuple[str, ...]]:
     with tsv_path.open("r", encoding="utf-8") as handle:
         for number, line in enumerate(handle, start=1):
             parts = split_tsv_line(line)
-            if len(parts) != _MORPHYNET_COLUMNS:
+            if len(parts) != MORPHYNET_COLUMNS:
                 msg = f"Malformed row at {tsv_path}:{number}"
                 raise ValueError(msg)
             yield tuple(parts)
