@@ -218,7 +218,7 @@ powielonych obliczeń.
   `data/stages/*` z przebiegów sprzed zmiany nie mają manifestu i wymagają
   przebudowy. Testy: `tests/test_run_manifest.py` oraz
   `test_interrupted_build_keeps_previous_generation`.
-- [ ] **AUD-03 — Ujednolicić konfigurację źródeł i ich możliwości.**
+- [x] **AUD-03 — Ujednolicić konfigurację źródeł i ich możliwości.**
   [`core/source_flags/`](src/polmorfex/core/source_flags/__init__.py),
   [`readers/__init__.py`](src/polmorfex/readers/__init__.py),
   [`source_words.py`](src/polmorfex/pipeline/source_words.py),
@@ -232,6 +232,30 @@ powielonych obliczeń.
   pojedynczego etapu oraz opcjonalnego `fetch`/`verify`. Użyć tego samego
   mechanizmu selekcji i sprawdzać nieobsługiwane źródła przed wykonaniem.
   Testy włączenia/wyłączenia każdego rodzaju danych; brak ukrytych wejść.
+  **Wdrożenie 2026-12-18:** rejestr `SOURCES` w
+  [`core/source_flags/constants.py`](src/polmorfex/core/source_flags/constants.py)
+  ma wpis (`SourceSpec`) dla każdego z 26 źródeł: możliwości (`Capability`:
+  słowa, słowniki, lematy, fleksja, derywacja, relacje, granice, frekwencje,
+  listy afiksów), bit `SourceFlag` i zgodę na próbki. Z niego pochodzą
+  `LEMMA_SOURCES`, `INFLECTION_SOURCES`, `NEVER_SAMPLED`, `DICTIONARIES`
+  (01), `RELATION_SOURCES` i `AFFIX_SOURCES` (manifest wykonania), więc
+  żaden etap nie ma własnej listy identyfikatorów. `select_sources` jest
+  jedynym wyborem dla `run`, 00a, 00c, `fetch` i `verify`: odrzuca nieznane
+  ID i manifesty bez wpisu w rejestrze przed zapisem czegokolwiek (`run`
+  nie tworzy nawet katalogu etapów). `--config`/`--all-sources` działają też
+  w samodzielnych `raw-sources` i `normalize-sources` (domyślnie
+  `pipeline.yaml`), a w `fetch`/`verify` są opcjonalne obok `--source`.
+  Test spójności porównuje rejestr z czytnikami, adapterami 00c, czytnikami
+  00b i manifestami z `data/sources`. Testy kluczowych rodzajów danych
+  uruchamiają potok do Stage 02 dla pięciu wyborów źródeł i sprawdzają, że
+  tabele, flagi `in_*` i kolumny `sources` zawierają wyłącznie dane źródeł
+  wybranych, a listy afiksów są czytane tylko z wybranych. Niezmienione:
+  00b przetwarza wszystko, co wyeksportowało 00a (`--source` oznacza tam
+  częściowy reeksport), a klasyfikacja afiksów WFN nadal czyta natywne TSV
+  list Wiktionary; jest to jawne wejście (`AFFIX_LISTS`) śledzone w manifeście
+  wykonania. Włączenie ich do 00c wymaga kolumn `kind` i `sources` w rekordach
+  (zob. AUD-04/AUD-08). Możliwość `boundaries` (Metamorphosis) jest
+  zadeklarowana, ale jeszcze nie wykorzystywana (AUD-04).
 - [ ] **AUD-04 — Wykorzystać bezpośrednio już oznaczone granice morfów.**
   `UnisegmentsMetamorphosisReader.parse_entries` zapisuje `segmentation`,
   a `words._record` agreguje ją do `segmentations`. Stage 04 składa cięcia

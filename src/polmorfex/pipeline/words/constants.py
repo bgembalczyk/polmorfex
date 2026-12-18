@@ -2,6 +2,8 @@
 
 import re
 
+from polmorfex.core.source_flags import Capability, sources_with
+
 # Two thousand or so of several million words, under the 512 kB limit.
 DEFAULT_WORD_LIST_MODULUS = 3000
 BUCKETS = 64
@@ -13,18 +15,7 @@ GLUED = '?!…:;,)]}/("'
 # the workers together swap.
 FLUSH_WORDS = 200_000
 # A word one of these lists is spared by some filters.
-DICTIONARIES = frozenset(
-    {
-        "sgjp",
-        "polimorf",
-        "polish_wfn",
-        "morphynet",
-        "unisegments_metamorphosis",
-        "kaikki_plwiktionary",
-        "kaikki_enwiktionary",
-        "plwordnet",
-    }
-)
+DICTIONARIES = sources_with(Capability.DICTIONARY)
 # Set-valued columns, in table order.
 SET_COLUMNS = (
     "sources",

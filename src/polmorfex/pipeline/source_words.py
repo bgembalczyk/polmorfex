@@ -25,7 +25,7 @@ from polmorfex.core.paths import (
     SUMMARY_FILENAME,
 )
 from polmorfex.core.sampling import in_canary_sample
-from polmorfex.core.source_flags import public_source_ids
+from polmorfex.core.source_flags import public_source_ids, require_supported
 from polmorfex.readers import READERS_BY_ID
 from polmorfex.readers.texts import wordpress_tokens
 
@@ -904,6 +904,7 @@ def export_source_words(
         (opts.raw_dir / SUMMARY_FILENAME).read_text(encoding="utf-8")
     )
     selected = opts.sources or tuple(sorted(raw_summary["tables"]))
+    require_supported(selected)
     missing = set(selected) - SOURCE_READERS.keys()
     if missing:
         msg = f"Stage 00b readers missing: {', '.join(sorted(missing))}"

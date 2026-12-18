@@ -1,0 +1,260 @@
+"""Tests for the source registry and the shared source selection."""
+
+import argparse
+import csv
+from pathlib import Path
+
+import pytest
+import yaml
+
+from polmorfex.cli import build_parser, chosen_sources, main
+from polmorfex.core.paths import WORD_RELATIONS_DIRNAME
+from polmorfex.core.source_flags import (
+    INFLECTION_SOURCES,
+    LEMMA_SOURCES,
+    NEVER_SAMPLED,
+    SOURCES,
+    SPECS_BY_ID,
+    Capability,
+    SourceFlag,
+    data_kinds,
+    public_source_ids,
+    select_sources,
+    sources_with,
+    spec_of,
+)
+from polmorfex.pipeline.normalized_words import ADAPTERS
+from polmorfex.pipeline.polish_wfn import AFFIX_LISTS, read_affixes
+from polmorfex.pipeline.run_manifest import AFFIX_SOURCES
+from polmorfex.pipeline.runner import PipelineOptions, run_pipeline
+from polmorfex.pipeline.source_words import SOURCE_READERS
+from polmorfex.readers import READERS_BY_ID
+from polmorfex.sources import SourceError, discover_manifests
+from tests.test_base_lemmas_and_relations import create_fixture_sources
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SOURCES_DIR = REPO_ROOT / "data" / "sources"
+
+
+def test_registry_covers_every_reader_adapter_and_manifest() -> None:
+    """One entry per source, whichever table names the source."""
+    ids = {spec.source_id for spec in SOURCES}
+    assert len(ids) == len(SOURCES)
+    assert ids == set(READERS_BY_ID)
+    assert ids == set(ADAPTERS)
+    assert ids == set(SOURCE_READERS)
+    assert ids == {m.source_id for m in discover_manifests(SOURCES_DIR)}
+
+
+def test_every_flag_has_an_entry_and_every_entry_with_a_flag_a_mask() -> None:
+    """Bits and registry entries name the same sources."""
+    assert {flag.source_id for flag in SourceFlag} <= SPECS_BY_ID.keys()
+    for spec in SOURCES:
+        by_name = SourceFlag.__members__.get(spec.source_id.upper())
+        assert spec.flag == by_name
+        needs_flag = {
+            Capability.LEMMAS,
+            Capability.INFLECTIONS,
+            Capability.DERIVATIONS,
+        } & spec.capabilities
+        assert spec.flag is not None or not needs_flag
+
+
+def test_flag_tables_follow_the_capabilities() -> None:
+    """The columns of the tables are the ones the registry implies."""
+    assert [flag.name for flag in LEMMA_SOURCES] == [
+        "MORPHYNET",
+        "UNISEGMENTS_METAMORPHOSIS",
+        "SGJP",
+        "POLIMORF",
+        "NKJP1M",
+        "KORBA",
+    ]
+    assert LEMMA_SOURCES[1:] == INFLECTION_SOURCES
+    assert sources_with(Capability.DERIVATIONS) == {
+        "morphynet",
+        "polish_wfn",
+    }
+    assert sources_with(Capability.FREQUENCIES) == {"nkjp1m"}
+    assert sources_with(Capability.WORDS) == set(SPECS_BY_ID)
+
+
+def test_stage_lists_come_from_the_registry() -> None:
+    """No stage keeps its own copy of a list of source ids."""
+    assert {source for source, _ in AFFIX_LISTS} == AFFIX_SOURCES
+    assert sources_with(Capability.AFFIX_LISTS) == AFFIX_SOURCES
+    assert {"ban_pl"} == NEVER_SAMPLED
+    assert "ban_pl" not in public_source_ids(SOURCES_DIR)
+
+
+def test_select_sources_checks_ids_before_any_work(tmp_path: Path) -> None:
+    """Unknown and unsupported sources are refused with their names."""
+    sources_dir, _ = create_fixture_sources(tmp_path / "data")
+    assert [m.source_id for m in select_sources(sources_dir, {"sgjp"})] == [
+        "sgjp"
+    ]
+    assert len(select_sources(sources_dir)) == len(
+        list(sources_dir.glob("*/*/SOURCE.yaml"))
+    )
+    with pytest.raises(SourceError, match=r"Unknown source ID.*nope"):
+        select_sources(sources_dir, {"nope"})
+    with pytest.raises(SourceError, match="not in the registry"):
+        spec_of("mystery")
+
+
+def write_unsupported_source(sources_dir: Path) -> None:
+    """Declare a source the registry has never heard of."""
+    directory = sources_dir / "lexical" / "mystery"
+    directory.mkdir()
+    (directory / "SOURCE.yaml").write_text(
+        f"id: mystery\nname: X\nfiles:\n  - path: m.tsv\n"
+        f"    sha256: '{'0' * 64}'\n",
+        encoding="utf-8",
+    )
+
+
+def test_unsupported_source_stops_the_run_before_it_starts(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Nothing is written when a declared source has no support."""
+    sources, downloads = create_fixture_sources(tmp_path / "data")
+    write_unsupported_source(sources)
+    stages = tmp_path / "stages"
+    options = PipelineOptions(
+        sources_dir=sources, downloads_dir=downloads, stages_dir=stages
+    )
+    with pytest.raises(SourceError, match=r"Unsupported.*mystery"):
+        run_pipeline(options)
+    assert not stages.exists()
+    # The same selection serves a run that leaves the source out.
+    chosen = select_sources(sources, {"sgjp"})
+    assert [m.source_id for m in chosen] == ["sgjp"]
+    argv = ["--sources-dir", str(sources), "--downloads-dir", str(downloads)]
+    with pytest.raises(SystemExit):
+        main(["verify", *argv])
+    assert "Unsupported source(s): mystery" in capsys.readouterr().err
+
+
+def read_table(path: Path) -> list[dict[str, str]]:
+    """Read a TSV table as rows keyed by column name."""
+    with path.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle, delimiter="\t"))
+
+
+def run_to_relations(
+    tmp_path: Path, source_ids: frozenset[str]
+) -> tuple[Path, dict[str, int]]:
+    """Run the fixture pipeline up to Stage 02 for ``source_ids``."""
+    sources, downloads = create_fixture_sources(tmp_path / "data")
+    stages = tmp_path / "stages"
+    run_pipeline(
+        PipelineOptions(
+            sources_dir=sources,
+            downloads_dir=downloads,
+            stages_dir=stages,
+            workers=1,
+            source_ids=source_ids,
+            to_stage="02",
+        )
+    )
+    directory = stages / WORD_RELATIONS_DIRNAME
+    summary = yaml.safe_load(
+        (directory / "SUMMARY.yaml").read_text(encoding="utf-8")
+    )
+    rows = {
+        name: int(info["rows"]) for name, info in summary["tables"].items()
+    }
+    return directory, rows
+
+
+@pytest.mark.parametrize(
+    "chosen",
+    [
+        {"morphynet"},
+        {"sgjp"},
+        {"polimorf"},
+        {"sgjp", "nkjp1m"},
+        {"morphynet", "unisegments_metamorphosis", "sgjp", "polimorf"},
+    ],
+)
+def test_each_kind_of_data_follows_the_chosen_sources(
+    tmp_path: Path, chosen: set[str]
+) -> None:
+    """A kind of data is present exactly when a source provides it."""
+    kinds = data_kinds(chosen)
+    directory, rows = run_to_relations(tmp_path, frozenset(chosen))
+    assert (rows["inflections"] > 0) == bool(kinds["inflections"])
+    assert (rows["derivations"] > 0) == bool(kinds["derivations"])
+    assert (rows["relations"] > 0) == bool(kinds["relations"])
+    flags = {flag.column: flag for flag in SourceFlag}
+    for row in read_table(directory / "inflections.tsv"):
+        marked = {
+            flag.source_id
+            for column, flag in flags.items()
+            if row.get(column) == "1"
+        }
+        assert marked <= set(kinds["inflections"])
+    for row in read_table(directory / "derivations.tsv"):
+        assert set(row["sources"].split(",")) <= set(kinds["derivations"])
+    for row in read_table(directory / "relations.tsv"):
+        assert set(row["sources"].split(",")) <= set(kinds["relations"])
+    frequency = sum(
+        int(row["nkjp1m_freq"] or 0)
+        for row in read_table(directory / "inflections.tsv")
+    )
+    assert (frequency > 0) <= bool(kinds["frequencies"])
+
+
+def test_affix_lists_are_read_only_from_chosen_sources(
+    tmp_path: Path,
+) -> None:
+    """Stage 02 reads no affix list that the selection leaves out."""
+    sources, _ = create_fixture_sources(tmp_path / "data")
+    both = frozenset(AFFIX_SOURCES)
+    trusted, _ = read_affixes(sources, both)
+    assert {kind for _, kind in trusted} == {"prefix", "suffix"}
+    only_suffixes = frozenset({"wiktionary_suffixes"})
+    trusted, untrusted = read_affixes(sources, only_suffixes)
+    assert {kind for _, kind in trusted | set(untrusted)} == {"suffix"}
+    assert read_affixes(sources, frozenset({"sgjp"})) == (set(), {})
+
+
+def test_data_kinds_names_the_sources_of_each_kind() -> None:
+    """The summary of a selection lists every kind, empty or not."""
+    kinds = data_kinds(["sgjp", "morphynet", "nkjp1m", "ban_pl"])
+    assert set(kinds) == {capability.value for capability in Capability}
+    assert kinds["words"] == [
+        "ban_pl",
+        "morphynet",
+        "nkjp1m",
+        "sgjp",
+    ]
+    assert kinds["inflections"] == ["nkjp1m", "sgjp"]
+    assert kinds["derivations"] == ["morphynet"]
+    assert kinds["frequencies"] == ["nkjp1m"]
+    assert kinds["boundaries"] == []
+
+
+def test_cli_chooses_sources_the_same_way_for_every_command(
+    tmp_path: Path,
+) -> None:
+    """``--config`` and ``--all-sources`` suit every source command."""
+    config = tmp_path / "pipeline.yaml"
+    config.write_text("sources:\n  - sgjp\n", encoding="utf-8")
+    parser = build_parser()
+    for command in ("raw-sources", "normalize-sources", "run"):
+        args = parser.parse_args([command, "--config", str(config)])
+        assert chosen_sources(args) == frozenset({"sgjp"})
+        args = parser.parse_args([command, "--all-sources"])
+        assert chosen_sources(args) is None
+        assert parser.parse_args([command]).config == Path("pipeline.yaml")
+    for command in ("fetch", "verify"):
+        assert chosen_sources(parser.parse_args([command])) is None
+        args = parser.parse_args([command, "--config", str(config)])
+        assert chosen_sources(args) == frozenset({"sgjp"})
+        args = parser.parse_args([command, "--source", "morphynet"])
+        assert chosen_sources(args) == frozenset({"morphynet"})
+    both = argparse.Namespace(config=config, sources=["morphynet"])
+    with pytest.raises(ValueError, match="either --config or --source"):
+        chosen_sources(both)

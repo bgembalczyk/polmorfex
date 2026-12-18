@@ -27,7 +27,11 @@ from polmorfex.core.paths import (
     SUMMARY_FILENAME,
 )
 from polmorfex.core.sampling import in_canary_sample
-from polmorfex.core.source_flags import public_source_ids
+from polmorfex.core.source_flags import (
+    public_source_ids,
+    require_supported,
+    select_sources,
+)
 from polmorfex.pipeline.normalized_words import normalize_words
 from polmorfex.readers import (
     Entry,
@@ -177,6 +181,9 @@ def parse_sources(
     )
     available = summary["tables"]
     selected = set(available) if opts.source_ids is None else opts.source_ids
+    require_supported(selected)
+    if opts.source_ids is not None:
+        select_sources(opts.sources_dir, opts.source_ids)
     if missing := selected - available.keys():
         msg = f"Missing Stage 00b sources: {', '.join(sorted(missing))}"
         raise ValueError(msg)

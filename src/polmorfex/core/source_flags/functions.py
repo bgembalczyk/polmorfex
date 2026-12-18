@@ -3,6 +3,7 @@
 from functools import cache
 from typing import TYPE_CHECKING
 
+from polmorfex.core.source_flags.capability import Capability
 from polmorfex.core.source_flags.constants import (
     ALL_SOURCES,
     FULL_NAMES,
@@ -10,14 +11,22 @@ from polmorfex.core.source_flags.constants import (
     NEVER_SAMPLED,
     PUBLIC_LICENSES,
     SHORT_NAMES,
+    SOURCES,
+    SPECS_BY_ID,
 )
-from polmorfex.sources import load_manifest
+from polmorfex.sources import (
+    SourceError,
+    discover_manifests,
+    load_manifest,
+    select_manifests,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from pathlib import Path
 
     from polmorfex.core.source_flags.source_flag import SourceFlag
+    from polmorfex.core.source_flags.source_spec import SourceSpec
     from polmorfex.sources import SourceManifest
 
 
@@ -96,3 +105,58 @@ def public_source_ids(sources_dir: Path) -> frozenset[str]:
         if manifest is not None:
             found.add(manifest.source_id)
     return frozenset(found) - NEVER_SAMPLED
+
+
+@cache
+def sources_with(capability: Capability) -> frozenset[str]:
+    """Return the ids of the sources that have ``capability``."""
+    return frozenset(
+        spec.source_id for spec in SOURCES if capability in spec.capabilities
+    )
+
+
+def spec_of(source_id: str) -> SourceSpec:
+    """Return the registry entry of ``source_id``."""
+    try:
+        return SPECS_BY_ID[source_id]
+    except KeyError as exc:
+        msg = f"Unsupported source '{source_id}': not in the registry"
+        raise SourceError(msg) from exc
+
+
+def data_kinds(source_ids: Iterable[str]) -> dict[str, list[str]]:
+    """Map each kind of data to the chosen sources that provide it."""
+    chosen = sorted(source_ids)
+    return {
+        capability.value: [
+            source_id
+            for source_id in chosen
+            if capability in spec_of(source_id).capabilities
+        ]
+        for capability in Capability
+    }
+
+
+def require_supported(source_ids: Iterable[str]) -> None:
+    """Raise ``SourceError`` for a source the registry lacks."""
+    unsupported = sorted(set(source_ids) - SPECS_BY_ID.keys())
+    if unsupported:
+        msg = f"Unsupported source(s): {', '.join(unsupported)}"
+        raise SourceError(msg)
+
+
+def select_sources(
+    sources_dir: Path,
+    source_ids: Iterable[str] | None = None,
+) -> list[SourceManifest]:
+    """Choose the sources to run; ``None`` chooses every declared one.
+
+    The one selection every stage and ``fetch``/``verify`` use. It
+    refuses unknown ids and sources without a registry entry.
+    """
+    manifests = select_manifests(
+        discover_manifests(sources_dir),
+        None if source_ids is None else set(source_ids),
+    )
+    require_supported(manifest.source_id for manifest in manifests)
+    return manifests

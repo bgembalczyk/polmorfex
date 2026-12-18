@@ -22,6 +22,7 @@ from polmorfex.core.paths import (
     DEFAULT_WORD_RELATIONS_DIR,
     DEFAULT_WORDS_DIR,
 )
+from polmorfex.core.source_flags import select_sources
 from polmorfex.pipeline import (
     BaseLemmasOptions,
     CompoundDetectionOptions,
@@ -56,6 +57,7 @@ if TYPE_CHECKING:
 
 type AddParser = Callable[..., argparse.ArgumentParser]
 PATHS_NOTE = "Default paths are relative to the current directory."
+DEFAULT_CONFIG = Path("pipeline.yaml")
 
 
 def int_in_range(value: str, low: int, high: int | None = None) -> int:
@@ -74,12 +76,26 @@ def int_in_range(value: str, low: int, high: int | None = None) -> int:
 positive_int = partial(int_in_range, low=1)
 
 
+def chosen_sources(args: argparse.Namespace) -> frozenset[str] | None:
+    """Return the source ids chosen by ``--config`` or ``--source``."""
+    config: Path | None = getattr(args, "config", None)
+    sources: list[str] | None = getattr(args, "sources", None)
+    if config is not None and sources:
+        msg = "Use either --config or --source, not both"
+        raise ValueError(msg)
+    if config is not None:
+        return load_source_config(config)
+    return frozenset(sources) if sources else None
+
+
 def cmd_sync(args: argparse.Namespace) -> None:
     """Fetch or verify the declared source files."""
+    source_ids = chosen_sources(args)
+    select_sources(args.sources_dir, source_ids)
     results = sync_sources(
         args.sources_dir,
         args.downloads_dir,
-        source_ids=set(args.sources) if args.sources else None,
+        source_ids=None if source_ids is None else set(source_ids),
         verify_only=args.command == "verify",
     )
     for result in results:
@@ -97,6 +113,7 @@ def cmd_parse_sources(args: argparse.Namespace) -> None:
             source_words_dir=args.source_words_dir,
             output_dir=args.output_dir,
             workers=args.workers,
+            source_ids=chosen_sources(args),
         )
     )
     sys.stdout.write(
@@ -114,6 +131,7 @@ def cmd_raw_sources(args: argparse.Namespace) -> None:
             downloads_dir=args.downloads_dir,
             output_dir=args.output_dir,
             workers=args.workers,
+            source_ids=chosen_sources(args),
         )
     )
     sys.stdout.write(
@@ -351,9 +369,7 @@ def cmd_run(args: argparse.Namespace) -> None:
             workers=args.workers,
             from_stage=args.from_stage,
             to_stage=args.to_stage,
-            source_ids=load_source_config(args.config)
-            if args.config
-            else None,
+            source_ids=chosen_sources(args),
         )
     )
     for stage, stage_result in result.stages.items():
@@ -390,6 +406,33 @@ def data_dirs_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def selection_parser(default_config: Path | None) -> argparse.ArgumentParser:
+    """Return a parent parser that chooses the sources to use."""
+    parser = argparse.ArgumentParser(add_help=False)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument(
+        "--config",
+        type=Path,
+        default=default_config,
+        help=(
+            "YAML source allowlist"
+            + (
+                f" (default: {default_config})."
+                if default_config is not None
+                else "."
+            )
+        ),
+    )
+    group.add_argument(
+        "--all-sources",
+        dest="config",
+        action="store_const",
+        const=None,
+        help="Use every declared source.",
+    )
+    return parser
+
+
 def parallel_stage_parser(
     default_output: Path, *, with_downloads: bool = True
 ) -> argparse.ArgumentParser:
@@ -420,7 +463,7 @@ def add_sync_commands(add_parser: AddParser) -> None:
         sync = add_parser(
             command,
             help=help_text,
-            parents=[data_dirs_parser()],
+            parents=[data_dirs_parser(), selection_parser(None)],
             epilog=PATHS_NOTE,
         )
         sync.set_defaults(handler=cmd_sync)
@@ -463,7 +506,10 @@ def add_lexicon_commands(add_parser: AddParser) -> None:
         "raw-sources",
         aliases=["stage00a"],
         help="Export source-native records with all available fields.",
-        parents=[parallel_stage_parser(DEFAULT_RAW_SOURCES_DIR)],
+        parents=[
+            parallel_stage_parser(DEFAULT_RAW_SOURCES_DIR),
+            selection_parser(DEFAULT_CONFIG),
+        ],
         epilog=PATHS_NOTE,
     )
     raw_cmd.set_defaults(handler=cmd_raw_sources)
@@ -495,7 +541,8 @@ def add_lexicon_commands(add_parser: AddParser) -> None:
         parents=[
             parallel_stage_parser(
                 DEFAULT_PARSED_SOURCES_DIR, with_downloads=False
-            )
+            ),
+            selection_parser(DEFAULT_CONFIG),
         ],
         epilog=PATHS_NOTE,
     )
@@ -718,7 +765,7 @@ def add_inventory_and_run_commands(add_parser: AddParser) -> None:
     run_cmd = add_parser(
         "run",
         help="Run an inclusive range of pipeline stages.",
-        parents=[data_dirs_parser()],
+        parents=[data_dirs_parser(), selection_parser(DEFAULT_CONFIG)],
         epilog=PATHS_NOTE,
     )
     run_cmd.set_defaults(handler=cmd_run)
@@ -728,21 +775,6 @@ def add_inventory_and_run_commands(add_parser: AddParser) -> None:
     run_cmd.add_argument(
         "--to-stage", choices=(*STAGES, "00", "03"), default="04"
     )
-    selection = run_cmd.add_mutually_exclusive_group()
-    selection.add_argument(
-        "--config",
-        type=Path,
-        default=Path("pipeline.yaml"),
-        help="YAML source allowlist (default: pipeline.yaml).",
-    )
-    selection.add_argument(
-        "--all-sources",
-        dest="config",
-        action="store_const",
-        const=None,
-        help="Use every declared source.",
-    )
-
     run_cmd.add_argument(
         "--stages-dir",
         type=Path,

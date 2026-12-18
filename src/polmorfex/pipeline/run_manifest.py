@@ -12,6 +12,7 @@ import yaml
 
 from polmorfex.core.io.publication import RUN_MANIFEST_FILENAME
 from polmorfex.core.paths import SUMMARY_FILENAME
+from polmorfex.core.source_flags import Capability, sources_with
 from polmorfex.sources import (
     compute_sha256,
     raw_source_path,
@@ -26,7 +27,7 @@ if TYPE_CHECKING:
     from polmorfex.sources import SourceManifest
 
 SCHEMA_VERSION = 1
-AFFIX_SOURCES = frozenset({"wiktionary_prefixes", "wiktionary_suffixes"})
+AFFIX_SOURCES = sources_with(Capability.AFFIX_LISTS)
 PACKAGE = Path(__file__).resolve().parents[1]
 # Include shared code plus the actual modules imported by each stage.
 CODE_GROUPS = {

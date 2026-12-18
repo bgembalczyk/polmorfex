@@ -1,30 +1,15 @@
 """Constants of the ``relations`` stage."""
 
+from polmorfex.core.source_flags import Capability, sources_with
+
 RELATIONS_FILENAME = "relations.tsv"
 
 
 RELATION_COLUMNS = ("word", "other", "relation", "sources")
 
 
-# The sources whose relations are read so far.
-RELATION_SOURCES = frozenset(
-    {
-        "morphynet",
-        "obserwatorium_uw",
-        "polish_wfn",
-        "sgjp",
-        "polimorf",
-        "nkjp1m",
-        "korba",
-        "ccpl",
-        "kaikki_enwiktionary",
-        "it_english_borrowings",
-        "kaikki_plwiktionary",
-        "klauze_dog_names",
-        "plwordnet",
-        "unisegments_metamorphosis",
-    }
-)
+# The sources whose relations are read.
+RELATION_SOURCES = sources_with(Capability.RELATIONS)
 
 
 # Relations without a direction are stored once, in sorted order.

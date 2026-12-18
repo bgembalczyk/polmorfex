@@ -23,6 +23,7 @@ from polmorfex.core.paths import (
     WORD_RELATIONS_DIRNAME,
     WORDS_DIRNAME,
 )
+from polmorfex.core.source_flags import select_sources
 from polmorfex.pipeline.base_lemmas import (
     BaseLemmasOptions,
     BaseLemmasResult,
@@ -80,13 +81,14 @@ from polmorfex.pipeline.words import (
     WordsResult,
     collect_words,
 )
-from polmorfex.sources import discover_manifests, select_manifests
 
 if TYPE_CHECKING:
     from pathlib import Path
     from typing import Protocol
 
     from _typeshed import DataclassInstance
+
+    from polmorfex.sources import SourceManifest
 
     class StageResult(Protocol):
         """Shared summary metadata for a completed stage."""
@@ -352,16 +354,13 @@ def stage_range(opts: PipelineOptions) -> range:
     return range(first, last + 1)
 
 
-def execute(opts: PipelineOptions, indices: range) -> PipelineResult:
+def execute(
+    opts: PipelineOptions,
+    indices: range,
+    manifests: list[SourceManifest],
+) -> PipelineResult:
     """Run the selected stages and return the pipeline result."""
     t0 = time.perf_counter()
-    manifests = select_manifests(
-        discover_manifests(opts.sources_dir),
-        set(opts.source_ids) if opts.source_ids is not None else None,
-    )
-    if not manifests:
-        msg = "No sources selected"
-        raise ValueError(msg)
     tasks = stage_tasks(opts)
     specs = tuple(
         StageSpec(
@@ -398,10 +397,15 @@ def run_pipeline(options: PipelineOptions | None = None) -> PipelineResult:
     """Run the inclusive stage range under a pipeline directory lock."""
     opts = options if options is not None else PipelineOptions()
     indices = stage_range(opts)
+    # Refuse unknown and unsupported sources before touching any output.
+    manifests = select_sources(opts.sources_dir, opts.source_ids)
+    if not manifests:
+        msg = "No sources selected"
+        raise ValueError(msg)
     opts.stages_dir.mkdir(parents=True, exist_ok=True)
     roots = {opts.stages_dir}
     roots.update(
         (opts.stages_dir / name).resolve().parent for name in STAGE_DIRS
     )
     with locked_roots(roots):
-        return execute(opts, indices)
+        return execute(opts, indices, manifests)

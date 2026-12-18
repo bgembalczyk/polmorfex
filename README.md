@@ -237,9 +237,17 @@ z zapisanych wyników wymaganych etapów i sprawdza zgodność listy źródeł.
 
 Plik [pipeline.yaml](pipeline.yaml) określa domyślny wybór źródeł
 morfologicznych. `--config` pozwala wskazać inny plik z listą `sources`,
-a `--all-sources` włącza wszystkie manifesty. Do niezależnych eksperymentów
-można używać osobnego `--stages-dir`. Po ukończeniu potoku CLI wypisuje
-czas każdego wykonanego etapu.
+a `--all-sources` włącza wszystkie manifesty. Ten sam wybór działa w `run`
+oraz w samodzielnych `raw-sources` i `normalize-sources` (domyślnie
+`pipeline.yaml`); `fetch` i `verify` biorą wszystkie źródła, dopóki nie
+podamy `--config` albo `--source`. Każde źródło ma wpis w rejestrze
+([`core/source_flags/`](src/polmorfex/core/source_flags/constants.py)):
+jego możliwości (słowa, słowniki, lematy, fleksja, derywacja, relacje,
+granice morfów, frekwencje, listy afiksów), bit w maskach i zgodę na
+próbki. Manifest bez wpisu w rejestrze oraz nieznany identyfikator
+zatrzymują polecenie, zanim cokolwiek zostanie zapisane. Do niezależnych
+eksperymentów można używać osobnego `--stages-dir`. Po ukończeniu potoku
+CLI wypisuje czas każdego wykonanego etapu.
 
 ## Pre-commit (obowiązkowy)
 

@@ -1,5 +1,7 @@
 ---
 # Sources with derivational, inflectional or explicit morph information.
+# Selection used by `polmorfex run`, `raw-sources` and `normalize-sources`.
+# Each ID needs an entry in the registry (core/source_flags/constants.py).
 sources:
   - morphynet
   - sgjp

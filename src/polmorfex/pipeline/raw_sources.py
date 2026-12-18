@@ -35,13 +35,12 @@ from polmorfex.core.paths import (
     RAW_SOURCES_DIRNAME,
 )
 from polmorfex.core.sampling import in_canary_sample
-from polmorfex.core.source_flags import public_source_ids
+from polmorfex.core.source_flags import public_source_ids, select_sources
 from polmorfex.pipeline.parsed_sources import escape
 from polmorfex.readers import MTG_ENTRY, json_values
 from polmorfex.readers.lexical import WFN_MEMBER
 from polmorfex.sources import (
     compute_sha256,
-    discover_manifests,
     raw_source_path,
     resolve_file_path,
 )
@@ -640,7 +639,7 @@ def export_raw_sources(
     t0 = time.perf_counter()
     opts = options if options is not None else RawSourcesOptions()
     summary_path = prepare_output_dir(opts.output_dir)
-    manifests = discover_manifests(opts.sources_dir)
+    manifests = select_sources(opts.sources_dir, opts.source_ids)
     inputs = [
         Input(
             manifest.source_id,
@@ -649,7 +648,6 @@ def export_raw_sources(
             item.sha256,
         )
         for manifest in manifests
-        if opts.source_ids is None or manifest.source_id in opts.source_ids
         for item in manifest.files
     ]
     counts: Counter[str] = Counter()
