@@ -23,6 +23,17 @@ def test_an_entry_relates_a_form_to_its_lemma() -> None:
     assert not list(entry_relations(Entry("śmy", "być", "aglt:pl:pri")))
 
 
+def test_a_formation_relates_a_word_to_its_bases() -> None:
+    """Affixes and the word itself are not bases."""
+    found = list(entry_relations(Entry("słownik", formation="słowo+-nik")))
+    assert found == [("słownik", "słowo", "derivation")]
+    compound = Entry("wodospad", formation="woda+spadać")
+    assert [key[1] for key in entry_relations(compound)] == [
+        "woda",
+        "spadać",
+    ]
+
+
 def test_links_name_a_pair_of_words() -> None:
     """Symmetric relations are stored once, whichever way read."""
     for pair in (("kot", "koci"), ("koci", "kot")):

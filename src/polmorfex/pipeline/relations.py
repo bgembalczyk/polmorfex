@@ -79,6 +79,12 @@ def entry_relations(entry: Entry) -> Iterator[Key]:
     lemma = _word(entry.lemma)
     if word and lemma and lemma != word:
         yield word, lemma, "inflection"
+    # ``base+-suffix`` or ``prefix-+base``: the words are the bases.
+    for formation in filter(None, entry.formation.split("|")):
+        for part in formation.split("+"):
+            base = "" if part.startswith("-") or part.endswith("-") else part
+            if (base := _word(base)) and base != word:
+                yield word, base, "derivation"
     for raw_word, raw_other, relation in entry.links:
         word, other = _word(raw_word), _word(raw_other)
         if word and other and word != other:
