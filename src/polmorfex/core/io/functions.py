@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, TextIO
 
 import yaml
 
+from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io.constants import SAMPLE_PREFIX
 from polmorfex.core.io.table_info import TableInfo
 from polmorfex.core.paths import SUMMARY_FILENAME
@@ -86,14 +87,10 @@ def write_summary_yaml(
     _write_yaml(sample_path_of(summary_path), sample)
 
 
-def _read_header(handle: TextIO) -> list[str]:
-    return handle.readline().rstrip("\r\n").split("\t")
-
-
 def read_tsv_header(path: Path) -> list[str]:
     """Return the column names of a TSV file."""
     with path.open("r", encoding="utf-8") as handle:
-        return _read_header(handle)
+        return split_tsv_line(handle.readline())
 
 
 def read_columns(
@@ -102,7 +99,7 @@ def read_columns(
 ) -> Iterator[tuple[str, ...]]:
     """Yield the requested columns of each row, found by header name."""
     with tsv_path.open("r", encoding="utf-8") as handle:
-        header = _read_header(handle)
+        header = split_tsv_line(handle.readline())
         missing = [name for name in names if name not in header]
         if missing:
             msg = f"{tsv_path} lacks columns: {', '.join(missing)}"
@@ -117,7 +114,7 @@ def read_columns(
         )
         width = len(header)
         for number, line in enumerate(handle, start=2):
-            parts = line.rstrip("\r\n").split("\t")
+            parts = split_tsv_line(line)
             if len(parts) != width:
                 msg = f"Malformed row at {tsv_path}:{number}"
                 raise ValueError(msg)
