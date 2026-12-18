@@ -38,6 +38,7 @@ RELATION_SOURCES = frozenset(
         "polimorf",
         "nkjp1m",
         "korba",
+        "ccpl",
         "unisegments_metamorphosis",
     }
 )

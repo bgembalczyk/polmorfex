@@ -1,10 +1,11 @@
 stage: 02_word_relations
 stats:
   words: 5639536
-  words_with_relation: 5358203
+  words_with_relation: 5360036
   per_relation:
-    inflection: 5251322
+    inflection: 5252826
   per_source:
+    ccpl: 27958
     korba: 73188
     nkjp1m: 96861
     polimorf: 5233758
@@ -177,9 +178,9 @@ tables:
   removed/sample_relation_outside_word_list.tsv:
     path: removed/sample_relation_outside_word_list.tsv
     storage: git
-    rows: 541
-    bytes: 24768
-    sha256: ccd1e81fdcdcc5031e3e86a1dc41e587119b056b452fedbff26b50df0fd5aaee
+    rows: 724
+    bytes: 31500
+    sha256: 40ef948e766d0a30545ef89d55674eaf9aa8503c5434ac94bfb42b2a50e6ec97
     columns:
     - word
     - other
@@ -267,8 +268,8 @@ tables:
     path: sample_relations.tsv
     storage: git
     rows: 1735
-    bytes: 87760
-    sha256: c0c2348dc7819a0483601366309141d8527ea5ce8e175b5fe5d0863b5eb96f52
+    bytes: 87800
+    sha256: 4a68ec37462ff8e9852a751145959967ab15238c9c39dece029f08a13a454a4f
     columns:
     - word
     - other

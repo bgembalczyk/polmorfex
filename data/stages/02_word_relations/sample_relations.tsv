@@ -344,14 +344,14 @@ kilkakrotnego	kilkakrotny	inflection	nkjp1m,polimorf,sgjp
 kinnory	kinnor	inflection	polimorf
 kiryłą	kiryło	inflection	polimorf,sgjp
 kisewami	kisewo	inflection	polimorf,sgjp
-klauzulę	klauzula	inflection	nkjp1m,polimorf,sgjp
+klauzulę	klauzula	inflection	ccpl,nkjp1m,polimorf,sgjp
 klimogramami	klimogram	inflection	polimorf,sgjp
 kobylskiej	kobylska	inflection	polimorf,sgjp
 kociołkowskim	kociołkowski	inflection	polimorf,sgjp
 kodrzyccy	kodrzycki	inflection	polimorf,sgjp
 kohezje	kohezja	inflection	polimorf,sgjp
 kojarzą	kojarzyć	inflection	nkjp1m,polimorf,sgjp
-kolejkami	kolejka	inflection	polimorf,sgjp
+kolejkami	kolejka	inflection	ccpl,polimorf,sgjp
 kolejorzom	kolejorz	inflection	polimorf
 kolejowościach	kolejowość	inflection	polimorf,sgjp
 kompanijkę	kompanijka	inflection	korba,polimorf,sgjp
@@ -440,14 +440,14 @@ marszczelca	marszczelec	inflection	polimorf,sgjp
 martwiałbym	martwieć	inflection	polimorf,sgjp
 masłoki	masłok	inflection	polimorf,sgjp
 małogoszczanina	małogoszczanin	inflection	polimorf,sgjp
-małą	mały	inflection	korba,nkjp1m,polimorf,sgjp
+małą	mały	inflection	ccpl,korba,nkjp1m,polimorf,sgjp
 maślnice	maślnica	inflection	polimorf,sgjp
 merceryzowaną	merceryzowany	inflection	polimorf
 mercowie	merc	inflection	polimorf,sgjp
 merseburska	merseburski	inflection	polimorf
 metrowe	metrowa	inflection	polimorf,sgjp
 mialeń	mialić	inflection	polimorf,sgjp
-miastem	miasto	inflection	korba,nkjp1m,polimorf,sgjp
+miastem	miasto	inflection	ccpl,korba,nkjp1m,polimorf,sgjp
 mielnikowach	mielnikow	inflection	polimorf,sgjp
 mielusy	mielus	inflection	polimorf,sgjp
 migdalikach	migdalik	inflection	polimorf,sgjp
@@ -1136,7 +1136,7 @@ prawowitszymi	prawowity	inflection	polimorf,sgjp
 prezbiteriańskiemu	prezbiteriański	inflection	polimorf,sgjp
 probabilistyczne	probabilistyczny	inflection	polimorf,sgjp
 prognozowań	prognozować	inflection	polimorf,sgjp
-propylenowym	propylenowy	inflection	polimorf,sgjp
+propylenowym	propylenowy	inflection	ccpl,polimorf,sgjp
 prosekwowałybyście	prosekwować	inflection	polimorf,sgjp
 protezujemy	protezować	inflection	polimorf,sgjp
 prusofilską	prusofilski	inflection	polimorf,sgjp
@@ -1363,7 +1363,7 @@ stresopodatno	stresopodatny	inflection	polimorf
 stroińskie	stroiński	inflection	polimorf,sgjp
 strukturotwórczemu	strukturotwórczy	inflection	polimorf
 stustopniowi	stustopniowy	inflection	polimorf
-styczności	styczność	inflection	nkjp1m,polimorf,sgjp
+styczności	styczność	inflection	ccpl,nkjp1m,polimorf,sgjp
 stylotwórczą	stylotwórczy	inflection	polimorf,sgjp
 suchowiczowi	suchowicz	inflection	polimorf,sgjp
 sumacyjnościach	sumacyjność	inflection	polimorf,sgjp
@@ -1667,7 +1667,7 @@ zlombardowań	zlombardować	inflection	polimorf,sgjp
 zlustrowawszy	zlustrować	inflection	korba,polimorf,sgjp
 zmaglowali	zmaglować	inflection	polimorf,sgjp
 zmiennotematowości	zmiennotematowość	inflection	polimorf,sgjp
-zmniejszyli	zmniejszyć	inflection	nkjp1m,polimorf,sgjp
+zmniejszyli	zmniejszyć	inflection	ccpl,nkjp1m,polimorf,sgjp
 zmniszelibyśmy	zmniszeć	inflection	polimorf,sgjp
 zmonumentalizowaliby	zmonumentalizować	inflection	polimorf,sgjp
 zmysłowościami	zmysłowość	inflection	polimorf,sgjp
@@ -1733,4 +1733,4 @@ złowróżbnymi	złowróżbny	inflection	polimorf,sgjp
 żydłaczyłbyś	żydłaczyć	inflection	polimorf,sgjp
 żółtowach	żółtowo	inflection	polimorf,sgjp
 żłobkowatymi	żłobkowaty	inflection	polimorf,sgjp
-żłobkowego	żłobkowy	inflection	polimorf,sgjp
+żłobkowego	żłobkowy	inflection	ccpl,polimorf,sgjp
