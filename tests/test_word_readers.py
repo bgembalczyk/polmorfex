@@ -203,3 +203,17 @@ def test_slangu_reads_headwords_only(tmp_path: Path) -> None:
         '{"headword": "Baka", "tags": ["Japonia"], "meaning_labels": ["X"]}',
     )
     assert entries == [Entry("Baka", "Baka", qualifiers="slang")]
+
+
+def test_uw_takes_the_origin_from_tags(tmp_path: Path) -> None:
+    """Phrases are left out."""
+    entries = _read(
+        "obserwatorium_uw",
+        tmp_path,
+        '{"headword": "preper", "tags": [{"label": "Pochodzenie angielskie"}'
+        ', {"label": "Derywat prosty"}]}\n'
+        '{"headword": "nowy rok, nowy ja", "tags": []}\n',
+    )
+    assert entries == [
+        Entry("preper", "preper", qualifiers="neol.", origin="en")
+    ]

@@ -404,6 +404,31 @@ def _slang_dictionary(paths: tuple[Path, ...]) -> Iterator[Entry]:
                 yield Entry(word, word, qualifiers="slang")
 
 
+# ``Pochodzenie ...`` tags of the UW observatory.
+_UW_ORIGINS = {
+    "angielskie": "en",
+    "francuskie": "fr",
+    "japońskie": "ja",
+    "niemieckie": "de",
+    "włoskie": "it",
+    "rosyjskie": "ru",
+    "łacińskie": "la",
+}
+
+
+def _uw(paths: tuple[Path, ...]) -> Iterator[Entry]:
+    """Read the one-word headwords of new words."""
+    for entry in _json_values(paths[0]):
+        word = _single_word(entry["headword"])
+        if not word:
+            continue
+        origins = {
+            _UW_ORIGINS.get(tag["label"].removeprefix("Pochodzenie "), "")
+            for tag in entry["tags"]
+        }
+        yield Entry(word, word, qualifiers="neol.", origin=_joined(origins))
+
+
 def _text_lines(path: Path) -> Iterator[str]:
     with path.open(encoding="utf-8") as handle:
         yield from handle
@@ -431,6 +456,7 @@ _OTHER_SOURCES: dict[
     ),
     "ojikm_slownik": (("entries.jsonl",), _slang_dictionary),
     "slangu_pl": (("entries.jsonl",), _slang_dictionary),
+    "obserwatorium_uw": (("entries.jsonl",), _uw),
     "ban_pl_vulgarisms": (("polish_vulgarisms.txt",), _vulgarisms),
     # The newer release first.
     "ccpl": (("CCPL_rev_2.zip", "ccpl-3.05.zip"), _ccpl),
