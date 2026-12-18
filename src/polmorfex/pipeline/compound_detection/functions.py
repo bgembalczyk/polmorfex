@@ -36,22 +36,20 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.pipeline.compound_detection.types import Chain, ParentRel
-from polmorfex.pipeline.compound_detection.boundaries import Boundaries
-from polmorfex.pipeline.compound_detection.boundary_acc import BoundaryAcc
-from polmorfex.pipeline.compound_detection.chain_config import ChainConfig
 from polmorfex.pipeline.compound_detection.constants import (
     COMPOUND_COLUMNS,
     PREFIX_SUFFIX_TABLE,
     PREFIX_TABLE,
     SUFFIX_TABLE,
 )
-from polmorfex.pipeline.compound_detection.options import (
+from polmorfex.pipeline.compound_detection.dataclasses import (
+    Boundaries,
+    BoundaryAcc,
+    ChainConfig,
     CompoundDetectionOptions,
-)
-from polmorfex.pipeline.compound_detection.result import (
     CompoundDetectionResult,
+    WordIndex,
 )
-from polmorfex.pipeline.compound_detection.word_index import WordIndex
 
 
 def find_compound_chain(
