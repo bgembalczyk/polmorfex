@@ -57,10 +57,10 @@ from polmorfex.pipeline.word_relations.constants import (
     MORPHYNET_COLUMNS,
     WORKER_STATE,
 )
-from polmorfex.pipeline.word_relations.word_relations_options import (
+from polmorfex.pipeline.word_relations.options import (
     WordRelationsOptions,
 )
-from polmorfex.pipeline.word_relations.word_relations_result import (
+from polmorfex.pipeline.word_relations.result import (
     WordRelationsResult,
 )
 

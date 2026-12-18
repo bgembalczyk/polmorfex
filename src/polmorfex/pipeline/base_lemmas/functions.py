@@ -24,11 +24,11 @@ from polmorfex.core.source_flags import (
     public_source_mask,
     source_names,
 )
-from polmorfex.pipeline.base_lemmas.base_lemmas_options import (
+from polmorfex.pipeline.base_lemmas.constants import ITEM_COLUMN
+from polmorfex.pipeline.base_lemmas.options import (
     BaseLemmasOptions,
 )
-from polmorfex.pipeline.base_lemmas.base_lemmas_result import BaseLemmasResult
-from polmorfex.pipeline.base_lemmas.constants import ITEM_COLUMN
+from polmorfex.pipeline.base_lemmas.result import BaseLemmasResult
 
 
 def collect_base_lemmas(

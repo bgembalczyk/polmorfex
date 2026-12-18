@@ -23,16 +23,16 @@ from polmorfex.pipeline.words.functions import (
     clean_word,
     collect_words,
 )
+from polmorfex.pipeline.words.options import (
+    WordsOptions,
+)
+from polmorfex.pipeline.words.result import (
+    WordsResult,
+)
 from polmorfex.pipeline.words.types import (
     Counts,
     Facts,
     Removed,
-)
-from polmorfex.pipeline.words.words_options import (
-    WordsOptions,
-)
-from polmorfex.pipeline.words.words_result import (
-    WordsResult,
 )
 
 __all__ = [

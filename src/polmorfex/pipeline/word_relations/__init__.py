@@ -18,14 +18,14 @@ from polmorfex.pipeline.word_relations.constants import (
 from polmorfex.pipeline.word_relations.functions import (
     build_word_relations,
 )
-from polmorfex.pipeline.word_relations.types import (
-    WorkerOutput,
-)
-from polmorfex.pipeline.word_relations.word_relations_options import (
+from polmorfex.pipeline.word_relations.options import (
     WordRelationsOptions,
 )
-from polmorfex.pipeline.word_relations.word_relations_result import (
+from polmorfex.pipeline.word_relations.result import (
     WordRelationsResult,
+)
+from polmorfex.pipeline.word_relations.types import (
+    WorkerOutput,
 )
 
 __all__ = [

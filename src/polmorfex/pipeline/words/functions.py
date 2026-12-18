@@ -38,8 +38,8 @@ from polmorfex.pipeline.words.constants import (
     SOURCE_COLUMNS,
     WORD_COLUMNS,
 )
-from polmorfex.pipeline.words.words_options import WordsOptions
-from polmorfex.pipeline.words.words_result import WordsResult
+from polmorfex.pipeline.words.options import WordsOptions
+from polmorfex.pipeline.words.result import WordsResult
 from polmorfex.readers import coarse_pos, reader_inputs
 
 if TYPE_CHECKING:
