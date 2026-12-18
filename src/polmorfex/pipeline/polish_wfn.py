@@ -42,11 +42,14 @@ type Derivations = dict[Pair, tuple[int, set[DerivMeta]]]
 
 def _read_affixes(
     sources_dir: Path,
+    source_ids: frozenset[str] | None = None,
 ) -> tuple[set[tuple[str, str]], dict[tuple[str, str], str]]:
     """Return trusted affixes, and why the other ones are not."""
     trusted: set[tuple[str, str]] = set()
     untrusted: dict[tuple[str, str], str] = {}
     for source_id, affix_type in _AFFIX_LISTS:
+        if source_ids is not None and source_id not in source_ids:
+            continue
         manifest = find_manifest(sources_dir, source_id)
         (path,) = declared_files(manifest, sources_dir, ".tsv")
         # Only the suffix table says what kind of entry a row is.
@@ -95,13 +98,14 @@ def _affix_of(word: str, base: str) -> tuple[str, str] | None:
     return None
 
 
-def merge_polish_wfn(
+def merge_polish_wfn(  # noqa: PLR0913
     derivations: Derivations,
     sources_dir: Path,
     downloads_dir: Path,
     allowed: frozenset[str],
     *,
     links: Iterable[Pair] | None = None,
+    source_ids: frozenset[str] | None = None,
 ) -> list[tuple[Pair, str]]:
     """Add usable links to ``derivations``; return the deferred ones."""
     if links is None:
@@ -113,7 +117,7 @@ def merge_polish_wfn(
         for _, metas in derivations.values()
         for meta in metas
     }
-    trusted, untrusted = _read_affixes(sources_dir)
+    trusted, untrusted = _read_affixes(sources_dir, source_ids)
     known |= trusted
     # A second cut of the same type would spoil MorphyNet's one.
     taken = {

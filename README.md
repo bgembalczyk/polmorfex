@@ -201,6 +201,8 @@ Uruchomienie całego potoku albo poszczególnych kroków:
 
 ```sh
 uv run polmorfex run
+uv run polmorfex run --from-stage 02 --to-stage 03d
+uv run polmorfex run --config pipeline.yaml --from-stage 00 --to-stage 04
 
 # lub pojedyncze kroki (aliasy `stage*` odpowiadają numerom etapów):
 uv run polmorfex raw-sources # samodzielny etap 00a
@@ -214,6 +216,17 @@ uv run polmorfex detect-compounds
 uv run polmorfex segment-inflections
 uv run polmorfex morph-inventory
 ```
+
+Domyślnie `run` wykonuje etapy 00a–04, korzystając z lokalnych plików.
+Pobieranie (`fetch`) jest osobną komendą. Granice zakresu są włączne;
+`00` oznacza grupę 00a–00c, a `03` grupę 03a–03d. Wznowienie korzysta
+z zapisanych wyników wymaganych etapów i sprawdza zgodność listy źródeł.
+
+Plik [pipeline.yaml](pipeline.yaml) określa domyślny wybór źródeł
+morfologicznych. `--config` pozwala wskazać inny plik z listą `sources`,
+a `--all-sources` włącza wszystkie manifesty. Do niezależnych eksperymentów
+można używać osobnego `--stages-dir`. Po ukończeniu potoku CLI wypisuje
+czas każdego wykonanego etapu.
 
 ## Pre-commit (obowiązkowy)
 

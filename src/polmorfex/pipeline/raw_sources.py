@@ -79,6 +79,7 @@ class RawSourcesOptions:
     downloads_dir: Path = DEFAULT_DOWNLOADS_DIR
     output_dir: Path = DEFAULT_RAW_SOURCES_DIR
     workers: int | None = None
+    source_ids: frozenset[str] | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -605,6 +606,7 @@ def export_raw_sources(
             item.sha256,
         )
         for manifest in manifests
+        if opts.source_ids is None or manifest.source_id in opts.source_ids
         for item in manifest.files
     ]
     counts: Counter[str] = Counter()

@@ -373,8 +373,10 @@ def build_word_relations(
     )
     morphynet_rows = _morphynet_rows(opts.sources_dir)
     wfn_links = None
+    source_ids = None
     if opts.parsed_sources_dir is not None:
         inputs = parsed_word_inputs(opts.parsed_sources_dir, count)
+        source_ids = frozenset(source for source, _ in inputs)
         morphynet_rows = _parsed_morphynet_rows(
             reader for source, reader in inputs if source == "morphynet"
         )
@@ -388,6 +390,7 @@ def build_word_relations(
         opts.downloads_dir,
         allowed,
         links=wfn_links,
+        source_ids=source_ids,
     )
     kept, removed = apply_filters(
         raw_infl.items(), STANDARD_FILTERS, itemgetter(0)

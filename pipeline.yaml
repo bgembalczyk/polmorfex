@@ -1,0 +1,8 @@
+---
+# Sources with derivational, inflectional or explicit morph information.
+sources:
+  - morphynet
+  - sgjp
+  - unisegments_metamorphosis
+  - wiktionary_prefixes
+  - wiktionary_suffixes

@@ -791,6 +791,9 @@ def export_source_words(
             "stats": {"per_source": {}, "total_records": 0},
         }
     )
+    if not opts.sources:
+        summary["tables"] = {}
+        summary["stats"]["per_source"] = {}
     public = public_source_ids(opts.sources_dir)
     for source in selected:
         raw = _RawSource(opts.raw_dir, source, raw_summary["tables"][source])

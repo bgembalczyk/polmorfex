@@ -44,6 +44,7 @@ from polmorfex.pipeline import (
     segment_derivations,
     segment_inflections,
 )
+from polmorfex.pipeline.runner import STAGES, load_source_config
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
     export_source_words,
@@ -335,22 +336,19 @@ def _cmd_run(args: argparse.Namespace) -> None:
             downloads_dir=args.downloads_dir,
             stages_dir=args.stages_dir,
             workers=args.workers,
+            from_stage=args.from_stage,
+            to_stage=args.to_stage,
+            source_ids=load_source_config(args.config)
+            if args.config
+            else None,
         )
     )
-    inv = result.morph_inventory
-    sys.stdout.write(
-        f"pipeline complete in {result.elapsed_seconds:.2f}s:\n"
-        f"  parsed records:      {result.parsed_sources.records}\n"
-        f"  words:               {result.words.total_words}\n"
-        f"  base lemmas:         {result.base_lemmas.total_unique}\n"
-        f"  inflections:         {result.word_relations.inflections.rows}\n"
-        f"  proper inflections:  "
-        f"{result.word_relations.proper_name_inflections.rows}\n"
-        f"  compounds (-o-):     {result.compounds.compounds['o']}\n"
-        f"  word_morphs rows:    {inv.word_rows} "
-        f"({inv.unique_words} unique words)\n"
-        f"Summary -> {inv.summary_path}\n"
-    )
+    for stage, stage_result in result.stages.items():
+        sys.stdout.write(
+            f"Stage {stage}: {stage_result.elapsed_seconds:.2f}s -> "
+            f"{stage_result.summary_path}\n"
+        )
+    sys.stdout.write(f"Pipeline complete in {result.elapsed_seconds:.2f}s\n")
 
 
 def _sources_dir_parser() -> argparse.ArgumentParser:
@@ -685,16 +683,37 @@ def _add_inventory_and_run_commands(add_parser: AddParser) -> None:
 
     run_cmd = add_parser(
         "run",
-        help="Run all seven pipeline steps end-to-end.",
+        help="Run an inclusive range of pipeline stages.",
         parents=[_data_dirs_parser()],
         epilog=_PATHS_NOTE,
     )
     run_cmd.set_defaults(handler=_cmd_run)
     run_cmd.add_argument(
+        "--from-stage", choices=(*STAGES, "00", "03"), default="00"
+    )
+    run_cmd.add_argument(
+        "--to-stage", choices=(*STAGES, "00", "03"), default="04"
+    )
+    selection = run_cmd.add_mutually_exclusive_group()
+    selection.add_argument(
+        "--config",
+        type=Path,
+        default=Path("pipeline.yaml"),
+        help="YAML source allowlist (default: pipeline.yaml).",
+    )
+    selection.add_argument(
+        "--all-sources",
+        dest="config",
+        action="store_const",
+        const=None,
+        help="Use every declared source.",
+    )
+
+    run_cmd.add_argument(
         "--stages-dir",
         type=Path,
         default=DEFAULT_STAGES_DIR,
-        help="Root output directory of the seven stage subdirectories.",
+        help="Root output directory for stage artifacts.",
     )
     run_cmd.add_argument(
         "--workers",

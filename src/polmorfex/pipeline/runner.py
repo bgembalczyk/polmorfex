@@ -2,7 +2,10 @@
 
 import time
 from dataclasses import dataclass
+from functools import partial
 from typing import TYPE_CHECKING
+
+import yaml
 
 from polmorfex.core.paths import (
     BASE_LEMMAS_DIRNAME,
@@ -14,52 +17,119 @@ from polmorfex.core.paths import (
     INFLECTIONAL_SEG_DIRNAME,
     MORPH_INVENTORY_DIRNAME,
     PARSED_SOURCES_DIRNAME,
+    RAW_SOURCES_DIRNAME,
+    SOURCE_WORDS_DIRNAME,
+    SUMMARY_FILENAME,
     WORD_RELATIONS_DIRNAME,
     WORDS_DIRNAME,
 )
 from polmorfex.pipeline.base_lemmas import (
     BaseLemmasOptions,
-    BaseLemmasResult,
     collect_base_lemmas,
 )
 from polmorfex.pipeline.compound_detection import (
     CompoundDetectionOptions,
-    CompoundDetectionResult,
     detect_compounds,
 )
 from polmorfex.pipeline.derivational_segmentation import (
     DerivationalSegmentationOptions,
-    DerivationalSegmentationResult,
     segment_derivations,
 )
 from polmorfex.pipeline.inflectional_segmentation import (
     InflectionalSegmentationOptions,
-    InflectionalSegmentationResult,
     segment_inflections,
 )
 from polmorfex.pipeline.morph_inventory import (
     MorphInventoryOptions,
-    MorphInventoryResult,
     build_morph_inventory,
 )
 from polmorfex.pipeline.parsed_sources import (
     ParsedSourcesOptions,
-    ParsedSourcesResult,
     parse_sources,
+)
+from polmorfex.pipeline.raw_sources import (
+    RawSourcesOptions,
+    export_raw_sources,
+)
+from polmorfex.pipeline.source_words import (
+    SourceWordsOptions,
+    export_source_words,
 )
 from polmorfex.pipeline.word_relations import (
     WordRelationsOptions,
-    WordRelationsResult,
     build_word_relations,
 )
 from polmorfex.pipeline.words import (
     WordsOptions,
-    WordsResult,
     collect_words,
 )
+from polmorfex.sources import discover_manifests, select_manifests
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
     from pathlib import Path
+    from typing import Protocol
+
+    class StageResult(Protocol):
+        """Shared summary metadata for a completed stage."""
+
+        @property
+        def elapsed_seconds(self) -> float:
+            """Time spent executing the stage."""
+            ...
+
+        @property
+        def summary_path(self) -> Path:
+            """Location of the stage summary."""
+            ...
+
+
+STAGES = ("00a", "00b", "00c", "01", "02", "03a", "03b", "03c", "03d", "04")
+_STAGE_DIRS = (
+    RAW_SOURCES_DIRNAME,
+    SOURCE_WORDS_DIRNAME,
+    PARSED_SOURCES_DIRNAME,
+    WORDS_DIRNAME,
+    WORD_RELATIONS_DIRNAME,
+    BASE_LEMMAS_DIRNAME,
+    DERIVATIONAL_SEG_DIRNAME,
+    COMPOUNDS_DIRNAME,
+    INFLECTIONAL_SEG_DIRNAME,
+    MORPH_INVENTORY_DIRNAME,
+)
+_DEPENDENCIES = (
+    (),
+    (0,),
+    (),
+    (2,),
+    (2, 3),
+    (3,),
+    (4,),
+    (4, 6),
+    (4, 6, 7),
+    (4, 5, 6, 7, 8),
+)
+
+
+def load_source_config(path: Path) -> frozenset[str]:
+    """Load a nonempty allowlist of source IDs from YAML."""
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except yaml.YAMLError as exc:
+        msg = f"Invalid YAML in {path}: {exc}"
+        raise ValueError(msg) from exc
+    if not isinstance(data, dict) or set(data) != {"sources"}:
+        msg = "Expected a YAML mapping with a sources list"
+        raise ValueError(msg)
+    sources = data["sources"]
+    if (
+        not isinstance(sources, list)
+        or not sources
+        or not all(isinstance(source, str) and source for source in sources)
+    ):
+        msg = "sources must be a nonempty list of source IDs"
+        raise ValueError(msg)
+    return frozenset(sources)
 
 
 @dataclass(frozen=True, slots=True)
@@ -70,27 +140,23 @@ class PipelineOptions:
     downloads_dir: Path = DEFAULT_DOWNLOADS_DIR
     stages_dir: Path = DEFAULT_STAGES_DIR
     workers: int | None = None
+    from_stage: str = "00"
+    to_stage: str = "04"
+    source_ids: frozenset[str] | None = None
 
 
 @dataclass(frozen=True, slots=True)
 class PipelineResult:
     """Results collected from every step of a full pipeline run."""
 
-    parsed_sources: ParsedSourcesResult
-    words: WordsResult
-    word_relations: WordRelationsResult
-    base_lemmas: BaseLemmasResult
-    derivations: DerivationalSegmentationResult
-    compounds: CompoundDetectionResult
-    inflections: InflectionalSegmentationResult
-    morph_inventory: MorphInventoryResult
+    stages: dict[str, StageResult]
     elapsed_seconds: float
 
 
-def run_pipeline(options: PipelineOptions | None = None) -> PipelineResult:
-    """Run all pipeline steps in dependency order."""
-    t0 = time.perf_counter()
-    opts = options if options is not None else PipelineOptions()
+def _stage_tasks(
+    opts: PipelineOptions,
+) -> tuple[Callable[[], StageResult], ...]:
+    """Bind individual stage functions to the shared paths."""
     stages = opts.stages_dir
 
     parsed_dir = stages / PARSED_SOURCES_DIRNAME
@@ -102,83 +168,161 @@ def run_pipeline(options: PipelineOptions | None = None) -> PipelineResult:
     infl_seg_dir = stages / INFLECTIONAL_SEG_DIRNAME
     inventory_dir = stages / MORPH_INVENTORY_DIRNAME
 
-    parsed_res = parse_sources(
-        ParsedSourcesOptions(
-            sources_dir=opts.sources_dir,
-            downloads_dir=opts.downloads_dir,
-            output_dir=parsed_dir,
-            workers=opts.workers,
+    return (
+        partial(
+            export_raw_sources,
+            RawSourcesOptions(
+                sources_dir=opts.sources_dir,
+                downloads_dir=opts.downloads_dir,
+                output_dir=stages / RAW_SOURCES_DIRNAME,
+                workers=opts.workers,
+                source_ids=opts.source_ids,
+            ),
+        ),
+        partial(
+            export_source_words,
+            SourceWordsOptions(
+                sources_dir=opts.sources_dir,
+                raw_dir=stages / RAW_SOURCES_DIRNAME,
+                output_dir=stages / SOURCE_WORDS_DIRNAME,
+            ),
+        ),
+        partial(
+            parse_sources,
+            ParsedSourcesOptions(
+                sources_dir=opts.sources_dir,
+                downloads_dir=opts.downloads_dir,
+                output_dir=parsed_dir,
+                workers=opts.workers,
+                source_ids=opts.source_ids,
+            ),
+        ),
+        partial(
+            collect_words,
+            WordsOptions(
+                sources_dir=opts.sources_dir,
+                downloads_dir=opts.downloads_dir,
+                output_dir=words_dir,
+                workers=opts.workers,
+                parsed_sources_dir=parsed_dir,
+            ),
+        ),
+        partial(
+            build_word_relations,
+            WordRelationsOptions(
+                words_dir=words_dir,
+                sources_dir=opts.sources_dir,
+                downloads_dir=opts.downloads_dir,
+                output_dir=relations_dir,
+                workers=opts.workers,
+                parsed_sources_dir=parsed_dir,
+            ),
+        ),
+        partial(
+            collect_base_lemmas,
+            BaseLemmasOptions(
+                words_dir=words_dir,
+                sources_dir=opts.sources_dir,
+                output_dir=base_dir,
+            ),
+        ),
+        partial(
+            segment_derivations,
+            DerivationalSegmentationOptions(
+                sources_dir=opts.sources_dir,
+                word_relations_dir=relations_dir,
+                output_dir=deriv_seg_dir,
+            ),
+        ),
+        partial(
+            detect_compounds,
+            CompoundDetectionOptions(
+                sources_dir=opts.sources_dir,
+                derivations_seg_dir=deriv_seg_dir,
+                word_relations_dir=relations_dir,
+                output_dir=compounds_dir,
+            ),
+        ),
+        partial(
+            segment_inflections,
+            InflectionalSegmentationOptions(
+                sources_dir=opts.sources_dir,
+                word_relations_dir=relations_dir,
+                derivations_seg_dir=deriv_seg_dir,
+                compounds_dir=compounds_dir,
+                output_dir=infl_seg_dir,
+            ),
+        ),
+        partial(
+            build_morph_inventory,
+            MorphInventoryOptions(
+                sources_dir=opts.sources_dir,
+                base_lemmas_dir=base_dir,
+                word_relations_dir=relations_dir,
+                derivations_seg_dir=deriv_seg_dir,
+                compounds_dir=compounds_dir,
+                inflections_seg_dir=infl_seg_dir,
+                output_dir=inventory_dir,
+            ),
+        ),
+    )
+
+
+def _stage_range(opts: PipelineOptions) -> range:
+    start = {"00": "00a", "03": "03a"}.get(opts.from_stage, opts.from_stage)
+    end = {"00": "00c", "03": "03d"}.get(opts.to_stage, opts.to_stage)
+    if start not in STAGES or end not in STAGES:
+        msg = f"Unknown stage range: {start}..{end}"
+        raise ValueError(msg)
+    first, last = STAGES.index(start), STAGES.index(end)
+    if first > last:
+        msg = f"Reversed stage range: {start}..{end}"
+        raise ValueError(msg)
+    return range(first, last + 1)
+
+
+def _check_dependencies(
+    opts: PipelineOptions, index: int, selected: list[str]
+) -> None:
+    for dependency in _DEPENDENCIES[index]:
+        path = opts.stages_dir / _STAGE_DIRS[dependency] / SUMMARY_FILENAME
+        if not path.is_file():
+            msg = f"Stage {STAGES[index]} requires {path}"
+            raise ValueError(msg)
+        summary = yaml.safe_load(path.read_text(encoding="utf-8"))
+        previous = summary.get("pipeline_sources")
+        if previous is None and opts.source_ids is None:
+            continue
+        if previous != selected:
+            msg = f"Source configuration mismatch in {path}"
+            raise ValueError(msg)
+
+
+def run_pipeline(options: PipelineOptions | None = None) -> PipelineResult:
+    """Run the inclusive stage range and report completed stages."""
+    t0 = time.perf_counter()
+    opts = options if options is not None else PipelineOptions()
+    indices = _stage_range(opts)
+    manifests = select_manifests(
+        discover_manifests(opts.sources_dir),
+        set(opts.source_ids) if opts.source_ids is not None else None,
+    )
+    selected = sorted(manifest.source_id for manifest in manifests)
+    if not selected:
+        msg = "No sources selected"
+        raise ValueError(msg)
+    tasks = _stage_tasks(opts)
+    results: dict[str, StageResult] = {}
+    for index in indices:
+        _check_dependencies(opts, index, selected)
+        result = tasks[index]()
+        summary = yaml.safe_load(
+            result.summary_path.read_text(encoding="utf-8")
         )
-    )
-    words_res = collect_words(
-        WordsOptions(
-            sources_dir=opts.sources_dir,
-            downloads_dir=opts.downloads_dir,
-            output_dir=words_dir,
-            workers=opts.workers,
-            parsed_sources_dir=parsed_dir,
+        summary["pipeline_sources"] = selected
+        result.summary_path.write_text(
+            yaml.safe_dump(summary, allow_unicode=True, sort_keys=False),
+            encoding="utf-8",
         )
-    )
-    relations_res = build_word_relations(
-        WordRelationsOptions(
-            words_dir=words_dir,
-            sources_dir=opts.sources_dir,
-            downloads_dir=opts.downloads_dir,
-            output_dir=relations_dir,
-            workers=opts.workers,
-            parsed_sources_dir=parsed_dir,
-        )
-    )
-    base_res = collect_base_lemmas(
-        BaseLemmasOptions(
-            words_dir=words_dir,
-            sources_dir=opts.sources_dir,
-            output_dir=base_dir,
-        )
-    )
-    deriv_res = segment_derivations(
-        DerivationalSegmentationOptions(
-            sources_dir=opts.sources_dir,
-            word_relations_dir=relations_dir,
-            output_dir=deriv_seg_dir,
-        )
-    )
-    compounds_res = detect_compounds(
-        CompoundDetectionOptions(
-            sources_dir=opts.sources_dir,
-            derivations_seg_dir=deriv_seg_dir,
-            word_relations_dir=relations_dir,
-            output_dir=compounds_dir,
-        )
-    )
-    infl_res = segment_inflections(
-        InflectionalSegmentationOptions(
-            sources_dir=opts.sources_dir,
-            word_relations_dir=relations_dir,
-            derivations_seg_dir=deriv_seg_dir,
-            compounds_dir=compounds_dir,
-            output_dir=infl_seg_dir,
-        )
-    )
-    inventory_res = build_morph_inventory(
-        MorphInventoryOptions(
-            sources_dir=opts.sources_dir,
-            base_lemmas_dir=base_dir,
-            word_relations_dir=relations_dir,
-            derivations_seg_dir=deriv_seg_dir,
-            compounds_dir=compounds_dir,
-            inflections_seg_dir=infl_seg_dir,
-            output_dir=inventory_dir,
-        )
-    )
-    return PipelineResult(
-        parsed_sources=parsed_res,
-        words=words_res,
-        word_relations=relations_res,
-        base_lemmas=base_res,
-        derivations=deriv_res,
-        compounds=compounds_res,
-        inflections=infl_res,
-        morph_inventory=inventory_res,
-        elapsed_seconds=round(time.perf_counter() - t0, 2),
-    )
+        results[STAGES[index]] = result
+    return PipelineResult(results, round(time.perf_counter() - t0, 2))

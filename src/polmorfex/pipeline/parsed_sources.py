@@ -52,6 +52,7 @@ class ParsedSourcesOptions:
     downloads_dir: Path = DEFAULT_DOWNLOADS_DIR
     output_dir: Path = DEFAULT_PARSED_SOURCES_DIR
     workers: int | None = None
+    source_ids: frozenset[str] | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -162,7 +163,7 @@ def parse_sources(
     grouped: defaultdict[str, list[EntryReader]] = defaultdict(list)
     # Keep one ordered export per source, regardless of worker count.
     for source, reader in reader_inputs(
-        opts.sources_dir, opts.downloads_dir, 1
+        opts.sources_dir, opts.downloads_dir, 1, opts.source_ids
     ):
         grouped[source].append(reader)
     public = public_source_ids(opts.sources_dir)
