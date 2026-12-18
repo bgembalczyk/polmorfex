@@ -49,7 +49,6 @@ awka	derivational	awka	1	1	1	0	0	0	1	V:1	N:1	N:1	9.00	0	0	0	-	strug+awka	morphyn
 awy	derivational	awy	9	9	9	0	0	0	9	J:5,N:3,V:1	J:9	J:9	8.78	1	0	0	-	polsk+awy,lis+awy,szyl+awy,czarn+awy,szepl+awy	korba,morphynet,nkjp1m
 az	derivational_clipped	aza	40	4	4	40	0	0	4	U:4	U:4	N:40	10.75	0	0	1	stem	fosfat+az,peptyd+az,fosfat+az+a,fosfat+az+o,fosfat+az+y	polimorf,sgjp
 ać	derivational	ać	186	186	186	0	0	0	186	N:22,J:4,V:4	V:30	V:33	8.04	3	2	0	ending	si+ać,wi+ać,pi+ać,j+ać,żd+ać	korba,morphynet,nkjp1m,polimorf,sgjp
-ać się	derivational	ać się	2	2	2	0	0	0	2	-	-	-	12.50	0	0	0	-	star+ać się,przechadz+ać się	morphynet
 ał	derivational,derivational_clipped	ał,ała,ały	406	46	46	406	0	0	46	V:38,U:8,N:1	J:32,U:8,N:7	J:288,N:118	9.94	73	230	0	ending	pozost+ał+ych,pozost+ał+e,zrozumi+ał+e,pozost+ał+ymi,dojrz+ał+y	korba,morphynet,nkjp1m,polimorf,sgjp
 ałk	derivational_clipped	ałka	48	6	6	48	0	0	6	V:6	N:6	N:48	8.96	0	0	0	-	grz+ałk+a,grz+ałk+i,grz+ałk+o,grz+ałk+ą,grz+ałk+ę	korba,morphynet,polimorf,sgjp
 ałka	derivational	ałka	1	1	1	0	0	0	1	V:1	N:1	N:1	7.00	0	0	0	-	gad+ałka	morphynet
@@ -119,7 +118,7 @@ i	derivational	i,ika	209	197	197	14	0	15	196	N:13,U:2	J:11,N:2,U:2	N:16,J:11,pro
 ia	derivational	ia	60	60	60	0	0	5	56	N:20	N:20	N:20	10.48	2	6	1	stem,ending	med+ia,prymatolog+ia,etn+ia,ułan+ia,bifob+ia	korba,morphynet,nkjp1m,polimorf,sgjp
 ic	derivational,derivational_clipped	ic,ica	1319	134	134	1319	0	10	134	N:73,J:65,U:8,V:4	N:130,U:8	N:1319	8.96	90	538	0	-	lew+ic+y,różn+ic+a,tajemn+ic+y,lew+ic+a,roczn+ic+ę	korba,morphynet,nkjp1m,polimorf,sgjp
 ica	derivational	ica	23	23	23	0	0	0	23	N:15,J:8	N:23	N:23	9.13	0	0	0	-	elf+ica,adam+ica,bulw+ica,durn+ica,fuks+ica	morphynet
-ich	derivational,derivational_clipped	ich,icha	36	5	5	35	0	0	5	N:3,V:2	N:5	N:36	9.64	0	0	1	ending	modl+ich,cygan+ich,kowal+ich,oblep+ich,cygan+ich+a	korba,morphynet,polimorf,sgjp
+ich	derivational_clipped	icha	35	4	4	35	0	0	4	N:3,V:1	N:4	N:35	9.71	0	0	1	ending	cygan+ich,kowal+ich,oblep+ich,cygan+ich+a,cygan+ich+o	korba,morphynet,polimorf,sgjp
 icha	derivational	icha	1	1	1	0	0	0	1	V:1	N:1	N:1	8.00	0	0	0	-	kurw+icha	morphynet
 ick	derivational_clipped	icki	48	4	4	48	0	0	4	U:4	U:4	J:48	9.17	0	0	0	-	elf+ick+a,elf+ick+i,elf+ick+o,elf+ick+u,elf+ick+ą	korba,polimorf,sgjp
 icz	derivational	icz	10	2	2	9	0	0	2	N:2	N:2	N:10	10.70	1	2	0	-	królew+icz,królew+icz+a,królew+icz+e,królew+icz+u,królew+icz+em	korba,morphynet,nkjp1m,polimorf,sgjp
@@ -142,7 +141,7 @@ ing	derivational	ing	214	29	29	209	0	1	28	N:22,U:7	N:22,U:7	N:214	10.64	6	16	1	s
 ini	derivational	ini	3	3	3	0	0	0	3	N:3	N:3	N:3	10.67	0	0	0	-	nomarch+ini,niedołęg+ini,oligarch+ini	morphynet
 ink	derivational_clipped	inka	8	1	1	8	0	0	1	N:1	N:1	N:8	9.62	0	0	0	stem	krzew+ink+a,krzew+ink+i,krzew+ink+o,krzew+ink+ą,krzew+ink+ę	morphynet,polimorf,sgjp
 is	derivational_clipped	isia	23	6	6	23	0	0	6	J:6	N:6	N:23	9.65	0	0	1	stem	modn+is+i,modn+is+ia,modn+is+ią,modn+is+ię,piękn+is+ia	morphynet,polimorf,sgjp
-isk	derivational_clipped	isko	744	92	92	744	0	0	92	N:47,V:28,U:19,J:11	N:76,U:18	N:744	9.84	81	439	1	stem	nazw+isk+o,nazw+isk+a,nazw+isk,z+jaw+isk+o,schron+isk+a	korba,morphynet,nkjp1m,polimorf,sgjp
+isk	derivational_clipped	isko	752	93	93	752	0	0	93	N:48,V:28,U:19,J:11	N:77,U:18	N:752	9.84	85	447	1	stem	nazw+isk+o,nazw+isk+a,nazw+isk,z+jaw+isk+o,schron+isk+a	korba,morphynet,nkjp1m,polimorf,sgjp
 isko	derivational	isko	7	7	7	0	0	0	7	N:5,J:1,V:1	N:7	N:7	9.57	0	0	0	-	kurw+isko,goryl+isko,kutas+isko,tyran+isko,marcin+isko	morphynet
 ist	derivational,derivational_clipped	ista,istka,isty	3458	371	371	3458	0	79	362	N:316,U:35,J:25,V:6	N:307,U:35,J:34	N:3029,J:429	11.19	209	478	1	stem	osob+ist+e,komun+ist+ów,osob+ist+ych,osob+ist+y,intelektual+ist+ów	korba,morphynet,nkjp1m,polimorf,sgjp
 ista	derivational	ista	32	32	32	0	0	1	32	N:32	N:32	N:32	11.41	0	0	0	-	go+ista,oral+ista,tank+ista,apate+ista,arkan+ista	morphynet
@@ -160,13 +159,12 @@ izm	derivational	izm	3441	364	364	3419	0	40	359	N:107,J:79,U:57	N:184,U:57	N:343
 izn	derivational_clipped	izna	135	15	15	135	0	0	15	J:10,V:5,N:2	N:15	N:135	9.11	21	61	0	-	biel+izn+a,biel+izn+ę,biel+izn+y,darow+izn+y,darow+izn	korba,morphynet,nkjp1m,polimorf,sgjp
 izow	derivational_clipped	izować	816	12	12	816	0	284	9	U:11,N:1	U:11,V:1	V:816	16.32	3	3	0	-	styl+izow+ana,styl+izow+anych,z+mit+o+log+izow+anych,jon+izow+ać,jon+izow+ał	korba,morphynet,nkjp1m,polimorf,sgjp
 ić	derivational	ić	34	34	34	0	0	0	34	N:16	V:16	V:16	7.24	1	0	0	ending	ma+ić,do+ić,lis+ić,żul+ić,hejc+ić	korba,morphynet,nkjp1m,polimorf,sgjp
-ić się	derivational	ić się	1	1	1	0	0	0	1	-	-	-	10.00	0	0	0	-	modl+ić się	morphynet
 iś	derivational	iś	10	10	10	10	0	0	10	J:10	N:10	N:10	8.20	2	7	0	-	piękn+iś,dowcipn+iś,modn+iś,trefn+iś,pobożn+iś	morphynet,nkjp1m,polimorf,sgjp
 j	derivational,derivational_clipped	j,ja	91	12	12	91	0	0	12	-	-	N:91	7.35	29	162	1	stem,ending	ma+j+u,ole+j+u,ma+j,ole+j,tramwa+j	korba,nkjp1m,polimorf,sgjp
 jad	derivational	jad	41	5	5	40	0	0	5	N:4,U:1	N:4,U:1	N:41	11.17	0	0	1	stem	kakao+jad,drewno+jad,drzewo+jad,ziarno+jad,drewno+jad+a	morphynet,polimorf,sgjp
 je	derivational	je	1	1	1	0	0	0	1	-	-	-	5.00	0	0	1	stem	tro+je	morphynet
-k	derivational,derivational_clipped	k,ka,kać,ki,ko,kowy	32111	4116	4116	32094	9	191	4026	N:2933,U:880,V:159,J:146,R:1	N:3152,U:878,J:29,V:3	N:30831,J:1072,V:225,R:9	9.99	1879	7886	1	stem	kil+k+a,kil+k+u,człowie+k,człowie+k+a,mat+k+a	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
-ka	derivational	ka	845	845	845	0	0	9	842	N:824,V:8,J:7,U:2	N:838,U:2	N:838,U:2	11.51	6	6	1	stem,ending	naprzeciw+ka,sekundant+ka,miet+ka,bojar+ka,regin+ka	korba,morphynet,nkjp1m,polimorf,sgjp
+k	derivational,derivational_clipped	k,ka,kać,ki,ko,kowy	32103	4115	4115	32086	9	191	4026	N:2933,U:879,V:158,J:146,R:1	N:3151,U:877,J:29,V:3	N:30823,J:1072,V:225,R:9	9.99	1879	7886	1	stem	kil+k+a,kil+k+u,człowie+k,człowie+k+a,mat+k+a	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
+ka	derivational	ka	844	844	844	0	0	9	841	N:823,V:8,J:7,U:2	N:837,U:2	N:837,U:2	11.50	6	6	1	stem,ending	naprzeciw+ka,sekundant+ka,miet+ka,bojar+ka,regin+ka	korba,morphynet,nkjp1m,polimorf,sgjp
 ki	derivational	ki	12	12	12	0	0	0	12	N:6,U:6	N:6,U:6	N:11,R:1	7.33	1	4	1	stem	szcząt+ki,wor+ki,wnet+ki,bąbel+ki,galot+ki	korba,morphynet,nkjp1m,polimorf,sgjp
 ko	derivational	ko	9	9	9	0	0	0	9	N:9	N:9	N:9	8.11	0	0	1	prefix,stem	wuj+ko,jeban+ko,paliw+ko,szamb+ko,ruchan+ko	morphynet,polimorf,sgjp
 kolwiek	derivational	kolwiek	22	22	22	13	0	0	22	U:16,N:5,J:1	U:20,R:2	R:9,J:6,N:6,U:2	11.23	9	119	1	-	co+kolwiek,kiedy+kolwiek,acz+kolwiek,jak+kolwiek,kto+kolwiek	korba,morphynet,nkjp1m,polimorf,sgjp
@@ -254,13 +252,13 @@ podobn	derivational_clipped	podobny	12	1	1	12	0	0	1	U:1	U:1	J:12	13.83	0	0	0	ste
 s	derivational,derivational_clipped	s,sie	30	3	3	30	0	0	3	-	-	N:30	8.13	3	4	1	prefix,stem,ending	janke+s+ów,janke+s+i,pole+s+ie,janke+s,pole+s+i	korba,nkjp1m,polimorf,sgjp
 set	derivational	set	14	6	6	14	0	0	6	N:3,U:3	N:3,U:3	N:11,U:3	8.57	7	63	1	stem	kilka+set,sześć+set,osiem+set,siedem+set,chip+set	korba,morphynet,nkjp1m,polimorf,sgjp
 siąc	derivational	siąc	8	1	1	8	0	0	1	-	-	N:8	8.62	7	294	0	-	mie+siąc,mie+siąc+e,mie+siąc+ach,mie+siąc+u,mie+siąc+a	korba,nkjp1m,polimorf,sgjp
-sk	derivational_clipped	ska,ski,sko	15986	1351	1351	15981	5	72	1341	N:735,U:395,J:2,V:1	J:706,U:395,N:31	J:15848,N:288,R:17	11.41	1134	4225	0	stem	pol+sk+iej,pol+sk+ich,pol+sk+iego,pol+sk+ie,pol+sk+i	korba,morphynet,nkjp1m,polimorf,sgjp
+sk	derivational_clipped	ska,ski,sko	15986	1351	1351	15981	5	72	1341	N:734,U:395,J:2,V:1	J:705,U:395,N:31	J:15848,N:288,R:17	11.41	1134	4225	0	stem	pol+sk+iej,pol+sk+ich,pol+sk+iego,pol+sk+ie,pol+sk+i	korba,morphynet,nkjp1m,polimorf,sgjp
 ska	derivational	ska	2	2	2	0	0	0	2	N:2	N:2	N:2	9.50	1	0	1	-	wykopali+ska,hawel+ska	morphynet,nkjp1m,polimorf,sgjp
 skal	derivational	skal	11	1	1	11	0	0	1	-	-	N:11	7.73	3	4	0	stem	mo+skal+a,mo+skal+e,mo+skal+em,mo+skal,mo+skal+i	korba,nkjp1m,polimorf,sgjp
 ski	derivational	ski	96	96	96	0	0	1	96	N:73	J:72,N:1	J:72,N:1	10.41	4	1	1	stem	karmiciel+ski,olęder+ski,uciekinier+ski,współautor+ski,ami+ski	korba,morphynet,nkjp1m
 sko	derivational	sko	4	4	4	0	0	0	4	N:4	N:4	N:4	6.50	0	0	1	stem	gir+sko,kup+sko,ryb+sko,paliw+sko	morphynet
 skop	derivational	skop	10	1	1	10	0	0	1	U:1	U:1	N:10	12.90	0	0	1	stem	galwano+skop,galwano+skop+u,galwano+skop+y,galwano+skop+em,galwano+skop+ie	polimorf,sgjp
-stw	derivational_clipped	stwo	5014	558	558	5014	0	135	543	N:396,J:92,U:75,V:11,R:1	N:479,U:75	N:5014	12.35	288	1639	0	-	bezpieczeń+stw+a,minister+stw+a,minister+stw+o,towarzy+stw+o,przedsiębior+stw+a	korba,morphynet,nkjp1m,polimorf,sgjp
+stw	derivational_clipped	stwo	5014	558	558	5014	0	135	543	N:395,J:92,U:75,V:11,R:1	N:479,U:75	N:5014	12.35	288	1639	0	-	bezpieczeń+stw+a,minister+stw+a,minister+stw+o,towarzy+stw+o,przedsiębior+stw+a	korba,morphynet,nkjp1m,polimorf,sgjp
 stwo	derivational	stwo	55	55	55	0	0	1	55	N:42,J:13	N:55	N:55	11.71	1	0	0	-	gliniar+stwo,kiep+stwo,psor+stwo,ceper+stwo,facet+stwo	morphynet,nkjp1m
 sz	derivational,derivational_clipped	sz,szy	53	5	5	53	0	0	5	U:2	U:2	N:31,J:22	9.30	16	116	1	stem	towarzy+sz+e,wczoraj+sz+ej,wczoraj+sz+ym,towarzy+sz,towarzy+sz+u	korba,nkjp1m,polimorf,sgjp
 szczeln	derivational_clipped	szczelny	13	1	1	12	1	0	1	N:1	J:1	J:12,R:1	15.85	0	0	0	stem	światło+szczeln+a,światło+szczeln+e,światło+szczeln+i,światło+szczeln+o,światło+szczeln+y	morphynet,polimorf,sgjp
@@ -353,7 +351,6 @@ ztw	derivational_clipped	ztwo	9	1	1	9	0	0	1	U:1	U:1	N:9	13.67	0	0	0	-	koniokrad+
 ątko	derivational	ątko	3	3	3	0	0	0	3	N:3	N:3	N:3	8.67	0	0	0	-	focz+ątko,rysi+ątko,charci+ątko	morphynet
 ąć	derivational	ąć	6	6	6	0	0	0	6	-	-	V:6	3.50	3	7	0	ending	ci+ąć,j+ąć,gi+ąć,d+ąć,ż+ąć	korba,morphynet,nkjp1m,polimorf,sgjp
 ć	derivational	ć	20	20	20	2	0	0	20	U:3	U:3	V:6,N:2	6.35	7	1577	1	ending	by+ć,da+ć,bi+ć,zazdroś+ć,my+ć	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
-ć się	derivational	ć się	1	1	1	0	0	0	1	-	-	-	11.00	0	0	0	-	pastwi+ć się	morphynet
 ę	derivational	ę	5	5	5	0	0	1	5	J:2,N:2,U:1	N:4,U:1	N:4,R:1	8.20	1	0	0	ending	odrobin+ę,dzicz+ę,troszyn+ę,krok+o+dyl+ę,wielorybi+ę	morphynet,nkjp1m,polimorf,sgjp
 ęc	derivational_clipped	ęcie,ęcy	402	49	49	402	0	0	39	V:31,N:18,U:11	N:31,J:17,U:11	N:208,J:194	9.16	97	560	0	-	zdj+ęc+ia,po+j+ęc+ia,po+j+ęc+ie,zdj+ęc+ie,zdj+ęc+iu	korba,morphynet,nkjp1m,polimorf,sgjp
 ęcie	derivational	ęcie	21	21	21	0	0	0	21	V:21,N:1	N:21	N:21	7.76	5	0	0	ending	gi+ęcie,obci+ęcie,odci+ęcie,wszcz+ęcie,przy+ci+ęcie	korba,morphynet,nkjp1m,polimorf,sgjp

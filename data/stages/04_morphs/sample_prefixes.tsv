@@ -42,7 +42,7 @@ de	derivational	4813	148	148	0	4810	1	100	146	U:139,N:21,V:9	U:139,N:17,V:10	V:3
 decy	derivational	29	3	3	0	29	0	0	3	N:3	N:3	N:29	9.41	1	1	0	-	decy+bel+i,decy+bel,decy+bel+a,decy+bel+e,decy+bel+u	morphynet,nkjp1m,polimorf,sgjp
 deka	derivational	9	1	1	0	9	0	0	1	N:1	N:1	N:9	9.78	1	1	1	-	deka+gram+a,deka+gram,deka+gram+y,deka+gram+em,deka+gram+ie	morphynet,nkjp1m,polimorf,sgjp
 dez	derivational	125	13	13	0	125	1	0	13	U:13	U:13	N:101,J:23,R:1	13.00	8	9	0	-	dez+integracj+a,dez+aprobat+y,dez+aprobat+ę,dez+informacj+e,dez+informacj+i	nkjp1m,polimorf,sgjp
-di	derivational	62	7	7	0	62	0	0	7	U:7	U:7	N:62	9.77	0	0	1	stem	di+mer,di+mer+a,di+mer+y,di+keton,di+mer+em	polimorf,sgjp
+di	derivational	62	7	7	0	62	0	0	7	U:7	U:7	N:62	9.77	0	0	0	-	di+mer,di+mer+a,di+mer+y,di+keton,di+mer+em	polimorf,sgjp
 dia	derivational	20	3	3	0	20	0	0	3	U:3	U:3	N:20	13.00	0	0	1	stem	dia+pozytyw,dia+pozytyw+u,dia+pozytyw+y,dia+magnetyzm,dia+pozytyw+em	polimorf,sgjp
 do	derivational	20685	373	373	0	20677	3	0	362	V:190,U:183,N:10,J:7	V:192,U:178,J:11,N:2	V:19843,J:689,N:148,R:4,U:1	11.71	571	2369	1	stem	do+st+ał,do+tycz+y,do+tycz+ące,do+tycz+ących,do+d+ać	korba,morphynet,nkjp1m,polimorf,sgjp
 dwu	derivational	1271	128	128	0	1269	2	13	126	U:117,N:9,J:6	U:117,N:12,J:3	J:1073,N:196,R:2	11.93	39	48	0	-	dwu+metrow+a,dwu+osobow+e,dwu+osobow+y,dwu+poziomow+y,dwu+tygodnik+a	korba,morphynet,nkjp1m,polimorf,sgjp
@@ -123,7 +123,7 @@ między	derivational	85	8	8	0	85	0	0	8	J:5,N:2,U:1	J:5,N:2,U:1	J:59,N:26	14.65	1
 mono	derivational	19	2	2	0	19	0	0	2	U:2	U:2	N:19	13.00	0	0	1	-	mono+hydrat,mono+hydrat+u,mono+hydrat+y,mono+hydrat+em,mono+hydrat+om	polimorf,sgjp
 moto	derivational	20	2	2	0	20	0	0	2	U:2	U:2	J:11,N:9	13.80	0	0	0	-	moto+wozown+i,moto+wozown+ia,moto+wozown+ie,moto+wozown+io,moto+wozown+ią	polimorf,sgjp
 multi	derivational	71	8	8	0	71	0	0	8	U:8	U:8	N:71	16.38	2	2	1	stem	multi+witamin+ą,multi+witamin+ie,multi+witamin,multi+milioner,multi+wibrator	nkjp1m,polimorf,sgjp
-na	derivational	51681	916	916	0	51660	5	58	888	U:667,V:247,N:48,J:7,R:1	U:661,V:238,N:34,J:7	V:50602,J:585,N:490,R:20	12.09	647	2636	1	suffix	na+leż+y,na+pis+ał,na+rodow+ej,na+leż+ało,na+rodow+ego	korba,morphynet,nkjp1m,polimorf,sgjp
+na	derivational	51681	916	916	0	51660	5	58	888	U:667,V:247,N:48,J:7	U:661,V:238,N:34,J:6	V:50602,J:585,N:490,R:20	12.09	647	2636	1	suffix	na+leż+y,na+pis+ał,na+rodow+ej,na+leż+ało,na+rodow+ego	korba,morphynet,nkjp1m,polimorf,sgjp
 nad	derivational	7537	300	300	0	7517	0	0	293	U:199,V:43,J:39,N:27,R:1	U:199,V:43,J:32,N:31,R:2	V:5937,J:1030,N:567,R:3	12.43	102	166	1	stem	nad+chodz+i,nad+zwyczaj,nad+chodz+ących,nad+wag+ę,nad+używ+ać	korba,morphynet,nkjp1m,polimorf,sgjp
 nade	derivational	151	2	2	0	151	0	0	2	U:2	U:1,V:1	V:151	11.23	8	12	1	-	nade+sł+ali,nade+sł+anych,nade+sł+ana,nade+sł+ane,nade+sł+ano	korba,morphynet,nkjp1m,polimorf,sgjp
 naj	both	11318	2057	6	11312	2	0	90	1488	U:4,J:1,R:1	U:4,J:1,R:1	J:10188,R:1127,N:619,U:1	15.91	325	1381	1	stem	naj+bardz+iej,naj+pierw,naj+ważn+iejsze,naj+więcej,naj+ważn+iejszych	korba,morphynet,nkjp1m,polimorf,sgjp
@@ -133,7 +133,7 @@ neo	derivational	600	66	66	0	594	0	33	63	U:49,N:16,J:1	U:49,N:15,J:1	N:480,J:120
 neuro	derivational	122	12	12	0	122	1	0	12	U:11,N:1	U:11,N:1	N:109,J:12,R:1	15.07	1	1	0	-	neuro+chirurg,neuro+chem+ia,neuro+chem+ie,neuro+chem+ii,neuro+chem+ij	morphynet,nkjp1m,polimorf,sgjp
 ni	derivational	28	3	3	0	28	0	0	3	U:3	U:3	N:28	7.79	2	3	1	stem,suffix	ni+sz,ni+sz+ą,ni+sz+a,ni+sz+e,ni+sz+o	nkjp1m,polimorf,sgjp
 niby	derivational	49	9	9	0	47	0	0	9	N:7,U:2	N:7,U:2	N:49	10.22	0	0	1	stem	niby+lis,niby+błon,niby+liść,niby+błon+a,niby+błon+o	morphynet,polimorf,sgjp
-nie	both	530365	28732	394	526000	4310	108	1162	14926	J:309,N:92,R:13,V:3	J:294,N:85,R:13,V:3	V:526029,J:3935,N:480,R:139	14.97	894	2338	1	ending	nie+wiel+e,nie+raz,nie+możliw+e,nie+zbędn+e,nie+zbyt	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
+nie	both	530365	28732	394	526000	4310	108	1162	14925	J:309,N:92,R:13,V:3	J:294,N:85,R:13,V:3	V:526029,J:3935,N:480,R:139	14.97	894	2338	1	ending	nie+wiel+e,nie+raz,nie+możliw+e,nie+zbędn+e,nie+zbyt	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
 niedo	derivational	17	3	3	0	17	0	0	3	U:3	U:3	N:17	12.41	0	0	0	-	niedo+czas,niedo+czas+u,niedo+czas+y,niedo+lisek,niedo+czas+em	polimorf,sgjp
 non	derivational	23	3	3	0	22	0	0	3	N:2,U:2	U:2,J:1,N:1	J:12,N:11	16.65	0	0	1	stem	non+teizm,non+konformizm,non+konformizm+u,non+konformizm+y,non+konformizm+em	morphynet,polimorf,sgjp
 nowo	derivational	107	16	16	0	107	0	0	16	U:16,N:1	U:16,N:1	J:83,N:47	12.97	6	7	1	-	nowo+sądeck+iego,nowo+grodzk+ą,nowo+solsk+im,nowo+sądeck+i,nowo+sądeck+ie	korba,morphynet,nkjp1m,polimorf,sgjp
@@ -174,7 +174,7 @@ prawo	derivational	11	2	2	0	11	0	0	2	U:2	U:2	N:11	13.91	0	0	1	stem	prawo+następ
 pre	derivational	592	33	33	0	591	0	0	33	U:30,N:4	U:30,N:3,V:1	V:349,N:171,J:72	14.73	11	16	0	-	pre+medytacj+ą,pre+ferow+ać,pre+ferow+ał,pre+ferow+aną,pre+histor+ia	korba,morphynet,nkjp1m,polimorf,sgjp
 pro	derivational	736	82	82	0	717	0	0	80	U:60,J:24,N:4,V:1	U:60,J:22,N:4,V:2,R:1	V:257,J:256,N:222,R:1	12.80	43	166	1	stem	pro+test,pro+test+u,pro+gnoz+y,pro+test+y,pro+test+ów	korba,morphynet,nkjp1m,polimorf,sgjp
 proto	derivational	30	3	3	0	30	0	0	3	U:3	U:3	N:18,J:12	16.27	0	0	0	-	proto+galaktyk,proto+galaktyk+a,proto+galaktyk+i,proto+galaktyk+o,proto+galaktyk+ą	polimorf,sgjp
-prze	derivational	67140	1482	1482	0	67085	5	0	1314	U:1161,V:351,N:98,J:44,R:8	U:1153,V:306,N:93,J:51,R:17	V:63149,N:2074,J:1896,R:54,U:5	14.33	1366	7062	1	-	prze+z,prze+kon+ać,prze+ważn+ie,prze+rw+y,prze+st+ał	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
+prze	derivational	67140	1482	1482	0	67085	5	0	1315	U:1161,V:350,N:98,J:44,R:8	U:1153,V:306,N:92,J:51,R:17	V:63149,N:2074,J:1896,R:54,U:5	14.33	1366	7062	1	-	prze+z,prze+kon+ać,prze+ważn+ie,prze+rw+y,prze+st+ał	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
 przeciw	derivational	425	26	26	0	420	0	9	25	U:9,J:8,N:6,V:3	U:9,J:8,N:6,V:3	V:243,N:98,J:84	16.47	21	40	1	stem	przeciw+staw+ić,przeciw+ciał,przeciw+dział+ać,przeciw+staw+iają,przeciw+ciał+a	morphynet,nkjp1m,polimorf,sgjp
 przed	derivational	1639	199	199	0	1617	2	0	199	U:139,J:43,N:18,V:4	U:139,J:44,N:16,V:4	J:1016,V:397,N:223,R:4	14.78	110	443	1	stem	przed+staw+ia,przed+staw+ił,przed+staw+ić,przed+staw+iony,przed+staw+ionego	korba,morphynet,nkjp1m,polimorf,sgjp
 przy	derivational	20489	491	491	0	20471	2	24	474	U:262,V:194,J:32,N:32	U:258,V:192,J:27,N:22	V:19178,J:959,N:350,R:2	13.74	565	2085	1	-	przy+j+ął,przy+zn+ał,przy+jech+ał,przy+j+ąć,przy+chodz+i	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
@@ -191,7 +191,7 @@ samo	derivational	404	44	44	0	402	1	0	44	U:44,J:2	U:44,N:2	J:147,N:145,V:109,R:3
 sfigmo	derivational	19	2	2	0	19	0	10	2	N:2	N:2	N:19	14.00	0	0	0	-	sfigmo+graf,sfigmo+graf+u,sfigmo+graf+y,sfigmo+graf+em,sfigmo+graf+om	morphynet,polimorf
 socjo	derivational	51	5	5	0	51	0	10	5	U:4,N:1	U:4,N:1	N:39,J:12	15.16	0	0	0	-	socjo+terap+ia,socjo+terap+ie,socjo+terap+ii,socjo+terap+ij,socjo+terap+io	morphynet,polimorf,sgjp
 spół	derivational	395	20	20	0	395	1	0	20	U:20	U:20	V:237,N:145,J:16,R:1	14.72	0	0	1	stem	spół+prac,spół+prac+a,spół+prac+e,spół+prac+o,spół+prac+y	polimorf,sgjp
-staro	derivational	18	2	2	0	18	0	0	2	U:2,J:1,N:1	U:2,N:1	N:18	17.56	0	0	1	-	staro+panień+stw,staro+panień+stw+a,staro+panień+stw+o,staro+panień+stw+u,staro+panień+stw+em	morphynet,polimorf,sgjp
+staro	derivational	18	2	2	0	18	0	0	2	U:2,J:1	U:2,N:1	N:18	17.56	0	0	1	-	staro+panień+stw,staro+panień+stw+a,staro+panień+stw+o,staro+panień+stw+u,staro+panień+stw+em	morphynet,polimorf,sgjp
 stu	derivational	127	11	11	0	127	0	12	11	U:9,J:2	U:9,J:2	J:119,N:8	12.41	6	8	1	-	stu+procentow+ej,stu+procentow+ych,stu+metrow+e,stu+metrow+ych,stu+procentow+a	morphynet,nkjp1m,polimorf,sgjp
 sub	derivational	283	23	23	0	283	0	0	22	U:18,N:6	U:18,N:5,V:1	N:151,J:72,V:60	12.96	13	48	1	stem	sub+stancj+i,sub+stancj+e,sub+stancj+ą,sub+stancj+ę,sub+stancj+ami	korba,morphynet,nkjp1m,polimorf,sgjp
 super	derivational	260	32	32	0	257	0	0	32	U:22,N:10	U:22,N:10	N:215,J:45	13.61	14	19	1	stem	super+market+ów,super+market+u,super+market+y,super+mocarstw+em,super+ekspres	korba,morphynet,nkjp1m,polimorf,sgjp
@@ -219,7 +219,7 @@ wy	derivational	111740	2065	2065	0	111681	1	230	1828	U:1521,V:594,N:138,J:21	U:1
 wz	derivational	1018	23	23	0	1018	0	0	22	V:14,U:10,N:1	V:14,U:9,N:2	V:985,N:22,J:11	11.05	58	230	0	stem	wz+rok,wz+rok+iem,wz+rusz+ył,wz+rok+u,wz+budz+iła	korba,morphynet,nkjp1m,polimorf,sgjp
 wś	derivational	47	1	1	0	47	0	0	1	U:1	V:1	V:47	11.96	0	0	1	stem	wś+ciec,wś+ciec+z,wś+ciec+ze,wś+ciec+zeń,wś+ciec+zmy	morphynet,polimorf,sgjp
 z	derivational	85039	1627	1627	0	84953	2	271	1450	U:1183,V:470,N:101,J:26	U:1177,V:391,N:115,J:25,R:4	V:82634,N:1459,J:998,R:26,U:6,proper:5	13.00	1576	9556	1	stem,suffix,ending	z+ost+ał,z+ost+ała,z+rob+ić,z+d+an+iem,z+godn+ie	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
-za	derivational	113298	2413	2413	0	113211	0	374	2146	U:1775,V:674,N:164,J:44	U:1763,V:597,N:145,J:48,R:10	V:108343,N:2571,J:2474,R:55,U:11,proper:1	12.52	2583	10000	1	stem	za+raz,za+miast,za+tem,za+kres+ie,za+leż+y	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
+za	derivational	113398	2414	2414	0	113311	0	374	2147	U:1776,V:675,N:164,J:44	U:1764,V:598,N:145,J:48,R:10	V:108443,N:2571,J:2474,R:55,U:11,proper:1	12.52	2604	10082	1	stem	za+raz,za+miast,za+tem,za+kres+ie,za+leż+y	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
 zde	derivational	71	1	1	0	71	0	71	1	U:1	U:1	V:71	19.37	0	0	0	-	zde+mit+o+log+izow+ać,zde+mit+o+log+izow+ał,zde+mit+o+log+izow+ań,zde+mit+o+log+izow+ali,zde+mit+o+log+izow+ana	polimorf,sgjp
 ze	derivational	8878	153	153	0	8878	0	0	144	U:112,V:41,N:1,R:1	U:112,V:41,J:1	V:8760,N:84,J:34	12.19	113	529	1	ending	ze+spół,ze+chc+e,ze+br+anych,ze+rw+ał,ze+staw	korba,morphynet,nkjp1m,polimorf,sgjp
 zoo	derivational	99	10	10	0	99	0	0	9	U:9,N:1	U:9,N:1	N:87,J:12	12.42	0	0	1	stem	zoo+higien,zoo+geograf,zoo+higien+a,zoo+higien+o,zoo+higien+y	morphynet,polimorf,sgjp

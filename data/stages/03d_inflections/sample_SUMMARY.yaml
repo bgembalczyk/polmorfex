@@ -28,9 +28,9 @@ tables:
   removed/sample_urls.tsv:
     path: removed/sample_urls.tsv
     storage: git
-    rows: 35
-    bytes: 1779
-    sha256: 51a7cdaed2c98e49df2beabf0f40ac2ace44eeca344aa461254a2ac776191d90
+    rows: 34
+    bytes: 1736
+    sha256: effcd6beb631444206ab65c1fe4360ab4b5a149080aee62e7ba8ca29f8258efe
     columns:
     - word
     - base_lemma
@@ -127,9 +127,9 @@ tables:
   sample_stems.tsv:
     path: sample_stems.tsv
     storage: git
-    rows: 12514
-    bytes: 361956
-    sha256: a3a632b001444e45179c6536e4d81843f78c0c1c29778f897b40c5dac18d13b7
+    rows: 12513
+    bytes: 361933
+    sha256: 786a9ea586f80c0ea6f337bab743387b6354f28ed43f69d060e75909d336249a
     columns:
     - morph
     - words
@@ -137,9 +137,9 @@ tables:
   sample_uninflected_words.tsv:
     path: sample_uninflected_words.tsv
     storage: git
-    rows: 301
-    bytes: 6166
-    sha256: 34be07b4914c6839cf96644adb67fcb2708925a85b87851a1c2ff960135018d3
+    rows: 292
+    bytes: 6016
+    sha256: e07087c0356d2719e4d9c3d68ab332f141597e3894ae3b1c35b9b15de26d294e
     columns:
     - word
     - pos

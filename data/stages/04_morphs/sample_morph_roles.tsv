@@ -1,5 +1,5 @@
 morph	role_count	roles	total_words	prefix_words	stem_words	interfix_words	suffix_words	ending_words	clitic_words	is_base_lemma	sources
-a	3	prefix,suffix,ending	191955	1303	0	0	322	190330	0	1	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
+a	3	prefix,suffix,ending	191954	1303	0	0	322	190329	0	1	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
 ach	2	stem,ending	102517	0	85	0	0	102432	0	1	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
 achn	2	stem,suffix	94	0	58	0	36	0	0	0	morphynet,nkjp1m,polimorf,sgjp
 acj	2	stem,suffix	1762	0	1	0	1761	0	0	0	korba,morphynet,nkjp1m,polimorf,sgjp
@@ -63,7 +63,6 @@ czak	2	stem,suffix	75	0	13	0	62	0	0	1	morphynet,nkjp1m,polimorf,sgjp
 czyn	2	stem,suffix	929	0	887	0	42	0	0	1	korba,morphynet,nkjp1m,polimorf,sgjp
 d	2	stem,suffix	2013	0	1944	0	69	0	0	1	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
 de	2	prefix,stem	4832	4813	19	0	0	0	0	1	korba,morphynet,nkjp1m,polimorf,sgjp
-di	2	prefix,stem	63	62	1	0	0	0	0	1	korba,nkjp1m,polimorf,sgjp
 dia	2	prefix,stem	21	20	1	0	0	0	0	1	nkjp1m,polimorf,sgjp
 do	2	prefix,stem	20695	20685	10	0	0	0	0	1	korba,morphynet,nkjp1m,polimorf,sgjp
 dwój	2	prefix,stem	41	7	34	0	0	0	0	1	morphynet,nkjp1m,polimorf,sgjp
@@ -104,9 +103,9 @@ h	2	stem,ending	3	0	1	0	0	2	0	1	korba,nkjp1m
 holo	2	prefix,stem	11	10	1	0	0	0	0	1	nkjp1m,polimorf,sgjp
 homo	2	prefix,stem	68	67	1	0	0	0	0	1	korba,nkjp1m,polimorf,sgjp
 hurra	2	prefix,stem	32	31	1	0	0	0	0	1	morphynet,polimorf,sgjp
-i	3	stem,suffix,ending	121404	0	1	0	209	121194	0	1	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
+i	3	stem,suffix,ending	121403	0	1	0	209	121193	0	1	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
 ia	3	stem,suffix,ending	11207	0	1	0	60	11146	0	1	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
-ich	2	suffix,ending	19609	0	0	0	36	19573	0	1	korba,morphynet,nkjp1m,polimorf,sgjp
+ich	2	suffix,ending	19608	0	0	0	35	19573	0	1	korba,morphynet,nkjp1m,polimorf,sgjp
 id	2	stem,suffix	64	0	33	0	31	0	0	1	korba,morphynet,nkjp1m,polimorf,sgjp
 ie	3	stem,suffix,ending	62508	0	1	0	6004	56503	0	1	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
 ieć	2	suffix,ending	1070	0	0	0	1	1069	0	0	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
@@ -121,7 +120,7 @@ ink	2	stem,suffix	10	0	2	0	8	0	0	0	morphynet,polimorf,sgjp
 inter	2	prefix,stem	102	92	10	0	0	0	0	1	korba,nkjp1m,polimorf,sgjp
 io	2	stem,ending	5823	0	1	0	0	5822	0	1	korba,morphynet,nkjp1m,polimorf,sgjp
 is	2	stem,suffix	25	0	2	0	23	0	0	1	morphynet,nkjp1m,polimorf,sgjp
-isk	2	stem,suffix	1015	0	271	0	744	0	0	1	korba,morphynet,nkjp1m,polimorf,sgjp
+isk	2	stem,suffix	1023	0	271	0	752	0	0	1	korba,morphynet,nkjp1m,polimorf,sgjp
 ist	2	stem,suffix	3461	0	3	0	3458	0	0	1	korba,morphynet,nkjp1m,polimorf,sgjp
 isz	2	suffix,ending	4468	0	0	0	30	4438	0	0	korba,morphynet,nkjp1m,polimorf,sgjp
 it	2	stem,suffix	360	0	10	0	350	0	0	1	korba,morphynet,nkjp1m,polimorf,sgjp
@@ -134,8 +133,8 @@ ił	2	stem,ending	26522	0	126	0	0	26396	0	1	korba,morphynet,nkjp1m,polimorf,sgjp
 j	3	stem,suffix,ending	1132	0	1040	0	91	1	0	1	korba,morphynet,nkjp1m,polimorf,sgjp
 jad	2	stem,suffix	1213	0	1172	0	41	0	0	1	korba,morphynet,nkjp1m,polimorf,sgjp
 je	2	stem,suffix	2	0	1	0	1	0	0	1	morphynet,nkjp1m
-k	2	stem,suffix	33201	0	1090	0	32111	0	0	1	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
-ka	3	stem,suffix,ending	848	0	2	0	845	1	0	1	korba,morphynet,nkjp1m,polimorf,sgjp
+k	2	stem,suffix	33193	0	1090	0	32103	0	0	1	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
+ka	3	stem,suffix,ending	847	0	2	0	844	1	0	1	korba,morphynet,nkjp1m,polimorf,sgjp
 ki	2	stem,suffix	21	0	9	0	12	0	0	1	korba,morphynet,nkjp1m,polimorf,sgjp
 kilo	2	prefix,stem	30	29	1	0	0	0	0	1	nkjp1m,polimorf,sgjp
 ko	3	prefix,stem,suffix	447	436	2	0	9	0	0	1	korba,morphynet,nkjp1m,polimorf,sgjp
@@ -286,7 +285,7 @@ yn	2	suffix,ending	616	0	0	0	615	1	0	0	korba,morphynet,nkjp1m,polimorf,sgjp
 ysz	2	suffix,ending	2035	0	0	0	21	2014	0	0	korba,morphynet,nkjp1m,polimorf,sgjp
 yć	2	suffix,ending	1978	0	0	0	8	1970	0	0	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
 z	4	prefix,stem,suffix,ending	87350	85039	21	0	2067	223	0	1	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
-za	2	prefix,stem	113299	113298	1	0	0	0	0	1	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
+za	2	prefix,stem	113399	113398	1	0	0	0	0	1	korba,morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
 ze	2	prefix,ending	15713	8878	0	0	0	6835	0	1	korba,morphynet,nkjp1m,polimorf,sgjp
 ziej	2	stem,ending	14	0	4	0	0	10	0	0	polimorf,sgjp
 zk	2	stem,suffix	463	0	1	0	462	0	0	1	korba,morphynet,nkjp1m,polimorf,sgjp

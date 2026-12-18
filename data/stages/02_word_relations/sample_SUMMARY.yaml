@@ -3,9 +3,9 @@ tables:
   deferred/sample_archaic_inflections.tsv:
     path: deferred/sample_archaic_inflections.tsv
     storage: git
-    rows: 597
-    bytes: 17544
-    sha256: 3afd4084d84fa93af687c94fabbf441e5d4b8a6aeb735a2c0f86d2d28f96915a
+    rows: 595
+    bytes: 17512
+    sha256: 87a0be3bb2d2597db97d234d181f40cc1ea598a8a0967f4530814308ba86fb2e
     columns:
     - word
     - base_lemma
@@ -136,9 +136,9 @@ tables:
   removed/sample_lemma_not_in_stage01.tsv:
     path: removed/sample_lemma_not_in_stage01.tsv
     storage: git
-    rows: 68
-    bytes: 1615
-    sha256: baea8ed7c0d66591ed4aadc4464c68ae7af45b08cf5d18a1a798388aeeaeb232
+    rows: 942
+    bytes: 26961
+    sha256: 1f126634e41c55703f930cbc3285f89f29605417f6d6f6a0d3956dc1039bebb4
     columns:
     - word
     - base_lemma
@@ -215,9 +215,9 @@ tables:
   sample_identity_forms.tsv:
     path: sample_identity_forms.tsv
     storage: git
-    rows: 3745
-    bytes: 98876
-    sha256: 47852de729a657f92077c4960a4f3d13b95a25da38381f6809f61809317a8dd6
+    rows: 3742
+    bytes: 98843
+    sha256: 5b22854cd3d10196ae8560885b8d5104dbbd97764ccf0a39b8c9ddc12def00b4
     columns:
     - word
     - sources

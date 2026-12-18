@@ -392,7 +392,6 @@ długoszewsk	6	2	6	0	0	0	0	0	0	0	6	proper:6	13.33	0	0	0	-	długoszewsk+a,długos
 dłużnic	19	2	19	0	0	0	0	0	1	0	10	N:19	9.47	0	0	0	-	dłużnic,dłużnic+a,dłużnic+e,dłużnic+o,dłużnic+ą	polimorf,sgjp
 dżajpursk	12	1	12	0	0	0	0	0	0	0	12	J:12	11.17	0	0	0	-	dżajpursk+a,dżajpursk+i,dżajpursk+o,dżajpursk+u,dżajpursk+ą	polimorf
 dżigitówk	8	1	8	0	0	0	0	0	0	0	8	N:8	10.62	0	0	0	-	dżigitówk+a,dżigitówk+i,dżigitówk+o,dżigitówk+ą,dżigitówk+ę	polimorf,sgjp
-e2	1	1	0	0	0	0	0	1	0	0	0	-	2.00	1	1	1	-	e2	nkjp1m
 egzemplaryczność	1	1	1	0	0	0	0	0	0	0	1	N:1	16.00	0	0	1	-	egzemplaryczność	polimorf,sgjp
 egzobiotyczność	1	1	1	0	0	0	0	0	0	0	1	N:1	15.00	0	0	1	-	egzobiotyczność	polimorf,sgjp
 egzorbitancj	9	1	9	0	0	0	0	0	0	0	9	N:9	13.56	0	0	0	-	egzorbitancj+a,egzorbitancj+e,egzorbitancj+i,egzorbitancj+o,egzorbitancj+ą	korba,polimorf,sgjp
@@ -2185,7 +2184,6 @@ płuczk	32	4	32	0	0	0	0	0	3	0	8	N:32	9.38	0	0	0	-	płuczk+a,płuczk+i,płuczk+o,
 pływowskaz	10	1	10	0	0	0	0	0	0	0	10	N:10	11.90	0	0	1	-	pływowskaz,pływowskaz+u,pływowskaz+y,pływowskaz+em,pływowskaz+ie	polimorf,sgjp
 quadrivium	1	1	1	0	0	0	0	0	0	0	1	N:1	10.00	0	0	1	-	quadrivium	polimorf,sgjp
 quaz	1	1	0	0	0	0	0	1	0	0	0	-	4.00	1	1	1	-	quaz	nkjp1m
-r1	1	1	0	0	0	0	0	1	0	0	0	-	2.00	1	1	1	-	r1	nkjp1m
 rabaty	1	1	0	0	0	0	0	1	0	0	0	N:1	6.00	0	0	1	-	rabaty	polimorf,sgjp
 racjonalizatorskość	1	1	1	0	0	0	0	0	0	0	1	N:1	19.00	0	0	1	-	racjonalizatorskość	polimorf,sgjp
 radacz	12	1	12	0	0	0	0	0	0	0	12	proper:12	7.92	1	1	1	-	radacz+a,radacz,radacz+e,radacz+u,radacz+y	nkjp1m,polimorf,sgjp
@@ -2429,7 +2427,6 @@ stuletni	1	1	1	0	0	0	0	0	0	1	1	N:1	11.00	0	0	1	-	stuletni+ość	morphynet,polimo
 stuprocentow	1	1	0	1	0	0	0	0	0	1	0	R:1	13.00	1	1	0	-	stuprocentow+o	morphynet,nkjp1m,polimorf,sgjp
 stysiak	11	1	11	0	0	0	0	0	0	0	11	proper:11	9.09	0	0	1	-	stysiak,stysiak+a,stysiak+i,stysiak+u,stysiak+om	polimorf,sgjp
 stągiewn	12	1	12	0	0	0	0	0	0	0	12	J:12	9.83	0	0	0	-	stągiewn+a,stągiewn+e,stągiewn+i,stągiewn+o,stągiewn+y	polimorf,sgjp
-su-22	1	1	0	0	0	0	0	1	0	0	0	-	5.00	1	1	1	-	su-22	nkjp1m
 subsaharyjskość	1	1	1	0	0	0	0	0	0	0	1	N:1	15.00	0	0	1	-	subsaharyjskość	polimorf,sgjp
 subzd	11	1	11	0	0	0	0	0	0	0	11	proper:11	6.73	0	0	0	-	subzd,subzd+a,subzd+o,subzd+y,subzd+ą	polimorf,sgjp
 suchostawsk	6	2	6	0	0	0	0	0	0	0	6	proper:6	13.33	0	0	0	-	suchostawsk+a,suchostawsk+i,suchostawsk+ą,suchostawsk+iej,suchostawsk+iego	polimorf,sgjp
