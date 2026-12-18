@@ -129,6 +129,11 @@ _PUBLIC_LICENSES = frozenset(
 )
 
 
+# Openly licensed, but their manifests forbid committing any of their
+# text: offensive posts, anonymised only partly.
+_NEVER_SAMPLED = frozenset({"ban_pl"})
+
+
 def public_source_mask(sources_dir: Path) -> int:
     """Read which pipeline sources declare an accepted open license."""
     mask = 0
@@ -143,10 +148,10 @@ def public_source_mask(sources_dir: Path) -> int:
 
 
 def public_source_ids(sources_dir: Path) -> frozenset[str]:
-    """Return the ids of all sources declaring an accepted license."""
+    """Return the ids of the sources whose values may be committed."""
     found: set[str] = set()
     for path in sources_dir.glob("*/*/SOURCE.yaml"):
         manifest = load_manifest(path)
         if manifest.license_spdx in _PUBLIC_LICENSES:
             found.add(manifest.source_id)
-    return frozenset(found)
+    return frozenset(found) - _NEVER_SAMPLED

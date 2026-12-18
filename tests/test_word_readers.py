@@ -267,3 +267,13 @@ def test_plain_text_is_split_into_words(tmp_path: Path) -> None:
         Entry("art", token=True),
         Entry("ilustracja", token=True),
     ]
+
+
+def test_ban_pl_reads_the_text_column(tmp_path: Path) -> None:
+    """Labels and reasons are metadata."""
+    path = tmp_path / "a.zip"
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("BAN-PL.csv", "id,Text,Class\n1,dwa s\u0142owa,1\n")
+    (tmp_path / "password.txt").write_text("x\n", encoding="utf-8")
+    _, reader = _OTHER_SOURCES["ban_pl"]
+    assert [entry.form for entry in reader((path,))] == ["dwa", "s\u0142owa"]

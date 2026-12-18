@@ -1,5 +1,6 @@
 """Readers yielding each source's words and what it says of them."""
 
+import csv
 import gzip
 import html
 import io
@@ -467,6 +468,26 @@ def _plain_text(paths: tuple[Path, ...]) -> Iterator[Entry]:
         yield from _tokens(line)
 
 
+def _ban_pl(paths: tuple[Path, ...]) -> Iterator[Entry]:
+    """Read the posts; upstream publishes the password in its README.
+
+    It is meant to stop scrapers, so it is kept out of this repository:
+    put it in ``password.txt`` next to the archive.
+    """
+    key = paths[0].with_name("password.txt")
+    if not key.is_file():
+        msg = f"BAN-PL needs its archive password in {key}"
+        raise FileNotFoundError(msg)
+    password = key.read_text(encoding="utf-8").strip().encode()
+    with (
+        zipfile.ZipFile(paths[0]) as archive,
+        archive.open("BAN-PL.csv", pwd=password) as raw,
+        io.TextIOWrapper(raw, encoding="utf-8", newline="") as handle,
+    ):
+        for row in csv.DictReader(handle):
+            yield from _tokens(row["Text"])
+
+
 def _text_lines(path: Path) -> Iterator[str]:
     with path.open(encoding="utf-8") as handle:
         yield from handle
@@ -499,6 +520,7 @@ _OTHER_SOURCES: dict[
     "klauze_dog_names": (("names.tsv",), _dog_names),
     "psychatog_mtg_slang": (("page.json",), _wordpress_page),
     "mtg_sociolect_wojcik": (("slownik.txt",), _plain_text),
+    "ban_pl": (("BAN-PL_2.zip",), _ban_pl),
     "ban_pl_vulgarisms": (("polish_vulgarisms.txt",), _vulgarisms),
     # The newer release first.
     "ccpl": (("CCPL_rev_2.zip", "ccpl-3.05.zip"), _ccpl),

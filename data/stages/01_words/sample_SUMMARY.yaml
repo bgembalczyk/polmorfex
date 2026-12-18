@@ -1,9 +1,10 @@
 stage: 01_words
 stats:
-  total_words: 5615152
+  total_words: 5632924
   words_listed_as_lemma: 457816
-  total_removed_unique: 711
+  total_removed_unique: 744
   per_source:
+    ban_pl: 89489
     ban_pl_vulgarisms: 6482
     ccpl: 45173
     it_english_borrowings: 283
@@ -27,28 +28,29 @@ stats:
     wiktionary_suffixes: 1069
     zabawa_english_loans: 668
   only_in_source:
-    ban_pl_vulgarisms: 514
-    ccpl: 4282
+    ban_pl: 17772
+    ban_pl_vulgarisms: 467
+    ccpl: 3904
     it_english_borrowings: 109
-    kaikki_enwiktionary: 67028
-    kaikki_plwiktionary: 130392
+    kaikki_enwiktionary: 66649
+    kaikki_plwiktionary: 130010
     klauze_dog_names: 55
-    korba: 19293
-    morphynet: 828
-    mtg_sociolect_wojcik: 950
-    nkjp1m: 9758
-    obserwatorium_uw: 1285
-    ojikm_korpus: 1629
-    ojikm_slownik: 98
-    polimorf: 362753
-    polish_wfn: 504
-    psychatog_mtg_slang: 178
-    sgjp: 1379
-    slangu_pl: 50
+    korba: 19191
+    morphynet: 826
+    mtg_sociolect_wojcik: 932
+    nkjp1m: 9485
+    obserwatorium_uw: 1259
+    ojikm_korpus: 1228
+    ojikm_slownik: 96
+    polimorf: 362478
+    polish_wfn: 503
+    psychatog_mtg_slang: 168
+    sgjp: 1375
+    slangu_pl: 39
     unisegments_metamorphosis: 3
     wiktionary_prefixes: 15
-    wiktionary_suffixes: 25
-    zabawa_english_loans: 280
+    wiktionary_suffixes: 23
+    zabawa_english_loans: 271
 tables:
   removed/sample_contains_cyrillic.tsv:
     path: removed/sample_contains_cyrillic.tsv

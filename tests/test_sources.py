@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from polmorfex.core.source_flags import public_source_ids
 from polmorfex.sources import (
     SourceError,
     SyncResult,
@@ -356,3 +357,10 @@ def test_find_manifest_rejects_id_present_in_two_groups(
 
     with pytest.raises(SourceError, match="found 2"):
         find_manifest(tmp_path, "demo")
+
+
+def test_ban_pl_text_never_reaches_the_samples() -> None:
+    """Its open license does not allow committing its posts."""
+    public = public_source_ids(Path("data/sources"))
+    assert "ban_pl" not in public
+    assert "sgjp" in public
