@@ -1,4 +1,4 @@
-"""Type aliases of the ``compound_detection`` stage."""
+"""Type aliases of the pipeline stages."""
 
 type Chain = tuple[int, int, tuple[str, ...]]  # start, end, stems+interfixes
 

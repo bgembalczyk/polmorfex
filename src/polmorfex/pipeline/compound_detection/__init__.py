@@ -15,12 +15,6 @@ the ``-o-`` interfix, including Stage 03b combining stems before ``-o``)
 and ``deferred/compounds_other.tsv`` (all remaining interfixes).
 """
 
-from polmorfex.pipeline.compound_detection.constants import (
-    COMPOUND_COLUMNS,
-    PREFIX_SUFFIX_TABLE,
-    PREFIX_TABLE,
-    SUFFIX_TABLE,
-)
 from polmorfex.pipeline.compound_detection.dataclasses import (
     Boundaries,
     BoundaryAcc,
@@ -45,7 +39,13 @@ from polmorfex.pipeline.compound_detection.functions import (
     read_splits,
     valid_chain_end,
 )
-from polmorfex.pipeline.compound_detection.types import (
+from polmorfex.pipeline.constants import (
+    COMPOUND_COLUMNS,
+    PREFIX_SUFFIX_TABLE,
+    PREFIX_TABLE,
+    SUFFIX_TABLE,
+)
+from polmorfex.pipeline.types import (
     Chain,
     ParentRel,
 )

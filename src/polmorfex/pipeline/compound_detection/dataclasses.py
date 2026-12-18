@@ -14,8 +14,9 @@ if TYPE_CHECKING:
     from collections import defaultdict
     from pathlib import Path
 
+# Local type aliases to avoid circular imports
 if TYPE_CHECKING:
-    from polmorfex.pipeline.compound_detection.types import ParentRel
+    ParentRel = tuple[str, str, str]  # base_lemma, morpheme, affix_type
 
 
 @dataclass(frozen=True, slots=True)

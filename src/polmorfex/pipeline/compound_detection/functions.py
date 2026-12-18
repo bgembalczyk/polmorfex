@@ -35,13 +35,7 @@ from polmorfex.core.source_flags import format_sources, public_source_mask
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from polmorfex.pipeline.compound_detection.types import Chain, ParentRel
-from polmorfex.pipeline.compound_detection.constants import (
-    COMPOUND_COLUMNS,
-    PREFIX_SUFFIX_TABLE,
-    PREFIX_TABLE,
-    SUFFIX_TABLE,
-)
+    from polmorfex.pipeline.types import Chain, ParentRel
 from polmorfex.pipeline.compound_detection.dataclasses import (
     Boundaries,
     BoundaryAcc,
@@ -49,6 +43,12 @@ from polmorfex.pipeline.compound_detection.dataclasses import (
     CompoundDetectionOptions,
     CompoundDetectionResult,
     WordIndex,
+)
+from polmorfex.pipeline.constants import (
+    COMPOUND_COLUMNS,
+    PREFIX_SUFFIX_TABLE,
+    PREFIX_TABLE,
+    SUFFIX_TABLE,
 )
 
 
