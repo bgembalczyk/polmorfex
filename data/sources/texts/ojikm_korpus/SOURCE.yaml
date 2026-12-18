@@ -20,8 +20,8 @@ citation:
 files:
   - path: units.jsonl
     storage: local
-    sha256: e4afe82084f04c6bcdad169abb4953933150acc3809c5f8e0d532f4c55ef9397
-    bytes: 547946
+    sha256: ff1b36e421650380310e5aa9a320ed4a3d59d94aa503615b65d8699b2e864c55
+    bytes: 530931
     kind: corpus_snapshot
     format: jsonl
     encoding: utf-8
@@ -44,3 +44,6 @@ notes:
   - >-
     The page also links an older version of the corpus (/korpus_old/),
     which is not included.
+  - >-
+    Re-captured on 2026-12-18 after the local file was lost, from the
+    corpus table. The id is the row number in the table.

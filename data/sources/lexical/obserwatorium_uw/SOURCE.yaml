@@ -19,8 +19,8 @@ citation:
 files:
   - path: entries.jsonl
     storage: local
-    sha256: 4273904bb29360b00dbb508916a80f75919ada8bf0dc4752dead16581543ba2f
-    bytes: 17523134
+    sha256: b70a99ab69aabd04e4e19f131248a43da18e1ca3ef8be9fef825fbf63b8db03a
+    bytes: 15108975
     kind: dictionary_snapshot
     format: jsonl
     encoding: utf-8
@@ -32,15 +32,15 @@ files:
       - fields
       - senses
     stats:
-      rows: 2901
-      senses: 2576
-      rows_with_definitions: 2338
-      rows_with_multiple_senses: 191
-      rows_with_grammar: 374
-      rows_with_word_formation: 350
-      rows_with_origin: 729
+      rows: 2903
+      senses: 2592
+      rows_with_definitions: 2351
+      rows_with_multiple_senses: 192
+      rows_with_grammar: 382
+      rows_with_word_formation: 353
+      rows_with_origin: 740
       headwords_recovered_from_definition: 3
-      rows_retrieved_by_id: 17
+      rows_retrieved_by_id: 1
 notes:
   - >-
     One record per published entry ID, sorted by ID. The complete ID set
@@ -54,3 +54,10 @@ notes:
   - >-
     Blank headwords recovered from the emphasized word in the definition
     and confirmed by the upstream slug are marked with headword_source.
+  - >-
+    Re-captured on 2026-12-18 after the local file was lost: the entry
+    list comes from the REST API and the fields from each entry page. 4
+    of 2907 IDs (3265, 4822, 5590, 11864) are left out because their
+    permalinks return 404 or an empty redirect loop. Counts therefore
+    differ from the 2026-12-17 snapshot. The Google shortcut rows are
+    omitted.

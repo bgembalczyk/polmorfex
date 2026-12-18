@@ -19,8 +19,8 @@ citation:
 files:
   - path: entries.jsonl
     storage: local
-    sha256: 148d4f1ace46f71e70985330db9dc59614e47d9b774baf7fd29433fb440e0176
-    bytes: 781652
+    sha256: 0a8ecfd52ad44143d60442fe53e47cd9f0339392939e2f67d90be2e7b2edf19d
+    bytes: 781691
     kind: dictionary_snapshot
     format: jsonl
     encoding: utf-8
@@ -33,7 +33,7 @@ files:
       - examples
     stats:
       rows: 514
-      rows_with_examples: 460
+      rows_with_examples: 459
 notes:
   - >-
     All posts of the "Słownik" category (id 2) from the WordPress REST
@@ -49,3 +49,7 @@ notes:
   - >-
     Origin and word formation are described in running prose, not in
     fields. Only stage 01 (the word list) reads it.
+  - >-
+    Re-captured on 2026-12-18 after the local file was lost, by the same
+    API query. The heading splitting definition from examples is matched
+    as Przyklad(y) uzycia(:) with the Polish letters.
