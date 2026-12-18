@@ -25,10 +25,10 @@ from polmorfex.core.source_flags import (
     public_source_mask,
     source_names,
 )
-from polmorfex.pipeline.base_lemmas.options import (
+from polmorfex.pipeline.base_lemmas.dataclasses import (
     BaseLemmasOptions,
+    BaseLemmasResult,
 )
-from polmorfex.pipeline.base_lemmas.result import BaseLemmasResult
 from polmorfex.pipeline.constants import ITEM_COLUMN
 
 
