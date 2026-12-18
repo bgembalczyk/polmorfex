@@ -16,7 +16,8 @@ stats:
     obserwatorium_uw: 2901
     ojikm_korpus: 35468
     ojikm_slownik: 514
-  total_records: 11928057
+    plwordnet: 297734
+  total_records: 12225791
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -366,5 +367,28 @@ tables:
     - id
     - published_at
     - url
+    - dataset
+    - sources
+  plwordnet/sample_words.tsv:
+    path: plwordnet/sample_words.tsv
+    storage: git
+    rows: 45
+    bytes: 115571
+    sha256: 2925763c52b727b596600f4fa7faa0feccc11a4871265a7cfa0f2de82726696f
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - lexicon
+    - entry_id
+    - written_form
+    - part_of_speech
+    - sense_id
+    - synset_id
+    - sense
+    - synset
+    - entry
     - dataset
     - sources
