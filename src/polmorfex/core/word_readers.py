@@ -341,6 +341,27 @@ def _kaikki_entry(
                 yield Entry(word)
 
 
+def _cells(path: Path) -> Iterator[list[str]]:
+    """Yield the rows of a TSV under its header."""
+    lines = _text_lines(path)
+    next(lines)
+    for line in lines:
+        yield line.rstrip("\n").split("\t")
+
+
+def _variants(cell: str, separators: str = "/,") -> Iterator[str]:
+    """Split a cell listing spellings; leave out remarks and phrases."""
+    for variant in re.split(f"[{separators}]", re.sub(r"\(.*?\)", "", cell)):
+        if word := _single_word(variant.strip(" ?")):
+            yield word
+
+
+def _zabawa(paths: tuple[Path, ...]) -> Iterator[Entry]:
+    for row in _cells(paths[0]):
+        for word in _variants(row[0]):
+            yield Entry(word, word, origin="en")
+
+
 def _text_lines(path: Path) -> Iterator[str]:
     with path.open(encoding="utf-8") as handle:
         yield from handle
@@ -356,6 +377,7 @@ _OTHER_SOURCES: dict[
         partial(_kaikki, form_source="declension"),
     ),
     "kaikki_enwiktionary": (("enwiktionary-pl.jsonl.gz",), _kaikki),
+    "zabawa_english_loans": (("loans.tsv",), _zabawa),
     "ban_pl_vulgarisms": (("polish_vulgarisms.txt",), _vulgarisms),
     # The newer release first.
     "ccpl": (("CCPL_rev_2.zip", "ccpl-3.05.zip"), _ccpl),
