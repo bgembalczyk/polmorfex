@@ -2,13 +2,13 @@
 
 from typing import TYPE_CHECKING, TextIO
 
+from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io.constants import (
     EMAIL,
     FULL_SAMPLE_LIMIT,
     PROJECT_SOURCE,
 )
 from polmorfex.core.io.functions import source_columns
-from polmorfex.core.morphology import EMPTY_CELL
 from polmorfex.core.source_flags import format_sources, mask_from_csv
 from polmorfex.sources import compute_sha256
 

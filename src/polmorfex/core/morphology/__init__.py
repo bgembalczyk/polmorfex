@@ -2,7 +2,6 @@
 
 from polmorfex.core.morphology.constants import (
     ADVERB_SUFFIXES,
-    EMPTY_CELL,
     INTERFIXES,
     MORPH_SEPARATOR,
     O_INTERFIX,
@@ -28,7 +27,6 @@ from polmorfex.core.morphology.split_reason import (
 
 __all__ = [
     "ADVERB_SUFFIXES",
-    "EMPTY_CELL",
     "INTERFIXES",
     "MORPH_SEPARATOR",
     "ORTHO_SEPARATORS",

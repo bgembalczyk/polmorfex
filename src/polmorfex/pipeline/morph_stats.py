@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from sys import intern
 from typing import TYPE_CHECKING
 
+from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io import (
     DEFAULT_SAMPLE_MODULUS,
     SampledTsvWriter,
@@ -13,7 +14,6 @@ from polmorfex.core.io import (
     write_tsv_summary,
 )
 from polmorfex.core.morphology import (
-    EMPTY_CELL,
     MORPH_SEPARATOR,
     ZERO_ENDING,
 )

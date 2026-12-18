@@ -1,6 +1,6 @@
 """Constants and lookup tables derived from ``SourceFlag``."""
 
-from polmorfex.core.morphology import EMPTY_CELL
+from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.source_flags.source_flag import SourceFlag
 
 ALL_SOURCES: tuple[SourceFlag, ...] = tuple(SourceFlag)

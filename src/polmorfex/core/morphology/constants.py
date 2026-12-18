@@ -7,7 +7,6 @@ type Split = tuple[int, int]
 
 POLISH_VOWELS = frozenset("aąeęioóuy")
 MORPH_SEPARATOR = "+"
-EMPTY_CELL = "-"
 ZERO_ENDING = "0"
 # The Polish interfixes; ``0`` is the empty one.
 INTERFIXES = ("o", "i", "y", "u", "0")

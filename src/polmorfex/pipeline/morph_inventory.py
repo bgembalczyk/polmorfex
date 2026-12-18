@@ -7,6 +7,7 @@ from contextlib import ExitStack
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io import (
     SampledTsvWriter,
     prepare_output_dir,
@@ -16,7 +17,7 @@ from polmorfex.core.io import (
     read_tsv_header,
     write_summary_yaml,
 )
-from polmorfex.core.morphology import EMPTY_CELL, MORPH_SEPARATOR
+from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.core.paths import (
     ADVERB_SEGMENTATIONS_FILENAME,
     AMBIGUOUS_FILENAME,

@@ -21,13 +21,14 @@ from pathlib import Path
 from sys import intern
 from typing import TYPE_CHECKING
 
+from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.filters import WORD_LIST_FILTERS
 from polmorfex.core.io import (
     SampledTsvWriter,
     prepare_output_dir,
     write_summary_yaml,
 )
-from polmorfex.core.morphology import EMPTY_CELL, is_word
+from polmorfex.core.morphology import is_word
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import (
     DEFAULT_DOWNLOADS_DIR,

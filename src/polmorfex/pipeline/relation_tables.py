@@ -5,6 +5,7 @@ from contextlib import ExitStack
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io import (
     SampledTsvWriter,
     TableInfo,
@@ -13,7 +14,6 @@ from polmorfex.core.io import (
     write_summary_yaml,
     write_tsv_summary,
 )
-from polmorfex.core.morphology import EMPTY_CELL
 from polmorfex.core.paths import (
     WORD_RELATIONS_DIRNAME,
     WORDS_DIRNAME,

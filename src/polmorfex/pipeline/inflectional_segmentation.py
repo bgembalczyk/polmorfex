@@ -48,6 +48,7 @@ from contextlib import ExitStack
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
+from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io import (
     SampledTsvWriter,
     TsvSampling,
@@ -62,7 +63,6 @@ from polmorfex.core.io import (
 )
 from polmorfex.core.morphology import (
     ADVERB_SUFFIXES,
-    EMPTY_CELL,
     ORTHO_SEPARATORS,
     POLISH_VOWELS,
     cut_positions,
