@@ -3,7 +3,8 @@ stats:
   per_source:
     8tags: 659822
     ban_pl: 886488
-  total_records: 1546310
+    ban_pl_vulgarisms: 6482
+  total_records: 1552792
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -42,5 +43,21 @@ tables:
     - id
     - Class
     - Reason
+    - dataset
+    - sources
+  ban_pl_vulgarisms/sample_words.tsv:
+    path: ban_pl_vulgarisms/sample_words.tsv
+    storage: git
+    rows: 3
+    bytes: 425
+    sha256: 94b67b149b5bc9dad8907c3fda45daeb33560d21f8b78fe8ffd4ad9a2bc0043d
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - line
+    - text
     - dataset
     - sources

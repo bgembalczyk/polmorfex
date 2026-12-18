@@ -1,0 +1,4 @@
+word	source_file	source_table	source_row	source_field	line	text	dataset	sources
+nawpierdalalibyście	polish_vulgarisms.txt	lines	1010	text	1010	nawpierdalalibyście	ban_pl_vulgarisms	ban_pl_vulgarisms
+opierdalałyście	polish_vulgarisms.txt	lines	3040	text	3040	opierdalałyście	ban_pl_vulgarisms	ban_pl_vulgarisms
+upierdoliłaby	polish_vulgarisms.txt	lines	5222	text	5222	upierdoliłaby	ban_pl_vulgarisms	ban_pl_vulgarisms

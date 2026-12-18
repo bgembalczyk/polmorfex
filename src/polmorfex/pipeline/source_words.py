@@ -702,6 +702,9 @@ type Extractor = Callable[[_RawSource, _WordTable], None]
 _SOURCE_READERS: dict[str, Extractor] = {
     "8tags": partial(_token_words, field="sentence", json_cells=True),
     "ban_pl": partial(_token_words, field="Text", json_cells=False),
+    "ban_pl_vulgarisms": partial(
+        _native_words, fields=("text",), table="lines"
+    ),
 }
 
 
