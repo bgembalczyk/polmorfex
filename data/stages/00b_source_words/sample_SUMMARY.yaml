@@ -6,7 +6,8 @@ stats:
     ban_pl_vulgarisms: 6482
     ccpl: 801591
     it_english_borrowings: 513
-  total_records: 2354896
+    kaikki_enwiktionary: 3385048
+  total_records: 5739944
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -99,5 +100,51 @@ tables:
     - english
     - polonized
     - polish_equivalent
+    - dataset
+    - sources
+  kaikki_enwiktionary/sample_words.tsv:
+    path: kaikki_enwiktionary/sample_words.tsv
+    storage: git
+    rows: 535
+    bytes: 256183
+    sha256: db36346b6ce2c89cbfb35a4b40f90b86304dc7dde0d8aa14785df4b23cef4bb1
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - headword
+    - sense_position
+    - item
+    - antonyms
+    - categories
+    - coordinate_terms
+    - derived
+    - descendants
+    - etymology_links
+    - etymology_number
+    - etymology_templates
+    - etymology_text
+    - forms
+    - head_templates
+    - hypernyms
+    - hyphenation
+    - hyphenations
+    - hyponyms
+    - inflection_templates
+    - info_templates
+    - lang
+    - lang_code
+    - meronyms
+    - original_title
+    - pos
+    - related
+    - senses
+    - sounds
+    - source
+    - synonyms
+    - wikipedia
+    - raw_word
     - dataset
     - sources
