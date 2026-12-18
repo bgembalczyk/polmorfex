@@ -1,10 +1,8 @@
-"""Collect the base lemmas from the stage 01 word list."""
+"""Functions of the ``base_lemmas`` stage."""
 
 import time
 from collections import Counter
 from contextlib import ExitStack
-from dataclasses import dataclass
-from typing import TYPE_CHECKING
 
 from polmorfex.core.io import (
     SampledTsvWriter,
@@ -15,13 +13,10 @@ from polmorfex.core.io import (
 )
 from polmorfex.core.paths import (
     BASE_LEMMAS_DIRNAME,
-    DEFAULT_BASE_LEMMAS_DIR,
-    DEFAULT_SOURCES_DIR,
-    DEFAULT_WORDS_DIR,
     LEMMAS_FILENAME,
     WORDS_FILENAME,
 )
-from polmorfex.core.sampling import DEFAULT_SAMPLE_MODULUS, in_canary_sample
+from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import (
     LEMMA_SOURCES,
     flag_columns,
@@ -29,33 +24,11 @@ from polmorfex.core.source_flags import (
     public_source_mask,
     source_names,
 )
-
-if TYPE_CHECKING:
-    from pathlib import Path
-
-_ITEM_COLUMN = "lemma"
-
-
-@dataclass(frozen=True, slots=True)
-class BaseLemmasOptions:
-    """Paths and parameters for the base-lemma collection."""
-
-    words_dir: Path = DEFAULT_WORDS_DIR
-    sources_dir: Path = DEFAULT_SOURCES_DIR
-    output_dir: Path = DEFAULT_BASE_LEMMAS_DIR
-    sample_modulus: int = DEFAULT_SAMPLE_MODULUS
-
-
-@dataclass(frozen=True, slots=True)
-class BaseLemmasResult:
-    """Summary of a completed base-lemma collection."""
-
-    data_path: Path
-    sample_path: Path
-    summary_path: Path
-    total_unique: int
-    sample_rows: int
-    elapsed_seconds: float
+from polmorfex.pipeline.base_lemmas.base_lemmas_options import (
+    BaseLemmasOptions,
+)
+from polmorfex.pipeline.base_lemmas.base_lemmas_result import BaseLemmasResult
+from polmorfex.pipeline.base_lemmas.constants import ITEM_COLUMN
 
 
 def collect_base_lemmas(
@@ -77,9 +50,9 @@ def collect_base_lemmas(
         table = SampledTsvWriter(
             stack,
             (data_path, sample_path),
-            [_ITEM_COLUMN, *flag_columns(LEMMA_SOURCES)],
+            [ITEM_COLUMN, *flag_columns(LEMMA_SOURCES)],
             public_sources=public_source_mask(opts.sources_dir),
-            compact=(_ITEM_COLUMN,),
+            compact=(ITEM_COLUMN,),
         )
         for item, mask in sorted(items.items()):
             by_source_count[mask.bit_count()] += 1
