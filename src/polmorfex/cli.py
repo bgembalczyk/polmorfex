@@ -91,7 +91,7 @@ def _cmd_parse_sources(args: argparse.Namespace) -> None:
         )
     )
     sys.stdout.write(
-        f"parse-sources complete in {result.elapsed_seconds:.2f}s: "
+        f"normalize-sources complete in {result.elapsed_seconds:.2f}s: "
         f"{result.records} records from {result.sources} sources\n"
         f"Summary -> {result.summary_path}\n"
     )
@@ -409,11 +409,12 @@ def _words_dir_argument(parser: argparse.ArgumentParser) -> None:
 def _parsed_sources_argument(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--parsed-sources-dir",
+        "--stage00b-dir",
         "--stage00-dir",
         dest="parsed_sources_dir",
         type=Path,
         default=DEFAULT_PARSED_SOURCES_DIR,
-        help="Directory containing Stage 00 source exports.",
+        help="Directory containing Stage 00b normalized exports.",
     )
 
 
@@ -427,9 +428,9 @@ def _add_lexicon_commands(add_parser: AddParser) -> None:
     )
     raw_cmd.set_defaults(handler=_cmd_raw_sources)
     parsed_cmd = add_parser(
-        "parse-sources",
-        aliases=["stage00", "stage0"],
-        help="Export parsed records separately for every source.",
+        "normalize-sources",
+        aliases=["stage00b", "parse-sources", "stage00", "stage0"],
+        help="Export normalized records separately for every source.",
         parents=[_parallel_stage_parser(DEFAULT_PARSED_SOURCES_DIR)],
         epilog=_PATHS_NOTE,
     )

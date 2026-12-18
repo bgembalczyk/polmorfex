@@ -7,7 +7,7 @@ DEFAULT_DOWNLOADS_DIR = Path("data/downloads")
 DEFAULT_STAGES_DIR = Path("data/stages")
 
 RAW_SOURCES_DIRNAME = "00a_raw_sources"
-PARSED_SOURCES_DIRNAME = "00_sources"
+PARSED_SOURCES_DIRNAME = "00b_normalized_sources"
 WORDS_DIRNAME = "01_words"
 WORD_RELATIONS_DIRNAME = "02_word_relations"
 BASE_LEMMAS_DIRNAME = "03a_base_lemmas"
