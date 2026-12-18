@@ -5,7 +5,7 @@ from contextlib import ExitStack
 from sys import intern
 from typing import TYPE_CHECKING
 
-from polmorfex.core.constants import EMPTY_CELL
+from polmorfex.core.constants import DEFAULT_SAMPLE_MODULUS, EMPTY_CELL
 from polmorfex.core.io import (
     SampledTsvWriter,
     TsvSampling,
@@ -16,7 +16,7 @@ from polmorfex.core.morphology import (
     ZERO_ENDING,
 )
 from polmorfex.core.paths import STEMS_FILENAME
-from polmorfex.core.sampling import DEFAULT_SAMPLE_MODULUS, in_canary_sample
+from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import (
     SourceFlag,
 )

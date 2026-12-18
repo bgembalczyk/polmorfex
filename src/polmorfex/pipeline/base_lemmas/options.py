@@ -3,12 +3,12 @@
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from polmorfex.core.constants import DEFAULT_SAMPLE_MODULUS
 from polmorfex.core.paths import (
     DEFAULT_BASE_LEMMAS_DIR,
     DEFAULT_SOURCES_DIR,
     DEFAULT_WORDS_DIR,
 )
-from polmorfex.core.sampling import DEFAULT_SAMPLE_MODULUS
 
 if TYPE_CHECKING:
     from pathlib import Path
