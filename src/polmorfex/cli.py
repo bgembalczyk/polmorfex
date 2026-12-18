@@ -16,6 +16,7 @@ from polmorfex.core.paths import (
     DEFAULT_MORPH_INVENTORY_DIR,
     DEFAULT_PARSED_SOURCES_DIR,
     DEFAULT_RAW_SOURCES_DIR,
+    DEFAULT_SOURCE_WORDS_DIR,
     DEFAULT_SOURCES_DIR,
     DEFAULT_STAGES_DIR,
     DEFAULT_WORD_RELATIONS_DIR,
@@ -42,6 +43,10 @@ from polmorfex.pipeline import (
     run_pipeline,
     segment_derivations,
     segment_inflections,
+)
+from polmorfex.pipeline.source_words import (
+    SourceWordsOptions,
+    export_source_words,
 )
 from polmorfex.sources import SourceError, sync_sources
 
@@ -108,6 +113,22 @@ def _cmd_raw_sources(args: argparse.Namespace) -> None:
     )
     sys.stdout.write(
         f"raw-sources complete in {result.elapsed_seconds:.2f}s: "
+        f"{result.records} records from {result.sources} sources\n"
+        f"Summary -> {result.summary_path}\n"
+    )
+
+
+def _cmd_source_words(args: argparse.Namespace) -> None:
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=args.raw_dir,
+            sources_dir=args.sources_dir,
+            output_dir=args.output_dir,
+            sources=tuple(args.sources or ()),
+        )
+    )
+    sys.stdout.write(
+        f"source-words complete in {result.elapsed_seconds:.2f}s: "
         f"{result.records} records from {result.sources} sources\n"
         f"Summary -> {result.summary_path}\n"
     )
@@ -427,6 +448,27 @@ def _add_lexicon_commands(add_parser: AddParser) -> None:
         epilog=_PATHS_NOTE,
     )
     raw_cmd.set_defaults(handler=_cmd_raw_sources)
+    source_words_cmd = add_parser(
+        "source-words",
+        aliases=["stage00b"],
+        help="Export source-native word-level tables from Stage 00a.",
+        parents=[_sources_dir_parser()],
+        epilog=_PATHS_NOTE,
+    )
+    source_words_cmd.set_defaults(handler=_cmd_source_words)
+    source_words_cmd.add_argument(
+        "--raw-sources-dir",
+        "--stage00a-dir",
+        dest="raw_dir",
+        type=Path,
+        default=DEFAULT_RAW_SOURCES_DIR,
+    )
+    source_words_cmd.add_argument(
+        "--output-dir",
+        type=Path,
+        default=DEFAULT_SOURCE_WORDS_DIR,
+    )
+    source_words_cmd.add_argument("--source", action="append", dest="sources")
     parsed_cmd = add_parser(
         "normalize-sources",
         aliases=["stage00c", "parse-sources", "stage00", "stage0"],

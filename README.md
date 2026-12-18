@@ -71,9 +71,16 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   [Próbki i podsumowanie](data/stages/00a_raw_sources/sample_SUMMARY.yaml).
   Ekstrakcja PDF wymaga Popplera (`pdftotext`, `pdfinfo`).
   Etap 00a uruchamia się samodzielnie.
-- **00b — słowa w źródłach (planowany)**: tabele z wierszami odpowiadającymi
-  słowom, z zachowaniem natywnych pól i wartości każdego źródła przed
-  normalizacją.
+- **00b — słowa w źródłach (`data/stages/00b_source_words/`)**
+  (`source-words`, alias `stage00b`): dla każdego źródła powstają `words.tsv`
+  i `sample_words.tsv` odczytywane wyłącznie z 00a. Wiersze reprezentują
+  natywne hasła, formy, relacje do słów lub wystąpienia korpusowe. Zachowują
+  oryginalną pisownię, wielowyrazowe jednostki, powtórzenia i pola źródłowe.
+  Kolumny `source_file`, `source_table`, `source_row`, `source_field`
+  wskazują rekord i pole w 00a; numer wiersza danych zaczyna się od 1.
+  Pola zależne od źródła zachowują kodowanie danych 00a. Teksty mają
+  dodatkowo indeks i zakres znaków tokenu. Każde źródło można przeliczyć
+  osobno, np. `uv run polmorfex stage00b --source nkjp1m`.
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
   (`normalize-sources`, alias `stage00c`): osobny `entries.tsv` dla każdego źródła, z danymi
   odczytanymi przez czytniki przed scalaniem i filtrowaniem słów. Zachowuje
@@ -83,7 +90,7 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   `links` i `inflection` zawierają dane JSON. Dla każdego źródła powstaje
   `sample_entries.tsv`, a wspólny `SUMMARY.yaml` podaje liczby rekordów.
   Etapy 01 i 02 odczytują te eksporty. Obecna implementacja 00c korzysta
-  bezpośrednio z czytników źródeł. Docelowym wejściem jest planowany etap 00b.
+  bezpośrednio z czytników źródeł. Docelowym wejściem jest etap 00b.
 - **01 — lista słów (`data/stages/01_words/`)** (`words`, alias `stage01`):
   każdy unikatowy zapis (małymi literami) ze wszystkich źródeł z
   `data/sources/` (słowników i tekstów), z połączonymi metadanymi w
@@ -197,6 +204,7 @@ uv run polmorfex run
 
 # lub pojedyncze kroki (aliasy `stage*` odpowiadają numerom etapów):
 uv run polmorfex raw-sources # samodzielny etap 00a
+uv run polmorfex source-words # samodzielny etap 00b
 uv run polmorfex normalize-sources
 uv run polmorfex words
 uv run polmorfex word-relations
