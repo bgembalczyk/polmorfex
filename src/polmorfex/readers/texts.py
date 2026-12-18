@@ -1,33 +1,37 @@
 """Reader classes for sources under ``data/sources/texts/``."""
 
+import csv
+import html
+import io
+import re
+import zipfile
 from typing import TYPE_CHECKING, ClassVar, override
 
-from polmorfex.core.word_readers import (
+import pyarrow.parquet as pq
+
+from polmorfex.readers.base import (
     Entry,
-    ban_pl,
-    mtg_thesis,
-    ojikm_corpus,
-    sentences,
-    slang_dictionary,
-    wordpress_page,
-    youth_slang,
+    Reader,
+    SlangDictionaryReader,
+    json_values,
+    slang_headword,
+    tokens,
 )
-from polmorfex.readers.base import Reader
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
+# The first line of the dictionary: a headword and its definition.
+MTG_ENTRY = re.compile(r"^\S+ (?:\(wym[^)]*\) )?\u2018", re.MULTILINE)
+# Etymons ``<ang. ...>`` and pronunciations ``(wym. ...)``.
+MTG_METADATA = re.compile(r"<[^<>]*>|\(wym\.[^()]*\)")
 
-class SlanguPlReader(Reader):
+
+class SlanguPlReader(SlangDictionaryReader):
     """Reader for the Slangu.pl slang dictionary snapshot."""
 
     source_id = "slangu_pl"
     files: ClassVar[tuple[str, ...]] = ("entries.jsonl",)
-
-    @override
-    def read(self) -> Iterator[Entry]:
-        """Yield slang headwords from Slangu.pl JSONL."""
-        return slang_dictionary(self.paths)
 
 
 class OjikmKorpusReader(Reader):
@@ -39,7 +43,8 @@ class OjikmKorpusReader(Reader):
     @override
     def read(self) -> Iterator[Entry]:
         """Yield running tokens from OJiKM quotation contexts."""
-        return ojikm_corpus(self.paths)
+        for unit in json_values(self.paths[0]):
+            yield from tokens(unit["context"])
 
 
 class PsychatogMtgSlangReader(Reader):
@@ -51,7 +56,11 @@ class PsychatogMtgSlangReader(Reader):
     @override
     def read(self) -> Iterator[Entry]:
         """Yield tokens from rendered WordPress HTML."""
-        return wordpress_page(self.paths)
+        for page in json_values(self.paths[0]):
+            body = page["content"]["rendered"]
+            # Inline tags may split a word; the rest separate words.
+            body = re.sub(r"</?(?:a|em|i|span|strong)\b[^>]*>", "", body)
+            yield from tokens(html.unescape(re.sub(r"<[^>]+>", " ", body)))
 
 
 class MtgSociolectWojcikReader(Reader):
@@ -63,7 +72,12 @@ class MtgSociolectWojcikReader(Reader):
     @override
     def read(self) -> Iterator[Entry]:
         """Yield tokens from the dictionary section of the thesis."""
-        return mtg_thesis(self.paths)
+        text = self.paths[0].read_text(encoding="utf-8")
+        entry = MTG_ENTRY.search(text)
+        if entry is None:
+            msg = f"No dictionary entry found in {self.paths[0]}"
+            raise ValueError(msg)
+        yield from tokens(MTG_METADATA.sub(" ", text[entry.start() :]))
 
 
 class BanPlReader(Reader):
@@ -74,8 +88,23 @@ class BanPlReader(Reader):
 
     @override
     def read(self) -> Iterator[Entry]:
-        """Yield tokens from BAN-PL posts."""
-        return ban_pl(self.paths)
+        """Read posts; upstream puts the archive password in README.
+
+        It is meant to stop scrapers, so it is kept out of this
+        repository: put it in ``password.txt`` next to the archive.
+        """
+        key = self.paths[0].with_name("password.txt")
+        if not key.is_file():
+            msg = f"BAN-PL needs its archive password in {key}"
+            raise FileNotFoundError(msg)
+        password = key.read_text(encoding="utf-8").strip().encode()
+        with (
+            zipfile.ZipFile(self.paths[0]) as archive,
+            archive.open("BAN-PL.csv", pwd=password) as raw,
+            io.TextIOWrapper(raw, encoding="utf-8", newline="") as handle,
+        ):
+            for row in csv.DictReader(handle):
+                yield from tokens(row["Text"])
 
 
 class EightTagsReader(Reader):
@@ -91,7 +120,9 @@ class EightTagsReader(Reader):
     @override
     def read(self) -> Iterator[Entry]:
         """Yield tokens from all 8TAGS splits."""
-        return sentences(self.paths)
+        for path in self.paths:
+            for row in json_values(path):
+                yield from tokens(row["sentence"])
 
 
 class PolishYouthSlangReader(Reader):
@@ -107,4 +138,8 @@ class PolishYouthSlangReader(Reader):
     @override
     def read(self) -> Iterator[Entry]:
         """Yield slang headwords and running tokens from Parquet."""
-        return youth_slang(self.paths)
+        for path in self.paths:
+            table = pq.read_table(path, columns=["słowo slangowe", "tekst"])
+            for row in table.to_pylist():
+                yield from slang_headword(row["słowo slangowe"] or "")
+                yield from tokens(row["tekst"] or "")

@@ -9,13 +9,13 @@ import pytest
 
 from polmorfex.core.filters import WORD_LIST_FILTERS
 from polmorfex.core.io import SampledTsvWriter
-from polmorfex.core.word_readers import Entry
 from polmorfex.pipeline.words import (
     Facts,
     WordsOptions,
     _record,
     collect_words,
 )
+from polmorfex.readers import Entry
 from tests.test_base_lemmas_and_relations import _create_fixture_sources
 
 if TYPE_CHECKING:

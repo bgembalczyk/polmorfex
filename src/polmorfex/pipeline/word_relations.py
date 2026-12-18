@@ -28,7 +28,6 @@ from polmorfex.core.paths import (
     DEFAULT_WORDS_DIR,
     WORDS_FILENAME,
 )
-from polmorfex.core.readers import declared_files, find_inputs
 from polmorfex.core.source_flags import (
     INFLECTION_SOURCES,
     SourceFlag,
@@ -47,14 +46,14 @@ from polmorfex.pipeline.relation_tables import (
     write_relations_summary,
 )
 from polmorfex.pipeline.relations import build_relations, write_outside_log
+from polmorfex.readers import declared_files, find_inputs
 from polmorfex.sources import find_manifest
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
     from pathlib import Path
 
-    from polmorfex.core.readers import RichRecord
-    from polmorfex.core.word_readers import Reader
+    from polmorfex.readers import EntryReader, RichRecord
 
 DEFAULT_INFLECTION_MODULUS = 1500
 DEFAULT_IDENTITY_MODULUS = 100
@@ -176,7 +175,7 @@ def _init_allowed_lemmas(allowed: frozenset[str]) -> None:
     _WORKER_STATE["allowed"] = allowed
 
 
-def _rich_records(reader: Reader) -> Iterator[RichRecord]:
+def _rich_records(reader: EntryReader) -> Iterator[RichRecord]:
     for entry in reader():
         if entry.inflection is not None:
             lemmas, meta, tag = entry.inflection
@@ -222,7 +221,7 @@ def _morphynet_rows(sources_dir: Path) -> Iterator[tuple[str, ...]]:
 
 
 def _parsed_morphynet_rows(
-    readers: Iterable[Reader],
+    readers: Iterable[EntryReader],
 ) -> Iterator[tuple[str, ...]]:
     for reader in readers:
         for entry in reader():
@@ -231,7 +230,7 @@ def _parsed_morphynet_rows(
                 yield base, word, entry.base_pos, entry.pos, morph, atype
 
 
-def _parsed_wfn_links(readers: Iterable[Reader]) -> Iterator[Pair]:
+def _parsed_wfn_links(readers: Iterable[EntryReader]) -> Iterator[Pair]:
     for reader in readers:
         for entry in reader():
             for word, base, _ in entry.links:

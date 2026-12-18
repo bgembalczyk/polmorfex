@@ -8,7 +8,6 @@ from pathlib import Path
 import pytest
 import yaml
 
-from polmorfex.core import readers
 from polmorfex.pipeline import (
     BaseLemmasOptions,
     CompoundDetectionOptions,
@@ -26,6 +25,7 @@ from polmorfex.pipeline import (
     segment_inflections,
 )
 from polmorfex.pipeline.words import WordsOptions, collect_words
+from polmorfex.readers import base as reader_base
 from tests.test_base_lemmas_and_relations import _create_fixture_sources
 
 _GOLDEN = Path(__file__).with_name("golden.json")
@@ -69,7 +69,7 @@ def test_stage_outputs_match_golden_hashes(
 ) -> None:
     """Outputs do not depend on workers, chunking or compression."""
     # Force several byte ranges even for tiny fixtures.
-    monkeypatch.setattr(readers, "MIN_PARALLEL_BYTES", 0)
+    monkeypatch.setattr(reader_base, "MIN_PARALLEL_BYTES", 0)
     sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
     if compressed is not None:
         _set_compression(downloads_dir, compressed=compressed)

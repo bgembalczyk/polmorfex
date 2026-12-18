@@ -1,7 +1,7 @@
 """Tests for the Stage 00c source exports."""
 
-from polmorfex.core.word_readers import Entry
 from polmorfex.pipeline.parsed_sources import _decode, _encode
+from polmorfex.readers import Entry
 
 
 def test_entry_export_round_trips_source_values() -> None:

@@ -36,16 +36,15 @@ from polmorfex.core.paths import (
     WORDS_DIRNAME,
     WORDS_FILENAME,
 )
-from polmorfex.core.readers import coarse_pos
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids
 from polmorfex.pipeline.parsed_sources import parsed_word_inputs
-from polmorfex.readers import reader_inputs
+from polmorfex.readers import coarse_pos, reader_inputs
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
-    from polmorfex.core.word_readers import Entry, Reader
+    from polmorfex.readers import Entry, EntryReader
 
 # Two thousand or so of several million words, under the 512 kB limit.
 DEFAULT_WORD_LIST_MODULUS = 3000
@@ -194,7 +193,7 @@ def _dump(directory: Path, name: str, facts: Facts, counts: Counts) -> None:
             pickle.dump((facts_of[bucket], counts_of[bucket]), handle)
 
 
-def _spill(directory: Path, item: tuple[int, tuple[str, Reader]]) -> None:
+def _spill(directory: Path, item: tuple[int, tuple[str, EntryReader]]) -> None:
     number, (source_id, reader) = item
     # No reference cycles here; scanning millions of sets wastes time.
     gc.disable()

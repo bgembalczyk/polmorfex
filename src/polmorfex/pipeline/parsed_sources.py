@@ -24,11 +24,15 @@ from polmorfex.core.paths import (
     PARSED_SOURCES_DIRNAME,
     SUMMARY_FILENAME,
 )
-from polmorfex.core.readers import lines, split_byte_ranges
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids
-from polmorfex.core.word_readers import Entry, Reader
-from polmorfex.readers import reader_inputs
+from polmorfex.readers import (
+    Entry,
+    EntryReader,
+    lines,
+    reader_inputs,
+    split_byte_ranges,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -125,7 +129,7 @@ def _decode(line: str) -> Entry:
 def _export(
     output: Path,
     public: frozenset[str],
-    item: tuple[str, list[Reader]],
+    item: tuple[str, list[EntryReader]],
 ) -> tuple[str, dict[str, object]]:
     source, readers = item
     path = output / source / _FILENAME
@@ -155,7 +159,7 @@ def parse_sources(
     opts = options if options is not None else ParsedSourcesOptions()
     summary_path = prepare_output_dir(opts.output_dir)
     workers = worker_count(opts.workers)
-    grouped: defaultdict[str, list[Reader]] = defaultdict(list)
+    grouped: defaultdict[str, list[EntryReader]] = defaultdict(list)
     # Keep one ordered export per source, regardless of worker count.
     for source, reader in reader_inputs(
         opts.sources_dir, opts.downloads_dir, 1
@@ -203,11 +207,11 @@ def _read(path: Path, span: tuple[int, int]) -> Iterator[Entry]:
 
 def parsed_word_inputs(
     directory: Path, workers: int
-) -> list[tuple[str, Reader]]:
+) -> list[tuple[str, EntryReader]]:
     """Read Stage 00c exports in independent, line-aligned ranges."""
     summary_path = directory / SUMMARY_FILENAME
     summary = yaml.safe_load(summary_path.read_text(encoding="utf-8"))
-    inputs: list[tuple[str, Reader]] = []
+    inputs: list[tuple[str, EntryReader]] = []
     for source in summary["tables"]:
         path = directory / source / _FILENAME
         with path.open("rb") as handle:

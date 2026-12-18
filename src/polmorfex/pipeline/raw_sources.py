@@ -33,8 +33,8 @@ from polmorfex.core.paths import (
 )
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids
-from polmorfex.core.word_readers import MTG_ENTRY, json_values
 from polmorfex.pipeline.parsed_sources import _escape
+from polmorfex.readers import MTG_ENTRY, json_values
 from polmorfex.sources import (
     compute_sha256,
     discover_manifests,

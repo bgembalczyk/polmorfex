@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING
 import pytest
 import yaml
 
-from polmorfex.core.readers import InflectionMeta, parse_tab_annotated
 from polmorfex.core.sampling import in_canary_sample, in_pair_sample
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.pipeline.base_lemmas import (
@@ -25,6 +24,7 @@ from polmorfex.pipeline.word_relations import (
     build_word_relations,
 )
 from polmorfex.pipeline.words import WordsOptions, collect_words
+from polmorfex.readers import InflectionMeta, parse_tab_annotated
 
 if TYPE_CHECKING:
     from pathlib import Path

@@ -19,7 +19,6 @@ from polmorfex.core.morphology import (
     join_morphs,
     lcp_len,
 )
-from polmorfex.core.readers import SourceInput, parse_nkjp, parse_tab
 from polmorfex.core.source_flags import (
     INFLECTION_SOURCES,
     LEMMA_SOURCES,
@@ -30,6 +29,7 @@ from polmorfex.core.source_flags import (
     mask_from_flags,
 )
 from polmorfex.pipeline.relation_partition import partition_word_relations
+from polmorfex.readers import SourceInput, parse_nkjp, parse_tab
 
 if TYPE_CHECKING:
     from pathlib import Path

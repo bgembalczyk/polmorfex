@@ -11,8 +11,8 @@ from polmorfex.core.morphology import (
     group_pairs_by_word,
     lcp_len,
 )
-from polmorfex.core.readers import InflectionMeta
 from polmorfex.core.source_flags import SourceFlag
+from polmorfex.readers import InflectionMeta
 
 _LEMMA_POS_FLAGS: tuple[tuple[InflectionMeta, str], ...] = (
     (InflectionMeta.LEMMA_POS_N, "N"),

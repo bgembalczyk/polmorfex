@@ -16,10 +16,10 @@ from typing import TYPE_CHECKING
 
 from polmorfex.core.io import SampledTsvWriter, read_columns
 from polmorfex.core.morphology import Pair, is_word
-from polmorfex.core.readers import declared_files
 from polmorfex.core.sampling import in_pair_sample
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.pipeline.relation_partition import DerivMeta
+from polmorfex.readers import declared_files
 from polmorfex.sources import find_manifest
 
 if TYPE_CHECKING:

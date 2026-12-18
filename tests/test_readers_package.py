@@ -5,11 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from polmorfex.core.word_readers import Entry
 from polmorfex.readers import (
     READERS,
     READERS_BY_ID,
     BanPlVulgarismsReader,
+    Entry,
     Reader,
     get_reader,
     reader_inputs,

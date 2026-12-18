@@ -28,8 +28,8 @@ from polmorfex.readers import reader_inputs
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from polmorfex.core.word_readers import Entry, Reader
     from polmorfex.pipeline.word_relations import WordRelationsOptions
+    from polmorfex.readers import Entry, EntryReader
 
 RELATIONS_FILENAME = "relations.tsv"
 RELATION_COLUMNS = ("word", "other", "relation", "sources")
@@ -110,7 +110,7 @@ def _dump(directory: Path, name: str, keys: set[Key]) -> None:
             pickle.dump(found, handle)
 
 
-def _spill(directory: Path, item: tuple[int, tuple[str, Reader]]) -> None:
+def _spill(directory: Path, item: tuple[int, tuple[str, EntryReader]]) -> None:
     number, (source_id, reader) = item
     gc.disable()
     keys: set[Key] = set()

@@ -2,13 +2,13 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.core.word_readers import Entry
 from polmorfex.pipeline.relations import entry_relations
 from polmorfex.pipeline.word_relations import (
     WordRelationsOptions,
     build_word_relations,
 )
 from polmorfex.pipeline.words import WordsOptions, collect_words
+from polmorfex.readers import Entry
 from tests.test_base_lemmas_and_relations import _create_fixture_sources
 
 if TYPE_CHECKING:
