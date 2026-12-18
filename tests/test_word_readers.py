@@ -82,7 +82,13 @@ def test_kaikki_skips_what_is_not_a_word(tmp_path: Path) -> None:
         handle.writelines(f"{json.dumps(entry)}\n" for entry in entries)
     _, reader = _OTHER_SOURCES["kaikki_plwiktionary"]
     assert list(reader((path,))) == [
-        Entry("kot", "kot", "N", qualifiers="pot."),
+        Entry(
+            "kot",
+            "kot",
+            "N",
+            qualifiers="pot.",
+            links=(("kot", "koci", "family"),),
+        ),
         Entry("kota", "kot", "N"),
         Entry("kotek", qualifiers="zdrobn."),
         Entry("koci"),

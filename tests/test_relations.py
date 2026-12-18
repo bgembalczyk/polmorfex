@@ -23,6 +23,15 @@ def test_an_entry_relates_a_form_to_its_lemma() -> None:
     assert not list(entry_relations(Entry("śmy", "być", "aglt:pl:pri")))
 
 
+def test_links_name_a_pair_of_words() -> None:
+    """Symmetric relations are stored once, whichever way read."""
+    for pair in (("kot", "koci"), ("koci", "kot")):
+        link = Entry(pair[0], links=((*pair, "family"),))
+        assert list(entry_relations(link)) == [("koci", "kot", "family")]
+    sub = Entry("pies", links=(("pies", "ssak", "hypernym"),))
+    assert list(entry_relations(sub)) == [("pies", "ssak", "hypernym")]
+
+
 def test_relations_cover_the_word_list(tmp_path: Path) -> None:
     """Sampled rows name open-licensed sources only."""
     sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")

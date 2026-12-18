@@ -44,6 +44,8 @@ RELATION_SOURCES = frozenset(
         "unisegments_metamorphosis",
     }
 )
+# Relations without a direction are stored once, in sorted order.
+_SYMMETRIC = frozenset({"family", "synonym", "antonym", "variant"})
 _PART_SEPARATOR = "\x1e"
 _FLUSH_PAIRS = 200_000
 
@@ -77,6 +79,12 @@ def entry_relations(entry: Entry) -> Iterator[Key]:
     lemma = _word(entry.lemma)
     if word and lemma and lemma != word:
         yield word, lemma, "inflection"
+    for raw_word, raw_other, relation in entry.links:
+        word, other = _word(raw_word), _word(raw_other)
+        if word and other and word != other:
+            if relation in _SYMMETRIC:
+                word, other = sorted((word, other))
+            yield word, other, relation
 
 
 def _dump(directory: Path, name: str, keys: set[Key]) -> None:

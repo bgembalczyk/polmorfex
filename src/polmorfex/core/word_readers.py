@@ -46,6 +46,8 @@ class Entry(NamedTuple):
     token: bool = False  # a running word of a corpus, counted
     formation: str = ""  # base and formants, joined by "+"
     origin: str = ""  # codes of the languages it was borrowed from
+    # ``(word, other word, relation)``, which need not name ``form``
+    links: tuple[tuple[str, str, str], ...] = ()
 
 
 type Reader = Callable[[], Iterator[Entry]]
@@ -227,6 +229,15 @@ _KAIKKI_NOT_FORMS = frozenset(
     {"table-tags", "inflection-template", "class", "romanization"}
 )
 _KAIKKI_WORD_LISTS = ("derived", "related", "synonyms", "antonyms")
+# Word lists naming a relation, and whether the listed word is the
+# first of the pair.
+_KAIKKI_LISTS = {
+    "related": ("family", False),
+    "synonyms": ("synonym", False),
+    "antonyms": ("antonym", False),
+    "hypernyms": ("hypernym", False),
+    "hyponyms": ("hypernym", True),
+}
 _KAIKKI_INFLECTION = frozenset({"declension", "conjugation", "inflection"})
 # Etymology templates naming the Polish base and formants of a word.
 _KAIKKI_AFFIXED = frozenset({"af", "affix", "surf"})
@@ -290,16 +301,39 @@ def _joined(values: set[str]) -> str:
 
 
 def _kaikki(
-    paths: tuple[Path, ...], form_source: str | None = None
+    paths: tuple[Path, ...],
+    form_source: str | None = None,
+    lists: tuple[str, ...] = (),
 ) -> Iterator[Entry]:
-    """Read a Wiktionary edition; ``form_source`` if forms name none."""
+    """Read a Wiktionary edition.
+
+    ``form_source`` is the source of forms that name none; ``lists``
+    are the word lists read as relations of the headword.
+    """
     with gzip.open(paths[0], "rt", encoding="utf-8") as handle:
         for line in handle:
-            yield from _kaikki_entry(json.loads(line), form_source)
+            yield from _kaikki_entry(json.loads(line), form_source, lists)
+
+
+def _kaikki_links(
+    data: dict[str, Any], headword: str, lists: tuple[str, ...]
+) -> tuple[tuple[str, str, str], ...]:
+    links = []
+    # The English edition also lists words under each sense.
+    for holder in (data, *data.get("senses", [])):
+        for name in lists:
+            relation, listed_first = _KAIKKI_LISTS[name]
+            for item in holder.get(name, []):
+                if word := _single_word(item.get("word", "")):
+                    pair = (
+                        (word, headword) if listed_first else (headword, word)
+                    )
+                    links.append((*pair, relation))
+    return tuple(links)
 
 
 def _kaikki_entry(
-    data: dict[str, Any], form_source: str | None
+    data: dict[str, Any], form_source: str | None, lists: tuple[str, ...]
 ) -> Iterator[Entry]:
     headword = _single_word(data["word"])
     if not headword or data.get("pos") in _KAIKKI_SKIPPED:
@@ -322,6 +356,7 @@ def _kaikki_entry(
         affix=affix,
         formation=formation,
         origin=origin,
+        links=_kaikki_links(data, headword, lists),
     )
     for form in data.get("forms", []):
         labels = form.get("tags", [])
@@ -532,7 +567,11 @@ _OTHER_SOURCES: dict[
 ] = {
     "kaikki_plwiktionary": (
         ("plwiktionary-pl.jsonl.gz",),
-        partial(_kaikki, form_source="declension"),
+        partial(
+            _kaikki,
+            form_source="declension",
+            lists=("related", "synonyms", "antonyms", "hypernyms", "hyponyms"),
+        ),
     ),
     "kaikki_enwiktionary": (("enwiktionary-pl.jsonl.gz",), _kaikki),
     "zabawa_english_loans": (("loans.tsv",), _zabawa),
