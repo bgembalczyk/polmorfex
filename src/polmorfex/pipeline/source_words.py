@@ -712,6 +712,7 @@ _SOURCE_READERS: dict[str, Extractor] = {
         lists=("english", "polonized", "polish_equivalent"),
     ),
     "kaikki_enwiktionary": _kaikki,
+    "kaikki_plwiktionary": _kaikki,
 }
 
 
