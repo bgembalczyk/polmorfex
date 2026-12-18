@@ -99,7 +99,13 @@ def _morphynet(lines: Iterable[str]) -> Iterator[Entry]:
     for line in lines:
         base, word, base_pos, word_pos, affix, affix_type = line.split("\t")
         yield Entry(base, base, base_pos)
-        yield Entry(word, word, word_pos, affix=f"{affix}:{affix_type}")
+        yield Entry(
+            word,
+            word,
+            word_pos,
+            affix=f"{affix}:{affix_type}",
+            links=((word, base, "derivation"),),
+        )
 
 
 def _metamorphosis(lines: Iterable[str]) -> Iterator[Entry]:

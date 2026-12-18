@@ -34,6 +34,7 @@ RELATION_COLUMNS = ("word", "other", "relation", "sources")
 # The sources whose relations are read so far.
 RELATION_SOURCES = frozenset(
     {
+        "morphynet",
         "sgjp",
         "polimorf",
         "nkjp1m",

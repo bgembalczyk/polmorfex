@@ -114,6 +114,7 @@ być	skład	family	kaikki_plwiktionary
 bętkowskich	bętkowska	inflection	polimorf,sgjp
 błagojewgradach	błagojewgrad	inflection	kaikki_plwiktionary
 całuśnico	całuśnica	inflection	polimorf
+celebrant	celebracja	derivation	morphynet
 celowaniom	celować	inflection	polimorf,sgjp
 cep	tępota	synonym	kaikki_enwiktionary
 chajdasom	chajdas	inflection	kaikki_enwiktionary,polimorf,sgjp
@@ -233,7 +234,7 @@ dusikuflem	dusikufel	inflection	kaikki_plwiktionary,polimorf,sgjp
 dwugarmondu	dwugarmond	inflection	kaikki_plwiktionary,polimorf,sgjp
 dwunastokątnych	dwunastokątny	inflection	kaikki_enwiktionary
 dwójniakami	dwójniak	inflection	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp
-dyfamacyjny	dyfamacja	derivation	kaikki_enwiktionary
+dyfamacyjny	dyfamacja	derivation	kaikki_enwiktionary,morphynet
 dyftongizowały	dyftongizować	inflection	polimorf,sgjp
 dyplomatyki	dyplomatyka	inflection	polimorf,sgjp
 dytfeldami	dytfeld	inflection	polimorf,sgjp
@@ -243,6 +244,7 @@ dziergałybyście	dziergać	inflection	kaikki_enwiktionary,polimorf,sgjp
 dzierzgonko	dzierzgonka	inflection	polimorf,sgjp
 dzierżyłem	dzierżyć	inflection	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp
 dziewiętnastoleci	dziewiętnastolecie	inflection	polimorf,sgjp
+dzióbać	dziób	derivation	morphynet
 dąbrovią	dąbrovia	inflection	nkjp1m,polimorf
 dążeniem	dążyć	inflection	polimorf,sgjp
 dłuciarzom	dłuciarz	inflection	polimorf,sgjp
@@ -283,7 +285,7 @@ flankierowaniom	flankierować	inflection	polimorf,sgjp
 fonsikowi	fonsik	inflection	polimorf,sgjp
 franiakami	franiak	inflection	polimorf,sgjp
 fraternizującego	fraternizować	inflection	polimorf,sgjp
-freudyzm	freud	derivation	kaikki_enwiktionary
+freudyzm	freud	derivation	kaikki_enwiktionary,morphynet
 frycowanie	frycować	inflection	polimorf,sgjp
 fryszowałbyś	fryszować	inflection	polimorf,sgjp
 funkcjonalizowałoby	funkcjonalizować	inflection	polimorf
@@ -449,7 +451,7 @@ kiełzno	wierzchowe	family	kaikki_plwiktionary
 kijowom	kijów	inflection	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp
 kiksem	kiks	inflection	kaikki_plwiktionary,polimorf,sgjp
 kilkakrotnego	kilkakrotny	inflection	kaikki_enwiktionary,kaikki_plwiktionary,nkjp1m,polimorf,sgjp
-kinematograficzny	kinematografia	derivation	kaikki_enwiktionary
+kinematograficzny	kinematografia	derivation	kaikki_enwiktionary,morphynet
 kinnory	kinnor	inflection	polimorf
 kipnąć	wykopyrtnąć	synonym	kaikki_enwiktionary
 kiryłą	kiryło	inflection	polimorf,sgjp
@@ -457,7 +459,7 @@ kisewami	kisewo	inflection	polimorf,sgjp
 klauzulę	klauzula	inflection	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,nkjp1m,polimorf,sgjp
 klerykat	seminarium	synonym	kaikki_plwiktionary
 klimogramami	klimogram	inflection	polimorf,sgjp
-knajactwo	knajak	derivation	kaikki_enwiktionary
+knajactwo	knajak	derivation	kaikki_enwiktionary,morphynet
 knajactwo	knajak	family	kaikki_plwiktionary
 kobylenie	kobylina	synonym	kaikki_enwiktionary
 kobylskiej	kobylska	inflection	polimorf,sgjp
@@ -490,7 +492,7 @@ kołchoźnik	kołchoźny	family	kaikki_enwiktionary,kaikki_plwiktionary
 kołderem	kołder	inflection	kaikki_enwiktionary,polimorf,sgjp
 kołysałobyś	kołysać	inflection	kaikki_enwiktionary,polimorf,sgjp
 koślińskich	koślińska	inflection	polimorf,sgjp
-kośnik	kosić	derivation	kaikki_enwiktionary
+kośnik	kosić	derivation	kaikki_enwiktionary,morphynet
 kośnym	kośna	inflection	polimorf,sgjp
 kramszczan	kramszczanin	inflection	polimorf,sgjp
 krasnosokowatościom	krasnosokowatość	inflection	polimorf,sgjp
@@ -498,13 +500,14 @@ krasnowieckiego	krasnowiecki	inflection	nkjp1m
 kraśniakach	kraśniak	inflection	polimorf,sgjp
 kraśniczynianinowi	kraśniczynianin	inflection	polimorf,sgjp
 kreaturkę	kreaturka	inflection	polimorf,sgjp
+krepinka	krepina	derivation	morphynet
 krerasz	krerać	inflection	polimorf,sgjp
 kretowałaby	kretować	inflection	polimorf,sgjp
 krewniaczkiem	krewniaczek	inflection	polimorf,sgjp
 krewniłybyście	krewnić	inflection	polimorf,sgjp
 krostach	krosty	inflection	kaikki_plwiktionary
 krosteczki	krosteczka	inflection	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp
-krtaniowy	krtań	derivation	kaikki_enwiktionary
+krtaniowy	krtań	derivation	kaikki_enwiktionary,morphynet
 krtaniowy	krtań	family	kaikki_plwiktionary
 kruszowickiej	kruszowicki	inflection	kaikki_plwiktionary
 kryśliłabyś	kryślić	inflection	polimorf,sgjp
@@ -591,7 +594,7 @@ mirowami	mirów	inflection	polimorf,sgjp
 mistycyzuje	mistycyzować	inflection	polimorf,sgjp
 miękczącej	miękczyć	inflection	polimorf,sgjp
 miłującego	miłować	inflection	polimorf,sgjp
-mniszek	mnich	derivation	kaikki_enwiktionary
+mniszek	mnich	derivation	kaikki_enwiktionary,morphynet
 modernizatorska	modernizatorski	inflection	polimorf,sgjp
 mokrszczanami	mokrszczanin	inflection	polimorf,sgjp
 mokrzeszu	mokrzesz	inflection	polimorf,sgjp
@@ -614,6 +617,7 @@ mylą	mylić	inflection	kaikki_enwiktionary,kaikki_plwiktionary,korba,nkjp1m,pol
 mączlikowatym	mączlikowaty	inflection	polimorf,sgjp
 mędlono	mędlić	inflection	polimorf,sgjp
 młodzik	zwierzę	hypernym	kaikki_plwiktionary
+młynarstwo	młynarz	derivation	morphynet
 młynarstwo	młynarz	family	kaikki_enwiktionary,kaikki_plwiktionary
 młynarzowań	młynarzować	inflection	polimorf,sgjp
 nabajdurzenia	nabajdurzyć	inflection	polimorf,sgjp
@@ -1121,7 +1125,7 @@ odzywającemu	odzywać	inflection	polimorf,sgjp
 odzłacałabym	odzłacać	inflection	polimorf,sgjp
 odśpiewywałabyś	odśpiewywać	inflection	kaikki_enwiktionary,polimorf,sgjp
 oficynowościami	oficynowość	inflection	polimorf,sgjp
-ogrodniczka	ogrodnik	derivation	kaikki_enwiktionary
+ogrodniczka	ogrodnik	derivation	kaikki_enwiktionary,morphynet
 ogrodniczka	ogrodnik	inflection	kaikki_enwiktionary
 ogrodowczykach	ogrodowczyk	inflection	kaikki_enwiktionary,polimorf,sgjp
 ogłazę	ogłaza	inflection	polimorf,sgjp
@@ -1157,7 +1161,7 @@ pachnęła	pachnąć	inflection	kaikki_enwiktionary,kaikki_plwiktionary,polimorf
 pacochy	pacocha	inflection	kaikki_enwiktionary,polimorf,sgjp
 palimbakcheje	palimbakchej	inflection	polimorf,sgjp
 pandemonia	pandemonium	inflection	kaikki_plwiktionary,polimorf,sgjp
-paniczowy	panicz	derivation	kaikki_enwiktionary
+paniczowy	panicz	derivation	kaikki_enwiktionary,morphynet
 panoramowanym	panoramować	inflection	polimorf,sgjp
 panzoocjach	panzoocja	inflection	polimorf
 paraliżowałom	paraliżować	inflection	kaikki_enwiktionary,polimorf,sgjp
@@ -1175,6 +1179,7 @@ pektoralnymi	pektoralny	inflection	kaikki_plwiktionary
 pendlowalibyście	pendlować	inflection	polimorf,sgjp
 perejesławów	perejesław	inflection	polimorf,sgjp
 perfekcjonistyczną	perfekcjonistyczny	inflection	polimorf,sgjp
+perfumować	perfuma	derivation	morphynet
 persjarz	persyjka	family	kaikki_plwiktionary
 peryspermowi	perysperm	inflection	polimorf,sgjp
 pestkówka	alkohol	hypernym	kaikki_plwiktionary
@@ -1254,6 +1259,7 @@ poodmykanego	poodmykać	inflection	polimorf,sgjp
 poogradzaniu	poogradzać	inflection	polimorf,sgjp
 popeliny	popelina	inflection	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp
 popielatce	popielatka	inflection	polimorf,sgjp
+popijarski	pijarski	derivation	morphynet
 popiwkowych	popiwkowy	inflection	polimorf,sgjp
 popodkreślałybyście	popodkreślać	inflection	polimorf,sgjp
 poprzedawalibyście	poprzedawać	inflection	polimorf,sgjp
@@ -1331,6 +1337,7 @@ prosekwowałybyście	prosekwować	inflection	polimorf,sgjp
 protezujemy	protezować	inflection	polimorf,sgjp
 prusofilską	prusofilski	inflection	polimorf,sgjp
 prustytu	prustyt	inflection	kaikki_plwiktionary,polimorf
+przecinanie	przecinać	derivation	morphynet
 przecinanie	przecinać	family	kaikki_plwiktionary
 przecinanie	przecinać	inflection	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp
 przeciwbakteryjna	przeciwbakteryjny	inflection	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp
@@ -1389,7 +1396,7 @@ przyjeżdżałoś	przyjeżdżać	inflection	kaikki_enwiktionary,kaikki_plwiktion
 przykręcenia	przykręcić	inflection	polimorf,sgjp
 przynitowało	przynitować	inflection	polimorf,sgjp
 przyosłabłej	przyosłabły	inflection	polimorf,sgjp
-przypiekać	przypiec	derivation	kaikki_enwiktionary
+przypiekać	przypiec	derivation	kaikki_enwiktionary,morphynet
 przypierdzielałby	przypierdzielać	inflection	polimorf,sgjp
 przyprasowywać	rozprasowywanie	family	kaikki_plwiktionary
 przyprzęgnięto	przyprzęgnąć	inflection	polimorf,sgjp
@@ -1452,6 +1459,7 @@ romanistyczną	romanistyczny	inflection	kaikki_plwiktionary,polimorf,sgjp
 romantyzowaniach	romantyzować	inflection	polimorf,sgjp
 ronkowskie	ronkowski	inflection	polimorf,sgjp
 rosiłoby	rosić	inflection	kaikki_enwiktionary,polimorf,sgjp
+rosolnik	rosół	derivation	morphynet
 rosolnik	rosół	family	kaikki_plwiktionary
 roszarniczej	roszarniczy	inflection	polimorf,sgjp
 rowkowemu	rowkowy	inflection	polimorf,sgjp
@@ -1544,6 +1552,7 @@ skałotocznością	skałotoczność	inflection	polimorf,sgjp
 skeczowościami	skeczowość	inflection	polimorf,sgjp
 skibniewskiej	skibniewska	inflection	polimorf,sgjp
 skiepków	skiepko	inflection	polimorf,sgjp
+sklnienie	sklnić	derivation	morphynet
 sklnienie	sklnić	family	kaikki_plwiktionary
 sklnienie	sklnić	inflection	kaikki_plwiktionary,polimorf,sgjp
 skonfiskowałaby	skonfiskować	inflection	kaikki_enwiktionary,polimorf,sgjp
@@ -1632,7 +1641,7 @@ tabenek	tabenka	inflection	polimorf,sgjp
 tak	wujostwo	inflection	kaikki_plwiktionary
 talerzowaty	talerzować	family	kaikki_plwiktionary
 tanio	taniusieńki	family	kaikki_plwiktionary
-taniość	tani	derivation	kaikki_enwiktionary
+taniość	tani	derivation	kaikki_enwiktionary,morphynet
 tarasowałom	tarasować	inflection	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp
 tarnobrzeskimi	tarnobrzeski	inflection	kaikki_plwiktionary,polimorf,sgjp
 tarnowów	tarnowo	inflection	polimorf,sgjp
@@ -1701,6 +1710,7 @@ ujaśnili	ujaśnić	inflection	polimorf,sgjp
 ujednoznacznieni	ujednoznacznić	inflection	kaikki_enwiktionary,polimorf,sgjp
 ukrzesajcie	ukrzesać	inflection	polimorf,sgjp
 ukrócaną	ukrócać	inflection	polimorf,sgjp
+układaneczka	układanka	derivation	morphynet
 układaneczka	układanka	family	kaikki_plwiktionary
 umocnieniem	umocnienie	inflection	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp
 umts-u	umts	inflection	polimorf,sgjp
@@ -1863,6 +1873,7 @@ wślizgnęliśmy	wślizgnąć	inflection	kaikki_enwiktionary,polimorf,sgjp
 zaaferowaliby	zaaferować	inflection	kaikki_plwiktionary,polimorf,sgjp
 zabujałam	zabujać	inflection	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp
 zadanego	zadany	inflection	kaikki_enwiktionary,polimorf,sgjp
+zadowalający	zadowalać	derivation	morphynet
 zadowalający	zadowalać	family	kaikki_plwiktionary
 zadowalający	zadowalać	inflection	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp
 zadumaniu	zadumanie	inflection	kaikki_enwiktionary
@@ -1958,11 +1969,12 @@ zremontowałyby	zremontować	inflection	polimorf,sgjp
 zrotowaniach	zrotować	inflection	polimorf,sgjp
 zrytmizowawszy	zrytmizować	inflection	polimorf,sgjp
 zrzewniłaś	zrzewnić	inflection	polimorf,sgjp
+zupny	zupa	derivation	morphynet
 zwadziłyście	zwadzić	inflection	polimorf,sgjp
 zwapnieniami	zwapnić	inflection	polimorf,sgjp
 zwekslowałyście	zwekslować	inflection	polimorf,sgjp
 zwijaczce	zwijaczka	inflection	polimorf,sgjp
-zwycięzca	zwyciężać	derivation	kaikki_enwiktionary
+zwycięzca	zwyciężać	derivation	kaikki_enwiktionary,morphynet
 zwycięzca	zwyciężać	family	kaikki_plwiktionary
 zwężeń	zwęzić	inflection	polimorf,sgjp
 zwłocznością	zwłoczność	inflection	polimorf,sgjp
@@ -1983,6 +1995,7 @@ złowróżbnymi	złowróżbny	inflection	kaikki_enwiktionary,kaikki_plwiktionary
 śladkiem	śladek	inflection	polimorf,sgjp
 śledzienniczo	śledziona	family	kaikki_enwiktionary
 śliży	śliż	inflection	polimorf
+śmietanowiec	śmietana	derivation	morphynet
 śnieżnopióra	śnieżnopióry	inflection	polimorf,sgjp
 śniłby	śnić	inflection	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp
 średniozaawansowanego	średniozaawansowany	inflection	kaikki_plwiktionary,polimorf,sgjp

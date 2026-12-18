@@ -1,10 +1,10 @@
 stage: 02_word_relations
 stats:
   words: 5639536
-  words_with_relation: 5571964
+  words_with_relation: 5572415
   per_relation:
     antonym: 17186
-    derivation: 70006
+    derivation: 99896
     family: 300627
     hypernym: 28660
     inflection: 5483325
@@ -15,6 +15,7 @@ stats:
     kaikki_enwiktionary: 1366606
     kaikki_plwiktionary: 1227097
     korba: 73188
+    morphynet: 58004
     nkjp1m: 96861
     polimorf: 5233758
     sgjp: 4838969
@@ -275,9 +276,9 @@ tables:
   sample_relations.tsv:
     path: sample_relations.tsv
     storage: git
-    rows: 2017
-    bytes: 113876
-    sha256: de0a5b63c765896df5eff375859c6ced844881a8aae82e8a42bcc7386031af30
+    rows: 2030
+    bytes: 114528
+    sha256: de49c8f5687ff6344025ffbb2baf2a803fe36621ebdaf5832cc69a49d898babc
     columns:
     - word
     - other
