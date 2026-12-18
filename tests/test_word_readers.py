@@ -2,16 +2,59 @@
 
 import gzip
 import json
+import shutil
 import zipfile
 from typing import TYPE_CHECKING
 
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from polmorfex.pipeline.normalized_words import normalize_words
+from polmorfex.pipeline.raw_sources import (
+    RawSourcesOptions,
+    export_raw_sources,
+)
+from polmorfex.pipeline.source_words import (
+    SourceWordsOptions,
+    export_source_words,
+)
 from polmorfex.readers import Entry, PolishWfnReader, get_reader
+from tests.test_base_lemmas_and_relations import _write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path
+
+    from polmorfex.readers.base import Reader
+
+
+def _assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:
+    expected = list(reader.read())
+    sources = tmp_path / "staged_sources"
+    directory = sources / "lexical" / reader.source_id
+    directory.mkdir(parents=True)
+    files = [path.name for path in reader.paths]
+    for path in reader.paths:
+        shutil.copyfile(path, directory / path.name)
+    password = tmp_path / "password.txt"
+    if password.exists():
+        shutil.copyfile(password, directory / password.name)
+    _write_manifest(directory, files, "git")
+    raw = tmp_path / "raw"
+    native = tmp_path / "native"
+    export_raw_sources(
+        RawSourcesOptions(sources_dir=sources, output_dir=raw, workers=1)
+    )
+    export_source_words(
+        SourceWordsOptions(sources_dir=sources, raw_dir=raw, output_dir=native)
+    )
+    actual = list(
+        normalize_words(
+            reader.source_id, native / reader.source_id / "words.tsv"
+        )
+    )
+    assert [entry for entry, _ in actual] == expected
+    assert all(int(row["source_row"]) > 0 for _, row in actual)
+    return expected
 
 
 def _read(source_id: str, tmp_path: Path, *contents: str) -> list[Entry]:
@@ -20,7 +63,7 @@ def _read(source_id: str, tmp_path: Path, *contents: str) -> list[Entry]:
     for name, content in zip(reader_cls.files, contents, strict=True):
         paths.append(tmp_path / name)
         paths[-1].write_text(content, encoding="utf-8")
-    return list(reader_cls(tuple(paths)).read())
+    return _assert_staged(reader_cls(tuple(paths)), tmp_path)
 
 
 def test_vulgarisms_are_marked(tmp_path: Path) -> None:
@@ -45,9 +88,23 @@ def test_ccpl_counts_a_shared_document_once(tmp_path: Path) -> None:
         with zipfile.ZipFile(path, "w") as archive:
             archive.writestr(f"{path.stem}/1.ann.xml", xml)
             archive.writestr(f"__MACOSX/{path.stem}/._1.ann.xml", "junk")
-    assert list(reader(paths).read()) == [
+    assert _assert_staged(reader(paths), tmp_path) == [
         Entry("leci", "lecie\u0107", "fin", token=True)
     ]
+
+
+def test_ccpl_empty_new_document_suppresses_old_copy(tmp_path: Path) -> None:
+    """Deduplicate empty documents from the newer release."""
+    reader = get_reader("ccpl")
+    paths = (tmp_path / "new.zip", tmp_path / "old.zip")
+    with zipfile.ZipFile(paths[0], "w") as archive:
+        archive.writestr("new/1.ann.xml", "<chunkList/>")
+    with zipfile.ZipFile(paths[1], "w") as archive:
+        archive.writestr(
+            "old/1.ann.xml",
+            "<chunkList><tok><orth>kot</orth></tok></chunkList>",
+        )
+    assert _assert_staged(reader(paths), tmp_path) == []
 
 
 def test_ccpl_keeps_the_words_of_a_broken_document(tmp_path: Path) -> None:
@@ -56,7 +113,9 @@ def test_ccpl_keeps_the_words_of_a_broken_document(tmp_path: Path) -> None:
     path = tmp_path / "a.zip"
     with zipfile.ZipFile(path, "w") as archive:
         archive.writestr("a/1.ann.xml", "<tok><orth>jest</orth><base>M/base>")
-    assert list(reader((path,)).read()) == [Entry("jest", token=True)]
+    assert _assert_staged(reader((path,)), tmp_path) == [
+        Entry("jest", token=True)
+    ]
 
 
 def test_kaikki_skips_what_is_not_a_word(tmp_path: Path) -> None:
@@ -81,7 +140,7 @@ def test_kaikki_skips_what_is_not_a_word(tmp_path: Path) -> None:
     with gzip.open(path, "wt", encoding="utf-8") as handle:
         handle.writelines(f"{json.dumps(entry)}\n" for entry in entries)
     reader = get_reader("kaikki_plwiktionary")
-    assert list(reader((path,)).read()) == [
+    assert _assert_staged(reader((path,)), tmp_path) == [
         Entry(
             "kot",
             "kot",
@@ -122,7 +181,7 @@ def test_english_kaikki_keeps_derivatives_apart(tmp_path: Path) -> None:
     with gzip.open(path, "wt", encoding="utf-8") as handle:
         handle.write(f"{json.dumps(entry)}\n")
     reader = get_reader("kaikki_enwiktionary")
-    assert list(reader((path,)).read()) == [
+    assert _assert_staged(reader((path,)), tmp_path) == [
         Entry(
             "słownik",
             "słownik",
@@ -152,7 +211,7 @@ def test_english_kaikki_links_derivatives_and_variants(
     with gzip.open(path, "wt", encoding="utf-8") as handle:
         handle.write(f"{json.dumps(entry)}\n")
     reader = get_reader("kaikki_enwiktionary")
-    assert list(reader((path,)).read()) == [
+    assert _assert_staged(reader((path,)), tmp_path) == [
         Entry(
             "kot",
             "kot",
@@ -175,7 +234,7 @@ def test_wfn_links_a_word_to_its_parent(tmp_path: Path) -> None:
             "polish-wfn-0.5/polish-wfn.tsv",
             "1\tsłowo\tsłowo\t\t\n2\tsłownik\tsłownik\t\t1\n",
         )
-    assert list(PolishWfnReader((path,)).read()) == [
+    assert _assert_staged(PolishWfnReader((path,)), tmp_path) == [
         Entry("słowo"),
         Entry("słownik", links=(("słownik", "słowo", "derivation"),)),
     ]
@@ -375,7 +434,9 @@ def test_ban_pl_reads_the_text_column(tmp_path: Path) -> None:
         archive.writestr("BAN-PL.csv", "id,Text,Class\n1,dwa s\u0142owa,1\n")
     (tmp_path / "password.txt").write_text("x\n", encoding="utf-8")
     reader = get_reader("ban_pl")
-    assert [entry.form for entry in reader((path,)).read()] == [
+    assert [
+        entry.form for entry in _assert_staged(reader((path,)), tmp_path)
+    ] == [
         "dwa",
         "s\u0142owa",
     ]
@@ -399,7 +460,7 @@ def test_youth_slang_reads_headwords_and_text(tmp_path: Path) -> None:
     row = {"słowo slangowe": "sus/ SUS", "tekst": "To sus", "źródło": "x"}
     pq.write_table(pa.Table.from_pylist([row]), path)
     reader = get_reader("polish_youth_slang_classification")
-    assert list(reader((path,)).read()) == [
+    assert _assert_staged(reader((path,)), tmp_path) == [
         Entry("sus", "sus", qualifiers="slang"),
         Entry("SUS", "SUS", qualifiers="slang"),
         Entry("To", token=True),
@@ -462,7 +523,7 @@ def test_plwordnet_reads_lemmas_qualifiers_and_relations(
     with gzip.open(path, "wt", encoding="utf-8") as handle:
         handle.write(xml)
     reader = get_reader("plwordnet")
-    entries = list(reader((path,)).read())
+    entries = _assert_staged(reader((path,)), tmp_path)
     words = [entry for entry in entries if entry.form]
     links = [link for entry in entries for link in entry.links]
     assert words == [

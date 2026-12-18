@@ -34,6 +34,7 @@ def test_raw_export_preserves_native_fields(tmp_path: Path) -> None:
         handle.write(
             "#<COPYRIGHT>\nCopyright line\n#</COPYRIGHT>\n"
             "Kota\tkot:1\tsubst\tnazwa_pospolita\tdaw.\n"
+            "kot\tkot\tsubst\n"
         )
     _write_manifest(lexical / "ojikm_slownik", ["entries.jsonl"], "git")
     entries = lexical / "ojikm_slownik" / "entries.jsonl"
@@ -54,6 +55,7 @@ def test_raw_export_preserves_native_fields(tmp_path: Path) -> None:
     row = _rows(morfeusz / "records.tsv")[0]
     assert row["lemma"] == "kot:1"
     assert row["name_category"] == "nazwa_pospolita"
+    assert _rows(morfeusz / "records.tsv")[1]["qualifier"] == ""
     assert [row["text"] for row in _rows(morfeusz / "comments.tsv")] == [
         "#<COPYRIGHT>",
         "Copyright line",

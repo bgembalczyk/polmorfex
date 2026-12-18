@@ -3,7 +3,6 @@
 import json
 import re
 import time
-from collections import defaultdict
 from contextlib import ExitStack
 from dataclasses import dataclass
 from functools import partial
@@ -20,19 +19,19 @@ from polmorfex.core.io import (
 )
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import (
-    DEFAULT_DOWNLOADS_DIR,
     DEFAULT_PARSED_SOURCES_DIR,
+    DEFAULT_SOURCE_WORDS_DIR,
     DEFAULT_SOURCES_DIR,
     PARSED_SOURCES_DIRNAME,
     SUMMARY_FILENAME,
 )
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids
+from polmorfex.pipeline.normalized_words import normalize_words
 from polmorfex.readers import (
     Entry,
     EntryReader,
     lines,
-    reader_inputs,
     split_byte_ranges,
 )
 
@@ -41,9 +40,11 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 _COLUMNS = (*Entry._fields, "sources")
+_PROVENANCE = ("source_file", "source_table", "source_row", "source_field")
 _ESCAPE = re.compile(r'[\x00-\x1f"\\]')
 _SAMPLE_MODULUS = 3000
 _FILENAME = "entries.tsv"
+_REQUIRES_REFRESH = frozenset({"ccpl", "plwordnet", "psychatog_mtg_slang"})
 
 
 @dataclass(frozen=True, slots=True)
@@ -51,7 +52,7 @@ class ParsedSourcesOptions:
     """Paths and concurrency for Stage 00c."""
 
     sources_dir: Path = DEFAULT_SOURCES_DIR
-    downloads_dir: Path = DEFAULT_DOWNLOADS_DIR
+    source_words_dir: Path = DEFAULT_SOURCE_WORDS_DIR
     output_dir: Path = DEFAULT_PARSED_SOURCES_DIR
     workers: int | None = None
     source_ids: frozenset[str] | None = None
@@ -99,7 +100,7 @@ def _encode(entry: Entry, source: str) -> tuple[str, ...]:
 
 def _decode(line: str) -> Entry:
     parts = line.split("\t")
-    if len(parts) != len(_COLUMNS):
+    if len(parts) not in {len(_COLUMNS), len(_COLUMNS) + len(_PROVENANCE)}:
         msg = "Malformed parsed source record"
         raise ValueError(msg)
     form, lemma, pos, names, qual, seg, affix = map(_unescape, parts[:7])
@@ -132,25 +133,27 @@ def _decode(line: str) -> Entry:
 def _export(
     output: Path,
     public: frozenset[str],
-    item: tuple[str, list[EntryReader]],
+    item: tuple[str, Path],
 ) -> tuple[str, dict[str, object]]:
-    source, readers = item
+    source, native_path = item
     path = output / source / _FILENAME
     with ExitStack() as stack:
         table = SampledTsvWriter(
             stack,
             (path, sample_path_of(path)),
-            _COLUMNS,
+            (*_COLUMNS, *_PROVENANCE),
             public_sources=0,
         )
-        for reader in readers:
-            for entry in reader():
-                values = _encode(entry, source)
-                table.write_public(
-                    values,
-                    list(values) if source in public else None,
-                    sampled=in_canary_sample(str(table.rows), _SAMPLE_MODULUS),
-                )
+        for entry, row in normalize_words(source, native_path):
+            values = (
+                *_encode(entry, source),
+                *(row[key] for key in _PROVENANCE),
+            )
+            table.write_public(
+                values,
+                list(values) if source in public else None,
+                sampled=in_canary_sample(str(table.rows), _SAMPLE_MODULUS),
+            )
     return source, table.summary(output)
 
 
@@ -162,17 +165,27 @@ def parse_sources(
     opts = options if options is not None else ParsedSourcesOptions()
     summary_path = prepare_output_dir(opts.output_dir)
     workers = worker_count(opts.workers)
-    grouped: defaultdict[str, list[EntryReader]] = defaultdict(list)
-    # Keep one ordered export per source, regardless of worker count.
-    for source, reader in reader_inputs(
-        opts.sources_dir, opts.downloads_dir, 1, opts.source_ids
-    ):
-        grouped[source].append(reader)
+    summary = yaml.safe_load(
+        (opts.source_words_dir / SUMMARY_FILENAME).read_text(encoding="utf-8")
+    )
+    available = summary["tables"]
+    selected = set(available) if opts.source_ids is None else opts.source_ids
+    if missing := selected - available.keys():
+        msg = f"Missing Stage 00b sources: {', '.join(sorted(missing))}"
+        raise ValueError(msg)
+    for source in sorted(selected & _REQUIRES_REFRESH):
+        if not available[source].get("normalization_version"):
+            msg = f"Rebuild Stage 00b for {source}: native schema is outdated"
+            raise ValueError(msg)
+    inputs = [
+        (source, opts.source_words_dir / available[source]["path"])
+        for source in sorted(selected)
+    ]
     public = public_source_ids(opts.sources_dir)
     tables = dict(
         parallel_map(
             partial(_export, opts.output_dir, public),
-            list(grouped.items()),
+            inputs,
             workers,
         )
     )
@@ -219,7 +232,7 @@ def parsed_word_inputs(
         path = directory / source / _FILENAME
         with path.open("rb") as handle:
             header = split_tsv_line(handle.readline().decode("utf-8"))
-            if header != list(_COLUMNS):
+            if header not in (list(_COLUMNS), [*_COLUMNS, *_PROVENANCE]):
                 msg = f"Unexpected columns in {path}"
                 raise ValueError(msg)
             offset = handle.tell()

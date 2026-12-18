@@ -37,6 +37,7 @@ from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids
 from polmorfex.pipeline.parsed_sources import _escape
 from polmorfex.readers import MTG_ENTRY, json_values
+from polmorfex.readers.lexical import WFN_MEMBER
 from polmorfex.sources import (
     compute_sha256,
     discover_manifests,
@@ -50,6 +51,7 @@ _SAMPLE_MODULUS = 3000
 _KORBA_RECORD_MODULUS = 20000
 _LEXICON_DEPTH = 2
 _LEXICON_RECORD_DEPTH = 3
+_MORFEUSZ_REQUIRED_COLUMNS = 2
 _MORFEUSZ_COLUMNS = ("form", "lemma", "tag", "name_category", "qualifier")
 _HEADERLESS = {
     "morphynet": (
@@ -168,7 +170,7 @@ def _tabular(
         if text.startswith("#<COPYRIGHT>"):
             in_copyright = True
         if tables.source in {"sgjp", "polimorf"} and (
-            in_copyright or text.startswith("#") or not text
+            in_copyright or text.startswith("#") or not text.strip()
         ):
             comments = tables.table("comments", ("line", "text"))
             tables.text(comments, (str(number), text))
@@ -176,6 +178,11 @@ def _tabular(
                 in_copyright = False
             continue
         cells = text.split("\t")
+        if (
+            tables.source in {"sgjp", "polimorf"}
+            and len(cells) >= _MORFEUSZ_REQUIRED_COLUMNS
+        ):
+            cells.extend([""] * (len(columns) - len(cells)))
         if len(cells) != len(columns):
             msg = (
                 f"Unexpected column count in {tables.directory}, line {number}"
@@ -233,7 +240,7 @@ def _export_json(tables: _Tables, path: Path) -> None:
                 tables.write(
                     paragraphs,
                     (
-                        str(record["id"]),
+                        str(record.get("id", "")),
                         str(number),
                         _escape(block),
                         _escape(text),
@@ -494,7 +501,7 @@ def _export_zip(tables: _Tables, path: Path) -> None:
                     continue
                 with archive.open(member) as raw:
                     handle = io.TextIOWrapper(raw, encoding="utf-8")
-                    if member.filename.endswith(".tsv"):
+                    if member.filename == WFN_MEMBER:
                         _tabular(
                             tables,
                             handle,
@@ -551,7 +558,7 @@ def _export_file(tables: _Tables, path: Path) -> None:
     elif path.name.endswith(".tab.gz"):
         with gzip.open(path, "rt", encoding="utf-8") as handle:
             _tabular(tables, handle, _HEADERLESS[tables.source])
-    elif path.suffix in {".tsv", ".useg"}:
+    elif path.suffix in {".tsv", ".useg", ".tab"}:
         with path.open(encoding="utf-8") as handle:
             _tabular(tables, handle, _HEADERLESS.get(tables.source))
     elif path.suffix == ".pdf":
@@ -571,6 +578,9 @@ def _export(
     if not directory.resolve().is_relative_to(source_dir.resolve()):
         msg = f"Raw export path escapes source directory: {item.declared_path}"
         raise ValueError(msg)
+    path = item.path
+    if not path.is_file() and path.name.endswith((".tab.gz", ".jsonl.gz")):
+        path = path.with_suffix("")
     with ExitStack() as stack:
         tables = _Tables(
             stack,
@@ -578,15 +588,15 @@ def _export(
             item.source,
             public=item.source in public,
         )
-        _export_file(tables, item.path)
+        _export_file(tables, path)
     return (
         item.source,
         item.declared_path,
         {name: table.summary(root) for name, table in tables.tables.items()},
         sum(table.rows for table in tables.tables.values()),
         {
-            "sha256": compute_sha256(item.path),
-            "bytes": item.path.stat().st_size,
+            "sha256": compute_sha256(path),
+            "bytes": path.stat().st_size,
             "declared_sha256": item.declared_sha256,
         },
     )

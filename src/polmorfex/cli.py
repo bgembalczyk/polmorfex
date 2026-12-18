@@ -91,7 +91,7 @@ def _cmd_parse_sources(args: argparse.Namespace) -> None:
     result = parse_sources(
         ParsedSourcesOptions(
             sources_dir=args.sources_dir,
-            downloads_dir=args.downloads_dir,
+            source_words_dir=args.source_words_dir,
             output_dir=args.output_dir,
             workers=args.workers,
         )
@@ -375,10 +375,11 @@ def _data_dirs_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _parallel_stage_parser(default_output: Path) -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
-        add_help=False, parents=[_data_dirs_parser()]
-    )
+def _parallel_stage_parser(
+    default_output: Path, *, with_downloads: bool = True
+) -> argparse.ArgumentParser:
+    parent = _data_dirs_parser() if with_downloads else _sources_dir_parser()
+    parser = argparse.ArgumentParser(add_help=False, parents=[parent])
     parser.add_argument(
         "--output-dir",
         type=Path,
@@ -470,11 +471,22 @@ def _add_lexicon_commands(add_parser: AddParser) -> None:
     parsed_cmd = add_parser(
         "normalize-sources",
         aliases=["stage00c", "parse-sources", "stage00", "stage0"],
-        help="Export normalized records separately for every source.",
-        parents=[_parallel_stage_parser(DEFAULT_PARSED_SOURCES_DIR)],
+        help="Normalize the native Stage 00b word tables.",
+        parents=[
+            _parallel_stage_parser(
+                DEFAULT_PARSED_SOURCES_DIR, with_downloads=False
+            )
+        ],
         epilog=_PATHS_NOTE,
     )
     parsed_cmd.set_defaults(handler=_cmd_parse_sources)
+    parsed_cmd.add_argument(
+        "--source-words-dir",
+        "--stage00b-dir",
+        type=Path,
+        default=DEFAULT_SOURCE_WORDS_DIR,
+        help="Directory containing native Stage 00b word tables.",
+    )
     words_cmd = add_parser(
         "words",
         aliases=["stage01"],

@@ -173,10 +173,10 @@ def kaikki_links(
     return tuple(links)
 
 
-def kaikki_entry(
+def kaikki_entries(
     data: dict[str, Any], form_source: str | None, lists: tuple[str, ...]
-) -> Iterator[Entry]:
-    """Convert one Kaikki JSON object into ``Entry`` records."""
+) -> Iterator[tuple[Entry, str]]:
+    """Convert a Kaikki object into entries with their native fields."""
     headword = single_word(data["word"])
     if not headword or data.get("pos") in KAIKKI_SKIPPED:
         return
@@ -190,15 +190,18 @@ def kaikki_entry(
     for sense in senses:
         tags += sense.get("tags", []) + sense.get("raw_tags", [])
     formation, affix, origin = etymology(data.get("etymology_templates", []))
-    yield Entry(
-        headword,
-        lemma,
-        pos,
-        qualifiers=qualifiers(tags),
-        affix=affix,
-        formation=formation,
-        origin=origin,
-        links=kaikki_links(data, headword, lists),
+    yield (
+        Entry(
+            headword,
+            lemma,
+            pos,
+            qualifiers=qualifiers(tags),
+            affix=affix,
+            formation=formation,
+            origin=origin,
+            links=kaikki_links(data, headword, lists),
+        ),
+        "word",
     )
     for form in data.get("forms", []):
         labels = form.get("tags", [])
@@ -209,16 +212,27 @@ def kaikki_entry(
         # outside its inflection tables.
         inflected = form.get("source", form_source) in KAIKKI_INFLECTION
         inflected |= bool({"comparative", "superlative"}.intersection(labels))
-        yield Entry(
-            word,
-            headword if inflected else "",
-            pos if inflected else "",
-            qualifiers=qualifiers(labels + form.get("raw_tags", [])),
+        yield (
+            Entry(
+                word,
+                headword if inflected else "",
+                pos if inflected else "",
+                qualifiers=qualifiers(labels + form.get("raw_tags", [])),
+            ),
+            "forms",
         )
     for name in KAIKKI_WORD_LISTS:
         for item in data.get(name, []):
             if word := single_word(item.get("word", "")):
-                yield Entry(word)
+                yield Entry(word), name
+
+
+def kaikki_entry(
+    data: dict[str, Any], form_source: str | None, lists: tuple[str, ...]
+) -> Iterator[Entry]:
+    """Convert one Kaikki JSON object into ``Entry`` records."""
+    for entry, _ in kaikki_entries(data, form_source, lists):
+        yield entry
 
 
 class KaikkiReader(Reader):
@@ -310,6 +324,13 @@ def plwn_links(
                 for second in unique[idx + 1 :]
             )
             yield Entry("", links=pairs)
+    yield from plwn_hypernym_links(synset_words, hypernyms)
+
+
+def plwn_hypernym_links(
+    synset_words: dict[str, list[str]], hypernyms: list[tuple[str, str]]
+) -> Iterator[Entry]:
+    """Resolve synset hypernyms to links between their words."""
     for source, target in hypernyms:
         if others := synset_words.get(target):
             pairs = tuple(
@@ -381,6 +402,33 @@ class PlWordNetReader(Reader):
 
 
 # ------------------------------------------- Loanwords, affixes & slang
+def loan_entries(value: str) -> Iterator[Entry]:
+    """Normalize variants of English lexical loans."""
+    for word in variants(value):
+        yield Entry(word, word, origin="en")
+
+
+def it_borrowing_entries(
+    polonized: str, equivalent: str
+) -> Iterator[tuple[Entry, str]]:
+    """Normalize loanwords and equivalents with their source fields."""
+    equivalents = list(variants(equivalent))
+    for word in variants(polonized):
+        links = tuple((word, other, "synonym") for other in equivalents)
+        yield Entry(word, word, origin="en", links=links), "polonized"
+    for word in equivalents:
+        yield Entry(word), "polish_equivalent"
+
+
+def wiktionary_affix_entries(
+    name: str, examples: str, kind: str
+) -> Iterator[Entry]:
+    """Normalize the examples attached to one affix."""
+    for word in examples.split(","):
+        if word != "-" and single_word(word):
+            yield Entry(single_word(word), affix=f"{name}:{kind}")
+
+
 class ZabawaEnglishLoansReader(Reader):
     """Reader for M. Zabawa's English lexical loans table."""
 
@@ -391,8 +439,7 @@ class ZabawaEnglishLoansReader(Reader):
     def read(self) -> Iterator[Entry]:
         """Yield English loanwords from ``loans.tsv``."""
         for row in cells(self.paths[0]):
-            for word in variants(row[0]):
-                yield Entry(word, word, origin="en")
+            yield from loan_entries(row[0])
 
 
 class ItEnglishBorrowingsReader(Reader):
@@ -405,15 +452,8 @@ class ItEnglishBorrowingsReader(Reader):
     def read(self) -> Iterator[Entry]:
         """Yield IT loanwords and Polish equivalents."""
         for _, polonized, equivalent in cells(self.paths[0]):
-            equivalents = list(variants(equivalent))
-            for word in variants(polonized):
-                links = tuple(
-                    (word, other, "synonym") for other in equivalents
-                )
-                yield Entry(word, word, origin="en", links=links)
-            # The Polish equivalents are words too, but not borrowings.
-            for word in equivalents:
-                yield Entry(word)
+            for entry, _ in it_borrowing_entries(polonized, equivalent):
+                yield entry
 
 
 class WiktionaryAffixReader(Reader):
@@ -429,12 +469,11 @@ class WiktionaryAffixReader(Reader):
         examples = header.index("examples")
         for line in rows:
             row_cells = split_tsv_line(line)
-            for word in row_cells[examples].split(","):
-                if word != "-" and single_word(word):
-                    yield Entry(
-                        single_word(word),
-                        affix=f"{row_cells[0]}:{self.affix_kind_name}",
-                    )
+            yield from wiktionary_affix_entries(
+                row_cells[0],
+                row_cells[examples],
+                self.affix_kind_name,
+            )
 
 
 class WiktionaryPrefixesReader(WiktionaryAffixReader):
@@ -488,6 +527,35 @@ def uw_links(
                     yield word, other, relation
 
 
+def uw_entries(entry: dict[str, Any]) -> Iterator[Entry]:
+    """Normalize an observatory headword and its lexical relations."""
+    word = single_word(entry["headword"])
+    if not word:
+        return
+    origins = {
+        UW_ORIGINS.get(tag["label"].removeprefix("Pochodzenie "), "")
+        for tag in entry["tags"]
+    }
+    yield Entry(
+        word,
+        word,
+        qualifiers="neol.",
+        origin=joined(origins),
+        links=tuple(uw_links(entry, word)),
+    )
+
+
+def dog_name_entries(
+    name: str, gloss: str, kind: str, affix: str
+) -> Iterator[Entry]:
+    """Normalize a dog breed name and its potential derivation."""
+    if word := single_word(name):
+        suffix = f"{affix.removeprefix('-')}:suffix" if affix else ""
+        base = single_word(gloss) if kind.startswith("sufiksacja") else ""
+        links = ((word, base, "derivation"),) if base else ()
+        yield Entry(word, word, qualifiers="slang", affix=suffix, links=links)
+
+
 class ObserwatoriumUwReader(Reader):
     """Reader for the UW Observatory of Polish Neologisms."""
 
@@ -498,20 +566,7 @@ class ObserwatoriumUwReader(Reader):
     def read(self) -> Iterator[Entry]:
         """Yield neologisms, origins and links from OJ UW JSONL."""
         for entry in json_values(self.paths[0]):
-            word = single_word(entry["headword"])
-            if not word:
-                continue
-            origins = {
-                UW_ORIGINS.get(tag["label"].removeprefix("Pochodzenie "), "")
-                for tag in entry["tags"]
-            }
-            yield Entry(
-                word,
-                word,
-                qualifiers="neol.",
-                origin=joined(origins),
-                links=tuple(uw_links(entry, word)),
-            )
+            yield from uw_entries(entry)
 
 
 class KlauzeDogNamesReader(Reader):
@@ -524,16 +579,7 @@ class KlauzeDogNamesReader(Reader):
     def read(self) -> Iterator[Entry]:
         """Yield dog breed slang names with suffix derivations."""
         for name, gloss, kind, affix in cells(self.paths[0]):
-            if word := single_word(name):
-                suffix = f"{affix.removeprefix('-')}:suffix" if affix else ""
-                # The gloss of a suffixed name is the word it came from.
-                base = (
-                    single_word(gloss) if kind.startswith("sufiksacja") else ""
-                )
-                links = ((word, base, "derivation"),) if base else ()
-                yield Entry(
-                    word, word, qualifiers="slang", affix=suffix, links=links
-                )
+            yield from dog_name_entries(name, gloss, kind, affix)
 
 
 class BanPlVulgarismsReader(Reader):
@@ -1105,27 +1151,27 @@ class TabReader(SourceInputReader):
         return parse_tab
 
     @staticmethod
+    def parse_entry(parts: list[str]) -> Entry:
+        """Normalize a single native Morfeusz data row."""
+        form, lemma, tag, names, quals = (
+            *(part.strip() for part in parts),
+            "",
+            "",
+            "",
+        )[:5]
+        return Entry(
+            form,
+            lemma.split(":", 1)[0],
+            tag,
+            "" if names == COMMON_NAME else names,
+            quals.replace(",", "|"),
+            inflection=((parts[1].split(":", 1)[0],), tab_meta(parts), tag),
+        )
+
+    @staticmethod
     def parse_entries(lines_iter: Iterable[str]) -> Iterator[Entry]:
         """Read entries from a Morfeusz tab dictionary."""
-        for parts in iter_tab_rows(lines_iter):
-            form, lemma, tag, names, quals = (
-                *(part.strip() for part in parts),
-                "",
-                "",
-                "",
-            )[:5]
-            yield Entry(
-                form,
-                lemma.split(":", 1)[0],
-                tag,
-                "" if names == COMMON_NAME else names,
-                quals.replace(",", "|"),
-                inflection=(
-                    (parts[1].split(":", 1)[0],),
-                    tab_meta(parts),
-                    tag,
-                ),
-            )
+        yield from map(TabReader.parse_entry, iter_tab_rows(lines_iter))
 
     @override
     def read(self) -> Iterator[Entry]:
@@ -1162,6 +1208,21 @@ class Nkjp1mReader(SourceInputReader):
         return parse_nkjp
 
     @staticmethod
+    def parse_entry(
+        form: str, lemma: str, tag: str, rich_tag: str | None
+    ) -> Entry:
+        """Normalize one token and its optional rich annotation."""
+        base = lemma.split(":", 1)[0]
+        meta = tag_pos_meta(rich_tag) if rich_tag is not None else 0
+        return Entry(
+            form,
+            base,
+            tag,
+            token=True,
+            inflection=((base,), meta, tag if rich_tag is None else rich_tag),
+        )
+
+    @staticmethod
     def parse_entries(lines_iter: Iterable[str]) -> Iterator[Entry]:
         """Read token entries from NKJP1M JSON lines."""
         for line in lines_iter:
@@ -1177,14 +1238,11 @@ class Nkjp1mReader(SourceInputReader):
                 rich_tags if rich_tags is not None else tags,
                 strict=True,
             ):
-                base = lemma.split(":", 1)[0]
-                meta = tag_pos_meta(rich_tag) if rich_tags is not None else 0
-                yield Entry(
+                yield Nkjp1mReader.parse_entry(
                     form,
-                    base,
+                    lemma,
                     tag,
-                    token=True,
-                    inflection=((base,), meta, rich_tag),
+                    rich_tag if rich_tags is not None else None,
                 )
 
     @override

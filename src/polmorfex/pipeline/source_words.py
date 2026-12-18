@@ -25,6 +25,8 @@ from polmorfex.core.paths import (
 )
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids
+from polmorfex.readers import READERS_BY_ID
+from polmorfex.readers.texts import wordpress_tokens
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterator, Sequence
@@ -126,7 +128,15 @@ class _RawSource:
         )
 
     def records(self, table: str) -> Iterator[_Record]:
-        for file, tables in self.files.items():
+        order = READERS_BY_ID[self.source].files
+        files = sorted(
+            self.files,
+            key=lambda file: (
+                order.index(file) if file in order else len(order)
+            ),
+        )
+        for file in files:
+            tables = self.files[file]
             if table not in tables:
                 continue
             path = self.root / tables[table]["path"]
@@ -229,6 +239,7 @@ def _native_words(
         json_cells = record.file.endswith(
             (".json", ".jsonl", ".jsonl.gz", ".parquet")
         )
+        emitted = False
         for field in fields:
             word = _value(record.cells.get(field, ""), json_cell=json_cells)
             words = re.split(r"[/,;]", word) if field in lists else [word]
@@ -237,6 +248,9 @@ def _native_words(
                 item = value.strip() if field in lists else value
                 if item and (field not in lists or item != "-"):
                     out.write(item, record, field, values)
+                    emitted = True
+        if not emitted:
+            out.write("", record, fields[0], values)
 
 
 def _token_words(
@@ -299,6 +313,77 @@ def _child_text(node: dict[str, Any]) -> str:
     return "".join(_text(child) for child in node.get("children", []))
 
 
+def _ccpl_nodes(
+    record: _Record, node: dict[str, Any], records: dict[str, _Record]
+) -> Iterator[tuple[_Record, dict[str, Any]]]:
+    if "record_path" in node:
+        child = records[node["record_path"]]
+        yield from _ccpl_nodes(
+            child, json.loads(child.cells["record"]), records
+        )
+    elif _tag(node) in {"tok", "ns"}:
+        yield record, node
+    else:
+        for child_node in node.get("children", []):
+            yield from _ccpl_nodes(record, child_node, records)
+
+
+def _ccpl_tokens(
+    document: _Record, records: dict[str, _Record], out: _WordTable
+) -> bool:
+    emitted = False
+    index = 0
+    preceding_ns = ""
+    previous = None
+    for record, child in _ccpl_nodes(
+        document, json.loads(document.cells["document"]), records
+    ):
+        if record != previous:
+            index = 0
+            preceding_ns = ""
+            previous = record
+        if _tag(child) == "ns":
+            preceding_ns = _json(child)
+            continue
+        index += 1
+        orth = _children(child, "orth")
+        word = _text(orth[0]) if orth else ""
+        out.write(
+            word,
+            record,
+            "tok.orth",
+            (
+                record.cells["member"],
+                record.cells.get("id", ""),
+                str(index),
+                preceding_ns,
+                _json(_children(child, "lex")),
+                _json(child),
+                "",
+            ),
+        )
+        preceding_ns = ""
+        emitted = True
+    return emitted
+
+
+def _ccpl_empty(document: _Record, out: _WordTable) -> None:
+    out.write(
+        "",
+        document,
+        "document",
+        (
+            document.cells["member"],
+            "",
+            "",
+            "",
+            "",
+            "",
+            document.cells["parse_error"],
+        ),
+    )
+
+
 def _ccpl(source: _RawSource, out: _WordTable) -> None:
     out.start(
         (
@@ -311,63 +396,44 @@ def _ccpl(source: _RawSource, out: _WordTable) -> None:
             "parse_error",
         )
     )
-    for record in source.records("records"):
-        sentence = json.loads(record.cells["record"])
-        index = 0
-        preceding_ns = ""
-        for child in sentence.get("children", []):
-            tag = _tag(child)
-            if tag == "ns":
-                preceding_ns = _json(child)
-            elif tag == "tok":
-                index += 1
-                orth = _children(child, "orth")
-                word = _text(orth[0]) if orth else ""
+    groups = groupby(
+        source.records("records"),
+        key=lambda row: (row.file, row.cells["member"]),
+    )
+    current = next(groups, None)
+    for document in source.records("documents"):
+        if document.cells["parse_error"]:
+            text = _unescape(document.cells["raw_xml"])
+            words = re.findall(r"<orth>([^<]*)</orth>", text)
+            if not words:
+                _ccpl_empty(document, out)
+            for index, orth in enumerate(words, start=1):
                 out.write(
-                    word,
-                    record,
-                    "tok.orth",
-                    (
-                        record.cells["member"],
-                        record.cells["id"],
-                        str(index),
-                        preceding_ns,
-                        _json(_children(child, "lex")),
-                        _json(child),
-                        "",
-                    ),
-                )
-                preceding_ns = ""
-    for record in source.records("documents"):
-        if not record.cells["parse_error"]:
-            continue
-        text = _unescape(record.cells["raw_xml"])
-        tokens = re.findall(r"<tok\b[^>]*>.*?</tok>", text, re.DOTALL)
-        if not tokens:
-            tokens = re.findall(r"<orth\b[^>]*>.*?</orth>", text, re.DOTALL)
-        for index, token in enumerate(tokens, start=1):
-            orth_match = re.search(
-                r"<orth\b[^>]*>(.*?)</orth>", token, re.DOTALL
-            )
-            if orth_match is not None:
-                out.write(
-                    html.unescape(orth_match.group(1)),
-                    record,
+                    html.unescape(orth),
+                    document,
                     "raw_xml.orth",
                     (
-                        record.cells["member"],
+                        document.cells["member"],
                         "",
                         str(index),
                         "",
-                        _json(
-                            re.findall(
-                                r"<lex\b[^>]*>.*?</lex>", token, re.DOTALL
-                            )
-                        ),
-                        _escape(token),
-                        record.cells["parse_error"],
+                        "[]",
+                        _escape(f"<orth>{orth}</orth>"),
+                        document.cells["parse_error"],
                     ),
                 )
+            continue
+        records = {}
+        if current is not None and current[0] == (
+            document.file,
+            document.cells["member"],
+        ):
+            records = {
+                record.cells["node_path"]: record for record in current[1]
+            }
+            current = next(groups, None)
+        if not _ccpl_tokens(document, records, out):
+            _ccpl_empty(document, out)
 
 
 def _kaikki(source: _RawSource, out: _WordTable) -> None:
@@ -535,7 +601,11 @@ def _korba(source: _RawSource, out: _WordTable) -> None:
 
 def _wordnet(source: _RawSource, out: _WordTable) -> None:
     synsets = {
-        row.cells["id"]: row.cells["record"]
+        row.cells["id"]: (
+            row.cells["record"],
+            row.cells["position"],
+            str(row.number),
+        )
         for row in source.records("synsets")
     }
     out.start(
@@ -548,6 +618,8 @@ def _wordnet(source: _RawSource, out: _WordTable) -> None:
             "synset_id",
             "sense",
             "synset",
+            "synset_position",
+            "synset_row",
             "entry",
         )
     )
@@ -573,7 +645,7 @@ def _wordnet(source: _RawSource, out: _WordTable) -> None:
                     _escape(attrs.get("id", "")),
                     _escape(synset_id),
                     _json(sense) if sense else "",
-                    synsets.get(synset_id, ""),
+                    *synsets.get(synset_id, ("", "", "")),
                     record.cells["record"],
                 ),
             )
@@ -584,7 +656,16 @@ def _wordnet(source: _RawSource, out: _WordTable) -> None:
                     written,
                     record,
                     "Form.writtenForm",
-                    (*prefix, "", "", _json(form), "", record.cells["record"]),
+                    (
+                        *prefix,
+                        "",
+                        "",
+                        _json(form),
+                        "",
+                        "",
+                        "",
+                        record.cells["record"],
+                    ),
                 )
 
 
@@ -642,6 +723,15 @@ def _psych(source: _RawSource, out: _WordTable) -> None:
     out.start(
         ("page_id", "paragraph", "strong", "token_index", "start", "end")
     )
+    for record in source.records("records"):
+        body = json.loads(record.cells["content"])["rendered"]
+        for index, entry in enumerate(wordpress_tokens(body), start=1):
+            out.write(
+                entry.form,
+                record,
+                "content.rendered",
+                (record.cells.get("id", ""), "", "", str(index), "", ""),
+            )
     for record in source.records("paragraphs"):
         prefix = (record.cells["page_id"], record.cells["paragraph"])
         for strong in json.loads(record.cells["strong"] or "[]"):
@@ -801,6 +891,7 @@ def export_source_words(
         table, count = _export_source(
             raw, opts.output_dir, public=source in public
         )
+        table["normalization_version"] = 1
         summary["tables"][source] = table
         summary["stats"]["per_source"][source] = count
         summary["stats"]["total_records"] = sum(

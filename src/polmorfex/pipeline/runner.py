@@ -108,7 +108,7 @@ _STAGE_DIRS = (
 _DEPENDENCIES = (
     (),
     (0,),
-    (),
+    (1,),
     (2,),
     (2, 3),
     (3,),
@@ -239,7 +239,7 @@ def _stage_tasks(
             parse_sources,
             ParsedSourcesOptions(
                 sources_dir=opts.sources_dir,
-                downloads_dir=opts.downloads_dir,
+                source_words_dir=stages / SOURCE_WORDS_DIRNAME,
                 output_dir=parsed_dir,
                 workers=opts.workers,
                 source_ids=opts.source_ids,

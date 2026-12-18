@@ -47,6 +47,12 @@ class OjikmKorpusReader(Reader):
             yield from tokens(unit["context"])
 
 
+def wordpress_tokens(body: str) -> Iterator[Entry]:
+    """Tokenize rendered WordPress HTML, preserving inline fragments."""
+    body = re.sub(r"</?(?:a|em|i|span|strong)\b[^>]*>", "", body)
+    yield from tokens(html.unescape(re.sub(r"<[^>]+>", " ", body)))
+
+
 class PsychatogMtgSlangReader(Reader):
     """Reader for the Psychatog.pl Magic: the Gathering slang page."""
 
@@ -57,10 +63,7 @@ class PsychatogMtgSlangReader(Reader):
     def read(self) -> Iterator[Entry]:
         """Yield tokens from rendered WordPress HTML."""
         for page in json_values(self.paths[0]):
-            body = page["content"]["rendered"]
-            # Inline tags may split a word; the rest separate words.
-            body = re.sub(r"</?(?:a|em|i|span|strong)\b[^>]*>", "", body)
-            yield from tokens(html.unescape(re.sub(r"<[^>]+>", " ", body)))
+            yield from wordpress_tokens(page["content"]["rendered"])
 
 
 class MtgSociolectWojcikReader(Reader):

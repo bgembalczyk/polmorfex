@@ -439,11 +439,12 @@ def test_run_pipeline_executes_all_steps_end_to_end(tmp_path: Path) -> None:
             downloads_dir=downloads_dir,
             stages_dir=stages_dir,
             workers=1,
-            from_stage="00c",
         )
     )
 
     assert tuple(result.stages) == (
+        "00a",
+        "00b",
         "00c",
         "01",
         "02",

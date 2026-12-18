@@ -78,8 +78,9 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   oryginalną pisownię, wielowyrazowe jednostki, powtórzenia i pola źródłowe.
   Kolumny `source_file`, `source_table`, `source_row`, `source_field`
   wskazują rekord i pole w 00a; numer wiersza danych zaczyna się od 1.
-  Pola zależne od źródła zachowują kodowanie danych 00a. Teksty mają
-  dodatkowo indeks i zakres znaków tokenu. Każde źródło można przeliczyć
+  Pusty wpis zachowuje metadane rekordu bez słowa. Pola zależne od źródła
+  zachowują kodowanie danych 00a. Teksty mają dodatkowo indeks i zakres
+  znaków tokenu. Każde źródło można przeliczyć
   osobno, np. `uv run polmorfex stage00b --source nkjp1m`.
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
   (`normalize-sources`, alias `stage00c`): osobny `entries.tsv` dla każdego źródła, z danymi
@@ -89,8 +90,12 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   nowej linii są zapisywane z użyciem znaków ucieczki JSON, a pola
   `links` i `inflection` zawierają dane JSON. Dla każdego źródła powstaje
   `sample_entries.tsv`, a wspólny `SUMMARY.yaml` podaje liczby rekordów.
-  Etapy 01 i 02 odczytują te eksporty. Obecna implementacja 00c korzysta
-  bezpośrednio z czytników źródeł. Docelowym wejściem jest etap 00b.
+  Etapy 01 i 02 odczytują te eksporty. 00c korzysta wyłącznie z tabel
+  `words.tsv` etapu 00b i manifestów licencji. Pola `source_file`,
+  `source_table`, `source_row`, `source_field` identyfikują pierwotny rekord
+  00a. Istniejące pliki 00c bez tych kolumn pozostają czytelne dla 01 i 02.
+  W starszych tabelach 00b dla CCPL, plWordNet i Psychatog brakuje informacji
+  wymaganych przez normalizację; trzeba je ponownie wygenerować.
 - **01 — lista słów (`data/stages/01_words/`)** (`words`, alias `stage01`):
   każdy unikatowy zapis (małymi literami) ze wszystkich źródeł z
   `data/sources/` (słowników i tekstów), z połączonymi metadanymi w
@@ -207,7 +212,7 @@ uv run polmorfex run --config pipeline.yaml --from-stage 00 --to-stage 04
 # lub pojedyncze kroki (aliasy `stage*` odpowiadają numerom etapów):
 uv run polmorfex raw-sources # samodzielny etap 00a
 uv run polmorfex source-words # samodzielny etap 00b
-uv run polmorfex normalize-sources
+uv run polmorfex normalize-sources # czyta Stage 00b
 uv run polmorfex words
 uv run polmorfex word-relations
 uv run polmorfex base-lemmas

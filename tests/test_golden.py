@@ -15,14 +15,20 @@ from polmorfex.pipeline import (
     InflectionalSegmentationOptions,
     MorphInventoryOptions,
     ParsedSourcesOptions,
+    RawSourcesOptions,
     WordRelationsOptions,
     build_morph_inventory,
     build_word_relations,
     collect_base_lemmas,
     detect_compounds,
+    export_raw_sources,
     parse_sources,
     segment_derivations,
     segment_inflections,
+)
+from polmorfex.pipeline.source_words import (
+    SourceWordsOptions,
+    export_source_words,
 )
 from polmorfex.pipeline.words import WordsOptions, collect_words
 from polmorfex.readers import base as reader_base
@@ -75,10 +81,29 @@ def test_stage_outputs_match_golden_hashes(
         _set_compression(downloads_dir, compressed=compressed)
     out = tmp_path / "out"
     parsed = tmp_path / "parsed"
+    raw = tmp_path / "raw"
+    native = tmp_path / "native"
+    export_raw_sources(
+        RawSourcesOptions(
+            sources_dir=sources_dir,
+            downloads_dir=downloads_dir,
+            output_dir=raw,
+            workers=workers,
+        )
+    )
+    export_source_words(
+        SourceWordsOptions(
+            sources_dir=sources_dir,
+            raw_dir=raw,
+            output_dir=native,
+        )
+    )
+    # Stage 00c must be able to work with unavailable source archives.
+    downloads_dir.rename(tmp_path / "hidden_downloads")
     parse_sources(
         ParsedSourcesOptions(
             sources_dir=sources_dir,
-            downloads_dir=downloads_dir,
+            source_words_dir=native,
             output_dir=parsed,
             workers=workers,
         )

@@ -165,7 +165,7 @@ powielonych obliczeń.
 
 ### P0 — poprawność, zależności i pochodzenie danych
 
-- [ ] **AUD-01 — Połączyć 00a → 00b → 00c.**
+- [x] **AUD-01 — Połączyć 00a → 00b → 00c.**
   [`raw_sources.py`](src/polmorfex/pipeline/raw_sources.py),
   [`source_words.py`](src/polmorfex/pipeline/source_words.py),
   [`parsed_sources.py`](src/polmorfex/pipeline/parsed_sources.py),
@@ -176,6 +176,18 @@ powielonych obliczeń.
   zachować potrzebne pola 00a. Pilotaż na SGJP i MorphyNet, następnie pozostałe
   źródła. Zaakceptować po zgodności z golden testami, przy braku odczytu
   archiwum przez 00c i sprawdzalnej zgodności rekordów ze źródłem.
+  **Wdrożenie 2026-12-18:** `normalized_words.py` obsługuje wszystkie 26
+  zarejestrowanych źródeł. 00c odczytuje native `words.tsv` z 00b i zachowuje
+  pochodzenie z 00a w czterech dodatkowych kolumnach. Runner wymaga 00b.
+  Testy porównują adaptery z dotychczasowymi czytnikami i golden hashami.
+  Dla pięciu źródeł z `pipeline.yaml` uzyskano identyczną projekcję
+  7 577 926 wcześniejszych rekordów 00c i 144 identyczne hashe tabel/próbek
+  01–04. Przebieg 00c–04 z istniejącego 00b (16 workerów, bez katalogu
+  pobrań) trwał 234,46 s; samo 00c 46,59 s. Wzrost czasu 00c wynika m.in.
+  z większego wejścia i zapisu pochodzenia; optymalizacja formatu pozostaje
+  zadaniem AUD-08. Starsze 00b CCPL, plWordNet i Psychatog wymagają ponownego
+  eksportu ze względu na dodatkowe metadane. Pozostałe źródła sprawdzono
+  na fixture, bez pobierania ich kompletnych archiwów.
 - [ ] **AUD-02 — Jednoznaczna identyfikacja i unieważnianie etapów.**
   [`runner.py`](src/polmorfex/pipeline/runner.py),
   [`core/io/`](src/polmorfex/core/io/__init__.py).
