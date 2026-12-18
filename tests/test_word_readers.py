@@ -136,6 +136,37 @@ def test_english_kaikki_keeps_derivatives_apart(tmp_path: Path) -> None:
     ]
 
 
+def test_english_kaikki_links_derivatives_and_variants(
+    tmp_path: Path,
+) -> None:
+    """Word lists of the entry and of its senses name relations."""
+    entry = {
+        "word": "kot",
+        "pos": "noun",
+        "senses": [
+            {"synonyms": [{"word": "kocur"}], "alt_of": [{"word": "kotek"}]}
+        ],
+        "derived": [{"word": "kotka"}],
+    }
+    path = tmp_path / "k.jsonl.gz"
+    with gzip.open(path, "wt", encoding="utf-8") as handle:
+        handle.write(f"{json.dumps(entry)}\n")
+    _, reader = _OTHER_SOURCES["kaikki_enwiktionary"]
+    assert list(reader((path,))) == [
+        Entry(
+            "kot",
+            "kot",
+            "N",
+            links=(
+                ("kotka", "kot", "derivation"),
+                ("kot", "kocur", "synonym"),
+                ("kot", "kotek", "variant"),
+            ),
+        ),
+        Entry("kotka"),
+    ]
+
+
 def test_loan_variants_are_words_of_their_own(tmp_path: Path) -> None:
     """Phrases, models and token counts are not words."""
     entries = _read(

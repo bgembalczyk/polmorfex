@@ -229,6 +229,7 @@ _KAIKKI_NOT_FORMS = frozenset(
     {"table-tags", "inflection-template", "class", "romanization"}
 )
 _KAIKKI_WORD_LISTS = ("derived", "related", "synonyms", "antonyms")
+_PL_LISTS = ("related", "synonyms", "antonyms", "hypernyms", "hyponyms")
 # Word lists naming a relation, and whether the listed word is the
 # first of the pair.
 _KAIKKI_LISTS = {
@@ -237,6 +238,8 @@ _KAIKKI_LISTS = {
     "antonyms": ("antonym", False),
     "hypernyms": ("hypernym", False),
     "hyponyms": ("hypernym", True),
+    "derived": ("derivation", True),
+    "alt_of": ("variant", False),
 }
 _KAIKKI_INFLECTION = frozenset({"declension", "conjugation", "inflection"})
 # Etymology templates naming the Polish base and formants of a word.
@@ -570,10 +573,13 @@ _OTHER_SOURCES: dict[
         partial(
             _kaikki,
             form_source="declension",
-            lists=("related", "synonyms", "antonyms", "hypernyms", "hyponyms"),
+            lists=_PL_LISTS,
         ),
     ),
-    "kaikki_enwiktionary": (("enwiktionary-pl.jsonl.gz",), _kaikki),
+    "kaikki_enwiktionary": (
+        ("enwiktionary-pl.jsonl.gz",),
+        partial(_kaikki, lists=(*_PL_LISTS, "derived", "alt_of")),
+    ),
     "zabawa_english_loans": (("loans.tsv",), _zabawa),
     "it_english_borrowings": (("borrowings.tsv",), _it_borrowings),
     "wiktionary_prefixes": (
