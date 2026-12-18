@@ -99,15 +99,20 @@ def _casing(token: str) -> str:
     return "title" if token.istitle() else "mixed"
 
 
+def _clean(value: str) -> str:
+    """Collapse line breaks and tabs, which would break the tables."""
+    return " ".join(value.split())
+
+
 def _record(
     entry: Entry, source_id: str, facts: Facts, counts: Counts
 ) -> None:
-    lemma = entry.lemma.strip()
+    lemma = _clean(entry.lemma)
     if lemma and is_word(lemma):
         facts[lemma.lower()].update(
             (("sources", source_id), ("lemma_in", source_id))
         )
-    token = entry.form.strip()
+    token = _clean(entry.form)
     # Agglutinates (``m``, ``śmy``) are pieces of words, not words.
     if not token or not is_word(token) or entry.pos.startswith("aglt"):
         return
@@ -126,7 +131,9 @@ def _record(
     ):
         if value:
             found.update(
-                (column, intern(item)) for item in value.split("|") if item
+                (column, intern(item))
+                for item in _clean(value).split("|")
+                if item
             )
     if entry.token:
         counts[word, source_id] += 1

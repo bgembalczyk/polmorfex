@@ -1,5 +1,7 @@
 """Tests for the readers of sources used only by the word list."""
 
+import gzip
+import json
 import zipfile
 from typing import TYPE_CHECKING
 
@@ -52,3 +54,33 @@ def test_ccpl_keeps_the_words_of_a_broken_document(tmp_path: Path) -> None:
     with zipfile.ZipFile(path, "w") as archive:
         archive.writestr("a/1.ann.xml", "<tok><orth>jest</orth><base>M/base>")
     assert list(reader((path,))) == [Entry("jest", token=True)]
+
+
+def test_kaikki_skips_what_is_not_a_word(tmp_path: Path) -> None:
+    """Table rows, multiword forms, affixes and foreign links drop."""
+    entries = [
+        {
+            "word": "kot",
+            "pos": "noun",
+            "senses": [{"tags": ["colloquial", "masculine"]}],
+            "forms": [
+                {"form": "kota", "source": "declension"},
+                {"form": "kotek", "tags": ["diminutive"], "source": None},
+                {"form": "no-table-tags", "tags": ["table-tags"]},
+                {"form": "bardziej kot"},
+            ],
+            "related": [{"word": "koci"}, {"word": "kot w butach"}],
+            "translations": [{"word": "cat"}],
+        },
+        {"word": "-ek", "pos": "suffix"},
+    ]
+    path = tmp_path / "k.jsonl.gz"
+    with gzip.open(path, "wt", encoding="utf-8") as handle:
+        handle.writelines(f"{json.dumps(entry)}\n" for entry in entries)
+    _, reader = _OTHER_SOURCES["kaikki_plwiktionary"]
+    assert list(reader((path,))) == [
+        Entry("kot", "kot", "N", qualifiers="pot."),
+        Entry("kota", "kot", "N"),
+        Entry("kotek", qualifiers="zdrobn."),
+        Entry("koci"),
+    ]

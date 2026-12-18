@@ -1,5 +1,6 @@
 """Readers yielding each source's words and what it says of them."""
 
+import gzip
 import html
 import io
 import json
@@ -7,7 +8,7 @@ import re
 import xml.etree.ElementTree as ET
 import zipfile
 from functools import partial
-from typing import TYPE_CHECKING, NamedTuple
+from typing import TYPE_CHECKING, Any, NamedTuple
 
 from polmorfex.core.readers import (
     SourceInput,
@@ -179,6 +180,110 @@ def _ccl_token(token: ET.Element) -> Entry:
     return Entry(token.findtext("orth", ""), lemma, tag, token=True)
 
 
+# Affixes and signs are not words.
+_KAIKKI_SKIPPED = frozenset(
+    {"suffix", "prefix", "interfix", "punct", "symbol", "character"}
+)
+_KAIKKI_POS = {
+    "noun": "N",
+    "name": "N",
+    "adj": "J",
+    "adv": "R",
+    "verb": "V",
+    "intj": "interj",
+    "prep": "prep",
+    "conj": "conj",
+    "num": "num",
+    "particle": "part",
+}
+# Wiktionary labels as the dictionary qualifiers of SGJP and PoliMorf.
+_KAIKKI_QUALIFIERS = {
+    "colloquial": "pot.",
+    "obsolete": "daw.",
+    "archaic": "daw.",
+    "dated": "przest.",
+    "vulgar": "wulg.",
+    "rare": "rzad.",
+    "dialectal": "gwar.",
+    "regional": "reg.",
+    "historical": "hist.",
+    "slang": "slang",
+    "diminutive": "zdrobn.",
+    "augmentative": "zgrub.",
+    "derogatory": "pejor.",
+    "pejorative": "pejor.",
+    "literary": "książk.",
+    "humorous": "żart.",
+    "offensive": "obraź.",
+    "neologism": "neol.",
+}
+# Rows of an inflection table that are not forms.
+_KAIKKI_NOT_FORMS = frozenset(
+    {"table-tags", "inflection-template", "class", "romanization"}
+)
+_KAIKKI_WORD_LISTS = ("derived", "related", "synonyms", "antonyms")
+
+
+def _single_word(text: str) -> str:
+    """Return ``text`` if it is one word, else nothing."""
+    word = text.strip()
+    return "" if " " in word else word
+
+
+def _qualifiers(tags: Iterable[str]) -> str:
+    """Join the known labels; Polish abbreviations stay as they are."""
+    found = {
+        _KAIKKI_QUALIFIERS.get(tag, tag if tag.endswith(".") else "")
+        for tag in tags
+    }
+    return "|".join(sorted(found - {""}))
+
+
+def _kaikki(paths: tuple[Path, ...]) -> Iterator[Entry]:
+    with gzip.open(paths[0], "rt", encoding="utf-8") as handle:
+        for line in handle:
+            yield from _kaikki_entry(json.loads(line))
+
+
+def _kaikki_entry(data: dict[str, Any]) -> Iterator[Entry]:
+    headword = _single_word(data["word"])
+    if not headword or data.get("pos") in _KAIKKI_SKIPPED:
+        return
+    pos = _KAIKKI_POS.get(data.get("pos", ""), "")
+    senses = data.get("senses", [])
+    lemma = headword
+    # An entry that only describes a form belongs to another lemma.
+    if senses and all(sense.get("form_of") for sense in senses):
+        lemma = _single_word(senses[0]["form_of"][0].get("word", ""))
+    tags = list(data.get("tags", [])) + list(data.get("raw_tags", []))
+    for sense in senses:
+        tags += sense.get("tags", []) + sense.get("raw_tags", [])
+    yield Entry(headword, lemma, pos, qualifiers=_qualifiers(tags))
+    for form in data.get("forms", []):
+        labels = form.get("tags", [])
+        word = _single_word(form.get("form", ""))
+        if not word or _KAIKKI_NOT_FORMS.intersection(labels):
+            continue
+        if "error-unrecognized-form" in labels:
+            continue
+        # The English edition also lists derivatives among the forms.
+        inflected = form.get("source", "declension") in {
+            "declension",
+            "conjugation",
+            "inflection",
+        }
+        yield Entry(
+            word,
+            headword if inflected else "",
+            pos if inflected else "",
+            qualifiers=_qualifiers(labels + form.get("raw_tags", [])),
+        )
+    for name in _KAIKKI_WORD_LISTS:
+        for item in data.get(name, []):
+            if word := _single_word(item.get("word", "")):
+                yield Entry(word)
+
+
 def _text_lines(path: Path) -> Iterator[str]:
     with path.open(encoding="utf-8") as handle:
         yield from handle
@@ -189,6 +294,7 @@ def _text_lines(path: Path) -> Iterator[str]:
 _OTHER_SOURCES: dict[
     str, tuple[tuple[str, ...], Callable[[tuple[Path, ...]], Iterator[Entry]]]
 ] = {
+    "kaikki_plwiktionary": (("plwiktionary-pl.jsonl.gz",), _kaikki),
     "ban_pl_vulgarisms": (("polish_vulgarisms.txt",), _vulgarisms),
     # The newer release first.
     "ccpl": (("CCPL_rev_2.zip", "ccpl-3.05.zip"), _ccpl),

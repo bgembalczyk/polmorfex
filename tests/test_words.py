@@ -1,9 +1,16 @@
 """Tests for Stage 01: the merged word list of all sources."""
 
 import zipfile
+from collections import Counter, defaultdict
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.words import WordsOptions, collect_words
+from polmorfex.core.word_readers import Entry
+from polmorfex.pipeline.words import (
+    Facts,
+    WordsOptions,
+    _record,
+    collect_words,
+)
 from tests.test_base_lemmas_and_relations import _create_fixture_sources
 
 if TYPE_CHECKING:
@@ -55,3 +62,10 @@ def test_words_merge_metadata_and_keep_closed_sources_local(
     for row in full.values():
         tags = row["pos"].split("|")
         assert not ("N" in tags and any(t.startswith("subst") for t in tags))
+
+
+def test_line_breaks_in_a_value_stay_in_one_cell() -> None:
+    """A tab or newline inside a source value must not split the row."""
+    facts: Facts = defaultdict(set)
+    _record(Entry("kot\n", qualifiers="a\tb"), "sgjp", facts, Counter())
+    assert ("qualifiers", "a b") in facts["kot"]
