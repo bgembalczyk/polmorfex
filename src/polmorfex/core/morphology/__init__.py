@@ -12,8 +12,6 @@ from polmorfex.core.morphology.constants import (
     RESERVED,
     TEMPLATE,
     ZERO_ENDING,
-    Pair,
-    Split,
 )
 from polmorfex.core.morphology.functions import (
     canonical_word,
@@ -28,9 +26,8 @@ from polmorfex.core.morphology.functions import (
     split_prefix,
     split_suffix,
 )
-from polmorfex.core.morphology.split_reason import (
-    SplitReason,
-)
+from polmorfex.core.morphology.split_reason import SplitReason
+from polmorfex.core.morphology.types import Pair, Split
 
 __all__ = [
     "ADVERB_SUFFIXES",

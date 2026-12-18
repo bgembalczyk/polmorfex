@@ -1,11 +1,6 @@
-"""Polish morphology constants and type aliases."""
+"""Polish morphology constants."""
 
 import re
-
-type Pair = tuple[str, str]
-# Cut positions in the word and in its base lemma. A position equal to
-# the length of the string means no cut there.
-type Split = tuple[int, int]
 
 POLISH_VOWELS = frozenset("aąeęioóuy")
 MORPH_SEPARATOR = "+"
