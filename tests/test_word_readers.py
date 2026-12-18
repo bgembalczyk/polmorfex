@@ -140,3 +140,18 @@ def test_loan_variants_are_words_of_their_own(tmp_path: Path) -> None:
         Entry(word, word, origin="en")
         for word in ("addon", "add-on", "auto-surf")
     ]
+
+
+def test_it_borrowings_skip_the_english_terms(tmp_path: Path) -> None:
+    """Only polonized spellings are marked as borrowed."""
+    entries = _read(
+        "it_english_borrowings",
+        tmp_path,
+        "english\tpolonized\tpolish_equivalent\n"
+        "background\tbegrand, bekgrand?\tt\u0142o/dalszy plan\n",
+    )
+    assert entries == [
+        Entry("begrand", "begrand", origin="en"),
+        Entry("bekgrand", "bekgrand", origin="en"),
+        Entry("t\u0142o"),
+    ]

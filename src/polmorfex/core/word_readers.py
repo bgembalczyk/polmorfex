@@ -362,6 +362,15 @@ def _zabawa(paths: tuple[Path, ...]) -> Iterator[Entry]:
             yield Entry(word, word, origin="en")
 
 
+def _it_borrowings(paths: tuple[Path, ...]) -> Iterator[Entry]:
+    for _, polonized, equivalent in _cells(paths[0]):
+        for word in _variants(polonized):
+            yield Entry(word, word, origin="en")
+        # The Polish equivalents are words too, but not borrowings.
+        for word in _variants(equivalent):
+            yield Entry(word)
+
+
 def _text_lines(path: Path) -> Iterator[str]:
     with path.open(encoding="utf-8") as handle:
         yield from handle
@@ -378,6 +387,7 @@ _OTHER_SOURCES: dict[
     ),
     "kaikki_enwiktionary": (("enwiktionary-pl.jsonl.gz",), _kaikki),
     "zabawa_english_loans": (("loans.tsv",), _zabawa),
+    "it_english_borrowings": (("borrowings.tsv",), _it_borrowings),
     "ban_pl_vulgarisms": (("polish_vulgarisms.txt",), _vulgarisms),
     # The newer release first.
     "ccpl": (("CCPL_rev_2.zip", "ccpl-3.05.zip"), _ccpl),
