@@ -724,6 +724,7 @@ _SOURCE_READERS: dict[str, Extractor] = {
     "plwordnet": _wordnet,
     "polimorf": partial(_native_words, fields=("form",)),
     "polish_wfn": _wfn,
+    "polish_youth_slang_classification": _youth,
 }
 
 

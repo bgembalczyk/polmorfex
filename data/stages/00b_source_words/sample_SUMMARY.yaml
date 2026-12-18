@@ -19,7 +19,8 @@ stats:
     plwordnet: 297734
     polimorf: 8505685
     polish_wfn: 262887
-  total_records: 20994363
+    polish_youth_slang_classification: 96065
+  total_records: 21090428
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -431,5 +432,28 @@ tables:
     - field_4
     - parent_id
     - parent_word
+    - dataset
+    - sources
+  polish_youth_slang_classification/sample_words.tsv:
+    path: polish_youth_slang_classification/sample_words.tsv
+    storage: git
+    rows: 0
+    bytes: 180
+    sha256: cf18b97dc2b7f8cb17b4145198678555ca6a393249bfd22169c2eaf743f2568f
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - token_index
+    - start
+    - end
+    - słowo slangowe
+    - znaczenie wyrazów slangowych
+    - źródło
+    - powiązana data
+    - tekst
+    - sentyment
     - dataset
     - sources
