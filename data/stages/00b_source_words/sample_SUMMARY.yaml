@@ -17,7 +17,8 @@ stats:
     ojikm_korpus: 35468
     ojikm_slownik: 514
     plwordnet: 297734
-  total_records: 12225791
+    polimorf: 8505685
+  total_records: 20731476
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -390,5 +391,24 @@ tables:
     - sense
     - synset
     - entry
+    - dataset
+    - sources
+  polimorf/sample_words.tsv:
+    path: polimorf/sample_words.tsv
+    storage: git
+    rows: 1382
+    bytes: 184333
+    sha256: fa087cb751e30d341386d0a535114b22ecbf04a38a09ec247708211cc6915028
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - form
+    - lemma
+    - tag
+    - name_category
+    - qualifier
     - dataset
     - sources

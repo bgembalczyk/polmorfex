@@ -722,6 +722,7 @@ _SOURCE_READERS: dict[str, Extractor] = {
     "ojikm_korpus": partial(_token_words, field="context", json_cells=True),
     "ojikm_slownik": partial(_native_words, fields=("headword",)),
     "plwordnet": _wordnet,
+    "polimorf": partial(_native_words, fields=("form",)),
 }
 
 

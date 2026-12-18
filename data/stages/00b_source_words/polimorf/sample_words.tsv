@@ -1,0 +1,1383 @@
+word	source_file	source_table	source_row	source_field	form	lemma	tag	name_category	qualifier	dataset	sources
+Abebie	polimorf-20261115.tab.gz	records	1010	form	Abebie	Abeba	subst:sg:dat.loc:f	człon_nazwy_geograficznej		polimorf	polimorf
+Ackermanowi	polimorf-20261115.tab.gz	records	9143	form	Ackermanowi	Ackerman	subst:sg:dat:m1	nazwisko		polimorf	polimorf
+addendzie	polimorf-20261115.tab.gz	records	11953	form	addendzie	addend	subst:sg:loc:m3	nazwa_pospolita	rzad.|term.	polimorf	polimorf
+adwerbalnościom	polimorf-20261115.tab.gz	records	17459	form	adwerbalnościom	adwerbalność	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+aerosolowanym	polimorf-20261115.tab.gz	records	19649	form	aerosolowanym	aerosolować	ppas:pl:dat:m1.m2.m3.f.n:imperf:aff			polimorf	polimorf
+aerosolujących	polimorf-20261115.tab.gz	records	19668	form	aerosolujących	aerosolować	pact:pl:acc:m1:imperf:aff			polimorf	polimorf
+ageizmowi	polimorf-20261115.tab.gz	records	24693	form	ageizmowi	ageizm	subst:sg:dat:m3	nazwa_pospolita		polimorf	polimorf
+akcedencji	polimorf-20261115.tab.gz	records	31891	form	akcedencji	akcedencja	subst:pl:gen:f	nazwa_pospolita	hom.	polimorf	polimorf
+akcelerografów	polimorf-20261115.tab.gz	records	32011	form	akcelerografów	akcelerograf	subst:pl:gen:m3	nazwa_pospolita		polimorf	polimorf
+akcyźnicy	polimorf-20261115.tab.gz	records	33208	form	akcyźnicy	akcyźnik	subst:pl:nom.voc:m1	nazwa_pospolita		polimorf	polimorf
+anateksisami	polimorf-20261115.tab.gz	records	71139	form	anateksisami	anateksis	subst:pl:inst:m3	nazwa_pospolita		polimorf	polimorf
+androgenezom	polimorf-20261115.tab.gz	records	73420	form	androgenezom	androgeneza	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+Anduła	polimorf-20261115.tab.gz	records	75483	form	Anduła	Anduła	subst:sg:nom:f	nazwisko		polimorf	polimorf
+Antananarywie	polimorf-20261115.tab.gz	records	86597	form	Antananarywie	Antananarywa	subst:sg:dat.loc:f	nazwa_geograficzna	zwykle_lp	polimorf	polimorf
+antypozytywistycznym	polimorf-20261115.tab.gz	records	100676	form	antypozytywistycznym	antypozytywistyczny	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
+aojdą	polimorf-20261115.tab.gz	records	104770	form	aojdą	aojda	subst:sg:inst:m1	nazwa_pospolita		polimorf	polimorf
+aplegierowaniom	polimorf-20261115.tab.gz	records	107960	form	aplegierowaniom	aplegierować	ger:pl:dat:n:imperf:aff			polimorf	polimorf
+aralskiego	polimorf-20261115.tab.gz	records	114880	form	aralskiego	aralski	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+arcylojalny	polimorf-20261115.tab.gz	records	119933	form	arcylojalny	arcylojalny	adj:sg:acc:m3:pos			polimorf	polimorf
+aseptycznej	polimorf-20261115.tab.gz	records	132358	form	aseptycznej	aseptyczny	adj:sg:loc:f:pos			polimorf	polimorf
+asymetrycznym	polimorf-20261115.tab.gz	records	137434	form	asymetrycznym	asymetryczny	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+atentującą	polimorf-20261115.tab.gz	records	140247	form	atentującą	atentować	pact:sg:acc.inst:f:imperf:aff		daw.	polimorf	polimorf
+augustyńską	polimorf-20261115.tab.gz	records	145275	form	augustyńską	augustyński	adj:sg:acc:f:pos			polimorf	polimorf
+autarcha	polimorf-20261115.tab.gz	records	147042	form	autarcha	autarcha	subst:sg:nom:m1	nazwa_pospolita		polimorf	polimorf
+autoutleniacz	polimorf-20261115.tab.gz	records	153189	form	autoutleniacz	autoutleniacz	subst:sg:nom.acc:m3	nazwa_pospolita	rzad.	polimorf	polimorf
+awuls	polimorf-20261115.tab.gz	records	155840	form	awuls	awuls	subst:sg:nom.acc:m3	nazwa_pospolita	daw.	polimorf	polimorf
+ażurowanych	polimorf-20261115.tab.gz	records	158191	form	ażurowanych	ażurować	ppas:pl:acc:m1:imperf:aff			polimorf	polimorf
+babiaczaninie	polimorf-20261115.tab.gz	records	159035	form	babiaczaninie	babiaczanin	subst:sg:voc:m1	nazwa_pospolita		polimorf	polimorf
+babiarska	polimorf-20261115.tab.gz	records	159144	form	babiarska	babiarski	adj:sg:nom.voc:f:pos			polimorf	polimorf
+babyfonów	polimorf-20261115.tab.gz	records	161976	form	babyfonów	babyfon	subst:pl:gen:m3	nazwa_pospolita		polimorf	polimorf
+Bachorskim	polimorf-20261115.tab.gz	records	163062	form	Bachorskim	Bachorski	subst:pl:dat:m1	nazwisko		polimorf	polimorf
+Bartoszkom	polimorf-20261115.tab.gz	records	202540	form	Bartoszkom	Bartoszko	subst:pl:dat:m1	nazwisko		polimorf	polimorf
+Belnach	polimorf-20261115.tab.gz	records	226013	form	Belnach	Belno	subst:pl:loc:n:ncol	nazwa_geograficzna		polimorf	polimorf
+bełtającą	polimorf-20261115.tab.gz	records	227842	form	bełtającą	bełtać	pact:sg:acc.inst:f:imperf:aff			polimorf	polimorf
+bełzianki	polimorf-20261115.tab.gz	records	228231	form	bełzianki	bełzianka	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+bezczestnym	polimorf-20261115.tab.gz	records	241388	form	bezczestnym	bezczestny	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+bezelektrodowego	polimorf-20261115.tab.gz	records	243007	form	bezelektrodowego	bezelektrodowy	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+bezgrzebieniowcom	polimorf-20261115.tab.gz	records	243719	form	bezgrzebieniowcom	bezgrzebieniowiec	subst:pl:dat:m2	nazwa_pospolita	zool.	polimorf	polimorf
+bezodpływowości	polimorf-20261115.tab.gz	records	248386	form	bezodpływowości	bezodpływowość	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
+bezowocowi	polimorf-20261115.tab.gz	records	249253	form	bezowocowi	bezowocowy	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+bezprzykładne	polimorf-20261115.tab.gz	records	252537	form	bezprzykładne	bezprzykładny	adj:sg:nom.voc:n:pos			polimorf	polimorf
+bezpyłowości	polimorf-20261115.tab.gz	records	252713	form	bezpyłowości	bezpyłowość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+bębenkowca	polimorf-20261115.tab.gz	records	260299	form	bębenkowca	bębenkowiec	subst:sg:gen:m3	nazwa_pospolita		polimorf	polimorf
+biadolenia	polimorf-20261115.tab.gz	records	262914	form	biadolenia	biadolić	ger:pl:nom.acc:n:imperf:aff			polimorf	polimorf
+bilateralności	polimorf-20261115.tab.gz	records	286247	form	bilateralności	bilateralność	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+biszkekańskie	polimorf-20261115.tab.gz	records	298429	form	biszkekańskie	biszkekański	adj:sg:acc:n:pos			polimorf	polimorf
+biurowcach	polimorf-20261115.tab.gz	records	300434	form	biurowcach	biurowiec	subst:pl:loc:m2	nazwa_pospolita	pot.	polimorf	polimorf
+bladzi	polimorf-20261115.tab.gz	records	304213	form	bladzi	bladź	subst:pl:gen:f	nazwa_pospolita	wulg.	polimorf	polimorf
+Blanchardami	polimorf-20261115.tab.gz	records	304847	form	Blanchardami	Blanchard	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+Błahutowie	polimorf-20261115.tab.gz	records	314356	form	Błahutowie	Błahut	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+Bolszewii	polimorf-20261115.tab.gz	records	340421	form	Bolszewii	Bolszewia	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+brałoby	polimorf-20261115.tab.gz	records	360532	form	brałoby	brać	cond:sg:n:ter:imperf			polimorf	polimorf
+Braniecką	polimorf-20261115.tab.gz	records	364078	form	Braniecką	Braniecka	subst:sg:inst:f	nazwisko		polimorf	polimorf
+brechtało	polimorf-20261115.tab.gz	records	369123	form	brechtało	brechtać	praet:sg:n:imperf			polimorf	polimorf
+Brejdakowi	polimorf-20261115.tab.gz	records	369597	form	Brejdakowi	Brejdak	subst:sg:dat:m1	nazwisko		polimorf	polimorf
+brewerianta	polimorf-20261115.tab.gz	records	371220	form	brewerianta	breweriant	subst:sg:gen.acc:m1	nazwa_pospolita		polimorf	polimorf
+brzeski	polimorf-20261115.tab.gz	records	393386	form	brzeski	brzeski	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+budulcowego	polimorf-20261115.tab.gz	records	405934	form	budulcowego	budulcowy	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+niebudżetującą	polimorf-20261115.tab.gz	records	408145	form	niebudżetującą	budżetować	pact:sg:acc.inst:f:imperf:neg			polimorf	polimorf
+bujankom	polimorf-20261115.tab.gz	records	410134	form	bujankom	bujanka	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+Burlagą	polimorf-20261115.tab.gz	records	423986	form	Burlagą	Burlaga	subst:sg:inst:m1	nazwisko		polimorf	polimorf
+burtowanych	polimorf-20261115.tab.gz	records	426709	form	burtowanych	burtować	ppas:pl:gen.loc:m1.m2.m3.f.n:imperf:aff		żegl.	polimorf	polimorf
+burzeniami	polimorf-20261115.tab.gz	records	427492	form	burzeniami	burzeć	ger:pl:inst:n:imperf:aff			polimorf	polimorf
+bylicowościach	polimorf-20261115.tab.gz	records	435420	form	bylicowościach	bylicowość	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+bytońskie	polimorf-20261115.tab.gz	records	438037	form	bytońskie	bytoński	adj:sg:acc:n:pos			polimorf	polimorf
+Bzurami	polimorf-20261115.tab.gz	records	440125	form	Bzurami	Bzura	subst:pl:inst:f	nazwa_geograficzna		polimorf	polimorf
+całkowania	polimorf-20261115.tab.gz	records	442939	form	całkowania	całkować	ger:pl:nom.acc:n:imperf:aff			polimorf	polimorf
+celniejsze	polimorf-20261115.tab.gz	records	454972	form	celniejsze	celny	adj:sg:acc:n:com			polimorf	polimorf
+Cezariusza	polimorf-20261115.tab.gz	records	465878	form	Cezariusza	Cezariusz	subst:sg:gen.acc:m1	imię		polimorf	polimorf
+charłaki	polimorf-20261115.tab.gz	records	476028	form	charłaki	charłak	depr:pl:nom.acc.voc:m2	nazwa_pospolita		polimorf	polimorf
+chatowania	polimorf-20261115.tab.gz	records	477675	form	chatowania	chatować	ger:pl:nom.acc:n:imperf:aff			polimorf	polimorf
+chmielujesz	polimorf-20261115.tab.gz	records	498344	form	chmielujesz	chmielować	fin:sg:sec:imperf			polimorf	polimorf
+choczewianach	polimorf-20261115.tab.gz	records	501422	form	choczewianach	choczewianin	subst:pl:loc:m1	nazwa_pospolita		polimorf	polimorf
+chodnikowy	polimorf-20261115.tab.gz	records	502543	form	chodnikowy	chodnikowy	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+Chojki	polimorf-20261115.tab.gz	records	504378	form	Chojki	Chojka	subst:sg:gen:f	nazwisko		polimorf	polimorf
+Chołdzyńską	polimorf-20261115.tab.gz	records	506596	form	Chołdzyńską	Chołdzyńska	subst:sg:inst:f	nazwisko		polimorf	polimorf
+Chomontowi	polimorf-20261115.tab.gz	records	507812	form	Chomontowi	Chomont	subst:sg:dat:m1	nazwisko		polimorf	polimorf
+chrapotała	polimorf-20261115.tab.gz	records	514104	form	chrapotała	chrapotać	praet:sg:f:imperf		rzad.	polimorf	polimorf
+chromoląca	polimorf-20261115.tab.gz	records	516574	form	chromoląca	chromolić	pact:sg:nom.voc:f:imperf:aff		pot.	polimorf	polimorf
+chrupotałbyś	polimorf-20261115.tab.gz	records	520897	form	chrupotałbyś	chrupotać	cond:sg:m1.m2.m3:sec:imperf			polimorf	polimorf
+Chrystus	polimorf-20261115.tab.gz	records	523277	form	Chrystus	Chrystus	subst:sg:nom:m1	przydomek		polimorf	polimorf
+Ciebieniach	polimorf-20261115.tab.gz	records	544941	form	Ciebieniach	Ciebień	subst:pl:loc:m1	nazwisko		polimorf	polimorf
+Ciechanowie	polimorf-20261115.tab.gz	records	545251	form	Ciechanowie	Ciechan	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+Ciulkinach	polimorf-20261115.tab.gz	records	568804	form	Ciulkinach	Ciulkin	subst:pl:loc:m1	nazwisko		polimorf	polimorf
+cochnijmy	polimorf-20261115.tab.gz	records	573584	form	cochnijmy	cochnąć	impt:pl:pri:perf		gwar.	polimorf	polimorf
+cofałbyś	polimorf-20261115.tab.gz	records	573984	form	cofałbyś	cofać	cond:sg:m1.m2.m3:sec:imperf			polimorf	polimorf
+cromalinowym	polimorf-20261115.tab.gz	records	578213	form	cromalinowym	cromalinowy	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+cynamonowcu	polimorf-20261115.tab.gz	records	593199	form	cynamonowcu	cynamonowiec	subst:sg:loc:m3	nazwa_pospolita		polimorf	polimorf
+czarnodąbrówczanko	polimorf-20261115.tab.gz	records	608022	form	czarnodąbrówczanko	czarnodąbrówczanka	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
+czartu	polimorf-20261115.tab.gz	records	611062	form	czartu	czart	subst:sg:dat:m2	nazwa_pospolita		polimorf	polimorf
+czeczeńskość	polimorf-20261115.tab.gz	records	615143	form	czeczeńskość	czeczeńskość	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+czerniewickość	polimorf-20261115.tab.gz	records	621908	form	czerniewickość	czerniewickość	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+czerwliwym	polimorf-20261115.tab.gz	records	624880	form	czerwliwym	czerwliwy	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+czochrałoby	polimorf-20261115.tab.gz	records	631925	form	czochrałoby	czochrać	cond:sg:n:ter:imperf			polimorf	polimorf
+czterdziestopięcioipółletniej	polimorf-20261115.tab.gz	records	634750	form	czterdziestopięcioipółletniej	czterdziestopięcioipółletni	adj:sg:gen:f:pos			polimorf	polimorf
+czterosłupkowościach	polimorf-20261115.tab.gz	records	638342	form	czterosłupkowościach	czterosłupkowość	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+Czupkiewiczem	polimorf-20261115.tab.gz	records	642527	form	Czupkiewiczem	Czupkiewicz	subst:sg:inst:m1	nazwisko		polimorf	polimorf
+czuszyknęły	polimorf-20261115.tab.gz	records	643265	form	czuszyknęły	czuszyknąć	praet:pl:m2.m3.f.n:perf		łow.	polimorf	polimorf
+Czyrkami	polimorf-20261115.tab.gz	records	647303	form	Czyrkami	Czyrka	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+ćwiartkowość	polimorf-20261115.tab.gz	records	651664	form	ćwiartkowość	ćwiartkowość	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+Ćwiertniach	polimorf-20261115.tab.gz	records	653789	form	Ćwiertniach	Ćwiertnia	subst:pl:loc:f	nazwisko		polimorf	polimorf
+Darmetkowie	polimorf-20261115.tab.gz	records	666267	form	Darmetkowie	Darmetko	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+dążnościom	polimorf-20261115.tab.gz	records	672966	form	dążnościom	dążność	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+niedebrandowane	polimorf-20261115.tab.gz	records	675195	form	niedebrandowane	debrandować	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:neg		handl.	polimorf	polimorf
+dedukującego	polimorf-20261115.tab.gz	records	678127	form	dedukującego	dedukować	pact:sg:gen:m1.m2.m3.n:imperf:aff			polimorf	polimorf
+deferencyjnych	polimorf-20261115.tab.gz	records	680075	form	deferencyjnych	deferencyjny	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+dehydrocholesterolu	polimorf-20261115.tab.gz	records	684626	form	dehydrocholesterolu	dehydrocholesterol	subst:sg:loc:m3	nazwa_pospolita		polimorf	polimorf
+dekortykujesz	polimorf-20261115.tab.gz	records	691878	form	dekortykujesz	dekortykować	fin:sg:sec:imperf		techn.	polimorf	polimorf
+dekstrynowy	polimorf-20261115.tab.gz	records	692542	form	dekstrynowy	dekstrynowy	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+dekurażował	polimorf-20261115.tab.gz	records	692609	form	dekurażował	dekurażować	praet:sg:m1.m2.m3:ter:imperf		daw.	polimorf	polimorf
+depeszowałom	polimorf-20261115.tab.gz	records	708013	form	depeszowałom	depeszować	praet:sg:n:pri:imperf			polimorf	polimorf
+deportował	polimorf-20261115.tab.gz	records	709466	form	deportował	deportować	praet:sg:m1.m2.m3:imperf.perf			polimorf	polimorf
+destabilizowanego	polimorf-20261115.tab.gz	records	719072	form	destabilizowanego	destabilizować	ppas:sg:acc:m1.m2:imperf:aff			polimorf	polimorf
+Dębogórze	polimorf-20261115.tab.gz	records	731389	form	Dębogórze	Dębogóra	subst:sg:dat.loc:f	nazwa_geograficzna		polimorf	polimorf
+dinarze	polimorf-20261115.tab.gz	records	739754	form	dinarze	dinar	subst:sg:loc:m2	nazwa_pospolita	monet.	polimorf	polimorf
+dioskurach	polimorf-20261115.tab.gz	records	740603	form	dioskurach	dioskurowie	subst:pl:loc:m1:pt	nazwa_pospolita		polimorf	polimorf
+dławiliśmy	polimorf-20261115.tab.gz	records	742440	form	dławiliśmy	dławić	praet:pl:m1:pri:imperf			polimorf	polimorf
+Dmitrowicz	polimorf-20261115.tab.gz	records	748323	form	Dmitrowicz	Dmitrowicz	subst:sg:nom:m1	nazwisko		polimorf	polimorf
+dniówkujmy	polimorf-20261115.tab.gz	records	749734	form	dniówkujmy	dniówkować	impt:pl:pri:imperf			polimorf	polimorf
+docelówką	polimorf-20261115.tab.gz	records	759961	form	docelówką	docelówka	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+niedocieplających	polimorf-20261115.tab.gz	records	762559	form	niedocieplających	docieplać	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
+doczepi	polimorf-20261115.tab.gz	records	764279	form	doczepi	doczepić	fin:sg:ter:perf			polimorf	polimorf
+dofasoliły	polimorf-20261115.tab.gz	records	767920	form	dofasoliły	dofasolić	praet:pl:m2.m3.f.n:ter:perf			polimorf	polimorf
+dogmatyzowałabyś	polimorf-20261115.tab.gz	records	771440	form	dogmatyzowałabyś	dogmatyzować	cond:sg:f:sec:imperf			polimorf	polimorf
+dokradajmy	polimorf-20261115.tab.gz	records	782298	form	dokradajmy	dokradać	impt:pl:pri:imperf			polimorf	polimorf
+dolepień	polimorf-20261115.tab.gz	records	789447	form	dolepień	dolepić	ger:pl:gen:n:perf:aff			polimorf	polimorf
+Domanowskimi	polimorf-20261115.tab.gz	records	797328	form	Domanowskimi	Domanowska	subst:pl:inst:f	nazwisko		polimorf	polimorf
+domierzanego	polimorf-20261115.tab.gz	records	800655	form	domierzanego	domierzać	ppas:sg:acc:m1.m2:imperf:aff			polimorf	polimorf
+domordowywała	polimorf-20261115.tab.gz	records	804809	form	domordowywała	domordowywać	praet:sg:f:ter:imperf			polimorf	polimorf
+niedonajęciom	polimorf-20261115.tab.gz	records	807537	form	niedonajęciom	donająć	ger:pl:dat:n:perf:neg			polimorf	polimorf
+Doraku	polimorf-20261115.tab.gz	records	825285	form	Doraku	Dorak	subst:sg:voc:m1	nazwisko		polimorf	polimorf
+dorozumiewaliście	polimorf-20261115.tab.gz	records	828502	form	dorozumiewaliście	dorozumiewać	praet:pl:m1:sec:imperf			polimorf	polimorf
+dosięgnięci	polimorf-20261115.tab.gz	records	834513	form	dosięgnięci	dosięgnąć	ppas:pl:nom.voc:m1:perf:aff			polimorf	polimorf
+dośrodkowałbyś	polimorf-20261115.tab.gz	records	848551	form	dośrodkowałbyś	dośrodkować	cond:sg:m1.m2.m3:sec:perf			polimorf	polimorf
+doświadczać	polimorf-20261115.tab.gz	records	849035	form	doświadczać	doświadczać	inf:imperf			polimorf	polimorf
+dotknięto	polimorf-20261115.tab.gz	records	851948	form	dotknięto	dotknąć	imps:perf			polimorf	polimorf
+dotopiliby	polimorf-20261115.tab.gz	records	853206	form	dotopiliby	dotopić	cond:pl:m1:ter:perf			polimorf	polimorf
+dowiercałom	polimorf-20261115.tab.gz	records	860001	form	dowiercałom	dowiercać	praet:sg:n:pri:imperf			polimorf	polimorf
+dowieszone	polimorf-20261115.tab.gz	records	860406	form	dowieszone	dowiesić	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:aff			polimorf	polimorf
+dożywając	polimorf-20261115.tab.gz	records	866713	form	dożywając	dożywać	pcon:imperf			polimorf	polimorf
+niedramatyzowaniom	polimorf-20261115.tab.gz	records	870120	form	niedramatyzowaniom	dramatyzować	ger:pl:dat:n:imperf:neg			polimorf	polimorf
+Drązikowskim	polimorf-20261115.tab.gz	records	873458	form	Drązikowskim	Drązikowski	subst:sg:inst:m1	nazwisko		polimorf	polimorf
+drezdence	polimorf-20261115.tab.gz	records	877098	form	drezdence	drezdenka	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
+drgały	polimorf-20261115.tab.gz	records	878119	form	drgały	drgać	praet:pl:m2.m3.f.n:ter:imperf			polimorf	polimorf
+Drobniakowie	polimorf-20261115.tab.gz	records	879604	form	Drobniakowie	Drobniak	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+Drobnikowska	polimorf-20261115.tab.gz	records	880009	form	Drobnikowska	Drobnikowska	subst:sg:nom:f	nazwisko		polimorf	polimorf
+Drzażdżewscy	polimorf-20261115.tab.gz	records	892672	form	Drzażdżewscy	Drzażdżewski	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+Dubajami	polimorf-20261115.tab.gz	records	895862	form	Dubajami	Dubaj	subst:pl:inst:m3	nazwa_geograficzna	zwykle_lp	polimorf	polimorf
+Dudeli	polimorf-20261115.tab.gz	records	900164	form	Dudeli	Dudela	subst:sg:gen:f	nazwisko		polimorf	polimorf
+niedupczonych	polimorf-20261115.tab.gz	records	906529	form	niedupczonych	dupczyć	ppas:pl:acc:m1:imperf:neg		wulg.	polimorf	polimorf
+dwucenowych	polimorf-20261115.tab.gz	records	915862	form	dwucenowych	dwucenowy	adj:pl:acc:m1:pos			polimorf	polimorf
+dwukaratowymi	polimorf-20261115.tab.gz	records	919600	form	dwukaratowymi	dwukaratowy	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
+dyfundujący	polimorf-20261115.tab.gz	records	932429	form	dyfundujący	dyfundować	pact:pl:nom.voc:m1:imperf:aff			polimorf	polimorf
+dyktatorialnej	polimorf-20261115.tab.gz	records	934444	form	dyktatorialnej	dyktatorialny	adj:sg:dat:f:pos		przest.	polimorf	polimorf
+Dymkowska	polimorf-20261115.tab.gz	records	937832	form	Dymkowska	Dymkowska	subst:sg:voc:f	nazwisko		polimorf	polimorf
+działonowym	polimorf-20261115.tab.gz	records	956397	form	działonowym	działonowy	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+Dzierlinem	polimorf-20261115.tab.gz	records	965057	form	Dzierlinem	Dzierlin	subst:sg:inst:m3	nazwa_geograficzna	zwykle_lp	polimorf	polimorf
+Dzietrzychowicami	polimorf-20261115.tab.gz	records	969255	form	Dzietrzychowicami	Dzietrzychowice	subst:pl:inst:n:pt	nazwa_geograficzna	rzad.	polimorf	polimorf
+dziurawe	polimorf-20261115.tab.gz	records	977634	form	dziurawe	dziurawy	adj:sg:acc:n:pos			polimorf	polimorf
+dziwnowska	polimorf-20261115.tab.gz	records	979617	form	dziwnowska	dziwnowski	adj:sg:nom.voc:f:pos			polimorf	polimorf
+dżentelmeństwie	polimorf-20261115.tab.gz	records	984178	form	dżentelmeństwie	dżentelmeństwo	subst:sg:loc:n:ncol	nazwa_pospolita		polimorf	polimorf
+echoencefalografii	polimorf-20261115.tab.gz	records	986700	form	echoencefalografii	echoencefalografia	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+egzodermy	polimorf-20261115.tab.gz	records	993367	form	egzodermy	egzoderma	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+egzotyzmy	polimorf-20261115.tab.gz	records	994365	form	egzotyzmy	egzotyzm	subst:pl:nom.acc.voc:m3	nazwa_pospolita		polimorf	polimorf
+eklezjalną	polimorf-20261115.tab.gz	records	996298	form	eklezjalną	eklezjalny	adj:sg:inst:f:pos			polimorf	polimorf
+ekologicznością	polimorf-20261115.tab.gz	records	996686	form	ekologicznością	ekologiczność	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+nieekonomizującego	polimorf-20261115.tab.gz	records	997243	form	nieekonomizującego	ekonomizować	pact:sg:gen:m1.m2.m3.n:imperf:neg		przest.	polimorf	polimorf
+ekoprodukcjo	polimorf-20261115.tab.gz	records	997485	form	ekoprodukcjo	ekoprodukcja	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
+nieekranizowaniem	polimorf-20261115.tab.gz	records	997876	form	nieekranizowaniem	ekranizować	ger:sg:inst:n:imperf:neg			polimorf	polimorf
+ekstatykach	polimorf-20261115.tab.gz	records	1005025	form	ekstatykach	ekstatyk	subst:pl:loc:m1	nazwa_pospolita		polimorf	polimorf
+elektronopromieniowym	polimorf-20261115.tab.gz	records	1013594	form	elektronopromieniowym	elektronopromieniowy	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+Elgerta	polimorf-20261115.tab.gz	records	1016015	form	Elgerta	Elgert	subst:sg:gen.acc:m1	nazwisko		polimorf	polimorf
+energetyzowało	polimorf-20261115.tab.gz	records	1026503	form	energetyzowało	energetyzować	praet:sg:n:ter:imperf			polimorf	polimorf
+episkopowych	polimorf-20261115.tab.gz	records	1033019	form	episkopowych	episkopowy	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+eugenolom	polimorf-20261115.tab.gz	records	1047935	form	eugenolom	eugenol	subst:pl:dat:m3	nazwa_pospolita		polimorf	polimorf
+ewidencjonowanej	polimorf-20261115.tab.gz	records	1052908	form	ewidencjonowanej	ewidencjonować	ppas:sg:gen.dat.loc:f:imperf:aff			polimorf	polimorf
+Ezechielu	polimorf-20261115.tab.gz	records	1054570	form	Ezechielu	Ezechiel	subst:sg:voc:m1	imię		polimorf	polimorf
+fabrykacyjni	polimorf-20261115.tab.gz	records	1056023	form	fabrykacyjni	fabrykacyjny	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+fantazma	polimorf-20261115.tab.gz	records	1069771	form	fantazma	fantazmo	subst:sg:gen:n:ncol	nazwa_pospolita	daw.	polimorf	polimorf
+fantomowymi	polimorf-20261115.tab.gz	records	1070025	form	fantomowymi	fantomowy	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
+faszynowy	polimorf-20261115.tab.gz	records	1076404	form	faszynowy	faszynowy	adj:sg:acc:m3:pos			polimorf	polimorf
+fatamorganę	polimorf-20261115.tab.gz	records	1076920	form	fatamorganę	fatamorgana	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+feeryczności	polimorf-20261115.tab.gz	records	1080971	form	feeryczności	feeryczność	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+fenomenologu	polimorf-20261115.tab.gz	records	1085560	form	fenomenologu	fenomenolog	subst:sg:voc:m1	nazwa_pospolita		polimorf	polimorf
+niefiuczący	polimorf-20261115.tab.gz	records	1108490	form	niefiuczący	fiuczeć	pact:sg:nom.voc:m1.m2.m3:imperf:neg			polimorf	polimorf
+flegmiste	polimorf-20261115.tab.gz	records	1114514	form	flegmiste	flegmisty	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
+Flukowska	polimorf-20261115.tab.gz	records	1119829	form	Flukowska	Flukowska	subst:sg:nom:f	nazwisko		polimorf	polimorf
+Folkach	polimorf-20261115.tab.gz	records	1122787	form	Folkach	Folek	subst:pl:loc:m1	nazwisko		polimorf	polimorf
+fonogenicznością	polimorf-20261115.tab.gz	records	1125487	form	fonogenicznością	fonogeniczność	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+Fortasom	polimorf-20261115.tab.gz	records	1131376	form	Fortasom	Fortas	subst:pl:dat:m1	nazwisko		polimorf	polimorf
+Futery	polimorf-20261115.tab.gz	records	1162891	form	Futery	Futera	subst:sg:gen:f	nazwisko		polimorf	polimorf
+futrując	polimorf-20261115.tab.gz	records	1163292	form	futrując	futrować	pcon:imperf		bud.	polimorf	polimorf
+Gackimi	polimorf-20261115.tab.gz	records	1167431	form	Gackimi	Gackie	subst:pl:inst:n:pt	nazwa_geograficzna	rzad.	polimorf	polimorf
+Gagauzek	polimorf-20261115.tab.gz	records	1170341	form	Gagauzek	Gagauzka	subst:pl:gen:f	nazwa_własna_osoby		polimorf	polimorf
+garbatkowate	polimorf-20261115.tab.gz	records	1186293	form	garbatkowate	garbatkowaty	adj:sg:nom.voc:n:pos			polimorf	polimorf
+niegarbującemu	polimorf-20261115.tab.gz	records	1187313	form	niegarbującemu	garbować	pact:sg:dat:m1.m2.m3.n:imperf:neg			polimorf	polimorf
+garujących	polimorf-20261115.tab.gz	records	1192505	form	garujących	garować	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:aff		żegl.	polimorf	polimorf
+Gągalska	polimorf-20261115.tab.gz	records	1202773	form	Gągalska	Gągalska	subst:sg:nom:f	nazwisko		polimorf	polimorf
+gdaknęliśmy	polimorf-20261115.tab.gz	records	1205233	form	gdaknęliśmy	gdaknąć	praet:pl:m1:pri:perf			polimorf	polimorf
+Gdowski	polimorf-20261115.tab.gz	records	1206112	form	Gdowski	Gdowski	subst:sg:nom:m1	nazwisko		polimorf	polimorf
+geriatryczne	polimorf-20261115.tab.gz	records	1213586	form	geriatryczne	geriatryczny	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
+Geruzelowi	polimorf-20261115.tab.gz	records	1215057	form	Geruzelowi	Geruzel	subst:sg:dat:m1	nazwisko		polimorf	polimorf
+Gielniowskimi	polimorf-20261115.tab.gz	records	1223579	form	Gielniowskimi	Gielniowska	subst:pl:inst:f	nazwisko		polimorf	polimorf
+Giełczyńską	polimorf-20261115.tab.gz	records	1223713	form	Giełczyńską	Giełczyńska	subst:sg:inst:f	nazwisko		polimorf	polimorf
+gietrzwałdzcy	polimorf-20261115.tab.gz	records	1227250	form	gietrzwałdzcy	gietrzwałdzki	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+gilotynkę	polimorf-20261115.tab.gz	records	1229548	form	gilotynkę	gilotynka	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+GKS-ach	polimorf-20261115.tab.gz	records	1233549	form	GKS-ach	GKS	subst:pl:loc:m3	nazwa_organizacji		polimorf	polimorf
+Glapską	polimorf-20261115.tab.gz	records	1235158	form	Glapską	Glapska	subst:sg:acc:f	nazwisko		polimorf	polimorf
+gluteina	polimorf-20261115.tab.gz	records	1243471	form	gluteina	gluteina	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+Gmińskiej	polimorf-20261115.tab.gz	records	1256014	form	Gmińskiej	Gmińska	subst:sg:dat.loc:f	nazwisko		polimorf	polimorf
+gnomonicznościami	polimorf-20261115.tab.gz	records	1261408	form	gnomonicznościami	gnomoniczność	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
+Goińskich	polimorf-20261115.tab.gz	records	1267578	form	Goińskich	Goiński	subst:pl:loc:m1	nazwisko		polimorf	polimorf
+Goliczewskiemu	polimorf-20261115.tab.gz	records	1270642	form	Goliczewskiemu	Goliczewski	subst:sg:dat:m1	nazwisko		polimorf	polimorf
+Gołębiówki	polimorf-20261115.tab.gz	records	1274429	form	Gołębiówki	Gołębiówka	subst:sg:gen:f	nazwa_geograficzna		polimorf	polimorf
+goprowskiego	polimorf-20261115.tab.gz	records	1279338	form	goprowskiego	goprowski	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+Gorzekałami	polimorf-20261115.tab.gz	records	1284219	form	Gorzekałami	Gorzekały	subst:pl:inst:n:pt	nazwa_geograficzna		polimorf	polimorf
+Gorzkowska	polimorf-20261115.tab.gz	records	1285572	form	Gorzkowska	Gorzkowska	subst:sg:voc:f	nazwisko		polimorf	polimorf
+Górzynowi	polimorf-20261115.tab.gz	records	1297536	form	Górzynowi	Górzyn	subst:sg:dat:m3	nazwa_geograficzna	zwykle_lp	polimorf	polimorf
+Gralikowskiej	polimorf-20261115.tab.gz	records	1305739	form	Gralikowskiej	Gralikowska	subst:sg:gen:f	nazwisko		polimorf	polimorf
+Grillparzera	polimorf-20261115.tab.gz	records	1317594	form	Grillparzera	Grillparzer	subst:sg:gen.acc:m1	nazwisko		polimorf	polimorf
+grodkowskości	polimorf-20261115.tab.gz	records	1320274	form	grodkowskości	grodkowskość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+grubaskiem	polimorf-20261115.tab.gz	records	1327705	form	grubaskiem	grubasek	subst:sg:inst:m2	nazwa_pospolita		polimorf	polimorf
+gruchnął	polimorf-20261115.tab.gz	records	1330335	form	gruchnął	gruchnąć	praet:sg:m1.m2.m3:perf			polimorf	polimorf
+gryficzanie	polimorf-20261115.tab.gz	records	1336603	form	gryficzanie	gryficzanin	subst:pl:nom.voc:m1	nazwa_pospolita		polimorf	polimorf
+Grzelachowskim	polimorf-20261115.tab.gz	records	1345624	form	Grzelachowskim	Grzelachowski	subst:sg:loc:m1	nazwisko		polimorf	polimorf
+Grzybickim	polimorf-20261115.tab.gz	records	1349434	form	Grzybickim	Grzybicki	subst:pl:dat:m1	nazwisko		polimorf	polimorf
+Gurbiczom	polimorf-20261115.tab.gz	records	1357810	form	Gurbiczom	Gurbicze	subst:pl:dat:n:pt	nazwa_geograficzna		polimorf	polimorf
+gzymsowemu	polimorf-20261115.tab.gz	records	1369175	form	gzymsowemu	gzymsowy	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+haftnęła	polimorf-20261115.tab.gz	records	1372607	form	haftnęła	haftnąć	praet:sg:f:perf			polimorf	polimorf
+niehalające	polimorf-20261115.tab.gz	records	1376615	form	niehalające	halać	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:neg		przest.	polimorf	polimorf
+Hałady	polimorf-20261115.tab.gz	records	1379714	form	Hałady	Hałada	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
+Hamota	polimorf-20261115.tab.gz	records	1382589	form	Hamota	Hamot	subst:sg:gen.acc:m1	nazwisko		polimorf	polimorf
+hanafickie	polimorf-20261115.tab.gz	records	1383210	form	hanafickie	hanaficki	adj:sg:nom.voc:n:pos			polimorf	polimorf
+hebrońską	polimorf-20261115.tab.gz	records	1397993	form	hebrońską	hebroński	adj:sg:acc:f:pos			polimorf	polimorf
+hedonistek	polimorf-20261115.tab.gz	records	1398771	form	hedonistek	hedonistka	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
+Hejmy	polimorf-20261115.tab.gz	records	1400072	form	Hejmy	Hejmo	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
+helaninie	polimorf-20261115.tab.gz	records	1401794	form	helaninie	helanin	subst:sg:loc:m1	nazwa_pospolita		polimorf	polimorf
+higrotropizm	polimorf-20261115.tab.gz	records	1419335	form	higrotropizm	higrotropizm	subst:sg:nom.acc:m3	nazwa_pospolita		polimorf	polimorf
+najhojniejszy	polimorf-20261115.tab.gz	records	1431720	form	najhojniejszy	hojny	adj:sg:nom.voc:m1.m2.m3:sup			polimorf	polimorf
+Homika	polimorf-20261115.tab.gz	records	1436658	form	Homika	Homik	subst:sg:gen.acc:m1	nazwisko		polimorf	polimorf
+hortensjowate	polimorf-20261115.tab.gz	records	1443412	form	hortensjowate	hortensjowaty	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
+hydropatie	polimorf-20261115.tab.gz	records	1460422	form	hydropatie	hydropatia	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+hydropatykom	polimorf-20261115.tab.gz	records	1460486	form	hydropatykom	hydropatyka	subst:pl:dat:f	nazwa_pospolita	indyw.	polimorf	polimorf
+iberystom	polimorf-20261115.tab.gz	records	1463331	form	iberystom	iberysta	subst:pl:dat:m1	nazwa_pospolita		polimorf	polimorf
+ibsenistycznym	polimorf-20261115.tab.gz	records	1463680	form	ibsenistycznym	ibsenistyczny	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+Iganie	polimorf-20261115.tab.gz	records	1467590	form	Iganie	Iganie	subst:pl:nom.acc.voc:n:pt	człon_nazwy_geograficznej	rzad.	polimorf	polimorf
+Ignasów	polimorf-20261115.tab.gz	records	1469303	form	Ignasów	Ignas	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
+imaginowany	polimorf-20261115.tab.gz	records	1475637	form	imaginowany	imaginować	ppas:sg:acc:m3:imperf:aff			polimorf	polimorf
+immunoterapia	polimorf-20261115.tab.gz	records	1479689	form	immunoterapia	immunoterapia	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+indeksami	polimorf-20261115.tab.gz	records	1485279	form	indeksami	indeks	subst:pl:inst:m3	nazwa_pospolita		polimorf	polimorf
+infiltrowali	polimorf-20261115.tab.gz	records	1490501	form	infiltrowali	infiltrować	praet:pl:m1:imperf			polimorf	polimorf
+instrumentacyjny	polimorf-20261115.tab.gz	records	1500567	form	instrumentacyjny	instrumentacyjny	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+introdukowaniu	polimorf-20261115.tab.gz	records	1510486	form	introdukowaniu	introdukować	ger:sg:dat.loc:n:imperf.perf:aff		daw.	polimorf	polimorf
+inwertujemy	polimorf-20261115.tab.gz	records	1513605	form	inwertujemy	inwertować	fin:pl:pri:imperf			polimorf	polimorf
+ipeenowskością	polimorf-20261115.tab.gz	records	1515107	form	ipeenowskością	ipeenowskość	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+iporkach	polimorf-20261115.tab.gz	records	1515286	form	iporkach	iporka	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+Jagłowicach	polimorf-20261115.tab.gz	records	1535153	form	Jagłowicach	Jagłowice	subst:pl:loc:n:pt	nazwa_geograficzna		polimorf	polimorf
+jałowcach	polimorf-20261115.tab.gz	records	1541699	form	jałowcach	jałowiec	subst:pl:loc:m2	nazwa_pospolita	bot.|pot.	polimorf	polimorf
+jarzyniarskość	polimorf-20261115.tab.gz	records	1556106	form	jarzyniarskość	jarzyniarskość	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+jedenastowersowego	polimorf-20261115.tab.gz	records	1571260	form	jedenastowersowego	jedenastowersowy	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+jednolicącą	polimorf-20261115.tab.gz	records	1575924	form	jednolicącą	jednolicić	pact:sg:acc.inst:f:imperf:aff			polimorf	polimorf
+jednozasadowość	polimorf-20261115.tab.gz	records	1582058	form	jednozasadowość	jednozasadowość	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+Jesionowski	polimorf-20261115.tab.gz	records	1590930	form	Jesionowski	Jesionowski	subst:sg:voc:m1	nazwisko		polimorf	polimorf
+Jędryszków	polimorf-20261115.tab.gz	records	1596658	form	Jędryszków	Jędryszek	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
+Johansonach	polimorf-20261115.tab.gz	records	1600985	form	Johansonach	Johanson	subst:pl:loc:m1	nazwisko		polimorf	polimorf
+jojczyłyby	polimorf-20261115.tab.gz	records	1601280	form	jojczyłyby	jojczyć	cond:pl:m2.m3.f.n:ter:imperf			polimorf	polimorf
+Jurgucie	polimorf-20261115.tab.gz	records	1612933	form	Jurgucie	Jurguć	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
+Jusiewicza	polimorf-20261115.tab.gz	records	1614620	form	Jusiewicza	Jusiewicz	subst:sg:gen.acc:m1	nazwisko		polimorf	polimorf
+kablującym	polimorf-20261115.tab.gz	records	1618981	form	kablującym	kablować	pact:pl:dat:m1.m2.m3.f.n:imperf:aff		pot.	polimorf	polimorf
+kaduczości	polimorf-20261115.tab.gz	records	1624931	form	kaduczości	kaduczość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+kalinowej	polimorf-20261115.tab.gz	records	1636311	form	kalinowej	kalinowy	adj:sg:loc:f:pos			polimorf	polimorf
+Kałążną	polimorf-20261115.tab.gz	records	1641310	form	Kałążną	Kałążna	subst:sg:acc:f	nazwisko		polimorf	polimorf
+kambajskie	polimorf-20261115.tab.gz	records	1643428	form	kambajskie	kambajski	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
+kanopy	polimorf-20261115.tab.gz	records	1656376	form	kanopy	kanopa	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+kantowatość	polimorf-20261115.tab.gz	records	1658009	form	kantowatość	kantowatość	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+kaparowością	polimorf-20261115.tab.gz	records	1659691	form	kaparowością	kaparowość	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+kaparach	polimorf-20261115.tab.gz	records	1659724	form	kaparach	kapary	subst:pl:loc:n:pt	nazwa_pospolita		polimorf	polimorf
+kapitalizuję	polimorf-20261115.tab.gz	records	1662425	form	kapitalizuję	kapitalizować	fin:sg:pri:imperf			polimorf	polimorf
+karagandzkim	polimorf-20261115.tab.gz	records	1669522	form	karagandzkim	karagandzki	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
+karatująca	polimorf-20261115.tab.gz	records	1671554	form	karatująca	karatować	pact:sg:nom.voc:f:imperf:aff			polimorf	polimorf
+Karkoszów	polimorf-20261115.tab.gz	records	1679971	form	Karkoszów	Karkosza	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
+karnawałujący	polimorf-20261115.tab.gz	records	1683570	form	karnawałujący	karnawałować	pact:pl:nom.voc:m1:imperf:aff			polimorf	polimorf
+Karolewskiemu	polimorf-20261115.tab.gz	records	1685170	form	Karolewskiemu	Karolewski	subst:sg:dat:m1	nazwisko		polimorf	polimorf
+karolkowym	polimorf-20261115.tab.gz	records	1685457	form	karolkowym	karolkowy	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+kartuskość	polimorf-20261115.tab.gz	records	1690695	form	kartuskość	kartuskość	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+kaszarnictwom	polimorf-20261115.tab.gz	records	1697118	form	kaszarnictwom	kaszarnictwo	subst:pl:dat:n:ncol	nazwa_pospolita		polimorf	polimorf
+Katarzyninach	polimorf-20261115.tab.gz	records	1703116	form	Katarzyninach	Katarzynin	subst:pl:loc:m3	nazwa_geograficzna	zwykle_lp	polimorf	polimorf
+katechizowałaś	polimorf-20261115.tab.gz	records	1704004	form	katechizowałaś	katechizować	praet:sg:f:sec:imperf			polimorf	polimorf
+katecholaminie	polimorf-20261115.tab.gz	records	1704125	form	katecholaminie	katecholamina	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
+kauczukowościach	polimorf-20261115.tab.gz	records	1707006	form	kauczukowościach	kauczukowość	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+kaustyfikacyjny	polimorf-20261115.tab.gz	records	1707398	form	kaustyfikacyjny	kaustyfikacyjny	adj:sg:acc:m3:pos			polimorf	polimorf
+kesonowałoby	polimorf-20261115.tab.gz	records	1720997	form	kesonowałoby	kesonować	cond:sg:n:ter:imperf		rzad.	polimorf	polimorf
+kędzierzyńskości	polimorf-20261115.tab.gz	records	1722861	form	kędzierzyńskości	kędzierzyńskość	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
+Kidawowie	polimorf-20261115.tab.gz	records	1727439	form	Kidawowie	Kidawa	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+Kiedrowami	polimorf-20261115.tab.gz	records	1728121	form	Kiedrowami	Kiedrowo	subst:pl:inst:n:ncol	nazwa_geograficzna		polimorf	polimorf
+kifoskoliozom	polimorf-20261115.tab.gz	records	1736640	form	kifoskoliozom	kifoskolioza	subst:pl:dat:f	nazwa_pospolita	med.	polimorf	polimorf
+kilkuskrzydlne	polimorf-20261115.tab.gz	records	1743547	form	kilkuskrzydlne	kilkuskrzydlny	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
+kitwasiłaś	polimorf-20261115.tab.gz	records	1753210	form	kitwasiłaś	kitwasić	praet:sg:f:sec:imperf			polimorf	polimorf
+klapsnęłaś	polimorf-20261115.tab.gz	records	1757189	form	klapsnęłaś	klapsnąć	praet:sg:f:sec:perf		rzad.	polimorf	polimorf
+Klarach	polimorf-20261115.tab.gz	records	1757286	form	Klarach	Klar	subst:pl:loc:m3	nazwa_geograficzna	zwykle_lp	polimorf	polimorf
+klienccy	polimorf-20261115.tab.gz	records	1770818	form	klienccy	kliencki	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+klockowatym	polimorf-20261115.tab.gz	records	1776276	form	klockowatym	klockowaty	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+Kłobuszewskim	polimorf-20261115.tab.gz	records	1785385	form	Kłobuszewskim	Kłobuszewska	subst:pl:dat:f	nazwisko		polimorf	polimorf
+nieknających	polimorf-20261115.tab.gz	records	1791955	form	nieknających	knajać	pact:pl:acc:m1:imperf:neg		rzad.	polimorf	polimorf
+koburskim	polimorf-20261115.tab.gz	records	1800091	form	koburskim	koburski	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+kochaniutką	polimorf-20261115.tab.gz	records	1802797	form	kochaniutką	kochaniutki	adj:sg:acc:f:pos			polimorf	polimorf
+kochliwościami	polimorf-20261115.tab.gz	records	1803540	form	kochliwościami	kochliwość	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
+Koczubie	polimorf-20261115.tab.gz	records	1807765	form	Koczubie	Koczuba	subst:sg:dat.loc:m1	nazwisko		polimorf	polimorf
+Kolny	polimorf-20261115.tab.gz	records	1823785	form	Kolny	Kolny	subst:sg:nom:m1	nazwisko		polimorf	polimorf
+kołychałbym	polimorf-20261115.tab.gz	records	1833713	form	kołychałbym	kołychać	cond:sg:m1.m2.m3:pri:imperf		daw.	polimorf	polimorf
+Komarka	polimorf-20261115.tab.gz	records	1834941	form	Komarka	Komarek	subst:sg:gen.acc:m1	nazwisko		polimorf	polimorf
+komentarzowego	polimorf-20261115.tab.gz	records	1837757	form	komentarzowego	komentarzowy	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+konwentualny	polimorf-20261115.tab.gz	records	1880207	form	konwentualny	konwentualny	adj:sg:nom.voc:m1.m2.m3:pos		daw.	polimorf	polimorf
+kopnęły	polimorf-20261115.tab.gz	records	1888646	form	kopnęły	kopnąć	praet:pl:m2.m3.f.n:perf			polimorf	polimorf
+Korasiak	polimorf-20261115.tab.gz	records	1892346	form	Korasiak	Korasiak	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f	nazwisko		polimorf	polimorf
+kornikowy	polimorf-20261115.tab.gz	records	1899893	form	kornikowy	kornikowy	adj:sg:acc:m3:pos			polimorf	polimorf
+korsuńsko	polimorf-20261115.tab.gz	records	1903985	form	korsuńsko	korsuński	adja			polimorf	polimorf
+kortem	polimorf-20261115.tab.gz	records	1904272	form	kortem	kort	subst:sg:inst:m3	nazwa_pospolita		polimorf	polimorf
+kortykoterapiami	polimorf-20261115.tab.gz	records	1904651	form	kortykoterapiami	kortykoterapia	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
+Kosakowów	polimorf-20261115.tab.gz	records	1909339	form	Kosakowów	Kosakowo	subst:pl:gen:n:ncol	nazwa_geograficzna		polimorf	polimorf
+Kostyłą	polimorf-20261115.tab.gz	records	1918016	form	Kostyłą	Kostyła	subst:sg:inst:m1	nazwisko		polimorf	polimorf
+koźlości	polimorf-20261115.tab.gz	records	1940113	form	koźlości	koźlość	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
+Krakus	polimorf-20261115.tab.gz	records	1946147	form	Krakus	Krakus	subst:sg:nom:m2	nazwa_firmy	zwykle_lp	polimorf	polimorf
+kraniotabesów	polimorf-20261115.tab.gz	records	1947498	form	kraniotabesów	kraniotabes	subst:pl:gen:m3	nazwa_pospolita		polimorf	polimorf
+kraszuarkom	polimorf-20261115.tab.gz	records	1951519	form	kraszuarkom	kraszuarka	subst:pl:dat:f	nazwa_pospolita	przest.	polimorf	polimorf
+kradnącemu	polimorf-20261115.tab.gz	records	1951597	form	kradnącemu	kraść	pact:sg:dat:m1.m2.m3.n:imperf:aff			polimorf	polimorf
+Krausie	polimorf-20261115.tab.gz	records	1953209	form	Krausie	Kraus	subst:sg:voc:m1	nazwisko		polimorf	polimorf
+kretem	polimorf-20261115.tab.gz	records	1961554	form	kretem	kret	subst:sg:inst:m3	nazwa_pospolita	techn.|roln.	polimorf	polimorf
+krośnickościami	polimorf-20261115.tab.gz	records	1974283	form	krośnickościami	krośnickość	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
+krwawnikowatym	polimorf-20261115.tab.gz	records	1985251	form	krwawnikowatym	krwawnikowaty	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+Krystosiaku	polimorf-20261115.tab.gz	records	1991388	form	Krystosiaku	Krystosiak	subst:sg:loc:m1	nazwisko		polimorf	polimorf
+Książnicom	polimorf-20261115.tab.gz	records	2010130	form	Książnicom	Książnice	subst:pl:dat:n:pt	nazwa_geograficzna	rzad.	polimorf	polimorf
+Ksieniewiczowie	polimorf-20261115.tab.gz	records	2010250	form	Ksieniewiczowie	Ksieniewicz	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+księżunie	polimorf-20261115.tab.gz	records	2011582	form	księżunie	księżunio	depr:pl:nom.acc.voc:m2	nazwa_pospolita	pot.	polimorf	polimorf
+Kubasika	polimorf-20261115.tab.gz	records	2014942	form	Kubasika	Kubasik	subst:sg:gen.acc:m1	nazwisko		polimorf	polimorf
+kulowałobyś	polimorf-20261115.tab.gz	records	2033517	form	kulowałobyś	kulować	cond:sg:n:sec:imperf		techn.	polimorf	polimorf
+kułaczylibyście	polimorf-20261115.tab.gz	records	2035549	form	kułaczylibyście	kułaczyć	cond:pl:m1:sec:imperf			polimorf	polimorf
+kupkowości	polimorf-20261115.tab.gz	records	2043064	form	kupkowości	kupkowość	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+Kurnatowicach	polimorf-20261115.tab.gz	records	2048935	form	Kurnatowicach	Kurnatowice	subst:pl:loc:n:pt	nazwa_geograficzna		polimorf	polimorf
+Kuzickimi	polimorf-20261115.tab.gz	records	2061226	form	Kuzickimi	Kuzicki	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+kuźnian	polimorf-20261115.tab.gz	records	2062430	form	kuźnian	kuźnianin	subst:pl:gen.acc:m1	nazwa_pospolita		polimorf	polimorf
+niekwaterowanej	polimorf-20261115.tab.gz	records	2069076	form	niekwaterowanej	kwaterować	ppas:sg:gen.dat.loc:f:imperf:neg			polimorf	polimorf
+Laksą	polimorf-20261115.tab.gz	records	2081065	form	Laksą	Laksa	subst:sg:inst:f	nazwisko		polimorf	polimorf
+Langosowie	polimorf-20261115.tab.gz	records	2086891	form	Langosowie	Langos	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+legacyjnym	polimorf-20261115.tab.gz	records	2103065	form	legacyjnym	legacyjny	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+lemcu	polimorf-20261115.tab.gz	records	2111138	form	lemcu	lemiec	subst:sg:loc:m3	nazwa_pospolita	gwar.	polimorf	polimorf
+leonidy	polimorf-20261115.tab.gz	records	2115009	form	leonidy	leonida	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+Lesnery	polimorf-20261115.tab.gz	records	2118495	form	Lesnery	Lesner	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
+leszujmy	polimorf-20261115.tab.gz	records	2120059	form	leszujmy	leszować	impt:pl:pri:imperf			polimorf	polimorf
+Liebersbachu	polimorf-20261115.tab.gz	records	2135976	form	Liebersbachu	Liebersbach	subst:sg:loc:m1	nazwisko		polimorf	polimorf
+limburskości	polimorf-20261115.tab.gz	records	2140594	form	limburskości	limburskość	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
+Liski	polimorf-20261115.tab.gz	records	2150392	form	Liski	Liska	subst:sg:gen:m1	nazwisko		polimorf	polimorf
+lizogenia	polimorf-20261115.tab.gz	records	2159596	form	lizogenia	lizogenia	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+lskniłby	polimorf-20261115.tab.gz	records	2171019	form	lskniłby	lsknić	cond:sg:m1.m2.m3:ter:imperf		daw.	polimorf	polimorf
+lśknęłobym	polimorf-20261115.tab.gz	records	2171232	form	lśknęłobym	lśknąć	cond:sg:n:pri:imperf		daw.	polimorf	polimorf
+Lutkówko	polimorf-20261115.tab.gz	records	2189397	form	Lutkówko	Lutkówka	subst:sg:voc:f	nazwa_geograficzna		polimorf	polimorf
+lwówczanką	polimorf-20261115.tab.gz	records	2192614	form	lwówczanką	lwówczanka	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+ładugowość	polimorf-20261115.tab.gz	records	2197929	form	ładugowość	ładugowość	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+łagodniusim	polimorf-20261115.tab.gz	records	2198981	form	łagodniusim	łagodniusi	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+łaszowaty	polimorf-20261115.tab.gz	records	2208104	form	łaszowaty	łaszowaty	adj:sg:acc:m3:pos			polimorf	polimorf
+łatanego	polimorf-20261115.tab.gz	records	2208528	form	łatanego	łatany	adj:sg:acc:m1.m2:pos		daw.	polimorf	polimorf
+łuczniczością	polimorf-20261115.tab.gz	records	2233454	form	łuczniczością	łuczniczość	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+łyżkowym	polimorf-20261115.tab.gz	records	2245363	form	łyżkowym	łyżkowy	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+magnetogramami	polimorf-20261115.tab.gz	records	2260464	form	magnetogramami	magnetogram	subst:pl:inst:m3	nazwa_pospolita		polimorf	polimorf
+Makaro	polimorf-20261115.tab.gz	records	2270537	form	Makaro	Makara	subst:sg:voc:f	nazwisko		polimorf	polimorf
+makoszowskiego	polimorf-20261115.tab.gz	records	2272483	form	makoszowskiego	makoszowski	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+Małachy	polimorf-20261115.tab.gz	records	2284256	form	Małachy	Małacha	subst:sg:gen:m1	nazwisko		polimorf	polimorf
+niemałpiącego	polimorf-20261115.tab.gz	records	2288676	form	niemałpiącego	małpić	pact:sg:gen:m1.m2.m3.n:imperf:neg		przest.	polimorf	polimorf
+Maniewskimi	polimorf-20261115.tab.gz	records	2296754	form	Maniewskimi	Maniewski	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+Maniowska	polimorf-20261115.tab.gz	records	2297467	form	Maniowska	Maniowska	subst:sg:voc:f	nazwisko		polimorf	polimorf
+maniraptory	polimorf-20261115.tab.gz	records	2297926	form	maniraptory	maniraptor	subst:pl:nom.acc.voc:m2	nazwa_pospolita		polimorf	polimorf
+mantuańską	polimorf-20261115.tab.gz	records	2299725	form	mantuańską	mantuański	adj:sg:acc:f:pos			polimorf	polimorf
+Marklowicach	polimorf-20261115.tab.gz	records	2310695	form	Marklowicach	Marklowice	subst:pl:loc:n:pt	nazwa_geograficzna		polimorf	polimorf
+marklowiczanki	polimorf-20261115.tab.gz	records	2310749	form	marklowiczanki	marklowiczanka	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+Marysiami	polimorf-20261115.tab.gz	records	2321005	form	Marysiami	Marysia	subst:pl:inst:f	imię		polimorf	polimorf
+maserowych	polimorf-20261115.tab.gz	records	2323259	form	maserowych	maserowy	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+mastiffem	polimorf-20261115.tab.gz	records	2326345	form	mastiffem	mastiff	subst:sg:inst:m2	nazwa_pospolita		polimorf	polimorf
+maśniejszej	polimorf-20261115.tab.gz	records	2330257	form	maśniejszej	maśny	adj:sg:loc:f:com		daw.|daw._dziś_gwar.|rzad.	polimorf	polimorf
+matrycując	polimorf-20261115.tab.gz	records	2335851	form	matrycując	matrycować	pcon:imperf			polimorf	polimorf
+megagwiazdom	polimorf-20261115.tab.gz	records	2353350	form	megagwiazdom	megagwiazda	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+melorecytowany	polimorf-20261115.tab.gz	records	2359448	form	melorecytowany	melorecytować	ppas:sg:nom.voc:m1.m2.m3:imperf:aff			polimorf	polimorf
+Mendalami	polimorf-20261115.tab.gz	records	2361578	form	Mendalami	Mendala	subst:pl:inst:f	nazwisko		polimorf	polimorf
+metaliku	polimorf-20261115.tab.gz	records	2369829	form	metaliku	metalik	subst:sg:loc:m3	nazwa_pospolita		polimorf	polimorf
+Mękarzowic	polimorf-20261115.tab.gz	records	2377979	form	Mękarzowic	Mękarzowice	subst:pl:gen:n:pt	nazwa_geograficzna	rzad.	polimorf	polimorf
+miamlącej	polimorf-20261115.tab.gz	records	2381612	form	miamlącej	miamleć	pact:sg:gen.dat.loc:f:imperf:aff			polimorf	polimorf
+Michnickich	polimorf-20261115.tab.gz	records	2386739	form	Michnickich	Michnicki	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
+międzygrzbietem	polimorf-20261115.tab.gz	records	2402867	form	międzygrzbietem	międzygrzbiet	subst:sg:inst:m3	nazwa_pospolita		polimorf	polimorf
+międzywęzłowych	polimorf-20261115.tab.gz	records	2406642	form	międzywęzłowych	międzywęzłowy	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+mięsolubności	polimorf-20261115.tab.gz	records	2409029	form	mięsolubności	mięsolubność	subst:pl:gen:f	nazwa_pospolita	indyw.	polimorf	polimorf
+mikrofiszach	polimorf-20261115.tab.gz	records	2417301	form	mikrofiszach	mikrofisza	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+militaryzacje	polimorf-20261115.tab.gz	records	2426084	form	militaryzacje	militaryzacja	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+miluchno	polimorf-20261115.tab.gz	records	2427377	form	miluchno	miluchno	adv:pos			polimorf	polimorf
+Minimkowie	polimorf-20261115.tab.gz	records	2433932	form	Minimkowie	Minimek	subst:pl:nom.voc:m1	nazwa_własna_osoby		polimorf	polimorf
+ministeriów	polimorf-20261115.tab.gz	records	2434628	form	ministeriów	ministerium	subst:pl:gen:n:ncol	nazwa_pospolita	przest.	polimorf	polimorf
+miodopłynności	polimorf-20261115.tab.gz	records	2437270	form	miodopłynności	miodopłynność	subst:pl:nom.acc.voc:f	nazwa_pospolita	przest.	polimorf	polimorf
+modowemu	polimorf-20261115.tab.gz	records	2466426	form	modowemu	modowy	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+modraki	polimorf-20261115.tab.gz	records	2466475	form	modraki	modrak	subst:pl:nom.acc.voc:m2	nazwa_pospolita	zool.	polimorf	polimorf
+modrzyłobym	polimorf-20261115.tab.gz	records	2467415	form	modrzyłobym	modrzyć	cond:sg:n:pri:imperf			polimorf	polimorf
+Molczykach	polimorf-20261115.tab.gz	records	2473033	form	Molczykach	Molczyk	subst:pl:loc:m1	nazwisko		polimorf	polimorf
+monepigraficznych	polimorf-20261115.tab.gz	records	2477027	form	monepigraficznych	monepigraficzny	adj:pl:acc:m1:pos			polimorf	polimorf
+moniakami	polimorf-20261115.tab.gz	records	2477828	form	moniakami	moniak	subst:pl:inst:m3	nazwa_pospolita		polimorf	polimorf
+montowym	polimorf-20261115.tab.gz	records	2483640	form	montowym	montowy	adj:sg:inst:m1.m2.m3.n:pos		przest.	polimorf	polimorf
+Mordasewiczami	polimorf-20261115.tab.gz	records	2486714	form	Mordasewiczami	Mordasewicz	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+Morkowskie	polimorf-20261115.tab.gz	records	2489535	form	Morkowskie	Morkowski	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
+Mosórami	polimorf-20261115.tab.gz	records	2494293	form	Mosórami	Mosór	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+możliwszym	polimorf-20261115.tab.gz	records	2502292	form	możliwszym	możliwy	adj:sg:inst:m1.m2.m3.n:com			polimorf	polimorf
+murzyństwa	polimorf-20261115.tab.gz	records	2520343	form	murzyństwa	murzyństwo	subst:sg:gen:n:ncol	nazwa_pospolita		polimorf	polimorf
+musowościom	polimorf-20261115.tab.gz	records	2522038	form	musowościom	musowość	subst:pl:dat:f	nazwa_pospolita	przest.	polimorf	polimorf
+Mynarską	polimorf-20261115.tab.gz	records	2529695	form	Mynarską	Mynarska	subst:sg:acc:f	nazwisko		polimorf	polimorf
+myszką	polimorf-20261115.tab.gz	records	2531350	form	myszką	myszka	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+nienadcieńczane	polimorf-20261115.tab.gz	records	2556496	form	nienadcieńczane	nadcieńczać	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:neg		daw.	polimorf	polimorf
+nienadczekiwaniem	polimorf-20261115.tab.gz	records	2557359	form	nienadczekiwaniem	nadczekiwać	ger:sg:inst:n:imperf:neg			polimorf	polimorf
+naddatkowego	polimorf-20261115.tab.gz	records	2558304	form	naddatkowego	naddatkowy	adj:sg:gen:m1.m2.m3.n:pos		przest.	polimorf	polimorf
+nadinterpretuję	polimorf-20261115.tab.gz	records	2563439	form	nadinterpretuję	nadinterpretować	fin:sg:pri:imperf.perf			polimorf	polimorf
+nadpiłowywałybyście	polimorf-20261115.tab.gz	records	2573421	form	nadpiłowywałybyście	nadpiłowywać	cond:pl:m2.m3.f.n:sec:imperf			polimorf	polimorf
+nadsadziłaby	polimorf-20261115.tab.gz	records	2579473	form	nadsadziłaby	nadsadzić	cond:sg:f:ter:perf			polimorf	polimorf
+nienadwijanymi	polimorf-20261115.tab.gz	records	2587913	form	nienadwijanymi	nadwijać	ppas:pl:inst:m1.m2.m3.f.n:imperf:neg		daw.	polimorf	polimorf
+Nadziejki	polimorf-20261115.tab.gz	records	2589994	form	Nadziejki	Nadziejko	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
+nagnójcie	polimorf-20261115.tab.gz	records	2601109	form	nagnójcie	nagnoić	impt:pl:sec:perf			polimorf	polimorf
+nairytowaniem	polimorf-20261115.tab.gz	records	2607517	form	nairytowaniem	nairytować	ger:sg:inst:n:perf:aff			polimorf	polimorf
+napiętościami	polimorf-20261115.tab.gz	records	2646986	form	napiętościami	napiętość	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
+nienaprawujący	polimorf-20261115.tab.gz	records	2654175	form	nienaprawujący	naprawować	pact:pl:nom.voc:m1:imperf:neg		daw.	polimorf	polimorf
+narratorskości	polimorf-20261115.tab.gz	records	2667975	form	narratorskości	narratorskość	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
+nienarzekających	polimorf-20261115.tab.gz	records	2670452	form	nienarzekających	narzekać	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
+natracą	polimorf-20261115.tab.gz	records	2699468	form	natracą	natracić	fin:pl:ter:perf			polimorf	polimorf
+nawigatorzy	polimorf-20261115.tab.gz	records	2712041	form	nawigatorzy	nawigator	subst:pl:nom.voc:m1	nazwa_pospolita		polimorf	polimorf
+nawisłam	polimorf-20261115.tab.gz	records	2713521	form	nawisłam	nawisnąć	praet:sg:f:pri:perf			polimorf	polimorf
+nienawpychanym	polimorf-20261115.tab.gz	records	2717038	form	nienawpychanym	nawpychać	ppas:pl:dat:m1.m2.m3.f.n:perf:neg			polimorf	polimorf
+nawygrzebywane	polimorf-20261115.tab.gz	records	2719686	form	nawygrzebywane	nawygrzebywać	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:aff			polimorf	polimorf
+nazwozi	polimorf-20261115.tab.gz	records	2727699	form	nazwozi	nazwozić	fin:sg:ter:perf			polimorf	polimorf
+neurotycy	polimorf-20261115.tab.gz	records	2741888	form	neurotycy	neurotyk	subst:pl:nom.voc:m1	nazwa_pospolita		polimorf	polimorf
+nieafektowną	polimorf-20261115.tab.gz	records	2752702	form	nieafektowną	nieafektowny	adj:sg:inst:f:pos			polimorf	polimorf
+nieakustyczności	polimorf-20261115.tab.gz	records	2758763	form	nieakustyczności	nieakustyczność	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
+niealgologicznych	polimorf-20261115.tab.gz	records	2761122	form	niealgologicznych	niealgologiczny	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+nieallelicznych	polimorf-20261115.tab.gz	records	2762339	form	nieallelicznych	niealleliczny	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+nieantyzwiązkowych	polimorf-20261115.tab.gz	records	2783653	form	nieantyzwiązkowych	nieantyzwiązkowy	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+niebarytonowość	polimorf-20261115.tab.gz	records	2812642	form	niebarytonowość	niebarytonowość	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+niebeznose	polimorf-20261115.tab.gz	records	2825802	form	niebeznose	niebeznosy	adj:sg:acc:n:pos			polimorf	polimorf
+niebezpromienna	polimorf-20261115.tab.gz	records	2829157	form	niebezpromienna	niebezpromienny	adj:sg:nom.voc:f:pos			polimorf	polimorf
+niebezturnusowemu	polimorf-20261115.tab.gz	records	2833243	form	niebezturnusowemu	niebezturnusowy	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+niebilardowości	polimorf-20261115.tab.gz	records	2843466	form	niebilardowości	niebilardowość	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
+niebimetaliczną	polimorf-20261115.tab.gz	records	2843999	form	niebimetaliczną	niebimetaliczny	adj:sg:acc:f:pos			polimorf	polimorf
+niebłękitnościach	polimorf-20261115.tab.gz	records	2851923	form	niebłękitnościach	niebłękitność	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+niebłocistości	polimorf-20261115.tab.gz	records	2852007	form	niebłocistości	niebłocistość	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
+nieboczastą	polimorf-20261115.tab.gz	records	2853992	form	nieboczastą	nieboczasty	adj:sg:inst:f:pos			polimorf	polimorf
+niebronowskościach	polimorf-20261115.tab.gz	records	2864575	form	niebronowskościach	niebronowskość	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+niebryłkowatości	polimorf-20261115.tab.gz	records	2866885	form	niebryłkowatości	niebryłkowatość	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
+niebudziszyńskości	polimorf-20261115.tab.gz	records	2869864	form	niebudziszyńskości	niebudziszyńskość	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
+nieburłacze	polimorf-20261115.tab.gz	records	2873140	form	nieburłacze	nieburłaczy	adj:sg:nom.voc:n:pos			polimorf	polimorf
+niebursztyniość	polimorf-20261115.tab.gz	records	2873598	form	niebursztyniość	niebursztyniość	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+niecekcyńskiemu	polimorf-20261115.tab.gz	records	2879546	form	niecekcyńskiemu	niecekcyński	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+niecementownianej	polimorf-20261115.tab.gz	records	2880712	form	niecementownianej	niecementowniany	adj:sg:loc:f:pos			polimorf	polimorf
+niechanowianina	polimorf-20261115.tab.gz	records	2884365	form	niechanowianina	niechanowianin	subst:sg:gen.acc:m1	nazwa_pospolita		polimorf	polimorf
+niecharakteropatyczność	polimorf-20261115.tab.gz	records	2884696	form	niecharakteropatyczność	niecharakteropatyczność	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+niechodaczkowym	polimorf-20261115.tab.gz	records	2891184	form	niechodaczkowym	niechodaczkowy	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+niechrabąszczowatym	polimorf-20261115.tab.gz	records	2893698	form	niechrabąszczowatym	niechrabąszczowaty	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
+niechudziusieńki	polimorf-20261115.tab.gz	records	2896850	form	niechudziusieńki	niechudziusieńki	adj:sg:acc:m3:pos			polimorf	polimorf
+nienieceniu	polimorf-20261115.tab.gz	records	2899861	form	nienieceniu	niecić	ger:sg:dat.loc:n:imperf:neg			polimorf	polimorf
+nieciepłostałe	polimorf-20261115.tab.gz	records	2904115	form	nieciepłostałe	nieciepłostały	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
+niecięgnową	polimorf-20261115.tab.gz	records	2905261	form	niecięgnową	niecięgnowy	adj:sg:acc:f:pos			polimorf	polimorf
+nieczarnolistności	polimorf-20261115.tab.gz	records	2916555	form	nieczarnolistności	nieczarnolistność	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+nieczteroosiową	polimorf-20261115.tab.gz	records	2925346	form	nieczteroosiową	nieczteroosiowy	adj:sg:inst:f:pos			polimorf	polimorf
+niedebitowości	polimorf-20261115.tab.gz	records	2935040	form	niedebitowości	niedebitowość	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
+niedemagogicznej	polimorf-20261115.tab.gz	records	2939417	form	niedemagogicznej	niedemagogiczny	adj:sg:loc:f:pos			polimorf	polimorf
+niediamentonośny	polimorf-20261115.tab.gz	records	2947816	form	niediamentonośny	niediamentonośny	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+niediastatyczne	polimorf-20261115.tab.gz	records	2948079	form	niediastatyczne	niediastatyczny	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
+niedolewach	polimorf-20261115.tab.gz	records	2957871	form	niedolewach	niedolew	subst:pl:loc:m3	nazwa_pospolita		polimorf	polimorf
+niedowidziałbym	polimorf-20261115.tab.gz	records	2967243	form	niedowidziałbym	niedowidzieć	cond:sg:m1.m2.m3:pri:imperf			polimorf	polimorf
+niedramaturgiczny	polimorf-20261115.tab.gz	records	2968903	form	niedramaturgiczny	niedramaturgiczny	adj:sg:acc:m3:pos			polimorf	polimorf
+niedraperiowe	polimorf-20261115.tab.gz	records	2969121	form	niedraperiowe	niedraperiowy	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
+niedzwonniczości	polimorf-20261115.tab.gz	records	3000906	form	niedzwonniczości	niedzwonniczość	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
+nieekstatycznych	polimorf-20261115.tab.gz	records	3007834	form	nieekstatycznych	nieekstatyczny	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+nieelementarzowości	polimorf-20261115.tab.gz	records	3011774	form	nieelementarzowości	nieelementarzowość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+nieempirową	polimorf-20261115.tab.gz	records	3013917	form	nieempirową	nieempirowy	adj:sg:inst:f:pos			polimorf	polimorf
+nieenkaustyczności	polimorf-20261115.tab.gz	records	3015519	form	nieenkaustyczności	nieenkaustyczność	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
+nieepistolarna	polimorf-20261115.tab.gz	records	3017598	form	nieepistolarna	nieepistolarny	adj:sg:nom.voc:f:pos			polimorf	polimorf
+nieeskapistyczna	polimorf-20261115.tab.gz	records	3019681	form	nieeskapistyczna	nieeskapistyczny	adj:sg:nom.voc:f:pos			polimorf	polimorf
+nieeurowalutowości	polimorf-20261115.tab.gz	records	3022720	form	nieeurowalutowości	nieeurowalutowość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+niefinezyjną	polimorf-20261115.tab.gz	records	3034946	form	niefinezyjną	niefinezyjny	adj:sg:acc:f:pos			polimorf	polimorf
+nieflawinowy	polimorf-20261115.tab.gz	records	3037501	form	nieflawinowy	nieflawinowy	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+niefokowemu	polimorf-20261115.tab.gz	records	3039457	form	niefokowemu	niefokowy	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+nieforemności	polimorf-20261115.tab.gz	records	3040855	form	nieforemności	nieforemność	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
+niefotokomórkowe	polimorf-20261115.tab.gz	records	3043378	form	niefotokomórkowe	niefotokomórkowy	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
+niefunkcjonalnościami	polimorf-20261115.tab.gz	records	3048116	form	niefunkcjonalnościami	niefunkcjonalność	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
+niefunkowe	polimorf-20261115.tab.gz	records	3048205	form	niefunkowe	niefunkowy	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
+niegastarbeiterskiej	polimorf-20261115.tab.gz	records	3054231	form	niegastarbeiterskiej	niegastarbeiterski	adj:sg:loc:f:pos			polimorf	polimorf
+niegorzykowskościami	polimorf-20261115.tab.gz	records	3073524	form	niegorzykowskościami	niegorzykowskość	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
+niegranulometrycznego	polimorf-20261115.tab.gz	records	3078442	form	niegranulometrycznego	niegranulometryczny	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+niegwarantowanym	polimorf-20261115.tab.gz	records	3088771	form	niegwarantowanym	niegwarantowany	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
+niegwarańską	polimorf-20261115.tab.gz	records	3088776	form	niegwarańską	niegwarański	adj:sg:acc:f:pos			polimorf	polimorf
+niegzowatą	polimorf-20261115.tab.gz	records	3089825	form	niegzowatą	niegzowaty	adj:sg:acc:f:pos			polimorf	polimorf
+nieharcerskość	polimorf-20261115.tab.gz	records	3093132	form	nieharcerskość	nieharcerskość	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+nieigrzyskowy	polimorf-20261115.tab.gz	records	3114796	form	nieigrzyskowy	nieigrzyskowy	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+nieindiańską	polimorf-20261115.tab.gz	records	3119600	form	nieindiańską	nieindiański	adj:sg:inst:f:pos			polimorf	polimorf
+nieinstruktywnych	polimorf-20261115.tab.gz	records	3124213	form	nieinstruktywnych	nieinstruktywny	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+nieistryjskie	polimorf-20261115.tab.gz	records	3130884	form	nieistryjskie	nieistryjski	adj:sg:acc:n:pos			polimorf	polimorf
+niejakobińskość	polimorf-20261115.tab.gz	records	3135024	form	niejakobińskość	niejakobińskość	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+niejaskiniowymi	polimorf-20261115.tab.gz	records	3137551	form	niejaskiniowymi	niejaskiniowy	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
+niejaszowiecka	polimorf-20261115.tab.gz	records	3139863	form	niejaszowiecka	niejaszowiecki	adjp:gen			polimorf	polimorf
+niejednogłoskowy	polimorf-20261115.tab.gz	records	3143859	form	niejednogłoskowy	niejednogłoskowy	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+niejednoklamrowemu	polimorf-20261115.tab.gz	records	3144500	form	niejednoklamrowemu	niejednoklamrowy	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+niejednookim	polimorf-20261115.tab.gz	records	3146099	form	niejednookim	niejednooki	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+niejednorazowego	polimorf-20261115.tab.gz	records	3147340	form	niejednorazowego	niejednorazowy	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+niejednouchości	polimorf-20261115.tab.gz	records	3149309	form	niejednouchości	niejednouchość	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
+niejednozwojny	polimorf-20261115.tab.gz	records	3150544	form	niejednozwojny	niejednozwojny	adj:sg:acc:m3:pos			polimorf	polimorf
+niejezdniowości	polimorf-20261115.tab.gz	records	3152885	form	niejezdniowości	niejezdniowość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+niejudaszowym	polimorf-20261115.tab.gz	records	3155825	form	niejudaszowym	niejudaszowy	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+niekajecikowej	polimorf-20261115.tab.gz	records	3160049	form	niekajecikowej	niekajecikowy	adj:sg:dat:f:pos			polimorf	polimorf
+niekalistego	polimorf-20261115.tab.gz	records	3161942	form	niekalistego	niekalisty	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+niekiełbasowe	polimorf-20261115.tab.gz	records	3186018	form	niekiełbasowe	niekiełbasowy	adj:sg:acc:n:pos			polimorf	polimorf
+niekilkuwierszowym	polimorf-20261115.tab.gz	records	3191071	form	niekilkuwierszowym	niekilkuwierszowy	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+niekinestetyczną	polimorf-20261115.tab.gz	records	3191809	form	niekinestetyczną	niekinestetyczny	adj:sg:acc:f:pos			polimorf	polimorf
+niekinestezyjnych	polimorf-20261115.tab.gz	records	3191847	form	niekinestezyjnych	niekinestezyjny	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+nieklaryfikacyjny	polimorf-20261115.tab.gz	records	3193938	form	nieklaryfikacyjny	nieklaryfikacyjny	adj:sg:acc:m3:pos			polimorf	polimorf
+nieklejarska	polimorf-20261115.tab.gz	records	3195166	form	nieklejarska	nieklejarski	adj:sg:nom.voc:f:pos			polimorf	polimorf
+nieklukowskich	polimorf-20261115.tab.gz	records	3198398	form	nieklukowskich	nieklukowski	adj:pl:acc:m1:pos			polimorf	polimorf
+niekłaczkowatą	polimorf-20261115.tab.gz	records	3198603	form	niekłaczkowatą	niekłaczkowaty	adj:sg:inst:f:pos			polimorf	polimorf
+niekomercyjnych	polimorf-20261115.tab.gz	records	3211048	form	niekomercyjnych	niekomercyjny	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+niekontraktowości	polimorf-20261115.tab.gz	records	3221294	form	niekontraktowości	niekontraktowość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+niekopytnych	polimorf-20261115.tab.gz	records	3225295	form	niekopytnych	niekopytny	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+niekorycińskości	polimorf-20261115.tab.gz	records	3228682	form	niekorycińskości	niekorycińskość	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
+niekorytarzowemu	polimorf-20261115.tab.gz	records	3228810	form	niekorytarzowemu	niekorytarzowy	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+niekreskówkowego	polimorf-20261115.tab.gz	records	3239349	form	niekreskówkowego	niekreskówkowy	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+niekrypniańskim	polimorf-20261115.tab.gz	records	3247887	form	niekrypniańskim	niekrypniański	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+nielaskowaną	polimorf-20261115.tab.gz	records	3268093	form	nielaskowaną	nielaskowany	adj:sg:acc:f:pos			polimorf	polimorf
+nielepkim	polimorf-20261115.tab.gz	records	3274126	form	nielepkim	nielepki	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+nielitewskiej	polimorf-20261115.tab.gz	records	3283589	form	nielitewskiej	nielitewski	adj:sg:loc:f:pos			polimorf	polimorf
+nielulkowym	polimorf-20261115.tab.gz	records	3290618	form	nielulkowym	nielulkowy	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+nielusińskiego	polimorf-20261115.tab.gz	records	3291402	form	nielusińskiego	nielusiński	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+niemajeutyczny	polimorf-20261115.tab.gz	records	3308991	form	niemajeutyczny	niemajeutyczny	adj:sg:acc:m3:pos			polimorf	polimorf
+niemakakowatym	polimorf-20261115.tab.gz	records	3309885	form	niemakakowatym	niemakakowaty	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+niemandarynowymi	polimorf-20261115.tab.gz	records	3316045	form	niemandarynowymi	niemandarynowy	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
+niematówkowymi	polimorf-20261115.tab.gz	records	3325040	form	niematówkowymi	niematówkowy	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
+niemuzeograficzności	polimorf-20261115.tab.gz	records	3376676	form	niemuzeograficzności	niemuzeograficzność	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
+nienadorganicznych	polimorf-20261115.tab.gz	records	3383578	form	nienadorganicznych	nienadorganiczny	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+nienasieniotwórczą	polimorf-20261115.tab.gz	records	3395571	form	nienasieniotwórczą	nienasieniotwórczy	adj:sg:inst:f:pos			polimorf	polimorf
+nienauruańskimi	polimorf-20261115.tab.gz	records	3398378	form	nienauruańskimi	nienauruański	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
+nienawilżające	polimorf-20261115.tab.gz	records	3399274	form	nienawilżające	nienawilżający	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
+nienowosłupskość	polimorf-20261115.tab.gz	records	3418373	form	nienowosłupskość	nienowosłupskość	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+nieobrokowościach	polimorf-20261115.tab.gz	records	3427650	form	nieobrokowościach	nieobrokowość	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+nieociupeńkie	polimorf-20261115.tab.gz	records	3432574	form	nieociupeńkie	nieociupeńki	adj:sg:nom.voc:n:pos			polimorf	polimorf
+nieodczepny	polimorf-20261115.tab.gz	records	3434374	form	nieodczepny	nieodczepny	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+nieoddawczy	polimorf-20261115.tab.gz	records	3434758	form	nieoddawczy	nieoddawczy	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+nieodgałęźności	polimorf-20261115.tab.gz	records	3435385	form	nieodgałęźności	nieodgałęźność	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
+nieodlotnej	polimorf-20261115.tab.gz	records	3436476	form	nieodlotnej	nieodlotny	adj:sg:loc:f:pos			polimorf	polimorf
+nieodlotowości	polimorf-20261115.tab.gz	records	3436500	form	nieodlotowości	nieodlotowość	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
+nieodprężeniowa	polimorf-20261115.tab.gz	records	3438540	form	nieodprężeniowa	nieodprężeniowy	adj:sg:nom.voc:f:pos			polimorf	polimorf
+nieodtwarzalnych	polimorf-20261115.tab.gz	records	3441306	form	nieodtwarzalnych	nieodtwarzalny	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+nieorgandynowości	polimorf-20261115.tab.gz	records	3462712	form	nieorgandynowości	nieorgandynowość	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
+nieostiackim	polimorf-20261115.tab.gz	records	3470970	form	nieostiackim	nieostiacki	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+nieośrodkowy	polimorf-20261115.tab.gz	records	3476057	form	nieośrodkowy	nieośrodkowy	adj:sg:acc:m3:pos			polimorf	polimorf
+nieowczym	polimorf-20261115.tab.gz	records	3478425	form	nieowczym	nieowczy	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+nieowowegetariańskich	polimorf-20261115.tab.gz	records	3478996	form	nieowowegetariańskich	nieowowegetariański	adj:pl:acc:m1:pos			polimorf	polimorf
+nieozimościach	polimorf-20261115.tab.gz	records	3479739	form	nieozimościach	nieozimość	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+niepasatowość	polimorf-20261115.tab.gz	records	3496981	form	niepasatowość	niepasatowość	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+niepielgrzymkowymi	polimorf-20261115.tab.gz	records	3513265	form	niepielgrzymkowymi	niepielgrzymkowy	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
+niepiersiopłetwości	polimorf-20261115.tab.gz	records	3514129	form	niepiersiopłetwości	niepiersiopłetwość	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+niepocieszycielskość	polimorf-20261115.tab.gz	records	3536938	form	niepocieszycielskość	niepocieszycielskość	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+niepodcieniowym	polimorf-20261115.tab.gz	records	3539036	form	niepodcieniowym	niepodcieniowy	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+niepodpiłym	polimorf-20261115.tab.gz	records	3544803	form	niepodpiłym	niepodpiły	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+niepodskórności	polimorf-20261115.tab.gz	records	3547198	form	niepodskórności	niepodskórność	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
+niepodsłownego	polimorf-20261115.tab.gz	records	3547345	form	niepodsłownego	niepodsłowny	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+niepojałtańskie	polimorf-20261115.tab.gz	records	3553828	form	niepojałtańskie	niepojałtański	adj:sg:nom.voc:n:pos			polimorf	polimorf
+niepolipropylenowym	polimorf-20261115.tab.gz	records	3560034	form	niepolipropylenowym	niepolipropylenowy	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+niepolitycznie	polimorf-20261115.tab.gz	records	3560584	form	niepolitycznie	niepolitycznie	adv:pos			polimorf	polimorf
+niepomponiaści	polimorf-20261115.tab.gz	records	3565153	form	niepomponiaści	niepomponiasty	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+niepośrednie	polimorf-20261115.tab.gz	records	3581628	form	niepośrednie	niepośredni	adj:sg:acc:n:pos			polimorf	polimorf
+niepozaakademickością	polimorf-20261115.tab.gz	records	3587854	form	niepozaakademickością	niepozaakademickość	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+niepozapalnych	polimorf-20261115.tab.gz	records	3591040	form	niepozapalnych	niepozapalny	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+niepółostrym	polimorf-20261115.tab.gz	records	3601709	form	niepółostrym	niepółostry	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+nieprawdopodobność	polimorf-20261115.tab.gz	records	3609335	form	nieprawdopodobność	nieprawdopodobność	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+nieprezentystycznych	polimorf-20261115.tab.gz	records	3614548	form	nieprezentystycznych	nieprezentystyczny	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+nieprodromalnemu	polimorf-20261115.tab.gz	records	3616843	form	nieprodromalnemu	nieprodromalny	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+nieprohibicyjność	polimorf-20261115.tab.gz	records	3618057	form	nieprohibicyjność	nieprohibicyjność	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+nieprotekcjonalnej	polimorf-20261115.tab.gz	records	3623378	form	nieprotekcjonalnej	nieprotekcjonalny	adj:sg:loc:f:pos			polimorf	polimorf
+niepróżniusieńkości	polimorf-20261115.tab.gz	records	3625887	form	niepróżniusieńkości	niepróżniusieńkość	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+nieprzeciwchemicznej	polimorf-20261115.tab.gz	records	3629970	form	nieprzeciwchemicznej	nieprzeciwchemiczny	adj:sg:gen:f:pos			polimorf	polimorf
+nieprzeciwpancernościami	polimorf-20261115.tab.gz	records	3632802	form	nieprzeciwpancernościami	nieprzeciwpancerność	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
+nieprzeciwzakłóceniowej	polimorf-20261115.tab.gz	records	3635123	form	nieprzeciwzakłóceniowej	nieprzeciwzakłóceniowy	adj:sg:dat:f:pos			polimorf	polimorf
+nieprzedmeczowościom	polimorf-20261115.tab.gz	records	3638748	form	nieprzedmeczowościom	nieprzedmeczowość	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+nieprzejażdżkową	polimorf-20261115.tab.gz	records	3644778	form	nieprzejażdżkową	nieprzejażdżkowy	adj:sg:inst:f:pos			polimorf	polimorf
+nieprzeosobliwej	polimorf-20261115.tab.gz	records	3649511	form	nieprzeosobliwej	nieprzeosobliwy	adj:sg:dat:f:pos			polimorf	polimorf
+nieprzerosłego	polimorf-20261115.tab.gz	records	3651139	form	nieprzerosłego	nieprzerosły	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+nieprzestawialnego	polimorf-20261115.tab.gz	records	3652980	form	nieprzestawialnego	nieprzestawialny	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+nieprzychodnych	polimorf-20261115.tab.gz	records	3659567	form	nieprzychodnych	nieprzychodny	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+nieprzytęchłej	polimorf-20261115.tab.gz	records	3670063	form	nieprzytęchłej	nieprzytęchły	adj:sg:gen:f:pos			polimorf	polimorf
+niepsychogenność	polimorf-20261115.tab.gz	records	3674509	form	niepsychogenność	niepsychogenność	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+nie-PWN-owskie	polimorf-20261115.tab.gz	records	3680533	form	nie-PWN-owskie	nie-PWN-owski	adj:sg:nom.voc:n:pos			polimorf	polimorf
+nierajowościach	polimorf-20261115.tab.gz	records	3687401	form	nierajowościach	nierajowość	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+nierakowickimi	polimorf-20261115.tab.gz	records	3687756	form	nierakowickimi	nierakowicki	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
+nierodzinnym	polimorf-20261115.tab.gz	records	3705374	form	nierodzinnym	nierodzinny	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+nierozgniewany	polimorf-20261115.tab.gz	records	3713294	form	nierozgniewany	nierozgniewany	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+nierozpoznawalną	polimorf-20261115.tab.gz	records	3718316	form	nierozpoznawalną	nierozpoznawalny	adj:sg:inst:f:pos			polimorf	polimorf
+nierozsądniejsza	polimorf-20261115.tab.gz	records	3719970	form	nierozsądniejsza	nierozsądny	adj:sg:nom.voc:f:com		rzad.	polimorf	polimorf
+nierównoleżnikowościom	polimorf-20261115.tab.gz	records	3724402	form	nierównoleżnikowościom	nierównoleżnikowość	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+nieróżowosiności	polimorf-20261115.tab.gz	records	3728576	form	nieróżowosiności	nieróżowosiność	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
+nierysiowości	polimorf-20261115.tab.gz	records	3736774	form	nierysiowości	nierysiowość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+niesamoostrzegawczy	polimorf-20261115.tab.gz	records	3745766	form	niesamoostrzegawczy	niesamoostrzegawczy	adj:sg:acc:m3:pos			polimorf	polimorf
+niescrabblowościom	polimorf-20261115.tab.gz	records	3753512	form	niescrabblowościom	niescrabblowość	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+niesezamowatych	polimorf-20261115.tab.gz	records	3759725	form	niesezamowatych	niesezamowaty	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+niesisalowymi	polimorf-20261115.tab.gz	records	3768253	form	niesisalowymi	niesisalowy	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
+niesiwiutkiego	polimorf-20261115.tab.gz	records	3768725	form	niesiwiutkiego	niesiwiutki	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+nieskaningowe	polimorf-20261115.tab.gz	records	3770424	form	nieskaningowe	nieskaningowy	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
+nieskonfederowanym	polimorf-20261115.tab.gz	records	3773965	form	nieskonfederowanym	nieskonfederowany	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
+niesłodkomdlący	polimorf-20261115.tab.gz	records	3781131	form	niesłodkomdlący	niesłodkomdlący	adj:sg:acc:m3:pos			polimorf	polimorf
+niesocjologicznością	polimorf-20261115.tab.gz	records	3789009	form	niesocjologicznością	niesocjologiczność	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+niespedytorską	polimorf-20261115.tab.gz	records	3795979	form	niespedytorską	niespedytorski	adj:sg:acc:f:pos			polimorf	polimorf
+niespędowościach	polimorf-20261115.tab.gz	records	3796641	form	niespędowościach	niespędowość	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+niespontanicznej	polimorf-20261115.tab.gz	records	3800319	form	niespontanicznej	niespontaniczny	adj:sg:gen:f:pos			polimorf	polimorf
+niesrebrnolistnymi	polimorf-20261115.tab.gz	records	3804819	form	niesrebrnolistnymi	niesrebrnolistny	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
+niesrebrnouste	polimorf-20261115.tab.gz	records	3805255	form	niesrebrnouste	niesrebrnousty	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
+niestatusowy	polimorf-20261115.tab.gz	records	3812806	form	niestatusowy	niestatusowy	adj:sg:acc:m3:pos			polimorf	polimorf
+niesurakarckich	polimorf-20261115.tab.gz	records	3833311	form	niesurakarckich	niesurakarcki	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+niesygnalizacyjności	polimorf-20261115.tab.gz	records	3836646	form	niesygnalizacyjności	niesygnalizacyjność	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+niesyndromowemu	polimorf-20261115.tab.gz	records	3838779	form	niesyndromowemu	niesyndromowy	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+nieszczypowatej	polimorf-20261115.tab.gz	records	3848984	form	nieszczypowatej	nieszczypowaty	adj:sg:loc:f:pos			polimorf	polimorf
+nieszlamowniczym	polimorf-20261115.tab.gz	records	3856008	form	nieszlamowniczym	nieszlamowniczy	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
+nieszupasowość	polimorf-20261115.tab.gz	records	3862092	form	nieszupasowość	nieszupasowość	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+nieszybciuteńkich	polimorf-20261115.tab.gz	records	3862858	form	nieszybciuteńkich	nieszybciuteńki	adj:pl:acc:m1:pos			polimorf	polimorf
+nieśledzionowym	polimorf-20261115.tab.gz	records	3866960	form	nieśledzionowym	nieśledzionowy	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
+nieświniowaci	polimorf-20261115.tab.gz	records	3878516	form	nieświniowaci	nieświniowaty	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+nieświteziankowatych	polimorf-20261115.tab.gz	records	3878876	form	nieświteziankowatych	nieświteziankowaty	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+nietarczowatego	polimorf-20261115.tab.gz	records	3884036	form	nietarczowatego	nietarczowaty	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+nieterpenowe	polimorf-20261115.tab.gz	records	3893913	form	nieterpenowe	nieterpenowy	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
+nietłoczliwą	polimorf-20261115.tab.gz	records	3896829	form	nietłoczliwą	nietłoczliwy	adj:sg:acc:f:pos			polimorf	polimorf
+nietłukące	polimorf-20261115.tab.gz	records	3897081	form	nietłukące	nietłukący	adj:sg:acc:n:pos			polimorf	polimorf
+nietomaszowym	polimorf-20261115.tab.gz	records	3898937	form	nietomaszowym	nietomaszowy	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+nietrondheimskiego	polimorf-20261115.tab.gz	records	3909564	form	nietrondheimskiego	nietrondheimski	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+nietrypolitańskie	polimorf-20261115.tab.gz	records	3915436	form	nietrypolitańskie	nietrypolitański	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
+nietussowych	polimorf-20261115.tab.gz	records	3925696	form	nietussowych	nietussowy	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+nietwarożkarskości	polimorf-20261115.tab.gz	records	3926883	form	nietwarożkarskości	nietwarożkarskość	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+nieukrwionością	polimorf-20261115.tab.gz	records	3936687	form	nieukrwionością	nieukrwioność	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+niewarmijską	polimorf-20261115.tab.gz	records	3956385	form	niewarmijską	niewarmijski	adj:sg:acc:f:pos			polimorf	polimorf
+niewczasowym	polimorf-20261115.tab.gz	records	3961139	form	niewczasowym	niewczasowy	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
+niewdziankową	polimorf-20261115.tab.gz	records	3962439	form	niewdziankową	niewdziankowy	adj:sg:acc:f:pos			polimorf	polimorf
+niewewnątrzkrajowej	polimorf-20261115.tab.gz	records	3966589	form	niewewnątrzkrajowej	niewewnątrzkrajowy	adj:sg:gen:f:pos			polimorf	polimorf
+niewidzewskie	polimorf-20261115.tab.gz	records	3972570	form	niewidzewskie	niewidzewski	adj:sg:nom.voc:n:pos			polimorf	polimorf
+niewizeńskim	polimorf-20261115.tab.gz	records	3994637	form	niewizeńskim	niewizeński	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
+niewizeńskości	polimorf-20261115.tab.gz	records	3994648	form	niewizeńskości	niewizeńskość	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
+niewłogawemu	polimorf-20261115.tab.gz	records	3997080	form	niewłogawemu	niewłogawy	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+niewólczyńskie	polimorf-20261115.tab.gz	records	4006133	form	niewólczyńskie	niewólczyński	adj:sg:acc:n:pos			polimorf	polimorf
+niewydalniczej	polimorf-20261115.tab.gz	records	4020811	form	niewydalniczej	niewydalniczy	adj:sg:dat:f:pos			polimorf	polimorf
+niewykładowczy	polimorf-20261115.tab.gz	records	4023879	form	niewykładowczy	niewykładowczy	adj:sg:acc:m3:pos			polimorf	polimorf
+niewziernikowych	polimorf-20261115.tab.gz	records	4039048	form	niewziernikowych	niewziernikowy	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+niezagasłym	polimorf-20261115.tab.gz	records	4046318	form	niezagasłym	niezagasły	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+niezakładowymi	polimorf-20261115.tab.gz	records	4049615	form	niezakładowymi	niezakładowy	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
+niezalęgłego	polimorf-20261115.tab.gz	records	4051759	form	niezalęgłego	niezalęgły	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+niezapędności	polimorf-20261115.tab.gz	records	4056669	form	niezapędności	niezapędność	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+niezapoznawczych	polimorf-20261115.tab.gz	records	4057972	form	niezapoznawczych	niezapoznawczy	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+niezażenowanym	polimorf-20261115.tab.gz	records	4068315	form	niezażenowanym	niezażenowany	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+niezdarnemu	polimorf-20261115.tab.gz	records	4072446	form	niezdarnemu	niezdarny	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+nieziarnisty	polimorf-20261115.tab.gz	records	4082398	form	nieziarnisty	nieziarnisty	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+niezielonawobiałościami	polimorf-20261115.tab.gz	records	4082876	form	niezielonawobiałościami	niezielonawobiałość	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
+niezmazaną	polimorf-20261115.tab.gz	records	4091453	form	niezmazaną	niezmazany	adj:sg:acc:f:pos			polimorf	polimorf
+niezmordowanej	polimorf-20261115.tab.gz	records	4093095	form	niezmordowanej	niezmordowany	adj:sg:loc:f:pos			polimorf	polimorf
+nieznikłościami	polimorf-20261115.tab.gz	records	4095529	form	nieznikłościami	nieznikłość	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
+niezwiązany	polimorf-20261115.tab.gz	records	4101055	form	niezwiązany	niezwiązany	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+niezwojowego	polimorf-20261115.tab.gz	records	4102586	form	niezwojowego	niezwojowy	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+nieżałośnym	polimorf-20261115.tab.gz	records	4105945	form	nieżałośnym	nieżałośny	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+nieżarliwości	polimorf-20261115.tab.gz	records	4106167	form	nieżarliwości	nieżarliwość	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
+nieżółtawobladości	polimorf-20261115.tab.gz	records	4110803	form	nieżółtawobladości	nieżółtawobladość	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
+nieżółtawobrązowawe	polimorf-20261115.tab.gz	records	4110844	form	nieżółtawobrązowawe	nieżółtawobrązowawy	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
+nieżwanowieckości	polimorf-20261115.tab.gz	records	4113785	form	nieżwanowieckości	nieżwanowieckość	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+nieżyznorodnemu	polimorf-20261115.tab.gz	records	4116364	form	nieżyznorodnemu	nieżyznorodny	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+niklujmy	polimorf-20261115.tab.gz	records	4118259	form	niklujmy	niklować	impt:pl:pri:imperf			polimorf	polimorf
+Nikobarom	polimorf-20261115.tab.gz	records	4118541	form	Nikobarom	Nikobar	subst:pl:dat:m3	człon_nazwy_geograficznej	zwykle_lp	polimorf	polimorf
+niskowitaminowości	polimorf-20261115.tab.gz	records	4121584	form	niskowitaminowości	niskowitaminowość	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+nochalkowi	polimorf-20261115.tab.gz	records	4127924	form	nochalkowi	nochalek	subst:sg:dat:m3	nazwa_pospolita		polimorf	polimorf
+nienogujący	polimorf-20261115.tab.gz	records	4129799	form	nienogujący	nogować	pact:sg:nom.voc:m1.m2.m3:imperf:neg			polimorf	polimorf
+notorycznej	polimorf-20261115.tab.gz	records	4137604	form	notorycznej	notoryczny	adj:sg:dat:f:pos			polimorf	polimorf
+nowodworzanom	polimorf-20261115.tab.gz	records	4141661	form	nowodworzanom	nowodworzanin	subst:pl:dat:m1	nazwa_pospolita		polimorf	polimorf
+obcałowujące	polimorf-20261115.tab.gz	records	4157549	form	obcałowujące	obcałowywać	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff			polimorf	polimorf
+obciążyło	polimorf-20261115.tab.gz	records	4159459	form	obciążyło	obciążyć	praet:sg:n:perf			polimorf	polimorf
+nieobcinaniach	polimorf-20261115.tab.gz	records	4160262	form	nieobcinaniach	obcinać	ger:pl:loc:n:imperf:neg			polimorf	polimorf
+obcożywności	polimorf-20261115.tab.gz	records	4161988	form	obcożywności	obcożywność	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
+obheblowującym	polimorf-20261115.tab.gz	records	4174997	form	obheblowującym	obheblowywać	pact:pl:dat:m1.m2.m3.f.n:imperf:aff			polimorf	polimorf
+obieralnio	polimorf-20261115.tab.gz	records	4177930	form	obieralnio	obieralnia	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
+obijanymi	polimorf-20261115.tab.gz	records	4178569	form	obijanymi	obijać	ppas:pl:inst:m1.m2.m3.f.n:imperf:aff			polimorf	polimorf
+oblicza	polimorf-20261115.tab.gz	records	4188829	form	oblicza	oblicze	subst:pl:nom.acc.voc:n:ncol	nazwa_pospolita		polimorf	polimorf
+nieoblukrowującym	polimorf-20261115.tab.gz	records	4190579	form	nieoblukrowującym	oblukrowywać	pact:sg:inst.loc:m1.m2.m3.n:imperf:neg			polimorf	polimorf
+nieobłuskany	polimorf-20261115.tab.gz	records	4195800	form	nieobłuskany	obłuskać	ppas:sg:nom.voc:m1.m2.m3:perf:neg			polimorf	polimorf
+obmierzającej	polimorf-20261115.tab.gz	records	4197995	form	obmierzającej	obmierzać	pact:sg:gen.dat.loc:f:imperf:aff		przest.	polimorf	polimorf
+nieobmurowującego	polimorf-20261115.tab.gz	records	4200038	form	nieobmurowującego	obmurowywać	pact:sg:acc:m1.m2:imperf:neg			polimorf	polimorf
+nieobrumieniających	polimorf-20261115.tab.gz	records	4215016	form	nieobrumieniających	obrumieniać	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
+obstrzyganie	polimorf-20261115.tab.gz	records	4228226	form	obstrzyganie	obstrzygać	ger:sg:nom.acc:n:imperf:aff			polimorf	polimorf
+obsyłajcie	polimorf-20261115.tab.gz	records	4229826	form	obsyłajcie	obsyłać	impt:pl:sec:imperf			polimorf	polimorf
+obtracę	polimorf-20261115.tab.gz	records	4237267	form	obtracę	obtracić	fin:sg:pri:perf		daw.	polimorf	polimorf
+oburzany	polimorf-20261115.tab.gz	records	4241148	form	oburzany	oburzać	ppas:sg:nom.voc:m1.m2.m3:imperf:aff			polimorf	polimorf
+ocembrowali	polimorf-20261115.tab.gz	records	4250349	form	ocembrowali	ocembrować	praet:pl:m1:ter:perf			polimorf	polimorf
+ochrończym	polimorf-20261115.tab.gz	records	4256829	form	ochrończym	ochrończy	adj:sg:inst:m1.m2.m3.n:pos		daw.	polimorf	polimorf
+ociekłego	polimorf-20261115.tab.gz	records	4259995	form	ociekłego	ociekły	adj:sg:gen:m1.m2.m3.n:pos		daw.	polimorf	polimorf
+nieocierniającym	polimorf-20261115.tab.gz	records	4261528	form	nieocierniającym	ocierniać	pact:pl:dat:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
+oczyniwszy	polimorf-20261115.tab.gz	records	4269021	form	oczyniwszy	oczynić	pant:perf		daw.	polimorf	polimorf
+odbolałą	polimorf-20261115.tab.gz	records	4275785	form	odbolałą	odbolały	adj:sg:inst:f:pos			polimorf	polimorf
+odcumowanemu	polimorf-20261115.tab.gz	records	4285301	form	odcumowanemu	odcumować	ppas:sg:dat:m1.m2.m3.n:perf:aff			polimorf	polimorf
+odegrzewasz	polimorf-20261115.tab.gz	records	4295386	form	odegrzewasz	odegrzewać	fin:sg:sec:imperf			polimorf	polimorf
+nieodfasowanie	polimorf-20261115.tab.gz	records	4299153	form	nieodfasowanie	odfasować	ger:sg:nom.acc:n:perf:neg			polimorf	polimorf
+odgroziłeś	polimorf-20261115.tab.gz	records	4305939	form	odgroziłeś	odgrozić	praet:sg:m1.m2.m3:sec:perf		przest.	polimorf	polimorf
+nieodkaligrafowań	polimorf-20261115.tab.gz	records	4313031	form	nieodkaligrafowań	odkaligrafować	ger:pl:gen:n:perf:neg		przest.	polimorf	polimorf
+odkopań	polimorf-20261115.tab.gz	records	4319325	form	odkopań	odkopać	ger:pl:gen:n:perf:aff			polimorf	polimorf
+odliczały	polimorf-20261115.tab.gz	records	4327432	form	odliczały	odliczać	praet:pl:m2.m3.f.n:ter:imperf			polimorf	polimorf
+odnajdowałam	polimorf-20261115.tab.gz	records	4341357	form	odnajdowałam	odnajdować	praet:sg:f:pri:imperf			polimorf	polimorf
+odosobnieniu	polimorf-20261115.tab.gz	records	4345530	form	odosobnieniu	odosobnienie	subst:sg:loc:n:ncol	nazwa_pospolita		polimorf	polimorf
+odpersonifikowane	polimorf-20261115.tab.gz	records	4349708	form	odpersonifikowane	odpersonifikować	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:aff			polimorf	polimorf
+odpokutowywałybyśmy	polimorf-20261115.tab.gz	records	4357403	form	odpokutowywałybyśmy	odpokutowywać	cond:pl:m2.m3.f.n:pri:imperf			polimorf	polimorf
+odpopielałoby	polimorf-20261115.tab.gz	records	4358754	form	odpopielałoby	odpopielać	cond:sg:n:ter:imperf			polimorf	polimorf
+odpowiedzialno	polimorf-20261115.tab.gz	records	4359737	form	odpowiedzialno	odpowiedzialny	adja			polimorf	polimorf
+odrąbałaś	polimorf-20261115.tab.gz	records	4368893	form	odrąbałaś	odrąbać	praet:sg:f:sec:perf			polimorf	polimorf
+odręczny	polimorf-20261115.tab.gz	records	4371489	form	odręczny	odręczny	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+odróżnialiście	polimorf-20261115.tab.gz	records	4373681	form	odróżnialiście	odróżniać	praet:pl:m1:sec:imperf			polimorf	polimorf
+odróżnieniu	polimorf-20261115.tab.gz	records	4374108	form	odróżnieniu	odróżnienie	subst:sg:loc:n:ncol	nazwa_pospolita		polimorf	polimorf
+odrzezanemu	polimorf-20261115.tab.gz	records	4376744	form	odrzezanemu	odrzezać	ppas:sg:dat:m1.m2.m3.n:perf:aff		przest.	polimorf	polimorf
+odskórzyłyby	polimorf-20261115.tab.gz	records	4382135	form	odskórzyłyby	odskórzyć	cond:pl:m2.m3.f.n:ter:perf		rzad.	polimorf	polimorf
+odszczepanymi	polimorf-20261115.tab.gz	records	4391879	form	odszczepanymi	odszczepać	ppas:pl:inst:m1.m2.m3.f.n:perf:aff		rzad.	polimorf	polimorf
+odtarasuję	polimorf-20261115.tab.gz	records	4400760	form	odtarasuję	odtarasować	fin:sg:pri:perf			polimorf	polimorf
+odwalającą	polimorf-20261115.tab.gz	records	4407593	form	odwalającą	odwalać	pact:sg:acc.inst:f:imperf:aff			polimorf	polimorf
+odwiewnika	polimorf-20261115.tab.gz	records	4412157	form	odwiewnika	odwiewnik	subst:sg:gen:m3	nazwa_pospolita		polimorf	polimorf
+odwilżanym	polimorf-20261115.tab.gz	records	4413265	form	odwilżanym	odwilżać	ppas:pl:dat:m1.m2.m3.f.n:imperf:aff			polimorf	polimorf
+odzwierciadliłyby	polimorf-20261115.tab.gz	records	4423161	form	odzwierciadliłyby	odzwierciadlić	cond:pl:m2.m3.f.n:ter:perf			polimorf	polimorf
+odżegnujący	polimorf-20261115.tab.gz	records	4425048	form	odżegnujący	odżegnywać	pact:sg:nom.voc:m1.m2.m3:imperf:aff			polimorf	polimorf
+nieoganianiach	polimorf-20261115.tab.gz	records	4432472	form	nieoganianiach	oganiać	ger:pl:loc:n:imperf:neg		rzad.	polimorf	polimorf
+ogołoćmy	polimorf-20261115.tab.gz	records	4439160	form	ogołoćmy	ogołocić	impt:pl:pri:perf			polimorf	polimorf
+ogólnopaństwowości	polimorf-20261115.tab.gz	records	4440791	form	ogólnopaństwowości	ogólnopaństwowość	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
+ogórkiem	polimorf-20261115.tab.gz	records	4441668	form	ogórkiem	ogórek	subst:sg:inst:m2	nazwa_pospolita	pot.	polimorf	polimorf
+ogrzanego	polimorf-20261115.tab.gz	records	4445115	form	ogrzanego	ogrzać	ppas:sg:acc:m1.m2:perf:aff			polimorf	polimorf
+okowom	polimorf-20261115.tab.gz	records	4461353	form	okowom	oków	subst:pl:dat:m3	nazwa_pospolita		polimorf	polimorf
+Okraski	polimorf-20261115.tab.gz	records	4462761	form	Okraski	Okraska	subst:sg:gen:m1	nazwisko		polimorf	polimorf
+okrzesywaczu	polimorf-20261115.tab.gz	records	4468557	form	okrzesywaczu	okrzesywacz	subst:sg:loc:m1	nazwa_pospolita		polimorf	polimorf
+okultacja	polimorf-20261115.tab.gz	records	4472239	form	okultacja	okultacja	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+omaniłoś	polimorf-20261115.tab.gz	records	4489685	form	omaniłoś	omanić	praet:sg:n:sec:perf			polimorf	polimorf
+omieszkuję	polimorf-20261115.tab.gz	records	4493959	form	omieszkuję	omieszkiwać	fin:sg:pri:imperf			polimorf	polimorf
+opatóweckiego	polimorf-20261115.tab.gz	records	4508986	form	opatóweckiego	opatówecki	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+opieliłyście	polimorf-20261115.tab.gz	records	4514499	form	opieliłyście	opielić	praet:pl:m2.m3.f.n:sec:perf			polimorf	polimorf
+Opitek	polimorf-20261115.tab.gz	records	4519092	form	Opitek	Opitek	subst:sg:nom:m1	nazwisko		polimorf	polimorf
+opłużali	polimorf-20261115.tab.gz	records	4524604	form	opłużali	opłużać	praet:pl:m1:imperf		rzad.	polimorf	polimorf
+oporne	polimorf-20261115.tab.gz	records	4527205	form	oporne	oporny	adj:sg:acc:n:pos			polimorf	polimorf
+opowiadawczą	polimorf-20261115.tab.gz	records	4528148	form	opowiadawczą	opowiadawczy	adj:sg:acc:f:pos			polimorf	polimorf
+Oraczewom	polimorf-20261115.tab.gz	records	4538953	form	Oraczewom	Oraczew	subst:pl:dat:m3	nazwa_geograficzna		polimorf	polimorf
+orleance	polimorf-20261115.tab.gz	records	4546866	form	orleance	orleanka	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
+osiedlilibyście	polimorf-20261115.tab.gz	records	4563119	form	osiedlilibyście	osiedlić	cond:pl:m1:sec:perf			polimorf	polimorf
+osieracanego	polimorf-20261115.tab.gz	records	4564919	form	osieracanego	osieracać	ppas:sg:acc:m1.m2:imperf:aff		rzad.	polimorf	polimorf
+nieoszałamianymi	polimorf-20261115.tab.gz	records	4594669	form	nieoszałamianymi	oszałamiać	ppas:pl:inst:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
+oszelmowane	polimorf-20261115.tab.gz	records	4597532	form	oszelmowane	oszelmować	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:aff		daw.	polimorf	polimorf
+otęczowany	polimorf-20261115.tab.gz	records	4611875	form	otęczowany	otęczować	ppas:sg:nom.voc:m1.m2.m3:perf:aff			polimorf	polimorf
+owidziałyście	polimorf-20261115.tab.gz	records	4626202	form	owidziałyście	owidzieć	praet:pl:m2.m3.f.n:sec:perf		przest.	polimorf	polimorf
+owocarskiej	polimorf-20261115.tab.gz	records	4629057	form	owocarskiej	owocarski	adj:sg:loc:f:pos			polimorf	polimorf
+nieozłacań	polimorf-20261115.tab.gz	records	4634518	form	nieozłacań	ozłacać	ger:pl:gen:n:imperf:neg			polimorf	polimorf
+paliwami	polimorf-20261115.tab.gz	records	4659681	form	paliwami	paliwo	subst:pl:inst:n:ncol	nazwa_pospolita		polimorf	polimorf
+palmyreńskości	polimorf-20261115.tab.gz	records	4660866	form	palmyreńskości	palmyreńskość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+pałankę	polimorf-20261115.tab.gz	records	4662666	form	pałankę	pałanka	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+panerotyczny	polimorf-20261115.tab.gz	records	4668412	form	panerotyczny	panerotyczny	adj:sg:acc:m3:pos			polimorf	polimorf
+Pankowskich	polimorf-20261115.tab.gz	records	4670511	form	Pankowskich	Pankowski	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
+Pańkowskich	polimorf-20261115.tab.gz	records	4673427	form	Pańkowskich	Pańkowska	subst:pl:loc:f	nazwisko		polimorf	polimorf
+paraliterackim	polimorf-20261115.tab.gz	records	4682311	form	paraliterackim	paraliteracki	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+parkotali	polimorf-20261115.tab.gz	records	4689037	form	parkotali	parkotać	praet:pl:m1:imperf		rzad.	polimorf	polimorf
+parodiują	polimorf-20261115.tab.gz	records	4691304	form	parodiują	parodiować	fin:pl:ter:imperf			polimorf	polimorf
+parsowałabyś	polimorf-20261115.tab.gz	records	4694248	form	parsowałabyś	parsować	cond:sg:f:sec:imperf		jęz.|komp.	polimorf	polimorf
+partyzantowałbym	polimorf-20261115.tab.gz	records	4696961	form	partyzantowałbym	partyzantować	cond:sg:m1.m2.m3:pri:imperf			polimorf	polimorf
+Parzewom	polimorf-20261115.tab.gz	records	4698322	form	Parzewom	Parzew	subst:pl:dat:m3	nazwa_geograficzna		polimorf	polimorf
+pasamanem	polimorf-20261115.tab.gz	records	4699835	form	pasamanem	pasaman	subst:sg:inst:m3	nazwa_pospolita	daw.	polimorf	polimorf
+pasjonatach	polimorf-20261115.tab.gz	records	4702342	form	pasjonatach	pasjonat	subst:pl:loc:m1	nazwa_pospolita		polimorf	polimorf
+Patelskich	polimorf-20261115.tab.gz	records	4710835	form	Patelskich	Patelski	subst:pl:loc:m1	nazwisko		polimorf	polimorf
+niepatrzący	polimorf-20261115.tab.gz	records	4714580	form	niepatrzący	patrzyć	pact:pl:nom.voc:m1:imperf:neg			polimorf	polimorf
+pauperyzmów	polimorf-20261115.tab.gz	records	4716195	form	pauperyzmów	pauperyzm	subst:pl:gen:m3	nazwa_pospolita	przest.	polimorf	polimorf
+Pawęzowskie	polimorf-20261115.tab.gz	records	4717262	form	Pawęzowskie	Pawęzowski	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
+Pazderskich	polimorf-20261115.tab.gz	records	4720425	form	Pazderskich	Pazderski	subst:pl:loc:m1	nazwisko		polimorf	polimorf
+paznokciowościami	polimorf-20261115.tab.gz	records	4720919	form	paznokciowościami	paznokciowość	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
+pecekowskiego	polimorf-20261115.tab.gz	records	4724142	form	pecekowskiego	pecekowski	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+Peczki	polimorf-20261115.tab.gz	records	4724674	form	Peczki	Peczka	subst:sg:gen:m1	nazwisko		polimorf	polimorf
+Pelplińskimi	polimorf-20261115.tab.gz	records	4729901	form	Pelplińskimi	Pelpliński	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+pełnokrwistej	polimorf-20261115.tab.gz	records	4731359	form	pełnokrwistej	pełnokrwisty	adj:sg:loc:f:pos			polimorf	polimorf
+Pełszyków	polimorf-20261115.tab.gz	records	4732552	form	Pełszyków	Pełszyk	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
+perkalikowe	polimorf-20261115.tab.gz	records	4740859	form	perkalikowe	perkalikowy	adj:sg:nom.voc:n:pos			polimorf	polimorf
+personalizowałabyś	polimorf-20261115.tab.gz	records	4744603	form	personalizowałabyś	personalizować	cond:sg:f:sec:imperf			polimorf	polimorf
+Pędzichom	polimorf-20261115.tab.gz	records	4754986	form	Pędzichom	Pędzich	subst:pl:dat:m1	nazwisko		polimorf	polimorf
+piątnu	polimorf-20261115.tab.gz	records	4762027	form	piątnu	piątno	subst:sg:dat:n:ncol	nazwa_pospolita	daw.	polimorf	polimorf
+Pielakach	polimorf-20261115.tab.gz	records	4769165	form	Pielakach	Pielak	subst:pl:loc:m1	nazwisko		polimorf	polimorf
+Pielaku	polimorf-20261115.tab.gz	records	4769187	form	Pielaku	Pielak	subst:sg:loc:m1	nazwisko		polimorf	polimorf
+Piełki	polimorf-20261115.tab.gz	records	4770720	form	Piełki	Piełka	subst:sg:gen:m1	nazwisko		polimorf	polimorf
+niepietruszkującym	polimorf-20261115.tab.gz	records	4783895	form	niepietruszkującym	pietruszkować	pact:sg:inst.loc:m1.m2.m3.n:imperf:neg		żart.	polimorf	polimorf
+pięciowiecznych	polimorf-20261115.tab.gz	records	4787716	form	pięciowiecznych	pięciowieczny	adj:pl:acc:m1:pos			polimorf	polimorf
+piętrówkom	polimorf-20261115.tab.gz	records	4791113	form	piętrówkom	piętrówka	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+Piganów	polimorf-20261115.tab.gz	records	4791357	form	Piganów	Pigan	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
+pijarscy	polimorf-20261115.tab.gz	records	4793022	form	pijarscy	pijarski	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+plebeizacji	polimorf-20261115.tab.gz	records	4826179	form	plebeizacji	plebeizacja	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
+plejstoceńskim	polimorf-20261115.tab.gz	records	4827349	form	plejstoceńskim	plejstoceński	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+pleśniwej	polimorf-20261115.tab.gz	records	4829699	form	pleśniwej	pleśniwy	adj:sg:loc:f:pos			polimorf	polimorf
+plumkacie	polimorf-20261115.tab.gz	records	4833980	form	plumkacie	plumkać	fin:pl:sec:imperf			polimorf	polimorf
+pobadaniami	polimorf-20261115.tab.gz	records	4853829	form	pobadaniami	pobadać	ger:pl:inst:n:perf:aff			polimorf	polimorf
+pobladli	polimorf-20261115.tab.gz	records	4857612	form	pobladli	pobladły	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+pobrudzonych	polimorf-20261115.tab.gz	records	4861862	form	pobrudzonych	pobrudzić	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff			polimorf	polimorf
+poczciwota	polimorf-20261115.tab.gz	records	4878957	form	poczciwota	poczciwota	subst:sg:nom:m1	nazwa_pospolita	daw.	polimorf	polimorf
+pocztarze	polimorf-20261115.tab.gz	records	4881435	form	pocztarze	pocztarz	subst:pl:nom.voc:m1	nazwa_pospolita	daw.	polimorf	polimorf
+podbawiałybyśmy	polimorf-20261115.tab.gz	records	4886640	form	podbawiałybyśmy	podbawiać	cond:pl:m2.m3.f.n:pri:imperf			polimorf	polimorf
+podbiegunowości	polimorf-20261115.tab.gz	records	4887474	form	podbiegunowości	podbiegunowość	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+poddmuchała	polimorf-20261115.tab.gz	records	4897716	form	poddmuchała	poddmuchać	praet:sg:f:ter:perf		przest.	polimorf	polimorf
+podelektuje	polimorf-20261115.tab.gz	records	4900943	form	podelektuje	podelektować	fin:sg:ter:perf			polimorf	polimorf
+niepodgwizdującymi	polimorf-20261115.tab.gz	records	4910374	form	niepodgwizdującymi	podgwizdywać	pact:pl:inst:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
+niepodholowana	polimorf-20261115.tab.gz	records	4911210	form	niepodholowana	podholować	ppas:sg:nom.voc:f:perf:neg			polimorf	polimorf
+podkolorowującego	polimorf-20261115.tab.gz	records	4916925	form	podkolorowującego	podkolorowywać	pact:sg:gen:m1.m2.m3.n:imperf:aff			polimorf	polimorf
+podkształcać	polimorf-20261115.tab.gz	records	4921085	form	podkształcać	podkształcać	inf:imperf			polimorf	polimorf
+podoływano	polimorf-20261115.tab.gz	records	4939563	form	podoływano	podoływać	imps:imperf		rzad.	polimorf	polimorf
+podpłaciliby	polimorf-20261115.tab.gz	records	4947128	form	podpłaciliby	podpłacić	cond:pl:m1:ter:perf			polimorf	polimorf
+podpomogli	polimorf-20261115.tab.gz	records	4948025	form	podpomogli	podpomóc	praet:pl:m1:perf		daw.	polimorf	polimorf
+podprowadzilibyśmy	polimorf-20261115.tab.gz	records	4949717	form	podprowadzilibyśmy	podprowadzić	cond:pl:m1:pri:perf			polimorf	polimorf
+niepodrapanych	polimorf-20261115.tab.gz	records	4951389	form	niepodrapanych	podrapać	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:neg			polimorf	polimorf
+niepodrganiami	polimorf-20261115.tab.gz	records	4954465	form	niepodrganiami	podrgać	ger:pl:inst:n:perf:neg			polimorf	polimorf
+podrumieniałam	polimorf-20261115.tab.gz	records	4957117	form	podrumieniałam	podrumieniać	praet:sg:f:pri:imperf			polimorf	polimorf
+niepodsmarowywaniu	polimorf-20261115.tab.gz	records	4964836	form	niepodsmarowywaniu	podsmarowywać	ger:sg:dat.loc:n:imperf:neg			polimorf	polimorf
+podstylizowałbyś	polimorf-20261115.tab.gz	records	4968912	form	podstylizowałbyś	podstylizować	cond:sg:m1.m2.m3:sec:perf			polimorf	polimorf
+podszarpywały	polimorf-20261115.tab.gz	records	4971741	form	podszarpywały	podszarpywać	praet:pl:m2.m3.f.n:imperf			polimorf	polimorf
+podyplomowości	polimorf-20261115.tab.gz	records	4987154	form	podyplomowości	podyplomowość	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
+niepodziurkowane	polimorf-20261115.tab.gz	records	4989817	form	niepodziurkowane	podziurkować	ppas:sg:nom.acc.voc:n:perf:neg			polimorf	polimorf
+niepoformowane	polimorf-20261115.tab.gz	records	4994833	form	niepoformowane	poformować	ppas:sg:nom.acc.voc:n:perf:neg			polimorf	polimorf
+pogaworzyłem	polimorf-20261115.tab.gz	records	4997884	form	pogaworzyłem	pogaworzyć	praet:sg:m1.m2.m3:pri:perf			polimorf	polimorf
+pohukiem	polimorf-20261115.tab.gz	records	5009960	form	pohukiem	pohuk	subst:sg:inst:m3	nazwa_pospolita		polimorf	polimorf
+pokręcaj	polimorf-20261115.tab.gz	records	5029384	form	pokręcaj	pokręcać	impt:sg:sec:imperf			polimorf	polimorf
+pokrzykujący	polimorf-20261115.tab.gz	records	5032576	form	pokrzykujący	pokrzykiwać	pact:sg:acc:m3:imperf:aff			polimorf	polimorf
+polemizujecie	polimorf-20261115.tab.gz	records	5041598	form	polemizujecie	polemizować	fin:pl:sec:imperf			polimorf	polimorf
+pomedytowała	polimorf-20261115.tab.gz	records	5066096	form	pomedytowała	pomedytować	praet:sg:f:ter:perf			polimorf	polimorf
+Pomockami	polimorf-20261115.tab.gz	records	5071928	form	Pomockami	Pomocka	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+ponalepiałybyście	polimorf-20261115.tab.gz	records	5082956	form	ponalepiałybyście	ponalepiać	cond:pl:m2.m3.f.n:sec:perf			polimorf	polimorf
+poniknięciom	polimorf-20261115.tab.gz	records	5089936	form	poniknięciom	poniknąć	ger:pl:dat:n:perf:aff		przest.	polimorf	polimorf
+niepoodsuwanemu	polimorf-20261115.tab.gz	records	5103751	form	niepoodsuwanemu	poodsuwać	ppas:sg:dat:m1.m2.m3.n:perf:neg			polimorf	polimorf
+pooralibyśmy	polimorf-20261115.tab.gz	records	5107891	form	pooralibyśmy	poorać	cond:pl:m1:pri:perf			polimorf	polimorf
+popakowanego	polimorf-20261115.tab.gz	records	5111242	form	popakowanego	popakować	ppas:sg:acc:m1.m2:perf:aff			polimorf	polimorf
+niepopełniającym	polimorf-20261115.tab.gz	records	5113996	form	niepopełniającym	popełniać	pact:pl:dat:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
+poprowadzisz	polimorf-20261115.tab.gz	records	5128870	form	poprowadzisz	poprowadzić	fin:sg:sec:perf			polimorf	polimorf
+niepoprzypominaniom	polimorf-20261115.tab.gz	records	5139612	form	niepoprzypominaniom	poprzypominać	ger:pl:dat:n:perf:neg			polimorf	polimorf
+popukaj	polimorf-20261115.tab.gz	records	5142878	form	popukaj	popukać	impt:sg:sec:perf			polimorf	polimorf
+poroztrząsanego	polimorf-20261115.tab.gz	records	5161010	form	poroztrząsanego	poroztrząsać	ppas:sg:acc:m1.m2:perf:aff			polimorf	polimorf
+porozwidlały	polimorf-20261115.tab.gz	records	5161959	form	porozwidlały	porozwidlać	praet:pl:m2.m3.f.n:perf			polimorf	polimorf
+porwaliby	polimorf-20261115.tab.gz	records	5166765	form	porwaliby	porwać	cond:pl:m1:ter:perf			polimorf	polimorf
+nieposadzeń	polimorf-20261115.tab.gz	records	5170651	form	nieposadzeń	posadzić	ger:pl:gen:n:perf:neg			polimorf	polimorf
+nieposforowani	polimorf-20261115.tab.gz	records	5173693	form	nieposforowani	posforować	ppas:pl:nom.voc:m1:perf:neg		daw.	polimorf	polimorf
+posianie	polimorf-20261115.tab.gz	records	5173849	form	posianie	posiać	ger:sg:nom.acc:n:perf:aff			polimorf	polimorf
+pospolituj	polimorf-20261115.tab.gz	records	5187259	form	pospolituj	pospolitować	impt:sg:sec:imperf			polimorf	polimorf
+postbolszewickimi	polimorf-20261115.tab.gz	records	5191034	form	postbolszewickimi	postbolszewicki	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
+poturczyliście	polimorf-20261115.tab.gz	records	5226862	form	poturczyliście	poturczyć	praet:pl:m1:sec:perf			polimorf	polimorf
+niepoturlanemu	polimorf-20261115.tab.gz	records	5226901	form	niepoturlanemu	poturlać	ppas:sg:dat:m1.m2.m3.n:perf:neg			polimorf	polimorf
+powertowaliście	polimorf-20261115.tab.gz	records	5239336	form	powertowaliście	powertować	praet:pl:m1:sec:perf			polimorf	polimorf
+niepowyszkalaniu	polimorf-20261115.tab.gz	records	5274820	form	niepowyszkalaniu	powyszkalać	ger:sg:dat.loc:n:perf:neg			polimorf	polimorf
+niepowyściełanych	polimorf-20261115.tab.gz	records	5275306	form	niepowyściełanych	powyściełać	ppas:pl:acc:m1:perf:neg			polimorf	polimorf
+powznawianą	polimorf-20261115.tab.gz	records	5280440	form	powznawianą	powznawiać	ppas:sg:acc.inst:f:perf:aff			polimorf	polimorf
+pozagwożdżało	polimorf-20261115.tab.gz	records	5287512	form	pozagwożdżało	pozagwożdżać	praet:sg:n:ter:perf			polimorf	polimorf
+niepozakrzywianym	polimorf-20261115.tab.gz	records	5289787	form	niepozakrzywianym	pozakrzywiać	ppas:sg:inst.loc:m1.m2.m3.n:perf:neg			polimorf	polimorf
+niepozaprawianego	polimorf-20261115.tab.gz	records	5296787	form	niepozaprawianego	pozaprawiać	ppas:sg:gen:m1.m2.m3.n:perf:neg			polimorf	polimorf
+pozdrowiłaby	polimorf-20261115.tab.gz	records	5309969	form	pozdrowiłaby	pozdrowić	cond:sg:f:ter:perf			polimorf	polimorf
+pozmazujmy	polimorf-20261115.tab.gz	records	5315403	form	pozmazujmy	pozmazywać	impt:pl:pri:perf			polimorf	polimorf
+półfigurę	polimorf-20261115.tab.gz	records	5332305	form	półfigurę	półfigura	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+półgłówkowatego	polimorf-20261115.tab.gz	records	5332860	form	półgłówkowatego	półgłówkowaty	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+półkoniom	polimorf-20261115.tab.gz	records	5334898	form	półkoniom	półkoń	subst:pl:dat:m2	nazwa_pospolita		polimorf	polimorf
+półwiszących	polimorf-20261115.tab.gz	records	5346733	form	półwiszących	półwisieć	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:aff		rzad.	polimorf	polimorf
+półwodny	polimorf-20261115.tab.gz	records	5346945	form	półwodny	półwodny	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+pramięsożernych	polimorf-20261115.tab.gz	records	5354086	form	pramięsożernych	pramięsożerne	subst:pl:loc:n:pt	nazwa_pospolita		polimorf	polimorf
+prasowaczom	polimorf-20261115.tab.gz	records	5355795	form	prasowaczom	prasowacz	subst:pl:dat:m1	nazwa_pospolita		polimorf	polimorf
+prasujecie	polimorf-20261115.tab.gz	records	5355936	form	prasujecie	prasować	fin:pl:sec:imperf			polimorf	polimorf
+prasoznawczyni	polimorf-20261115.tab.gz	records	5356235	form	prasoznawczyni	prasoznawczyni	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
+Prażmów	polimorf-20261115.tab.gz	records	5360703	form	Prażmów	Prażmów	subst:sg:nom.acc:m3	nazwa_geograficzna	zwykle_lp	polimorf	polimorf
+priamowy	polimorf-20261115.tab.gz	records	5373224	form	priamowy	priamowy	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+profanujemy	polimorf-20261115.tab.gz	records	5378742	form	profanujemy	profanować	fin:pl:pri:imperf			polimorf	polimorf
+proklamacjomanii	polimorf-20261115.tab.gz	records	5382681	form	proklamacjomanii	proklamacjomania	subst:pl:gen:f	nazwa_pospolita	hom.	polimorf	polimorf
+promienniejszej	polimorf-20261115.tab.gz	records	5386418	form	promienniejszej	promienny	adj:sg:gen:f:com			polimorf	polimorf
+prostoliniowymi	polimorf-20261115.tab.gz	records	5393093	form	prostoliniowymi	prostoliniowy	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
+prowincjonałkami	polimorf-20261115.tab.gz	records	5400778	form	prowincjonałkami	prowincjonałka	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
+prozelityczno	polimorf-20261115.tab.gz	records	5401850	form	prozelityczno	prozelityczny	adja			polimorf	polimorf
+niepryncypałującą	polimorf-20261115.tab.gz	records	5409464	form	niepryncypałującą	pryncypałować	pact:sg:acc.inst:f:imperf:neg		przest.	polimorf	polimorf
+nieprzebaraszkowującą	polimorf-20261115.tab.gz	records	5415211	form	nieprzebaraszkowującą	przebaraszkowywać	pact:sg:acc.inst:f:imperf:neg			polimorf	polimorf
+nieprzebłądzający	polimorf-20261115.tab.gz	records	5418266	form	nieprzebłądzający	przebłądzać	pact:sg:acc:m3:imperf:neg			polimorf	polimorf
+Przecherkom	polimorf-20261115.tab.gz	records	5424489	form	Przecherkom	Przecherka	subst:pl:dat:f	nazwisko		polimorf	polimorf
+przeciwminowej	polimorf-20261115.tab.gz	records	5434696	form	przeciwminowej	przeciwminowy	adj:sg:gen:f:pos			polimorf	polimorf
+przeczyściwszy	polimorf-20261115.tab.gz	records	5442531	form	przeczyściwszy	przeczyścić	pant:perf			polimorf	polimorf
+przedpamiętnikarskiej	polimorf-20261115.tab.gz	records	5452164	form	przedpamiętnikarskiej	przedpamiętnikarski	adj:sg:loc:f:pos			polimorf	polimorf
+przedprątnych	polimorf-20261115.tab.gz	records	5453498	form	przedprątnych	przedprątny	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+przedziwaczylibyśmy	polimorf-20261115.tab.gz	records	5465434	form	przedziwaczylibyśmy	przedziwaczyć	cond:pl:m1:pri:perf			polimorf	polimorf
+przeinstrumentowanie	polimorf-20261115.tab.gz	records	5481938	form	przeinstrumentowanie	przeinstrumentować	ger:sg:nom.acc:n:perf:aff			polimorf	polimorf
+przejadalibyście	polimorf-20261115.tab.gz	records	5482925	form	przejadalibyście	przejadać	cond:pl:m1:sec:imperf			polimorf	polimorf
+przekisnęły	polimorf-20261115.tab.gz	records	5490718	form	przekisnęły	przekisnąć	praet:pl:m2.m3.f.n:perf		rzad.	polimorf	polimorf
+nieprzeklęczani	polimorf-20261115.tab.gz	records	5491484	form	nieprzeklęczani	przeklęczeć	ppas:pl:nom.voc:m1:perf:neg			polimorf	polimorf
+przekomponowany	polimorf-20261115.tab.gz	records	5494484	form	przekomponowany	przekomponować	ppas:sg:nom.voc:m1.m2.m3:perf:aff			polimorf	polimorf
+przekoziołkowywanemu	polimorf-20261115.tab.gz	records	5497068	form	przekoziołkowywanemu	przekoziołkowywać	ppas:sg:dat:m1.m2.m3.n:imperf:aff			polimorf	polimorf
+przekreskowaniom	polimorf-20261115.tab.gz	records	5498284	form	przekreskowaniom	przekreskować	ger:pl:dat:n:perf:aff		daw.	polimorf	polimorf
+nieprzemaglowań	polimorf-20261115.tab.gz	records	5511695	form	nieprzemaglowań	przemaglować	ger:pl:gen:n:perf:neg			polimorf	polimorf
+nieprzemyśleń	polimorf-20261115.tab.gz	records	5523869	form	nieprzemyśleń	przemyśleć	ger:pl:gen:n:perf:neg			polimorf	polimorf
+przeorientowywałybyśmy	polimorf-20261115.tab.gz	records	5529907	form	przeorientowywałybyśmy	przeorientowywać	cond:pl:m2.m3.f.n:pri:imperf			polimorf	polimorf
+nieprzepasające	polimorf-20261115.tab.gz	records	5532204	form	nieprzepasające	przepasać	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:neg			polimorf	polimorf
+nieprzepętanej	polimorf-20261115.tab.gz	records	5535059	form	nieprzepętanej	przepętać	ppas:sg:gen.dat.loc:f:perf:neg			polimorf	polimorf
+przepierzyliście	polimorf-20261115.tab.gz	records	5537177	form	przepierzyliście	przepierzyć	praet:pl:m1:sec:perf			polimorf	polimorf
+przeprawowana	polimorf-20261115.tab.gz	records	5546684	form	przeprawowana	przeprawować	ppas:sg:nom.voc:f:perf:aff		rzad.	polimorf	polimorf
+przeraźliwszej	polimorf-20261115.tab.gz	records	5552530	form	przeraźliwszej	przeraźliwy	adj:sg:loc:f:com			polimorf	polimorf
+przeroiła	polimorf-20261115.tab.gz	records	5554960	form	przeroiła	przeroić	praet:sg:f:perf			polimorf	polimorf
+przeskakiwałybyście	polimorf-20261115.tab.gz	records	5563793	form	przeskakiwałybyście	przeskakiwać	cond:pl:m2.m3.f.n:sec:imperf			polimorf	polimorf
+przesrywacie	polimorf-20261115.tab.gz	records	5569646	form	przesrywacie	przesrywać	fin:pl:sec:imperf		wulg.	polimorf	polimorf
+przeszanowności	polimorf-20261115.tab.gz	records	5578136	form	przeszanowności	przeszanowność	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
+przetelegrafowywalibyśmy	polimorf-20261115.tab.gz	records	5589678	form	przetelegrafowywalibyśmy	przetelegrafowywać	cond:pl:m1:pri:imperf			polimorf	polimorf
+nieprzeterminowanych	polimorf-20261115.tab.gz	records	5590143	form	nieprzeterminowanych	przeterminować	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:neg			polimorf	polimorf
+przeważałobym	polimorf-20261115.tab.gz	records	5601660	form	przeważałobym	przeważać	cond:sg:n:pri:imperf			polimorf	polimorf
+przewyrazowaniu	polimorf-20261115.tab.gz	records	5612173	form	przewyrazowaniu	przewyrazować	ger:sg:dat.loc:n:perf:aff		indyw.	polimorf	polimorf
+przeziębła	polimorf-20261115.tab.gz	records	5613852	form	przeziębła	przeziębnąć	praet:sg:f:perf			polimorf	polimorf
+prztykanemu	polimorf-20261115.tab.gz	records	5620745	form	prztykanemu	prztykać	ppas:sg:dat:m1.m2.m3.n:imperf:aff			polimorf	polimorf
+przybeczysz	polimorf-20261115.tab.gz	records	5621664	form	przybeczysz	przybeczeć	fin:sg:sec:perf		daw.	polimorf	polimorf
+przybrnijmy	polimorf-20261115.tab.gz	records	5624868	form	przybrnijmy	przybrnąć	impt:pl:pri:perf		rzad.	polimorf	polimorf
+Przybułkami	polimorf-20261115.tab.gz	records	5625710	form	Przybułkami	Przybułek	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+przychrypłeś	polimorf-20261115.tab.gz	records	5629232	form	przychrypłeś	przychrypnąć	praet:sg:m1.m2.m3:sec:perf			polimorf	polimorf
+przyciemnieniu	polimorf-20261115.tab.gz	records	5631342	form	przyciemnieniu	przyciemnić	ger:sg:dat.loc:n:perf:aff			polimorf	polimorf
+Przydroży	polimorf-20261115.tab.gz	records	5638634	form	Przydroży	Przydroże	subst:pl:gen:n:ncol	nazwa_geograficzna		polimorf	polimorf
+przydrożność	polimorf-20261115.tab.gz	records	5638677	form	przydrożność	przydrożność	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+przygodziczany	polimorf-20261115.tab.gz	records	5647789	form	przygodziczany	przygodziczanin	depr:pl:nom.acc.voc:m2	nazwa_pospolita		polimorf	polimorf
+przyodziewkami	polimorf-20261115.tab.gz	records	5679775	form	przyodziewkami	przyodziewek	subst:pl:inst:m3	nazwa_pospolita	przest.	polimorf	polimorf
+przypodobują	polimorf-20261115.tab.gz	records	5690179	form	przypodobują	przypodobywać	fin:pl:ter:imperf			polimorf	polimorf
+przysłużnościach	polimorf-20261115.tab.gz	records	5705200	form	przysłużnościach	przysłużność	subst:pl:loc:f	nazwa_pospolita	daw.	polimorf	polimorf
+przysłużył	polimorf-20261115.tab.gz	records	5705287	form	przysłużył	przysłużyć	praet:sg:m1.m2.m3:perf			polimorf	polimorf
+przysmaliłom	polimorf-20261115.tab.gz	records	5705742	form	przysmaliłom	przysmalić	praet:sg:n:pri:perf			polimorf	polimorf
+przyszczykiwano	polimorf-20261115.tab.gz	records	5714366	form	przyszczykiwano	przyszczykiwać	imps:imperf			polimorf	polimorf
+przyśpiewków	polimorf-20261115.tab.gz	records	5717555	form	przyśpiewków	przyśpiewek	subst:pl:gen:m3	nazwa_pospolita		polimorf	polimorf
+przytknąłbyś	polimorf-20261115.tab.gz	records	5721101	form	przytknąłbyś	przytknąć	cond:sg:m1.m2.m3:sec:perf			polimorf	polimorf
+przywiązywaliby	polimorf-20261115.tab.gz	records	5730216	form	przywiązywaliby	przywiązywać	cond:pl:m1:ter:imperf			polimorf	polimorf
+przywidzankami	polimorf-20261115.tab.gz	records	5730510	form	przywidzankami	przywidzanka	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
+psiajuchy	polimorf-20261115.tab.gz	records	5741711	form	psiajuchy	psiajucha	subst:sg:gen:f	nazwa_pospolita	przest.	polimorf	polimorf
+psiarczykach	polimorf-20261115.tab.gz	records	5741874	form	psiarczykach	psiarczyk	subst:pl:loc:m1	nazwa_pospolita		polimorf	polimorf
+psoralenu	polimorf-20261115.tab.gz	records	5743385	form	psoralenu	psoralen	subst:sg:gen:m3	nazwa_pospolita		polimorf	polimorf
+Pukalskimi	polimorf-20261115.tab.gz	records	5758225	form	Pukalskimi	Pukalska	subst:pl:inst:f	nazwisko		polimorf	polimorf
+Pytlewskimi	polimorf-20261115.tab.gz	records	5776484	form	Pytlewskimi	Pytlewska	subst:pl:inst:f	nazwisko		polimorf	polimorf
+radiomigracyjnym	polimorf-20261115.tab.gz	records	5788619	form	radiomigracyjnym	radiomigracyjny	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+Radomirki	polimorf-20261115.tab.gz	records	5792245	form	Radomirki	Radomirka	subst:pl:nom.acc.voc:f	nazwa_geograficzna		polimorf	polimorf
+Radziechowie	polimorf-20261115.tab.gz	records	5795626	form	Radziechowie	Radziechów	subst:sg:voc:m3	nazwa_geograficzna		polimorf	polimorf
+rajczyni	polimorf-20261115.tab.gz	records	5800358	form	rajczyni	rajczyni	subst:sg:gen:f	nazwa_pospolita	daw.	polimorf	polimorf
+najrańsze	polimorf-20261115.tab.gz	records	5806943	form	najrańsze	rany	adj:sg:nom.voc:n:sup		daw.|rzad.	polimorf	polimorf
+rdzewienia	polimorf-20261115.tab.gz	records	5817888	form	rdzewienia	rdzewieć	ger:pl:nom.acc:n:imperf:aff			polimorf	polimorf
+reifikowano	polimorf-20261115.tab.gz	records	5833633	form	reifikowano	reifikować	imps:imperf			polimorf	polimorf
+Rejakach	polimorf-20261115.tab.gz	records	5835027	form	Rejakach	Rejak	subst:pl:loc:m1	nazwisko		polimorf	polimorf
+Rempuszewskich	polimorf-20261115.tab.gz	records	5846893	form	Rempuszewskich	Rempuszewski	subst:pl:loc:m1	nazwisko		polimorf	polimorf
+Retna	polimorf-20261115.tab.gz	records	5859768	form	Retna	Retno	subst:pl:nom.acc.voc:n:ncol	nazwa_geograficzna		polimorf	polimorf
+rewaloryzowanym	polimorf-20261115.tab.gz	records	5861992	form	rewaloryzowanym	rewaloryzować	ppas:sg:inst.loc:m1.m2.m3.n:imperf:aff			polimorf	polimorf
+rewanżowe	polimorf-20261115.tab.gz	records	5862372	form	rewanżowe	rewanżowy	adj:sg:nom.voc:n:pos			polimorf	polimorf
+rewietki	polimorf-20261115.tab.gz	records	5863237	form	rewietki	rewietka	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+Roeske	polimorf-20261115.tab.gz	records	5878786	form	Roeske	Roeske	subst:sg:nom:m1	nazwisko		polimorf	polimorf
+rogoźnickie	polimorf-20261115.tab.gz	records	5881167	form	rogoźnickie	rogoźnicki	adj:sg:nom.voc:n:pos			polimorf	polimorf
+Roguccy	polimorf-20261115.tab.gz	records	5881924	form	Roguccy	Rogucki	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+Roickiej	polimorf-20261115.tab.gz	records	5882420	form	Roickiej	Roicka	subst:sg:dat.loc:f	nazwisko		polimorf	polimorf
+rokambułami	polimorf-20261115.tab.gz	records	5883514	form	rokambułami	rokambuł	subst:pl:inst:m3	nazwa_pospolita		polimorf	polimorf
+Romankiewiczami	polimorf-20261115.tab.gz	records	5887123	form	Romankiewiczami	Romankiewicz	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+romeowi	polimorf-20261115.tab.gz	records	5888820	form	romeowi	romeo	subst:sg:dat:m1	nazwa_pospolita		polimorf	polimorf
+Rotkiewiczowi	polimorf-20261115.tab.gz	records	5897347	form	Rotkiewiczowi	Rotkiewicz	subst:sg:dat:m1	nazwisko		polimorf	polimorf
+rozbawiłyście	polimorf-20261115.tab.gz	records	5901074	form	rozbawiłyście	rozbawić	praet:pl:m2.m3.f.n:sec:perf			polimorf	polimorf
+rozdalającymi	polimorf-20261115.tab.gz	records	5922965	form	rozdalającymi	rozdalać	pact:pl:inst:m1.m2.m3.f.n:imperf:aff		indyw.	polimorf	polimorf
+nierozdłużającego	polimorf-20261115.tab.gz	records	5925872	form	nierozdłużającego	rozdłużać	pact:sg:acc:m1.m2:imperf:neg			polimorf	polimorf
+rozdłużonym	polimorf-20261115.tab.gz	records	5926052	form	rozdłużonym	rozdłużyć	ppas:sg:inst.loc:m1.m2.m3.n:perf:aff			polimorf	polimorf
+nierozjątrzającym	polimorf-20261115.tab.gz	records	5958476	form	nierozjątrzającym	rozjątrzać	pact:pl:dat:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
+rozkłębiającej	polimorf-20261115.tab.gz	records	5966491	form	rozkłębiającej	rozkłębiać	pact:sg:gen.dat.loc:f:imperf:aff			polimorf	polimorf
+nierozkłuta	polimorf-20261115.tab.gz	records	5966995	form	nierozkłuta	rozkłuć	ppas:sg:nom.voc:f:perf:neg			polimorf	polimorf
+rozmiłowalibyście	polimorf-20261115.tab.gz	records	5993631	form	rozmiłowalibyście	rozmiłować	cond:pl:m1:sec:perf			polimorf	polimorf
+nierozpierścienieniami	polimorf-20261115.tab.gz	records	6010516	form	nierozpierścienieniami	rozpierścienić	ger:pl:inst:n:perf:neg		rzad.	polimorf	polimorf
+rozpieszczano	polimorf-20261115.tab.gz	records	6011383	form	rozpieszczano	rozpieszczać	imps:imperf			polimorf	polimorf
+rozpluskiwałoś	polimorf-20261115.tab.gz	records	6015380	form	rozpluskiwałoś	rozpluskiwać	praet:sg:n:sec:imperf			polimorf	polimorf
+rozproszeńce	polimorf-20261115.tab.gz	records	6025458	form	rozproszeńce	rozproszeniec	depr:pl:nom.acc.voc:m2	nazwa_pospolita	daw.	polimorf	polimorf
+rozprowadzałaby	polimorf-20261115.tab.gz	records	6025765	form	rozprowadzałaby	rozprowadzać	cond:sg:f:ter:imperf			polimorf	polimorf
+rozpuchłych	polimorf-20261115.tab.gz	records	6029036	form	rozpuchłych	rozpuchły	adj:pl:acc:m1:pos			polimorf	polimorf
+rozpyliłbyś	polimorf-20261115.tab.gz	records	6030651	form	rozpyliłbyś	rozpylić	cond:sg:m1.m2.m3:sec:perf			polimorf	polimorf
+rozreklamowaniem	polimorf-20261115.tab.gz	records	6033506	form	rozreklamowaniem	rozreklamować	ger:sg:inst:n:perf:aff			polimorf	polimorf
+rozrodziłoś	polimorf-20261115.tab.gz	records	6034119	form	rozrodziłoś	rozrodzić	praet:sg:n:sec:perf			polimorf	polimorf
+nierozrysowującymi	polimorf-20261115.tab.gz	records	6036404	form	nierozrysowującymi	rozrysowywać	pact:pl:inst:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
+rozsegregowany	polimorf-20261115.tab.gz	records	6040386	form	rozsegregowany	rozsegregować	ppas:sg:nom.voc:m1.m2.m3:perf:aff			polimorf	polimorf
+rozsnowami	polimorf-20261115.tab.gz	records	6045668	form	rozsnowami	rozsnowa	subst:pl:inst:f	nazwa_pospolita	daw.	polimorf	polimorf
+rozsrebrnilibyście	polimorf-20261115.tab.gz	records	6046686	form	rozsrebrnilibyście	rozsrebrnić	cond:pl:m1:sec:perf		indyw.	polimorf	polimorf
+rozszeptywane	polimorf-20261115.tab.gz	records	6054218	form	rozszeptywane	rozszeptywać	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff			polimorf	polimorf
+roztrącaniami	polimorf-20261115.tab.gz	records	6066090	form	roztrącaniami	roztrącać	ger:pl:inst:n:imperf:aff			polimorf	polimorf
+roztrenowani	polimorf-20261115.tab.gz	records	6066282	form	roztrenowani	roztrenować	ppas:pl:nom.voc:m1:perf:aff			polimorf	polimorf
+nierozwachlarzanego	polimorf-20261115.tab.gz	records	6071725	form	nierozwachlarzanego	rozwachlarzać	ppas:sg:acc:m1.m2:imperf:neg		poet.|rzad.	polimorf	polimorf
+rozwłóknionego	polimorf-20261115.tab.gz	records	6081548	form	rozwłóknionego	rozwłóknić	ppas:sg:acc:m1.m2:perf:aff			polimorf	polimorf
+rozwzdychałoś	polimorf-20261115.tab.gz	records	6083920	form	rozwzdychałoś	rozwzdychać	praet:sg:n:sec:perf			polimorf	polimorf
+nierozżarzone	polimorf-20261115.tab.gz	records	6086904	form	nierozżarzone	rozżarzyć	ppas:sg:nom.acc.voc:n:perf:neg			polimorf	polimorf
+równoboczne	polimorf-20261115.tab.gz	records	6090635	form	równoboczne	równoboczny	adj:sg:acc:n:pos			polimorf	polimorf
+równozębną	polimorf-20261115.tab.gz	records	6092631	form	równozębną	równozębny	adj:sg:inst:f:pos			polimorf	polimorf
+różnicującość	polimorf-20261115.tab.gz	records	6094288	form	różnicującość	różnicującość	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+różuje	polimorf-20261115.tab.gz	records	6097333	form	różuje	różować	fin:sg:ter:imperf			polimorf	polimorf
+nierusyfikowanymi	polimorf-20261115.tab.gz	records	6114529	form	nierusyfikowanymi	rusyfikować	ppas:pl:inst:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
+ryczałtującym	polimorf-20261115.tab.gz	records	6123612	form	ryczałtującym	ryczałtować	pact:pl:dat:m1.m2.m3.f.n:imperf:aff			polimorf	polimorf
+Ryskowie	polimorf-20261115.tab.gz	records	6131790	form	Ryskowie	Ryska	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+rzezach	polimorf-20261115.tab.gz	records	6144465	form	rzezach	rzez	subst:pl:loc:m3	nazwa_pospolita		polimorf	polimorf
+rzeźwiałobyś	polimorf-20261115.tab.gz	records	6145696	form	rzeźwiałobyś	rzeźwieć	cond:sg:n:sec:imperf			polimorf	polimorf
+rzeżuszkach	polimorf-20261115.tab.gz	records	6145977	form	rzeżuszkach	rzeżuszka	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+rzęskowa	polimorf-20261115.tab.gz	records	6146847	form	rzęskowa	rzęskowy	adj:sg:nom.voc:f:pos			polimorf	polimorf
+Rzami	polimorf-20261115.tab.gz	records	6148806	form	Rzami	Rzy	subst:pl:inst:n:pt	nazwa_geograficzna		polimorf	polimorf
+rzygnięciu	polimorf-20261115.tab.gz	records	6149101	form	rzygnięciu	rzygnąć	ger:sg:dat.loc:n:perf:aff		rub.	polimorf	polimorf
+Sadzach	polimorf-20261115.tab.gz	records	6155117	form	Sadzach	Sadza	subst:pl:loc:f	nazwisko		polimorf	polimorf
+safianowej	polimorf-20261115.tab.gz	records	6156402	form	safianowej	safianowy	adj:sg:dat:f:pos			polimorf	polimorf
+Safinom	polimorf-20261115.tab.gz	records	6156534	form	Safinom	Safin	subst:pl:dat:m1	nazwisko		polimorf	polimorf
+Sagałą	polimorf-20261115.tab.gz	records	6156766	form	Sagałą	Sagała	subst:sg:inst:m1	nazwisko		polimorf	polimorf
+samiuteńkością	polimorf-20261115.tab.gz	records	6165843	form	samiuteńkością	samiuteńkość	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+samoeliminacji	polimorf-20261115.tab.gz	records	6167960	form	samoeliminacji	samoeliminacja	subst:pl:gen:f	nazwa_pospolita	hom.	polimorf	polimorf
+samookaleczałobym	polimorf-20261115.tab.gz	records	6172409	form	samookaleczałobym	samookaleczać	cond:sg:n:pri:imperf		rzad.	polimorf	polimorf
+niesamopowtarzającej	polimorf-20261115.tab.gz	records	6174467	form	niesamopowtarzającej	samopowtarzać	pact:sg:gen.dat.loc:f:imperf:neg		rzad.	polimorf	polimorf
+niesamospełnieniu	polimorf-20261115.tab.gz	records	6176408	form	niesamospełnieniu	samospełnić	ger:sg:dat.loc:n:perf:neg		rzad.	polimorf	polimorf
+Saweczko	polimorf-20261115.tab.gz	records	6194253	form	Saweczko	Saweczko	subst:sg:voc:m1	nazwisko		polimorf	polimorf
+Sawicz	polimorf-20261115.tab.gz	records	6194363	form	Sawicz	Sawicz	subst:sg:nom:m1	nazwisko		polimorf	polimorf
+scalałoś	polimorf-20261115.tab.gz	records	6197139	form	scalałoś	scalać	praet:sg:n:sec:imperf			polimorf	polimorf
+nieschlastaną	polimorf-20261115.tab.gz	records	6202194	form	nieschlastaną	schlastać	ppas:sg:acc.inst:f:perf:neg			polimorf	polimorf
+Sczanieccy	polimorf-20261115.tab.gz	records	6212128	form	Sczanieccy	Sczaniecki	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+niesczytujących	polimorf-20261115.tab.gz	records	6213986	form	niesczytujących	sczytywać	pact:pl:acc:m1:imperf:neg			polimorf	polimorf
+segregacyjnościach	polimorf-20261115.tab.gz	records	6216096	form	segregacyjnościach	segregacyjność	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+sekcyjności	polimorf-20261115.tab.gz	records	6217905	form	sekcyjności	sekcyjność	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
+sekretnikami	polimorf-20261115.tab.gz	records	6218661	form	sekretnikami	sekretnik	subst:pl:inst:m3	nazwa_pospolita		polimorf	polimorf
+seksują	polimorf-20261115.tab.gz	records	6219361	form	seksują	seksować	fin:pl:ter:imperf			polimorf	polimorf
+Serviscu	polimorf-20261115.tab.gz	records	6233173	form	Serviscu	Servisco	subst:sg:loc:n:ncol	nazwa_firmy		polimorf	polimorf
+Siadkowskie	polimorf-20261115.tab.gz	records	6248552	form	Siadkowskie	Siadkowski	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
+Siwakowskich	polimorf-20261115.tab.gz	records	6281744	form	Siwakowskich	Siwakowska	subst:pl:loc:f	nazwisko		polimorf	polimorf
+skandyzowałabym	polimorf-20261115.tab.gz	records	6289381	form	skandyzowałabym	skandyzować	cond:sg:f:pri:perf			polimorf	polimorf
+nieskarczemniających	polimorf-20261115.tab.gz	records	6292745	form	nieskarczemniających	skarczemniać	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:neg		indyw.	polimorf	polimorf
+skarłowaciała	polimorf-20261115.tab.gz	records	6293540	form	skarłowaciała	skarłowacieć	praet:sg:f:ter:perf			polimorf	polimorf
+skarżący	polimorf-20261115.tab.gz	records	6295341	form	skarżący	skarżący	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+skonfederowanościom	polimorf-20261115.tab.gz	records	6318415	form	skonfederowanościom	skonfederowaność	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+skonstatowanemu	polimorf-20261115.tab.gz	records	6319746	form	skonstatowanemu	skonstatować	ppas:sg:dat:m1.m2.m3.n:perf:aff			polimorf	polimorf
+skracałby	polimorf-20261115.tab.gz	records	6331857	form	skracałby	skracać	cond:sg:m1.m2.m3:ter:imperf		daw.	polimorf	polimorf
+Skubidowie	polimorf-20261115.tab.gz	records	6349300	form	Skubidowie	Skubida	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+Skudynowskimi	polimorf-20261115.tab.gz	records	6350365	form	Skudynowskimi	Skudynowski	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+Skwierzynką	polimorf-20261115.tab.gz	records	6358574	form	Skwierzynką	Skwierzynka	subst:sg:inst:f	nazwa_geograficzna		polimorf	polimorf
+słabnącą	polimorf-20261115.tab.gz	records	6361617	form	słabnącą	słabnący	adj:sg:acc:f:pos			polimorf	polimorf
+Słonimom	polimorf-20261115.tab.gz	records	6369857	form	Słonimom	Słonim	subst:pl:dat:m3	nazwa_geograficzna	niezal.	polimorf	polimorf
+słupowany	polimorf-20261115.tab.gz	records	6375799	form	słupowany	słupować	ppas:sg:nom.voc:m1.m2.m3:imperf:aff		przest.	polimorf	polimorf
+smagławości	polimorf-20261115.tab.gz	records	6378412	form	smagławości	smagławość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+Smug	polimorf-20261115.tab.gz	records	6388728	form	Smug	Smugi	subst:pl:gen:n:pt	nazwa_geograficzna		polimorf	polimorf
+smużącego	polimorf-20261115.tab.gz	records	6390592	form	smużącego	smużyć	pact:sg:acc:m1.m2:imperf:aff			polimorf	polimorf
+smyrałyśmy	polimorf-20261115.tab.gz	records	6391879	form	smyrałyśmy	smyrać	praet:pl:m2.m3.f.n:pri:imperf			polimorf	polimorf
+Sobiszami	polimorf-20261115.tab.gz	records	6397350	form	Sobiszami	Sobisz	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+Sobolewska	polimorf-20261115.tab.gz	records	6398025	form	Sobolewska	Sobolewska	subst:sg:nom:f	nazwisko		polimorf	polimorf
+socjopatologiczni	polimorf-20261115.tab.gz	records	6401683	form	socjopatologiczni	socjopatologiczny	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+solfeżu	polimorf-20261115.tab.gz	records	6408006	form	solfeżu	solfeż	subst:sg:voc:m3	nazwa_pospolita		polimorf	polimorf
+solutrejskiej	polimorf-20261115.tab.gz	records	6410448	form	solutrejskiej	solutrejski	adj:sg:dat:f:pos			polimorf	polimorf
+Sołeccy	polimorf-20261115.tab.gz	records	6410966	form	Sołeccy	Sołecki	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+spacerniakami	polimorf-20261115.tab.gz	records	6421571	form	spacerniakami	spacerniak	subst:pl:inst:m3	nazwa_pospolita		polimorf	polimorf
+spełnieniach	polimorf-20261115.tab.gz	records	6434370	form	spełnieniach	spełnienie	subst:pl:loc:n:ncol	nazwa_pospolita		polimorf	polimorf
+spędowiska	polimorf-20261115.tab.gz	records	6437316	form	spędowiska	spędowisko	subst:pl:nom.acc.voc:n:ncol	nazwa_pospolita		polimorf	polimorf
+spichlerzu	polimorf-20261115.tab.gz	records	6438345	form	spichlerzu	spichlerz	subst:sg:loc:m3	nazwa_pospolita		polimorf	polimorf
+spiekłego	polimorf-20261115.tab.gz	records	6439617	form	spiekłego	spiekły	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+niespienianym	polimorf-20261115.tab.gz	records	6439769	form	niespienianym	spieniać	ppas:pl:dat:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
+niespiorunowaniami	polimorf-20261115.tab.gz	records	6445373	form	niespiorunowaniami	spiorunować	ger:pl:inst:n:perf:neg			polimorf	polimorf
+spiżowaniem	polimorf-20261115.tab.gz	records	6447739	form	spiżowaniem	spiżować	ger:sg:inst:n:imperf:aff		daw.	polimorf	polimorf
+spłacony	polimorf-20261115.tab.gz	records	6451091	form	spłacony	spłacić	ppas:sg:nom.voc:m1.m2.m3:perf:aff			polimorf	polimorf
+niespokrewnionych	polimorf-20261115.tab.gz	records	6458430	form	niespokrewnionych	spokrewnić	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:neg			polimorf	polimorf
+niespotykających	polimorf-20261115.tab.gz	records	6468083	form	niespotykających	spotykać	pact:pl:acc:m1:imperf:neg			polimorf	polimorf
+spoufalić	polimorf-20261115.tab.gz	records	6468374	form	spoufalić	spoufalić	inf:perf			polimorf	polimorf
+niespożyczanej	polimorf-20261115.tab.gz	records	6470798	form	niespożyczanej	spożyczać	ppas:sg:gen.dat.loc:f:imperf:neg		daw.	polimorf	polimorf
+niespróbowanego	polimorf-20261115.tab.gz	records	6481552	form	niespróbowanego	spróbować	ppas:sg:gen:m1.m2.m3.n:perf:neg			polimorf	polimorf
+sprzykrzyłyśmy	polimorf-20261115.tab.gz	records	6487488	form	sprzykrzyłyśmy	sprzykrzyć	praet:pl:m2.m3.f.n:pri:perf			polimorf	polimorf
+sprzymierzeńczą	polimorf-20261115.tab.gz	records	6487637	form	sprzymierzeńczą	sprzymierzeńczy	adj:sg:acc:f:pos			polimorf	polimorf
+spuść	polimorf-20261115.tab.gz	records	6490850	form	spuść	spuścić	impt:sg:sec:perf			polimorf	polimorf
+Spychajom	polimorf-20261115.tab.gz	records	6491182	form	Spychajom	Spychaj	subst:pl:dat:m1	nazwisko		polimorf	polimorf
+stabulowanych	polimorf-20261115.tab.gz	records	6498222	form	stabulowanych	stabulować	ppas:pl:acc:m1:perf:aff			polimorf	polimorf
+Stajno	polimorf-20261115.tab.gz	records	6501513	form	Stajno	Stajno	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:m1	nazwisko		polimorf	polimorf
+Stęchłym	polimorf-20261115.tab.gz	records	6536141	form	Stęchłym	Stęchły	subst:sg:inst:m1	nazwisko		polimorf	polimorf
+Stępniu	polimorf-20261115.tab.gz	records	6537269	form	Stępniu	Stępień	subst:sg:loc:m3	nazwa_geograficzna		polimorf	polimorf
+strachającej	polimorf-20261115.tab.gz	records	6551263	form	strachającej	strachać	pact:sg:gen.dat.loc:f:imperf:aff		gwar.	polimorf	polimorf
+Straszkiewicz	polimorf-20261115.tab.gz	records	6553873	form	Straszkiewicz	Straszkiewicz	subst:sg:nom:m1	nazwisko		polimorf	polimorf
+strąkowa	polimorf-20261115.tab.gz	records	6557188	form	strąkowa	strąkowy	adj:sg:nom.voc:f:pos			polimorf	polimorf
+Strojecką	polimorf-20261115.tab.gz	records	6560929	form	Strojecką	Strojecka	subst:sg:inst:f	nazwisko		polimorf	polimorf
+Strycharzu	polimorf-20261115.tab.gz	records	6569854	form	Strycharzu	Strycharz	subst:sg:voc:m1	nazwisko		polimorf	polimorf
+strzegoczącym	polimorf-20261115.tab.gz	records	6573926	form	strzegoczącym	strzegotać	pact:sg:inst.loc:m1.m2.m3.n:imperf:aff			polimorf	polimorf
+stukotliwej	polimorf-20261115.tab.gz	records	6582394	form	stukotliwej	stukotliwy	adj:sg:gen:f:pos			polimorf	polimorf
+styropianowościom	polimorf-20261115.tab.gz	records	6590040	form	styropianowościom	styropianowość	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+sugerujesz	polimorf-20261115.tab.gz	records	6601384	form	sugerujesz	sugerować	fin:sg:sec:imperf			polimorf	polimorf
+superrewizji	polimorf-20261115.tab.gz	records	6611565	form	superrewizji	superrewizja	subst:pl:gen:f	nazwa_pospolita	hom.	polimorf	polimorf
+supportowała	polimorf-20261115.tab.gz	records	6613597	form	supportowała	supportować	praet:sg:f:ter:imperf			polimorf	polimorf
+Sychowskim	polimorf-20261115.tab.gz	records	6626907	form	Sychowskim	Sychowska	subst:pl:dat:f	nazwisko		polimorf	polimorf
+Szaciki	polimorf-20261115.tab.gz	records	6645600	form	Szaciki	Szacik	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
+Szauerowie	polimorf-20261115.tab.gz	records	6664006	form	Szauerowie	Szauer	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+Szczeglicach	polimorf-20261115.tab.gz	records	6667422	form	Szczeglicach	Szczeglice	subst:pl:loc:n:pt	nazwa_geograficzna		polimorf	polimorf
+Szczepankowic	polimorf-20261115.tab.gz	records	6669883	form	Szczepankowic	Szczepankowice	subst:pl:gen:n:pt	nazwa_geograficzna	rzad.	polimorf	polimorf
+Szczeponkach	polimorf-20261115.tab.gz	records	6670664	form	Szczeponkach	Szczeponek	subst:pl:loc:m1	nazwisko		polimorf	polimorf
+Szczupakom	polimorf-20261115.tab.gz	records	6676685	form	Szczupakom	Szczupak	subst:pl:dat:m1	nazwisko		polimorf	polimorf
+szerokoekranowości	polimorf-20261115.tab.gz	records	6687814	form	szerokoekranowości	szerokoekranowość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+sześćset	polimorf-20261115.tab.gz	records	6692991	form	sześćset	sześćset	numcomp			polimorf	polimorf
+szkółkarskie	polimorf-20261115.tab.gz	records	6699897	form	szkółkarskie	szkółkarski	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
+Sznablom	polimorf-20261115.tab.gz	records	6709464	form	Sznablom	Sznabel	subst:pl:dat:m1	nazwisko		polimorf	polimorf
+sznurowałabyś	polimorf-20261115.tab.gz	records	6710493	form	sznurowałabyś	sznurować	cond:sg:f:sec:imperf			polimorf	polimorf
+Szołdry	polimorf-20261115.tab.gz	records	6711806	form	Szołdry	Szołdra	subst:pl:nom.acc.voc:f	nazwisko		polimorf	polimorf
+Szpicom	polimorf-20261115.tab.gz	records	6718748	form	Szpicom	Szpice	subst:pl:dat:n:pt	człon_nazwy_geograficznej		polimorf	polimorf
+szpiclowski	polimorf-20261115.tab.gz	records	6718972	form	szpiclowski	szpiclowski	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+szpotawe	polimorf-20261115.tab.gz	records	6721521	form	szpotawe	szpotawy	adj:sg:nom.voc:n:pos			polimorf	polimorf
+sztancowałom	polimorf-20261115.tab.gz	records	6726474	form	sztancowałom	sztancować	praet:sg:n:pri:imperf			polimorf	polimorf
+Szulów	polimorf-20261115.tab.gz	records	6736063	form	Szulów	Szul	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
+szurgający	polimorf-20261115.tab.gz	records	6739896	form	szurgający	szurgać	pact:pl:nom.voc:m1:imperf:aff			polimorf	polimorf
+szyfunt	polimorf-20261115.tab.gz	records	6750892	form	szyfunt	szyfunt	subst:sg:nom.acc:m3	nazwa_pospolita	daw.	polimorf	polimorf
+szylingowy	polimorf-20261115.tab.gz	records	6752430	form	szylingowy	szylingowy	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+Szyłakowie	polimorf-20261115.tab.gz	records	6752605	form	Szyłakowie	Szyłak	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+śródfałdzia	polimorf-20261115.tab.gz	records	6789564	form	śródfałdzia	śródfałdzie	subst:sg:gen:n:ncol	nazwa_pospolita		polimorf	polimorf
+świątynnego	polimorf-20261115.tab.gz	records	6795472	form	świątynnego	świątynny	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+świdwiniankami	polimorf-20261115.tab.gz	records	6796810	form	świdwiniankami	świdwinianka	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
+świteziankami	polimorf-20261115.tab.gz	records	6811091	form	świteziankami	świtezianka	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
+nietachania	polimorf-20261115.tab.gz	records	6814279	form	nietachania	tachać	ger:pl:nom.acc:n:imperf:neg			polimorf	polimorf
+tafelkowatościom	polimorf-20261115.tab.gz	records	6816242	form	tafelkowatościom	tafelkowatość	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+taniusiości	polimorf-20261115.tab.gz	records	6826195	form	taniusiości	taniusiość	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
+Tann	polimorf-20261115.tab.gz	records	6826511	form	Tann	Tanna	subst:pl:gen:f	imię		polimorf	polimorf
+tarcznikowate	polimorf-20261115.tab.gz	records	6831563	form	tarcznikowate	tarcznikowaty	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
+tatusiowatych	polimorf-20261115.tab.gz	records	6841179	form	tatusiowatych	tatusiowaty	adj:pl:acc:m1:pos			polimorf	polimorf
+tektogenezy	polimorf-20261115.tab.gz	records	6847630	form	tektogenezy	tektogeneza	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+telegraficzno	polimorf-20261115.tab.gz	records	6849686	form	telegraficzno	telegraficzny	adja			polimorf	polimorf
+teleskopem	polimorf-20261115.tab.gz	records	6852376	form	teleskopem	teleskop	subst:sg:inst:m3	nazwa_pospolita		polimorf	polimorf
+tensometria	polimorf-20261115.tab.gz	records	6856368	form	tensometria	tensometria	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+tilapii	polimorf-20261115.tab.gz	records	6874739	form	tilapii	tilapia	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
+tłuszczańskich	polimorf-20261115.tab.gz	records	6881098	form	tłuszczańskich	tłuszczański	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+toaletową	polimorf-20261115.tab.gz	records	6881784	form	toaletową	toaletowy	adj:sg:acc:f:pos			polimorf	polimorf
+tonowanego	polimorf-20261115.tab.gz	records	6891297	form	tonowanego	tonować	ppas:sg:gen:m1.m2.m3.n:imperf:aff			polimorf	polimorf
+nietopnieniami	polimorf-20261115.tab.gz	records	6892611	form	nietopnieniami	topnieć	ger:pl:inst:n:imperf:neg			polimorf	polimorf
+torbiastościach	polimorf-20261115.tab.gz	records	6894859	form	torbiastościach	torbiastość	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+toroidalne	polimorf-20261115.tab.gz	records	6896389	form	toroidalne	toroidalny	adj:sg:acc:n:pos			polimorf	polimorf
+torsyjnej	polimorf-20261115.tab.gz	records	6897281	form	torsyjnej	torsyjny	adj:sg:gen:f:pos			polimorf	polimorf
+tożsamością	polimorf-20261115.tab.gz	records	6900547	form	tożsamością	tożsamość	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+tralkowościach	polimorf-20261115.tab.gz	records	6905455	form	tralkowościach	tralkowość	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+trawlowałobyś	polimorf-20261115.tab.gz	records	6915975	form	trawlowałobyś	trawlować	cond:sg:n:sec:imperf			polimorf	polimorf
+triumfalistyczne	polimorf-20261115.tab.gz	records	6925052	form	triumfalistyczne	triumfalistyczny	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
+Trychtami	polimorf-20261115.tab.gz	records	6942376	form	Trychtami	Trychta	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+tryprami	polimorf-20261115.tab.gz	records	6945211	form	tryprami	tryper	subst:pl:inst:m2	nazwa_pospolita		polimorf	polimorf
+Trzeciewcu	polimorf-20261115.tab.gz	records	6951990	form	Trzeciewcu	Trzeciewiec	subst:sg:voc:m3	nazwa_geograficzna		polimorf	polimorf
+trzeźwiącym	polimorf-20261115.tab.gz	records	6954992	form	trzeźwiącym	trzeźwić	pact:sg:inst.loc:m1.m2.m3.n:imperf:aff			polimorf	polimorf
+trzonowego	polimorf-20261115.tab.gz	records	6956621	form	trzonowego	trzonowy	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+Trzymsze	polimorf-20261115.tab.gz	records	6960796	form	Trzymsze	Trzymsze	subst:sg:nom.acc.voc:n:ncol	nazwa_geograficzna		polimorf	polimorf
+Tworusów	polimorf-20261115.tab.gz	records	6982890	form	Tworusów	Tworus	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
+tworzę	polimorf-20261115.tab.gz	records	6983157	form	tworzę	tworzyć	fin:sg:pri:imperf			polimorf	polimorf
+tyludniową	polimorf-20261115.tab.gz	records	6989025	form	tyludniową	tyludniowy	adj:sg:inst:f:pos			polimorf	polimorf
+Tymosze	polimorf-20261115.tab.gz	records	6990491	form	Tymosze	Tymosz	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
+uadekwatniał	polimorf-20261115.tab.gz	records	6997897	form	uadekwatniał	uadekwatniać	praet:sg:m1.m2.m3:ter:imperf			polimorf	polimorf
+ucałowanym	polimorf-20261115.tab.gz	records	7010086	form	ucałowanym	ucałować	ppas:sg:inst.loc:m1.m2.m3.n:perf:aff			polimorf	polimorf
+nieuchrześcijanionych	polimorf-20261115.tab.gz	records	7012019	form	nieuchrześcijanionych	uchrześcijanić	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:neg		daw.	polimorf	polimorf
+uciążliwszej	polimorf-20261115.tab.gz	records	7013992	form	uciążliwszej	uciążliwy	adj:sg:gen:f:com			polimorf	polimorf
+uciosywałbyś	polimorf-20261115.tab.gz	records	7016696	form	uciosywałbyś	uciosywać	cond:sg:m1.m2.m3:sec:imperf		rzad.	polimorf	polimorf
+uciosywał	polimorf-20261115.tab.gz	records	7016707	form	uciosywał	uciosywać	praet:sg:m1.m2.m3:imperf		rzad.	polimorf	polimorf
+ucznia	polimorf-20261115.tab.gz	records	7018896	form	ucznia	uczeń	subst:sg:gen.acc:m1	nazwa_pospolita		polimorf	polimorf
+nieuczesani	polimorf-20261115.tab.gz	records	7019367	form	nieuczesani	uczesać	ppas:pl:nom.voc:m1:perf:neg			polimorf	polimorf
+udeptywaniami	polimorf-20261115.tab.gz	records	7025625	form	udeptywaniami	udeptywać	ger:pl:inst:n:imperf:aff			polimorf	polimorf
+ufało	polimorf-20261115.tab.gz	records	7037696	form	ufało	ufać	praet:sg:n:ter:imperf			polimorf	polimorf
+ujednorodnieni	polimorf-20261115.tab.gz	records	7053640	form	ujednorodnieni	ujednorodnić	ppas:pl:nom.voc:m1:perf:aff			polimorf	polimorf
+nieujedzonym	polimorf-20261115.tab.gz	records	7054720	form	nieujedzonym	ujeść	ppas:sg:inst.loc:m1.m2.m3.n:perf:neg			polimorf	polimorf
+ukamienowałoś	polimorf-20261115.tab.gz	records	7057382	form	ukamienowałoś	ukamienować	praet:sg:n:sec:perf			polimorf	polimorf
+ukojnej	polimorf-20261115.tab.gz	records	7064273	form	ukojnej	ukojny	adj:sg:gen:f:pos		książk.	polimorf	polimorf
+ukwefimy	polimorf-20261115.tab.gz	records	7073268	form	ukwefimy	ukwefić	fin:pl:pri:perf		daw.	polimorf	polimorf
+uleczalnemu	polimorf-20261115.tab.gz	records	7075069	form	uleczalnemu	uleczalny	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+ulistnienia	polimorf-20261115.tab.gz	records	7078645	form	ulistnienia	ulistnić	ger:pl:nom.acc:n:perf:aff		rzad.|term.	polimorf	polimorf
+ulizywanej	polimorf-20261115.tab.gz	records	7079095	form	ulizywanej	ulizywać	ppas:sg:gen.dat.loc:f:imperf:aff			polimorf	polimorf
+ułożyskowaniu	polimorf-20261115.tab.gz	records	7086597	form	ułożyskowaniu	ułożyskować	ger:sg:dat.loc:n:perf:aff		techn.	polimorf	polimorf
+umierzwia	polimorf-20261115.tab.gz	records	7093545	form	umierzwia	umierzwiać	fin:sg:ter:imperf			polimorf	polimorf
+umitrężania	polimorf-20261115.tab.gz	records	7096246	form	umitrężania	umitrężać	ger:pl:nom.acc:n:imperf:aff			polimorf	polimorf
+nieumordowania	polimorf-20261115.tab.gz	records	7098885	form	nieumordowania	umordować	ger:sg:gen:n:perf:neg			polimorf	polimorf
+nieumozolonemu	polimorf-20261115.tab.gz	records	7099720	form	nieumozolonemu	umozolić	ppas:sg:dat:m1.m2.m3.n:perf:neg		przest.	polimorf	polimorf
+uogólniałabyś	polimorf-20261115.tab.gz	records	7117383	form	uogólniałabyś	uogólniać	cond:sg:f:sec:imperf			polimorf	polimorf
+upchajcie	polimorf-20261115.tab.gz	records	7122562	form	upchajcie	upchać	impt:pl:sec:perf			polimorf	polimorf
+upierdliwsze	polimorf-20261115.tab.gz	records	7125781	form	upierdliwsze	upierdliwy	adj:sg:nom.voc:n:com		rzad.	polimorf	polimorf
+upowiłobym	polimorf-20261115.tab.gz	records	7137455	form	upowiłobym	upowić	cond:sg:n:pri:perf		przest.	polimorf	polimorf
+upozytywniony	polimorf-20261115.tab.gz	records	7139030	form	upozytywniony	upozytywnić	ppas:sg:acc:m3:perf:aff			polimorf	polimorf
+uprywatnieniami	polimorf-20261115.tab.gz	records	7143242	form	uprywatnieniami	uprywatnić	ger:pl:inst:n:perf:aff			polimorf	polimorf
+nieuprzemysłowienia	polimorf-20261115.tab.gz	records	7145091	form	nieuprzemysłowienia	uprzemysłowić	ger:pl:nom.acc:n:perf:neg			polimorf	polimorf
+upychaliście	polimorf-20261115.tab.gz	records	7148725	form	upychaliście	upychać	praet:pl:m1:sec:imperf			polimorf	polimorf
+uranometrii	polimorf-20261115.tab.gz	records	7150578	form	uranometrii	uranometria	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+urealniony	polimorf-20261115.tab.gz	records	7153162	form	urealniony	urealnić	ppas:sg:acc:m3:perf:aff			polimorf	polimorf
+uroczeń	polimorf-20261115.tab.gz	records	7155488	form	uroczeń	uroczyć	ger:pl:gen:n:imperf.perf:aff			polimorf	polimorf
+urostyli	polimorf-20261115.tab.gz	records	7157825	form	urostyli	urostyl	subst:pl:gen:m3	nazwa_pospolita		polimorf	polimorf
+urzędowianach	polimorf-20261115.tab.gz	records	7164446	form	urzędowianach	urzędowianin	subst:pl:loc:m1	nazwa_pospolita		polimorf	polimorf
+urzutowałabyś	polimorf-20261115.tab.gz	records	7165063	form	urzutowałabyś	urzutować	cond:sg:f:sec:perf			polimorf	polimorf
+urzynającego	polimorf-20261115.tab.gz	records	7165227	form	urzynającego	urzynać	pact:sg:gen:m1.m2.m3.n:imperf:aff			polimorf	polimorf
+usadowiali	polimorf-20261115.tab.gz	records	7165655	form	usadowiali	usadowiać	praet:pl:m1:imperf			polimorf	polimorf
+uschnęło	polimorf-20261115.tab.gz	records	7168180	form	uschnęło	uschnąć	praet:sg:n:ter:perf			polimorf	polimorf
+usłoneczniono	polimorf-20261115.tab.gz	records	7173246	form	usłoneczniono	usłoneczniony	adja			polimorf	polimorf
+nieusnuty	polimorf-20261115.tab.gz	records	7174998	form	nieusnuty	usnuć	ppas:sg:nom.voc:m1.m2.m3:perf:neg			polimorf	polimorf
+usprzętowicie	polimorf-20261115.tab.gz	records	7177725	form	usprzętowicie	usprzętowić	fin:pl:sec:perf		rzad.	polimorf	polimorf
+ustatecznialiby	polimorf-20261115.tab.gz	records	7179547	form	ustatecznialiby	ustateczniać	cond:pl:m1:ter:imperf			polimorf	polimorf
+usterkowej	polimorf-20261115.tab.gz	records	7181327	form	usterkowej	usterkowy	adj:sg:dat:f:pos			polimorf	polimorf
+uszkodzonych	polimorf-20261115.tab.gz	records	7192051	form	uszkodzonych	uszkodzony	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+uszykowani	polimorf-20261115.tab.gz	records	7194069	form	uszykowani	uszykować	ppas:pl:nom.voc:m1:perf:aff			polimorf	polimorf
+uściełający	polimorf-20261115.tab.gz	records	7195065	form	uściełający	uściełać	pact:pl:nom.voc:m1:imperf:aff			polimorf	polimorf
+uweselą	polimorf-20261115.tab.gz	records	7217578	form	uweselą	uweselić	fin:pl:ter:perf		daw.	polimorf	polimorf
+uwielokrotniało	polimorf-20261115.tab.gz	records	7221167	form	uwielokrotniało	uwielokrotniać	praet:sg:n:imperf			polimorf	polimorf
+niewagowaniach	polimorf-20261115.tab.gz	records	7249932	form	niewagowaniach	wagować	ger:pl:loc:n:imperf:neg		gwar.	polimorf	polimorf
+Walczukach	polimorf-20261115.tab.gz	records	7253594	form	Walczukach	Walczuk	subst:pl:loc:m1	nazwisko		polimorf	polimorf
+wareckich	polimorf-20261115.tab.gz	records	7268782	form	wareckich	warecki	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+Wawrowom	polimorf-20261115.tab.gz	records	7282078	form	Wawrowom	Wawrowo	subst:pl:dat:n:ncol	nazwa_geograficzna		polimorf	polimorf
+ważącej	polimorf-20261115.tab.gz	records	7284442	form	ważącej	ważący	adj:sg:dat:f:pos			polimorf	polimorf
+wdrążyłobym	polimorf-20261115.tab.gz	records	7300930	form	wdrążyłobym	wdrążyć	cond:sg:n:pri:perf			polimorf	polimorf
+wentylowej	polimorf-20261115.tab.gz	records	7311258	form	wentylowej	wentylowy	adj:sg:loc:f:pos			polimorf	polimorf
+wgarnia	polimorf-20261115.tab.gz	records	7331714	form	wgarnia	wgarniać	fin:sg:ter:imperf			polimorf	polimorf
+widniejszy	polimorf-20261115.tab.gz	records	7344889	form	widniejszy	widny	adj:sg:acc:m3:com			polimorf	polimorf
+wieloetapowego	polimorf-20261115.tab.gz	records	7357602	form	wieloetapowego	wieloetapowy	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+wierzei	polimorf-20261115.tab.gz	records	7373282	form	wierzei	wierzeja	subst:sg:dat.loc:f	nazwa_pospolita	daw.	polimorf	polimorf
+Wieściszowic	polimorf-20261115.tab.gz	records	7375520	form	Wieściszowic	Wieściszowice	subst:pl:gen:n:pt	nazwa_geograficzna		polimorf	polimorf
+Wiktoriom	polimorf-20261115.tab.gz	records	7382296	form	Wiktoriom	Wiktoria	subst:pl:dat:f	nazwa_geograficzna	zwykle_lp	polimorf	polimorf
+niewinietowanym	polimorf-20261115.tab.gz	records	7391669	form	niewinietowanym	winietować	ppas:sg:inst.loc:m1.m2.m3.n:imperf:neg			polimorf	polimorf
+niewiórkującej	polimorf-20261115.tab.gz	records	7396578	form	niewiórkującej	wiórkować	pact:sg:gen.dat.loc:f:imperf:neg			polimorf	polimorf
+Wiśniewku	polimorf-20261115.tab.gz	records	7402956	form	Wiśniewku	Wiśniewko	subst:sg:loc:n:ncol	nazwa_geograficzna		polimorf	polimorf
+niewkliniający	polimorf-20261115.tab.gz	records	7411957	form	niewkliniający	wkliniać	pact:sg:nom.voc:m1.m2.m3:imperf:neg			polimorf	polimorf
+włoskowaty	polimorf-20261115.tab.gz	records	7426065	form	włoskowaty	włoskowaty	adj:sg:acc:m3:pos			polimorf	polimorf
+wodolejskiego	polimorf-20261115.tab.gz	records	7439520	form	wodolejskiego	wodolejski	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+Wojdowski	polimorf-20261115.tab.gz	records	7444788	form	Wojdowski	Wojdowski	subst:sg:nom:m1	nazwisko		polimorf	polimorf
+Wojtyński	polimorf-20261115.tab.gz	records	7449867	form	Wojtyński	Wojtyński	subst:sg:nom:m1	nazwisko		polimorf	polimorf
+niewokujący	polimorf-20261115.tab.gz	records	7450770	form	niewokujący	wokować	pact:sg:acc:m3:imperf:neg		daw.	polimorf	polimorf
+Wonsach	polimorf-20261115.tab.gz	records	7460466	form	Wonsach	Wons	subst:pl:loc:m1	nazwisko		polimorf	polimorf
+niewpukania	polimorf-20261115.tab.gz	records	7478993	form	niewpukania	wpukać	ger:sg:gen:n:perf:neg			polimorf	polimorf
+niewrolowujące	polimorf-20261115.tab.gz	records	7484561	form	niewrolowujące	wrolowywać	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:neg			polimorf	polimorf
+niewrypywaniami	polimorf-20261115.tab.gz	records	7488211	form	niewrypywaniami	wrypywać	ger:pl:inst:n:imperf:neg			polimorf	polimorf
+wsiekłam	polimorf-20261115.tab.gz	records	7494496	form	wsiekłam	wsiec	praet:sg:f:pri:perf			polimorf	polimorf
+wspomiennicy	polimorf-20261115.tab.gz	records	7499505	form	wspomiennicy	wspomiennica	subst:sg:dat.loc:f	nazwa_pospolita	indyw.	polimorf	polimorf
+wspólnotowcu	polimorf-20261115.tab.gz	records	7500633	form	wspólnotowcu	wspólnotowiec	subst:sg:loc:m1	nazwa_pospolita		polimorf	polimorf
+niewspółbrzmienia	polimorf-20261115.tab.gz	records	7501092	form	niewspółbrzmienia	współbrzmieć	ger:sg:gen:n:imperf:neg			polimorf	polimorf
+współtworzeniom	polimorf-20261115.tab.gz	records	7509803	form	współtworzeniom	współtworzyć	ger:pl:dat:n:imperf:aff			polimorf	polimorf
+wtórowałabyś	polimorf-20261115.tab.gz	records	7528829	form	wtórowałabyś	wtórować	cond:sg:f:sec:imperf			polimorf	polimorf
+wtrysła	polimorf-20261115.tab.gz	records	7530939	form	wtrysła	wtrysnąć	praet:sg:f:perf			polimorf	polimorf
+wujanka	polimorf-20261115.tab.gz	records	7532989	form	wujanka	wujanka	subst:sg:nom:f	nazwa_pospolita	daw.	polimorf	polimorf
+niewwłaszczoną	polimorf-20261115.tab.gz	records	7537380	form	niewwłaszczoną	wwłaszczyć	ppas:sg:acc.inst:f:perf:neg			polimorf	polimorf
+niewyagitowywanego	polimorf-20261115.tab.gz	records	7538130	form	niewyagitowywanego	wyagitowywać	ppas:sg:acc:m1.m2:imperf:neg			polimorf	polimorf
+wyangobować	polimorf-20261115.tab.gz	records	7538558	form	wyangobować	wyangobować	inf:perf		rzad.	polimorf	polimorf
+niewybębnionego	polimorf-20261115.tab.gz	records	7543645	form	niewybębnionego	wybębnić	ppas:sg:acc:m1.m2:perf:neg			polimorf	polimorf
+wybroczyłbym	polimorf-20261115.tab.gz	records	7550783	form	wybroczyłbym	wybroczyć	cond:sg:m1.m2.m3:pri:perf			polimorf	polimorf
+wycementowała	polimorf-20261115.tab.gz	records	7556583	form	wycementowała	wycementować	praet:sg:f:ter:perf			polimorf	polimorf
+wychrzciłybyśmy	polimorf-20261115.tab.gz	records	7561843	form	wychrzciłybyśmy	wychrzcić	cond:pl:m2.m3.f.n:pri:perf			polimorf	polimorf
+wychynęłobyś	polimorf-20261115.tab.gz	records	7563852	form	wychynęłobyś	wychynąć	cond:sg:n:sec:perf			polimorf	polimorf
+wyciskań	polimorf-20261115.tab.gz	records	7568180	form	wyciskań	wyciskać	ger:pl:gen:n:imperf:aff			polimorf	polimorf
+niewycmokaniach	polimorf-20261115.tab.gz	records	7569101	form	niewycmokaniach	wycmokać	ger:pl:loc:n:perf:neg			polimorf	polimorf
+wydajaniach	polimorf-20261115.tab.gz	records	7575748	form	wydajaniach	wydajać	ger:pl:loc:n:imperf:aff		rzad.	polimorf	polimorf
+wydatkuje	polimorf-20261115.tab.gz	records	7576692	form	wydatkuje	wydatkować	fin:sg:ter:imperf.perf			polimorf	polimorf
+wydętości	polimorf-20261115.tab.gz	records	7580329	form	wydętości	wydętość	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
+wydoroślałyście	polimorf-20261115.tab.gz	records	7583842	form	wydoroślałyście	wydorośleć	praet:pl:m2.m3.f.n:sec:perf			polimorf	polimorf
+niewydreptywanego	polimorf-20261115.tab.gz	records	7585793	form	niewydreptywanego	wydreptywać	ppas:sg:gen:m1.m2.m3.n:imperf:neg			polimorf	polimorf
+wydurniającymi	polimorf-20261115.tab.gz	records	7587955	form	wydurniającymi	wydurniać	pact:pl:inst:m1.m2.m3.f.n:imperf:aff			polimorf	polimorf
+niewyginające	polimorf-20261115.tab.gz	records	7605054	form	niewyginające	wyginać	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:neg			polimorf	polimorf
+wygłaszczesz	polimorf-20261115.tab.gz	records	7606840	form	wygłaszczesz	wygłaskać	fin:sg:sec:perf			polimorf	polimorf
+wyidealizowałbyś	polimorf-20261115.tab.gz	records	7619267	form	wyidealizowałbyś	wyidealizować	cond:sg:m1.m2.m3:sec:perf			polimorf	polimorf
+wykiełkowaniom	polimorf-20261115.tab.gz	records	7631199	form	wykiełkowaniom	wykiełkować	ger:pl:dat:n:perf:aff			polimorf	polimorf
+niewyklepywanego	polimorf-20261115.tab.gz	records	7633063	form	niewyklepywanego	wyklepywać	ppas:sg:acc:m1.m2:imperf:neg			polimorf	polimorf
+niewykoszmarnianiami	polimorf-20261115.tab.gz	records	7642128	form	niewykoszmarnianiami	wykoszmarniać	ger:pl:inst:n:imperf:neg		indyw.	polimorf	polimorf
+niewykrwawiane	polimorf-20261115.tab.gz	records	7646670	form	niewykrwawiane	wykrwawiać	ppas:sg:nom.acc.voc:n:imperf:neg			polimorf	polimorf
+wykrzywiona	polimorf-20261115.tab.gz	records	7648959	form	wykrzywiona	wykrzywić	ppas:sg:nom.voc:f:perf:aff			polimorf	polimorf
+wykupnami	polimorf-20261115.tab.gz	records	7651214	form	wykupnami	wykupno	subst:pl:inst:n:ncol	nazwa_pospolita	przest.	polimorf	polimorf
+wylakierowywany	polimorf-20261115.tab.gz	records	7654121	form	wylakierowywany	wylakierowywać	ppas:sg:nom.voc:m1.m2.m3:imperf:aff			polimorf	polimorf
+niewyletnieniom	polimorf-20261115.tab.gz	records	7657154	form	niewyletnieniom	wyletnić	ger:pl:dat:n:perf:neg			polimorf	polimorf
+niewylobbowaniom	polimorf-20261115.tab.gz	records	7660219	form	niewylobbowaniom	wylobbować	ger:pl:dat:n:perf:neg			polimorf	polimorf
+Wylowach	polimorf-20261115.tab.gz	records	7660984	form	Wylowach	Wylów	subst:pl:loc:m3	nazwa_geograficzna		polimorf	polimorf
+wyładunkowościach	polimorf-20261115.tab.gz	records	7662261	form	wyładunkowościach	wyładunkowość	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+wyłamywania	polimorf-20261115.tab.gz	records	7662825	form	wyłamywania	wyłamywać	ger:pl:nom.acc:n:imperf:aff			polimorf	polimorf
+wyłusknęły	polimorf-20261115.tab.gz	records	7666752	form	wyłusknęły	wyłusknąć	praet:pl:m2.m3.f.n:ter:perf		rzad.	polimorf	polimorf
+wymaglowałeś	polimorf-20261115.tab.gz	records	7668930	form	wymaglowałeś	wymaglować	praet:sg:m1.m2.m3:sec:perf			polimorf	polimorf
+niewymajstrzającym	polimorf-20261115.tab.gz	records	7669675	form	niewymajstrzającym	wymajstrzać	pact:pl:dat:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
+wymorzyłom	polimorf-20261115.tab.gz	records	7683061	form	wymorzyłom	wymorzyć	praet:sg:n:pri:perf			polimorf	polimorf
+wynudziła	polimorf-20261115.tab.gz	records	7694827	form	wynudziła	wynudzić	praet:sg:f:perf			polimorf	polimorf
+wynurkowującego	polimorf-20261115.tab.gz	records	7695110	form	wynurkowującego	wynurkowywać	pact:sg:acc:m1.m2:imperf:aff			polimorf	polimorf
+wypierzającymi	polimorf-20261115.tab.gz	records	7711518	form	wypierzającymi	wypierzać	pact:pl:inst:m1.m2.m3.f.n:imperf:aff			polimorf	polimorf
+wypionowane	polimorf-20261115.tab.gz	records	7713549	form	wypionowane	wypionować	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:aff			polimorf	polimorf
+wypitrasiłyby	polimorf-20261115.tab.gz	records	7714014	form	wypitrasiłyby	wypitrasić	cond:pl:m2.m3.f.n:ter:perf			polimorf	polimorf
+wyplecionej	polimorf-20261115.tab.gz	records	7715175	form	wyplecionej	wypleść	ppas:sg:gen.dat.loc:f:perf:aff			polimorf	polimorf
+wyporządkowaniu	polimorf-20261115.tab.gz	records	7722441	form	wyporządkowaniu	wyporządkować	ger:sg:dat.loc:n:perf:aff			polimorf	polimorf
+wyrachowywaniem	polimorf-20261115.tab.gz	records	7738160	form	wyrachowywaniem	wyrachowywać	ger:sg:inst:n:imperf:aff			polimorf	polimorf
+wyrejestrowywane	polimorf-20261115.tab.gz	records	7741700	form	wyrejestrowywane	wyrejestrowywać	ppas:sg:nom.acc.voc:n:imperf:aff			polimorf	polimorf
+Wyrębkowskiego	polimorf-20261115.tab.gz	records	7743196	form	Wyrębkowskiego	Wyrębkowski	subst:sg:gen.acc:m1	nazwisko		polimorf	polimorf
+niewyrównaniach	polimorf-20261115.tab.gz	records	7746435	form	niewyrównaniach	wyrównać	ger:pl:loc:n:perf:neg			polimorf	polimorf
+wyrównali	polimorf-20261115.tab.gz	records	7746463	form	wyrównali	wyrównać	praet:pl:m1:perf			polimorf	polimorf
+niewyruszona	polimorf-20261115.tab.gz	records	7748526	form	niewyruszona	wyruszyć	ppas:sg:nom.voc:f:perf:neg		daw.	polimorf	polimorf
+wyrychtowały	polimorf-20261115.tab.gz	records	7749336	form	wyrychtowały	wyrychtować	praet:pl:m2.m3.f.n:perf		gwar.	polimorf	polimorf
+wyrysowywanych	polimorf-20261115.tab.gz	records	7750323	form	wyrysowywanych	wyrysowywać	ppas:pl:acc:m1:imperf:aff			polimorf	polimorf
+wyrywałabyś	polimorf-20261115.tab.gz	records	7750675	form	wyrywałabyś	wyrywać	cond:sg:f:sec:imperf		rzad.	polimorf	polimorf
+niewysnuwanych	polimorf-20261115.tab.gz	records	7767993	form	niewysnuwanych	wysnuwać	ppas:pl:gen.loc:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
+niewystawianą	polimorf-20261115.tab.gz	records	7775071	form	niewystawianą	wystawiać	ppas:sg:acc.inst:f:imperf:neg			polimorf	polimorf
+wystrzeżemy	polimorf-20261115.tab.gz	records	7779006	form	wystrzeżemy	wystrzec	fin:pl:pri:perf			polimorf	polimorf
+wyszeptałeś	polimorf-20261115.tab.gz	records	7790835	form	wyszeptałeś	wyszeptać	praet:sg:m1.m2.m3:sec:perf			polimorf	polimorf
+wyszeptał	polimorf-20261115.tab.gz	records	7790854	form	wyszeptał	wyszeptać	praet:sg:m1.m2.m3:ter:perf		rzad.	polimorf	polimorf
+wyszlakowałobym	polimorf-20261115.tab.gz	records	7792812	form	wyszlakowałobym	wyszlakować	cond:sg:n:pri:perf		daw.	polimorf	polimorf
+niewytrasowanego	polimorf-20261115.tab.gz	records	7813582	form	niewytrasowanego	wytrasować	ppas:sg:gen:m1.m2.m3.n:perf:neg			polimorf	polimorf
+niewytrenowane	polimorf-20261115.tab.gz	records	7814911	form	niewytrenowane	wytrenować	ppas:sg:nom.acc.voc:n:perf:neg			polimorf	polimorf
+wytrzęsieniom	polimorf-20261115.tab.gz	records	7818031	form	wytrzęsieniom	wytrząść	ger:pl:dat:n:perf:aff			polimorf	polimorf
+wytuzowali	polimorf-20261115.tab.gz	records	7820699	form	wytuzowali	wytuzować	praet:pl:m1:perf		daw.	polimorf	polimorf
+wywąchałom	polimorf-20261115.tab.gz	records	7824783	form	wywąchałom	wywąchać	praet:sg:n:pri:perf			polimorf	polimorf
+wywędzaną	polimorf-20261115.tab.gz	records	7825812	form	wywędzaną	wywędzać	ppas:sg:acc.inst:f:imperf:aff			polimorf	polimorf
+wywikłanymi	polimorf-20261115.tab.gz	records	7829431	form	wywikłanymi	wywikłać	ppas:pl:inst:m1.m2.m3.f.n:perf:aff			polimorf	polimorf
+wywrzaskiwani	polimorf-20261115.tab.gz	records	7834046	form	wywrzaskiwani	wywrzaskiwać	ppas:pl:nom.voc:m1:imperf:aff			polimorf	polimorf
+niewyziębianym	polimorf-20261115.tab.gz	records	7837414	form	niewyziębianym	wyziębiać	ppas:sg:inst.loc:m1.m2.m3.n:imperf:neg			polimorf	polimorf
+względność	polimorf-20261115.tab.gz	records	7850208	form	względność	względność	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+wzniosłyby	polimorf-20261115.tab.gz	records	7853565	form	wzniosłyby	wznieść	cond:pl:m2.m3.f.n:ter:perf			polimorf	polimorf
+zabalowałaś	polimorf-20261115.tab.gz	records	7864847	form	zabalowałaś	zabalować	praet:sg:f:sec:perf			polimorf	polimorf
+zabsolutyzowanym	polimorf-20261115.tab.gz	records	7879551	form	zabsolutyzowanym	zabsolutyzować	ppas:sg:inst.loc:m1.m2.m3.n:perf:aff			polimorf	polimorf
+Zachwiejami	polimorf-20261115.tab.gz	records	7891504	form	Zachwiejami	Zachwiej	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+niezaczmuconych	polimorf-20261115.tab.gz	records	7903985	form	niezaczmuconych	zaczmucić	ppas:pl:acc:m1:perf:neg		gwar.	polimorf	polimorf
+zadaniu	polimorf-20261115.tab.gz	records	7906417	form	zadaniu	zadać	ger:sg:dat.loc:n:perf:aff			polimorf	polimorf
+Zadłużnego	polimorf-20261115.tab.gz	records	7911129	form	Zadłużnego	Zadłużny	subst:sg:gen.acc:m1	nazwisko		polimorf	polimorf
+zadomowionego	polimorf-20261115.tab.gz	records	7912313	form	zadomowionego	zadomowić	ppas:sg:acc:m1.m2:perf:aff			polimorf	polimorf
+zadychiwały	polimorf-20261115.tab.gz	records	7918854	form	zadychiwały	zadychiwać	praet:pl:m2.m3.f.n:imperf		gwar.	polimorf	polimorf
+zafalcowująca	polimorf-20261115.tab.gz	records	7924995	form	zafalcowująca	zafalcowywać	pact:sg:nom.voc:f:imperf:aff			polimorf	polimorf
+niezagadująca	polimorf-20261115.tab.gz	records	7930134	form	niezagadująca	zagadywać	pact:sg:nom.voc:f:imperf:neg			polimorf	polimorf
+zagładzającej	polimorf-20261115.tab.gz	records	7935938	form	zagładzającej	zagładzać	pact:sg:gen.dat.loc:f:imperf:aff			polimorf	polimorf
+zagłosiło	polimorf-20261115.tab.gz	records	7937092	form	zagłosiło	zagłosić	praet:sg:n:perf			polimorf	polimorf
+zagnańszczankami	polimorf-20261115.tab.gz	records	7938208	form	zagnańszczankami	zagnańszczanka	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
+Zagrodnami	polimorf-20261115.tab.gz	records	7944812	form	Zagrodnami	Zagrodno	subst:pl:inst:n:ncol	nazwa_geograficzna		polimorf	polimorf
+zahipnotyzować	polimorf-20261115.tab.gz	records	7952019	form	zahipnotyzować	zahipnotyzować	inf:perf			polimorf	polimorf
+Zahorską	polimorf-20261115.tab.gz	records	7952392	form	Zahorską	Zahorska	subst:sg:inst:f	nazwisko		polimorf	polimorf
+zakierowywałybyśmy	polimorf-20261115.tab.gz	records	7969482	form	zakierowywałybyśmy	zakierowywać	cond:pl:m2.m3.f.n:pri:imperf			polimorf	polimorf
+zaklękłych	polimorf-20261115.tab.gz	records	7972069	form	zaklękłych	zaklękły	adj:pl:loc:m1.m2.m3.f.n:pos		daw.	polimorf	polimorf
+niezakluczone	polimorf-20261115.tab.gz	records	7973392	form	niezakluczone	zakluczyć	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:neg			polimorf	polimorf
+niezakrążonych	polimorf-20261115.tab.gz	records	7983668	form	niezakrążonych	zakrążyć	ppas:pl:acc:m1:perf:neg			polimorf	polimorf
+zaliczające	polimorf-20261115.tab.gz	records	7999029	form	zaliczające	zaliczać	pact:sg:nom.acc.voc:n:imperf:aff			polimorf	polimorf
+zamadlałam	polimorf-20261115.tab.gz	records	8007700	form	zamadlałam	zamadlać	praet:sg:f:pri:imperf			polimorf	polimorf
+niezamanipulowujący	polimorf-20261115.tab.gz	records	8009151	form	niezamanipulowujący	zamanipulowywać	pact:sg:nom.voc:m1.m2.m3:imperf:neg			polimorf	polimorf
+Zamarskich	polimorf-20261115.tab.gz	records	8009720	form	Zamarskich	Zamarska	subst:pl:loc:f	nazwisko		polimorf	polimorf
+zamizerowywała	polimorf-20261115.tab.gz	records	8019656	form	zamizerowywała	zamizerowywać	praet:sg:f:ter:imperf			polimorf	polimorf
+zamocowującego	polimorf-20261115.tab.gz	records	8020633	form	zamocowującego	zamocowywać	pact:sg:acc:m1.m2:imperf:aff			polimorf	polimorf
+zamocowujący	polimorf-20261115.tab.gz	records	8020645	form	zamocowujący	zamocowywać	pact:pl:nom.voc:m1:imperf:aff			polimorf	polimorf
+niezamotywany	polimorf-20261115.tab.gz	records	8023066	form	niezamotywany	zamotywać	ppas:sg:nom.voc:m1.m2.m3:imperf:neg			polimorf	polimorf
+niezamówionym	polimorf-20261115.tab.gz	records	8023469	form	niezamówionym	zamówić	ppas:pl:dat:m1.m2.m3.f.n:perf:neg			polimorf	polimorf
+Zandecki	polimorf-20261115.tab.gz	records	8027952	form	Zandecki	Zandecki	subst:sg:voc:m1	nazwisko		polimorf	polimorf
+zaniepokoiliście	polimorf-20261115.tab.gz	records	8031243	form	zaniepokoiliście	zaniepokoić	praet:pl:m1:sec:perf			polimorf	polimorf
+zaoferowałeś	polimorf-20261115.tab.gz	records	8036610	form	zaoferowałeś	zaoferować	praet:sg:m1.m2.m3:sec:perf			polimorf	polimorf
+niezaparafowaniami	polimorf-20261115.tab.gz	records	8043927	form	niezaparafowaniami	zaparafować	ger:pl:inst:n:perf:neg			polimorf	polimorf
+Zapaśnika	polimorf-20261115.tab.gz	records	8046516	form	Zapaśnika	Zapaśnik	subst:sg:gen.acc:m1	nazwisko		polimorf	polimorf
+zapiekłe	polimorf-20261115.tab.gz	records	8051452	form	zapiekłe	zapiekły	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
+zapierani	polimorf-20261115.tab.gz	records	8052189	form	zapierani	zapierać	ppas:pl:nom.voc:m1:imperf:aff			polimorf	polimorf
+zaplótłbyś	polimorf-20261115.tab.gz	records	8056037	form	zaplótłbyś	zapleść	cond:sg:m1.m2.m3:sec:perf			polimorf	polimorf
+zapoczątkowaniach	polimorf-20261115.tab.gz	records	8059423	form	zapoczątkowaniach	zapoczątkować	ger:pl:loc:n:perf:aff			polimorf	polimorf
+zapotekijskie	polimorf-20261115.tab.gz	records	8062654	form	zapotekijskie	zapotekijski	adj:sg:nom.voc:n:pos			polimorf	polimorf
+zaprowidowałby	polimorf-20261115.tab.gz	records	8068765	form	zaprowidowałby	zaprowidować	cond:sg:m1.m2.m3:ter:perf		daw.	polimorf	polimorf
+niezaprzągającej	polimorf-20261115.tab.gz	records	8069942	form	niezaprzągającej	zaprzągać	pact:sg:gen.dat.loc:f:imperf:neg		przest.	polimorf	polimorf
+zapstrzyłobyś	polimorf-20261115.tab.gz	records	8073810	form	zapstrzyłobyś	zapstrzyć	cond:sg:n:sec:perf			polimorf	polimorf
+zapudełkowaliśmy	polimorf-20261115.tab.gz	records	8074124	form	zapudełkowaliśmy	zapudełkować	praet:pl:m1:pri:perf			polimorf	polimorf
+zapylających	polimorf-20261115.tab.gz	records	8075973	form	zapylających	zapylać	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:aff			polimorf	polimorf
+zaroiłyby	polimorf-20261115.tab.gz	records	8083597	form	zaroiłyby	zaroić	cond:pl:m2.m3.f.n:ter:perf			polimorf	polimorf
+niezarubrykowane	polimorf-20261115.tab.gz	records	8085493	form	niezarubrykowane	zarubrykować	ppas:sg:nom.acc.voc:n:perf:neg			polimorf	polimorf
+niezarypanego	polimorf-20261115.tab.gz	records	8087855	form	niezarypanego	zarypać	ppas:sg:gen:m1.m2.m3.n:perf:neg			polimorf	polimorf
+zarypiecie	polimorf-20261115.tab.gz	records	8087942	form	zarypiecie	zarypać	fin:pl:sec:perf			polimorf	polimorf
+zasiedlibyście	polimorf-20261115.tab.gz	records	8094828	form	zasiedlibyście	zasiąść	cond:pl:m1:sec:perf			polimorf	polimorf
+zaspokajalnej	polimorf-20261115.tab.gz	records	8106433	form	zaspokajalnej	zaspokajalny	adj:sg:dat:f:pos			polimorf	polimorf
+niezastępujące	polimorf-20261115.tab.gz	records	8109799	form	niezastępujące	zastępować	pact:sg:nom.acc.voc:n:imperf:neg			polimorf	polimorf
+Zastoczy	polimorf-20261115.tab.gz	records	8110021	form	Zastoczy	Zastocze	subst:pl:gen:n:ncol	nazwa_geograficzna		polimorf	polimorf
+zasupływali	polimorf-20261115.tab.gz	records	8114469	form	zasupływali	zasupływać	praet:pl:m1:imperf			polimorf	polimorf
+niezasyfieniami	polimorf-20261115.tab.gz	records	8116157	form	niezasyfieniami	zasyfić	ger:pl:inst:n:perf:neg		pot.	polimorf	polimorf
+niezaszczurzeniu	polimorf-20261115.tab.gz	records	8120209	form	niezaszczurzeniu	zaszczurzyć	ger:sg:dat.loc:n:perf:neg		rzad.	polimorf	polimorf
+zaśpiewałobyś	polimorf-20261115.tab.gz	records	8130792	form	zaśpiewałobyś	zaśpiewać	cond:sg:n:sec:perf			polimorf	polimorf
+zatajałybyśmy	polimorf-20261115.tab.gz	records	8134206	form	zatajałybyśmy	zatajać	cond:pl:m2.m3.f.n:pri:imperf			polimorf	polimorf
+niezatamowywaniu	polimorf-20261115.tab.gz	records	8134382	form	niezatamowywaniu	zatamowywać	ger:sg:dat.loc:n:imperf:neg		rzad.	polimorf	polimorf
+niezatrajlowaną	polimorf-20261115.tab.gz	records	8141188	form	niezatrajlowaną	zatrajlować	ppas:sg:acc.inst:f:perf:neg			polimorf	polimorf
+zatrzaskiwanego	polimorf-20261115.tab.gz	records	8143788	form	zatrzaskiwanego	zatrzaskiwać	ppas:sg:acc:m1.m2:imperf:aff			polimorf	polimorf
+zawerniksowującej	polimorf-20261115.tab.gz	records	8155239	form	zawerniksowującej	zawerniksowywać	pact:sg:gen.dat.loc:f:imperf:aff			polimorf	polimorf
+zawichrzając	polimorf-20261115.tab.gz	records	8158178	form	zawichrzając	zawichrzać	pcon:imperf		przest.	polimorf	polimorf
+zawierusznikach	polimorf-20261115.tab.gz	records	8159927	form	zawierusznikach	zawierusznik	subst:pl:loc:m1	nazwa_pospolita	daw.	polimorf	polimorf
+zawojanki	polimorf-20261115.tab.gz	records	8168378	form	zawojanki	zawojanka	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+zawtórowaniom	polimorf-20261115.tab.gz	records	8172104	form	zawtórowaniom	zawtórować	ger:pl:dat:n:perf:aff			polimorf	polimorf
+zawulkanizowałobyś	polimorf-20261115.tab.gz	records	8172327	form	zawulkanizowałobyś	zawulkanizować	cond:sg:n:sec:perf			polimorf	polimorf
+zbałamuciłyby	polimorf-20261115.tab.gz	records	8182150	form	zbałamuciłyby	zbałamucić	cond:pl:m2.m3.f.n:ter:perf			polimorf	polimorf
+niezbiednionymi	polimorf-20261115.tab.gz	records	8187013	form	niezbiednionymi	zbiednić	ppas:pl:inst:m1.m2.m3.f.n:perf:neg		daw.	polimorf	polimorf
+zbrutalizowaniami	polimorf-20261115.tab.gz	records	8200177	form	zbrutalizowaniami	zbrutalizować	ger:pl:inst:n:perf:aff			polimorf	polimorf
+zdającej	polimorf-20261115.tab.gz	records	8207259	form	zdającej	zdawać	pact:sg:gen.dat.loc:f:imperf:aff			polimorf	polimorf
+niezdegustowana	polimorf-20261115.tab.gz	records	8210277	form	niezdegustowana	zdegustować	ppas:sg:nom.voc:f:perf:neg			polimorf	polimorf
+zdejmikujący	polimorf-20261115.tab.gz	records	8210730	form	zdejmikujący	zdejmikować	pact:sg:acc:m3:imperf:aff			polimorf	polimorf
+zdesocjalizowany	polimorf-20261115.tab.gz	records	8218046	form	zdesocjalizowany	zdesocjalizować	ppas:sg:nom.voc:m1.m2.m3:perf:aff			polimorf	polimorf
+zdrenowywania	polimorf-20261115.tab.gz	records	8225988	form	zdrenowywania	zdrenowywać	ger:pl:nom.acc:n:imperf:aff			polimorf	polimorf
+Zdzienickiej	polimorf-20261115.tab.gz	records	8235560	form	Zdzienickiej	Zdzienicka	subst:sg:gen:f	nazwisko		polimorf	polimorf
+niezdźwignięciu	polimorf-20261115.tab.gz	records	8238575	form	niezdźwignięciu	zdźwignąć	ger:sg:dat.loc:n:perf:neg		przest.	polimorf	polimorf
+zebździłoś	polimorf-20261115.tab.gz	records	8239309	form	zebździłoś	zebździć	praet:sg:n:sec:perf		pot.	polimorf	polimorf
+zeolitom	polimorf-20261115.tab.gz	records	8245645	form	zeolitom	zeolit	subst:pl:dat:m3	nazwa_pospolita		polimorf	polimorf
+zesikuj	polimorf-20261115.tab.gz	records	8249252	form	zesikuj	zesikiwać	impt:sg:sec:imperf		rub.	polimorf	polimorf
+zeskubane	polimorf-20261115.tab.gz	records	8251128	form	zeskubane	zeskubać	ppas:sg:nom.acc.voc:n:perf:aff			polimorf	polimorf
+niezesłowińszczeniem	polimorf-20261115.tab.gz	records	8252722	form	niezesłowińszczeniem	zesłowińszczyć	ger:sg:inst:n:perf:neg		rzad.	polimorf	polimorf
+zestępowanie	polimorf-20261115.tab.gz	records	8256400	form	zestępowanie	zestępować	ger:sg:nom.acc:n:imperf:aff		przest.	polimorf	polimorf
+zgłuszyłam	polimorf-20261115.tab.gz	records	8282851	form	zgłuszyłam	zgłuszyć	praet:sg:f:pri:perf			polimorf	polimorf
+zgrecyzowanego	polimorf-20261115.tab.gz	records	8288881	form	zgrecyzowanego	zgrecyzować	ppas:sg:gen:m1.m2.m3.n:perf:aff			polimorf	polimorf
+zgrubiłobym	polimorf-20261115.tab.gz	records	8289800	form	zgrubiłobym	zgrubić	cond:sg:n:pri:perf			polimorf	polimorf
+niezhakowaniach	polimorf-20261115.tab.gz	records	8295031	form	niezhakowaniach	zhakować	ger:pl:loc:n:perf:neg			polimorf	polimorf
+zimowa	polimorf-20261115.tab.gz	records	8311817	form	zimowa	zimowy	adj:sg:nom.voc:f:pos			polimorf	polimorf
+niezionącego	polimorf-20261115.tab.gz	records	8315007	form	niezionącego	zionąć	pact:sg:gen:m1.m2.m3.n:imperf:neg			polimorf	polimorf
+zlecili	polimorf-20261115.tab.gz	records	8321877	form	zlecili	zlecić	praet:pl:m1:perf			polimorf	polimorf
+złuszczałyście	polimorf-20261115.tab.gz	records	8340046	form	złuszczałyście	złuszczać	praet:pl:m2.m3.f.n:sec:imperf			polimorf	polimorf
+zmamlania	polimorf-20261115.tab.gz	records	8343088	form	zmamlania	zmamlać	ger:pl:nom.acc:n:perf:aff			polimorf	polimorf
+zmówili	polimorf-20261115.tab.gz	records	8362512	form	zmówili	zmówić	praet:pl:m1:ter:perf			polimorf	polimorf
+zrębnym	polimorf-20261115.tab.gz	records	8402894	form	zrębnym	zrębny	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+najzręczniejszymi	polimorf-20261115.tab.gz	records	8403174	form	najzręczniejszymi	zręczny	adj:pl:inst:m1.m2.m3.f.n:sup			polimorf	polimorf
+zrzeczywistniła	polimorf-20261115.tab.gz	records	8411837	form	zrzeczywistniła	zrzeczywistnić	praet:sg:f:ter:perf		daw.	polimorf	polimorf
+zsiana	polimorf-20261115.tab.gz	records	8415874	form	zsiana	zsiać	ppas:sg:nom.voc:f:perf:aff		daw.	polimorf	polimorf
+zsynchronizowało	polimorf-20261115.tab.gz	records	8420757	form	zsynchronizowało	zsynchronizować	praet:sg:n:perf			polimorf	polimorf
+zulusom	polimorf-20261115.tab.gz	records	8426580	form	zulusom	zulus	subst:pl:dat:m1	nazwa_pospolita		polimorf	polimorf
+zwierzchniczyła	polimorf-20261115.tab.gz	records	8440355	form	zwierzchniczyła	zwierzchniczyć	praet:sg:f:imperf		indyw.	polimorf	polimorf
+zwiększałaby	polimorf-20261115.tab.gz	records	8443142	form	zwiększałaby	zwiększać	cond:sg:f:ter:imperf			polimorf	polimorf
+zwłóczeniu	polimorf-20261115.tab.gz	records	8446707	form	zwłóczeniu	zwłóczyć	ger:sg:dat.loc:n:imperf:aff		przest.	polimorf	polimorf
+zwodliwości	polimorf-20261115.tab.gz	records	8447228	form	zwodliwości	zwodliwość	subst:sg:voc:f	nazwa_pospolita	daw.	polimorf	polimorf
+niezżętemu	polimorf-20261115.tab.gz	records	8457695	form	niezżętemu	zżąć	ppas:sg:dat:m1.m2.m3.n:perf:neg			polimorf	polimorf
+żabikowską	polimorf-20261115.tab.gz	records	8462906	form	żabikowską	żabikowski	adj:sg:acc:f:pos			polimorf	polimorf
+Żebrowskim	polimorf-20261115.tab.gz	records	8472873	form	Żebrowskim	Żebrowski	subst:sg:loc:m1	nazwisko		polimorf	polimorf
+żniwowy	polimorf-20261115.tab.gz	records	8484111	form	żniwowy	żniwowy	adj:sg:acc:m3:pos		przest.	polimorf	polimorf
+żółtawobrązowości	polimorf-20261115.tab.gz	records	8488157	form	żółtawobrązowości	żółtawobrązowość	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
+nieżucie	polimorf-20261115.tab.gz	records	8491952	form	nieżucie	żuć	ger:sg:nom.acc:n:imperf:neg			polimorf	polimorf
+żużlistym	polimorf-20261115.tab.gz	records	8495574	form	żużlistym	żużlisty	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
