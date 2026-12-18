@@ -261,15 +261,18 @@ def test_wordpress_page_is_read_without_markup(tmp_path: Path) -> None:
     assert entries == [Entry("Aggro", token=True), Entry("deck", token=True)]
 
 
-def test_plain_text_is_split_into_words(tmp_path: Path) -> None:
-    """Every word of the text is counted."""
+def test_mtg_thesis_skips_front_matter_etymons_and_pronunciation(
+    tmp_path: Path,
+) -> None:
+    """Only the dictionary itself is text."""
     entries = _read(
-        "mtg_sociolect_wojcik", tmp_path, "art \u2018ilustracja\u2019\n"
+        "mtg_sociolect_wojcik",
+        tmp_path,
+        "Praca licencjacka\n"
+        "art (wym. /\u0251\u02d0t/art) \u2018ilustracja\u2019\n"
+        "<ang. art\n\u2018sztuka\u2019>\n",
     )
-    assert entries == [
-        Entry("art", token=True),
-        Entry("ilustracja", token=True),
-    ]
+    assert [entry.form for entry in entries] == ["art", "ilustracja"]
 
 
 def test_ban_pl_reads_the_text_column(tmp_path: Path) -> None:

@@ -469,9 +469,20 @@ def _wordpress_page(paths: tuple[Path, ...]) -> Iterator[Entry]:
         yield from _tokens(html.unescape(re.sub(r"<[^>]+>", " ", body)))
 
 
-def _plain_text(paths: tuple[Path, ...]) -> Iterator[Entry]:
-    for line in _text_lines(paths[0]):
-        yield from _tokens(line)
+# The first line of the dictionary: a headword and its definition.
+_MTG_ENTRY = re.compile(r"^\S+ (?:\(wym[^)]*\) )?\u2018", re.MULTILINE)
+# Etymons ``<ang. ...>`` and pronunciations ``(wym. ...)``.
+_MTG_METADATA = re.compile(r"<[^<>]*>|\(wym\.[^()]*\)")
+
+
+def _mtg_thesis(paths: tuple[Path, ...]) -> Iterator[Entry]:
+    """Read the dictionary part of the thesis, without its metadata."""
+    text = paths[0].read_text(encoding="utf-8")
+    entry = _MTG_ENTRY.search(text)
+    if entry is None:
+        msg = f"No dictionary entry found in {paths[0]}"
+        raise ValueError(msg)
+    yield from _tokens(_MTG_METADATA.sub(" ", text[entry.start() :]))
 
 
 def _ban_pl(paths: tuple[Path, ...]) -> Iterator[Entry]:
@@ -540,7 +551,7 @@ _OTHER_SOURCES: dict[
     "ojikm_korpus": (("units.jsonl",), _ojikm_corpus),
     "klauze_dog_names": (("names.tsv",), _dog_names),
     "psychatog_mtg_slang": (("page.json",), _wordpress_page),
-    "mtg_sociolect_wojcik": (("slownik.txt",), _plain_text),
+    "mtg_sociolect_wojcik": (("slownik.txt",), _mtg_thesis),
     "ban_pl": (("BAN-PL_2.zip",), _ban_pl),
     "8tags": (
         ("train.jsonl", "validation.jsonl", "test.jsonl"),

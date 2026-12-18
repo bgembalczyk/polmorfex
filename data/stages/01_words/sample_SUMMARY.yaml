@@ -1,8 +1,8 @@
 stage: 01_words
 stats:
-  total_words: 5643359
+  total_words: 5643047
   words_listed_as_lemma: 458957
-  total_removed_unique: 766
+  total_removed_unique: 646
   per_source:
     8tags: 81160
     ban_pl: 89489
@@ -14,7 +14,7 @@ stats:
     klauze_dog_names: 109
     korba: 104503
     morphynet: 74486
-    mtg_sociolect_wojcik: 4742
+    mtg_sociolect_wojcik: 3976
     nkjp1m: 143772
     obserwatorium_uw: 2145
     ojikm_korpus: 9596
@@ -30,31 +30,31 @@ stats:
     wiktionary_suffixes: 1069
     zabawa_english_loans: 668
   only_in_source:
-    8tags: 7852
-    ban_pl: 16698
+    8tags: 7857
+    ban_pl: 16702
     ban_pl_vulgarisms: 464
-    ccpl: 3594
+    ccpl: 3596
     it_english_borrowings: 109
-    kaikki_enwiktionary: 66474
-    kaikki_plwiktionary: 129613
+    kaikki_enwiktionary: 66475
+    kaikki_plwiktionary: 129615
     klauze_dog_names: 55
-    korba: 19118
+    korba: 19120
     morphynet: 826
-    mtg_sociolect_wojcik: 906
-    nkjp1m: 9075
-    obserwatorium_uw: 1224
+    mtg_sociolect_wojcik: 594
+    nkjp1m: 9080
+    obserwatorium_uw: 1225
     ojikm_korpus: 1114
     ojikm_slownik: 78
-    polimorf: 361792
+    polimorf: 361793
     polish_wfn: 503
     polish_youth_slang_classification: 2533
-    psychatog_mtg_slang: 161
+    psychatog_mtg_slang: 166
     sgjp: 1373
-    slangu_pl: 25
+    slangu_pl: 26
     unisegments_metamorphosis: 3
     wiktionary_prefixes: 15
     wiktionary_suffixes: 23
-    zabawa_english_loans: 252
+    zabawa_english_loans: 253
 tables:
   removed/sample_contains_cyrillic.tsv:
     path: removed/sample_contains_cyrillic.tsv
