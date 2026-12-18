@@ -723,6 +723,7 @@ _SOURCE_READERS: dict[str, Extractor] = {
     "ojikm_slownik": partial(_native_words, fields=("headword",)),
     "plwordnet": _wordnet,
     "polimorf": partial(_native_words, fields=("form",)),
+    "polish_wfn": _wfn,
 }
 
 

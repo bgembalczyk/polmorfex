@@ -18,7 +18,8 @@ stats:
     ojikm_slownik: 514
     plwordnet: 297734
     polimorf: 8505685
-  total_records: 20731476
+    polish_wfn: 262887
+  total_records: 20994363
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -410,5 +411,25 @@ tables:
     - tag
     - name_category
     - qualifier
+    - dataset
+    - sources
+  polish_wfn/sample_words.tsv:
+    path: polish_wfn/sample_words.tsv
+    storage: git
+    rows: 0
+    bytes: 125
+    sha256: 43f52a773fdb23928cd0ccc7ecd7bd679bcf2ddb7f27daa464df76a51edb6c12
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - node_id
+    - raw_word
+    - field_3
+    - field_4
+    - parent_id
+    - parent_word
     - dataset
     - sources
