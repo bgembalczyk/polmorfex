@@ -488,6 +488,12 @@ def _ban_pl(paths: tuple[Path, ...]) -> Iterator[Entry]:
             yield from _tokens(row["Text"])
 
 
+def _sentences(paths: tuple[Path, ...]) -> Iterator[Entry]:
+    for path in paths:
+        for row in _json_values(path):
+            yield from _tokens(row["sentence"])
+
+
 def _text_lines(path: Path) -> Iterator[str]:
     with path.open(encoding="utf-8") as handle:
         yield from handle
@@ -521,6 +527,10 @@ _OTHER_SOURCES: dict[
     "psychatog_mtg_slang": (("page.json",), _wordpress_page),
     "mtg_sociolect_wojcik": (("slownik.txt",), _plain_text),
     "ban_pl": (("BAN-PL_2.zip",), _ban_pl),
+    "8tags": (
+        ("train.jsonl", "validation.jsonl", "test.jsonl"),
+        _sentences,
+    ),
     "ban_pl_vulgarisms": (("polish_vulgarisms.txt",), _vulgarisms),
     # The newer release first.
     "ccpl": (("CCPL_rev_2.zip", "ccpl-3.05.zip"), _ccpl),

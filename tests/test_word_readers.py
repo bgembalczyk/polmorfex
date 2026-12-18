@@ -277,3 +277,15 @@ def test_ban_pl_reads_the_text_column(tmp_path: Path) -> None:
     (tmp_path / "password.txt").write_text("x\n", encoding="utf-8")
     _, reader = _OTHER_SOURCES["ban_pl"]
     assert [entry.form for entry in reader((path,))] == ["dwa", "s\u0142owa"]
+
+
+def test_8tags_reads_every_split(tmp_path: Path) -> None:
+    """Only the sentences are text."""
+    entries = _read(
+        "8tags",
+        tmp_path,
+        '{"sentence": "raz", "label": "x"}',
+        '{"sentence": "dwa"}',
+        '{"sentence": "trzy"}',
+    )
+    assert [entry.form for entry in entries] == ["raz", "dwa", "trzy"]
