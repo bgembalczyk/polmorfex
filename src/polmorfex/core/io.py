@@ -3,6 +3,7 @@
 import re
 from contextlib import ExitStack
 from dataclasses import dataclass
+from operator import itemgetter
 from typing import TYPE_CHECKING, TextIO
 
 import yaml
@@ -120,12 +121,20 @@ def read_columns(
             msg = f"{tsv_path} lacks columns: {', '.join(missing)}"
             raise ValueError(msg)
         indexes = [header.index(name) for name in names]
+        # Millions of rows: itemgetter beats a generator per row, but
+        # returns a bare value for a single index.
+        pick: Callable[[list[str]], tuple[str, ...]] = (
+            itemgetter(*indexes)
+            if len(indexes) > 1
+            else lambda parts: (parts[indexes[0]],)
+        )
+        width = len(header)
         for number, line in enumerate(handle, start=2):
             parts = line.rstrip("\r\n").split("\t")
-            if len(parts) != len(header):
+            if len(parts) != width:
                 msg = f"Malformed row at {tsv_path}:{number}"
                 raise ValueError(msg)
-            yield tuple(parts[index] for index in indexes)
+            yield pick(parts)
 
 
 def read_column_set(tsv_path: Path, column: str) -> set[str]:

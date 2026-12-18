@@ -1,6 +1,7 @@
 """Command-line interface of polmorfex."""
 
 import argparse
+import gc
 import sys
 from functools import partial
 from pathlib import Path
@@ -607,6 +608,9 @@ def _build_parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> None:
     """Run the polmorfex CLI."""
     args = _build_parser().parse_args(argv)
+    # Stages hold millions of acyclic containers; the cycle collector
+    # only rescans them.
+    gc.disable()
     try:
         args.handler(args)
     except (SourceError, OSError, ValueError) as exc:
