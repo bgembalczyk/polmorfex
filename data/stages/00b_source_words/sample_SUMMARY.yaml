@@ -5,7 +5,8 @@ stats:
     ban_pl: 886488
     ban_pl_vulgarisms: 6482
     ccpl: 801591
-  total_records: 2354383
+    it_english_borrowings: 513
+  total_records: 2354896
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -81,5 +82,22 @@ tables:
     - analyses
     - token_record
     - parse_error
+    - dataset
+    - sources
+  it_english_borrowings/sample_words.tsv:
+    path: it_english_borrowings/sample_words.tsv
+    storage: git
+    rows: 513
+    bytes: 67079
+    sha256: ba43ff8862572d9bb99faa8bd3559f3092534d194ca383a0f66ee52ba335261f
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - english
+    - polonized
+    - polish_equivalent
     - dataset
     - sources

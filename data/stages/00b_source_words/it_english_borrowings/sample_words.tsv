@@ -1,0 +1,514 @@
+word	source_file	source_table	source_row	source_field	english	polonized	polish_equivalent	dataset	sources
+access point	borrowings.tsv	records	1	english	access point	akces pojnt	punkt dostępowy	it_english_borrowings	it_english_borrowings
+akces pojnt	borrowings.tsv	records	1	polonized	access point	akces pojnt	punkt dostępowy	it_english_borrowings	it_english_borrowings
+punkt dostępowy	borrowings.tsv	records	1	polish_equivalent	access point	akces pojnt	punkt dostępowy	it_english_borrowings	it_english_borrowings
+advanced	borrowings.tsv	records	2	english	advanced	adwans, adwanst, adwancet	zaawansowany	it_english_borrowings	it_english_borrowings
+adwans	borrowings.tsv	records	2	polonized	advanced	adwans, adwanst, adwancet	zaawansowany	it_english_borrowings	it_english_borrowings
+adwanst	borrowings.tsv	records	2	polonized	advanced	adwans, adwanst, adwancet	zaawansowany	it_english_borrowings	it_english_borrowings
+adwancet	borrowings.tsv	records	2	polonized	advanced	adwans, adwanst, adwancet	zaawansowany	it_english_borrowings	it_english_borrowings
+zaawansowany	borrowings.tsv	records	2	polish_equivalent	advanced	adwans, adwanst, adwancet	zaawansowany	it_english_borrowings	it_english_borrowings
+agile methodology	borrowings.tsv	records	3	english	agile methodology	edżajl metodoloży	metodyka zwinna	it_english_borrowings	it_english_borrowings
+edżajl metodoloży	borrowings.tsv	records	3	polonized	agile methodology	edżajl metodoloży	metodyka zwinna	it_english_borrowings	it_english_borrowings
+metodyka zwinna	borrowings.tsv	records	3	polish_equivalent	agile methodology	edżajl metodoloży	metodyka zwinna	it_english_borrowings	it_english_borrowings
+anchor	borrowings.tsv	records	4	english	anchor	anchor, ankor	kotwica	it_english_borrowings	it_english_borrowings
+anchor	borrowings.tsv	records	4	polonized	anchor	anchor, ankor	kotwica	it_english_borrowings	it_english_borrowings
+ankor	borrowings.tsv	records	4	polonized	anchor	anchor, ankor	kotwica	it_english_borrowings	it_english_borrowings
+kotwica	borrowings.tsv	records	4	polish_equivalent	anchor	anchor, ankor	kotwica	it_english_borrowings	it_english_borrowings
+apple	borrowings.tsv	records	5	english	apple	apol, ejpol	apple	it_english_borrowings	it_english_borrowings
+apol	borrowings.tsv	records	5	polonized	apple	apol, ejpol	apple	it_english_borrowings	it_english_borrowings
+ejpol	borrowings.tsv	records	5	polonized	apple	apol, ejpol	apple	it_english_borrowings	it_english_borrowings
+apple	borrowings.tsv	records	5	polish_equivalent	apple	apol, ejpol	apple	it_english_borrowings	it_english_borrowings
+approve	borrowings.tsv	records	6	english	approve	apruwuj	akceptuj	it_english_borrowings	it_english_borrowings
+apruwuj	borrowings.tsv	records	6	polonized	approve	apruwuj	akceptuj	it_english_borrowings	it_english_borrowings
+akceptuj	borrowings.tsv	records	6	polish_equivalent	approve	apruwuj	akceptuj	it_english_borrowings	it_english_borrowings
+authentication	borrowings.tsv	records	7	english	authentication	autentykacja	uwierzytelnienie/poświadczenie	it_english_borrowings	it_english_borrowings
+autentykacja	borrowings.tsv	records	7	polonized	authentication	autentykacja	uwierzytelnienie/poświadczenie	it_english_borrowings	it_english_borrowings
+uwierzytelnienie	borrowings.tsv	records	7	polish_equivalent	authentication	autentykacja	uwierzytelnienie/poświadczenie	it_english_borrowings	it_english_borrowings
+poświadczenie	borrowings.tsv	records	7	polish_equivalent	authentication	autentykacja	uwierzytelnienie/poświadczenie	it_english_borrowings	it_english_borrowings
+backup	borrowings.tsv	records	8	english	backup	bekap, bakap	kopia zapasowa	it_english_borrowings	it_english_borrowings
+bekap	borrowings.tsv	records	8	polonized	backup	bekap, bakap	kopia zapasowa	it_english_borrowings	it_english_borrowings
+bakap	borrowings.tsv	records	8	polonized	backup	bekap, bakap	kopia zapasowa	it_english_borrowings	it_english_borrowings
+kopia zapasowa	borrowings.tsv	records	8	polish_equivalent	backup	bekap, bakap	kopia zapasowa	it_english_borrowings	it_english_borrowings
+background	borrowings.tsv	records	9	english	background	begrand	tło	it_english_borrowings	it_english_borrowings
+begrand	borrowings.tsv	records	9	polonized	background	begrand	tło	it_english_borrowings	it_english_borrowings
+tło	borrowings.tsv	records	9	polish_equivalent	background	begrand	tło	it_english_borrowings	it_english_borrowings
+benchmark	borrowings.tsv	records	10	english	benchmark	benczmark	wzorzec/punkt odniesienia	it_english_borrowings	it_english_borrowings
+benczmark	borrowings.tsv	records	10	polonized	benchmark	benczmark	wzorzec/punkt odniesienia	it_english_borrowings	it_english_borrowings
+wzorzec	borrowings.tsv	records	10	polish_equivalent	benchmark	benczmark	wzorzec/punkt odniesienia	it_english_borrowings	it_english_borrowings
+punkt odniesienia	borrowings.tsv	records	10	polish_equivalent	benchmark	benczmark	wzorzec/punkt odniesienia	it_english_borrowings	it_english_borrowings
+beta-release	borrowings.tsv	records	11	english	beta-release	beta rilis	działąjąca wersja beta	it_english_borrowings	it_english_borrowings
+beta rilis	borrowings.tsv	records	11	polonized	beta-release	beta rilis	działąjąca wersja beta	it_english_borrowings	it_english_borrowings
+działąjąca wersja beta	borrowings.tsv	records	11	polish_equivalent	beta-release	beta rilis	działąjąca wersja beta	it_english_borrowings	it_english_borrowings
+bookmark	borrowings.tsv	records	12	english	bookmark	zabukmarkuj	dodaj do zakładek	it_english_borrowings	it_english_borrowings
+zabukmarkuj	borrowings.tsv	records	12	polonized	bookmark	zabukmarkuj	dodaj do zakładek	it_english_borrowings	it_english_borrowings
+dodaj do zakładek	borrowings.tsv	records	12	polish_equivalent	bookmark	zabukmarkuj	dodaj do zakładek	it_english_borrowings	it_english_borrowings
+boot	borrowings.tsv	records	13	english	boot	butowanie	rozruch	it_english_borrowings	it_english_borrowings
+butowanie	borrowings.tsv	records	13	polonized	boot	butowanie	rozruch	it_english_borrowings	it_english_borrowings
+rozruch	borrowings.tsv	records	13	polish_equivalent	boot	butowanie	rozruch	it_english_borrowings	it_english_borrowings
+branch	borrowings.tsv	records	14	english	branch	brancz	gałąź/rozgałęzienie	it_english_borrowings	it_english_borrowings
+brancz	borrowings.tsv	records	14	polonized	branch	brancz	gałąź/rozgałęzienie	it_english_borrowings	it_english_borrowings
+gałąź	borrowings.tsv	records	14	polish_equivalent	branch	brancz	gałąź/rozgałęzienie	it_english_borrowings	it_english_borrowings
+rozgałęzienie	borrowings.tsv	records	14	polish_equivalent	branch	brancz	gałąź/rozgałęzienie	it_english_borrowings	it_english_borrowings
+browser	borrowings.tsv	records	15	english	browser	browzer, brałzer	przeglądarka	it_english_borrowings	it_english_borrowings
+browzer	borrowings.tsv	records	15	polonized	browser	browzer, brałzer	przeglądarka	it_english_borrowings	it_english_borrowings
+brałzer	borrowings.tsv	records	15	polonized	browser	browzer, brałzer	przeglądarka	it_english_borrowings	it_english_borrowings
+przeglądarka	borrowings.tsv	records	15	polish_equivalent	browser	browzer, brałzer	przeglądarka	it_english_borrowings	it_english_borrowings
+bug	borrowings.tsv	records	16	english	bug	bag, bug	błąd	it_english_borrowings	it_english_borrowings
+bag	borrowings.tsv	records	16	polonized	bug	bag, bug	błąd	it_english_borrowings	it_english_borrowings
+bug	borrowings.tsv	records	16	polonized	bug	bag, bug	błąd	it_english_borrowings	it_english_borrowings
+błąd	borrowings.tsv	records	16	polish_equivalent	bug	bag, bug	błąd	it_english_borrowings	it_english_borrowings
+burn down chart	borrowings.tsv	records	17	english	burn down chart	bern, burndałn czart	wykres spalania	it_english_borrowings	it_english_borrowings
+bern	borrowings.tsv	records	17	polonized	burn down chart	bern, burndałn czart	wykres spalania	it_english_borrowings	it_english_borrowings
+burndałn czart	borrowings.tsv	records	17	polonized	burn down chart	bern, burndałn czart	wykres spalania	it_english_borrowings	it_english_borrowings
+wykres spalania	borrowings.tsv	records	17	polish_equivalent	burn down chart	bern, burndałn czart	wykres spalania	it_english_borrowings	it_english_borrowings
+cache	borrowings.tsv	records	18	english	cache	kesz, kasz, kecz	pamięć podręczna	it_english_borrowings	it_english_borrowings
+kesz	borrowings.tsv	records	18	polonized	cache	kesz, kasz, kecz	pamięć podręczna	it_english_borrowings	it_english_borrowings
+kasz	borrowings.tsv	records	18	polonized	cache	kesz, kasz, kecz	pamięć podręczna	it_english_borrowings	it_english_borrowings
+kecz	borrowings.tsv	records	18	polonized	cache	kesz, kasz, kecz	pamięć podręczna	it_english_borrowings	it_english_borrowings
+pamięć podręczna	borrowings.tsv	records	18	polish_equivalent	cache	kesz, kasz, kecz	pamięć podręczna	it_english_borrowings	it_english_borrowings
+cancel	borrowings.tsv	records	19	english	cancel	kanceluj, skanseluj	anuluj	it_english_borrowings	it_english_borrowings
+kanceluj	borrowings.tsv	records	19	polonized	cancel	kanceluj, skanseluj	anuluj	it_english_borrowings	it_english_borrowings
+skanseluj	borrowings.tsv	records	19	polonized	cancel	kanceluj, skanseluj	anuluj	it_english_borrowings	it_english_borrowings
+anuluj	borrowings.tsv	records	19	polish_equivalent	cancel	kanceluj, skanseluj	anuluj	it_english_borrowings	it_english_borrowings
+capacity	borrowings.tsv	records	20	english	capacity	kapasity/kapacity	pojemność	it_english_borrowings	it_english_borrowings
+kapasity	borrowings.tsv	records	20	polonized	capacity	kapasity/kapacity	pojemność	it_english_borrowings	it_english_borrowings
+kapacity	borrowings.tsv	records	20	polonized	capacity	kapasity/kapacity	pojemność	it_english_borrowings	it_english_borrowings
+pojemność	borrowings.tsv	records	20	polish_equivalent	capacity	kapasity/kapacity	pojemność	it_english_borrowings	it_english_borrowings
+case	borrowings.tsv	records	21	english	case	kejs	sprawa, przypadek	it_english_borrowings	it_english_borrowings
+kejs	borrowings.tsv	records	21	polonized	case	kejs	sprawa, przypadek	it_english_borrowings	it_english_borrowings
+sprawa	borrowings.tsv	records	21	polish_equivalent	case	kejs	sprawa, przypadek	it_english_borrowings	it_english_borrowings
+przypadek	borrowings.tsv	records	21	polish_equivalent	case	kejs	sprawa, przypadek	it_english_borrowings	it_english_borrowings
+chief	borrowings.tsv	records	22	english	chief	czif, szef	główny programista	it_english_borrowings	it_english_borrowings
+czif	borrowings.tsv	records	22	polonized	chief	czif, szef	główny programista	it_english_borrowings	it_english_borrowings
+szef	borrowings.tsv	records	22	polonized	chief	czif, szef	główny programista	it_english_borrowings	it_english_borrowings
+główny programista	borrowings.tsv	records	22	polish_equivalent	chief	czif, szef	główny programista	it_english_borrowings	it_english_borrowings
+CI	borrowings.tsv	records	23	english	CI/CD	si-aj-si-di	CI/CD	it_english_borrowings	it_english_borrowings
+CD	borrowings.tsv	records	23	english	CI/CD	si-aj-si-di	CI/CD	it_english_borrowings	it_english_borrowings
+si-aj-si-di	borrowings.tsv	records	23	polonized	CI/CD	si-aj-si-di	CI/CD	it_english_borrowings	it_english_borrowings
+CI	borrowings.tsv	records	23	polish_equivalent	CI/CD	si-aj-si-di	CI/CD	it_english_borrowings	it_english_borrowings
+CD	borrowings.tsv	records	23	polish_equivalent	CI/CD	si-aj-si-di	CI/CD	it_english_borrowings	it_english_borrowings
+class label	borrowings.tsv	records	24	english	class label	klas label, lejbel	etykieta klasy	it_english_borrowings	it_english_borrowings
+klas label	borrowings.tsv	records	24	polonized	class label	klas label, lejbel	etykieta klasy	it_english_borrowings	it_english_borrowings
+lejbel	borrowings.tsv	records	24	polonized	class label	klas label, lejbel	etykieta klasy	it_english_borrowings	it_english_borrowings
+etykieta klasy	borrowings.tsv	records	24	polish_equivalent	class label	klas label, lejbel	etykieta klasy	it_english_borrowings	it_english_borrowings
+click through	borrowings.tsv	records	25	english	click through	klikfru	klikalność	it_english_borrowings	it_english_borrowings
+klikfru	borrowings.tsv	records	25	polonized	click through	klikfru	klikalność	it_english_borrowings	it_english_borrowings
+klikalność	borrowings.tsv	records	25	polish_equivalent	click through	klikfru	klikalność	it_english_borrowings	it_english_borrowings
+cloud platform	borrowings.tsv	records	26	english	cloud platform	klałd	platforma chmurowa	it_english_borrowings	it_english_borrowings
+klałd	borrowings.tsv	records	26	polonized	cloud platform	klałd	platforma chmurowa	it_english_borrowings	it_english_borrowings
+platforma chmurowa	borrowings.tsv	records	26	polish_equivalent	cloud platform	klałd	platforma chmurowa	it_english_borrowings	it_english_borrowings
+code review	borrowings.tsv	records	27	english	code review	kod, kołd riwju	przegląd kodu/inspekcja kodu	it_english_borrowings	it_english_borrowings
+kod	borrowings.tsv	records	27	polonized	code review	kod, kołd riwju	przegląd kodu/inspekcja kodu	it_english_borrowings	it_english_borrowings
+kołd riwju	borrowings.tsv	records	27	polonized	code review	kod, kołd riwju	przegląd kodu/inspekcja kodu	it_english_borrowings	it_english_borrowings
+przegląd kodu	borrowings.tsv	records	27	polish_equivalent	code review	kod, kołd riwju	przegląd kodu/inspekcja kodu	it_english_borrowings	it_english_borrowings
+inspekcja kodu	borrowings.tsv	records	27	polish_equivalent	code review	kod, kołd riwju	przegląd kodu/inspekcja kodu	it_english_borrowings	it_english_borrowings
+collaborate	borrowings.tsv	records	28	english	collaborate	kolaborować	współpracować	it_english_borrowings	it_english_borrowings
+kolaborować	borrowings.tsv	records	28	polonized	collaborate	kolaborować	współpracować	it_english_borrowings	it_english_borrowings
+współpracować	borrowings.tsv	records	28	polish_equivalent	collaborate	kolaborować	współpracować	it_english_borrowings	it_english_borrowings
+collect data	borrowings.tsv	records	29	english	collect data	kolekcjonować dane	gromadzić dane	it_english_borrowings	it_english_borrowings
+kolekcjonować dane	borrowings.tsv	records	29	polonized	collect data	kolekcjonować dane	gromadzić dane	it_english_borrowings	it_english_borrowings
+gromadzić dane	borrowings.tsv	records	29	polish_equivalent	collect data	kolekcjonować dane	gromadzić dane	it_english_borrowings	it_english_borrowings
+commit	borrowings.tsv	records	30	english	commit	zakomituj, scommituj	zatwierdź	it_english_borrowings	it_english_borrowings
+zakomituj	borrowings.tsv	records	30	polonized	commit	zakomituj, scommituj	zatwierdź	it_english_borrowings	it_english_borrowings
+scommituj	borrowings.tsv	records	30	polonized	commit	zakomituj, scommituj	zatwierdź	it_english_borrowings	it_english_borrowings
+zatwierdź	borrowings.tsv	records	30	polish_equivalent	commit	zakomituj, scommituj	zatwierdź	it_english_borrowings	it_english_borrowings
+completion	borrowings.tsv	records	31	english	completion	kompletacja	ukończenie/zakończenie	it_english_borrowings	it_english_borrowings
+kompletacja	borrowings.tsv	records	31	polonized	completion	kompletacja	ukończenie/zakończenie	it_english_borrowings	it_english_borrowings
+ukończenie	borrowings.tsv	records	31	polish_equivalent	completion	kompletacja	ukończenie/zakończenie	it_english_borrowings	it_english_borrowings
+zakończenie	borrowings.tsv	records	31	polish_equivalent	completion	kompletacja	ukończenie/zakończenie	it_english_borrowings	it_english_borrowings
+complex	borrowings.tsv	records	32	english	complex	kompleksowy	złożony	it_english_borrowings	it_english_borrowings
+kompleksowy	borrowings.tsv	records	32	polonized	complex	kompleksowy	złożony	it_english_borrowings	it_english_borrowings
+złożony	borrowings.tsv	records	32	polish_equivalent	complex	kompleksowy	złożony	it_english_borrowings	it_english_borrowings
+concurrent	borrowings.tsv	records	33	english	concurrent	konkurencyjny	równoczesny	it_english_borrowings	it_english_borrowings
+konkurencyjny	borrowings.tsv	records	33	polonized	concurrent	konkurencyjny	równoczesny	it_english_borrowings	it_english_borrowings
+równoczesny	borrowings.tsv	records	33	polish_equivalent	concurrent	konkurencyjny	równoczesny	it_english_borrowings	it_english_borrowings
+confirm	borrowings.tsv	records	34	english	confirm	konfirmuj	potwierdź	it_english_borrowings	it_english_borrowings
+konfirmuj	borrowings.tsv	records	34	polonized	confirm	konfirmuj	potwierdź	it_english_borrowings	it_english_borrowings
+potwierdź	borrowings.tsv	records	34	polish_equivalent	confirm	konfirmuj	potwierdź	it_english_borrowings	it_english_borrowings
+copyleft software license	borrowings.tsv	records	35	english	copyleft software license	kopileft	licencja copyleft (dopuszczająca modyfikację i redystrybucję)	it_english_borrowings	it_english_borrowings
+kopileft	borrowings.tsv	records	35	polonized	copyleft software license	kopileft	licencja copyleft (dopuszczająca modyfikację i redystrybucję)	it_english_borrowings	it_english_borrowings
+licencja copyleft (dopuszczająca modyfikację i redystrybucję)	borrowings.tsv	records	35	polish_equivalent	copyleft software license	kopileft	licencja copyleft (dopuszczająca modyfikację i redystrybucję)	it_english_borrowings	it_english_borrowings
+copyright law	borrowings.tsv	records	36	english	copyright law	kopirajt	prawo autorskie	it_english_borrowings	it_english_borrowings
+kopirajt	borrowings.tsv	records	36	polonized	copyright law	kopirajt	prawo autorskie	it_english_borrowings	it_english_borrowings
+prawo autorskie	borrowings.tsv	records	36	polish_equivalent	copyright law	kopirajt	prawo autorskie	it_english_borrowings	it_english_borrowings
+core	borrowings.tsv	records	37	english	core	kor	rdzeń	it_english_borrowings	it_english_borrowings
+kor	borrowings.tsv	records	37	polonized	core	kor	rdzeń	it_english_borrowings	it_english_borrowings
+rdzeń	borrowings.tsv	records	37	polish_equivalent	core	kor	rdzeń	it_english_borrowings	it_english_borrowings
+crawler	borrowings.tsv	records	38	english	crawler	krałler	pająk/crawler	it_english_borrowings	it_english_borrowings
+krałler	borrowings.tsv	records	38	polonized	crawler	krałler	pająk/crawler	it_english_borrowings	it_english_borrowings
+pająk	borrowings.tsv	records	38	polish_equivalent	crawler	krałler	pająk/crawler	it_english_borrowings	it_english_borrowings
+crawler	borrowings.tsv	records	38	polish_equivalent	crawler	krałler	pająk/crawler	it_english_borrowings	it_english_borrowings
+credentials	borrowings.tsv	records	39	english	credentials	kredenszale, kredencjale	poświadczenia, kwalifikacje	it_english_borrowings	it_english_borrowings
+kredenszale	borrowings.tsv	records	39	polonized	credentials	kredenszale, kredencjale	poświadczenia, kwalifikacje	it_english_borrowings	it_english_borrowings
+kredencjale	borrowings.tsv	records	39	polonized	credentials	kredenszale, kredencjale	poświadczenia, kwalifikacje	it_english_borrowings	it_english_borrowings
+poświadczenia	borrowings.tsv	records	39	polish_equivalent	credentials	kredenszale, kredencjale	poświadczenia, kwalifikacje	it_english_borrowings	it_english_borrowings
+kwalifikacje	borrowings.tsv	records	39	polish_equivalent	credentials	kredenszale, kredencjale	poświadczenia, kwalifikacje	it_english_borrowings	it_english_borrowings
+cross functional	borrowings.tsv	records	40	english	cross functional	krosfunkcjonalny	interdyscyplinarny	it_english_borrowings	it_english_borrowings
+krosfunkcjonalny	borrowings.tsv	records	40	polonized	cross functional	krosfunkcjonalny	interdyscyplinarny	it_english_borrowings	it_english_borrowings
+interdyscyplinarny	borrowings.tsv	records	40	polish_equivalent	cross functional	krosfunkcjonalny	interdyscyplinarny	it_english_borrowings	it_english_borrowings
+customize	borrowings.tsv	records	41	english	customize	kustomizuj	dostosuj	it_english_borrowings	it_english_borrowings
+kustomizuj	borrowings.tsv	records	41	polonized	customize	kustomizuj	dostosuj	it_english_borrowings	it_english_borrowings
+dostosuj	borrowings.tsv	records	41	polish_equivalent	customize	kustomizuj	dostosuj	it_english_borrowings	it_english_borrowings
+dashboard	borrowings.tsv	records	42	english	dashboard	daszbord	kokpit menedżerski	it_english_borrowings	it_english_borrowings
+daszbord	borrowings.tsv	records	42	polonized	dashboard	daszbord	kokpit menedżerski	it_english_borrowings	it_english_borrowings
+kokpit menedżerski	borrowings.tsv	records	42	polish_equivalent	dashboard	daszbord	kokpit menedżerski	it_english_borrowings	it_english_borrowings
+datasets	borrowings.tsv	records	43	english	datasets	datasety, dejtasety	zbiory danych	it_english_borrowings	it_english_borrowings
+datasety	borrowings.tsv	records	43	polonized	datasets	datasety, dejtasety	zbiory danych	it_english_borrowings	it_english_borrowings
+dejtasety	borrowings.tsv	records	43	polonized	datasets	datasety, dejtasety	zbiory danych	it_english_borrowings	it_english_borrowings
+zbiory danych	borrowings.tsv	records	43	polish_equivalent	datasets	datasety, dejtasety	zbiory danych	it_english_borrowings	it_english_borrowings
+debugging	borrowings.tsv	records	44	english	debugging	debuging, debaging	debugowanie	it_english_borrowings	it_english_borrowings
+debuging	borrowings.tsv	records	44	polonized	debugging	debuging, debaging	debugowanie	it_english_borrowings	it_english_borrowings
+debaging	borrowings.tsv	records	44	polonized	debugging	debuging, debaging	debugowanie	it_english_borrowings	it_english_borrowings
+debugowanie	borrowings.tsv	records	44	polish_equivalent	debugging	debuging, debaging	debugowanie	it_english_borrowings	it_english_borrowings
+decrypt	borrowings.tsv	records	45	english	decrypt	dekryptować	deszyfrować/rozszyfrować	it_english_borrowings	it_english_borrowings
+dekryptować	borrowings.tsv	records	45	polonized	decrypt	dekryptować	deszyfrować/rozszyfrować	it_english_borrowings	it_english_borrowings
+deszyfrować	borrowings.tsv	records	45	polish_equivalent	decrypt	dekryptować	deszyfrować/rozszyfrować	it_english_borrowings	it_english_borrowings
+rozszyfrować	borrowings.tsv	records	45	polish_equivalent	decrypt	dekryptować	deszyfrować/rozszyfrować	it_english_borrowings	it_english_borrowings
+default gateway	borrowings.tsv	records	46	english	default gateway	defaultowy gatewaj, gejtłej	brama domyślna	it_english_borrowings	it_english_borrowings
+defaultowy gatewaj	borrowings.tsv	records	46	polonized	default gateway	defaultowy gatewaj, gejtłej	brama domyślna	it_english_borrowings	it_english_borrowings
+gejtłej	borrowings.tsv	records	46	polonized	default gateway	defaultowy gatewaj, gejtłej	brama domyślna	it_english_borrowings	it_english_borrowings
+brama domyślna	borrowings.tsv	records	46	polish_equivalent	default gateway	defaultowy gatewaj, gejtłej	brama domyślna	it_english_borrowings	it_english_borrowings
+dependencies	borrowings.tsv	records	47	english	dependencies	dependencje	zależności	it_english_borrowings	it_english_borrowings
+dependencje	borrowings.tsv	records	47	polonized	dependencies	dependencje	zależności	it_english_borrowings	it_english_borrowings
+zależności	borrowings.tsv	records	47	polish_equivalent	dependencies	dependencje	zależności	it_english_borrowings	it_english_borrowings
+deployment	borrowings.tsv	records	48	english	deployment	deplojment, diplojment	wdrożenie	it_english_borrowings	it_english_borrowings
+deplojment	borrowings.tsv	records	48	polonized	deployment	deplojment, diplojment	wdrożenie	it_english_borrowings	it_english_borrowings
+diplojment	borrowings.tsv	records	48	polonized	deployment	deplojment, diplojment	wdrożenie	it_english_borrowings	it_english_borrowings
+wdrożenie	borrowings.tsv	records	48	polish_equivalent	deployment	deplojment, diplojment	wdrożenie	it_english_borrowings	it_english_borrowings
+deprecated	borrowings.tsv	records	49	english	deprecated	zdeprekowany	przestarzały	it_english_borrowings	it_english_borrowings
+zdeprekowany	borrowings.tsv	records	49	polonized	deprecated	zdeprekowany	przestarzały	it_english_borrowings	it_english_borrowings
+przestarzały	borrowings.tsv	records	49	polish_equivalent	deprecated	zdeprekowany	przestarzały	it_english_borrowings	it_english_borrowings
+development team	borrowings.tsv	records	50	english	development team	tim dewelopmentu	zespół deweloperski	it_english_borrowings	it_english_borrowings
+tim dewelopmentu	borrowings.tsv	records	50	polonized	development team	tim dewelopmentu	zespół deweloperski	it_english_borrowings	it_english_borrowings
+zespół deweloperski	borrowings.tsv	records	50	polish_equivalent	development team	tim dewelopmentu	zespół deweloperski	it_english_borrowings	it_english_borrowings
+driver	borrowings.tsv	records	51	english	driver	drajwer	sterownik	it_english_borrowings	it_english_borrowings
+drajwer	borrowings.tsv	records	51	polonized	driver	drajwer	sterownik	it_english_borrowings	it_english_borrowings
+sterownik	borrowings.tsv	records	51	polish_equivalent	driver	drajwer	sterownik	it_english_borrowings	it_english_borrowings
+enable	borrowings.tsv	records	52	english	enable	enable, enejbel	umożliwiać	it_english_borrowings	it_english_borrowings
+enable	borrowings.tsv	records	52	polonized	enable	enable, enejbel	umożliwiać	it_english_borrowings	it_english_borrowings
+enejbel	borrowings.tsv	records	52	polonized	enable	enable, enejbel	umożliwiać	it_english_borrowings	it_english_borrowings
+umożliwiać	borrowings.tsv	records	52	polish_equivalent	enable	enable, enejbel	umożliwiać	it_english_borrowings	it_english_borrowings
+encryption	borrowings.tsv	records	53	english	encryption	enkrypcja	szyfrowanie	it_english_borrowings	it_english_borrowings
+enkrypcja	borrowings.tsv	records	53	polonized	encryption	enkrypcja	szyfrowanie	it_english_borrowings	it_english_borrowings
+szyfrowanie	borrowings.tsv	records	53	polish_equivalent	encryption	enkrypcja	szyfrowanie	it_english_borrowings	it_english_borrowings
+evaluation	borrowings.tsv	records	54	english	evaluation	ewaluacja	ocena	it_english_borrowings	it_english_borrowings
+ewaluacja	borrowings.tsv	records	54	polonized	evaluation	ewaluacja	ocena	it_english_borrowings	it_english_borrowings
+ocena	borrowings.tsv	records	54	polish_equivalent	evaluation	ewaluacja	ocena	it_english_borrowings	it_english_borrowings
+execution path	borrowings.tsv	records	55	english	execution path	pach egzekucji	ścieżka wykonania	it_english_borrowings	it_english_borrowings
+pach egzekucji	borrowings.tsv	records	55	polonized	execution path	pach egzekucji	ścieżka wykonania	it_english_borrowings	it_english_borrowings
+ścieżka wykonania	borrowings.tsv	records	55	polish_equivalent	execution path	pach egzekucji	ścieżka wykonania	it_english_borrowings	it_english_borrowings
+expire	borrowings.tsv	records	56	english	expire	ekspirować	tracić ważność	it_english_borrowings	it_english_borrowings
+ekspirować	borrowings.tsv	records	56	polonized	expire	ekspirować	tracić ważność	it_english_borrowings	it_english_borrowings
+tracić ważność	borrowings.tsv	records	56	polish_equivalent	expire	ekspirować	tracić ważność	it_english_borrowings	it_english_borrowings
+feature	borrowings.tsv	records	57	english	feature	ficzer	funkcja	it_english_borrowings	it_english_borrowings
+ficzer	borrowings.tsv	records	57	polonized	feature	ficzer	funkcja	it_english_borrowings	it_english_borrowings
+funkcja	borrowings.tsv	records	57	polish_equivalent	feature	ficzer	funkcja	it_english_borrowings	it_english_borrowings
+feedback	borrowings.tsv	records	58	english	feedback	fidbak	informacja zwrotna	it_english_borrowings	it_english_borrowings
+fidbak	borrowings.tsv	records	58	polonized	feedback	fidbak	informacja zwrotna	it_english_borrowings	it_english_borrowings
+informacja zwrotna	borrowings.tsv	records	58	polish_equivalent	feedback	fidbak	informacja zwrotna	it_english_borrowings	it_english_borrowings
+fetch	borrowings.tsv	records	59	english	fetch	sfeczować	pobierać/sprowadzać	it_english_borrowings	it_english_borrowings
+sfeczować	borrowings.tsv	records	59	polonized	fetch	sfeczować	pobierać/sprowadzać	it_english_borrowings	it_english_borrowings
+pobierać	borrowings.tsv	records	59	polish_equivalent	fetch	sfeczować	pobierać/sprowadzać	it_english_borrowings	it_english_borrowings
+sprowadzać	borrowings.tsv	records	59	polish_equivalent	fetch	sfeczować	pobierać/sprowadzać	it_english_borrowings	it_english_borrowings
+fix	borrowings.tsv	records	60	english	fix	fiksuj	napraw	it_english_borrowings	it_english_borrowings
+fiksuj	borrowings.tsv	records	60	polonized	fix	fiksuj	napraw	it_english_borrowings	it_english_borrowings
+napraw	borrowings.tsv	records	60	polish_equivalent	fix	fiksuj	napraw	it_english_borrowings	it_english_borrowings
+flash memory	borrowings.tsv	records	61	english	flash memory	flasz, flesz memory	pamięć typu flash	it_english_borrowings	it_english_borrowings
+flasz	borrowings.tsv	records	61	polonized	flash memory	flasz, flesz memory	pamięć typu flash	it_english_borrowings	it_english_borrowings
+flesz memory	borrowings.tsv	records	61	polonized	flash memory	flasz, flesz memory	pamięć typu flash	it_english_borrowings	it_english_borrowings
+pamięć typu flash	borrowings.tsv	records	61	polish_equivalent	flash memory	flasz, flesz memory	pamięć typu flash	it_english_borrowings	it_english_borrowings
+foreign key	borrowings.tsv	records	62	english	foreign key	forin ki, forejn kej	klucz obcy	it_english_borrowings	it_english_borrowings
+forin ki	borrowings.tsv	records	62	polonized	foreign key	forin ki, forejn kej	klucz obcy	it_english_borrowings	it_english_borrowings
+forejn kej	borrowings.tsv	records	62	polonized	foreign key	forin ki, forejn kej	klucz obcy	it_english_borrowings	it_english_borrowings
+klucz obcy	borrowings.tsv	records	62	polish_equivalent	foreign key	forin ki, forejn kej	klucz obcy	it_english_borrowings	it_english_borrowings
+form	borrowings.tsv	records	63	english	form	formatka	formularz	it_english_borrowings	it_english_borrowings
+formatka	borrowings.tsv	records	63	polonized	form	formatka	formularz	it_english_borrowings	it_english_borrowings
+formularz	borrowings.tsv	records	63	polish_equivalent	form	formatka	formularz	it_english_borrowings	it_english_borrowings
+framework	borrowings.tsv	records	64	english	framework	frejmłork	struktura/szkielet	it_english_borrowings	it_english_borrowings
+frejmłork	borrowings.tsv	records	64	polonized	framework	frejmłork	struktura/szkielet	it_english_borrowings	it_english_borrowings
+struktura	borrowings.tsv	records	64	polish_equivalent	framework	frejmłork	struktura/szkielet	it_english_borrowings	it_english_borrowings
+szkielet	borrowings.tsv	records	64	polish_equivalent	framework	frejmłork	struktura/szkielet	it_english_borrowings	it_english_borrowings
+Google	borrowings.tsv	records	65	english	Google	gogle, gugle, gugel	Google	it_english_borrowings	it_english_borrowings
+gogle	borrowings.tsv	records	65	polonized	Google	gogle, gugle, gugel	Google	it_english_borrowings	it_english_borrowings
+gugle	borrowings.tsv	records	65	polonized	Google	gogle, gugle, gugel	Google	it_english_borrowings	it_english_borrowings
+gugel	borrowings.tsv	records	65	polonized	Google	gogle, gugle, gugel	Google	it_english_borrowings	it_english_borrowings
+Google	borrowings.tsv	records	65	polish_equivalent	Google	gogle, gugle, gugel	Google	it_english_borrowings	it_english_borrowings
+GUI	borrowings.tsv	records	66	english	GUI	gułi	graficzny interfejs użytkownika (GUI)	it_english_borrowings	it_english_borrowings
+gułi	borrowings.tsv	records	66	polonized	GUI	gułi	graficzny interfejs użytkownika (GUI)	it_english_borrowings	it_english_borrowings
+graficzny interfejs użytkownika (GUI)	borrowings.tsv	records	66	polish_equivalent	GUI	gułi	graficzny interfejs użytkownika (GUI)	it_english_borrowings	it_english_borrowings
+host computer	borrowings.tsv	records	67	english	host computer	host	komputer macierzysty	it_english_borrowings	it_english_borrowings
+host	borrowings.tsv	records	67	polonized	host computer	host	komputer macierzysty	it_english_borrowings	it_english_borrowings
+komputer macierzysty	borrowings.tsv	records	67	polish_equivalent	host computer	host	komputer macierzysty	it_english_borrowings	it_english_borrowings
+implementation	borrowings.tsv	records	68	english	implementation	implementacja	wdrożenie	it_english_borrowings	it_english_borrowings
+implementacja	borrowings.tsv	records	68	polonized	implementation	implementacja	wdrożenie	it_english_borrowings	it_english_borrowings
+wdrożenie	borrowings.tsv	records	68	polish_equivalent	implementation	implementacja	wdrożenie	it_english_borrowings	it_english_borrowings
+include	borrowings.tsv	records	69	english	include	inkluduj	dołącz	it_english_borrowings	it_english_borrowings
+inkluduj	borrowings.tsv	records	69	polonized	include	inkluduj	dołącz	it_english_borrowings	it_english_borrowings
+dołącz	borrowings.tsv	records	69	polish_equivalent	include	inkluduj	dołącz	it_english_borrowings	it_english_borrowings
+inject	borrowings.tsv	records	70	english	inject	indżektuj	\"wstrzyknij\", dołącz	it_english_borrowings	it_english_borrowings
+indżektuj	borrowings.tsv	records	70	polonized	inject	indżektuj	\"wstrzyknij\", dołącz	it_english_borrowings	it_english_borrowings
+\"wstrzyknij\"	borrowings.tsv	records	70	polish_equivalent	inject	indżektuj	\"wstrzyknij\", dołącz	it_english_borrowings	it_english_borrowings
+dołącz	borrowings.tsv	records	70	polish_equivalent	inject	indżektuj	\"wstrzyknij\", dołącz	it_english_borrowings	it_english_borrowings
+instance	borrowings.tsv	records	71	english	instance		instancja	it_english_borrowings	it_english_borrowings
+instancja	borrowings.tsv	records	71	polish_equivalent	instance		instancja	it_english_borrowings	it_english_borrowings
+integration test	borrowings.tsv	records	72	english	integration test		test integracyjny	it_english_borrowings	it_english_borrowings
+test integracyjny	borrowings.tsv	records	72	polish_equivalent	integration test		test integracyjny	it_english_borrowings	it_english_borrowings
+integrity	borrowings.tsv	records	73	english	integrity		integralność	it_english_borrowings	it_english_borrowings
+integralność	borrowings.tsv	records	73	polish_equivalent	integrity		integralność	it_english_borrowings	it_english_borrowings
+interface	borrowings.tsv	records	74	english	interface		interfejs	it_english_borrowings	it_english_borrowings
+interfejs	borrowings.tsv	records	74	polish_equivalent	interface		interfejs	it_english_borrowings	it_english_borrowings
+invalidate	borrowings.tsv	records	75	english	invalidate	inwaliduj	unieważnij	it_english_borrowings	it_english_borrowings
+inwaliduj	borrowings.tsv	records	75	polonized	invalidate	inwaliduj	unieważnij	it_english_borrowings	it_english_borrowings
+unieważnij	borrowings.tsv	records	75	polish_equivalent	invalidate	inwaliduj	unieważnij	it_english_borrowings	it_english_borrowings
+investigation	borrowings.tsv	records	76	english	investigation	inwestygacja	sprawdzenie	it_english_borrowings	it_english_borrowings
+inwestygacja	borrowings.tsv	records	76	polonized	investigation	inwestygacja	sprawdzenie	it_english_borrowings	it_english_borrowings
+sprawdzenie	borrowings.tsv	records	76	polish_equivalent	investigation	inwestygacja	sprawdzenie	it_english_borrowings	it_english_borrowings
+issue	borrowings.tsv	records	77	english	issue	iszju, isju	kwestia	it_english_borrowings	it_english_borrowings
+iszju	borrowings.tsv	records	77	polonized	issue	iszju, isju	kwestia	it_english_borrowings	it_english_borrowings
+isju	borrowings.tsv	records	77	polonized	issue	iszju, isju	kwestia	it_english_borrowings	it_english_borrowings
+kwestia	borrowings.tsv	records	77	polish_equivalent	issue	iszju, isju	kwestia	it_english_borrowings	it_english_borrowings
+latency	borrowings.tsv	records	78	english	latency	latencja	zwłoka/opóźnienie	it_english_borrowings	it_english_borrowings
+latencja	borrowings.tsv	records	78	polonized	latency	latencja	zwłoka/opóźnienie	it_english_borrowings	it_english_borrowings
+zwłoka	borrowings.tsv	records	78	polish_equivalent	latency	latencja	zwłoka/opóźnienie	it_english_borrowings	it_english_borrowings
+opóźnienie	borrowings.tsv	records	78	polish_equivalent	latency	latencja	zwłoka/opóźnienie	it_english_borrowings	it_english_borrowings
+layer	borrowings.tsv	records	79	english	layer	lejer, lajer	warstwa	it_english_borrowings	it_english_borrowings
+lejer	borrowings.tsv	records	79	polonized	layer	lejer, lajer	warstwa	it_english_borrowings	it_english_borrowings
+lajer	borrowings.tsv	records	79	polonized	layer	lejer, lajer	warstwa	it_english_borrowings	it_english_borrowings
+warstwa	borrowings.tsv	records	79	polish_equivalent	layer	lejer, lajer	warstwa	it_english_borrowings	it_english_borrowings
+lean production	borrowings.tsv	records	80	english	lean production	produkcja lin	szczupła produkcja	it_english_borrowings	it_english_borrowings
+produkcja lin	borrowings.tsv	records	80	polonized	lean production	produkcja lin	szczupła produkcja	it_english_borrowings	it_english_borrowings
+szczupła produkcja	borrowings.tsv	records	80	polish_equivalent	lean production	produkcja lin	szczupła produkcja	it_english_borrowings	it_english_borrowings
+legacy data	borrowings.tsv	records	81	english	legacy data	legacy data, ledżejsi dejta	dane historyczne	it_english_borrowings	it_english_borrowings
+legacy data	borrowings.tsv	records	81	polonized	legacy data	legacy data, ledżejsi dejta	dane historyczne	it_english_borrowings	it_english_borrowings
+ledżejsi dejta	borrowings.tsv	records	81	polonized	legacy data	legacy data, ledżejsi dejta	dane historyczne	it_english_borrowings	it_english_borrowings
+dane historyczne	borrowings.tsv	records	81	polish_equivalent	legacy data	legacy data, ledżejsi dejta	dane historyczne	it_english_borrowings	it_english_borrowings
+limitation	borrowings.tsv	records	82	english	limitation	limitacja	ograniczenie	it_english_borrowings	it_english_borrowings
+limitacja	borrowings.tsv	records	82	polonized	limitation	limitacja	ograniczenie	it_english_borrowings	it_english_borrowings
+ograniczenie	borrowings.tsv	records	82	polish_equivalent	limitation	limitacja	ograniczenie	it_english_borrowings	it_english_borrowings
+lock	borrowings.tsv	records	83	english	lock	zalokuj, zalukuj?	zablokuj	it_english_borrowings	it_english_borrowings
+zalokuj	borrowings.tsv	records	83	polonized	lock	zalokuj, zalukuj?	zablokuj	it_english_borrowings	it_english_borrowings
+zalukuj?	borrowings.tsv	records	83	polonized	lock	zalokuj, zalukuj?	zablokuj	it_english_borrowings	it_english_borrowings
+zablokuj	borrowings.tsv	records	83	polish_equivalent	lock	zalokuj, zalukuj?	zablokuj	it_english_borrowings	it_english_borrowings
+main board	borrowings.tsv	records	84	english	main board	mejnbord	płyta główna	it_english_borrowings	it_english_borrowings
+mejnbord	borrowings.tsv	records	84	polonized	main board	mejnbord	płyta główna	it_english_borrowings	it_english_borrowings
+płyta główna	borrowings.tsv	records	84	polish_equivalent	main board	mejnbord	płyta główna	it_english_borrowings	it_english_borrowings
+maintenance	borrowings.tsv	records	85	english	maintenance	mejntenens	utrzymanie	it_english_borrowings	it_english_borrowings
+mejntenens	borrowings.tsv	records	85	polonized	maintenance	mejntenens	utrzymanie	it_english_borrowings	it_english_borrowings
+utrzymanie	borrowings.tsv	records	85	polish_equivalent	maintenance	mejntenens	utrzymanie	it_english_borrowings	it_english_borrowings
+merge	borrowings.tsv	records	86	english	merge	zmerdżuj	scal	it_english_borrowings	it_english_borrowings
+zmerdżuj	borrowings.tsv	records	86	polonized	merge	zmerdżuj	scal	it_english_borrowings	it_english_borrowings
+scal	borrowings.tsv	records	86	polish_equivalent	merge	zmerdżuj	scal	it_english_borrowings	it_english_borrowings
+mesh network	borrowings.tsv	records	87	english	mesh network	mesz netłork	sieć kratowa	it_english_borrowings	it_english_borrowings
+mesz netłork	borrowings.tsv	records	87	polonized	mesh network	mesz netłork	sieć kratowa	it_english_borrowings	it_english_borrowings
+sieć kratowa	borrowings.tsv	records	87	polish_equivalent	mesh network	mesz netłork	sieć kratowa	it_english_borrowings	it_english_borrowings
+metrics	borrowings.tsv	records	88	english	metrics	metryki	mierniki	it_english_borrowings	it_english_borrowings
+metryki	borrowings.tsv	records	88	polonized	metrics	metryki	mierniki	it_english_borrowings	it_english_borrowings
+mierniki	borrowings.tsv	records	88	polish_equivalent	metrics	metryki	mierniki	it_english_borrowings	it_english_borrowings
+must have requirement	borrowings.tsv	records	89	english	must have requirement	masthew	konieczne wymaganie	it_english_borrowings	it_english_borrowings
+masthew	borrowings.tsv	records	89	polonized	must have requirement	masthew	konieczne wymaganie	it_english_borrowings	it_english_borrowings
+konieczne wymaganie	borrowings.tsv	records	89	polish_equivalent	must have requirement	masthew	konieczne wymaganie	it_english_borrowings	it_english_borrowings
+mute	borrowings.tsv	records	90	english	mute	zmutuj	wycisz	it_english_borrowings	it_english_borrowings
+zmutuj	borrowings.tsv	records	90	polonized	mute	zmutuj	wycisz	it_english_borrowings	it_english_borrowings
+wycisz	borrowings.tsv	records	90	polish_equivalent	mute	zmutuj	wycisz	it_english_borrowings	it_english_borrowings
+node	borrowings.tsv	records	91	english	node	nod, noda	węzeł	it_english_borrowings	it_english_borrowings
+nod	borrowings.tsv	records	91	polonized	node	nod, noda	węzeł	it_english_borrowings	it_english_borrowings
+noda	borrowings.tsv	records	91	polonized	node	nod, noda	węzeł	it_english_borrowings	it_english_borrowings
+węzeł	borrowings.tsv	records	91	polish_equivalent	node	nod, noda	węzeł	it_english_borrowings	it_english_borrowings
+notification	borrowings.tsv	records	92	english	notification	notyfikacja, nota	powiadomienie	it_english_borrowings	it_english_borrowings
+notyfikacja	borrowings.tsv	records	92	polonized	notification	notyfikacja, nota	powiadomienie	it_english_borrowings	it_english_borrowings
+nota	borrowings.tsv	records	92	polonized	notification	notyfikacja, nota	powiadomienie	it_english_borrowings	it_english_borrowings
+powiadomienie	borrowings.tsv	records	92	polish_equivalent	notification	notyfikacja, nota	powiadomienie	it_english_borrowings	it_english_borrowings
+object oriented modelling	borrowings.tsv	records	93	english	object oriented modelling	obiektówka	modelowanie obiektowe	it_english_borrowings	it_english_borrowings
+obiektówka	borrowings.tsv	records	93	polonized	object oriented modelling	obiektówka	modelowanie obiektowe	it_english_borrowings	it_english_borrowings
+modelowanie obiektowe	borrowings.tsv	records	93	polish_equivalent	object oriented modelling	obiektówka	modelowanie obiektowe	it_english_borrowings	it_english_borrowings
+origin	borrowings.tsv	records	94	english	origin	oridżin	pochodzenie	it_english_borrowings	it_english_borrowings
+oridżin	borrowings.tsv	records	94	polonized	origin	oridżin	pochodzenie	it_english_borrowings	it_english_borrowings
+pochodzenie	borrowings.tsv	records	94	polish_equivalent	origin	oridżin	pochodzenie	it_english_borrowings	it_english_borrowings
+paging	borrowings.tsv	records	95	english	paging	paginacja	stronicowanie	it_english_borrowings	it_english_borrowings
+paginacja	borrowings.tsv	records	95	polonized	paging	paginacja	stronicowanie	it_english_borrowings	it_english_borrowings
+stronicowanie	borrowings.tsv	records	95	polish_equivalent	paging	paginacja	stronicowanie	it_english_borrowings	it_english_borrowings
+parallel	borrowings.tsv	records	96	english	parallel	paralelnie	równolegle	it_english_borrowings	it_english_borrowings
+paralelnie	borrowings.tsv	records	96	polonized	parallel	paralelnie	równolegle	it_english_borrowings	it_english_borrowings
+równolegle	borrowings.tsv	records	96	polish_equivalent	parallel	paralelnie	równolegle	it_english_borrowings	it_english_borrowings
+patch	borrowings.tsv	records	97	english	patch	spaczuj	napraw, załataj	it_english_borrowings	it_english_borrowings
+spaczuj	borrowings.tsv	records	97	polonized	patch	spaczuj	napraw, załataj	it_english_borrowings	it_english_borrowings
+napraw	borrowings.tsv	records	97	polish_equivalent	patch	spaczuj	napraw, załataj	it_english_borrowings	it_english_borrowings
+załataj	borrowings.tsv	records	97	polish_equivalent	patch	spaczuj	napraw, załataj	it_english_borrowings	it_english_borrowings
+parsing	borrowings.tsv	records	98	english	parsing	parsowanie	analiza składniowa	it_english_borrowings	it_english_borrowings
+parsowanie	borrowings.tsv	records	98	polonized	parsing	parsowanie	analiza składniowa	it_english_borrowings	it_english_borrowings
+analiza składniowa	borrowings.tsv	records	98	polish_equivalent	parsing	parsowanie	analiza składniowa	it_english_borrowings	it_english_borrowings
+patterns	borrowings.tsv	records	99	english	patterns	paterny	wzorce	it_english_borrowings	it_english_borrowings
+paterny	borrowings.tsv	records	99	polonized	patterns	paterny	wzorce	it_english_borrowings	it_english_borrowings
+wzorce	borrowings.tsv	records	99	polish_equivalent	patterns	paterny	wzorce	it_english_borrowings	it_english_borrowings
+performance	borrowings.tsv	records	100	english	performance	performans	wydajność	it_english_borrowings	it_english_borrowings
+performans	borrowings.tsv	records	100	polonized	performance	performans	wydajność	it_english_borrowings	it_english_borrowings
+wydajność	borrowings.tsv	records	100	polish_equivalent	performance	performans	wydajność	it_english_borrowings	it_english_borrowings
+policy	borrowings.tsv	records	101	english	policy	policja	zasady/polityka	it_english_borrowings	it_english_borrowings
+policja	borrowings.tsv	records	101	polonized	policy	policja	zasady/polityka	it_english_borrowings	it_english_borrowings
+zasady	borrowings.tsv	records	101	polish_equivalent	policy	policja	zasady/polityka	it_english_borrowings	it_english_borrowings
+polityka	borrowings.tsv	records	101	polish_equivalent	policy	policja	zasady/polityka	it_english_borrowings	it_english_borrowings
+portability	borrowings.tsv	records	102	english	portability	portabilność	przenośność	it_english_borrowings	it_english_borrowings
+portabilność	borrowings.tsv	records	102	polonized	portability	portabilność	przenośność	it_english_borrowings	it_english_borrowings
+przenośność	borrowings.tsv	records	102	polish_equivalent	portability	portabilność	przenośność	it_english_borrowings	it_english_borrowings
+prediction	borrowings.tsv	records	103	english	prediction	predykcja	przewidywanie	it_english_borrowings	it_english_borrowings
+predykcja	borrowings.tsv	records	103	polonized	prediction	predykcja	przewidywanie	it_english_borrowings	it_english_borrowings
+przewidywanie	borrowings.tsv	records	103	polish_equivalent	prediction	predykcja	przewidywanie	it_english_borrowings	it_english_borrowings
+queries	borrowings.tsv	records	104	english	queries	kłerisy	zapytania	it_english_borrowings	it_english_borrowings
+kłerisy	borrowings.tsv	records	104	polonized	queries	kłerisy	zapytania	it_english_borrowings	it_english_borrowings
+zapytania	borrowings.tsv	records	104	polish_equivalent	queries	kłerisy	zapytania	it_english_borrowings	it_english_borrowings
+query language	borrowings.tsv	records	105	english	query language	język kłerowy	język zapytań	it_english_borrowings	it_english_borrowings
+język kłerowy	borrowings.tsv	records	105	polonized	query language	język kłerowy	język zapytań	it_english_borrowings	it_english_borrowings
+język zapytań	borrowings.tsv	records	105	polish_equivalent	query language	język kłerowy	język zapytań	it_english_borrowings	it_english_borrowings
+queue	borrowings.tsv	records	106	english	queue	kłełełe (see: hrejterzy)	kolejka	it_english_borrowings	it_english_borrowings
+kłełełe (see: hrejterzy)	borrowings.tsv	records	106	polonized	queue	kłełełe (see: hrejterzy)	kolejka	it_english_borrowings	it_english_borrowings
+kolejka	borrowings.tsv	records	106	polish_equivalent	queue	kłełełe (see: hrejterzy)	kolejka	it_english_borrowings	it_english_borrowings
+random	borrowings.tsv	records	107	english	random	randomowy	losowy/przypadkowy	it_english_borrowings	it_english_borrowings
+randomowy	borrowings.tsv	records	107	polonized	random	randomowy	losowy/przypadkowy	it_english_borrowings	it_english_borrowings
+losowy	borrowings.tsv	records	107	polish_equivalent	random	randomowy	losowy/przypadkowy	it_english_borrowings	it_english_borrowings
+przypadkowy	borrowings.tsv	records	107	polish_equivalent	random	randomowy	losowy/przypadkowy	it_english_borrowings	it_english_borrowings
+raw data	borrowings.tsv	records	108	english	raw data	ro data, rał, raw dejta	surowe dane	it_english_borrowings	it_english_borrowings
+ro data	borrowings.tsv	records	108	polonized	raw data	ro data, rał, raw dejta	surowe dane	it_english_borrowings	it_english_borrowings
+rał	borrowings.tsv	records	108	polonized	raw data	ro data, rał, raw dejta	surowe dane	it_english_borrowings	it_english_borrowings
+raw dejta	borrowings.tsv	records	108	polonized	raw data	ro data, rał, raw dejta	surowe dane	it_english_borrowings	it_english_borrowings
+surowe dane	borrowings.tsv	records	108	polish_equivalent	raw data	ro data, rał, raw dejta	surowe dane	it_english_borrowings	it_english_borrowings
+redundancy	borrowings.tsv	records	109	english	redundancy	redundancja	nadmiarowość	it_english_borrowings	it_english_borrowings
+redundancja	borrowings.tsv	records	109	polonized	redundancy	redundancja	nadmiarowość	it_english_borrowings	it_english_borrowings
+nadmiarowość	borrowings.tsv	records	109	polish_equivalent	redundancy	redundancja	nadmiarowość	it_english_borrowings	it_english_borrowings
+refactoring	borrowings.tsv	records	110	english	refactoring	refaktoring	refaktoryzacja	it_english_borrowings	it_english_borrowings
+refaktoring	borrowings.tsv	records	110	polonized	refactoring	refaktoring	refaktoryzacja	it_english_borrowings	it_english_borrowings
+refaktoryzacja	borrowings.tsv	records	110	polish_equivalent	refactoring	refaktoring	refaktoryzacja	it_english_borrowings	it_english_borrowings
+regression	borrowings.tsv	records	111	english	regression		regresja	it_english_borrowings	it_english_borrowings
+regresja	borrowings.tsv	records	111	polish_equivalent	regression		regresja	it_english_borrowings	it_english_borrowings
+rename	borrowings.tsv	records	112	english	rename	rinejmuj	zmień nazwę	it_english_borrowings	it_english_borrowings
+rinejmuj	borrowings.tsv	records	112	polonized	rename	rinejmuj	zmień nazwę	it_english_borrowings	it_english_borrowings
+zmień nazwę	borrowings.tsv	records	112	polish_equivalent	rename	rinejmuj	zmień nazwę	it_english_borrowings	it_english_borrowings
+repository	borrowings.tsv	records	113	english	repository	repo	repozytorium	it_english_borrowings	it_english_borrowings
+repo	borrowings.tsv	records	113	polonized	repository	repo	repozytorium	it_english_borrowings	it_english_borrowings
+repozytorium	borrowings.tsv	records	113	polish_equivalent	repository	repo	repozytorium	it_english_borrowings	it_english_borrowings
+requests	borrowings.tsv	records	114	english	requests	rikłesty	żądania	it_english_borrowings	it_english_borrowings
+rikłesty	borrowings.tsv	records	114	polonized	requests	rikłesty	żądania	it_english_borrowings	it_english_borrowings
+żądania	borrowings.tsv	records	114	polish_equivalent	requests	rikłesty	żądania	it_english_borrowings	it_english_borrowings
+review	borrowings.tsv	records	115	english	review	rewiu	przegląd, sprawdzenie	it_english_borrowings	it_english_borrowings
+rewiu	borrowings.tsv	records	115	polonized	review	rewiu	przegląd, sprawdzenie	it_english_borrowings	it_english_borrowings
+przegląd	borrowings.tsv	records	115	polish_equivalent	review	rewiu	przegląd, sprawdzenie	it_english_borrowings	it_english_borrowings
+sprawdzenie	borrowings.tsv	records	115	polish_equivalent	review	rewiu	przegląd, sprawdzenie	it_english_borrowings	it_english_borrowings
+resource sharing	borrowings.tsv	records	116	english	resource sharing	risors szering	współdzielenie zasobów	it_english_borrowings	it_english_borrowings
+risors szering	borrowings.tsv	records	116	polonized	resource sharing	risors szering	współdzielenie zasobów	it_english_borrowings	it_english_borrowings
+współdzielenie zasobów	borrowings.tsv	records	116	polish_equivalent	resource sharing	risors szering	współdzielenie zasobów	it_english_borrowings	it_english_borrowings
+robust regression	borrowings.tsv	records	117	english	robust regression		regresja odporna	it_english_borrowings	it_english_borrowings
+regresja odporna	borrowings.tsv	records	117	polish_equivalent	robust regression		regresja odporna	it_english_borrowings	it_english_borrowings
+roll-up	borrowings.tsv	records	118	english	roll-up	rolap	konsolidowanie/zwijanie	it_english_borrowings	it_english_borrowings
+rolap	borrowings.tsv	records	118	polonized	roll-up	rolap	konsolidowanie/zwijanie	it_english_borrowings	it_english_borrowings
+konsolidowanie	borrowings.tsv	records	118	polish_equivalent	roll-up	rolap	konsolidowanie/zwijanie	it_english_borrowings	it_english_borrowings
+zwijanie	borrowings.tsv	records	118	polish_equivalent	roll-up	rolap	konsolidowanie/zwijanie	it_english_borrowings	it_english_borrowings
+route	borrowings.tsv	records	119	english	route	rut, rałt	trasa/droga	it_english_borrowings	it_english_borrowings
+rut	borrowings.tsv	records	119	polonized	route	rut, rałt	trasa/droga	it_english_borrowings	it_english_borrowings
+rałt	borrowings.tsv	records	119	polonized	route	rut, rałt	trasa/droga	it_english_borrowings	it_english_borrowings
+trasa	borrowings.tsv	records	119	polish_equivalent	route	rut, rałt	trasa/droga	it_english_borrowings	it_english_borrowings
+droga	borrowings.tsv	records	119	polish_equivalent	route	rut, rałt	trasa/droga	it_english_borrowings	it_english_borrowings
+router	borrowings.tsv	records	120	english	router	ruter, rałter	router	it_english_borrowings	it_english_borrowings
+ruter	borrowings.tsv	records	120	polonized	router	ruter, rałter	router	it_english_borrowings	it_english_borrowings
+rałter	borrowings.tsv	records	120	polonized	router	ruter, rałter	router	it_english_borrowings	it_english_borrowings
+router	borrowings.tsv	records	120	polish_equivalent	router	ruter, rałter	router	it_english_borrowings	it_english_borrowings
+rule	borrowings.tsv	records	121	english	rule	rula, rulka	reguła	it_english_borrowings	it_english_borrowings
+rula	borrowings.tsv	records	121	polonized	rule	rula, rulka	reguła	it_english_borrowings	it_english_borrowings
+rulka	borrowings.tsv	records	121	polonized	rule	rula, rulka	reguła	it_english_borrowings	it_english_borrowings
+reguła	borrowings.tsv	records	121	polish_equivalent	rule	rula, rulka	reguła	it_english_borrowings	it_english_borrowings
+sample	borrowings.tsv	records	122	english	sample	sampel	próbka	it_english_borrowings	it_english_borrowings
+sampel	borrowings.tsv	records	122	polonized	sample	sampel	próbka	it_english_borrowings	it_english_borrowings
+próbka	borrowings.tsv	records	122	polish_equivalent	sample	sampel	próbka	it_english_borrowings	it_english_borrowings
+schedule	borrowings.tsv	records	123	english	schedule	zaskedżuluj, szedżuluj	ustal termin	it_english_borrowings	it_english_borrowings
+zaskedżuluj	borrowings.tsv	records	123	polonized	schedule	zaskedżuluj, szedżuluj	ustal termin	it_english_borrowings	it_english_borrowings
+szedżuluj	borrowings.tsv	records	123	polonized	schedule	zaskedżuluj, szedżuluj	ustal termin	it_english_borrowings	it_english_borrowings
+ustal termin	borrowings.tsv	records	123	polish_equivalent	schedule	zaskedżuluj, szedżuluj	ustal termin	it_english_borrowings	it_english_borrowings
+snippet	borrowings.tsv	records	124	english	snippet	snipet	fragment	it_english_borrowings	it_english_borrowings
+snipet	borrowings.tsv	records	124	polonized	snippet	snipet	fragment	it_english_borrowings	it_english_borrowings
+fragment	borrowings.tsv	records	124	polish_equivalent	snippet	snipet	fragment	it_english_borrowings	it_english_borrowings
+socket	borrowings.tsv	records	125	english	socket	soket	gniazdo	it_english_borrowings	it_english_borrowings
+soket	borrowings.tsv	records	125	polonized	socket	soket	gniazdo	it_english_borrowings	it_english_borrowings
+gniazdo	borrowings.tsv	records	125	polish_equivalent	socket	soket	gniazdo	it_english_borrowings	it_english_borrowings
+screenshot	borrowings.tsv	records	126	english	screenshot	skrinszot, skrin	zrzut ekranu	it_english_borrowings	it_english_borrowings
+skrinszot	borrowings.tsv	records	126	polonized	screenshot	skrinszot, skrin	zrzut ekranu	it_english_borrowings	it_english_borrowings
+skrin	borrowings.tsv	records	126	polonized	screenshot	skrinszot, skrin	zrzut ekranu	it_english_borrowings	it_english_borrowings
+zrzut ekranu	borrowings.tsv	records	126	polish_equivalent	screenshot	skrinszot, skrin	zrzut ekranu	it_english_borrowings	it_english_borrowings
+set up	borrowings.tsv	records	127	english	set up	setapuj	skonfiguruj	it_english_borrowings	it_english_borrowings
+setapuj	borrowings.tsv	records	127	polonized	set up	setapuj	skonfiguruj	it_english_borrowings	it_english_borrowings
+skonfiguruj	borrowings.tsv	records	127	polish_equivalent	set up	setapuj	skonfiguruj	it_english_borrowings	it_english_borrowings
+share	borrowings.tsv	records	128	english	share	zszeruj	udostępnij	it_english_borrowings	it_english_borrowings
+zszeruj	borrowings.tsv	records	128	polonized	share	zszeruj	udostępnij	it_english_borrowings	it_english_borrowings
+udostępnij	borrowings.tsv	records	128	polish_equivalent	share	zszeruj	udostępnij	it_english_borrowings	it_english_borrowings
+spreadsheet	borrowings.tsv	records	129	english	spreadsheet	spredszit	arkusz kalkulacyjny	it_english_borrowings	it_english_borrowings
+spredszit	borrowings.tsv	records	129	polonized	spreadsheet	spredszit	arkusz kalkulacyjny	it_english_borrowings	it_english_borrowings
+arkusz kalkulacyjny	borrowings.tsv	records	129	polish_equivalent	spreadsheet	spredszit	arkusz kalkulacyjny	it_english_borrowings	it_english_borrowings
+support	borrowings.tsv	records	130	english	support	saport	wsparcie	it_english_borrowings	it_english_borrowings
+saport	borrowings.tsv	records	130	polonized	support	saport	wsparcie	it_english_borrowings	it_english_borrowings
+wsparcie	borrowings.tsv	records	130	polish_equivalent	support	saport	wsparcie	it_english_borrowings	it_english_borrowings
+SQL	borrowings.tsv	records	131	english	SQL	es-qju-el, sikłel	SQL	it_english_borrowings	it_english_borrowings
+es-qju-el	borrowings.tsv	records	131	polonized	SQL	es-qju-el, sikłel	SQL	it_english_borrowings	it_english_borrowings
+sikłel	borrowings.tsv	records	131	polonized	SQL	es-qju-el, sikłel	SQL	it_english_borrowings	it_english_borrowings
+SQL	borrowings.tsv	records	131	polish_equivalent	SQL	es-qju-el, sikłel	SQL	it_english_borrowings	it_english_borrowings
+stakeholder	borrowings.tsv	records	132	english	stakeholder	stejkholder	interesariusz	it_english_borrowings	it_english_borrowings
+stejkholder	borrowings.tsv	records	132	polonized	stakeholder	stejkholder	interesariusz	it_english_borrowings	it_english_borrowings
+interesariusz	borrowings.tsv	records	132	polish_equivalent	stakeholder	stejkholder	interesariusz	it_english_borrowings	it_english_borrowings
+subdomain	borrowings.tsv	records	133	english	subdomain	subdomena	poddomena/podobszar	it_english_borrowings	it_english_borrowings
+subdomena	borrowings.tsv	records	133	polonized	subdomain	subdomena	poddomena/podobszar	it_english_borrowings	it_english_borrowings
+poddomena	borrowings.tsv	records	133	polish_equivalent	subdomain	subdomena	poddomena/podobszar	it_english_borrowings	it_english_borrowings
+podobszar	borrowings.tsv	records	133	polish_equivalent	subdomain	subdomena	poddomena/podobszar	it_english_borrowings	it_english_borrowings
+subset	borrowings.tsv	records	134	english	subset	subset, sabset	podzbiór	it_english_borrowings	it_english_borrowings
+subset	borrowings.tsv	records	134	polonized	subset	subset, sabset	podzbiór	it_english_borrowings	it_english_borrowings
+sabset	borrowings.tsv	records	134	polonized	subset	subset, sabset	podzbiór	it_english_borrowings	it_english_borrowings
+podzbiór	borrowings.tsv	records	134	polish_equivalent	subset	subset, sabset	podzbiór	it_english_borrowings	it_english_borrowings
+syntax testing	borrowings.tsv	records	135	english	syntax testing	testowanie syntaksowe	testowanie składniowe	it_english_borrowings	it_english_borrowings
+testowanie syntaksowe	borrowings.tsv	records	135	polonized	syntax testing	testowanie syntaksowe	testowanie składniowe	it_english_borrowings	it_english_borrowings
+testowanie składniowe	borrowings.tsv	records	135	polish_equivalent	syntax testing	testowanie syntaksowe	testowanie składniowe	it_english_borrowings	it_english_borrowings
+template	borrowings.tsv	records	136	english	template	templatka	szablon	it_english_borrowings	it_english_borrowings
+templatka	borrowings.tsv	records	136	polonized	template	templatka	szablon	it_english_borrowings	it_english_borrowings
+szablon	borrowings.tsv	records	136	polish_equivalent	template	templatka	szablon	it_english_borrowings	it_english_borrowings
+toggle	borrowings.tsv	records	137	english	toggle	togiel, togel	przełącznik	it_english_borrowings	it_english_borrowings
+togiel	borrowings.tsv	records	137	polonized	toggle	togiel, togel	przełącznik	it_english_borrowings	it_english_borrowings
+togel	borrowings.tsv	records	137	polonized	toggle	togiel, togel	przełącznik	it_english_borrowings	it_english_borrowings
+przełącznik	borrowings.tsv	records	137	polish_equivalent	toggle	togiel, togel	przełącznik	it_english_borrowings	it_english_borrowings
+trigger	borrowings.tsv	records	138	english	trigger	trigerowanie	wyzwalanie	it_english_borrowings	it_english_borrowings
+trigerowanie	borrowings.tsv	records	138	polonized	trigger	trigerowanie	wyzwalanie	it_english_borrowings	it_english_borrowings
+wyzwalanie	borrowings.tsv	records	138	polish_equivalent	trigger	trigerowanie	wyzwalanie	it_english_borrowings	it_english_borrowings
+trace	borrowings.tsv	records	139	english	trace	trejs	ślad, ścieżka	it_english_borrowings	it_english_borrowings
+trejs	borrowings.tsv	records	139	polonized	trace	trejs	ślad, ścieżka	it_english_borrowings	it_english_borrowings
+ślad	borrowings.tsv	records	139	polish_equivalent	trace	trejs	ślad, ścieżka	it_english_borrowings	it_english_borrowings
+ścieżka	borrowings.tsv	records	139	polish_equivalent	trace	trejs	ślad, ścieżka	it_english_borrowings	it_english_borrowings
+tuple	borrowings.tsv	records	140	english	tuple	tupla	krotka	it_english_borrowings	it_english_borrowings
+tupla	borrowings.tsv	records	140	polonized	tuple	tupla	krotka	it_english_borrowings	it_english_borrowings
+krotka	borrowings.tsv	records	140	polish_equivalent	tuple	tupla	krotka	it_english_borrowings	it_english_borrowings
+update	borrowings.tsv	records	141	english	update	apdejtuj	zaktualizuj	it_english_borrowings	it_english_borrowings
+apdejtuj	borrowings.tsv	records	141	polonized	update	apdejtuj	zaktualizuj	it_english_borrowings	it_english_borrowings
+zaktualizuj	borrowings.tsv	records	141	polish_equivalent	update	apdejtuj	zaktualizuj	it_english_borrowings	it_english_borrowings
+upgrade	borrowings.tsv	records	142	english	upgrade	apgrejduj	zaktualizuj, ulepsz	it_english_borrowings	it_english_borrowings
+apgrejduj	borrowings.tsv	records	142	polonized	upgrade	apgrejduj	zaktualizuj, ulepsz	it_english_borrowings	it_english_borrowings
+zaktualizuj	borrowings.tsv	records	142	polish_equivalent	upgrade	apgrejduj	zaktualizuj, ulepsz	it_english_borrowings	it_english_borrowings
+ulepsz	borrowings.tsv	records	142	polish_equivalent	upgrade	apgrejduj	zaktualizuj, ulepsz	it_english_borrowings	it_english_borrowings
+validate	borrowings.tsv	records	143	english	validate	walidować	potwierdzać	it_english_borrowings	it_english_borrowings
+walidować	borrowings.tsv	records	143	polonized	validate	walidować	potwierdzać	it_english_borrowings	it_english_borrowings
+potwierdzać	borrowings.tsv	records	143	polish_equivalent	validate	walidować	potwierdzać	it_english_borrowings	it_english_borrowings
+validation test	borrowings.tsv	records	144	english	validation test	test walidacyjny	test potwierdzający	it_english_borrowings	it_english_borrowings
+test walidacyjny	borrowings.tsv	records	144	polonized	validation test	test walidacyjny	test potwierdzający	it_english_borrowings	it_english_borrowings
+test potwierdzający	borrowings.tsv	records	144	polish_equivalent	validation test	test walidacyjny	test potwierdzający	it_english_borrowings	it_english_borrowings
+vendor	borrowings.tsv	records	145	english	vendor	wendor	dostawca	it_english_borrowings	it_english_borrowings
+wendor	borrowings.tsv	records	145	polonized	vendor	wendor	dostawca	it_english_borrowings	it_english_borrowings
+dostawca	borrowings.tsv	records	145	polish_equivalent	vendor	wendor	dostawca	it_english_borrowings	it_english_borrowings
+volume license	borrowings.tsv	records	146	english	volume license	lincecja wolumenowa	licencja grupowa	it_english_borrowings	it_english_borrowings
+lincecja wolumenowa	borrowings.tsv	records	146	polonized	volume license	lincecja wolumenowa	licencja grupowa	it_english_borrowings	it_english_borrowings
+licencja grupowa	borrowings.tsv	records	146	polish_equivalent	volume license	lincecja wolumenowa	licencja grupowa	it_english_borrowings	it_english_borrowings
+webpage	borrowings.tsv	records	147	english	webpage	łep-pejdż	pojedyncza podstrona internetowa	it_english_borrowings	it_english_borrowings
+łep-pejdż	borrowings.tsv	records	147	polonized	webpage	łep-pejdż	pojedyncza podstrona internetowa	it_english_borrowings	it_english_borrowings
+pojedyncza podstrona internetowa	borrowings.tsv	records	147	polish_equivalent	webpage	łep-pejdż	pojedyncza podstrona internetowa	it_english_borrowings	it_english_borrowings
+website	borrowings.tsv	records	148	english	website	łebsajt	witryna/ strona internetowa	it_english_borrowings	it_english_borrowings
+łebsajt	borrowings.tsv	records	148	polonized	website	łebsajt	witryna/ strona internetowa	it_english_borrowings	it_english_borrowings
+witryna	borrowings.tsv	records	148	polish_equivalent	website	łebsajt	witryna/ strona internetowa	it_english_borrowings	it_english_borrowings
+strona internetowa	borrowings.tsv	records	148	polish_equivalent	website	łebsajt	witryna/ strona internetowa	it_english_borrowings	it_english_borrowings
+Wi-Fi	borrowings.tsv	records	149	english	Wi-Fi	wifi, łajfaj	Wi-Fi	it_english_borrowings	it_english_borrowings
+wifi	borrowings.tsv	records	149	polonized	Wi-Fi	wifi, łajfaj	Wi-Fi	it_english_borrowings	it_english_borrowings
+łajfaj	borrowings.tsv	records	149	polonized	Wi-Fi	wifi, łajfaj	Wi-Fi	it_english_borrowings	it_english_borrowings
+Wi-Fi	borrowings.tsv	records	149	polish_equivalent	Wi-Fi	wifi, łajfaj	Wi-Fi	it_english_borrowings	it_english_borrowings
+workflow	borrowings.tsv	records	150	english	workflow	łorkflow	przepływ, organizacja pracy	it_english_borrowings	it_english_borrowings
+łorkflow	borrowings.tsv	records	150	polonized	workflow	łorkflow	przepływ, organizacja pracy	it_english_borrowings	it_english_borrowings
+przepływ	borrowings.tsv	records	150	polish_equivalent	workflow	łorkflow	przepływ, organizacja pracy	it_english_borrowings	it_english_borrowings
+organizacja pracy	borrowings.tsv	records	150	polish_equivalent	workflow	łorkflow	przepływ, organizacja pracy	it_english_borrowings	it_english_borrowings

@@ -706,6 +706,11 @@ _SOURCE_READERS: dict[str, Extractor] = {
         _native_words, fields=("text",), table="lines"
     ),
     "ccpl": _ccpl,
+    "it_english_borrowings": partial(
+        _native_words,
+        fields=("english", "polonized", "polish_equivalent"),
+        lists=("english", "polonized", "polish_equivalent"),
+    ),
 }
 
 
