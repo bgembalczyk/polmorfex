@@ -39,11 +39,13 @@ from polmorfex.core.paths import (
 from polmorfex.core.readers import coarse_pos
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids
-from polmorfex.core.word_readers import Entry, Reader, word_inputs
 from polmorfex.pipeline.parsed_sources import parsed_word_inputs
+from polmorfex.readers import reader_inputs
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
+
+    from polmorfex.core.word_readers import Entry, Reader
 
 # Two thousand or so of several million words, under the 512 kB limit.
 DEFAULT_WORD_LIST_MODULUS = 3000
@@ -346,7 +348,7 @@ def collect_words(options: WordsOptions | None = None) -> WordsResult:
     inputs = (
         parsed_word_inputs(opts.parsed_sources_dir, workers)
         if opts.parsed_sources_dir is not None
-        else word_inputs(opts.sources_dir, opts.downloads_dir, workers)
+        else reader_inputs(opts.sources_dir, opts.downloads_dir, workers)
     )
     public = public_source_ids(opts.sources_dir)
     data_path = out / WORDS_FILENAME

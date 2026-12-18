@@ -21,13 +21,14 @@ from polmorfex.core.morphology import is_word
 from polmorfex.core.parallel import parallel_map
 from polmorfex.core.sampling import in_pair_sample
 from polmorfex.core.source_flags import public_source_ids
-from polmorfex.core.word_readers import Entry, Reader, word_inputs
 from polmorfex.pipeline.parsed_sources import parsed_word_inputs
 from polmorfex.pipeline.words import BUCKETS, bucket_of, clean_word
+from polmorfex.readers import reader_inputs
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
+    from polmorfex.core.word_readers import Entry, Reader
     from polmorfex.pipeline.word_relations import WordRelationsOptions
 
 RELATIONS_FILENAME = "relations.tsv"
@@ -159,7 +160,7 @@ def build_relations(
     all_inputs = (
         parsed_word_inputs(opts.parsed_sources_dir, workers)
         if opts.parsed_sources_dir is not None
-        else word_inputs(opts.sources_dir, opts.downloads_dir, workers)
+        else reader_inputs(opts.sources_dir, opts.downloads_dir, workers)
     )
     inputs = [item for item in all_inputs if item[0] in RELATION_SOURCES]
     public = public_source_ids(opts.sources_dir)

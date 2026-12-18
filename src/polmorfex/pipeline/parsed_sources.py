@@ -27,7 +27,8 @@ from polmorfex.core.paths import (
 from polmorfex.core.readers import lines, split_byte_ranges
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids
-from polmorfex.core.word_readers import Entry, Reader, word_inputs
+from polmorfex.core.word_readers import Entry, Reader
+from polmorfex.readers import reader_inputs
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -156,7 +157,9 @@ def parse_sources(
     workers = worker_count(opts.workers)
     grouped: defaultdict[str, list[Reader]] = defaultdict(list)
     # Keep one ordered export per source, regardless of worker count.
-    for source, reader in word_inputs(opts.sources_dir, opts.downloads_dir, 1):
+    for source, reader in reader_inputs(
+        opts.sources_dir, opts.downloads_dir, 1
+    ):
         grouped[source].append(reader)
     public = public_source_ids(opts.sources_dir)
     tables = dict(
