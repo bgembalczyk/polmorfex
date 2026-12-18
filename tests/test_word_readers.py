@@ -245,3 +245,14 @@ def test_dog_names_carry_their_suffix(tmp_path: Path) -> None:
     assert entries == [
         Entry("chowek", "chowek", qualifiers="slang", affix="ek:suffix")
     ]
+
+
+def test_wordpress_page_is_read_without_markup(tmp_path: Path) -> None:
+    """Inline tags keep a word whole."""
+    entries = _read(
+        "psychatog_mtg_slang",
+        tmp_path,
+        '{"content": {"rendered":'
+        ' "<p>Ag<strong>gro</strong></p><p>deck</p>"}}',
+    )
+    assert entries == [Entry("Aggro", token=True), Entry("deck", token=True)]

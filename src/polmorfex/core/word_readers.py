@@ -454,6 +454,14 @@ def _dog_names(paths: tuple[Path, ...]) -> Iterator[Entry]:
             yield Entry(word, word, qualifiers="slang", affix=suffix)
 
 
+def _wordpress_page(paths: tuple[Path, ...]) -> Iterator[Entry]:
+    for page in _json_values(paths[0]):
+        body = page["content"]["rendered"]
+        # Inline tags may split a word; the rest separate words.
+        body = re.sub(r"</?(?:a|em|i|span|strong)\b[^>]*>", "", body)
+        yield from _tokens(html.unescape(re.sub(r"<[^>]+>", " ", body)))
+
+
 def _text_lines(path: Path) -> Iterator[str]:
     with path.open(encoding="utf-8") as handle:
         yield from handle
@@ -484,6 +492,7 @@ _OTHER_SOURCES: dict[
     "obserwatorium_uw": (("entries.jsonl",), _uw),
     "ojikm_korpus": (("units.jsonl",), _ojikm_corpus),
     "klauze_dog_names": (("names.tsv",), _dog_names),
+    "psychatog_mtg_slang": (("page.json",), _wordpress_page),
     "ban_pl_vulgarisms": (("polish_vulgarisms.txt",), _vulgarisms),
     # The newer release first.
     "ccpl": (("CCPL_rev_2.zip", "ccpl-3.05.zip"), _ccpl),
