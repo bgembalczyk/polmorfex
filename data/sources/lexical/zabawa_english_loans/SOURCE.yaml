@@ -51,4 +51,4 @@ notes:
     The entries in chapter 3 also describe meanings and derivatives; they
     are not extracted.
   - >-
-    Not used by the pipeline yet.
+    Only stage 01 (the word list) reads it.

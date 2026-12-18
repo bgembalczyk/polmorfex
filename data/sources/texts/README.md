@@ -7,6 +7,6 @@ fleksji, etymologii czy relacji derywacyjnych). Sama definicja hasła lub
 etykiety pozalingwistyczne (takie jak sentyment) nie wystarczają do
 umieszczenia źródła w grupie `lexical/`.
 
-Pipeline nie ma jeszcze czytnika źródeł z tej grupy.
+Czyta je tylko etap 01 (lista słów).
 
 Układ jak w `lexical/`: `texts/<id>/SOURCE.yaml`.

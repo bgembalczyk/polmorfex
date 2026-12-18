@@ -49,4 +49,6 @@ notes:
     incomplete. Do not commit its text or samples of it to this
     repository.
   - >-
-    Not used by the pipeline yet.
+    Only stage 01 (the word list) reads it, with the password taken from
+    password.txt next to the archive (not created by fetch). Its words
+    never reach the committed samples.

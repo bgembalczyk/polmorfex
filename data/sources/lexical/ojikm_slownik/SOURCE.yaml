@@ -48,4 +48,4 @@ notes:
     compared with their pages differ only by the omitted heading.
   - >-
     Origin and word formation are described in running prose, not in
-    fields. Not used by the pipeline yet.
+    fields. Only stage 01 (the word list) reads it.

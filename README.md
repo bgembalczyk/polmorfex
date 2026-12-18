@@ -41,16 +41,31 @@ Powyżej tego progu działa deterministyczne próbkowanie haszem BLAKE2b,
 z dotychczasową proporcją dla tabel, które już miały próbki.
 
 - **01 — lista słów (`data/stages/01_words/`)** (`words`, alias `stage01`):
-  każdy unikatowy zapis (małymi literami) ze wszystkich źródeł potoku,
-  z połączonymi metadanymi w `words.tsv`
+  każdy unikatowy zapis (małymi literami) ze wszystkich źródeł z
+  `data/sources/` (słowników i tekstów), z połączonymi metadanymi w
+  `words.tsv`
   ([`sample_words.tsv`](data/stages/01_words/sample_words.tsv),
   [`sample_SUMMARY.yaml`](data/stages/01_words/sample_SUMMARY.yaml)).
   Jedna kolumna na rodzaj informacji, wartości łączone `|`: `sources`,
   `lemma_in` (źródła, które podają słowo jako lemat), `lemmas`, `pos`
   (pełne tagi Morfeusza; samo `N`/`J`/`R`/`V`, gdy żadne źródło nie ma
   pełnego), `name_types`, `qualifiers`, `segmentations` (UniSegments),
-  `affixes` (MorphyNet), `casing` i `freq` (wystąpienia w korpusach).
-  Segmenty aglutynacyjne (`m`, `śmy`) nie są słowami i nie trafiają na listę.
+  `affixes` (formanty: MorphyNet, Wikisłowniki, nazwy ras psów),
+  `formations` (baza i formanty z etymologii angielskiego Wikisłownika,
+  np. `słowo+-nik`), `origin` (kod języka, z którego zapożyczono),
+  `casing` i `freq` (wystąpienia w korpusach). Segmenty aglutynacyjne
+  (`m`, `śmy`) nie są słowami i nie trafiają na listę. Z tekstów brane są
+  słowa, bez adresów, wzmianek `@konto` i wyrazów z gwiazdką; ze słowników
+  hasła i formy, bez definicji i przykładów. `SUMMARY.yaml` podaje liczbę
+  słów z każdego źródła (`per_source`) i znanych tylko z niego
+  (`only_in_source`). Etapy 02–04 korzystają wyłącznie z lematów 6 źródeł
+  lematów, więc pozostałe źródła ich nie zmieniają.
+
+  BAN-PL wymaga hasła do archiwum: autorzy podają je w `data/README.md`
+  repozytorium zbioru, a czytnik bierze je z pliku
+  `data/downloads/texts/ban_pl/password.txt`. Hasło ma powstrzymywać
+  automatyczne pobieranie, zwłaszcza do trenowania modeli językowych.
+  Słowa tego zbioru nie trafiają do próbek w Git.
 - **02 — relacje słów (`data/stages/02_word_relations/`)** (`word-relations`, alias `stage02`):
   rozłączne tabele par na bazie lematów z listy słów etapu 01
   (kolumna `lemma_in`, 6 źródeł lematów), wzbogacone o frekwencje

@@ -73,7 +73,7 @@ notes:
     slang expressions, free-text definitions, usage examples, and
     sentiment labels.
   - >-
-    Not used by the pipeline yet.
+    Only stage 01 (the word list) reads it.
   - >-
     Total of 5,422 rows (4,040 distinct lowercased entries in
     `słowo slangowe`: 2,564 single-word and 1,476 multi-word) sourced from

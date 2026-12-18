@@ -68,4 +68,4 @@ notes:
     word-formation annotations. Sentences were pre-tokenized upstream and
     may contain minor spacing artifacts (e.g. `200 km / h`).
   - >-
-    Not used by the pipeline yet.
+    Only stage 01 (the word list) reads it.

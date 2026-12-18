@@ -30,7 +30,7 @@ files:
       entries: 126815
 notes:
   - >-
-    Not used by the pipeline yet. Usage example sentences are inside the
+    Only stage 01 (the word list) reads it. Usage example sentences are inside the
     entries (senses[].examples) and can later feed a texts/ source.
   - >-
     Kaikki marks this per-language file as deprecated and overwrites it
