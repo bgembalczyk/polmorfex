@@ -14,7 +14,8 @@ stats:
     mtg_sociolect_wojcik: 24596
     nkjp1m: 1215875
     obserwatorium_uw: 2901
-  total_records: 11892075
+    ojikm_korpus: 35468
+  total_records: 11927543
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -322,5 +323,27 @@ tables:
     - senses
     - tags
     - url
+    - dataset
+    - sources
+  ojikm_korpus/sample_words.tsv:
+    path: ojikm_korpus/sample_words.tsv
+    storage: git
+    rows: 0
+    bytes: 127
+    sha256: 026a285372aecc76617b4fb3d937891a9884bdc4faf50452c56d53ba6642523e
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - token_index
+    - start
+    - end
+    - accessed
+    - id
+    - source
+    - source_url
+    - unit
     - dataset
     - sources

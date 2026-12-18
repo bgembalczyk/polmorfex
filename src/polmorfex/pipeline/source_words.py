@@ -719,6 +719,7 @@ _SOURCE_READERS: dict[str, Extractor] = {
     "mtg_sociolect_wojcik": _mtg,
     "nkjp1m": _nkjp,
     "obserwatorium_uw": partial(_native_words, fields=("headword",)),
+    "ojikm_korpus": partial(_token_words, field="context", json_cells=True),
 }
 
 
