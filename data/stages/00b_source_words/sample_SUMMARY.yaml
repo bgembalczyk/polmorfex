@@ -9,7 +9,8 @@ stats:
     kaikki_enwiktionary: 3385048
     kaikki_plwiktionary: 3866596
     klauze_dog_names: 218
-  total_records: 9606758
+    korba: 924523
+  total_records: 10531281
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -206,5 +207,30 @@ tables:
     - gloss
     - type
     - affix
+    - dataset
+    - sources
+  korba/sample_words.tsv:
+    path: korba/sample_words.tsv
+    storage: git
+    rows: 44
+    bytes: 152796
+    sha256: ed2cc3c31ed2eb7203a5cc3da0d1aff0ffff8d6bec4c797fff2b5dac793e6f15
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - member
+    - morphology_id
+    - segmentation_id
+    - segmentation_row
+    - segmentation_word
+    - text_reference
+    - orth
+    - interps
+    - disamb
+    - other_fields
+    - segmentation_record
     - dataset
     - sources

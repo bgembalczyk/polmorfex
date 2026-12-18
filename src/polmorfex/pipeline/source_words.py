@@ -714,6 +714,7 @@ _SOURCE_READERS: dict[str, Extractor] = {
     "kaikki_enwiktionary": _kaikki,
     "kaikki_plwiktionary": _kaikki,
     "klauze_dog_names": partial(_native_words, fields=("derivative", "gloss")),
+    "korba": _korba,
 }
 
 
