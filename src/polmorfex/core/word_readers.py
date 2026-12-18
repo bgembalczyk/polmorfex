@@ -62,6 +62,7 @@ _UPOS = {
 }
 _COMMON_NAME = "nazwa_pospolita"
 _WFN_MEMBER = "polish-wfn-0.5/polish-wfn.tsv"
+_WFN_PARENT = 4  # column of the node a word derives from
 
 
 def _tab(lines: Iterable[str]) -> Iterator[Entry]:
@@ -145,10 +146,21 @@ def _korba(path: Path, members: tuple[str, ...]) -> Iterator[Entry]:
 
 def _wfn(path: Path) -> Iterator[Entry]:
     with zipfile.ZipFile(path) as archive, archive.open(_WFN_MEMBER) as raw:
-        for line in io.TextIOWrapper(raw, encoding="utf-8"):
-            parts = line.rstrip("\r\n").split("\t")
-            if len(parts) > 1:
-                yield Entry(parts[1])
+        rows = [
+            line.rstrip("\r\n").split("\t")
+            for line in io.TextIOWrapper(raw, encoding="utf-8")
+        ]
+    # A row names its parent by the node number of the first column.
+    words = {row[0]: row[1] for row in rows if len(row) > 1}
+    for row in rows:
+        if len(row) > 1:
+            parent = (
+                words.get(row[_WFN_PARENT], "")
+                if len(row) > _WFN_PARENT
+                else ""
+            )
+            links = ((row[1], parent, "derivation"),) if parent else ()
+            yield Entry(row[1], links=links)
 
 
 def _vulgarisms(paths: tuple[Path, ...]) -> Iterator[Entry]:

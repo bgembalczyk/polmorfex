@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from polmorfex.core.word_readers import _OTHER_SOURCES, Entry
+from polmorfex.core.word_readers import _OTHER_SOURCES, Entry, _wfn
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -164,6 +164,20 @@ def test_english_kaikki_links_derivatives_and_variants(
             ),
         ),
         Entry("kotka"),
+    ]
+
+
+def test_wfn_links_a_word_to_its_parent(tmp_path: Path) -> None:
+    """The fifth column names the node a word derives from."""
+    path = tmp_path / "wfn.zip"
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr(
+            "polish-wfn-0.5/polish-wfn.tsv",
+            "1\tsłowo\tsłowo\t\t\n2\tsłownik\tsłownik\t\t1\n",
+        )
+    assert list(_wfn(path)) == [
+        Entry("słowo"),
+        Entry("słownik", links=(("słownik", "słowo", "derivation"),)),
     ]
 
 

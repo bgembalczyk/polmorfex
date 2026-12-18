@@ -35,6 +35,7 @@ RELATION_COLUMNS = ("word", "other", "relation", "sources")
 RELATION_SOURCES = frozenset(
     {
         "morphynet",
+        "polish_wfn",
         "sgjp",
         "polimorf",
         "nkjp1m",

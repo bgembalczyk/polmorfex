@@ -1,10 +1,10 @@
 stage: 02_word_relations
 stats:
   words: 5639536
-  words_with_relation: 5572415
+  words_with_relation: 5585834
   per_relation:
     antonym: 17186
-    derivation: 99896
+    derivation: 253951
     family: 300627
     hypernym: 28660
     inflection: 5483325
@@ -18,6 +18,7 @@ stats:
     morphynet: 58004
     nkjp1m: 96861
     polimorf: 5233758
+    polish_wfn: 189106
     sgjp: 4838969
     unisegments_metamorphosis: 129
 tables:
