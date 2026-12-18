@@ -21,7 +21,8 @@ stats:
     polish_wfn: 262887
     polish_youth_slang_classification: 96065
     psychatog_mtg_slang: 7610
-  total_records: 21098038
+    sgjp: 7458563
+  total_records: 28556601
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -476,5 +477,24 @@ tables:
     - token_index
     - start
     - end
+    - dataset
+    - sources
+  sgjp/sample_words.tsv:
+    path: sgjp/sample_words.tsv
+    storage: git
+    rows: 1193
+    bytes: 144679
+    sha256: cd6b1e9c117faaccf9b8b28dcfc0a97b6685c6702c099e74f89a568c1c21d020
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - form
+    - lemma
+    - tag
+    - name_category
+    - qualifier
     - dataset
     - sources

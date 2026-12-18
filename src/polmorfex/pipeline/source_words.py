@@ -726,6 +726,7 @@ _SOURCE_READERS: dict[str, Extractor] = {
     "polish_wfn": _wfn,
     "polish_youth_slang_classification": _youth,
     "psychatog_mtg_slang": _psych,
+    "sgjp": partial(_native_words, fields=("form",)),
 }
 
 

@@ -1,0 +1,1194 @@
+word	source_file	source_table	source_row	source_field	form	lemma	tag	name_category	qualifier	dataset	sources
+Achacym	sgjp-20261115.tab.gz	records	1010	form	Achacym	Achacy	subst:sg:loc:m1	imię		sgjp	sgjp
+Anhaltach	sgjp-20261115.tab.gz	records	9143	form	Anhaltach	Anhalt:Sm1	subst:pl:loc:m1	nazwisko		sgjp	sgjp
+Apoloniuszami	sgjp-20261115.tab.gz	records	11953	form	Apoloniuszami	Apoloniusz	subst:pl:inst:m1	imię		sgjp	sgjp
+Baboszewu	sgjp-20261115.tab.gz	records	17459	form	Baboszewu	Baboszewo	subst:sg:dat:n:ncol	nazwa_geograficzna		sgjp	sgjp
+Bagieński	sgjp-20261115.tab.gz	records	19649	form	Bagieński	Bagieński	subst:sg:voc:m1	nazwisko		sgjp	sgjp
+Bagieńsku	sgjp-20261115.tab.gz	records	19668	form	Bagieńsku	Bagieńsko	subst:sg:loc:n:ncol	nazwa_geograficzna		sgjp	sgjp
+Baradziejem	sgjp-20261115.tab.gz	records	24693	form	Baradziejem	Baradziej:Sm1	subst:sg:inst:m1	nazwisko		sgjp	sgjp
+Baumertowi	sgjp-20261115.tab.gz	records	31891	form	Baumertowi	Baumert:Sm1	subst:sg:dat:m1	nazwisko		sgjp	sgjp
+Bawarka	sgjp-20261115.tab.gz	records	32011	form	Bawarka	Bawarka	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+Bałda	sgjp-20261115.tab.gz	records	33208	form	Bałda	Bałda:Sm1	subst:sg:nom:m1	nazwisko		sgjp	sgjp
+Braniewskim	sgjp-20261115.tab.gz	records	71139	form	Braniewskim	Braniewska	subst:pl:dat:f	nazwisko		sgjp	sgjp
+Brodalo	sgjp-20261115.tab.gz	records	73420	form	Brodalo	Brodala:Sm1	subst:sg:voc:m1	nazwisko		sgjp	sgjp
+Broszczaka	sgjp-20261115.tab.gz	records	75483	form	Broszczaka	Broszczak:Sm1	subst:sg:gen.acc:m1	nazwisko		sgjp	sgjp
+Bujnarowskimi	sgjp-20261115.tab.gz	records	86597	form	Bujnarowskimi	Bujnarowski	subst:pl:inst:m1	nazwisko		sgjp	sgjp
+Bździkotach	sgjp-20261115.tab.gz	records	100676	form	Bździkotach	Bździkot:Sm1	subst:pl:loc:m1	nazwisko		sgjp	sgjp
+Centkowską	sgjp-20261115.tab.gz	records	104770	form	Centkowską	Centkowska	subst:sg:inst:f	nazwisko		sgjp	sgjp
+Charkiewiczem	sgjp-20261115.tab.gz	records	107960	form	Charkiewiczem	Charkiewicz:Sm1	subst:sg:inst:m1	nazwisko		sgjp	sgjp
+Chojn	sgjp-20261115.tab.gz	records	114880	form	Chojn	Chojno	subst:pl:gen:n:ncol	nazwa_geograficzna		sgjp	sgjp
+Chrzanami	sgjp-20261115.tab.gz	records	119933	form	Chrzanami	Chrzan:Sm1	subst:pl:inst:m1	nazwisko		sgjp	sgjp
+Ciotuchy	sgjp-20261115.tab.gz	records	132358	form	Ciotuchy	Ciotucha:Sf	subst:pl:nom.acc.voc:f	nazwisko		sgjp	sgjp
+Cyburą	sgjp-20261115.tab.gz	records	137434	form	Cyburą	Cybura:Sm1	subst:sg:inst:m1	nazwisko		sgjp	sgjp
+Cyzmanowie	sgjp-20261115.tab.gz	records	140247	form	Cyzmanowie	Cyzman:Sm1	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
+Czenczkowie	sgjp-20261115.tab.gz	records	145275	form	Czenczkowie	Czenczek:Sm1	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
+Czernymi	sgjp-20261115.tab.gz	records	147042	form	Czernymi	Czerny:Sm1	subst:pl:inst:m1	nazwisko		sgjp	sgjp
+Dacjauszowi	sgjp-20261115.tab.gz	records	153189	form	Dacjauszowi	Dacjausz	subst:sg:dat:m1	imię		sgjp	sgjp
+Daniewicze	sgjp-20261115.tab.gz	records	155840	form	Daniewicze	Daniewicz:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+Dawidowiznom	sgjp-20261115.tab.gz	records	158191	form	Dawidowiznom	Dawidowizna	subst:pl:dat:f	nazwa_geograficzna		sgjp	sgjp
+Dedki	sgjp-20261115.tab.gz	records	159035	form	Dedki	Dedek:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+Defratyko	sgjp-20261115.tab.gz	records	159144	form	Defratyko	Defratyka:Sf	subst:sg:voc:f	nazwisko		sgjp	sgjp
+Derdów	sgjp-20261115.tab.gz	records	161976	form	Derdów	Derda:Sm1	subst:pl:gen.acc:m1	nazwisko		sgjp	sgjp
+Derze	sgjp-20261115.tab.gz	records	163062	form	Derze	Derra:Sm1	subst:sg:dat.loc:m1	nazwisko		sgjp	sgjp
+Długach	sgjp-20261115.tab.gz	records	202540	form	Długach	Długa:Sf~i	subst:pl:loc:f	nazwisko		sgjp	sgjp
+Frejny	sgjp-20261115.tab.gz	records	226013	form	Frejny	Frejno:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+Fryszkiewicz	sgjp-20261115.tab.gz	records	227842	form	Fryszkiewicz	Fryszkiewicz:Sf	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f	nazwisko		sgjp	sgjp
+Frącku	sgjp-20261115.tab.gz	records	228231	form	Frącku	Frącek:Sm1	subst:sg:loc:m1	nazwisko		sgjp	sgjp
+Gawlikiem	sgjp-20261115.tab.gz	records	241388	form	Gawlikiem	Gawlik:Sm1	subst:sg:inst:m1	nazwisko		sgjp	sgjp
+Gałgańska	sgjp-20261115.tab.gz	records	243007	form	Gałgańska	Gałgańska	subst:sg:voc:f	nazwisko		sgjp	sgjp
+Gałęzkimi	sgjp-20261115.tab.gz	records	243719	form	Gałęzkimi	Gałęzka:Sf~ej	subst:pl:inst:f	nazwisko		sgjp	sgjp
+Gierbę	sgjp-20261115.tab.gz	records	248386	form	Gierbę	Gierba:Sm1	subst:sg:acc:m1	nazwisko		sgjp	sgjp
+Gierszewskich	sgjp-20261115.tab.gz	records	249253	form	Gierszewskich	Gierszewski	subst:pl:loc:m1	nazwisko		sgjp	sgjp
+Glejzer	sgjp-20261115.tab.gz	records	252537	form	Glejzer	Glejzer:Sf	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f	nazwisko		sgjp	sgjp
+Gleźnowach	sgjp-20261115.tab.gz	records	252713	form	Gleźnowach	Gleźnowo	subst:pl:loc:n:ncol	nazwa_geograficzna		sgjp	sgjp
+Golubkami	sgjp-20261115.tab.gz	records	260299	form	Golubkami	Golubki	subst:pl:inst:n:pt	nazwa_geograficzna		sgjp	sgjp
+Goryszewu	sgjp-20261115.tab.gz	records	262914	form	Goryszewu	Goryszewo	subst:sg:dat:n:ncol	nazwa_geograficzna		sgjp	sgjp
+Grzywną	sgjp-20261115.tab.gz	records	286247	form	Grzywną	Grzywna:Sf~wn	subst:sg:inst:f	nazwisko		sgjp	sgjp
+Gładyszowie	sgjp-20261115.tab.gz	records	298429	form	Gładyszowie	Gładyszów	subst:sg:voc:m3	nazwa_geograficzna		sgjp	sgjp
+Głuszynach	sgjp-20261115.tab.gz	records	300434	form	Głuszynach	Głuszyn	subst:pl:loc:m3	nazwa_geograficzna		sgjp	sgjp
+Halą	sgjp-20261115.tab.gz	records	304213	form	Halą	Hala:Sf~o	subst:sg:inst:f	nazwisko		sgjp	sgjp
+Halinowskich	sgjp-20261115.tab.gz	records	304847	form	Halinowskich	Halinowski	subst:pl:loc:m1	nazwisko		sgjp	sgjp
+Hermaszom	sgjp-20261115.tab.gz	records	314356	form	Hermaszom	Hermasz:Sm1	subst:pl:dat:m1	nazwisko		sgjp	sgjp
+Jańce	sgjp-20261115.tab.gz	records	340421	form	Jańce	Janiec:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+Jurcami	sgjp-20261115.tab.gz	records	360532	form	Jurcami	Jurzec:Sm1	subst:pl:inst:m1	nazwisko		sgjp	sgjp
+Jędrzakami	sgjp-20261115.tab.gz	records	364078	form	Jędrzakami	Jędrzak:Sm1	subst:pl:inst:m1	nazwisko		sgjp	sgjp
+Kakietach	sgjp-20261115.tab.gz	records	369123	form	Kakietach	Kakiet:Sm1	subst:pl:loc:m1	nazwisko		sgjp	sgjp
+Kaleciakach	sgjp-20261115.tab.gz	records	369597	form	Kaleciakach	Kaleciak:Sm1	subst:pl:loc:m1	nazwisko		sgjp	sgjp
+Kalliną	sgjp-20261115.tab.gz	records	371220	form	Kalliną	Kallina	subst:sg:inst:f	imię		sgjp	sgjp
+Kierpniach	sgjp-20261115.tab.gz	records	393386	form	Kierpniach	Kierpień	subst:pl:loc:m3	nazwa_geograficzna		sgjp	sgjp
+Klonowic	sgjp-20261115.tab.gz	records	405934	form	Klonowic	Klonowice	subst:pl:gen:n:pt	nazwa_geograficzna		sgjp	sgjp
+Kmiotki	sgjp-20261115.tab.gz	records	408145	form	Kmiotki	Kmiotek:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+Kobce	sgjp-20261115.tab.gz	records	410134	form	Kobce	Kobiec:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+Kopaczyska	sgjp-20261115.tab.gz	records	423986	form	Kopaczyska	Kopaczyska	subst:pl:nom.acc.voc:n:pt	nazwa_geograficzna		sgjp	sgjp
+Korbalowie	sgjp-20261115.tab.gz	records	426709	form	Korbalowie	Korbal:Sm1	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
+Kordalskich	sgjp-20261115.tab.gz	records	427492	form	Kordalskich	Kordalska	subst:pl:loc:f	nazwisko		sgjp	sgjp
+Kostrza	sgjp-20261115.tab.gz	records	435420	form	Kostrza	Kostrze	subst:pl:nom.acc.voc:n:ncol	nazwa_geograficzna		sgjp	sgjp
+Kotiuszko	sgjp-20261115.tab.gz	records	438037	form	Kotiuszko	Kotiuszko:Sm1	subst:sg:nom:m1	nazwisko		sgjp	sgjp
+Kowalina	sgjp-20261115.tab.gz	records	440125	form	Kowalina	Kowalin	subst:sg:gen:m3	nazwa_geograficzna		sgjp	sgjp
+Kozłach	sgjp-20261115.tab.gz	records	442939	form	Kozłach	Kozioł:Sm1	subst:pl:loc:m1	nazwisko		sgjp	sgjp
+Kroszki	sgjp-20261115.tab.gz	records	454972	form	Kroszki	Kroszka:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+Kręski	sgjp-20261115.tab.gz	records	465878	form	Kręski	Kręsk	subst:pl:nom.acc.voc:m3	nazwa_geograficzna		sgjp	sgjp
+Kulisom	sgjp-20261115.tab.gz	records	476028	form	Kulisom	Kulisa:Sf	subst:pl:dat:f	nazwisko		sgjp	sgjp
+Kuniewicz	sgjp-20261115.tab.gz	records	477675	form	Kuniewicz	Kuniewicz:Sf	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f	nazwisko		sgjp	sgjp
+Laszczyńskich	sgjp-20261115.tab.gz	records	498344	form	Laszczyńskich	Laszczyńska	subst:pl:gen:f	nazwisko		sgjp	sgjp
+Legawcowie	sgjp-20261115.tab.gz	records	501422	form	Legawcowie	Legawiec:Sm1	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
+Lektarskim	sgjp-20261115.tab.gz	records	502543	form	Lektarskim	Lektarski	subst:sg:inst:m1	nazwisko		sgjp	sgjp
+Lenkowskich	sgjp-20261115.tab.gz	records	504378	form	Lenkowskich	Lenkowska	subst:pl:gen:f	nazwisko		sgjp	sgjp
+Leszkiemi	sgjp-20261115.tab.gz	records	506596	form	Leszkiemi	Leszkiemie	subst:pl:gen:n:pt	nazwa_geograficzna		sgjp	sgjp
+Lewnę	sgjp-20261115.tab.gz	records	507812	form	Lewnę	Lewna:Sm1	subst:sg:acc:m1	nazwisko		sgjp	sgjp
+Lisajowie	sgjp-20261115.tab.gz	records	514104	form	Lisajowie	Lisaj:Sm1	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
+Liznów	sgjp-20261115.tab.gz	records	516574	form	Liznów	Liznowo	subst:pl:gen:n:ncol	nazwa_geograficzna		sgjp	sgjp
+Lubojańskich	sgjp-20261115.tab.gz	records	520897	form	Lubojańskich	Lubojańska	subst:pl:loc:f	nazwisko		sgjp	sgjp
+Ludzicku	sgjp-20261115.tab.gz	records	523277	form	Ludzicku	Ludzicko	subst:sg:dat:n:ncol	człon_nazwy_geograficznej		sgjp	sgjp
+Marlęgę	sgjp-20261115.tab.gz	records	544941	form	Marlęgę	Marlęga:Sm1	subst:sg:acc:m1	nazwisko		sgjp	sgjp
+Maroszczyki	sgjp-20261115.tab.gz	records	545251	form	Maroszczyki	Maroszczyk:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+Migusów	sgjp-20261115.tab.gz	records	568804	form	Migusów	Migus:Sm1	subst:pl:gen.acc:m1	nazwisko		sgjp	sgjp
+Minnesota	sgjp-20261115.tab.gz	records	573584	form	Minnesota	Minnesota	subst:sg:nom:f	nazwa_geograficzna		sgjp	sgjp
+Miodówkach	sgjp-20261115.tab.gz	records	573984	form	Miodówkach	Miodówko	subst:pl:loc:n:ncol	nazwa_geograficzna		sgjp	sgjp
+Mięcierzynowi	sgjp-20261115.tab.gz	records	578213	form	Mięcierzynowi	Mięcierzyn	subst:sg:dat:m3	nazwa_geograficzna		sgjp	sgjp
+Mucharze	sgjp-20261115.tab.gz	records	593199	form	Mucharze	Mucharz	subst:pl:nom.acc.voc:m3	nazwa_geograficzna		sgjp	sgjp
+Nanysowi	sgjp-20261115.tab.gz	records	608022	form	Nanysowi	Nanys:Sm1	subst:sg:dat:m1	nazwisko		sgjp	sgjp
+Naworol	sgjp-20261115.tab.gz	records	611062	form	Naworol	Naworol:Sm1	subst:sg:nom:m1	nazwisko		sgjp	sgjp
+Niedoradzami	sgjp-20261115.tab.gz	records	615143	form	Niedoradzami	Niedoradz	subst:pl:inst:m3	nazwa_geograficzna		sgjp	sgjp
+Nimfie	sgjp-20261115.tab.gz	records	621908	form	Nimfie	Nimfa	subst:sg:dat.loc:f	imię		sgjp	sgjp
+Noszczyku	sgjp-20261115.tab.gz	records	624880	form	Noszczyku	Noszczyk:Sm1	subst:sg:loc:m1	nazwisko		sgjp	sgjp
+Ochrymiukach	sgjp-20261115.tab.gz	records	631925	form	Ochrymiukach	Ochrymiuk:Sm1	subst:pl:loc:m1	nazwisko		sgjp	sgjp
+Ogrockich	sgjp-20261115.tab.gz	records	634750	form	Ogrockich	Ogrocka	subst:pl:loc:f	nazwisko		sgjp	sgjp
+Olbrychowskiego	sgjp-20261115.tab.gz	records	638342	form	Olbrychowskiego	Olbrychowski	subst:sg:gen.acc:m1	nazwisko		sgjp	sgjp
+Omielany	sgjp-20261115.tab.gz	records	642527	form	Omielany	Omielan:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+Opakom	sgjp-20261115.tab.gz	records	643265	form	Opakom	Opaka	subst:pl:dat:f	nazwa_geograficzna		sgjp	sgjp
+Orpiszewkami	sgjp-20261115.tab.gz	records	647303	form	Orpiszewkami	Orpiszewek	subst:pl:inst:m3	nazwa_geograficzna		sgjp	sgjp
+Ostałowskim	sgjp-20261115.tab.gz	records	651664	form	Ostałowskim	Ostałowski	subst:pl:dat:m1	nazwisko		sgjp	sgjp
+Osówniak	sgjp-20261115.tab.gz	records	653789	form	Osówniak	Osówniak:Sm1	subst:sg:nom:m1	nazwisko		sgjp	sgjp
+Papierniach	sgjp-20261115.tab.gz	records	666267	form	Papierniach	Papiernia	subst:pl:loc:f	nazwa_geograficzna		sgjp	sgjp
+Pateroku	sgjp-20261115.tab.gz	records	672966	form	Pateroku	Paterok:Sm1	subst:sg:voc:m1	nazwisko		sgjp	sgjp
+Pawlikiewiczowie	sgjp-20261115.tab.gz	records	675195	form	Pawlikiewiczowie	Pawlikiewicz:Sm1	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
+Paździory	sgjp-20261115.tab.gz	records	678127	form	Paździory	Paździora:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+Pentateuchu	sgjp-20261115.tab.gz	records	680075	form	Pentateuchu	Pentateuch	subst:sg:voc:m3	tytuł		sgjp	sgjp
+Piaściński	sgjp-20261115.tab.gz	records	684626	form	Piaściński	Piaściński	subst:sg:nom:m1	nazwisko		sgjp	sgjp
+Piełowie	sgjp-20261115.tab.gz	records	691878	form	Piełowie	Pieła:Sm1	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
+Pigżą	sgjp-20261115.tab.gz	records	692542	form	Pigżą	Pigża	subst:sg:inst:f	nazwa_geograficzna		sgjp	sgjp
+Pijanko	sgjp-20261115.tab.gz	records	692609	form	Pijanko	Pijanka:Sm1	subst:sg:voc:m1	nazwisko		sgjp	sgjp
+Podozieranach	sgjp-20261115.tab.gz	records	708013	form	Podozieranach	Podozierany	subst:pl:loc:n:pt	nazwa_geograficzna		sgjp	sgjp
+Podwysokimi	sgjp-20261115.tab.gz	records	709466	form	Podwysokimi	Podwysokie	subst:pl:inst:n:ncol	nazwa_geograficzna		sgjp	sgjp
+Porwit	sgjp-20261115.tab.gz	records	719072	form	Porwit	Porwit:Sf	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f	nazwisko		sgjp	sgjp
+Prywatach	sgjp-20261115.tab.gz	records	731389	form	Prywatach	Prywata:Sf	subst:pl:loc:f	nazwisko		sgjp	sgjp
+Pręcikowskiego	sgjp-20261115.tab.gz	records	739754	form	Pręcikowskiego	Pręcikowski	subst:sg:gen.acc:m1	nazwisko		sgjp	sgjp
+Psutowie	sgjp-20261115.tab.gz	records	740603	form	Psutowie	Psuty:Sm1	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
+Pudlarzu	sgjp-20261115.tab.gz	records	742440	form	Pudlarzu	Pudlarz:Sm1	subst:sg:voc:m1	nazwisko		sgjp	sgjp
+Pytlasińskim	sgjp-20261115.tab.gz	records	748323	form	Pytlasińskim	Pytlasiński	subst:pl:dat:m1	nazwisko		sgjp	sgjp
+Pągowskimi	sgjp-20261115.tab.gz	records	749734	form	Pągowskimi	Pągowska	subst:pl:inst:f	nazwisko		sgjp	sgjp
+Radzieszyny	sgjp-20261115.tab.gz	records	759961	form	Radzieszyny	Radzieszyn	subst:pl:nom.acc.voc:m3	nazwa_geograficzna		sgjp	sgjp
+Rakoszynowi	sgjp-20261115.tab.gz	records	762559	form	Rakoszynowi	Rakoszyn	subst:sg:dat:m3	nazwa_geograficzna		sgjp	sgjp
+Rasiewiczach	sgjp-20261115.tab.gz	records	764279	form	Rasiewiczach	Rasiewicz:Sm1	subst:pl:loc:m1	nazwisko		sgjp	sgjp
+Regietowami	sgjp-20261115.tab.gz	records	767920	form	Regietowami	Regietów	subst:pl:inst:m3	nazwa_geograficzna		sgjp	sgjp
+Reszce	sgjp-20261115.tab.gz	records	771440	form	Reszce	Reszka:Sm1	subst:sg:dat.loc:m1	nazwisko		sgjp	sgjp
+Rozen	sgjp-20261115.tab.gz	records	782298	form	Rozen	Rozen:Sf	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f	nazwisko		sgjp	sgjp
+Rutowie	sgjp-20261115.tab.gz	records	789447	form	Rutowie	Rut:Sm1	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
+Rzeszy	sgjp-20261115.tab.gz	records	797328	form	Rzeszy	Rzesza	subst:sg:gen:f	człon_nazwy_własnej		sgjp	sgjp
+Rąbiniom	sgjp-20261115.tab.gz	records	800655	form	Rąbiniom	Rąbiń	subst:pl:dat:m3	nazwa_geograficzna		sgjp	sgjp
+Safernom	sgjp-20261115.tab.gz	records	804809	form	Safernom	Saferna:Sf	subst:pl:dat:f	nazwisko		sgjp	sgjp
+Samciku	sgjp-20261115.tab.gz	records	807537	form	Samciku	Samcik:Sm1	subst:sg:voc:m1	nazwisko		sgjp	sgjp
+Siereckiej	sgjp-20261115.tab.gz	records	825285	form	Siereckiej	Sierecka	subst:sg:dat.loc:f	nazwisko		sgjp	sgjp
+Siostrzytowy	sgjp-20261115.tab.gz	records	828502	form	Siostrzytowy	Siostrzytów	subst:pl:nom.acc.voc:m3	nazwa_geograficzna		sgjp	sgjp
+Skomorucha	sgjp-20261115.tab.gz	records	834513	form	Skomorucha	Skomorucha:Sm1	subst:sg:nom:m1	nazwisko		sgjp	sgjp
+Sobisek	sgjp-20261115.tab.gz	records	848551	form	Sobisek	Sobiska	subst:pl:gen:f	nazwa_geograficzna		sgjp	sgjp
+Sobolicom	sgjp-20261115.tab.gz	records	849035	form	Sobolicom	Sobolice	subst:pl:dat:n:pt	nazwa_geograficzna		sgjp	sgjp
+Soliwodzką	sgjp-20261115.tab.gz	records	851948	form	Soliwodzką	Soliwodzka	subst:sg:acc:f	nazwisko		sgjp	sgjp
+Sorbianie	sgjp-20261115.tab.gz	records	853206	form	Sorbianie	Sorbian:Sm1	subst:sg:voc:m1	nazwisko		sgjp	sgjp
+Stachułach	sgjp-20261115.tab.gz	records	860001	form	Stachułach	Stachuła:Sf	subst:pl:loc:f	nazwisko		sgjp	sgjp
+Staiszowie	sgjp-20261115.tab.gz	records	860406	form	Staiszowie	Staisz:Sm1	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
+Stańkę	sgjp-20261115.tab.gz	records	866713	form	Stańkę	Stańko:Sm1	subst:sg:acc:m1	nazwisko		sgjp	sgjp
+Stobieniecka	sgjp-20261115.tab.gz	records	870120	form	Stobieniecka	Stobieniecka	subst:sg:voc:f	nazwisko		sgjp	sgjp
+Strameckich	sgjp-20261115.tab.gz	records	873458	form	Strameckich	Stramecka	subst:pl:loc:f	nazwisko		sgjp	sgjp
+Strzebińczyki	sgjp-20261115.tab.gz	records	877098	form	Strzebińczyki	Strzebińczyk:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+Strześniewskich	sgjp-20261115.tab.gz	records	878119	form	Strześniewskich	Strześniewska	subst:pl:gen:f	nazwisko		sgjp	sgjp
+Stubami	sgjp-20261115.tab.gz	records	879604	form	Stubami	Stuba:Sm1	subst:pl:inst:m1	nazwisko		sgjp	sgjp
+Studziany	sgjp-20261115.tab.gz	records	880009	form	Studziany	Studzian	subst:pl:nom.acc.voc:m3	nazwa_geograficzna		sgjp	sgjp
+Sykusowie	sgjp-20261115.tab.gz	records	892672	form	Sykusowie	Sykus:Sm1	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
+Szafirska	sgjp-20261115.tab.gz	records	895862	form	Szafirska	Szafirska	subst:sg:nom:f	nazwisko		sgjp	sgjp
+Szałamowami	sgjp-20261115.tab.gz	records	900164	form	Szałamowami	Szałamow	subst:pl:inst:m1	nazwisko		sgjp	sgjp
+Szenderę	sgjp-20261115.tab.gz	records	906529	form	Szenderę	Szendera:Sm1	subst:sg:acc:m1	nazwisko		sgjp	sgjp
+Sztaby	sgjp-20261115.tab.gz	records	915862	form	Sztaby	Sztaba:Sf	subst:sg:gen:f	nazwisko		sgjp	sgjp
+Szumańskich	sgjp-20261115.tab.gz	records	919600	form	Szumańskich	Szumański	subst:pl:loc:m1	nazwisko		sgjp	sgjp
+Słomnickich	sgjp-20261115.tab.gz	records	932429	form	Słomnickich	Słomnicki	subst:pl:loc:m1	nazwisko		sgjp	sgjp
+Słysiowi	sgjp-20261115.tab.gz	records	934444	form	Słysiowi	Słyś:Sm1	subst:sg:dat:m1	nazwisko		sgjp	sgjp
+Tarachach	sgjp-20261115.tab.gz	records	937832	form	Tarachach	Taracha:Sm1	subst:pl:loc:m1	nazwisko		sgjp	sgjp
+Trystule	sgjp-20261115.tab.gz	records	956397	form	Trystule	Trystuła:Sm1	subst:sg:dat.loc:m1	nazwisko		sgjp	sgjp
+Twardowską	sgjp-20261115.tab.gz	records	965057	form	Twardowską	Twardowska	subst:sg:acc:f	nazwisko		sgjp	sgjp
+Tyszuki	sgjp-20261115.tab.gz	records	969255	form	Tyszuki	Tyszuk:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+Uścieńcowi	sgjp-20261115.tab.gz	records	977634	form	Uścieńcowi	Uścieniec	subst:sg:dat:m3	nazwa_geograficzna		sgjp	sgjp
+Wacuniami	sgjp-20261115.tab.gz	records	979617	form	Wacuniami	Wacunio	subst:pl:inst:m1	imię		sgjp	sgjp
+Walusiu	sgjp-20261115.tab.gz	records	984178	form	Walusiu	Waluś:Sm1	subst:sg:voc:m1	imię|nazwisko		sgjp	sgjp
+Wardzyny	sgjp-20261115.tab.gz	records	986700	form	Wardzyny	Wardzyn	subst:pl:nom.acc.voc:m3	nazwa_geograficzna		sgjp	sgjp
+Waśkowów	sgjp-20261115.tab.gz	records	993367	form	Waśkowów	Waśków:Sm1	subst:pl:gen.acc:m1	nazwisko		sgjp	sgjp
+Weihsy	sgjp-20261115.tab.gz	records	994365	form	Weihsy	Weihs:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+Weremczuku	sgjp-20261115.tab.gz	records	996298	form	Weremczuku	Weremczuk:Sm1	subst:sg:loc:m1	nazwisko		sgjp	sgjp
+Werkowo	sgjp-20261115.tab.gz	records	996686	form	Werkowo	Werkowo	subst:sg:nom.acc.voc:n:ncol	nazwa_geograficzna		sgjp	sgjp
+Werteleckie	sgjp-20261115.tab.gz	records	997243	form	Werteleckie	Wertelecka	subst:pl:nom.acc.voc:f	nazwisko		sgjp	sgjp
+Weseckim	sgjp-20261115.tab.gz	records	997485	form	Weseckim	Wesecki	subst:sg:loc:m1	nazwisko		sgjp	sgjp
+Wesóła	sgjp-20261115.tab.gz	records	997876	form	Wesóła	Wesół:Sm1	subst:sg:gen.acc:m1	nazwisko		sgjp	sgjp
+Wierzbnikami	sgjp-20261115.tab.gz	records	1005025	form	Wierzbnikami	Wierzbnik	subst:pl:inst:m3	nazwa_geograficzna		sgjp	sgjp
+Witkiewiczach	sgjp-20261115.tab.gz	records	1013594	form	Witkiewiczach	Witkiewicz:Sm1	subst:pl:loc:m1	nazwisko		sgjp	sgjp
+Wiślanom	sgjp-20261115.tab.gz	records	1016015	form	Wiślanom	Wiślanin	subst:pl:dat:m1	nazwa_pospolita		sgjp	sgjp
+Wołynkiewicze	sgjp-20261115.tab.gz	records	1026503	form	Wołynkiewicze	Wołynkiewicz:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+Wylezinkami	sgjp-20261115.tab.gz	records	1033019	form	Wylezinkami	Wylezinek	subst:pl:inst:m3	nazwa_geograficzna		sgjp	sgjp
+Zahorska	sgjp-20261115.tab.gz	records	1047935	form	Zahorska	Zahorska	subst:sg:nom:f	nazwisko		sgjp	sgjp
+Zaranki	sgjp-20261115.tab.gz	records	1052908	form	Zaranki	Zaranek:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+Zasińskim	sgjp-20261115.tab.gz	records	1054570	form	Zasińskim	Zasiński	subst:sg:loc:m1	nazwisko		sgjp	sgjp
+Zawartka	sgjp-20261115.tab.gz	records	1056023	form	Zawartka	Zawartka:Sm1	subst:sg:nom:m1	nazwisko		sgjp	sgjp
+Ziutkami	sgjp-20261115.tab.gz	records	1069771	form	Ziutkami	Ziutek	subst:pl:inst:m1	imię		sgjp	sgjp
+Ziąbscy	sgjp-20261115.tab.gz	records	1070025	form	Ziąbscy	Ziąbski	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
+Ząbiku	sgjp-20261115.tab.gz	records	1076404	form	Ząbiku	Ząbik:Sm1	subst:sg:loc:m1	nazwisko		sgjp	sgjp
+Złomańczuków	sgjp-20261115.tab.gz	records	1076920	form	Złomańczuków	Złomańczuk:Sm1	subst:pl:gen.acc:m1	nazwisko		sgjp	sgjp
+absorbował	sgjp-20261115.tab.gz	records	1080971	form	absorbował	absorbować	praet:sg:m1.m2.m3:imperf			sgjp	sgjp
+adiutantowań	sgjp-20261115.tab.gz	records	1085560	form	adiutantowań	adiutantować	ger:pl:gen:n:imperf:aff			sgjp	sgjp
+algorytmizowałyście	sgjp-20261115.tab.gz	records	1108490	form	algorytmizowałyście	algorytmizować	praet:pl:m2.m3.f.n:sec:imperf			sgjp	sgjp
+amalgamowałam	sgjp-20261115.tab.gz	records	1114514	form	amalgamowałam	amalgamować	praet:sg:f:pri:imperf			sgjp	sgjp
+amorejsko	sgjp-20261115.tab.gz	records	1119829	form	amorejsko	amorejsko	adv:pos			sgjp	sgjp
+analogiczne	sgjp-20261115.tab.gz	records	1122787	form	analogiczne	analogiczny	adj:sg:nom.voc:n:pos			sgjp	sgjp
+andyniści	sgjp-20261115.tab.gz	records	1125487	form	andyniści	andynista	subst:pl:nom.voc:m1	nazwa_pospolita		sgjp	sgjp
+annopolanach	sgjp-20261115.tab.gz	records	1131376	form	annopolanach	annopolanin	subst:pl:loc:m1	nazwa_pospolita		sgjp	sgjp
+asparaginowościach	sgjp-20261115.tab.gz	records	1162891	form	asparaginowościach	asparaginowość	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+aspiranturą	sgjp-20261115.tab.gz	records	1163292	form	aspiranturą	aspirantura	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
+nieatentujące	sgjp-20261115.tab.gz	records	1167431	form	nieatentujące	atentować	pact:sg:nom.acc.voc:n:imperf:neg		daw.	sgjp	sgjp
+audytową	sgjp-20261115.tab.gz	records	1170341	form	audytową	audytowy	adj:sg:inst:f:pos			sgjp	sgjp
+bajcowanym	sgjp-20261115.tab.gz	records	1186293	form	bajcowanym	bajcować	ppas:pl:dat:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
+bajglom	sgjp-20261115.tab.gz	records	1187313	form	bajglom	bajgiel	subst:pl:dat:m3	nazwa_pospolita		sgjp	sgjp
+balonem	sgjp-20261115.tab.gz	records	1192505	form	balonem	balon	subst:sg:inst:m3	nazwa_pospolita		sgjp	sgjp
+barytona	sgjp-20261115.tab.gz	records	1202773	form	barytona	baryton:Sm1	subst:sg:gen.acc:m1	nazwa_pospolita		sgjp	sgjp
+batogować	sgjp-20261115.tab.gz	records	1205233	form	batogować	batogować	inf:imperf		daw.	sgjp	sgjp
+bawełna	sgjp-20261115.tab.gz	records	1206112	form	bawełna	bawełna	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+bejcowane	sgjp-20261115.tab.gz	records	1213586	form	bejcowane	bejcować	ppas:sg:nom.acc.voc:n:imperf:aff			sgjp	sgjp
+niebeletryzowany	sgjp-20261115.tab.gz	records	1215057	form	niebeletryzowany	beletryzować	ppas:sg:acc:m3:imperf:neg			sgjp	sgjp
+bezdzietnego	sgjp-20261115.tab.gz	records	1223579	form	bezdzietnego	bezdzietny	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+bezechową	sgjp-20261115.tab.gz	records	1223713	form	bezechową	bezechowy	adj:sg:inst:f:pos			sgjp	sgjp
+bezmocnych	sgjp-20261115.tab.gz	records	1227250	form	bezmocnych	bezmocny	adj:pl:loc:m1.m2.m3.f.n:pos		przest.	sgjp	sgjp
+bezpieczność	sgjp-20261115.tab.gz	records	1229548	form	bezpieczność	bezpieczność	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+najbezsilniejszego	sgjp-20261115.tab.gz	records	1233549	form	najbezsilniejszego	bezsilny	adj:sg:gen:m1.m2.m3.n:sup			sgjp	sgjp
+beztreściwością	sgjp-20261115.tab.gz	records	1235158	form	beztreściwością	beztreściwość	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
+bibliotekarskość	sgjp-20261115.tab.gz	records	1243471	form	bibliotekarskość	bibliotekarskość	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+biosterowałobym	sgjp-20261115.tab.gz	records	1256014	form	biosterowałobym	biosterować	cond:sg:n:pri:imperf			sgjp	sgjp
+blachowkrętowych	sgjp-20261115.tab.gz	records	1261408	form	blachowkrętowych	blachowkrętowy	adj:pl:loc:m1.m2.m3.f.n:pos			sgjp	sgjp
+blokadowe	sgjp-20261115.tab.gz	records	1267578	form	blokadowe	blokadowy	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
+bocheńskością	sgjp-20261115.tab.gz	records	1270642	form	bocheńskością	bocheńskość	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
+bojarzynek	sgjp-20261115.tab.gz	records	1274429	form	bojarzynek	bojarzynek	subst:sg:nom:m1	nazwa_pospolita		sgjp	sgjp
+borem	sgjp-20261115.tab.gz	records	1279338	form	borem	bor	subst:sg:inst:m3	nazwa_pospolita		sgjp	sgjp
+brachykefalicznego	sgjp-20261115.tab.gz	records	1284219	form	brachykefalicznego	brachykefaliczny	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+brama	sgjp-20261115.tab.gz	records	1285572	form	brama	brama	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+brygach	sgjp-20261115.tab.gz	records	1297536	form	brygach	bryg	subst:pl:loc:m3	nazwa_pospolita	żegl.	sgjp	sgjp
+buchalterzy	sgjp-20261115.tab.gz	records	1305739	form	buchalterzy	buchalter	subst:pl:nom.voc:m1	nazwa_pospolita	przest.	sgjp	sgjp
+burtówki	sgjp-20261115.tab.gz	records	1317594	form	burtówki	burtówka	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
+butwieję	sgjp-20261115.tab.gz	records	1320274	form	butwieję	butwieć	fin:sg:pri:imperf			sgjp	sgjp
+będkowianek	sgjp-20261115.tab.gz	records	1327705	form	będkowianek	będkowianka	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
+błonnikowej	sgjp-20261115.tab.gz	records	1330335	form	błonnikowej	błonnikowy	adj:sg:dat:f:pos			sgjp	sgjp
+całotonowość	sgjp-20261115.tab.gz	records	1336603	form	całotonowość	całotonowość	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+ceremoniarską	sgjp-20261115.tab.gz	records	1345624	form	ceremoniarską	ceremoniarski	adj:sg:acc:f:pos			sgjp	sgjp
+chamieje	sgjp-20261115.tab.gz	records	1349434	form	chamieje	chamieć	fin:sg:ter:imperf		pot.	sgjp	sgjp
+chichrałaś	sgjp-20261115.tab.gz	records	1357810	form	chichrałaś	chichrać	praet:sg:f:sec:imperf			sgjp	sgjp
+niechorowaniem	sgjp-20261115.tab.gz	records	1369175	form	niechorowaniem	chorować	ger:sg:inst:n:imperf:neg			sgjp	sgjp
+chromosferyczny	sgjp-20261115.tab.gz	records	1372607	form	chromosferyczny	chromosferyczny	adj:sg:acc:m3:pos			sgjp	sgjp
+chryzolitowości	sgjp-20261115.tab.gz	records	1376615	form	chryzolitowości	chryzolitowość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+chudszym	sgjp-20261115.tab.gz	records	1379714	form	chudszym	chudy:A	adj:pl:dat:m1.m2.m3.f.n:com			sgjp	sgjp
+chwościków	sgjp-20261115.tab.gz	records	1382589	form	chwościków	chwościk	subst:pl:gen:m3	nazwa_pospolita		sgjp	sgjp
+chybającego	sgjp-20261115.tab.gz	records	1383210	form	chybającego	chybać	pact:sg:gen:m1.m2.m3.n:imperf:aff		gwar.	sgjp	sgjp
+ciepielowianina	sgjp-20261115.tab.gz	records	1397993	form	ciepielowianina	ciepielowianin	subst:sg:gen.acc:m1	nazwa_pospolita		sgjp	sgjp
+ciepławością	sgjp-20261115.tab.gz	records	1398771	form	ciepławością	ciepławość	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
+cierpiałam	sgjp-20261115.tab.gz	records	1400072	form	cierpiałam	cierpieć	praet:sg:f:pri:imperf			sgjp	sgjp
+ciocinego	sgjp-20261115.tab.gz	records	1401794	form	ciocinego	ciociny	adj:sg:gen:m1.m2.m3.n:pos			sgjp	sgjp
+cykała	sgjp-20261115.tab.gz	records	1419335	form	cykała	cykać	praet:sg:f:imperf			sgjp	sgjp
+czarta	sgjp-20261115.tab.gz	records	1431720	form	czarta	czart	subst:sg:gen.acc:m2	nazwa_pospolita		sgjp	sgjp
+czerkieską	sgjp-20261115.tab.gz	records	1436658	form	czerkieską	czerkieska	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
+czołobitni	sgjp-20261115.tab.gz	records	1443412	form	czołobitni	czołobitny	adj:pl:nom.voc:m1:pos			sgjp	sgjp
+darniujący	sgjp-20261115.tab.gz	records	1460422	form	darniujący	darniować	pact:pl:nom.voc:m1:imperf:aff			sgjp	sgjp
+darniowe	sgjp-20261115.tab.gz	records	1460486	form	darniowe	darniowy	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+dealerskich	sgjp-20261115.tab.gz	records	1463331	form	dealerskich	dealerski	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
+deble	sgjp-20261115.tab.gz	records	1463680	form	deble	debel	subst:pl:nom.acc.voc:m3	nazwa_pospolita		sgjp	sgjp
+defenestracjami	sgjp-20261115.tab.gz	records	1467590	form	defenestracjami	defenestracja	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
+niedeflegmującego	sgjp-20261115.tab.gz	records	1469303	form	niedeflegmującego	deflegmować	pact:sg:gen:m1.m2.m3.n:imperf:neg		rzad.	sgjp	sgjp
+dekompresyjnymi	sgjp-20261115.tab.gz	records	1475637	form	dekompresyjnymi	dekompresyjny	adj:pl:inst:m1.m2.m3.f.n:pos			sgjp	sgjp
+deliktyczność	sgjp-20261115.tab.gz	records	1479689	form	deliktyczność	deliktyczność	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+denarek	sgjp-20261115.tab.gz	records	1485279	form	denarek	denarek:Sm3	subst:sg:nom.acc:m3	nazwa_pospolita		sgjp	sgjp
+depresja	sgjp-20261115.tab.gz	records	1490501	form	depresja	depresja	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+dezaktualizowanej	sgjp-20261115.tab.gz	records	1500567	form	dezaktualizowanej	dezaktualizować	ppas:sg:gen.dat.loc:f:imperf:aff			sgjp	sgjp
+dnieprzańskość	sgjp-20261115.tab.gz	records	1510486	form	dnieprzańskość	dnieprzańskość	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+niedobraniu	sgjp-20261115.tab.gz	records	1513605	form	niedobraniu	dobrać	ger:sg:dat.loc:n:perf:neg			sgjp	sgjp
+dobrzelińskość	sgjp-20261115.tab.gz	records	1515107	form	dobrzelińskość	dobrzelińskość	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+dobrzmiewać	sgjp-20261115.tab.gz	records	1515286	form	dobrzmiewać	dobrzmiewać	inf:imperf			sgjp	sgjp
+dokonały	sgjp-20261115.tab.gz	records	1535153	form	dokonały	dokonać	praet:pl:m2.m3.f.n:ter:perf			sgjp	sgjp
+dokładne	sgjp-20261115.tab.gz	records	1541699	form	dokładne	dokładny	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
+niedonkiszotująca	sgjp-20261115.tab.gz	records	1556106	form	niedonkiszotująca	donkiszotować	pact:sg:nom.voc:f:imperf:neg		przest.	sgjp	sgjp
+niedoredagowań	sgjp-20261115.tab.gz	records	1571260	form	niedoredagowań	doredagować	ger:pl:gen:n:perf:neg			sgjp	sgjp
+niedosalająca	sgjp-20261115.tab.gz	records	1575924	form	niedosalająca	dosalać	pact:sg:nom.voc:f:imperf:neg			sgjp	sgjp
+dostawiłbyś	sgjp-20261115.tab.gz	records	1582058	form	dostawiłbyś	dostawić	cond:sg:m1.m2.m3:sec:perf			sgjp	sgjp
+dotańcowujecie	sgjp-20261115.tab.gz	records	1590930	form	dotańcowujecie	dotańcowywać	fin:pl:sec:imperf			sgjp	sgjp
+dowartościowaniem	sgjp-20261115.tab.gz	records	1596658	form	dowartościowaniem	dowartościować	ger:sg:inst:n:perf:aff			sgjp	sgjp
+dowędziłabyś	sgjp-20261115.tab.gz	records	1600985	form	dowędziłabyś	dowędzić	cond:sg:f:sec:perf			sgjp	sgjp
+dozbroimy	sgjp-20261115.tab.gz	records	1601280	form	dozbroimy	dozbroić	fin:pl:pri:perf			sgjp	sgjp
+drapieżą	sgjp-20261115.tab.gz	records	1612933	form	drapieżą	drapież	subst:sg:inst:f	nazwa_pospolita	daw.	sgjp	sgjp
+drenarski	sgjp-20261115.tab.gz	records	1614620	form	drenarski	drenarski	adj:sg:acc:m3:pos			sgjp	sgjp
+drobnozwojności	sgjp-20261115.tab.gz	records	1618981	form	drobnozwojności	drobnozwojność	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+drylichom	sgjp-20261115.tab.gz	records	1624931	form	drylichom	drylich	subst:pl:dat:m3	nazwa_pospolita	daw.	sgjp	sgjp
+dwiński	sgjp-20261115.tab.gz	records	1636311	form	dwiński	dwiński	adj:sg:acc:m3:pos			sgjp	sgjp
+dwukwadratowym	sgjp-20261115.tab.gz	records	1641310	form	dwukwadratowym	dwukwadratowy	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
+dwupokładowej	sgjp-20261115.tab.gz	records	1643428	form	dwupokładowej	dwupokładowy	adj:sg:gen:f:pos			sgjp	sgjp
+dyscyplinowanej	sgjp-20261115.tab.gz	records	1656376	form	dyscyplinowanej	dyscyplinowany	adj:sg:dat:f:pos			sgjp	sgjp
+dyskredytowaliśmy	sgjp-20261115.tab.gz	records	1658009	form	dyskredytowaliśmy	dyskredytować	praet:pl:m1:pri:imperf			sgjp	sgjp
+niedyspalatalizującej	sgjp-20261115.tab.gz	records	1659691	form	niedyspalatalizującej	dyspalatalizować	pact:sg:gen.dat.loc:f:imperf:neg			sgjp	sgjp
+dyspanseryjni	sgjp-20261115.tab.gz	records	1659724	form	dyspanseryjni	dyspanseryjny	adj:pl:nom.voc:m1:pos			sgjp	sgjp
+dystynkcjo	sgjp-20261115.tab.gz	records	1662425	form	dystynkcjo	dystynkcja	subst:sg:voc:f	nazwa_pospolita	daw.	sgjp	sgjp
+dziegciowana	sgjp-20261115.tab.gz	records	1669522	form	dziegciowana	dziegciować	ppas:sg:nom.voc:f:imperf:aff			sgjp	sgjp
+dzierzążeńskiego	sgjp-20261115.tab.gz	records	1671554	form	dzierzążeńskiego	dzierzążeński	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+dziękująco	sgjp-20261115.tab.gz	records	1679971	form	dziękująco	dziękować	pacta			sgjp	sgjp
+dłubała	sgjp-20261115.tab.gz	records	1683570	form	dłubała	dłubać	praet:sg:f:ter:imperf			sgjp	sgjp
+długorękim	sgjp-20261115.tab.gz	records	1685170	form	długorękim	długoręki	adj:pl:dat:m1.m2.m3.f.n:pos			sgjp	sgjp
+długoszyjnym	sgjp-20261115.tab.gz	records	1685457	form	długoszyjnym	długoszyjny	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
+echoencefalografu	sgjp-20261115.tab.gz	records	1690695	form	echoencefalografu	echoencefalograf	subst:sg:gen:m3	nazwa_pospolita		sgjp	sgjp
+ejakulowaliście	sgjp-20261115.tab.gz	records	1697118	form	ejakulowaliście	ejakulować	praet:pl:m1:sec:imperf.perf			sgjp	sgjp
+eksploatatorzy	sgjp-20261115.tab.gz	records	1703116	form	eksploatatorzy	eksploatator	subst:pl:nom.voc:m1	nazwa_pospolita		sgjp	sgjp
+eksportowaniem	sgjp-20261115.tab.gz	records	1704004	form	eksportowaniem	eksportować	ger:sg:inst:n:imperf.perf:aff			sgjp	sgjp
+eksportowość	sgjp-20261115.tab.gz	records	1704125	form	eksportowość	eksportowość	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+ekstruzjach	sgjp-20261115.tab.gz	records	1707006	form	ekstruzjach	ekstruzja	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+ektotermicznego	sgjp-20261115.tab.gz	records	1707398	form	ektotermicznego	ektotermiczny	adj:sg:gen:m1.m2.m3.n:pos		zool.	sgjp	sgjp
+entów	sgjp-20261115.tab.gz	records	1720997	form	entów	ent	subst:pl:gen:m2	nazwa_pospolita		sgjp	sgjp
+epiblemo	sgjp-20261115.tab.gz	records	1722861	form	epiblemo	epiblema	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
+erratom	sgjp-20261115.tab.gz	records	1727439	form	erratom	errata:Sf	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+eschatologiczna	sgjp-20261115.tab.gz	records	1728121	form	eschatologiczna	eschatologiczny	adj:sg:nom.voc:f:pos			sgjp	sgjp
+eurowyborczym	sgjp-20261115.tab.gz	records	1736640	form	eurowyborczym	eurowyborczy	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
+fakirowość	sgjp-20261115.tab.gz	records	1743547	form	fakirowość	fakirowość	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+fastrygowałby	sgjp-20261115.tab.gz	records	1753210	form	fastrygowałby	fastrygować	cond:sg:m1.m2.m3:ter:imperf			sgjp	sgjp
+federalnościom	sgjp-20261115.tab.gz	records	1757189	form	federalnościom	federalność	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+federowaniom	sgjp-20261115.tab.gz	records	1757286	form	federowaniom	federować	ger:pl:dat:n:imperf:aff			sgjp	sgjp
+niefinlandyzowania	sgjp-20261115.tab.gz	records	1770818	form	niefinlandyzowania	finlandyzować	ger:sg:gen:n:imperf:neg			sgjp	sgjp
+nieflankowań	sgjp-20261115.tab.gz	records	1776276	form	nieflankowań	flankować	ger:pl:gen:n:imperf:neg			sgjp	sgjp
+foremnikowym	sgjp-20261115.tab.gz	records	1785385	form	foremnikowym	foremnikowy	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
+fotokomórkowości	sgjp-20261115.tab.gz	records	1791955	form	fotokomórkowości	fotokomórkowość	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
+niefrustrujących	sgjp-20261115.tab.gz	records	1800091	form	niefrustrujących	frustrować	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:neg			sgjp	sgjp
+ftizjatryczne	sgjp-20261115.tab.gz	records	1802797	form	ftizjatryczne	ftizjatryczny	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
+fuknięcie	sgjp-20261115.tab.gz	records	1803540	form	fuknięcie	fuknąć	ger:sg:nom.acc:n:perf:aff			sgjp	sgjp
+futbolowe	sgjp-20261115.tab.gz	records	1807765	form	futbolowe	futbolowy	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+gawędziarskiego	sgjp-20261115.tab.gz	records	1823785	form	gawędziarskiego	gawędziarski	adj:sg:gen:m1.m2.m3.n:pos			sgjp	sgjp
+gerundium	sgjp-20261115.tab.gz	records	1833713	form	gerundium	gerundium	subst:sg:gen:n:ncol	nazwa_pospolita	jęz.	sgjp	sgjp
+niegibnięciami	sgjp-20261115.tab.gz	records	1834941	form	niegibnięciami	gibnąć	ger:pl:inst:n:perf:neg		gwar.	sgjp	sgjp
+gimnastyka	sgjp-20261115.tab.gz	records	1837757	form	gimnastyka	gimnastyka	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+gruźliczością	sgjp-20261115.tab.gz	records	1880207	form	gruźliczością	gruźliczość	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
+gręplarniom	sgjp-20261115.tab.gz	records	1888646	form	gręplarniom	gręplarnia	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+guzdrzesz	sgjp-20261115.tab.gz	records	1892346	form	guzdrzesz	guzdrać	fin:sg:sec:imperf			sgjp	sgjp
+gąsienicze	sgjp-20261115.tab.gz	records	1899893	form	gąsienicze	gąsieniczy	adj:sg:acc:n:pos		przest.	sgjp	sgjp
+głasnęła	sgjp-20261115.tab.gz	records	1903985	form	głasnęła	głasnąć	praet:sg:f:perf		rzad.	sgjp	sgjp
+głodniejecie	sgjp-20261115.tab.gz	records	1904272	form	głodniejecie	głodnieć	fin:pl:sec:imperf		rzad.	sgjp	sgjp
+głodowe	sgjp-20261115.tab.gz	records	1904651	form	głodowe	głodowy	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
+głęboczyzna	sgjp-20261115.tab.gz	records	1909339	form	głęboczyzna	głęboczyzna	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+harcujecie	sgjp-20261115.tab.gz	records	1918016	form	harcujecie	harcować	fin:pl:sec:imperf			sgjp	sgjp
+hipsograficznego	sgjp-20261115.tab.gz	records	1940113	form	hipsograficznego	hipsograficzny	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+hongkońskościom	sgjp-20261115.tab.gz	records	1946147	form	hongkońskościom	hongkońskość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+hordach	sgjp-20261115.tab.gz	records	1947498	form	hordach	horda	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+hukałom	sgjp-20261115.tab.gz	records	1951519	form	hukałom	hukać	praet:sg:n:pri:imperf			sgjp	sgjp
+hukliwy	sgjp-20261115.tab.gz	records	1951597	form	hukliwy	hukliwy	adj:sg:acc:m3:pos		przest.	sgjp	sgjp
+humorowatą	sgjp-20261115.tab.gz	records	1953209	form	humorowatą	humorowaty	adj:sg:inst:f:pos			sgjp	sgjp
+nieideologizowania	sgjp-20261115.tab.gz	records	1961554	form	nieideologizowania	ideologizować	ger:sg:gen:n:imperf:neg			sgjp	sgjp
+inaugurowaniach	sgjp-20261115.tab.gz	records	1974283	form	inaugurowaniach	inaugurować	ger:pl:loc:n:imperf.perf:aff			sgjp	sgjp
+inscenizowane	sgjp-20261115.tab.gz	records	1985251	form	inscenizowane	inscenizować	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff			sgjp	sgjp
+interakcjonizmom	sgjp-20261115.tab.gz	records	1991388	form	interakcjonizmom	interakcjonizm	subst:pl:dat:m3	nazwa_pospolita		sgjp	sgjp
+niejadowiącym	sgjp-20261115.tab.gz	records	2010130	form	niejadowiącym	jadowić	pact:pl:dat:m1.m2.m3.f.n:imperf:neg		daw.	sgjp	sgjp
+jadłodajni	sgjp-20261115.tab.gz	records	2010250	form	jadłodajni	jadłodajnia	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
+jajobójczości	sgjp-20261115.tab.gz	records	2011582	form	jajobójczości	jajobójczość	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
+jarmarczyliście	sgjp-20261115.tab.gz	records	2014942	form	jarmarczyliście	jarmarczyć	praet:pl:m1:sec:imperf		daw.	sgjp	sgjp
+jegierowski	sgjp-20261115.tab.gz	records	2033517	form	jegierowski	jegierowski	adj:sg:acc:m3:pos			sgjp	sgjp
+jerozolimkami	sgjp-20261115.tab.gz	records	2035549	form	jerozolimkami	jerozolimka	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
+niejuhasząca	sgjp-20261115.tab.gz	records	2043064	form	niejuhasząca	juhasić	pact:sg:nom.voc:f:imperf:neg			sgjp	sgjp
+kabanosami	sgjp-20261115.tab.gz	records	2048935	form	kabanosami	kabanos	subst:pl:inst:m3	nazwa_pospolita		sgjp	sgjp
+kamedułki	sgjp-20261115.tab.gz	records	2061226	form	kamedułki	kamedułka	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
+kamfina	sgjp-20261115.tab.gz	records	2062430	form	kamfina	kamfina	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+kantabryjskości	sgjp-20261115.tab.gz	records	2069076	form	kantabryjskości	kantabryjskość	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
+karcicielem	sgjp-20261115.tab.gz	records	2081065	form	karcicielem	karciciel	subst:sg:inst:m1	nazwa_pospolita	przest.	sgjp	sgjp
+niekarosujący	sgjp-20261115.tab.gz	records	2086891	form	niekarosujący	karosować	pact:pl:nom.voc:m1:imperf:neg			sgjp	sgjp
+każcie	sgjp-20261115.tab.gz	records	2103065	form	każcie	kazać	impt:pl:sec:imperf.perf			sgjp	sgjp
+kierowalną	sgjp-20261115.tab.gz	records	2111138	form	kierowalną	kierowalny	adj:sg:acc:f:pos			sgjp	sgjp
+kilkostopniowego	sgjp-20261115.tab.gz	records	2115009	form	kilkostopniowego	kilkostopniowy	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+kinetostatyki	sgjp-20261115.tab.gz	records	2118495	form	kinetostatyki	kinetostatyka	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+kiryśniku	sgjp-20261115.tab.gz	records	2120059	form	kiryśniku	kiryśnik	subst:sg:loc:m1	nazwa_pospolita	daw.	sgjp	sgjp
+nieklupiącej	sgjp-20261115.tab.gz	records	2135976	form	nieklupiącej	klupać	pact:sg:gen.dat.loc:f:imperf:neg		gwar.	sgjp	sgjp
+knowaczowi	sgjp-20261115.tab.gz	records	2140594	form	knowaczowi	knowacz	subst:sg:dat:m1	nazwa_pospolita		sgjp	sgjp
+koksowalibyśmy	sgjp-20261115.tab.gz	records	2150392	form	koksowalibyśmy	koksować	cond:pl:m1:pri:imperf			sgjp	sgjp
+komatycznych	sgjp-20261115.tab.gz	records	2159596	form	komatycznych	komatyczny	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
+koncelebrowaniu	sgjp-20261115.tab.gz	records	2171019	form	koncelebrowaniu	koncelebrować	ger:sg:dat.loc:n:imperf:aff			sgjp	sgjp
+koncentratywny	sgjp-20261115.tab.gz	records	2171232	form	koncentratywny	koncentratywny	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
+niekontraktowanych	sgjp-20261115.tab.gz	records	2189397	form	niekontraktowanych	kontraktować	ppas:pl:acc:m1:imperf:neg			sgjp	sgjp
+kontuzjowanym	sgjp-20261115.tab.gz	records	2192614	form	kontuzjowanym	kontuzjować	ppas:pl:dat:m1.m2.m3.f.n:imperf.perf:aff			sgjp	sgjp
+kopertowałbyś	sgjp-20261115.tab.gz	records	2197929	form	kopertowałbyś	kopertować	cond:sg:m1.m2.m3:sec:imperf			sgjp	sgjp
+kopniakiem	sgjp-20261115.tab.gz	records	2198981	form	kopniakiem	kopniak	subst:sg:inst:m2	nazwa_pospolita		sgjp	sgjp
+korygowałyście	sgjp-20261115.tab.gz	records	2208104	form	korygowałyście	korygować	praet:pl:m2.m3.f.n:sec:imperf			sgjp	sgjp
+korytniczance	sgjp-20261115.tab.gz	records	2208528	form	korytniczance	korytniczanka	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
+niekrawędziującej	sgjp-20261115.tab.gz	records	2233454	form	niekrawędziującej	krawędziować	pact:sg:gen.dat.loc:f:imperf:neg			sgjp	sgjp
+krucierzy	sgjp-20261115.tab.gz	records	2245363	form	krucierzy	krucierz:Sm2	subst:pl:gen:m2	nazwa_pospolita		sgjp	sgjp
+królewiczównom	sgjp-20261115.tab.gz	records	2260464	form	królewiczównom	królewiczówna	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+kuchenni	sgjp-20261115.tab.gz	records	2270537	form	kuchenni	kuchenny:S	subst:pl:nom.voc:m1	nazwa_pospolita	przest.	sgjp	sgjp
+kuglowałabym	sgjp-20261115.tab.gz	records	2272483	form	kuglowałabym	kuglować	cond:sg:f:pri:imperf		daw.	sgjp	sgjp
+niekurdybanizującego	sgjp-20261115.tab.gz	records	2284256	form	niekurdybanizującego	kurdybanizować	pact:sg:acc:m1.m2:imperf:neg			sgjp	sgjp
+kusztykacie	sgjp-20261115.tab.gz	records	2288676	form	kusztykacie	kusztykać	fin:pl:sec:imperf		reg.	sgjp	sgjp
+kwiateczkach	sgjp-20261115.tab.gz	records	2296754	form	kwiateczkach	kwiateczek	subst:pl:loc:m2	nazwa_pospolita	pot.	sgjp	sgjp
+niekwiecona	sgjp-20261115.tab.gz	records	2297467	form	niekwiecona	kwiecić	ppas:sg:nom.voc:f:imperf:neg			sgjp	sgjp
+kwilczanin	sgjp-20261115.tab.gz	records	2297926	form	kwilczanin	kwilczanin	subst:sg:nom:m1	nazwa_pospolita		sgjp	sgjp
+kycaniom	sgjp-20261115.tab.gz	records	2299725	form	kycaniom	kycać	ger:pl:dat:n:imperf:aff		rzad.	sgjp	sgjp
+nielakierowani	sgjp-20261115.tab.gz	records	2310695	form	nielakierowani	lakierować	ppas:pl:nom.voc:m1:imperf:neg			sgjp	sgjp
+lakierowość	sgjp-20261115.tab.gz	records	2310749	form	lakierowość	lakierowość	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+lazerunkowość	sgjp-20261115.tab.gz	records	2321005	form	lazerunkowość	lazerunkowość	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+legawościami	sgjp-20261115.tab.gz	records	2323259	form	legawościami	legawość	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
+lekkostopowa	sgjp-20261115.tab.gz	records	2326345	form	lekkostopowa	lekkostopowy	adj:sg:nom.voc:f:pos			sgjp	sgjp
+lepowanym	sgjp-20261115.tab.gz	records	2330257	form	lepowanym	lepować	ppas:pl:dat:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
+libertarianin	sgjp-20261115.tab.gz	records	2335851	form	libertarianin	libertarianin	subst:sg:nom:m1	nazwa_pospolita		sgjp	sgjp
+leźliby	sgjp-20261115.tab.gz	records	2353350	form	leźliby	liźć	cond:pl:m1:ter:imperf		rzad.	sgjp	sgjp
+lornetowało	sgjp-20261115.tab.gz	records	2359448	form	lornetowało	lornetować	praet:sg:n:ter:imperf			sgjp	sgjp
+lubeńskie	sgjp-20261115.tab.gz	records	2361578	form	lubeńskie	lubeński	adj:sg:nom.voc:n:pos			sgjp	sgjp
+lutrzeniem	sgjp-20261115.tab.gz	records	2369829	form	lutrzeniem	lutrzyć	ger:sg:inst:n:imperf:aff		daw.	sgjp	sgjp
+magistrantko	sgjp-20261115.tab.gz	records	2377979	form	magistrantko	magistrantka	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
+majaczą	sgjp-20261115.tab.gz	records	2381612	form	majaczą	majaczyć	fin:pl:ter:imperf			sgjp	sgjp
+makroregionalne	sgjp-20261115.tab.gz	records	2386739	form	makroregionalne	makroregionalny	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
+marmurkowa	sgjp-20261115.tab.gz	records	2402867	form	marmurkowa	marmurkowy	adj:sg:nom.voc:f:pos			sgjp	sgjp
+marysińsko	sgjp-20261115.tab.gz	records	2406642	form	marysińsko	marysińsko	adv:pos			sgjp	sgjp
+mastery	sgjp-20261115.tab.gz	records	2409029	form	mastery	master	depr:pl:nom.acc.voc:m2	nazwa_pospolita		sgjp	sgjp
+małomieszczaństwo	sgjp-20261115.tab.gz	records	2417301	form	małomieszczaństwo	małomieszczaństwo	subst:sg:nom.acc.voc:n:ncol	nazwa_pospolita		sgjp	sgjp
+melancholizowałby	sgjp-20261115.tab.gz	records	2426084	form	melancholizowałby	melancholizować	cond:sg:m1.m2.m3:ter:imperf			sgjp	sgjp
+niemeliorowaniach	sgjp-20261115.tab.gz	records	2427377	form	niemeliorowaniach	meliorować	ger:pl:loc:n:imperf:neg			sgjp	sgjp
+niemetaforyzowaniem	sgjp-20261115.tab.gz	records	2433932	form	niemetaforyzowaniem	metaforyzować	ger:sg:inst:n:imperf:neg			sgjp	sgjp
+metalotechnice	sgjp-20261115.tab.gz	records	2434628	form	metalotechnice	metalotechnika	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
+metryczny	sgjp-20261115.tab.gz	records	2437270	form	metryczny	metryczny	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
+mistyfikująca	sgjp-20261115.tab.gz	records	2466426	form	mistyfikująca	mistyfikować	pact:sg:nom.voc:f:imperf:aff			sgjp	sgjp
+niemistyfikującemu	sgjp-20261115.tab.gz	records	2466475	form	niemistyfikującemu	mistyfikować	pact:sg:dat:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+mitrężącego	sgjp-20261115.tab.gz	records	2467415	form	mitrężącego	mitrężyć	pact:sg:acc:m1.m2:imperf:aff		przest.	sgjp	sgjp
+międzyzdaniowymi	sgjp-20261115.tab.gz	records	2473033	form	międzyzdaniowymi	międzyzdaniowy	adj:pl:inst:m1.m2.m3.f.n:pos			sgjp	sgjp
+mkłość	sgjp-20261115.tab.gz	records	2477027	form	mkłość	mkłość	subst:sg:acc:f	nazwa_pospolita	daw.	sgjp	sgjp
+mleczności	sgjp-20261115.tab.gz	records	2477828	form	mleczności	mleczność	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+modliborzyczaninem	sgjp-20261115.tab.gz	records	2483640	form	modliborzyczaninem	modliborzyczanin	subst:sg:inst:m1	nazwa_pospolita		sgjp	sgjp
+mokańską	sgjp-20261115.tab.gz	records	2486714	form	mokańską	mokański	adj:sg:acc:f:pos		indyw.	sgjp	sgjp
+monetarne	sgjp-20261115.tab.gz	records	2489535	form	monetarne	monetarny	adj:sg:nom.voc:n:pos			sgjp	sgjp
+montrealskiego	sgjp-20261115.tab.gz	records	2494293	form	montrealskiego	montrealski	adj:sg:gen:m1.m2.m3.n:pos			sgjp	sgjp
+niemotykowanym	sgjp-20261115.tab.gz	records	2502292	form	niemotykowanym	motykować	ppas:sg:inst.loc:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+mysłowiczanki	sgjp-20261115.tab.gz	records	2520343	form	mysłowiczanki	mysłowiczanka	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+mózgordzeniowy	sgjp-20261115.tab.gz	records	2522038	form	mózgordzeniowy	mózgordzeniowy	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
+młynowo	sgjp-20261115.tab.gz	records	2529695	form	młynowo	młynowy	adja			sgjp	sgjp
+nabarłożenia	sgjp-20261115.tab.gz	records	2531350	form	nabarłożenia	nabarłożyć	ger:pl:nom.acc:n:perf:aff			sgjp	sgjp
+nienadjadanego	sgjp-20261115.tab.gz	records	2556496	form	nienadjadanego	nadjadać	ppas:sg:gen:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+nadkruszać	sgjp-20261115.tab.gz	records	2557359	form	nadkruszać	nadkruszać	inf:imperf			sgjp	sgjp
+nadlatujecie	sgjp-20261115.tab.gz	records	2558304	form	nadlatujecie	nadlatywać	fin:pl:sec:imperf			sgjp	sgjp
+nadpaliłoś	sgjp-20261115.tab.gz	records	2563439	form	nadpaliłoś	nadpalić	praet:sg:n:sec:perf			sgjp	sgjp
+nadsztukowanych	sgjp-20261115.tab.gz	records	2573421	form	nadsztukowanych	nadsztukować	ppas:pl:acc:m1:perf:aff			sgjp	sgjp
+nadziejności	sgjp-20261115.tab.gz	records	2579473	form	nadziejności	nadziejność	subst:sg:gen:f	nazwa_pospolita	daw._dziś_rzad.	sgjp	sgjp
+nagderaniach	sgjp-20261115.tab.gz	records	2587913	form	nagderaniach	nagderać	ger:pl:loc:n:perf:aff			sgjp	sgjp
+nagniotkowych	sgjp-20261115.tab.gz	records	2589994	form	nagniotkowych	nagniotkowy	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
+nienakazywany	sgjp-20261115.tab.gz	records	2601109	form	nienakazywany	nakazywać	ppas:sg:nom.voc:m1.m2.m3:imperf:neg			sgjp	sgjp
+nakładanej	sgjp-20261115.tab.gz	records	2607517	form	nakładanej	nakładać	ppas:sg:gen.dat.loc:f:imperf:aff			sgjp	sgjp
+narowiałoby	sgjp-20261115.tab.gz	records	2646986	form	narowiałoby	narowieć	cond:sg:n:ter:imperf			sgjp	sgjp
+nasielskiego	sgjp-20261115.tab.gz	records	2654175	form	nasielskiego	nasielski	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+nienaszklone	sgjp-20261115.tab.gz	records	2667975	form	nienaszklone	naszklić	ppas:sg:nom.acc.voc:n:perf:neg			sgjp	sgjp
+nasłane	sgjp-20261115.tab.gz	records	2670452	form	nasłane	nasłać:Vp~ślę	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:aff			sgjp	sgjp
+nazwoziłom	sgjp-20261115.tab.gz	records	2699468	form	nazwoziłom	nazwozić	praet:sg:n:pri:perf			sgjp	sgjp
+nerwistą	sgjp-20261115.tab.gz	records	2712041	form	nerwistą	nerwisty	adj:sg:inst:f:pos			sgjp	sgjp
+neuronalne	sgjp-20261115.tab.gz	records	2713521	form	neuronalne	neuronalny	adj:sg:acc:n:pos			sgjp	sgjp
+nie-WAT-owskościom	sgjp-20261115.tab.gz	records	2717038	form	nie-WAT-owskościom	nie-WAT-owskość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+nieadiustatorski	sgjp-20261115.tab.gz	records	2719686	form	nieadiustatorski	nieadiustatorski	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
+niealgebraiczności	sgjp-20261115.tab.gz	records	2727699	form	niealgebraiczności	niealgebraiczność	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
+nieaorystyczności	sgjp-20261115.tab.gz	records	2741888	form	nieaorystyczności	nieaorystyczność	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+nieatrakcyjnej	sgjp-20261115.tab.gz	records	2752702	form	nieatrakcyjnej	nieatrakcyjny	adj:sg:gen:f:pos			sgjp	sgjp
+niebadziewiarskich	sgjp-20261115.tab.gz	records	2758763	form	niebadziewiarskich	niebadziewiarski	adj:pl:acc:m1:pos			sgjp	sgjp
+nieballadycznej	sgjp-20261115.tab.gz	records	2761122	form	nieballadycznej	nieballadyczny	adj:sg:loc:f:pos			sgjp	sgjp
+niebanicyjnych	sgjp-20261115.tab.gz	records	2762339	form	niebanicyjnych	niebanicyjny	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
+niebezwarunkowościom	sgjp-20261115.tab.gz	records	2783653	form	niebezwarunkowościom	niebezwarunkowość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+niebudyniowych	sgjp-20261115.tab.gz	records	2812642	form	niebudyniowych	niebudyniowy	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
+nieceramidowej	sgjp-20261115.tab.gz	records	2825802	form	nieceramidowej	nieceramidowy	adj:sg:dat:f:pos			sgjp	sgjp
+niechemigraficzny	sgjp-20261115.tab.gz	records	2829157	form	niechemigraficzny	niechemigraficzny	adj:sg:acc:m3:pos			sgjp	sgjp
+niecholowych	sgjp-20261115.tab.gz	records	2833243	form	niecholowych	niecholowy	adj:pl:acc:m1:pos			sgjp	sgjp
+niecienkowargich	sgjp-20261115.tab.gz	records	2843466	form	niecienkowargich	niecienkowargi	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
+niecieplusieńką	sgjp-20261115.tab.gz	records	2843999	form	niecieplusieńką	niecieplusieńki	adj:sg:inst:f:pos			sgjp	sgjp
+niecynowych	sgjp-20261115.tab.gz	records	2851923	form	niecynowych	niecynowy	adj:pl:acc:m1:pos			sgjp	sgjp
+niecypryjskich	sgjp-20261115.tab.gz	records	2852007	form	niecypryjskich	niecypryjski	adj:pl:loc:m1.m2.m3.f.n:pos			sgjp	sgjp
+nieczapelska	sgjp-20261115.tab.gz	records	2853992	form	nieczapelska	nieczapelski	adjp:gen			sgjp	sgjp
+nieczęstym	sgjp-20261115.tab.gz	records	2864575	form	nieczęstym	nieczęsty	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
+niedandysowatościami	sgjp-20261115.tab.gz	records	2866885	form	niedandysowatościami	niedandysowatość	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
+niedegeneracyjny	sgjp-20261115.tab.gz	records	2869864	form	niedegeneracyjny	niedegeneracyjny	adj:sg:acc:m3:pos			sgjp	sgjp
+niedenkowe	sgjp-20261115.tab.gz	records	2873140	form	niedenkowe	niedenkowy	adj:sg:nom.voc:n:pos			sgjp	sgjp
+niedepartamentowym	sgjp-20261115.tab.gz	records	2873598	form	niedepartamentowym	niedepartamentowy	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
+niedniestrzańskości	sgjp-20261115.tab.gz	records	2879546	form	niedniestrzańskości	niedniestrzańskość	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
+niedobrzelińskością	sgjp-20261115.tab.gz	records	2880712	form	niedobrzelińskością	niedobrzelińskość	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
+niedolnoreglowych	sgjp-20261115.tab.gz	records	2884365	form	niedolnoreglowych	niedolnoreglowy	adj:pl:loc:m1.m2.m3.f.n:pos			sgjp	sgjp
+niedoludkami	sgjp-20261115.tab.gz	records	2884696	form	niedoludkami	niedoludek	subst:pl:inst:m1	nazwa_pospolita	daw.	sgjp	sgjp
+niedowcipności	sgjp-20261115.tab.gz	records	2891184	form	niedowcipności	niedowcipność	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
+niedranicowej	sgjp-20261115.tab.gz	records	2893698	form	niedranicowej	niedranicowy	adj:sg:gen:f:pos			sgjp	sgjp
+niedrożdżowościami	sgjp-20261115.tab.gz	records	2896850	form	niedrożdżowościami	niedrożdżowość	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
+nieduchniccy	sgjp-20261115.tab.gz	records	2899861	form	nieduchniccy	nieduchnicki	adj:pl:nom.voc:m1:pos			sgjp	sgjp
+niedwukolejowość	sgjp-20261115.tab.gz	records	2904115	form	niedwukolejowość	niedwukolejowość	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+niedwunastotonowymi	sgjp-20261115.tab.gz	records	2905261	form	niedwunastotonowymi	niedwunastotonowy	adj:pl:inst:m1.m2.m3.f.n:pos			sgjp	sgjp
+niedziesięciominutowych	sgjp-20261115.tab.gz	records	2916555	form	niedziesięciominutowych	niedziesięciominutowy	adj:pl:loc:m1.m2.m3.f.n:pos			sgjp	sgjp
+nieegzemplarzowi	sgjp-20261115.tab.gz	records	2925346	form	nieegzemplarzowi	nieegzemplarzowy	adj:pl:nom.voc:m1:pos			sgjp	sgjp
+nieepiczności	sgjp-20261115.tab.gz	records	2935040	form	nieepiczności	nieepiczność	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
+nieeuklidesowość	sgjp-20261115.tab.gz	records	2939417	form	nieeuklidesowość	nieeuklidesowość	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+niefenowe	sgjp-20261115.tab.gz	records	2947816	form	niefenowe	niefenowy	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+niefermowości	sgjp-20261115.tab.gz	records	2948079	form	niefermowości	niefermowość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+niefotogenicznym	sgjp-20261115.tab.gz	records	2957871	form	niefotogenicznym	niefotogeniczny	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
+niegastronomiczność	sgjp-20261115.tab.gz	records	2967243	form	niegastronomiczność	niegastronomiczność	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+niegburliwością	sgjp-20261115.tab.gz	records	2968903	form	niegburliwością	niegburliwość	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
+niegdeckim	sgjp-20261115.tab.gz	records	2969121	form	niegdeckim	niegdecki	adj:pl:dat:m1.m2.m3.f.n:pos			sgjp	sgjp
+niehanojsko	sgjp-20261115.tab.gz	records	3000906	form	niehanojsko	niehanojsko	adv:pos			sgjp	sgjp
+niehigrofitowości	sgjp-20261115.tab.gz	records	3007834	form	niehigrofitowości	niehigrofitowość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+niehomeryczności	sgjp-20261115.tab.gz	records	3011774	form	niehomeryczności	niehomeryczność	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+niehrubieszowskością	sgjp-20261115.tab.gz	records	3013917	form	niehrubieszowskością	niehrubieszowskość	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
+niehuzarskości	sgjp-20261115.tab.gz	records	3015519	form	niehuzarskości	niehuzarskość	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
+nieidentyczny	sgjp-20261115.tab.gz	records	3017598	form	nieidentyczny	nieidentyczny	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
+nieiloprocentowego	sgjp-20261115.tab.gz	records	3019681	form	nieiloprocentowego	nieiloprocentowy	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+nieinchoatywni	sgjp-20261115.tab.gz	records	3022720	form	nieinchoatywni	nieinchoatywny	adj:pl:nom.voc:m1:pos			sgjp	sgjp
+niejadalniowego	sgjp-20261115.tab.gz	records	3034946	form	niejadalniowego	niejadalniowy	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+niejarosławskości	sgjp-20261115.tab.gz	records	3037501	form	niejarosławskości	niejarosławskość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+niejasnowidne	sgjp-20261115.tab.gz	records	3039457	form	niejasnowidne	niejasnowidny	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+niejazgotliwego	sgjp-20261115.tab.gz	records	3040855	form	niejazgotliwego	niejazgotliwy	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+niejednoherbowi	sgjp-20261115.tab.gz	records	3043378	form	niejednoherbowi	niejednoherbowy	adj:pl:nom.voc:m1:pos			sgjp	sgjp
+niejednozwężkowe	sgjp-20261115.tab.gz	records	3048116	form	niejednozwężkowe	niejednozwężkowy	adj:sg:nom.voc:n:pos			sgjp	sgjp
+niejednozłotowości	sgjp-20261115.tab.gz	records	3048205	form	niejednozłotowości	niejednozłotowość	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
+niejąderkowym	sgjp-20261115.tab.gz	records	3054231	form	niejąderkowym	niejąderkowy	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
+niekatowną	sgjp-20261115.tab.gz	records	3073524	form	niekatowną	niekatowny	adj:sg:inst:f:pos			sgjp	sgjp
+niekijewskości	sgjp-20261115.tab.gz	records	3078442	form	niekijewskości	niekijewskość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+niekobyle	sgjp-20261115.tab.gz	records	3088771	form	niekobyle	niekobyli	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+niekobylej	sgjp-20261115.tab.gz	records	3088776	form	niekobylej	niekobyli	adj:sg:dat:f:pos			sgjp	sgjp
+niekodrąbskości	sgjp-20261115.tab.gz	records	3089825	form	niekodrąbskości	niekodrąbskość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+niekolodionowości	sgjp-20261115.tab.gz	records	3093132	form	niekolodionowości	niekolodionowość	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
+niekoziej	sgjp-20261115.tab.gz	records	3114796	form	niekoziej	niekozi	adj:sg:loc:f:pos			sgjp	sgjp
+niekrasnopolskiemu	sgjp-20261115.tab.gz	records	3119600	form	niekrasnopolskiemu	niekrasnopolski	adj:sg:dat:m1.m2.m3.n:pos			sgjp	sgjp
+niekrotonowego	sgjp-20261115.tab.gz	records	3124213	form	niekrotonowego	niekrotonowy	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+niekrólowych	sgjp-20261115.tab.gz	records	3130884	form	niekrólowych	niekrólowy	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
+niekudłate	sgjp-20261115.tab.gz	records	3135024	form	niekudłate	niekudłaty	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
+niekunieckiego	sgjp-20261115.tab.gz	records	3137551	form	niekunieckiego	niekuniecki	adj:sg:gen:m1.m2.m3.n:pos			sgjp	sgjp
+niekursywnościach	sgjp-20261115.tab.gz	records	3139863	form	niekursywnościach	niekursywność	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+niekwoczość	sgjp-20261115.tab.gz	records	3143859	form	niekwoczość	niekwoczość	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+niekątomiercze	sgjp-20261115.tab.gz	records	3144500	form	niekątomiercze	niekątomierczy	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+niekłopotliwość	sgjp-20261115.tab.gz	records	3146099	form	niekłopotliwość	niekłopotliwość	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+nieladaczna	sgjp-20261115.tab.gz	records	3147340	form	nieladaczna	nieladaczny	adj:sg:nom.voc:f:pos			sgjp	sgjp
+nielaotański	sgjp-20261115.tab.gz	records	3149309	form	nielaotański	nielaotański	adj:sg:acc:m3:pos			sgjp	sgjp
+nielatercynowości	sgjp-20261115.tab.gz	records	3150544	form	nielatercynowości	nielatercynowość	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
+nielejowi	sgjp-20261115.tab.gz	records	3152885	form	nielejowi	nielejowy	adj:pl:nom.voc:m1:pos			sgjp	sgjp
+nieletnich	sgjp-20261115.tab.gz	records	3155825	form	nieletnich	nieletni:S	subst:pl:loc:m1	nazwa_pospolita		sgjp	sgjp
+nielimonowym	sgjp-20261115.tab.gz	records	3160049	form	nielimonowym	nielimonowy	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
+nielistewkowymi	sgjp-20261115.tab.gz	records	3161942	form	nielistewkowymi	nielistewkowy	adj:pl:inst:m1.m2.m3.f.n:pos			sgjp	sgjp
+niematrycowością	sgjp-20261115.tab.gz	records	3186018	form	niematrycowością	niematrycowość	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
+niemefistofeliczności	sgjp-20261115.tab.gz	records	3191071	form	niemefistofeliczności	niemefistofeliczność	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
+niemelatoninowe	sgjp-20261115.tab.gz	records	3191809	form	niemelatoninowe	niemelatoninowy	adj:sg:acc:n:pos			sgjp	sgjp
+niemeldunkowej	sgjp-20261115.tab.gz	records	3191847	form	niemeldunkowej	niemeldunkowy	adj:sg:dat:f:pos			sgjp	sgjp
+niemessyńskości	sgjp-20261115.tab.gz	records	3193938	form	niemessyńskości	niemessyńskość	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
+niemetrologicznościom	sgjp-20261115.tab.gz	records	3195166	form	niemetrologicznościom	niemetrologiczność	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+niemiedziorytniczościach	sgjp-20261115.tab.gz	records	3198398	form	niemiedziorytniczościach	niemiedziorytniczość	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+niemiejscowski	sgjp-20261115.tab.gz	records	3198603	form	niemiejscowski	niemiejscowski	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
+niemiękkopłetwej	sgjp-20261115.tab.gz	records	3211048	form	niemiękkopłetwej	niemiękkopłetwy	adj:sg:loc:f:pos			sgjp	sgjp
+niemoskalofilność	sgjp-20261115.tab.gz	records	3221294	form	niemoskalofilność	niemoskalofilność	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+niemudżahedińskim	sgjp-20261115.tab.gz	records	3225295	form	niemudżahedińskim	niemudżahediński	adj:pl:dat:m1.m2.m3.f.n:pos			sgjp	sgjp
+niemysłowościami	sgjp-20261115.tab.gz	records	3228682	form	niemysłowościami	niemysłowość	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
+niemyzyjskością	sgjp-20261115.tab.gz	records	3228810	form	niemyzyjskością	niemyzyjskość	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
+nienafciarskościach	sgjp-20261115.tab.gz	records	3239349	form	nienafciarskościach	nienafciarskość	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+nienasycenie	sgjp-20261115.tab.gz	records	3247887	form	nienasycenie	nienasycenie:D	adv:pos			sgjp	sgjp
+nienęcących	sgjp-20261115.tab.gz	records	3268093	form	nienęcących	nienęcący	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
+nieobróbkowych	sgjp-20261115.tab.gz	records	3274126	form	nieobróbkowych	nieobróbkowy	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
+nieodporowości	sgjp-20261115.tab.gz	records	3283589	form	nieodporowości	nieodporowość	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
+nieograniczone	sgjp-20261115.tab.gz	records	3290618	form	nieograniczone	nieograniczony	adj:sg:acc:n:pos			sgjp	sgjp
+nieogólnonarodowości	sgjp-20261115.tab.gz	records	3291402	form	nieogólnonarodowości	nieogólnonarodowość	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
+nieosedniałe	sgjp-20261115.tab.gz	records	3308991	form	nieosedniałe	nieosedniały	adj:sg:acc:n:pos			sgjp	sgjp
+nieosiewności	sgjp-20261115.tab.gz	records	3309885	form	nieosiewności	nieosiewność	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
+nieotulinowych	sgjp-20261115.tab.gz	records	3316045	form	nieotulinowych	nieotulinowy	adj:pl:acc:m1:pos			sgjp	sgjp
+niepalmowościom	sgjp-20261115.tab.gz	records	3325040	form	niepalmowościom	niepalmowość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+niepodżyłym	sgjp-20261115.tab.gz	records	3376676	form	niepodżyłym	niepodżyły	adj:pl:dat:m1.m2.m3.f.n:pos			sgjp	sgjp
+niepolicyjnego	sgjp-20261115.tab.gz	records	3383578	form	niepolicyjnego	niepolicyjny	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+nieportretową	sgjp-20261115.tab.gz	records	3395571	form	nieportretową	nieportretowy	adj:sg:inst:f:pos			sgjp	sgjp
+niepospólnościach	sgjp-20261115.tab.gz	records	3398378	form	niepospólnościach	niepospólność	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+niepostrzałowym	sgjp-20261115.tab.gz	records	3399274	form	niepostrzałowym	niepostrzałowy	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
+nieprecedensowości	sgjp-20261115.tab.gz	records	3418373	form	nieprecedensowości	nieprecedensowość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+nieprotobułgarska	sgjp-20261115.tab.gz	records	3427650	form	nieprotobułgarska	nieprotobułgarski	adj:sg:nom.voc:f:pos			sgjp	sgjp
+nieprzeciwczołgowy	sgjp-20261115.tab.gz	records	3432574	form	nieprzeciwczołgowy	nieprzeciwczołgowy	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
+nieprzeciwołowiowe	sgjp-20261115.tab.gz	records	3434374	form	nieprzeciwołowiowe	nieprzeciwołowiowy	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
+nieprzeciwprądowi	sgjp-20261115.tab.gz	records	3434758	form	nieprzeciwprądowi	nieprzeciwprądowy	adj:pl:nom.voc:m1:pos			sgjp	sgjp
+nieprzeciwstawną	sgjp-20261115.tab.gz	records	3435385	form	nieprzeciwstawną	nieprzeciwstawny	adj:sg:inst:f:pos			sgjp	sgjp
+nieprzeciągniętym	sgjp-20261115.tab.gz	records	3436476	form	nieprzeciągniętym	nieprzeciągnięty	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
+nieprzeciągłej	sgjp-20261115.tab.gz	records	3436500	form	nieprzeciągłej	nieprzeciągły	adj:sg:dat:f:pos			sgjp	sgjp
+nieprzedklasowej	sgjp-20261115.tab.gz	records	3438540	form	nieprzedklasowej	nieprzedklasowy	adj:sg:loc:f:pos			sgjp	sgjp
+nieprzedsprzedażnych	sgjp-20261115.tab.gz	records	3441306	form	nieprzedsprzedażnych	nieprzedsprzedażny	adj:pl:acc:m1:pos			sgjp	sgjp
+nieprzyportowej	sgjp-20261115.tab.gz	records	3462712	form	nieprzyportowej	nieprzyportowy	adj:sg:gen:f:pos			sgjp	sgjp
+niepsychochirurgicznościom	sgjp-20261115.tab.gz	records	3470970	form	niepsychochirurgicznościom	niepsychochirurgiczność	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+niepułapkowe	sgjp-20261115.tab.gz	records	3476057	form	niepułapkowe	niepułapkowy	adj:sg:nom.voc:n:pos			sgjp	sgjp
+niepółdzikie	sgjp-20261115.tab.gz	records	3478425	form	niepółdzikie	niepółdziki	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+niepółgrubym	sgjp-20261115.tab.gz	records	3478996	form	niepółgrubym	niepółgruby	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
+niepółkolonialnego	sgjp-20261115.tab.gz	records	3479739	form	niepółkolonialnego	niepółkolonialny	adj:sg:gen:m1.m2.m3.n:pos			sgjp	sgjp
+nieraptusowych	sgjp-20261115.tab.gz	records	3496981	form	nieraptusowych	nieraptusowy	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
+nieropska	sgjp-20261115.tab.gz	records	3513265	form	nieropska	nieropski	adj:sg:nom.voc:f:pos			sgjp	sgjp
+nierotmistrzowska	sgjp-20261115.tab.gz	records	3514129	form	nierotmistrzowska	nierotmistrzowski	adj:sg:nom.voc:f:pos			sgjp	sgjp
+nierzeźnych	sgjp-20261115.tab.gz	records	3536938	form	nierzeźnych	nierzeźny	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
+nierównoleżnikowej	sgjp-20261115.tab.gz	records	3539036	form	nierównoleżnikowej	nierównoleżnikowy	adj:sg:dat:f:pos			sgjp	sgjp
+niesadulska	sgjp-20261115.tab.gz	records	3544803	form	niesadulska	niesadulski	adjp:gen			sgjp	sgjp
+niesamoczepne	sgjp-20261115.tab.gz	records	3547198	form	niesamoczepne	niesamoczepny	adj:sg:nom.voc:n:pos			sgjp	sgjp
+niesamodziałowe	sgjp-20261115.tab.gz	records	3547345	form	niesamodziałowe	niesamodziałowy	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+nieschrypniętościom	sgjp-20261115.tab.gz	records	3553828	form	nieschrypniętościom	nieschrypniętość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+niesferowość	sgjp-20261115.tab.gz	records	3560034	form	niesferowość	niesferowość	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+niesiadowej	sgjp-20261115.tab.gz	records	3560584	form	niesiadowej	niesiadowy	adj:sg:dat:f:pos			sgjp	sgjp
+niesimentalerskich	sgjp-20261115.tab.gz	records	3565153	form	niesimentalerskich	niesimentalerski	adj:pl:loc:m1.m2.m3.f.n:pos			sgjp	sgjp
+niesokowy	sgjp-20261115.tab.gz	records	3581628	form	niesokowy	niesokowy	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
+niespitościami	sgjp-20261115.tab.gz	records	3587854	form	niespitościami	niespitość	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
+niesprawiedliwymi	sgjp-20261115.tab.gz	records	3591040	form	niesprawiedliwymi	niesprawiedliwy	adj:pl:inst:m1.m2.m3.f.n:pos			sgjp	sgjp
+niestelmaską	sgjp-20261115.tab.gz	records	3601709	form	niestelmaską	niestelmaski	adj:sg:acc:f:pos			sgjp	sgjp
+niestrzyżowską	sgjp-20261115.tab.gz	records	3609335	form	niestrzyżowską	niestrzyżowski	adj:sg:inst:f:pos			sgjp	sgjp
+niesuchawemu	sgjp-20261115.tab.gz	records	3614548	form	niesuchawemu	niesuchawy	adj:sg:dat:m1.m2.m3.n:pos			sgjp	sgjp
+niesumniennych	sgjp-20261115.tab.gz	records	3616843	form	niesumniennych	niesumnienny	adj:pl:loc:m1.m2.m3.f.n:pos			sgjp	sgjp
+niesuraskich	sgjp-20261115.tab.gz	records	3618057	form	niesuraskich	niesuraski	adj:pl:acc:m1:pos			sgjp	sgjp
+niesyngaleski	sgjp-20261115.tab.gz	records	3623378	form	niesyngaleski	niesyngaleski	adj:sg:acc:m3:pos			sgjp	sgjp
+nieszagrynowemu	sgjp-20261115.tab.gz	records	3625887	form	nieszagrynowemu	nieszagrynowy	adj:sg:dat:m1.m2.m3.n:pos			sgjp	sgjp
+nieszczenność	sgjp-20261115.tab.gz	records	3629970	form	nieszczenność	nieszczenność	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+nieszelągowościom	sgjp-20261115.tab.gz	records	3632802	form	nieszelągowościom	nieszelągowość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+niesześcioramienność	sgjp-20261115.tab.gz	records	3635123	form	niesześcioramienność	niesześcioramienność	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+nieszorowości	sgjp-20261115.tab.gz	records	3638748	form	nieszorowości	nieszorowość	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
+nieszydłowatości	sgjp-20261115.tab.gz	records	3644778	form	nieszydłowatości	nieszydłowatość	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
+niesłomnickimi	sgjp-20261115.tab.gz	records	3649511	form	niesłomnickimi	niesłomnicki	adj:pl:inst:m1.m2.m3.f.n:pos			sgjp	sgjp
+niesłupkowatość	sgjp-20261115.tab.gz	records	3651139	form	niesłupkowatość	niesłupkowatość	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+nietaftowości	sgjp-20261115.tab.gz	records	3652980	form	nietaftowości	nietaftowość	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
+nieteksaskość	sgjp-20261115.tab.gz	records	3659567	form	nieteksaskość	nieteksaskość	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+nietransformatorowy	sgjp-20261115.tab.gz	records	3670063	form	nietransformatorowy	nietransformatorowy	adj:sg:acc:m3:pos			sgjp	sgjp
+nietrudnołamliwe	sgjp-20261115.tab.gz	records	3674509	form	nietrudnołamliwe	nietrudnołamliwy	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+nietrzyzgłoskowej	sgjp-20261115.tab.gz	records	3680533	form	nietrzyzgłoskowej	nietrzyzgłoskowy	adj:sg:loc:f:pos			sgjp	sgjp
+nietwierdzących	sgjp-20261115.tab.gz	records	3687401	form	nietwierdzących	nietwierdzący	adj:pl:loc:m1.m2.m3.f.n:pos			sgjp	sgjp
+nietybetańskości	sgjp-20261115.tab.gz	records	3687756	form	nietybetańskości	nietybetańskość	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
+nieuspołecznionych	sgjp-20261115.tab.gz	records	3705374	form	nieuspołecznionych	nieuspołeczniony	adj:pl:acc:m1:pos			sgjp	sgjp
+niewarcholskiej	sgjp-20261115.tab.gz	records	3713294	form	niewarcholskiej	niewarcholski	adj:sg:gen:f:pos			sgjp	sgjp
+niewdzięczników	sgjp-20261115.tab.gz	records	3718316	form	niewdzięczników	niewdzięcznik	subst:pl:gen.acc:m1	nazwa_pospolita		sgjp	sgjp
+nieweredycznością	sgjp-20261115.tab.gz	records	3719970	form	nieweredycznością	nieweredyczność	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
+niewidomi	sgjp-20261115.tab.gz	records	3724402	form	niewidomi	niewidomy:A	adj:pl:nom.voc:m1:pos			sgjp	sgjp
+niewieloboczną	sgjp-20261115.tab.gz	records	3728576	form	niewieloboczną	niewieloboczny	adj:sg:inst:f:pos			sgjp	sgjp
+niewigierskości	sgjp-20261115.tab.gz	records	3736774	form	niewigierskości	niewigierskość	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
+niewojaszóweckiej	sgjp-20261115.tab.gz	records	3745766	form	niewojaszóweckiej	niewojaszówecki	adj:sg:dat:f:pos			sgjp	sgjp
+niewróżbnością	sgjp-20261115.tab.gz	records	3753512	form	niewróżbnością	niewróżbność	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
+niewujowscy	sgjp-20261115.tab.gz	records	3759725	form	niewujowscy	niewujowski	adj:pl:nom.voc:m1:pos			sgjp	sgjp
+niewynalazczym	sgjp-20261115.tab.gz	records	3768253	form	niewynalazczym	niewynalazczy	adj:pl:dat:m1.m2.m3.f.n:pos			sgjp	sgjp
+niewyobrażeniowym	sgjp-20261115.tab.gz	records	3768725	form	niewyobrażeniowym	niewyobrażeniowy	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
+niewypłowiałemu	sgjp-20261115.tab.gz	records	3770424	form	niewypłowiałemu	niewypłowiały	adj:sg:dat:m1.m2.m3.n:pos			sgjp	sgjp
+niewyspana	sgjp-20261115.tab.gz	records	3773965	form	niewyspana	niewyspany	adj:sg:nom.voc:f:pos			sgjp	sgjp
+niewątrobowemu	sgjp-20261115.tab.gz	records	3781131	form	niewątrobowemu	niewątrobowy	adj:sg:dat:m1.m2.m3.n:pos			sgjp	sgjp
+niezadanej	sgjp-20261115.tab.gz	records	3789009	form	niezadanej	niezadany	adj:sg:dat:f:pos			sgjp	sgjp
+niezalubnego	sgjp-20261115.tab.gz	records	3795979	form	niezalubnego	niezalubny	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+niezamgloność	sgjp-20261115.tab.gz	records	3796641	form	niezamgloność	niezamgloność	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+niezapominalskości	sgjp-20261115.tab.gz	records	3800319	form	niezapominalskości	niezapominalskość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+niezastarzałą	sgjp-20261115.tab.gz	records	3804819	form	niezastarzałą	niezastarzały	adj:sg:inst:f:pos			sgjp	sgjp
+niezastrachany	sgjp-20261115.tab.gz	records	3805255	form	niezastrachany	niezastrachany	adj:sg:acc:m3:pos			sgjp	sgjp
+niezbrosławickich	sgjp-20261115.tab.gz	records	3812806	form	niezbrosławickich	niezbrosławicki	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
+niezruszczałych	sgjp-20261115.tab.gz	records	3833311	form	niezruszczałych	niezruszczały	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
+niezwiędłość	sgjp-20261115.tab.gz	records	3836646	form	niezwiędłość	niezwiędłość	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+niezębodzioby	sgjp-20261115.tab.gz	records	3838779	form	niezębodzioby	niezębodzioby	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
+niełopianowate	sgjp-20261115.tab.gz	records	3848984	form	niełopianowate	niełopianowaty	adj:sg:nom.voc:n:pos			sgjp	sgjp
+nieśliwkowym	sgjp-20261115.tab.gz	records	3856008	form	nieśliwkowym	nieśliwkowy	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
+nieświdrzańskiej	sgjp-20261115.tab.gz	records	3862092	form	nieświdrzańskiej	nieświdrzański	adj:sg:loc:f:pos			sgjp	sgjp
+nieświerkowy	sgjp-20261115.tab.gz	records	3862858	form	nieświerkowy	nieświerkowy	adj:sg:acc:m3:pos			sgjp	sgjp
+nieżarnowskie	sgjp-20261115.tab.gz	records	3866960	form	nieżarnowskie	nieżarnowski	adj:sg:acc:n:pos			sgjp	sgjp
+niskonakładowi	sgjp-20261115.tab.gz	records	3878516	form	niskonakładowi	niskonakładowy	adj:pl:nom.voc:m1:pos			sgjp	sgjp
+niskostopowym	sgjp-20261115.tab.gz	records	3878876	form	niskostopowym	niskostopowy	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
+nocowywałbyś	sgjp-20261115.tab.gz	records	3884036	form	nocowywałbyś	nocowywać	cond:sg:m1.m2.m3:sec:imperf		przest.	sgjp	sgjp
+nowostawski	sgjp-20261115.tab.gz	records	3893913	form	nowostawski	nowostawski	adj:sg:acc:m3:pos			sgjp	sgjp
+nukleofilowości	sgjp-20261115.tab.gz	records	3896829	form	nukleofilowości	nukleofilowość	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
+nullifikacjami	sgjp-20261115.tab.gz	records	3897081	form	nullifikacjami	nullifikacja	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
+nutację	sgjp-20261115.tab.gz	records	3898937	form	nutację	nutacja	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+obdrapaliście	sgjp-20261115.tab.gz	records	3909564	form	obdrapaliście	obdrapać	praet:pl:m1:sec:perf			sgjp	sgjp
+obeznawanie	sgjp-20261115.tab.gz	records	3915436	form	obeznawanie	obeznawać	ger:sg:nom.acc:n:imperf:aff			sgjp	sgjp
+obkleiła	sgjp-20261115.tab.gz	records	3925696	form	obkleiła	obkleić	praet:sg:f:ter:perf			sgjp	sgjp
+obkrawałeś	sgjp-20261115.tab.gz	records	3926883	form	obkrawałeś	obkrawać	praet:sg:m1.m2.m3:sec:imperf			sgjp	sgjp
+obmierzły	sgjp-20261115.tab.gz	records	3936687	form	obmierzły	obmierznąć	praet:pl:m2.m3.f.n:ter:perf		przest.	sgjp	sgjp
+obsaczeń	sgjp-20261115.tab.gz	records	3956385	form	obsaczeń	obsaczyć	ger:pl:gen:n:perf:aff		przest.	sgjp	sgjp
+obsprawieniach	sgjp-20261115.tab.gz	records	3961139	form	obsprawieniach	obsprawić	ger:pl:loc:n:perf:aff			sgjp	sgjp
+nieobstrzyżeniu	sgjp-20261115.tab.gz	records	3962439	form	nieobstrzyżeniu	obstrzyc	ger:sg:dat.loc:n:perf:neg			sgjp	sgjp
+obszerniejsze	sgjp-20261115.tab.gz	records	3966589	form	obszerniejsze	obszerny	adj:sg:nom.voc:n:com			sgjp	sgjp
+obudowano	sgjp-20261115.tab.gz	records	3972570	form	obudowano	obudować	imps:perf			sgjp	sgjp
+ochrzanianiem	sgjp-20261115.tab.gz	records	3994637	form	ochrzanianiem	ochrzaniać	ger:sg:inst:n:imperf:aff		pot.	sgjp	sgjp
+ochrzanianą	sgjp-20261115.tab.gz	records	3994648	form	ochrzanianą	ochrzaniać	ppas:sg:acc.inst:f:imperf:aff		pot.	sgjp	sgjp
+nieocieknięciem	sgjp-20261115.tab.gz	records	3997080	form	nieocieknięciem	ociec:V	ger:sg:inst:n:perf:neg			sgjp	sgjp
+nieoczyszczany	sgjp-20261115.tab.gz	records	4006133	form	nieoczyszczany	oczyszczać	ppas:sg:acc:m3:imperf:neg			sgjp	sgjp
+nieodciążana	sgjp-20261115.tab.gz	records	4020811	form	nieodciążana	odciążać	ppas:sg:nom.voc:f:imperf:neg			sgjp	sgjp
+odczyniłaby	sgjp-20261115.tab.gz	records	4023879	form	odczyniłaby	odczynić	cond:sg:f:ter:perf			sgjp	sgjp
+odgoniony	sgjp-20261115.tab.gz	records	4039048	form	odgoniony	odgonić	ppas:sg:nom.voc:m1.m2.m3:perf:aff			sgjp	sgjp
+odintelektualizowywaliście	sgjp-20261115.tab.gz	records	4046318	form	odintelektualizowywaliście	odintelektualizowywać	praet:pl:m1:sec:imperf			sgjp	sgjp
+nieodkaszlnięta	sgjp-20261115.tab.gz	records	4049615	form	nieodkaszlnięta	odkaszlnąć	ppas:sg:nom.voc:f:perf:neg			sgjp	sgjp
+odklinałabym	sgjp-20261115.tab.gz	records	4051759	form	odklinałabym	odklinać	cond:sg:f:pri:imperf		daw.	sgjp	sgjp
+odkrztuszanymi	sgjp-20261115.tab.gz	records	4056669	form	odkrztuszanymi	odkrztuszać	ppas:pl:inst:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
+odkupującą	sgjp-20261115.tab.gz	records	4057972	form	odkupującą	odkupywać	pact:sg:acc.inst:f:imperf:aff			sgjp	sgjp
+odmięknięte	sgjp-20261115.tab.gz	records	4068315	form	odmięknięte	odmięknąć	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:aff			sgjp	sgjp
+odmłodnieniem	sgjp-20261115.tab.gz	records	4072446	form	odmłodnieniem	odmłodnić	ger:sg:inst:n:perf:aff		przest.	sgjp	sgjp
+odpinały	sgjp-20261115.tab.gz	records	4082398	form	odpinały	odpinać	praet:pl:m2.m3.f.n:imperf			sgjp	sgjp
+nieodpić	sgjp-20261115.tab.gz	records	4082876	form	nieodpić	odpić	ger:pl:gen:n:perf:neg			sgjp	sgjp
+nieodprzedawane	sgjp-20261115.tab.gz	records	4091453	form	nieodprzedawane	odprzedawać	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:neg			sgjp	sgjp
+nieodprężenia	sgjp-20261115.tab.gz	records	4093095	form	nieodprężenia	odprężyć	ger:sg:gen:n:perf:neg			sgjp	sgjp
+nieodpędzlowaną	sgjp-20261115.tab.gz	records	4095529	form	nieodpędzlowaną	odpędzlować	ppas:sg:acc.inst:f:perf:neg			sgjp	sgjp
+odroczyło	sgjp-20261115.tab.gz	records	4101055	form	odroczyło	odroczyć	praet:sg:n:ter:perf			sgjp	sgjp
+odrybiającą	sgjp-20261115.tab.gz	records	4102586	form	odrybiającą	odrybiać	pact:sg:acc.inst:f:imperf:aff			sgjp	sgjp
+nieodróżnicowywaniach	sgjp-20261115.tab.gz	records	4105945	form	nieodróżnicowywaniach	odróżnicowywać	ger:pl:loc:n:imperf:neg		rzad.	sgjp	sgjp
+nieodrąbaniami	sgjp-20261115.tab.gz	records	4106167	form	nieodrąbaniami	odrąbać	ger:pl:inst:n:perf:neg			sgjp	sgjp
+odskrobało	sgjp-20261115.tab.gz	records	4110803	form	odskrobało	odskrobać	praet:sg:n:ter:perf			sgjp	sgjp
+nieodskrobywanego	sgjp-20261115.tab.gz	records	4110844	form	nieodskrobywanego	odskrobywać	ppas:sg:acc:m1.m2:imperf:neg			sgjp	sgjp
+odstania	sgjp-20261115.tab.gz	records	4113785	form	odstania	odstać:Vp~anę	ger:pl:nom.acc:n:perf:aff			sgjp	sgjp
+nieodsupłanemu	sgjp-20261115.tab.gz	records	4116364	form	nieodsupłanemu	odsupłać	ppas:sg:dat:m1.m2.m3.n:perf:neg			sgjp	sgjp
+odszaklowałem	sgjp-20261115.tab.gz	records	4118259	form	odszaklowałem	odszaklować	praet:sg:m1.m2.m3:pri:perf		żegl.	sgjp	sgjp
+odszczeciniałbym	sgjp-20261115.tab.gz	records	4118541	form	odszczeciniałbym	odszczeciniać	cond:sg:m1.m2.m3:pri:imperf			sgjp	sgjp
+odszorowałyśmy	sgjp-20261115.tab.gz	records	4121584	form	odszorowałyśmy	odszorować	praet:pl:m2.m3.f.n:pri:perf			sgjp	sgjp
+nieodteatralizowana	sgjp-20261115.tab.gz	records	4127924	form	nieodteatralizowana	odteatralizować	ppas:sg:nom.voc:f:perf:neg			sgjp	sgjp
+odtruwani	sgjp-20261115.tab.gz	records	4129799	form	odtruwani	odtruwać	ppas:pl:nom.voc:m1:imperf:aff			sgjp	sgjp
+nieodwiewani	sgjp-20261115.tab.gz	records	4137604	form	nieodwiewani	odwiewać	ppas:pl:nom.voc:m1:imperf:neg			sgjp	sgjp
+odwołałam	sgjp-20261115.tab.gz	records	4141661	form	odwołałam	odwołać	praet:sg:f:pri:perf			sgjp	sgjp
+odżywienie	sgjp-20261115.tab.gz	records	4157549	form	odżywienie	odżywić	ger:sg:nom.acc:n:perf:aff			sgjp	sgjp
+ofiarowywające	sgjp-20261115.tab.gz	records	4159459	form	ofiarowywające	ofiarowywać	pact:sg:nom.acc.voc:n:imperf:aff		rzad.	sgjp	sgjp
+nieofladrowanych	sgjp-20261115.tab.gz	records	4160262	form	nieofladrowanych	ofladrować	ppas:pl:acc:m1:perf:neg			sgjp	sgjp
+ofutrowaliby	sgjp-20261115.tab.gz	records	4161988	form	ofutrowaliby	ofutrować	cond:pl:m1:ter:perf		bud.	sgjp	sgjp
+ohydzającego	sgjp-20261115.tab.gz	records	4174997	form	ohydzającego	ohydzać	pact:sg:acc:m1.m2:imperf:aff		daw.	sgjp	sgjp
+okamieniałybyście	sgjp-20261115.tab.gz	records	4177930	form	okamieniałybyście	okamienieć	cond:pl:m2.m3.f.n:sec:perf		przest.	sgjp	sgjp
+okapturzała	sgjp-20261115.tab.gz	records	4178569	form	okapturzała	okapturzać	praet:sg:f:ter:imperf			sgjp	sgjp
+okropiła	sgjp-20261115.tab.gz	records	4188829	form	okropiła	okropić	praet:sg:f:ter:perf			sgjp	sgjp
+nieokrzesane	sgjp-20261115.tab.gz	records	4190579	form	nieokrzesane	okrzesać	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:neg			sgjp	sgjp
+okupującego	sgjp-20261115.tab.gz	records	4195800	form	okupującego	okupować:Vi	pact:sg:acc:m1.m2:imperf:aff		daw.	sgjp	sgjp
+okłamałybyście	sgjp-20261115.tab.gz	records	4197995	form	okłamałybyście	okłamać	cond:pl:m2.m3.f.n:sec:perf			sgjp	sgjp
+oleometrom	sgjp-20261115.tab.gz	records	4200038	form	oleometrom	oleometr	subst:pl:dat:m3	nazwa_pospolita	techn.	sgjp	sgjp
+onyks	sgjp-20261115.tab.gz	records	4215016	form	onyks	onyks	subst:sg:nom.acc:m3	nazwa_pospolita		sgjp	sgjp
+opiumuje	sgjp-20261115.tab.gz	records	4228226	form	opiumuje	opiumować	fin:sg:ter:imperf			sgjp	sgjp
+nieoplewieniami	sgjp-20261115.tab.gz	records	4229826	form	nieoplewieniami	oplewić	ger:pl:inst:n:perf:neg		reg.	sgjp	sgjp
+oprycha	sgjp-20261115.tab.gz	records	4237267	form	oprycha	oprych	subst:sg:gen.acc:m1	nazwa_pospolita	pot.	sgjp	sgjp
+optymalisty	sgjp-20261115.tab.gz	records	4241148	form	optymalisty	optymalista	subst:sg:gen:m1	nazwa_pospolita		sgjp	sgjp
+ordzawiliście	sgjp-20261115.tab.gz	records	4250349	form	ordzawiliście	ordzawić	praet:pl:m1:sec:perf			sgjp	sgjp
+orzechowcami	sgjp-20261115.tab.gz	records	4256829	form	orzechowcami	orzechowiec:Sm2	subst:pl:inst:m2	nazwa_pospolita	pot.,zool.	sgjp	sgjp
+osadziste	sgjp-20261115.tab.gz	records	4259995	form	osadziste	osadzisty	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+osetnik	sgjp-20261115.tab.gz	records	4261528	form	osetnik	osetnik	subst:sg:nom:m2	nazwa_pospolita	zool.	sgjp	sgjp
+oskrzelowościami	sgjp-20261115.tab.gz	records	4269021	form	oskrzelowościami	oskrzelowość	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
+nieostanowionym	sgjp-20261115.tab.gz	records	4275785	form	nieostanowionym	ostanowić	ppas:sg:inst.loc:m1.m2.m3.n:perf:neg			sgjp	sgjp
+oszadziałym	sgjp-20261115.tab.gz	records	4285301	form	oszadziałym	oszadziały	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
+nieotaborowywaniem	sgjp-20261115.tab.gz	records	4295386	form	nieotaborowywaniem	otaborowywać	ger:sg:inst:n:imperf:neg			sgjp	sgjp
+nieotrutemu	sgjp-20261115.tab.gz	records	4299153	form	nieotrutemu	otruć	ppas:sg:dat:m1.m2.m3.n:perf:neg			sgjp	sgjp
+otężeniach	sgjp-20261115.tab.gz	records	4305939	form	otężeniach	otężeć	ger:pl:loc:n:perf:aff		daw.	sgjp	sgjp
+owędziłyście	sgjp-20261115.tab.gz	records	4313031	form	owędziłyście	owędzić	praet:pl:m2.m3.f.n:sec:perf			sgjp	sgjp
+ołgały	sgjp-20261115.tab.gz	records	4319325	form	ołgały	ołgać	praet:pl:m2.m3.f.n:ter:perf			sgjp	sgjp
+oźwierciedliwszy	sgjp-20261115.tab.gz	records	4327432	form	oźwierciedliwszy	oźwierciedlić	pant:perf		daw.	sgjp	sgjp
+pamfletowości	sgjp-20261115.tab.gz	records	4341357	form	pamfletowości	pamfletowość	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
+panpoetyccy	sgjp-20261115.tab.gz	records	4345530	form	panpoetyccy	panpoetycki	adj:pl:nom.voc:m1:pos			sgjp	sgjp
+niepapusiającym	sgjp-20261115.tab.gz	records	4349708	form	niepapusiającym	papusiać	pact:pl:dat:m1.m2.m3.f.n:imperf:neg			sgjp	sgjp
+parlatoria	sgjp-20261115.tab.gz	records	4357403	form	parlatoria	parlatorium	subst:pl:nom.acc.voc:n:ncol	nazwa_pospolita		sgjp	sgjp
+paroizolacyjno	sgjp-20261115.tab.gz	records	4358754	form	paroizolacyjno	paroizolacyjny	adja			sgjp	sgjp
+parostatków	sgjp-20261115.tab.gz	records	4359737	form	parostatków	parostatek	subst:pl:gen:m3	nazwa_pospolita	przest.	sgjp	sgjp
+pastylka	sgjp-20261115.tab.gz	records	4368893	form	pastylka	pastylka	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+patetyzowania	sgjp-20261115.tab.gz	records	4371489	form	patetyzowania	patetyzować	ger:sg:gen:n:imperf:aff			sgjp	sgjp
+patyczkowaci	sgjp-20261115.tab.gz	records	4373681	form	patyczkowaci	patyczkowaty	adj:pl:nom.voc:m1:pos			sgjp	sgjp
+patłażanem	sgjp-20261115.tab.gz	records	4374108	form	patłażanem	patłażan	subst:sg:inst:m3	nazwa_pospolita	daw.	sgjp	sgjp
+pałaszowaliśmy	sgjp-20261115.tab.gz	records	4376744	form	pałaszowaliśmy	pałaszować	praet:pl:m1:pri:imperf			sgjp	sgjp
+pelengatorze	sgjp-20261115.tab.gz	records	4382135	form	pelengatorze	pelengator	subst:sg:voc:m3	nazwa_pospolita		sgjp	sgjp
+perykarpem	sgjp-20261115.tab.gz	records	4391879	form	perykarpem	perykarp	subst:sg:inst:m3	nazwa_pospolita	biol.	sgjp	sgjp
+pieczęciowościom	sgjp-20261115.tab.gz	records	4400760	form	pieczęciowościom	pieczęciowość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+pierwszoplanowa	sgjp-20261115.tab.gz	records	4407593	form	pierwszoplanowa	pierwszoplanowy	adj:sg:nom.voc:f:pos			sgjp	sgjp
+pikantne	sgjp-20261115.tab.gz	records	4412157	form	pikantne	pikantny	adj:sg:acc:n:pos			sgjp	sgjp
+pikrynowości	sgjp-20261115.tab.gz	records	4413265	form	pikrynowości	pikrynowość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+pizzo	sgjp-20261115.tab.gz	records	4423161	form	pizzo	pizza	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
+pięciokrotnej	sgjp-20261115.tab.gz	records	4425048	form	pięciokrotnej	pięciokrotny	adj:sg:gen:f:pos			sgjp	sgjp
+planometrzy	sgjp-20261115.tab.gz	records	4432472	form	planometrzy	planometra	subst:pl:nom.voc:m1	nazwa_pospolita		sgjp	sgjp
+plotłabyś	sgjp-20261115.tab.gz	records	4439160	form	plotłabyś	pleść	cond:sg:f:sec:imperf			sgjp	sgjp
+plugawe	sgjp-20261115.tab.gz	records	4440791	form	plugawe	plugawy	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+pluśnięcia	sgjp-20261115.tab.gz	records	4441668	form	pluśnięcia	plusnąć	ger:sg:gen:n:perf:aff			sgjp	sgjp
+pobeczano	sgjp-20261115.tab.gz	records	4445115	form	pobeczano	pobeczeć	imps:perf			sgjp	sgjp
+pochłonęła	sgjp-20261115.tab.gz	records	4461353	form	pochłonęła	pochłonąć	praet:sg:f:ter:perf			sgjp	sgjp
+pocierpania	sgjp-20261115.tab.gz	records	4462761	form	pocierpania	pocierpać	ger:sg:gen:n:imperf:aff		daw.	sgjp	sgjp
+poczytalnemu	sgjp-20261115.tab.gz	records	4468557	form	poczytalnemu	poczytalny	adj:sg:dat:m1.m2.m3.n:pos			sgjp	sgjp
+podbiegnięciem	sgjp-20261115.tab.gz	records	4472239	form	podbiegnięciem	podbiec	ger:sg:inst:n:perf:aff			sgjp	sgjp
+podgniwali	sgjp-20261115.tab.gz	records	4489685	form	podgniwali	podgniwać	praet:pl:m1:ter:imperf			sgjp	sgjp
+niepodjarania	sgjp-20261115.tab.gz	records	4493959	form	niepodjarania	podjarać	ger:sg:gen:n:perf:neg		pot.	sgjp	sgjp
+podminowanym	sgjp-20261115.tab.gz	records	4508986	form	podminowanym	podminować	ppas:sg:inst.loc:m1.m2.m3.n:perf:aff			sgjp	sgjp
+podoczności	sgjp-20261115.tab.gz	records	4514499	form	podoczności	podoczność	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
+niepodpasionych	sgjp-20261115.tab.gz	records	4519092	form	niepodpasionych	podpaść:Vp~sę	ppas:pl:acc:m1:perf:neg			sgjp	sgjp
+podpylającym	sgjp-20261115.tab.gz	records	4524604	form	podpylającym	podpylać	pact:pl:dat:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
+podrażnioną	sgjp-20261115.tab.gz	records	4527205	form	podrażnioną	podrażnić	ppas:sg:acc.inst:f:perf:aff			sgjp	sgjp
+podreptam	sgjp-20261115.tab.gz	records	4528148	form	podreptam	podreptać	fin:sg:pri:perf		rzad.	sgjp	sgjp
+podstemplowałabyś	sgjp-20261115.tab.gz	records	4538953	form	podstemplowałabyś	podstemplować	cond:sg:f:sec:perf			sgjp	sgjp
+podsłuchujemy	sgjp-20261115.tab.gz	records	4546866	form	podsłuchujemy	podsłuchiwać	fin:pl:pri:imperf			sgjp	sgjp
+podłączając	sgjp-20261115.tab.gz	records	4563119	form	podłączając	podłączać	pcon:imperf			sgjp	sgjp
+podświetlić	sgjp-20261115.tab.gz	records	4564919	form	podświetlić	podświetlić	inf:perf			sgjp	sgjp
+pokomplikowałeś	sgjp-20261115.tab.gz	records	4594669	form	pokomplikowałeś	pokomplikować	praet:sg:m1.m2.m3:sec:perf			sgjp	sgjp
+niepokpiony	sgjp-20261115.tab.gz	records	4597532	form	niepokpiony	pokpić	ppas:sg:nom.voc:m1.m2.m3:perf:neg			sgjp	sgjp
+polew	sgjp-20261115.tab.gz	records	4611875	form	polew	polew	subst:sg:nom.acc:m3	nazwa_pospolita		sgjp	sgjp
+pomieszkujesz	sgjp-20261115.tab.gz	records	4626202	form	pomieszkujesz	pomieszkiwać	fin:sg:sec:imperf			sgjp	sgjp
+pomocuję	sgjp-20261115.tab.gz	records	4629057	form	pomocuję	pomocować	fin:sg:pri:perf			sgjp	sgjp
+pomściłby	sgjp-20261115.tab.gz	records	4634518	form	pomściłby	pomścić	cond:sg:m1.m2.m3:ter:perf			sgjp	sgjp
+pookładacie	sgjp-20261115.tab.gz	records	4659681	form	pookładacie	pookładać	fin:pl:sec:perf			sgjp	sgjp
+pooplatałoś	sgjp-20261115.tab.gz	records	4660866	form	pooplatałoś	pooplatać	praet:sg:n:sec:perf			sgjp	sgjp
+niepooszywanymi	sgjp-20261115.tab.gz	records	4662666	form	niepooszywanymi	pooszywać	ppas:pl:inst:m1.m2.m3.f.n:perf:neg			sgjp	sgjp
+niepopieleniu	sgjp-20261115.tab.gz	records	4668412	form	niepopieleniu	popieleć	ger:sg:dat.loc:n:imperf:neg			sgjp	sgjp
+niepopisywaniami	sgjp-20261115.tab.gz	records	4670511	form	niepopisywaniami	popisywać	ger:pl:inst:n:imperf:neg			sgjp	sgjp
+popodnoszeń	sgjp-20261115.tab.gz	records	4673427	form	popodnoszeń	popodnosić	ger:pl:gen:n:perf:aff			sgjp	sgjp
+poprzerzucałyśmy	sgjp-20261115.tab.gz	records	4682311	form	poprzerzucałyśmy	poprzerzucać	praet:pl:m2.m3.f.n:pri:perf			sgjp	sgjp
+niepoprzywożeń	sgjp-20261115.tab.gz	records	4689037	form	niepoprzywożeń	poprzywozić	ger:pl:gen:n:perf:neg			sgjp	sgjp
+popularyzowanemu	sgjp-20261115.tab.gz	records	4691304	form	popularyzowanemu	popularyzować	ppas:sg:dat:m1.m2.m3.n:imperf:aff			sgjp	sgjp
+niepopłukiwania	sgjp-20261115.tab.gz	records	4694248	form	niepopłukiwania	popłukiwać	ger:sg:gen:n:imperf:neg			sgjp	sgjp
+porcjujących	sgjp-20261115.tab.gz	records	4696961	form	porcjujących	porcjować	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
+porodowości	sgjp-20261115.tab.gz	records	4698322	form	porodowości	porodowość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+porozbryzguj	sgjp-20261115.tab.gz	records	4699835	form	porozbryzguj	porozbryzgiwać	impt:sg:sec:perf			sgjp	sgjp
+nieporozkoszowań	sgjp-20261115.tab.gz	records	4702342	form	nieporozkoszowań	porozkoszować	ger:pl:gen:n:perf:neg			sgjp	sgjp
+porubrykowałom	sgjp-20261115.tab.gz	records	4710835	form	porubrykowałom	porubrykować	praet:sg:n:pri:perf			sgjp	sgjp
+porządnickich	sgjp-20261115.tab.gz	records	4714580	form	porządnickich	porządnicki:A	adj:pl:acc:m1:pos			sgjp	sgjp
+poręczach	sgjp-20261115.tab.gz	records	4716195	form	poręczach	poręcze:Sn_ncol	subst:pl:loc:n:ncol	nazwa_pospolita	daw.	sgjp	sgjp
+nieposapujący	sgjp-20261115.tab.gz	records	4717262	form	nieposapujący	posapywać	pact:sg:acc:m3:imperf:neg			sgjp	sgjp
+posiewany	sgjp-20261115.tab.gz	records	4720425	form	posiewany	posiewać	ppas:sg:nom.voc:m1.m2.m3:imperf:aff			sgjp	sgjp
+posilanymi	sgjp-20261115.tab.gz	records	4720919	form	posilanymi	posilać	ppas:pl:inst:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
+poskrzypiałaś	sgjp-20261115.tab.gz	records	4724142	form	poskrzypiałaś	poskrzypieć	praet:sg:f:sec:perf			sgjp	sgjp
+nieposkubujące	sgjp-20261115.tab.gz	records	4724674	form	nieposkubujące	poskubywać	pact:sg:nom.acc.voc:n:imperf:neg			sgjp	sgjp
+nieposprawianej	sgjp-20261115.tab.gz	records	4729901	form	nieposprawianej	posprawiać	ppas:sg:gen.dat.loc:f:perf:neg			sgjp	sgjp
+posrebrzała	sgjp-20261115.tab.gz	records	4731359	form	posrebrzała	posrebrzać	praet:sg:f:ter:imperf			sgjp	sgjp
+postarzałem	sgjp-20261115.tab.gz	records	4732552	form	postarzałem	postarzać	praet:sg:m1.m2.m3:pri:imperf			sgjp	sgjp
+poszargaliśmy	sgjp-20261115.tab.gz	records	4740859	form	poszargaliśmy	poszargać	praet:pl:m1:pri:perf			sgjp	sgjp
+poszkapiałyśmy	sgjp-20261115.tab.gz	records	4744603	form	poszkapiałyśmy	poszkapiać	praet:pl:m2.m3.f.n:pri:imperf			sgjp	sgjp
+potrenowany	sgjp-20261115.tab.gz	records	4754986	form	potrenowany	potrenować	ppas:sg:nom.voc:m1.m2.m3:perf:aff			sgjp	sgjp
+niepotłumaczenie	sgjp-20261115.tab.gz	records	4762027	form	niepotłumaczenie	potłumaczyć	ger:sg:nom.acc:n:perf:neg			sgjp	sgjp
+niepowalcowanego	sgjp-20261115.tab.gz	records	4769165	form	niepowalcowanego	powalcować	ppas:sg:gen:m1.m2.m3.n:perf:neg			sgjp	sgjp
+powalcowali	sgjp-20261115.tab.gz	records	4769187	form	powalcowali	powalcować	praet:pl:m1:ter:perf			sgjp	sgjp
+powcielać	sgjp-20261115.tab.gz	records	4770720	form	powcielać	powcielać	inf:perf			sgjp	sgjp
+powszczepiane	sgjp-20261115.tab.gz	records	4783895	form	powszczepiane	powszczepiać	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:aff			sgjp	sgjp
+powydzielałybyście	sgjp-20261115.tab.gz	records	4787716	form	powydzielałybyście	powydzielać	cond:pl:m2.m3.f.n:sec:perf			sgjp	sgjp
+powykradanemu	sgjp-20261115.tab.gz	records	4791113	form	powykradanemu	powykradać	ppas:sg:dat:m1.m2.m3.n:perf:aff			sgjp	sgjp
+powykreślań	sgjp-20261115.tab.gz	records	4791357	form	powykreślań	powykreślać	ger:pl:gen:n:perf:aff			sgjp	sgjp
+niepowymawianiom	sgjp-20261115.tab.gz	records	4793022	form	niepowymawianiom	powymawiać	ger:pl:dat:n:perf:neg			sgjp	sgjp
+pozaprzysięganego	sgjp-20261115.tab.gz	records	4826179	form	pozaprzysięganego	pozaprzysięgać	ppas:sg:acc:m1.m2:perf:aff			sgjp	sgjp
+pozarażania	sgjp-20261115.tab.gz	records	4827349	form	pozarażania	pozarażać	ger:pl:nom.acc:n:perf:aff			sgjp	sgjp
+niepozaspokajanego	sgjp-20261115.tab.gz	records	4829699	form	niepozaspokajanego	pozaspokajać	ppas:sg:gen:m1.m2.m3.n:perf:neg			sgjp	sgjp
+pozawiązywaniami	sgjp-20261115.tab.gz	records	4833980	form	pozawiązywaniami	pozawiązywać	ger:pl:inst:n:perf:aff			sgjp	sgjp
+połaciami	sgjp-20261115.tab.gz	records	4853829	form	połaciami	połać	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
+pościeralibyście	sgjp-20261115.tab.gz	records	4857612	form	pościeralibyście	pościerać	cond:pl:m1:sec:perf			sgjp	sgjp
+pośrednicze	sgjp-20261115.tab.gz	records	4861862	form	pośrednicze	pośredniczy	adj:sg:acc:n:pos			sgjp	sgjp
+prekolumbijskie	sgjp-20261115.tab.gz	records	4878957	form	prekolumbijskie	prekolumbijski	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+prestacje	sgjp-20261115.tab.gz	records	4881435	form	prestacje	prestacja	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+produktywizacjach	sgjp-20261115.tab.gz	records	4886640	form	produktywizacjach	produktywizacja	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+profesjonalizowanego	sgjp-20261115.tab.gz	records	4887474	form	profesjonalizowanego	profesjonalizować	ppas:sg:acc:m1.m2:imperf:aff			sgjp	sgjp
+prospołecznej	sgjp-20261115.tab.gz	records	4897716	form	prospołecznej	prospołeczny	adj:sg:gen:f:pos			sgjp	sgjp
+protestowałby	sgjp-20261115.tab.gz	records	4900943	form	protestowałby	protestować	cond:sg:m1.m2.m3:ter:imperf			sgjp	sgjp
+pryzmujący	sgjp-20261115.tab.gz	records	4910374	form	pryzmujący	pryzmować	pact:sg:acc:m3:imperf:aff			sgjp	sgjp
+przearanżowanego	sgjp-20261115.tab.gz	records	4911210	form	przearanżowanego	przearanżować	ppas:sg:gen:m1.m2.m3.n:perf:aff			sgjp	sgjp
+przebrnąłem	sgjp-20261115.tab.gz	records	4916925	form	przebrnąłem	przebrnąć	praet:sg:m1.m2.m3:pri:perf			sgjp	sgjp
+przecedziłyśmy	sgjp-20261115.tab.gz	records	4921085	form	przecedziłyśmy	przecedzić	praet:pl:m2.m3.f.n:pri:perf			sgjp	sgjp
+przeddziadowskości	sgjp-20261115.tab.gz	records	4939563	form	przeddziadowskości	przeddziadowskość	subst:sg:voc:f	nazwa_pospolita	daw.	sgjp	sgjp
+przedrukowaną	sgjp-20261115.tab.gz	records	4947128	form	przedrukowaną	przedrukować	ppas:sg:acc.inst:f:perf:aff			sgjp	sgjp
+przedrzemałbym	sgjp-20261115.tab.gz	records	4948025	form	przedrzemałbym	przedrzemać	cond:sg:m1.m2.m3:pri:perf			sgjp	sgjp
+przedsięwzięłybyście	sgjp-20261115.tab.gz	records	4949717	form	przedsięwzięłybyście	przedsięwziąć	cond:pl:m2.m3.f.n:sec:perf			sgjp	sgjp
+nieprzedukwienie	sgjp-20261115.tab.gz	records	4951389	form	nieprzedukwienie	przedukwić	ger:sg:nom.acc:n:perf:neg			sgjp	sgjp
+przedzierzgnięciach	sgjp-20261115.tab.gz	records	4954465	form	przedzierzgnięciach	przedzierzgnąć	ger:pl:loc:n:perf:aff			sgjp	sgjp
+przedźwigane	sgjp-20261115.tab.gz	records	4957117	form	przedźwigane	przedźwigać	ppas:sg:nom.acc.voc:n:perf:aff			sgjp	sgjp
+nieprzegniataniem	sgjp-20261115.tab.gz	records	4964836	form	nieprzegniataniem	przegniatać	ger:sg:inst:n:imperf:neg			sgjp	sgjp
+przegładziłaś	sgjp-20261115.tab.gz	records	4968912	form	przegładziłaś	przegładzić	praet:sg:f:sec:perf			sgjp	sgjp
+nieprzeinformowywanego	sgjp-20261115.tab.gz	records	4971741	form	nieprzeinformowywanego	przeinformowywać	ppas:sg:gen:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+przekroplić	sgjp-20261115.tab.gz	records	4987154	form	przekroplić	przekroplić	inf:perf			sgjp	sgjp
+nieprzekukaną	sgjp-20261115.tab.gz	records	4989817	form	nieprzekukaną	przekukać	ppas:sg:acc.inst:f:perf:neg			sgjp	sgjp
+przelawirowalibyście	sgjp-20261115.tab.gz	records	4994833	form	przelawirowalibyście	przelawirować	cond:pl:m1:sec:perf			sgjp	sgjp
+przemacerowanie	sgjp-20261115.tab.gz	records	4997884	form	przemacerowanie	przemacerować	ger:sg:nom.acc:n:perf:aff			sgjp	sgjp
+przemłynkują	sgjp-20261115.tab.gz	records	5009960	form	przemłynkują	przemłynkować	fin:pl:ter:perf			sgjp	sgjp
+nieprzeprogramowywanej	sgjp-20261115.tab.gz	records	5029384	form	nieprzeprogramowywanej	przeprogramowywać	ppas:sg:gen.dat.loc:f:imperf:neg			sgjp	sgjp
+przepychano	sgjp-20261115.tab.gz	records	5032576	form	przepychano	przepychać	imps:imperf			sgjp	sgjp
+przeręblem	sgjp-20261115.tab.gz	records	5041598	form	przeręblem	przerębel	subst:sg:inst:m3	nazwa_pospolita		sgjp	sgjp
+przeteoretyzują	sgjp-20261115.tab.gz	records	5066096	form	przeteoretyzują	przeteoretyzować	fin:pl:ter:perf			sgjp	sgjp
+przetworzyłabyś	sgjp-20261115.tab.gz	records	5071928	form	przetworzyłabyś	przetworzyć:Vp~arł~orzył	cond:sg:f:sec:perf		rzad.	sgjp	sgjp
+przewodowościami	sgjp-20261115.tab.gz	records	5082956	form	przewodowościami	przewodowość	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
+przezwyciężyłaś	sgjp-20261115.tab.gz	records	5089936	form	przezwyciężyłaś	przezwyciężyć	praet:sg:f:sec:perf			sgjp	sgjp
+przyblednęlibyśmy	sgjp-20261115.tab.gz	records	5103751	form	przyblednęlibyśmy	przyblednąć	cond:pl:m1:pri:perf		rzad.	sgjp	sgjp
+przychrypło	sgjp-20261115.tab.gz	records	5107891	form	przychrypło	przychrypnąć	praet:sg:n:perf			sgjp	sgjp
+przyciszalibyście	sgjp-20261115.tab.gz	records	5111242	form	przyciszalibyście	przyciszać	cond:pl:m1:sec:imperf			sgjp	sgjp
+nieprzyczyniająca	sgjp-20261115.tab.gz	records	5113996	form	nieprzyczyniająca	przyczyniać	pact:sg:nom.voc:f:imperf:neg			sgjp	sgjp
+przyhamowywałaś	sgjp-20261115.tab.gz	records	5128870	form	przyhamowywałaś	przyhamowywać	praet:sg:f:sec:imperf			sgjp	sgjp
+przykłusuję	sgjp-20261115.tab.gz	records	5139612	form	przykłusuję	przykłusować	fin:sg:pri:perf			sgjp	sgjp
+przymarszczanym	sgjp-20261115.tab.gz	records	5142878	form	przymarszczanym	przymarszczać	ppas:sg:inst.loc:m1.m2.m3.n:imperf:aff			sgjp	sgjp
+przypomnienia	sgjp-20261115.tab.gz	records	5161010	form	przypomnienia	przypomnieć	ger:pl:nom.acc:n:perf:aff			sgjp	sgjp
+przypowiadająca	sgjp-20261115.tab.gz	records	5161959	form	przypowiadająca	przypowiadać	pact:sg:nom.voc:f:imperf:aff		daw.	sgjp	sgjp
+przypławiłom	sgjp-20261115.tab.gz	records	5166765	form	przypławiłom	przypławić	praet:sg:n:pri:perf		daw.	sgjp	sgjp
+przyrównaną	sgjp-20261115.tab.gz	records	5170651	form	przyrównaną	przyrównać	ppas:sg:acc.inst:f:perf:aff			sgjp	sgjp
+nieprzyskrzybionym	sgjp-20261115.tab.gz	records	5173693	form	nieprzyskrzybionym	przyskrzybić	ppas:sg:inst.loc:m1.m2.m3.n:perf:neg			sgjp	sgjp
+przyskrzybnęłam	sgjp-20261115.tab.gz	records	5173849	form	przyskrzybnęłam	przyskrzybnąć	praet:sg:f:pri:perf		rzad.	sgjp	sgjp
+przytarabaniałbyś	sgjp-20261115.tab.gz	records	5187259	form	przytarabaniałbyś	przytarabaniać	cond:sg:m1.m2.m3:sec:imperf			sgjp	sgjp
+nieprzytrzymywany	sgjp-20261115.tab.gz	records	5191034	form	nieprzytrzymywany	przytrzymywać	ppas:sg:acc:m3:imperf:neg			sgjp	sgjp
+pulchniuteńkim	sgjp-20261115.tab.gz	records	5226862	form	pulchniuteńkim	pulchniuteńki	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
+pulchniutką	sgjp-20261115.tab.gz	records	5226901	form	pulchniutką	pulchniutki	adj:sg:acc:f:pos			sgjp	sgjp
+półdziecinne	sgjp-20261115.tab.gz	records	5239336	form	półdziecinne	półdziecinny	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
+radiowe	sgjp-20261115.tab.gz	records	5274820	form	radiowe	radiowy	adj:sg:acc:n:pos			sgjp	sgjp
+radlińsku	sgjp-20261115.tab.gz	records	5275306	form	radlińsku	radliński	adjp:dat			sgjp	sgjp
+rakowieckim	sgjp-20261115.tab.gz	records	5280440	form	rakowieckim	rakowiecki	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
+rdzeniował	sgjp-20261115.tab.gz	records	5287512	form	rdzeniował	rdzeniować	praet:sg:m1.m2.m3:ter:imperf		górn.	sgjp	sgjp
+reasumująca	sgjp-20261115.tab.gz	records	5289787	form	reasumująca	reasumować	pact:sg:nom.voc:f:imperf:aff			sgjp	sgjp
+nierefundowania	sgjp-20261115.tab.gz	records	5296787	form	nierefundowania	refundować	ger:sg:gen:n:imperf.perf:neg			sgjp	sgjp
+reniom	sgjp-20261115.tab.gz	records	5309969	form	reniom	renio	subst:pl:dat:m2	nazwa_pospolita	daw.	sgjp	sgjp
+repudiacjom	sgjp-20261115.tab.gz	records	5315403	form	repudiacjom	repudiacja	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+rokietnickiej	sgjp-20261115.tab.gz	records	5332305	form	rokietnickiej	rokietnicki	adj:sg:loc:f:pos			sgjp	sgjp
+rokowana	sgjp-20261115.tab.gz	records	5332860	form	rokowana	rokować	ppas:sg:nom.voc:f:imperf:aff			sgjp	sgjp
+rondom	sgjp-20261115.tab.gz	records	5334898	form	rondom	rond	subst:pl:dat:m3	nazwa_pospolita	daw.	sgjp	sgjp
+rozbudowywalibyście	sgjp-20261115.tab.gz	records	5346733	form	rozbudowywalibyście	rozbudowywać	cond:pl:m1:sec:imperf			sgjp	sgjp
+nierozbudzone	sgjp-20261115.tab.gz	records	5346945	form	nierozbudzone	rozbudzić	ppas:sg:nom.acc.voc:n:perf:neg			sgjp	sgjp
+rozchybotam	sgjp-20261115.tab.gz	records	5354086	form	rozchybotam	rozchybotać	fin:sg:pri:perf		rzad.	sgjp	sgjp
+nierozcierającym	sgjp-20261115.tab.gz	records	5355795	form	nierozcierającym	rozcierać	pact:sg:inst.loc:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+rozcieńczalnik	sgjp-20261115.tab.gz	records	5355936	form	rozcieńczalnik	rozcieńczalnik	subst:sg:nom.acc:m3	nazwa_pospolita		sgjp	sgjp
+nierozcinanym	sgjp-20261115.tab.gz	records	5356235	form	nierozcinanym	rozcinać	ppas:sg:inst.loc:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+rozczłapaniu	sgjp-20261115.tab.gz	records	5360703	form	rozczłapaniu	rozczłapać	ger:sg:dat.loc:n:perf:aff			sgjp	sgjp
+rozegrzmieliście	sgjp-20261115.tab.gz	records	5373224	form	rozegrzmieliście	rozegrzmieć	praet:pl:m1:sec:perf		daw.	sgjp	sgjp
+rozfałdowałom	sgjp-20261115.tab.gz	records	5378742	form	rozfałdowałom	rozfałdować	praet:sg:n:pri:perf			sgjp	sgjp
+rozginaniach	sgjp-20261115.tab.gz	records	5382681	form	rozginaniach	rozginać	ger:pl:loc:n:imperf:aff			sgjp	sgjp
+nierozgraniczeni	sgjp-20261115.tab.gz	records	5386418	form	nierozgraniczeni	rozgraniczyć	ppas:pl:nom.voc:m1:perf:neg			sgjp	sgjp
+rozhulaniami	sgjp-20261115.tab.gz	records	5393093	form	rozhulaniami	rozhulać	ger:pl:inst:n:perf:aff			sgjp	sgjp
+rozkiełznywałobym	sgjp-20261115.tab.gz	records	5400778	form	rozkiełznywałobym	rozkiełznywać	cond:sg:n:pri:imperf			sgjp	sgjp
+nierozklaskiwaniach	sgjp-20261115.tab.gz	records	5401850	form	nierozklaskiwaniach	rozklaskiwać	ger:pl:loc:n:imperf:neg			sgjp	sgjp
+rozkrzewicielu	sgjp-20261115.tab.gz	records	5409464	form	rozkrzewicielu	rozkrzewiciel	subst:sg:voc:m1	nazwa_pospolita	przest.	sgjp	sgjp
+rozkłębialibyśmy	sgjp-20261115.tab.gz	records	5415211	form	rozkłębialibyśmy	rozkłębiać	cond:pl:m1:pri:imperf			sgjp	sgjp
+nierozlosowywanego	sgjp-20261115.tab.gz	records	5418266	form	nierozlosowywanego	rozlosowywać	ppas:sg:gen:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+rozmiatającym	sgjp-20261115.tab.gz	records	5424489	form	rozmiatającym	rozmiatać	pact:sg:inst.loc:m1.m2.m3.n:imperf:aff			sgjp	sgjp
+rozorujących	sgjp-20261115.tab.gz	records	5434696	form	rozorujących	rozorywać	pact:pl:acc:m1:imperf:aff			sgjp	sgjp
+nierozpierścienionemu	sgjp-20261115.tab.gz	records	5442531	form	nierozpierścienionemu	rozpierścienić	ppas:sg:dat:m1.m2.m3.n:perf:neg		rzad.	sgjp	sgjp
+nierozprawiczany	sgjp-20261115.tab.gz	records	5452164	form	nierozprawiczany	rozprawiczać	ppas:sg:acc:m3:imperf:neg			sgjp	sgjp
+rozproszyłoś	sgjp-20261115.tab.gz	records	5453498	form	rozproszyłoś	rozproszyć	praet:sg:n:sec:perf			sgjp	sgjp
+rozrodczą	sgjp-20261115.tab.gz	records	5465434	form	rozrodczą	rozrodczy	adj:sg:acc:f:pos			sgjp	sgjp
+rozszczepieniowości	sgjp-20261115.tab.gz	records	5481938	form	rozszczepieniowości	rozszczepieniowość	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
+rozszeptywalibyście	sgjp-20261115.tab.gz	records	5482925	form	rozszeptywalibyście	rozszeptywać	cond:pl:m1:sec:imperf			sgjp	sgjp
+nieroztracony	sgjp-20261115.tab.gz	records	5490718	form	nieroztracony	roztracić	ppas:sg:nom.voc:m1.m2.m3:perf:neg		przest.	sgjp	sgjp
+roztrojonych	sgjp-20261115.tab.gz	records	5491484	form	roztrojonych	roztroić	ppas:pl:acc:m1:perf:aff		przest.	sgjp	sgjp
+roztrąciła	sgjp-20261115.tab.gz	records	5494484	form	roztrąciła	roztrącić	praet:sg:f:ter:perf			sgjp	sgjp
+nieroztłaczanego	sgjp-20261115.tab.gz	records	5497068	form	nieroztłaczanego	roztłaczać	ppas:sg:gen:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+nierozwachlarzanie	sgjp-20261115.tab.gz	records	5498284	form	nierozwachlarzanie	rozwachlarzać	ger:sg:nom.acc:n:imperf:neg		poet.,rzad.	sgjp	sgjp
+rozzłacałem	sgjp-20261115.tab.gz	records	5511695	form	rozzłacałem	rozzłacać	praet:sg:m1.m2.m3:pri:imperf			sgjp	sgjp
+rudczaninie	sgjp-20261115.tab.gz	records	5523869	form	rudczaninie	rudczanin	subst:sg:loc:m1	nazwa_pospolita		sgjp	sgjp
+rurowaniach	sgjp-20261115.tab.gz	records	5529907	form	rurowaniach	rurować	ger:pl:loc:n:imperf:aff			sgjp	sgjp
+rutenisto	sgjp-20261115.tab.gz	records	5532204	form	rutenisto	rutenista	subst:sg:voc:m1	nazwa_pospolita		sgjp	sgjp
+rycerzującej	sgjp-20261115.tab.gz	records	5535059	form	rycerzującej	rycerzować	pact:sg:gen.dat.loc:f:imperf:aff		daw.	sgjp	sgjp
+ryjewianom	sgjp-20261115.tab.gz	records	5537177	form	ryjewianom	ryjewianin	subst:pl:dat:m1	nazwa_pospolita		sgjp	sgjp
+nierzewnionymi	sgjp-20261115.tab.gz	records	5546684	form	nierzewnionymi	rzewnić	ppas:pl:inst:m1.m2.m3.f.n:imperf:neg		przest.	sgjp	sgjp
+równoczesno	sgjp-20261115.tab.gz	records	5552530	form	równoczesno	równoczesny	adja			sgjp	sgjp
+różnica	sgjp-20261115.tab.gz	records	5554960	form	różnica	różnica	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+sadzone	sgjp-20261115.tab.gz	records	5563793	form	sadzone	sadzić	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff			sgjp	sgjp
+samodzielnieli	sgjp-20261115.tab.gz	records	5569646	form	samodzielnieli	samodzielnieć	praet:pl:m1:imperf			sgjp	sgjp
+samouświadomieniami	sgjp-20261115.tab.gz	records	5578136	form	samouświadomieniami	samouświadomienie	subst:pl:inst:n:ncol	nazwa_pospolita		sgjp	sgjp
+scharakteryzowany	sgjp-20261115.tab.gz	records	5589678	form	scharakteryzowany	scharakteryzować	ppas:sg:acc:m3:perf:aff			sgjp	sgjp
+scherleniem	sgjp-20261115.tab.gz	records	5590143	form	scherleniem	scherleć	ger:sg:inst:n:perf:aff			sgjp	sgjp
+sechlońskich	sgjp-20261115.tab.gz	records	5601660	form	sechlońskich	sechloński	adj:pl:acc:m1:pos			sgjp	sgjp
+seremnością	sgjp-20261115.tab.gz	records	5612173	form	seremnością	seremność	subst:sg:inst:f	nazwa_pospolita	gwar.	sgjp	sgjp
+serwisowaniami	sgjp-20261115.tab.gz	records	5613852	form	serwisowaniami	serwisować	ger:pl:inst:n:imperf:aff			sgjp	sgjp
+sforowania	sgjp-20261115.tab.gz	records	5620745	form	sforowania	sforować	ger:pl:nom.acc:n:imperf:aff		daw.	sgjp	sgjp
+sfraternizowaniu	sgjp-20261115.tab.gz	records	5621664	form	sfraternizowaniu	sfraternizować	ger:sg:dat.loc:n:perf:aff			sgjp	sgjp
+siatkarstwie	sgjp-20261115.tab.gz	records	5624868	form	siatkarstwie	siatkarstwo	subst:sg:loc:n:ncol	nazwa_pospolita		sgjp	sgjp
+niesidlonych	sgjp-20261115.tab.gz	records	5625710	form	niesidlonych	sidlić	ppas:pl:gen.loc:m1.m2.m3.f.n:imperf:neg			sgjp	sgjp
+siekierkowatościami	sgjp-20261115.tab.gz	records	5629232	form	siekierkowatościami	siekierkowatość	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
+niesierdząca	sgjp-20261115.tab.gz	records	5631342	form	niesierdząca	sierdzić	pact:sg:nom.voc:f:imperf:neg		przest.	sgjp	sgjp
+siwiały	sgjp-20261115.tab.gz	records	5638634	form	siwiały	siwieć	praet:pl:m2.m3.f.n:imperf			sgjp	sgjp
+siwieniach	sgjp-20261115.tab.gz	records	5638677	form	siwieniach	siwieć	ger:pl:loc:n:imperf:aff			sgjp	sgjp
+skarbimierzankom	sgjp-20261115.tab.gz	records	5647789	form	skarbimierzankom	skarbimierzanka	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+skrupulizowałyby	sgjp-20261115.tab.gz	records	5679775	form	skrupulizowałyby	skrupulizować	cond:pl:m2.m3.f.n:ter:imperf		daw.	sgjp	sgjp
+skumowałaś	sgjp-20261115.tab.gz	records	5690179	form	skumowałaś	skumować	praet:sg:f:sec:perf		rzad.	sgjp	sgjp
+smucili	sgjp-20261115.tab.gz	records	5705200	form	smucili	smucić	praet:pl:m1:imperf			sgjp	sgjp
+smugów	sgjp-20261115.tab.gz	records	5705287	form	smugów	smug	subst:pl:gen:m3	nazwa_pospolita		sgjp	sgjp
+smuknięciach	sgjp-20261115.tab.gz	records	5705742	form	smuknięciach	smuknąć	ger:pl:loc:n:perf:aff		daw.	sgjp	sgjp
+sokólskościach	sgjp-20261115.tab.gz	records	5714366	form	sokólskościach	sokólskość	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+somianeckości	sgjp-20261115.tab.gz	records	5717555	form	somianeckości	somianeckość	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
+sowiałbyś	sgjp-20261115.tab.gz	records	5721101	form	sowiałbyś	sowieć	cond:sg:m1.m2.m3:sec:imperf		daw.	sgjp	sgjp
+spały	sgjp-20261115.tab.gz	records	5730216	form	spały	spała	subst:pl:nom.acc.voc:f	nazwa_pospolita	leśn.	sgjp	sgjp
+spańszczyłem	sgjp-20261115.tab.gz	records	5730510	form	spańszczyłem	spańszczyć	praet:sg:m1.m2.m3:pri:perf			sgjp	sgjp
+spiskowałaś	sgjp-20261115.tab.gz	records	5741711	form	spiskowałaś	spiskować	praet:sg:f:sec:imperf			sgjp	sgjp
+spisowaliby	sgjp-20261115.tab.gz	records	5741874	form	spisowaliby	spisować	cond:pl:m1:ter:imperf		daw.	sgjp	sgjp
+spiżowaną	sgjp-20261115.tab.gz	records	5743385	form	spiżowaną	spiżować	ppas:sg:acc.inst:f:imperf:aff		daw.	sgjp	sgjp
+spotężnieniu	sgjp-20261115.tab.gz	records	5758225	form	spotężnieniu	spotężnieć	ger:sg:dat.loc:n:perf:aff			sgjp	sgjp
+spulchniałom	sgjp-20261115.tab.gz	records	5776484	form	spulchniałom	spulchnieć	praet:sg:n:pri:perf			sgjp	sgjp
+srożącym	sgjp-20261115.tab.gz	records	5788619	form	srożącym	srożyć	pact:pl:dat:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
+stalunkach	sgjp-20261115.tab.gz	records	5792245	form	stalunkach	stalunek	subst:pl:loc:m3	nazwa_pospolita		sgjp	sgjp
+starkowało	sgjp-20261115.tab.gz	records	5795626	form	starkowało	starkować	praet:sg:n:ter:perf			sgjp	sgjp
+starutkiej	sgjp-20261115.tab.gz	records	5800358	form	starutkiej	starutki	adj:sg:dat:f:pos			sgjp	sgjp
+stepowieliście	sgjp-20261115.tab.gz	records	5806943	form	stepowieliście	stepowieć	praet:pl:m1:sec:imperf			sgjp	sgjp
+straszna	sgjp-20261115.tab.gz	records	5817888	form	straszna	straszny	adj:sg:nom.voc:f:pos			sgjp	sgjp
+strąkowych	sgjp-20261115.tab.gz	records	5833633	form	strąkowych	strąkowy	adj:pl:acc:m1:pos			sgjp	sgjp
+studzicie	sgjp-20261115.tab.gz	records	5835027	form	studzicie	studzić	fin:pl:sec:imperf			sgjp	sgjp
+sublaponoidalność	sgjp-20261115.tab.gz	records	5846893	form	sublaponoidalność	sublaponoidalność	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+surowiało	sgjp-20261115.tab.gz	records	5859768	form	surowiało	surowieć	praet:sg:n:ter:imperf			sgjp	sgjp
+suwaność	sgjp-20261115.tab.gz	records	5861992	form	suwaność	suwaność	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+suwnicowości	sgjp-20261115.tab.gz	records	5862372	form	suwnicowości	suwnicowość	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
+swarnym	sgjp-20261115.tab.gz	records	5863237	form	swarnym	swarny	adj:sg:loc:m1.m2.m3.n:pos		daw.	sgjp	sgjp
+szacowanym	sgjp-20261115.tab.gz	records	5878786	form	szacowanym	szacować	ppas:pl:dat:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
+szalejcie	sgjp-20261115.tab.gz	records	5881167	form	szalejcie	szaleć	impt:pl:sec:imperf			sgjp	sgjp
+nieszamanizującym	sgjp-20261115.tab.gz	records	5881924	form	nieszamanizującym	szamanizować	pact:sg:inst.loc:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+szambami	sgjp-20261115.tab.gz	records	5882420	form	szambami	szambo	subst:pl:inst:n:ncol	nazwa_pospolita		sgjp	sgjp
+szanowanku	sgjp-20261115.tab.gz	records	5883514	form	szanowanku	szanowanko	subst:sg:dat:n:ncol	nazwa_pospolita		sgjp	sgjp
+szarzały	sgjp-20261115.tab.gz	records	5887123	form	szarzały	szarzeć	praet:pl:m2.m3.f.n:imperf			sgjp	sgjp
+szatrem	sgjp-20261115.tab.gz	records	5888820	form	szatrem	szatr	subst:sg:inst:m3	nazwa_pospolita	daw.	sgjp	sgjp
+szczypiącemu	sgjp-20261115.tab.gz	records	5897347	form	szczypiącemu	szczypać	pact:sg:dat:m1.m2.m3.n:imperf:aff			sgjp	sgjp
+szelmiłbyś	sgjp-20261115.tab.gz	records	5901074	form	szelmiłbyś	szelmić	cond:sg:m1.m2.m3:sec:imperf		rzad.	sgjp	sgjp
+szpiegowałobyś	sgjp-20261115.tab.gz	records	5922965	form	szpiegowałobyś	szpiegować	cond:sg:n:sec:imperf			sgjp	sgjp
+szroniącego	sgjp-20261115.tab.gz	records	5925872	form	szroniącego	szronić	pact:sg:gen:m1.m2.m3.n:imperf:aff			sgjp	sgjp
+sztabińskiego	sgjp-20261115.tab.gz	records	5926052	form	sztabińskiego	sztabiński	adj:sg:gen:m1.m2.m3.n:pos			sgjp	sgjp
+tabelaryzowały	sgjp-20261115.tab.gz	records	5958476	form	tabelaryzowały	tabelaryzować	praet:pl:m2.m3.f.n:imperf			sgjp	sgjp
+tamtejszej	sgjp-20261115.tab.gz	records	5966491	form	tamtejszej	tamtejszy	adj:sg:loc:f:pos			sgjp	sgjp
+tandeckim	sgjp-20261115.tab.gz	records	5966995	form	tandeckim	tandecki	adj:sg:inst:m1.m2.m3.n:pos		przest.	sgjp	sgjp
+tetryczne	sgjp-20261115.tab.gz	records	5993631	form	tetryczne	tetryczny	adj:pl:acc:m2.m3.f.n:pos		przest.	sgjp	sgjp
+nietranowieniem	sgjp-20261115.tab.gz	records	6010516	form	nietranowieniem	tranowić	ger:sg:inst:n:imperf:neg		daw.	sgjp	sgjp
+transeuropejskiej	sgjp-20261115.tab.gz	records	6011383	form	transeuropejskiej	transeuropejski	adj:sg:loc:f:pos			sgjp	sgjp
+transwestytami	sgjp-20261115.tab.gz	records	6015380	form	transwestytami	transwestyta	subst:pl:inst:m1	nazwa_pospolita		sgjp	sgjp
+troskliwościom	sgjp-20261115.tab.gz	records	6025458	form	troskliwościom	troskliwość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+trotuarowemu	sgjp-20261115.tab.gz	records	6025765	form	trotuarowemu	trotuarowy	adj:sg:dat:m1.m2.m3.n:pos			sgjp	sgjp
+trwożliwością	sgjp-20261115.tab.gz	records	6029036	form	trwożliwością	trwożliwość	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
+tryknął	sgjp-20261115.tab.gz	records	6030651	form	tryknął	tryknąć	praet:sg:m1.m2.m3:ter:perf			sgjp	sgjp
+trzasło	sgjp-20261115.tab.gz	records	6033506	form	trzasło	trzasnąć	praet:sg:n:perf		rzad.	sgjp	sgjp
+trzcinowej	sgjp-20261115.tab.gz	records	6034119	form	trzcinowej	trzcinowy	adj:sg:dat:f:pos			sgjp	sgjp
+trzepotliwościach	sgjp-20261115.tab.gz	records	6036404	form	trzepotliwościach	trzepotliwość	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+trzylistność	sgjp-20261115.tab.gz	records	6040386	form	trzylistność	trzylistność	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+trójpłatowcem	sgjp-20261115.tab.gz	records	6045668	form	trójpłatowcem	trójpłatowiec	subst:sg:inst:m2	nazwa_pospolita	pot.	sgjp	sgjp
+trójścienno	sgjp-20261115.tab.gz	records	6046686	form	trójścienno	trójścienny	adja			sgjp	sgjp
+turkusowościami	sgjp-20261115.tab.gz	records	6054218	form	turkusowościami	turkusowość	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
+tysiączłotowe	sgjp-20261115.tab.gz	records	6066090	form	tysiączłotowe	tysiączłotowy	adj:sg:acc:n:pos			sgjp	sgjp
+tytanie	sgjp-20261115.tab.gz	records	6066282	form	tytanie	tytan:Sm3	subst:sg:voc:m3	nazwa_pospolita	chem.	sgjp	sgjp
+tłumliwie	sgjp-20261115.tab.gz	records	6071725	form	tłumliwie	tłumliwie	adv:pos		daw.	sgjp	sgjp
+nieubrylancań	sgjp-20261115.tab.gz	records	6081548	form	nieubrylancań	ubrylancać	ger:pl:gen:n:imperf:neg			sgjp	sgjp
+nieubłagujący	sgjp-20261115.tab.gz	records	6083920	form	nieubłagujący	ubłagiwać	pact:sg:nom.voc:m1.m2.m3:imperf:neg			sgjp	sgjp
+uchybieniem	sgjp-20261115.tab.gz	records	6086904	form	uchybieniem	uchybienie	subst:sg:inst:n:ncol	nazwa_pospolita		sgjp	sgjp
+nieuciągającą	sgjp-20261115.tab.gz	records	6090635	form	nieuciągającą	uciągać	pact:sg:acc.inst:f:imperf:neg			sgjp	sgjp
+nieuczepiony	sgjp-20261115.tab.gz	records	6092631	form	nieuczepiony	uczepić	ppas:sg:acc:m3:perf:neg			sgjp	sgjp
+uczyniłobyś	sgjp-20261115.tab.gz	records	6094288	form	uczyniłobyś	uczynić	cond:sg:n:sec:perf			sgjp	sgjp
+nieudająca	sgjp-20261115.tab.gz	records	6097333	form	nieudająca	udawać	pact:sg:nom.voc:f:imperf:neg			sgjp	sgjp
+ugaszczaliby	sgjp-20261115.tab.gz	records	6114529	form	ugaszczaliby	ugaszczać	cond:pl:m1:ter:imperf			sgjp	sgjp
+ujazzawianiom	sgjp-20261115.tab.gz	records	6123612	form	ujazzawianiom	ujazzawiać	ger:pl:dat:n:imperf:aff		rzad.	sgjp	sgjp
+nieuklasyfikowanie	sgjp-20261115.tab.gz	records	6131790	form	nieuklasyfikowanie	uklasyfikować	ger:sg:nom.acc:n:perf:neg		przest.	sgjp	sgjp
+ulejecie	sgjp-20261115.tab.gz	records	6144465	form	ulejecie	ulać	fin:pl:sec:perf			sgjp	sgjp
+ulepszonym	sgjp-20261115.tab.gz	records	6145696	form	ulepszonym	ulepszyć	ppas:pl:dat:m1.m2.m3.f.n:perf:aff			sgjp	sgjp
+ulewną	sgjp-20261115.tab.gz	records	6145977	form	ulewną	ulewny	adj:sg:acc:f:pos			sgjp	sgjp
+ulirycznianiami	sgjp-20261115.tab.gz	records	6146847	form	ulirycznianiami	uliryczniać	ger:pl:inst:n:imperf:aff			sgjp	sgjp
+ultramontańskie	sgjp-20261115.tab.gz	records	6148806	form	ultramontańskie	ultramontański	adj:sg:acc:n:pos			sgjp	sgjp
+ultrasowskich	sgjp-20261115.tab.gz	records	6149101	form	ultrasowskich	ultrasowski	adj:pl:loc:m1.m2.m3.f.n:pos			sgjp	sgjp
+umierających	sgjp-20261115.tab.gz	records	6155117	form	umierających	umierająca	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+nieumilone	sgjp-20261115.tab.gz	records	6156402	form	nieumilone	umilić	ppas:sg:nom.acc.voc:n:perf:neg			sgjp	sgjp
+umilkającymi	sgjp-20261115.tab.gz	records	6156534	form	umilkającymi	umilkać	pact:pl:inst:m1.m2.m3.f.n:imperf:aff		daw.	sgjp	sgjp
+umistyczniający	sgjp-20261115.tab.gz	records	6156766	form	umistyczniający	umistyczniać	pact:pl:nom.voc:m1:imperf:aff			sgjp	sgjp
+unasienniłyście	sgjp-20261115.tab.gz	records	6165843	form	unasienniłyście	unasiennić	praet:pl:m2.m3.f.n:sec:perf			sgjp	sgjp
+uniedrożnianiu	sgjp-20261115.tab.gz	records	6167960	form	uniedrożnianiu	uniedrożniać	ger:sg:dat.loc:n:imperf:aff			sgjp	sgjp
+uniformizmów	sgjp-20261115.tab.gz	records	6172409	form	uniformizmów	uniformizm	subst:pl:gen:m3	nazwa_pospolita		sgjp	sgjp
+nieuniżeniem	sgjp-20261115.tab.gz	records	6174467	form	nieuniżeniem	uniżyć	ger:sg:inst:n:perf:neg		daw.	sgjp	sgjp
+unużyli	sgjp-20261115.tab.gz	records	6176408	form	unużyli	unużyć	praet:pl:m1:ter:perf		daw.	sgjp	sgjp
+uporządzeniami	sgjp-20261115.tab.gz	records	6194253	form	uporządzeniami	uporządzić	ger:pl:inst:n:perf:aff		daw.	sgjp	sgjp
+uposażacie	sgjp-20261115.tab.gz	records	6194363	form	uposażacie	uposażać	fin:pl:sec:imperf			sgjp	sgjp
+upozowujących	sgjp-20261115.tab.gz	records	6197139	form	upozowujących	upozowywać	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
+nieuprzedmiotowiających	sgjp-20261115.tab.gz	records	6202194	form	nieuprzedmiotowiających	uprzedmiotowiać	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:neg			sgjp	sgjp
+urlopowych	sgjp-20261115.tab.gz	records	6212128	form	urlopowych	urlopowy	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
+uronionym	sgjp-20261115.tab.gz	records	6213986	form	uronionym	uronić	ppas:sg:inst.loc:m1.m2.m3.n:perf:aff			sgjp	sgjp
+urymowawszy	sgjp-20261115.tab.gz	records	6216096	form	urymowawszy	urymować	pant:perf		daw.	sgjp	sgjp
+urzeczywiśćcie	sgjp-20261115.tab.gz	records	6217905	form	urzeczywiśćcie	urzeczywiścić	impt:pl:sec:perf			sgjp	sgjp
+urznęłyśmy	sgjp-20261115.tab.gz	records	6218661	form	urznęłyśmy	urznąć	praet:pl:m2.m3.f.n:pri:perf		rzad.	sgjp	sgjp
+nieurzędniczejącym	sgjp-20261115.tab.gz	records	6219361	form	nieurzędniczejącym	urzędniczeć	pact:sg:inst.loc:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+ustatecznianiom	sgjp-20261115.tab.gz	records	6233173	form	ustatecznianiom	ustateczniać	ger:pl:dat:n:imperf:aff			sgjp	sgjp
+utajnionemu	sgjp-20261115.tab.gz	records	6248552	form	utajnionemu	utajnić	ppas:sg:dat:m1.m2.m3.n:perf:aff			sgjp	sgjp
+nieuzielenieniach	sgjp-20261115.tab.gz	records	6281744	form	nieuzielenieniach	uzielenić	ger:pl:loc:n:perf:neg		daw.	sgjp	sgjp
+uścibolenia	sgjp-20261115.tab.gz	records	6289381	form	uścibolenia	uścibolić	ger:pl:nom.acc:n:perf:aff			sgjp	sgjp
+uśredniałybyśmy	sgjp-20261115.tab.gz	records	6292745	form	uśredniałybyśmy	uśredniać	cond:pl:m2.m3.f.n:pri:imperf			sgjp	sgjp
+uświerknąłbyś	sgjp-20261115.tab.gz	records	6293540	form	uświerknąłbyś	uświerknąć	cond:sg:m1.m2.m3:sec:perf		rzad.	sgjp	sgjp
+nieużeglownionym	sgjp-20261115.tab.gz	records	6295341	form	nieużeglownionym	użeglownić	ppas:pl:dat:m1.m2.m3.f.n:perf:neg			sgjp	sgjp
+niewcelowywany	sgjp-20261115.tab.gz	records	6318415	form	niewcelowywany	wcelowywać	ppas:sg:nom.voc:m1.m2.m3:imperf:neg			sgjp	sgjp
+wchłanianiu	sgjp-20261115.tab.gz	records	6319746	form	wchłanianiu	wchłanianie	subst:sg:loc:n:ncol	nazwa_pospolita		sgjp	sgjp
+wenezuelskością	sgjp-20261115.tab.gz	records	6331857	form	wenezuelskością	wenezuelskość	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
+widniutką	sgjp-20261115.tab.gz	records	6349300	form	widniutką	widniutki	adj:sg:inst:f:pos			sgjp	sgjp
+niewidzeniu	sgjp-20261115.tab.gz	records	6350365	form	niewidzeniu	widzieć	ger:sg:dat.loc:n:imperf:neg			sgjp	sgjp
+wielokilometrowego	sgjp-20261115.tab.gz	records	6358574	form	wielokilometrowego	wielokilometrowy	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+wieloskładnikowym	sgjp-20261115.tab.gz	records	6361617	form	wieloskładnikowym	wieloskładnikowy	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
+wieży	sgjp-20261115.tab.gz	records	6369857	form	wieży	wieża	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
+winnickich	sgjp-20261115.tab.gz	records	6375799	form	winnickich	winnicki	adj:pl:loc:m1.m2.m3.f.n:pos			sgjp	sgjp
+wiotkościom	sgjp-20261115.tab.gz	records	6378412	form	wiotkościom	wiotkość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+wjeżdżający	sgjp-20261115.tab.gz	records	6388728	form	wjeżdżający	wjeżdżać	pact:pl:nom.voc:m1:imperf:aff			sgjp	sgjp
+wklęsłymi	sgjp-20261115.tab.gz	records	6390592	form	wklęsłymi	wklęsły	adj:pl:inst:m1.m2.m3.f.n:pos			sgjp	sgjp
+wkraczająco	sgjp-20261115.tab.gz	records	6391879	form	wkraczająco	wkraczać	pacta			sgjp	sgjp
+wlubiałbym	sgjp-20261115.tab.gz	records	6397350	form	wlubiałbym	wlubiać	cond:sg:m1.m2.m3:pri:imperf		daw.	sgjp	sgjp
+wmarszczałybyśmy	sgjp-20261115.tab.gz	records	6398025	form	wmarszczałybyśmy	wmarszczać	cond:pl:m2.m3.f.n:pri:imperf			sgjp	sgjp
+wmówiłbym	sgjp-20261115.tab.gz	records	6401683	form	wmówiłbym	wmówić	cond:sg:m1.m2.m3:pri:perf			sgjp	sgjp
+wojacko	sgjp-20261115.tab.gz	records	6408006	form	wojacko	wojacko	adv:pos		daw.	sgjp	sgjp
+wokandę	sgjp-20261115.tab.gz	records	6410448	form	wokandę	wokanda	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+wolanowsko	sgjp-20261115.tab.gz	records	6410966	form	wolanowsko	wolanowsko	adv:pos			sgjp	sgjp
+niewpisujący	sgjp-20261115.tab.gz	records	6421571	form	niewpisujący	wpisywać	pact:pl:nom.voc:m1:imperf:neg			sgjp	sgjp
+wrzodności	sgjp-20261115.tab.gz	records	6434370	form	wrzodności	wrzodność	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
+wręczeniom	sgjp-20261115.tab.gz	records	6437316	form	wręczeniom	wręczyć	ger:pl:dat:n:perf:aff			sgjp	sgjp
+wsiadaj	sgjp-20261115.tab.gz	records	6438345	form	wsiadaj	wsiadać	impt:sg:sec:imperf			sgjp	sgjp
+wsiękaniom	sgjp-20261115.tab.gz	records	6439617	form	wsiękaniom	wsiękać	ger:pl:dat:n:imperf:aff		daw.	sgjp	sgjp
+wsiękło	sgjp-20261115.tab.gz	records	6439769	form	wsiękło	wsięknąć	praet:sg:n:perf		daw.	sgjp	sgjp
+niewspółczujących	sgjp-20261115.tab.gz	records	6445373	form	niewspółczujących	współczuć	pact:pl:acc:m1:imperf:neg			sgjp	sgjp
+niewspółmieszkającym	sgjp-20261115.tab.gz	records	6447739	form	niewspółmieszkającym	współmieszkać	pact:pl:dat:m1.m2.m3.f.n:imperf:neg		rzad.	sgjp	sgjp
+współrządzi	sgjp-20261115.tab.gz	records	6451091	form	współrządzi	współrządzić	fin:sg:ter:imperf			sgjp	sgjp
+wsuwałobym	sgjp-20261115.tab.gz	records	6458430	form	wsuwałobym	wsuwać	cond:sg:n:pri:imperf			sgjp	sgjp
+wtrząchając	sgjp-20261115.tab.gz	records	6468083	form	wtrząchając	wtrząchać	pcon:imperf			sgjp	sgjp
+wtrząchnęłaby	sgjp-20261115.tab.gz	records	6468374	form	wtrząchnęłaby	wtrząchnąć	cond:sg:f:ter:perf			sgjp	sgjp
+wujeczne	sgjp-20261115.tab.gz	records	6470798	form	wujeczne	wujeczny	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
+wybitnościach	sgjp-20261115.tab.gz	records	6481552	form	wybitnościach	wybitność	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+niewybrzękaniami	sgjp-20261115.tab.gz	records	6487488	form	niewybrzękaniami	wybrzękać	ger:pl:inst:n:perf:neg		rzad.	sgjp	sgjp
+wybrzękująco	sgjp-20261115.tab.gz	records	6487637	form	wybrzękująco	wybrzękiwać	pacta		rzad.	sgjp	sgjp
+wybłąkali	sgjp-20261115.tab.gz	records	6490850	form	wybłąkali	wybłąkać	praet:pl:m1:perf		daw.	sgjp	sgjp
+wycacań	sgjp-20261115.tab.gz	records	6491182	form	wycacań	wycacać	ger:pl:gen:n:perf:aff			sgjp	sgjp
+wychyliłybyście	sgjp-20261115.tab.gz	records	6498222	form	wychyliłybyście	wychylić	cond:pl:m2.m3.f.n:sec:perf			sgjp	sgjp
+wycieńczałby	sgjp-20261115.tab.gz	records	6501513	form	wycieńczałby	wycieńczać	cond:sg:m1.m2.m3:ter:imperf			sgjp	sgjp
+niewygawrowanie	sgjp-20261115.tab.gz	records	6536141	form	niewygawrowanie	wygawrować	ger:sg:nom.acc:n:perf:neg		łow.	sgjp	sgjp
+wyginięciach	sgjp-20261115.tab.gz	records	6537269	form	wyginięciach	wyginąć	ger:pl:loc:n:perf:aff			sgjp	sgjp
+wyinaczałobym	sgjp-20261115.tab.gz	records	6551263	form	wyinaczałobym	wyinaczać	cond:sg:n:pri:imperf			sgjp	sgjp
+wyjaśniał	sgjp-20261115.tab.gz	records	6553873	form	wyjaśniał	wyjaśnieć	praet:sg:m1.m2.m3:ter:perf		daw.	sgjp	sgjp
+niewykadrowywaną	sgjp-20261115.tab.gz	records	6557188	form	niewykadrowywaną	wykadrowywać	ppas:sg:acc.inst:f:imperf:neg			sgjp	sgjp
+wykazałaby	sgjp-20261115.tab.gz	records	6560929	form	wykazałaby	wykazać	cond:sg:f:ter:perf			sgjp	sgjp
+wykoszlawiłyśmy	sgjp-20261115.tab.gz	records	6569854	form	wykoszlawiłyśmy	wykoszlawić	praet:pl:m2.m3.f.n:pri:perf			sgjp	sgjp
+wykrojonych	sgjp-20261115.tab.gz	records	6573926	form	wykrojonych	wykroić	ppas:pl:acc:m1:perf:aff			sgjp	sgjp
+wykładniczości	sgjp-20261115.tab.gz	records	6582394	form	wykładniczości	wykładniczość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+wyludowiłyście	sgjp-20261115.tab.gz	records	6590040	form	wyludowiłyście	wyludowić	praet:pl:m2.m3.f.n:sec:perf			sgjp	sgjp
+wymieniu	sgjp-20261115.tab.gz	records	6601384	form	wymieniu	wymię	subst:sg:dat:n:ncol	nazwa_pospolita		sgjp	sgjp
+wynajmu	sgjp-20261115.tab.gz	records	6611565	form	wynajmu	wynajm	subst:sg:gen:m3	nazwa_pospolita	indyw.	sgjp	sgjp
+niewynicowującym	sgjp-20261115.tab.gz	records	6613597	form	niewynicowującym	wynicowywać	pact:sg:inst.loc:m1.m2.m3.n:imperf:neg		przest.	sgjp	sgjp
+wypaćkały	sgjp-20261115.tab.gz	records	6626907	form	wypaćkały	wypaćkać	praet:pl:m2.m3.f.n:perf		pot.	sgjp	sgjp
+wypryskałem	sgjp-20261115.tab.gz	records	6645600	form	wypryskałem	wypryskać:Vp	praet:sg:m1.m2.m3:pri:perf		rzad.	sgjp	sgjp
+niewyrudzeniu	sgjp-20261115.tab.gz	records	6664006	form	niewyrudzeniu	wyrudzieć	ger:sg:dat.loc:n:perf:neg			sgjp	sgjp
+wyrzucającemu	sgjp-20261115.tab.gz	records	6667422	form	wyrzucającemu	wyrzucać	pact:sg:dat:m1.m2.m3.n:imperf:aff			sgjp	sgjp
+wyróżnienia	sgjp-20261115.tab.gz	records	6669883	form	wyróżnienia	wyróżnić	ger:pl:nom.acc:n:perf:aff			sgjp	sgjp
+wyręczałeś	sgjp-20261115.tab.gz	records	6670664	form	wyręczałeś	wyręczać	praet:sg:m1.m2.m3:sec:imperf			sgjp	sgjp
+niewysklepianym	sgjp-20261115.tab.gz	records	6676685	form	niewysklepianym	wysklepiać	ppas:pl:dat:m1.m2.m3.f.n:imperf:neg			sgjp	sgjp
+wystawne	sgjp-20261115.tab.gz	records	6687814	form	wystawne	wystawny	adj:sg:acc:n:pos			sgjp	sgjp
+wystygała	sgjp-20261115.tab.gz	records	6692991	form	wystygała	wystygać	praet:sg:f:imperf		rzad.	sgjp	sgjp
+niewyszczerbiającemu	sgjp-20261115.tab.gz	records	6699897	form	niewyszczerbiającemu	wyszczerbiać	pact:sg:dat:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+wysępia	sgjp-20261115.tab.gz	records	6709464	form	wysępia	wysępiać	fin:sg:ter:imperf		pot.	sgjp	sgjp
+niewysłonecznianym	sgjp-20261115.tab.gz	records	6710493	form	niewysłonecznianym	wysłoneczniać	ppas:pl:dat:m1.m2.m3.f.n:imperf:neg			sgjp	sgjp
+wytaczałobyś	sgjp-20261115.tab.gz	records	6711806	form	wytaczałobyś	wytaczać	cond:sg:n:sec:imperf			sgjp	sgjp
+niewytryniającą	sgjp-20261115.tab.gz	records	6718748	form	niewytryniającą	wytryniać	pact:sg:acc.inst:f:imperf:neg			sgjp	sgjp
+niewytryskania	sgjp-20261115.tab.gz	records	6718972	form	niewytryskania	wytryskać:Vp	ger:sg:gen:n:perf:neg			sgjp	sgjp
+wytrząchiwany	sgjp-20261115.tab.gz	records	6721521	form	wytrząchiwany	wytrząchiwać	ppas:sg:nom.voc:m1.m2.m3:imperf:aff			sgjp	sgjp
+wytłukłyby	sgjp-20261115.tab.gz	records	6726474	form	wytłukłyby	wytłuc	cond:pl:m2.m3.f.n:ter:perf			sgjp	sgjp
+wywoławczości	sgjp-20261115.tab.gz	records	6736063	form	wywoławczości	wywoławczość	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
+niewyzbierane	sgjp-20261115.tab.gz	records	6739896	form	niewyzbierane	wyzbierać	ppas:sg:nom.acc.voc:n:perf:neg			sgjp	sgjp
+wyłysiałą	sgjp-20261115.tab.gz	records	6750892	form	wyłysiałą	wyłysiały	adj:sg:acc:f:pos			sgjp	sgjp
+wyścigiem	sgjp-20261115.tab.gz	records	6752430	form	wyścigiem	wyścig	subst:sg:inst:m3	nazwa_pospolita		sgjp	sgjp
+wyścignięcia	sgjp-20261115.tab.gz	records	6752605	form	wyścignięcia	wyścignąć	ger:pl:nom.acc:n:perf:aff		przest.	sgjp	sgjp
+wślizgałyby	sgjp-20261115.tab.gz	records	6789564	form	wślizgałyby	wślizgać:Vp	cond:pl:m2.m3.f.n:ter:perf		rzad.	sgjp	sgjp
+zaaprowidowania	sgjp-20261115.tab.gz	records	6795472	form	zaaprowidowania	zaaprowidować	ger:pl:nom.acc:n:perf:aff			sgjp	sgjp
+zaawansowywałam	sgjp-20261115.tab.gz	records	6796810	form	zaawansowywałam	zaawansowywać	praet:sg:f:pri:imperf			sgjp	sgjp
+zabużańską	sgjp-20261115.tab.gz	records	6811091	form	zabużańską	zabużański	adj:sg:acc:f:pos			sgjp	sgjp
+zacharczeniem	sgjp-20261115.tab.gz	records	6814279	form	zacharczeniem	zacharczeć	ger:sg:inst:n:perf:aff			sgjp	sgjp
+zachluśnięto	sgjp-20261115.tab.gz	records	6816242	form	zachluśnięto	zachlusnąć	imps:perf		rzad.	sgjp	sgjp
+niezaciukiwanego	sgjp-20261115.tab.gz	records	6826195	form	niezaciukiwanego	zaciukiwać	ppas:sg:acc:m1.m2:imperf:neg			sgjp	sgjp
+zaciągnięciach	sgjp-20261115.tab.gz	records	6826511	form	zaciągnięciach	zaciągnąć	ger:pl:loc:n:perf:aff			sgjp	sgjp
+zaczipowania	sgjp-20261115.tab.gz	records	6831563	form	zaczipowania	zaczipować	ger:sg:gen:n:perf:aff			sgjp	sgjp
+niezadrwienie	sgjp-20261115.tab.gz	records	6841179	form	niezadrwienie	zadrwić	ger:sg:nom.acc:n:perf:neg			sgjp	sgjp
+niezadzierżanym	sgjp-20261115.tab.gz	records	6847630	form	niezadzierżanym	zadzierżeć	ppas:pl:dat:m1.m2.m3.f.n:perf:neg		daw.	sgjp	sgjp
+niezadłużonemu	sgjp-20261115.tab.gz	records	6849686	form	niezadłużonemu	zadłużyć	ppas:sg:dat:m1.m2.m3.n:perf:neg			sgjp	sgjp
+zafałszowującemu	sgjp-20261115.tab.gz	records	6852376	form	zafałszowującemu	zafałszowywać	pact:sg:dat:m1.m2.m3.n:imperf:aff			sgjp	sgjp
+zagajaczów	sgjp-20261115.tab.gz	records	6856368	form	zagajaczów	zagajacz	subst:pl:gen.acc:m1	nazwa_pospolita		sgjp	sgjp
+zahasa	sgjp-20261115.tab.gz	records	6874739	form	zahasa	zahasać	fin:sg:ter:perf			sgjp	sgjp
+zajałowiałe	sgjp-20261115.tab.gz	records	6881098	form	zajałowiałe	zajałowiały	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+zajezdności	sgjp-20261115.tab.gz	records	6881784	form	zajezdności	zajezdność	subst:sg:voc:f	nazwa_pospolita	przest.	sgjp	sgjp
+zaklejanym	sgjp-20261115.tab.gz	records	6891297	form	zaklejanym	zaklejać	ppas:pl:dat:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
+niezaklocowana	sgjp-20261115.tab.gz	records	6892611	form	niezaklocowana	zaklocować	ppas:sg:nom.voc:f:perf:neg			sgjp	sgjp
+zakolegowaniom	sgjp-20261115.tab.gz	records	6894859	form	zakolegowaniom	zakolegować	ger:pl:dat:n:perf:aff			sgjp	sgjp
+niezakonotowanych	sgjp-20261115.tab.gz	records	6896389	form	niezakonotowanych	zakonotować	ppas:pl:acc:m1:perf:neg			sgjp	sgjp
+niezakopertowane	sgjp-20261115.tab.gz	records	6897281	form	niezakopertowane	zakopertować	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:neg			sgjp	sgjp
+zakraszeniem	sgjp-20261115.tab.gz	records	6900547	form	zakraszeniem	zakrasić	ger:sg:inst:n:perf:aff		daw.	sgjp	sgjp
+zakrążanego	sgjp-20261115.tab.gz	records	6905455	form	zakrążanego	zakrążać	ppas:sg:gen:m1.m2.m3.n:imperf:aff			sgjp	sgjp
+zalgnęłom	sgjp-20261115.tab.gz	records	6915975	form	zalgnęłom	zalgnąć	praet:sg:n:pri:perf		daw.	sgjp	sgjp
+zamgławiliśmy	sgjp-20261115.tab.gz	records	6925052	form	zamgławiliśmy	zamgławić	praet:pl:m1:pri:perf			sgjp	sgjp
+zanudzany	sgjp-20261115.tab.gz	records	6942376	form	zanudzany	zanudzać	ppas:sg:nom.voc:m1.m2.m3:imperf:aff			sgjp	sgjp
+zaodrzanach	sgjp-20261115.tab.gz	records	6945211	form	zaodrzanach	zaodrzanin	subst:pl:loc:m1	nazwa_pospolita	daw.	sgjp	sgjp
+niezaparowanym	sgjp-20261115.tab.gz	records	6951990	form	niezaparowanym	zaparować	ppas:sg:inst.loc:m1.m2.m3.n:perf:neg			sgjp	sgjp
+zapchana	sgjp-20261115.tab.gz	records	6954992	form	zapchana	zapchać	ppas:sg:nom.voc:f:perf:aff			sgjp	sgjp
+zapełzliście	sgjp-20261115.tab.gz	records	6956621	form	zapełzliście	zapełznąć	praet:pl:m1:sec:perf			sgjp	sgjp
+niezapiłowane	sgjp-20261115.tab.gz	records	6960796	form	niezapiłowane	zapiłować	ppas:sg:nom.acc.voc:n:perf:neg			sgjp	sgjp
+zarajcowaliście	sgjp-20261115.tab.gz	records	6982890	form	zarajcowaliście	zarajcować	praet:pl:m1:sec:perf			sgjp	sgjp
+zaranione	sgjp-20261115.tab.gz	records	6983157	form	zaranione	zaranić	ppas:sg:nom.acc.voc:n:perf:aff		daw.	sgjp	sgjp
+zaruszała	sgjp-20261115.tab.gz	records	6989025	form	zaruszała	zaruszać	praet:sg:f:ter:perf			sgjp	sgjp
+zaryzykowali	sgjp-20261115.tab.gz	records	6990491	form	zaryzykowali	zaryzykować	praet:pl:m1:perf			sgjp	sgjp
+zasiniłabym	sgjp-20261115.tab.gz	records	6997897	form	zasiniłabym	zasinić	cond:sg:f:pri:perf			sgjp	sgjp
+zastrzeganiami	sgjp-20261115.tab.gz	records	7010086	form	zastrzeganiami	zastrzegać	ger:pl:inst:n:imperf:aff			sgjp	sgjp
+zastępowanym	sgjp-20261115.tab.gz	records	7012019	form	zastępowanym	zastępować	ppas:pl:dat:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
+niezaswędzającym	sgjp-20261115.tab.gz	records	7013992	form	niezaswędzającym	zaswędzać	pact:sg:inst.loc:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+zaszantażowaniom	sgjp-20261115.tab.gz	records	7016696	form	zaszantażowaniom	zaszantażować	ger:pl:dat:n:perf:aff			sgjp	sgjp
+zaszantażowawszy	sgjp-20261115.tab.gz	records	7016707	form	zaszantażowawszy	zaszantażować	pant:perf			sgjp	sgjp
+zaszczypkę	sgjp-20261115.tab.gz	records	7018896	form	zaszczypkę	zaszczypka	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+zaszeleścili	sgjp-20261115.tab.gz	records	7019367	form	zaszeleścili	zaszeleścić	praet:pl:m1:ter:perf			sgjp	sgjp
+zasłania	sgjp-20261115.tab.gz	records	7025625	form	zasłania	zasłać:Vp~cielę	ger:sg:gen:n:perf:aff			sgjp	sgjp
+niezatwardzanego	sgjp-20261115.tab.gz	records	7037696	form	niezatwardzanego	zatwardzać	ppas:sg:gen:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+zawite	sgjp-20261115.tab.gz	records	7053640	form	zawite	zawity	adj:pl:nom.voc:m2.m3.f.n:pos		praw.	sgjp	sgjp
+zawiślani	sgjp-20261115.tab.gz	records	7054720	form	zawiślani	zawiślany	adj:pl:nom.voc:m1:pos		przest.	sgjp	sgjp
+zawołżańsku	sgjp-20261115.tab.gz	records	7057382	form	zawołżańsku	zawołżański	adjp:dat			sgjp	sgjp
+zaznaczonego	sgjp-20261115.tab.gz	records	7064273	form	zaznaczonego	zaznaczyć	ppas:sg:gen:m1.m2.m3.n:perf:aff			sgjp	sgjp
+zaśmiecimy	sgjp-20261115.tab.gz	records	7073268	form	zaśmiecimy	zaśmiecić	fin:pl:pri:perf			sgjp	sgjp
+zaśpiewałabyś	sgjp-20261115.tab.gz	records	7075069	form	zaśpiewałabyś	zaśpiewać	cond:sg:f:sec:perf			sgjp	sgjp
+niezażgnięta	sgjp-20261115.tab.gz	records	7078645	form	niezażgnięta	zażgnąć	ppas:sg:nom.voc:f:perf:neg		przest.	sgjp	sgjp
+zażydziłbyś	sgjp-20261115.tab.gz	records	7079095	form	zażydziłbyś	zażydzić	cond:sg:m1.m2.m3:sec:perf			sgjp	sgjp
+zbielonego	sgjp-20261115.tab.gz	records	7086597	form	zbielonego	zbielić	ppas:sg:acc:m1.m2:perf:aff			sgjp	sgjp
+zbrodzisz	sgjp-20261115.tab.gz	records	7093545	form	zbrodzisz	zbrodzić	fin:sg:sec:perf		przest.	sgjp	sgjp
+zbrzydzony	sgjp-20261115.tab.gz	records	7096246	form	zbrzydzony	zbrzydzić	ppas:sg:nom.voc:m1.m2.m3:perf:aff			sgjp	sgjp
+niezbyrkających	sgjp-20261115.tab.gz	records	7098885	form	niezbyrkających	zbyrkać	pact:pl:acc:m1:imperf:neg			sgjp	sgjp
+zbyłaś	sgjp-20261115.tab.gz	records	7099720	form	zbyłaś	zbyć	praet:sg:f:sec:perf			sgjp	sgjp
+zdoiłbym	sgjp-20261115.tab.gz	records	7117383	form	zdoiłbym	zdoić	cond:sg:m1.m2.m3:pri:perf			sgjp	sgjp
+zdubluj	sgjp-20261115.tab.gz	records	7122562	form	zdubluj	zdublować	impt:sg:sec:perf			sgjp	sgjp
+niezdyskryminowanym	sgjp-20261115.tab.gz	records	7125781	form	niezdyskryminowanym	zdyskryminować	ppas:pl:dat:m1.m2.m3.f.n:perf:neg			sgjp	sgjp
+niezeschnięciami	sgjp-20261115.tab.gz	records	7137455	form	niezeschnięciami	zeschnąć	ger:pl:inst:n:perf:neg			sgjp	sgjp
+zeskalonymi	sgjp-20261115.tab.gz	records	7139030	form	zeskalonymi	zeskalić	ppas:pl:inst:m1.m2.m3.f.n:perf:aff			sgjp	sgjp
+zestarzało	sgjp-20261115.tab.gz	records	7143242	form	zestarzało	zestarzały	adja			sgjp	sgjp
+zestrofował	sgjp-20261115.tab.gz	records	7145091	form	zestrofował	zestrofować	praet:sg:m1.m2.m3:perf		daw.	sgjp	sgjp
+niezeszarpania	sgjp-20261115.tab.gz	records	7148725	form	niezeszarpania	zeszarpać	ger:pl:nom.acc:n:perf:neg		przest.	sgjp	sgjp
+niezeszlifowaniach	sgjp-20261115.tab.gz	records	7150578	form	niezeszlifowaniach	zeszlifować	ger:pl:loc:n:perf:neg			sgjp	sgjp
+niezesłabnięciami	sgjp-20261115.tab.gz	records	7153162	form	niezesłabnięciami	zesłabnąć	ger:pl:inst:n:perf:neg			sgjp	sgjp
+zeuropejczeniem	sgjp-20261115.tab.gz	records	7155488	form	zeuropejczeniem	zeuropejczyć	ger:sg:inst:n:perf:aff		daw.	sgjp	sgjp
+zezłociłom	sgjp-20261115.tab.gz	records	7157825	form	zezłociłom	zezłocić	praet:sg:n:pri:perf			sgjp	sgjp
+zgiełku	sgjp-20261115.tab.gz	records	7164446	form	zgiełku	zgiełk	subst:sg:gen:m3	nazwa_pospolita		sgjp	sgjp
+zglajchszachtowani	sgjp-20261115.tab.gz	records	7165063	form	zglajchszachtowani	zglajchszachtować	ppas:pl:nom.voc:m1:perf:aff		pot.	sgjp	sgjp
+niezglanowania	sgjp-20261115.tab.gz	records	7165227	form	niezglanowania	zglanować	ger:sg:gen:n:perf:neg			sgjp	sgjp
+niezgmatwane	sgjp-20261115.tab.gz	records	7165655	form	niezgmatwane	zgmatwać	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:neg			sgjp	sgjp
+zgorzelowo	sgjp-20261115.tab.gz	records	7168180	form	zgorzelowo	zgorzelowy	adja			sgjp	sgjp
+niezgrzanie	sgjp-20261115.tab.gz	records	7173246	form	niezgrzanie	zgrzać	ger:sg:nom.acc:n:perf:neg			sgjp	sgjp
+zgręplują	sgjp-20261115.tab.gz	records	7174998	form	zgręplują	zgręplować	fin:pl:ter:perf			sgjp	sgjp
+zgłoskotwórczym	sgjp-20261115.tab.gz	records	7177725	form	zgłoskotwórczym	zgłoskotwórczy	adj:sg:loc:m1.m2.m3.n:pos		jęz.	sgjp	sgjp
+zhandlowanym	sgjp-20261115.tab.gz	records	7179547	form	zhandlowanym	zhandlować	ppas:sg:inst.loc:m1.m2.m3.n:perf:aff		pot.	sgjp	sgjp
+zhitleryzowano	sgjp-20261115.tab.gz	records	7181327	form	zhitleryzowano	zhitleryzować	imps:perf			sgjp	sgjp
+zipnęłoby	sgjp-20261115.tab.gz	records	7192051	form	zipnęłoby	zipnąć	cond:sg:n:ter:perf			sgjp	sgjp
+zjadałoby	sgjp-20261115.tab.gz	records	7194069	form	zjadałoby	zjadać	cond:sg:n:ter:imperf			sgjp	sgjp
+niezjechań	sgjp-20261115.tab.gz	records	7195065	form	niezjechań	zjechać	ger:pl:gen:n:perf:neg			sgjp	sgjp
+zmilczałoś	sgjp-20261115.tab.gz	records	7217578	form	zmilczałoś	zmilczeć	praet:sg:n:sec:perf			sgjp	sgjp
+zmocuje	sgjp-20261115.tab.gz	records	7221167	form	zmocuje	zmocować	fin:sg:ter:perf			sgjp	sgjp
+zoosemiotyka	sgjp-20261115.tab.gz	records	7249932	form	zoosemiotyka	zoosemiotyka	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+zramoleć	sgjp-20261115.tab.gz	records	7253594	form	zramoleć	zramoleć	inf:perf		pot.	sgjp	sgjp
+niezrzeknięciu	sgjp-20261115.tab.gz	records	7268782	form	niezrzeknięciu	zrzec	ger:sg:dat.loc:n:perf:neg			sgjp	sgjp
+zsączają	sgjp-20261115.tab.gz	records	7282078	form	zsączają	zsączać	fin:pl:ter:imperf			sgjp	sgjp
+zuniwersalizowaniach	sgjp-20261115.tab.gz	records	7284442	form	zuniwersalizowaniach	zuniwersalizować	ger:pl:loc:n:perf:aff			sgjp	sgjp
+zwokalizowali	sgjp-20261115.tab.gz	records	7300930	form	zwokalizowali	zwokalizować	praet:pl:m1:perf			sgjp	sgjp
+niezłabędzeniach	sgjp-20261115.tab.gz	records	7311258	form	niezłabędzeniach	złabędzieć	ger:pl:loc:n:perf:neg		indyw.	sgjp	sgjp
+Łanuch	sgjp-20261115.tab.gz	records	7331714	form	Łanuch	Łanucha:Sf	subst:pl:gen:f	nazwisko		sgjp	sgjp
+Łęcznowola	sgjp-20261115.tab.gz	records	7344889	form	Łęcznowola	Łęcznowola	subst:sg:nom:f	nazwa_geograficzna		sgjp	sgjp
+łepskiej	sgjp-20261115.tab.gz	records	7357602	form	łepskiej	łepski	adj:sg:gen:f:pos			sgjp	sgjp
+łękowaceniem	sgjp-20261115.tab.gz	records	7373282	form	łękowaceniem	łękowacieć	ger:sg:inst:n:imperf:aff		rzad.	sgjp	sgjp
+Ślepeckimi	sgjp-20261115.tab.gz	records	7375520	form	Ślepeckimi	Ślepecki	subst:pl:inst:m1	nazwisko		sgjp	sgjp
+Świerski	sgjp-20261115.tab.gz	records	7382296	form	Świerski	Świerski	subst:sg:nom:m1	nazwisko		sgjp	sgjp
+ściągnięciu	sgjp-20261115.tab.gz	records	7391669	form	ściągnięciu	ściągnąć	ger:sg:dat.loc:n:perf:aff			sgjp	sgjp
+ślusarniom	sgjp-20261115.tab.gz	records	7396578	form	ślusarniom	ślusarnia	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+śpiwór	sgjp-20261115.tab.gz	records	7402956	form	śpiwór	śpiwór	subst:sg:nom.acc:m3	nazwa_pospolita		sgjp	sgjp
+świerkłobyś	sgjp-20261115.tab.gz	records	7411957	form	świerkłobyś	świerknąć:Vp	cond:sg:n:sec:perf			sgjp	sgjp
+Żołny	sgjp-20261115.tab.gz	records	7426065	form	Żołny	Żołna:Sf	subst:sg:gen:f	nazwisko		sgjp	sgjp
+żelazowanego	sgjp-20261115.tab.gz	records	7439520	form	żelazowanego	żelazować	ppas:sg:gen:m1.m2.m3.n:imperf:aff		techn.	sgjp	sgjp
+żołądkujące	sgjp-20261115.tab.gz	records	7444788	form	żołądkujące	żołądkować	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff			sgjp	sgjp
+żylaku	sgjp-20261115.tab.gz	records	7449867	form	żylaku	żylak	subst:sg:voc:m3	nazwa_pospolita		sgjp	sgjp
+żytko	sgjp-20261115.tab.gz	records	7450770	form	żytko	żytko	subst:sg:nom.acc.voc:n:ncol	nazwa_pospolita		sgjp	sgjp
