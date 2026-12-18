@@ -46,7 +46,7 @@ if TYPE_CHECKING:
 
 # Two thousand or so of several million words, under the 512 kB limit.
 DEFAULT_WORD_LIST_MODULUS = 3000
-_BUCKETS = 64
+BUCKETS = 64
 _PART_SEPARATOR = "\x1e"
 # Soft hyphens and zero-width characters make look-alike duplicates.
 _INVISIBLE = re.compile("[\u00ad\u200b-\u200f\ufe0f]")
@@ -126,7 +126,7 @@ def _clean(value: str) -> str:
     return " ".join(_INVISIBLE.sub("", value).split())
 
 
-def _clean_word(value: str) -> str:
+def clean_word(value: str) -> str:
     """Clean a word and cut what a source glued to its end."""
     return _clean(value).partition("{{")[0].rstrip(_GLUED)
 
@@ -134,12 +134,12 @@ def _clean_word(value: str) -> str:
 def _record(
     entry: Entry, source_id: str, facts: Facts, counts: Counts
 ) -> None:
-    lemma = _clean_word(entry.lemma)
+    lemma = clean_word(entry.lemma)
     if lemma and is_word(lemma):
         facts[lemma.lower()].update(
             (("sources", source_id), ("lemma_in", source_id))
         )
-    token = _clean_word(entry.form)
+    token = clean_word(entry.form)
     # Agglutinates (``m``, ``śmy``) are pieces of words, not words.
     if not token or not is_word(token) or entry.pos.startswith("aglt"):
         return
@@ -168,21 +168,22 @@ def _record(
         counts[word, source_id] += 1
 
 
-def _bucket_of(word: str) -> int:
-    return zlib.crc32(word.encode("utf-8")) % _BUCKETS
+def bucket_of(word: str) -> int:
+    """Return the bucket a word's rows are spilled into."""
+    return zlib.crc32(word.encode("utf-8")) % BUCKETS
 
 
 def _dump(directory: Path, name: str, facts: Facts, counts: Counts) -> None:
     """Write what was gathered into one file per bucket."""
     facts_of: list[dict[str, set[tuple[str, str]]]] = [
-        {} for _ in range(_BUCKETS)
+        {} for _ in range(BUCKETS)
     ]
     for word, found in facts.items():
-        facts_of[_bucket_of(word)][word] = found
-    counts_of: list[Counts] = [Counter() for _ in range(_BUCKETS)]
+        facts_of[bucket_of(word)][word] = found
+    counts_of: list[Counts] = [Counter() for _ in range(BUCKETS)]
     for (word, source), count in counts.items():
-        counts_of[_bucket_of(word)][word, source] = count
-    for bucket in range(_BUCKETS):
+        counts_of[bucket_of(word)][word, source] = count
+    for bucket in range(BUCKETS):
         path = directory / f"{bucket:02}-{name}.pkl"
         with path.open("wb") as handle:
             pickle.dump((facts_of[bucket], counts_of[bucket]), handle)
@@ -354,7 +355,7 @@ def collect_words(options: WordsOptions | None = None) -> WordsResult:
         ):
             pass
         for part, found, counted in parallel_map(
-            partial(_merge_bucket, tmp, public), list(range(_BUCKETS)), workers
+            partial(_merge_bucket, tmp, public), list(range(BUCKETS)), workers
         ):
             parts.append(part)
             stats.update(counted)

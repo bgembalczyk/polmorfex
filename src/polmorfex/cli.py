@@ -130,6 +130,7 @@ def _cmd_word_relations(args: argparse.Namespace) -> None:
         f"{result.identity_forms.path}\n"
         f"  derivations:        {result.derivations.rows} -> "
         f"{result.derivations.path}\n"
+        f"  relations:          {result.relations}\n"
         f"  ambiguous:          {result.ambiguous.rows} -> "
         f"{result.ambiguous.path}\n"
         f"  deferred proper names:  {result.deferred_proper_names.rows} -> "

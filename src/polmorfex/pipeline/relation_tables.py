@@ -42,6 +42,7 @@ if TYPE_CHECKING:
         DerivMeta,
         PartitionedRelations,
     )
+    from polmorfex.pipeline.relations import Relations
     from polmorfex.pipeline.word_relations import WordRelationsOptions
 
 
@@ -496,10 +497,11 @@ def write_relations_summary(
     upstream: tuple[Path, int],
     written: WrittenRelationTables,
     rule_summaries: list[dict[str, object]],
-    wfn_summary: dict[str, object],
+    extras: tuple[dict[str, object], Relations],
 ) -> None:
     """Write ``SUMMARY.yaml`` describing the written tables."""
     stage01_path, lemma_count = upstream
+    wfn_summary, relations = extras
     summary = {
         "stage": WORD_RELATIONS_DIRNAME,
         "case_normalization": "lowercase",
@@ -512,7 +514,8 @@ def write_relations_summary(
             "inflectional and derivational sources (ambiguous.tsv). "
             "Clean categories set aside for later stages live under "
             "deferred/; conflicts requiring linguistic knowledge live "
-            "under linguistic/."
+            "under linguistic/. relations.tsv lists, apart from those, "
+            "every relation found between any two Stage 01 words."
         ),
         "upstream_stage": {
             "stage": WORDS_DIRNAME,
@@ -526,7 +529,9 @@ def write_relations_summary(
             "identity_forms": written.identity_forms[1],
             "derivations": written.derivations[1],
             "ambiguous": written.ambiguous[1],
+            "relations": relations.table,
         },
+        "stats": relations.stats,
         "deferred": {
             "rules": [
                 written.deferred_proper_names[1],
@@ -545,7 +550,8 @@ def write_relations_summary(
             ],
         },
         "filtering": {
-            "rules": rule_summaries,
+            "rules": [*rule_summaries, relations.removed],
         },
     }
-    write_summary_yaml(summary_path, summary)
+    # Counts only, so the effect of a source shows in Git.
+    write_summary_yaml(summary_path, summary, public_keys=("stats",))

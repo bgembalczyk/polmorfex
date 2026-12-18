@@ -1,0 +1,59 @@
+"""Tests for the relations between all words of Stage 01."""
+
+from typing import TYPE_CHECKING
+
+from polmorfex.core.word_readers import Entry
+from polmorfex.pipeline.relations import entry_relations
+from polmorfex.pipeline.word_relations import (
+    WordRelationsOptions,
+    build_word_relations,
+)
+from polmorfex.pipeline.words import WordsOptions, collect_words
+from tests.test_base_lemmas_and_relations import _create_fixture_sources
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+
+def test_an_entry_relates_a_form_to_its_lemma() -> None:
+    """The same word and an agglutinate relate nothing."""
+    found = list(entry_relations(Entry("Koty", "kot")))
+    assert found == [("koty", "kot", "inflection")]
+    assert not list(entry_relations(Entry("kot", "Kot")))
+    assert not list(entry_relations(Entry("śmy", "być", "aglt:pl:pri")))
+
+
+def test_relations_cover_the_word_list(tmp_path: Path) -> None:
+    """Sampled rows name open-licensed sources only."""
+    sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
+    collect_words(
+        WordsOptions(
+            sources_dir=sources_dir,
+            downloads_dir=downloads_dir,
+            output_dir=tmp_path / "words",
+            workers=1,
+        )
+    )
+    result = build_word_relations(
+        WordRelationsOptions(
+            words_dir=tmp_path / "words",
+            sources_dir=sources_dir,
+            downloads_dir=downloads_dir,
+            output_dir=tmp_path / "out",
+            workers=1,
+        )
+    )
+    header, *rows = (
+        (tmp_path / "out" / "relations.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert header == "word\tother\trelation\tsources"
+    assert rows == sorted(rows)
+    pairs = {tuple(row.split("\t")[:3]) for row in rows}
+    assert ("słowa", "słowo", "inflection") in pairs
+    sample = (tmp_path / "out" / "sample_relations.tsv").read_text(
+        encoding="utf-8"
+    )
+    assert "słowa\tsłowo\tinflection\t" in sample
+    assert result.relations["words_with_relation"]

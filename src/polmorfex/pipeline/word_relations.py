@@ -44,6 +44,7 @@ from polmorfex.pipeline.relation_tables import (
     write_relation_tables,
     write_relations_summary,
 )
+from polmorfex.pipeline.relations import build_relations
 from polmorfex.sources import find_manifest
 
 if TYPE_CHECKING:
@@ -59,6 +60,8 @@ DEFAULT_POLIMORF_CONFLICT_MODULUS = 25
 DEFAULT_MULTI_LEMMA_MODULUS = 150
 DEFAULT_DERIVATION_MODULUS = 20
 DEFAULT_AMBIGUOUS_MODULUS = 5
+# Millions of pairs: a couple of thousand reach the committed sample.
+DEFAULT_RELATION_MODULUS = 3000
 _MORPHYNET_COLUMNS = 6
 
 type WorkerOutput = tuple[
@@ -90,6 +93,7 @@ class WordRelationsOptions:
     multi_lemma_sample_modulus: int = DEFAULT_MULTI_LEMMA_MODULUS
     derivation_sample_modulus: int = DEFAULT_DERIVATION_MODULUS
     ambiguous_sample_modulus: int = DEFAULT_AMBIGUOUS_MODULUS
+    relation_sample_modulus: int = DEFAULT_RELATION_MODULUS
     workers: int | None = None
 
 
@@ -112,6 +116,7 @@ class WordRelationsResult:
     deferred_polimorf_conflicts: TableInfo
     summary_path: Path
     removed_by_rule: dict[str, int]
+    relations: dict[str, object]
     elapsed_seconds: float
     workers: int
 
@@ -309,6 +314,9 @@ def build_word_relations(
     count = worker_count(opts.workers)
     words_path = opts.words_dir / WORDS_FILENAME
     allowed = frozenset(load_lemma_masks(words_path))
+    summary_path = prepare_output_dir(opts.output_dir)
+    # Run first: it frees its memory before the pair tables are built.
+    relations = build_relations(opts, words_path, count)
 
     raw_infl, infl_meta, annotations, rej_infl = _collect_inflections(
         opts, allowed, count
@@ -361,7 +369,6 @@ def build_word_relations(
         )
     )
 
-    summary_path = prepare_output_dir(opts.output_dir)
     public_sources = public_source_mask(opts.sources_dir)
     removed_by_rule, rule_summaries = write_removed_logs(
         opts.output_dir,
@@ -381,7 +388,7 @@ def build_word_relations(
         (words_path, len(allowed)),
         written,
         rule_summaries,
-        wfn_summary,
+        (wfn_summary, relations),
     )
 
     return WordRelationsResult(
@@ -400,6 +407,7 @@ def build_word_relations(
         deferred_polimorf_conflicts=written.deferred_polimorf_conflicts[0],
         summary_path=summary_path,
         removed_by_rule=removed_by_rule,
+        relations=relations.stats,
         elapsed_seconds=round(time.perf_counter() - t0, 2),
         workers=count,
     )
