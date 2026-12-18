@@ -25,11 +25,11 @@ from polmorfex.core.source_flags import (
     public_source_mask,
     source_names,
 )
-from polmorfex.pipeline.base_lemmas.constants import ITEM_COLUMN
 from polmorfex.pipeline.base_lemmas.options import (
     BaseLemmasOptions,
 )
 from polmorfex.pipeline.base_lemmas.result import BaseLemmasResult
+from polmorfex.pipeline.constants import ITEM_COLUMN
 
 
 @atomic_stage(BaseLemmasOptions)
