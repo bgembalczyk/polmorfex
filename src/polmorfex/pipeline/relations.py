@@ -44,6 +44,7 @@ RELATION_SOURCES = frozenset(
         "ccpl",
         "kaikki_enwiktionary",
         "kaikki_plwiktionary",
+        "klauze_dog_names",
         "unisegments_metamorphosis",
     }
 )

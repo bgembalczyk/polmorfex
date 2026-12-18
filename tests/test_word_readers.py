@@ -318,10 +318,18 @@ def test_dog_names_carry_their_suffix(tmp_path: Path) -> None:
     entries = _read(
         "klauze_dog_names",
         tmp_path,
-        "derivative\tgloss\ttype\taffix\nchowek\tchow-chow\tx\t-ek\n",
+        "derivative\tgloss\ttype\taffix\nchowek\tchow-chow\tx\t-ek\n"
+        "bigielek\tbeagle\tsufiksacja\t-ek\n",
     )
     assert entries == [
-        Entry("chowek", "chowek", qualifiers="slang", affix="ek:suffix")
+        Entry("chowek", "chowek", qualifiers="slang", affix="ek:suffix"),
+        Entry(
+            "bigielek",
+            "bigielek",
+            qualifiers="slang",
+            affix="ek:suffix",
+            links=(("bigielek", "beagle", "derivation"),),
+        ),
     ]
 
 

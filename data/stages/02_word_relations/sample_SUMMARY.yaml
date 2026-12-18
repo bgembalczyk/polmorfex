@@ -1,10 +1,10 @@
 stage: 02_word_relations
 stats:
   words: 5639536
-  words_with_relation: 5586934
+  words_with_relation: 5586947
   per_relation:
     antonym: 17186
-    derivation: 253951
+    derivation: 253966
     family: 300627
     hypernym: 28660
     inflection: 5483325
@@ -15,6 +15,7 @@ stats:
     ccpl: 27958
     kaikki_enwiktionary: 1366606
     kaikki_plwiktionary: 1227097
+    klauze_dog_names: 15
     korba: 73188
     morphynet: 58004
     nkjp1m: 96861

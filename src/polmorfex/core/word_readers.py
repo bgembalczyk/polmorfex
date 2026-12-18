@@ -534,10 +534,15 @@ def _ojikm_corpus(paths: tuple[Path, ...]) -> Iterator[Entry]:
 
 
 def _dog_names(paths: tuple[Path, ...]) -> Iterator[Entry]:
-    for name, _, _, affix in _cells(paths[0]):
+    for name, gloss, kind, affix in _cells(paths[0]):
         if word := _single_word(name):
             suffix = f"{affix.removeprefix('-')}:suffix" if affix else ""
-            yield Entry(word, word, qualifiers="slang", affix=suffix)
+            # The gloss of a suffixed name is the word it was made from.
+            base = _single_word(gloss) if kind.startswith("sufiksacja") else ""
+            links = ((word, base, "derivation"),) if base else ()
+            yield Entry(
+                word, word, qualifiers="slang", affix=suffix, links=links
+            )
 
 
 def _wordpress_page(paths: tuple[Path, ...]) -> Iterator[Entry]:
