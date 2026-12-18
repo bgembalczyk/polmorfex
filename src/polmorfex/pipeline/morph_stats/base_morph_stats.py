@@ -37,7 +37,7 @@ class BaseMorphStats:
         """Accumulate counts, POS, word length, frequency, examples."""
         rec = rctx.rec
         self.total_words += 1
-        self.sources |= rec.source_mask
+        self.sources |= rctx.example[4]
         self.lemmas.add(rec.base_lemma)
         add_pos(self.word_pos, rec.pos)
         self.word_len_sum += len(rec.word)

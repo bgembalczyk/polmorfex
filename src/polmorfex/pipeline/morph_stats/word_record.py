@@ -30,6 +30,15 @@ class WordRecord:
     tags: str = ""
     zero_ending: bool = False
     has_infl_prefix: bool = False
+    # Sources of each fact the analysis rests on (a cut of the lemma,
+    # the inflection); a sample may show the row only if all are public.
+    facts: tuple[int, ...] = ()
+
+    def shown_mask(self, public: int) -> int:
+        """Return the sources a public sample may name for this row."""
+        if all(fact & public for fact in self.facts):
+            return self.source_mask
+        return 0
 
     def morphs_str(self) -> str:
         """Render surface morphs joined by ``+``."""

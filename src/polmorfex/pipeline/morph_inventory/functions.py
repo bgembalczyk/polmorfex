@@ -2,7 +2,7 @@
 
 import heapq
 import time
-from collections import defaultdict
+from collections import defaultdict, deque
 from contextlib import ExitStack
 from typing import TYPE_CHECKING
 
@@ -12,8 +12,8 @@ from polmorfex.core.io import (
     prepare_output_dir,
     read_column_set,
     read_columns,
-    read_key_value_map,
     read_tsv_header,
+    require_order,
     sample_path_of,
     write_summary_yaml,
 )
@@ -83,21 +83,39 @@ from polmorfex.pipeline.morph_inventory.constants import (
 from polmorfex.pipeline.morph_inventory.infl_seg_row import InflSegRow
 from polmorfex.pipeline.morph_inventory.options import MorphInventoryOptions
 from polmorfex.pipeline.morph_inventory.result import MorphInventoryResult
+from polmorfex.pipeline.morph_inventory.stream_audit import StreamAudit
 from polmorfex.pipeline.morph_inventory.upstream_context import (
     UpstreamContext,
 )
 
 
-def load_base_lemma_masks(base_lemmas_dir: Path) -> dict[str, int]:
+def put_once[V](
+    target: dict[str, V],
+    key: str,
+    value: V,
+    audit: StreamAudit,
+    label: str,
+) -> None:
+    """Store ``value``, counting a key that an earlier row had."""
+    if key in target:
+        audit.note(f"duplicate_key:{label}", key)
+    target[key] = value
+
+
+def load_base_lemma_masks(
+    base_lemmas_dir: Path, audit: StreamAudit | None = None
+) -> dict[str, int]:
     """Map the lemmas to the source masks of the base-lemma table."""
     path = base_lemmas_dir / LEMMAS_FILENAME
     if not path.is_file():
         return {}
+    audit = audit or StreamAudit()
     cols = ("lemma", *(source.column for source in LEMMA_SOURCES))
-    return {
-        row[0]: mask_from_flags(row[1:], LEMMA_SOURCES)
-        for row in read_columns(path, cols)
-    }
+    masks: dict[str, int] = {}
+    for row in read_columns(path, cols):
+        mask = mask_from_flags(row[1:], LEMMA_SOURCES)
+        put_once(masks, row[0], mask, audit, LEMMAS_FILENAME)
+    return masks
 
 
 def clean_tags(raw: str) -> str:
@@ -105,11 +123,14 @@ def clean_tags(raw: str) -> str:
     return "" if not raw or raw == EMPTY_CELL else raw
 
 
-def load_identity_meta(word_relations_dir: Path) -> dict[str, IdentityMeta]:
+def load_identity_meta(
+    word_relations_dir: Path, audit: StreamAudit | None = None
+) -> dict[str, IdentityMeta]:
     """Load the metadata of the identity forms by word."""
     path = word_relations_dir / IDENTITY_FORMS_FILENAME
     if not path.is_file():
         return {}
+    audit = audit or StreamAudit()
     header = set(read_tsv_header(path))
     has_rich = {"nkjp1m_freq", "tags"} <= header
     flag_cols = tuple(source.column for source in INFLECTION_SOURCES)
@@ -125,7 +146,7 @@ def load_identity_meta(word_relations_dir: Path) -> dict[str, IdentityMeta]:
         pos = row[flag_end]
         freq = int(row[flag_end + 1]) if has_rich and row[flag_end + 1] else 0
         tags = clean_tags(row[flag_end + 2]) if has_rich else ""
-        meta[row[0]] = (mask, pos, freq, tags)
+        put_once(meta, row[0], (mask, pos, freq, tags), audit, path.name)
     return meta
 
 
@@ -176,16 +197,41 @@ def load_deriv_meta(
     )
 
 
-def read_split_map(path: Path) -> dict[str, str]:
+def read_split_map(
+    path: Path, audit: StreamAudit | None = None
+) -> dict[str, str]:
     """Map each word of a segmentation table to its morphs."""
     if not path.is_file():
         return {}
-    return read_key_value_map(path, "word", "morphs")
+    audit = audit or StreamAudit()
+    splits: dict[str, str] = {}
+    for word, morphs in read_columns(path, ("word", "morphs")):
+        put_once(splits, word, morphs, audit, path.name)
+    return splits
+
+
+def load_cut_masks(
+    derivations_seg_dir: Path, compounds_dir: Path
+) -> dict[str, int]:
+    """Map the segmented words to the sources of their cut."""
+    masks: defaultdict[str, int] = defaultdict(int)
+    for path in (
+        derivations_seg_dir / PREFIX_SEGMENTATIONS_FILENAME,
+        derivations_seg_dir / SUFFIX_SEGMENTATIONS_FILENAME,
+        derivations_seg_dir / PREFIX_SUFFIX_SEGMENTATIONS_FILENAME,
+        derivations_seg_dir / NO_CUT_FILENAME,
+        compounds_dir / COMPOUNDS_O_FILENAME,
+    ):
+        if path.is_file():
+            for word, listed in read_columns(path, ("word", "sources")):
+                masks[word] |= mask_from_csv(listed)
+    return dict(masks)
 
 
 def load_derivations_and_compounds(
     derivations_seg_dir: Path,
     compounds_dir: Path,
+    audit: StreamAudit | None = None,
 ) -> tuple[
     DerivationalSplits,
     set[str],
@@ -193,14 +239,15 @@ def load_derivations_and_compounds(
     dict[str, tuple[TypedSpan, ...]],
 ]:
     """Load the derivational splits, compounds and compound spans."""
+    audit = audit or StreamAudit()
     prefix = read_split_map(
-        derivations_seg_dir / PREFIX_SEGMENTATIONS_FILENAME
+        derivations_seg_dir / PREFIX_SEGMENTATIONS_FILENAME, audit
     )
     suffix = read_split_map(
-        derivations_seg_dir / SUFFIX_SEGMENTATIONS_FILENAME
+        derivations_seg_dir / SUFFIX_SEGMENTATIONS_FILENAME, audit
     )
     prefix_suffix = read_split_map(
-        derivations_seg_dir / PREFIX_SUFFIX_SEGMENTATIONS_FILENAME
+        derivations_seg_dir / PREFIX_SUFFIX_SEGMENTATIONS_FILENAME, audit
     )
     deriv_splits = DerivationalSplits(prefix, suffix, prefix_suffix)
     nocut_path = derivations_seg_dir / NO_CUT_FILENAME
@@ -208,16 +255,14 @@ def load_derivations_and_compounds(
         read_column_set(nocut_path, "word") if nocut_path.is_file() else set()
     )
     comp_path = compounds_dir / COMPOUNDS_O_FILENAME
-    compounds = (
-        {
-            row[0]: (row[1], row[2], row[3])
-            for row in read_columns(
-                comp_path, ("word", "before", "chain", "after")
+    compounds: dict[str, tuple[str, str, str]] = {}
+    if comp_path.is_file():
+        for row in read_columns(
+            comp_path, ("word", "before", "chain", "after")
+        ):
+            put_once(
+                compounds, row[0], (row[1], row[2], row[3]), audit, "compounds"
             )
-        }
-        if comp_path.is_file()
-        else {}
-    )
     segmented_words = (
         set(prefix) | set(suffix) | set(prefix_suffix) | set(compounds)
     )
@@ -230,8 +275,9 @@ def load_derivations_and_compounds(
 
 def load_upstream_context(opts: MorphInventoryOptions) -> UpstreamContext:
     """Load what the inventory needs from the earlier stages."""
-    base_lemma_masks = load_base_lemma_masks(opts.base_lemmas_dir)
-    identity_meta = load_identity_meta(opts.word_relations_dir)
+    audit = StreamAudit()
+    base_lemma_masks = load_base_lemma_masks(opts.base_lemmas_dir, audit)
+    identity_meta = load_identity_meta(opts.word_relations_dir, audit)
     deriv_sources, deriv_pos, word_target_pos = load_deriv_meta(
         opts.word_relations_dir
     )
@@ -241,7 +287,7 @@ def load_upstream_context(opts: MorphInventoryOptions) -> UpstreamContext:
         compounds,
         lemma_spans,
     ) = load_derivations_and_compounds(
-        opts.derivations_seg_dir, opts.compounds_dir
+        opts.derivations_seg_dir, opts.compounds_dir, audit
     )
     return UpstreamContext(
         base_lemma_masks=base_lemma_masks,
@@ -253,6 +299,8 @@ def load_upstream_context(opts: MorphInventoryOptions) -> UpstreamContext:
         no_cut_words=no_cut_words,
         compounds=compounds,
         lemma_spans=lemma_spans,
+        cut_masks=load_cut_masks(opts.derivations_seg_dir, opts.compounds_dir),
+        audit=audit,
     )
 
 
@@ -389,6 +437,16 @@ def assemble_inflection_pieces(
     return tuple(pieces), analysis_source
 
 
+def check_lemma(
+    row: InflSegRow, ctx: UpstreamContext, *, proper: bool
+) -> None:
+    """Count the rows of lemmas that Stage 03a does not list."""
+    if not proper and row.lemma not in ctx.base_lemma_masks:
+        ctx.audit.note("lemma_not_in_base_lemmas", row.lemma)
+    if row.word == row.lemma and row.word not in ctx.identity_meta:
+        ctx.audit.note("missing_identity_form", row.word)
+
+
 def iter_inflection_stream(
     word_relations_dir: Path,
     inflections_seg_dir: Path,
@@ -408,13 +466,29 @@ def iter_inflection_stream(
     path = inflections_seg_dir / seg_name
     if not path.is_file():
         return
-    infl_iter = iter_relation_infl_meta(word_relations_dir / rel_name)
+    infl_iter = require_order(
+        iter_relation_infl_meta(word_relations_dir / rel_name),
+        lambda item: item[0],
+        rel_name,
+    )
     current_infl = next(infl_iter, None)
+    missing = (
+        "missing_proper_inflection_row"
+        if proper
+        else ("missing_inflection_row")
+    )
 
-    for row in iter_infl_rows(path):
+    rows = require_order(
+        iter_infl_rows(path), lambda row: (row.word, row.lemma), seg_name
+    )
+    for row in rows:
         is_citation = row.word == row.lemma
+        facts: list[int] = []
+        check_lemma(row, ctx, proper=proper)
         if is_citation:
             id_mask, _, freq, tags = ctx.identity_meta.get(row.word, EMPTY_ID)
+            if id_mask:
+                facts.append(id_mask)
             mask = (
                 id_mask
                 if proper
@@ -424,11 +498,18 @@ def iter_inflection_stream(
             key = (row.word, row.lemma)
             while current_infl is not None and current_infl[0] < key:
                 current_infl = next(infl_iter, None)
+            found = current_infl is not None and current_infl[0] == key
+            if not found:
+                ctx.audit.note(missing, f"{row.word}/{row.lemma}")
             mask, freq, tags = (
                 current_infl[1]
-                if current_infl is not None and current_infl[0] == key
+                if current_infl is not None and found
                 else EMPTY_INFL
             )
+            if mask:
+                facts.append(mask)
+        if not proper and row.lemma in ctx.lemma_spans:
+            facts.append(ctx.cut_masks.get(row.lemma, 0))
 
         pieces, analysis_source = assemble_inflection_pieces(
             row, ctx, proper=proper
@@ -445,7 +526,10 @@ def iter_inflection_stream(
             tags=tags,
             zero_ending=not row.ending,
             has_infl_prefix=bool(row.prefix),
+            facts=tuple(facts),
         )
+    # What the join did not need must still be in order.
+    deque(infl_iter, maxlen=0)
 
 
 def iter_adverbs(
@@ -494,6 +578,14 @@ def iter_adverbs(
             nkjp1m_freq=freq,
             tags=tags,
             has_infl_prefix=bool(prefix),
+            facts=(
+                *((id_mask,) if id_mask else ()),
+                *(
+                    (ctx.cut_masks.get(base_adj, 0),)
+                    if spans is not None
+                    else ()
+                ),
+            ),
         )
 
 
@@ -559,6 +651,7 @@ def iter_deriv_and_compound_only(
             source_mask=mask,
             nkjp1m_freq=freq,
             tags=tags,
+            facts=(ctx.cut_masks.get(word, 0),),
         )
 
 
@@ -673,10 +766,15 @@ def stream_word_morphs(
         iter_uninflected(opts.inflections_seg_dir, ctx),
         iter_deriv_and_compound_only(deriv_compound_only, ctx),
     )
-    merged = heapq.merge(
-        *streams,
-        key=lambda rec: (rec.word, rec.base_lemma, rec.analysis_source),
+    merged = require_order(
+        heapq.merge(
+            *streams,
+            key=lambda rec: (rec.word, rec.base_lemma, rec.analysis_source),
+        ),
+        lambda rec: (rec.word, rec.base_lemma, rec.analysis_source),
+        "merged word records",
     )
+    public = collector.public_sources
 
     with ExitStack() as stack:
         writer = SampledTsvWriter(
@@ -690,16 +788,24 @@ def stream_word_morphs(
         )
         for rec in merged:
             collector.record(rec)
+            shown = rec.shown_mask(public) != 0
+            if rec.morphs_str().replace(MORPH_SEPARATOR, "") != rec.word:
+                ctx.audit.note(
+                    "surface_differs_from_word",
+                    f"{rec.word}={rec.morphs_str()}",
+                )
             if rec.word in watched:
                 watched[rec.word].append(
-                    (rec.morphs_str(), rec.analysis_source)
+                    (rec.morphs_str(), rec.analysis_source, shown)
                 )
-            writer.write(
-                rec.as_tsv_tuple(),
-                sampled=in_pair_sample(
-                    rec.word, rec.base_lemma, opts.word_sample_modulus
-                ),
+            sampled = in_pair_sample(
+                rec.word, rec.base_lemma, opts.word_sample_modulus
             )
+            if shown:
+                writer.write(rec.as_tsv_tuple(), sampled=sampled)
+            else:
+                # A fact of a closed source stays out of the sample.
+                writer.write_public(rec.as_tsv_tuple(), None, sampled=sampled)
     return writer.summary(out)
 
 
@@ -762,6 +868,7 @@ def build_morph_inventory(
         "upstream_inputs": upstream_digests(opts),
         "pipeline_coverage": collector.coverage_summary(),
         "manual_segmentations": manual,
+        "integrity": ctx.audit.summary(),
         "morph_inventory": morph_inventory,
         "tables": {
             "word_morphs": word_morphs_summary,

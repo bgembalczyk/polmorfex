@@ -341,7 +341,7 @@ powielonych obliczeń.
   `tłumaczył(a`, już tak liczony w Stage 01), a w PoliMorf jedna forma ze
   `+` (`P+R`) trafia teraz do `reserved_character`. NKJP1M, KORBA,
   MorphyNet, WFN i Wiktionary nie były mierzone na pełnych danych.
-- [ ] **AUD-06 — Ochrona sortowania, kluczy i licencji na granicach etapów.**
+- [x] **AUD-06 — Ochrona sortowania, kluczy i licencji na granicach etapów.**
   `morph_inventory._iter_inflection_stream` stosuje join po dwóch
   posortowanych strumieniach, a brak dopasowania daje `_EMPTY_INFL`.
   Weryfikować monotoniczność, unikatowość wymaganych kluczy, przynależność
@@ -350,6 +350,43 @@ powielonych obliczeń.
   projektu. Po zmianie silnika danych zachować projekcję publiczną per
   fakt, nie tylko per słowo. Dodać test konfliktu źródła publicznego
   i niepublicznego; próbki nie mogą zawierać metadanych niepublicznych.
+
+  Wdrożenie 2026-12-18 (najpierw test czerwony, potem poprawka):
+  `tests/test_public_projection.py` uruchamia cały potok na słowie
+  `kotek`, które jest w SGJP (otwarte), a jego cięcie `kot+ek` zna tylko
+  zamknięte Polish WFN. Przed poprawką `04/sample_word_morphs.tsv` i
+  `04/sample_stems.tsv` pokazywały to cięcie (wiersz przechodził po bicie
+  `sgjp`, a `morphs`/`analysis_source`/przykłady pochodziły z WFN). Teraz
+  `WordRecord.facts` niesie maski źródeł faktów, na których opiera się
+  analiza (cięcie lematu z kolumn `sources` tabel 03b/03c, informacja
+  fleksyjna), a wiersz trafia do próbki tylko wtedy, gdy każdy fakt ma
+  wsparcie publiczne (`shown_mask`). To samo dotyczy przykładów i masek
+  źródeł tabel morfów oraz kolumny `heuristic` w
+  `sample_manual_segmentations.tsv` (pełna tabela zachowuje wszystko).
+  Granica: wsparcie cięcia to suma źródeł wierszy 03b/03c danego słowa,
+  nie pojedynczej relacji. Tagi i `nkjp1m_freq` pochodzą z źródeł
+  fleksyjnych; test przypina, że wszystkie są otwarte (dodanie zamkniętego
+  źródła fleksyjnego wymaga osobnej projekcji).
+  Granice etapów: `require_order` (`core/io`) wymaga ściśle rosnących kluczy
+  obu wejść złączenia fleksji (`03d/*inflection_segmentations`,
+  `02/*inflections`) oraz wyniku `heapq.merge`; nieposortowane wejście lub
+  powtórzony klucz zatrzymuje etap z numerem wiersza (strumień relacji jest
+  doczytywany do końca, bo samo złączenie nie widzi nieposortowanego
+  ogona). Liczone, nie przerywające, w sekcji `integrity` pliku
+  `04/SUMMARY.yaml` (z trzema przykładami): `missing_inflection_row` /
+  `missing_proper_inflection_row` (brak wiersza relacji, dawniej ciche
+  `EMPTY_INFL`), `missing_identity_form`, `lemma_not_in_base_lemmas`,
+  `surface_differs_from_word` (morfy nie składają się na słowo) oraz
+  `duplicate_key:<tabela>` w słownikach (03a, identity_forms, tabele
+  cięć, złożenia), które dotąd nadpisywały duplikaty po cichu. Pełny
+  przebieg na danych lokalnych (SGJP, PoliMorf, MorphyNet, Metamorphosis,
+  listy Wiktionary; 281 s) przeszedł bez zatrzymania, a `integrity` jest
+  puste. Na fixtures zmienił się tylko hash `04/SUMMARY.yaml`; próbki bez
+  zmian. Niezrobione: projekcja per pojedyncza relacja zamiast per słowo
+  (wymaga niesienia masek w 03b); obliczenie masek faktów dla przysłówków
+  nie uwzględnia źródła samej derywacji przysłówka; zamknięte WFN nie było
+  w wyborze źródeł przebiegu pełnego (test kanarkowy pokrywa je na
+  fixtures).
 
 ### P1 — wydajność i redukcja powtórzeń
 

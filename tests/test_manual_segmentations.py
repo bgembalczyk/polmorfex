@@ -186,10 +186,10 @@ def test_the_table_compares_manual_and_heuristic_segmentations(
         annotation("mamy", "mama", ("ma", "my"), number=2),
     ]
     heuristic = {
-        "słowem": [("słow+em", "03d_inflection")],
-        "domów": [("dom+ów", "03d_inflection")],
-        "kotu": [("ko+tu", "03d_inflection")],
-        "mamy": [("mam+y", "03d_inflection")],
+        "słowem": [("słow+em", "03d_inflection", True)],
+        "domów": [("dom+ów", "03d_inflection", True)],
+        "kotu": [("ko+tu", "03d_inflection", True)],
+        "mamy": [("mam+y", "03d_inflection", True)],
     }
     flag = int(SourceFlag.UNISEGMENTS_METAMORPHOSIS)
     table, coverage = write_manual_segmentations(

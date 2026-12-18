@@ -138,40 +138,40 @@ def setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
     )
     write_test_tsv(
         s3a / "prefix_segmentations.tsv",
-        "word\tmorphs",
+        "word\tmorphs\tsources",
         [
-            "antybiga\tanty+biga",
-            "bezdomny\tbez+domny",
+            "antybiga\tanty+biga\tsgjp",
+            "bezdomny\tbez+domny\tsgjp",
         ],
     )
     write_test_tsv(
         s3a / "suffix_segmentations.tsv",
-        "word\tmorphs",
+        "word\tmorphs\tsources",
         [
-            "anarchokapitalizm\tanarchokapital+izm",
-            "domowy\tdom+owy",
-            "kociak\tkoci+ak",
-            "słownik\tsłow+nik",
+            "anarchokapitalizm\tanarchokapital+izm\tsgjp",
+            "domowy\tdom+owy\tsgjp",
+            "kociak\tkoci+ak\tsgjp",
+            "słownik\tsłow+nik\tsgjp",
         ],
     )
     write_test_tsv(
         s3a / "prefix_suffix_segmentations.tsv",
-        "word\tmorphs",
+        "word\tmorphs\tsources",
         [
-            "bezczynność\tbez+czynn+ość",
+            "bezczynność\tbez+czynn+ość\tsgjp",
         ],
     )
     write_test_tsv(
         s3a / "no_cut.tsv",
-        "word",
-        ["abdruk"],
+        "word\tsources",
+        ["abdruk\tsgjp"],
     )
     write_test_tsv(
         s3b / "compounds_o.tsv",
-        "word\tbefore\tchain\tafter\tstems",
+        "word\tbefore\tchain\tafter\tstems\tsources",
         [
-            "anarchokapitalizm\t\tanarch+o+kapitalizm\t\t2",
-            "autostop\t\taut+o+stop\t\t2",
+            "anarchokapitalizm\t\tanarch+o+kapitalizm\t\t2\tsgjp",
+            "autostop\t\taut+o+stop\t\t2\tsgjp",
         ],
     )
     write_test_tsv(

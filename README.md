@@ -56,6 +56,11 @@ identyfikatory SPDX w manifestach `SOURCE.yaml`. W próbce podawane są
 tylko źródła spełniające ten warunek, zgodnie z
 [definicją otwartości](https://opendefinition.org/od/). Stałe zdefiniowane
 w projekcie (np. interfiksy) też są publiczne i mają źródło `polmorfex`.
+W Stage 04 wiersz trafia do próbki tylko wtedy, gdy każdy fakt, na którym
+opiera się jego rozkład (np. cięcie lematu), ma wsparcie w otwartym
+źródle; dotyczy to także przykładów i źródeł w tabelach morfów. Stage 04
+sprawdza kolejność i unikalność kluczy wejść złączenia fleksji i liczy
+niespójności w sekcji `integrity` pliku `SUMMARY.yaml`.
 Tabele do 1000
 wierszy danych włącznie zawierają w próbce wszystkie takie wiersze.
 Powyżej tego progu działa deterministyczne próbkowanie haszem BLAKE2b,

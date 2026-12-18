@@ -1,7 +1,7 @@
-"""The ``FilterRule`` dataclass."""
+"""The ``FilterRule`` dataclass and ``RemovedRule`` named tuple."""
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NamedTuple
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -18,3 +18,11 @@ class FilterRule:
     # removed words out of Git because it may hold personal data.
     spares_listed: bool = False
     local_only: bool = False
+
+
+class RemovedRule[K](NamedTuple):
+    """Items removed by one rule."""
+
+    name: str
+    description: str
+    matches: list[tuple[K, int]]

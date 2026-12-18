@@ -9,9 +9,6 @@ from polmorfex.core.filters.constants import (
     UNITS,
     URL,
 )
-from polmorfex.core.filters.filter_rule import (
-    FilterRule,
-)
 from polmorfex.core.filters.functions import (
     any_char,
     apply_filters,
@@ -31,12 +28,13 @@ from polmorfex.core.filters.functions import (
     starts_with_punctuation,
     starts_with_symbol,
 )
-from polmorfex.core.filters.removed_rule import (
-    RemovedRule,
-)
 from polmorfex.core.filters.rule_sets import (
     STANDARD_FILTERS,
     WORD_LIST_FILTERS,
+)
+from polmorfex.core.filters.rules import (
+    FilterRule,
+    RemovedRule,
 )
 
 __all__ = [

@@ -1,7 +1,9 @@
 """The ``_UpstreamContext`` class."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
+
+from polmorfex.pipeline.morph_inventory.stream_audit import StreamAudit
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.morph_inventory.types import IdentityMeta
@@ -25,3 +27,6 @@ class UpstreamContext:
     no_cut_words: set[str]
     compounds: dict[str, tuple[str, str, str]]
     lemma_spans: dict[str, tuple[TypedSpan, ...]]
+    # Sources of the cut (or the lack of one) of each segmented word.
+    cut_masks: dict[str, int] = field(default_factory=dict)
+    audit: StreamAudit = field(default_factory=StreamAudit)

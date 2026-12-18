@@ -2,13 +2,14 @@
 
 import json
 from collections import Counter, defaultdict
+from contextlib import ExitStack
 from functools import partial
 from typing import TYPE_CHECKING, Any
 
 import yaml
 
 from polmorfex.core.constants import EMPTY_CELL
-from polmorfex.core.io import TsvSampling, read_columns, write_tsv_summary
+from polmorfex.core.io import SampledTsvWriter, read_columns, sample_path_of
 from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.core.paths import SUMMARY_FILENAME
 from polmorfex.core.sampling import in_canary_sample
@@ -259,9 +260,16 @@ def write_manual_segmentations(
     group: defaultdict[tuple[str, str], list[Annotation]] = defaultdict(list)
     for item in annotations:
         group[item.source, item.word.lower()].append(item)
-    rows: list[tuple[str, int]] = []
     per_source: dict[str, Counter[str]] = defaultdict(Counter)
     evaluation: Counter[str] = Counter()
+    stack = ExitStack()
+    path = out_dir / MANUAL_SEGMENTATIONS_FILENAME
+    table_writer = SampledTsvWriter(
+        stack,
+        (path, sample_path_of(path)),
+        MANUAL_COLUMNS,
+        public_sources=public_sources,
+    )
     for item in sorted(
         annotations, key=lambda a: (a.source, a.word, a.number)
     ):
@@ -275,11 +283,21 @@ def write_manual_segmentations(
                 and other.segments != item.segments
             }
         )
+        known = heuristic.get(item.word.lower(), [])
         text, status = row_of(
-            item, split, others, heuristic.get(item.word.lower(), [])
+            item, split, others, [(m, o) for m, o, _ in known]
+        )
+        # A cut resting on a closed source stays out of the sample.
+        shown, _ = row_of(
+            item, split, others, [(m, o) for m, o, public in known if public]
         )
         flag = spec_of(item.source).flag
-        rows.append((text, int(flag) if flag is not None else 0))
+        table_writer.write(
+            tuple(text.split("\t")),
+            sampled=True,
+            sources=int(flag) if flag is not None else 0,
+            sample_values=tuple(shown.split("\t")),
+        )
         counts = per_source[item.source]
         counts["annotations"] += 1
         counts[f"status:{status}"] += 1
@@ -288,13 +306,8 @@ def write_manual_segmentations(
             counts[f"reason:{item.reason}"] += 1
         if split == EVAL:
             evaluation[status] += 1
-    table = write_tsv_summary(
-        out_dir,
-        out_dir / MANUAL_SEGMENTATIONS_FILENAME,
-        MANUAL_COLUMNS,
-        rows,
-        TsvSampling(public_sources, modulus=1),
-    )
+    stack.close()
+    table = table_writer.summary(out_dir)
     seen: defaultdict[str, set[str]] = defaultdict(set)
     for item in annotations:
         for lemma in keys_of(item):

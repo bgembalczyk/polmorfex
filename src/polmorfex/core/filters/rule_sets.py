@@ -1,6 +1,5 @@
 """Ready-made tuples of filter rules."""
 
-from polmorfex.core.filters.filter_rule import FilterRule
 from polmorfex.core.filters.functions import (
     contains_cyrillic,
     contains_non_latin_letter,
@@ -14,6 +13,7 @@ from polmorfex.core.filters.functions import (
     starts_with_punctuation,
     starts_with_symbol,
 )
+from polmorfex.core.filters.rules import FilterRule
 
 STANDARD_FILTERS: tuple[FilterRule, ...] = (
     FilterRule(

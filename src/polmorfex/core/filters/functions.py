@@ -12,13 +12,13 @@ from polmorfex.core.filters.constants import (
     ROMAN,
     URL,
 )
-from polmorfex.core.filters.removed_rule import RemovedRule
+from polmorfex.core.filters.rules import RemovedRule
 from polmorfex.core.morphology import RESERVED
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable
 
-    from polmorfex.core.filters.filter_rule import FilterRule
+    from polmorfex.core.filters.rules import FilterRule
 
 
 # Cached per character: looking names up for every word is slow.

@@ -119,7 +119,7 @@ class MorphCollector:
                 -rec.nkjp1m_freq,
                 len(rec.word),
                 rec.morphs_str(),
-                rec.source_mask,
+                rec.shown_mask(self.public_sources),
             ),
             in_nkjp=in_nkjp,
             is_compound="compound" in rec.analysis_source,
