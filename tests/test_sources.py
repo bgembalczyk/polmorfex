@@ -38,7 +38,6 @@ def test_repo_manifests_parse_and_git_files_match_sha256() -> None:
         "sgjp",
         "polimorf",
         "nkjp1m",
-        "plwiktionary",
     } <= ids
 
     git_ids = {
@@ -143,14 +142,21 @@ def test_sync_sources_refreshes_latest_dump(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Fetch updates the dump after checking the latest digest."""
-    manifest = find_manifest(_SOURCES_DIR, "plwiktionary")
+    sources_dir = tmp_path / "sources"
+    directory = sources_dir / "lexical" / "dump"
+    directory.mkdir(parents=True)
+    (directory / "SOURCE.yaml").write_text(
+        "id: dump\nname: Dump\nfiles:\n"
+        "  - path: a-latest-b.bz2\n"
+        "    storage: external\n"
+        "    url: https://example.org/latest/a-latest-b.bz2\n"
+        "    sha1sums_url: https://example.org/latest/sha1sums.txt\n",
+        encoding="utf-8",
+    )
+    manifest = find_manifest(sources_dir, "dump")
     (item,) = manifest.files
     assert item.url
     assert item.sha1sums_url
-    sources_dir = tmp_path / "sources"
-    shutil.copytree(
-        manifest.directory, sources_dir / "lexical" / manifest.source_id
-    )
     downloads_dir = tmp_path / "downloads"
     target = downloads_dir / "lexical" / manifest.source_id / item.path
     requests: list[str] = []

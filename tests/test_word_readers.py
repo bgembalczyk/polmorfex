@@ -1,6 +1,5 @@
 """Tests for the readers of sources used only by the word list."""
 
-import bz2
 import gzip
 import json
 import zipfile
@@ -307,21 +306,3 @@ def test_youth_slang_reads_headwords_and_text(tmp_path: Path) -> None:
         Entry("To", token=True),
         Entry("sus", token=True),
     ]
-
-
-def test_wiktionary_dump_gives_titles_of_polish_entries(
-    tmp_path: Path,
-) -> None:
-    """Foreign entries, affixes and other namespaces are left out."""
-    path = tmp_path / "d.xml.bz2"
-    polish = "== x ({{j\u0119zyk polski}}) =="
-    with bz2.open(path, "wt", encoding="utf-8") as handle:
-        for title, text in (
-            ("kot", polish),
-            ("cat", "== cat ({{j\u0119zyk angielski}}) =="),
-            ("-ek", polish),
-            ("Szablon:x", polish),
-        ):
-            handle.write(f"<title>{title}</title>\n<text>{text}</text>\n")
-    _, reader = _OTHER_SOURCES["plwiktionary"]
-    assert list(reader((path,))) == [Entry("kot")]

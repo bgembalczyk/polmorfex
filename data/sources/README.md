@@ -27,16 +27,9 @@ uv run polmorfex fetch
 # Pobierz tylko wybrane źródło:
 uv run polmorfex fetch --source sgjp
 
-# Sprawdź najnowszą wersję polskiego Wikisłownika i pobierz ją w razie potrzeby:
-uv run polmorfex fetch --source plwiktionary
-
 # Zweryfikuj sumy obecnych plików bez pobierania zbiorów:
 uv run polmorfex verify
 ```
-
-Dla `plwiktionary` oba polecenia sprawdzają bieżącą sumę SHA-1 z Wikimedia.
-Plik jest wymieniany po pomyślnej weryfikacji. Zrzut służy jako źródło do
-pobrania i wymaga osobnego odczytu XML.
 
 ## Gdy pliki Kaikki znikną lub się zmienią
 
@@ -86,9 +79,10 @@ polecenie.
 - Zapasowo polską edycję podaje też
   <https://kaikki.org/dictionary/downloads/pl/pl-extract.jsonl.gz>.
   To polski Wikisłownik, nie polskie hasła angielskiego.
-- W ostateczności zostaje zrzut XML (`plwiktionary` albo zrzut
-  angielskiego Wikisłownika z <https://dumps.wikimedia.org/enwiktionary/>)
-  przetworzony lokalnie narzędziem
+- W ostateczności zostaje zrzut XML z
+  <https://dumps.wikimedia.org/plwiktionary/> albo
+  <https://dumps.wikimedia.org/enwiktionary/>, przetworzony lokalnie
+  narzędziem
   [wiktextract](https://github.com/tatuylonen/wiktextract).
 
 ## Zaimportowane źródła
@@ -103,7 +97,6 @@ polecenie.
 | `polish_wfn` | [Polish WFN](https://ufal.mff.cuni.cz/derinet) (`0.5`) | external (`data/downloads/lexical/polish_wfn/`) | Sieć relacji słowotwórczych (189 217 par, bez afiksów i części mowy); użyte tylko pary różniące się znanym afiksem | `polish-wfn-0.5.zip` | [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) | [`lexical/polish_wfn/SOURCE.yaml`](lexical/polish_wfn/SOURCE.yaml) |
 | `wiktionary_prefixes` | Wikisłowniki [en](https://en.wiktionary.org/wiki/Category:Polish_prefixes) i [pl](https://pl.wiktionary.org/wiki/Kategoria:J%C4%99zyk_polski_-_przedrostki) | git | 317 prefiksów z metadanymi; dodatkowe „znane prefiksy” dla par Polish WFN | [`prefixes.tsv`](lexical/wiktionary_prefixes/prefixes.tsv) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [`lexical/wiktionary_prefixes/SOURCE.yaml`](lexical/wiktionary_prefixes/SOURCE.yaml) |
 | `wiktionary_suffixes` | Wikisłowniki en ([sufiksy](https://en.wiktionary.org/wiki/Category:Polish_suffixes), [formy](https://en.wiktionary.org/wiki/Category:Polish_suffix_forms)) i [pl](https://pl.wiktionary.org/wiki/Kategoria:J%C4%99zyk_polski_-_przyrostki) | git | 3461 sufiksów i form z metadanymi; dodatkowe „znane sufiksy” dla par Polish WFN | [`suffixes.tsv`](lexical/wiktionary_suffixes/suffixes.tsv) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [`lexical/wiktionary_suffixes/SOURCE.yaml`](lexical/wiktionary_suffixes/SOURCE.yaml) |
-| `plwiktionary` | [Polski Wikisłownik](https://dumps.wikimedia.org/plwiktionary/) | external (`data/downloads/lexical/plwiktionary/`) | Najnowszy zrzut treści wielojęzycznego słownika | `plwiktionary-latest-pages-articles.xml.bz2` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [`lexical/plwiktionary/SOURCE.yaml`](lexical/plwiktionary/SOURCE.yaml) |
 | `kaikki_plwiktionary` | [Kaikki](https://kaikki.org/plwiktionary/) | external (`data/downloads/lexical/kaikki_plwiktionary/`) | Polskie hasła polskiego Wikisłownika (126 815): etymologie, wyrazy pokrewne, formy, przykłady zdań | `plwiktionary-pl.jsonl.gz` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [`lexical/kaikki_plwiktionary/SOURCE.yaml`](lexical/kaikki_plwiktionary/SOURCE.yaml) |
 | `kaikki_enwiktionary` | [Kaikki](https://kaikki.org/dictionary/Polish/) | external (`data/downloads/lexical/kaikki_enwiktionary/`) | Polskie hasła angielskiego Wikisłownika (200 176): rozbiory morfologiczne w etymologiach, formy, przykłady zdań | `enwiktionary-pl.jsonl.gz` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [`lexical/kaikki_enwiktionary/SOURCE.yaml`](lexical/kaikki_enwiktionary/SOURCE.yaml) |
 | `ccpl` | [Corpus of the Colloquial Polish Language](https://hdl.handle.net/11321/637) (`rev_2`, `3.05`) | external (`data/downloads/lexical/ccpl/`) | Ręcznie tagowany korpus języka potocznego z sieci. Dwie wersje mają 5 987 wspólnych identyfikatorów dokumentów. | `CCPL_rev_2.zip`, `ccpl-3.05.zip` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [`lexical/ccpl/SOURCE.yaml`](lexical/ccpl/SOURCE.yaml) |

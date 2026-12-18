@@ -15,9 +15,6 @@ Zbiory zewnętrzne pobierz lokalnie i zweryfikuj ich sumy kontrolne poleceniem:
 uv run polmorfex fetch
 ```
 
-Polecenie `uv run polmorfex fetch --source plwiktionary` sprawdza aktualny zrzut
-treści polskiego Wikisłownika i pobiera go, gdy lokalny plik wymaga aktualizacji.
-
 Pełne wyniki od etapu 02 korzystają także z
 [Polish Word-Formation Network](https://ufal.mff.cuni.cz/derinet)
 (Mateusz Lango, [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)).
