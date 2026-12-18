@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from polmorfex.core.io.constants import DEFAULT_SAMPLE_MODULUS
+from polmorfex.core.sampling.constants import DEFAULT_SAMPLE_MODULUS
 
 
 @dataclass(frozen=True, slots=True)

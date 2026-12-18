@@ -1,4 +1,4 @@
-"""Format strings describing the sample selection."""
+"""Sizes and defaults of the stable canary samples."""
 
-ITEM_SELECTION_FMT = "blake2b({item}.lower()) % {modulus} == 0"
-PAIR_SELECTION_FMT = "blake2b(word + tab + base_lemma) % {} == 0"
+FULL_SAMPLE_LIMIT = 1000
+DEFAULT_SAMPLE_MODULUS = 100

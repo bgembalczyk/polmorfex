@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, NamedTuple
 
 from polmorfex.core.io import SampledTsvWriter, read_column_set
-from polmorfex.core.morphology import is_word
+from polmorfex.core.morphology import MORPH_SEPARATOR, is_word
 from polmorfex.core.parallel import parallel_map
 from polmorfex.core.sampling import in_pair_sample
 from polmorfex.core.source_flags import public_source_ids
@@ -89,7 +89,7 @@ def entry_relations(entry: Entry) -> Iterator[Key]:
         yield word, lemma, "inflection"
     # ``base+-suffix`` or ``prefix-+base``: the words are the bases.
     for formation in filter(None, entry.formation.split("|")):
-        for part in formation.split("+"):
+        for part in formation.split(MORPH_SEPARATOR):
             base = "" if part.startswith("-") or part.endswith("-") else part
             if (base := _word(base)) and base != word:
                 yield word, base, "derivation"

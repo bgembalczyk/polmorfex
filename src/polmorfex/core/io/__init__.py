@@ -2,9 +2,7 @@
 
 from polmorfex.core.io.constants import (
     COUNT_COLUMNS,
-    DEFAULT_SAMPLE_MODULUS,
     EMAIL,
-    FULL_SAMPLE_LIMIT,
     PROJECT_SOURCE,
 )
 from polmorfex.core.io.functions import (
@@ -37,9 +35,7 @@ from polmorfex.core.io.tsv_sampling import (
 
 __all__ = [
     "COUNT_COLUMNS",
-    "DEFAULT_SAMPLE_MODULUS",
     "EMAIL",
-    "FULL_SAMPLE_LIMIT",
     "PROJECT_SOURCE",
     "SampledTsvWriter",
     "TableInfo",

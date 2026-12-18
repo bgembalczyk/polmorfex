@@ -11,6 +11,7 @@ from abc import abstractmethod
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, ClassVar, Self, override
 
+from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.readers.base import (
     TAB_TAG_COL,
@@ -146,7 +147,7 @@ def etymology(templates: list[dict[str, Any]]) -> tuple[str, str, str]:
                 continue
             # A lone affix names no base.
             if len(kinds) > 1:
-                formations.add("+".join(part for part, _ in kinds))
+                formations.add(MORPH_SEPARATOR.join(part for part, _ in kinds))
             affixes.update(
                 f"{part.strip('-')}:{kind}" for part, kind in kinds if kind
             )

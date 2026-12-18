@@ -1,8 +1,8 @@
 """Stable canary sampling by content hash."""
 
 from polmorfex.core.sampling.constants import (
-    ITEM_SELECTION_FMT,
-    PAIR_SELECTION_FMT,
+    DEFAULT_SAMPLE_MODULUS,
+    FULL_SAMPLE_LIMIT,
 )
 from polmorfex.core.sampling.functions import (
     in_canary_sample,
@@ -10,8 +10,8 @@ from polmorfex.core.sampling.functions import (
 )
 
 __all__ = [
-    "ITEM_SELECTION_FMT",
-    "PAIR_SELECTION_FMT",
+    "DEFAULT_SAMPLE_MODULUS",
+    "FULL_SAMPLE_LIMIT",
     "in_canary_sample",
     "in_pair_sample",
 ]
