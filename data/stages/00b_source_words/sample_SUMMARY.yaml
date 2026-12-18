@@ -22,7 +22,8 @@ stats:
     polish_youth_slang_classification: 96065
     psychatog_mtg_slang: 7610
     sgjp: 7458563
-  total_records: 28556601
+    slangu_pl: 392
+  total_records: 28556993
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -496,5 +497,27 @@ tables:
     - tag
     - name_category
     - qualifier
+    - dataset
+    - sources
+  slangu_pl/sample_words.tsv:
+    path: slangu_pl/sample_words.tsv
+    storage: git
+    rows: 0
+    bytes: 139
+    sha256: f272fca3d19cef901276325f85e8bac7982a6604dd1b3c9c59ab33a8a0219131
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - definition
+    - examples
+    - headword
+    - id
+    - meaning_labels
+    - published_at
+    - tags
+    - url
     - dataset
     - sources
