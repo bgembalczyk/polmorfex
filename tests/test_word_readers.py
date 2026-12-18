@@ -205,8 +205,18 @@ def test_it_borrowings_skip_the_english_terms(tmp_path: Path) -> None:
         "background\tbegrand, bekgrand?\tt\u0142o/dalszy plan\n",
     )
     assert entries == [
-        Entry("begrand", "begrand", origin="en"),
-        Entry("bekgrand", "bekgrand", origin="en"),
+        Entry(
+            "begrand",
+            "begrand",
+            origin="en",
+            links=(("begrand", "t\u0142o", "synonym"),),
+        ),
+        Entry(
+            "bekgrand",
+            "bekgrand",
+            origin="en",
+            links=(("bekgrand", "t\u0142o", "synonym"),),
+        ),
         Entry("t\u0142o"),
     ]
 

@@ -43,6 +43,7 @@ RELATION_SOURCES = frozenset(
         "korba",
         "ccpl",
         "kaikki_enwiktionary",
+        "it_english_borrowings",
         "kaikki_plwiktionary",
         "klauze_dog_names",
         "unisegments_metamorphosis",

@@ -423,10 +423,12 @@ def _zabawa(paths: tuple[Path, ...]) -> Iterator[Entry]:
 
 def _it_borrowings(paths: tuple[Path, ...]) -> Iterator[Entry]:
     for _, polonized, equivalent in _cells(paths[0]):
+        equivalents = list(_variants(equivalent))
         for word in _variants(polonized):
-            yield Entry(word, word, origin="en")
+            links = tuple((word, other, "synonym") for other in equivalents)
+            yield Entry(word, word, origin="en", links=links)
         # The Polish equivalents are words too, but not borrowings.
-        for word in _variants(equivalent):
+        for word in equivalents:
             yield Entry(word)
 
 

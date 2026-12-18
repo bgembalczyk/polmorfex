@@ -1,7 +1,7 @@
 stage: 02_word_relations
 stats:
   words: 5639536
-  words_with_relation: 5586947
+  words_with_relation: 5587038
   per_relation:
     antonym: 17186
     derivation: 253966
@@ -9,10 +9,11 @@ stats:
     hypernym: 28660
     inflection: 5483325
     see_also: 4340
-    synonym: 138212
+    synonym: 138350
     variant: 7287
   per_source:
     ccpl: 27958
+    it_english_borrowings: 150
     kaikki_enwiktionary: 1366606
     kaikki_plwiktionary: 1227097
     klauze_dog_names: 15
