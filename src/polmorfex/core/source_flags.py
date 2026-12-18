@@ -1,6 +1,7 @@
 """Which sources an item came from, as a bit mask."""
 
-from enum import IntFlag
+from enum import IntEnum
+from functools import cache
 from typing import TYPE_CHECKING
 
 from polmorfex.core.morphology import EMPTY_CELL
@@ -11,8 +12,12 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
-class SourceFlag(IntFlag):
-    """One bit per imported source; names are the manifest ids."""
+class SourceFlag(IntEnum):
+    """One bit per imported source; names are the manifest ids.
+
+    Not an ``IntFlag``: combining masks must stay plain ``int``
+    arithmetic, which runs tens of millions of times.
+    """
 
     MORPHYNET = 1 << 0
     UNISEGMENTS_METAMORPHOSIS = 1 << 1
@@ -88,6 +93,7 @@ def flag_columns(sources: tuple[SourceFlag, ...]) -> list[str]:
     return [*(source.column for source in sources), "source_count"]
 
 
+@cache
 def format_flags(mask: int, sources: tuple[SourceFlag, ...]) -> str:
     """Return the values matching :func:`flag_columns`."""
     bits = "\t".join("1" if mask & source else "0" for source in sources)

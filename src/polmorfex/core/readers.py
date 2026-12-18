@@ -9,7 +9,7 @@ import json
 import xml.etree.ElementTree as ET
 import zipfile
 from dataclasses import dataclass
-from enum import IntFlag
+from enum import IntEnum
 from typing import TYPE_CHECKING
 
 from polmorfex.core.source_flags import SourceFlag
@@ -57,7 +57,7 @@ _COARSE_VERB_POS = frozenset(
 )
 
 
-class InflectionMeta(IntFlag):
+class InflectionMeta(IntEnum):
     """Per-pair source metadata flags collected in Stage 02."""
 
     NONE = 0
@@ -97,10 +97,10 @@ def _is_base_participle_gerund_tag(parts: list[str]) -> bool:
     return False
 
 
-def _tag_pos_meta(tag: str) -> InflectionMeta:
+def _tag_pos_meta(tag: str) -> int:
     parts = tag.split(":")
     pos = parts[0]
-    meta = (
+    meta: int = (
         InflectionMeta.HAS_BREV
         if pos == "brev"
         else InflectionMeta.HAS_NON_BREV

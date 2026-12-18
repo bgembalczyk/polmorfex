@@ -3,6 +3,7 @@
 import re
 import unicodedata
 from dataclasses import dataclass
+from functools import cache
 from typing import TYPE_CHECKING, NamedTuple
 
 if TYPE_CHECKING:
@@ -22,26 +23,33 @@ class FilterRule:
     local_only: bool = False
 
 
+# Cached per character: looking names up for every word is slow.
+@cache
+def _is_cyrillic_letter(ch: str) -> bool:
+    return not ch.isascii() and "CYRILLIC" in unicodedata.name(ch, "")
+
+
+@cache
+def _is_non_latin_letter(ch: str) -> bool:
+    return (
+        not ch.isascii()
+        and ch.isalpha()
+        and "LATIN" not in unicodedata.name(ch, "")
+    )
+
+
 def contains_cyrillic(item: str) -> bool:
     """Return True if ``item`` contains any Cyrillic character."""
     if item.isascii():
         return False
-    return any(
-        not ch.isascii() and "CYRILLIC" in unicodedata.name(ch, "")
-        for ch in item
-    )
+    return any(map(_is_cyrillic_letter, item))
 
 
 def contains_non_latin_letter(item: str) -> bool:
     """Return True if ``item`` contains any non-Latin letter."""
     if item.isascii():
         return False
-    return any(
-        not ch.isascii()
-        and ch.isalpha()
-        and "LATIN" not in unicodedata.name(ch, "")
-        for ch in item
-    )
+    return any(map(_is_non_latin_letter, item))
 
 
 def starts_with_punctuation(item: str) -> bool:
