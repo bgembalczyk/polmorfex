@@ -1,0 +1,25 @@
+"""The ``_UpstreamContext`` class."""
+
+from dataclasses import dataclass
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from polmorfex.pipeline.morph_inventory.types import IdentityMeta
+    from polmorfex.pipeline.morph_stats import (
+        DerivationalSplits,
+        DerivPosIndex,
+        TypedSpan,
+    )
+
+
+@dataclass(slots=True)
+class _UpstreamContext:
+    base_lemma_masks: dict[str, int]
+    identity_meta: dict[str, IdentityMeta]
+    deriv_sources: dict[str, int]
+    deriv_pos: DerivPosIndex
+    word_target_pos: dict[str, str]
+    deriv_splits: DerivationalSplits
+    no_cut_words: set[str]
+    compounds: dict[str, tuple[str, str, str]]
+    lemma_spans: dict[str, tuple[TypedSpan, ...]]

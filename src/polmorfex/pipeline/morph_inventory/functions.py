@@ -1,10 +1,9 @@
-"""Unified word-to-morph decompositions and morph inventories."""
+"""Functions of the ``morph_inventory`` stage."""
 
 import heapq
 import time
 from collections import defaultdict
 from contextlib import ExitStack
-from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from polmorfex.core.constants import EMPTY_CELL
@@ -25,13 +24,6 @@ from polmorfex.core.paths import (
     BASE_LEMMAS_DIRNAME,
     COMPOUNDS_DIRNAME,
     COMPOUNDS_O_FILENAME,
-    DEFAULT_BASE_LEMMAS_DIR,
-    DEFAULT_COMPOUNDS_DIR,
-    DEFAULT_DERIVATIONAL_SEG_DIR,
-    DEFAULT_INFLECTIONAL_SEG_DIR,
-    DEFAULT_MORPH_INVENTORY_DIR,
-    DEFAULT_SOURCES_DIR,
-    DEFAULT_WORD_RELATIONS_DIR,
     DERIVATIONAL_SEG_DIRNAME,
     DERIVATIONS_FILENAME,
     IDENTITY_FORMS_FILENAME,
@@ -74,83 +66,18 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
     from pathlib import Path
 
-DEFAULT_WORD_SAMPLE_MODULUS = 1500
-DEFAULT_STEM_SAMPLE_MODULUS = 100
-
-WORD_MORPHS_COLUMNS = [
-    "word",
-    "base_lemma",
-    "morphs",
-    "morph_types",
-    "morph_count",
-    "analysis_source",
-    "is_citation_form",
-    "pos",
-    "sources",
-    "nkjp1m_freq",
-    "tags",
-]
-
-type _IdentityMeta = tuple[int, str, int, str]
-type _InflMeta = tuple[int, int, str]
-_EMPTY_ID: _IdentityMeta = (0, "", 0, "")
-_EMPTY_INFL: _InflMeta = (0, 0, "")
-
-
-@dataclass(frozen=True, slots=True)
-class MorphInventoryOptions:
-    """Paths and sampling parameters for the morph inventory."""
-
-    base_lemmas_dir: Path = DEFAULT_BASE_LEMMAS_DIR
-    word_relations_dir: Path = DEFAULT_WORD_RELATIONS_DIR
-    derivations_seg_dir: Path = DEFAULT_DERIVATIONAL_SEG_DIR
-    compounds_dir: Path = DEFAULT_COMPOUNDS_DIR
-    inflections_seg_dir: Path = DEFAULT_INFLECTIONAL_SEG_DIR
-    output_dir: Path = DEFAULT_MORPH_INVENTORY_DIR
-    sources_dir: Path = DEFAULT_SOURCES_DIR
-    word_sample_modulus: int = DEFAULT_WORD_SAMPLE_MODULUS
-    stem_sample_modulus: int = DEFAULT_STEM_SAMPLE_MODULUS
-
-
-@dataclass(frozen=True, slots=True)
-class MorphInventoryResult:
-    """Summary of a completed morph inventory build."""
-
-    word_morphs_path: Path
-    prefixes_path: Path
-    suffixes_path: Path
-    interfixes_path: Path
-    separators_path: Path
-    clitics_path: Path
-    endings_path: Path
-    stems_path: Path
-    morph_roles_path: Path
-    summary_path: Path
-    word_rows: int
-    unique_words: int
-    dual_analysis_words: int
-    prefixes: int
-    suffixes: int
-    interfixes: int
-    separators: int
-    clitics: int
-    endings: int
-    stems: int
-    multi_role_morphs: int
-    elapsed_seconds: float
-
-
-@dataclass(slots=True)
-class _UpstreamContext:
-    base_lemma_masks: dict[str, int]
-    identity_meta: dict[str, _IdentityMeta]
-    deriv_sources: dict[str, int]
-    deriv_pos: DerivPosIndex
-    word_target_pos: dict[str, str]
-    deriv_splits: DerivationalSplits
-    no_cut_words: set[str]
-    compounds: dict[str, tuple[str, str, str]]
-    lemma_spans: dict[str, tuple[TypedSpan, ...]]
+    from polmorfex.pipeline.morph_inventory.types import IdentityMeta, InflMeta
+from polmorfex.pipeline.morph_inventory._infl_seg_row import _InflSegRow
+from polmorfex.pipeline.morph_inventory._upstream_context import (
+    _UpstreamContext,
+)
+from polmorfex.pipeline.morph_inventory.constants import (
+    EMPTY_ID,
+    EMPTY_INFL,
+    WORD_MORPHS_COLUMNS,
+)
+from polmorfex.pipeline.morph_inventory.options import MorphInventoryOptions
+from polmorfex.pipeline.morph_inventory.result import MorphInventoryResult
 
 
 def _load_base_lemma_masks(base_lemmas_dir: Path) -> dict[str, int]:
@@ -168,7 +95,7 @@ def _clean_tags(raw: str) -> str:
     return "" if not raw or raw == EMPTY_CELL else raw
 
 
-def _load_identity_meta(word_relations_dir: Path) -> dict[str, _IdentityMeta]:
+def _load_identity_meta(word_relations_dir: Path) -> dict[str, IdentityMeta]:
     path = word_relations_dir / IDENTITY_FORMS_FILENAME
     if not path.is_file():
         return {}
@@ -180,7 +107,7 @@ def _load_identity_meta(word_relations_dir: Path) -> dict[str, _IdentityMeta]:
         if has_rich
         else ("word", *flag_cols, "pos")
     )
-    meta: dict[str, _IdentityMeta] = {}
+    meta: dict[str, IdentityMeta] = {}
     flag_end = 1 + len(flag_cols)
     for row in read_columns(path, columns):
         mask = mask_from_flags(row[1:flag_end], INFLECTION_SOURCES)
@@ -338,7 +265,7 @@ def _find_seen_deriv_in_infl(
 
 def _iter_relation_infl_meta(
     path: Path,
-) -> Iterator[tuple[tuple[str, str], _InflMeta]]:
+) -> Iterator[tuple[tuple[str, str], InflMeta]]:
     if not path.is_file():
         return
     header = set(read_tsv_header(path))
@@ -363,7 +290,7 @@ def _lookup_pos(
     ctx: _UpstreamContext,
 ) -> str:
     target = word if word == base_lemma else base_lemma
-    id_pos = ctx.identity_meta.get(target, _EMPTY_ID)[1]
+    id_pos = ctx.identity_meta.get(target, EMPTY_ID)[1]
     return id_pos or ctx.word_target_pos.get(target, "")
 
 
@@ -385,17 +312,6 @@ def _classify_propagated(
     if has_prefix:
         return "03d_propagated_prefix"
     return "03d_propagated_suffix"
-
-
-@dataclass(frozen=True, slots=True)
-class _InflSegRow:
-    word: str
-    lemma: str
-    prefix: str
-    stem: str
-    separator: str
-    ending: str
-    clitics_col: str
 
 
 def _iter_infl_rows(path: Path) -> Iterator[_InflSegRow]:
@@ -476,7 +392,7 @@ def _iter_inflection_stream(
     for row in _iter_infl_rows(path):
         is_citation = row.word == row.lemma
         if is_citation:
-            id_mask, _, freq, tags = ctx.identity_meta.get(row.word, _EMPTY_ID)
+            id_mask, _, freq, tags = ctx.identity_meta.get(row.word, EMPTY_ID)
             mask = (
                 id_mask
                 if proper
@@ -489,7 +405,7 @@ def _iter_inflection_stream(
             mask, freq, tags = (
                 current_infl[1]
                 if current_infl is not None and current_infl[0] == key
-                else _EMPTY_INFL
+                else EMPTY_INFL
             )
 
         pieces, analysis_source = _assemble_inflection_pieces(
@@ -543,7 +459,7 @@ def _iter_adverbs(
                 canonical=suffix,
             )
         )
-        id_mask, id_pos, freq, tags = ctx.identity_meta.get(word, _EMPTY_ID)
+        id_mask, id_pos, freq, tags = ctx.identity_meta.get(word, EMPTY_ID)
         yield WordRecord(
             word=word,
             base_lemma=base_adj,
@@ -566,7 +482,7 @@ def _iter_uninflected(
     if not path.is_file():
         return
     for word, pos in read_columns(path, ("word", "pos")):
-        id_mask, _, freq, tags = ctx.identity_meta.get(word, _EMPTY_ID)
+        id_mask, _, freq, tags = ctx.identity_meta.get(word, EMPTY_ID)
         yield WordRecord(
             word=word,
             base_lemma=word,
@@ -602,7 +518,7 @@ def _iter_deriv_and_compound_only(
             analysis_source = "03b_no_cut"
             pieces = (MorphPiece(morph=word, role="stem"),)
 
-        id_mask, _, freq, tags = ctx.identity_meta.get(word, _EMPTY_ID)
+        id_mask, _, freq, tags = ctx.identity_meta.get(word, EMPTY_ID)
         mask = (
             id_mask
             | ctx.deriv_sources.get(word, 0)
