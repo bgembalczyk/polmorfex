@@ -155,3 +155,16 @@ def test_it_borrowings_skip_the_english_terms(tmp_path: Path) -> None:
         Entry("bekgrand", "bekgrand", origin="en"),
         Entry("t\u0142o"),
     ]
+
+
+def test_affix_examples_are_words_and_affixes_are_not(tmp_path: Path) -> None:
+    """The listed affix only annotates its example words."""
+    entries = _read(
+        "wiktionary_prefixes",
+        tmp_path,
+        "prefix\texamples\na\taspo\u0142eczny,atypowy\naktyno\t-\n",
+    )
+    assert entries == [
+        Entry("aspo\u0142eczny", affix="a:prefix"),
+        Entry("atypowy", affix="a:prefix"),
+    ]

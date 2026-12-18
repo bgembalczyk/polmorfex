@@ -371,6 +371,18 @@ def _it_borrowings(paths: tuple[Path, ...]) -> Iterator[Entry]:
             yield Entry(word)
 
 
+def _affix_examples(kind: str, paths: tuple[Path, ...]) -> Iterator[Entry]:
+    """Read the example words of a Wiktionary affix list."""
+    lines = _text_lines(paths[0])
+    header = next(lines).rstrip("\n").split("\t")
+    examples = header.index("examples")
+    for line in lines:
+        cells = line.rstrip("\n").split("\t")
+        for word in cells[examples].split(","):
+            if word != "-" and _single_word(word):
+                yield Entry(_single_word(word), affix=f"{cells[0]}:{kind}")
+
+
 def _text_lines(path: Path) -> Iterator[str]:
     with path.open(encoding="utf-8") as handle:
         yield from handle
@@ -388,6 +400,10 @@ _OTHER_SOURCES: dict[
     "kaikki_enwiktionary": (("enwiktionary-pl.jsonl.gz",), _kaikki),
     "zabawa_english_loans": (("loans.tsv",), _zabawa),
     "it_english_borrowings": (("borrowings.tsv",), _it_borrowings),
+    "wiktionary_prefixes": (
+        ("prefixes.tsv",),
+        partial(_affix_examples, "prefix"),
+    ),
     "ban_pl_vulgarisms": (("polish_vulgarisms.txt",), _vulgarisms),
     # The newer release first.
     "ccpl": (("CCPL_rev_2.zip", "ccpl-3.05.zip"), _ccpl),
