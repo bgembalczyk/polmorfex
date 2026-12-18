@@ -1,4 +1,15 @@
 stage: 02_word_relations
+stats:
+  words: 5639536
+  words_with_relation: 5358203
+  per_relation:
+    inflection: 5251322
+  per_source:
+    korba: 73188
+    nkjp1m: 96861
+    polimorf: 5233758
+    sgjp: 4838969
+    unisegments_metamorphosis: 129
 tables:
   deferred/sample_archaic_inflections.tsv:
     path: deferred/sample_archaic_inflections.tsv
@@ -163,6 +174,17 @@ tables:
     - word
     - base_lemma
     - sources
+  removed/sample_relation_outside_word_list.tsv:
+    path: removed/sample_relation_outside_word_list.tsv
+    storage: git
+    rows: 541
+    bytes: 24768
+    sha256: ccd1e81fdcdcc5031e3e86a1dc41e587119b056b452fedbff26b50df0fd5aaee
+    columns:
+    - word
+    - other
+    - relation
+    - sources
   removed/sample_starts_with_punctuation.tsv:
     path: removed/sample_starts_with_punctuation.tsv
     storage: git
@@ -240,4 +262,15 @@ tables:
     columns:
     - word
     - base_lemma
+    - sources
+  sample_relations.tsv:
+    path: sample_relations.tsv
+    storage: git
+    rows: 1735
+    bytes: 87760
+    sha256: c0c2348dc7819a0483601366309141d8527ea5ce8e175b5fe5d0863b5eb96f52
+    columns:
+    - word
+    - other
+    - relation
     - sources

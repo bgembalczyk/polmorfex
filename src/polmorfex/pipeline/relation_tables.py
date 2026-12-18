@@ -550,7 +550,7 @@ def write_relations_summary(
             ],
         },
         "filtering": {
-            "rules": [*rule_summaries, relations.removed],
+            "rules": rule_summaries,
         },
     }
     # Counts only, so the effect of a source shows in Git.

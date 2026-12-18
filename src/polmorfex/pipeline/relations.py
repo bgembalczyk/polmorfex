@@ -47,12 +47,16 @@ _FLUSH_PAIRS = 200_000
 type Key = tuple[str, str, str]
 
 
+type Outside = list[tuple[tuple[str, ...], list[str] | None, bool]]
+
+
 class Relations(NamedTuple):
     """What was written, described for the stage summary."""
 
     table: dict[str, object]
-    removed: dict[str, object]
     stats: dict[str, object]
+    # Rows to log once the stage has cleared its ``removed`` folder.
+    outside: Outside
 
 
 def _word(value: str) -> str:
@@ -138,8 +142,7 @@ def build_relations(
     unrelated = set(words)
     kinds: Counter[str] = Counter()
     per_source: Counter[str] = Counter()
-    outside = 0
-    removed_path = output_dir / "removed" / "relation_outside_word_list.tsv"
+    outside: Outside = []
     with tempfile.TemporaryDirectory(dir=output_dir) as name:
         tmp = Path(name)
         for _ in parallel_map(
@@ -152,31 +155,28 @@ def build_relations(
             )
         )
         with ExitStack() as stack:
-            table, removed = (
-                SampledTsvWriter(
-                    stack,
-                    (path, path.with_name(f"sample_{path.name}")),
-                    RELATION_COLUMNS,
-                    public_sources=0,
-                )
-                for path in (output_dir / RELATIONS_FILENAME, removed_path)
+            path = output_dir / RELATIONS_FILENAME
+            table = SampledTsvWriter(
+                stack,
+                (path, path.with_name(f"sample_{path.name}")),
+                RELATION_COLUMNS,
+                public_sources=0,
             )
             for row, shown in heapq.merge(
                 *map(_rows, parts), key=itemgetter(0)
             ):
                 values = tuple(row.split("\t"))
                 word, other, relation, sources = values
-                listed = word in words and other in words
-                (table if listed else removed).write_public(
-                    values,
-                    [word, other, relation, shown] if shown else None,
-                    sampled=in_pair_sample(
-                        word, other, opts.relation_sample_modulus
-                    ),
+                public_values = (
+                    [word, other, relation, shown] if shown else None
                 )
-                if not listed:
-                    outside += 1
+                sampled = in_pair_sample(
+                    word, other, opts.relation_sample_modulus
+                )
+                if word not in words or other not in words:
+                    outside.append((values, public_values, sampled))
                     continue
+                table.write_public(values, public_values, sampled=sampled)
                 unrelated.discard(word)
                 unrelated.discard(other)
                 kinds[relation] += 1
@@ -184,17 +184,32 @@ def build_relations(
     return Relations(
         table.summary(output_dir),
         {
-            "name": "relation_outside_word_list",
-            "description": (
-                "Exclude relations naming a word that Stage 01 did not accept."
-            ),
-            "removed_count": outside,
-            **removed.summary(output_dir),
-        },
-        {
             "words": len(words),
             "words_with_relation": len(words) - len(unrelated),
             "per_relation": dict(sorted(kinds.items())),
             "per_source": dict(sorted(per_source.items())),
         },
+        outside,
     )
+
+
+def write_outside_log(output_dir: Path, outside: Outside) -> dict[str, object]:
+    """Log the relations that name a word Stage 01 did not accept."""
+    path = output_dir / "removed" / "relation_outside_word_list.tsv"
+    with ExitStack() as stack:
+        table = SampledTsvWriter(
+            stack,
+            (path, path.with_name(f"sample_{path.name}")),
+            RELATION_COLUMNS,
+            public_sources=0,
+        )
+        for values, public_values, sampled in outside:
+            table.write_public(values, public_values, sampled=sampled)
+    return {
+        "name": "relation_outside_word_list",
+        "description": (
+            "Exclude relations naming a word that Stage 01 did not accept."
+        ),
+        "removed_count": len(outside),
+        **table.summary(output_dir),
+    }

@@ -44,7 +44,7 @@ from polmorfex.pipeline.relation_tables import (
     write_relation_tables,
     write_relations_summary,
 )
-from polmorfex.pipeline.relations import build_relations
+from polmorfex.pipeline.relations import build_relations, write_outside_log
 from polmorfex.sources import find_manifest
 
 if TYPE_CHECKING:
@@ -378,6 +378,9 @@ def build_word_relations(
         sampling=TsvSampling(
             public_sources, opts.inflection_sample_modulus, key_columns=2
         ),
+    )
+    rule_summaries.append(
+        write_outside_log(opts.output_dir, relations.outside)
     )
     written = write_relation_tables(opts, part, annotations, public_sources)
     wfn_summary = write_wfn_deferred(
