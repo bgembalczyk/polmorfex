@@ -23,7 +23,8 @@ stats:
     psychatog_mtg_slang: 7610
     sgjp: 7458563
     slangu_pl: 392
-  total_records: 28556993
+    unisegments_metamorphosis: 200
+  total_records: 28557193
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -519,5 +520,24 @@ tables:
     - published_at
     - tags
     - url
+    - dataset
+    - sources
+  unisegments_metamorphosis/sample_words.tsv:
+    path: unisegments_metamorphosis/sample_words.tsv
+    storage: git
+    rows: 200
+    bytes: 73542
+    sha256: 6d6066315a047d66f25e9e03d20775c69a201ba8f5e493a9f9d70ea0be695786
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - form
+    - lemma
+    - upos
+    - segmentation
+    - annotation_json
     - dataset
     - sources

@@ -728,6 +728,7 @@ _SOURCE_READERS: dict[str, Extractor] = {
     "psychatog_mtg_slang": _psych,
     "sgjp": partial(_native_words, fields=("form",)),
     "slangu_pl": partial(_native_words, fields=("headword",)),
+    "unisegments_metamorphosis": partial(_native_words, fields=("form",)),
 }
 
 
