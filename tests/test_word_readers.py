@@ -217,3 +217,19 @@ def test_uw_takes_the_origin_from_tags(tmp_path: Path) -> None:
     assert entries == [
         Entry("preper", "preper", qualifiers="neol.", origin="en")
     ]
+
+
+def test_running_text_drops_links_mentions_and_censored_words(
+    tmp_path: Path,
+) -> None:
+    """Emoji and punctuation go too."""
+    entries = _read(
+        "ojikm_korpus",
+        tmp_path,
+        '{"context": "@ns_bike Ale klei! 😉http://a.fun'
+        ' pie*dol, CS:GO e-sport"}',
+    )
+    assert entries == [
+        Entry(word, token=True)
+        for word in ("Ale", "klei", "CS", "GO", "e-sport")
+    ]

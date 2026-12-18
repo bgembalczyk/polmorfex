@@ -429,6 +429,24 @@ def _uw(paths: tuple[Path, ...]) -> Iterator[Entry]:
         yield Entry(word, word, qualifiers="neol.", origin=_joined(origins))
 
 
+# Links, mentions and censored words are not running text.
+_NOT_TEXT = re.compile(r"https?://\S+|www\.\S+|@\w+|\S*\w\*\w\S*")
+_TOKEN = re.compile(r"\w+(?:[-'\u2019]\w+)*")
+
+
+def _tokens(text: str) -> Iterator[Entry]:
+    """Split running text into counted words."""
+    for token in _TOKEN.findall(_NOT_TEXT.sub(" ", text)):
+        # An underscore is left by account names and hashtags.
+        if "_" not in token:
+            yield Entry(token, token=True)
+
+
+def _ojikm_corpus(paths: tuple[Path, ...]) -> Iterator[Entry]:
+    for unit in _json_values(paths[0]):
+        yield from _tokens(unit["context"])
+
+
 def _text_lines(path: Path) -> Iterator[str]:
     with path.open(encoding="utf-8") as handle:
         yield from handle
@@ -457,6 +475,7 @@ _OTHER_SOURCES: dict[
     "ojikm_slownik": (("entries.jsonl",), _slang_dictionary),
     "slangu_pl": (("entries.jsonl",), _slang_dictionary),
     "obserwatorium_uw": (("entries.jsonl",), _uw),
+    "ojikm_korpus": (("units.jsonl",), _ojikm_corpus),
     "ban_pl_vulgarisms": (("polish_vulgarisms.txt",), _vulgarisms),
     # The newer release first.
     "ccpl": (("CCPL_rev_2.zip", "ccpl-3.05.zip"), _ccpl),
