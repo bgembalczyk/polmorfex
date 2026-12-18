@@ -16,6 +16,8 @@ from tests.test_base_lemmas_and_relations import _create_fixture_sources
 if TYPE_CHECKING:
     from pathlib import Path
 
+    import pytest
+
 
 def _table(path: Path) -> dict[str, dict[str, str]]:
     header, *lines = path.read_text(encoding="utf-8").splitlines()
@@ -69,3 +71,25 @@ def test_line_breaks_in_a_value_stay_in_one_cell() -> None:
     facts: Facts = defaultdict(set)
     _record(Entry("kot\n", qualifiers="a\tb"), "sgjp", facts, Counter())
     assert ("qualifiers", "a b") in facts["kot"]
+
+
+def test_flushing_early_does_not_change_the_words(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Workers write out in parts; the merge must join them again."""
+    sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
+
+    def run(name: str) -> str:
+        result = collect_words(
+            WordsOptions(
+                sources_dir=sources_dir,
+                downloads_dir=downloads_dir,
+                output_dir=tmp_path / name,
+                workers=1,
+            )
+        )
+        return result.data_path.read_text(encoding="utf-8")
+
+    whole = run("whole")
+    monkeypatch.setattr("polmorfex.pipeline.words._FLUSH_WORDS", 1)
+    assert run("parts") == whole

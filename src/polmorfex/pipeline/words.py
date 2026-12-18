@@ -6,6 +6,7 @@ so memory stays bounded. Values of open-licensed sources are merged a
 second time on their own: only they reach the committed sample.
 """
 
+import gc
 import heapq
 import pickle
 import tempfile
@@ -46,6 +47,9 @@ if TYPE_CHECKING:
 DEFAULT_WORD_LIST_MODULUS = 3000
 _BUCKETS = 64
 _PART_SEPARATOR = "\x1e"
+# Words a worker holds before writing them out; bounds its memory, or
+# the workers together swap.
+_FLUSH_WORDS = 200_000
 # Set-valued columns, in table order.
 _SET_COLUMNS = (
     "sources",
@@ -143,12 +147,8 @@ def _bucket_of(word: str) -> int:
     return zlib.crc32(word.encode("utf-8")) % _BUCKETS
 
 
-def _spill(directory: Path, item: tuple[int, tuple[str, Reader]]) -> None:
-    number, (source_id, reader) = item
-    facts: Facts = defaultdict(set)
-    counts: Counts = Counter()
-    for entry in reader():
-        _record(entry, source_id, facts, counts)
+def _dump(directory: Path, name: str, facts: Facts, counts: Counts) -> None:
+    """Write what was gathered into one file per bucket."""
     facts_of: list[dict[str, set[tuple[str, str]]]] = [
         {} for _ in range(_BUCKETS)
     ]
@@ -158,9 +158,27 @@ def _spill(directory: Path, item: tuple[int, tuple[str, Reader]]) -> None:
     for (word, source), count in counts.items():
         counts_of[_bucket_of(word)][word, source] = count
     for bucket in range(_BUCKETS):
-        path = directory / f"{bucket:02}-{number:04}-{source_id}.pkl"
+        path = directory / f"{bucket:02}-{name}.pkl"
         with path.open("wb") as handle:
             pickle.dump((facts_of[bucket], counts_of[bucket]), handle)
+
+
+def _spill(directory: Path, item: tuple[int, tuple[str, Reader]]) -> None:
+    number, (source_id, reader) = item
+    # No reference cycles here; scanning millions of sets wastes time.
+    gc.disable()
+    facts: Facts = defaultdict(set)
+    counts: Counts = Counter()
+    flushed = 0
+    for entry in reader():
+        _record(entry, source_id, facts, counts)
+        if len(facts) >= _FLUSH_WORDS:
+            name = f"{number:04}.{flushed}-{source_id}"
+            _dump(directory, name, facts, counts)
+            flushed += 1
+            facts, counts = defaultdict(set), Counter()
+    _dump(directory, f"{number:04}.{flushed}-{source_id}", facts, counts)
+    gc.enable()
 
 
 def _render(
@@ -190,6 +208,7 @@ def _merge_bucket(
     public: frozenset[str],
     bucket: int,
 ) -> tuple[Path, Removed, Counter[str]]:
+    gc.disable()
     facts: Facts = defaultdict(set)
     public_facts: Facts = defaultdict(set)
     freq: defaultdict[str, Counter[str]] = defaultdict(Counter)
@@ -240,6 +259,7 @@ def _merge_bucket(
                 stats[f"only:{names[0]}"] += 1
             stats["lemmas"] += row.split("\t")[2] != EMPTY_CELL
             out.write(f"{row}{_PART_SEPARATOR}{shown}\n")
+    gc.enable()
     return part, removed, stats
 
 
