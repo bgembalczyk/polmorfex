@@ -29,6 +29,13 @@ files:
     format: pdf
     stats:
       pages: 44
+  - path: slownik.txt
+    storage: local
+    sha256: e28849e9a95812ea746559cdce7f0c947ae8f7c7b2d199e6696ac7492892df33
+    bytes: 132084
+    kind: plain_text
+    format: txt
+    encoding: utf-8
 notes:
   - >-
     Used as plain text: slang entries with definitions and example

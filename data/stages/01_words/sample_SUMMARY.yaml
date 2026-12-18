@@ -1,7 +1,7 @@
 stage: 01_words
 stats:
-  total_words: 5613849
-  words_listed_as_lemma: 457753
+  total_words: 5613904
+  words_listed_as_lemma: 457816
   total_removed_unique: 590
   per_source:
     ban_pl_vulgarisms: 6482
@@ -9,6 +9,7 @@ stats:
     it_english_borrowings: 283
     kaikki_enwiktionary: 1189669
     kaikki_plwiktionary: 1002559
+    klauze_dog_names: 109
     korba: 104503
     morphynet: 74486
     nkjp1m: 143772
@@ -27,15 +28,16 @@ stats:
     ban_pl_vulgarisms: 514
     ccpl: 4319
     it_english_borrowings: 109
-    kaikki_enwiktionary: 67036
-    kaikki_plwiktionary: 130422
-    korba: 19297
+    kaikki_enwiktionary: 67035
+    kaikki_plwiktionary: 130418
+    klauze_dog_names: 55
+    korba: 19296
     morphynet: 828
     nkjp1m: 9791
     obserwatorium_uw: 1290
     ojikm_korpus: 1641
     ojikm_slownik: 98
-    polimorf: 362794
+    polimorf: 362792
     polish_wfn: 504
     sgjp: 1379
     slangu_pl: 51

@@ -447,6 +447,13 @@ def _ojikm_corpus(paths: tuple[Path, ...]) -> Iterator[Entry]:
         yield from _tokens(unit["context"])
 
 
+def _dog_names(paths: tuple[Path, ...]) -> Iterator[Entry]:
+    for name, _, _, affix in _cells(paths[0]):
+        if word := _single_word(name):
+            suffix = f"{affix.removeprefix('-')}:suffix" if affix else ""
+            yield Entry(word, word, qualifiers="slang", affix=suffix)
+
+
 def _text_lines(path: Path) -> Iterator[str]:
     with path.open(encoding="utf-8") as handle:
         yield from handle
@@ -476,6 +483,7 @@ _OTHER_SOURCES: dict[
     "slangu_pl": (("entries.jsonl",), _slang_dictionary),
     "obserwatorium_uw": (("entries.jsonl",), _uw),
     "ojikm_korpus": (("units.jsonl",), _ojikm_corpus),
+    "klauze_dog_names": (("names.tsv",), _dog_names),
     "ban_pl_vulgarisms": (("polish_vulgarisms.txt",), _vulgarisms),
     # The newer release first.
     "ccpl": (("CCPL_rev_2.zip", "ccpl-3.05.zip"), _ccpl),

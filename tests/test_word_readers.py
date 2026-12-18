@@ -233,3 +233,15 @@ def test_running_text_drops_links_mentions_and_censored_words(
         Entry(word, token=True)
         for word in ("Ale", "klei", "CS", "GO", "e-sport")
     ]
+
+
+def test_dog_names_carry_their_suffix(tmp_path: Path) -> None:
+    """The breed named in the gloss is not a word of the list."""
+    entries = _read(
+        "klauze_dog_names",
+        tmp_path,
+        "derivative\tgloss\ttype\taffix\nchowek\tchow-chow\tx\t-ek\n",
+    )
+    assert entries == [
+        Entry("chowek", "chowek", qualifiers="slang", affix="ek:suffix")
+    ]

@@ -34,6 +34,14 @@ files:
     format: pdf
     stats:
       pages: 16
+  - path: names.tsv
+    storage: local
+    sha256: e308bb9ef6bdeae87dee2e5771d47173645561ddca4ccfa9012ccfa31d8d04a6
+    bytes: 5079
+    kind: name_list
+    format: tsv
+    encoding: utf-8
+    has_header: true
 notes:
   - >-
     Unofficial dog breed names with the breed they stand for, grouped by
@@ -50,4 +58,4 @@ notes:
     phrases) and prints only examples of them.
   - >-
     The gloss is the breed name, often several words, so not every pair
-    is a plain base and derivative relation. Not used by the pipeline yet.
+    is a plain base and derivative relation. Stage 01 reads it.
