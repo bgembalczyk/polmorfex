@@ -6,3 +6,5 @@ import re
 PROJECT_SOURCE = "polmorfex"
 EMAIL = re.compile(r"[\w.+-]@[\w-]+\.\w")
 COUNT_COLUMNS = ("morph", "words")
+# Prefix of the public sample file kept beside a full table.
+SAMPLE_PREFIX = "sample_"

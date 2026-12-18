@@ -3,7 +3,8 @@
 from contextlib import ExitStack
 from typing import TYPE_CHECKING
 
-from polmorfex.core.io.constants import COUNT_COLUMNS
+from polmorfex.core.io.constants import COUNT_COLUMNS, SAMPLE_PREFIX
+from polmorfex.core.io.functions import sample_path_of
 from polmorfex.core.io.sampled_tsv_writer import SampledTsvWriter
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import format_sources
@@ -27,7 +28,7 @@ def write_tsv_summary(
     with ExitStack() as stack:
         table = SampledTsvWriter(
             stack,
-            (path, path.with_name(f"sample_{path.name}")),
+            (path, sample_path_of(path)),
             columns,
             public_sources=sampling.public_sources,
         )
@@ -73,7 +74,7 @@ def write_removed_logs[K](
     expected = {
         f"{prefix}{rule.name}.tsv"
         for rule in removed
-        for prefix in ("", "sample_")
+        for prefix in ("", SAMPLE_PREFIX)
     }
     for existing in removed_dir.glob("*.tsv"):
         if existing.name not in expected:

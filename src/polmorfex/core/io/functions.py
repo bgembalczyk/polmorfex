@@ -1,10 +1,12 @@
 """Reading and writing helpers for stage TSV and YAML files."""
 
+from contextlib import ExitStack
 from operator import itemgetter
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, TextIO
 
 import yaml
 
+from polmorfex.core.io.constants import SAMPLE_PREFIX
 from polmorfex.core.io.table_info import TableInfo
 from polmorfex.core.paths import SUMMARY_FILENAME
 from polmorfex.core.source_flags import (
@@ -25,6 +27,11 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
+def sample_path_of(path: Path) -> Path:
+    """Return the path of the public sample kept beside ``path``."""
+    return path.with_name(f"{SAMPLE_PREFIX}{path.name}")
+
+
 def table_info(path: Path, rows: int) -> TableInfo:
     """Describe the already written table at ``path``."""
     return TableInfo(path, rows, compute_sha256(path))
@@ -39,10 +46,15 @@ def prepare_output_dir(output_dir: Path) -> Path:
     output_dir.mkdir(parents=True, exist_ok=True)
     summary_path = output_dir / SUMMARY_FILENAME
     summary_path.unlink(missing_ok=True)
-    summary_path.with_name(f"sample_{summary_path.name}").unlink(
-        missing_ok=True
-    )
+    sample_path_of(summary_path).unlink(missing_ok=True)
     return summary_path
+
+
+def _write_yaml(path: Path, data: Mapping[str, object]) -> None:
+    path.write_text(
+        yaml.safe_dump(dict(data), sort_keys=False, allow_unicode=True),
+        encoding="utf-8",
+    )
 
 
 def write_summary_yaml(
@@ -51,10 +63,7 @@ def write_summary_yaml(
     public_keys: tuple[str, ...] = (),
 ) -> None:
     """Write ``summary`` as a ``SUMMARY.yaml``."""
-    summary_path.write_text(
-        yaml.safe_dump(dict(summary), sort_keys=False, allow_unicode=True),
-        encoding="utf-8",
-    )
+    _write_yaml(summary_path, dict(summary))
     samples: dict[str, object] = {}
 
     def collect(value: object) -> None:
@@ -74,16 +83,17 @@ def write_summary_yaml(
         **{key: summary[key] for key in public_keys},
         "tables": dict(sorted(samples.items())),
     }
-    summary_path.with_name(f"sample_{summary_path.name}").write_text(
-        yaml.safe_dump(sample, sort_keys=False, allow_unicode=True),
-        encoding="utf-8",
-    )
+    _write_yaml(sample_path_of(summary_path), sample)
+
+
+def _read_header(handle: TextIO) -> list[str]:
+    return handle.readline().rstrip("\r\n").split("\t")
 
 
 def read_tsv_header(path: Path) -> list[str]:
     """Return the column names of a TSV file."""
     with path.open("r", encoding="utf-8") as handle:
-        return handle.readline().rstrip("\r\n").split("\t")
+        return _read_header(handle)
 
 
 def read_columns(
@@ -92,7 +102,7 @@ def read_columns(
 ) -> Iterator[tuple[str, ...]]:
     """Yield the requested columns of each row, found by header name."""
     with tsv_path.open("r", encoding="utf-8") as handle:
-        header = handle.readline().rstrip("\r\n").split("\t")
+        header = _read_header(handle)
         missing = [name for name in names if name not in header]
         if missing:
             msg = f"{tsv_path} lacks columns: {', '.join(missing)}"
@@ -146,11 +156,24 @@ def load_lemma_masks(words_path: Path) -> dict[str, int]:
     return masks
 
 
+def open_tsv(
+    stack: ExitStack,
+    path: Path,
+    columns: Sequence[str],
+) -> TextIO:
+    """Open ``path`` for writing in ``stack`` and write the header."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle = stack.enter_context(
+        path.open("w", encoding="utf-8", newline="\n")
+    )
+    handle.write("\t".join(columns) + "\n")
+    return handle
+
+
 def write_tsv(path: Path, columns: Sequence[str], rows: Iterable[str]) -> None:
     """Write a header and tab-separated rows."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="\n") as out:
-        out.write("\t".join(columns) + "\n")
+    with ExitStack() as stack:
+        out = open_tsv(stack, path, columns)
         out.writelines(f"{row}\n" for row in rows)
 
 

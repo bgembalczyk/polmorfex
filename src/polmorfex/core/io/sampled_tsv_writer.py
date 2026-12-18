@@ -1,13 +1,13 @@
 """The ``SampledTsvWriter`` class."""
 
-from typing import TYPE_CHECKING, TextIO
+from typing import TYPE_CHECKING
 
 from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io.constants import (
     EMAIL,
     PROJECT_SOURCE,
 )
-from polmorfex.core.io.functions import source_columns
+from polmorfex.core.io.functions import open_tsv, source_columns
 from polmorfex.core.sampling.constants import FULL_SAMPLE_LIMIT
 from polmorfex.core.source_flags import format_sources, mask_from_csv
 from polmorfex.sources import compute_sha256
@@ -45,22 +45,9 @@ class SampledTsvWriter:
         self.rows = 0
         self.sample_rows = 0
         self._buffer: list[tuple[str, bool]] = []
-        self._full = self._open(stack, self.path, columns)
-        self._sample = self._open(stack, self.sample_path, self.sample_columns)
+        self._full = open_tsv(stack, self.path, columns)
+        self._sample = open_tsv(stack, self.sample_path, self.sample_columns)
         stack.callback(self._finish_sample)
-
-    @staticmethod
-    def _open(
-        stack: ExitStack,
-        path: Path,
-        columns: Sequence[str],
-    ) -> TextIO:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        handle = stack.enter_context(
-            path.open("w", encoding="utf-8", newline="\n")
-        )
-        handle.write("\t".join(columns) + "\n")
-        return handle
 
     def _public_values(
         self,

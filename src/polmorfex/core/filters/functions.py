@@ -37,28 +37,36 @@ def is_non_latin_letter(ch: str) -> bool:
     )
 
 
-def contains_cyrillic(item: str) -> bool:
-    """Return True if ``item`` contains any Cyrillic character."""
+def _any_char(item: str, test: Callable[[str], bool]) -> bool:
+    """Return True if ``test`` holds for any character of ``item``."""
     if item.isascii():
         return False
-    return any(map(is_cyrillic_letter, item))
+    return any(map(test, item))
+
+
+def _starts_with_category(item: str, category: str) -> bool:
+    """Return True if ``item`` starts in Unicode ``category``."""
+    return bool(item) and unicodedata.category(item[0]).startswith(category)
+
+
+def contains_cyrillic(item: str) -> bool:
+    """Return True if ``item`` contains any Cyrillic character."""
+    return _any_char(item, is_cyrillic_letter)
 
 
 def contains_non_latin_letter(item: str) -> bool:
     """Return True if ``item`` contains any non-Latin letter."""
-    if item.isascii():
-        return False
-    return any(map(is_non_latin_letter, item))
+    return _any_char(item, is_non_latin_letter)
 
 
 def starts_with_punctuation(item: str) -> bool:
     """Return True if ``item`` starts with Unicode punctuation."""
-    return bool(item) and unicodedata.category(item[0]).startswith("P")
+    return _starts_with_category(item, "P")
 
 
 def starts_with_symbol(item: str) -> bool:
     """Return True if ``item`` starts with a Unicode symbol."""
-    return bool(item) and unicodedata.category(item[0]).startswith("S")
+    return _starts_with_category(item, "S")
 
 
 def is_url_or_email(item: str) -> bool:

@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.core.source_flags.source_flag import SourceFlag
+    from polmorfex.sources import SourceManifest
 
 
 def source_names(mask: int) -> list[str]:
@@ -69,15 +70,20 @@ def mask_from_csv(sources: str) -> int:
     return mask
 
 
+def _load_public_manifest(path: Path) -> SourceManifest | None:
+    """Load the manifest at ``path`` if its license is accepted."""
+    manifest = load_manifest(path)
+    if manifest.license_spdx in PUBLIC_LICENSES:
+        return manifest
+    return None
+
+
 def public_source_mask(sources_dir: Path) -> int:
     """Read which pipeline sources declare an accepted open license."""
     mask = 0
     for source in ALL_SOURCES:
         path = sources_dir / "lexical" / source.source_id / "SOURCE.yaml"
-        if (
-            path.is_file()
-            and load_manifest(path).license_spdx in PUBLIC_LICENSES
-        ):
+        if path.is_file() and _load_public_manifest(path) is not None:
             mask |= source
     return mask
 
@@ -86,7 +92,7 @@ def public_source_ids(sources_dir: Path) -> frozenset[str]:
     """Return the ids of the sources whose values may be committed."""
     found: set[str] = set()
     for path in sources_dir.glob("*/*/SOURCE.yaml"):
-        manifest = load_manifest(path)
-        if manifest.license_spdx in PUBLIC_LICENSES:
+        manifest = _load_public_manifest(path)
+        if manifest is not None:
             found.add(manifest.source_id)
     return frozenset(found) - NEVER_SAMPLED
