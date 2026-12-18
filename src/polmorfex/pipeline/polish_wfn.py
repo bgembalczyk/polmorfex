@@ -14,6 +14,7 @@ from collections import Counter
 from contextlib import ExitStack
 from typing import TYPE_CHECKING
 
+from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io import SampledTsvWriter, read_columns
 from polmorfex.core.morphology import Pair, is_word
 from polmorfex.core.sampling import in_pair_sample
@@ -73,7 +74,7 @@ def _read_links(path: Path) -> Iterator[Pair]:
     with zipfile.ZipFile(path) as archive, archive.open(_MEMBER) as raw:
         lines = io.TextIOWrapper(raw, encoding="utf-8")
         for number, line in enumerate(lines, start=1):
-            parts = line.rstrip("\r\n").split("\t")
+            parts = split_tsv_line(line)
             if parts == [""]:
                 continue
             if len(parts) != _COLUMNS:

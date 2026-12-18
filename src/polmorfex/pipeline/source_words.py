@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING, Any
 
 import yaml
 
+from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io import SampledTsvWriter, write_summary_yaml
 from polmorfex.core.paths import (
     DEFAULT_RAW_SOURCES_DIR,
@@ -130,12 +131,12 @@ class _RawSource:
                 continue
             path = self.root / tables[table]["path"]
             with path.open(encoding="utf-8") as handle:
-                header = next(handle).rstrip("\r\n").split("\t")
+                header = split_tsv_line(next(handle))
                 for number, line in enumerate(handle, start=1):
                     cells = dict(
                         zip(
                             header,
-                            line.rstrip("\r\n").split("\t"),
+                            split_tsv_line(line),
                             strict=True,
                         )
                     )

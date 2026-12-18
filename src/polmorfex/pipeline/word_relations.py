@@ -12,6 +12,7 @@ from polmorfex.core.filters import (
     RemovedRule,
     apply_filters,
 )
+from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io import (
     TableInfo,
     TsvSampling,
@@ -213,7 +214,7 @@ def _morphynet_rows(sources_dir: Path) -> Iterator[tuple[str, ...]]:
     (tsv_path,) = declared_files(manifest, sources_dir, ".tsv")
     with tsv_path.open("r", encoding="utf-8") as handle:
         for number, line in enumerate(handle, start=1):
-            parts = line.rstrip("\r\n").split("\t")
+            parts = split_tsv_line(line)
             if len(parts) != _MORPHYNET_COLUMNS:
                 msg = f"Malformed row at {tsv_path}:{number}"
                 raise ValueError(msg)

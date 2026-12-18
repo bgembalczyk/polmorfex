@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 
 import yaml
 
+from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io import (
     SampledTsvWriter,
     prepare_output_dir,
@@ -217,8 +218,8 @@ def parsed_word_inputs(
     for source in summary["tables"]:
         path = directory / source / _FILENAME
         with path.open("rb") as handle:
-            header = handle.readline().decode("utf-8").rstrip("\r\n")
-            if header.split("\t") != list(_COLUMNS):
+            header = split_tsv_line(handle.readline().decode("utf-8"))
+            if header != list(_COLUMNS):
                 msg = f"Unexpected columns in {path}"
                 raise ValueError(msg)
             offset = handle.tell()

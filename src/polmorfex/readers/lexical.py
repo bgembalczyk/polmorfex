@@ -11,6 +11,7 @@ from abc import abstractmethod
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, ClassVar, Self, override
 
+from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.readers.base import (
@@ -424,10 +425,10 @@ class WiktionaryAffixReader(Reader):
     def read(self) -> Iterator[Entry]:
         """Yield example words annotated with their affix."""
         rows = text_lines(self.paths[0])
-        header = next(rows).rstrip("\n").split("\t")
+        header = split_tsv_line(next(rows))
         examples = header.index("examples")
         for line in rows:
-            row_cells = line.rstrip("\n").split("\t")
+            row_cells = split_tsv_line(line)
             for word in row_cells[examples].split(","):
                 if word != "-" and single_word(word):
                     yield Entry(
@@ -613,7 +614,7 @@ class PolishWfnReader(Reader):
         path = self.paths[0]
         with zipfile.ZipFile(path) as archive, archive.open(WFN_MEMBER) as raw:
             rows = [
-                line.rstrip("\r\n").split("\t")
+                split_tsv_line(line)
                 for line in io.TextIOWrapper(raw, encoding="utf-8")
             ]
         # A row names its parent by the node number of the first column.

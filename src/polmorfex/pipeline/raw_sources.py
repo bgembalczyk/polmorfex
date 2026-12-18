@@ -19,6 +19,7 @@ from functools import partial
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io import (
     SampledTsvWriter,
     prepare_output_dir,
@@ -159,7 +160,7 @@ def _tabular(
 ) -> None:
     iterator = iter(lines)
     if columns is None:
-        columns = tuple(next(iterator).rstrip("\r\n").split("\t"))
+        columns = tuple(split_tsv_line(next(iterator)))
     table = tables.table("records", columns)
     in_copyright = False
     for number, line in enumerate(iterator, start=1):

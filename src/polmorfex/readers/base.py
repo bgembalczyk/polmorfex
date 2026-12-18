@@ -7,6 +7,7 @@ from abc import ABC, abstractmethod
 from enum import IntEnum
 from typing import TYPE_CHECKING, Any, ClassVar, NamedTuple, Self, override
 
+from polmorfex.core.functions import split_tsv_line
 from polmorfex.sources import resolve_file_path
 
 if TYPE_CHECKING:
@@ -326,7 +327,7 @@ def cells(path: Path) -> Iterator[list[str]]:
     rows = text_lines(path)
     next(rows)
     for line in rows:
-        yield line.rstrip("\n").split("\t")
+        yield split_tsv_line(line)
 
 
 def variants(cell: str, separators: str = "/,") -> Iterator[str]:
