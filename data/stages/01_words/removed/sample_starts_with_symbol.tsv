@@ -1,7 +1,12 @@
 word	sources
+$l	plwordnet
+$t	plwordnet
 +ć	nkjp1m
 +ż	korba,nkjp1m
 +że	nkjp1m
 `cause	nkjp1m
 ¤b	korba
-°f	kaikki_plwiktionary
+°c	plwordnet
+°f	kaikki_plwiktionary,plwordnet
+°r	plwordnet
+°ré	plwordnet

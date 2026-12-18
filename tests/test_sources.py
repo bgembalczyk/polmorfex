@@ -370,3 +370,4 @@ def test_ban_pl_text_never_reaches_the_samples() -> None:
     public = public_source_ids(Path("data/sources"))
     assert "ban_pl" not in public
     assert "sgjp" in public
+    assert "plwordnet" in public

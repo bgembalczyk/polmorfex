@@ -1,0 +1,77 @@
+id: plwordnet
+name: plWordNet 5.0 (Słowosieć)
+language: pl
+iso639_3: pol
+upstream:
+  website: https://slowosiec.pl
+  item: >-
+    https://clarin-pl.eu/dspace/items/03558429-491c-4d41-bf6c-58c60ec45407
+  handle: https://hdl.handle.net/11321/1019
+  repository: CLARIN-PL
+  version: "5.0"
+  format_version: WN-LMF 1.4.1
+  published: "2026-10-28"
+  imported_at: "2026-12-18"
+license:
+  spdx: LicenseRef-plWordNet
+  url: https://slowosiec.pl/pl/about#license
+  file: LICENSE.txt
+  note: >-
+    Modeled on the Princeton WordNet license; free for any use
+    (including commercial) provided the copyright notice and disclaimer
+    are preserved.
+citation:
+  resource:
+    authors: Ewa Rudnicka, Bartłomiej Alberski, Maciej Piasecki
+    title: >-
+      plWordNet 5.0–challenges of a life-long wordnet development
+      process
+    venue: GWC 2025
+    year: 2025
+    pages: "162-170"
+  infrastructure:
+    authors: >-
+      Maciej Piasecki, Agnieszka Dziob, Arkadiusz Janz, Jan Kocoń,
+      Tomasz Naskręt, Marcin Oleksy, Ewa Rudnicka, Tomasz Walkowiak,
+      Jan Wieczorek, Krzysztof Hwaszcz
+    title: >-
+      CLARIN-PL: A user centred language technology infrastructure
+    journal: Language Resources & Evaluation
+    volume: 59
+    pages: "4493-4528"
+    year: 2025
+    doi: https://doi.org/10.1007/s10579-025-09839-y
+files:
+  - path: plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz
+    storage: external
+    version: "5.0"
+    url: >-
+      https://clarin-pl.eu/server/api/core/bitstreams/8692a036-a58a-4523-b4d5-29101aa6a401/content
+    sha256: 944d0eabb23a8f25b8a1572a60fee821330232702afc6b3e4f7ee50f74433cdd
+    bytes: 38451625
+    kind: lexical_semantic_network
+    format: wn-lmf-xml.gz
+    encoding: utf-8
+    stats:
+      lexical_entries: 196528
+      single_word_entries: 134078
+      senses: 297734
+      synsets: 231449
+      sense_relations: 217246
+      synset_relations: 787639
+  - path: LICENSE.txt
+    sha256: 9c9dedb7a1f5a2777b4a66d413cbf8624194a0deaf4259fd5e4975967ec2cdd8
+    bytes: 2122
+    kind: license
+    format: txt
+    encoding: utf-8
+notes:
+  - >-
+    Distributed in WN-LMF 1.4 XML (gzipped). Single-word lemmas supply
+    coarse POS (n/v/a/r), diminutive qualifiers, and lexical/synset
+    relations (synonyms from synsets, hypernyms, directed derivations
+    from diminutive/augmentative/feminine/young, word-family links from
+    symmetric derivation/similar/aspect relations, and antonyms).
+  - >-
+    Artificial uppercase taxonomy root nodes (CZASOWNIK, GERUNDIUM) are
+    skipped by the reader.

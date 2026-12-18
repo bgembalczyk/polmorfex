@@ -64,6 +64,7 @@ _DICTIONARIES = frozenset(
         "unisegments_metamorphosis",
         "kaikki_plwiktionary",
         "kaikki_enwiktionary",
+        "plwordnet",
     }
 )
 # Set-valued columns, in table order.

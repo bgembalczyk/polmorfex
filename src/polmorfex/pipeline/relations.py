@@ -46,6 +46,7 @@ RELATION_SOURCES = frozenset(
         "it_english_borrowings",
         "kaikki_plwiktionary",
         "klauze_dog_names",
+        "plwordnet",
         "unisegments_metamorphosis",
     }
 )

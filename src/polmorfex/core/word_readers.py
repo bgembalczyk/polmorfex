@@ -267,8 +267,8 @@ _KAIKKI_BORROWED = frozenset({"bor", "bor+", "lbor", "ubor", "slbor"})
 
 def _single_word(text: str) -> str:
     """Return ``text`` if it is one word, else nothing."""
-    word = text.strip()
-    return "" if " " in word else word
+    parts = text.split()
+    return parts[0] if len(parts) == 1 else ""
 
 
 def _qualifiers(tags: Iterable[str]) -> str:
@@ -398,6 +398,120 @@ def _kaikki_entry(
         for item in data.get(name, []):
             if word := _single_word(item.get("word", "")):
                 yield Entry(word)
+
+
+_PLWN_DC_TYPE = "{https://globalwordnet.github.io/schemas/dc/}type"
+_PLWN_POS = {"n": "N", "v": "V", "a": "J", "r": "R"}
+# Artificial all-caps roots of the plWordNet taxonomy, not Polish words.
+_PLWN_SKIP = frozenset({"CZASOWNIK", "GERUNDIUM"})
+# Sense relations mapped to Stage 02 relation names; symmetric
+# ``derivation`` and aspect pairs belong to ``family``.
+_PLWN_SENSE_RELATIONS = {
+    "diminutive": "derivation",
+    "augmentative": "derivation",
+    "feminine": "derivation",
+    "young": "derivation",
+    "derivation": "family",
+    "similar": "family",
+    "simple_aspect_pi": "family",
+    "secondary_aspect_pi": "family",
+    "anto_gradable": "antonym",
+    "anto_simple": "antonym",
+    "anto_converse": "antonym",
+}
+_PLWN_OTHER_FAMILY = frozenset({"plwn:3425", "plwn:3426", "plwn:3587"})
+_PLWN_HYPERNYM = frozenset({"hypernym", "instance_hypernym"})
+
+
+def _plwn_sense_relation(elem: ET.Element) -> str:
+    rel_type = elem.attrib.get("relType", "")
+    if relation := _PLWN_SENSE_RELATIONS.get(rel_type):
+        return relation
+    if (
+        rel_type == "other"
+        and elem.attrib.get(_PLWN_DC_TYPE) in _PLWN_OTHER_FAMILY
+    ):
+        return "family"
+    return ""
+
+
+def _plwn_links(
+    sense_word: dict[str, str],
+    sense_rels: list[tuple[str, str, str]],
+    synset_words: dict[str, list[str]],
+    hypernyms: list[tuple[str, str]],
+) -> Iterator[Entry]:
+    for word, target, relation in sense_rels:
+        if other := sense_word.get(target):
+            yield Entry("", links=((word, other, relation),))
+    for words in synset_words.values():
+        unique = sorted(set(words))
+        if len(unique) > 1:
+            pairs = tuple(
+                (first, second, "synonym")
+                for idx, first in enumerate(unique)
+                for second in unique[idx + 1 :]
+            )
+            yield Entry("", links=pairs)
+    for source, target in hypernyms:
+        if others := synset_words.get(target):
+            pairs = tuple(
+                (word, other, "hypernym")
+                for word in synset_words[source]
+                for other in others
+            )
+            yield Entry("", links=pairs)
+
+
+def _plwordnet(paths: tuple[Path, ...]) -> Iterator[Entry]:
+    """Read single-word lemmas and relations from WN-LMF XML."""
+    sense_word: dict[str, str] = {}
+    sense_rels: list[tuple[str, str, str]] = []
+    synset_words: dict[str, list[str]] = {}
+    hypernyms: list[tuple[str, str]] = []
+    with gzip.open(paths[0], "rb") as handle:
+        # Archive integrity is verified by SHA-256.
+        for _, elem in ET.iterparse(handle, events=("end",)):  # noqa: S314
+            if elem.tag == "LexicalEntry":
+                lemma = elem.find("Lemma")
+                word = (
+                    _single_word(lemma.attrib["writtenForm"])
+                    if lemma is not None
+                    else ""
+                )
+                if word and word not in _PLWN_SKIP and lemma is not None:
+                    pos = _PLWN_POS.get(lemma.attrib["partOfSpeech"], "")
+                    diminutive = False
+                    for sense in elem.findall("Sense"):
+                        sense_id = sense.attrib["id"]
+                        sense_word[sense_id] = word
+                        synset_words.setdefault(
+                            sense.attrib["synset"], []
+                        ).append(word)
+                        for rel in sense.findall("SenseRelation"):
+                            if rel.attrib.get("relType") == "diminutive":
+                                diminutive = True
+                            if kind := _plwn_sense_relation(rel):
+                                sense_rels.append(
+                                    (word, rel.attrib["target"], kind)
+                                )
+                    yield Entry(
+                        word,
+                        word,
+                        pos,
+                        qualifiers="zdrobn." if diminutive else "",
+                    )
+                elem.clear()
+            elif elem.tag == "Synset":
+                synset_id = elem.attrib["id"]
+                if synset_id in synset_words:
+                    hypernyms.extend(
+                        (synset_id, rel.attrib["target"])
+                        for rel in elem.findall("SynsetRelation")
+                        if rel.attrib.get("relType") in _PLWN_HYPERNYM
+                    )
+                elem.clear()
+    yield from _plwn_links(sense_word, sense_rels, synset_words, hypernyms)
 
 
 def _cells(path: Path) -> Iterator[list[str]]:
@@ -627,6 +741,10 @@ _OTHER_SOURCES: dict[
     "kaikki_enwiktionary": (
         ("enwiktionary-pl.jsonl.gz",),
         partial(_kaikki, lists=(*_PL_LISTS, "derived", "alt_of")),
+    ),
+    "plwordnet": (
+        ("plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz",),
+        _plwordnet,
     ),
     "zabawa_english_loans": (("loans.tsv",), _zabawa),
     "it_english_borrowings": (("borrowings.tsv",), _it_borrowings),

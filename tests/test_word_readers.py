@@ -402,3 +402,79 @@ def test_youth_slang_reads_headwords_and_text(tmp_path: Path) -> None:
         Entry("To", token=True),
         Entry("sus", token=True),
     ]
+
+
+def test_plwordnet_reads_lemmas_qualifiers_and_relations(
+    tmp_path: Path,
+) -> None:
+    """Read lemmas, diminutives and relations from WN-LMF XML."""
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<LexicalResource xmlns:dc="https://globalwordnet.github.io/schemas/dc/">'
+        '<Lexicon id="plwn" language="pl" version="5.0">'
+        '<LexicalEntry id="e1">'
+        '<Lemma writtenForm="kot" partOfSpeech="n"/>'
+        '<Sense id="s1" synset="syn1">'
+        '<SenseRelation target="s4" relType="derivation"/>'
+        '<SenseRelation target="s5" relType="anto_gradable"/>'
+        "</Sense>"
+        "</LexicalEntry>"
+        '<LexicalEntry id="e2">'
+        '<Lemma writtenForm="kocur" partOfSpeech="n"/>'
+        '<Sense id="s2" synset="syn1"/>'
+        "</LexicalEntry>"
+        '<LexicalEntry id="e3">'
+        '<Lemma writtenForm="kotek" partOfSpeech="n"/>'
+        '<Sense id="s3" synset="syn2">'
+        '<SenseRelation target="s1" relType="diminutive"/>'
+        "</Sense>"
+        "</LexicalEntry>"
+        '<LexicalEntry id="e4">'
+        '<Lemma writtenForm="koci" partOfSpeech="a"/>'
+        '<Sense id="s4" synset="syn3"/>'
+        "</LexicalEntry>"
+        '<LexicalEntry id="e5">'
+        '<Lemma writtenForm="pies" partOfSpeech="n"/>'
+        '<Sense id="s5" synset="syn4"/>'
+        "</LexicalEntry>"
+        '<LexicalEntry id="e6">'
+        '<Lemma writtenForm="ssak" partOfSpeech="n"/>'
+        '<Sense id="s6" synset="syn5"/>'
+        "</LexicalEntry>"
+        '<LexicalEntry id="e7">'
+        '<Lemma writtenForm="CZASOWNIK" partOfSpeech="v"/>'
+        '<Sense id="s7" synset="syn6"/>'
+        "</LexicalEntry>"
+        '<LexicalEntry id="e8">'
+        '<Lemma writtenForm="kot\u00a0domowy" partOfSpeech="n"/>'
+        '<Sense id="s8" synset="syn1"/>'
+        "</LexicalEntry>"
+        '<Synset id="syn1" ili="" partOfSpeech="n">'
+        '<SynsetRelation target="syn5" relType="hypernym"/>'
+        "</Synset>"
+        '<Synset id="syn5" ili="" partOfSpeech="n"/>'
+        "</Lexicon></LexicalResource>"
+    )
+    path = tmp_path / "plwordnet.xml.gz"
+    with gzip.open(path, "wt", encoding="utf-8") as handle:
+        handle.write(xml)
+    _, reader = _OTHER_SOURCES["plwordnet"]
+    entries = list(reader((path,)))
+    words = [entry for entry in entries if entry.form]
+    links = [link for entry in entries for link in entry.links]
+    assert words == [
+        Entry("kot", "kot", "N"),
+        Entry("kocur", "kocur", "N"),
+        Entry("kotek", "kotek", "N", qualifiers="zdrobn."),
+        Entry("koci", "koci", "J"),
+        Entry("pies", "pies", "N"),
+        Entry("ssak", "ssak", "N"),
+    ]
+    assert links == [
+        ("kot", "koci", "family"),
+        ("kot", "pies", "antonym"),
+        ("kotek", "kot", "derivation"),
+        ("kocur", "kot", "synonym"),
+        ("kot", "ssak", "hypernym"),
+        ("kocur", "ssak", "hypernym"),
+    ]

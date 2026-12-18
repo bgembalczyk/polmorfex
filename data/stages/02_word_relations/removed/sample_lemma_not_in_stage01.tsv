@@ -10,8 +10,6 @@ word	base_lemma	sources
 109p4	109p4	nkjp1m
 11v	11v	korba
 12-tym	12	nkjp1m
-125p	125p	nkjp1m
-126p	126p	nkjp1m
 1299-tym	1299	nkjp1m
 13-go	13	nkjp1m
 18-ty	18	nkjp1m
@@ -55,7 +53,6 @@ a-1	a-1	nkjp1m
 a.d	anno_domini	nkjp1m,polimorf,sgjp
 a.s.c	akta_stanu_cywilnego	polimorf,sgjp
 a/h1n1	a/h1n1	nkjp1m
-a4	a4	nkjp1m
 ab	księga_abdiasza	polimorf,sgjp
 ada-	ada-	korba
 ag	księga_aggeusza	polimorf,sgjp
@@ -85,7 +82,6 @@ b.sygn	bez_sygnatury	polimorf,sgjp
 b.u	bez_uwag	polimorf,sgjp
 b.zm	bez_zmian	polimorf,sgjp
 b10m	b10m	nkjp1m
-b3	b3	nkjp1m
 ba	księga_barucha	polimorf,sgjp
 bdb	bardzo_dobry	polimorf,sgjp
 bgm-109	bgm-109	nkjp1m
@@ -101,7 +97,6 @@ bw	bóg_wszechmogący	korba
 błp	błogosławionej_pamięci	polimorf,sgjp
 c.d.n	ciąg_dalszy_nastąpi	nkjp1m
 c.o	centralne_ogrzewanie	nkjp1m
-c1	c1	nkjp1m
 c18h28o2	c18h28o2	nkjp1m
 c18h30o2	c18h30o2	nkjp1m
 c18h34o2	c18h34o2	nkjp1m
@@ -222,7 +217,6 @@ gekij_o	gekij_o	nkjp1m
 gw	gazeta_wyborcza	nkjp1m,polimorf,sgjp
 górnośląski	górny śląsk	morphynet
 h.c	honoris_causa	polimorf,sgjp
-h5n1	h5n1	nkjp1m
 ha	księga_habakuka	polimorf,sgjp
 hab	księga_habakuka	polimorf,sgjp
 hbr	list_do_hebrajczyków	polimorf,sgjp
@@ -737,7 +731,6 @@ usd	united_states_dollar	nkjp1m
 ust-110	ust-110	nkjp1m
 ustąpić	*stǫpiti	morphynet
 uśmiechać się	śmiech	morphynet
-v1	v1	nkjp1m
 v2	v2	nkjp1m
 vc-25a	vc-25a	nkjp1m
 vi	vi	korba,nkjp1m

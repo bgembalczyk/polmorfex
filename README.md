@@ -21,6 +21,19 @@ Pełne wyniki od etapu 02 korzystają także z
 Tabele prefiksów i sufiksów pochodzą z
 [angielskiego](https://en.wiktionary.org/wiki/Category:Polish_prefixes)
 i polskiego Wikisłownika (CC BY-SA 4.0).
+Etapy 01 i 02 (`relations.tsv`) korzystają ponadto ze
+[Słowosieci (plWordNet 5.0)](https://slowosiec.pl)
+([plWordNet License](data/sources/lexical/plwordnet/LICENSE.txt),
+dystrybucja [CLARIN-PL](https://hdl.handle.net/11321/1019)):
+
+- Ewa Rudnicka, Bartłomiej Alberski, Maciej Piasecki (2025), *plWordNet
+  5.0–challenges of a life-long wordnet development process*, GWC 2025,
+  s. 162–170.
+- Maciej Piasecki, Agnieszka Dziob, Arkadiusz Janz, Jan Kocoń, Tomasz
+  Naskręt, Marcin Oleksy, Ewa Rudnicka, Tomasz Walkowiak, Jan Wieczorek,
+  Krzysztof Hwaszcz (2025), *CLARIN-PL: A user centred language technology
+  infrastructure*, Language Resources & Evaluation 59, s. 4493–4528,
+  <https://doi.org/10.1007/s10579-025-09839-y>.
 
 ## Etapy budowy zbioru (`data/stages/`)
 
@@ -94,8 +107,8 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
     dowolnymi dwoma słowami z etapu 01, ze wszystkich źródeł z `lexical/`:
     kolumny `word`, `other`, `relation`, `sources`. Rodzaje: `inflection`
     (forma → lemat), `derivation` (pochodne → baza, z MorphyNet, Polish WFN,
-    etymologii i list Wiktionary, nazw psów), `family` (słowa pokrewne),
-    `synonym`, `antonym`, `hypernym` (słowo → nadrzędne), `variant`
+    etymologii i list Wiktionary, nazw psów, Słowosieci), `family` (słowa
+    pokrewne), `synonym`, `antonym`, `hypernym` (słowo → nadrzędne), `variant`
     (warianty zapisu) i `see_also` (odsyłacze UW). Rodzaje bez kierunku
     zapisane są raz, w kolejności alfabetycznej. Etapy 03 i 04 jej nie
     czytają. Liczby słów z relacją, rodzajów i źródeł są w
