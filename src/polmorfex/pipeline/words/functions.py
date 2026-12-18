@@ -49,7 +49,8 @@ if TYPE_CHECKING:
     from polmorfex.readers import Entry, EntryReader
 
 
-def _casing(token: str) -> str:
+def casing(token: str) -> str:
+    """Return the casing class of ``token``."""
     if token.islower():
         return "lower"
     if token.isupper() and len(token) > 1:
@@ -57,19 +58,18 @@ def _casing(token: str) -> str:
     return "title" if token.istitle() else "mixed"
 
 
-def _clean(value: str) -> str:
+def clean(value: str) -> str:
     """Drop invisible characters, collapse line breaks and tabs."""
     return " ".join(INVISIBLE.sub("", value).split())
 
 
 def clean_word(value: str) -> str:
     """Clean a word and cut what a source glued to its end."""
-    return _clean(value).partition("{{")[0].rstrip(GLUED)
+    return clean(value).partition("{{")[0].rstrip(GLUED)
 
 
-def _record(
-    entry: Entry, source_id: str, facts: Facts, counts: Counts
-) -> None:
+def record(entry: Entry, source_id: str, facts: Facts, counts: Counts) -> None:
+    """Record the facts and counts of one ``entry``."""
     lemma = clean_word(entry.lemma)
     if lemma and is_word(lemma):
         facts[lemma.lower()].update(
@@ -82,7 +82,7 @@ def _record(
     word = token.lower()
     found = facts[word]
     found.add(("sources", source_id))
-    found.add(("casing", _casing(token)))
+    found.add(("casing", casing(token)))
     if lemma and is_word(lemma):
         found.add(("lemmas", intern(lemma.lower())))
     for column, value in (
@@ -97,7 +97,7 @@ def _record(
         if value:
             found.update(
                 (column, intern(item))
-                for item in _clean(value).split("|")
+                for item in clean(value).split("|")
                 if item
             )
     if entry.token:
@@ -109,7 +109,7 @@ def bucket_of(word: str) -> int:
     return zlib.crc32(word.encode("utf-8")) % BUCKETS
 
 
-def _dump(directory: Path, name: str, facts: Facts, counts: Counts) -> None:
+def dump(directory: Path, name: str, facts: Facts, counts: Counts) -> None:
     """Write what was gathered into one file per bucket."""
     facts_of: list[dict[str, set[tuple[str, str]]]] = [
         {} for _ in range(BUCKETS)
@@ -125,7 +125,8 @@ def _dump(directory: Path, name: str, facts: Facts, counts: Counts) -> None:
             pickle.dump((facts_of[bucket], counts_of[bucket]), handle)
 
 
-def _spill(directory: Path, item: tuple[int, tuple[str, EntryReader]]) -> None:
+def spill(directory: Path, item: tuple[int, tuple[str, EntryReader]]) -> None:
+    """Read one source and flush its facts to ``directory``."""
     number, (source_id, reader) = item
     # No reference cycles here; scanning millions of sets wastes time.
     gc.disable()
@@ -133,21 +134,22 @@ def _spill(directory: Path, item: tuple[int, tuple[str, EntryReader]]) -> None:
     counts: Counts = Counter()
     flushed = 0
     for entry in reader():
-        _record(entry, source_id, facts, counts)
+        record(entry, source_id, facts, counts)
         if len(facts) >= FLUSH_WORDS:
             name = f"{number:04}.{flushed}-{source_id}"
-            _dump(directory, name, facts, counts)
+            dump(directory, name, facts, counts)
             flushed += 1
             facts, counts = defaultdict(set), Counter()
-    _dump(directory, f"{number:04}.{flushed}-{source_id}", facts, counts)
+    dump(directory, f"{number:04}.{flushed}-{source_id}", facts, counts)
     gc.enable()
 
 
-def _render(
+def render(
     word: str,
     found: set[tuple[str, str]],
     freq: dict[str, int],
 ) -> str:
+    """Render the table row of ``word`` from its facts."""
     columns: defaultdict[str, set[str]] = defaultdict(set)
     for column, value in found:
         columns[column].add(value)
@@ -165,11 +167,12 @@ def _render(
     return "\t".join((word, *cells, counted or EMPTY_CELL))
 
 
-def _merge_bucket(
+def merge_bucket(
     directory: Path,
     public: frozenset[str],
     bucket: int,
 ) -> tuple[Path, Removed, Counter[str]]:
+    """Merge the spilled files of one bucket into a part file."""
     gc.disable()
     facts: Facts = defaultdict(set)
     public_facts: Facts = defaultdict(set)
@@ -192,10 +195,10 @@ def _merge_bucket(
     part = directory / f"{bucket:02}.tsv"
     with part.open("w", encoding="utf-8", newline="\n") as out:
         for word in sorted(facts):
-            row = _render(word, facts[word], freq.get(word, {}))
+            row = render(word, facts[word], freq.get(word, {}))
             found = public_facts.get(word)
             shown = (
-                _render(
+                render(
                     word,
                     found,
                     {
@@ -230,23 +233,26 @@ def _merge_bucket(
     return part, removed, stats
 
 
-def _rows(part: Path) -> Iterator[list[str]]:
+def read_part_rows(part: Path) -> Iterator[list[str]]:
+    """Yield the split lines of one part file."""
     with part.open(encoding="utf-8", newline="\n") as handle:
         for line in handle:
             yield line.rstrip("\n").split(PART_SEPARATOR)
 
 
-def _word_of(row: list[str]) -> str:
+def word_of(row: list[str]) -> str:
+    """Return the word of a part row."""
     return row[0].split("\t", 1)[0]
 
 
-def _write_table(
+def write_table(
     paths: tuple[Path, Path],
     columns: Iterable[str],
     rows: Iterable[tuple[str, str]],
     modulus: int,
     root: Path,
 ) -> tuple[dict[str, object], int]:
+    """Write a words table with its sample and return its summary."""
     with ExitStack() as stack:
         table = SampledTsvWriter(
             stack, paths, tuple(columns), public_sources=0
@@ -261,7 +267,8 @@ def _write_table(
     return table.summary(root), table.sample_rows
 
 
-def _counted(stats: Counter[str], prefix: str) -> dict[str, int]:
+def counts_with_prefix(stats: Counter[str], prefix: str) -> dict[str, int]:
+    """Return the counts whose key has ``prefix``, without it."""
     return {
         key.removeprefix(prefix): count
         for key, count in sorted(stats.items())
@@ -291,18 +298,20 @@ def collect_words(options: WordsOptions | None = None) -> WordsResult:
     with tempfile.TemporaryDirectory(dir=out) as name:
         tmp = Path(name)
         for _ in parallel_map(
-            partial(_spill, tmp), list(enumerate(inputs)), workers
+            partial(spill, tmp), list(enumerate(inputs)), workers
         ):
             pass
         for part, found, counted in parallel_map(
-            partial(_merge_bucket, tmp, public), list(range(BUCKETS)), workers
+            partial(merge_bucket, tmp, public), list(range(BUCKETS)), workers
         ):
             parts.append(part)
             stats.update(counted)
             for name_of_rule, rows in found.items():
                 removed[name_of_rule].extend(rows)
-        merged = heapq.merge(*(_rows(part) for part in parts), key=_word_of)
-        table, sample_rows = _write_table(
+        merged = heapq.merge(
+            *(read_part_rows(part) for part in parts), key=word_of
+        )
+        table, sample_rows = write_table(
             (data_path, sample_path),
             WORD_COLUMNS,
             ((row, shown) for row, shown in merged),
@@ -313,7 +322,7 @@ def collect_words(options: WordsOptions | None = None) -> WordsResult:
     rule_summaries = []
     for rule in WORD_LIST_FILTERS:
         rows = sorted(removed[rule.name])
-        summary, _ = _write_table(
+        summary, _ = write_table(
             (
                 out / "removed" / f"{rule.name}.tsv",
                 sample_path_of(out / "removed" / f"{rule.name}.tsv"),
@@ -351,8 +360,8 @@ def collect_words(options: WordsOptions | None = None) -> WordsResult:
                 "total_words": total_words,
                 "words_listed_as_lemma": stats["lemmas"],
                 "total_removed_unique": total_removed,
-                "per_source": _counted(stats, "source:"),
-                "only_in_source": _counted(stats, "only:"),
+                "per_source": counts_with_prefix(stats, "source:"),
+                "only_in_source": counts_with_prefix(stats, "only:"),
             },
             "removed": {"rules": rule_summaries},
         },

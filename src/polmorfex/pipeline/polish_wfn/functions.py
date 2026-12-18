@@ -31,7 +31,7 @@ from polmorfex.pipeline.polish_wfn.constants import (
 )
 
 
-def _read_affixes(
+def read_affixes(
     sources_dir: Path,
     source_ids: frozenset[str] | None = None,
 ) -> tuple[set[tuple[str, str]], dict[tuple[str, str], str]]:
@@ -57,7 +57,7 @@ def _read_affixes(
     return trusted, untrusted
 
 
-def _read_links(path: Path) -> Iterator[Pair]:
+def read_links(path: Path) -> Iterator[Pair]:
     """Yield ``(word, base_lemma)`` for every node with a parent."""
     words: dict[str, str] = {}
     links: list[tuple[str, str]] = []
@@ -78,7 +78,7 @@ def _read_links(path: Path) -> Iterator[Pair]:
         yield word, words[parent]
 
 
-def _affix_of(word: str, base: str) -> tuple[str, str] | None:
+def affix_of(word: str, base: str) -> tuple[str, str] | None:
     """Return ``(affix, affix_type)`` if the words differ by one."""
     if len(word) <= len(base):
         return None
@@ -102,13 +102,13 @@ def merge_polish_wfn(  # noqa: PLR0913
     if links is None:
         manifest = find_manifest(sources_dir, SourceFlag.POLISH_WFN.source_id)
         (path,) = declared_files(manifest, downloads_dir, ".zip")
-        links = _read_links(path)
+        links = read_links(path)
     known = {
         (meta.morpheme, meta.affix_type)
         for _, metas in derivations.values()
         for meta in metas
     }
-    trusted, untrusted = _read_affixes(sources_dir, source_ids)
+    trusted, untrusted = read_affixes(sources_dir, source_ids)
     known |= trusted
     # A second cut of the same type would spoil MorphyNet's one.
     taken = {
@@ -123,7 +123,7 @@ def merge_polish_wfn(  # noqa: PLR0913
             mask, metas = derivations[pair]
             derivations[pair] = (mask | SourceFlag.POLISH_WFN, metas)
             continue
-        affix = _affix_of(word, base)
+        affix = affix_of(word, base)
         if not (is_word(word) and is_word(base)):
             reason = "not_a_word"
         elif word not in allowed or base not in allowed:

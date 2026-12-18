@@ -8,7 +8,9 @@ if TYPE_CHECKING:
 
 
 @dataclass(slots=True)
-class _SortedOutputs:
+class SortedOutputs:
+    """Rows collected while sorting words into the outputs."""
+
     several: list[str]
     uncut: list[str]
     ambiguous: list[str]

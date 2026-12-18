@@ -9,7 +9,7 @@ from polmorfex.pipeline.word_relations import (
 )
 from polmorfex.pipeline.words import WordsOptions, collect_words
 from polmorfex.readers import Entry
-from tests.test_base_lemmas_and_relations import _create_fixture_sources
+from tests.test_base_lemmas_and_relations import create_fixture_sources
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -45,7 +45,7 @@ def test_links_name_a_pair_of_words() -> None:
 
 def test_relations_cover_the_word_list(tmp_path: Path) -> None:
     """Sampled rows name open-licensed sources only."""
-    sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
+    sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
     collect_words(
         WordsOptions(
             sources_dir=sources_dir,

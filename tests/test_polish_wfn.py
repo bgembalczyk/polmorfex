@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 # (word, parent node) in node order; the node id is the list index.
-_NODES = (
+NODES = (
     ("dom", ""),
     ("Domek", "0"),
     ("podomek", "1"),
@@ -30,7 +30,8 @@ _NODES = (
 )
 
 
-def _sources(root: Path) -> None:
+def sources(root: Path) -> None:
+    """Create the fixture sources under ``root``."""
     root /= "lexical"
     suffixes = root / "wiktionary_suffixes"
     suffixes.mkdir(parents=True)
@@ -63,7 +64,7 @@ def _sources(root: Path) -> None:
     )
     rows = "".join(
         f"{node}\t{word}\t{word}\t\t{parent}\n"
-        for node, (word, parent) in enumerate(_NODES)
+        for node, (word, parent) in enumerate(NODES)
     )
     with zipfile.ZipFile(source / "wfn.zip", "w") as archive:
         archive.writestr("polish-wfn-0.5/polish-wfn.tsv", rows)
@@ -71,7 +72,7 @@ def _sources(root: Path) -> None:
 
 def test_only_known_affixes_are_added(tmp_path: Path) -> None:
     """MorphyNet wins; other links are deferred with a reason."""
-    _sources(tmp_path)
+    sources(tmp_path)
     morphynet = SourceFlag.MORPHYNET
     ek = DerivMeta("ek", "suffix", "N", "N")
     po = DerivMeta("po", "prefix", "N", "N")
@@ -81,7 +82,7 @@ def test_only_known_affixes_are_added(tmp_path: Path) -> None:
         ("pokot", "kot"): (int(morphynet), {po}),
         ("domik", "do"): (int(morphynet), {ik}),
     }
-    allowed = frozenset(word.lower() for word, _ in _NODES)
+    allowed = frozenset(word.lower() for word, _ in NODES)
 
     deferred = merge_polish_wfn(derivations, tmp_path, tmp_path, allowed)
 

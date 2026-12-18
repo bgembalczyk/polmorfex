@@ -8,7 +8,9 @@ if TYPE_CHECKING:
 
 
 @dataclass(slots=True)
-class _CutSets:
+class CutSets:
+    """Cut positions and source masks collected for the word pairs."""
+
     all_words: set[str]
     direct_prefix: defaultdict[str, set[int]]
     direct_suffix: defaultdict[str, set[int]]

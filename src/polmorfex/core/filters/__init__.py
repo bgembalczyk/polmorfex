@@ -13,6 +13,7 @@ from polmorfex.core.filters.filter_rule import (
     FilterRule,
 )
 from polmorfex.core.filters.functions import (
+    any_char,
     apply_filters,
     contains_cyrillic,
     contains_non_latin_letter,
@@ -25,6 +26,7 @@ from polmorfex.core.filters.functions import (
     is_number_with_unit,
     is_roman_numeral,
     is_url_or_email,
+    starts_with_category,
     starts_with_punctuation,
     starts_with_symbol,
 )
@@ -48,6 +50,7 @@ __all__ = [
     "WORD_LIST_FILTERS",
     "FilterRule",
     "RemovedRule",
+    "any_char",
     "apply_filters",
     "contains_cyrillic",
     "contains_non_latin_letter",
@@ -60,6 +63,7 @@ __all__ = [
     "is_number_with_unit",
     "is_roman_numeral",
     "is_url_or_email",
+    "starts_with_category",
     "starts_with_punctuation",
     "starts_with_symbol",
 ]

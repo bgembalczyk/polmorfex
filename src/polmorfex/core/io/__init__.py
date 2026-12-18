@@ -20,6 +20,7 @@ from polmorfex.core.io.functions import (
     table_info,
     write_summary_yaml,
     write_tsv,
+    write_yaml,
 )
 from polmorfex.core.io.sampled_tsv_writer import (
     SampledTsvWriter,
@@ -60,4 +61,5 @@ __all__ = [
     "write_summary_yaml",
     "write_tsv",
     "write_tsv_summary",
+    "write_yaml",
 ]

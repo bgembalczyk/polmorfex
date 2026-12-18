@@ -4,7 +4,9 @@ from dataclasses import dataclass
 
 
 @dataclass(frozen=True, slots=True)
-class _Boundaries:
+class Boundaries:
+    """Frozen boundary positions collected for one word."""
+
     pref_ends: frozenset[int]
     suf_starts: frozenset[int]
     pref_cuts: frozenset[int]

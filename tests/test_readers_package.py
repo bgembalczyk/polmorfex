@@ -15,15 +15,15 @@ from polmorfex.readers import (
     reader_inputs,
 )
 from polmorfex.sources import discover_manifests
-from tests.test_base_lemmas_and_relations import _create_fixture_sources
+from tests.test_base_lemmas_and_relations import create_fixture_sources
 
-_REPO_ROOT = Path(__file__).resolve().parent.parent
-_SOURCES_DIR = _REPO_ROOT / "data" / "sources"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SOURCES_DIR = REPO_ROOT / "data" / "sources"
 
 
 def test_every_manifest_has_a_reader_subclass() -> None:
     """Every source in ``data/sources/`` has a registered ``Reader``."""
-    manifest_ids = {m.source_id for m in discover_manifests(_SOURCES_DIR)}
+    manifest_ids = {m.source_id for m in discover_manifests(SOURCES_DIR)}
     assert manifest_ids == set(READERS_BY_ID)
     assert len(READERS) == len(READERS_BY_ID)
     for reader_cls in READERS:
@@ -49,7 +49,7 @@ def test_reader_is_callable_and_picklable(tmp_path: Path) -> None:
 
 def test_reader_inputs_builds_reader_instances(tmp_path: Path) -> None:
     """``reader_inputs`` returns picklable ``Reader`` slices."""
-    sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
+    sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
     inputs = reader_inputs(sources_dir, downloads_dir, workers=2)
     assert inputs
     for source_id, reader in inputs:

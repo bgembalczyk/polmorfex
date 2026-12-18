@@ -24,13 +24,13 @@ from polmorfex.sources import (
 if TYPE_CHECKING:
     from urllib.request import Request
 
-_REPO_ROOT = Path(__file__).resolve().parent.parent
-_SOURCES_DIR = _REPO_ROOT / "data" / "sources"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SOURCES_DIR = REPO_ROOT / "data" / "sources"
 
 
 def test_repo_manifests_parse_and_git_files_match_sha256() -> None:
     """All committed repository manifests parse and git files verify."""
-    manifests = discover_manifests(_SOURCES_DIR)
+    manifests = discover_manifests(SOURCES_DIR)
     ids = {manifest.source_id for manifest in manifests}
     assert {
         "morphynet",
@@ -46,8 +46,8 @@ def test_repo_manifests_parse_and_git_files_match_sha256() -> None:
         if all(item.storage == "git" for item in manifest.files)
     }
     results = sync_sources(
-        _SOURCES_DIR,
-        _REPO_ROOT / "data" / "downloads",
+        SOURCES_DIR,
+        REPO_ROOT / "data" / "downloads",
         source_ids=git_ids,
         verify_only=True,
     )
@@ -253,11 +253,12 @@ def test_load_manifest_rejects_external_without_url(tmp_path: Path) -> None:
         load_manifest(manifest_path)
 
 
-def _write_manifest(
+def write_manifest(
     directory: Path,
     source_id: str,
     sha256: str = "a" * 64,
 ) -> Path:
+    """Write a ``SOURCE.yaml`` with one file and return its path."""
     directory.mkdir(parents=True, exist_ok=True)
     manifest_path = directory / "SOURCE.yaml"
     manifest_path.write_text(
@@ -270,7 +271,7 @@ def _write_manifest(
 
 def test_load_manifest_rejects_malformed_sha256(tmp_path: Path) -> None:
     """A digest that is not 64 hex chars fails at parse time."""
-    manifest_path = _write_manifest(tmp_path / "demo", "demo", "zz")
+    manifest_path = write_manifest(tmp_path / "demo", "demo", "zz")
 
     with pytest.raises(SourceError, match="Invalid 'sha256'"):
         load_manifest(manifest_path)
@@ -280,7 +281,7 @@ def test_load_manifest_rejects_id_that_escapes_directory(
     tmp_path: Path,
 ) -> None:
     """The id names the download folder, so it cannot contain a path."""
-    manifest_path = _write_manifest(tmp_path / "demo", "../../esc")
+    manifest_path = write_manifest(tmp_path / "demo", "../../esc")
 
     with pytest.raises(SourceError, match="must equal its directory"):
         load_manifest(manifest_path)
@@ -303,7 +304,8 @@ def test_discover_manifests_rejects_missing_directory(
         discover_manifests(tmp_path / "nope")
 
 
-def _write_external_manifest(sources_dir: Path, url: str) -> None:
+def write_external_manifest(sources_dir: Path, url: str) -> None:
+    """Write a manifest with one external file at ``url``."""
     directory = sources_dir / "lexical" / "demo"
     directory.mkdir(parents=True)
     (directory / "SOURCE.yaml").write_text(
@@ -321,7 +323,7 @@ def test_failed_download_leaves_no_file(
     error: type[BaseException] | None,
 ) -> None:
     """A corrupt or interrupted download never reaches the target."""
-    _write_external_manifest(tmp_path / "sources", "https://example.test/x")
+    write_external_manifest(tmp_path / "sources", "https://example.test/x")
 
     def fake_download(url: str, destination: Path) -> None:
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -358,7 +360,7 @@ def test_find_manifest_rejects_id_present_in_two_groups(
     tmp_path: Path,
 ) -> None:
     """A source id belongs to exactly one group."""
-    _write_external_manifest(tmp_path, "https://example.test/x")
+    write_external_manifest(tmp_path, "https://example.test/x")
     shutil.copytree(tmp_path / "lexical", tmp_path / "other")
 
     with pytest.raises(SourceError, match="found 2"):

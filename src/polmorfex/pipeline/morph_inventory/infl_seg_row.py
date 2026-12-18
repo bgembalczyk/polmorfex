@@ -4,7 +4,9 @@ from dataclasses import dataclass
 
 
 @dataclass(frozen=True, slots=True)
-class _InflSegRow:
+class InflSegRow:
+    """One row of an inflectional segmentation table."""
+
     word: str
     lemma: str
     prefix: str

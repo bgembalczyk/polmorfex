@@ -16,13 +16,16 @@ from polmorfex.core.source_flags.functions import (
     format_flags,
     format_short_sources,
     format_sources,
+    load_public_manifest,
     mask_from_csv,
     mask_from_flags,
     public_source_ids,
     public_source_mask,
     source_names,
 )
-from polmorfex.core.source_flags.source_flag import SourceFlag
+from polmorfex.core.source_flags.source_flag import (
+    SourceFlag,
+)
 
 __all__ = [
     "ALL_SOURCES",
@@ -39,6 +42,7 @@ __all__ = [
     "format_flags",
     "format_short_sources",
     "format_sources",
+    "load_public_manifest",
     "mask_from_csv",
     "mask_from_flags",
     "public_source_ids",

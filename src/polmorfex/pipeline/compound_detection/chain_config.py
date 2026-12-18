@@ -4,7 +4,9 @@ from dataclasses import dataclass
 
 
 @dataclass(frozen=True, slots=True)
-class _ChainConfig:
+class ChainConfig:
+    """Stems and limits used to find a compound chain."""
+
     first_stems: frozenset[str]
     last_stems: frozenset[str]
     continue_stems: frozenset[str]

@@ -37,7 +37,7 @@ from polmorfex.pipeline.relations.constants import (
 from polmorfex.pipeline.relations.relations import Relations
 
 
-def _word(value: str) -> str:
+def as_word(value: str) -> str:
     """Return ``value`` as a word of the list, or nothing."""
     cleaned = clean_word(value)
     return cleaned.lower() if cleaned and is_word(cleaned) else ""
@@ -48,25 +48,26 @@ def entry_relations(entry: Entry) -> Iterator[Key]:
     # Agglutinates are pieces of words, not words.
     if entry.pos.startswith("aglt"):
         return
-    word = _word(entry.form)
-    lemma = _word(entry.lemma)
+    word = as_word(entry.form)
+    lemma = as_word(entry.lemma)
     if word and lemma and lemma != word:
         yield word, lemma, "inflection"
     # ``base+-suffix`` or ``prefix-+base``: the words are the bases.
     for formation in filter(None, entry.formation.split("|")):
         for part in formation.split(MORPH_SEPARATOR):
             base = "" if part.startswith("-") or part.endswith("-") else part
-            if (base := _word(base)) and base != word:
+            if (base := as_word(base)) and base != word:
                 yield word, base, "derivation"
     for raw_word, raw_other, relation in entry.links:
-        word, other = _word(raw_word), _word(raw_other)
+        word, other = as_word(raw_word), as_word(raw_other)
         if word and other and word != other:
             if relation in SYMMETRIC:
                 word, other = sorted((word, other))
             yield word, other, relation
 
 
-def _dump(directory: Path, name: str, keys: set[Key]) -> None:
+def dump(directory: Path, name: str, keys: set[Key]) -> None:
+    """Pickle ``keys`` into one file per bucket of ``directory``."""
     buckets: list[list[Key]] = [[] for _ in range(BUCKETS)]
     for key in keys:
         buckets[bucket_of(key[0])].append(key)
@@ -75,7 +76,8 @@ def _dump(directory: Path, name: str, keys: set[Key]) -> None:
             pickle.dump(found, handle)
 
 
-def _spill(directory: Path, item: tuple[int, tuple[str, EntryReader]]) -> None:
+def spill(directory: Path, item: tuple[int, tuple[str, EntryReader]]) -> None:
+    """Read one source and flush its relation keys to ``directory``."""
     number, (source_id, reader) = item
     gc.disable()
     keys: set[Key] = set()
@@ -83,13 +85,14 @@ def _spill(directory: Path, item: tuple[int, tuple[str, EntryReader]]) -> None:
     for entry in reader():
         keys.update(entry_relations(entry))
         if len(keys) >= FLUSH_PAIRS:
-            _dump(directory, f"{number:04}.{flushed}-{source_id}", keys)
+            dump(directory, f"{number:04}.{flushed}-{source_id}", keys)
             flushed += 1
             keys = set()
-    _dump(directory, f"{number:04}.{flushed}-{source_id}", keys)
+    dump(directory, f"{number:04}.{flushed}-{source_id}", keys)
 
 
-def _merge(directory: Path, public: frozenset[str], bucket: int) -> Path:
+def merge(directory: Path, public: frozenset[str], bucket: int) -> Path:
+    """Merge the spilled files of one bucket into a relation table."""
     gc.disable()
     found: defaultdict[Key, set[str]] = defaultdict(set)
     for path in sorted(directory.glob(f"{bucket:02}-*.pkl")):
@@ -109,7 +112,8 @@ def _merge(directory: Path, public: frozenset[str], bucket: int) -> Path:
     return part
 
 
-def _rows(part: Path) -> Iterator[list[str]]:
+def rows(part: Path) -> Iterator[list[str]]:
+    """Yield the split lines of one part file."""
     with part.open(encoding="utf-8", newline="\n") as handle:
         for line in handle:
             yield line.rstrip("\n").split(PART_SEPARATOR)
@@ -137,12 +141,12 @@ def build_relations(
     with tempfile.TemporaryDirectory(dir=output_dir) as name:
         tmp = Path(name)
         for _ in parallel_map(
-            partial(_spill, tmp), list(enumerate(inputs)), workers
+            partial(spill, tmp), list(enumerate(inputs)), workers
         ):
             pass
         parts = list(
             parallel_map(
-                partial(_merge, tmp, public), list(range(BUCKETS)), workers
+                partial(merge, tmp, public), list(range(BUCKETS)), workers
             )
         )
         with ExitStack() as stack:
@@ -154,7 +158,7 @@ def build_relations(
                 public_sources=0,
             )
             for row, shown in heapq.merge(
-                *map(_rows, parts), key=itemgetter(0)
+                *map(rows, parts), key=itemgetter(0)
             ):
                 values = tuple(row.split("\t"))
                 word, other, relation, sources = values

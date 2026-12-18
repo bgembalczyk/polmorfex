@@ -14,11 +14,13 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
-def _write_tsv(path: Path, header: str, rows: list[str]) -> None:
+def write_test_tsv(path: Path, header: str, rows: list[str]) -> None:
+    """Write a TSV with a tab-separated ``header``."""
     write_tsv(path, header.split("\t"), rows)
 
 
-def _read_table(path: Path) -> dict[tuple[str, str], list[str]]:
+def read_table(path: Path) -> dict[tuple[str, str], list[str]]:
+    """Read a table keyed by its first two columns."""
     lines = path.read_text(encoding="utf-8").splitlines()
     return {
         (cols[0], cols[1]): cols[2:]
@@ -26,7 +28,8 @@ def _read_table(path: Path) -> dict[tuple[str, str], list[str]]:
     }
 
 
-def _read_single_table(path: Path) -> dict[str, list[str]]:
+def read_single_table(path: Path) -> dict[str, list[str]]:
+    """Read a table keyed by its first column."""
     lines = path.read_text(encoding="utf-8").splitlines()
     return {
         cols[0]: cols[1:] for cols in (line.split("\t") for line in lines[1:])
@@ -42,7 +45,7 @@ def test_stage03d_segments_inflections_and_propagates_cuts(
     s3b = tmp_path / "03c"
     out = tmp_path / "03d"
 
-    _write_tsv(
+    write_test_tsv(
         s2 / "inflections.tsv",
         "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
         "in_nkjp1m\tsource_count",
@@ -75,7 +78,7 @@ def test_stage03d_segments_inflections_and_propagates_cuts(
             "bocianowego\tbocianowy\t0\t1\t1\t0\t2",
         ],
     )
-    _write_tsv(
+    write_test_tsv(
         s2 / "identity_forms.tsv",
         "word\tin_metamorphosis\tin_sgjp\tin_polimorf\tin_nkjp1m\t"
         "source_count\tpos",
@@ -95,12 +98,12 @@ def test_stage03d_segments_inflections_and_propagates_cuts(
             "aczkolwiek\t0\t1\t1\t0\t2\t",
         ],
     )
-    _write_tsv(
+    write_test_tsv(
         s3a / "prefix_segmentations.tsv",
         "word\tmorphs",
         ["bezdomny\tbez+domny"],
     )
-    _write_tsv(
+    write_test_tsv(
         s3a / "suffix_segmentations.tsv",
         "word\tmorphs",
         [
@@ -108,7 +111,7 @@ def test_stage03d_segments_inflections_and_propagates_cuts(
             "anarchokapitalizm\tanarchokapital+izm",
         ],
     )
-    _write_tsv(
+    write_test_tsv(
         s3b / "compounds_o.tsv",
         "word\tbefore\tchain\tafter\tstems",
         ["anarchokapitalizm\t\tanarch+o+kapitalizm\t\t2"],
@@ -130,12 +133,12 @@ def test_stage03d_segments_inflections_and_propagates_cuts(
         )
     )
 
-    seg = _read_table(result.segmentations_path)
-    prop = _read_table(result.propagated_path)
-    adv = _read_single_table(result.adverbs_path)
-    uninfl = _read_single_table(result.uninflected_path)
-    alt = _read_table(result.alternations_path)
-    non_alpha = _read_table(result.non_alpha_path)
+    seg = read_table(result.segmentations_path)
+    prop = read_table(result.propagated_path)
+    adv = read_single_table(result.adverbs_path)
+    uninfl = read_single_table(result.uninflected_path)
+    alt = read_table(result.alternations_path)
+    non_alpha = read_table(result.non_alpha_path)
 
     # Clean inflection & citation segmentations
     assert seg[("słownika", "słownik")] == [
@@ -247,7 +250,7 @@ def test_stage03d_handles_separators_and_removes_urls(
     out = tmp_path / "03d"
     apos = "\u2019"
 
-    _write_tsv(
+    write_test_tsv(
         s2 / "inflections.tsv",
         "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
         "in_nkjp1m\tsource_count",
@@ -273,7 +276,7 @@ def test_stage03d_handles_separators_and_removes_urls(
         )
     )
 
-    seg = _read_table(result.segmentations_path)
+    seg = read_table(result.segmentations_path)
     assert seg[("abs-em", "abs")] == ["", "abs", "-", "em", "", "abs+-+em"]
     assert seg[(f"allemande{apos}a", "allemande")] == [
         "",
@@ -286,10 +289,10 @@ def test_stage03d_handles_separators_and_removes_urls(
     assert seg[("dj'ami", "dj")] == ["", "dj", "'", "ami", "", "dj+'+ami"]
     assert seg[("fam-ach", "fama")] == ["", "fam", "-", "ach", "", "fam+-+ach"]
 
-    assert _read_table(result.non_alpha_path) == {
+    assert read_table(result.non_alpha_path) == {
         ("dwu-", "dwa"): ["", "dw", "u-"]
     }
-    removed_urls = _read_single_table(result.removed_urls_path)
+    removed_urls = read_single_table(result.removed_urls_path)
     assert removed_urls == {
         "http://example.org": ["http", "polimorf,sgjp"],
         "news:pl.test": ["news", "polimorf,sgjp"],
@@ -308,7 +311,7 @@ def test_stage03d_peels_verb_clitics_and_segments_proper_names(
     s3b = tmp_path / "03c"
     out = tmp_path / "03d"
 
-    _write_tsv(
+    write_test_tsv(
         s2 / "inflections.tsv",
         "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
         "in_nkjp1m\tsource_count\tnkjp1m_freq\ttags",
@@ -330,7 +333,7 @@ def test_stage03d_peels_verb_clitics_and_segments_proper_names(
             "dobrym\tdobry\t0\t1\t1\t1\t3\t10\tadj:sg:inst:m1:pos",
         ],
     )
-    _write_tsv(
+    write_test_tsv(
         s2 / "proper_name_inflections.tsv",
         "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
         "in_nkjp1m\tsource_count\tnkjp1m_freq\ttags",
@@ -339,7 +342,7 @@ def test_stage03d_peels_verb_clitics_and_segments_proper_names(
             "krakowa\tkraków\t0\t1\t1\t1\t3\t15\tsubst:sg:gen:m3",
         ],
     )
-    _write_tsv(
+    write_test_tsv(
         s2 / "identity_forms.tsv",
         "word\tin_metamorphosis\tin_sgjp\tin_polimorf\tin_nkjp1m\t"
         "source_count\tpos\tnkjp1m_freq\ttags",
@@ -347,7 +350,7 @@ def test_stage03d_peels_verb_clitics_and_segments_proper_names(
             "warszawa\t0\t1\t1\t1\t3\tproper\t30\tsubst:sg:nom:f",
         ],
     )
-    _write_tsv(
+    write_test_tsv(
         s3a / "prefix_segmentations.tsv",
         "word\tmorphs",
         ["wyczytać\twy+czytać"],
@@ -368,10 +371,10 @@ def test_stage03d_peels_verb_clitics_and_segments_proper_names(
         )
     )
 
-    seg = _read_table(result.segmentations_path)
-    prop = _read_table(result.propagated_path)
-    proper = _read_table(result.proper_segmentations_path)
-    alt = _read_table(result.alternations_path)
+    seg = read_table(result.segmentations_path)
+    prop = read_table(result.propagated_path)
+    proper = read_table(result.proper_segmentations_path)
+    alt = read_table(result.alternations_path)
 
     assert seg[("czytałabym", "czytać")] == [
         "",

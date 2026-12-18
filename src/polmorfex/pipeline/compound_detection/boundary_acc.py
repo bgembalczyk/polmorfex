@@ -8,7 +8,9 @@ if TYPE_CHECKING:
 
 
 @dataclass(slots=True)
-class _BoundaryAcc:
+class BoundaryAcc:
+    """Mutable accumulator of the boundaries of one word."""
+
     pref_ends: set[int]
     suf_starts: set[int]
     pref_cuts: set[int]

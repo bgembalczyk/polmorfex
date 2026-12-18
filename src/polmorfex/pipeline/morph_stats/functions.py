@@ -20,10 +20,11 @@ from polmorfex.pipeline.morph_stats.morph_piece import MorphPiece
 from polmorfex.pipeline.morph_stats.typed_span import TypedSpan
 
 
-def _suffix_cut_for_word(
+def suffix_cut_for_word(
     word: str,
     splits: DerivationalSplits,
 ) -> tuple[int, str] | None:
+    """Return the suffix cut of ``word`` and its suffix, if any."""
     suff_morphs = splits.suffix.get(word)
     if suff_morphs is not None:
         stem_part, suffix_part = suff_morphs.split(MORPH_SEPARATOR, 1)
@@ -35,10 +36,11 @@ def _suffix_cut_for_word(
     return None
 
 
-def _compound_spans(
+def compound_spans(
     compound: tuple[str, str, str],
     suffix_cut: tuple[int, str] | None,
 ) -> tuple[TypedSpan, ...]:
+    """Build the typed spans of a compound split."""
     before, chain, after = compound
     spans: list[TypedSpan] = []
     pos = 0
@@ -73,9 +75,9 @@ def build_lemma_spans(
 ) -> tuple[TypedSpan, ...]:
     """Build character-level typed spans for a derived/compound word."""
     if word in compounds:
-        return _compound_spans(
+        return compound_spans(
             compounds[word],
-            _suffix_cut_for_word(word, deriv_splits),
+            suffix_cut_for_word(word, deriv_splits),
         )
     ps_morphs = deriv_splits.prefix_suffix.get(word)
     if ps_morphs is not None:
@@ -150,11 +152,12 @@ def clip_spans(
     return pieces
 
 
-def _add_example(
+def add_example(
     examples: list[ExampleKey],
     candidate: ExampleKey,
     limit: int,
 ) -> None:
+    """Add ``candidate`` to ``examples``, keeping at most ``limit``."""
     for index, item in enumerate(examples):
         if item[3] == candidate[3]:
             examples[index] = (*item[:4], item[4] | candidate[4])
@@ -168,20 +171,23 @@ def _add_example(
         examples.sort()
 
 
-def _format_counter(counts: Counter[str]) -> str:
+def format_counter(counts: Counter[str]) -> str:
+    """Format ``counts`` as ``key:count`` pairs, most frequent first."""
     if not counts:
         return EMPTY_CELL
     items = sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))
     return ",".join(f"{key}:{count}" for key, count in items)
 
 
-def _format_examples(examples: list[ExampleKey]) -> str:
+def format_examples(examples: list[ExampleKey]) -> str:
+    """Format the example words as a comma-separated cell."""
     if not examples:
         return EMPTY_CELL
     return ",".join(item[3] for item in examples)
 
 
-def _add_pos(counter: Counter[str], pos: str) -> None:
+def add_pos(counter: Counter[str], pos: str) -> None:
+    """Count each tag of the comma-separated ``pos``."""
     if not pos or pos == EMPTY_CELL:
         return
     for tag in pos.split(","):
@@ -189,7 +195,8 @@ def _add_pos(counter: Counter[str], pos: str) -> None:
             counter[intern(tag)] += 1
 
 
-def _add_gram_classes(counter: Counter[str], tags: str) -> None:
+def add_gram_classes(counter: Counter[str], tags: str) -> None:
+    """Count the grammatical classes of the ``|``-separated ``tags``."""
     if not tags or tags == EMPTY_CELL:
         return
     seen: set[str] = set()
@@ -200,11 +207,12 @@ def _add_gram_classes(counter: Counter[str], tags: str) -> None:
             counter[intern(head)] += 1
 
 
-def _other_roles(
+def other_roles(
     morph: str,
     own_role: str,
     role_sets: dict[str, set[str]],
 ) -> str:
+    """List the other roles ``morph`` plays, as a cell."""
     others = [
         role
         for role in ROLE_ORDER
@@ -213,7 +221,8 @@ def _other_roles(
     return ",".join(others) if others else EMPTY_CELL
 
 
-def _ending_stem(idx: int, pieces: tuple[MorphPiece, ...]) -> str | None:
+def ending_stem(idx: int, pieces: tuple[MorphPiece, ...]) -> str | None:
+    """Return the morph before the ending at ``idx``, if any."""
     if idx <= 0:
         return None
     prev = idx - 1

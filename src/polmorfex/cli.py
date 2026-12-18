@@ -55,10 +55,11 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Sequence
 
 type AddParser = Callable[..., argparse.ArgumentParser]
-_PATHS_NOTE = "Default paths are relative to the current directory."
+PATHS_NOTE = "Default paths are relative to the current directory."
 
 
-def _int_in_range(value: str, low: int, high: int | None = None) -> int:
+def int_in_range(value: str, low: int, high: int | None = None) -> int:
+    """Parse ``value`` as an integer within ``low`` and ``high``."""
     try:
         number = int(value)
     except ValueError:
@@ -70,10 +71,11 @@ def _int_in_range(value: str, low: int, high: int | None = None) -> int:
     return number
 
 
-_positive_int = partial(_int_in_range, low=1)
+positive_int = partial(int_in_range, low=1)
 
 
-def _cmd_sync(args: argparse.Namespace) -> None:
+def cmd_sync(args: argparse.Namespace) -> None:
+    """Fetch or verify the declared source files."""
     results = sync_sources(
         args.sources_dir,
         args.downloads_dir,
@@ -87,7 +89,8 @@ def _cmd_sync(args: argparse.Namespace) -> None:
         sys.stdout.flush()
 
 
-def _cmd_parse_sources(args: argparse.Namespace) -> None:
+def cmd_parse_sources(args: argparse.Namespace) -> None:
+    """Run Stage 00c: normalize the source words."""
     result = parse_sources(
         ParsedSourcesOptions(
             sources_dir=args.sources_dir,
@@ -103,7 +106,8 @@ def _cmd_parse_sources(args: argparse.Namespace) -> None:
     )
 
 
-def _cmd_raw_sources(args: argparse.Namespace) -> None:
+def cmd_raw_sources(args: argparse.Namespace) -> None:
+    """Run Stage 00a: export the raw source records."""
     result = export_raw_sources(
         RawSourcesOptions(
             sources_dir=args.sources_dir,
@@ -119,7 +123,8 @@ def _cmd_raw_sources(args: argparse.Namespace) -> None:
     )
 
 
-def _cmd_source_words(args: argparse.Namespace) -> None:
+def cmd_source_words(args: argparse.Namespace) -> None:
+    """Run Stage 00b: export the native source words."""
     result = export_source_words(
         SourceWordsOptions(
             raw_dir=args.raw_dir,
@@ -135,7 +140,8 @@ def _cmd_source_words(args: argparse.Namespace) -> None:
     )
 
 
-def _cmd_words(args: argparse.Namespace) -> None:
+def cmd_words(args: argparse.Namespace) -> None:
+    """Run Stage 01: collect the word list."""
     result = collect_words(
         WordsOptions(
             sources_dir=args.sources_dir,
@@ -154,7 +160,8 @@ def _cmd_words(args: argparse.Namespace) -> None:
     )
 
 
-def _cmd_base_lemmas(args: argparse.Namespace) -> None:
+def cmd_base_lemmas(args: argparse.Namespace) -> None:
+    """Run the base-lemma collection stage."""
     result = collect_base_lemmas(
         BaseLemmasOptions(
             words_dir=args.words_dir,
@@ -170,7 +177,8 @@ def _cmd_base_lemmas(args: argparse.Namespace) -> None:
     )
 
 
-def _cmd_word_relations(args: argparse.Namespace) -> None:
+def cmd_word_relations(args: argparse.Namespace) -> None:
+    """Run Stage 02: build the word relations."""
     result = build_word_relations(
         WordRelationsOptions(
             words_dir=args.words_dir,
@@ -216,7 +224,8 @@ def _cmd_word_relations(args: argparse.Namespace) -> None:
     )
 
 
-def _cmd_segment_derivations(args: argparse.Namespace) -> None:
+def cmd_segment_derivations(args: argparse.Namespace) -> None:
+    """Run the derivational segmentation stage."""
     result = segment_derivations(
         DerivationalSegmentationOptions(
             sources_dir=args.sources_dir,
@@ -242,7 +251,8 @@ def _cmd_segment_derivations(args: argparse.Namespace) -> None:
     )
 
 
-def _cmd_detect_compounds(args: argparse.Namespace) -> None:
+def cmd_detect_compounds(args: argparse.Namespace) -> None:
+    """Run the compound detection stage."""
     result = detect_compounds(
         CompoundDetectionOptions(
             sources_dir=args.sources_dir,
@@ -264,7 +274,8 @@ def _cmd_detect_compounds(args: argparse.Namespace) -> None:
     )
 
 
-def _cmd_segment_inflections(args: argparse.Namespace) -> None:
+def cmd_segment_inflections(args: argparse.Namespace) -> None:
+    """Run the inflectional segmentation stage."""
     result = segment_inflections(
         InflectionalSegmentationOptions(
             sources_dir=args.sources_dir,
@@ -302,7 +313,8 @@ def _cmd_segment_inflections(args: argparse.Namespace) -> None:
     )
 
 
-def _cmd_morph_inventory(args: argparse.Namespace) -> None:
+def cmd_morph_inventory(args: argparse.Namespace) -> None:
+    """Run Stage 04: build the morph inventory."""
     result = build_morph_inventory(
         MorphInventoryOptions(
             sources_dir=args.sources_dir,
@@ -329,7 +341,8 @@ def _cmd_morph_inventory(args: argparse.Namespace) -> None:
     )
 
 
-def _cmd_run(args: argparse.Namespace) -> None:
+def cmd_run(args: argparse.Namespace) -> None:
+    """Run the whole pipeline, or a range of its stages."""
     result = run_pipeline(
         PipelineOptions(
             sources_dir=args.sources_dir,
@@ -351,7 +364,8 @@ def _cmd_run(args: argparse.Namespace) -> None:
     sys.stdout.write(f"Pipeline complete in {result.elapsed_seconds:.2f}s\n")
 
 
-def _sources_dir_parser() -> argparse.ArgumentParser:
+def sources_dir_parser() -> argparse.ArgumentParser:
+    """Return a parent parser with the ``--sources-dir`` option."""
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument(
         "--sources-dir",
@@ -362,9 +376,10 @@ def _sources_dir_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _data_dirs_parser() -> argparse.ArgumentParser:
+def data_dirs_parser() -> argparse.ArgumentParser:
+    """Return a parent parser with the sources and downloads options."""
     parser = argparse.ArgumentParser(
-        add_help=False, parents=[_sources_dir_parser()]
+        add_help=False, parents=[sources_dir_parser()]
     )
     parser.add_argument(
         "--downloads-dir",
@@ -375,10 +390,11 @@ def _data_dirs_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _parallel_stage_parser(
+def parallel_stage_parser(
     default_output: Path, *, with_downloads: bool = True
 ) -> argparse.ArgumentParser:
-    parent = _data_dirs_parser() if with_downloads else _sources_dir_parser()
+    """Return a parent parser of a stage with ``default_output``."""
+    parent = data_dirs_parser() if with_downloads else sources_dir_parser()
     parser = argparse.ArgumentParser(add_help=False, parents=[parent])
     parser.add_argument(
         "--output-dir",
@@ -388,14 +404,15 @@ def _parallel_stage_parser(
     )
     parser.add_argument(
         "--workers",
-        type=_positive_int,
+        type=positive_int,
         default=None,
         help="Number of worker processes (defaults to all CPU cores).",
     )
     return parser
 
 
-def _add_sync_commands(add_parser: AddParser) -> None:
+def add_sync_commands(add_parser: AddParser) -> None:
+    """Add the ``fetch`` and ``verify`` commands."""
     for command, help_text in (
         ("fetch", "Download external sources and verify checksums."),
         ("verify", "Verify checksums of declared source files."),
@@ -403,10 +420,10 @@ def _add_sync_commands(add_parser: AddParser) -> None:
         sync = add_parser(
             command,
             help=help_text,
-            parents=[_data_dirs_parser()],
-            epilog=_PATHS_NOTE,
+            parents=[data_dirs_parser()],
+            epilog=PATHS_NOTE,
         )
-        sync.set_defaults(handler=_cmd_sync)
+        sync.set_defaults(handler=cmd_sync)
         sync.add_argument(
             "--source",
             action="append",
@@ -415,7 +432,8 @@ def _add_sync_commands(add_parser: AddParser) -> None:
         )
 
 
-def _words_dir_argument(parser: argparse.ArgumentParser) -> None:
+def words_dir_argument(parser: argparse.ArgumentParser) -> None:
+    """Add the ``--words-dir`` option to ``parser``."""
     parser.add_argument(
         "--words-dir",
         "--stage01-dir",
@@ -426,7 +444,8 @@ def _words_dir_argument(parser: argparse.ArgumentParser) -> None:
     )
 
 
-def _parsed_sources_argument(parser: argparse.ArgumentParser) -> None:
+def parsed_sources_argument(parser: argparse.ArgumentParser) -> None:
+    """Add the ``--parsed-sources-dir`` option to ``parser``."""
     parser.add_argument(
         "--parsed-sources-dir",
         "--stage00c-dir",
@@ -438,23 +457,24 @@ def _parsed_sources_argument(parser: argparse.ArgumentParser) -> None:
     )
 
 
-def _add_lexicon_commands(add_parser: AddParser) -> None:
+def add_lexicon_commands(add_parser: AddParser) -> None:
+    """Add the commands of the source and word stages."""
     raw_cmd = add_parser(
         "raw-sources",
         aliases=["stage00a"],
         help="Export source-native records with all available fields.",
-        parents=[_parallel_stage_parser(DEFAULT_RAW_SOURCES_DIR)],
-        epilog=_PATHS_NOTE,
+        parents=[parallel_stage_parser(DEFAULT_RAW_SOURCES_DIR)],
+        epilog=PATHS_NOTE,
     )
-    raw_cmd.set_defaults(handler=_cmd_raw_sources)
+    raw_cmd.set_defaults(handler=cmd_raw_sources)
     source_words_cmd = add_parser(
         "source-words",
         aliases=["stage00b"],
         help="Export source-native word-level tables from Stage 00a.",
-        parents=[_sources_dir_parser()],
-        epilog=_PATHS_NOTE,
+        parents=[sources_dir_parser()],
+        epilog=PATHS_NOTE,
     )
-    source_words_cmd.set_defaults(handler=_cmd_source_words)
+    source_words_cmd.set_defaults(handler=cmd_source_words)
     source_words_cmd.add_argument(
         "--raw-sources-dir",
         "--stage00a-dir",
@@ -473,13 +493,13 @@ def _add_lexicon_commands(add_parser: AddParser) -> None:
         aliases=["stage00c", "parse-sources", "stage00", "stage0"],
         help="Normalize the native Stage 00b word tables.",
         parents=[
-            _parallel_stage_parser(
+            parallel_stage_parser(
                 DEFAULT_PARSED_SOURCES_DIR, with_downloads=False
             )
         ],
-        epilog=_PATHS_NOTE,
+        epilog=PATHS_NOTE,
     )
-    parsed_cmd.set_defaults(handler=_cmd_parse_sources)
+    parsed_cmd.set_defaults(handler=cmd_parse_sources)
     parsed_cmd.add_argument(
         "--source-words-dir",
         "--stage00b-dir",
@@ -491,32 +511,32 @@ def _add_lexicon_commands(add_parser: AddParser) -> None:
         "words",
         aliases=["stage01"],
         help="Collect every word of every source with its metadata.",
-        parents=[_parallel_stage_parser(DEFAULT_WORDS_DIR)],
-        epilog=_PATHS_NOTE,
+        parents=[parallel_stage_parser(DEFAULT_WORDS_DIR)],
+        epilog=PATHS_NOTE,
     )
-    words_cmd.set_defaults(handler=_cmd_words)
-    _parsed_sources_argument(words_cmd)
+    words_cmd.set_defaults(handler=cmd_words)
+    parsed_sources_argument(words_cmd)
 
     rel_cmd = add_parser(
         "word-relations",
         aliases=["stage02"],
         help="Build inflection, derivation, and ambiguous tables.",
-        parents=[_parallel_stage_parser(DEFAULT_WORD_RELATIONS_DIR)],
-        epilog=_PATHS_NOTE,
+        parents=[parallel_stage_parser(DEFAULT_WORD_RELATIONS_DIR)],
+        epilog=PATHS_NOTE,
     )
-    rel_cmd.set_defaults(handler=_cmd_word_relations)
-    _words_dir_argument(rel_cmd)
-    _parsed_sources_argument(rel_cmd)
+    rel_cmd.set_defaults(handler=cmd_word_relations)
+    words_dir_argument(rel_cmd)
+    parsed_sources_argument(rel_cmd)
 
     base_cmd = add_parser(
         "base-lemmas",
         aliases=["stage03a"],
         help="Collect the base lemmas from the word list.",
-        parents=[_sources_dir_parser()],
-        epilog=_PATHS_NOTE,
+        parents=[sources_dir_parser()],
+        epilog=PATHS_NOTE,
     )
-    base_cmd.set_defaults(handler=_cmd_base_lemmas)
-    _words_dir_argument(base_cmd)
+    base_cmd.set_defaults(handler=cmd_base_lemmas)
+    words_dir_argument(base_cmd)
     base_cmd.add_argument(
         "--output-dir",
         type=Path,
@@ -525,15 +545,16 @@ def _add_lexicon_commands(add_parser: AddParser) -> None:
     )
 
 
-def _add_segmentation_commands(add_parser: AddParser) -> None:
+def add_segmentation_commands(add_parser: AddParser) -> None:
+    """Add the segmentation and compound commands."""
     deriv_cmd = add_parser(
         "segment-derivations",
         aliases=["stage03b"],
         help="Split derivational word pairs into morphs.",
-        parents=[_sources_dir_parser()],
-        epilog=_PATHS_NOTE,
+        parents=[sources_dir_parser()],
+        epilog=PATHS_NOTE,
     )
-    deriv_cmd.set_defaults(handler=_cmd_segment_derivations)
+    deriv_cmd.set_defaults(handler=cmd_segment_derivations)
     deriv_cmd.add_argument(
         "--word-relations-dir",
         "--stage02-dir",
@@ -553,10 +574,10 @@ def _add_segmentation_commands(add_parser: AddParser) -> None:
         "detect-compounds",
         aliases=["stage03c"],
         help="List segmented words and detect interfix compounds.",
-        parents=[_sources_dir_parser()],
-        epilog=_PATHS_NOTE,
+        parents=[sources_dir_parser()],
+        epilog=PATHS_NOTE,
     )
-    comp_cmd.set_defaults(handler=_cmd_detect_compounds)
+    comp_cmd.set_defaults(handler=cmd_detect_compounds)
     comp_cmd.add_argument(
         "--min-stem-length",
         type=int,
@@ -598,10 +619,10 @@ def _add_segmentation_commands(add_parser: AddParser) -> None:
             "Segment inflections without stem alternations and propagate "
             "derivational/compound cuts."
         ),
-        parents=[_sources_dir_parser()],
-        epilog=_PATHS_NOTE,
+        parents=[sources_dir_parser()],
+        epilog=PATHS_NOTE,
     )
-    infl_cmd.set_defaults(handler=_cmd_segment_inflections)
+    infl_cmd.set_defaults(handler=cmd_segment_inflections)
     infl_cmd.add_argument(
         "--word-relations-dir",
         "--stage02-dir",
@@ -634,7 +655,8 @@ def _add_segmentation_commands(add_parser: AddParser) -> None:
     )
 
 
-def _add_inventory_and_run_commands(add_parser: AddParser) -> None:
+def add_inventory_and_run_commands(add_parser: AddParser) -> None:
+    """Add the ``morph-inventory`` and ``run`` commands."""
     inv_cmd = add_parser(
         "morph-inventory",
         aliases=["stage04"],
@@ -642,10 +664,10 @@ def _add_inventory_and_run_commands(add_parser: AddParser) -> None:
             "Build unified word-to-morph decompositions and rich "
             "per-morph-type inventory tables."
         ),
-        parents=[_sources_dir_parser()],
-        epilog=_PATHS_NOTE,
+        parents=[sources_dir_parser()],
+        epilog=PATHS_NOTE,
     )
-    inv_cmd.set_defaults(handler=_cmd_morph_inventory)
+    inv_cmd.set_defaults(handler=cmd_morph_inventory)
     inv_cmd.add_argument(
         "--base-lemmas-dir",
         "--stage03a-dir",
@@ -696,10 +718,10 @@ def _add_inventory_and_run_commands(add_parser: AddParser) -> None:
     run_cmd = add_parser(
         "run",
         help="Run an inclusive range of pipeline stages.",
-        parents=[_data_dirs_parser()],
-        epilog=_PATHS_NOTE,
+        parents=[data_dirs_parser()],
+        epilog=PATHS_NOTE,
     )
-    run_cmd.set_defaults(handler=_cmd_run)
+    run_cmd.set_defaults(handler=cmd_run)
     run_cmd.add_argument(
         "--from-stage", choices=(*STAGES, "00", "03"), default="00"
     )
@@ -729,30 +751,31 @@ def _add_inventory_and_run_commands(add_parser: AddParser) -> None:
     )
     run_cmd.add_argument(
         "--workers",
-        type=_positive_int,
+        type=positive_int,
         default=None,
         help="Number of worker processes (defaults to all CPU cores).",
     )
 
 
-def _build_parser() -> argparse.ArgumentParser:
+def build_parser() -> argparse.ArgumentParser:
+    """Build the command-line parser of ``polmorfex``."""
     parser = argparse.ArgumentParser(
         prog="polmorfex",
         description="Manage sources and build Polish morphological datasets.",
-        epilog=_PATHS_NOTE,
+        epilog=PATHS_NOTE,
         suggest_on_error=True,
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
-    _add_sync_commands(subparsers.add_parser)
-    _add_lexicon_commands(subparsers.add_parser)
-    _add_segmentation_commands(subparsers.add_parser)
-    _add_inventory_and_run_commands(subparsers.add_parser)
+    add_sync_commands(subparsers.add_parser)
+    add_lexicon_commands(subparsers.add_parser)
+    add_segmentation_commands(subparsers.add_parser)
+    add_inventory_and_run_commands(subparsers.add_parser)
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> None:
     """Run the polmorfex CLI."""
-    args = _build_parser().parse_args(argv)
+    args = build_parser().parse_args(argv)
     # Stages hold millions of acyclic containers; the cycle collector
     # only rescans them.
     gc.disable()

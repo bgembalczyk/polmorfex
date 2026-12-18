@@ -29,7 +29,6 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.morph_stats.deriv_pos_index import DerivPosIndex
     from polmorfex.pipeline.morph_stats.morph_piece import MorphPiece
     from polmorfex.pipeline.morph_stats.word_record import WordRecord
-from polmorfex.pipeline.morph_stats._record_context import _RecordContext
 from polmorfex.pipeline.morph_stats.clitic_stats import CliticStats
 from polmorfex.pipeline.morph_stats.constants import (
     CLITIC_COLUMNS,
@@ -49,14 +48,15 @@ from polmorfex.pipeline.morph_stats.constants import (
 )
 from polmorfex.pipeline.morph_stats.ending_stats import EndingStats
 from polmorfex.pipeline.morph_stats.functions import (
-    _add_gram_classes,
-    _ending_stem,
-    _format_counter,
-    _format_examples,
-    _other_roles,
+    add_gram_classes,
+    ending_stem,
+    format_counter,
+    format_examples,
+    other_roles,
 )
 from polmorfex.pipeline.morph_stats.interfix_stats import InterfixStats
 from polmorfex.pipeline.morph_stats.prefix_stats import PrefixStats
+from polmorfex.pipeline.morph_stats.record_context import RecordContext
 from polmorfex.pipeline.morph_stats.separator_stats import SeparatorStats
 from polmorfex.pipeline.morph_stats.stem_stats import StemStats
 from polmorfex.pipeline.morph_stats.suffix_stats import SuffixStats
@@ -99,7 +99,7 @@ class MorphCollector:
         self._last_word = ""
         self._last_word_counted_dual = False
 
-    def _build_record_context(self, rec: WordRecord) -> _RecordContext:
+    def _build_record_context(self, rec: WordRecord) -> RecordContext:
         in_nkjp = bool(rec.source_mask & SourceFlag.NKJP1M)
         word_prefixes = [
             intern(p.morph) for p in rec.pieces if p.role == "prefix"
@@ -112,7 +112,7 @@ class MorphCollector:
         ]
         if rec.zero_ending:
             word_endings.append(ZERO_ENDING)
-        return _RecordContext(
+        return RecordContext(
             rec=rec,
             example=(
                 0 if in_nkjp else 1,
@@ -169,7 +169,7 @@ class MorphCollector:
             elif piece.role == "clitic":
                 self._record_clitic(piece, rctx)
             elif piece.role == "ending":
-                stem = _ending_stem(idx, rec.pieces)
+                stem = ending_stem(idx, rec.pieces)
                 self._record_ending_occurrence(intern(piece.morph), stem, rctx)
             else:
                 self._record_stem(idx, piece, rctx)
@@ -178,7 +178,7 @@ class MorphCollector:
         self,
         idx: int,
         piece: MorphPiece,
-        rctx: _RecordContext,
+        rctx: RecordContext,
     ) -> None:
         rec = rctx.rec
         st = self.prefixes[intern(piece.morph)]
@@ -202,7 +202,7 @@ class MorphCollector:
         self,
         idx: int,
         piece: MorphPiece,
-        rctx: _RecordContext,
+        rctx: RecordContext,
     ) -> None:
         rec = rctx.rec
         st = self.suffixes[intern(piece.morph)]
@@ -235,7 +235,7 @@ class MorphCollector:
         self,
         idx: int,
         piece: MorphPiece,
-        rctx: _RecordContext,
+        rctx: RecordContext,
     ) -> None:
         rec = rctx.rec
         st = self.interfixes[intern(piece.morph)]
@@ -252,7 +252,7 @@ class MorphCollector:
         self,
         idx: int,
         piece: MorphPiece,
-        rctx: _RecordContext,
+        rctx: RecordContext,
     ) -> None:
         rec = rctx.rec
         st = self.separators[intern(piece.morph)]
@@ -265,7 +265,7 @@ class MorphCollector:
     def _record_clitic(
         self,
         piece: MorphPiece,
-        rctx: _RecordContext,
+        rctx: RecordContext,
     ) -> None:
         rec = rctx.rec
         st = self.clitics[intern(piece.morph)]
@@ -275,13 +275,13 @@ class MorphCollector:
                 st.stems.add(p.morph)
             elif p.role == "ending":
                 st.endings.add(p.morph)
-        _add_gram_classes(st.gram_classes, rec.tags)
+        add_gram_classes(st.gram_classes, rec.tags)
 
     def _record_ending_occurrence(
         self,
         ending: str,
         stem: str | None,
-        rctx: _RecordContext,
+        rctx: RecordContext,
     ) -> None:
         rec = rctx.rec
         st = self.endings[ending]
@@ -294,13 +294,13 @@ class MorphCollector:
             st.stems.add(stem)
         if rec.has_infl_prefix:
             st.prefixed_words += 1
-        _add_gram_classes(st.gram_classes, rec.tags)
+        add_gram_classes(st.gram_classes, rec.tags)
 
     def _record_stem(
         self,
         idx: int,
         piece: MorphPiece,
-        rctx: _RecordContext,
+        rctx: RecordContext,
     ) -> None:
         rec = rctx.rec
         st = self.stems[piece.morph]
@@ -345,7 +345,7 @@ class MorphCollector:
                 src[tag] += 1
             for tag in self.deriv_pos.target_pos.get(lemma, ()):
                 tgt[tag] += 1
-        return _format_counter(src), _format_counter(tgt)
+        return format_counter(src), format_counter(tgt)
 
     def write_morph_tables(
         self,
@@ -388,7 +388,7 @@ class MorphCollector:
                 values = tuple(row.split("\t"))
                 morph = values[0]
                 stat = stats[morph]
-                sample_examples = _format_examples(
+                sample_examples = format_examples(
                     [
                         example
                         for example in stat.examples
@@ -433,8 +433,8 @@ class MorphCollector:
                         tgt_pos,
                         *st.usage_columns(),
                         "1" if morph in self.base_lemmas else "0",
-                        _other_roles(morph, "prefix", role_sets),
-                        _format_examples(st.examples),
+                        other_roles(morph, "prefix", role_sets),
+                        format_examples(st.examples),
                     )
                 )
             )
@@ -475,8 +475,8 @@ class MorphCollector:
                         tgt_pos,
                         *st.usage_columns(),
                         "1" if morph in self.base_lemmas else "0",
-                        _other_roles(morph, "suffix", role_sets),
-                        _format_examples(st.examples),
+                        other_roles(morph, "suffix", role_sets),
+                        format_examples(st.examples),
                     )
                 )
             )
@@ -504,8 +504,8 @@ class MorphCollector:
                     str(len(st.right_stems)),
                     *st.usage_columns(),
                     "1" if morph in self.base_lemmas else "0",
-                    _other_roles(morph, "interfix", role_sets),
-                    _format_examples(st.examples),
+                    other_roles(morph, "interfix", role_sets),
+                    format_examples(st.examples),
                 )
             )
             for morph, st in sorted(self.interfixes.items())
@@ -527,7 +527,7 @@ class MorphCollector:
                     str(len(st.stems)),
                     str(len(st.endings)),
                     *st.usage_columns(),
-                    _format_examples(st.examples),
+                    format_examples(st.examples),
                 )
             )
             for morph, st in sorted(self.separators.items())
@@ -552,11 +552,11 @@ class MorphCollector:
                     str(len(st.lemmas)),
                     str(len(st.stems)),
                     str(len(st.endings)),
-                    _format_counter(st.gram_classes),
+                    format_counter(st.gram_classes),
                     *st.usage_columns(),
                     "1" if morph in self.base_lemmas else "0",
-                    _other_roles(morph, "clitic", role_sets),
-                    _format_examples(st.examples),
+                    other_roles(morph, "clitic", role_sets),
+                    format_examples(st.examples),
                 )
             )
             for morph, st in sorted(self.clitics.items())
@@ -578,7 +578,7 @@ class MorphCollector:
             other = (
                 EMPTY_CELL
                 if morph == ZERO_ENDING
-                else _other_roles(morph, "ending", role_sets)
+                else other_roles(morph, "ending", role_sets)
             )
             is_lemma = (
                 "0"
@@ -595,11 +595,11 @@ class MorphCollector:
                         str(len(st.lemmas)),
                         str(len(st.stems)),
                         str(st.prefixed_words),
-                        _format_counter(st.gram_classes),
+                        format_counter(st.gram_classes),
                         *st.usage_columns(),
                         is_lemma,
                         other,
-                        _format_examples(st.examples),
+                        format_examples(st.examples),
                     )
                 )
             )
@@ -633,8 +633,8 @@ class MorphCollector:
                     str(len(st.endings)),
                     *st.usage_columns(),
                     "1" if morph in self.base_lemmas else "0",
-                    _other_roles(morph, "stem", role_sets),
-                    _format_examples(st.examples),
+                    other_roles(morph, "stem", role_sets),
+                    format_examples(st.examples),
                 )
             )
             for morph, st in sorted(self.stems.items())

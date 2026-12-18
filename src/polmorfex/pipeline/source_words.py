@@ -31,19 +31,19 @@ from polmorfex.readers.texts import wordpress_tokens
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterator, Sequence
 
-_ESCAPE = re.compile(r'[\x00-\x1f"\\]')
-_TOKEN = re.compile(
+ESCAPE = re.compile(r'[\x00-\x1f"\\]')
+TOKEN = re.compile(
     r"https?://\S+|www\.\S+|@\w+|\S*\w\*\w\S*|\w+(?:[-'\u2019]\w+)*|[^\w\s]+"
 )
-_BASE_COLUMNS = (
+BASE_COLUMNS = (
     "word",
     "source_file",
     "source_table",
     "source_row",
     "source_field",
 )
-_SAMPLE_MODULUS = 3000
-_SAMPLE_BY_SOURCE = {
+SAMPLE_MODULUS = 3000
+SAMPLE_BY_SOURCE = {
     "sgjp": 6000,
     "polimorf": 6000,
     "korba": 20000,
@@ -51,33 +51,37 @@ _SAMPLE_BY_SOURCE = {
     "kaikki_plwiktionary": 6000,
     "plwordnet": 6000,
 }
-_XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
+XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 
 
-def _escape(value: str) -> str:
+def escape(value: str) -> str:
+    """Escape ``value`` for a tab-separated cell."""
     return (
         json.dumps(value, ensure_ascii=False)[1:-1]
-        if _ESCAPE.search(value)
+        if ESCAPE.search(value)
         else value
     )
 
 
-def _unescape(value: str) -> str:
+def unescape(value: str) -> str:
+    """Undo the escaping done by ``escape``."""
     if "\\" in value:
         decoded: str = json.loads(f'"{value}"')
         return decoded
     return value
 
 
-def _json(value: object) -> str:
+def json_text(value: object) -> str:
+    """Return ``value`` as compact JSON text."""
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 
-def _value(raw: str, *, json_cell: bool) -> str:
+def cell_value(raw: str, *, json_cell: bool) -> str:
+    """Return the text of a raw cell, decoding JSON when needed."""
     if not raw:
         return ""
     if not json_cell:
-        return _unescape(raw)
+        return unescape(raw)
     value = json.loads(raw)
     return value if isinstance(value, str) else ""
 
@@ -103,7 +107,9 @@ class SourceWordsResult:
 
 
 @dataclass(frozen=True, slots=True)
-class _Record:
+class Record:
+    """One row of a raw source table."""
+
     file: str
     table: str
     number: int
@@ -111,12 +117,15 @@ class _Record:
 
 
 @dataclass(frozen=True, slots=True)
-class _RawSource:
+class RawSource:
+    """The raw export of one source, read from its files."""
+
     root: Path
     source: str
     files: dict[str, dict[str, dict[str, Any]]]
 
     def columns(self, table: str) -> tuple[str, ...]:
+        """Return the column names of ``table`` across all files."""
         return tuple(
             dict.fromkeys(
                 name
@@ -127,7 +136,8 @@ class _RawSource:
             )
         )
 
-    def records(self, table: str) -> Iterator[_Record]:
+    def records(self, table: str) -> Iterator[Record]:
+        """Yield the records of ``table``, files in the source order."""
         order = READERS_BY_ID[self.source].files
         files = sorted(
             self.files,
@@ -150,15 +160,16 @@ class _RawSource:
                             strict=True,
                         )
                     )
-                    yield _Record(file, table, number, cells)
+                    yield Record(file, table, number, cells)
 
 
-class _WordTable:
+class WordTable:
     """Write one source-specific TSV and its licensed sample."""
 
     def __init__(
         self, stack: ExitStack, directory: Path, source: str, *, public: bool
     ) -> None:
+        """Set up the lazily started word table of one source."""
         self.stack = stack
         self.directory = directory
         self.source = source
@@ -166,7 +177,8 @@ class _WordTable:
         self.table: SampledTsvWriter | None = None
 
     def start(self, columns: Sequence[str]) -> None:
-        names = (*_BASE_COLUMNS, *columns, "dataset")
+        """Open the table with the given native ``columns``."""
+        names = (*BASE_COLUMNS, *columns, "dataset")
         if len(set(names)) != len(names):
             msg = f"Duplicate Stage 00b column in {self.source}: {names}"
             raise ValueError(msg)
@@ -181,12 +193,13 @@ class _WordTable:
         )
 
     def write(
-        self, word: str, record: _Record, field: str, values: Sequence[str]
+        self, word: str, record: Record, field: str, values: Sequence[str]
     ) -> None:
+        """Write a ``word`` of ``record`` with its field and values."""
         assert self.table is not None  # noqa: S101
         cells = (
-            _escape(word),
-            _escape(record.file),
+            escape(word),
+            escape(record.file),
             record.table,
             str(record.number),
             field,
@@ -206,42 +219,45 @@ class _WordTable:
             public,
             sampled=in_canary_sample(
                 str(self.table.rows),
-                _SAMPLE_BY_SOURCE.get(self.source, _SAMPLE_MODULUS),
+                SAMPLE_BY_SOURCE.get(self.source, SAMPLE_MODULUS),
             ),
         )
 
 
-def _native_names(columns: Sequence[str]) -> tuple[str, ...]:
+def native_names(columns: Sequence[str]) -> tuple[str, ...]:
+    """Return the native column names, renaming those that clash."""
     return tuple(
-        f"raw_{name}"
-        if name in _BASE_COLUMNS
-        else name or "raw_unnamed_column"
+        f"raw_{name}" if name in BASE_COLUMNS else name or "raw_unnamed_column"
         for name in columns
     )
 
 
-def _cells(record: _Record, columns: Sequence[str]) -> tuple[str, ...]:
+def cells(record: Record, columns: Sequence[str]) -> tuple[str, ...]:
+    """Return the cells of ``record`` for ``columns``."""
     return tuple(record.cells.get(name, "") for name in columns)
 
 
-def _native_words(
-    source: _RawSource,
-    out: _WordTable,
+def native_words(
+    source: RawSource,
+    out: WordTable,
     *,
     fields: tuple[str, ...],
     table: str = "records",
     lists: tuple[str, ...] = (),
 ) -> None:
+    """Export the words of the ``fields`` and ``lists`` of a table."""
     columns = source.columns(table)
-    out.start(_native_names(columns))
+    out.start(native_names(columns))
     for record in source.records(table):
-        values = _cells(record, columns)
+        values = cells(record, columns)
         json_cells = record.file.endswith(
             (".json", ".jsonl", ".jsonl.gz", ".parquet")
         )
         emitted = False
         for field in fields:
-            word = _value(record.cells.get(field, ""), json_cell=json_cells)
+            word = cell_value(
+                record.cells.get(field, ""), json_cell=json_cells
+            )
             words = re.split(r"[/,;]", word) if field in lists else [word]
             for value in words:
                 # Separators belong to the source's list syntax.
@@ -253,17 +269,18 @@ def _native_words(
             out.write("", record, fields[0], values)
 
 
-def _token_words(
-    source: _RawSource, out: _WordTable, *, field: str, json_cells: bool
+def token_words(
+    source: RawSource, out: WordTable, *, field: str, json_cells: bool
 ) -> None:
+    """Export the tokens of the text in ``field``."""
     columns = tuple(
         name for name in source.columns("records") if name != field
     )
-    out.start(("token_index", "start", "end", *_native_names(columns)))
+    out.start(("token_index", "start", "end", *native_names(columns)))
     for record in source.records("records"):
-        text = _value(record.cells.get(field, ""), json_cell=json_cells)
-        metadata = _cells(record, columns)
-        for index, match in enumerate(_TOKEN.finditer(text), start=1):
+        text = cell_value(record.cells.get(field, ""), json_cell=json_cells)
+        metadata = cells(record, columns)
+        for index, match in enumerate(TOKEN.finditer(text), start=1):
             out.write(
                 match.group(),
                 record,
@@ -272,11 +289,12 @@ def _token_words(
             )
 
 
-def _nkjp(source: _RawSource, out: _WordTable) -> None:
+def nkjp(source: RawSource, out: WordTable) -> None:
+    """Export the tokens of the NKJP1M records."""
     columns = tuple(
         name for name in source.columns("records") if name != "tokens"
     )
-    out.start(("token_index", *_native_names(columns)))
+    out.start(("token_index", *native_names(columns)))
     for record in source.records("records"):
         cells = {
             key: json.loads(value)
@@ -290,64 +308,72 @@ def _nkjp(source: _RawSource, out: _WordTable) -> None:
                 value = cells.get(column)
                 if isinstance(value, list) and len(value) == len(tokens):
                     value = value[i]
-                values.append(_json(value) if column in cells else "")
+                values.append(json_text(value) if column in cells else "")
             out.write(word, record, "tokens", (str(i + 1), *values))
 
 
-def _tag(node: dict[str, Any]) -> str:
+def tag_name(node: dict[str, Any]) -> str:
+    """Return the tag of ``node`` without its namespace."""
     return str(node["tag"]).rsplit("}", 1)[-1]
 
 
-def _children(node: dict[str, Any], tag: str) -> list[dict[str, Any]]:
-    return [child for child in node.get("children", []) if _tag(child) == tag]
+def children(node: dict[str, Any], tag: str) -> list[dict[str, Any]]:
+    """Return the children of ``node`` that have the given ``tag``."""
+    return [
+        child for child in node.get("children", []) if tag_name(child) == tag
+    ]
 
 
-def _text(node: dict[str, Any]) -> str:
+def text(node: dict[str, Any]) -> str:
+    """Return the text of ``node`` with its descendants."""
     return (node.get("text") or "") + "".join(
-        _text(child) + (child.get("tail") or "")
+        text(child) + (child.get("tail") or "")
         for child in node.get("children", [])
     )
 
 
-def _child_text(node: dict[str, Any]) -> str:
-    return "".join(_text(child) for child in node.get("children", []))
+def child_text(node: dict[str, Any]) -> str:
+    """Return the text of the children of ``node``."""
+    return "".join(text(child) for child in node.get("children", []))
 
 
-def _ccpl_nodes(
-    record: _Record, node: dict[str, Any], records: dict[str, _Record]
-) -> Iterator[tuple[_Record, dict[str, Any]]]:
+def ccpl_nodes(
+    record: Record, node: dict[str, Any], records: dict[str, Record]
+) -> Iterator[tuple[Record, dict[str, Any]]]:
+    """Yield the token nodes of a CCPL node, following record links."""
     if "record_path" in node:
         child = records[node["record_path"]]
-        yield from _ccpl_nodes(
+        yield from ccpl_nodes(
             child, json.loads(child.cells["record"]), records
         )
-    elif _tag(node) in {"tok", "ns"}:
+    elif tag_name(node) in {"tok", "ns"}:
         yield record, node
     else:
         for child_node in node.get("children", []):
-            yield from _ccpl_nodes(record, child_node, records)
+            yield from ccpl_nodes(record, child_node, records)
 
 
-def _ccpl_tokens(
-    document: _Record, records: dict[str, _Record], out: _WordTable
+def ccpl_tokens(
+    document: Record, records: dict[str, Record], out: WordTable
 ) -> bool:
+    """Write the tokens of a CCPL document; return True if any."""
     emitted = False
     index = 0
     preceding_ns = ""
     previous = None
-    for record, child in _ccpl_nodes(
+    for record, child in ccpl_nodes(
         document, json.loads(document.cells["document"]), records
     ):
         if record != previous:
             index = 0
             preceding_ns = ""
             previous = record
-        if _tag(child) == "ns":
-            preceding_ns = _json(child)
+        if tag_name(child) == "ns":
+            preceding_ns = json_text(child)
             continue
         index += 1
-        orth = _children(child, "orth")
-        word = _text(orth[0]) if orth else ""
+        orth = children(child, "orth")
+        word = text(orth[0]) if orth else ""
         out.write(
             word,
             record,
@@ -357,8 +383,8 @@ def _ccpl_tokens(
                 record.cells.get("id", ""),
                 str(index),
                 preceding_ns,
-                _json(_children(child, "lex")),
-                _json(child),
+                json_text(children(child, "lex")),
+                json_text(child),
                 "",
             ),
         )
@@ -367,7 +393,8 @@ def _ccpl_tokens(
     return emitted
 
 
-def _ccpl_empty(document: _Record, out: _WordTable) -> None:
+def ccpl_empty(document: Record, out: WordTable) -> None:
+    """Write a placeholder row for a CCPL document without tokens."""
     out.write(
         "",
         document,
@@ -384,7 +411,8 @@ def _ccpl_empty(document: _Record, out: _WordTable) -> None:
     )
 
 
-def _ccpl(source: _RawSource, out: _WordTable) -> None:
+def ccpl(source: RawSource, out: WordTable) -> None:
+    """Export the words of the CCPL documents."""
     out.start(
         (
             "member",
@@ -403,10 +431,10 @@ def _ccpl(source: _RawSource, out: _WordTable) -> None:
     current = next(groups, None)
     for document in source.records("documents"):
         if document.cells["parse_error"]:
-            text = _unescape(document.cells["raw_xml"])
+            text = unescape(document.cells["raw_xml"])
             words = re.findall(r"<orth>([^<]*)</orth>", text)
             if not words:
-                _ccpl_empty(document, out)
+                ccpl_empty(document, out)
             for index, orth in enumerate(words, start=1):
                 out.write(
                     html.unescape(orth),
@@ -418,7 +446,7 @@ def _ccpl(source: _RawSource, out: _WordTable) -> None:
                         str(index),
                         "",
                         "[]",
-                        _escape(f"<orth>{orth}</orth>"),
+                        escape(f"<orth>{orth}</orth>"),
                         document.cells["parse_error"],
                     ),
                 )
@@ -432,13 +460,14 @@ def _ccpl(source: _RawSource, out: _WordTable) -> None:
                 record.cells["node_path"]: record for record in current[1]
             }
             current = next(groups, None)
-        if not _ccpl_tokens(document, records, out):
-            _ccpl_empty(document, out)
+        if not ccpl_tokens(document, records, out):
+            ccpl_empty(document, out)
 
 
-def _kaikki(source: _RawSource, out: _WordTable) -> None:
+def kaikki(source: RawSource, out: WordTable) -> None:
+    """Export the headwords and linked words of a Kaikki dump."""
     columns = source.columns("records")
-    out.start(("headword", "sense_position", "item", *_native_names(columns)))
+    out.start(("headword", "sense_position", "item", *native_names(columns)))
     # Native list fields that explicitly name words. Other nested data
     # remains attached to the headword in its original columns.
     links = (
@@ -460,12 +489,12 @@ def _kaikki(source: _RawSource, out: _WordTable) -> None:
     )
     keep = {"word", "lang", "lang_code", "pos", "pos_title"}
     for record in source.records("records"):
-        headword = _value(record.cells["word"], json_cell=True)
+        headword = cell_value(record.cells["word"], json_cell=True)
         out.write(
             headword,
             record,
             "word",
-            (_escape(headword), "", "", *_cells(record, columns)),
+            (escape(headword), "", "", *cells(record, columns)),
         )
         minimal = tuple(
             record.cells.get(k, "") if k in keep else "" for k in columns
@@ -489,15 +518,16 @@ def _kaikki(source: _RawSource, out: _WordTable) -> None:
                             record,
                             field,
                             (
-                                _escape(headword),
+                                escape(headword),
                                 str(position) if position else "",
-                                _json(item),
+                                json_text(item),
                                 *minimal,
                             ),
                         )
 
 
-def _korba(source: _RawSource, out: _WordTable) -> None:
+def korba(source: RawSource, out: WordTable) -> None:
+    """Export the words of the KORBA segmentations."""
     out.start(
         (
             "member",
@@ -537,13 +567,13 @@ def _korba(source: _RawSource, out: _WordTable) -> None:
             segmentation = (
                 json.loads(segment.cells["record"]) if segment else {}
             )
-            segmentation_word = _child_text(segmentation) if segment else ""
-            fs = _children(node, "fs")
-            fields = _children(fs[0], "f") if fs else []
+            segmentation_word = child_text(segmentation) if segment else ""
+            fs = children(node, "fs")
+            fields = children(fs[0], "f") if fs else []
             by_name = {
                 f.get("attributes", {}).get("name", ""): f for f in fields
             }
-            orth = _child_text(by_name["orth"]) if "orth" in by_name else ""
+            orth = child_text(by_name["orth"]) if "orth" in by_name else ""
             rest = [
                 f
                 for f in fields
@@ -557,20 +587,20 @@ def _korba(source: _RawSource, out: _WordTable) -> None:
                 (
                     record.cells["member"],
                     record.cells["id"],
-                    _escape(segment_id),
+                    escape(segment_id),
                     str(segment.number) if segment else "",
-                    _escape(segmentation_word),
-                    _escape(
+                    escape(segmentation_word),
+                    escape(
                         segmentation.get("attributes", {}).get("corresp", "")
                     ),
-                    _escape(orth),
-                    _json(by_name.get("interps"))
+                    escape(orth),
+                    json_text(by_name.get("interps"))
                     if "interps" in by_name
                     else "",
-                    _json(by_name.get("disamb"))
+                    json_text(by_name.get("disamb"))
                     if "disamb" in by_name
                     else "",
-                    _json(rest),
+                    json_text(rest),
                     segment.cells["record"] if segment else "",
                 ),
             )
@@ -578,7 +608,7 @@ def _korba(source: _RawSource, out: _WordTable) -> None:
             if segment_id in used_segments:
                 continue
             data = json.loads(segment.cells["record"])
-            word = _child_text(data)
+            word = child_text(data)
             out.write(
                 word,
                 segment,
@@ -588,8 +618,8 @@ def _korba(source: _RawSource, out: _WordTable) -> None:
                     "",
                     segment.cells["id"],
                     str(segment.number),
-                    _escape(word),
-                    _escape(data.get("attributes", {}).get("corresp", "")),
+                    escape(word),
+                    escape(data.get("attributes", {}).get("corresp", "")),
                     "",
                     "",
                     "",
@@ -599,7 +629,8 @@ def _korba(source: _RawSource, out: _WordTable) -> None:
             )
 
 
-def _wordnet(source: _RawSource, out: _WordTable) -> None:
+def wordnet(source: RawSource, out: WordTable) -> None:
+    """Export the words of plWordNet."""
     synsets = {
         row.cells["id"]: (
             row.cells["record"],
@@ -625,14 +656,14 @@ def _wordnet(source: _RawSource, out: _WordTable) -> None:
     )
     for record in source.records("lexical_entries"):
         node = json.loads(record.cells["record"])
-        word = _unescape(record.cells["written_form"])
+        word = unescape(record.cells["written_form"])
         prefix = (
             record.cells["lexicon"],
             record.cells["id"],
             record.cells["written_form"],
             record.cells["part_of_speech"],
         )
-        senses = _children(node, "Sense")
+        senses = children(node, "Sense")
         for sense in senses or [{}]:
             attrs = sense.get("attributes", {})
             synset_id = attrs.get("synset", "")
@@ -642,14 +673,14 @@ def _wordnet(source: _RawSource, out: _WordTable) -> None:
                 "Lemma.writtenForm",
                 (
                     *prefix,
-                    _escape(attrs.get("id", "")),
-                    _escape(synset_id),
-                    _json(sense) if sense else "",
+                    escape(attrs.get("id", "")),
+                    escape(synset_id),
+                    json_text(sense) if sense else "",
                     *synsets.get(synset_id, ("", "", "")),
                     record.cells["record"],
                 ),
             )
-        for form in _children(node, "Form"):
+        for form in children(node, "Form"):
             written = form.get("attributes", {}).get("writtenForm", "")
             if written:
                 out.write(
@@ -660,7 +691,7 @@ def _wordnet(source: _RawSource, out: _WordTable) -> None:
                         *prefix,
                         "",
                         "",
-                        _json(form),
+                        json_text(form),
                         "",
                         "",
                         "",
@@ -669,32 +700,34 @@ def _wordnet(source: _RawSource, out: _WordTable) -> None:
                 )
 
 
-def _wfn(source: _RawSource, out: _WordTable) -> None:
+def wfn(source: RawSource, out: WordTable) -> None:
+    """Export the words of Polish WFN with their parents."""
     columns = source.columns("records")
     nodes = {
         record.cells["node_id"]: record.cells["word"]
         for record in source.records("records")
     }
-    out.start((*_native_names(columns), "parent_word"))
+    out.start((*native_names(columns), "parent_word"))
     for record in source.records("records"):
-        word = _unescape(record.cells["word"])
+        word = unescape(record.cells["word"])
         out.write(
             word,
             record,
             "word",
             (
-                *_cells(record, columns),
+                *cells(record, columns),
                 nodes.get(record.cells["parent_id"], ""),
             ),
         )
 
 
-def _mtg(source: _RawSource, out: _WordTable) -> None:
+def mtg(source: RawSource, out: WordTable) -> None:
+    """Export the tokens of the MTG dictionary entries."""
     out.start(
         ("headword", "header", "entry_text", "token_index", "start", "end")
     )
     for record in source.records("dictionary_entries"):
-        headword = _unescape(record.cells["headword"])
+        headword = unescape(record.cells["headword"])
         prefix = (record.cells["headword"], record.cells["header"])
         out.write(
             headword,
@@ -703,7 +736,7 @@ def _mtg(source: _RawSource, out: _WordTable) -> None:
             (*prefix, record.cells["entry_text"], "", "", ""),
         )
         for index, match in enumerate(
-            _TOKEN.finditer(_unescape(record.cells["entry_text"])), start=1
+            TOKEN.finditer(unescape(record.cells["entry_text"])), start=1
         ):
             out.write(
                 match.group(),
@@ -719,7 +752,8 @@ def _mtg(source: _RawSource, out: _WordTable) -> None:
             )
 
 
-def _psych(source: _RawSource, out: _WordTable) -> None:
+def psych(source: RawSource, out: WordTable) -> None:
+    """Export the tokens of the Psychatog pages."""
     out.start(
         ("page_id", "paragraph", "strong", "token_index", "start", "end")
     )
@@ -741,10 +775,10 @@ def _psych(source: _RawSource, out: _WordTable) -> None:
                     word,
                     record,
                     "strong",
-                    (*prefix, _escape(strong), "", "", ""),
+                    (*prefix, escape(strong), "", "", ""),
                 )
-        text = _unescape(record.cells["text"])
-        for index, match in enumerate(_TOKEN.finditer(text), start=1):
+        text = unescape(record.cells["text"])
+        for index, match in enumerate(TOKEN.finditer(text), start=1):
             out.write(
                 match.group(),
                 record,
@@ -759,17 +793,18 @@ def _psych(source: _RawSource, out: _WordTable) -> None:
             )
 
 
-def _youth(source: _RawSource, out: _WordTable) -> None:
+def youth(source: RawSource, out: WordTable) -> None:
+    """Export the headwords of the youth-slang records."""
     columns = source.columns("records")
-    out.start(("token_index", "start", "end", *_native_names(columns)))
+    out.start(("token_index", "start", "end", *native_names(columns)))
     for record in source.records("records"):
-        headword = _value(record.cells["słowo slangowe"], json_cell=True)
+        headword = cell_value(record.cells["słowo slangowe"], json_cell=True)
         if headword:
             out.write(
                 headword,
                 record,
                 "słowo slangowe",
-                ("", "", "", *_cells(record, columns)),
+                ("", "", "", *cells(record, columns)),
             )
         metadata = tuple(
             record.cells.get(name, "")
@@ -777,8 +812,8 @@ def _youth(source: _RawSource, out: _WordTable) -> None:
             else ""
             for name in columns
         )
-        text = _value(record.cells["tekst"], json_cell=True)
-        for index, match in enumerate(_TOKEN.finditer(text), start=1):
+        text = cell_value(record.cells["tekst"], json_cell=True)
+        for index, match in enumerate(TOKEN.finditer(text), start=1):
             out.write(
                 match.group(),
                 record,
@@ -787,66 +822,67 @@ def _youth(source: _RawSource, out: _WordTable) -> None:
             )
 
 
-type Extractor = Callable[[_RawSource, _WordTable], None]
+type Extractor = Callable[[RawSource, WordTable], None]
 
 # Register one source at a time; each has its own native word table.
-_SOURCE_READERS: dict[str, Extractor] = {
-    "8tags": partial(_token_words, field="sentence", json_cells=True),
-    "ban_pl": partial(_token_words, field="Text", json_cells=False),
+SOURCE_READERS: dict[str, Extractor] = {
+    "8tags": partial(token_words, field="sentence", json_cells=True),
+    "ban_pl": partial(token_words, field="Text", json_cells=False),
     "ban_pl_vulgarisms": partial(
-        _native_words, fields=("text",), table="lines"
+        native_words, fields=("text",), table="lines"
     ),
-    "ccpl": _ccpl,
+    "ccpl": ccpl,
     "it_english_borrowings": partial(
-        _native_words,
+        native_words,
         fields=("english", "polonized", "polish_equivalent"),
         lists=("english", "polonized", "polish_equivalent"),
     ),
-    "kaikki_enwiktionary": _kaikki,
-    "kaikki_plwiktionary": _kaikki,
-    "klauze_dog_names": partial(_native_words, fields=("derivative", "gloss")),
-    "korba": _korba,
-    "morphynet": partial(_native_words, fields=("source_word", "target_word")),
-    "mtg_sociolect_wojcik": _mtg,
-    "nkjp1m": _nkjp,
-    "obserwatorium_uw": partial(_native_words, fields=("headword",)),
-    "ojikm_korpus": partial(_token_words, field="context", json_cells=True),
-    "ojikm_slownik": partial(_native_words, fields=("headword",)),
-    "plwordnet": _wordnet,
-    "polimorf": partial(_native_words, fields=("form",)),
-    "polish_wfn": _wfn,
-    "polish_youth_slang_classification": _youth,
-    "psychatog_mtg_slang": _psych,
-    "sgjp": partial(_native_words, fields=("form",)),
-    "slangu_pl": partial(_native_words, fields=("headword",)),
-    "unisegments_metamorphosis": partial(_native_words, fields=("form",)),
+    "kaikki_enwiktionary": kaikki,
+    "kaikki_plwiktionary": kaikki,
+    "klauze_dog_names": partial(native_words, fields=("derivative", "gloss")),
+    "korba": korba,
+    "morphynet": partial(native_words, fields=("source_word", "target_word")),
+    "mtg_sociolect_wojcik": mtg,
+    "nkjp1m": nkjp,
+    "obserwatorium_uw": partial(native_words, fields=("headword",)),
+    "ojikm_korpus": partial(token_words, field="context", json_cells=True),
+    "ojikm_slownik": partial(native_words, fields=("headword",)),
+    "plwordnet": wordnet,
+    "polimorf": partial(native_words, fields=("form",)),
+    "polish_wfn": wfn,
+    "polish_youth_slang_classification": youth,
+    "psychatog_mtg_slang": psych,
+    "sgjp": partial(native_words, fields=("form",)),
+    "slangu_pl": partial(native_words, fields=("headword",)),
+    "unisegments_metamorphosis": partial(native_words, fields=("form",)),
     "wiktionary_prefixes": partial(
-        _native_words,
+        native_words,
         fields=("prefix", "variants", "examples"),
         lists=("variants", "examples"),
     ),
     "wiktionary_suffixes": partial(
-        _native_words,
+        native_words,
         fields=("suffix", "variants", "examples"),
         lists=("variants", "examples"),
     ),
     "zabawa_english_loans": partial(
-        _native_words,
+        native_words,
         fields=("loan", "english_model"),
         lists=("loan", "english_model"),
     ),
 }
 
 
-def _export_source(
-    raw: _RawSource, root: Path, *, public: bool
+def export_source(
+    raw: RawSource, root: Path, *, public: bool
 ) -> tuple[dict[str, object], int]:
+    """Export the words of one source and return its summary."""
     directory = root / raw.source
     directory.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=directory) as tmp:
         with ExitStack() as stack:
-            out = _WordTable(stack, Path(tmp), raw.source, public=public)
-            _SOURCE_READERS[raw.source](raw, out)
+            out = WordTable(stack, Path(tmp), raw.source, public=public)
+            SOURCE_READERS[raw.source](raw, out)
         table = out.table
         assert table is not None  # noqa: S101
         table.path = table.path.replace(directory / "words.tsv")
@@ -866,7 +902,7 @@ def export_source_words(
         (opts.raw_dir / SUMMARY_FILENAME).read_text(encoding="utf-8")
     )
     selected = opts.sources or tuple(sorted(raw_summary["tables"]))
-    missing = set(selected) - _SOURCE_READERS.keys()
+    missing = set(selected) - SOURCE_READERS.keys()
     if missing:
         msg = f"Stage 00b readers missing: {', '.join(sorted(missing))}"
         raise ValueError(msg)
@@ -887,8 +923,8 @@ def export_source_words(
         summary["stats"]["per_source"] = {}
     public = public_source_ids(opts.sources_dir)
     for source in selected:
-        raw = _RawSource(opts.raw_dir, source, raw_summary["tables"][source])
-        table, count = _export_source(
+        raw = RawSource(opts.raw_dir, source, raw_summary["tables"][source])
+        table, count = export_source(
             raw, opts.output_dir, public=source in public
         )
         table["normalization_version"] = 1

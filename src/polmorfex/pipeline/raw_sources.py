@@ -35,7 +35,7 @@ from polmorfex.core.paths import (
 )
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids
-from polmorfex.pipeline.parsed_sources import _escape
+from polmorfex.pipeline.parsed_sources import escape
 from polmorfex.readers import MTG_ENTRY, json_values
 from polmorfex.readers.lexical import WFN_MEMBER
 from polmorfex.sources import (
@@ -47,13 +47,13 @@ from polmorfex.sources import (
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
 
-_SAMPLE_MODULUS = 3000
-_KORBA_RECORD_MODULUS = 20000
-_LEXICON_DEPTH = 2
-_LEXICON_RECORD_DEPTH = 3
-_MORFEUSZ_REQUIRED_COLUMNS = 2
-_MORFEUSZ_COLUMNS = ("form", "lemma", "tag", "name_category", "qualifier")
-_HEADERLESS = {
+SAMPLE_MODULUS = 3000
+KORBA_RECORD_MODULUS = 20000
+LEXICON_DEPTH = 2
+LEXICON_RECORD_DEPTH = 3
+MORFEUSZ_REQUIRED_COLUMNS = 2
+MORFEUSZ_COLUMNS = ("form", "lemma", "tag", "name_category", "qualifier")
+HEADERLESS = {
     "morphynet": (
         "source_word",
         "target_word",
@@ -69,10 +69,10 @@ _HEADERLESS = {
         "segmentation",
         "annotation_json",
     ),
-    "sgjp": _MORFEUSZ_COLUMNS,
-    "polimorf": _MORFEUSZ_COLUMNS,
+    "sgjp": MORFEUSZ_COLUMNS,
+    "polimorf": MORFEUSZ_COLUMNS,
 }
-_XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
+XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 
 
 @dataclass(frozen=True, slots=True)
@@ -97,19 +97,22 @@ class RawSourcesResult:
 
 
 @dataclass(frozen=True, slots=True)
-class _Input:
+class Input:
+    """A declared input file of a source."""
+
     source: str
     declared_path: str
     path: Path
     declared_sha256: str | None
 
 
-class _Tables:
+class Tables:
     """Write native tables and their licensed samples for one input."""
 
     def __init__(
         self, stack: ExitStack, directory: Path, source: str, *, public: bool
     ) -> None:
+        """Set up the lazily opened tables of one source."""
         self.stack = stack
         self.directory = directory
         self.source = source
@@ -117,6 +120,7 @@ class _Tables:
         self.tables: dict[str, SampledTsvWriter] = {}
 
     def table(self, name: str, columns: Sequence[str]) -> SampledTsvWriter:
+        """Return the table ``name``, opening it on first use."""
         if name not in self.tables:
             path = self.directory / f"{name}.tsv"
             self.tables[name] = SampledTsvWriter(
@@ -128,6 +132,7 @@ class _Tables:
         return self.tables[name]
 
     def write(self, table: SampledTsvWriter, cells: Sequence[str]) -> None:
+        """Write a row to ``table``, tagged with the source."""
         values = (*cells, self.source)
         public = None
         if self.public:
@@ -135,9 +140,9 @@ class _Tables:
             if len(table.sample_columns) > len(values):
                 public.append(self.source)
         modulus = (
-            _KORBA_RECORD_MODULUS
+            KORBA_RECORD_MODULUS
             if self.source == "korba" and table is self.tables.get("records")
-            else _SAMPLE_MODULUS
+            else SAMPLE_MODULUS
         )
         table.write_public(
             values,
@@ -146,20 +151,23 @@ class _Tables:
         )
 
     def text(self, table: SampledTsvWriter, cells: Iterable[str]) -> None:
-        self.write(table, tuple(map(_escape, cells)))
+        """Write a row of escaped cells to ``table``."""
+        self.write(table, tuple(map(escape, cells)))
 
 
-def _json(value: object) -> str:
+def json_text(value: object) -> str:
+    """Return ``value`` as compact JSON text."""
     return json.dumps(
         value, ensure_ascii=False, separators=(",", ":"), default=str
     )
 
 
-def _tabular(
-    tables: _Tables,
+def tabular(
+    tables: Tables,
     lines: Iterable[str],
     columns: tuple[str, ...] | None = None,
 ) -> None:
+    """Export tab-separated ``lines`` as the ``records`` table."""
     iterator = iter(lines)
     if columns is None:
         columns = tuple(split_tsv_line(next(iterator)))
@@ -180,7 +188,7 @@ def _tabular(
         cells = text.split("\t")
         if (
             tables.source in {"sgjp", "polimorf"}
-            and len(cells) >= _MORFEUSZ_REQUIRED_COLUMNS
+            and len(cells) >= MORFEUSZ_REQUIRED_COLUMNS
         ):
             cells.extend([""] * (len(columns) - len(cells)))
         if len(cells) != len(columns):
@@ -191,7 +199,8 @@ def _tabular(
         tables.text(table, cells)
 
 
-def _json_records(path: Path) -> Iterator[dict[str, Any]]:
+def json_records(path: Path) -> Iterator[dict[str, Any]]:
+    """Yield the records of a JSON or JSON Lines file."""
     if path.suffix == ".gz":
         with gzip.open(path, "rt", encoding="utf-8") as handle:
             for line in handle:
@@ -201,29 +210,32 @@ def _json_records(path: Path) -> Iterator[dict[str, Any]]:
         yield from json_values(path)
 
 
-def _json_table(
-    tables: _Tables, records: Iterable[dict[str, Any]], columns: Sequence[str]
+def json_table(
+    tables: Tables, records: Iterable[dict[str, Any]], columns: Sequence[str]
 ) -> None:
+    """Write ``records`` as rows of JSON-encoded cells."""
     table = tables.table("records", columns)
     for record in records:
         tables.write(
             table,
             tuple(
-                _json(record[key]) if key in record else "" for key in columns
+                json_text(record[key]) if key in record else ""
+                for key in columns
             ),
         )
 
 
-def _export_json(tables: _Tables, path: Path) -> None:
+def export_json(tables: Tables, path: Path) -> None:
+    """Export a JSON file, with extra tables for some sources."""
     columns = tuple(
-        sorted({key for record in _json_records(path) for key in record})
+        sorted({key for record in json_records(path) for key in record})
     )
-    _json_table(tables, _json_records(path), columns)
+    json_table(tables, json_records(path), columns)
     if tables.source == "psychatog_mtg_slang":
         paragraphs = tables.table(
             "paragraphs", ("page_id", "paragraph", "html", "text", "strong")
         )
-        for record in _json_records(path):
+        for record in json_records(path):
             body = record["content"]["rendered"]
             for number, block in enumerate(
                 re.findall(
@@ -242,19 +254,20 @@ def _export_json(tables: _Tables, path: Path) -> None:
                     (
                         str(record.get("id", "")),
                         str(number),
-                        _escape(block),
-                        _escape(text),
-                        _json(bold),
+                        escape(block),
+                        escape(text),
+                        json_text(bold),
                     ),
                 )
 
 
-def _export_parquet(tables: _Tables, path: Path) -> None:
+def export_parquet(tables: Tables, path: Path) -> None:
+    """Export a Parquet file as rows of JSON-encoded cells."""
     import pyarrow.parquet as pq  # noqa: PLC0415
 
     parquet = pq.ParquetFile(path)
     columns = tuple(parquet.schema_arrow.names)
-    _json_table(
+    json_table(
         tables,
         (
             record
@@ -274,15 +287,17 @@ def _export_parquet(tables: _Tables, path: Path) -> None:
         )
 
 
-def _text_lines(tables: _Tables, lines: Iterable[str]) -> None:
+def text_lines(tables: Tables, lines: Iterable[str]) -> None:
+    """Export ``lines`` as the numbered ``lines`` table."""
     table = tables.table("lines", ("line", "text"))
     for number, line in enumerate(lines, start=1):
         tables.text(table, (str(number), line.rstrip("\r\n")))
 
 
-def _export_text(tables: _Tables, path: Path) -> None:
+def export_text(tables: Tables, path: Path) -> None:
+    """Export a text file, with extra tables for some sources."""
     with path.open(encoding="utf-8") as handle:
-        _text_lines(tables, handle)
+        text_lines(tables, handle)
     if tables.source == "mtg_sociolect_wojcik":
         text = path.read_text(encoding="utf-8")
         entries = list(MTG_ENTRY.finditer(text))
@@ -306,7 +321,8 @@ def _export_text(tables: _Tables, path: Path) -> None:
             )
 
 
-def _pdf_command(command: str, args: list[str]) -> str:
+def pdf_command(command: str, args: list[str]) -> str:
+    """Run the Poppler ``command`` and return its output."""
     executable = shutil.which(command)
     if executable is None:
         msg = f"Stage 00a requires Poppler ({command}) to extract PDFs"
@@ -316,8 +332,9 @@ def _pdf_command(command: str, args: list[str]) -> str:
     ).stdout
 
 
-def _export_pdf(tables: _Tables, path: Path) -> None:
-    text = _pdf_command(
+def export_pdf(tables: Tables, path: Path) -> None:
+    """Export the text of a PDF file page by page."""
+    text = pdf_command(
         "pdftotext", ["-layout", "-enc", "UTF-8", str(path), "-"]
     )
     table = tables.table("page_lines", ("page", "line", "text"))
@@ -327,29 +344,32 @@ def _export_pdf(tables: _Tables, path: Path) -> None:
         for number, line in enumerate(page_text.splitlines(), start=1):
             tables.text(table, (str(page), str(number), line))
     info = tables.table("metadata", ("field", "value"))
-    for line in _pdf_command("pdfinfo", ["-isodates", str(path)]).splitlines():
+    for line in pdf_command("pdfinfo", ["-isodates", str(path)]).splitlines():
         key, _, value = line.partition(":")
         tables.text(info, (key, value.strip()))
 
 
-def _xml_name(element: ET.Element) -> str:
+def xml_name(element: ET.Element) -> str:
+    """Return the tag of ``element``, naming comments too."""
     tag: object = element.tag
     if isinstance(tag, str):
         return tag
     return "#comment" if tag is ET.Comment else "#processing_instruction"
 
 
-def _tag(element: ET.Element) -> str:
-    return _xml_name(element).rsplit("}", 1)[-1]
+def tag_name(element: ET.Element) -> str:
+    """Return the tag of ``element`` without its namespace."""
+    return xml_name(element).rsplit("}", 1)[-1]
 
 
-def _xml_data(
+def xml_data(
     element: ET.Element,
     records: list[tuple[str, ET.Element]] | None = None,
     split: str = "",
     path: str = "0",
 ) -> dict[str, object]:
-    result: dict[str, object] = {"tag": _xml_name(element)}
+    """Convert ``element`` into a nested dictionary."""
+    result: dict[str, object] = {"tag": xml_name(element)}
     if element.attrib:
         result["attributes"] = element.attrib
     if element.text is not None:
@@ -360,16 +380,17 @@ def _xml_data(
         children: list[dict[str, object]] = []
         for number, child in enumerate(element):
             child_path = f"{path}/{number}"
-            if records is not None and _tag(child) == split:
+            if records is not None and tag_name(child) == split:
                 records.append((child_path, child))
                 children.append({"record_path": child_path})
             else:
-                children.append(_xml_data(child, records, split, child_path))
+                children.append(xml_data(child, records, split, child_path))
         result["children"] = children
     return result
 
 
-def _export_xml_archive(tables: _Tables, archive: zipfile.ZipFile) -> None:
+def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
+    """Export the XML documents of ``archive``."""
     docs = tables.table(
         "documents", ("member", "layer", "document", "parse_error", "raw_xml")
     )
@@ -405,25 +426,26 @@ def _export_xml_archive(tables: _Tables, archive: zipfile.ZipFile) -> None:
             "ccl": "sentence",
         }.get(layer, "")
         found: list[tuple[str, ET.Element]] = []
-        document = _xml_data(root, found, split)
+        document = xml_data(root, found, split)
         tables.write(
-            docs, (_escape(member.filename), layer, _json(document), "", "")
+            docs, (escape(member.filename), layer, json_text(document), "", "")
         )
         for path, element in found:
             tables.write(
                 records,
                 (
-                    _escape(member.filename),
+                    escape(member.filename),
                     layer,
                     path,
-                    _tag(element),
-                    _escape(element.get(_XML_ID, element.get("id", ""))),
-                    _json(_xml_data(element)),
+                    tag_name(element),
+                    escape(element.get(XML_ID, element.get("id", ""))),
+                    json_text(xml_data(element)),
                 ),
             )
 
 
-def _export_wordnet(tables: _Tables, path: Path) -> None:
+def export_wordnet(tables: Tables, path: Path) -> None:
+    """Export a plWordNet XML file."""
     entries = tables.table(
         "lexical_entries",
         (
@@ -444,19 +466,19 @@ def _export_wordnet(tables: _Tables, path: Path) -> None:
         for event, elem in ET.iterparse(handle, events=("start", "end")):  # noqa: S314
             if event == "start":
                 stack.append(elem)
-                if _tag(elem) == "Lexicon":
+                if tag_name(elem) == "Lexicon":
                     lexicon = elem.get("id", "")
                     position = 0
                 continue
-            if len(stack) == _LEXICON_RECORD_DEPTH:
-                tag = _tag(elem)
+            if len(stack) == LEXICON_RECORD_DEPTH:
+                tag = tag_name(elem)
                 position += 1
                 base = (
-                    _escape(lexicon),
+                    escape(lexicon),
                     str(position),
-                    _escape(elem.get("id", "")),
+                    escape(elem.get("id", "")),
                 )
-                payload = _json(_xml_data(elem))
+                payload = json_text(xml_data(elem))
                 if tag == "LexicalEntry":
                     lemma = elem.find("Lemma")
                     written = (
@@ -471,29 +493,35 @@ def _export_wordnet(tables: _Tables, path: Path) -> None:
                     )
                     tables.write(
                         entries,
-                        (*base, _escape(written), _escape(pos), payload),
+                        (*base, escape(written), escape(pos), payload),
                     )
                 elif tag == "Synset":
                     tables.write(synsets, (*base, payload))
                 else:
                     tables.write(
-                        other, (_escape(lexicon), str(position), tag, payload)
+                        other, (escape(lexicon), str(position), tag, payload)
                     )
                 stack[-2].remove(elem)
-            elif len(stack) <= _LEXICON_DEPTH:
+            elif len(stack) <= LEXICON_DEPTH:
                 tables.write(
                     other,
-                    (_escape(lexicon), "", _tag(elem), _json(_xml_data(elem))),
+                    (
+                        escape(lexicon),
+                        "",
+                        tag_name(elem),
+                        json_text(xml_data(elem)),
+                    ),
                 )
-                if len(stack) == _LEXICON_DEPTH:
+                if len(stack) == LEXICON_DEPTH:
                     stack[-2].remove(elem)
             stack.pop()
 
 
-def _export_zip(tables: _Tables, path: Path) -> None:
+def export_zip(tables: Tables, path: Path) -> None:
+    """Export a ZIP archive according to its source."""
     with zipfile.ZipFile(path) as archive:
         if tables.source in {"ccpl", "korba"}:
-            _export_xml_archive(tables, archive)
+            export_xml_archive(tables, archive)
         elif tables.source == "polish_wfn":
             docs = tables.table("archive_text", ("member", "line", "text"))
             for member in archive.infolist():
@@ -502,7 +530,7 @@ def _export_zip(tables: _Tables, path: Path) -> None:
                 with archive.open(member) as raw:
                     handle = io.TextIOWrapper(raw, encoding="utf-8")
                     if member.filename == WFN_MEMBER:
-                        _tabular(
+                        tabular(
                             tables,
                             handle,
                             (
@@ -546,33 +574,35 @@ def _export_zip(tables: _Tables, path: Path) -> None:
             raise ValueError(msg)
 
 
-def _export_file(tables: _Tables, path: Path) -> None:
+def export_file(tables: Tables, path: Path) -> None:
+    """Export ``path`` with the exporter that matches its type."""
     if path.name.endswith((".jsonl", ".jsonl.gz", ".json")):
-        _export_json(tables, path)
+        export_json(tables, path)
     elif path.suffix == ".parquet":
-        _export_parquet(tables, path)
+        export_parquet(tables, path)
     elif path.suffix == ".zip":
-        _export_zip(tables, path)
+        export_zip(tables, path)
     elif path.name.endswith(".xml.gz") and tables.source == "plwordnet":
-        _export_wordnet(tables, path)
+        export_wordnet(tables, path)
     elif path.name.endswith(".tab.gz"):
         with gzip.open(path, "rt", encoding="utf-8") as handle:
-            _tabular(tables, handle, _HEADERLESS[tables.source])
+            tabular(tables, handle, HEADERLESS[tables.source])
     elif path.suffix in {".tsv", ".useg", ".tab"}:
         with path.open(encoding="utf-8") as handle:
-            _tabular(tables, handle, _HEADERLESS.get(tables.source))
+            tabular(tables, handle, HEADERLESS.get(tables.source))
     elif path.suffix == ".pdf":
-        _export_pdf(tables, path)
+        export_pdf(tables, path)
     elif path.suffix == ".txt":
-        _export_text(tables, path)
+        export_text(tables, path)
     else:
         msg = f"Unsupported raw source file: {path}"
         raise ValueError(msg)
 
 
-def _export(
-    root: Path, public: frozenset[str], item: _Input
+def export(
+    root: Path, public: frozenset[str], item: Input
 ) -> tuple[str, str, dict[str, dict[str, object]], int, dict[str, object]]:
+    """Export one input of a source and return its summary."""
     source_dir = root / item.source
     directory = source_dir / item.declared_path
     if not directory.resolve().is_relative_to(source_dir.resolve()):
@@ -582,13 +612,13 @@ def _export(
     if not path.is_file() and path.name.endswith((".tab.gz", ".jsonl.gz")):
         path = path.with_suffix("")
     with ExitStack() as stack:
-        tables = _Tables(
+        tables = Tables(
             stack,
             directory,
             item.source,
             public=item.source in public,
         )
-        _export_file(tables, path)
+        export_file(tables, path)
     return (
         item.source,
         item.declared_path,
@@ -611,7 +641,7 @@ def export_raw_sources(
     summary_path = prepare_output_dir(opts.output_dir)
     manifests = discover_manifests(opts.sources_dir)
     inputs = [
-        _Input(
+        Input(
             manifest.source_id,
             item.path,
             resolve_file_path(manifest, item, opts.downloads_dir),
@@ -625,7 +655,7 @@ def export_raw_sources(
     tables: dict[str, dict[str, dict[str, dict[str, object]]]] = {}
     input_files: dict[str, dict[str, dict[str, object]]] = {}
     for source, file, exported, count, input_file in parallel_map(
-        partial(_export, opts.output_dir, public_source_ids(opts.sources_dir)),
+        partial(export, opts.output_dir, public_source_ids(opts.sources_dir)),
         inputs,
         worker_count(opts.workers),
     ):

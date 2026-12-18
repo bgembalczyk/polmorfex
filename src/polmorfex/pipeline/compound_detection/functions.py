@@ -35,10 +35,9 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.pipeline.compound_detection.types import Chain, ParentRel
-from polmorfex.pipeline.compound_detection._boundaries import _Boundaries
-from polmorfex.pipeline.compound_detection._boundary_acc import _BoundaryAcc
-from polmorfex.pipeline.compound_detection._chain_config import _ChainConfig
-from polmorfex.pipeline.compound_detection._word_index import _WordIndex
+from polmorfex.pipeline.compound_detection.boundaries import Boundaries
+from polmorfex.pipeline.compound_detection.boundary_acc import BoundaryAcc
+from polmorfex.pipeline.compound_detection.chain_config import ChainConfig
 from polmorfex.pipeline.compound_detection.constants import (
     COMPOUND_COLUMNS,
     PREFIX_SUFFIX_TABLE,
@@ -51,6 +50,7 @@ from polmorfex.pipeline.compound_detection.options import (
 from polmorfex.pipeline.compound_detection.result import (
     CompoundDetectionResult,
 )
+from polmorfex.pipeline.compound_detection.word_index import WordIndex
 
 
 def find_compound_chain(
@@ -82,7 +82,8 @@ def find_compound_chain(
     return best
 
 
-def _read_splits(path: Path) -> dict[str, tuple[str, str]]:
+def read_splits(path: Path) -> dict[str, tuple[str, str]]:
+    """Read ``word -> (head, tail)`` splits from a table."""
     splits: dict[str, tuple[str, str]] = {}
     for word, morphs in read_columns(path, ("word", "morphs")):
         head, tail = morphs.split(MORPH_SEPARATOR)
@@ -90,9 +91,10 @@ def _read_splits(path: Path) -> dict[str, tuple[str, str]]:
     return splits
 
 
-def _load_relation_parents(
+def load_relation_parents(
     word_relations_dir: Path | None,
 ) -> dict[str, tuple[ParentRel, ...]]:
+    """Group the derivational parent relations by word."""
     if word_relations_dir is None:
         return {}
     grouped: defaultdict[str, list[ParentRel]] = defaultdict(list)
@@ -106,11 +108,12 @@ def _load_relation_parents(
     return {word: tuple(rels) for word, rels in grouped.items()}
 
 
-def _expand_boundary_state(
+def expand_boundary_state(
     state: tuple[str, int, int],
-    index: _WordIndex,
-    acc: _BoundaryAcc,
+    index: WordIndex,
+    acc: BoundaryAcc,
 ) -> list[tuple[str, int, int]]:
+    """Follow the known splits one step from ``state``."""
     cur, off, end = state
     next_states: list[tuple[str, int, int]] = []
     if cur in index.pref_splits:
@@ -144,11 +147,12 @@ def _expand_boundary_state(
     return next_states
 
 
-def _read_prefix_suffix_splits(
+def read_prefix_suffix_splits(
     path: Path,
     pref_splits: dict[str, tuple[str, str]],
     suf_splits: dict[str, tuple[str, str]],
 ) -> int:
+    """Read prefix and suffix splits into both tables."""
     if not path.is_file():
         return 0
     count = 0
@@ -160,9 +164,9 @@ def _read_prefix_suffix_splits(
     return count
 
 
-def _collect_boundaries(word: str, index: _WordIndex) -> _Boundaries:
+def collect_boundaries(word: str, index: WordIndex) -> Boundaries:
     """Gather valid prefix/suffix boundaries from Stage 03b and 02."""
-    acc = _BoundaryAcc(
+    acc = BoundaryAcc(
         pref_ends={0},
         suf_starts={len(word)},
         pref_cuts=set(),
@@ -180,12 +184,12 @@ def _collect_boundaries(word: str, index: _WordIndex) -> _Boundaries:
     queue: list[tuple[str, int, int]] = [initial]
     while queue:
         state = queue.pop()
-        for nxt in _expand_boundary_state(state, index, acc):
+        for nxt in expand_boundary_state(state, index, acc):
             if nxt not in visited:
                 visited.add(nxt)
                 queue.append(nxt)
 
-    return _Boundaries(
+    return Boundaries(
         pref_ends=frozenset(acc.pref_ends),
         suf_starts=frozenset(acc.suf_starts),
         pref_cuts=frozenset(acc.pref_cuts),
@@ -194,11 +198,11 @@ def _collect_boundaries(word: str, index: _WordIndex) -> _Boundaries:
     )
 
 
-def _valid_chain_end(
+def valid_chain_end(
     start: int,
     end: int,
     parts: tuple[str, ...],
-    boundaries: _Boundaries,
+    boundaries: Boundaries,
     suf_splits: dict[str, tuple[str, str]],
 ) -> bool:
     """Check Stage 03b/02 boundary and cut alignment for a candidate."""
@@ -224,13 +228,14 @@ def _valid_chain_end(
     return True
 
 
-def _interfix_allowed(
+def interfix_allowed(
     word: str,
     interfix: str,
     start: int,
     end: int,
-    boundaries: _Boundaries,
+    boundaries: Boundaries,
 ) -> bool:
+    """Return True if ``interfix`` fits at ``end`` of a chain part."""
     if not word.startswith(interfix, end):
         return False
     if end in boundaries.pref_cuts and end > start:
@@ -244,17 +249,18 @@ def _interfix_allowed(
     )
 
 
-def _pick_longer(best: Chain | None, candidate: Chain) -> Chain:
+def pick_longer(best: Chain | None, candidate: Chain) -> Chain:
+    """Return the longer chain; ``best`` wins a tie."""
     if best is None or candidate[1] - candidate[0] > best[1] - best[0]:
         return candidate
     return best
 
 
-def _find_filtered_chain(
+def find_filtered_chain(
     word: str,
-    boundaries: _Boundaries,
+    boundaries: Boundaries,
     suf_splits: dict[str, tuple[str, str]],
-    config: _ChainConfig,
+    config: ChainConfig,
 ) -> Chain | None:
     """Return the longest morphologically aligned interfix chain."""
     if not config.interfixes:
@@ -268,18 +274,18 @@ def _find_filtered_chain(
             if (
                 parts
                 and seg in config.last_stems
-                and _valid_chain_end(
+                and valid_chain_end(
                     start, end, (*parts, seg), boundaries, suf_splits
                 )
             ):
-                best = _pick_longer(best, (start, end, (*parts, seg)))
+                best = pick_longer(best, (start, end, (*parts, seg)))
             allowed = (
                 config.first_stems if not parts else config.continue_stems
             )
             if seg not in allowed:
                 continue
             for interfix in config.interfixes:
-                if _interfix_allowed(word, interfix, start, end, boundaries):
+                if interfix_allowed(word, interfix, start, end, boundaries):
                     walk(start, end + len(interfix), (*parts, seg, interfix))
 
     for start in sorted(boundaries.pref_ends):
@@ -288,7 +294,8 @@ def _find_filtered_chain(
     return best
 
 
-def _format_compound_row(word: str, match: Chain) -> str:
+def format_compound_row(word: str, match: Chain) -> str:
+    """Format the TSV row of a compound ``match``."""
     start, end, parts = match
     return "\t".join(
         (
@@ -301,11 +308,12 @@ def _format_compound_row(word: str, match: Chain) -> str:
     )
 
 
-def _o_combining_stems(
+def o_combining_stems(
     derivations_seg_dir: Path,
     all_stems: set[str],
     min_stem_length: int,
 ) -> frozenset[str]:
+    """Return the stems of ``o``-ending prefixes usable in compounds."""
     prefixes_path = derivations_seg_dir / PREFIXES_FILENAME
     if not prefixes_path.is_file():
         return frozenset()
@@ -319,21 +327,21 @@ def _o_combining_stems(
     )
 
 
-def _load_splits(
+def load_splits(
     opts: CompoundDetectionOptions,
 ) -> tuple[
     dict[str, tuple[str, str]], dict[str, tuple[str, str]], dict[str, int]
 ]:
     """Read the prefix/suffix splits and count words per table."""
     seg_dir = opts.derivations_seg_dir
-    pref_splits = _read_splits(seg_dir / PREFIX_TABLE)
-    suf_splits = _read_splits(seg_dir / SUFFIX_TABLE)
+    pref_splits = read_splits(seg_dir / PREFIX_TABLE)
+    suf_splits = read_splits(seg_dir / SUFFIX_TABLE)
     per_table = {
         PREFIX_TABLE: len(pref_splits),
         SUFFIX_TABLE: len(suf_splits),
     }
     both_path = seg_dir / PREFIX_SUFFIX_TABLE
-    both_count = _read_prefix_suffix_splits(both_path, pref_splits, suf_splits)
+    both_count = read_prefix_suffix_splits(both_path, pref_splits, suf_splits)
     if both_count or both_path.is_file():
         per_table[PREFIX_SUFFIX_TABLE] = both_count
     return pref_splits, suf_splits, per_table
@@ -352,7 +360,7 @@ def detect_compounds(
     (out / "compounds_other.tsv").unlink(missing_ok=True)
 
     seg_dir = opts.derivations_seg_dir
-    pref_splits, suf_splits, per_table = _load_splits(opts)
+    pref_splits, suf_splits, per_table = load_splits(opts)
     words = set(pref_splits) | set(suf_splits)
     ordered = sorted(words)
     masks: defaultdict[str, int] = defaultdict(int)
@@ -365,16 +373,16 @@ def detect_compounds(
     known = frozenset(
         words | read_column_set(seg_dir / NO_CUT_FILENAME, "word")
     )
-    index = _WordIndex(
+    index = WordIndex(
         pref_splits=pref_splits,
         suf_splits=suf_splits,
         known=known,
-        parents_02=_load_relation_parents(opts.word_relations_dir),
+        parents_02=load_relation_parents(opts.word_relations_dir),
     )
 
     all_stems = read_column_set(seg_dir / STEMS_FILENAME, "morph")
     word_stems = frozenset(all_stems & known)
-    o_stems = word_stems | _o_combining_stems(
+    o_stems = word_stems | o_combining_stems(
         seg_dir, all_stems, opts.min_stem_length
     )
     other_interfixes = tuple(
@@ -382,14 +390,14 @@ def detect_compounds(
         for interfix in INTERFIXES
         if interfix != O_INTERFIX and (interfix != "0" or opts.zero_interfix)
     )
-    cfg_o = _ChainConfig(
+    cfg_o = ChainConfig(
         first_stems=o_stems,
         last_stems=word_stems,
         continue_stems=o_stems | word_stems,
         interfixes=(O_INTERFIX,),
         min_stem_length=opts.min_stem_length,
     )
-    cfg_other = _ChainConfig(
+    cfg_other = ChainConfig(
         first_stems=word_stems,
         last_stems=word_stems,
         continue_stems=word_stems,
@@ -401,18 +409,18 @@ def detect_compounds(
     compounds_other: list[str] = []
     for word in ordered:
         sources = format_sources(masks[word])
-        boundaries = _collect_boundaries(word, index)
-        match_o = _find_filtered_chain(word, boundaries, suf_splits, cfg_o)
+        boundaries = collect_boundaries(word, index)
+        match_o = find_filtered_chain(word, boundaries, suf_splits, cfg_o)
         if match_o is not None:
             compounds_o.append(
-                f"{_format_compound_row(word, match_o)}\t{sources}"
+                f"{format_compound_row(word, match_o)}\t{sources}"
             )
-        match_other = _find_filtered_chain(
+        match_other = find_filtered_chain(
             word, boundaries, suf_splits, cfg_other
         )
         if match_other is not None:
             compounds_other.append(
-                f"{_format_compound_row(word, match_other)}\t{sources}"
+                f"{format_compound_row(word, match_other)}\t{sources}"
             )
 
     words_path = out / "words.tsv"

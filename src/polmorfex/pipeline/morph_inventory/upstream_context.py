@@ -13,7 +13,9 @@ if TYPE_CHECKING:
 
 
 @dataclass(slots=True)
-class _UpstreamContext:
+class UpstreamContext:
+    """Data from the earlier stages that the inventory looks up."""
+
     base_lemma_masks: dict[str, int]
     identity_meta: dict[str, IdentityMeta]
     deriv_sources: dict[str, int]

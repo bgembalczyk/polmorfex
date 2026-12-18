@@ -50,9 +50,6 @@ if TYPE_CHECKING:
 
     from polmorfex.pipeline.word_relations.types import WorkerOutput
     from polmorfex.readers import EntryReader, RichRecord
-from polmorfex.pipeline.word_relations._pair_accumulator import (
-    _PairAccumulator,
-)
 from polmorfex.pipeline.word_relations.constants import (
     MORPHYNET_COLUMNS,
     WORKER_STATE,
@@ -60,28 +57,34 @@ from polmorfex.pipeline.word_relations.constants import (
 from polmorfex.pipeline.word_relations.options import (
     WordRelationsOptions,
 )
+from polmorfex.pipeline.word_relations.pair_accumulator import (
+    PairAccumulator,
+)
 from polmorfex.pipeline.word_relations.result import (
     WordRelationsResult,
 )
 
 
-def _init_allowed_lemmas(allowed: frozenset[str]) -> None:
+def init_allowed_lemmas(allowed: frozenset[str]) -> None:
+    """Store the allowed lemmas in the state of a worker."""
     WORKER_STATE["allowed"] = allowed
 
 
-def _rich_records(reader: EntryReader) -> Iterator[RichRecord]:
+def rich_records(reader: EntryReader) -> Iterator[RichRecord]:
+    """Yield the form, lemmas, meta and tag of the inflected entries."""
     for entry in reader():
         if entry.inflection is not None:
             lemmas, meta, tag = entry.inflection
             yield entry.form, list(lemmas), meta, tag
 
 
-def _collect_pairs(
+def collect_pairs(
     item: tuple[SourceFlag, Callable[[], Iterator[RichRecord]]],
 ) -> WorkerOutput:
+    """Collect the inflection pairs of one source in a worker."""
     source, reader = item
     allowed = WORKER_STATE["allowed"]
-    acc = _PairAccumulator(count_freq=source == SourceFlag.NKJP1M)
+    acc = PairAccumulator(count_freq=source == SourceFlag.NKJP1M)
     for form, raw_lemmas, meta, raw_tag in reader():
         lemmas = [
             lemma.strip().lower() for lemma in raw_lemmas if lemma.strip()
@@ -102,7 +105,8 @@ def _collect_pairs(
     return source, acc.kept, acc.freq, packed_tags, acc.rejected
 
 
-def _morphynet_rows(sources_dir: Path) -> Iterator[tuple[str, ...]]:
+def read_morphynet_rows(sources_dir: Path) -> Iterator[tuple[str, ...]]:
+    """Yield the validated rows of the MorphyNet table."""
     manifest = find_manifest(sources_dir, SourceFlag.MORPHYNET.source_id)
     (tsv_path,) = declared_files(manifest, sources_dir, ".tsv")
     with tsv_path.open("r", encoding="utf-8") as handle:
@@ -114,9 +118,10 @@ def _morphynet_rows(sources_dir: Path) -> Iterator[tuple[str, ...]]:
             yield tuple(parts)
 
 
-def _parsed_morphynet_rows(
+def parsed_morphynet_rows(
     readers: Iterable[EntryReader],
 ) -> Iterator[tuple[str, ...]]:
+    """Yield MorphyNet-like rows from the parsed source entries."""
     for reader in readers:
         for entry in reader():
             for word, base, _ in entry.links:
@@ -124,17 +129,19 @@ def _parsed_morphynet_rows(
                 yield base, word, entry.base_pos, entry.pos, morph, atype
 
 
-def _parsed_wfn_links(readers: Iterable[EntryReader]) -> Iterator[Pair]:
+def parsed_wfn_links(readers: Iterable[EntryReader]) -> Iterator[Pair]:
+    """Yield the lowercase ``(word, base)`` links of WFN."""
     for reader in readers:
         for entry in reader():
             for word, base, _ in entry.links:
                 yield word.lower(), base.lower()
 
 
-def _load_morphynet_derivations(
+def load_morphynet_derivations(
     rows: Iterable[tuple[str, ...]],
     allowed: frozenset[str],
 ) -> tuple[dict[Pair, tuple[int, set[DerivMeta]]], dict[Pair, int]]:
+    """Split MorphyNet rows into kept and rejected pairs."""
     kept: dict[Pair, tuple[int, set[DerivMeta]]] = {}
     rejected: dict[Pair, int] = {}
     for sw, tw, sp, tp, morph, atype in rows:
@@ -161,7 +168,8 @@ def _load_morphynet_derivations(
     return kept, rejected
 
 
-def _merge_tag_strings(left: str, right: str) -> str:
+def merge_tag_strings(left: str, right: str) -> str:
+    """Merge two ``|``-separated tag strings into a sorted one."""
     if left == right:
         return left
     merged = set(left.split("|"))
@@ -169,7 +177,7 @@ def _merge_tag_strings(left: str, right: str) -> str:
     return intern("|".join(sorted(merged)))
 
 
-def _collect_inflections(
+def collect_inflections(
     opts: WordRelationsOptions,
     allowed: frozenset[str],
     workers: int,
@@ -179,11 +187,12 @@ def _collect_inflections(
     PairAnnotations,
     dict[Pair, int],
 ]:
+    """Collect the inflection pairs of all the sources."""
     inputs: list[tuple[SourceFlag, Callable[[], Iterator[RichRecord]]]]
     if opts.parsed_sources_dir is not None:
         flags = {source.source_id: source for source in INFLECTION_SOURCES}
         inputs = [
-            (flags[source], partial(_rich_records, reader))
+            (flags[source], partial(rich_records, reader))
             for source, reader in parsed_word_inputs(
                 opts.parsed_sources_dir, workers
             )
@@ -200,10 +209,10 @@ def _collect_inflections(
             )
         ]
     outputs = parallel_map(
-        _collect_pairs,
+        collect_pairs,
         inputs,
         workers,
-        setup=(_init_allowed_lemmas, (allowed,)),
+        setup=(init_allowed_lemmas, (allowed,)),
     )
 
     kept_pairs: dict[Pair, int] = {}
@@ -222,7 +231,7 @@ def _collect_inflections(
             kept_tags[pair] = (
                 intern(tag_str)
                 if prev is None
-                else _merge_tag_strings(prev, tag_str)
+                else merge_tag_strings(prev, tag_str)
             )
         for pair in rejected:
             rejected_pairs[pair] = rejected_pairs.get(pair, 0) | bit
@@ -234,10 +243,11 @@ def _collect_inflections(
     )
 
 
-def _split_abbreviations(
+def split_abbreviations(
     kept: list[tuple[Pair, int]],
     infl_meta: dict[Pair, int],
 ) -> tuple[dict[Pair, int], list[tuple[Pair, int]]]:
+    """Split ``kept`` pairs into regular and abbreviation-only ones."""
     non_abbrev: dict[Pair, int] = {}
     abbrevs: list[tuple[Pair, int]] = []
     for pair, mask in kept:
@@ -262,22 +272,22 @@ def build_word_relations(
     # Run first: it frees its memory before the pair tables are built.
     relations = build_relations(opts, words_path, count)
 
-    raw_infl, infl_meta, annotations, rej_infl = _collect_inflections(
+    raw_infl, infl_meta, annotations, rej_infl = collect_inflections(
         opts, allowed, count
     )
-    morphynet_rows = _morphynet_rows(opts.sources_dir)
+    morphynet_rows = read_morphynet_rows(opts.sources_dir)
     wfn_links = None
     source_ids = None
     if opts.parsed_sources_dir is not None:
         inputs = parsed_word_inputs(opts.parsed_sources_dir, count)
         source_ids = frozenset(source for source, _ in inputs)
-        morphynet_rows = _parsed_morphynet_rows(
+        morphynet_rows = parsed_morphynet_rows(
             reader for source, reader in inputs if source == "morphynet"
         )
-        wfn_links = _parsed_wfn_links(
+        wfn_links = parsed_wfn_links(
             reader for source, reader in inputs if source == "polish_wfn"
         )
-    raw_deriv, rej_deriv = _load_morphynet_derivations(morphynet_rows, allowed)
+    raw_deriv, rej_deriv = load_morphynet_derivations(morphynet_rows, allowed)
     wfn_deferred = merge_polish_wfn(
         raw_deriv,
         opts.sources_dir,
@@ -302,7 +312,7 @@ def build_word_relations(
             sorted(rejected.items()),
         )
     )
-    clean_infl, abbrev_matches = _split_abbreviations(kept, infl_meta)
+    clean_infl, abbrev_matches = split_abbreviations(kept, infl_meta)
     removed.append(
         RemovedRule(
             "abbreviation",

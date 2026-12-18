@@ -18,7 +18,10 @@ from polmorfex.pipeline.polish_wfn.constants import (
     UNKNOWN_POS,
 )
 from polmorfex.pipeline.polish_wfn.functions import (
+    affix_of,
     merge_polish_wfn,
+    read_affixes,
+    read_links,
     write_wfn_deferred,
 )
 from polmorfex.pipeline.polish_wfn.types import (
@@ -34,6 +37,9 @@ __all__ = [
     "SAMPLE_MODULUS",
     "UNKNOWN_POS",
     "Derivations",
+    "affix_of",
     "merge_polish_wfn",
+    "read_affixes",
+    "read_links",
     "write_wfn_deferred",
 ]

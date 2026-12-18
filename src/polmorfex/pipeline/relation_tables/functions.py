@@ -57,13 +57,14 @@ from polmorfex.pipeline.relation_tables.written_relation_tables import (
 )
 
 
-def _format_deriv_meta(metas: set[DerivMeta]) -> str:
+def format_deriv_meta(metas: set[DerivMeta]) -> str:
     """Return the four annotation columns, tab-separated."""
     columns = zip(*sorted(metas), strict=True)
     return "\t".join(",".join(dict.fromkeys(column)) for column in columns)
 
 
-def _per_source(masks: Iterable[int]) -> dict[str, int]:
+def per_source(masks: Iterable[int]) -> dict[str, int]:
+    """Count the masks of each inflection source."""
     counts: Counter[str] = Counter()
     for mask in masks:
         counts.update(source_names(mask))
@@ -73,13 +74,14 @@ def _per_source(masks: Iterable[int]) -> dict[str, int]:
     }
 
 
-def _write_inflection_files(
+def write_inflection_files(
     data_path: Path,
     pairs: dict[Pair, int],
     sampling: TsvSampling,
     root: Path,
     annotations: PairAnnotations | None = None,
 ) -> tuple[TableInfo, dict[str, object]]:
+    """Write an inflection table and return its summary."""
     columns = (
         INFLECTION_COLUMNS
         if annotations is None
@@ -109,32 +111,34 @@ def _write_inflection_files(
     return table_info(data_path, table.rows), table.summary(root)
 
 
-def _write_active_inflections_table(
+def write_active_inflections_table(
     data_path: Path,
     pairs: dict[Pair, int],
     modulus: int,
     annotations: PairAnnotations,
     public_sources: int,
 ) -> tuple[TableInfo, dict[str, object]]:
-    info, summary = _write_inflection_files(
+    """Write the table of active inflections."""
+    info, summary = write_inflection_files(
         data_path,
         pairs,
         TsvSampling(public_sources, modulus, key_columns=2),
         data_path.parent,
         annotations,
     )
-    summary["per_source"] = _per_source(pairs.values())
+    summary["per_source"] = per_source(pairs.values())
     return info, summary
 
 
-def _write_queued_inflections_file(
+def write_queued_inflections_file(
     queue_dir: Path,
     name: str,
     description: str,
     pairs: dict[Pair, int],
     sampling: TsvSampling,
 ) -> tuple[TableInfo, dict[str, object]]:
-    info, summary = _write_inflection_files(
+    """Write a queued inflection file and describe it."""
+    info, summary = write_inflection_files(
         queue_dir / f"{name}.tsv",
         pairs,
         sampling,
@@ -148,17 +152,18 @@ def _write_queued_inflections_file(
         "file": summary["path"],
         count_key: info.rows,
         "unique_words": len({word for word, _ in pairs}),
-        "per_source": _per_source(pairs.values()),
+        "per_source": per_source(pairs.values()),
     }
 
 
-def _write_identity_forms_table(
+def write_identity_forms_table(
     output_dir: Path,
     part: PartitionedRelations,
     modulus: int,
     annotations: PairAnnotations,
     public_sources: int,
 ) -> tuple[TableInfo, dict[str, object]]:
+    """Write the table of identity forms."""
     path = output_dir / "identity_forms.tsv"
     forms = part.identity_forms
     columns = [
@@ -193,18 +198,19 @@ def _write_identity_forms_table(
         **table.summary(output_dir),
         "isolated_without_other_relations": info.rows - related,
         "also_in_relations": related,
-        "per_source": _per_source(forms.values()),
+        "per_source": per_source(forms.values()),
     }
 
 
-def _write_derivations_table(
+def write_derivations_table(
     output_dir: Path,
     pairs: dict[Pair, tuple[int, set[DerivMeta]]],
     modulus: int,
     public_sources: int,
 ) -> tuple[TableInfo, dict[str, object]]:
+    """Write the table of derivations."""
     rows = [
-        "\t".join((*pair, _format_deriv_meta(metas), format_sources(mask)))
+        "\t".join((*pair, format_deriv_meta(metas), format_sources(mask)))
         for pair, (mask, metas) in sorted(pairs.items())
     ]
     columns = [*DERIVATION_COLUMNS, "sources"]
@@ -219,17 +225,18 @@ def _write_derivations_table(
     return table_info(path, len(rows)), summary
 
 
-def _write_ambiguous_table(
+def write_ambiguous_table(
     output_dir: Path,
     pairs: dict[Pair, tuple[int, int, set[DerivMeta]]],
     modulus: int,
     public_sources: int,
 ) -> tuple[TableInfo, dict[str, object]]:
+    """Write the table of ambiguous inflection-derivation pairs."""
     rows = [
         "\t".join(
             (
                 *pair,
-                _format_deriv_meta(metas),
+                format_deriv_meta(metas),
                 format_sources(inflection_mask),
                 format_sources(derivation_mask),
             )
@@ -254,13 +261,14 @@ def _write_ambiguous_table(
     return table_info(path, len(rows)), summary
 
 
-def _write_conflict_file(
+def write_conflict_file(
     queue_dir: Path,
     name: str,
     description: str,
     conflict_rows: list[DeferredRow],
     sampling: TsvSampling,
 ) -> tuple[TableInfo, dict[str, object]]:
+    """Write a queue file of the deferred conflicting rows."""
     queue_dir.mkdir(parents=True, exist_ok=True)
     subdir = queue_dir.name
     out_path = queue_dir / f"{name}.tsv"
@@ -284,7 +292,7 @@ def _write_conflict_file(
                 (
                     *row.pair,
                     row.origin,
-                    _format_deriv_meta(row.metas),
+                    format_deriv_meta(row.metas),
                     format_sources(row.inflection_mask),
                     format_sources(row.derivation_mask),
                 )
@@ -320,7 +328,7 @@ def write_relation_tables(
     deferred_dir = out / "deferred"
     linguistic_dir = out / "linguistic"
     return WrittenRelationTables(
-        linguistic_morphemes=_write_conflict_file(
+        linguistic_morphemes=write_conflict_file(
             linguistic_dir,
             "conflicting_morphemes",
             (
@@ -333,7 +341,7 @@ def write_relation_tables(
                 public_sources, opts.derivation_sample_modulus, key_columns=2
             ),
         ),
-        linguistic_pos=_write_conflict_file(
+        linguistic_pos=write_conflict_file(
             linguistic_dir,
             "conflicting_pos",
             (
@@ -346,7 +354,7 @@ def write_relation_tables(
                 public_sources, opts.derivation_sample_modulus, key_columns=2
             ),
         ),
-        linguistic_multi_lemma=_write_queued_inflections_file(
+        linguistic_multi_lemma=write_queued_inflections_file(
             linguistic_dir,
             "multi_lemma_inflections",
             (
@@ -359,7 +367,7 @@ def write_relation_tables(
                 public_sources, opts.multi_lemma_sample_modulus, key_columns=2
             ),
         ),
-        deferred_proper_names=_write_queued_inflections_file(
+        deferred_proper_names=write_queued_inflections_file(
             deferred_dir,
             "proper_name_inflections",
             (
@@ -372,7 +380,7 @@ def write_relation_tables(
                 public_sources, opts.proper_name_sample_modulus, key_columns=2
             ),
         ),
-        deferred_archaic=_write_queued_inflections_file(
+        deferred_archaic=write_queued_inflections_file(
             deferred_dir,
             "archaic_inflections",
             (
@@ -386,7 +394,7 @@ def write_relation_tables(
                 public_sources, opts.archaic_sample_modulus, key_columns=2
             ),
         ),
-        deferred_dialect=_write_queued_inflections_file(
+        deferred_dialect=write_queued_inflections_file(
             deferred_dir,
             "dialect_inflections",
             (
@@ -399,7 +407,7 @@ def write_relation_tables(
                 public_sources, opts.dialect_sample_modulus, key_columns=2
             ),
         ),
-        deferred_rare=_write_queued_inflections_file(
+        deferred_rare=write_queued_inflections_file(
             deferred_dir,
             "rare_inflections",
             (
@@ -412,7 +420,7 @@ def write_relation_tables(
                 public_sources, opts.rare_sample_modulus, key_columns=2
             ),
         ),
-        deferred_polimorf_conflicts=_write_queued_inflections_file(
+        deferred_polimorf_conflicts=write_queued_inflections_file(
             deferred_dir,
             "polimorf_only_conflict",
             (
@@ -426,34 +434,34 @@ def write_relation_tables(
                 key_columns=2,
             ),
         ),
-        inflections=_write_active_inflections_table(
+        inflections=write_active_inflections_table(
             out / "inflections.tsv",
             part.inflections,
             opts.inflection_sample_modulus,
             annotations,
             public_sources,
         ),
-        proper_name_inflections=_write_active_inflections_table(
+        proper_name_inflections=write_active_inflections_table(
             out / "proper_name_inflections.tsv",
             part.proper_name_inflections,
             opts.proper_name_sample_modulus,
             annotations,
             public_sources,
         ),
-        identity_forms=_write_identity_forms_table(
+        identity_forms=write_identity_forms_table(
             out,
             part,
             opts.identity_sample_modulus,
             annotations,
             public_sources,
         ),
-        derivations=_write_derivations_table(
+        derivations=write_derivations_table(
             out,
             part.derivations,
             opts.derivation_sample_modulus,
             public_sources,
         ),
-        ambiguous=_write_ambiguous_table(
+        ambiguous=write_ambiguous_table(
             out, part.ambiguous, opts.ambiguous_sample_modulus, public_sources
         ),
     )

@@ -10,15 +10,16 @@ import pytest
 from polmorfex.core.filters import WORD_LIST_FILTERS
 from polmorfex.core.io import SampledTsvWriter
 from polmorfex.pipeline.words import Facts, WordsOptions, collect_words
-from polmorfex.pipeline.words.functions import _record
+from polmorfex.pipeline.words.functions import record
 from polmorfex.readers import Entry
-from tests.test_base_lemmas_and_relations import _create_fixture_sources
+from tests.test_base_lemmas_and_relations import create_fixture_sources
 
 if TYPE_CHECKING:
     from pathlib import Path
 
 
-def _table(path: Path) -> dict[str, dict[str, str]]:
+def table(path: Path) -> dict[str, dict[str, str]]:
+    """Read a words table as rows keyed by word."""
     header, *lines = path.read_text(encoding="utf-8").splitlines()
     rows = (
         dict(zip(header.split("\t"), x.split("\t"), strict=True))
@@ -31,7 +32,7 @@ def test_words_merge_metadata_and_keep_closed_sources_local(
     tmp_path: Path,
 ) -> None:
     """One row per word; the sample holds only open-licensed values."""
-    sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
+    sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
     wfn = downloads_dir / "lexical" / "polish_wfn" / "polish-wfn-0.5.zip"
     with zipfile.ZipFile(wfn, "a") as archive:
         member = "polish-wfn-0.5/polish-wfn.tsv"
@@ -47,8 +48,8 @@ def test_words_merge_metadata_and_keep_closed_sources_local(
             workers=1,
         )
     )
-    full = _table(result.data_path)
-    sample = _table(result.sample_path)
+    full = table(result.data_path)
+    sample = table(result.sample_path)
 
     # Forms and lemmas are both words; a lemma says who lists it.
     assert full["słowa"]["lemmas"] == "słowo"
@@ -68,7 +69,7 @@ def test_words_merge_metadata_and_keep_closed_sources_local(
 def test_line_breaks_in_a_value_stay_in_one_cell() -> None:
     """A tab or newline inside a source value must not split the row."""
     facts: Facts = defaultdict(set)
-    _record(Entry("kot\n", qualifiers="a\tb"), "sgjp", facts, Counter())
+    record(Entry("kot\n", qualifiers="a\tb"), "sgjp", facts, Counter())
     assert ("qualifiers", "a b") in facts["kot"]
 
 
@@ -76,7 +77,7 @@ def test_flushing_early_does_not_change_the_words(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Workers write out in parts; the merge must join them again."""
-    sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
+    sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
 
     def run(name: str) -> str:
         result = collect_words(
@@ -98,7 +99,7 @@ def test_invisible_characters_and_glued_punctuation_are_cut() -> None:
     """A soft hyphen or a bracket must not make a second word."""
     facts: Facts = defaultdict(set)
     for form in ("trzy\u00adcyfrowy", "domu)", "nie?", "rosji/\u2026"):
-        _record(Entry(form), "sgjp", facts, Counter())
+        record(Entry(form), "sgjp", facts, Counter())
     assert sorted(facts) == ["domu", "nie", "rosji", "trzycyfrowy"]
 
 

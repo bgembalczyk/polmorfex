@@ -10,7 +10,9 @@ if TYPE_CHECKING:
 
 
 @dataclass(slots=True)
-class _QualifiedSplit:
+class QualifiedSplit:
+    """Pairs split by the qualifier of their inflections."""
+
     promoted: dict[Pair, int]
     remaining: dict[Pair, int]
     archaic: dict[Pair, int]

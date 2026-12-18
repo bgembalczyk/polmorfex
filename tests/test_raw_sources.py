@@ -9,13 +9,14 @@ from polmorfex.pipeline.raw_sources import (
     RawSourcesOptions,
     export_raw_sources,
 )
-from tests.test_base_lemmas_and_relations import _write_manifest
+from tests.test_base_lemmas_and_relations import write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path
 
 
-def _rows(path: Path) -> list[dict[str, str]]:
+def read_rows(path: Path) -> list[dict[str, str]]:
+    """Read a TSV as a list of rows keyed by column name."""
     header, *rows = path.read_text(encoding="utf-8").splitlines()
     return [
         dict(zip(header.split("\t"), row.split("\t"), strict=True))
@@ -27,7 +28,7 @@ def test_raw_export_preserves_native_fields(tmp_path: Path) -> None:
     """Export all JSON fields and all native dictionary columns."""
     sources = tmp_path / "sources"
     lexical = sources / "lexical"
-    _write_manifest(lexical / "sgjp", ["dict.tab.gz"], "git")
+    write_manifest(lexical / "sgjp", ["dict.tab.gz"], "git")
     with gzip.open(
         lexical / "sgjp" / "dict.tab.gz", "wt", encoding="utf-8"
     ) as handle:
@@ -36,7 +37,7 @@ def test_raw_export_preserves_native_fields(tmp_path: Path) -> None:
             "Kota\tkot:1\tsubst\tnazwa_pospolita\tdaw.\n"
             "kot\tkot\tsubst\n"
         )
-    _write_manifest(lexical / "ojikm_slownik", ["entries.jsonl"], "git")
+    write_manifest(lexical / "ojikm_slownik", ["entries.jsonl"], "git")
     entries = lexical / "ojikm_slownik" / "entries.jsonl"
     entries.write_text(
         '{"word":"Kot","senses":[{"definition":"zwierzę",'
@@ -52,16 +53,16 @@ def test_raw_export_preserves_native_fields(tmp_path: Path) -> None:
     assert result.sources == len(list(lexical.iterdir()))
     root = result.summary_path.parent
     morfeusz = root / "sgjp" / "dict.tab.gz"
-    row = _rows(morfeusz / "records.tsv")[0]
+    row = read_rows(morfeusz / "records.tsv")[0]
     assert row["lemma"] == "kot:1"
     assert row["name_category"] == "nazwa_pospolita"
-    assert _rows(morfeusz / "records.tsv")[1]["qualifier"] == ""
-    assert [row["text"] for row in _rows(morfeusz / "comments.tsv")] == [
+    assert read_rows(morfeusz / "records.tsv")[1]["qualifier"] == ""
+    assert [row["text"] for row in read_rows(morfeusz / "comments.tsv")] == [
         "#<COPYRIGHT>",
         "Copyright line",
         "#</COPYRIGHT>",
     ]
-    rows = _rows(root / "ojikm_slownik" / "entries.jsonl" / "records.tsv")
+    rows = read_rows(root / "ojikm_slownik" / "entries.jsonl" / "records.tsv")
     assert json.loads(rows[0]["senses"])[0]["example"] == "Kot śpi."
     assert rows[0]["optional"] == ""
     assert rows[1]["optional"] == "null"
@@ -71,7 +72,7 @@ def test_raw_xml_keeps_analyses_and_bad_documents(tmp_path: Path) -> None:
     """Keep every analysis plus the native tree and malformed XML."""
     sources = tmp_path / "sources"
     ccpl = sources / "lexical" / "ccpl"
-    _write_manifest(ccpl, ["corpus.zip"], "git")
+    write_manifest(ccpl, ["corpus.zip"], "git")
     with zipfile.ZipFile(ccpl / "corpus.zip", "w") as archive:
         archive.writestr(
             "good.xml",
@@ -86,7 +87,7 @@ def test_raw_xml_keeps_analyses_and_bad_documents(tmp_path: Path) -> None:
         )
     )
     directory = result.summary_path.parent / "ccpl" / "corpus.zip"
-    records = _rows(directory / "records.tsv")
+    records = read_rows(directory / "records.tsv")
     assert len(records) == 1
     assert records[0]["id"] == "s"
     content = json.loads(records[0]["record"])
@@ -95,7 +96,7 @@ def test_raw_xml_keeps_analyses_and_bad_documents(tmp_path: Path) -> None:
         "lex",
         "lex",
     ]
-    docs = _rows(directory / "documents.tsv")
+    docs = read_rows(directory / "documents.tsv")
     assert json.loads(docs[0]["document"])["children"][0]["children"] == [
         {"record_path": "0/0/0"}
     ]

@@ -2,16 +2,16 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.normalized_words import _ADAPTERS
+from polmorfex.pipeline.normalized_words import ADAPTERS
 from polmorfex.pipeline.parsed_sources import (
     ParsedSourcesOptions,
-    _decode,
-    _encode,
+    decode,
+    encode,
     parse_sources,
 )
-from polmorfex.pipeline.source_words import _SOURCE_READERS
+from polmorfex.pipeline.source_words import SOURCE_READERS
 from polmorfex.readers import READERS_BY_ID, Entry
-from tests.test_base_lemmas_and_relations import _write_manifest
+from tests.test_base_lemmas_and_relations import write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -28,9 +28,9 @@ def test_entry_export_round_trips_source_values() -> None:
         links=(("kot", "kotek", "family"),),
         inflection=(("lemat", "inny"), 2, "subst"),
     )
-    row = "\t".join(_encode(entry, "sgjp"))
+    row = "\t".join(encode(entry, "sgjp"))
     assert "\n" not in row
-    assert _decode(row) == entry
+    assert decode(row) == entry
 
 
 def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
@@ -51,7 +51,7 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     sources = tmp_path / "sources"
-    _write_manifest(sources / "lexical" / "morphynet", ["words.tsv"], "git")
+    write_manifest(sources / "lexical" / "morphynet", ["words.tsv"], "git")
     result = parse_sources(
         ParsedSourcesOptions(
             sources_dir=sources,
@@ -79,4 +79,4 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
 
 def test_every_reader_has_a_native_normalization_adapter() -> None:
     """No registered source can accidentally bypass Stage 00b."""
-    assert _ADAPTERS.keys() == _SOURCE_READERS.keys() == READERS_BY_ID.keys()
+    assert ADAPTERS.keys() == SOURCE_READERS.keys() == READERS_BY_ID.keys()

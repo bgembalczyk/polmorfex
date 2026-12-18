@@ -5,7 +5,9 @@ from dataclasses import dataclass, field
 
 
 @dataclass(slots=True)
-class _BuildCounters:
+class BuildCounters:
+    """Counters of the inflectional segmentation build."""
+
     citation: int = 0
     prefixed: int = 0
     separated: int = 0
@@ -23,6 +25,7 @@ class _BuildCounters:
     )
 
     def record_morph(self, name: str, morph: str, sources: int) -> None:
+        """Count ``morph`` under ``name`` and merge its ``sources``."""
         counts: Counter[str] = getattr(self, name)
         counts[morph] += 1
         masks = self.morph_sources[name]

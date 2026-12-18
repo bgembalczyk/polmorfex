@@ -93,7 +93,7 @@ if TYPE_CHECKING:
 
 
 STAGES = ("00a", "00b", "00c", "01", "02", "03a", "03b", "03c", "03d", "04")
-_STAGE_DIRS = (
+STAGE_DIRS = (
     RAW_SOURCES_DIRNAME,
     SOURCE_WORDS_DIRNAME,
     PARSED_SOURCES_DIRNAME,
@@ -105,7 +105,7 @@ _STAGE_DIRS = (
     INFLECTIONAL_SEG_DIRNAME,
     MORPH_INVENTORY_DIRNAME,
 )
-_DEPENDENCIES = (
+DEPENDENCIES = (
     (),
     (0,),
     (1,),
@@ -201,7 +201,7 @@ class PipelineResult:
         return cast("MorphInventoryResult", self.stages["04"])
 
 
-def _stage_tasks(
+def stage_tasks(
     opts: PipelineOptions,
 ) -> tuple[Callable[[], StageResult], ...]:
     """Bind individual stage functions to the shared paths."""
@@ -316,7 +316,8 @@ def _stage_tasks(
     )
 
 
-def _stage_range(opts: PipelineOptions) -> range:
+def stage_range(opts: PipelineOptions) -> range:
+    """Return the indexes of the stages selected by ``opts``."""
     start = {"00": "00a", "03": "03a"}.get(opts.from_stage, opts.from_stage)
     end = {"00": "00c", "03": "03d"}.get(opts.to_stage, opts.to_stage)
     if start not in STAGES or end not in STAGES:
@@ -329,11 +330,12 @@ def _stage_range(opts: PipelineOptions) -> range:
     return range(first, last + 1)
 
 
-def _check_dependencies(
+def check_dependencies(
     opts: PipelineOptions, index: int, selected: list[str]
 ) -> None:
-    for dependency in _DEPENDENCIES[index]:
-        path = opts.stages_dir / _STAGE_DIRS[dependency] / SUMMARY_FILENAME
+    """Check that the inputs of a stage come from the same run."""
+    for dependency in DEPENDENCIES[index]:
+        path = opts.stages_dir / STAGE_DIRS[dependency] / SUMMARY_FILENAME
         if not path.is_file():
             msg = f"Stage {STAGES[index]} requires {path}"
             raise ValueError(msg)
@@ -350,7 +352,7 @@ def run_pipeline(options: PipelineOptions | None = None) -> PipelineResult:
     """Run the inclusive stage range and report completed stages."""
     t0 = time.perf_counter()
     opts = options if options is not None else PipelineOptions()
-    indices = _stage_range(opts)
+    indices = stage_range(opts)
     manifests = select_manifests(
         discover_manifests(opts.sources_dir),
         set(opts.source_ids) if opts.source_ids is not None else None,
@@ -359,10 +361,10 @@ def run_pipeline(options: PipelineOptions | None = None) -> PipelineResult:
     if not selected:
         msg = "No sources selected"
         raise ValueError(msg)
-    tasks = _stage_tasks(opts)
+    tasks = stage_tasks(opts)
     results: dict[str, StageResult] = {}
     for index in indices:
-        _check_dependencies(opts, index, selected)
+        check_dependencies(opts, index, selected)
         result = tasks[index]()
         summary = yaml.safe_load(
             result.summary_path.read_text(encoding="utf-8")

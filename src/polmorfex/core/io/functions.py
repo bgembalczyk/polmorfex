@@ -51,7 +51,8 @@ def prepare_output_dir(output_dir: Path) -> Path:
     return summary_path
 
 
-def _write_yaml(path: Path, data: Mapping[str, object]) -> None:
+def write_yaml(path: Path, data: Mapping[str, object]) -> None:
+    """Write ``data`` to ``path`` as a YAML file."""
     path.write_text(
         yaml.safe_dump(dict(data), sort_keys=False, allow_unicode=True),
         encoding="utf-8",
@@ -64,7 +65,7 @@ def write_summary_yaml(
     public_keys: tuple[str, ...] = (),
 ) -> None:
     """Write ``summary`` as a ``SUMMARY.yaml``."""
-    _write_yaml(summary_path, dict(summary))
+    write_yaml(summary_path, dict(summary))
     samples: dict[str, object] = {}
 
     def collect(value: object) -> None:
@@ -84,7 +85,7 @@ def write_summary_yaml(
         **{key: summary[key] for key in public_keys},
         "tables": dict(sorted(samples.items())),
     }
-    _write_yaml(sample_path_of(summary_path), sample)
+    write_yaml(sample_path_of(summary_path), sample)
 
 
 def read_tsv_header(path: Path) -> list[str]:

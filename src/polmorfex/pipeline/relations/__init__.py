@@ -14,8 +14,13 @@ from polmorfex.pipeline.relations.constants import (
     SYMMETRIC,
 )
 from polmorfex.pipeline.relations.functions import (
+    as_word,
     build_relations,
+    dump,
     entry_relations,
+    merge,
+    rows,
+    spill,
     write_outside_log,
 )
 from polmorfex.pipeline.relations.relations import (
@@ -36,7 +41,12 @@ __all__ = [
     "Key",
     "Outside",
     "Relations",
+    "as_word",
     "build_relations",
+    "dump",
     "entry_relations",
+    "merge",
+    "rows",
+    "spill",
     "write_outside_log",
 ]

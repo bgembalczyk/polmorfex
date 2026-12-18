@@ -8,7 +8,9 @@ if TYPE_CHECKING:
 
 
 @dataclass(frozen=True, slots=True)
-class _WordIndex:
+class WordIndex:
+    """Known splits and parent relations of the words, for lookup."""
+
     pref_splits: dict[str, tuple[str, str]]
     suf_splits: dict[str, tuple[str, str]]
     known: frozenset[str]

@@ -10,9 +10,6 @@ from polmorfex.core.morphology import (
     lcp_len,
 )
 from polmorfex.core.source_flags import SourceFlag
-from polmorfex.pipeline.relation_partition._qualified_split import (
-    _QualifiedSplit,
-)
 from polmorfex.pipeline.relation_partition.constants import (
     LEMMA_POS_FLAGS,
     NON_DICT_SOURCES,
@@ -22,16 +19,20 @@ from polmorfex.pipeline.relation_partition.deriv_meta import DerivMeta
 from polmorfex.pipeline.relation_partition.partitioned_relations import (
     PartitionedRelations,
 )
+from polmorfex.pipeline.relation_partition.qualified_split import (
+    QualifiedSplit,
+)
 from polmorfex.readers import InflectionMeta
 
 
-def _has_conflicting_morpheme(metas: set[DerivMeta]) -> bool:
+def has_conflicting_morpheme(metas: set[DerivMeta]) -> bool:
+    """Return True if ``metas`` disagree on morpheme or affix type."""
     morphemes = {meta.morpheme for meta in metas}
     affix_types = {meta.affix_type for meta in metas}
     return len(morphemes) > 1 or len(affix_types) > 1
 
 
-def _is_inflectional_tail(tail: str, source_poses: set[str]) -> bool:
+def is_inflectional_tail(tail: str, source_poses: set[str]) -> bool:
     """Return True if dropped base tail drops no stem consonants."""
     if not tail or all(ch in POLISH_VOWELS for ch in tail):
         return True
@@ -42,7 +43,7 @@ def _is_inflectional_tail(tail: str, source_poses: set[str]) -> bool:
     )
 
 
-def _suffix_resolution_safe(
+def suffix_resolution_safe(
     word: str,
     base: str,
     chosen: str,
@@ -55,24 +56,25 @@ def _suffix_resolution_safe(
     tail = base[len(stem) :]
     source_poses = {meta.source_pos for meta in chosen_metas}
     if len(stem) < lcp_len(word, base):
-        return _is_inflectional_tail(tail, source_poses)
+        return is_inflectional_tail(tail, source_poses)
     return not (
         len(tail) == 1 and tail not in POLISH_VOWELS and source_poses != {"V"}
     )
 
 
-def _narrow_clean_suffixes(
+def narrow_clean_suffixes(
     word: str,
     base: str,
     clean: list[str],
     metas: set[DerivMeta],
 ) -> list[str]:
+    """Narrow ``clean`` suffixes by the tails left in ``base``."""
     if len(clean) <= 1:
         return clean
     narrowed = [
         morph
         for morph in clean
-        if _is_inflectional_tail(
+        if is_inflectional_tail(
             base[len(word.removesuffix(morph)) :],
             {meta.source_pos for meta in metas if meta.morpheme == morph},
         )
@@ -80,7 +82,8 @@ def _narrow_clean_suffixes(
     return narrowed if len(narrowed) == 1 else clean
 
 
-def _pick_cautious_affix(matching: list[str], clean: list[str]) -> str | None:
+def pick_cautious_affix(matching: list[str], clean: list[str]) -> str | None:
+    """Pick one affix from ``matching`` or ``clean``."""
     if len(matching) == 1:
         return matching[0]
     if len(clean) == 1:
@@ -93,7 +96,7 @@ def _pick_cautious_affix(matching: list[str], clean: list[str]) -> str | None:
     return None
 
 
-def _resolve_morpheme_conflict(
+def resolve_morpheme_conflict(
     pair: Pair, metas: set[DerivMeta]
 ) -> set[DerivMeta]:
     """Cautiously narrow conflicting morphemes of one affix type.
@@ -121,7 +124,7 @@ def _resolve_morpheme_conflict(
         matching = [
             m for m in candidates if word.endswith(m) and len(m) < len(word)
         ]
-        clean = _narrow_clean_suffixes(
+        clean = narrow_clean_suffixes(
             word,
             base,
             [m for m in matching if base.startswith(word.removesuffix(m))],
@@ -135,27 +138,29 @@ def _resolve_morpheme_conflict(
     else:
         return metas
 
-    chosen = _pick_cautious_affix(matching, clean)
+    chosen = pick_cautious_affix(matching, clean)
     if chosen is None:
         return metas
     chosen_metas = {meta for meta in metas if meta.morpheme == chosen}
-    if affix_type == "suffix" and not _suffix_resolution_safe(
+    if affix_type == "suffix" and not suffix_resolution_safe(
         word, base, chosen, chosen_metas
     ):
         return metas
     return chosen_metas
 
 
-def _has_conflicting_pos(metas: set[DerivMeta]) -> bool:
+def has_conflicting_pos(metas: set[DerivMeta]) -> bool:
+    """Return True if ``metas`` disagree on a part of speech."""
     source_poses = {meta.source_pos for meta in metas}
     target_poses = {meta.target_pos for meta in metas}
     return len(source_poses) > 1 or len(target_poses) > 1
 
 
-def _collect_common_lemma_pos(
+def collect_common_lemma_pos(
     meta_by_pair: dict[Pair, int],
     needed: set[str],
 ) -> dict[str, set[str]]:
+    """Map the ``needed`` lemmas to the parts of speech they have."""
     if not needed or not meta_by_pair:
         return {}
     masks: dict[str, int] = {}
@@ -168,10 +173,11 @@ def _collect_common_lemma_pos(
     }
 
 
-def _narrow_pos_values(
+def narrow_pos_values(
     values: set[str],
     dict_pos: set[str],
 ) -> set[str]:
+    """Narrow ``values`` using the dictionary parts of speech."""
     narrowed = values - {"U"} if len(values) > 1 else values
     if len(narrowed) > 1 and dict_pos:
         matched = narrowed & dict_pos
@@ -180,18 +186,18 @@ def _narrow_pos_values(
     return narrowed
 
 
-def _resolve_pos_conflict(
+def resolve_pos_conflict(
     pair: Pair,
     metas: set[DerivMeta],
     lemma_pos: dict[str, set[str]],
 ) -> set[DerivMeta]:
     """Narrow conflicting POS via MorphyNet U-drop and SGJP POS."""
     word, base = pair
-    source_poses = _narrow_pos_values(
+    source_poses = narrow_pos_values(
         {meta.source_pos for meta in metas},
         lemma_pos.get(base, set()),
     )
-    target_poses = _narrow_pos_values(
+    target_poses = narrow_pos_values(
         {meta.target_pos for meta in metas},
         lemma_pos.get(word, set()),
     )
@@ -219,23 +225,27 @@ def is_abbreviation_only(meta: int) -> bool:
     )
 
 
-def _is_participle_gerund_only(meta: int) -> bool:
+def is_participle_gerund_only(meta: int) -> bool:
+    """Return True if ``meta`` marks only participles and gerunds."""
     return bool(meta & InflectionMeta.HAS_PARTICIPLE_GERUND) and not bool(
         meta & InflectionMeta.HAS_NON_PARTICIPLE_GERUND
     )
 
 
-def _is_nominal_modifier_only(meta: int) -> bool:
+def is_nominal_modifier_only(meta: int) -> bool:
+    """Return True if ``meta`` is a nominal modifier only."""
     return bool(meta & InflectionMeta.HAS_NOMINAL_MODIFIER) and not bool(
         meta & InflectionMeta.HAS_PARTICIPLE_GERUND
     )
 
 
-def _is_base_participle_gerund(meta: int) -> bool:
+def is_base_participle_gerund(meta: int) -> bool:
+    """Return True if the base of ``meta`` is a participle or gerund."""
     return bool(meta & InflectionMeta.HAS_BASE_PARTICIPLE_GERUND)
 
 
-def _qualifier_bucket(meta: int) -> str | None:
+def qualifier_bucket(meta: int) -> str | None:
+    """Return the qualifier bucket of ``meta``, if any."""
     if meta & InflectionMeta.HAS_UNQUALIFIED:
         return None
     if meta & InflectionMeta.HAS_QUAL_ARCHAIC:
@@ -255,10 +265,10 @@ def format_identity_pos(meta: int) -> str:
     return ",".join(codes)
 
 
-def _resolve_qualified_multi_lemma(
+def resolve_qualified_multi_lemma(
     multi_lemma_infl: dict[Pair, int],
     meta_by_pair: dict[Pair, int],
-) -> _QualifiedSplit:
+) -> QualifiedSplit:
     """Defer archaic/dialect/rare pairs conflicting with modern ones."""
     by_word = group_pairs_by_word(multi_lemma_infl)
 
@@ -274,7 +284,7 @@ def _resolve_qualified_multi_lemma(
         unqualified: list[tuple[Pair, int]] = []
         qualified: list[tuple[Pair, int, str]] = []
         for pair, mask in entries:
-            bucket = _qualifier_bucket(meta_by_pair.get(pair, 0))
+            bucket = qualifier_bucket(meta_by_pair.get(pair, 0))
             if bucket is None:
                 unqualified.append((pair, mask))
             else:
@@ -290,7 +300,7 @@ def _resolve_qualified_multi_lemma(
         else:
             remaining.update(unqualified)
 
-    return _QualifiedSplit(
+    return QualifiedSplit(
         promoted=promoted,
         remaining=remaining,
         archaic=buckets["archaic"],
@@ -299,7 +309,7 @@ def _resolve_qualified_multi_lemma(
     )
 
 
-def _resolve_source_conflicts(
+def resolve_source_conflicts(
     common_infl: dict[Pair, int],
 ) -> tuple[dict[Pair, int], dict[Pair, int], dict[Pair, int]]:
     """Drop NKJP1M-only and PoliMorf-only pairs on multi-lemma words."""
@@ -337,7 +347,7 @@ def _resolve_source_conflicts(
     return remaining, removed_nkjp, removed_polimorf
 
 
-def _partition_derivations(
+def partition_derivations(
     clean_infl: dict[Pair, int],
     raw_deriv: dict[Pair, tuple[int, set[DerivMeta]]],
     overlap: set[Pair],
@@ -348,6 +358,7 @@ def _partition_derivations(
     list[DeferredRow],
     list[DeferredRow],
 ]:
+    """Split the derivations into kept, ambiguous and deferred rows."""
     only_deriv: dict[Pair, tuple[int, set[DerivMeta]]] = {}
     ambiguous: dict[Pair, tuple[int, int, set[DerivMeta]]] = {}
     deferred_morph: list[DeferredRow] = []
@@ -359,27 +370,27 @@ def _partition_derivations(
         origin = "ambiguous" if pair in overlap else "derivations"
         infl_mask = clean_infl[pair] if pair in overlap else 0
         metas = (
-            _resolve_morpheme_conflict(pair, raw_metas)
-            if _has_conflicting_morpheme(raw_metas)
+            resolve_morpheme_conflict(pair, raw_metas)
+            if has_conflicting_morpheme(raw_metas)
             else raw_metas
         )
-        if _has_conflicting_morpheme(metas):
+        if has_conflicting_morpheme(metas):
             deferred_morph.append(
                 DeferredRow(pair, origin, infl_mask, deriv_mask, metas)
             )
             continue
-        if _has_conflicting_pos(metas):
+        if has_conflicting_pos(metas):
             pos_conflict_lemmas.update(pair)
         resolved_morph.append((pair, origin, infl_mask, deriv_mask, metas))
 
-    lemma_pos = _collect_common_lemma_pos(meta_by_pair, pos_conflict_lemmas)
+    lemma_pos = collect_common_lemma_pos(meta_by_pair, pos_conflict_lemmas)
     for pair, origin, infl_mask, deriv_mask, raw_metas in resolved_morph:
         metas = (
-            _resolve_pos_conflict(pair, raw_metas, lemma_pos)
-            if _has_conflicting_pos(raw_metas)
+            resolve_pos_conflict(pair, raw_metas, lemma_pos)
+            if has_conflicting_pos(raw_metas)
             else raw_metas
         )
-        if _has_conflicting_pos(metas):
+        if has_conflicting_pos(metas):
             deferred_pos.append(
                 DeferredRow(pair, origin, infl_mask, deriv_mask, metas)
             )
@@ -390,27 +401,28 @@ def _partition_derivations(
     return only_deriv, ambiguous, deferred_morph, deferred_pos
 
 
-def _participle_shortcuts_for_word(
+def participle_shortcuts_for_word(
     entries: list[tuple[Pair, int]],
     active_links: set[Pair],
     meta_by_pair: dict[Pair, int],
 ) -> set[Pair]:
+    """Find the participle shortcut links of one word."""
     intermediates = [
         pair[1]
         for pair, _ in entries
-        if _is_nominal_modifier_only(meta_by_pair.get(pair, 0))
+        if is_nominal_modifier_only(meta_by_pair.get(pair, 0))
     ]
     if not intermediates:
         return set()
 
     shortcuts: set[Pair] = set()
     for pair, _ in entries:
-        if not _is_participle_gerund_only(meta_by_pair.get(pair, 0)):
+        if not is_participle_gerund_only(meta_by_pair.get(pair, 0)):
             continue
         verb = pair[1]
         if any(
             (inter, verb) in active_links
-            and _is_base_participle_gerund(meta_by_pair.get((inter, verb), 0))
+            and is_base_participle_gerund(meta_by_pair.get((inter, verb), 0))
             for inter in intermediates
             if inter != verb
         ):
@@ -418,7 +430,7 @@ def _participle_shortcuts_for_word(
     return shortcuts
 
 
-def _resolve_participle_gerund_chains(
+def resolve_participle_gerund_chains(
     multi_lemma_infl: dict[Pair, int],
     active_links: set[Pair],
     meta_by_pair: dict[Pair, int],
@@ -431,7 +443,7 @@ def _resolve_participle_gerund_chains(
     removed_shortcuts: dict[Pair, int] = {}
 
     for entries in by_word.values():
-        shortcuts = _participle_shortcuts_for_word(
+        shortcuts = participle_shortcuts_for_word(
             entries, active_links, meta_by_pair
         )
         kept = [
@@ -449,9 +461,10 @@ def _resolve_participle_gerund_chains(
     return promoted, remaining, removed_shortcuts
 
 
-def _split_korba_archaic(
+def split_korba_archaic(
     clean_infl: dict[Pair, int],
 ) -> tuple[dict[Pair, int], dict[Pair, int]]:
+    """Split off the pairs that only KORBA lists, as archaic."""
     contemporary: dict[Pair, int] = {}
     korba_only: dict[Pair, int] = {}
     for pair, mask in clean_infl.items():
@@ -469,7 +482,7 @@ def partition_word_relations(
 ) -> PartitionedRelations:
     """Split pairs into the Stage 02 tables and queues."""
     meta_by_pair = infl_meta if infl_meta is not None else {}
-    contemporary_infl, korba_archaic = _split_korba_archaic(clean_infl)
+    contemporary_infl, korba_archaic = split_korba_archaic(clean_infl)
 
     overlap = set(contemporary_infl) & set(raw_deriv)
     common_infl: dict[Pair, int] = {}
@@ -488,7 +501,7 @@ def partition_word_relations(
         else:
             common_infl[pair] = mask
 
-    resolved_infl, removed_nkjp, removed_polimorf = _resolve_source_conflicts(
+    resolved_infl, removed_nkjp, removed_polimorf = resolve_source_conflicts(
         common_infl
     )
 
@@ -504,20 +517,20 @@ def partition_word_relations(
             only_infl[pair] = mask
 
     only_deriv, ambiguous, deferred_morph, deferred_pos = (
-        _partition_derivations(
+        partition_derivations(
             contemporary_infl, raw_deriv, overlap, meta_by_pair
         )
     )
 
     active_links = set(only_infl) | set(only_deriv) | set(ambiguous)
     promoted_infl, multi_lemma_infl, removed_shortcuts = (
-        _resolve_participle_gerund_chains(
+        resolve_participle_gerund_chains(
             multi_lemma_infl, active_links, meta_by_pair
         )
     )
     only_infl.update(promoted_infl)
 
-    qual = _resolve_qualified_multi_lemma(multi_lemma_infl, meta_by_pair)
+    qual = resolve_qualified_multi_lemma(multi_lemma_infl, meta_by_pair)
     only_infl.update(qual.promoted)
     multi_lemma_infl = qual.remaining
 
@@ -525,7 +538,7 @@ def partition_word_relations(
         active_links.update(promoted_infl)
         active_links.update(qual.promoted)
         cascaded_infl, multi_lemma_infl, cascaded_shortcuts = (
-            _resolve_participle_gerund_chains(
+            resolve_participle_gerund_chains(
                 multi_lemma_infl, active_links, meta_by_pair
             )
         )

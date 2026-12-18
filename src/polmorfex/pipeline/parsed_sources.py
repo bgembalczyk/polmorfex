@@ -39,12 +39,12 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
     from pathlib import Path
 
-_COLUMNS = (*Entry._fields, "sources")
-_PROVENANCE = ("source_file", "source_table", "source_row", "source_field")
-_ESCAPE = re.compile(r'[\x00-\x1f"\\]')
-_SAMPLE_MODULUS = 3000
-_FILENAME = "entries.tsv"
-_REQUIRES_REFRESH = frozenset({"ccpl", "plwordnet", "psychatog_mtg_slang"})
+COLUMNS = (*Entry._fields, "sources")
+PROVENANCE = ("source_file", "source_table", "source_row", "source_field")
+ESCAPE = re.compile(r'[\x00-\x1f"\\]')
+SAMPLE_MODULUS = 3000
+FILENAME = "entries.tsv"
+REQUIRES_REFRESH = frozenset({"ccpl", "plwordnet", "psychatog_mtg_slang"})
 
 
 @dataclass(frozen=True, slots=True)
@@ -68,42 +68,46 @@ class ParsedSourcesResult:
     elapsed_seconds: float
 
 
-def _escape(value: str) -> str:
+def escape(value: str) -> str:
+    """Escape ``value`` for a tab-separated cell."""
     return (
         json.dumps(value, ensure_ascii=False)[1:-1]
-        if _ESCAPE.search(value)
+        if ESCAPE.search(value)
         else value
     )
 
 
-def _unescape(value: str) -> str:
+def unescape(value: str) -> str:
+    """Undo the escaping done by ``escape``."""
     if "\\" in value:
         decoded: str = json.loads(f'"{value}"')
         return decoded
     return value
 
 
-def _encode(entry: Entry, source: str) -> tuple[str, ...]:
+def encode(entry: Entry, source: str) -> tuple[str, ...]:
+    """Encode ``entry`` and its ``source`` as a table row."""
     return (
-        *map(_escape, entry[:7]),
+        *map(escape, entry[:7]),
         "1" if entry.token else "0",
-        _escape(entry.formation),
-        _escape(entry.origin),
+        escape(entry.formation),
+        escape(entry.origin),
         json.dumps(entry.links, ensure_ascii=False) if entry.links else "",
         json.dumps(entry.inflection, ensure_ascii=False)
         if entry.inflection
         else "",
-        _escape(entry.base_pos),
+        escape(entry.base_pos),
         source,
     )
 
 
-def _decode(line: str) -> Entry:
+def decode(line: str) -> Entry:
+    """Decode a line of a parsed table into an entry."""
     parts = line.split("\t")
-    if len(parts) not in {len(_COLUMNS), len(_COLUMNS) + len(_PROVENANCE)}:
+    if len(parts) not in {len(COLUMNS), len(COLUMNS) + len(PROVENANCE)}:
         msg = "Malformed parsed source record"
         raise ValueError(msg)
-    form, lemma, pos, names, qual, seg, affix = map(_unescape, parts[:7])
+    form, lemma, pos, names, qual, seg, affix = map(unescape, parts[:7])
     links = (
         tuple(tuple(link) for link in json.loads(parts[10]))
         if parts[10]
@@ -122,37 +126,38 @@ def _decode(line: str) -> Entry:
         seg,
         affix,
         parts[7] == "1",
-        _unescape(parts[8]),
-        _unescape(parts[9]),
+        unescape(parts[8]),
+        unescape(parts[9]),
         links,
         inflection,
-        _unescape(parts[12]),
+        unescape(parts[12]),
     )
 
 
-def _export(
+def export(
     output: Path,
     public: frozenset[str],
     item: tuple[str, Path],
 ) -> tuple[str, dict[str, object]]:
+    """Write the parsed table of one source and return its summary."""
     source, native_path = item
-    path = output / source / _FILENAME
+    path = output / source / FILENAME
     with ExitStack() as stack:
         table = SampledTsvWriter(
             stack,
             (path, sample_path_of(path)),
-            (*_COLUMNS, *_PROVENANCE),
+            (*COLUMNS, *PROVENANCE),
             public_sources=0,
         )
         for entry, row in normalize_words(source, native_path):
             values = (
-                *_encode(entry, source),
-                *(row[key] for key in _PROVENANCE),
+                *encode(entry, source),
+                *(row[key] for key in PROVENANCE),
             )
             table.write_public(
                 values,
                 list(values) if source in public else None,
-                sampled=in_canary_sample(str(table.rows), _SAMPLE_MODULUS),
+                sampled=in_canary_sample(str(table.rows), SAMPLE_MODULUS),
             )
     return source, table.summary(output)
 
@@ -173,7 +178,7 @@ def parse_sources(
     if missing := selected - available.keys():
         msg = f"Missing Stage 00b sources: {', '.join(sorted(missing))}"
         raise ValueError(msg)
-    for source in sorted(selected & _REQUIRES_REFRESH):
+    for source in sorted(selected & REQUIRES_REFRESH):
         if not available[source].get("normalization_version"):
             msg = f"Rebuild Stage 00b for {source}: native schema is outdated"
             raise ValueError(msg)
@@ -184,7 +189,7 @@ def parse_sources(
     public = public_source_ids(opts.sources_dir)
     tables = dict(
         parallel_map(
-            partial(_export, opts.output_dir, public),
+            partial(export, opts.output_dir, public),
             inputs,
             workers,
         )
@@ -216,9 +221,10 @@ def parse_sources(
     )
 
 
-def _read(path: Path, span: tuple[int, int]) -> Iterator[Entry]:
+def read(path: Path, span: tuple[int, int]) -> Iterator[Entry]:
+    """Yield the entries of one line range of a parsed table."""
     for line in lines(path, span):
-        yield _decode(line)
+        yield decode(line)
 
 
 def parsed_word_inputs(
@@ -229,15 +235,15 @@ def parsed_word_inputs(
     summary = yaml.safe_load(summary_path.read_text(encoding="utf-8"))
     inputs: list[tuple[str, EntryReader]] = []
     for source in summary["tables"]:
-        path = directory / source / _FILENAME
+        path = directory / source / FILENAME
         with path.open("rb") as handle:
             header = split_tsv_line(handle.readline().decode("utf-8"))
-            if header not in (list(_COLUMNS), [*_COLUMNS, *_PROVENANCE]):
+            if header not in (list(COLUMNS), [*COLUMNS, *PROVENANCE]):
                 msg = f"Unexpected columns in {path}"
                 raise ValueError(msg)
             offset = handle.tell()
         inputs.extend(
-            (source, partial(_read, path, span))
+            (source, partial(read, path, span))
             for span in split_byte_ranges(path, offset, max(1, workers // 2))
         )
     return inputs

@@ -33,8 +33,17 @@ from polmorfex.pipeline.morph_stats.ending_stats import (
     EndingStats,
 )
 from polmorfex.pipeline.morph_stats.functions import (
+    add_example,
+    add_gram_classes,
+    add_pos,
     build_lemma_spans,
     clip_spans,
+    compound_spans,
+    ending_stem,
+    format_counter,
+    format_examples,
+    other_roles,
+    suffix_cut_for_word,
 )
 from polmorfex.pipeline.morph_stats.interfix_stats import (
     InterfixStats,
@@ -47,6 +56,9 @@ from polmorfex.pipeline.morph_stats.morph_piece import (
 )
 from polmorfex.pipeline.morph_stats.prefix_stats import (
     PrefixStats,
+)
+from polmorfex.pipeline.morph_stats.record_context import (
+    RecordContext,
 )
 from polmorfex.pipeline.morph_stats.separator_stats import (
     SeparatorStats,
@@ -93,11 +105,21 @@ __all__ = [
     "MorphCollector",
     "MorphPiece",
     "PrefixStats",
+    "RecordContext",
     "SeparatorStats",
     "StemStats",
     "SuffixStats",
     "TypedSpan",
     "WordRecord",
+    "add_example",
+    "add_gram_classes",
+    "add_pos",
     "build_lemma_spans",
     "clip_spans",
+    "compound_spans",
+    "ending_stem",
+    "format_counter",
+    "format_examples",
+    "other_roles",
+    "suffix_cut_for_word",
 ]

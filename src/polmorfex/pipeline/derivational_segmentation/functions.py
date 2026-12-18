@@ -42,14 +42,6 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.core.morphology import Split
-from polmorfex.pipeline.derivational_segmentation._cut_sets import _CutSets
-from polmorfex.pipeline.derivational_segmentation._pair import _Pair
-from polmorfex.pipeline.derivational_segmentation._sort_context import (
-    _SortContext,
-)
-from polmorfex.pipeline.derivational_segmentation._sorted_outputs import (
-    _SortedOutputs,
-)
 from polmorfex.pipeline.derivational_segmentation.constants import (
     AMBIGUOUS_CUT_COLUMNS,
     COLUMNS,
@@ -57,17 +49,26 @@ from polmorfex.pipeline.derivational_segmentation.constants import (
     MORPH_LISTS,
     TABLE_FILENAMES,
 )
+from polmorfex.pipeline.derivational_segmentation.cut_sets import CutSets
 from polmorfex.pipeline.derivational_segmentation.options import (
     DerivationalSegmentationOptions,
 )
+from polmorfex.pipeline.derivational_segmentation.pair import Pair
 from polmorfex.pipeline.derivational_segmentation.result import (
     DerivationalSegmentationResult,
 )
+from polmorfex.pipeline.derivational_segmentation.sort_context import (
+    SortContext,
+)
+from polmorfex.pipeline.derivational_segmentation.sorted_outputs import (
+    SortedOutputs,
+)
 
 
-def _affixed_pairs(
+def affixed_pairs(
     path: Path, relation: str, sources_column: str
-) -> Iterator[_Pair]:
+) -> Iterator[Pair]:
+    """Yield the affixed word pairs of one relation table."""
     columns = (
         "word",
         "base_lemma",
@@ -85,7 +86,7 @@ def _affixed_pairs(
         else:
             msg = f"Unsupported affix_type '{affix_type}' in {path}"
             raise ValueError(msg)
-        yield _Pair(
+        yield Pair(
             word,
             base,
             relation,
@@ -96,13 +97,14 @@ def _affixed_pairs(
         )
 
 
-def _classify_direct_word(
+def classify_direct_word(
     word: str,
     prefs: set[int],
     suffs: set[int],
     sources: int,
-    sctx: _SortContext,
+    sctx: SortContext,
 ) -> None:
+    """Sort a word with direct cuts into its output lists."""
     out = sctx.out
     source_text = format_sources(sources)
     if len(prefs) > 1:
@@ -156,28 +158,28 @@ def _classify_direct_word(
     sctx.record_morph("suffixes", suff_part, sources)
 
 
-def _sort_words(
-    cut_sets: _CutSets,
+def sort_words(
+    cut_sets: CutSets,
     tables: dict[str, SampledTsvWriter],
     morph_counts: dict[str, Counter[str]],
     morph_sources: dict[str, dict[str, int]],
     sample_modulus: int,
-) -> _SortedOutputs:
+) -> SortedOutputs:
     """Route every word to active, deferred, or linguistic outputs."""
-    out = _SortedOutputs(
+    out = SortedOutputs(
         several=[],
         uncut=[],
         ambiguous=[],
         ambiguous_reasons=Counter(),
     )
-    sctx = _SortContext(
+    sctx = SortContext(
         tables, morph_counts, morph_sources, sample_modulus, out
     )
     for word in sorted(cut_sets.all_words):
         prefs = cut_sets.direct_prefix.get(word, set())
         suffs = cut_sets.direct_suffix.get(word, set())
         if prefs or suffs:
-            _classify_direct_word(
+            classify_direct_word(
                 word, prefs, suffs, cut_sets.direct_sources[word], sctx
             )
             continue
@@ -205,7 +207,8 @@ def _sort_words(
     return out
 
 
-def _record_cuts(pair: _Pair, split: Split, cut_sets: _CutSets) -> None:
+def record_cuts(pair: Pair, split: Split, cut_sets: CutSets) -> None:
+    """Record the cuts of ``pair`` in ``cut_sets``."""
     word_cut, base_cut = split
     cut_sets.all_words.add(pair.word)
     cut_sets.word_sources[pair.word] |= pair.sources
@@ -225,14 +228,14 @@ def _record_cuts(pair: _Pair, split: Split, cut_sets: _CutSets) -> None:
         cut_sets.base_sources[pair.base] |= pair.sources
 
 
-def _collect_cuts(
+def collect_cuts(
     opts: DerivationalSegmentationOptions,
     alternations: SampledTsvWriter,
-) -> tuple[_CutSets, Counter[str], Counter[str]]:
+) -> tuple[CutSets, Counter[str], Counter[str]]:
     """Collect cuts for pairs; unsplittable pairs go to alternations."""
     segmented: Counter[str] = Counter()
     linguistic: Counter[str] = Counter()
-    cut_sets = _CutSets(
+    cut_sets = CutSets(
         all_words=set(),
         direct_prefix=defaultdict(set),
         direct_suffix=defaultdict(set),
@@ -243,12 +246,12 @@ def _collect_cuts(
         base_sources=defaultdict(int),
     )
     sources = (
-        _affixed_pairs(
+        affixed_pairs(
             opts.word_relations_dir / DERIVATIONS_FILENAME,
             "derivation",
             "sources",
         ),
-        _affixed_pairs(
+        affixed_pairs(
             opts.word_relations_dir / AMBIGUOUS_FILENAME,
             "ambiguous",
             "derivation_sources",
@@ -279,7 +282,7 @@ def _collect_cuts(
                 )
                 continue
             segmented[pair.relation] += 1
-            _record_cuts(pair, split, cut_sets)
+            record_cuts(pair, split, cut_sets)
     return cut_sets, segmented, linguistic
 
 
@@ -314,14 +317,14 @@ def segment_derivations(
             DEFERRED_COLUMNS,
             public_sources=public_sources,
         )
-        cut_sets, segmented, linguistic = _collect_cuts(opts, alternations)
+        cut_sets, segmented, linguistic = collect_cuts(opts, alternations)
         morph_counts: dict[str, Counter[str]] = {
             name: Counter() for name in MORPH_LISTS
         }
         morph_sources: dict[str, dict[str, int]] = {
             name: {} for name in MORPH_LISTS
         }
-        sorted_out = _sort_words(
+        sorted_out = sort_words(
             cut_sets, tables, morph_counts, morph_sources, opts.sample_modulus
         )
 

@@ -12,20 +12,22 @@ from polmorfex.pipeline import (
     build_morph_inventory,
     run_pipeline,
 )
-from tests.test_base_lemmas_and_relations import _create_fixture_sources
+from tests.test_base_lemmas_and_relations import create_fixture_sources
 
 if TYPE_CHECKING:
     from pathlib import Path
 
 
-def _write_tsv(path: Path, header: str, rows: list[str]) -> None:
+def write_test_tsv(path: Path, header: str, rows: list[str]) -> None:
+    """Write a TSV with a tab-separated ``header``."""
     write_tsv(path, header.split("\t"), rows)
 
 
-def _read_by_key(
+def read_by_key(
     path: Path,
     key_cols: int = 1,
 ) -> dict[tuple[str, ...], dict[str, str]]:
+    """Read a table as rows keyed by its first ``key_cols`` columns."""
     lines = path.read_text(encoding="utf-8").splitlines()
     header = lines[0].split("\t")
     result: dict[tuple[str, ...], dict[str, str]] = {}
@@ -36,7 +38,8 @@ def _read_by_key(
     return result
 
 
-def _setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
+def setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
+    """Write the fixture stage outputs; return the options."""
     s1 = tmp_path / "01"
     s2 = tmp_path / "02"
     s3a = tmp_path / "03b"
@@ -44,7 +47,7 @@ def _setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
     s3c = tmp_path / "03d"
     out = tmp_path / "04"
 
-    _write_tsv(
+    write_test_tsv(
         s1 / "lemmas.tsv",
         "lemma\tin_morphynet\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
         "in_nkjp1m\tin_korba\tsource_count",
@@ -65,7 +68,7 @@ def _setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
             "szybko\t0\t0\t1\t1\t1\t0\t3",
         ],
     )
-    _write_tsv(
+    write_test_tsv(
         s2 / "inflections.tsv",
         "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
         "in_nkjp1m\tin_korba\tsource_count\tnkjp1m_freq\ttags",
@@ -83,7 +86,7 @@ def _setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
             "słownikami\tsłownik\t0\t1\t1\t1\t0\t3\t5\tsubst:pl:inst:m3",
         ],
     )
-    _write_tsv(
+    write_test_tsv(
         s2 / "proper_name_inflections.tsv",
         "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
         "in_nkjp1m\tin_korba\tsource_count\tnkjp1m_freq\ttags",
@@ -91,7 +94,7 @@ def _setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
             "warszawy\twarszawa\t0\t1\t1\t1\t0\t3\t19\tsubst:sg:gen:f",
         ],
     )
-    _write_tsv(
+    write_test_tsv(
         s2 / "identity_forms.tsv",
         "word\tin_metamorphosis\tin_sgjp\tin_polimorf\tin_nkjp1m\tin_korba\t"
         "source_count\tpos\tnkjp1m_freq\ttags",
@@ -111,7 +114,7 @@ def _setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
             "warszawa\t0\t1\t1\t1\t0\t3\tproper\t30\tsubst:sg:nom:f",
         ],
     )
-    _write_tsv(
+    write_test_tsv(
         s2 / "derivations.tsv",
         "word\tbase_lemma\tmorpheme\taffix_type\tsource_pos\t"
         "target_pos\tsources",
@@ -125,7 +128,7 @@ def _setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
             "słownik\tsłowo\tnik\tsuffix\tN\tN\tmorphynet",
         ],
     )
-    _write_tsv(
+    write_test_tsv(
         s2 / "ambiguous.tsv",
         "word\tbase_lemma\tmorpheme\taffix_type\tsource_pos\t"
         "target_pos\tinflection_sources\tderivation_sources",
@@ -133,7 +136,7 @@ def _setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
             "kociak\tkot\tak\tsuffix\tN\tN\tsgjp\tmorphynet",
         ],
     )
-    _write_tsv(
+    write_test_tsv(
         s3a / "prefix_segmentations.tsv",
         "word\tmorphs",
         [
@@ -141,7 +144,7 @@ def _setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
             "bezdomny\tbez+domny",
         ],
     )
-    _write_tsv(
+    write_test_tsv(
         s3a / "suffix_segmentations.tsv",
         "word\tmorphs",
         [
@@ -151,19 +154,19 @@ def _setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
             "słownik\tsłow+nik",
         ],
     )
-    _write_tsv(
+    write_test_tsv(
         s3a / "prefix_suffix_segmentations.tsv",
         "word\tmorphs",
         [
             "bezczynność\tbez+czynn+ość",
         ],
     )
-    _write_tsv(
+    write_test_tsv(
         s3a / "no_cut.tsv",
         "word",
         ["abdruk"],
     )
-    _write_tsv(
+    write_test_tsv(
         s3b / "compounds_o.tsv",
         "word\tbefore\tchain\tafter\tstems",
         [
@@ -171,7 +174,7 @@ def _setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
             "autostop\t\taut+o+stop\t\t2",
         ],
     )
-    _write_tsv(
+    write_test_tsv(
         s3c / "inflection_segmentations.tsv",
         "word\tbase_lemma\tprefix\tstem\tseparator\tending\tclitics\tmorphs",
         [
@@ -191,7 +194,7 @@ def _setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
             "słownikami\tsłownik\t\tsłownik\t\tami\t\tsłownik+ami",
         ],
     )
-    _write_tsv(
+    write_test_tsv(
         s3c / "proper_inflection_segmentations.tsv",
         "word\tbase_lemma\tprefix\tstem\tseparator\tending\tclitics\tmorphs",
         [
@@ -199,7 +202,7 @@ def _setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
             "warszawy\twarszawa\t\twarszaw\t\ty\t\twarszaw+y",
         ],
     )
-    _write_tsv(
+    write_test_tsv(
         s3c / "adverb_segmentations.tsv",
         "word\tbase_adj\tprefix\tstem\tsuffix\tmorphs\tpropagated_morphs",
         [
@@ -210,7 +213,7 @@ def _setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
             "szybko\tszybki\t\tszybk\to\tszybk+o\tszybk+o",
         ],
     )
-    _write_tsv(
+    write_test_tsv(
         s3c / "uninflected_words.tsv",
         "word\tpos",
         ["aczkolwiek\t-"],
@@ -231,9 +234,9 @@ def test_morph_inventory_word_decompositions_and_invariants(
     tmp_path: Path,
 ) -> None:
     """Verify typed word decompositions, origins, and invariants."""
-    opts = _setup_fixture_stages(tmp_path)
+    opts = setup_fixture_stages(tmp_path)
     result = build_morph_inventory(opts)
-    words = _read_by_key(result.word_morphs_path, key_cols=2)
+    words = read_by_key(result.word_morphs_path, key_cols=2)
 
     for (word, _lemma), row in words.items():
         morphs = row["morphs"].split("+")
@@ -334,17 +337,17 @@ def test_morph_inventory_word_decompositions_and_invariants(
 
 def test_morph_inventory_tables(tmp_path: Path) -> None:
     """Verify per-morph metadata tables, roles, and SUMMARY.yaml."""
-    opts = _setup_fixture_stages(tmp_path)
+    opts = setup_fixture_stages(tmp_path)
     result = build_morph_inventory(opts)
 
-    words = _read_by_key(result.word_morphs_path, key_cols=2)
-    prefixes = _read_by_key(result.prefixes_path)
-    suffixes = _read_by_key(result.suffixes_path)
-    interfixes = _read_by_key(result.interfixes_path)
-    separators = _read_by_key(result.separators_path)
-    endings = _read_by_key(result.endings_path)
-    stems = _read_by_key(result.stems_path)
-    roles = _read_by_key(result.morph_roles_path)
+    words = read_by_key(result.word_morphs_path, key_cols=2)
+    prefixes = read_by_key(result.prefixes_path)
+    suffixes = read_by_key(result.suffixes_path)
+    interfixes = read_by_key(result.interfixes_path)
+    separators = read_by_key(result.separators_path)
+    endings = read_by_key(result.endings_path)
+    stems = read_by_key(result.stems_path)
+    roles = read_by_key(result.morph_roles_path)
 
     assert prefixes[("bez",)]["kind"] == "derivational"
     assert prefixes[("bez",)]["deriv_source_pos"] == "J:2,N:1"
@@ -393,13 +396,13 @@ def test_morph_inventory_clitics_proper_names_and_nkjp_freq(
     tmp_path: Path,
 ) -> None:
     """Verify clitics, proper names, tags, and NKJP1M frequencies."""
-    opts = _setup_fixture_stages(tmp_path)
+    opts = setup_fixture_stages(tmp_path)
     result = build_morph_inventory(opts)
 
-    words = _read_by_key(result.word_morphs_path, key_cols=2)
-    separators = _read_by_key(result.separators_path)
-    clitics = _read_by_key(result.clitics_path)
-    endings = _read_by_key(result.endings_path)
+    words = read_by_key(result.word_morphs_path, key_cols=2)
+    separators = read_by_key(result.separators_path)
+    clitics = read_by_key(result.clitics_path)
+    endings = read_by_key(result.endings_path)
 
     assert words[("abs-em", "abs")]["nkjp1m_freq"] == "3"
     assert words[("abs-em", "abs")]["tags"] == "subst:sg:inst:m3"
@@ -430,7 +433,7 @@ def test_morph_inventory_clitics_proper_names_and_nkjp_freq(
 
 def test_run_pipeline_executes_all_steps_end_to_end(tmp_path: Path) -> None:
     """``run_pipeline`` creates all stage summaries cleanly."""
-    sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
+    sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
     stages_dir = tmp_path / "stages"
 
     result = run_pipeline(
@@ -465,7 +468,7 @@ def test_run_pipeline_executes_all_steps_end_to_end(tmp_path: Path) -> None:
 
 def test_pipeline_selected_sources_and_resume(tmp_path: Path) -> None:
     """Export selected sources and resume the full stage range."""
-    sources, downloads = _create_fixture_sources(tmp_path / "data")
+    sources, downloads = create_fixture_sources(tmp_path / "data")
     stages = tmp_path / "stages"
     selected = frozenset({"morphynet"})
     result = run_pipeline(

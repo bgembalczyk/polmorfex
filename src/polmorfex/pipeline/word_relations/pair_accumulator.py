@@ -7,7 +7,7 @@ from polmorfex.core.morphology import Pair, is_word
 
 
 @dataclass(slots=True)
-class _PairAccumulator:
+class PairAccumulator:
     """Per-worker accumulator of kept and rejected word-lemma pairs."""
 
     count_freq: bool = False
@@ -24,6 +24,7 @@ class _PairAccumulator:
         *,
         lemma_allowed: bool,
     ) -> None:
+        """Record one form with its lemmas, meta and tag."""
         token = raw_form.strip()
         if not token or not is_word(token):
             return

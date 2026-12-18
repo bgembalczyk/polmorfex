@@ -20,8 +20,19 @@ from polmorfex.pipeline.words.constants import (
 )
 from polmorfex.pipeline.words.functions import (
     bucket_of,
+    casing,
+    clean,
     clean_word,
     collect_words,
+    counts_with_prefix,
+    dump,
+    merge_bucket,
+    read_part_rows,
+    record,
+    render,
+    spill,
+    word_of,
+    write_table,
 )
 from polmorfex.pipeline.words.options import (
     WordsOptions,
@@ -52,6 +63,17 @@ __all__ = [
     "WordsOptions",
     "WordsResult",
     "bucket_of",
+    "casing",
+    "clean",
     "clean_word",
     "collect_words",
+    "counts_with_prefix",
+    "dump",
+    "merge_bucket",
+    "read_part_rows",
+    "record",
+    "render",
+    "spill",
+    "word_of",
+    "write_table",
 ]

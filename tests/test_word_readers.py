@@ -19,7 +19,7 @@ from polmorfex.pipeline.source_words import (
     export_source_words,
 )
 from polmorfex.readers import Entry, PolishWfnReader, get_reader
-from tests.test_base_lemmas_and_relations import _write_manifest
+from tests.test_base_lemmas_and_relations import write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -27,7 +27,8 @@ if TYPE_CHECKING:
     from polmorfex.readers.base import Reader
 
 
-def _assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:
+def assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:
+    """Check that the staged reader gives the same entries."""
     expected = list(reader.read())
     sources = tmp_path / "staged_sources"
     directory = sources / "lexical" / reader.source_id
@@ -38,7 +39,7 @@ def _assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:
     password = tmp_path / "password.txt"
     if password.exists():
         shutil.copyfile(password, directory / password.name)
-    _write_manifest(directory, files, "git")
+    write_manifest(directory, files, "git")
     raw = tmp_path / "raw"
     native = tmp_path / "native"
     export_raw_sources(
@@ -57,18 +58,19 @@ def _assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:
     return expected
 
 
-def _read(source_id: str, tmp_path: Path, *contents: str) -> list[Entry]:
+def read(source_id: str, tmp_path: Path, *contents: str) -> list[Entry]:
+    """Read the entries of ``source_id`` from the given ``contents``."""
     reader_cls = get_reader(source_id)
     paths = []
     for name, content in zip(reader_cls.files, contents, strict=True):
         paths.append(tmp_path / name)
         paths[-1].write_text(content, encoding="utf-8")
-    return _assert_staged(reader_cls(tuple(paths)), tmp_path)
+    return assert_staged(reader_cls(tuple(paths)), tmp_path)
 
 
 def test_vulgarisms_are_marked(tmp_path: Path) -> None:
     """Every line of the list is a vulgar form."""
-    entries = _read("ban_pl_vulgarisms", tmp_path, "chuj\nchuja\n")
+    entries = read("ban_pl_vulgarisms", tmp_path, "chuj\nchuja\n")
     assert entries == [
         Entry("chuj", qualifiers="wulg."),
         Entry("chuja", qualifiers="wulg."),
@@ -88,7 +90,7 @@ def test_ccpl_counts_a_shared_document_once(tmp_path: Path) -> None:
         with zipfile.ZipFile(path, "w") as archive:
             archive.writestr(f"{path.stem}/1.ann.xml", xml)
             archive.writestr(f"__MACOSX/{path.stem}/._1.ann.xml", "junk")
-    assert _assert_staged(reader(paths), tmp_path) == [
+    assert assert_staged(reader(paths), tmp_path) == [
         Entry("leci", "lecie\u0107", "fin", token=True)
     ]
 
@@ -104,7 +106,7 @@ def test_ccpl_empty_new_document_suppresses_old_copy(tmp_path: Path) -> None:
             "old/1.ann.xml",
             "<chunkList><tok><orth>kot</orth></tok></chunkList>",
         )
-    assert _assert_staged(reader(paths), tmp_path) == []
+    assert assert_staged(reader(paths), tmp_path) == []
 
 
 def test_ccpl_keeps_the_words_of_a_broken_document(tmp_path: Path) -> None:
@@ -113,7 +115,7 @@ def test_ccpl_keeps_the_words_of_a_broken_document(tmp_path: Path) -> None:
     path = tmp_path / "a.zip"
     with zipfile.ZipFile(path, "w") as archive:
         archive.writestr("a/1.ann.xml", "<tok><orth>jest</orth><base>M/base>")
-    assert _assert_staged(reader((path,)), tmp_path) == [
+    assert assert_staged(reader((path,)), tmp_path) == [
         Entry("jest", token=True)
     ]
 
@@ -140,7 +142,7 @@ def test_kaikki_skips_what_is_not_a_word(tmp_path: Path) -> None:
     with gzip.open(path, "wt", encoding="utf-8") as handle:
         handle.writelines(f"{json.dumps(entry)}\n" for entry in entries)
     reader = get_reader("kaikki_plwiktionary")
-    assert _assert_staged(reader((path,)), tmp_path) == [
+    assert assert_staged(reader((path,)), tmp_path) == [
         Entry(
             "kot",
             "kot",
@@ -181,7 +183,7 @@ def test_english_kaikki_keeps_derivatives_apart(tmp_path: Path) -> None:
     with gzip.open(path, "wt", encoding="utf-8") as handle:
         handle.write(f"{json.dumps(entry)}\n")
     reader = get_reader("kaikki_enwiktionary")
-    assert _assert_staged(reader((path,)), tmp_path) == [
+    assert assert_staged(reader((path,)), tmp_path) == [
         Entry(
             "słownik",
             "słownik",
@@ -211,7 +213,7 @@ def test_english_kaikki_links_derivatives_and_variants(
     with gzip.open(path, "wt", encoding="utf-8") as handle:
         handle.write(f"{json.dumps(entry)}\n")
     reader = get_reader("kaikki_enwiktionary")
-    assert _assert_staged(reader((path,)), tmp_path) == [
+    assert assert_staged(reader((path,)), tmp_path) == [
         Entry(
             "kot",
             "kot",
@@ -234,7 +236,7 @@ def test_wfn_links_a_word_to_its_parent(tmp_path: Path) -> None:
             "polish-wfn-0.5/polish-wfn.tsv",
             "1\tsłowo\tsłowo\t\t\n2\tsłownik\tsłownik\t\t1\n",
         )
-    assert _assert_staged(PolishWfnReader((path,)), tmp_path) == [
+    assert assert_staged(PolishWfnReader((path,)), tmp_path) == [
         Entry("słowo"),
         Entry("słownik", links=(("słownik", "słowo", "derivation"),)),
     ]
@@ -242,7 +244,7 @@ def test_wfn_links_a_word_to_its_parent(tmp_path: Path) -> None:
 
 def test_loan_variants_are_words_of_their_own(tmp_path: Path) -> None:
     """Phrases, models and token counts are not words."""
-    entries = _read(
+    entries = read(
         "zabawa_english_loans",
         tmp_path,
         "loan\tenglish_model\ttokens\n"
@@ -257,7 +259,7 @@ def test_loan_variants_are_words_of_their_own(tmp_path: Path) -> None:
 
 def test_it_borrowings_skip_the_english_terms(tmp_path: Path) -> None:
     """Only polonized spellings are marked as borrowed."""
-    entries = _read(
+    entries = read(
         "it_english_borrowings",
         tmp_path,
         "english\tpolonized\tpolish_equivalent\n"
@@ -282,7 +284,7 @@ def test_it_borrowings_skip_the_english_terms(tmp_path: Path) -> None:
 
 def test_affix_examples_are_words_and_affixes_are_not(tmp_path: Path) -> None:
     """The listed affix only annotates its example words."""
-    entries = _read(
+    entries = read(
         "wiktionary_prefixes",
         tmp_path,
         "prefix\texamples\na\taspo\u0142eczny,atypowy\naktyno\t-\n",
@@ -295,7 +297,7 @@ def test_affix_examples_are_words_and_affixes_are_not(tmp_path: Path) -> None:
 
 def test_suffix_examples_name_their_suffix(tmp_path: Path) -> None:
     """Rows without examples give nothing."""
-    entries = _read(
+    entries = read(
         "wiktionary_suffixes",
         tmp_path,
         "suffix\tkind\texamples\nka\tsuffix\tkotka\nach\tsuffix_form\t-\n",
@@ -305,7 +307,7 @@ def test_suffix_examples_name_their_suffix(tmp_path: Path) -> None:
 
 def test_slang_headwords_split_into_spellings(tmp_path: Path) -> None:
     """Definitions, suffixes and phrases are not words."""
-    entries = _read(
+    entries = read(
         "ojikm_slownik",
         tmp_path,
         '{\n "headword": "bejtowa\\u0107/ bejt",\n "definition": "x y"\n}\n'
@@ -320,7 +322,7 @@ def test_slang_headwords_split_into_spellings(tmp_path: Path) -> None:
 
 def test_slangu_reads_headwords_only(tmp_path: Path) -> None:
     """Tags and meaning labels are metadata."""
-    entries = _read(
+    entries = read(
         "slangu_pl",
         tmp_path,
         '{"headword": "Baka", "tags": ["Japonia"], "meaning_labels": ["X"]}',
@@ -330,7 +332,7 @@ def test_slangu_reads_headwords_only(tmp_path: Path) -> None:
 
 def test_uw_takes_the_origin_from_tags(tmp_path: Path) -> None:
     """Phrases are left out."""
-    entries = _read(
+    entries = read(
         "obserwatorium_uw",
         tmp_path,
         '{"headword": "preper", "tags": [{"label": "Pochodzenie angielskie"}'
@@ -344,7 +346,7 @@ def test_uw_takes_the_origin_from_tags(tmp_path: Path) -> None:
 
 def test_uw_links_cross_references_and_variants(tmp_path: Path) -> None:
     """Fields of the entry and of its senses name other words."""
-    entries = _read(
+    entries = read(
         "obserwatorium_uw",
         tmp_path,
         '{"headword": "netoholizm", "tags": [], "fields": [{"label":'
@@ -370,7 +372,7 @@ def test_running_text_drops_links_mentions_and_censored_words(
     tmp_path: Path,
 ) -> None:
     """Emoji and punctuation go too."""
-    entries = _read(
+    entries = read(
         "ojikm_korpus",
         tmp_path,
         '{"context": "@ns_bike Ale klei! 😉http://a.fun'
@@ -384,7 +386,7 @@ def test_running_text_drops_links_mentions_and_censored_words(
 
 def test_dog_names_carry_their_suffix(tmp_path: Path) -> None:
     """The breed named in the gloss is not a word of the list."""
-    entries = _read(
+    entries = read(
         "klauze_dog_names",
         tmp_path,
         "derivative\tgloss\ttype\taffix\nchowek\tchow-chow\tx\t-ek\n"
@@ -404,7 +406,7 @@ def test_dog_names_carry_their_suffix(tmp_path: Path) -> None:
 
 def test_wordpress_page_is_read_without_markup(tmp_path: Path) -> None:
     """Inline tags keep a word whole."""
-    entries = _read(
+    entries = read(
         "psychatog_mtg_slang",
         tmp_path,
         '{"content": {"rendered":'
@@ -417,7 +419,7 @@ def test_mtg_thesis_skips_front_matter_etymons_and_pronunciation(
     tmp_path: Path,
 ) -> None:
     """Only the dictionary itself is text."""
-    entries = _read(
+    entries = read(
         "mtg_sociolect_wojcik",
         tmp_path,
         "Praca licencjacka\n"
@@ -435,7 +437,7 @@ def test_ban_pl_reads_the_text_column(tmp_path: Path) -> None:
     (tmp_path / "password.txt").write_text("x\n", encoding="utf-8")
     reader = get_reader("ban_pl")
     assert [
-        entry.form for entry in _assert_staged(reader((path,)), tmp_path)
+        entry.form for entry in assert_staged(reader((path,)), tmp_path)
     ] == [
         "dwa",
         "s\u0142owa",
@@ -444,7 +446,7 @@ def test_ban_pl_reads_the_text_column(tmp_path: Path) -> None:
 
 def test_8tags_reads_every_split(tmp_path: Path) -> None:
     """Only the sentences are text."""
-    entries = _read(
+    entries = read(
         "8tags",
         tmp_path,
         '{"sentence": "raz", "label": "x"}',
@@ -460,7 +462,7 @@ def test_youth_slang_reads_headwords_and_text(tmp_path: Path) -> None:
     row = {"słowo slangowe": "sus/ SUS", "tekst": "To sus", "źródło": "x"}
     pq.write_table(pa.Table.from_pylist([row]), path)
     reader = get_reader("polish_youth_slang_classification")
-    assert _assert_staged(reader((path,)), tmp_path) == [
+    assert assert_staged(reader((path,)), tmp_path) == [
         Entry("sus", "sus", qualifiers="slang"),
         Entry("SUS", "SUS", qualifiers="slang"),
         Entry("To", token=True),
@@ -523,7 +525,7 @@ def test_plwordnet_reads_lemmas_qualifiers_and_relations(
     with gzip.open(path, "wt", encoding="utf-8") as handle:
         handle.write(xml)
     reader = get_reader("plwordnet")
-    entries = _assert_staged(reader((path,)), tmp_path)
+    entries = assert_staged(reader((path,)), tmp_path)
     words = [entry for entry in entries if entry.form]
     links = [link for entry in entries for link in entry.links]
     assert words == [

@@ -9,7 +9,7 @@ from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
     export_source_words,
 )
-from tests.test_base_lemmas_and_relations import _write_manifest
+from tests.test_base_lemmas_and_relations import write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 def test_source_words_preserve_raw_token_and_metadata(tmp_path: Path) -> None:
     """Preserve unnormalized token spans from Stage 00a records."""
     sources = tmp_path / "sources"
-    _write_manifest(sources / "texts" / "8tags", ["train.jsonl"], "git")
+    write_manifest(sources / "texts" / "8tags", ["train.jsonl"], "git")
     raw = tmp_path / "raw"
     path = raw / "8tags" / "train.jsonl" / "records.tsv"
     path.parent.mkdir(parents=True)

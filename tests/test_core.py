@@ -34,8 +34,8 @@ from polmorfex.readers import SourceInput, parse_nkjp, parse_tab
 if TYPE_CHECKING:
     from pathlib import Path
 
-_EXPECTED_LCP = 3
-_EXPECTED_SAMPLE_ROWS = 1
+EXPECTED_LCP = 3
+EXPECTED_SAMPLE_ROWS = 1
 
 
 def test_plain_jsonl_keeps_unicode_line_separator(tmp_path: Path) -> None:
@@ -112,7 +112,7 @@ def test_source_flags_formatting_and_parsing() -> None:
 
 def test_morphology_and_io_helpers(tmp_path: Path) -> None:
     """Verify cut-offset, morph-joining, and sampled TSV helpers."""
-    assert lcp_len("kotek", "kotka") == _EXPECTED_LCP
+    assert lcp_len("kotek", "kotka") == EXPECTED_LCP
     assert cut_positions("nie+kot+a") == {3, 6}
     assert join_morphs(("nie", "", "kot", "a")) == "nie+kot+a"
 
@@ -136,7 +136,7 @@ def test_morphology_and_io_helpers(tmp_path: Path) -> None:
     assert sample_info == {
         "path": "sample_items.tsv",
         "storage": "git",
-        "rows": _EXPECTED_SAMPLE_ROWS,
+        "rows": EXPECTED_SAMPLE_ROWS,
         "sha256": sample_info["sha256"],
         "bytes": (out / "sample_items.tsv").stat().st_size,
         "columns": ["word", "morphs", "sources"],
@@ -156,7 +156,7 @@ def test_morphology_and_io_helpers(tmp_path: Path) -> None:
         [("kot", SourceFlag.SGJP)],
         TsvSampling(SourceFlag.SGJP),
     )
-    assert plain["rows"] == _EXPECTED_SAMPLE_ROWS
+    assert plain["rows"] == EXPECTED_SAMPLE_ROWS
 
 
 @pytest.mark.parametrize(("rows", "expected"), [(1000, 1000), (1001, 0)])

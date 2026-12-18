@@ -42,6 +42,9 @@ For each ``base_lemma`` paradigm in ``inflections.tsv``:
   go to ``linguistic/alternations.tsv``.
 """
 
+from polmorfex.pipeline.inflectional_segmentation.build_counters import (
+    BuildCounters,
+)
 from polmorfex.pipeline.inflectional_segmentation.constants import (
     ADV_COLUMNS,
     ALT_COLUMNS,
@@ -65,10 +68,41 @@ from polmorfex.pipeline.inflectional_segmentation.constants import (
     URL_COLUMNS,
 )
 from polmorfex.pipeline.inflectional_segmentation.functions import (
+    base_stem,
+    build_adj_stem_map,
+    collect_verb_buckets,
+    description,
+    discover_clitics,
+    discover_paradigm_prefixes,
+    find_suffix_step,
+    group_paradigms,
+    is_url_token,
+    is_verb_infinitive_paradigm,
+    load_active_deriv_words,
+    load_base_cuts,
+    load_identity_pos,
+    load_tagged_pairs,
+    match_clitic,
+    match_deadjectival_adverb,
+    open_tables,
+    peel_clitics,
+    process_pair,
+    process_uninflected_identities,
+    record_clean_counters,
+    render_propagated,
     segment_inflections,
+    split_inflection,
+    split_separated_inflection,
+    write_propagated,
 )
 from polmorfex.pipeline.inflectional_segmentation.options import (
     InflectionalSegmentationOptions,
+)
+from polmorfex.pipeline.inflectional_segmentation.output_tables import (
+    OutputTables,
+)
+from polmorfex.pipeline.inflectional_segmentation.processing_context import (
+    ProcessingContext,
 )
 from polmorfex.pipeline.inflectional_segmentation.result import (
     InflectionalSegmentationResult,
@@ -99,9 +133,37 @@ __all__ = [
     "PROP_COLUMNS",
     "UNINFLECTED_COLUMNS",
     "URL_COLUMNS",
+    "BuildCounters",
     "InflectionalSegmentationOptions",
     "InflectionalSegmentationResult",
+    "OutputTables",
+    "ProcessingContext",
     "SlotKey",
     "VerbBuckets",
+    "base_stem",
+    "build_adj_stem_map",
+    "collect_verb_buckets",
+    "description",
+    "discover_clitics",
+    "discover_paradigm_prefixes",
+    "find_suffix_step",
+    "group_paradigms",
+    "is_url_token",
+    "is_verb_infinitive_paradigm",
+    "load_active_deriv_words",
+    "load_base_cuts",
+    "load_identity_pos",
+    "load_tagged_pairs",
+    "match_clitic",
+    "match_deadjectival_adverb",
+    "open_tables",
+    "peel_clitics",
+    "process_pair",
+    "process_uninflected_identities",
+    "record_clean_counters",
+    "render_propagated",
     "segment_inflections",
+    "split_inflection",
+    "split_separated_inflection",
+    "write_propagated",
 ]

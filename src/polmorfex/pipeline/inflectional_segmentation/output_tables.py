@@ -10,7 +10,9 @@ if TYPE_CHECKING:
 
 
 @dataclass(slots=True)
-class _OutputTables:
+class OutputTables:
+    """The output tables the stage writes."""
+
     segmentations: SampledTsvWriter
     proper_segmentations: SampledTsvWriter
     propagated: SampledTsvWriter

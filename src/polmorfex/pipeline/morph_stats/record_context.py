@@ -9,7 +9,9 @@ if TYPE_CHECKING:
 
 
 @dataclass(frozen=True, slots=True)
-class _RecordContext:
+class RecordContext:
+    """Flags and example of the word record being counted."""
+
     rec: WordRecord
     example: ExampleKey
     in_nkjp: bool

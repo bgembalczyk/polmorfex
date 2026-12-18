@@ -30,7 +30,8 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
-def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
+def create_fixture_sources(root: Path) -> tuple[Path, Path]:
+    """Create the fixture sources and downloads directories."""
     sources_dir = root / "sources"
     downloads_dir = root / "downloads"
 
@@ -211,12 +212,13 @@ def _create_fixture_sources(root: Path) -> tuple[Path, Path]:
         ("korba", ["korba_xml.zip"], "external"),
     ):
         directory = sources_dir / "lexical" / source_id
-        _write_manifest(directory, names, storage)
+        write_manifest(directory, names, storage)
 
     return sources_dir, downloads_dir
 
 
-def _write_manifest(directory: Path, names: list[str], storage: str) -> None:
+def write_manifest(directory: Path, names: list[str], storage: str) -> None:
+    """Write a ``SOURCE.yaml`` that declares ``names``."""
     directory.mkdir(parents=True, exist_ok=True)
     files = [
         {
@@ -246,7 +248,7 @@ def test_stage03a_collects_only_base_lemmas_of_the_word_list(
     tmp_path: Path,
 ) -> None:
     """Stage 01 collects only base lemmas and matches across workers."""
-    sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
+    sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
     results = []
     for name, workers in (("seq", 1), ("par", 4)):
         words = collect_words(
@@ -367,14 +369,16 @@ def test_canary_sample_is_case_and_context_invariant() -> None:
     )
 
 
-def _read_single_table(path: Path) -> dict[str, list[str]]:
+def read_single_table(path: Path) -> dict[str, list[str]]:
+    """Read a table keyed by its first column."""
     lines = path.read_text(encoding="utf-8").splitlines()
     return {
         cols[0]: cols[1:] for cols in (line.split("\t") for line in lines[1:])
     }
 
 
-def _read_pair_table(path: Path) -> dict[tuple[str, str], list[str]]:
+def read_pair_table(path: Path) -> dict[tuple[str, str], list[str]]:
+    """Read a table keyed by its first two columns."""
     lines = path.read_text(encoding="utf-8").splitlines()
     return {
         (cols[0], cols[1]): cols[2:]
@@ -382,12 +386,13 @@ def _read_pair_table(path: Path) -> dict[tuple[str, str], list[str]]:
     }
 
 
-def _assert_deferred_rows(
+def assert_deferred_rows(
     morph_rows: dict[tuple[str, str], list[str]],
     pos_rows: dict[tuple[str, str], list[str]],
     deriv_rows: dict[tuple[str, str], list[str]],
     ambig_rows: dict[tuple[str, str], list[str]],
 ) -> None:
+    """Assert the rows of the deferred and ambiguous tables."""
     assert ("dołeczek", "dołek") not in deriv_rows
     assert ("bednarski", "bednarz") not in deriv_rows
     assert ambig_rows[("bicie", "bić")] == [
@@ -426,10 +431,11 @@ def _assert_deferred_rows(
     ]
 
 
-def _assert_stage02_summary(
+def assert_stage02_summary(
     summary_path: Path,
     counts: dict[str, int],
 ) -> None:
+    """Assert the counts in the Stage 02 summary."""
     summary = yaml.safe_load(summary_path.read_text(encoding="utf-8"))
     assert summary["stage"] == "02_word_relations"
     assert summary["upstream_stage"]["stage"] == "01_words"
@@ -463,7 +469,7 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     tmp_path: Path,
 ) -> None:
     """Stage 02 splits pairs into disjoint relation tables."""
-    sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
+    sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
     stage01_dir = tmp_path / "stage01"
     collect_words(
         WordsOptions(
@@ -520,14 +526,14 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
         == res_par.linguistic_multi_lemma.sha256
     )
 
-    infl_rows = _read_pair_table(res_seq.inflections.path)
-    ident_rows = _read_single_table(res_seq.identity_forms.path)
-    proper_rows = _read_pair_table(res_seq.deferred_proper_names.path)
-    multi_rows = _read_pair_table(res_seq.linguistic_multi_lemma.path)
-    deriv_rows = _read_pair_table(res_seq.derivations.path)
-    ambig_rows = _read_pair_table(res_seq.ambiguous.path)
-    morph_rows = _read_pair_table(res_seq.linguistic_morphemes.path)
-    pos_rows = _read_pair_table(res_seq.linguistic_pos.path)
+    infl_rows = read_pair_table(res_seq.inflections.path)
+    ident_rows = read_single_table(res_seq.identity_forms.path)
+    proper_rows = read_pair_table(res_seq.deferred_proper_names.path)
+    multi_rows = read_pair_table(res_seq.linguistic_multi_lemma.path)
+    deriv_rows = read_pair_table(res_seq.derivations.path)
+    ambig_rows = read_pair_table(res_seq.ambiguous.path)
+    morph_rows = read_pair_table(res_seq.linguistic_morphemes.path)
+    pos_rows = read_pair_table(res_seq.linguistic_pos.path)
 
     # Tables are disjoint; inflections are 1-to-1 and word != lemma.
     assert set(infl_rows).isdisjoint(deriv_rows)
@@ -558,7 +564,7 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
         "0",
         "subst:sg:gen:m3",
     ]
-    archaic_rows = _read_pair_table(res_seq.deferred_archaic.path)
+    archaic_rows = read_pair_table(res_seq.deferred_archaic.path)
     assert set(archaic_rows) == {("bydź", "być"), ("azali", "azali")}
     assert ("bydź", "być") not in infl_rows
     assert "azali" not in ident_rows
@@ -609,7 +615,7 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     ]
 
     # Conflicting-morpheme and conflicting-POS pairs go to linguistic/.
-    _assert_deferred_rows(morph_rows, pos_rows, deriv_rows, ambig_rows)
+    assert_deferred_rows(morph_rows, pos_rows, deriv_rows, ambig_rows)
     assert res_seq.linguistic_morphemes.rows == len(morph_rows)
     assert res_seq.linguistic_pos.rows == len(pos_rows)
 
@@ -621,7 +627,7 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     assert res_seq.removed_by_rule["contains_non_latin_letter"] == 1
     assert res_seq.removed_by_rule["lemma_not_in_stage01"] >= 1
 
-    _assert_stage02_summary(
+    assert_stage02_summary(
         res_seq.summary_path,
         {
             "infl": len(infl_rows),
@@ -647,7 +653,7 @@ def test_interrupted_build_leaves_no_stale_summary(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """A failed rerun must not keep the previous SUMMARY.yaml."""
-    sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
+    sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
 
     def run_both() -> None:
         collect_words(
@@ -674,7 +680,7 @@ def test_interrupted_build_leaves_no_stale_summary(
     run_both()
     with monkeypatch.context() as patch:
         patch.setattr(
-            "polmorfex.pipeline.relation_tables.functions._write_ambiguous_table",
+            "polmorfex.pipeline.relation_tables.functions.write_ambiguous_table",
             interrupt,
         )
         with pytest.raises(KeyboardInterrupt):
@@ -682,7 +688,7 @@ def test_interrupted_build_leaves_no_stale_summary(
     assert not (tmp_path / "s2" / "SUMMARY.yaml").exists()
 
     monkeypatch.setattr(
-        "polmorfex.pipeline.words.functions._write_table", interrupt
+        "polmorfex.pipeline.words.functions.write_table", interrupt
     )
     with pytest.raises(KeyboardInterrupt):
         run_both()

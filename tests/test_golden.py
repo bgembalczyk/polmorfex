@@ -32,12 +32,13 @@ from polmorfex.pipeline.source_words import (
 )
 from polmorfex.pipeline.words import WordsOptions, collect_words
 from polmorfex.readers import base as reader_base
-from tests.test_base_lemmas_and_relations import _create_fixture_sources
+from tests.test_base_lemmas_and_relations import create_fixture_sources
 
-_GOLDEN = Path(__file__).with_name("golden.json")
+GOLDEN = Path(__file__).with_name("golden.json")
 
 
-def _digest(path: Path) -> str:
+def digest(path: Path) -> str:
+    """Return the SHA-256 of ``path``, ignoring absolute paths."""
     data = path.read_bytes()
     if path.name == "SUMMARY.yaml":
         summary = yaml.safe_load(data)
@@ -47,7 +48,8 @@ def _digest(path: Path) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def _set_compression(downloads_dir: Path, *, compressed: bool) -> None:
+def set_compression(downloads_dir: Path, *, compressed: bool) -> None:
+    """Compress or decompress the downloads in place."""
     for path in sorted(downloads_dir.rglob("*")):
         if not path.is_file() or path.suffix == ".zip":
             continue
@@ -76,9 +78,9 @@ def test_stage_outputs_match_golden_hashes(
     """Outputs do not depend on workers, chunking or compression."""
     # Force several byte ranges even for tiny fixtures.
     monkeypatch.setattr(reader_base, "MIN_PARALLEL_BYTES", 0)
-    sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
+    sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
     if compressed is not None:
-        _set_compression(downloads_dir, compressed=compressed)
+        set_compression(downloads_dir, compressed=compressed)
     out = tmp_path / "out"
     parsed = tmp_path / "parsed"
     raw = tmp_path / "raw"
@@ -206,9 +208,9 @@ def test_stage_outputs_match_golden_hashes(
     )
 
     actual = {
-        path.relative_to(out).as_posix(): _digest(path)
+        path.relative_to(out).as_posix(): digest(path)
         for path in sorted(out.rglob("*"))
         if path.is_file()
     }
 
-    assert actual == json.loads(_GOLDEN.read_text(encoding="utf-8"))
+    assert actual == json.loads(GOLDEN.read_text(encoding="utf-8"))

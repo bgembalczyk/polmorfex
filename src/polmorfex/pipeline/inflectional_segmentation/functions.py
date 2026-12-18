@@ -60,14 +60,8 @@ if TYPE_CHECKING:
         SlotKey,
         VerbBuckets,
     )
-from polmorfex.pipeline.inflectional_segmentation._build_counters import (
-    _BuildCounters,
-)
-from polmorfex.pipeline.inflectional_segmentation._output_tables import (
-    _OutputTables,
-)
-from polmorfex.pipeline.inflectional_segmentation._processing_context import (
-    _ProcessingContext,
+from polmorfex.pipeline.inflectional_segmentation.build_counters import (
+    BuildCounters,
 )
 from polmorfex.pipeline.inflectional_segmentation.constants import (
     ADV_COLUMNS,
@@ -85,12 +79,18 @@ from polmorfex.pipeline.inflectional_segmentation.constants import (
 from polmorfex.pipeline.inflectional_segmentation.options import (
     InflectionalSegmentationOptions,
 )
+from polmorfex.pipeline.inflectional_segmentation.output_tables import (
+    OutputTables,
+)
+from polmorfex.pipeline.inflectional_segmentation.processing_context import (
+    ProcessingContext,
+)
 from polmorfex.pipeline.inflectional_segmentation.result import (
     InflectionalSegmentationResult,
 )
 
 
-def _load_base_cuts(
+def load_base_cuts(
     derivations_seg_dir: Path,
     compounds_dir: Path,
 ) -> dict[str, set[int]]:
@@ -113,14 +113,16 @@ def _load_base_cuts(
     return dict(cuts_by_word)
 
 
-def _load_identity_pos(word_relations_dir: Path) -> dict[str, str]:
+def load_identity_pos(word_relations_dir: Path) -> dict[str, str]:
+    """Map the identity forms to their part of speech."""
     path = word_relations_dir / IDENTITY_FORMS_FILENAME
     if not path.is_file():
         return {}
     return read_key_value_map(path, "word", "pos")
 
 
-def _load_active_deriv_words(word_relations_dir: Path) -> set[str]:
+def load_active_deriv_words(word_relations_dir: Path) -> set[str]:
+    """Collect the words of the derivation relations."""
     words: set[str] = set()
     for filename in DERIV_RELATION_FILES:
         path = word_relations_dir / filename
@@ -132,9 +134,10 @@ def _load_active_deriv_words(word_relations_dir: Path) -> set[str]:
     return words
 
 
-def _load_tagged_pairs(
+def load_tagged_pairs(
     path: Path,
 ) -> tuple[list[tuple[str, str, int]], dict[tuple[str, str], str]]:
+    """Load inflection pairs with their sources and tags."""
     if not path.is_file():
         return [], {}
     header = read_tsv_header(path)
@@ -154,7 +157,7 @@ def _load_tagged_pairs(
     return pairs, tags_by_pair
 
 
-def _collect_verb_buckets(
+def collect_verb_buckets(
     tags_by_pair: dict[tuple[str, str], str],
 ) -> VerbBuckets:
     """Group ``praet`` and ``cond`` forms by person, number, gender."""
@@ -177,10 +180,11 @@ def _collect_verb_buckets(
     }
 
 
-def _find_suffix_step(
+def find_suffix_step(
     forms: set[str],
     base_forms: set[str],
 ) -> set[str]:
+    """Return the endings that turn a base form into another form."""
     found: set[str] = set()
     for word in forms:
         for length in range(1, MAX_CLITIC_LEN + 1):
@@ -190,7 +194,7 @@ def _find_suffix_step(
     return found
 
 
-def _discover_clitics(
+def discover_clitics(
     verb_buckets: VerbBuckets,
     min_lemmas: int,
 ) -> tuple[tuple[str, ...], tuple[str, ...]]:
@@ -205,11 +209,11 @@ def _discover_clitics(
         for num, gen in slots:
             p_ter = buckets.get(("praet", "ter", num, gen), set())
             c_ter = buckets.get(("cond", "ter", num, gen), set())
-            cond_found |= _find_suffix_step(c_ter, p_ter)
-            person_found |= _find_suffix_step(
+            cond_found |= find_suffix_step(c_ter, p_ter)
+            person_found |= find_suffix_step(
                 buckets.get(("cond", "pri_sec", num, gen), set()), c_ter
             )
-            person_found |= _find_suffix_step(
+            person_found |= find_suffix_step(
                 buckets.get(("praet", "pri_sec", num, gen), set()), p_ter
             )
         for clitic in cond_found:
@@ -232,12 +236,13 @@ def _discover_clitics(
     return cond, person
 
 
-def _match_clitic(
+def match_clitic(
     word: str,
     ending: str,
     clitics: tuple[str, ...],
     base_forms: set[str],
 ) -> str | None:
+    """Return the clitic that ends ``word`` after a known base form."""
     for clitic in clitics:
         if (
             len(ending) > len(clitic)
@@ -251,7 +256,7 @@ def _match_clitic(
     return None
 
 
-def _peel_clitics(
+def peel_clitics(
     word: str,
     ending: str,
     buckets: dict[SlotKey, set[str]] | None,
@@ -274,7 +279,7 @@ def _peel_clitics(
         bases: set[str] = set()
         for head, _, num, gen in pri_sec_slots:
             bases.update(buckets.get((head, "ter", num, gen), ()))
-        matched = _match_clitic(cur_word, cur_ending, person_clitics, bases)
+        matched = match_clitic(cur_word, cur_ending, person_clitics, bases)
         if matched is not None:
             peeled.append(matched)
             cur_word = cur_word[: -len(matched)]
@@ -285,7 +290,7 @@ def _peel_clitics(
         bases = set()
         for _, _, num, gen in cond_slots:
             bases.update(buckets.get(("praet", "ter", num, gen), ()))
-        matched = _match_clitic(cur_word, cur_ending, cond_clitics, bases)
+        matched = match_clitic(cur_word, cur_ending, cond_clitics, bases)
         if matched is not None:
             peeled.append(matched)
             cur_ending = cur_ending[: -len(matched)]
@@ -294,7 +299,7 @@ def _peel_clitics(
     return cur_ending, tuple(peeled)
 
 
-def _discover_paradigm_prefixes(
+def discover_paradigm_prefixes(
     paradigms: dict[str, set[str]],
     min_lemmas: int,
 ) -> tuple[str, ...]:
@@ -318,7 +323,7 @@ def _discover_paradigm_prefixes(
     return tuple(productive)
 
 
-def _is_verb_infinitive_paradigm(lemma: str, forms: set[str]) -> bool:
+def is_verb_infinitive_paradigm(lemma: str, forms: set[str]) -> bool:
     """Return True if ``lemma`` ending in ``ć`` is an infinitive."""
     if not lemma.endswith("ć") or len(lemma) < MIN_INFINITIVE_LEN:
         return False
@@ -332,20 +337,20 @@ def _is_verb_infinitive_paradigm(lemma: str, forms: set[str]) -> bool:
     )
 
 
-def _base_stem(lemma: str, forms: set[str]) -> str:
+def base_stem(lemma: str, forms: set[str]) -> str:
     """Compute the consonant-preserving stem of ``lemma``."""
-    stem = lemma[:-1] if _is_verb_infinitive_paradigm(lemma, forms) else lemma
+    stem = lemma[:-1] if is_verb_infinitive_paradigm(lemma, forms) else lemma
     while len(stem) > 1 and stem[-1] in POLISH_VOWELS:
         stem = stem[:-1]
     return stem
 
 
-def _is_url_token(word: str, ending: str) -> bool:
+def is_url_token(word: str, ending: str) -> bool:
     """Return True if ``word`` is a corpus URI/URL artifact."""
     return "://" in word or (ending.startswith(":") and "." in ending)
 
 
-def _split_separated_inflection(
+def split_separated_inflection(
     word: str,
     lemma: str,
     prefix: str,
@@ -366,7 +371,7 @@ def _split_separated_inflection(
     return None
 
 
-def _split_inflection(
+def split_inflection(
     word: str,
     lemma: str,
     stem: str,
@@ -385,7 +390,7 @@ def _split_inflection(
     return None
 
 
-def _build_adj_stem_map(
+def build_adj_stem_map(
     stems_by_lemma: dict[str, str],
     identity_pos: dict[str, str],
 ) -> dict[str, str]:
@@ -402,7 +407,7 @@ def _build_adj_stem_map(
     }
 
 
-def _match_deadjectival_adverb(
+def match_deadjectival_adverb(
     word: str,
     adj_by_stem: dict[str, str],
     prefixes: tuple[str, ...],
@@ -428,11 +433,12 @@ def _match_deadjectival_adverb(
     return None
 
 
-def _render_propagated(
+def render_propagated(
     word: str,
     parts: tuple[str, str, str, str, tuple[str, ...]],
     lemma_cuts: set[int] | None,
 ) -> str:
+    """Render the propagated segmentation row of a word."""
     prefix, stem, separator, ending, clitics = parts
     offset = len(prefix)
     combined_cuts = (
@@ -457,12 +463,13 @@ def _render_propagated(
     return render_cuts(word, combined_cuts)
 
 
-def _write_propagated(
+def write_propagated(
     pair: tuple[str, str],
     parts: tuple[str, str, str, str, tuple[str, ...]],
     sources: int,
-    ctx: _ProcessingContext,
+    ctx: ProcessingContext,
 ) -> None:
+    """Write the row of ``pair`` with the cuts of its lemma."""
     word, lemma = pair
     lemma_cuts = ctx.base_cuts.get(lemma)
     if not lemma_cuts:
@@ -472,7 +479,7 @@ def _write_propagated(
             word,
             lemma,
             render_cuts(lemma, lemma_cuts),
-            _render_propagated(word, parts, lemma_cuts),
+            render_propagated(word, parts, lemma_cuts),
         ),
         sources=sources,
         sampled=in_pair_sample(
@@ -481,12 +488,13 @@ def _write_propagated(
     )
 
 
-def _record_clean_counters(
+def record_clean_counters(
     pair: tuple[str, str],
     parts: tuple[str, str, str, str, tuple[str, ...]],
-    counters: _BuildCounters,
+    counters: BuildCounters,
     sources: int,
 ) -> None:
+    """Count the parts of a cleanly segmented pair."""
     word, lemma = pair
     prefix, stem, separator, ending, clitics = parts
     if word == lemma:
@@ -507,13 +515,14 @@ def _record_clean_counters(
     counters.record_morph("endings", ending, sources)
 
 
-def _process_pair(
+def process_pair(
     pair: tuple[str, str],
     sources: int,
-    ctx: _ProcessingContext,
+    ctx: ProcessingContext,
     *,
     is_proper: bool = False,
 ) -> None:
+    """Segment one word-lemma pair and write its rows."""
     word, lemma = pair
     stem = ctx.stems_by_lemma[lemma]
     opts = ctx.opts
@@ -529,7 +538,7 @@ def _process_pair(
         )
         return
 
-    split = _split_inflection(word, lemma, stem, ctx.prefixes)
+    split = split_inflection(word, lemma, stem, ctx.prefixes)
     if split is None:
         ctx.counters.linguistic["stem_alternation"] += 1
         ctx.tables.alternations.write(
@@ -544,12 +553,12 @@ def _process_pair(
     prefix, ending = split
     separator = ""
     if ending and not ending.isalpha():
-        if _is_url_token(word, ending):
+        if is_url_token(word, ending):
             ctx.counters.removed_urls.append(
                 f"{word}\t{lemma}\t{format_sources(sources)}"
             )
             return
-        sep_split = _split_separated_inflection(
+        sep_split = split_separated_inflection(
             word, lemma, prefix, stem, ending
         )
         if sep_split is None:
@@ -565,7 +574,7 @@ def _process_pair(
 
     clitics: tuple[str, ...] = ()
     if not is_proper and not separator and ending:
-        ending, clitics = _peel_clitics(
+        ending, clitics = peel_clitics(
             word,
             ending,
             ctx.verb_buckets.get(lemma),
@@ -599,18 +608,19 @@ def _process_pair(
         sampled=in_pair_sample(word, lemma, modulus),
         sources=sources,
     )
-    _record_clean_counters(pair, all_parts, ctx.counters, sources)
+    record_clean_counters(pair, all_parts, ctx.counters, sources)
     if not is_proper:
-        _write_propagated(pair, all_parts, sources, ctx)
+        write_propagated(pair, all_parts, sources, ctx)
 
 
-def _process_uninflected_identities(
+def process_uninflected_identities(
     identities: dict[str, str],
     identity_sources: dict[tuple[str, ...], int],
     active_words: set[str],
     adj_by_stem: dict[str, str],
-    ctx: _ProcessingContext,
+    ctx: ProcessingContext,
 ) -> None:
+    """Write the identity forms that never inflect."""
     opts = ctx.opts
     for word, pos in sorted(identities.items()):
         if word in active_words or pos == "proper":
@@ -618,7 +628,7 @@ def _process_uninflected_identities(
         sources = identity_sources.get((word,), 0)
         poses = pos.split(",")
         if "R" in poses:
-            match = _match_deadjectival_adverb(
+            match = match_deadjectival_adverb(
                 word,
                 adj_by_stem,
                 ctx.prefixes,
@@ -627,7 +637,7 @@ def _process_uninflected_identities(
             if match is not None:
                 base_adj, prefix, stem, suffix = match
                 morphs = join_morphs((prefix, stem, suffix))
-                propagated = _render_propagated(
+                propagated = render_propagated(
                     word,
                     (prefix, stem, "", suffix, ()),
                     ctx.base_cuts.get(base_adj),
@@ -645,11 +655,13 @@ def _process_uninflected_identities(
         )
 
 
-def _open_tables(
+def open_tables(
     stack: ExitStack,
     out: Path,
     public_sources: int,
-) -> _OutputTables:
+) -> OutputTables:
+    """Open the output tables of the stage in ``stack``."""
+
     def table(
         name: str, columns: list[str], subdir: str = ""
     ) -> SampledTsvWriter:
@@ -661,7 +673,7 @@ def _open_tables(
             public_sources=public_sources,
         )
 
-    return _OutputTables(
+    return OutputTables(
         segmentations=table(INFLECTION_SEGMENTATIONS_FILENAME, INFL_COLUMNS),
         proper_segmentations=table(
             PROPER_INFLECTION_SEGMENTATIONS_FILENAME, INFL_COLUMNS
@@ -676,14 +688,16 @@ def _open_tables(
     )
 
 
-def _group_paradigms(pairs: Iterable[tuple[str, str]]) -> dict[str, set[str]]:
+def group_paradigms(pairs: Iterable[tuple[str, str]]) -> dict[str, set[str]]:
+    """Group the words of ``pairs`` by their lemma."""
     paradigms: defaultdict[str, set[str]] = defaultdict(set)
     for word, lemma in pairs:
         paradigms[lemma].add(word)
     return paradigms
 
 
-def _description() -> str:
+def description() -> str:
+    """Return the description written to the stage summary."""
     return (
         "Consonant-preserving inflectional segmentation of Stage 02 "
         "inflections.tsv, proper_name_inflections.tsv, and citation "
@@ -710,19 +724,19 @@ def segment_inflections(
 
     infl_path = relations / INFLECTIONS_FILENAME
     proper_path = relations / PROPER_NAME_INFLECTIONS_FILENAME
-    pairs, tags_by_pair = _load_tagged_pairs(infl_path)
-    proper_pairs, _ = _load_tagged_pairs(proper_path)
+    pairs, tags_by_pair = load_tagged_pairs(infl_path)
+    proper_pairs, _ = load_tagged_pairs(proper_path)
 
-    paradigms = _group_paradigms((w, lemma) for w, lemma, _ in pairs)
-    active_words = _load_active_deriv_words(relations)
+    paradigms = group_paradigms((w, lemma) for w, lemma, _ in pairs)
+    active_words = load_active_deriv_words(relations)
     for word, lemma, _ in pairs:
         active_words.add(word)
         active_words.add(lemma)
-    proper_paradigms = _group_paradigms(
+    proper_paradigms = group_paradigms(
         (w, lemma) for w, lemma, _ in proper_pairs
     )
 
-    identity_pos = _load_identity_pos(relations)
+    identity_pos = load_identity_pos(relations)
     identity_sources = read_source_masks(
         relations / IDENTITY_FORMS_FILENAME, ("word",)
     )
@@ -739,25 +753,25 @@ def segment_inflections(
         and word not in paradigms
     ]
 
-    prefixes = _discover_paradigm_prefixes(paradigms, opts.min_prefix_lemmas)
-    verb_buckets = _collect_verb_buckets(tags_by_pair)
-    cond_clitics, person_clitics = _discover_clitics(
+    prefixes = discover_paradigm_prefixes(paradigms, opts.min_prefix_lemmas)
+    verb_buckets = collect_verb_buckets(tags_by_pair)
+    cond_clitics, person_clitics = discover_clitics(
         verb_buckets, opts.min_clitic_lemmas
     )
     stems_by_lemma = {
-        lemma: _base_stem(lemma, forms) for lemma, forms in paradigms.items()
+        lemma: base_stem(lemma, forms) for lemma, forms in paradigms.items()
     }
     proper_stems = {
-        lemma: _base_stem(lemma, forms)
+        lemma: base_stem(lemma, forms)
         for lemma, forms in proper_paradigms.items()
     }
-    adj_by_stem = _build_adj_stem_map(stems_by_lemma, identity_pos)
-    base_cuts = _load_base_cuts(opts.derivations_seg_dir, opts.compounds_dir)
-    counters = _BuildCounters()
+    adj_by_stem = build_adj_stem_map(stems_by_lemma, identity_pos)
+    base_cuts = load_base_cuts(opts.derivations_seg_dir, opts.compounds_dir)
+    counters = BuildCounters()
 
     with ExitStack() as stack:
-        tables = _open_tables(stack, out, public_sources)
-        ctx = _ProcessingContext(
+        tables = open_tables(stack, out, public_sources)
+        ctx = ProcessingContext(
             stems_by_lemma=stems_by_lemma,
             prefixes=prefixes,
             cond_clitics=cond_clitics,
@@ -769,8 +783,8 @@ def segment_inflections(
             opts=opts,
         )
         for word, lemma, mask in sorted((*pairs, *citation_pairs)):
-            _process_pair((word, lemma), mask, ctx, is_proper=False)
-        proper_ctx = _ProcessingContext(
+            process_pair((word, lemma), mask, ctx, is_proper=False)
+        proper_ctx = ProcessingContext(
             stems_by_lemma=proper_stems,
             prefixes=(),
             cond_clitics=(),
@@ -784,8 +798,8 @@ def segment_inflections(
         for word, lemma, mask in sorted(
             (*proper_pairs, *proper_citation_pairs)
         ):
-            _process_pair((word, lemma), mask, proper_ctx, is_proper=True)
-        _process_uninflected_identities(
+            process_pair((word, lemma), mask, proper_ctx, is_proper=True)
+        process_uninflected_identities(
             identity_pos, identity_sources, active_words, adj_by_stem, ctx
         )
 
@@ -830,7 +844,7 @@ def segment_inflections(
 
     summary = {
         "stage": INFLECTIONAL_SEG_DIRNAME,
-        "description": _description(),
+        "description": description(),
         "upstream_stage": {
             "stage": "02_word_relations",
             "file": str(infl_path),

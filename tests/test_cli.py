@@ -6,12 +6,12 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.cli import _build_parser, main
+from polmorfex.cli import build_parser, main
 
 if TYPE_CHECKING:
     from pathlib import Path
 
-_USAGE_ERROR = 2
+USAGE_ERROR = 2
 
 
 @pytest.mark.parametrize(
@@ -31,7 +31,7 @@ def test_out_of_range_numbers_are_usage_errors(
     with pytest.raises(SystemExit) as exit_info:
         main(argv)
 
-    assert exit_info.value.code == _USAGE_ERROR
+    assert exit_info.value.code == USAGE_ERROR
     assert "out of range" in capsys.readouterr().err
 
 
@@ -69,7 +69,7 @@ def test_non_integer_option_has_readable_error(
 
 def test_domain_and_stage_aliases_parse() -> None:
     """Domain commands, legacy ``stage*`` aliases, and ``run`` parse."""
-    parser = _build_parser()
+    parser = build_parser()
     assert parser.parse_args(["run", "--workers", "2"]).command == "run"
     assert parser.parse_args(["stage00a"]).command == "stage00a"
     assert parser.parse_args(["stage00b"]).command == "stage00b"

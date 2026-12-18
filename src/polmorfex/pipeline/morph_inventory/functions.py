@@ -67,20 +67,21 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.pipeline.morph_inventory.types import IdentityMeta, InflMeta
-from polmorfex.pipeline.morph_inventory._infl_seg_row import _InflSegRow
-from polmorfex.pipeline.morph_inventory._upstream_context import (
-    _UpstreamContext,
-)
 from polmorfex.pipeline.morph_inventory.constants import (
     EMPTY_ID,
     EMPTY_INFL,
     WORD_MORPHS_COLUMNS,
 )
+from polmorfex.pipeline.morph_inventory.infl_seg_row import InflSegRow
 from polmorfex.pipeline.morph_inventory.options import MorphInventoryOptions
 from polmorfex.pipeline.morph_inventory.result import MorphInventoryResult
+from polmorfex.pipeline.morph_inventory.upstream_context import (
+    UpstreamContext,
+)
 
 
-def _load_base_lemma_masks(base_lemmas_dir: Path) -> dict[str, int]:
+def load_base_lemma_masks(base_lemmas_dir: Path) -> dict[str, int]:
+    """Map the lemmas to the source masks of the base-lemma table."""
     path = base_lemmas_dir / LEMMAS_FILENAME
     if not path.is_file():
         return {}
@@ -91,11 +92,13 @@ def _load_base_lemma_masks(base_lemmas_dir: Path) -> dict[str, int]:
     }
 
 
-def _clean_tags(raw: str) -> str:
+def clean_tags(raw: str) -> str:
+    """Return ``raw`` tags, or nothing for an empty cell."""
     return "" if not raw or raw == EMPTY_CELL else raw
 
 
-def _load_identity_meta(word_relations_dir: Path) -> dict[str, IdentityMeta]:
+def load_identity_meta(word_relations_dir: Path) -> dict[str, IdentityMeta]:
+    """Load the metadata of the identity forms by word."""
     path = word_relations_dir / IDENTITY_FORMS_FILENAME
     if not path.is_file():
         return {}
@@ -113,14 +116,15 @@ def _load_identity_meta(word_relations_dir: Path) -> dict[str, IdentityMeta]:
         mask = mask_from_flags(row[1:flag_end], INFLECTION_SOURCES)
         pos = row[flag_end]
         freq = int(row[flag_end + 1]) if has_rich and row[flag_end + 1] else 0
-        tags = _clean_tags(row[flag_end + 2]) if has_rich else ""
+        tags = clean_tags(row[flag_end + 2]) if has_rich else ""
         meta[row[0]] = (mask, pos, freq, tags)
     return meta
 
 
-def _load_deriv_meta(
+def load_deriv_meta(
     word_relations_dir: Path,
 ) -> tuple[dict[str, int], DerivPosIndex, dict[str, str]]:
+    """Load derivation sources and target parts of speech."""
     sources: defaultdict[str, int] = defaultdict(int)
     src_pos: defaultdict[str, set[str]] = defaultdict(set)
     tgt_pos: defaultdict[str, set[str]] = defaultdict(set)
@@ -164,13 +168,14 @@ def _load_deriv_meta(
     )
 
 
-def _read_split_map(path: Path) -> dict[str, str]:
+def read_split_map(path: Path) -> dict[str, str]:
+    """Map each word of a segmentation table to its morphs."""
     if not path.is_file():
         return {}
     return read_key_value_map(path, "word", "morphs")
 
 
-def _load_derivations_and_compounds(
+def load_derivations_and_compounds(
     derivations_seg_dir: Path,
     compounds_dir: Path,
 ) -> tuple[
@@ -179,13 +184,14 @@ def _load_derivations_and_compounds(
     dict[str, tuple[str, str, str]],
     dict[str, tuple[TypedSpan, ...]],
 ]:
-    prefix = _read_split_map(
+    """Load the derivational splits, compounds and compound spans."""
+    prefix = read_split_map(
         derivations_seg_dir / PREFIX_SEGMENTATIONS_FILENAME
     )
-    suffix = _read_split_map(
+    suffix = read_split_map(
         derivations_seg_dir / SUFFIX_SEGMENTATIONS_FILENAME
     )
-    prefix_suffix = _read_split_map(
+    prefix_suffix = read_split_map(
         derivations_seg_dir / PREFIX_SUFFIX_SEGMENTATIONS_FILENAME
     )
     deriv_splits = DerivationalSplits(prefix, suffix, prefix_suffix)
@@ -214,10 +220,11 @@ def _load_derivations_and_compounds(
     return deriv_splits, no_cut_words, compounds, lemma_spans
 
 
-def _load_upstream_context(opts: MorphInventoryOptions) -> _UpstreamContext:
-    base_lemma_masks = _load_base_lemma_masks(opts.base_lemmas_dir)
-    identity_meta = _load_identity_meta(opts.word_relations_dir)
-    deriv_sources, deriv_pos, word_target_pos = _load_deriv_meta(
+def load_upstream_context(opts: MorphInventoryOptions) -> UpstreamContext:
+    """Load what the inventory needs from the earlier stages."""
+    base_lemma_masks = load_base_lemma_masks(opts.base_lemmas_dir)
+    identity_meta = load_identity_meta(opts.word_relations_dir)
+    deriv_sources, deriv_pos, word_target_pos = load_deriv_meta(
         opts.word_relations_dir
     )
     (
@@ -225,10 +232,10 @@ def _load_upstream_context(opts: MorphInventoryOptions) -> _UpstreamContext:
         no_cut_words,
         compounds,
         lemma_spans,
-    ) = _load_derivations_and_compounds(
+    ) = load_derivations_and_compounds(
         opts.derivations_seg_dir, opts.compounds_dir
     )
-    return _UpstreamContext(
+    return UpstreamContext(
         base_lemma_masks=base_lemma_masks,
         identity_meta=identity_meta,
         deriv_sources=deriv_sources,
@@ -241,10 +248,11 @@ def _load_upstream_context(opts: MorphInventoryOptions) -> _UpstreamContext:
     )
 
 
-def _find_seen_deriv_in_infl(
+def find_seen_deriv_in_infl(
     inflections_seg_dir: Path,
     deriv_words: set[str],
 ) -> set[str]:
+    """Find derived words that also have an inflection split."""
     seen: set[str] = set()
     if not deriv_words:
         return seen
@@ -263,9 +271,10 @@ def _find_seen_deriv_in_infl(
     return seen
 
 
-def _iter_relation_infl_meta(
+def iter_relation_infl_meta(
     path: Path,
 ) -> Iterator[tuple[tuple[str, str], InflMeta]]:
+    """Yield the metadata of the ``(word, lemma)`` inflection pairs."""
     if not path.is_file():
         return
     header = set(read_tsv_header(path))
@@ -280,25 +289,27 @@ def _iter_relation_infl_meta(
     for row in read_columns(path, columns):
         mask = mask_from_flags(row[2:flag_end], INFLECTION_SOURCES)
         freq = int(row[flag_end]) if has_rich and row[flag_end] else 0
-        tags = _clean_tags(row[flag_end + 1]) if has_rich else ""
+        tags = clean_tags(row[flag_end + 1]) if has_rich else ""
         yield (row[0], row[1]), (mask, freq, tags)
 
 
-def _lookup_pos(
+def lookup_pos(
     word: str,
     base_lemma: str,
-    ctx: _UpstreamContext,
+    ctx: UpstreamContext,
 ) -> str:
+    """Return the part of speech of ``base_lemma`` from the context."""
     target = word if word == base_lemma else base_lemma
     id_pos = ctx.identity_meta.get(target, EMPTY_ID)[1]
     return id_pos or ctx.word_target_pos.get(target, "")
 
 
-def _classify_propagated(
+def classify_propagated(
     clipped: list[MorphPiece],
     lemma: str,
-    ctx: _UpstreamContext,
+    ctx: UpstreamContext,
 ) -> str:
+    """Return the analysis source of a propagated inflection."""
     if len(clipped) <= 1:
         return "03d_inflection"
     if lemma in ctx.compounds and any(
@@ -314,14 +325,15 @@ def _classify_propagated(
     return "03d_propagated_suffix"
 
 
-def _iter_infl_rows(path: Path) -> Iterator[_InflSegRow]:
+def iter_infl_rows(path: Path) -> Iterator[InflSegRow]:
+    """Yield the rows of an inflectional segmentation table."""
     has_clitics = "clitics" in read_tsv_header(path)
     base_cols = ("word", "base_lemma", "prefix", "stem", "separator", "ending")
     columns: tuple[str, ...] = (
         (*base_cols, "clitics") if has_clitics else base_cols
     )
     for row in read_columns(path, columns):
-        yield _InflSegRow(
+        yield InflSegRow(
             word=row[0],
             lemma=row[1],
             prefix=row[2],
@@ -332,12 +344,13 @@ def _iter_infl_rows(path: Path) -> Iterator[_InflSegRow]:
         )
 
 
-def _assemble_inflection_pieces(
-    row: _InflSegRow,
-    ctx: _UpstreamContext,
+def assemble_inflection_pieces(
+    row: InflSegRow,
+    ctx: UpstreamContext,
     *,
     proper: bool,
 ) -> tuple[tuple[MorphPiece, ...], str]:
+    """Build the morph pieces of an inflection row."""
     pieces: list[MorphPiece] = []
     if row.prefix:
         pieces.append(
@@ -350,7 +363,7 @@ def _assemble_inflection_pieces(
         spans = ctx.lemma_spans.get(row.lemma)
         if spans is not None:
             clipped = clip_spans(row.stem, spans, propagated=True)
-            analysis_source = _classify_propagated(clipped, row.lemma, ctx)
+            analysis_source = classify_propagated(clipped, row.lemma, ctx)
             pieces.extend(clipped)
         else:
             pieces.append(MorphPiece(morph=row.stem, role="stem"))
@@ -368,13 +381,14 @@ def _assemble_inflection_pieces(
     return tuple(pieces), analysis_source
 
 
-def _iter_inflection_stream(
+def iter_inflection_stream(
     word_relations_dir: Path,
     inflections_seg_dir: Path,
-    ctx: _UpstreamContext,
+    ctx: UpstreamContext,
     *,
     proper: bool,
 ) -> Iterator[WordRecord]:
+    """Yield the word records of the inflection tables."""
     seg_name = (
         PROPER_INFLECTION_SEGMENTATIONS_FILENAME
         if proper
@@ -386,10 +400,10 @@ def _iter_inflection_stream(
     path = inflections_seg_dir / seg_name
     if not path.is_file():
         return
-    infl_iter = _iter_relation_infl_meta(word_relations_dir / rel_name)
+    infl_iter = iter_relation_infl_meta(word_relations_dir / rel_name)
     current_infl = next(infl_iter, None)
 
-    for row in _iter_infl_rows(path):
+    for row in iter_infl_rows(path):
         is_citation = row.word == row.lemma
         if is_citation:
             id_mask, _, freq, tags = ctx.identity_meta.get(row.word, EMPTY_ID)
@@ -408,7 +422,7 @@ def _iter_inflection_stream(
                 else EMPTY_INFL
             )
 
-        pieces, analysis_source = _assemble_inflection_pieces(
+        pieces, analysis_source = assemble_inflection_pieces(
             row, ctx, proper=proper
         )
         yield WordRecord(
@@ -417,7 +431,7 @@ def _iter_inflection_stream(
             pieces=pieces,
             analysis_source=analysis_source,
             is_citation=is_citation,
-            pos="proper" if proper else _lookup_pos(row.word, row.lemma, ctx),
+            pos="proper" if proper else lookup_pos(row.word, row.lemma, ctx),
             source_mask=mask,
             nkjp1m_freq=freq,
             tags=tags,
@@ -426,10 +440,11 @@ def _iter_inflection_stream(
         )
 
 
-def _iter_adverbs(
+def iter_adverbs(
     inflections_seg_dir: Path,
-    ctx: _UpstreamContext,
+    ctx: UpstreamContext,
 ) -> Iterator[WordRecord]:
+    """Yield the word records of the adverb segmentations."""
     path = inflections_seg_dir / ADVERB_SEGMENTATIONS_FILENAME
     if not path.is_file():
         return
@@ -474,10 +489,11 @@ def _iter_adverbs(
         )
 
 
-def _iter_uninflected(
+def iter_uninflected(
     inflections_seg_dir: Path,
-    ctx: _UpstreamContext,
+    ctx: UpstreamContext,
 ) -> Iterator[WordRecord]:
+    """Yield the word records of the uninflected words."""
     path = inflections_seg_dir / UNINFLECTED_WORDS_FILENAME
     if not path.is_file():
         return
@@ -496,10 +512,11 @@ def _iter_uninflected(
         )
 
 
-def _iter_deriv_and_compound_only(
+def iter_deriv_and_compound_only(
     words: list[str],
-    ctx: _UpstreamContext,
+    ctx: UpstreamContext,
 ) -> Iterator[WordRecord]:
+    """Yield records of words known only from derivation."""
     for word in words:
         spans = ctx.lemma_spans.get(word)
         if word in ctx.compounds and spans is not None:
@@ -530,16 +547,17 @@ def _iter_deriv_and_compound_only(
             pieces=pieces,
             analysis_source=analysis_source,
             is_citation=True,
-            pos=_lookup_pos(word, word, ctx),
+            pos=lookup_pos(word, word, ctx),
             source_mask=mask,
             nkjp1m_freq=freq,
             tags=tags,
         )
 
 
-def _upstream_digests(
+def upstream_digests(
     opts: MorphInventoryOptions,
 ) -> dict[str, dict[str, object]]:
+    """Return the digests of the upstream tables the inventory used."""
     inputs: list[tuple[str, Path]] = [
         (
             f"{BASE_LEMMAS_DIRNAME}/{LEMMAS_FILENAME}",
@@ -616,30 +634,31 @@ def _upstream_digests(
     }
 
 
-def _stream_word_morphs(
+def stream_word_morphs(
     opts: MorphInventoryOptions,
-    ctx: _UpstreamContext,
+    ctx: UpstreamContext,
     collector: MorphCollector,
     deriv_compound_only: list[str],
     public_sources: int,
 ) -> dict[str, object]:
+    """Write the word-to-morph table and feed the collector."""
     out = opts.output_dir
     streams = (
-        _iter_inflection_stream(
+        iter_inflection_stream(
             opts.word_relations_dir,
             opts.inflections_seg_dir,
             ctx,
             proper=False,
         ),
-        _iter_inflection_stream(
+        iter_inflection_stream(
             opts.word_relations_dir,
             opts.inflections_seg_dir,
             ctx,
             proper=True,
         ),
-        _iter_adverbs(opts.inflections_seg_dir, ctx),
-        _iter_uninflected(opts.inflections_seg_dir, ctx),
-        _iter_deriv_and_compound_only(deriv_compound_only, ctx),
+        iter_adverbs(opts.inflections_seg_dir, ctx),
+        iter_uninflected(opts.inflections_seg_dir, ctx),
+        iter_deriv_and_compound_only(deriv_compound_only, ctx),
     )
     merged = heapq.merge(
         *streams,
@@ -676,7 +695,7 @@ def build_morph_inventory(
     out = opts.output_dir
     summary_path = prepare_output_dir(out)
 
-    ctx = _load_upstream_context(opts)
+    ctx = load_upstream_context(opts)
     deriv_compound_words = (
         set(ctx.deriv_splits.prefix)
         | set(ctx.deriv_splits.suffix)
@@ -684,7 +703,7 @@ def build_morph_inventory(
         | ctx.no_cut_words
         | set(ctx.compounds)
     )
-    seen_in_infl = _find_seen_deriv_in_infl(
+    seen_in_infl = find_seen_deriv_in_infl(
         opts.inflections_seg_dir, deriv_compound_words
     )
     deriv_compound_only = sorted(deriv_compound_words - seen_in_infl)
@@ -693,7 +712,7 @@ def build_morph_inventory(
     collector = MorphCollector(
         set(ctx.base_lemma_masks), ctx.deriv_pos, public_sources
     )
-    word_morphs_summary = _stream_word_morphs(
+    word_morphs_summary = stream_word_morphs(
         opts, ctx, collector, deriv_compound_only, public_sources
     )
     morph_tables, morph_inventory = collector.write_morph_tables(
@@ -708,7 +727,7 @@ def build_morph_inventory(
             "agglutinative verb clitics, NKJP1M frequencies, and full "
             "grammatical tags), plus rich per-morph-type inventories."
         ),
-        "upstream_inputs": _upstream_digests(opts),
+        "upstream_inputs": upstream_digests(opts),
         "pipeline_coverage": collector.coverage_summary(),
         "morph_inventory": morph_inventory,
         "tables": {"word_morphs": word_morphs_summary, **morph_tables},

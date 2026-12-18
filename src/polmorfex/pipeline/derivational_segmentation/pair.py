@@ -11,7 +11,9 @@ if TYPE_CHECKING:
 
 
 @dataclass(frozen=True, slots=True)
-class _Pair:
+class Pair:
+    """A word pair with its morpheme, split and sources."""
+
     word: str
     base: str
     relation: str
