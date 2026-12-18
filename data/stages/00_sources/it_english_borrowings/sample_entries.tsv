@@ -1,0 +1,290 @@
+form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	sources
+adwans	adwans						0		en	[["adwans", "zaawansowany", "synonym"]]			it_english_borrowings
+adwanst	adwanst						0		en	[["adwanst", "zaawansowany", "synonym"]]			it_english_borrowings
+adwancet	adwancet						0		en	[["adwancet", "zaawansowany", "synonym"]]			it_english_borrowings
+zaawansowany							0						it_english_borrowings
+anchor	anchor						0		en	[["anchor", "kotwica", "synonym"]]			it_english_borrowings
+ankor	ankor						0		en	[["ankor", "kotwica", "synonym"]]			it_english_borrowings
+kotwica							0						it_english_borrowings
+apol	apol						0		en	[["apol", "apple", "synonym"]]			it_english_borrowings
+ejpol	ejpol						0		en	[["ejpol", "apple", "synonym"]]			it_english_borrowings
+apple							0						it_english_borrowings
+apruwuj	apruwuj						0		en	[["apruwuj", "akceptuj", "synonym"]]			it_english_borrowings
+akceptuj							0						it_english_borrowings
+autentykacja	autentykacja						0		en	[["autentykacja", "uwierzytelnienie", "synonym"], ["autentykacja", "poświadczenie", "synonym"]]			it_english_borrowings
+uwierzytelnienie							0						it_english_borrowings
+poświadczenie							0						it_english_borrowings
+bekap	bekap						0		en				it_english_borrowings
+bakap	bakap						0		en				it_english_borrowings
+begrand	begrand						0		en	[["begrand", "tło", "synonym"]]			it_english_borrowings
+tło							0						it_english_borrowings
+benczmark	benczmark						0		en	[["benczmark", "wzorzec", "synonym"]]			it_english_borrowings
+wzorzec							0						it_english_borrowings
+zabukmarkuj	zabukmarkuj						0		en				it_english_borrowings
+butowanie	butowanie						0		en	[["butowanie", "rozruch", "synonym"]]			it_english_borrowings
+rozruch							0						it_english_borrowings
+brancz	brancz						0		en	[["brancz", "gałąź", "synonym"], ["brancz", "rozgałęzienie", "synonym"]]			it_english_borrowings
+gałąź							0						it_english_borrowings
+rozgałęzienie							0						it_english_borrowings
+browzer	browzer						0		en	[["browzer", "przeglądarka", "synonym"]]			it_english_borrowings
+brałzer	brałzer						0		en	[["brałzer", "przeglądarka", "synonym"]]			it_english_borrowings
+przeglądarka							0						it_english_borrowings
+bag	bag						0		en	[["bag", "błąd", "synonym"]]			it_english_borrowings
+bug	bug						0		en	[["bug", "błąd", "synonym"]]			it_english_borrowings
+błąd							0						it_english_borrowings
+bern	bern						0		en				it_english_borrowings
+kesz	kesz						0		en				it_english_borrowings
+kasz	kasz						0		en				it_english_borrowings
+kecz	kecz						0		en				it_english_borrowings
+kanceluj	kanceluj						0		en	[["kanceluj", "anuluj", "synonym"]]			it_english_borrowings
+skanseluj	skanseluj						0		en	[["skanseluj", "anuluj", "synonym"]]			it_english_borrowings
+anuluj							0						it_english_borrowings
+kapasity	kapasity						0		en	[["kapasity", "pojemność", "synonym"]]			it_english_borrowings
+kapacity	kapacity						0		en	[["kapacity", "pojemność", "synonym"]]			it_english_borrowings
+pojemność							0						it_english_borrowings
+kejs	kejs						0		en	[["kejs", "sprawa", "synonym"], ["kejs", "przypadek", "synonym"]]			it_english_borrowings
+sprawa							0						it_english_borrowings
+przypadek							0						it_english_borrowings
+czif	czif						0		en				it_english_borrowings
+szef	szef						0		en				it_english_borrowings
+si-aj-si-di	si-aj-si-di						0		en	[["si-aj-si-di", "CI", "synonym"], ["si-aj-si-di", "CD", "synonym"]]			it_english_borrowings
+CI							0						it_english_borrowings
+CD							0						it_english_borrowings
+lejbel	lejbel						0		en				it_english_borrowings
+klikfru	klikfru						0		en	[["klikfru", "klikalność", "synonym"]]			it_english_borrowings
+klikalność							0						it_english_borrowings
+klałd	klałd						0		en				it_english_borrowings
+kod	kod						0		en				it_english_borrowings
+kolaborować	kolaborować						0		en	[["kolaborować", "współpracować", "synonym"]]			it_english_borrowings
+współpracować							0						it_english_borrowings
+zakomituj	zakomituj						0		en	[["zakomituj", "zatwierdź", "synonym"]]			it_english_borrowings
+scommituj	scommituj						0		en	[["scommituj", "zatwierdź", "synonym"]]			it_english_borrowings
+zatwierdź							0						it_english_borrowings
+kompletacja	kompletacja						0		en	[["kompletacja", "ukończenie", "synonym"], ["kompletacja", "zakończenie", "synonym"]]			it_english_borrowings
+ukończenie							0						it_english_borrowings
+zakończenie							0						it_english_borrowings
+kompleksowy	kompleksowy						0		en	[["kompleksowy", "złożony", "synonym"]]			it_english_borrowings
+złożony							0						it_english_borrowings
+konkurencyjny	konkurencyjny						0		en	[["konkurencyjny", "równoczesny", "synonym"]]			it_english_borrowings
+równoczesny							0						it_english_borrowings
+konfirmuj	konfirmuj						0		en	[["konfirmuj", "potwierdź", "synonym"]]			it_english_borrowings
+potwierdź							0						it_english_borrowings
+kopileft	kopileft						0		en				it_english_borrowings
+kopirajt	kopirajt						0		en				it_english_borrowings
+kor	kor						0		en	[["kor", "rdzeń", "synonym"]]			it_english_borrowings
+rdzeń							0						it_english_borrowings
+krałler	krałler						0		en	[["krałler", "pająk", "synonym"], ["krałler", "crawler", "synonym"]]			it_english_borrowings
+pająk							0						it_english_borrowings
+crawler							0						it_english_borrowings
+kredenszale	kredenszale						0		en	[["kredenszale", "poświadczenia", "synonym"], ["kredenszale", "kwalifikacje", "synonym"]]			it_english_borrowings
+kredencjale	kredencjale						0		en	[["kredencjale", "poświadczenia", "synonym"], ["kredencjale", "kwalifikacje", "synonym"]]			it_english_borrowings
+poświadczenia							0						it_english_borrowings
+kwalifikacje							0						it_english_borrowings
+krosfunkcjonalny	krosfunkcjonalny						0		en	[["krosfunkcjonalny", "interdyscyplinarny", "synonym"]]			it_english_borrowings
+interdyscyplinarny							0						it_english_borrowings
+kustomizuj	kustomizuj						0		en	[["kustomizuj", "dostosuj", "synonym"]]			it_english_borrowings
+dostosuj							0						it_english_borrowings
+daszbord	daszbord						0		en				it_english_borrowings
+datasety	datasety						0		en				it_english_borrowings
+dejtasety	dejtasety						0		en				it_english_borrowings
+debuging	debuging						0		en	[["debuging", "debugowanie", "synonym"]]			it_english_borrowings
+debaging	debaging						0		en	[["debaging", "debugowanie", "synonym"]]			it_english_borrowings
+debugowanie							0						it_english_borrowings
+dekryptować	dekryptować						0		en	[["dekryptować", "deszyfrować", "synonym"], ["dekryptować", "rozszyfrować", "synonym"]]			it_english_borrowings
+deszyfrować							0						it_english_borrowings
+rozszyfrować							0						it_english_borrowings
+gejtłej	gejtłej						0		en				it_english_borrowings
+dependencje	dependencje						0		en	[["dependencje", "zależności", "synonym"]]			it_english_borrowings
+zależności							0						it_english_borrowings
+deplojment	deplojment						0		en	[["deplojment", "wdrożenie", "synonym"]]			it_english_borrowings
+diplojment	diplojment						0		en	[["diplojment", "wdrożenie", "synonym"]]			it_english_borrowings
+wdrożenie							0						it_english_borrowings
+zdeprekowany	zdeprekowany						0		en	[["zdeprekowany", "przestarzały", "synonym"]]			it_english_borrowings
+przestarzały							0						it_english_borrowings
+drajwer	drajwer						0		en	[["drajwer", "sterownik", "synonym"]]			it_english_borrowings
+sterownik							0						it_english_borrowings
+enable	enable						0		en	[["enable", "umożliwiać", "synonym"]]			it_english_borrowings
+enejbel	enejbel						0		en	[["enejbel", "umożliwiać", "synonym"]]			it_english_borrowings
+umożliwiać							0						it_english_borrowings
+enkrypcja	enkrypcja						0		en	[["enkrypcja", "szyfrowanie", "synonym"]]			it_english_borrowings
+szyfrowanie							0						it_english_borrowings
+ewaluacja	ewaluacja						0		en	[["ewaluacja", "ocena", "synonym"]]			it_english_borrowings
+ocena							0						it_english_borrowings
+ekspirować	ekspirować						0		en				it_english_borrowings
+ficzer	ficzer						0		en	[["ficzer", "funkcja", "synonym"]]			it_english_borrowings
+funkcja							0						it_english_borrowings
+fidbak	fidbak						0		en				it_english_borrowings
+sfeczować	sfeczować						0		en	[["sfeczować", "pobierać", "synonym"], ["sfeczować", "sprowadzać", "synonym"]]			it_english_borrowings
+pobierać							0						it_english_borrowings
+sprowadzać							0						it_english_borrowings
+fiksuj	fiksuj						0		en	[["fiksuj", "napraw", "synonym"]]			it_english_borrowings
+napraw							0						it_english_borrowings
+flasz	flasz						0		en				it_english_borrowings
+formatka	formatka						0		en	[["formatka", "formularz", "synonym"]]			it_english_borrowings
+formularz							0						it_english_borrowings
+frejmłork	frejmłork						0		en	[["frejmłork", "struktura", "synonym"], ["frejmłork", "szkielet", "synonym"]]			it_english_borrowings
+struktura							0						it_english_borrowings
+szkielet							0						it_english_borrowings
+gogle	gogle						0		en	[["gogle", "Google", "synonym"]]			it_english_borrowings
+gugle	gugle						0		en	[["gugle", "Google", "synonym"]]			it_english_borrowings
+gugel	gugel						0		en	[["gugel", "Google", "synonym"]]			it_english_borrowings
+Google							0						it_english_borrowings
+gułi	gułi						0		en				it_english_borrowings
+host	host						0		en				it_english_borrowings
+implementacja	implementacja						0		en	[["implementacja", "wdrożenie", "synonym"]]			it_english_borrowings
+wdrożenie							0						it_english_borrowings
+inkluduj	inkluduj						0		en	[["inkluduj", "dołącz", "synonym"]]			it_english_borrowings
+dołącz							0						it_english_borrowings
+indżektuj	indżektuj						0		en	[["indżektuj", "\"wstrzyknij\"", "synonym"], ["indżektuj", "dołącz", "synonym"]]			it_english_borrowings
+\"wstrzyknij\"							0						it_english_borrowings
+dołącz							0						it_english_borrowings
+instancja							0						it_english_borrowings
+integralność							0						it_english_borrowings
+interfejs							0						it_english_borrowings
+inwaliduj	inwaliduj						0		en	[["inwaliduj", "unieważnij", "synonym"]]			it_english_borrowings
+unieważnij							0						it_english_borrowings
+inwestygacja	inwestygacja						0		en	[["inwestygacja", "sprawdzenie", "synonym"]]			it_english_borrowings
+sprawdzenie							0						it_english_borrowings
+iszju	iszju						0		en	[["iszju", "kwestia", "synonym"]]			it_english_borrowings
+isju	isju						0		en	[["isju", "kwestia", "synonym"]]			it_english_borrowings
+kwestia							0						it_english_borrowings
+latencja	latencja						0		en	[["latencja", "zwłoka", "synonym"], ["latencja", "opóźnienie", "synonym"]]			it_english_borrowings
+zwłoka							0						it_english_borrowings
+opóźnienie							0						it_english_borrowings
+lejer	lejer						0		en	[["lejer", "warstwa", "synonym"]]			it_english_borrowings
+lajer	lajer						0		en	[["lajer", "warstwa", "synonym"]]			it_english_borrowings
+warstwa							0						it_english_borrowings
+limitacja	limitacja						0		en	[["limitacja", "ograniczenie", "synonym"]]			it_english_borrowings
+ograniczenie							0						it_english_borrowings
+zalokuj	zalokuj						0		en	[["zalokuj", "zablokuj", "synonym"]]			it_english_borrowings
+zalukuj	zalukuj						0		en	[["zalukuj", "zablokuj", "synonym"]]			it_english_borrowings
+zablokuj							0						it_english_borrowings
+mejnbord	mejnbord						0		en				it_english_borrowings
+mejntenens	mejntenens						0		en	[["mejntenens", "utrzymanie", "synonym"]]			it_english_borrowings
+utrzymanie							0						it_english_borrowings
+zmerdżuj	zmerdżuj						0		en	[["zmerdżuj", "scal", "synonym"]]			it_english_borrowings
+scal							0						it_english_borrowings
+metryki	metryki						0		en	[["metryki", "mierniki", "synonym"]]			it_english_borrowings
+mierniki							0						it_english_borrowings
+masthew	masthew						0		en				it_english_borrowings
+zmutuj	zmutuj						0		en	[["zmutuj", "wycisz", "synonym"]]			it_english_borrowings
+wycisz							0						it_english_borrowings
+nod	nod						0		en	[["nod", "węzeł", "synonym"]]			it_english_borrowings
+noda	noda						0		en	[["noda", "węzeł", "synonym"]]			it_english_borrowings
+węzeł							0						it_english_borrowings
+notyfikacja	notyfikacja						0		en	[["notyfikacja", "powiadomienie", "synonym"]]			it_english_borrowings
+nota	nota						0		en	[["nota", "powiadomienie", "synonym"]]			it_english_borrowings
+powiadomienie							0						it_english_borrowings
+obiektówka	obiektówka						0		en				it_english_borrowings
+oridżin	oridżin						0		en	[["oridżin", "pochodzenie", "synonym"]]			it_english_borrowings
+pochodzenie							0						it_english_borrowings
+paginacja	paginacja						0		en	[["paginacja", "stronicowanie", "synonym"]]			it_english_borrowings
+stronicowanie							0						it_english_borrowings
+paralelnie	paralelnie						0		en	[["paralelnie", "równolegle", "synonym"]]			it_english_borrowings
+równolegle							0						it_english_borrowings
+spaczuj	spaczuj						0		en	[["spaczuj", "napraw", "synonym"], ["spaczuj", "załataj", "synonym"]]			it_english_borrowings
+napraw							0						it_english_borrowings
+załataj							0						it_english_borrowings
+parsowanie	parsowanie						0		en				it_english_borrowings
+paterny	paterny						0		en	[["paterny", "wzorce", "synonym"]]			it_english_borrowings
+wzorce							0						it_english_borrowings
+performans	performans						0		en	[["performans", "wydajność", "synonym"]]			it_english_borrowings
+wydajność							0						it_english_borrowings
+policja	policja						0		en	[["policja", "zasady", "synonym"], ["policja", "polityka", "synonym"]]			it_english_borrowings
+zasady							0						it_english_borrowings
+polityka							0						it_english_borrowings
+portabilność	portabilność						0		en	[["portabilność", "przenośność", "synonym"]]			it_english_borrowings
+przenośność							0						it_english_borrowings
+predykcja	predykcja						0		en	[["predykcja", "przewidywanie", "synonym"]]			it_english_borrowings
+przewidywanie							0						it_english_borrowings
+kłerisy	kłerisy						0		en	[["kłerisy", "zapytania", "synonym"]]			it_english_borrowings
+zapytania							0						it_english_borrowings
+kłełełe	kłełełe						0		en	[["kłełełe", "kolejka", "synonym"]]			it_english_borrowings
+kolejka							0						it_english_borrowings
+randomowy	randomowy						0		en	[["randomowy", "losowy", "synonym"], ["randomowy", "przypadkowy", "synonym"]]			it_english_borrowings
+losowy							0						it_english_borrowings
+przypadkowy							0						it_english_borrowings
+rał	rał						0		en				it_english_borrowings
+redundancja	redundancja						0		en	[["redundancja", "nadmiarowość", "synonym"]]			it_english_borrowings
+nadmiarowość							0						it_english_borrowings
+refaktoring	refaktoring						0		en	[["refaktoring", "refaktoryzacja", "synonym"]]			it_english_borrowings
+refaktoryzacja							0						it_english_borrowings
+regresja							0						it_english_borrowings
+rinejmuj	rinejmuj						0		en				it_english_borrowings
+repo	repo						0		en	[["repo", "repozytorium", "synonym"]]			it_english_borrowings
+repozytorium							0						it_english_borrowings
+rikłesty	rikłesty						0		en	[["rikłesty", "żądania", "synonym"]]			it_english_borrowings
+żądania							0						it_english_borrowings
+rewiu	rewiu						0		en	[["rewiu", "przegląd", "synonym"], ["rewiu", "sprawdzenie", "synonym"]]			it_english_borrowings
+przegląd							0						it_english_borrowings
+sprawdzenie							0						it_english_borrowings
+rolap	rolap						0		en	[["rolap", "konsolidowanie", "synonym"], ["rolap", "zwijanie", "synonym"]]			it_english_borrowings
+konsolidowanie							0						it_english_borrowings
+zwijanie							0						it_english_borrowings
+rut	rut						0		en	[["rut", "trasa", "synonym"], ["rut", "droga", "synonym"]]			it_english_borrowings
+rałt	rałt						0		en	[["rałt", "trasa", "synonym"], ["rałt", "droga", "synonym"]]			it_english_borrowings
+trasa							0						it_english_borrowings
+droga							0						it_english_borrowings
+ruter	ruter						0		en	[["ruter", "router", "synonym"]]			it_english_borrowings
+rałter	rałter						0		en	[["rałter", "router", "synonym"]]			it_english_borrowings
+router							0						it_english_borrowings
+rula	rula						0		en	[["rula", "reguła", "synonym"]]			it_english_borrowings
+rulka	rulka						0		en	[["rulka", "reguła", "synonym"]]			it_english_borrowings
+reguła							0						it_english_borrowings
+sampel	sampel						0		en	[["sampel", "próbka", "synonym"]]			it_english_borrowings
+próbka							0						it_english_borrowings
+zaskedżuluj	zaskedżuluj						0		en				it_english_borrowings
+szedżuluj	szedżuluj						0		en				it_english_borrowings
+snipet	snipet						0		en	[["snipet", "fragment", "synonym"]]			it_english_borrowings
+fragment							0						it_english_borrowings
+soket	soket						0		en	[["soket", "gniazdo", "synonym"]]			it_english_borrowings
+gniazdo							0						it_english_borrowings
+skrinszot	skrinszot						0		en				it_english_borrowings
+skrin	skrin						0		en				it_english_borrowings
+setapuj	setapuj						0		en	[["setapuj", "skonfiguruj", "synonym"]]			it_english_borrowings
+skonfiguruj							0						it_english_borrowings
+zszeruj	zszeruj						0		en	[["zszeruj", "udostępnij", "synonym"]]			it_english_borrowings
+udostępnij							0						it_english_borrowings
+spredszit	spredszit						0		en				it_english_borrowings
+saport	saport						0		en	[["saport", "wsparcie", "synonym"]]			it_english_borrowings
+wsparcie							0						it_english_borrowings
+es-qju-el	es-qju-el						0		en	[["es-qju-el", "SQL", "synonym"]]			it_english_borrowings
+sikłel	sikłel						0		en	[["sikłel", "SQL", "synonym"]]			it_english_borrowings
+SQL							0						it_english_borrowings
+stejkholder	stejkholder						0		en	[["stejkholder", "interesariusz", "synonym"]]			it_english_borrowings
+interesariusz							0						it_english_borrowings
+subdomena	subdomena						0		en	[["subdomena", "poddomena", "synonym"], ["subdomena", "podobszar", "synonym"]]			it_english_borrowings
+poddomena							0						it_english_borrowings
+podobszar							0						it_english_borrowings
+subset	subset						0		en	[["subset", "podzbiór", "synonym"]]			it_english_borrowings
+sabset	sabset						0		en	[["sabset", "podzbiór", "synonym"]]			it_english_borrowings
+podzbiór							0						it_english_borrowings
+templatka	templatka						0		en	[["templatka", "szablon", "synonym"]]			it_english_borrowings
+szablon							0						it_english_borrowings
+togiel	togiel						0		en	[["togiel", "przełącznik", "synonym"]]			it_english_borrowings
+togel	togel						0		en	[["togel", "przełącznik", "synonym"]]			it_english_borrowings
+przełącznik							0						it_english_borrowings
+trigerowanie	trigerowanie						0		en	[["trigerowanie", "wyzwalanie", "synonym"]]			it_english_borrowings
+wyzwalanie							0						it_english_borrowings
+trejs	trejs						0		en	[["trejs", "ślad", "synonym"], ["trejs", "ścieżka", "synonym"]]			it_english_borrowings
+ślad							0						it_english_borrowings
+ścieżka							0						it_english_borrowings
+tupla	tupla						0		en	[["tupla", "krotka", "synonym"]]			it_english_borrowings
+krotka							0						it_english_borrowings
+apdejtuj	apdejtuj						0		en	[["apdejtuj", "zaktualizuj", "synonym"]]			it_english_borrowings
+zaktualizuj							0						it_english_borrowings
+apgrejduj	apgrejduj						0		en	[["apgrejduj", "zaktualizuj", "synonym"], ["apgrejduj", "ulepsz", "synonym"]]			it_english_borrowings
+zaktualizuj							0						it_english_borrowings
+ulepsz							0						it_english_borrowings
+walidować	walidować						0		en	[["walidować", "potwierdzać", "synonym"]]			it_english_borrowings
+potwierdzać							0						it_english_borrowings
+wendor	wendor						0		en	[["wendor", "dostawca", "synonym"]]			it_english_borrowings
+dostawca							0						it_english_borrowings
+łep-pejdż	łep-pejdż						0		en				it_english_borrowings
+łebsajt	łebsajt						0		en	[["łebsajt", "witryna", "synonym"]]			it_english_borrowings
+witryna							0						it_english_borrowings
+wifi	wifi						0		en	[["wifi", "Wi-Fi", "synonym"]]			it_english_borrowings
+łajfaj	łajfaj						0		en	[["łajfaj", "Wi-Fi", "synonym"]]			it_english_borrowings
+Wi-Fi							0						it_english_borrowings
+łorkflow	łorkflow						0		en	[["łorkflow", "przepływ", "synonym"]]			it_english_borrowings
+przepływ							0						it_english_borrowings

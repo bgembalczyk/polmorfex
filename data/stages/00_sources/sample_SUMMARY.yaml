@@ -1,0 +1,577 @@
+stage: 00_sources
+stats:
+  per_source:
+    8tags: 555955
+    ban_pl: 718860
+    ban_pl_vulgarisms: 6482
+    ccpl: 439624
+    it_english_borrowings: 289
+    kaikki_enwiktionary: 2095571
+    kaikki_plwiktionary: 2192823
+    klauze_dog_names: 109
+    korba: 826569
+    morphynet: 117422
+    mtg_sociolect_wojcik: 15323
+    nkjp1m: 1215875
+    obserwatorium_uw: 2178
+    ojikm_korpus: 30344
+    ojikm_slownik: 485
+    plwordnet: 429650
+    polimorf: 8505685
+    polish_wfn: 262887
+    polish_youth_slang_classification: 74653
+    psychatog_mtg_slang: 5766
+    sgjp: 7458563
+    slangu_pl: 367
+    unisegments_metamorphosis: 203
+    wiktionary_prefixes: 659
+    wiktionary_suffixes: 1079
+    zabawa_english_loans: 669
+  total_records: 24958090
+tables:
+  8tags/sample_entries.tsv:
+    path: 8tags/sample_entries.tsv
+    storage: git
+    rows: 0
+    bytes: 112
+    sha256: bd146b045c54ff0e42c0096b5def98629849586b7c4000ba13e44d08b288ad91
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  ban_pl/sample_entries.tsv:
+    path: ban_pl/sample_entries.tsv
+    storage: git
+    rows: 0
+    bytes: 112
+    sha256: bd146b045c54ff0e42c0096b5def98629849586b7c4000ba13e44d08b288ad91
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  ban_pl_vulgarisms/sample_entries.tsv:
+    path: ban_pl_vulgarisms/sample_entries.tsv
+    storage: git
+    rows: 3
+    bytes: 274
+    sha256: aea00272f918db2ad8efd0c2d278641cd924e5dde28e4c8737d8dec073603f5c
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  ccpl/sample_entries.tsv:
+    path: ccpl/sample_entries.tsv
+    storage: git
+    rows: 145
+    bytes: 5877
+    sha256: 4a7dacb01f56e526c604fdc729943ea28ed78761f4c5a4d932cf486956157bb8
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  it_english_borrowings/sample_entries.tsv:
+    path: it_english_borrowings/sample_entries.tsv
+    storage: git
+    rows: 289
+    bytes: 20197
+    sha256: b91734673a7eb97f0cf3cfb4bbbf9d292daf0c53d955a2466b88c2b10ac9e4f0
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  kaikki_enwiktionary/sample_entries.tsv:
+    path: kaikki_enwiktionary/sample_entries.tsv
+    storage: git
+    rows: 681
+    bytes: 42861
+    sha256: 1dd12dd09ddb5ba98c19318586bab69e74e92243bd4887974ae12277e3ad9f3b
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  kaikki_plwiktionary/sample_entries.tsv:
+    path: kaikki_plwiktionary/sample_entries.tsv
+    storage: git
+    rows: 703
+    bytes: 49418
+    sha256: f526f1fa95f8310fd447816a6f2f24330841a8f46bb27f562b35b5a97bd55d6d
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  klauze_dog_names/sample_entries.tsv:
+    path: klauze_dog_names/sample_entries.tsv
+    storage: git
+    rows: 0
+    bytes: 112
+    sha256: bd146b045c54ff0e42c0096b5def98629849586b7c4000ba13e44d08b288ad91
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  korba/sample_entries.tsv:
+    path: korba/sample_entries.tsv
+    storage: git
+    rows: 266
+    bytes: 19646
+    sha256: f680377498a48bc626ac9ef1790c38a89459b0a2e1b477ea423e8e9e050951cf
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  morphynet/sample_entries.tsv:
+    path: morphynet/sample_entries.tsv
+    storage: git
+    rows: 40
+    bytes: 3104
+    sha256: 411ec779ce71a2a36d04ff15d01936bc581cd2026ea393cbada8bf977f8cf069
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  mtg_sociolect_wojcik/sample_entries.tsv:
+    path: mtg_sociolect_wojcik/sample_entries.tsv
+    storage: git
+    rows: 0
+    bytes: 112
+    sha256: bd146b045c54ff0e42c0096b5def98629849586b7c4000ba13e44d08b288ad91
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  nkjp1m/sample_entries.tsv:
+    path: nkjp1m/sample_entries.tsv
+    storage: git
+    rows: 389
+    bytes: 29380
+    sha256: 30de4c8096c45302f653c508cd66e90eaed9f35b501e7f03e9a7c955f87ce692
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  obserwatorium_uw/sample_entries.tsv:
+    path: obserwatorium_uw/sample_entries.tsv
+    storage: git
+    rows: 0
+    bytes: 112
+    sha256: bd146b045c54ff0e42c0096b5def98629849586b7c4000ba13e44d08b288ad91
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  ojikm_korpus/sample_entries.tsv:
+    path: ojikm_korpus/sample_entries.tsv
+    storage: git
+    rows: 0
+    bytes: 112
+    sha256: bd146b045c54ff0e42c0096b5def98629849586b7c4000ba13e44d08b288ad91
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  ojikm_slownik/sample_entries.tsv:
+    path: ojikm_slownik/sample_entries.tsv
+    storage: git
+    rows: 0
+    bytes: 112
+    sha256: bd146b045c54ff0e42c0096b5def98629849586b7c4000ba13e44d08b288ad91
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  plwordnet/sample_entries.tsv:
+    path: plwordnet/sample_entries.tsv
+    storage: git
+    rows: 140
+    bytes: 9968
+    sha256: 1d7758c9e9eccd1c78a22f01255eddbe6ccbb009fbdb9be552becbc08c381b45
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  polimorf/sample_entries.tsv:
+    path: polimorf/sample_entries.tsv
+    storage: git
+    rows: 2785
+    bytes: 332370
+    sha256: 182383fe36a6c2fdbf8cf4d4f52e8d45c684a043abff33fea38d41fca37194c0
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  polish_wfn/sample_entries.tsv:
+    path: polish_wfn/sample_entries.tsv
+    storage: git
+    rows: 0
+    bytes: 112
+    sha256: bd146b045c54ff0e42c0096b5def98629849586b7c4000ba13e44d08b288ad91
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  polish_youth_slang_classification/sample_entries.tsv:
+    path: polish_youth_slang_classification/sample_entries.tsv
+    storage: git
+    rows: 0
+    bytes: 112
+    sha256: bd146b045c54ff0e42c0096b5def98629849586b7c4000ba13e44d08b288ad91
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  psychatog_mtg_slang/sample_entries.tsv:
+    path: psychatog_mtg_slang/sample_entries.tsv
+    storage: git
+    rows: 0
+    bytes: 112
+    sha256: bd146b045c54ff0e42c0096b5def98629849586b7c4000ba13e44d08b288ad91
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  sgjp/sample_entries.tsv:
+    path: sgjp/sample_entries.tsv
+    storage: git
+    rows: 2426
+    bytes: 279338
+    sha256: 0a116655d1969c9db2ad2dfe984eea3deb0a0b10db670d6c226a02d46ac0b5c6
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  slangu_pl/sample_entries.tsv:
+    path: slangu_pl/sample_entries.tsv
+    storage: git
+    rows: 0
+    bytes: 112
+    sha256: bd146b045c54ff0e42c0096b5def98629849586b7c4000ba13e44d08b288ad91
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  unisegments_metamorphosis/sample_entries.tsv:
+    path: unisegments_metamorphosis/sample_entries.tsv
+    storage: git
+    rows: 203
+    bytes: 16600
+    sha256: 07be60f4d6304ba46e5a95ef8f9c383989b76224aac3300995dbd75898060b62
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  wiktionary_prefixes/sample_entries.tsv:
+    path: wiktionary_prefixes/sample_entries.tsv
+    storage: git
+    rows: 659
+    bytes: 36308
+    sha256: 88e5d944c7b53389d89d1d0bc2c0b7d4ba503ad7f73fa61cb276878809b828f8
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  wiktionary_suffixes/sample_entries.tsv:
+    path: wiktionary_suffixes/sample_entries.tsv
+    storage: git
+    rows: 1
+    bytes: 167
+    sha256: a70645a0f84ddbe794cc731f188bb9ade91c9d3154c2c89483e7f69eb796349e
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources
+  zabawa_english_loans/sample_entries.tsv:
+    path: zabawa_english_loans/sample_entries.tsv
+    storage: git
+    rows: 669
+    bytes: 34031
+    sha256: 7decb4625ee1b314268e25f6a8a5ab9ba4fdc59b7dc3f2003b311e2fc22e9c7a
+    columns:
+    - form
+    - lemma
+    - pos
+    - name_type
+    - qualifiers
+    - segmentation
+    - affix
+    - token
+    - formation
+    - origin
+    - links
+    - inflection
+    - base_pos
+    - sources

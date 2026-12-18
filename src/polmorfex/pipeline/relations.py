@@ -22,6 +22,7 @@ from polmorfex.core.parallel import parallel_map
 from polmorfex.core.sampling import in_pair_sample
 from polmorfex.core.source_flags import public_source_ids
 from polmorfex.core.word_readers import Entry, Reader, word_inputs
+from polmorfex.pipeline.parsed_sources import parsed_word_inputs
 from polmorfex.pipeline.words import BUCKETS, bucket_of, clean_word
 
 if TYPE_CHECKING:
@@ -155,11 +156,12 @@ def build_relations(
 ) -> Relations:
     """Write ``relations.tsv`` for the words of Stage 01."""
     output_dir = opts.output_dir
-    inputs = [
-        item
-        for item in word_inputs(opts.sources_dir, opts.downloads_dir, workers)
-        if item[0] in RELATION_SOURCES
-    ]
+    all_inputs = (
+        parsed_word_inputs(opts.parsed_sources_dir, workers)
+        if opts.parsed_sources_dir is not None
+        else word_inputs(opts.sources_dir, opts.downloads_dir, workers)
+    )
+    inputs = [item for item in all_inputs if item[0] in RELATION_SOURCES]
     public = public_source_ids(opts.sources_dir)
     words = read_column_set(words_path, "word")
     unrelated = set(words)

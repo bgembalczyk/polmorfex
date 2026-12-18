@@ -40,6 +40,7 @@ from polmorfex.core.readers import coarse_pos
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids
 from polmorfex.core.word_readers import Entry, Reader, word_inputs
+from polmorfex.pipeline.parsed_sources import parsed_word_inputs
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
@@ -98,6 +99,7 @@ class WordsOptions:
     output_dir: Path = DEFAULT_WORDS_DIR
     sample_modulus: int = DEFAULT_WORD_LIST_MODULUS
     workers: int | None = None
+    parsed_sources_dir: Path | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -341,7 +343,11 @@ def collect_words(options: WordsOptions | None = None) -> WordsResult:
     workers = worker_count(opts.workers)
     out = opts.output_dir
     summary_path = prepare_output_dir(out)
-    inputs = word_inputs(opts.sources_dir, opts.downloads_dir, workers)
+    inputs = (
+        parsed_word_inputs(opts.parsed_sources_dir, workers)
+        if opts.parsed_sources_dir is not None
+        else word_inputs(opts.sources_dir, opts.downloads_dir, workers)
+    )
     public = public_source_ids(opts.sources_dir)
     data_path = out / WORDS_FILENAME
     sample_path = out / f"sample_{WORDS_FILENAME}"

@@ -13,6 +13,7 @@ from polmorfex.core.paths import (
     DERIVATIONAL_SEG_DIRNAME,
     INFLECTIONAL_SEG_DIRNAME,
     MORPH_INVENTORY_DIRNAME,
+    PARSED_SOURCES_DIRNAME,
     WORD_RELATIONS_DIRNAME,
     WORDS_DIRNAME,
 )
@@ -40,6 +41,11 @@ from polmorfex.pipeline.morph_inventory import (
     MorphInventoryOptions,
     MorphInventoryResult,
     build_morph_inventory,
+)
+from polmorfex.pipeline.parsed_sources import (
+    ParsedSourcesOptions,
+    ParsedSourcesResult,
+    parse_sources,
 )
 from polmorfex.pipeline.word_relations import (
     WordRelationsOptions,
@@ -70,6 +76,7 @@ class PipelineOptions:
 class PipelineResult:
     """Results collected from every step of a full pipeline run."""
 
+    parsed_sources: ParsedSourcesResult
     words: WordsResult
     word_relations: WordRelationsResult
     base_lemmas: BaseLemmasResult
@@ -81,11 +88,12 @@ class PipelineResult:
 
 
 def run_pipeline(options: PipelineOptions | None = None) -> PipelineResult:
-    """Run all six morphological pipeline steps in dependency order."""
+    """Run all pipeline steps in dependency order."""
     t0 = time.perf_counter()
     opts = options if options is not None else PipelineOptions()
     stages = opts.stages_dir
 
+    parsed_dir = stages / PARSED_SOURCES_DIRNAME
     words_dir = stages / WORDS_DIRNAME
     base_dir = stages / BASE_LEMMAS_DIRNAME
     relations_dir = stages / WORD_RELATIONS_DIRNAME
@@ -94,12 +102,21 @@ def run_pipeline(options: PipelineOptions | None = None) -> PipelineResult:
     infl_seg_dir = stages / INFLECTIONAL_SEG_DIRNAME
     inventory_dir = stages / MORPH_INVENTORY_DIRNAME
 
+    parsed_res = parse_sources(
+        ParsedSourcesOptions(
+            sources_dir=opts.sources_dir,
+            downloads_dir=opts.downloads_dir,
+            output_dir=parsed_dir,
+            workers=opts.workers,
+        )
+    )
     words_res = collect_words(
         WordsOptions(
             sources_dir=opts.sources_dir,
             downloads_dir=opts.downloads_dir,
             output_dir=words_dir,
             workers=opts.workers,
+            parsed_sources_dir=parsed_dir,
         )
     )
     relations_res = build_word_relations(
@@ -109,6 +126,7 @@ def run_pipeline(options: PipelineOptions | None = None) -> PipelineResult:
             downloads_dir=opts.downloads_dir,
             output_dir=relations_dir,
             workers=opts.workers,
+            parsed_sources_dir=parsed_dir,
         )
     )
     base_res = collect_base_lemmas(
@@ -154,6 +172,7 @@ def run_pipeline(options: PipelineOptions | None = None) -> PipelineResult:
         )
     )
     return PipelineResult(
+        parsed_sources=parsed_res,
         words=words_res,
         word_relations=relations_res,
         base_lemmas=base_res,

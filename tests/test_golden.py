@@ -15,11 +15,13 @@ from polmorfex.pipeline import (
     DerivationalSegmentationOptions,
     InflectionalSegmentationOptions,
     MorphInventoryOptions,
+    ParsedSourcesOptions,
     WordRelationsOptions,
     build_morph_inventory,
     build_word_relations,
     collect_base_lemmas,
     detect_compounds,
+    parse_sources,
     segment_derivations,
     segment_inflections,
 )
@@ -72,20 +74,34 @@ def test_stage_outputs_match_golden_hashes(
     if compressed is not None:
         _set_compression(downloads_dir, compressed=compressed)
     out = tmp_path / "out"
+    parsed = tmp_path / "parsed"
+    parse_sources(
+        ParsedSourcesOptions(
+            sources_dir=sources_dir,
+            downloads_dir=downloads_dir,
+            output_dir=parsed,
+            workers=workers,
+        )
+    )
+    closed_sample = parsed / "polish_wfn" / "sample_entries.tsv"
+    assert len(closed_sample.read_text(encoding="utf-8").splitlines()) == 1
+    open_sample = parsed / "sgjp" / "sample_entries.tsv"
+    assert len(open_sample.read_text(encoding="utf-8").splitlines()) > 1
     collect_words(
         WordsOptions(
             sources_dir=sources_dir,
-            downloads_dir=downloads_dir,
+            downloads_dir=tmp_path / "absent",
             output_dir=out / "01",
             sample_modulus=1,
             workers=workers,
+            parsed_sources_dir=parsed,
         )
     )
     build_word_relations(
         WordRelationsOptions(
             words_dir=out / "01",
             sources_dir=sources_dir,
-            downloads_dir=downloads_dir,
+            downloads_dir=tmp_path / "absent",
             output_dir=out / "02",
             inflection_sample_modulus=1,
             identity_sample_modulus=1,
@@ -98,6 +114,7 @@ def test_stage_outputs_match_golden_hashes(
             derivation_sample_modulus=1,
             ambiguous_sample_modulus=1,
             workers=workers,
+            parsed_sources_dir=parsed,
         )
     )
 

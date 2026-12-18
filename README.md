@@ -53,6 +53,15 @@ wierszy danych włącznie zawierają w próbce wszystkie takie wiersze.
 Powyżej tego progu działa deterministyczne próbkowanie haszem BLAKE2b,
 z dotychczasową proporcją dla tabel, które już miały próbki.
 
+- **00 — sparsowane źródła (`data/stages/00_sources/`)** (`parse-sources`,
+  alias `stage00`): osobny `entries.tsv` dla każdego źródła, z danymi
+  odczytanymi przez czytniki przed scalaniem i filtrowaniem słów. Zachowuje
+  formę, lemat, tagi, kwalifikatory, segmentacje, formanty, relacje oraz
+  powtarzające się wystąpienia korpusowe. Pola z tabulatorami i znakami
+  nowej linii są zapisywane z użyciem znaków ucieczki JSON, a pola
+  `links` i `inflection` zawierają dane JSON. Dla każdego źródła powstaje
+  `sample_entries.tsv`, a wspólny `SUMMARY.yaml` podaje liczby rekordów.
+  Etapy 01 i 02 odczytują te eksporty.
 - **01 — lista słów (`data/stages/01_words/`)** (`words`, alias `stage01`):
   każdy unikatowy zapis (małymi literami) ze wszystkich źródeł z
   `data/sources/` (słowników i tekstów), z połączonymi metadanymi w
@@ -71,8 +80,8 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   słowa, bez adresów, wzmianek `@konto` i wyrazów z gwiazdką; ze słowników
   hasła i formy, bez definicji i przykładów. `SUMMARY.yaml` podaje liczbę
   słów z każdego źródła (`per_source`) i znanych tylko z niego
-  (`only_in_source`). Etapy 02–04 korzystają wyłącznie z lematów 6 źródeł
-  lematów, więc pozostałe źródła ich nie zmieniają.
+  (`only_in_source`). Tabele morfologiczne etapów 02–04 korzystają
+  z lematów 6 źródeł, a ogólne relacje etapu 02 z całej listy słów.
 
   Z listy usuwane są (z zapisem w `removed/`) adresy, e-maile i wzmianki
   `@konto`, kody i identyfikatory (`tl-wn322g`, `top10`), liczby z
@@ -165,6 +174,7 @@ Uruchomienie całego potoku albo poszczególnych kroków:
 uv run polmorfex run
 
 # lub pojedyncze kroki (aliasy `stage*` odpowiadają numerom etapów):
+uv run polmorfex parse-sources
 uv run polmorfex words
 uv run polmorfex word-relations
 uv run polmorfex base-lemmas

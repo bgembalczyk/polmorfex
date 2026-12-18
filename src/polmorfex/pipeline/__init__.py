@@ -27,6 +27,11 @@ from polmorfex.pipeline.morph_inventory import (
     MorphInventoryResult,
     build_morph_inventory,
 )
+from polmorfex.pipeline.parsed_sources import (
+    ParsedSourcesOptions,
+    ParsedSourcesResult,
+    parse_sources,
+)
 from polmorfex.pipeline.runner import (
     PipelineOptions,
     PipelineResult,
@@ -55,6 +60,8 @@ __all__ = [
     "InflectionalSegmentationResult",
     "MorphInventoryOptions",
     "MorphInventoryResult",
+    "ParsedSourcesOptions",
+    "ParsedSourcesResult",
     "PipelineOptions",
     "PipelineResult",
     "WordRelationsOptions",
@@ -67,6 +74,7 @@ __all__ = [
     "collect_words",
     "detect_compounds",
     "find_compound_chain",
+    "parse_sources",
     "run_pipeline",
     "segment_derivations",
     "segment_inflections",

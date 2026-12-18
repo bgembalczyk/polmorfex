@@ -14,8 +14,11 @@ from typing import TYPE_CHECKING, Any, NamedTuple
 import pyarrow.parquet as pq
 
 from polmorfex.core.readers import (
+    InflectionMeta,
     SourceInput,
     _iter_tab_rows,
+    _tab_meta,
+    _tag_pos_meta,
     declared_files,
     find_inputs,
     parse_korba,
@@ -48,6 +51,9 @@ class Entry(NamedTuple):
     origin: str = ""  # codes of the languages it was borrowed from
     # ``(word, other word, relation)``, which need not name ``form``
     links: tuple[tuple[str, str, str], ...] = ()
+    # Original groups and annotations used by morphological analysis.
+    inflection: tuple[tuple[str, ...], int, str] | None = None
+    base_pos: str = ""
 
 
 type Reader = Callable[[], Iterator[Entry]]
@@ -79,6 +85,7 @@ def _tab(lines: Iterable[str]) -> Iterator[Entry]:
             tag,
             "" if names == _COMMON_NAME else names,
             qualifiers.replace(",", "|"),
+            inflection=((parts[1].split(":", 1)[0],), _tab_meta(parts), tag),
         )
 
 
@@ -87,13 +94,24 @@ def _nkjp(lines: Iterable[str]) -> Iterator[Entry]:
         if not line:
             continue
         sentence = json.loads(line)
-        for form, lemma, tag in zip(
+        tags = sentence.get("tags") or [""] * len(sentence["tokens"])
+        rich_tags = sentence.get("tags") or sentence.get("poses")
+        for form, lemma, tag, rich_tag in zip(
             sentence["tokens"],
             sentence["lemmas"],
-            sentence.get("tags") or [""] * len(sentence["tokens"]),
+            tags,
+            rich_tags if rich_tags is not None else tags,
             strict=True,
         ):
-            yield Entry(form, lemma.split(":", 1)[0], tag, token=True)
+            base = lemma.split(":", 1)[0]
+            meta = _tag_pos_meta(rich_tag) if rich_tags is not None else 0
+            yield Entry(
+                form,
+                base,
+                tag,
+                token=True,
+                inflection=((base,), meta, rich_tag),
+            )
 
 
 def _morphynet(lines: Iterable[str]) -> Iterator[Entry]:
@@ -106,18 +124,23 @@ def _morphynet(lines: Iterable[str]) -> Iterator[Entry]:
             word_pos,
             affix=f"{affix}:{affix_type}",
             links=((word, base, "derivation"),),
+            base_pos=base_pos,
         )
 
 
 def _metamorphosis(lines: Iterable[str]) -> Iterator[Entry]:
     for line in lines:
         form, lemmas, upos, segmentation, *_ = line.split("\t")
-        for lemma in lemmas.split("|"):
+        group = tuple(lemmas.split("|"))
+        for i, lemma in enumerate(group):
             yield Entry(
                 form,
                 lemma,
                 _UPOS.get(upos, ""),
                 segmentation=segmentation.replace(" ", ""),
+                inflection=(group, int(InflectionMeta.HAS_NON_BREV), "")
+                if i == 0
+                else None,
             )
 
 
@@ -140,8 +163,16 @@ def _read_source(source: SourceInput) -> Iterator[Entry]:
 def _korba(path: Path, members: tuple[str, ...]) -> Iterator[Entry]:
     with zipfile.ZipFile(path) as archive:
         for member in members:
-            for form, lemmas, _, tag in parse_korba_xml(archive.read(member)):
-                yield Entry(form, lemmas[0], tag, token=True)
+            for form, lemmas, meta, tag in parse_korba_xml(
+                archive.read(member)
+            ):
+                yield Entry(
+                    form,
+                    lemmas[0],
+                    tag,
+                    token=True,
+                    inflection=(tuple(lemmas), meta, tag),
+                )
 
 
 def _wfn(path: Path) -> Iterator[Entry]:
@@ -153,14 +184,16 @@ def _wfn(path: Path) -> Iterator[Entry]:
     # A row names its parent by the node number of the first column.
     words = {row[0]: row[1] for row in rows if len(row) > 1}
     for row in rows:
-        if len(row) > 1:
-            parent = (
-                words.get(row[_WFN_PARENT], "")
-                if len(row) > _WFN_PARENT
-                else ""
-            )
-            links = ((row[1], parent, "derivation"),) if parent else ()
-            yield Entry(row[1], links=links)
+        if row == [""]:
+            continue
+        if len(row) != _WFN_PARENT + 1:
+            msg = f"Malformed row in {path}"
+            raise ValueError(msg)
+        parent_id = row[_WFN_PARENT]
+        links = (
+            ((row[1], words[parent_id], "derivation"),) if parent_id else ()
+        )
+        yield Entry(row[1], links=links)
 
 
 def _vulgarisms(paths: tuple[Path, ...]) -> Iterator[Entry]:

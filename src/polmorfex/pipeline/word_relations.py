@@ -2,6 +2,7 @@
 
 import time
 from dataclasses import dataclass, field
+from functools import partial
 from operator import itemgetter
 from sys import intern
 from typing import TYPE_CHECKING
@@ -27,12 +28,13 @@ from polmorfex.core.paths import (
     DEFAULT_WORDS_DIR,
     WORDS_FILENAME,
 )
-from polmorfex.core.readers import SourceInput, declared_files, find_inputs
+from polmorfex.core.readers import declared_files, find_inputs
 from polmorfex.core.source_flags import (
     INFLECTION_SOURCES,
     SourceFlag,
     public_source_mask,
 )
+from polmorfex.pipeline.parsed_sources import parsed_word_inputs
 from polmorfex.pipeline.polish_wfn import merge_polish_wfn, write_wfn_deferred
 from polmorfex.pipeline.relation_partition import (
     DerivMeta,
@@ -48,7 +50,11 @@ from polmorfex.pipeline.relations import build_relations, write_outside_log
 from polmorfex.sources import find_manifest
 
 if TYPE_CHECKING:
+    from collections.abc import Callable, Iterable, Iterator
     from pathlib import Path
+
+    from polmorfex.core.readers import RichRecord
+    from polmorfex.core.word_readers import Reader
 
 DEFAULT_INFLECTION_MODULUS = 1500
 DEFAULT_IDENTITY_MODULUS = 100
@@ -95,6 +101,7 @@ class WordRelationsOptions:
     ambiguous_sample_modulus: int = DEFAULT_AMBIGUOUS_MODULUS
     relation_sample_modulus: int = DEFAULT_RELATION_MODULUS
     workers: int | None = None
+    parsed_sources_dir: Path | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -169,10 +176,20 @@ def _init_allowed_lemmas(allowed: frozenset[str]) -> None:
     _WORKER_STATE["allowed"] = allowed
 
 
-def _collect_pairs(source: SourceInput) -> WorkerOutput:
+def _rich_records(reader: Reader) -> Iterator[RichRecord]:
+    for entry in reader():
+        if entry.inflection is not None:
+            lemmas, meta, tag = entry.inflection
+            yield entry.form, list(lemmas), meta, tag
+
+
+def _collect_pairs(
+    item: tuple[SourceFlag, Callable[[], Iterator[RichRecord]]],
+) -> WorkerOutput:
+    source, reader = item
     allowed = _WORKER_STATE["allowed"]
-    acc = _PairAccumulator(count_freq=source.source == SourceFlag.NKJP1M)
-    for form, raw_lemmas, meta, raw_tag in source.rich_records():
+    acc = _PairAccumulator(count_freq=source == SourceFlag.NKJP1M)
+    for form, raw_lemmas, meta, raw_tag in reader():
         lemmas = [
             lemma.strip().lower() for lemma in raw_lemmas if lemma.strip()
         ]
@@ -189,17 +206,11 @@ def _collect_pairs(source: SourceInput) -> WorkerOutput:
         pair: intern("|".join(sorted(tag_set)))
         for pair, tag_set in acc.tags.items()
     }
-    return source.source, acc.kept, acc.freq, packed_tags, acc.rejected
+    return source, acc.kept, acc.freq, packed_tags, acc.rejected
 
 
-def _load_morphynet_derivations(
-    sources_dir: Path,
-    allowed: frozenset[str],
-) -> tuple[dict[Pair, tuple[int, set[DerivMeta]]], dict[Pair, int]]:
-    kept: dict[Pair, tuple[int, set[DerivMeta]]] = {}
-    rejected: dict[Pair, int] = {}
+def _morphynet_rows(sources_dir: Path) -> Iterator[tuple[str, ...]]:
     manifest = find_manifest(sources_dir, SourceFlag.MORPHYNET.source_id)
-    # MorphyNet is committed, so no downloads directory is involved.
     (tsv_path,) = declared_files(manifest, sources_dir, ".tsv")
     with tsv_path.open("r", encoding="utf-8") as handle:
         for number, line in enumerate(handle, start=1):
@@ -207,27 +218,53 @@ def _load_morphynet_derivations(
             if len(parts) != _MORPHYNET_COLUMNS:
                 msg = f"Malformed row at {tsv_path}:{number}"
                 raise ValueError(msg)
-            sw, tw, sp, tp, morph, atype = parts
-            source_lemma = sw.strip().lower()
-            target_lemma = tw.strip().lower()
-            if not target_lemma or not is_word(target_lemma):
-                continue
-            pair: Pair = (target_lemma, source_lemma)
-            if (
-                source_lemma
-                and source_lemma != target_lemma
-                and source_lemma in allowed
-                and target_lemma in allowed
-            ):
-                meta = DerivMeta(morph, atype, sp, tp)
-                if pair not in kept:
-                    kept[pair] = (SourceFlag.MORPHYNET, {meta})
-                else:
-                    mask, metas = kept[pair]
-                    metas.add(meta)
-                    kept[pair] = (mask | SourceFlag.MORPHYNET, metas)
-            elif source_lemma != target_lemma:
-                rejected[pair] = rejected.get(pair, 0) | SourceFlag.MORPHYNET
+            yield tuple(parts)
+
+
+def _parsed_morphynet_rows(
+    readers: Iterable[Reader],
+) -> Iterator[tuple[str, ...]]:
+    for reader in readers:
+        for entry in reader():
+            for word, base, _ in entry.links:
+                morph, atype = entry.affix.rsplit(":", 1)
+                yield base, word, entry.base_pos, entry.pos, morph, atype
+
+
+def _parsed_wfn_links(readers: Iterable[Reader]) -> Iterator[Pair]:
+    for reader in readers:
+        for entry in reader():
+            for word, base, _ in entry.links:
+                yield word.lower(), base.lower()
+
+
+def _load_morphynet_derivations(
+    rows: Iterable[tuple[str, ...]],
+    allowed: frozenset[str],
+) -> tuple[dict[Pair, tuple[int, set[DerivMeta]]], dict[Pair, int]]:
+    kept: dict[Pair, tuple[int, set[DerivMeta]]] = {}
+    rejected: dict[Pair, int] = {}
+    for sw, tw, sp, tp, morph, atype in rows:
+        source_lemma = sw.strip().lower()
+        target_lemma = tw.strip().lower()
+        if not target_lemma or not is_word(target_lemma):
+            continue
+        pair: Pair = (target_lemma, source_lemma)
+        if (
+            source_lemma
+            and source_lemma != target_lemma
+            and source_lemma in allowed
+            and target_lemma in allowed
+        ):
+            meta = DerivMeta(morph, atype, sp, tp)
+            if pair not in kept:
+                kept[pair] = (SourceFlag.MORPHYNET, {meta})
+            else:
+                mask, metas = kept[pair]
+                metas.add(meta)
+                kept[pair] = (mask | SourceFlag.MORPHYNET, metas)
+        elif source_lemma != target_lemma:
+            rejected[pair] = rejected.get(pair, 0) | SourceFlag.MORPHYNET
     return kept, rejected
 
 
@@ -249,12 +286,26 @@ def _collect_inflections(
     PairAnnotations,
     dict[Pair, int],
 ]:
-    inputs = find_inputs(
-        opts.sources_dir,
-        opts.downloads_dir,
-        workers,
-        INFLECTION_SOURCES,
-    )
+    inputs: list[tuple[SourceFlag, Callable[[], Iterator[RichRecord]]]]
+    if opts.parsed_sources_dir is not None:
+        flags = {source.source_id: source for source in INFLECTION_SOURCES}
+        inputs = [
+            (flags[source], partial(_rich_records, reader))
+            for source, reader in parsed_word_inputs(
+                opts.parsed_sources_dir, workers
+            )
+            if source in flags
+        ]
+    else:
+        inputs = [
+            (source.source, source.rich_records)
+            for source in find_inputs(
+                opts.sources_dir,
+                opts.downloads_dir,
+                workers,
+                INFLECTION_SOURCES,
+            )
+        ]
     outputs = parallel_map(
         _collect_pairs,
         inputs,
@@ -321,11 +372,23 @@ def build_word_relations(
     raw_infl, infl_meta, annotations, rej_infl = _collect_inflections(
         opts, allowed, count
     )
-    raw_deriv, rej_deriv = _load_morphynet_derivations(
-        opts.sources_dir, allowed
-    )
+    morphynet_rows = _morphynet_rows(opts.sources_dir)
+    wfn_links = None
+    if opts.parsed_sources_dir is not None:
+        inputs = parsed_word_inputs(opts.parsed_sources_dir, count)
+        morphynet_rows = _parsed_morphynet_rows(
+            reader for source, reader in inputs if source == "morphynet"
+        )
+        wfn_links = _parsed_wfn_links(
+            reader for source, reader in inputs if source == "polish_wfn"
+        )
+    raw_deriv, rej_deriv = _load_morphynet_derivations(morphynet_rows, allowed)
     wfn_deferred = merge_polish_wfn(
-        raw_deriv, opts.sources_dir, opts.downloads_dir, allowed
+        raw_deriv,
+        opts.sources_dir,
+        opts.downloads_dir,
+        allowed,
+        links=wfn_links,
     )
     kept, removed = apply_filters(
         raw_infl.items(), STANDARD_FILTERS, itemgetter(0)

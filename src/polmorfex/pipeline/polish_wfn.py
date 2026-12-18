@@ -23,7 +23,7 @@ from polmorfex.pipeline.relation_partition import DerivMeta
 from polmorfex.sources import find_manifest
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Iterable, Iterator
     from pathlib import Path
 
 _AFFIX_LISTS = (
@@ -100,10 +100,14 @@ def merge_polish_wfn(
     sources_dir: Path,
     downloads_dir: Path,
     allowed: frozenset[str],
+    *,
+    links: Iterable[Pair] | None = None,
 ) -> list[tuple[Pair, str]]:
     """Add usable links to ``derivations``; return the deferred ones."""
-    manifest = find_manifest(sources_dir, SourceFlag.POLISH_WFN.source_id)
-    (path,) = declared_files(manifest, downloads_dir, ".zip")
+    if links is None:
+        manifest = find_manifest(sources_dir, SourceFlag.POLISH_WFN.source_id)
+        (path,) = declared_files(manifest, downloads_dir, ".zip")
+        links = _read_links(path)
     known = {
         (meta.morpheme, meta.affix_type)
         for _, metas in derivations.values()
@@ -118,7 +122,7 @@ def merge_polish_wfn(
         for meta in metas
     }
     deferred: list[tuple[Pair, str]] = []
-    for word, base in _read_links(path):
+    for word, base in links:
         pair = (word, base)
         if pair in derivations:
             mask, metas = derivations[pair]

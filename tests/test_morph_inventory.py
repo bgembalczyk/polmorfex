@@ -428,7 +428,7 @@ def test_morph_inventory_clitics_proper_names_and_nkjp_freq(
 
 
 def test_run_pipeline_executes_all_steps_end_to_end(tmp_path: Path) -> None:
-    """``run_pipeline`` creates all six step summaries cleanly."""
+    """``run_pipeline`` creates all stage summaries cleanly."""
     sources_dir, downloads_dir = _create_fixture_sources(tmp_path / "data")
     stages_dir = tmp_path / "stages"
 
@@ -441,6 +441,8 @@ def test_run_pipeline_executes_all_steps_end_to_end(tmp_path: Path) -> None:
         )
     )
 
+    assert result.parsed_sources.summary_path.is_file()
+    assert result.parsed_sources.records > 0
     assert result.base_lemmas.summary_path.is_file()
     assert result.word_relations.summary_path.is_file()
     assert result.derivations.summary_path.is_file()

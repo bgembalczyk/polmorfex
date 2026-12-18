@@ -1,0 +1,204 @@
+form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	sources
+angela	Angela	N			angel+a		0				[["Angela"], 2, ""]		unisegments_metamorphosis
+christian	Christian	N			christian		0				[["Christian"], 2, ""]		unisegments_metamorphosis
+gerwazyna	Gerwazyna	N			gerwazyn+a		0				[["Gerwazyna"], 2, ""]		unisegments_metamorphosis
+hermiony	Hermiona	N			hermion+y		0				[["Hermiona"], 2, ""]		unisegments_metamorphosis
+hermionę	Hermiona	N			hermion+ę		0				[["Hermiona"], 2, ""]		unisegments_metamorphosis
+hynek	Hynek	N			hynek		0				[["Hynek"], 2, ""]		unisegments_metamorphosis
+oliveira	Oliveira	N			oliveir+a		0				[["Oliveira"], 2, ""]		unisegments_metamorphosis
+salander	Salander	N			salander		0				[["Salander"], 2, ""]		unisegments_metamorphosis
+swann	Swann	N			swann		0				[["Swann"], 2, ""]		unisegments_metamorphosis
+sylas	Sylas	N			sylas		0				[["Sylas"], 2, ""]		unisegments_metamorphosis
+aby	aby				a+by		0				[["aby"], 2, ""]		unisegments_metamorphosis
+ależ	ależ				ale+ż		0				[["ależ"], 2, ""]		unisegments_metamorphosis
+babcia	babcia	N			babci+a		0				[["babcia"], 2, ""]		unisegments_metamorphosis
+beztrosko	beztrosko	R			bez+trosk+o		0				[["beztrosko"], 2, ""]		unisegments_metamorphosis
+bowiem	bowiem				bo+wie+m		0				[["bowiem"], 2, ""]		unisegments_metamorphosis
+brakuje	brakować	V			brak+uje		0				[["brakować"], 2, ""]		unisegments_metamorphosis
+broń	broń	N			broń		0				[["broń"], 2, ""]		unisegments_metamorphosis
+byle	byle	V			byle		0				[["byle"], 2, ""]		unisegments_metamorphosis
+były	być	V			by+ł+y		0				[["być"], 2, ""]		unisegments_metamorphosis
+jesteś	być	V			jest+e+ś		0				[["być"], 2, ""]		unisegments_metamorphosis
+jesteśmy	być	V			jest+e+śmy		0				[["być"], 2, ""]		unisegments_metamorphosis
+chce	chcieć	V			chc+e		0				[["chcieć"], 2, ""]		unisegments_metamorphosis
+chciałabym	chcieć				chci+a+ł+a+by+m		0				[["chcieć", "by", "być"], 2, ""]		unisegments_metamorphosis
+chciałabym	by				chci+a+ł+a+by+m		0						unisegments_metamorphosis
+chciałabym	być				chci+a+ł+a+by+m		0						unisegments_metamorphosis
+chodzi	chodzić	V			chodz+i		0				[["chodzić"], 2, ""]		unisegments_metamorphosis
+chyba	chyba				chyb+a		0				[["chyba"], 2, ""]		unisegments_metamorphosis
+cierpienie	cierpienie	N			cierpi+e+ni+e		0				[["cierpienie"], 2, ""]		unisegments_metamorphosis
+ciszę	cisza	N			cisz+ę		0				[["cisza"], 2, ""]		unisegments_metamorphosis
+ciągle	ciągle	R			ciąg+l+e		0				[["ciągle"], 2, ""]		unisegments_metamorphosis
+cmentarzu	cmentarz	N			cmentarz+u		0				[["cmentarz"], 2, ""]		unisegments_metamorphosis
+coś	coś				c+o+ś		0				[["coś"], 2, ""]		unisegments_metamorphosis
+czeka	czekać	V			czek+a		0				[["czekać"], 2, ""]		unisegments_metamorphosis
+ludzie	człowiek	N			ludz+ie		0				[["człowiek"], 2, ""]		unisegments_metamorphosis
+dalej	daleko	R			dal+ej		0				[["daleko"], 2, ""]		unisegments_metamorphosis
+daszkiem	daszek	N			dasz+ki+em		0				[["daszek"], 2, ""]		unisegments_metamorphosis
+datę	data	N			dat+ę		0				[["data"], 2, ""]		unisegments_metamorphosis
+dawać	dawać	V			d+a+w+a+ć		0				[["dawać"], 2, ""]		unisegments_metamorphosis
+dobrego	dobry	J			dobr+ego		0				[["dobry"], 2, ""]		unisegments_metamorphosis
+dojść	dojść	V			do+jś+ć		0				[["dojść"], 2, ""]		unisegments_metamorphosis
+doszła	dojść	V			do+sz+ł+a		0				[["dojść"], 2, ""]		unisegments_metamorphosis
+drugiej	drugi	J			drugi+ej		0				[["drugi"], 2, ""]		unisegments_metamorphosis
+dużo	dużo	R			duż+o		0				[["dużo"], 2, ""]		unisegments_metamorphosis
+dwudziesty	dwudziesty	J			dw+u+dzies+t+y		0				[["dwudziesty"], 2, ""]		unisegments_metamorphosis
+epoki	epoka	N			epok+i		0				[["epoka"], 2, ""]		unisegments_metamorphosis
+formy	forma	N			form+y		0				[["forma"], 2, ""]		unisegments_metamorphosis
+gdzie	gdzie	R			g+dz+ie		0				[["gdzie"], 2, ""]		unisegments_metamorphosis
+grubsza	gruby	J			grub+sz+a		0				[["gruby"], 2, ""]		unisegments_metamorphosis
+głos	głos	N			głos		0				[["głos"], 2, ""]		unisegments_metamorphosis
+głowy	głowa	N			głow+y		0				[["głowa"], 2, ""]		unisegments_metamorphosis
+historię	historia	N			histori+ę		0				[["historia"], 2, ""]		unisegments_metamorphosis
+inni	inny	J			in+n+i		0				[["inny"], 2, ""]		unisegments_metamorphosis
+innych	inny	J			in+n+ych		0				[["inny"], 2, ""]		unisegments_metamorphosis
+istnieją	istnieć	V			ist+ni+e+ją		0				[["istnieć"], 2, ""]		unisegments_metamorphosis
+szło	iść	V			sz+ł+o		0				[["iść"], 2, ""]		unisegments_metamorphosis
+jakimś	jakiś				j+ak+im+ś		0				[["jakiś"], 2, ""]		unisegments_metamorphosis
+jako	jako				j+ak+o		0				[["jako"], 2, ""]		unisegments_metamorphosis
+jazdy	jazda	N			jazd+y		0				[["jazda"], 2, ""]		unisegments_metamorphosis
+jednej	jeden	J			jedn+ej		0				[["jeden"], 2, ""]		unisegments_metamorphosis
+jednym	jeden	J			jedn+ym		0				[["jeden"], 2, ""]		unisegments_metamorphosis
+jednak	jednak				jedn+ak		0				[["jednak"], 2, ""]		unisegments_metamorphosis
+karmić	karmić	V			karm+i+ć		0				[["karmić"], 2, ""]		unisegments_metamorphosis
+kieszeni	kieszeń	N			kieszen+i		0				[["kieszeń"], 2, ""]		unisegments_metamorphosis
+kilka	kilka				kilk+a		0				[["kilka"], 2, ""]		unisegments_metamorphosis
+kilku	kilka				k+ilk+u		0				[["kilka"], 2, ""]		unisegments_metamorphosis
+kobieta	kobieta	N			kobiet+a		0				[["kobieta"], 2, ""]		unisegments_metamorphosis
+kolejna	kolejny	J			kolej+n+a		0				[["kolejny"], 2, ""]		unisegments_metamorphosis
+końcu	koniec	N			końc+u		0				[["koniec"], 2, ""]		unisegments_metamorphosis
+krótko	krótko	R			krót+k+o		0				[["krótko"], 2, ""]		unisegments_metamorphosis
+które	który				k+tór+e		0				[["który"], 2, ""]		unisegments_metamorphosis
+którego	który				k+tór+ego		0				[["który"], 2, ""]		unisegments_metamorphosis
+który	który				k+tór+y		0				[["który"], 2, ""]		unisegments_metamorphosis
+którą	który				k+tór+ą		0				[["który"], 2, ""]		unisegments_metamorphosis
+lekką	lekki	J			lek+k+ą		0				[["lekki"], 2, ""]		unisegments_metamorphosis
+miejsce	miejsce	N			miejsc+e		0				[["miejsce"], 2, ""]		unisegments_metamorphosis
+masz	mieć	V			m+a+sz		0				[["mieć"], 2, ""]		unisegments_metamorphosis
+miałam	mieć				mia+ł+a+m		0				[["mieć", "być"], 2, ""]		unisegments_metamorphosis
+miałam	być				mia+ł+a+m		0						unisegments_metamorphosis
+między	między				międz+y		0				[["między"], 2, ""]		unisegments_metamorphosis
+mocno	mocno	R			moc+n+o		0				[["mocno"], 2, ""]		unisegments_metamorphosis
+musimy	musieć	V			mus+i+my		0				[["musieć"], 2, ""]		unisegments_metamorphosis
+my	my				my		0				[["my"], 2, ""]		unisegments_metamorphosis
+nam	my				n+am		0				[["my"], 2, ""]		unisegments_metamorphosis
+nami	my				n+ami		0				[["my"], 2, ""]		unisegments_metamorphosis
+myślał	myśleć	V			myśl+a+ł		0				[["myśleć"], 2, ""]		unisegments_metamorphosis
+najwyraźniej	najwyraźniej				naj+wy+raź+n+iej		0				[["najwyraźniej"], 2, ""]		unisegments_metamorphosis
+naprawdę	naprawdę				na+praw+d+ę		0				[["naprawdę"], 2, ""]		unisegments_metamorphosis
+nic	nic				ni+c		0				[["nic"], 2, ""]		unisegments_metamorphosis
+nie	nie				nie		0				[["nie"], 2, ""]		unisegments_metamorphosis
+niechętnie	niechętnie	R			nie+chęt+n+ie		0				[["niechętnie"], 2, ""]		unisegments_metamorphosis
+niemiecki	niemiecki	J			niemiec+k+i		0				[["niemiecki"], 2, ""]		unisegments_metamorphosis
+niewielkiego	niewielki	J			nie+wiel+ki+ego		0				[["niewielki"], 2, ""]		unisegments_metamorphosis
+nim	nim				n+im		0				[["nim"], 2, ""]		unisegments_metamorphosis
+nocy	noc	N			noc+y		0				[["noc"], 2, ""]		unisegments_metamorphosis
+nowej	nowy	J			now+ej		0				[["nowy"], 2, ""]		unisegments_metamorphosis
+nowy	nowy	J			now+y		0				[["nowy"], 2, ""]		unisegments_metamorphosis
+obaj	oba				ob+aj		0				[["oba"], 2, ""]		unisegments_metamorphosis
+obu	oba				ob+u		0				[["oba"], 2, ""]		unisegments_metamorphosis
+obecnością	obecność	N			obec+n+ości+ą		0				[["obecność"], 2, ""]		unisegments_metamorphosis
+oczywiście	oczywiście	R			ocz+y+w+iśc+ie		0				[["oczywiście"], 2, ""]		unisegments_metamorphosis
+oczyścić	oczyścić	V			o+czyśc+i+ć		0				[["oczyścić"], 2, ""]		unisegments_metamorphosis
+oddech	oddech	N			od+dech		0				[["oddech"], 2, ""]		unisegments_metamorphosis
+ogromny	ogromny	J			o+grom+n+y		0				[["ogromny"], 2, ""]		unisegments_metamorphosis
+ogromną	ogromny	J			o+grom+n+ą		0				[["ogromny"], 2, ""]		unisegments_metamorphosis
+je	on				je		0				[["on"], 2, ""]		unisegments_metamorphosis
+nich	on				n+ich		0				[["on"], 2, ""]		unisegments_metamorphosis
+niej	on				ni+ej		0				[["on"], 2, ""]		unisegments_metamorphosis
+nim	on				n+im		0				[["on"], 2, ""]		unisegments_metamorphosis
+nim	on				n+im		0				[["on"], 2, ""]		unisegments_metamorphosis
+nią	on				n+ią		0				[["on"], 2, ""]		unisegments_metamorphosis
+otarła	otrzeć	V			o+tar+ł+a		0				[["otrzeć"], 2, ""]		unisegments_metamorphosis
+panu	pan	N			pan+u		0				[["pan"], 2, ""]		unisegments_metamorphosis
+par	para	N			par		0				[["para"], 2, ""]		unisegments_metamorphosis
+parę	parę				par+ę		0				[["parę"], 2, ""]		unisegments_metamorphosis
+patrzyli	patrzyć	V			patrz+y+l+i		0				[["patrzyć"], 2, ""]		unisegments_metamorphosis
+paznokcie	paznokieć	N			paz+nokc+ie		0				[["paznokieć"], 2, ""]		unisegments_metamorphosis
+padło	paść	V			pad+ł+o		0				[["paść"], 2, ""]		unisegments_metamorphosis
+pewnością	pewność	N			pewn+ości+ą		0				[["pewność"], 2, ""]		unisegments_metamorphosis
+pełnym	pełny	J			pełn+y+m		0				[["pełny"], 2, ""]		unisegments_metamorphosis
+pełną	pełny	J			pełn+ą		0				[["pełny"], 2, ""]		unisegments_metamorphosis
+pierwsze	pierwszy	J			pierw+sz+e		0				[["pierwszy"], 2, ""]		unisegments_metamorphosis
+pięknie	pięknie	R			piękn+ie		0				[["pięknie"], 2, ""]		unisegments_metamorphosis
+początku	początek	N			po+cząt+k+u		0				[["początek"], 2, ""]		unisegments_metamorphosis
+podobno	podobno				po+dob+n+o		0				[["podobno"], 2, ""]		unisegments_metamorphosis
+podobny	podobny	J			po+dob+n+y		0				[["podobny"], 2, ""]		unisegments_metamorphosis
+powiedzieć	powiedzieć	V			po+wiedz+ie+ć		0				[["powiedzieć"], 2, ""]		unisegments_metamorphosis
+powiem	powiedzieć	V			po+wi+e+m		0				[["powiedzieć"], 2, ""]		unisegments_metamorphosis
+prezes	prezes	N			prezes		0				[["prezes"], 2, ""]		unisegments_metamorphosis
+przekonała	przekonać	V			prze+kon+a+ł+a		0				[["przekonać"], 2, ""]		unisegments_metamorphosis
+przewagę	przewaga	N			prze+wag+ę		0				[["przewaga"], 2, ""]		unisegments_metamorphosis
+przeżyć	przeżyć	V			prze+ży+ć		0				[["przeżyć"], 2, ""]		unisegments_metamorphosis
+przyniosła	przynieść	V			przy+nios+ł+a		0				[["przynieść"], 2, ""]		unisegments_metamorphosis
+przynosił	przynosić	V			przy+nos+i+ł		0				[["przynosić"], 2, ""]		unisegments_metamorphosis
+przyszłości	przyszłość	N			przy+sz+ł+ośc+i		0				[["przyszłość"], 2, ""]		unisegments_metamorphosis
+pytał	pytać	V			pyt+a+ł		0				[["pytać"], 2, ""]		unisegments_metamorphosis
+pół	pół				pół		0				[["pół"], 2, ""]		unisegments_metamorphosis
+później	późno	R			późn+iej		0				[["późno"], 2, ""]		unisegments_metamorphosis
+rodzinna	rodzinny	J			rodz+in+n+a		0				[["rodzinny"], 2, ""]		unisegments_metamorphosis
+lat	rok	N			lat		0				[["rok"], 2, ""]		unisegments_metamorphosis
+rynku	rynek	N			rynk+u		0				[["rynek"], 2, ""]		unisegments_metamorphosis
+rzeczy	rzecz	N			rzecz+y		0				[["rzecz"], 2, ""]		unisegments_metamorphosis
+rzeki	rzeka	N			rzek+i		0				[["rzeka"], 2, ""]		unisegments_metamorphosis
+sensem	sens	N			sens+em		0				[["sens"], 2, ""]		unisegments_metamorphosis
+sir	sir	N			sir		0				[["sir"], 2, ""]		unisegments_metamorphosis
+skłonność	skłonność	N			s+kłon+n+ość		0				[["skłonność"], 2, ""]		unisegments_metamorphosis
+spojrzenia	spojrzenie	N			s+po+jrze+ni+a		0				[["spojrzenie"], 2, ""]		unisegments_metamorphosis
+sposób	sposób	N			s+po+sób		0				[["sposób"], 2, ""]		unisegments_metamorphosis
+sprawach	sprawa	N			s+praw+ach		0				[["sprawa"], 2, ""]		unisegments_metamorphosis
+stron	strona	N			stron		0				[["strona"], 2, ""]		unisegments_metamorphosis
+szarym	szary	J			szar+ym		0				[["szary"], 2, ""]		unisegments_metamorphosis
+szkole	szkoła	N			szkol+e		0				[["szkoła"], 2, ""]		unisegments_metamorphosis
+sądzę	sądzić	V			sądz+ę		0				[["sądzić"], 2, ""]		unisegments_metamorphosis
+ta	ten				t+a		0				[["ten"], 2, ""]		unisegments_metamorphosis
+te	ten				t+e		0				[["ten"], 2, ""]		unisegments_metamorphosis
+ten	ten				t+en		0				[["ten"], 2, ""]		unisegments_metamorphosis
+ten	ten				t+en		0				[["ten"], 2, ""]		unisegments_metamorphosis
+to	ten				t+o		0				[["ten"], 2, ""]		unisegments_metamorphosis
+tejże	tenże				t+ej+że		0				[["tenże"], 2, ""]		unisegments_metamorphosis
+trudem	trud	N			trud+em		0				[["trud"], 2, ""]		unisegments_metamorphosis
+typu	typ	N			typ+u		0				[["typ"], 2, ""]		unisegments_metamorphosis
+ukłucie	ukłucie	N			u+kłuci+e		0				[["ukłucie"], 2, ""]		unisegments_metamorphosis
+uliczce	uliczka	N			ulicz+c+e		0				[["uliczka"], 2, ""]		unisegments_metamorphosis
+umowy	umowa	N			u+mow+y		0				[["umowa"], 2, ""]		unisegments_metamorphosis
+ułożył	ułożyć	V			u+łoż+y+ł		0				[["ułożyć"], 2, ""]		unisegments_metamorphosis
+uśmiechnął	uśmiechnąć	V			u+śmiech+ną+ł		0				[["uśmiechnąć"], 2, ""]		unisegments_metamorphosis
+we	w				we		0				[["w"], 2, ""]		unisegments_metamorphosis
+wasze	wasz				w+asz+e		0				[["wasz"], 2, ""]		unisegments_metamorphosis
+ważniejsze	ważny	J			waż+ni+ej+sz+e		0				[["ważny"], 2, ""]		unisegments_metamorphosis
+wcześniej	wcześnie	R			w+cześ+n+iej		0				[["wcześnie"], 2, ""]		unisegments_metamorphosis
+wesoło	wesoło	R			wesoł+o		0				[["wesoło"], 2, ""]		unisegments_metamorphosis
+widać	widać	V			wid+a+ć		0				[["widać"], 2, ""]		unisegments_metamorphosis
+widzi	widzieć	V			widz+i		0				[["widzieć"], 2, ""]		unisegments_metamorphosis
+wizyt	wizyta	N			wizyt		0				[["wizyta"], 2, ""]		unisegments_metamorphosis
+wodą	woda	N			wod+ą		0				[["woda"], 2, ""]		unisegments_metamorphosis
+wracali	wracać	V			wrac+a+l+i		0				[["wracać"], 2, ""]		unisegments_metamorphosis
+wspólnego	wspólny	J			w+spól+n+ego		0				[["wspólny"], 2, ""]		unisegments_metamorphosis
+wszystkich	wszystek				wsz+y+st+k+ich		0				[["wszystek"], 2, ""]		unisegments_metamorphosis
+wszystkie	wszystek				wsz+y+st+ki+e		0				[["wszystek"], 2, ""]		unisegments_metamorphosis
+wszystkiego	wszystko				wsz+y+st+ki+ego		0				[["wszystko"], 2, ""]		unisegments_metamorphosis
+wszystkim	wszystko				wsz+y+st+k+im		0				[["wszystko"], 2, ""]		unisegments_metamorphosis
+wami	wy				w+ami		0				[["wy"], 2, ""]		unisegments_metamorphosis
+wydając	wydawać	V			wy+d+a+jąc		0				[["wydawać"], 2, ""]		unisegments_metamorphosis
+wówczas	wówczas	R			w+ów+czas		0				[["wówczas"], 2, ""]		unisegments_metamorphosis
+własne	własny	J			włas+n+e		0				[["własny"], 2, ""]		unisegments_metamorphosis
+właśnie	właśnie				właś+n+ie		0				[["właśnie"], 2, ""]		unisegments_metamorphosis
+zadanie	zadanie	N			za+d+a+ni+e		0				[["zadanie"], 2, ""]		unisegments_metamorphosis
+zapytał	zapytać	V			za+pyt+a+ł		0				[["zapytać"], 2, ""]		unisegments_metamorphosis
+znaczy	znaczyć	V			znacz+y		0				[["znaczyć"], 2, ""]		unisegments_metamorphosis
+zniknęła	zniknąć	V			z+nik+nę+ł+a		0				[["zniknąć"], 2, ""]		unisegments_metamorphosis
+znosić	znosić	V			z+nos+i+ć		0				[["znosić"], 2, ""]		unisegments_metamorphosis
+znów	znów				z+nów		0				[["znów"], 2, ""]		unisegments_metamorphosis
+zrobić	zrobić	V			z+rob+i+ć		0				[["zrobić"], 2, ""]		unisegments_metamorphosis
+zwrócił	zwrócić	V			z+wróc+i+ł		0				[["zwrócić"], 2, ""]		unisegments_metamorphosis
+złota	złoto	N			złot+a		0				[["złoto"], 2, ""]		unisegments_metamorphosis
+łóżku	łóżko	N			łóż+k+u		0				[["łóżko"], 2, ""]		unisegments_metamorphosis
+ścianie	ściana	N			ścian+ie		0				[["ściana"], 2, ""]		unisegments_metamorphosis
+śmiercią	śmierć	N			śmierci+ą		0				[["śmierć"], 2, ""]		unisegments_metamorphosis
+śnieg	śnieg	N			śnieg		0				[["śnieg"], 2, ""]		unisegments_metamorphosis
+śniło	śnić	V			śn+i+ł+o		0				[["śnić"], 2, ""]		unisegments_metamorphosis
+śpiew	śpiew	N			śpiew		0				[["śpiew"], 2, ""]		unisegments_metamorphosis
+żona	żona	N			żon+a		0				[["żona"], 2, ""]		unisegments_metamorphosis
+życia	życie	N			życi+a		0				[["życie"], 2, ""]		unisegments_metamorphosis
+życiu	życie	N			życi+u		0				[["życie"], 2, ""]		unisegments_metamorphosis

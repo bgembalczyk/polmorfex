@@ -71,6 +71,7 @@ def test_domain_and_stage_aliases_parse() -> None:
     """Domain commands, legacy ``stage*`` aliases, and ``run`` parse."""
     parser = _build_parser()
     assert parser.parse_args(["run", "--workers", "2"]).command == "run"
+    assert parser.parse_args(["stage00"]).command == "stage00"
     assert parser.parse_args(["stage01"]).command == "stage01"
     assert parser.parse_args(["base-lemmas"]).command == "base-lemmas"
     args = parser.parse_args(["stage03c", "--stage03b-dir", "custom_dir"])

@@ -1,0 +1,141 @@
+form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	sources
+wschodniogrenlandzki	wschodniogrenlandzki	J					0						plwordnet
+kamper	kamper	N					0						plwordnet
+torreja	torreja	N					0						plwordnet
+listownie	listownie	R					0						plwordnet
+takiż	takiż	J					0						plwordnet
+uefektywnić	uefektywnić	V					0						plwordnet
+patrzyć	patrzyć	V					0						plwordnet
+dozownica	dozownica	N					0						plwordnet
+podschemat	podschemat	N					0						plwordnet
+brzękadełko	brzękadełko	N		zdrobn.			0						plwordnet
+elasmozaur	elasmozaur	N					0						plwordnet
+preparatyka	preparatyka	N					0						plwordnet
+przeciwstawienie	przeciwstawienie	N					0						plwordnet
+obanderolować	obanderolować	V					0						plwordnet
+inozaur	inozaur	N					0						plwordnet
+niepohamowany	niepohamowany	J					0						plwordnet
+przeładować	przeładować	V					0						plwordnet
+galonik	galonik	N		zdrobn.			0						plwordnet
+cefaloglicyna	cefaloglicyna	N					0						plwordnet
+pokorność	pokorność	N					0						plwordnet
+rapt	rapt	N					0						plwordnet
+spacyfikować	spacyfikować	V					0						plwordnet
+folklor	folklor	N					0						plwordnet
+detergent	detergent	N					0						plwordnet
+dopełniaczowy	dopełniaczowy	J					0						plwordnet
+interferować	interferować	V					0						plwordnet
+zwijacz	zwijacz	N					0						plwordnet
+tłumok	tłumok	N					0						plwordnet
+dojrzewanie	dojrzewanie	N					0						plwordnet
+namorzyny	namorzyny	N					0						plwordnet
+pigwowy	pigwowy	J					0						plwordnet
+biomedyk	biomedyk	N					0						plwordnet
+higrometr	higrometr	N					0						plwordnet
+zurbanizowanie	zurbanizowanie	N					0						plwordnet
+terminowość	terminowość	N					0						plwordnet
+refrenistka	refrenistka	N					0						plwordnet
+półtrup	półtrup	N					0						plwordnet
+Abakanowicz	Abakanowicz	N					0						plwordnet
+nasączać	nasączać	V					0						plwordnet
+wtaszczyć	wtaszczyć	V					0						plwordnet
+amniopunkcja	amniopunkcja	N					0						plwordnet
+etyloamina	etyloamina	N					0						plwordnet
+utopistka	utopistka	N					0						plwordnet
+gratis	gratis	R					0						plwordnet
+dziesięcioliterowy	dziesięcioliterowy	J					0						plwordnet
+							0			[["wielowahaczowy", "wahacz", "family"]]			plwordnet
+							0			[["ramia", "rami", "family"]]			plwordnet
+							0			[["zwierzę", "odzwierzęcy", "family"]]			plwordnet
+							0			[["cielę", "cielec", "family"]]			plwordnet
+							0			[["kanalik", "kanał", "derivation"]]			plwordnet
+							0			[["prać", "przeprać", "family"]]			plwordnet
+							0			[["migdałowy", "migdał", "family"]]			plwordnet
+							0			[["demon", "demoniczny", "family"]]			plwordnet
+							0			[["deska", "deskowaty", "family"]]			plwordnet
+							0			[["piarżysty", "piarg", "family"]]			plwordnet
+							0			[["korzeń", "wykorzenić", "family"]]			plwordnet
+							0			[["antypartyjny", "partia", "family"]]			plwordnet
+							0			[["ciemnoczerwony", "czerwony", "family"]]			plwordnet
+							0			[["politura", "politurowanie", "family"]]			plwordnet
+							0			[["siedmioletni", "lata", "family"]]			plwordnet
+							0			[["zjeść", "jeść", "family"]]			plwordnet
+							0			[["diakon", "diakonat", "family"]]			plwordnet
+							0			[["równokątny", "równy", "family"]]			plwordnet
+							0			[["pigment", "pigmentowy", "family"]]			plwordnet
+							0			[["macha", "maska", "derivation"]]			plwordnet
+							0			[["nasępić", "sępić", "family"]]			plwordnet
+							0			[["francuski", "półfrancuski", "family"]]			plwordnet
+							0			[["chrząstka", "chrząstkozrost", "family"]]			plwordnet
+							0			[["kopa", "kopiasty", "family"]]			plwordnet
+							0			[["asturyjski", "asturyjski", "family"]]			plwordnet
+							0			[["wachlarzykowaty", "wachlarzyk", "family"]]			plwordnet
+							0			[["gegra", "geografia", "family"]]			plwordnet
+							0			[["ateńczyk", "Ateny", "family"]]			plwordnet
+							0			[["płatny", "bezpłatny", "antonym"]]			plwordnet
+							0			[["nepalski", "Nepalczyk", "family"]]			plwordnet
+							0			[["wbiegnąć", "wbiegać", "family"]]			plwordnet
+							0			[["kardioida", "kardioidalny", "family"]]			plwordnet
+							0			[["waciany", "wata", "family"]]			plwordnet
+							0			[["międzygatunkowy", "wewnątrzgatunkowy", "antonym"]]			plwordnet
+							0			[["amerykański", "Ameryka", "family"]]			plwordnet
+							0			[["peryferyjny", "peryferie", "family"]]			plwordnet
+							0			[["stopień", "dziesięciostopniowy", "family"]]			plwordnet
+							0			[["mocny", "słaby", "antonym"]]			plwordnet
+							0			[["Bh", "bohr", "synonym"]]			plwordnet
+							0			[["sn", "sten", "synonym"]]			plwordnet
+							0			[["backhand", "bekhend", "synonym"]]			plwordnet
+							0			[["białas", "bladziuch", "synonym"], ["białas", "bledziuch", "synonym"], ["bladziuch", "bledziuch", "synonym"]]			plwordnet
+							0			[["bąbel", "pęcherz", "synonym"], ["bąbel", "pęcherzyk", "synonym"], ["pęcherz", "pęcherzyk", "synonym"]]			plwordnet
+							0			[["duszpasterski", "pastoralny", "synonym"]]			plwordnet
+							0			[["koncesja", "pozwolenie", "synonym"]]			plwordnet
+							0			[["lity", "masywny", "synonym"]]			plwordnet
+							0			[["18-dniowy", "osiemnastodniowy", "synonym"]]			plwordnet
+							0			[["zarezerwowanie", "zapewnienie", "hypernym"], ["zastrzeżenie", "zapewnienie", "hypernym"]]			plwordnet
+							0			[["towiańczyk", "mesjanista", "hypernym"]]			plwordnet
+							0			[["wyprawić", "zrobić", "hypernym"]]			plwordnet
+							0			[["nabolały", "bolesny", "hypernym"]]			plwordnet
+							0			[["nienaruszalność", "uprawnienie", "hypernym"], ["nienaruszalność", "prawo", "hypernym"], ["nienaruszalność", "legitymacja", "hypernym"], ["niedotykalność", "uprawnienie", "hypernym"], ["niedotykalność", "prawo", "hypernym"], ["niedotykalność", "legitymacja", "hypernym"], ["nietykalność", "uprawnienie", "hypernym"], ["nietykalność", "prawo", "hypernym"], ["nietykalność", "legitymacja", "hypernym"]]			plwordnet
+							0			[["taflowy", "płaski", "hypernym"]]			plwordnet
+							0			[["mętnawy", "nieprzystępny", "hypernym"]]			plwordnet
+							0			[["uspołecznianie", "pomaganie", "hypernym"]]			plwordnet
+							0			[["starościanka", "córka", "hypernym"], ["starościanka", "dziewczynka", "hypernym"]]			plwordnet
+							0			[["bułatowy", "stalowy", "hypernym"], ["bułatowy", "stalny", "hypernym"]]			plwordnet
+							0			[["transponować", "dostosować", "hypernym"], ["transponować", "przystosować", "hypernym"]]			plwordnet
+							0			[["łebek", "ananas", "hypernym"], ["łepek", "ananas", "hypernym"]]			plwordnet
+							0			[["nieodłącznie", "stale", "hypernym"]]			plwordnet
+							0			[["płono", "nędznie", "hypernym"], ["płono", "mizernie", "hypernym"]]			plwordnet
+							0			[["morsowate", "płetwonogie", "hypernym"]]			plwordnet
+							0			[["sensoryczny", "percepcyjny", "hypernym"], ["sensualny", "percepcyjny", "hypernym"]]			plwordnet
+							0			[["malajka", "kaczka", "hypernym"]]			plwordnet
+							0			[["obco", "nieprzyjaźnie", "hypernym"]]			plwordnet
+							0			[["podjechać", "wjechać", "hypernym"]]			plwordnet
+							0			[["poliester", "plastyk", "hypernym"], ["poliester", "plastik", "hypernym"]]			plwordnet
+							0			[["gemula", "cząstka", "hypernym"], ["gemmula", "cząstka", "hypernym"]]			plwordnet
+							0			[["mięciutki", "delikatniutki", "hypernym"]]			plwordnet
+							0			[["berdysz", "topór", "hypernym"], ["bardysz", "topór", "hypernym"]]			plwordnet
+							0			[["obsada", "czynność", "hypernym"]]			plwordnet
+							0			[["poskręcać", "posplatać", "hypernym"]]			plwordnet
+							0			[["elektorat", "księstwo", "hypernym"]]			plwordnet
+							0			[["mlecznobiało", "biało", "hypernym"]]			plwordnet
+							0			[["przerzucić", "przejrzeć", "hypernym"]]			plwordnet
+							0			[["dobrze", "korzystnie", "hypernym"]]			plwordnet
+							0			[["kalikstyn", "husyta", "hypernym"], ["utrakwista", "husyta", "hypernym"]]			plwordnet
+							0			[["Jelcyn", "prezydent", "hypernym"]]			plwordnet
+							0			[["utajnianie", "utajanie", "hypernym"], ["utajnianie", "tajenie", "hypernym"], ["utajnianie", "ukrywanie", "hypernym"], ["utajnianie", "zatajanie", "hypernym"]]			plwordnet
+							0			[["przyczepianie", "umocowywanie", "hypernym"], ["przyczepianie", "zamocowywanie", "hypernym"], ["przyczepianie", "przymocowywanie", "hypernym"], ["przyczepianie", "przytwierdzanie", "hypernym"], ["przyczepianie", "mocowanie", "hypernym"]]			plwordnet
+							0			[["kubański", "latynoamerykański", "hypernym"], ["kubański", "iberoamerykański", "hypernym"]]			plwordnet
+							0			[["zwarcie", "rozkład", "hypernym"], ["zwarcie", "ułożenie", "hypernym"]]			plwordnet
+							0			[["huculski", "karpacki", "hypernym"]]			plwordnet
+							0			[["proca", "zabawka", "hypernym"]]			plwordnet
+							0			[["dmuchnięcie", "wypuszczenie", "hypernym"]]			plwordnet
+							0			[["odurzająco", "intensywnie", "hypernym"], ["odurzająco", "mocno", "hypernym"]]			plwordnet
+							0			[["artroskop", "endoskop", "hypernym"]]			plwordnet
+							0			[["absolutyzacja", "myślenie", "hypernym"]]			plwordnet
+							0			[["biurokrata", "talmudysta", "hypernym"], ["biurokrata", "służbista", "hypernym"], ["biurokrata", "formalista", "hypernym"], ["biurokrata", "rygorysta", "hypernym"], ["biurokrata", "pryncypialista", "hypernym"]]			plwordnet
+							0			[["poświntuszyć", "pomówić", "hypernym"], ["poświntuszyć", "porozmawiać", "hypernym"]]			plwordnet
+							0			[["pohukiwać", "hukać", "hypernym"]]			plwordnet
+							0			[["rozbrajający", "szczery", "hypernym"]]			plwordnet
+							0			[["satynowy", "subtelny", "hypernym"], ["atłasowy", "subtelny", "hypernym"]]			plwordnet
+							0			[["polor", "magia", "hypernym"], ["polor", "czar", "hypernym"], ["polor", "urok", "hypernym"]]			plwordnet
+							0			[["sakramencki", "okropny", "hypernym"], ["sakramencki", "straszliwy", "hypernym"], ["sakramencki", "straszny", "hypernym"]]			plwordnet

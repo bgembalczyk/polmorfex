@@ -14,6 +14,7 @@ from polmorfex.core.paths import (
     DEFAULT_DOWNLOADS_DIR,
     DEFAULT_INFLECTIONAL_SEG_DIR,
     DEFAULT_MORPH_INVENTORY_DIR,
+    DEFAULT_PARSED_SOURCES_DIR,
     DEFAULT_SOURCES_DIR,
     DEFAULT_STAGES_DIR,
     DEFAULT_WORD_RELATIONS_DIR,
@@ -25,6 +26,7 @@ from polmorfex.pipeline import (
     DerivationalSegmentationOptions,
     InflectionalSegmentationOptions,
     MorphInventoryOptions,
+    ParsedSourcesOptions,
     PipelineOptions,
     WordRelationsOptions,
     WordsOptions,
@@ -33,6 +35,7 @@ from polmorfex.pipeline import (
     collect_base_lemmas,
     collect_words,
     detect_compounds,
+    parse_sources,
     run_pipeline,
     segment_derivations,
     segment_inflections,
@@ -75,6 +78,22 @@ def _cmd_sync(args: argparse.Namespace) -> None:
         sys.stdout.flush()
 
 
+def _cmd_parse_sources(args: argparse.Namespace) -> None:
+    result = parse_sources(
+        ParsedSourcesOptions(
+            sources_dir=args.sources_dir,
+            downloads_dir=args.downloads_dir,
+            output_dir=args.output_dir,
+            workers=args.workers,
+        )
+    )
+    sys.stdout.write(
+        f"parse-sources complete in {result.elapsed_seconds:.2f}s: "
+        f"{result.records} records from {result.sources} sources\n"
+        f"Summary -> {result.summary_path}\n"
+    )
+
+
 def _cmd_words(args: argparse.Namespace) -> None:
     result = collect_words(
         WordsOptions(
@@ -82,6 +101,7 @@ def _cmd_words(args: argparse.Namespace) -> None:
             downloads_dir=args.downloads_dir,
             output_dir=args.output_dir,
             workers=args.workers,
+            parsed_sources_dir=args.parsed_sources_dir,
         )
     )
     sys.stdout.write(
@@ -117,6 +137,7 @@ def _cmd_word_relations(args: argparse.Namespace) -> None:
             downloads_dir=args.downloads_dir,
             output_dir=args.output_dir,
             workers=args.workers,
+            parsed_sources_dir=args.parsed_sources_dir,
         )
     )
     sys.stdout.write(
@@ -279,6 +300,7 @@ def _cmd_run(args: argparse.Namespace) -> None:
     inv = result.morph_inventory
     sys.stdout.write(
         f"pipeline complete in {result.elapsed_seconds:.2f}s:\n"
+        f"  parsed records:      {result.parsed_sources.records}\n"
         f"  words:               {result.words.total_words}\n"
         f"  base lemmas:         {result.base_lemmas.total_unique}\n"
         f"  inflections:         {result.word_relations.inflections.rows}\n"
@@ -365,7 +387,26 @@ def _words_dir_argument(parser: argparse.ArgumentParser) -> None:
     )
 
 
+def _parsed_sources_argument(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--parsed-sources-dir",
+        "--stage00-dir",
+        dest="parsed_sources_dir",
+        type=Path,
+        default=DEFAULT_PARSED_SOURCES_DIR,
+        help="Directory containing Stage 00 source exports.",
+    )
+
+
 def _add_lexicon_commands(add_parser: AddParser) -> None:
+    parsed_cmd = add_parser(
+        "parse-sources",
+        aliases=["stage00", "stage0"],
+        help="Export parsed records separately for every source.",
+        parents=[_parallel_stage_parser(DEFAULT_PARSED_SOURCES_DIR)],
+        epilog=_PATHS_NOTE,
+    )
+    parsed_cmd.set_defaults(handler=_cmd_parse_sources)
     words_cmd = add_parser(
         "words",
         aliases=["stage01"],
@@ -374,6 +415,7 @@ def _add_lexicon_commands(add_parser: AddParser) -> None:
         epilog=_PATHS_NOTE,
     )
     words_cmd.set_defaults(handler=_cmd_words)
+    _parsed_sources_argument(words_cmd)
 
     rel_cmd = add_parser(
         "word-relations",
@@ -384,6 +426,7 @@ def _add_lexicon_commands(add_parser: AddParser) -> None:
     )
     rel_cmd.set_defaults(handler=_cmd_word_relations)
     _words_dir_argument(rel_cmd)
+    _parsed_sources_argument(rel_cmd)
 
     base_cmd = add_parser(
         "base-lemmas",
