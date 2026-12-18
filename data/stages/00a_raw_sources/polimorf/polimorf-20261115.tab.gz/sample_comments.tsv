@@ -1,0 +1,32 @@
+line	text	dataset	sources
+1	#!DICT-ID pl.waw.ipipan.polimorf-2026.11.16	polimorf	polimorf
+2	#<COPYRIGHT>	polimorf	polimorf
+3	Portions copyright © 2011 Marek Futrega, Piotr Gackiewicz, Mirosław Prywata,	polimorf	polimorf
+4	Włodzimierz Macewicz, Marcin Miłkowski	polimorf	polimorf
+5	Portions copyright © 2007–2026 Zygmunt Saloni, Zbigniew Bronk, Włodzimierz Gruszczyński, Witold Kieraś, Marcin Woliński, Robert Wołosz, Danuta Skowrońska	polimorf	polimorf
+6	Portions copyright © 2011–2026 Institute of Computer Science, Polish Academy of Sciences	polimorf	polimorf
+7		polimorf	polimorf
+8	All rights reserved.	polimorf	polimorf
+9		polimorf	polimorf
+10	Redistribution and use in source and binary forms, with or without	polimorf	polimorf
+11	modification, are permitted provided that the following conditions are	polimorf	polimorf
+12	met:	polimorf	polimorf
+13		polimorf	polimorf
+14	Redistributions of source code must retain the above copyright notice,	polimorf	polimorf
+15	this list of conditions and the following disclaimer.	polimorf	polimorf
+16	Redistributions in binary form must reproduce the above copyright	polimorf	polimorf
+17	notice, this list of conditions and the following disclaimer in the	polimorf	polimorf
+18	documentation and/or other materials provided with the distribution.	polimorf	polimorf
+19		polimorf	polimorf
+20	THIS SOFTWARE IS PROVIDED BY COPYRIGHT HOLDERS “AS IS” AND ANY EXPRESS	polimorf	polimorf
+21	OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED	polimorf	polimorf
+22	WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE	polimorf	polimorf
+23	DISCLAIMED. IN NO EVENT SHALL COPYRIGHT HOLDERS OR CONTRIBUTORS BE	polimorf	polimorf
+24	LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR	polimorf	polimorf
+25	CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF	polimorf	polimorf
+26	SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS	polimorf	polimorf
+27	INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN	polimorf	polimorf
+28	CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)	polimorf	polimorf
+29	ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF	polimorf	polimorf
+30	THE POSSIBILITY OF SUCH DAMAGE.	polimorf	polimorf
+31	#</COPYRIGHT>	polimorf	polimorf

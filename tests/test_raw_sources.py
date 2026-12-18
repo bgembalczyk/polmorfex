@@ -1,0 +1,101 @@
+"""Tests for the source-native Stage 00a exports."""
+
+import gzip
+import json
+import zipfile
+from typing import TYPE_CHECKING
+
+from polmorfex.pipeline.raw_sources import (
+    RawSourcesOptions,
+    export_raw_sources,
+)
+from tests.test_base_lemmas_and_relations import _write_manifest
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+
+def _rows(path: Path) -> list[dict[str, str]]:
+    header, *rows = path.read_text(encoding="utf-8").splitlines()
+    return [
+        dict(zip(header.split("\t"), row.split("\t"), strict=True))
+        for row in rows
+    ]
+
+
+def test_raw_export_preserves_native_fields(tmp_path: Path) -> None:
+    """Export all JSON fields and all native dictionary columns."""
+    sources = tmp_path / "sources"
+    lexical = sources / "lexical"
+    _write_manifest(lexical / "sgjp", ["dict.tab.gz"], "git")
+    with gzip.open(
+        lexical / "sgjp" / "dict.tab.gz", "wt", encoding="utf-8"
+    ) as handle:
+        handle.write(
+            "#<COPYRIGHT>\nCopyright line\n#</COPYRIGHT>\n"
+            "Kota\tkot:1\tsubst\tnazwa_pospolita\tdaw.\n"
+        )
+    _write_manifest(lexical / "ojikm_slownik", ["entries.jsonl"], "git")
+    entries = lexical / "ojikm_slownik" / "entries.jsonl"
+    entries.write_text(
+        '{"word":"Kot","senses":[{"definition":"zwierzę",'
+        '"example":"Kot śpi."}]}\n'
+        '{"word":"pies","optional":null}\n',
+        encoding="utf-8",
+    )
+    result = export_raw_sources(
+        RawSourcesOptions(
+            sources_dir=sources, output_dir=tmp_path / "raw", workers=1
+        )
+    )
+    assert result.sources == len(list(lexical.iterdir()))
+    root = result.summary_path.parent
+    morfeusz = root / "sgjp" / "dict.tab.gz"
+    row = _rows(morfeusz / "records.tsv")[0]
+    assert row["lemma"] == "kot:1"
+    assert row["name_category"] == "nazwa_pospolita"
+    assert [row["text"] for row in _rows(morfeusz / "comments.tsv")] == [
+        "#<COPYRIGHT>",
+        "Copyright line",
+        "#</COPYRIGHT>",
+    ]
+    rows = _rows(root / "ojikm_slownik" / "entries.jsonl" / "records.tsv")
+    assert json.loads(rows[0]["senses"])[0]["example"] == "Kot śpi."
+    assert rows[0]["optional"] == ""
+    assert rows[1]["optional"] == "null"
+
+
+def test_raw_xml_keeps_analyses_and_bad_documents(tmp_path: Path) -> None:
+    """Keep every analysis plus the native tree and malformed XML."""
+    sources = tmp_path / "sources"
+    ccpl = sources / "lexical" / "ccpl"
+    _write_manifest(ccpl, ["corpus.zip"], "git")
+    with zipfile.ZipFile(ccpl / "corpus.zip", "w") as archive:
+        archive.writestr(
+            "good.xml",
+            '<chunkList><chunk id="c"><sentence id="s"><tok>'
+            '<orth>Koty</orth><lex disamb="1"><base>kot</base></lex>'
+            "<lex><base>kota</base></lex></tok></sentence></chunk></chunkList>",
+        )
+        archive.writestr("bad.xml", "<chunkList><broken>")
+    result = export_raw_sources(
+        RawSourcesOptions(
+            sources_dir=sources, output_dir=tmp_path / "out", workers=1
+        )
+    )
+    directory = result.summary_path.parent / "ccpl" / "corpus.zip"
+    records = _rows(directory / "records.tsv")
+    assert len(records) == 1
+    assert records[0]["id"] == "s"
+    content = json.loads(records[0]["record"])
+    assert [node["tag"] for node in content["children"][0]["children"]] == [
+        "orth",
+        "lex",
+        "lex",
+    ]
+    docs = _rows(directory / "documents.tsv")
+    assert json.loads(docs[0]["document"])["children"][0]["children"] == [
+        {"record_path": "0/0/0"}
+    ]
+    assert docs[1]["raw_xml"] == "<chunkList><broken>"
+    assert docs[1]["parse_error"]

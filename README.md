@@ -53,7 +53,25 @@ wierszy danych włącznie zawierają w próbce wszystkie takie wiersze.
 Powyżej tego progu działa deterministyczne próbkowanie haszem BLAKE2b,
 z dotychczasową proporcją dla tabel, które już miały próbki.
 
-- **00 — sparsowane źródła (`data/stages/00_sources/`)** (`parse-sources`,
+- **00a — źródła surowe (`data/stages/00a_raw_sources/`)** (`raw-sources`,
+  alias `stage00a`): eksport wszystkich plików zadeklarowanych w manifestach
+  w formacie właściwym danemu źródłu. Katalog `<id>/<nazwa pliku>/` zawiera
+  pełne TSV, ich publiczne próbki i, zależnie od formatu, dodatkowe tabele.
+  Zachowywane są wszystkie kolumny słowników, znaczenia i zagnieżdżone pola
+  JSON, wszystkie anotacje XML, tekst wraz z metadanymi PDF i metadane Parquet.
+  Dwie wersje CCPL są eksportowane osobno. KORBA zachowuje wszystkie warstwy
+  TEI, w tym alternatywne interpretacje, segmentację i tekst. Słowosieć
+  zachowuje jednostki leksykalne, sensy, synsety i wszystkie typy relacji.
+  Dokumenty XML mają drzewa JSON, a wydzielone zdania, segmenty i bloki
+  tekstu są dostępne przez `record_path`. Niepoprawny XML zachowywany jest
+  jako tekst wraz z błędem parsera. Pola JSON i Parquet są wartościami JSON
+  w komórkach TSV (puste pole oznacza nieobecny klucz). Pozostałe wartości
+  tekstowe korzystają ze znaków ucieczki JSON. `SUMMARY.yaml` podaje liczby
+  rekordów oraz rzeczywiste i deklarowane sumy kontrolne plików wejściowych.
+  [Próbki i podsumowanie](data/stages/00a_raw_sources/sample_SUMMARY.yaml).
+  Ekstrakcja PDF wymaga Popplera (`pdftotext`, `pdfinfo`).
+  Etap 00a uruchamia się samodzielnie, przygotowując dane dla przyszłego 00b.
+- **00 — dotychczasowe sparsowane źródła (`data/stages/00_sources/`)** (`parse-sources`,
   alias `stage00`): osobny `entries.tsv` dla każdego źródła, z danymi
   odczytanymi przez czytniki przed scalaniem i filtrowaniem słów. Zachowuje
   formę, lemat, tagi, kwalifikatory, segmentacje, formanty, relacje oraz
@@ -61,7 +79,7 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   nowej linii są zapisywane z użyciem znaków ucieczki JSON, a pola
   `links` i `inflection` zawierają dane JSON. Dla każdego źródła powstaje
   `sample_entries.tsv`, a wspólny `SUMMARY.yaml` podaje liczby rekordów.
-  Etapy 01 i 02 odczytują te eksporty.
+  Etapy 01 i 02 odczytują te eksporty do czasu wdrożenia etapu 00b.
 - **01 — lista słów (`data/stages/01_words/`)** (`words`, alias `stage01`):
   każdy unikatowy zapis (małymi literami) ze wszystkich źródeł z
   `data/sources/` (słowników i tekstów), z połączonymi metadanymi w
@@ -174,6 +192,7 @@ Uruchomienie całego potoku albo poszczególnych kroków:
 uv run polmorfex run
 
 # lub pojedyncze kroki (aliasy `stage*` odpowiadają numerom etapów):
+uv run polmorfex raw-sources # samodzielny etap 00a
 uv run polmorfex parse-sources
 uv run polmorfex words
 uv run polmorfex word-relations

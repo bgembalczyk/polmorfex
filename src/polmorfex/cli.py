@@ -15,6 +15,7 @@ from polmorfex.core.paths import (
     DEFAULT_INFLECTIONAL_SEG_DIR,
     DEFAULT_MORPH_INVENTORY_DIR,
     DEFAULT_PARSED_SOURCES_DIR,
+    DEFAULT_RAW_SOURCES_DIR,
     DEFAULT_SOURCES_DIR,
     DEFAULT_STAGES_DIR,
     DEFAULT_WORD_RELATIONS_DIR,
@@ -28,6 +29,7 @@ from polmorfex.pipeline import (
     MorphInventoryOptions,
     ParsedSourcesOptions,
     PipelineOptions,
+    RawSourcesOptions,
     WordRelationsOptions,
     WordsOptions,
     build_morph_inventory,
@@ -35,6 +37,7 @@ from polmorfex.pipeline import (
     collect_base_lemmas,
     collect_words,
     detect_compounds,
+    export_raw_sources,
     parse_sources,
     run_pipeline,
     segment_derivations,
@@ -89,6 +92,22 @@ def _cmd_parse_sources(args: argparse.Namespace) -> None:
     )
     sys.stdout.write(
         f"parse-sources complete in {result.elapsed_seconds:.2f}s: "
+        f"{result.records} records from {result.sources} sources\n"
+        f"Summary -> {result.summary_path}\n"
+    )
+
+
+def _cmd_raw_sources(args: argparse.Namespace) -> None:
+    result = export_raw_sources(
+        RawSourcesOptions(
+            sources_dir=args.sources_dir,
+            downloads_dir=args.downloads_dir,
+            output_dir=args.output_dir,
+            workers=args.workers,
+        )
+    )
+    sys.stdout.write(
+        f"raw-sources complete in {result.elapsed_seconds:.2f}s: "
         f"{result.records} records from {result.sources} sources\n"
         f"Summary -> {result.summary_path}\n"
     )
@@ -399,6 +418,14 @@ def _parsed_sources_argument(parser: argparse.ArgumentParser) -> None:
 
 
 def _add_lexicon_commands(add_parser: AddParser) -> None:
+    raw_cmd = add_parser(
+        "raw-sources",
+        aliases=["stage00a"],
+        help="Export source-native records with all available fields.",
+        parents=[_parallel_stage_parser(DEFAULT_RAW_SOURCES_DIR)],
+        epilog=_PATHS_NOTE,
+    )
+    raw_cmd.set_defaults(handler=_cmd_raw_sources)
     parsed_cmd = add_parser(
         "parse-sources",
         aliases=["stage00", "stage0"],

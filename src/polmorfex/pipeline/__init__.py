@@ -32,6 +32,11 @@ from polmorfex.pipeline.parsed_sources import (
     ParsedSourcesResult,
     parse_sources,
 )
+from polmorfex.pipeline.raw_sources import (
+    RawSourcesOptions,
+    RawSourcesResult,
+    export_raw_sources,
+)
 from polmorfex.pipeline.runner import (
     PipelineOptions,
     PipelineResult,
@@ -64,6 +69,8 @@ __all__ = [
     "ParsedSourcesResult",
     "PipelineOptions",
     "PipelineResult",
+    "RawSourcesOptions",
+    "RawSourcesResult",
     "WordRelationsOptions",
     "WordRelationsResult",
     "WordsOptions",
@@ -73,6 +80,7 @@ __all__ = [
     "collect_base_lemmas",
     "collect_words",
     "detect_compounds",
+    "export_raw_sources",
     "find_compound_chain",
     "parse_sources",
     "run_pipeline",
