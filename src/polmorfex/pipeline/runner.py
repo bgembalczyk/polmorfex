@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, cast
 
 import yaml
 
+from polmorfex.core.io.publication import locked_roots, stage_finalizer
 from polmorfex.core.paths import (
     BASE_LEMMAS_DIRNAME,
     COMPOUNDS_DIRNAME,
@@ -19,7 +20,6 @@ from polmorfex.core.paths import (
     PARSED_SOURCES_DIRNAME,
     RAW_SOURCES_DIRNAME,
     SOURCE_WORDS_DIRNAME,
-    SUMMARY_FILENAME,
     WORD_RELATIONS_DIRNAME,
     WORDS_DIRNAME,
 )
@@ -57,6 +57,15 @@ from polmorfex.pipeline.raw_sources import (
     RawSourcesOptions,
     export_raw_sources,
 )
+from polmorfex.pipeline.run_manifest import (
+    RunLedger,
+    StageSpec,
+    code_fingerprint,
+    manifest_fingerprints,
+    runtime_fingerprint,
+    source_fingerprints,
+    stage_parameters,
+)
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
     export_source_words,
@@ -74,9 +83,10 @@ from polmorfex.pipeline.words import (
 from polmorfex.sources import discover_manifests, select_manifests
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
     from pathlib import Path
     from typing import Protocol
+
+    from _typeshed import DataclassInstance
 
     class StageResult(Protocol):
         """Shared summary metadata for a completed stage."""
@@ -89,6 +99,18 @@ if TYPE_CHECKING:
         @property
         def summary_path(self) -> Path:
             """Location of the stage summary."""
+            ...
+
+    class StageTask(Protocol):
+        """A stage bound to its immutable options."""
+
+        @property
+        def args(self) -> tuple[DataclassInstance, ...]:
+            """Return the bound arguments."""
+            ...
+
+        def __call__(self) -> StageResult:
+            """Execute a stage."""
             ...
 
 
@@ -203,7 +225,7 @@ class PipelineResult:
 
 def stage_tasks(
     opts: PipelineOptions,
-) -> tuple[Callable[[], StageResult], ...]:
+) -> tuple[StageTask, ...]:
     """Bind individual stage functions to the shared paths."""
     stages = opts.stages_dir
 
@@ -330,49 +352,56 @@ def stage_range(opts: PipelineOptions) -> range:
     return range(first, last + 1)
 
 
-def check_dependencies(
-    opts: PipelineOptions, index: int, selected: list[str]
-) -> None:
-    """Check that the inputs of a stage come from the same run."""
-    for dependency in DEPENDENCIES[index]:
-        path = opts.stages_dir / STAGE_DIRS[dependency] / SUMMARY_FILENAME
-        if not path.is_file():
-            msg = f"Stage {STAGES[index]} requires {path}"
-            raise ValueError(msg)
-        summary = yaml.safe_load(path.read_text(encoding="utf-8"))
-        previous = summary.get("pipeline_sources")
-        if previous is None and opts.source_ids is None:
-            continue
-        if previous != selected:
-            msg = f"Source configuration mismatch in {path}"
-            raise ValueError(msg)
-
-
-def run_pipeline(options: PipelineOptions | None = None) -> PipelineResult:
-    """Run the inclusive stage range and report completed stages."""
+def execute(opts: PipelineOptions, indices: range) -> PipelineResult:
+    """Run the selected stages and return the pipeline result."""
     t0 = time.perf_counter()
-    opts = options if options is not None else PipelineOptions()
-    indices = stage_range(opts)
     manifests = select_manifests(
         discover_manifests(opts.sources_dir),
         set(opts.source_ids) if opts.source_ids is not None else None,
     )
-    selected = sorted(manifest.source_id for manifest in manifests)
-    if not selected:
+    if not manifests:
         msg = "No sources selected"
         raise ValueError(msg)
     tasks = stage_tasks(opts)
+    specs = tuple(
+        StageSpec(
+            stage,
+            opts.stages_dir / directory,
+            stage_parameters(task.args[0]),
+            getattr(task.args[0], "workers", None),
+            code_fingerprint(stage),
+        )
+        for stage, directory, task in zip(
+            STAGES, STAGE_DIRS, tasks, strict=True
+        )
+    )
+    ledger = RunLedger(
+        specs,
+        DEPENDENCIES,
+        manifest_fingerprints(manifests),
+        source_fingerprints(manifests, opts.downloads_dir),
+        runtime_fingerprint(),
+        tuple(manifests),
+        opts.downloads_dir,
+    )
     results: dict[str, StageResult] = {}
     for index in indices:
-        check_dependencies(opts, index, selected)
-        result = tasks[index]()
-        summary = yaml.safe_load(
-            result.summary_path.read_text(encoding="utf-8")
-        )
-        summary["pipeline_sources"] = selected
-        result.summary_path.write_text(
-            yaml.safe_dump(summary, allow_unicode=True, sort_keys=False),
-            encoding="utf-8",
-        )
+        ledger.check_dependencies(index)
+        with stage_finalizer(partial(ledger.finalize, index)):
+            result = tasks[index]()
+        ledger.published(index)
         results[STAGES[index]] = result
     return PipelineResult(results, round(time.perf_counter() - t0, 2))
+
+
+def run_pipeline(options: PipelineOptions | None = None) -> PipelineResult:
+    """Run the inclusive stage range under a pipeline directory lock."""
+    opts = options if options is not None else PipelineOptions()
+    indices = stage_range(opts)
+    opts.stages_dir.mkdir(parents=True, exist_ok=True)
+    roots = {opts.stages_dir}
+    roots.update(
+        (opts.stages_dir / name).resolve().parent for name in STAGE_DIRS
+    )
+    with locked_roots(roots):
+        return execute(opts, indices)

@@ -113,19 +113,21 @@ def test_only_known_affixes_are_added(tmp_path: Path) -> None:
 def test_wfn_only_base_is_not_reported_as_uncut(tmp_path: Path) -> None:
     """A WFN link says nothing about the structure of its base."""
     header = "word\tbase_lemma\tmorpheme\taffix_type\t"
-    (tmp_path / "derivations.tsv").write_text(
+    relations = tmp_path / "relations"
+    relations.mkdir()
+    (relations / "derivations.tsv").write_text(
         f"{header}sources\n"
         "pobudynek\tbudynek\tpo\tprefix\tpolish_wfn\n"
         "domek\tdom\tek\tsuffix\tmorphynet,polish_wfn\n",
         encoding="utf-8",
     )
-    (tmp_path / "ambiguous.tsv").write_text(
+    (relations / "ambiguous.tsv").write_text(
         f"{header}derivation_sources\n", encoding="utf-8"
     )
 
     segment_derivations(
         DerivationalSegmentationOptions(
-            word_relations_dir=tmp_path, output_dir=tmp_path / "03a"
+            word_relations_dir=relations, output_dir=tmp_path / "03a"
         )
     )
 

@@ -16,6 +16,7 @@ import yaml
 
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io import SampledTsvWriter, write_summary_yaml
+from polmorfex.core.io.publication import atomic_stage
 from polmorfex.core.paths import (
     DEFAULT_RAW_SOURCES_DIR,
     DEFAULT_SOURCE_WORDS_DIR,
@@ -892,6 +893,7 @@ def export_source(
         return table.summary(root), table.rows
 
 
+@atomic_stage(SourceWordsOptions, preserve=lambda opts: bool(opts.sources))
 def export_source_words(
     options: SourceWordsOptions | None = None,
 ) -> SourceWordsResult:
@@ -918,6 +920,7 @@ def export_source_words(
             "stats": {"per_source": {}, "total_records": 0},
         }
     )
+    summary.pop("pipeline_sources", None)
     if not opts.sources:
         summary["tables"] = {}
         summary["stats"]["per_source"] = {}
@@ -937,7 +940,7 @@ def export_source_words(
         summary["stats"]["per_source"] = dict(
             sorted(summary["stats"]["per_source"].items())
         )
-        write_summary_yaml(summary_path, summary, public_keys=("stats",))
+    write_summary_yaml(summary_path, summary, public_keys=("stats",))
     return SourceWordsResult(
         summary_path,
         len(selected),

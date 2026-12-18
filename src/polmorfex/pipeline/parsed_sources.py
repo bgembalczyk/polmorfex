@@ -17,6 +17,7 @@ from polmorfex.core.io import (
     sample_path_of,
     write_summary_yaml,
 )
+from polmorfex.core.io.publication import atomic_stage
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import (
     DEFAULT_PARSED_SOURCES_DIR,
@@ -162,6 +163,7 @@ def export(
     return source, table.summary(output)
 
 
+@atomic_stage(ParsedSourcesOptions)
 def parse_sources(
     options: ParsedSourcesOptions | None = None,
 ) -> ParsedSourcesResult:

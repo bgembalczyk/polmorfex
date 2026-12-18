@@ -42,6 +42,14 @@ również kolejek `deferred/`, `linguistic/` i raportów `removed/`.
 W Gicie znajdują się próbki `sample*.tsv` i ich indeksy
 `sample_SUMMARY.yaml`. Kolejne etapy czytają pełne tabele.
 
+Etap publikuje wynik atomowo: buduje go w ukrytym katalogu
+`.polmorfex-<etap>-pending` i dopiero po ukończeniu podmienia katalog
+etapu, więc przerwane uruchomienie zostawia poprzednią kompletną wersję.
+`polmorfex run` zapisuje w `RUN_MANIFEST.yaml` (poza Gitem) odciski źródeł,
+kodu, środowiska i parametrów oraz SHA-256 plików wyniku, a przed każdym
+etapem sprawdza, czy jego zależności są kompletne i aktualne. Jednoczesny
+zapis do tych samych katalogów jest blokowany.
+
 Wiersz próbki musi mieć co najmniej jedno źródło ze znaną licencją
 dopuszczającą modyfikację i redystrybucję w dowolnym celu. Sprawdzane są
 identyfikatory SPDX w manifestach `SOURCE.yaml`. W próbce podawane są

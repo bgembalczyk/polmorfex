@@ -11,6 +11,7 @@ from polmorfex.core.io import (
     sample_path_of,
     write_summary_yaml,
 )
+from polmorfex.core.io.publication import atomic_stage
 from polmorfex.core.paths import (
     BASE_LEMMAS_DIRNAME,
     LEMMAS_FILENAME,
@@ -31,6 +32,7 @@ from polmorfex.pipeline.base_lemmas.options import (
 from polmorfex.pipeline.base_lemmas.result import BaseLemmasResult
 
 
+@atomic_stage(BaseLemmasOptions)
 def collect_base_lemmas(
     options: BaseLemmasOptions | None = None,
 ) -> BaseLemmasResult:

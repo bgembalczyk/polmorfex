@@ -18,6 +18,7 @@ from polmorfex.core.io import (
     prepare_output_dir,
     write_removed_logs,
 )
+from polmorfex.core.io.publication import atomic_stage
 from polmorfex.core.morphology import Pair, is_word
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import (
@@ -259,6 +260,7 @@ def split_abbreviations(
     return non_abbrev, abbrevs
 
 
+@atomic_stage(WordRelationsOptions)
 def build_word_relations(
     options: WordRelationsOptions | None = None,
 ) -> WordRelationsResult:

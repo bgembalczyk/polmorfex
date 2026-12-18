@@ -21,6 +21,7 @@ from polmorfex.core.io import (
     sample_path_of,
     write_summary_yaml,
 )
+from polmorfex.core.io.publication import atomic_stage
 from polmorfex.core.morphology import is_word
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import WORDS_DIRNAME, WORDS_FILENAME
@@ -276,6 +277,7 @@ def counts_with_prefix(stats: Counter[str], prefix: str) -> dict[str, int]:
     }
 
 
+@atomic_stage(WordsOptions)
 def collect_words(options: WordsOptions | None = None) -> WordsResult:
     """Collect the words of every source and write their artifacts."""
     t0 = time.perf_counter()

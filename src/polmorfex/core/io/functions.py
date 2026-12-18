@@ -39,10 +39,9 @@ def table_info(path: Path, rows: int) -> TableInfo:
 
 
 def prepare_output_dir(output_dir: Path) -> Path:
-    """Create ``output_dir`` and drop a stale summary of an old run.
+    """Prepare the private stage output and return its summary path.
 
-    An interrupted run leaves no ``SUMMARY.yaml``, though its tables
-    may still be a mix of old and new. Returns the summary path.
+    The public stage wrapper publishes the directory after completion.
     """
     output_dir.mkdir(parents=True, exist_ok=True)
     summary_path = output_dir / SUMMARY_FILENAME

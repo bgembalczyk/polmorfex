@@ -648,11 +648,20 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     )
 
 
-def test_interrupted_build_leaves_no_stale_summary(
+def snapshot(directory: Path) -> dict[str, bytes]:
+    """Map every file under ``directory`` to its bytes."""
+    return {
+        path.relative_to(directory).as_posix(): path.read_bytes()
+        for path in sorted(directory.rglob("*"))
+        if path.is_file()
+    }
+
+
+def test_interrupted_build_keeps_previous_generation(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """A failed rerun must not keep the previous SUMMARY.yaml."""
+    """A failed rerun leaves the previous complete output untouched."""
     sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
 
     def run_both() -> None:
@@ -678,6 +687,7 @@ def test_interrupted_build_leaves_no_stale_summary(
         raise KeyboardInterrupt
 
     run_both()
+    previous = snapshot(tmp_path / "s2")
     with monkeypatch.context() as patch:
         patch.setattr(
             "polmorfex.pipeline.relation_tables.functions.write_ambiguous_table",
@@ -685,14 +695,17 @@ def test_interrupted_build_leaves_no_stale_summary(
         )
         with pytest.raises(KeyboardInterrupt):
             run_both()
-    assert not (tmp_path / "s2" / "SUMMARY.yaml").exists()
+    assert snapshot(tmp_path / "s2") == previous
+    assert not list(tmp_path.glob(".polmorfex-*"))
 
+    previous = snapshot(tmp_path / "s1")
     monkeypatch.setattr(
         "polmorfex.pipeline.words.functions.write_table", interrupt
     )
     with pytest.raises(KeyboardInterrupt):
         run_both()
-    assert not (tmp_path / "s1" / "SUMMARY.yaml").exists()
+    assert snapshot(tmp_path / "s1") == previous
+    assert not list(tmp_path.glob(".polmorfex-*"))
 
 
 def test_partition_relations_cautiously_resolves_morpheme_conflicts() -> None:

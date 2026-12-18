@@ -17,6 +17,7 @@ from polmorfex.core.io import (
     sample_path_of,
     write_summary_yaml,
 )
+from polmorfex.core.io.publication import atomic_stage
 from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.core.paths import (
     ADVERB_SEGMENTATIONS_FILENAME,
@@ -686,6 +687,7 @@ def stream_word_morphs(
     return writer.summary(out)
 
 
+@atomic_stage(MorphInventoryOptions)
 def build_morph_inventory(
     options: MorphInventoryOptions | None = None,
 ) -> MorphInventoryResult:

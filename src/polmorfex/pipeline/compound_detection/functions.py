@@ -13,6 +13,7 @@ from polmorfex.core.io import (
     write_summary_yaml,
     write_tsv_summary,
 )
+from polmorfex.core.io.publication import atomic_stage
 from polmorfex.core.morphology import (
     INTERFIXES,
     MORPH_SEPARATOR,
@@ -347,6 +348,7 @@ def load_splits(
     return pref_splits, suf_splits, per_table
 
 
+@atomic_stage(CompoundDetectionOptions)
 def detect_compounds(
     options: CompoundDetectionOptions | None = None,
 ) -> CompoundDetectionResult:

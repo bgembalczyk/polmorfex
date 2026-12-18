@@ -26,6 +26,7 @@ from polmorfex.core.io import (
     sample_path_of,
     write_summary_yaml,
 )
+from polmorfex.core.io.publication import atomic_stage
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import (
     DEFAULT_DOWNLOADS_DIR,
@@ -41,6 +42,7 @@ from polmorfex.readers.lexical import WFN_MEMBER
 from polmorfex.sources import (
     compute_sha256,
     discover_manifests,
+    raw_source_path,
     resolve_file_path,
 )
 
@@ -608,9 +610,7 @@ def export(
     if not directory.resolve().is_relative_to(source_dir.resolve()):
         msg = f"Raw export path escapes source directory: {item.declared_path}"
         raise ValueError(msg)
-    path = item.path
-    if not path.is_file() and path.name.endswith((".tab.gz", ".jsonl.gz")):
-        path = path.with_suffix("")
+    path = raw_source_path(item.path)
     with ExitStack() as stack:
         tables = Tables(
             stack,
@@ -632,6 +632,7 @@ def export(
     )
 
 
+@atomic_stage(RawSourcesOptions)
 def export_raw_sources(
     options: RawSourcesOptions | None = None,
 ) -> RawSourcesResult:

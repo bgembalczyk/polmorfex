@@ -188,7 +188,7 @@ powielonych obliczeń.
   zadaniem AUD-08. Starsze 00b CCPL, plWordNet i Psychatog wymagają ponownego
   eksportu ze względu na dodatkowe metadane. Pozostałe źródła sprawdzono
   na fixture, bez pobierania ich kompletnych archiwów.
-- [ ] **AUD-02 — Jednoznaczna identyfikacja i unieważnianie etapów.**
+- [x] **AUD-02 — Jednoznaczna identyfikacja i unieważnianie etapów.**
   [`runner.py`](src/polmorfex/pipeline/runner.py),
   [`core/io/`](src/polmorfex/core/io/__init__.py).
   `pipeline_sources` kontroluje listę ID, ale nie wersje danych, parametrów,
@@ -199,6 +199,25 @@ powielonych obliczeń.
   parametry, stan ukończenia i hashe wyników. Publikować atomowo cały wynik,
   blokować równoległy zapis do tego samego katalogu i sprawdzać kompletność
   przed wznowieniem. Test przerwania i ponownego uruchomienia.
+  **Wdrożenie 2026-12-18:** każdy z 10 etapów (`@atomic_stage` w
+  [`core/io/publication.py`](src/polmorfex/core/io/publication.py)) buduje
+  wynik w ukrytym katalogu `.polmorfex-<etap>-pending` i publikuje go
+  atomowo przez `renameat2(RENAME_EXCHANGE)`; przerwanie zostawia poprzednią
+  kompletną wersję, a ślad po nim jest usuwany przy następnym uruchomieniu.
+  Rodzice katalogów wejść i wyjścia są blokowani przez `flock`, a wyjście
+  nakładające się na wejście jest odrzucane. Runner zapisuje w
+  `RUN_MANIFEST.yaml` ([`run_manifest.py`](src/polmorfex/pipeline/run_manifest.py))
+  wersję schematu, stan, ID i hashe manifestów źródeł, kod etapu, środowisko
+  (Python, `pyyaml`, `pyarrow`, `pyproject.toml`, `uv.lock`), parametry,
+  odciski zależności i SHA-256 każdego pliku wyniku. Przed uruchomieniem
+  etapu sprawdza przechodnio tożsamość i bajty zależności, a w 00a także
+  hashe plików źródłowych. `prepare_output_dir` nie kasuje już
+  podsumowania, bo stara wersja zostaje nietknięta do czasu wymiany. Przy
+  bezpośrednim uruchomieniu etapu poza runnerem manifest nie powstaje, więc
+  dalszy `run` żąda ponownego uruchomienia takiego etapu. Istniejące katalogi
+  `data/stages/*` z przebiegów sprzed zmiany nie mają manifestu i wymagają
+  przebudowy. Testy: `tests/test_run_manifest.py` oraz
+  `test_interrupted_build_keeps_previous_generation`.
 - [ ] **AUD-03 — Ujednolicić konfigurację źródeł i ich możliwości.**
   [`core/source_flags/`](src/polmorfex/core/source_flags/__init__.py),
   [`readers/__init__.py`](src/polmorfex/readers/__init__.py),

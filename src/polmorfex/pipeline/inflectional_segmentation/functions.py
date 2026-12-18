@@ -19,6 +19,7 @@ from polmorfex.core.io import (
     write_summary_yaml,
     write_tsv_summary,
 )
+from polmorfex.core.io.publication import atomic_stage
 from polmorfex.core.morphology import (
     ADVERB_SUFFIXES,
     ORTHO_SEPARATORS,
@@ -709,6 +710,7 @@ def description() -> str:
     )
 
 
+@atomic_stage(InflectionalSegmentationOptions)
 def segment_inflections(
     options: InflectionalSegmentationOptions | None = None,
 ) -> InflectionalSegmentationResult:

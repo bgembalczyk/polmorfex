@@ -205,6 +205,13 @@ def resolve_file_path(
     return candidate
 
 
+def raw_source_path(path: Path) -> Path:
+    """Use a locally unpacked dictionary if its archive is absent."""
+    if not path.is_file() and path.name.endswith((".tab.gz", ".jsonl.gz")):
+        return path.with_suffix("")
+    return path
+
+
 def compute_sha256(file_path: Path) -> str:
     """Compute the lowercase hex SHA-256 digest of ``file_path``."""
     return compute_digest(file_path, "sha256")
