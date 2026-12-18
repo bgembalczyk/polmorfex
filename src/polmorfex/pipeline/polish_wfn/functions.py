@@ -1,12 +1,4 @@
-"""Turn Polish Word-Formation Network links into derivation pairs.
-
-The network names no affix, so a link is used only when one word is
-the other plus a prefix or suffix that MorphyNet already knows or that
-the English or Polish Wiktionary lists. A short affix that only the
-Polish one lists, and an entry that is only an inflected form of a
-suffix, are not trusted unless MorphyNet has them.
-MorphyNet annotations always win. Everything else is deferred.
-"""
+"""Functions of the ``polish_wfn`` stage."""
 
 import io
 import zipfile
@@ -27,18 +19,16 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
     from pathlib import Path
 
-_AFFIX_LISTS = (
-    ("wiktionary_prefixes", "prefix"),
-    ("wiktionary_suffixes", "suffix"),
+    from polmorfex.pipeline.polish_wfn.types import Derivations
+from polmorfex.pipeline.polish_wfn.constants import (
+    AFFIX_LISTS,
+    COLUMNS,
+    MEMBER,
+    MIN_PL_ONLY_LENGTH,
+    NEGATION,
+    SAMPLE_MODULUS,
+    UNKNOWN_POS,
 )
-_MEMBER = "polish-wfn-0.5/polish-wfn.tsv"
-_COLUMNS = 5
-_NEGATION = "nie"
-_UNKNOWN_POS = "U"
-_MIN_PL_ONLY_LENGTH = 4
-_SAMPLE_MODULUS = 100
-
-type Derivations = dict[Pair, tuple[int, set[DerivMeta]]]
 
 
 def _read_affixes(
@@ -48,7 +38,7 @@ def _read_affixes(
     """Return trusted affixes, and why the other ones are not."""
     trusted: set[tuple[str, str]] = set()
     untrusted: dict[tuple[str, str], str] = {}
-    for source_id, affix_type in _AFFIX_LISTS:
+    for source_id, affix_type in AFFIX_LISTS:
         if source_ids is not None and source_id not in source_ids:
             continue
         manifest = find_manifest(sources_dir, source_id)
@@ -60,7 +50,7 @@ def _read_affixes(
             affix = (name, affix_type)
             if kinds == ["suffix_form"]:
                 untrusted[affix] = "suffix_form_only"
-            elif len(name) < _MIN_PL_ONLY_LENGTH and listed_in == "pl":
+            elif len(name) < MIN_PL_ONLY_LENGTH and listed_in == "pl":
                 untrusted[affix] = "pl_only_short_affix"
             else:
                 trusted.add(affix)
@@ -71,13 +61,13 @@ def _read_links(path: Path) -> Iterator[Pair]:
     """Yield ``(word, base_lemma)`` for every node with a parent."""
     words: dict[str, str] = {}
     links: list[tuple[str, str]] = []
-    with zipfile.ZipFile(path) as archive, archive.open(_MEMBER) as raw:
+    with zipfile.ZipFile(path) as archive, archive.open(MEMBER) as raw:
         lines = io.TextIOWrapper(raw, encoding="utf-8")
         for number, line in enumerate(lines, start=1):
             parts = split_tsv_line(line)
             if parts == [""]:
                 continue
-            if len(parts) != _COLUMNS:
+            if len(parts) != COLUMNS:
                 msg = f"Malformed row at {path}:{number}"
                 raise ValueError(msg)
             node, word, parent = parts[0], parts[1].lower(), parts[4]
@@ -140,14 +130,14 @@ def merge_polish_wfn(  # noqa: PLR0913
             reason = "lemma_not_in_stage01"
         elif affix is None:
             reason = "no_concatenation"
-        elif affix == (_NEGATION, "prefix"):
+        elif affix == (NEGATION, "prefix"):
             reason = "negation"
         elif affix not in known:
             reason = untrusted.get(affix, "unknown_affix")
         elif (word, affix[1]) in taken:
             reason = "morphynet_priority"
         else:
-            meta = DerivMeta(*affix, _UNKNOWN_POS, _UNKNOWN_POS)
+            meta = DerivMeta(*affix, UNKNOWN_POS, UNKNOWN_POS)
             derivations[pair] = (SourceFlag.POLISH_WFN, {meta})
             continue
         deferred.append((pair, reason))
@@ -173,7 +163,7 @@ def write_wfn_deferred(
         for (word, base), reason in deferred:
             table.write(
                 (word, base, reason),
-                sampled=in_pair_sample(word, base, _SAMPLE_MODULUS),
+                sampled=in_pair_sample(word, base, SAMPLE_MODULUS),
                 sources=SourceFlag.POLISH_WFN,
             )
     reasons = Counter(reason for _, reason in deferred)
