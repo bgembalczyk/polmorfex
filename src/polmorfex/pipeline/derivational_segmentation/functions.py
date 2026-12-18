@@ -1,33 +1,8 @@
-"""Split derivational pairs with a known affix into morphs.
-
-Only ``derivations.tsv`` and ``ambiguous.tsv`` are used: they name the
-affix, so stem alternations can be detected. Inflectional pairs are left
-out until their alternations can be detected too.
-
-Every word gets one row. Direct cuts on the derived word itself
-(``prefix`` or ``suffix``) take priority over reverse ``base_end`` cuts
-projected back from child derivations:
-
-- One direct prefix cut -> ``prefix_segmentations.tsv``.
-- One direct suffix cut (or, when a word has no direct cuts, a single
-  reverse ``base_end`` cut) -> ``suffix_segmentations.tsv``.
-- One direct prefix cut and one non-overlapping direct suffix cut ->
-  ``prefix_suffix_segmentations.tsv``.
-- Multiple direct suffix cuts -> ``deferred/several_cuts.tsv``.
-- Multiple reverse ``base_end`` cuts with no direct cut, multiple
-  direct prefix cuts, or overlapping affixes ->
-  ``linguistic/ambiguous_cuts.tsv`` (alongside stem/prefix alternations
-  in ``linguistic/alternations.tsv``).
-- Words with no cut -> ``no_cut.tsv``.
-
-A Polish WFN link names no affix of the base. An uncut base known only
-from such links goes to ``deferred/wfn_only_bases.tsv`` instead.
-"""
+"""Functions of the ``derivational_segmentation`` stage."""
 
 import time
 from collections import Counter, defaultdict
 from contextlib import ExitStack
-from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from polmorfex.core.io import (
@@ -50,15 +25,9 @@ from polmorfex.core.morphology import (
 )
 from polmorfex.core.paths import (
     AMBIGUOUS_FILENAME,
-    DEFAULT_DERIVATIONAL_SEG_DIR,
-    DEFAULT_SOURCES_DIR,
-    DEFAULT_WORD_RELATIONS_DIR,
     DERIVATIONAL_SEG_DIRNAME,
     DERIVATIONS_FILENAME,
     NO_CUT_FILENAME,
-    PREFIX_SEGMENTATIONS_FILENAME,
-    PREFIX_SUFFIX_SEGMENTATIONS_FILENAME,
-    SUFFIX_SEGMENTATIONS_FILENAME,
 )
 from polmorfex.core.sampling import in_canary_sample, in_pair_sample
 from polmorfex.core.source_flags import (
@@ -73,65 +42,27 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.core.morphology import Split
-
-_COLUMNS = ["word", "morphs", "sources"]
-_TABLE_FILENAMES = {
-    "prefix": PREFIX_SEGMENTATIONS_FILENAME,
-    "suffix": SUFFIX_SEGMENTATIONS_FILENAME,
-    "prefix_suffix": PREFIX_SUFFIX_SEGMENTATIONS_FILENAME,
-}
-_MORPH_LISTS = ("prefixes", "suffixes", "stems")
-_AMBIGUOUS_CUT_COLUMNS = ["word", "morphs", "reason", "sources"]
-_DEFERRED_COLUMNS = [
-    "word",
-    "base_lemma",
-    "relation",
-    "morpheme",
-    "affix_type",
-    "reason",
-]
-
-
-@dataclass(frozen=True, slots=True)
-class DerivationalSegmentationOptions:
-    """Paths and sampling parameters for derivational segmentation."""
-
-    word_relations_dir: Path = DEFAULT_WORD_RELATIONS_DIR
-    output_dir: Path = DEFAULT_DERIVATIONAL_SEG_DIR
-    sources_dir: Path = DEFAULT_SOURCES_DIR
-    sample_modulus: int = 10
-    alternation_sample_modulus: int = 5
-
-
-@dataclass(frozen=True, slots=True)
-class DerivationalSegmentationResult:
-    """Summary of a completed derivational segmentation."""
-
-    prefixes_path: Path
-    suffixes_path: Path
-    prefix_suffix_path: Path
-    summary_path: Path
-    prefix_words: int
-    suffix_words: int
-    prefix_suffix_words: int
-    segmented: dict[str, int]
-    linguistic: dict[str, int]
-    ambiguous_cuts: dict[str, int]
-    words_with_several_cuts: int
-    words_with_no_cut: int
-    morphs: dict[str, int]
-    elapsed_seconds: float
-
-
-@dataclass(frozen=True, slots=True)
-class _Pair:
-    word: str
-    base: str
-    relation: str
-    morpheme: str
-    affix_type: str
-    split: Split | SplitReason
-    sources: int
+from polmorfex.pipeline.derivational_segmentation._cut_sets import _CutSets
+from polmorfex.pipeline.derivational_segmentation._pair import _Pair
+from polmorfex.pipeline.derivational_segmentation._sort_context import (
+    _SortContext,
+)
+from polmorfex.pipeline.derivational_segmentation._sorted_outputs import (
+    _SortedOutputs,
+)
+from polmorfex.pipeline.derivational_segmentation.constants import (
+    AMBIGUOUS_CUT_COLUMNS,
+    COLUMNS,
+    DEFERRED_COLUMNS,
+    MORPH_LISTS,
+    TABLE_FILENAMES,
+)
+from polmorfex.pipeline.derivational_segmentation.options import (
+    DerivationalSegmentationOptions,
+)
+from polmorfex.pipeline.derivational_segmentation.result import (
+    DerivationalSegmentationResult,
+)
 
 
 def _affixed_pairs(
@@ -163,40 +94,6 @@ def _affixed_pairs(
             split,
             mask_from_csv(sources),
         )
-
-
-@dataclass(slots=True)
-class _CutSets:
-    all_words: set[str]
-    direct_prefix: defaultdict[str, set[int]]
-    direct_suffix: defaultdict[str, set[int]]
-    base_end: defaultdict[str, set[int]]
-    wfn_bases: set[str]
-    word_sources: defaultdict[str, int]
-    direct_sources: defaultdict[str, int]
-    base_sources: defaultdict[str, int]
-
-
-@dataclass(slots=True)
-class _SortedOutputs:
-    several: list[str]
-    uncut: list[str]
-    ambiguous: list[str]
-    ambiguous_reasons: Counter[str]
-
-
-@dataclass(slots=True)
-class _SortContext:
-    tables: dict[str, SampledTsvWriter]
-    morph_counts: dict[str, Counter[str]]
-    morph_sources: dict[str, dict[str, int]]
-    sample_modulus: int
-    out: _SortedOutputs
-
-    def record_morph(self, name: str, morph: str, sources: int) -> None:
-        self.morph_counts[name][morph] += 1
-        masks = self.morph_sources[name]
-        masks[morph] = masks.get(morph, 0) | sources
 
 
 def _classify_direct_word(
@@ -403,10 +300,10 @@ def segment_derivations(
             affix_type: SampledTsvWriter(
                 stack,
                 (out / filename, sample_path_of(out / filename)),
-                _COLUMNS,
+                COLUMNS,
                 public_sources=public_sources,
             )
-            for affix_type, filename in _TABLE_FILENAMES.items()
+            for affix_type, filename in TABLE_FILENAMES.items()
         }
         alternations = SampledTsvWriter(
             stack,
@@ -414,15 +311,15 @@ def segment_derivations(
                 out / "linguistic" / "alternations.tsv",
                 out / "linguistic" / "sample_alternations.tsv",
             ),
-            _DEFERRED_COLUMNS,
+            DEFERRED_COLUMNS,
             public_sources=public_sources,
         )
         cut_sets, segmented, linguistic = _collect_cuts(opts, alternations)
         morph_counts: dict[str, Counter[str]] = {
-            name: Counter() for name in _MORPH_LISTS
+            name: Counter() for name in MORPH_LISTS
         }
         morph_sources: dict[str, dict[str, int]] = {
-            name: {} for name in _MORPH_LISTS
+            name: {} for name in MORPH_LISTS
         }
         sorted_out = _sort_words(
             cut_sets, tables, morph_counts, morph_sources, opts.sample_modulus
@@ -431,14 +328,14 @@ def segment_derivations(
     several_summary = write_tsv_summary(
         out,
         out / "deferred" / "several_cuts.tsv",
-        _COLUMNS,
+        COLUMNS,
         sorted_out.several,
         TsvSampling(public_sources, opts.sample_modulus),
     )
     ambiguous_summary = write_tsv_summary(
         out,
         out / "linguistic" / "ambiguous_cuts.tsv",
-        _AMBIGUOUS_CUT_COLUMNS,
+        AMBIGUOUS_CUT_COLUMNS,
         sorted_out.ambiguous,
         TsvSampling(public_sources, opts.sample_modulus),
     )
