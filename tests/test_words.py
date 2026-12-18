@@ -9,12 +9,8 @@ import pytest
 
 from polmorfex.core.filters import WORD_LIST_FILTERS
 from polmorfex.core.io import SampledTsvWriter
-from polmorfex.pipeline.words import (
-    Facts,
-    WordsOptions,
-    _record,
-    collect_words,
-)
+from polmorfex.pipeline.words import Facts, WordsOptions, collect_words
+from polmorfex.pipeline.words.functions import _record
 from polmorfex.readers import Entry
 from tests.test_base_lemmas_and_relations import _create_fixture_sources
 
@@ -94,7 +90,7 @@ def test_flushing_early_does_not_change_the_words(
         return result.data_path.read_text(encoding="utf-8")
 
     whole = run("whole")
-    monkeypatch.setattr("polmorfex.pipeline.words._FLUSH_WORDS", 1)
+    monkeypatch.setattr("polmorfex.pipeline.words.functions.FLUSH_WORDS", 1)
     assert run("parts") == whole
 
 

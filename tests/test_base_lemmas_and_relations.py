@@ -681,7 +681,9 @@ def test_interrupted_build_leaves_no_stale_summary(
             run_both()
     assert not (tmp_path / "s2" / "SUMMARY.yaml").exists()
 
-    monkeypatch.setattr("polmorfex.pipeline.words._write_table", interrupt)
+    monkeypatch.setattr(
+        "polmorfex.pipeline.words.functions._write_table", interrupt
+    )
     with pytest.raises(KeyboardInterrupt):
         run_both()
     assert not (tmp_path / "s1" / "SUMMARY.yaml").exists()

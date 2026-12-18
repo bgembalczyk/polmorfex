@@ -1,21 +1,13 @@
-"""Collect every word of every source with its merged metadata.
-
-Workers gather ``word -> {(column, value)}`` per input and spill it
-into buckets by word; each bucket is then merged and sorted on its own,
-so memory stays bounded. Values of open-licensed sources are merged a
-second time on their own: only they reach the committed sample.
-"""
+"""Collect every word of every source with its merged metadata."""
 
 import gc
 import heapq
 import pickle
-import re
 import tempfile
 import time
 import zlib
 from collections import Counter, defaultdict
 from contextlib import ExitStack
-from dataclasses import dataclass
 from functools import partial
 from pathlib import Path
 from sys import intern
@@ -31,92 +23,30 @@ from polmorfex.core.io import (
 )
 from polmorfex.core.morphology import is_word
 from polmorfex.core.parallel import parallel_map, worker_count
-from polmorfex.core.paths import (
-    DEFAULT_DOWNLOADS_DIR,
-    DEFAULT_SOURCES_DIR,
-    DEFAULT_WORDS_DIR,
-    WORDS_DIRNAME,
-    WORDS_FILENAME,
-)
+from polmorfex.core.paths import WORDS_DIRNAME, WORDS_FILENAME
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids
 from polmorfex.pipeline.parsed_sources import parsed_word_inputs
+from polmorfex.pipeline.words.constants import (
+    BUCKETS,
+    DICTIONARIES,
+    FLUSH_WORDS,
+    GLUED,
+    INVISIBLE,
+    PART_SEPARATOR,
+    SET_COLUMNS,
+    SOURCE_COLUMNS,
+    WORD_COLUMNS,
+)
+from polmorfex.pipeline.words.words_options import WordsOptions
+from polmorfex.pipeline.words.words_result import WordsResult
 from polmorfex.readers import coarse_pos, reader_inputs
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
+    from polmorfex.pipeline.words.types import Counts, Facts, Removed
     from polmorfex.readers import Entry, EntryReader
-
-# Two thousand or so of several million words, under the 512 kB limit.
-DEFAULT_WORD_LIST_MODULUS = 3000
-BUCKETS = 64
-_PART_SEPARATOR = "\x1e"
-# Soft hyphens and zero-width characters make look-alike duplicates.
-_INVISIBLE = re.compile("[\u00ad\u200b-\u200f\ufe0f]")
-_GLUED = '?!…:;,)]}/("'
-# Words a worker holds before writing them out; bounds its memory, or
-# the workers together swap.
-_FLUSH_WORDS = 200_000
-# A word one of these lists is spared by some filters.
-_DICTIONARIES = frozenset(
-    {
-        "sgjp",
-        "polimorf",
-        "polish_wfn",
-        "morphynet",
-        "unisegments_metamorphosis",
-        "kaikki_plwiktionary",
-        "kaikki_enwiktionary",
-        "plwordnet",
-    }
-)
-# Set-valued columns, in table order.
-_SET_COLUMNS = (
-    "sources",
-    "lemma_in",
-    "lemmas",
-    "pos",
-    "name_types",
-    "qualifiers",
-    "segmentations",
-    "affixes",
-    "formations",
-    "origin",
-    "casing",
-)
-WORD_COLUMNS = ("word", *_SET_COLUMNS, "freq")
-_SOURCE_COLUMNS = ("sources", "lemma_in")
-
-type Facts = defaultdict[str, set[tuple[str, str]]]
-type Counts = Counter[tuple[str, str]]
-type Removed = dict[str, list[tuple[str, str, str]]]
-
-
-@dataclass(frozen=True, slots=True)
-class WordsOptions:
-    """Paths and parameters for the word list."""
-
-    sources_dir: Path = DEFAULT_SOURCES_DIR
-    downloads_dir: Path = DEFAULT_DOWNLOADS_DIR
-    output_dir: Path = DEFAULT_WORDS_DIR
-    sample_modulus: int = DEFAULT_WORD_LIST_MODULUS
-    workers: int | None = None
-    parsed_sources_dir: Path | None = None
-
-
-@dataclass(frozen=True, slots=True)
-class WordsResult:
-    """Summary of a completed word collection."""
-
-    data_path: Path
-    sample_path: Path
-    summary_path: Path
-    total_words: int
-    total_removed: int
-    sample_rows: int
-    elapsed_seconds: float
-    workers: int
 
 
 def _casing(token: str) -> str:
@@ -129,12 +59,12 @@ def _casing(token: str) -> str:
 
 def _clean(value: str) -> str:
     """Drop invisible characters, collapse line breaks and tabs."""
-    return " ".join(_INVISIBLE.sub("", value).split())
+    return " ".join(INVISIBLE.sub("", value).split())
 
 
 def clean_word(value: str) -> str:
     """Clean a word and cut what a source glued to its end."""
-    return _clean(value).partition("{{")[0].rstrip(_GLUED)
+    return _clean(value).partition("{{")[0].rstrip(GLUED)
 
 
 def _record(
@@ -204,7 +134,7 @@ def _spill(directory: Path, item: tuple[int, tuple[str, EntryReader]]) -> None:
     flushed = 0
     for entry in reader():
         _record(entry, source_id, facts, counts)
-        if len(facts) >= _FLUSH_WORDS:
+        if len(facts) >= FLUSH_WORDS:
             name = f"{number:04}.{flushed}-{source_id}"
             _dump(directory, name, facts, counts)
             flushed += 1
@@ -225,11 +155,11 @@ def _render(
     tags = {value for value in columns["pos"] if len(value) > 1}
     columns["pos"] -= {coarse_pos(tag) for tag in tags}
     cells = [
-        ("," if column in _SOURCE_COLUMNS else "|").join(
+        ("," if column in SOURCE_COLUMNS else "|").join(
             sorted(columns[column])
         )
         or EMPTY_CELL
-        for column in _SET_COLUMNS
+        for column in SET_COLUMNS
     ]
     counted = "|".join(f"{source}={freq[source]}" for source in sorted(freq))
     return "\t".join((word, *cells, counted or EMPTY_CELL))
@@ -278,7 +208,7 @@ def _merge_bucket(
                 else ""
             )
             sources = row.split("\t")[1]
-            listed = not _DICTIONARIES.isdisjoint(sources.split(","))
+            listed = not DICTIONARIES.isdisjoint(sources.split(","))
             rules = [
                 rule
                 for rule in WORD_LIST_FILTERS
@@ -295,7 +225,7 @@ def _merge_bucket(
             if len(names) == 1:
                 stats[f"only:{names[0]}"] += 1
             stats["lemmas"] += row.split("\t")[2] != EMPTY_CELL
-            out.write(f"{row}{_PART_SEPARATOR}{shown}\n")
+            out.write(f"{row}{PART_SEPARATOR}{shown}\n")
     gc.enable()
     return part, removed, stats
 
@@ -303,7 +233,7 @@ def _merge_bucket(
 def _rows(part: Path) -> Iterator[list[str]]:
     with part.open(encoding="utf-8", newline="\n") as handle:
         for line in handle:
-            yield line.rstrip("\n").split(_PART_SEPARATOR)
+            yield line.rstrip("\n").split(PART_SEPARATOR)
 
 
 def _word_of(row: list[str]) -> str:
