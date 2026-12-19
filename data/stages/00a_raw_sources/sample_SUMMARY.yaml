@@ -11,7 +11,7 @@ stats:
     mtg_sociolect_wojcik: 373
     nkjp1m: 85662
     obserwatorium_uw: 2903
-    plwordnet: 427979
+    plwordnet: 427977
     polimorf: 8505685
     polish_wfn: 262976
     polish_youth_slang_classification: 5446
@@ -21,7 +21,7 @@ stats:
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
     zabawa_english_loans: 548
-  total_records: 19048018
+  total_records: 19048016
 tables:
   ccpl/CCPL_rev_2.zip/sample_records.jsonl:
     path: ccpl/CCPL_rev_2.zip/sample_records.jsonl
@@ -276,19 +276,6 @@ tables:
     - id
     - written_form
     - part_of_speech
-    - record
-    - dataset
-    - sources
-  plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_metadata.jsonl:
-    path: plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_metadata.jsonl
-    storage: git
-    rows: 1
-    bytes: 188
-    sha256: fe6f7c4a8880ca6da11a722647fbab695acf3f5bf7a26e36fbe1a5698bf83b72
-    columns:
-    - lexicon
-    - position
-    - tag
     - record
     - dataset
     - sources
