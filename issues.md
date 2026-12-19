@@ -1,5 +1,52 @@
 # Otwarte sprawy
 
+## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
+
+Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
+zakresu i ryzyka, żeby wykonawca nie musiał jej powtarzać. Obowiązują
+zasady z `AGENTS.md` (`ruff`, `mypy --strict`, hooki bez `--no-verify`,
+commit po spójnym etapie, bez `git push`).
+
+### REF-01 — `thinning_hash` do `core/io/functions.py`
+
+- [ ] Przenieść `thinning_hash` z
+  `src/polmorfex/core/io/sampled_tsv_writer.py` do
+  `src/polmorfex/core/io/functions.py`.
+
+Analiza (stan `HEAD` po `37a1075`):
+
+- Jedyne użycie: `SampledTsvWriter` w `sampled_tsv_writer.py` (wywołanie
+  w metodzie liczącej klucz wiersza). Testy i inne moduły go nie importują,
+  `core/io/__init__.py` go nie eksportuje.
+- Brak ryzyka cyklu importów: `sampled_tsv_writer.py` już importuje z
+  `functions.py` (`open_tsv`, `source_columns`), a `functions.py` nie
+  importuje `sampled_tsv_writer.py`.
+- Kroki:
+  1. Wkleić funkcję bez zmian treści do `functions.py` i dodać tam
+     `import hashlib`.
+  2. W `sampled_tsv_writer.py` usunąć funkcję oraz `import hashlib` (po
+     przeniesieniu nie ma w nim innych użyć `hashlib`; `heapq` zostaje) i
+     dopisać `thinning_hash` do istniejącego importu z
+     `polmorfex.core.io.functions`.
+  3. Dopisać `thinning_hash` do importu i `__all__` w
+     `core/io/__init__.py` (konwencja pakietów: publiczne funkcje są
+     re-eksportowane).
+  4. Uruchomić `ruff check --fix`, `ruff format`, `mypy --strict`, `pytest`.
+- Nie wolno zmienić treści funkcji (`blake2b`, `digest_size=8`,
+  `person=b"sample-thin"`, `key.lower()`): od niej zależy, które wiersze
+  trafiają do śledzonych w Git `data/stages/**/sample_*.tsv`. Zmiana
+  przesunęłaby próbki we wszystkich etapach.
+- Weryfikacja: wartości sprzed zmiany to `thinning_hash("abc") ==
+  9575687744027292866` (tyle samo dla `"Abc"`) i `thinning_hash("a\tb") ==
+  13036235619596055690`. Warto dodać te dwie wartości jako test w
+  `tests/test_core.py`, bo dziś nic nie przypina stabilności hasza. Po
+  zmianie `git status data/stages` nie powinien pokazywać zmian w próbkach;
+  pełny przebieg nie jest potrzebny, bo funkcja jest przenoszona dosłownie.
+- Wiki: `agents/wiki/architektura.md` (sekcja „Zasady próbek”) wskazuje
+  `sampled_tsv_writer.py` jako miejsce `thinning_hash`; po zmianie
+  poprawić odnośnik na `core/io/functions.py` i zatwierdzić osobno przez
+  `git -C agents`.
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
