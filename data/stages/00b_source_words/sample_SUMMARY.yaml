@@ -21,16 +21,17 @@ tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
     storage: git
-    rows: 59
-    bytes: 299836
-    sha256: a7d0cb70d96ffd5b5b9fc9deb3a698a14a8cab36199edb947c5a304f0f89769a
+    rows: 61
+    bytes: 299899
+    sha256: 4455e78ded8ca050e5a1849f620d4fd49e5d96a018209a7e47fb91c8c7623eca
     columns:
-    - member
-    - layer
-    - node_path
-    - tag
     - id
-    - record
+    - tok
+    - ns
+    - lex
+    - chunk
+    - parse_error
+    - raw_xml
     - dataset
     - sources
   kaikki_enwiktionary/sample_records.tsv:

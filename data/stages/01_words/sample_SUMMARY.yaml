@@ -140,7 +140,7 @@ tables:
     storage: git
     rows: 974
     bytes: 103587
-    sha256: 17d6b704588c18378680a5897e663489ea9c5f980ace3c1c3f772d8efe080349
+    sha256: 243fdba3c8c65ce119cce4031fd45b67eebe8fdf69f436c975a391543651a0db
     columns:
     - word
     - sources

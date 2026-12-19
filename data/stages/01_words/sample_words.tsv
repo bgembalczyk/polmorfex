@@ -59,7 +59,7 @@ ciapanemu	polimorf,sgjp	-	ciapać	ppas:sg:dat:m1.m2.m3.n:imperf:aff	-	-	-	-	-	-	
 ciemięga	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,plwordnet,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,korba,morphynet,plwordnet,polimorf,sgjp	ciemięga	subst:sg:nom:f|subst:sg:nom:m1	nazwisko	daw.|obraź.|pejor.|pot.	-	-	-	-	lower|title	-
 cisieńskości	polimorf,sgjp	-	cisieńskość	subst:pl:gen:f|subst:pl:nom.acc.voc:f|subst:sg:dat.loc:f|subst:sg:gen:f|subst:sg:voc:f	-	-	-	-	-	-	lower	-
 ciulnęłyście	kaikki_plwiktionary	-	ciulnąć	V	-	-	-	-	-	-	lower	-
-comments	ccpl	ccpl	comments	xxx	-	-	-	-	-	-	lower	ccpl=1
+comments	ccpl	ccpl	comments	xxx	-	-	-	-	-	-	lower	ccpl=2
 cudzącego	polimorf,sgjp	-	cudzić	pact:sg:acc:m1.m2:imperf:aff|pact:sg:gen:m1.m2.m3.n:imperf:aff	-	daw.	-	-	-	-	lower	-
 cy-jang	polimorf,sgjp	polimorf,sgjp	cy-jang	subst:sg:nom:m1	nazwisko	-	-	-	-	-	mixed	-
 cyberprzestrzeń	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,plwordnet,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,plwordnet,polimorf,sgjp	cyberprzestrzeń	subst:sg:acc:f|subst:sg:nom:f	-	przest.	-	cyber:prefix	cyber-+przestrzeń	-	lower	-
@@ -217,7 +217,7 @@ kwák	kaikki_enwiktionary	kaikki_enwiktionary	kwák	N	-	-	-	-	-	-	lower	-
 kępiczaninie	polimorf,sgjp	-	kępiczanin	subst:sg:loc:m1|subst:sg:voc:m1	-	-	-	-	-	-	lower	-
 landszaftowe	polimorf,sgjp	-	landszaftowy	adj:pl:acc:m2.m3.f.n:pos|adj:pl:nom.voc:m2.m3.f.n:pos|adj:sg:acc:n:pos|adj:sg:nom.voc:n:pos	-	przest.	-	-	-	-	lower	-
 laskowcom	kaikki_enwiktionary,polimorf,sgjp	-	laskowiec	subst:pl:dat:m3	nazwa_geograficzna	zwykle_lp	-	-	-	-	lower|title	-
-late	ccpl,nkjp1m	ccpl,nkjp1m	late	subst:sg:acc:m3|xxx	-	-	-	-	-	-	lower	ccpl=1|nkjp1m=1
+late	ccpl,nkjp1m	ccpl,nkjp1m	late	subst:sg:acc:m3|xxx	-	-	-	-	-	-	lower	ccpl=2|nkjp1m=1
 libawskim	polimorf,sgjp	-	libawski	adj:pl:dat:m1.m2.m3.f.n:pos|adj:sg:inst:m1.m2.m3.n:pos|adj:sg:loc:m1.m2.m3.n:pos	-	-	-	-	-	-	lower	-
 lichtarzy	kaikki_enwiktionary,kaikki_plwiktionary,korba,polimorf,sgjp	-	lichtarz	subst:pl:gen:m|subst:pl:gen:m3	-	-	-	-	-	-	lower|title	korba=2
 liczmańscy	polimorf,sgjp	-	liczmański	adj:pl:nom.voc:m1:pos|subst:pl:nom.voc:m1	nazwisko	-	-	-	-	-	lower|title	-
@@ -604,7 +604,7 @@ pokrążyłby	polimorf,sgjp	-	pokrążyć	cond:sg:m1.m2.m3:ter:perf	-	-	-	-	-	-	
 pokrętu	kaikki_enwiktionary,polimorf,sgjp	-	pokręt	subst:sg:gen:m3	-	-	-	-	-	-	lower	-
 pokładano	kaikki_enwiktionary,korba,polimorf,sgjp	-	pokładać	imps:imperf	-	-	-	-	-	-	lower	korba=1
 policzbować	polimorf,sgjp	polimorf,sgjp	policzbować	inf:perf	-	daw.	-	-	-	-	lower	-
-politykiem	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,nkjp1m,polimorf,sgjp	-	polityk	subst:sg:inst:m1	-	-	-	-	-	-	lower	ccpl=1|nkjp1m=13
+politykiem	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,nkjp1m,polimorf,sgjp	-	polityk	subst:sg:inst:m1	-	-	-	-	-	-	lower	ccpl=2|nkjp1m=13
 polon	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,plwordnet,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,plwordnet,polimorf,sgjp	polon	subst:sg:nom.acc:m3	-	-	-	-	-	-	lower	-
 poluźnicie	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	poluźnić	fin:pl:sec:perf	-	-	-	-	-	-	lower	-
 pomyliłyśmy	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	pomylić	praet:pl:m2.m3.f.n:pri:perf	-	-	-	-	-	-	lower	-
@@ -926,7 +926,7 @@ zawitale	polimorf,sgjp	-	zawitała	subst:sg:dat.loc:f	nazwa_geograficzna	-	-	-	-
 zawołana	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	zawołany|zawołać	adj:sg:nom.voc:f:pos|ppas:sg:nom.voc:f:perf:aff	-	-	-	-	-	-	lower	-
 zawyrokowaliby	polimorf,sgjp	-	zawyrokować	cond:pl:m1:ter:perf	-	-	-	-	-	-	lower	-
 zbiedniłobym	polimorf,sgjp	-	zbiednić	cond:sg:n:pri:perf	-	daw.	-	-	-	-	lower	-
-zbierane	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,korba,nkjp1m,polimorf,sgjp	-	zbierać	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff|ppas:pl:nom:f:imperf:aff|ppas:pl:nom:m3:imperf:aff|ppas:pl:nom:m:imperf:aff:pos|ppas:pl:nom:n:imperf:aff|ppas:pl:nom:n:imperf:aff:pos|ppas:sg:nom.acc.voc:n:imperf:aff|ppas:sg:nom:n:imperf:aff:pos	-	-	-	-	-	-	lower	ccpl=1|korba=4|nkjp1m=5
+zbierane	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,korba,nkjp1m,polimorf,sgjp	-	zbierać	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff|ppas:pl:nom:f:imperf:aff|ppas:pl:nom:m3:imperf:aff|ppas:pl:nom:m:imperf:aff:pos|ppas:pl:nom:n:imperf:aff|ppas:pl:nom:n:imperf:aff:pos|ppas:sg:nom.acc.voc:n:imperf:aff|ppas:sg:nom:n:imperf:aff:pos	-	-	-	-	-	-	lower	ccpl=2|korba=4|nkjp1m=5
 zbroniliśmy	polimorf,sgjp	-	zbronić	praet:pl:m1:pri:perf	-	daw.	-	-	-	-	lower	-
 zbuchtuj	polimorf,sgjp	-	zbuchtować	impt:sg:sec:perf	-	łow.|żegl.	-	-	-	-	lower	-
 zbydlęcaniami	polimorf,sgjp	-	zbydlęcać	ger:pl:inst:n:imperf:aff	-	-	-	-	-	-	lower	-
