@@ -448,6 +448,41 @@ Analiza (stan `HEAD` po `d08677c`):
   `morph_inventory/` nie wymienia `IdentityMeta` i `InflMeta` jako
   eksportów pakietu; zatwierdzić osobno przez `git -C agents`.
 
+### REF-10 — `morph_stats/__init__.py` bez importu spoza pakietu
+
+- [ ] Usunąć z `src/polmorfex/pipeline/morph_stats/__init__.py` import
+  (i odpowiadający mu wpis w `__all__`) pochodzący spoza
+  `src/polmorfex/pipeline/morph_stats/`.
+
+Analiza (stan `HEAD` po `f6de5b3`):
+
+- Jedyny import spoza pakietu to
+  `from polmorfex.pipeline.types import ExampleKey` (dodany przy scalaniu
+  aliasów w commicie `1cc89e9`). Do usunięcia razem z wpisem
+  `"ExampleKey"` w `__all__`. Pozostałe importy (`constants`, `counters`,
+  `dataclasses`, `functions`, `morph_collector`, `morph_recorder`,
+  `morph_table_writer`) są z pakietu i zostają.
+- Nikt nie czyta `ExampleKey` z pakietu: poza definicją w
+  `pipeline/types.py` występuje tylko w `morph_stats/counters.py` i
+  `morph_stats/dataclasses.py`, które importują go bezpośrednio z
+  `polmorfex.pipeline.types`. Jedyny zewnętrzny użytkownik pakietu to
+  `morph_inventory` (`dataclasses.py` w bloku `TYPE_CHECKING` i
+  `functions.py`), który bierze `DerivationalSplits`, `DerivPosIndex`,
+  `MorphCollector`, `MorphPiece`, `TypedSpan`, `WordRecord`,
+  `build_lemma_spans` i `clip_spans`, czyli nazwy własne pakietu. Nie
+  trzeba niczego przepinać.
+- Wystarczy usunąć wiersz importu i wpis `__all__`, potem
+  `ruff check --fix`.
+- Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `pytest`, oraz `uv run python -c "import polmorfex.pipeline"`. Zmiana nie
+  dotyka zachowania potoku, więc przebieg nie jest potrzebny.
+- Zakres: ten sam wzorzec co REF-05, REF-08 i REF-09; wykonawca może zrobić
+  je razem w jednym commicie. Pozostałe pakiety z takimi re-eksportami
+  wymienia REF-05.
+- Wiki: sprawdzić w `agents/wiki/architektura.md`, czy opis `morph_stats/`
+  nie wymienia `ExampleKey` jako eksportu pakietu; zatwierdzić osobno przez
+  `git -C agents`.
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
