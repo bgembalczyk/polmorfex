@@ -249,35 +249,35 @@ tables:
     - word
     - dataset
     - sources
-  klauze_dog_names/article.pdf/sample_metadata.tsv:
-    path: klauze_dog_names/article.pdf/sample_metadata.tsv
+  klauze_dog_names/article.pdf/sample_metadata.jsonl:
+    path: klauze_dog_names/article.pdf/sample_metadata.jsonl
     storage: git
     rows: 0
-    bytes: 28
-    sha256: 7f0e11925d786170e70c407da80351063a4ebbd2871e443eaca9f634f428b5df
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - field
     - value
     - dataset
     - sources
-  klauze_dog_names/article.pdf/sample_page_lines.tsv:
-    path: klauze_dog_names/article.pdf/sample_page_lines.tsv
+  klauze_dog_names/article.pdf/sample_page_lines.jsonl:
+    path: klauze_dog_names/article.pdf/sample_page_lines.jsonl
     storage: git
     rows: 0
-    bytes: 31
-    sha256: 2044269c3a12bd864a6eb62df5723e9cc83527163a8dc8f86b8bee6f49b88815
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - page
     - line
     - text
     - dataset
     - sources
-  klauze_dog_names/names.tsv/sample_records.tsv:
-    path: klauze_dog_names/names.tsv/sample_records.tsv
+  klauze_dog_names/names.tsv/sample_records.jsonl:
+    path: klauze_dog_names/names.tsv/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 44
-    sha256: d0217da37bd75324598bf134629d79906dc22d761f477cc3a6f2bb4f560bf3ef
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - derivative
     - gloss
