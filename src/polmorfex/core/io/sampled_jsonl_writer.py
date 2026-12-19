@@ -1,0 +1,64 @@
+"""Stream JSON Lines records and their public sample."""
+
+import json
+from typing import TYPE_CHECKING, override
+
+from polmorfex.core.io.sampled_line_writer import SampledLineWriter
+from polmorfex.core.sampling import in_canary_sample
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping, Sequence
+    from contextlib import ExitStack
+    from pathlib import Path
+
+
+def json_text(value: object) -> str:
+    """Serialize a native value as compact, valid JSON."""
+    return json.dumps(
+        value,
+        ensure_ascii=False,
+        separators=(",", ":"),
+        default=str,
+        allow_nan=False,
+    )
+
+
+class SampledJsonlWriter(SampledLineWriter):
+    """Write objects with stable content-based sampling."""
+
+    def __init__(
+        self,
+        stack: ExitStack,
+        paths: tuple[Path, Path],
+        columns: Sequence[str],
+        json_columns: Sequence[str] = (),
+    ) -> None:
+        """Open JSONL files and remember structured fields."""
+        sample_columns = (
+            columns if "sources" in columns else (*columns, "sources")
+        )
+        super().__init__(stack, paths, columns, sample_columns)
+        self.json_columns = list(json_columns)
+
+    def write(
+        self, record: Mapping[str, object], *, public: bool, modulus: int
+    ) -> None:
+        """Write one native object and sample it when permitted."""
+        line = json_text(dict(record)) + "\n"
+        self._emit_line(
+            line,
+            sampled=public and in_canary_sample(line, modulus),
+            public_line=lambda: (
+                json_text({"sources": record["dataset"], **record}) + "\n"
+                if public
+                else None
+            ),
+            key_hash=lambda: self._line_hash(line),
+        )
+
+    @override
+    def summary(self, root: Path) -> dict[str, object]:
+        """Describe files and fields that Stage 00b encodes as JSON."""
+        summary = super().summary(root)
+        summary["json_columns"] = self.json_columns
+        return summary

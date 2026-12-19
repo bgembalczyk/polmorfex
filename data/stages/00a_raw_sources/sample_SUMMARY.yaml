@@ -29,45 +29,45 @@ stats:
     zabawa_english_loans: 13804
   total_records: 19171876
 tables:
-  8tags/test.jsonl/sample_records.tsv:
-    path: 8tags/test.jsonl/sample_records.tsv
+  8tags/test.jsonl/sample_records.jsonl:
+    path: 8tags/test.jsonl/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 31
-    sha256: f939e9c95809719f55c3dd51afb38f5f20b86c6029ee193f276185cdfc52f9fe
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - label
     - sentence
     - dataset
     - sources
-  8tags/train.jsonl/sample_records.tsv:
-    path: 8tags/train.jsonl/sample_records.tsv
+  8tags/train.jsonl/sample_records.jsonl:
+    path: 8tags/train.jsonl/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 31
-    sha256: f939e9c95809719f55c3dd51afb38f5f20b86c6029ee193f276185cdfc52f9fe
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - label
     - sentence
     - dataset
     - sources
-  8tags/validation.jsonl/sample_records.tsv:
-    path: 8tags/validation.jsonl/sample_records.tsv
+  8tags/validation.jsonl/sample_records.jsonl:
+    path: 8tags/validation.jsonl/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 31
-    sha256: f939e9c95809719f55c3dd51afb38f5f20b86c6029ee193f276185cdfc52f9fe
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - label
     - sentence
     - dataset
     - sources
-  ban_pl/BAN-PL_2.zip/sample_records.tsv:
-    path: ban_pl/BAN-PL_2.zip/sample_records.tsv
+  ban_pl/BAN-PL_2.zip/sample_records.jsonl:
+    path: ban_pl/BAN-PL_2.zip/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 38
-    sha256: 60a0396eeb0055d66606b347f2e2509d184a4dbacdbe1b975c7edefda8b92817
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - ''
     - id
@@ -76,23 +76,23 @@ tables:
     - Reason
     - dataset
     - sources
-  ban_pl_vulgarisms/polish_vulgarisms.txt/sample_lines.tsv:
-    path: ban_pl_vulgarisms/polish_vulgarisms.txt/sample_lines.tsv
+  ban_pl_vulgarisms/polish_vulgarisms.txt/sample_lines.jsonl:
+    path: ban_pl_vulgarisms/polish_vulgarisms.txt/sample_lines.jsonl
     storage: git
     rows: 100
-    bytes: 5503
-    sha256: 54bc986912c6e015d15e684f4c52b86f6a530dc58c7c44e9168a999328bdcd32
+    bytes: 9710
+    sha256: 8ad7a7be14b4f9a6b1fec2a97069f4236c3daf005d0ecef7261b15cf7c0ccee7
     columns:
     - line
     - text
     - dataset
     - sources
-  ccpl/CCPL_rev_2.zip/sample_documents.tsv:
-    path: ccpl/CCPL_rev_2.zip/sample_documents.tsv
+  ccpl/CCPL_rev_2.zip/sample_documents.jsonl:
+    path: ccpl/CCPL_rev_2.zip/sample_documents.jsonl
     storage: git
     rows: 100
-    bytes: 25273
-    sha256: 90ac05486013371c7269b862658c6c659856a4f9e63e6dd0b2a51e7dc507c07e
+    bytes: 34728
+    sha256: e626d7266304e5c5f61cb22a2ee69acb638e4426d6011c2359d8a009b333af68
     columns:
     - member
     - layer
@@ -101,12 +101,41 @@ tables:
     - raw_xml
     - dataset
     - sources
-  ccpl/CCPL_rev_2.zip/sample_records.tsv:
-    path: ccpl/CCPL_rev_2.zip/sample_records.tsv
+  ccpl/CCPL_rev_2.zip/sample_records.jsonl:
+    path: ccpl/CCPL_rev_2.zip/sample_records.jsonl
+    storage: git
+    rows: 74
+    bytes: 299795
+    sha256: ae67bdfcd88a8340b8194681df2bbeddadd973c693f48a5db7204f97c67c7ee3
+    columns:
+    - member
+    - layer
+    - node_path
+    - tag
+    - id
+    - record
+    - dataset
+    - sources
+  ccpl/ccpl-3.05.zip/sample_documents.jsonl:
+    path: ccpl/ccpl-3.05.zip/sample_documents.jsonl
+    storage: git
+    rows: 100
+    bytes: 35193
+    sha256: 1cee8e1cab6025bd4d1ba20a7edf4148caedd65bbd8770ec213a6e5b803a8bef
+    columns:
+    - member
+    - layer
+    - document
+    - parse_error
+    - raw_xml
+    - dataset
+    - sources
+  ccpl/ccpl-3.05.zip/sample_records.jsonl:
+    path: ccpl/ccpl-3.05.zip/sample_records.jsonl
     storage: git
     rows: 67
-    bytes: 300011
-    sha256: 8035141d989d823bfc0bcf17bba7f94509ef71136fc76ae44e175be80f7d549c
+    bytes: 299614
+    sha256: ea7ee3ee67cbe61dbdb9302cd25b65d1e28eaabd4d3bebaad01cab3ea6ed178c
     columns:
     - member
     - layer
@@ -116,75 +145,46 @@ tables:
     - record
     - dataset
     - sources
-  ccpl/ccpl-3.05.zip/sample_documents.tsv:
-    path: ccpl/ccpl-3.05.zip/sample_documents.tsv
-    storage: git
-    rows: 100
-    bytes: 25952
-    sha256: 3d5e47db70092ce3ab5914e71b0bbd2b08c4c70993cc55654427a353b33408b3
-    columns:
-    - member
-    - layer
-    - document
-    - parse_error
-    - raw_xml
-    - dataset
-    - sources
-  ccpl/ccpl-3.05.zip/sample_records.tsv:
-    path: ccpl/ccpl-3.05.zip/sample_records.tsv
-    storage: git
-    rows: 70
-    bytes: 299750
-    sha256: 210d3a56534017afa9cd3457100f611336e421388b628c00f8f1205bd1c36621
-    columns:
-    - member
-    - layer
-    - node_path
-    - tag
-    - id
-    - record
-    - dataset
-    - sources
-  it_english_borrowings/LICENSE.txt/sample_lines.tsv:
-    path: it_english_borrowings/LICENSE.txt/sample_lines.tsv
+  it_english_borrowings/LICENSE.txt/sample_lines.jsonl:
+    path: it_english_borrowings/LICENSE.txt/sample_lines.jsonl
     storage: git
     rows: 674
-    bytes: 67501
-    sha256: 60536c9fd3c308111fb82dd062ac0a7aaa17c234d5c547b96a98546cd38bbffd
+    bytes: 95783
+    sha256: cbef8f8480ed7db2b7b2b18da6de024b4b24e601e1685a2fb0be7d04efb7a329
     columns:
     - line
     - text
     - dataset
     - sources
-  it_english_borrowings/borrowings.tsv/sample_records.tsv:
-    path: it_english_borrowings/borrowings.tsv/sample_records.tsv
+  it_english_borrowings/borrowings.tsv/sample_records.jsonl:
+    path: it_english_borrowings/borrowings.tsv/sample_records.jsonl
     storage: git
     rows: 150
-    bytes: 12199
-    sha256: f899990d9637603031f0dbc85e89b546cbf9d10d11c286b2e94feb96c535a8c1
+    bytes: 23247
+    sha256: 8fa54528711303511f27aea643d1bab15f209a6f377fa98a0513ddfa2e22ba4b
     columns:
     - english
     - polonized
     - polish_equivalent
     - dataset
     - sources
-  it_english_borrowings/upstream-readme.txt/sample_lines.tsv:
-    path: it_english_borrowings/upstream-readme.txt/sample_lines.tsv
+  it_english_borrowings/upstream-readme.txt/sample_lines.jsonl:
+    path: it_english_borrowings/upstream-readme.txt/sample_lines.jsonl
     storage: git
     rows: 166
-    bytes: 15552
-    sha256: 0d0dd6f955119ae291059c15699d6bacffdc151445c90d6a8431ca6f0155e00b
+    bytes: 22498
+    sha256: 2ecc5bd9240efc87333ae69a164795fa17d7e3e0f6efa6aaadaf21ab8b0cf3fc
     columns:
     - line
     - text
     - dataset
     - sources
-  kaikki_enwiktionary/enwiktionary-pl.jsonl.gz/sample_records.tsv:
-    path: kaikki_enwiktionary/enwiktionary-pl.jsonl.gz/sample_records.tsv
+  kaikki_enwiktionary/enwiktionary-pl.jsonl.gz/sample_records.jsonl:
+    path: kaikki_enwiktionary/enwiktionary-pl.jsonl.gz/sample_records.jsonl
     storage: git
-    rows: 62
-    bytes: 300235
-    sha256: 3599cab58dd52b4fad59ac36a2084b3d8befc690d321980ef1f02003701cf0d5
+    rows: 71
+    bytes: 299522
+    sha256: 73176eca14d7df477f060e456526711c6f723a0ddb263138ff90c9e9c9dc97cd
     columns:
     - antonyms
     - categories
@@ -217,12 +217,12 @@ tables:
     - word
     - dataset
     - sources
-  kaikki_plwiktionary/plwiktionary-pl.jsonl.gz/sample_records.tsv:
-    path: kaikki_plwiktionary/plwiktionary-pl.jsonl.gz/sample_records.tsv
+  kaikki_plwiktionary/plwiktionary-pl.jsonl.gz/sample_records.jsonl:
+    path: kaikki_plwiktionary/plwiktionary-pl.jsonl.gz/sample_records.jsonl
     storage: git
-    rows: 89
-    bytes: 300204
-    sha256: b87cf9d437cefca01d42fd74b772f2c836aabfb33374e8401e78dd75be640123
+    rows: 93
+    bytes: 299684
+    sha256: 0a118ed50ec52978b41aaf5e76ba307e9570a404f8295caacc0e0dd510d7b8ae
     columns:
     - antonyms
     - categories
@@ -249,35 +249,35 @@ tables:
     - word
     - dataset
     - sources
-  klauze_dog_names/article.pdf/sample_metadata.tsv:
-    path: klauze_dog_names/article.pdf/sample_metadata.tsv
+  klauze_dog_names/article.pdf/sample_metadata.jsonl:
+    path: klauze_dog_names/article.pdf/sample_metadata.jsonl
     storage: git
     rows: 0
-    bytes: 28
-    sha256: 7f0e11925d786170e70c407da80351063a4ebbd2871e443eaca9f634f428b5df
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - field
     - value
     - dataset
     - sources
-  klauze_dog_names/article.pdf/sample_page_lines.tsv:
-    path: klauze_dog_names/article.pdf/sample_page_lines.tsv
+  klauze_dog_names/article.pdf/sample_page_lines.jsonl:
+    path: klauze_dog_names/article.pdf/sample_page_lines.jsonl
     storage: git
     rows: 0
-    bytes: 31
-    sha256: 2044269c3a12bd864a6eb62df5723e9cc83527163a8dc8f86b8bee6f49b88815
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - page
     - line
     - text
     - dataset
     - sources
-  klauze_dog_names/names.tsv/sample_records.tsv:
-    path: klauze_dog_names/names.tsv/sample_records.tsv
+  klauze_dog_names/names.tsv/sample_records.jsonl:
+    path: klauze_dog_names/names.tsv/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 44
-    sha256: d0217da37bd75324598bf134629d79906dc22d761f477cc3a6f2bb4f560bf3ef
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - derivative
     - gloss
@@ -285,12 +285,12 @@ tables:
     - affix
     - dataset
     - sources
-  korba/korba_xml.zip/sample_documents.tsv:
-    path: korba/korba_xml.zip/sample_documents.tsv
+  korba/korba_xml.zip/sample_documents.jsonl:
+    path: korba/korba_xml.zip/sample_documents.jsonl
     storage: git
-    rows: 34
-    bytes: 300024
-    sha256: 34cd5b85824fc10ae9bd3294803a1b967ab7ef0c639a79aaf2c6a0ac3977ea07
+    rows: 37
+    bytes: 299968
+    sha256: 0f56b0bc646528121a29a51a500ca50d2a679bd0dafb34908462a2921836fbe8
     columns:
     - member
     - layer
@@ -299,12 +299,12 @@ tables:
     - raw_xml
     - dataset
     - sources
-  korba/korba_xml.zip/sample_records.tsv:
-    path: korba/korba_xml.zip/sample_records.tsv
+  korba/korba_xml.zip/sample_records.jsonl:
+    path: korba/korba_xml.zip/sample_records.jsonl
     storage: git
     rows: 100
-    bytes: 204048
-    sha256: de6debd0d24b2684a45876c0ea054c4372d191070001b18ee2befdd28cc6ab09
+    bytes: 223257
+    sha256: d6b12553decc823aa4ffb206a766cdeef2be50375830305628e69028d03852fa
     columns:
     - member
     - layer
@@ -314,12 +314,12 @@ tables:
     - record
     - dataset
     - sources
-  morphynet/pol.derivational.v1.tsv/sample_records.tsv:
-    path: morphynet/pol.derivational.v1.tsv/sample_records.tsv
+  morphynet/pol.derivational.v1.tsv/sample_records.jsonl:
+    path: morphynet/pol.derivational.v1.tsv/sample_records.jsonl
     storage: git
-    rows: 193
-    bytes: 10742
-    sha256: af5d4a0b8fd181427b399e1c7b26c7f99f1376aeecb5a914975b518aa677e969
+    rows: 196
+    bytes: 33638
+    sha256: f13003c2cfbbcac13b2a25089b72a263defa3cb2507aad05d034d1b3c696a5dc
     columns:
     - source_word
     - target_word
@@ -329,58 +329,58 @@ tables:
     - affix_type
     - dataset
     - sources
-  mtg_sociolect_wojcik/slownik.pdf/sample_metadata.tsv:
-    path: mtg_sociolect_wojcik/slownik.pdf/sample_metadata.tsv
+  mtg_sociolect_wojcik/slownik.pdf/sample_metadata.jsonl:
+    path: mtg_sociolect_wojcik/slownik.pdf/sample_metadata.jsonl
     storage: git
     rows: 0
-    bytes: 28
-    sha256: 7f0e11925d786170e70c407da80351063a4ebbd2871e443eaca9f634f428b5df
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - field
     - value
     - dataset
     - sources
-  mtg_sociolect_wojcik/slownik.pdf/sample_page_lines.tsv:
-    path: mtg_sociolect_wojcik/slownik.pdf/sample_page_lines.tsv
+  mtg_sociolect_wojcik/slownik.pdf/sample_page_lines.jsonl:
+    path: mtg_sociolect_wojcik/slownik.pdf/sample_page_lines.jsonl
     storage: git
     rows: 0
-    bytes: 31
-    sha256: 2044269c3a12bd864a6eb62df5723e9cc83527163a8dc8f86b8bee6f49b88815
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - page
     - line
     - text
     - dataset
     - sources
-  mtg_sociolect_wojcik/slownik.txt/sample_dictionary_entries.tsv:
-    path: mtg_sociolect_wojcik/slownik.txt/sample_dictionary_entries.tsv
+  mtg_sociolect_wojcik/slownik.txt/sample_dictionary_entries.jsonl:
+    path: mtg_sociolect_wojcik/slownik.txt/sample_dictionary_entries.jsonl
     storage: git
     rows: 0
-    bytes: 43
-    sha256: 55c374a76b4830d38bd7078e4934bc0735d785f33591aa9044f41909d41f77fd
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - headword
     - header
     - entry_text
     - dataset
     - sources
-  mtg_sociolect_wojcik/slownik.txt/sample_lines.tsv:
-    path: mtg_sociolect_wojcik/slownik.txt/sample_lines.tsv
+  mtg_sociolect_wojcik/slownik.txt/sample_lines.jsonl:
+    path: mtg_sociolect_wojcik/slownik.txt/sample_lines.jsonl
     storage: git
     rows: 0
-    bytes: 26
-    sha256: 1d160c6a4dfe827779bc92c4e40da63bc76283223852a616571bd3fb066fcda3
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - line
     - text
     - dataset
     - sources
-  nkjp1m/nkjp1m_dev.jsonl.gz/sample_records.tsv:
-    path: nkjp1m/nkjp1m_dev.jsonl.gz/sample_records.tsv
+  nkjp1m/nkjp1m_dev.jsonl.gz/sample_records.jsonl:
+    path: nkjp1m/nkjp1m_dev.jsonl.gz/sample_records.jsonl
     storage: git
     rows: 100
-    bytes: 103499
-    sha256: 7369fbee66d30dd1a0fd7cf9c2fbcecbd9adbbaf20926f8332f2dd9dcd33c581
+    bytes: 120425
+    sha256: 31a479f6420743e6de3a6697953f02b356d68aab437dd902b042b34f5051cc3d
     columns:
     - cposes
     - lemmas
@@ -394,12 +394,12 @@ tables:
     - tokens
     - dataset
     - sources
-  nkjp1m/nkjp1m_test.jsonl.gz/sample_records.tsv:
-    path: nkjp1m/nkjp1m_test.jsonl.gz/sample_records.tsv
+  nkjp1m/nkjp1m_test.jsonl.gz/sample_records.jsonl:
+    path: nkjp1m/nkjp1m_test.jsonl.gz/sample_records.jsonl
     storage: git
     rows: 100
-    bytes: 118228
-    sha256: ee3fd76345744231948ad2596fc60c82bb87e0642ad41b6a46ce8723e60f3f4a
+    bytes: 109383
+    sha256: f539d4298f3e57412e4f4a4950277f1be76254ceb81b8a879420b68210421e4f
     columns:
     - cposes
     - lemmas
@@ -413,12 +413,12 @@ tables:
     - tokens
     - dataset
     - sources
-  nkjp1m/nkjp1m_train.jsonl.gz/sample_records.tsv:
-    path: nkjp1m/nkjp1m_train.jsonl.gz/sample_records.tsv
+  nkjp1m/nkjp1m_train.jsonl.gz/sample_records.jsonl:
+    path: nkjp1m/nkjp1m_train.jsonl.gz/sample_records.jsonl
     storage: git
-    rows: 202
-    bytes: 195480
-    sha256: dcd82946d6058e48a949f5b59851c8f9ff8342c7d24a9972e200e721a47ccd1f
+    rows: 216
+    bytes: 262026
+    sha256: 6475b53560122e69c0a2f9021208462761a4bc9775a1b4a4b1accf6ac860c591
     columns:
     - cposes
     - lemmas
@@ -432,12 +432,12 @@ tables:
     - tokens
     - dataset
     - sources
-  obserwatorium_uw/entries.jsonl/sample_records.tsv:
-    path: obserwatorium_uw/entries.jsonl/sample_records.tsv
+  obserwatorium_uw/entries.jsonl/sample_records.jsonl:
+    path: obserwatorium_uw/entries.jsonl/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 78
-    sha256: 3a2437346110b36fabc990b533e4eecf28909585e0d421cc90c81fc3508ffe7a
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - fields
     - headword
@@ -449,12 +449,12 @@ tables:
     - url
     - dataset
     - sources
-  ojikm_korpus/units.jsonl/sample_records.tsv:
-    path: ojikm_korpus/units.jsonl/sample_records.tsv
+  ojikm_korpus/units.jsonl/sample_records.jsonl:
+    path: ojikm_korpus/units.jsonl/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 59
-    sha256: 0b40f4b6071f300b224c0ffc87613c6b07e7ef0a7c9ce109096e0c85173ff578
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - accessed
     - context
@@ -464,12 +464,12 @@ tables:
     - unit
     - dataset
     - sources
-  ojikm_slownik/entries.jsonl/sample_records.tsv:
-    path: ojikm_slownik/entries.jsonl/sample_records.tsv
+  ojikm_slownik/entries.jsonl/sample_records.jsonl:
+    path: ojikm_slownik/entries.jsonl/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 65
-    sha256: 6f820d0815989f7adabcf205d92dfc98e9406f7cf653ddeac0eeba236ebd96d4
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - definition
     - examples
@@ -479,23 +479,23 @@ tables:
     - url
     - dataset
     - sources
-  plwordnet/LICENSE.txt/sample_lines.tsv:
-    path: plwordnet/LICENSE.txt/sample_lines.tsv
+  plwordnet/LICENSE.txt/sample_lines.jsonl:
+    path: plwordnet/LICENSE.txt/sample_lines.jsonl
     storage: git
     rows: 13
-    bytes: 2440
-    sha256: 9341e3321f7a491c9be8b657cddafcce16470d2b43d7807354e6655bd8b1d2a5
+    bytes: 2960
+    sha256: f896e227b8335a96c74048a9df2309807c2ad9450898a0654eb0e4a11feb1928
     columns:
     - line
     - text
     - dataset
     - sources
-  plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_lexical_entries.tsv:
-    path: plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_lexical_entries.tsv
+  plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_lexical_entries.jsonl:
+    path: plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_lexical_entries.jsonl
     storage: git
-    rows: 315
-    bytes: 272885
-    sha256: 04555b74ff6dfa11b503956f73aff6dc2c941cb3ca4c108a44691686e0fea5e5
+    rows: 159
+    bytes: 154781
+    sha256: 8ba17913df0b1cefe39384a36a6bddb931d87eb6dd81bd9789de53d7f3d43007
     columns:
     - lexicon
     - position
@@ -505,12 +505,12 @@ tables:
     - record
     - dataset
     - sources
-  plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_metadata.tsv:
-    path: plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_metadata.tsv
+  plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_metadata.jsonl:
+    path: plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_metadata.jsonl
     storage: git
     rows: 1
-    bytes: 124
-    sha256: ab1969eace9694dbd16322538a8a09c3b8ee91c3639f3cddf70f4ec3053c41cb
+    bytes: 148
+    sha256: bf987db30d57b37537d55c6668a1d3092dd87903b813eaa90ed0ae1a0ac4a66e
     columns:
     - lexicon
     - position
@@ -518,12 +518,12 @@ tables:
     - record
     - dataset
     - sources
-  plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_synsets.tsv:
-    path: plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_synsets.tsv
+  plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_synsets.jsonl:
+    path: plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_synsets.jsonl
     storage: git
-    rows: 188
-    bytes: 171087
-    sha256: a71a8280d23f766a4ea0d646992f5a529b92006a616c9ac72f0d847f2f322f87
+    rows: 183
+    bytes: 143879
+    sha256: 7c727a44097496e1afd45cb1e72078a8fd84a3eba8c1ce5a2be9586a75ac0586
     columns:
     - lexicon
     - position
@@ -531,23 +531,23 @@ tables:
     - record
     - dataset
     - sources
-  polimorf/polimorf-20261115.tab.gz/sample_comments.tsv:
-    path: polimorf/polimorf-20261115.tab.gz/sample_comments.tsv
+  polimorf/polimorf-20261115.tab.gz/sample_comments.jsonl:
+    path: polimorf/polimorf-20261115.tab.gz/sample_comments.jsonl
     storage: git
     rows: 31
-    bytes: 2346
-    sha256: c14f36916be9f081f75279bcce97bd59167639d5423c520fc187f33564d36fc7
+    bytes: 3622
+    sha256: 875f337adfe3ee1ecbfbd8a2413589d990613f51a88a9d09b77fbe19d8f4c5e8
     columns:
     - line
     - text
     - dataset
     - sources
-  polimorf/polimorf-20261115.tab.gz/sample_records.tsv:
-    path: polimorf/polimorf-20261115.tab.gz/sample_records.tsv
+  polimorf/polimorf-20261115.tab.gz/sample_records.jsonl:
+    path: polimorf/polimorf-20261115.tab.gz/sample_records.jsonl
     storage: git
-    rows: 872
-    bytes: 64540
-    sha256: 82ded3ce411b2f63f226761f95fc47ca58836f05b070e51e5dac70ab4234e5fe
+    rows: 850
+    bytes: 135041
+    sha256: 54f86478bd89fc9344f6d6417c36754fbaea7bdb3a7d551ca5f20b31014cb1e5
     columns:
     - form
     - lemma
@@ -556,24 +556,24 @@ tables:
     - qualifier
     - dataset
     - sources
-  polish_wfn/polish-wfn-0.5.zip/sample_archive_text.tsv:
-    path: polish_wfn/polish-wfn-0.5.zip/sample_archive_text.tsv
+  polish_wfn/polish-wfn-0.5.zip/sample_archive_text.jsonl:
+    path: polish_wfn/polish-wfn-0.5.zip/sample_archive_text.jsonl
     storage: git
     rows: 0
-    bytes: 33
-    sha256: 6a27a14f5a10f744b2dd6b801902e65cc42873a6ea780ad9e53cd17413b3e837
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - member
     - line
     - text
     - dataset
     - sources
-  polish_wfn/polish-wfn-0.5.zip/sample_records.tsv:
-    path: polish_wfn/polish-wfn-0.5.zip/sample_records.tsv
+  polish_wfn/polish-wfn-0.5.zip/sample_records.jsonl:
+    path: polish_wfn/polish-wfn-0.5.zip/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 55
-    sha256: 92215dc95413621f375a7b8d7b1bfe6878338da206e53d525620ba9f68adde51
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - node_id
     - word
@@ -582,23 +582,23 @@ tables:
     - parent_id
     - dataset
     - sources
-  polish_youth_slang_classification/test.parquet/sample_metadata.tsv:
-    path: polish_youth_slang_classification/test.parquet/sample_metadata.tsv
+  polish_youth_slang_classification/test.parquet/sample_metadata.jsonl:
+    path: polish_youth_slang_classification/test.parquet/sample_metadata.jsonl
     storage: git
     rows: 0
-    bytes: 33
-    sha256: 51e6ea3329b5c72a341147c5c95a38e243ce17e58fcf8996bfb17a3126395b71
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - key
     - value_base64
     - dataset
     - sources
-  polish_youth_slang_classification/test.parquet/sample_records.tsv:
-    path: polish_youth_slang_classification/test.parquet/sample_records.tsv
+  polish_youth_slang_classification/test.parquet/sample_records.jsonl:
+    path: polish_youth_slang_classification/test.parquet/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 104
-    sha256: a4396944ffc6c46b1f355a6cc1e59cba36c131beb921a44b7178fd6d101fdf31
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - słowo slangowe
     - znaczenie wyrazów slangowych
@@ -608,35 +608,35 @@ tables:
     - sentyment
     - dataset
     - sources
-  polish_youth_slang_classification/test.parquet/sample_schema.tsv:
-    path: polish_youth_slang_classification/test.parquet/sample_schema.tsv
+  polish_youth_slang_classification/test.parquet/sample_schema.jsonl:
+    path: polish_youth_slang_classification/test.parquet/sample_schema.jsonl
     storage: git
     rows: 0
-    bytes: 36
-    sha256: f37761b801f21f322133aa86f3563e47f5b6875c5803b2f15decad2d452a57ec
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - field
     - type
     - nullable
     - dataset
     - sources
-  polish_youth_slang_classification/train.parquet/sample_metadata.tsv:
-    path: polish_youth_slang_classification/train.parquet/sample_metadata.tsv
+  polish_youth_slang_classification/train.parquet/sample_metadata.jsonl:
+    path: polish_youth_slang_classification/train.parquet/sample_metadata.jsonl
     storage: git
     rows: 0
-    bytes: 33
-    sha256: 51e6ea3329b5c72a341147c5c95a38e243ce17e58fcf8996bfb17a3126395b71
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - key
     - value_base64
     - dataset
     - sources
-  polish_youth_slang_classification/train.parquet/sample_records.tsv:
-    path: polish_youth_slang_classification/train.parquet/sample_records.tsv
+  polish_youth_slang_classification/train.parquet/sample_records.jsonl:
+    path: polish_youth_slang_classification/train.parquet/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 104
-    sha256: a4396944ffc6c46b1f355a6cc1e59cba36c131beb921a44b7178fd6d101fdf31
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - słowo slangowe
     - znaczenie wyrazów slangowych
@@ -646,35 +646,35 @@ tables:
     - sentyment
     - dataset
     - sources
-  polish_youth_slang_classification/train.parquet/sample_schema.tsv:
-    path: polish_youth_slang_classification/train.parquet/sample_schema.tsv
+  polish_youth_slang_classification/train.parquet/sample_schema.jsonl:
+    path: polish_youth_slang_classification/train.parquet/sample_schema.jsonl
     storage: git
     rows: 0
-    bytes: 36
-    sha256: f37761b801f21f322133aa86f3563e47f5b6875c5803b2f15decad2d452a57ec
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - field
     - type
     - nullable
     - dataset
     - sources
-  polish_youth_slang_classification/validation.parquet/sample_metadata.tsv:
-    path: polish_youth_slang_classification/validation.parquet/sample_metadata.tsv
+  polish_youth_slang_classification/validation.parquet/sample_metadata.jsonl:
+    path: polish_youth_slang_classification/validation.parquet/sample_metadata.jsonl
     storage: git
     rows: 0
-    bytes: 33
-    sha256: 51e6ea3329b5c72a341147c5c95a38e243ce17e58fcf8996bfb17a3126395b71
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - key
     - value_base64
     - dataset
     - sources
-  polish_youth_slang_classification/validation.parquet/sample_records.tsv:
-    path: polish_youth_slang_classification/validation.parquet/sample_records.tsv
+  polish_youth_slang_classification/validation.parquet/sample_records.jsonl:
+    path: polish_youth_slang_classification/validation.parquet/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 104
-    sha256: a4396944ffc6c46b1f355a6cc1e59cba36c131beb921a44b7178fd6d101fdf31
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - słowo slangowe
     - znaczenie wyrazów slangowych
@@ -684,24 +684,24 @@ tables:
     - sentyment
     - dataset
     - sources
-  polish_youth_slang_classification/validation.parquet/sample_schema.tsv:
-    path: polish_youth_slang_classification/validation.parquet/sample_schema.tsv
+  polish_youth_slang_classification/validation.parquet/sample_schema.jsonl:
+    path: polish_youth_slang_classification/validation.parquet/sample_schema.jsonl
     storage: git
     rows: 0
-    bytes: 36
-    sha256: f37761b801f21f322133aa86f3563e47f5b6875c5803b2f15decad2d452a57ec
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - field
     - type
     - nullable
     - dataset
     - sources
-  psychatog_mtg_slang/page.json/sample_paragraphs.tsv:
-    path: psychatog_mtg_slang/page.json/sample_paragraphs.tsv
+  psychatog_mtg_slang/page.json/sample_paragraphs.jsonl:
+    path: psychatog_mtg_slang/page.json/sample_paragraphs.jsonl
     storage: git
     rows: 0
-    bytes: 51
-    sha256: 0759357dd2fda36d2982cb4dfe4ad856df14914714417c40587d32293c2d1cfe
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - page_id
     - paragraph
@@ -710,12 +710,12 @@ tables:
     - strong
     - dataset
     - sources
-  psychatog_mtg_slang/page.json/sample_records.tsv:
-    path: psychatog_mtg_slang/page.json/sample_records.tsv
+  psychatog_mtg_slang/page.json/sample_records.jsonl:
+    path: psychatog_mtg_slang/page.json/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 42
-    sha256: e46933f0541e699110b627fdc900d6d18bf3c7f399840c50dbca69badf80a33f
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - content
     - id
@@ -723,23 +723,23 @@ tables:
     - title
     - dataset
     - sources
-  sgjp/sgjp-20261115.tab.gz/sample_comments.tsv:
-    path: sgjp/sgjp-20261115.tab.gz/sample_comments.tsv
+  sgjp/sgjp-20261115.tab.gz/sample_comments.jsonl:
+    path: sgjp/sgjp-20261115.tab.gz/sample_comments.jsonl
     storage: git
     rows: 28
-    bytes: 1828
-    sha256: 3e5c352fd4dfc15f4d9198a83e245db632fc24a9e4f8821835c2397d9e8e4864
+    bytes: 2978
+    sha256: b078c53aa58290e09233f517633407ec77a10f4e2d2e185a39aff2995eb3e5a6
     columns:
     - line
     - text
     - dataset
     - sources
-  sgjp/sgjp-20261115.tab.gz/sample_records.tsv:
-    path: sgjp/sgjp-20261115.tab.gz/sample_records.tsv
+  sgjp/sgjp-20261115.tab.gz/sample_records.jsonl:
+    path: sgjp/sgjp-20261115.tab.gz/sample_records.jsonl
     storage: git
-    rows: 740
-    bytes: 48349
-    sha256: 9a96978968a48c269bdc7bdd0977b8450644d46b058b3162b439010e841a137b
+    rows: 759
+    bytes: 114444
+    sha256: f1273f5c3e447eb0214633d7283bf2890e5b7ef75eca45fd7bb37c3c424cc01a
     columns:
     - form
     - lemma
@@ -748,12 +748,12 @@ tables:
     - qualifier
     - dataset
     - sources
-  slangu_pl/entries.jsonl/sample_records.tsv:
-    path: slangu_pl/entries.jsonl/sample_records.tsv
+  slangu_pl/entries.jsonl/sample_records.jsonl:
+    path: slangu_pl/entries.jsonl/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 85
-    sha256: 7e87d06d89368d2c400f1859f9a73a00c281c0c851b50f62e72cc67be2364bc5
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - definition
     - examples
@@ -765,23 +765,23 @@ tables:
     - url
     - dataset
     - sources
-  unisegments_metamorphosis/LICENSE.txt/sample_lines.tsv:
-    path: unisegments_metamorphosis/LICENSE.txt/sample_lines.tsv
+  unisegments_metamorphosis/LICENSE.txt/sample_lines.jsonl:
+    path: unisegments_metamorphosis/LICENSE.txt/sample_lines.jsonl
     storage: git
     rows: 3
-    bytes: 340
-    sha256: e2c528bb0462d874a4968c0cc373112ac65061a199c6b380df50bceedfed33f9
+    bytes: 440
+    sha256: 36e73513449af8a5d37eee214bf59f765ec80d43bf55d22c4c93cf88a73a64dd
     columns:
     - line
     - text
     - dataset
     - sources
-  unisegments_metamorphosis/pol-Metamorphosis.useg/sample_records.tsv:
-    path: unisegments_metamorphosis/pol-Metamorphosis.useg/sample_records.tsv
+  unisegments_metamorphosis/pol-Metamorphosis.useg/sample_records.jsonl:
+    path: unisegments_metamorphosis/pol-Metamorphosis.useg/sample_records.jsonl
     storage: git
     rows: 200
-    bytes: 64069
-    sha256: 28d0febd6d512d90dd8b90a63a4859e1812737eaa0cc4f0499099edc2749c5e3
+    bytes: 74971
+    sha256: 1b5a7cc60555756e720ff3175d3ffa9167acba307ea2fc76185be5ca8fd135ee
     columns:
     - form
     - lemma
@@ -790,12 +790,12 @@ tables:
     - annotation_json
     - dataset
     - sources
-  wiktionary_prefixes/prefixes.tsv/sample_records.tsv:
-    path: wiktionary_prefixes/prefixes.tsv/sample_records.tsv
+  wiktionary_prefixes/prefixes.tsv/sample_records.jsonl:
+    path: wiktionary_prefixes/prefixes.tsv/sample_records.jsonl
     storage: git
     rows: 317
-    bytes: 55670
-    sha256: c6c917f25c3c914ec9caf8ed781bb73b5c6579538d8911f6e3733c38a3d0d03d
+    bytes: 105328
+    sha256: 72bd0567e3a5fd3543d8f012db5507ef78faa2e2cc440a532cb18668bacf0176
     columns:
     - prefix
     - variants
@@ -808,12 +808,12 @@ tables:
     - revid_en
     - revid_pl
     - dataset
-  wiktionary_suffixes/suffixes.tsv/sample_records.tsv:
-    path: wiktionary_suffixes/suffixes.tsv/sample_records.tsv
+  wiktionary_suffixes/suffixes.tsv/sample_records.jsonl:
+    path: wiktionary_suffixes/suffixes.tsv/sample_records.jsonl
     storage: git
     rows: 100
-    bytes: 9737
-    sha256: 4fb6239920b8df8a80f3fa464fef03380a1f5aebf5541966fae80dc9951578cf
+    bytes: 26709
+    sha256: 242cec17301dc9a8af2522ac14991aebf8c8339101821380ba4656d791a3c6b3
     columns:
     - suffix
     - kind
@@ -827,35 +827,35 @@ tables:
     - revid_en
     - revid_pl
     - dataset
-  zabawa_english_loans/book.pdf/sample_metadata.tsv:
-    path: zabawa_english_loans/book.pdf/sample_metadata.tsv
+  zabawa_english_loans/book.pdf/sample_metadata.jsonl:
+    path: zabawa_english_loans/book.pdf/sample_metadata.jsonl
     storage: git
     rows: 22
-    bytes: 2372
-    sha256: d5e47584c7515f90b248a2db5edd182d4a511c97a406fb809444bfc9382f86ce
+    bytes: 3356
+    sha256: a2429ac0d7ab78289c7687f62cf9d6aa2f6c52d933173539882ae3679b91d633
     columns:
     - field
     - value
     - dataset
     - sources
-  zabawa_english_loans/book.pdf/sample_page_lines.tsv:
-    path: zabawa_english_loans/book.pdf/sample_page_lines.tsv
+  zabawa_english_loans/book.pdf/sample_page_lines.jsonl:
+    path: zabawa_english_loans/book.pdf/sample_page_lines.jsonl
     storage: git
     rows: 100
-    bytes: 13785
-    sha256: fd30f3b593da9ed2503ec00bac24095b4c49d5be3eb0cfe05574dffe343c4240
+    bytes: 18034
+    sha256: 38dfe1153e0a1703c1d5243685b364749d53219cacc8862b6551915db2f59fcb
     columns:
     - page
     - line
     - text
     - dataset
     - sources
-  zabawa_english_loans/loans.tsv/sample_records.tsv:
-    path: zabawa_english_loans/loans.tsv/sample_records.tsv
+  zabawa_english_loans/loans.tsv/sample_records.jsonl:
+    path: zabawa_english_loans/loans.tsv/sample_records.jsonl
     storage: git
     rows: 548
-    bytes: 35913
-    sha256: a6365a8053fe4e3992644003733d541c4e7bf236958ba67e1c60f75c691d3968
+    bytes: 70943
+    sha256: fd8ec41bfa13a08d8798ab674012a3e6b0f378be31b97693fc114347c2806491
     columns:
     - loan
     - english_model

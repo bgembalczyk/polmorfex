@@ -3,7 +3,7 @@
 import gzip
 import json
 import zipfile
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from polmorfex.pipeline.raw_sources import (
     RawSourcesOptions,
@@ -15,12 +15,11 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
-def read_rows(path: Path) -> list[dict[str, str]]:
-    """Read a TSV as a list of rows keyed by column name."""
-    header, *rows = path.read_text(encoding="utf-8").splitlines()
+def read_jsonl(path: Path) -> list[dict[str, Any]]:
+    """Read objects from a JSON Lines file."""
     return [
-        dict(zip(header.split("\t"), row.split("\t"), strict=True))
-        for row in rows
+        json.loads(line)
+        for line in path.read_text(encoding="utf-8").splitlines()
     ]
 
 
@@ -53,19 +52,23 @@ def test_raw_export_preserves_native_fields(tmp_path: Path) -> None:
     assert result.sources == len(list(lexical.iterdir()))
     root = result.summary_path.parent
     morfeusz = root / "sgjp" / "dict.tab.gz"
-    row = read_rows(morfeusz / "records.tsv")[0]
+    row = read_jsonl(morfeusz / "records.jsonl")[0]
     assert row["lemma"] == "kot:1"
     assert row["name_category"] == "nazwa_pospolita"
-    assert read_rows(morfeusz / "records.tsv")[1]["qualifier"] == ""
-    assert [row["text"] for row in read_rows(morfeusz / "comments.tsv")] == [
+    assert read_jsonl(morfeusz / "records.jsonl")[1]["qualifier"] == ""
+    assert [
+        row["text"] for row in read_jsonl(morfeusz / "comments.jsonl")
+    ] == [
         "#<COPYRIGHT>",
         "Copyright line",
         "#</COPYRIGHT>",
     ]
-    rows = read_rows(root / "ojikm_slownik" / "entries.jsonl" / "records.tsv")
-    assert json.loads(rows[0]["senses"])[0]["example"] == "Kot śpi."
-    assert rows[0]["optional"] == ""
-    assert rows[1]["optional"] == "null"
+    rows = read_jsonl(
+        root / "ojikm_slownik" / "entries.jsonl" / "records.jsonl"
+    )
+    assert rows[0]["senses"][0]["example"] == "Kot śpi."
+    assert "optional" not in rows[0]
+    assert rows[1]["optional"] is None
 
 
 def test_raw_xml_keeps_analyses_and_bad_documents(tmp_path: Path) -> None:
@@ -87,17 +90,17 @@ def test_raw_xml_keeps_analyses_and_bad_documents(tmp_path: Path) -> None:
         )
     )
     directory = result.summary_path.parent / "ccpl" / "corpus.zip"
-    records = read_rows(directory / "records.tsv")
+    records = read_jsonl(directory / "records.jsonl")
     assert len(records) == 1
     assert records[0]["id"] == "s"
-    content = json.loads(records[0]["record"])
+    content = records[0]["record"]
     assert [node["tag"] for node in content["children"][0]["children"]] == [
         "orth",
         "lex",
         "lex",
     ]
-    docs = read_rows(directory / "documents.tsv")
-    assert json.loads(docs[0]["document"])["children"][0]["children"] == [
+    docs = read_jsonl(directory / "documents.jsonl")
+    assert docs[0]["document"]["children"][0]["children"] == [
         {"record_path": "0/0/0"}
     ]
     assert docs[1]["raw_xml"] == "<chunkList><broken>"

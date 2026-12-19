@@ -1,0 +1,28 @@
+{"sources":"sgjp","line":1,"text":"#!DICT-ID pl.sgjp.sgjp-2026.11.16","dataset":"sgjp"}
+{"sources":"sgjp","line":2,"text":"#<COPYRIGHT>","dataset":"sgjp"}
+{"sources":"sgjp","line":3,"text":"Copyright © 2007–2026 Marcin Woliński, Zbigniew Bronk, Włodzimierz Gruszczyński, Witold Kieraś, Zygmunt Saloni, Danuta Skowrońska, Robert Wołosz","dataset":"sgjp"}
+{"sources":"sgjp","line":4,"text":"","dataset":"sgjp"}
+{"sources":"sgjp","line":5,"text":"All rights reserved.","dataset":"sgjp"}
+{"sources":"sgjp","line":6,"text":"","dataset":"sgjp"}
+{"sources":"sgjp","line":7,"text":"Redistribution and use in source and binary forms, with or without","dataset":"sgjp"}
+{"sources":"sgjp","line":8,"text":"modification, are permitted provided that the following conditions are","dataset":"sgjp"}
+{"sources":"sgjp","line":9,"text":"met:","dataset":"sgjp"}
+{"sources":"sgjp","line":10,"text":"","dataset":"sgjp"}
+{"sources":"sgjp","line":11,"text":"Redistributions of source code must retain the above copyright notice,","dataset":"sgjp"}
+{"sources":"sgjp","line":12,"text":"this list of conditions and the following disclaimer.","dataset":"sgjp"}
+{"sources":"sgjp","line":13,"text":"Redistributions in binary form must reproduce the above copyright","dataset":"sgjp"}
+{"sources":"sgjp","line":14,"text":"notice, this list of conditions and the following disclaimer in the","dataset":"sgjp"}
+{"sources":"sgjp","line":15,"text":"documentation and/or other materials provided with the distribution.","dataset":"sgjp"}
+{"sources":"sgjp","line":16,"text":"","dataset":"sgjp"}
+{"sources":"sgjp","line":17,"text":"THIS SOFTWARE IS PROVIDED BY COPYRIGHT HOLDERS “AS IS” AND ANY EXPRESS","dataset":"sgjp"}
+{"sources":"sgjp","line":18,"text":"OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED","dataset":"sgjp"}
+{"sources":"sgjp","line":19,"text":"WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE","dataset":"sgjp"}
+{"sources":"sgjp","line":20,"text":"DISCLAIMED. IN NO EVENT SHALL COPYRIGHT HOLDERS OR CONTRIBUTORS BE","dataset":"sgjp"}
+{"sources":"sgjp","line":21,"text":"LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR","dataset":"sgjp"}
+{"sources":"sgjp","line":22,"text":"CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF","dataset":"sgjp"}
+{"sources":"sgjp","line":23,"text":"SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS","dataset":"sgjp"}
+{"sources":"sgjp","line":24,"text":"INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN","dataset":"sgjp"}
+{"sources":"sgjp","line":25,"text":"CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)","dataset":"sgjp"}
+{"sources":"sgjp","line":26,"text":"ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF","dataset":"sgjp"}
+{"sources":"sgjp","line":27,"text":"THE POSSIBILITY OF SUCH DAMAGE.","dataset":"sgjp"}
+{"sources":"sgjp","line":28,"text":"#</COPYRIGHT>","dataset":"sgjp"}

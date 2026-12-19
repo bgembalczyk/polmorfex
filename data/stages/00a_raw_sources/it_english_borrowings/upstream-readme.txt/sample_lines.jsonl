@@ -1,0 +1,166 @@
+{"sources":"it_english_borrowings","line":1,"text":"# English > Polish borrowings in IT","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":2,"text":"","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":3,"text":"## Po co jest to repo?","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":4,"text":"","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":5,"text":"Przed kilka(edit:)naście lat pomagania programistom, devom, SysOpsom i innym ludziom mniej lub bardziej związanym z IT w dogadywaniu się z innymi ludźmi (np. niezwiązanymi z IT) po angielsku zebrała się lista słówek, co do których mało kto ma pewność czy lepiej je powiedzieć po polsku czy po angielsku. A jeśli po polsku to jak? A jeśli po angielsku, to (tym bardziej) jak?","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":6,"text":"","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":7,"text":"## Po co to repo nie jest?","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":8,"text":"","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":9,"text":"Nie jest po to, żeby udowadniać komukolwiek cokolwiek. A na pewno nie po to, żeby pokazywać, że jedna wersja jest lepsza od innej. Nie uczy też jak prawidłowo wymawiać angielskie słowa (ani jak zapisywać ich wymowę). Może być zabawne ale nie ośmiesza i nie żartuje z zapożyczeń, spolszczeń, kalk itd.","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":10,"text":"","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":11,"text":"## Jak są zorganizowane zwroty?","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":12,"text":"","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":13,"text":"Alfabetycznie (mniej-więcej). A poza tym w kolumnach. Co jest w pierwszej każdy widzi. Druga to zebrane od różnych osób spolszczenia. Znasz inne? Podrzuć pull requestem albo jak Ci wygodnie. Nie poprawiaj jeśli nie musisz. Nie chodzi o to żeby było poprawnie, tylko realistycznie. Wymowa jest (i będzie) uproszczona do maksimum. Trzecia kolumna to wersja polska - poprawna (albo uznawana za poprawną). Czasem może być łatwiejsza i bardziej przejrzysta w użyciu niż spolszczenie ze środkowej kolumny. Ale hej, skoro ktoś spolszcza jak w środku to pewnie ma swoje powody. Peace.","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":14,"text":"","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":15,"text":"angielski | spolszczenie  | polski","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":16,"text":"----------|:-------------:|------------:","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":17,"text":"access point | akces pojnt | punkt dostępowy","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":18,"text":"advanced  | adwans, adwanst, adwancet | zaawansowany","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":19,"text":"agile methodology | edżajl metodoloży | metodyka zwinna","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":20,"text":"anchor | anchor, ankor | kotwica","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":21,"text":"apple | apol, ejpol | apple","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":22,"text":"approve | apruwuj | akceptuj","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":23,"text":"authentication | autentykacja | uwierzytelnienie/poświadczenie","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":24,"text":"backup | bekap, bakap | kopia zapasowa","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":25,"text":"background | begrand | tło ","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":26,"text":"benchmark | benczmark | wzorzec/punkt odniesienia","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":27,"text":"beta-release | beta rilis | działąjąca wersja beta ","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":28,"text":"bookmark | zabukmarkuj | dodaj do zakładek","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":29,"text":"boot | butowanie | rozruch","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":30,"text":"branch | brancz | gałąź/rozgałęzienie","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":31,"text":"browser | browzer, brałzer |  przeglądarka","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":32,"text":"bug | bag, bug | błąd","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":33,"text":"burn|down chart | bern, burndałn czart | wykres spalania","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":34,"text":"cache | kesz, kasz, kecz | pamięć podręczna","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":35,"text":"cancel | kanceluj, skanseluj | anuluj","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":36,"text":"capacity | kapasity/kapacity | pojemność ","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":37,"text":"case | kejs | sprawa, przypadek","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":38,"text":"chief | czif, szef | główny programista","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":39,"text":"CI/CD | si-aj-si-di | CI/CD","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":40,"text":"class label |klas label, lejbel | etykieta klasy","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":41,"text":"click|through | klikfru |  klikalność","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":42,"text":"cloud platform | klałd |  platforma chmurowa","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":43,"text":"code review | kod, kołd riwju | przegląd kodu/inspekcja kodu","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":44,"text":"collaborate | kolaborować | współpracować","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":45,"text":"collect data |kolekcjonować dane | gromadzić dane","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":46,"text":"commit | zakomituj, scommituj | zatwierdź","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":47,"text":"completion | kompletacja | ukończenie/zakończenie","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":48,"text":"complex | kompleksowy | złożony","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":49,"text":"concurrent | konkurencyjny | równoczesny","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":50,"text":"confirm | konfirmuj | potwierdź","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":51,"text":"copyleft software license | kopileft | licencja copyleft (dopuszczająca modyfikację i redystrybucję)","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":52,"text":"copyright law | kopirajt |  prawo autorskie","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":53,"text":"core | kor | rdzeń","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":54,"text":"crawler | krałler | pająk/crawler","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":55,"text":"credentials | kredenszale, kredencjale | poświadczenia, kwalifikacje","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":56,"text":"cross|functional | krosfunkcjonalny | interdyscyplinarny","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":57,"text":"customize | kustomizuj | dostosuj","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":58,"text":"dashboard | daszbord | kokpit menedżerski","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":59,"text":"datasets | datasety, dejtasety | zbiory danych","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":60,"text":"debugging | debuging, debaging | debugowanie","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":61,"text":"decrypt | dekryptować | deszyfrować/rozszyfrować","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":62,"text":"default gateway | defaultowy gatewaj, gejtłej | brama domyślna","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":63,"text":"dependencies | dependencje | zależności","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":64,"text":"deployment | deplojment, diplojment | wdrożenie","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":65,"text":"deprecated | zdeprekowany | przestarzały","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":66,"text":"development team | tim dewelopmentu | zespół deweloperski","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":67,"text":"driver | drajwer | sterownik","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":68,"text":"enable | enable, enejbel |  umożliwiać","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":69,"text":"encryption | enkrypcja | szyfrowanie","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":70,"text":"evaluation | ewaluacja | ocena","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":71,"text":"execution path | pach egzekucji | ścieżka wykonania","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":72,"text":"expire | ekspirować | tracić ważność","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":73,"text":"feature | ficzer | funkcja","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":74,"text":"feedback | fidbak | informacja zwrotna","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":75,"text":"fetch | sfeczować | pobierać/sprowadzać","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":76,"text":"fix | fiksuj | napraw","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":77,"text":"flash memory | flasz, flesz memory | pamięć typu flash","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":78,"text":"foreign key | forin ki, forejn kej | klucz obcy","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":79,"text":"form | formatka | formularz","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":80,"text":"framework | frejmłork | struktura/szkielet","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":81,"text":"Google | gogle, gugle, gugel | Google","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":82,"text":"GUI | gułi | graficzny interfejs użytkownika (GUI)","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":83,"text":"host computer | host | komputer macierzysty","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":84,"text":"implementation | implementacja | wdrożenie","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":85,"text":"include | inkluduj | dołącz","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":86,"text":"inject | indżektuj | \"wstrzyknij\", dołącz","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":87,"text":"instance | | instancja","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":88,"text":"integration test | |  test integracyjny","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":89,"text":"integrity | |  integralność","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":90,"text":"interface | | interfejs","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":91,"text":"invalidate | inwaliduj | unieważnij","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":92,"text":"investigation | inwestygacja | sprawdzenie","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":93,"text":"issue | iszju, isju | kwestia","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":94,"text":"latency | latencja | zwłoka/opóźnienie","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":95,"text":"layer | lejer, lajer | warstwa","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":96,"text":"lean production | produkcja lin | szczupła produkcja","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":97,"text":"legacy data | legacy data, ledżejsi dejta |  dane historyczne","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":98,"text":"limitation | limitacja | ograniczenie","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":99,"text":"lock | zalokuj, zalukuj? | zablokuj","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":100,"text":"main board | mejnbord | płyta główna","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":101,"text":"maintenance | mejntenens | utrzymanie","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":102,"text":"merge | zmerdżuj | scal","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":103,"text":"mesh network | mesz netłork | sieć kratowa","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":104,"text":"metrics | metryki | mierniki","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":105,"text":"must have requirement | masthew |  konieczne wymaganie","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":106,"text":"mute | zmutuj | wycisz","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":107,"text":"node | nod, noda | węzeł","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":108,"text":"notification | notyfikacja, nota | powiadomienie","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":109,"text":"object|oriented modelling | obiektówka | modelowanie obiektowe","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":110,"text":"origin | oridżin |  pochodzenie","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":111,"text":"paging | paginacja | stronicowanie","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":112,"text":"parallel | paralelnie | równolegle","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":113,"text":"patch | spaczuj | napraw, załataj","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":114,"text":"parsing | parsowanie | analiza składniowa","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":115,"text":"patterns | paterny | wzorce","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":116,"text":"performance | performans | wydajność","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":117,"text":"policy | policja | zasady/polityka","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":118,"text":"portability | portabilność | przenośność","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":119,"text":"prediction | predykcja | przewidywanie","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":120,"text":"queries | kłerisy | zapytania","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":121,"text":"query language | język kłerowy |  język zapytań","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":122,"text":"queue | kłełełe (see: hrejterzy) | kolejka","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":123,"text":"random | randomowy | losowy/przypadkowy","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":124,"text":"raw data | ro data, rał, raw dejta | surowe dane","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":125,"text":"redundancy | redundancja | nadmiarowość","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":126,"text":"refactoring | refaktoring | refaktoryzacja","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":127,"text":"regression | | regresja","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":128,"text":"rename | rinejmuj | zmień nazwę","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":129,"text":"repository | repo | repozytorium","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":130,"text":"requests | rikłesty | żądania","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":131,"text":"review | rewiu | przegląd, sprawdzenie","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":132,"text":"resource sharing | risors szering | współdzielenie zasobów","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":133,"text":"robust regression | | regresja odporna","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":134,"text":"roll-up | rolap | konsolidowanie/zwijanie","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":135,"text":"route | rut, rałt |  trasa/droga","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":136,"text":"router | ruter, rałter | router ","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":137,"text":"rule | rula, rulka | reguła","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":138,"text":"sample | sampel | próbka","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":139,"text":"schedule | zaskedżuluj, szedżuluj | ustal termin ","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":140,"text":"snippet | snipet | fragment","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":141,"text":"socket | soket | gniazdo","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":142,"text":"screenshot | skrinszot, skrin | zrzut ekranu","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":143,"text":"set up | setapuj | skonfiguruj","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":144,"text":"share | zszeruj | udostępnij ","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":145,"text":"spreadsheet | spredszit | arkusz kalkulacyjny","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":146,"text":"support | saport | wsparcie","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":147,"text":"SQL | es-qju-el, sikłel | SQL","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":148,"text":"stakeholder | stejkholder | interesariusz","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":149,"text":"subdomain | subdomena | poddomena/podobszar","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":150,"text":"subset | subset, sabset | podzbiór","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":151,"text":"syntax testing | testowanie syntaksowe | testowanie składniowe","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":152,"text":"template | templatka | szablon","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":153,"text":"toggle | togiel, togel | przełącznik","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":154,"text":"trigger | trigerowanie | wyzwalanie","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":155,"text":"trace | trejs | ślad, ścieżka","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":156,"text":"tuple | tupla | krotka","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":157,"text":"update | apdejtuj | zaktualizuj","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":158,"text":"upgrade | apgrejduj | zaktualizuj, ulepsz","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":159,"text":"validate | walidować | potwierdzać","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":160,"text":"validation test | test walidacyjny | test potwierdzający","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":161,"text":"vendor | wendor | dostawca","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":162,"text":"volume license | lincecja wolumenowa | licencja grupowa","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":163,"text":"webpage | łep-pejdż | pojedyncza podstrona internetowa","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":164,"text":"website | łebsajt | witryna/ strona internetowa","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":165,"text":"Wi-Fi | wifi, łajfaj | Wi-Fi","dataset":"it_english_borrowings"}
+{"sources":"it_english_borrowings","line":166,"text":"workflow | łorkflow | przepływ, organizacja pracy","dataset":"it_english_borrowings"}
