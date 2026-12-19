@@ -885,6 +885,312 @@ jednym `partial` na etap); `functions.py` (`load_source_config`,
   `pipeline/__init__.py` importuje `runner`; nie dopisywać importów
   `runner` do pakietów etapów.
 
+### REF-20..REF-25 — podział `readers/` , `sources.py` i `cli.py`
+
+Zlecenie: (1) podzielić na moduły z osobnymi plikami dla stałych, funkcji
+pomocniczych, klas danych, typów i każdej z klas pliki
+`src/polmorfex/readers/base.py` (418 linii), `readers/texts.py` (148),
+`readers/lexical.py` (1299), `src/polmorfex/sources.py` (415) i
+`src/polmorfex/cli.py` (833); (2) przenieść z
+`src/polmorfex/readers/__init__.py` całą zawartość inną niż importy i
+eksporty do innych plików. Zadania: REF-20 `base`, REF-21 `texts`,
+REF-22 `lexical`, REF-23 `sources`, REF-24 `cli`, REF-25 `readers/__init__`.
+
+#### Wspólne ustalenia
+
+Analiza (stan `HEAD` po `9bc2a6a`):
+
+- Konwencja jak w REF-14..REF-19 i w pakietach etapów (commity
+  `1cc89e9`, `6077c96`): plik `X.py` staje się pakietem `X/`, a
+  `__init__.py` re-eksportuje to samo publiczne API; `constants.py` na
+  stałe, `functions.py` na funkcje pomocnicze, `dataclasses.py` na małe
+  klasy danych, jeden plik na klasę z logiką, aliasy `type` w pliku
+  `types.py` na tym samym poziomie (dla `readers/` i `sources/` nowe
+  `readers/types.py` i `sources/types.py`, bo dziś nie ma tam wspólnego
+  pliku aliasów; dla `cli` — `cli/types.py`).
+- Kolejność prac: REF-25 (mały, niezależny), potem REF-20 (`base`, od
+  którego zależą `texts` i `lexical`), REF-21, REF-22, REF-23, REF-24.
+  `sources.py` nie importuje niczego z `polmorfex`, więc można go robić
+  niezależnie; `cli.py` jest liściem (importują go tylko `__main__.py` i
+  testy), więc na końcu.
+- Wejście CLI: `pyproject.toml` ma `polmorfex = "polmorfex.cli:main"`, a
+  `__main__.py` importuje `from polmorfex.cli import main` — `main` ma
+  zostać eksportowany z `cli/__init__.py`. Testy importują też
+  `build_parser` i `chosen_sources`.
+- Łatki w testach, które po podziale przestaną działać (lub, co gorsze,
+  przejdą bez efektu):
+  - `tests/test_golden.py`: `monkeypatch.setattr(reader_base,
+    "MIN_PARALLEL_BYTES", 0)` (gdzie `reader_base` to
+    `polmorfex.readers.base`). Stałą czyta `split_byte_ranges`; po podziale
+    łatać moduł, w którym ta funkcja leży (np.
+    `polmorfex.readers.base.functions.MIN_PARALLEL_BYTES`). Gdy test
+    zostanie przy pakiecie, łatka nic nie zmieni, a test nadal przejdzie,
+    tylko przestanie wymuszać podział pliku na fragmenty.
+  - `tests/test_sources.py`: `monkeypatch.setattr("polmorfex.sources.
+    download_file", ...)` (dwa razy). `download_file` woła `fetch_verified`
+    (i dalej `sync_file`); łatać moduł z wywołującą funkcją, nie pakiet.
+    Patche `urllib.request.urlopen` są stdlib i zostają.
+- Odcisk kodu (`pipeline/run_manifest.py`): `code_fingerprint` hashuje
+  `core/`, `readers/` i plik `sources.py` (`PACKAGE / "sources.py"`).
+  `readers/` to katalog, więc nowe pliki zostaną uwzględnione same, ale po
+  REF-23 wpis `sources.py` wskaże nieistniejący plik i `compute_sha256`
+  zgłosi błąd; zmienić na `PACKAGE / "sources"` w tym samym commicie
+  (zob. REF-16). Każda zmiana kodu unieważnia też zapisane
+  `RUN_MANIFEST.yaml`, więc na końcu serii przeliczyć potok od 00a ze
+  snapshotu i sprawdzić, że śledzone próbki w `data/stages` się nie
+  zmieniły (jak w REF-14..REF-19).
+- Importerzy spoza tych plików (nie zmieniać, zostaje re-eksport):
+  `pipeline/normalized_words.py` (`readers.base`, `readers.lexical`,
+  `readers.texts.MTG_METADATA`), `pipeline/source_words.py`
+  (`readers.texts.wordpress_tokens`, `READERS_BY_ID`),
+  `pipeline/raw_sources.py` (`readers.lexical.WFN_MEMBER`), `words/` i
+  `relations/` (`coarse_pos`, `reader_inputs`), testy (`READERS`,
+  `READERS_BY_ID`, `get_reader`, `reader_inputs`, `Entry`,
+  `PolishWfnReader`, `readers.lexical` w `test_canonical_word.py`,
+  `readers.base.Reader`). Dokładne nazwy sprawdzić `grep`em przed
+  usunięciem pliku.
+- Weryfikacja każdego zadania: `ruff check --fix`, `ruff format`,
+  `mypy --strict src tests`, `pytest` (zwłaszcza
+  `tests/test_word_readers.py`, `test_readers_package.py`,
+  `test_sources.py`, `test_cli.py`, `test_golden.py`,
+  `test_source_registry.py`), `import polmorfex.pipeline` i
+  `uv run polmorfex --help`. Skrypty z wieloma procesami muszą mieć osłonę
+  `if __name__ == "__main__":`.
+- Wiki: opisy `readers/`, `sources.py` i `cli.py` w
+  `agents/wiki/architektura.md` zaktualizować po każdym zadaniu i
+  zatwierdzić osobno przez `git -C agents`.
+
+#### REF-25 — treść `readers/__init__.py` do innych plików
+
+- [ ] Przenieść z `src/polmorfex/readers/__init__.py` wszystko poza
+  importami i `__all__` do innych plików.
+
+Zawartość do przeniesienia (linie 70–137): blok `TYPE_CHECKING` z
+`Path`, stała `READERS` (krotka 26 klas czytników, uporządkowana:
+najwolniejsze źródła jednoplikowe najpierw, by workery były zrównoważone),
+`READERS_BY_ID`, funkcje `get_reader` i `reader_inputs`.
+
+- Proponowany układ: nowy `readers/registry.py` z `READERS`,
+  `READERS_BY_ID` i `get_reader` (rejestr zależy od wszystkich klas
+  czytników, więc nie jest to `constants.py`), a `reader_inputs` do
+  `readers/functions.py`, który importuje `READERS` z `registry.py` oraz
+  `find_manifest` z `polmorfex.sources`. Komentarz o kolejności zostaje
+  przy `READERS`. Wariant prostszy: wszystkie cztery nazwy w
+  `registry.py`.
+- `__init__.py` zostaje z samymi importami (z `base`, `lexical`, `texts`,
+  `registry`, `functions`) i `__all__`; API pakietu bez zmian.
+- Cykle: `registry.py` importuje klasy z `lexical` i `texts`, a te z
+  `base`; `functions.py` importuje `registry`; nic z tego nie importuje
+  `readers/__init__.py`. Po REF-20..REF-22 importować z konkretnych
+  plików, nie z `__init__`.
+- Testy: `tests/test_readers_package.py` i `test_source_registry.py`
+  importują z `polmorfex.readers`; pipeline (`words/`, `relations/`)
+  używa `reader_inputs`, `source_words` — `READERS_BY_ID`. Nic do
+  przepinania.
+- `reader_inputs` czyta `sources_dir.glob(f"*/{id}/SOURCE.yaml")` i woła
+  `reader_cls.from_manifest(...)`; przy przenoszeniu nie zmieniać kolejności
+  iteracji po `READERS` (od niej zależy kolejność wejść i bilans workerów).
+
+#### REF-20 — `readers/base.py` (418 linii)
+
+- [ ] Podzielić na pakiet `readers/base/`.
+
+Zawartość: klasa `Entry` (NamedTuple, 20 linii, bez metod); aliasy
+`EntryReader`, `Record`, `Parser`, `RichRecord`; ok. 17 stałych
+(`MIN_PARALLEL_BYTES`, `TAB_*_COL`, `GER_TAG_MIN_PARTS`, `*_POS`, `*_QUALIFIERS`,
+`NOT_TEXT`, `TOKEN`); `InflectionMeta` (flagi, 20 linii); funkcje
+(`is_base_participle_gerund_tag`, `tag_pos_meta`, `common_lemma_pos_flag`,
+`coarse_pos`, `qualifier_meta`, `tab_meta`, `iter_tab_rows`,
+`plain_as_rich`, `lines`, `find_tab_data_offset`, `split_byte_ranges`,
+`declared_files`, `single_word`, `joined`, `text_lines`, `cells`,
+`variants`, `json_values`, `tokens`, `slang_headword`); klasy `Reader`
+(4 metody) i `SlangDictionaryReader`.
+
+Proponowany układ: `constants.py`; `types.py` (cztery aliasy; `Entry` w
+`TYPE_CHECKING`); `entry.py` (`Entry`); `inflection_meta.py`
+(`InflectionMeta`; jeśli powstanie `readers/enums.py`, tam); `functions.py`
+(funkcje; można rozdzielić na `tags.py` — `*_meta`, `coarse_pos`,
+`is_base_participle_gerund_tag`, `common_lemma_pos_flag` — i `files.py` —
+`lines`, `find_tab_data_offset`, `split_byte_ranges`, `declared_files`,
+`iter_tab_rows`); `reader.py` (`Reader`); `slang_dictionary_reader.py`
+(`SlangDictionaryReader`, podklasa `Reader`).
+
+- Cykle: `Reader` używa funkcji (`lines`, `split_byte_ranges`,
+  `declared_files`), więc `reader.py` importuje `functions.py`, nie
+  odwrotnie; stałe nie importują niczego. `Entry` jest używany przez
+  wszystkie czytniki, więc zostaje eksportowany z `readers/__init__.py`.
+- Łatka `MIN_PARALLEL_BYTES` w `tests/test_golden.py` — zob. wspólne
+  ustalenia.
+- Uwaga: `base.py` importuje `polmorfex.sources` (dwa miejsca); po REF-23
+  nadal z `polmorfex.sources`.
+
+#### REF-21 — `readers/texts.py` (148 linii)
+
+- [ ] Podzielić na pakiet `readers/texts/`.
+
+Zawartość: stałe `MTG_ENTRY` i `MTG_METADATA` (używana w
+`pipeline/normalized_words.py`), funkcja `wordpress_tokens` (używana w
+`pipeline/source_words.py`) oraz siedem klas czytników:
+`SlanguPlReader` (podklasa `SlangDictionaryReader` bez metod),
+`OjikmKorpusReader`, `PsychatogMtgSlangReader`,
+`MtgSociolectWojcikReader`, `BanPlReader`, `EightTagsReader`,
+`PolishYouthSlangReader`.
+
+Proponowany układ: `constants.py` (`MTG_*`), `functions.py`
+(`wordpress_tokens`), jeden plik na klasę (`slangu_pl_reader.py` itd.).
+`wordpress_tokens` woła rekurencyjnie sam siebie i `PsychatogMtgSlangReader`,
+więc ten plik klasy importuje `functions.py`, nie odwrotnie.
+`SlanguPlReader` to 5-linijkowa podklasa `SlangDictionaryReader` (z
+`readers/base`) bez metod; przy niej obowiązuje uwaga o cienkich
+podklasach z REF-22.
+
+- Uwaga co do sensu: przy klasach 5–20 linii osobne pliki dają więcej
+  szumu niż pożytku, ale to jest konwencja repozytorium
+  (`6077c96`: jedna klasa — jeden plik); jeśli wykonawca uzna inaczej,
+  powinien to zgłosić zamawiającemu przed wykonaniem, nie samodzielnie
+  łączyć.
+- Zewnętrzni użytkownicy: `READERS` w `registry.py` (REF-25),
+  `normalized_words`, `source_words`, testy.
+
+#### REF-22 — `readers/lexical.py` (1299 linii)
+
+- [ ] Podzielić na pakiet `readers/lexical/`.
+
+To największy plik w projekcie; zawiera 23 klasy czytników i dataclass `SourceInput`, 10 stałych
+Kaikki, 6 stałych PLWN, 3 stałe UW, 5 stałych parserów i ok. 45 funkcji.
+Zawartość według rodzin:
+
+- Kaikki: stałe `KAIKKI_*`, `PL_LISTS`; funkcje `qualifiers`,
+  `affix_kind`, `etymology`, `kaikki_links`, `kaikki_entries`,
+  `kaikki_entry`; klasy `KaikkiReader`, `KaikkiPlWiktionaryReader` (7
+  linii), `KaikkiEnWiktionaryReader` (6 linii);
+- PlWordNet: stałe `PLWN_*`, funkcje `plwn_sense_relation`, `plwn_links`,
+  `plwn_hypernym_links`, klasa `PlWordNetReader` (58 linii);
+- zapożyczenia i afiksy: `loan_entries`, `it_borrowing_entries`,
+  `wiktionary_affix_entries`; klasy `ZabawaEnglishLoansReader`,
+  `ItEnglishBorrowingsReader`, `WiktionaryAffixReader`,
+  `WiktionaryPrefixesReader`, `WiktionarySuffixesReader`,
+  `OjikmSlownikReader`;
+- UW, psy, wulgaryzmy: stałe `UW_*`, `CROSS_REFERENCE`, funkcje `uw_links`,
+  `uw_entries`, `dog_name_entries`, klasy `ObserwatoriumUwReader`,
+  `KlauzeDogNamesReader`, `BanPlVulgarismsReader`;
+- CCPL: `ccl_token`, `ccl_document`, `CcplReader`;
+- Polish WFN: `WFN_MEMBER`, `WFN_PARENT`, `PolishWfnReader`
+  (`WFN_MEMBER` importuje `pipeline/raw_sources.py`);
+- parsery formatów: stałe `UPOS`, `COMMON_NAME`, `TEI_NS`,
+  `XML_ID_ATTR`, `KORBA_MORPH_SUFFIX`, funkcje `parse_morphynet`,
+  `parse_metamorphosis`, `unisegments_pos`, `parse_*_rich`, `parse_tab*`,
+  `parse_nkjp*`, `collect_korba_msds`, `parse_korba*`,
+  `korba_segment_record`, słownik `RICH_PARSERS`;
+- wejścia źródeł: `SourceInput` (dataclass z 4 metodami, 48 linii; to jedyna klasa danych w tym pliku),
+  `split_input`, `split_zip_members`, `find_inputs`, `SourceInputReader`
+  (3 metody), `MorphyNetReader`, `UnisegmentsMetamorphosisReader`,
+  `TabReader`, `SgjpReader`, `PolimorfReader`, `Nkjp1mReader`,
+  `KorbaReader`.
+
+Proponowany układ: pakiet `readers/lexical/` z plikami
+`constants.py` (wszystkie stałe powyższych rodzin, razem ok. 50 linii),
+`functions.py` (funkcje pomocnicze rodzin Kaikki, PLWN, UW, CCPL i
+zapożyczeń), `parsers.py` (funkcje `parse_*` i `RICH_PARSERS`, bo słownik
+odwołuje się do funkcji — nie `constants.py`), `source_input.py`
+(`SourceInput` ze `split_input`, `split_zip_members`, `find_inputs`) i po
+jednym pliku na klasę czytnika (`kaikki_reader.py`,
+`plwordnet_reader.py`, …, `korba_reader.py`). Cienkie podklasy bez metod
+(`KaikkiPlWiktionaryReader`, `KaikkiEnWiktionaryReader`, `SgjpReader`,
+`PolimorfReader`, `WiktionaryPrefixesReader`, `WiktionarySuffixesReader`,
+`OjikmSlownikReader`) mają 5–7 linii każda; konwencja „jedna klasa — jeden
+plik” oznaczałaby 7 plików po kilka linii, więc sensowniej trzymać każdą
+z nich w pliku swojej klasy bazowej (np. `KaikkiReader`, `TabReader`,
+`WiktionaryAffixReader`), ale ostateczna decyzja należy do zamawiającego.
+
+- Cykle: czytniki importują funkcje pomocnicze, parsery i `SourceInput`;
+  nic z tego nie importuje klas czytników. Klasy dziedziczą po `Reader`
+  (`readers/base`) lub `SourceInputReader`, więc `SourceInputReader`
+  musi powstać przed `MorphyNetReader`, `TabReader` itd.
+- Importerzy: `normalized_words.py` (kilkanaście nazw: `parse_*`,
+  `find_inputs`, `SourceInput` …), `raw_sources.py` (`WFN_MEMBER`),
+  `tests/test_canonical_word.py` (`readers.lexical`).
+- Przy podziale nie zmieniać kolejności iteracji ani wartości stałych
+  (np. `KAIKKI_POS`, `KAIKKI_QUALIFIERS`, `UW_ORIGINS`): od nich zależą
+  wyniki etapów 00a–02 i śledzone próbki.
+- Zadanie jest duże; wykonawca może je rozbić na kilka commitów (jedna
+  rodzina źródeł na commit), pod warunkiem że każdy commit przechodzi
+  hooki.
+
+#### REF-23 — `src/polmorfex/sources.py` (415 linii)
+
+- [ ] Podzielić na pakiet `src/polmorfex/sources/`.
+
+Zawartość: alias `StorageMode`; stałe (`CHUNK_SIZE`, `TIMEOUT_SECONDS`,
+`ALLOWED_SCHEMES`, `SHA256_RE`, `USER_AGENT`); klasy `SourceError`
+(wyjątek), `SourceFile` i `SourceManifest` (dataclassy), `SyncStatus`
+(`StrEnum`), `SyncResult` (dataclass); 21 funkcji.
+
+Proponowany układ: `types.py` (`StorageMode`); `constants.py`;
+`source_error.py` (`SourceError`); `dataclasses.py` (`SourceFile`,
+`SourceManifest`, `SyncResult`); `sync_status.py` (`SyncStatus`; do
+`enums.py`, jeśli powstanie, jak w REF-03); `manifest.py` (`require_str`,
+`parse_checksums`, `parse_file_entry`, `load_manifest`,
+`discover_manifests`, `find_manifest`, `resolve_file_path`,
+`raw_source_path`); `download.py` (`compute_sha256`, `compute_digest`,
+`source_request`, `download_file`, `latest_sha1`, `fetch_verified`,
+`verify_file`, `is_valid`); `sync.py` (`select_manifests`, `sync_file`,
+`sync_sources`).
+
+- `compute_sha256` jest importowany z `polmorfex.sources` w ok. 20
+  miejscach (core, pipeline, readers, testy); re-eksport w
+  `sources/__init__.py` ma zostać.
+- Łatki: zob. wspólne ustalenia (`download_file` łatany w `test_sources.py`
+  przez ścieżkę `polmorfex.sources.download_file`). `fetch_verified` i
+  `download_file` zostawić w jednym pliku, żeby łatka celowała w jeden
+  moduł.
+- Odcisk kodu: `PACKAGE / "sources.py"` w `code_fingerprint` zmienić na
+  `PACKAGE / "sources"` (zob. wspólne ustalenia i REF-16); bez tego każdy
+  przebieg `run` padnie na `compute_sha256`.
+- `sources.py` nie importuje niczego z `polmorfex`, więc podział nie
+  grozi cyklami; pamiętać, że `core/` i `readers/` zależą od `sources`,
+  a nie odwrotnie, i tak ma zostać.
+
+#### REF-24 — `src/polmorfex/cli.py` (833 linie)
+
+- [ ] Podzielić na pakiet `src/polmorfex/cli/`.
+
+Zawartość (bez żadnych klas): alias `AddParser`; stałe `PATHS_NOTE`,
+`DEFAULT_CONFIG`; `int_in_range` i pochodne `positive_int` (stała
+tworzona z funkcji, więc leży w `functions.py`, nie w `constants.py`);
+`chosen_sources`; 12 poleceń `cmd_*` (`cmd_sync`, `cmd_parse_sources`,
+`cmd_raw_sources`, `cmd_source_words`, `cmd_words`, `cmd_base_lemmas`,
+`cmd_word_relations` 45 linii, `cmd_segment_derivations`,
+`cmd_detect_compounds`, `cmd_segment_inflections` 37 linii,
+`cmd_morph_inventory`, `cmd_run`); wspólne parsery (`sources_dir_parser`,
+`data_dirs_parser`, `selection_parser`, `parallel_stage_parser`,
+`words_dir_argument`, `parsed_sources_argument`); cztery funkcje
+dodające podkomendy (`add_sync_commands`, `add_lexicon_commands` 90
+linii, `add_segmentation_commands` 107, `add_inventory_and_run_commands`
+96); `build_parser` i `main`.
+
+Proponowany układ: `types.py` (`AddParser`; może zostać w `parsers.py`,
+bo jest tylko tam używany — sprawdzić); `constants.py`; `functions.py`
+(`int_in_range`, `positive_int`, `chosen_sources`, `build_parser`,
+`main`); `commands.py` (12 funkcji `cmd_*`); `arguments.py` (wspólne
+parsery i argumenty); `subcommands/` albo cztery pliki z funkcjami
+`add_*_commands` (każdy ok. 100 linii). Funkcje `add_*` przekazują
+`set_defaults(func=cmd_*)`, więc zależność idzie `subcommands →
+commands`, nigdy odwrotnie.
+
+- `cli/__init__.py` eksportuje `main`, `build_parser`, `chosen_sources`,
+  `DEFAULT_CONFIG` (to używają `__main__.py`, `pyproject.toml` i
+  `tests/test_cli.py`, `test_source_registry.py`); nie dopisywać
+  `STAGES` i innych importów z `pipeline` (zob. REF-05).
+- `cli` importuje wszystkie etapy przy imporcie; nie zmieniać tego przy
+  podziale (leniwe importy to osobna sprawa).
+- Funkcje `add_*_commands` są długie z powodu powtarzanych
+  `add_argument`; ich skracanie (np. tabela argumentów) jest poza
+  zakresem tego zadania.
+- Weryfikacja dodatkowa: `uv run polmorfex --help` i `--help` każdej
+  podkomendy muszą dać taki sam tekst jak przed zmianą (zapisać wynik przed
+  rozpoczęciem pracy i porównać `diff`em).
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
