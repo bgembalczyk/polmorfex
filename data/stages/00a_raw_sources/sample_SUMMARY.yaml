@@ -179,12 +179,12 @@ tables:
     - text
     - dataset
     - sources
-  kaikki_enwiktionary/enwiktionary-pl.jsonl.gz/sample_records.tsv:
-    path: kaikki_enwiktionary/enwiktionary-pl.jsonl.gz/sample_records.tsv
+  kaikki_enwiktionary/enwiktionary-pl.jsonl.gz/sample_records.jsonl:
+    path: kaikki_enwiktionary/enwiktionary-pl.jsonl.gz/sample_records.jsonl
     storage: git
-    rows: 62
-    bytes: 300235
-    sha256: 3599cab58dd52b4fad59ac36a2084b3d8befc690d321980ef1f02003701cf0d5
+    rows: 71
+    bytes: 299522
+    sha256: 73176eca14d7df477f060e456526711c6f723a0ddb263138ff90c9e9c9dc97cd
     columns:
     - antonyms
     - categories
