@@ -1,26 +1,25 @@
 stage: 02_word_relations
 stats:
-  words: 5624587
-  words_with_relation: 5597839
+  words: 5620099
+  words_with_relation: 5597732
   per_relation:
     antonym: 21930
-    derivation: 255448
-    family: 320926
-    hypernym: 299709
+    derivation: 255442
+    family: 320923
+    hypernym: 299707
     inflection: 5483325
     see_also: 4339
-    synonym: 178524
-    variant: 7286
+    synonym: 178384
+    variant: 7285
   per_source:
     ccpl: 27956
-    it_english_borrowings: 150
-    kaikki_enwiktionary: 1366707
-    kaikki_plwiktionary: 1227194
+    kaikki_enwiktionary: 1366693
+    kaikki_plwiktionary: 1227192
     klauze_dog_names: 19
     korba: 73191
     morphynet: 58004
     nkjp1m: 96860
-    obserwatorium_uw: 4666
+    obserwatorium_uw: 4665
     plwordnet: 384307
     polimorf: 5233758
     polish_wfn: 189106

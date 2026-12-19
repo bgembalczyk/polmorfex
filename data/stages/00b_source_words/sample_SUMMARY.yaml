@@ -2,26 +2,21 @@ stage: 00b_source_words
 stats:
   per_source:
     ccpl: 801596
-    it_english_borrowings: 513
     kaikki_enwiktionary: 3385048
     kaikki_plwiktionary: 3866596
     klauze_dog_names: 220
     korba: 924523
     morphynet: 117422
-    mtg_sociolect_wojcik: 24596
     nkjp1m: 1215875
     obserwatorium_uw: 2903
     plwordnet: 297734
     polimorf: 8505685
     polish_wfn: 262887
-    polish_youth_slang_classification: 96065
-    psychatog_mtg_slang: 13376
     sgjp: 7458563
     unisegments_metamorphosis: 200
     wiktionary_prefixes: 1012
     wiktionary_suffixes: 4590
-    zabawa_english_loans: 1329
-  total_records: 26980733
+  total_records: 26844854
 tables:
   ccpl/sample_words.tsv:
     path: ccpl/sample_words.tsv
@@ -42,23 +37,6 @@ tables:
     - analyses
     - token_record
     - parse_error
-    - dataset
-    - sources
-  it_english_borrowings/sample_words.tsv:
-    path: it_english_borrowings/sample_words.tsv
-    storage: git
-    rows: 513
-    bytes: 67079
-    sha256: ba43ff8862572d9bb99faa8bd3559f3092534d194ca383a0f66ee52ba335261f
-    columns:
-    - word
-    - source_file
-    - source_table
-    - source_row
-    - source_field
-    - english
-    - polonized
-    - polish_equivalent
     - dataset
     - sources
   kaikki_enwiktionary/sample_words.tsv:
@@ -210,32 +188,12 @@ tables:
     - affix_type
     - dataset
     - sources
-  mtg_sociolect_wojcik/sample_words.tsv:
-    path: mtg_sociolect_wojcik/sample_words.tsv
-    storage: git
-    rows: 0
-    bytes: 119
-    sha256: db0dc6d6e2989a83fb8439ff6fa2c1286cfd97613123ca0f385ef7804ae890b9
-    columns:
-    - word
-    - source_file
-    - source_table
-    - source_row
-    - source_field
-    - headword
-    - header
-    - entry_text
-    - token_index
-    - start
-    - end
-    - dataset
-    - sources
   nkjp1m/sample_words.tsv:
     path: nkjp1m/sample_words.tsv
     storage: git
     rows: 100
-    bytes: 18416
-    sha256: 4cd84ec34934d6ede68649b47300f4da657081bfba9d39940c99f755be77fbda
+    bytes: 17784
+    sha256: 1a711453d109cc41ec381550790daeba14d25255a4ddf91605658f6a7d7da4b8
     columns:
     - word
     - source_file
@@ -251,6 +209,7 @@ tables:
     - nkjp_text
     - nps
     - poses
+    - split
     - tags
     - dataset
     - sources
@@ -340,49 +299,6 @@ tables:
     - parent_word
     - dataset
     - sources
-  polish_youth_slang_classification/sample_words.tsv:
-    path: polish_youth_slang_classification/sample_words.tsv
-    storage: git
-    rows: 0
-    bytes: 180
-    sha256: cf18b97dc2b7f8cb17b4145198678555ca6a393249bfd22169c2eaf743f2568f
-    columns:
-    - word
-    - source_file
-    - source_table
-    - source_row
-    - source_field
-    - token_index
-    - start
-    - end
-    - słowo slangowe
-    - znaczenie wyrazów slangowych
-    - źródło
-    - powiązana data
-    - tekst
-    - sentyment
-    - dataset
-    - sources
-  psychatog_mtg_slang/sample_words.tsv:
-    path: psychatog_mtg_slang/sample_words.tsv
-    storage: git
-    rows: 0
-    bytes: 117
-    sha256: 198484560e7cef59a79aa4fcb7797136d5773cf5a9be7e0eba0a85ed9ae8b802
-    columns:
-    - word
-    - source_file
-    - source_table
-    - source_row
-    - source_field
-    - page_id
-    - paragraph
-    - strong
-    - token_index
-    - start
-    - end
-    - dataset
-    - sources
   sgjp/sample_words.tsv:
     path: sgjp/sample_words.tsv
     storage: git
@@ -468,20 +384,3 @@ tables:
     - revid_en
     - revid_pl
     - dataset
-  zabawa_english_loans/sample_words.tsv:
-    path: zabawa_english_loans/sample_words.tsv
-    storage: git
-    rows: 100
-    bytes: 10566
-    sha256: 381318bcb2569f211b7afaf1acab0fcf36999971e2d26d735d7fda0e4cf9579f
-    columns:
-    - word
-    - source_file
-    - source_table
-    - source_row
-    - source_field
-    - loan
-    - english_model
-    - tokens
-    - dataset
-    - sources

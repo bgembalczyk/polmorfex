@@ -2,26 +2,21 @@ stage: 00c_normalized_sources
 stats:
   per_source:
     ccpl: 439624
-    it_english_borrowings: 289
     kaikki_enwiktionary: 2095571
     kaikki_plwiktionary: 2192823
     klauze_dog_names: 110
     korba: 826569
     morphynet: 117422
-    mtg_sociolect_wojcik: 15466
     nkjp1m: 1215875
     obserwatorium_uw: 2184
     plwordnet: 429650
     polimorf: 8505685
     polish_wfn: 262887
-    polish_youth_slang_classification: 74653
-    psychatog_mtg_slang: 5766
     sgjp: 7458563
     unisegments_metamorphosis: 203
     wiktionary_prefixes: 659
     wiktionary_suffixes: 1079
-    zabawa_english_loans: 669
-  total_records: 23645747
+  total_records: 23548904
 tables:
   ccpl/sample_entries.tsv:
     path: ccpl/sample_entries.tsv
@@ -29,34 +24,6 @@ tables:
     rows: 100
     bytes: 11327
     sha256: 1dd19a130ca5a3d5f36ba4cdcbb88b51c0748098848616370deacaba81247934
-    columns:
-    - form
-    - lemma
-    - pos
-    - name_type
-    - qualifiers
-    - segmentation
-    - affix
-    - token
-    - formation
-    - origin
-    - links
-    - inflection
-    - base_pos
-    - homonym
-    - form_key
-    - lemma_key
-    - sources
-    - source_file
-    - source_table
-    - source_row
-    - source_field
-  it_english_borrowings/sample_entries.tsv:
-    path: it_english_borrowings/sample_entries.tsv
-    storage: git
-    rows: 289
-    bytes: 36264
-    sha256: 66a8d96205c5741d1a00db0473cacdecb5a7e800315383a388aa17b52280556c
     columns:
     - form
     - lemma
@@ -219,40 +186,12 @@ tables:
     - source_table
     - source_row
     - source_field
-  mtg_sociolect_wojcik/sample_entries.tsv:
-    path: mtg_sociolect_wojcik/sample_entries.tsv
-    storage: git
-    rows: 0
-    bytes: 188
-    sha256: 8345d90a673f38ef3ac10bcd8d0ee70486cd02b0cdb1c5d644209a27bcd345f2
-    columns:
-    - form
-    - lemma
-    - pos
-    - name_type
-    - qualifiers
-    - segmentation
-    - affix
-    - token
-    - formation
-    - origin
-    - links
-    - inflection
-    - base_pos
-    - homonym
-    - form_key
-    - lemma_key
-    - sources
-    - source_file
-    - source_table
-    - source_row
-    - source_field
   nkjp1m/sample_entries.tsv:
     path: nkjp1m/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 15292
-    sha256: 79f0d855ee74df000aa6eadcc6246473d9223fe94b23bf312bf075a24500faac
+    bytes: 13849
+    sha256: 5d612b3bb66c85f820f23056d5a3b8ec1a1bb722c4c43fa65c5ba53de8525c51
     columns:
     - form
     - lemma
@@ -387,62 +326,6 @@ tables:
     - source_table
     - source_row
     - source_field
-  polish_youth_slang_classification/sample_entries.tsv:
-    path: polish_youth_slang_classification/sample_entries.tsv
-    storage: git
-    rows: 0
-    bytes: 188
-    sha256: 8345d90a673f38ef3ac10bcd8d0ee70486cd02b0cdb1c5d644209a27bcd345f2
-    columns:
-    - form
-    - lemma
-    - pos
-    - name_type
-    - qualifiers
-    - segmentation
-    - affix
-    - token
-    - formation
-    - origin
-    - links
-    - inflection
-    - base_pos
-    - homonym
-    - form_key
-    - lemma_key
-    - sources
-    - source_file
-    - source_table
-    - source_row
-    - source_field
-  psychatog_mtg_slang/sample_entries.tsv:
-    path: psychatog_mtg_slang/sample_entries.tsv
-    storage: git
-    rows: 0
-    bytes: 188
-    sha256: 8345d90a673f38ef3ac10bcd8d0ee70486cd02b0cdb1c5d644209a27bcd345f2
-    columns:
-    - form
-    - lemma
-    - pos
-    - name_type
-    - qualifiers
-    - segmentation
-    - affix
-    - token
-    - formation
-    - origin
-    - links
-    - inflection
-    - base_pos
-    - homonym
-    - form_key
-    - lemma_key
-    - sources
-    - source_file
-    - source_table
-    - source_row
-    - source_field
   sgjp/sample_entries.tsv:
     path: sgjp/sample_entries.tsv
     storage: git
@@ -533,34 +416,6 @@ tables:
     rows: 100
     bytes: 10222
     sha256: 34fff8c24acb2850527e67e6a37b34c18ddd0866035f4b7adf3001ea3ab4da56
-    columns:
-    - form
-    - lemma
-    - pos
-    - name_type
-    - qualifiers
-    - segmentation
-    - affix
-    - token
-    - formation
-    - origin
-    - links
-    - inflection
-    - base_pos
-    - homonym
-    - form_key
-    - lemma_key
-    - sources
-    - source_file
-    - source_table
-    - source_row
-    - source_field
-  zabawa_english_loans/sample_entries.tsv:
-    path: zabawa_english_loans/sample_entries.tsv
-    storage: git
-    rows: 669
-    bytes: 63218
-    sha256: b5db3da440e25af898f2e95b9c8edff3ccd6dd8e73cf57e8ccbac387839fcb00
     columns:
     - form
     - lemma

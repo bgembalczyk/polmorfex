@@ -1,50 +1,40 @@
 stage: 01_words
 stats:
-  total_words: 5624587
-  words_listed_as_lemma: 475698
-  total_removed_unique: 2422
+  total_words: 5620099
+  words_listed_as_lemma: 474113
+  total_removed_unique: 2378
   per_source:
     ccpl: 44510
-    it_english_borrowings: 283
     kaikki_enwiktionary: 1189625
     kaikki_plwiktionary: 1001892
     klauze_dog_names: 110
     korba: 104156
     morphynet: 74455
-    mtg_sociolect_wojcik: 4018
     nkjp1m: 143344
     obserwatorium_uw: 2146
     plwordnet: 131915
     polimorf: 5353697
     polish_wfn: 261084
-    polish_youth_slang_classification: 18128
-    psychatog_mtg_slang: 2395
     sgjp: 4935013
     unisegments_metamorphosis: 295
     wiktionary_prefixes: 659
     wiktionary_suffixes: 1069
-    zabawa_english_loans: 668
   only_in_source:
-    ccpl: 3623
-    it_english_borrowings: 108
-    kaikki_enwiktionary: 66567
-    kaikki_plwiktionary: 127716
+    ccpl: 3814
+    kaikki_enwiktionary: 66729
+    kaikki_plwiktionary: 127900
     klauze_dog_names: 55
-    korba: 18928
+    korba: 18955
     morphynet: 786
-    mtg_sociolect_wojcik: 625
-    nkjp1m: 9238
-    obserwatorium_uw: 1204
-    plwordnet: 11429
-    polimorf: 358980
+    nkjp1m: 9336
+    obserwatorium_uw: 1248
+    plwordnet: 11482
+    polimorf: 359081
     polish_wfn: 437
-    polish_youth_slang_classification: 3171
-    psychatog_mtg_slang: 182
     sgjp: 1379
     unisegments_metamorphosis: 3
     wiktionary_prefixes: 14
     wiktionary_suffixes: 25
-    zabawa_english_loans: 274
 tables:
   removed/sample_code_or_id.tsv:
     path: removed/sample_code_or_id.tsv
@@ -121,9 +111,9 @@ tables:
   removed/sample_starts_with_punctuation.tsv:
     path: removed/sample_starts_with_punctuation.tsv
     storage: git
-    rows: 487
-    bytes: 13554
-    sha256: 279918747ef15affb144d180bc4d1c4dff63417b4942d485466f41ed1d54ca7a
+    rows: 486
+    bytes: 13520
+    sha256: a15c0a91b3930bbb153e19f1a5e50d18d6e2b7cf8e58c52799eb750542ac430d
     columns:
     - word
     - sources
