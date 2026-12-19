@@ -3,7 +3,7 @@
 import gzip
 import json
 import zipfile
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from polmorfex.pipeline.raw_sources import (
     RawSourcesOptions,
@@ -21,6 +21,14 @@ def read_rows(path: Path) -> list[dict[str, str]]:
     return [
         dict(zip(header.split("\t"), row.split("\t"), strict=True))
         for row in rows
+    ]
+
+
+def read_jsonl(path: Path) -> list[dict[str, Any]]:
+    """Read objects from a JSON Lines file."""
+    return [
+        json.loads(line)
+        for line in path.read_text(encoding="utf-8").splitlines()
     ]
 
 
@@ -62,10 +70,12 @@ def test_raw_export_preserves_native_fields(tmp_path: Path) -> None:
         "Copyright line",
         "#</COPYRIGHT>",
     ]
-    rows = read_rows(root / "ojikm_slownik" / "entries.jsonl" / "records.tsv")
-    assert json.loads(rows[0]["senses"])[0]["example"] == "Kot śpi."
-    assert rows[0]["optional"] == ""
-    assert rows[1]["optional"] == "null"
+    rows = read_jsonl(
+        root / "ojikm_slownik" / "entries.jsonl" / "records.jsonl"
+    )
+    assert rows[0]["senses"][0]["example"] == "Kot śpi."
+    assert "optional" not in rows[0]
+    assert rows[1]["optional"] is None
 
 
 def test_raw_xml_keeps_analyses_and_bad_documents(tmp_path: Path) -> None:

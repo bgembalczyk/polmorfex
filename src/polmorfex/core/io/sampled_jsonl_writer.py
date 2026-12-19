@@ -34,7 +34,10 @@ class SampledJsonlWriter(SampledLineWriter):
         json_columns: Sequence[str] = (),
     ) -> None:
         """Open JSONL files and remember structured fields."""
-        super().__init__(stack, paths, columns, (*columns, "sources"))
+        sample_columns = (
+            columns if "sources" in columns else (*columns, "sources")
+        )
+        super().__init__(stack, paths, columns, sample_columns)
         self.json_columns = list(json_columns)
 
     def write(
@@ -46,7 +49,7 @@ class SampledJsonlWriter(SampledLineWriter):
             line,
             sampled=public and in_canary_sample(line, modulus),
             public_line=lambda: (
-                json_text({**record, "sources": record["dataset"]}) + "\n"
+                json_text({"sources": record["dataset"], **record}) + "\n"
                 if public
                 else None
             ),

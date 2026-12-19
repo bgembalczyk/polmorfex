@@ -27,6 +27,7 @@ from polmorfex.core.io import (
     sample_path_of,
     write_summary_yaml,
 )
+from polmorfex.core.io.sampled_jsonl_writer import SampledJsonlWriter
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import (
     DEFAULT_DOWNLOADS_DIR,
@@ -117,7 +118,7 @@ class Tables:
         self.directory = directory
         self.source = source
         self.public = public
-        self.tables: dict[str, SampledTsvWriter] = {}
+        self.tables: dict[str, SampledTsvWriter | SampledJsonlWriter] = {}
 
     def table(self, name: str, columns: Sequence[str]) -> SampledTsvWriter:
         """Return the table ``name``, opening it on first use."""
@@ -132,7 +133,9 @@ class Tables:
             # Raw records have no identity column: use their content.
             table.key_columns = 0
             self.tables[name] = table
-        return self.tables[name]
+        result = self.tables[name]
+        assert isinstance(result, SampledTsvWriter)  # noqa: S101
+        return result
 
     def write(self, table: SampledTsvWriter, cells: Sequence[str]) -> None:
         """Write a row to ``table``, tagged with the source."""
@@ -151,6 +154,39 @@ class Tables:
     def text(self, table: SampledTsvWriter, cells: Iterable[str]) -> None:
         """Write a row of escaped cells to ``table``."""
         self.write(table, tuple(map(escape, cells)))
+
+    def jsonl(
+        self,
+        name: str,
+        columns: Sequence[str],
+        json_columns: Sequence[str] = (),
+    ) -> SampledJsonlWriter:
+        """Return the JSONL table, opening it on first use."""
+        if name not in self.tables:
+            path = self.directory / f"{name}.jsonl"
+            self.tables[name] = SampledJsonlWriter(
+                self.stack,
+                (path, sample_path_of(path)),
+                (*columns, "dataset"),
+                json_columns,
+            )
+        result = self.tables[name]
+        assert isinstance(result, SampledJsonlWriter)  # noqa: S101
+        return result
+
+    def record(
+        self, table: SampledJsonlWriter, record: dict[str, object]
+    ) -> None:
+        """Write a native record tagged with the source."""
+        table.write(
+            {**record, "dataset": self.source},
+            public=self.public,
+            modulus=SAMPLE_MODULUS,
+        )
+
+    def row(self, table: SampledJsonlWriter, cells: Sequence[object]) -> None:
+        """Write named fields of a native JSONL record."""
+        self.record(table, dict(zip(table.columns[:-1], cells, strict=True)))
 
 
 def json_text(value: object) -> str:
@@ -211,16 +247,10 @@ def json_records(path: Path) -> Iterator[dict[str, Any]]:
 def json_table(
     tables: Tables, records: Iterable[dict[str, Any]], columns: Sequence[str]
 ) -> None:
-    """Write ``records`` as rows of JSON-encoded cells."""
-    table = tables.table("records", columns)
+    """Write JSON objects, preserving absent and null fields."""
+    table = tables.jsonl("records", columns, columns)
     for record in records:
-        tables.write(
-            table,
-            tuple(
-                json_text(record[key]) if key in record else ""
-                for key in columns
-            ),
-        )
+        tables.record(table, record)
 
 
 def export_json(tables: Tables, path: Path) -> None:
@@ -230,8 +260,10 @@ def export_json(tables: Tables, path: Path) -> None:
     )
     json_table(tables, json_records(path), columns)
     if tables.source == "psychatog_mtg_slang":
-        paragraphs = tables.table(
-            "paragraphs", ("page_id", "paragraph", "html", "text", "strong")
+        paragraphs = tables.jsonl(
+            "paragraphs",
+            ("page_id", "paragraph", "html", "text", "strong"),
+            ("strong",),
         )
         for record in json_records(path):
             body = record["content"]["rendered"]
@@ -247,20 +279,14 @@ def export_json(tables: Tables, path: Path) -> None:
                     block,
                     re.DOTALL | re.IGNORECASE,
                 )
-                tables.write(
+                tables.row(
                     paragraphs,
-                    (
-                        str(record.get("id", "")),
-                        str(number),
-                        escape(block),
-                        escape(text),
-                        json_text(bold),
-                    ),
+                    (record.get("id", ""), number, block, text, bold),
                 )
 
 
 def export_parquet(tables: Tables, path: Path) -> None:
-    """Export a Parquet file as rows of JSON-encoded cells."""
+    """Export native Parquet records and schema as JSONL."""
     import pyarrow.parquet as pq  # noqa: PLC0415
 
     parquet = pq.ParquetFile(path)
@@ -274,12 +300,12 @@ def export_parquet(tables: Tables, path: Path) -> None:
         ),
         columns,
     )
-    meta = tables.table("schema", ("field", "type", "nullable"))
+    meta = tables.jsonl("schema", ("field", "type", "nullable"))
     for field in parquet.schema_arrow:
-        tables.text(meta, (field.name, str(field.type), str(field.nullable)))
-    metadata = tables.table("metadata", ("key", "value_base64"))
+        tables.row(meta, (field.name, str(field.type), field.nullable))
+    metadata = tables.jsonl("metadata", ("key", "value_base64"))
     for key, value in (parquet.metadata.metadata or {}).items():
-        tables.text(
+        tables.row(
             metadata,
             (key.decode("utf-8"), base64.b64encode(value).decode("ascii")),
         )
