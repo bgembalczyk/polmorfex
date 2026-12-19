@@ -1267,12 +1267,15 @@ commands`, nigdy odwrotnie.
 ### REF-26 — SQL z `words/facts.py` poza kodem Pythona (WSTRZYMANE)
 
 Zgłoszone przez użytkownika 2026-12-19. **Na razie nie wykonywać:** zadanie
-czeka na decyzję o podejściu (zob. opcje niżej) i nie wchodzi do bieżącej
-serii REF-03..REF-24.
+nie wchodzi do bieżącej serii REF-03..REF-24. Decyzja (2026-12-19):
+wybrana **opcja 1** (osobne pliki `.sql`); opcje 2 i 3 zostają jako plan na
+przyszłość (sekcja „Gdy zapytań przybędzie” niżej).
 
 - [ ] Wyjąć SQL z `src/polmorfex/pipeline/words/facts.py` do osobnych
-  plików `.sql` (albo przenieść na bibliotekę do budowania zapytań, jeśli
-  decyzja będzie inna).
+  plików `.sql` (opcja 1 poniżej).
+- [ ] Gdy zapytań DuckDB przybędzie, wrócić do tematu i ponownie ocenić
+  opcje 2 i 3 (kryteria w sekcji „Gdy zapytań przybędzie”). Zadanie
+  przeglądowe, nie do wykonania razem z poprzednim.
 
 Analiza (stan `HEAD` po `6756770`):
 
@@ -1307,8 +1310,24 @@ Analiza (stan `HEAD` po `6756770`):
      składane z kodu, bez surowego SQL. Warto rozważyć dopiero wtedy, gdy
      zapytań DuckDB przybędzie; jedno zapytanie nie uzasadnia nowej
      warstwy.
-  Rekomendacja robocza: opcja 1 teraz, a 2 i 3 dopiero przy większej
-  liczbie zapytań.
+  **Wybrano opcję 1.** Opcje 2 i 3 nie są odrzucone, tylko odłożone.
+- Gdy zapytań przybędzie (plan na przyszłość, stan 2026-12-19: jest
+  jedno zapytanie i jedno makro, w jednym pliku):
+  - Sygnały do powrotu do tematu: więcej niż ok. 3 zapytania DuckDB w
+    pakiecie, to samo zapytanie składane warunkowo z fragmentów (np. listę
+    pól i kolumn `PIVOT` trzeba generować), zapytania zależne od
+    konfiguracji, albo potrzeba uruchamiania ich na innym silniku niż
+    DuckDB.
+  - Do tego czasu pliki `.sql` powinny być małe i jednofunkcyjne (jedno
+    zapytanie na plik, parametry nazwane, krótki komentarz o kolumnach
+    wejścia i wyjścia), żeby późniejsza migracja była mechaniczna.
+  - Najbliższa naturalna ewolucja to opcja 3 (relacyjne API DuckDB albo
+    SQLGlot do składania zapytań z kodu), bo zachowuje DuckDB i strumień
+    Arrow. SQLAlchemy (opcja 2) ma sens tylko przy realnej potrzebie
+    przenośności między bazami; przy samym DuckDB niczego nie dodaje.
+  - Przy wyborze sprawdzić: zachowanie `PIVOT` i lambd, strumieniowanie
+    wyniku (`to_arrow_reader`), koszt zależności w `uv.lock` oraz czy
+    zapytania da się nadal uruchomić samodzielnie (np. z CLI DuckDB).
 - Do zachowania: wynik musi być identyczny z obecnym (kolejność kolumn,
   `ORDER BY word`, wartości `public` i `full`, `-` dla pustych pól).
   Porównać wyjście etapu `03c`/słów z `--aggregation-engine duckdb` przed
