@@ -13,7 +13,7 @@ stats:
     obserwatorium_uw: 2903
     plwordnet: 427977
     polimorf: 8505685
-    polish_wfn: 262976
+    polish_wfn: 262887
     polish_youth_slang_classification: 5446
     psychatog_mtg_slang: 249
     sgjp: 7458563
@@ -21,7 +21,7 @@ stats:
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
     zabawa_english_loans: 548
-  total_records: 19048016
+  total_records: 19047927
 tables:
   ccpl/CCPL_rev_2.zip/sample_records.jsonl:
     path: ccpl/CCPL_rev_2.zip/sample_records.jsonl
@@ -304,18 +304,6 @@ tables:
     - tag
     - name_category
     - qualifier
-    - dataset
-    - sources
-  polish_wfn/polish-wfn-0.5.zip/sample_archive_text.jsonl:
-    path: polish_wfn/polish-wfn-0.5.zip/sample_archive_text.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - member
-    - line
-    - text
     - dataset
     - sources
   polish_wfn/polish-wfn-0.5.zip/sample_records.jsonl:
