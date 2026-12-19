@@ -15,7 +15,7 @@ from polmorfex.core.paths import SUMMARY_FILENAME
 from polmorfex.core.source_flags import Capability, sources_with
 from polmorfex.sources import (
     compute_sha256,
-    is_license_file,
+    is_reference_file,
     raw_source_path,
     resolve_file_path,
 )
@@ -127,7 +127,7 @@ def source_fingerprints(
     result: dict[str, str | None] = {}
     for manifest in manifests:
         for item in manifest.files:
-            if is_license_file(item.path):
+            if is_reference_file(item.path):
                 continue
             path = raw_source_path(
                 resolve_file_path(manifest, item, downloads_dir)

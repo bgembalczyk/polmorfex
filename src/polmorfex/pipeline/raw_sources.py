@@ -7,8 +7,6 @@ import html
 import io
 import json
 import re
-import shutil
-import subprocess
 import time
 import xml.etree.ElementTree as ET
 import zipfile
@@ -39,7 +37,7 @@ from polmorfex.readers import MTG_ENTRY, json_values
 from polmorfex.readers.lexical import WFN_MEMBER
 from polmorfex.sources import (
     compute_sha256,
-    is_license_file,
+    is_reference_file,
     raw_source_path,
     resolve_file_path,
 )
@@ -293,10 +291,11 @@ def text_lines(tables: Tables, lines: Iterable[str]) -> None:
 
 
 def export_text(tables: Tables, path: Path) -> None:
-    """Export a text file, with extra tables for some sources."""
-    with path.open(encoding="utf-8") as handle:
-        text_lines(tables, handle)
-    if tables.source == "mtg_sociolect_wojcik":
+    """Export a text file; the MTG dictionary only as its entries."""
+    if tables.source != "mtg_sociolect_wojcik":
+        with path.open(encoding="utf-8") as handle:
+            text_lines(tables, handle)
+    else:
         text = path.read_text(encoding="utf-8")
         entries = list(MTG_ENTRY.finditer(text))
         table = tables.jsonl(
@@ -317,34 +316,6 @@ def export_text(tables: Tables, path: Path) -> None:
                     text[entry.start() : end],
                 ),
             )
-
-
-def pdf_command(command: str, args: list[str]) -> str:
-    """Run the Poppler ``command`` and return its output."""
-    executable = shutil.which(command)
-    if executable is None:
-        msg = f"Stage 00a requires Poppler ({command}) to extract PDFs"
-        raise FileNotFoundError(msg)
-    return subprocess.run(  # noqa: S603
-        [executable, *args], check=True, capture_output=True, encoding="utf-8"
-    ).stdout
-
-
-def export_pdf(tables: Tables, path: Path) -> None:
-    """Export the text of a PDF file page by page."""
-    text = pdf_command(
-        "pdftotext", ["-layout", "-enc", "UTF-8", str(path), "-"]
-    )
-    table = tables.jsonl("page_lines", ("page", "line", "text"))
-    for page, page_text in enumerate(
-        text.removesuffix("\f").split("\f"), start=1
-    ):
-        for number, line in enumerate(page_text.splitlines(), start=1):
-            tables.row(table, (page, number, line))
-    info = tables.jsonl("metadata", ("field", "value"))
-    for line in pdf_command("pdfinfo", ["-isodates", str(path)]).splitlines():
-        key, _, value = line.partition(":")
-        tables.row(info, (key, value.strip()))
 
 
 def xml_name(element: ET.Element) -> str:
@@ -622,8 +593,6 @@ def export_file(tables: Tables, path: Path) -> None:
     elif path.suffix in {".tsv", ".useg", ".tab"}:
         with path.open(encoding="utf-8") as handle:
             tabular(tables, handle, HEADERLESS.get(tables.source))
-    elif path.suffix == ".pdf":
-        export_pdf(tables, path)
     elif path.suffix == ".txt":
         export_text(tables, path)
     else:
@@ -680,7 +649,7 @@ def export_raw_sources(
         )
         for manifest in manifests
         for item in manifest.files
-        if not is_license_file(item.path)
+        if not is_reference_file(item.path)
     ]
     counts: Counter[str] = Counter()
     tables: dict[str, dict[str, dict[str, dict[str, object]]]] = {}

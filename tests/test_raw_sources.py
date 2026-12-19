@@ -111,32 +111,56 @@ def test_raw_xml_keeps_analyses_and_bad_documents(tmp_path: Path) -> None:
     assert (empty["member"], empty["tag"]) == ("empty.xml", "chunkList")
 
 
-def test_license_files_are_not_exported(tmp_path: Path) -> None:
-    """A declared licence text is checked by ``verify`` but not read."""
+def write_reference_source(tmp_path: Path) -> Path:
+    """Write a source with one data file and the reference files."""
     sources = tmp_path / "sources"
     sgjp = sources / "lexical" / "sgjp"
-    write_manifest(sgjp, ["dict.tsv", "LICENSE.txt"], "git")
-    (sgjp / "dict.tsv").write_text("kot\tkot\tsubst\n", encoding="utf-8")
-    (sgjp / "LICENSE.txt").write_text("Licence text\n", encoding="utf-8")
+    names = ["dict.tsv", "LICENSE.txt", "upstream-readme.txt", "paper.pdf"]
+    write_manifest(sgjp, names, "git")
+    for name in names:
+        (sgjp / name).write_text("kot\tkot\tsubst\n", encoding="utf-8")
+    return sources
+
+
+def test_reference_files_are_not_exported(tmp_path: Path) -> None:
+    """Licences, READMEs and PDFs are checked by ``verify`` only."""
+    sources = write_reference_source(tmp_path)
     result = export_raw_sources(
         RawSourcesOptions(
             sources_dir=sources, output_dir=tmp_path / "raw", workers=1
         )
     )
     root = result.summary_path.parent / "sgjp"
-    assert (root / "dict.tsv" / "records.jsonl").is_file()
-    assert not (root / "LICENSE.txt").exists()
+    assert sorted(path.name for path in root.iterdir()) == ["dict.tsv"]
 
 
-def test_run_manifest_fingerprints_skip_license_files(
+def test_mtg_dictionary_keeps_entries_but_not_raw_lines(
+    tmp_path: Path,
+) -> None:
+    """Only the parsed entries of the MTG text are exported."""
+    sources = tmp_path / "sources"
+    mtg = sources / "texts" / "mtg_sociolect_wojcik"
+    write_manifest(mtg, ["slownik.txt"], "git")
+    (mtg / "slownik.txt").write_text(
+        "acid \u2018kwas\u2019 ma ten sens. flash \u2018b\u2019 tez.\n",
+        encoding="utf-8",
+    )
+    result = export_raw_sources(
+        RawSourcesOptions(
+            sources_dir=sources, output_dir=tmp_path / "raw", workers=1
+        )
+    )
+    directory = result.summary_path.parent / "mtg_sociolect_wojcik"
+    names = {path.name for path in (directory / "slownik.txt").iterdir()}
+    assert "lines.jsonl" not in names
+    assert "dictionary_entries.jsonl" in names
+
+
+def test_run_manifest_fingerprints_skip_reference_files(
     tmp_path: Path,
 ) -> None:
     """Inputs that Stage 00a does not read are not fingerprinted."""
-    sources = tmp_path / "sources"
-    sgjp = sources / "lexical" / "sgjp"
-    write_manifest(sgjp, ["dict.tsv", "LICENSE.txt"], "git")
-    (sgjp / "dict.tsv").write_text("kot\tkot\tsubst\n", encoding="utf-8")
-    (sgjp / "LICENSE.txt").write_text("Licence text\n", encoding="utf-8")
+    sources = write_reference_source(tmp_path)
     prints = source_fingerprints(
         discover_manifests(sources), tmp_path / "downloads"
     )

@@ -72,7 +72,7 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   pliki JSONL, ich publiczne próbki i, zależnie od formatu, dodatkowe pliki.
   Każda linia JSONL jest obiektem reprezentującym jeden rekord źródłowy.
   Zachowywane są wszystkie kolumny słowników, znaczenia i zagnieżdżone pola
-  JSON, wszystkie anotacje XML, tekst wraz z metadanymi PDF i metadane Parquet.
+  JSON, wszystkie anotacje XML, metadane Parquet.
   Dwie wersje CCPL są eksportowane osobno. KORBA zachowuje wszystkie warstwy
   TEI, w tym alternatywne interpretacje, segmentację i tekst. Słowosieć
   zachowuje jednostki leksykalne, sensy, synsety i wszystkie typy relacji.
@@ -84,7 +84,8 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   `SUMMARY.yaml` podaje liczby
   rekordów oraz rzeczywiste i deklarowane sumy kontrolne plików wejściowych.
   [Próbki i podsumowanie](data/stages/00a_raw_sources/sample_SUMMARY.yaml).
-  Ekstrakcja PDF wymaga Popplera (`pdftotext`, `pdfinfo`).
+  Pliki referencyjne (licencje, README, PDF) nie są eksportowane; dane
+  czytane są z plików tabelarycznych i tekstowych obok nich.
   Etap 00a uruchamia się samodzielnie.
 - **00b — słowa w źródłach (`data/stages/00b_source_words/`)**
   (`source-words`, alias `stage00b`): dla każdego źródła powstają `words.tsv`

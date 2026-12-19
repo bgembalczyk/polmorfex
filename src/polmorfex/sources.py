@@ -41,13 +41,19 @@ class SourceFile:
     sha1sums_url: str | None = None
 
 
-# Licence texts stay in the manifests' directories; they hold no data.
-LICENSE_STEMS = frozenset({"license", "licence", "copying"})
+# Licence texts, READMEs and PDF originals are kept next to the
+# manifest for people; the data they describe is read from other files.
+REFERENCE_STEMS = frozenset(
+    {"license", "licence", "copying", "readme", "upstream-readme"}
+)
 
 
-def is_license_file(declared_path: str) -> bool:
-    """Tell whether a declared file is only a licence text."""
-    return Path(declared_path).stem.lower() in LICENSE_STEMS
+def is_reference_file(declared_path: str) -> bool:
+    """Tell whether a declared file is a reference, not a data file."""
+    path = Path(declared_path)
+    return path.suffix.lower() == ".pdf" or path.stem.lower() in (
+        REFERENCE_STEMS
+    )
 
 
 @dataclass(frozen=True, slots=True)
