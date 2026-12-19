@@ -94,7 +94,8 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   `<źródło>/<plik>/<tabela>.tsv`) oraz
   `sample_<tabela>.tsv`. Jeden wiersz to jeden rekord 00a, w tej samej
   kolejności, z kolumnami 00a (bez dodatkowych kolumn z numerem rekordu
-  lub plikiem). Wartości zagnieżdżone są zwartym JSON-em w
+  lub plikiem); wyjątkiem są CCPL i NKJP1M, które mają wiersz na token
+  (pierwsze kolumny `sentence` i `token_index`, zob. niżej). Wartości zagnieżdżone są zwartym JSON-em w
   komórce, pozostałe tekstem z ucieczką znaków sterujących, a brak
   klucza pustą komórką. Nic nie jest pomijane ani interpretowane.
   `SUMMARY.yaml` ma ten sam układ co w 00a (`columns`, `json_columns`). Każde źródło można przeliczyć osobno, np.
@@ -104,6 +105,13 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   `parse_error`, `raw_xml`), a kolumny `member`, `layer`, `node_path` i
   `tag` nie są zachowywane
   ([`ccpl_table.py`](src/polmorfex/pipeline/ccpl_table.py)).
+  Tabele CCPL i NKJP1M mają wiersz na token: `sentence` to numer rekordu
+  (zdania) w 00a, liczony od 1 po wszystkich plikach źródła, a
+  `token_index` numer tokenu w zdaniu; komórki zdania, które nie należą
+  do tokenu, ma dodatkowy wiersz bez `token_index`. Etap 00c składa
+  wiersze z powrotem w zdania w `read_raw_records`
+  ([`token_rows.py`](src/polmorfex/pipeline/token_rows.py)), a
+  `SUMMARY.yaml` opisuje to kluczem `token_rows`.
   Tabele `kaikki_enwiktionary`, `kaikki_plwiktionary`, `korba`,
   `obserwatorium_uw` i `unisegments_metamorphosis` mają klucze JSON jako
   kolumny `kolumna.klucz` (lista wartości dla listy obiektów; w

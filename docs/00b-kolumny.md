@@ -2,13 +2,14 @@
 
 Opis tabel w `data/stages/00b_source_words/` według stanu z 2026-12-19
 (15 źródeł, 16 tabel). Etap 00b nie interpretuje danych: każda tabela jest
-kopią tabeli z etapu 00a, jeden wiersz na rekord, w tej samej kolejności.
+kopią tabeli z etapu 00a, jeden wiersz na rekord, w tej samej kolejności
+(wyjątek: `ccpl` i `nkjp1m` mają wiersz na token).
 Tabele 12 źródeł mają jednak inne kolumny niż w 00a: bez części kolumn
 (`kaikki_enwiktionary`, `kaikki_plwiktionary`, `korba`, `nkjp1m`,
 `obserwatorium_uw`, `polish_wfn`, `wiktionary_prefixes`,
 `wiktionary_suffixes`), z kluczami JSON jako kolumnami (`kaikki_*`,
 `korba`, `obserwatorium_uw`, `unisegments_metamorphosis`) albo z rozbitym
-rekordem (`ccpl`). Zob. opisy źródeł niżej. Wartości kolumn pochodzą z
+rekordem i wierszem na token (`ccpl`, `nkjp1m`). Zob. opisy źródeł niżej. Wartości kolumn pochodzą z
 oryginalnych źródeł, a liczby i odsetki z pomiaru na danych (dla dużych
 tabel z próbki co n-tego wiersza, oznaczone „ok.”).
 
@@ -17,7 +18,19 @@ tabel z próbki co n-tego wiersza, oznaczone „ok.”).
 - **Numer rekordu.** Tabela nie ma kolumny z numerem rekordu: wiersz
   *n* tabeli (bez nagłówka) to rekord *n* tabeli 00a, w tej samej
   kolejności. Tabele ze zmienionymi kolumnami mają tę samą liczbę wierszy w tej
-  samej kolejności.
+  samej kolejności. Wyjątkiem są `ccpl` i `nkjp1m`: mają wiersz na
+  token, więc ta reguła dla nich nie obowiązuje (zob. następny punkt).
+- **Wiersze tokenów (`ccpl`, `nkjp1m`).** Pierwsza kolumna `sentence`
+  to numer rekordu (zdania) w tabeli 00a, liczony od 1 po wszystkich
+  plikach źródła, a druga, `token_index`, to numer tokenu w zdaniu od
+  1. Wiersze jednego zdania stoją obok siebie, od pierwszego tokenu.
+  Komórki tokenu to wartości JSON (np. `\"Kot\"`, `false`), a
+  kolumny wspólne dla zdania (`id`, `dataset`) są powtórzone w każdym
+  wierszu. Komórki, które należą do zdania, a nie do tokenu, ma
+  dodatkowy wiersz zdania z pustym `token_index`, ale tylko wtedy, gdy
+  zdanie ma takie komórki albo nie ma tokenów. Etap 00c składa wiersze z
+  powrotem w zdanie (`SUMMARY.yaml` ma klucz `token_rows`), więc
+  `source_row` w 00c jest równy `sentence`.
 - **Jedna tabela z kilku plików.** Źródło, którego pliki mają te same
   kolumny (CCPL: dwa archiwa), ma jedną tabelę z wierszami plik po pliku.
 - **`dataset`** jest ostatnią kolumną każdej tabeli i zawsze zawiera
@@ -197,46 +210,59 @@ Nieoficjalne nazwy ras psów z artykułu o socjolekcie miłośników psów.
 
 ## Korpusy
 
-### nkjp1m (`nkjp1m/records.tsv`, 85 662 wiersze)
+### nkjp1m (`nkjp1m/records.tsv`, 1 215 875 wierszy)
 
-Jeden wiersz to jedno zdanie. Wszystkie kolumny z wyjątkiem `dataset` to
-JSON. Kolumny z listami są równoległe: element o numerze *i* opisuje
-*i*-ty token zdania. Identyfikatory z oryginalnego korpusu (`nkjp_ids`,
+Jeden wiersz to jeden token (wszystkich zdań jest 85 662). Zdanie
+składa się z wierszy o tym samym `sentence`; jego tokeny to kolejne
+`token_index`. W 00a każda kolumna z wyjątkiem `dataset` jest listą o
+jednym elemencie na token; tu element tokenu jest wartością JSON
+komórki. Identyfikatory z oryginalnego korpusu (`nkjp_ids`,
 `nkjp_par`, `nkjp_sent`, `nkjp_text`) i podział zbioru `split` (`train`,
-`validation`, `test`; dodany przez 00a) nie są zachowane.
+`validation`, `test`; dodany przez 00a) nie są zachowane, więc zdania nie
+da się już przypisać do tekstu ani podziału.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `cposes` | JSON, lista tekstów | Gruba część mowy tokenu: `N`, `V`, `A`, `Adv`, `Conj`, `Prep`, `Punct` itd. |
-| `lemmas` | JSON, lista tekstów | Lemat każdego tokenu. |
-| `nps` | JSON, lista wartości logicznych | `true`, gdy przed tokenem nie ma spacji (aglutynanty `-em`, `-eś`, partykuła `by`). |
-| `poses` | JSON, lista tekstów | Klasa fleksyjna tokenu: `subst`, `praet`, `adj`, `interp` itd. |
-| `tags` | JSON, lista tekstów | Pełny tag morfosyntaktyczny tokenu, np. `subst:sg:nom:m1`, `praet:sg:f:imperf`. |
-| `tokens` | JSON, lista tekstów | Formy tokenów zdania, w kolejności. |
+| `sentence` | liczba całkowita | Numer zdania, czyli rekordu 00a (od 1). |
+| `token_index` | liczba całkowita | Numer tokenu w zdaniu (od 1). |
+| `cposes` | JSON, tekst | Gruba część mowy tokenu: `N`, `V`, `A`, `Adv`, `Conj`, `Prep`, `Punct` itd. |
+| `lemmas` | JSON, tekst | Lemat tokenu. |
+| `nps` | JSON, wartość logiczna | `true`, gdy przed tokenem nie ma spacji (aglutynanty `-em`, `-eś`, partykuła `by`); 209 979 tokenów. |
+| `poses` | JSON, tekst | Klasa fleksyjna tokenu: `subst`, `praet`, `adj`, `interp` itd. |
+| `tags` | JSON, tekst | Pełny tag morfosyntaktyczny tokenu, np. `subst:sg:nom:m1`, `praet:sg:f:imperf`. |
+| `tokens` | JSON, tekst | Forma tokenu. |
 | `dataset` | tekst | `nkjp1m`. |
 
-### ccpl (`ccpl/records.tsv`, 48 283 wiersze)
+### ccpl (`ccpl/records.tsv`, 800 883 wiersze)
 
-Korpus Colloquial Polish (CCPL), w formacie CCL XML. `record` z 00a jest rozbity na kolumny według tagów tuż pod zdaniem
-(`tok`, `ns`, `lex`, `chunk`), a klucze tokenów `tok` mają kolumny
-`tok.klucz` (lista wartości, po jednej na token), a kolumny `member`, `layer`, `node_path` i `tag` z 00a
-nie są zachowane. Jeden wiersz to jedno zdanie (lub dokument bez zdań),
-najpierw wiersze z `CCPL_rev_2.zip` (23 990), potem z `ccpl-3.05.zip`
-(24 293). Bez kolumny `member` nie widać, z którego dokumentu i archiwum
-pochodzi wiersz. 5 987 dokumentów występuje w obu archiwach i każdy
-wiersz takiego dokumentu jest w tabeli dwa razy.
+Korpus Colloquial Polish (CCPL), w formacie CCL XML. `record` z 00a jest
+rozbity na kolumny według tagów tuż pod zdaniem (`tok`, `ns`, `lex`,
+`chunk`), klucze tokenów `tok` mają kolumny `tok.klucz`, a każdy token ma
+wiersz. Kolumny `member`, `layer`, `node_path` i `tag` z 00a nie są
+zachowane.
+
+Zdań (rekordów 00a) jest 48 283: najpierw te z `CCPL_rev_2.zip` (23 990),
+potem z `ccpl-3.05.zip` (24 293), a `sentence` liczy je razem. Wierszy
+tokenów jest 800 868, a do tego 15 wierszy zdania z pustym `token_index`:
+2 zdania z `lex` pod zdaniem, 2 z samym `chunk`, 10 dokumentów z błędem
+parsowania i 1 zdanie bez żadnej zawartości (`id` jest puste w 12 z
+nich). Bez kolumny `member` nie widać, z którego dokumentu i archiwum
+pochodzi zdanie. 5 987 dokumentów występuje w obu archiwach i każde
+zdanie takiego dokumentu jest w tabeli dwa razy.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
+| `sentence` | liczba całkowita | Numer zdania, czyli rekordu 00a (od 1, po obu archiwach). |
+| `token_index` | liczba całkowita | Numer tokenu w zdaniu (od 1); puste w wierszu zdania. |
 | `id` | tekst | Identyfikator zdania, np. `sent1`; puste dla wierszy bez zdania. |
-| `tok.tag` | JSON, lista tekstów | Nazwa elementu każdego tokenu; zawsze `tok` (800 868 tokenów). |
-| `tok.text` | JSON, lista tekstów | Tekst tokenu przed jego pierwszym elementem; zawsze same białe znaki (`\n` i spacje). |
-| `tok.tail` | JSON, lista tekstów | Tekst po tokenie; zawsze same białe znaki (`\n` i spacje). |
-| `tok.children` | JSON, lista list obiektów | Elementy w tokenie, po jednej liście na token: `orth` (forma), `lex` (lemat w `base`, tag NKJP w `ctag`, `disamb="1"` przy wybranej interpretacji; kilka `lex` w 1 322 tokenach) i `ann` (kanały nazw własnych `nam_*`, w `CCPL_rev_2` też `user`, `osoba`, `inne`, `www`, `miejsce`). Najczęstszy układ to `orth`, `lex` (543 039 tokenów), potem `orth`, `lex`, `ann` (169 674). |
-| `ns` | JSON, lista liczb całkowitych | Dla każdego znacznika `ns` („bez spacji”) numer tokenu (od 0), po którym stoi. Znacznik pomiędzy tokenami 4 i 5 daje liczbę 4, a przed pierwszym tokenem -1. Puste, gdy `ns` nie ma (ok. 5% wierszy). |
-| `lex` | JSON, lista obiektów | Element `lex` stojący bezpośrednio pod zdaniem, a nie pod tokenem (2 wiersze). |
-| `chunk` | JSON, lista obiektów | Elementy `chunk` stojące bezpośrednio pod zdaniem; tokeny są wewnątrz nich (2 wiersze). |
-| `parse_error` | JSON, tekst | Komunikat błędu, gdy dokumentu nie dało się sparsować (10 wierszy). W pozostałych puste. |
+| `tok.tag` | JSON, tekst | Nazwa elementu tokenu; zawsze `tok`. |
+| `tok.text` | JSON, tekst | Tekst tokenu przed jego pierwszym elementem; zawsze same białe znaki (`\n` i spacje). |
+| `tok.tail` | JSON, tekst | Tekst po tokenie; zawsze same białe znaki (`\n` i spacje). |
+| `tok.children` | JSON, lista obiektów | Elementy tokenu: `orth` (forma), `lex` (lemat w `base`, tag NKJP w `ctag`, `disamb="1"` przy wybranej interpretacji; kilka `lex` w 1 322 tokenach) i `ann` (kanały nazw własnych `nam_*`, w `CCPL_rev_2` też `user`, `osoba`, `inne`, `www`, `miejsce`). Najczęstszy układ to `orth`, `lex` (543 039 tokenów), potem `orth`, `lex`, `ann` (169 674). |
+| `ns` | JSON, wartość logiczna | `true`, gdy po tokenie stoi znacznik `ns` („bez spacji”), czyli następny token nie jest oddzielony spacją (160 194 tokenów). W 00a to była lista numerów tokenów; zapis odmawia znacznika przed pierwszym tokenem i znacznika powtórzonego. Puste w wierszu zdania. |
+| `lex` | JSON, lista obiektów | Element `lex` stojący bezpośrednio pod zdaniem, a nie pod tokenem (2 wiersze zdania). |
+| `chunk` | JSON, lista obiektów | Elementy `chunk` stojące bezpośrednio pod zdaniem; tokeny są wewnątrz nich i zostają w tej komórce (2 wiersze zdania). |
+| `parse_error` | JSON, tekst | Komunikat błędu, gdy dokumentu nie dało się sparsować (10 wierszy zdania). W pozostałych puste. |
 | `raw_xml` | JSON, tekst | Surowy tekst XML takiego dokumentu. W pozostałych puste. |
 | `dataset` | tekst | `ccpl`. |
 
