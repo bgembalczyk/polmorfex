@@ -71,7 +71,7 @@ HEADERLESS = {
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 # Sources whose files are the splits of one dataset: they are exported
 # as a single table with a ``split`` column.
-SPLIT_SOURCES = frozenset({"nkjp1m"})
+SPLIT_SOURCES = frozenset({"nkjp1m", "polish_youth_slang_classification"})
 
 
 @dataclass(frozen=True, slots=True)
@@ -215,9 +215,13 @@ def json_table(
     tables: Tables, records: Iterable[dict[str, Any]], columns: Sequence[str]
 ) -> None:
     """Write JSON objects, preserving absent and null fields."""
-    table = tables.jsonl("records", columns, columns)
+    names = ("split", *columns) if tables.split else tuple(columns)
+    table = tables.jsonl("records", names, columns)
     for record in records:
-        tables.record(table, record)
+        tables.record(
+            table,
+            {"split": tables.split, **record} if tables.split else record,
+        )
 
 
 def export_json(tables: Tables, path: Path) -> None:
