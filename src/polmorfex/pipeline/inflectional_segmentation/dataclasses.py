@@ -62,6 +62,22 @@ class BuildCounters:
 
 
 @dataclass(slots=True)
+class InflectionInputs:
+    """Inputs loaded from Stage 02 for the segmentation."""
+
+    pairs: list[tuple[str, str, int]]
+    tags_by_pair: dict[tuple[str, str], str]
+    proper_pairs: list[tuple[str, str, int]]
+    paradigms: dict[str, set[str]]
+    proper_paradigms: dict[str, set[str]]
+    active_words: set[str]
+    identity_pos: dict[str, str]
+    identity_sources: dict[tuple[str, ...], int]
+    citation_pairs: list[tuple[str, str, int]]
+    proper_citation_pairs: list[tuple[str, str, int]]
+
+
+@dataclass(slots=True)
 class OutputTables:
     """The output tables the stage writes."""
 
@@ -87,6 +103,27 @@ class ProcessingContext:
     tables: OutputTables
     counters: BuildCounters
     opts: InflectionalSegmentationOptions
+
+    @classmethod
+    def for_proper_names(
+        cls,
+        stems_by_lemma: dict[str, str],
+        tables: OutputTables,
+        counters: BuildCounters,
+        opts: InflectionalSegmentationOptions,
+    ) -> ProcessingContext:
+        """Build a proper-name context without prefixes or clitics."""
+        return cls(
+            stems_by_lemma=stems_by_lemma,
+            prefixes=(),
+            cond_clitics=(),
+            person_clitics=(),
+            verb_buckets={},
+            base_cuts={},
+            tables=tables,
+            counters=counters,
+            opts=opts,
+        )
 
 
 @dataclass(frozen=True, slots=True)

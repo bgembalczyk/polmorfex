@@ -303,9 +303,28 @@ Analiza (stan `HEAD` po `1140d00`):
 
 ### REF-07 — podział `segment_inflections`
 
-- [ ] Podzielić `segment_inflections` w
+- [x] Podzielić `segment_inflections` w
   `src/polmorfex/pipeline/inflectional_segmentation/functions.py` na
   prostsze elementy.
+
+Wykonano 2026-12-19: `segment_inflections` pozostaje sekwencją pod
+`@atomic_stage`, a pięć faz wydzielono do nowych funkcji:
+`load_inflection_inputs` (z dataclass `InflectionInputs` w
+`dataclasses.py`), `build_contexts` (para kontekstów plus `prefixes` i
+klityki do summary; dla nazw własnych użyta fabryka
+`ProcessingContext.for_proper_names`), `process_all` (trzy pętle),
+`write_count_tables` (pętla po czterech tabelach zliczeń) oraz
+`inflection_summary`/`inflection_result`. Kolejność operacji, współdzielone
+`tables`/`counters` i wywołanie `.summary(out)` po wyjściu z `ExitStack`
+bez zmian; `process_pair` i reguły segmentacji nietknięte. Nowe nazwy
+dopisano do re-eksportów i `__all__` w `__init__.py` pakietu.
+`inflection_summary` ma celowany `# noqa: PLR0913` (10 parametrów;
+precedens: `merge_polish_wfn`). Weryfikacja: `ruff check --fix`,
+`ruff format`, `mypy --strict src tests`, `pytest` (237 passed) — wszystko
+przechodzi. Porównania wyniku z `data/stages/03d_inflections/` nie można
+być wykonać w tym checkoutcie: pełne wejście etapu 02 (`inflections.tsv`
+itd.) nie istnieje lokalnie (tylko pliki `sample_*`), więc ten krok
+pominięto.
 
 Analiza (stan `HEAD` po `4bbe8e1`):
 
