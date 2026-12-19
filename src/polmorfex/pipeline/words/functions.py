@@ -42,12 +42,14 @@ from polmorfex.pipeline.words.dataclasses import (
     WordsOptions,
     WordsResult,
 )
+from polmorfex.pipeline.words.facts import grouped_words, write_facts
 from polmorfex.readers import coarse_pos, reader_inputs
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
     from polmorfex.pipeline.types import Counts, Facts, Removed
+    from polmorfex.pipeline.words.facts import WordFacts
     from polmorfex.readers import Entry, EntryReader
 
 
@@ -272,6 +274,8 @@ def merge_sources(
     public: frozenset[str],
 ) -> MergedWords:
     """Spill every source into buckets, merge them, write the table."""
+    if opts.aggregation_engine == "duckdb":
+        return merge_columnar(opts, inputs, workers, public)
     out = opts.output_dir
     removed: Removed = {rule.name: [] for rule in WORD_LIST_FILTERS}
     stats: Counter[str] = Counter()
@@ -296,6 +300,84 @@ def merge_sources(
             (out / WORDS_FILENAME, sample_path_of(out / WORDS_FILENAME)),
             WORD_COLUMNS,
             ((row, shown) for row, shown in merged),
+            opts.sample_modulus,
+            out,
+        )
+    return MergedWords(table, sample_rows, stats, removed)
+
+
+def spill_columnar(
+    directory: Path, item: tuple[int, tuple[str, EntryReader]]
+) -> None:
+    """Write bounded shards of source facts, deduplicated per shard."""
+    number, (source_id, reader) = item
+    facts: Facts = defaultdict(set)
+    counts: Counts = Counter()
+    flushed = 0
+    gc.disable()
+    try:
+        for entry in reader():
+            record(entry, source_id, facts, counts)
+            if len(facts) >= FLUSH_WORDS:
+                path = directory / f"{number:04}.{flushed}.parquet"
+                write_facts(path, source_id, facts, counts)
+                flushed += 1
+                facts, counts = defaultdict(set), Counter()
+        path = directory / f"{number:04}.{flushed}.parquet"
+        write_facts(path, source_id, facts, counts)
+    finally:
+        gc.enable()
+
+
+def filtered_rows(
+    rows: Iterable[WordFacts], removed: Removed, stats: Counter[str]
+) -> Iterator[tuple[str, str]]:
+    """Apply the word filters and render full and public TSV rows."""
+    for word, sources, public_sources, has_lemma, row, shown in rows:
+        names = sources.split(",")
+        listed = not DICTIONARIES.isdisjoint(names)
+        rules = [
+            rule
+            for rule in WORD_LIST_FILTERS
+            if not (listed and rule.spares_listed) and rule.matches(word)
+        ]
+        if rules:
+            keep = not any(rule.local_only for rule in rules)
+            for rule in rules:
+                removed[rule.name].append(
+                    (word, sources, (public_sources or "") if keep else "")
+                )
+            continue
+        stats.update(f"source:{name}" for name in names)
+        if len(names) == 1:
+            stats[f"only:{names[0]}"] += 1
+        stats["lemmas"] += has_lemma
+        yield row, shown if public_sources else ""
+
+
+def merge_columnar(
+    opts: WordsOptions,
+    inputs: Iterable[tuple[str, EntryReader]],
+    workers: int,
+    public: frozenset[str],
+) -> MergedWords:
+    """Aggregate source facts and stream the final word table."""
+    out = opts.output_dir
+    removed: Removed = {rule.name: [] for rule in WORD_LIST_FILTERS}
+    stats: Counter[str] = Counter()
+    with tempfile.TemporaryDirectory(dir=out) as name:
+        tmp = Path(name)
+        for _ in parallel_map(
+            partial(spill_columnar, tmp), list(enumerate(inputs)), workers
+        ):
+            pass
+        rows = filtered_rows(
+            grouped_words(tmp, public, workers), removed, stats
+        )
+        table, sample_rows = write_table(
+            (out / WORDS_FILENAME, sample_path_of(out / WORDS_FILENAME)),
+            WORD_COLUMNS,
+            rows,
             opts.sample_modulus,
             out,
         )

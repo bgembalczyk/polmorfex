@@ -90,6 +90,7 @@ def runtime_fingerprint() -> dict[str, str]:
         "python": sys.version,
         "pyyaml": version("PyYAML"),
         "pyarrow": version("pyarrow"),
+        "duckdb": version("duckdb"),
     }
     for name in ("pyproject.toml", "uv.lock"):
         path = PACKAGE.parents[1] / name

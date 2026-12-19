@@ -168,6 +168,7 @@ def cmd_words(args: argparse.Namespace) -> None:
             output_dir=args.output_dir,
             workers=args.workers,
             parsed_sources_dir=args.parsed_sources_dir,
+            aggregation_engine=args.aggregation_engine,
         )
     )
     sys.stdout.write(
@@ -568,6 +569,9 @@ def add_lexicon_commands(add_parser: AddParser) -> None:
     )
     words_cmd.set_defaults(handler=cmd_words)
     parsed_sources_argument(words_cmd)
+    words_cmd.add_argument(
+        "--aggregation-engine", choices=("python", "duckdb"), default="python"
+    )
 
     rel_cmd = add_parser(
         "word-relations",
