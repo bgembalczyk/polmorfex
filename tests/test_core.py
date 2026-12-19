@@ -6,7 +6,12 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.core.constants import MAX_SAMPLE_BYTES, MAX_SAMPLE_ROWS
+from polmorfex.core.constants import (
+    FULL_SAMPLE_LIMIT,
+    MAX_SAMPLE_BYTES,
+    MAX_SAMPLE_ROWS,
+    MIN_SAMPLE_ROWS,
+)
 from polmorfex.core.io import (
     SampledTsvWriter,
     TsvSampling,
@@ -160,11 +165,13 @@ def test_morphology_and_io_helpers(tmp_path: Path) -> None:
     assert plain["rows"] == EXPECTED_SAMPLE_ROWS
 
 
-@pytest.mark.parametrize(("rows", "expected"), [(1000, 1000), (1001, 0)])
+@pytest.mark.parametrize(
+    ("rows", "expected"), [(1000, 1000), (1001, MIN_SAMPLE_ROWS)]
+)
 def test_sample_keeps_every_row_up_to_the_limit(
     tmp_path: Path, rows: int, expected: int
 ) -> None:
-    """Small tables are sampled whole, larger ones only by hash."""
+    """Small tables are sampled whole, larger ones by hash and floor."""
     with ExitStack() as stack:
         writer = SampledTsvWriter(
             stack,
@@ -220,3 +227,47 @@ def test_sample_is_capped_in_bytes(tmp_path: Path) -> None:
             )
     assert 0 < writer.sample_rows < MAX_SAMPLE_ROWS
     assert (tmp_path / "sample_t.tsv").stat().st_size <= MAX_SAMPLE_BYTES
+
+
+def sample_after(path: Path, order: list[int]) -> tuple[int, set[str]]:
+    """Write unsampled rows and return the topped-up sample."""
+    with ExitStack() as stack:
+        writer = SampledTsvWriter(
+            stack,
+            (path / "t.tsv", path / "sample_t.tsv"),
+            ["word"],
+            public_sources=SourceFlag.SGJP,
+        )
+        for i in order:
+            writer.write((f"w{i}",), sampled=False, sources=SourceFlag.SGJP)
+    lines = (path / "sample_t.tsv").read_text(encoding="utf-8").splitlines()
+    return writer.sample_rows, {line.split("\t")[0] for line in lines[1:]}
+
+
+def test_short_sample_of_a_large_table_is_topped_up(tmp_path: Path) -> None:
+    """A table just over the limit still shows a hundred stable rows."""
+    rows = list(range(FULL_SAMPLE_LIMIT + 500))
+    count, words = sample_after(tmp_path / "a", rows)
+    again_count, again = sample_after(tmp_path / "b", rows[::-1])
+    assert count == again_count == MIN_SAMPLE_ROWS
+    assert words == again
+    small, _ = sample_after(tmp_path / "c", rows[:FULL_SAMPLE_LIMIT])
+    assert small == FULL_SAMPLE_LIMIT
+
+
+def test_sample_of_a_few_frequent_keys_keeps_a_hundred_rows(
+    tmp_path: Path,
+) -> None:
+    """Cutting whole keys must not empty a table of repeated words."""
+    with ExitStack() as stack:
+        writer = SampledTsvWriter(
+            stack,
+            (tmp_path / "t.tsv", tmp_path / "sample_t.tsv"),
+            ["word", "n"],
+            public_sources=SourceFlag.SGJP,
+        )
+        for i in range(6000):
+            writer.write(
+                (f"w{i % 3}", str(i)), sampled=True, sources=SourceFlag.SGJP
+            )
+    assert MIN_SAMPLE_ROWS <= writer.sample_rows <= MAX_SAMPLE_ROWS

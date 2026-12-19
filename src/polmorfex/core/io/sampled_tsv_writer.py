@@ -1,6 +1,7 @@
 """The ``SampledTsvWriter`` class."""
 
 import hashlib
+import heapq
 from typing import TYPE_CHECKING
 
 from polmorfex.core.constants import (
@@ -8,6 +9,7 @@ from polmorfex.core.constants import (
     FULL_SAMPLE_LIMIT,
     MAX_SAMPLE_BYTES,
     MAX_SAMPLE_ROWS,
+    MIN_SAMPLE_ROWS,
 )
 from polmorfex.core.io.constants import (
     EMAIL,
@@ -40,7 +42,10 @@ class SampledTsvWriter:
     ``MAX_SAMPLE_BYTES`` bytes. When it grows past either, every second
     key is dropped, chosen by a hash of the leading ``key_columns``
     cells (all cells when 0), so the rows that stay do not depend on
-    the order or on the other rows.
+    the order or on the other rows. A table over ``FULL_SAMPLE_LIMIT``
+    rows whose sample is shorter than ``MIN_SAMPLE_ROWS`` is topped up
+    with the rows of the smallest key hashes, as far as the byte limit
+    allows.
     """
 
     def __init__(
@@ -56,7 +61,10 @@ class SampledTsvWriter:
         self.key_columns = 1
         self._level = 0
         self._bytes = 0
-        self._kept: list[tuple[int, str]] = []
+        self._kept: list[tuple[int, int, str]] = []
+        # Rows of the smallest key hashes, as (-hash, row, line).
+        self._reserve: list[tuple[int, int, str]] = []
+        self._reserve_open = True
         self.path, self.sample_path = paths
         self.columns = list(columns)
         csv, flags = source_columns(columns)
@@ -70,7 +78,7 @@ class SampledTsvWriter:
             self.sample_columns.append("sources")
         self.rows = 0
         self.sample_rows = 0
-        self._buffer: list[tuple[str, bool]] = []
+        self._buffer: list[tuple[str, bool, int]] = []
         self._full = open_tsv(stack, self.path, columns)
         self._sample = open_tsv(stack, self.sample_path, self.sample_columns)
         stack.callback(self._finish_sample)
@@ -107,14 +115,16 @@ class SampledTsvWriter:
             )
         return result
 
-    def _write_sample(self, line: str) -> None:
+    def _key_hash(self, cells: Sequence[str]) -> int:
+        count = self.key_columns or len(cells)
+        return thinning_hash("\t".join(cells[:count]))
+
+    def _write_sample(self, line: str, row: int) -> None:
         """Keep ``line`` unless the current thinning level drops it."""
-        cells = line.rstrip("\n").split("\t")
-        key = "\t".join(cells[: self.key_columns or len(cells)])
-        digest = thinning_hash(key)
+        digest = self._key_hash(line.rstrip("\n").split("\t"))
         if digest % (1 << self._level):
             return
-        self._kept.append((digest, line))
+        self._kept.append((digest, row, line))
         self._bytes += len(line.encode())
         while self._kept and (
             len(self._kept) > MAX_SAMPLE_ROWS or self._bytes > MAX_SAMPLE_BYTES
@@ -123,21 +133,64 @@ class SampledTsvWriter:
             self._kept = [
                 item for item in self._kept if not item[0] % (1 << self._level)
             ]
-            self._bytes = sum(len(line.encode()) for _, line in self._kept)
+            self._bytes = sum(len(item[2].encode()) for item in self._kept)
+        self._close_reserve_if_enough()
+
+    def _close_reserve_if_enough(self) -> None:
+        """Stop collecting the reserve once no top-up can be needed.
+
+        Thinning drops whole keys and the byte limit drops whole rows,
+        so the sample is safe when it holds many distinct keys of rows
+        narrow enough to keep a hundred of them after halving.
+        """
+        if not self._reserve_open or self.rows <= FULL_SAMPLE_LIMIT:
+            return
+        keys = len({item[0] for item in self._kept})
+        if (
+            keys >= 3 * MIN_SAMPLE_ROWS
+            and 2 * MIN_SAMPLE_ROWS * self._bytes
+            <= MAX_SAMPLE_BYTES * len(self._kept)
+        ):
+            self._reserve_open = False
+            self._reserve.clear()
+
+    def _add_reserve(self, digest: int, row: int, line: str) -> None:
+        entry = (-digest, row, line)
+        if len(self._reserve) < MIN_SAMPLE_ROWS:
+            heapq.heappush(self._reserve, entry)
+        else:
+            heapq.heappushpop(self._reserve, entry)
 
     def _flush_buffer(self) -> None:
         small = self.rows <= FULL_SAMPLE_LIMIT
-        for line, sampled in self._buffer:
+        for line, sampled, row in self._buffer:
             if small or sampled:
-                self._write_sample(line)
+                self._write_sample(line, row)
         self._buffer.clear()
+
+    def _top_up(self) -> None:
+        """Fill a short sample of a large table from the reserve."""
+        if self.rows <= FULL_SAMPLE_LIMIT:
+            return
+        have = {row for _, row, _ in self._kept}
+        for negative, row, line in sorted(self._reserve, reverse=True):
+            size = len(line.encode())
+            if len(self._kept) >= MIN_SAMPLE_ROWS:
+                break
+            if row in have or self._bytes + size > MAX_SAMPLE_BYTES:
+                continue
+            self._kept.append((-negative, row, line))
+            self._bytes += size
 
     def _finish_sample(self) -> None:
         self._flush_buffer()
-        for _, line in self._kept:
+        self._top_up()
+        self._kept.sort(key=lambda item: item[1])
+        for _, _, line in self._kept:
             self._sample.write(line)
         self.sample_rows = len(self._kept)
         self._kept.clear()
+        self._reserve.clear()
 
     def write(
         self,
@@ -174,7 +227,12 @@ class SampledTsvWriter:
         self.rows += 1
         if self.rows == FULL_SAMPLE_LIMIT + 1:
             self._flush_buffer()
-        if self.rows > FULL_SAMPLE_LIMIT and not sampled:
+        digest = self._key_hash(values) if self._reserve_open else 0
+        spare = self._reserve_open and (
+            len(self._reserve) < MIN_SAMPLE_ROWS
+            or -digest > self._reserve[0][0]
+        )
+        if self.rows > FULL_SAMPLE_LIMIT and not (sampled or spare):
             return
         public = public_values()
         if public is None:
@@ -183,10 +241,12 @@ class SampledTsvWriter:
         # Open-licensed corpora quote addresses of real people.
         if EMAIL.search(line):
             return
+        if spare:
+            self._add_reserve(digest, self.rows, line)
         if self.rows <= FULL_SAMPLE_LIMIT:
-            self._buffer.append((line, sampled))
-        else:
-            self._write_sample(line)
+            self._buffer.append((line, sampled, self.rows))
+        elif sampled:
+            self._write_sample(line, self.rows)
 
     def summary(self, root: Path) -> dict[str, object]:
         """Describe the closed files for the stage summary."""
