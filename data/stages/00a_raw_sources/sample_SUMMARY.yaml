@@ -827,35 +827,35 @@ tables:
     - revid_en
     - revid_pl
     - dataset
-  zabawa_english_loans/book.pdf/sample_metadata.tsv:
-    path: zabawa_english_loans/book.pdf/sample_metadata.tsv
+  zabawa_english_loans/book.pdf/sample_metadata.jsonl:
+    path: zabawa_english_loans/book.pdf/sample_metadata.jsonl
     storage: git
     rows: 22
-    bytes: 2372
-    sha256: d5e47584c7515f90b248a2db5edd182d4a511c97a406fb809444bfc9382f86ce
+    bytes: 3356
+    sha256: a2429ac0d7ab78289c7687f62cf9d6aa2f6c52d933173539882ae3679b91d633
     columns:
     - field
     - value
     - dataset
     - sources
-  zabawa_english_loans/book.pdf/sample_page_lines.tsv:
-    path: zabawa_english_loans/book.pdf/sample_page_lines.tsv
+  zabawa_english_loans/book.pdf/sample_page_lines.jsonl:
+    path: zabawa_english_loans/book.pdf/sample_page_lines.jsonl
     storage: git
     rows: 100
-    bytes: 13785
-    sha256: fd30f3b593da9ed2503ec00bac24095b4c49d5be3eb0cfe05574dffe343c4240
+    bytes: 18034
+    sha256: 38dfe1153e0a1703c1d5243685b364749d53219cacc8862b6551915db2f59fcb
     columns:
     - page
     - line
     - text
     - dataset
     - sources
-  zabawa_english_loans/loans.tsv/sample_records.tsv:
-    path: zabawa_english_loans/loans.tsv/sample_records.tsv
+  zabawa_english_loans/loans.tsv/sample_records.jsonl:
+    path: zabawa_english_loans/loans.tsv/sample_records.jsonl
     storage: git
     rows: 548
-    bytes: 35913
-    sha256: a6365a8053fe4e3992644003733d541c4e7bf236958ba67e1c60f75c691d3968
+    bytes: 70943
+    sha256: fd8ec41bfa13a08d8798ab674012a3e6b0f378be31b97693fc114347c2806491
     columns:
     - loan
     - english_model
