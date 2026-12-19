@@ -759,7 +759,7 @@ Analiza (stan `HEAD` po `3e9827f`):
 
 #### REF-19 — `normalized_words.py` (465 linii, etap 00c)
 
-- [ ] Podzielić na pakiet `pipeline/normalized_words/`.
+- [x] Podzielić na pakiet `pipeline/normalized_words/`.
 
 Zawartość: aliasy `Row`, `Normalized`, `Adapter`, `RowAdapter` (4 `type`);
 funkcje ogólne (`text`, `json_fields`, `records`, `adapt`, `tabular`);

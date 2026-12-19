@@ -6,8 +6,11 @@ from typing import TYPE_CHECKING
 from polmorfex.core.morphology import Pair
 
 if TYPE_CHECKING:
+    from collections.abc import Callable, Iterable, Iterator
+
     from polmorfex.core.io import TableInfo
     from polmorfex.pipeline.relation_partition import DerivMeta
+    from polmorfex.readers import Entry
 
 type Chain = tuple[int, int, tuple[str, ...]]  # start, end, stems+interfixes
 
@@ -68,3 +71,10 @@ type WorkerOutput = tuple[
 type Facts = defaultdict[str, set[tuple[str, str]]]
 type Counts = Counter[tuple[str, str]]
 type Removed = dict[str, list[tuple[str, str, str]]]
+
+
+# Normalized words types
+type Row = dict[str, str]
+type Normalized = tuple[Entry, Row]
+type Adapter = Callable[[Iterable[Row]], Iterator[Normalized]]
+type RowAdapter = Callable[[Row], Iterator[Entry]]

@@ -33,12 +33,18 @@ PACKAGE = Path(__file__).resolve().parents[1]
 # Include shared code plus the actual modules imported by each stage.
 CODE_GROUPS = {
     "00a": ("raw_sources.py", "parsed_sources.py"),
-    "00b": ("source_words.py", "word_extraction.py"),
+    "00b": (
+        "source_words.py",
+        "word_extraction.py",
+        "ccpl_table.py",
+        "lifted_tables.py",
+    ),
     "00c": (
         "parsed_sources.py",
         "parsed_parquet.py",
-        "normalized_words.py",
+        "normalized_words",
         "word_extraction.py",
+        "lifted_tables.py",
     ),
     "01": ("words", "parsed_sources.py", "parsed_parquet.py"),
     "02": (
@@ -60,6 +66,7 @@ CODE_GROUPS = {
         "morph_stats",
         "manual_segmentations",
         "word_extraction.py",
+        "lifted_tables.py",
     ),
 }
 
