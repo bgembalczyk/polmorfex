@@ -1,17 +1,19 @@
-"""The Stage 00b table of CCPL: one column for each tag of a sentence.
+"""The Stage 00b table of CCPL: a row for each token of a sentence.
 
 A Stage 00a record of CCPL is a sentence, or a document without
 sentences, as a tree. Stage 00b spreads the tags directly under it over
 columns: ``tok`` (the tokens), ``ns`` (the tokens followed by no space),
-``lex`` and ``chunk``. A document that is not well-formed XML keeps its
-``parse_error`` and ``raw_xml``. The document, layer, path and tag of
-the record are not kept.
+``lex`` and ``chunk``. The keys of the tokens are columns of their own,
+``tok.key``, and ``token_rows`` gives every token a row. A document
+that is not well-formed XML keeps its ``parse_error`` and ``raw_xml``.
+The document, layer, path and tag of the record are not kept.
 """
 
 import json
 from typing import Any
 
-from polmorfex.pipeline.lifted_tables import Lift
+from polmorfex.pipeline.lifted_tables import SEPARATOR, Lift
+from polmorfex.pipeline.token_rows import TokenRows
 
 SENTENCE_COLUMNS = (
     "id",
@@ -30,6 +32,12 @@ LIFT = Lift(lists={"tok": TOKEN_KEYS})
 COLUMNS = tuple(LIFT.columns_of(SENTENCE_COLUMNS))
 JSON_COLUMNS = tuple(LIFT.json_columns_of(SENTENCE_COLUMNS, SENTENCE_JSON))
 DESCRIBED = LIFT.describe(SENTENCE_COLUMNS)
+# Each token has a row: its keys, and whether a space follows it.
+TOKEN_ROWS = TokenRows(
+    tuple(f"tok{SEPARATOR}{key}" for key in TOKEN_KEYS),
+    positions=("ns",),
+    shared=("id", "dataset"),
+)
 # The tags whose elements are listed in a column of their own.
 LISTED = ("tok", "lex", "chunk")
 NS = "ns"

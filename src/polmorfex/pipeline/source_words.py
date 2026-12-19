@@ -1,12 +1,13 @@
 """Stage 00b: the Stage 00a tables, copied as tab-separated tables.
 
-Nothing is dropped or interpreted. Every record of every table of a
-source becomes one row, with the cells in the form that
-``read_raw_records`` gives them: structured values as compact JSON text,
-other values as escaped text, and a missing key as an empty cell. Only
-CCPL and the English Wiktionary are reshaped, by ``ccpl_table`` and
-``kaikki_table``. The words of the records are found
-in Stage 00c.
+Every record of every table of a source becomes one row, with the cells
+in the form that ``read_raw_records`` gives them: structured values as
+compact JSON text, other values as escaped text, and a missing key as
+an empty cell. Some sources are reshaped: ``lifted_tables`` drops
+columns and gives the keys of JSON values columns of their own,
+``ccpl_table`` spreads the tags of a CCPL sentence over columns, and
+``token_rows`` replaces the row of a CCPL or NKJP1M sentence by a row
+for each token. The words of the records are found in Stage 00c.
 """
 
 import shutil
@@ -35,6 +36,7 @@ from polmorfex.core.paths import (
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids, require_supported
 from polmorfex.pipeline import ccpl_table, lifted_tables
+from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.pipeline.word_extraction import (
     SAMPLE_MODULUS,
     RawSource,
@@ -42,7 +44,7 @@ from polmorfex.pipeline.word_extraction import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Iterator
 
 TSV_SUFFIX = ".tsv"
 
@@ -58,9 +60,10 @@ class Reshape:
     json_columns: Callable[[dict[str, Any]], list[str]]
     splitter: Callable[[], Callable[[dict[str, str]], dict[str, str]]]
     described: Callable[[dict[str, Any]], dict[str, Any]]
+    tokens: TokenRows | None = None
 
 
-def lifted(source: str) -> Reshape:
+def lifted(source: str, tokens: TokenRows | None = None) -> Reshape:
     """Return the reshape of a source in ``LIFTS``."""
     lift = lifted_tables.LIFTS[source]
     return Reshape(
@@ -70,17 +73,28 @@ def lifted(source: str) -> Reshape:
         ),
         lambda: lifted_tables.splitter(source),
         lambda table: lift.describe(table["columns"]),
+        tokens,
     )
 
 
+TOKEN_ROWS = {
+    "nkjp1m": TokenRows(
+        ("cposes", "lemmas", "nps", "poses", "tags", "tokens"),
+        shared=("dataset",),
+    ),
+}
 RESHAPED = {
     "ccpl": Reshape(
         lambda _: list(ccpl_table.COLUMNS),
         lambda _: list(ccpl_table.JSON_COLUMNS),
         lambda: ccpl_table.split_record,
         lambda _: ccpl_table.DESCRIBED,
+        ccpl_table.TOKEN_ROWS,
     ),
-    **{source: lifted(source) for source in lifted_tables.LIFTS},
+    **{
+        source: lifted(source, TOKEN_ROWS.get(source))
+        for source in lifted_tables.LIFTS
+    },
 }
 
 
@@ -124,6 +138,46 @@ def mergeable(raw: RawSource) -> bool:
     )
 
 
+def table_rows(
+    raw: RawSource,
+    table: str,
+    files: list[str],
+    reshaped: Reshape | None,
+) -> Iterator[tuple[str, dict[str, str]]]:
+    """Yield the rows of the ``table`` of ``files`` with a sample key.
+
+    The rows of one record have the same key. If the rows are tokens,
+    their ``sentence`` counts the records over all the ``files``.
+    """
+    source = raw.source
+    split = reshaped.splitter() if reshaped else None
+    tokens = reshaped.tokens if reshaped else None
+    columns = reshaped.columns(raw.files[files[0]][table]) if reshaped else []
+    number = 0
+    for file in files:
+        raw_table = raw.files[file][table]
+        for record in read_raw_records(
+            raw.root / raw_table["path"], file, table, raw_table
+        ):
+            number += 1
+            if split:
+                cells = split(record.cells)
+            elif len(record.cells) == len(raw_table["columns"]):
+                cells = record.cells
+            else:
+                msg = (
+                    f"Stage 00a row {record.number} of {source}/{table}"
+                    " has keys outside its columns"
+                )
+                raise ValueError(msg)
+            key = f"{file}\t{record.number}"
+            if tokens:
+                cells = {name: cells[name] for name in columns}
+            rows = tokens.explode(cells, number) if tokens else [cells]
+            for row in rows:
+                yield key, row
+
+
 def export_table(
     root: Path,
     raw: RawSource,
@@ -137,7 +191,9 @@ def export_table(
     first = raw.files[files[0]][table]
     reshaped = RESHAPED.get(source)
     columns = reshaped.columns(first) if reshaped else list(first["columns"])
-    split = reshaped.splitter() if reshaped else None
+    tokens = reshaped.tokens if reshaped else None
+    if tokens:
+        columns = tokens.columns_of(columns)
     merged = len(files) > 1
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
     path = root / (Path(source) / name.name if merged else name)
@@ -148,31 +204,15 @@ def export_table(
             columns,
             public_sources=0,
         )
-        writer.key_columns = 0
-        for file in files:
-            raw_table = raw.files[file][table]
-            records = read_raw_records(
-                raw.root / raw_table["path"], file, table, raw_table
+        # Rows of tokens are thinned by sentence, not one by one.
+        writer.key_columns = 1 if tokens else 0
+        for key, row in table_rows(raw, table, files, reshaped):
+            values = tuple(row[column] for column in columns)
+            writer.write_public(
+                values,
+                [*values, source] if public else None,
+                sampled=in_canary_sample(key, SAMPLE_MODULUS),
             )
-            for record in records:
-                if split:
-                    cells = split(record.cells)
-                elif len(record.cells) == len(columns):
-                    cells = record.cells
-                else:
-                    msg = (
-                        f"Stage 00a row {record.number} of {source}/{table}"
-                        " has keys outside its columns"
-                    )
-                    raise ValueError(msg)
-                values = tuple(cells[column] for column in columns)
-                writer.write_public(
-                    values,
-                    [*values, source] if public else None,
-                    sampled=in_canary_sample(
-                        f"{file}\t{record.number}", SAMPLE_MODULUS
-                    ),
-                )
     summary = writer.summary(root)
     summary["columns"] = columns
     summary["json_columns"] = (
@@ -182,6 +222,8 @@ def export_table(
     )
     if reshaped:
         summary.update(reshaped.described(first))
+        if tokens:
+            summary.update(tokens.describe())
     return summary
 
 

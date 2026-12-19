@@ -7,6 +7,7 @@ from collections import Counter
 from contextlib import ExitStack
 from dataclasses import dataclass
 from functools import partial
+from itertools import groupby
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.functions import split_tsv_line
@@ -19,11 +20,12 @@ from polmorfex.pipeline.lifted_tables import (
     lifted_columns,
     original_columns,
 )
+from polmorfex.pipeline.token_rows import RECORD, TokenRows
 from polmorfex.readers import READERS_BY_ID
 from polmorfex.readers.texts import wordpress_tokens
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterator, Sequence
+    from collections.abc import Callable, Iterable, Iterator, Sequence
     from pathlib import Path
 
 ESCAPE = re.compile(r'[\x00-\x1f"\\]')
@@ -101,7 +103,8 @@ class RawSource:
                 for tables in self.files.values()
                 if table in tables
                 for name in original_columns(
-                    tables[table]["columns"], lifted_columns(tables[table])
+                    record_columns(tables[table]),
+                    lifted_columns(tables[table]),
                 )
                 if name != "dataset"
             )
@@ -154,13 +157,41 @@ def read_raw_records(
                 yield Record(file, table, number, cells)
         else:
             header = split_tsv_line(next(handle))
-            names = original_columns(header, lifted_columns(summary))
-            joined = names != header
-            for number, line in enumerate(handle, start=1):
-                cells = dict(zip(header, split_tsv_line(line), strict=True))
-                if joined:
-                    cells = join_cells(cells, names, summary)
-                yield Record(file, table, number, cells)
+            shaped = record_columns(summary)
+            names = original_columns(shaped, lifted_columns(summary))
+            joined = names != shaped
+            for number, cells in table_rows(handle, header, summary):
+                yield Record(
+                    file,
+                    table,
+                    number,
+                    join_cells(cells, names, summary) if joined else cells,
+                )
+
+
+def record_columns(summary: dict[str, Any]) -> list[str]:
+    """Return the columns of the records of a Stage 00b table."""
+    tokens = TokenRows.from_summary(summary)
+    columns = list(summary["columns"])
+    return tokens.sentence_columns(columns) if tokens else columns
+
+
+def table_rows(
+    lines: Iterable[str], header: list[str], summary: dict[str, Any]
+) -> Iterator[tuple[int, dict[str, str]]]:
+    """Yield the number and cells of each record of a TSV table.
+
+    The rows of the tokens of one sentence are put back together.
+    """
+    rows = (
+        dict(zip(header, split_tsv_line(line), strict=True)) for line in lines
+    )
+    tokens = TokenRows.from_summary(summary)
+    if tokens is None:
+        yield from enumerate(rows, start=1)
+        return
+    for number, group in groupby(rows, key=lambda row: row[RECORD]):
+        yield int(number), tokens.regroup(group)
 
 
 class WordTable:
