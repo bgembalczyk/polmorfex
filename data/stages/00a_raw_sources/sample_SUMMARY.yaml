@@ -449,12 +449,12 @@ tables:
     - url
     - dataset
     - sources
-  ojikm_korpus/units.jsonl/sample_records.tsv:
-    path: ojikm_korpus/units.jsonl/sample_records.tsv
+  ojikm_korpus/units.jsonl/sample_records.jsonl:
+    path: ojikm_korpus/units.jsonl/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 59
-    sha256: 0b40f4b6071f300b224c0ffc87613c6b07e7ef0a7c9ce109096e0c85173ff578
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - accessed
     - context
