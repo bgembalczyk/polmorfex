@@ -464,12 +464,12 @@ tables:
     - unit
     - dataset
     - sources
-  ojikm_slownik/entries.jsonl/sample_records.tsv:
-    path: ojikm_slownik/entries.jsonl/sample_records.tsv
+  ojikm_slownik/entries.jsonl/sample_records.jsonl:
+    path: ojikm_slownik/entries.jsonl/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 65
-    sha256: 6f820d0815989f7adabcf205d92dfc98e9406f7cf653ddeac0eeba236ebd96d4
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - definition
     - examples
