@@ -66,7 +66,7 @@ def assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:
     )
     actual = list(normalize_words(reader.source_id, words))
     assert [entry for entry, _ in actual] == expected
-    assert all(int(row["source_row"]) > 0 for _, row in actual)
+    assert all(row["source_table"] for _, row in actual)
     return expected
 
 
@@ -89,8 +89,10 @@ def test_vulgarisms_are_marked(tmp_path: Path) -> None:
     ]
 
 
-def test_ccpl_counts_a_shared_document_once(tmp_path: Path) -> None:
-    """Both releases are read; macOS resource forks are not."""
+def test_ccpl_reads_both_releases_but_not_resource_forks(
+    tmp_path: Path,
+) -> None:
+    """A document of both releases counts twice; macOS forks never."""
     reader = get_reader("ccpl")
     xml = (
         "<chunkList><tok><orth>leci</orth>"
@@ -102,13 +104,12 @@ def test_ccpl_counts_a_shared_document_once(tmp_path: Path) -> None:
         with zipfile.ZipFile(path, "w") as archive:
             archive.writestr(f"{path.stem}/1.ann.xml", xml)
             archive.writestr(f"__MACOSX/{path.stem}/._1.ann.xml", "junk")
-    assert assert_staged(reader(paths), tmp_path) == [
-        Entry("leci", "lecie\u0107", "fin", token=True)
-    ]
+    leci = Entry("leci", "lecie\u0107", "fin", token=True)
+    assert assert_staged(reader(paths), tmp_path) == [leci, leci]
 
 
-def test_ccpl_empty_new_document_suppresses_old_copy(tmp_path: Path) -> None:
-    """Deduplicate empty documents from the newer release."""
+def test_ccpl_empty_document_gives_no_words(tmp_path: Path) -> None:
+    """A document without tokens adds nothing; the other one does."""
     reader = get_reader("ccpl")
     paths = (tmp_path / "new.zip", tmp_path / "old.zip")
     with zipfile.ZipFile(paths[0], "w") as archive:
@@ -118,7 +119,7 @@ def test_ccpl_empty_new_document_suppresses_old_copy(tmp_path: Path) -> None:
             "old/1.ann.xml",
             "<chunkList><tok><orth>kot</orth></tok></chunkList>",
         )
-    assert assert_staged(reader(paths), tmp_path) == []
+    assert assert_staged(reader(paths), tmp_path) == [Entry("kot", token=True)]
 
 
 def test_ccpl_keeps_the_words_of_a_broken_document(tmp_path: Path) -> None:

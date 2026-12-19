@@ -1,0 +1,84 @@
+"""The Stage 00b table of CCPL: one column for each tag of a sentence.
+
+A Stage 00a record of CCPL is a sentence, or a document without
+sentences, as a tree. Stage 00b spreads the tags directly under it over
+columns: ``tok`` (the tokens), ``ns`` (the tokens followed by no space),
+``lex`` and ``chunk``. A document that is not well-formed XML keeps its
+``parse_error`` and ``raw_xml``. The document, layer, path and tag of
+the record are not kept.
+"""
+
+import json
+from typing import Any
+
+COLUMNS = (
+    "id",
+    "tok",
+    "ns",
+    "lex",
+    "chunk",
+    "parse_error",
+    "raw_xml",
+    "dataset",
+)
+JSON_COLUMNS = ("tok", "ns", "lex", "chunk", "parse_error", "raw_xml")
+# The tags whose elements are listed in a column of their own.
+LISTED = ("tok", "lex", "chunk")
+NS = "ns"
+ERROR_KEYS = frozenset({"parse_error", "raw_xml"})
+RECORD_KEYS = frozenset({"tag", "attributes", "text", "tail", "children"})
+CHILD_KEYS = frozenset({"tag", "tail"})
+
+
+def json_text(value: object) -> str:
+    """Return ``value`` as compact JSON text."""
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def check(*, valid: bool, record: dict[str, Any]) -> None:
+    """Refuse a record whose content the columns would not keep."""
+    if not valid:
+        msg = f"CCPL record has content outside the columns: {record}"
+        raise ValueError(msg)
+
+
+def split_record(cells: dict[str, str]) -> dict[str, str]:
+    """Spread the record of one Stage 00a CCPL row over the columns.
+
+    ``ns`` lists, for each ``ns`` element, the number (from 0) of the
+    token it follows, or -1 if it comes first.
+    """
+    record = json.loads(cells["record"])
+    row = dict.fromkeys(COLUMNS, "")
+    row["id"] = cells["id"]
+    row["dataset"] = cells["dataset"]
+    if record.keys() >= ERROR_KEYS:
+        check(valid=record.keys() == ERROR_KEYS, record=record)
+        row["parse_error"] = json_text(record["parse_error"])
+        row["raw_xml"] = json_text(record["raw_xml"])
+        return row
+    check(
+        valid=record.keys() <= RECORD_KEYS
+        and set(record.get("attributes", {})) <= {"id"}
+        and not (record.get("text") or "").strip()
+        and not (record.get("tail") or "").strip(),
+        record=record,
+    )
+    found: dict[str, list[Any]] = {tag: [] for tag in LISTED}
+    follows: list[int] = []
+    for child in record.get("children", []):
+        tag = child["tag"]
+        if tag == NS:
+            check(
+                valid=child.keys() <= CHILD_KEYS
+                and not (child.get("tail") or "").strip(),
+                record=child,
+            )
+            follows.append(len(found["tok"]) - 1)
+        else:
+            check(valid=tag in found, record=child)
+            found[tag].append(child)
+    for tag, nodes in found.items():
+        row[tag] = json_text(nodes) if nodes else ""
+    row[NS] = json_text(follows) if follows else ""
+    return row

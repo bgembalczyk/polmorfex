@@ -3,8 +3,10 @@
 import json
 from typing import TYPE_CHECKING, Any
 
+import pytest
 import yaml
 
+from polmorfex.pipeline.ccpl_table import COLUMNS, split_record
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
     export_source_words,
@@ -233,3 +235,69 @@ def test_files_with_different_columns_keep_their_own_tables(
     )
     assert (directory / "8tags" / "a.jsonl" / "records.tsv").is_file()
     assert (directory / "8tags" / "b.jsonl" / "records.tsv").is_file()
+
+
+def test_ccpl_sentence_is_spread_over_columns_by_tag() -> None:
+    """Each tag under the sentence gets a column; ``ns`` gets places."""
+    token = {"tag": "tok", "children": [{"tag": "orth", "text": "a"}]}
+    record = {
+        "tag": "sentence",
+        "attributes": {"id": "sent1"},
+        "text": "\n ",
+        "tail": "\n",
+        "children": [
+            token,
+            {"tag": "ns", "tail": "\n"},
+            token,
+            {"tag": "ns"},
+            token,
+        ],
+    }
+    row = split_record(
+        {
+            "member": "a/1.ann.xml",
+            "layer": "ccl",
+            "node_path": "0/0/0",
+            "tag": "sentence",
+            "id": "sent1",
+            "record": json.dumps(record),
+            "dataset": "ccpl",
+        }
+    )
+    assert list(row) == list(COLUMNS)
+    assert row["id"] == "sent1"
+    assert json.loads(row["tok"]) == [token, token, token]
+    assert json.loads(row["ns"]) == [0, 1]
+    assert (row["lex"], row["chunk"], row["parse_error"]) == ("", "", "")
+
+
+def test_ccpl_broken_document_keeps_its_error_and_text() -> None:
+    """A document that is not XML has no tags, only its error."""
+    record = {"parse_error": "mismatched tag", "raw_xml": "<tok>"}
+    row = split_record(
+        {
+            "member": "a/1.ann.xml",
+            "layer": "ccl",
+            "node_path": "",
+            "tag": "",
+            "id": "",
+            "record": json.dumps(record),
+            "dataset": "ccpl",
+        }
+    )
+    assert json.loads(row["parse_error"]) == "mismatched tag"
+    assert json.loads(row["raw_xml"]) == "<tok>"
+    assert row["tok"] == ""
+
+
+def test_ccpl_content_outside_the_columns_is_refused() -> None:
+    """A tag without a column is an error, not a lost element."""
+    record = {"tag": "sentence", "children": [{"tag": "unknown"}]}
+    with pytest.raises(ValueError, match="outside the columns"):
+        split_record(
+            {
+                "id": "",
+                "record": json.dumps(record),
+                "dataset": "ccpl",
+            }
+        )

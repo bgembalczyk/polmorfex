@@ -3,6 +3,7 @@
 import html
 import json
 import re
+from collections import Counter
 from contextlib import ExitStack
 from dataclasses import dataclass
 from functools import partial
@@ -34,6 +35,7 @@ BASE_COLUMNS = (
 )
 SAMPLE_MODULUS = 300
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
+NS_ELEMENT = '{"tag":"ns"}'
 
 
 def escape(value: str) -> str:
@@ -332,53 +334,69 @@ def ccpl_nodes(
             yield from ccpl_nodes(record, child_node)
 
 
-def ccpl_tokens(rows: list[Record], out: WordTable) -> bool:
-    """Write the tokens of a CCPL document; return True if any."""
-    emitted = False
-    for record in rows:
-        index = 0
-        preceding_ns = ""
-        for _, child in ccpl_nodes(record, json.loads(record.cells["record"])):
-            if tag_name(child) == "ns":
-                preceding_ns = json_text(child)
+def ccpl_sentence(record: Record) -> Iterator[tuple[str, dict[str, Any]]]:
+    """Yield the tokens of a CCPL row with the ``ns`` before each."""
+    cells = record.cells
+    follows = Counter(json.loads(cells["ns"]) if cells["ns"] else ())
+    for number, token in enumerate(json.loads(cells["tok"] or "[]")):
+        yield (NS_ELEMENT if follows[number - 1] else ""), token
+    for chunk in json.loads(cells["chunk"] or "[]"):
+        preceding = ""
+        for _, node in ccpl_nodes(record, chunk):
+            if tag_name(node) == "ns":
+                preceding = NS_ELEMENT
                 continue
-            index += 1
-            orth = children(child, "orth")
-            word = text(orth[0]) if orth else ""
-            out.write(
-                word,
-                record,
-                "tok.orth",
-                (
-                    record.cells["member"],
-                    record.cells.get("id", ""),
-                    str(index),
-                    preceding_ns,
-                    json_text(children(child, "lex")),
-                    json_text(child),
-                    "",
-                ),
-            )
-            preceding_ns = ""
-            emitted = True
-    return emitted
+            yield preceding, node
+            preceding = ""
 
 
-def ccpl_empty(record: Record, out: WordTable, parse_error: str = "") -> None:
-    """Write a placeholder row for a CCPL document without tokens."""
-    out.write(
-        "",
-        record,
-        "document",
-        (record.cells["member"], "", "", "", "", "", parse_error),
-    )
+def ccpl_tokens(record: Record, out: WordTable) -> None:
+    """Write the tokens of a CCPL row."""
+    for index, (preceding_ns, child) in enumerate(
+        ccpl_sentence(record), start=1
+    ):
+        orth = children(child, "orth")
+        out.write(
+            text(orth[0]) if orth else "",
+            record,
+            "tok.orth",
+            (
+                record.cells["id"],
+                str(index),
+                preceding_ns,
+                json_text(children(child, "lex")),
+                json_text(child),
+                "",
+            ),
+        )
+
+
+def ccpl_broken(record: Record, out: WordTable) -> None:
+    """Write the words found by pattern in a CCPL document."""
+    error = json.loads(record.cells["parse_error"])
+    raw_xml = json.loads(record.cells["raw_xml"])
+    for index, orth in enumerate(
+        re.findall(r"<orth>([^<]*)</orth>", raw_xml), start=1
+    ):
+        out.write(
+            html.unescape(orth),
+            record,
+            "raw_xml.orth",
+            (
+                "",
+                str(index),
+                "",
+                "[]",
+                escape(f"<orth>{orth}</orth>"),
+                error,
+            ),
+        )
 
 
 def ccpl(source: RawSource, out: WordTable) -> None:
     """Export the words of the CCPL documents."""
     out.start(
         (
-            "member",
             "sentence_id",
             "token_index",
             "preceding_ns",
@@ -387,36 +405,11 @@ def ccpl(source: RawSource, out: WordTable) -> None:
             "parse_error",
         )
     )
-    documents = groupby(
-        source.records("records"),
-        key=lambda row: (row.file, row.cells["member"]),
-    )
-    for _, group in documents:
-        rows = list(group)
-        first = rows[0]
-        if not first.cells["node_path"]:
-            broken = json.loads(first.cells["record"])
-            error = broken["parse_error"]
-            words = re.findall(r"<orth>([^<]*)</orth>", broken["raw_xml"])
-            if not words:
-                ccpl_empty(first, out, error)
-            for index, orth in enumerate(words, start=1):
-                out.write(
-                    html.unescape(orth),
-                    first,
-                    "raw_xml.orth",
-                    (
-                        first.cells["member"],
-                        "",
-                        str(index),
-                        "",
-                        "[]",
-                        escape(f"<orth>{orth}</orth>"),
-                        error,
-                    ),
-                )
-        elif not ccpl_tokens(rows, out):
-            ccpl_empty(first, out)
+    for record in source.records("records"):
+        if record.cells["parse_error"]:
+            ccpl_broken(record, out)
+        else:
+            ccpl_tokens(record, out)
 
 
 def kaikki(source: RawSource, out: WordTable) -> None:

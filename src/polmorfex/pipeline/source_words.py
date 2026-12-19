@@ -3,8 +3,9 @@
 Nothing is dropped or interpreted. Every record of every table of a
 source becomes one row, with the cells in the form that
 ``read_raw_records`` gives them: structured values as compact JSON text,
-other values as escaped text, and a missing key as an empty cell. The
-words of the records are found in Stage 00c.
+other values as escaped text, and a missing key as an empty cell. Only
+CCPL is reshaped, by ``ccpl_table``. The words of the records are found
+in Stage 00c.
 """
 
 import shutil
@@ -32,6 +33,7 @@ from polmorfex.core.paths import (
 )
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids, require_supported
+from polmorfex.pipeline import ccpl_table
 from polmorfex.pipeline.word_extraction import (
     SAMPLE_MODULUS,
     RawSource,
@@ -39,6 +41,8 @@ from polmorfex.pipeline.word_extraction import (
 )
 
 TSV_SUFFIX = ".tsv"
+# The sources whose table has other columns than the Stage 00a one.
+RESHAPED = {"ccpl": (ccpl_table.COLUMNS, ccpl_table.JSON_COLUMNS)}
 
 
 @dataclass(frozen=True, slots=True)
@@ -92,7 +96,8 @@ def export_table(
     """Copy the ``table`` of ``files`` to one TSV and summarize it."""
     source = raw.source
     first = raw.files[files[0]][table]
-    columns = list(first["columns"])
+    reshaped = RESHAPED.get(source)
+    columns = list(reshaped[0] if reshaped else first["columns"])
     merged = len(files) > 1
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
     path = root / (Path(source) / name.name if merged else name)
@@ -110,13 +115,17 @@ def export_table(
                 raw.root / raw_table["path"], file, table, raw_table
             )
             for record in records:
-                if len(record.cells) != len(columns):
+                if reshaped:
+                    cells = ccpl_table.split_record(record.cells)
+                elif len(record.cells) == len(columns):
+                    cells = record.cells
+                else:
                     msg = (
                         f"Stage 00a row {record.number} of {source}/{table}"
                         " has keys outside its columns"
                     )
                     raise ValueError(msg)
-                values = tuple(record.cells[column] for column in columns)
+                values = tuple(cells[column] for column in columns)
                 writer.write_public(
                     values,
                     [*values, source] if public else None,
@@ -126,7 +135,9 @@ def export_table(
                 )
     summary = writer.summary(root)
     summary["columns"] = columns
-    summary["json_columns"] = list(first["json_columns"])
+    summary["json_columns"] = list(
+        reshaped[1] if reshaped else first["json_columns"]
+    )
     return summary
 
 

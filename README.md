@@ -99,6 +99,10 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   klucza pustą komórką. Nic nie jest pomijane ani interpretowane.
   `SUMMARY.yaml` ma ten sam układ co w 00a (`columns`, `json_columns`). Każde źródło można przeliczyć osobno, np.
   `uv run polmorfex stage00b --source nkjp1m`.
+  Wyjątek: tabela CCPL ma `record` rozbity na kolumny według tagów pod
+  zdaniem (`tok`, `ns`, `lex`, `chunk`, `parse_error`, `raw_xml`), a kolumny
+  `member`, `layer`, `node_path` i `tag` nie są zachowywane
+  ([`ccpl_table.py`](src/polmorfex/pipeline/ccpl_table.py)).
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
   (`normalize-sources`, alias `stage00c`): osobny `entries.parquet` dla
   każdego źródła, przed scalaniem i filtrowaniem słów. Zachowuje formę,

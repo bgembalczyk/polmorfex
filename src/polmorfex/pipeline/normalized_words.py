@@ -282,28 +282,14 @@ def korba(row: Row) -> Iterator[Entry]:
 
 
 def ccpl(rows: Iterable[Row]) -> Iterator[Normalized]:
-    """Normalize the annotated documents of CCPL."""
-    seen: set[str] = set()
-    for (_, member), group in groupby(
-        rows, key=lambda row: (row["source_file"], text(row, "member"))
-    ):
-        name = member.rsplit("/", 1)[-1]
-        if (
-            not name.endswith(".ann.xml")
-            or name.startswith("._")
-            or name in seen
-        ):
-            continue
-        seen.add(name)
-        for row in group:
-            if row["source_field"] == "document":
-                continue
-            entry = (
-                Entry(text(row, "word"), token=True)
-                if row["parse_error"]
-                else ccl_token(element(json.loads(row["token_record"])))
-            )
-            yield entry, row
+    """Normalize the tokens of the CCPL sentences."""
+    for row in rows:
+        entry = (
+            Entry(text(row, "word"), token=True)
+            if row["parse_error"]
+            else ccl_token(element(json.loads(row["token_record"])))
+        )
+        yield entry, row
 
 
 def plwn(rows: Iterable[Row]) -> Iterator[Normalized]:

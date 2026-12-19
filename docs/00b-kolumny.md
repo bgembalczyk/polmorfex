@@ -2,7 +2,7 @@
 
 Opis tabel w `data/stages/00b_source_words/` według stanu z 2026-12-19
 (15 źródeł, 16 tabel). Etap 00b nie interpretuje danych: każda tabela jest
-bezstratną kopią tabeli z etapu 00a, jeden wiersz na rekord, w tej samej
+kopią tabeli z etapu 00a (poza CCPL, zob. niżej), jeden wiersz na rekord, w tej samej
 kolejności. Wartości kolumn pochodzą z oryginalnych źródeł, a liczby i
 odsetki z pomiaru na danych (dla dużych tabel z próbki co n-tego wiersza,
 oznaczone „ok.”).
@@ -11,10 +11,10 @@ oznaczone „ok.”).
 
 - **Numer rekordu.** Tabela nie ma kolumny z numerem rekordu: wiersz
   *n* tabeli (bez nagłówka) to rekord *n* tabeli 00a, w tej samej
-  kolejności.
+  kolejności. Tabela CCPL ma tę samą liczbę wierszy w tej samej kolejności,
+  ale inne kolumny (zob. niżej).
 - **Jedna tabela z kilku plików.** Źródło, którego pliki mają te same
   kolumny (CCPL: dwa archiwa), ma jedną tabelę z wierszami plik po pliku.
-  Archiwum wskazuje kolumna `member` (pierwszy człon ścieżki).
 - **`dataset`** jest ostatnią kolumną każdej tabeli i zawsze zawiera
   identyfikator źródła (np. `sgjp`).
 - **Typ komórki.** W kolumnach oznaczonych w tabelach jako *tekst* komórka
@@ -175,19 +175,30 @@ JSON. Kolumny z listami są równoległe: element o numerze *i* opisuje
 
 ### ccpl (`ccpl/records.tsv`, 48 283 wiersze)
 
-Korpus Colloquial Polish (CCPL), w formacie CCL XML. Jeden wiersz to jedno
-zdanie z jednego dokumentu `*.ann.xml`. Tabela łączy dwa archiwa (24 293
-wiersze z `ccpl-3.05.zip` i 23 990 z `CCPL_rev_2.zip`).
+Korpus Colloquial Polish (CCPL), w formacie CCL XML. Jedyna tabela, którą
+00b przekształca: `record` z 00a jest rozbity na kolumny według tagów
+tuż pod zdaniem, a kolumny `member`, `layer`, `node_path` i `tag` z 00a
+nie są zachowane. Jeden wiersz to jedno zdanie (lub dokument bez zdań),
+najpierw wiersze z `CCPL_rev_2.zip` (23 990), potem z `ccpl-3.05.zip`
+(24 293). Bez kolumny `member` nie widać, z którego dokumentu i archiwum
+pochodzi wiersz. 5 987 dokumentów występuje w obu archiwach i każdy
+wiersz takiego dokumentu jest w tabeli dwa razy.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `member` | tekst | Dokument w archiwum, np. `CCPL_rev_2/00130666.ann.xml`; pierwszy człon ścieżki wskazuje archiwum (`CCPL_rev_2` lub `CCPL - uzupełnione tagi` dla `ccpl-3.05.zip`). |
-| `layer` | tekst | Zawsze `ccl`. |
-| `node_path` | tekst | Położenie elementu w drzewie dokumentu, np. `0/0/0`. Puste dla dokumentów, których nie dało się sparsować. |
-| `tag` | tekst | `sentence`; `chunkList` dla 2 dokumentów bez zdań; pusty dla 10 nieparsowalnych dokumentów. |
-| `id` | tekst | Identyfikator zdania, np. `sent1`. |
-| `record` | JSON, obiekt | Element XML jako obiekt z kluczami `tag`, `attributes`, `text`, `tail`, `children`. Zdanie zawiera tokeny `tok` z `orth` (forma), `lex` (lemat w `base`, tag w `ctag`), `ns` (brak spacji) i `ann` (nazwy własne, kanały `nam_*`, w `CCPL_rev_2` też `user`, `osoba`, `inne`, `www`, `miejsce`). Dla nieparsowalnych dokumentów obiekt ma `parse_error` i `raw_xml`. |
+| `id` | tekst | Identyfikator zdania, np. `sent1`; puste dla wierszy bez zdania. |
+| `tok` | JSON, lista obiektów | Tokeny zdania w kolejności. Każdy to element `tok` z kluczami `tag`, `text`, `tail`, `children`: `orth` (forma), `lex` (lemat w `base`, tag NKJP w `ctag`, `disamb="1"` przy wybranej interpretacji) i, w części tokenów, `ann` (kanały nazw własnych `nam_*`, w `CCPL_rev_2` też `user`, `osoba`, `inne`, `www`, `miejsce`). Puste, gdy zdanie nie ma tokenów bezpośrednio pod sobą. |
+| `ns` | JSON, lista liczb | Dla każdego znacznika `ns` („bez spacji”) numer tokenu (od 0), po którym stoi. Znacznik pomiędzy tokenami 4 i 5 daje liczbę 4, a przed pierwszym tokenem -1. Puste, gdy `ns` nie ma (ok. 5% wierszy). |
+| `lex` | JSON, lista obiektów | Element `lex` stojący bezpośrednio pod zdaniem, a nie pod tokenem (2 wiersze). |
+| `chunk` | JSON, lista obiektów | Elementy `chunk` stojące bezpośrednio pod zdaniem; tokeny są wewnątrz nich (2 wiersze). |
+| `parse_error` | JSON, tekst | Komunikat błędu, gdy dokumentu nie dało się sparsować (10 wierszy). W pozostałych puste. |
+| `raw_xml` | JSON, tekst | Surowy tekst XML takiego dokumentu. W pozostałych puste. |
 | `dataset` | tekst | `ccpl`. |
+
+Tekst i przerwy wokół elementów zdania (`text`, `tail`, w całym zbiorze
+tylko białe znaki) oraz atrybuty zdania poza `id` nie są zachowane;
+zapis odmawia, gdyby w nich było coś innego niż białe znaki, i gdyby
+pod zdaniem pojawił się tag bez kolumny.
 
 ### korba (`korba/records.tsv`, 1 859 411 wierszy)
 

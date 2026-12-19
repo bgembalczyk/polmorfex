@@ -627,19 +627,15 @@ class CcplReader(Reader):
 
     @override
     def read(self) -> Iterator[Entry]:
-        """Yield deduplicated CCL XML tokens from CCPL archives."""
-        seen: set[str] = set()
+        """Yield the CCL XML tokens of the CCPL archives."""
         for path in self.paths:
             with zipfile.ZipFile(path) as archive:
                 for member in archive.namelist():
                     document = member.rsplit("/", 1)[-1]
-                    if (
-                        not document.endswith(".ann.xml")
-                        or document.startswith("._")
-                        or document in seen
-                    ):
+                    if not document.endswith(
+                        ".ann.xml"
+                    ) or document.startswith("._"):
                         continue
-                    seen.add(document)
                     yield from ccl_document(archive.read(member))
 
 
