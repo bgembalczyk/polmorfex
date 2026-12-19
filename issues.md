@@ -126,6 +126,64 @@ Analiza (stan `HEAD` po `d0be8a4`):
   `enums.py` (`SourceFlag`, `Capability`); zatwierdzić osobno przez
   `git -C agents`.
 
+### REF-04 — podział `detect_compounds`
+
+- [ ] Podzielić `detect_compounds` w
+  `src/polmorfex/pipeline/compound_detection/functions.py` na mniejsze
+  fragmenty.
+
+Analiza (stan `HEAD` po `4ea9111`):
+
+- Funkcja ma około 100 linii i robi pięć rzeczy po kolei: przygotowuje
+  katalog wyjściowy, ładuje dane morfologiczne, buduje dwie konfiguracje
+  łańcuchów (`-o-` i pozostałe interfiksy), przegląda posortowane słowa,
+  a na końcu zapisuje trzy tabele i `SUMMARY.yaml` oraz składa wynik. Ma
+  ponad 20 zmiennych lokalnych; samo przeglądanie słów jest krótkie.
+- Najwięcej szumu dają dwa pomocnicze wyniki krotkowe:
+  `load_morphology_data` zwraca 9-elementową krotkę, z której
+  `detect_compounds` wyrzuca `_pref_splits` i `_known`, a
+  `prepare_compound_detection` zwraca 4 ścieżki. Warto je zastąpić
+  klasami danych w `compound_detection/dataclasses.py` (np.
+  `MorphologyData` i ścieżki wyjściowe), tak jak w etapach 01, 02 i 04
+  (commity `1cc89e9`, `706c95a`, `99ad805`).
+- Proponowany podział, bez zmiany kolejności operacji:
+  1. `scan_words(ordered, masks, index, configs, suf_splits)` — pętla po
+     słowach, zwraca listy wierszy `-o-` i pozostałych;
+  2. `write_compound_tables(...)` — trzy wywołania `write_tsv_summary`
+     (`words`, `compounds_o`, `compounds_other`) ze wspólnym
+     `TsvSampling(public_sources, opts.sample_modulus)` budowanym raz;
+  3. `compound_summary(...)` — słownik do `SUMMARY.yaml`;
+  4. `compound_detection_result(...)` — składanie
+     `CompoundDetectionResult`.
+  `detect_compounds` zostaje samą sekwencją tych kroków pod
+  `@atomic_stage`.
+- Drobne powtórzenie do rozważenia: `process_word_for_compounds` dwa razy
+  wywołuje `find_filtered_chain` i dwa razy składa wiersz; można to zwinąć
+  w jedną pomocniczą funkcję. Nie zmieniać przy tym `find_filtered_chain` ani
+  `format_compound_row`.
+- Nie zmieniać kolejności zapisu ani zawartości tabel: `words.tsv` jest
+  zapisywany przed `compounds_o` i `compounds_other`, a katalog
+  `deferred/` powstaje przy zapisie `compounds_other`. Stare pliki
+  `compounds.tsv` i `compounds_other.tsv` (poza `deferred/`) są kasowane w
+  `prepare_compound_detection` i tak ma zostać.
+- Nowe funkcje dopisać do `__init__.py` pakietu (konwencja: publiczne
+  funkcje są re-eksportowane i trafiają do `__all__`), nowe klasy danych do
+  `compound_detection/dataclasses.py`.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_compound_detection.py` obejmuje obie ścieżki).
+  Etap 03c trwa poniżej sekundy, więc warto porównać wynik z istniejącym:
+  uruchomić `detect_compounds` z `CompoundDetectionOptions(
+  derivations_seg_dir=Path("data/stages/03b_segmentations"),
+  word_relations_dir=Path("data/stages/02_word_relations"),
+  output_dir=<nowy katalog poza repozytorium>)` i porównać pliki z
+  `data/stages/03c_words/` przez `cmp`. Wszystkie tabele i próbki mają być
+  identyczne; może się różnić tylko `SUMMARY.yaml` (ścieżki i wpis
+  `pipeline_sources` dopisywany przez runner) oraz brakować
+  `RUN_MANIFEST.yaml`.
+- Wiki: dopisać nowy podział do opisu `compound_detection/` w
+  `agents/wiki/architektura.md` i zatwierdzić osobno przez
+  `git -C agents`.
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
