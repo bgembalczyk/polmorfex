@@ -33,9 +33,12 @@ from polmorfex.pipeline.derivational_segmentation.constants import (
 )
 from polmorfex.pipeline.derivational_segmentation.dataclasses import (
     CutSets,
+    DeferredSummaries,
     DerivationalSegmentationOptions,
     DerivationalSegmentationResult,
     Pair,
+    SegmentationContext,
+    SegmentationCounts,
     SortContext,
     SortedOutputs,
 )
@@ -43,8 +46,11 @@ from polmorfex.pipeline.derivational_segmentation.functions import (
     affixed_pairs,
     classify_direct_word,
     collect_cuts,
+    open_segmentation_tables,
     record_cuts,
     segment_derivations,
+    segmentation_result,
+    segmentation_summary,
     sort_words,
 )
 
@@ -55,15 +61,21 @@ __all__ = [
     "MORPH_LISTS",
     "TABLE_FILENAMES",
     "CutSets",
+    "DeferredSummaries",
     "DerivationalSegmentationOptions",
     "DerivationalSegmentationResult",
     "Pair",
+    "SegmentationContext",
+    "SegmentationCounts",
     "SortContext",
     "SortedOutputs",
     "affixed_pairs",
     "classify_direct_word",
     "collect_cuts",
+    "open_segmentation_tables",
     "record_cuts",
     "segment_derivations",
+    "segmentation_result",
+    "segmentation_summary",
     "sort_words",
 ]

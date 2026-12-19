@@ -52,9 +52,12 @@ from polmorfex.pipeline.derivational_segmentation.constants import (
 )
 from polmorfex.pipeline.derivational_segmentation.dataclasses import (
     CutSets,
+    DeferredSummaries,
     DerivationalSegmentationOptions,
     DerivationalSegmentationResult,
     Pair,
+    SegmentationContext,
+    SegmentationCounts,
     SortContext,
     SortedOutputs,
 )
@@ -158,13 +161,8 @@ def write_deferred_tables(
     public_sources: int,
     sample_modulus: int,
     sorted_out: SortedOutputs,
-    cut_sets: CutSets,
-) -> tuple[
-    dict[str, object],
-    dict[str, object],
-    dict[str, object],
-    dict[str, object],
-]:
+    wfn_bases: list[str],
+) -> DeferredSummaries:
     """Write deferred output tables and return their summaries."""
     several_summary = write_tsv_summary(
         out,
@@ -180,7 +178,6 @@ def write_deferred_tables(
         sorted_out.ambiguous,
         TsvSampling(public_sources, sample_modulus),
     )
-    wfn_bases = sorted(cut_sets.wfn_bases - cut_sets.all_words)
     wfn_bases_summary = write_tsv_summary(
         out,
         out / "deferred" / "wfn_only_bases.tsv",
@@ -198,11 +195,11 @@ def write_deferred_tables(
         sorted_out.uncut,
         TsvSampling(public_sources, sample_modulus),
     )
-    return (
-        several_summary,
-        ambiguous_summary,
-        wfn_bases_summary,
-        uncut_summary,
+    return DeferredSummaries(
+        several=several_summary,
+        ambiguous=ambiguous_summary,
+        wfn_bases=wfn_bases_summary,
+        uncut=uncut_summary,
     )
 
 
@@ -237,6 +234,31 @@ def write_interfix_table(
         INTERFIXES,
         TsvSampling(public_sources, sample_modulus, constants=True),
     )
+
+
+def open_segmentation_tables(
+    stack: ExitStack, out: Path, public_sources: int
+) -> tuple[dict[str, SampledTsvWriter], SampledTsvWriter]:
+    """Open the active table writers and the alternations writer."""
+    tables = {
+        affix_type: SampledTsvWriter(
+            stack,
+            (out / filename, sample_path_of(out / filename)),
+            COLUMNS,
+            public_sources=public_sources,
+        )
+        for affix_type, filename in TABLE_FILENAMES.items()
+    }
+    alternations = SampledTsvWriter(
+        stack,
+        (
+            out / "linguistic" / "alternations.tsv",
+            out / "linguistic" / "sample_alternations.tsv",
+        ),
+        DEFERRED_COLUMNS,
+        public_sources=public_sources,
+    )
+    return tables, alternations
 
 
 def sort_words(
@@ -367,6 +389,73 @@ def collect_cuts(
     return cut_sets, segmented, linguistic
 
 
+def segmentation_summary(ctx: SegmentationContext) -> dict[str, object]:
+    """Build the ``SUMMARY.yaml`` mapping for the stage."""
+    counts = ctx.counts
+    tables = ctx.tables
+    return {
+        "stage": DERIVATIONAL_SEG_DIRNAME,
+        "description": (
+            "One row per word of the derivational and ambiguous Stage 02 "
+            "pairs, prioritizing direct word affixes over reverse base-end "
+            "cuts. Words with a single prefix, a single suffix, or one "
+            "non-overlapping prefix+suffix pair go to active tables; words "
+            "with multiple direct suffix cuts go to deferred/; alternations "
+            "and ambiguous cuts (multiple base-end or prefix cuts) live "
+            "under linguistic/."
+        ),
+        "words": {
+            affix_type: table.rows for affix_type, table in tables.items()
+        },
+        "pairs_used": dict(counts.segmented),
+        "linguistic": {
+            "alternations": dict(counts.linguistic),
+            "ambiguous_cuts": dict(counts.ambiguous_cuts),
+        },
+        "words_with_several_cuts": counts.words_with_several_cuts,
+        "words_with_no_cut": counts.words_with_no_cut,
+        "wfn_only_bases": len(ctx.wfn_bases),
+        "tables": {
+            "prefix_segmentations": tables["prefix"].summary(ctx.out),
+            "suffix_segmentations": tables["suffix"].summary(ctx.out),
+            "prefix_suffix_segmentations": tables["prefix_suffix"].summary(
+                ctx.out
+            ),
+            "alternations": ctx.alternations.summary(ctx.out),
+            "ambiguous_cuts": ctx.deferred.ambiguous,
+            "several_cuts": ctx.deferred.several,
+            "no_cut": ctx.deferred.uncut,
+            "wfn_only_bases": ctx.deferred.wfn_bases,
+            **ctx.morph_summaries,
+            "interfixes": ctx.interfixes_summary,
+        },
+    }
+
+
+def segmentation_result(
+    ctx: SegmentationContext, elapsed_seconds: float
+) -> DerivationalSegmentationResult:
+    """Build the stage result from the shared run context."""
+    counts = ctx.counts
+    tables = ctx.tables
+    return DerivationalSegmentationResult(
+        prefixes_path=tables["prefix"].path,
+        suffixes_path=tables["suffix"].path,
+        prefix_suffix_path=tables["prefix_suffix"].path,
+        summary_path=ctx.summary_path,
+        prefix_words=tables["prefix"].rows,
+        suffix_words=tables["suffix"].rows,
+        prefix_suffix_words=tables["prefix_suffix"].rows,
+        segmented=dict(counts.segmented),
+        linguistic=dict(counts.linguistic),
+        ambiguous_cuts=dict(counts.ambiguous_cuts),
+        words_with_several_cuts=counts.words_with_several_cuts,
+        words_with_no_cut=counts.words_with_no_cut,
+        morphs={name: len(freqs) for name, freqs in ctx.morph_counts.items()},
+        elapsed_seconds=elapsed_seconds,
+    )
+
+
 @atomic_stage(DerivationalSegmentationOptions)
 def segment_derivations(
     options: DerivationalSegmentationOptions | None = None,
@@ -381,23 +470,8 @@ def segment_derivations(
     public_sources = public_source_mask(opts.sources_dir)
 
     with ExitStack() as stack:
-        tables = {
-            affix_type: SampledTsvWriter(
-                stack,
-                (out / filename, sample_path_of(out / filename)),
-                COLUMNS,
-                public_sources=public_sources,
-            )
-            for affix_type, filename in TABLE_FILENAMES.items()
-        }
-        alternations = SampledTsvWriter(
-            stack,
-            (
-                out / "linguistic" / "alternations.tsv",
-                out / "linguistic" / "sample_alternations.tsv",
-            ),
-            DEFERRED_COLUMNS,
-            public_sources=public_sources,
+        tables, alternations = open_segmentation_tables(
+            stack, out, public_sources
         )
         cut_sets, segmented, linguistic = collect_cuts(opts, alternations)
         morph_counts: dict[str, Counter[str]] = {
@@ -411,15 +485,10 @@ def segment_derivations(
         )
 
     # Write deferred and uncut tables
-    (
-        several_summary,
-        ambiguous_summary,
-        wfn_bases_summary,
-        uncut_summary,
-    ) = write_deferred_tables(
-        out, public_sources, opts.sample_modulus, sorted_out, cut_sets
-    )
     wfn_bases = sorted(cut_sets.wfn_bases - cut_sets.all_words)
+    deferred = write_deferred_tables(
+        out, public_sources, opts.sample_modulus, sorted_out, wfn_bases
+    )
 
     # Write morph count tables
     morph_summaries = write_morph_tables(
@@ -431,59 +500,24 @@ def segment_derivations(
         out, public_sources, opts.sample_modulus
     )
 
-    summary = {
-        "stage": DERIVATIONAL_SEG_DIRNAME,
-        "description": (
-            "One row per word of the derivational and ambiguous Stage 02 "
-            "pairs, prioritizing direct word affixes over reverse base-end "
-            "cuts. Words with a single prefix, a single suffix, or one "
-            "non-overlapping prefix+suffix pair go to active tables; words "
-            "with multiple direct suffix cuts go to deferred/; alternations "
-            "and ambiguous cuts (multiple base-end or prefix cuts) live "
-            "under linguistic/."
-        ),
-        "words": {
-            affix_type: table.rows for affix_type, table in tables.items()
-        },
-        "pairs_used": dict(segmented),
-        "linguistic": {
-            "alternations": dict(sorted(linguistic.items())),
-            "ambiguous_cuts": dict(
-                sorted(sorted_out.ambiguous_reasons.items())
-            ),
-        },
-        "words_with_several_cuts": len(sorted_out.several),
-        "words_with_no_cut": len(sorted_out.uncut),
-        "wfn_only_bases": len(wfn_bases),
-        "tables": {
-            "prefix_segmentations": tables["prefix"].summary(out),
-            "suffix_segmentations": tables["suffix"].summary(out),
-            "prefix_suffix_segmentations": tables["prefix_suffix"].summary(
-                out
-            ),
-            "alternations": alternations.summary(out),
-            "ambiguous_cuts": ambiguous_summary,
-            "several_cuts": several_summary,
-            "no_cut": uncut_summary,
-            "wfn_only_bases": wfn_bases_summary,
-            **morph_summaries,
-            "interfixes": interfixes_summary,
-        },
-    }
-    write_summary_yaml(summary_path, summary)
-    return DerivationalSegmentationResult(
-        prefixes_path=tables["prefix"].path,
-        suffixes_path=tables["suffix"].path,
-        prefix_suffix_path=tables["prefix_suffix"].path,
-        summary_path=summary_path,
-        prefix_words=tables["prefix"].rows,
-        suffix_words=tables["suffix"].rows,
-        prefix_suffix_words=tables["prefix_suffix"].rows,
+    counts = SegmentationCounts(
         segmented=dict(segmented),
         linguistic=dict(sorted(linguistic.items())),
         ambiguous_cuts=dict(sorted(sorted_out.ambiguous_reasons.items())),
         words_with_several_cuts=len(sorted_out.several),
         words_with_no_cut=len(sorted_out.uncut),
-        morphs={name: len(counts) for name, counts in morph_counts.items()},
-        elapsed_seconds=round(time.perf_counter() - t0, 2),
     )
+    ctx = SegmentationContext(
+        out=out,
+        summary_path=summary_path,
+        tables=tables,
+        alternations=alternations,
+        wfn_bases=wfn_bases,
+        deferred=deferred,
+        morph_counts=morph_counts,
+        morph_summaries=morph_summaries,
+        interfixes_summary=interfixes_summary,
+        counts=counts,
+    )
+    write_summary_yaml(summary_path, segmentation_summary(ctx))
+    return segmentation_result(ctx, round(time.perf_counter() - t0, 2))
