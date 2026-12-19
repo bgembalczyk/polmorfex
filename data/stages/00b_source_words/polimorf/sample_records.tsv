@@ -1,870 +1,841 @@
-source_row	form	lemma	tag	name_category	qualifier	dataset	sources
-1013	Abeby	Abeba	subst:pl:nom.acc.voc:f	człon_nazwy_geograficznej		polimorf	polimorf
-11950	addendowi	addend	subst:sg:dat:m3	nazwa_pospolita	rzad.|term.	polimorf	polimorf
-20907	afektywnościami	afektywność	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
-28631	agrokultur	agrokultura	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
-30717	akacjowości	akacjowość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
-30791	akająca	akać	pact:sg:nom.voc:f:imperf:aff		term.	polimorf	polimorf
-45295	aleksyno	aleksyna	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
-55894	aluminiował	aluminiować	praet:sg:m1.m2.m3:imperf			polimorf	polimorf
-69050	analeptyków	analeptyk	subst:pl:gen:m3	nazwa_pospolita		polimorf	polimorf
-83083	ankarczyki	ankarczyk	depr:pl:nom.acc.voc:m2	nazwa_pospolita		polimorf	polimorf
-94947	antygromowości	antygromowość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
-95836	antyizraelskich	antyizraelski	adj:pl:acc:m1:pos			polimorf	polimorf
-98044	antymafijny	antymafijny	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
-114219	Arabki	Arabka	subst:pl:nom.acc.voc:f	nazwa_pospolita	etn.	polimorf	polimorf
-122417	areometryczne	areometryczny	adj:sg:nom.voc:n:pos			polimorf	polimorf
-129987	niearylującym	arylować	pact:sg:inst.loc:m1.m2.m3.n:imperf:neg			polimorf	polimorf
-134979	Astanom	Astana	subst:pl:dat:f	nazwa_geograficzna	zwykle_lp	polimorf	polimorf
-145020	Augustówko	Augustówka	subst:sg:voc:f	nazwa_geograficzna		polimorf	polimorf
-150363	automatyczności	automatyczność	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
-155802	awuesowcach	awuesowiec	subst:pl:loc:m1	nazwa_pospolita		polimorf	polimorf
-157636	azulanowego	azulanowy	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
-168793	bainitami	bainit	subst:pl:inst:m3	nazwa_pospolita		polimorf	polimorf
-179238	balneoterapeutyczna	balneoterapeutyczny	adj:sg:nom.voc:f:pos			polimorf	polimorf
-181965	niebałamuconym	bałamucić	ppas:pl:dat:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
-191268	bańczasty	bańczasty	adj:sg:acc:m3:pos			polimorf	polimorf
-194871	barchaniasta	barchaniasty	adj:sg:nom.voc:f:pos			polimorf	polimorf
-211939	bawełniance	bawełnianka	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
-212507	bawionych	bawić	ppas:pl:gen.loc:m1.m2.m3.f.n:imperf:aff			polimorf	polimorf
-220557	Bednaruków	Bednaruk	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
-239487	Bezaku	Bezak	subst:sg:voc:m1	nazwisko		polimorf	polimorf
-243731	bezgrzeszności	bezgrzeszność	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
-252669	bezprzytułków	bezprzytułek	subst:pl:gen:m3	nazwa_pospolita		polimorf	polimorf
-256604	beztłuszczowymi	beztłuszczowy	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
-277528	bielików	bielik	subst:pl:gen:m2	nazwa_pospolita	zool.	polimorf	polimorf
-306186	blaszkodziobym	blaszkodziobe	subst:pl:dat:n:pt	nazwa_pospolita		polimorf	polimorf
-309620	bliskorębnym	bliskorębny	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
-312837	Blumy	Bluma	subst:pl:nom.acc.voc:f	nazwisko		polimorf	polimorf
-315704	błazeńskiej	błazeński	adj:sg:loc:f:pos			polimorf	polimorf
-348602	borneańską	borneański	adj:sg:acc:f:pos			polimorf	polimorf
-349298	Borońskich	Borońska	subst:pl:gen:f	nazwisko		polimorf	polimorf
-355955	Bosiów	Boś	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
-356008	bodło	bość	praet:sg:n:imperf		przest.	polimorf	polimorf
-368903	brechalibyście	brechać	cond:pl:m1:sec:imperf			polimorf	polimorf
-369426	bredzkie	bredzki	adj:sg:nom.voc:n:pos			polimorf	polimorf
-401100	buchało	buchać	praet:sg:n:ter:imperf			polimorf	polimorf
-416727	Bułak	Bułak	subst:sg:nom:m1	nazwisko		polimorf	polimorf
-418455	Bunarowie	Bunar	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
-421206	Buratyńskich	Buratyński	subst:pl:loc:m1	nazwisko		polimorf	polimorf
-432146	Buzkom	Buzek	subst:pl:dat:m1	nazwisko		polimorf	polimorf
-435234	Bylebyłowi	Bylebył	subst:sg:dat:m1	nazwisko		polimorf	polimorf
-436704	bystrzejszych	bystry	adj:pl:loc:m1.m2.m3.f.n:com			polimorf	polimorf
-438992	bzdręgoliliśmy	bzdręgolić	praet:pl:m1:pri:imperf			polimorf	polimorf
-440874	Bździele	Bździel	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
-457104	Cena	Cena	subst:sg:nom:f	nazwisko		polimorf	polimorf
-465352	niecewiącymi	cewić	pact:pl:inst:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
-469783	Chaładynom	Chaładyn	subst:pl:dat:m1	nazwisko		polimorf	polimorf
-475532	charkotliwym	charkotliwy	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
-480740	chełmżanko	chełmżanka	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
-503223	Chodynickich	Chodynicka	subst:pl:gen:f	nazwisko		polimorf	polimorf
-510860	chorowodu	chorowód	subst:sg:gen:m3	nazwa_pospolita	daw.	polimorf	polimorf
-517734	chronaksja	chronaksja	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
-518656	chronometryczności	chronometryczność	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
-523248	chrystozofio	chrystozofia	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
-532388	chwiałbyś	chwiać	cond:sg:m1.m2.m3:sec:imperf			polimorf	polimorf
-547120	Ciejką	Ciejka	subst:sg:inst:m1	nazwisko		polimorf	polimorf
-557475	cierniogłowach	cierniogłów	subst:pl:loc:m2	nazwa_pospolita	zool.	polimorf	polimorf
-577594	cozimowej	cozimowy	adj:sg:dat:f:pos			polimorf	polimorf
-580800	cudzoziemczy	cudzoziemczy	adj:sg:acc:m3:pos		daw.	polimorf	polimorf
-606215	czardaszów	czardasz	subst:pl:gen:m2	nazwa_pospolita	chor.|muz.	polimorf	polimorf
-606633	Czarneckich	Czarnecki	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
-617949	Czempkach	Czempka	subst:pl:loc:m1	nazwisko		polimorf	polimorf
-628080	czeźliby	czeznąć	cond:pl:m1:ter:imperf			polimorf	polimorf
-629608	czknięciu	czknięcie	subst:sg:dat:n:ncol	nazwa_pospolita		polimorf	polimorf
-630994	czmerającym	czmerać	pact:sg:inst.loc:m1.m2.m3.n:imperf:aff		daw.	polimorf	polimorf
-638341	czteroskrzelnymi	czteroskrzelny	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
-639559	Czubaczem	Czubacz	subst:sg:inst:m3	nazwa_geograficzna		polimorf	polimorf
-645332	czworzone	czworzyć	ppas:sg:nom.acc.voc:n:imperf:aff		rzad.	polimorf	polimorf
-661617	damenizacjom	damenizacja	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
-666266	Darmetkom	Darmetko	subst:pl:dat:m1	nazwisko		polimorf	polimorf
-675194	niedebrandowaną	debrandować	ppas:sg:acc.inst:f:imperf:neg		handl.	polimorf	polimorf
-685998	dekalinę	dekalina	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
-707961	niedepersonifikującym	depersonifikować	pact:pl:dat:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
-712847	Derebecki	Derebecki	subst:sg:nom:m1	nazwisko		polimorf	polimorf
-725076	dewiaci	dewiat	subst:pl:nom.voc:m1	nazwa_pospolita		polimorf	polimorf
-726241	dezaprobacji	dezaprobacja	subst:sg:dat.loc:f	nazwa_pospolita	daw.	polimorf	polimorf
-736707	diaskopie	diaskopia	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
-741095	dirku	dirk	subst:sg:voc:m3	nazwa_pospolita		polimorf	polimorf
-763797	docuconej	docucić	ppas:sg:gen.dat.loc:f:perf:aff			polimorf	polimorf
-777647	dojrzalsze	dojrzały	adj:sg:acc:n:com			polimorf	polimorf
-784267	doktorami	doktor	subst:pl:inst:m1	nazwa_pospolita	rzad.	polimorf	polimorf
-784642	doktorowość	doktorowość	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
-792415	dolorystycznemu	dolorystyczny	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
-792420	dolorystycznych	dolorystyczny	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
-795383	dołuskiwaniu	dołuskiwać	ger:sg:dat.loc:n:imperf:aff		rzad.	polimorf	polimorf
-814073	dopełnienia	dopełnienie	subst:pl:nom.acc.voc:n:ncol	nazwa_pospolita		polimorf	polimorf
-828517	dorozumiewałeś	dorozumiewać	praet:sg:m1.m2.m3:sec:imperf			polimorf	polimorf
-828612	Dorożowi	Doroż	subst:sg:dat:m1	nazwisko		polimorf	polimorf
-848550	dośrodkowałbym	dośrodkować	cond:sg:m1.m2.m3:pri:perf			polimorf	polimorf
-855429	niedotrzymanym	dotrzymać	ppas:sg:inst.loc:m1.m2.m3.n:perf:neg			polimorf	polimorf
-856313	dotwórz	dotworzyć	impt:sg:sec:perf			polimorf	polimorf
-859041	dowędzeniem	dowędzić	ger:sg:inst:n:perf:aff			polimorf	polimorf
-860844	dowilżała	dowilżać	praet:sg:f:imperf			polimorf	polimorf
-866180	dożyjecie	dożyć	fin:pl:sec:perf			polimorf	polimorf
-870877	drapania	drapać	ger:sg:gen:n:imperf:aff			polimorf	polimorf
-877097	drezdeneckość	drezdeneckość	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
-884235	Drozdów	Drozda	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
-902348	dukającemu	dukać	pact:sg:dat:m1.m2.m3.n:imperf:aff			polimorf	polimorf
-906112	dunlopom	dunlop	subst:pl:dat:m2	nazwa_pospolita		polimorf	polimorf
-923856	dwupłytowej	dwupłytowy	adj:sg:gen:f:pos			polimorf	polimorf
-924581	dwuręcznego	dwuręczny	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
-925840	dwuspadowe	dwuspadowy	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
-983317	dźwirowałybyście	dźwirować	cond:pl:m2.m3.f.n:sec:imperf		daw.	polimorf	polimorf
-986699	echoencefalografii	echoencefalografia	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
-988052	edukacją	edukacja	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
-996505	ekliptycznej	ekliptyczny	adj:sg:loc:f:pos			polimorf	polimorf
-1018162	Elsnerowie	Elsner	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
-1019493	emaliernio	emaliernia	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
-1031654	epifizę	epifiza	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
-1035590	erfurckiej	erfurcki	adj:sg:gen:f:pos			polimorf	polimorf
-1043402	nieetapowany	etapować	ppas:sg:acc:m3:imperf:neg		przest.	polimorf	polimorf
-1046188	etylowali	etylować	praet:pl:m1:imperf			polimorf	polimorf
-1056325	fabulacji	fabulacja	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
-1061954	fakturalnego	fakturalny	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
-1065781	Falstafowi	Falstaf	subst:sg:dat:m1	nazwa_własna_osoby		polimorf	polimorf
-1084026	Felsztyński	Felsztyński	subst:sg:nom:m1	nazwisko		polimorf	polimorf
-1095313	niefiknięte	fiknąć	ppas:sg:nom.acc.voc:n:perf:neg			polimorf	polimorf
-1102804	finansjero	finansjera	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
-1120575	niefluorujący	fluorować	pact:pl:nom.voc:m1:imperf:neg			polimorf	polimorf
-1122776	Folejewskich	Folejewski	subst:pl:loc:m1	nazwisko		polimorf	polimorf
-1125314	Fonfar	Fonfara	subst:pl:gen:f	nazwisko		polimorf	polimorf
-1126666	Fordońska	Fordońska	subst:sg:nom:f	nazwisko		polimorf	polimorf
-1129756	niefornierowane	fornierować	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:neg		przest.	polimorf	polimorf
-1136815	fotomontażowo	fotomontażowy	adja			polimorf	polimorf
-1139689	frajeruje	frajerować	fin:sg:ter:imperf			polimorf	polimorf
-1144137	Fraszczaków	Fraszczak	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
-1148389	Fritza	Fritz	subst:sg:gen.acc:m1	nazwisko		polimorf	polimorf
-1162425	fusowate	fusowaty	adj:sg:acc:n:pos			polimorf	polimorf
-1180866	Gałkowie	Gałków	subst:sg:voc:m3	człon_nazwy_geograficznej		polimorf	polimorf
-1189441	Gardzinowi	Gardzin	subst:sg:dat:m3	nazwa_geograficzna		polimorf	polimorf
-1192826	garstko	garstka	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
-1200413	gazikom	gazik	subst:pl:dat:m3	nazwa_pospolita		polimorf	polimorf
-1223000	Giedlarową	Giedlarowa	subst:sg:acc:f	nazwa_geograficzna		polimorf	polimorf
-1227772	gigabajtowe	gigabajtowy	adj:sg:nom.voc:n:pos			polimorf	polimorf
-1240763	globalizował	globalizować	praet:sg:m1.m2.m3:imperf			polimorf	polimorf
-1267577	Goińskich	Goiński	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
-1279325	goprowcu	goprowiec	subst:sg:loc:m1	nazwa_pospolita		polimorf	polimorf
-1291356	gotowiuśkie	gotowiuśki	adj:sg:nom.voc:n:pos			polimorf	polimorf
-1297594	górzystość	górzystość	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
-1327351	gródeckość	gródeckość	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
-1337165	Gryglewicze	Gryglewicz	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
-1359125	gustowały	gustować	praet:pl:m2.m3.f.n:ter:imperf			polimorf	polimorf
-1361081	guzdrałów	guzdrała	subst:pl:gen.acc:m1	nazwa_pospolita		polimorf	polimorf
-1364580	gwaszowości	gwaszowość	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
-1365756	gwiaździarzami	gwiaździarz	subst:pl:inst:m1	nazwa_pospolita		polimorf	polimorf
-1367021	Gwizdowskim	Gwizdowski	subst:pl:dat:m1	nazwisko		polimorf	polimorf
-1369423	Habasińskiej	Habasińska	subst:sg:dat.loc:f	nazwisko		polimorf	polimorf
-1375865	hakerka	hakerka	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
-1388225	Haraszczuk	Haraszczuk	subst:sg:nom:m1	nazwisko		polimorf	polimorf
-1403361	heliotropicznościach	heliotropiczność	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
-1404466	helowym	helowy	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
-1410269	Herbutach	Herbut	subst:pl:loc:m1	nazwisko		polimorf	polimorf
-1412379	heroda	herod	subst:sg:gen.acc:m1	nazwa_pospolita		polimorf	polimorf
-1418368	hieroglificznym	hieroglificzny	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
-1426376	hippisowskiej	hippisowski	adj:sg:gen:f:pos			polimorf	polimorf
-1446834	Hrynaszkiewiczu	Hrynaszkiewicz	subst:sg:loc:m1	nazwisko		polimorf	polimorf
-1447243	hubę	huba	subst:sg:acc:f	nazwa_pospolita	mikol.	polimorf	polimorf
-1455396	Hutne	Hutna	subst:pl:nom.acc.voc:f	nazwisko		polimorf	polimorf
-1455424	hutnickie	hutnicki	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
-1467367	Idzikowską	Idzikowska	subst:sg:acc:f	nazwisko		polimorf	polimorf
-1488654	indykacyjni	indykacyjny	adj:pl:nom.voc:m1:pos			polimorf	polimorf
-1499439	inspiratorskościach	inspiratorskość	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
-1505337	interesowałom	interesować	praet:sg:n:pri:imperf			polimorf	polimorf
-1509321	intertypowy	intertypowy	adj:sg:acc:m3:pos			polimorf	polimorf
-1511475	intrudowaności	intrudowaność	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
-1521218	Iszkowskimi	Iszkowski	subst:pl:inst:m1	nazwisko		polimorf	polimorf
-1532718	jadalniach	jadalnia	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
-1536731	jajcarskościach	jajcarskość	subst:pl:loc:f	nazwa_pospolita	pot.	polimorf	polimorf
-1542992	jamnikami	jamnik	subst:pl:inst:m2	nazwa_pospolita	zool.	polimorf	polimorf
-1551091	niejarmarczącej	jarmarczyć	pact:sg:gen.dat.loc:f:imperf:neg		daw.	polimorf	polimorf
-1552288	Jarockimi	Jarocka	subst:pl:inst:f	nazwisko		polimorf	polimorf
-1557455	Jasino	Jasina	subst:sg:voc:m1	nazwisko		polimorf	polimorf
-1570702	jedenastodniowościom	jedenastodniowość	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
-1574875	jednojajowo	jednojajowy	adja			polimorf	polimorf
-1584768	Jelaki	Jelak	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
-1597097	jędrzejowskiej	jędrzejowski	adj:sg:gen:f:pos			polimorf	polimorf
-1598596	Joachimki	Joachimek	depr:pl:nom.acc.voc:m2	imię		polimorf	polimorf
-1601170	jojczelibyśmy	jojczeć	cond:pl:m1:pri:imperf		pot.	polimorf	polimorf
-1617669	Kabałę	Kabała	subst:sg:acc:m1	nazwisko		polimorf	polimorf
-1624930	kaduczości	kaduczość	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
-1625003	Kadukowie	Kaduk	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
-1639854	kalwakat	kalwakata	subst:pl:gen:f	nazwa_pospolita	daw.	polimorf	polimorf
-1649355	kamraderie	kamraderia	subst:pl:nom.acc.voc:f	nazwa_pospolita	daw.	polimorf	polimorf
-1657310	kantonową	kantonowy	adj:sg:inst:f:pos			polimorf	polimorf
-1667944	Kapusto	Kapusta	subst:sg:voc:m1	nazwisko		polimorf	polimorf
-1671114	karasiowatym	karasiowaty	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
-1675912	Karczmarczykach	Karczmarczyk	subst:pl:loc:m1	nazwisko		polimorf	polimorf
-1680653	niekarlącym	karlić	pact:sg:inst.loc:m1.m2.m3.n:imperf:neg			polimorf	polimorf
-1683569	karnawałujących	karnawałować	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:aff			polimorf	polimorf
-1692534	karzącością	karzącość	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
-1694505	Kasków	Kask	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
-1721742	Kębłowach	Kębłów	subst:pl:loc:m3	nazwa_geograficzna		polimorf	polimorf
-1774439	klinowate	klinowaty	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
-1788360	kłosuj	kłosować	impt:sg:sec:imperf			polimorf	polimorf
-1818605	kolczastych	kolczasty	adj:pl:acc:m1:pos			polimorf	polimorf
-1824338	kolokwintami	kolokwinta	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
-1826679	Kolskiem	Kolsko	subst:sg:inst:n:ncol	nazwa_geograficzna		polimorf	polimorf
-1835948	kombajnową	kombajnowy	adj:sg:acc:f:pos			polimorf	polimorf
-1854157	Kondratkami	Kondratki	subst:pl:inst:n:pt	nazwa_geograficzna	rzad.	polimorf	polimorf
-1865274	niekonotowany	konotować	ppas:sg:nom.voc:m1.m2.m3:imperf:neg			polimorf	polimorf
-1899009	Kornasom	Kornas	subst:pl:dat:m1	nazwisko		polimorf	polimorf
-1930318	kotwiczeniom	kotwiczyć	ger:pl:dat:n:imperf:aff			polimorf	polimorf
-1933523	Kowejszo	Kowejsza	subst:sg:voc:f	nazwisko		polimorf	polimorf
-1934482	Kozaczychy	Kozaczycha	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
-1946146	Krakusie	Krakus	subst:sg:voc:m2	nazwa_firmy	zwykle_lp	polimorf	polimorf
-1949433	krasnoludzcy	krasnoludzki	adj:pl:nom.voc:m1:pos			polimorf	polimorf
-1954234	Krawiecka	Krawiecka	subst:sg:nom:f	nazwisko		polimorf	polimorf
-1956251	kreciościach	kreciość	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
-1962517	krewetka	krewetka	subst:sg:nom:f	nazwa_pospolita	zool.	polimorf	polimorf
-1978452	krótkosłupkowym	krótkosłupkowy	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
-2019777	kuchtowaniom	kuchtować	ger:pl:dat:n:imperf:aff			polimorf	polimorf
-2027884	Kukułkach	Kukułka	subst:pl:loc:f	nazwisko		polimorf	polimorf
-2043118	kupleciki	kuplecik	subst:pl:nom.acc.voc:m3	nazwa_pospolita		polimorf	polimorf
-2045758	Kurcewiczem	Kurcewicz	subst:sg:inst:m1	nazwisko		polimorf	polimorf
-2052332	kurulskości	kurulskość	subst:sg:dat.loc:f	nazwa_pospolita	przest.	polimorf	polimorf
-2061110	Kuzery	Kuzera	subst:sg:gen:m1	nazwisko		polimorf	polimorf
-2073050	kwileckim	kwilecki	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
-2088339	najlapidarniejszy	lapidarny	adj:sg:acc:m3:sup			polimorf	polimorf
-2091990	lasujący	lasować	pact:pl:nom.voc:m1:imperf:aff			polimorf	polimorf
-2116760	lepowany	lepować	ppas:sg:nom.voc:m1.m2.m3:imperf:aff			polimorf	polimorf
-2128556	liany	lian	subst:pl:nom.acc.voc:m3	nazwa_pospolita		polimorf	polimorf
-2130262	liberyjczykom	liberyjczyk	subst:pl:dat:m1	nazwa_pospolita		polimorf	polimorf
-2131551	licencjonowaliby	licencjonować	cond:pl:m1:ter:imperf.perf			polimorf	polimorf
-2148116	Lipowskiej	Lipowska	subst:sg:dat.loc:f	nazwisko		polimorf	polimorf
-2157591	litygowaniami	litygować	ger:pl:inst:n:imperf:aff		daw.	polimorf	polimorf
-2165978	lokomotywowej	lokomotywowy	adj:sg:loc:f:pos			polimorf	polimorf
-2168959	nielornetujący	lornetować	pact:sg:acc:m3:imperf:neg			polimorf	polimorf
-2172066	lubaczowskości	lubaczowskość	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
-2174159	lubichowskością	lubichowskość	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
-2178883	lubszańskiej	lubszański	adj:sg:dat:f:pos			polimorf	polimorf
-2185591	luministom	luminista	subst:pl:dat:m1	nazwa_pospolita		polimorf	polimorf
-2186599	luneburskimi	luneburski	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
-2195200	łachmaniarskie	łachmaniarski	adj:sg:nom.voc:n:pos			polimorf	polimorf
-2222273	łoistości	łoistość	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
-2236241	łukowickości	łukowickość	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
-2240606	łużycką	łużycki	adj:sg:acc:f:pos			polimorf	polimorf
-2241437	Łydek	Łydek	subst:sg:nom:m1	nazwisko		polimorf	polimorf
-2247336	machamy	machać	fin:pl:pri:imperf			polimorf	polimorf
-2248022	Machelakiem	Machelak	subst:sg:inst:m1	nazwisko		polimorf	polimorf
-2249185	Machnicach	Machnice	subst:pl:loc:n:pt	nazwa_geograficzna		polimorf	polimorf
-2254166	maczupij	maczupia	subst:pl:gen:f	nazwa_pospolita	arch.|char.	polimorf	polimorf
-2256268	Madyńskimi	Madyński	subst:pl:inst:m1	nazwisko		polimorf	polimorf
-2270066	najmakabryczniejsi	makabryczny	adj:pl:nom.voc:m1:sup			polimorf	polimorf
-2271954	makietowym	makietowy	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
-2277261	Malanowskich	Malanowska	subst:pl:loc:f	nazwisko		polimorf	polimorf
-2284503	Małajów	Małaj	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
-2299724	mantuańska	mantuański	adj:sg:nom.voc:f:pos			polimorf	polimorf
-2306675	Margalskimi	Margalski	subst:pl:inst:m1	nazwisko		polimorf	polimorf
-2320557	Maryninom	Marynin	subst:pl:dat:m3	nazwa_geograficzna		polimorf	polimorf
-2323157	maselniczkę	maselniczka	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
-2336664	Matule	Matuła	subst:sg:dat.loc:m1	nazwisko		polimorf	polimorf
-2343774	Mąciorom	Mącior	subst:pl:dat:m1	nazwisko		polimorf	polimorf
-2361194	menażerskie	menażerski	adj:sg:acc:n:pos			polimorf	polimorf
-2409028	mięsolubnością	mięsolubność	subst:sg:inst:f	nazwa_pospolita	indyw.	polimorf	polimorf
-2428091	miłeckie	miłecki	adj:sg:acc:n:pos			polimorf	polimorf
-2429762	miłośnicze	miłośniczy	adj:pl:nom.voc:m2.m3.f.n:pos		daw.	polimorf	polimorf
-2446205	Mitkowską	Mitkowska	subst:sg:acc:f	nazwisko		polimorf	polimorf
-2500745	mozaikarniami	mozaikarnia	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
-2515091	multipleksowaną	multipleksować	ppas:sg:acc.inst:f:imperf:aff			polimorf	polimorf
-2521123	Musielakiem	Musielak	subst:sg:inst:m1	nazwisko		polimorf	polimorf
-2534568	nabajdurzeniom	nabajdurzyć	ger:pl:dat:n:perf:aff			polimorf	polimorf
-2542700	Nabzdyk	Nabzdyk	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f	nazwisko		polimorf	polimorf
-2542732	nabzikowałybyśmy	nabzikować	cond:pl:m2.m3.f.n:pri:perf			polimorf	polimorf
-2546014	nachylającej	nachylać	pact:sg:gen.dat.loc:f:imperf:aff			polimorf	polimorf
-2552366	naczytanemu	naczytać	ppas:sg:dat:m1.m2.m3.n:perf:aff			polimorf	polimorf
-2555671	nadburmistrzostwom	nadburmistrzostwo	subst:pl:dat:n:ncol	nazwa_pospolita		polimorf	polimorf
-2578930	nadarty	nadrzeć	ppas:sg:nom.voc:m1.m2.m3:perf:aff			polimorf	polimorf
-2603047	nagrodzonych	nagrodzić	ppas:pl:acc:m1:perf:aff			polimorf	polimorf
-2620609	nakwaszoną	nakwasić	ppas:sg:acc.inst:f:perf:aff			polimorf	polimorf
-2637443	nanosiły	nanosić	praet:pl:m2.m3.f.n:imperf			polimorf	polimorf
-2638589	nienaobmyślania	naobmyślać	ger:sg:gen:n:perf:neg			polimorf	polimorf
-2639830	nienaopowiadaniach	naopowiadać	ger:pl:loc:n:perf:neg			polimorf	polimorf
-2641190	napaliliby	napalić	cond:pl:m1:ter:perf			polimorf	polimorf
-2641261	nienapalonej	napalić	ppas:sg:gen.dat.loc:f:perf:neg			polimorf	polimorf
-2647539	napinanego	napinać	ppas:sg:acc:m1.m2:imperf:aff			polimorf	polimorf
-2662691	nienarażaniom	narażać	ger:pl:dat:n:imperf:neg			polimorf	polimorf
-2664562	narkotycznego	narkotyczny	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
-2664678	narkotyzowali	narkotyzować	praet:pl:m1:imperf			polimorf	polimorf
-2666083	Narolskich	Narolska	subst:pl:loc:f	nazwisko		polimorf	polimorf
-2672223	nasalały	nasalać	praet:pl:m2.m3.f.n:imperf			polimorf	polimorf
-2688445	nienasypywanych	nasypywać	ppas:pl:acc:m1:imperf:neg			polimorf	polimorf
-2691593	naszpicowalibyśmy	naszpicować	cond:pl:m1:pri:perf			polimorf	polimorf
-2702092	natupałoby	natupać	cond:sg:n:ter:perf		rzad.	polimorf	polimorf
-2716907	nawpuszczani	nawpuszczać	ppas:pl:nom.voc:m1:perf:aff			polimorf	polimorf
-2735871	neonowe	neonowy	adj:sg:nom.voc:n:pos			polimorf	polimorf
-2738658	nienerwowanej	nerwować	ppas:sg:gen.dat.loc:f:imperf:neg		daw.	polimorf	polimorf
-2749419	nieadamellitowe	nieadamellitowy	adj:sg:nom.voc:n:pos			polimorf	polimorf
-2752312	nieaerostatycznym	nieaerostatyczny	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
-2756420	nieakcentologicznej	nieakcentologiczny	adj:sg:gen:f:pos			polimorf	polimorf
-2756680	nieakcesoryjną	nieakcesoryjny	adj:sg:acc:f:pos			polimorf	polimorf
-2778370	nieantyizraelskiej	nieantyizraelski	adj:sg:loc:f:pos			polimorf	polimorf
-2784893	nieaphelicznej	nieapheliczny	adj:sg:loc:f:pos			polimorf	polimorf
-2806888	niebaldaszkową	niebaldaszkowy	adj:sg:inst:f:pos			polimorf	polimorf
-2808241	niebałtosłowiańskie	niebałtosłowiański	adj:sg:nom.voc:n:pos			polimorf	polimorf
-2814397	niebazarowy	niebazarowy	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
-2852006	niebłocistością	niebłocistość	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
-2878338	niecateringowościami	niecateringowość	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
-2882994	niecewkowa	niecewkowy	adj:sg:nom.voc:f:pos			polimorf	polimorf
-2886742	niechemotaktyczności	niechemotaktyczność	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
-2893568	niechowanymi	niechowany	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
-2906746	nieckliwym	nieckliwy	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
-2910475	niecyferkowemu	niecyferkowy	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
-2911324	niecykloniczny	niecykloniczny	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
-2945493	niedezinflacyjnych	niedezinflacyjny	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
-2946561	niedębowościami	niedębowość	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
-2956132	niedojdki	niedojdka	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
-2976508	niedunajeckich	niedunajecki	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
-2983857	niedwuodcinkowe	niedwuodcinkowy	adj:sg:acc:n:pos			polimorf	polimorf
-2987229	niedwutłokowej	niedwutłokowy	adj:sg:dat:f:pos			polimorf	polimorf
-2988396	niedwuziarnowym	niedwuziarnowy	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
-2991948	niedysharmonijności	niedysharmonijność	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
-2995690	niedziecioodporności	niedziecioodporność	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
-3002528	niedżdżyści	niedżdżysty	adj:pl:nom.voc:m1:pos			polimorf	polimorf
-3002883	niedżinsowym	niedżinsowy	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
-3033387	niefilarowym	niefilarowy	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
-3039760	niefolikulinizujący	niefolikulinizujący	adj:sg:acc:m3:pos			polimorf	polimorf
-3058769	niegeotektoniczne	niegeotektoniczny	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
-3060893	niegiełdziarscy	niegiełdziarski	adj:pl:nom.voc:m1:pos			polimorf	polimorf
-3064322	nieglutynowości	nieglutynowość	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
-3076192	niegórzyckości	niegórzyckość	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
-3077382	niegrajcarkowatą	niegrajcarkowaty	adj:sg:inst:f:pos			polimorf	polimorf
-3084571	niegryzoniowatą	niegryzoniowaty	adj:sg:inst:f:pos			polimorf	polimorf
-3092115	niehamulczą	niehamulczy	adj:sg:inst:f:pos			polimorf	polimorf
-3094020	niehartna	niehartny	adj:sg:nom.voc:f:pos			polimorf	polimorf
-3102131	niehiperzespolonych	niehiperzespolony	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
-3112383	niehypoalergicznym	niehypoalergiczny	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
-3118227	nieimpersonalnym	nieimpersonalny	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
-3123670	nieinspekcyjności	nieinspekcyjność	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
-3124212	nieinstruktywnych	nieinstruktywny	adj:pl:acc:m1:pos			polimorf	polimorf
-3127456	nieintranzytywności	nieintranzytywność	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
-3133223	niejabłkowemu	niejabłkowy	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
-3142050	niejedliczności	niejedliczność	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
-3145644	niejednomodowe	niejednomodowy	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
-3154226	niejęzykowych	niejęzykowy	adj:pl:acc:m1:pos			polimorf	polimorf
-3159170	niekadyksyjskim	niekadyksyjski	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
-3166859	niekansaskiej	niekansaski	adj:sg:loc:f:pos			polimorf	polimorf
-3175435	niekarteluszkowych	niekarteluszkowy	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
-3181413	niekazaniowościom	niekazaniowość	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
-3182285	niekażdomiesięcznościom	niekażdomiesięczność	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
-3193519	nieklamerkowych	nieklamerkowy	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
-3252148	nieksenonowy	nieksenonowy	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
-3268092	nielaskowana	nielaskowany	adj:sg:nom.voc:f:pos			polimorf	polimorf
-3269320	nielatyfundialnościach	nielatyfundialność	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
-3283588	nielitewskiej	nielitewski	adj:sg:gen:f:pos			polimorf	polimorf
-3286439	nielokomotorycznymi	nielokomotoryczny	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
-3287848	nielubaskościami	nielubaskość	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
-3291062	nielunchowi	nielunchowy	adj:pl:nom.voc:m1:pos			polimorf	polimorf
-3298023	niełęckie	niełęcki	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
-3322740	niemaskowości	niemaskowość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
-3327642	nieniemczonymi	niemczyć	ppas:pl:inst:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
-3338336	niemichałowicką	niemichałowicki	adj:sg:acc:f:pos			polimorf	polimorf
-3354491	niemiotaczową	niemiotaczowy	adj:sg:acc:f:pos			polimorf	polimorf
-3364984	niemonitoringowością	niemonitoringowość	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
-3384836	nienadrostowości	nienadrostowość	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
-3396041	nienasobnymi	nienasobny	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
-3427669	nieobrokowemu	nieobrokowy	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
-3445501	nieogólnodostępnemu	nieogólnodostępny	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
-3452502	nieolefinowemu	nieolefinowy	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
-3460622	nieopresywności	nieopresywność	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
-3478424	nieowczymi	nieowczy	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
-3480517	nieówczesnościom	nieówczesność	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
-3483174	niepalatyńską	niepalatyński	adj:sg:inst:f:pos			polimorf	polimorf
-3486539	niepamiątkowym	niepamiątkowy	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
-3489554	niepapajowatej	niepapajowaty	adj:sg:gen:f:pos			polimorf	polimorf
-3517531	niepięciometrowymi	niepięciometrowy	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
-3519553	niepięściowych	niepięściowy	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
-3536770	niepocieszającymi	niepocieszający	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
-3555670	niepokonkursową	niepokonkursowy	adj:sg:inst:f:pos			polimorf	polimorf
-3564725	niepomocnemu	niepomocny	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
-3565152	niepomponiasty	niepomponiasty	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
-3594164	niepoziemnego	niepoziemny	adj:sg:acc:m1.m2:pos			polimorf	polimorf
-3598187	niepółgłówkowego	niepółgłówkowy	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
-3602708	niepółprzenikliwa	niepółprzenikliwy	adj:sg:nom.voc:f:pos			polimorf	polimorf
-3605742	niepółwiekowości	niepółwiekowość	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
-3613412	nieprerafaelityczne	nieprerafaelityczny	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
-3617359	nieprofesjonalizmie	nieprofesjonalizm	subst:sg:loc:m3	nazwa_pospolita		polimorf	polimorf
-3623883	nieprotobułgarskimi	nieprotobułgarski	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
-3630233	nieprzeciwdeszczowymi	nieprzeciwdeszczowy	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
-3630729	nieprzeciwgośćcowość	nieprzeciwgośćcowość	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
-3646272	nieprzekrwione	nieprzekrwiony	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
-3661792	nieprzygorzałego	nieprzygorzały	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
-3671132	nieprzywięziennego	nieprzywięzienny	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
-3685703	nieradogoskiego	nieradogoski	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
-3687755	nierakowickie	nierakowicki	adj:sg:nom.voc:n:pos			polimorf	polimorf
-3691574	niereaktywnej	niereaktywny	adj:sg:dat:f:pos			polimorf	polimorf
-3693329	niereferencyjności	niereferencyjność	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
-3700149	nierestauratywnej	nierestauratywny	adj:sg:gen:f:pos			polimorf	polimorf
-3702487	nierezydencyjności	nierezydencyjność	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
-3705373	nierodzinnym	nierodzinny	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
-3716795	nierozmówczości	nierozmówczość	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
-3719081	nierozrodne	nierozrodny	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
-3734274	nierybim	nierybi	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
-3760368	niesępolińskiego	niesępoliński	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
-3777314	nieskrytonasiennego	nieskrytonasienny	adj:sg:acc:m1.m2:pos			polimorf	polimorf
-3794406	niespadowe	niespadowy	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
-3809905	niestarohinduskim	niestarohinduski	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
-3827392	niesubmikroskopowej	niesubmikroskopowy	adj:sg:gen:f:pos			polimorf	polimorf
-3853546	niesześciowiekowych	niesześciowiekowy	adj:pl:acc:m1:pos			polimorf	polimorf
-3856098	nieszlezwickości	nieszlezwickość	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
-3860707	niesztrasburskości	niesztrasburskość	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
-3864237	nieszyjkowych	nieszyjkowy	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
-3865000	nieszynszylowej	nieszynszylowy	adj:sg:gen:f:pos			polimorf	polimorf
-3867444	nieślimacznemu	nieślimaczny	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
-3871451	nieśrednioterminowo	nieśrednioterminowo	adv:pos			polimorf	polimorf
-3874796	nieświatłolubni	nieświatłolubny	adj:pl:nom.voc:m1:pos			polimorf	polimorf
-3878396	nieświnickości	nieświnickość	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
-3891584	nietercjalny	nietercjalny	adj:sg:acc:m3:pos			polimorf	polimorf
-3929465	nietynkopodobny	nietynkopodobny	adj:sg:acc:m3:pos			polimorf	polimorf
-3961157	niewczepowego	niewczepowy	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
-3979535	niewieloliczności	niewieloliczność	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
-3993983	niewiteziowi	niewiteziowy	adj:pl:nom.voc:m1:pos			polimorf	polimorf
-4005231	nieworkowości	nieworkowość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
-4013565	niewspółzobowiązanych	niewspółzobowiązany	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
-4016891	niewtryskowością	niewtryskowość	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
-4050421	niezakroczność	niezakroczność	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
-4053668	niezamilkłej	niezamilkły	adj:sg:dat:f:pos			polimorf	polimorf
-4056668	niezapędności	niezapędność	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
-4060301	niezarumieniałej	niezarumieniały	adj:sg:loc:f:pos			polimorf	polimorf
-4068314	niezażenowanymi	niezażenowany	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
-4073989	niezdrowiedajność	niezdrowiedajność	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
-4090911	niezłudna	niezłudny	adj:sg:nom.voc:f:pos			polimorf	polimorf
-4098633	niezrównany	niezrównany	adj:sg:acc:m3:pos			polimorf	polimorf
-4099201	niezserowaciałymi	niezserowaciały	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
-4100037	niezupełnych	niezupełny	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
-4110054	nieżołędnemu	nieżołędny	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
-4120777	niskolotny	niskolotny	adj:sg:acc:m3:pos			polimorf	polimorf
-4140327	Nowiny	Nowiny	subst:pl:nom.acc.voc:n:pt	nazwa_geograficzna		polimorf	polimorf
-4153361	Nużyńskiej	Nużyńska	subst:sg:gen:f	nazwisko		polimorf	polimorf
-4158832	obciągającego	obciągać	pact:sg:acc:m1.m2:imperf:aff			polimorf	polimorf
-4161435	obcobrzmiącemu	obcobrzmiący	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
-4173001	obgarnięty	obgarnąć	ppas:sg:acc:m3:perf:aff			polimorf	polimorf
-4176873	nieobiegiwaniu	obiegiwać	ger:sg:dat.loc:n:imperf:neg		rzad.	polimorf	polimorf
-4177523	nieobielaną	obielać	ppas:sg:acc.inst:f:imperf:neg			polimorf	polimorf
-4195741	obłupywaną	obłupywać	ppas:sg:acc.inst:f:imperf:aff			polimorf	polimorf
-4207646	obradzamy	obradzać	fin:pl:pri:imperf			polimorf	polimorf
-4215322	nieobruszanego	obruszać	ppas:sg:gen:m1.m2.m3.n:imperf:neg			polimorf	polimorf
-4216681	obrywakowi	obrywak	subst:sg:dat:m3	nazwa_pospolita		polimorf	polimorf
-4223342	obsiewowościom	obsiewowość	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
-4226891	obstalowywaniom	obstalowywać	ger:pl:dat:n:imperf:aff			polimorf	polimorf
-4229825	obsyłają	obsyłać	fin:pl:ter:imperf			polimorf	polimorf
-4243833	nieobwieszonym	obwiesić	ppas:pl:dat:m1.m2.m3.f.n:perf:neg			polimorf	polimorf
-4254927	ochmistrzowskość	ochmistrzowskość	subst:sg:acc:f	nazwa_pospolita	daw.	polimorf	polimorf
-4291142	oddłubuj	oddłubywać	impt:sg:sec:imperf			polimorf	polimorf
-4306040	odgruzowało	odgruzować	praet:sg:n:perf			polimorf	polimorf
-4307574	odgrzybiliście	odgrzybić	praet:pl:m1:sec:perf			polimorf	polimorf
-4309447	odholowywałoś	odholowywać	praet:sg:n:sec:imperf			polimorf	polimorf
-4324181	nieodkurzającej	odkurzać	pact:sg:gen.dat.loc:f:imperf:neg			polimorf	polimorf
-4324439	nieodkuwaniach	odkuwać	ger:pl:loc:n:imperf:neg			polimorf	polimorf
-4335493	odmiękczałabym	odmiękczać	cond:sg:f:pri:imperf			polimorf	polimorf
-4350169	odpędzlowująco	odpędzlowywać	pacta			polimorf	polimorf
-4381628	nieodsklepianych	odsklepiać	ppas:pl:acc:m1:imperf:neg			polimorf	polimorf
-4387314	odstresowywanym	odstresowywać	ppas:sg:inst.loc:m1.m2.m3.n:imperf:aff			polimorf	polimorf
-4397777	odśmiechałbyś	odśmiechać	cond:sg:m1.m2.m3:sec:imperf		przest.	polimorf	polimorf
-4430157	nieoflankowany	oflankować	ppas:sg:acc:m3:perf:neg			polimorf	polimorf
-4431995	ogadywałom	ogadywać	praet:sg:n:pri:imperf		przest.	polimorf	polimorf
-4440081	ogólnikuje	ogólnikować	fin:sg:ter:imperf		indyw.	polimorf	polimorf
-4472238	okultacjami	okultacja	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
-4472726	okupacyjnymi	okupacyjny	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
-4477796	olejkarskim	olejkarski	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
-4479201	oleożywicy	oleożywica	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
-4479396	olesieńskie	olesieński	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
-4501419	onomazjologicznościom	onomazjologiczność	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
-4512179	opęczniałyście	opęcznieć	praet:pl:m2.m3.f.n:sec:perf			polimorf	polimorf
-4514498	opieliły	opielić	praet:pl:m2.m3.f.n:ter:perf			polimorf	polimorf
-4518494	opioidowością	opioidowość	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
-4522499	opłacających	opłacać	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:aff			polimorf	polimorf
-4553442	orzechowaty	orzechowaty	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
-4577686	osobkowych	osobkowy	adj:pl:acc:m1:pos		daw.	polimorf	polimorf
-4588619	ostrugujące	ostrugiwać	pact:sg:nom.acc.voc:n:imperf:aff			polimorf	polimorf
-4589003	Ostrynkami	Ostrynka	subst:pl:inst:f	nazwa_geograficzna		polimorf	polimorf
-4590416	ostrzygane	ostrzygać	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff		rzad.	polimorf	polimorf
-4602264	oślęta	oślę	subst:pl:nom.acc.voc:n:col	nazwa_pospolita		polimorf	polimorf
-4629464	owocowałom	owocować	praet:sg:n:pri:imperf			polimorf	polimorf
-4633445	oziębiających	oziębiać	pact:pl:acc:m1:imperf:aff			polimorf	polimorf
-4637032	ozułbym	ozuć	cond:sg:m1.m2.m3:pri:perf		rzad.	polimorf	polimorf
-4639318	ożygli	ożygla	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
-4658872	palikowałyby	palikować	cond:pl:m2.m3.f.n:ter:imperf			polimorf	polimorf
-4666761	Panasach	Panas	subst:pl:loc:m1	nazwisko		polimorf	polimorf
-4672280	pantarczę	pantarczę	subst:sg:nom.acc.voc:n:col	nazwa_pospolita	rzad.	polimorf	polimorf
-4673426	Pańkowskich	Pańkowska	subst:pl:gen:f	nazwisko		polimorf	polimorf
-4676224	Papisie	Papis	subst:sg:voc:m1	nazwisko		polimorf	polimorf
-4680558	parafazjo	parafazja	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
-4688372	parkietowości	parkietowość	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
-4690507	Parnickiemu	Parnicki	subst:sg:dat:m1	nazwisko		polimorf	polimorf
-4693367	parowcowość	parowcowość	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
-4701984	Pasikowskim	Pasikowski	subst:pl:dat:m1	nazwisko		polimorf	polimorf
-4713071	niepatrolującym	patrolować	pact:pl:dat:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
-4717255	Pawęzowskimi	Pawęzowska	subst:pl:inst:f	nazwisko		polimorf	polimorf
-4728123	pekluj	peklować	impt:sg:sec:imperf			polimorf	polimorf
-4731276	pełnogłoskowym	pełnogłoskowy	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
-4751376	petryfikacyjnemu	petryfikacyjny	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
-4774066	niepierdzącym	pierdzieć	pact:pl:dat:m1.m2.m3.f.n:imperf:neg		wulg.	polimorf	polimorf
-4783476	Pietrusowie	Pietrus	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
-4801663	Pinkosowi	Pinkos	subst:sg:dat:m1	nazwisko		polimorf	polimorf
-4823531	platformę	platforma	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
-4828322	najplenniejszy	plenny	adj:sg:acc:m3:sup			polimorf	polimorf
-4834613	niepluskający	pluskać	pact:sg:nom.voc:m1.m2.m3:imperf:neg			polimorf	polimorf
-4835721	plutokratyczności	plutokratyczność	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
-4835935	Plutowska	Plutowska	subst:sg:nom:f	nazwisko		polimorf	polimorf
-4841896	płetewki	płetewka	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
-4846062	Płoskini	Płoskinia	subst:pl:gen:f	nazwa_geograficzna	hom.	polimorf	polimorf
-4857611	pobiwakuj	pobiwakować	impt:sg:sec:perf			polimorf	polimorf
-4864195	pobudziciela	pobudziciel	subst:sg:gen.acc:m1	nazwa_pospolita		polimorf	polimorf
-4870863	niepochrupanymi	pochrupać	ppas:pl:inst:m1.m2.m3.f.n:perf:neg			polimorf	polimorf
-4873144	niepochylaniu	pochylać	ger:sg:dat.loc:n:imperf:neg			polimorf	polimorf
-4903218	podetknęliśmy	podetknąć	praet:pl:m1:pri:perf			polimorf	polimorf
-4917588	podkomorska	podkomorski	adj:sg:nom.voc:f:pos			polimorf	polimorf
-4944082	podpędzałem	podpędzać	praet:sg:m1.m2.m3:pri:imperf			polimorf	polimorf
-4963626	niepodsłania	podsłać	ger:pl:nom.acc:n:perf:neg		indyw.	polimorf	polimorf
-5018401	pokaszliwujące	pokaszliwać	pact:sg:nom.acc.voc:n:imperf:aff			polimorf	polimorf
-5041670	poleniły	polenić	praet:pl:m2.m3.f.n:perf			polimorf	polimorf
-5058426	połogowości	połogowość	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
-5110261	poozdabianego	poozdabiać	ppas:sg:acc:m1.m2:perf:aff			polimorf	polimorf
-5134119	poprzepadań	poprzepadać	ger:pl:gen:n:perf:aff			polimorf	polimorf
-5142204	popsikiwaniu	popsikiwać	ger:sg:dat.loc:n:imperf:aff			polimorf	polimorf
-5155937	nieporozliczanej	porozliczać	ppas:sg:gen.dat.loc:f:perf:neg			polimorf	polimorf
-5161028	poroztrząsanymi	poroztrząsać	ppas:pl:inst:m1.m2.m3.f.n:perf:aff			polimorf	polimorf
-5161404	porozumiewań	porozumiewać	ger:pl:gen:n:imperf:aff			polimorf	polimorf
-5170898	posagowi	posag	subst:sg:dat:m3	nazwa_pospolita		polimorf	polimorf
-5206920	poszyć	poszyć	ger:pl:gen:n:perf:aff			polimorf	polimorf
-5244647	powiększywszy	powiększyć	pant:perf			polimorf	polimorf
-5256376	powyciągałyście	powyciągać	praet:pl:m2.m3.f.n:sec:perf			polimorf	polimorf
-5262706	powylatywałybyśmy	powylatywać	cond:pl:m2.m3.f.n:pri:perf			polimorf	polimorf
-5276369	niepowytrawianie	powytrawiać	ger:sg:nom.acc:n:perf:neg			polimorf	polimorf
-5307124	niepozazdroszczony	pozazdrościć	ppas:sg:nom.voc:m1.m2.m3:perf:neg			polimorf	polimorf
-5319979	pozrządzaniu	pozrządzać	ger:sg:dat.loc:n:perf:aff		daw.	polimorf	polimorf
-5327449	pożuciami	pożuć	ger:pl:inst:n:perf:aff			polimorf	polimorf
-5332859	półgłówkowatą	półgłówkowaty	adj:sg:inst:f:pos			polimorf	polimorf
-5334897	półkonie	półkoń	subst:pl:nom.acc.voc:m2	nazwa_pospolita		polimorf	polimorf
-5337020	półmrocznościom	półmroczność	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
-5344286	półtawskie	półtawski	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
-5360297	prażalniami	prażalnia	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
-5363529	predylekcyjnościach	predylekcyjność	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
-5365293	prekaria	prekarium	subst:pl:nom.acc.voc:n:ncol	nazwa_pospolita		polimorf	polimorf
-5385801	promieniejcie	promienieć	impt:pl:sec:imperf			polimorf	polimorf
-5418265	nieprzebłądzający	przebłądzać	pact:pl:nom.voc:m1:imperf:neg			polimorf	polimorf
-5421138	przebronowującym	przebronowywać	pact:sg:inst.loc:m1.m2.m3.n:imperf:aff			polimorf	polimorf
-5424488	Przecherki	Przecherka	subst:sg:gen:f	nazwisko		polimorf	polimorf
-5426948	przechowywaczkom	przechowywaczka	subst:pl:dat:f	nazwa_pospolita	daw.	polimorf	polimorf
-5458240	przedsiębrałybyśmy	przedsiębrać	cond:pl:m2.m3.f.n:pri:imperf			polimorf	polimorf
-5462559	przedymali	przedymać	praet:pl:m1:imperf		rzad.	polimorf	polimorf
-5483414	nieprzejaśnień	przejaśnić	ger:pl:gen:n:perf:neg			polimorf	polimorf
-5497692	przekrapiała	przekrapiać	praet:sg:f:ter:imperf			polimorf	polimorf
-5500086	przekryj	przekryć	impt:sg:sec:perf		rzad.	polimorf	polimorf
-5523911	przemyślanym	przemyśleć	ppas:pl:dat:m1.m2.m3.f.n:perf:aff			polimorf	polimorf
-5537393	przepieszczony	przepieścić	ppas:sg:nom.voc:m1.m2.m3:perf:aff			polimorf	polimorf
-5556593	przerysowująca	przerysowywać	pact:sg:nom.voc:f:imperf:aff			polimorf	polimorf
-5558026	przerzekającej	przerzekać	pact:sg:gen.dat.loc:f:imperf:aff		rzad.	polimorf	polimorf
-5575753	przesuszenie	przesuszyć	ger:sg:nom.acc:n:perf:aff			polimorf	polimorf
-5585297	prześmiardnięto	prześmiardnięty	adja			polimorf	polimorf
-5590142	nieprzeterminowanych	przeterminować	ppas:pl:acc:m1:perf:neg			polimorf	polimorf
-5599158	nieprzewalcowaniu	przewalcować	ger:sg:dat.loc:n:perf:neg			polimorf	polimorf
-5601544	przewarzyłabym	przewarzyć	cond:sg:f:pri:perf		daw.	polimorf	polimorf
-5609668	przewodnia	przewodzień	subst:sg:gen:m3	nazwa_pospolita	gwar.	polimorf	polimorf
-5614438	przeznaczył	przeznaczyć	praet:sg:m1.m2.m3:ter:perf			polimorf	polimorf
-5617323	przeżerałybyśmy	przeżerać	cond:pl:m2.m3.f.n:pri:imperf		pot.	polimorf	polimorf
-5625443	Przybudkami	Przybudki	subst:pl:inst:n:pt	nazwa_geograficzna	rzad.	polimorf	polimorf
-5630821	przyciągarki	przyciągarka	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
-5642537	przyfruwający	przyfruwać	pact:pl:nom.voc:m1:imperf:aff			polimorf	polimorf
-5646181	przygłuchłabym	przygłuchnąć	cond:sg:f:pri:perf			polimorf	polimorf
-5649376	Przygrodzka	Przygrodzka	subst:sg:voc:f	nazwisko		polimorf	polimorf
-5657074	przykładniejsi	przykładny	adj:pl:nom.voc:m1:com		daw.	polimorf	polimorf
-5664520	przylegajmy	przylegać	impt:pl:pri:imperf			polimorf	polimorf
-5684826	przypieczętowujący	przypieczętowywać	pact:sg:nom.voc:m1.m2.m3:imperf:aff			polimorf	polimorf
-5687273	przypisywałby	przypisywać	cond:sg:m1.m2.m3:ter:imperf			polimorf	polimorf
-5689994	przypodobacie	przypodobać	fin:pl:sec:perf			polimorf	polimorf
-5705990	przysmażyłby	przysmażyć	cond:sg:m1.m2.m3:ter:perf			polimorf	polimorf
-5719426	przytarabaniłobym	przytarabanić	cond:sg:n:pri:perf			polimorf	polimorf
-5721602	przytłaczamy	przytłaczać	fin:pl:pri:imperf			polimorf	polimorf
-5728788	przywarowywać	przywarowywać	inf:imperf			polimorf	polimorf
-5734402	przywrzałybyście	przywrzeć	cond:pl:m2.m3.f.n:sec:perf		rzad.	polimorf	polimorf
-5740076	pseudointelektualną	pseudointelektualny	adj:sg:inst:f:pos			polimorf	polimorf
-5760263	pulsujące	pulsujący	adj:sg:nom.voc:n:pos			polimorf	polimorf
-5763670	Purgałkom	Purgałki	subst:pl:dat:n:pt	nazwa_geograficzna		polimorf	polimorf
-5765644	Pustelnikach	Pustelnik	subst:pl:loc:m3	nazwa_geograficzna		polimorf	polimorf
-5765778	pustelno	pustelny	adja		przest.	polimorf	polimorf
-5766819	Pustułów	Pustuła	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
-5779417	Rabiąża	Rabiąż	subst:sg:gen:m3	nazwa_geograficzna		polimorf	polimorf
-5799809	Rajchotkami	Rajchotka	subst:pl:inst:f	nazwa_geograficzna		polimorf	polimorf
-5810279	raszkowskie	raszkowski	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
-5834401	niereinterpretującymi	reinterpretować	pact:pl:inst:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
-5840216	rekrutacyj	rekrutacja	subst:pl:gen:f	nazwa_pospolita	arch.|char.	polimorf	polimorf
-5841327	rekultywowane	rekultywować	ppas:sg:nom.acc.voc:n:imperf:aff			polimorf	polimorf
-5842867	relayowy	relayowy	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
-5861991	rewaloryzowanym	rewaloryzować	ppas:pl:dat:m1.m2.m3.f.n:imperf:aff			polimorf	polimorf
-5866626	rezydentny	rezydentny	adj:sg:acc:m3:pos			polimorf	polimorf
-5873969	robotnicza	robotniczy	adj:sg:nom.voc:f:pos			polimorf	polimorf
-5874223	nierobotyzujących	robotyzować	pact:pl:acc:m1:imperf:neg			polimorf	polimorf
-5876545	Rodina	Rodin	subst:sg:gen.acc:m1	nazwisko		polimorf	polimorf
-5880171	rogowacenia	rogowacenie	subst:pl:nom.acc.voc:n:ncol	nazwa_pospolita		polimorf	polimorf
-5888720	romeitom	romeit	subst:pl:dat:m3	nazwa_pospolita		polimorf	polimorf
-5892655	Rosłańców	Rosłaniec	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
-5906066	Rozborskim	Rozborski	subst:sg:loc:m1	nazwisko		polimorf	polimorf
-5920641	rozczmuchiwali	rozczmuchiwać	praet:pl:m1:ter:imperf			polimorf	polimorf
-5945924	rozgładzony	rozgładzić	ppas:sg:nom.voc:m1.m2.m3:perf:aff			polimorf	polimorf
-5980319	rozlewaczu	rozlewacz	subst:sg:voc:m1	nazwa_pospolita		polimorf	polimorf
-5980346	nierozlewający	rozlewać	pact:sg:acc:m3:imperf:neg			polimorf	polimorf
-5982787	rozluźniałobyś	rozluźniać	cond:sg:n:sec:imperf			polimorf	polimorf
-5996642	rozmrożeniami	rozmrozić	ger:pl:inst:n:perf:aff			polimorf	polimorf
-6004101	rozpanoszyłeś	rozpanoszyć	praet:sg:m1.m2.m3:sec:perf			polimorf	polimorf
-6026250	rozpróżniaczałbyś	rozpróżniaczać	cond:sg:m1.m2.m3:sec:imperf		rzad.	polimorf	polimorf
-6038729	rozsadawianych	rozsadawiać	ppas:pl:gen.loc:m1.m2.m3.f.n:imperf:aff			polimorf	polimorf
-6046870	nierozsrebrzeniach	rozsrebrzyć	ger:pl:loc:n:perf:neg			polimorf	polimorf
-6048480	Rozstrzałami	Rozstrzały	subst:pl:inst:n:pt	nazwa_geograficzna	rzad.	polimorf	polimorf
-6062627	roztęskniałby	roztęskniać	cond:sg:m1.m2.m3:ter:imperf			polimorf	polimorf
-6087444	rozżują	rozżuć	fin:pl:ter:perf			polimorf	polimorf
-6106482	rukwiom	rukiew	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
-6115635	rusznicowości	rusznicowość	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
-6118470	Ryba	Ryba	subst:sg:nom:m1	nazwisko		polimorf	polimorf
-6124690	Rydwąg	Rydwągi	subst:pl:gen:n:pt	nazwa_geograficzna		polimorf	polimorf
-6142482	Rzeplińskie	Rzepliński	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
-6145695	rzeźwiałoby	rzeźwieć	cond:sg:n:ter:imperf			polimorf	polimorf
-6160637	saldująco	saldować	pacta			polimorf	polimorf
-6162584	salutującego	salutować	pact:sg:gen:m1.m2.m3.n:imperf:aff			polimorf	polimorf
-6164507	samarkach	samarka	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
-6165366	Samele	Samel	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
-6171570	samooceny	samoocena	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
-6181251	samoznaczącej	samoznaczący	adj:sg:gen:f:pos			polimorf	polimorf
-6208973	nieschylonej	schylić	ppas:sg:gen.dat.loc:f:perf:neg			polimorf	polimorf
-6219020	seksistycznościach	seksistyczność	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
-6219292	seksowałam	seksować	praet:sg:f:pri:imperf			polimorf	polimorf
-6223021	selsynu	selsyn	subst:sg:gen:m3	nazwa_pospolita		polimorf	polimorf
-6232885	serowe	serowy	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
-6234472	serwosteruję	serwosterować	fin:sg:pri:imperf		rzad.	polimorf	polimorf
-6248466	siadałem	siadać	praet:sg:m1.m2.m3:pri:imperf			polimorf	polimorf
-6262894	siemieniowcu	siemieniowiec	subst:sg:voc:m3	nazwa_pospolita		polimorf	polimorf
-6267659	Sierosławiowi	Sierosław	subst:sg:dat:m3	nazwa_geograficzna	zwykle_lp	polimorf	polimorf
-6272896	silosowaliby	silosować	cond:pl:m1:ter:imperf			polimorf	polimorf
-6306029	sklepiennej	sklepienny	adj:sg:gen:f:pos			polimorf	polimorf
-6323314	nieskorceniem	skorcić	ger:sg:inst:n:perf:neg			polimorf	polimorf
-6325336	Skorupskim	Skorupska	subst:pl:dat:f	nazwisko		polimorf	polimorf
-6328229	Skotowskim	Skotowski	subst:sg:loc:m1	nazwisko		polimorf	polimorf
-6330822	Skórskiej	Skórska	subst:sg:gen:f	nazwisko		polimorf	polimorf
-6339635	nieskrupulizujące	skrupulizować	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:neg		daw.	polimorf	polimorf
-6340090	skrutacyjności	skrutacyjność	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
-6367250	słodziuchni	słodziuchny	adj:pl:nom.voc:m1:pos			polimorf	polimorf
-6371191	słotliwy	słotliwy	adj:sg:acc:m3:pos			polimorf	polimorf
-6385907	Smolnymi	Smolne	subst:pl:inst:n:ncol	nazwa_geograficzna		polimorf	polimorf
-6419431	Sotomski	Sotomski	subst:sg:voc:m1	nazwisko		polimorf	polimorf
-6447152	spitolili	spitolić	praet:pl:m1:perf		pot.	polimorf	polimorf
-6449263	splótłby	spleść	cond:sg:m1.m2.m3:ter:perf			polimorf	polimorf
-6451090	spłacony	spłacić	ppas:sg:acc:m3:perf:aff			polimorf	polimorf
-6452807	spłomieniły	spłomienić	praet:pl:m2.m3.f.n:ter:perf			polimorf	polimorf
-6469773	spowolniałam	spowolniać	praet:sg:f:pri:imperf			polimorf	polimorf
-6475675	sprawiedliwszej	sprawiedliwy	adj:sg:gen:f:com			polimorf	polimorf
-6477006	sprejowym	sprejowy	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
-6481551	niespróbowanego	spróbować	ppas:sg:acc:m1.m2:perf:neg			polimorf	polimorf
-6496540	srożałyby	srożeć	cond:pl:m2.m3.f.n:ter:imperf		daw.	polimorf	polimorf
-6508056	Stańczykowskiej	Stańczykowska	subst:sg:gen:f	nazwisko		polimorf	polimorf
-6521366	statuarycznym	statuaryczny	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
-6553053	Stramie	Stram	subst:sg:voc:m1	nazwisko		polimorf	polimorf
-6553525	Strasbourgu	Strasbourg	subst:sg:loc:m3	nazwa_geograficzna	zwykle_lp	polimorf	polimorf
-6566677	strumienicowy	strumienicowy	adj:sg:acc:m3:pos			polimorf	polimorf
-6576182	strzepanego	strzepać	ppas:sg:acc:m1.m2:perf:aff			polimorf	polimorf
-6588932	stypnością	stypność	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
-6604472	sulfanilowościach	sulfanilowość	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
-6611252	superowskiej	superowski	adj:sg:dat:f:pos			polimorf	polimorf
-6640675	syreni	syreni	adj:pl:nom.voc:m1:pos			polimorf	polimorf
-6649360	Szajnowskich	Szajnowski	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
-6649720	szaklowałobyś	szaklować	cond:sg:n:sec:imperf		żegl.	polimorf	polimorf
-6687772	szerokobiodry	szerokobiodry	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
-6697780	szklistego	szklisty	adj:sg:acc:m1.m2:pos			polimorf	polimorf
-6707746	szminkowali	szminkować	praet:pl:m1:ter:imperf			polimorf	polimorf
-6714437	Szotowie	Szot	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
-6718241	Szperlikowi	Szperlik	subst:sg:dat:m1	nazwisko		polimorf	polimorf
-6724828	sztabowcem	sztabowiec	subst:sg:inst:m1	nazwa_pospolita		polimorf	polimorf
-6734613	Szucką	Szucka	subst:sg:inst:f	nazwisko		polimorf	polimorf
-6745236	Szwarszowicom	Szwarszowice	subst:pl:dat:n:pt	nazwa_geograficzna	rzad.	polimorf	polimorf
-6767873	śladowi	ślad	subst:sg:dat:m3	nazwa_pospolita		polimorf	polimorf
-6789816	Śródkach	Śródka	subst:pl:loc:m1	nazwisko		polimorf	polimorf
-6798420	Świeczką	Świeczka	subst:sg:inst:m1	nazwisko		polimorf	polimorf
-6811162	Świtki	Świtka	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
-6844522	tebkiem	tebek	subst:sg:inst:m3	nazwa_pospolita		polimorf	polimorf
-6874030	Tiananmenowi	Tiananmen	subst:sg:dat:m3	nazwa_geograficzna		polimorf	polimorf
-6878755	tłoczyłyby	tłoczyć	cond:pl:m2.m3.f.n:ter:imperf			polimorf	polimorf
-6886032	Tolkieny	Tolkien	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
-6892073	topielne	topielny	adj:pl:acc:m2.m3.f.n:pos		daw.	polimorf	polimorf
-6892167	topiku	topik	subst:sg:loc:m3	nazwa_pospolita		polimorf	polimorf
-6916555	trąbczany	trąbczanin	depr:pl:nom.acc.voc:m2	nazwa_pospolita		polimorf	polimorf
-6919303	trelleborsku	trelleborski	adjp:dat			polimorf	polimorf
-6930210	troskliwość	troskliwość	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
-6936826	trudnawością	trudnawość	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
-6951256	Trzebuchowskich	Trzebuchowska	subst:pl:loc:f	nazwisko		polimorf	polimorf
-6963611	tubingowych	tubingowy	adj:pl:acc:m1:pos			polimorf	polimorf
-6968721	Tumusinami	Tumusin	subst:pl:inst:m3	nazwa_geograficzna	zwykle_lp	polimorf	polimorf
-6982425	Twitterom	Twitter	subst:pl:dat:m3	nazwa_firmy	zwykle_lp	polimorf	polimorf
-6983787	tybetowego	tybetowy	adj:sg:acc:m1.m2:pos			polimorf	polimorf
-7001230	ubezdźwięcznij	ubezdźwięcznić	impt:sg:sec:perf			polimorf	polimorf
-7024153	udawalski	udawalski	adj:sg:acc:m3:pos			polimorf	polimorf
-7028940	nieudostępnianą	udostępniać	ppas:sg:acc.inst:f:imperf:neg			polimorf	polimorf
-7035566	udziobało	udziobać	praet:sg:n:ter:perf			polimorf	polimorf
-7046298	ugruntowywał	ugruntowywać	praet:sg:m1.m2.m3:ter:imperf			polimorf	polimorf
-7065840	ukontentujesz	ukontentować	fin:sg:sec:perf			polimorf	polimorf
-7078644	ulistnieniami	ulistnić	ger:pl:inst:n:perf:aff		rzad.|term.	polimorf	polimorf
-7129623	uplatasz	uplatać	fin:sg:sec:imperf			polimorf	polimorf
-7137651	upowieściowiłaś	upowieściowić	praet:sg:f:sec:perf			polimorf	polimorf
-7139620	upierzcie	uprać	impt:pl:sec:perf			polimorf	polimorf
-7140402	upraszczaniem	upraszczać	ger:sg:inst:n:imperf:aff			polimorf	polimorf
-7150577	uranometrii	uranometria	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
-7169141	nieusidlonego	usidlić	ppas:sg:gen:m1.m2.m3.n:perf:neg			polimorf	polimorf
-7169718	nieusiekaniach	usiekać	ger:pl:loc:n:imperf:neg			polimorf	polimorf
-7172165	uskrzydlałybyście	uskrzydlać	cond:pl:m2.m3.f.n:sec:imperf			polimorf	polimorf
-7179561	ustateczniałby	ustateczniać	cond:sg:m1.m2.m3:ter:imperf			polimorf	polimorf
-7190276	uszczkniętych	uszczknąć	ppas:pl:acc:m1:perf:aff		form.	polimorf	polimorf
-7192144	uszlachcająco	uszlachcać	pacta			polimorf	polimorf
-7196155	uślinionym	uślinić	ppas:sg:inst.loc:m1.m2.m3.n:perf:aff		daw.	polimorf	polimorf
-7198678	uświadomienie	uświadomić	ger:sg:nom.acc:n:perf:aff			polimorf	polimorf
-7199408	uświerknąwszy	uświerknąć	pant:perf		rzad.	polimorf	polimorf
-7199528	uświetniałabyś	uświetniać	cond:sg:f:sec:imperf			polimorf	polimorf
-7203694	utęsknionych	utęskniony	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
-7210337	utrząchnięci	utrząchnąć	ppas:pl:nom.voc:m1:perf:aff		daw.	polimorf	polimorf
-7211033	nieutrzymaniem	utrzymać	ger:sg:inst:n:perf:neg			polimorf	polimorf
-7218011	nieuwęglanym	uwęglać	ppas:sg:inst.loc:m1.m2.m3.n:imperf:neg			polimorf	polimorf
-7227929	uwspółcześniające	uwspółcześniać	pact:sg:nom.acc.voc:n:imperf:aff			polimorf	polimorf
-7244201	VHF-owi	VHF	subst:sg:dat:m3	nazwa_pospolita		polimorf	polimorf
-7248566	Wadowską	Wadowska	subst:sg:acc:f	nazwisko		polimorf	polimorf
-7259794	Waludo	Waluda	subst:sg:voc:m1	nazwisko		polimorf	polimorf
-7285113	Ważyki	Ważyk	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
-7288425	wątkowemu	wątkowy	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
-7291984	wcementował	wcementować	praet:sg:m1.m2.m3:perf			polimorf	polimorf
-7298102	wczytania	wczytać	ger:pl:nom.acc:n:perf:aff			polimorf	polimorf
-7305620	Weisberger	Weisberger	subst:sg:nom:m1	nazwisko		polimorf	polimorf
-7312779	niewerbowaniom	werbować	ger:pl:dat:n:imperf:neg			polimorf	polimorf
-7319719	weterynarii	weterynaria	subst:pl:gen:f	nazwa_pospolita	hom.	polimorf	polimorf
-7323270	wezykatorii	wezykatoria	subst:pl:gen:f	nazwa_pospolita	hom.|przest.	polimorf	polimorf
-7327770	węgłowych	węgłowy	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
-7327884	węgornikami	węgornik	subst:pl:inst:m3	nazwa_pospolita	ryb.	polimorf	polimorf
-7332976	wgnieżdżał	wgnieżdżać	praet:sg:m1.m2.m3:imperf		daw.	polimorf	polimorf
-7335919	wiato	wiata	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
-7343905	widliczkowatości	widliczkowatość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
-7354815	wielkopowierzchniowego	wielkopowierzchniowy	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
-7375793	Wieśniakach	Wieśniak	subst:pl:loc:m1	nazwisko		polimorf	polimorf
-7386133	Wilgoszcz	Wilgoszcza	subst:pl:gen:f	nazwa_geograficzna	char.	polimorf	polimorf
-7387545	wilkowatej	wilkowaty	adj:sg:loc:f:pos			polimorf	polimorf
-7391459	Winidowi	Winid	subst:sg:dat:m1	nazwisko		polimorf	polimorf
-7407113	witrynki	witrynka	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
-7412957	wkłuwaliby	wkłuwać	cond:pl:m1:ter:imperf			polimorf	polimorf
-7419557	wlewnym	wlewny	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
-7422333	własnopochodny	własnopochodny	adj:sg:acc:m3:pos			polimorf	polimorf
-7440280	wodorowęglanu	wodorowęglan	subst:sg:gen:m3	nazwa_pospolita		polimorf	polimorf
-7451399	Wolanowowi	Wolanów	subst:sg:dat:m3	nazwa_geograficzna		polimorf	polimorf
-7452106	Woleckiej	Wolecka	subst:sg:gen:f	nazwisko		polimorf	polimorf
-7485963	wroślikowate	wroślikowaty	adj:sg:acc:n:pos			polimorf	polimorf
-7506814	współoznaczyłem	współoznaczyć	praet:sg:m1.m2.m3:pri:perf			polimorf	polimorf
-7514343	wstrętność	wstrętność	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
-7530938	wtrysłaś	wtrysnąć	praet:sg:f:sec:perf			polimorf	polimorf
-7550101	wybranego	wybrany	subst:sg:gen.acc:m1	nazwa_pospolita		polimorf	polimorf
-7568141	wyciskałoś	wyciskać	praet:sg:n:sec:imperf			polimorf	polimorf
-7568206	wyciskarce	wyciskarka	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
-7569100	niewycmokane	wycmokać	ppas:sg:nom.acc.voc:n:perf:neg			polimorf	polimorf
-7569374	wycmoktywałeś	wycmoktywać	praet:sg:m1.m2.m3:sec:imperf			polimorf	polimorf
-7587497	niewydukanego	wydukać	ppas:sg:acc:m1.m2:perf:neg			polimorf	polimorf
-7601155	niewyfundowaniu	wyfundować	ger:sg:dat.loc:n:perf:neg			polimorf	polimorf
-7615395	wygubionym	wygubić	ppas:sg:inst.loc:m1.m2.m3.n:perf:aff			polimorf	polimorf
-7628680	wykarmiajmy	wykarmiać	impt:pl:pri:imperf			polimorf	polimorf
-7631033	niewykidanymi	wykidać	ppas:pl:inst:m1.m2.m3.f.n:perf:neg		daw.	polimorf	polimorf
-7648102	wykrztuszającej	wykrztuszać	pact:sg:gen.dat.loc:f:imperf:aff			polimorf	polimorf
-7648955	wykrzywiłyśmy	wykrzywić	praet:pl:m2.m3.f.n:pri:perf			polimorf	polimorf
-7652035	wykursywiłoś	wykursywić	praet:sg:n:sec:perf			polimorf	polimorf
-7659403	wyliniał	wylinieć	praet:sg:m1.m2.m3:ter:perf			polimorf	polimorf
-7666246	wyłupiło	wyłupić	praet:sg:n:ter:perf			polimorf	polimorf
-7666941	wyłuszczającym	wyłuszczać	pact:sg:inst.loc:m1.m2.m3.n:imperf:aff			polimorf	polimorf
-7688131	wymyśliwały	wymyśliwać	praet:pl:m2.m3.f.n:ter:imperf		daw.	polimorf	polimorf
-7695086	niewynurkowywanego	wynurkowywać	ppas:sg:gen:m1.m2.m3.n:imperf:neg			polimorf	polimorf
-7711517	wypierzających	wypierzać	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:aff			polimorf	polimorf
-7715174	wyplecionego	wypleść	ppas:sg:gen:m1.m2.m3.n:perf:aff			polimorf	polimorf
-7718649	wypłukiwaniem	wypłukiwać	ger:sg:inst:n:imperf:aff			polimorf	polimorf
-7759015	Wysina	Wysin	subst:sg:gen:m3	nazwa_geograficzna	zwykle_lp	polimorf	polimorf
-7762997	wysładzasz	wysładzać	fin:sg:sec:imperf			polimorf	polimorf
-7771678	wyspacerowałeś	wyspacerować	praet:sg:m1.m2.m3:sec:perf		rzad.	polimorf	polimorf
-7771775	wyspacjowały	wyspacjować	praet:pl:m2.m3.f.n:ter:perf		rzad.	polimorf	polimorf
-7776888	występne	występny	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
-7781957	niewysubtelnionym	wysubtelnić	ppas:sg:inst.loc:m1.m2.m3.n:perf:neg			polimorf	polimorf
-7783059	wysuwnic	wysuwnica	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
-7801933	niewyśniwanej	wyśniwać	ppas:sg:gen.dat.loc:f:imperf:neg			polimorf	polimorf
-7802325	wyśpiewało	wyśpiewać	praet:sg:n:perf			polimorf	polimorf
-7809027	wyterminował	wyterminować	praet:sg:m1.m2.m3:perf		przest.	polimorf	polimorf
-7814700	niewytrącanym	wytrącać	ppas:pl:dat:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
-7815693	niewytruwającą	wytruwać	pact:sg:acc.inst:f:imperf:neg			polimorf	polimorf
-7817442	wytrząchał	wytrząchać	praet:sg:m1.m2.m3:ter:perf			polimorf	polimorf
-7819979	wytuczaną	wytuczać	ppas:sg:acc.inst:f:imperf:aff			polimorf	polimorf
-7829965	niewywioniętych	wywionąć	ppas:pl:acc:m1:perf:neg		daw.	polimorf	polimorf
-7839823	wyzwalała	wyzwalać	praet:sg:f:ter:imperf			polimorf	polimorf
-7853250	niewzniecających	wzniecać	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
-7861298	zaankrowałyby	zaankrować	cond:pl:m2.m3.f.n:ter:perf		bud.	polimorf	polimorf
-7878271	zabryzgującymi	zabryzgiwać	pact:pl:inst:m1.m2.m3.f.n:imperf:aff			polimorf	polimorf
-7880054	niezabudowująca	zabudowywać	pact:sg:nom.voc:f:imperf:neg			polimorf	polimorf
-7883177	zachachmęcający	zachachmęcać	pact:pl:nom.voc:m1:imperf:aff			polimorf	polimorf
-7884813	zachęcały	zachęcać	praet:pl:m2.m3.f.n:imperf			polimorf	polimorf
-7891359	zachwaściłbym	zachwaścić	cond:sg:m1.m2.m3:pri:perf			polimorf	polimorf
-7894093	zaciekawiłom	zaciekawić	praet:sg:n:pri:perf			polimorf	polimorf
-7913755	niezadrapywaniach	zadrapywać	ger:pl:loc:n:imperf:neg			polimorf	polimorf
-7933270	zagazowałabyś	zagazować	cond:sg:f:sec:perf			polimorf	polimorf
-7935937	zagładzającego	zagładzać	pact:sg:gen:m1.m2.m3.n:imperf:aff			polimorf	polimorf
-7937650	zagłuszarkom	zagłuszarka	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
-7947839	zagrzęzłaś	zagrzęznąć	praet:sg:f:sec:perf		przest.	polimorf	polimorf
-7963407	zakamieniający	zakamieniać	pact:sg:acc:m3:imperf:aff		przest.	polimorf	polimorf
-7970905	niezaklęciom	zakląć	ger:pl:dat:n:perf:neg			polimorf	polimorf
-7976886	zakolędował	zakolędować	praet:sg:m1.m2.m3:ter:perf			polimorf	polimorf
-7978080	zakompleksiałe	zakompleksiały	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
-7981896	niezakotwiczonym	zakotwiczyć	ppas:pl:dat:m1.m2.m3.f.n:perf:neg			polimorf	polimorf
-7983513	zakrawanie	zakrawać	ger:sg:nom.acc:n:imperf:aff			polimorf	polimorf
-7984493	zakręcające	zakręcać	pact:sg:nom.acc.voc:n:imperf:aff			polimorf	polimorf
-7987357	zakrzepnęłaby	zakrzepnąć	cond:sg:f:ter:perf		rzad.	polimorf	polimorf
-7989384	niezaktywizowaną	zaktywizować	ppas:sg:acc.inst:f:perf:neg			polimorf	polimorf
-7996897	zaleskościom	zaleskość	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
-8033993	zanudziłyście	zanudzić	praet:pl:m2.m3.f.n:sec:perf			polimorf	polimorf
-8040508	zapachnęły	zapachnąć	praet:pl:m2.m3.f.n:perf			polimorf	polimorf
-8040863	niezapadaniach	zapadać	ger:pl:loc:n:imperf:neg			polimorf	polimorf
-8062762	Zapotockim	Zapotocka	subst:pl:dat:f	nazwisko		polimorf	polimorf
-8064174	niezapozwanie	zapozwać	ger:sg:nom.acc:n:perf:neg		przest.	polimorf	polimorf
-8067693	zaprorokowałobym	zaprorokować	cond:sg:n:pri:perf		rzad.	polimorf	polimorf
-8067801	zaprosiłyście	zaprosić	praet:pl:m2.m3.f.n:sec:perf			polimorf	polimorf
-8072454	zaprzęgowej	zaprzęgowy	adj:sg:gen:f:pos			polimorf	polimorf
-8072808	zaprzychodowanego	zaprzychodować	ppas:sg:acc:m1.m2:perf:aff		form.	polimorf	polimorf
-8073222	zaprzysięgaliście	zaprzysięgać	praet:pl:m1:sec:imperf			polimorf	polimorf
-8078376	niezarastana	zarastać	ppas:sg:nom.voc:f:imperf:neg			polimorf	polimorf
-8085492	niezarubrykowane	zarubrykować	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:neg			polimorf	polimorf
-8114468	zasupływaliśmy	zasupływać	praet:pl:m1:pri:imperf			polimorf	polimorf
-8120208	niezaszczurzeniom	zaszczurzyć	ger:pl:dat:n:perf:neg		rzad.	polimorf	polimorf
-8130404	niezaśniedzeniu	zaśniedzieć	ger:sg:dat.loc:n:perf:neg			polimorf	polimorf
-8133993	zataczarzom	zataczarz	subst:pl:dat:m1	nazwa_pospolita	rzad.	polimorf	polimorf
-8134381	niezatamowywaniom	zatamowywać	ger:pl:dat:n:imperf:neg		rzad.	polimorf	polimorf
-8135208	niezatarasowaniach	zatarasować	ger:pl:loc:n:perf:neg			polimorf	polimorf
-8145657	zatumaniano	zatumaniać	imps:imperf			polimorf	polimorf
-8148531	zatynkowaniom	zatynkować	ger:pl:dat:n:perf:aff			polimorf	polimorf
-8165933	Zawitałę	Zawitała	subst:sg:acc:f	nazwa_geograficzna		polimorf	polimorf
-8172287	niezawulkanizowane	zawulkanizować	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:neg			polimorf	polimorf
-8189574	zbiornia	zbiornia	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
-8216622	zdepopularyzowało	zdepopularyzować	praet:sg:n:ter:perf			polimorf	polimorf
-8227215	Zdrowakach	Zdrowak	subst:pl:loc:m1	nazwisko		polimorf	polimorf
-8240599	zegnałabym	zegnać	cond:sg:f:pri:perf			polimorf	polimorf
-8244610	zemst	zemsta	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
-8263506	zeszlifowywała	zeszlifowywać	praet:sg:f:imperf			polimorf	polimorf
-8285653	zgorączkowanym	zgorączkować	ppas:sg:inst.loc:m1.m2.m3.n:perf:aff			polimorf	polimorf
-8297587	zhomogenizowała	zhomogenizować	praet:sg:f:ter:perf			polimorf	polimorf
-8313486	zintegrujcie	zintegrować	impt:pl:sec:perf			polimorf	polimorf
-8314523	ziołu	zioło	subst:sg:dat:n:ncol	nazwa_pospolita		polimorf	polimorf
-8315535	niezironizowanego	zironizować	ppas:sg:acc:m1.m2:perf:neg			polimorf	polimorf
-8334736	niezłoszczeniach	złościć	ger:pl:loc:n:imperf:neg			polimorf	polimorf
-8334957	złośliwszych	złośliwy	adj:pl:gen:m1.m2.m3.f.n:com			polimorf	polimorf
-8348253	zmądrowaniami	zmądrować	ger:pl:inst:n:perf:aff		daw.	polimorf	polimorf
-8352654	zmiennopłata	zmiennopłat	subst:sg:gen:m3	nazwa_pospolita	lotn.	polimorf	polimorf
-8362511	zmówili	zmówić	praet:pl:m1:perf			polimorf	polimorf
-8363190	zmróżka	zmróżka	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
-8385989	niezohydzony	zohydzić	ppas:sg:nom.voc:m1.m2.m3:perf:neg			polimorf	polimorf
-8420452	zsuwiskom	zsuwisko	subst:pl:dat:n:ncol	nazwa_pospolita		polimorf	polimorf
-8420884	zsyntetyzowanych	zsyntetyzować	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff			polimorf	polimorf
-8423552	zślepnięciem	zślepnąć	ger:sg:inst:n:perf:aff		daw.	polimorf	polimorf
-8431193	zwalnialnych	zwalnialny	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
-8431707	niezwałujące	zwałować	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:neg			polimorf	polimorf
-8439604	zwierceniem	zwiercić	ger:sg:inst:n:perf:aff			polimorf	polimorf
-8449910	zwroszyłom	zwroszyć	praet:sg:n:pri:perf		rzad.	polimorf	polimorf
-8454968	zygzakówkom	zygzakówka	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
-8457213	niezzuchwalonych	zzuchwalić	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:neg		daw.	polimorf	polimorf
-8466622	żalniki	żalnik	subst:pl:nom.acc.voc:m3	nazwa_pospolita		polimorf	polimorf
-8471195	żądlmy	żądlić	impt:pl:pri:imperf			polimorf	polimorf
-8478875	nieżenowaniach	żenować	ger:pl:loc:n:imperf:neg			polimorf	polimorf
-8496183	żwanieckiemu	żwaniecki	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
-8499701	Żylińską	Żylińska	subst:sg:acc:f	nazwisko		polimorf	polimorf
+form	lemma	tag	name_category	qualifier	dataset	sources
+abchaski	abchaski	adj:sg:acc:m3:pos			polimorf	polimorf
+absolutystycznościach	absolutystyczność	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+absolutystycznych	absolutystyczny	adj:pl:acc:m1:pos			polimorf	polimorf
+adrenalinowe	adrenalinowy	adj:sg:nom.voc:n:pos			polimorf	polimorf
+aerosolowałby	aerosolować	cond:sg:m1.m2.m3:ter:imperf			polimorf	polimorf
+Afrykanerki	Afrykanerka	subst:sg:gen:f	nazwa_pospolita	etn.	polimorf	polimorf
+agroekologiczności	agroekologiczność	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
+Alberskimi	Alberski	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+alkoholizować	alkoholizować	inf:imperf			polimorf	polimorf
+amstaf	amstaf	subst:sg:nom:m2	nazwa_pospolita		polimorf	polimorf
+anaforami	anafora	subst:pl:inst:f	nazwa_pospolita	lit.	polimorf	polimorf
+antyarytmicznych	antyarytmiczny	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+antypaństwowej	antypaństwowy	adj:sg:dat:f:pos			polimorf	polimorf
+antyradzieckości	antyradzieckość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+antysanacyjni	antysanacyjny	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+arfianością	arfianość	subst:sg:inst:f	nazwa_pospolita	przest.	polimorf	polimorf
+arteriosklerotycznością	arteriosklerotyczność	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+Asahele	Asahel	depr:pl:nom.acc.voc:m2	imię	zwykle_lp	polimorf	polimorf
+asercjach	asercja	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+atrialną	atrialny	adj:sg:inst:f:pos			polimorf	polimorf
+attykową	attykowy	adj:sg:acc:f:pos			polimorf	polimorf
+awanturne	awanturny	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
+awarskościami	awarskość	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
+bagnecik	bagnecik	subst:sg:nom.acc:m3	nazwa_pospolita		polimorf	polimorf
+baldaszkowemu	baldaszkowy	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+Bałkarii	Bałkaria	subst:sg:gen:f	nazwa_geograficzna		polimorf	polimorf
+bałwochwalskie	bałwochwalski	adj:sg:nom.voc:n:pos		daw.	polimorf	polimorf
+barbizończyki	barbizończyk	depr:pl:nom.acc.voc:m2	nazwa_pospolita		polimorf	polimorf
+baronostwo	baronostwo	subst:sg:nom.acc.voc:n:ncol	nazwa_pospolita		polimorf	polimorf
+bezlistne	bezlistne	subst:pl:nom.acc.voc:n:pt	nazwa_pospolita		polimorf	polimorf
+bezsennego	bezsenny	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+białodunajecki	białodunajecki	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+biobójczym	biobójczy	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
+Błońskie	Błoński	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
+bieńcach	bniec	subst:pl:loc:m3	nazwa_pospolita	bot.	polimorf	polimorf
+bogoryjskości	bogoryjskość	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
+Boguchwałowicom	Boguchwałowice	subst:pl:dat:n:pt	nazwa_geograficzna	rzad.	polimorf	polimorf
+bokserką	bokserka	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+bokserowatościom	bokserowatość	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+bolerem	bolero	subst:sg:inst:n:ncol	nazwa_pospolita		polimorf	polimorf
+Bomby	Bomba	subst:pl:nom.acc.voc:f	nazwisko		polimorf	polimorf
+bonisławskim	bonisławski	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
+bracenie	bracić	ger:sg:nom.acc:n:imperf:aff		daw.	polimorf	polimorf
+brakowość	brakowość	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+brudniły	brudnić	praet:pl:m2.m3.f.n:ter:imperf		rzad.	polimorf	polimorf
+Budzikurem	Budzikur	subst:sg:inst:m1	nazwisko		polimorf	polimorf
+bukaciarnią	bukaciarnia	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+buraczarzach	buraczarz	subst:pl:loc:m2	nazwa_pospolita	rzad.|łow.	polimorf	polimorf
+burgrabiła	burgrabić	praet:sg:f:imperf		daw.	polimorf	polimorf
+bursztynki	bursztynka	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+Buszowskich	Buszowski	subst:pl:loc:m1	nazwisko		polimorf	polimorf
+całkowanych	całkować	ppas:pl:acc:m1:imperf:aff			polimorf	polimorf
+carcinogenami	carcinogen	subst:pl:inst:m3	nazwa_pospolita		polimorf	polimorf
+ceremoniowałbyś	ceremoniować	cond:sg:m1.m2.m3:sec:imperf			polimorf	polimorf
+charczący	charczący	adj:sg:acc:m3:pos			polimorf	polimorf
+Chatkiewiczowie	Chatkiewicz	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+niechłodnięcie	chłodnąć	ger:sg:nom.acc:n:imperf:neg			polimorf	polimorf
+Chociejowie	Chociej	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+chondrodystrofię	chondrodystrofia	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+chórmistrzowskie	chórmistrzowski	adj:sg:acc:n:pos			polimorf	polimorf
+chwałowickich	chwałowicki	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+ciepliłaś	cieplić	praet:sg:f:sec:imperf		przest.	polimorf	polimorf
+ciężkowiczanka	ciężkowiczanka	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+cirrocumulusami	cirrocumulus	subst:pl:inst:m2	nazwa_pospolita	meteor.	polimorf	polimorf
+niecudowaniach	cudować	ger:pl:loc:n:imperf:neg		daw.	polimorf	polimorf
+cycatych	cycaty	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+czartoryjskich	czartoryjski	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+Czenczek	Czenczek	subst:sg:nom:m1	nazwisko		polimorf	polimorf
+czerniewickości	czerniewickość	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
+Czmiela	Czmiel	subst:sg:gen.acc:m1	nazwisko		polimorf	polimorf
+Darczu	Darcz	subst:sg:voc:m1	nazwisko		polimorf	polimorf
+decernatom	decernat	subst:pl:dat:m3	nazwa_pospolita	daw.	polimorf	polimorf
+Dedalusy	Dedalus	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
+dekomercjalizacyjnemu	dekomercjalizacyjny	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+demonologiczną	demonologiczny	adj:sg:inst:f:pos			polimorf	polimorf
+Demskich	Demska	subst:pl:loc:f	nazwisko		polimorf	polimorf
+niedeszyfrowaniu	deszyfrować	ger:sg:dat.loc:n:imperf:neg		przest.	polimorf	polimorf
+diakonijnościami	diakonijność	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
+dialogizujące	dialogizować	pact:sg:nom.acc.voc:n:imperf:aff			polimorf	polimorf
+dioksanem	dioksan	subst:sg:inst:m3	nazwa_pospolita		polimorf	polimorf
+Dobroczyńskich	Dobroczyńska	subst:pl:gen:f	nazwisko		polimorf	polimorf
+dogniłabyś	dognić	cond:sg:f:sec:perf			polimorf	polimorf
+niedogradzaniu	dogradzać	ger:sg:dat.loc:n:imperf:neg			polimorf	polimorf
+niedogrzewających	dogrzewać	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
+doktorskim	doktorski	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
+dolickich	dolicki	adj:pl:acc:m1:pos			polimorf	polimorf
+niedomicylowanych	domicylować	ppas:pl:acc:m1:imperf:neg		handl.	polimorf	polimorf
+donosiłyby	donosić	cond:pl:m2.m3.f.n:ter:perf			polimorf	polimorf
+najdostojniejsze	dostojny	adj:sg:acc:n:sup			polimorf	polimorf
+dośledzonej	dośledzić	ppas:sg:gen.dat.loc:f:perf:aff			polimorf	polimorf
+dotaszczyłyby	dotaszczyć	cond:pl:m2.m3.f.n:ter:perf			polimorf	polimorf
+Drążykowi	Drążyk	subst:sg:dat:m1	nazwisko		polimorf	polimorf
+drobnicie	drobnić	fin:pl:sec:imperf			polimorf	polimorf
+dryndoleniu	dryndolić	ger:sg:dat.loc:n:imperf:aff			polimorf	polimorf
+drzewiarką	drzewiarka	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+Dukielskimi	Dukielska	subst:pl:inst:f	nazwisko		polimorf	polimorf
+dumniały	dumnieć	praet:pl:m2.m3.f.n:imperf		rzad.	polimorf	polimorf
+dunajskim	dunajski	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
+Durham	Durham	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:n:ncol	nazwa_geograficzna	zwykle_lp	polimorf	polimorf
+dwudziestojednoletniemu	dwudziestojednoletni	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+dwuuszno	dwuuszny	adja			polimorf	polimorf
+dymnicową	dymnicowy	adj:sg:acc:f:pos			polimorf	polimorf
+dystylowałaby	dystylować	cond:sg:f:ter:imperf		daw.	polimorf	polimorf
+dziadkach	dziadek	subst:pl:loc:m1	nazwa_pospolita		polimorf	polimorf
+dziadowokłodzkie	dziadowokłodzki	adj:sg:acc:n:pos			polimorf	polimorf
+Dziarmagowskich	Dziarmagowski	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
+dziecińcem	dzieciniec	subst:sg:inst:m3	nazwa_pospolita		polimorf	polimorf
+Dźwigał	Dźwigał	subst:sg:nom:m1	nazwisko		polimorf	polimorf
+Effelu	Effel	subst:sg:loc:m1	nazwisko		polimorf	polimorf
+egiptologowie	egiptolog	subst:pl:nom.voc:m1	nazwa_pospolita		polimorf	polimorf
+ekshaustorowi	ekshaustor	subst:sg:dat:m3	nazwa_pospolita		polimorf	polimorf
+nieekskludowanych	ekskludować	ppas:pl:gen.loc:m1.m2.m3.f.n:imperf.perf:neg		daw.	polimorf	polimorf
+najelastyczniejszej	elastyczny	adj:sg:gen:f:sup			polimorf	polimorf
+elektroforetycznego	elektroforetyczny	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+elektrowiercie	elektrowiert	subst:sg:loc:m3	nazwa_pospolita		polimorf	polimorf
+emancypant	emancypant	subst:sg:nom:m1	nazwa_pospolita	daw.	polimorf	polimorf
+enterolicie	enterolit	subst:sg:voc:m3	nazwa_pospolita		polimorf	polimorf
+epigramatyczki	epigramatyczka	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+epokowe	epokowy	adj:sg:nom.voc:n:pos			polimorf	polimorf
+erlang	erlang	subst:sg:nom.acc:m3	nazwa_pospolita		polimorf	polimorf
+najestetyczniejsze	estetyczny	adj:pl:nom.voc:m2.m3.f.n:sup			polimorf	polimorf
+ewolucyjno	ewolucyjny	adja			polimorf	polimorf
+Falbo	Falba	subst:sg:voc:m1	nazwisko		polimorf	polimorf
+farsopisarstwa	farsopisarstwo	subst:sg:gen:n:ncol	nazwa_pospolita		polimorf	polimorf
+fastfoodowy	fastfoodowy	adj:sg:acc:m3:pos			polimorf	polimorf
+filhellenie	filhellen	subst:sg:loc:m1	nazwa_pospolita		polimorf	polimorf
+formacje	formacja	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+fornirowałyście	fornirować	praet:pl:m2.m3.f.n:sec:imperf			polimorf	polimorf
+fortugałów	fortugał	subst:pl:gen:m3	nazwa_pospolita		polimorf	polimorf
+frezowałyśmy	frezować	praet:pl:m2.m3.f.n:pri:imperf		techn.	polimorf	polimorf
+galabii	galabija	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+gałęziłabym	gałęzić	cond:sg:f:pri:imperf			polimorf	polimorf
+Garbulowie	Garbula	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+Garzteckiemu	Garztecki	subst:sg:dat:m1	nazwisko		polimorf	polimorf
+gastrektomia	gastrektomia	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+gęślowymi	gęślowy	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
+giżycku	giżycki	adjp:dat			polimorf	polimorf
+glicyną	glicyna	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+głownianinie	głownianin	subst:sg:loc:m1	nazwa_pospolita		polimorf	polimorf
+gorącożółtością	gorącożółtość	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+niegorsowanych	gorsować	ppas:pl:gen.loc:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
+Goyę	Goya	subst:sg:acc:m1	nazwisko		polimorf	polimorf
+górskokalwaryjsko	górskokalwaryjski	adja			polimorf	polimorf
+grawerujących	grawerować	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:aff			polimorf	polimorf
+Grelochów	Greloch	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
+Greszkiewiczom	Greszkiewicz	subst:pl:dat:m1	nazwisko		polimorf	polimorf
+gromadników	gromadnik	subst:pl:gen:m2	nazwa_pospolita	zool.	polimorf	polimorf
+Grudowa	Grudów	subst:sg:gen:m3	nazwa_geograficzna		polimorf	polimorf
+niegrypsaniem	grypsać	ger:sg:inst:n:imperf:neg			polimorf	polimorf
+Grzegorzówko	Grzegorzówka	subst:sg:voc:f	nazwa_geograficzna		polimorf	polimorf
+Grzejszczyku	Grzejszczyk	subst:sg:voc:m1	nazwisko		polimorf	polimorf
+halerzyka	halerzyk	subst:sg:gen:m3	nazwa_pospolita		polimorf	polimorf
+hamuję	hamować	fin:sg:pri:imperf			polimorf	polimorf
+Harlę	Harla	subst:sg:acc:m1	nazwisko		polimorf	polimorf
+hartnej	hartny	adj:sg:dat:f:pos		daw.	polimorf	polimorf
+hematofagowi	hematofag	subst:sg:dat:m2	nazwa_pospolita		polimorf	polimorf
+himalajskie	himalajski	adj:sg:acc:n:pos			polimorf	polimorf
+hulałyby	hulać	cond:pl:m2.m3.f.n:ter:imperf			polimorf	polimorf
+iberoamerykańskości	iberoamerykańskość	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
+incognito	incognito	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:n:ncol	nazwa_pospolita		polimorf	polimorf
+indoktrynacyjności	indoktrynacyjność	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+instruktorkach	instruktorka	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+intergranularne	intergranularny	adj:sg:acc:n:pos			polimorf	polimorf
+istryjskości	istryjskość	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+jabłecznym	jabłeczny	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
+Jacyku	Jacyk	subst:sg:voc:m1	nazwisko		polimorf	polimorf
+Jakubasom	Jakubas	subst:pl:dat:m1	nazwisko		polimorf	polimorf
+Jaszewskim	Jaszewska	subst:pl:dat:f	nazwisko		polimorf	polimorf
+Jędrzejewiczom	Jędrzejewicz	subst:pl:dat:m1	nazwisko		polimorf	polimorf
+Jurakami	Jurak	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+kajdan	kajdany	subst:pl:gen:n:pt	nazwa_pospolita		polimorf	polimorf
+kamieńskim	kamieński	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+Kapałkom	Kapałka	subst:pl:dat:m1	nazwisko		polimorf	polimorf
+Kapłoniaka	Kapłoniak	subst:sg:gen.acc:m1	nazwisko		polimorf	polimorf
+katafalkowi	katafalkowy	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+katamnezy	katamneza	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+kątowatego	kątowaty	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+Kikielą	Kikiela	subst:sg:inst:m1	nazwisko		polimorf	polimorf
+Klamka	Klamka	subst:sg:nom:m1	nazwisko		polimorf	polimorf
+klękałbyś	klękać	cond:sg:m1.m2.m3:sec:imperf			polimorf	polimorf
+klozetowym	klozetowy	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
+kłębiłyby	kłębić	cond:pl:m2.m3.f.n:ter:imperf			polimorf	polimorf
+niekłębującego	kłębować	pact:sg:acc:m1.m2:imperf:neg		przest.	polimorf	polimorf
+Kobierzycka	Kobierzycko	subst:pl:nom.acc.voc:n:ncol	nazwa_geograficzna		polimorf	polimorf
+kocołowałeś	kocołować	praet:sg:m1.m2.m3:sec:imperf		rzad.	polimorf	polimorf
+Koczaskich	Koczaski	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
+koczkodanikach	koczkodanik	subst:pl:loc:m2	nazwa_pospolita		polimorf	polimorf
+koksujące	koksować	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff			polimorf	polimorf
+kołdrzarski	kołdrzarski	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+komikowalibyśmy	komikować	cond:pl:m1:pri:imperf		rzad.	polimorf	polimorf
+Kondrajcami	Kondrajec	subst:pl:inst:m3	nazwa_geograficzna		polimorf	polimorf
+koniugowałybyśmy	koniugować	cond:pl:m2.m3.f.n:pri:imperf			polimorf	polimorf
+konspektowych	konspektowy	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+niekonsternowań	konsternować	ger:pl:gen:n:imperf:neg			polimorf	polimorf
+niekonsumujący	konsumować	pact:sg:acc:m3:imperf:neg		form.	polimorf	polimorf
+konszachtujące	konszachtować	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff			polimorf	polimorf
+Korczyca	Korczyc	subst:sg:gen.acc:m1	nazwisko		polimorf	polimorf
+korytarzowcem	korytarzowiec	subst:sg:inst:m3	nazwa_pospolita		polimorf	polimorf
+kosynierze	kosynier	subst:sg:loc:m1	nazwa_pospolita		polimorf	polimorf
+Kotomskim	Kotomski	subst:sg:loc:m1	nazwisko		polimorf	polimorf
+Krakę	Kraka	subst:sg:acc:m1	nazwisko		polimorf	polimorf
+krempińskościach	krempińskość	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+Kruszy	Krusza	subst:sg:dat.loc:f	nazwa_geograficzna		polimorf	polimorf
+Krzyżakowi	Krzyżak	subst:sg:dat:m1	nazwa_pospolita		polimorf	polimorf
+Kubertowie	Kubert	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+Kuboszów	Kubosz	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
+Kundach	Kunda	subst:pl:loc:f	nazwisko		polimorf	polimorf
+kurowiankom	kurowianka	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+Kutkowskim	Kutkowski	subst:pl:dat:m1	nazwisko		polimorf	polimorf
+Kutowskich	Kutowski	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
+kwantuńskich	kwantuński	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+lantan	lantan	subst:sg:nom.acc:m3	nazwa_pospolita		polimorf	polimorf
+Leckach	Lecka	subst:pl:loc:f	nazwa_geograficzna		polimorf	polimorf
+Leonkiem	Leonek	subst:sg:inst:m1	imię		polimorf	polimorf
+Lewikowskich	Lewikowska	subst:pl:gen:f	nazwisko		polimorf	polimorf
+leżakowanego	leżakować	ppas:sg:acc:m1.m2:imperf:aff			polimorf	polimorf
+ligemantów	ligemant	subst:pl:gen:m3	nazwa_pospolita		polimorf	polimorf
+liryczkom	liryczka	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+Loacha	Loach	subst:sg:gen.acc:m1	nazwisko		polimorf	polimorf
+lojalistycznej	lojalistyczny	adj:sg:loc:f:pos			polimorf	polimorf
+Lubogosta	Lubogost	subst:sg:gen.acc:m1	imię		polimorf	polimorf
+Lutymi	Lute	subst:pl:inst:n:ncol	nazwa_geograficzna		polimorf	polimorf
+Lutrzykowskim	Lutrzykowski	subst:sg:loc:m1	nazwisko		polimorf	polimorf
+Łabusiami	Łabuś	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+ładowało	ładować	praet:sg:n:imperf		przest.	polimorf	polimorf
+Łazarzami	Łazarze	subst:pl:inst:n:pt	nazwa_geograficzna	rzad.	polimorf	polimorf
+łupieżczy	łupieżczy	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+mainstreamowością	mainstreamowość	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+majuskule	majuskula	subst:pl:nom.acc.voc:f	nazwa_pospolita	daw.	polimorf	polimorf
+Maleszewskie	Maleszewski	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
+mamunach	mamuna	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+masztowatej	masztowaty	adj:sg:dat:f:pos			polimorf	polimorf
+mazowizmy	mazowizm	subst:pl:nom.acc.voc:m3	nazwa_pospolita		polimorf	polimorf
+mazurzyło	mazurzyć	praet:sg:n:ter:imperf		jęz.	polimorf	polimorf
+Mączkę	Mączka	subst:sg:acc:f	nazwisko		polimorf	polimorf
+meblarzach	meblarz	subst:pl:loc:m1	nazwa_pospolita	rzad.	polimorf	polimorf
+meklera	mekler	subst:sg:gen.acc:m1	nazwa_pospolita	przest.	polimorf	polimorf
+Mercksy	Merckx	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
+Meredyka	Meredyk	subst:sg:gen.acc:m1	nazwisko		polimorf	polimorf
+messyńskiej	messyński	adj:sg:gen:f:pos			polimorf	polimorf
+Mianowskiej	Mianowska	subst:sg:dat.loc:f	nazwisko		polimorf	polimorf
+mielnickiej	mielnicki	adj:sg:dat:f:pos			polimorf	polimorf
+międzyparlamentarne	międzyparlamentarny	adj:sg:nom.voc:n:pos			polimorf	polimorf
+minowaliście	minować	praet:pl:m1:sec:imperf			polimorf	polimorf
+Młynki	Młynek	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
+mocowały	mocować	praet:pl:m2.m3.f.n:ter:imperf			polimorf	polimorf
+monitowane	monitować	ppas:sg:nom.acc.voc:n:imperf:aff			polimorf	polimorf
+monochromiom	monochromia	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+montrealskości	montrealskość	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
+morfometrycznością	morfometryczność	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+motorowych	motorowa	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+motywiczną	motywiczny	adj:sg:acc:f:pos			polimorf	polimorf
+muflonom	muflon	subst:pl:dat:m2	nazwa_pospolita		polimorf	polimorf
+Mulków	Mulka	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
+Musiejukowie	Musiejuk	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+muzykanckie	muzykancki	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
+nabajdurzyłaby	nabajdurzyć	cond:sg:f:ter:perf			polimorf	polimorf
+nabrzmiewałbym	nabrzmiewać	cond:sg:m1.m2.m3:pri:imperf			polimorf	polimorf
+nadludzkości	nadludzkość	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+nienadmuchującym	nadmuchiwać	pact:pl:dat:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
+nadwątlaniom	nadwątlać	ger:pl:dat:n:imperf:aff			polimorf	polimorf
+nadwiniętą	nadwinąć	ppas:sg:acc.inst:f:perf:aff		daw.	polimorf	polimorf
+nienadyktowanych	nadyktować	ppas:pl:acc:m1:perf:neg			polimorf	polimorf
+nagrodzenia	nagrodzić	ger:pl:nom.acc:n:perf:aff			polimorf	polimorf
+nienajdowań	najdować	ger:pl:gen:n:imperf:neg		daw.	polimorf	polimorf
+Nalewajko	Nalewajka	subst:sg:voc:f	nazwisko		polimorf	polimorf
+nalodkom	nalodek	subst:pl:dat:m3	nazwa_pospolita	gwar.	polimorf	polimorf
+nienaoliwianego	naoliwiać	ppas:sg:gen:m1.m2.m3.n:imperf:neg			polimorf	polimorf
+napięciowa	napięciowy	adj:sg:nom.voc:f:pos			polimorf	polimorf
+nienapokutowaniach	napokutować	ger:pl:loc:n:perf:neg			polimorf	polimorf
+napoluję	napolować	fin:sg:pri:perf			polimorf	polimorf
+naprostowałybyście	naprostować	cond:pl:m2.m3.f.n:sec:perf			polimorf	polimorf
+narodotwórczości	narodotwórczość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+nienaruszani	naruszać	ppas:pl:nom.voc:m1:imperf:neg			polimorf	polimorf
+naszczekałoby	naszczekać	cond:sg:n:ter:perf			polimorf	polimorf
+nienazwyczajonej	nazwyczaić	ppas:sg:gen.dat.loc:f:perf:neg		daw.	polimorf	polimorf
+nektoniczny	nektoniczny	adj:sg:acc:m3:pos			polimorf	polimorf
+nęceniem	nęcić	ger:sg:inst:n:imperf:aff			polimorf	polimorf
+nieamitotyczność	nieamitotyczność	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+nieanalnych	nieanalny	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+nieanorganicznym	nieanorganiczny	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
+nieantyalkoholowych	nieantyalkoholowy	adj:pl:acc:m1:pos			polimorf	polimorf
+nieantykoncepcyjnościom	nieantykoncepcyjność	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+nieantymiłosne	nieantymiłosny	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
+nieantynatowskiego	nieantynatowski	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+niearchiwalnej	niearchiwalny	adj:sg:dat:f:pos			polimorf	polimorf
+niebarbarsko	niebarbarsko	adv:pos			polimorf	polimorf
+niebezkonturowość	niebezkonturowość	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+niebezzałogową	niebezzałogowy	adj:sg:inst:f:pos			polimorf	polimorf
+niecyjanooctowymi	niecyjanooctowy	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
+nieczynowatości	nieczynowatość	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
+niećwierćarkuszowe	niećwierćarkuszowy	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
+niedenudacyjnego	niedenudacyjny	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+niedługaśności	niedługaśność	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
+niedrobnoowocową	niedrobnoowocowy	adj:sg:inst:f:pos			polimorf	polimorf
+niedwóchsetletnia	niedwóchsetletni	adj:sg:nom.voc:f:pos			polimorf	polimorf
+niedziwackim	niedziwacki	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+nieendokryptnych	nieendokryptny	adj:pl:acc:m1:pos			polimorf	polimorf
+niefutrzane	niefutrzany	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
+niegoławości	niegoławość	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
+niehigrofilnego	niehigrofilny	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+niehospodyński	niehospodyński	adj:sg:acc:m3:pos			polimorf	polimorf
+nieinfraczerwonego	nieinfraczerwony	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+nieintruzywnym	nieintruzywny	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+niejajkowość	niejajkowość	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+niejęzyczkowatej	niejęzyczkowaty	adj:sg:dat:f:pos			polimorf	polimorf
+niekaleciańską	niekaleciański	adj:sg:inst:f:pos			polimorf	polimorf
+niekapepowskościach	niekapepowskość	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+niekenotronową	niekenotronowy	adj:sg:inst:f:pos			polimorf	polimorf
+niekomarowaty	niekomarowaty	adj:sg:acc:m3:pos			polimorf	polimorf
+niekrasnosielecka	niekrasnosielecki	adj:sg:nom.voc:f:pos			polimorf	polimorf
+niekrążkowym	niekrążkowy	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+niekruchości	niekruchość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+niekrupczatości	niekrupczatość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+niekucana	niekucany	adj:sg:nom.voc:f:pos			polimorf	polimorf
+niekumatego	niekumaty	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+niekyreńskie	niekyreński	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
+nieleopardowego	nieleopardowy	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+niełaciastą	niełaciasty	adj:sg:acc:f:pos			polimorf	polimorf
+nieładowniczości	nieładowniczość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+niemanicheistycznych	niemanicheistyczny	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+niemaźniczości	niemaźniczość	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
+niemiękińskiemu	niemiękiński	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+niemimochętnym	niemimochętny	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+niemlecznożółtą	niemlecznożółty	adj:sg:inst:f:pos			polimorf	polimorf
+niemoderującym	niemoderujący	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
+niemordzkiej	niemordzki	adj:sg:dat:f:pos			polimorf	polimorf
+nienaradczego	nienaradczy	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+nieneoprenowych	nieneoprenowy	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+nienikozyjskim	nienikozyjski	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+nieniskokaloryczni	nieniskokaloryczny	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+nieociągający	nieociągający	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+nieodległej	nieodległy	adj:sg:gen:f:pos			polimorf	polimorf
+nieodorologiczni	nieodorologiczny	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+nieodwodnieniowi	nieodwodnieniowy	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+nieokrąglutki	nieokrąglutki	adj:sg:acc:m3:pos			polimorf	polimorf
+nieokresowych	nieokresowy	adj:pl:acc:m1:pos			polimorf	polimorf
+nieokwitym	nieokwity	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
+niepentagramowym	niepentagramowy	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+niepiktorialni	niepiktorialny	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+niepiłowej	niepiłowy	adj:sg:gen:f:pos			polimorf	polimorf
+niepiszczackie	niepiszczacki	adj:sg:nom.voc:n:pos			polimorf	polimorf
+niepizdowaty	niepizdowaty	adj:sg:nom.voc:m1.m2.m3:pos		wulg.	polimorf	polimorf
+niepoblakłemu	niepoblakły	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+niepodciętość	niepodciętość	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+niepodzwrotnikowe	niepodzwrotnikowy	adj:sg:nom.voc:n:pos			polimorf	polimorf
+niepogorzelczych	niepogorzelczy	adj:pl:acc:m1:pos			polimorf	polimorf
+niepopielarską	niepopielarski	adj:sg:inst:f:pos			polimorf	polimorf
+nieposierpniowy	nieposierpniowy	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+niepozajądrowe	niepozajądrowy	adj:sg:nom.voc:n:pos			polimorf	polimorf
+niepręgowatość	niepręgowatość	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+nieproszącym	nieproszący	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+niepróżniutkich	niepróżniutki	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+nieprzedromantyczności	nieprzedromantyczność	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
+nieprzedrzymskiej	nieprzedrzymski	adj:sg:gen:f:pos			polimorf	polimorf
+nieprzelękłym	nieprzelękły	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+nieprzygotowawczości	nieprzygotowawczość	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
+nieprzywięziennemu	nieprzywięzienny	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+nierakotwórczej	nierakotwórczy	adj:sg:loc:f:pos			polimorf	polimorf
+nieraniusieńkiemu	nieraniusieńki	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+nierarytalnościom	nierarytalność	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+niereferencjalnych	niereferencjalny	adj:pl:acc:m1:pos			polimorf	polimorf
+nierepublikanckich	nierepublikancki	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+nierękoskrzydłościom	nierękoskrzydłość	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+nierombościenne	nierombościenny	adj:sg:nom.voc:n:pos			polimorf	polimorf
+nieropuchowate	nieropuchowaty	adj:sg:nom.voc:n:pos			polimorf	polimorf
+nierozchlupotaności	nierozchlupotaność	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+nieróżnicujące	nieróżnicujący	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
+nieróżnogłose	nieróżnogłosy	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
+nieróżowożółtemu	nieróżowożółty	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+nierybińska	nierybiński	adj:sg:nom.voc:f:pos			polimorf	polimorf
+niesaficzność	niesaficzność	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+nieskończonym	nieskończony	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
+nieskorpenokształtnym	nieskorpenokształtny	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+niesłomitowych	niesłomitowy	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+niesłotni	niesłotny	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+niesmogowościami	niesmogowość	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
+niesokolskiego	niesokolski	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+niestechiometrycznej	niestechiometryczny	adj:sg:gen:f:pos			polimorf	polimorf
+niesuborbitalnego	niesuborbitalny	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+nieszacująco	nieszacująco	adv:pos			polimorf	polimorf
+nieszalowości	nieszalowość	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
+nieszczudłowatościami	nieszczudłowatość	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
+niesześcioipółgodzinnemu	niesześcioipółgodzinny	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+nietabunowa	nietabunowy	adj:sg:nom.voc:f:pos			polimorf	polimorf
+nietrzeszczące	nietrzeszczący	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
+nieuliczkarskich	nieuliczkarski	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+nieuniseksualne	nieuniseksualny	adj:sg:acc:n:pos			polimorf	polimorf
+Nieużyłom	Nieużyła	subst:pl:dat:m1	nazwisko		polimorf	polimorf
+niewągrowatościom	niewągrowatość	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+niewiaderkowe	niewiaderkowy	adj:sg:nom.voc:n:pos			polimorf	polimorf
+niewielkonakładowy	niewielkonakładowy	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+niewielopłciowej	niewielopłciowy	adj:sg:gen:f:pos			polimorf	polimorf
+niewkrzańskiej	niewkrzański	adj:sg:gen:f:pos			polimorf	polimorf
+niewłasnoustność	niewłasnoustność	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+niewłóknikowościach	niewłóknikowość	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+niewojniccy	niewojnicki	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+niewólczańskością	niewólczańskość	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+niewpółuśpieni	niewpółuśpiony	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+niewróblewskościom	niewróblewskość	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+niewydolnościowym	niewydolnościowy	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+niewysokokapitałowymi	niewysokokapitałowy	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
+niewysokopnących	niewysokopnący	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+niezadzierżystość	niezadzierżystość	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+niezamodlonych	niezamodlony	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+niezastępczą	niezastępczy	adj:sg:inst:f:pos			polimorf	polimorf
+Niezdarach	Niezdara	subst:pl:loc:f	nazwa_geograficzna		polimorf	polimorf
+niezdyscyplinowanościach	niezdyscyplinowaność	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+niezobczałej	niezobczały	adj:sg:dat:f:pos			polimorf	polimorf
+nieżużlisty	nieżużlisty	adj:sg:acc:m3:pos			polimorf	polimorf
+Nikodymie	Nikodym	subst:sg:loc:m1	nazwisko		polimorf	polimorf
+nitkowało	nitkować	praet:sg:n:imperf			polimorf	polimorf
+noszach	nosze	subst:pl:loc:n:pt	nazwa_pospolita		polimorf	polimorf
+Nowalińska	Nowalińska	subst:sg:voc:f	nazwisko		polimorf	polimorf
+nowożeństwami	nowożeństwo	subst:pl:inst:n:ncol	nazwa_pospolita	przest.	polimorf	polimorf
+obdłużaniom	obdłużać	ger:pl:dat:n:imperf:aff			polimorf	polimorf
+obelżywym	obelżywy	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+obiektywizmu	obiektywizm	subst:sg:gen:m3	nazwa_pospolita		polimorf	polimorf
+obrączkowałobym	obrączkować	cond:sg:n:pri:imperf			polimorf	polimorf
+obrządek	obrządek	subst:sg:nom.acc:m3	nazwa_pospolita		polimorf	polimorf
+obsrywanym	obsrywać	ppas:sg:inst.loc:m1.m2.m3.n:imperf:aff		wulg.	polimorf	polimorf
+nieobstrzyżeniu	obstrzyc	ger:sg:dat.loc:n:perf:neg			polimorf	polimorf
+obszarpywałeś	obszarpywać	praet:sg:m1.m2.m3:sec:imperf			polimorf	polimorf
+obznajamiajcie	obznajamiać	impt:pl:sec:imperf			polimorf	polimorf
+ocechowałoś	ocechować	praet:sg:n:sec:perf			polimorf	polimorf
+ochotniczego	ochotniczy	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+nieociosane	ociosać	ppas:sg:nom.acc.voc:n:perf:neg			polimorf	polimorf
+odarnionymi	odarnić	ppas:pl:inst:m1.m2.m3.f.n:perf:aff			polimorf	polimorf
+nieodbłyskającego	odbłyskać	pact:sg:gen:m1.m2.m3.n:imperf:neg			polimorf	polimorf
+odbłyskiwałoby	odbłyskiwać	cond:sg:n:ter:imperf			polimorf	polimorf
+odcechowanemu	odcechować	ppas:sg:dat:m1.m2.m3.n:perf:aff		przest.	polimorf	polimorf
+odchuchując	odchuchiwać	pcon:imperf			polimorf	polimorf
+odcumowywani	odcumowywać	ppas:pl:nom.voc:m1:imperf:aff			polimorf	polimorf
+nieoddelegowywania	oddelegowywać	ger:pl:nom.acc:n:imperf:neg			polimorf	polimorf
+nieodgłoszonych	odgłosić	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:neg		daw.	polimorf	polimorf
+nieodkorowujący	odkorowywać	pact:sg:acc:m3:imperf:neg			polimorf	polimorf
+odkrywały	odkrywać	praet:pl:m2.m3.f.n:imperf			polimorf	polimorf
+odkurzysz	odkurzyć	fin:sg:sec:perf			polimorf	polimorf
+nieodlegiwanego	odlegiwać	ppas:sg:gen:m1.m2.m3.n:imperf:neg			polimorf	polimorf
+odmachanego	odmachać	ppas:sg:acc:m1.m2:perf:aff			polimorf	polimorf
+odpolszczaną	odpolszczać	ppas:sg:acc.inst:f:imperf:aff			polimorf	polimorf
+odpylaczowi	odpylacz	subst:sg:dat:m3	nazwa_pospolita	rzad.	polimorf	polimorf
+nieodrepetowany	odrepetować	ppas:sg:nom.voc:m1.m2.m3:perf:neg			polimorf	polimorf
+odsłoną	odsłona	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+nieodsłużone	odsłużyć	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:neg			polimorf	polimorf
+odśnieżną	odśnieżny	adj:sg:acc:f:pos			polimorf	polimorf
+odzbrojonych	odzbroić	ppas:pl:acc:m1:perf:aff		daw.	polimorf	polimorf
+odziedziczyłbyś	odziedziczyć	cond:sg:m1.m2.m3:sec:perf			polimorf	polimorf
+odziemnej	odziemny	adj:sg:gen:f:pos		astron.	polimorf	polimorf
+oglądano	oglądać	imps:imperf			polimorf	polimorf
+ogłupielibyśmy	ogłupieć	cond:pl:m1:pri:perf			polimorf	polimorf
+ogólnikach	ogólnik	subst:pl:loc:m3	nazwa_pospolita		polimorf	polimorf
+ograbcie	ograbić	impt:pl:sec:perf			polimorf	polimorf
+nieojedwabiającej	ojedwabiać	pact:sg:gen.dat.loc:f:imperf:neg			polimorf	polimorf
+oklejarzach	oklejarz	subst:pl:loc:m1	nazwa_pospolita	rzad.	polimorf	polimorf
+okupowaniom	okupować	ger:pl:dat:n:imperf:aff		daw.	polimorf	polimorf
+oligarchiczno	oligarchiczny	adja			polimorf	polimorf
+ootek	ooteka	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
+opiał	opiać	praet:sg:m1.m2.m3:perf		daw.	polimorf	polimorf
+opiłych	opiły	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+nieoplątywaniami	oplątywać	ger:pl:inst:n:imperf:neg			polimorf	polimorf
+opłomieniający	opłomieniać	pact:sg:acc:m3:imperf:aff			polimorf	polimorf
+oprószanym	oprószać	ppas:sg:inst.loc:m1.m2.m3.n:imperf:aff			polimorf	polimorf
+opuchli	opuchły	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+orzucalibyśmy	orzucać	cond:pl:m1:pri:imperf		przest.	polimorf	polimorf
+oskarżycielstw	oskarżycielstwo	subst:pl:gen:n:ncol	nazwa_pospolita		polimorf	polimorf
+osłoneczniło	osłonecznić	praet:sg:n:perf			polimorf	polimorf
+osmutniejemy	osmutnieć	fin:pl:pri:perf		daw.	polimorf	polimorf
+osolone	osolić	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:aff			polimorf	polimorf
+ostemplowujący	ostemplowywać	pact:sg:nom.voc:m1.m2.m3:imperf:aff			polimorf	polimorf
+oświetlająca	oświetlać	pact:sg:nom.voc:f:imperf:aff			polimorf	polimorf
+otańczony	otańczyć	ppas:sg:nom.voc:m1.m2.m3:perf:aff			polimorf	polimorf
+otwierający	otwierać	pact:sg:nom.voc:m1.m2.m3:imperf:aff			polimorf	polimorf
+palcatowalibyśmy	palcatować	cond:pl:m1:pri:imperf		daw.	polimorf	polimorf
+palnym	palny	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+papuańscy	papuański	adj:pl:nom.voc:m1:pos			polimorf	polimorf
+parteraki	parterak	subst:pl:nom.acc.voc:m3	nazwa_pospolita		polimorf	polimorf
+Pasterskie	Pasterski	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
+pastylkę	pastylka	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+pedogryczność	pedogryczność	subst:sg:nom:f	nazwa_pospolita	daw.	polimorf	polimorf
+Peliwem	Peliwo	subst:sg:inst:m1	nazwisko		polimorf	polimorf
+Pelowską	Pelowska	subst:sg:inst:f	nazwisko		polimorf	polimorf
+Perłowskie	Perłowska	subst:pl:nom.acc.voc:f	nazwisko		polimorf	polimorf
+pętlarza	pętlarz	subst:sg:gen.acc:m1	nazwa_pospolita		polimorf	polimorf
+Pietrzkowskim	Pietrzkowski	subst:sg:loc:m1	nazwisko		polimorf	polimorf
+pięciowartościowo	pięciowartościowy	adja			polimorf	polimorf
+piękniały	pięknieć	praet:pl:m2.m3.f.n:ter:imperf			polimorf	polimorf
+Pilimonowie	Pilimon	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+planometrii	planometria	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+płaczka	płaczka	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+płanetniki	płanetnik	depr:pl:nom.acc.voc:m2	nazwa_pospolita		polimorf	polimorf
+płatowatej	płatowaty	adj:sg:dat:f:pos			polimorf	polimorf
+Płużyczki	Płużyczka	subst:sg:gen:m1	nazwisko		polimorf	polimorf
+pobledziłabym	pobledzić	cond:sg:f:pri:perf		daw.	polimorf	polimorf
+pobłądziłobym	pobłądzić	cond:sg:n:pri:perf			polimorf	polimorf
+pochłonąłeś	pochłonąć	praet:sg:m1.m2.m3:sec:perf			polimorf	polimorf
+pochudłych	pochudły	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+podglądowe	podglądowy	adj:pl:nom.voc:m2.m3.f.n:pos			polimorf	polimorf
+niepodleczeniach	podleczyć	ger:pl:loc:n:perf:neg			polimorf	polimorf
+podporucznikowskich	podporucznikowski	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+podwiesiłaś	podwiesić	praet:sg:f:sec:perf			polimorf	polimorf
+poematycznego	poematyczny	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+niepofantazjowaniom	pofantazjować	ger:pl:dat:n:perf:neg			polimorf	polimorf
+pohaftowałyśmy	pohaftować	praet:pl:m2.m3.f.n:pri:perf			polimorf	polimorf
+niepohojdanej	pohojdać	ppas:sg:gen.dat.loc:f:perf:neg		gwar.	polimorf	polimorf
+pokładającymi	pokładać	pact:pl:inst:m1.m2.m3.f.n:imperf:aff			polimorf	polimorf
+niepokredytowaniom	pokredytować	ger:pl:dat:n:perf:neg		daw.	polimorf	polimorf
+Poleszuki	Poleszuk	depr:pl:nom.acc.voc:m2	nazwa_pospolita		polimorf	polimorf
+polifiletycznymi	polifiletyczny	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
+polityzowania	polityzować	ger:pl:nom.acc:n:imperf:aff			polimorf	polimorf
+połocki	połocki	adj:sg:acc:m3:pos			polimorf	polimorf
+połudźmy	połudzić	impt:pl:pri:perf			polimorf	polimorf
+pomatane	pomatać	ppas:sg:nom.acc.voc:n:perf:aff		daw.	polimorf	polimorf
+Pomierzyn	Pomierzyn	subst:sg:nom.acc:m3	nazwa_geograficzna		polimorf	polimorf
+pomonicie	pomonit	subst:sg:loc:m3	nazwa_pospolita		polimorf	polimorf
+poniweczcie	poniweczyć	impt:pl:sec:perf		przest.	polimorf	polimorf
+poodgrzebywałobyś	poodgrzebywać	cond:sg:n:sec:perf			polimorf	polimorf
+poodnawiałyby	poodnawiać	cond:pl:m2.m3.f.n:ter:perf			polimorf	polimorf
+poprzewiązują	poprzewiązywać	fin:pl:ter:perf			polimorf	polimorf
+porosłom	porosnąć	praet:sg:n:pri:perf			polimorf	polimorf
+porozdzierałam	porozdzierać	praet:sg:f:pri:perf			polimorf	polimorf
+posadawiał	posadawiać	praet:sg:m1.m2.m3:ter:imperf			polimorf	polimorf
+niepośpiewaniom	pośpiewać	ger:pl:dat:n:perf:neg			polimorf	polimorf
+pośpiewanego	pośpiewać	ppas:sg:gen:m1.m2.m3.n:perf:aff			polimorf	polimorf
+potańczeniami	potańczyć	ger:pl:inst:n:perf:aff			polimorf	polimorf
+pouczałaś	pouczać	praet:sg:f:sec:imperf			polimorf	polimorf
+niepowieziony	powieźć	ppas:sg:acc:m3:perf:neg			polimorf	polimorf
+powyginania	powyginać	ger:sg:gen:n:perf:aff			polimorf	polimorf
+powyłuskiwawszy	powyłuskiwać	pant:perf			polimorf	polimorf
+pozasłużbowych	pozasłużbowy	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+półkufelkami	półkufelek	subst:pl:inst:m3	nazwa_pospolita		polimorf	polimorf
+późnawego	późnawy	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+profaszystowskie	profaszystowski	adj:sg:nom.voc:n:pos			polimorf	polimorf
+proinflacyjny	proinflacyjny	adj:sg:nom.voc:m1.m2.m3:pos			polimorf	polimorf
+nieprzebąkującymi	przebąkiwać	pact:pl:inst:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
+przeciwmalarycznych	przeciwmalaryczny	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+przedkońcówkowo	przedkońcówkowy	adja			polimorf	polimorf
+nieprzeformowujący	przeformowywać	pact:sg:acc:m3:imperf:neg			polimorf	polimorf
+przekazem	przekaz	subst:sg:inst:m3	nazwa_pospolita		polimorf	polimorf
+przekierujcie	przekierować	impt:pl:sec:perf			polimorf	polimorf
+przemiarkowanego	przemiarkować	ppas:sg:gen:m1.m2.m3.n:perf:aff		reg.	polimorf	polimorf
+przepisodawcze	przepisodawczy	adj:sg:nom.voc:n:pos			polimorf	polimorf
+przepoczwarczająco	przepoczwarczać	pacta			polimorf	polimorf
+przepołowi	przepołowić	fin:sg:ter:perf			polimorf	polimorf
+nieprzeprawianych	przeprawiać	ppas:pl:acc:m1:imperf:neg			polimorf	polimorf
+nieprzepruwającym	przepruwać	pact:sg:inst.loc:m1.m2.m3.n:imperf:neg			polimorf	polimorf
+przeszlochałybyśmy	przeszlochać	cond:pl:m2.m3.f.n:pri:perf			polimorf	polimorf
+przeszukiwane	przeszukiwać	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff			polimorf	polimorf
+nieprzybastowanych	przybastować	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:neg			polimorf	polimorf
+przybyszowych	przybyszowy	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+przyczerniałyśmy	przyczerniać	praet:pl:m2.m3.f.n:pri:imperf			polimorf	polimorf
+przykrywkowe	przykrywkowy	adj:pl:acc:m2.m3.f.n:pos			polimorf	polimorf
+przylatacie	przylatać	fin:pl:sec:imperf		przest.	polimorf	polimorf
+przymuskamy	przymuskać	fin:pl:pri:perf			polimorf	polimorf
+nieprzymuszającym	przymuszać	pact:sg:inst.loc:m1.m2.m3.n:imperf:neg			polimorf	polimorf
+nieprzyoszczędzający	przyoszczędzać	pact:pl:nom.voc:m1:imperf:neg			polimorf	polimorf
+przypalantowałoś	przypalantować	praet:sg:n:sec:perf			polimorf	polimorf
+przypatrzenie	przypatrzeć	ger:sg:nom.acc:n:perf:aff		pot.	polimorf	polimorf
+nieprzypieprzaniom	przypieprzać	ger:pl:dat:n:imperf:neg		pot.|wulg.	polimorf	polimorf
+przyplątywań	przyplątywać	ger:pl:gen:n:imperf:aff			polimorf	polimorf
+nieprzypodobaniom	przypodobać	ger:pl:dat:n:perf:neg			polimorf	polimorf
+przyprażyłabyś	przyprażyć	cond:sg:f:sec:perf			polimorf	polimorf
+przyzębicę	przyzębica	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+pulchnielibyśmy	pulchnieć	cond:pl:m1:pri:imperf			polimorf	polimorf
+Rabindranathach	Rabindranath	subst:pl:loc:m1	imię		polimorf	polimorf
+Rabus	Rabus	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f	nazwisko		polimorf	polimorf
+Racingu	Racing	subst:sg:loc:m3	człon_nazwy_organizacji	zwykle_lp	polimorf	polimorf
+rańsza	rany	adj:sg:nom.voc:f:com		daw.|rzad.	polimorf	polimorf
+ratyzbońskiemu	ratyzboński	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+reformistycznym	reformistyczny	adj:pl:dat:m1.m2.m3.f.n:pos			polimorf	polimorf
+regulowałyby	regulować	cond:pl:m2.m3.f.n:ter:imperf			polimorf	polimorf
+reintegracyjnym	reintegracyjny	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+remilitaryzująca	remilitaryzować	pact:sg:nom.voc:f:imperf:aff			polimorf	polimorf
+rękopiśmienniczą	rękopiśmienniczy	adj:sg:inst:f:pos			polimorf	polimorf
+robinsonowałyby	robinsonować	cond:pl:m2.m3.f.n:ter:imperf			polimorf	polimorf
+Romie	Rom	subst:sg:voc:m1	nazwa_pospolita		polimorf	polimorf
+rozchlustalibyście	rozchlustać	cond:pl:m1:sec:perf			polimorf	polimorf
+rozciskałabyś	rozciskać	cond:sg:f:sec:imperf		przest.	polimorf	polimorf
+nierozgrabiania	rozgrabiać	ger:sg:gen:n:imperf:neg			polimorf	polimorf
+rozgrupowali	rozgrupować	praet:pl:m1:ter:perf			polimorf	polimorf
+nierozgwieżdżoną	rozgwieździć	ppas:sg:acc.inst:f:perf:neg			polimorf	polimorf
+nierozjeżaną	rozjeżać	ppas:sg:acc.inst:f:imperf:neg			polimorf	polimorf
+nierozkapturzający	rozkapturzać	pact:sg:acc:m3:imperf:neg		daw.	polimorf	polimorf
+rozkasłali	rozkasłać	praet:pl:m1:ter:perf			polimorf	polimorf
+rozkładarką	rozkładarka	subst:sg:inst:f	nazwa_pospolita		polimorf	polimorf
+rozkochają	rozkochać	fin:pl:ter:perf			polimorf	polimorf
+rozkołatał	rozkołatać	praet:sg:m1.m2.m3:perf			polimorf	polimorf
+rozkrętu	rozkręt	subst:sg:gen:m3	nazwa_pospolita		polimorf	polimorf
+rozpełzającymi	rozpełzać	pact:pl:inst:m1.m2.m3.f.n:imperf:aff			polimorf	polimorf
+rozpiekliliśmy	rozpieklić	praet:pl:m1:pri:perf			polimorf	polimorf
+rozpisywanych	rozpisywać	ppas:pl:gen.loc:m1.m2.m3.f.n:imperf:aff			polimorf	polimorf
+rozpiżdżeniem	rozpiździć	ger:sg:inst:n:perf:aff		wulg.	polimorf	polimorf
+rozrządzań	rozrządzać	ger:pl:gen:n:imperf:aff			polimorf	polimorf
+roztrząsałom	roztrząsać	praet:sg:n:pri:imperf			polimorf	polimorf
+rozwalisku	rozwalisko	subst:sg:dat:n:ncol	nazwa_pospolita		polimorf	polimorf
+ruchomą	ruchomy	adj:sg:inst:f:pos			polimorf	polimorf
+Rudzikami	Rudzik	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+Ruszkowiec	Ruszkowiec	subst:sg:nom.acc:m3	nazwa_geograficzna		polimorf	polimorf
+rwandyjskości	rwandyjskość	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+nieryczałtującej	ryczałtować	pact:sg:gen.dat.loc:f:imperf:neg			polimorf	polimorf
+nierykoszetujący	rykoszetować	pact:sg:nom.voc:m1.m2.m3:imperf:neg			polimorf	polimorf
+rządzącego	rządzić	pact:sg:acc:m1.m2:imperf:aff			polimorf	polimorf
+Rzyckim	Rzycka	subst:pl:dat:f	nazwisko		polimorf	polimorf
+sajerza	sajerz	subst:sg:gen.acc:m1	nazwa_pospolita		polimorf	polimorf
+niesamoobsługujących	samoobsługiwać	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:neg		rzad.	polimorf	polimorf
+saskie	saski	adj:sg:nom.voc:n:pos			polimorf	polimorf
+satelitarnymi	satelitarny	adj:pl:inst:m1.m2.m3.f.n:pos			polimorf	polimorf
+scaliłeś	scalić	praet:sg:m1.m2.m3:sec:perf			polimorf	polimorf
+scudzoziemczałom	scudzoziemczać	praet:sg:n:pri:imperf			polimorf	polimorf
+niescukrzenia	scukrzeć	ger:sg:gen:n:perf:neg		rzad.	polimorf	polimorf
+siedliską	siedliski	adj:sg:inst:f:pos			polimorf	polimorf
+siemiatyckich	siemiatycki	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+Sieniawski	Sieniawski	subst:sg:voc:m1	nazwisko		polimorf	polimorf
+sieroszewiczan	sieroszewiczanin	subst:pl:gen.acc:m1	nazwa_pospolita		polimorf	polimorf
+singielskiego	singielski	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+skancerowali	skancerować	praet:pl:m1:perf			polimorf	polimorf
+skartelizowawszy	skartelizować	pant:perf			polimorf	polimorf
+skiturowość	skiturowość	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+Skrzeczkowie	Skrzeczek	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+Skwarnę	Skwarna	subst:sg:acc:f	nazwisko		polimorf	polimorf
+niesłowiącemu	słowić	pact:sg:dat:m1.m2.m3.n:imperf:neg		daw.	polimorf	polimorf
+niesmoleniach	smolić	ger:pl:loc:n:imperf:neg			polimorf	polimorf
+Smólniki	Smólniki	subst:pl:nom.acc.voc:n:pt	człon_nazwy_geograficznej		polimorf	polimorf
+Sobarni	Sobarnia	subst:sg:dat.loc:m1	nazwisko		polimorf	polimorf
+solwowała	solwować	praet:sg:f:imperf.perf		daw.	polimorf	polimorf
+sonety	sonet	subst:pl:nom.acc.voc:m3	nazwa_pospolita		polimorf	polimorf
+Sottungach	Sottunga	subst:pl:loc:f	nazwa_geograficzna	zwykle_lp	polimorf	polimorf
+Sowiny	Sowina	subst:pl:nom.acc.voc:f	nazwa_geograficzna		polimorf	polimorf
+spazmową	spazmowy	adj:sg:acc:f:pos		daw.	polimorf	polimorf
+spieprzyłom	spieprzyć	praet:sg:n:pri:perf		pot.	polimorf	polimorf
+spładzając	spładzać	pcon:imperf			polimorf	polimorf
+spłataniach	spłatać	ger:pl:loc:n:perf:aff			polimorf	polimorf
+spławiała	spławiać	praet:sg:f:imperf			polimorf	polimorf
+SPN	SPN	subst:sg:nom.acc:m3	nazwa_geograficzna		polimorf	polimorf
+Spychajem	Spychaj	subst:sg:inst:m1	nazwisko		polimorf	polimorf
+Sreberskiego	Sreberski	subst:sg:gen.acc:m1	nazwisko		polimorf	polimorf
+Standowicz	Standowicz	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f	nazwisko		polimorf	polimorf
+stanisławowian	stanisławowianin	subst:pl:gen.acc:m1	nazwa_pospolita		polimorf	polimorf
+stanisławowianki	stanisławowianka	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+Staworkach	Staworko	subst:pl:loc:m1	nazwisko		polimorf	polimorf
+stężały	stężać	praet:pl:m2.m3.f.n:imperf			polimorf	polimorf
+Stojanowskich	Stojanowska	subst:pl:loc:f	nazwisko		polimorf	polimorf
+streszczałybyśmy	streszczać	cond:pl:m2.m3.f.n:pri:imperf			polimorf	polimorf
+Strzębałów	Strzębała	subst:pl:gen.acc:m1	nazwisko		polimorf	polimorf
+studzienicką	studzienicki	adj:sg:inst:f:pos			polimorf	polimorf
+Subkowski	Subkowski	subst:sg:nom:m1	nazwisko		polimorf	polimorf
+niesubskrybowane	subskrybować	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf.perf:neg			polimorf	polimorf
+sukcedowawszy	sukcedować	pant:perf		daw.	polimorf	polimorf
+supertaniego	supertani	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+suprematysty	suprematysta	depr:pl:nom.acc.voc:m2	nazwa_pospolita		polimorf	polimorf
+Surdeja	Surdej	subst:sg:gen.acc:m1	nazwisko		polimorf	polimorf
+suwijczykiem	suwijczyk	subst:sg:inst:m1	nazwa_pospolita		polimorf	polimorf
+swarzewskiego	swarzewski	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+Swędrowska	Swędrowska	subst:sg:voc:f	nazwisko		polimorf	polimorf
+szarpakowemu	szarpakowy	adj:sg:dat:m1.m2.m3.n:pos			polimorf	polimorf
+szczekunko	szczekunka	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
+szelestali	szelestać	praet:pl:m1:ter:imperf		poet.|rzad.	polimorf	polimorf
+Szewcowom	Szewców	subst:pl:dat:m1	nazwisko		polimorf	polimorf
+nieszmerające	szmerać	pact:sg:nom.acc.voc:n:imperf:neg		rzad.	polimorf	polimorf
+Szonercie	Szonert	subst:sg:voc:m1	nazwisko		polimorf	polimorf
+szpicgatu	szpicgat	subst:sg:gen:m3	nazwa_pospolita		polimorf	polimorf
+szubinianina	szubinianin	subst:sg:gen.acc:m1	nazwa_pospolita		polimorf	polimorf
+Szulczykowi	Szulczyk	subst:sg:dat:m1	nazwisko		polimorf	polimorf
+szybeczka	szybeczka	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+Ścigaczami	Ścigacz	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+Ślężakami	Ślężak	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+śródlądowościach	śródlądowość	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+Śrutwowie	Śrutwa	subst:pl:nom.voc:m1	nazwisko		polimorf	polimorf
+świadkowe	świadkowa	subst:pl:nom.acc.voc:f	nazwa_pospolita		polimorf	polimorf
+nietaborowania	taborować	ger:sg:gen:n:imperf:neg		przest.	polimorf	polimorf
+nietabulującego	tabulować	pact:sg:acc:m1.m2:imperf:neg			polimorf	polimorf
+Talipską	Talipska	subst:sg:acc:f	nazwisko		polimorf	polimorf
+tarczówkowato	tarczówkowaty	adja			polimorf	polimorf
+Tataju	Tataj	subst:sg:voc:m1	nazwisko		polimorf	polimorf
+tatarstw	tatarstwo	subst:pl:gen:n:ncol	nazwa_pospolita	daw.	polimorf	polimorf
+telemaniom	telemania	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+Tempczykowi	Tempczyk	subst:sg:dat:m1	nazwisko		polimorf	polimorf
+Teosinie	Teosin	subst:sg:loc:m3	nazwa_geograficzna	zwykle_lp	polimorf	polimorf
+teściowych	teściowa	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+tetrapentenem	tetrapenten	subst:sg:inst:m3	nazwa_pospolita		polimorf	polimorf
+thrashmetalowe	thrashmetalowy	adj:sg:nom.voc:n:pos			polimorf	polimorf
+toczonych	toczony	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+trafikowanych	trafikować	ppas:pl:acc:m1:imperf:aff		reg.	polimorf	polimorf
+trendowego	trendowy	adj:sg:acc:m1.m2:pos			polimorf	polimorf
+troponinowych	troponinowy	adj:pl:loc:m1.m2.m3.f.n:pos			polimorf	polimorf
+trójkątowych	trójkątowy	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+trzeszcząca	trzeszczący	adj:sg:nom.voc:f:pos			polimorf	polimorf
+Trznadle	Trznadel	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	polimorf
+Tucsonie	Tucson	subst:sg:voc:m2	nazwa_własna_środka_lokomocji	zwykle_lp	polimorf	polimorf
+Tyrawami	Tyrawa	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+ubojowieniami	ubojowić	ger:pl:inst:n:perf:aff			polimorf	polimorf
+nieuciupnięciami	uciupnąć	ger:pl:inst:n:perf:neg			polimorf	polimorf
+ugniotłaby	ugnieść	cond:sg:f:ter:perf			polimorf	polimorf
+ugościliby	ugościć	cond:pl:m1:ter:perf			polimorf	polimorf
+ugrzeczniałabym	ugrzecznieć	cond:sg:f:pri:perf		daw.	polimorf	polimorf
+uhierarchizuję	uhierarchizować	fin:sg:pri:perf			polimorf	polimorf
+Ujrzanowach	Ujrzanów	subst:pl:loc:m3	nazwa_geograficzna		polimorf	polimorf
+ukazane	ukazać	ppas:sg:nom.acc.voc:n:perf:aff			polimorf	polimorf
+ukąsajmy	ukąsać	impt:pl:pri:imperf		rzad.	polimorf	polimorf
+ukłaczoności	ukłaczoność	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
+ukompletowałyście	ukompletować	praet:pl:m2.m3.f.n:sec:perf			polimorf	polimorf
+ukonkretnionym	ukonkretnić	ppas:sg:inst.loc:m1.m2.m3.n:perf:aff			polimorf	polimorf
+nieukrawanych	ukrawać	ppas:pl:gen.loc:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
+ultrademokratycznej	ultrademokratyczny	adj:sg:gen:f:pos			polimorf	polimorf
+umorusani	umorusać	ppas:pl:nom.voc:m1:perf:aff			polimorf	polimorf
+upamiętywającemu	upamiętywać	pact:sg:dat:m1.m2.m3.n:imperf:aff		przest.|rzad.	polimorf	polimorf
+nieupewniającą	upewniać	pact:sg:acc.inst:f:imperf:neg			polimorf	polimorf
+uprowadzałeś	uprowadzać	praet:sg:m1.m2.m3:sec:imperf			polimorf	polimorf
+nieupupieniach	upupić	ger:pl:loc:n:perf:neg		pot.	polimorf	polimorf
+uraiła	uraić	praet:sg:f:ter:perf		daw.	polimorf	polimorf
+ustawowej	ustawowy	adj:sg:loc:f:pos			polimorf	polimorf
+uszczelek	uszczelka	subst:pl:gen:f	nazwa_pospolita		polimorf	polimorf
+uszlachetniano	uszlachetniać	imps:imperf			polimorf	polimorf
+nieutajnianiem	utajniać	ger:sg:inst:n:imperf:neg			polimorf	polimorf
+nieuwidocznieniu	uwidocznić	ger:sg:dat.loc:n:perf:neg			polimorf	polimorf
+uwłaściwiającemu	uwłaściwiać	pact:sg:dat:m1.m2.m3.n:imperf:aff		daw.	polimorf	polimorf
+uwzględnianie	uwzględniać	ger:sg:nom.acc:n:imperf:aff			polimorf	polimorf
+wariackiej	wariacki	adj:sg:gen:f:pos			polimorf	polimorf
+wątpiący	wątpiący	subst:sg:nom:m1	nazwa_pospolita		polimorf	polimorf
+niewciskanymi	wciskać	ppas:pl:inst:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
+wciskową	wciskowy	adj:sg:acc:f:pos			polimorf	polimorf
+niewczuwający	wczuwać	pact:pl:nom.voc:m1:imperf:neg			polimorf	polimorf
+wejrzały	wejrzeć	praet:pl:m2.m3.f.n:perf		przest.|książk.	polimorf	polimorf
+wesołości	wesołość	subst:sg:gen:f	nazwa_pospolita		polimorf	polimorf
+wewnątrzkomórkowości	wewnątrzkomórkowość	subst:sg:dat.loc:f	nazwa_pospolita		polimorf	polimorf
+wewnątrzsieciowym	wewnątrzsieciowy	adj:sg:inst:m1.m2.m3.n:pos			polimorf	polimorf
+wędlarń	wędlarnia	subst:pl:gen:f	nazwa_pospolita	char.|daw.	polimorf	polimorf
+węgrom	węgier	subst:pl:dat:m2	nazwa_pospolita	daw.	polimorf	polimorf
+węgrzycom	węgrzyca	subst:pl:dat:f	nazwa_pospolita		polimorf	polimorf
+wielostrunowość	wielostrunowość	subst:sg:acc:f	nazwa_pospolita		polimorf	polimorf
+wieszaczkiem	wieszaczek	subst:sg:inst:m3	nazwa_pospolita		polimorf	polimorf
+Wilczyniec	Wilczyniec	subst:sg:nom.acc:m3	nazwa_geograficzna		polimorf	polimorf
+wilkołaska	wilkołaski	adj:sg:nom.voc:f:pos			polimorf	polimorf
+niewiolentowanych	wiolentować	ppas:pl:acc:m1:imperf:neg		daw.	polimorf	polimorf
+Wisińskimi	Wisińska	subst:pl:inst:f	nazwisko		polimorf	polimorf
+włoskowatym	włoskowaty	adj:sg:loc:m1.m2.m3.n:pos			polimorf	polimorf
+Włudygo	Włudyga	subst:sg:voc:m1	nazwisko		polimorf	polimorf
+Wocheniami	Wocheń	subst:pl:inst:m1	nazwisko		polimorf	polimorf
+Wolaninach	Wolanin	subst:pl:loc:m1	nazwisko		polimorf	polimorf
+Wolwarkowi	Wolwark	subst:sg:dat:m3	nazwa_geograficzna		polimorf	polimorf
+wołogdziańsko	wołogdziański	adja			polimorf	polimorf
+wpasowanym	wpasować	ppas:pl:dat:m1.m2.m3.f.n:perf:aff			polimorf	polimorf
+wprawniejsze	wprawny	adj:sg:nom.voc:n:com			polimorf	polimorf
+wpychali	wpychać	praet:pl:m1:imperf			polimorf	polimorf
+wspólnictwo	wspólnictwo	subst:sg:nom.acc.voc:n:ncol	nazwa_pospolita		polimorf	polimorf
+niewszczynających	wszczynać	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
+wtaszczanych	wtaszczać	ppas:pl:acc:m1:imperf:aff			polimorf	polimorf
+wwaliłabym	wwalić	cond:sg:f:pri:perf			polimorf	polimorf
+wybredzałyście	wybredzać	praet:pl:m2.m3.f.n:sec:imperf			polimorf	polimorf
+niewybrnięciami	wybrnąć	ger:pl:inst:n:perf:neg			polimorf	polimorf
+wyciepującego	wyciepywać	pact:sg:acc:m1.m2:imperf:aff			polimorf	polimorf
+wycwaniłoby	wycwanić	cond:sg:n:ter:perf		pot.	polimorf	polimorf
+wyczczone	wyczczony	adj:sg:acc:n:pos		daw.	polimorf	polimorf
+wyfrymarczyły	wyfrymarczyć	praet:pl:m2.m3.f.n:perf		przest.	polimorf	polimorf
+wygłaszczą	wygłaskać	fin:pl:ter:perf			polimorf	polimorf
+wyimaginowałoby	wyimaginować	cond:sg:n:ter:perf		przest._dziś_książk.	polimorf	polimorf
+wyklepywałybyśmy	wyklepywać	cond:pl:m2.m3.f.n:pri:imperf			polimorf	polimorf
+wykłaszałem	wykłaszać	praet:sg:m1.m2.m3:pri:imperf			polimorf	polimorf
+wykorzysta	wykorzystać	fin:sg:ter:perf			polimorf	polimorf
+wyksięgowałbym	wyksięgować	cond:sg:m1.m2.m3:pri:perf			polimorf	polimorf
+wylewajkach	wylewajka	subst:pl:loc:f	nazwa_pospolita		polimorf	polimorf
+wyłaziłom	wyłazić	praet:sg:n:pri:perf			polimorf	polimorf
+wymazujące	wymazywać	pact:sg:nom.acc.voc:n:imperf:aff			polimorf	polimorf
+wypatrzmy	wypatrzyć	impt:pl:pri:perf			polimorf	polimorf
+wyplotujmy	wyplotować	impt:pl:pri:perf			polimorf	polimorf
+wypoczwarzył	wypoczwarzyć	praet:sg:m1.m2.m3:perf			polimorf	polimorf
+wypychałabyś	wypychać	cond:sg:f:sec:imperf			polimorf	polimorf
+wyraziste	wyrazisty	adj:sg:acc:n:pos			polimorf	polimorf
+niewyrównoważanych	wyrównoważać	ppas:pl:acc:m1:imperf:neg			polimorf	polimorf
+wyrzucania	wyrzucać	ger:pl:nom.acc:n:imperf:aff			polimorf	polimorf
+niewysieczeniami	wysiec	ger:pl:inst:n:perf:neg			polimorf	polimorf
+wysmukłość	wysmukłość	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+wysokich	wysoki	adj:pl:acc:m1:pos			polimorf	polimorf
+wysykaliście	wysykać	praet:pl:m1:sec:perf		indyw.	polimorf	polimorf
+wyszczupliłyście	wyszczuplić	praet:pl:m2.m3.f.n:sec:perf			polimorf	polimorf
+wyświniany	wyświniać	ppas:sg:acc:m3:imperf:aff			polimorf	polimorf
+wywatowania	wywatować	ger:sg:gen:n:perf:aff			polimorf	polimorf
+niewyznania	wyznać	ger:sg:gen:n:perf:neg			polimorf	polimorf
+wzdragały	wzdragać	praet:pl:m2.m3.f.n:ter:imperf			polimorf	polimorf
+wznawiającego	wznawiać	pact:sg:gen:m1.m2.m3.n:imperf:aff			polimorf	polimorf
+zabarłożyłaś	zabarłożyć	praet:sg:f:sec:perf			polimorf	polimorf
+Zaborkach	Zaborek	subst:pl:loc:m1	nazwisko		polimorf	polimorf
+zaciemiłyby	zaciemić	cond:pl:m2.m3.f.n:ter:perf		daw.	polimorf	polimorf
+zacienilibyście	zacienić	cond:pl:m1:sec:perf			polimorf	polimorf
+niezaciosywań	zaciosywać	ger:pl:gen:n:imperf:neg			polimorf	polimorf
+zadatkowego	zadatkowy	adj:sg:gen:m1.m2.m3.n:pos			polimorf	polimorf
+zadeklarował	zadeklarować	praet:sg:m1.m2.m3:ter:perf			polimorf	polimorf
+zadychiwaniu	zadychiwać	ger:sg:dat.loc:n:imperf:aff		gwar.	polimorf	polimorf
+niezadzierzganych	zadzierzgać	ppas:pl:gen.loc:m1.m2.m3.f.n:imperf:neg			polimorf	polimorf
+niezafoliowanymi	zafoliować	ppas:pl:inst:m1.m2.m3.f.n:perf:neg			polimorf	polimorf
+niezagruźliczone	zagruźliczyć	ppas:sg:nom.acc.voc:n:perf:neg		rzad.	polimorf	polimorf
+zahibernowaliśmy	zahibernować	praet:pl:m1:pri:perf			polimorf	polimorf
+zaintonowaniem	zaintonować	ger:sg:inst:n:perf:aff			polimorf	polimorf
+zajumana	zajumać	ppas:sg:nom.voc:f:perf:aff		pot.	polimorf	polimorf
+zakluczyłybyśmy	zakluczyć	cond:pl:m2.m3.f.n:pri:perf			polimorf	polimorf
+zakorzeniajcie	zakorzeniać	impt:pl:sec:imperf			polimorf	polimorf
+zakreśleni	zakreślić	ppas:pl:nom.voc:m1:perf:aff			polimorf	polimorf
+niezalubieniem	zalubić	ger:sg:inst:n:perf:neg		rzad.	polimorf	polimorf
+niezałupienie	załupić	ger:sg:nom.acc:n:perf:neg			polimorf	polimorf
+zamyliłaś	zamylić	praet:sg:f:sec:perf		przest.	polimorf	polimorf
+zapachnąć	zapachnąć	inf:perf			polimorf	polimorf
+zapieracie	zapierać	fin:pl:sec:imperf			polimorf	polimorf
+zapluwaniom	zapluwać	ger:pl:dat:n:imperf:aff			polimorf	polimorf
+Zaratustrów	Zaratustra	subst:pl:gen.acc:m1	imię		polimorf	polimorf
+niezasikiwani	zasikiwać	ppas:pl:nom.voc:m1:imperf:neg			polimorf	polimorf
+niezasypującą	zasypywać	pact:sg:acc.inst:f:imperf:neg			polimorf	polimorf
+niezaśnieżaniem	zaśnieżać	ger:sg:inst:n:imperf:neg			polimorf	polimorf
+zatupią	zatupać	fin:pl:ter:perf			polimorf	polimorf
+zatykaniom	zatykać	ger:pl:dat:n:imperf:aff			polimorf	polimorf
+zawieraliście	zawierać	praet:pl:m1:sec:imperf			polimorf	polimorf
+niezażynającym	zażynać	pact:sg:inst.loc:m1.m2.m3.n:imperf:neg		przest.	polimorf	polimorf
+zażynaniach	zażynać	ger:pl:loc:n:imperf:aff		przest.	polimorf	polimorf
+zbryzgiwałom	zbryzgiwać	praet:sg:n:pri:imperf			polimorf	polimorf
+zefirycznością	zefiryczność	subst:sg:inst:f	nazwa_pospolita	daw.	polimorf	polimorf
+zesiniaczaliśmy	zesiniaczać	praet:pl:m1:pri:imperf			polimorf	polimorf
+niezesromczeniu	zesromczyć	ger:sg:dat.loc:n:perf:neg		daw.	polimorf	polimorf
+zestrzelono	zestrzelić	imps:perf			polimorf	polimorf
+zgaduję	zgadywać	fin:sg:pri:imperf		daw.	polimorf	polimorf
+zgeneralizował	zgeneralizować	praet:sg:m1.m2.m3:perf			polimorf	polimorf
+zgluzowałaby	zgluzować	cond:sg:f:ter:perf		daw.	polimorf	polimorf
+zielononóżka	zielononóżka	subst:sg:nom:f	nazwa_pospolita		polimorf	polimorf
+najzimniejszym	zimny	adj:sg:loc:m1.m2.m3.n:sup			polimorf	polimorf
+zlotkowanemu	zlotkować	ppas:sg:dat:m1.m2.m3.n:perf:aff		łow.	polimorf	polimorf
+złamaności	złamaność	subst:sg:voc:f	nazwa_pospolita		polimorf	polimorf
+złocistoróżowościami	złocistoróżowość	subst:pl:inst:f	nazwa_pospolita		polimorf	polimorf
+niezmanierowanego	zmanierować	ppas:sg:acc:m1.m2:perf:neg			polimorf	polimorf
+zmazujący	zmazywać	pact:sg:acc:m3:imperf:aff			polimorf	polimorf
+zmierzchnościach	zmierzchność	subst:pl:loc:f	nazwa_pospolita	daw.	polimorf	polimorf
+niezniekształcane	zniekształcać	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:neg			polimorf	polimorf
+znitrozował	znitrozować	praet:sg:m1.m2.m3:perf			polimorf	polimorf
+niezolbrzymionych	zolbrzymić	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:neg		przest.	polimorf	polimorf
+niezostawionym	zostawić	ppas:pl:dat:m1.m2.m3.f.n:perf:neg			polimorf	polimorf
+niezreflektowanie	zreflektować	ger:sg:nom.acc:n:perf:neg			polimorf	polimorf
+zrelacjonowałoby	zrelacjonować	cond:sg:n:ter:perf			polimorf	polimorf
+zśleplibyście	zślepnąć	cond:pl:m1:sec:perf		daw.	polimorf	polimorf
+żelazawych	żelazawy	adj:pl:gen:m1.m2.m3.f.n:pos			polimorf	polimorf
+żniwkami	żniwko	subst:pl:inst:n:ncol	nazwa_pospolita		polimorf	polimorf
+żołądkująca	żołądkować	pact:sg:nom.voc:f:imperf:aff			polimorf	polimorf
+Żoruchowa	Żoruchowo	subst:pl:nom.acc.voc:n:ncol	nazwa_geograficzna		polimorf	polimorf
+żyłkowo	żyłkowy	adja			polimorf	polimorf

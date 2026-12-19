@@ -21,12 +21,10 @@ tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
     storage: git
-    rows: 69
-    bytes: 299945
-    sha256: 9056e7c61d76b3d4f8c10832422fe207502f0e12e4b8e8efa1455f9303b763c2
+    rows: 59
+    bytes: 299836
+    sha256: a7d0cb70d96ffd5b5b9fc9deb3a698a14a8cab36199edb947c5a304f0f89769a
     columns:
-    - source_file
-    - source_row
     - member
     - layer
     - node_path
@@ -38,11 +36,10 @@ tables:
   kaikki_enwiktionary/sample_records.tsv:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
-    rows: 83
-    bytes: 300057
-    sha256: 1acf1acf8eb215325b46e5bc14b6117a131d5e5e2c54df49dfa54c3281f2a0ca
+    rows: 67
+    bytes: 300059
+    sha256: 49116cedbca090ec015c913451e4963f8f71c31a97cee0fef34aa8433a4ec114
     columns:
-    - source_row
     - antonyms
     - categories
     - coordinate_terms
@@ -77,11 +74,10 @@ tables:
   kaikki_plwiktionary/sample_records.tsv:
     path: kaikki_plwiktionary/sample_records.tsv
     storage: git
-    rows: 81
-    bytes: 300084
-    sha256: b17dbb89db6da509e80c8c21bb20c4edc08eb70c94e193ec5857a5fe83fbc9b3
+    rows: 86
+    bytes: 300024
+    sha256: 3bc13df317f9454c85856852cbbc2889c90eac9ae92875f6f72ced7a833899e5
     columns:
-    - source_row
     - antonyms
     - categories
     - etymology_links
@@ -111,10 +107,9 @@ tables:
     path: klauze_dog_names/sample_records.tsv
     storage: git
     rows: 0
-    bytes: 55
-    sha256: 7b05ecc04c4d8a34a0366b7fced90dc717fa4e47047dba0cccc12ad520783f8e
+    bytes: 44
+    sha256: d0217da37bd75324598bf134629d79906dc22d761f477cc3a6f2bb4f560bf3ef
     columns:
-    - source_row
     - derivative
     - gloss
     - type
@@ -124,11 +119,10 @@ tables:
   korba/sample_records.tsv:
     path: korba/sample_records.tsv
     storage: git
-    rows: 116
-    bytes: 269279
-    sha256: 2ca2c1f7316656f5a200e3f0f61cd1d7c3f749f930c03d69433e77da7869ba9b
+    rows: 100
+    bytes: 244557
+    sha256: 1d91b948908fd38f6e5dac192ee66d06b6c08cf9426a483e3a145b201c8b1829
     columns:
-    - source_row
     - member
     - layer
     - node_path
@@ -140,11 +134,10 @@ tables:
   morphynet/sample_records.tsv:
     path: morphynet/sample_records.tsv
     storage: git
-    rows: 214
-    bytes: 13145
-    sha256: 15b047521cddf4ee3810641fce84fce4dabfd064ed8cf82bb5cde66a1e0e707d
+    rows: 194
+    bytes: 10822
+    sha256: f8dfab2310f7a98cc02d4a139826f0a7408c5e702ffb009ce62779d43c818e2e
     columns:
-    - source_row
     - source_word
     - target_word
     - source_pos
@@ -156,11 +149,10 @@ tables:
   nkjp1m/sample_records.tsv:
     path: nkjp1m/sample_records.tsv
     storage: git
-    rows: 154
-    bytes: 164680
-    sha256: b942dbdf3a02a05a76cf7245f1d10622514aaa76942df2f6de161945ac8a9f60
+    rows: 280
+    bytes: 272875
+    sha256: 1732768d1b7fff16b93e672e7a0989efa0a2bdfa437c04897152e0f3a5846830
     columns:
-    - source_row
     - cposes
     - lemmas
     - nkjp_ids
@@ -178,10 +170,9 @@ tables:
     path: obserwatorium_uw/sample_records.tsv
     storage: git
     rows: 0
-    bytes: 89
-    sha256: de2ab7df76eda73f8761df0c960378e099566f643a003be9d18b3f555c81174e
+    bytes: 78
+    sha256: 3a2437346110b36fabc990b533e4eecf28909585e0d421cc90c81fc3508ffe7a
     columns:
-    - source_row
     - fields
     - headword
     - headword_source
@@ -195,11 +186,10 @@ tables:
   plwordnet/sample_lexical_entries.tsv:
     path: plwordnet/sample_lexical_entries.tsv
     storage: git
-    rows: 182
-    bytes: 171276
-    sha256: 5147f2c1746ef9136588a0f6447371a69e2fabcd4aedce61054b0e30ac322f28
+    rows: 176
+    bytes: 155088
+    sha256: 30d4477ac848d69f957d3edcc2bc3936c8d9f3ae146518e38c1d46781468a1aa
     columns:
-    - source_row
     - lexicon
     - position
     - id
@@ -211,11 +201,10 @@ tables:
   plwordnet/sample_synsets.tsv:
     path: plwordnet/sample_synsets.tsv
     storage: git
-    rows: 214
-    bytes: 176081
-    sha256: 579eae6f2c39d8cf37dcb4f8b8b2bd772e5fded3bc397e5c24702d21612caf41
+    rows: 392
+    bytes: 298063
+    sha256: d906437df951cc060f0f45f0059937984fb091aefbb88457ee13fc8e43e57c5f
     columns:
-    - source_row
     - lexicon
     - position
     - id
@@ -225,11 +214,10 @@ tables:
   polimorf/sample_records.tsv:
     path: polimorf/sample_records.tsv
     storage: git
-    rows: 869
-    bytes: 70504
-    sha256: 848ea5dd3926d7477efec59587e74c87fbeb2349ad3157d871be0799b0e2d117
+    rows: 840
+    bytes: 61608
+    sha256: 9993251939a176770b75df8ad397f8452887d793f559d935a1fe9c80c632d379
     columns:
-    - source_row
     - form
     - lemma
     - tag
@@ -241,10 +229,9 @@ tables:
     path: polish_wfn/sample_records.tsv
     storage: git
     rows: 0
-    bytes: 66
-    sha256: 06d465dbdbe985bbbfbb2e27be8e2190079dc284dc5fb4c5ad9c979050333fbc
+    bytes: 55
+    sha256: 92215dc95413621f375a7b8d7b1bfe6878338da206e53d525620ba9f68adde51
     columns:
-    - source_row
     - node_id
     - word
     - field_3
@@ -255,11 +242,10 @@ tables:
   sgjp/sample_records.tsv:
     path: sgjp/sample_records.tsv
     storage: git
-    rows: 751
-    bytes: 55462
-    sha256: a6de31e271ee1dd17ab229c7c6ad852215dc77033e4b40cc5b151d179cf0ef67
+    rows: 761
+    bytes: 50518
+    sha256: 10310572924198605df5c86bcb9ef42c374038af9351e706517c7ee289a0fc5e
     columns:
-    - source_row
     - form
     - lemma
     - tag
@@ -271,10 +257,9 @@ tables:
     path: unisegments_metamorphosis/sample_records.tsv
     storage: git
     rows: 200
-    bytes: 64772
-    sha256: f19acb21bdd87ab840e75ccbb70ac4c0420b0b00605fe899b806172f4a7eae82
+    bytes: 64069
+    sha256: 28d0febd6d512d90dd8b90a63a4859e1812737eaa0cc4f0499099edc2749c5e3
     columns:
-    - source_row
     - form
     - lemma
     - upos
@@ -286,10 +271,9 @@ tables:
     path: wiktionary_prefixes/sample_records.tsv
     storage: git
     rows: 317
-    bytes: 63181
-    sha256: 4edddeb043b0f010a5177223b4c00cb0811085c15eb55bcb1defc692d0ced6a8
+    bytes: 62010
+    sha256: 560eb51adaf55191d684f37baa055ddb58f2fb60bf2ffc46dad6fa3782f902df
     columns:
-    - source_row
     - prefix
     - variants
     - meaning_en
@@ -305,10 +289,9 @@ tables:
     path: wiktionary_suffixes/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 11870
-    sha256: c98aa830c1385f5d6339673110d8f3faae578e0fb37f85f08fd85af9998f9843
+    bytes: 12076
+    sha256: b62eb7aff7415bfffe6636b0b52b2a87e9f480fdc03cceb85ef4d52348aba71a
     columns:
-    - source_row
     - suffix
     - kind
     - variants

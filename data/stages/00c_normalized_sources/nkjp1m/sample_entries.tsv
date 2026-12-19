@@ -1,101 +1,101 @@
-form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	homonym	form_key	lemma_key	sources	source_file	source_table	source_row	source_field
-Słuchała	słuchać	praet:sg:f:imperf					1				[["słuchać"], 34, "praet:sg:f:imperf"]			słuchała	słuchać	nkjp1m	nkjp1m	records	46	tokens
-powątpiewać	powątpiewać	inf:imperf					1				[["powątpiewać"], 34, "inf:imperf"]			powątpiewać	powątpiewać	nkjp1m	nkjp1m	records	468	tokens
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	nkjp1m	records	971	tokens
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	nkjp1m	records	1374	tokens
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	nkjp1m	records	1374	tokens
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	nkjp1m	records	1527	tokens
-przeciwzmarszczkowych	przeciwzmarszczkowy	adj:pl:gen:m3:pos					1				[["przeciwzmarszczkowy"], 98, "adj:pl:gen:m3:pos"]			przeciwzmarszczkowych	przeciwzmarszczkowy	nkjp1m	nkjp1m	records	2700	tokens
-kontrolowanego	kontrolować	ppas:sg:gen:n:imperf:aff					1				[["kontrolować"], 18, "ppas:sg:gen:n:imperf:aff"]			kontrolowanego	kontrolować	nkjp1m	nkjp1m	records	4039	tokens
-refleksyjną	refleksyjny	adj:sg:inst:f:pos					1				[["refleksyjny"], 98, "adj:sg:inst:f:pos"]			refleksyjną	refleksyjny	nkjp1m	nkjp1m	records	4651	tokens
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	nkjp1m	records	6980	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	7798	tokens
-obcymi	obcy	subst:pl:inst:m1					1				[["obcy"], 98, "subst:pl:inst:m1"]			obcymi	obcy	nkjp1m	nkjp1m	records	9220	tokens
-zakupił	zakupić	praet:sg:m1:perf					1				[["zakupić"], 34, "praet:sg:m1:perf"]			zakupił	zakupić	nkjp1m	nkjp1m	records	12127	tokens
-odsiedzenia	odsiedzieć	ger:sg:gen:n:perf:aff					1				[["odsiedzieć"], 18, "ger:sg:gen:n:perf:aff"]			odsiedzenia	odsiedzieć	nkjp1m	nkjp1m	records	12635	tokens
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	nkjp1m	records	14038	tokens
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	nkjp1m	records	17004	tokens
-obcymi	obcy	adj:pl:inst:n:pos					1				[["obcy"], 98, "adj:pl:inst:n:pos"]			obcymi	obcy	nkjp1m	nkjp1m	records	17180	tokens
-toreb	torba	subst:pl:gen:f					1				[["torba"], 98, "subst:pl:gen:f"]			toreb	torba	nkjp1m	nkjp1m	records	17652	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	18344	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	19601	tokens
-toreb	torba	subst:pl:gen:f					1				[["torba"], 98, "subst:pl:gen:f"]			toreb	torba	nkjp1m	nkjp1m	records	20022	tokens
-Żyhaluka	Żyhaluk	subst:sg:gen:m1					1				[["Żyhaluk"], 98, "subst:sg:gen:m1"]			żyhaluka	żyhaluk	nkjp1m	nkjp1m	records	20370	tokens
-eliminacja	eliminacja	subst:sg:nom:f					1				[["eliminacja"], 98, "subst:sg:nom:f"]			eliminacja	eliminacja	nkjp1m	nkjp1m	records	20443	tokens
-eliminacja	eliminacja	subst:sg:nom:f					1				[["eliminacja"], 98, "subst:sg:nom:f"]			eliminacja	eliminacja	nkjp1m	nkjp1m	records	20738	tokens
-Słuchała	słuchać	praet:sg:f:imperf					1				[["słuchać"], 34, "praet:sg:f:imperf"]			słuchała	słuchać	nkjp1m	nkjp1m	records	22231	tokens
-Ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	nkjp1m	records	22709	tokens
-utrwalać	utrwalać	inf:imperf					1				[["utrwalać"], 34, "inf:imperf"]			utrwalać	utrwalać	nkjp1m	nkjp1m	records	23206	tokens
-pętlę	pętla	subst:sg:acc:f					1				[["pętla"], 98, "subst:sg:acc:f"]			pętlę	pętla	nkjp1m	nkjp1m	records	23385	tokens
-słuchała	słuchać	praet:sg:f:imperf					1				[["słuchać"], 34, "praet:sg:f:imperf"]			słuchała	słuchać	nkjp1m	nkjp1m	records	24661	tokens
-Tarego	Tare	subst:sg:gen:m1					1				[["Tare"], 98, "subst:sg:gen:m1"]			tarego	tare	nkjp1m	nkjp1m	records	24956	tokens
-Tarego	Tare	subst:sg:gen:m1					1				[["Tare"], 98, "subst:sg:gen:m1"]			tarego	tare	nkjp1m	nkjp1m	records	24969	tokens
-Tarego	Tare	subst:sg:gen:m1					1				[["Tare"], 98, "subst:sg:gen:m1"]			tarego	tare	nkjp1m	nkjp1m	records	24992	tokens
-przyprawiającego	przyprawiać	pact:sg:gen:n:imperf:aff					1				[["przyprawiać"], 18, "pact:sg:gen:n:imperf:aff"]			przyprawiającego	przyprawiać	nkjp1m	nkjp1m	records	28095	tokens
-toreb	torba	subst:pl:gen:f					1				[["torba"], 98, "subst:pl:gen:f"]			toreb	torba	nkjp1m	nkjp1m	records	30893	tokens
-słuchała	słuchać	praet:sg:f:imperf					1				[["słuchać"], 34, "praet:sg:f:imperf"]			słuchała	słuchać	nkjp1m	nkjp1m	records	31345	tokens
-Wyglądali	wyglądać	praet:pl:m1:imperf					1				[["wyglądać"], 34, "praet:pl:m1:imperf"]			wyglądali	wyglądać	nkjp1m	nkjp1m	records	31895	tokens
-1709	1709	dig					1				[["1709"], 34, "dig"]					nkjp1m	nkjp1m	records	35495	tokens
-zakupił	zakupić	praet:sg:m3:perf					1				[["zakupić"], 34, "praet:sg:m3:perf"]			zakupił	zakupić	nkjp1m	nkjp1m	records	35502	tokens
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	nkjp1m	records	35658	tokens
-1709	1709	dig					1				[["1709"], 34, "dig"]					nkjp1m	nkjp1m	records	35864	tokens
-Czonkina	Czonkin	subst:sg:gen:m1					1				[["Czonkin"], 98, "subst:sg:gen:m1"]			czonkina	czonkin	nkjp1m	nkjp1m	records	35996	tokens
-wyglądali	wyglądać	praet:pl:m1:imperf					1				[["wyglądać"], 34, "praet:pl:m1:imperf"]			wyglądali	wyglądać	nkjp1m	nkjp1m	records	36110	tokens
-rdzennych	rdzenny	adj:pl:gen:f:pos					1				[["rdzenny"], 98, "adj:pl:gen:f:pos"]			rdzennych	rdzenny	nkjp1m	nkjp1m	records	38459	tokens
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	nkjp1m	records	39065	tokens
-obcymi	obcy	adj:pl:inst:m1:pos					1				[["obcy"], 98, "adj:pl:inst:m1:pos"]			obcymi	obcy	nkjp1m	nkjp1m	records	42332	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	42868	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	43423	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	43742	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	44475	tokens
-utopiona	utopić	ppas:sg:nom:f:perf:aff					1				[["utopić"], 18, "ppas:sg:nom:f:perf:aff"]			utopiona	utopić	nkjp1m	nkjp1m	records	44679	tokens
-zastępnikiem	zastępnik	subst:sg:inst:m3					1				[["zastępnik"], 98, "subst:sg:inst:m3"]			zastępnikiem	zastępnik	nkjp1m	nkjp1m	records	45322	tokens
-smakowicie	smakowicie	adv:pos					1				[["smakowicie"], 98, "adv:pos"]			smakowicie	smakowicie	nkjp1m	nkjp1m	records	46346	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	49814	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	49912	tokens
-przekształceniach	przekształcenie	subst:pl:loc:n:ncol					1				[["przekształcenie"], 98, "subst:pl:loc:n:ncol"]			przekształceniach	przekształcenie	nkjp1m	nkjp1m	records	49948	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	50306	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	50975	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	51088	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	51171	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	51171	tokens
-utrwalać	utrwalać	inf:imperf					1				[["utrwalać"], 34, "inf:imperf"]			utrwalać	utrwalać	nkjp1m	nkjp1m	records	55281	tokens
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	nkjp1m	records	55531	tokens
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	nkjp1m	records	55703	tokens
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	nkjp1m	records	58334	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	58452	tokens
-Wycisnę	wycisnąć	fin:sg:pri:perf					1				[["wycisnąć"], 34, "fin:sg:pri:perf"]			wycisnę	wycisnąć	nkjp1m	nkjp1m	records	60116	tokens
-zakupił	zakupić	praet:sg:m1:perf					1				[["zakupić"], 34, "praet:sg:m1:perf"]			zakupił	zakupić	nkjp1m	nkjp1m	records	61998	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	62821	tokens
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	nkjp1m	records	63137	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	63382	tokens
-zakupił	zakupić	praet:sg:m1:perf					1				[["zakupić"], 34, "praet:sg:m1:perf"]			zakupił	zakupić	nkjp1m	nkjp1m	records	64414	tokens
-opisach	opis	subst:pl:loc:m3					1				[["opis"], 98, "subst:pl:loc:m3"]			opisach	opis	nkjp1m	nkjp1m	records	67270	tokens
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	nkjp1m	records	67768	tokens
-nieformalne	nieformalny	adj:pl:nom:f:pos					1				[["nieformalny"], 98, "adj:pl:nom:f:pos"]			nieformalne	nieformalny	nkjp1m	nkjp1m	records	68103	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	68194	tokens
-Ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	nkjp1m	records	72069	tokens
-wyglądali	wyglądać	praet:pl:m1:imperf					1				[["wyglądać"], 34, "praet:pl:m1:imperf"]			wyglądali	wyglądać	nkjp1m	nkjp1m	records	73242	tokens
-calowy	calowy	adj:sg:acc:m3:pos					1				[["calowy"], 98, "adj:sg:acc:m3:pos"]			calowy	calowy	nkjp1m	nkjp1m	records	74238	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	74614	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	75793	tokens
-powątpiewać	powątpiewać	inf:imperf					1				[["powątpiewać"], 34, "inf:imperf"]			powątpiewać	powątpiewać	nkjp1m	nkjp1m	records	76787	tokens
-przywiązują	przywiązywać	fin:pl:ter:imperf					1				[["przywiązywać"], 34, "fin:pl:ter:imperf"]			przywiązują	przywiązywać	nkjp1m	nkjp1m	records	77757	tokens
-przywiązują	przywiązywać	fin:pl:ter:imperf					1				[["przywiązywać"], 34, "fin:pl:ter:imperf"]			przywiązują	przywiązywać	nkjp1m	nkjp1m	records	77835	tokens
-eliminacja	eliminacja	subst:sg:nom:f					1				[["eliminacja"], 98, "subst:sg:nom:f"]			eliminacja	eliminacja	nkjp1m	nkjp1m	records	78323	tokens
-kontrolowanego	kontrolować	ppas:sg:gen:m3:imperf:aff					1				[["kontrolować"], 18, "ppas:sg:gen:m3:imperf:aff"]			kontrolowanego	kontrolować	nkjp1m	nkjp1m	records	78421	tokens
-słuchała	słuchać	praet:sg:f:imperf					1				[["słuchać"], 34, "praet:sg:f:imperf"]			słuchała	słuchać	nkjp1m	nkjp1m	records	80599	tokens
-zgadzało	zgadzać	praet:sg:n:imperf					1				[["zgadzać"], 34, "praet:sg:n:imperf"]			zgadzało	zgadzać	nkjp1m	nkjp1m	records	81038	tokens
-pętlę	pętla	subst:sg:acc:f					1				[["pętla"], 98, "subst:sg:acc:f"]			pętlę	pętla	nkjp1m	nkjp1m	records	81325	tokens
-opisach	opis	subst:pl:loc:m3					1				[["opis"], 98, "subst:pl:loc:m3"]			opisach	opis	nkjp1m	nkjp1m	records	81410	tokens
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	nkjp1m	records	82202	tokens
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	nkjp1m	records	82204	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	82404	tokens
-przywiązują	przywiązywać	fin:pl:ter:imperf					1				[["przywiązywać"], 34, "fin:pl:ter:imperf"]			przywiązują	przywiązywać	nkjp1m	nkjp1m	records	82890	tokens
-przywiązują	przywiązywać	fin:pl:ter:imperf					1				[["przywiązywać"], 34, "fin:pl:ter:imperf"]			przywiązują	przywiązywać	nkjp1m	nkjp1m	records	82890	tokens
-zwiększajmy	zwiększać	impt:pl:pri:imperf					1				[["zwiększać"], 34, "impt:pl:pri:imperf"]			zwiększajmy	zwiększać	nkjp1m	nkjp1m	records	82990	tokens
-zwiększajmy	zwiększać	impt:pl:pri:imperf					1				[["zwiększać"], 34, "impt:pl:pri:imperf"]			zwiększajmy	zwiększać	nkjp1m	nkjp1m	records	82990	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	83280	tokens
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	nkjp1m	records	84248	tokens
-Korupcyjna	korupcyjny	adj:sg:nom:f:pos					1				[["korupcyjny"], 98, "adj:sg:nom:f:pos"]			korupcyjna	korupcyjny	nkjp1m	nkjp1m	records	84474	tokens
-eliminacja	eliminacja	subst:sg:nom:f					1				[["eliminacja"], 98, "subst:sg:nom:f"]			eliminacja	eliminacja	nkjp1m	nkjp1m	records	85516	tokens
+form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	homonym	form_key	lemma_key	sources	source_table	source_field
+Słuchała	słuchać	praet:sg:f:imperf					1				[["słuchać"], 34, "praet:sg:f:imperf"]			słuchała	słuchać	nkjp1m	records	tokens
+powątpiewać	powątpiewać	inf:imperf					1				[["powątpiewać"], 34, "inf:imperf"]			powątpiewać	powątpiewać	nkjp1m	records	tokens
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	records	tokens
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	records	tokens
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	records	tokens
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	records	tokens
+przeciwzmarszczkowych	przeciwzmarszczkowy	adj:pl:gen:m3:pos					1				[["przeciwzmarszczkowy"], 98, "adj:pl:gen:m3:pos"]			przeciwzmarszczkowych	przeciwzmarszczkowy	nkjp1m	records	tokens
+kontrolowanego	kontrolować	ppas:sg:gen:n:imperf:aff					1				[["kontrolować"], 18, "ppas:sg:gen:n:imperf:aff"]			kontrolowanego	kontrolować	nkjp1m	records	tokens
+refleksyjną	refleksyjny	adj:sg:inst:f:pos					1				[["refleksyjny"], 98, "adj:sg:inst:f:pos"]			refleksyjną	refleksyjny	nkjp1m	records	tokens
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+obcymi	obcy	subst:pl:inst:m1					1				[["obcy"], 98, "subst:pl:inst:m1"]			obcymi	obcy	nkjp1m	records	tokens
+zakupił	zakupić	praet:sg:m1:perf					1				[["zakupić"], 34, "praet:sg:m1:perf"]			zakupił	zakupić	nkjp1m	records	tokens
+odsiedzenia	odsiedzieć	ger:sg:gen:n:perf:aff					1				[["odsiedzieć"], 18, "ger:sg:gen:n:perf:aff"]			odsiedzenia	odsiedzieć	nkjp1m	records	tokens
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	records	tokens
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	records	tokens
+obcymi	obcy	adj:pl:inst:n:pos					1				[["obcy"], 98, "adj:pl:inst:n:pos"]			obcymi	obcy	nkjp1m	records	tokens
+toreb	torba	subst:pl:gen:f					1				[["torba"], 98, "subst:pl:gen:f"]			toreb	torba	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+toreb	torba	subst:pl:gen:f					1				[["torba"], 98, "subst:pl:gen:f"]			toreb	torba	nkjp1m	records	tokens
+Żyhaluka	Żyhaluk	subst:sg:gen:m1					1				[["Żyhaluk"], 98, "subst:sg:gen:m1"]			żyhaluka	żyhaluk	nkjp1m	records	tokens
+eliminacja	eliminacja	subst:sg:nom:f					1				[["eliminacja"], 98, "subst:sg:nom:f"]			eliminacja	eliminacja	nkjp1m	records	tokens
+eliminacja	eliminacja	subst:sg:nom:f					1				[["eliminacja"], 98, "subst:sg:nom:f"]			eliminacja	eliminacja	nkjp1m	records	tokens
+Słuchała	słuchać	praet:sg:f:imperf					1				[["słuchać"], 34, "praet:sg:f:imperf"]			słuchała	słuchać	nkjp1m	records	tokens
+Ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	records	tokens
+utrwalać	utrwalać	inf:imperf					1				[["utrwalać"], 34, "inf:imperf"]			utrwalać	utrwalać	nkjp1m	records	tokens
+pętlę	pętla	subst:sg:acc:f					1				[["pętla"], 98, "subst:sg:acc:f"]			pętlę	pętla	nkjp1m	records	tokens
+słuchała	słuchać	praet:sg:f:imperf					1				[["słuchać"], 34, "praet:sg:f:imperf"]			słuchała	słuchać	nkjp1m	records	tokens
+Tarego	Tare	subst:sg:gen:m1					1				[["Tare"], 98, "subst:sg:gen:m1"]			tarego	tare	nkjp1m	records	tokens
+Tarego	Tare	subst:sg:gen:m1					1				[["Tare"], 98, "subst:sg:gen:m1"]			tarego	tare	nkjp1m	records	tokens
+Tarego	Tare	subst:sg:gen:m1					1				[["Tare"], 98, "subst:sg:gen:m1"]			tarego	tare	nkjp1m	records	tokens
+przyprawiającego	przyprawiać	pact:sg:gen:n:imperf:aff					1				[["przyprawiać"], 18, "pact:sg:gen:n:imperf:aff"]			przyprawiającego	przyprawiać	nkjp1m	records	tokens
+toreb	torba	subst:pl:gen:f					1				[["torba"], 98, "subst:pl:gen:f"]			toreb	torba	nkjp1m	records	tokens
+słuchała	słuchać	praet:sg:f:imperf					1				[["słuchać"], 34, "praet:sg:f:imperf"]			słuchała	słuchać	nkjp1m	records	tokens
+Wyglądali	wyglądać	praet:pl:m1:imperf					1				[["wyglądać"], 34, "praet:pl:m1:imperf"]			wyglądali	wyglądać	nkjp1m	records	tokens
+1709	1709	dig					1				[["1709"], 34, "dig"]					nkjp1m	records	tokens
+zakupił	zakupić	praet:sg:m3:perf					1				[["zakupić"], 34, "praet:sg:m3:perf"]			zakupił	zakupić	nkjp1m	records	tokens
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	records	tokens
+1709	1709	dig					1				[["1709"], 34, "dig"]					nkjp1m	records	tokens
+Czonkina	Czonkin	subst:sg:gen:m1					1				[["Czonkin"], 98, "subst:sg:gen:m1"]			czonkina	czonkin	nkjp1m	records	tokens
+wyglądali	wyglądać	praet:pl:m1:imperf					1				[["wyglądać"], 34, "praet:pl:m1:imperf"]			wyglądali	wyglądać	nkjp1m	records	tokens
+rdzennych	rdzenny	adj:pl:gen:f:pos					1				[["rdzenny"], 98, "adj:pl:gen:f:pos"]			rdzennych	rdzenny	nkjp1m	records	tokens
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	records	tokens
+obcymi	obcy	adj:pl:inst:m1:pos					1				[["obcy"], 98, "adj:pl:inst:m1:pos"]			obcymi	obcy	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+utopiona	utopić	ppas:sg:nom:f:perf:aff					1				[["utopić"], 18, "ppas:sg:nom:f:perf:aff"]			utopiona	utopić	nkjp1m	records	tokens
+zastępnikiem	zastępnik	subst:sg:inst:m3					1				[["zastępnik"], 98, "subst:sg:inst:m3"]			zastępnikiem	zastępnik	nkjp1m	records	tokens
+smakowicie	smakowicie	adv:pos					1				[["smakowicie"], 98, "adv:pos"]			smakowicie	smakowicie	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+przekształceniach	przekształcenie	subst:pl:loc:n:ncol					1				[["przekształcenie"], 98, "subst:pl:loc:n:ncol"]			przekształceniach	przekształcenie	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+utrwalać	utrwalać	inf:imperf					1				[["utrwalać"], 34, "inf:imperf"]			utrwalać	utrwalać	nkjp1m	records	tokens
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	records	tokens
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	records	tokens
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+Wycisnę	wycisnąć	fin:sg:pri:perf					1				[["wycisnąć"], 34, "fin:sg:pri:perf"]			wycisnę	wycisnąć	nkjp1m	records	tokens
+zakupił	zakupić	praet:sg:m1:perf					1				[["zakupić"], 34, "praet:sg:m1:perf"]			zakupił	zakupić	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+zakupił	zakupić	praet:sg:m1:perf					1				[["zakupić"], 34, "praet:sg:m1:perf"]			zakupił	zakupić	nkjp1m	records	tokens
+opisach	opis	subst:pl:loc:m3					1				[["opis"], 98, "subst:pl:loc:m3"]			opisach	opis	nkjp1m	records	tokens
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	records	tokens
+nieformalne	nieformalny	adj:pl:nom:f:pos					1				[["nieformalny"], 98, "adj:pl:nom:f:pos"]			nieformalne	nieformalny	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+Ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	records	tokens
+wyglądali	wyglądać	praet:pl:m1:imperf					1				[["wyglądać"], 34, "praet:pl:m1:imperf"]			wyglądali	wyglądać	nkjp1m	records	tokens
+calowy	calowy	adj:sg:acc:m3:pos					1				[["calowy"], 98, "adj:sg:acc:m3:pos"]			calowy	calowy	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+powątpiewać	powątpiewać	inf:imperf					1				[["powątpiewać"], 34, "inf:imperf"]			powątpiewać	powątpiewać	nkjp1m	records	tokens
+przywiązują	przywiązywać	fin:pl:ter:imperf					1				[["przywiązywać"], 34, "fin:pl:ter:imperf"]			przywiązują	przywiązywać	nkjp1m	records	tokens
+przywiązują	przywiązywać	fin:pl:ter:imperf					1				[["przywiązywać"], 34, "fin:pl:ter:imperf"]			przywiązują	przywiązywać	nkjp1m	records	tokens
+eliminacja	eliminacja	subst:sg:nom:f					1				[["eliminacja"], 98, "subst:sg:nom:f"]			eliminacja	eliminacja	nkjp1m	records	tokens
+kontrolowanego	kontrolować	ppas:sg:gen:m3:imperf:aff					1				[["kontrolować"], 18, "ppas:sg:gen:m3:imperf:aff"]			kontrolowanego	kontrolować	nkjp1m	records	tokens
+słuchała	słuchać	praet:sg:f:imperf					1				[["słuchać"], 34, "praet:sg:f:imperf"]			słuchała	słuchać	nkjp1m	records	tokens
+zgadzało	zgadzać	praet:sg:n:imperf					1				[["zgadzać"], 34, "praet:sg:n:imperf"]			zgadzało	zgadzać	nkjp1m	records	tokens
+pętlę	pętla	subst:sg:acc:f					1				[["pętla"], 98, "subst:sg:acc:f"]			pętlę	pętla	nkjp1m	records	tokens
+opisach	opis	subst:pl:loc:m3					1				[["opis"], 98, "subst:pl:loc:m3"]			opisach	opis	nkjp1m	records	tokens
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	records	tokens
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 98, "adj:sg:nom:f:pos"]			ludzka	ludzki	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+przywiązują	przywiązywać	fin:pl:ter:imperf					1				[["przywiązywać"], 34, "fin:pl:ter:imperf"]			przywiązują	przywiązywać	nkjp1m	records	tokens
+przywiązują	przywiązywać	fin:pl:ter:imperf					1				[["przywiązywać"], 34, "fin:pl:ter:imperf"]			przywiązują	przywiązywać	nkjp1m	records	tokens
+zwiększajmy	zwiększać	impt:pl:pri:imperf					1				[["zwiększać"], 34, "impt:pl:pri:imperf"]			zwiększajmy	zwiększać	nkjp1m	records	tokens
+zwiększajmy	zwiększać	impt:pl:pri:imperf					1				[["zwiększać"], 34, "impt:pl:pri:imperf"]			zwiększajmy	zwiększać	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 98, "subst:sg:inst:f"]			ustawą	ustawa	nkjp1m	records	tokens
+Korupcyjna	korupcyjny	adj:sg:nom:f:pos					1				[["korupcyjny"], 98, "adj:sg:nom:f:pos"]			korupcyjna	korupcyjny	nkjp1m	records	tokens
+eliminacja	eliminacja	subst:sg:nom:f					1				[["eliminacja"], 98, "subst:sg:nom:f"]			eliminacja	eliminacja	nkjp1m	records	tokens

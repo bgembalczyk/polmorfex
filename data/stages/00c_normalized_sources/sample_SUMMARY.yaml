@@ -22,8 +22,8 @@ tables:
     path: ccpl/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 11327
-    sha256: 1dd19a130ca5a3d5f36ba4cdcbb88b51c0748098848616370deacaba81247934
+    bytes: 9256
+    sha256: fcfad850e96896d43728db1fd73a3763b0265d79957a00644b06d58a32d8351e
     columns:
     - form
     - lemma
@@ -42,16 +42,14 @@ tables:
     - form_key
     - lemma_key
     - sources
-    - source_file
     - source_table
-    - source_row
     - source_field
   kaikki_enwiktionary/sample_entries.tsv:
     path: kaikki_enwiktionary/sample_entries.tsv
     storage: git
     rows: 906
-    bytes: 119657
-    sha256: f1fc99d84c29fbf3b28d38ceaf255f15f2459b692b61e005add782d7ca925774
+    bytes: 91038
+    sha256: 9c2ab5468c22e07dfd16c147258a600991afd987c260eb66bd3414fc74f3233d
     columns:
     - form
     - lemma
@@ -70,16 +68,14 @@ tables:
     - form_key
     - lemma_key
     - sources
-    - source_file
     - source_table
-    - source_row
     - source_field
   kaikki_plwiktionary/sample_entries.tsv:
     path: kaikki_plwiktionary/sample_entries.tsv
     storage: git
     rows: 887
-    bytes: 117395
-    sha256: c9255e53629b86349ad8be5efef7198a4f2dab0b0dfaf9076bd01fc5c87f1668
+    bytes: 89786
+    sha256: 77f02183bf479ffc5bed0a7e1e1e092efaf5d9615a11450c3a49dbaf67c6d5b7
     columns:
     - form
     - lemma
@@ -98,16 +94,14 @@ tables:
     - form_key
     - lemma_key
     - sources
-    - source_file
     - source_table
-    - source_row
     - source_field
   klauze_dog_names/sample_entries.tsv:
     path: klauze_dog_names/sample_entries.tsv
     storage: git
     rows: 0
-    bytes: 188
-    sha256: 8345d90a673f38ef3ac10bcd8d0ee70486cd02b0cdb1c5d644209a27bcd345f2
+    bytes: 165
+    sha256: 5f7833d69348982164591fbd76d652402a804383faa01d795fcdd104d11fc26b
     columns:
     - form
     - lemma
@@ -126,16 +120,14 @@ tables:
     - form_key
     - lemma_key
     - sources
-    - source_file
     - source_table
-    - source_row
     - source_field
   korba/sample_entries.tsv:
     path: korba/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 14633
-    sha256: 28db0232cfeaa9d91fd3a9a69d21cf1d406bf189d3913ce22b2f06e8d8762df7
+    bytes: 12473
+    sha256: fb6f4c39aff4525a9a6168e333adc5026ac0299afa8b93f2af78b8088c889172
     columns:
     - form
     - lemma
@@ -154,16 +146,14 @@ tables:
     - form_key
     - lemma_key
     - sources
-    - source_file
     - source_table
-    - source_row
     - source_field
   morphynet/sample_entries.tsv:
     path: morphynet/sample_entries.tsv
     storage: git
     rows: 359
-    bytes: 51268
-    sha256: b6d1b9e03ad4310b4b16ac71507c8db98019a9385d62d2457691b61011a9e8be
+    bytes: 40542
+    sha256: 590e63c2188c749b11a889816d7b19123e80f2099392d600b91342a337d3d545
     columns:
     - form
     - lemma
@@ -182,16 +172,14 @@ tables:
     - form_key
     - lemma_key
     - sources
-    - source_file
     - source_table
-    - source_row
     - source_field
   nkjp1m/sample_entries.tsv:
     path: nkjp1m/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 13849
-    sha256: 5d612b3bb66c85f820f23056d5a3b8ec1a1bb722c4c43fa65c5ba53de8525c51
+    bytes: 12542
+    sha256: ef92fa3d0722fc93f88192e9aec9169a5a80a29b57a19a53c8b03e53c25cceba
     columns:
     - form
     - lemma
@@ -210,16 +198,14 @@ tables:
     - form_key
     - lemma_key
     - sources
-    - source_file
     - source_table
-    - source_row
     - source_field
   obserwatorium_uw/sample_entries.tsv:
     path: obserwatorium_uw/sample_entries.tsv
     storage: git
     rows: 0
-    bytes: 188
-    sha256: 8345d90a673f38ef3ac10bcd8d0ee70486cd02b0cdb1c5d644209a27bcd345f2
+    bytes: 165
+    sha256: 5f7833d69348982164591fbd76d652402a804383faa01d795fcdd104d11fc26b
     columns:
     - form
     - lemma
@@ -238,16 +224,14 @@ tables:
     - form_key
     - lemma_key
     - sources
-    - source_file
     - source_table
-    - source_row
     - source_field
   plwordnet/sample_entries.tsv:
     path: plwordnet/sample_entries.tsv
     storage: git
     rows: 402
-    bytes: 62080
-    sha256: 40ba0e8683e9c8cd5802ec8a73f7b4e7abf9165444e402079f6b79edd57206df
+    bytes: 41391
+    sha256: 094efc3e3b94eee7eed6a6cc36552c553407f2c56a8a62749d9ae7f451fa7325
     columns:
     - form
     - lemma
@@ -266,16 +250,14 @@ tables:
     - form_key
     - lemma_key
     - sources
-    - source_file
     - source_table
-    - source_row
     - source_field
   polimorf/sample_entries.tsv:
     path: polimorf/sample_entries.tsv
     storage: git
     rows: 883
-    bytes: 170271
-    sha256: 0d243e3defcae1c2cf888b89dc25f90232a73f9533cb9456f4e9f2cbafd0e9fb
+    bytes: 141218
+    sha256: e38c4d295a43adf1c62ae997416e14f4365330c2757ae691af27a8d09f3cea61
     columns:
     - form
     - lemma
@@ -294,16 +276,14 @@ tables:
     - form_key
     - lemma_key
     - sources
-    - source_file
     - source_table
-    - source_row
     - source_field
   polish_wfn/sample_entries.tsv:
     path: polish_wfn/sample_entries.tsv
     storage: git
     rows: 0
-    bytes: 188
-    sha256: 8345d90a673f38ef3ac10bcd8d0ee70486cd02b0cdb1c5d644209a27bcd345f2
+    bytes: 165
+    sha256: 5f7833d69348982164591fbd76d652402a804383faa01d795fcdd104d11fc26b
     columns:
     - form
     - lemma
@@ -322,16 +302,14 @@ tables:
     - form_key
     - lemma_key
     - sources
-    - source_file
     - source_table
-    - source_row
     - source_field
   sgjp/sample_entries.tsv:
     path: sgjp/sample_entries.tsv
     storage: git
     rows: 770
-    bytes: 142307
-    sha256: 0f0e9d0265bda197fa90697256a57d6c32df73153a1440631ab378ab7fda6575
+    bytes: 120043
+    sha256: c9e273f2cd4545a5fb5ce03cc5fb021176adbacaccf7f8e956c4ac77a8cc060c
     columns:
     - form
     - lemma
@@ -350,16 +328,14 @@ tables:
     - form_key
     - lemma_key
     - sources
-    - source_file
     - source_table
-    - source_row
     - source_field
   unisegments_metamorphosis/sample_entries.tsv:
     path: unisegments_metamorphosis/sample_entries.tsv
     storage: git
     rows: 203
-    bytes: 27925
-    sha256: 300adc2d9c9d25d77081cfb67f4f699996f0070dced89b1c3a15e494d6c97029
+    bytes: 22532
+    sha256: e0e90a5e0eb1e6fd8b9fdb96313eace5083a4eeb0fb02b7ca5c73e1b74f827ee
     columns:
     - form
     - lemma
@@ -378,16 +354,14 @@ tables:
     - form_key
     - lemma_key
     - sources
-    - source_file
     - source_table
-    - source_row
     - source_field
   wiktionary_prefixes/sample_entries.tsv:
     path: wiktionary_prefixes/sample_entries.tsv
     storage: git
     rows: 659
-    bytes: 67492
-    sha256: 963dca964c0df05aae532d12ec20df1960b050f59629a2db50cee2c84cb59624
+    bytes: 56403
+    sha256: 60ed66a8344c1f1be072d00e7cd552964693ca59c81e844278168227977ab800
     columns:
     - form
     - lemma
@@ -406,16 +380,14 @@ tables:
     - form_key
     - lemma_key
     - sources
-    - source_file
     - source_table
-    - source_row
     - source_field
   wiktionary_suffixes/sample_entries.tsv:
     path: wiktionary_suffixes/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 10222
-    sha256: 34fff8c24acb2850527e67e6a37b34c18ddd0866035f4b7adf3001ea3ab4da56
+    bytes: 8436
+    sha256: e63aad2f4b3a645fc29dd056bba98dfde43f21b5a8d3ae8ac3fb0884ebfafec0
     columns:
     - form
     - lemma
@@ -434,7 +406,5 @@ tables:
     - form_key
     - lemma_key
     - sources
-    - source_file
     - source_table
-    - source_row
     - source_field

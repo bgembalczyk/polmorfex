@@ -1,752 +1,762 @@
-source_row	form	lemma	tag	name_category	qualifier	dataset	sources
-1013	Achcińska	Achcińska	subst:sg:voc:f	nazwisko		sgjp	sgjp
-11950	Apoloniusz	Apoloniusz	subst:sg:nom:m1	imię		sgjp	sgjp
-20907	Bajórów	Bajór:Sm1	subst:pl:gen.acc:m1	nazwisko		sgjp	sgjp
-28631	Bartoszewiczu	Bartoszewicz:Sm1	subst:sg:voc:m1	nazwisko		sgjp	sgjp
-30717	Baska	Baska:Sm1	subst:sg:nom:m1	nazwisko		sgjp	sgjp
-30791	Basso	Bassa:Sm1	subst:sg:voc:m1	nazwisko		sgjp	sgjp
-45295	Biedaku	Biedak:Sm1	subst:sg:voc:m1	nazwisko		sgjp	sgjp
-55894	Bobrowiczu	Bobrowicz:Sm1	subst:sg:voc:m1	nazwisko		sgjp	sgjp
-69050	Bołoz	Bołoz:Sf	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f	nazwisko		sgjp	sgjp
-83083	Buchholcem	Buchholc:Sm1	subst:sg:inst:m1	nazwisko		sgjp	sgjp
-94947	Bystrzejowicach	Bystrzejowice	subst:pl:loc:n:pt	człon_nazwy_geograficznej		sgjp	sgjp
-95836	Bzdęg	Bzdęga:Sf	subst:pl:gen:f	nazwisko		sgjp	sgjp
-98044	Będzińscy	Będziński	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
-114219	Chodyra	Chodyra:Sm1	subst:sg:nom:m1	nazwisko		sgjp	sgjp
-122417	Chwałczyńskiej	Chwałczyńska	subst:sg:gen:f	nazwisko		sgjp	sgjp
-129987	Cierocka	Cierocka	subst:sg:nom:f	nazwisko		sgjp	sgjp
-134979	Ciżyńską	Ciżyńska	subst:sg:acc:f	nazwisko		sgjp	sgjp
-145020	Czeluśniak	Czeluśniak:Sf	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f	nazwisko		sgjp	sgjp
-150363	Czumami	Czuma:Sf	subst:pl:inst:f	nazwisko		sgjp	sgjp
-155802	Danielskich	Danielski	subst:pl:gen.acc:m1	nazwisko		sgjp	sgjp
-157636	Daszewskie	Daszewska	subst:pl:nom.acc.voc:f	nazwisko		sgjp	sgjp
-168793	Dolibogom	Dolibóg:Sm1	subst:pl:dat:m1	nazwisko		sgjp	sgjp
-179238	Dryga	Dryga	subst:sg:nom:f	nazwa_geograficzna		sgjp	sgjp
-181965	Dubinie	Dubina:Sf	subst:sg:dat.loc:f	nazwisko		sgjp	sgjp
-191268	Dynysiuku	Dynysiuk:Sm1	subst:sg:voc:m1	nazwisko		sgjp	sgjp
-194871	Dzielnymi	Dzielna	subst:pl:inst:f	nazwa_geograficzna		sgjp	sgjp
-211939	Faryniarzem	Faryniarz:Sm1	subst:sg:inst:m1	nazwisko		sgjp	sgjp
-212507	Fałdowskich	Fałdowski	subst:pl:gen.acc:m1	nazwisko		sgjp	sgjp
-220557	Flaszkowie	Flaszka:Sm1	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
-239487	Garsztkami	Garsztka:Sf	subst:pl:inst:f	nazwisko		sgjp	sgjp
-243731	Gałęzków	Gałęzka:Sm1	subst:pl:gen.acc:m1	nazwisko		sgjp	sgjp
-252669	Glewce	Glewiec	subst:pl:nom.acc.voc:m3	nazwa_geograficzna		sgjp	sgjp
-256604	Godawską	Godawska	subst:sg:inst:f	nazwisko		sgjp	sgjp
-277528	Gromską	Gromska	subst:sg:acc:f	nazwisko		sgjp	sgjp
-306186	Haniszewskich	Haniszewski	subst:pl:gen.acc:m1	nazwisko		sgjp	sgjp
-309620	Hałabura	Hałabura:Sm1	subst:sg:nom:m1	nazwisko		sgjp	sgjp
-312837	Heniczu	Henicz:Sm1	subst:sg:loc:m1	nazwisko		sgjp	sgjp
-315704	Hilariony	Hilarion	depr:pl:nom.acc.voc:m2	imię		sgjp	sgjp
-348602	Jaszke	Jaszke:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
-349298	Jaworowa	Jaworowa	subst:sg:voc:f	nazwa_geograficzna		sgjp	sgjp
-355955	Jobsy	Jobs:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
-356008	Jochanana	Jochanan	subst:sg:gen.acc:m1	imię		sgjp	sgjp
-368903	Kajrysach	Kajrys:Sm1	subst:pl:loc:m1	nazwisko		sgjp	sgjp
-369426	Kalamonom	Kalamon:Sm1	subst:pl:dat:m1	nazwisko		sgjp	sgjp
-401100	Klaudiuszów	Klaudiusz	subst:pl:gen.acc:m1	imię		sgjp	sgjp
-416727	Kolbuszewskich	Kolbuszewski	subst:pl:gen.acc:m1	nazwisko		sgjp	sgjp
-418455	Komanieckich	Komaniecki	subst:pl:gen.acc:m1	nazwisko		sgjp	sgjp
-421206	Kondzielewski	Kondzielewski	subst:sg:voc:m1	nazwisko		sgjp	sgjp
-432146	Korzuchu	Korzuch:Sm1	subst:sg:loc:m1	nazwisko		sgjp	sgjp
-435234	Kostorzów	Kostorz:Sm1	subst:pl:gen.acc:m1	nazwisko		sgjp	sgjp
-436704	Koszelnikom	Koszelnik:Sm1	subst:pl:dat:m1	nazwisko		sgjp	sgjp
-438992	Kotuszem	Kotusz	subst:sg:inst:m3	nazwa_geograficzna		sgjp	sgjp
-440874	Kowolowie	Kowol:Sm1	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
-457104	Kruszyński	Kruszyński	subst:sg:voc:m1	nazwisko		sgjp	sgjp
-465352	Kręciejewskich	Kręciejewska	subst:pl:loc:f	nazwisko		sgjp	sgjp
-469783	Kucerom	Kucera:Sm1	subst:pl:dat:m1	nazwisko		sgjp	sgjp
-475532	Kuleszy	Kuleszo:Sm1	subst:sg:dat.loc:m1	nazwisko		sgjp	sgjp
-480740	Kurminom	Kurmin:Sm1	subst:pl:dat:m1	nazwisko		sgjp	sgjp
-503223	Lemczakom	Lemczak:Sm1	subst:pl:dat:m1	nazwisko		sgjp	sgjp
-510860	Liebersbachach	Liebersbach:Sm1	subst:pl:loc:m1	nazwisko		sgjp	sgjp
-517734	Lorancu	Loranc:Sm1	subst:sg:voc:m1	nazwisko		sgjp	sgjp
-518656	Lubaczowi	Lubacz:Sm1	subst:sg:dat:m1	nazwisko		sgjp	sgjp
-523248	Ludyniach	Ludynia:Sf~ń	subst:pl:loc:f	nazwa_geograficzna		sgjp	sgjp
-532388	Majakowskiemu	Majakowski	subst:sg:dat:m1	nazwisko		sgjp	sgjp
-547120	Maryniaku	Maryniak:Sm1	subst:sg:voc:m1	nazwisko		sgjp	sgjp
-557475	Maśluchem	Maśluch:Sm1	subst:sg:inst:m1	nazwisko		sgjp	sgjp
-577594	Mizgajscy	Mizgajski	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
-580800	Mniszchowi	Mniszech	subst:sg:dat:m1	nazwisko		sgjp	sgjp
-606215	Nahajowskim	Nahajowska	subst:pl:dat:f	nazwisko		sgjp	sgjp
-606633	Najgrodzka	Najgrodzka	subst:sg:nom:f	nazwisko		sgjp	sgjp
-617949	Niepolskie	Niepolski	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
-628080	Nyćkowiakami	Nyćkowiak:Sm1	subst:pl:inst:m1	nazwisko		sgjp	sgjp
-629608	Obniżu	Obniże	subst:sg:loc:n:ncol	nazwa_geograficzna		sgjp	sgjp
-630994	Obłąkowską	Obłąkowska	subst:sg:inst:f	nazwisko		sgjp	sgjp
-638341	Olbrychowskie	Olbrychowski	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
-639559	Olendami	Olendy	subst:pl:inst:n:pt	nazwa_geograficzna		sgjp	sgjp
-645332	Oramusie	Oramus:Sm1	subst:sg:voc:m1	nazwisko		sgjp	sgjp
-661617	Padlewskich	Padlewska	subst:pl:loc:f	nazwisko		sgjp	sgjp
-666266	Papiernia	Papiernia	subst:sg:nom:f	nazwa_geograficzna		sgjp	sgjp
-675194	Pawlikiewiczowi	Pawlikiewicz:Sm1	subst:sg:dat:m1	nazwisko		sgjp	sgjp
-685998	Pieczkom	Pieczka:Sm1	subst:pl:dat:m1	nazwisko		sgjp	sgjp
-707961	Podosiami	Podosie	subst:pl:inst:n:ncol	nazwa_geograficzna		sgjp	sgjp
-712847	Polechońskich	Polechoński	subst:pl:gen.acc:m1	nazwisko		sgjp	sgjp
-725076	Pożarskich	Pożarski	subst:pl:gen.acc:m1	nazwisko		sgjp	sgjp
-726241	Praszkowskim	Praszkowski	subst:sg:loc:m1	nazwisko		sgjp	sgjp
-736707	Przydworzu	Przydwórz	subst:sg:loc:m3	nazwa_geograficzna		sgjp	sgjp
-741095	Ptakach	Ptaki	subst:pl:loc:n:pt	nazwa_geograficzna		sgjp	sgjp
-763797	Rapalską	Rapalska	subst:sg:acc:f	nazwisko		sgjp	sgjp
-777647	Rolińska	Rolińska	subst:sg:voc:f	nazwisko		sgjp	sgjp
-784267	Rożejach	Rożej:Sm1	subst:pl:loc:m1	nazwisko		sgjp	sgjp
-784642	Rożniątowie	Rożniątów	subst:sg:loc:m3	nazwa_geograficzna		sgjp	sgjp
-792415	Rydzkowska	Rydzkowska	subst:sg:voc:f	nazwisko		sgjp	sgjp
-792420	Rydzkowskiej	Rydzkowska	subst:sg:gen:f	nazwisko		sgjp	sgjp
-795383	Ryłami	Ryło:Sm1	subst:pl:inst:m1	nazwisko		sgjp	sgjp
-814073	Schenka	Schenk:Sm1	subst:sg:gen.acc:m1	nazwisko		sgjp	sgjp
-828517	Siotor	Siotor:Sf	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f	nazwisko		sgjp	sgjp
-828612	Sipowie	Sip:Sm1	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
-848550	Sobisce	Sobiska	subst:sg:dat.loc:f	nazwa_geograficzna		sgjp	sgjp
-855429	Sołtysowizną	Sołtysowizna	subst:sg:inst:f	nazwa_geograficzna		sgjp	sgjp
-856313	Spendowskich	Spendowska	subst:pl:gen:f	nazwisko		sgjp	sgjp
-859041	Sromowce	Sromowce	subst:pl:nom.acc.voc:n:pt	człon_nazwy_geograficznej		sgjp	sgjp
-860844	Stalmaskiej	Stalmaska	subst:sg:dat.loc:f	nazwisko		sgjp	sgjp
-866180	Stawnych	Stawna	subst:pl:gen:f	nazwisko		sgjp	sgjp
-870877	Stojadeł	Stojadła	subst:pl:gen:n:pt	nazwa_geograficzna		sgjp	sgjp
-877097	Strzebińczykami	Strzebińczyk:Sm1	subst:pl:inst:m1	nazwisko		sgjp	sgjp
-884235	Suchonia	Suchoń:Sm1	subst:sg:gen.acc:m1	nazwisko		sgjp	sgjp
-902348	Szczerbetką	Szczerbetka:Sm1	subst:sg:inst:m1	nazwisko		sgjp	sgjp
-906112	Szelągami	Szelągi	subst:pl:inst:n:pt	człon_nazwy_geograficznej		sgjp	sgjp
-923856	Szyderski	Szyderski	subst:sg:nom:m1	nazwisko		sgjp	sgjp
-924581	Szyliny	Szylina	subst:pl:nom.acc.voc:f	człon_nazwy_geograficznej		sgjp	sgjp
-925840	Szymiku	Szymik:Sm1	subst:sg:voc:m1	nazwisko		sgjp	sgjp
-983317	Walke	Walke:Sm1	subst:sg:nom:m1	nazwisko		sgjp	sgjp
-986699	Wardzynowi	Wardzyn	subst:sg:dat:m3	nazwa_geograficzna		sgjp	sgjp
-988052	Warszewskich	Warszewska	subst:pl:gen:f	nazwisko		sgjp	sgjp
-996505	Wereszczyńskim	Wereszczyński	subst:sg:inst:m1	nazwisko		sgjp	sgjp
-1018162	Woiński	Woiński	subst:sg:nom:m1	nazwisko		sgjp	sgjp
-1019493	Wojdynach	Wojdyna:Sm1	subst:pl:loc:m1	nazwisko		sgjp	sgjp
-1031654	Wyczółkowska	Wyczółkowska	subst:sg:voc:f	nazwisko		sgjp	sgjp
-1035590	Wyszlem	Wyszel	subst:sg:inst:m3	nazwa_geograficzna		sgjp	sgjp
-1043402	ZZ-ach	ZZ	subst:pl:loc:m3	nazwa_organizacji		sgjp	sgjp
-1046188	Zadrożną	Zadrożna	subst:sg:acc:f	nazwisko		sgjp	sgjp
-1056325	Zawiejskim	Zawiejska	subst:pl:dat:f	nazwisko		sgjp	sgjp
-1061954	Zdzieborzom	Zdziebórz	subst:pl:dat:m3	nazwa_geograficzna		sgjp	sgjp
-1065781	Ziaja	Ziaja:Sf	subst:sg:nom:f	nazwisko		sgjp	sgjp
-1084026	adaptacyjną	adaptacyjny	adj:sg:acc:f:pos			sgjp	sgjp
-1095313	agresyjnego	agresyjny	adj:sg:acc:m1.m2:pos			sgjp	sgjp
-1102804	nieaktywizowanej	aktywizować	ppas:sg:gen.dat.loc:f:imperf:neg			sgjp	sgjp
-1120575	amplifikowane	amplifikować	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff		przest.	sgjp	sgjp
-1122776	analogiczności	analogiczność	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
-1125314	andrzejewiany	andrzejewianin	depr:pl:nom.acc.voc:m2	nazwa_pospolita		sgjp	sgjp
-1126666	anestezjologiczności	anestezjologiczność	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
-1129756	nieanimalizowaniom	animalizować	ger:pl:dat:n:imperf:neg		rzad.	sgjp	sgjp
-1136815	antyfeministyczność	antyfeministyczność	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
-1139689	antyonkogenami	antyonkogen	subst:pl:inst:m3	nazwa_pospolita		sgjp	sgjp
-1144137	aplaudowanemu	aplaudować	ppas:sg:dat:m1.m2.m3.n:imperf:aff		daw.	sgjp	sgjp
-1148389	aprowizująca	aprowizować	pact:sg:nom.voc:f:imperf:aff		przest.	sgjp	sgjp
-1162425	asocjacjonizmy	asocjacjonizm	subst:pl:nom.acc.voc:m3	nazwa_pospolita		sgjp	sgjp
-1180866	babcin	babciny	adj:sg:acc:m3:pos			sgjp	sgjp
-1189441	bakrem	bakier	subst:sg:inst:m3	nazwa_pospolita	daw.,flis.	sgjp	sgjp
-1192826	balotowaliśmy	balotować	praet:pl:m1:pri:imperf			sgjp	sgjp
-1200413	barnabita	barnabita	subst:sg:nom:m1	nazwa_pospolita		sgjp	sgjp
-1223000	bezdni	bezdnia	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
-1227772	beznapędowościom	beznapędowość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
-1240763	białkowy	białkowy	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
-1267577	blokadowa	blokadowy	adj:sg:nom.voc:f:pos			sgjp	sgjp
-1279325	bopami	bop	subst:pl:inst:m3	nazwa_pospolita		sgjp	sgjp
-1291356	brojeniu	broić	ger:sg:dat.loc:n:imperf:aff			sgjp	sgjp
-1297594	brygadierskiej	brygadierski	adj:sg:gen:f:pos			sgjp	sgjp
-1327351	bębniliby	bębnić	cond:pl:m1:ter:imperf			sgjp	sgjp
-1337165	całą	cały	adj:sg:inst:f:pos			sgjp	sgjp
-1359125	chlapy	chlapa	subst:pl:nom.acc.voc:f	nazwa_pospolita	pot.	sgjp	sgjp
-1361081	niechlorkowana	chlorkować	ppas:sg:nom.voc:f:imperf:neg			sgjp	sgjp
-1364580	niechmurzeń	chmurzyć	ger:pl:gen:n:imperf:neg			sgjp	sgjp
-1365756	chodliwszym	chodliwy	adj:sg:loc:m1.m2.m3.n:com		rzad.	sgjp	sgjp
-1367021	cholernymi	cholerny	adj:pl:inst:m1.m2.m3.f.n:pos			sgjp	sgjp
-1369423	chorzelski	chorzelski	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
-1375865	niechrypieniu	chrypieć	ger:sg:dat.loc:n:imperf:neg			sgjp	sgjp
-1388225	chłopaczkowatości	chłopaczkowatość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
-1403361	cisowościach	cisowość	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
-1404466	nieciupnięta	ciupnąć	ppas:sg:nom.voc:f:perf:neg			sgjp	sgjp
-1410269	colloquiami	colloquium	subst:pl:inst:n:ncol	nazwa_pospolita		sgjp	sgjp
-1412379	cudaczyła	cudaczyć	praet:sg:f:ter:imperf			sgjp	sgjp
-1418368	cyganiątkami	cyganiątko	subst:pl:inst:n:ncol	nazwa_pospolita		sgjp	sgjp
-1426376	cywilizowany	cywilizować	ppas:sg:acc:m3:imperf:aff			sgjp	sgjp
-1446834	czui	czuja	subst:sg:gen:f	nazwa_pospolita	daw.	sgjp	sgjp
-1447243	czupiradełko	czupiradełko	subst:sg:nom.acc.voc:n:ncol	nazwa_pospolita		sgjp	sgjp
-1455396	córusie	córusia	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
-1455424	czymżekolwiek	cóżkolwiek	subst:sg:inst:n:ncol			sgjp	sgjp
-1467367	defektoskopowych	defektoskopowy	adj:pl:acc:m1:pos			sgjp	sgjp
-1488654	niedepilowaniami	depilować	ger:pl:inst:n:imperf:neg			sgjp	sgjp
-1499439	dewaloryzuje	dewaloryzować	fin:sg:ter:imperf			sgjp	sgjp
-1505337	diagnostykę	diagnostyka	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
-1509321	dirhamom	dirham	subst:pl:dat:m2	nazwa_pospolita	monet.	sgjp	sgjp
-1511475	dobadującej	dobadywać	pact:sg:gen.dat.loc:f:imperf:aff			sgjp	sgjp
-1521218	doczytałam	doczytać	praet:sg:f:pri:perf			sgjp	sgjp
-1532718	niedojmujący	dojmować	pact:sg:acc:m3:imperf:neg		daw.	sgjp	sgjp
-1536731	dokraszająco	dokraszać	pacta			sgjp	sgjp
-1542992	niedoleczanie	doleczać	ger:sg:nom.acc:n:imperf:neg			sgjp	sgjp
-1551091	domkniętym	domknąć	ppas:sg:inst.loc:m1.m2.m3.n:perf:aff			sgjp	sgjp
-1552288	domorodną	domorodny	adj:sg:acc:f:pos		daw.	sgjp	sgjp
-1557455	dookreślenie	dookreślić	ger:sg:nom.acc:n:perf:aff			sgjp	sgjp
-1570702	doradzają	doradzać	fin:pl:ter:imperf			sgjp	sgjp
-1574875	niedorównań	dorównać	ger:pl:gen:n:perf:neg			sgjp	sgjp
-1584768	dosuwały	dosuwać	praet:pl:m2.m3.f.n:imperf			sgjp	sgjp
-1597097	doważają	doważać	fin:pl:ter:imperf			sgjp	sgjp
-1598596	dowiesiło	dowiesić	praet:sg:n:perf			sgjp	sgjp
-1601170	dozbrajaliście	dozbrajać	praet:pl:m1:sec:imperf			sgjp	sgjp
-1617669	drobniące	drobnić	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff			sgjp	sgjp
-1624930	drylichem	drylich	subst:sg:inst:m3	nazwa_pospolita	daw.	sgjp	sgjp
-1625003	drylowałbym	drylować	cond:sg:m1.m2.m3:pri:imperf			sgjp	sgjp
-1639854	dwugroszniakach	dwugroszniak	subst:pl:loc:m3	nazwa_pospolita	przest.	sgjp	sgjp
-1649355	dyfterytyczności	dyfterytyczność	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
-1657310	dysjunkcję	dysjunkcja	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
-1667944	dziczy	dziczy	adj:sg:acc:m3:pos			sgjp	sgjp
-1671114	dziergamy	dziergać	fin:pl:pri:imperf			sgjp	sgjp
-1675912	dzieżeczka	dzieżeczka	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
-1680653	dzwonnemu	dzwonny	adj:sg:dat:m1.m2.m3.n:pos			sgjp	sgjp
-1683569	dłubała	dłubać	praet:sg:f:imperf			sgjp	sgjp
-1692534	efektywnościowości	efektywnościowość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
-1694505	nieegzasperowanemu	egzasperować	ppas:sg:dat:m1.m2.m3.n:imperf:neg		daw.	sgjp	sgjp
-1721742	entymemacie	entymemat	subst:sg:loc:m3	nazwa_pospolita		sgjp	sgjp
-1774439	fizylierskości	fizylierskość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
-1788360	nieforsztowania	forsztować	ger:pl:nom.acc:n:imperf:neg		daw.,bud.	sgjp	sgjp
-1818605	garbowianina	garbowianin	subst:sg:gen.acc:m1	nazwa_pospolita		sgjp	sgjp
-1824338	gazeciarzom	gazeciarz	subst:pl:dat:m1	nazwa_pospolita		sgjp	sgjp
-1826679	gałęźniakowi	gałęźniak	subst:sg:dat:m2	nazwa_pospolita	daw.,łow.	sgjp	sgjp
-1835948	giermkostwu	giermkostwo	subst:sg:dat:n:ncol	nazwa_pospolita	daw.	sgjp	sgjp
-1854157	gonciarzu	gonciarz	subst:sg:voc:m1	nazwa_pospolita		sgjp	sgjp
-1865274	grafomana	grafoman	subst:sg:gen.acc:m1	nazwa_pospolita		sgjp	sgjp
-1899009	górzyckim	górzycki	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
-1930318	niehercowaniach	hercować	ger:pl:loc:n:imperf:neg		daw.	sgjp	sgjp
-1933523	heurystykami	heurystyka	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
-1934482	hierarchizującym	hierarchizować	pact:pl:dat:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
-1946146	hongkońskościami	hongkońskość	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
-1949433	hołdujących	hołdować	pact:pl:acc:m1:imperf:aff			sgjp	sgjp
-1954234	hurraoptymistycznie	hurraoptymistycznie	adv:pos			sgjp	sgjp
-1956251	hydrauliczności	hydrauliczność	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
-1962517	idiotyzujmy	idiotyzować	impt:pl:pri:imperf			sgjp	sgjp
-1978452	infantylizował	infantylizować	praet:sg:m1.m2.m3:imperf			sgjp	sgjp
-2019777	jaszczurczy	jaszczurczy	adj:pl:nom.voc:m1:pos			sgjp	sgjp
-2027884	jednomotorowce	jednomotorowiec	subst:pl:nom.acc.voc:m2	nazwa_pospolita	pot.	sgjp	sgjp
-2043118	juhaskości	juhaskość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
-2045758	niejustyfikowanych	justyfikować	ppas:pl:acc:m1:imperf:neg		daw.	sgjp	sgjp
-2052332	kadryl	kadryl:Sm3	subst:sg:nom.acc:m3	nazwa_pospolita	daw.	sgjp	sgjp
-2061110	kamczackością	kamczackość	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
-2073050	kapitelującym	kapitelować	pact:sg:inst.loc:m1.m2.m3.n:imperf:aff		daw.	sgjp	sgjp
-2088339	kartingowościami	kartingowość	subst:pl:inst:f	nazwa_pospolita	sport.	sgjp	sgjp
-2091990	kasjerce	kasjerka	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
-2116760	kilkuskrzydlne	kilkuskrzydlny	adj:sg:acc:n:pos			sgjp	sgjp
-2128556	kleksa	kleks	subst:sg:gen.acc:m2	nazwa_pospolita	pot.	sgjp	sgjp
-2130262	kleszczewskim	kleszczewski	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
-2131551	klimatologicznych	klimatologiczny	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
-2148116	niekojone	koić	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:neg			sgjp	sgjp
-2157591	kolorytach	koloryt	subst:pl:loc:m3	nazwa_pospolita		sgjp	sgjp
-2165978	kompleksometryczność	kompleksometryczność	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
-2168959	komuchowatej	komuchowaty	adj:sg:gen:f:pos			sgjp	sgjp
-2172066	koncertowałoby	koncertować	cond:sg:n:ter:imperf			sgjp	sgjp
-2174159	kondycyjność	kondycyjność	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
-2178883	koniugacyjni	koniugacyjny	adj:pl:nom.voc:m1:pos			sgjp	sgjp
-2185591	konsultatywności	konsultatywność	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
-2186599	konsyliarstwom	konsyliarstwo	subst:pl:dat:n:ncol	nazwa_pospolita	daw.	sgjp	sgjp
-2195200	konwinkując	konwinkować	pcon:imperf		daw.	sgjp	sgjp
-2222273	kołeczkowi	kołeczek	subst:sg:dat:m3	nazwa_pospolita		sgjp	sgjp
-2236241	niekremowanych	kremować	ppas:pl:gen.loc:m1.m2.m3.f.n:imperf:neg			sgjp	sgjp
-2240606	krochmalniczość	krochmalniczość	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
-2241437	krojków	krojek	subst:pl:gen:m3	nazwa_pospolita		sgjp	sgjp
-2247336	kruszonikami	kruszonik	subst:pl:inst:m3	nazwa_pospolita		sgjp	sgjp
-2248022	krwawiłoś	krwawić	praet:sg:n:sec:imperf			sgjp	sgjp
-2249185	krygowałyście	krygować	praet:pl:m2.m3.f.n:sec:imperf			sgjp	sgjp
-2254166	krzepiczanie	krzepiczanin	subst:pl:nom.voc:m1	nazwa_pospolita		sgjp	sgjp
-2256268	krzykaczki	krzykaczka	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
-2270066	kucharski	kucharski	adj:sg:acc:m3:pos			sgjp	sgjp
-2271954	kudłany	kudłać	ppas:sg:nom.voc:m1.m2.m3:imperf:aff			sgjp	sgjp
-2277261	kulturzyskami	kulturzysko	subst:pl:inst:n:ncol	nazwa_pospolita	indyw.	sgjp	sgjp
-2284503	kurenną	kurenny	adj:sg:inst:f:pos		daw.	sgjp	sgjp
-2299724	kycaniem	kycać	ger:sg:inst:n:imperf:aff		rzad.	sgjp	sgjp
-2306675	kłując	kłuć	pcon:imperf			sgjp	sgjp
-2320557	lawirantkę	lawirantka	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
-2323157	legarku	legarek	subst:sg:loc:m3	nazwa_pospolita		sgjp	sgjp
-2336664	licencjatom	licencjat:Sm3	subst:pl:dat:m3	nazwa_pospolita		sgjp	sgjp
-2343774	liniał	linieć	praet:sg:m1.m2.m3:imperf			sgjp	sgjp
-2361194	lubaszkom	lubaszka	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
-2409028	masterowi	master	subst:sg:dat:m1	nazwa_pospolita		sgjp	sgjp
-2428091	melonowcowatej	melonowcowaty	adj:sg:dat:f:pos			sgjp	sgjp
-2429762	mendlującej	mendlować	pact:sg:gen.dat.loc:f:imperf:aff			sgjp	sgjp
-2446205	mieroszowską	mieroszowski	adj:sg:inst:f:pos			sgjp	sgjp
-2500745	motelowo	motelowy:A	adja			sgjp	sgjp
-2515091	muszkatowcom	muszkatowiec	subst:pl:dat:m2	nazwa_pospolita	pot.	sgjp	sgjp
-2521123	myśliwieckiej	myśliwiecki	adj:sg:dat:f:pos			sgjp	sgjp
-2534568	nienabredzeniem	nabredzić	ger:sg:inst:n:perf:neg			sgjp	sgjp
-2542700	naciosało	naciosać	praet:sg:n:perf			sgjp	sgjp
-2542732	nienaciosania	naciosać	ger:pl:nom.acc:n:perf:neg			sgjp	sgjp
-2546014	nienaczubiony	naczubić	ppas:sg:acc:m3:perf:neg			sgjp	sgjp
-2552366	naddziobywałobym	naddziobywać	cond:sg:n:pri:imperf			sgjp	sgjp
-2555671	nadgrobowość	nadgrobowość	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
-2578930	nadymająco	nadymać	pacta			sgjp	sgjp
-2603047	nakompromitowalibyście	nakompromitować	cond:pl:m1:sec:perf			sgjp	sgjp
-2620609	naniszczyłam	naniszczyć	praet:sg:f:pri:perf			sgjp	sgjp
-2637443	nienaprzerzucaniom	naprzerzucać	ger:pl:dat:n:perf:neg		rzad.	sgjp	sgjp
-2638589	naprzywożenie	naprzywozić	ger:sg:nom.acc:n:perf:aff			sgjp	sgjp
-2639830	napstrzyłom	napstrzyć	praet:sg:n:pri:perf			sgjp	sgjp
-2641190	napuszonością	napuszoność	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
-2641261	napuszeniem	napuszyć	ger:sg:inst:n:perf:aff			sgjp	sgjp
-2647539	nienarozlewanej	narozlewać	ppas:sg:gen.dat.loc:f:perf:neg			sgjp	sgjp
-2662691	nastrzyknę	nastrzyknąć	fin:sg:pri:perf			sgjp	sgjp
-2664562	nasycalnościach	nasycalność	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
-2664678	nasycało	nasycać	praet:sg:n:ter:imperf			sgjp	sgjp
-2666083	naszatkowaną	naszatkować	ppas:sg:acc.inst:f:perf:aff			sgjp	sgjp
-2672223	natańczono	natańczyć	imps:perf			sgjp	sgjp
-2688445	nawołujące	nawołujący	adj:sg:acc:n:pos			sgjp	sgjp
-2691593	nawykałabyś	nawykać	cond:sg:f:sec:imperf			sgjp	sgjp
-2702092	nienałomotanej	nałomotać	ppas:sg:gen.dat.loc:f:perf:neg			sgjp	sgjp
-2716907	nie-RWPG-owskim	nie-RWPG-owski	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
-2735871	nieaniele	nieanieli	adj:sg:nom.voc:n:pos			sgjp	sgjp
-2738658	nieantycypacyjne	nieantycypacyjny	adj:sg:nom.voc:n:pos			sgjp	sgjp
-2749419	niearystotelesowska	niearystotelesowski	adj:sg:nom.voc:f:pos			sgjp	sgjp
-2752312	nieatlasowością	nieatlasowość	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
-2756420	nieazaliowościach	nieazaliowość	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
-2756680	nieazjańskości	nieazjańskość	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
-2778370	niebezpieczniejsze	niebezpieczny	adj:sg:nom.voc:n:com			sgjp	sgjp
-2784893	niebezzboczny	niebezzboczny	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
-2806888	niebrezentowościach	niebrezentowość	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
-2808241	niebrudnobiałość	niebrudnobiałość	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
-2814397	niebundziucznej	niebundziuczny	adj:sg:loc:f:pos			sgjp	sgjp
-2852006	niecypryjskich	niecypryjski	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
-2878338	niedidżejscy	niedidżejski	adj:pl:nom.voc:m1:pos			sgjp	sgjp
-2882994	niedokrwionych	niedokrwiony	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
-2886742	niedoodbytniczościami	niedoodbytniczość	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
-2893568	niedrakońskościach	niedrakońskość	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
-2906746	niedwurundowe	niedwurundowy	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
-2910475	niedylewskie	niedylewski	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
-2911324	niedyniastościach	niedyniastość	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
-2945493	niefaryniarskiej	niefaryniarski	adj:sg:loc:f:pos			sgjp	sgjp
-2946561	niefałkowskości	niefałkowskość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
-2956132	nieformacyjnego	nieformacyjny	adj:sg:gen:m1.m2.m3.n:pos			sgjp	sgjp
-2976508	niegockiej	niegocki	adj:sg:loc:f:pos			sgjp	sgjp
-2983857	niegranitnemu	niegranitny	adj:sg:dat:m1.m2.m3.n:pos			sgjp	sgjp
-2987229	niegrubowełnistych	niegrubowełnisty	adj:pl:loc:m1.m2.m3.f.n:pos			sgjp	sgjp
-2988396	niegrybowski	niegrybowski	adj:sg:acc:m3:pos			sgjp	sgjp
-2991948	nieguldenowością	nieguldenowość	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
-2995690	niegąsiorowatym	niegąsiorowaty	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
-3002528	niehawańskości	niehawańskość	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
-3002883	niehańska	niehański	adj:sg:nom.voc:f:pos			sgjp	sgjp
-3033387	nieizochromatycznych	nieizochromatyczny	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
-3039760	niejastarniańskim	niejastarniański	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
-3058769	niekalinianość	niekalinianość	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
-3060893	niekampalskiej	niekampalski	adj:sg:dat:f:pos			sgjp	sgjp
-3064322	niekapitulnym	niekapitulny	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
-3076192	niekebabowy	niekebabowy	adj:sg:acc:m3:pos			sgjp	sgjp
-3077382	niekielichowatości	niekielichowatość	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
-3084571	nieklembowskości	nieklembowskość	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
-3092115	niekolebkowatości	niekolebkowatość	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
-3094020	niekolubrynowym	niekolubrynowy	adj:pl:dat:m1.m2.m3.f.n:pos			sgjp	sgjp
-3102131	niekonopnicką	niekonopnicki	adj:sg:acc:f:pos			sgjp	sgjp
-3112383	niekostiumowym	niekostiumowy	adj:pl:dat:m1.m2.m3.f.n:pos			sgjp	sgjp
-3118227	niekrajalniczej	niekrajalniczy	adj:sg:dat:f:pos			sgjp	sgjp
-3123670	niekropkowany	niekropkowany	adj:sg:acc:m3:pos			sgjp	sgjp
-3124212	niekrotonowe	niekrotonowy	adj:sg:nom.voc:n:pos			sgjp	sgjp
-3127456	niekrystaloidalności	niekrystaloidalność	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
-3133223	niekserotermiczni	niekserotermiczny	adj:pl:nom.voc:m1:pos			sgjp	sgjp
-3142050	niekwartałową	niekwartałowy	adj:sg:inst:f:pos			sgjp	sgjp
-3145644	niekłapouchości	niekłapouchość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
-3154226	nielekusieńkim	nielekusieńki	adj:pl:dat:m1.m2.m3.f.n:pos			sgjp	sgjp
-3159170	nieliktorskość	nieliktorskość	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
-3166859	nielubiszyńską	nielubiszyński	adj:sg:acc:f:pos			sgjp	sgjp
-3175435	niemakabryczności	niemakabryczność	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
-3181413	niemarglowatości	niemarglowatość	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
-3182285	niemarksowskiemu	niemarksowski	adj:sg:dat:m1.m2.m3.n:pos			sgjp	sgjp
-3193519	niemerkurialni	niemerkurialny	adj:pl:nom.voc:m1:pos			sgjp	sgjp
-3252148	nienekrologowej	nienekrologowy	adj:sg:dat:f:pos			sgjp	sgjp
-3268092	nienęcących	nienęcący	adj:pl:acc:m1:pos			sgjp	sgjp
-3269320	nieobdukcyjnym	nieobdukcyjny	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
-3283588	nieodporną	nieodporny	adj:sg:inst:f:pos			sgjp	sgjp
-3286439	nieodtwarzalny	nieodtwarzalny	adj:sg:acc:m3:pos			sgjp	sgjp
-3287848	nieodziwniałego	nieodziwniały	adj:sg:gen:m1.m2.m3.n:pos			sgjp	sgjp
-3291062	nieogrzybiałą	nieogrzybiały	adj:sg:acc:f:pos			sgjp	sgjp
-3298023	nieolstrowości	nieolstrowość	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
-3322740	niepajęczynowość	niepajęczynowość	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
-3327642	niepapierochłonną	niepapierochłonny	adj:sg:inst:f:pos			sgjp	sgjp
-3338336	niepaństwowoprawne	niepaństwowoprawny	adj:sg:acc:n:pos			sgjp	sgjp
-3354491	niepiwowską	niepiwowski	adj:sg:inst:f:pos			sgjp	sgjp
-3364984	niepodbalkonowych	niepodbalkonowy	adj:pl:acc:m1:pos			sgjp	sgjp
-3384836	niepolistyrenowa	niepolistyrenowy	adj:sg:nom.voc:f:pos			sgjp	sgjp
-3396041	nieporzeczkowościami	nieporzeczkowość	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
-3427669	nieprotobułgarskimi	nieprotobułgarski	adj:pl:inst:m1.m2.m3.f.n:pos			sgjp	sgjp
-3445501	nieprzelichej	nieprzelichy	adj:sg:gen:f:pos			sgjp	sgjp
-3452502	nieprzetysiączna	nieprzetysiączny	adj:sg:nom.voc:f:pos			sgjp	sgjp
-3460622	nieprzyległy	nieprzyległy	adj:sg:acc:m3:pos			sgjp	sgjp
-3478424	niepółdzikie	niepółdziki	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
-3480517	niepółmiskowością	niepółmiskowość	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
-3483174	niepółtajnej	niepółtajny	adj:sg:gen:f:pos			sgjp	sgjp
-3486539	niepętlicowata	niepętlicowaty	adj:sg:nom.voc:f:pos			sgjp	sgjp
-3489554	niepłużnickiego	niepłużnicki	adj:sg:gen:m1.m2.m3.n:pos			sgjp	sgjp
-3517531	nierozflirtowane	nierozflirtowany	adj:sg:nom.voc:n:pos			sgjp	sgjp
-3519553	nierozkwilonością	nierozkwiloność	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
-3536770	nierzeźbiarskościom	nierzeźbiarskość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
-3555670	nieseksistyczną	nieseksistyczny	adj:sg:inst:f:pos			sgjp	sgjp
-3564725	niesiewnych	niesiewny	adj:pl:loc:m1.m2.m3.f.n:pos			sgjp	sgjp
-3565152	niesimentalerskich	niesimentalerski	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
-3594164	niesrebrniesiwym	niesrebrniesiwy	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
-3598187	niestarodawnemu	niestarodawny	adj:sg:dat:m1.m2.m3.n:pos			sgjp	sgjp
-3602708	niesterolowości	niesterolowość	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
-3605742	niestrategicznego	niestrategiczny	adj:sg:acc:m1.m2:pos			sgjp	sgjp
-3613412	niesubiektywistyczną	niesubiektywistyczny	adj:sg:acc:f:pos			sgjp	sgjp
-3617359	niesuperlekkości	niesuperlekkość	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
-3623883	niesynoptyczności	niesynoptyczność	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
-3630233	nieszczeropolskością	nieszczeropolskość	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
-3630729	nieszczudlatość	nieszczudlatość	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
-3646272	niesądowościom	niesądowość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
-3661792	nieteoriomnogościową	nieteoriomnogościowy	adj:sg:inst:f:pos			sgjp	sgjp
-3671132	nietranswestyckościach	nietranswestyckość	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
-3685703	nieturosieńskich	nieturosieński	adj:pl:acc:m1:pos			sgjp	sgjp
-3687755	nietybetańskości	nietybetańskość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
-3691574	nietłokowe	nietłokowy	adj:sg:nom.voc:n:pos			sgjp	sgjp
-3693329	nieuchronnościom	nieuchronność	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
-3700149	nieuniesione	nieuniesiony	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
-3702487	nieuprzejmościowe	nieuprzejmościowy	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
-3705373	nieuspołeczniony	nieuspołeczniony	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
-3716795	nieważący	nieważyć	pact:pl:nom.voc:m1:imperf:aff		daw.	sgjp	sgjp
-3719081	niewektorowe	niewektorowy	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
-3734274	niewierchowe	niewierchowy	adj:sg:nom.voc:n:pos			sgjp	sgjp
-3760368	niewybijanemu	niewybijany	adj:sg:dat:m1.m2.m3.n:pos			sgjp	sgjp
-3777314	niewyzywające	niewyzywający	adj:sg:nom.voc:n:pos			sgjp	sgjp
-3794406	niezakrzepłe	niezakrzepły	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
-3809905	niezaładowczej	niezaładowczy	adj:sg:gen:f:pos			sgjp	sgjp
-3827392	niezmatowiałym	niezmatowiały	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
-3853546	niełątkowatości	niełątkowatość	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
-3856098	nieślizgawkowego	nieślizgawkowy	adj:sg:gen:m1.m2.m3.n:pos			sgjp	sgjp
-3860707	nieśródtekstowych	nieśródtekstowy	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
-3864237	nieświątobliwość	nieświątobliwość	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
-3865000	nieniesienia	nieść	ger:sg:gen:n:imperf:neg			sgjp	sgjp
-3867444	nieżarzysty	nieżarzysty	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
-3871451	nieżuwnym	nieżuwny	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
-3874796	nieżółtawościom	nieżółtawość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
-3878396	niskogatunkowościom	niskogatunkowość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
-3891584	nowobytomskimi	nowobytomski	adj:pl:inst:m1.m2.m3.f.n:pos			sgjp	sgjp
-3929465	oblatanych	oblatać:Vi	ppas:pl:acc:m1:imperf:aff			sgjp	sgjp
-3961157	obsprawionego	obsprawić	ppas:sg:acc:m1.m2:perf:aff			sgjp	sgjp
-3979535	nieobwędrowywanym	obwędrowywać	ppas:sg:inst.loc:m1.m2.m3.n:imperf:neg			sgjp	sgjp
-3993983	ochromiony	ochromić	ppas:sg:acc:m3:perf:aff		daw.	sgjp	sgjp
-4005231	oczesywała	oczesywać	praet:sg:f:imperf			sgjp	sgjp
-4013565	nieodbłyśniętej	odbłysnąć	ppas:sg:gen.dat.loc:f:perf:neg			sgjp	sgjp
-4016891	odchrząknęłyby	odchrząknąć	cond:pl:m2.m3.f.n:ter:perf			sgjp	sgjp
-4050421	odkażaniami	odkażać	ger:pl:inst:n:imperf:aff			sgjp	sgjp
-4053668	nieodkorkowany	odkorkować	ppas:sg:acc:m3:perf:neg			sgjp	sgjp
-4056668	odkrztuszanym	odkrztuszać	ppas:sg:inst.loc:m1.m2.m3.n:imperf:aff			sgjp	sgjp
-4060301	odlakierowałabyś	odlakierować	cond:sg:f:sec:perf			sgjp	sgjp
-4068314	odmięknięta	odmięknąć	ppas:sg:nom.voc:f:perf:aff			sgjp	sgjp
-4073989	odniebne	odniebny	adj:sg:nom.voc:n:pos		indyw.	sgjp	sgjp
-4090911	odpruwajcie	odpruwać	impt:pl:sec:imperf			sgjp	sgjp
-4098633	odrdzewiaczu	odrdzewiacz	subst:sg:loc:m3	nazwa_pospolita	techn.	sgjp	sgjp
-4099201	odrealniałby	odrealniać	cond:sg:m1.m2.m3:ter:imperf			sgjp	sgjp
-4100037	odrepetowałby	odrepetować	cond:sg:m1.m2.m3:ter:perf			sgjp	sgjp
-4110054	odsiewaną	odsiewać	ppas:sg:acc.inst:f:imperf:aff			sgjp	sgjp
-4120777	odszkodował	odszkodować	praet:sg:m1.m2.m3:ter:perf		rzad.	sgjp	sgjp
-4140327	nieodwlekającym	odwlekać	pact:pl:dat:m1.m2.m3.f.n:imperf:neg			sgjp	sgjp
-4153361	odśmiechaniom	odśmiechać	ger:pl:dat:n:imperf:aff		przest.	sgjp	sgjp
-4158832	offenbachowska	offenbachowski	adj:sg:nom.voc:f:pos			sgjp	sgjp
-4161435	ofsajdowymi	ofsajdowy	adj:pl:inst:m1.m2.m3.f.n:pos			sgjp	sgjp
-4173001	ogłaszanym	ogłaszać	ppas:sg:inst.loc:m1.m2.m3.n:imperf:aff			sgjp	sgjp
-4176873	okablowujące	okablowywać	pact:sg:nom.acc.voc:n:imperf:aff			sgjp	sgjp
-4177523	okaleczałobym	okaleczać	cond:sg:n:pri:imperf			sgjp	sgjp
-4195741	okupowania	okupować:Vi	ger:pl:nom.acc:n:imperf:aff		daw.	sgjp	sgjp
-4207646	omierzylibyśmy	omierzyć	cond:pl:m1:pri:perf			sgjp	sgjp
-4215322	opaczności	opaczność	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
-4216681	nieopalikowań	opalikować	ger:pl:gen:n:perf:neg			sgjp	sgjp
-4223342	opieczony	opiec	ppas:sg:nom.voc:m1.m2.m3:perf:aff			sgjp	sgjp
-4226891	opijanym	opijać	ppas:pl:dat:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
-4229825	nieoplewieniach	oplewić	ger:pl:loc:n:perf:neg		reg.	sgjp	sgjp
-4243833	opytane	opytać	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:aff		daw.	sgjp	sgjp
-4254927	ortalionowych	ortalionowy	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
-4291142	oszustostw	oszustostwo	subst:pl:gen:n:ncol	nazwa_pospolita	daw.	sgjp	sgjp
-4306040	otłukłybyście	otłuc	cond:pl:m2.m3.f.n:sec:perf		przest.	sgjp	sgjp
-4307574	owarował	owarować	praet:sg:m1.m2.m3:perf			sgjp	sgjp
-4309447	owiewka	owiewka	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
-4324181	ośmiozgłoskowej	ośmiozgłoskowy	adj:sg:dat:f:pos			sgjp	sgjp
-4324439	ośniedziała	ośniedziały	adj:sg:nom.voc:f:pos			sgjp	sgjp
-4335493	najpakowniejszej	pakowny	adj:sg:loc:f:sup		rzad.	sgjp	sgjp
-4350169	paraboloidalności	paraboloidalność	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
-4381628	niepeklowane	peklować	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:neg			sgjp	sgjp
-4387314	periodyczność	periodyczność	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
-4397777	piaskowany	piaskować	ppas:sg:nom.voc:m1.m2.m3:imperf:aff			sgjp	sgjp
-4430157	plagiariusze	plagiariusz	subst:pl:nom.voc:m1	nazwa_pospolita	daw.	sgjp	sgjp
-4431995	planików	planik	subst:pl:gen:m3	nazwa_pospolita		sgjp	sgjp
-4440081	plotkarskiej	plotkarski	adj:sg:dat:f:pos			sgjp	sgjp
-4472238	podbiegnięcie	podbiec	ger:sg:nom.acc:n:perf:aff			sgjp	sgjp
-4472726	niepodbierający	podbierać	pact:sg:nom.voc:m1.m2.m3:imperf:neg			sgjp	sgjp
-4477796	podcieniłbyś	podcienić	cond:sg:m1.m2.m3:sec:perf			sgjp	sgjp
-4479201	podczajaniu	podczajać	ger:sg:dat.loc:n:imperf:aff			sgjp	sgjp
-4479396	podczepiano	podczepiać	imps:imperf			sgjp	sgjp
-4501419	niepodkręcający	podkręcać	pact:sg:nom.voc:m1.m2.m3:imperf:neg			sgjp	sgjp
-4512179	podniecaczem	podniecacz	subst:sg:inst:m1	nazwa_pospolita	daw.	sgjp	sgjp
-4514498	podoczepiań	podoczepiać	ger:pl:gen:n:perf:aff			sgjp	sgjp
-4518494	podpasującego	podpasywać	pact:sg:acc:m1.m2:imperf:aff			sgjp	sgjp
-4522499	podporządkowania	podporządkować	ger:sg:gen:n:perf:aff			sgjp	sgjp
-4553442	podwiewającymi	podwiewać	pact:pl:inst:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
-4577686	niepogryzmolenia	pogryzmolić	ger:pl:nom.acc:n:perf:neg			sgjp	sgjp
-4588619	pokalaną	pokalać	ppas:sg:acc.inst:f:perf:aff			sgjp	sgjp
-4589003	niepokalkulowanego	pokalkulować	ppas:sg:acc:m1.m2:perf:neg			sgjp	sgjp
-4590416	pokasływałobyś	pokasływać	cond:sg:n:sec:imperf			sgjp	sgjp
-4602264	pokrzyżowaniem	pokrzyżować	ger:sg:inst:n:perf:aff			sgjp	sgjp
-4629464	pomordowanych	pomordowany	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
-4633445	pomyłkowi	pomyłkowy	adj:pl:nom.voc:m1:pos			sgjp	sgjp
-4637032	ponadymanego	ponadymać	ppas:sg:gen:m1.m2.m3.n:perf:aff			sgjp	sgjp
-4639318	nieponapisywani	ponapisywać	ppas:pl:nom.voc:m1:perf:neg			sgjp	sgjp
-4658872	poogrywaną	poogrywać	ppas:sg:acc.inst:f:perf:aff			sgjp	sgjp
-4666761	popchałam	popchać	praet:sg:f:pri:perf			sgjp	sgjp
-4672280	niepoplądrowaniami	poplądrować	ger:pl:inst:n:perf:neg			sgjp	sgjp
-4673426	popodnoszeniu	popodnosić	ger:sg:dat.loc:n:perf:aff			sgjp	sgjp
-4676224	poprawne	poprawny	adj:sg:nom.voc:n:pos			sgjp	sgjp
-4680558	poprzekrzywiało	poprzekrzywiać	praet:sg:n:ter:perf			sgjp	sgjp
-4688372	niepoprzysuwaną	poprzysuwać	ppas:sg:acc.inst:f:perf:neg			sgjp	sgjp
-4690507	popstrzyłybyśmy	popstrzyć	cond:pl:m2.m3.f.n:pri:perf			sgjp	sgjp
-4693367	niepopłakujący	popłakiwać	pact:pl:nom.voc:m1:imperf:neg			sgjp	sgjp
-4701984	porozjaśniam	porozjaśniać	fin:sg:pri:perf			sgjp	sgjp
-4713071	porywczością	porywczość	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
-4717255	nieposapujące	posapywać	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:neg			sgjp	sgjp
-4728123	niepospajanie	pospajać	ger:sg:nom.acc:n:perf:neg			sgjp	sgjp
-4731276	nieposrebrzanej	posrebrzać	ppas:sg:gen.dat.loc:f:imperf:neg			sgjp	sgjp
-4751376	potargował	potargować	praet:sg:m1.m2.m3:perf			sgjp	sgjp
-4774066	powierzającego	powierzać	pact:sg:gen:m1.m2.m3.n:imperf:aff			sgjp	sgjp
-4783476	powstrzymani	powstrzymać	ppas:pl:nom.voc:m1:perf:aff			sgjp	sgjp
-4801663	powystrajana	powystrajać	ppas:sg:nom.voc:f:perf:aff			sgjp	sgjp
-4823531	pozaorywali	pozaorywać	praet:pl:m1:perf			sgjp	sgjp
-4828322	pozarównuję	pozarównywać	fin:sg:pri:perf		rzad.	sgjp	sgjp
-4834613	niepozazdroszczony	pozazdrościć	ppas:sg:acc:m3:perf:neg			sgjp	sgjp
-4835721	pozaściełani	pozaściełać	ppas:pl:nom.voc:m1:perf:aff			sgjp	sgjp
-4835935	niepozaświecanych	pozaświecać	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:neg			sgjp	sgjp
-4841896	pozlatywałobym	pozlatywać	cond:sg:n:pri:perf			sgjp	sgjp
-4846062	pozowałybyście	pozować	cond:pl:m2.m3.f.n:sec:imperf			sgjp	sgjp
-4857611	pościeraliby	pościerać	cond:pl:m1:ter:perf			sgjp	sgjp
-4864195	pożarzyska	pożarzysko	subst:sg:gen:n:ncol	nazwa_pospolita		sgjp	sgjp
-4870863	pralinach	pralina	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
-4873144	prawdzeni	prawdzić	ppas:pl:nom.voc:m1:imperf:aff		daw.	sgjp	sgjp
-4903218	prowiantowałabym	prowiantować	cond:sg:f:pri:imperf			sgjp	sgjp
-4917588	przebrudzone	przebrudzić	ppas:sg:nom.acc.voc:n:perf:aff			sgjp	sgjp
-4944082	przedozowałeś	przedozować	praet:sg:m1.m2.m3:sec:perf			sgjp	sgjp
-4963626	przegartywalibyście	przegartywać	cond:pl:m1:sec:imperf		przest.	sgjp	sgjp
-5018401	przepasieniami	przepaść:Vp~sę	ger:pl:inst:n:perf:aff			sgjp	sgjp
-5041670	nieprzerębywane	przerębywać	ppas:sg:nom.acc.voc:n:imperf:neg		rzad.	sgjp	sgjp
-5058426	nieprzeszczekiwanym	przeszczekiwać	ppas:pl:dat:m1.m2.m3.f.n:imperf:neg			sgjp	sgjp
-5110261	nieprzycierającej	przycierać	pact:sg:gen.dat.loc:f:imperf:neg			sgjp	sgjp
-5134119	nieprzykoszenie	przykosić	ger:sg:nom.acc:n:perf:neg			sgjp	sgjp
-5142204	przylutowywanego	przylutowywać	ppas:sg:acc:m1.m2:imperf:aff			sgjp	sgjp
-5155937	przypadłom	przypaść:Vp~dnę	praet:sg:n:pri:perf			sgjp	sgjp
-5161028	przyponach	przypon	subst:pl:loc:m3	nazwa_pospolita		sgjp	sgjp
-5161404	nieprzyporządkowanie	przyporządkować	ger:sg:nom.acc:n:perf:neg			sgjp	sgjp
-5170898	nieprzyróżowanemu	przyróżować	ppas:sg:dat:m1.m2.m3.n:perf:neg			sgjp	sgjp
-5206920	przyślepłobym	przyślepnąć	cond:sg:n:pri:perf			sgjp	sgjp
-5244647	półotwartego	półotwarty	adj:sg:acc:m1.m2:pos			sgjp	sgjp
-5256376	pętlicowa	pętlicowy	adj:sg:nom.voc:f:pos			sgjp	sgjp
-5262706	płonne	płonny	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
-5276369	radykalistce	radykalistka	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
-5307124	relewantne	relewantny	adj:sg:acc:n:pos			sgjp	sgjp
-5319979	nieretyrowania	retyrować	ger:sg:gen:n:imperf:neg		daw.	sgjp	sgjp
-5327449	nierobotyzujący	robotyzować	pact:sg:nom.voc:m1.m2.m3:imperf:neg			sgjp	sgjp
-5332859	rokowaliśmy	rokować	praet:pl:m1:pri:imperf			sgjp	sgjp
-5334897	rondem	rond	subst:sg:inst:m3	nazwa_pospolita	daw.	sgjp	sgjp
-5337020	rossoszaninowi	rossoszanin	subst:sg:dat:m1	nazwa_pospolita		sgjp	sgjp
-5344286	rozbolewający	rozbolewać	pact:pl:nom.voc:m1:imperf:aff			sgjp	sgjp
-5360297	rozczytywanym	rozczytywać	ppas:pl:dat:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
-5363529	nierozdeszczeniom	rozdeszczyć	ger:pl:dat:n:perf:neg		rzad.	sgjp	sgjp
-5365293	rozdrażniałbyś	rozdrażniać	cond:sg:m1.m2.m3:sec:imperf			sgjp	sgjp
-5385801	rozgrabiali	rozgrabiać	praet:pl:m1:imperf			sgjp	sgjp
-5418265	nierozlosowywanego	rozlosowywać	ppas:sg:acc:m1.m2:imperf:neg			sgjp	sgjp
-5421138	nierozmajaczaniach	rozmajaczać	ger:pl:loc:n:imperf:neg			sgjp	sgjp
-5424488	rozmiatającym	rozmiatać	pact:pl:dat:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
-5426948	rozmiotywając	rozmiotywać	pcon:imperf		daw.	sgjp	sgjp
-5458240	rozpuściłbyś	rozpuścić	cond:sg:m1.m2.m3:sec:perf			sgjp	sgjp
-5462559	rozpłukano	rozpłukać	imps:perf			sgjp	sgjp
-5483414	rozszlochanie	rozszlochać	ger:sg:nom.acc:n:perf:aff			sgjp	sgjp
-5497692	nierozumiejący	rozumieć	pact:sg:nom.voc:m1.m2.m3:imperf:neg			sgjp	sgjp
-5500086	rozwarstwiałyby	rozwarstwiać	cond:pl:m2.m3.f.n:ter:imperf			sgjp	sgjp
-5523911	rudeckości	rudeckość	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
-5537393	ryjówkowatości	ryjówkowatość	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
-5556593	różnoplemienność	różnoplemienność	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
-5558026	różowało	różować	praet:sg:n:ter:imperf			sgjp	sgjp
-5575753	samorozpuściłam	samorozpuścić	praet:sg:f:pri:perf		rzad.	sgjp	sgjp
-5585297	satelickości	satelickość	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
-5590142	scherlenie	scherleć	ger:sg:nom.acc:n:perf:aff			sgjp	sgjp
-5599158	scynicznielibyście	scynicznieć	cond:pl:m1:sec:perf			sgjp	sgjp
-5601544	secemińskościom	secemińskość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
-5609668	sensorycznych	sensoryczny	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
-5614438	serycytowościach	serycytowość	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
-5617323	sfasowywałyby	sfasowywać	cond:pl:m2.m3.f.n:ter:imperf			sgjp	sgjp
-5625443	sicienecki	sicienecki	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
-5630821	siepiące	siepać	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff		pot.	sgjp	sgjp
-5642537	skaleniowych	skaleniowy	adj:pl:loc:m1.m2.m3.f.n:pos			sgjp	sgjp
-5646181	skapcaniałe	skapcaniały	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
-5649376	skarmił	skarmić	praet:sg:m1.m2.m3:ter:perf			sgjp	sgjp
-5657074	niesklecanym	sklecać	ppas:sg:inst.loc:m1.m2.m3.n:imperf:neg		rzad.	sgjp	sgjp
-5664520	skomunalizowanych	skomunalizować	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff			sgjp	sgjp
-5684826	skrzykniętym	skrzyknąć	ppas:pl:dat:m1.m2.m3.f.n:perf:aff			sgjp	sgjp
-5687273	nieskręcanej	skręcać	ppas:sg:gen.dat.loc:f:imperf:neg			sgjp	sgjp
-5689994	skumliliśmy	skumlić	praet:pl:m1:pri:imperf		daw.	sgjp	sgjp
-5705990	smutkożernym	smutkożerny	adj:sg:inst:m1.m2.m3.n:pos		indyw.	sgjp	sgjp
-5719426	soroku	sorok	subst:sg:voc:m3	nazwa_pospolita	daw.	sgjp	sgjp
-5721602	sołeckich	sołecki	adj:pl:loc:m1.m2.m3.f.n:pos			sgjp	sgjp
-5728788	niespatałaszonym	spatałaszyć	ppas:sg:inst.loc:m1.m2.m3.n:perf:neg			sgjp	sgjp
-5734402	spełniłybyście	spełnić	cond:pl:m2.m3.f.n:sec:perf			sgjp	sgjp
-5740076	spinałabyś	spinać	cond:sg:f:sec:imperf			sgjp	sgjp
-5760263	spowszechniaj	spowszechniać	impt:sg:sec:imperf			sgjp	sgjp
-5763670	sprawiedliwościowy	sprawiedliwościowy	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
-5765644	sprodukowany	sprodukować	ppas:sg:acc:m3:perf:aff		przest.	sgjp	sgjp
-5765778	sproduktywizowałyśmy	sproduktywizować	praet:pl:m2.m3.f.n:pri:perf			sgjp	sgjp
-5766819	spropagowałaś	spropagować	praet:sg:f:sec:perf			sgjp	sgjp
-5779417	spólnictwu	spólnictwo	subst:sg:dat:n:ncol	nazwa_pospolita	przest.	sgjp	sgjp
-5799809	niestarszowania	starszować	ger:pl:nom.acc:n:imperf:neg		przest.	sgjp	sgjp
-5810279	stockości	stockość	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
-5834401	studiu	studio	subst:sg:dat:n:ncol	nazwa_pospolita		sgjp	sgjp
-5840216	stylizatorskościach	stylizatorskość	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
-5841327	styrakowcowatym	styrakowcowaty	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
-5842867	stęgnęłoś	stęgnąć	praet:sg:n:sec:perf		gwar.	sgjp	sgjp
-5861991	suwaność	suwaność	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
-5866626	syfie	syf:Sm2	subst:sg:loc:m2	nazwa_pospolita	wulg.	sgjp	sgjp
-5873969	synowskościom	synowskość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
-5874223	syntetyzacjo	syntetyzacja	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
-5876545	sytuowałoś	sytuować	praet:sg:n:sec:imperf			sgjp	sgjp
-5880171	szagrynowościom	szagrynowość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
-5888720	szatniowej	szatniowy	adj:sg:gen:f:pos			sgjp	sgjp
-5892655	nieszczenień	szczenić	ger:pl:gen:n:imperf:neg			sgjp	sgjp
-5906066	sześciolatka	sześciolatek:Sm1	subst:sg:gen.acc:m1	nazwa_pospolita		sgjp	sgjp
-5920641	szpalerkach	szpalerek	subst:pl:loc:m3	nazwa_pospolita		sgjp	sgjp
-5945924	sędzic	sędzic	subst:sg:nom:m1	nazwa_pospolita	daw.	sgjp	sgjp
-5980319	teistyczności	teistyczność	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
-5980346	teistycznym	teistyczny	adj:pl:dat:m1.m2.m3.f.n:pos			sgjp	sgjp
-5982787	telekomunikacyjnym	telekomunikacyjny	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
-5996642	tlącego	tlić	pact:sg:acc:m1.m2:imperf:aff			sgjp	sgjp
-6004101	torsyjno	torsyjny	adja			sgjp	sgjp
-6026250	truchła	truchła	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
-6038729	trzpiotowałobym	trzpiotować	cond:sg:n:pri:imperf		daw.	sgjp	sgjp
-6046870	nietrąbienia	trąbić	ger:pl:nom.acc:n:imperf:neg			sgjp	sgjp
-6048480	tubylcowi	tubylec	subst:sg:dat:m1	nazwa_pospolita		sgjp	sgjp
-6062627	tymczasowi	tymczasowy	adj:pl:nom.voc:m1:pos			sgjp	sgjp
-6087444	ucichasz	ucichać	fin:sg:sec:imperf			sgjp	sgjp
-6106482	udziawszy	udziać	pant:perf			sgjp	sgjp
-6115635	ugnieść	ugnieść	inf:perf			sgjp	sgjp
-6118470	ugrzęźli	ugrzęznąć	praet:pl:m1:ter:perf			sgjp	sgjp
-6124690	ujednoliceniem	ujednolicić	ger:sg:inst:n:perf:aff			sgjp	sgjp
-6142482	ukąsanych	ukąsać	ppas:pl:acc:m1:imperf:aff		rzad.	sgjp	sgjp
-6145695	ulepszonych	ulepszyć	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff			sgjp	sgjp
-6160637	umoralniłoś	umoralnić	praet:sg:n:sec:perf			sgjp	sgjp
-6162584	nieumuzykalnianych	umuzykalniać	ppas:pl:gen.loc:m1.m2.m3.f.n:imperf:neg			sgjp	sgjp
-6164507	umężniła	umężnić	praet:sg:f:ter:perf		daw.	sgjp	sgjp
-6165366	unaradawiałobym	unaradawiać	cond:sg:n:pri:imperf			sgjp	sgjp
-6171570	uniezdolnił	uniezdolnić	praet:sg:m1.m2.m3:ter:perf		daw.	sgjp	sgjp
-6181251	upamiętywanie	upamiętywać	ger:sg:nom.acc:n:imperf:aff		przest.	sgjp	sgjp
-6208973	uradowaliśmy	uradować	praet:pl:m1:pri:perf			sgjp	sgjp
-6219020	urzędach	urząd	subst:pl:loc:m3	nazwa_pospolita		sgjp	sgjp
-6219292	urządziłyśmy	urządzić	praet:pl:m2.m3.f.n:pri:perf			sgjp	sgjp
-6223021	usankcjonowań	usankcjonować	ger:pl:gen:n:perf:aff			sgjp	sgjp
-6232885	ustanowiłobyś	ustanowić	cond:sg:n:sec:perf			sgjp	sgjp
-6234472	nieusterkiwaniach	usterkiwać	ger:pl:loc:n:imperf:neg			sgjp	sgjp
-6248466	utajnianą	utajniać	ppas:sg:acc.inst:f:imperf:aff			sgjp	sgjp
-6262894	nieuwarunkowywanego	uwarunkowywać	ppas:sg:gen:m1.m2.m3.n:imperf:neg		rzad.	sgjp	sgjp
-6267659	uwiercających	uwiercać	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:aff		daw.	sgjp	sgjp
-6272896	uwspółrzędniającego	uwspółrzędniać	pact:sg:gen:m1.m2.m3.n:imperf:aff			sgjp	sgjp
-6306029	wapnianki	wapnianka	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
-6323314	wcześniaczej	wcześniaczy	adj:sg:dat:f:pos			sgjp	sgjp
-6325336	wdowiałby	wdowieć	cond:sg:m1.m2.m3:ter:imperf			sgjp	sgjp
-6328229	niewdławianiu	wdławiać	ger:sg:dat.loc:n:imperf:neg			sgjp	sgjp
-6330822	wekslowa	wekslowy	adj:sg:nom.voc:f:pos			sgjp	sgjp
-6339635	wezwałobym	wezwać	cond:sg:n:pri:perf			sgjp	sgjp
-6340090	niewełgiwania	wełgiwać	ger:pl:nom.acc:n:imperf:neg			sgjp	sgjp
-6367250	wierzono	wierzyć	imps:imperf			sgjp	sgjp
-6371191	wiktowaniach	wiktować	ger:pl:loc:n:imperf:aff		daw.	sgjp	sgjp
-6385907	wiązowatemu	wiązowaty	adj:sg:dat:m1.m2.m3.n:pos			sgjp	sgjp
-6419431	wpawającemu	wpawać	pact:sg:dat:m1.m2.m3.n:imperf:aff			sgjp	sgjp
-6447152	współistotną	współistotny	adj:sg:acc:f:pos			sgjp	sgjp
-6449263	współpodrzędną	współpodrzędny	adj:sg:inst:f:pos			sgjp	sgjp
-6451090	współrządzeń	współrządzić	ger:pl:gen:n:imperf:aff			sgjp	sgjp
-6452807	współwystępowałybyście	współwystępować	cond:pl:m2.m3.f.n:sec:imperf			sgjp	sgjp
-6469773	wtórowałoś	wtórować	praet:sg:n:sec:imperf			sgjp	sgjp
-6475675	wyaresztowane	wyaresztować	ppas:sg:nom.acc.voc:n:perf:aff		rzad.	sgjp	sgjp
-6477006	wybaczono	wybaczyć	imps:perf			sgjp	sgjp
-6481551	wybitności	wybitność	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
-6496540	wychuchaność	wychuchaność	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
-6508056	wyczułabyś	wyczuć	cond:sg:f:sec:perf			sgjp	sgjp
-6521366	niewydziedziczonemu	wydziedziczyć	ppas:sg:dat:m1.m2.m3.n:perf:neg			sgjp	sgjp
-6553053	wyjawiający	wyjawiać	pact:sg:acc:m3:imperf:aff			sgjp	sgjp
-6553525	niewyjałowione	wyjałowić	ppas:sg:nom.acc.voc:n:perf:neg			sgjp	sgjp
-6566677	wykomentuję	wykomentować	fin:sg:pri:perf			sgjp	sgjp
-6576182	wykrzykająco	wykrzykać	pacta		daw.	sgjp	sgjp
-6588932	wylobbowaniami	wylobbować	ger:pl:inst:n:perf:aff			sgjp	sgjp
-6604472	wymotującej	wymotywać	pact:sg:gen.dat.loc:f:imperf:aff			sgjp	sgjp
-6611252	wynagrodzone	wynagrodzić	ppas:sg:nom.acc.voc:n:perf:aff			sgjp	sgjp
-6640675	niewypośrodkowywanym	wypośrodkowywać	ppas:sg:inst.loc:m1.m2.m3.n:imperf:neg			sgjp	sgjp
-6649360	wyprężeniach	wyprężyć	ger:pl:loc:n:perf:aff			sgjp	sgjp
-6649720	wypsikiwały	wypsikiwać	praet:pl:m2.m3.f.n:ter:imperf			sgjp	sgjp
-6687772	wystawkową	wystawkowy	adj:sg:acc:f:pos			sgjp	sgjp
-6697780	niewyszamerowanego	wyszamerować	ppas:sg:gen:m1.m2.m3.n:perf:neg			sgjp	sgjp
-6707746	niewyszuwaksowana	wyszuwaksować	ppas:sg:nom.voc:f:perf:neg		przest.	sgjp	sgjp
-6714437	niewytelefonowanego	wytelefonować	ppas:sg:gen:m1.m2.m3.n:perf:neg		rzad.	sgjp	sgjp
-6718241	wytrwana	wytrwana	subst:sg:voc:f	nazwa_pospolita	daw.	sgjp	sgjp
-6724828	wytynkuje	wytynkować	fin:sg:ter:perf			sgjp	sgjp
-6734613	wywlekającego	wywlekać	pact:sg:acc:m1.m2:imperf:aff			sgjp	sgjp
-6745236	wyzłościliście	wyzłościć	praet:pl:m1:sec:perf		rzad.	sgjp	sgjp
-6767873	wzgórkowaci	wzgórkowaty	adj:pl:nom.voc:m1:pos			sgjp	sgjp
-6789816	wślizgnęłaś	wślizgnąć	praet:sg:f:sec:perf			sgjp	sgjp
-6798420	zabalsamowałyby	zabalsamować	cond:pl:m2.m3.f.n:ter:perf			sgjp	sgjp
-6811162	zabytkowość	zabytkowość	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
-6844522	niezadyktowana	zadyktować	ppas:sg:nom.voc:f:perf:neg		daw.	sgjp	sgjp
-6874030	zahangarowaną	zahangarować	ppas:sg:acc.inst:f:perf:aff			sgjp	sgjp
-6878755	niezainterweniowani	zainterweniować	ppas:pl:nom.voc:m1:perf:neg			sgjp	sgjp
-6886032	niezakapturowywanemu	zakapturowywać	ppas:sg:dat:m1.m2.m3.n:imperf:neg			sgjp	sgjp
-6892073	zaklikowskość	zaklikowskość	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
-6892167	zaklimatyzujemy	zaklimatyzować	fin:pl:pri:perf			sgjp	sgjp
-6916555	zaliczkowo	zaliczkowy	adja			sgjp	sgjp
-6919303	zalśniliśmy	zalśnić	praet:pl:m1:pri:perf			sgjp	sgjp
-6930210	niezamocowywaną	zamocowywać	ppas:sg:acc.inst:f:imperf:neg			sgjp	sgjp
-6936826	niezamęczonemu	zamęczyć	ppas:sg:dat:m1.m2.m3.n:perf:neg			sgjp	sgjp
-6951256	zapanowujące	zapanowywać	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff		rzad.	sgjp	sgjp
-6963611	zapobiegliwości	zapobiegliwość	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
-6968721	zapracowaności	zapracowaność	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
-6982425	zarachowałbym	zarachować	cond:sg:m1.m2.m3:pri:perf			sgjp	sgjp
-6983787	zaraziłem	zarazić	praet:sg:m1.m2.m3:pri:perf			sgjp	sgjp
-7001230	zaskrzepianie	zaskrzepiać	ger:sg:nom.acc:n:imperf:aff			sgjp	sgjp
-7024153	zaszyfrowywane	zaszyfrowywać	ppas:sg:nom.acc.voc:n:imperf:aff		rzad.	sgjp	sgjp
-7028940	zatarkotajcie	zatarkotać	impt:pl:sec:perf		daw.,rzad.	sgjp	sgjp
-7035566	zatrząsanego	zatrząsać	ppas:sg:gen:m1.m2.m3.n:imperf:aff		daw.	sgjp	sgjp
-7046298	niezawdzięczającym	zawdzięczać	pact:pl:dat:m1.m2.m3.f.n:imperf:neg			sgjp	sgjp
-7065840	zaćmiłyśmy	zaćmić	praet:pl:m2.m3.f.n:pri:perf			sgjp	sgjp
-7078644	niezażgnięciu	zażgnąć	ger:sg:dat.loc:n:perf:neg		przest.	sgjp	sgjp
-7129623	niezdęte	zdąć	ppas:sg:nom.acc.voc:n:perf:neg			sgjp	sgjp
-7137651	zesforowanego	zesforować	ppas:sg:gen:m1.m2.m3.n:perf:aff		daw.	sgjp	sgjp
-7139620	zeskorupienia	zeskorupić	ger:pl:nom.acc:n:perf:aff			sgjp	sgjp
-7140402	zeskwarzeniami	zeskwarzyć	ger:pl:inst:n:perf:aff		przest.	sgjp	sgjp
-7150577	niezeszlifowania	zeszlifować	ger:sg:gen:n:perf:neg			sgjp	sgjp
-7169141	zgołociejemy	zgołocieć	fin:pl:pri:perf		daw.	sgjp	sgjp
-7169718	niezgrabywaniom	zgrabywać	ger:pl:dat:n:imperf:neg		rzad.	sgjp	sgjp
-7172165	zgruzowującym	zgruzowywać	pact:sg:inst.loc:m1.m2.m3.n:imperf:aff			sgjp	sgjp
-7179561	zhandlowałby	zhandlować	cond:sg:m1.m2.m3:ter:perf		pot.	sgjp	sgjp
-7190276	niezinkrustowaną	zinkrustować	ppas:sg:acc.inst:f:perf:neg			sgjp	sgjp
-7192144	zironizowały	zironizować	praet:pl:m2.m3.f.n:ter:perf			sgjp	sgjp
-7196155	zjeżaj	zjeżać	impt:sg:sec:imperf			sgjp	sgjp
-7198678	zleczyć	zleczyć	inf:perf		daw.	sgjp	sgjp
-7199408	zlepek	zlepek	subst:sg:nom.acc:m3	nazwa_pospolita		sgjp	sgjp
-7199528	zlepiałam	zlepiać	praet:sg:f:pri:imperf			sgjp	sgjp
-7203694	niezlotkowany	zlotkować	ppas:sg:acc:m3:perf:neg		łow.	sgjp	sgjp
-7210337	niezmarzniętą	zmarznąć	ppas:sg:acc.inst:f:perf:neg			sgjp	sgjp
-7211033	niezmasterowanemu	zmasterować	ppas:sg:dat:m1.m2.m3.n:perf:neg			sgjp	sgjp
-7218011	zmineralizowały	zmineralizować	praet:pl:m2.m3.f.n:perf			sgjp	sgjp
-7227929	zmyślającymi	zmyślać	pact:pl:inst:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
-7244201	znurzyło	znurzyć	praet:sg:n:ter:perf		daw.	sgjp	sgjp
-7248566	zolbrzymiałą	zolbrzymiały	adj:sg:inst:f:pos			sgjp	sgjp
-7259794	zrepasowaniami	zrepasować	ger:pl:inst:n:perf:aff			sgjp	sgjp
-7285113	zurzędniczałe	zurzędniczały	adj:sg:acc:n:pos			sgjp	sgjp
-7288425	zwartokępkowości	zwartokępkowość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
-7291984	zwidzanych	zwidzać	ppas:pl:gen.loc:m1.m2.m3.f.n:imperf:aff		daw.	sgjp	sgjp
-7298102	niezwisanie	zwisać	ger:sg:nom.acc:n:imperf:neg			sgjp	sgjp
-7305620	niezwągrowaceniami	zwągrowacieć	ger:pl:inst:n:perf:neg			sgjp	sgjp
-7312779	złamaności	złamaność	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
-7319719	niezłupywane	złupywać	ppas:sg:nom.acc.voc:n:imperf:neg			sgjp	sgjp
-7323270	niezżyźnionym	zżyźnić	ppas:pl:dat:m1.m2.m3.f.n:perf:neg		daw.	sgjp	sgjp
-7327770	ćwierćfinalistkom	ćwierćfinalistka	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
-7327884	ćwierćkolumny	ćwierćkolumna	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
-7332976	Łaszczyńskich	Łaszczyńska	subst:pl:gen:f	nazwisko		sgjp	sgjp
-7335919	Łodygów	Łodyga:Sm1	subst:pl:gen.acc:m1	nazwisko		sgjp	sgjp
-7343905	Łyźniakiem	Łyźniak:Sm1	subst:sg:inst:m1	nazwisko		sgjp	sgjp
-7354815	ławkowiec	ławkowiec	subst:sg:nom.acc:m3	nazwa_pospolita		sgjp	sgjp
-7375793	Śleziakach	Śleziak:Sm1	subst:pl:loc:m1	nazwisko		sgjp	sgjp
-7386133	ścibolących	ścibolić	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
-7387545	ścienianiach	ścieniać	ger:pl:loc:n:imperf:aff			sgjp	sgjp
-7391459	ściągalnych	ściągalny	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
-7407113	śródtkankowe	śródtkankowy	adj:sg:nom.voc:n:pos			sgjp	sgjp
-7412957	świetlickim	świetlicki	adj:pl:dat:m1.m2.m3.f.n:pos			sgjp	sgjp
-7419557	źrebięcego	źrebięcy	adj:sg:gen:m1.m2.m3.n:pos			sgjp	sgjp
-7422333	Żarny	Żarna:Sm1	subst:sg:gen:m1	nazwisko		sgjp	sgjp
-7440280	żelka	żelka	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
-7451399	żywiczarskości	żywiczarskość	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
-7452106	żywociarskości	żywociarskość	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
+form	lemma	tag	name_category	qualifier	dataset	sources
+Adolfami	Adolfa	subst:pl:inst:f	imię		sgjp	sgjp
+Aftewiczów	Aftewicz:Sm1	subst:pl:gen.acc:m1	nazwisko		sgjp	sgjp
+Banaczki	Banaczek:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+Begiertem	Begiert:Sm1	subst:sg:inst:m1	nazwisko		sgjp	sgjp
+Bereszyńskim	Bereszyński	subst:sg:inst:m1	nazwisko		sgjp	sgjp
+Bernackich	Bernacki	subst:pl:loc:m1	nazwisko		sgjp	sgjp
+Beziach	Bezia:Sm1	subst:pl:loc:m1	nazwisko		sgjp	sgjp
+Bochenką	Bochenko:Sm1	subst:sg:inst:m1	nazwisko		sgjp	sgjp
+Botwinowie	Botwina:Sm1	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
+Braciszewami	Braciszewo	subst:pl:inst:n:ncol	nazwa_geograficzna		sgjp	sgjp
+Brochockie	Brochocka	subst:pl:nom.acc.voc:f	nazwisko		sgjp	sgjp
+Brzozy	Brzoza:Sf~oz	subst:sg:gen:f	nazwisko		sgjp	sgjp
+Błaszczykowski	Błaszczykowski	subst:sg:nom:m1	nazwisko		sgjp	sgjp
+Chabielską	Chabielska	subst:sg:acc:f	nazwisko		sgjp	sgjp
+Chodubska	Chodubska	subst:sg:nom:f	nazwisko		sgjp	sgjp
+Cierkoszom	Cierkosz:Sm1	subst:pl:dat:m1	nazwisko		sgjp	sgjp
+Cierpicki	Cierpicki	subst:sg:voc:m1	nazwisko		sgjp	sgjp
+Cieśniku	Cieśnik:Sm1	subst:sg:loc:m1	nazwisko		sgjp	sgjp
+Cikowic	Cikowice	subst:pl:gen:n:pt	nazwa_geograficzna		sgjp	sgjp
+Czapko	Czapka:Sm1	subst:sg:voc:m1	nazwisko		sgjp	sgjp
+Czoskach	Czoska:Sm1	subst:pl:loc:m1	nazwisko		sgjp	sgjp
+Dionizowem	Dionizów	subst:sg:inst:m3	nazwa_geograficzna		sgjp	sgjp
+Dobrzenieckim	Dobrzeniecka	subst:pl:dat:f	nazwisko		sgjp	sgjp
+Doligała	Doligała:Sm1	subst:sg:nom:m1	nazwisko		sgjp	sgjp
+Drygulec	Drygulec	subst:sg:nom.acc:m3	nazwa_geograficzna		sgjp	sgjp
+Faby	Faba:Sf	subst:pl:nom.acc.voc:f	nazwisko		sgjp	sgjp
+Geblowie	Gebel:Sm1	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
+Gibraltarów	Gibraltar	subst:pl:gen:m3	nazwa_geograficzna		sgjp	sgjp
+Glinowiecką	Glinowiecka	subst:sg:inst:f	nazwisko		sgjp	sgjp
+Gostomskim	Gostomski	subst:sg:inst:m1	nazwisko		sgjp	sgjp
+Gołaszew	Gołaszew	subst:sg:nom.acc:m3	nazwa_geograficzna		sgjp	sgjp
+Grabków	Grabka:Sm1	subst:pl:gen.acc:m1	nazwisko		sgjp	sgjp
+Heraklesów	Herakles	subst:pl:gen.acc:m1	imię	mit.	sgjp	sgjp
+Hopejom	Hopej:Sm1	subst:pl:dat:m1	nazwisko		sgjp	sgjp
+Hyska	Hyska:Sf~ej	subst:sg:nom:f	nazwisko		sgjp	sgjp
+Janiszowu	Janiszów	subst:sg:dat:m3	nazwa_geograficzna	arch._(tylko_po_\"ku\")	sgjp	sgjp
+Januchto	Januchta:Sm1	subst:sg:voc:m1	nazwisko		sgjp	sgjp
+Jaśkiewiczami	Jaśkiewicz:Sm1	subst:pl:inst:m1	nazwisko		sgjp	sgjp
+Kachlowi	Kachel:Sm1	subst:sg:dat:m1	nazwisko		sgjp	sgjp
+Kerber	Kerber:Sm1	subst:sg:nom:m1	nazwisko		sgjp	sgjp
+Konicz	Konicz:Sm1	subst:sg:nom:m1	nazwisko		sgjp	sgjp
+Krasoniowie	Krasoń:Sm1	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
+Kropowi	Krop:Sm1	subst:sg:dat:m1	nazwisko		sgjp	sgjp
+Kubisty	Kubisty:Sm1	subst:sg:nom:m1	nazwisko		sgjp	sgjp
+Kuprewicze	Kuprewicz:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+Laszkowskim	Laszkowska	subst:pl:dat:f	nazwisko		sgjp	sgjp
+Leontynowów	Leontynów	subst:pl:gen:m3	nazwa_geograficzna		sgjp	sgjp
+Leszman	Leszman:Sm1	subst:sg:nom:m1	nazwisko		sgjp	sgjp
+Ludeczkom	Ludeczek	subst:pl:dat:m1	imię		sgjp	sgjp
+Macedończykom	Macedończyk	subst:pl:dat:m1	nazwa_pospolita		sgjp	sgjp
+Mihilewicz	Mihilewicz:Sf	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f	nazwisko		sgjp	sgjp
+Muchy	Mucha:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+Musolfy	Musolf:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+Narolskim	Narolski	subst:sg:loc:m1	nazwisko		sgjp	sgjp
+Nieznalskiej	Nieznalska	subst:sg:gen:f	nazwisko		sgjp	sgjp
+Nowikami	Nowik:Sm1	subst:pl:inst:m1	nazwisko		sgjp	sgjp
+Obiedzińskimi	Obiedziński	subst:pl:inst:m1	nazwisko		sgjp	sgjp
+Odelskie	Odelski	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+Osickimi	Osicki	subst:pl:inst:m1	nazwisko		sgjp	sgjp
+Piaseckim	Piasecka	subst:pl:dat:f	nazwisko		sgjp	sgjp
+Pieczątce	Pieczątka:Sf	subst:sg:dat.loc:f	nazwisko		sgjp	sgjp
+Plesnerowi	Plesner:Sm1	subst:sg:dat:m1	nazwisko		sgjp	sgjp
+Pragłowscy	Pragłowski	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
+Przecinką	Przecinka	subst:sg:inst:f	nazwa_geograficzna		sgjp	sgjp
+Pułkowie	Pułkowo	subst:sg:loc:n:ncol	człon_nazwy_geograficznej		sgjp	sgjp
+Płotczyków	Płotczyk:Sm1	subst:pl:gen.acc:m1	nazwisko		sgjp	sgjp
+Rusi	Ruś:Sf~si	subst:sg:voc:f	nazwa_geograficzna		sgjp	sgjp
+Salezym	Salezy	subst:sg:loc:m1	imię		sgjp	sgjp
+Sarlejo	Sarleja:Sf	subst:sg:voc:f	nazwisko		sgjp	sgjp
+Senegalczykach	Senegalczyk	subst:pl:loc:m1	nazwa_pospolita		sgjp	sgjp
+Sikorrom	Sikorra:Sm1	subst:pl:dat:m1	nazwisko		sgjp	sgjp
+Siniawska	Siniawska	subst:sg:voc:f	nazwisko		sgjp	sgjp
+Skoroszowów	Skoroszów	subst:pl:gen:m3	nazwa_geograficzna		sgjp	sgjp
+Skwirzowa	Skwirzowa	subst:sg:voc:f	nazwa_geograficzna		sgjp	sgjp
+Stańczykowskiej	Stańczykowska	subst:sg:gen:f	nazwisko		sgjp	sgjp
+Stolińskim	Stoliński	subst:sg:loc:m1	nazwisko		sgjp	sgjp
+Strachoń	Strachoń	subst:sg:nom.acc:m3	nazwa_geograficzna		sgjp	sgjp
+Stysło	Stysło:Sm1	subst:sg:voc:m1	nazwisko		sgjp	sgjp
+Szachta	Szacht:Sm1	subst:sg:gen.acc:m1	nazwisko		sgjp	sgjp
+Sztybory	Sztybór:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+Szumerom	Szumera:Sm1	subst:pl:dat:m1	nazwisko		sgjp	sgjp
+Taborowską	Taborowska	subst:sg:inst:f	nazwisko		sgjp	sgjp
+Tarasina	Tarasin:Sm1	subst:sg:gen.acc:m1	nazwisko		sgjp	sgjp
+Teodozjowami	Teodozjów	subst:pl:inst:m3	nazwa_geograficzna		sgjp	sgjp
+Torce	Torka:Sf	subst:sg:dat.loc:f	nazwisko		sgjp	sgjp
+Waksmundami	Waksmund	subst:pl:inst:m3	nazwa_geograficzna		sgjp	sgjp
+Walancikach	Walancik:Sm1	subst:pl:loc:m1	nazwisko		sgjp	sgjp
+Wilim	Wilim:Sm1	subst:sg:nom:m1	nazwisko		sgjp	sgjp
+Witomysłom	Witomysł	subst:pl:dat:m1	imię		sgjp	sgjp
+Witowskiej	Witowska	subst:sg:gen:f	nazwisko		sgjp	sgjp
+Większycach	Większyce	subst:pl:loc:n:pt	nazwa_geograficzna		sgjp	sgjp
+Wostalom	Wostal:Sm1	subst:pl:dat:m1	nazwisko		sgjp	sgjp
+Wrześniom	Wrzesień:Sm1	subst:pl:dat:m1	nazwisko		sgjp	sgjp
+Wytrykowska	Wytrykowska	subst:sg:nom:f	nazwisko		sgjp	sgjp
+Właśniewskim	Właśniewski	subst:pl:dat:m1	nazwisko		sgjp	sgjp
+Zakalewa	Zakalew	subst:sg:gen:m3	nazwa_geograficzna		sgjp	sgjp
+Ziemianka	Ziemianek:Sm1	subst:sg:gen.acc:m1	nazwisko		sgjp	sgjp
+Złotucho	Złotucha:Sm1	subst:sg:voc:m1	nazwisko		sgjp	sgjp
+nieadornujący	adornować	pact:sg:acc:m3:imperf:neg		daw.	sgjp	sgjp
+afatykami	afatyk	subst:pl:inst:m1	nazwa_pospolita		sgjp	sgjp
+agnacką	agnacki	adj:sg:inst:f:pos			sgjp	sgjp
+aprowidowanymi	aprowidować	ppas:pl:inst:m1.m2.m3.f.n:imperf:aff		przest.	sgjp	sgjp
+arbitrażowe	arbitrażowy	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+armatnego	armatny	adj:sg:acc:m1.m2:pos		daw.	sgjp	sgjp
+arystokracikowie	arystokracik	subst:pl:nom.voc:m1	nazwa_pospolita		sgjp	sgjp
+atlasowego	atlasowy	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+aukcjonowałybyście	aukcjonować	cond:pl:m2.m3.f.n:sec:imperf		daw.	sgjp	sgjp
+austroazjatyckości	austroazjatyckość	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
+barbaryzowałybyście	barbaryzować	cond:pl:m2.m3.f.n:sec:imperf			sgjp	sgjp
+barbarzyńskości	barbarzyńskość	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
+barmańskiej	barmański	adj:sg:dat:f:pos			sgjp	sgjp
+barwiący	barwić	pact:sg:nom.voc:m1.m2.m3:imperf:aff			sgjp	sgjp
+benzydynami	benzydyna	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
+bezpowietrzny	bezpowietrzny	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
+biletujące	biletować	pact:sg:nom.acc.voc:n:imperf:aff			sgjp	sgjp
+birbanckiego	birbancki	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+biskupie	biskupi	adj:sg:nom.voc:n:pos			sgjp	sgjp
+bisurmaniejącym	bisurmanieć	pact:sg:inst.loc:m1.m2.m3.n:imperf:aff		daw.	sgjp	sgjp
+blejtramowi	blejtramowy	adj:pl:nom.voc:m1:pos			sgjp	sgjp
+niebogacąca	bogacić	pact:sg:nom.voc:f:imperf:neg			sgjp	sgjp
+bonkretach	bonkreta	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+brandujących	brandować	pact:pl:acc:m1:imperf:aff		handl.	sgjp	sgjp
+chapsniętych	chapsnąć	ppas:pl:acc:m1:perf:aff			sgjp	sgjp
+chęchowi	chęch	subst:sg:dat:m3	nazwa_pospolita	bot.	sgjp	sgjp
+chłystanemu	chłystać	ppas:sg:dat:m1.m2.m3.n:imperf:aff		daw.	sgjp	sgjp
+ciąganemu	ciągać	ppas:sg:dat:m1.m2.m3.n:imperf:aff			sgjp	sgjp
+cofania	cofać	ger:pl:nom.acc:n:imperf:aff			sgjp	sgjp
+czarnociniankami	czarnocinianka	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
+czarnoskórości	czarnoskórość	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
+czekoladopodobnej	czekoladopodobny	adj:sg:dat:f:pos			sgjp	sgjp
+czupurniejszego	czupurny	adj:sg:gen:m1.m2.m3.n:com			sgjp	sgjp
+darowałyby	darować	cond:pl:m2.m3.f.n:ter:imperf.perf			sgjp	sgjp
+debarkowałobyś	debarkować	cond:sg:n:sec:imperf			sgjp	sgjp
+niedezaktywowanie	dezaktywować	ger:sg:nom.acc:n:imperf:neg			sgjp	sgjp
+dezelowanego	dezelować	ppas:sg:gen:m1.m2.m3.n:imperf:aff			sgjp	sgjp
+dializacyjnego	dializacyjny	adj:sg:gen:m1.m2.m3.n:pos			sgjp	sgjp
+diplodokusem	diplodokus	subst:sg:inst:m3	nazwa_pospolita		sgjp	sgjp
+dogniwałyście	dogniwać	praet:pl:m2.m3.f.n:sec:imperf			sgjp	sgjp
+doleczający	doleczać	pact:sg:nom.voc:m1.m2.m3:imperf:aff			sgjp	sgjp
+dopompowywani	dopompowywać	ppas:pl:nom.voc:m1:imperf:aff			sgjp	sgjp
+dowędrowywaniami	dowędrowywać	ger:pl:inst:n:imperf:aff			sgjp	sgjp
+doświetlały	doświetlać	praet:pl:m2.m3.f.n:imperf			sgjp	sgjp
+drelichom	drelich	subst:pl:dat:m3	nazwa_pospolita		sgjp	sgjp
+drobiażdżarkach	drobiażdżarka	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+drutowymi	drutowy	adj:pl:inst:m1.m2.m3.f.n:pos			sgjp	sgjp
+dumce	dumiec	depr:pl:nom.acc.voc:m2	nazwa_pospolita	daw.	sgjp	sgjp
+dwojeniach	dwoić	ger:pl:loc:n:imperf:aff		przest.	sgjp	sgjp
+dwuipółtysięczne	dwuipółtysięczny	adj:sg:acc:n:pos			sgjp	sgjp
+dylowego	dylowy	adj:sg:gen:m1.m2.m3.n:pos			sgjp	sgjp
+dyndowałoś	dyndować	praet:sg:n:sec:imperf		łow.	sgjp	sgjp
+dysharmonijną	dysharmonijny	adj:sg:acc:f:pos			sgjp	sgjp
+dystopicznemu	dystopiczny	adj:sg:dat:m1.m2.m3.n:pos			sgjp	sgjp
+dziewosłębiliśmy	dziewosłębić	praet:pl:m1:pri:imperf		daw.	sgjp	sgjp
+dębliniankami	dęblinianka	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
+e-bussinessy	e-bussiness	subst:pl:nom.acc.voc:m3	nazwa_pospolita		sgjp	sgjp
+egzoftalmiom	egzoftalmia	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+endotermicznym	endotermiczny	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
+epitafijności	epitafijność	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
+ertebelskiej	ertebelski	adj:sg:dat:f:pos			sgjp	sgjp
+etylującą	etylować	pact:sg:acc.inst:f:imperf:aff			sgjp	sgjp
+eutektyko	eutektyka	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
+niefajnowaną	fajnować	ppas:sg:acc.inst:f:imperf:neg		przest.	sgjp	sgjp
+filhelleniści	filhellenista	subst:pl:nom.voc:m1	nazwa_pospolita		sgjp	sgjp
+filmowcowi	filmowiec	subst:sg:dat:m1	nazwa_pospolita		sgjp	sgjp
+foluszniczością	foluszniczość	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
+niefrunięciu	frunąć:Vp	ger:sg:dat.loc:n:perf:neg			sgjp	sgjp
+furgotającej	furgotać	pact:sg:gen.dat.loc:f:imperf:aff		rzad.	sgjp	sgjp
+garusowaci	garusowaty	adj:pl:nom.voc:m1:pos		przest.	sgjp	sgjp
+generałównom	generałówna	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+germanizację	germanizacja	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+giser	giser	subst:sg:nom:m1	nazwa_pospolita		sgjp	sgjp
+gliptografio	gliptografia	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
+godłowym	godłowy	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
+grajkerowi	grajker	subst:sg:dat:m1	nazwa_pospolita	przest.	sgjp	sgjp
+granowitym	granowity	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
+gryzieniem	gryźć	ger:sg:inst:n:imperf:aff			sgjp	sgjp
+guzełkowatej	guzełkowaty	adj:sg:loc:f:pos			sgjp	sgjp
+hafiz	hafiz	subst:sg:nom:m1	nazwa_pospolita		sgjp	sgjp
+hartownikom	hartownik	subst:pl:dat:m1	nazwa_pospolita		sgjp	sgjp
+hetmaniłybyście	hetmanić	cond:pl:m2.m3.f.n:sec:imperf		przest.	sgjp	sgjp
+homeostatyczne	homeostatyczny	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+inaktywowałom	inaktywować	praet:sg:n:pri:imperf		chem.	sgjp	sgjp
+infantylistycznych	infantylistyczny	adj:pl:acc:m1:pos			sgjp	sgjp
+intoksykacjach	intoksykacja	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+iłowałyście	iłować	praet:pl:m2.m3.f.n:sec:imperf			sgjp	sgjp
+iłżeckościom	iłżeckość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+jednodaniową	jednodaniowy	adj:sg:inst:f:pos			sgjp	sgjp
+jeleśniankach	jeleśnianka	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+niejeżonej	jeżyć	ppas:sg:gen.dat.loc:f:imperf:neg			sgjp	sgjp
+języczkowo	języczkowy	adja			sgjp	sgjp
+kalk	kalka	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
+kameryzacji	kameryzacja	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
+kapelmistrzowałbym	kapelmistrzować	cond:sg:m1.m2.m3:pri:imperf			sgjp	sgjp
+karnickie	karnicki	adj:sg:acc:n:pos			sgjp	sgjp
+kasakowych	kasakowy	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
+kaukaski	kaukaski	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
+kierowników	kierownik:Sm3	subst:pl:gen:m3	nazwa_pospolita		sgjp	sgjp
+kliprowań	kliprować	ger:pl:gen:n:imperf:aff		techn.	sgjp	sgjp
+niekliprującymi	kliprować	pact:pl:inst:m1.m2.m3.f.n:imperf:neg		techn.	sgjp	sgjp
+kobaltowałbyś	kobaltować	cond:sg:m1.m2.m3:sec:imperf			sgjp	sgjp
+koherentnych	koherentny	adj:pl:loc:m1.m2.m3.f.n:pos			sgjp	sgjp
+kolegujący	kolegować	pact:sg:acc:m3:imperf:aff			sgjp	sgjp
+kominkowościami	kominkowość	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
+kompresowałbyś	kompresować	cond:sg:m1.m2.m3:sec:imperf			sgjp	sgjp
+konfliktowanym	konfliktować	ppas:pl:dat:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
+konopnickim	konopnicki	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
+konsekratora	konsekrator	subst:sg:gen.acc:m1	nazwa_pospolita		sgjp	sgjp
+konsystorskich	konsystorski	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
+korespondowałabym	korespondować	cond:sg:f:pri:imperf			sgjp	sgjp
+korkotwórczy	korkotwórczy	adj:sg:acc:m3:pos			sgjp	sgjp
+korkowaciały	korkowacieć	praet:pl:m2.m3.f.n:imperf			sgjp	sgjp
+korupcjogenną	korupcjogenny	adj:sg:inst:f:pos			sgjp	sgjp
+kpałyśmy	kpać	praet:pl:m2.m3.f.n:pri:imperf		daw.	sgjp	sgjp
+niekredującymi	kredować	pact:pl:inst:m1.m2.m3.f.n:imperf:neg			sgjp	sgjp
+krudowany	krudować	ppas:sg:nom.voc:m1.m2.m3:imperf:aff		daw.	sgjp	sgjp
+krwawej	krwawy	adj:sg:dat:f:pos			sgjp	sgjp
+niekrystalizującemu	krystalizować	pact:sg:dat:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+niekrzykającemu	krzykać	pact:sg:dat:m1.m2.m3.n:imperf:neg		daw.	sgjp	sgjp
+krępawą	krępawy	adj:sg:inst:f:pos			sgjp	sgjp
+niekupcowaniu	kupcować	ger:sg:dat.loc:n:imperf:neg		daw.	sgjp	sgjp
+kórniczankę	kórniczanka	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+nielejąca	lać	pact:sg:nom.voc:f:imperf:neg			sgjp	sgjp
+leonciniankę	leoncinianka	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+leoncińskościach	leoncińskość	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+libacyjnej	libacyjny	adj:sg:loc:f:pos			sgjp	sgjp
+ligazami	ligaza	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
+lilowości	lilowość	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
+lingwistyczna	lingwistyczny	adj:sg:nom.voc:f:pos			sgjp	sgjp
+nielogowaniami	logować	ger:pl:inst:n:imperf:neg		komp.	sgjp	sgjp
+lubkowski	lubkowski	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
+lupanarami	lupanar	subst:pl:inst:m3	nazwa_pospolita	przest.	sgjp	sgjp
+maccartyzmowi	maccartyzm	subst:sg:dat:m3	nazwa_pospolita		sgjp	sgjp
+magnificencją	magnificencja:Sf	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
+majorackością	majorackość	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
+makrocząstek	makrocząstka	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
+niemarmoryzowanego	marmoryzować	ppas:sg:gen:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+materacują	materacować	fin:pl:ter:imperf			sgjp	sgjp
+mediterranoidalnego	mediterranoidalny	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+mediterranoidalnemu	mediterranoidalny	adj:sg:dat:m1.m2.m3.n:pos			sgjp	sgjp
+medykalizowałbyś	medykalizować	cond:sg:m1.m2.m3:sec:imperf			sgjp	sgjp
+mekkańskościom	mekkańskość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+memoriałowym	memoriałowy	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
+menedżerują	menedżerować	fin:pl:ter:imperf			sgjp	sgjp
+menopauzalnościami	menopauzalność	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
+meteorowi	meteorowy	adj:pl:nom.voc:m1:pos			sgjp	sgjp
+miedzeńskie	miedzeński	adj:sg:acc:n:pos			sgjp	sgjp
+mikrobowe	mikrobowy	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
+mięsopustność	mięsopustność	subst:sg:nom:f	nazwa_pospolita	przest.	sgjp	sgjp
+miętusiości	miętusiość	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
+modrzewiowi	modrzewiowy	adj:pl:nom.voc:m1:pos			sgjp	sgjp
+modyfikowany	modyfikować	ppas:sg:acc:m3:imperf:aff			sgjp	sgjp
+niemorfologizująca	morfologizować	pact:sg:nom.voc:f:imperf:neg		jęz.	sgjp	sgjp
+mortadelę	mortadela	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+możnościom	możność	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+mrukającą	mrukać	pact:sg:acc.inst:f:imperf:aff		daw.	sgjp	sgjp
+nienaborgowań	naborgować	ger:pl:gen:n:perf:neg			sgjp	sgjp
+nachwytnych	nachwytny	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
+nienadbudowującą	nadbudowywać	pact:sg:acc.inst:f:imperf:neg			sgjp	sgjp
+nadfioletowości	nadfioletowość	subst:pl:nom.acc.voc:f	nazwa_pospolita	fiz.	sgjp	sgjp
+nadgrodzilibyście	nadgrodzić	cond:pl:m1:sec:perf		daw.	sgjp	sgjp
+nienadpracowywana	nadpracowywać	ppas:sg:nom.voc:f:imperf:neg			sgjp	sgjp
+nienadrąbywani	nadrąbywać	ppas:pl:nom.voc:m1:imperf:neg			sgjp	sgjp
+naenergetyzowaniach	naenergetyzować	ger:pl:loc:n:perf:aff			sgjp	sgjp
+nienakierowującego	nakierowywać	pact:sg:gen:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+nienakwaszoną	nakwasić	ppas:sg:acc.inst:f:perf:neg			sgjp	sgjp
+nienamydlonych	namydlić	ppas:pl:acc:m1:perf:neg			sgjp	sgjp
+naniecałyśmy	naniecać	praet:pl:m2.m3.f.n:pri:imperf		przest.	sgjp	sgjp
+napataczaniach	napataczać	ger:pl:loc:n:imperf:aff			sgjp	sgjp
+nienapierdzielonego	napierdzielić	ppas:sg:gen:m1.m2.m3.n:perf:neg		wulg.	sgjp	sgjp
+naramiennika	naramiennik	subst:sg:gen:m3	nazwa_pospolita		sgjp	sgjp
+nienasyceniom	nasycić	ger:pl:dat:n:perf:neg			sgjp	sgjp
+naszczaniom	naszczać	ger:pl:dat:n:perf:aff		pot.	sgjp	sgjp
+nauczycielskim	nauczycielski	adj:pl:dat:m1.m2.m3.f.n:pos			sgjp	sgjp
+nawapnianiu	nawapniać	ger:sg:dat.loc:n:imperf:aff			sgjp	sgjp
+nieadiacenckości	nieadiacenckość	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
+nieaerobowych	nieaerobowy	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
+niealzackim	niealzacki	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
+nieanatałkowymi	nieanatałkowy	adj:pl:inst:m1.m2.m3.f.n:pos			sgjp	sgjp
+nieaszkenazyjskiego	nieaszkenazyjski	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+niebabkowości	niebabkowość	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
+niebandżulska	niebandżulski	adj:sg:nom.voc:f:pos			sgjp	sgjp
+niebankomatowy	niebankomatowy	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
+niebarakudowatościom	niebarakudowatość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+niebezobrocznych	niebezobroczny	adj:pl:loc:m1.m2.m3.f.n:pos			sgjp	sgjp
+niebijakowemu	niebijakowy	adj:sg:dat:m1.m2.m3.n:pos			sgjp	sgjp
+niebrajlowskiej	niebrajlowski	adj:sg:gen:f:pos			sgjp	sgjp
+niebudowlowości	niebudowlowość	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
+niebytnickie	niebytnicki	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+niechmurnymi	niechmurny	adj:pl:inst:m1.m2.m3.f.n:pos			sgjp	sgjp
+niecyjanowodorowości	niecyjanowodorowość	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
+nieczterogodzinności	nieczterogodzinność	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
+niedekonstrukcyjnej	niedekonstrukcyjny	adj:sg:dat:f:pos			sgjp	sgjp
+niedoczepnym	niedoczepny	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
+niedziesięciominutowych	niedziesięciominutowy	adj:pl:loc:m1.m2.m3.f.n:pos			sgjp	sgjp
+niedługorzęsej	niedługorzęsy	adj:sg:dat:f:pos			sgjp	sgjp
+nieekspedycyjności	nieekspedycyjność	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
+nieelektrochemicznej	nieelektrochemiczny	adj:sg:gen:f:pos			sgjp	sgjp
+niefotopowielaczowościom	niefotopowielaczowość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+niegietrzwałdzkimi	niegietrzwałdzki	adj:pl:inst:m1.m2.m3.f.n:pos			sgjp	sgjp
+nieglaukonitowe	nieglaukonitowy	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+niegojącą	niegojący	adj:sg:acc:f:pos			sgjp	sgjp
+niegronowskim	niegronowski	adj:pl:dat:m1.m2.m3.f.n:pos			sgjp	sgjp
+niehomogamicznych	niehomogamiczny	adj:pl:acc:m1:pos			sgjp	sgjp
+niehorodniczościom	niehorodniczość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+niehradczańską	niehradczański	adj:sg:acc:f:pos			sgjp	sgjp
+niehutniczy	niehutniczy	adj:pl:nom.voc:m1:pos			sgjp	sgjp
+niejaro	niejaro	adv:pos			sgjp	sgjp
+niejednodzienność	niejednodzienność	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+niejoniczne	niejoniczny	adj:sg:acc:n:pos			sgjp	sgjp
+niejonosferycznej	niejonosferyczny	adj:sg:dat:f:pos			sgjp	sgjp
+niekanalizacyjny	niekanalizacyjny	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
+niekasynowych	niekasynowy	adj:pl:loc:m1.m2.m3.f.n:pos			sgjp	sgjp
+niekonsekutywnych	niekonsekutywny	adj:pl:acc:m1:pos			sgjp	sgjp
+niekoprową	niekoprowy	adj:sg:inst:f:pos			sgjp	sgjp
+niekowelskiej	niekowelski	adj:sg:loc:f:pos			sgjp	sgjp
+niekoziołkowego	niekoziołkowy	adj:sg:gen:m1.m2.m3.n:pos			sgjp	sgjp
+niekrawatowościom	niekrawatowość	subst:pl:dat:f	nazwa_pospolita		sgjp	sgjp
+niekrotochwilna	niekrotochwilny	adj:sg:nom.voc:f:pos			sgjp	sgjp
+niekrupierskości	niekrupierskość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+niekukurydzowe	niekukurydzowy	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
+nieleonardowska	nieleonardowski	adj:sg:nom.voc:f:pos			sgjp	sgjp
+nielisicowate	nielisicowaty	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+niemarchewkowe	niemarchewkowy	adj:sg:acc:n:pos			sgjp	sgjp
+nieminimalny	nieminimalny	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
+niemistyczność	niemistyczność	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+niemulich	niemuli	adj:pl:acc:m1:pos			sgjp	sgjp
+niemumiowymi	niemumiowy	adj:pl:inst:m1.m2.m3.f.n:pos			sgjp	sgjp
+nienawykła	nienawykły	adj:sg:nom.voc:f:pos			sgjp	sgjp
+nieniebieskookim	nieniebieskooki	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
+nienieboburczości	nienieboburczość	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
+nienowogwinejską	nienowogwinejski	adj:sg:acc:f:pos			sgjp	sgjp
+nieodstępnych	nieodstępny	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
+nieokupowe	nieokupowy	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
+nieopałowych	nieopałowy	adj:pl:loc:m1.m2.m3.f.n:pos			sgjp	sgjp
+nieołowiawość	nieołowiawość	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+nieośmiograniastym	nieośmiograniasty	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
+nieożarowicko	nieożarowicko	adv:pos			sgjp	sgjp
+niepielęgnicowatej	niepielęgnicowaty	adj:sg:loc:f:pos			sgjp	sgjp
+niepierwiosnkowatemu	niepierwiosnkowaty	adj:sg:dat:m1.m2.m3.n:pos			sgjp	sgjp
+niepogromczym	niepogromczy	adj:pl:dat:m1.m2.m3.f.n:pos			sgjp	sgjp
+niepokoleniowych	niepokoleniowy	adj:pl:acc:m1:pos			sgjp	sgjp
+niepolitologiczne	niepolitologiczny	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
+niepostojowe	niepostojowy	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
+niepostrzeżeniowych	niepostrzeżeniowy	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
+niepozytronowości	niepozytronowość	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
+nieprowokującym	nieprowokujący	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
+nieprześcieradłowość	nieprześcieradłowość	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+nieprzodkowskie	nieprzodkowski	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
+nieprzyzakładowej	nieprzyzakładowy	adj:sg:dat:f:pos			sgjp	sgjp
+niepytyjskości	niepytyjskość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+niepółfrancuskie	niepółfrancuski	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+nieradiokomunikacyjnej	nieradiokomunikacyjny	adj:sg:dat:f:pos			sgjp	sgjp
+nierezedowatych	nierezedowaty	adj:pl:acc:m1:pos			sgjp	sgjp
+nierezonansowy	nierezonansowy	adj:sg:acc:m3:pos			sgjp	sgjp
+nierokoszową	nierokoszowy	adj:sg:acc:f:pos			sgjp	sgjp
+nierozetkowi	nierozetkowy	adj:pl:nom.voc:m1:pos			sgjp	sgjp
+nierozpowszechnionego	nierozpowszechniony	adj:sg:gen:m1.m2.m3.n:pos			sgjp	sgjp
+nierozrodczościach	nierozrodczość	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+nieroztrzepana	nieroztrzepany	adj:sg:nom.voc:f:pos			sgjp	sgjp
+nierunicznych	nieruniczny	adj:pl:acc:m1:pos			sgjp	sgjp
+nierzeczniowskiej	nierzeczniowski	adj:sg:loc:f:pos			sgjp	sgjp
+niesamozwańczych	niesamozwańczy	adj:pl:acc:m1:pos			sgjp	sgjp
+niesatelickiego	niesatelicki	adj:sg:gen:m1.m2.m3.n:pos			sgjp	sgjp
+nieskrzydlatość	nieskrzydlatość	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+niesoniczność	niesoniczność	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+niestolcowej	niestolcowy	adj:sg:dat:f:pos			sgjp	sgjp
+niestowarzyszonym	niestowarzyszony	adj:pl:dat:m1.m2.m3.f.n:pos			sgjp	sgjp
+niestryszawskim	niestryszawski	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
+nieszczerozłotym	nieszczerozłoty	adj:pl:dat:m1.m2.m3.f.n:pos			sgjp	sgjp
+nieszczupłości	nieszczupłość	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
+nieszeroczystą	nieszeroczysty	adj:sg:inst:f:pos			sgjp	sgjp
+nieszmerliwego	nieszmerliwy	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+niesłabieńkiego	niesłabieńki	adj:sg:gen:m1.m2.m3.n:pos			sgjp	sgjp
+nieteatyńskości	nieteatyńskość	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
+nietoczkowości	nietoczkowość	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
+nietoperzowościami	nietoperzowość	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
+nietrzydnickiej	nietrzydnicki	adj:sg:gen:f:pos			sgjp	sgjp
+nieuniesionego	nieuniesiony	adj:sg:gen:m1.m2.m3.n:pos			sgjp	sgjp
+niewatowi	niewatowy	adj:pl:nom.voc:m1:pos			sgjp	sgjp
+niewazowemu	niewazowy	adj:sg:dat:m1.m2.m3.n:pos			sgjp	sgjp
+niewilkowskich	niewilkowski	adj:pl:acc:m1:pos			sgjp	sgjp
+niewpółchłopskości	niewpółchłopskość	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
+niewrzodowości	niewrzodowość	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
+niewszechmocnego	niewszechmocny	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+niewysokomazowieckim	niewysokomazowiecki	adj:pl:dat:m1.m2.m3.f.n:pos			sgjp	sgjp
+niewywodkowych	niewywodkowy	adj:pl:acc:m1:pos			sgjp	sgjp
+niezająkliwy	niezająkliwy	adj:sg:nom.voc:m1.m2.m3:pos			sgjp	sgjp
+niezbywalne	niezbywalny	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+najniezdrowszej	niezdrowy	adj:sg:loc:f:sup		rzad.	sgjp	sgjp
+nieziemiankowości	nieziemiankowość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+niełuszczystych	niełuszczysty	adj:pl:loc:m1.m2.m3.f.n:pos			sgjp	sgjp
+nieścierkowym	nieścierkowy	adj:sg:inst:m1.m2.m3.n:pos			sgjp	sgjp
+nieżelazności	nieżelazność	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
+nienocowaniach	nocować	ger:pl:loc:n:imperf:neg			sgjp	sgjp
+normandzkie	normandzki	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+nurkarstwom	nurkarstwo	subst:pl:dat:n:ncol	nazwa_pospolita		sgjp	sgjp
+nieobałwanionym	obałwanić	ppas:pl:dat:m1.m2.m3.f.n:perf:neg		przest.	sgjp	sgjp
+obezprzytamniająco	obezprzytamniać	pacta			sgjp	sgjp
+obgarnianych	obgarniać	ppas:pl:gen.loc:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
+obgdakiwaliby	obgdakiwać	cond:pl:m1:ter:imperf			sgjp	sgjp
+obmoknęły	obmoknąć	praet:pl:m2.m3.f.n:ter:perf		rzad.	sgjp	sgjp
+obmywające	obmywać	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff			sgjp	sgjp
+oborowe	oborowa	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+obrzycczanki	obrzycczanka	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+obserwacyjność	obserwacyjność	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+oburzonego	oburzyć	ppas:sg:acc:m1.m2:perf:aff			sgjp	sgjp
+nieobśmiewającym	obśmiewać	pact:pl:dat:m1.m2.m3.f.n:imperf:neg			sgjp	sgjp
+ochroniły	ochronić	praet:pl:m2.m3.f.n:perf			sgjp	sgjp
+nieochłodzeniami	ochłodzić	ger:pl:inst:n:perf:neg			sgjp	sgjp
+nieodbębniającemu	odbębniać	pact:sg:dat:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+odcelebrował	odcelebrować	praet:sg:m1.m2.m3:perf			sgjp	sgjp
+oddawca	oddawca	subst:sg:nom:m1	nazwa_pospolita		sgjp	sgjp
+nieodejścia	odejść	ger:pl:nom.acc:n:perf:neg			sgjp	sgjp
+odgartywalibyście	odgartywać	cond:pl:m1:sec:imperf			sgjp	sgjp
+odgoniłabyś	odgonić	cond:sg:f:sec:perf			sgjp	sgjp
+odgradzające	odgradzać	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff			sgjp	sgjp
+nieodkażanemu	odkażać	ppas:sg:dat:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+odmokłą	odmokły	adj:sg:inst:f:pos			sgjp	sgjp
+odmowe	odmowy	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+odmrużonym	odmrużyć	ppas:pl:dat:m1.m2.m3.f.n:perf:aff		indyw.	sgjp	sgjp
+nieodnotowywania	odnotowywać	ger:sg:gen:n:imperf:neg			sgjp	sgjp
+nieodpełzająca	odpełzać	pact:sg:nom.voc:f:imperf:neg			sgjp	sgjp
+nieodseparowywaną	odseparowywać	ppas:sg:acc.inst:f:imperf:neg			sgjp	sgjp
+odsuwalny	odsuwalny	adj:sg:acc:m3:pos			sgjp	sgjp
+nieodszczecinienia	odszczecinić	ger:pl:nom.acc:n:perf:neg			sgjp	sgjp
+nieodwiercanego	odwiercać	ppas:sg:acc:m1.m2:imperf:neg			sgjp	sgjp
+odwilgłobym	odwilgnąć	cond:sg:n:pri:perf		przest.	sgjp	sgjp
+nieodwłoszonym	odwłosić	ppas:sg:inst.loc:m1.m2.m3.n:perf:neg			sgjp	sgjp
+odymało	odymać	praet:sg:n:imperf			sgjp	sgjp
+odzierżenia	odzierżyć	ger:pl:nom.acc:n:perf:aff		daw.	sgjp	sgjp
+nieodziębiania	odziębiać	ger:pl:nom.acc:n:imperf:neg		przest.	sgjp	sgjp
+odżużlowywalibyście	odżużlowywać	cond:pl:m1:sec:imperf			sgjp	sgjp
+okamieniało	okamienieć	praet:sg:n:ter:perf		przest.	sgjp	sgjp
+okiełzującym	okiełzywać	pact:pl:dat:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
+opieczętowaliby	opieczętować	cond:pl:m1:ter:perf			sgjp	sgjp
+oszańcowywałyście	oszańcowywać	praet:pl:m2.m3.f.n:sec:imperf		rzad.	sgjp	sgjp
+oszroniałam	oszronieć	praet:sg:f:pri:perf			sgjp	sgjp
+osępiałobym	osępieć	cond:sg:n:pri:perf			sgjp	sgjp
+otrzaskiwano	otrzaskiwać	imps:imperf			sgjp	sgjp
+otuleniami	otulić	ger:pl:inst:n:perf:aff			sgjp	sgjp
+otuliłybyśmy	otulić	cond:pl:m2.m3.f.n:pri:perf			sgjp	sgjp
+ozimeckich	ozimecki	adj:pl:acc:m1:pos			sgjp	sgjp
+ośmiewanemu	ośmiewać	ppas:sg:dat:m1.m2.m3.n:imperf:aff		przest.	sgjp	sgjp
+ożywałobyś	ożywać	cond:sg:n:sec:imperf			sgjp	sgjp
+panamerykańskościach	panamerykańskość	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+panoptykonami	panoptykon	subst:pl:inst:m3	nazwa_pospolita	daw.	sgjp	sgjp
+parasznikiem	parasznik	subst:sg:inst:m1	nazwa_pospolita		sgjp	sgjp
+parlamentarskiego	parlamentarski	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+pełgającej	pełgać	pact:sg:gen.dat.loc:f:imperf:aff			sgjp	sgjp
+pindaryczności	pindaryczność	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+pisownianych	pisowniany	adj:pl:loc:m1.m2.m3.f.n:pos			sgjp	sgjp
+planktonicznych	planktoniczny	adj:pl:loc:m1.m2.m3.f.n:pos			sgjp	sgjp
+poblaknie	poblaknąć	fin:sg:ter:perf			sgjp	sgjp
+niepodfruwającymi	podfruwać	pact:pl:inst:m1.m2.m3.f.n:imperf:neg			sgjp	sgjp
+podhajcowywalibyście	podhajcowywać	cond:pl:m1:sec:imperf		pot.,reg.	sgjp	sgjp
+podirytowało	podirytować	praet:sg:n:ter:perf			sgjp	sgjp
+niepodkradaniom	podkradać	ger:pl:dat:n:imperf:neg			sgjp	sgjp
+podkręcenia	podkręcić	ger:pl:nom.acc:n:perf:aff			sgjp	sgjp
+niepodkształcający	podkształcać	pact:sg:nom.voc:m1.m2.m3:imperf:neg			sgjp	sgjp
+podkupnym	podkupny	adj:pl:dat:m1.m2.m3.f.n:pos		daw.	sgjp	sgjp
+niepodskrobaniem	podskrobać	ger:sg:inst:n:perf:neg			sgjp	sgjp
+podstopne	podstopny	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+podłożeniami	podłożyć	ger:pl:inst:n:perf:aff			sgjp	sgjp
+podśluzowe	podśluzowy	adj:pl:nom.voc:m2.m3.f.n:pos			sgjp	sgjp
+podźwignięciach	podźwignąć	ger:pl:loc:n:perf:aff			sgjp	sgjp
+pogarszany	pogarszać	ppas:sg:nom.voc:m1.m2.m3:imperf:aff			sgjp	sgjp
+niepokoszczonymi	pokościć	ppas:pl:inst:m1.m2.m3.f.n:imperf:neg		daw.	sgjp	sgjp
+pokrzepiłoś	pokrzepić	praet:sg:n:sec:perf			sgjp	sgjp
+poliizobutylenów	poliizobutylen	subst:pl:gen:m3	nazwa_pospolita		sgjp	sgjp
+pominiowanego	pominiować	ppas:sg:gen:m1.m2.m3.n:perf:aff			sgjp	sgjp
+pompejańskościach	pompejańskość	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+poniatowianki	poniatowianka	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
+poniszczyłobym	poniszczyć	cond:sg:n:pri:perf			sgjp	sgjp
+poodbierałobyś	poodbierać	cond:sg:n:sec:perf			sgjp	sgjp
+pooddzierali	pooddzierać	praet:pl:m1:perf			sgjp	sgjp
+niepoprzerzucanego	poprzerzucać	ppas:sg:acc:m1.m2:perf:neg			sgjp	sgjp
+niepoprzeziębianie	poprzeziębiać	ger:sg:nom.acc:n:perf:neg			sgjp	sgjp
+poprzymarszczany	poprzymarszczać	ppas:sg:acc:m3:perf:aff			sgjp	sgjp
+niepopytane	popytać	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:neg			sgjp	sgjp
+nieporuchania	poruchać	ger:sg:gen:n:perf:neg		wulg.	sgjp	sgjp
+posiewność	posiewność	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+poskrobany	poskrobać	ppas:sg:nom.voc:m1.m2.m3:perf:aff			sgjp	sgjp
+poszczwanie	poszczwać	ger:sg:nom.acc:n:perf:aff		daw.	sgjp	sgjp
+poszkapiających	poszkapiać	pact:pl:acc:m1:imperf:aff			sgjp	sgjp
+potyrcze	potyrcze	subst:sg:nom.acc.voc:n:ncol	nazwa_pospolita	gwar.	sgjp	sgjp
+powdowiałego	powdowiały	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+powydrążałybyście	powydrążać	cond:pl:m2.m3.f.n:sec:perf			sgjp	sgjp
+powypowiadajmy	powypowiadać	impt:pl:pri:perf			sgjp	sgjp
+pozagradzało	pozagradzać	praet:sg:n:perf			sgjp	sgjp
+pozatwierdzaniach	pozatwierdzać	ger:pl:loc:n:perf:aff			sgjp	sgjp
+niepozawieszania	pozawieszać	ger:sg:gen:n:perf:neg			sgjp	sgjp
+niepozlepiane	pozlepiać	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:neg			sgjp	sgjp
+pragmatyzujesz	pragmatyzować	fin:sg:sec:imperf			sgjp	sgjp
+nieprawodawczące	prawodawczyć	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:neg		daw.	sgjp	sgjp
+prałatury	prałatura	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
+niepredysponujących	predysponować	pact:pl:acc:m1:imperf:neg			sgjp	sgjp
+prorocze	proroczy	adj:sg:nom.voc:n:pos			sgjp	sgjp
+nieprostytuujące	prostytuować	pact:sg:nom.acc.voc:n:imperf:neg			sgjp	sgjp
+protestującości	protestującość	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+niepryczonym	pryczyć	ppas:pl:dat:m1.m2.m3.f.n:imperf:neg		rzad.	sgjp	sgjp
+przebiedowała	przebiedować	praet:sg:f:ter:perf			sgjp	sgjp
+przeceniane	przeceniać	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff			sgjp	sgjp
+przeciwgrzybiczność	przeciwgrzybiczność	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+przedrzemywała	przedrzemywać	praet:sg:f:imperf			sgjp	sgjp
+przedstawicielskim	przedstawicielski	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
+przedzielili	przedzielić	praet:pl:m1:perf			sgjp	sgjp
+przedziewałybyśmy	przedziewać	cond:pl:m2.m3.f.n:pri:imperf		daw.	sgjp	sgjp
+nieprzedziurawiającym	przedziurawiać	pact:sg:inst.loc:m1.m2.m3.n:imperf:neg		rzad.	sgjp	sgjp
+przedziurkowywana	przedziurkowywać	ppas:sg:nom.voc:f:imperf:aff			sgjp	sgjp
+przekarmu	przekarm	subst:sg:gen:m3	nazwa_pospolita	daw.	sgjp	sgjp
+przekwateruję	przekwaterować	fin:sg:pri:perf			sgjp	sgjp
+przekładoznawczej	przekładoznawczy	adj:sg:gen:f:pos			sgjp	sgjp
+nieprzekłamującymi	przekłamywać	pact:pl:inst:m1.m2.m3.f.n:imperf:neg			sgjp	sgjp
+przenawoziłabyś	przenawozić	cond:sg:f:sec:perf			sgjp	sgjp
+przenumerowałeś	przenumerować	praet:sg:m1.m2.m3:sec:perf			sgjp	sgjp
+nieprzeodziewany	przeodziewać	ppas:sg:acc:m3:imperf:neg			sgjp	sgjp
+przepierzeniom	przepierzenie	subst:pl:dat:n:ncol	nazwa_pospolita		sgjp	sgjp
+przeprószymy	przeprószyć	fin:pl:pri:perf			sgjp	sgjp
+przesypała	przesypać	praet:sg:f:ter:perf			sgjp	sgjp
+przybladnęliby	przybladnąć	cond:pl:m1:ter:perf		rzad.	sgjp	sgjp
+przychybaniach	przychybać	ger:pl:loc:n:perf:aff		gwar.	sgjp	sgjp
+przyczerniania	przyczerniać	ger:sg:gen:n:imperf:aff			sgjp	sgjp
+przygaszające	przygaszać	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff			sgjp	sgjp
+przykuchenną	przykuchenny	adj:sg:acc:f:pos			sgjp	sgjp
+przymawiało	przymawiać	praet:sg:n:ter:imperf			sgjp	sgjp
+przypieczętowałom	przypieczętować	praet:sg:n:pri:perf			sgjp	sgjp
+przyplaskiwałyście	przyplaskiwać	praet:pl:m2.m3.f.n:sec:imperf		rzad.	sgjp	sgjp
+przypyliłeś	przypylić	praet:sg:m1.m2.m3:sec:perf			sgjp	sgjp
+przyrumienilibyśmy	przyrumienić	cond:pl:m1:pri:perf			sgjp	sgjp
+nieprzyskwarzanego	przyskwarzać	ppas:sg:acc:m1.m2:imperf:neg			sgjp	sgjp
+nieprzywdziewający	przywdziewać	pact:pl:nom.voc:m1:imperf:neg		daw.	sgjp	sgjp
+przyzakładówka	przyzakładówka	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+pskowskim	pskowski	adj:pl:dat:m1.m2.m3.f.n:pos			sgjp	sgjp
+półrozbrzaskach	półrozbrzask	subst:pl:loc:m3	nazwa_pospolita		sgjp	sgjp
+nierekuzowanej	rekuzować	ppas:sg:gen.dat.loc:f:imperf:neg		daw.	sgjp	sgjp
+rotacyjnym	rotacyjny	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
+rotterdamskich	rotterdamski	adj:pl:gen:m1.m2.m3.f.n:pos			sgjp	sgjp
+rozdziewani	rozdziewać	ppas:pl:nom.voc:m1:imperf:aff			sgjp	sgjp
+rozdąsani	rozdąsać	ppas:pl:nom.voc:m1:perf:aff			sgjp	sgjp
+rozemdlonymi	rozemdlony	adj:pl:inst:m1.m2.m3.f.n:pos		daw.	sgjp	sgjp
+nierozgorączkowania	rozgorączkować	ger:pl:nom.acc:n:perf:neg			sgjp	sgjp
+rozkaszlałobyś	rozkaszleć	cond:sg:n:sec:perf			sgjp	sgjp
+nierozkawałkowywania	rozkawałkowywać	ger:sg:gen:n:imperf:neg			sgjp	sgjp
+najrozleglejszej	rozległy	adj:sg:gen:f:sup			sgjp	sgjp
+rozmazaną	rozmazać	ppas:sg:acc.inst:f:perf:aff			sgjp	sgjp
+rozmieniali	rozmieniać	praet:pl:m1:ter:imperf			sgjp	sgjp
+rozmykało	rozmykać	praet:sg:n:imperf		daw.	sgjp	sgjp
+rozplotkowania	rozplotkować	ger:sg:gen:n:perf:aff			sgjp	sgjp
+rozpłomieniliby	rozpłomienić	cond:pl:m1:ter:perf			sgjp	sgjp
+roztopniał	roztopnieć	praet:sg:m1.m2.m3:ter:perf		rzad.	sgjp	sgjp
+roztruchanem	roztruchan	subst:sg:inst:m3	nazwa_pospolita	daw.	sgjp	sgjp
+roztrzęśli	roztrząść	praet:pl:m1:perf			sgjp	sgjp
+rozwadzanych	rozwadzać	ppas:pl:acc:m1:imperf:aff			sgjp	sgjp
+rozwielmóż	rozwielmożyć	impt:sg:sec:perf		daw.	sgjp	sgjp
+nierozłobuzowującej	rozłobuzowywać	pact:sg:gen.dat.loc:f:imperf:neg			sgjp	sgjp
+rządziki	rządzik	subst:pl:nom.acc.voc:m3	nazwa_pospolita		sgjp	sgjp
+sarmackich	sarmacki	adj:pl:acc:m1:pos			sgjp	sgjp
+scałowanie	scałować	ger:sg:nom.acc:n:perf:aff			sgjp	sgjp
+scysji	scysja	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
+sensytywności	sensytywność	subst:pl:nom.acc.voc:f	nazwa_pospolita		sgjp	sgjp
+sezonowaną	sezonować	ppas:sg:acc.inst:f:imperf:aff			sgjp	sgjp
+sfinalizowanym	sfinalizować	ppas:pl:dat:m1.m2.m3.f.n:perf:aff			sgjp	sgjp
+sfinksowate	sfinksowaty	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
+sfruwalibyśmy	sfruwać	cond:pl:m1:pri:imperf			sgjp	sgjp
+sidłalibyśmy	sidłać	cond:pl:m1:pri:imperf			sgjp	sgjp
+sitarskiej	sitarski	adj:sg:loc:f:pos			sgjp	sgjp
+skryśliłabym	skryślić	cond:sg:f:pri:perf		daw.	sgjp	sgjp
+skuliwałyby	skuliwać	cond:pl:m2.m3.f.n:ter:imperf		daw.	sgjp	sgjp
+nieskłuwanemu	skłuwać	ppas:sg:dat:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+snookerze	snooker	subst:sg:loc:m3	nazwa_pospolita		sgjp	sgjp
+spermacet	spermacet	subst:sg:nom.acc:m3	nazwa_pospolita		sgjp	sgjp
+spiżaku	spiżak	subst:sg:voc:m3	nazwa_pospolita		sgjp	sgjp
+społeczeńsko	społeczeńsko	adv:pos		daw.	sgjp	sgjp
+sprymitywizowanemu	sprymitywizować	ppas:sg:dat:m1.m2.m3.n:perf:aff			sgjp	sgjp
+spróchnielibyśmy	spróchnieć	cond:pl:m1:pri:perf			sgjp	sgjp
+sprężnikowy	sprężnikowy	adj:sg:acc:m3:pos		daw.	sgjp	sgjp
+spółczesność	spółczesność	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+stabloidyzowane	stabloidyzować	ppas:sg:nom.acc.voc:n:perf:aff			sgjp	sgjp
+stacjonarne	stacjonarny	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
+starczyły	starczyć	praet:pl:m2.m3.f.n:perf			sgjp	sgjp
+starościno	starościna	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
+statkujące	statkować	pact:sg:nom.acc.voc:n:imperf:aff		daw.	sgjp	sgjp
+statystką	statystka	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
+strupieliśmy	strupieć:Vi	praet:pl:m1:pri:imperf			sgjp	sgjp
+strzygadłom	strzygadło	subst:pl:dat:n:ncol	nazwa_pospolita		sgjp	sgjp
+niestrząsającą	strząsać	pact:sg:acc.inst:f:imperf:neg			sgjp	sgjp
+niestrąconym	strącić	ppas:pl:dat:m1.m2.m3.f.n:perf:neg			sgjp	sgjp
+niestudiujący	studiować	pact:sg:nom.voc:m1.m2.m3:imperf:neg			sgjp	sgjp
+niesubarendujące	subarendować	pact:sg:nom.acc.voc:n:imperf:neg		daw.	sgjp	sgjp
+subwencjonowałyście	subwencjonować	praet:pl:m2.m3.f.n:sec:imperf			sgjp	sgjp
+superkomfortowych	superkomfortowy	adj:pl:acc:m1:pos			sgjp	sgjp
+surowiałem	surowieć	praet:sg:m1.m2.m3:pri:imperf			sgjp	sgjp
+sycowiany	sycowianin	depr:pl:nom.acc.voc:m2	nazwa_pospolita		sgjp	sgjp
+sycylijskiemu	sycylijski	adj:sg:dat:m1.m2.m3.n:pos			sgjp	sgjp
+szmateks	szmateks	subst:sg:nom.acc:m3	nazwa_pospolita		sgjp	sgjp
+szprechali	szprechać	praet:pl:m1:imperf			sgjp	sgjp
+szusowaliście	szusować	praet:pl:m1:sec:imperf			sgjp	sgjp
+sędzinów	sędzina:Sm1	subst:pl:gen.acc:m1	nazwa_pospolita		sgjp	sgjp
+niesłonionej	słonić	ppas:sg:gen.dat.loc:f:perf:neg		daw.,przest.	sgjp	sgjp
+taborom	tabor	subst:pl:dat:m3	nazwa_pospolita		sgjp	sgjp
+tarasowany	tarasować	ppas:sg:nom.voc:m1.m2.m3:imperf:aff			sgjp	sgjp
+taryfikowane	taryfikować	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff		rzad.	sgjp	sgjp
+termowizjach	termowizja	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+testosteronowości	testosteronowość	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
+topielcowi	topielec	subst:sg:dat:m1	nazwa_pospolita		sgjp	sgjp
+totumfackim	totumfacki:A	adj:sg:loc:m1.m2.m3.n:pos		rzad.	sgjp	sgjp
+trasatów	trasat	subst:pl:gen.acc:m1	nazwa_pospolita		sgjp	sgjp
+tratwiany	tratwiany	adj:sg:acc:m3:pos			sgjp	sgjp
+trepkowi	trepek	subst:sg:dat:m3	nazwa_pospolita		sgjp	sgjp
+trupiątkiem	trupiątko	subst:sg:inst:n:ncol	nazwa_pospolita		sgjp	sgjp
+trzyrublowość	trzyrublowość	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+trójstronnościami	trójstronność	subst:pl:inst:f	nazwa_pospolita		sgjp	sgjp
+trąbkowość	trąbkowość	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+trębackiej	trębacki	adj:sg:dat:f:pos			sgjp	sgjp
+turpiźmie	turpizm	subst:sg:voc:m3	nazwa_pospolita	niepopr.	sgjp	sgjp
+tworniku	twornik	subst:sg:loc:m3	nazwa_pospolita		sgjp	sgjp
+nieuabstrakcyjniających	uabstrakcyjniać	pact:pl:gen.loc:m1.m2.m3.f.n:imperf:neg			sgjp	sgjp
+uatrakcyjniającej	uatrakcyjniać	pact:sg:gen.dat.loc:f:imperf:aff			sgjp	sgjp
+nieubrylantowaną	ubrylantować	ppas:sg:acc.inst:f:perf:neg			sgjp	sgjp
+udeptali	udeptać	praet:pl:m1:ter:perf			sgjp	sgjp
+ugnanych	ugnać	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff		daw.	sgjp	sgjp
+ugniatarce	ugniatarka	subst:sg:dat.loc:f	nazwa_pospolita		sgjp	sgjp
+ujędrniająca	ujędrniać	pact:sg:nom.voc:f:imperf:aff			sgjp	sgjp
+ukośnicą	ukośnica	subst:sg:inst:f	nazwa_pospolita		sgjp	sgjp
+uliberiujemy	uliberiować	fin:pl:pri:perf		przest.	sgjp	sgjp
+umarzniętemu	umarznąć	ppas:sg:dat:m1.m2.m3.n:perf:aff		rzad.	sgjp	sgjp
+umocowaną	umocowany	adj:sg:acc:f:pos			sgjp	sgjp
+nieumodniony	umodnić	ppas:sg:acc:m3:perf:neg			sgjp	sgjp
+umuślinowały	umuślinować	praet:pl:m2.m3.f.n:perf		daw.	sgjp	sgjp
+nieunaocznienia	unaocznić	ger:sg:gen:n:perf:neg			sgjp	sgjp
+nieuobrazowaniom	uobrazować	ger:pl:dat:n:perf:neg		przest.	sgjp	sgjp
+uoczywistnianiom	uoczywistniać	ger:pl:dat:n:imperf:aff			sgjp	sgjp
+uperlmy	uperlić	impt:pl:pri:perf			sgjp	sgjp
+upiększą	upiększyć	fin:pl:ter:perf			sgjp	sgjp
+upojne	upojny	adj:pl:acc:m2.m3.f.n:pos			sgjp	sgjp
+upracowanym	upracować	ppas:pl:dat:m1.m2.m3.f.n:perf:aff		daw.	sgjp	sgjp
+upraktyczniałyście	upraktyczniać	praet:pl:m2.m3.f.n:sec:imperf			sgjp	sgjp
+ursuskie	ursuski	adj:sg:acc:n:pos			sgjp	sgjp
+uręczań	uręczać	ger:pl:gen:n:imperf:aff		daw.	sgjp	sgjp
+nieusprawiedliwione	usprawiedliwić	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:neg			sgjp	sgjp
+usprawiedliwiony	usprawiedliwić	ppas:sg:nom.voc:m1.m2.m3:perf:aff			sgjp	sgjp
+usynawiań	usynawiać	ger:pl:gen:n:imperf:aff			sgjp	sgjp
+uszatkowanego	uszatkować	ppas:sg:acc:m1.m2:perf:aff			sgjp	sgjp
+uszczknęłabyś	uszczknąć	cond:sg:f:sec:perf		form.	sgjp	sgjp
+usługowościach	usługowość	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+utarzaniami	utarzać	ger:pl:inst:n:perf:aff			sgjp	sgjp
+utroczenia	utroczyć	ger:sg:gen:n:perf:aff		daw.	sgjp	sgjp
+utrząchnąłbym	utrząchnąć	cond:sg:m1.m2.m3:pri:perf		daw.	sgjp	sgjp
+uwielostronniania	uwielostronniać	ger:sg:gen:n:imperf:aff			sgjp	sgjp
+ułęskości	ułęskość	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
+uśmieszniałyście	uśmieszniać	praet:pl:m2.m3.f.n:sec:imperf			sgjp	sgjp
+wchłostała	wchłostać	praet:sg:f:perf			sgjp	sgjp
+wertowali	wertować	praet:pl:m1:ter:imperf			sgjp	sgjp
+wkraplanemu	wkraplać	ppas:sg:dat:m1.m2.m3.n:imperf:aff			sgjp	sgjp
+wnioskowanymi	wnioskować	ppas:pl:inst:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
+wnurzyłybyśmy	wnurzyć	cond:pl:m2.m3.f.n:pri:perf		rzad.	sgjp	sgjp
+wodolejskościach	wodolejskość	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+wokującymi	wokować	pact:pl:inst:m1.m2.m3.f.n:imperf:aff		daw.	sgjp	sgjp
+współużytkująco	współużytkować	pacta		rzad.	sgjp	sgjp
+wszechobecnego	wszechobecny	adj:sg:acc:m1.m2:pos			sgjp	sgjp
+wulgarniej	wulgarnie	adv:com			sgjp	sgjp
+niewybambusowanymi	wybambusować	ppas:pl:inst:m1.m2.m3.f.n:perf:neg		indyw.	sgjp	sgjp
+wybełtywałam	wybełtywać	praet:sg:f:pri:imperf			sgjp	sgjp
+wycieniowującej	wycieniowywać	pact:sg:gen.dat.loc:f:imperf:aff		rzad.	sgjp	sgjp
+wydrowaci	wydrowaty	adj:pl:nom.voc:m1:pos			sgjp	sgjp
+niewygłuszającym	wygłuszać	pact:pl:dat:m1.m2.m3.f.n:imperf:neg			sgjp	sgjp
+wykieruję	wykierować	fin:sg:pri:perf			sgjp	sgjp
+niewykorzystywanego	wykorzystywać	ppas:sg:acc:m1.m2:imperf:neg			sgjp	sgjp
+niewykrzesującego	wykrzesywać	pact:sg:acc:m1.m2:imperf:neg			sgjp	sgjp
+niewykuśtykiwanie	wykuśtykiwać	ger:sg:nom.acc:n:imperf:neg			sgjp	sgjp
+niewymamczanego	wymamczać	ppas:sg:gen:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+niewymozolonemu	wymozolić	ppas:sg:dat:m1.m2.m3.n:perf:neg		przest.	sgjp	sgjp
+niewynoszonemu	wynosić:Vp	ppas:sg:dat:m1.m2.m3.n:perf:neg			sgjp	sgjp
+niewypestkowanie	wypestkować	ger:sg:nom.acc:n:perf:neg			sgjp	sgjp
+wyporządzałby	wyporządzać	cond:sg:m1.m2.m3:ter:imperf		przest.	sgjp	sgjp
+wyprocesowałem	wyprocesować	praet:sg:m1.m2.m3:pri:perf			sgjp	sgjp
+wypłatałbyś	wypłatać	cond:sg:m1.m2.m3:sec:perf			sgjp	sgjp
+wyruguje	wyrugować	fin:sg:ter:perf			sgjp	sgjp
+niewystarczającego	wystarczać	pact:sg:gen:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+wysysające	wysysać	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff			sgjp	sgjp
+niewyszykowanych	wyszykować	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:neg			sgjp	sgjp
+niewytargowani	wytargować	ppas:pl:nom.voc:m1:perf:neg			sgjp	sgjp
+niewytelefonowania	wytelefonować	ger:pl:nom.acc:n:perf:neg		rzad.	sgjp	sgjp
+wyłagodziłoś	wyłagodzić	praet:sg:n:sec:perf			sgjp	sgjp
+niewyłączani	wyłączać	ppas:pl:nom.voc:m1:imperf:neg			sgjp	sgjp
+niewyłączoną	wyłączyć	ppas:sg:acc.inst:f:perf:neg			sgjp	sgjp
+niewyściełające	wyściełać	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:neg			sgjp	sgjp
+wyśrodkowałby	wyśrodkować	cond:sg:m1.m2.m3:ter:perf			sgjp	sgjp
+wyświecaną	wyświecać	ppas:sg:acc.inst:f:imperf:aff			sgjp	sgjp
+wyświeżyło	wyświeżyć	praet:sg:n:ter:perf			sgjp	sgjp
+wzbronią	wzbronić	fin:pl:ter:perf			sgjp	sgjp
+wzeszlibyście	wzniść	cond:pl:m1:sec:perf		daw.	sgjp	sgjp
+władowało	władować	praet:sg:n:ter:perf			sgjp	sgjp
+zacałowałam	zacałować	praet:sg:f:pri:perf			sgjp	sgjp
+zachęcałybyście	zachęcać	cond:pl:m2.m3.f.n:sec:imperf			sgjp	sgjp
+zadurzałyby	zadurzać	cond:pl:m2.m3.f.n:ter:imperf			sgjp	sgjp
+zaflegmiłem	zaflegmić	praet:sg:m1.m2.m3:pri:perf			sgjp	sgjp
+zajuszał	zajuszać	praet:sg:m1.m2.m3:imperf		przest.	sgjp	sgjp
+niezakapturowujący	zakapturowywać	pact:sg:nom.voc:m1.m2.m3:imperf:neg			sgjp	sgjp
+zakasywanych	zakasywać	ppas:pl:acc:m1:imperf:aff			sgjp	sgjp
+zakażanym	zakażać	ppas:pl:dat:m1.m2.m3.f.n:imperf:aff			sgjp	sgjp
+zakotwiczono	zakotwiczyć	imps:perf			sgjp	sgjp
+zakruszałobym	zakruszać	cond:sg:n:pri:imperf			sgjp	sgjp
+zakukalibyście	zakukać	cond:pl:m1:sec:perf			sgjp	sgjp
+niezamarnowanego	zamarnować	ppas:sg:gen:m1.m2.m3.n:perf:neg		daw.	sgjp	sgjp
+zamglenia	zamglenie	subst:sg:gen:n:ncol	nazwa_pospolita		sgjp	sgjp
+zanotowaniem	zanotować	ger:sg:inst:n:perf:aff			sgjp	sgjp
+zanumerować	zanumerować	inf:perf			sgjp	sgjp
+zapasające	zapasać:Vi	pact:sg:nom.acc.voc:n:imperf:aff			sgjp	sgjp
+niezapudrowującym	zapudrowywać	pact:pl:dat:m1.m2.m3.f.n:imperf:neg			sgjp	sgjp
+zasiągnęliby	zasiągnąć	cond:pl:m1:ter:perf		przest.	sgjp	sgjp
+zaszargania	zaszargać	ger:pl:nom.acc:n:perf:aff			sgjp	sgjp
+niezatarganemu	zatargać	ppas:sg:dat:m1.m2.m3.n:perf:neg			sgjp	sgjp
+zatykarkach	zatykarka	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+zawietrzałyby	zawietrzać	cond:pl:m2.m3.f.n:ter:imperf			sgjp	sgjp
+zawyją	zawyć	fin:pl:ter:perf			sgjp	sgjp
+niezawładnięciach	zawładnąć	ger:pl:loc:n:perf:neg			sgjp	sgjp
+zaścielił	zaścielić	praet:sg:m1.m2.m3:perf			sgjp	sgjp
+zaświegotaniu	zaświegotać	ger:sg:dat.loc:n:perf:aff			sgjp	sgjp
+niezbezsilnioną	zbezsilnić	ppas:sg:acc.inst:f:perf:neg		daw.	sgjp	sgjp
+zbiedowanymi	zbiedowany	adj:pl:inst:m1.m2.m3.f.n:pos			sgjp	sgjp
+zbrosławiczanka	zbrosławiczanka	subst:sg:nom:f	nazwa_pospolita		sgjp	sgjp
+zdemistyfikowanymi	zdemistyfikować	ppas:pl:inst:m1.m2.m3.f.n:perf:aff			sgjp	sgjp
+zero-jedynkowość	zero-jedynkowość	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+zeszarpać	zeszarpać	inf:perf		przest.	sgjp	sgjp
+zgazyfikują	zgazyfikować	fin:pl:ter:perf			sgjp	sgjp
+zgrzewności	zgrzewność	subst:sg:gen:f	nazwa_pospolita		sgjp	sgjp
+niezlikwidowań	zlikwidować	ger:pl:gen:n:perf:neg			sgjp	sgjp
+niezmożony	zmóc	ppas:sg:acc:m3:perf:neg			sgjp	sgjp
+znawczość	znawczość	subst:sg:acc:f	nazwa_pospolita		sgjp	sgjp
+znerwicuj	znerwicować	impt:sg:sec:perf			sgjp	sgjp
+znikomości	znikomość	subst:pl:gen:f	nazwa_pospolita		sgjp	sgjp
+znizujący	znizywać	pact:sg:nom.voc:m1.m2.m3:imperf:aff			sgjp	sgjp
+zoofilska	zoofilski	adj:sg:nom.voc:f:pos			sgjp	sgjp
+zrefundowałoś	zrefundować	praet:sg:n:sec:perf			sgjp	sgjp
+zrzynałabyś	zrzynać	cond:sg:f:sec:imperf			sgjp	sgjp
+zsamplowałbym	zsamplować	cond:sg:m1.m2.m3:pri:perf			sgjp	sgjp
+niezwalania	zwalać:Vp	ger:sg:gen:n:perf:neg		przest.	sgjp	sgjp
+niezwiotczającymi	zwiotczać	pact:pl:inst:m1.m2.m3.f.n:imperf:neg		term.	sgjp	sgjp
+złechtałobym	złechtać	cond:sg:n:pri:perf		daw.	sgjp	sgjp
+niećwiartującego	ćwiartować	pact:sg:gen:m1.m2.m3.n:imperf:neg			sgjp	sgjp
+ćwierćarkuszowej	ćwierćarkuszowy	adj:sg:loc:f:pos			sgjp	sgjp
+Łachetowie	Łacheta:Sm1	subst:pl:nom.voc:m1	nazwisko		sgjp	sgjp
+Łukaczowi	Łukacz:Sm1	subst:sg:dat:m1	nazwisko		sgjp	sgjp
+Łukojciowi	Łukojć:Sm1	subst:sg:dat:m1	nazwisko		sgjp	sgjp
+Łątkowskim	Łątkowska	subst:pl:dat:f	nazwisko		sgjp	sgjp
+łabudaniami	łabudać	ger:pl:inst:n:imperf:aff			sgjp	sgjp
+najłagodniejsze	łagodny	adj:pl:acc:m2.m3.f.n:sup			sgjp	sgjp
+łęczeńskim	łęczeński	adj:sg:loc:m1.m2.m3.n:pos			sgjp	sgjp
+Śleziaku	Śleziak:Sm1	subst:sg:voc:m1	nazwisko		sgjp	sgjp
+Ślubowskich	Ślubowska	subst:pl:gen:f	nazwisko		sgjp	sgjp
+Świerżyńskie	Świerżyński	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+nieścielającej	ścielać	pact:sg:gen.dat.loc:f:imperf:neg		rzad.	sgjp	sgjp
+ściskaniu	ściskać	ger:sg:dat.loc:n:imperf:aff			sgjp	sgjp
+śrzodkowałybyście	śrzodkować	cond:pl:m2.m3.f.n:sec:imperf		daw.	sgjp	sgjp
+świerzbnicach	świerzbnica	subst:pl:loc:f	nazwa_pospolita		sgjp	sgjp
+świętobliwości	świętobliwość	subst:sg:voc:f	nazwa_pospolita		sgjp	sgjp
+świętochłowiccy	świętochłowicki	adj:pl:nom.voc:m1:pos			sgjp	sgjp
+Żabki	Żabka:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	sgjp
+nieżuczeniu	żuczeć	ger:sg:dat.loc:n:imperf:neg		rzad.	sgjp	sgjp
+żwawcy	żwawiec	subst:pl:nom.voc:m1	nazwa_pospolita	daw.	sgjp	sgjp

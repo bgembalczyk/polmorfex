@@ -1,101 +1,101 @@
-form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	homonym	form_key	lemma_key	sources	source_file	source_table	source_row	source_field
-ponowić	ponowić	inf:perf					1				[["ponowić"], 4130, "inf:perf"]			ponowić	ponowić	korba	korba_xml.zip	records	126	orth
-obłapił	obłapić	praet:sg:m:perf					1				[["obłapić"], 4130, "praet:sg:m:perf"]			obłapił	obłapić	korba	korba_xml.zip	records	30498	orth
-CIII	CIII	romandig					1				[["CIII"], 4130, "romandig"]			ciii	ciii	korba	korba_xml.zip	records	33954	orth
-wyglądali	wyglądać	praet:pl:manim1:imperf					1				[["wyglądać"], 4130, "praet:pl:manim1:imperf"]			wyglądali	wyglądać	korba	korba_xml.zip	records	35147	orth
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	44785	orth
-słuchała	słuchać	praet:sg:f:imperf					1				[["słuchać"], 4130, "praet:sg:f:imperf"]			słuchała	słuchać	korba	korba_xml.zip	records	49928	orth
-słuchała	słuchać	praet:sg:f:imperf					1				[["słuchać"], 4130, "praet:sg:f:imperf"]			słuchała	słuchać	korba	korba_xml.zip	records	49937	orth
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	69595	orth
-wylękniony	wylękniony	adj:sg:nom:m:pos					1				[["wylękniony"], 4194, "adj:sg:nom:m:pos"]			wylękniony	wylękniony	korba	korba_xml.zip	records	75506	orth
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	149369	orth
-statutowi	statut	subst:sg:dat:m					1				[["statut"], 4194, "subst:sg:dat:m"]			statutowi	statut	korba	korba_xml.zip	records	163547	orth
-Ponsala	Ponsala	subst:sg:nom:f					1				[["Ponsala"], 4194, "subst:sg:nom:f"]			ponsala	ponsala	korba	korba_xml.zip	records	172954	orth
-wyzwalam	wyzwalać	fin:sg:pri:imperf					1				[["wyzwalać"], 4130, "fin:sg:pri:imperf"]			wyzwalam	wyzwalać	korba	korba_xml.zip	records	176118	orth
-rzucająca	rzucać	pact:sg:nom:f:imperf:aff:pos					1				[["rzucać"], 4114, "pact:sg:nom:f:imperf:aff:pos"]			rzucająca	rzucać	korba	korba_xml.zip	records	179304	orth
-1709	1709	dig					1				[["1709"], 4130, "dig"]					korba	korba_xml.zip	records	237493	orth
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	302760	orth
-podlegają	podlegać	fin:pl:ter:imperf					1				[["podlegać"], 4130, "fin:pl:ter:imperf"]			podlegają	podlegać	korba	korba_xml.zip	records	334643	orth
-ponowić	ponowić	inf:perf					1				[["ponowić"], 4130, "inf:perf"]			ponowić	ponowić	korba	korba_xml.zip	records	371657	orth
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 4194, "subst:sg:inst:f"]			ustawą	ustawa	korba	korba_xml.zip	records	397382	orth
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 4194, "subst:sg:inst:f"]			ustawą	ustawa	korba	korba_xml.zip	records	397494	orth
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	397801	orth
-lwowskim	lwowski	adj:pl:dat:m:pos					1				[["lwowski"], 4194, "adj:pl:dat:m:pos"]			lwowskim	lwowski	korba	korba_xml.zip	records	414343	orth
-następującemi	następować	pact:pl:inst:m:imperf:aff:pos					1				[["następować"], 4114, "pact:pl:inst:m:imperf:aff:pos"]			następującemi	następować	korba	korba_xml.zip	records	433008	orth
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	470630	orth
-powątpiewać	powątpiewać	inf:imperf					1				[["powątpiewać"], 4130, "inf:imperf"]			powątpiewać	powątpiewać	korba	korba_xml.zip	records	516136	orth
-wyrażę	wyrazić	fin:sg:pri:perf					1				[["wyrazić"], 4130, "fin:sg:pri:perf"]			wyrażę	wyrazić	korba	korba_xml.zip	records	537442	orth
-Ceklarz	Ceklarz	subst:sg:nom:m					1				[["Ceklarz"], 4194, "subst:sg:nom:m"]			ceklarz	ceklarz	korba	korba_xml.zip	records	552371	orth
-Ceklarz	Ceklarz	subst:sg:nom:m					1				[["Ceklarz"], 4194, "subst:sg:nom:m"]			ceklarz	ceklarz	korba	korba_xml.zip	records	552402	orth
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	562500	orth
-zgadzało	zgadzać	praet:sg:n:imperf					1				[["zgadzać"], 4130, "praet:sg:n:imperf"]			zgadzało	zgadzać	korba	korba_xml.zip	records	562569	orth
-zasłał	zasłać	praet:sg:m:perf					1				[["zasłać"], 4130, "praet:sg:m:perf"]			zasłał	zasłać	korba	korba_xml.zip	records	571719	orth
-Aretynów	Aretyn	subst:pl:gen:m					1				[["Aretyn"], 4194, "subst:pl:gen:m"]			aretynów	aretyn	korba	korba_xml.zip	records	603723	orth
-proklamować	proklamować	inf:biasp					1				[["proklamować"], 4130, "inf:biasp"]			proklamować	proklamować	korba	korba_xml.zip	records	605001	orth
-sieroctwa	sieroctwo	subst:sg:gen:n					1				[["sieroctwo"], 4194, "subst:sg:gen:n"]			sieroctwa	sieroctwo	korba	korba_xml.zip	records	623492	orth
-pomocno	pomocno	adv:pos					1				[["pomocno"], 4194, "adv:pos"]			pomocno	pomocno	korba	korba_xml.zip	records	683687	orth
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	684868	orth
-Niepamiętnego	niepamiętny	adj:sg:acc:manim2:pos					1				[["niepamiętny"], 4194, "adj:sg:acc:manim2:pos"]			niepamiętnego	niepamiętny	korba	korba_xml.zip	records	687818	orth
-lwowskim	lwowski	adj:pl:dat:m:pos					1				[["lwowski"], 4194, "adj:pl:dat:m:pos"]			lwowskim	lwowski	korba	korba_xml.zip	records	702906	orth
-utopiona	utopić	ppas:sg:nom:f:perf:aff:pos					1				[["utopić"], 4114, "ppas:sg:nom:f:perf:aff:pos"]			utopiona	utopić	korba	korba_xml.zip	records	729651	orth
-dragańscy	dragański	adj:pl:nom:manim1:pos					1				[["dragański"], 4194, "adj:pl:nom:manim1:pos"]			dragańscy	dragański	korba	korba_xml.zip	records	757007	orth
-zawojów	zawój	subst:pl:gen:m					1				[["zawój"], 4194, "subst:pl:gen:m"]			zawojów	zawój	korba	korba_xml.zip	records	797656	orth
-obcymi	obcy	adj:pl:inst:m:pos					1				[["obcy"], 4194, "adj:pl:inst:m:pos"]			obcymi	obcy	korba	korba_xml.zip	records	797839	orth
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	815885	orth
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	838848	orth
-podlegają	podlegać	fin:pl:ter:imperf					1				[["podlegać"], 4130, "fin:pl:ter:imperf"]			podlegają	podlegać	korba	korba_xml.zip	records	855795	orth
-ludzka	ludzki	adj:sg:voc:f:pos					1				[["ludzki"], 4194, "adj:sg:voc:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	867587	orth
-Zawojów	zawój	subst:pl:gen:m					1				[["zawój"], 4194, "subst:pl:gen:m"]			zawojów	zawój	korba	korba_xml.zip	records	871804	orth
-słuchała	słuchać	praet:sg:f:imperf					1				[["słuchać"], 4130, "praet:sg:f:imperf"]			słuchała	słuchać	korba	korba_xml.zip	records	894733	orth
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	899577	orth
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	899582	orth
-obcymi	obcy	subst:pl:inst:m					1				[["obcy"], 4194, "subst:pl:inst:m"]			obcymi	obcy	korba	korba_xml.zip	records	900698	orth
-ujmują	ujmować	fin:pl:ter:imperf					1				[["ujmować"], 4130, "fin:pl:ter:imperf"]			ujmują	ujmować	korba	korba_xml.zip	records	998401	orth
-podlegają	podlegać	fin:pl:ter:imperf					1				[["podlegać"], 4130, "fin:pl:ter:imperf"]			podlegają	podlegać	korba	korba_xml.zip	records	1043787	orth
-zgadzało	zgadzać	praet:sg:n:imperf					1				[["zgadzać"], 4130, "praet:sg:n:imperf"]			zgadzało	zgadzać	korba	korba_xml.zip	records	1121941	orth
-wyprowadzone	wyprowadzić	ppas:sg:nom:n:perf:aff:pos					1				[["wyprowadzić"], 4114, "ppas:sg:nom:n:perf:aff:pos"]			wyprowadzone	wyprowadzić	korba	korba_xml.zip	records	1139931	orth
-podlegają	podlegać	fin:pl:ter:imperf					1				[["podlegać"], 4130, "fin:pl:ter:imperf"]			podlegają	podlegać	korba	korba_xml.zip	records	1168849	orth
-utwierdzeniu	utwierdzić	ger:sg:loc:n:perf:aff					1				[["utwierdzić"], 4114, "ger:sg:loc:n:perf:aff"]			utwierdzeniu	utwierdzić	korba	korba_xml.zip	records	1184139	orth
-Szulcendorffem	Szulcendorff	subst:sg:inst:m					1				[["Szulcendorff"], 4194, "subst:sg:inst:m"]			szulcendorffem	szulcendorff	korba	korba_xml.zip	records	1202147	orth
-słuchała	słuchać	praet:sg:f:imperf					1				[["słuchać"], 4130, "praet:sg:f:imperf"]			słuchała	słuchać	korba	korba_xml.zip	records	1253352	orth
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 4194, "subst:sg:inst:f"]			ustawą	ustawa	korba	korba_xml.zip	records	1273306	orth
-wyprowadzone	wyprowadzić	ppas:pl:nom:m:perf:aff:pos					1				[["wyprowadzić"], 4114, "ppas:pl:nom:m:perf:aff:pos"]			wyprowadzone	wyprowadzić	korba	korba_xml.zip	records	1284956	orth
-Obożnego	obożny	adj:sg:gen:m:pos					1				[["obożny"], 4194, "adj:sg:gen:m:pos"]			obożnego	obożny	korba	korba_xml.zip	records	1293174	orth
-podlegają	podlegać	fin:pl:ter:imperf					1				[["podlegać"], 4130, "fin:pl:ter:imperf"]			podlegają	podlegać	korba	korba_xml.zip	records	1304109	orth
-podlegają	podlegać	fin:pl:ter:imperf					1				[["podlegać"], 4130, "fin:pl:ter:imperf"]			podlegają	podlegać	korba	korba_xml.zip	records	1318701	orth
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	1324375	orth
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	1324566	orth
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	1351559	orth
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 4194, "subst:sg:inst:f"]			ustawą	ustawa	korba	korba_xml.zip	records	1356682	orth
-obrzydłości	obrzydłość	subst:sg:gen:f					1				[["obrzydłość"], 4194, "subst:sg:gen:f"]			obrzydłości	obrzydłość	korba	korba_xml.zip	records	1412221	orth
-zgadzało	zgadzać	praet:sg:n:imperf					1				[["zgadzać"], 4130, "praet:sg:n:imperf"]			zgadzało	zgadzać	korba	korba_xml.zip	records	1421763	orth
-Ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	1441853	orth
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 4194, "subst:sg:inst:f"]			ustawą	ustawa	korba	korba_xml.zip	records	1447711	orth
-ponowić	ponowić	inf:perf					1				[["ponowić"], 4130, "inf:perf"]			ponowić	ponowić	korba	korba_xml.zip	records	1468448	orth
-wyglądali	wyglądać	praet:pl:manim1:imperf					1				[["wyglądać"], 4130, "praet:pl:manim1:imperf"]			wyglądali	wyglądać	korba	korba_xml.zip	records	1475284	orth
-Lwowskim	lwowski	adj:sg:loc:m:pos					1				[["lwowski"], 4194, "adj:sg:loc:m:pos"]			lwowskim	lwowski	korba	korba_xml.zip	records	1489859	orth
-Lwowskim	lwowski	adj:sg:loc:m:pos					1				[["lwowski"], 4194, "adj:sg:loc:m:pos"]			lwowskim	lwowski	korba	korba_xml.zip	records	1489906	orth
-ludzka	ludzki	adj:sg:voc:f:pos					1				[["ludzki"], 4194, "adj:sg:voc:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	1532415	orth
-wyprowadzone	wyprowadzić	ppas:sg:nom:n:perf:aff:pos					1				[["wyprowadzić"], 4114, "ppas:sg:nom:n:perf:aff:pos"]			wyprowadzone	wyprowadzić	korba	korba_xml.zip	records	1555121	orth
-Wiernicki	Wiernicki	subst:sg:nom:m					1				[["Wiernicki"], 4194, "subst:sg:nom:m"]			wiernicki	wiernicki	korba	korba_xml.zip	records	1561942	orth
-ceklarz	ceklarz	subst:sg:nom:m					1				[["ceklarz"], 4194, "subst:sg:nom:m"]			ceklarz	ceklarz	korba	korba_xml.zip	records	1580271	orth
-zgadzało	zgadzać	praet:sg:n:imperf					1				[["zgadzać"], 4130, "praet:sg:n:imperf"]			zgadzało	zgadzać	korba	korba_xml.zip	records	1581386	orth
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	1586618	orth
-400000	400000	dig					1				[["400000"], 4130, "dig"]					korba	korba_xml.zip	records	1598628	orth
-ponowić	ponowić	inf:perf					1				[["ponowić"], 4130, "inf:perf"]			ponowić	ponowić	korba	korba_xml.zip	records	1600830	orth
-podlegają	podlegać	fin:pl:ter:imperf					1				[["podlegać"], 4130, "fin:pl:ter:imperf"]			podlegają	podlegać	korba	korba_xml.zip	records	1626826	orth
-kaducy	kaduk	subst:pl:nom:manim1					1				[["kaduk"], 4194, "subst:pl:nom:manim1"]			kaducy	kaduk	korba	korba_xml.zip	records	1629082	orth
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	1676431	orth
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	1676459	orth
-usiłowanego	usiłować	ppas:sg:gen:m:biasp:aff:pos					1				[["usiłować"], 4114, "ppas:sg:gen:m:biasp:aff:pos"]			usiłowanego	usiłować	korba	korba_xml.zip	records	1685514	orth
-zamianą	zamiana	subst:sg:inst:f					1				[["zamiana"], 4194, "subst:sg:inst:f"]			zamianą	zamiana	korba	korba_xml.zip	records	1707784	orth
-Bachowi	Bachus	subst:sg:dat:m					1				[["Bachus"], 4194, "subst:sg:dat:m"]			bachowi	bachus	korba	korba_xml.zip	records	1710802	orth
-ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	korba_xml.zip	records	1712737	orth
-ujmują	ujmować	fin:pl:ter:imperf					1				[["ujmować"], 4130, "fin:pl:ter:imperf"]			ujmują	ujmować	korba	korba_xml.zip	records	1719986	orth
-sieroctwa	sieroctwo	subst:pl:acc:n					1				[["sieroctwo"], 4194, "subst:pl:acc:n"]			sieroctwa	sieroctwo	korba	korba_xml.zip	records	1724582	orth
-podlegają	podlegać	fin:pl:ter:imperf					1				[["podlegać"], 4130, "fin:pl:ter:imperf"]			podlegają	podlegać	korba	korba_xml.zip	records	1750980	orth
-ponowić	ponowić	inf:perf					1				[["ponowić"], 4130, "inf:perf"]			ponowić	ponowić	korba	korba_xml.zip	records	1765734	orth
-obłapił	obłapić	praet:sg:m:perf					1				[["obłapić"], 4130, "praet:sg:m:perf"]			obłapił	obłapić	korba	korba_xml.zip	records	1785203	orth
-ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 4194, "subst:sg:inst:f"]			ustawą	ustawa	korba	korba_xml.zip	records	1819481	orth
-Lionie	Lion	subst:sg:loc:m					1				[["Lion"], 4194, "subst:sg:loc:m"]			lionie	lion	korba	korba_xml.zip	records	1837593	orth
-twardniejąc	twardnieć	pcon:imperf					1				[["twardnieć"], 4130, "pcon:imperf"]			twardniejąc	twardnieć	korba	korba_xml.zip	records	1853918	orth
+form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	homonym	form_key	lemma_key	sources	source_table	source_field
+ponowić	ponowić	inf:perf					1				[["ponowić"], 4130, "inf:perf"]			ponowić	ponowić	korba	records	orth
+obłapił	obłapić	praet:sg:m:perf					1				[["obłapić"], 4130, "praet:sg:m:perf"]			obłapił	obłapić	korba	records	orth
+CIII	CIII	romandig					1				[["CIII"], 4130, "romandig"]			ciii	ciii	korba	records	orth
+wyglądali	wyglądać	praet:pl:manim1:imperf					1				[["wyglądać"], 4130, "praet:pl:manim1:imperf"]			wyglądali	wyglądać	korba	records	orth
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	records	orth
+słuchała	słuchać	praet:sg:f:imperf					1				[["słuchać"], 4130, "praet:sg:f:imperf"]			słuchała	słuchać	korba	records	orth
+słuchała	słuchać	praet:sg:f:imperf					1				[["słuchać"], 4130, "praet:sg:f:imperf"]			słuchała	słuchać	korba	records	orth
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	records	orth
+wylękniony	wylękniony	adj:sg:nom:m:pos					1				[["wylękniony"], 4194, "adj:sg:nom:m:pos"]			wylękniony	wylękniony	korba	records	orth
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	records	orth
+statutowi	statut	subst:sg:dat:m					1				[["statut"], 4194, "subst:sg:dat:m"]			statutowi	statut	korba	records	orth
+Ponsala	Ponsala	subst:sg:nom:f					1				[["Ponsala"], 4194, "subst:sg:nom:f"]			ponsala	ponsala	korba	records	orth
+wyzwalam	wyzwalać	fin:sg:pri:imperf					1				[["wyzwalać"], 4130, "fin:sg:pri:imperf"]			wyzwalam	wyzwalać	korba	records	orth
+rzucająca	rzucać	pact:sg:nom:f:imperf:aff:pos					1				[["rzucać"], 4114, "pact:sg:nom:f:imperf:aff:pos"]			rzucająca	rzucać	korba	records	orth
+1709	1709	dig					1				[["1709"], 4130, "dig"]					korba	records	orth
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	records	orth
+podlegają	podlegać	fin:pl:ter:imperf					1				[["podlegać"], 4130, "fin:pl:ter:imperf"]			podlegają	podlegać	korba	records	orth
+ponowić	ponowić	inf:perf					1				[["ponowić"], 4130, "inf:perf"]			ponowić	ponowić	korba	records	orth
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 4194, "subst:sg:inst:f"]			ustawą	ustawa	korba	records	orth
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 4194, "subst:sg:inst:f"]			ustawą	ustawa	korba	records	orth
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	records	orth
+lwowskim	lwowski	adj:pl:dat:m:pos					1				[["lwowski"], 4194, "adj:pl:dat:m:pos"]			lwowskim	lwowski	korba	records	orth
+następującemi	następować	pact:pl:inst:m:imperf:aff:pos					1				[["następować"], 4114, "pact:pl:inst:m:imperf:aff:pos"]			następującemi	następować	korba	records	orth
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	records	orth
+powątpiewać	powątpiewać	inf:imperf					1				[["powątpiewać"], 4130, "inf:imperf"]			powątpiewać	powątpiewać	korba	records	orth
+wyrażę	wyrazić	fin:sg:pri:perf					1				[["wyrazić"], 4130, "fin:sg:pri:perf"]			wyrażę	wyrazić	korba	records	orth
+Ceklarz	Ceklarz	subst:sg:nom:m					1				[["Ceklarz"], 4194, "subst:sg:nom:m"]			ceklarz	ceklarz	korba	records	orth
+Ceklarz	Ceklarz	subst:sg:nom:m					1				[["Ceklarz"], 4194, "subst:sg:nom:m"]			ceklarz	ceklarz	korba	records	orth
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	records	orth
+zgadzało	zgadzać	praet:sg:n:imperf					1				[["zgadzać"], 4130, "praet:sg:n:imperf"]			zgadzało	zgadzać	korba	records	orth
+zasłał	zasłać	praet:sg:m:perf					1				[["zasłać"], 4130, "praet:sg:m:perf"]			zasłał	zasłać	korba	records	orth
+Aretynów	Aretyn	subst:pl:gen:m					1				[["Aretyn"], 4194, "subst:pl:gen:m"]			aretynów	aretyn	korba	records	orth
+proklamować	proklamować	inf:biasp					1				[["proklamować"], 4130, "inf:biasp"]			proklamować	proklamować	korba	records	orth
+sieroctwa	sieroctwo	subst:sg:gen:n					1				[["sieroctwo"], 4194, "subst:sg:gen:n"]			sieroctwa	sieroctwo	korba	records	orth
+pomocno	pomocno	adv:pos					1				[["pomocno"], 4194, "adv:pos"]			pomocno	pomocno	korba	records	orth
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	records	orth
+Niepamiętnego	niepamiętny	adj:sg:acc:manim2:pos					1				[["niepamiętny"], 4194, "adj:sg:acc:manim2:pos"]			niepamiętnego	niepamiętny	korba	records	orth
+lwowskim	lwowski	adj:pl:dat:m:pos					1				[["lwowski"], 4194, "adj:pl:dat:m:pos"]			lwowskim	lwowski	korba	records	orth
+utopiona	utopić	ppas:sg:nom:f:perf:aff:pos					1				[["utopić"], 4114, "ppas:sg:nom:f:perf:aff:pos"]			utopiona	utopić	korba	records	orth
+dragańscy	dragański	adj:pl:nom:manim1:pos					1				[["dragański"], 4194, "adj:pl:nom:manim1:pos"]			dragańscy	dragański	korba	records	orth
+zawojów	zawój	subst:pl:gen:m					1				[["zawój"], 4194, "subst:pl:gen:m"]			zawojów	zawój	korba	records	orth
+obcymi	obcy	adj:pl:inst:m:pos					1				[["obcy"], 4194, "adj:pl:inst:m:pos"]			obcymi	obcy	korba	records	orth
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	records	orth
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	records	orth
+podlegają	podlegać	fin:pl:ter:imperf					1				[["podlegać"], 4130, "fin:pl:ter:imperf"]			podlegają	podlegać	korba	records	orth
+ludzka	ludzki	adj:sg:voc:f:pos					1				[["ludzki"], 4194, "adj:sg:voc:f:pos"]			ludzka	ludzki	korba	records	orth
+Zawojów	zawój	subst:pl:gen:m					1				[["zawój"], 4194, "subst:pl:gen:m"]			zawojów	zawój	korba	records	orth
+słuchała	słuchać	praet:sg:f:imperf					1				[["słuchać"], 4130, "praet:sg:f:imperf"]			słuchała	słuchać	korba	records	orth
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	records	orth
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	records	orth
+obcymi	obcy	subst:pl:inst:m					1				[["obcy"], 4194, "subst:pl:inst:m"]			obcymi	obcy	korba	records	orth
+ujmują	ujmować	fin:pl:ter:imperf					1				[["ujmować"], 4130, "fin:pl:ter:imperf"]			ujmują	ujmować	korba	records	orth
+podlegają	podlegać	fin:pl:ter:imperf					1				[["podlegać"], 4130, "fin:pl:ter:imperf"]			podlegają	podlegać	korba	records	orth
+zgadzało	zgadzać	praet:sg:n:imperf					1				[["zgadzać"], 4130, "praet:sg:n:imperf"]			zgadzało	zgadzać	korba	records	orth
+wyprowadzone	wyprowadzić	ppas:sg:nom:n:perf:aff:pos					1				[["wyprowadzić"], 4114, "ppas:sg:nom:n:perf:aff:pos"]			wyprowadzone	wyprowadzić	korba	records	orth
+podlegają	podlegać	fin:pl:ter:imperf					1				[["podlegać"], 4130, "fin:pl:ter:imperf"]			podlegają	podlegać	korba	records	orth
+utwierdzeniu	utwierdzić	ger:sg:loc:n:perf:aff					1				[["utwierdzić"], 4114, "ger:sg:loc:n:perf:aff"]			utwierdzeniu	utwierdzić	korba	records	orth
+Szulcendorffem	Szulcendorff	subst:sg:inst:m					1				[["Szulcendorff"], 4194, "subst:sg:inst:m"]			szulcendorffem	szulcendorff	korba	records	orth
+słuchała	słuchać	praet:sg:f:imperf					1				[["słuchać"], 4130, "praet:sg:f:imperf"]			słuchała	słuchać	korba	records	orth
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 4194, "subst:sg:inst:f"]			ustawą	ustawa	korba	records	orth
+wyprowadzone	wyprowadzić	ppas:pl:nom:m:perf:aff:pos					1				[["wyprowadzić"], 4114, "ppas:pl:nom:m:perf:aff:pos"]			wyprowadzone	wyprowadzić	korba	records	orth
+Obożnego	obożny	adj:sg:gen:m:pos					1				[["obożny"], 4194, "adj:sg:gen:m:pos"]			obożnego	obożny	korba	records	orth
+podlegają	podlegać	fin:pl:ter:imperf					1				[["podlegać"], 4130, "fin:pl:ter:imperf"]			podlegają	podlegać	korba	records	orth
+podlegają	podlegać	fin:pl:ter:imperf					1				[["podlegać"], 4130, "fin:pl:ter:imperf"]			podlegają	podlegać	korba	records	orth
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	records	orth
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	records	orth
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	records	orth
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 4194, "subst:sg:inst:f"]			ustawą	ustawa	korba	records	orth
+obrzydłości	obrzydłość	subst:sg:gen:f					1				[["obrzydłość"], 4194, "subst:sg:gen:f"]			obrzydłości	obrzydłość	korba	records	orth
+zgadzało	zgadzać	praet:sg:n:imperf					1				[["zgadzać"], 4130, "praet:sg:n:imperf"]			zgadzało	zgadzać	korba	records	orth
+Ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	records	orth
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 4194, "subst:sg:inst:f"]			ustawą	ustawa	korba	records	orth
+ponowić	ponowić	inf:perf					1				[["ponowić"], 4130, "inf:perf"]			ponowić	ponowić	korba	records	orth
+wyglądali	wyglądać	praet:pl:manim1:imperf					1				[["wyglądać"], 4130, "praet:pl:manim1:imperf"]			wyglądali	wyglądać	korba	records	orth
+Lwowskim	lwowski	adj:sg:loc:m:pos					1				[["lwowski"], 4194, "adj:sg:loc:m:pos"]			lwowskim	lwowski	korba	records	orth
+Lwowskim	lwowski	adj:sg:loc:m:pos					1				[["lwowski"], 4194, "adj:sg:loc:m:pos"]			lwowskim	lwowski	korba	records	orth
+ludzka	ludzki	adj:sg:voc:f:pos					1				[["ludzki"], 4194, "adj:sg:voc:f:pos"]			ludzka	ludzki	korba	records	orth
+wyprowadzone	wyprowadzić	ppas:sg:nom:n:perf:aff:pos					1				[["wyprowadzić"], 4114, "ppas:sg:nom:n:perf:aff:pos"]			wyprowadzone	wyprowadzić	korba	records	orth
+Wiernicki	Wiernicki	subst:sg:nom:m					1				[["Wiernicki"], 4194, "subst:sg:nom:m"]			wiernicki	wiernicki	korba	records	orth
+ceklarz	ceklarz	subst:sg:nom:m					1				[["ceklarz"], 4194, "subst:sg:nom:m"]			ceklarz	ceklarz	korba	records	orth
+zgadzało	zgadzać	praet:sg:n:imperf					1				[["zgadzać"], 4130, "praet:sg:n:imperf"]			zgadzało	zgadzać	korba	records	orth
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	records	orth
+400000	400000	dig					1				[["400000"], 4130, "dig"]					korba	records	orth
+ponowić	ponowić	inf:perf					1				[["ponowić"], 4130, "inf:perf"]			ponowić	ponowić	korba	records	orth
+podlegają	podlegać	fin:pl:ter:imperf					1				[["podlegać"], 4130, "fin:pl:ter:imperf"]			podlegają	podlegać	korba	records	orth
+kaducy	kaduk	subst:pl:nom:manim1					1				[["kaduk"], 4194, "subst:pl:nom:manim1"]			kaducy	kaduk	korba	records	orth
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	records	orth
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	records	orth
+usiłowanego	usiłować	ppas:sg:gen:m:biasp:aff:pos					1				[["usiłować"], 4114, "ppas:sg:gen:m:biasp:aff:pos"]			usiłowanego	usiłować	korba	records	orth
+zamianą	zamiana	subst:sg:inst:f					1				[["zamiana"], 4194, "subst:sg:inst:f"]			zamianą	zamiana	korba	records	orth
+Bachowi	Bachus	subst:sg:dat:m					1				[["Bachus"], 4194, "subst:sg:dat:m"]			bachowi	bachus	korba	records	orth
+ludzka	ludzki	adj:sg:nom:f:pos					1				[["ludzki"], 4194, "adj:sg:nom:f:pos"]			ludzka	ludzki	korba	records	orth
+ujmują	ujmować	fin:pl:ter:imperf					1				[["ujmować"], 4130, "fin:pl:ter:imperf"]			ujmują	ujmować	korba	records	orth
+sieroctwa	sieroctwo	subst:pl:acc:n					1				[["sieroctwo"], 4194, "subst:pl:acc:n"]			sieroctwa	sieroctwo	korba	records	orth
+podlegają	podlegać	fin:pl:ter:imperf					1				[["podlegać"], 4130, "fin:pl:ter:imperf"]			podlegają	podlegać	korba	records	orth
+ponowić	ponowić	inf:perf					1				[["ponowić"], 4130, "inf:perf"]			ponowić	ponowić	korba	records	orth
+obłapił	obłapić	praet:sg:m:perf					1				[["obłapić"], 4130, "praet:sg:m:perf"]			obłapił	obłapić	korba	records	orth
+ustawą	ustawa	subst:sg:inst:f					1				[["ustawa"], 4194, "subst:sg:inst:f"]			ustawą	ustawa	korba	records	orth
+Lionie	Lion	subst:sg:loc:m					1				[["Lion"], 4194, "subst:sg:loc:m"]			lionie	lion	korba	records	orth
+twardniejąc	twardnieć	pcon:imperf					1				[["twardnieć"], 4130, "pcon:imperf"]			twardniejąc	twardnieć	korba	records	orth

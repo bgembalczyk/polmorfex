@@ -1,204 +1,204 @@
-form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	homonym	form_key	lemma_key	sources	source_file	source_table	source_row	source_field
-angela	Angela	N			angel+a		0				[["Angela"], 2, ""]			angela	angela	unisegments_metamorphosis	pol-Metamorphosis.useg	records	1	form
-christian	Christian	N			christian		0				[["Christian"], 2, ""]			christian	christian	unisegments_metamorphosis	pol-Metamorphosis.useg	records	2	form
-gerwazyna	Gerwazyna	N			gerwazyn+a		0				[["Gerwazyna"], 2, ""]			gerwazyna	gerwazyna	unisegments_metamorphosis	pol-Metamorphosis.useg	records	3	form
-hermiony	Hermiona	N			hermion+y		0				[["Hermiona"], 2, ""]			hermiony	hermiona	unisegments_metamorphosis	pol-Metamorphosis.useg	records	4	form
-hermionę	Hermiona	N			hermion+ę		0				[["Hermiona"], 2, ""]			hermionę	hermiona	unisegments_metamorphosis	pol-Metamorphosis.useg	records	5	form
-hynek	Hynek	N			hynek		0				[["Hynek"], 2, ""]			hynek	hynek	unisegments_metamorphosis	pol-Metamorphosis.useg	records	6	form
-oliveira	Oliveira	N			oliveir+a		0				[["Oliveira"], 2, ""]			oliveira	oliveira	unisegments_metamorphosis	pol-Metamorphosis.useg	records	7	form
-salander	Salander	N			salander		0				[["Salander"], 2, ""]			salander	salander	unisegments_metamorphosis	pol-Metamorphosis.useg	records	8	form
-swann	Swann	N			swann		0				[["Swann"], 2, ""]			swann	swann	unisegments_metamorphosis	pol-Metamorphosis.useg	records	9	form
-sylas	Sylas	N			sylas		0				[["Sylas"], 2, ""]			sylas	sylas	unisegments_metamorphosis	pol-Metamorphosis.useg	records	10	form
-aby	aby				a+by		0				[["aby"], 2, ""]			aby	aby	unisegments_metamorphosis	pol-Metamorphosis.useg	records	11	form
-ależ	ależ				ale+ż		0				[["ależ"], 2, ""]			ależ	ależ	unisegments_metamorphosis	pol-Metamorphosis.useg	records	12	form
-babcia	babcia	N			babci+a		0				[["babcia"], 2, ""]			babcia	babcia	unisegments_metamorphosis	pol-Metamorphosis.useg	records	13	form
-beztrosko	beztrosko	R			bez+trosk+o		0				[["beztrosko"], 2, ""]			beztrosko	beztrosko	unisegments_metamorphosis	pol-Metamorphosis.useg	records	14	form
-bowiem	bowiem				bo+wie+m		0				[["bowiem"], 2, ""]			bowiem	bowiem	unisegments_metamorphosis	pol-Metamorphosis.useg	records	15	form
-brakuje	brakować	V			brak+uje		0				[["brakować"], 2, ""]			brakuje	brakować	unisegments_metamorphosis	pol-Metamorphosis.useg	records	16	form
-broń	broń	N			broń		0				[["broń"], 2, ""]			broń	broń	unisegments_metamorphosis	pol-Metamorphosis.useg	records	17	form
-byle	byle	V			byle		0				[["byle"], 2, ""]			byle	byle	unisegments_metamorphosis	pol-Metamorphosis.useg	records	18	form
-były	być	V			by+ł+y		0				[["być"], 2, ""]			były	być	unisegments_metamorphosis	pol-Metamorphosis.useg	records	19	form
-jesteś	być	V			jest+e+ś		0				[["być"], 2, ""]			jesteś	być	unisegments_metamorphosis	pol-Metamorphosis.useg	records	20	form
-jesteśmy	być	V			jest+e+śmy		0				[["być"], 2, ""]			jesteśmy	być	unisegments_metamorphosis	pol-Metamorphosis.useg	records	21	form
-chce	chcieć	V			chc+e		0				[["chcieć"], 2, ""]			chce	chcieć	unisegments_metamorphosis	pol-Metamorphosis.useg	records	22	form
-chciałabym	chcieć	V			chci+a+ł+a+by+m		0				[["chcieć", "by", "być"], 2, ""]			chciałabym	chcieć	unisegments_metamorphosis	pol-Metamorphosis.useg	records	23	form
-chciałabym	by	V			chci+a+ł+a+by+m		0							chciałabym	by	unisegments_metamorphosis	pol-Metamorphosis.useg	records	23	form
-chciałabym	być	V			chci+a+ł+a+by+m		0							chciałabym	być	unisegments_metamorphosis	pol-Metamorphosis.useg	records	23	form
-chodzi	chodzić	V			chodz+i		0				[["chodzić"], 2, ""]			chodzi	chodzić	unisegments_metamorphosis	pol-Metamorphosis.useg	records	24	form
-chyba	chyba				chyb+a		0				[["chyba"], 2, ""]			chyba	chyba	unisegments_metamorphosis	pol-Metamorphosis.useg	records	25	form
-cierpienie	cierpienie	N			cierpi+e+ni+e		0				[["cierpienie"], 2, ""]			cierpienie	cierpienie	unisegments_metamorphosis	pol-Metamorphosis.useg	records	26	form
-ciszę	cisza	N			cisz+ę		0				[["cisza"], 2, ""]			ciszę	cisza	unisegments_metamorphosis	pol-Metamorphosis.useg	records	27	form
-ciągle	ciągle	R			ciąg+l+e		0				[["ciągle"], 2, ""]			ciągle	ciągle	unisegments_metamorphosis	pol-Metamorphosis.useg	records	28	form
-cmentarzu	cmentarz	N			cmentarz+u		0				[["cmentarz"], 2, ""]			cmentarzu	cmentarz	unisegments_metamorphosis	pol-Metamorphosis.useg	records	29	form
-coś	coś				c+o+ś		0				[["coś"], 2, ""]			coś	coś	unisegments_metamorphosis	pol-Metamorphosis.useg	records	30	form
-czeka	czekać	V			czek+a		0				[["czekać"], 2, ""]			czeka	czekać	unisegments_metamorphosis	pol-Metamorphosis.useg	records	31	form
-ludzie	człowiek	N			ludz+ie		0				[["człowiek"], 2, ""]			ludzie	człowiek	unisegments_metamorphosis	pol-Metamorphosis.useg	records	32	form
-dalej	daleko	R			dal+ej		0				[["daleko"], 2, ""]			dalej	daleko	unisegments_metamorphosis	pol-Metamorphosis.useg	records	33	form
-daszkiem	daszek	N			dasz+ki+em		0				[["daszek"], 2, ""]			daszkiem	daszek	unisegments_metamorphosis	pol-Metamorphosis.useg	records	34	form
-datę	data	N			dat+ę		0				[["data"], 2, ""]			datę	data	unisegments_metamorphosis	pol-Metamorphosis.useg	records	35	form
-dawać	dawać	V			d+a+w+a+ć		0				[["dawać"], 2, ""]			dawać	dawać	unisegments_metamorphosis	pol-Metamorphosis.useg	records	36	form
-dobrego	dobry	J			dobr+ego		0				[["dobry"], 2, ""]			dobrego	dobry	unisegments_metamorphosis	pol-Metamorphosis.useg	records	37	form
-dojść	dojść	V			do+jś+ć		0				[["dojść"], 2, ""]			dojść	dojść	unisegments_metamorphosis	pol-Metamorphosis.useg	records	38	form
-doszła	dojść	V			do+sz+ł+a		0				[["dojść"], 2, ""]			doszła	dojść	unisegments_metamorphosis	pol-Metamorphosis.useg	records	39	form
-drugiej	drugi	J			drugi+ej		0				[["drugi"], 2, ""]			drugiej	drugi	unisegments_metamorphosis	pol-Metamorphosis.useg	records	40	form
-dużo	dużo	R			duż+o		0				[["dużo"], 2, ""]			dużo	dużo	unisegments_metamorphosis	pol-Metamorphosis.useg	records	41	form
-dwudziesty	dwudziesty	J			dw+u+dzies+t+y		0				[["dwudziesty"], 2, ""]			dwudziesty	dwudziesty	unisegments_metamorphosis	pol-Metamorphosis.useg	records	42	form
-epoki	epoka	N			epok+i		0				[["epoka"], 2, ""]			epoki	epoka	unisegments_metamorphosis	pol-Metamorphosis.useg	records	43	form
-formy	forma	N			form+y		0				[["forma"], 2, ""]			formy	forma	unisegments_metamorphosis	pol-Metamorphosis.useg	records	44	form
-gdzie	gdzie	R			g+dz+ie		0				[["gdzie"], 2, ""]			gdzie	gdzie	unisegments_metamorphosis	pol-Metamorphosis.useg	records	45	form
-grubsza	gruby	J			grub+sz+a		0				[["gruby"], 2, ""]			grubsza	gruby	unisegments_metamorphosis	pol-Metamorphosis.useg	records	46	form
-głos	głos	N			głos		0				[["głos"], 2, ""]			głos	głos	unisegments_metamorphosis	pol-Metamorphosis.useg	records	47	form
-głowy	głowa	N			głow+y		0				[["głowa"], 2, ""]			głowy	głowa	unisegments_metamorphosis	pol-Metamorphosis.useg	records	48	form
-historię	historia	N			histori+ę		0				[["historia"], 2, ""]			historię	historia	unisegments_metamorphosis	pol-Metamorphosis.useg	records	49	form
-inni	inny	J			in+n+i		0				[["inny"], 2, ""]			inni	inny	unisegments_metamorphosis	pol-Metamorphosis.useg	records	50	form
-innych	inny	J			in+n+ych		0				[["inny"], 2, ""]			innych	inny	unisegments_metamorphosis	pol-Metamorphosis.useg	records	51	form
-istnieją	istnieć	V			ist+ni+e+ją		0				[["istnieć"], 2, ""]			istnieją	istnieć	unisegments_metamorphosis	pol-Metamorphosis.useg	records	52	form
-szło	iść	V			sz+ł+o		0				[["iść"], 2, ""]			szło	iść	unisegments_metamorphosis	pol-Metamorphosis.useg	records	53	form
-jakimś	jakiś				j+ak+im+ś		0				[["jakiś"], 2, ""]			jakimś	jakiś	unisegments_metamorphosis	pol-Metamorphosis.useg	records	54	form
-jako	jako				j+ak+o		0				[["jako"], 2, ""]			jako	jako	unisegments_metamorphosis	pol-Metamorphosis.useg	records	55	form
-jazdy	jazda	N			jazd+y		0				[["jazda"], 2, ""]			jazdy	jazda	unisegments_metamorphosis	pol-Metamorphosis.useg	records	56	form
-jednej	jeden	J			jedn+ej		0				[["jeden"], 2, ""]			jednej	jeden	unisegments_metamorphosis	pol-Metamorphosis.useg	records	57	form
-jednym	jeden	J			jedn+ym		0				[["jeden"], 2, ""]			jednym	jeden	unisegments_metamorphosis	pol-Metamorphosis.useg	records	58	form
-jednak	jednak				jedn+ak		0				[["jednak"], 2, ""]			jednak	jednak	unisegments_metamorphosis	pol-Metamorphosis.useg	records	59	form
-karmić	karmić	V			karm+i+ć		0				[["karmić"], 2, ""]			karmić	karmić	unisegments_metamorphosis	pol-Metamorphosis.useg	records	60	form
-kieszeni	kieszeń	N			kieszen+i		0				[["kieszeń"], 2, ""]			kieszeni	kieszeń	unisegments_metamorphosis	pol-Metamorphosis.useg	records	61	form
-kilka	kilka				kilk+a		0				[["kilka"], 2, ""]			kilka	kilka	unisegments_metamorphosis	pol-Metamorphosis.useg	records	62	form
-kilku	kilka				k+ilk+u		0				[["kilka"], 2, ""]			kilku	kilka	unisegments_metamorphosis	pol-Metamorphosis.useg	records	63	form
-kobieta	kobieta	N			kobiet+a		0				[["kobieta"], 2, ""]			kobieta	kobieta	unisegments_metamorphosis	pol-Metamorphosis.useg	records	64	form
-kolejna	kolejny	J			kolej+n+a		0				[["kolejny"], 2, ""]			kolejna	kolejny	unisegments_metamorphosis	pol-Metamorphosis.useg	records	65	form
-końcu	koniec	N			końc+u		0				[["koniec"], 2, ""]			końcu	koniec	unisegments_metamorphosis	pol-Metamorphosis.useg	records	66	form
-krótko	krótko	R			krót+k+o		0				[["krótko"], 2, ""]			krótko	krótko	unisegments_metamorphosis	pol-Metamorphosis.useg	records	67	form
-które	który				k+tór+e		0				[["który"], 2, ""]			które	który	unisegments_metamorphosis	pol-Metamorphosis.useg	records	68	form
-którego	który				k+tór+ego		0				[["który"], 2, ""]			którego	który	unisegments_metamorphosis	pol-Metamorphosis.useg	records	69	form
-który	który				k+tór+y		0				[["który"], 2, ""]			który	który	unisegments_metamorphosis	pol-Metamorphosis.useg	records	70	form
-którą	który				k+tór+ą		0				[["który"], 2, ""]			którą	który	unisegments_metamorphosis	pol-Metamorphosis.useg	records	71	form
-lekką	lekki	J			lek+k+ą		0				[["lekki"], 2, ""]			lekką	lekki	unisegments_metamorphosis	pol-Metamorphosis.useg	records	72	form
-miejsce	miejsce	N			miejsc+e		0				[["miejsce"], 2, ""]			miejsce	miejsce	unisegments_metamorphosis	pol-Metamorphosis.useg	records	73	form
-masz	mieć	V			m+a+sz		0				[["mieć"], 2, ""]			masz	mieć	unisegments_metamorphosis	pol-Metamorphosis.useg	records	74	form
-miałam	mieć	V			mia+ł+a+m		0				[["mieć", "być"], 2, ""]			miałam	mieć	unisegments_metamorphosis	pol-Metamorphosis.useg	records	75	form
-miałam	być	V			mia+ł+a+m		0							miałam	być	unisegments_metamorphosis	pol-Metamorphosis.useg	records	75	form
-między	między				międz+y		0				[["między"], 2, ""]			między	między	unisegments_metamorphosis	pol-Metamorphosis.useg	records	76	form
-mocno	mocno	R			moc+n+o		0				[["mocno"], 2, ""]			mocno	mocno	unisegments_metamorphosis	pol-Metamorphosis.useg	records	77	form
-musimy	musieć	V			mus+i+my		0				[["musieć"], 2, ""]			musimy	musieć	unisegments_metamorphosis	pol-Metamorphosis.useg	records	78	form
-my	my				my		0				[["my"], 2, ""]			my	my	unisegments_metamorphosis	pol-Metamorphosis.useg	records	79	form
-nam	my				n+am		0				[["my"], 2, ""]			nam	my	unisegments_metamorphosis	pol-Metamorphosis.useg	records	80	form
-nami	my				n+ami		0				[["my"], 2, ""]			nami	my	unisegments_metamorphosis	pol-Metamorphosis.useg	records	81	form
-myślał	myśleć	V			myśl+a+ł		0				[["myśleć"], 2, ""]			myślał	myśleć	unisegments_metamorphosis	pol-Metamorphosis.useg	records	82	form
-najwyraźniej	najwyraźniej				naj+wy+raź+n+iej		0				[["najwyraźniej"], 2, ""]			najwyraźniej	najwyraźniej	unisegments_metamorphosis	pol-Metamorphosis.useg	records	83	form
-naprawdę	naprawdę				na+praw+d+ę		0				[["naprawdę"], 2, ""]			naprawdę	naprawdę	unisegments_metamorphosis	pol-Metamorphosis.useg	records	84	form
-nic	nic				ni+c		0				[["nic"], 2, ""]			nic	nic	unisegments_metamorphosis	pol-Metamorphosis.useg	records	85	form
-nie	nie				nie		0				[["nie"], 2, ""]			nie	nie	unisegments_metamorphosis	pol-Metamorphosis.useg	records	86	form
-niechętnie	niechętnie	R			nie+chęt+n+ie		0				[["niechętnie"], 2, ""]			niechętnie	niechętnie	unisegments_metamorphosis	pol-Metamorphosis.useg	records	87	form
-niemiecki	niemiecki	J			niemiec+k+i		0				[["niemiecki"], 2, ""]			niemiecki	niemiecki	unisegments_metamorphosis	pol-Metamorphosis.useg	records	88	form
-niewielkiego	niewielki	J			nie+wiel+ki+ego		0				[["niewielki"], 2, ""]			niewielkiego	niewielki	unisegments_metamorphosis	pol-Metamorphosis.useg	records	89	form
-nim	nim				n+im		0				[["nim"], 2, ""]			nim	nim	unisegments_metamorphosis	pol-Metamorphosis.useg	records	90	form
-nocy	noc	N			noc+y		0				[["noc"], 2, ""]			nocy	noc	unisegments_metamorphosis	pol-Metamorphosis.useg	records	91	form
-nowej	nowy	J			now+ej		0				[["nowy"], 2, ""]			nowej	nowy	unisegments_metamorphosis	pol-Metamorphosis.useg	records	92	form
-nowy	nowy	J			now+y		0				[["nowy"], 2, ""]			nowy	nowy	unisegments_metamorphosis	pol-Metamorphosis.useg	records	93	form
-obaj	oba				ob+aj		0				[["oba"], 2, ""]			obaj	oba	unisegments_metamorphosis	pol-Metamorphosis.useg	records	94	form
-obu	oba				ob+u		0				[["oba"], 2, ""]			obu	oba	unisegments_metamorphosis	pol-Metamorphosis.useg	records	95	form
-obecnością	obecność	N			obec+n+ości+ą		0				[["obecność"], 2, ""]			obecnością	obecność	unisegments_metamorphosis	pol-Metamorphosis.useg	records	96	form
-oczywiście	oczywiście	R			ocz+y+w+iśc+ie		0				[["oczywiście"], 2, ""]			oczywiście	oczywiście	unisegments_metamorphosis	pol-Metamorphosis.useg	records	97	form
-oczyścić	oczyścić	V			o+czyśc+i+ć		0				[["oczyścić"], 2, ""]			oczyścić	oczyścić	unisegments_metamorphosis	pol-Metamorphosis.useg	records	98	form
-oddech	oddech	N			od+dech		0				[["oddech"], 2, ""]			oddech	oddech	unisegments_metamorphosis	pol-Metamorphosis.useg	records	99	form
-ogromny	ogromny	J			o+grom+n+y		0				[["ogromny"], 2, ""]			ogromny	ogromny	unisegments_metamorphosis	pol-Metamorphosis.useg	records	100	form
-ogromną	ogromny	J			o+grom+n+ą		0				[["ogromny"], 2, ""]			ogromną	ogromny	unisegments_metamorphosis	pol-Metamorphosis.useg	records	101	form
-je	on				je		0				[["on"], 2, ""]			je	on	unisegments_metamorphosis	pol-Metamorphosis.useg	records	102	form
-nich	on				n+ich		0				[["on"], 2, ""]			nich	on	unisegments_metamorphosis	pol-Metamorphosis.useg	records	103	form
-niej	on				ni+ej		0				[["on"], 2, ""]			niej	on	unisegments_metamorphosis	pol-Metamorphosis.useg	records	104	form
-nim	on				n+im		0				[["on"], 2, ""]			nim	on	unisegments_metamorphosis	pol-Metamorphosis.useg	records	105	form
-nim	on				n+im		0				[["on"], 2, ""]			nim	on	unisegments_metamorphosis	pol-Metamorphosis.useg	records	106	form
-nią	on				n+ią		0				[["on"], 2, ""]			nią	on	unisegments_metamorphosis	pol-Metamorphosis.useg	records	107	form
-otarła	otrzeć	V			o+tar+ł+a		0				[["otrzeć"], 2, ""]			otarła	otrzeć	unisegments_metamorphosis	pol-Metamorphosis.useg	records	108	form
-panu	pan	N			pan+u		0				[["pan"], 2, ""]			panu	pan	unisegments_metamorphosis	pol-Metamorphosis.useg	records	109	form
-par	para	N			par		0				[["para"], 2, ""]			par	para	unisegments_metamorphosis	pol-Metamorphosis.useg	records	110	form
-parę	parę				par+ę		0				[["parę"], 2, ""]			parę	parę	unisegments_metamorphosis	pol-Metamorphosis.useg	records	111	form
-patrzyli	patrzyć	V			patrz+y+l+i		0				[["patrzyć"], 2, ""]			patrzyli	patrzyć	unisegments_metamorphosis	pol-Metamorphosis.useg	records	112	form
-paznokcie	paznokieć	N			paz+nokc+ie		0				[["paznokieć"], 2, ""]			paznokcie	paznokieć	unisegments_metamorphosis	pol-Metamorphosis.useg	records	113	form
-padło	paść	V			pad+ł+o		0				[["paść"], 2, ""]			padło	paść	unisegments_metamorphosis	pol-Metamorphosis.useg	records	114	form
-pewnością	pewność	N			pewn+ości+ą		0				[["pewność"], 2, ""]			pewnością	pewność	unisegments_metamorphosis	pol-Metamorphosis.useg	records	115	form
-pełnym	pełny	J			pełn+y+m		0				[["pełny"], 2, ""]			pełnym	pełny	unisegments_metamorphosis	pol-Metamorphosis.useg	records	116	form
-pełną	pełny	J			pełn+ą		0				[["pełny"], 2, ""]			pełną	pełny	unisegments_metamorphosis	pol-Metamorphosis.useg	records	117	form
-pierwsze	pierwszy	J			pierw+sz+e		0				[["pierwszy"], 2, ""]			pierwsze	pierwszy	unisegments_metamorphosis	pol-Metamorphosis.useg	records	118	form
-pięknie	pięknie	R			piękn+ie		0				[["pięknie"], 2, ""]			pięknie	pięknie	unisegments_metamorphosis	pol-Metamorphosis.useg	records	119	form
-początku	początek	N			po+cząt+k+u		0				[["początek"], 2, ""]			początku	początek	unisegments_metamorphosis	pol-Metamorphosis.useg	records	120	form
-podobno	podobno				po+dob+n+o		0				[["podobno"], 2, ""]			podobno	podobno	unisegments_metamorphosis	pol-Metamorphosis.useg	records	121	form
-podobny	podobny	J			po+dob+n+y		0				[["podobny"], 2, ""]			podobny	podobny	unisegments_metamorphosis	pol-Metamorphosis.useg	records	122	form
-powiedzieć	powiedzieć	V			po+wiedz+ie+ć		0				[["powiedzieć"], 2, ""]			powiedzieć	powiedzieć	unisegments_metamorphosis	pol-Metamorphosis.useg	records	123	form
-powiem	powiedzieć	V			po+wi+e+m		0				[["powiedzieć"], 2, ""]			powiem	powiedzieć	unisegments_metamorphosis	pol-Metamorphosis.useg	records	124	form
-prezes	prezes	N			prezes		0				[["prezes"], 2, ""]			prezes	prezes	unisegments_metamorphosis	pol-Metamorphosis.useg	records	125	form
-przekonała	przekonać	V			prze+kon+a+ł+a		0				[["przekonać"], 2, ""]			przekonała	przekonać	unisegments_metamorphosis	pol-Metamorphosis.useg	records	126	form
-przewagę	przewaga	N			prze+wag+ę		0				[["przewaga"], 2, ""]			przewagę	przewaga	unisegments_metamorphosis	pol-Metamorphosis.useg	records	127	form
-przeżyć	przeżyć	V			prze+ży+ć		0				[["przeżyć"], 2, ""]			przeżyć	przeżyć	unisegments_metamorphosis	pol-Metamorphosis.useg	records	128	form
-przyniosła	przynieść	V			przy+nios+ł+a		0				[["przynieść"], 2, ""]			przyniosła	przynieść	unisegments_metamorphosis	pol-Metamorphosis.useg	records	129	form
-przynosił	przynosić	V			przy+nos+i+ł		0				[["przynosić"], 2, ""]			przynosił	przynosić	unisegments_metamorphosis	pol-Metamorphosis.useg	records	130	form
-przyszłości	przyszłość	N			przy+sz+ł+ośc+i		0				[["przyszłość"], 2, ""]			przyszłości	przyszłość	unisegments_metamorphosis	pol-Metamorphosis.useg	records	131	form
-pytał	pytać	V			pyt+a+ł		0				[["pytać"], 2, ""]			pytał	pytać	unisegments_metamorphosis	pol-Metamorphosis.useg	records	132	form
-pół	pół				pół		0				[["pół"], 2, ""]			pół	pół	unisegments_metamorphosis	pol-Metamorphosis.useg	records	133	form
-później	późno	R			późn+iej		0				[["późno"], 2, ""]			później	późno	unisegments_metamorphosis	pol-Metamorphosis.useg	records	134	form
-rodzinna	rodzinny	J			rodz+in+n+a		0				[["rodzinny"], 2, ""]			rodzinna	rodzinny	unisegments_metamorphosis	pol-Metamorphosis.useg	records	135	form
-lat	rok	N			lat		0				[["rok"], 2, ""]			lat	rok	unisegments_metamorphosis	pol-Metamorphosis.useg	records	136	form
-rynku	rynek	N			rynk+u		0				[["rynek"], 2, ""]			rynku	rynek	unisegments_metamorphosis	pol-Metamorphosis.useg	records	137	form
-rzeczy	rzecz	N			rzecz+y		0				[["rzecz"], 2, ""]			rzeczy	rzecz	unisegments_metamorphosis	pol-Metamorphosis.useg	records	138	form
-rzeki	rzeka	N			rzek+i		0				[["rzeka"], 2, ""]			rzeki	rzeka	unisegments_metamorphosis	pol-Metamorphosis.useg	records	139	form
-sensem	sens	N			sens+em		0				[["sens"], 2, ""]			sensem	sens	unisegments_metamorphosis	pol-Metamorphosis.useg	records	140	form
-sir	sir	N			sir		0				[["sir"], 2, ""]			sir	sir	unisegments_metamorphosis	pol-Metamorphosis.useg	records	141	form
-skłonność	skłonność	N			s+kłon+n+ość		0				[["skłonność"], 2, ""]			skłonność	skłonność	unisegments_metamorphosis	pol-Metamorphosis.useg	records	142	form
-spojrzenia	spojrzenie	N			s+po+jrze+ni+a		0				[["spojrzenie"], 2, ""]			spojrzenia	spojrzenie	unisegments_metamorphosis	pol-Metamorphosis.useg	records	143	form
-sposób	sposób	N			s+po+sób		0				[["sposób"], 2, ""]			sposób	sposób	unisegments_metamorphosis	pol-Metamorphosis.useg	records	144	form
-sprawach	sprawa	N			s+praw+ach		0				[["sprawa"], 2, ""]			sprawach	sprawa	unisegments_metamorphosis	pol-Metamorphosis.useg	records	145	form
-stron	strona	N			stron		0				[["strona"], 2, ""]			stron	strona	unisegments_metamorphosis	pol-Metamorphosis.useg	records	146	form
-szarym	szary	J			szar+ym		0				[["szary"], 2, ""]			szarym	szary	unisegments_metamorphosis	pol-Metamorphosis.useg	records	147	form
-szkole	szkoła	N			szkol+e		0				[["szkoła"], 2, ""]			szkole	szkoła	unisegments_metamorphosis	pol-Metamorphosis.useg	records	148	form
-sądzę	sądzić	V			sądz+ę		0				[["sądzić"], 2, ""]			sądzę	sądzić	unisegments_metamorphosis	pol-Metamorphosis.useg	records	149	form
-ta	ten				t+a		0				[["ten"], 2, ""]			ta	ten	unisegments_metamorphosis	pol-Metamorphosis.useg	records	150	form
-te	ten				t+e		0				[["ten"], 2, ""]			te	ten	unisegments_metamorphosis	pol-Metamorphosis.useg	records	151	form
-ten	ten				t+en		0				[["ten"], 2, ""]			ten	ten	unisegments_metamorphosis	pol-Metamorphosis.useg	records	152	form
-ten	ten				t+en		0				[["ten"], 2, ""]			ten	ten	unisegments_metamorphosis	pol-Metamorphosis.useg	records	153	form
-to	ten				t+o		0				[["ten"], 2, ""]			to	ten	unisegments_metamorphosis	pol-Metamorphosis.useg	records	154	form
-tejże	tenże				t+ej+że		0				[["tenże"], 2, ""]			tejże	tenże	unisegments_metamorphosis	pol-Metamorphosis.useg	records	155	form
-trudem	trud	N			trud+em		0				[["trud"], 2, ""]			trudem	trud	unisegments_metamorphosis	pol-Metamorphosis.useg	records	156	form
-typu	typ	N			typ+u		0				[["typ"], 2, ""]			typu	typ	unisegments_metamorphosis	pol-Metamorphosis.useg	records	157	form
-ukłucie	ukłucie	N			u+kłuci+e		0				[["ukłucie"], 2, ""]			ukłucie	ukłucie	unisegments_metamorphosis	pol-Metamorphosis.useg	records	158	form
-uliczce	uliczka	N			ulicz+c+e		0				[["uliczka"], 2, ""]			uliczce	uliczka	unisegments_metamorphosis	pol-Metamorphosis.useg	records	159	form
-umowy	umowa	N			u+mow+y		0				[["umowa"], 2, ""]			umowy	umowa	unisegments_metamorphosis	pol-Metamorphosis.useg	records	160	form
-ułożył	ułożyć	V			u+łoż+y+ł		0				[["ułożyć"], 2, ""]			ułożył	ułożyć	unisegments_metamorphosis	pol-Metamorphosis.useg	records	161	form
-uśmiechnął	uśmiechnąć	V			u+śmiech+ną+ł		0				[["uśmiechnąć"], 2, ""]			uśmiechnął	uśmiechnąć	unisegments_metamorphosis	pol-Metamorphosis.useg	records	162	form
-we	w				we		0				[["w"], 2, ""]			we	w	unisegments_metamorphosis	pol-Metamorphosis.useg	records	163	form
-wasze	wasz				w+asz+e		0				[["wasz"], 2, ""]			wasze	wasz	unisegments_metamorphosis	pol-Metamorphosis.useg	records	164	form
-ważniejsze	ważny	J			waż+ni+ej+sz+e		0				[["ważny"], 2, ""]			ważniejsze	ważny	unisegments_metamorphosis	pol-Metamorphosis.useg	records	165	form
-wcześniej	wcześnie	R			w+cześ+n+iej		0				[["wcześnie"], 2, ""]			wcześniej	wcześnie	unisegments_metamorphosis	pol-Metamorphosis.useg	records	166	form
-wesoło	wesoło	R			wesoł+o		0				[["wesoło"], 2, ""]			wesoło	wesoło	unisegments_metamorphosis	pol-Metamorphosis.useg	records	167	form
-widać	widać	V			wid+a+ć		0				[["widać"], 2, ""]			widać	widać	unisegments_metamorphosis	pol-Metamorphosis.useg	records	168	form
-widzi	widzieć	V			widz+i		0				[["widzieć"], 2, ""]			widzi	widzieć	unisegments_metamorphosis	pol-Metamorphosis.useg	records	169	form
-wizyt	wizyta	N			wizyt		0				[["wizyta"], 2, ""]			wizyt	wizyta	unisegments_metamorphosis	pol-Metamorphosis.useg	records	170	form
-wodą	woda	N			wod+ą		0				[["woda"], 2, ""]			wodą	woda	unisegments_metamorphosis	pol-Metamorphosis.useg	records	171	form
-wracali	wracać	V			wrac+a+l+i		0				[["wracać"], 2, ""]			wracali	wracać	unisegments_metamorphosis	pol-Metamorphosis.useg	records	172	form
-wspólnego	wspólny	J			w+spól+n+ego		0				[["wspólny"], 2, ""]			wspólnego	wspólny	unisegments_metamorphosis	pol-Metamorphosis.useg	records	173	form
-wszystkich	wszystek				wsz+y+st+k+ich		0				[["wszystek"], 2, ""]			wszystkich	wszystek	unisegments_metamorphosis	pol-Metamorphosis.useg	records	174	form
-wszystkie	wszystek				wsz+y+st+ki+e		0				[["wszystek"], 2, ""]			wszystkie	wszystek	unisegments_metamorphosis	pol-Metamorphosis.useg	records	175	form
-wszystkiego	wszystko				wsz+y+st+ki+ego		0				[["wszystko"], 2, ""]			wszystkiego	wszystko	unisegments_metamorphosis	pol-Metamorphosis.useg	records	176	form
-wszystkim	wszystko				wsz+y+st+k+im		0				[["wszystko"], 2, ""]			wszystkim	wszystko	unisegments_metamorphosis	pol-Metamorphosis.useg	records	177	form
-wami	wy				w+ami		0				[["wy"], 2, ""]			wami	wy	unisegments_metamorphosis	pol-Metamorphosis.useg	records	178	form
-wydając	wydawać	V			wy+d+a+jąc		0				[["wydawać"], 2, ""]			wydając	wydawać	unisegments_metamorphosis	pol-Metamorphosis.useg	records	179	form
-wówczas	wówczas	R			w+ów+czas		0				[["wówczas"], 2, ""]			wówczas	wówczas	unisegments_metamorphosis	pol-Metamorphosis.useg	records	180	form
-własne	własny	J			włas+n+e		0				[["własny"], 2, ""]			własne	własny	unisegments_metamorphosis	pol-Metamorphosis.useg	records	181	form
-właśnie	właśnie				właś+n+ie		0				[["właśnie"], 2, ""]			właśnie	właśnie	unisegments_metamorphosis	pol-Metamorphosis.useg	records	182	form
-zadanie	zadanie	N			za+d+a+ni+e		0				[["zadanie"], 2, ""]			zadanie	zadanie	unisegments_metamorphosis	pol-Metamorphosis.useg	records	183	form
-zapytał	zapytać	V			za+pyt+a+ł		0				[["zapytać"], 2, ""]			zapytał	zapytać	unisegments_metamorphosis	pol-Metamorphosis.useg	records	184	form
-znaczy	znaczyć	V			znacz+y		0				[["znaczyć"], 2, ""]			znaczy	znaczyć	unisegments_metamorphosis	pol-Metamorphosis.useg	records	185	form
-zniknęła	zniknąć	V			z+nik+nę+ł+a		0				[["zniknąć"], 2, ""]			zniknęła	zniknąć	unisegments_metamorphosis	pol-Metamorphosis.useg	records	186	form
-znosić	znosić	V			z+nos+i+ć		0				[["znosić"], 2, ""]			znosić	znosić	unisegments_metamorphosis	pol-Metamorphosis.useg	records	187	form
-znów	znów				z+nów		0				[["znów"], 2, ""]			znów	znów	unisegments_metamorphosis	pol-Metamorphosis.useg	records	188	form
-zrobić	zrobić	V			z+rob+i+ć		0				[["zrobić"], 2, ""]			zrobić	zrobić	unisegments_metamorphosis	pol-Metamorphosis.useg	records	189	form
-zwrócił	zwrócić	V			z+wróc+i+ł		0				[["zwrócić"], 2, ""]			zwrócił	zwrócić	unisegments_metamorphosis	pol-Metamorphosis.useg	records	190	form
-złota	złoto	N			złot+a		0				[["złoto"], 2, ""]			złota	złoto	unisegments_metamorphosis	pol-Metamorphosis.useg	records	191	form
-łóżku	łóżko	N			łóż+k+u		0				[["łóżko"], 2, ""]			łóżku	łóżko	unisegments_metamorphosis	pol-Metamorphosis.useg	records	192	form
-ścianie	ściana	N			ścian+ie		0				[["ściana"], 2, ""]			ścianie	ściana	unisegments_metamorphosis	pol-Metamorphosis.useg	records	193	form
-śmiercią	śmierć	N			śmierci+ą		0				[["śmierć"], 2, ""]			śmiercią	śmierć	unisegments_metamorphosis	pol-Metamorphosis.useg	records	194	form
-śnieg	śnieg	N			śnieg		0				[["śnieg"], 2, ""]			śnieg	śnieg	unisegments_metamorphosis	pol-Metamorphosis.useg	records	195	form
-śniło	śnić	V			śn+i+ł+o		0				[["śnić"], 2, ""]			śniło	śnić	unisegments_metamorphosis	pol-Metamorphosis.useg	records	196	form
-śpiew	śpiew	N			śpiew		0				[["śpiew"], 2, ""]			śpiew	śpiew	unisegments_metamorphosis	pol-Metamorphosis.useg	records	197	form
-żona	żona	N			żon+a		0				[["żona"], 2, ""]			żona	żona	unisegments_metamorphosis	pol-Metamorphosis.useg	records	198	form
-życia	życie	N			życi+a		0				[["życie"], 2, ""]			życia	życie	unisegments_metamorphosis	pol-Metamorphosis.useg	records	199	form
-życiu	życie	N			życi+u		0				[["życie"], 2, ""]			życiu	życie	unisegments_metamorphosis	pol-Metamorphosis.useg	records	200	form
+form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	homonym	form_key	lemma_key	sources	source_table	source_field
+angela	Angela	N			angel+a		0				[["Angela"], 2, ""]			angela	angela	unisegments_metamorphosis	records	form
+christian	Christian	N			christian		0				[["Christian"], 2, ""]			christian	christian	unisegments_metamorphosis	records	form
+gerwazyna	Gerwazyna	N			gerwazyn+a		0				[["Gerwazyna"], 2, ""]			gerwazyna	gerwazyna	unisegments_metamorphosis	records	form
+hermiony	Hermiona	N			hermion+y		0				[["Hermiona"], 2, ""]			hermiony	hermiona	unisegments_metamorphosis	records	form
+hermionę	Hermiona	N			hermion+ę		0				[["Hermiona"], 2, ""]			hermionę	hermiona	unisegments_metamorphosis	records	form
+hynek	Hynek	N			hynek		0				[["Hynek"], 2, ""]			hynek	hynek	unisegments_metamorphosis	records	form
+oliveira	Oliveira	N			oliveir+a		0				[["Oliveira"], 2, ""]			oliveira	oliveira	unisegments_metamorphosis	records	form
+salander	Salander	N			salander		0				[["Salander"], 2, ""]			salander	salander	unisegments_metamorphosis	records	form
+swann	Swann	N			swann		0				[["Swann"], 2, ""]			swann	swann	unisegments_metamorphosis	records	form
+sylas	Sylas	N			sylas		0				[["Sylas"], 2, ""]			sylas	sylas	unisegments_metamorphosis	records	form
+aby	aby				a+by		0				[["aby"], 2, ""]			aby	aby	unisegments_metamorphosis	records	form
+ależ	ależ				ale+ż		0				[["ależ"], 2, ""]			ależ	ależ	unisegments_metamorphosis	records	form
+babcia	babcia	N			babci+a		0				[["babcia"], 2, ""]			babcia	babcia	unisegments_metamorphosis	records	form
+beztrosko	beztrosko	R			bez+trosk+o		0				[["beztrosko"], 2, ""]			beztrosko	beztrosko	unisegments_metamorphosis	records	form
+bowiem	bowiem				bo+wie+m		0				[["bowiem"], 2, ""]			bowiem	bowiem	unisegments_metamorphosis	records	form
+brakuje	brakować	V			brak+uje		0				[["brakować"], 2, ""]			brakuje	brakować	unisegments_metamorphosis	records	form
+broń	broń	N			broń		0				[["broń"], 2, ""]			broń	broń	unisegments_metamorphosis	records	form
+byle	byle	V			byle		0				[["byle"], 2, ""]			byle	byle	unisegments_metamorphosis	records	form
+były	być	V			by+ł+y		0				[["być"], 2, ""]			były	być	unisegments_metamorphosis	records	form
+jesteś	być	V			jest+e+ś		0				[["być"], 2, ""]			jesteś	być	unisegments_metamorphosis	records	form
+jesteśmy	być	V			jest+e+śmy		0				[["być"], 2, ""]			jesteśmy	być	unisegments_metamorphosis	records	form
+chce	chcieć	V			chc+e		0				[["chcieć"], 2, ""]			chce	chcieć	unisegments_metamorphosis	records	form
+chciałabym	chcieć	V			chci+a+ł+a+by+m		0				[["chcieć", "by", "być"], 2, ""]			chciałabym	chcieć	unisegments_metamorphosis	records	form
+chciałabym	by	V			chci+a+ł+a+by+m		0							chciałabym	by	unisegments_metamorphosis	records	form
+chciałabym	być	V			chci+a+ł+a+by+m		0							chciałabym	być	unisegments_metamorphosis	records	form
+chodzi	chodzić	V			chodz+i		0				[["chodzić"], 2, ""]			chodzi	chodzić	unisegments_metamorphosis	records	form
+chyba	chyba				chyb+a		0				[["chyba"], 2, ""]			chyba	chyba	unisegments_metamorphosis	records	form
+cierpienie	cierpienie	N			cierpi+e+ni+e		0				[["cierpienie"], 2, ""]			cierpienie	cierpienie	unisegments_metamorphosis	records	form
+ciszę	cisza	N			cisz+ę		0				[["cisza"], 2, ""]			ciszę	cisza	unisegments_metamorphosis	records	form
+ciągle	ciągle	R			ciąg+l+e		0				[["ciągle"], 2, ""]			ciągle	ciągle	unisegments_metamorphosis	records	form
+cmentarzu	cmentarz	N			cmentarz+u		0				[["cmentarz"], 2, ""]			cmentarzu	cmentarz	unisegments_metamorphosis	records	form
+coś	coś				c+o+ś		0				[["coś"], 2, ""]			coś	coś	unisegments_metamorphosis	records	form
+czeka	czekać	V			czek+a		0				[["czekać"], 2, ""]			czeka	czekać	unisegments_metamorphosis	records	form
+ludzie	człowiek	N			ludz+ie		0				[["człowiek"], 2, ""]			ludzie	człowiek	unisegments_metamorphosis	records	form
+dalej	daleko	R			dal+ej		0				[["daleko"], 2, ""]			dalej	daleko	unisegments_metamorphosis	records	form
+daszkiem	daszek	N			dasz+ki+em		0				[["daszek"], 2, ""]			daszkiem	daszek	unisegments_metamorphosis	records	form
+datę	data	N			dat+ę		0				[["data"], 2, ""]			datę	data	unisegments_metamorphosis	records	form
+dawać	dawać	V			d+a+w+a+ć		0				[["dawać"], 2, ""]			dawać	dawać	unisegments_metamorphosis	records	form
+dobrego	dobry	J			dobr+ego		0				[["dobry"], 2, ""]			dobrego	dobry	unisegments_metamorphosis	records	form
+dojść	dojść	V			do+jś+ć		0				[["dojść"], 2, ""]			dojść	dojść	unisegments_metamorphosis	records	form
+doszła	dojść	V			do+sz+ł+a		0				[["dojść"], 2, ""]			doszła	dojść	unisegments_metamorphosis	records	form
+drugiej	drugi	J			drugi+ej		0				[["drugi"], 2, ""]			drugiej	drugi	unisegments_metamorphosis	records	form
+dużo	dużo	R			duż+o		0				[["dużo"], 2, ""]			dużo	dużo	unisegments_metamorphosis	records	form
+dwudziesty	dwudziesty	J			dw+u+dzies+t+y		0				[["dwudziesty"], 2, ""]			dwudziesty	dwudziesty	unisegments_metamorphosis	records	form
+epoki	epoka	N			epok+i		0				[["epoka"], 2, ""]			epoki	epoka	unisegments_metamorphosis	records	form
+formy	forma	N			form+y		0				[["forma"], 2, ""]			formy	forma	unisegments_metamorphosis	records	form
+gdzie	gdzie	R			g+dz+ie		0				[["gdzie"], 2, ""]			gdzie	gdzie	unisegments_metamorphosis	records	form
+grubsza	gruby	J			grub+sz+a		0				[["gruby"], 2, ""]			grubsza	gruby	unisegments_metamorphosis	records	form
+głos	głos	N			głos		0				[["głos"], 2, ""]			głos	głos	unisegments_metamorphosis	records	form
+głowy	głowa	N			głow+y		0				[["głowa"], 2, ""]			głowy	głowa	unisegments_metamorphosis	records	form
+historię	historia	N			histori+ę		0				[["historia"], 2, ""]			historię	historia	unisegments_metamorphosis	records	form
+inni	inny	J			in+n+i		0				[["inny"], 2, ""]			inni	inny	unisegments_metamorphosis	records	form
+innych	inny	J			in+n+ych		0				[["inny"], 2, ""]			innych	inny	unisegments_metamorphosis	records	form
+istnieją	istnieć	V			ist+ni+e+ją		0				[["istnieć"], 2, ""]			istnieją	istnieć	unisegments_metamorphosis	records	form
+szło	iść	V			sz+ł+o		0				[["iść"], 2, ""]			szło	iść	unisegments_metamorphosis	records	form
+jakimś	jakiś				j+ak+im+ś		0				[["jakiś"], 2, ""]			jakimś	jakiś	unisegments_metamorphosis	records	form
+jako	jako				j+ak+o		0				[["jako"], 2, ""]			jako	jako	unisegments_metamorphosis	records	form
+jazdy	jazda	N			jazd+y		0				[["jazda"], 2, ""]			jazdy	jazda	unisegments_metamorphosis	records	form
+jednej	jeden	J			jedn+ej		0				[["jeden"], 2, ""]			jednej	jeden	unisegments_metamorphosis	records	form
+jednym	jeden	J			jedn+ym		0				[["jeden"], 2, ""]			jednym	jeden	unisegments_metamorphosis	records	form
+jednak	jednak				jedn+ak		0				[["jednak"], 2, ""]			jednak	jednak	unisegments_metamorphosis	records	form
+karmić	karmić	V			karm+i+ć		0				[["karmić"], 2, ""]			karmić	karmić	unisegments_metamorphosis	records	form
+kieszeni	kieszeń	N			kieszen+i		0				[["kieszeń"], 2, ""]			kieszeni	kieszeń	unisegments_metamorphosis	records	form
+kilka	kilka				kilk+a		0				[["kilka"], 2, ""]			kilka	kilka	unisegments_metamorphosis	records	form
+kilku	kilka				k+ilk+u		0				[["kilka"], 2, ""]			kilku	kilka	unisegments_metamorphosis	records	form
+kobieta	kobieta	N			kobiet+a		0				[["kobieta"], 2, ""]			kobieta	kobieta	unisegments_metamorphosis	records	form
+kolejna	kolejny	J			kolej+n+a		0				[["kolejny"], 2, ""]			kolejna	kolejny	unisegments_metamorphosis	records	form
+końcu	koniec	N			końc+u		0				[["koniec"], 2, ""]			końcu	koniec	unisegments_metamorphosis	records	form
+krótko	krótko	R			krót+k+o		0				[["krótko"], 2, ""]			krótko	krótko	unisegments_metamorphosis	records	form
+które	który				k+tór+e		0				[["który"], 2, ""]			które	który	unisegments_metamorphosis	records	form
+którego	który				k+tór+ego		0				[["który"], 2, ""]			którego	który	unisegments_metamorphosis	records	form
+który	który				k+tór+y		0				[["który"], 2, ""]			który	który	unisegments_metamorphosis	records	form
+którą	który				k+tór+ą		0				[["który"], 2, ""]			którą	który	unisegments_metamorphosis	records	form
+lekką	lekki	J			lek+k+ą		0				[["lekki"], 2, ""]			lekką	lekki	unisegments_metamorphosis	records	form
+miejsce	miejsce	N			miejsc+e		0				[["miejsce"], 2, ""]			miejsce	miejsce	unisegments_metamorphosis	records	form
+masz	mieć	V			m+a+sz		0				[["mieć"], 2, ""]			masz	mieć	unisegments_metamorphosis	records	form
+miałam	mieć	V			mia+ł+a+m		0				[["mieć", "być"], 2, ""]			miałam	mieć	unisegments_metamorphosis	records	form
+miałam	być	V			mia+ł+a+m		0							miałam	być	unisegments_metamorphosis	records	form
+między	między				międz+y		0				[["między"], 2, ""]			między	między	unisegments_metamorphosis	records	form
+mocno	mocno	R			moc+n+o		0				[["mocno"], 2, ""]			mocno	mocno	unisegments_metamorphosis	records	form
+musimy	musieć	V			mus+i+my		0				[["musieć"], 2, ""]			musimy	musieć	unisegments_metamorphosis	records	form
+my	my				my		0				[["my"], 2, ""]			my	my	unisegments_metamorphosis	records	form
+nam	my				n+am		0				[["my"], 2, ""]			nam	my	unisegments_metamorphosis	records	form
+nami	my				n+ami		0				[["my"], 2, ""]			nami	my	unisegments_metamorphosis	records	form
+myślał	myśleć	V			myśl+a+ł		0				[["myśleć"], 2, ""]			myślał	myśleć	unisegments_metamorphosis	records	form
+najwyraźniej	najwyraźniej				naj+wy+raź+n+iej		0				[["najwyraźniej"], 2, ""]			najwyraźniej	najwyraźniej	unisegments_metamorphosis	records	form
+naprawdę	naprawdę				na+praw+d+ę		0				[["naprawdę"], 2, ""]			naprawdę	naprawdę	unisegments_metamorphosis	records	form
+nic	nic				ni+c		0				[["nic"], 2, ""]			nic	nic	unisegments_metamorphosis	records	form
+nie	nie				nie		0				[["nie"], 2, ""]			nie	nie	unisegments_metamorphosis	records	form
+niechętnie	niechętnie	R			nie+chęt+n+ie		0				[["niechętnie"], 2, ""]			niechętnie	niechętnie	unisegments_metamorphosis	records	form
+niemiecki	niemiecki	J			niemiec+k+i		0				[["niemiecki"], 2, ""]			niemiecki	niemiecki	unisegments_metamorphosis	records	form
+niewielkiego	niewielki	J			nie+wiel+ki+ego		0				[["niewielki"], 2, ""]			niewielkiego	niewielki	unisegments_metamorphosis	records	form
+nim	nim				n+im		0				[["nim"], 2, ""]			nim	nim	unisegments_metamorphosis	records	form
+nocy	noc	N			noc+y		0				[["noc"], 2, ""]			nocy	noc	unisegments_metamorphosis	records	form
+nowej	nowy	J			now+ej		0				[["nowy"], 2, ""]			nowej	nowy	unisegments_metamorphosis	records	form
+nowy	nowy	J			now+y		0				[["nowy"], 2, ""]			nowy	nowy	unisegments_metamorphosis	records	form
+obaj	oba				ob+aj		0				[["oba"], 2, ""]			obaj	oba	unisegments_metamorphosis	records	form
+obu	oba				ob+u		0				[["oba"], 2, ""]			obu	oba	unisegments_metamorphosis	records	form
+obecnością	obecność	N			obec+n+ości+ą		0				[["obecność"], 2, ""]			obecnością	obecność	unisegments_metamorphosis	records	form
+oczywiście	oczywiście	R			ocz+y+w+iśc+ie		0				[["oczywiście"], 2, ""]			oczywiście	oczywiście	unisegments_metamorphosis	records	form
+oczyścić	oczyścić	V			o+czyśc+i+ć		0				[["oczyścić"], 2, ""]			oczyścić	oczyścić	unisegments_metamorphosis	records	form
+oddech	oddech	N			od+dech		0				[["oddech"], 2, ""]			oddech	oddech	unisegments_metamorphosis	records	form
+ogromny	ogromny	J			o+grom+n+y		0				[["ogromny"], 2, ""]			ogromny	ogromny	unisegments_metamorphosis	records	form
+ogromną	ogromny	J			o+grom+n+ą		0				[["ogromny"], 2, ""]			ogromną	ogromny	unisegments_metamorphosis	records	form
+je	on				je		0				[["on"], 2, ""]			je	on	unisegments_metamorphosis	records	form
+nich	on				n+ich		0				[["on"], 2, ""]			nich	on	unisegments_metamorphosis	records	form
+niej	on				ni+ej		0				[["on"], 2, ""]			niej	on	unisegments_metamorphosis	records	form
+nim	on				n+im		0				[["on"], 2, ""]			nim	on	unisegments_metamorphosis	records	form
+nim	on				n+im		0				[["on"], 2, ""]			nim	on	unisegments_metamorphosis	records	form
+nią	on				n+ią		0				[["on"], 2, ""]			nią	on	unisegments_metamorphosis	records	form
+otarła	otrzeć	V			o+tar+ł+a		0				[["otrzeć"], 2, ""]			otarła	otrzeć	unisegments_metamorphosis	records	form
+panu	pan	N			pan+u		0				[["pan"], 2, ""]			panu	pan	unisegments_metamorphosis	records	form
+par	para	N			par		0				[["para"], 2, ""]			par	para	unisegments_metamorphosis	records	form
+parę	parę				par+ę		0				[["parę"], 2, ""]			parę	parę	unisegments_metamorphosis	records	form
+patrzyli	patrzyć	V			patrz+y+l+i		0				[["patrzyć"], 2, ""]			patrzyli	patrzyć	unisegments_metamorphosis	records	form
+paznokcie	paznokieć	N			paz+nokc+ie		0				[["paznokieć"], 2, ""]			paznokcie	paznokieć	unisegments_metamorphosis	records	form
+padło	paść	V			pad+ł+o		0				[["paść"], 2, ""]			padło	paść	unisegments_metamorphosis	records	form
+pewnością	pewność	N			pewn+ości+ą		0				[["pewność"], 2, ""]			pewnością	pewność	unisegments_metamorphosis	records	form
+pełnym	pełny	J			pełn+y+m		0				[["pełny"], 2, ""]			pełnym	pełny	unisegments_metamorphosis	records	form
+pełną	pełny	J			pełn+ą		0				[["pełny"], 2, ""]			pełną	pełny	unisegments_metamorphosis	records	form
+pierwsze	pierwszy	J			pierw+sz+e		0				[["pierwszy"], 2, ""]			pierwsze	pierwszy	unisegments_metamorphosis	records	form
+pięknie	pięknie	R			piękn+ie		0				[["pięknie"], 2, ""]			pięknie	pięknie	unisegments_metamorphosis	records	form
+początku	początek	N			po+cząt+k+u		0				[["początek"], 2, ""]			początku	początek	unisegments_metamorphosis	records	form
+podobno	podobno				po+dob+n+o		0				[["podobno"], 2, ""]			podobno	podobno	unisegments_metamorphosis	records	form
+podobny	podobny	J			po+dob+n+y		0				[["podobny"], 2, ""]			podobny	podobny	unisegments_metamorphosis	records	form
+powiedzieć	powiedzieć	V			po+wiedz+ie+ć		0				[["powiedzieć"], 2, ""]			powiedzieć	powiedzieć	unisegments_metamorphosis	records	form
+powiem	powiedzieć	V			po+wi+e+m		0				[["powiedzieć"], 2, ""]			powiem	powiedzieć	unisegments_metamorphosis	records	form
+prezes	prezes	N			prezes		0				[["prezes"], 2, ""]			prezes	prezes	unisegments_metamorphosis	records	form
+przekonała	przekonać	V			prze+kon+a+ł+a		0				[["przekonać"], 2, ""]			przekonała	przekonać	unisegments_metamorphosis	records	form
+przewagę	przewaga	N			prze+wag+ę		0				[["przewaga"], 2, ""]			przewagę	przewaga	unisegments_metamorphosis	records	form
+przeżyć	przeżyć	V			prze+ży+ć		0				[["przeżyć"], 2, ""]			przeżyć	przeżyć	unisegments_metamorphosis	records	form
+przyniosła	przynieść	V			przy+nios+ł+a		0				[["przynieść"], 2, ""]			przyniosła	przynieść	unisegments_metamorphosis	records	form
+przynosił	przynosić	V			przy+nos+i+ł		0				[["przynosić"], 2, ""]			przynosił	przynosić	unisegments_metamorphosis	records	form
+przyszłości	przyszłość	N			przy+sz+ł+ośc+i		0				[["przyszłość"], 2, ""]			przyszłości	przyszłość	unisegments_metamorphosis	records	form
+pytał	pytać	V			pyt+a+ł		0				[["pytać"], 2, ""]			pytał	pytać	unisegments_metamorphosis	records	form
+pół	pół				pół		0				[["pół"], 2, ""]			pół	pół	unisegments_metamorphosis	records	form
+później	późno	R			późn+iej		0				[["późno"], 2, ""]			później	późno	unisegments_metamorphosis	records	form
+rodzinna	rodzinny	J			rodz+in+n+a		0				[["rodzinny"], 2, ""]			rodzinna	rodzinny	unisegments_metamorphosis	records	form
+lat	rok	N			lat		0				[["rok"], 2, ""]			lat	rok	unisegments_metamorphosis	records	form
+rynku	rynek	N			rynk+u		0				[["rynek"], 2, ""]			rynku	rynek	unisegments_metamorphosis	records	form
+rzeczy	rzecz	N			rzecz+y		0				[["rzecz"], 2, ""]			rzeczy	rzecz	unisegments_metamorphosis	records	form
+rzeki	rzeka	N			rzek+i		0				[["rzeka"], 2, ""]			rzeki	rzeka	unisegments_metamorphosis	records	form
+sensem	sens	N			sens+em		0				[["sens"], 2, ""]			sensem	sens	unisegments_metamorphosis	records	form
+sir	sir	N			sir		0				[["sir"], 2, ""]			sir	sir	unisegments_metamorphosis	records	form
+skłonność	skłonność	N			s+kłon+n+ość		0				[["skłonność"], 2, ""]			skłonność	skłonność	unisegments_metamorphosis	records	form
+spojrzenia	spojrzenie	N			s+po+jrze+ni+a		0				[["spojrzenie"], 2, ""]			spojrzenia	spojrzenie	unisegments_metamorphosis	records	form
+sposób	sposób	N			s+po+sób		0				[["sposób"], 2, ""]			sposób	sposób	unisegments_metamorphosis	records	form
+sprawach	sprawa	N			s+praw+ach		0				[["sprawa"], 2, ""]			sprawach	sprawa	unisegments_metamorphosis	records	form
+stron	strona	N			stron		0				[["strona"], 2, ""]			stron	strona	unisegments_metamorphosis	records	form
+szarym	szary	J			szar+ym		0				[["szary"], 2, ""]			szarym	szary	unisegments_metamorphosis	records	form
+szkole	szkoła	N			szkol+e		0				[["szkoła"], 2, ""]			szkole	szkoła	unisegments_metamorphosis	records	form
+sądzę	sądzić	V			sądz+ę		0				[["sądzić"], 2, ""]			sądzę	sądzić	unisegments_metamorphosis	records	form
+ta	ten				t+a		0				[["ten"], 2, ""]			ta	ten	unisegments_metamorphosis	records	form
+te	ten				t+e		0				[["ten"], 2, ""]			te	ten	unisegments_metamorphosis	records	form
+ten	ten				t+en		0				[["ten"], 2, ""]			ten	ten	unisegments_metamorphosis	records	form
+ten	ten				t+en		0				[["ten"], 2, ""]			ten	ten	unisegments_metamorphosis	records	form
+to	ten				t+o		0				[["ten"], 2, ""]			to	ten	unisegments_metamorphosis	records	form
+tejże	tenże				t+ej+że		0				[["tenże"], 2, ""]			tejże	tenże	unisegments_metamorphosis	records	form
+trudem	trud	N			trud+em		0				[["trud"], 2, ""]			trudem	trud	unisegments_metamorphosis	records	form
+typu	typ	N			typ+u		0				[["typ"], 2, ""]			typu	typ	unisegments_metamorphosis	records	form
+ukłucie	ukłucie	N			u+kłuci+e		0				[["ukłucie"], 2, ""]			ukłucie	ukłucie	unisegments_metamorphosis	records	form
+uliczce	uliczka	N			ulicz+c+e		0				[["uliczka"], 2, ""]			uliczce	uliczka	unisegments_metamorphosis	records	form
+umowy	umowa	N			u+mow+y		0				[["umowa"], 2, ""]			umowy	umowa	unisegments_metamorphosis	records	form
+ułożył	ułożyć	V			u+łoż+y+ł		0				[["ułożyć"], 2, ""]			ułożył	ułożyć	unisegments_metamorphosis	records	form
+uśmiechnął	uśmiechnąć	V			u+śmiech+ną+ł		0				[["uśmiechnąć"], 2, ""]			uśmiechnął	uśmiechnąć	unisegments_metamorphosis	records	form
+we	w				we		0				[["w"], 2, ""]			we	w	unisegments_metamorphosis	records	form
+wasze	wasz				w+asz+e		0				[["wasz"], 2, ""]			wasze	wasz	unisegments_metamorphosis	records	form
+ważniejsze	ważny	J			waż+ni+ej+sz+e		0				[["ważny"], 2, ""]			ważniejsze	ważny	unisegments_metamorphosis	records	form
+wcześniej	wcześnie	R			w+cześ+n+iej		0				[["wcześnie"], 2, ""]			wcześniej	wcześnie	unisegments_metamorphosis	records	form
+wesoło	wesoło	R			wesoł+o		0				[["wesoło"], 2, ""]			wesoło	wesoło	unisegments_metamorphosis	records	form
+widać	widać	V			wid+a+ć		0				[["widać"], 2, ""]			widać	widać	unisegments_metamorphosis	records	form
+widzi	widzieć	V			widz+i		0				[["widzieć"], 2, ""]			widzi	widzieć	unisegments_metamorphosis	records	form
+wizyt	wizyta	N			wizyt		0				[["wizyta"], 2, ""]			wizyt	wizyta	unisegments_metamorphosis	records	form
+wodą	woda	N			wod+ą		0				[["woda"], 2, ""]			wodą	woda	unisegments_metamorphosis	records	form
+wracali	wracać	V			wrac+a+l+i		0				[["wracać"], 2, ""]			wracali	wracać	unisegments_metamorphosis	records	form
+wspólnego	wspólny	J			w+spól+n+ego		0				[["wspólny"], 2, ""]			wspólnego	wspólny	unisegments_metamorphosis	records	form
+wszystkich	wszystek				wsz+y+st+k+ich		0				[["wszystek"], 2, ""]			wszystkich	wszystek	unisegments_metamorphosis	records	form
+wszystkie	wszystek				wsz+y+st+ki+e		0				[["wszystek"], 2, ""]			wszystkie	wszystek	unisegments_metamorphosis	records	form
+wszystkiego	wszystko				wsz+y+st+ki+ego		0				[["wszystko"], 2, ""]			wszystkiego	wszystko	unisegments_metamorphosis	records	form
+wszystkim	wszystko				wsz+y+st+k+im		0				[["wszystko"], 2, ""]			wszystkim	wszystko	unisegments_metamorphosis	records	form
+wami	wy				w+ami		0				[["wy"], 2, ""]			wami	wy	unisegments_metamorphosis	records	form
+wydając	wydawać	V			wy+d+a+jąc		0				[["wydawać"], 2, ""]			wydając	wydawać	unisegments_metamorphosis	records	form
+wówczas	wówczas	R			w+ów+czas		0				[["wówczas"], 2, ""]			wówczas	wówczas	unisegments_metamorphosis	records	form
+własne	własny	J			włas+n+e		0				[["własny"], 2, ""]			własne	własny	unisegments_metamorphosis	records	form
+właśnie	właśnie				właś+n+ie		0				[["właśnie"], 2, ""]			właśnie	właśnie	unisegments_metamorphosis	records	form
+zadanie	zadanie	N			za+d+a+ni+e		0				[["zadanie"], 2, ""]			zadanie	zadanie	unisegments_metamorphosis	records	form
+zapytał	zapytać	V			za+pyt+a+ł		0				[["zapytać"], 2, ""]			zapytał	zapytać	unisegments_metamorphosis	records	form
+znaczy	znaczyć	V			znacz+y		0				[["znaczyć"], 2, ""]			znaczy	znaczyć	unisegments_metamorphosis	records	form
+zniknęła	zniknąć	V			z+nik+nę+ł+a		0				[["zniknąć"], 2, ""]			zniknęła	zniknąć	unisegments_metamorphosis	records	form
+znosić	znosić	V			z+nos+i+ć		0				[["znosić"], 2, ""]			znosić	znosić	unisegments_metamorphosis	records	form
+znów	znów				z+nów		0				[["znów"], 2, ""]			znów	znów	unisegments_metamorphosis	records	form
+zrobić	zrobić	V			z+rob+i+ć		0				[["zrobić"], 2, ""]			zrobić	zrobić	unisegments_metamorphosis	records	form
+zwrócił	zwrócić	V			z+wróc+i+ł		0				[["zwrócić"], 2, ""]			zwrócił	zwrócić	unisegments_metamorphosis	records	form
+złota	złoto	N			złot+a		0				[["złoto"], 2, ""]			złota	złoto	unisegments_metamorphosis	records	form
+łóżku	łóżko	N			łóż+k+u		0				[["łóżko"], 2, ""]			łóżku	łóżko	unisegments_metamorphosis	records	form
+ścianie	ściana	N			ścian+ie		0				[["ściana"], 2, ""]			ścianie	ściana	unisegments_metamorphosis	records	form
+śmiercią	śmierć	N			śmierci+ą		0				[["śmierć"], 2, ""]			śmiercią	śmierć	unisegments_metamorphosis	records	form
+śnieg	śnieg	N			śnieg		0				[["śnieg"], 2, ""]			śnieg	śnieg	unisegments_metamorphosis	records	form
+śniło	śnić	V			śn+i+ł+o		0				[["śnić"], 2, ""]			śniło	śnić	unisegments_metamorphosis	records	form
+śpiew	śpiew	N			śpiew		0				[["śpiew"], 2, ""]			śpiew	śpiew	unisegments_metamorphosis	records	form
+żona	żona	N			żon+a		0				[["żona"], 2, ""]			żona	żona	unisegments_metamorphosis	records	form
+życia	życie	N			życi+a		0				[["życie"], 2, ""]			życia	życie	unisegments_metamorphosis	records	form
+życiu	życie	N			życi+u		0				[["życie"], 2, ""]			życiu	życie	unisegments_metamorphosis	records	form
