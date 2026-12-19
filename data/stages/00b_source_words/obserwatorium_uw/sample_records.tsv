@@ -1,1 +1,1 @@
-fields	headword	headword_source	id	lookup_url	senses	tags	url	dataset	sources
+fields.label	fields.text	fields.html	headword	headword_source	senses.tags	senses.fields	tags.label	dataset	sources

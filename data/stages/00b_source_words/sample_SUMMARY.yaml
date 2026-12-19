@@ -168,32 +168,82 @@ tables:
   kaikki_plwiktionary/sample_records.tsv:
     path: kaikki_plwiktionary/sample_records.tsv
     storage: git
-    rows: 86
-    bytes: 300024
-    sha256: 3bc13df317f9454c85856852cbbc2889c90eac9ae92875f6f72ced7a833899e5
+    rows: 100
+    bytes: 234180
+    sha256: d1738b55519470c6273b49a94266bdec9fab73eb34a3b33a0c6eab1aba3eaf14
     columns:
-    - antonyms
-    - categories
+    - antonyms.word
+    - antonyms.sense_index
+    - antonyms.tags
+    - antonyms.topics
+    - antonyms.raw_tags
+    - categories.name
+    - categories.kind
+    - categories.parents
+    - categories.source
+    - categories.orig
     - etymology_links
     - etymology_texts
-    - forms
-    - holonyms
-    - hypernyms
-    - hyphenations
-    - hyponyms
-    - lang
-    - lang_code
-    - meronyms
+    - forms.form
+    - forms.tags
+    - forms.sense_index
+    - forms.raw_tags
+    - holonyms.word
+    - holonyms.sense_index
+    - holonyms.tags
+    - holonyms.topics
+    - hypernyms.word
+    - hypernyms.sense_index
+    - hypernyms.topics
+    - hypernyms.tags
+    - hypernyms.raw_tags
+    - hyphenations.parts
+    - hyponyms.word
+    - hyponyms.sense_index
+    - hyponyms.tags
+    - hyponyms.raw_tags
+    - hyponyms.topics
+    - meronyms.word
+    - meronyms.sense_index
+    - meronyms.tags
+    - meronyms.topics
+    - meronyms.raw_tags
     - pos
     - pos_title
-    - proverbs
     - raw_tags
-    - related
-    - senses
-    - sounds
-    - synonyms
+    - related.word
+    - related.sense_index
+    - related.tags
+    - related.translation
+    - related.raw_tags
+    - related.topics
+    - senses.glosses
+    - senses.sense_index
+    - senses.examples
+    - senses.id
+    - senses.topics
+    - senses.notes
+    - senses.raw_tags
+    - senses.tags
+    - senses.form_of
+    - senses.categories
+    - senses.attestations
+    - sounds.ipa
+    - sounds.tags
+    - sounds.audio
+    - sounds.ogg_url
+    - sounds.mp3_url
+    - sounds.wav_url
+    - sounds.homophone
+    - sounds.oga_url
+    - sounds.sense_index
+    - synonyms.word
+    - synonyms.sense_index
+    - synonyms.tags
+    - synonyms.topics
+    - synonyms.raw_tags
+    - synonyms.translation
     - tags
-    - translations
     - word
     - dataset
     - sources
@@ -213,16 +263,19 @@ tables:
   korba/sample_records.tsv:
     path: korba/sample_records.tsv
     storage: git
-    rows: 100
-    bytes: 244557
-    sha256: 1d91b948908fd38f6e5dac192ee66d06b6c08cf9426a483e3a145b201c8b1829
+    rows: 107
+    bytes: 244765
+    sha256: d26e78d4fb70bb46deedd82bf23066fde9478ff5c444d47b0cb0af6a17b9adef
     columns:
-    - member
     - layer
     - node_path
     - tag
     - id
-    - record
+    - record.tag
+    - record.attributes
+    - record.text
+    - record.tail
+    - record.children
     - dataset
     - sources
   morphynet/sample_records.tsv:
@@ -244,15 +297,11 @@ tables:
     path: nkjp1m/sample_records.tsv
     storage: git
     rows: 280
-    bytes: 272875
-    sha256: 1732768d1b7fff16b93e672e7a0989efa0a2bdfa437c04897152e0f3a5846830
+    bytes: 193463
+    sha256: 2c734f4ab33ab8157c19b50eff78bf11f4d2f7ee6df7a57725caaed75f1ca871
     columns:
     - cposes
     - lemmas
-    - nkjp_ids
-    - nkjp_par
-    - nkjp_sent
-    - nkjp_text
     - nps
     - poses
     - split
@@ -264,17 +313,17 @@ tables:
     path: obserwatorium_uw/sample_records.tsv
     storage: git
     rows: 0
-    bytes: 78
-    sha256: 3a2437346110b36fabc990b533e4eecf28909585e0d421cc90c81fc3508ffe7a
+    bytes: 115
+    sha256: 38339af152c100f08a56b934f9a5ea0a2ec2cdb2e9731e7efc719b461aa3c71d
     columns:
-    - fields
+    - fields.label
+    - fields.text
+    - fields.html
     - headword
     - headword_source
-    - id
-    - lookup_url
-    - senses
-    - tags
-    - url
+    - senses.tags
+    - senses.fields
+    - tags.label
     - dataset
     - sources
   plwordnet/sample_lexical_entries.tsv:
@@ -323,13 +372,11 @@ tables:
     path: polish_wfn/sample_records.tsv
     storage: git
     rows: 0
-    bytes: 55
-    sha256: 92215dc95413621f375a7b8d7b1bfe6878338da206e53d525620ba9f68adde51
+    bytes: 39
+    sha256: c6cd974881505362bcb269f340028b568f07d281d57ade4923f05fca0a4be0db
     columns:
     - node_id
     - word
-    - field_3
-    - field_4
     - parent_id
     - dataset
     - sources
@@ -351,22 +398,25 @@ tables:
     path: unisegments_metamorphosis/sample_records.tsv
     storage: git
     rows: 200
-    bytes: 64069
-    sha256: 28d0febd6d512d90dd8b90a63a4859e1812737eaa0cc4f0499099edc2749c5e3
+    bytes: 47917
+    sha256: 6ac3f2a273ee43e243b8c77494cf03dc9b344f09a3b5428339885c8a700d9297
     columns:
     - form
     - lemma
     - upos
     - segmentation
-    - annotation_json
+    - annotation_json.PPM
+    - annotation_json.UD_feats
+    - annotation_json.annot_name
+    - annotation_json.segmentation
     - dataset
     - sources
   wiktionary_prefixes/sample_records.tsv:
     path: wiktionary_prefixes/sample_records.tsv
     storage: git
     rows: 317
-    bytes: 62010
-    sha256: 560eb51adaf55191d684f37baa055ddb58f2fb60bf2ffc46dad6fa3782f902df
+    bytes: 57899
+    sha256: 8761e093e7d7e8aa9408a349a32236c3dd7759241f164bb55d70495dd3310864
     columns:
     - prefix
     - variants
@@ -376,15 +426,13 @@ tables:
     - etymology_pl
     - examples
     - sources
-    - revid_en
-    - revid_pl
     - dataset
   wiktionary_suffixes/sample_records.tsv:
     path: wiktionary_suffixes/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 12076
-    sha256: b62eb7aff7415bfffe6636b0b52b2a87e9f480fdc03cceb85ef4d52348aba71a
+    bytes: 12586
+    sha256: 17e4ebca019af3079da7fb83be2b43e1ad876c4bbb8fb54b7f5aeb77b7721cc0
     columns:
     - suffix
     - kind
@@ -395,6 +443,4 @@ tables:
     - etymology_pl
     - examples
     - sources
-    - revid_en
-    - revid_pl
     - dataset
