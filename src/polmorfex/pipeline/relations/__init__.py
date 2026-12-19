@@ -25,7 +25,6 @@ from polmorfex.pipeline.relations.functions import (
 from polmorfex.pipeline.relations.relations import (
     Relations,
 )
-from polmorfex.pipeline.types import Key, Outside
 
 __all__ = [
     "FLUSH_PAIRS",
@@ -34,8 +33,6 @@ __all__ = [
     "RELATION_COLUMNS",
     "RELATION_SOURCES",
     "SYMMETRIC",
-    "Key",
-    "Outside",
     "Relations",
     "build_relations",
     "dump",

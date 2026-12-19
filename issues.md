@@ -527,9 +527,18 @@ Analiza (stan `HEAD` po `f6de5b3`):
 
 ### REF-11 — `relations/__init__.py` bez importu spoza pakietu
 
-- [ ] Usunąć z `src/polmorfex/pipeline/relations/__init__.py` import
+- [x] Usunąć z `src/polmorfex/pipeline/relations/__init__.py` import
   (i odpowiadające mu wpisy w `__all__`) pochodzący spoza
   `src/polmorfex/pipeline/relations/`.
+
+Wykonano 2026-12-19: usunięto z pakietu `relations` re-eksporty `Key` i
+`Outside` (import z `polmorfex.pipeline.types` oraz wpisy w `__all__`).
+Nikt nie importował ich z pakietu, więc niczego nie przepinano. W
+`agents/wiki/architektura.md` nie ma opisu wymieniającego `Key`/`Outside`
+jako eksporty pakietu `relations/` — wiki bez zmian. Weryfikacja:
+`ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`
+(237 passed) oraz import pakietu `polmorfex.pipeline` — wszystko
+przechodzi.
 
 Analiza (stan `HEAD` po `4bb24fd`):
 
