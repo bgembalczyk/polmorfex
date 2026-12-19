@@ -108,10 +108,10 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   Tabele CCPL i NKJP1M mają wiersz na token: `sentence` to numer rekordu
   (zdania) w 00a, liczony od 1 po wszystkich plikach źródła, a
   `token_index` numer tokenu w zdaniu; komórki zdania, które nie należą
-  do tokenu, ma dodatkowy wiersz bez `token_index`. Etap 00c składa
-  wiersze z powrotem w zdania w `read_raw_records`
-  ([`token_rows.py`](src/polmorfex/pipeline/token_rows.py)), a
-  `SUMMARY.yaml` opisuje to kluczem `token_rows`.
+  do tokenu, ma dodatkowy wiersz bez `token_index`. Etap 00c czyta
+  wiersze tokenów wprost, numerując rekord wartością `sentence`
+  ([`token_rows.py`](src/polmorfex/pipeline/token_rows.py)); układ opisuje
+  w `SUMMARY.yaml` klucz `token_rows`.
   Tabele `kaikki_enwiktionary`, `kaikki_plwiktionary`, `korba`,
   `obserwatorium_uw` i `unisegments_metamorphosis` mają klucze JSON jako
   kolumny `kolumna.klucz` (lista wartości dla listy obiektów; w

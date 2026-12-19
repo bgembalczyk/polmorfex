@@ -28,10 +28,9 @@ tabel z próbki co n-tego wiersza, oznaczone „ok.”).
   kolumny wspólne dla zdania (`id`, `dataset`) są powtórzone w każdym
   wierszu. Komórki, które należą do zdania, a nie do tokenu, ma
   dodatkowy wiersz zdania z pustym `token_index`, ale tylko wtedy, gdy
-  zdanie ma takie komórki albo nie ma tokenów. Etap 00c składa wiersze z
-  powrotem w zdanie (`SUMMARY.yaml` ma klucz `token_rows`) i numeruje
-  je wartością `sentence`, więc jego wynik jest taki sam jak z tabeli
-  z wierszem na zdanie.
+  zdanie ma takie komórki albo nie ma tokenów. Etap 00c czyta te wiersze
+  wprost, bez składania ich w zdanie (`SUMMARY.yaml` ma klucz
+  `token_rows`), a numerem rekordu jest dla niego `sentence`.
 - **Jedna tabela z kilku plików.** Źródło, którego pliki mają te same
   kolumny (CCPL: dwa archiwa), ma jedną tabelę z wierszami plik po pliku.
 - **`dataset`** jest ostatnią kolumną każdej tabeli i zawsze zawiera
