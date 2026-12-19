@@ -62,12 +62,12 @@ tables:
     - sentence
     - dataset
     - sources
-  ban_pl/BAN-PL_2.zip/sample_records.tsv:
-    path: ban_pl/BAN-PL_2.zip/sample_records.tsv
+  ban_pl/BAN-PL_2.zip/sample_records.jsonl:
+    path: ban_pl/BAN-PL_2.zip/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 38
-    sha256: 60a0396eeb0055d66606b347f2e2509d184a4dbacdbe1b975c7edefda8b92817
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - ''
     - id
