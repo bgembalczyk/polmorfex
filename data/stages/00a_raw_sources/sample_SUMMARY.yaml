@@ -723,23 +723,23 @@ tables:
     - title
     - dataset
     - sources
-  sgjp/sgjp-20261115.tab.gz/sample_comments.tsv:
-    path: sgjp/sgjp-20261115.tab.gz/sample_comments.tsv
+  sgjp/sgjp-20261115.tab.gz/sample_comments.jsonl:
+    path: sgjp/sgjp-20261115.tab.gz/sample_comments.jsonl
     storage: git
     rows: 28
-    bytes: 1828
-    sha256: 3e5c352fd4dfc15f4d9198a83e245db632fc24a9e4f8821835c2397d9e8e4864
+    bytes: 2978
+    sha256: b078c53aa58290e09233f517633407ec77a10f4e2d2e185a39aff2995eb3e5a6
     columns:
     - line
     - text
     - dataset
     - sources
-  sgjp/sgjp-20261115.tab.gz/sample_records.tsv:
-    path: sgjp/sgjp-20261115.tab.gz/sample_records.tsv
+  sgjp/sgjp-20261115.tab.gz/sample_records.jsonl:
+    path: sgjp/sgjp-20261115.tab.gz/sample_records.jsonl
     storage: git
-    rows: 740
-    bytes: 48349
-    sha256: 9a96978968a48c269bdc7bdd0977b8450644d46b058b3162b439010e841a137b
+    rows: 759
+    bytes: 114444
+    sha256: f1273f5c3e447eb0214633d7283bf2890e5b7ef75eca45fd7bb37c3c424cc01a
     columns:
     - form
     - lemma
