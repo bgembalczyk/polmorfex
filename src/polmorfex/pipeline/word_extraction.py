@@ -3,11 +3,9 @@
 import html
 import json
 import re
-from collections import Counter
 from contextlib import ExitStack
 from dataclasses import dataclass
 from functools import partial
-from itertools import groupby
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.functions import split_tsv_line
@@ -15,17 +13,19 @@ from polmorfex.core.io import (
     SampledTsvWriter,
 )
 from polmorfex.core.sampling import in_canary_sample
+from polmorfex.pipeline.ccpl_table import TOKEN_KEYS
 from polmorfex.pipeline.lifted_tables import (
+    SEPARATOR,
     join_cells,
     lifted_columns,
     original_columns,
 )
-from polmorfex.pipeline.token_rows import RECORD, TokenRows
+from polmorfex.pipeline.token_rows import INDEX, RECORD, TokenRows
 from polmorfex.readers import READERS_BY_ID
 from polmorfex.readers.texts import wordpress_tokens
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable, Iterator, Sequence
+    from collections.abc import Callable, Iterator, Sequence
     from pathlib import Path
 
 ESCAPE = re.compile(r'[\x00-\x1f"\\]')
@@ -102,10 +102,7 @@ class RawSource:
                 name
                 for tables in self.files.values()
                 if table in tables
-                for name in original_columns(
-                    record_columns(tables[table]),
-                    lifted_columns(tables[table]),
-                )
+                for name in native_columns(tables[table])
                 if name != "dataset"
             )
         )
@@ -157,41 +154,29 @@ def read_raw_records(
                 yield Record(file, table, number, cells)
         else:
             header = split_tsv_line(next(handle))
-            shaped = record_columns(summary)
-            names = original_columns(shaped, lifted_columns(summary))
-            joined = names != shaped
-            for number, cells in table_rows(handle, header, summary):
+            names = native_columns(summary)
+            joined = names != header
+            numbered = TokenRows.from_summary(summary) is not None
+            for position, line in enumerate(handle, start=1):
+                cells = dict(zip(header, split_tsv_line(line), strict=True))
                 yield Record(
                     file,
                     table,
-                    number,
+                    int(cells[RECORD]) if numbered else position,
                     join_cells(cells, names, summary) if joined else cells,
                 )
 
 
-def record_columns(summary: dict[str, Any]) -> list[str]:
-    """Return the columns of the records of a Stage 00b table."""
-    tokens = TokenRows.from_summary(summary)
-    columns = list(summary["columns"])
-    return tokens.sentence_columns(columns) if tokens else columns
+def native_columns(summary: dict[str, Any]) -> list[str]:
+    """Return the columns of the records of a Stage 00b table.
 
-
-def table_rows(
-    lines: Iterable[str], header: list[str], summary: dict[str, Any]
-) -> Iterator[tuple[int, dict[str, str]]]:
-    """Yield the number and cells of each record of a TSV table.
-
-    The rows of the tokens of one sentence are put back together.
+    The key columns of a lifted column are one column again. The rows
+    of tokens keep their own columns, and are numbered by sentence.
     """
-    rows = (
-        dict(zip(header, split_tsv_line(line), strict=True)) for line in lines
-    )
-    tokens = TokenRows.from_summary(summary)
-    if tokens is None:
-        yield from enumerate(rows, start=1)
-        return
-    for number, group in groupby(rows, key=lambda row: row[RECORD]):
-        yield int(number), tokens.regroup(group)
+    columns = list(summary["columns"])
+    if TokenRows.from_summary(summary):
+        return columns
+    return original_columns(columns, lifted_columns(summary))
 
 
 class WordTable:
@@ -318,26 +303,21 @@ def token_words(
 
 
 def nkjp(source: RawSource, out: WordTable) -> None:
-    """Export the tokens of the NKJP1M records."""
+    """Export the tokens of the NKJP1M sentences, a row each."""
     columns = tuple(
-        name for name in source.columns("records") if name != "tokens"
+        name
+        for name in source.columns("records")
+        if name not in {"tokens", RECORD, INDEX}
     )
-    out.start(("token_index", *native_names(columns)))
+    out.start((INDEX, *native_names(columns)))
     for record in source.records("records"):
-        cells = {
-            key: json.loads(value)
-            for key, value in record.cells.items()
-            if key != "dataset" and value
-        }
-        tokens = cells["tokens"]
-        for i, word in enumerate(tokens):
-            values = []
-            for column in columns:
-                value = cells.get(column)
-                if isinstance(value, list) and len(value) == len(tokens):
-                    value = value[i]
-                values.append(json_text(value) if column in cells else "")
-            out.write(word, record, "tokens", (str(i + 1), *values))
+        if record.cells[INDEX]:
+            out.write(
+                json.loads(record.cells["tokens"]),
+                record,
+                "tokens",
+                (record.cells[INDEX], *cells(record, columns)),
+            )
 
 
 def tag_name(node: dict[str, Any]) -> str:
@@ -376,13 +356,41 @@ def ccpl_nodes(
             yield from ccpl_nodes(record, child_node)
 
 
-def ccpl_sentence(record: Record) -> Iterator[tuple[str, dict[str, Any]]]:
-    """Yield the tokens of a CCPL row with the ``ns`` before each."""
-    cells = record.cells
-    follows = Counter(json.loads(cells["ns"]) if cells["ns"] else ())
-    for number, token in enumerate(json.loads(cells["tok"] or "[]")):
-        yield (NS_ELEMENT if follows[number - 1] else ""), token
-    for chunk in json.loads(cells["chunk"] or "[]"):
+def ccpl_token(cells: dict[str, str]) -> dict[str, Any]:
+    """Return the token of a row of tokens, as in Stage 00a."""
+    token = {
+        key: json.loads(cells[f"tok{SEPARATOR}{key}"]) for key in TOKEN_KEYS
+    }
+    return {key: value for key, value in token.items() if value is not None}
+
+
+def ccpl_write(
+    record: Record,
+    out: WordTable,
+    number: int,
+    token: tuple[str, dict[str, Any]],
+) -> None:
+    """Write a CCPL token that has the ``ns`` before it, or not."""
+    preceding_ns, child = token
+    orth = children(child, "orth")
+    out.write(
+        text(orth[0]) if orth else "",
+        record,
+        "tok.orth",
+        (
+            record.cells["id"],
+            str(number),
+            preceding_ns,
+            json_text(children(child, "lex")),
+            json_text(child),
+            "",
+        ),
+    )
+
+
+def ccpl_chunks(record: Record) -> Iterator[tuple[str, dict[str, Any]]]:
+    """Yield the tokens in the chunks of a CCPL sentence."""
+    for chunk in json.loads(record.cells["chunk"] or "[]"):
         preceding = ""
         for _, node in ccpl_nodes(record, chunk):
             if tag_name(node) == "ns":
@@ -390,27 +398,6 @@ def ccpl_sentence(record: Record) -> Iterator[tuple[str, dict[str, Any]]]:
                 continue
             yield preceding, node
             preceding = ""
-
-
-def ccpl_tokens(record: Record, out: WordTable) -> None:
-    """Write the tokens of a CCPL row."""
-    for index, (preceding_ns, child) in enumerate(
-        ccpl_sentence(record), start=1
-    ):
-        orth = children(child, "orth")
-        out.write(
-            text(orth[0]) if orth else "",
-            record,
-            "tok.orth",
-            (
-                record.cells["id"],
-                str(index),
-                preceding_ns,
-                json_text(children(child, "lex")),
-                json_text(child),
-                "",
-            ),
-        )
 
 
 def ccpl_broken(record: Record, out: WordTable) -> None:
@@ -436,22 +423,44 @@ def ccpl_broken(record: Record, out: WordTable) -> None:
 
 
 def ccpl(source: RawSource, out: WordTable) -> None:
-    """Export the words of the CCPL documents."""
+    """Export the words of the CCPL documents.
+
+    A sentence has a row for each of its tokens, which has the flag of
+    a space after it, and maybe a row of its own, which has the chunks
+    and the error. The tokens of the chunks are numbered after the
+    others.
+    """
     out.start(
         (
             "sentence_id",
-            "token_index",
+            INDEX,
             "preceding_ns",
             "analyses",
             "token_record",
             "parse_error",
         )
     )
+    sentence = None
+    number = 0
+    follows = False
     for record in source.records("records"):
-        if record.cells["parse_error"]:
+        if record.number != sentence:
+            sentence, number, follows = record.number, 0, False
+        if record.cells[INDEX]:
+            number += 1
+            ccpl_write(
+                record,
+                out,
+                number,
+                (NS_ELEMENT if follows else "", ccpl_token(record.cells)),
+            )
+            follows = json.loads(record.cells["ns"])
+        elif record.cells["parse_error"]:
             ccpl_broken(record, out)
         else:
-            ccpl_tokens(record, out)
+            for preceding in ccpl_chunks(record):
+                number += 1
+                ccpl_write(record, out, number, preceding)
 
 
 def kaikki(source: RawSource, out: WordTable) -> None:

@@ -220,10 +220,10 @@ def export_table(
         if reshaped
         else list(first["json_columns"])
     )
-    if reshaped:
+    if tokens:
+        summary.update(tokens.describe())
+    elif reshaped:
         summary.update(reshaped.described(first))
-        if tokens:
-            summary.update(tokens.describe())
     return summary
 
 

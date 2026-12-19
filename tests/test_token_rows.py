@@ -7,11 +7,9 @@ import pytest
 import yaml
 
 from polmorfex.pipeline.ccpl_table import (
-    SENTENCE_COLUMNS,
     TOKEN_ROWS,
     split_record,
 )
-from polmorfex.pipeline.lifted_tables import join_cells
 from polmorfex.pipeline.source_words import (
     TOKEN_ROWS as SOURCE_TOKEN_ROWS,
 )
@@ -20,7 +18,11 @@ from polmorfex.pipeline.source_words import (
     export_source_words,
 )
 from polmorfex.pipeline.token_rows import INDEX, RECORD, TokenRows
-from polmorfex.pipeline.word_extraction import read_raw_records
+from polmorfex.pipeline.word_extraction import (
+    RawSource,
+    extract_words,
+    read_raw_records,
+)
 from tests.test_base_lemmas_and_relations import write_manifest
 
 if TYPE_CHECKING:
@@ -62,7 +64,6 @@ def test_ccpl_tokens_have_a_row_each_with_their_space_flag() -> None:
     assert {r["id"] for r in rows} == {"s1"}
     assert {r["dataset"] for r in rows} == {"ccpl"}
     assert all(r["lex"] == r["chunk"] == "" for r in rows)
-    assert TOKEN_ROWS.regroup(rows) == cells
 
 
 def test_ccpl_cells_of_the_sentence_get_a_row_of_their_own() -> None:
@@ -73,7 +74,6 @@ def test_ccpl_cells_of_the_sentence_get_a_row_of_their_own() -> None:
     assert [r[INDEX] for r in rows] == ["1", ""]
     assert rows[1]["lex"] == cells["lex"]
     assert rows[1]["tok.children"] == rows[1]["ns"] == ""
-    assert TOKEN_ROWS.regroup(rows) == cells
 
 
 def test_a_sentence_without_tokens_keeps_a_row() -> None:
@@ -82,26 +82,12 @@ def test_a_sentence_without_tokens_keeps_a_row() -> None:
         rows = TOKEN_ROWS.explode(cells, 3)
         assert len(rows) == 1
         assert rows[0][INDEX] == ""
-        assert TOKEN_ROWS.regroup(rows) == cells
 
 
 def error_record() -> dict[str, str]:
     """Return a Stage 00a CCPL row of a document that did not parse."""
     record = {"parse_error": "mismatched tag", "raw_xml": "<orth>a</orth>"}
     return {"id": "", "record": json.dumps(record), "dataset": "ccpl"}
-
-
-def test_rows_come_back_as_the_row_of_stage_00a() -> None:
-    """Joining the lifted columns restores the original ``tok``."""
-    cells = sentence([token("a"), {"tag": "ns"}, token("b")])
-    back = TOKEN_ROWS.regroup(TOKEN_ROWS.explode(cells, 1))
-    summary = {"list_columns": {"tok": ["tag", "text", "tail", "children"]}}
-    names = ["id", "tok", "ns", "lex", "chunk", "parse_error", "raw_xml"]
-    joined = join_cells(back, [*names, "dataset"], summary)
-    tokens = json.loads(joined["tok"])
-    assert [t["children"][0]["text"] for t in tokens] == ["a", "b"]
-    assert json.loads(joined["ns"]) == [0]
-    assert list(SENTENCE_COLUMNS) == [*names, "dataset"]
 
 
 @pytest.mark.parametrize(
@@ -122,13 +108,6 @@ def test_lists_of_unequal_length_are_refused() -> None:
         TOKEN_ROWS.explode(cells, 1)
 
 
-def test_rows_in_the_wrong_order_are_refused() -> None:
-    """Token numbers must run from 1 without a gap."""
-    rows = TOKEN_ROWS.explode(sentence([token("a"), token("b")]), 1)
-    with pytest.raises(ValueError, match="out of order"):
-        TOKEN_ROWS.regroup(rows[::-1])
-
-
 def test_nkjp1m_tokens_are_scalars_of_their_columns() -> None:
     """Each token has its form, lemma and tags in one JSON value."""
     nkjp = SOURCE_TOKEN_ROWS["nkjp1m"]
@@ -147,7 +126,6 @@ def test_nkjp1m_tokens_are_scalars_of_their_columns() -> None:
         ('"Kot"', "false", "nkjp1m"),
         ('"śpi"', "true", "nkjp1m"),
     ]
-    assert nkjp.regroup(rows) == cells
 
 
 def test_the_summary_describes_the_rows() -> None:
@@ -179,10 +157,8 @@ def write_nkjp(root: Path, sentences: list[dict[str, Any]]) -> None:
     )
 
 
-def test_export_writes_rows_of_tokens_and_reads_sentences(
-    tmp_path: Path,
-) -> None:
-    """The table has a row for each token; the reader regroups them."""
+def export_nkjp(tmp_path: Path) -> tuple[Path, dict[str, Any]]:
+    """Run Stage 00b over two NKJP1M sentences."""
     sentences = [
         {
             "cposes": ["N", "V"],
@@ -218,19 +194,155 @@ def test_export_writes_rows_of_tokens_and_reads_sentences(
     )
     directory = result.summary_path.parent
     summary = yaml.safe_load((directory / "SUMMARY.yaml").read_text("utf-8"))
-    entry = summary["tables"]["nkjp1m"]["nkjp1m"]["records"]
-    table = directory / entry["path"]
-    header, *lines = table.read_text(encoding="utf-8").splitlines()
-    assert header.split("\t") == [RECORD, INDEX, *NKJP_COLUMNS, "dataset"]
-    assert [line.split("\t")[:2] for line in lines] == [
+    return directory, summary["tables"]["nkjp1m"]
+
+
+def test_export_writes_a_row_for_each_nkjp1m_token(tmp_path: Path) -> None:
+    """The table has the sentence and token numbers first."""
+    directory, tables = export_nkjp(tmp_path)
+    entry = tables["nkjp1m"]["records"]
+    lines = (directory / entry["path"]).read_text("utf-8").splitlines()
+    assert lines[0].split("\t") == [RECORD, INDEX, *NKJP_COLUMNS, "dataset"]
+    assert [line.split("\t")[:2] for line in lines[1:]] == [
         ["1", "1"],
         ["1", "2"],
         ["2", "1"],
     ]
-    assert entry["rows"] == len(lines)
+    assert entry["rows"] == len(lines) - 1
     assert entry["token_rows"]["columns"] == NKJP_COLUMNS
-    records = list(read_raw_records(table, "nkjp1m", "records", entry))
-    assert [r.number for r in records] == [1, 2]
-    assert json.loads(records[0].cells["tokens"]) == ["Kot", "śpi"]
-    assert json.loads(records[0].cells["nps"]) == [False, True]
-    assert json.loads(records[1].cells["lemmas"]) == ["pies"]
+
+
+def test_the_reader_gives_a_record_for_each_row_of_tokens(
+    tmp_path: Path,
+) -> None:
+    """Rows are not put back together; the number is the sentence."""
+    directory, tables = export_nkjp(tmp_path)
+    entry = tables["nkjp1m"]["records"]
+    records = list(
+        read_raw_records(directory / entry["path"], "nkjp1m", "records", entry)
+    )
+    assert [r.number for r in records] == [1, 1, 2]
+    assert [r.cells["tokens"] for r in records] == [
+        '"Kot"',
+        '"śpi"',
+        '"Pies"',
+    ]
+    assert [r.cells["nps"] for r in records] == ["false", "true", "false"]
+
+
+def extract(directory: Path, tables: dict[str, Any], tmp: Path) -> list[Any]:
+    """Return the rows of the word table of the NKJP1M export."""
+    scratch = tmp / "scratch"
+    scratch.mkdir()
+    table = extract_words(RawSource(directory, "nkjp1m", tables), scratch)
+    header, *lines = table.read_text(encoding="utf-8").splitlines()
+    return [
+        dict(zip(header.split("\t"), line.split("\t"), strict=True))
+        for line in lines
+    ]
+
+
+def test_words_of_nkjp1m_are_found_from_the_rows_of_tokens(
+    tmp_path: Path,
+) -> None:
+    """Each token is a word with its own cells and its sentence."""
+    directory, tables = export_nkjp(tmp_path)
+    rows = extract(directory, tables, tmp_path)
+    assert [(r["word"], r["source_row"], r["token_index"]) for r in rows] == [
+        ("Kot", "1", "1"),
+        ("śpi", "1", "2"),
+        ("Pies", "2", "1"),
+    ]
+    assert [r["lemmas"] for r in rows] == ['"kot"', '"spać"', '"pies"']
+    assert [r["nps"] for r in rows] == ["false", "true", "false"]
+
+
+def write_ccpl(root: Path, records: list[dict[str, Any]]) -> None:
+    """Write a Stage 00a export of CCPL, one file."""
+    name = "ccpl.zip"
+    path = root / "ccpl" / name / "records.jsonl"
+    path.parent.mkdir(parents=True)
+    path.write_text(
+        "".join(json.dumps(row) + "\n" for row in records), encoding="utf-8"
+    )
+    columns = [
+        "member",
+        "layer",
+        "node_path",
+        "tag",
+        "id",
+        "record",
+        "dataset",
+    ]
+    table = {
+        "path": path.relative_to(root).as_posix(),
+        "columns": columns,
+        "json_columns": ["record"],
+    }
+    (root / "SUMMARY.yaml").write_text(
+        yaml.safe_dump({"tables": {"ccpl": {name: {"records": table}}}}),
+        encoding="utf-8",
+    )
+
+
+def test_ccpl_words_are_found_from_the_rows_of_tokens(
+    tmp_path: Path,
+) -> None:
+    """The space flag of a token goes to the next, chunks come last."""
+    chunk = {"tag": "chunk", "children": [token("c"), token("d")]}
+    records = [
+        {**ccpl_record([token("a"), {"tag": "ns"}, token("b"), chunk])},
+        {**ccpl_record([token("e")]), "id": "s2"},
+        {
+            "id": "s3",
+            "record": json.dumps(
+                {"parse_error": "bad", "raw_xml": "<orth>x</orth>"}
+            ),
+            "dataset": "ccpl",
+        },
+    ]
+    rows = [
+        {
+            "member": "m",
+            "layer": "l",
+            "node_path": "p",
+            "tag": "t",
+            **r,
+            "record": json.loads(r["record"]),
+        }
+        for r in records
+    ]
+    sources = tmp_path / "sources"
+    write_manifest(sources / "lexical" / "ccpl", ["ccpl.zip"], "git")
+    write_ccpl(tmp_path / "raw", rows)
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=tmp_path / "words",
+            sources=("ccpl",),
+        )
+    )
+    directory = result.summary_path.parent
+    summary = yaml.safe_load((directory / "SUMMARY.yaml").read_text("utf-8"))
+    tables = summary["tables"]["ccpl"]
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    table = extract_words(RawSource(directory, "ccpl", tables), scratch)
+    header, *lines = table.read_text(encoding="utf-8").splitlines()
+    found = [
+        dict(zip(header.split("\t"), line.split("\t"), strict=True))
+        for line in lines
+    ]
+    assert [
+        (r["word"], r["source_row"], r["token_index"], r["preceding_ns"])
+        for r in found
+    ] == [
+        ("a", "1", "1", ""),
+        ("b", "1", "2", '{"tag":"ns"}'),
+        ("c", "1", "3", ""),
+        ("d", "1", "4", ""),
+        ("e", "2", "1", ""),
+        ("x", "3", "1", ""),
+    ]
+    assert found[-1]["parse_error"] == "bad"

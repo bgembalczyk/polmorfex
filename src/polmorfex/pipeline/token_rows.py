@@ -19,7 +19,7 @@ from typing import TYPE_CHECKING, Any, NoReturn
 from polmorfex.pipeline.lifted_tables import json_text
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Mapping, Sequence
+    from collections.abc import Mapping, Sequence
 
 SUMMARY_KEY = "token_rows"
 RECORD = "sentence"
@@ -67,10 +67,6 @@ class TokenRows:
         if described is None:
             return None
         return cls(tuple(described["columns"]), tuple(described["positions"]))
-
-    def sentence_columns(self, columns: Sequence[str]) -> list[str]:
-        """Return the columns of the sentences of token ``columns``."""
-        return [name for name in columns if name not in {RECORD, INDEX}]
 
     def explode(
         self, cells: Mapping[str, str], number: int
@@ -139,30 +135,3 @@ class TokenRows:
         ):
             refuse(f"{name} marks a token twice or outside the sentence")
         return set(found)
-
-    def regroup(self, rows: Iterable[Mapping[str, str]]) -> dict[str, str]:
-        """Return the cells of a sentence made of its ``rows``."""
-        rows = list(rows)
-        tokens = [row for row in rows if row[INDEX]]
-        if len(rows) - len(tokens) > 1 or any(
-            row[INDEX] != str(position)
-            for position, row in enumerate(tokens, start=1)
-        ):
-            refuse(f"rows of sentence {rows[0][RECORD]} are out of order")
-        cells: dict[str, str] = {}
-        for name in self.sentence_columns(list(rows[0])):
-            if name in self.columns:
-                cells[name] = json_text([json.loads(r[name]) for r in tokens])
-            elif name in self.positions:
-                found = [
-                    position
-                    for position, row in enumerate(tokens)
-                    if json.loads(row[name])
-                ]
-                cells[name] = json_text(found)
-            else:
-                cells[name] = next((r[name] for r in rows if r[name]), "")
-        for name in (*self.columns, *self.positions):
-            if cells.get(name) == "[]":
-                cells[name] = ""
-        return cells
