@@ -184,6 +184,54 @@ Analiza (stan `HEAD` po `4ea9111`):
   `agents/wiki/architektura.md` i zatwierdzić osobno przez
   `git -C agents`.
 
+### REF-05 — `compound_detection/__init__.py` bez importów spoza pakietu
+
+- [ ] Usunąć z `src/polmorfex/pipeline/compound_detection/__init__.py`
+  importy (i odpowiadające im wpisy w `__all__`) pochodzące spoza
+  `src/polmorfex/pipeline/compound_detection/`.
+
+Analiza (stan `HEAD` po `315fe6e`):
+
+- Importów spoza pakietu jest dwa bloki:
+  - `from polmorfex.pipeline.constants import COMPOUND_COLUMNS,
+    PREFIX_SUFFIX_TABLE, PREFIX_TABLE, SUFFIX_TABLE`,
+  - `from polmorfex.pipeline.types import Chain, ParentRel`.
+  Do usunięcia razem z sześcioma nazwami w `__all__` (`COMPOUND_COLUMNS`,
+  `PREFIX_SUFFIX_TABLE`, `PREFIX_TABLE`, `SUFFIX_TABLE`, `Chain`,
+  `ParentRel`). Importy wewnątrz pakietu (`dataclasses`, `functions`)
+  zostają.
+- Jedyny zewnętrzny użytkownik tych re-eksportów to
+  `src/polmorfex/pipeline/__init__.py`, który importuje `Chain` z
+  `polmorfex.pipeline.compound_detection` (i ma go w swoim `__all__`).
+  Trzeba to przepiąć na `from polmorfex.pipeline.types import Chain`;
+  publiczne API `polmorfex.pipeline.Chain` ma zostać bez zmian. Pozostałych
+  pięciu nazw nikt spoza pakietu nie importuje z `compound_detection`
+  (`runner.py` i `tests/test_compound_detection.py` biorą tylko
+  `CompoundDetectionOptions`, `CompoundDetectionResult`,
+  `detect_compounds`, `find_compound_chain`). `functions.py` pakietu
+  importuje stałe i aliasy bezpośrednio z `polmorfex.pipeline.constants` i
+  `polmorfex.pipeline.types`, więc nic w nim się nie zmienia.
+- Kolejność kroków: najpierw zmienić import w `pipeline/__init__.py`, potem
+  usunąć re-eksporty (odwrotnie przejściowo psuje import pakietu
+  `polmorfex.pipeline`). Sprawdzić `grep -rn "compound_detection import"`
+  w `src` i `tests`, czy nikt inny nie czyta tych nazw z pakietu.
+- Zakres do rozważenia (poza tym zadaniem): ten sam wzorzec, czyli
+  re-eksport z `polmorfex.pipeline.types`, `polmorfex.pipeline.constants`
+  lub `core`, mają `__init__.py` pakietów `inflectional_segmentation`,
+  `manual_segmentations`, `morph_inventory`, `morph_stats`, `polish_wfn`,
+  `relation_partition`, `relations`, `word_relations` i `words`. Część z
+  nich powstała przy scalaniu aliasów w commicie `1cc89e9`. Czy zrobić to
+  samo tam, ustalić z zamawiającym; `tests/test_words.py` importuje `Facts`
+  z `polmorfex.pipeline.words`, więc przy `words` potrzebna będzie
+  poprawka testu.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest`; do tego `uv run python -c "import polmorfex.pipeline"`, bo
+  przeoczony import zewnętrzny wyjdzie dopiero przy imporcie pakietu.
+  Zmiana nie dotyka zachowania potoku, więc przebieg nie jest potrzebny.
+- Wiki: sprawdzić w `agents/wiki/architektura.md`, czy opis
+  `compound_detection/` nie wymienia re-eksportowanych nazw; zatwierdzić
+  osobno przez `git -C agents`.
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
