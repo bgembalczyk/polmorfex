@@ -37,38 +37,131 @@ tables:
   kaikki_enwiktionary/sample_records.tsv:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
-    rows: 67
-    bytes: 300059
-    sha256: 49116cedbca090ec015c913451e4963f8f71c31a97cee0fef34aa8433a4ec114
+    rows: 81
+    bytes: 301329
+    sha256: 9a53150ecb842d17ce0268679635b150ceb7b1aba6d870dfb3706b11966be217
     columns:
-    - antonyms
-    - categories
-    - coordinate_terms
-    - derived
-    - descendants
+    - antonyms.word
+    - antonyms.source
+    - antonyms.tags
+    - categories.name
+    - categories.kind
+    - categories.parents
+    - categories.source
+    - categories.orig
+    - categories.langcode
+    - categories._dis
+    - coordinate_terms.word
+    - coordinate_terms._dis1
+    - coordinate_terms.sense
+    - coordinate_terms.english
+    - coordinate_terms.translation
+    - derived.tags
+    - derived.word
+    - derived._dis1
+    - derived.sense
+    - derived.english
+    - derived.translation
+    - derived.roman
+    - derived.alt
+    - descendants.lang
+    - descendants.lang_code
+    - descendants.word
+    - descendants.raw_tags
+    - descendants.roman
+    - descendants.descendants
+    - descendants.sense
+    - descendants.tags
     - etymology_links
     - etymology_number
-    - etymology_templates
+    - etymology_templates.name
+    - etymology_templates.args
+    - etymology_templates.expansion
     - etymology_text
-    - forms
-    - head_templates
-    - hypernyms
+    - forms.form
+    - forms.source
+    - forms.tags
+    - forms.links
+    - forms.head_nr
+    - forms.roman
+    - forms.raw_tags
+    - head_templates.name
+    - head_templates.args
+    - head_templates.expansion
+    - hypernyms.word
+    - hypernyms.source
+    - hypernyms._dis1
     - hyphenation
-    - hyphenations
-    - hyponyms
-    - inflection_templates
-    - info_templates
-    - lang
-    - lang_code
-    - meronyms
+    - hyphenations.parts
+    - hyponyms.word
+    - hyponyms.source
+    - hyponyms._dis1
+    - inflection_templates.name
+    - inflection_templates.args
+    - info_templates.args
+    - info_templates.name
+    - info_templates.extra_data
+    - info_templates.expansion
+    - meronyms.word
+    - meronyms.source
+    - meronyms._dis1
+    - meronyms.sense
+    - meronyms.english
+    - meronyms.translation
     - original_title
     - pos
-    - related
-    - senses
-    - sounds
+    - related.tags
+    - related.word
+    - related._dis1
+    - related.sense
+    - related.english
+    - related.translation
+    - related.source
+    - related.roman
+    - senses.links
+    - senses.glosses
+    - senses.tags
+    - senses.id
+    - senses.synonyms
+    - senses.antonyms
+    - senses.derived
+    - senses.categories
+    - senses.topics
+    - senses.raw_glosses
+    - senses.qualifier
+    - senses.wikipedia
+    - senses.related
+    - senses.examples
+    - senses.coordinate_terms
+    - senses.form_of
+    - senses.alt_of
+    - senses.info_templates
+    - senses.raw_tags
+    - senses.senseid
+    - senses.wikidata
+    - senses.hypernyms
+    - senses.attestations
+    - senses.head_nr
+    - senses.hyponyms
+    - senses.holonyms
+    - senses.meronyms
+    - senses.taxonomic
+    - sounds.ipa
+    - sounds.rhymes
+    - sounds.tags
+    - sounds.note
+    - sounds.homophone
+    - sounds.other
+    - sounds.audio
+    - sounds.ogg_url
+    - sounds.mp3_url
     - source
-    - synonyms
-    - wikipedia
+    - synonyms.word
+    - synonyms.source
+    - synonyms._dis1
+    - synonyms.tags
+    - synonyms.english
+    - synonyms.translation
     - word
     - dataset
     - sources
