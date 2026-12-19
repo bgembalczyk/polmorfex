@@ -16,7 +16,7 @@ from polmorfex.core.morphology.split_reason import SplitReason
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
 
-    from polmorfex.core.morphology.types import Pair, Split
+    from polmorfex.core.types import Pair, Split
 
 
 def clean(value: str) -> str:
