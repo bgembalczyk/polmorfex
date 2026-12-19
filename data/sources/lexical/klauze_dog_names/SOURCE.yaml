@@ -36,8 +36,8 @@ files:
       pages: 16
   - path: names.tsv
     storage: local
-    sha256: e308bb9ef6bdeae87dee2e5771d47173645561ddca4ccfa9012ccfa31d8d04a6
-    bytes: 5079
+    sha256: ba5443c0f9f2d1bbc8d1f22570d32c55dbeb21f501d3ca3f8a02271f43802e0f
+    bytes: 5107
     kind: name_list
     format: tsv
     encoding: utf-8
@@ -49,7 +49,7 @@ notes:
     clippings, ellipses, paradigmatic derivation and new meanings.
   - >-
     names.tsv next to the download is a local transcription of those
-    lists (columns derivative, gloss, type, affix; 109 rows), made from
+    lists (columns derivative, gloss, type, affix; 110 rows), made from
     pdftotext -layout output. fetch does not create it. type follows the
     article's sections; affix is empty where the article names none.
     Phrases such as "lampart Bałkanów" are left out.
@@ -59,3 +59,7 @@ notes:
   - >-
     The gloss is the breed name, often several words, so not every pair
     is a plain base and derivative relation. Stage 01 reads it.
+  - >-
+    Re-transcribed on 2026-12-19 after the local file was lost, again from
+    the article lists. The pair colak/kolak is split into two rows, so
+    there are 110 rows instead of 109. Checksum and size changed.
