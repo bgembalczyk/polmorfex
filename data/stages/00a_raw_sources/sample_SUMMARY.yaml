@@ -15,13 +15,13 @@ stats:
     polimorf: 8505685
     polish_wfn: 262887
     polish_youth_slang_classification: 5446
-    psychatog_mtg_slang: 249
+    psychatog_mtg_slang: 248
     sgjp: 7458563
     unisegments_metamorphosis: 200
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
     zabawa_english_loans: 548
-  total_records: 19047927
+  total_records: 19047926
 tables:
   ccpl/CCPL_rev_2.zip/sample_records.jsonl:
     path: ccpl/CCPL_rev_2.zip/sample_records.jsonl
@@ -446,19 +446,6 @@ tables:
     - html
     - text
     - strong
-    - dataset
-    - sources
-  psychatog_mtg_slang/page.json/sample_records.jsonl:
-    path: psychatog_mtg_slang/page.json/sample_records.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - content
-    - id
-    - modified
-    - title
     - dataset
     - sources
   sgjp/sgjp-20261115.tab.gz/sample_records.jsonl:
