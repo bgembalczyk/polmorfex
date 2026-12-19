@@ -499,34 +499,19 @@ def export_zip(tables: Tables, path: Path) -> None:
         if tables.source in {"ccpl", "korba"}:
             export_xml_archive(tables, archive)
         elif tables.source == "polish_wfn":
-            docs = tables.jsonl("archive_text", ("member", "line", "text"))
-            for member in archive.infolist():
-                if member.is_dir():
-                    continue
-                with archive.open(member) as raw:
-                    handle = io.TextIOWrapper(raw, encoding="utf-8")
-                    if member.filename == WFN_MEMBER:
-                        tabular(
-                            tables,
-                            handle,
-                            (
-                                "node_id",
-                                "word",
-                                "field_3",
-                                "field_4",
-                                "parent_id",
-                            ),
-                        )
-                    else:
-                        for number, line in enumerate(handle, start=1):
-                            tables.row(
-                                docs,
-                                (
-                                    member.filename,
-                                    number,
-                                    line.rstrip("\r\n"),
-                                ),
-                            )
+            # The README and sub-licences in the archive are not data.
+            with archive.open(WFN_MEMBER) as raw:
+                tabular(
+                    tables,
+                    io.TextIOWrapper(raw, encoding="utf-8"),
+                    (
+                        "node_id",
+                        "word",
+                        "field_3",
+                        "field_4",
+                        "parent_id",
+                    ),
+                )
         elif tables.source == "ban_pl":
             password = (
                 path.with_name("password.txt")

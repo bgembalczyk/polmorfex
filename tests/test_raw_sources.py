@@ -12,6 +12,7 @@ from polmorfex.pipeline.raw_sources import (
     export_raw_sources,
 )
 from polmorfex.pipeline.run_manifest import source_fingerprints
+from polmorfex.readers.lexical import WFN_MEMBER
 from polmorfex.sources import discover_manifests
 from tests.test_base_lemmas_and_relations import write_manifest
 
@@ -239,3 +240,23 @@ def test_wordnet_refuses_unknown_record_elements(tmp_path: Path) -> None:
     """Nothing but entries and synsets may be dropped silently."""
     with pytest.raises(ValueError, match="Unexpected plWordNet element"):
         export_wordnet_xml(tmp_path, '<SenseAxis id="a"/>')
+
+
+def test_polish_wfn_exports_only_the_network(tmp_path: Path) -> None:
+    """The README and sub-licences in the archive are not exported."""
+    sources = tmp_path / "sources"
+    wfn = sources / "lexical" / "polish_wfn"
+    write_manifest(wfn, ["wfn.zip"], "git")
+    with zipfile.ZipFile(wfn / "wfn.zip", "w") as archive:
+        archive.writestr(WFN_MEMBER, "1\tkot\tn\t\t\n2\tkotek\tn\t\t1\n")
+        archive.writestr("polish-wfn-0.5/README", "DATA RESOURCE\n")
+        archive.writestr("polish-wfn-0.5/sub-licenses/x-license", "Licence\n")
+    result = export_raw_sources(
+        RawSourcesOptions(
+            sources_dir=sources, output_dir=tmp_path / "raw", workers=1
+        )
+    )
+    directory = result.summary_path.parent / "polish_wfn" / "wfn.zip"
+    assert not (directory / "archive_text.jsonl").exists()
+    words = [row["word"] for row in read_jsonl(directory / "records.jsonl")]
+    assert words == ["kot", "kotek"]
