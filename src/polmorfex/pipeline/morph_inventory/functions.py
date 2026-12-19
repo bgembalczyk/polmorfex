@@ -856,9 +856,7 @@ def build_morph_inventory(
                 out, annotations, watched, public_sources
             )
         )
-    morph_tables, morph_inventory = collector.write_morph_tables(
-        out, opts.stem_sample_modulus
-    )
+    written = collector.write_morph_tables(out, opts.stem_sample_modulus)
 
     summary = {
         "stage": MORPH_INVENTORY_DIRNAME,
@@ -872,11 +870,11 @@ def build_morph_inventory(
         "pipeline_coverage": collector.coverage_summary(),
         "manual_segmentations": manual,
         "integrity": ctx.audit.summary(),
-        "morph_inventory": morph_inventory,
+        "morph_inventory": written.inventory,
         "tables": {
             "word_morphs": word_morphs_summary,
             **tables_extra,
-            **morph_tables,
+            **written.tables,
         },
     }
     write_summary_yaml(summary_path, summary)
@@ -892,16 +890,16 @@ def build_morph_inventory(
         stems_path=out / "stems.tsv",
         morph_roles_path=out / "morph_roles.tsv",
         summary_path=summary_path,
-        word_rows=collector.total_rows,
-        unique_words=collector.unique_words,
-        dual_analysis_words=collector.dual_analysis_words,
-        prefixes=len(collector.prefixes),
-        suffixes=len(collector.suffixes),
-        interfixes=len(collector.interfixes),
-        separators=len(collector.separators),
-        clitics=len(collector.clitics),
-        endings=len(collector.endings),
-        stems=len(collector.stems),
-        multi_role_morphs=collector.multi_role_morphs,
+        word_rows=collector.coverage.total_rows,
+        unique_words=collector.coverage.unique_words,
+        dual_analysis_words=collector.coverage.dual_analysis_words,
+        prefixes=len(collector.stats.prefixes),
+        suffixes=len(collector.stats.suffixes),
+        interfixes=len(collector.stats.interfixes),
+        separators=len(collector.stats.separators),
+        clitics=len(collector.stats.clitics),
+        endings=len(collector.stats.endings),
+        stems=len(collector.stats.stems),
+        multi_role_morphs=written.multi_role_morphs,
         elapsed_seconds=round(time.perf_counter() - t0, 2),
     )

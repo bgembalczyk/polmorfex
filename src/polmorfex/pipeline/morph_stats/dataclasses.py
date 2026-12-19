@@ -1,13 +1,16 @@
 """Dataclasses of the ``morph_stats`` stage."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 from polmorfex.core.constants import EMPTY_CELL
-from polmorfex.core.morphology import MORPH_SEPARATOR
+from polmorfex.core.morphology import MORPH_SEPARATOR, ZERO_ENDING
 from polmorfex.core.source_flags import format_short_sources
-from polmorfex.pipeline.morph_stats.constants import DEFAULT_EXAMPLE_LIMIT
+from polmorfex.pipeline.morph_stats.constants import (
+    DEFAULT_EXAMPLE_LIMIT,
+    TOP_PATTERNS,
+)
 from polmorfex.pipeline.morph_stats.counters import (
     add_example,
     add_pos,
@@ -15,6 +18,8 @@ from polmorfex.pipeline.morph_stats.counters import (
 )
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from polmorfex.pipeline.types import ExampleKey
 
 
@@ -241,3 +246,118 @@ class WordRecord:
             str(self.nkjp1m_freq),
             self.tags or EMPTY_CELL,
         )
+
+
+@dataclass(slots=True)
+class RoleStats:
+    """The stats of every morph, kept apart by the role it plays."""
+
+    prefixes: defaultdict[str, PrefixStats] = field(
+        default_factory=lambda: defaultdict(PrefixStats)
+    )
+    suffixes: defaultdict[str, SuffixStats] = field(
+        default_factory=lambda: defaultdict(SuffixStats)
+    )
+    interfixes: defaultdict[str, InterfixStats] = field(
+        default_factory=lambda: defaultdict(InterfixStats)
+    )
+    separators: defaultdict[str, SeparatorStats] = field(
+        default_factory=lambda: defaultdict(SeparatorStats)
+    )
+    clitics: defaultdict[str, CliticStats] = field(
+        default_factory=lambda: defaultdict(CliticStats)
+    )
+    endings: defaultdict[str, EndingStats] = field(
+        default_factory=lambda: defaultdict(EndingStats)
+    )
+    stems: defaultdict[str, StemStats] = field(
+        default_factory=lambda: defaultdict(StemStats)
+    )
+
+    def role_sets(self) -> dict[str, set[str]]:
+        """List the morphs of each role that can share a surface."""
+        return {
+            "prefix": set(self.prefixes),
+            "stem": set(self.stems),
+            "interfix": set(self.interfixes),
+            "suffix": set(self.suffixes),
+            "ending": {m for m in self.endings if m != ZERO_ENDING},
+            "clitic": set(self.clitics),
+        }
+
+    def by_role(self) -> dict[str, Mapping[str, BaseMorphStats]]:
+        """Return the stats of the roles counted in ``morph_roles``."""
+        return {
+            "prefix": self.prefixes,
+            "stem": self.stems,
+            "interfix": self.interfixes,
+            "suffix": self.suffixes,
+            "ending": self.endings,
+            "clitic": self.clitics,
+        }
+
+
+@dataclass(slots=True)
+class CoverageCounters:
+    """Count the word records seen, by source, length and pattern."""
+
+    total_rows: int = 0
+    citation_rows: int = 0
+    nkjp1m_rows: int = 0
+    nkjp1m_freq_total: int = 0
+    unique_words: int = 0
+    dual_analysis_words: int = 0
+    by_analysis_source: Counter[str] = field(default_factory=Counter)
+    by_morph_count: Counter[int] = field(default_factory=Counter)
+    by_morph_pattern: Counter[str] = field(default_factory=Counter)
+    last_word: str = ""
+    last_word_counted_dual: bool = False
+
+    def update(self, rec: WordRecord, *, in_nkjp: bool) -> None:
+        """Count one record; words come in sorted order."""
+        self.total_rows += 1
+        if rec.word != self.last_word:
+            self.unique_words += 1
+            self.last_word = rec.word
+            self.last_word_counted_dual = False
+        elif not self.last_word_counted_dual:
+            self.dual_analysis_words += 1
+            self.last_word_counted_dual = True
+        if rec.is_citation:
+            self.citation_rows += 1
+        if in_nkjp:
+            self.nkjp1m_rows += 1
+        self.nkjp1m_freq_total += rec.nkjp1m_freq
+        self.by_analysis_source[rec.analysis_source] += 1
+        self.by_morph_count[len(rec.pieces)] += 1
+        self.by_morph_pattern[rec.types_str()] += 1
+
+    def summary(self, base_lemmas: int) -> dict[str, object]:
+        """Return word coverage and pattern stats for SUMMARY.yaml."""
+        top_patterns = dict(self.by_morph_pattern.most_common(TOP_PATTERNS))
+        return {
+            "base_lemmas": base_lemmas,
+            "supported_word_rows": self.total_rows,
+            "supported_unique_words": self.unique_words,
+            "dual_analysis_words": self.dual_analysis_words,
+            "citation_rows": self.citation_rows,
+            "nkjp1m_rows": self.nkjp1m_rows,
+            "nkjp1m_freq_total": self.nkjp1m_freq_total,
+            "by_analysis_source": dict(
+                sorted(self.by_analysis_source.items())
+            ),
+            "by_morph_count": {
+                str(count): total
+                for count, total in sorted(self.by_morph_count.items())
+            },
+            "top_morph_patterns": top_patterns,
+        }
+
+
+@dataclass(frozen=True, slots=True)
+class WrittenMorphTables:
+    """What writing the morph tables left for the stage summary."""
+
+    tables: dict[str, dict[str, object]]
+    inventory: dict[str, object]
+    multi_role_morphs: int
