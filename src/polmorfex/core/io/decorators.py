@@ -2,7 +2,6 @@
 
 from dataclasses import replace
 from functools import wraps
-from pathlib import Path
 from typing import TYPE_CHECKING, Protocol, cast
 
 from polmorfex.core.io.constants import FINALIZER
@@ -14,6 +13,7 @@ from polmorfex.core.io.utils import relocate, roots
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+    from pathlib import Path
 
     from _typeshed import DataclassInstance
 

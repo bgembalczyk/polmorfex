@@ -5,7 +5,6 @@ import fcntl
 import os
 import shutil
 from contextlib import ExitStack, contextmanager
-from pathlib import Path
 from typing import TYPE_CHECKING
 
 from polmorfex.core.io.constants import (
@@ -18,6 +17,7 @@ from polmorfex.core.io.constants import (
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
+    from pathlib import Path
 
 
 @contextmanager
