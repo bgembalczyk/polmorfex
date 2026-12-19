@@ -14,14 +14,14 @@ stats:
     plwordnet: 427977
     polimorf: 8505685
     polish_wfn: 262887
-    polish_youth_slang_classification: 5446
+    polish_youth_slang_classification: 5422
     psychatog_mtg_slang: 248
     sgjp: 7458563
     unisegments_metamorphosis: 200
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
     zabawa_english_loans: 548
-  total_records: 19047926
+  total_records: 19047902
 tables:
   ccpl/CCPL_rev_2.zip/sample_records.jsonl:
     path: ccpl/CCPL_rev_2.zip/sample_records.jsonl
@@ -283,17 +283,6 @@ tables:
     - parent_id
     - dataset
     - sources
-  polish_youth_slang_classification/test.parquet/sample_metadata.jsonl:
-    path: polish_youth_slang_classification/test.parquet/sample_metadata.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - key
-    - value_base64
-    - dataset
-    - sources
   polish_youth_slang_classification/test.parquet/sample_records.jsonl:
     path: polish_youth_slang_classification/test.parquet/sample_records.jsonl
     storage: git
@@ -307,29 +296,6 @@ tables:
     - powiązana data
     - tekst
     - sentyment
-    - dataset
-    - sources
-  polish_youth_slang_classification/test.parquet/sample_schema.jsonl:
-    path: polish_youth_slang_classification/test.parquet/sample_schema.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - field
-    - type
-    - nullable
-    - dataset
-    - sources
-  polish_youth_slang_classification/train.parquet/sample_metadata.jsonl:
-    path: polish_youth_slang_classification/train.parquet/sample_metadata.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - key
-    - value_base64
     - dataset
     - sources
   polish_youth_slang_classification/train.parquet/sample_records.jsonl:
@@ -347,29 +313,6 @@ tables:
     - sentyment
     - dataset
     - sources
-  polish_youth_slang_classification/train.parquet/sample_schema.jsonl:
-    path: polish_youth_slang_classification/train.parquet/sample_schema.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - field
-    - type
-    - nullable
-    - dataset
-    - sources
-  polish_youth_slang_classification/validation.parquet/sample_metadata.jsonl:
-    path: polish_youth_slang_classification/validation.parquet/sample_metadata.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - key
-    - value_base64
-    - dataset
-    - sources
   polish_youth_slang_classification/validation.parquet/sample_records.jsonl:
     path: polish_youth_slang_classification/validation.parquet/sample_records.jsonl
     storage: git
@@ -383,18 +326,6 @@ tables:
     - powiązana data
     - tekst
     - sentyment
-    - dataset
-    - sources
-  polish_youth_slang_classification/validation.parquet/sample_schema.jsonl:
-    path: polish_youth_slang_classification/validation.parquet/sample_schema.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - field
-    - type
-    - nullable
     - dataset
     - sources
   psychatog_mtg_slang/sample_paragraphs.jsonl:
