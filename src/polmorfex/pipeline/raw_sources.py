@@ -1,6 +1,5 @@
 """Export source-native data before any linguistic normalization."""
 
-import base64
 import csv
 import gzip
 import html
@@ -275,7 +274,11 @@ def write_json_paragraphs(
 
 
 def export_parquet(tables: Tables, path: Path) -> None:
-    """Export native Parquet records and schema as JSONL."""
+    """Export the native Parquet records as JSONL.
+
+    The Arrow schema and the file metadata describe the file, not the
+    language, so they are not exported.
+    """
     import pyarrow.parquet as pq  # noqa: PLC0415
 
     parquet = pq.ParquetFile(path)
@@ -289,15 +292,6 @@ def export_parquet(tables: Tables, path: Path) -> None:
         ),
         columns,
     )
-    meta = tables.jsonl("schema", ("field", "type", "nullable"))
-    for field in parquet.schema_arrow:
-        tables.row(meta, (field.name, str(field.type), field.nullable))
-    metadata = tables.jsonl("metadata", ("key", "value_base64"))
-    for key, value in (parquet.metadata.metadata or {}).items():
-        tables.row(
-            metadata,
-            (key.decode("utf-8"), base64.b64encode(value).decode("ascii")),
-        )
 
 
 def text_lines(tables: Tables, lines: Iterable[str]) -> None:

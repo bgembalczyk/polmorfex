@@ -347,3 +347,30 @@ def test_nkjp1m_splits_become_one_table_with_a_split_column(
     summary = yaml.safe_load(result.summary_path.read_text("utf-8"))
     assert list(summary["tables"]["nkjp1m"]) == ["nkjp1m"]
     assert sorted(summary["input_files"]["nkjp1m"]) == sorted(names)
+
+
+def test_parquet_exports_records_without_schema_or_metadata(
+    tmp_path: Path,
+) -> None:
+    """The Arrow schema and file metadata are not language data."""
+    import pyarrow as pa  # noqa: PLC0415
+    import pyarrow.parquet as pq  # noqa: PLC0415
+
+    sources = tmp_path / "sources"
+    slang = sources / "texts" / "polish_youth_slang_classification"
+    write_manifest(slang, ["train.parquet"], "git")
+    table = pa.table({"słowo slangowe": ["furta"], "sentyment": [1]})
+    pq.write_table(table, slang / "train.parquet")
+    result = export_raw_sources(
+        RawSourcesOptions(
+            sources_dir=sources, output_dir=tmp_path / "raw", workers=1
+        )
+    )
+    directory = (
+        result.summary_path.parent / "polish_youth_slang_classification"
+    )
+    assert sorted(path.name for path in directory.iterdir()) == [
+        "records.jsonl",
+        "sample_records.jsonl",
+    ]
+    assert read_jsonl(directory / "records.jsonl")[0]["sentyment"] == 1
