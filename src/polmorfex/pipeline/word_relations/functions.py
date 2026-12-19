@@ -30,7 +30,11 @@ from polmorfex.core.source_flags import (
     public_source_mask,
 )
 from polmorfex.pipeline.parsed_sources import parsed_word_inputs
-from polmorfex.pipeline.polish_wfn import merge_polish_wfn, write_wfn_deferred
+from polmorfex.pipeline.polish_wfn import (
+    AFFIX_LISTS,
+    merge_polish_wfn,
+    write_wfn_deferred,
+)
 from polmorfex.pipeline.relation_partition import (
     DerivMeta,
     is_abbreviation_only,
@@ -195,9 +199,11 @@ def collect_inflections(
         inputs = [
             (flags[source], partial(rich_records, reader))
             for source, reader in parsed_word_inputs(
-                opts.parsed_sources_dir, workers
+                opts.parsed_sources_dir,
+                workers,
+                columns=("form", "inflection"),
+                source_ids=flags,
             )
-            if source in flags
         ]
     else:
         inputs = [
@@ -278,7 +284,16 @@ def load_derivations(
     wfn_links = None
     source_ids = None
     if opts.parsed_sources_dir is not None:
-        inputs = parsed_word_inputs(opts.parsed_sources_dir, workers)
+        inputs = parsed_word_inputs(
+            opts.parsed_sources_dir,
+            workers,
+            columns=("links", "affix", "base_pos", "pos"),
+            source_ids={
+                "morphynet",
+                "polish_wfn",
+                *(s for s, _ in AFFIX_LISTS),
+            },
+        )
         source_ids = frozenset(source for source, _ in inputs)
         morphynet_rows = parsed_morphynet_rows(
             reader for source, reader in inputs if source == "morphynet"

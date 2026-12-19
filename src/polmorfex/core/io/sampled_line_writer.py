@@ -29,42 +29,41 @@ def thinning_hash(key: str) -> int:
     return int.from_bytes(digest, "big")
 
 
-class SampledLineWriter:
-    """Stream complete records and a bounded sample."""
+class LineSampler:
+    """Keep a deterministic, bounded sample of consecutive records."""
 
     def __init__(
         self,
         stack: ExitStack,
-        paths: tuple[Path, Path],
-        columns: Sequence[str],
+        sample_path: Path,
         sample_columns: Sequence[str],
+        line_hash: Callable[[str], int],
     ) -> None:
-        """Open two line-oriented files and initialize the sampler."""
+        """Open the sample file and initialize the sampler."""
         self._level = 0
         self._bytes = 0
         self._kept: list[tuple[int, int, str]] = []
         self._reserve: list[tuple[int, int, str]] = []
         self._reserve_open = True
-        self.path, self.sample_path = paths
-        self.columns = list(columns)
+        self.sample_path = sample_path
         self.sample_columns = list(sample_columns)
+        self._hash = line_hash
         self.rows = 0
         self.sample_rows = 0
         self._buffer: list[tuple[str, bool, int]] = []
-        self.path.parent.mkdir(parents=True, exist_ok=True)
         self.sample_path.parent.mkdir(parents=True, exist_ok=True)
-        self._full = stack.enter_context(self.path.open("w", encoding="utf-8"))
         self._sample = stack.enter_context(
             self.sample_path.open("w", encoding="utf-8")
         )
         stack.callback(self._finish_sample)
 
-    def _line_hash(self, line: str) -> int:
-        return thinning_hash(line.rstrip("\n"))
+    def write_header(self) -> None:
+        """Write the header when sampling a TSV."""
+        self._sample.write("\t".join(self.sample_columns) + "\n")
 
     def _write_sample(self, line: str, row: int) -> None:
         """Keep ``line`` unless the current thinning level drops it."""
-        digest = self._line_hash(line)
+        digest = self._hash(line)
         if digest % (1 << self._level):
             return
         self._kept.append((digest, row, line))
@@ -135,15 +134,14 @@ class SampledLineWriter:
         self._kept.clear()
         self._reserve.clear()
 
-    def _emit_line(
+    def sample(
         self,
-        line: str,
         *,
         sampled: bool,
         public_line: Callable[[], str | None],
         key_hash: Callable[[], int],
     ) -> None:
-        self._full.write(line)
+        """Count a record and keep its public line if selected."""
         self.rows += 1
         if self.rows == FULL_SAMPLE_LIMIT + 1:
             self._flush_buffer()
@@ -164,6 +162,51 @@ class SampledLineWriter:
         elif sampled:
             self._write_sample(public, self.rows)
 
+    def sample_summary(self, root: Path) -> dict[str, object]:
+        """Describe the closed sample for the stage summary."""
+        return {
+            "path": self.sample_path.relative_to(root).as_posix(),
+            "storage": "git",
+            "rows": self.sample_rows,
+            "bytes": self.sample_path.stat().st_size,
+            "sha256": compute_sha256(self.sample_path),
+            "columns": self.sample_columns,
+        }
+
+
+class SampledLineWriter(LineSampler):
+    """Stream complete records and a bounded sample."""
+
+    def __init__(
+        self,
+        stack: ExitStack,
+        paths: tuple[Path, Path],
+        columns: Sequence[str],
+        sample_columns: Sequence[str],
+    ) -> None:
+        """Open the full file and its sample."""
+        self.path, sample_path = paths
+        self.columns = list(columns)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self._full = stack.enter_context(self.path.open("w", encoding="utf-8"))
+        super().__init__(stack, sample_path, sample_columns, self._line_hash)
+
+    def _line_hash(self, line: str) -> int:
+        return thinning_hash(line.rstrip("\n"))
+
+    def _emit_line(
+        self,
+        line: str,
+        *,
+        sampled: bool,
+        public_line: Callable[[], str | None],
+        key_hash: Callable[[], int],
+    ) -> None:
+        self._full.write(line)
+        self.sample(
+            sampled=sampled, public_line=public_line, key_hash=key_hash
+        )
+
     def summary(self, root: Path) -> dict[str, object]:
         """Describe the closed files for the stage summary."""
         return {
@@ -173,12 +216,5 @@ class SampledLineWriter:
             "bytes": self.path.stat().st_size,
             "sha256": compute_sha256(self.path),
             "columns": self.columns,
-            "sample_file": {
-                "path": self.sample_path.relative_to(root).as_posix(),
-                "storage": "git",
-                "rows": self.sample_rows,
-                "bytes": self.sample_path.stat().st_size,
-                "sha256": compute_sha256(self.sample_path),
-                "columns": self.sample_columns,
-            },
+            "sample_file": self.sample_summary(root),
         }

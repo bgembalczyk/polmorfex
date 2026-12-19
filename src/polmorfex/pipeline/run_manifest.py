@@ -33,8 +33,8 @@ PACKAGE = Path(__file__).resolve().parents[1]
 CODE_GROUPS = {
     "00a": ("raw_sources.py", "parsed_sources.py"),
     "00b": ("source_words.py",),
-    "00c": ("parsed_sources.py", "normalized_words.py"),
-    "01": ("words", "parsed_sources.py"),
+    "00c": ("parsed_sources.py", "parsed_parquet.py", "normalized_words.py"),
+    "01": ("words", "parsed_sources.py", "parsed_parquet.py"),
     "02": (
         "word_relations",
         "relations",
@@ -43,6 +43,7 @@ CODE_GROUPS = {
         "polish_wfn",
         "words",
         "parsed_sources.py",
+        "parsed_parquet.py",
     ),
     "03a": ("base_lemmas",),
     "03b": ("derivational_segmentation",),

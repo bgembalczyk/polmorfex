@@ -2,12 +2,22 @@
 
 from typing import TYPE_CHECKING
 
+import pyarrow.parquet as pq
+
+from polmorfex.pipeline import parsed_parquet
 from polmorfex.pipeline.normalized_words import ADAPTERS
+from polmorfex.pipeline.parsed_parquet import (
+    PARQUET_FILENAME,
+    parquet_readers,
+    write_parquet,
+)
 from polmorfex.pipeline.parsed_sources import (
+    COLUMNS,
     ParsedSourcesOptions,
     decode,
     encode,
     parse_sources,
+    parsed_word_inputs,
 )
 from polmorfex.pipeline.source_words import SOURCE_READERS
 from polmorfex.readers import READERS_BY_ID, Entry
@@ -16,8 +26,12 @@ from tests.test_base_lemmas_and_relations import write_manifest
 if TYPE_CHECKING:
     from pathlib import Path
 
+    import pytest
 
-def test_entry_export_round_trips_source_values() -> None:
+
+def test_entry_export_round_trips_source_values(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """Tabs, quotes, line breaks and grouped lemmas stay lossless."""
     entry = Entry(
         'słowo\n"\\',
@@ -31,6 +45,44 @@ def test_entry_export_round_trips_source_values() -> None:
     row = "\t".join(encode(entry, "sgjp"))
     assert "\n" not in row
     assert decode(row) == entry
+
+    origin = {
+        "source_file": "words.tsv",
+        "source_table": "records",
+        "source_row": "1",
+        "source_field": "form",
+    }
+    other = Entry("drugi", homonym="2")
+    path = tmp_path / PARQUET_FILENAME
+    monkeypatch.setattr(parsed_parquet, "ROW_GROUP_SIZE", 1)
+    records = [(entry, origin), (other, origin)]
+    assert write_parquet(path, "sgjp", records) == len(records)
+    full = parquet_readers(path, 4, Entry._fields)
+    assert len(full) == len(records)
+    assert [item for reader in full for item in reader()] == [entry, other]
+    projected = parquet_readers(path, 4, ("form", "inflection"))
+    assert [item for reader in projected for item in reader()] == [
+        Entry(entry.form, inflection=entry.inflection),
+        Entry(other.form),
+    ]
+
+
+def test_legacy_tsv_is_still_readable(tmp_path: Path) -> None:
+    """A standalone consumer can still read older normalized tables."""
+    entry = Entry("starsze", "stary")
+    path = tmp_path / "sgjp" / "entries.tsv"
+    path.parent.mkdir()
+    path.write_text(
+        "\t".join(COLUMNS) + "\n" + "\t".join(encode(entry, "sgjp")) + "\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "SUMMARY.yaml").write_text(
+        "tables:\n  sgjp:\n    path: sgjp/entries.tsv\n", encoding="utf-8"
+    )
+    inputs = parsed_word_inputs(tmp_path, 1)
+    assert [(source, list(reader())) for source, reader in inputs] == [
+        ("sgjp", [entry])
+    ]
 
 
 def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
@@ -60,18 +112,14 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
             workers=1,
         )
     )
-    path = result.summary_path.parent / "morphynet" / "entries.tsv"
-    header, *lines = path.read_text(encoding="utf-8").splitlines()
-    rows = [
-        dict(zip(header.split("\t"), line.split("\t"), strict=True))
-        for line in lines
-    ]
+    path = result.summary_path.parent / "morphynet" / PARQUET_FILENAME
+    rows = pq.read_table(path).to_pylist()
     assert [row["source_field"] for row in rows] == [
         "source_word",
         "target_word",
     ]
     assert all(
-        row["source_row"] == "1" and row["source_table"] == "records"
+        row["source_row"] == 1 and row["source_table"] == "records"
         for row in rows
     )
     assert [row["form"] for row in rows] == ["kot", "kotek"]

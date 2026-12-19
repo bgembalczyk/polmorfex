@@ -370,7 +370,22 @@ def collect_words(options: WordsOptions | None = None) -> WordsResult:
     out = opts.output_dir
     summary_path = prepare_output_dir(out)
     inputs = (
-        parsed_word_inputs(opts.parsed_sources_dir, workers)
+        parsed_word_inputs(
+            opts.parsed_sources_dir,
+            workers,
+            columns=(
+                "form",
+                "lemma",
+                "pos",
+                "name_type",
+                "qualifiers",
+                "segmentation",
+                "affix",
+                "token",
+                "formation",
+                "origin",
+            ),
+        )
         if opts.parsed_sources_dir is not None
         else reader_inputs(opts.sources_dir, opts.downloads_dir, workers)
     )

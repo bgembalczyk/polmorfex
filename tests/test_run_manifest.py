@@ -121,7 +121,7 @@ def test_corrupt_output_blocks_resume(tmp_path: Path, problem: str) -> None:
     opts = options(tmp_path)
     run_pipeline(opts)
     path = opts.stages_dir / PARSED_SOURCES_DIRNAME
-    table = path / "morphynet" / "entries.tsv"
+    table = path / "morphynet" / "entries.parquet"
     if problem == "missing":
         table.unlink()
     elif problem == "modified":

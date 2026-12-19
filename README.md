@@ -99,14 +99,18 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   znaków tokenu. Każde źródło można przeliczyć
   osobno, np. `uv run polmorfex stage00b --source nkjp1m`.
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
-  (`normalize-sources`, alias `stage00c`): osobny `entries.tsv` dla każdego źródła, z danymi
-  odczytanymi przez czytniki przed scalaniem i filtrowaniem słów. Zachowuje
-  formę, lemat, tagi, kwalifikatory, segmentacje, formanty, relacje oraz
-  powtarzające się wystąpienia korpusowe. Pola z tabulatorami i znakami
-  nowej linii są zapisywane z użyciem znaków ucieczki JSON, a pola
-  `links` i `inflection` zawierają dane JSON. Dla każdego źródła powstaje
+  (`normalize-sources`, alias `stage00c`): osobny `entries.parquet` dla
+  każdego źródła, przed scalaniem i filtrowaniem słów. Zachowuje formę,
+  lemat, tagi, kwalifikatory, segmentacje, formanty, relacje, powtórzenia
+  i kolejność rekordów. Jawny schemat Arrow przechowuje `links` jako
+  listę struktur, a `inflection` jako strukturę z listą lematów, maską
+  metadanych i tagiem. Dla każdego źródła powstaje publiczna próbka
   `sample_entries.tsv`, a wspólny `SUMMARY.yaml` podaje liczby rekordów.
-  Etapy 01 i 02 odczytują te eksporty. 00c korzysta wyłącznie z tabel
+  Etapy 01 i 02 czytają potrzebne kolumny Parquet w grupach wierszy.
+  Samodzielne polecenia etapów obsługują także wcześniejsze `entries.tsv`
+  ze zgodnym nagłówkiem. Po zmianie kodu zarządzany `run` weryfikuje
+  manifesty i wskazuje etapy wymagające przebudowy.
+  00c korzysta wyłącznie z tabel
   `words.tsv` etapu 00b i manifestów licencji. Pola `source_file`,
   `source_table`, `source_row`, `source_field` identyfikują pierwotny rekord
   00a. Forma i lemat zostają takie, jak podało źródło; obok są `homonym`
@@ -114,7 +118,6 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   `lemma_key`, czyli kanoniczny klucz słowa
   ([`canonical_word`](src/polmorfex/core/morphology/functions.py): NFC,
   bez znaków niewidocznych, małe litery), którego używają wszystkie etapy.
-  Tabele 00c ze starszym układem kolumn trzeba wygenerować ponownie.
   W starszych tabelach 00b dla CCPL, plWordNet i Psychatog brakuje informacji
   wymaganych przez normalizację; trzeba je ponownie wygenerować.
 - **01 — lista słów (`data/stages/01_words/`)** (`words`, alias `stage01`):

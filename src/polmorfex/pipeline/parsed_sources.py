@@ -12,12 +12,12 @@ import yaml
 
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io import (
-    SampledTsvWriter,
     atomic_stage,
     prepare_output_dir,
     sample_path_of,
     write_summary_yaml,
 )
+from polmorfex.core.io.sampled_line_writer import LineSampler, thinning_hash
 from polmorfex.core.morphology import canonical_word
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import (
@@ -34,23 +34,31 @@ from polmorfex.core.source_flags import (
     select_sources,
 )
 from polmorfex.pipeline.normalized_words import normalize_words
+from polmorfex.pipeline.parsed_parquet import (
+    KEY_COLUMNS,
+    PARQUET_FILENAME,
+    PROVENANCE,
+    parquet_readers,
+    write_parquet,
+)
 from polmorfex.readers import (
     Entry,
     EntryReader,
     lines,
     split_byte_ranges,
 )
+from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Collection, Iterator, Sequence
     from pathlib import Path
 
-KEY_COLUMNS = ("form_key", "lemma_key")
+    from polmorfex.pipeline.normalized_words import Normalized
+
 COLUMNS = (*Entry._fields, *KEY_COLUMNS, "sources")
-PROVENANCE = ("source_file", "source_table", "source_row", "source_field")
 ESCAPE = re.compile(r'[\x00-\x1f"\\]')
 SAMPLE_MODULUS = 300
-FILENAME = "entries.tsv"
+TSV_FILENAME = "entries.tsv"
 REQUIRES_REFRESH = frozenset({"ccpl", "plwordnet", "psychatog_mtg_slang"})
 
 
@@ -145,6 +153,27 @@ def decode(line: str) -> Entry:
     )
 
 
+def sample_line(item: Normalized, source: str) -> str:
+    """Render a public sample row with the original TSV escaping."""
+    entry, origin = item
+    values = (*encode(entry, source), *(origin[k] for k in PROVENANCE))
+    return "\t".join(values) + "\n"
+
+
+def sample_rows(
+    sampler: LineSampler, source: str, items: Iterator[Normalized]
+) -> Iterator[Normalized]:
+    """Collect a TSV sample as the records pass through to Parquet."""
+    for item in items:
+        form = escape(item[0].form)
+        sampler.sample(
+            sampled=in_canary_sample(form, SAMPLE_MODULUS),
+            public_line=partial(sample_line, item, source),
+            key_hash=partial(thinning_hash, form),
+        )
+        yield item
+
+
 def export(
     output: Path,
     public: frozenset[str],
@@ -152,25 +181,31 @@ def export(
 ) -> tuple[str, dict[str, object]]:
     """Write the parsed table of one source and return its summary."""
     source, native_path = item
-    path = output / source / FILENAME
+    path = output / source / PARQUET_FILENAME
+    columns = (*COLUMNS, *PROVENANCE)
     with ExitStack() as stack:
-        table = SampledTsvWriter(
+        sampler = LineSampler(
             stack,
-            (path, sample_path_of(path)),
-            (*COLUMNS, *PROVENANCE),
-            public_sources=0,
+            sample_path_of(path).with_suffix(".tsv"),
+            columns,
+            lambda line: thinning_hash(line.split("\t", 1)[0]),
         )
-        for entry, row in normalize_words(source, native_path):
-            values = (
-                *encode(entry, source),
-                *(row[key] for key in PROVENANCE),
-            )
-            table.write_public(
-                values,
-                list(values) if source in public else None,
-                sampled=in_canary_sample(values[0], SAMPLE_MODULUS),
-            )
-    return source, table.summary(output)
+        sampler.write_header()
+        items = normalize_words(source, native_path)
+        rows = write_parquet(
+            path,
+            source,
+            sample_rows(sampler, source, items) if source in public else items,
+        )
+    return source, {
+        "path": path.relative_to(output).as_posix(),
+        "storage": "local",
+        "rows": rows,
+        "bytes": path.stat().st_size,
+        "sha256": compute_sha256(path),
+        "columns": list(columns),
+        "sample_file": sampler.sample_summary(output),
+    }
 
 
 @atomic_stage(ParsedSourcesOptions)
@@ -242,23 +277,39 @@ def read(path: Path, span: tuple[int, int]) -> Iterator[Entry]:
         yield decode(line)
 
 
+def tsv_readers(path: Path, workers: int) -> list[EntryReader]:
+    """Read previous Stage 00c artifacts in line-aligned ranges."""
+    with path.open("rb") as handle:
+        header = split_tsv_line(handle.readline().decode("utf-8"))
+        if header not in (list(COLUMNS), [*COLUMNS, *PROVENANCE]):
+            msg = f"Unexpected columns in {path}"
+            raise ValueError(msg)
+        offset = handle.tell()
+    return [
+        partial(read, path, span)
+        for span in split_byte_ranges(path, offset, max(1, workers // 2))
+    ]
+
+
 def parsed_word_inputs(
-    directory: Path, workers: int
+    directory: Path,
+    workers: int,
+    *,
+    columns: Sequence[str] = Entry._fields,
+    source_ids: Collection[str] | None = None,
 ) -> list[tuple[str, EntryReader]]:
-    """Read Stage 00c exports in independent, line-aligned ranges."""
+    """Read selected columns of Stage 00c tables in ordered ranges."""
     summary_path = directory / SUMMARY_FILENAME
     summary = yaml.safe_load(summary_path.read_text(encoding="utf-8"))
     inputs: list[tuple[str, EntryReader]] = []
-    for source in summary["tables"]:
-        path = directory / source / FILENAME
-        with path.open("rb") as handle:
-            header = split_tsv_line(handle.readline().decode("utf-8"))
-            if header not in (list(COLUMNS), [*COLUMNS, *PROVENANCE]):
-                msg = f"Unexpected columns in {path}"
-                raise ValueError(msg)
-            offset = handle.tell()
-        inputs.extend(
-            (source, partial(read, path, span))
-            for span in split_byte_ranges(path, offset, max(1, workers // 2))
+    for source, table in summary["tables"].items():
+        if source_ids is not None and source not in source_ids:
+            continue
+        path = directory / table.get("path", f"{source}/{TSV_FILENAME}")
+        readers = (
+            tsv_readers(path, workers)
+            if path.suffix == ".tsv"
+            else parquet_readers(path, workers, columns)
         )
+        inputs.extend((source, reader) for reader in readers)
     return inputs

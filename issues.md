@@ -1591,7 +1591,7 @@ powielonych obliczeń.
   dla całego drzewa. Zapisać wyniki obok użytej konfiguracji i hashy
   danych. Mierzyć koszt deserializacji osobno od właściwej segmentacji.
   [py-spy](https://pypi.org/project/py-spy/).
-- [ ] **AUD-08 — Zastąpić tekstowy format roboczy kolumnowym Parquet.**
+- [x] **AUD-08 — Zastąpić tekstowy format roboczy kolumnowym Parquet.**
   `parsed_sources._encode/_decode` przekształca 14 pól w TSV i JSON dla
   `links` oraz `inflection`. Każdy odczyt tworzy nowe obiekty `Entry`.
   00b kopiuje natywne pola i pochodzenie w kolejnych wierszach. 01/02
@@ -1602,6 +1602,31 @@ powielonych obliczeń.
   Porównać rozmiar, zapis i odczyt `scan` tylko wymaganych kolumn;
   zachować Unicode, kolejność i identyczną semantykę. Pilotaż SGJP.
   [Arrow Dataset](https://arrow.apache.org/docs/python/dataset.html).
+
+  **Wdrożenie 2026-12-19:** Stage 00c zapisuje `entries.parquet` z Zstd
+  osobno dla każdego źródła. Schemat Arrow obejmuje listę struktur relacji,
+  strukturę danych fleksyjnych, kod źródła i pochodzenie rekordu 00a.
+  01 i 02 odczytują projekcje kolumn w grupach wierszy. Pełne tabele
+  natywne 00b pozostają wejściem normalizacji. Próbki 00c są nadal w TSV,
+  a samodzielne etapy mogą odczytać istniejące eksporty 00c w TSV.
+
+  Pilotaż SGJP na 7 458 563 rekordach z tego samego 00b, 1 worker,
+  katalog tymczasowy na tmpfs, zastany cache, czas ścienny:
+
+  | Pomiar | TSV | Parquet |
+  | --- | ---: | ---: |
+  | Rozmiar danych roboczych | 1 374 894 623 B | 90 482 920 B |
+  | Normalizacja i zapis 00c | 61,31 s | 75,19 s |
+  | Odczyt wszystkich pól `Entry` | 20,96 s | 5,56 s |
+  | Odczyt pól dla 01 | pełny odczyt | 4,03 s |
+  | Odczyt pól relacji ogólnych 02 | pełny odczyt | 2,89 s |
+  | Odczyt pól fleksji 02 | pełny odczyt | 4,11 s |
+
+  Porównano wszystkie rekordy `Entry` w kolejności oraz bajty publicznej
+  próbki i jej podsumowania. Na pełnym SGJP wszystkie 76 artefaktów 01–02
+  było zgodnych po normalizacji ścieżek w podsumowaniach. Testy golden
+  01–04 przeszły z tymi samymi odciskami dla różnych liczb workerów
+  i kompresji źródeł.
 - [ ] **AUD-09 — Zrównoleglić 00a/00b/00c i ograniczyć liczbę przejść.**
   `raw_sources._export` rozdziela pracę po plikach, nie po porcjach dużego
   pliku; `_export_json` odczytuje wszystkie rekordy dla ustalenia schematu

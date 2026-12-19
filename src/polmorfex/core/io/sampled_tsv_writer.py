@@ -52,7 +52,7 @@ class SampledTsvWriter(SampledLineWriter):
             sample_columns.append("sources")
         super().__init__(stack, paths, columns, sample_columns)
         self._full.write("\t".join(self.columns) + "\n")
-        self._sample.write("\t".join(self.sample_columns) + "\n")
+        self.write_header()
 
     def _public_values(
         self,

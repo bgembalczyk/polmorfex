@@ -120,12 +120,22 @@ def build_relations(
 ) -> Relations:
     """Write ``relations.tsv`` for the words of Stage 01."""
     output_dir = opts.output_dir
-    all_inputs = (
-        parsed_word_inputs(opts.parsed_sources_dir, workers)
+    inputs = (
+        parsed_word_inputs(
+            opts.parsed_sources_dir,
+            workers,
+            columns=("form", "lemma", "pos", "formation", "links"),
+            source_ids=RELATION_SOURCES,
+        )
         if opts.parsed_sources_dir is not None
-        else reader_inputs(opts.sources_dir, opts.downloads_dir, workers)
+        else [
+            item
+            for item in reader_inputs(
+                opts.sources_dir, opts.downloads_dir, workers
+            )
+            if item[0] in RELATION_SOURCES
+        ]
     )
-    inputs = [item for item in all_inputs if item[0] in RELATION_SOURCES]
     public = public_source_ids(opts.sources_dir)
     words = read_column_set(words_path, "word")
     unrelated = set(words)
