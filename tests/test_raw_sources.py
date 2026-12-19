@@ -148,7 +148,10 @@ def test_mtg_dictionary_keeps_entries_but_not_raw_lines(
     )
     result = export_raw_sources(
         RawSourcesOptions(
-            sources_dir=sources, output_dir=tmp_path / "raw", workers=1
+            sources_dir=sources,
+            output_dir=tmp_path / "raw",
+            workers=1,
+            source_ids=frozenset({"mtg_sociolect_wojcik"}),
         )
     )
     directory = result.summary_path.parent / "mtg_sociolect_wojcik"

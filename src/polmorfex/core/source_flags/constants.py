@@ -148,8 +148,11 @@ DISABLED_BY_DEFAULT = frozenset(
         "8tags",
         "ban_pl",
         "ban_pl_vulgarisms",
+        "it_english_borrowings",
+        "mtg_sociolect_wojcik",
         "ojikm_korpus",
         "ojikm_slownik",
         "slangu_pl",
+        "zabawa_english_loans",
     }
 )
