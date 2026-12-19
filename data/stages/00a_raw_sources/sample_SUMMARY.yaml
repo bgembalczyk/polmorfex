@@ -314,12 +314,12 @@ tables:
     - record
     - dataset
     - sources
-  morphynet/pol.derivational.v1.tsv/sample_records.tsv:
-    path: morphynet/pol.derivational.v1.tsv/sample_records.tsv
+  morphynet/pol.derivational.v1.tsv/sample_records.jsonl:
+    path: morphynet/pol.derivational.v1.tsv/sample_records.jsonl
     storage: git
-    rows: 193
-    bytes: 10742
-    sha256: af5d4a0b8fd181427b399e1c7b26c7f99f1376aeecb5a914975b518aa677e969
+    rows: 196
+    bytes: 33638
+    sha256: f13003c2cfbbcac13b2a25089b72a263defa3cb2507aad05d034d1b3c696a5dc
     columns:
     - source_word
     - target_word
