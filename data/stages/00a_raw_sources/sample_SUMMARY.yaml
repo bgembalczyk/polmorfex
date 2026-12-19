@@ -1,42 +1,28 @@
 stage: 00a_raw_sources
 stats:
   per_source:
-    ccpl: 62587
-    it_english_borrowings: 990
+    ccpl: 48283
+    it_english_borrowings: 150
     kaikki_enwiktionary: 200176
     kaikki_plwiktionary: 126815
-    klauze_dog_names: 717
+    klauze_dog_names: 110
     korba: 1867776
     morphynet: 58711
-    mtg_sociolect_wojcik: 4034
+    mtg_sociolect_wojcik: 373
     nkjp1m: 85662
     obserwatorium_uw: 2903
-    plwordnet: 427992
+    plwordnet: 427979
     polimorf: 8505716
     polish_wfn: 262976
     polish_youth_slang_classification: 5446
     psychatog_mtg_slang: 249
     sgjp: 7458591
-    unisegments_metamorphosis: 203
+    unisegments_metamorphosis: 200
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-    zabawa_english_loans: 13804
-  total_records: 19089126
+    zabawa_english_loans: 548
+  total_records: 19056442
 tables:
-  ccpl/CCPL_rev_2.zip/sample_documents.jsonl:
-    path: ccpl/CCPL_rev_2.zip/sample_documents.jsonl
-    storage: git
-    rows: 100
-    bytes: 63044
-    sha256: 6ff7497fc20fa60290ac2c831b776d4c07007e74bc1c6dc32a46cfe83ca66ff2
-    columns:
-    - member
-    - layer
-    - document
-    - parse_error
-    - raw_xml
-    - dataset
-    - sources
   ccpl/CCPL_rev_2.zip/sample_records.jsonl:
     path: ccpl/CCPL_rev_2.zip/sample_records.jsonl
     storage: git
@@ -50,20 +36,6 @@ tables:
     - tag
     - id
     - record
-    - dataset
-    - sources
-  ccpl/ccpl-3.05.zip/sample_documents.jsonl:
-    path: ccpl/ccpl-3.05.zip/sample_documents.jsonl
-    storage: git
-    rows: 100
-    bytes: 62189
-    sha256: 12902e2aa5dbb1985251e7f7c9608be3637cba2e04e9e1436f2c6e73324aeb79
-    columns:
-    - member
-    - layer
-    - document
-    - parse_error
-    - raw_xml
     - dataset
     - sources
   ccpl/ccpl-3.05.zip/sample_records.jsonl:
@@ -81,17 +53,6 @@ tables:
     - record
     - dataset
     - sources
-  it_english_borrowings/LICENSE.txt/sample_lines.jsonl:
-    path: it_english_borrowings/LICENSE.txt/sample_lines.jsonl
-    storage: git
-    rows: 674
-    bytes: 107241
-    sha256: 90b690eb6d83428009482d46aee58e2205c9d7db3ca32dd9e931cdffeed42125
-    columns:
-    - line
-    - text
-    - dataset
-    - sources
   it_english_borrowings/borrowings.tsv/sample_records.jsonl:
     path: it_english_borrowings/borrowings.tsv/sample_records.jsonl
     storage: git
@@ -102,17 +63,6 @@ tables:
     - english
     - polonized
     - polish_equivalent
-    - dataset
-    - sources
-  it_english_borrowings/upstream-readme.txt/sample_lines.jsonl:
-    path: it_english_borrowings/upstream-readme.txt/sample_lines.jsonl
-    storage: git
-    rows: 166
-    bytes: 25320
-    sha256: ebb52ecdb027c157d5280c6741e1dd46ed3d9ad46b430e0257064e1d290626da
-    columns:
-    - line
-    - text
     - dataset
     - sources
   kaikki_enwiktionary/enwiktionary-pl.jsonl.gz/sample_records.jsonl:
@@ -185,29 +135,6 @@ tables:
     - word
     - dataset
     - sources
-  klauze_dog_names/article.pdf/sample_metadata.jsonl:
-    path: klauze_dog_names/article.pdf/sample_metadata.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - field
-    - value
-    - dataset
-    - sources
-  klauze_dog_names/article.pdf/sample_page_lines.jsonl:
-    path: klauze_dog_names/article.pdf/sample_page_lines.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - page
-    - line
-    - text
-    - dataset
-    - sources
   klauze_dog_names/names.tsv/sample_records.jsonl:
     path: klauze_dog_names/names.tsv/sample_records.jsonl
     storage: git
@@ -265,29 +192,6 @@ tables:
     - affix_type
     - dataset
     - sources
-  mtg_sociolect_wojcik/slownik.pdf/sample_metadata.jsonl:
-    path: mtg_sociolect_wojcik/slownik.pdf/sample_metadata.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - field
-    - value
-    - dataset
-    - sources
-  mtg_sociolect_wojcik/slownik.pdf/sample_page_lines.jsonl:
-    path: mtg_sociolect_wojcik/slownik.pdf/sample_page_lines.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - page
-    - line
-    - text
-    - dataset
-    - sources
   mtg_sociolect_wojcik/slownik.txt/sample_dictionary_entries.jsonl:
     path: mtg_sociolect_wojcik/slownik.txt/sample_dictionary_entries.jsonl
     storage: git
@@ -298,17 +202,6 @@ tables:
     - headword
     - header
     - entry_text
-    - dataset
-    - sources
-  mtg_sociolect_wojcik/slownik.txt/sample_lines.jsonl:
-    path: mtg_sociolect_wojcik/slownik.txt/sample_lines.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - line
-    - text
     - dataset
     - sources
   nkjp1m/nkjp1m_dev.jsonl.gz/sample_records.jsonl:
@@ -383,17 +276,6 @@ tables:
     - senses
     - tags
     - url
-    - dataset
-    - sources
-  plwordnet/LICENSE.txt/sample_lines.jsonl:
-    path: plwordnet/LICENSE.txt/sample_lines.jsonl
-    storage: git
-    rows: 13
-    bytes: 3181
-    sha256: b1db2b69a339c5b7e4f54121658493a816a1a13ff06ffe503ee8601e7f117c26
-    columns:
-    - line
-    - text
     - dataset
     - sources
   plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_lexical_entries.jsonl:
@@ -654,17 +536,6 @@ tables:
     - qualifier
     - dataset
     - sources
-  unisegments_metamorphosis/LICENSE.txt/sample_lines.jsonl:
-    path: unisegments_metamorphosis/LICENSE.txt/sample_lines.jsonl
-    storage: git
-    rows: 3
-    bytes: 491
-    sha256: afb13d2a5b658f479822fafd9e64bbda87f9e52335f3fdb94d9db28fa0e0a61f
-    columns:
-    - line
-    - text
-    - dataset
-    - sources
   unisegments_metamorphosis/pol-Metamorphosis.useg/sample_records.jsonl:
     path: unisegments_metamorphosis/pol-Metamorphosis.useg/sample_records.jsonl
     storage: git
@@ -716,29 +587,6 @@ tables:
     - revid_en
     - revid_pl
     - dataset
-  zabawa_english_loans/book.pdf/sample_metadata.jsonl:
-    path: zabawa_english_loans/book.pdf/sample_metadata.jsonl
-    storage: git
-    rows: 22
-    bytes: 3730
-    sha256: 707b6cfcce52ac468b997ff49231a6948a3b26ca9b927bb39768f9860a282364
-    columns:
-    - field
-    - value
-    - dataset
-    - sources
-  zabawa_english_loans/book.pdf/sample_page_lines.jsonl:
-    path: zabawa_english_loans/book.pdf/sample_page_lines.jsonl
-    storage: git
-    rows: 100
-    bytes: 20134
-    sha256: a011f78b257764b18318d0829133aed0bc46839eaf55513a8fb11fc2226ff7bb
-    columns:
-    - page
-    - line
-    - text
-    - dataset
-    - sources
   zabawa_english_loans/loans.tsv/sample_records.jsonl:
     path: zabawa_english_loans/loans.tsv/sample_records.jsonl
     storage: git

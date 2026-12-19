@@ -1,12 +1,9 @@
 stage: 01_words
 stats:
-  total_words: 5650834
-  words_listed_as_lemma: 475886
-  total_removed_unique: 3453
+  total_words: 5624587
+  words_listed_as_lemma: 475698
+  total_removed_unique: 2422
   per_source:
-    8tags: 80683
-    ban_pl: 88785
-    ban_pl_vulgarisms: 6482
     ccpl: 44510
     it_english_borrowings: 283
     kaikki_enwiktionary: 1189625
@@ -17,46 +14,37 @@ stats:
     mtg_sociolect_wojcik: 4018
     nkjp1m: 143344
     obserwatorium_uw: 2146
-    ojikm_korpus: 9548
-    ojikm_slownik: 443
     plwordnet: 131915
     polimorf: 5353697
     polish_wfn: 261084
     polish_youth_slang_classification: 18128
     psychatog_mtg_slang: 2395
     sgjp: 4935013
-    slangu_pl: 353
     unisegments_metamorphosis: 295
     wiktionary_prefixes: 659
     wiktionary_suffixes: 1069
     zabawa_english_loans: 668
   only_in_source:
-    8tags: 7450
-    ban_pl: 16107
-    ban_pl_vulgarisms: 463
-    ccpl: 3002
+    ccpl: 3623
     it_english_borrowings: 108
-    kaikki_enwiktionary: 66104
-    kaikki_plwiktionary: 127070
+    kaikki_enwiktionary: 66567
+    kaikki_plwiktionary: 127716
     klauze_dog_names: 55
-    korba: 18773
-    morphynet: 784
-    mtg_sociolect_wojcik: 590
-    nkjp1m: 8615
-    obserwatorium_uw: 1168
-    ojikm_korpus: 1080
-    ojikm_slownik: 75
-    plwordnet: 11276
-    polimorf: 358035
+    korba: 18928
+    morphynet: 786
+    mtg_sociolect_wojcik: 625
+    nkjp1m: 9238
+    obserwatorium_uw: 1204
+    plwordnet: 11429
+    polimorf: 358980
     polish_wfn: 437
-    polish_youth_slang_classification: 2496
-    psychatog_mtg_slang: 164
-    sgjp: 1373
-    slangu_pl: 22
+    polish_youth_slang_classification: 3171
+    psychatog_mtg_slang: 182
+    sgjp: 1379
     unisegments_metamorphosis: 3
     wiktionary_prefixes: 14
-    wiktionary_suffixes: 23
-    zabawa_english_loans: 248
+    wiktionary_suffixes: 25
+    zabawa_english_loans: 274
 tables:
   removed/sample_code_or_id.tsv:
     path: removed/sample_code_or_id.tsv
@@ -161,8 +149,8 @@ tables:
     path: sample_words.tsv
     storage: git
     rows: 974
-    bytes: 103641
-    sha256: 1ed877ee0d66627304f3b34148a6808109cae4a1c819005b204ec5655ecffbba
+    bytes: 103587
+    sha256: 17d6b704588c18378680a5897e663489ea9c5f980ace3c1c3f772d8efe080349
     columns:
     - word
     - sources

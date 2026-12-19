@@ -293,7 +293,7 @@ namarnowałoś	polimorf,sgjp	-	namarnować	praet:sg:n:sec:perf	-	-	-	-	-	-	lower
 namiotłaś	polimorf,sgjp	-	namieść	praet:sg:f:sec:perf	-	-	-	-	-	-	lower	-
 namiętnicę	polimorf,sgjp	-	namiętnica	subst:sg:acc:f	-	-	-	-	-	-	lower	-
 namownych	kaikki_enwiktionary	-	namowny	J	-	-	-	-	-	-	lower	-
-napierdalało	ban_pl_vulgarisms,kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	napierdalać	praet:sg:n:imperf|praet:sg:n:ter:imperf	-	wulg.	-	-	-	-	lower	-
+napierdalało	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	napierdalać	praet:sg:n:imperf|praet:sg:n:ter:imperf	-	wulg.	-	-	-	-	lower	-
 naplotą	kaikki_enwiktionary,polimorf,sgjp	-	napleść	fin:pl:ter:perf	-	-	-	-	-	-	lower	-
 naszkalować	plwordnet	plwordnet	naszkalować	V	-	-	-	-	-	-	lower	-
 naszkliłaś	polimorf,sgjp	-	naszklić	praet:sg:f:sec:perf	-	-	-	-	-	-	lower	-
@@ -548,7 +548,7 @@ odwszawianego	polimorf,sgjp	-	odwszawiać	ppas:sg:acc:m1.m2:imperf:aff|ppas:sg:g
 ogniotrwałymi	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	ogniotrwały	adj:pl:inst:m1.m2.m3.f.n:pos	-	-	-	-	-	-	lower	-
 okopconą	polimorf,sgjp	-	okopcić	ppas:sg:acc.inst:f:perf:aff	-	-	-	-	-	-	lower	-
 olicowaniem	polimorf,sgjp	-	olicować	ger:sg:inst:n:perf:aff	-	-	-	-	-	-	lower	-
-opierdala	ban_pl_vulgarisms,kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	opierdalać	fin:sg:ter:imperf	-	wulg.	-	-	-	-	lower	-
+opierdala	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	opierdalać	fin:sg:ter:imperf	-	wulg.	-	-	-	-	lower	-
 opisach	kaikki_enwiktionary,kaikki_plwiktionary,nkjp1m,polimorf,sgjp	-	opis	subst:pl:loc:m3	-	-	-	-	-	-	lower	nkjp1m=2
 opięłaby	kaikki_enwiktionary,polimorf,sgjp	-	opiąć	cond:sg:f:ter:perf	-	-	-	-	-	-	lower	-
 opornicą	kaikki_plwiktionary,polimorf,sgjp	-	opornica	subst:sg:inst:f	-	-	-	-	-	-	lower	-
@@ -668,7 +668,7 @@ przykuca	kaikki_enwiktionary,polimorf,sgjp	-	przykucać	fin:sg:ter:imperf	-	-	-	
 przymuliskach	polimorf,sgjp	-	przymulisko	subst:pl:loc:n:ncol	-	-	-	-	-	-	lower	-
 przynajmujące	polimorf,sgjp	-	przynajmować	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff|pact:sg:nom.acc.voc:n:imperf:aff	-	przest.	-	-	-	-	lower	-
 przyoczko	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,plwordnet,polimorf,sgjp	kaikki_enwiktionary,kaikki_plwiktionary,morphynet,plwordnet,polimorf,sgjp	przyoczko	subst:sg:nom.acc.voc:n:ncol	-	-	-	przy:prefix	przy-+oczko	-	lower	-
-przypierdoliłybyście	ban_pl_vulgarisms,polimorf,sgjp	-	przypierdolić	cond:pl:m2.m3.f.n:sec:perf	-	wulg.	-	-	-	-	lower	-
+przypierdoliłybyście	polimorf,sgjp	-	przypierdolić	cond:pl:m2.m3.f.n:sec:perf	-	wulg.	-	-	-	-	lower	-
 przypierdzieliłybyśmy	polimorf,sgjp	-	przypierdzielić	cond:pl:m2.m3.f.n:pri:perf	-	euf.	-	-	-	-	lower	-
 przyryczę	polimorf,sgjp	-	przyryczeć|przyryczyć	fin:sg:pri:perf	-	-	-	-	-	-	lower	-
 przytransportowuje	polimorf,sgjp	-	przytransportowywać	fin:sg:ter:imperf	-	-	-	-	-	-	lower	-

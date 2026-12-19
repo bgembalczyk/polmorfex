@@ -1,9 +1,6 @@
 stage: 00c_normalized_sources
 stats:
   per_source:
-    8tags: 555955
-    ban_pl: 718920
-    ban_pl_vulgarisms: 6482
     ccpl: 439624
     it_english_borrowings: 289
     kaikki_enwiktionary: 2095571
@@ -14,111 +11,24 @@ stats:
     mtg_sociolect_wojcik: 15466
     nkjp1m: 1215875
     obserwatorium_uw: 2184
-    ojikm_korpus: 30344
-    ojikm_slownik: 485
     plwordnet: 429650
     polimorf: 8505685
     polish_wfn: 262887
     polish_youth_slang_classification: 74653
     psychatog_mtg_slang: 5766
     sgjp: 7458563
-    slangu_pl: 367
     unisegments_metamorphosis: 203
     wiktionary_prefixes: 659
     wiktionary_suffixes: 1079
     zabawa_english_loans: 669
-  total_records: 24958300
+  total_records: 23645747
 tables:
-  8tags/sample_entries.tsv:
-    path: 8tags/sample_entries.tsv
-    storage: git
-    rows: 0
-    bytes: 188
-    sha256: 8345d90a673f38ef3ac10bcd8d0ee70486cd02b0cdb1c5d644209a27bcd345f2
-    columns:
-    - form
-    - lemma
-    - pos
-    - name_type
-    - qualifiers
-    - segmentation
-    - affix
-    - token
-    - formation
-    - origin
-    - links
-    - inflection
-    - base_pos
-    - homonym
-    - form_key
-    - lemma_key
-    - sources
-    - source_file
-    - source_table
-    - source_row
-    - source_field
-  ban_pl/sample_entries.tsv:
-    path: ban_pl/sample_entries.tsv
-    storage: git
-    rows: 0
-    bytes: 188
-    sha256: 8345d90a673f38ef3ac10bcd8d0ee70486cd02b0cdb1c5d644209a27bcd345f2
-    columns:
-    - form
-    - lemma
-    - pos
-    - name_type
-    - qualifiers
-    - segmentation
-    - affix
-    - token
-    - formation
-    - origin
-    - links
-    - inflection
-    - base_pos
-    - homonym
-    - form_key
-    - lemma_key
-    - sources
-    - source_file
-    - source_table
-    - source_row
-    - source_field
-  ban_pl_vulgarisms/sample_entries.tsv:
-    path: ban_pl_vulgarisms/sample_entries.tsv
-    storage: git
-    rows: 100
-    bytes: 10719
-    sha256: b762d17aec4cb71e97c11df044539d3d91aa00f8c7de5aaf1563c9df8befc56c
-    columns:
-    - form
-    - lemma
-    - pos
-    - name_type
-    - qualifiers
-    - segmentation
-    - affix
-    - token
-    - formation
-    - origin
-    - links
-    - inflection
-    - base_pos
-    - homonym
-    - form_key
-    - lemma_key
-    - sources
-    - source_file
-    - source_table
-    - source_row
-    - source_field
   ccpl/sample_entries.tsv:
     path: ccpl/sample_entries.tsv
     storage: git
     rows: 100
     bytes: 11327
-    sha256: 02e15fc372455b0dc64d06abc9ebd33a5438bd407e51995b84d63f073ee851e4
+    sha256: 1dd19a130ca5a3d5f36ba4cdcbb88b51c0748098848616370deacaba81247934
     columns:
     - form
     - lemma
@@ -393,62 +303,6 @@ tables:
     - source_table
     - source_row
     - source_field
-  ojikm_korpus/sample_entries.tsv:
-    path: ojikm_korpus/sample_entries.tsv
-    storage: git
-    rows: 0
-    bytes: 188
-    sha256: 8345d90a673f38ef3ac10bcd8d0ee70486cd02b0cdb1c5d644209a27bcd345f2
-    columns:
-    - form
-    - lemma
-    - pos
-    - name_type
-    - qualifiers
-    - segmentation
-    - affix
-    - token
-    - formation
-    - origin
-    - links
-    - inflection
-    - base_pos
-    - homonym
-    - form_key
-    - lemma_key
-    - sources
-    - source_file
-    - source_table
-    - source_row
-    - source_field
-  ojikm_slownik/sample_entries.tsv:
-    path: ojikm_slownik/sample_entries.tsv
-    storage: git
-    rows: 0
-    bytes: 188
-    sha256: 8345d90a673f38ef3ac10bcd8d0ee70486cd02b0cdb1c5d644209a27bcd345f2
-    columns:
-    - form
-    - lemma
-    - pos
-    - name_type
-    - qualifiers
-    - segmentation
-    - affix
-    - token
-    - formation
-    - origin
-    - links
-    - inflection
-    - base_pos
-    - homonym
-    - form_key
-    - lemma_key
-    - sources
-    - source_file
-    - source_table
-    - source_row
-    - source_field
   plwordnet/sample_entries.tsv:
     path: plwordnet/sample_entries.tsv
     storage: git
@@ -595,34 +449,6 @@ tables:
     rows: 770
     bytes: 142307
     sha256: 0f0e9d0265bda197fa90697256a57d6c32df73153a1440631ab378ab7fda6575
-    columns:
-    - form
-    - lemma
-    - pos
-    - name_type
-    - qualifiers
-    - segmentation
-    - affix
-    - token
-    - formation
-    - origin
-    - links
-    - inflection
-    - base_pos
-    - homonym
-    - form_key
-    - lemma_key
-    - sources
-    - source_file
-    - source_table
-    - source_row
-    - source_field
-  slangu_pl/sample_entries.tsv:
-    path: slangu_pl/sample_entries.tsv
-    storage: git
-    rows: 0
-    bytes: 188
-    sha256: 8345d90a673f38ef3ac10bcd8d0ee70486cd02b0cdb1c5d644209a27bcd345f2
     columns:
     - form
     - lemma
