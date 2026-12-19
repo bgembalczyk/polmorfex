@@ -85,6 +85,47 @@ Analiza (stan `HEAD` po `075cbff`):
   [`core/types.py`](../../src/polmorfex/core/types.py) (aliasy `Pair`,
   `Split`) wśród plików `core/`; zatwierdzić osobno przez `git -C agents`.
 
+### REF-03 — `SourceFlag` i `Capability` w `core/source_flags/enums.py`
+
+- [ ] Połączyć `src/polmorfex/core/source_flags/source_flag.py`
+  (`SourceFlag`) i `src/polmorfex/core/source_flags/capability.py`
+  (`Capability`) w jednym pliku
+  `src/polmorfex/core/source_flags/enums.py`; usunąć oba stare pliki.
+
+Analiza (stan `HEAD` po `d0be8a4`):
+
+- `enums.py` jeszcze nie istnieje. Oba moduły są samodzielne (importują tylko
+  `enum`: `IntEnum` w `source_flag.py`, `StrEnum` w `capability.py`), więc
+  połączenie nie grozi cyklem. Nowy plik: docstring modułu, jeden
+  `from enum import IntEnum, StrEnum`, potem klasy bez zmian treści (z
+  komentarzami przy członkach `Capability` i docstringiem `SourceFlag`
+  o tym, dlaczego to `IntEnum`, a nie `IntFlag`). Nazwa `enums` nie koliduje
+  z modułem `enum` ze standardowej biblioteki.
+- Importy ścieżek starych modułów występują tylko wewnątrz pakietu (poza
+  nim nikt ich nie używa, testy importują z `polmorfex.core.source_flags`):
+  - `__init__.py`: `capability` (`Capability`) i `source_flag`
+    (`SourceFlag`),
+  - `constants.py`: oba,
+  - `functions.py`: `Capability` (importowany w czasie działania) i
+    `SourceFlag` (w bloku `TYPE_CHECKING`),
+  - `source_spec.py`: oba.
+  Wszystkie zamienić na `polmorfex.core.source_flags.enums`; po
+  `ruff check --fix` dwa importy z tego samego modułu w `__init__.py`,
+  `constants.py` i `source_spec.py` powinny się scalić w jeden.
+- `SourceSpec` (`source_spec.py`) zostaje osobno: to `dataclass`, nie enum,
+  i zadanie go nie obejmuje.
+- Do zachowania: `SourceFlag` ma zostać zwykłym `IntEnum` (maski są sumowane
+  dziesiątki milionów razy jako `int`), a wartości bitów i kolejność członków
+  nie mogą się zmienić; od nich zależą kolumny `in_<nazwa>` i maski w
+  wynikach.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (m.in. `tests/test_source_registry.py`). To czysta zmiana
+  położenia klas, więc przebieg potoku nie jest potrzebny.
+- Wiki: w `agents/wiki/architektura.md` (opis pakietu `source_flags/`)
+  zastąpić wpisy o `source_flag.py` i `capability.py` jednym o
+  `enums.py` (`SourceFlag`, `Capability`); zatwierdzić osobno przez
+  `git -C agents`.
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
