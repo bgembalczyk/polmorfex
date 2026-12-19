@@ -47,6 +47,44 @@ Analiza (stan `HEAD` po `37a1075`):
   poprawić odnośnik na `core/io/functions.py` i zatwierdzić osobno przez
   `git -C agents`.
 
+### REF-02 — `core/morphology/types.py` do `core/types.py`
+
+- [ ] Przenieść zawartość `src/polmorfex/core/morphology/types.py` (aliasy
+  `Pair` i `Split` z komentarzem o pozycjach cięć) do nowego pliku
+  `src/polmorfex/core/types.py` i usunąć `core/morphology/types.py`.
+
+Analiza (stan `HEAD` po `075cbff`):
+
+- `src/polmorfex/core/types.py` jeszcze nie istnieje, więc trzeba go
+  utworzyć; docstring modułu np. „Type aliases shared by the core
+  packages.” Plik nie ma importów, więc nie ma ryzyka cyklu.
+- Importy ścieżki `polmorfex.core.morphology.types` są tylko dwa:
+  `core/morphology/__init__.py` (re-eksport `Pair`, `Split`) i
+  `core/morphology/functions.py` (blok `TYPE_CHECKING`). Obie linie
+  zamienić na `polmorfex.core.types`.
+- Pozostałe użycia (około 10 plików w `pipeline/`, m.in. `pipeline/types.py`,
+  `word_relations`, `relation_partition`, `polish_wfn`,
+  `derivational_segmentation`) importują `Pair`/`Split` z
+  `polmorfex.core.morphology`. Re-eksport w `core/morphology/__init__.py`
+  (z wpisami w `__all__`) zostawić, żeby ich nie ruszać; przepinanie ich na
+  `polmorfex.core.types` jest opcjonalne i wykracza poza to zadanie.
+- To ta sama zmiana konwencji, co `pipeline/types.py` (commit `1cc89e9`):
+  aliasy w jednym pliku na poziomie nadrzędnym. W `core/` na razie tylko
+  `morphology` ma `types.py`, więc nie ma innych aliasów do scalenia.
+- Uwaga praktyczna: plik o nazwie `types.py` przesłania moduł `types` ze
+  standardowej biblioteki, jeśli Python zostanie uruchomiony z katalogiem
+  `src/polmorfex/core/` jako bieżącym lub skryptem z tego katalogu (błąd
+  `cannot import name 'FunctionType' from 'types'`). Skrypty i `python`
+  uruchamiać z korzenia repozytorium albo z `-I`; `uv run pytest` i
+  `uv run mypy` działają normalnie.
+- Weryfikacja: `ruff check --fix` (kolejność importów), `ruff format`,
+  `mypy --strict src tests`, `pytest`. Aliasy nie zmieniają zachowania
+  programu, więc przebieg potoku nie jest potrzebny.
+- Wiki: w `agents/wiki/architektura.md` (opis pakietu `morphology/`)
+  usunąć wpis o `morphology/types.py` i dodać
+  [`core/types.py`](../../src/polmorfex/core/types.py) (aliasy `Pair`,
+  `Split`) wśród plików `core/`; zatwierdzić osobno przez `git -C agents`.
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
