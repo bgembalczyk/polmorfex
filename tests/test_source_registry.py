@@ -10,6 +10,7 @@ import yaml
 from polmorfex.cli import build_parser, chosen_sources, main
 from polmorfex.core.paths import WORD_RELATIONS_DIRNAME
 from polmorfex.core.source_flags import (
+    DISABLED_BY_DEFAULT,
     INFLECTION_SOURCES,
     LEMMA_SOURCES,
     NEVER_SAMPLED,
@@ -84,6 +85,7 @@ def test_stage_lists_come_from_the_registry() -> None:
     assert {source for source, _ in AFFIX_LISTS} == AFFIX_SOURCES
     assert sources_with(Capability.AFFIX_LISTS) == AFFIX_SOURCES
     assert {"ban_pl"} == NEVER_SAMPLED
+    assert set(SPECS_BY_ID) >= DISABLED_BY_DEFAULT
     assert "ban_pl" not in public_source_ids(SOURCES_DIR)
 
 
@@ -93,9 +95,15 @@ def test_select_sources_checks_ids_before_any_work(tmp_path: Path) -> None:
     assert [m.source_id for m in select_sources(sources_dir, {"sgjp"})] == [
         "sgjp"
     ]
-    assert len(select_sources(sources_dir)) == len(
-        list(sources_dir.glob("*/*/SOURCE.yaml"))
+    declared = {
+        path.parent.name for path in sources_dir.glob("*/*/SOURCE.yaml")
+    }
+    assert {m.source_id for m in select_sources(sources_dir)} == (
+        declared - DISABLED_BY_DEFAULT
     )
+    assert [m.source_id for m in select_sources(sources_dir, {"sgjp"})] == [
+        "sgjp"
+    ]
     with pytest.raises(SourceError, match=r"Unknown source ID.*nope"):
         select_sources(sources_dir, {"nope"})
     with pytest.raises(SourceError, match="not in the registry"):

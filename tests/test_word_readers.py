@@ -43,7 +43,12 @@ def assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:
     raw = tmp_path / "raw"
     native = tmp_path / "native"
     export_raw_sources(
-        RawSourcesOptions(sources_dir=sources, output_dir=raw, workers=1)
+        RawSourcesOptions(
+            sources_dir=sources,
+            output_dir=raw,
+            workers=1,
+            source_ids=frozenset({reader.source_id}),
+        )
     )
     export_source_words(
         SourceWordsOptions(sources_dir=sources, raw_dir=raw, output_dir=native)

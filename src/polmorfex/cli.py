@@ -433,7 +433,7 @@ def selection_parser(default_config: Path | None) -> argparse.ArgumentParser:
         dest="config",
         action="store_const",
         const=None,
-        help="Use every declared source.",
+        help=("Use every declared source except those disabled by default."),
     )
     return parser
 

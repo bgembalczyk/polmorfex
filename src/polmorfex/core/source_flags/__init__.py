@@ -3,6 +3,7 @@
 from polmorfex.core.source_flags.capability import Capability
 from polmorfex.core.source_flags.constants import (
     ALL_SOURCES,
+    DISABLED_BY_DEFAULT,
     FULL_NAMES,
     INFLECTION_SOURCES,
     LEMMA_SOURCES,
@@ -38,6 +39,7 @@ from polmorfex.core.source_flags.source_spec import SourceSpec
 
 __all__ = [
     "ALL_SOURCES",
+    "DISABLED_BY_DEFAULT",
     "FULL_NAMES",
     "INFLECTION_SOURCES",
     "LEMMA_SOURCES",

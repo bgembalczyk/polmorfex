@@ -140,3 +140,17 @@ PUBLIC_LICENSES = frozenset(
 NEVER_SAMPLED = frozenset(
     spec.source_id for spec in SOURCES if not spec.sampled
 )
+
+# Declared and fetchable, but left out when no allowlist is given
+# (``--all-sources``). Naming one in ``--config`` or ``--source`` still
+# selects it.
+DISABLED_BY_DEFAULT = frozenset(
+    {
+        "8tags",
+        "ban_pl",
+        "ban_pl_vulgarisms",
+        "ojikm_korpus",
+        "ojikm_slownik",
+        "slangu_pl",
+    }
+)

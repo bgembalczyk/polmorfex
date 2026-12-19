@@ -46,7 +46,10 @@ def test_raw_export_preserves_native_fields(tmp_path: Path) -> None:
     )
     result = export_raw_sources(
         RawSourcesOptions(
-            sources_dir=sources, output_dir=tmp_path / "raw", workers=1
+            sources_dir=sources,
+            output_dir=tmp_path / "raw",
+            workers=1,
+            source_ids=frozenset({"sgjp", "ojikm_slownik"}),
         )
     )
     assert result.sources == len(list(lexical.iterdir()))

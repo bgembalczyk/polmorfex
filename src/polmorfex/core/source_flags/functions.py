@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 from polmorfex.core.source_flags.capability import Capability
 from polmorfex.core.source_flags.constants import (
     ALL_SOURCES,
+    DISABLED_BY_DEFAULT,
     FULL_NAMES,
     MASK_BY_NAME,
     NEVER_SAMPLED,
@@ -149,7 +150,10 @@ def select_sources(
     sources_dir: Path,
     source_ids: Iterable[str] | None = None,
 ) -> list[SourceManifest]:
-    """Choose the sources to run; ``None`` chooses every declared one.
+    """Choose the sources to run.
+
+    ``None`` chooses every declared source except those in
+    ``DISABLED_BY_DEFAULT``; an explicit selection may name them.
 
     The one selection every stage and ``fetch``/``verify`` use. It
     refuses unknown ids and sources without a registry entry.
@@ -158,5 +162,11 @@ def select_sources(
         discover_manifests(sources_dir),
         None if source_ids is None else set(source_ids),
     )
+    if source_ids is None:
+        manifests = [
+            manifest
+            for manifest in manifests
+            if manifest.source_id not in DISABLED_BY_DEFAULT
+        ]
     require_supported(manifest.source_id for manifest in manifests)
     return manifests
