@@ -1,3 +1,18 @@
 word	source_file	source_table	source_row	source_field	suffix	kind	variants	meaning_en	meaning_pl	source_languages	etymology_pl	examples	sources	revid_en	revid_pl	dataset
-eczkach	suffixes.tsv	records	732	suffix	eczkach	suffix_form	-	noun form of -eczka; noun form of -eczko	-	-	-	-	en	95363812	-	wiktionary_suffixes
-pustkowie	suffixes.tsv	records	2304	examples	owie	suffix,suffix_form	-	forms neuter nouns; noun form of -ów; noun form of -a; noun form of -owo	-	-	-	pustkowie	en	95368568	-	wiktionary_suffixes
+ariom	suffixes.tsv	records	191	suffix	ariom	suffix_form	-	noun form of -arium	-	-	-	-	en	95368468	-	wiktionary_suffixes
+awymi	suffixes.tsv	records	384	suffix	awymi	suffix_form	-	adjective form of -awy	-	-	-	-	en	95363418	-	wiktionary_suffixes
+nazwać	suffixes.tsv	records	397	examples	ać	suffix	-	forms imperfect and frequentative verb forms, causes both consonantal and vocalic sound changes within the stem; forms verbs from nouns	…tworzący iteratiwa od czasowników niedokonanych; …tworzący czasowniki niedokonane od czasowników dokonanych; …tworzący czasowniki odrzeczownikowe	zlw-opl	prasł *-ati	zabraniać,zapraszać,latać,zaplatać,wycinać,zginać,zabrać,zabierać,zawierać,sypiać,nazwać,nazywać,spadać,zagrażać,wkręcać,ogradzać,otwierać,wypiekać,wymagać,zyskać,chadzać,jadać,nadymać,padać,stąpać,karać,bratać	en,pl	94596373	8829679	wiktionary_suffixes
+cha	suffixes.tsv	records	547	suffix	cha	suffix,suffix_form	-	attached to truncated stems of common nouns to form feminine or masculine nouns, often augmentative or derogatory; attached to truncated stems of given names to form nicknames; noun form of -cho	…tworzący rzeczowniki rodzaju żeńskiego (czasami też męskiego), zgrubione i często pejoratywne	sla-pro	-	gospocha,klecha,kmocha,krecha,pietrucha,plecha,wiącha,wiocha,zagrycha,krzycha	en,pl	95363337	8555196	wiktionary_suffixes
+modrzeniec	suffixes.tsv	records	858	examples	eniec	suffix	-	Forms masculine nouns.	-	-	-	modrzeniec	en	93876860	-	wiktionary_suffixes
+popleczniczka	suffixes.tsv	records	1241	examples	iczka	suffix,suffix_form	yczka	forms feminine nouns of various meaning; forms feminine diminutives; noun form of -iczek	…tworzący zdrobnienia rzeczowników rodzaju żeńskiego zakończonych na „-ica”; …dodany do czasownika tworzy rzeczowniki rodzaju żeńskiego; …tworzący damskie formy profesji; tworzy D i B od rzeczowników rodzaju męskiego zakończonych na „-iczek”	-	-	popleczniczka,słoniczka,zaliczka,chemiczka,dominiczka	en,pl	95364277	7881620	wiktionary_suffixes
+izn	suffixes.tsv	records	1521	suffix	izn	suffix_form	-	noun form of -izna	-	-	-	-	en	95364568	-	wiktionary_suffixes
+stuletni	suffixes.tsv	records	1663	examples	letni	suffix	-	-	przyrostek tworzący przymiotniki dotyczące wieku (czasu od narodzin lub powstania)	-	-	trzyletni,wieloletni,stuletni,małoletni,nieletni	pl	-	8889524	wiktionary_suffixes
+światłolubny	suffixes.tsv	records	1710	examples	lubny	suffix	-	-	oznaczający preferowanie tego, co określone jest w temacie słowa	-	pol lubić -ny	cieniolubny,ciepłolubny,kwasolubny,prądolubny,światłolubny,wapieniolubny	pl	-	7758338	wiktionary_suffixes
+olami	suffixes.tsv	records	2013	suffix	olami	suffix_form	-	noun form of -ol	-	-	-	-	en	95364851	-	wiktionary_suffixes
+owiska	suffixes.tsv	records	2319	suffix	owiska	suffix_form	-	noun form of -owisko	-	-	-	-	en	95364980	-	wiktionary_suffixes
+owym	suffixes.tsv	records	2392	suffix	owym	suffix_form	-	noun form of -owa; adjective form of -owy	-	-	-	-	en	95365053	-	wiktionary_suffixes
+ołu	suffixes.tsv	records	2424	suffix	ołu	suffix_form	-	noun form of -oł	-	-	-	-	en	95365093	-	wiktionary_suffixes
+patią	suffixes.tsv	records	2448	suffix	patią	suffix_form	-	noun form of -patia	-	-	-	-	en	95365095	-	wiktionary_suffixes
+trofie	suffixes.tsv	records	2684	suffix	trofie	suffix_form	-	noun form of -trofia; noun form of -trof	-	-	-	-	en	95365290	-	wiktionary_suffixes
+uszom	suffixes.tsv	records	2898	suffix	uszom	suffix_form	-	noun form of -usz	-	-	-	-	en	95365467	-	wiktionary_suffixes
+yców	suffixes.tsv	records	3035	suffix	yców	suffix_form	-	noun form of -yc	-	-	-	-	en	95365543	-	wiktionary_suffixes

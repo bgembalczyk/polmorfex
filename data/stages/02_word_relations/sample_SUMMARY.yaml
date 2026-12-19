@@ -1,21 +1,22 @@
 stage: 02_word_relations
 stats:
-  words: 5634672
-  words_with_relation: 5597839
+  words: 5650834
+  words_with_relation: 5597866
   per_relation:
-    antonym: 21930
-    derivation: 255430
+    antonym: 21931
+    derivation: 255456
     family: 320930
     hypernym: 299720
     inflection: 5483325
     see_also: 4339
-    synonym: 178524
+    synonym: 178527
     variant: 7287
   per_source:
     ccpl: 27956
     it_english_borrowings: 150
-    kaikki_enwiktionary: 1366712
+    kaikki_enwiktionary: 1366723
     kaikki_plwiktionary: 1227205
+    klauze_dog_names: 19
     korba: 73191
     morphynet: 58004
     nkjp1m: 96860
@@ -223,9 +224,9 @@ tables:
   sample_ambiguous.tsv:
     path: sample_ambiguous.tsv
     storage: git
-    rows: 1612
-    bytes: 99848
-    sha256: dee72a07db1ab2a05a99ea6acf9a1f2fddd1bb31e5cb8511767dee3dbea3f7b8
+    rows: 775
+    bytes: 47850
+    sha256: 612e058c9449f5ca296b083d5e38396de0c5c00ef3a6749a390c58763b89334d
     columns:
     - word
     - base_lemma
@@ -238,9 +239,9 @@ tables:
   sample_derivations.tsv:
     path: sample_derivations.tsv
     storage: git
-    rows: 2483
-    bytes: 113715
-    sha256: 28b714457faecb753fab77536f6e6d7740a35fd52e56198b7042a1d824cbf4f1
+    rows: 628
+    bytes: 28777
+    sha256: 8291b77ee2c784a5fdd8cbb7245765e7d6ad7c8571f66bde0fe71203ef57146f
     columns:
     - word
     - base_lemma
@@ -252,18 +253,18 @@ tables:
   sample_identity_forms.tsv:
     path: sample_identity_forms.tsv
     storage: git
-    rows: 3742
-    bytes: 98843
-    sha256: 5b22854cd3d10196ae8560885b8d5104dbbd97764ccf0a39b8c9ddc12def00b4
+    rows: 895
+    bytes: 23668
+    sha256: d3b16dccc388669c38686d314fd31cb3ca1fd907dbc9be983b4c0f6de1340c88
     columns:
     - word
     - sources
   sample_inflections.tsv:
     path: sample_inflections.tsv
     storage: git
-    rows: 2925
-    bytes: 118847
-    sha256: 1ef9d7379c7d9ff8282b0b689d1da029aecb0ba231d75a50619b39ca6a6c5ee3
+    rows: 761
+    bytes: 30663
+    sha256: 2873ec28db0c5be5907862c2c6b6d5abcae250e44d360c8a92e7ceceeaddc925
     columns:
     - word
     - base_lemma
@@ -281,9 +282,9 @@ tables:
   sample_relations.tsv:
     path: sample_relations.tsv
     storage: git
-    rows: 2162
-    bytes: 119990
-    sha256: 676f396ae1f35310f00e72d05ab13b052759fd208cbe021ad1cf4cdf366d0932
+    rows: 554
+    bytes: 31103
+    sha256: f34244f93605ca162fc69d500cce6611b5a888d9006d1fc2a08aac6673eb1ba3
     columns:
     - word
     - other

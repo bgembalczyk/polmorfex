@@ -1,2 +1,5 @@
 word	source_file	source_table	source_row	source_field	loan	english_model	tokens	dataset	sources
-scan	loans.tsv	records	418	loan	skanować/scanować, skan/scan	scan	800	zabawa_english_loans	zabawa_english_loans
+netbook	loans.tsv	records	285	loan	netbook/netbok	netbook (< Internet+notebook)	109	zabawa_english_loans	zabawa_english_loans
+offtopic	loans.tsv	records	298	loan	offtopic/off-topic/off topic, offtop/oftop	off-topic	25	zabawa_english_loans	zabawa_english_loans
+solution	loans.tsv	records	435	english_model	solucja	solution	4	zabawa_english_loans	zabawa_english_loans
+spellchek	loans.tsv	records	442	loan	spellchecker, spellcheck/spellchek	spell checker	4	zabawa_english_loans	zabawa_english_loans

@@ -1,15 +1,17 @@
 stage: 01_words
 stats:
-  total_words: 5634672
-  words_listed_as_lemma: 475824
-  total_removed_unique: 2871
+  total_words: 5650834
+  words_listed_as_lemma: 475886
+  total_removed_unique: 3453
   per_source:
     8tags: 80683
+    ban_pl: 88785
     ban_pl_vulgarisms: 6482
     ccpl: 44510
     it_english_borrowings: 283
     kaikki_enwiktionary: 1189625
     kaikki_plwiktionary: 1001892
+    klauze_dog_names: 110
     korba: 104156
     morphynet: 74455
     mtg_sociolect_wojcik: 4018
@@ -29,30 +31,32 @@ stats:
     wiktionary_suffixes: 1069
     zabawa_english_loans: 668
   only_in_source:
-    8tags: 8068
-    ban_pl_vulgarisms: 507
-    ccpl: 3192
+    8tags: 7450
+    ban_pl: 16107
+    ban_pl_vulgarisms: 463
+    ccpl: 3002
     it_english_borrowings: 108
-    kaikki_enwiktionary: 66418
-    kaikki_plwiktionary: 127372
-    korba: 18855
-    morphynet: 786
-    mtg_sociolect_wojcik: 599
-    nkjp1m: 8758
-    obserwatorium_uw: 1185
-    ojikm_korpus: 1315
-    ojikm_slownik: 76
-    plwordnet: 11318
-    polimorf: 358246
+    kaikki_enwiktionary: 66104
+    kaikki_plwiktionary: 127070
+    klauze_dog_names: 55
+    korba: 18773
+    morphynet: 784
+    mtg_sociolect_wojcik: 590
+    nkjp1m: 8615
+    obserwatorium_uw: 1168
+    ojikm_korpus: 1080
+    ojikm_slownik: 75
+    plwordnet: 11276
+    polimorf: 358035
     polish_wfn: 437
-    polish_youth_slang_classification: 2822
-    psychatog_mtg_slang: 172
-    sgjp: 1377
-    slangu_pl: 26
+    polish_youth_slang_classification: 2496
+    psychatog_mtg_slang: 164
+    sgjp: 1373
+    slangu_pl: 22
     unisegments_metamorphosis: 3
     wiktionary_prefixes: 14
-    wiktionary_suffixes: 25
-    zabawa_english_loans: 254
+    wiktionary_suffixes: 23
+    zabawa_english_loans: 248
 tables:
   removed/sample_code_or_id.tsv:
     path: removed/sample_code_or_id.tsv
@@ -156,9 +160,9 @@ tables:
   sample_words.tsv:
     path: sample_words.tsv
     storage: git
-    rows: 1921
-    bytes: 204883
-    sha256: 00651b0b39b4a412156c6c25efdb805662556db2fefedca920bdffbd97df9834
+    rows: 974
+    bytes: 103641
+    sha256: 1ed877ee0d66627304f3b34148a6808109cae4a1c819005b204ec5655ecffbba
     columns:
     - word
     - sources

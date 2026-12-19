@@ -2,11 +2,13 @@ stage: 00b_source_words
 stats:
   per_source:
     8tags: 659822
+    ban_pl: 886488
     ban_pl_vulgarisms: 6482
     ccpl: 801596
     it_english_borrowings: 513
     kaikki_enwiktionary: 3385048
     kaikki_plwiktionary: 3866596
+    klauze_dog_names: 220
     korba: 924523
     morphynet: 117422
     mtg_sociolect_wojcik: 24596
@@ -25,7 +27,7 @@ stats:
     wiktionary_prefixes: 1012
     wiktionary_suffixes: 4590
     zabawa_english_loans: 1329
-  total_records: 27683191
+  total_records: 28569899
 tables:
   8tags/sample_words.tsv:
     path: 8tags/sample_words.tsv
@@ -45,12 +47,33 @@ tables:
     - label
     - dataset
     - sources
+  ban_pl/sample_words.tsv:
+    path: ban_pl/sample_words.tsv
+    storage: git
+    rows: 0
+    bytes: 127
+    sha256: 0fa18411916f544cead0dd552bbae6afc68dbeea6c299cc4278bab0251996c71
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - token_index
+    - start
+    - end
+    - raw_unnamed_column
+    - id
+    - Class
+    - Reason
+    - dataset
+    - sources
   ban_pl_vulgarisms/sample_words.tsv:
     path: ban_pl_vulgarisms/sample_words.tsv
     storage: git
-    rows: 3
-    bytes: 425
-    sha256: 94b67b149b5bc9dad8907c3fda45daeb33560d21f8b78fe8ffd4ad9a2bc0043d
+    rows: 24
+    bytes: 2642
+    sha256: be3c98e7e30b74d271dbfa2a224db5af7206189f77a909d6f7ab85b8ed32f3b7
     columns:
     - word
     - source_file
@@ -64,9 +87,9 @@ tables:
   ccpl/sample_words.tsv:
     path: ccpl/sample_words.tsv
     storage: git
-    rows: 259
-    bytes: 132630
-    sha256: 60ee8232ca1c5116eb9bd5f6a993f51b1b7bfe3876b389e34152dde35741264e
+    rows: 16
+    bytes: 8776
+    sha256: 51e68b9c68b9d95aa598cb36150f6947a7d07aff0daaba0d040022ed74a21988
     columns:
     - word
     - source_file
@@ -102,9 +125,9 @@ tables:
   kaikki_enwiktionary/sample_words.tsv:
     path: kaikki_enwiktionary/sample_words.tsv
     storage: git
-    rows: 535
-    bytes: 256183
-    sha256: db36346b6ce2c89cbfb35a4b40f90b86304dc7dde0d8aa14785df4b23cef4bb1
+    rows: 351
+    bytes: 192834
+    sha256: b50a188cba1bd332e6df54ee3e7ada9111cdd96de995fb05a1458a433aa89caf
     columns:
     - word
     - source_file
@@ -148,9 +171,9 @@ tables:
   kaikki_plwiktionary/sample_words.tsv:
     path: kaikki_plwiktionary/sample_words.tsv
     storage: git
-    rows: 619
-    bytes: 214957
-    sha256: 8e53acf28b07253504798a8aac72007a745b6b8dedc3d395cc9e8af9e142e502
+    rows: 336
+    bytes: 157115
+    sha256: b534d0614278d616240a5f6749cf931169d2864330033af78668a45ff22bb4e1
     columns:
     - word
     - source_file
@@ -185,12 +208,30 @@ tables:
     - raw_word
     - dataset
     - sources
+  klauze_dog_names/sample_words.tsv:
+    path: klauze_dog_names/sample_words.tsv
+    storage: git
+    rows: 0
+    bytes: 98
+    sha256: 3798f266c5221ad5840a7dab83ccb6363ddd2df9562e436a088475000daf3490
+    columns:
+    - word
+    - source_file
+    - source_table
+    - source_row
+    - source_field
+    - derivative
+    - gloss
+    - type
+    - affix
+    - dataset
+    - sources
   korba/sample_words.tsv:
     path: korba/sample_words.tsv
     storage: git
-    rows: 44
-    bytes: 152796
-    sha256: ed2cc3c31ed2eb7203a5cc3da0d1aff0ffff8d6bec4c797fff2b5dac793e6f15
+    rows: 29
+    bytes: 74891
+    sha256: c38a0622096b045cc4c4ffb8cdae9c273c99213c7230bf19a75cfe4cb47a9b93
     columns:
     - word
     - source_file
@@ -213,9 +254,9 @@ tables:
   morphynet/sample_words.tsv:
     path: morphynet/sample_words.tsv
     storage: git
-    rows: 40
-    bytes: 4707
-    sha256: dd85a50ee321bbfa70d804671651759d2a2a182467f5a1d060861e3860eae017
+    rows: 359
+    bytes: 41751
+    sha256: 31d467c61c6b7bf4aa4d1e2537fbeda2263fa1233354d0b7ac1e1efac6630552
     columns:
     - word
     - source_file
@@ -253,9 +294,9 @@ tables:
   nkjp1m/sample_words.tsv:
     path: nkjp1m/sample_words.tsv
     storage: git
-    rows: 389
-    bytes: 68399
-    sha256: bbeba679b28c87305007022b1f545eacdf8c24099c0d5f810519f0fed0f83159
+    rows: 40
+    bytes: 7434
+    sha256: 9f4c804f13a2448bc573253a007e2038761c683d8fef45d029dc4a2642dce408
     columns:
     - word
     - source_file
@@ -341,9 +382,9 @@ tables:
   plwordnet/sample_words.tsv:
     path: plwordnet/sample_words.tsv
     storage: git
-    rows: 45
-    bytes: 116208
-    sha256: c61c3099d161c8c31fee0f2b347538ed3b62d55027dc2468dc61bdafb480099c
+    rows: 60
+    bytes: 156254
+    sha256: d496d112074060473d8a5e6973546031844aeafc57cecccdd331877e1dd7bd6e
     columns:
     - word
     - source_file
@@ -366,9 +407,9 @@ tables:
   polimorf/sample_words.tsv:
     path: polimorf/sample_words.tsv
     storage: git
-    rows: 1382
-    bytes: 184333
-    sha256: fa087cb751e30d341386d0a535114b22ecbf04a38a09ec247708211cc6915028
+    rows: 883
+    bytes: 117995
+    sha256: 75056ea6d823691dbfa966668bf416b8763305ac24df7ec11684823f98ab6d76
     columns:
     - word
     - source_file
@@ -448,9 +489,9 @@ tables:
   sgjp/sample_words.tsv:
     path: sgjp/sample_words.tsv
     storage: git
-    rows: 1193
-    bytes: 144679
-    sha256: cd6b1e9c117faaccf9b8b28dcfc0a97b6685c6702c099e74f89a568c1c21d020
+    rows: 770
+    bytes: 93845
+    sha256: 7951888e7272f7f64dcfd857fe8fbf90dd4c2b6401d7a729a39ee1ac323164e3
     columns:
     - word
     - source_file
@@ -509,8 +550,8 @@ tables:
     path: wiktionary_prefixes/sample_words.tsv
     storage: git
     rows: 1
-    bytes: 272
-    sha256: 95d9e4db4ff337f1ef31a2e4e70f3124b5abc21b939d9fc0c40ce365a566bee8
+    bytes: 2486
+    sha256: ad1a3a70aa475569cd142a17104b8f79effdf9f5ec6c4a5c6b8b5ed00a0d8280
     columns:
     - word
     - source_file
@@ -531,9 +572,9 @@ tables:
   wiktionary_suffixes/sample_words.tsv:
     path: wiktionary_suffixes/sample_words.tsv
     storage: git
-    rows: 2
-    bytes: 510
-    sha256: 65067d08fe959b08c27e689639c9418eb2835fbc7700b3a3b3b6c5ca0d4f7bd4
+    rows: 17
+    bytes: 3845
+    sha256: c474d3ed4ad4b196bfabde8f9a1d088970be391ed1c95e46dce3dc888b1da143
     columns:
     - word
     - source_file
@@ -555,9 +596,9 @@ tables:
   zabawa_english_loans/sample_words.tsv:
     path: zabawa_english_loans/sample_words.tsv
     storage: git
-    rows: 1
-    bytes: 210
-    sha256: 7ce7f747e465f73a9d558b0c40a29acb45ddabb4a6e611533cb1391aba3a6b06
+    rows: 4
+    bytes: 592
+    sha256: 8f4b18b34753d66577a94609bc3fdb6655e0d2410143affc5d06a546227f4759
     columns:
     - word
     - source_file

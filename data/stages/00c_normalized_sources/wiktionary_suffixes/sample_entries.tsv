@@ -1,2 +1,6 @@
 form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	homonym	form_key	lemma_key	sources	source_file	source_table	source_row	source_field
-kociątko						ątko:suffix	0							kociątko		wiktionary_suffixes	suffixes.tsv	records	3405	examples
+nazwać						ać:suffix	0							nazwać		wiktionary_suffixes	suffixes.tsv	records	397	examples
+modrzeniec						eniec:suffix	0							modrzeniec		wiktionary_suffixes	suffixes.tsv	records	858	examples
+popleczniczka						iczka:suffix	0							popleczniczka		wiktionary_suffixes	suffixes.tsv	records	1241	examples
+stuletni						letni:suffix	0							stuletni		wiktionary_suffixes	suffixes.tsv	records	1663	examples
+światłolubny						lubny:suffix	0							światłolubny		wiktionary_suffixes	suffixes.tsv	records	1710	examples

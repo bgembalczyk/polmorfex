@@ -16,9 +16,9 @@ tables:
   linguistic/sample_alternations.tsv:
     path: linguistic/sample_alternations.tsv
     storage: git
-    rows: 1807
-    bytes: 130829
-    sha256: 8a18266b46e8cdd41d46f2cd4268bae039886c2b5157cfb06cacdaf40057d6df
+    rows: 889
+    bytes: 64610
+    sha256: 88829b2b66dfbf23ad15a49d5ffad6a75fc643dea5a1b61191985037280fd9ca
     columns:
     - word
     - base_lemma
@@ -73,9 +73,9 @@ tables:
   sample_inflection_segmentations.tsv:
     path: sample_inflection_segmentations.tsv
     storage: git
-    rows: 2565
-    bytes: 189331
-    sha256: 576581b47b339908954a9f3660014c184ab019db7062130f721a0e2489c3f95f
+    rows: 671
+    bytes: 49252
+    sha256: 7f97ed3bef982c307303c86a6314a0f3bf2898077a4f5fdb928fafade048fa19
     columns:
     - word
     - base_lemma
@@ -99,9 +99,9 @@ tables:
   sample_propagated_segmentations.tsv:
     path: sample_propagated_segmentations.tsv
     storage: git
-    rows: 5322
-    bytes: 365878
-    sha256: 8504511b3bc410def44c238ed69657c1299898aa9a23b6a89f9bb74774ec84f1
+    rows: 666
+    bytes: 45660
+    sha256: f1d3dab217702db5c706ef96940db51bf9ddb6953321b59978682d5ccbac839b
     columns:
     - word
     - base_lemma
@@ -127,9 +127,9 @@ tables:
   sample_stems.tsv:
     path: sample_stems.tsv
     storage: git
-    rows: 12513
-    bytes: 361933
-    sha256: 786a9ea586f80c0ea6f337bab743387b6354f28ed43f69d060e75909d336249a
+    rows: 813
+    bytes: 23734
+    sha256: b9d22d23d17420aa107ff4e54523a39f8d5ac8ad82ee41149c2f895e5246cdd2
     columns:
     - morph
     - words

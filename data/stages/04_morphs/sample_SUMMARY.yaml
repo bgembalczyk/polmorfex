@@ -156,9 +156,9 @@ tables:
   sample_stems.tsv:
     path: sample_stems.tsv
     storage: git
-    rows: 2871
-    bytes: 344978
-    sha256: f7f90e7d4b24b77c795a62f2113cb914f1847e220360c47c2e3bffd123963b27
+    rows: 694
+    bytes: 83463
+    sha256: 480b2ec083242f3cc0f30ed9b703419f054aab91c49af2440900483a7c42101c
     columns:
     - morph
     - total_words
@@ -210,9 +210,9 @@ tables:
   sample_word_morphs.tsv:
     path: sample_word_morphs.tsv
     storage: git
-    rows: 2460
-    bytes: 314228
-    sha256: edf14e088b9f4cb085dd1cf303d4fb90ee7a00d38128a57ce966b81f65fed015
+    rows: 635
+    bytes: 81699
+    sha256: 23eb14d91f3c42f2693895f92d5d18de0ada65f122a52fd97358346a06be3d17
     columns:
     - word
     - base_lemma

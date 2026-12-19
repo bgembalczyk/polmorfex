@@ -29,9 +29,9 @@ tables:
   sample_words.tsv:
     path: sample_words.tsv
     storage: git
-    rows: 5596
-    bytes: 119808
-    sha256: 2358e930fe09041f66b3c3a03c5aac65ab1d4ad09db3a0a5cbc75eff48630fc0
+    rows: 735
+    bytes: 15781
+    sha256: 62265a36065e7b29d2b72f38c6d766b3137bbd9c8d9ef92c0e4c482846cb1467
     columns:
     - word
     - sources
