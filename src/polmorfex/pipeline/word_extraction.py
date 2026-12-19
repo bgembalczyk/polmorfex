@@ -15,6 +15,7 @@ from polmorfex.core.io import (
     SampledTsvWriter,
 )
 from polmorfex.core.sampling import in_canary_sample
+from polmorfex.pipeline.kaikki_table import join_cells, original_columns
 from polmorfex.readers import READERS_BY_ID
 from polmorfex.readers.texts import wordpress_tokens
 
@@ -95,7 +96,7 @@ class RawSource:
                 name
                 for tables in self.files.values()
                 if table in tables
-                for name in tables[table]["columns"]
+                for name in original_columns(tables[table]["columns"])
                 if name != "dataset"
             )
         )
@@ -147,8 +148,12 @@ def read_raw_records(
                 yield Record(file, table, number, cells)
         else:
             header = split_tsv_line(next(handle))
+            names = original_columns(header)
+            joined = names != header
             for number, line in enumerate(handle, start=1):
                 cells = dict(zip(header, split_tsv_line(line), strict=True))
+                if joined:
+                    cells = join_cells(cells, names)
                 yield Record(file, table, number, cells)
 
 

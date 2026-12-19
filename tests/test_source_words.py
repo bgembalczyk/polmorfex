@@ -7,6 +7,12 @@ import pytest
 import yaml
 
 from polmorfex.pipeline.ccpl_table import COLUMNS, split_record
+from polmorfex.pipeline.kaikki_table import (
+    columns_of,
+    join_cells,
+    original_columns,
+    split_cells,
+)
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
     export_source_words,
@@ -301,3 +307,59 @@ def test_ccpl_content_outside_the_columns_is_refused() -> None:
                 "dataset": "ccpl",
             }
         )
+
+
+def kaikki_cells() -> dict[str, str]:
+    """Return the cells of a Stage 00a row of the English Wiktionary."""
+    forms = [
+        {"form": "kota", "tags": ["genitive"], "source": "declension"},
+        {"form": "kot"},
+    ]
+    return {
+        "forms": json.dumps(forms, separators=(",", ":")),
+        "lang": '"Polish"',
+        "lang_code": '"pl"',
+        "senses": "",
+        "sounds": "[]",
+        "word": '"kot"',
+        "wikipedia": '["Kot"]',
+        "dataset": "kaikki_enwiktionary",
+    }
+
+
+def test_kaikki_keys_become_columns_of_values() -> None:
+    """Each key of a list of objects gets a column of its values."""
+    cells = kaikki_cells()
+    columns = columns_of(list(cells))
+    assert "lang" not in columns
+    assert "wikipedia" not in columns
+    assert columns[:3] == ["forms.form", "forms.source", "forms.tags"]
+    row = split_cells(cells)
+    assert list(row) == columns
+    assert json.loads(row["forms.form"]) == ["kota", "kot"]
+    assert json.loads(row["forms.source"]) == ["declension", None]
+    assert json.loads(row["forms.tags"]) == [["genitive"], None]
+    assert row["senses.glosses"] == ""
+    assert row["sounds.ipa"] == "[]"
+    assert row["word"] == '"kot"'
+
+
+def test_kaikki_columns_join_back_to_the_lists_of_objects() -> None:
+    """The records come back, except for the order of their keys."""
+    cells = kaikki_cells()
+    row = split_cells(cells)
+    names = original_columns(list(row))
+    assert names == ["forms", "senses", "sounds", "word", "dataset"]
+    back = join_cells(row, names)
+    assert json.loads(back["forms"]) == json.loads(cells["forms"])
+    assert back["senses"] == ""
+    assert back["sounds"] == "[]"
+    assert back["word"] == cells["word"]
+
+
+def test_kaikki_object_with_an_unknown_key_or_null_is_refused() -> None:
+    """A key without a column, or a null, would not come back."""
+    for forms in ('[{"form":"a","unknown":1}]', '[{"form":null}]'):
+        cells = kaikki_cells() | {"forms": forms}
+        with pytest.raises(ValueError, match="outside the columns"):
+            split_cells(cells)

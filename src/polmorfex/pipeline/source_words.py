@@ -4,7 +4,8 @@ Nothing is dropped or interpreted. Every record of every table of a
 source becomes one row, with the cells in the form that
 ``read_raw_records`` gives them: structured values as compact JSON text,
 other values as escaped text, and a missing key as an empty cell. Only
-CCPL is reshaped, by ``ccpl_table``. The words of the records are found
+CCPL and the English Wiktionary are reshaped, by ``ccpl_table`` and
+``kaikki_table``. The words of the records are found
 in Stage 00c.
 """
 
@@ -14,7 +15,7 @@ from contextlib import ExitStack
 from dataclasses import dataclass
 from functools import partial
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import yaml
 
@@ -33,16 +34,40 @@ from polmorfex.core.paths import (
 )
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids, require_supported
-from polmorfex.pipeline import ccpl_table
+from polmorfex.pipeline import ccpl_table, kaikki_table
 from polmorfex.pipeline.word_extraction import (
     SAMPLE_MODULUS,
     RawSource,
     read_raw_records,
 )
 
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
 TSV_SUFFIX = ".tsv"
-# The sources whose table has other columns than the Stage 00a one.
-RESHAPED = {"ccpl": (ccpl_table.COLUMNS, ccpl_table.JSON_COLUMNS)}
+
+
+@dataclass(frozen=True, slots=True)
+class Reshape:
+    """How a source's table differs from its Stage 00a table."""
+
+    columns: Callable[[list[str]], list[str]]
+    json_columns: Callable[[list[str]], list[str]]
+    split: Callable[[dict[str, str]], dict[str, str]]
+
+
+RESHAPED = {
+    "ccpl": Reshape(
+        lambda _: list(ccpl_table.COLUMNS),
+        lambda _: list(ccpl_table.JSON_COLUMNS),
+        ccpl_table.split_record,
+    ),
+    "kaikki_enwiktionary": Reshape(
+        kaikki_table.columns_of,
+        kaikki_table.json_columns_of,
+        kaikki_table.split_cells,
+    ),
+}
 
 
 @dataclass(frozen=True, slots=True)
@@ -97,7 +122,11 @@ def export_table(
     source = raw.source
     first = raw.files[files[0]][table]
     reshaped = RESHAPED.get(source)
-    columns = list(reshaped[0] if reshaped else first["columns"])
+    columns = (
+        reshaped.columns(first["columns"])
+        if reshaped
+        else list(first["columns"])
+    )
     merged = len(files) > 1
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
     path = root / (Path(source) / name.name if merged else name)
@@ -116,7 +145,7 @@ def export_table(
             )
             for record in records:
                 if reshaped:
-                    cells = ccpl_table.split_record(record.cells)
+                    cells = reshaped.split(record.cells)
                 elif len(record.cells) == len(columns):
                     cells = record.cells
                 else:
@@ -135,8 +164,10 @@ def export_table(
                 )
     summary = writer.summary(root)
     summary["columns"] = columns
-    summary["json_columns"] = list(
-        reshaped[1] if reshaped else first["json_columns"]
+    summary["json_columns"] = (
+        reshaped.json_columns(first["json_columns"])
+        if reshaped
+        else list(first["json_columns"])
     )
     return summary
 

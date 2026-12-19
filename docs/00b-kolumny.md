@@ -2,7 +2,7 @@
 
 Opis tabel w `data/stages/00b_source_words/` według stanu z 2026-12-19
 (15 źródeł, 16 tabel). Etap 00b nie interpretuje danych: każda tabela jest
-kopią tabeli z etapu 00a (poza CCPL, zob. niżej), jeden wiersz na rekord, w tej samej
+kopią tabeli z etapu 00a (poza CCPL i `kaikki_enwiktionary`, zob. niżej), jeden wiersz na rekord, w tej samej
 kolejności. Wartości kolumn pochodzą z oryginalnych źródeł, a liczby i
 odsetki z pomiaru na danych (dla dużych tabel z próbki co n-tego wiersza,
 oznaczone „ok.”).
@@ -11,8 +11,8 @@ oznaczone „ok.”).
 
 - **Numer rekordu.** Tabela nie ma kolumny z numerem rekordu: wiersz
   *n* tabeli (bez nagłówka) to rekord *n* tabeli 00a, w tej samej
-  kolejności. Tabela CCPL ma tę samą liczbę wierszy w tej samej kolejności,
-  ale inne kolumny (zob. niżej).
+  kolejności. Tabele CCPL i `kaikki_enwiktionary` mają tę samą liczbę wierszy w tej
+  samej kolejności, ale inne kolumny (zob. niżej).
 - **Jedna tabela z kilku plików.** Źródło, którego pliki mają te same
   kolumny (CCPL: dwa archiwa), ma jedną tabelę z wierszami plik po pliku.
 - **`dataset`** jest ostatnią kolumną każdej tabeli i zawsze zawiera
@@ -291,27 +291,52 @@ Odsetki pustych komórek są z próbki co n-tego wiersza.
 
 ### kaikki_enwiktionary (`kaikki_enwiktionary/records.tsv`, 200 176 wierszy)
 
-Polskie hasła angielskiego Wikisłownika, z innym zestawem pól.
+Polskie hasła angielskiego Wikisłownika. Tabela jest drugą, którą 00b
+przekształca: 18 kolumn z 00a, których wartością jest lista obiektów,
+zostało rozbitych na kolumny `kolumna.klucz`, a kolumny `lang`
+(zawsze `Polish`), `lang_code` (zawsze `pl`) i `wikipedia` (tytuły
+artykułów Wikipedii, 283 hasła) nie są zachowane. Tabela ma 123 kolumny
+(w 00a było 30).
+
+**Kolumny `kolumna.klucz`.** Komórka to lista JSON wartości jednego
+klucza, po jednej na każdy obiekt listy z 00a, w tej samej kolejności
+(`null`, gdy obiekt nie ma tego klucza). Na przykład z
+
+```json
+"forms": [{"form": "kota", "tags": ["genitive"], "source": "declension"},
+          {"form": "kot"}]
+```
+
+powstaje `forms.form` = `["kota","kot"]`, `forms.source` =
+`["declension",null]` i `forms.tags` = `[["genitive"],null]`. Komórka
+jest pusta, gdy hasło nie miało całej kolumny, a `[]`, gdy miało pustą
+listę. Wartości zagnieżdżone (listy, obiekty) zostają JSON-em w liście.
+Kolejność kluczy wewnątrz obiektu nie jest zachowana, a zapis odmawia,
+gdyby obiekt miał klucz bez kolumny lub jawną wartość `null`.
+
+| Kolumny | Zawartość |
+| --- | --- |
+| `senses.links`, `senses.glosses`, `senses.tags`, `senses.id` i 24 dalsze | Znaczenia hasła (łącznie 267 966 obiektów). `glosses` to definicje, `raw_glosses` definicje z kwalifikatorami, `tags`/`raw_tags` cechy znaczenia, `topics` dziedziny, `categories` kategorie, `examples` przykłady, `form_of`/`alt_of` odesłania do podstawy lub wariantu, `links` pary tekst–cel odnośnika, `id`/`senseid`/`wikidata` identyfikatory, a `synonyms`, `antonyms`, `derived`, `related`, `coordinate_terms`, `hypernyms`, `hyponyms`, `holonyms`, `meronyms` relacje znaczenia. Pozostałe: `qualifier`, `wikipedia` (artykuł znaczenia), `info_templates`, `attestations`, `head_nr`, `taxonomic`. |
+| `forms.form`, `forms.source`, `forms.tags`, `forms.links`, `forms.head_nr`, `forms.roman`, `forms.raw_tags` | Formy hasła (2 684 405 obiektów): zapis formy, skąd pochodzi (`declension`, `conjugation` itd.), cechy gramatyczne. Formy `no-table-tags` to znaczniki szablonu odmiany. |
+| `sounds.ipa`, `sounds.rhymes`, `sounds.tags`, `sounds.note`, `sounds.homophone`, `sounds.other`, `sounds.audio`, `sounds.ogg_url`, `sounds.mp3_url` | Wymowa: zapis IPA, rym, uwaga, homofon i (rzadko) plik dźwiękowy. |
+| `categories.name`, `categories.kind`, `categories.parents`, `categories.source`, `categories.orig`, `categories.langcode`, `categories._dis` | Kategorie na poziomie hasła (większość jest w `senses.categories`); puste w ok. 99%. |
+| `head_templates.name`, `head_templates.args`, `head_templates.expansion` | Szablony nagłówka hasła z rozwinięciem. |
+| `inflection_templates.name`, `inflection_templates.args` | Szablony odmiany, np. `pl-decl-noun-f`. |
+| `etymology_templates.name`, `etymology_templates.args`, `etymology_templates.expansion` | Szablony etymologii. |
+| `info_templates.args`, `.name`, `.extra_data`, `.expansion` | Rzadkie szablony informacyjne (65 haseł). |
+| `hyphenations.parts` | Podział na sylaby (lista list części). |
+| `derived.*`, `related.*`, `descendants.*`, `coordinate_terms.*` | Wyrazy pochodne (`tags`, `word`, `sense`, `roman` i inne), pokrewne, potomkowie w innych językach (`lang`, `lang_code`, `word`, `raw_tags`, `roman`, `descendants`) i terminy współrzędne. Puste w 95–99%. |
+| `synonyms.*`, `antonyms.*`, `hypernyms.*`, `hyponyms.*`, `meronyms.*` | Relacje semantyczne z tezaurusa (`word`, `source` z `Thesaurus:…`, `tags`, `sense`). Puste w ok. 99%. |
+
+Kolumny, które nie były listami obiektów, zostały jak były (JSON):
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `word` | JSON, tekst | Hasło. |
-| `lang`, `lang_code` | JSON, tekst | Zawsze `Polish` i `pl`. |
 | `pos` | JSON, tekst | Część mowy: `noun`, `verb`, `name`, `adj` i inne (ok. 20 wartości). |
-| `senses` | JSON, lista obiektów | Znaczenia: `glosses`, a także `tags`, `topics`, `links`, `form_of`, `categories`, `id`. |
-| `forms` | JSON, lista obiektów | Formy: `form`, `tags`, `source`. Puste w ok. 51%; wartości `no-table-tags` i podobne są znacznikami szablonu odmiany. |
-| `sounds` | JSON, lista obiektów | Wymowa: `ipa`, `rhymes`, `note`, `homophone`. |
-| `hyphenation`, `hyphenations` | JSON | Podział na sylaby: lista tekstów (`hyphenation`) i lista obiektów z `parts` (`hyphenations`). Puste w ok. 7%. |
 | `etymology_text` | JSON, tekst | Etymologia. Puste w ok. 52%. |
 | `etymology_number` | JSON, tekst | Numer etymologii hasła o kilku etymologiach (puste w ok. 96%). |
-| `etymology_templates` | JSON, lista obiektów | Szablony etymologii: `name`, `args`, `expansion`. Puste w ok. 55%. |
 | `etymology_links` | JSON, lista par tekstów | Odnośniki z etymologii. Puste w ok. 59%. |
-| `head_templates` | JSON, lista obiektów | Szablony nagłówka hasła z rozwinięciem. |
-| `inflection_templates` | JSON, lista obiektów | Szablony odmiany, np. `pl-decl-noun-f`. Puste w ok. 62%. |
-| `info_templates` | JSON, lista obiektów | Rzadkie szablony informacyjne (ok. 1%). |
-| `categories` | JSON, lista obiektów | Kategorie na poziomie hasła (większość kategorii jest w `senses`). Puste w ok. 98%. |
-| `derived`, `related`, `descendants`, `coordinate_terms` | JSON, lista obiektów | Wyrazy pochodne, pokrewne, potomkowie w innych językach i terminy współrzędne. Puste w 95–99%. |
-| `synonyms`, `antonyms`, `hypernyms`, `hyponyms`, `meronyms` | JSON, lista obiektów | Relacje, głównie z tezaurusa (`source` z `Thesaurus:…`). Prawie zawsze puste (99%). |
-| `wikipedia` | JSON, lista tekstów | Tytuły powiązanych haseł Wikipedii. Puste w ok. 99%. |
-| `source`, `original_title` | JSON, tekst | Pojawiają się w pojedynczych rekordach (2 w próbce 66 726 wierszy), np. `thesaurus` i `a/languages M to Z`. |
+| `hyphenation` | JSON, lista tekstów | Podział na sylaby jako teksty (puste w ok. 7%). |
+| `source`, `original_title` | JSON, tekst | Pojawiają się w pojedynczych rekordach (5 i 6 z 200 176), np. `thesaurus` i `a/languages M to Z`. |
 | `dataset` | tekst | `kaikki_enwiktionary`. |
