@@ -409,6 +409,45 @@ Analiza (stan `HEAD` po `2bfa494`):
   `inflectional_segmentation/` nie wymienia `SlotKey` i `VerbBuckets` jako
   eksportów pakietu; zatwierdzić osobno przez `git -C agents`.
 
+### REF-09 — `morph_inventory/__init__.py` bez importów spoza pakietu
+
+- [ ] Usunąć z `src/polmorfex/pipeline/morph_inventory/__init__.py`
+  importy (i odpowiadające im wpisy w `__all__`) pochodzące spoza
+  `src/polmorfex/pipeline/morph_inventory/`.
+
+Analiza (stan `HEAD` po `d08677c`):
+
+- Jedyny import spoza pakietu to
+  `from polmorfex.pipeline.types import IdentityMeta, InflMeta` (dodany
+  przy scalaniu aliasów w commicie `1cc89e9`). Do usunięcia razem z
+  wpisami `"IdentityMeta"` i `"InflMeta"` w `__all__`. Importy z
+  `constants`, `dataclasses` i `functions` pakietu zostają.
+- Nikt nie czyta tych nazw z pakietu: poza `pipeline/types.py` występują
+  tylko w `morph_inventory/constants.py`, `functions.py` i
+  `dataclasses.py`, które importują je bezpośrednio z
+  `polmorfex.pipeline.types`. Zewnętrzni użytkownicy pakietu
+  (`pipeline/__init__.py`, `runner.py`, testy) biorą tylko
+  `MorphInventoryOptions`, `MorphInventoryResult` i
+  `build_morph_inventory` (testy dodatkowo `setup_fixture_stages` z
+  `tests/test_morph_inventory.py`, co nie dotyczy pakietu). Nie trzeba
+  niczego przepinać.
+- Wystarczy usunąć blok importu i dwa wpisy `__all__`, potem
+  `ruff check --fix` (RUF022 pilnuje porządku `__all__`).
+- Poza zakresem: moduły pakietu (`dataclasses.py`, `functions.py`) nadal
+  importują z innych pakietów (`morph_stats`, `manual_segmentations`,
+  `core`); to normalne importy implementacji, nie re-eksporty w
+  `__init__.py`, więc zadanie ich nie obejmuje.
+- Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_morph_inventory.py`), oraz
+  `uv run python -c "import polmorfex.pipeline"`. Zmiana nie dotyka
+  zachowania potoku, więc przebieg nie jest potrzebny.
+- Zakres: ten sam wzorzec co REF-05 i REF-08; wykonawca może zrobić wszystkie
+  trzy w jednym commicie. Pozostałe pakiety z podobnymi re-eksportami
+  wymienia REF-05.
+- Wiki: sprawdzić w `agents/wiki/architektura.md`, czy opis
+  `morph_inventory/` nie wymienia `IdentityMeta` i `InflMeta` jako
+  eksportów pakietu; zatwierdzić osobno przez `git -C agents`.
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
