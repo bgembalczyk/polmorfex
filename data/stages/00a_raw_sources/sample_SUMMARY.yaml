@@ -582,23 +582,23 @@ tables:
     - parent_id
     - dataset
     - sources
-  polish_youth_slang_classification/test.parquet/sample_metadata.tsv:
-    path: polish_youth_slang_classification/test.parquet/sample_metadata.tsv
+  polish_youth_slang_classification/test.parquet/sample_metadata.jsonl:
+    path: polish_youth_slang_classification/test.parquet/sample_metadata.jsonl
     storage: git
     rows: 0
-    bytes: 33
-    sha256: 51e6ea3329b5c72a341147c5c95a38e243ce17e58fcf8996bfb17a3126395b71
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - key
     - value_base64
     - dataset
     - sources
-  polish_youth_slang_classification/test.parquet/sample_records.tsv:
-    path: polish_youth_slang_classification/test.parquet/sample_records.tsv
+  polish_youth_slang_classification/test.parquet/sample_records.jsonl:
+    path: polish_youth_slang_classification/test.parquet/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 104
-    sha256: a4396944ffc6c46b1f355a6cc1e59cba36c131beb921a44b7178fd6d101fdf31
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - słowo slangowe
     - znaczenie wyrazów slangowych
@@ -608,35 +608,35 @@ tables:
     - sentyment
     - dataset
     - sources
-  polish_youth_slang_classification/test.parquet/sample_schema.tsv:
-    path: polish_youth_slang_classification/test.parquet/sample_schema.tsv
+  polish_youth_slang_classification/test.parquet/sample_schema.jsonl:
+    path: polish_youth_slang_classification/test.parquet/sample_schema.jsonl
     storage: git
     rows: 0
-    bytes: 36
-    sha256: f37761b801f21f322133aa86f3563e47f5b6875c5803b2f15decad2d452a57ec
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - field
     - type
     - nullable
     - dataset
     - sources
-  polish_youth_slang_classification/train.parquet/sample_metadata.tsv:
-    path: polish_youth_slang_classification/train.parquet/sample_metadata.tsv
+  polish_youth_slang_classification/train.parquet/sample_metadata.jsonl:
+    path: polish_youth_slang_classification/train.parquet/sample_metadata.jsonl
     storage: git
     rows: 0
-    bytes: 33
-    sha256: 51e6ea3329b5c72a341147c5c95a38e243ce17e58fcf8996bfb17a3126395b71
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - key
     - value_base64
     - dataset
     - sources
-  polish_youth_slang_classification/train.parquet/sample_records.tsv:
-    path: polish_youth_slang_classification/train.parquet/sample_records.tsv
+  polish_youth_slang_classification/train.parquet/sample_records.jsonl:
+    path: polish_youth_slang_classification/train.parquet/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 104
-    sha256: a4396944ffc6c46b1f355a6cc1e59cba36c131beb921a44b7178fd6d101fdf31
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - słowo slangowe
     - znaczenie wyrazów slangowych
@@ -646,35 +646,35 @@ tables:
     - sentyment
     - dataset
     - sources
-  polish_youth_slang_classification/train.parquet/sample_schema.tsv:
-    path: polish_youth_slang_classification/train.parquet/sample_schema.tsv
+  polish_youth_slang_classification/train.parquet/sample_schema.jsonl:
+    path: polish_youth_slang_classification/train.parquet/sample_schema.jsonl
     storage: git
     rows: 0
-    bytes: 36
-    sha256: f37761b801f21f322133aa86f3563e47f5b6875c5803b2f15decad2d452a57ec
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - field
     - type
     - nullable
     - dataset
     - sources
-  polish_youth_slang_classification/validation.parquet/sample_metadata.tsv:
-    path: polish_youth_slang_classification/validation.parquet/sample_metadata.tsv
+  polish_youth_slang_classification/validation.parquet/sample_metadata.jsonl:
+    path: polish_youth_slang_classification/validation.parquet/sample_metadata.jsonl
     storage: git
     rows: 0
-    bytes: 33
-    sha256: 51e6ea3329b5c72a341147c5c95a38e243ce17e58fcf8996bfb17a3126395b71
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - key
     - value_base64
     - dataset
     - sources
-  polish_youth_slang_classification/validation.parquet/sample_records.tsv:
-    path: polish_youth_slang_classification/validation.parquet/sample_records.tsv
+  polish_youth_slang_classification/validation.parquet/sample_records.jsonl:
+    path: polish_youth_slang_classification/validation.parquet/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 104
-    sha256: a4396944ffc6c46b1f355a6cc1e59cba36c131beb921a44b7178fd6d101fdf31
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - słowo slangowe
     - znaczenie wyrazów slangowych
@@ -684,12 +684,12 @@ tables:
     - sentyment
     - dataset
     - sources
-  polish_youth_slang_classification/validation.parquet/sample_schema.tsv:
-    path: polish_youth_slang_classification/validation.parquet/sample_schema.tsv
+  polish_youth_slang_classification/validation.parquet/sample_schema.jsonl:
+    path: polish_youth_slang_classification/validation.parquet/sample_schema.jsonl
     storage: git
     rows: 0
-    bytes: 36
-    sha256: f37761b801f21f322133aa86f3563e47f5b6875c5803b2f15decad2d452a57ec
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - field
     - type
