@@ -283,7 +283,10 @@ def test_psychatog_exports_paragraphs_without_the_page_record(
     )
     result = export_raw_sources(
         RawSourcesOptions(
-            sources_dir=sources, output_dir=tmp_path / "raw", workers=1
+            sources_dir=sources,
+            output_dir=tmp_path / "raw",
+            workers=1,
+            source_ids=frozenset({"psychatog_mtg_slang"}),
         )
     )
     directory = result.summary_path.parent / "psychatog_mtg_slang"

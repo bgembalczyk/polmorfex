@@ -153,6 +153,7 @@ DISABLED_BY_DEFAULT = frozenset(
         "ojikm_korpus",
         "ojikm_slownik",
         "polish_youth_slang_classification",
+        "psychatog_mtg_slang",
         "slangu_pl",
         "zabawa_english_loans",
     }
