@@ -11,7 +11,9 @@ the record are not kept.
 import json
 from typing import Any
 
-COLUMNS = (
+from polmorfex.pipeline.lifted_tables import Lift
+
+SENTENCE_COLUMNS = (
     "id",
     "tok",
     "ns",
@@ -21,7 +23,13 @@ COLUMNS = (
     "raw_xml",
     "dataset",
 )
-JSON_COLUMNS = ("tok", "ns", "lex", "chunk", "parse_error", "raw_xml")
+SENTENCE_JSON = ("tok", "ns", "lex", "chunk", "parse_error", "raw_xml")
+# The keys of the tokens become columns, ``tok.key``.
+TOKEN_KEYS = ("tag", "text", "tail", "children")
+LIFT = Lift(lists={"tok": TOKEN_KEYS})
+COLUMNS = tuple(LIFT.columns_of(SENTENCE_COLUMNS))
+JSON_COLUMNS = tuple(LIFT.json_columns_of(SENTENCE_COLUMNS, SENTENCE_JSON))
+DESCRIBED = LIFT.describe(SENTENCE_COLUMNS)
 # The tags whose elements are listed in a column of their own.
 LISTED = ("tok", "lex", "chunk")
 NS = "ns"
@@ -49,14 +57,14 @@ def split_record(cells: dict[str, str]) -> dict[str, str]:
     token it follows, or -1 if it comes first.
     """
     record = json.loads(cells["record"])
-    row = dict.fromkeys(COLUMNS, "")
+    row = dict.fromkeys(SENTENCE_COLUMNS, "")
     row["id"] = cells["id"]
     row["dataset"] = cells["dataset"]
     if record.keys() >= ERROR_KEYS:
         check(valid=record.keys() == ERROR_KEYS, record=record)
         row["parse_error"] = json_text(record["parse_error"])
         row["raw_xml"] = json_text(record["raw_xml"])
-        return row
+        return LIFT.split_cells(row)
     check(
         valid=record.keys() <= RECORD_KEYS
         and set(record.get("attributes", {})) <= {"id"}
@@ -81,4 +89,4 @@ def split_record(cells: dict[str, str]) -> dict[str, str]:
     for tag, nodes in found.items():
         row[tag] = json_text(nodes) if nodes else ""
     row[NS] = json_text(follows) if follows else ""
-    return row
+    return LIFT.split_cells(row)

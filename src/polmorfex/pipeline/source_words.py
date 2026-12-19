@@ -78,7 +78,7 @@ RESHAPED = {
         lambda _: list(ccpl_table.COLUMNS),
         lambda _: list(ccpl_table.JSON_COLUMNS),
         lambda: ccpl_table.split_record,
-        lambda _: {},
+        lambda _: ccpl_table.DESCRIBED,
     ),
     **{source: lifted(source) for source in lifted_tables.LIFTS},
 }

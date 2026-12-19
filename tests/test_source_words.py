@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any
 import pytest
 import yaml
 
-from polmorfex.pipeline.ccpl_table import COLUMNS, split_record
+from polmorfex.pipeline.ccpl_table import COLUMNS, DESCRIBED, split_record
 from polmorfex.pipeline.lifted_tables import (
     LIFTS,
     join_cells,
@@ -273,7 +273,16 @@ def test_ccpl_sentence_is_spread_over_columns_by_tag() -> None:
     )
     assert list(row) == list(COLUMNS)
     assert row["id"] == "sent1"
-    assert json.loads(row["tok"]) == [token, token, token]
+    assert row["tok.tag"] == '["tok","tok","tok"]'
+    assert row["tok.text"] == "[null,null,null]"
+    assert json.loads(row["tok.children"]) == [token["children"]] * 3
+    summary = DESCRIBED
+    names = original_columns(list(row), lifted_columns(summary))
+    assert json.loads(join_cells(row, names, summary)["tok"]) == [
+        token,
+        token,
+        token,
+    ]
     assert json.loads(row["ns"]) == [0, 1]
     assert (row["lex"], row["chunk"], row["parse_error"]) == ("", "", "")
 
@@ -294,7 +303,7 @@ def test_ccpl_broken_document_keeps_its_error_and_text() -> None:
     )
     assert json.loads(row["parse_error"]) == "mismatched tag"
     assert json.loads(row["raw_xml"]) == "<tok>"
-    assert row["tok"] == ""
+    assert row["tok.tag"] == row["tok.children"] == ""
 
 
 def test_ccpl_content_outside_the_columns_is_refused() -> None:
@@ -556,15 +565,73 @@ def test_unisegments_features_that_cannot_come_back_are_refused() -> None:
 def test_dropped_columns_are_not_in_the_tables() -> None:
     """The columns of the other reshaped sources are gone."""
     nkjp = ["tokens", "nkjp_ids", "nkjp_text", "split", "dataset"]
-    assert LIFTS["nkjp1m"].columns_of(nkjp) == ["tokens", "split", "dataset"]
+    assert LIFTS["nkjp1m"].columns_of(nkjp) == ["tokens", "dataset"]
     uw = ["fields", "headword", "id", "senses", "tags", "url", "dataset"]
-    assert LIFTS["obserwatorium_uw"].columns_of(uw) == [
-        "fields.label",
-        "fields.text",
-        "fields.html",
+    columns = LIFTS["obserwatorium_uw"].columns_of(uw)
+    assert columns[:4] == [
+        "fields.Hasło opublikowane.text",
+        "fields.Hasło opublikowane.html",
+        "fields.Opracowanie hasła.text",
+        "fields.Opracowanie hasła.html",
+    ]
+    assert columns[-5:] == [
         "headword",
         "senses.tags",
         "senses.fields",
         "tags.label",
         "dataset",
     ]
+    assert len(columns) == 2 * 22 + 5
+
+
+def uw_cells(fields: str) -> dict[str, str]:
+    """Return the cells of a Stage 00a Observatory row."""
+    return {
+        "fields": fields,
+        "headword": '"a"',
+        "senses": "[]",
+        "tags": "[]",
+        "dataset": "obserwatorium_uw",
+    }
+
+
+def test_observatory_fields_get_columns_by_label() -> None:
+    """The text and html of each label are columns of their own."""
+    lift = LIFTS["obserwatorium_uw"]
+    fields = (
+        '[{"label":"Wymowa","text":"t","html":"<p>t</p>"},'
+        '{"label":"Hasło opublikowane","text":"d"}]'
+    )
+    cells = uw_cells(fields)
+    row = lift.split_cells(cells)
+    assert row["fields.Wymowa.text"] == '"t"'
+    assert row["fields.Wymowa.html"] == '"<p>t</p>"'
+    assert row["fields.Hasło opublikowane.text"] == '"d"'
+    assert row["fields.Hasło opublikowane.html"] == ""
+    assert row["fields.Odsyłacze.text"] == ""
+    summary = lift.describe(list(cells))
+    names = original_columns(list(row), lifted_columns(summary))
+    assert names == ["fields", "headword", "senses", "tags", "dataset"]
+    back = json.loads(join_cells(row, names, summary)["fields"])
+    # The order of the labels is the one of the columns.
+    assert back == [
+        {"label": "Hasło opublikowane", "text": "d"},
+        {"label": "Wymowa", "text": "t", "html": "<p>t</p>"},
+    ]
+    empty = lift.split_cells(uw_cells(""))
+    assert join_cells(empty, names, summary)["fields"] == ""
+
+
+def test_observatory_fields_that_cannot_come_back_are_refused() -> None:
+    """A repeated or unknown label, or an unknown key, is refused."""
+    lift = LIFTS["obserwatorium_uw"]
+    for fields in (
+        '[{"label":"Wymowa","text":"a"},{"label":"Wymowa","text":"b"}]',
+        '[{"label":"Nieznana","text":"a"}]',
+        '[{"label":"Wymowa","text":"a","extra":1}]',
+        '[{"label":"Wymowa"}]',
+        '[{"label":"Wymowa","text":null}]',
+        "[]",
+    ):
+        with pytest.raises(ValueError, match="outside the columns"):
+            lift.split_cells(uw_cells(fields))

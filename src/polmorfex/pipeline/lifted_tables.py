@@ -18,6 +18,13 @@ become columns named ``column.key``. Two kinds of columns are lifted:
   (``null`` where the group lacks it). The features must come in the
   order of the listed keys, so that the string can be put back.
 
+* a list of labelled objects, such as the fields of an entry of the
+  Observatory dictionary: ``[{"label": "Wymowa", "text": ..., "html":
+  ...}]``. Each listed label gets the columns ``column.label.text`` and
+  ``column.label.html``, empty where the entry has no such label. The
+  order of the objects is not kept, a label occurs once, and a label
+  that is not listed is refused.
+
 A key column may be lifted again when its name is listed too (KORBA:
 ``record`` gives ``record.attributes``, which gives
 ``record.attributes.corresp``). Anything below a listed level stays
@@ -41,6 +48,8 @@ FEATURE_SEPARATOR = "|"
 LISTS_KEY = "list_columns"
 OBJECTS_KEY = "object_columns"
 FEATURES_KEY = "feature_columns"
+LABELLED_KEY = "labelled_columns"
+LABEL_VALUES = ("text", "html")
 ESCAPED_KEY = "escaped_columns"
 KORBA_MORPHOLOGY = "ann_morphosyntax.xml"
 KORBA_SEGMENTATION = "ann_segmentation.xml"
@@ -88,6 +97,7 @@ class Lift:
     escaped: frozenset[str] = frozenset()
     skip: Keys = field(default_factory=dict)
     features: Keys = field(default_factory=dict)
+    labelled: Keys = field(default_factory=dict)
 
     def keys_of(self, name: str) -> tuple[str, ...] | None:
         """Return the keys lifted from the column ``name``, if any."""
@@ -95,6 +105,7 @@ class Lift:
             self.lists.get(name)
             or self.objects.get(name)
             or self.features.get(name)
+            or self.labelled.get(name)
         )
 
     def leaves_of(self, name: str) -> list[str]:
@@ -102,6 +113,12 @@ class Lift:
         keys = self.keys_of(name)
         if keys is None:
             return [name]
+        if name in self.labelled:
+            return [
+                part(part(name, label), value)
+                for label in keys
+                for value in LABEL_VALUES
+            ]
         return [
             leaf for key in keys for leaf in self.leaves_of(part(name, key))
         ]
@@ -119,7 +136,12 @@ class Lift:
         self, original: Sequence[str], json_columns: Sequence[str]
     ) -> list[str]:
         """Return the columns of the table whose cells are JSON."""
-        lifted = self.lists.keys() | self.objects.keys() | self.features.keys()
+        lifted = (
+            self.lists.keys()
+            | self.objects.keys()
+            | self.features.keys()
+            | self.labelled.keys()
+        )
         keep = {name for name in json_columns if name not in lifted}
         keep.update(
             leaf
@@ -140,6 +162,9 @@ class Lift:
             OBJECTS_KEY: {k: v for k, v in self.objects.items() if present(k)},
             FEATURES_KEY: {
                 k: v for k, v in self.features.items() if present(k)
+            },
+            LABELLED_KEY: {
+                k: v for k, v in self.labelled.items() if present(k)
             },
             ESCAPED_KEY: sorted(self.escaped & set(original)),
         }
@@ -169,6 +194,8 @@ class Lift:
         found: dict[str, str] = {}
         if name in self.lists:
             spread_list(name, cell, self.lists[name], found)
+        elif name in self.labelled:
+            spread_labelled(name, cell, self.labelled[name], found)
         elif name in self.features:
             keys = self.features[name]
             if nested and not cell:
@@ -209,6 +236,40 @@ def spread_list(
             refuse(item)
     for key in keys:
         row[part(name, key)] = json_text([item.get(key) for item in objects])
+
+
+def spread_labelled(
+    name: str, cell: str, labels: tuple[str, ...], row: dict[str, str]
+) -> None:
+    """Spread the labelled objects of a column over its columns."""
+    for label in labels:
+        for value in LABEL_VALUES:
+            row[part(part(name, label), value)] = ""
+    if not cell:
+        return
+    try:
+        items = json.loads(cell)
+    except json.JSONDecodeError:
+        refuse(cell)
+    if not isinstance(items, list) or not items:
+        refuse(items)
+    seen: set[str] = set()
+    for item in items:
+        if (
+            not isinstance(item, dict)
+            or not isinstance(item.get("label"), str)
+            or item["label"] not in labels
+            or item["label"] in seen
+            or not item.keys() <= {"label", *LABEL_VALUES}
+            or not item.keys() & set(LABEL_VALUES)
+            or None in item.values()
+        ):
+            refuse(item)
+        seen.add(item["label"])
+        for value in LABEL_VALUES:
+            if value in item:
+                column = part(part(name, item["label"]), value)
+                row[column] = json_text(item[value])
 
 
 def spread_features(
@@ -317,6 +378,7 @@ def lifted_columns(summary: Mapping[str, Any]) -> dict[str, Sequence[str]]:
         **summary.get(LISTS_KEY, {}),
         **summary.get(OBJECTS_KEY, {}),
         **summary.get(FEATURES_KEY, {}),
+        **summary.get(LABELLED_KEY, {}),
     }
 
 
@@ -342,6 +404,9 @@ def join_column(
     lists: Mapping[str, Sequence[str]] = summary.get(LISTS_KEY, {})
     objects: Mapping[str, Sequence[str]] = summary.get(OBJECTS_KEY, {})
     features: Mapping[str, Sequence[str]] = summary.get(FEATURES_KEY, {})
+    labelled: Mapping[str, Sequence[str]] = summary.get(LABELLED_KEY, {})
+    if name in labelled:
+        return join_labelled(cells, name, labelled[name])
     keys = lists.get(name) or objects.get(name) or features.get(name)
     if keys is None:
         return cells[name]
@@ -357,6 +422,22 @@ def join_column(
     if nested and text == "{}":
         return ""
     return escape(text) if name in summary.get(ESCAPED_KEY, ()) else text
+
+
+def join_labelled(
+    cells: dict[str, str], name: str, labels: Sequence[str]
+) -> str:
+    """Rebuild the labelled objects, in the order of the labels."""
+    items = []
+    for label in labels:
+        item: dict[str, Any] = {"label": label}
+        for value in LABEL_VALUES:
+            cell = cells[part(part(name, label), value)]
+            if cell:
+                item[value] = json.loads(cell)
+        if len(item) > 1:
+            items.append(item)
+    return json_text(items) if items else ""
 
 
 def join_features(
@@ -428,6 +509,31 @@ KORBA_ATTRIBUTES = (
     "type",
 )
 KORBA_CHILDREN = ("tag", "attributes", "text", "tail", "children")
+
+OBSERVATORIUM_LABELS = (
+    "Hasło opublikowane",
+    "Opracowanie hasła",
+    "Zgłoszenie hasła",
+    "Hasło zgłoszone",
+    "Odsyłacze",
+    "Informacje dodatkowe",
+    "Informacja o pochodzeniu jednostki",
+    "Hasło zaktualizowane",
+    "Aktualizacja hasła",
+    "Informacje pozajęzykowe",
+    "Informacja o rodzimości/obcości jednostki",
+    "Informacja słowotwórcza",
+    "Wymowa",
+    "Warianty",
+    "Informacja o przyczynie umieszczenia jednostki w słowniku",
+    "Informacja gramatyczna",
+    "Informacja o wartościowaniu",
+    "Informacja o typie kontaktu",
+    "Informacja frazeologiczna",
+    "Informacja o wartości ekspresywnej jednostki",
+    "Kolokacje",
+    "Przykłady użycia",
+)
 
 UD_FEATURES = (
     "AdpType",
@@ -633,15 +739,12 @@ LIFTS = {
         features={"annotation_json.UD_feats": UD_FEATURES},
     ),
     "nkjp1m": Lift(
-        frozenset({"nkjp_ids", "nkjp_par", "nkjp_sent", "nkjp_text"})
+        frozenset({"nkjp_ids", "nkjp_par", "nkjp_sent", "nkjp_text", "split"})
     ),
     "obserwatorium_uw": Lift(
         frozenset({"id", "lookup_url", "url"}),
-        {
-            "fields": ("label", "text", "html"),
-            "senses": ("tags", "fields"),
-            "tags": ("label",),
-        },
+        {"senses": ("tags", "fields"), "tags": ("label",)},
+        labelled={"fields": OBSERVATORIUM_LABELS},
     ),
 }
 SPLITTERS: dict[str, Callable[[Lift], Splitter]] = {
