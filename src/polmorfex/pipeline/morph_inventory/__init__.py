@@ -35,7 +35,6 @@ from polmorfex.pipeline.morph_inventory.functions import (
     stream_word_morphs,
     upstream_digests,
 )
-from polmorfex.pipeline.types import IdentityMeta, InflMeta
 
 __all__ = [
     "DEFAULT_STEM_SAMPLE_MODULUS",
@@ -43,8 +42,6 @@ __all__ = [
     "EMPTY_ID",
     "EMPTY_INFL",
     "WORD_MORPHS_COLUMNS",
-    "IdentityMeta",
-    "InflMeta",
     "InflSegRow",
     "MorphInventoryOptions",
     "MorphInventoryResult",

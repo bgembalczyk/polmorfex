@@ -97,10 +97,6 @@ from polmorfex.pipeline.inflectional_segmentation.functions import (
     write_count_tables,
     write_propagated,
 )
-from polmorfex.pipeline.types import (
-    SlotKey,
-    VerbBuckets,
-)
 
 __all__ = [
     "ADV_COLUMNS",
@@ -120,8 +116,6 @@ __all__ = [
     "InflectionalSegmentationResult",
     "OutputTables",
     "ProcessingContext",
-    "SlotKey",
-    "VerbBuckets",
     "base_stem",
     "build_adj_stem_map",
     "build_contexts",
