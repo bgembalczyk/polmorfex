@@ -87,7 +87,7 @@ Analiza (stan `HEAD` po `075cbff`):
 
 ### REF-03 — `SourceFlag` i `Capability` w `core/source_flags/enums.py`
 
-- [ ] Połączyć `src/polmorfex/core/source_flags/source_flag.py`
+- [x] Połączyć `src/polmorfex/core/source_flags/source_flag.py`
   (`SourceFlag`) i `src/polmorfex/core/source_flags/capability.py`
   (`Capability`) w jednym pliku
   `src/polmorfex/core/source_flags/enums.py`; usunąć oba stare pliki.
@@ -128,7 +128,7 @@ Analiza (stan `HEAD` po `d0be8a4`):
 
 ### REF-04 — podział `detect_compounds`
 
-- [ ] Podzielić `detect_compounds` w
+- [x] Podzielić `detect_compounds` w
   `src/polmorfex/pipeline/compound_detection/functions.py` na mniejsze
   fragmenty.
 

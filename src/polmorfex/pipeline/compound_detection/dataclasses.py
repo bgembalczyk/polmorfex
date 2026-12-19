@@ -85,3 +85,37 @@ class WordIndex:
     suf_splits: dict[str, tuple[str, str]]
     known: frozenset[str]
     parents_02: dict[str, tuple[ParentRel, ...]]
+
+
+@dataclass(frozen=True, slots=True)
+class CompoundPaths:
+    """Output paths prepared for the compound detection tables."""
+
+    out: Path
+    words_path: Path
+    summary_path: Path
+    compounds_o_path: Path
+    compounds_other_path: Path
+
+
+@dataclass(frozen=True, slots=True)
+class MorphologyData:
+    """Morphology data loaded once for compound detection."""
+
+    pref_splits: dict[str, tuple[str, str]]
+    suf_splits: dict[str, tuple[str, str]]
+    per_table: dict[str, int]
+    words: set[str]
+    known: frozenset[str]
+    index: WordIndex
+    o_stems: frozenset[str]
+    word_stems: frozenset[str]
+    masks: dict[str, int]
+
+
+@dataclass(frozen=True, slots=True)
+class CompoundRows:
+    """Compound rows found for the two interfix configurations."""
+
+    compounds_o: list[str]
+    compounds_other: list[str]

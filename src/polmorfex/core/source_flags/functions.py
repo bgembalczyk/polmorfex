@@ -3,7 +3,6 @@
 from functools import cache
 from typing import TYPE_CHECKING
 
-from polmorfex.core.source_flags.capability import Capability
 from polmorfex.core.source_flags.constants import (
     ALL_SOURCES,
     DISABLED_BY_DEFAULT,
@@ -15,6 +14,7 @@ from polmorfex.core.source_flags.constants import (
     SOURCES,
     SPECS_BY_ID,
 )
+from polmorfex.core.source_flags.enums import Capability
 from polmorfex.sources import (
     SourceError,
     discover_manifests,
@@ -26,7 +26,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
     from pathlib import Path
 
-    from polmorfex.core.source_flags.source_flag import SourceFlag
+    from polmorfex.core.source_flags.enums import SourceFlag
     from polmorfex.core.source_flags.source_spec import SourceSpec
     from polmorfex.sources import SourceManifest
 

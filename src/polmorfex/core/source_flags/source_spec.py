@@ -3,8 +3,7 @@
 from dataclasses import dataclass
 from typing import Self
 
-from polmorfex.core.source_flags.capability import Capability
-from polmorfex.core.source_flags.source_flag import SourceFlag
+from polmorfex.core.source_flags.enums import Capability, SourceFlag
 
 
 @dataclass(frozen=True, slots=True)
