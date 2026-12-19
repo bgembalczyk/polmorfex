@@ -52,8 +52,6 @@ FEATURES_KEY = "feature_columns"
 LABELLED_KEY = "labelled_columns"
 LABEL_VALUES = ("text", "html")
 ESCAPED_KEY = "escaped_columns"
-KORBA_MORPHOLOGY = "ann_morphosyntax.xml"
-KORBA_SEGMENTATION = "ann_segmentation.xml"
 
 type Keys = dict[str, tuple[str, ...]]
 type Splitter = Callable[[dict[str, str]], dict[str, str]]
@@ -328,41 +326,6 @@ def spread_object(
         refuse(item)
     for key in keys:
         row[part(name, key)] = json_text(item[key]) if key in item else ""
-
-
-def korba_splitter(lift: Lift) -> Splitter:
-    """Split KORBA rows, checking that the layers tell the documents.
-
-    Without ``member`` a document starts where a morphosyntax row
-    follows another layer. Segmentation identifiers repeat from one
-    document to the next, so the split refuses a table where a group of
-    documents that the layers do not tell apart has segmentation rows.
-    """
-    state: dict[str, Any] = {
-        "directory": None,
-        "layer": None,
-        "documents": 0,
-        "segmented": False,
-    }
-
-    def split(cells: dict[str, str]) -> dict[str, str]:
-        directory = cells["member"].rsplit("/", 1)[0]
-        layer = cells["layer"]
-        by_member = directory != state["directory"]
-        by_layer = layer == KORBA_MORPHOLOGY and state["layer"] != layer
-        if by_layer:
-            state["documents"], state["segmented"] = 0, False
-        state["documents"] += by_member
-        state["segmented"] |= layer == KORBA_SEGMENTATION
-        if (by_layer and not by_member) or (
-            state["segmented"] and state["documents"] > 1
-        ):
-            msg = f"KORBA documents of {cells['member']} are not told apart"
-            raise ValueError(msg)
-        state["directory"], state["layer"] = directory, layer
-        return lift.split_cells(cells)
-
-    return split
 
 
 def original_columns(
@@ -772,7 +735,7 @@ LIFTS = {
         skip=KAIKKI_PL_SKIP,
     ),
     "korba": Lift(
-        frozenset({"member", "node_path", "tag"}),
+        frozenset({"node_path", "tag"}),
         lists={"record.children": KORBA_CHILDREN},
         objects={
             "record": ("attributes", "children"),
@@ -798,13 +761,8 @@ LIFTS = {
         labelled={"fields": OBSERVATORIUM_LABELS},
     ),
 }
-SPLITTERS: dict[str, Callable[[Lift], Splitter]] = {
-    "korba": korba_splitter,
-}
 
 
 def splitter(source: str) -> Splitter:
-    """Return a new function that splits the rows of ``source``."""
-    lift = LIFTS[source]
-    make = SPLITTERS.get(source)
-    return make(lift) if make else lift.split_cells
+    """Return the function that splits the rows of ``source``."""
+    return LIFTS[source].split_cells

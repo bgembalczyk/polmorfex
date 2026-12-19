@@ -406,9 +406,10 @@ def test_korba_record_keys_become_columns_and_come_back() -> None:
     cells = korba_cells("TEI/a/ann_morphosyntax.xml", "ann_morphosyntax.xml")
     row = splitter("korba")(cells)
     xml_id = "{http://www.w3.org/XML/1998/namespace}id"
-    assert list(row)[:2] == ["layer", "id"]
+    assert list(row)[:3] == ["member", "layer", "id"]
+    assert row["member"] == "TEI/a/ann_morphosyntax.xml"
     assert row["layer"] == "ann_morphosyntax.xml"
-    assert not {"member", "node_path", "tag", "record"} & row.keys()
+    assert not {"node_path", "tag", "record"} & row.keys()
     assert not {"record.tag", "record.text", "record.tail"} & row.keys()
     assert row[f"record.attributes.{xml_id}"] == '"x"'
     assert row["record.attributes.corresp"] == '"t#a"'
@@ -419,7 +420,7 @@ def test_korba_record_keys_become_columns_and_come_back() -> None:
     assert row["record.children.children"] == "[null,null]"
     summary = lift.describe(list(cells))
     names = original_columns(list(row), lifted_columns(summary))
-    assert names == ["layer", "id", "record", "dataset"]
+    assert names == ["member", "layer", "id", "record", "dataset"]
     back = json.loads(join_cells(row, names, summary)["record"])
     # The record's own tag, text and tail are not kept.
     assert back == {
@@ -461,28 +462,6 @@ def test_korba_record_with_other_keys_is_refused() -> None:
     record = '{"tag":"seg","attributes":{},"extra":1}'
     with pytest.raises(ValueError, match="outside the columns"):
         splitter("korba")(korba_cells("m/a", "text.xml", record))
-
-
-def test_korba_documents_are_told_apart_by_their_layers() -> None:
-    """A document starts at a morphosyntax row after another layer."""
-    layers = ["ann_morphosyntax.xml", "ann_segmentation.xml", "text.xml"]
-    split = splitter("korba")
-    for directory in ("TEI/a", "TEI/b"):
-        for layer in layers:
-            split(korba_cells(f"{directory}/{layer}", layer))
-    # Documents with morphosyntax only have nothing to mix up.
-    for directory in ("TEI/c", "TEI/d"):
-        split(korba_cells(f"{directory}/{layers[0]}", layers[0]))
-
-
-def test_korba_documents_that_the_layers_do_not_tell_are_refused() -> None:
-    """Segmentation of a group of documents cannot be told apart."""
-    layers = ["ann_morphosyntax.xml", "ann_segmentation.xml"]
-    split = splitter("korba")
-    split(korba_cells("TEI/a/ann_morphosyntax.xml", layers[0]))
-    split(korba_cells("TEI/a/ann_segmentation.xml", layers[1]))
-    with pytest.raises(ValueError, match="not told apart"):
-        split(korba_cells("TEI/b/ann_segmentation.xml", layers[1]))
 
 
 def unisegments_cells(feats: str) -> dict[str, str]:

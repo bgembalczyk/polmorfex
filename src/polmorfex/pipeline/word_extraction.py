@@ -6,6 +6,7 @@ import re
 from contextlib import ExitStack
 from dataclasses import dataclass
 from functools import partial
+from itertools import groupby
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.functions import split_tsv_line
@@ -42,7 +43,8 @@ BASE_COLUMNS = (
 SAMPLE_MODULUS = 300
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 NS_ELEMENT = '{"tag":"ns"}'
-KORBA_MORPHOLOGY = "ann_morphosyntax.xml"
+KORBA_MORPHOLOGY = "ann_morphosyntax"
+KORBA_SEGMENTATION = "ann_segmentation"
 
 
 def escape(value: str) -> str:
@@ -523,26 +525,34 @@ def kaikki(source: RawSource, out: WordTable) -> None:
                         )
 
 
-def korba_documents(
-    records: Iterator[Record],
-) -> Iterator[list[Record]]:
-    """Group the rows of KORBA by document.
+def korba_document(record: Record) -> str:
+    """Return the document of a KORBA row: the folder of its member."""
+    return record.cells["member"].rsplit("/", 1)[0]
 
-    A document starts with its morphosyntax rows, followed by the rows
-    of the other layers, so a morphosyntax row after another layer
-    starts the next one (Stage 00b checks that this holds).
+
+def korba_documents(
+    source: RawSource,
+) -> Iterator[tuple[list[Record], list[Record]]]:
+    """Group the rows of the KORBA layers by document.
+
+    Each layer has a table, with the documents in the same order. Give
+    the rows of the morphosyntax of each document and of its
+    segmentation, which a document may lack. Segmentation without a
+    document of morphosyntax is refused.
     """
-    group: list[Record] = []
-    previous = ""
-    for record in records:
-        layer = record.cells["layer"]
-        if group and layer == KORBA_MORPHOLOGY and previous != layer:
-            yield group
-            group = []
-        group.append(record)
-        previous = layer
-    if group:
-        yield group
+    segmentation = groupby(source.records(KORBA_SEGMENTATION), korba_document)
+    pending = next(segmentation, None)
+    for document, morphs in groupby(
+        source.records(KORBA_MORPHOLOGY), korba_document
+    ):
+        segments: list[Record] = []
+        if pending and pending[0] == document:
+            segments = list(pending[1])
+            pending = next(segmentation, None)
+        yield list(morphs), segments
+    if pending:
+        msg = f"KORBA segmentation of {pending[0]} has no morphosyntax"
+        raise ValueError(msg)
 
 
 def korba(source: RawSource, out: WordTable) -> None:
@@ -561,16 +571,9 @@ def korba(source: RawSource, out: WordTable) -> None:
             "segmentation_record",
         )
     )
-    for grouped in korba_documents(source.records("records")):
-        segments = {}
-        morphs = []
+    for morphs, segmentation_rows in korba_documents(source):
+        segments = {row.cells["id"]: row for row in segmentation_rows}
         used_segments: set[str] = set()
-        for record in grouped:
-            layer = record.cells["layer"]
-            if layer == "ann_segmentation.xml":
-                segments[record.cells["id"]] = record
-            elif layer == "ann_morphosyntax.xml":
-                morphs.append(record)
         for record in morphs:
             node = json.loads(record.cells["record"])
             segment_id = (

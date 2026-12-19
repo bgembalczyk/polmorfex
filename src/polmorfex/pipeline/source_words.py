@@ -61,9 +61,14 @@ class Reshape:
     splitter: Callable[[], Callable[[dict[str, str]], dict[str, str]]]
     described: Callable[[dict[str, Any]], dict[str, Any]]
     tokens: TokenRows | None = None
+    partition: str | None = None
 
 
-def lifted(source: str, tokens: TokenRows | None = None) -> Reshape:
+def lifted(
+    source: str,
+    tokens: TokenRows | None = None,
+    partition: str | None = None,
+) -> Reshape:
     """Return the reshape of a source in ``LIFTS``."""
     lift = lifted_tables.LIFTS[source]
     return Reshape(
@@ -74,6 +79,7 @@ def lifted(source: str, tokens: TokenRows | None = None) -> Reshape:
         lambda: lifted_tables.splitter(source),
         lambda table: lift.describe(table["columns"]),
         tokens,
+        partition,
     )
 
 
@@ -83,6 +89,8 @@ TOKEN_ROWS = {
         shared=("dataset",),
     ),
 }
+# A table of these sources has a table for each value of the column.
+PARTITIONS = {"korba": "layer"}
 RESHAPED = {
     "ccpl": Reshape(
         lambda _: list(ccpl_table.COLUMNS),
@@ -92,7 +100,7 @@ RESHAPED = {
         ccpl_table.TOKEN_ROWS,
     ),
     **{
-        source: lifted(source, TOKEN_ROWS.get(source))
+        source: lifted(source, TOKEN_ROWS.get(source), PARTITIONS.get(source))
         for source in lifted_tables.LIFTS
     },
 }
@@ -178,6 +186,15 @@ def table_rows(
                 yield key, row
 
 
+def partition_name(value: str) -> str:
+    """Return the name of the table of the rows with a ``value``."""
+    name = value.removesuffix(".xml")
+    if not name or "/" in name or name.startswith("."):
+        msg = f"Cannot name a Stage 00b table after {value!r}"
+        raise ValueError(msg)
+    return name
+
+
 def export_table(
     root: Path,
     raw: RawSource,
@@ -185,46 +202,62 @@ def export_table(
     files: list[str],
     *,
     public: bool,
-) -> dict[str, Any]:
-    """Copy the ``table`` of ``files`` to one TSV and summarize it."""
+) -> dict[str, dict[str, Any]]:
+    """Copy the ``table`` of ``files`` to TSVs and summarize them.
+
+    The result has the table, or a table for each value of its
+    partition column, in the order of their first rows.
+    """
     source = raw.source
     first = raw.files[files[0]][table]
     reshaped = RESHAPED.get(source)
     columns = reshaped.columns(first) if reshaped else list(first["columns"])
     tokens = reshaped.tokens if reshaped else None
+    partition = reshaped.partition if reshaped else None
     if tokens:
         columns = tokens.columns_of(columns)
     merged = len(files) > 1
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
     path = root / (Path(source) / name.name if merged else name)
+    writers: dict[str, SampledTsvWriter] = {}
     with ExitStack() as stack:
-        writer = SampledTsvWriter(
-            stack,
-            (path, path.with_name(f"sample_{path.name}")),
-            columns,
-            public_sources=0,
-        )
-        # Rows of tokens are thinned by sentence, not one by one.
-        writer.key_columns = 1 if tokens else 0
         for key, row in table_rows(raw, table, files, reshaped):
+            part = partition_name(row[partition]) if partition else table
+            if part not in writers:
+                target = (
+                    path.with_name(f"{part}{TSV_SUFFIX}")
+                    if partition
+                    else path
+                )
+                writers[part] = SampledTsvWriter(
+                    stack,
+                    (target, target.with_name(f"sample_{target.name}")),
+                    columns,
+                    public_sources=0,
+                )
+                # Thin rows of tokens by sentence, not one by one.
+                writers[part].key_columns = 1 if tokens else 0
             values = tuple(row[column] for column in columns)
-            writer.write_public(
+            writers[part].write_public(
                 values,
                 [*values, source] if public else None,
                 sampled=in_canary_sample(key, SAMPLE_MODULUS),
             )
-    summary = writer.summary(root)
-    summary["columns"] = columns
-    summary["json_columns"] = (
-        reshaped.json_columns(first)
-        if reshaped
-        else list(first["json_columns"])
-    )
-    if tokens:
-        summary.update(tokens.describe())
-    elif reshaped:
-        summary.update(reshaped.described(first))
-    return summary
+    summaries = {}
+    for part, writer in writers.items():
+        summary = writer.summary(root)
+        summary["columns"] = columns
+        summary["json_columns"] = (
+            reshaped.json_columns(first)
+            if reshaped
+            else list(first["json_columns"])
+        )
+        if tokens:
+            summary.update(tokens.describe())
+        elif reshaped:
+            summary.update(reshaped.described(first))
+        summaries[part] = summary
+    return summaries
 
 
 def export_source(
@@ -241,11 +274,12 @@ def export_source(
         groups = {file: [file] for file in files}
     for key, members in groups.items():
         for table in raw.files[members[0]]:
-            summary = export_table(
+            summaries = export_table(
                 root, raw, table, members, public=raw.source in public
             )
-            tables.setdefault(key, {})[table] = summary
-            rows += int(summary["rows"])
+            for name, summary in summaries.items():
+                tables.setdefault(key, {})[name] = summary
+                rows += int(summary["rows"])
     return raw.source, tables, rows
 
 
