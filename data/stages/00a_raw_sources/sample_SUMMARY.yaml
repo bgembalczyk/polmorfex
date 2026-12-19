@@ -12,13 +12,12 @@ stats:
     plwordnet: 427977
     polimorf: 8505685
     polish_wfn: 262887
-    polish_youth_slang_classification: 5422
     psychatog_mtg_slang: 248
     sgjp: 7458563
     unisegments_metamorphosis: 200
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 19046831
+  total_records: 19041409
 tables:
   ccpl/CCPL_rev_2.zip/sample_records.jsonl:
     path: ccpl/CCPL_rev_2.zip/sample_records.jsonl
@@ -254,22 +253,6 @@ tables:
     - field_3
     - field_4
     - parent_id
-    - dataset
-    - sources
-  polish_youth_slang_classification/sample_records.jsonl:
-    path: polish_youth_slang_classification/sample_records.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - split
-    - słowo slangowe
-    - znaczenie wyrazów slangowych
-    - źródło
-    - powiązana data
-    - tekst
-    - sentyment
     - dataset
     - sources
   psychatog_mtg_slang/sample_paragraphs.jsonl:
