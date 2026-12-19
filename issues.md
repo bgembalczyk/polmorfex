@@ -483,6 +483,43 @@ Analiza (stan `HEAD` po `f6de5b3`):
   nie wymienia `ExampleKey` jako eksportu pakietu; zatwierdzić osobno przez
   `git -C agents`.
 
+### REF-11 — `relations/__init__.py` bez importu spoza pakietu
+
+- [ ] Usunąć z `src/polmorfex/pipeline/relations/__init__.py` import
+  (i odpowiadające mu wpisy w `__all__`) pochodzący spoza
+  `src/polmorfex/pipeline/relations/`.
+
+Analiza (stan `HEAD` po `4bb24fd`):
+
+- Jedyny import spoza pakietu to
+  `from polmorfex.pipeline.types import Key, Outside` (dodany przy
+  scalaniu aliasów w commicie `1cc89e9`). Do usunięcia razem z wpisami
+  `"Key"` i `"Outside"` w `__all__`. Importy z `constants`, `functions` i
+  `relations` pakietu zostają.
+- Nikt nie czyta `Key` ani `Outside` z pakietu: poza definicjami w
+  `pipeline/types.py` występują tylko w `relations/functions.py` i
+  `relations/relations.py`, które importują je bezpośrednio z
+  `polmorfex.pipeline.types`. Zewnętrzni użytkownicy pakietu
+  (`word_relations/functions.py`, `relation_tables/functions.py`,
+  `tests/test_canonical_word.py`) biorą `build_relations`,
+  `write_outside_log`, `Relations` i `entry_relations`, czyli nazwy własne
+  pakietu. Nie trzeba niczego przepinać.
+- Wystarczy usunąć wiersz importu i dwa wpisy `__all__`, potem
+  `ruff check --fix`.
+- Uwaga na nazwę: pakiet `relations` zawiera moduł `relations.py` z klasą
+  `Relations`; to osobna sprawa i zadanie jej nie obejmuje.
+- Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (m.in. `tests/test_canonical_word.py` i
+  `tests/test_base_lemmas_and_relations.py`), oraz
+  `uv run python -c "import polmorfex.pipeline"`. Zmiana nie dotyka
+  zachowania potoku, więc przebieg nie jest potrzebny.
+- Zakres: ten sam wzorzec co REF-05, REF-08, REF-09 i REF-10; wykonawca
+  może zrobić je razem w jednym commicie. Pozostałe pakiety z takimi
+  re-eksportami wymienia REF-05.
+- Wiki: sprawdzić w `agents/wiki/architektura.md`, czy opis `relations/`
+  nie wymienia `Key` i `Outside` jako eksportów pakietu; zatwierdzić
+  osobno przez `git -C agents`.
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
