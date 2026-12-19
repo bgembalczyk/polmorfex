@@ -19,7 +19,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
     from pathlib import Path
 
-    from polmorfex.pipeline.polish_wfn.types import Derivations
+    from polmorfex.pipeline.types import Derivations
 from polmorfex.pipeline.polish_wfn.constants import (
     AFFIX_LISTS,
     COLUMNS,

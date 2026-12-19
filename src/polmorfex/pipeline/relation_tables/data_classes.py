@@ -1,12 +1,11 @@
-"""The ``WrittenRelationTables`` class."""
+"""Dataclasses of the ``relation_tables`` stage."""
 
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from polmorfex.core.io import (
-        TableInfo,
-    )
+    from polmorfex.core.io import TableInfo
+    from polmorfex.core.morphology import Pair
 
 
 @dataclass(frozen=True, slots=True)
@@ -26,3 +25,11 @@ class WrittenRelationTables:
     deferred_dialect: tuple[TableInfo, dict[str, object]]
     deferred_rare: tuple[TableInfo, dict[str, object]]
     deferred_polimorf_conflicts: tuple[TableInfo, dict[str, object]]
+
+
+@dataclass(frozen=True, slots=True)
+class PairAnnotations:
+    """Per-pair NKJP1M token frequencies and grammatical tags."""
+
+    nkjp_freq: dict[Pair, int]
+    tags: dict[Pair, str]

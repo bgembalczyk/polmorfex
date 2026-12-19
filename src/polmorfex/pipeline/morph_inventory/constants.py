@@ -3,7 +3,7 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from polmorfex.pipeline.morph_inventory.types import IdentityMeta, InflMeta
+    from polmorfex.pipeline.types import IdentityMeta, InflMeta
 
 DEFAULT_WORD_SAMPLE_MODULUS = 1500
 

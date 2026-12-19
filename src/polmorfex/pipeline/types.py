@@ -1,5 +1,13 @@
 """Type aliases of the pipeline stages."""
 
+from collections import Counter, defaultdict
+from typing import TYPE_CHECKING
+
+from polmorfex.core.morphology import Pair
+
+if TYPE_CHECKING:
+    from polmorfex.pipeline.relation_partition import DerivMeta
+
 type Chain = tuple[int, int, tuple[str, ...]]  # start, end, stems+interfixes
 
 
@@ -11,3 +19,47 @@ type SlotKey = tuple[str, str, str, str]
 
 
 type VerbBuckets = dict[str, dict[SlotKey, set[str]]]
+
+
+# Manual segmentation types
+# A word to its morphs, the analysis that gave them, and whether a
+# public sample may show it.
+type Heuristic = dict[str, list[tuple[str, str, bool]]]
+
+
+# Morph inventory types
+type IdentityMeta = tuple[int, str, int, str]
+
+
+type InflMeta = tuple[int, int, str]
+
+
+# Morph stats types
+type ExampleKey = tuple[int, int, int, str, int]
+
+
+# Polish WFN types
+type Derivations = dict[Pair, tuple[int, set[DerivMeta]]]
+
+
+# Relations types
+type Key = tuple[str, str, str]
+
+
+type Outside = list[tuple[tuple[str, ...], list[str] | None, bool]]
+
+
+# Word relations types
+type WorkerOutput = tuple[
+    int,
+    dict[Pair, int],
+    dict[Pair, int],
+    dict[Pair, str],
+    set[Pair],
+]
+
+
+# Words types
+type Facts = defaultdict[str, set[tuple[str, str]]]
+type Counts = Counter[tuple[str, str]]
+type Removed = dict[str, list[tuple[str, str, str]]]

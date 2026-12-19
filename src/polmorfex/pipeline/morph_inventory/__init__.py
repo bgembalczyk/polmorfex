@@ -7,6 +7,12 @@ from polmorfex.pipeline.morph_inventory.constants import (
     EMPTY_INFL,
     WORD_MORPHS_COLUMNS,
 )
+from polmorfex.pipeline.morph_inventory.dataclasses import (
+    InflSegRow,
+    MorphInventoryOptions,
+    MorphInventoryResult,
+    UpstreamContext,
+)
 from polmorfex.pipeline.morph_inventory.functions import (
     assemble_inflection_pieces,
     build_morph_inventory,
@@ -29,22 +35,7 @@ from polmorfex.pipeline.morph_inventory.functions import (
     stream_word_morphs,
     upstream_digests,
 )
-from polmorfex.pipeline.morph_inventory.infl_seg_row import (
-    InflSegRow,
-)
-from polmorfex.pipeline.morph_inventory.options import (
-    MorphInventoryOptions,
-)
-from polmorfex.pipeline.morph_inventory.result import (
-    MorphInventoryResult,
-)
-from polmorfex.pipeline.morph_inventory.types import (
-    IdentityMeta,
-    InflMeta,
-)
-from polmorfex.pipeline.morph_inventory.upstream_context import (
-    UpstreamContext,
-)
+from polmorfex.pipeline.types import IdentityMeta, InflMeta
 
 __all__ = [
     "DEFAULT_STEM_SAMPLE_MODULUS",

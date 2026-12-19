@@ -1,5 +1,6 @@
 """Build inflection, derivation, and ambiguous word-relation tables."""
 
+from polmorfex.pipeline.types import WorkerOutput
 from polmorfex.pipeline.word_relations.constants import (
     DEFAULT_AMBIGUOUS_MODULUS,
     DEFAULT_ARCHAIC_MODULUS,
@@ -15,6 +16,11 @@ from polmorfex.pipeline.word_relations.constants import (
     MORPHYNET_COLUMNS,
     WORKER_STATE,
 )
+from polmorfex.pipeline.word_relations.dataclasses import (
+    PairAccumulator,
+    WordRelationsOptions,
+    WordRelationsResult,
+)
 from polmorfex.pipeline.word_relations.functions import (
     build_word_relations,
     collect_inflections,
@@ -27,18 +33,6 @@ from polmorfex.pipeline.word_relations.functions import (
     read_morphynet_rows,
     rich_records,
     split_abbreviations,
-)
-from polmorfex.pipeline.word_relations.options import (
-    WordRelationsOptions,
-)
-from polmorfex.pipeline.word_relations.pair_accumulator import (
-    PairAccumulator,
-)
-from polmorfex.pipeline.word_relations.result import (
-    WordRelationsResult,
-)
-from polmorfex.pipeline.word_relations.types import (
-    WorkerOutput,
 )
 
 __all__ = [

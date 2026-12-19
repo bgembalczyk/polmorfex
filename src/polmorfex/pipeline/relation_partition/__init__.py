@@ -1,14 +1,12 @@
 """Split Stage 02 pairs into disjoint tables and queues."""
 
-from polmorfex.pipeline.relation_partition.constants import (
+from polmorfex.pipeline.constants import (
     LEMMA_POS_FLAGS,
     NON_DICT_SOURCES,
 )
-from polmorfex.pipeline.relation_partition.deferred_row import (
-    DeferredRow,
-)
-from polmorfex.pipeline.relation_partition.deriv_meta import (
-    DerivMeta,
+from polmorfex.pipeline.relation_partition.dataclasses import (
+    PartitionedRelations,
+    QualifiedSplit,
 )
 from polmorfex.pipeline.relation_partition.functions import (
     collect_common_lemma_pos,
@@ -37,11 +35,9 @@ from polmorfex.pipeline.relation_partition.functions import (
     split_korba_archaic,
     suffix_resolution_safe,
 )
-from polmorfex.pipeline.relation_partition.partitioned_relations import (
-    PartitionedRelations,
-)
-from polmorfex.pipeline.relation_partition.qualified_split import (
-    QualifiedSplit,
+from polmorfex.pipeline.relation_partition.named_tuples import (
+    DeferredRow,
+    DerivMeta,
 )
 
 __all__ = [

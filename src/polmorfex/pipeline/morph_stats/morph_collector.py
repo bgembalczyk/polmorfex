@@ -25,11 +25,12 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping, Sequence
     from pathlib import Path
 
-    from polmorfex.pipeline.morph_stats.base_morph_stats import BaseMorphStats
-    from polmorfex.pipeline.morph_stats.deriv_pos_index import DerivPosIndex
-    from polmorfex.pipeline.morph_stats.morph_piece import MorphPiece
-    from polmorfex.pipeline.morph_stats.word_record import WordRecord
-from polmorfex.pipeline.morph_stats.clitic_stats import CliticStats
+    from polmorfex.pipeline.morph_stats.dataclasses import (
+        BaseMorphStats,
+        DerivPosIndex,
+        MorphPiece,
+        WordRecord,
+    )
 from polmorfex.pipeline.morph_stats.constants import (
     CLITIC_COLUMNS,
     DERIV_ONLY_SOURCES,
@@ -46,20 +47,25 @@ from polmorfex.pipeline.morph_stats.constants import (
     SUFFIX_COLUMNS,
     TOP_PATTERNS,
 )
-from polmorfex.pipeline.morph_stats.ending_stats import EndingStats
-from polmorfex.pipeline.morph_stats.functions import (
+from polmorfex.pipeline.morph_stats.counters import (
     add_gram_classes,
-    ending_stem,
     format_counter,
     format_examples,
+)
+from polmorfex.pipeline.morph_stats.dataclasses import (
+    CliticStats,
+    EndingStats,
+    InterfixStats,
+    PrefixStats,
+    RecordContext,
+    SeparatorStats,
+    StemStats,
+    SuffixStats,
+)
+from polmorfex.pipeline.morph_stats.functions import (
+    ending_stem,
     other_roles,
 )
-from polmorfex.pipeline.morph_stats.interfix_stats import InterfixStats
-from polmorfex.pipeline.morph_stats.prefix_stats import PrefixStats
-from polmorfex.pipeline.morph_stats.record_context import RecordContext
-from polmorfex.pipeline.morph_stats.separator_stats import SeparatorStats
-from polmorfex.pipeline.morph_stats.stem_stats import StemStats
-from polmorfex.pipeline.morph_stats.suffix_stats import SuffixStats
 
 
 class MorphCollector:

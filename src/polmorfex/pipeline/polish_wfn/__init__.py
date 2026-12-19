@@ -24,9 +24,7 @@ from polmorfex.pipeline.polish_wfn.functions import (
     read_links,
     write_wfn_deferred,
 )
-from polmorfex.pipeline.polish_wfn.types import (
-    Derivations,
-)
+from polmorfex.pipeline.types import Derivations
 
 __all__ = [
     "AFFIX_LISTS",

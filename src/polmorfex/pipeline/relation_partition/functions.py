@@ -10,17 +10,17 @@ from polmorfex.core.morphology import (
     lcp_len,
 )
 from polmorfex.core.source_flags import SourceFlag
-from polmorfex.pipeline.relation_partition.constants import (
+from polmorfex.pipeline.constants import (
     LEMMA_POS_FLAGS,
     NON_DICT_SOURCES,
 )
-from polmorfex.pipeline.relation_partition.deferred_row import DeferredRow
-from polmorfex.pipeline.relation_partition.deriv_meta import DerivMeta
-from polmorfex.pipeline.relation_partition.partitioned_relations import (
+from polmorfex.pipeline.relation_partition.dataclasses import (
     PartitionedRelations,
-)
-from polmorfex.pipeline.relation_partition.qualified_split import (
     QualifiedSplit,
+)
+from polmorfex.pipeline.relation_partition.named_tuples import (
+    DeferredRow,
+    DerivMeta,
 )
 from polmorfex.readers import InflectionMeta
 

@@ -49,19 +49,15 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
     from pathlib import Path
 
-    from polmorfex.pipeline.word_relations.types import WorkerOutput
+    from polmorfex.pipeline.types import WorkerOutput
     from polmorfex.readers import EntryReader, RichRecord
 from polmorfex.pipeline.word_relations.constants import (
     MORPHYNET_COLUMNS,
     WORKER_STATE,
 )
-from polmorfex.pipeline.word_relations.options import (
-    WordRelationsOptions,
-)
-from polmorfex.pipeline.word_relations.pair_accumulator import (
+from polmorfex.pipeline.word_relations.dataclasses import (
     PairAccumulator,
-)
-from polmorfex.pipeline.word_relations.result import (
+    WordRelationsOptions,
     WordRelationsResult,
 )
 

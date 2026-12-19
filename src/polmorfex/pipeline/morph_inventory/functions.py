@@ -73,18 +73,21 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
     from pathlib import Path
 
-    from polmorfex.pipeline.manual_segmentations import Heuristic
-    from polmorfex.pipeline.morph_inventory.types import IdentityMeta, InflMeta
+    from polmorfex.pipeline.types import (
+        Heuristic,
+        IdentityMeta,
+        InflMeta,
+    )
 from polmorfex.pipeline.morph_inventory.constants import (
     EMPTY_ID,
     EMPTY_INFL,
     WORD_MORPHS_COLUMNS,
 )
-from polmorfex.pipeline.morph_inventory.infl_seg_row import InflSegRow
-from polmorfex.pipeline.morph_inventory.options import MorphInventoryOptions
-from polmorfex.pipeline.morph_inventory.result import MorphInventoryResult
-from polmorfex.pipeline.morph_inventory.stream_audit import StreamAudit
-from polmorfex.pipeline.morph_inventory.upstream_context import (
+from polmorfex.pipeline.morph_inventory.dataclasses import (
+    InflSegRow,
+    MorphInventoryOptions,
+    MorphInventoryResult,
+    StreamAudit,
     UpstreamContext,
 )
 

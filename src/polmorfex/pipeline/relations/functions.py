@@ -23,7 +23,7 @@ from polmorfex.readers import reader_inputs
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from polmorfex.pipeline.relations.types import Key, Outside
+    from polmorfex.pipeline.types import Key, Outside
     from polmorfex.pipeline.word_relations import WordRelationsOptions
     from polmorfex.readers import Entry, EntryReader
 from polmorfex.pipeline.relations.constants import (

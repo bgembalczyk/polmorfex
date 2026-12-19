@@ -36,3 +36,13 @@ MANUAL_COLUMNS = [
     "reason",
     "heuristic",
 ]
+NATIVE_COLUMNS = (
+    "source_row",
+    "form",
+    "lemma",
+    "upos",
+    "segmentation",
+    "annotation_json",
+)
+LEMMA_SEPARATOR = "|"
+ALTERNATIVE_SEPARATOR = "|"

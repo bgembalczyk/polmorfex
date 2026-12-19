@@ -1,0 +1,122 @@
+"""Dataclasses of the ``word_relations`` stage."""
+
+from dataclasses import dataclass, field
+from sys import intern
+from typing import TYPE_CHECKING
+
+from polmorfex.core.morphology import Pair, canonical_word
+from polmorfex.core.paths import (
+    DEFAULT_DOWNLOADS_DIR,
+    DEFAULT_SOURCES_DIR,
+    DEFAULT_WORD_RELATIONS_DIR,
+    DEFAULT_WORDS_DIR,
+)
+from polmorfex.pipeline.word_relations.constants import (
+    DEFAULT_AMBIGUOUS_MODULUS,
+    DEFAULT_ARCHAIC_MODULUS,
+    DEFAULT_DERIVATION_MODULUS,
+    DEFAULT_DIALECT_MODULUS,
+    DEFAULT_IDENTITY_MODULUS,
+    DEFAULT_INFLECTION_MODULUS,
+    DEFAULT_MULTI_LEMMA_MODULUS,
+    DEFAULT_POLIMORF_CONFLICT_MODULUS,
+    DEFAULT_PROPER_NAME_MODULUS,
+    DEFAULT_RARE_MODULUS,
+    DEFAULT_RELATION_MODULUS,
+)
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+    from polmorfex.core.io import TableInfo
+
+
+@dataclass(frozen=True, slots=True)
+class WordRelationsOptions:
+    """Paths and sampling parameters for the word relations."""
+
+    words_dir: Path = DEFAULT_WORDS_DIR
+    sources_dir: Path = DEFAULT_SOURCES_DIR
+    downloads_dir: Path = DEFAULT_DOWNLOADS_DIR
+    output_dir: Path = DEFAULT_WORD_RELATIONS_DIR
+    inflection_sample_modulus: int = DEFAULT_INFLECTION_MODULUS
+    identity_sample_modulus: int = DEFAULT_IDENTITY_MODULUS
+    proper_name_sample_modulus: int = DEFAULT_PROPER_NAME_MODULUS
+    archaic_sample_modulus: int = DEFAULT_ARCHAIC_MODULUS
+    dialect_sample_modulus: int = DEFAULT_DIALECT_MODULUS
+    rare_sample_modulus: int = DEFAULT_RARE_MODULUS
+    polimorf_conflict_sample_modulus: int = DEFAULT_POLIMORF_CONFLICT_MODULUS
+    multi_lemma_sample_modulus: int = DEFAULT_MULTI_LEMMA_MODULUS
+    derivation_sample_modulus: int = DEFAULT_DERIVATION_MODULUS
+    ambiguous_sample_modulus: int = DEFAULT_AMBIGUOUS_MODULUS
+    relation_sample_modulus: int = DEFAULT_RELATION_MODULUS
+    workers: int | None = None
+    parsed_sources_dir: Path | None = None
+
+
+@dataclass(slots=True)
+class PairAccumulator:
+    """Per-worker accumulator of kept and rejected word-lemma pairs."""
+
+    count_freq: bool = False
+    kept: dict[Pair, int] = field(default_factory=dict)
+    freq: dict[Pair, int] = field(default_factory=dict)
+    tags: dict[Pair, set[str]] = field(default_factory=dict)
+    rejected: set[Pair] = field(default_factory=set)
+
+    def record(
+        self,
+        raw_form: str,
+        lemmas: list[str],
+        meta_and_tag: tuple[int, str],
+        *,
+        lemma_allowed: bool,
+    ) -> None:
+        """Record one form with its lemmas, meta and tag."""
+        lower = canonical_word(raw_form)
+        if not lower:
+            return
+        meta, raw_tag = meta_and_tag
+        tag = intern(raw_tag) if raw_tag else ""
+        if lemma_allowed:
+            for lemma in lemmas:
+                if not lemma:
+                    continue
+                pair = (lower, lemma)
+                self.kept[pair] = self.kept.get(pair, 0) | meta
+                if self.count_freq:
+                    self.freq[pair] = self.freq.get(pair, 0) + 1
+                if tag:
+                    existing = self.tags.get(pair)
+                    if existing is None:
+                        self.tags[pair] = {tag}
+                    else:
+                        existing.add(tag)
+        else:
+            for lemma in lemmas:
+                if lemma:
+                    self.rejected.add((lower, lemma))
+
+
+@dataclass(frozen=True, slots=True)
+class WordRelationsResult:
+    """Summary of a completed word-relations build."""
+
+    inflections: TableInfo
+    proper_name_inflections: TableInfo
+    identity_forms: TableInfo
+    derivations: TableInfo
+    ambiguous: TableInfo
+    linguistic_morphemes: TableInfo
+    linguistic_pos: TableInfo
+    linguistic_multi_lemma: TableInfo
+    deferred_proper_names: TableInfo
+    deferred_archaic: TableInfo
+    deferred_dialect: TableInfo
+    deferred_rare: TableInfo
+    deferred_polimorf_conflicts: TableInfo
+    summary_path: Path
+    removed_by_rule: dict[str, int]
+    relations: dict[str, object]
+    elapsed_seconds: float
+    workers: int

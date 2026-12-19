@@ -3,7 +3,7 @@
 from typing import TYPE_CHECKING, NamedTuple
 
 if TYPE_CHECKING:
-    from polmorfex.pipeline.relations.types import Outside
+    from polmorfex.pipeline.types import Outside
 
 
 class Relations(NamedTuple):

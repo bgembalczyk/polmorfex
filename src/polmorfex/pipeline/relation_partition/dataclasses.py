@@ -1,14 +1,14 @@
-"""The ``PartitionedRelations`` class."""
+"""Dataclasses of the ``relation_partition`` stage."""
 
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from polmorfex.core.morphology import (
-        Pair,
+    from polmorfex.core.morphology import Pair
+    from polmorfex.pipeline.relation_partition.named_tuples import (
+        DeferredRow,
+        DerivMeta,
     )
-    from polmorfex.pipeline.relation_partition.deferred_row import DeferredRow
-    from polmorfex.pipeline.relation_partition.deriv_meta import DerivMeta
 
 
 @dataclass(slots=True)
@@ -31,3 +31,14 @@ class PartitionedRelations:
     deferred_multi_lemma_infl: dict[Pair, int]
     removed_nkjp_conflicts: dict[Pair, int]
     removed_participle_gerund_shortcuts: dict[Pair, int]
+
+
+@dataclass(slots=True)
+class QualifiedSplit:
+    """Pairs split by the qualifier of their inflections."""
+
+    promoted: dict[Pair, int]
+    remaining: dict[Pair, int]
+    archaic: dict[Pair, int]
+    dialect: dict[Pair, int]
+    rare: dict[Pair, int]

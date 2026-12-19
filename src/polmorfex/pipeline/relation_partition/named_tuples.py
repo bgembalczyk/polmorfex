@@ -1,12 +1,9 @@
-"""The ``DeferredRow`` class."""
+"""Named tuples of the ``relation_partition`` stage."""
 
 from typing import TYPE_CHECKING, NamedTuple
 
 if TYPE_CHECKING:
-    from polmorfex.core.morphology import (
-        Pair,
-    )
-    from polmorfex.pipeline.relation_partition.deriv_meta import DerivMeta
+    from polmorfex.core.morphology import Pair
 
 
 class DeferredRow(NamedTuple):
@@ -17,3 +14,12 @@ class DeferredRow(NamedTuple):
     inflection_mask: int
     derivation_mask: int
     metas: set[DerivMeta]
+
+
+class DerivMeta(NamedTuple):
+    """One derivational annotation of a pair."""
+
+    morpheme: str
+    affix_type: str
+    source_pos: str
+    target_pos: str

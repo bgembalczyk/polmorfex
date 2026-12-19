@@ -37,14 +37,13 @@ from polmorfex.pipeline.words.constants import (
     SOURCE_COLUMNS,
     WORD_COLUMNS,
 )
-from polmorfex.pipeline.words.options import WordsOptions
-from polmorfex.pipeline.words.result import WordsResult
+from polmorfex.pipeline.words.dataclasses import WordsOptions, WordsResult
 from polmorfex.readers import coarse_pos, reader_inputs
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
-    from polmorfex.pipeline.words.types import Counts, Facts, Removed
+    from polmorfex.pipeline.types import Counts, Facts, Removed
     from polmorfex.readers import Entry, EntryReader
 
 

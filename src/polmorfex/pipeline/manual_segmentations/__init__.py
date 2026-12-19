@@ -21,7 +21,7 @@ from polmorfex.pipeline.manual_segmentations.functions import (
     split_of,
     write_manual_segmentations,
 )
-from polmorfex.pipeline.manual_segmentations.types import Heuristic
+from polmorfex.pipeline.types import Heuristic
 
 __all__ = [
     "AGREES",

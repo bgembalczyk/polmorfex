@@ -17,14 +17,17 @@ from polmorfex.core.source_flags import Capability, sources_with, spec_of
 from polmorfex.pipeline.manual_segmentations.annotation import Annotation
 from polmorfex.pipeline.manual_segmentations.constants import (
     AGREES,
+    ALTERNATIVE_SEPARATOR,
     DEFERRED,
     DIFFERS,
     EVAL,
     EVAL_MODULUS,
     HEURISTIC_DIFFERS,
     INVALID_JSON,
+    LEMMA_SEPARATOR,
     MANUAL_COLUMNS,
     MANUAL_SEGMENTATIONS_FILENAME,
+    NATIVE_COLUMNS,
     NO_HEURISTIC,
     NO_SPANS,
     NOT_A_PARTITION,
@@ -39,18 +42,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
     from pathlib import Path
 
-    from polmorfex.pipeline.manual_segmentations.types import Heuristic
-
-NATIVE_COLUMNS = (
-    "source_row",
-    "form",
-    "lemma",
-    "upos",
-    "segmentation",
-    "annotation_json",
-)
-LEMMA_SEPARATOR = "|"
-ALTERNATIVE_SEPARATOR = "|"
+    from polmorfex.pipeline.types import Heuristic
 
 
 def intervals(indexes: Iterable[int]) -> tuple[tuple[int, int], ...]:

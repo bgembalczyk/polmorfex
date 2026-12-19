@@ -1,4 +1,4 @@
-"""The ``WordsOptions`` dataclass."""
+"""Dataclasses of the ``words`` stage."""
 
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
@@ -24,3 +24,17 @@ class WordsOptions:
     sample_modulus: int = DEFAULT_WORD_LIST_MODULUS
     workers: int | None = None
     parsed_sources_dir: Path | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class WordsResult:
+    """Summary of a completed word collection."""
+
+    data_path: Path
+    sample_path: Path
+    summary_path: Path
+    total_words: int
+    total_removed: int
+    sample_rows: int
+    elapsed_seconds: float
+    workers: int
