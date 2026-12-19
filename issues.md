@@ -9,7 +9,7 @@ commit po spójnym etapie, bez `git push`).
 
 ### REF-01 — `thinning_hash` do `core/io/functions.py`
 
-- [ ] Przenieść `thinning_hash` z
+- [x] Przenieść `thinning_hash` z
   `src/polmorfex/core/io/sampled_tsv_writer.py` do
   `src/polmorfex/core/io/functions.py`.
 
@@ -49,7 +49,7 @@ Analiza (stan `HEAD` po `37a1075`):
 
 ### REF-02 — `core/morphology/types.py` do `core/types.py`
 
-- [ ] Przenieść zawartość `src/polmorfex/core/morphology/types.py` (aliasy
+- [x] Przenieść zawartość `src/polmorfex/core/morphology/types.py` (aliasy
   `Pair` i `Split` z komentarzem o pozycjach cięć) do nowego pliku
   `src/polmorfex/core/types.py` i usunąć `core/morphology/types.py`.
 

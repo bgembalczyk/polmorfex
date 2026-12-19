@@ -1,4 +1,4 @@
-"""Polish morphology type aliases."""
+"""Type aliases shared by the core packages."""
 
 type Pair = tuple[str, str]
 # Cut positions in the word and in its base lemma. A position equal to

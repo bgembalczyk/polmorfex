@@ -4,11 +4,8 @@ from typing import TYPE_CHECKING, override
 
 from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io.constants import PROJECT_SOURCE
-from polmorfex.core.io.functions import source_columns
-from polmorfex.core.io.sampled_line_writer import (
-    SampledLineWriter,
-    thinning_hash,
-)
+from polmorfex.core.io.functions import source_columns, thinning_hash
+from polmorfex.core.io.sampled_line_writer import SampledLineWriter
 from polmorfex.core.source_flags import format_sources, mask_from_csv
 
 if TYPE_CHECKING:

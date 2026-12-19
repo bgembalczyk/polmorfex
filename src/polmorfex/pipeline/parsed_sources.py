@@ -15,9 +15,10 @@ from polmorfex.core.io import (
     atomic_stage,
     prepare_output_dir,
     sample_path_of,
+    thinning_hash,
     write_summary_yaml,
 )
-from polmorfex.core.io.sampled_line_writer import LineSampler, thinning_hash
+from polmorfex.core.io.sampled_line_writer import LineSampler
 from polmorfex.core.morphology import canonical_word
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import (

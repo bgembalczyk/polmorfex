@@ -1,6 +1,5 @@
 """Shared bounded sampling for line-oriented stage files."""
 
-import hashlib
 import heapq
 from typing import TYPE_CHECKING
 
@@ -11,22 +10,13 @@ from polmorfex.core.constants import (
     MIN_SAMPLE_ROWS,
 )
 from polmorfex.core.io.constants import EMAIL
+from polmorfex.core.io.functions import thinning_hash
 from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Sequence
     from contextlib import ExitStack
     from pathlib import Path
-
-
-def thinning_hash(key: str) -> int:
-    """Return the stable hash that orders rows when a sample is cut."""
-    digest = hashlib.blake2b(
-        key.lower().encode("utf-8"),
-        digest_size=8,
-        person=b"sample-thin",
-    ).digest()
-    return int.from_bytes(digest, "big")
 
 
 class LineSampler:
