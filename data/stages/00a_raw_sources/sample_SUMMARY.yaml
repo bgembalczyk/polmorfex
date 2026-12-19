@@ -2,13 +2,11 @@ stage: 00a_raw_sources
 stats:
   per_source:
     ccpl: 48283
-    it_english_borrowings: 150
     kaikki_enwiktionary: 200176
     kaikki_plwiktionary: 126815
     klauze_dog_names: 110
     korba: 1859411
     morphynet: 58711
-    mtg_sociolect_wojcik: 373
     nkjp1m: 85662
     obserwatorium_uw: 2903
     plwordnet: 427977
@@ -20,8 +18,7 @@ stats:
     unisegments_metamorphosis: 200
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-    zabawa_english_loans: 548
-  total_records: 19047902
+  total_records: 19046831
 tables:
   ccpl/CCPL_rev_2.zip/sample_records.jsonl:
     path: ccpl/CCPL_rev_2.zip/sample_records.jsonl
@@ -51,18 +48,6 @@ tables:
     - tag
     - id
     - record
-    - dataset
-    - sources
-  it_english_borrowings/sample_records.jsonl:
-    path: it_english_borrowings/sample_records.jsonl
-    storage: git
-    rows: 150
-    bytes: 26397
-    sha256: 2dbed41094d65831100a0d74ced30e3f7cddda240c3b4242f90639c10110e35e
-    columns:
-    - english
-    - polonized
-    - polish_equivalent
     - dataset
     - sources
   kaikki_enwiktionary/sample_records.jsonl:
@@ -176,18 +161,6 @@ tables:
     - target_pos
     - morpheme
     - affix_type
-    - dataset
-    - sources
-  mtg_sociolect_wojcik/sample_dictionary_entries.jsonl:
-    path: mtg_sociolect_wojcik/sample_dictionary_entries.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - headword
-    - header
-    - entry_text
     - dataset
     - sources
   nkjp1m/sample_records.jsonl:
@@ -378,15 +351,3 @@ tables:
     - revid_en
     - revid_pl
     - dataset
-  zabawa_english_loans/sample_records.jsonl:
-    path: zabawa_english_loans/sample_records.jsonl
-    storage: git
-    rows: 548
-    bytes: 82451
-    sha256: d477e95e99e6a3e98428b28b75e05c711a276e2ff6a24444ef4da732680da11f
-    columns:
-    - loan
-    - english_model
-    - tokens
-    - dataset
-    - sources
