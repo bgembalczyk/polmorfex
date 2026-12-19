@@ -368,7 +368,17 @@ def test_object_with_an_unknown_key_or_null_is_refused() -> None:
             splitter("kaikki_enwiktionary")(cells)
 
 
-def korba_cells(member: str, layer: str) -> dict[str, str]:
+KORBA_RECORD = (
+    '{"tag":"seg","attributes":{"{http://www.w3.org/XML/1998/namespace}id"'
+    ':"x","corresp":"t#a"},"text":"\\n","tail":"\\n","children":'
+    '[{"tag":"w","text":"kot","tail":"\\n"},{"tag":"w","attributes":'
+    '{"a":"b"}}]}'
+)
+
+
+def korba_cells(
+    member: str, layer: str, record: str = KORBA_RECORD
+) -> dict[str, str]:
     """Return the cells of a Stage 00a KORBA row."""
     return {
         "member": member,
@@ -376,30 +386,60 @@ def korba_cells(member: str, layer: str) -> dict[str, str]:
         "node_path": "0/1",
         "tag": "seg",
         "id": "x",
-        "record": '{"tag":"seg","attributes":{"id":"x"},"tail":"\\n"}',
+        "record": record,
         "dataset": "korba",
     }
 
 
 def test_korba_record_keys_become_columns_and_come_back() -> None:
-    """An object column gets a column of its own for each key."""
+    """The keys of a record, its attributes and children get columns."""
     lift = LIFTS["korba"]
     cells = korba_cells("TEI/a/ann_morphosyntax.xml", "ann_morphosyntax.xml")
     row = splitter("korba")(cells)
-    assert "member" not in row
-    assert list(row)[4:9] == [
-        "record.tag",
-        "record.attributes",
-        "record.text",
-        "record.tail",
-        "record.children",
-    ]
-    assert row["record.text"] == ""
-    assert json.loads(row["record.attributes"]) == {"id": "x"}
+    xml_id = "{http://www.w3.org/XML/1998/namespace}id"
+    assert list(row)[:2] == ["layer", "id"]
+    assert row["layer"] == "ann_morphosyntax.xml"
+    assert not {"member", "node_path", "tag", "record"} & row.keys()
+    assert not {"record.tag", "record.text", "record.tail"} & row.keys()
+    assert row[f"record.attributes.{xml_id}"] == '"x"'
+    assert row["record.attributes.corresp"] == '"t#a"'
+    assert row["record.attributes.n"] == ""
+    assert row["record.children.tag"] == '["w","w"]'
+    assert row["record.children.text"] == '["kot",null]'
+    assert row["record.children.attributes"] == '[null,{"a":"b"}]'
+    assert row["record.children.children"] == "[null,null]"
     summary = lift.describe(list(cells))
     names = original_columns(list(row), lifted_columns(summary))
-    back = join_cells(row, names, summary)
-    assert json.loads(back["record"]) == json.loads(cells["record"])
+    assert names == ["layer", "id", "record", "dataset"]
+    back = json.loads(join_cells(row, names, summary)["record"])
+    # The record's own tag, text and tail are not kept.
+    assert back == {
+        key: value
+        for key, value in json.loads(KORBA_RECORD).items()
+        if key not in {"tag", "text", "tail"}
+    }
+
+
+def test_korba_record_without_children_comes_back_without() -> None:
+    """Missing children and an empty list stay different."""
+    lift = LIFTS["korba"]
+    summary = lift.describe(list(korba_cells("m", "l")))
+    for children, cell in (("", ""), (',"children":[]', "[]")):
+        record = '{"tag":"ab","attributes":{"n":"1"}' + children + "}"
+        row = splitter("korba")(korba_cells("m/x", "text.xml", record))
+        assert row["record.children.tag"] == cell
+        names = original_columns(list(row), lifted_columns(summary))
+        back = json.loads(join_cells(row, names, summary)["record"])
+        assert back == {"attributes": {"n": "1"}} | (
+            {"children": []} if children else {}
+        )
+
+
+def test_korba_record_with_other_keys_is_refused() -> None:
+    """A key of the record that is not kept or skipped is refused."""
+    record = '{"tag":"seg","attributes":{},"extra":1}'
+    with pytest.raises(ValueError, match="outside the columns"):
+        splitter("korba")(korba_cells("m/a", "text.xml", record))
 
 
 def test_korba_documents_are_told_apart_by_their_layers() -> None:

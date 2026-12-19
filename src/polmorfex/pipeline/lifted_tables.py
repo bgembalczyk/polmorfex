@@ -12,10 +12,13 @@ become columns named ``column.key``. Two kinds of columns are lifted:
   no such key, so ``{}`` has only empty cells). Such a column of Stage
   00a may hold the JSON as escaped text (``escaped``).
 
-Only one level is lifted: nested values stay JSON. The order of the keys
-inside an object is not kept, and a key that is not listed, or a
-``null`` value, is refused. ``describe`` gives what Stage 00c needs to
-join the columns back.
+A key column may be lifted again when its name is listed too (KORBA:
+``record`` gives ``record.attributes``, which gives
+``record.attributes.corresp``). Anything below a listed level stays
+JSON. The order of the keys inside an object is not kept. A key that is
+neither listed nor in ``skip`` (keys that are accepted but not kept), or
+a ``null`` value, is refused. ``describe`` gives what Stage 00c needs to
+join the columns back, innermost first.
 """
 
 import json
@@ -74,19 +77,29 @@ class Lift:
     lists: Keys = field(default_factory=dict)
     objects: Keys = field(default_factory=dict)
     escaped: frozenset[str] = frozenset()
+    skip: Keys = field(default_factory=dict)
+
+    def keys_of(self, name: str) -> tuple[str, ...] | None:
+        """Return the keys lifted from the column ``name``, if any."""
+        return self.lists.get(name) or self.objects.get(name)
+
+    def leaves_of(self, name: str) -> list[str]:
+        """Return the columns that ``name`` ends up as."""
+        keys = self.keys_of(name)
+        if keys is None:
+            return [name]
+        return [
+            leaf for key in keys for leaf in self.leaves_of(part(name, key))
+        ]
 
     def columns_of(self, original: Sequence[str]) -> list[str]:
         """Return the columns of the table made from ``original``."""
-        columns: list[str] = []
-        for name in original:
-            keys = self.lists.get(name) or self.objects.get(name)
-            if name in self.drop:
-                continue
-            if keys is None:
-                columns.append(name)
-            else:
-                columns.extend(part(name, key) for key in keys)
-        return columns
+        return [
+            leaf
+            for name in original
+            if name not in self.drop
+            for leaf in self.leaves_of(name)
+        ]
 
     def json_columns_of(
         self, original: Sequence[str], json_columns: Sequence[str]
@@ -95,20 +108,22 @@ class Lift:
         lifted = self.lists.keys() | self.objects.keys()
         keep = {name for name in json_columns if name not in lifted}
         keep.update(
-            part(name, key)
+            leaf
             for name in original
-            if name in lifted
-            for key in (self.lists.get(name) or self.objects[name])
+            if name not in self.drop and self.keys_of(name)
+            for leaf in self.leaves_of(name)
         )
         return [name for name in self.columns_of(original) if name in keep]
 
     def describe(self, original: Sequence[str]) -> dict[str, Any]:
         """Return the lifted columns of a table, for Stage 00c."""
+
+        def present(name: str) -> bool:
+            return name.partition(SEPARATOR)[0] in original
+
         found: dict[str, Any] = {
-            LISTS_KEY: {k: v for k, v in self.lists.items() if k in original},
-            OBJECTS_KEY: {
-                k: v for k, v in self.objects.items() if k in original
-            },
+            LISTS_KEY: {k: v for k, v in self.lists.items() if present(k)},
+            OBJECTS_KEY: {k: v for k, v in self.objects.items() if present(k)},
             ESCAPED_KEY: sorted(self.escaped & set(original)),
         }
         return {key: value for key, value in found.items() if value}
@@ -117,14 +132,25 @@ class Lift:
         """Return the cells of a Stage 00a row as the columns of 00b."""
         row: dict[str, str] = {}
         for name, cell in cells.items():
-            if name in self.lists:
-                spread_list(name, cell, self.lists[name], row)
-            elif name in self.objects:
-                text = unescape(cell) if name in self.escaped else cell
-                spread_object(name, text, self.objects[name], row)
-            elif name not in self.drop:
-                row[name] = cell
+            if name not in self.drop:
+                self.spread(name, cell, row)
         return row
+
+    def spread(self, name: str, cell: str, row: dict[str, str]) -> None:
+        """Put the cell of ``name`` in ``row``, lifting its keys."""
+        found: dict[str, str] = {}
+        if name in self.lists:
+            spread_list(name, cell, self.lists[name], found)
+        elif name in self.objects:
+            text = unescape(cell) if name in self.escaped else cell
+            keys = self.objects[name]
+            skipped = self.skip.get(name, ())
+            spread_object(name, text, keys, skipped, found)
+        else:
+            row[name] = cell
+            return
+        for column, value in found.items():
+            self.spread(column, value, row)
 
 
 def spread_list(
@@ -149,7 +175,11 @@ def spread_list(
 
 
 def spread_object(
-    name: str, cell: str, keys: tuple[str, ...], row: dict[str, str]
+    name: str,
+    cell: str,
+    keys: tuple[str, ...],
+    skipped: tuple[str, ...],
+    row: dict[str, str],
 ) -> None:
     """Spread the keys of one object column over its key columns."""
     try:
@@ -158,7 +188,7 @@ def spread_object(
         refuse(cell)
     if (
         not isinstance(item, dict)
-        or not item.keys() <= set(keys)
+        or not item.keys() <= {*keys, *skipped}
         or None in item.values()
     ):
         refuse(item)
@@ -174,7 +204,12 @@ def korba_splitter(lift: Lift) -> Splitter:
     document to the next, so the split refuses a table where a group of
     documents that the layers do not tell apart has segmentation rows.
     """
-    state: dict[str, Any] = {"directory": None, "layer": None}
+    state: dict[str, Any] = {
+        "directory": None,
+        "layer": None,
+        "documents": 0,
+        "segmented": False,
+    }
 
     def split(cells: dict[str, str]) -> dict[str, str]:
         directory = cells["member"].rsplit("/", 1)[0]
@@ -221,19 +256,26 @@ def join_cells(
     cells: dict[str, str], names: Sequence[str], summary: Mapping[str, Any]
 ) -> dict[str, str]:
     """Rebuild the lifted columns ``names`` from their key columns."""
+    return {name: join_column(cells, name, summary) for name in names}
+
+
+def join_column(
+    cells: dict[str, str], name: str, summary: Mapping[str, Any]
+) -> str:
+    """Rebuild the column ``name``, its lifted levels first."""
     lists: Mapping[str, Sequence[str]] = summary.get(LISTS_KEY, {})
     objects: Mapping[str, Sequence[str]] = summary.get(OBJECTS_KEY, {})
-    escaped: Sequence[str] = summary.get(ESCAPED_KEY, ())
-    row: dict[str, str] = {}
-    for name in names:
-        if name in lists:
-            row[name] = join_list(cells, name, lists[name])
-        elif name in objects:
-            text = join_object(cells, name, objects[name])
-            row[name] = escape(text) if name in escaped else text
-        else:
-            row[name] = cells[name]
-    return row
+    keys = lists.get(name) or objects.get(name)
+    if keys is None:
+        return cells[name]
+    parts = {
+        column: join_column(cells, column, summary)
+        for column in (part(name, key) for key in keys)
+    }
+    if name in lists:
+        return join_list(parts, name, keys)
+    text = join_object(parts, name, keys)
+    return escape(text) if name in summary.get(ESCAPED_KEY, ()) else text
 
 
 def join_list(cells: dict[str, str], name: str, keys: Sequence[str]) -> str:
@@ -266,6 +308,19 @@ def join_object(cells: dict[str, str], name: str, keys: Sequence[str]) -> str:
         }
     )
 
+
+XML_NS = "{http://www.w3.org/XML/1998/namespace}"
+NKJP_NS = "{http://www.nkjp.pl/ns/1.0}"
+KORBA_ATTRIBUTES = (
+    f"{XML_NS}id",
+    "corresp",
+    f"{NKJP_NS}nps",
+    f"{NKJP_NS}rejected",
+    f"{NKJP_NS}manual",
+    "n",
+    "type",
+)
+KORBA_CHILDREN = ("tag", "attributes", "text", "tail", "children")
 
 KAIKKI_EN_LISTS: Keys = {
     "antonyms": ("word", "source", "tags"),
@@ -428,8 +483,13 @@ LIFTS = {
         KAIKKI_PL_LISTS,
     ),
     "korba": Lift(
-        frozenset({"member"}),
-        objects={"record": ("tag", "attributes", "text", "tail", "children")},
+        frozenset({"member", "node_path", "tag"}),
+        lists={"record.children": KORBA_CHILDREN},
+        objects={
+            "record": ("attributes", "children"),
+            "record.attributes": KORBA_ATTRIBUTES,
+        },
+        skip={"record": ("tag", "text", "tail")},
     ),
     "polish_wfn": Lift(frozenset({"field_3", "field_4"})),
     "wiktionary_prefixes": Lift(frozenset({"revid_en", "revid_pl"})),
