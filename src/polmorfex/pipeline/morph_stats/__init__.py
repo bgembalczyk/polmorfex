@@ -60,7 +60,6 @@ from polmorfex.pipeline.morph_stats.morph_recorder import (
 from polmorfex.pipeline.morph_stats.morph_table_writer import (
     MorphTableWriter,
 )
-from polmorfex.pipeline.types import ExampleKey
 
 __all__ = [
     "CLITIC_COLUMNS",
@@ -84,7 +83,6 @@ __all__ = [
     "DerivPosIndex",
     "DerivationalSplits",
     "EndingStats",
-    "ExampleKey",
     "InterfixStats",
     "MorphCollector",
     "MorphPiece",

@@ -485,9 +485,16 @@ Analiza (stan `HEAD` po `d08677c`):
 
 ### REF-10 — `morph_stats/__init__.py` bez importu spoza pakietu
 
-- [ ] Usunąć z `src/polmorfex/pipeline/morph_stats/__init__.py` import
+- [x] Usunąć z `src/polmorfex/pipeline/morph_stats/__init__.py` import
   (i odpowiadający mu wpis w `__all__`) pochodzący spoza
   `src/polmorfex/pipeline/morph_stats/`.
+
+Wykonano 2026-12-19: usunięto z pakietu `morph_stats` re-eksport
+`ExampleKey` (import z `polmorfex.pipeline.types` oraz wpis w `__all__`).
+Nikt nie importował go z pakietu, więc niczego nie przepinano.
+Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+`pytest` (237 passed) oraz import pakietu `polmorfex.pipeline` — wszystko
+przechodzi.
 
 Analiza (stan `HEAD` po `f6de5b3`):
 
