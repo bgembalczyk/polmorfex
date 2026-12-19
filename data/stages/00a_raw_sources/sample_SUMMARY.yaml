@@ -1,9 +1,6 @@
 stage: 00a_raw_sources
 stats:
   per_source:
-    8tags: 49373
-    ban_pl: 24000
-    ban_pl_vulgarisms: 6482
     ccpl: 62587
     it_english_borrowings: 990
     kaikki_enwiktionary: 200176
@@ -14,79 +11,18 @@ stats:
     mtg_sociolect_wojcik: 4034
     nkjp1m: 85662
     obserwatorium_uw: 2903
-    ojikm_korpus: 1989
-    ojikm_slownik: 514
     plwordnet: 427992
     polimorf: 8505716
     polish_wfn: 262976
     polish_youth_slang_classification: 5446
     psychatog_mtg_slang: 249
     sgjp: 7458591
-    slangu_pl: 392
     unisegments_metamorphosis: 203
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
     zabawa_english_loans: 13804
-  total_records: 19171876
+  total_records: 19089126
 tables:
-  8tags/test.jsonl/sample_records.jsonl:
-    path: 8tags/test.jsonl/sample_records.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - label
-    - sentence
-    - dataset
-    - sources
-  8tags/train.jsonl/sample_records.jsonl:
-    path: 8tags/train.jsonl/sample_records.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - label
-    - sentence
-    - dataset
-    - sources
-  8tags/validation.jsonl/sample_records.jsonl:
-    path: 8tags/validation.jsonl/sample_records.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - label
-    - sentence
-    - dataset
-    - sources
-  ban_pl/BAN-PL_2.zip/sample_records.jsonl:
-    path: ban_pl/BAN-PL_2.zip/sample_records.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - ''
-    - id
-    - Text
-    - Class
-    - Reason
-    - dataset
-    - sources
-  ban_pl_vulgarisms/polish_vulgarisms.txt/sample_lines.jsonl:
-    path: ban_pl_vulgarisms/polish_vulgarisms.txt/sample_lines.jsonl
-    storage: git
-    rows: 100
-    bytes: 9710
-    sha256: 8ad7a7be14b4f9a6b1fec2a97069f4236c3daf005d0ecef7261b15cf7c0ccee7
-    columns:
-    - line
-    - text
-    - dataset
-    - sources
   ccpl/CCPL_rev_2.zip/sample_documents.jsonl:
     path: ccpl/CCPL_rev_2.zip/sample_documents.jsonl
     storage: git
@@ -449,36 +385,6 @@ tables:
     - url
     - dataset
     - sources
-  ojikm_korpus/units.jsonl/sample_records.jsonl:
-    path: ojikm_korpus/units.jsonl/sample_records.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - accessed
-    - context
-    - id
-    - source
-    - source_url
-    - unit
-    - dataset
-    - sources
-  ojikm_slownik/entries.jsonl/sample_records.jsonl:
-    path: ojikm_slownik/entries.jsonl/sample_records.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - definition
-    - examples
-    - headword
-    - id
-    - published_at
-    - url
-    - dataset
-    - sources
   plwordnet/LICENSE.txt/sample_lines.jsonl:
     path: plwordnet/LICENSE.txt/sample_lines.jsonl
     storage: git
@@ -746,23 +652,6 @@ tables:
     - tag
     - name_category
     - qualifier
-    - dataset
-    - sources
-  slangu_pl/entries.jsonl/sample_records.jsonl:
-    path: slangu_pl/entries.jsonl/sample_records.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - definition
-    - examples
-    - headword
-    - id
-    - meaning_labels
-    - published_at
-    - tags
-    - url
     - dataset
     - sources
   unisegments_metamorphosis/LICENSE.txt/sample_lines.jsonl:
