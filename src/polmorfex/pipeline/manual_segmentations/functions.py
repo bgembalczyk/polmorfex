@@ -36,7 +36,7 @@ from polmorfex.pipeline.manual_segmentations.constants import (
     TEXT_DIFFERS,
     TRAIN,
 )
-from polmorfex.pipeline.source_words import unescape
+from polmorfex.pipeline.word_extraction import unescape
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -143,7 +143,8 @@ def boundary_tables(source_words_dir: Path) -> dict[str, Path]:
         raise ValueError(msg)
     tables = yaml.safe_load(summary_path.read_text(encoding="utf-8"))["tables"]
     return {
-        source: source_words_dir / tables[source]["path"]
+        source: source_words_dir
+        / next(iter(tables[source].values()))["records"]["path"]
         for source in sorted(
             sources_with(Capability.BOUNDARIES) & tables.keys()
         )

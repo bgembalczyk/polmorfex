@@ -1,14 +1,17 @@
-"""Tests for the native word-level source tables in Stage 00b."""
+"""Tests for the tabular copy of Stage 00a in Stage 00b."""
 
 import json
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
-import pytest
 import yaml
 
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
     export_source_words,
+)
+from polmorfex.pipeline.word_extraction import (
+    RawSource,
+    extract_words,
     read_raw_records,
 )
 from tests.test_base_lemmas_and_relations import write_manifest
@@ -16,36 +19,24 @@ from tests.test_base_lemmas_and_relations import write_manifest
 if TYPE_CHECKING:
     from pathlib import Path
 
+SENTENCE = "Kot, @Konto Foo-bar."
 
-@pytest.mark.parametrize("extension", ["tsv", "jsonl"])
-def test_source_words_preserve_raw_token_and_metadata(
-    tmp_path: Path, extension: str
-) -> None:
-    """Preserve unnormalized token spans from Stage 00a records."""
-    sources = tmp_path / "sources"
-    write_manifest(sources / "texts" / "8tags", ["train.jsonl"], "git")
-    raw = tmp_path / "raw"
-    path = raw / "8tags" / "train.jsonl" / f"records.{extension}"
+
+def write_raw(root: Path, rows: list[dict[str, Any]]) -> None:
+    """Write a Stage 00a export of the 8tags source."""
+    path = root / "8tags" / "records.jsonl"
     path.parent.mkdir(parents=True)
-    sentence = "Kot, @Konto Foo-bar."
-    if extension == "tsv":
-        content = (
-            f"label\tsentence\tdataset\n4\t{json.dumps(sentence)}\t8tags\n"
-        )
-    else:
-        content = (
-            json.dumps({"label": 4, "sentence": sentence, "dataset": "8tags"})
-            + "\n"
-        )
-    path.write_text(content, encoding="utf-8")
-    (raw / "SUMMARY.yaml").write_text(
+    path.write_text(
+        "".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8"
+    )
+    (root / "SUMMARY.yaml").write_text(
         yaml.safe_dump(
             {
                 "tables": {
                     "8tags": {
                         "train.jsonl": {
                             "records": {
-                                "path": path.relative_to(raw).as_posix(),
+                                "path": path.relative_to(root).as_posix(),
                                 "columns": ["label", "sentence", "dataset"],
                                 "json_columns": ["label", "sentence"],
                             }
@@ -56,14 +47,73 @@ def test_source_words_preserve_raw_token_and_metadata(
         ),
         encoding="utf-8",
     )
-    opts = SourceWordsOptions(
-        raw_dir=raw,
-        sources_dir=sources,
-        output_dir=tmp_path / "words",
-        sources=("8tags",),
+
+
+def export(tmp_path: Path, rows: list[dict[str, Any]]) -> Path:
+    """Run Stage 00b over ``rows`` and return its output directory."""
+    sources = tmp_path / "sources"
+    write_manifest(sources / "texts" / "8tags", ["train.jsonl"], "git")
+    raw = tmp_path / "raw"
+    write_raw(raw, rows)
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=raw,
+            sources_dir=sources,
+            output_dir=tmp_path / "words",
+            sources=("8tags",),
+        )
     )
-    result = export_source_words(opts)
-    table = result.summary_path.parent / "8tags" / "words.tsv"
+    return result.summary_path.parent
+
+
+def test_every_record_and_cell_is_kept(tmp_path: Path) -> None:
+    """One row per record, with the cells exactly as 00a has them."""
+    rows: list[dict[str, Any]] = [
+        {"label": 4, "sentence": SENTENCE, "dataset": "8tags"},
+        {"label": None, "sentence": "a\tb\n", "dataset": "8tags"},
+        {"dataset": "8tags"},
+    ]
+    directory = export(tmp_path, rows)
+    table = directory / "8tags" / "records.tsv"
+    header, *lines = table.read_text(encoding="utf-8").splitlines()
+    assert header.split("\t") == ["source_row", "label", "sentence", "dataset"]
+    assert len(lines) == len(rows)
+    summary = yaml.safe_load((directory / "SUMMARY.yaml").read_text("utf-8"))
+    entry = summary["tables"]["8tags"]["train.jsonl"]["records"]
+    assert entry["rows"] == len(rows)
+    assert entry["columns"] == ["label", "sentence", "dataset"]
+    assert entry["json_columns"] == ["label", "sentence"]
+    assert entry["tsv_columns"] == header.split("\t")
+    # The same records come back from the table as from Stage 00a.
+    raw_entry = {
+        "columns": ["label", "sentence", "dataset"],
+        "json_columns": ["label", "sentence"],
+    }
+    original = list(
+        read_raw_records(
+            tmp_path / "raw" / "8tags" / "records.jsonl",
+            "train.jsonl",
+            "records",
+            raw_entry,
+        )
+    )
+    copied = list(read_raw_records(table, "train.jsonl", "records", entry))
+    assert copied == original
+    assert [row.cells["label"] for row in copied] == ["4", "null", ""]
+    assert (directory / "8tags" / "sample_records.tsv").is_file()
+
+
+def test_words_are_found_from_the_copied_table(tmp_path: Path) -> None:
+    """Stage 00c extracts the tokens of the text with their spans."""
+    directory = export(
+        tmp_path, [{"label": 4, "sentence": SENTENCE, "dataset": "8tags"}]
+    )
+    summary = yaml.safe_load((directory / "SUMMARY.yaml").read_text("utf-8"))
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    table = extract_words(
+        RawSource(directory, "8tags", summary["tables"]["8tags"]), scratch
+    )
     header, *lines = table.read_text(encoding="utf-8").splitlines()
     rows = [
         dict(zip(header.split("\t"), line.split("\t"), strict=True))
@@ -80,12 +130,9 @@ def test_source_words_preserve_raw_token_and_metadata(
         row["label"] == "4" and row["source_row"] == "1" for row in rows
     )
     assert all(
-        sentence[int(row["start"]) : int(row["end"])] == row["word"]
+        SENTENCE[int(row["start"]) : int(row["end"])] == row["word"]
         for row in rows
     )
-    assert result.records == len(rows)
-    assert export_source_words(opts).records == len(rows)
-    assert table.with_name("sample_words.tsv").is_file()
 
 
 def test_jsonl_records_preserve_null_and_missing_cells(tmp_path: Path) -> None:

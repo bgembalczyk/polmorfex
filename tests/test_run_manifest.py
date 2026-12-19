@@ -31,7 +31,7 @@ if TYPE_CHECKING:
 
     from _typeshed import DataclassInstance
 
-    from polmorfex.pipeline.source_words import RawSource
+    from polmorfex.pipeline.word_extraction import RawSource
 
 
 def options(tmp_path: Path) -> PipelineOptions:
@@ -194,7 +194,7 @@ def test_interruption_preserves_old_stage_and_retry_cleans_work(
 
     def interrupted(
         root: Path, public: frozenset[str], raw: RawSource
-    ) -> tuple[str, dict[str, object], int]:
+    ) -> tuple[str, dict[str, dict[str, Any]], int]:
         result = original(root, public, raw)
         if raw.source == "morphynet":
             msg = "interrupted after writing a source"
@@ -231,7 +231,7 @@ def test_partial_standalone_export_preserves_other_sources(
     opts = options(tmp_path)
     run_pipeline(opts)
     path = opts.stages_dir / SOURCE_WORDS_DIRNAME
-    unchanged = (path / "sgjp" / "words.tsv").read_bytes()
+    unchanged = (path / "sgjp" / "records.tsv").read_bytes()
     export_source_words(
         SourceWordsOptions(
             raw_dir=opts.stages_dir / RAW_SOURCES_DIRNAME,
@@ -240,7 +240,7 @@ def test_partial_standalone_export_preserves_other_sources(
             sources=("morphynet",),
         )
     )
-    assert (path / "sgjp" / "words.tsv").read_bytes() == unchanged
+    assert (path / "sgjp" / "records.tsv").read_bytes() == unchanged
     assert not (path / RUN_MANIFEST_FILENAME).exists()
     with pytest.raises(ValueError, match="00b has no valid run manifest"):
         run_pipeline(replace(opts, from_stage="00c"))

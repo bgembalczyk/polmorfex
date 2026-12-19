@@ -142,7 +142,7 @@ def cmd_raw_sources(args: argparse.Namespace) -> None:
 
 
 def cmd_source_words(args: argparse.Namespace) -> None:
-    """Run Stage 00b: export the native source words."""
+    """Run Stage 00b: copy the Stage 00a tables as TSV."""
     result = export_source_words(
         SourceWordsOptions(
             raw_dir=args.raw_dir,
@@ -521,7 +521,7 @@ def add_lexicon_commands(add_parser: AddParser) -> None:
     source_words_cmd = add_parser(
         "source-words",
         aliases=["stage00b"],
-        help="Export source-native word-level tables from Stage 00a.",
+        help="Copy the Stage 00a tables as tab-separated tables.",
         parents=[sources_dir_parser()],
         epilog=PATHS_NOTE,
     )

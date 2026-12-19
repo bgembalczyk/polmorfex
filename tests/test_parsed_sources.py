@@ -3,6 +3,7 @@
 from typing import TYPE_CHECKING
 
 import pyarrow.parquet as pq
+import yaml
 
 from polmorfex.pipeline import parsed_parquet
 from polmorfex.pipeline.normalized_words import ADAPTERS
@@ -19,7 +20,7 @@ from polmorfex.pipeline.parsed_sources import (
     parse_sources,
     parsed_word_inputs,
 )
-from polmorfex.pipeline.source_words import SOURCE_READERS
+from polmorfex.pipeline.word_extraction import SOURCE_READERS
 from polmorfex.readers import READERS_BY_ID, Entry
 from tests.test_base_lemmas_and_relations import write_manifest
 
@@ -90,16 +91,36 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
     native = tmp_path / "words"
     source = native / "morphynet"
     source.mkdir(parents=True)
-    (source / "words.tsv").write_text(
-        "word\tsource_file\tsource_table\tsource_row\tsource_field\t"
-        "source_word\ttarget_word\tsource_pos\ttarget_pos\tmorpheme\t"
-        "affix_type\tdataset\n"
-        "kot\twords.tsv\trecords\t1\tsource_word\tkot\tkotek\tN\tN\tek\tsuffix\tmorphynet\n"
-        "kotek\twords.tsv\trecords\t1\ttarget_word\tkot\tkotek\tN\tN\tek\tsuffix\tmorphynet\n",
+    columns = [
+        "source_word",
+        "target_word",
+        "source_pos",
+        "target_pos",
+        "morpheme",
+        "affix_type",
+        "dataset",
+    ]
+    (source / "records.tsv").write_text(
+        "source_row\t" + "\t".join(columns) + "\n"
+        "1\tkot\tkotek\tN\tN\tek\tsuffix\tmorphynet\n",
         encoding="utf-8",
     )
     (native / "SUMMARY.yaml").write_text(
-        "tables:\n  morphynet:\n    path: morphynet/words.tsv\n",
+        yaml.safe_dump(
+            {
+                "tables": {
+                    "morphynet": {
+                        "words.tsv": {
+                            "records": {
+                                "path": "morphynet/records.tsv",
+                                "columns": columns,
+                                "json_columns": [],
+                            }
+                        }
+                    }
+                }
+            }
+        ),
         encoding="utf-8",
     )
     sources = tmp_path / "sources"

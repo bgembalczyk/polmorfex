@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 
 import pyarrow as pa
 import pyarrow.parquet as pq
+import yaml
 
 from polmorfex.pipeline.normalized_words import normalize_words
 from polmorfex.pipeline.raw_sources import (
@@ -18,6 +19,7 @@ from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
     export_source_words,
 )
+from polmorfex.pipeline.word_extraction import RawSource, extract_words
 from polmorfex.readers import Entry, PolishWfnReader, get_reader
 from tests.test_base_lemmas_and_relations import write_manifest
 
@@ -53,11 +55,16 @@ def assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:
     export_source_words(
         SourceWordsOptions(sources_dir=sources, raw_dir=raw, output_dir=native)
     )
-    actual = list(
-        normalize_words(
-            reader.source_id, native / reader.source_id / "words.tsv"
-        )
+    summary = yaml.safe_load((native / "SUMMARY.yaml").read_text("utf-8"))
+    extracted = tmp_path / "extracted"
+    extracted.mkdir()
+    words = extract_words(
+        RawSource(
+            native, reader.source_id, summary["tables"][reader.source_id]
+        ),
+        extracted,
     )
+    actual = list(normalize_words(reader.source_id, words))
     assert [entry for entry, _ in actual] == expected
     assert all(int(row["source_row"]) > 0 for _, row in actual)
     return expected

@@ -6,6 +6,8 @@ import time
 from contextlib import ExitStack
 from dataclasses import dataclass
 from functools import partial
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import TYPE_CHECKING
 
 import yaml
@@ -42,6 +44,7 @@ from polmorfex.pipeline.parsed_parquet import (
     parquet_readers,
     write_parquet,
 )
+from polmorfex.pipeline.word_extraction import RawSource, extract_words
 from polmorfex.readers import (
     Entry,
     EntryReader,
@@ -52,7 +55,6 @@ from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
     from collections.abc import Collection, Iterator, Sequence
-    from pathlib import Path
 
     from polmorfex.pipeline.normalized_words import Normalized
 
@@ -60,7 +62,6 @@ COLUMNS = (*Entry._fields, *KEY_COLUMNS, "sources")
 ESCAPE = re.compile(r'[\x00-\x1f"\\]')
 SAMPLE_MODULUS = 300
 TSV_FILENAME = "entries.tsv"
-REQUIRES_REFRESH = frozenset({"ccpl", "plwordnet", "psychatog_mtg_slang"})
 
 
 @dataclass(frozen=True, slots=True)
@@ -178,15 +179,17 @@ def sample_rows(
 def export(
     output: Path,
     public: frozenset[str],
-    item: tuple[str, Path],
+    item: tuple[str, RawSource],
     *,
     threaded: bool = False,
 ) -> tuple[str, dict[str, object]]:
     """Write the parsed table of one source and return its summary."""
-    source, native_path = item
+    source, native = item
     path = output / source / PARQUET_FILENAME
     columns = (*COLUMNS, *PROVENANCE)
+    path.parent.mkdir(parents=True, exist_ok=True)
     with ExitStack() as stack:
+        scratch = stack.enter_context(TemporaryDirectory(dir=path.parent))
         sampler = LineSampler(
             stack,
             sample_path_of(path).with_suffix(".tsv"),
@@ -194,7 +197,7 @@ def export(
             lambda line: thinning_hash(line.split("\t", 1)[0]),
         )
         sampler.write_header()
-        items = normalize_words(source, native_path)
+        items = normalize_words(source, extract_words(native, Path(scratch)))
         rows = write_parquet(
             path,
             source,
@@ -232,12 +235,8 @@ def parse_sources(
     if missing := selected - available.keys():
         msg = f"Missing Stage 00b sources: {', '.join(sorted(missing))}"
         raise ValueError(msg)
-    for source in sorted(selected & REQUIRES_REFRESH):
-        if not available[source].get("normalization_version"):
-            msg = f"Rebuild Stage 00b for {source}: native schema is outdated"
-            raise ValueError(msg)
     inputs = [
-        (source, opts.source_words_dir / available[source]["path"])
+        (source, RawSource(opts.source_words_dir, source, available[source]))
         for source in sorted(selected)
     ]
     public = public_source_ids(opts.sources_dir)

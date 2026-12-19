@@ -28,7 +28,7 @@ from polmorfex.pipeline.normalized_words import ADAPTERS
 from polmorfex.pipeline.polish_wfn import AFFIX_LISTS, read_affixes
 from polmorfex.pipeline.run_manifest import AFFIX_SOURCES
 from polmorfex.pipeline.runner import PipelineOptions, run_pipeline
-from polmorfex.pipeline.source_words import SOURCE_READERS
+from polmorfex.pipeline.word_extraction import SOURCE_READERS
 from polmorfex.readers import READERS_BY_ID
 from polmorfex.sources import SourceError, discover_manifests
 from tests.test_base_lemmas_and_relations import create_fixture_sources
