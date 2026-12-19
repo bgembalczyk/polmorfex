@@ -2,8 +2,13 @@
 
 Opis tabel w `data/stages/00b_source_words/` według stanu z 2026-12-19
 (15 źródeł, 16 tabel). Etap 00b nie interpretuje danych: każda tabela jest
-kopią tabeli z etapu 00a (poza CCPL i `kaikki_enwiktionary`, zob. niżej), jeden wiersz na rekord, w tej samej
-kolejności. Wartości kolumn pochodzą z oryginalnych źródeł, a liczby i
+kopią tabeli z etapu 00a, jeden wiersz na rekord, w tej samej kolejności.
+Tabele 12 źródeł mają jednak inne kolumny niż w 00a: bez części kolumn
+(`kaikki_enwiktionary`, `kaikki_plwiktionary`, `korba`, `nkjp1m`,
+`obserwatorium_uw`, `polish_wfn`, `wiktionary_prefixes`,
+`wiktionary_suffixes`), z kluczami JSON jako kolumnami (`kaikki_*`,
+`korba`, `obserwatorium_uw`, `unisegments_metamorphosis`) albo z rozbitym
+rekordem (`ccpl`). Zob. opisy źródeł niżej. Wartości kolumn pochodzą z oryginalnych źródeł, a liczby i
 odsetki z pomiaru na danych (dla dużych tabel z próbki co n-tego wiersza,
 oznaczone „ok.”).
 
@@ -11,8 +16,8 @@ oznaczone „ok.”).
 
 - **Numer rekordu.** Tabela nie ma kolumny z numerem rekordu: wiersz
   *n* tabeli (bez nagłówka) to rekord *n* tabeli 00a, w tej samej
-  kolejności. Tabele CCPL i `kaikki_enwiktionary` mają tę samą liczbę wierszy w tej
-  samej kolejności, ale inne kolumny (zob. niżej).
+  kolejności. Tabele ze zmienionymi kolumnami mają tę samą liczbę wierszy w tej
+  samej kolejności.
 - **Jedna tabela z kilku plików.** Źródło, którego pliki mają te same
   kolumny (CCPL: dwa archiwa), ma jedną tabelę z wierszami plik po pliku.
 - **`dataset`** jest ostatnią kolumną każdej tabeli i zawsze zawiera
@@ -79,20 +84,23 @@ Pary derywacyjne z MorphyNet.
 
 ### polish_wfn (`polish_wfn/records.tsv`, 262 887 wierszy)
 
-Polska sieć słowotwórcza 0.5: drzewo „słowo pochodzi od słowa”.
+Polska sieć słowotwórcza 0.5: drzewo „słowo pochodzi od słowa”. Z pliku
+źródłowego nie zachowano dwóch kolumn bez nazwy, `field_3` (kopii
+`word`) i `field_4` (zawsze pustej).
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `node_id` | tekst | Numer węzła (liczba), unikalny w pliku. |
 | `word` | tekst | Słowo tego węzła. Cztery słowa zaczynają się od `+` (elementy złożeń). |
-| `field_3` | tekst | Kopia kolumny `word`: w całym pliku identyczna. Źródło nie podaje nazwy tej kolumny. |
-| `field_4` | tekst | Zawsze pusta. |
 | `parent_id` | tekst | `node_id` słowa, od którego pochodzi to słowo. Puste (ok. 28%), gdy słowo jest korzeniem. |
 | `dataset` | tekst | `polish_wfn`. |
 
 ### unisegments_metamorphosis (`unisegments_metamorphosis/records.tsv`, 200 wierszy)
 
-Ręczna segmentacja morfologiczna 200 form (UniSegments 1.5).
+Ręczna segmentacja morfologiczna 200 form (UniSegments 1.5). Obiekt
+`annotation_json` z 00a jest rozbity na kolumny `annotation_json.klucz`;
+każda komórka to wartość JSON danego klucza. Tabela odmawia obiektu z
+innym kluczem lub bez obiektu.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
@@ -100,13 +108,17 @@ Ręczna segmentacja morfologiczna 200 form (UniSegments 1.5).
 | `lemma` | tekst | Lemat; kilka lematów jednej formy rozdziela `\|`. |
 | `upos` | tekst | Część mowy w Universal Dependencies (`NOUN`, `VERB`, `ADJ`, `DET` itd.); przy kilku lematach po jednej na lemat, rozdzielone `\|`. |
 | `segmentation` | tekst | Segmentacja zapisana tekstem, np. `angel + a`. |
-| `annotation_json` | JSON zapisany jako tekst z ucieczką | Obiekt z m.in. kluczami `PPM`, `UD_feats`, `annot_name` i `segmentation` (lista obiektów z `span`, czyli indeksami znaków formy). Komórka to tekst z ucieczką cudzysłowów (`\"`), więc czytnik najpierw cofa ucieczkę, a potem parsuje JSON. |
+| `annotation_json.PPM` | JSON, tekst | Liczba zapisana tekstem, np. `"7.1"`. |
+| `annotation_json.UD_feats` | JSON, tekst | Cechy Universal Dependencies, np. `"Case=Nom\|Gender=Fem\|Number=Sing"`. |
+| `annotation_json.annot_name` | JSON, tekst | Nazwa anotacji, np. `"Metamorphosis-lang:pol-batch:pilot1-item:0177-by:???"`. |
+| `annotation_json.segmentation` | JSON, lista obiektów | Morfy formy: obiekt z kluczem `span`, czyli listą indeksów znaków. |
 | `dataset` | tekst | `unisegments_metamorphosis`. |
 
 ### wiktionary_prefixes (`wiktionary_prefixes/records.tsv`, 317 wierszy)
 
 Przedrostki wyciągnięte z angielskiego i polskiego Wikisłownika. Znak `-`
-oznacza pustą wartość.
+oznacza pustą wartość. Numery wersji stron (`revid_en`, `revid_pl`) nie
+są zachowane.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
@@ -118,14 +130,12 @@ oznacza pustą wartość.
 | `etymology_pl` | tekst | Etymologia z polskiego Wikisłownika (`-` w ok. 70%). |
 | `examples` | tekst | Słowa z przykładów użycia, rozdzielone przecinkami. |
 | `sources` | tekst | Skąd pochodzi wpis: `en`, `pl` lub `en,pl`. |
-| `revid_en` | tekst | Numer wersji strony w angielskim Wikisłowniku. |
-| `revid_pl` | tekst | Numer wersji strony w polskim Wikisłowniku. |
 | `dataset` | tekst | `wiktionary_prefixes`. |
 
 ### wiktionary_suffixes (`wiktionary_suffixes/records.tsv`, 3 461 wierszy)
 
-Przyrostki z tych samych źródeł, z kolumnami jak w przedrostkach, ale
-zamiast `prefix` jest:
+Przyrostki z tych samych źródeł, z kolumnami jak w przedrostkach (też bez
+`revid_en` i `revid_pl`), ale zamiast `prefix` jest:
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
@@ -133,8 +143,8 @@ zamiast `prefix` jest:
 | `kind` | tekst | `suffix`, `suffix_form` (odmieniona forma przyrostka) lub `suffix,suffix_form`. Większość to `suffix_form` (ok. 87%). |
 
 Pozostałe kolumny (`variants`, `meaning_en`, `meaning_pl`,
-`source_languages`, `etymology_pl`, `examples`, `sources`, `revid_en`,
-`revid_pl`, `dataset`) znaczą to samo co w przedrostkach. Prawie wszystkie
+`source_languages`, `etymology_pl`, `examples`, `sources`, `dataset`)
+znaczą to samo co w przedrostkach. Prawie wszystkie
 pola z polskiego Wikisłownika są puste (`-`), bo tylko niewielka część
 wpisów pochodzi z tego źródła.
 
@@ -156,16 +166,13 @@ Nieoficjalne nazwy ras psów z artykułu o socjolekcie miłośników psów.
 
 Jeden wiersz to jedno zdanie. Wszystkie kolumny z wyjątkiem `dataset` to
 JSON. Kolumny z listami są równoległe: element o numerze *i* opisuje
-*i*-ty token zdania.
+*i*-ty token zdania. Identyfikatory z oryginalnego korpusu (`nkjp_ids`,
+`nkjp_par`, `nkjp_sent`, `nkjp_text`) nie są zachowane.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `cposes` | JSON, lista tekstów | Gruba część mowy tokenu: `N`, `V`, `A`, `Adv`, `Conj`, `Prep`, `Punct` itd. |
 | `lemmas` | JSON, lista tekstów | Lemat każdego tokenu. |
-| `nkjp_ids` | JSON, lista tekstów | Identyfikatory tokenów w oryginalnym korpusie, np. `morph_1.1-seg`. |
-| `nkjp_par` | JSON, tekst | Identyfikator akapitu, np. `morph_1-p`. |
-| `nkjp_sent` | JSON, tekst | Identyfikator zdania, np. `morph_1.49-s`. |
-| `nkjp_text` | JSON, tekst | Identyfikator tekstu źródłowego, np. `NKJP_1M_1303900001`. |
 | `nps` | JSON, lista wartości logicznych | `true`, gdy przed tokenem nie ma spacji (aglutynanty `-em`, `-eś`, partykuła `by`). |
 | `poses` | JSON, lista tekstów | Klasa fleksyjna tokenu: `subst`, `praet`, `adj`, `interp` itd. |
 | `split` | JSON, tekst | Podział zbioru: `train` (68 943), `validation` (7 755), `test` (8 964). Kolumnę dodał etap 00a. |
@@ -203,16 +210,26 @@ pod zdaniem pojawił się tag bez kolumny.
 ### korba (`korba/records.tsv`, 1 859 411 wierszy)
 
 Ręcznie anotowany podkorpus KORBA (teksty z XVII i XVIII wieku, TEI). Jeden
-wiersz to jeden element z jednej z trzech warstw dokumentu.
+wiersz to jeden element z jednej z trzech warstw dokumentu. Kolumna
+`member` (plik w archiwum) nie jest zachowana. Dokumenty (2 091) idą
+jeden po drugim, a każdy ma warstwy w kolejności `ann_morphosyntax.xml`,
+`ann_segmentation.xml`, `text.xml`; nowy dokument zaczyna się od wiersza
+warstwy morfosyntaktycznej po innej warstwie. Zapis sprawdza to względem
+`member` i odmawia, gdyby dokumentów z warstwą segmentacji nie dało się
+tak rozdzielić. Obiekt `record` jest rozbity na kolumny `record.klucz`
+(pusta komórka, gdy element nie ma klucza).
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `member` | tekst | Plik w archiwum, np. `TEI/TEI_korba1/AktaPozn_I_1/ann_morphosyntax.xml`. |
 | `layer` | tekst | Warstwa: `ann_morphosyntax.xml` (924 420), `ann_segmentation.xml` (924 523) lub `text.xml` (10 468). |
 | `node_path` | tekst | Położenie elementu w drzewie dokumentu. |
 | `tag` | tekst | `seg` (warstwy anotacji) lub `ab` (blok tekstu). |
 | `id` | tekst | `xml:id` elementu, np. `morph_8.269-seg`, `segm_5.98-seg`. |
-| `record` | JSON, obiekt | Element TEI (nazwy z przestrzenią nazw `{http://www.tei-c.org/ns/1.0}`) z kluczami `tag`, `attributes`, `text`, `tail`, `children`. W warstwie morfosyntaktycznej segment ma `orth`, `translit`, listę interpretacji z `base`, `ctag`, `msd` oraz wybór (`disamb`, `choice`). W warstwie segmentacji segment ma `corresp` ze wskazaniem zakresu znaków w bloku tekstu i element `w` z tekstem tokenu. |
+| `record.tag` | JSON, tekst | Nazwa elementu TEI z przestrzenią nazw, np. `{http://www.tei-c.org/ns/1.0}seg`. |
+| `record.attributes` | JSON, obiekt | Atrybuty elementu, np. `xml:id` i `corresp`. W warstwie segmentacji `corresp` wskazuje zakres znaków w bloku tekstu, a w morfosyntaktycznej segment segmentacji. |
+| `record.text` | JSON, tekst | Tekst elementu (głównie białe znaki, w bloku `ab` treść). Brak klucza daje pustą komórkę. |
+| `record.tail` | JSON, tekst | Tekst po elemencie. |
+| `record.children` | JSON, lista obiektów | Elementy zagnieżdżone. W warstwie morfosyntaktycznej `fs` z `orth`, `translit`, interpretacjami (`base`, `ctag`, `msd`) i wyborem (`disamb`, `choice`); w warstwie segmentacji element `w` z tekstem tokenu. |
 | `dataset` | tekst | `korba`. |
 
 ## Słowniki i sieci semantyczne
@@ -220,18 +237,22 @@ wiersz to jeden element z jednej z trzech warstw dokumentu.
 ### obserwatorium_uw (`obserwatorium_uw/records.tsv`, 2 903 wiersze)
 
 Słownik neologizmów polskich Obserwatorium Językowego UW. Jedno hasło na
-wiersz; wszystkie kolumny z wyjątkiem `dataset` to JSON.
+wiersz. Numer hasła (`id`), adres hasła (`url`) i adres pomocniczy
+(`lookup_url`) nie są zachowane. Listy obiektów `fields`, `senses` i
+`tags` mają kolumny `kolumna.klucz`, w których komórka to lista JSON
+wartości danego klucza, po jednej na element (`null`, gdy element nie
+ma klucza).
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `fields` | JSON, lista obiektów | Pola redakcyjne hasła: `label`, `text` i `html`. Występują m.in. `Hasło zgłoszone`, `Hasło opublikowane`, `Zgłoszenie hasła`, `Opracowanie hasła` (z autorami haseł), `Odsyłacze`, `Informacje dodatkowe`, `Wymowa`, `Warianty`. |
+| `fields.label` | JSON, lista tekstów | Nazwy pól redakcyjnych hasła, m.in. `Hasło zgłoszone`, `Hasło opublikowane`, `Zgłoszenie hasła`, `Opracowanie hasła`, `Odsyłacze`, `Informacje dodatkowe`, `Wymowa`, `Warianty`. |
+| `fields.text` | JSON, lista tekstów | Treść pól jako zwykły tekst. |
+| `fields.html` | JSON, lista tekstów | Treść pól jako HTML. |
 | `headword` | JSON, tekst | Hasło, np. `smartfonistka`. 14 haseł występuje dwukrotnie. |
 | `headword_source` | JSON, tekst | `definition`, gdy puste hasło odzyskano z wyróżnionego słowa w definicji (3 wiersze). W pozostałych puste. |
-| `id` | JSON, liczba | Numer hasła w serwisie. |
-| `lookup_url` | JSON, tekst | Adres użyty do pobrania hasła o wspólnym lub uszkodzonym adresie stałym (1 wiersz). W pozostałych puste. |
-| `senses` | JSON, lista obiektów | Znaczenia hasła (0–5, 552 hasła nie mają żadnego). Każde ma `tags` i `fields` z etykietami `Definicja`, `Przykłady użycia`, `Odsyłacze`, `Warianty`, `Informacja gramatyczna`, `Wymowa`. |
-| `tags` | JSON, lista obiektów | Etykiety hasła `{"label": …}`, np. `Jednostka ciągła`, `Derywat prosty`, `Pochodzenie angielskie`, `Zarejestrowane w 2021` (45 różnych). |
-| `url` | JSON, tekst | Adres strony hasła. |
+| `senses.tags` | JSON, lista list | Etykiety każdego znaczenia (lista obiektów `{"label": …}`). Wiersz bez znaczeń (552 hasła) ma `[]`. |
+| `senses.fields` | JSON, lista list | Pola każdego znaczenia (lista obiektów z `label`, `text`, `html`): `Definicja`, `Przykłady użycia`, `Odsyłacze`, `Warianty`, `Informacja gramatyczna`, `Wymowa`. |
+| `tags.label` | JSON, lista tekstów | Etykiety hasła, np. `Jednostka ciągła`, `Derywat prosty`, `Pochodzenie angielskie`, `Zarejestrowane w 2021` (45 różnych). |
 | `dataset` | tekst | `obserwatorium_uw`. |
 
 ### plwordnet, tabela lexical_entries (`plwordnet/lexical_entries.tsv`, 196 528 wierszy)
@@ -267,26 +288,34 @@ Odsetki pustych komórek są z próbki co n-tego wiersza.
 
 ### kaikki_plwiktionary (`kaikki_plwiktionary/records.tsv`, 126 815 wierszy)
 
+Tabela ma 74 kolumny. Kolumny `lang` (zawsze `język polski`),
+`lang_code` (zawsze `pl`), `proverbs` i `translations` nie są
+zachowane. Każda z 12 kolumn z listą obiektów jest rozbita na kolumny
+`kolumna.klucz`, a komórka to lista JSON wartości danego klucza, po
+jednej na obiekt, w tej samej kolejności (`null`, gdy obiekt nie ma
+klucza; pusta komórka, gdy hasło nie miało kolumny; `[]` przy pustej
+liście). Zasady są takie same jak w `kaikki_enwiktionary`.
+
+| Kolumny | Zawartość |
+| --- | --- |
+| `senses.glosses`, `senses.sense_index`, `senses.examples`, `senses.id`, `senses.topics`, `senses.notes`, `senses.raw_tags`, `senses.tags`, `senses.form_of`, `senses.categories`, `senses.attestations` | Znaczenia hasła (174 192 obiekty): definicje, numer znaczenia w polskim Wikisłowniku (np. `1.1`), przykłady, dziedziny, uwagi, cechy, odesłania do podstawy i kategorie. |
+| `forms.form`, `forms.tags`, `forms.sense_index`, `forms.raw_tags` | Formy odmienione hasła (2 233 092 obiekty) z cechami. Puste w ok. 30%. |
+| `sounds.ipa`, `sounds.tags`, `sounds.audio`, `sounds.ogg_url`, `sounds.mp3_url`, `sounds.wav_url`, `sounds.oga_url`, `sounds.homophone`, `sounds.sense_index` | Wymowa: zapis IPA i pliki dźwiękowe. Puste w ok. 20%. |
+| `categories.name`, `categories.kind`, `categories.parents`, `categories.source`, `categories.orig` | Kategorie strony. |
+| `synonyms.*`, `antonyms.*`, `hypernyms.*`, `hyponyms.*`, `holonyms.*`, `meronyms.*`, `related.*` | Relacje semantyczne i wyrazy pokrewne: `word`, `sense_index`, `tags`, `raw_tags`, `topics`, a w `synonyms` i `related` także `translation`. Puste od ok. 27% (`related`) do 99% (`meronyms`). |
+| `hyphenations.parts` | Podział na sylaby (lista list części). Puste w ok. 98%. |
+
+Kolumny, które nie były listami obiektów, zostały jak były:
+
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `word` | JSON, tekst | Hasło. |
-| `lang` | JSON, tekst | Zawsze `język polski`. |
-| `lang_code` | JSON, tekst | Zawsze `pl`. |
 | `pos` | JSON, tekst | Część mowy po angielsku: `noun`, `adj`, `verb`, `name` i inne (ok. 25 wartości). |
-| `pos_title` | JSON, tekst | Część mowy po polsku jak na stronie: `rzeczownik`, `przymiotnik`, `czasownik`, `nazwa własna` itd. (ok. 43 wartości). |
-| `senses` | JSON, lista obiektów | Znaczenia: `glosses` (definicje), `sense_index` (numer w polskim Wikisłowniku, np. `1.1`), `id`, a przy części także `examples`, `topics`, `tags`. |
-| `forms` | JSON, lista obiektów | Formy odmienione: `form`, `tags` lub `raw_tags`, czasem `sense_index`. Puste w ok. 30%. |
+| `pos_title` | JSON, tekst | Część mowy po polsku jak na stronie: `rzeczownik`, `przymiotnik`, `czasownik`, `nazwa własna` itd. (ok. 43 wartości; puste w 42 hasłach). |
 | `tags` | JSON, lista tekstów | Cechy hasła, np. `feminine`, `neuter`, `masculine`. Puste w ok. 16%. |
 | `raw_tags` | JSON, lista tekstów | Cechy w brzmieniu ze strony, np. `sposobu`, `dokonana`. Puste w ok. 98%. |
-| `sounds` | JSON, lista obiektów | Wymowa: `ipa` i pliki dźwiękowe (`audio`, `ogg_url`, `mp3_url`, `wav_url`). Puste w ok. 20%. |
-| `hyphenations` | JSON, lista obiektów | Podział na sylaby w `parts`. Puste w ok. 98%. |
 | `etymology_texts` | JSON, lista tekstów | Fragmenty etymologii. Puste w ok. 62%. |
 | `etymology_links` | JSON, lista par tekstów | Odnośniki z etymologii (tekst i cel). Puste w ok. 64%. |
-| `categories` | JSON, lista obiektów | Kategorie strony: `name`, `kind`, `parents`, `source`. |
-| `synonyms`, `antonyms`, `hypernyms`, `hyponyms`, `holonyms`, `meronyms` | JSON, lista obiektów | Relacje semantyczne: `word`, najczęściej `sense_index`, czasem `tags`. Puste od ok. 69% (synonimy) do 99% (meronimy). |
-| `related` | JSON, lista obiektów | Wyrazy pokrewne: `word` i `tags` lub `sense_index`. Puste w ok. 27%. |
-| `proverbs` | JSON, lista obiektów | Przysłowia i frazeologizmy: `word`. Puste w ok. 94%. |
-| `translations` | JSON, lista obiektów | Tłumaczenia: `lang_code`, `lang`, `word`, `sense_index`, czasem `tags`. Puste w ok. 44%. |
 | `dataset` | tekst | `kaikki_plwiktionary`. |
 
 ### kaikki_enwiktionary (`kaikki_enwiktionary/records.tsv`, 200 176 wierszy)

@@ -103,10 +103,13 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   zdaniem (`tok`, `ns`, `lex`, `chunk`, `parse_error`, `raw_xml`), a kolumny
   `member`, `layer`, `node_path` i `tag` nie są zachowywane
   ([`ccpl_table.py`](src/polmorfex/pipeline/ccpl_table.py)).
-  Tabela `kaikki_enwiktionary` nie ma kolumn `lang`, `lang_code`
-  i `wikipedia`, a każdy klucz listy obiektów ma kolumnę `kolumna.klucz`
-  z listą wartości
-  ([`kaikki_table.py`](src/polmorfex/pipeline/kaikki_table.py)).
+  Tabele `kaikki_enwiktionary`, `kaikki_plwiktionary`, `korba`,
+  `obserwatorium_uw` i `unisegments_metamorphosis` mają klucze JSON jako
+  kolumny `kolumna.klucz` (lista wartości dla listy obiektów), a
+  `kaikki_*`, `korba`, `nkjp1m`, `obserwatorium_uw`, `polish_wfn` i oba
+  słowniki afiksów Wikisłownika nie mają części kolumn 00a
+  ([`lifted_tables.py`](src/polmorfex/pipeline/lifted_tables.py)); opis
+  w [`docs/00b-kolumny.md`](docs/00b-kolumny.md).
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
   (`normalize-sources`, alias `stage00c`): osobny `entries.parquet` dla
   każdego źródła, przed scalaniem i filtrowaniem słów. Zachowuje formę,
