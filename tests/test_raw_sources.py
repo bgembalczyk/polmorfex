@@ -9,6 +9,8 @@ from polmorfex.pipeline.raw_sources import (
     RawSourcesOptions,
     export_raw_sources,
 )
+from polmorfex.pipeline.run_manifest import source_fingerprints
+from polmorfex.sources import discover_manifests
 from tests.test_base_lemmas_and_relations import write_manifest
 
 if TYPE_CHECKING:
@@ -124,3 +126,18 @@ def test_license_files_are_not_exported(tmp_path: Path) -> None:
     root = result.summary_path.parent / "sgjp"
     assert (root / "dict.tsv" / "records.jsonl").is_file()
     assert not (root / "LICENSE.txt").exists()
+
+
+def test_run_manifest_fingerprints_skip_license_files(
+    tmp_path: Path,
+) -> None:
+    """Inputs that Stage 00a does not read are not fingerprinted."""
+    sources = tmp_path / "sources"
+    sgjp = sources / "lexical" / "sgjp"
+    write_manifest(sgjp, ["dict.tsv", "LICENSE.txt"], "git")
+    (sgjp / "dict.tsv").write_text("kot\tkot\tsubst\n", encoding="utf-8")
+    (sgjp / "LICENSE.txt").write_text("Licence text\n", encoding="utf-8")
+    prints = source_fingerprints(
+        discover_manifests(sources), tmp_path / "downloads"
+    )
+    assert list(prints) == ["sgjp/dict.tsv"]

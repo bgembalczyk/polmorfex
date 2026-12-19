@@ -41,6 +41,15 @@ class SourceFile:
     sha1sums_url: str | None = None
 
 
+# Licence texts stay in the manifests' directories; they hold no data.
+LICENSE_STEMS = frozenset({"license", "licence", "copying"})
+
+
+def is_license_file(declared_path: str) -> bool:
+    """Tell whether a declared file is only a licence text."""
+    return Path(declared_path).stem.lower() in LICENSE_STEMS
+
+
 @dataclass(frozen=True, slots=True)
 class SourceManifest:
     """Parsed provenance manifest for one external data source."""

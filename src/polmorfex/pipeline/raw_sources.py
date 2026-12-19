@@ -39,6 +39,7 @@ from polmorfex.readers import MTG_ENTRY, json_values
 from polmorfex.readers.lexical import WFN_MEMBER
 from polmorfex.sources import (
     compute_sha256,
+    is_license_file,
     raw_source_path,
     resolve_file_path,
 )
@@ -71,13 +72,6 @@ HEADERLESS = {
     "polimorf": MORFEUSZ_COLUMNS,
 }
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
-# Licence texts stay in the manifests' directories; they hold no data.
-LICENSE_STEMS = frozenset({"license", "licence", "copying"})
-
-
-def is_license_file(declared_path: str) -> bool:
-    """Tell whether a declared file is only a licence text."""
-    return Path(declared_path).stem.lower() in LICENSE_STEMS
 
 
 @dataclass(frozen=True, slots=True)
