@@ -403,16 +403,35 @@ tables:
     path: unisegments_metamorphosis/sample_records.tsv
     storage: git
     rows: 200
-    bytes: 47917
-    sha256: 6ac3f2a273ee43e243b8c77494cf03dc9b344f09a3b5428339885c8a700d9297
+    bytes: 58754
+    sha256: 8be0c80536dff19ebbf07c4febf7cef4e9fc181ac5c30beb59a1a8554e5b7923
     columns:
     - form
     - lemma
     - upos
     - segmentation
-    - annotation_json.PPM
-    - annotation_json.UD_feats
-    - annotation_json.annot_name
+    - annotation_json.UD_feats.AdpType
+    - annotation_json.UD_feats.Animacy
+    - annotation_json.UD_feats.Aspect
+    - annotation_json.UD_feats.Case
+    - annotation_json.UD_feats.Clitic
+    - annotation_json.UD_feats.ConjType
+    - annotation_json.UD_feats.Degree
+    - annotation_json.UD_feats.Gender
+    - annotation_json.UD_feats.Mood
+    - annotation_json.UD_feats.Number
+    - annotation_json.UD_feats.Number[psor]
+    - annotation_json.UD_feats.NumForm
+    - annotation_json.UD_feats.NumType
+    - annotation_json.UD_feats.Person
+    - annotation_json.UD_feats.Poss
+    - annotation_json.UD_feats.PrepCase
+    - annotation_json.UD_feats.PronType
+    - annotation_json.UD_feats.Tense
+    - annotation_json.UD_feats.Variant
+    - annotation_json.UD_feats.VerbForm
+    - annotation_json.UD_feats.VerbType
+    - annotation_json.UD_feats.Voice
     - annotation_json.segmentation
     - dataset
     - sources
