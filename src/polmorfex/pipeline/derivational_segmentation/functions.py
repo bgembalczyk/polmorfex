@@ -50,18 +50,12 @@ from polmorfex.pipeline.derivational_segmentation.constants import (
     MORPH_LISTS,
     TABLE_FILENAMES,
 )
-from polmorfex.pipeline.derivational_segmentation.cut_sets import CutSets
-from polmorfex.pipeline.derivational_segmentation.options import (
+from polmorfex.pipeline.derivational_segmentation.dataclasses import (
+    CutSets,
     DerivationalSegmentationOptions,
-)
-from polmorfex.pipeline.derivational_segmentation.pair import Pair
-from polmorfex.pipeline.derivational_segmentation.result import (
     DerivationalSegmentationResult,
-)
-from polmorfex.pipeline.derivational_segmentation.sort_context import (
+    Pair,
     SortContext,
-)
-from polmorfex.pipeline.derivational_segmentation.sorted_outputs import (
     SortedOutputs,
 )
 
@@ -157,6 +151,92 @@ def classify_direct_word(
     sctx.record_morph("prefixes", pref_part, sources)
     sctx.record_morph("stems", stem_part, sources)
     sctx.record_morph("suffixes", suff_part, sources)
+
+
+def write_deferred_tables(
+    out: Path,
+    public_sources: int,
+    sample_modulus: int,
+    sorted_out: SortedOutputs,
+    cut_sets: CutSets,
+) -> tuple[
+    dict[str, object],
+    dict[str, object],
+    dict[str, object],
+    dict[str, object],
+]:
+    """Write deferred output tables and return their summaries."""
+    several_summary = write_tsv_summary(
+        out,
+        out / "deferred" / "several_cuts.tsv",
+        COLUMNS,
+        sorted_out.several,
+        TsvSampling(public_sources, sample_modulus),
+    )
+    ambiguous_summary = write_tsv_summary(
+        out,
+        out / "linguistic" / "ambiguous_cuts.tsv",
+        AMBIGUOUS_CUT_COLUMNS,
+        sorted_out.ambiguous,
+        TsvSampling(public_sources, sample_modulus),
+    )
+    wfn_bases = sorted(cut_sets.wfn_bases - cut_sets.all_words)
+    wfn_bases_summary = write_tsv_summary(
+        out,
+        out / "deferred" / "wfn_only_bases.tsv",
+        ["word", "sources"],
+        (
+            f"{word}\t{format_sources(SourceFlag.POLISH_WFN)}"
+            for word in wfn_bases
+        ),
+        TsvSampling(public_sources, sample_modulus),
+    )
+    uncut_summary = write_tsv_summary(
+        out,
+        out / NO_CUT_FILENAME,
+        ["word", "sources"],
+        sorted_out.uncut,
+        TsvSampling(public_sources, sample_modulus),
+    )
+    return (
+        several_summary,
+        ambiguous_summary,
+        wfn_bases_summary,
+        uncut_summary,
+    )
+
+
+def write_morph_tables(
+    out: Path,
+    public_sources: int,
+    sample_modulus: int,
+    morph_counts: dict[str, Counter[str]],
+    morph_sources: dict[str, dict[str, int]],
+) -> dict[str, dict[str, object]]:
+    """Write morph count tables and return their summaries."""
+    return {
+        name: write_count_table(
+            out,
+            out / f"{name}.tsv",
+            counts,
+            morph_sources[name],
+            TsvSampling(public_sources, sample_modulus),
+        )
+        for name, counts in morph_counts.items()
+    }
+
+
+def write_interfix_table(
+    out: Path, public_sources: int, sample_modulus: int
+) -> dict[str, object]:
+    """Write the interfixes table and return its summary."""
+    return write_tsv_summary(
+        out,
+        out / "interfixes.tsv",
+        ["interfix"],
+        INTERFIXES,
+        TsvSampling(public_sources, sample_modulus, constants=True),
+    )
 
 
 def sort_words(
@@ -330,54 +410,25 @@ def segment_derivations(
             cut_sets, tables, morph_counts, morph_sources, opts.sample_modulus
         )
 
-    several_summary = write_tsv_summary(
-        out,
-        out / "deferred" / "several_cuts.tsv",
-        COLUMNS,
-        sorted_out.several,
-        TsvSampling(public_sources, opts.sample_modulus),
-    )
-    ambiguous_summary = write_tsv_summary(
-        out,
-        out / "linguistic" / "ambiguous_cuts.tsv",
-        AMBIGUOUS_CUT_COLUMNS,
-        sorted_out.ambiguous,
-        TsvSampling(public_sources, opts.sample_modulus),
+    # Write deferred and uncut tables
+    (
+        several_summary,
+        ambiguous_summary,
+        wfn_bases_summary,
+        uncut_summary,
+    ) = write_deferred_tables(
+        out, public_sources, opts.sample_modulus, sorted_out, cut_sets
     )
     wfn_bases = sorted(cut_sets.wfn_bases - cut_sets.all_words)
-    wfn_bases_summary = write_tsv_summary(
-        out,
-        out / "deferred" / "wfn_only_bases.tsv",
-        ["word", "sources"],
-        (
-            f"{word}\t{format_sources(SourceFlag.POLISH_WFN)}"
-            for word in wfn_bases
-        ),
-        TsvSampling(public_sources, opts.sample_modulus),
+
+    # Write morph count tables
+    morph_summaries = write_morph_tables(
+        out, public_sources, opts.sample_modulus, morph_counts, morph_sources
     )
-    uncut_summary = write_tsv_summary(
-        out,
-        out / NO_CUT_FILENAME,
-        ["word", "sources"],
-        sorted_out.uncut,
-        TsvSampling(public_sources, opts.sample_modulus),
-    )
-    morph_summaries = {
-        name: write_count_table(
-            out,
-            out / f"{name}.tsv",
-            counts,
-            morph_sources[name],
-            TsvSampling(public_sources, opts.sample_modulus),
-        )
-        for name, counts in morph_counts.items()
-    }
-    interfixes_summary = write_tsv_summary(
-        out,
-        out / "interfixes.tsv",
-        ["interfix"],
-        INTERFIXES,
-        TsvSampling(public_sources, opts.sample_modulus, constants=True),
+
+    # Write interfix table
+    interfixes_summary = write_interfix_table(
+        out, public_sources, opts.sample_modulus
     )
 
     summary = {

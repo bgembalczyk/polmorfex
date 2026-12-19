@@ -42,21 +42,9 @@ For each ``base_lemma`` paradigm in ``inflections.tsv``:
   go to ``linguistic/alternations.tsv``.
 """
 
-from polmorfex.pipeline.inflectional_segmentation.build_counters import (
-    BuildCounters,
-)
 from polmorfex.pipeline.inflectional_segmentation.constants import (
     ADV_COLUMNS,
     ALT_COLUMNS,
-    DEFAULT_ADVERB_MODULUS,
-    DEFAULT_ALTERNATION_MODULUS,
-    DEFAULT_MIN_ADVERB_STEM_LENGTH,
-    DEFAULT_MIN_PREFIX_LEMMAS,
-    DEFAULT_MIN_STEM_LENGTH,
-    DEFAULT_NON_ALPHA_MODULUS,
-    DEFAULT_PROPAGATED_MODULUS,
-    DEFAULT_SEGMENTATION_MODULUS,
-    DEFAULT_UNINFLECTED_MODULUS,
     INFL_COLUMNS,
     MAX_CLITIC_LEN,
     MAX_PREFIX_LEN,
@@ -66,6 +54,13 @@ from polmorfex.pipeline.inflectional_segmentation.constants import (
     PROP_COLUMNS,
     UNINFLECTED_COLUMNS,
     URL_COLUMNS,
+)
+from polmorfex.pipeline.inflectional_segmentation.dataclasses import (
+    BuildCounters,
+    InflectionalSegmentationOptions,
+    InflectionalSegmentationResult,
+    OutputTables,
+    ProcessingContext,
 )
 from polmorfex.pipeline.inflectional_segmentation.functions import (
     base_stem,
@@ -95,19 +90,7 @@ from polmorfex.pipeline.inflectional_segmentation.functions import (
     split_separated_inflection,
     write_propagated,
 )
-from polmorfex.pipeline.inflectional_segmentation.options import (
-    InflectionalSegmentationOptions,
-)
-from polmorfex.pipeline.inflectional_segmentation.output_tables import (
-    OutputTables,
-)
-from polmorfex.pipeline.inflectional_segmentation.processing_context import (
-    ProcessingContext,
-)
-from polmorfex.pipeline.inflectional_segmentation.result import (
-    InflectionalSegmentationResult,
-)
-from polmorfex.pipeline.inflectional_segmentation.types import (
+from polmorfex.pipeline.types import (
     SlotKey,
     VerbBuckets,
 )
@@ -115,15 +98,6 @@ from polmorfex.pipeline.inflectional_segmentation.types import (
 __all__ = [
     "ADV_COLUMNS",
     "ALT_COLUMNS",
-    "DEFAULT_ADVERB_MODULUS",
-    "DEFAULT_ALTERNATION_MODULUS",
-    "DEFAULT_MIN_ADVERB_STEM_LENGTH",
-    "DEFAULT_MIN_PREFIX_LEMMAS",
-    "DEFAULT_MIN_STEM_LENGTH",
-    "DEFAULT_NON_ALPHA_MODULUS",
-    "DEFAULT_PROPAGATED_MODULUS",
-    "DEFAULT_SEGMENTATION_MODULUS",
-    "DEFAULT_UNINFLECTED_MODULUS",
     "INFL_COLUMNS",
     "MAX_CLITIC_LEN",
     "MAX_PREFIX_LEN",

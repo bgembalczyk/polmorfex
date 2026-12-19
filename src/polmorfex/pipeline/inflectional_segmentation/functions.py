@@ -3,7 +3,7 @@
 import time
 from collections import Counter, defaultdict
 from contextlib import ExitStack
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 
 from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io import (
@@ -57,13 +57,10 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
     from pathlib import Path
 
-    from polmorfex.pipeline.inflectional_segmentation.types import (
+    from polmorfex.pipeline.types import (
         SlotKey,
         VerbBuckets,
     )
-from polmorfex.pipeline.inflectional_segmentation.build_counters import (
-    BuildCounters,
-)
 from polmorfex.pipeline.inflectional_segmentation.constants import (
     ADV_COLUMNS,
     ALT_COLUMNS,
@@ -77,17 +74,12 @@ from polmorfex.pipeline.inflectional_segmentation.constants import (
     UNINFLECTED_COLUMNS,
     URL_COLUMNS,
 )
-from polmorfex.pipeline.inflectional_segmentation.options import (
+from polmorfex.pipeline.inflectional_segmentation.dataclasses import (
+    BuildCounters,
     InflectionalSegmentationOptions,
-)
-from polmorfex.pipeline.inflectional_segmentation.output_tables import (
-    OutputTables,
-)
-from polmorfex.pipeline.inflectional_segmentation.processing_context import (
-    ProcessingContext,
-)
-from polmorfex.pipeline.inflectional_segmentation.result import (
     InflectionalSegmentationResult,
+    OutputTables,
+    ProcessingContext,
 )
 
 
@@ -516,6 +508,46 @@ def record_clean_counters(
     counters.record_morph("endings", ending, sources)
 
 
+def record_segmentation(
+    pair: tuple[str, str],
+    all_parts: tuple[str, str, str, str, tuple[str, ...]],
+    sources: int,
+    ctx: ProcessingContext,
+    is_proper: Literal[True, False],
+) -> None:
+    """Record a segmented pair to the appropriate table and counters."""
+    word, lemma = pair
+    prefix, stem, separator, ending, clitics = all_parts
+    morphs = join_morphs((prefix, stem, separator, ending, *clitics))
+    target_table = (
+        ctx.tables.proper_segmentations
+        if is_proper
+        else ctx.tables.segmentations
+    )
+    modulus = (
+        ctx.opts.proper_sample_modulus
+        if is_proper
+        else ctx.opts.segmentation_sample_modulus
+    )
+    target_table.write(
+        (
+            word,
+            lemma,
+            prefix,
+            stem,
+            separator,
+            ending,
+            join_morphs(clitics),
+            morphs,
+        ),
+        sampled=in_pair_sample(word, lemma, modulus),
+        sources=sources,
+    )
+    record_clean_counters(pair, all_parts, ctx.counters, sources)
+    if not is_proper:
+        write_propagated(pair, all_parts, sources, ctx)
+
+
 def process_pair(
     pair: tuple[str, str],
     sources: int,
@@ -584,34 +616,7 @@ def process_pair(
         )
 
     all_parts = (prefix, stem, separator, ending, clitics)
-    morphs = join_morphs((prefix, stem, separator, ending, *clitics))
-    target_table = (
-        ctx.tables.proper_segmentations
-        if is_proper
-        else ctx.tables.segmentations
-    )
-    modulus = (
-        opts.proper_sample_modulus
-        if is_proper
-        else opts.segmentation_sample_modulus
-    )
-    target_table.write(
-        (
-            word,
-            lemma,
-            prefix,
-            stem,
-            separator,
-            ending,
-            join_morphs(clitics),
-            morphs,
-        ),
-        sampled=in_pair_sample(word, lemma, modulus),
-        sources=sources,
-    )
-    record_clean_counters(pair, all_parts, ctx.counters, sources)
-    if not is_proper:
-        write_propagated(pair, all_parts, sources, ctx)
+    record_segmentation(pair, all_parts, sources, ctx, is_proper)
 
 
 def process_uninflected_identities(
