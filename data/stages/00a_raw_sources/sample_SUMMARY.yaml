@@ -283,43 +283,14 @@ tables:
     - parent_id
     - dataset
     - sources
-  polish_youth_slang_classification/test.parquet/sample_records.jsonl:
-    path: polish_youth_slang_classification/test.parquet/sample_records.jsonl
+  polish_youth_slang_classification/sample_records.jsonl:
+    path: polish_youth_slang_classification/sample_records.jsonl
     storage: git
     rows: 0
     bytes: 0
     sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
-    - słowo slangowe
-    - znaczenie wyrazów slangowych
-    - źródło
-    - powiązana data
-    - tekst
-    - sentyment
-    - dataset
-    - sources
-  polish_youth_slang_classification/train.parquet/sample_records.jsonl:
-    path: polish_youth_slang_classification/train.parquet/sample_records.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - słowo slangowe
-    - znaczenie wyrazów slangowych
-    - źródło
-    - powiązana data
-    - tekst
-    - sentyment
-    - dataset
-    - sources
-  polish_youth_slang_classification/validation.parquet/sample_records.jsonl:
-    path: polish_youth_slang_classification/validation.parquet/sample_records.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
+    - split
     - słowo slangowe
     - znaczenie wyrazów slangowych
     - źródło
