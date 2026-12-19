@@ -205,7 +205,12 @@ def tabular(
     iterator = iter(lines)
     if columns is None:
         columns = tuple(split_tsv_line(next(iterator)))
-    table = tables.table("records", columns)
+    annotation = (
+        ("annotation_json",)
+        if tables.source == "unisegments_metamorphosis"
+        else ()
+    )
+    table = tables.jsonl("records", columns, annotation)
     in_copyright = False
     for number, line in enumerate(iterator, start=1):
         text = line.rstrip("\r\n")
@@ -214,8 +219,8 @@ def tabular(
         if tables.source in {"sgjp", "polimorf"} and (
             in_copyright or text.startswith("#") or not text.strip()
         ):
-            comments = tables.table("comments", ("line", "text"))
-            tables.text(comments, (str(number), text))
+            comments = tables.jsonl("comments", ("line", "text"))
+            tables.row(comments, (number, text))
             if text.startswith("#</COPYRIGHT>"):
                 in_copyright = False
             continue
@@ -230,7 +235,10 @@ def tabular(
                 f"Unexpected column count in {tables.directory}, line {number}"
             )
             raise ValueError(msg)
-        tables.text(table, cells)
+        if annotation:
+            tables.row(table, (*cells[:-1], json.loads(cells[-1])))
+        else:
+            tables.row(table, cells)
 
 
 def json_records(path: Path) -> Iterator[dict[str, Any]]:
@@ -313,9 +321,9 @@ def export_parquet(tables: Tables, path: Path) -> None:
 
 def text_lines(tables: Tables, lines: Iterable[str]) -> None:
     """Export ``lines`` as the numbered ``lines`` table."""
-    table = tables.table("lines", ("line", "text"))
+    table = tables.jsonl("lines", ("line", "text"))
     for number, line in enumerate(lines, start=1):
-        tables.text(table, (str(number), line.rstrip("\r\n")))
+        tables.row(table, (number, line.rstrip("\r\n")))
 
 
 def export_text(tables: Tables, path: Path) -> None:
@@ -325,7 +333,7 @@ def export_text(tables: Tables, path: Path) -> None:
     if tables.source == "mtg_sociolect_wojcik":
         text = path.read_text(encoding="utf-8")
         entries = list(MTG_ENTRY.finditer(text))
-        table = tables.table(
+        table = tables.jsonl(
             "dictionary_entries", ("headword", "header", "entry_text")
         )
         for number, entry in enumerate(entries):
@@ -335,7 +343,7 @@ def export_text(tables: Tables, path: Path) -> None:
                 else len(text)
             )
             header = entry.group().removesuffix("\u2018").rstrip()
-            tables.text(
+            tables.row(
                 table,
                 (
                     header.split(maxsplit=1)[0],
@@ -361,16 +369,16 @@ def export_pdf(tables: Tables, path: Path) -> None:
     text = pdf_command(
         "pdftotext", ["-layout", "-enc", "UTF-8", str(path), "-"]
     )
-    table = tables.table("page_lines", ("page", "line", "text"))
+    table = tables.jsonl("page_lines", ("page", "line", "text"))
     for page, page_text in enumerate(
         text.removesuffix("\f").split("\f"), start=1
     ):
         for number, line in enumerate(page_text.splitlines(), start=1):
-            tables.text(table, (str(page), str(number), line))
-    info = tables.table("metadata", ("field", "value"))
+            tables.row(table, (page, number, line))
+    info = tables.jsonl("metadata", ("field", "value"))
     for line in pdf_command("pdfinfo", ["-isodates", str(path)]).splitlines():
         key, _, value = line.partition(":")
-        tables.text(info, (key, value.strip()))
+        tables.row(info, (key, value.strip()))
 
 
 def xml_name(element: ET.Element) -> str:
@@ -547,7 +555,7 @@ def export_zip(tables: Tables, path: Path) -> None:
         if tables.source in {"ccpl", "korba"}:
             export_xml_archive(tables, archive)
         elif tables.source == "polish_wfn":
-            docs = tables.table("archive_text", ("member", "line", "text"))
+            docs = tables.jsonl("archive_text", ("member", "line", "text"))
             for member in archive.infolist():
                 if member.is_dir():
                     continue
@@ -567,11 +575,11 @@ def export_zip(tables: Tables, path: Path) -> None:
                         )
                     else:
                         for number, line in enumerate(handle, start=1):
-                            tables.text(
+                            tables.row(
                                 docs,
                                 (
                                     member.filename,
-                                    str(number),
+                                    number,
                                     line.rstrip("\r\n"),
                                 ),
                             )
@@ -587,12 +595,12 @@ def export_zip(tables: Tables, path: Path) -> None:
                     io.TextIOWrapper(raw, encoding="utf-8", newline="")
                 )
                 columns = next(rows)
-                table = tables.table("records", columns)
+                table = tables.jsonl("records", columns)
                 for row in rows:
                     if len(row) != len(columns):
                         msg = "Malformed BAN-PL CSV row"
                         raise ValueError(msg)
-                    tables.text(table, row)
+                    tables.row(table, row)
         else:
             msg = f"Unsupported archive source: {tables.source}"
             raise ValueError(msg)

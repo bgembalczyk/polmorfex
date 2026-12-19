@@ -61,11 +61,13 @@ def test_raw_export_preserves_native_fields(tmp_path: Path) -> None:
     assert result.sources == len(list(lexical.iterdir()))
     root = result.summary_path.parent
     morfeusz = root / "sgjp" / "dict.tab.gz"
-    row = read_rows(morfeusz / "records.tsv")[0]
+    row = read_jsonl(morfeusz / "records.jsonl")[0]
     assert row["lemma"] == "kot:1"
     assert row["name_category"] == "nazwa_pospolita"
-    assert read_rows(morfeusz / "records.tsv")[1]["qualifier"] == ""
-    assert [row["text"] for row in read_rows(morfeusz / "comments.tsv")] == [
+    assert read_jsonl(morfeusz / "records.jsonl")[1]["qualifier"] == ""
+    assert [
+        row["text"] for row in read_jsonl(morfeusz / "comments.jsonl")
+    ] == [
         "#<COPYRIGHT>",
         "Copyright line",
         "#</COPYRIGHT>",
