@@ -567,11 +567,20 @@ def export_file(tables: Tables, path: Path) -> None:
 
 
 def export(
-    root: Path, public: frozenset[str], item: Input
+    root: Path,
+    public: frozenset[str],
+    flat: frozenset[str],
+    item: Input,
 ) -> tuple[str, str, dict[str, dict[str, object]], int, dict[str, object]]:
-    """Export one input of a source and return its summary."""
+    """Export one input of a source and return its summary.
+
+    The tables of a source with a single input go straight into the
+    directory of the source; with several inputs, each gets its own.
+    """
     source_dir = root / item.source
-    directory = source_dir / item.declared_path
+    directory = (
+        source_dir if item.source in flat else source_dir / item.declared_path
+    )
     if not directory.resolve().is_relative_to(source_dir.resolve()):
         msg = f"Raw export path escapes source directory: {item.declared_path}"
         raise ValueError(msg)
@@ -617,11 +626,21 @@ def export_raw_sources(
         for item in manifest.files
         if not is_reference_file(item.path)
     ]
+    flat = frozenset(
+        source
+        for source, number in Counter(item.source for item in inputs).items()
+        if number == 1
+    )
     counts: Counter[str] = Counter()
     tables: dict[str, dict[str, dict[str, dict[str, object]]]] = {}
     input_files: dict[str, dict[str, dict[str, object]]] = {}
     for source, file, exported, count, input_file in parallel_map(
-        partial(export, opts.output_dir, public_source_ids(opts.sources_dir)),
+        partial(
+            export,
+            opts.output_dir,
+            public_source_ids(opts.sources_dir),
+            flat,
+        ),
         inputs,
         worker_count(opts.workers),
     ):

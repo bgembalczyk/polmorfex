@@ -59,7 +59,7 @@ def test_raw_export_preserves_native_fields(tmp_path: Path) -> None:
     )
     assert result.sources == len(list(lexical.iterdir()))
     root = result.summary_path.parent
-    morfeusz = root / "sgjp" / "dict.tab.gz"
+    morfeusz = root / "sgjp"
     row = read_jsonl(morfeusz / "records.jsonl")[0]
     assert row["lemma"] == "kot:1"
     assert row["name_category"] == "nazwa_pospolita"
@@ -67,9 +67,7 @@ def test_raw_export_preserves_native_fields(tmp_path: Path) -> None:
     assert not (morfeusz / "comments.jsonl").exists()
     forms = [row["form"] for row in read_jsonl(morfeusz / "records.jsonl")]
     assert forms == ["Kota", "kot"]
-    rows = read_jsonl(
-        root / "ojikm_slownik" / "entries.jsonl" / "records.jsonl"
-    )
+    rows = read_jsonl(root / "ojikm_slownik" / "records.jsonl")
     assert rows[0]["senses"][0]["example"] == "Kot śpi."
     assert "optional" not in rows[0]
     assert rows[1]["optional"] is None
@@ -94,7 +92,7 @@ def test_raw_xml_keeps_analyses_and_bad_documents(tmp_path: Path) -> None:
             sources_dir=sources, output_dir=tmp_path / "out", workers=1
         )
     )
-    directory = result.summary_path.parent / "ccpl" / "corpus.zip"
+    directory = result.summary_path.parent / "ccpl"
     assert not (directory / "documents.jsonl").exists()
     good, bad, empty = read_jsonl(directory / "records.jsonl")
     assert good["id"] == "s"
@@ -130,7 +128,10 @@ def test_reference_files_are_not_exported(tmp_path: Path) -> None:
         )
     )
     root = result.summary_path.parent / "sgjp"
-    assert sorted(path.name for path in root.iterdir()) == ["dict.tsv"]
+    assert sorted(path.name for path in root.iterdir()) == [
+        "records.jsonl",
+        "sample_records.jsonl",
+    ]
 
 
 def test_mtg_dictionary_keeps_entries_but_not_raw_lines(
@@ -150,7 +151,7 @@ def test_mtg_dictionary_keeps_entries_but_not_raw_lines(
         )
     )
     directory = result.summary_path.parent / "mtg_sociolect_wojcik"
-    names = {path.name for path in (directory / "slownik.txt").iterdir()}
+    names = {path.name for path in directory.iterdir()}
     assert "lines.jsonl" not in names
     assert "dictionary_entries.jsonl" in names
 
@@ -186,7 +187,7 @@ def test_korba_has_records_but_no_documents_table(tmp_path: Path) -> None:
             sources_dir=sources, output_dir=tmp_path / "raw", workers=1
         )
     )
-    directory = result.summary_path.parent / "korba" / "korba.zip"
+    directory = result.summary_path.parent / "korba"
     assert not (directory / "documents.jsonl").exists()
     layers = [
         (row["layer"], row["tag"])
@@ -212,7 +213,7 @@ def export_wordnet_xml(tmp_path: Path, body: str) -> Path:
             sources_dir=sources, output_dir=tmp_path / "raw", workers=1
         )
     )
-    return result.summary_path.parent / "plwordnet" / "wn.xml.gz"
+    return result.summary_path.parent / "plwordnet"
 
 
 def test_wordnet_exports_entries_and_synsets_without_metadata(
@@ -256,7 +257,7 @@ def test_polish_wfn_exports_only_the_network(tmp_path: Path) -> None:
             sources_dir=sources, output_dir=tmp_path / "raw", workers=1
         )
     )
-    directory = result.summary_path.parent / "polish_wfn" / "wfn.zip"
+    directory = result.summary_path.parent / "polish_wfn"
     assert not (directory / "archive_text.jsonl").exists()
     words = [row["word"] for row in read_jsonl(directory / "records.jsonl")]
     assert words == ["kot", "kotek"]
@@ -281,10 +282,30 @@ def test_psychatog_exports_paragraphs_without_the_page_record(
             sources_dir=sources, output_dir=tmp_path / "raw", workers=1
         )
     )
-    directory = (
-        result.summary_path.parent / "psychatog_mtg_slang" / "page.json"
-    )
+    directory = result.summary_path.parent / "psychatog_mtg_slang"
     assert not (directory / "records.jsonl").exists()
     rows = read_jsonl(directory / "paragraphs.jsonl")
     assert [row["text"] for row in rows] == ["Aggro", "deck"]
     assert {row["page_id"] for row in rows} == {page_id}
+
+
+def test_sources_with_several_inputs_keep_a_directory_per_file(
+    tmp_path: Path,
+) -> None:
+    """Only a source with a single input is flattened."""
+    sources = tmp_path / "sources"
+    ccpl = sources / "lexical" / "ccpl"
+    write_manifest(ccpl, ["a.zip", "b.zip"], "git")
+    for name in ("a.zip", "b.zip"):
+        with zipfile.ZipFile(ccpl / name, "w") as archive:
+            archive.writestr(
+                "d.xml", "<chunkList><sentence id='s'/></chunkList>"
+            )
+    result = export_raw_sources(
+        RawSourcesOptions(
+            sources_dir=sources, output_dir=tmp_path / "raw", workers=1
+        )
+    )
+    root = result.summary_path.parent / "ccpl"
+    assert sorted(path.name for path in root.iterdir()) == ["a.zip", "b.zip"]
+    assert (root / "a.zip" / "records.jsonl").is_file()
