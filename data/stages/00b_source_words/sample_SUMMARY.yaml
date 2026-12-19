@@ -1,13 +1,13 @@
 stage: 00b_source_words
 stats:
   per_source:
-    ccpl: 48283
+    ccpl: 800883
     kaikki_enwiktionary: 200176
     kaikki_plwiktionary: 126815
     klauze_dog_names: 110
     korba: 1859411
     morphynet: 58711
-    nkjp1m: 85662
+    nkjp1m: 1215875
     obserwatorium_uw: 2903
     plwordnet: 427977
     polimorf: 8505685
@@ -16,15 +16,17 @@ stats:
     unisegments_metamorphosis: 200
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 19041161
+  total_records: 20923974
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
     storage: git
-    rows: 70
-    bytes: 299894
-    sha256: 20c9916a747527a9ac224282d7661a8745263e70ae441021d1c2c6e0efc369c6
+    rows: 734
+    bytes: 209351
+    sha256: 49ee76ca60a5a571a80496d5f009cd5c27b7a85522fde7169c94348aa8eebc34
     columns:
+    - sentence
+    - token_index
     - id
     - tok.tag
     - tok.text
@@ -304,10 +306,12 @@ tables:
   nkjp1m/sample_records.tsv:
     path: nkjp1m/sample_records.tsv
     storage: git
-    rows: 280
-    bytes: 191132
-    sha256: 3d40b5c831d3214ef4dd1be08e023f3f30bdabcc2cdc6e50527e9974ca71e2e8
+    rows: 912
+    bytes: 65646
+    sha256: 14ceb277f0f7876763b4978664d7f30a3152a5d47c69ff083379192900e836a5
     columns:
+    - sentence
+    - token_index
     - cposes
     - lemmas
     - nps
