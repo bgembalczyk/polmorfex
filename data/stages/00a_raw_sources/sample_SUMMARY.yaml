@@ -76,12 +76,12 @@ tables:
     - Reason
     - dataset
     - sources
-  ban_pl_vulgarisms/polish_vulgarisms.txt/sample_lines.tsv:
-    path: ban_pl_vulgarisms/polish_vulgarisms.txt/sample_lines.tsv
+  ban_pl_vulgarisms/polish_vulgarisms.txt/sample_lines.jsonl:
+    path: ban_pl_vulgarisms/polish_vulgarisms.txt/sample_lines.jsonl
     storage: git
     rows: 100
-    bytes: 5503
-    sha256: 54bc986912c6e015d15e684f4c52b86f6a530dc58c7c44e9168a999328bdcd32
+    bytes: 9710
+    sha256: 8ad7a7be14b4f9a6b1fec2a97069f4236c3daf005d0ecef7261b15cf7c0ccee7
     columns:
     - line
     - text
