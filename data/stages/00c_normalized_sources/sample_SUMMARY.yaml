@@ -88,9 +88,9 @@ tables:
   ban_pl_vulgarisms/sample_entries.tsv:
     path: ban_pl_vulgarisms/sample_entries.tsv
     storage: git
-    rows: 24
-    bytes: 2682
-    sha256: 3378ab838d735fd49c33a3095b311b9adf8b20c8780674968caca5a93892eb94
+    rows: 100
+    bytes: 10719
+    sha256: b762d17aec4cb71e97c11df044539d3d91aa00f8c7de5aaf1563c9df8befc56c
     columns:
     - form
     - lemma
@@ -116,9 +116,9 @@ tables:
   ccpl/sample_entries.tsv:
     path: ccpl/sample_entries.tsv
     storage: git
-    rows: 10
-    bytes: 1231
-    sha256: 0d3f98d3e2e9abbfbebcde024561a111b0e666c9f656c7a778d38c946f2be690
+    rows: 100
+    bytes: 11327
+    sha256: 02e15fc372455b0dc64d06abc9ebd33a5438bd407e51995b84d63f073ee851e4
     columns:
     - form
     - lemma
@@ -256,9 +256,9 @@ tables:
   korba/sample_entries.tsv:
     path: korba/sample_entries.tsv
     storage: git
-    rows: 21
-    bytes: 3169
-    sha256: 99275062cc7945640da83d5a97096fdd58bc612cb69177e8c3de7cfb8ee6201e
+    rows: 100
+    bytes: 14633
+    sha256: 28db0232cfeaa9d91fd3a9a69d21cf1d406bf189d3913ce22b2f06e8d8762df7
     columns:
     - form
     - lemma
@@ -340,9 +340,9 @@ tables:
   nkjp1m/sample_entries.tsv:
     path: nkjp1m/sample_entries.tsv
     storage: git
-    rows: 40
-    bytes: 6121
-    sha256: e065c8aba92c43e643648b5b4bcb1b5239b4302583ef7e028ea0752408f1b144
+    rows: 100
+    bytes: 15292
+    sha256: 79f0d855ee74df000aa6eadcc6246473d9223fe94b23bf312bf075a24500faac
     columns:
     - form
     - lemma
@@ -704,9 +704,9 @@ tables:
   wiktionary_suffixes/sample_entries.tsv:
     path: wiktionary_suffixes/sample_entries.tsv
     storage: git
-    rows: 5
-    bytes: 708
-    sha256: e645017f6994dba41585e29f8d176936d8ebf8bc77d83f05c6fdde70c6d9d9b0
+    rows: 100
+    bytes: 10222
+    sha256: 34fff8c24acb2850527e67e6a37b34c18ddd0866035f4b7adf3001ea3ab4da56
     columns:
     - form
     - lemma

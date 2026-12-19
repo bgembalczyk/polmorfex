@@ -71,9 +71,9 @@ tables:
   ban_pl_vulgarisms/sample_words.tsv:
     path: ban_pl_vulgarisms/sample_words.tsv
     storage: git
-    rows: 24
-    bytes: 2642
-    sha256: be3c98e7e30b74d271dbfa2a224db5af7206189f77a909d6f7ab85b8ed32f3b7
+    rows: 100
+    bytes: 10896
+    sha256: 2c513912d2348da5df4bf72b567e53f7cb28e04e895f683eb09e589f2df66839
     columns:
     - word
     - source_file
@@ -87,9 +87,9 @@ tables:
   ccpl/sample_words.tsv:
     path: ccpl/sample_words.tsv
     storage: git
-    rows: 16
-    bytes: 8776
-    sha256: 51e68b9c68b9d95aa598cb36150f6947a7d07aff0daaba0d040022ed74a21988
+    rows: 100
+    bytes: 53766
+    sha256: c7feabcb2ae02334b9d9af0a30bbba9d20750b779b36bfdbc7f2aadf43e38139
     columns:
     - word
     - source_file
@@ -229,9 +229,9 @@ tables:
   korba/sample_words.tsv:
     path: korba/sample_words.tsv
     storage: git
-    rows: 29
-    bytes: 74891
-    sha256: c38a0622096b045cc4c4ffb8cdae9c273c99213c7230bf19a75cfe4cb47a9b93
+    rows: 100
+    bytes: 299812
+    sha256: 83de546739dfa7ff3e54b998cee01583b9dded674227a36adb152fe4a8890445
     columns:
     - word
     - source_file
@@ -294,9 +294,9 @@ tables:
   nkjp1m/sample_words.tsv:
     path: nkjp1m/sample_words.tsv
     storage: git
-    rows: 40
-    bytes: 7434
-    sha256: 9f4c804f13a2448bc573253a007e2038761c683d8fef45d029dc4a2642dce408
+    rows: 100
+    bytes: 18416
+    sha256: 4cd84ec34934d6ede68649b47300f4da657081bfba9d39940c99f755be77fbda
     columns:
     - word
     - source_file
@@ -382,9 +382,9 @@ tables:
   plwordnet/sample_words.tsv:
     path: plwordnet/sample_words.tsv
     storage: git
-    rows: 60
-    bytes: 156254
-    sha256: d496d112074060473d8a5e6973546031844aeafc57cecccdd331877e1dd7bd6e
+    rows: 100
+    bytes: 257739
+    sha256: e4f1efc1551fb21b37509e42ffe0ca84bdffd52d094c83641552185c1c9376d6
     columns:
     - word
     - source_file
@@ -549,9 +549,9 @@ tables:
   wiktionary_prefixes/sample_words.tsv:
     path: wiktionary_prefixes/sample_words.tsv
     storage: git
-    rows: 1
-    bytes: 2486
-    sha256: ad1a3a70aa475569cd142a17104b8f79effdf9f5ec6c4a5c6b8b5ed00a0d8280
+    rows: 100
+    bytes: 57960
+    sha256: b3c9f033bbc97f58eed3088a88ee243c34ff1997808e3a94b7cfa7f74d6a696a
     columns:
     - word
     - source_file
@@ -572,9 +572,9 @@ tables:
   wiktionary_suffixes/sample_words.tsv:
     path: wiktionary_suffixes/sample_words.tsv
     storage: git
-    rows: 17
-    bytes: 3845
-    sha256: c474d3ed4ad4b196bfabde8f9a1d088970be391ed1c95e46dce3dc888b1da143
+    rows: 100
+    bytes: 21198
+    sha256: c7ecd24a0b8c8fa0cc1405e8d78b5f97685f68a80e96dcd4b128ad65da2da202
     columns:
     - word
     - source_file
@@ -596,9 +596,9 @@ tables:
   zabawa_english_loans/sample_words.tsv:
     path: zabawa_english_loans/sample_words.tsv
     storage: git
-    rows: 4
-    bytes: 592
-    sha256: 8f4b18b34753d66577a94609bc3fdb6655e0d2410143affc5d06a546227f4759
+    rows: 100
+    bytes: 10566
+    sha256: 381318bcb2569f211b7afaf1acab0fcf36999971e2d26d735d7fda0e4cf9579f
     columns:
     - word
     - source_file

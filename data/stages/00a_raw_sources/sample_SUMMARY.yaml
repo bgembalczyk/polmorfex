@@ -79,9 +79,9 @@ tables:
   ban_pl_vulgarisms/polish_vulgarisms.txt/sample_lines.tsv:
     path: ban_pl_vulgarisms/polish_vulgarisms.txt/sample_lines.tsv
     storage: git
-    rows: 21
-    bytes: 1171
-    sha256: b015f7685f379663354763bceb67b81c73ee2ec20591ae52a7561a67bbaadfcf
+    rows: 100
+    bytes: 5503
+    sha256: 54bc986912c6e015d15e684f4c52b86f6a530dc58c7c44e9168a999328bdcd32
     columns:
     - line
     - text
@@ -90,9 +90,9 @@ tables:
   ccpl/CCPL_rev_2.zip/sample_documents.tsv:
     path: ccpl/CCPL_rev_2.zip/sample_documents.tsv
     storage: git
-    rows: 28
-    bytes: 6402
-    sha256: ccdcc6764c86934ce1e0c1cb02f86f9e8d08e27ed81c67f2ade7a41d5cec2ddc
+    rows: 100
+    bytes: 25273
+    sha256: 90ac05486013371c7269b862658c6c659856a4f9e63e6dd0b2a51e7dc507c07e
     columns:
     - member
     - layer
@@ -104,9 +104,9 @@ tables:
   ccpl/CCPL_rev_2.zip/sample_records.tsv:
     path: ccpl/CCPL_rev_2.zip/sample_records.tsv
     storage: git
-    rows: 61
-    bytes: 281334
-    sha256: 60014441f59fb5d5afdad56ef7c14ca1bdb3c743501979eccbcaf8901814b6ec
+    rows: 67
+    bytes: 300011
+    sha256: 8035141d989d823bfc0bcf17bba7f94509ef71136fc76ae44e175be80f7d549c
     columns:
     - member
     - layer
@@ -119,9 +119,9 @@ tables:
   ccpl/ccpl-3.05.zip/sample_documents.tsv:
     path: ccpl/ccpl-3.05.zip/sample_documents.tsv
     storage: git
-    rows: 21
-    bytes: 5786
-    sha256: d7e5589bf90c5dad41987f1d3c02e90bc18d8272f2ccdb0c3afdd4a97d24c09a
+    rows: 100
+    bytes: 25952
+    sha256: 3d5e47db70092ce3ab5914e71b0bbd2b08c4c70993cc55654427a353b33408b3
     columns:
     - member
     - layer
@@ -133,9 +133,9 @@ tables:
   ccpl/ccpl-3.05.zip/sample_records.tsv:
     path: ccpl/ccpl-3.05.zip/sample_records.tsv
     storage: git
-    rows: 47
-    bytes: 197879
-    sha256: d8b0cb5ea058f485a991ee073f89b1588ad131d41a5989031ab58f137aadb30e
+    rows: 70
+    bytes: 299750
+    sha256: 210d3a56534017afa9cd3457100f611336e421388b628c00f8f1205bd1c36621
     columns:
     - member
     - layer
@@ -182,9 +182,9 @@ tables:
   kaikki_enwiktionary/enwiktionary-pl.jsonl.gz/sample_records.tsv:
     path: kaikki_enwiktionary/enwiktionary-pl.jsonl.gz/sample_records.tsv
     storage: git
-    rows: 37
-    bytes: 157487
-    sha256: 68f1c1af455cd271cf29d42fd22b050aaa25ed474c0c9b8127d7497e5bb9e89e
+    rows: 62
+    bytes: 300235
+    sha256: 3599cab58dd52b4fad59ac36a2084b3d8befc690d321980ef1f02003701cf0d5
     columns:
     - antonyms
     - categories
@@ -220,9 +220,9 @@ tables:
   kaikki_plwiktionary/plwiktionary-pl.jsonl.gz/sample_records.tsv:
     path: kaikki_plwiktionary/plwiktionary-pl.jsonl.gz/sample_records.tsv
     storage: git
-    rows: 46
-    bytes: 152098
-    sha256: bd930922a309280a521d69d5b8cb0a7783021b7d9531b1e181d850b5aa116df1
+    rows: 89
+    bytes: 300204
+    sha256: b87cf9d437cefca01d42fd74b772f2c836aabfb33374e8401e78dd75be640123
     columns:
     - antonyms
     - categories
@@ -288,9 +288,9 @@ tables:
   korba/korba_xml.zip/sample_documents.tsv:
     path: korba/korba_xml.zip/sample_documents.tsv
     storage: git
-    rows: 28
-    bytes: 288945
-    sha256: 31705ee3620c555c91dcd3d49f1e0cdc11a7e5f7e22267214c7026c7e02456fd
+    rows: 34
+    bytes: 300024
+    sha256: 34cd5b85824fc10ae9bd3294803a1b967ab7ef0c639a79aaf2c6a0ac3977ea07
     columns:
     - member
     - layer
@@ -302,9 +302,9 @@ tables:
   korba/korba_xml.zip/sample_records.tsv:
     path: korba/korba_xml.zip/sample_records.tsv
     storage: git
-    rows: 98
-    bytes: 200405
-    sha256: 35da7a75b03c3688560429f526c4e3fe08829d218bd901c54fea5d88d914e847
+    rows: 100
+    bytes: 204048
+    sha256: de6debd0d24b2684a45876c0ea054c4372d191070001b18ee2befdd28cc6ab09
     columns:
     - member
     - layer
@@ -378,9 +378,9 @@ tables:
   nkjp1m/nkjp1m_dev.jsonl.gz/sample_records.tsv:
     path: nkjp1m/nkjp1m_dev.jsonl.gz/sample_records.tsv
     storage: git
-    rows: 26
-    bytes: 25781
-    sha256: 88a34743470e7e2f811f5c53aeaff28746dd322bcb5a2eb7e375c5d68efa1416
+    rows: 100
+    bytes: 103499
+    sha256: 7369fbee66d30dd1a0fd7cf9c2fbcecbd9adbbaf20926f8332f2dd9dcd33c581
     columns:
     - cposes
     - lemmas
@@ -397,9 +397,9 @@ tables:
   nkjp1m/nkjp1m_test.jsonl.gz/sample_records.tsv:
     path: nkjp1m/nkjp1m_test.jsonl.gz/sample_records.tsv
     storage: git
-    rows: 20
-    bytes: 25111
-    sha256: f190b091534e2aace1d68f7dd703ab0fefe10afa0bc26537b2c2bd371fc73647
+    rows: 100
+    bytes: 118228
+    sha256: ee3fd76345744231948ad2596fc60c82bb87e0642ad41b6a46ce8723e60f3f4a
     columns:
     - cposes
     - lemmas
@@ -811,9 +811,9 @@ tables:
   wiktionary_suffixes/suffixes.tsv/sample_records.tsv:
     path: wiktionary_suffixes/suffixes.tsv/sample_records.tsv
     storage: git
-    rows: 10
-    bytes: 1019
-    sha256: b38fc710eb98b51ff817e33f9eec1cf93805c345ba27e26658c923f00fa367c1
+    rows: 100
+    bytes: 9737
+    sha256: 4fb6239920b8df8a80f3fa464fef03380a1f5aebf5541966fae80dc9951578cf
     columns:
     - suffix
     - kind
@@ -841,9 +841,9 @@ tables:
   zabawa_english_loans/book.pdf/sample_page_lines.tsv:
     path: zabawa_english_loans/book.pdf/sample_page_lines.tsv
     storage: git
-    rows: 32
-    bytes: 4292
-    sha256: 2b6e36f8a8aae05c669ab406bac0687242f6bad2a59b24d373fdc40f015b038e
+    rows: 100
+    bytes: 13785
+    sha256: fd30f3b593da9ed2503ec00bac24095b4c49d5be3eb0cfe05574dffe343c4240
     columns:
     - page
     - line

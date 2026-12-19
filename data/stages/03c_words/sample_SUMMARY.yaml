@@ -16,9 +16,9 @@ tables:
   sample_compounds_o.tsv:
     path: sample_compounds_o.tsv
     storage: git
-    rows: 66
-    bytes: 2908
-    sha256: e0ce3e75ceaf3d30672e7994d97c2adfb2a3b460751417495556975878aa4f88
+    rows: 100
+    bytes: 4342
+    sha256: 53e4031c9fd35c7559557713da466c979f42be6a5e1c80784adbc394c9f6a150
     columns:
     - word
     - before

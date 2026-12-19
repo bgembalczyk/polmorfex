@@ -24,9 +24,9 @@ tables:
   sample_endings.tsv:
     path: sample_endings.tsv
     storage: git
-    rows: 16
-    bytes: 1968
-    sha256: 0372b799d8fbf81a4d6cbf2a7807e36b06e83965c8303899ad9526049cf7fca7
+    rows: 100
+    bytes: 12575
+    sha256: 7aa315ac4783023385ce549b3e235a493e9078d1327770b776b2953a977990e5
     columns:
     - morph
     - total_words

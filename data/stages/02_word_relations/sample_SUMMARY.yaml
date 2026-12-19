@@ -133,9 +133,9 @@ tables:
   removed/sample_abbreviation.tsv:
     path: removed/sample_abbreviation.tsv
     storage: git
-    rows: 1
-    bytes: 43
-    sha256: 7b4d264993d9653ff53dd681d35d58cf1382ff436fcbeded8fb364d603f572bc
+    rows: 100
+    bytes: 2449
+    sha256: 84b579e88e970bb3871e24162677aa74fc0abb086dfceda7d4bc96b525e89855
     columns:
     - word
     - base_lemma
@@ -183,9 +183,9 @@ tables:
   removed/sample_participle_gerund_shortcut.tsv:
     path: removed/sample_participle_gerund_shortcut.tsv
     storage: git
-    rows: 32
-    bytes: 1293
-    sha256: 6e9a2363214f3b6e5659ef418d195d125f11bab4731e2b6a2e8efe4d1239d10c
+    rows: 100
+    bytes: 3979
+    sha256: ccd592a5d4ed36ebd63124693d57bf2d04b00a1c4fa835fd5b5e126ba4cb7cda
     columns:
     - word
     - base_lemma
@@ -193,9 +193,9 @@ tables:
   removed/sample_relation_outside_word_list.tsv:
     path: removed/sample_relation_outside_word_list.tsv
     storage: git
-    rows: 4
-    bytes: 219
-    sha256: 5f8a179a4bd10a1836f109ffcdba6fa6500506f9039c0fb9bc4910916ca5d89e
+    rows: 100
+    bytes: 4939
+    sha256: 37f09c078d37953e77f14b0aa65d70d0e27173294e02310e998b6ec95df5f4e3
     columns:
     - word
     - other
