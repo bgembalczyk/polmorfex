@@ -560,6 +560,49 @@ Analiza (stan `HEAD` po `43148c5`):
   `word_relations/` nie wymienia `WorkerOutput` jako eksportu pakietu;
   zatwierdzić osobno przez `git -C agents`.
 
+### REF-13 — `words/__init__.py` bez importu spoza pakietu
+
+- [ ] Usunąć z `src/polmorfex/pipeline/words/__init__.py` import
+  (i odpowiadające mu wpisy w `__all__`) pochodzący spoza
+  `src/polmorfex/pipeline/words/`.
+
+Analiza (stan `HEAD` po `e3e4bf7`):
+
+- Jedyny import spoza pakietu to
+  `from polmorfex.pipeline.types import Counts, Facts, Removed` (dodany
+  przy scalaniu aliasów w commicie `1cc89e9`). Do usunięcia razem z
+  wpisami `"Counts"`, `"Facts"` i `"Removed"` w `__all__`. Importy z
+  `constants`, `dataclasses` i `functions` pakietu zostają.
+- Tu, w odróżnieniu od REF-08..REF-12, jest jeden zewnętrzny użytkownik:
+  `tests/test_words.py` importuje `Facts` z `polmorfex.pipeline.words`
+  (`from polmorfex.pipeline.words import Facts, WordsOptions,
+  collect_words`; `Facts` służy tylko do adnotacji zmiennych lokalnych).
+  Trzeba go przepiąć na `from polmorfex.pipeline.types import Facts`;
+  po `ruff check --fix` import prawdopodobnie przejdzie do bloku
+  `TYPE_CHECKING` (reguły `TC`). To jedyna zmiana poza pakietem; kolejność
+  ma znaczenie, bo odwrotnie test przestanie się importować.
+- Pozostali użytkownicy pakietu biorą nazwy własne: `pipeline/__init__.py`
+  i `runner.py` (`WordsOptions`, `WordsResult`, `collect_words`),
+  `relations/functions.py` (`BUCKETS`, `bucket_of`),
+  `tests/test_relations.py` (`WordsOptions`, `collect_words`). Wewnątrz
+  pakietu `functions.py` i `dataclasses.py` importują `Counts`, `Facts` i
+  `Removed` bezpośrednio z `polmorfex.pipeline.types`.
+- Weryfikacja: `ruff check --fix`, `ruff format`,
+  `mypy --strict src tests`, `pytest` (przede wszystkim
+  `tests/test_words.py` i `tests/test_relations.py`), oraz
+  `uv run python -c "import polmorfex.pipeline"`. Zmiana nie dotyka
+  zachowania potoku, więc przebieg nie jest potrzebny.
+- Zakres: ten sam wzorzec co REF-05 i REF-08..REF-12; wykonawca może zrobić
+  je razem w jednym commicie. Z pakietów wymienionych w REF-05 zostają
+  jeszcze `manual_segmentations`, `polish_wfn` i `relation_partition`
+  (re-eksporty z `polmorfex.pipeline.types` lub `.constants`), do których
+  nie ma osobnych zadań.
+- Wiki: sprawdzić w `agents/wiki/architektura.md`, czy opis `words/`
+  nie wymienia `Facts`, `Counts` i `Removed` jako eksportów pakietu (stary
+  wpis o `words/types.py` jest już nieaktualny po `1cc89e9`, a jego
+  poprawkę zawiera aktualna wersja pliku); zatwierdzić osobno przez
+  `git -C agents`.
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
