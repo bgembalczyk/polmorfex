@@ -292,6 +292,87 @@ Analiza (stan `HEAD` po `1140d00`):
   `agents/wiki/architektura.md` i zatwierdzić osobno przez
   `git -C agents`.
 
+### REF-07 — podział `segment_inflections`
+
+- [ ] Podzielić `segment_inflections` w
+  `src/polmorfex/pipeline/inflectional_segmentation/functions.py` na
+  prostsze elementy.
+
+Analiza (stan `HEAD` po `4bbe8e1`):
+
+- Funkcja ma ponad 200 linii (od `segment_inflections` do końca pliku) i
+  jest najdłuższą w etapach 03. Commit `2c26e62` wydzielił z niej
+  `open_tables`, `process_pair`, `record_segmentation`,
+  `process_uninflected_identities`, `group_paradigms` i `description`, ale
+  zostało w niej pięć niezależnych faz:
+  1. wczytanie wejść etapu 02 (`load_tagged_pairs` ×2, `group_paradigms` ×2,
+     `load_active_deriv_words`, `load_identity_pos`, `read_source_masks`)
+     i zbudowanie par cytatowych `citation_pairs` oraz
+     `proper_citation_pairs`;
+  2. wyliczenie danych pochodnych: `prefixes`, `verb_buckets`, klityki,
+     `stems_by_lemma`, `proper_stems`, `adj_by_stem`, `base_cuts`;
+  3. przetwarzanie: dwa konteksty `ProcessingContext` (zwykły i dla nazw
+     własnych, z pustymi `prefixes`/klitykami/`base_cuts`), dwie pętle
+     `process_pair` i `process_uninflected_identities`, wszystko w jednym
+     `ExitStack` z tabelami;
+  4. zapis tabel zliczeń: cztery prawie identyczne wywołania
+     `write_count_table` (`prefixes`, `clitics`, `endings`, `stems`) z tym
+     samym `TsvSampling(public_sources, opts.uninflected_sample_modulus)`
+     oraz `removed/urls.tsv`;
+  5. słownik `SUMMARY.yaml` (ok. 70 linii) i składanie
+     `InflectionalSegmentationResult` (ok. 30 pól).
+  Łącznie ponad 40 zmiennych lokalnych.
+- Proponowany podział (każdy krok to osobna funkcja, `segment_inflections`
+  zostaje sekwencją wywołań pod `@atomic_stage`):
+  1. `load_inflection_inputs(opts)` zwracające klasę danych (np.
+     `InflectionInputs`: `pairs`, `tags_by_pair`, `proper_pairs`,
+     `paradigms`, `proper_paradigms`, `active_words`, `identity_pos`,
+     `identity_sources`, `citation_pairs`, `proper_citation_pairs`) w
+     `inflectional_segmentation/dataclasses.py`;
+  2. `build_contexts(inputs, opts, tables, counters)` zwracające parę
+     `ProcessingContext` (zwykły i dla nazw własnych) razem z danymi, które
+     trafiają do summary (`prefixes`, klityki);
+  3. `process_all(inputs, ctx, proper_ctx)` — trzy pętle przetwarzania;
+  4. `write_count_tables(out, counters, public_sources, opts)` — pętla po
+     czterech tabelach zliczeń zamiast czterech kopii wywołania
+     (kolejność: `prefixes`, `clitics`, `endings`, `stems`; nazwy plików
+     `PREFIXES_FILENAME`, `clitics.tsv`, `endings.tsv`, `STEMS_FILENAME`);
+  5. `inflection_summary(...)` i `inflection_result(...)` — odpowiednio
+     słownik do `SUMMARY.yaml` i wynik.
+- Uwaga na kolejność i zakres `ExitStack`: zapisy `.summary(out)` i `.rows`
+  tabel wolno wołać dopiero po wyjściu z bloku `with` (writery są wtedy
+  zamknięte), a `write_count_table` ma być wywołane po przetworzeniu
+  wszystkich par (liczniki są kompletne dopiero wtedy). Nie zmieniać
+  kolejności: najpierw zwykłe pary i cytaty, potem nazwy własne, na końcu
+  `process_uninflected_identities` (używa `ctx` zwykłego, nie
+  `proper_ctx`); zmiana kolejności zmieniłaby np. kolejność wierszy w
+  `propagated`.
+- Współdzielone obiekty: `tables` i `counters` mają być jednymi
+  instancjami dla obu kontekstów (teraz tak jest); nie kopiować.
+- Zakres opcjonalny: `ProcessingContext` ma dziewięć pól, a dla nazw
+  własnych sześć jest pustych; można dodać fabrykę
+  `ProcessingContext.for_proper_names(...)`. Nie zmieniać przy tym
+  `process_pair` ani reguł segmentacji.
+- Nowe funkcje i klasy dopisać do `__init__.py` pakietu (konwencja:
+  publiczne API jest re-eksportowane i trafia do `__all__`).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_inflectional_segmentation.py`). Etap 03d trwa
+  ok. 30 s, więc warto porównać wynik z istniejącym: uruchomić
+  `segment_inflections` z `InflectionalSegmentationOptions(
+  word_relations_dir=Path("data/stages/02_word_relations"),
+  derivations_seg_dir=Path("data/stages/03b_segmentations"),
+  compounds_dir=Path("data/stages/03c_words"),
+  output_dir=<nowy katalog poza repozytorium>)` i porównać pliki z
+  `data/stages/03d_inflections/` przez `cmp` (tabele, próbki, `deferred/`,
+  `linguistic/`, `removed/` mają być identyczne; może się różnić tylko
+  `SUMMARY.yaml` — ścieżki i `pipeline_sources` z runnera — oraz brakować
+  `RUN_MANIFEST.yaml`). Skrypt z wieloma procesami musi mieć osłonę
+  `if __name__ == "__main__":`. Przy `cmp` pamiętać, że nowy katalog
+  tymczasowy leży na tmpfs (pamięć); po porównaniu go usunąć.
+- Wiki: dopisać podział do opisu `inflectional_segmentation/` w
+  `agents/wiki/architektura.md` i zatwierdzić osobno przez
+  `git -C agents`.
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
