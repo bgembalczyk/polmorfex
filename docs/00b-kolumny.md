@@ -1,9 +1,10 @@
 # Etap 00b: co zawiera każda kolumna
 
 Opis tabel w `data/stages/00b_source_words/` według stanu z 2026-12-20
-(15 źródeł, 16 tabel). Etap 00b nie interpretuje danych: każda tabela jest
+(15 źródeł, 18 tabel). Etap 00b nie interpretuje danych: każda tabela jest
 kopią tabeli z etapu 00a, jeden wiersz na rekord, w tej samej kolejności
-(wyjątek: `ccpl` i `nkjp1m` mają wiersz na token).
+(wyjątki: `ccpl` i `nkjp1m` mają wiersz na token, a `korba` tabelę dla
+każdej warstwy).
 Tabele 12 źródeł mają jednak inne kolumny niż w 00a: bez części kolumn
 (`kaikki_enwiktionary`, `kaikki_plwiktionary`, `korba`, `nkjp1m`,
 `obserwatorium_uw`, `polish_wfn`, `wiktionary_prefixes`,
@@ -19,7 +20,9 @@ tabel z próbki co n-tego wiersza, oznaczone „ok.”).
   *n* tabeli (bez nagłówka) to rekord *n* tabeli 00a, w tej samej
   kolejności. Tabele ze zmienionymi kolumnami mają tę samą liczbę wierszy w tej
   samej kolejności. Wyjątkiem są `ccpl` i `nkjp1m`: mają wiersz na
-  token, więc ta reguła dla nich nie obowiązuje (zob. następny punkt).
+  token, więc ta reguła dla nich nie obowiązuje (zob. następny punkt),
+  oraz `korba`, której rekordy są podzielone na trzy tabele według
+  warstwy (wiersz *n* tabeli warstwy to *n*-ty rekord tej warstwy).
 - **Wiersze tokenów (`ccpl`, `nkjp1m`).** Pierwsza kolumna `sentence`
   to numer rekordu (zdania) w tabeli 00a, liczony od 1 po wszystkich
   plikach źródła, a druga, `token_index`, to numer tokenu w zdaniu od
@@ -271,28 +274,36 @@ tylko białe znaki) oraz atrybuty zdania poza `id` nie są zachowane;
 zapis odmawia, gdyby w nich było coś innego niż białe znaki, i gdyby
 pod zdaniem pojawił się tag bez kolumny.
 
-### korba (`korba/records.tsv`, 1 859 411 wierszy)
+### korba (`korba/ann_morphosyntax.tsv`, `ann_segmentation.tsv`, `text.tsv`)
 
 Ręcznie anotowany podkorpus KORBA (teksty z XVII i XVIII wieku, TEI). Jeden
-wiersz to jeden element z jednej z trzech warstw dokumentu. Tabela ma 15
-kolumn. Z 00a nie zachowano kolumn, których etap 00c nie czyta:
-`member` (plik w archiwum), `node_path`, `tag` oraz kluczy `tag`, `text`
-i `tail` samego `record`. Utrata `record.text` dotyczy 6 233 bloków
-warstwy `text.xml`, w których tekst ciągły zaczyna się przed pierwszym
-znacznikiem strony; reszta tekstu jest w `record.children.tail`.
+wiersz to jeden element z jednej z trzech warstw dokumentu, a każda
+warstwa ma osobną tabelę z tymi samymi 16 kolumnami:
+`ann_morphosyntax.tsv` (924 420 wierszy), `ann_segmentation.tsv`
+(924 523) i `text.tsv` (10 468); razem 1 859 411 wierszy, tyle co
+rekordów 00a. W obrębie tabeli wiersze idą w kolejności z 00a, a
+dokumenty (2 091) w tej samej kolejności we wszystkich trzech.
 
-Dokumenty (2 091) idą jeden po drugim, a każdy ma warstwy w kolejności
-`ann_morphosyntax.xml`, `ann_segmentation.xml`, `text.xml`; nowy dokument
-zaczyna się od wiersza warstwy morfosyntaktycznej po innej warstwie.
-Zapis sprawdza to względem `member` i odmawia, gdyby dokumentów z
-warstwą segmentacji nie dało się tak rozdzielić.
+Z 00a nie zachowano kolumn `node_path` i `tag` oraz kluczy `tag`, `text`
+i `tail` samego `record`, których etap 00c nie czyta. `member` (ścieżka
+pliku w archiwum) jest zachowany i rozróżnia dokumenty: dokumentem jest
+katalog z `member`, np. `TEI/TEI_korba1/AkDziec`, a nazwa pliku
+powtarza warstwę. Etap 00c łączy wiersze morfosyntaktyczne i
+segmentacji tego samego dokumentu; segmentacja bez dokumentu
+morfosyntaktycznego jest odrzucana. Utrata `record.text` dotyczy 6 233
+bloków warstwy `text.xml`, w których tekst ciągły zaczyna się przed
+pierwszym znacznikiem strony; reszta tekstu jest w
+`record.children.tail`.
 
 Obiekt `record` jest rozbity na `record.attributes` i `record.children`, a
 te na kolumny z kluczami. Pusta komórka znaczy, że element nie ma klucza.
+Kolumna `layer` jest w każdej tabeli stała (nazwa tabeli to warstwa bez
+`.xml`).
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `layer` | tekst | Warstwa: `ann_morphosyntax.xml` (924 420), `ann_segmentation.xml` (924 523) lub `text.xml` (10 468). |
+| `member` | tekst | Plik warstwy w archiwum, np. `TEI/TEI_korba1/AkDziec/ann_morphosyntax.xml`; 2 091 dokumentów po 3 pliki. |
+| `layer` | tekst | Warstwa: `ann_morphosyntax.xml`, `ann_segmentation.xml` lub `text.xml`; w tabeli zawsze ta sama. |
 | `id` | tekst | `xml:id` elementu, np. `morph_8.269-seg`, `segm_5.98-seg`, `txt_1.1-ab`. Powtarza się między dokumentami; powtarza `record.attributes.{…}id`. |
 | `record.attributes.{http://www.w3.org/XML/1998/namespace}id` | JSON, tekst | To samo co `id`. |
 | `record.attributes.corresp` | JSON, tekst | Odsyłacz. W warstwie morfosyntaktycznej wskazuje segment segmentacji (`ann_segmentation.xml#segm_1.46-seg`), w segmentacji zakres znaków bloku tekstu (`text.xml#string-range(txt_1.1-ab,3,6)`). Nie mają go 103 wiersze segmentacji ani bloki tekstu. |
@@ -412,9 +423,16 @@ Odsetki pustych komórek są z próbki co n-tego wiersza.
 
 ### kaikki_plwiktionary (`kaikki_plwiktionary/records.tsv`, 126 815 wierszy)
 
-Tabela ma 74 kolumny. Kolumny `lang` (zawsze `język polski`),
-`lang_code` (zawsze `pl`), `proverbs` i `translations` nie są
-zachowane. Każda z 12 kolumn z listą obiektów jest rozbita na kolumny
+Tabela ma 36 kolumn (w 00a było 28). Kolumny `lang` (zawsze `język
+polski`), `lang_code` (zawsze `pl`), `proverbs`, `translations`,
+`holonyms` i `meronyms` nie są zachowane. Z kluczy list pozostają tylko
+te, które czyta etap 00c: z `antonyms`, `hypernyms`, `hyponyms` i
+`synonyms` samo `word`, a z `categories`, `senses` i `sounds` wszystkie
+poza `categories.kind`, `categories.parents`, `categories.source`,
+`senses.examples`, `senses.topics`, `senses.notes` oraz plikami
+dźwiękowymi i homofonami z `sounds` (`audio`, `ogg_url`, `mp3_url`,
+`wav_url`, `oga_url`, `homophone`). Pominięte klucze zapis przyjmuje, ale
+ich nie zapisuje. Każda z 10 kolumn z listą obiektów jest rozbita na kolumny
 `kolumna.klucz`, a komórka to lista JSON wartości danego klucza, po
 jednej na obiekt, w tej samej kolejności (`null`, gdy obiekt nie ma
 klucza; pusta komórka, gdy hasło nie miało kolumny; `[]` przy pustej
@@ -423,14 +441,7 @@ liście). Zasady są takie same jak w `kaikki_enwiktionary`.
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `antonyms.word` | JSON, lista tekstów | Hasło wyrazu przeciwstawnego (antonimu), po jednym na element listy. Ma je każdy z 22 103 obiektów. Komórka pusta (brak listy) w ok. 88% wierszy. Przykład elementu: `"półotworek"`. |
-| `antonyms.sense_index` | JSON, lista (tekst lub `null`) | Numer znaczenia hasła w polskim Wikisłowniku, którego dotyczy ta pozycja, np. `1.1`; przy kilku znaczeniach zakres lub lista, np. `1.1-2`. Ma je 22 043 z 22 103 obiektów. Komórka pusta (brak listy) w ok. 88% wierszy. Przykład elementu: `"1.6"`. |
-| `antonyms.tags` | JSON, lista (lista tekstów lub `null`) | Cechy wyrazu przeciwstawnego (antonimu) w znormalizowanej postaci angielskiej, np. `colloquial`, `obsolete`, `feminine`. Ma je 250 z 22 103 obiektów. Komórka pusta (brak listy) w ok. 88% wierszy. Przykład elementu: `["scornfully"]`. |
-| `antonyms.topics` | JSON, lista (lista tekstów lub `null`) | Dziedziny przypisane pozycji (angielskie nazwy), np. `history`, `region`, `medicine`. Ma je 9 z 22 103 obiektów. Komórka pusta (brak listy) w ok. 88% wierszy. Przykład elementu: `["sports"]`. |
-| `antonyms.raw_tags` | JSON, lista (lista tekstów lub `null`) | Kwalifikatory wyrazu przeciwstawnego (antonimu) w brzmieniu ze strony, np. `stpol.` (staropolskie), `środ.` (środowiskowe). Ma je 7 z 22 103 obiektów. Komórka pusta (brak listy) w ok. 88% wierszy. Przykład elementu: `["stpol."]`. |
 | `categories.name` | JSON, lista tekstów | Nazwa kategorii strony, np. `Polski (indeks)` (prawie wszystkie hasła), `Polskie przysłowia`, `Nieznany kod języka (formy fleksyjne)`. Ma je każdy z 130 494 obiektów. Przykład elementu: `"Polski (indeks)"`. |
-| `categories.kind` | JSON, lista tekstów | Rodzaj kategorii; zawsze `other`. Ma je każdy z 130 494 obiektów. Przykład elementu: `"other"`. |
-| `categories.parents` | JSON, lista pustych list | Kategorie nadrzędne; zawsze `[]`. Ma je każdy z 130 494 obiektów. Przykład elementu: `[]`. |
-| `categories.source` | JSON, lista tekstów | Skąd kategoria pochodzi; zawsze `w`. Ma je każdy z 130 494 obiektów. Przykład elementu: `"w"`. |
 | `categories.orig` | JSON, lista (tekst lub `null`) | Pierwotna nazwa kategorii, np. `polski (indeks)`; tylko przy kategorii `Polski (indeks)`. Ma je 126 101 z 130 494 obiektów. Przykład elementu: `"polski (indeks)"`. |
 | `etymology_links` | JSON, lista list tekstów | Odnośniki z etymologii: para tekst i cel, np. `["czytać","czytać#czytać (język polski)"]`. Puste w ok. 64% wierszy. |
 | `etymology_texts` | JSON, lista tekstów | Fragmenty etymologii, np. `prasł. *čitati < prasł. *čisti`. Puste w ok. 62% wierszy. |
@@ -438,26 +449,9 @@ liście). Zasady są takie same jak w `kaikki_enwiktionary`.
 | `forms.tags` | JSON, lista (lista tekstów lub `null`) | Cechy gramatyczne formy po angielsku: przypadek, liczba, osoba, czas, tryb, np. `genitive`, `singular`, `third-person`, `conditional`. Ma je 2 232 967 z 2 233 092 obiektów. Komórka pusta (brak listy) w ok. 31% wierszy. Przykład elementu: `["singular", "first-person", "present"]`. |
 | `forms.sense_index` | JSON, lista (tekst lub `null`) | Numery znaczeń, których dotyczy forma, np. `1.1`, `1.1-2`, `1`; zakres, gdy forma jest wspólna dla kilku znaczeń. Ma je 2 212 505 z 2 233 092 obiektów. Komórka pusta (brak listy) w ok. 31% wierszy. Przykład elementu: `"1.1-4"`. |
 | `forms.raw_tags` | JSON, lista (lista tekstów lub `null`) | Dodatkowe uwagi do formy w brzmieniu ze strony, np. `sprawdzone`, `char.`, `tryb oznajmujący`. Ma je 207 z 2 233 092 obiektów. Komórka pusta (brak listy) w ok. 31% wierszy. Przykład elementu: `["sprawdzone"]`. |
-| `holonyms.word` | JSON, lista tekstów | Hasło całości, której częścią jest hasło (holonimu), po jednym na element listy. Ma je każdy z 1 870 obiektów. Komórka pusta (brak listy) w ok. 99% wierszy. Przykład elementu: `"armata"`. |
-| `holonyms.sense_index` | JSON, lista (tekst lub `null`) | Numer znaczenia hasła w polskim Wikisłowniku, którego dotyczy ta pozycja, np. `1.1`; przy kilku znaczeniach zakres lub lista, np. `1.1-2`. Ma je 1 867 z 1 870 obiektów. Komórka pusta (brak listy) w ok. 99% wierszy. Przykład elementu: `"1.4"`. |
-| `holonyms.tags` | JSON, lista (lista tekstów lub `null`) | Cechy całości, której częścią jest hasło (holonimu) w znormalizowanej postaci angielskiej, np. `colloquial`, `obsolete`, `feminine`. Ma je 12 z 1 870 obiektów. Komórka pusta (brak listy) w ok. 99% wierszy. Przykład elementu: `["neuter"]`. |
-| `holonyms.topics` | JSON, lista (lista tekstów lub `null`) | Dziedziny przypisane pozycji (angielskie nazwy), np. `history`, `region`, `medicine`. Ma je 2 z 1 870 obiektów. Komórka pusta (brak listy) w ok. 99% wierszy. Przykład elementu: `["sports"]`. |
 | `hypernyms.word` | JSON, lista tekstów | Hasło wyrazu nadrzędnego (hiperonimu), po jednym na element listy. Ma je każdy z 23 089 obiektów. Komórka pusta (brak listy) w ok. 86% wierszy. Przykład elementu: `"pies"`. |
-| `hypernyms.sense_index` | JSON, lista tekstów | Numer znaczenia hasła w polskim Wikisłowniku, którego dotyczy ta pozycja, np. `1.1`; przy kilku znaczeniach zakres lub lista, np. `1.1-2`. Ma je każdy z 23 089 obiektów. Komórka pusta (brak listy) w ok. 86% wierszy. Przykład elementu: `"1.1"`. |
-| `hypernyms.topics` | JSON, lista (lista tekstów lub `null`) | Dziedziny przypisane pozycji (angielskie nazwy), np. `history`, `region`, `medicine`. Ma je 7 z 23 089 obiektów. Komórka pusta (brak listy) w ok. 86% wierszy. Przykład elementu: `["zoology"]`. |
-| `hypernyms.tags` | JSON, lista (lista tekstów lub `null`) | Cechy wyrazu nadrzędnego (hiperonimu) w znormalizowanej postaci angielskiej, np. `colloquial`, `obsolete`, `feminine`. Ma je 87 z 23 089 obiektów. Komórka pusta (brak listy) w ok. 86% wierszy. Przykład elementu: `["contemporary"]`. |
-| `hypernyms.raw_tags` | JSON, lista (lista tekstów lub `null`) | Kwalifikatory wyrazu nadrzędnego (hiperonimu) w brzmieniu ze strony, np. `stpol.` (staropolskie), `środ.` (środowiskowe). Ma je 3 z 23 089 obiektów. Komórka pusta (brak listy) w ok. 86% wierszy. Przykład elementu: `["środ."]`. |
 | `hyphenations.parts` | JSON, lista list tekstów | Podział hasła na sylaby; jeden element to lista sylab, np. `["je","den"]`. Ma je każdy z 2 156 obiektów. Komórka pusta (brak listy) w ok. 98% wierszy. Przykład elementu: `["Pol", "ska"]`. |
 | `hyponyms.word` | JSON, lista tekstów | Hasło wyrazu podrzędnego (hiponimu), po jednym na element listy. Ma je każdy z 13 651 obiektów. Komórka pusta (brak listy) w ok. 98% wierszy. Przykład elementu: `"kasztel"`. |
-| `hyponyms.sense_index` | JSON, lista (tekst lub `null`) | Numer znaczenia hasła w polskim Wikisłowniku, którego dotyczy ta pozycja, np. `1.1`; przy kilku znaczeniach zakres lub lista, np. `1.1-2`. Ma je 13 649 z 13 651 obiektów. Komórka pusta (brak listy) w ok. 98% wierszy. Przykład elementu: `"1.1"`. |
-| `hyponyms.tags` | JSON, lista (lista tekstów lub `null`) | Cechy wyrazu podrzędnego (hiponimu) w znormalizowanej postaci angielskiej, np. `colloquial`, `obsolete`, `feminine`. Ma je 64 z 13 651 obiektów. Komórka pusta (brak listy) w ok. 98% wierszy. Przykład elementu: `["metaphoric"]`. |
-| `hyponyms.raw_tags` | JSON, lista (lista tekstów lub `null`) | Kwalifikatory wyrazu podrzędnego (hiponimu) w brzmieniu ze strony, np. `stpol.` (staropolskie), `środ.` (środowiskowe). Ma je 10 z 13 651 obiektów. Komórka pusta (brak listy) w ok. 98% wierszy. Przykład elementu: `["stpol."]`. |
-| `hyponyms.topics` | JSON, lista (lista tekstów lub `null`) | Dziedziny przypisane pozycji (angielskie nazwy), np. `history`, `region`, `medicine`. Ma je 17 z 13 651 obiektów. Komórka pusta (brak listy) w ok. 98% wierszy. Przykład elementu: `["medicine"]`. |
-| `meronyms.word` | JSON, lista tekstów | Hasło części hasła (meronimu), po jednym na element listy. Ma je każdy z 4 175 obiektów. Komórka pusta (brak listy) w ok. 99% wierszy. Przykład elementu: `"brzuch"`. |
-| `meronyms.sense_index` | JSON, lista (tekst lub `null`) | Numer znaczenia hasła w polskim Wikisłowniku, którego dotyczy ta pozycja, np. `1.1`; przy kilku znaczeniach zakres lub lista, np. `1.1-2`. Ma je 3 989 z 4 175 obiektów. Komórka pusta (brak listy) w ok. 99% wierszy. Przykład elementu: `"1.1"`. |
-| `meronyms.tags` | JSON, lista (lista tekstów lub `null`) | Cechy części hasła (meronimu) w znormalizowanej postaci angielskiej, np. `colloquial`, `obsolete`, `feminine`. Ma je 17 z 4 175 obiektów. Komórka pusta (brak listy) w ok. 99% wierszy. Przykład elementu: `["officially"]`. |
-| `meronyms.topics` | JSON, lista (lista tekstów lub `null`) | Dziedziny przypisane pozycji (angielskie nazwy), np. `history`, `region`, `medicine`. Ma je 3 z 4 175 obiektów. Komórka pusta (brak listy) w ok. 99% wierszy. Przykład elementu: `["history"]`. |
-| `meronyms.raw_tags` | JSON, lista (lista tekstów lub `null`) | Kwalifikatory części hasła (meronimu) w brzmieniu ze strony, np. `stpol.` (staropolskie), `środ.` (środowiskowe). Ma je 1 z 4 175 obiektów. Komórka pusta (brak listy) w ok. 99% wierszy. Przykład elementu: `["stpol."]`. |
 | `pos` | JSON, tekst | Część mowy po angielsku: `noun` (70 369), `adj` (22 577), `verb` (12 564), `name` (9 389), `adv`, `phrase`, `abbrev`, `proverb` i inne (25 wartości). |
 | `pos_title` | JSON, tekst | Część mowy po polsku jak na stronie: `rzeczownik` (64 437), `przymiotnik`, `czasownik`, `nazwa własna`, `przysłowie polskie` itd. (45 wartości; puste w 42 hasłach). |
 | `raw_tags` | JSON, lista tekstów | Cechy hasła w brzmieniu ze strony, np. `sposobu`, `dokonana`, `funkcji`, `rzeczownika` (200 wartości). Puste w ok. 98% wierszy. |
@@ -469,10 +463,7 @@ liście). Zasady są takie same jak w `kaikki_enwiktionary`.
 | `related.topics` | JSON, lista (lista tekstów lub `null`) | Dziedziny przypisane pozycji (angielskie nazwy), np. `history`, `region`, `medicine`. Ma je 342 z 536 785 obiektów. Komórka pusta (brak listy) w ok. 27% wierszy. Przykład elementu: `["mathematics"]`. |
 | `senses.glosses` | JSON, lista list tekstów | Definicja znaczenia. Każdy element jest listą z jednym tekstem; po jednym na znaczenie. Ma je każdy z 174 192 obiektów. Przykład elementu: `["wypowiadać na głos zapisane słowa"]`. |
 | `senses.sense_index` | JSON, lista (tekst lub `null`) | Numer znaczenia w polskim Wikisłowniku, np. `1.1`, `1.2`, `2.1` (pierwsza liczba to numer części mowy lub układu, druga numer znaczenia). Ma je 174 189 z 174 192 obiektów. Przykład elementu: `"1.1"`. |
-| `senses.examples` | JSON, lista (lista obiektów lub `null`) | Przykłady użycia znaczenia; lista obiektów z kluczami `text` (zdanie), `bold_text_offsets` (pozycje znaków wyróżnionego słowa), `ref` (przypis, np. źródło cytatu), `roman` (wersja z transliteracją), `translation` (tłumaczenie), `bold_translation_offsets` i `literal_meaning` (dosłowne znaczenie). Ma je 67 709 z 174 192 obiektów. Przykład elementu: `[{"text": "Jabłko to owoc.", "bold_text_offsets": [[7, 9]]}]`. |
 | `senses.id` | JSON, lista tekstów | Identyfikator znaczenia w Wiktextract, np. `pl-czytać-pl-verb-e-kPXjVg`. Ma je każdy z 174 192 obiektów. Przykład elementu: `"pl-czytać-pl-verb-e-kPXjVg"`. |
-| `senses.topics` | JSON, lista (lista tekstów lub `null`) | Dziedziny znaczenia (angielskie nazwy), np. `geography`, `medicine`, `botany`, `history`. Ma je 53 696 z 174 192 obiektów. Przykład elementu: `["cynology"]`. |
-| `senses.notes` | JSON, lista (lista tekstów lub `null`) | Uwagi do znaczenia, np. `zobacz też: Indeks:Polski - Imiona` czy uwagi o pisowni. Ma je 30 865 z 174 192 obiektów. Przykład elementu: `["zobacz też: Indeks:Polski - Rasy psów"]`. |
 | `senses.raw_tags` | JSON, lista (lista tekstów lub `null`) | Kwalifikatory znaczenia w brzmieniu ze strony, np. `stpol.`, `środ.`, `syst.`, `hydron.`. Ma je 5 434 z 174 192 obiektów. Przykład elementu: `["środ."]`. |
 | `senses.tags` | JSON, lista (lista tekstów lub `null`) | Cechy znaczenia po angielsku, np. `colloquial`, `obsolete`, `diminutive`, `metaphoric`, `dated`. Ma je 36 664 z 174 192 obiektów. Przykład elementu: `["offensive", "slang"]`. |
 | `senses.form_of` | JSON, lista (lista obiektów lub `null`) | Odesłanie do hasła bazowego, gdy znaczenie jest formą innego wyrazu; lista obiektów `word` (np. `być`). Ma je 3 098 z 174 192 obiektów. Przykład elementu: `[{"word": "star"}]`. |
@@ -480,19 +471,8 @@ liście). Zasady są takie same jak w `kaikki_enwiktionary`.
 | `senses.attestations` | JSON, lista (lista obiektów lub `null`) | Poświadczenia znaczenia; lista obiektów z kluczem `date`, np. `od 1850 r.`, `od XV wieku`. Ma je 53 z 174 192 obiektów. Przykład elementu: `[{"date": "od 1850 r."}]`. |
 | `sounds.ipa` | JSON, lista (tekst lub `null`) | Zapis wymowy w IPA. Ma je 103 105 z 204 068 obiektów. Komórka pusta (brak listy) w ok. 21% wierszy. Przykład elementu: `"ˈt͡ʃɨtat͡ɕ"`. |
 | `sounds.tags` | JSON, lista (lista tekstów lub `null`) | Oznaczenia wpisu: `Slavic-alphabet` (przy większości wpisów), `singular`, `plural`. Ma je 51 583 z 204 068 obiektów. Komórka pusta (brak listy) w ok. 21% wierszy. Przykład elementu: `["Slavic-alphabet"]`. |
-| `sounds.audio` | JSON, lista (tekst lub `null`) | Nazwa pliku z nagraniem w Wikimedia Commons, np. `Pl-jeden.ogg`. Ma je 100 621 z 204 068 obiektów. Komórka pusta (brak listy) w ok. 21% wierszy. Przykład elementu: `"Pl-czytać.ogg"`. |
-| `sounds.ogg_url` | JSON, lista (tekst lub `null`) | Adres nagrania w formacie OGG. Ma je 100 550 z 204 068 obiektów. Komórka pusta (brak listy) w ok. 21% wierszy. Przykład elementu: `"https://commons.wikimedia.org/wiki/Special:FilePath/Pl-w.ogg"`. |
-| `sounds.mp3_url` | JSON, lista (tekst lub `null`) | Adres nagrania w formacie MP3. Ma je 100 621 z 204 068 obiektów. Komórka pusta (brak listy) w ok. 21% wierszy. Przykład elementu: `"https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8d/Pl-w.ogg/Pl-w.ogg.mp3"`. |
-| `sounds.wav_url` | JSON, lista (tekst lub `null`) | Adres nagrania w formacie WAV. Ma je 73 701 z 204 068 obiektów. Komórka pusta (brak listy) w ok. 21% wierszy. Przykład elementu: `"https://commons.wikimedia.org/wiki/Special:FilePath/Tektyt.wav"`. |
-| `sounds.homophone` | JSON, lista (tekst lub `null`) | Homofon, czyli wyraz o takiej samej wymowie, np. `Bóg` przy `Bug`. Ma je 342 z 204 068 obiektów. Komórka pusta (brak listy) w ok. 21% wierszy. Przykład elementu: `"polska"`. |
-| `sounds.oga_url` | JSON, lista (tekst lub `null`) | Adres nagrania w formacie OGA. Ma je 71 z 204 068 obiektów. Komórka pusta (brak listy) w ok. 21% wierszy. Przykład elementu: `"https://commons.wikimedia.org/wiki/Special:FilePath/Pl-pa.oga"`. |
 | `sounds.sense_index` | JSON, lista (tekst lub `null`) | Numery znaczeń, do których pasuje ta wymowa (wypełnione tylko wtedy, gdy wymowa różni się między znaczeniami). Ma je 574 z 204 068 obiektów. Komórka pusta (brak listy) w ok. 21% wierszy. Przykład elementu: `"1.1"`. |
 | `synonyms.word` | JSON, lista tekstów | Hasło wyrazu bliskoznacznego (synonimu), po jednym na element listy. Ma je każdy z 111 745 obiektów. Komórka pusta (brak listy) w ok. 69% wierszy. Przykład elementu: `"warownia"`. |
-| `synonyms.sense_index` | JSON, lista (tekst lub `null`) | Numer znaczenia hasła w polskim Wikisłowniku, którego dotyczy ta pozycja, np. `1.1`; przy kilku znaczeniach zakres lub lista, np. `1.1-2`. Ma je 111 465 z 111 745 obiektów. Komórka pusta (brak listy) w ok. 69% wierszy. Przykład elementu: `"1.1"`. |
-| `synonyms.tags` | JSON, lista (lista tekstów lub `null`) | Cechy wyrazu bliskoznacznego (synonimu) w znormalizowanej postaci angielskiej, np. `colloquial`, `obsolete`, `feminine`. Ma je 10 096 z 111 745 obiektów. Komórka pusta (brak listy) w ok. 69% wierszy. Przykład elementu: `["neutral"]`. |
-| `synonyms.topics` | JSON, lista (lista tekstów lub `null`) | Dziedziny przypisane pozycji (angielskie nazwy), np. `history`, `region`, `medicine`. Ma je 849 z 111 745 obiektów. Komórka pusta (brak listy) w ok. 69% wierszy. Przykład elementu: `["history"]`. |
-| `synonyms.raw_tags` | JSON, lista (lista tekstów lub `null`) | Kwalifikatory wyrazu bliskoznacznego (synonimu) w brzmieniu ze strony, np. `stpol.` (staropolskie), `środ.` (środowiskowe). Ma je 489 z 111 745 obiektów. Komórka pusta (brak listy) w ok. 69% wierszy. Przykład elementu: `["stpol."]`. |
-| `synonyms.translation` | JSON, lista (tekst lub `null`) | Objaśnienie lub tłumaczenie podane na stronie przy wyrazu bliskoznacznego (synonimu). Ma je 1 z 111 745 obiektów. Komórka pusta (brak listy) w ok. 69% wierszy. Przykład elementu: `"gąsior wódki"`. |
 | `tags` | JSON, lista tekstów | Cechy hasła po angielsku: rodzaj (`masculine`, `feminine`, `neuter`, `inanimate`, `animate`), aspekt (`imperfective`, `perfective`), `transitive`, `reflexive`, `form-of` itd. (35 wartości). Puste w ok. 16% wierszy. |
 | `word` | JSON, tekst | Hasło. |
 | `dataset` | tekst | `kaikki_plwiktionary`. |
@@ -500,11 +480,15 @@ liście). Zasady są takie same jak w `kaikki_enwiktionary`.
 ### kaikki_enwiktionary (`kaikki_enwiktionary/records.tsv`, 200 176 wierszy)
 
 Polskie hasła angielskiego Wikisłownika. Tabela jest drugą, którą 00b
-przekształca: 18 kolumn z 00a, których wartością jest lista obiektów,
+przekształca: 17 kolumn z 00a, których wartością jest lista obiektów,
 zostało rozbitych na kolumny `kolumna.klucz`, a kolumny `lang`
-(zawsze `Polish`), `lang_code` (zawsze `pl`) i `wikipedia` (tytuły
-artykułów Wikipedii, 283 hasła) nie są zachowane. Tabela ma 123 kolumny
-(w 00a było 30).
+(zawsze `Polish`), `lang_code` (zawsze `pl`), `wikipedia` (tytuły
+artykułów Wikipedii, 283 hasła) i `meronyms` nie są zachowane. Z kluczy
+`antonyms`, `hypernyms`, `hyponyms` i `synonyms` pozostaje tylko `word`,
+a nie są zapisywane też `categories.kind`, `categories.parents`,
+`categories.source`, `senses.examples`, `senses.topics` oraz
+`sounds.audio`, `sounds.ogg_url`, `sounds.mp3_url` i `sounds.homophone`
+(zapis je przyjmuje). Tabela ma 97 kolumn (w 00a było 30).
 
 **Kolumny `kolumna.klucz`.** Komórka to lista JSON wartości jednego
 klucza, po jednej na każdy obiekt listy z 00a, w tej samej kolejności
@@ -525,12 +509,7 @@ gdyby obiekt miał klucz bez kolumny lub jawną wartość `null`.
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `antonyms.word` | JSON, lista tekstów | Hasło antonimu. Ma je każdy z 47 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"zły"`. |
-| `antonyms.source` | JSON, lista (tekst lub `null`) | Skąd pochodzi pozycja antonimu: strona tezaurusa Wikisłownika, np. `Thesaurus:mierny`. Ma je 41 z 47 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"Thesaurus:dobry"`. |
-| `antonyms.tags` | JSON, lista (lista tekstów lub `null`) | Cechy antonimu po angielsku, np. `noun`, `perfective`, `colloquial`. Ma je 4 z 47 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `["perfective"]`. |
 | `categories.name` | JSON, lista tekstów | Nazwa kategorii hasła, np. `People`, `Pages with entries`. Ma je każdy z 4 593 obiektów. Komórka pusta (brak listy) w ok. 99% wierszy. Przykład elementu: `"Espionage"`. |
-| `categories.kind` | JSON, lista tekstów | Rodzaj kategorii; zawsze `other`. Ma je każdy z 4 593 obiektów. Komórka pusta (brak listy) w ok. 99% wierszy. Przykład elementu: `"other"`. |
-| `categories.parents` | JSON, lista pustych list | Kategorie nadrzędne; zawsze `[]`. Ma je każdy z 4 593 obiektów. Komórka pusta (brak listy) w ok. 99% wierszy. Przykład elementu: `[]`. |
-| `categories.source` | JSON, lista tekstów | Skąd kategoria pochodzi; zawsze `w+disamb`. Ma je każdy z 4 593 obiektów. Komórka pusta (brak listy) w ok. 99% wierszy. Przykład elementu: `"w+disamb"`. |
 | `categories.orig` | JSON, lista (tekst lub `null`) | Pierwotna nazwa kategorii z przedrostkiem języka, np. `pl:People`. Ma je 2 844 z 4 593 obiektów. Komórka pusta (brak listy) w ok. 99% wierszy. Przykład elementu: `"pl:Espionage"`. |
 | `categories.langcode` | JSON, lista (tekst lub `null`) | Kod języka kategorii; zawsze `pl`. Ma je 2 844 z 4 593 obiektów. Komórka pusta (brak listy) w ok. 99% wierszy. Przykład elementu: `"pl"`. |
 | `categories._dis` | JSON, lista tekstów | Techniczne pole `_dis` z Wiktextract: liczby rozdzielone spacją, np. `0 0 0`; źródło go nie opisuje. Ma je każdy z 4 593 obiektów. Komórka pusta (brak listy) w ok. 99% wierszy. Przykład elementu: `"0 0"`. |
@@ -572,25 +551,15 @@ gdyby obiekt miał klucz bez kolumny lub jawną wartość `null`.
 | `head_templates.args` | JSON, lista obiektów | Argumenty szablonu nagłówka (obiekt), np. `{"1":"pl","2":"verb form"}`. Ma je każdy z 199 407 obiektów. Przykład elementu: `{"1": "m-in"}`. |
 | `head_templates.expansion` | JSON, lista tekstów | Tekst nagłówka hasła po rozwinięciu szablonu. Ma je każdy z 199 407 obiektów. Przykład elementu: `"gratis m inan"`. |
 | `hypernyms.word` | JSON, lista tekstów | Hasło hiperonimu. Ma je każdy z 11 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"duchowny"`. |
-| `hypernyms.source` | JSON, lista tekstów | Skąd pochodzi pozycja hiperonimu: strona tezaurusa Wikisłownika, np. `Thesaurus:mierny`. Ma je każdy z 11 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"Thesaurus:ksiądz"`. |
-| `hypernyms._dis1` | JSON, lista tekstów | Techniczne pole `_dis1` z Wiktextract przy pozycji hiperonimu: liczby rozdzielone spacją, np. `0 0`; źródło go nie opisuje. Ma je każdy z 11 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"0 0 0 0 0 0 0"`. |
 | `hyphenation` | JSON, lista tekstów | Podział na sylaby jako teksty (puste w ok. 7%). |
 | `hyphenations.parts` | JSON, lista list tekstów | Podział hasła na sylaby; jeden element to lista sylab. Ma 837 wpisów `[please specify syllabification]`. Ma je każdy z 185 742 obiektów. Komórka pusta (brak listy) w ok. 7% wierszy. Przykład elementu: `["gra‧tis"]`. |
 | `hyponyms.word` | JSON, lista tekstów | Hasło hiponimu. Ma je każdy z 42 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"blant"`. |
-| `hyponyms.source` | JSON, lista tekstów | Skąd pochodzi pozycja hiponimu: strona tezaurusa Wikisłownika, np. `Thesaurus:mierny`. Ma je każdy z 42 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"Thesaurus:marihuana"`. |
-| `hyponyms._dis1` | JSON, lista tekstów | Techniczne pole `_dis1` z Wiktextract przy pozycji hiponimu: liczby rozdzielone spacją, np. `0 0`; źródło go nie opisuje. Ma je każdy z 42 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"0 0"`. |
 | `inflection_templates.name` | JSON, lista tekstów | Nazwa szablonu odmiany, np. `pl-decl-noun-m-pr`, `pl-decl-noun-f`, `pl-adecl`. Ma je każdy z 76 238 obiektów. Komórka pusta (brak listy) w ok. 62% wierszy. Przykład elementu: `"pl-decl-noun-m-in"`. |
 | `inflection_templates.args` | JSON, lista obiektów | Argumenty szablonu odmiany (obiekt), np. `{"tantum":"s"}`; w 40 427 przypadkach `{}`. Ma je każdy z 76 238 obiektów. Komórka pusta (brak listy) w ok. 62% wierszy. Przykład elementu: `{}`. |
 | `info_templates.args` | JSON, lista obiektów | Argumenty szablonu informacyjnego (obiekt), np. `{"1":"pl","2":"gen"}`. Ma je każdy z 73 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `{"1": "pl", "2": "gen"}`. |
 | `info_templates.name` | JSON, lista tekstów | Nazwa szablonu informacyjnego; zawsze `+obj` (rząd przypadka). Ma je każdy z 73 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"+obj"`. |
 | `info_templates.extra_data` | JSON, lista obiektów | Dodatkowe dane szablonu: `tags` z cechą (np. `genitive`) lub `words`. Ma je każdy z 73 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `{"tags": ["genitive"]}`. |
 | `info_templates.expansion` | JSON, lista tekstów | Tekst, w który szablon się rozwija, np. `[with genitive]`. Ma je każdy z 73 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"[with genitive]"`. |
-| `meronyms.word` | JSON, lista tekstów | Hasło meronimu. Ma je każdy z 19 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"cewka moczowa"`. |
-| `meronyms.source` | JSON, lista (tekst lub `null`) | Skąd pochodzi pozycja meronimu: strona tezaurusa Wikisłownika, np. `Thesaurus:mierny`. Ma je 3 z 19 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"Thesaurus:prącie"`. |
-| `meronyms._dis1` | JSON, lista tekstów | Techniczne pole `_dis1` z Wiktextract przy pozycji meronimu: liczby rozdzielone spacją, np. `0 0`; źródło go nie opisuje. Ma je każdy z 19 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"0 0"`. |
-| `meronyms.sense` | JSON, lista (tekst lub `null`) | Opis znaczenia lub grupy, do której należy pozycja meronimu, po angielsku. Ma je 16 z 19 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"constituent settlements of the rural gmina"`. |
-| `meronyms.english` | JSON, lista (tekst lub `null`) | Angielskie objaśnienie pozycji meronimu. Ma je 16 z 19 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"village"`. |
-| `meronyms.translation` | JSON, lista (tekst lub `null`) | Tłumaczenie pozycji meronimu (w danych takie samo jak `english`). Ma je 16 z 19 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"village"`. |
 | `original_title` | JSON, tekst | Pojawia się w sześciu rekordach, np. `a/languages M to Z`. |
 | `pos` | JSON, tekst | Część mowy: `noun`, `verb`, `name`, `adj` i inne (ok. 20 wartości). |
 | `related.tags` | JSON, lista (lista tekstów lub `null`) | Cechy wyrazu pokrewnego po angielsku, np. `noun`, `perfective`, `colloquial`. Ma je 43 257 z 44 365 obiektów. Komórka pusta (brak listy) w ok. 96% wierszy. Przykład elementu: `["adverb"]`. |
@@ -609,12 +578,10 @@ gdyby obiekt miał klucz bez kolumny lub jawną wartość `null`.
 | `senses.antonyms` | JSON, lista (lista obiektów lub `null`) | Antonimy przypisane znaczeniu; jeden element to lista obiektów z kluczami `word`, a czasem `source`, `tags`, `sense`. Ma je 3 656 z 267 966 obiektów. Przykład elementu: `[{"word": "odpłatnie"}, {"word": "płatnie"}]`. |
 | `senses.derived` | JSON, lista (lista obiektów lub `null`) | Wyrazy pochodne przypisane znaczeniu; jeden element to lista obiektów z kluczami `word`, a czasem `source`, `tags`, `sense`. Ma je 8 957 z 267 966 obiektów. Przykład elementu: `[{"tags": ["adjective"], "word": "quizowy"}]`. |
 | `senses.categories` | JSON, lista (lista obiektów lub `null`) | Kategorie znaczenia; lista obiektów `name`, `kind`, `parents`, `source`, `orig`, ... (puste `[]` w 13 707 znaczeniach). Ma je 255 941 z 267 966 obiektów. Przykład elementu: `[{"name": "Biecz Polish", "kind": "other", "parents": [], "source": "w"}]`. |
-| `senses.topics` | JSON, lista (lista tekstów lub `null`) | Dziedziny znaczenia po angielsku, np. `law`, `military`. Ma je 21 618 z 267 966 obiektów. Przykład elementu: `["hobbies", "hunting", "lifestyle"]`. |
 | `senses.raw_glosses` | JSON, lista (lista tekstów lub `null`) | Definicje z kwalifikatorami w nawiasie, np. `(reflexive with się, colloquial) ...`. Ma je 103 199 z 267 966 obiektów. Przykład elementu: `["(hunting) male fox or badger"]`. |
 | `senses.qualifier` | JSON, lista (tekst lub `null`) | Kwalifikator dialektu lub zakresu, np. `Near Masovian`, `Central Greater Poland`. Ma je 7 227 z 267 966 obiektów. Przykład elementu: `"children's games"`. |
 | `senses.wikipedia` | JSON, lista (lista tekstów lub `null`) | Tytuły artykułów Wikipedii powiązanych ze znaczeniem. Ma je 386 z 267 966 obiektów. Przykład elementu: `["History of Polish orthography"]`. |
 | `senses.related` | JSON, lista (lista obiektów lub `null`) | Wyrazy pokrewne przypisane znaczeniu; jeden element to lista obiektów z kluczami `word`, a czasem `source`, `tags`, `sense`. Ma je 16 672 z 267 966 obiektów. Przykład elementu: `[{"tags": ["noun"], "word": "abandonware"}]`. |
-| `senses.examples` | JSON, lista (lista obiektów lub `null`) | Przykłady użycia; lista obiektów z `text` i innymi kluczami. Ma je 11 298 z 267 966 obiektów. Przykład elementu: `[{"text": "a- + społeczny → aspołeczny", "type": "example"}]`. |
 | `senses.coordinate_terms` | JSON, lista (lista obiektów lub `null`) | Terminy współrzędne przypisane znaczeniu; jeden element to lista obiektów z kluczami `word`, a czasem `source`, `tags`, `sense`. Ma je 1 497 z 267 966 obiektów. Przykład elementu: `[{"word": "poronienie"}]`. |
 | `senses.form_of` | JSON, lista (lista obiektów lub `null`) | Odesłanie do hasła, którego formą jest znaczenie; lista obiektów `word`, np. `iść`. Ma je 101 226 z 267 966 obiektów. Przykład elementu: `[{"word": "kuna"}]`. |
 | `senses.alt_of` | JSON, lista (lista obiektów lub `null`) | Odesłanie do hasła, którego wariantem jest znaczenie; lista obiektów `word`. Ma je 8 745 z 267 966 obiektów. Przykład elementu: `[{"word": "no", "extra": "yes"}]`. |
@@ -633,17 +600,8 @@ gdyby obiekt miał klucz bez kolumny lub jawną wartość `null`.
 | `sounds.rhymes` | JSON, lista (tekst lub `null`) | Rym (końcówka), np. `-aɲɛ`. Ma je 179 430 z 426 431 obiektów. Przykład elementu: `"-atis"`. |
 | `sounds.tags` | JSON, lista (lista tekstów lub `null`) | Cechy wymowy: `Middle`, `Polish` (polszczyzna średniopolska), `Łowicz`, `standard`. Ma je 8 514 z 426 431 obiektów. Przykład elementu: `["Middle", "Polish"]`. |
 | `sounds.note` | JSON, lista (tekst lub `null`) | Uwaga do wymowy, np. `normal speech`, `prescriptive`. Ma je 42 011 z 426 431 obiektów. Przykład elementu: `"Kuyavia"`. |
-| `sounds.homophone` | JSON, lista (tekst lub `null`) | Homofon, np. `Kurz`, `Bóg`. Ma je 15 635 z 426 431 obiektów. Przykład elementu: `"a"`. |
 | `sounds.other` | JSON, lista (tekst lub `null`) | Inny zapis wymowy (3 wpisy), np. `/piˈsi/`. Ma je 3 z 426 431 obiektów. Przykład elementu: `"/piˈsi/"`. |
-| `sounds.audio` | JSON, lista (tekst lub `null`) | Nazwa pliku z nagraniem (6 wpisów), np. `LL-Q809 (pol)-Poemat-siekierka.wav`. Ma je 6 z 426 431 obiektów. Przykład elementu: `"LL-Q809 (pol)-KaMan-cukinię.wav"`. |
-| `sounds.ogg_url` | JSON, lista (tekst lub `null`) | Adres nagrania w formacie OGG (6 wpisów). Ma je 6 z 426 431 obiektów. |
-| `sounds.mp3_url` | JSON, lista (tekst lub `null`) | Adres nagrania w formacie MP3 (6 wpisów). Ma je 6 z 426 431 obiektów. |
 | `source` | JSON, tekst | Pojawia się w pięciu rekordach, np. `thesaurus`. |
 | `synonyms.word` | JSON, lista tekstów | Hasło synonimu. Ma je każdy z 1 440 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"bladź"`. |
-| `synonyms.source` | JSON, lista (tekst lub `null`) | Skąd pochodzi pozycja synonimu: strona tezaurusa Wikisłownika, np. `Thesaurus:mierny`. Ma je 1 426 z 1 440 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"Thesaurus:prostytutka"`. |
-| `synonyms._dis1` | JSON, lista tekstów | Techniczne pole `_dis1` z Wiktextract przy pozycji synonimu: liczby rozdzielone spacją, np. `0 0`; źródło go nie opisuje. Ma je każdy z 1 440 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"0 0"`. |
-| `synonyms.tags` | JSON, lista (lista tekstów lub `null`) | Cechy synonimu po angielsku, np. `noun`, `perfective`, `colloquial`. Ma je 629 z 1 440 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `["dialectal", "imperfective"]`. |
-| `synonyms.english` | JSON, lista (tekst lub `null`) | Angielskie objaśnienie pozycji synonimu. Ma je 1 z 1 440 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"around"`. |
-| `synonyms.translation` | JSON, lista (tekst lub `null`) | Tłumaczenie pozycji synonimu (w danych takie samo jak `english`). Ma je 1 z 1 440 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"around"`. |
 | `word` | JSON, tekst | Hasło. |
 | `dataset` | tekst | `kaikki_enwiktionary`. |

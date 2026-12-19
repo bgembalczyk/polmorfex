@@ -105,6 +105,13 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   `parse_error`, `raw_xml`), a kolumny `member`, `layer`, `node_path` i
   `tag` nie są zachowywane
   ([`ccpl_table.py`](src/polmorfex/pipeline/ccpl_table.py)).
+  Tabela KORBA jest podzielona według `layer` na trzy tabele
+  (`ann_morphosyntax`, `ann_segmentation`, `text`) i ma kolumnę
+  `member`, która rozróżnia dokumenty; 00c paruje wiersze
+  morfosyntaktyczne i segmentacji tego samego dokumentu.
+  Tabele `kaikki_*` zachowują z list pokrewnych wyrazów (`synonyms`,
+  `antonyms`, `hypernyms`, `hyponyms`) tylko `word`, a nie mają
+  `holonyms`, `meronyms` i kluczy nieczytanych przez 00c.
   Tabele CCPL i NKJP1M mają wiersz na token: `sentence` to numer rekordu
   (zdania) w 00a, liczony od 1 po wszystkich plikach źródła, a
   `token_index` numer tokenu w zdaniu; komórki zdania, które nie należą
