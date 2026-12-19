@@ -126,8 +126,8 @@ tables:
     path: korba/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 12473
-    sha256: fb6f4c39aff4525a9a6168e333adc5026ac0299afa8b93f2af78b8088c889172
+    bytes: 13373
+    sha256: eaf2cf1b3f0e67fbf94ab91c9fcdf001a0b3ee0c0f64c322cd3c31ce890b2d67
     columns:
     - form
     - lemma

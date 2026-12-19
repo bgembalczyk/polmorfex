@@ -201,13 +201,62 @@ tables:
     - affix
     - dataset
     - sources
-  korba/sample_records.tsv:
-    path: korba/sample_records.tsv
+  korba/sample_ann_morphosyntax.tsv:
+    path: korba/sample_ann_morphosyntax.tsv
     storage: git
-    rows: 163
-    bytes: 288031
-    sha256: 8d1b8e98cd3c9c417aa33db20da1c51a62001fe53f68b86adfc2db85cb8a5b59
+    rows: 91
+    bytes: 299568
+    sha256: c8afab76d14d33d77ce872a7685e77126c6d1b6a83494cc573c2dc838924a330
     columns:
+    - member
+    - layer
+    - id
+    - record.attributes.{http://www.w3.org/XML/1998/namespace}id
+    - record.attributes.corresp
+    - record.attributes.{http://www.nkjp.pl/ns/1.0}nps
+    - record.attributes.{http://www.nkjp.pl/ns/1.0}rejected
+    - record.attributes.{http://www.nkjp.pl/ns/1.0}manual
+    - record.attributes.n
+    - record.attributes.type
+    - record.children.tag
+    - record.children.attributes
+    - record.children.text
+    - record.children.tail
+    - record.children.children
+    - dataset
+    - sources
+  korba/sample_ann_segmentation.tsv:
+    path: korba/sample_ann_segmentation.tsv
+    storage: git
+    rows: 777
+    bytes: 188325
+    sha256: c142aedba9de984215c9486dd6318d5023740af22817cd420eca61635b41d658
+    columns:
+    - member
+    - layer
+    - id
+    - record.attributes.{http://www.w3.org/XML/1998/namespace}id
+    - record.attributes.corresp
+    - record.attributes.{http://www.nkjp.pl/ns/1.0}nps
+    - record.attributes.{http://www.nkjp.pl/ns/1.0}rejected
+    - record.attributes.{http://www.nkjp.pl/ns/1.0}manual
+    - record.attributes.n
+    - record.attributes.type
+    - record.children.tag
+    - record.children.attributes
+    - record.children.text
+    - record.children.tail
+    - record.children.children
+    - dataset
+    - sources
+  korba/sample_text.tsv:
+    path: korba/sample_text.tsv
+    storage: git
+    rows: 100
+    bytes: 81167
+    sha256: 234a1bfd25f5190c02c9bade83d0e8ee400ff3ca806b488a88aeaec27329eed1
+    columns:
+    - member
     - layer
     - id
     - record.attributes.{http://www.w3.org/XML/1998/namespace}id
