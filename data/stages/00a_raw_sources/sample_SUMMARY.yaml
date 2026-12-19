@@ -145,35 +145,35 @@ tables:
     - record
     - dataset
     - sources
-  it_english_borrowings/LICENSE.txt/sample_lines.tsv:
-    path: it_english_borrowings/LICENSE.txt/sample_lines.tsv
+  it_english_borrowings/LICENSE.txt/sample_lines.jsonl:
+    path: it_english_borrowings/LICENSE.txt/sample_lines.jsonl
     storage: git
     rows: 674
-    bytes: 67501
-    sha256: 60536c9fd3c308111fb82dd062ac0a7aaa17c234d5c547b96a98546cd38bbffd
+    bytes: 95783
+    sha256: cbef8f8480ed7db2b7b2b18da6de024b4b24e601e1685a2fb0be7d04efb7a329
     columns:
     - line
     - text
     - dataset
     - sources
-  it_english_borrowings/borrowings.tsv/sample_records.tsv:
-    path: it_english_borrowings/borrowings.tsv/sample_records.tsv
+  it_english_borrowings/borrowings.tsv/sample_records.jsonl:
+    path: it_english_borrowings/borrowings.tsv/sample_records.jsonl
     storage: git
     rows: 150
-    bytes: 12199
-    sha256: f899990d9637603031f0dbc85e89b546cbf9d10d11c286b2e94feb96c535a8c1
+    bytes: 23247
+    sha256: 8fa54528711303511f27aea643d1bab15f209a6f377fa98a0513ddfa2e22ba4b
     columns:
     - english
     - polonized
     - polish_equivalent
     - dataset
     - sources
-  it_english_borrowings/upstream-readme.txt/sample_lines.tsv:
-    path: it_english_borrowings/upstream-readme.txt/sample_lines.tsv
+  it_english_borrowings/upstream-readme.txt/sample_lines.jsonl:
+    path: it_english_borrowings/upstream-readme.txt/sample_lines.jsonl
     storage: git
     rows: 166
-    bytes: 15552
-    sha256: 0d0dd6f955119ae291059c15699d6bacffdc151445c90d6a8431ca6f0155e00b
+    bytes: 22498
+    sha256: 2ecc5bd9240efc87333ae69a164795fa17d7e3e0f6efa6aaadaf21ab8b0cf3fc
     columns:
     - line
     - text
