@@ -53,8 +53,8 @@ tables:
     - record
     - dataset
     - sources
-  it_english_borrowings/borrowings.tsv/sample_records.jsonl:
-    path: it_english_borrowings/borrowings.tsv/sample_records.jsonl
+  it_english_borrowings/sample_records.jsonl:
+    path: it_english_borrowings/sample_records.jsonl
     storage: git
     rows: 150
     bytes: 26397
@@ -65,8 +65,8 @@ tables:
     - polish_equivalent
     - dataset
     - sources
-  kaikki_enwiktionary/enwiktionary-pl.jsonl.gz/sample_records.jsonl:
-    path: kaikki_enwiktionary/enwiktionary-pl.jsonl.gz/sample_records.jsonl
+  kaikki_enwiktionary/sample_records.jsonl:
+    path: kaikki_enwiktionary/sample_records.jsonl
     storage: git
     rows: 46
     bytes: 299398
@@ -103,8 +103,8 @@ tables:
     - word
     - dataset
     - sources
-  kaikki_plwiktionary/plwiktionary-pl.jsonl.gz/sample_records.jsonl:
-    path: kaikki_plwiktionary/plwiktionary-pl.jsonl.gz/sample_records.jsonl
+  kaikki_plwiktionary/sample_records.jsonl:
+    path: kaikki_plwiktionary/sample_records.jsonl
     storage: git
     rows: 61
     bytes: 299884
@@ -135,8 +135,8 @@ tables:
     - word
     - dataset
     - sources
-  klauze_dog_names/names.tsv/sample_records.jsonl:
-    path: klauze_dog_names/names.tsv/sample_records.jsonl
+  klauze_dog_names/sample_records.jsonl:
+    path: klauze_dog_names/sample_records.jsonl
     storage: git
     rows: 0
     bytes: 0
@@ -148,8 +148,8 @@ tables:
     - affix
     - dataset
     - sources
-  korba/korba_xml.zip/sample_records.jsonl:
-    path: korba/korba_xml.zip/sample_records.jsonl
+  korba/sample_records.jsonl:
+    path: korba/sample_records.jsonl
     storage: git
     rows: 66
     bytes: 299397
@@ -163,8 +163,8 @@ tables:
     - record
     - dataset
     - sources
-  morphynet/pol.derivational.v1.tsv/sample_records.jsonl:
-    path: morphynet/pol.derivational.v1.tsv/sample_records.jsonl
+  morphynet/sample_records.jsonl:
+    path: morphynet/sample_records.jsonl
     storage: git
     rows: 196
     bytes: 40106
@@ -178,8 +178,8 @@ tables:
     - affix_type
     - dataset
     - sources
-  mtg_sociolect_wojcik/slownik.txt/sample_dictionary_entries.jsonl:
-    path: mtg_sociolect_wojcik/slownik.txt/sample_dictionary_entries.jsonl
+  mtg_sociolect_wojcik/sample_dictionary_entries.jsonl:
+    path: mtg_sociolect_wojcik/sample_dictionary_entries.jsonl
     storage: git
     rows: 0
     bytes: 0
@@ -247,8 +247,8 @@ tables:
     - tokens
     - dataset
     - sources
-  obserwatorium_uw/entries.jsonl/sample_records.jsonl:
-    path: obserwatorium_uw/entries.jsonl/sample_records.jsonl
+  obserwatorium_uw/sample_records.jsonl:
+    path: obserwatorium_uw/sample_records.jsonl
     storage: git
     rows: 0
     bytes: 0
@@ -264,8 +264,8 @@ tables:
     - url
     - dataset
     - sources
-  plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_lexical_entries.jsonl:
-    path: plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_lexical_entries.jsonl
+  plwordnet/sample_lexical_entries.jsonl:
+    path: plwordnet/sample_lexical_entries.jsonl
     storage: git
     rows: 159
     bytes: 234112
@@ -279,8 +279,8 @@ tables:
     - record
     - dataset
     - sources
-  plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_synsets.jsonl:
-    path: plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_synsets.jsonl
+  plwordnet/sample_synsets.jsonl:
+    path: plwordnet/sample_synsets.jsonl
     storage: git
     rows: 183
     bytes: 207591
@@ -292,8 +292,8 @@ tables:
     - record
     - dataset
     - sources
-  polimorf/polimorf-20261115.tab.gz/sample_records.jsonl:
-    path: polimorf/polimorf-20261115.tab.gz/sample_records.jsonl
+  polimorf/sample_records.jsonl:
+    path: polimorf/sample_records.jsonl
     storage: git
     rows: 850
     bytes: 159691
@@ -306,8 +306,8 @@ tables:
     - qualifier
     - dataset
     - sources
-  polish_wfn/polish-wfn-0.5.zip/sample_records.jsonl:
-    path: polish_wfn/polish-wfn-0.5.zip/sample_records.jsonl
+  polish_wfn/sample_records.jsonl:
+    path: polish_wfn/sample_records.jsonl
     storage: git
     rows: 0
     bytes: 0
@@ -434,8 +434,8 @@ tables:
     - nullable
     - dataset
     - sources
-  psychatog_mtg_slang/page.json/sample_paragraphs.jsonl:
-    path: psychatog_mtg_slang/page.json/sample_paragraphs.jsonl
+  psychatog_mtg_slang/sample_paragraphs.jsonl:
+    path: psychatog_mtg_slang/sample_paragraphs.jsonl
     storage: git
     rows: 0
     bytes: 0
@@ -448,8 +448,8 @@ tables:
     - strong
     - dataset
     - sources
-  sgjp/sgjp-20261115.tab.gz/sample_records.jsonl:
-    path: sgjp/sgjp-20261115.tab.gz/sample_records.jsonl
+  sgjp/sample_records.jsonl:
+    path: sgjp/sample_records.jsonl
     storage: git
     rows: 759
     bytes: 136455
@@ -462,8 +462,8 @@ tables:
     - qualifier
     - dataset
     - sources
-  unisegments_metamorphosis/pol-Metamorphosis.useg/sample_records.jsonl:
-    path: unisegments_metamorphosis/pol-Metamorphosis.useg/sample_records.jsonl
+  unisegments_metamorphosis/sample_records.jsonl:
+    path: unisegments_metamorphosis/sample_records.jsonl
     storage: git
     rows: 200
     bytes: 118378
@@ -476,8 +476,8 @@ tables:
     - annotation_json
     - dataset
     - sources
-  wiktionary_prefixes/prefixes.tsv/sample_records.jsonl:
-    path: wiktionary_prefixes/prefixes.tsv/sample_records.jsonl
+  wiktionary_prefixes/sample_records.jsonl:
+    path: wiktionary_prefixes/sample_records.jsonl
     storage: git
     rows: 317
     bytes: 119593
@@ -494,8 +494,8 @@ tables:
     - revid_en
     - revid_pl
     - dataset
-  wiktionary_suffixes/suffixes.tsv/sample_records.jsonl:
-    path: wiktionary_suffixes/suffixes.tsv/sample_records.jsonl
+  wiktionary_suffixes/sample_records.jsonl:
+    path: wiktionary_suffixes/sample_records.jsonl
     storage: git
     rows: 100
     bytes: 31609
@@ -513,8 +513,8 @@ tables:
     - revid_en
     - revid_pl
     - dataset
-  zabawa_english_loans/loans.tsv/sample_records.jsonl:
-    path: zabawa_english_loans/loans.tsv/sample_records.jsonl
+  zabawa_english_loans/sample_records.jsonl:
+    path: zabawa_english_loans/sample_records.jsonl
     storage: git
     rows: 548
     bytes: 82451
