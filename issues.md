@@ -186,9 +186,18 @@ Analiza (stan `HEAD` po `4ea9111`):
 
 ### REF-05 — `compound_detection/__init__.py` bez importów spoza pakietu
 
-- [ ] Usunąć z `src/polmorfex/pipeline/compound_detection/__init__.py`
+- [x] Usunąć z `src/polmorfex/pipeline/compound_detection/__init__.py`
   importy (i odpowiadające im wpisy w `__all__`) pochodzące spoza
   `src/polmorfex/pipeline/compound_detection/`.
+
+Wykonano 2026-12-19: w `src/polmorfex/pipeline/__init__.py` import `Chain`
+przepięty na `polmorfex.pipeline.types` (publiczne API `polmorfex.pipeline`
+bez zmian), następnie usunięto z pakietu `compound_detection` re-eksporty
+`COMPOUND_COLUMNS`, `PREFIX_SUFFIX_TABLE`, `PREFIX_TABLE`, `SUFFIX_TABLE`,
+`Chain`, `ParentRel`. Weryfikacja: `ruff check --fix`, `ruff format`,
+`mypy --strict src tests`, `pytest` (237 passed) oraz import pakietu
+`polmorfex.pipeline` — wszystko przechodzi; `runner.py` i testy nie
+importowały re-eksportów.
 
 Analiza (stan `HEAD` po `315fe6e`):
 
