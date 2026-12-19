@@ -263,19 +263,24 @@ tables:
   korba/sample_records.tsv:
     path: korba/sample_records.tsv
     storage: git
-    rows: 107
-    bytes: 244765
-    sha256: d26e78d4fb70bb46deedd82bf23066fde9478ff5c444d47b0cb0af6a17b9adef
+    rows: 163
+    bytes: 288031
+    sha256: 8d1b8e98cd3c9c417aa33db20da1c51a62001fe53f68b86adfc2db85cb8a5b59
     columns:
     - layer
-    - node_path
-    - tag
     - id
-    - record.tag
-    - record.attributes
-    - record.text
-    - record.tail
-    - record.children
+    - record.attributes.{http://www.w3.org/XML/1998/namespace}id
+    - record.attributes.corresp
+    - record.attributes.{http://www.nkjp.pl/ns/1.0}nps
+    - record.attributes.{http://www.nkjp.pl/ns/1.0}rejected
+    - record.attributes.{http://www.nkjp.pl/ns/1.0}manual
+    - record.attributes.n
+    - record.attributes.type
+    - record.children.tag
+    - record.children.attributes
+    - record.children.text
+    - record.children.tail
+    - record.children.children
     - dataset
     - sources
   morphynet/sample_records.tsv:
