@@ -1038,8 +1038,9 @@ Zawartość: stałe `MTG_ENTRY` i `MTG_METADATA` (używana w
 
 Proponowany układ: `constants.py` (`MTG_*`), `functions.py`
 (`wordpress_tokens`), jeden plik na klasę (`slangu_pl_reader.py` itd.).
-`wordpress_tokens` woła rekurencyjnie sam siebie i `PsychatogMtgSlangReader`,
-więc ten plik klasy importuje `functions.py`, nie odwrotnie.
+`wordpress_tokens` woła `PsychatogMtgSlangReader` (w `read`) oraz
+`pipeline/source_words.py`, więc plik tej klasy importuje `functions.py`,
+nie odwrotnie.
 `SlanguPlReader` to 5-linijkowa podklasa `SlangDictionaryReader` (z
 `readers/base`) bez metod; przy niej obowiązuje uwaga o cienkich
 podklasach z REF-22.
