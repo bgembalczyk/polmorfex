@@ -128,7 +128,7 @@ Analiza (stan `HEAD` po `d0be8a4`):
 
 ### REF-04 — podział `detect_compounds`
 
-- [ ] Podzielić `detect_compounds` w
+- [x] Podzielić `detect_compounds` w
   `src/polmorfex/pipeline/compound_detection/functions.py` na mniejsze
   fragmenty.
 
