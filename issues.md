@@ -603,6 +603,288 @@ Analiza (stan `HEAD` po `e3e4bf7`):
   poprawkę zawiera aktualna wersja pliku); zatwierdzić osobno przez
   `git -C agents`.
 
+### REF-14..REF-19 — podział sześciu dużych modułów `pipeline/` na pakiety
+
+Zlecenie: podzielić na moduły z osobnymi plikami dla stałych, funkcji
+pomocniczych, klas danych, typów i każdej z klas (tak jak zrobiono dla
+`words/`, `morph_stats/` itd.) pliki: `source_words.py` (942 linie),
+`raw_sources.py` (680), `normalized_words.py` (465), `runner.py` (412),
+`run_manifest.py` (334) i `parsed_sources.py` (264). Każdy plik `X.py`
+staje się pakietem `pipeline/X/`, a `__init__.py` re-eksportuje to samo
+publiczne API co dziś.
+
+#### Wspólne ustalenia (dotyczą wszystkich sześciu zadań)
+
+Analiza (stan `HEAD` po `3e9827f`):
+
+- Kolejność prac od liści do korzenia, bo moduły zależą od siebie:
+  `normalized_words` (REF-19) → `parsed_sources` (REF-18, importuje
+  `normalize_words`) → `raw_sources` (REF-17, importuje `escape` z
+  `parsed_sources`) → `source_words` (REF-14) → `run_manifest` (REF-16) →
+  `runner` (REF-15, importuje wszystkie pozostałe). Każdy plik w osobnym
+  commicie, żeby dało się je zrecenzować.
+- Konwencja z `1cc89e9`: aliasy `type` idą do `pipeline/types.py`, a nie do
+  `X/types.py`; stałe wspólne dla kilku pakietów do `pipeline/constants.py`;
+  małe klasy danych do jednego `X/dataclasses.py`; klasy z logiką (metody)
+  do osobnych plików; `__init__.py` re-eksportuje tylko nazwy własne pakietu
+  (zob. REF-05 i REF-08..REF-13; nie dopisywać nowych re-eksportów z
+  `pipeline.types` / `pipeline.constants`).
+- Rejestry nie mogą leżeć w `constants.py`: `SOURCE_READERS`
+  (`source_words`) i `ADAPTERS` (`normalized_words`) są słownikami
+  odwołującymi się do funkcji (z `partial`), więc stałe zależałyby od
+  funkcji, a funkcje od stałych (cykl). Umieścić je w osobnym
+  `registry.py`, który importuje funkcje (wiki dopuszcza `registry.py` przy
+  cyklach). Pozostałe stałe (`HEADERLESS` w `raw_sources` zależy tylko od
+  `MORFEUSZ_COLUMNS`) mogą zostać w `constants.py`.
+- Powtórzenia w tych sześciu plikach (do świadomej decyzji, nie do ślepego
+  scalania): `ESCAPE`, `escape`, `unescape` są identyczne w `source_words.py`
+  i `parsed_sources.py`; `json_text` występuje w `source_words.py` i
+  `raw_sources.py` w dwóch wariantach (`raw_sources` używa
+  `default=str`, więc scalenie zmieniłoby wynik); `XML_ID`, `tag_name` i
+  `SAMPLE_MODULUS = 300` powtarzają się w kilku plikach. Przy okazji
+  podziału wystarczy zostawić je w swoich pakietach; usunięcie duplikatów
+  to osobne zadanie. Warto tylko zauważyć dziwną zależność wsteczną:
+  `raw_sources` (etap 00a) importuje `escape` z `parsed_sources` (00c), a
+  `manual_segmentations/functions.py` importuje `unescape` z
+  `source_words`; po podziale importować z konkretnego pliku
+  (`...parsed_sources.functions`), nie z `__init__.py`, jeśli unika to
+  cykli.
+- Testy łatają funkcje przez atrybuty modułu, co po podziale przestaje
+  działać, jeśli nazwa jest szukana w innym module niż ten, który ją
+  wywołuje. W `tests/test_run_manifest.py`: `runner.code_fingerprint`
+  (`monkeypatch.setattr(runner, "code_fingerprint", ...)`),
+  `runner.stage_parameters` i `source_words.export_source`. Po podziale
+  zmienić cele na moduły, w których funkcja jest wywoływana
+  (`polmorfex.pipeline.runner.functions`,
+  `polmorfex.pipeline.source_words.functions`), a `export_source` i
+  `export_source_words` zostawić w jednym pliku. Pozostałe testy importują
+  nazwy z `polmorfex.pipeline.<pakiet>`; to API zostaje.
+- Odcisk kodu (AUD-02): `run_manifest.code_fingerprint(stage)` liczy sumy
+  SHA-256 plików wskazanych w `CODE_GROUPS`, a zapisane w
+  `RUN_MANIFEST.yaml` odciski blokują wznowienie po zmianie kodu
+  (`Code changed while running Stage X; rerun it`, `code mismatch`).
+  Dlatego (a) `CODE_GROUPS` trzeba zaktualizować (zob. REF-16), bo wpis
+  `"raw_sources.py"` itp. po zamianie na katalog wskaże nieistniejący plik i
+  `compute_sha256` się wywali; (b) po każdej zmianie kodu zapisane
+  `RUN_MANIFEST.yaml` w `data/stages/` przestają pasować, więc potok trzeba
+  przeliczyć od etapu 00a, zanim ktoś wznowi go od środka; (c) nie edytować
+  `src/` w trakcie przebiegu — uruchamiać go ze snapshotu
+  (`git archive HEAD` lub osobny worktree, z bezwzględnymi
+  `--sources-dir`, `--downloads-dir`, `--stages-dir`).
+- Weryfikacja (każdy plik): `ruff check --fix`, `ruff format`,
+  `mypy --strict src tests`, `pytest`, `import polmorfex.pipeline` i
+  `uv run polmorfex --help` (CLI importuje `runner` i `source_words`).
+  To czysta zmiana położenia kodu, więc na końcu całej serii uruchomić
+  pełny potok (`run --all-sources`, ok. 10 min) i sprawdzić, że
+  `git status data/stages` nie pokazuje zmian w śledzonych próbkach
+  `sample_*.tsv` ani `sample_SUMMARY.yaml`. Dla poszczególnych plików
+  wystarczą szybkie testy; etapy 00a–00c są najdłuższe, a ich próbki
+  zależą od stałych `SAMPLE_MODULUS` (300) i funkcji kluczy, więc ich nie
+  zmieniać.
+- Wiki: `agents/wiki/architektura.md` wymienia te pliki jako „jeszcze
+  niepodzielone”; po każdym zadaniu przenieść wpis do opisanej konwencji i
+  zatwierdzić osobno przez `git -C agents`.
+
+#### REF-19 — `normalized_words.py` (465 linii, etap 00c)
+
+- [ ] Podzielić na pakiet `pipeline/normalized_words/`.
+
+Zawartość: aliasy `Row`, `Normalized`, `Adapter`, `RowAdapter` (4 `type`);
+funkcje ogólne (`text`, `json_fields`, `records`, `adapt`, `tabular`);
+adaptery źródeł (`morphynet`, `morfeusz`, `nkjp`, `kaikki`, `affix`,
+`zabawa`, `borrowings`, `dog`, `uw`, `slang`, `vulgar`, `wfn`, `token`,
+`youth`, `mtg`, `psych`, `element`, `korba`, `ccpl`, `plwn`,
+`plwn_relations`); słownik `ADAPTERS` (ok. 45 linii) i `normalize_words`.
+
+Proponowany układ:
+
+- aliasy do `pipeline/types.py`. `Normalized` używa `Entry` z
+  `polmorfex.readers` — w `types.py` tylko w bloku `TYPE_CHECKING`
+  (aliasy `type` są leniwe);
+- `functions.py` — pomocnicze `text`, `json_fields`, `records`, `adapt`,
+  `tabular`;
+- `adapters.py` — małe adaptery (do ok. 25 linii każdy); `korba.py`,
+  `ccpl.py`, `plwn.py` — duże (`plwn` 70 linii, `plwn_relations` 25,
+  `korba` 20, `ccpl` 23) mogą zostać w `adapters.py`, jeśli plik nie
+  przekroczy ok. 300 linii, inaczej wydzielić `plwn.py`;
+- `registry.py` — `ADAPTERS` i `normalize_words` (ta funkcja czyta
+  `ADAPTERS`, więc musi być w jego module albo go importować; testy
+  importują oba z `polmorfex.pipeline.normalized_words`).
+- Nie ma tu klas ani stałych poza `ADAPTERS`, więc `constants.py` i
+  `dataclasses.py` nie są potrzebne (nie tworzyć pustych plików).
+- Zewnętrzni użytkownicy: `parsed_sources.py` (`normalize_words`),
+  `tests/test_parsed_sources.py`, `test_source_registry.py`
+  (`ADAPTERS`), `test_word_readers.py` (`normalize_words`).
+- `CODE_GROUPS["00c"]` zawiera `"normalized_words.py"` — zob. REF-16.
+
+#### REF-18 — `parsed_sources.py` (264 linie, etap 00c)
+
+- [ ] Podzielić na pakiet `pipeline/parsed_sources/`.
+
+Zawartość: stałe (`KEY_COLUMNS`, `COLUMNS`, `PROVENANCE`, `ESCAPE`,
+`SAMPLE_MODULUS`, `FILENAME`, `REQUIRES_REFRESH`), klasy danych
+`ParsedSourcesOptions` i `ParsedSourcesResult`, funkcje `escape`,
+`unescape`, `encode`, `decode`, `export`, `parse_sources`, `read`,
+`parsed_word_inputs`.
+
+Proponowany układ: `constants.py` (stałe; `COLUMNS` używa
+`Entry._fields` z `polmorfex.readers`, więc import `Entry` zostaje w
+`constants.py`), `dataclasses.py` (obie klasy), `functions.py` (reszta;
+plik zostaje poniżej ok. 200 linii, więc dalszy podział na pliki nie jest
+potrzebny).
+
+- Importerzy: `words/functions.py`, `relations/functions.py`,
+  `word_relations/functions.py` (`parsed_word_inputs`), `raw_sources.py`
+  (`escape`), `runner.py`, `pipeline/__init__.py`, testy
+  `test_parsed_sources.py`, `test_canonical_word.py`.
+- `CODE_GROUPS` wymienia `"parsed_sources.py"` w grupach `00a`, `00c`,
+  `01` i `02` — zob. REF-16.
+
+#### REF-17 — `raw_sources.py` (680 linii, etap 00a)
+
+- [ ] Podzielić na pakiet `pipeline/raw_sources/`.
+
+Zawartość: stałe (`SAMPLE_MODULUS`, `LEXICON_DEPTH`,
+`LEXICON_RECORD_DEPTH`, `MORFEUSZ_REQUIRED_COLUMNS`, `MORFEUSZ_COLUMNS`,
+`HEADERLESS`, `XML_ID`), klasy danych `RawSourcesOptions`,
+`RawSourcesResult`, `Input`, klasa z logiką `Tables` (zapis tabel i
+próbek jednego wejścia), oraz funkcje eksportu podzielone według formatu:
+JSON (`json_text`, `tabular`, `json_records`, `json_table`,
+`export_json`), Parquet (`export_parquet`), tekst (`text_lines`,
+`export_text`), PDF (`pdf_command`, `export_pdf`), XML (`xml_name`,
+`tag_name`, `xml_data`, `export_xml_archive`, `export_wordnet`), archiwa i
+rozdzielanie (`export_zip`, `export_file`, `export`,
+`export_raw_sources`).
+
+Proponowany układ: `constants.py`; `dataclasses.py` (trzy klasy danych);
+`tables.py` (`Tables`); `tabular.py` (`tabular`; wołają go `export_zip`
+i `export_file`, więc nie może leżeć w pliku formatu, który te funkcje
+importują); `json_export.py` (`json_text`, `json_records`, `json_table`,
+`export_json`; `json_text` woła też `export_parquet`, więc `parquet_export.py`
+importuje go stąd), `parquet_export.py`, `text_export.py`, `pdf_export.py`,
+`xml_export.py` (każdy ze swoimi pomocnikami); `functions.py`
+(`export_zip`, `export_file`, `export`, `export_raw_sources`, które
+wybierają format i muszą importować pozostałe pliki, nie odwrotnie).
+
+- Ostrożnie: `tag_name` (tu) i `tag_name` (`source_words.py`) są
+  osobnymi kopiami; `json_text` ma tu wariant z `default=str`; nie
+  scalać (zob. wspólne ustalenia).
+- Importerzy: `pipeline/__init__.py`, `runner.py`, `tests/test_raw_sources.py`,
+  `tests/test_word_readers.py`.
+- `CODE_GROUPS["00a"]` zawiera `"raw_sources.py"` — zob. REF-16.
+
+#### REF-14 — `source_words.py` (942 linie, etap 00b)
+
+- [ ] Podzielić na pakiet `pipeline/source_words/`.
+
+Zawartość: stałe (`ESCAPE`, `TOKEN`, `BASE_COLUMNS`, `SAMPLE_MODULUS`,
+`XML_ID`), klasy danych `SourceWordsOptions`, `SourceWordsResult`,
+`Record`, `RawSource` (ma metody `columns` i `records`), klasa z logiką
+`WordTable` (zapis jednej tabeli słów), funkcje ogólne (`escape`,
+`unescape`, `json_text`, `cell_value`, `native_names`, `cells`,
+`native_words`, `token_words`), pomocniki XML (`tag_name`, `children`,
+`text`, `child_text`), czytniki źródeł (`nkjp`, `ccpl_nodes`,
+`ccpl_tokens`, `ccpl_empty`, `ccpl`, `kaikki`, `korba`, `wordnet`, `wfn`,
+`mtg`, `psych`, `youth`), alias `Extractor`, rejestr `SOURCE_READERS`
+(ok. 45 linii) oraz `export_source` i `export_source_words`.
+
+Proponowany układ: `constants.py`; `dataclasses.py` (cztery klasy
+danych); `word_table.py` (`WordTable`); alias `Extractor` do
+`pipeline/types.py`; `functions.py` (ogólne funkcje, `export_source`,
+`export_source_words`); `xml_nodes.py` (pomocniki XML); czytniki według
+źródła lub rodziny: `ccpl.py` (4 funkcje, ok. 125 linii), `korba.py`
+(ok. 100 linii), `wordnet.py` (ok. 70 linii) i `readers.py` (`nkjp`,
+`kaikki`, `wfn`, `mtg`, `psych`, `youth`); `registry.py` (`SOURCE_READERS`).
+
+- Zależności: `registry.py` importuje czytniki, a `functions.py`
+  (`export_source`) importuje `registry.py`; czytniki importują
+  `functions.py` (`native_words`, `token_words`, `cells`) — to cykl, jeśli
+  `native_words`/`token_words` zostaną razem z `export_source`. Rozwiązanie:
+  `functions.py` zostaje tylko z funkcjami bez rejestru (`escape`, `cells`,
+  `native_words` …), a `export_source`/`export_source_words` idą do
+  `export.py`, który importuje `registry.py`.
+- Test `tests/test_run_manifest.py` łata `source_words.export_source` — po
+  podziale cel to moduł z `export_source_words` (`export.py`); uwzględnić.
+- Importerzy: `runner.py`, `cli.py` (`SourceWordsOptions`,
+  `export_source_words`), `manual_segmentations/functions.py`
+  (`unescape`), testy (`SOURCE_READERS`, `RawSource` itd.).
+- `CODE_GROUPS` wymienia `"source_words.py"` w grupach `00b` i `04`.
+
+#### REF-16 — `run_manifest.py` (334 linie)
+
+- [ ] Podzielić na pakiet `pipeline/run_manifest/`.
+
+Zawartość: stałe (`SCHEMA_VERSION`, `AFFIX_SOURCES`, `PACKAGE`,
+`CODE_GROUPS`), klasa danych `StageSpec`, klasa z logiką `RunLedger`
+(ok. 140 linii, siedem metod), funkcje (`value_digest`, `code_files`,
+`code_fingerprint`, `runtime_fingerprint`, `stage_parameters`,
+`manifest_fingerprints`, `source_fingerprints`, `output_hashes`,
+`read_yaml`, `declared_outputs`, `raw_files`).
+
+Proponowany układ: `constants.py`; `dataclasses.py` (`StageSpec`);
+`run_ledger.py` (`RunLedger`); `functions.py` (reszta).
+
+- Pułapka 1: `PACKAGE = Path(__file__).resolve().parents[1]` liczy ścieżkę
+  względem pliku. Po przeniesieniu do `run_manifest/constants.py` plik leży
+  o jeden poziom głębiej, więc trzeba `parents[2]`; błąd wyjdzie dopiero
+  jako brakujące pliki w `code_fingerprint` lub `runtime_fingerprint`
+  (`PACKAGE.parents[1]` wskazuje katalog z `pyproject.toml` i
+  `uv.lock`), nie przy imporcie. Dodać test przypinający, że `PACKAGE`
+  kończy się na `polmorfex` i że `PACKAGE.parents[1] / "pyproject.toml"`
+  istnieje.
+- Pułapka 2: `CODE_GROUPS` wymienia pliki, np. `"raw_sources.py"`,
+  `"parsed_sources.py"`, `"source_words.py"`, `"normalized_words.py"`;
+  `code_files` zwraca dla katalogu wszystkie `*.py`, a dla nieistniejącego
+  pliku jedną nieistniejącą ścieżkę (a `compute_sha256` zgłosi błąd). Po
+  podziale REF-14, REF-17..REF-19 zamienić te wpisy na nazwy pakietów
+  (`"raw_sources"` itd.) w tym samym commicie, w którym dany plik zamienia
+  się w pakiet. Warto dodać test, że każdy wpis `CODE_GROUPS` istnieje.
+- Uwaga poza zakresem: `CODE_GROUPS` nie obejmuje m.in.
+  `pipeline/constants.py` i `pipeline/types.py`, a `code_fingerprint`
+  nie obejmuje samego `run_manifest` ani `runner`; zmiana tam nie
+  unieważnia odcisków. To istniejąca luka, nie dotyczy podziału.
+- Testy łatają `runner.code_fingerprint` i `runner.stage_parameters`,
+  importowane do `runner` z `run_manifest` — zob. REF-15.
+- Importerzy: `runner.py`, `tests/test_source_registry.py`
+  (`AFFIX_SOURCES`), `tests/test_run_manifest.py` (`code_fingerprint`,
+  `stage_parameters`).
+
+#### REF-15 — `runner.py` (412 linii)
+
+- [ ] Podzielić na pakiet `pipeline/runner/`.
+
+Zawartość: stałe (`STAGES`, `STAGE_DIRS`, `DEPENDENCIES`), klasy danych
+`PipelineOptions` i `PipelineResult`, dwa `Protocol` (`StageResult`,
+`StageTask`, dziś zdefiniowane w bloku `TYPE_CHECKING`), funkcje
+`load_source_config`, `stage_tasks` (ok. 115 linii: buduje dziesięć
+`partial` z opcjami wszystkich etapów), `stage_range`, `execute`,
+`run_pipeline`.
+
+Proponowany układ: `constants.py`; `dataclasses.py` (`PipelineOptions`,
+`PipelineResult`); `protocols.py` (oba `Protocol`; to klasy, więc nie
+`types.py`); `stage_tasks.py` (`stage_tasks`; funkcja ma jedną
+odpowiedzialność, ale jest długa — kandydat na osobne zadanie podziału po
+jednym `partial` na etap); `functions.py` (`load_source_config`,
+`stage_range`, `execute`, `run_pipeline`).
+
+- Kluczowe: testy łatają `runner.code_fingerprint` i
+  `runner.stage_parameters`. Obie nazwy są importowane z `run_manifest`
+  i wywoływane w `execute`, więc muszą zostać zaimportowane w pliku, w
+  którym leży `execute`, a testy przepiąć na
+  `polmorfex.pipeline.runner.functions`. Inaczej łatanie nie zadziała i
+  test `test_changed_code_and_parameters_block_resume` przejdzie
+  fałszywie albo padnie na komunikacie.
+- Importerzy: `cli.py` (`STAGES`, `load_source_config`),
+  `pipeline/__init__.py` (`PipelineOptions`, `PipelineResult`,
+  `run_pipeline`), testy (`test_run_manifest.py`,
+  `test_public_projection.py`, `test_manual_segmentations.py` —
+  `DEPENDENCIES`, `STAGES`, `PipelineOptions`, `run_pipeline`;
+  `test_source_registry.py`). `from polmorfex.pipeline import runner` w
+  testach zadziała, bo `runner` będzie pakietem.
+- Cykl importów: pakiet `runner` importuje wszystkie etapy, a
+  `pipeline/__init__.py` importuje `runner`; nie dopisywać importów
+  `runner` do pakietów etapów.
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
