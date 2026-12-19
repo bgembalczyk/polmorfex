@@ -435,6 +435,18 @@ def test_korba_record_without_children_comes_back_without() -> None:
         )
 
 
+def test_korba_record_without_attributes_comes_back_without() -> None:
+    """A record without attributes has empty attribute columns."""
+    lift = LIFTS["korba"]
+    cells = korba_cells("m/a", "text.xml", '{"tag":"ab","children":[]}')
+    row = splitter("korba")(cells)
+    assert row["record.attributes.corresp"] == ""
+    summary = lift.describe(list(cells))
+    names = original_columns(list(row), lifted_columns(summary))
+    back = json.loads(join_cells(row, names, summary)["record"])
+    assert back == {"children": []}
+
+
 def test_korba_record_with_other_keys_is_refused() -> None:
     """A key of the record that is not kept or skipped is refused."""
     record = '{"tag":"seg","attributes":{},"extra":1}'

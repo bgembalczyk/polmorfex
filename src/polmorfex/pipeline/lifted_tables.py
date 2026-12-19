@@ -136,21 +136,35 @@ class Lift:
                 self.spread(name, cell, row)
         return row
 
-    def spread(self, name: str, cell: str, row: dict[str, str]) -> None:
-        """Put the cell of ``name`` in ``row``, lifting its keys."""
+    def spread(
+        self,
+        name: str,
+        cell: str,
+        row: dict[str, str],
+        *,
+        nested: bool = False,
+    ) -> None:
+        """Put the cell of ``name`` in ``row``, lifting its keys.
+
+        A ``nested`` object (itself a key of a lifted column) may be
+        missing, which leaves its key columns empty.
+        """
         found: dict[str, str] = {}
         if name in self.lists:
             spread_list(name, cell, self.lists[name], found)
         elif name in self.objects:
-            text = unescape(cell) if name in self.escaped else cell
             keys = self.objects[name]
-            skipped = self.skip.get(name, ())
-            spread_object(name, text, keys, skipped, found)
+            if nested and not cell:
+                found = dict.fromkeys((part(name, key) for key in keys), "")
+            else:
+                text = unescape(cell) if name in self.escaped else cell
+                skipped = self.skip.get(name, ())
+                spread_object(name, text, keys, skipped, found)
         else:
             row[name] = cell
             return
         for column, value in found.items():
-            self.spread(column, value, row)
+            self.spread(column, value, row, nested=True)
 
 
 def spread_list(
@@ -260,21 +274,31 @@ def join_cells(
 
 
 def join_column(
-    cells: dict[str, str], name: str, summary: Mapping[str, Any]
+    cells: dict[str, str],
+    name: str,
+    summary: Mapping[str, Any],
+    *,
+    nested: bool = False,
 ) -> str:
-    """Rebuild the column ``name``, its lifted levels first."""
+    """Rebuild the column ``name``, its lifted levels first.
+
+    A ``nested`` object without any key is missing, so it is an empty
+    cell (the object ``{}`` is not told apart from a missing one).
+    """
     lists: Mapping[str, Sequence[str]] = summary.get(LISTS_KEY, {})
     objects: Mapping[str, Sequence[str]] = summary.get(OBJECTS_KEY, {})
     keys = lists.get(name) or objects.get(name)
     if keys is None:
         return cells[name]
     parts = {
-        column: join_column(cells, column, summary)
+        column: join_column(cells, column, summary, nested=True)
         for column in (part(name, key) for key in keys)
     }
     if name in lists:
         return join_list(parts, name, keys)
     text = join_object(parts, name, keys)
+    if nested and text == "{}":
+        return ""
     return escape(text) if name in summary.get(ESCAPED_KEY, ()) else text
 
 
