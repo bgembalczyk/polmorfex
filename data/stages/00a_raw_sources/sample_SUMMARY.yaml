@@ -6,22 +6,22 @@ stats:
     kaikki_enwiktionary: 200176
     kaikki_plwiktionary: 126815
     klauze_dog_names: 110
-    korba: 1867776
+    korba: 1859411
     morphynet: 58711
     mtg_sociolect_wojcik: 373
     nkjp1m: 85662
     obserwatorium_uw: 2903
     plwordnet: 427979
-    polimorf: 8505716
+    polimorf: 8505685
     polish_wfn: 262976
     polish_youth_slang_classification: 5446
     psychatog_mtg_slang: 249
-    sgjp: 7458591
+    sgjp: 7458563
     unisegments_metamorphosis: 200
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
     zabawa_english_loans: 548
-  total_records: 19056442
+  total_records: 19048018
 tables:
   ccpl/CCPL_rev_2.zip/sample_records.jsonl:
     path: ccpl/CCPL_rev_2.zip/sample_records.jsonl
@@ -146,20 +146,6 @@ tables:
     - gloss
     - type
     - affix
-    - dataset
-    - sources
-  korba/korba_xml.zip/sample_documents.jsonl:
-    path: korba/korba_xml.zip/sample_documents.jsonl
-    storage: git
-    rows: 23
-    bytes: 298991
-    sha256: fab01a7d7aab8fdaefb3b4e479be279c74442748723d15e2085d78866738c258
-    columns:
-    - member
-    - layer
-    - document
-    - parse_error
-    - raw_xml
     - dataset
     - sources
   korba/korba_xml.zip/sample_records.jsonl:
@@ -317,17 +303,6 @@ tables:
     - position
     - id
     - record
-    - dataset
-    - sources
-  polimorf/polimorf-20261115.tab.gz/sample_comments.jsonl:
-    path: polimorf/polimorf-20261115.tab.gz/sample_comments.jsonl
-    storage: git
-    rows: 31
-    bytes: 4149
-    sha256: 5aa90c23631b2d05c0d5b840f28a6379db21c7d2d89b5261173921d015ed2e14
-    columns:
-    - line
-    - text
     - dataset
     - sources
   polimorf/polimorf-20261115.tab.gz/sample_records.jsonl:
@@ -509,17 +484,6 @@ tables:
     - id
     - modified
     - title
-    - dataset
-    - sources
-  sgjp/sgjp-20261115.tab.gz/sample_comments.jsonl:
-    path: sgjp/sgjp-20261115.tab.gz/sample_comments.jsonl
-    storage: git
-    rows: 28
-    bytes: 3454
-    sha256: 7c665597e2dc587f1a661deff0ea8465eb789d1d7c6f27e3cf18e45e5c0fb121
-    columns:
-    - line
-    - text
     - dataset
     - sources
   sgjp/sgjp-20261115.tab.gz/sample_records.jsonl:
