@@ -1,8 +1,7 @@
 """The source registry and the lookup tables derived from it."""
 
 from polmorfex.core.constants import EMPTY_CELL
-from polmorfex.core.source_flags.capability import Capability
-from polmorfex.core.source_flags.source_flag import SourceFlag
+from polmorfex.core.source_flags.enums import Capability, SourceFlag
 from polmorfex.core.source_flags.source_spec import SourceSpec
 
 # Every source the pipeline can read, with what it uses it for. A

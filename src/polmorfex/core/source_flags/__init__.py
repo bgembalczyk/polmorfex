@@ -1,6 +1,5 @@
 """Which sources an item came from, as a bit mask."""
 
-from polmorfex.core.source_flags.capability import Capability
 from polmorfex.core.source_flags.constants import (
     ALL_SOURCES,
     FULL_NAMES,
@@ -14,6 +13,7 @@ from polmorfex.core.source_flags.constants import (
     SOURCES,
     SPECS_BY_ID,
 )
+from polmorfex.core.source_flags.enums import Capability, SourceFlag
 from polmorfex.core.source_flags.functions import (
     data_kinds,
     flag_columns,
@@ -30,9 +30,6 @@ from polmorfex.core.source_flags.functions import (
     source_names,
     sources_with,
     spec_of,
-)
-from polmorfex.core.source_flags.source_flag import (
-    SourceFlag,
 )
 from polmorfex.core.source_flags.source_spec import SourceSpec
 
