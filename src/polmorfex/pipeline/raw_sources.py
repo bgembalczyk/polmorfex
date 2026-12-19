@@ -171,8 +171,7 @@ def tabular(
         if tables.source in {"sgjp", "polimorf"} and (
             in_copyright or text.startswith("#") or not text.strip()
         ):
-            comments = tables.jsonl("comments", ("line", "text"))
-            tables.row(comments, (number, text))
+            # The dictionary id and copyright notice are not data.
             if text.startswith("#</COPYRIGHT>"):
                 in_copyright = False
             continue
@@ -359,24 +358,15 @@ def xml_data(
 
 
 def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
-    """Export the XML documents of ``archive``.
+    """Export the XML documents of ``archive`` as ``records``.
 
-    CCPL has no ``documents`` table: its skeleton only links sentences,
-    so every document stays recoverable from ``records`` alone. A
+    There is no ``documents`` table: the skeleton of a document only
+    links its records, and KORBA headers only describe the texts. A
     document that does not parse becomes one row with an empty
     ``node_path``; its ``record`` holds ``parse_error`` and ``raw_xml``.
-    A document without sentences becomes one row of its root element.
+    A CCPL document without sentences becomes one row of its root
+    element, which Stage 00b needs to mark it.
     """
-    keep_documents = tables.source != "ccpl"
-    docs = (
-        tables.jsonl(
-            "documents",
-            ("member", "layer", "document", "parse_error", "raw_xml"),
-            ("document",),
-        )
-        if keep_documents
-        else None
-    )
     records = tables.jsonl(
         "records",
         ("member", "layer", "node_path", "tag", "id", "record"),
@@ -401,28 +391,17 @@ def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
         except ET.ParseError as exc:
             error = str(exc)
             raw_xml = data.decode("utf-8")
-            if docs is None:
-                tables.row(
-                    records,
-                    (
-                        member.filename,
-                        layer,
-                        "",
-                        "",
-                        "",
-                        {"parse_error": error, "raw_xml": raw_xml},
-                    ),
-                )
-            else:
-                tables.record(
-                    docs,
-                    {
-                        "member": member.filename,
-                        "layer": layer,
-                        "parse_error": error,
-                        "raw_xml": raw_xml,
-                    },
-                )
+            tables.row(
+                records,
+                (
+                    member.filename,
+                    layer,
+                    "",
+                    "",
+                    "",
+                    {"parse_error": error, "raw_xml": raw_xml},
+                ),
+            )
             continue
         split = {
             "ann_morphosyntax.xml": "seg",
@@ -432,9 +411,7 @@ def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
         }.get(layer, "")
         found: list[tuple[str, ET.Element]] = []
         document = xml_data(root, found, split)
-        if docs is not None:
-            tables.row(docs, (member.filename, layer, document, "", ""))
-        elif not found:
+        if not found and tables.source == "ccpl":
             tables.row(
                 records,
                 (member.filename, layer, "0", tag_name(root), "", document),

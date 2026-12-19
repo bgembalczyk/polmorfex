@@ -61,13 +61,9 @@ def test_raw_export_preserves_native_fields(tmp_path: Path) -> None:
     assert row["lemma"] == "kot:1"
     assert row["name_category"] == "nazwa_pospolita"
     assert read_jsonl(morfeusz / "records.jsonl")[1]["qualifier"] == ""
-    assert [
-        row["text"] for row in read_jsonl(morfeusz / "comments.jsonl")
-    ] == [
-        "#<COPYRIGHT>",
-        "Copyright line",
-        "#</COPYRIGHT>",
-    ]
+    assert not (morfeusz / "comments.jsonl").exists()
+    forms = [row["form"] for row in read_jsonl(morfeusz / "records.jsonl")]
+    assert forms == ["Kota", "kot"]
     rows = read_jsonl(
         root / "ojikm_slownik" / "entries.jsonl" / "records.jsonl"
     )
@@ -165,3 +161,32 @@ def test_run_manifest_fingerprints_skip_reference_files(
         discover_manifests(sources), tmp_path / "downloads"
     )
     assert list(prints) == ["sgjp/dict.tsv"]
+
+
+def test_korba_has_records_but_no_documents_table(tmp_path: Path) -> None:
+    """Headers and skeletons are dropped; segments stay as records."""
+    sources = tmp_path / "sources"
+    korba = sources / "lexical" / "korba"
+    write_manifest(korba, ["korba.zip"], "git")
+    with zipfile.ZipFile(korba / "korba.zip", "w") as archive:
+        archive.writestr(
+            "TEI/a/ann_segmentation.xml",
+            '<TEI><text><body><s xml:id="s1"><seg>kot</seg></s></body>'
+            "</text></TEI>",
+        )
+        archive.writestr(
+            "TEI/a/header.xml", "<teiHeader><title>T</title></teiHeader>"
+        )
+        archive.writestr("TEI/a/bad.xml", "<TEI><broken>")
+    result = export_raw_sources(
+        RawSourcesOptions(
+            sources_dir=sources, output_dir=tmp_path / "raw", workers=1
+        )
+    )
+    directory = result.summary_path.parent / "korba" / "korba.zip"
+    assert not (directory / "documents.jsonl").exists()
+    layers = [
+        (row["layer"], row["tag"])
+        for row in read_jsonl(directory / "records.jsonl")
+    ]
+    assert layers == [("ann_segmentation.xml", "seg"), ("bad.xml", "")]
