@@ -1264,6 +1264,61 @@ commands`, nigdy odwrotnie.
   podkomendy muszą dać taki sam tekst jak przed zmianą (zapisać wynik przed
   rozpoczęciem pracy i porównać `diff`em).
 
+### REF-26 — SQL z `words/facts.py` poza kodem Pythona (WSTRZYMANE)
+
+Zgłoszone przez użytkownika 2026-12-19. **Na razie nie wykonywać:** zadanie
+czeka na decyzję o podejściu (zob. opcje niżej) i nie wchodzi do bieżącej
+serii REF-03..REF-24.
+
+- [ ] Wyjąć SQL z `src/polmorfex/pipeline/words/facts.py` do osobnych
+  plików `.sql` (albo przenieść na bibliotekę do budowania zapytań, jeśli
+  decyzja będzie inna).
+
+Analiza (stan `HEAD` po `6756770`):
+
+- Plik ma dwie stałe z wielolinijkowym SQL w literałach Pythona (nie w
+  komentarzach): `FIELDS_QUERY` (ok. 75 linii: `WITH`, `PIVOT`, `FILTER`,
+  `string_agg`, `unnest`) i `POS_MACRO` (`CREATE TEMP MACRO` z lambdami
+  DuckDB). Używa ich jedna funkcja, `grouped_words` (`:145-165`), która
+  łączy się z DuckDB, wykonuje makro i zapytanie, a wynik czyta
+  strumieniowo przez `to_arrow_reader`. Poza `facts.py` nikt ich nie
+  importuje; `facts.py` jest wołany tylko z `words/functions.py` przy
+  `--aggregation-engine duckdb`.
+- Problemy dzisiejszego układu: brak podświetlania i lintowania SQL w
+  literale, zapytania nie da się uruchomić ani sprawdzić bez Pythona,
+  parametry są pozycyjne (`?`, w tym dwie pary map POS powtórzone w
+  kolejności `[public, paths, *pos_map, *pos_map]`), a lista pól
+  (`'sources'`, `'lemma_in'`, ... `'freq'`) i kolejność kolumn wyniku są
+  powtórzone w SQL, w `WordFacts` i w kodzie, który je czyta.
+- Opcje do rozważenia:
+  1. Osobne pliki `.sql` w pakiecie (np. `pipeline/words/sql/fields.sql`,
+     `pos_macro.sql`), ładowane przez `importlib.resources.files`, z
+     nazwanymi parametrami DuckDB (`$public`, `$paths`, `$pos_tags`,
+     `$pos_coarse`) zamiast `?`. Najmniejsza zmiana; zachowuje `PIVOT`,
+     lambdy i `to_arrow_reader`. Trzeba sprawdzić, że `uv_build` dołącza
+     pliki `.sql` do pakietu, i dodać test uruchamiający zapytanie na
+     małym zestawie plików Parquet.
+  2. SQLAlchemy (z `duckdb_engine`): Core zbudowałby część zapytania,
+     ale `PIVOT`, lambdy, `CREATE TEMP MACRO` i `FILTER` są specyficzne
+     dla DuckDB i trzeba by je wpisywać jako `text()`, więc zysk jest mały.
+     Dochodzą zależności, a strumieniowanie Arrow przez DBAPI jest
+     wolniejsze niż `to_arrow_reader`. ORM jest tu zbędny.
+  3. Relacyjne API DuckDB, Ibis (backend DuckDB) albo SQLGlot: zapytanie
+     składane z kodu, bez surowego SQL. Warto rozważyć dopiero wtedy, gdy
+     zapytań DuckDB przybędzie; jedno zapytanie nie uzasadnia nowej
+     warstwy.
+  Rekomendacja robocza: opcja 1 teraz, a 2 i 3 dopiero przy większej
+  liczbie zapytań.
+- Do zachowania: wynik musi być identyczny z obecnym (kolejność kolumn,
+  `ORDER BY word`, wartości `public` i `full`, `-` dla pustych pól).
+  Porównać wyjście etapu `03c`/słów z `--aggregation-engine duckdb` przed
+  i po zmianie przez `cmp`.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src
+  tests`, `pytest`; sprawdzić też, czy reguły `ruff` nie dotykają plików
+  `.sql`.
+- Wiki: opisać nowe położenie zapytań w `agents/wiki/architektura.md`
+  (silnik DuckDB) i zatwierdzić osobno przez `git -C agents`.
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
