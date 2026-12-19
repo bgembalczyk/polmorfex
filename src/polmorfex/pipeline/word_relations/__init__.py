@@ -18,6 +18,7 @@ from polmorfex.pipeline.word_relations.constants import (
 )
 from polmorfex.pipeline.word_relations.dataclasses import (
     PairAccumulator,
+    RunSummary,
     WordRelationsOptions,
     WordRelationsResult,
 )
@@ -25,14 +26,19 @@ from polmorfex.pipeline.word_relations.functions import (
     build_word_relations,
     collect_inflections,
     collect_pairs,
+    filter_inflections,
     init_allowed_lemmas,
+    load_derivations,
     load_morphynet_derivations,
+    merge_rejected,
     merge_tag_strings,
     parsed_morphynet_rows,
     parsed_wfn_links,
+    partition_removed_rules,
     read_morphynet_rows,
     rich_records,
     split_abbreviations,
+    word_relations_result,
 )
 
 __all__ = [
@@ -50,18 +56,24 @@ __all__ = [
     "MORPHYNET_COLUMNS",
     "WORKER_STATE",
     "PairAccumulator",
+    "RunSummary",
     "WordRelationsOptions",
     "WordRelationsResult",
     "WorkerOutput",
     "build_word_relations",
     "collect_inflections",
     "collect_pairs",
+    "filter_inflections",
     "init_allowed_lemmas",
+    "load_derivations",
     "load_morphynet_derivations",
+    "merge_rejected",
     "merge_tag_strings",
     "parsed_morphynet_rows",
     "parsed_wfn_links",
+    "partition_removed_rules",
     "read_morphynet_rows",
     "rich_records",
     "split_abbreviations",
+    "word_relations_result",
 ]

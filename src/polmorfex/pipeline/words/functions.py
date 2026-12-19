@@ -37,7 +37,11 @@ from polmorfex.pipeline.words.constants import (
     SOURCE_COLUMNS,
     WORD_COLUMNS,
 )
-from polmorfex.pipeline.words.dataclasses import WordsOptions, WordsResult
+from polmorfex.pipeline.words.dataclasses import (
+    MergedWords,
+    WordsOptions,
+    WordsResult,
+)
 from polmorfex.readers import coarse_pos, reader_inputs
 
 if TYPE_CHECKING:
@@ -261,23 +265,14 @@ def counts_with_prefix(stats: Counter[str], prefix: str) -> dict[str, int]:
     }
 
 
-@atomic_stage(WordsOptions)
-def collect_words(options: WordsOptions | None = None) -> WordsResult:
-    """Collect the words of every source and write their artifacts."""
-    t0 = time.perf_counter()
-    opts = options if options is not None else WordsOptions()
-    workers = worker_count(opts.workers)
+def merge_sources(
+    opts: WordsOptions,
+    inputs: Iterable[tuple[str, EntryReader]],
+    workers: int,
+    public: frozenset[str],
+) -> MergedWords:
+    """Spill every source into buckets, merge them, write the table."""
     out = opts.output_dir
-    summary_path = prepare_output_dir(out)
-    inputs = (
-        parsed_word_inputs(opts.parsed_sources_dir, workers)
-        if opts.parsed_sources_dir is not None
-        else reader_inputs(opts.sources_dir, opts.downloads_dir, workers)
-    )
-    public = public_source_ids(opts.sources_dir)
-    data_path = out / WORDS_FILENAME
-    sample_path = sample_path_of(out / WORDS_FILENAME)
-
     removed: Removed = {rule.name: [] for rule in WORD_LIST_FILTERS}
     stats: Counter[str] = Counter()
     parts: list[Path] = []
@@ -298,14 +293,22 @@ def collect_words(options: WordsOptions | None = None) -> WordsResult:
             *(read_part_rows(part) for part in parts), key=word_of
         )
         table, sample_rows = write_table(
-            (data_path, sample_path),
+            (out / WORDS_FILENAME, sample_path_of(out / WORDS_FILENAME)),
             WORD_COLUMNS,
             ((row, shown) for row, shown in merged),
             opts.sample_modulus,
             out,
         )
+    return MergedWords(table, sample_rows, stats, removed)
 
-    rule_summaries = []
+
+def write_removed_tables(
+    opts: WordsOptions,
+    removed: Removed,
+) -> list[dict[str, object]]:
+    """Write the words each filter removed; return their summaries."""
+    out = opts.output_dir
+    rule_summaries: list[dict[str, object]] = []
     for rule in WORD_LIST_FILTERS:
         rows = sorted(removed[rule.name])
         summary, _ = write_table(
@@ -329,38 +332,70 @@ def collect_words(options: WordsOptions | None = None) -> WordsResult:
                 **summary,
             }
         )
-    total_removed = len({row[0] for rows in removed.values() for row in rows})
-    total_words = table["rows"]
+    return rule_summaries
+
+
+def words_summary(
+    merged: MergedWords,
+    total_words: int,
+    total_removed: int,
+    rule_summaries: list[dict[str, object]],
+) -> dict[str, object]:
+    """Build the ``SUMMARY.yaml`` content of the stage."""
+    return {
+        "stage": WORDS_DIRNAME,
+        "description": (
+            "Every unique lowercased word of every source, with the "
+            "metadata of all sources merged: one column per kind of "
+            "information, values joined by '|'."
+        ),
+        "tables": {"words": merged.table},
+        "stats": {
+            "total_words": total_words,
+            "words_listed_as_lemma": merged.stats["lemmas"],
+            "total_removed_unique": total_removed,
+            "per_source": counts_with_prefix(merged.stats, "source:"),
+            "only_in_source": counts_with_prefix(merged.stats, "only:"),
+        },
+        "removed": {"rules": rule_summaries},
+    }
+
+
+@atomic_stage(WordsOptions)
+def collect_words(options: WordsOptions | None = None) -> WordsResult:
+    """Collect the words of every source and write their artifacts."""
+    t0 = time.perf_counter()
+    opts = options if options is not None else WordsOptions()
+    workers = worker_count(opts.workers)
+    out = opts.output_dir
+    summary_path = prepare_output_dir(out)
+    inputs = (
+        parsed_word_inputs(opts.parsed_sources_dir, workers)
+        if opts.parsed_sources_dir is not None
+        else reader_inputs(opts.sources_dir, opts.downloads_dir, workers)
+    )
+    merged = merge_sources(
+        opts, inputs, workers, public_source_ids(opts.sources_dir)
+    )
+    rule_summaries = write_removed_tables(opts, merged.removed)
+    total_removed = len(
+        {row[0] for rows in merged.removed.values() for row in rows}
+    )
+    total_words = merged.table["rows"]
     assert isinstance(total_words, int)  # noqa: S101
     write_summary_yaml(
         summary_path,
-        {
-            "stage": WORDS_DIRNAME,
-            "description": (
-                "Every unique lowercased word of every source, with the "
-                "metadata of all sources merged: one column per kind of "
-                "information, values joined by '|'."
-            ),
-            "tables": {"words": table},
-            "stats": {
-                "total_words": total_words,
-                "words_listed_as_lemma": stats["lemmas"],
-                "total_removed_unique": total_removed,
-                "per_source": counts_with_prefix(stats, "source:"),
-                "only_in_source": counts_with_prefix(stats, "only:"),
-            },
-            "removed": {"rules": rule_summaries},
-        },
+        words_summary(merged, total_words, total_removed, rule_summaries),
         # Counts only, so the effect of a source shows in Git.
         public_keys=("stats",),
     )
     return WordsResult(
-        data_path=data_path,
-        sample_path=sample_path,
+        data_path=out / WORDS_FILENAME,
+        sample_path=sample_path_of(out / WORDS_FILENAME),
         summary_path=summary_path,
         total_words=total_words,
         total_removed=total_removed,
-        sample_rows=sample_rows,
+        sample_rows=merged.sample_rows,
         elapsed_seconds=round(time.perf_counter() - t0, 2),
         workers=workers,
     )

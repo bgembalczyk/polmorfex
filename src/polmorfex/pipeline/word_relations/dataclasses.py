@@ -120,3 +120,14 @@ class WordRelationsResult:
     relations: dict[str, object]
     elapsed_seconds: float
     workers: int
+
+
+@dataclass(frozen=True, slots=True)
+class RunSummary:
+    """What a run of the stage reports apart from its tables."""
+
+    summary_path: Path
+    removed_by_rule: dict[str, int]
+    relations: dict[str, object]
+    elapsed_seconds: float
+    workers: int

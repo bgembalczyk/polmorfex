@@ -475,16 +475,12 @@ def split_korba_archaic(
     return contemporary, korba_only
 
 
-def partition_word_relations(
-    clean_infl: dict[Pair, int],
-    raw_deriv: dict[Pair, tuple[int, set[DerivMeta]]],
-    infl_meta: dict[Pair, int] | None = None,
-) -> PartitionedRelations:
-    """Split pairs into the Stage 02 tables and queues."""
-    meta_by_pair = infl_meta if infl_meta is not None else {}
-    contemporary_infl, korba_archaic = split_korba_archaic(clean_infl)
-
-    overlap = set(contemporary_infl) & set(raw_deriv)
+def split_contemporary_infl(
+    contemporary_infl: dict[Pair, int],
+    overlap: set[Pair],
+    meta_by_pair: dict[Pair, int],
+) -> tuple[dict[Pair, int], dict[Pair, int], dict[str, int], dict[str, str]]:
+    """Split pairs into common, proper-name and identity relations."""
     common_infl: dict[Pair, int] = {}
     proper_name_infl: dict[Pair, int] = {}
     identity_forms: dict[str, int] = {}
@@ -500,11 +496,13 @@ def partition_word_relations(
             proper_name_infl[pair] = mask
         else:
             common_infl[pair] = mask
+    return common_infl, proper_name_infl, identity_forms, identity_pos
 
-    resolved_infl, removed_nkjp, removed_polimorf = resolve_source_conflicts(
-        common_infl
-    )
 
+def split_by_lemma_count(
+    resolved_infl: dict[Pair, int],
+) -> tuple[dict[Pair, int], dict[Pair, int]]:
+    """Split pairs into those of one lemma and of several."""
     # Identity pairs deliberately do not count as a second lemma:
     # "rad" -> "rada" stays unambiguous next to "rad" -> "rad".
     word_counts = Counter(word for word, _ in resolved_infl)
@@ -515,14 +513,20 @@ def partition_word_relations(
             multi_lemma_infl[pair] = mask
         else:
             only_infl[pair] = mask
+    return only_infl, multi_lemma_infl
 
-    only_deriv, ambiguous, deferred_morph, deferred_pos = (
-        partition_derivations(
-            contemporary_infl, raw_deriv, overlap, meta_by_pair
-        )
-    )
 
-    active_links = set(only_infl) | set(only_deriv) | set(ambiguous)
+def promote_multi_lemma_infl(
+    only_infl: dict[Pair, int],
+    multi_lemma_infl: dict[Pair, int],
+    active_links: set[Pair],
+    meta_by_pair: dict[Pair, int],
+) -> tuple[QualifiedSplit, dict[Pair, int], dict[Pair, int]]:
+    """Move the pairs of several lemmas that resolve to ``only_infl``.
+
+    Return the qualifier split, the pairs that stay of several lemmas
+    and the participle and gerund shortcuts that were removed.
+    """
     promoted_infl, multi_lemma_infl, removed_shortcuts = (
         resolve_participle_gerund_chains(
             multi_lemma_infl, active_links, meta_by_pair
@@ -544,7 +548,14 @@ def partition_word_relations(
         )
         only_infl.update(cascaded_infl)
         removed_shortcuts.update(cascaded_shortcuts)
+    return qual, multi_lemma_infl, removed_shortcuts
 
+
+def split_proper_names(
+    proper_name_infl: dict[Pair, int],
+    only_infl: dict[Pair, int],
+) -> tuple[dict[Pair, int], dict[Pair, int]]:
+    """Split proper-name pairs into the active and the deferred."""
     proper_word_counts = Counter(word for word, _ in proper_name_infl)
     active_common_words = {word for word, _ in only_infl}
     active_proper_infl: dict[Pair, int] = {}
@@ -557,6 +568,40 @@ def partition_word_relations(
             active_proper_infl[pair] = mask
         else:
             deferred_proper_infl[pair] = mask
+    return active_proper_infl, deferred_proper_infl
+
+
+def partition_word_relations(
+    clean_infl: dict[Pair, int],
+    raw_deriv: dict[Pair, tuple[int, set[DerivMeta]]],
+    infl_meta: dict[Pair, int] | None = None,
+) -> PartitionedRelations:
+    """Split pairs into the Stage 02 tables and queues."""
+    meta_by_pair = infl_meta if infl_meta is not None else {}
+    contemporary_infl, korba_archaic = split_korba_archaic(clean_infl)
+
+    overlap = set(contemporary_infl) & set(raw_deriv)
+    common_infl, proper_name_infl, identity_forms, identity_pos = (
+        split_contemporary_infl(contemporary_infl, overlap, meta_by_pair)
+    )
+    resolved_infl, removed_nkjp, removed_polimorf = resolve_source_conflicts(
+        common_infl
+    )
+    only_infl, multi_lemma_infl = split_by_lemma_count(resolved_infl)
+
+    only_deriv, ambiguous, deferred_morph, deferred_pos = (
+        partition_derivations(
+            contemporary_infl, raw_deriv, overlap, meta_by_pair
+        )
+    )
+
+    active_links = set(only_infl) | set(only_deriv) | set(ambiguous)
+    qual, multi_lemma_infl, removed_shortcuts = promote_multi_lemma_infl(
+        only_infl, multi_lemma_infl, active_links, meta_by_pair
+    )
+    active_proper_infl, deferred_proper_infl = split_proper_names(
+        proper_name_infl, only_infl
+    )
 
     return PartitionedRelations(
         inflections=only_infl,

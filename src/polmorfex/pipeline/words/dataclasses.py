@@ -11,7 +11,10 @@ from polmorfex.core.paths import (
 from polmorfex.pipeline.words.constants import DEFAULT_WORD_LIST_MODULUS
 
 if TYPE_CHECKING:
+    from collections import Counter
     from pathlib import Path
+
+    from polmorfex.pipeline.types import Removed
 
 
 @dataclass(frozen=True, slots=True)
@@ -38,3 +41,13 @@ class WordsResult:
     sample_rows: int
     elapsed_seconds: float
     workers: int
+
+
+@dataclass(frozen=True, slots=True)
+class MergedWords:
+    """The merged word table, with what was counted and removed."""
+
+    table: dict[str, object]
+    sample_rows: int
+    stats: Counter[str]
+    removed: Removed

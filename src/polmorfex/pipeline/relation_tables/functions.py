@@ -45,6 +45,7 @@ if TYPE_CHECKING:
         PairAnnotations,
     )
     from polmorfex.pipeline.relations import Relations
+    from polmorfex.pipeline.types import WrittenTable
     from polmorfex.pipeline.word_relations import WordRelationsOptions
 from polmorfex.pipeline.relation_tables.constants import (
     ACTIVE_INFLECTION_COLUMNS,
@@ -317,18 +318,23 @@ def write_conflict_file(
     }
 
 
-def write_relation_tables(
+def pair_sampling(public_sources: int, modulus: int) -> TsvSampling:
+    """Sample a queue by its word and lemma."""
+    return TsvSampling(public_sources, modulus, key_columns=2)
+
+
+def write_linguistic_queues(
     opts: WordRelationsOptions,
     part: PartitionedRelations,
-    annotations: PairAnnotations,
     public_sources: int,
-) -> WrittenRelationTables:
-    """Write every table, deferred queue, and linguistic queue."""
-    out = opts.output_dir
-    deferred_dir = out / "deferred"
-    linguistic_dir = out / "linguistic"
-    return WrittenRelationTables(
-        linguistic_morphemes=write_conflict_file(
+) -> dict[str, WrittenTable]:
+    """Write the queues that need linguistic knowledge to resolve."""
+    linguistic_dir = opts.output_dir / "linguistic"
+    derivation_sampling = pair_sampling(
+        public_sources, opts.derivation_sample_modulus
+    )
+    return {
+        "linguistic_morphemes": write_conflict_file(
             linguistic_dir,
             "conflicting_morphemes",
             (
@@ -337,11 +343,9 @@ def write_relation_tables(
                 "knowledge (alternations or suffix-boundary rules)."
             ),
             part.deferred_morph,
-            TsvSampling(
-                public_sources, opts.derivation_sample_modulus, key_columns=2
-            ),
+            derivation_sampling,
         ),
-        linguistic_pos=write_conflict_file(
+        "linguistic_pos": write_conflict_file(
             linguistic_dir,
             "conflicting_pos",
             (
@@ -350,11 +354,9 @@ def write_relation_tables(
                 "requiring linguistic disambiguation."
             ),
             part.deferred_pos,
-            TsvSampling(
-                public_sources, opts.derivation_sample_modulus, key_columns=2
-            ),
+            derivation_sampling,
         ),
-        linguistic_multi_lemma=write_queued_inflections_file(
+        "linguistic_multi_lemma": write_queued_inflections_file(
             linguistic_dir,
             "multi_lemma_inflections",
             (
@@ -363,11 +365,20 @@ def write_relation_tables(
                 "(homographs requiring linguistic context)."
             ),
             part.deferred_multi_lemma_infl,
-            TsvSampling(
-                public_sources, opts.multi_lemma_sample_modulus, key_columns=2
-            ),
+            pair_sampling(public_sources, opts.multi_lemma_sample_modulus),
         ),
-        deferred_proper_names=write_queued_inflections_file(
+    }
+
+
+def write_deferred_queues(
+    opts: WordRelationsOptions,
+    part: PartitionedRelations,
+    public_sources: int,
+) -> dict[str, WrittenTable]:
+    """Write the queues of clean categories set aside for later."""
+    deferred_dir = opts.output_dir / "deferred"
+    return {
+        "deferred_proper_names": write_queued_inflections_file(
             deferred_dir,
             "proper_name_inflections",
             (
@@ -376,11 +387,9 @@ def write_relation_tables(
                 "inflections."
             ),
             part.deferred_proper_name_infl,
-            TsvSampling(
-                public_sources, opts.proper_name_sample_modulus, key_columns=2
-            ),
+            pair_sampling(public_sources, opts.proper_name_sample_modulus),
         ),
-        deferred_archaic=write_queued_inflections_file(
+        "deferred_archaic": write_queued_inflections_file(
             deferred_dir,
             "archaic_inflections",
             (
@@ -390,11 +399,9 @@ def write_relation_tables(
                 "with a contemporary lemma."
             ),
             part.deferred_archaic_infl,
-            TsvSampling(
-                public_sources, opts.archaic_sample_modulus, key_columns=2
-            ),
+            pair_sampling(public_sources, opts.archaic_sample_modulus),
         ),
-        deferred_dialect=write_queued_inflections_file(
+        "deferred_dialect": write_queued_inflections_file(
             deferred_dir,
             "dialect_inflections",
             (
@@ -403,11 +410,9 @@ def write_relation_tables(
                 "reg.) conflicting with a contemporary lemma."
             ),
             part.deferred_dialect_infl,
-            TsvSampling(
-                public_sources, opts.dialect_sample_modulus, key_columns=2
-            ),
+            pair_sampling(public_sources, opts.dialect_sample_modulus),
         ),
-        deferred_rare=write_queued_inflections_file(
+        "deferred_rare": write_queued_inflections_file(
             deferred_dir,
             "rare_inflections",
             (
@@ -416,11 +421,9 @@ def write_relation_tables(
                 "conflicting with a contemporary lemma."
             ),
             part.deferred_rare_infl,
-            TsvSampling(
-                public_sources, opts.rare_sample_modulus, key_columns=2
-            ),
+            pair_sampling(public_sources, opts.rare_sample_modulus),
         ),
-        deferred_polimorf_conflicts=write_queued_inflections_file(
+        "deferred_polimorf_conflicts": write_queued_inflections_file(
             deferred_dir,
             "polimorf_only_conflict",
             (
@@ -428,42 +431,66 @@ def write_relation_tables(
                 "the same word, set aside for later review."
             ),
             part.deferred_polimorf_conflicts,
-            TsvSampling(
-                public_sources,
-                opts.polimorf_conflict_sample_modulus,
-                key_columns=2,
+            pair_sampling(
+                public_sources, opts.polimorf_conflict_sample_modulus
             ),
         ),
-        inflections=write_active_inflections_table(
+    }
+
+
+def write_active_tables(
+    opts: WordRelationsOptions,
+    part: PartitionedRelations,
+    annotations: PairAnnotations,
+    public_sources: int,
+) -> dict[str, WrittenTable]:
+    """Write the disjoint tables of the active relations."""
+    out = opts.output_dir
+    return {
+        "inflections": write_active_inflections_table(
             out / "inflections.tsv",
             part.inflections,
             opts.inflection_sample_modulus,
             annotations,
             public_sources,
         ),
-        proper_name_inflections=write_active_inflections_table(
+        "proper_name_inflections": write_active_inflections_table(
             out / "proper_name_inflections.tsv",
             part.proper_name_inflections,
             opts.proper_name_sample_modulus,
             annotations,
             public_sources,
         ),
-        identity_forms=write_identity_forms_table(
+        "identity_forms": write_identity_forms_table(
             out,
             part,
             opts.identity_sample_modulus,
             annotations,
             public_sources,
         ),
-        derivations=write_derivations_table(
+        "derivations": write_derivations_table(
             out,
             part.derivations,
             opts.derivation_sample_modulus,
             public_sources,
         ),
-        ambiguous=write_ambiguous_table(
+        "ambiguous": write_ambiguous_table(
             out, part.ambiguous, opts.ambiguous_sample_modulus, public_sources
         ),
+    }
+
+
+def write_relation_tables(
+    opts: WordRelationsOptions,
+    part: PartitionedRelations,
+    annotations: PairAnnotations,
+    public_sources: int,
+) -> WrittenRelationTables:
+    """Write every table, deferred queue, and linguistic queue."""
+    return WrittenRelationTables(
+        **write_linguistic_queues(opts, part, public_sources),
+        **write_deferred_queues(opts, part, public_sources),
+        **write_active_tables(opts, part, annotations, public_sources),
     )
 
 

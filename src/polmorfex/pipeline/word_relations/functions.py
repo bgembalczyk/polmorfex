@@ -49,6 +49,8 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
     from pathlib import Path
 
+    from polmorfex.pipeline.relation_partition import PartitionedRelations
+    from polmorfex.pipeline.relation_tables import WrittenRelationTables
     from polmorfex.pipeline.types import WorkerOutput
     from polmorfex.readers import EntryReader, RichRecord
 from polmorfex.pipeline.word_relations.constants import (
@@ -57,6 +59,7 @@ from polmorfex.pipeline.word_relations.constants import (
 )
 from polmorfex.pipeline.word_relations.dataclasses import (
     PairAccumulator,
+    RunSummary,
     WordRelationsOptions,
     WordRelationsResult,
 )
@@ -257,6 +260,135 @@ def split_abbreviations(
     return non_abbrev, abbrevs
 
 
+def load_derivations(
+    opts: WordRelationsOptions,
+    allowed: frozenset[str],
+    workers: int,
+) -> tuple[
+    dict[Pair, tuple[int, set[DerivMeta]]],
+    dict[Pair, int],
+    list[tuple[Pair, str]],
+]:
+    """Load the derivation pairs of MorphyNet and Polish WFN.
+
+    Return the kept pairs, the rejected ones, and the WFN links that
+    were set aside.
+    """
+    morphynet_rows = read_morphynet_rows(opts.sources_dir)
+    wfn_links = None
+    source_ids = None
+    if opts.parsed_sources_dir is not None:
+        inputs = parsed_word_inputs(opts.parsed_sources_dir, workers)
+        source_ids = frozenset(source for source, _ in inputs)
+        morphynet_rows = parsed_morphynet_rows(
+            reader for source, reader in inputs if source == "morphynet"
+        )
+        wfn_links = parsed_wfn_links(
+            reader for source, reader in inputs if source == "polish_wfn"
+        )
+    raw_deriv, rej_deriv = load_morphynet_derivations(morphynet_rows, allowed)
+    wfn_deferred = merge_polish_wfn(
+        raw_deriv,
+        opts.sources_dir,
+        opts.downloads_dir,
+        allowed,
+        links=wfn_links,
+        source_ids=source_ids,
+    )
+    return raw_deriv, rej_deriv, wfn_deferred
+
+
+def filter_inflections(
+    raw_infl: dict[Pair, int],
+    infl_meta: dict[Pair, int],
+    rejected: dict[Pair, int],
+) -> tuple[dict[Pair, int], list[RemovedRule[Pair]]]:
+    """Drop the pairs the standard filters and the rejections remove.
+
+    Return the pairs that remain and the removed ones by rule.
+    """
+    kept, removed = apply_filters(
+        raw_infl.items(), STANDARD_FILTERS, itemgetter(0)
+    )
+    for rule in removed:
+        rule.matches.sort()
+    removed.append(
+        RemovedRule(
+            "lemma_not_in_stage01",
+            "Exclude pairs whose word or base lemma was not accepted "
+            "in Stage 01.",
+            sorted(rejected.items()),
+        )
+    )
+    clean_infl, abbrev_matches = split_abbreviations(kept, infl_meta)
+    removed.append(
+        RemovedRule(
+            "abbreviation",
+            "Exclude inflectional pairs whose POS tag is exclusively brev.",
+            abbrev_matches,
+        )
+    )
+    return clean_infl, removed
+
+
+def partition_removed_rules(
+    part: PartitionedRelations,
+) -> list[RemovedRule[Pair]]:
+    """Describe the pairs the partition took out of the tables."""
+    return [
+        RemovedRule(
+            "nkjp1m_only_conflict",
+            "Exclude NKJP1M-only inflectional pairs conflicting with a "
+            "dictionary source on the same word.",
+            sorted(part.removed_nkjp_conflicts.items()),
+        ),
+        RemovedRule(
+            "participle_gerund_shortcut",
+            "Exclude direct verb->form participle/gerund shortcuts when an "
+            "unambiguous intermediate lemma exists in Stage 02.",
+            sorted(part.removed_participle_gerund_shortcuts.items()),
+        ),
+    ]
+
+
+def merge_rejected(
+    rej_infl: dict[Pair, int],
+    rej_deriv: dict[Pair, int],
+) -> dict[Pair, int]:
+    """Combine the pairs rejected in the inflections and derivations."""
+    rejected = dict(rej_infl)
+    for pair, mask in rej_deriv.items():
+        rejected[pair] = rejected.get(pair, 0) | mask
+    return rejected
+
+
+def word_relations_result(
+    written: WrittenRelationTables,
+    run: RunSummary,
+) -> WordRelationsResult:
+    """Collect the table handles and the run summary into a result."""
+    return WordRelationsResult(
+        inflections=written.inflections[0],
+        proper_name_inflections=written.proper_name_inflections[0],
+        identity_forms=written.identity_forms[0],
+        derivations=written.derivations[0],
+        ambiguous=written.ambiguous[0],
+        linguistic_morphemes=written.linguistic_morphemes[0],
+        linguistic_pos=written.linguistic_pos[0],
+        linguistic_multi_lemma=written.linguistic_multi_lemma[0],
+        deferred_proper_names=written.deferred_proper_names[0],
+        deferred_archaic=written.deferred_archaic[0],
+        deferred_dialect=written.deferred_dialect[0],
+        deferred_rare=written.deferred_rare[0],
+        deferred_polimorf_conflicts=written.deferred_polimorf_conflicts[0],
+        summary_path=run.summary_path,
+        removed_by_rule=run.removed_by_rule,
+        relations=run.relations,
+        elapsed_seconds=run.elapsed_seconds,
+        workers=run.workers,
+    )
+
+
 @atomic_stage(WordRelationsOptions)
 def build_word_relations(
     options: WordRelationsOptions | None = None,
@@ -274,68 +406,12 @@ def build_word_relations(
     raw_infl, infl_meta, annotations, rej_infl = collect_inflections(
         opts, allowed, count
     )
-    morphynet_rows = read_morphynet_rows(opts.sources_dir)
-    wfn_links = None
-    source_ids = None
-    if opts.parsed_sources_dir is not None:
-        inputs = parsed_word_inputs(opts.parsed_sources_dir, count)
-        source_ids = frozenset(source for source, _ in inputs)
-        morphynet_rows = parsed_morphynet_rows(
-            reader for source, reader in inputs if source == "morphynet"
-        )
-        wfn_links = parsed_wfn_links(
-            reader for source, reader in inputs if source == "polish_wfn"
-        )
-    raw_deriv, rej_deriv = load_morphynet_derivations(morphynet_rows, allowed)
-    wfn_deferred = merge_polish_wfn(
-        raw_deriv,
-        opts.sources_dir,
-        opts.downloads_dir,
-        allowed,
-        links=wfn_links,
-        source_ids=source_ids,
-    )
-    kept, removed = apply_filters(
-        raw_infl.items(), STANDARD_FILTERS, itemgetter(0)
-    )
-    for rule in removed:
-        rule.matches.sort()
-    rejected = dict(rej_infl)
-    for pair, mask in rej_deriv.items():
-        rejected[pair] = rejected.get(pair, 0) | mask
-    removed.append(
-        RemovedRule(
-            "lemma_not_in_stage01",
-            "Exclude pairs whose word or base lemma was not accepted "
-            "in Stage 01.",
-            sorted(rejected.items()),
-        )
-    )
-    clean_infl, abbrev_matches = split_abbreviations(kept, infl_meta)
-    removed.append(
-        RemovedRule(
-            "abbreviation",
-            "Exclude inflectional pairs whose POS tag is exclusively brev.",
-            abbrev_matches,
-        )
+    raw_deriv, rej_deriv, wfn_deferred = load_derivations(opts, allowed, count)
+    clean_infl, removed = filter_inflections(
+        raw_infl, infl_meta, merge_rejected(rej_infl, rej_deriv)
     )
     part = partition_word_relations(clean_infl, raw_deriv, infl_meta)
-    removed.append(
-        RemovedRule(
-            "nkjp1m_only_conflict",
-            "Exclude NKJP1M-only inflectional pairs conflicting with a "
-            "dictionary source on the same word.",
-            sorted(part.removed_nkjp_conflicts.items()),
-        )
-    )
-    removed.append(
-        RemovedRule(
-            "participle_gerund_shortcut",
-            "Exclude direct verb->form participle/gerund shortcuts when an "
-            "unambiguous intermediate lemma exists in Stage 02.",
-            sorted(part.removed_participle_gerund_shortcuts.items()),
-        )
-    )
+    removed.extend(partition_removed_rules(part))
 
     public_sources = public_source_mask(opts.sources_dir)
     removed_by_rule, rule_summaries = write_removed_logs(
@@ -361,24 +437,13 @@ def build_word_relations(
         rule_summaries,
         (wfn_summary, relations),
     )
-
-    return WordRelationsResult(
-        inflections=written.inflections[0],
-        proper_name_inflections=written.proper_name_inflections[0],
-        identity_forms=written.identity_forms[0],
-        derivations=written.derivations[0],
-        ambiguous=written.ambiguous[0],
-        linguistic_morphemes=written.linguistic_morphemes[0],
-        linguistic_pos=written.linguistic_pos[0],
-        linguistic_multi_lemma=written.linguistic_multi_lemma[0],
-        deferred_proper_names=written.deferred_proper_names[0],
-        deferred_archaic=written.deferred_archaic[0],
-        deferred_dialect=written.deferred_dialect[0],
-        deferred_rare=written.deferred_rare[0],
-        deferred_polimorf_conflicts=written.deferred_polimorf_conflicts[0],
-        summary_path=summary_path,
-        removed_by_rule=removed_by_rule,
-        relations=relations.stats,
-        elapsed_seconds=round(time.perf_counter() - t0, 2),
-        workers=count,
+    return word_relations_result(
+        written,
+        RunSummary(
+            summary_path,
+            removed_by_rule,
+            relations.stats,
+            round(time.perf_counter() - t0, 2),
+            count,
+        ),
     )

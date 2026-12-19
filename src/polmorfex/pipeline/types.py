@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 from polmorfex.core.morphology import Pair
 
 if TYPE_CHECKING:
+    from polmorfex.core.io import TableInfo
     from polmorfex.pipeline.relation_partition import DerivMeta
 
 type Chain = tuple[int, int, tuple[str, ...]]  # start, end, stems+interfixes
@@ -47,6 +48,10 @@ type Key = tuple[str, str, str]
 
 
 type Outside = list[tuple[tuple[str, ...], list[str] | None, bool]]
+
+
+# Relation tables types
+type WrittenTable = tuple[TableInfo, dict[str, object]]
 
 
 # Word relations types

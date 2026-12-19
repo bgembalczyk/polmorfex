@@ -27,6 +27,7 @@ from polmorfex.pipeline.morph_stats.counters import (
 from polmorfex.pipeline.morph_stats.dataclasses import (
     BaseMorphStats,
     CliticStats,
+    CoverageCounters,
     DerivationalSplits,
     DerivPosIndex,
     EndingStats,
@@ -34,11 +35,13 @@ from polmorfex.pipeline.morph_stats.dataclasses import (
     MorphPiece,
     PrefixStats,
     RecordContext,
+    RoleStats,
     SeparatorStats,
     StemStats,
     SuffixStats,
     TypedSpan,
     WordRecord,
+    WrittenMorphTables,
 )
 from polmorfex.pipeline.morph_stats.functions import (
     build_lemma_spans,
@@ -50,6 +53,12 @@ from polmorfex.pipeline.morph_stats.functions import (
 )
 from polmorfex.pipeline.morph_stats.morph_collector import (
     MorphCollector,
+)
+from polmorfex.pipeline.morph_stats.morph_recorder import (
+    MorphRecorder,
+)
+from polmorfex.pipeline.morph_stats.morph_table_writer import (
+    MorphTableWriter,
 )
 from polmorfex.pipeline.types import ExampleKey
 
@@ -71,6 +80,7 @@ __all__ = [
     "TOP_PATTERNS",
     "BaseMorphStats",
     "CliticStats",
+    "CoverageCounters",
     "DerivPosIndex",
     "DerivationalSplits",
     "EndingStats",
@@ -78,13 +88,17 @@ __all__ = [
     "InterfixStats",
     "MorphCollector",
     "MorphPiece",
+    "MorphRecorder",
+    "MorphTableWriter",
     "PrefixStats",
     "RecordContext",
+    "RoleStats",
     "SeparatorStats",
     "StemStats",
     "SuffixStats",
     "TypedSpan",
     "WordRecord",
+    "WrittenMorphTables",
     "add_example",
     "add_gram_classes",
     "add_pos",

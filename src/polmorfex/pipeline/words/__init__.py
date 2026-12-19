@@ -18,6 +18,7 @@ from polmorfex.pipeline.words.constants import (
     WORD_COLUMNS,
 )
 from polmorfex.pipeline.words.dataclasses import (
+    MergedWords,
     WordsOptions,
     WordsResult,
 )
@@ -28,11 +29,14 @@ from polmorfex.pipeline.words.functions import (
     counts_with_prefix,
     dump,
     merge_bucket,
+    merge_sources,
     read_part_rows,
     record,
     render,
     spill,
     word_of,
+    words_summary,
+    write_removed_tables,
     write_table,
 )
 
@@ -47,6 +51,7 @@ __all__ = [
     "WORD_COLUMNS",
     "Counts",
     "Facts",
+    "MergedWords",
     "Removed",
     "WordsOptions",
     "WordsResult",
@@ -56,10 +61,13 @@ __all__ = [
     "counts_with_prefix",
     "dump",
     "merge_bucket",
+    "merge_sources",
     "read_part_rows",
     "record",
     "render",
     "spill",
     "word_of",
+    "words_summary",
+    "write_removed_tables",
     "write_table",
 ]
