@@ -696,12 +696,12 @@ tables:
     - nullable
     - dataset
     - sources
-  psychatog_mtg_slang/page.json/sample_paragraphs.tsv:
-    path: psychatog_mtg_slang/page.json/sample_paragraphs.tsv
+  psychatog_mtg_slang/page.json/sample_paragraphs.jsonl:
+    path: psychatog_mtg_slang/page.json/sample_paragraphs.jsonl
     storage: git
     rows: 0
-    bytes: 51
-    sha256: 0759357dd2fda36d2982cb4dfe4ad856df14914714417c40587d32293c2d1cfe
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - page_id
     - paragraph
@@ -710,12 +710,12 @@ tables:
     - strong
     - dataset
     - sources
-  psychatog_mtg_slang/page.json/sample_records.tsv:
-    path: psychatog_mtg_slang/page.json/sample_records.tsv
+  psychatog_mtg_slang/page.json/sample_records.jsonl:
+    path: psychatog_mtg_slang/page.json/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 42
-    sha256: e46933f0541e699110b627fdc900d6d18bf3c7f399840c50dbca69badf80a33f
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - content
     - id
