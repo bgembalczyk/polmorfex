@@ -765,23 +765,23 @@ tables:
     - url
     - dataset
     - sources
-  unisegments_metamorphosis/LICENSE.txt/sample_lines.tsv:
-    path: unisegments_metamorphosis/LICENSE.txt/sample_lines.tsv
+  unisegments_metamorphosis/LICENSE.txt/sample_lines.jsonl:
+    path: unisegments_metamorphosis/LICENSE.txt/sample_lines.jsonl
     storage: git
     rows: 3
-    bytes: 340
-    sha256: e2c528bb0462d874a4968c0cc373112ac65061a199c6b380df50bceedfed33f9
+    bytes: 440
+    sha256: 36e73513449af8a5d37eee214bf59f765ec80d43bf55d22c4c93cf88a73a64dd
     columns:
     - line
     - text
     - dataset
     - sources
-  unisegments_metamorphosis/pol-Metamorphosis.useg/sample_records.tsv:
-    path: unisegments_metamorphosis/pol-Metamorphosis.useg/sample_records.tsv
+  unisegments_metamorphosis/pol-Metamorphosis.useg/sample_records.jsonl:
+    path: unisegments_metamorphosis/pol-Metamorphosis.useg/sample_records.jsonl
     storage: git
     rows: 200
-    bytes: 64069
-    sha256: 28d0febd6d512d90dd8b90a63a4859e1812737eaa0cc4f0499099edc2749c5e3
+    bytes: 74971
+    sha256: 1b5a7cc60555756e720ff3175d3ffa9167acba307ea2fc76185be5ca8fd135ee
     columns:
     - form
     - lemma
