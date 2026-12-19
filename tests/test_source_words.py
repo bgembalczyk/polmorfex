@@ -157,3 +157,89 @@ def test_jsonl_records_preserve_null_and_missing_cells(tmp_path: Path) -> None:
         "pos": "",
         "dataset": "kaikki_enwiktionary",
     }
+
+
+def write_files(root: Path, files: dict[str, list[str]]) -> None:
+    """Write a Stage 00a export of 8tags with several files."""
+    tables = {}
+    for name, columns in files.items():
+        path = root / "8tags" / name / "records.jsonl"
+        path.parent.mkdir(parents=True)
+        row = {column: f"{name}-{column}" for column in columns}
+        path.write_text(json.dumps(row) + "\n", encoding="utf-8")
+        tables[name] = {
+            "records": {
+                "path": path.relative_to(root).as_posix(),
+                "columns": columns,
+                "json_columns": [],
+            }
+        }
+    (root / "SUMMARY.yaml").write_text(
+        yaml.safe_dump({"tables": {"8tags": tables}}), encoding="utf-8"
+    )
+
+
+def export_files(tmp_path: Path, files: dict[str, list[str]]) -> Path:
+    """Run Stage 00b over several files of 8tags."""
+    sources = tmp_path / "sources"
+    write_manifest(sources / "texts" / "8tags", list(files), "git")
+    write_files(tmp_path / "raw", files)
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=tmp_path / "words",
+        )
+    )
+    return result.summary_path.parent
+
+
+def test_files_with_the_same_columns_share_one_table(tmp_path: Path) -> None:
+    """Rows of both files go to one table that names their file."""
+    columns = ["sentence", "dataset"]
+    directory = export_files(
+        tmp_path, {"a.jsonl": columns, "b.jsonl": columns}
+    )
+    assert sorted(path.name for path in (directory / "8tags").iterdir()) == [
+        "records.tsv",
+        "sample_records.tsv",
+    ]
+    header, *lines = (
+        (directory / "8tags" / "records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert header.split("\t") == [
+        "source_file",
+        "source_row",
+        "sentence",
+        "dataset",
+    ]
+    assert [line.split("\t")[:2] for line in lines] == [
+        ["a.jsonl", "1"],
+        ["b.jsonl", "1"],
+    ]
+    summary = yaml.safe_load((directory / "SUMMARY.yaml").read_text("utf-8"))
+    assert list(summary["tables"]["8tags"]) == ["8tags"]
+    table = summary["tables"]["8tags"]["8tags"]["records"]
+    assert table["rows"] == len(lines)
+    assert table["columns"] == columns
+    records = list(
+        read_raw_records(directory / table["path"], "8tags", "records", table)
+    )
+    assert [(row.file, row.number) for row in records] == [
+        ("a.jsonl", 1),
+        ("b.jsonl", 1),
+    ]
+
+
+def test_files_with_different_columns_keep_their_own_tables(
+    tmp_path: Path,
+) -> None:
+    """A table is shared only when the columns agree."""
+    directory = export_files(
+        tmp_path,
+        {"a.jsonl": ["sentence", "dataset"], "b.jsonl": ["text", "dataset"]},
+    )
+    assert (directory / "8tags" / "a.jsonl" / "records.tsv").is_file()
+    assert (directory / "8tags" / "b.jsonl" / "records.tsv").is_file()

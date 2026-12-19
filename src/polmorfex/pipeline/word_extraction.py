@@ -33,7 +33,9 @@ BASE_COLUMNS = (
     "source_field",
 )
 SAMPLE_MODULUS = 300
-# The first column of a Stage 00b table: the row of the Stage 00a table.
+# The leading columns of a Stage 00b table: the Stage 00a file, when
+# the table merges several, and the row of the Stage 00a table.
+FILE_COLUMN = "source_file"
 ROW_COLUMN = "source_row"
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 
@@ -100,16 +102,19 @@ class RawSource:
             )
         )
 
-    def records(self, table: str) -> Iterator[Record]:
-        """Yield the records of ``table``, files in the source order."""
+    def ordered_files(self) -> list[str]:
+        """Return the files of the source in its declared order."""
         order = READERS_BY_ID[self.source].files
-        files = sorted(
+        return sorted(
             self.files,
             key=lambda file: (
                 order.index(file) if file in order else len(order)
             ),
         )
-        for file in files:
+
+    def records(self, table: str) -> Iterator[Record]:
+        """Yield the records of ``table``, files in the source order."""
+        for file in self.ordered_files():
             tables = self.files[file]
             if table not in tables:
                 continue
@@ -147,7 +152,10 @@ def read_raw_records(
             for line in handle:
                 cells = dict(zip(header, split_tsv_line(line), strict=True))
                 number = int(cells.pop(ROW_COLUMN))
-                yield Record(file, table, number, cells)
+                # A table merged from several files names each row's.
+                yield Record(
+                    cells.pop(FILE_COLUMN, file), table, number, cells
+                )
 
 
 class WordTable:

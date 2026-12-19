@@ -33,6 +33,7 @@ from polmorfex.core.paths import (
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids, require_supported
 from polmorfex.pipeline.word_extraction import (
+    FILE_COLUMN,
     ROW_COLUMN,
     SAMPLE_MODULUS,
     RawSource,
@@ -63,23 +64,45 @@ class SourceWordsResult:
     elapsed_seconds: float
 
 
+def mergeable(raw: RawSource) -> bool:
+    """Tell whether all files of a source have the same tables.
+
+    Files with the same tables, columns and JSON columns are written to
+    one table, with the file of each record in a ``source_file`` column.
+    """
+    files = list(raw.files.values())
+    first = files[0]
+    return len(files) > 1 and all(
+        tables.keys() == first.keys()
+        and all(
+            tables[name]["columns"] == first[name]["columns"]
+            and tables[name]["json_columns"] == first[name]["json_columns"]
+            for name in tables
+        )
+        for tables in files[1:]
+    )
+
+
 def export_table(
     root: Path,
-    record_source: RawSource,
-    file: str,
+    raw: RawSource,
     table: str,
+    files: list[str],
     *,
     public: bool,
 ) -> dict[str, Any]:
-    """Copy one Stage 00a table and return its summary."""
-    source = record_source.source
-    raw = record_source.files[file][table]
-    columns = list(raw["columns"])
-    path = root / Path(raw["path"]).with_suffix(TSV_SUFFIX)
-    header = (ROW_COLUMN, *columns)
+    """Copy the ``table`` of ``files`` to one TSV and summarize it."""
+    source = raw.source
+    first = raw.files[files[0]][table]
+    columns = list(first["columns"])
+    merged = len(files) > 1
+    leading = (FILE_COLUMN, ROW_COLUMN) if merged else (ROW_COLUMN,)
+    header = (*leading, *columns)
     if len(set(header)) != len(header):
         msg = f"Duplicate Stage 00b column in {source}/{table}: {header}"
         raise ValueError(msg)
+    name = Path(first["path"]).with_suffix(TSV_SUFFIX)
+    path = root / (Path(source) / name.name if merged else name)
     with ExitStack() as stack:
         writer = SampledTsvWriter(
             stack,
@@ -87,29 +110,35 @@ def export_table(
             header,
             public_sources=0,
         )
-        records = read_raw_records(
-            record_source.root / raw["path"], file, table, raw
-        )
-        for record in records:
-            if len(record.cells) != len(columns):
-                msg = (
-                    f"Stage 00a row {record.number} of {source}/{table}"
-                    " has keys outside its columns"
+        writer.key_columns = len(leading)
+        for file in files:
+            raw_table = raw.files[file][table]
+            records = read_raw_records(
+                raw.root / raw_table["path"], file, table, raw_table
+            )
+            for record in records:
+                if len(record.cells) != len(columns):
+                    msg = (
+                        f"Stage 00a row {record.number} of {source}/{table}"
+                        " has keys outside its columns"
+                    )
+                    raise ValueError(msg)
+                values = (
+                    *((file,) if merged else ()),
+                    str(record.number),
+                    *(record.cells[column] for column in columns),
                 )
-                raise ValueError(msg)
-            values = (
-                str(record.number),
-                *(record.cells[name] for name in columns),
-            )
-            writer.write_public(
-                values,
-                [*values, source] if public else None,
-                sampled=in_canary_sample(values[0], SAMPLE_MODULUS),
-            )
+                writer.write_public(
+                    values,
+                    [*values, source] if public else None,
+                    sampled=in_canary_sample(
+                        "\t".join(values[: len(leading)]), SAMPLE_MODULUS
+                    ),
+                )
     summary = writer.summary(root)
     summary["columns"] = columns
     summary["tsv_columns"] = list(header)
-    summary["json_columns"] = list(raw["json_columns"])
+    summary["json_columns"] = list(first["json_columns"])
     return summary
 
 
@@ -120,16 +149,17 @@ def export_source(
     shutil.rmtree(root / raw.source, ignore_errors=True)
     tables: dict[str, dict[str, dict[str, Any]]] = {}
     rows = 0
-    for file, file_tables in raw.files.items():
-        for table in file_tables:
+    files = raw.ordered_files()
+    if mergeable(raw):
+        groups = {raw.source: files}
+    else:
+        groups = {file: [file] for file in files}
+    for key, members in groups.items():
+        for table in raw.files[members[0]]:
             summary = export_table(
-                root,
-                raw,
-                file,
-                table,
-                public=raw.source in public,
+                root, raw, table, members, public=raw.source in public
             )
-            tables.setdefault(file, {})[table] = summary
+            tables.setdefault(key, {})[table] = summary
             rows += int(summary["rows"])
     return raw.source, tables, rows
 

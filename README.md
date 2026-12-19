@@ -87,18 +87,18 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   Pliki referencyjne (licencje, README, PDF) nie są eksportowane; dane
   czytane są z plików tabelarycznych i tekstowych obok nich.
   Etap 00a uruchamia się samodzielnie.
-- **00b — słowa w źródłach (`data/stages/00b_source_words/`)**
-  (`source-words`, alias `stage00b`): dla każdego źródła powstają `words.tsv`
-  i `sample_words.tsv` odczytywane wyłącznie z 00a. Wiersze reprezentują
-  natywne hasła, formy, relacje do słów lub wystąpienia korpusowe. Zachowują
-  oryginalną pisownię, wielowyrazowe jednostki, powtórzenia i pola źródłowe.
-  Kolumny `source_file`, `source_table`, `source_row`, `source_field`
-  wskazują rekord i pole w 00a; numer wiersza danych zaczyna się od 1.
-  Pusty wpis zachowuje metadane rekordu bez słowa. Pola zależne od źródła
-  są kodowane jako komórki TSV, a czytnik obsługuje także starsze eksporty
-  00a w TSV. Teksty mają dodatkowo indeks i zakres
-  znaków tokenu. Każde źródło można przeliczyć
-  osobno, np. `uv run polmorfex stage00b --source nkjp1m`.
+- **00b — tabele źródeł (`data/stages/00b_source_words/`)**
+  (`source-words`, alias `stage00b`): bezstratna kopia 00a w postaci
+  tabel TSV. Dla każdej tabeli 00a powstaje `<źródło>/<tabela>.tsv`
+  (przy kilku plikach źródła `<źródło>/<plik>/<tabela>.tsv`) oraz
+  `sample_<tabela>.tsv`. Jeden wiersz to jeden rekord 00a, w tej samej
+  kolejności: pierwsza kolumna `source_row` (numer rekordu od 1), potem
+  wszystkie kolumny 00a. Wartości zagnieżdżone są zwartym JSON-em w
+  komórce, pozostałe tekstem z ucieczką znaków sterujących, a brak
+  klucza pustą komórką. Nic nie jest pomijane ani interpretowane.
+  `SUMMARY.yaml` ma ten sam układ co w 00a (`columns`, `json_columns`,
+  dodatkowo `tsv_columns`). Każde źródło można przeliczyć osobno, np.
+  `uv run polmorfex stage00b --source nkjp1m`.
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
   (`normalize-sources`, alias `stage00c`): osobny `entries.parquet` dla
   każdego źródła, przed scalaniem i filtrowaniem słów. Zachowuje formę,
@@ -111,16 +111,19 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   Samodzielne polecenia etapów obsługują także wcześniejsze `entries.tsv`
   ze zgodnym nagłówkiem. Po zmianie kodu zarządzany `run` weryfikuje
   manifesty i wskazuje etapy wymagające przebudowy.
-  00c korzysta wyłącznie z tabel
-  `words.tsv` etapu 00b i manifestów licencji. Pola `source_file`,
+  00c korzysta wyłącznie z tabel etapu 00b i manifestów licencji. Na
+  początku każdego źródła wyciąga z nich słowa
+  ([`word_extraction.py`](src/polmorfex/pipeline/word_extraction.py)):
+  natywne hasła, formy, relacje do słów lub wystąpienia korpusowe, z
+  polami źródła, a dla tekstów z indeksem i zakresem znaków tokenu.
+  Pusty wpis zachowuje rekord bez słowa. Tymczasowa tabela słów nie
+  jest zachowywana. Pola `source_file`,
   `source_table`, `source_row`, `source_field` identyfikują pierwotny rekord
   00a. Forma i lemat zostają takie, jak podało źródło; obok są `homonym`
   (część lematu po `:`, np. `zamek:s1`) oraz kontrolne `form_key` i
   `lemma_key`, czyli kanoniczny klucz słowa
   ([`canonical_word`](src/polmorfex/core/morphology/functions.py): NFC,
   bez znaków niewidocznych, małe litery), którego używają wszystkie etapy.
-  W starszych tabelach 00b dla CCPL, plWordNet i Psychatog brakuje informacji
-  wymaganych przez normalizację; trzeba je ponownie wygenerować.
 - **01 — lista słów (`data/stages/01_words/`)** (`words`, alias `stage01`):
   każdy unikatowy zapis (małymi literami) ze wszystkich źródeł z
   `data/sources/` (słowników i tekstów), z połączonymi metadanymi w
