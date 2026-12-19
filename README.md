@@ -100,14 +100,17 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   `SUMMARY.yaml` ma ten sam układ co w 00a (`columns`, `json_columns`). Każde źródło można przeliczyć osobno, np.
   `uv run polmorfex stage00b --source nkjp1m`.
   Wyjątek: tabela CCPL ma `record` rozbity na kolumny według tagów pod
-  zdaniem (`tok`, `ns`, `lex`, `chunk`, `parse_error`, `raw_xml`), a kolumny
-  `member`, `layer`, `node_path` i `tag` nie są zachowywane
+  zdaniem (`tok.klucz` dla kluczy tokenów, `ns`, `lex`, `chunk`,
+  `parse_error`, `raw_xml`), a kolumny `member`, `layer`, `node_path` i
+  `tag` nie są zachowywane
   ([`ccpl_table.py`](src/polmorfex/pipeline/ccpl_table.py)).
   Tabele `kaikki_enwiktionary`, `kaikki_plwiktionary`, `korba`,
   `obserwatorium_uw` i `unisegments_metamorphosis` mają klucze JSON jako
-  kolumny `kolumna.klucz` (lista wartości dla listy obiektów), a
-  `kaikki_*`, `korba`, `nkjp1m`, `obserwatorium_uw`, `polish_wfn` i oba
-  słowniki afiksów Wikisłownika nie mają części kolumn 00a
+  kolumny `kolumna.klucz` (lista wartości dla listy obiektów; w
+  obserwatorium pola `fields` są rozbite po etykietach, a w
+  UniSegments cechy UD po nazwach cech), a `ccpl`, `kaikki_*`, `korba`,
+  `nkjp1m`, `obserwatorium_uw`, `polish_wfn`, `unisegments_metamorphosis`
+  i oba słowniki afiksów Wikisłownika nie mają części kolumn 00a
   ([`lifted_tables.py`](src/polmorfex/pipeline/lifted_tables.py)); opis
   w [`docs/00b-kolumny.md`](docs/00b-kolumny.md).
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**

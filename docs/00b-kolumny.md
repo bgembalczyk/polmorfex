@@ -105,20 +105,48 @@ Polska sieć słowotwórcza 0.5: drzewo „słowo pochodzi od słowa”. Z pliku
 ### unisegments_metamorphosis (`unisegments_metamorphosis/records.tsv`, 200 wierszy)
 
 Ręczna segmentacja morfologiczna 200 form (UniSegments 1.5). Obiekt
-`annotation_json` z 00a jest rozbity na kolumny `annotation_json.klucz`;
-każda komórka to wartość JSON danego klucza. Tabela odmawia obiektu z
-innym kluczem lub bez obiektu.
+`annotation_json` z 00a jest rozbity na kolumny `annotation_json.klucz`
+(tabela odmawia obiektu z innym kluczem lub bez obiektu). Kluczy `PPM`
+i `annot_name` nie zachowano, więc wynik etapu 04 nie ma już nazwy
+anotacji (jego kolumna `annotator` jest pusta).
+
+Cechy `UD_feats` (zapis `Case=Nom|Number=Sing`) mają kolumnę dla każdej
+z 22 cech. Komórka to lista JSON wartości, po jednej na grupę cech;
+grupy kolejnych tokenów formy rozdziela w źródle `||` (203 grupy w 200
+formach), a `null` znaczy, że grupa nie ma tej cechy. Forma bez cech
+(13 form, np. spójniki) ma w każdej kolumnie `[null]`. Cechy wracają do
+tekstu w kolejności kolumn (alfabetycznie bez względu na wielkość liter),
+a zapis odmawia cechy spoza listy, powtórzonej lub w innej kolejności.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `form` | tekst | Segmentowana forma, np. `angela`, `nim`. |
-| `lemma` | tekst | Lemat; kilka lematów jednej formy rozdziela `\|`. |
-| `upos` | tekst | Część mowy w Universal Dependencies (`NOUN`, `VERB`, `ADJ`, `DET` itd.); przy kilku lematach po jednej na lemat, rozdzielone `\|`. |
+| `lemma` | tekst | Lemat; przy formie z kilku tokenów po jednym na token, rozdzielone `\|`. |
+| `upos` | tekst | Część mowy w Universal Dependencies (`NOUN`, `VERB`, `ADJ`, `DET` itd.); przy formie z kilku tokenów po jednej na token, rozdzielone `\|`. |
 | `segmentation` | tekst | Segmentacja zapisana tekstem, np. `angel + a`. |
-| `annotation_json.PPM` | JSON, tekst | Liczba zapisana tekstem, np. `"7.1"`. |
-| `annotation_json.UD_feats` | JSON, tekst | Cechy Universal Dependencies, np. `"Case=Nom\|Gender=Fem\|Number=Sing"`. |
-| `annotation_json.annot_name` | JSON, tekst | Nazwa anotacji, np. `"Metamorphosis-lang:pol-batch:pilot1-item:0177-by:???"`. |
-| `annotation_json.segmentation` | JSON, lista obiektów | Morfy formy: obiekt z kluczem `span`, czyli listą indeksów znaków. |
+| `annotation_json.UD_feats.AdpType` | JSON, lista (tekst lub `null`) | Cecha UD `AdpType`: typ przyimka. Wartości w danych: `Prep` (2); w UD także `Prep` (przyimek). Ma ją 2 z 203 grup cech. |
+| `annotation_json.UD_feats.Animacy` | JSON, lista (tekst lub `null`) | Cecha UD `Animacy`: żywotność. Wartości w danych: `Hum` (32), `Inan` (32); w UD także `Hum` (osobowy), `Inan` (nieżywotny). Ma ją 64 z 203 grup cech. |
+| `annotation_json.UD_feats.Aspect` | JSON, lista (tekst lub `null`) | Cecha UD `Aspect`: aspekt. Wartości w danych: `Imp` (28), `Perf` (16); w UD także `Imp` (niedokonany), `Perf` (dokonany). Ma ją 44 z 203 grup cech. |
+| `annotation_json.UD_feats.Case` | JSON, lista (tekst lub `null`) | Cecha UD `Case`: przypadek. Wartości w danych: `Nom` (35), `Gen` (29), `Acc` (28), `Loc` (20), `Ins` (13), `Dat` (2); w UD także `Nom`, `Gen`, `Dat`, `Acc`, `Ins`, `Loc`. Ma ją 127 z 203 grup cech. |
+| `annotation_json.UD_feats.Clitic` | JSON, lista (tekst lub `null`) | Cecha UD `Clitic`: klityka. Wartości w danych: `Yes` (2); w UD także `Yes`. Ma ją 2 z 203 grup cech. |
+| `annotation_json.UD_feats.ConjType` | JSON, lista (tekst lub `null`) | Cecha UD `ConjType`: typ spójnika. Wartości w danych: `Pred` (1); w UD także `Pred` (orzecznikowy). Ma ją 1 z 203 grup cech. |
+| `annotation_json.UD_feats.Degree` | JSON, lista (tekst lub `null`) | Cecha UD `Degree`: stopień przymiotnika lub przysłówka. Wartości w danych: `Pos` (32), `Cmp` (5); w UD także `Pos` (równy), `Cmp` (wyższy). Ma ją 37 z 203 grup cech. |
+| `annotation_json.UD_feats.Gender` | JSON, lista (tekst lub `null`) | Cecha UD `Gender`: rodzaj. Wartości w danych: `Masc` (64), `Fem` (59), `Neut` (24); w UD także `Masc`, `Fem`, `Neut`. Ma ją 147 z 203 grup cech. |
+| `annotation_json.UD_feats.Mood` | JSON, lista (tekst lub `null`) | Cecha UD `Mood`: tryb. Wartości w danych: `Ind` (34); w UD także `Ind` (oznajmujący). Ma ją 34 z 203 grup cech. |
+| `annotation_json.UD_feats.Number` | JSON, lista (tekst lub `null`) | Cecha UD `Number`: liczba. Wartości w danych: `Sing` (128), `Plur` (34); w UD także `Sing`, `Plur`. Ma ją 162 z 203 grup cech. |
+| `annotation_json.UD_feats.Number[psor]` | JSON, lista (tekst lub `null`) | Cecha UD `Number[psor]`: liczba posiadacza. Wartości w danych: `Plur` (1); w UD także `Plur`. Ma ją 1 z 203 grup cech. |
+| `annotation_json.UD_feats.NumForm` | JSON, lista (tekst lub `null`) | Cecha UD `NumForm`: zapis liczebnika. Wartości w danych: `Word` (3); w UD także `Word` (słowny). Ma ją 3 z 203 grup cech. |
+| `annotation_json.UD_feats.NumType` | JSON, lista (tekst lub `null`) | Cecha UD `NumType`: typ liczebnika. Wartości w danych: `Card` (3); w UD także `Card` (główny). Ma ją 3 z 203 grup cech. |
+| `annotation_json.UD_feats.Person` | JSON, lista (tekst lub `null`) | Cecha UD `Person`: osoba. Wartości w danych: `3` (13), `1` (11), `2` (2); w UD także `1`, `2`, `3`. Ma ją 26 z 203 grup cech. |
+| `annotation_json.UD_feats.Poss` | JSON, lista (tekst lub `null`) | Cecha UD `Poss`: dzierżawczość. Wartości w danych: `Yes` (1); w UD także `Yes`. Ma ją 1 z 203 grup cech. |
+| `annotation_json.UD_feats.PrepCase` | JSON, lista (tekst lub `null`) | Cecha UD `PrepCase`: przypadek po przyimku. Wartości w danych: `Pre` (5), `Npr` (1); w UD także `Npr` (bez przyimka), `Pre` (po przyimku). Ma ją 6 z 203 grup cech. |
+| `annotation_json.UD_feats.PronType` | JSON, lista (tekst lub `null`) | Cecha UD `PronType`: typ zaimka. Wartości w danych: `Prs` (11), `Dem` (7), `Ind` (5), `Rel` (4), `Tot` (4), `Int` (1), `Neg` (1); w UD także `Prs` (osobowy), `Dem` (wskazujący), `Ind` (nieokreślony), `Rel` (względny), `Tot` (ogólny), `Int` (pytający), `Neg` (przeczący). Ma ją 33 z 203 grup cech. |
+| `annotation_json.UD_feats.Tense` | JSON, lista (tekst lub `null`) | Cecha UD `Tense`: czas. Wartości w danych: `Past` (20), `Pres` (14), `Fut` (1); w UD także `Pres` (teraźniejszy), `Past` (przeszły), `Fut` (przyszły). Ma ją 35 z 203 grup cech. |
+| `annotation_json.UD_feats.Variant` | JSON, lista (tekst lub `null`) | Cecha UD `Variant`: wariant formy. Wartości w danych: `Long` (7), `Short` (2); w UD także `Short` (krótki), `Long` (długi). Ma ją 9 z 203 grup cech. |
+| `annotation_json.UD_feats.VerbForm` | JSON, lista (tekst lub `null`) | Cecha UD `VerbForm`: forma czasownika. Wartości w danych: `Fin` (34), `Inf` (8), `Conv` (1); w UD także `Fin` (osobowa), `Inf` (bezokolicznik), `Conv` (imiesłów przysłówkowy). Ma ją 43 z 203 grup cech. |
+| `annotation_json.UD_feats.VerbType` | JSON, lista (tekst lub `null`) | Cecha UD `VerbType`: typ czasownika. Wartości w danych: `Quasi` (1); w UD także `Quasi`. Ma ją 1 z 203 grup cech. |
+| `annotation_json.UD_feats.Voice` | JSON, lista (tekst lub `null`) | Cecha UD `Voice`: strona. Wartości w danych: `Act` (42); w UD także `Act` (czynna). Ma ją 42 z 203 grup cech. |
+| `annotation_json.segmentation` | JSON, lista obiektów | Morfy formy po kolei: obiekt z kluczem `span`, czyli listą indeksów znaków formy (od 0). Spany pokrywają całą formę bez przerw i dają ten sam podział co `segmentation`. |
 | `dataset` | tekst | `unisegments_metamorphosis`. |
 
 ### wiktionary_prefixes (`wiktionary_prefixes/records.tsv`, 317 wierszy)
@@ -174,7 +202,8 @@ Nieoficjalne nazwy ras psów z artykułu o socjolekcie miłośników psów.
 Jeden wiersz to jedno zdanie. Wszystkie kolumny z wyjątkiem `dataset` to
 JSON. Kolumny z listami są równoległe: element o numerze *i* opisuje
 *i*-ty token zdania. Identyfikatory z oryginalnego korpusu (`nkjp_ids`,
-`nkjp_par`, `nkjp_sent`, `nkjp_text`) nie są zachowane.
+`nkjp_par`, `nkjp_sent`, `nkjp_text`) i podział zbioru `split` (`train`,
+`validation`, `test`; dodany przez 00a) nie są zachowane.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
@@ -182,16 +211,15 @@ JSON. Kolumny z listami są równoległe: element o numerze *i* opisuje
 | `lemmas` | JSON, lista tekstów | Lemat każdego tokenu. |
 | `nps` | JSON, lista wartości logicznych | `true`, gdy przed tokenem nie ma spacji (aglutynanty `-em`, `-eś`, partykuła `by`). |
 | `poses` | JSON, lista tekstów | Klasa fleksyjna tokenu: `subst`, `praet`, `adj`, `interp` itd. |
-| `split` | JSON, tekst | Podział zbioru: `train` (68 943), `validation` (7 755), `test` (8 964). Kolumnę dodał etap 00a. |
 | `tags` | JSON, lista tekstów | Pełny tag morfosyntaktyczny tokenu, np. `subst:sg:nom:m1`, `praet:sg:f:imperf`. |
 | `tokens` | JSON, lista tekstów | Formy tokenów zdania, w kolejności. |
 | `dataset` | tekst | `nkjp1m`. |
 
 ### ccpl (`ccpl/records.tsv`, 48 283 wiersze)
 
-Korpus Colloquial Polish (CCPL), w formacie CCL XML. Jedyna tabela, którą
-00b przekształca: `record` z 00a jest rozbity na kolumny według tagów
-tuż pod zdaniem, a kolumny `member`, `layer`, `node_path` i `tag` z 00a
+Korpus Colloquial Polish (CCPL), w formacie CCL XML. `record` z 00a jest rozbity na kolumny według tagów tuż pod zdaniem
+(`tok`, `ns`, `lex`, `chunk`), a klucze tokenów `tok` mają kolumny
+`tok.klucz` (lista wartości, po jednej na token), a kolumny `member`, `layer`, `node_path` i `tag` z 00a
 nie są zachowane. Jeden wiersz to jedno zdanie (lub dokument bez zdań),
 najpierw wiersze z `CCPL_rev_2.zip` (23 990), potem z `ccpl-3.05.zip`
 (24 293). Bez kolumny `member` nie widać, z którego dokumentu i archiwum
@@ -201,7 +229,10 @@ wiersz takiego dokumentu jest w tabeli dwa razy.
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `id` | tekst | Identyfikator zdania, np. `sent1`; puste dla wierszy bez zdania. |
-| `tok` | JSON, lista obiektów | Tokeny zdania w kolejności. Każdy to element `tok` z kluczami `tag`, `text`, `tail`, `children`: `orth` (forma), `lex` (lemat w `base`, tag NKJP w `ctag`, `disamb="1"` przy wybranej interpretacji) i, w części tokenów, `ann` (kanały nazw własnych `nam_*`, w `CCPL_rev_2` też `user`, `osoba`, `inne`, `www`, `miejsce`). Puste, gdy zdanie nie ma tokenów bezpośrednio pod sobą. |
+| `tok.tag` | JSON, lista tekstów | Nazwa elementu każdego tokenu; zawsze `tok` (800 868 tokenów). |
+| `tok.text` | JSON, lista tekstów | Tekst tokenu przed jego pierwszym elementem; zawsze same białe znaki (`\n` i spacje). |
+| `tok.tail` | JSON, lista tekstów | Tekst po tokenie; zawsze same białe znaki (`\n` i spacje). |
+| `tok.children` | JSON, lista list obiektów | Elementy w tokenie, po jednej liście na token: `orth` (forma), `lex` (lemat w `base`, tag NKJP w `ctag`, `disamb="1"` przy wybranej interpretacji; kilka `lex` w 1 322 tokenach) i `ann` (kanały nazw własnych `nam_*`, w `CCPL_rev_2` też `user`, `osoba`, `inne`, `www`, `miejsce`). Najczęstszy układ to `orth`, `lex` (543 039 tokenów), potem `orth`, `lex`, `ann` (169 674). |
 | `ns` | JSON, lista liczb całkowitych | Dla każdego znacznika `ns` („bez spacji”) numer tokenu (od 0), po którym stoi. Znacznik pomiędzy tokenami 4 i 5 daje liczbę 4, a przed pierwszym tokenem -1. Puste, gdy `ns` nie ma (ok. 5% wierszy). |
 | `lex` | JSON, lista obiektów | Element `lex` stojący bezpośrednio pod zdaniem, a nie pod tokenem (2 wiersze). |
 | `chunk` | JSON, lista obiektów | Elementy `chunk` stojące bezpośrednio pod zdaniem; tokeny są wewnątrz nich (2 wiersze). |
@@ -256,21 +287,69 @@ te na kolumny z kluczami. Pusta komórka znaczy, że element nie ma klucza.
 ### obserwatorium_uw (`obserwatorium_uw/records.tsv`, 2 903 wiersze)
 
 Słownik neologizmów polskich Obserwatorium Językowego UW. Jedno hasło na
-wiersz. Numer hasła (`id`), adres hasła (`url`) i adres pomocniczy
-(`lookup_url`) nie są zachowane. Listy obiektów `fields`, `senses` i
-`tags` mają kolumny `kolumna.klucz`, w których komórka to lista JSON
-wartości danego klucza, po jednej na element (`null`, gdy element nie
-ma klucza).
+wiersz; tabela ma 50 kolumn. Numer hasła (`id`), adres hasła (`url`) i
+adres pomocniczy (`lookup_url`) nie są zachowane.
+
+Pola redakcyjne hasła (`fields`) są rozbite po etykietach: każdej z 22
+etykiet odpowiadają kolumny `fields.etykieta.text` i
+`fields.etykieta.html` z wartością pola (JSON, tekst), puste, gdy hasło
+nie ma takiego pola. Etykieta występuje w haśle co najwyżej raz, a
+zapis odmawia etykiety spoza listy. Kolejność pól w haśle nie jest
+zachowana (w 00a miała 391 układów), co zmienia w 106 hasłach kolejność
+`links` w etapie 00c (te same powiązania). Listy obiektów `senses` i
+`tags` mają kolumny `kolumna.klucz` z listą wartości, po jednej na
+element (`null`, gdy element nie ma klucza).
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `fields.label` | JSON, lista tekstów | Nazwy pól redakcyjnych hasła, m.in. `Hasło zgłoszone`, `Hasło opublikowane`, `Zgłoszenie hasła`, `Opracowanie hasła`, `Odsyłacze`, `Informacje dodatkowe`, `Wymowa`, `Warianty`. |
-| `fields.text` | JSON, lista tekstów | Treść pól jako zwykły tekst. |
-| `fields.html` | JSON, lista tekstów | Treść pól jako HTML. |
+| `fields.Hasło opublikowane.text` | JSON, tekst | Data opublikowania hasła jako zwykły tekst. Ma je 2 903 z 2 903 haseł. Przykład: `2 maja 2022`. |
+| `fields.Hasło opublikowane.html` | JSON, tekst | To samo pole jako HTML. W każdym haśle `html` jest taki sam jak `text`. |
+| `fields.Opracowanie hasła.text` | JSON, tekst | Autor opracowania hasła jako zwykły tekst. Ma je 2 903 z 2 903 haseł. Przykład: `Agata Hącia`. |
+| `fields.Opracowanie hasła.html` | JSON, tekst | To samo pole jako HTML. W każdym haśle `html` jest taki sam jak `text`. |
+| `fields.Zgłoszenie hasła.text` | JSON, tekst | Osoba, która zgłosiła hasło jako zwykły tekst. Ma je 2 896 z 2 903 haseł. Przykład: `Agata Hącia`. |
+| `fields.Zgłoszenie hasła.html` | JSON, tekst | To samo pole jako HTML. W każdym haśle `html` jest taki sam jak `text`. |
+| `fields.Hasło zgłoszone.text` | JSON, tekst | Data zgłoszenia hasła jako zwykły tekst. Ma je 2 883 z 2 903 haseł. Przykład: `3 maja 2022`. |
+| `fields.Hasło zgłoszone.html` | JSON, tekst | To samo pole jako HTML. W każdym haśle `html` jest taki sam jak `text`. |
+| `fields.Odsyłacze.text` | JSON, tekst | Odsyłacze do innych haseł jako zwykły tekst. Ma je 1 395 z 2 903 haseł. Przykład: `zob. fanfik`. |
+| `fields.Odsyłacze.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 1 381 z 1 395 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
+| `fields.Informacje dodatkowe.text` | JSON, tekst | Dodatkowe informacje o haśle, np. formy odmiany jako zwykły tekst. Ma je 761 z 2 903 haseł. Przykład: `D. lp. flipu a. flipa`. |
+| `fields.Informacje dodatkowe.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 649 z 761 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
+| `fields.Informacja o pochodzeniu jednostki.text` | JSON, tekst | Pochodzenie jednostki, np. wyraz obcy, z którego pochodzi jako zwykły tekst. Ma je 740 z 2 903 haseł. Przykład: `ang. fanfic`. |
+| `fields.Informacja o pochodzeniu jednostki.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 723 z 740 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
+| `fields.Hasło zaktualizowane.text` | JSON, tekst | Data aktualizacji hasła jako zwykły tekst. Ma je 519 z 2 903 haseł. Przykład: `8 maja 2023`. |
+| `fields.Hasło zaktualizowane.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 519 z 519 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
+| `fields.Aktualizacja hasła.text` | JSON, tekst | Autor aktualizacji hasła jako zwykły tekst. Ma je 492 z 2 903 haseł. Przykład: `Agata Hącia`. |
+| `fields.Aktualizacja hasła.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 492 z 492 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
+| `fields.Informacje pozajęzykowe.text` | JSON, tekst | Informacje pozajęzykowe o jednostce jako zwykły tekst. Ma je 423 z 2 903 haseł. Przykład: `zob. leming`. |
+| `fields.Informacje pozajęzykowe.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 288 z 423 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
+| `fields.Informacja o rodzimości/obcości jednostki.text` | JSON, tekst | Ocena, czy jednostka jest rodzima, czy obca jako zwykły tekst. Ma je 394 z 2 903 haseł. Przykład: `Wyraz można traktować jako zapożyczenie lub derywat.`. |
+| `fields.Informacja o rodzimości/obcości jednostki.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 203 z 394 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
+| `fields.Informacja słowotwórcza.text` | JSON, tekst | Informacja o budowie słowotwórczej jako zwykły tekst. Ma je 353 z 2 903 haseł. Przykład: `Wyraz utworzony od rzeczownika OP.`. |
+| `fields.Informacja słowotwórcza.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 329 z 353 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
+| `fields.Wymowa.text` | JSON, tekst | Wymowa jednostki jako zwykły tekst. Ma je 294 z 2 903 haseł. Przykład: `[fanfikowy]`. |
+| `fields.Wymowa.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 16 z 294 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
+| `fields.Warianty.text` | JSON, tekst | Warianty jednostki jako zwykły tekst. Ma je 265 z 2 903 haseł. Przykład: `podcasterka`. |
+| `fields.Warianty.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 158 z 265 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
+| `fields.Informacja o przyczynie umieszczenia jednostki w słowniku.text` | JSON, tekst | Powód umieszczenia jednostki w słowniku jako zwykły tekst. Ma je 161 z 2 903 haseł. Przykład: `Słowo istniało w polszczyźnie, lecz było używane głównie w środowisku lekarskim.`. |
+| `fields.Informacja o przyczynie umieszczenia jednostki w słowniku.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 136 z 161 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
+| `fields.Informacja gramatyczna.text` | JSON, tekst | Informacja gramatyczna, np. odmiana jako zwykły tekst. Ma je 152 z 2 903 haseł. Przykład: `D. lp rarytasa`. |
+| `fields.Informacja gramatyczna.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 98 z 152 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
+| `fields.Informacja o wartościowaniu.text` | JSON, tekst | Wartościowanie (nacechowanie) jednostki jako zwykły tekst. Ma je 39 z 2 903 haseł. Przykład: `Gdy słowo to jest odnoszone do autora pasków grozy, zwykle ma nacechowanie negatywne.`. |
+| `fields.Informacja o wartościowaniu.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 33 z 39 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
+| `fields.Informacja o typie kontaktu.text` | JSON, tekst | Typ kontaktu, w którym jednostka jest używana jako zwykły tekst. Ma je 29 z 2 903 haseł. Przykład: `Słowo najczęściej jest używane w środowiskach naukowców oraz działaczy społecznych i ekolo`. |
+| `fields.Informacja o typie kontaktu.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 15 z 29 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
+| `fields.Informacja frazeologiczna.text` | JSON, tekst | Informacja frazeologiczna jako zwykły tekst. Ma je 26 z 2 903 haseł. Przykład: `Jednostka powstała od frazy Jebać PiS!`. |
+| `fields.Informacja frazeologiczna.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 24 z 26 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
+| `fields.Informacja o wartości ekspresywnej jednostki.text` | JSON, tekst | Wartość ekspresywna jednostki jako zwykły tekst. Ma je 11 z 2 903 haseł. Przykład: `Gdy słowo to jest odnoszone do autora pasków grozy, jest używane prześmiewczo.`. |
+| `fields.Informacja o wartości ekspresywnej jednostki.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 9 z 11 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
+| `fields.Kolokacje.text` | JSON, tekst | Kolokacje jednostki jako zwykły tekst. Ma je 1 z 2 903 haseł. Przykład: `pokolenie eluwiny`. |
+| `fields.Kolokacje.html` | JSON, tekst | To samo pole jako HTML. W każdym haśle `html` jest taki sam jak `text`. |
+| `fields.Przykłady użycia.text` | JSON, tekst | Przykłady użycia jednostki jako zwykły tekst. Ma je 1 z 2 903 haseł. Przykład: `Prognozy wskazują, że w nadchodzących dekadach seniorzy staną się jedną z największych i n`. |
+| `fields.Przykłady użycia.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 1 z 1 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
 | `headword` | JSON, tekst | Hasło, np. `smartfonistka`. 14 haseł występuje dwukrotnie. |
 | `headword_source` | JSON, tekst | `definition`, gdy puste hasło odzyskano z wyróżnionego słowa w definicji (3 wiersze). W pozostałych puste. |
 | `senses.tags` | JSON, lista list obiektów | Etykiety każdego znaczenia (lista obiektów `{"label": …}`). Wiersz bez znaczeń (552 hasła) ma `[]`. |
-| `senses.fields` | JSON, lista list obiektów | Pola każdego znaczenia (lista obiektów z `label`, `text`, `html`): `Definicja`, `Przykłady użycia`, `Odsyłacze`, `Warianty`, `Informacja gramatyczna`, `Wymowa`. |
+| `senses.fields` | JSON, lista list obiektów | Pola każdego znaczenia (lista obiektów z `label`, `text`, `html`): `Definicja`, `Przykłady użycia`, `Odsyłacze`, `Warianty`, `Informacja gramatyczna`, `Wymowa`. Tu pola nie są rozbite po etykietach. |
 | `tags.label` | JSON, lista tekstów | Etykiety hasła, np. `Jednostka ciągła`, `Derywat prosty`, `Pochodzenie angielskie`, `Zarejestrowane w 2021` (45 różnych). |
 | `dataset` | tekst | `obserwatorium_uw`. |
 
