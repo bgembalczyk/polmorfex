@@ -790,12 +790,12 @@ tables:
     - annotation_json
     - dataset
     - sources
-  wiktionary_prefixes/prefixes.tsv/sample_records.tsv:
-    path: wiktionary_prefixes/prefixes.tsv/sample_records.tsv
+  wiktionary_prefixes/prefixes.tsv/sample_records.jsonl:
+    path: wiktionary_prefixes/prefixes.tsv/sample_records.jsonl
     storage: git
     rows: 317
-    bytes: 55670
-    sha256: c6c917f25c3c914ec9caf8ed781bb73b5c6579538d8911f6e3733c38a3d0d03d
+    bytes: 105328
+    sha256: 72bd0567e3a5fd3543d8f012db5507ef78faa2e2cc440a532cb18668bacf0176
     columns:
     - prefix
     - variants
