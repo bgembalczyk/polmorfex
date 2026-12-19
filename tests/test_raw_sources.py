@@ -260,3 +260,31 @@ def test_polish_wfn_exports_only_the_network(tmp_path: Path) -> None:
     assert not (directory / "archive_text.jsonl").exists()
     words = [row["word"] for row in read_jsonl(directory / "records.jsonl")]
     assert words == ["kot", "kotek"]
+
+
+def test_psychatog_exports_paragraphs_without_the_page_record(
+    tmp_path: Path,
+) -> None:
+    """The page id, date and title are not data; the paragraphs are."""
+    sources = tmp_path / "sources"
+    page_id = 7
+    page = sources / "texts" / "psychatog_mtg_slang"
+    write_manifest(page, ["page.json"], "git")
+    (page / "page.json").write_text(
+        '{"id": 7, "modified": "2023-01-01", "title": {"rendered": "T"},'
+        ' "content": {"rendered": "<h1>Naglowek</h1><p>Ag<strong>gro</strong>'
+        '</p><p>deck</p>"}}',
+        encoding="utf-8",
+    )
+    result = export_raw_sources(
+        RawSourcesOptions(
+            sources_dir=sources, output_dir=tmp_path / "raw", workers=1
+        )
+    )
+    directory = (
+        result.summary_path.parent / "psychatog_mtg_slang" / "page.json"
+    )
+    assert not (directory / "records.jsonl").exists()
+    rows = read_jsonl(directory / "paragraphs.jsonl")
+    assert [row["text"] for row in rows] == ["Aggro", "deck"]
+    assert {row["page_id"] for row in rows} == {page_id}

@@ -218,7 +218,13 @@ def json_table(
 
 def export_json(tables: Tables, path: Path) -> None:
     """Export a JSON file, with extra tables for some sources."""
-    table = tables.jsonl("records", ())
+    # The page record only wraps the paragraphs with its id, date and
+    # title, so Psychatog exports the paragraphs alone.
+    table = (
+        None
+        if tables.source == "psychatog_mtg_slang"
+        else tables.jsonl("records", ())
+    )
     columns: set[str] = set()
     paragraphs = (
         tables.jsonl(
@@ -231,11 +237,13 @@ def export_json(tables: Tables, path: Path) -> None:
     )
     for record in json_records(path):
         columns.update(record)
-        tables.record(table, record)
+        if table is not None:
+            tables.record(table, record)
         if paragraphs is not None:
             write_json_paragraphs(tables, paragraphs, record)
-    names = sorted(columns)
-    table.set_columns((*names, "dataset"), names)
+    if table is not None:
+        names = sorted(columns)
+        table.set_columns((*names, "dataset"), names)
 
 
 def write_json_paragraphs(

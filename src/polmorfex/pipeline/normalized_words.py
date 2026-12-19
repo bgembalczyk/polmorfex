@@ -244,8 +244,8 @@ def mtg(row: Row) -> Iterator[Entry]:
 
 
 def psych(row: Row) -> Iterator[Entry]:
-    """Yield a token entry for the rendered content of a row."""
-    if row["source_field"] == "content.rendered":
+    """Yield a token entry for the paragraph HTML of a row."""
+    if row["source_field"] == "html":
         yield Entry(text(row, "word"), token=True)
 
 

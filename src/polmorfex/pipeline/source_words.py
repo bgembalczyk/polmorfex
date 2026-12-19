@@ -741,21 +741,20 @@ def mtg(source: RawSource, out: WordTable) -> None:
 
 
 def psych(source: RawSource, out: WordTable) -> None:
-    """Export the tokens of the Psychatog pages."""
+    """Export the tokens of the Psychatog paragraphs."""
     out.start(
         ("page_id", "paragraph", "strong", "token_index", "start", "end")
     )
-    for record in source.records("records"):
-        body = json.loads(record.cells["content"])["rendered"]
-        for index, entry in enumerate(wordpress_tokens(body), start=1):
+    for record in source.records("paragraphs"):
+        prefix = (record.cells["page_id"], record.cells["paragraph"])
+        html_tokens = wordpress_tokens(unescape(record.cells["html"]))
+        for index, entry in enumerate(html_tokens, start=1):
             out.write(
                 entry.form,
                 record,
-                "content.rendered",
-                (record.cells.get("id", ""), "", "", str(index), "", ""),
+                "html",
+                (*prefix, "", str(index), "", ""),
             )
-    for record in source.records("paragraphs"):
-        prefix = (record.cells["page_id"], record.cells["paragraph"])
         for strong in json.loads(record.cells["strong"] or "[]"):
             word = html.unescape(re.sub(r"<[^>]+>", "", strong))
             if word:
