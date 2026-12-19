@@ -531,23 +531,23 @@ tables:
     - record
     - dataset
     - sources
-  polimorf/polimorf-20261115.tab.gz/sample_comments.tsv:
-    path: polimorf/polimorf-20261115.tab.gz/sample_comments.tsv
+  polimorf/polimorf-20261115.tab.gz/sample_comments.jsonl:
+    path: polimorf/polimorf-20261115.tab.gz/sample_comments.jsonl
     storage: git
     rows: 31
-    bytes: 2346
-    sha256: c14f36916be9f081f75279bcce97bd59167639d5423c520fc187f33564d36fc7
+    bytes: 3622
+    sha256: 875f337adfe3ee1ecbfbd8a2413589d990613f51a88a9d09b77fbe19d8f4c5e8
     columns:
     - line
     - text
     - dataset
     - sources
-  polimorf/polimorf-20261115.tab.gz/sample_records.tsv:
-    path: polimorf/polimorf-20261115.tab.gz/sample_records.tsv
+  polimorf/polimorf-20261115.tab.gz/sample_records.jsonl:
+    path: polimorf/polimorf-20261115.tab.gz/sample_records.jsonl
     storage: git
-    rows: 872
-    bytes: 64540
-    sha256: 82ded3ce411b2f63f226761f95fc47ca58836f05b070e51e5dac70ab4234e5fe
+    rows: 850
+    bytes: 135041
+    sha256: 54f86478bd89fc9344f6d6417c36754fbaea7bdb3a7d551ca5f20b31014cb1e5
     columns:
     - form
     - lemma
