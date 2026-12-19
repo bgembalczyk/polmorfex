@@ -98,6 +98,7 @@ def test_stage_outputs_match_golden_hashes(
             sources_dir=sources_dir,
             raw_dir=raw,
             output_dir=native,
+            workers=workers,
         )
     )
     # Stage 00c must be able to work with unavailable source archives.

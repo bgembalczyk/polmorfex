@@ -193,9 +193,9 @@ def test_interruption_preserves_old_stage_and_retry_cleans_work(
     original = source_words.export_source
 
     def interrupted(
-        raw: RawSource, root: Path, *, public: bool
-    ) -> tuple[dict[str, object], int]:
-        result = original(raw, root, public=public)
+        root: Path, public: frozenset[str], raw: RawSource
+    ) -> tuple[str, dict[str, object], int]:
+        result = original(root, public, raw)
         if raw.source == "morphynet":
             msg = "interrupted after writing a source"
             raise RuntimeError(msg)

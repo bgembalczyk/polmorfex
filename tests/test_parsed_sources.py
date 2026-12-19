@@ -56,7 +56,7 @@ def test_entry_export_round_trips_source_values(
     path = tmp_path / PARQUET_FILENAME
     monkeypatch.setattr(parsed_parquet, "ROW_GROUP_SIZE", 1)
     records = [(entry, origin), (other, origin)]
-    assert write_parquet(path, "sgjp", records) == len(records)
+    assert write_parquet(path, "sgjp", records, threaded=True) == len(records)
     full = parquet_readers(path, 4, Entry._fields)
     assert len(full) == len(records)
     assert [item for reader in full for item in reader()] == [entry, other]

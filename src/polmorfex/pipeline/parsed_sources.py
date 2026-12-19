@@ -178,6 +178,8 @@ def export(
     output: Path,
     public: frozenset[str],
     item: tuple[str, Path],
+    *,
+    threaded: bool = False,
 ) -> tuple[str, dict[str, object]]:
     """Write the parsed table of one source and return its summary."""
     source, native_path = item
@@ -196,6 +198,7 @@ def export(
             path,
             source,
             sample_rows(sampler, source, items) if source in public else items,
+            threaded=threaded,
         )
     return source, {
         "path": path.relative_to(output).as_posix(),
@@ -237,11 +240,17 @@ def parse_sources(
         for source in sorted(selected)
     ]
     public = public_source_ids(opts.sources_dir)
+    processes = max(1, min(len(inputs), workers))
     tables = dict(
         parallel_map(
-            partial(export, opts.output_dir, public),
+            partial(
+                export,
+                opts.output_dir,
+                public,
+                threaded=workers >= 2 * processes,
+            ),
             inputs,
-            workers,
+            processes,
         )
     )
     counts = {

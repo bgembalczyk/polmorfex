@@ -149,6 +149,7 @@ def cmd_source_words(args: argparse.Namespace) -> None:
             sources_dir=args.sources_dir,
             output_dir=args.output_dir,
             sources=tuple(args.sources or ()),
+            workers=args.workers,
         )
     )
     sys.stdout.write(
@@ -537,6 +538,7 @@ def add_lexicon_commands(add_parser: AddParser) -> None:
         default=DEFAULT_SOURCE_WORDS_DIR,
     )
     source_words_cmd.add_argument("--source", action="append", dest="sources")
+    source_words_cmd.add_argument("--workers", type=positive_int)
     parsed_cmd = add_parser(
         "normalize-sources",
         aliases=["stage00c", "parse-sources", "stage00", "stage0"],

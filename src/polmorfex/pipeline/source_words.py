@@ -20,6 +20,7 @@ from polmorfex.core.io import (
     atomic_stage,
     write_summary_yaml,
 )
+from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import (
     DEFAULT_RAW_SOURCES_DIR,
     DEFAULT_SOURCE_WORDS_DIR,
@@ -90,6 +91,7 @@ class SourceWordsOptions:
     sources_dir: Path = DEFAULT_SOURCES_DIR
     output_dir: Path = DEFAULT_SOURCE_WORDS_DIR
     sources: tuple[str, ...] = ()
+    workers: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -156,17 +158,16 @@ def read_raw_records(
     with path.open(encoding="utf-8") as handle:
         if path.suffix == ".jsonl":
             structured = set(summary["json_columns"])
+            defaults = dict.fromkeys(summary["columns"], "")
             for number, line in enumerate(handle, start=1):
                 values = json.loads(line)
-                cells = dict.fromkeys(summary["columns"], "")
-                cells.update(
-                    {
-                        key: json_text(value)
+                cells = defaults.copy()
+                for key, value in values.items():
+                    cells[key] = (
+                        json_text(value)
                         if key in structured
                         else escape(str(value))
-                        for key, value in values.items()
-                    }
-                )
+                    )
                 if file.endswith(".useg") and "annotation_json" in values:
                     annotation = values["annotation_json"]
                     cells["annotation_json"] = escape(
@@ -890,14 +891,16 @@ SOURCE_READERS: dict[str, Extractor] = {
 
 
 def export_source(
-    raw: RawSource, root: Path, *, public: bool
-) -> tuple[dict[str, object], int]:
+    root: Path, public: frozenset[str], raw: RawSource
+) -> tuple[str, dict[str, object], int]:
     """Export the words of one source and return its summary."""
     directory = root / raw.source
     directory.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=directory) as tmp:
         with ExitStack() as stack:
-            out = WordTable(stack, Path(tmp), raw.source, public=public)
+            out = WordTable(
+                stack, Path(tmp), raw.source, public=raw.source in public
+            )
             SOURCE_READERS[raw.source](raw, out)
         table = out.table
         assert table is not None  # noqa: S101
@@ -905,7 +908,7 @@ def export_source(
         table.sample_path = table.sample_path.replace(
             directory / "sample_words.tsv"
         )
-        return table.summary(root), table.rows
+        return raw.source, table.summary(root), table.rows
 
 
 @atomic_stage(SourceWordsOptions, preserve=lambda opts: bool(opts.sources))
@@ -918,7 +921,9 @@ def export_source_words(
     raw_summary = yaml.safe_load(
         (opts.raw_dir / SUMMARY_FILENAME).read_text(encoding="utf-8")
     )
-    selected = opts.sources or tuple(sorted(raw_summary["tables"]))
+    selected = tuple(dict.fromkeys(opts.sources)) or tuple(
+        sorted(raw_summary["tables"])
+    )
     require_supported(selected)
     missing = set(selected) - SOURCE_READERS.keys()
     if missing:
@@ -941,11 +946,15 @@ def export_source_words(
         summary["tables"] = {}
         summary["stats"]["per_source"] = {}
     public = public_source_ids(opts.sources_dir)
-    for source in selected:
-        raw = RawSource(opts.raw_dir, source, raw_summary["tables"][source])
-        table, count = export_source(
-            raw, opts.output_dir, public=source in public
-        )
+    inputs = [
+        RawSource(opts.raw_dir, source, raw_summary["tables"][source])
+        for source in selected
+    ]
+    for source, table, count in parallel_map(
+        partial(export_source, opts.output_dir, public),
+        inputs,
+        min(len(inputs), worker_count(opts.workers)),
+    ):
         table["normalization_version"] = 1
         summary["tables"][source] = table
         summary["stats"]["per_source"][source] = count

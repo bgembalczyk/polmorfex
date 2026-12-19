@@ -1627,7 +1627,7 @@ powielonych obliczeń.
   było zgodnych po normalizacji ścieżek w podsumowaniach. Testy golden
   01–04 przeszły z tymi samymi odciskami dla różnych liczb workerów
   i kompresji źródeł.
-- [ ] **AUD-09 — Zrównoleglić 00a/00b/00c i ograniczyć liczbę przejść.**
+- [x] **AUD-09 — Zrównoleglić 00a/00b/00c i ograniczyć liczbę przejść.**
   `raw_sources._export` rozdziela pracę po plikach, nie po porcjach dużego
   pliku; `_export_json` odczytuje wszystkie rekordy dla ustalenia schematu
   i ponownie dla eksportu, a niektóre źródła trzeci raz dla akapitów.
@@ -1638,6 +1638,14 @@ powielonych obliczeń.
   Po AUD-01/AUD-08 przetestować porcje/row groups i batche bez konwersji
   do obiektów na każdy wiersz. Kolejność deterministyczna po `(file, row)`.
   Gzip odczytać jednokrotnie, bez obowiązkowych kopii rozpakowanych.
+
+  **Wdrożenie 2026-12-19:** 00a ustala schemat JSON w trakcie zapisu
+  rekordów i akapitów. Każdy gzip jest dekompresowany w jednym przebiegu.
+  00b przetwarza niezależne źródła w procesach i publikuje podsumowanie
+  w kolejności źródeł. 00c przetwarza źródła w procesach, a przy wolnych
+  workerach nakłada kodowanie następnej grupy wierszy Arrow na zapis
+  poprzedniej. Testy golden porównują przebiegi z 1 i 8 workerami.
+  Pojedynczy strumień gzip zachowuje sekwencyjną dekompresję.
 - [ ] **AUD-10 — Engine SQL/kolumnowy zamiast spill/merge Stage 01.**
   `words._record` rozbudowuje `dict[str, set[tuple]]`; `_dump` dzieli dane
   CRC32 na koszyki, serializuje `pickle`; `_merge_bucket` wczytuje je,

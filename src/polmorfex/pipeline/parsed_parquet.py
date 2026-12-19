@@ -1,7 +1,9 @@
 """Columnar storage for normalized source records."""
 
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 from functools import partial
-from itertools import pairwise, repeat
+from itertools import batched, pairwise, repeat
 from math import ceil
 from typing import TYPE_CHECKING, cast
 
@@ -72,32 +74,55 @@ def parquet_row(item: Normalized, source: str) -> tuple[object, ...]:
     )
 
 
-def write_parquet(path: Path, source: str, items: Iterable[Normalized]) -> int:
+def write_parquet(
+    path: Path,
+    source: str,
+    items: Iterable[Normalized],
+    *,
+    threaded: bool = False,
+) -> int:
     """Write normalized records in ordered, bounded row groups."""
     count = 0
-    with pq.ParquetWriter(path, SCHEMA, compression="zstd") as writer:
-        rows: list[tuple[object, ...]] = []
-        for item in items:
-            rows.append(parquet_row(item, source))
-            if len(rows) == ROW_GROUP_SIZE:
-                write_group(writer, rows)
-                count += len(rows)
-                rows.clear()
-        if rows:
-            write_group(writer, rows)
-            count += len(rows)
+    records = map(partial(parquet_row, source=source), items)
+    batches = batched(records, ROW_GROUP_SIZE, strict=False)
+    with ExitStack() as stack:
+        writer = stack.enter_context(
+            pq.ParquetWriter(path, SCHEMA, compression="zstd")
+        )
+        tables = (
+            encode_batches(
+                batches, stack.enter_context(ThreadPoolExecutor(max_workers=1))
+            )
+            if threaded
+            else map(arrow_table, batches)
+        )
+        for table in tables:
+            writer.write_table(table)
+            count += table.num_rows
     return count
 
 
-def write_group(
-    writer: pq.ParquetWriter, rows: list[tuple[object, ...]]
-) -> None:
-    """Encode the columns of one row group using the explicit schema."""
+def encode_batches(
+    batches: Iterable[Sequence[tuple[object, ...]]], pool: ThreadPoolExecutor
+) -> Iterator[pa.Table]:
+    """Overlap bounded Arrow encoding and ordered Parquet writes."""
+    pending = None
+    for rows in batches:
+        next_batch = pool.submit(arrow_table, rows)
+        if pending is not None:
+            yield pending.result()
+        pending = next_batch
+    if pending is not None:
+        yield pending.result()
+
+
+def arrow_table(rows: Sequence[tuple[object, ...]]) -> pa.Table:
+    """Encode one row group using the explicit schema."""
     arrays = [
         pa.array(column, type=field.type)
         for field, column in zip(SCHEMA, zip(*rows, strict=True), strict=True)
     ]
-    writer.write_table(pa.Table.from_arrays(arrays, schema=SCHEMA))
+    return pa.Table.from_arrays(arrays, schema=SCHEMA)
 
 
 def grouped_values[T](

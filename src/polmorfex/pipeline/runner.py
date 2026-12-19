@@ -257,6 +257,7 @@ def stage_tasks(
                 sources_dir=opts.sources_dir,
                 raw_dir=stages / RAW_SOURCES_DIRNAME,
                 output_dir=stages / SOURCE_WORDS_DIRNAME,
+                workers=opts.workers,
             ),
         ),
         partial(

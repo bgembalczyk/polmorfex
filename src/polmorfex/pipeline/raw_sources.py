@@ -220,34 +220,42 @@ def json_table(
 
 def export_json(tables: Tables, path: Path) -> None:
     """Export a JSON file, with extra tables for some sources."""
-    columns = tuple(
-        sorted({key for record in json_records(path) for key in record})
-    )
-    json_table(tables, json_records(path), columns)
-    if tables.source == "psychatog_mtg_slang":
-        paragraphs = tables.jsonl(
+    table = tables.jsonl("records", ())
+    columns: set[str] = set()
+    paragraphs = (
+        tables.jsonl(
             "paragraphs",
             ("page_id", "paragraph", "html", "text", "strong"),
             ("strong",),
         )
-        for record in json_records(path):
-            body = record["content"]["rendered"]
-            for number, block in enumerate(
-                re.findall(
-                    r"<p\b[^>]*>.*?</p>", body, re.DOTALL | re.IGNORECASE
-                ),
-                start=1,
-            ):
-                text = html.unescape(re.sub(r"<[^>]+>", "", block))
-                bold = re.findall(
-                    r"<strong\b[^>]*>(.*?)</strong>",
-                    block,
-                    re.DOTALL | re.IGNORECASE,
-                )
-                tables.row(
-                    paragraphs,
-                    (record.get("id", ""), number, block, text, bold),
-                )
+        if tables.source == "psychatog_mtg_slang"
+        else None
+    )
+    for record in json_records(path):
+        columns.update(record)
+        tables.record(table, record)
+        if paragraphs is not None:
+            write_json_paragraphs(tables, paragraphs, record)
+    names = sorted(columns)
+    table.set_columns((*names, "dataset"), names)
+
+
+def write_json_paragraphs(
+    tables: Tables, paragraphs: SampledJsonlWriter, record: dict[str, Any]
+) -> None:
+    """Write WordPress paragraphs from an already decoded record."""
+    body = record["content"]["rendered"]
+    for number, block in enumerate(
+        re.findall(r"<p\b[^>]*>.*?</p>", body, re.DOTALL | re.IGNORECASE),
+        start=1,
+    ):
+        text = html.unescape(re.sub(r"<[^>]+>", "", block))
+        bold = re.findall(
+            r"<strong\b[^>]*>(.*?)</strong>", block, re.DOTALL | re.IGNORECASE
+        )
+        tables.row(
+            paragraphs, (record.get("id", ""), number, block, text, bold)
+        )
 
 
 def export_parquet(tables: Tables, path: Path) -> None:

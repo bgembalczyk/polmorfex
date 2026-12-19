@@ -40,6 +40,16 @@ class SampledJsonlWriter(SampledLineWriter):
         super().__init__(stack, paths, columns, sample_columns)
         self.json_columns = list(json_columns)
 
+    def set_columns(
+        self, columns: Sequence[str], json_columns: Sequence[str]
+    ) -> None:
+        """Record a schema discovered while streaming JSON objects."""
+        self.columns = list(columns)
+        self.sample_columns = list(
+            columns if "sources" in columns else (*columns, "sources")
+        )
+        self.json_columns = list(json_columns)
+
     def write(
         self, record: Mapping[str, object], *, public: bool, modulus: int
     ) -> None:
