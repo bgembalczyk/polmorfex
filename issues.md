@@ -373,6 +373,42 @@ Analiza (stan `HEAD` po `4bbe8e1`):
   `agents/wiki/architektura.md` i zatwierdzić osobno przez
   `git -C agents`.
 
+### REF-08 — `inflectional_segmentation/__init__.py` bez importów spoza pakietu
+
+- [ ] Usunąć z
+  `src/polmorfex/pipeline/inflectional_segmentation/__init__.py` importy
+  (i odpowiadające im wpisy w `__all__`) pochodzące spoza
+  `src/polmorfex/pipeline/inflectional_segmentation/`.
+
+Analiza (stan `HEAD` po `2bfa494`):
+
+- Jedyny import spoza pakietu to
+  `from polmorfex.pipeline.types import SlotKey, VerbBuckets` (dodany w
+  commicie `2c26e62`, który przeniósł aliasy do `pipeline/types.py`). Do
+  usunięcia razem z wpisami `"SlotKey"` i `"VerbBuckets"` w `__all__`.
+  Pozostałe importy (`constants`, `dataclasses`, `functions` pakietu)
+  zostają.
+- Nikt nie czyta tych dwóch nazw z pakietu: `grep` po `src` i `tests` nie
+  znajduje użyć `SlotKey` ani `VerbBuckets` poza definicją w
+  `pipeline/types.py`, własnymi importami `functions.py` i
+  `dataclasses.py` (oba biorą je bezpośrednio z `polmorfex.pipeline.types`)
+  oraz tym `__init__.py`. Zewnętrzni użytkownicy pakietu
+  (`pipeline/__init__.py`, `runner.py`, `tests/test_inflectional_segmentation.py`)
+  importują tylko `InflectionalSegmentationOptions`,
+  `InflectionalSegmentationResult` i `segment_inflections`. Dlatego, w
+  odróżnieniu od REF-05, nie trzeba niczego przepinać.
+- Wystarczy: usunąć blok importu i dwa wpisy `__all__`, potem
+  `ruff check --fix` (RUF022 pilnuje porządku `__all__`).
+- Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `pytest`, oraz `uv run python -c "import polmorfex.pipeline"`. Zmiana nie
+  dotyka zachowania potoku, więc przebieg nie jest potrzebny.
+- Zakres: REF-05 i REF-08 to ten sam wzorzec w dwóch pakietach; wykonawca
+  może zrobić oba w jednym commicie. Pozostałe pakiety z podobnymi
+  re-eksportami wymienia REF-05.
+- Wiki: sprawdzić w `agents/wiki/architektura.md`, czy opis
+  `inflectional_segmentation/` nie wymienia `SlotKey` i `VerbBuckets` jako
+  eksportów pakietu; zatwierdzić osobno przez `git -C agents`.
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
