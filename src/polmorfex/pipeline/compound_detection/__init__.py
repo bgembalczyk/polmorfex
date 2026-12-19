@@ -48,32 +48,16 @@ from polmorfex.pipeline.compound_detection.functions import (
     valid_chain_end,
     write_compound_tables,
 )
-from polmorfex.pipeline.constants import (
-    COMPOUND_COLUMNS,
-    PREFIX_SUFFIX_TABLE,
-    PREFIX_TABLE,
-    SUFFIX_TABLE,
-)
-from polmorfex.pipeline.types import (
-    Chain,
-    ParentRel,
-)
 
 __all__ = [
-    "COMPOUND_COLUMNS",
-    "PREFIX_SUFFIX_TABLE",
-    "PREFIX_TABLE",
-    "SUFFIX_TABLE",
     "Boundaries",
     "BoundaryAcc",
-    "Chain",
     "ChainConfig",
     "CompoundDetectionOptions",
     "CompoundDetectionResult",
     "CompoundPaths",
     "CompoundRows",
     "MorphologyData",
-    "ParentRel",
     "WordIndex",
     "collect_boundaries",
     "compound_detection_result",

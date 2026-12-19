@@ -6,7 +6,6 @@ from polmorfex.pipeline.base_lemmas import (
     collect_base_lemmas,
 )
 from polmorfex.pipeline.compound_detection import (
-    Chain,
     CompoundDetectionOptions,
     CompoundDetectionResult,
     detect_compounds,
@@ -42,6 +41,7 @@ from polmorfex.pipeline.runner import (
     PipelineResult,
     run_pipeline,
 )
+from polmorfex.pipeline.types import Chain
 from polmorfex.pipeline.word_relations import (
     WordRelationsOptions,
     WordRelationsResult,
