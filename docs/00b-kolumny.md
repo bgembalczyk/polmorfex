@@ -244,7 +244,7 @@ te na kolumny z kluczami. Pusta komórka znaczy, że element nie ma klucza.
 | `record.attributes.{http://www.nkjp.pl/ns/1.0}manual` | JSON, tekst | Znacznik ręcznej korekty segmentacji (7 528 wierszy). |
 | `record.attributes.n` | JSON, tekst | Numer akapitu bloku tekstu, np. `txt_2.8.8.2-p` (tylko `text.xml`). |
 | `record.attributes.type` | JSON, tekst | Rodzaj segmentu (30 453 wiersze segmentacji). |
-| `record.children.tag` | JSON, lista tekstów | Nazwy elementów zagnieżdżonych, po jednej na element, z przestrzenią nazw TEI. W warstwie morfosyntaktycznej `fs`, w segmentacji `w`, w bloku tekstu `pb`. |
+| `record.children.tag` | JSON, lista tekstów | Nazwy elementów zagnieżdżonych, po jednej na element, z przestrzenią nazw TEI. W warstwie morfosyntaktycznej zawsze `fs`, w segmentacji zawsze `w`, w bloku tekstu `foreign` (10 358), `pb` (6 212), `num`, `sic`, `g`, `uncertain` i `figure`. |
 | `record.children.attributes` | JSON, lista (obiekt lub `null`) | Atrybuty każdego elementu zagnieżdżonego (`null`, gdy nie ma). |
 | `record.children.text` | JSON, lista (tekst lub `null`) | Tekst każdego elementu zagnieżdżonego, np. `Ieżeli` w `w` (`null`, gdy nie ma). |
 | `record.children.tail` | JSON, lista (tekst lub `null`) | Tekst po każdym elemencie zagnieżdżonym; w bloku tekstu to treść akapitu między znacznikami stron. |
@@ -374,7 +374,7 @@ liście). Zasady są takie same jak w `kaikki_enwiktionary`.
 | `senses.categories` | JSON, lista (lista obiektów lub `null`) | Kategorie przypisane znaczeniu; lista obiektów `name`, `kind`, `parents`, `source` (a przy 158 `orig`), np. `Dialektyzmy polskie`. Ma je 19 149 z 174 192 obiektów. Przykład elementu: `[{"name": "Gwara lwowska", "kind": "other", "parents": [], "source": "w"}]`. |
 | `senses.attestations` | JSON, lista (lista obiektów lub `null`) | Poświadczenia znaczenia; lista obiektów z kluczem `date`, np. `od 1850 r.`, `od XV wieku`. Ma je 53 z 174 192 obiektów. Przykład elementu: `[{"date": "od 1850 r."}]`. |
 | `sounds.ipa` | JSON, lista (tekst lub `null`) | Zapis wymowy w IPA. Ma je 103 105 z 204 068 obiektów. Komórka pusta (brak listy) w ok. 21% wierszy. Przykład elementu: `"ˈt͡ʃɨtat͡ɕ"`. |
-| `sounds.tags` | JSON, lista (lista tekstów lub `null`) | Oznaczenia nagrania lub zapisu: `Slavic-alphabet` (zapis IPA w alfabecie słowiańskim, przy większości wpisów), `singular`, `plural`. Ma je 51 583 z 204 068 obiektów. Komórka pusta (brak listy) w ok. 21% wierszy. Przykład elementu: `["Slavic-alphabet"]`. |
+| `sounds.tags` | JSON, lista (lista tekstów lub `null`) | Oznaczenia wpisu: `Slavic-alphabet` (przy większości wpisów), `singular`, `plural`. Ma je 51 583 z 204 068 obiektów. Komórka pusta (brak listy) w ok. 21% wierszy. Przykład elementu: `["Slavic-alphabet"]`. |
 | `sounds.audio` | JSON, lista (tekst lub `null`) | Nazwa pliku z nagraniem w Wikimedia Commons, np. `Pl-jeden.ogg`. Ma je 100 621 z 204 068 obiektów. Komórka pusta (brak listy) w ok. 21% wierszy. Przykład elementu: `"Pl-czytać.ogg"`. |
 | `sounds.ogg_url` | JSON, lista (tekst lub `null`) | Adres nagrania w formacie OGG. Ma je 100 550 z 204 068 obiektów. Komórka pusta (brak listy) w ok. 21% wierszy. Przykład elementu: `"https://commons.wikimedia.org/wiki/Special:FilePath/Pl-w.ogg"`. |
 | `sounds.mp3_url` | JSON, lista (tekst lub `null`) | Adres nagrania w formacie MP3. Ma je 100 621 z 204 068 obiektów. Komórka pusta (brak listy) w ok. 21% wierszy. Przykład elementu: `"https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8d/Pl-w.ogg/Pl-w.ogg.mp3"`. |
@@ -523,7 +523,7 @@ gdyby obiekt miał klucz bez kolumny lub jawną wartość `null`.
 | `senses.hyponyms` | JSON, lista (lista obiektów lub `null`) | Hiponimy przypisane znaczeniu; jeden element to lista obiektów z kluczami `word`, a czasem `source`, `tags`, `sense`. Ma je 13 z 267 966 obiektów. Przykład elementu: `[{"word": "lody włoskie"}, {"word": "lody amerykańskie"}]`. |
 | `senses.holonyms` | JSON, lista (lista obiektów lub `null`) | Holonimy przypisane znaczeniu; jeden element to lista obiektów z kluczami `word`, a czasem `source`, `tags`, `sense`. Ma je 28 z 267 966 obiektów. Przykład elementu: `[{"word": "biust"}]`. |
 | `senses.meronyms` | JSON, lista (lista obiektów lub `null`) | Meronimy przypisane znaczeniu; jeden element to lista obiektów z kluczami `word`, a czasem `source`, `tags`, `sense`. Ma je 26 z 267 966 obiektów. Przykład elementu: `[{"word": "sutek"}]`. |
-| `senses.taxonomic` | JSON, lista (tekst lub `null`) | Nazwa taksonomiczna lub uwaga: w czterech znaczeniach `Wikimedia jargon`. Ma je 4 z 267 966 obiektów. Przykład elementu: `"Wikimedia jargon"`. |
+| `senses.taxonomic` | JSON, lista (tekst lub `null`) | Uwaga taksonomiczna; w czterech znaczeniach `Wikimedia jargon`. Ma je 4 z 267 966 obiektów. Przykład elementu: `"Wikimedia jargon"`. |
 | `sounds.ipa` | JSON, lista (tekst lub `null`) | Zapis wymowy w IPA, np. `[ˈbɛs]`. Ma je 231 357 z 426 431 obiektów. Przykład elementu: `"/ˈɡra.tis/"`. |
 | `sounds.rhymes` | JSON, lista (tekst lub `null`) | Rym (końcówka), np. `-aɲɛ`. Ma je 179 430 z 426 431 obiektów. Przykład elementu: `"-atis"`. |
 | `sounds.tags` | JSON, lista (lista tekstów lub `null`) | Cechy wymowy: `Middle`, `Polish` (polszczyzna średniopolska), `Łowicz`, `standard`. Ma je 8 514 z 426 431 obiektów. Przykład elementu: `["Middle", "Polish"]`. |
