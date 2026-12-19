@@ -635,3 +635,25 @@ def test_observatory_fields_that_cannot_come_back_are_refused() -> None:
     ):
         with pytest.raises(ValueError, match="outside the columns"):
             lift.split_cells(uw_cells(fields))
+
+
+def test_kaikki_keys_stage_00c_does_not_read_are_not_kept() -> None:
+    """Skipped keys are accepted, and dropped lists are not read."""
+    lift = LIFTS["kaikki_enwiktionary"]
+    cells = kaikki_cells() | {
+        "synonyms": '[{"word":"kotek","source":"x","english":"cat"}]',
+        "meronyms": '[{"word":"łapa"}]',
+        "sounds": '[{"ipa":"/kɔt/","audio":"kot.ogg","mp3_url":"u"}]',
+    }
+    columns = lift.columns_of(list(cells))
+    assert "synonyms.word" in columns
+    assert "synonyms.source" not in columns
+    assert "sounds.audio" not in columns
+    assert not any(name.startswith("meronyms") for name in columns)
+    row = lift.split_cells(cells)
+    assert json.loads(row["synonyms.word"]) == ["kotek"]
+    assert json.loads(row["sounds.ipa"]) == ["/kɔt/"]
+    assert list(row) == columns
+    unknown = cells | {"synonyms": '[{"word":"a","unknown":1}]'}
+    with pytest.raises(ValueError, match="outside the columns"):
+        lift.split_cells(unknown)

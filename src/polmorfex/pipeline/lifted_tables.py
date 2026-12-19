@@ -29,8 +29,9 @@ A key column may be lifted again when its name is listed too (KORBA:
 ``record`` gives ``record.attributes``, which gives
 ``record.attributes.corresp``). Anything below a listed level stays
 JSON. The order of the keys inside an object is not kept. A key that is
-neither listed nor in ``skip`` (keys that are accepted but not kept), or
-a ``null`` value, is refused. ``describe`` gives what Stage 00c needs to
+neither listed nor in ``skip`` (keys of an object or of the objects of
+a list that are accepted but not kept), or a ``null`` value, is
+refused. ``describe`` gives what Stage 00c needs to
 join the columns back, innermost first.
 """
 
@@ -193,7 +194,8 @@ class Lift:
         """
         found: dict[str, str] = {}
         if name in self.lists:
-            spread_list(name, cell, self.lists[name], found)
+            skipped = self.skip.get(name, ())
+            spread_list(name, cell, self.lists[name], skipped, found)
         elif name in self.labelled:
             spread_labelled(name, cell, self.labelled[name], found)
         elif name in self.features:
@@ -218,7 +220,11 @@ class Lift:
 
 
 def spread_list(
-    name: str, cell: str, keys: tuple[str, ...], row: dict[str, str]
+    name: str,
+    cell: str,
+    keys: tuple[str, ...],
+    skipped: tuple[str, ...],
+    row: dict[str, str],
 ) -> None:
     """Spread the objects of one list column over its key columns."""
     if not cell:
@@ -230,7 +236,7 @@ def spread_list(
     for item in objects:
         if (
             not isinstance(item, dict)
-            or not item.keys() <= set(keys)
+            or not item.keys() <= {*keys, *skipped}
             or None in item.values()
         ):
             refuse(item)
@@ -712,13 +718,58 @@ KAIKKI_PL_LISTS: Keys = {
         "translation",
     ),
 }
+# The keys of the lists of Kaikki that Stage 00c does not read. Of the
+# lists of related words it reads only the ``word``.
+KAIKKI_EN_SKIP: Keys = {
+    "antonyms": ("source", "tags"),
+    "categories": ("kind", "parents", "source"),
+    "hypernyms": ("source", "_dis1"),
+    "hyponyms": ("source", "_dis1"),
+    "senses": ("examples", "topics"),
+    "sounds": ("audio", "ogg_url", "mp3_url", "homophone"),
+    "synonyms": ("source", "_dis1", "tags", "english", "translation"),
+}
+KAIKKI_PL_SKIP: Keys = {
+    "antonyms": ("sense_index", "tags", "topics", "raw_tags"),
+    "categories": ("kind", "parents", "source"),
+    "hypernyms": ("sense_index", "topics", "tags", "raw_tags"),
+    "hyponyms": ("sense_index", "tags", "raw_tags", "topics"),
+    "senses": ("examples", "topics", "notes"),
+    "sounds": (
+        "audio",
+        "ogg_url",
+        "mp3_url",
+        "wav_url",
+        "homophone",
+        "oga_url",
+    ),
+    "synonyms": ("sense_index", "tags", "topics", "raw_tags", "translation"),
+}
+KAIKKI_EN_DROP = frozenset({"lang", "lang_code", "wikipedia", "meronyms"})
+KAIKKI_PL_DROP = frozenset(
+    {"lang", "lang_code", "proverbs", "translations", "holonyms", "meronyms"}
+)
+
+
+def kept_keys(lists: Keys, skip: Keys, drop: frozenset[str]) -> Keys:
+    """Return the keys of ``lists`` that stay after skip and drop."""
+    return {
+        name: tuple(key for key in keys if key not in skip.get(name, ()))
+        for name, keys in lists.items()
+        if name not in drop
+    }
+
+
 LIFTS = {
     "kaikki_enwiktionary": Lift(
-        frozenset({"lang", "lang_code", "wikipedia"}), KAIKKI_EN_LISTS
+        KAIKKI_EN_DROP,
+        kept_keys(KAIKKI_EN_LISTS, KAIKKI_EN_SKIP, KAIKKI_EN_DROP),
+        skip=KAIKKI_EN_SKIP,
     ),
     "kaikki_plwiktionary": Lift(
-        frozenset({"lang", "lang_code", "proverbs", "translations"}),
-        KAIKKI_PL_LISTS,
+        KAIKKI_PL_DROP,
+        kept_keys(KAIKKI_PL_LISTS, KAIKKI_PL_SKIP, KAIKKI_PL_DROP),
+        skip=KAIKKI_PL_SKIP,
     ),
     "korba": Lift(
         frozenset({"member", "node_path", "tag"}),
