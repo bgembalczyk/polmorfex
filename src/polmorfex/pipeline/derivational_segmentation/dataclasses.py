@@ -74,6 +74,43 @@ class SortedOutputs:
 
 
 @dataclass(frozen=True, slots=True)
+class DeferredSummaries:
+    """Summaries of the deferred and uncut output tables."""
+
+    several: dict[str, object]
+    ambiguous: dict[str, object]
+    wfn_bases: dict[str, object]
+    uncut: dict[str, object]
+
+
+@dataclass(frozen=True, slots=True)
+class SegmentationCounts:
+    """Word counts shared by ``SUMMARY.yaml`` and the stage result."""
+
+    segmented: dict[str, int]
+    linguistic: dict[str, int]
+    ambiguous_cuts: dict[str, int]
+    words_with_several_cuts: int
+    words_with_no_cut: int
+
+
+@dataclass(frozen=True, slots=True)
+class SegmentationContext:
+    """State of a run shared by the summary and result builders."""
+
+    out: Path
+    summary_path: Path
+    tables: dict[str, SampledTsvWriter]
+    alternations: SampledTsvWriter
+    wfn_bases: list[str]
+    deferred: DeferredSummaries
+    morph_counts: dict[str, Counter[str]]
+    morph_summaries: dict[str, dict[str, object]]
+    interfixes_summary: dict[str, object]
+    counts: SegmentationCounts
+
+
+@dataclass(frozen=True, slots=True)
 class DerivationalSegmentationOptions:
     """Paths and sampling parameters for derivational segmentation."""
 

@@ -243,7 +243,7 @@ Analiza (stan `HEAD` po `315fe6e`):
 
 ### REF-06 — podział `segment_derivations`
 
-- [ ] Podzielić `segment_derivations` w
+- [x] Podzielić `segment_derivations` w
   `src/polmorfex/pipeline/derivational_segmentation/functions.py` na
   prostsze elementy.
 
