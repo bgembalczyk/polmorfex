@@ -791,7 +791,7 @@ Proponowany układ:
 
 #### REF-18 — `parsed_sources.py` (264 linie, etap 00c)
 
-- [ ] Podzielić na pakiet `pipeline/parsed_sources/`.
+- [x] Podzielić na pakiet `pipeline/parsed_sources/`.
 
 Zawartość: stałe (`KEY_COLUMNS`, `COLUMNS`, `PROVENANCE`, `ESCAPE`,
 `SAMPLE_MODULUS`, `FILENAME`, `REQUIRES_REFRESH`), klasy danych
