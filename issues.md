@@ -403,7 +403,7 @@ Analiza (stan `HEAD` po `4bbe8e1`):
 
 ### REF-08 — `inflectional_segmentation/__init__.py` bez importów spoza pakietu
 
-- [ ] Usunąć z
+- [x] Usunąć z
   `src/polmorfex/pipeline/inflectional_segmentation/__init__.py` importy
   (i odpowiadające im wpisy w `__all__`) pochodzące spoza
   `src/polmorfex/pipeline/inflectional_segmentation/`.
