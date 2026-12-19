@@ -808,12 +808,12 @@ tables:
     - revid_en
     - revid_pl
     - dataset
-  wiktionary_suffixes/suffixes.tsv/sample_records.tsv:
-    path: wiktionary_suffixes/suffixes.tsv/sample_records.tsv
+  wiktionary_suffixes/suffixes.tsv/sample_records.jsonl:
+    path: wiktionary_suffixes/suffixes.tsv/sample_records.jsonl
     storage: git
     rows: 100
-    bytes: 9737
-    sha256: 4fb6239920b8df8a80f3fa464fef03380a1f5aebf5541966fae80dc9951578cf
+    bytes: 26709
+    sha256: 242cec17301dc9a8af2522ac14991aebf8c8339101821380ba4656d791a3c6b3
     columns:
     - suffix
     - kind
