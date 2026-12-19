@@ -49,7 +49,7 @@ Analiza (stan `HEAD` po `37a1075`):
 
 ### REF-02 — `core/morphology/types.py` do `core/types.py`
 
-- [ ] Przenieść zawartość `src/polmorfex/core/morphology/types.py` (aliasy
+- [x] Przenieść zawartość `src/polmorfex/core/morphology/types.py` (aliasy
   `Pair` i `Split` z komentarzem o pozycjach cięć) do nowego pliku
   `src/polmorfex/core/types.py` i usunąć `core/morphology/types.py`.
 
