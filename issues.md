@@ -544,11 +544,10 @@ Analiza (stan `HEAD` po `43148c5`):
   `WORKER_STATE`, `collect_pairs` itd.). Nie trzeba niczego przepinać.
 - Wystarczy usunąć wiersz importu i wpis `__all__`, potem
   `ruff check --fix`.
-- Uwaga: po zadaniu REF-12 nie powinno się już pojawiać, że pakiet
-  `word_relations` importuje `polmorfex.core` w `dataclasses.py`
-  (`Pair`, `canonical_word`) czy `readers` w `functions.py`. To zwykłe
-  importy implementacji, nie re-eksporty w `__init__.py`, więc zadanie ich
-  nie obejmuje.
+- Poza zakresem: `word_relations/dataclasses.py` importuje z `polmorfex.core`
+  (`Pair`, `canonical_word`), a `functions.py` z `readers` i innych pakietów.
+  To zwykłe importy implementacji, nie re-eksporty w `__init__.py`, więc
+  zadanie ich nie obejmuje.
 - Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
   `pytest` (m.in. `tests/test_relations.py` i
   `tests/test_canonical_word.py`), oraz
