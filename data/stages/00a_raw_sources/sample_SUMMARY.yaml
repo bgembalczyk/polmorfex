@@ -12,12 +12,11 @@ stats:
     plwordnet: 427977
     polimorf: 8505685
     polish_wfn: 262887
-    psychatog_mtg_slang: 248
     sgjp: 7458563
     unisegments_metamorphosis: 200
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 19041409
+  total_records: 19041161
 tables:
   ccpl/CCPL_rev_2.zip/sample_records.jsonl:
     path: ccpl/CCPL_rev_2.zip/sample_records.jsonl
@@ -253,20 +252,6 @@ tables:
     - field_3
     - field_4
     - parent_id
-    - dataset
-    - sources
-  psychatog_mtg_slang/sample_paragraphs.jsonl:
-    path: psychatog_mtg_slang/sample_paragraphs.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - page_id
-    - paragraph
-    - html
-    - text
-    - strong
     - dataset
     - sources
   sgjp/sample_records.jsonl:
