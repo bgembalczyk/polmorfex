@@ -1,10 +1,8 @@
-"""Export each source's parsed records before merging or filtering."""
+"""Functions of the ``parsed_sources`` stage."""
 
 import json
-import re
 import time
 from contextlib import ExitStack
-from dataclasses import dataclass
 from functools import partial
 from typing import TYPE_CHECKING
 
@@ -22,9 +20,6 @@ from polmorfex.core.io.sampled_line_writer import LineSampler
 from polmorfex.core.morphology import canonical_word
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import (
-    DEFAULT_PARSED_SOURCES_DIR,
-    DEFAULT_SOURCE_WORDS_DIR,
-    DEFAULT_SOURCES_DIR,
     PARSED_SOURCES_DIRNAME,
     SUMMARY_FILENAME,
 )
@@ -36,11 +31,21 @@ from polmorfex.core.source_flags import (
 )
 from polmorfex.pipeline.normalized_words import normalize_words
 from polmorfex.pipeline.parsed_parquet import (
-    KEY_COLUMNS,
     PARQUET_FILENAME,
     PROVENANCE,
     parquet_readers,
     write_parquet,
+)
+from polmorfex.pipeline.parsed_sources.constants import (
+    COLUMNS,
+    ESCAPE,
+    REQUIRES_REFRESH,
+    SAMPLE_MODULUS,
+    TSV_FILENAME,
+)
+from polmorfex.pipeline.parsed_sources.dataclasses import (
+    ParsedSourcesOptions,
+    ParsedSourcesResult,
 )
 from polmorfex.readers import (
     Entry,
@@ -55,33 +60,6 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.pipeline.types import Normalized
-
-COLUMNS = (*Entry._fields, *KEY_COLUMNS, "sources")
-ESCAPE = re.compile(r'[\x00-\x1f"\\]')
-SAMPLE_MODULUS = 300
-TSV_FILENAME = "entries.tsv"
-REQUIRES_REFRESH = frozenset({"ccpl", "plwordnet", "psychatog_mtg_slang"})
-
-
-@dataclass(frozen=True, slots=True)
-class ParsedSourcesOptions:
-    """Paths and concurrency for Stage 00c."""
-
-    sources_dir: Path = DEFAULT_SOURCES_DIR
-    source_words_dir: Path = DEFAULT_SOURCE_WORDS_DIR
-    output_dir: Path = DEFAULT_PARSED_SOURCES_DIR
-    workers: int | None = None
-    source_ids: frozenset[str] | None = None
-
-
-@dataclass(frozen=True, slots=True)
-class ParsedSourcesResult:
-    """Summary of the parsed source exports."""
-
-    summary_path: Path
-    sources: int
-    records: int
-    elapsed_seconds: float
 
 
 def escape(value: str) -> str:
