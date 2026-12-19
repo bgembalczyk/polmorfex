@@ -814,7 +814,12 @@ potrzebny).
 
 #### REF-17 — `raw_sources.py` (680 linii, etap 00a)
 
-- [ ] Podzielić na pakiet `pipeline/raw_sources/`.
+- [x] Podzielić na pakiet `pipeline/raw_sources/`. (Wykonano 2026-12-19:
+  pakiet `constants.py`, `dataclasses.py`, `tables.py`, `tabular.py`,
+  `json_export.py`, `parquet_export.py`, `text_export.py`, `pdf_export.py`,
+  `xml_export.py`, `functions.py` + `__init__.py` z pełnym re-eksportem
+  publicznego API; `json_text` nie istnieje w `raw_sources.py` — wzmianka w
+  wpisie nieaktualna; `CODE_GROUPS["00a"]` zaktualizowane na `"raw_sources"`.)
 
 Zawartość: stałe (`SAMPLE_MODULUS`, `LEXICON_DEPTH`,
 `LEXICON_RECORD_DEPTH`, `MORFEUSZ_REQUIRED_COLUMNS`, `MORFEUSZ_COLUMNS`,

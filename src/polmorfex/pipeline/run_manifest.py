@@ -31,7 +31,7 @@ AFFIX_SOURCES = sources_with(Capability.AFFIX_LISTS)
 PACKAGE = Path(__file__).resolve().parents[1]
 # Include shared code plus the actual modules imported by each stage.
 CODE_GROUPS = {
-    "00a": ("raw_sources.py", "parsed_sources"),
+    "00a": ("raw_sources", "parsed_sources"),
     "00b": ("source_words.py",),
     "00c": ("parsed_sources", "parsed_parquet.py", "normalized_words"),
     "01": ("words", "parsed_sources", "parsed_parquet.py"),
