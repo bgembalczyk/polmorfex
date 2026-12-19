@@ -1,0 +1,184 @@
+"""Shared bounded sampling for line-oriented stage files."""
+
+import hashlib
+import heapq
+from typing import TYPE_CHECKING
+
+from polmorfex.core.constants import (
+    FULL_SAMPLE_LIMIT,
+    MAX_SAMPLE_BYTES,
+    MAX_SAMPLE_ROWS,
+    MIN_SAMPLE_ROWS,
+)
+from polmorfex.core.io.constants import EMAIL
+from polmorfex.sources import compute_sha256
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Sequence
+    from contextlib import ExitStack
+    from pathlib import Path
+
+
+def thinning_hash(key: str) -> int:
+    """Return the stable hash that orders rows when a sample is cut."""
+    digest = hashlib.blake2b(
+        key.lower().encode("utf-8"),
+        digest_size=8,
+        person=b"sample-thin",
+    ).digest()
+    return int.from_bytes(digest, "big")
+
+
+class SampledLineWriter:
+    """Stream complete records and a bounded sample."""
+
+    def __init__(
+        self,
+        stack: ExitStack,
+        paths: tuple[Path, Path],
+        columns: Sequence[str],
+        sample_columns: Sequence[str],
+    ) -> None:
+        """Open two line-oriented files and initialize the sampler."""
+        self._level = 0
+        self._bytes = 0
+        self._kept: list[tuple[int, int, str]] = []
+        self._reserve: list[tuple[int, int, str]] = []
+        self._reserve_open = True
+        self.path, self.sample_path = paths
+        self.columns = list(columns)
+        self.sample_columns = list(sample_columns)
+        self.rows = 0
+        self.sample_rows = 0
+        self._buffer: list[tuple[str, bool, int]] = []
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.sample_path.parent.mkdir(parents=True, exist_ok=True)
+        self._full = stack.enter_context(self.path.open("w", encoding="utf-8"))
+        self._sample = stack.enter_context(
+            self.sample_path.open("w", encoding="utf-8")
+        )
+        stack.callback(self._finish_sample)
+
+    def _line_hash(self, line: str) -> int:
+        return thinning_hash(line.rstrip("\n"))
+
+    def _write_sample(self, line: str, row: int) -> None:
+        """Keep ``line`` unless the current thinning level drops it."""
+        digest = self._line_hash(line)
+        if digest % (1 << self._level):
+            return
+        self._kept.append((digest, row, line))
+        self._bytes += len(line.encode())
+        while self._kept and (
+            len(self._kept) > MAX_SAMPLE_ROWS or self._bytes > MAX_SAMPLE_BYTES
+        ):
+            self._level += 1
+            self._kept = [
+                item for item in self._kept if not item[0] % (1 << self._level)
+            ]
+            self._bytes = sum(len(item[2].encode()) for item in self._kept)
+        self._close_reserve_if_enough()
+
+    def _close_reserve_if_enough(self) -> None:
+        """Stop collecting the reserve once no top-up can be needed.
+
+        Thinning drops whole keys and the byte limit drops whole rows,
+        so the sample is safe when it holds many distinct keys of rows
+        narrow enough to keep a hundred of them after halving.
+        """
+        if not self._reserve_open or self.rows <= FULL_SAMPLE_LIMIT:
+            return
+        keys = len({item[0] for item in self._kept})
+        if (
+            keys >= 3 * MIN_SAMPLE_ROWS
+            and 2 * MIN_SAMPLE_ROWS * self._bytes
+            <= MAX_SAMPLE_BYTES * len(self._kept)
+        ):
+            self._reserve_open = False
+            self._reserve.clear()
+
+    def _add_reserve(self, digest: int, row: int, line: str) -> None:
+        entry = (-digest, row, line)
+        if len(self._reserve) < MIN_SAMPLE_ROWS:
+            heapq.heappush(self._reserve, entry)
+        else:
+            heapq.heappushpop(self._reserve, entry)
+
+    def _flush_buffer(self) -> None:
+        small = self.rows <= FULL_SAMPLE_LIMIT
+        for line, sampled, row in self._buffer:
+            if small or sampled:
+                self._write_sample(line, row)
+        self._buffer.clear()
+
+    def _top_up(self) -> None:
+        """Fill a short sample of a large table from the reserve."""
+        if self.rows <= FULL_SAMPLE_LIMIT:
+            return
+        have = {row for _, row, _ in self._kept}
+        for negative, row, line in sorted(self._reserve, reverse=True):
+            size = len(line.encode())
+            if len(self._kept) >= MIN_SAMPLE_ROWS:
+                break
+            if row in have or self._bytes + size > MAX_SAMPLE_BYTES:
+                continue
+            self._kept.append((-negative, row, line))
+            self._bytes += size
+
+    def _finish_sample(self) -> None:
+        self._flush_buffer()
+        self._top_up()
+        self._kept.sort(key=lambda item: item[1])
+        for _, _, line in self._kept:
+            self._sample.write(line)
+        self.sample_rows = len(self._kept)
+        self._kept.clear()
+        self._reserve.clear()
+
+    def _emit_line(
+        self,
+        line: str,
+        *,
+        sampled: bool,
+        public_line: Callable[[], str | None],
+        key_hash: Callable[[], int],
+    ) -> None:
+        self._full.write(line)
+        self.rows += 1
+        if self.rows == FULL_SAMPLE_LIMIT + 1:
+            self._flush_buffer()
+        digest = key_hash() if self._reserve_open else 0
+        spare = self._reserve_open and (
+            len(self._reserve) < MIN_SAMPLE_ROWS
+            or -digest > self._reserve[0][0]
+        )
+        if self.rows > FULL_SAMPLE_LIMIT and not (sampled or spare):
+            return
+        public = public_line()
+        if public is None or EMAIL.search(public):
+            return
+        if spare:
+            self._add_reserve(digest, self.rows, public)
+        if self.rows <= FULL_SAMPLE_LIMIT:
+            self._buffer.append((public, sampled, self.rows))
+        elif sampled:
+            self._write_sample(public, self.rows)
+
+    def summary(self, root: Path) -> dict[str, object]:
+        """Describe the closed files for the stage summary."""
+        return {
+            "path": self.path.relative_to(root).as_posix(),
+            "storage": "local",
+            "rows": self.rows,
+            "bytes": self.path.stat().st_size,
+            "sha256": compute_sha256(self.path),
+            "columns": self.columns,
+            "sample_file": {
+                "path": self.sample_path.relative_to(root).as_posix(),
+                "storage": "git",
+                "rows": self.sample_rows,
+                "bytes": self.sample_path.stat().st_size,
+                "sha256": compute_sha256(self.sample_path),
+                "columns": self.sample_columns,
+            },
+        }

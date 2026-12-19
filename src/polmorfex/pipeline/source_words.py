@@ -146,17 +146,30 @@ class RawSource:
             if table not in tables:
                 continue
             path = self.root / tables[table]["path"]
-            with path.open(encoding="utf-8") as handle:
-                header = split_tsv_line(next(handle))
-                for number, line in enumerate(handle, start=1):
-                    cells = dict(
-                        zip(
-                            header,
-                            split_tsv_line(line),
-                            strict=True,
-                        )
-                    )
-                    yield Record(file, table, number, cells)
+            yield from read_raw_records(path, file, table, tables[table])
+
+
+def read_raw_records(
+    path: Path, file: str, table: str, summary: dict[str, Any]
+) -> Iterator[Record]:
+    """Read JSONL objects or legacy TSV rows into Stage 00b cells."""
+    with path.open(encoding="utf-8") as handle:
+        if path.suffix == ".jsonl":
+            structured = set(summary["json_columns"])
+            for number, line in enumerate(handle, start=1):
+                values = json.loads(line)
+                cells = {
+                    key: json_text(value)
+                    if key in structured
+                    else escape(str(value))
+                    for key, value in values.items()
+                }
+                yield Record(file, table, number, cells)
+        else:
+            header = split_tsv_line(next(handle))
+            for number, line in enumerate(handle, start=1):
+                cells = dict(zip(header, split_tsv_line(line), strict=True))
+                yield Record(file, table, number, cells)
 
 
 class WordTable:
