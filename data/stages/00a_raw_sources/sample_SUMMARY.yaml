@@ -432,12 +432,12 @@ tables:
     - tokens
     - dataset
     - sources
-  obserwatorium_uw/entries.jsonl/sample_records.tsv:
-    path: obserwatorium_uw/entries.jsonl/sample_records.tsv
+  obserwatorium_uw/entries.jsonl/sample_records.jsonl:
+    path: obserwatorium_uw/entries.jsonl/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 78
-    sha256: 3a2437346110b36fabc990b533e4eecf28909585e0d421cc90c81fc3508ffe7a
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - fields
     - headword
