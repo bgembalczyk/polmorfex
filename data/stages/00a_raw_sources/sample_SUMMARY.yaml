@@ -556,24 +556,24 @@ tables:
     - qualifier
     - dataset
     - sources
-  polish_wfn/polish-wfn-0.5.zip/sample_archive_text.tsv:
-    path: polish_wfn/polish-wfn-0.5.zip/sample_archive_text.tsv
+  polish_wfn/polish-wfn-0.5.zip/sample_archive_text.jsonl:
+    path: polish_wfn/polish-wfn-0.5.zip/sample_archive_text.jsonl
     storage: git
     rows: 0
-    bytes: 33
-    sha256: 6a27a14f5a10f744b2dd6b801902e65cc42873a6ea780ad9e53cd17413b3e837
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - member
     - line
     - text
     - dataset
     - sources
-  polish_wfn/polish-wfn-0.5.zip/sample_records.tsv:
-    path: polish_wfn/polish-wfn-0.5.zip/sample_records.tsv
+  polish_wfn/polish-wfn-0.5.zip/sample_records.jsonl:
+    path: polish_wfn/polish-wfn-0.5.zip/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 55
-    sha256: 92215dc95413621f375a7b8d7b1bfe6878338da206e53d525620ba9f68adde51
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - node_id
     - word
