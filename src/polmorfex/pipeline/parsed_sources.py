@@ -54,7 +54,7 @@ if TYPE_CHECKING:
     from collections.abc import Collection, Iterator, Sequence
     from pathlib import Path
 
-    from polmorfex.pipeline.normalized_words import Normalized
+    from polmorfex.pipeline.types import Normalized
 
 COLUMNS = (*Entry._fields, *KEY_COLUMNS, "sources")
 ESCAPE = re.compile(r'[\x00-\x1f"\\]')

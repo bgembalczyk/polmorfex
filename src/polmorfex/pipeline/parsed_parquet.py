@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
     from pathlib import Path
 
-    from polmorfex.pipeline.normalized_words import Normalized
+    from polmorfex.pipeline.types import Normalized
     from polmorfex.readers import EntryReader
 
 PARQUET_FILENAME = "entries.parquet"
