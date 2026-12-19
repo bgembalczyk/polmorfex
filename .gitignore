@@ -9,4 +9,5 @@ data/downloads/
 /data/stages/**
 !/data/stages/**/
 !/data/stages/**/sample*.tsv
+!/data/stages/00a_raw_sources/**/sample*.jsonl
 !/data/stages/**/sample_SUMMARY.yaml

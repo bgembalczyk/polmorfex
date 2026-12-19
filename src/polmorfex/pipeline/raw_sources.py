@@ -21,7 +21,6 @@ from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io import (
-    SampledTsvWriter,
     atomic_stage,
     prepare_output_dir,
     sample_path_of,
@@ -35,9 +34,7 @@ from polmorfex.core.paths import (
     DEFAULT_SOURCES_DIR,
     RAW_SOURCES_DIRNAME,
 )
-from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids, select_sources
-from polmorfex.pipeline.parsed_sources import escape
 from polmorfex.readers import MTG_ENTRY, json_values
 from polmorfex.readers.lexical import WFN_MEMBER
 from polmorfex.sources import (
@@ -118,42 +115,7 @@ class Tables:
         self.directory = directory
         self.source = source
         self.public = public
-        self.tables: dict[str, SampledTsvWriter | SampledJsonlWriter] = {}
-
-    def table(self, name: str, columns: Sequence[str]) -> SampledTsvWriter:
-        """Return the table ``name``, opening it on first use."""
-        if name not in self.tables:
-            path = self.directory / f"{name}.tsv"
-            table = SampledTsvWriter(
-                self.stack,
-                (path, sample_path_of(path)),
-                (*columns, "dataset"),
-                public_sources=0,
-            )
-            # Raw records have no identity column: use their content.
-            table.key_columns = 0
-            self.tables[name] = table
-        result = self.tables[name]
-        assert isinstance(result, SampledTsvWriter)  # noqa: S101
-        return result
-
-    def write(self, table: SampledTsvWriter, cells: Sequence[str]) -> None:
-        """Write a row to ``table``, tagged with the source."""
-        values = (*cells, self.source)
-        public = None
-        if self.public:
-            public = list(values)
-            if len(table.sample_columns) > len(values):
-                public.append(self.source)
-        table.write_public(
-            values,
-            public,
-            sampled=in_canary_sample("\t".join(cells), SAMPLE_MODULUS),
-        )
-
-    def text(self, table: SampledTsvWriter, cells: Iterable[str]) -> None:
-        """Write a row of escaped cells to ``table``."""
-        self.write(table, tuple(map(escape, cells)))
+        self.tables: dict[str, SampledJsonlWriter] = {}
 
     def jsonl(
         self,
@@ -170,9 +132,7 @@ class Tables:
                 (*columns, "dataset"),
                 json_columns,
             )
-        result = self.tables[name]
-        assert isinstance(result, SampledJsonlWriter)  # noqa: S101
-        return result
+        return self.tables[name]
 
     def record(
         self, table: SampledJsonlWriter, record: dict[str, object]
@@ -187,13 +147,6 @@ class Tables:
     def row(self, table: SampledJsonlWriter, cells: Sequence[object]) -> None:
         """Write named fields of a native JSONL record."""
         self.record(table, dict(zip(table.columns[:-1], cells, strict=True)))
-
-
-def json_text(value: object) -> str:
-    """Return ``value`` as compact JSON text."""
-    return json.dumps(
-        value, ensure_ascii=False, separators=(",", ":"), default=str
-    )
 
 
 def tabular(
@@ -236,7 +189,11 @@ def tabular(
             )
             raise ValueError(msg)
         if annotation:
-            tables.row(table, (*cells[:-1], json.loads(cells[-1])))
+            try:
+                value = json.loads(cells[-1])
+            except json.JSONDecodeError:
+                value = cells[-1]
+            tables.row(table, (*cells[:-1], value))
         else:
             tables.row(table, cells)
 
@@ -423,11 +380,15 @@ def xml_data(
 
 def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
     """Export the XML documents of ``archive``."""
-    docs = tables.table(
-        "documents", ("member", "layer", "document", "parse_error", "raw_xml")
+    docs = tables.jsonl(
+        "documents",
+        ("member", "layer", "document", "parse_error", "raw_xml"),
+        ("document",),
     )
-    records = tables.table(
-        "records", ("member", "layer", "node_path", "tag", "id", "record")
+    records = tables.jsonl(
+        "records",
+        ("member", "layer", "node_path", "tag", "id", "record"),
+        ("record",),
     )
     for member in archive.infolist():
         if member.is_dir() or member.filename.startswith("__MACOSX/"):
@@ -446,9 +407,14 @@ def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
                 ),
             )
         except ET.ParseError as exc:
-            tables.text(
+            tables.record(
                 docs,
-                (member.filename, layer, "", str(exc), data.decode("utf-8")),
+                {
+                    "member": member.filename,
+                    "layer": layer,
+                    "parse_error": str(exc),
+                    "raw_xml": data.decode("utf-8"),
+                },
             )
             continue
         split = {
@@ -459,26 +425,24 @@ def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
         }.get(layer, "")
         found: list[tuple[str, ET.Element]] = []
         document = xml_data(root, found, split)
-        tables.write(
-            docs, (escape(member.filename), layer, json_text(document), "", "")
-        )
+        tables.row(docs, (member.filename, layer, document, "", ""))
         for path, element in found:
-            tables.write(
+            tables.row(
                 records,
                 (
-                    escape(member.filename),
+                    member.filename,
                     layer,
                     path,
                     tag_name(element),
-                    escape(element.get(XML_ID, element.get("id", ""))),
-                    json_text(xml_data(element)),
+                    element.get(XML_ID, element.get("id", "")),
+                    xml_data(element),
                 ),
             )
 
 
 def export_wordnet(tables: Tables, path: Path) -> None:
     """Export a plWordNet XML file."""
-    entries = tables.table(
+    entries = tables.jsonl(
         "lexical_entries",
         (
             "lexicon",
@@ -488,9 +452,14 @@ def export_wordnet(tables: Tables, path: Path) -> None:
             "part_of_speech",
             "record",
         ),
+        ("record",),
     )
-    synsets = tables.table("synsets", ("lexicon", "position", "id", "record"))
-    other = tables.table("metadata", ("lexicon", "position", "tag", "record"))
+    synsets = tables.jsonl(
+        "synsets", ("lexicon", "position", "id", "record"), ("record",)
+    )
+    other = tables.jsonl(
+        "metadata", ("lexicon", "position", "tag", "record"), ("record",)
+    )
     stack: list[ET.Element] = []
     lexicon = ""
     position = 0
@@ -506,11 +475,11 @@ def export_wordnet(tables: Tables, path: Path) -> None:
                 tag = tag_name(elem)
                 position += 1
                 base = (
-                    escape(lexicon),
-                    str(position),
-                    escape(elem.get("id", "")),
+                    lexicon,
+                    position,
+                    elem.get("id", ""),
                 )
-                payload = json_text(xml_data(elem))
+                payload = xml_data(elem)
                 if tag == "LexicalEntry":
                     lemma = elem.find("Lemma")
                     written = (
@@ -523,26 +492,15 @@ def export_wordnet(tables: Tables, path: Path) -> None:
                         if lemma is not None
                         else ""
                     )
-                    tables.write(
-                        entries,
-                        (*base, escape(written), escape(pos), payload),
-                    )
+                    tables.row(entries, (*base, written, pos, payload))
                 elif tag == "Synset":
-                    tables.write(synsets, (*base, payload))
+                    tables.row(synsets, (*base, payload))
                 else:
-                    tables.write(
-                        other, (escape(lexicon), str(position), tag, payload)
-                    )
+                    tables.row(other, (lexicon, position, tag, payload))
                 stack[-2].remove(elem)
             elif len(stack) <= LEXICON_DEPTH:
-                tables.write(
-                    other,
-                    (
-                        escape(lexicon),
-                        "",
-                        tag_name(elem),
-                        json_text(xml_data(elem)),
-                    ),
+                tables.row(
+                    other, (lexicon, "", tag_name(elem), xml_data(elem))
                 )
                 if len(stack) == LEXICON_DEPTH:
                     stack[-2].remove(elem)
@@ -696,7 +654,7 @@ def export_raw_sources(
         summary_path,
         {
             "stage": RAW_SOURCES_DIRNAME,
-            "description": "Source-native records before normalization.",
+            "description": "Source-native JSONL records before normalization.",
             "tables": tables,
             "input_files": input_files,
             "stats": {

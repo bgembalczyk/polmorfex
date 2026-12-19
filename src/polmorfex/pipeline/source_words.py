@@ -165,7 +165,12 @@ def read_raw_records(
                     for key, value in values.items()
                 }
                 if file.endswith(".useg") and "annotation_json" in cells:
-                    cells["annotation_json"] = escape(cells["annotation_json"])
+                    annotation = values["annotation_json"]
+                    cells["annotation_json"] = escape(
+                        annotation
+                        if isinstance(annotation, str)
+                        else json.dumps(annotation, ensure_ascii=False)
+                    )
                 yield Record(file, table, number, cells)
         else:
             header = split_tsv_line(next(handle))

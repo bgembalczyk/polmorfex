@@ -39,7 +39,7 @@ dystrybucja [CLARIN-PL](https://hdl.handle.net/11321/1019)):
 
 Każdy etap zapisuje lokalnie pełne tabele i `SUMMARY.yaml`. Dotyczy to
 również kolejek `deferred/`, `linguistic/` i raportów `removed/`.
-W Gicie znajdują się próbki `sample*.tsv` i ich indeksy
+W Gicie znajdują się próbki `sample*.tsv`, `sample*.jsonl` i ich indeksy
 `sample_SUMMARY.yaml`. Kolejne etapy czytają pełne tabele.
 
 Etap publikuje wynik atomowo: buduje go w ukrytym katalogu
@@ -69,7 +69,8 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
 - **00a — źródła surowe (`data/stages/00a_raw_sources/`)** (`raw-sources`,
   alias `stage00a`): eksport wszystkich plików zadeklarowanych w manifestach
   w formacie właściwym danemu źródłu. Katalog `<id>/<nazwa pliku>/` zawiera
-  pełne TSV, ich publiczne próbki i, zależnie od formatu, dodatkowe tabele.
+  pliki JSONL, ich publiczne próbki i, zależnie od formatu, dodatkowe pliki.
+  Każda linia JSONL jest obiektem reprezentującym jeden rekord źródłowy.
   Zachowywane są wszystkie kolumny słowników, znaczenia i zagnieżdżone pola
   JSON, wszystkie anotacje XML, tekst wraz z metadanymi PDF i metadane Parquet.
   Dwie wersje CCPL są eksportowane osobno. KORBA zachowuje wszystkie warstwy
@@ -77,9 +78,10 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   zachowuje jednostki leksykalne, sensy, synsety i wszystkie typy relacji.
   Dokumenty XML mają drzewa JSON, a wydzielone zdania, segmenty i bloki
   tekstu są dostępne przez `record_path`. Niepoprawny XML zachowywany jest
-  jako tekst wraz z błędem parsera. Pola JSON i Parquet są wartościami JSON
-  w komórkach TSV (puste pole oznacza nieobecny klucz). Pozostałe wartości
-  tekstowe korzystają ze znaków ucieczki JSON. `SUMMARY.yaml` podaje liczby
+  jako tekst wraz z błędem parsera. Zagnieżdżone pola, listy i typy JSON
+  są zachowane bezpośrednio, przy czym brak klucza różni się od `null`.
+  Tabulatory i znaki nowej linii są kodowane zgodnie z JSON.
+  `SUMMARY.yaml` podaje liczby
   rekordów oraz rzeczywiste i deklarowane sumy kontrolne plików wejściowych.
   [Próbki i podsumowanie](data/stages/00a_raw_sources/sample_SUMMARY.yaml).
   Ekstrakcja PDF wymaga Popplera (`pdftotext`, `pdfinfo`).
@@ -92,7 +94,8 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   Kolumny `source_file`, `source_table`, `source_row`, `source_field`
   wskazują rekord i pole w 00a; numer wiersza danych zaczyna się od 1.
   Pusty wpis zachowuje metadane rekordu bez słowa. Pola zależne od źródła
-  zachowują kodowanie danych 00a. Teksty mają dodatkowo indeks i zakres
+  są kodowane jako komórki TSV, a czytnik obsługuje także starsze eksporty
+  00a w TSV. Teksty mają dodatkowo indeks i zakres
   znaków tokenu. Każde źródło można przeliczyć
   osobno, np. `uv run polmorfex stage00b --source nkjp1m`.
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
