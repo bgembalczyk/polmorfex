@@ -152,6 +152,7 @@ DISABLED_BY_DEFAULT = frozenset(
         "mtg_sociolect_wojcik",
         "ojikm_korpus",
         "ojikm_slownik",
+        "polish_youth_slang_classification",
         "slangu_pl",
         "zabawa_english_loans",
     }

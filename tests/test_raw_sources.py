@@ -366,7 +366,10 @@ def test_parquet_exports_records_without_schema_or_metadata(
     pq.write_table(table, slang / "train.parquet")
     result = export_raw_sources(
         RawSourcesOptions(
-            sources_dir=sources, output_dir=tmp_path / "raw", workers=1
+            sources_dir=sources,
+            output_dir=tmp_path / "raw",
+            workers=1,
+            source_ids=frozenset({"polish_youth_slang_classification"}),
         )
     )
     directory = (
@@ -400,7 +403,10 @@ def test_youth_slang_parquet_splits_become_one_table(
         pq.write_table(pa.table({"słowo slangowe": [word]}), slang / name)
     result = export_raw_sources(
         RawSourcesOptions(
-            sources_dir=sources, output_dir=tmp_path / "raw", workers=1
+            sources_dir=sources,
+            output_dir=tmp_path / "raw",
+            workers=1,
+            source_ids=frozenset({"polish_youth_slang_classification"}),
         )
     )
     directory = (
