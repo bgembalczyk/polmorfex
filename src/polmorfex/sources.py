@@ -39,6 +39,8 @@ class SourceFile:
     url: str | None = None
     expected_bytes: int | None = None
     sha1sums_url: str | None = None
+    # The part of a dataset the file holds, e.g. ``train``.
+    split: str = ""
 
 
 # Licence texts, READMEs and PDF originals are kept next to the
@@ -132,6 +134,11 @@ def parse_file_entry(raw: object, ctx: str) -> SourceFile:
             raise SourceError(msg)
         expected_bytes = raw_bytes
 
+    raw_split = entry.get("split", "")
+    if not isinstance(raw_split, str):
+        msg = f"Invalid 'split' for '{path}' in {ctx}"
+        raise SourceError(msg)
+
     return SourceFile(
         path=path,
         sha256=sha256,
@@ -139,6 +146,7 @@ def parse_file_entry(raw: object, ctx: str) -> SourceFile:
         url=url,
         expected_bytes=expected_bytes,
         sha1sums_url=sha1sums_url,
+        split=raw_split,
     )
 
 

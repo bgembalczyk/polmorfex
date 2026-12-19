@@ -70,6 +70,9 @@ HEADERLESS = {
     "polimorf": MORFEUSZ_COLUMNS,
 }
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
+# Sources whose files are the splits of one dataset: they are exported
+# as a single table with a ``split`` column.
+SPLIT_SOURCES = frozenset({"nkjp1m"})
 
 
 @dataclass(frozen=True, slots=True)
@@ -101,6 +104,7 @@ class Input:
     declared_path: str
     path: Path
     declared_sha256: str | None
+    split: str = ""
 
 
 class Tables:
@@ -114,6 +118,7 @@ class Tables:
         self.directory = directory
         self.source = source
         self.public = public
+        self.split = ""
         self.tables: dict[str, SampledJsonlWriter] = {}
 
     def jsonl(
@@ -235,7 +240,12 @@ def export_json(tables: Tables, path: Path) -> None:
         if tables.source == "psychatog_mtg_slang"
         else None
     )
-    for record in json_records(path):
+    for raw_record in json_records(path):
+        record = (
+            {"split": tables.split, **raw_record}
+            if tables.split
+            else raw_record
+        )
         columns.update(record)
         if table is not None:
             tables.record(table, record)
@@ -570,39 +580,49 @@ def export(
     root: Path,
     public: frozenset[str],
     flat: frozenset[str],
-    item: Input,
-) -> tuple[str, str, dict[str, dict[str, object]], int, dict[str, object]]:
-    """Export one input of a source and return its summary.
+    items: tuple[Input, ...],
+) -> tuple[str, str, dict[str, dict[str, object]], int, dict[str, Any]]:
+    """Export the inputs of one job and return its summary.
 
-    The tables of a source with a single input go straight into the
-    directory of the source; with several inputs, each gets its own.
+    A job is one input, or all the inputs of a split source, which share
+    their tables. The tables of a source with a single job go straight
+    into the directory of the source; with several, each input gets its
+    own. The summary names the tables by the declared path of the input,
+    or by the source for a split source, and lists every input.
     """
-    source_dir = root / item.source
+    first = items[0]
+    split_source = first.source in SPLIT_SOURCES
+    source_dir = root / first.source
     directory = (
-        source_dir if item.source in flat else source_dir / item.declared_path
+        source_dir
+        if first.source in flat
+        else source_dir / first.declared_path
     )
     if not directory.resolve().is_relative_to(source_dir.resolve()):
-        msg = f"Raw export path escapes source directory: {item.declared_path}"
+        msg = (
+            f"Raw export path escapes source directory: {first.declared_path}"
+        )
         raise ValueError(msg)
-    path = raw_source_path(item.path)
+    inputs: dict[str, dict[str, object]] = {}
     with ExitStack() as stack:
         tables = Tables(
-            stack,
-            directory,
-            item.source,
-            public=item.source in public,
+            stack, directory, first.source, public=first.source in public
         )
-        export_file(tables, path)
+        for item in items:
+            tables.split = item.split
+            path = raw_source_path(item.path)
+            export_file(tables, path)
+            inputs[item.declared_path] = {
+                "sha256": compute_sha256(path),
+                "bytes": path.stat().st_size,
+                "declared_sha256": item.declared_sha256,
+            }
     return (
-        item.source,
-        item.declared_path,
+        first.source,
+        first.source if split_source else first.declared_path,
         {name: table.summary(root) for name, table in tables.tables.items()},
         sum(table.rows for table in tables.tables.values()),
-        {
-            "sha256": compute_sha256(path),
-            "bytes": path.stat().st_size,
-            "declared_sha256": item.declared_sha256,
-        },
+        inputs,
     )
 
 
@@ -621,32 +641,43 @@ def export_raw_sources(
             item.path,
             resolve_file_path(manifest, item, opts.downloads_dir),
             item.sha256,
+            item.split,
         )
         for manifest in manifests
         for item in manifest.files
         if not is_reference_file(item.path)
     ]
+    jobs: list[tuple[Input, ...]] = []
+    for item in inputs:
+        if (
+            item.source in SPLIT_SOURCES
+            and jobs
+            and (jobs[-1][0].source == item.source)
+        ):
+            jobs[-1] = (*jobs[-1], item)
+        else:
+            jobs.append((item,))
     flat = frozenset(
         source
-        for source, number in Counter(item.source for item in inputs).items()
+        for source, number in Counter(job[0].source for job in jobs).items()
         if number == 1
     )
     counts: Counter[str] = Counter()
     tables: dict[str, dict[str, dict[str, dict[str, object]]]] = {}
     input_files: dict[str, dict[str, dict[str, object]]] = {}
-    for source, file, exported, count, input_file in parallel_map(
+    for source, file, exported, count, files in parallel_map(
         partial(
             export,
             opts.output_dir,
             public_source_ids(opts.sources_dir),
             flat,
         ),
-        inputs,
+        jobs,
         worker_count(opts.workers),
     ):
         counts[source] += count
         tables.setdefault(source, {})[file] = exported
-        input_files.setdefault(source, {})[file] = input_file
+        input_files.setdefault(source, {}).update(files)
     write_summary_yaml(
         summary_path,
         {

@@ -6,6 +6,7 @@ import zipfile
 from typing import TYPE_CHECKING, Any
 
 import pytest
+import yaml
 
 from polmorfex.pipeline.raw_sources import (
     RawSourcesOptions,
@@ -309,3 +310,40 @@ def test_sources_with_several_inputs_keep_a_directory_per_file(
     root = result.summary_path.parent / "ccpl"
     assert sorted(path.name for path in root.iterdir()) == ["a.zip", "b.zip"]
     assert (root / "a.zip" / "records.jsonl").is_file()
+
+
+def test_nkjp1m_splits_become_one_table_with_a_split_column(
+    tmp_path: Path,
+) -> None:
+    """The train, validation and test files share one records table."""
+    sources = tmp_path / "sources"
+    nkjp = sources / "lexical" / "nkjp1m"
+    names = ["nkjp1m_train.jsonl.gz", "nkjp1m_dev.jsonl.gz"]
+    write_manifest(nkjp, names, "git")
+    manifest = yaml.safe_load((nkjp / "SOURCE.yaml").read_text("utf-8"))
+    for entry, split in zip(
+        manifest["files"], ("train", "validation"), strict=True
+    ):
+        entry["split"] = split
+    (nkjp / "SOURCE.yaml").write_text(yaml.safe_dump(manifest), "utf-8")
+    for name, word in zip(names, ("ala", "kot"), strict=True):
+        with gzip.open(nkjp / name, "wt", encoding="utf-8") as handle:
+            handle.write(json.dumps({"tokens": [word]}) + "\n")
+    result = export_raw_sources(
+        RawSourcesOptions(
+            sources_dir=sources, output_dir=tmp_path / "raw", workers=1
+        )
+    )
+    directory = result.summary_path.parent / "nkjp1m"
+    assert sorted(path.name for path in directory.iterdir()) == [
+        "records.jsonl",
+        "sample_records.jsonl",
+    ]
+    rows = read_jsonl(directory / "records.jsonl")
+    assert [(row["split"], row["tokens"]) for row in rows] == [
+        ("train", ["ala"]),
+        ("validation", ["kot"]),
+    ]
+    summary = yaml.safe_load(result.summary_path.read_text("utf-8"))
+    assert list(summary["tables"]["nkjp1m"]) == ["nkjp1m"]
+    assert sorted(summary["input_files"]["nkjp1m"]) == sorted(names)
