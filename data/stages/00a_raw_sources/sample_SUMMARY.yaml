@@ -190,12 +190,12 @@ tables:
     - entry_text
     - dataset
     - sources
-  nkjp1m/nkjp1m_dev.jsonl.gz/sample_records.jsonl:
-    path: nkjp1m/nkjp1m_dev.jsonl.gz/sample_records.jsonl
+  nkjp1m/sample_records.jsonl:
+    path: nkjp1m/sample_records.jsonl
     storage: git
-    rows: 100
-    bytes: 179855
-    sha256: e628169573c212e0d3da7feef8beaf809f4f3d0055f6f253012f274ac95ddbf3
+    rows: 122
+    bytes: 216307
+    sha256: 5ea7f3baff1b6de5fc2cef7d0d8da985ecee0cec6a824a3839862c29dfb34acd
     columns:
     - cposes
     - lemmas
@@ -205,44 +205,7 @@ tables:
     - nkjp_text
     - nps
     - poses
-    - tags
-    - tokens
-    - dataset
-    - sources
-  nkjp1m/nkjp1m_test.jsonl.gz/sample_records.jsonl:
-    path: nkjp1m/nkjp1m_test.jsonl.gz/sample_records.jsonl
-    storage: git
-    rows: 100
-    bytes: 162863
-    sha256: 434896ac9adf0c7ab03219512e59d2bb2bafb790f17b4a4d08c38bb5313d84c5
-    columns:
-    - cposes
-    - lemmas
-    - nkjp_ids
-    - nkjp_par
-    - nkjp_sent
-    - nkjp_text
-    - nps
-    - poses
-    - tags
-    - tokens
-    - dataset
-    - sources
-  nkjp1m/nkjp1m_train.jsonl.gz/sample_records.jsonl:
-    path: nkjp1m/nkjp1m_train.jsonl.gz/sample_records.jsonl
-    storage: git
-    rows: 112
-    bytes: 206320
-    sha256: dbbce921d5c618f6b5a1e5b591da94a2800271a2b9c76d93f1a3fd1269dfe8d5
-    columns:
-    - cposes
-    - lemmas
-    - nkjp_ids
-    - nkjp_par
-    - nkjp_sent
-    - nkjp_text
-    - nps
-    - poses
+    - split
     - tags
     - tokens
     - dataset
