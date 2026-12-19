@@ -439,9 +439,16 @@ Analiza (stan `HEAD` po `2bfa494`):
 
 ### REF-09 — `morph_inventory/__init__.py` bez importów spoza pakietu
 
-- [ ] Usunąć z `src/polmorfex/pipeline/morph_inventory/__init__.py`
+- [x] Usunąć z `src/polmorfex/pipeline/morph_inventory/__init__.py`
   importy (i odpowiadające im wpisy w `__all__`) pochodzące spoza
   `src/polmorfex/pipeline/morph_inventory/`.
+
+Wykonano 2026-12-19: usunięto z pakietu `morph_inventory` re-eksporty
+`IdentityMeta` i `InflMeta` (import z `polmorfex.pipeline.types` oraz wpisy
+w `__all__`). Nikt nie importował ich z pakietu, więc niczego nie
+przepinano. Weryfikacja: `ruff check --fix`, `ruff format`,
+`mypy --strict src tests`, `pytest` (237 passed) oraz import pakietu
+`polmorfex.pipeline` — wszystko przechodzi.
 
 Analiza (stan `HEAD` po `d08677c`):
 
