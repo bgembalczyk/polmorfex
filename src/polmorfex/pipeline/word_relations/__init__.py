@@ -1,6 +1,5 @@
 """Build inflection, derivation, and ambiguous word-relation tables."""
 
-from polmorfex.pipeline.types import WorkerOutput
 from polmorfex.pipeline.word_relations.constants import (
     DEFAULT_AMBIGUOUS_MODULUS,
     DEFAULT_ARCHAIC_MODULUS,
@@ -59,7 +58,6 @@ __all__ = [
     "RunSummary",
     "WordRelationsOptions",
     "WordRelationsResult",
-    "WorkerOutput",
     "build_word_relations",
     "collect_inflections",
     "collect_pairs",
