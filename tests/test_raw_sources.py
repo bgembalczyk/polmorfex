@@ -87,24 +87,40 @@ def test_raw_xml_keeps_analyses_and_bad_documents(tmp_path: Path) -> None:
             "<lex><base>kota</base></lex></tok></sentence></chunk></chunkList>",
         )
         archive.writestr("bad.xml", "<chunkList><broken>")
+        archive.writestr("empty.xml", "<chunkList><chunk id='c'/></chunkList>")
     result = export_raw_sources(
         RawSourcesOptions(
             sources_dir=sources, output_dir=tmp_path / "out", workers=1
         )
     )
     directory = result.summary_path.parent / "ccpl" / "corpus.zip"
-    records = read_jsonl(directory / "records.jsonl")
-    assert len(records) == 1
-    assert records[0]["id"] == "s"
-    content = records[0]["record"]
+    assert not (directory / "documents.jsonl").exists()
+    good, bad, empty = read_jsonl(directory / "records.jsonl")
+    assert good["id"] == "s"
+    content = good["record"]
     assert [node["tag"] for node in content["children"][0]["children"]] == [
         "orth",
         "lex",
         "lex",
     ]
-    docs = read_jsonl(directory / "documents.jsonl")
-    assert docs[0]["document"]["children"][0]["children"] == [
-        {"record_path": "0/0/0"}
-    ]
-    assert docs[1]["raw_xml"] == "<chunkList><broken>"
-    assert docs[1]["parse_error"]
+    assert bad["node_path"] == ""
+    assert bad["record"]["raw_xml"] == "<chunkList><broken>"
+    assert bad["record"]["parse_error"]
+    assert (empty["member"], empty["tag"]) == ("empty.xml", "chunkList")
+
+
+def test_license_files_are_not_exported(tmp_path: Path) -> None:
+    """A declared licence text is checked by ``verify`` but not read."""
+    sources = tmp_path / "sources"
+    sgjp = sources / "lexical" / "sgjp"
+    write_manifest(sgjp, ["dict.tsv", "LICENSE.txt"], "git")
+    (sgjp / "dict.tsv").write_text("kot\tkot\tsubst\n", encoding="utf-8")
+    (sgjp / "LICENSE.txt").write_text("Licence text\n", encoding="utf-8")
+    result = export_raw_sources(
+        RawSourcesOptions(
+            sources_dir=sources, output_dir=tmp_path / "raw", workers=1
+        )
+    )
+    root = result.summary_path.parent / "sgjp"
+    assert (root / "dict.tsv" / "records.jsonl").is_file()
+    assert not (root / "LICENSE.txt").exists()

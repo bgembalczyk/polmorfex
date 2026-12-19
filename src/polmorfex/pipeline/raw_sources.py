@@ -71,6 +71,13 @@ HEADERLESS = {
     "polimorf": MORFEUSZ_COLUMNS,
 }
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
+# Licence texts stay in the manifests' directories; they hold no data.
+LICENSE_STEMS = frozenset({"license", "licence", "copying"})
+
+
+def is_license_file(declared_path: str) -> bool:
+    """Tell whether a declared file is only a licence text."""
+    return Path(declared_path).stem.lower() in LICENSE_STEMS
 
 
 @dataclass(frozen=True, slots=True)
@@ -387,11 +394,23 @@ def xml_data(
 
 
 def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
-    """Export the XML documents of ``archive``."""
-    docs = tables.jsonl(
-        "documents",
-        ("member", "layer", "document", "parse_error", "raw_xml"),
-        ("document",),
+    """Export the XML documents of ``archive``.
+
+    CCPL has no ``documents`` table: its skeleton only links sentences,
+    so every document stays recoverable from ``records`` alone. A
+    document that does not parse becomes one row with an empty
+    ``node_path``; its ``record`` holds ``parse_error`` and ``raw_xml``.
+    A document without sentences becomes one row of its root element.
+    """
+    keep_documents = tables.source != "ccpl"
+    docs = (
+        tables.jsonl(
+            "documents",
+            ("member", "layer", "document", "parse_error", "raw_xml"),
+            ("document",),
+        )
+        if keep_documents
+        else None
     )
     records = tables.jsonl(
         "records",
@@ -415,15 +434,30 @@ def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
                 ),
             )
         except ET.ParseError as exc:
-            tables.record(
-                docs,
-                {
-                    "member": member.filename,
-                    "layer": layer,
-                    "parse_error": str(exc),
-                    "raw_xml": data.decode("utf-8"),
-                },
-            )
+            error = str(exc)
+            raw_xml = data.decode("utf-8")
+            if docs is None:
+                tables.row(
+                    records,
+                    (
+                        member.filename,
+                        layer,
+                        "",
+                        "",
+                        "",
+                        {"parse_error": error, "raw_xml": raw_xml},
+                    ),
+                )
+            else:
+                tables.record(
+                    docs,
+                    {
+                        "member": member.filename,
+                        "layer": layer,
+                        "parse_error": error,
+                        "raw_xml": raw_xml,
+                    },
+                )
             continue
         split = {
             "ann_morphosyntax.xml": "seg",
@@ -433,7 +467,13 @@ def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
         }.get(layer, "")
         found: list[tuple[str, ET.Element]] = []
         document = xml_data(root, found, split)
-        tables.row(docs, (member.filename, layer, document, "", ""))
+        if docs is not None:
+            tables.row(docs, (member.filename, layer, document, "", ""))
+        elif not found:
+            tables.row(
+                records,
+                (member.filename, layer, "0", tag_name(root), "", document),
+            )
         for path, element in found:
             tables.row(
                 records,
@@ -646,6 +686,7 @@ def export_raw_sources(
         )
         for manifest in manifests
         for item in manifest.files
+        if not is_license_file(item.path)
     ]
     counts: Counter[str] = Counter()
     tables: dict[str, dict[str, dict[str, dict[str, object]]]] = {}
