@@ -21,12 +21,15 @@ tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
     storage: git
-    rows: 61
-    bytes: 299899
-    sha256: 4455e78ded8ca050e5a1849f620d4fd49e5d96a018209a7e47fb91c8c7623eca
+    rows: 70
+    bytes: 299894
+    sha256: 20c9916a747527a9ac224282d7661a8745263e70ae441021d1c2c6e0efc369c6
     columns:
     - id
-    - tok
+    - tok.tag
+    - tok.text
+    - tok.tail
+    - tok.children
     - ns
     - lex
     - chunk
@@ -302,14 +305,13 @@ tables:
     path: nkjp1m/sample_records.tsv
     storage: git
     rows: 280
-    bytes: 193463
-    sha256: 2c734f4ab33ab8157c19b50eff78bf11f4d2f7ee6df7a57725caaed75f1ca871
+    bytes: 191132
+    sha256: 3d40b5c831d3214ef4dd1be08e023f3f30bdabcc2cdc6e50527e9974ca71e2e8
     columns:
     - cposes
     - lemmas
     - nps
     - poses
-    - split
     - tags
     - tokens
     - dataset
@@ -318,12 +320,53 @@ tables:
     path: obserwatorium_uw/sample_records.tsv
     storage: git
     rows: 0
-    bytes: 115
-    sha256: 38339af152c100f08a56b934f9a5ea0a2ec2cdb2e9731e7efc719b461aa3c71d
+    bytes: 1678
+    sha256: 84191312d91b5551a9d714ca98a776d89d475369c1b9893bee862fc267df9a67
     columns:
-    - fields.label
-    - fields.text
-    - fields.html
+    - fields.Hasło opublikowane.text
+    - fields.Hasło opublikowane.html
+    - fields.Opracowanie hasła.text
+    - fields.Opracowanie hasła.html
+    - fields.Zgłoszenie hasła.text
+    - fields.Zgłoszenie hasła.html
+    - fields.Hasło zgłoszone.text
+    - fields.Hasło zgłoszone.html
+    - fields.Odsyłacze.text
+    - fields.Odsyłacze.html
+    - fields.Informacje dodatkowe.text
+    - fields.Informacje dodatkowe.html
+    - fields.Informacja o pochodzeniu jednostki.text
+    - fields.Informacja o pochodzeniu jednostki.html
+    - fields.Hasło zaktualizowane.text
+    - fields.Hasło zaktualizowane.html
+    - fields.Aktualizacja hasła.text
+    - fields.Aktualizacja hasła.html
+    - fields.Informacje pozajęzykowe.text
+    - fields.Informacje pozajęzykowe.html
+    - fields.Informacja o rodzimości/obcości jednostki.text
+    - fields.Informacja o rodzimości/obcości jednostki.html
+    - fields.Informacja słowotwórcza.text
+    - fields.Informacja słowotwórcza.html
+    - fields.Wymowa.text
+    - fields.Wymowa.html
+    - fields.Warianty.text
+    - fields.Warianty.html
+    - fields.Informacja o przyczynie umieszczenia jednostki w słowniku.text
+    - fields.Informacja o przyczynie umieszczenia jednostki w słowniku.html
+    - fields.Informacja gramatyczna.text
+    - fields.Informacja gramatyczna.html
+    - fields.Informacja o wartościowaniu.text
+    - fields.Informacja o wartościowaniu.html
+    - fields.Informacja o typie kontaktu.text
+    - fields.Informacja o typie kontaktu.html
+    - fields.Informacja frazeologiczna.text
+    - fields.Informacja frazeologiczna.html
+    - fields.Informacja o wartości ekspresywnej jednostki.text
+    - fields.Informacja o wartości ekspresywnej jednostki.html
+    - fields.Kolokacje.text
+    - fields.Kolokacje.html
+    - fields.Przykłady użycia.text
+    - fields.Przykłady użycia.html
     - headword
     - headword_source
     - senses.tags
