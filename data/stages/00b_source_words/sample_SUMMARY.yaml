@@ -43,16 +43,11 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 81
-    bytes: 301329
-    sha256: 9a53150ecb842d17ce0268679635b150ceb7b1aba6d870dfb3706b11966be217
+    bytes: 300912
+    sha256: b27ea4b32c384e39bf3b1c0c72d874f93c9d36e61e5220464afd55a57219ee66
     columns:
     - antonyms.word
-    - antonyms.source
-    - antonyms.tags
     - categories.name
-    - categories.kind
-    - categories.parents
-    - categories.source
     - categories.orig
     - categories.langcode
     - categories._dis
@@ -94,25 +89,15 @@ tables:
     - head_templates.args
     - head_templates.expansion
     - hypernyms.word
-    - hypernyms.source
-    - hypernyms._dis1
     - hyphenation
     - hyphenations.parts
     - hyponyms.word
-    - hyponyms.source
-    - hyponyms._dis1
     - inflection_templates.name
     - inflection_templates.args
     - info_templates.args
     - info_templates.name
     - info_templates.extra_data
     - info_templates.expansion
-    - meronyms.word
-    - meronyms.source
-    - meronyms._dis1
-    - meronyms.sense
-    - meronyms.english
-    - meronyms.translation
     - original_title
     - pos
     - related.tags
@@ -131,12 +116,10 @@ tables:
     - senses.antonyms
     - senses.derived
     - senses.categories
-    - senses.topics
     - senses.raw_glosses
     - senses.qualifier
     - senses.wikipedia
     - senses.related
-    - senses.examples
     - senses.coordinate_terms
     - senses.form_of
     - senses.alt_of
@@ -155,18 +138,9 @@ tables:
     - sounds.rhymes
     - sounds.tags
     - sounds.note
-    - sounds.homophone
     - sounds.other
-    - sounds.audio
-    - sounds.ogg_url
-    - sounds.mp3_url
     - source
     - synonyms.word
-    - synonyms.source
-    - synonyms._dis1
-    - synonyms.tags
-    - synonyms.english
-    - synonyms.translation
     - word
     - dataset
     - sources
@@ -174,18 +148,11 @@ tables:
     path: kaikki_plwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 234180
-    sha256: d1738b55519470c6273b49a94266bdec9fab73eb34a3b33a0c6eab1aba3eaf14
+    bytes: 171209
+    sha256: 82810a348ab9ec0e46f68b4ed902c181d4f50bb9aa534b347620bd3709bdf68b
     columns:
     - antonyms.word
-    - antonyms.sense_index
-    - antonyms.tags
-    - antonyms.topics
-    - antonyms.raw_tags
     - categories.name
-    - categories.kind
-    - categories.parents
-    - categories.source
     - categories.orig
     - etymology_links
     - etymology_texts
@@ -193,26 +160,9 @@ tables:
     - forms.tags
     - forms.sense_index
     - forms.raw_tags
-    - holonyms.word
-    - holonyms.sense_index
-    - holonyms.tags
-    - holonyms.topics
     - hypernyms.word
-    - hypernyms.sense_index
-    - hypernyms.topics
-    - hypernyms.tags
-    - hypernyms.raw_tags
     - hyphenations.parts
     - hyponyms.word
-    - hyponyms.sense_index
-    - hyponyms.tags
-    - hyponyms.raw_tags
-    - hyponyms.topics
-    - meronyms.word
-    - meronyms.sense_index
-    - meronyms.tags
-    - meronyms.topics
-    - meronyms.raw_tags
     - pos
     - pos_title
     - raw_tags
@@ -224,10 +174,7 @@ tables:
     - related.topics
     - senses.glosses
     - senses.sense_index
-    - senses.examples
     - senses.id
-    - senses.topics
-    - senses.notes
     - senses.raw_tags
     - senses.tags
     - senses.form_of
@@ -235,19 +182,8 @@ tables:
     - senses.attestations
     - sounds.ipa
     - sounds.tags
-    - sounds.audio
-    - sounds.ogg_url
-    - sounds.mp3_url
-    - sounds.wav_url
-    - sounds.homophone
-    - sounds.oga_url
     - sounds.sense_index
     - synonyms.word
-    - synonyms.sense_index
-    - synonyms.tags
-    - synonyms.topics
-    - synonyms.raw_tags
-    - synonyms.translation
     - tags
     - word
     - dataset
