@@ -479,23 +479,23 @@ tables:
     - url
     - dataset
     - sources
-  plwordnet/LICENSE.txt/sample_lines.tsv:
-    path: plwordnet/LICENSE.txt/sample_lines.tsv
+  plwordnet/LICENSE.txt/sample_lines.jsonl:
+    path: plwordnet/LICENSE.txt/sample_lines.jsonl
     storage: git
     rows: 13
-    bytes: 2440
-    sha256: 9341e3321f7a491c9be8b657cddafcce16470d2b43d7807354e6655bd8b1d2a5
+    bytes: 2960
+    sha256: f896e227b8335a96c74048a9df2309807c2ad9450898a0654eb0e4a11feb1928
     columns:
     - line
     - text
     - dataset
     - sources
-  plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_lexical_entries.tsv:
-    path: plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_lexical_entries.tsv
+  plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_lexical_entries.jsonl:
+    path: plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_lexical_entries.jsonl
     storage: git
-    rows: 315
-    bytes: 272885
-    sha256: 04555b74ff6dfa11b503956f73aff6dc2c941cb3ca4c108a44691686e0fea5e5
+    rows: 159
+    bytes: 154781
+    sha256: 8ba17913df0b1cefe39384a36a6bddb931d87eb6dd81bd9789de53d7f3d43007
     columns:
     - lexicon
     - position
@@ -505,12 +505,12 @@ tables:
     - record
     - dataset
     - sources
-  plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_metadata.tsv:
-    path: plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_metadata.tsv
+  plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_metadata.jsonl:
+    path: plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_metadata.jsonl
     storage: git
     rows: 1
-    bytes: 124
-    sha256: ab1969eace9694dbd16322538a8a09c3b8ee91c3639f3cddf70f4ec3053c41cb
+    bytes: 148
+    sha256: bf987db30d57b37537d55c6668a1d3092dd87903b813eaa90ed0ae1a0ac4a66e
     columns:
     - lexicon
     - position
@@ -518,12 +518,12 @@ tables:
     - record
     - dataset
     - sources
-  plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_synsets.tsv:
-    path: plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_synsets.tsv
+  plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_synsets.jsonl:
+    path: plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_synsets.jsonl
     storage: git
-    rows: 188
-    bytes: 171087
-    sha256: a71a8280d23f766a4ea0d646992f5a529b92006a616c9ac72f0d847f2f322f87
+    rows: 183
+    bytes: 143879
+    sha256: 7c727a44097496e1afd45cb1e72078a8fd84a3eba8c1ce5a2be9586a75ac0586
     columns:
     - lexicon
     - position
