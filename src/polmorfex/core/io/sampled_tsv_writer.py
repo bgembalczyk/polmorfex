@@ -1,8 +1,14 @@
 """The ``SampledTsvWriter`` class."""
 
+import hashlib
 from typing import TYPE_CHECKING
 
-from polmorfex.core.constants import EMPTY_CELL, FULL_SAMPLE_LIMIT
+from polmorfex.core.constants import (
+    EMPTY_CELL,
+    FULL_SAMPLE_LIMIT,
+    MAX_SAMPLE_BYTES,
+    MAX_SAMPLE_ROWS,
+)
 from polmorfex.core.io.constants import (
     EMAIL,
     PROJECT_SOURCE,
@@ -17,8 +23,25 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
+def thinning_hash(key: str) -> int:
+    """Return the stable hash that orders rows when a sample is cut."""
+    digest = hashlib.blake2b(
+        key.lower().encode("utf-8"),
+        digest_size=8,
+        person=b"sample-thin",
+    ).digest()
+    return int.from_bytes(digest, "big")
+
+
 class SampledTsvWriter:
-    """Stream a full TSV and the public rows selected for its sample."""
+    """Stream a full TSV and the public rows selected for its sample.
+
+    A sample never exceeds ``MAX_SAMPLE_ROWS`` rows or
+    ``MAX_SAMPLE_BYTES`` bytes. When it grows past either, every second
+    key is dropped, chosen by a hash of the leading ``key_columns``
+    cells (all cells when 0), so the rows that stay do not depend on
+    the order or on the other rows.
+    """
 
     def __init__(
         self,
@@ -30,6 +53,10 @@ class SampledTsvWriter:
         compact: Sequence[str] = (),
     ) -> None:
         """Open both TSVs and set their columns."""
+        self.key_columns = 1
+        self._level = 0
+        self._bytes = 0
+        self._kept: list[tuple[int, str]] = []
         self.path, self.sample_path = paths
         self.columns = list(columns)
         csv, flags = source_columns(columns)
@@ -81,15 +108,36 @@ class SampledTsvWriter:
         return result
 
     def _write_sample(self, line: str) -> None:
-        self._sample.write(line)
-        self.sample_rows += 1
+        """Keep ``line`` unless the current thinning level drops it."""
+        cells = line.rstrip("\n").split("\t")
+        key = "\t".join(cells[: self.key_columns or len(cells)])
+        digest = thinning_hash(key)
+        if digest % (1 << self._level):
+            return
+        self._kept.append((digest, line))
+        self._bytes += len(line.encode())
+        while self._kept and (
+            len(self._kept) > MAX_SAMPLE_ROWS or self._bytes > MAX_SAMPLE_BYTES
+        ):
+            self._level += 1
+            self._kept = [
+                item for item in self._kept if not item[0] % (1 << self._level)
+            ]
+            self._bytes = sum(len(line.encode()) for _, line in self._kept)
 
-    def _finish_sample(self) -> None:
+    def _flush_buffer(self) -> None:
         small = self.rows <= FULL_SAMPLE_LIMIT
         for line, sampled in self._buffer:
             if small or sampled:
                 self._write_sample(line)
         self._buffer.clear()
+
+    def _finish_sample(self) -> None:
+        self._flush_buffer()
+        for _, line in self._kept:
+            self._sample.write(line)
+        self.sample_rows = len(self._kept)
+        self._kept.clear()
 
     def write(
         self,
@@ -125,7 +173,7 @@ class SampledTsvWriter:
         self._full.write("\t".join(values) + "\n")
         self.rows += 1
         if self.rows == FULL_SAMPLE_LIMIT + 1:
-            self._finish_sample()
+            self._flush_buffer()
         if self.rows > FULL_SAMPLE_LIMIT and not sampled:
             return
         public = public_values()

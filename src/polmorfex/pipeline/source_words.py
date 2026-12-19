@@ -46,15 +46,7 @@ BASE_COLUMNS = (
     "source_row",
     "source_field",
 )
-SAMPLE_MODULUS = 3000
-SAMPLE_BY_SOURCE = {
-    "sgjp": 6000,
-    "polimorf": 6000,
-    "korba": 20000,
-    "kaikki_enwiktionary": 6000,
-    "kaikki_plwiktionary": 6000,
-    "plwordnet": 6000,
-}
+SAMPLE_MODULUS = 300
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 
 
@@ -221,10 +213,7 @@ class WordTable:
         self.table.write_public(
             cells,
             public,
-            sampled=in_canary_sample(
-                str(self.table.rows),
-                SAMPLE_BY_SOURCE.get(self.source, SAMPLE_MODULUS),
-            ),
+            sampled=in_canary_sample(cells[0], SAMPLE_MODULUS),
         )
 
 

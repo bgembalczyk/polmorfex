@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from polmorfex.core.constants import MAX_SAMPLE_BYTES, MAX_SAMPLE_ROWS
 from polmorfex.core.io import (
     SampledTsvWriter,
     TsvSampling,
@@ -174,3 +175,48 @@ def test_sample_keeps_every_row_up_to_the_limit(
         for i in range(rows):
             writer.write((str(i),), sampled=False, sources=SourceFlag.SGJP)
     assert writer.sample_rows == expected
+
+
+def sample_words(path: Path, order: list[int]) -> list[str]:
+    """Write ``order`` as sampled rows and return the sampled words."""
+    with ExitStack() as stack:
+        writer = SampledTsvWriter(
+            stack,
+            (path / "t.tsv", path / "sample_t.tsv"),
+            ["word"],
+            public_sources=SourceFlag.SGJP,
+        )
+        for i in order:
+            writer.write((f"w{i}",), sampled=True, sources=SourceFlag.SGJP)
+    assert writer.sample_rows <= MAX_SAMPLE_ROWS
+    lines = (path / "sample_t.tsv").read_text(encoding="utf-8").splitlines()
+    return [line.split("\t")[0] for line in lines[1:]]
+
+
+def test_sample_is_capped_and_independent_of_row_order(
+    tmp_path: Path,
+) -> None:
+    """A large sample is cut by key hash, whatever the row order."""
+    rows = list(range(5000))
+    forward = sample_words(tmp_path / "a", rows)
+    backward = sample_words(tmp_path / "b", rows[::-1])
+    assert MAX_SAMPLE_ROWS // 2 < len(forward) <= MAX_SAMPLE_ROWS
+    assert set(forward) == set(backward)
+
+
+def test_sample_is_capped_in_bytes(tmp_path: Path) -> None:
+    """Wide rows are cut by key hash until the sample fits in bytes."""
+    wide = "x" * 2000
+    with ExitStack() as stack:
+        writer = SampledTsvWriter(
+            stack,
+            (tmp_path / "t.tsv", tmp_path / "sample_t.tsv"),
+            ["word", "text"],
+            public_sources=SourceFlag.SGJP,
+        )
+        for i in range(900):
+            writer.write(
+                (f"w{i}", wide), sampled=True, sources=SourceFlag.SGJP
+            )
+    assert 0 < writer.sample_rows < MAX_SAMPLE_ROWS
+    assert (tmp_path / "sample_t.tsv").stat().st_size <= MAX_SAMPLE_BYTES

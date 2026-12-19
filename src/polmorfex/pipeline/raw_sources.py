@@ -48,8 +48,7 @@ from polmorfex.sources import (
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
 
-SAMPLE_MODULUS = 3000
-KORBA_RECORD_MODULUS = 20000
+SAMPLE_MODULUS = 300
 LEXICON_DEPTH = 2
 LEXICON_RECORD_DEPTH = 3
 MORFEUSZ_REQUIRED_COLUMNS = 2
@@ -124,12 +123,15 @@ class Tables:
         """Return the table ``name``, opening it on first use."""
         if name not in self.tables:
             path = self.directory / f"{name}.tsv"
-            self.tables[name] = SampledTsvWriter(
+            table = SampledTsvWriter(
                 self.stack,
                 (path, sample_path_of(path)),
                 (*columns, "dataset"),
                 public_sources=0,
             )
+            # Raw records have no identity column: use their content.
+            table.key_columns = 0
+            self.tables[name] = table
         return self.tables[name]
 
     def write(self, table: SampledTsvWriter, cells: Sequence[str]) -> None:
@@ -140,15 +142,10 @@ class Tables:
             public = list(values)
             if len(table.sample_columns) > len(values):
                 public.append(self.source)
-        modulus = (
-            KORBA_RECORD_MODULUS
-            if self.source == "korba" and table is self.tables.get("records")
-            else SAMPLE_MODULUS
-        )
         table.write_public(
             values,
             public,
-            sampled=in_canary_sample(str(table.rows), modulus),
+            sampled=in_canary_sample("\t".join(cells), SAMPLE_MODULUS),
         )
 
     def text(self, table: SampledTsvWriter, cells: Iterable[str]) -> None:

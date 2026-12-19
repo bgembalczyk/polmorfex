@@ -49,7 +49,7 @@ KEY_COLUMNS = ("form_key", "lemma_key")
 COLUMNS = (*Entry._fields, *KEY_COLUMNS, "sources")
 PROVENANCE = ("source_file", "source_table", "source_row", "source_field")
 ESCAPE = re.compile(r'[\x00-\x1f"\\]')
-SAMPLE_MODULUS = 3000
+SAMPLE_MODULUS = 300
 FILENAME = "entries.tsv"
 REQUIRES_REFRESH = frozenset({"ccpl", "plwordnet", "psychatog_mtg_slang"})
 
@@ -168,7 +168,7 @@ def export(
             table.write_public(
                 values,
                 list(values) if source in public else None,
-                sampled=in_canary_sample(str(table.rows), SAMPLE_MODULUS),
+                sampled=in_canary_sample(values[0], SAMPLE_MODULUS),
             )
     return source, table.summary(output)
 
