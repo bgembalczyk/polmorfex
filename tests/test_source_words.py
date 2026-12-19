@@ -9,6 +9,7 @@ import yaml
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
     export_source_words,
+    read_raw_records,
 )
 from tests.test_base_lemmas_and_relations import write_manifest
 
@@ -85,3 +86,27 @@ def test_source_words_preserve_raw_token_and_metadata(
     assert result.records == len(rows)
     assert export_source_words(opts).records == len(rows)
     assert table.with_name("sample_words.tsv").is_file()
+
+
+def test_jsonl_records_preserve_null_and_missing_cells(tmp_path: Path) -> None:
+    """Restore empty cells for missing keys and retain JSON nulls."""
+    path = tmp_path / "records.jsonl"
+    path.write_text(
+        '{"word":null,"dataset":"kaikki_enwiktionary"}\n', encoding="utf-8"
+    )
+    row = next(
+        read_raw_records(
+            path,
+            "dump.jsonl",
+            "records",
+            {
+                "columns": ["word", "pos", "dataset"],
+                "json_columns": ["word", "pos"],
+            },
+        )
+    )
+    assert row.cells == {
+        "word": "null",
+        "pos": "",
+        "dataset": "kaikki_enwiktionary",
+    }

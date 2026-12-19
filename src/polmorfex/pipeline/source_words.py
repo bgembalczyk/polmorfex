@@ -158,13 +158,16 @@ def read_raw_records(
             structured = set(summary["json_columns"])
             for number, line in enumerate(handle, start=1):
                 values = json.loads(line)
-                cells = {
-                    key: json_text(value)
-                    if key in structured
-                    else escape(str(value))
-                    for key, value in values.items()
-                }
-                if file.endswith(".useg") and "annotation_json" in cells:
+                cells = dict.fromkeys(summary["columns"], "")
+                cells.update(
+                    {
+                        key: json_text(value)
+                        if key in structured
+                        else escape(str(value))
+                        for key, value in values.items()
+                    }
+                )
+                if file.endswith(".useg") and "annotation_json" in values:
                     annotation = values["annotation_json"]
                     cells["annotation_json"] = escape(
                         annotation
