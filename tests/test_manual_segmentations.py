@@ -244,7 +244,8 @@ def test_pipeline_carries_the_manual_segmentation_to_the_result(
     assert rows["słowem"]["segments"] == "słow+em"
     assert rows["słowem"]["spans"] == "0:4+4:6"
     assert rows["słowem"]["status"] == "agrees"
-    assert rows["słowem"]["annotator"] == "fixture"
+    # Stage 00b does not keep the name of the annotation (annot_name).
+    assert rows["słowem"]["annotator"] == "-"
     assert rows["chciałabym"]["status"] == "deferred"
     assert rows["chciałabym"]["reason"] == "no_spans"
     summary = yaml.safe_load(

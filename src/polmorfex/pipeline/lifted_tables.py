@@ -12,6 +12,12 @@ become columns named ``column.key``. Two kinds of columns are lifted:
   no such key, so ``{}`` has only empty cells). Such a column of Stage
   00a may hold the JSON as escaped text (``escaped``).
 
+* a feature string, such as the UD features ``Case=Nom|Number=Sing``,
+  whose groups (one for each token) are told apart by ``||``. Each
+  feature gets a column with the list of its values, one for each group
+  (``null`` where the group lacks it). The features must come in the
+  order of the listed keys, so that the string can be put back.
+
 A key column may be lifted again when its name is listed too (KORBA:
 ``record`` gives ``record.attributes``, which gives
 ``record.attributes.corresp``). Anything below a listed level stays
@@ -30,8 +36,11 @@ if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
 SEPARATOR = "."
+GROUP_SEPARATOR = "||"
+FEATURE_SEPARATOR = "|"
 LISTS_KEY = "list_columns"
 OBJECTS_KEY = "object_columns"
+FEATURES_KEY = "feature_columns"
 ESCAPED_KEY = "escaped_columns"
 KORBA_MORPHOLOGY = "ann_morphosyntax.xml"
 KORBA_SEGMENTATION = "ann_segmentation.xml"
@@ -78,10 +87,15 @@ class Lift:
     objects: Keys = field(default_factory=dict)
     escaped: frozenset[str] = frozenset()
     skip: Keys = field(default_factory=dict)
+    features: Keys = field(default_factory=dict)
 
     def keys_of(self, name: str) -> tuple[str, ...] | None:
         """Return the keys lifted from the column ``name``, if any."""
-        return self.lists.get(name) or self.objects.get(name)
+        return (
+            self.lists.get(name)
+            or self.objects.get(name)
+            or self.features.get(name)
+        )
 
     def leaves_of(self, name: str) -> list[str]:
         """Return the columns that ``name`` ends up as."""
@@ -105,7 +119,7 @@ class Lift:
         self, original: Sequence[str], json_columns: Sequence[str]
     ) -> list[str]:
         """Return the columns of the table whose cells are JSON."""
-        lifted = self.lists.keys() | self.objects.keys()
+        lifted = self.lists.keys() | self.objects.keys() | self.features.keys()
         keep = {name for name in json_columns if name not in lifted}
         keep.update(
             leaf
@@ -124,6 +138,9 @@ class Lift:
         found: dict[str, Any] = {
             LISTS_KEY: {k: v for k, v in self.lists.items() if present(k)},
             OBJECTS_KEY: {k: v for k, v in self.objects.items() if present(k)},
+            FEATURES_KEY: {
+                k: v for k, v in self.features.items() if present(k)
+            },
             ESCAPED_KEY: sorted(self.escaped & set(original)),
         }
         return {key: value for key, value in found.items() if value}
@@ -152,6 +169,12 @@ class Lift:
         found: dict[str, str] = {}
         if name in self.lists:
             spread_list(name, cell, self.lists[name], found)
+        elif name in self.features:
+            keys = self.features[name]
+            if nested and not cell:
+                found = dict.fromkeys((part(name, key) for key in keys), "")
+            else:
+                spread_features(name, cell, keys, found)
         elif name in self.objects:
             keys = self.objects[name]
             if nested and not cell:
@@ -186,6 +209,36 @@ def spread_list(
             refuse(item)
     for key in keys:
         row[part(name, key)] = json_text([item.get(key) for item in objects])
+
+
+def spread_features(
+    name: str, cell: str, keys: tuple[str, ...], row: dict[str, str]
+) -> None:
+    """Spread a feature string over the columns of its features."""
+    try:
+        text = json.loads(cell)
+    except json.JSONDecodeError:
+        refuse(cell)
+    if not isinstance(text, str):
+        refuse(text)
+    groups = []
+    for group in text.split(GROUP_SEPARATOR):
+        found: dict[str, str] = {}
+        for item in group.split(FEATURE_SEPARATOR) if group else []:
+            key, equals, value = item.partition("=")
+            last = max(map(keys.index, found), default=-1)
+            if (
+                not equals
+                or not value
+                or key not in keys
+                or key in found
+                or keys.index(key) < last
+            ):
+                refuse(text)
+            found[key] = value
+        groups.append(found)
+    for key in keys:
+        row[part(name, key)] = json_text([group.get(key) for group in groups])
 
 
 def spread_object(
@@ -263,6 +316,7 @@ def lifted_columns(summary: Mapping[str, Any]) -> dict[str, Sequence[str]]:
     return {
         **summary.get(LISTS_KEY, {}),
         **summary.get(OBJECTS_KEY, {}),
+        **summary.get(FEATURES_KEY, {}),
     }
 
 
@@ -287,19 +341,48 @@ def join_column(
     """
     lists: Mapping[str, Sequence[str]] = summary.get(LISTS_KEY, {})
     objects: Mapping[str, Sequence[str]] = summary.get(OBJECTS_KEY, {})
-    keys = lists.get(name) or objects.get(name)
+    features: Mapping[str, Sequence[str]] = summary.get(FEATURES_KEY, {})
+    keys = lists.get(name) or objects.get(name) or features.get(name)
     if keys is None:
         return cells[name]
     parts = {
         column: join_column(cells, column, summary, nested=True)
         for column in (part(name, key) for key in keys)
     }
+    if name in features:
+        return join_features(parts, name, keys, nested=nested)
     if name in lists:
         return join_list(parts, name, keys)
     text = join_object(parts, name, keys)
     if nested and text == "{}":
         return ""
     return escape(text) if name in summary.get(ESCAPED_KEY, ()) else text
+
+
+def join_features(
+    cells: dict[str, str],
+    name: str,
+    keys: Sequence[str],
+    *,
+    nested: bool = False,
+) -> str:
+    """Rebuild a feature string from the lists of its features."""
+    values: dict[str, Any] = {
+        key: json.loads(cells[part(name, key)] or "null") for key in keys
+    }
+    if all(items is None for items in values.values()):
+        return "" if nested else json_text("")
+    count = len(next(v for v in values.values() if v is not None))
+    return json_text(
+        GROUP_SEPARATOR.join(
+            FEATURE_SEPARATOR.join(
+                f"{key}={items[index]}"
+                for key, items in values.items()
+                if items[index] is not None
+            )
+            for index in range(count)
+        )
+    )
 
 
 def join_list(cells: dict[str, str], name: str, keys: Sequence[str]) -> str:
@@ -345,6 +428,31 @@ KORBA_ATTRIBUTES = (
     "type",
 )
 KORBA_CHILDREN = ("tag", "attributes", "text", "tail", "children")
+
+UD_FEATURES = (
+    "AdpType",
+    "Animacy",
+    "Aspect",
+    "Case",
+    "Clitic",
+    "ConjType",
+    "Degree",
+    "Gender",
+    "Mood",
+    "Number",
+    "Number[psor]",
+    "NumForm",
+    "NumType",
+    "Person",
+    "Poss",
+    "PrepCase",
+    "PronType",
+    "Tense",
+    "Variant",
+    "VerbForm",
+    "VerbType",
+    "Voice",
+)
 
 KAIKKI_EN_LISTS: Keys = {
     "antonyms": ("word", "source", "tags"),
@@ -519,15 +627,10 @@ LIFTS = {
     "wiktionary_prefixes": Lift(frozenset({"revid_en", "revid_pl"})),
     "wiktionary_suffixes": Lift(frozenset({"revid_en", "revid_pl"})),
     "unisegments_metamorphosis": Lift(
-        objects={
-            "annotation_json": (
-                "PPM",
-                "UD_feats",
-                "annot_name",
-                "segmentation",
-            )
-        },
+        objects={"annotation_json": ("UD_feats", "segmentation")},
         escaped=frozenset({"annotation_json"}),
+        skip={"annotation_json": ("PPM", "annot_name")},
+        features={"annotation_json.UD_feats": UD_FEATURES},
     ),
     "nkjp1m": Lift(
         frozenset({"nkjp_ids", "nkjp_par", "nkjp_sent", "nkjp_text"})

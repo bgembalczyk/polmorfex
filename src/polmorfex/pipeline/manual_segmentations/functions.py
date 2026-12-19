@@ -15,7 +15,12 @@ from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.core.paths import SUMMARY_FILENAME
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import Capability, sources_with, spec_of
-from polmorfex.pipeline.lifted_tables import escape, join_object, part
+from polmorfex.pipeline.lifted_tables import (
+    SEPARATOR,
+    escape,
+    join_object,
+    part,
+)
 from polmorfex.pipeline.manual_segmentations.annotation import Annotation
 from polmorfex.pipeline.manual_segmentations.constants import (
     AGREES,
@@ -157,12 +162,19 @@ def native_rows(path: Path) -> Iterator[tuple[str, ...]]:
     """Yield the native rows of a table, the payload as one text.
 
     The keys of the payload are columns of Stage 00b; they are put back
-    into the escaped JSON text that ``parse_annotation`` reads.
+    into the escaped JSON text that ``parse_annotation`` reads. Only
+    the keys that have a column of their own are read: the ones lifted
+    further (``UD_feats``) and those that Stage 00b dropped are not
+    needed.
     """
     with path.open(encoding="utf-8") as handle:
         header = split_tsv_line(handle.readline())
     prefix = part(PAYLOAD_COLUMN, "")
-    columns = [name for name in header if name.startswith(prefix)]
+    columns = [
+        name
+        for name in header
+        if name.startswith(prefix) and SEPARATOR not in name[len(prefix) :]
+    ]
     keys = [name.removeprefix(prefix) for name in columns]
     width = len(NATIVE_COLUMNS)
     for row in read_columns(path, (*NATIVE_COLUMNS, *columns)):

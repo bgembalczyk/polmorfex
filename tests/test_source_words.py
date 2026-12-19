@@ -476,31 +476,81 @@ def test_korba_documents_that_the_layers_do_not_tell_are_refused() -> None:
         split(korba_cells("TEI/b/ann_segmentation.xml", layers[1]))
 
 
-def test_unisegments_annotation_keys_become_columns_and_come_back() -> None:
-    """The escaped JSON of the annotation gets a column for each key."""
-    lift = LIFTS["unisegments_metamorphosis"]
-    payload = '{"PPM": "7.1", "segmentation": [{"span": [0, 1]}]}'
-    cells = {
+def unisegments_cells(feats: str) -> dict[str, str]:
+    """Return the cells of a Stage 00a UniSegments row."""
+    payload = json.dumps(
+        {
+            "PPM": "7.1",
+            "UD_feats": feats,
+            "annot_name": "x",
+            "segmentation": [{"span": [0, 1]}],
+        }
+    )
+    return {
         "form": "ab",
         "annotation_json": payload.replace('"', '\\"'),
         "dataset": "unisegments_metamorphosis",
     }
+
+
+def test_unisegments_annotation_keys_become_columns_and_come_back() -> None:
+    """The keys of the annotation and its features get columns."""
+    lift = LIFTS["unisegments_metamorphosis"]
+    cells = unisegments_cells("Case=Nom|Number=Sing")
     row = lift.split_cells(cells)
-    assert row["annotation_json.PPM"] == '"7.1"'
-    assert row["annotation_json.UD_feats"] == ""
+    assert not {"annotation_json.PPM", "annotation_json.annot_name"} & {*row}
+    assert row["annotation_json.UD_feats.Case"] == '["Nom"]'
+    assert row["annotation_json.UD_feats.Number"] == '["Sing"]'
+    assert row["annotation_json.UD_feats.Gender"] == "[null]"
     assert json.loads(row["annotation_json.segmentation"]) == [
         {"span": [0, 1]}
     ]
     summary = lift.describe(list(cells))
     names = original_columns(list(row), lifted_columns(summary))
+    assert names == ["form", "annotation_json", "dataset"]
     back = join_cells(row, names, summary)
-    assert json.loads(
-        back["annotation_json"].replace('\\"', '"')
-    ) == json.loads(payload)
+    # The dropped PPM and annot_name do not come back.
+    assert json.loads(back["annotation_json"].replace('\\"', '"')) == {
+        "UD_feats": "Case=Nom|Number=Sing",
+        "segmentation": [{"span": [0, 1]}],
+    }
     empty = lift.split_cells(cells | {"annotation_json": "{}"})
     assert join_cells(empty, names, summary)["annotation_json"] == "{}"
     with pytest.raises(ValueError, match="outside the columns"):
         lift.split_cells(cells | {"annotation_json": "not json"})
+
+
+def test_unisegments_features_of_several_tokens_come_back() -> None:
+    """Groups of features, also empty ones, keep their order."""
+    lift = LIFTS["unisegments_metamorphosis"]
+    summary = lift.describe(["form", "annotation_json", "dataset"])
+    names = ["form", "annotation_json", "dataset"]
+    for feats in (
+        "",
+        "Aspect=Imp|Number=Sing||Number=Plur",
+        "Aspect=Imp||||Clitic=Yes|Number=Sing",
+    ):
+        row = lift.split_cells(unisegments_cells(feats))
+        back = join_cells(row, names, summary)["annotation_json"]
+        assert json.loads(back.replace('\\"', '"'))["UD_feats"] == feats
+    row = lift.split_cells(unisegments_cells("Aspect=Imp||Number=Plur"))
+    assert row["annotation_json.UD_feats.Aspect"] == '["Imp",null]'
+    assert row["annotation_json.UD_feats.Number"] == '[null,"Plur"]'
+
+
+def test_unisegments_features_that_cannot_come_back_are_refused() -> None:
+    """Unknown, repeated or unordered features are refused."""
+    lift = LIFTS["unisegments_metamorphosis"]
+    for feats in (
+        "Unknown=1",
+        "Case=Nom|Case=Gen",
+        "Number=Sing|Case=Nom",
+        "Case",
+        "Case=",
+        "Case=Nom|||Number=Sing",
+    ):
+        with pytest.raises(ValueError, match="outside the columns"):
+            lift.split_cells(unisegments_cells(feats))
 
 
 def test_dropped_columns_are_not_in_the_tables() -> None:
