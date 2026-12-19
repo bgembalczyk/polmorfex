@@ -520,6 +520,47 @@ Analiza (stan `HEAD` po `4bb24fd`):
   nie wymienia `Key` i `Outside` jako eksportów pakietu; zatwierdzić
   osobno przez `git -C agents`.
 
+### REF-12 — `word_relations/__init__.py` bez importu spoza pakietu
+
+- [ ] Usunąć z `src/polmorfex/pipeline/word_relations/__init__.py` import
+  (i odpowiadający mu wpis w `__all__`) pochodzący spoza
+  `src/polmorfex/pipeline/word_relations/`.
+
+Analiza (stan `HEAD` po `43148c5`):
+
+- Jedyny import spoza pakietu to
+  `from polmorfex.pipeline.types import WorkerOutput` (dodany przy
+  scalaniu aliasów w commicie `1cc89e9`, stoi na początku listy importów).
+  Do usunięcia razem z wpisem `"WorkerOutput"` w `__all__`. Importy z
+  `constants`, `dataclasses` i `functions` pakietu zostają.
+- Nikt nie czyta `WorkerOutput` z pakietu: poza definicją w
+  `pipeline/types.py` występuje tylko w `word_relations/functions.py`
+  (blok `TYPE_CHECKING` i adnotacja wyniku `collect_pairs`), który importuje
+  go bezpośrednio z `polmorfex.pipeline.types`. Zewnętrzni użytkownicy
+  pakietu (`pipeline/__init__.py`, `runner.py`, `relations/functions.py`,
+  `relation_tables/functions.py`, `tests/test_relations.py`,
+  `tests/test_canonical_word.py`) importują nazwy własne pakietu
+  (`WordRelationsOptions`, `WordRelationsResult`, `build_word_relations`,
+  `WORKER_STATE`, `collect_pairs` itd.). Nie trzeba niczego przepinać.
+- Wystarczy usunąć wiersz importu i wpis `__all__`, potem
+  `ruff check --fix`.
+- Uwaga: po zadaniu REF-12 nie powinno się już pojawiać, że pakiet
+  `word_relations` importuje `polmorfex.core` w `dataclasses.py`
+  (`Pair`, `canonical_word`) czy `readers` w `functions.py`. To zwykłe
+  importy implementacji, nie re-eksporty w `__init__.py`, więc zadanie ich
+  nie obejmuje.
+- Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (m.in. `tests/test_relations.py` i
+  `tests/test_canonical_word.py`), oraz
+  `uv run python -c "import polmorfex.pipeline"`. Zmiana nie dotyka
+  zachowania potoku, więc przebieg nie jest potrzebny.
+- Zakres: ten sam wzorzec co REF-05, REF-08, REF-09, REF-10 i REF-11;
+  wykonawca może zrobić je razem w jednym commicie. Pozostałe pakiety z
+  takimi re-eksportami wymienia REF-05.
+- Wiki: sprawdzić w `agents/wiki/architektura.md`, czy opis
+  `word_relations/` nie wymienia `WorkerOutput` jako eksportu pakietu;
+  zatwierdzić osobno przez `git -C agents`.
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
