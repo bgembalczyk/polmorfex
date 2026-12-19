@@ -1,6 +1,6 @@
 # Etap 00b: co zawiera każda kolumna
 
-Opis tabel w `data/stages/00b_source_words/` według stanu z 2026-12-19
+Opis tabel w `data/stages/00b_source_words/` według stanu z 2026-12-20
 (15 źródeł, 16 tabel). Etap 00b nie interpretuje danych: każda tabela jest
 kopią tabeli z etapu 00a, jeden wiersz na rekord, w tej samej kolejności
 (wyjątek: `ccpl` i `nkjp1m` mają wiersz na token).
@@ -24,7 +24,7 @@ tabel z próbki co n-tego wiersza, oznaczone „ok.”).
   to numer rekordu (zdania) w tabeli 00a, liczony od 1 po wszystkich
   plikach źródła, a druga, `token_index`, to numer tokenu w zdaniu od
   1. Wiersze jednego zdania stoją obok siebie, od pierwszego tokenu.
-  Komórki tokenu to wartości JSON (np. `\"Kot\"`, `false`), a
+  Komórki tokenu to wartości JSON (np. `"Kot"`, `false`), a
   kolumny wspólne dla zdania (`id`, `dataset`) są powtórzone w każdym
   wierszu. Komórki, które należą do zdania, a nie do tokenu, ma
   dodatkowy wiersz zdania z pustym `token_index`, ale tylko wtedy, gdy
