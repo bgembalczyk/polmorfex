@@ -9,7 +9,7 @@ commit po spójnym etapie, bez `git push`).
 
 ### REF-01 — `thinning_hash` do `core/io/functions.py`
 
-- [ ] Przenieść `thinning_hash` z
+- [x] Przenieść `thinning_hash` z
   `src/polmorfex/core/io/sampled_tsv_writer.py` do
   `src/polmorfex/core/io/functions.py`.
 

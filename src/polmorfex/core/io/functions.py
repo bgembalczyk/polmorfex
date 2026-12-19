@@ -1,5 +1,6 @@
 """Reading and writing helpers for stage TSV and YAML files."""
 
+import hashlib
 from contextlib import ExitStack
 from operator import itemgetter
 from typing import TYPE_CHECKING, TextIO
@@ -26,6 +27,16 @@ if TYPE_CHECKING:
         Sequence,
     )
     from pathlib import Path
+
+
+def thinning_hash(key: str) -> int:
+    """Return the stable hash that orders rows when a sample is cut."""
+    digest = hashlib.blake2b(
+        key.lower().encode("utf-8"),
+        digest_size=8,
+        person=b"sample-thin",
+    ).digest()
+    return int.from_bytes(digest, "big")
 
 
 def sample_path_of(path: Path) -> Path:
