@@ -285,12 +285,12 @@ tables:
     - affix
     - dataset
     - sources
-  korba/korba_xml.zip/sample_documents.tsv:
-    path: korba/korba_xml.zip/sample_documents.tsv
+  korba/korba_xml.zip/sample_documents.jsonl:
+    path: korba/korba_xml.zip/sample_documents.jsonl
     storage: git
-    rows: 34
-    bytes: 300024
-    sha256: 34cd5b85824fc10ae9bd3294803a1b967ab7ef0c639a79aaf2c6a0ac3977ea07
+    rows: 37
+    bytes: 299968
+    sha256: 0f56b0bc646528121a29a51a500ca50d2a679bd0dafb34908462a2921836fbe8
     columns:
     - member
     - layer
@@ -299,12 +299,12 @@ tables:
     - raw_xml
     - dataset
     - sources
-  korba/korba_xml.zip/sample_records.tsv:
-    path: korba/korba_xml.zip/sample_records.tsv
+  korba/korba_xml.zip/sample_records.jsonl:
+    path: korba/korba_xml.zip/sample_records.jsonl
     storage: git
     rows: 100
-    bytes: 204048
-    sha256: de6debd0d24b2684a45876c0ea054c4372d191070001b18ee2befdd28cc6ab09
+    bytes: 223257
+    sha256: d6b12553decc823aa4ffb206a766cdeef2be50375830305628e69028d03852fa
     columns:
     - member
     - layer
