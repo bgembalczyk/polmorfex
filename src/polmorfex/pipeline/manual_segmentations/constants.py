@@ -41,7 +41,7 @@ NATIVE_COLUMNS = (
     "lemma",
     "upos",
     "segmentation",
-    "annotation_json",
 )
+PAYLOAD_COLUMN = "annotation_json"
 LEMMA_SEPARATOR = "|"
 ALTERNATIVE_SEPARATOR = "|"

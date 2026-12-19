@@ -9,11 +9,13 @@ from typing import TYPE_CHECKING, Any
 import yaml
 
 from polmorfex.core.constants import EMPTY_CELL
+from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io import SampledTsvWriter, read_columns, sample_path_of
 from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.core.paths import SUMMARY_FILENAME
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import Capability, sources_with, spec_of
+from polmorfex.pipeline.lifted_tables import escape, join_object, part
 from polmorfex.pipeline.manual_segmentations.annotation import Annotation
 from polmorfex.pipeline.manual_segmentations.constants import (
     AGREES,
@@ -32,6 +34,7 @@ from polmorfex.pipeline.manual_segmentations.constants import (
     NO_SPANS,
     NOT_A_PARTITION,
     NOT_IN_STAGE_04,
+    PAYLOAD_COLUMN,
     STATUSES,
     TEXT_DIFFERS,
     TRAIN,
@@ -39,7 +42,7 @@ from polmorfex.pipeline.manual_segmentations.constants import (
 from polmorfex.pipeline.word_extraction import unescape
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Iterable, Iterator
     from pathlib import Path
 
     from polmorfex.pipeline.types import Heuristic
@@ -150,12 +153,30 @@ def boundary_tables(source_words_dir: Path) -> dict[str, Path]:
     }
 
 
+def native_rows(path: Path) -> Iterator[tuple[str, ...]]:
+    """Yield the native rows of a table, the payload as one text.
+
+    The keys of the payload are columns of Stage 00b; they are put back
+    into the escaped JSON text that ``parse_annotation`` reads.
+    """
+    with path.open(encoding="utf-8") as handle:
+        header = split_tsv_line(handle.readline())
+    prefix = part(PAYLOAD_COLUMN, "")
+    columns = [name for name in header if name.startswith(prefix)]
+    keys = [name.removeprefix(prefix) for name in columns]
+    width = len(NATIVE_COLUMNS)
+    for row in read_columns(path, (*NATIVE_COLUMNS, *columns)):
+        cells = dict(zip(columns, row[width:], strict=True))
+        payload = join_object(cells, PAYLOAD_COLUMN, keys)
+        yield (*row[:width], escape(payload))
+
+
 def read_annotations(source_words_dir: Path) -> list[Annotation]:
     """Read the manual annotations of the boundary sources."""
     return [
         parse_annotation(source, row)
         for source, path in boundary_tables(source_words_dir).items()
-        for row in read_columns(path, NATIVE_COLUMNS)
+        for row in native_rows(path)
     ]
 
 

@@ -141,8 +141,8 @@ def test_kaikki_skips_what_is_not_a_word(tmp_path: Path) -> None:
             "pos": "noun",
             "senses": [{"tags": ["colloquial", "masculine"]}],
             "forms": [
-                {"form": "kota", "source": "declension"},
-                {"form": "kotek", "tags": ["diminutive"], "source": None},
+                {"form": "kota"},
+                {"form": "kotek", "tags": ["diminutive"]},
                 {"form": "no-table-tags", "tags": ["table-tags"]},
                 {"form": "bardziej kot"},
             ],
@@ -164,7 +164,7 @@ def test_kaikki_skips_what_is_not_a_word(tmp_path: Path) -> None:
             links=(("kot", "koci", "family"),),
         ),
         Entry("kota", "kot", "N"),
-        Entry("kotek", qualifiers="zdrobn."),
+        Entry("kotek", "kot", "N", qualifiers="zdrobn."),
         Entry("koci"),
     ]
 

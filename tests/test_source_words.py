@@ -7,11 +7,12 @@ import pytest
 import yaml
 
 from polmorfex.pipeline.ccpl_table import COLUMNS, split_record
-from polmorfex.pipeline.kaikki_table import (
-    columns_of,
+from polmorfex.pipeline.lifted_tables import (
+    LIFTS,
     join_cells,
+    lifted_columns,
     original_columns,
-    split_cells,
+    splitter,
 )
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
@@ -330,11 +331,11 @@ def kaikki_cells() -> dict[str, str]:
 def test_kaikki_keys_become_columns_of_values() -> None:
     """Each key of a list of objects gets a column of its values."""
     cells = kaikki_cells()
-    columns = columns_of(list(cells))
+    columns = LIFTS["kaikki_enwiktionary"].columns_of(list(cells))
     assert "lang" not in columns
     assert "wikipedia" not in columns
     assert columns[:3] == ["forms.form", "forms.source", "forms.tags"]
-    row = split_cells(cells)
+    row = splitter("kaikki_enwiktionary")(cells)
     assert list(row) == columns
     assert json.loads(row["forms.form"]) == ["kota", "kot"]
     assert json.loads(row["forms.source"]) == ["declension", None]
@@ -346,20 +347,122 @@ def test_kaikki_keys_become_columns_of_values() -> None:
 
 def test_kaikki_columns_join_back_to_the_lists_of_objects() -> None:
     """The records come back, except for the order of their keys."""
+    lift = LIFTS["kaikki_enwiktionary"]
     cells = kaikki_cells()
-    row = split_cells(cells)
-    names = original_columns(list(row))
+    row = lift.split_cells(cells)
+    summary = lift.describe(list(cells))
+    names = original_columns(list(row), lifted_columns(summary))
     assert names == ["forms", "senses", "sounds", "word", "dataset"]
-    back = join_cells(row, names)
+    back = join_cells(row, names, summary)
     assert json.loads(back["forms"]) == json.loads(cells["forms"])
     assert back["senses"] == ""
     assert back["sounds"] == "[]"
     assert back["word"] == cells["word"]
 
 
-def test_kaikki_object_with_an_unknown_key_or_null_is_refused() -> None:
+def test_object_with_an_unknown_key_or_null_is_refused() -> None:
     """A key without a column, or a null, would not come back."""
     for forms in ('[{"form":"a","unknown":1}]', '[{"form":null}]'):
         cells = kaikki_cells() | {"forms": forms}
         with pytest.raises(ValueError, match="outside the columns"):
-            split_cells(cells)
+            splitter("kaikki_enwiktionary")(cells)
+
+
+def korba_cells(member: str, layer: str) -> dict[str, str]:
+    """Return the cells of a Stage 00a KORBA row."""
+    return {
+        "member": member,
+        "layer": layer,
+        "node_path": "0/1",
+        "tag": "seg",
+        "id": "x",
+        "record": '{"tag":"seg","attributes":{"id":"x"},"tail":"\\n"}',
+        "dataset": "korba",
+    }
+
+
+def test_korba_record_keys_become_columns_and_come_back() -> None:
+    """An object column gets a column of its own for each key."""
+    lift = LIFTS["korba"]
+    cells = korba_cells("TEI/a/ann_morphosyntax.xml", "ann_morphosyntax.xml")
+    row = splitter("korba")(cells)
+    assert "member" not in row
+    assert list(row)[4:9] == [
+        "record.tag",
+        "record.attributes",
+        "record.text",
+        "record.tail",
+        "record.children",
+    ]
+    assert row["record.text"] == ""
+    assert json.loads(row["record.attributes"]) == {"id": "x"}
+    summary = lift.describe(list(cells))
+    names = original_columns(list(row), lifted_columns(summary))
+    back = join_cells(row, names, summary)
+    assert json.loads(back["record"]) == json.loads(cells["record"])
+
+
+def test_korba_documents_are_told_apart_by_their_layers() -> None:
+    """A document starts at a morphosyntax row after another layer."""
+    layers = ["ann_morphosyntax.xml", "ann_segmentation.xml", "text.xml"]
+    split = splitter("korba")
+    for directory in ("TEI/a", "TEI/b"):
+        for layer in layers:
+            split(korba_cells(f"{directory}/{layer}", layer))
+    # Documents with morphosyntax only have nothing to mix up.
+    for directory in ("TEI/c", "TEI/d"):
+        split(korba_cells(f"{directory}/{layers[0]}", layers[0]))
+
+
+def test_korba_documents_that_the_layers_do_not_tell_are_refused() -> None:
+    """Segmentation of a group of documents cannot be told apart."""
+    layers = ["ann_morphosyntax.xml", "ann_segmentation.xml"]
+    split = splitter("korba")
+    split(korba_cells("TEI/a/ann_morphosyntax.xml", layers[0]))
+    split(korba_cells("TEI/a/ann_segmentation.xml", layers[1]))
+    with pytest.raises(ValueError, match="not told apart"):
+        split(korba_cells("TEI/b/ann_segmentation.xml", layers[1]))
+
+
+def test_unisegments_annotation_keys_become_columns_and_come_back() -> None:
+    """The escaped JSON of the annotation gets a column for each key."""
+    lift = LIFTS["unisegments_metamorphosis"]
+    payload = '{"PPM": "7.1", "segmentation": [{"span": [0, 1]}]}'
+    cells = {
+        "form": "ab",
+        "annotation_json": payload.replace('"', '\\"'),
+        "dataset": "unisegments_metamorphosis",
+    }
+    row = lift.split_cells(cells)
+    assert row["annotation_json.PPM"] == '"7.1"'
+    assert row["annotation_json.UD_feats"] == ""
+    assert json.loads(row["annotation_json.segmentation"]) == [
+        {"span": [0, 1]}
+    ]
+    summary = lift.describe(list(cells))
+    names = original_columns(list(row), lifted_columns(summary))
+    back = join_cells(row, names, summary)
+    assert json.loads(
+        back["annotation_json"].replace('\\"', '"')
+    ) == json.loads(payload)
+    empty = lift.split_cells(cells | {"annotation_json": "{}"})
+    assert join_cells(empty, names, summary)["annotation_json"] == "{}"
+    with pytest.raises(ValueError, match="outside the columns"):
+        lift.split_cells(cells | {"annotation_json": "not json"})
+
+
+def test_dropped_columns_are_not_in_the_tables() -> None:
+    """The columns of the other reshaped sources are gone."""
+    nkjp = ["tokens", "nkjp_ids", "nkjp_text", "split", "dataset"]
+    assert LIFTS["nkjp1m"].columns_of(nkjp) == ["tokens", "split", "dataset"]
+    uw = ["fields", "headword", "id", "senses", "tags", "url", "dataset"]
+    assert LIFTS["obserwatorium_uw"].columns_of(uw) == [
+        "fields.label",
+        "fields.text",
+        "fields.html",
+        "headword",
+        "senses.tags",
+        "senses.fields",
+        "tags.label",
+        "dataset",
+    ]

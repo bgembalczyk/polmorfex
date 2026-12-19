@@ -7,7 +7,6 @@ from collections import Counter
 from contextlib import ExitStack
 from dataclasses import dataclass
 from functools import partial
-from itertools import groupby
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.functions import split_tsv_line
@@ -15,7 +14,11 @@ from polmorfex.core.io import (
     SampledTsvWriter,
 )
 from polmorfex.core.sampling import in_canary_sample
-from polmorfex.pipeline.kaikki_table import join_cells, original_columns
+from polmorfex.pipeline.lifted_tables import (
+    join_cells,
+    lifted_columns,
+    original_columns,
+)
 from polmorfex.readers import READERS_BY_ID
 from polmorfex.readers.texts import wordpress_tokens
 
@@ -37,6 +40,7 @@ BASE_COLUMNS = (
 SAMPLE_MODULUS = 300
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 NS_ELEMENT = '{"tag":"ns"}'
+KORBA_MORPHOLOGY = "ann_morphosyntax.xml"
 
 
 def escape(value: str) -> str:
@@ -96,7 +100,9 @@ class RawSource:
                 name
                 for tables in self.files.values()
                 if table in tables
-                for name in original_columns(tables[table]["columns"])
+                for name in original_columns(
+                    tables[table]["columns"], lifted_columns(tables[table])
+                )
                 if name != "dataset"
             )
         )
@@ -148,12 +154,12 @@ def read_raw_records(
                 yield Record(file, table, number, cells)
         else:
             header = split_tsv_line(next(handle))
-            names = original_columns(header)
+            names = original_columns(header, lifted_columns(summary))
             joined = names != header
             for number, line in enumerate(handle, start=1):
                 cells = dict(zip(header, split_tsv_line(line), strict=True))
                 if joined:
-                    cells = join_cells(cells, names)
+                    cells = join_cells(cells, names, summary)
                 yield Record(file, table, number, cells)
 
 
@@ -435,8 +441,6 @@ def kaikki(source: RawSource, out: WordTable) -> None:
         "meronyms",
         "coordinate_terms",
         "descendants",
-        "proverbs",
-        "translations",
         "form_of",
         "alt_of",
     )
@@ -479,11 +483,32 @@ def kaikki(source: RawSource, out: WordTable) -> None:
                         )
 
 
+def korba_documents(
+    records: Iterator[Record],
+) -> Iterator[list[Record]]:
+    """Group the rows of KORBA by document.
+
+    A document starts with its morphosyntax rows, followed by the rows
+    of the other layers, so a morphosyntax row after another layer
+    starts the next one (Stage 00b checks that this holds).
+    """
+    group: list[Record] = []
+    previous = ""
+    for record in records:
+        layer = record.cells["layer"]
+        if group and layer == KORBA_MORPHOLOGY and previous != layer:
+            yield group
+            group = []
+        group.append(record)
+        previous = layer
+    if group:
+        yield group
+
+
 def korba(source: RawSource, out: WordTable) -> None:
     """Export the words of the KORBA segmentations."""
     out.start(
         (
-            "member",
             "morphology_id",
             "segmentation_id",
             "segmentation_row",
@@ -496,10 +521,7 @@ def korba(source: RawSource, out: WordTable) -> None:
             "segmentation_record",
         )
     )
-    for _, grouped in groupby(
-        source.records("records"),
-        key=lambda row: row.cells["member"].rsplit("/", 1)[0],
-    ):
+    for grouped in korba_documents(source.records("records")):
         segments = {}
         morphs = []
         used_segments: set[str] = set()
@@ -538,7 +560,6 @@ def korba(source: RawSource, out: WordTable) -> None:
                 record,
                 "orth",
                 (
-                    record.cells["member"],
                     record.cells["id"],
                     escape(segment_id),
                     str(segment.number) if segment else "",
@@ -567,7 +588,6 @@ def korba(source: RawSource, out: WordTable) -> None:
                 segment,
                 "segmentation",
                 (
-                    segment.cells["member"],
                     "",
                     segment.cells["id"],
                     str(segment.number),

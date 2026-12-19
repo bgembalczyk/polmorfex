@@ -34,7 +34,7 @@ from polmorfex.core.paths import (
 )
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids, require_supported
-from polmorfex.pipeline import ccpl_table, kaikki_table
+from polmorfex.pipeline import ccpl_table, lifted_tables
 from polmorfex.pipeline.word_extraction import (
     SAMPLE_MODULUS,
     RawSource,
@@ -49,24 +49,38 @@ TSV_SUFFIX = ".tsv"
 
 @dataclass(frozen=True, slots=True)
 class Reshape:
-    """How a source's table differs from its Stage 00a table."""
+    """How a source's table differs from its Stage 00a table.
 
-    columns: Callable[[list[str]], list[str]]
-    json_columns: Callable[[list[str]], list[str]]
-    split: Callable[[dict[str, str]], dict[str, str]]
+    The functions take the Stage 00a summary of the table.
+    """
+
+    columns: Callable[[dict[str, Any]], list[str]]
+    json_columns: Callable[[dict[str, Any]], list[str]]
+    splitter: Callable[[], Callable[[dict[str, str]], dict[str, str]]]
+    described: Callable[[dict[str, Any]], dict[str, Any]]
+
+
+def lifted(source: str) -> Reshape:
+    """Return the reshape of a source in ``LIFTS``."""
+    lift = lifted_tables.LIFTS[source]
+    return Reshape(
+        lambda table: lift.columns_of(table["columns"]),
+        lambda table: lift.json_columns_of(
+            table["columns"], table["json_columns"]
+        ),
+        lambda: lifted_tables.splitter(source),
+        lambda table: lift.describe(table["columns"]),
+    )
 
 
 RESHAPED = {
     "ccpl": Reshape(
         lambda _: list(ccpl_table.COLUMNS),
         lambda _: list(ccpl_table.JSON_COLUMNS),
-        ccpl_table.split_record,
+        lambda: ccpl_table.split_record,
+        lambda _: {},
     ),
-    "kaikki_enwiktionary": Reshape(
-        kaikki_table.columns_of,
-        kaikki_table.json_columns_of,
-        kaikki_table.split_cells,
-    ),
+    **{source: lifted(source) for source in lifted_tables.LIFTS},
 }
 
 
@@ -122,11 +136,8 @@ def export_table(
     source = raw.source
     first = raw.files[files[0]][table]
     reshaped = RESHAPED.get(source)
-    columns = (
-        reshaped.columns(first["columns"])
-        if reshaped
-        else list(first["columns"])
-    )
+    columns = reshaped.columns(first) if reshaped else list(first["columns"])
+    split = reshaped.splitter() if reshaped else None
     merged = len(files) > 1
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
     path = root / (Path(source) / name.name if merged else name)
@@ -144,8 +155,8 @@ def export_table(
                 raw.root / raw_table["path"], file, table, raw_table
             )
             for record in records:
-                if reshaped:
-                    cells = reshaped.split(record.cells)
+                if split:
+                    cells = split(record.cells)
                 elif len(record.cells) == len(columns):
                     cells = record.cells
                 else:
@@ -165,10 +176,12 @@ def export_table(
     summary = writer.summary(root)
     summary["columns"] = columns
     summary["json_columns"] = (
-        reshaped.json_columns(first["json_columns"])
+        reshaped.json_columns(first)
         if reshaped
         else list(first["json_columns"])
     )
+    if reshaped:
+        summary.update(reshaped.described(first))
     return summary
 
 

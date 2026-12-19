@@ -1,0 +1,469 @@
+"""Stage 00b tables whose JSON keys are columns of their own.
+
+A source listed in ``LIFTS`` has other columns in Stage 00b than in
+Stage 00a: some columns are dropped, and the keys of the JSON in others
+become columns named ``column.key``. Two kinds of columns are lifted:
+
+* a list of objects, such as ``forms``: ``[{"form": "kota"}, ...]``.
+  Each key gets a column with the list of its values, one for each
+  object (``null`` where the object has no such key).
+* an object, such as the KORBA ``record``, which every row has. Each
+  key gets a column with its value (an empty cell where the object has
+  no such key, so ``{}`` has only empty cells). Such a column of Stage
+  00a may hold the JSON as escaped text (``escaped``).
+
+Only one level is lifted: nested values stay JSON. The order of the keys
+inside an object is not kept, and a key that is not listed, or a
+``null`` value, is refused. ``describe`` gives what Stage 00c needs to
+join the columns back.
+"""
+
+import json
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING, Any, NoReturn
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping, Sequence
+
+SEPARATOR = "."
+LISTS_KEY = "list_columns"
+OBJECTS_KEY = "object_columns"
+ESCAPED_KEY = "escaped_columns"
+KORBA_MORPHOLOGY = "ann_morphosyntax.xml"
+KORBA_SEGMENTATION = "ann_segmentation.xml"
+
+type Keys = dict[str, tuple[str, ...]]
+type Splitter = Callable[[dict[str, str]], dict[str, str]]
+
+
+def json_text(value: object) -> str:
+    """Return ``value`` as compact JSON text."""
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def refuse(value: object) -> NoReturn:
+    """Refuse a value that the columns would not keep."""
+    msg = f"JSON value has content outside the columns: {value}"
+    raise ValueError(msg)
+
+
+def escape(value: str) -> str:
+    """Escape ``value`` for a tab-separated cell."""
+    return json.dumps(value, ensure_ascii=False)[1:-1]
+
+
+def unescape(value: str) -> str:
+    """Undo the escaping done by ``escape``."""
+    if "\\" in value:
+        decoded: str = json.loads(f'"{value}"')
+        return decoded
+    return value
+
+
+def part(name: str, key: str) -> str:
+    """Return the name of the column of ``key`` of ``name``."""
+    return f"{name}{SEPARATOR}{key}"
+
+
+@dataclass(frozen=True, slots=True)
+class Lift:
+    """The dropped columns and the lifted keys of one source."""
+
+    drop: frozenset[str] = frozenset()
+    lists: Keys = field(default_factory=dict)
+    objects: Keys = field(default_factory=dict)
+    escaped: frozenset[str] = frozenset()
+
+    def columns_of(self, original: Sequence[str]) -> list[str]:
+        """Return the columns of the table made from ``original``."""
+        columns: list[str] = []
+        for name in original:
+            keys = self.lists.get(name) or self.objects.get(name)
+            if name in self.drop:
+                continue
+            if keys is None:
+                columns.append(name)
+            else:
+                columns.extend(part(name, key) for key in keys)
+        return columns
+
+    def json_columns_of(
+        self, original: Sequence[str], json_columns: Sequence[str]
+    ) -> list[str]:
+        """Return the columns of the table whose cells are JSON."""
+        lifted = self.lists.keys() | self.objects.keys()
+        keep = {name for name in json_columns if name not in lifted}
+        keep.update(
+            part(name, key)
+            for name in original
+            if name in lifted
+            for key in (self.lists.get(name) or self.objects[name])
+        )
+        return [name for name in self.columns_of(original) if name in keep]
+
+    def describe(self, original: Sequence[str]) -> dict[str, Any]:
+        """Return the lifted columns of a table, for Stage 00c."""
+        found: dict[str, Any] = {
+            LISTS_KEY: {k: v for k, v in self.lists.items() if k in original},
+            OBJECTS_KEY: {
+                k: v for k, v in self.objects.items() if k in original
+            },
+            ESCAPED_KEY: sorted(self.escaped & set(original)),
+        }
+        return {key: value for key, value in found.items() if value}
+
+    def split_cells(self, cells: dict[str, str]) -> dict[str, str]:
+        """Return the cells of a Stage 00a row as the columns of 00b."""
+        row: dict[str, str] = {}
+        for name, cell in cells.items():
+            if name in self.lists:
+                spread_list(name, cell, self.lists[name], row)
+            elif name in self.objects:
+                text = unescape(cell) if name in self.escaped else cell
+                spread_object(name, text, self.objects[name], row)
+            elif name not in self.drop:
+                row[name] = cell
+        return row
+
+
+def spread_list(
+    name: str, cell: str, keys: tuple[str, ...], row: dict[str, str]
+) -> None:
+    """Spread the objects of one list column over its key columns."""
+    if not cell:
+        row.update({part(name, key): "" for key in keys})
+        return
+    objects = json.loads(cell)
+    if not isinstance(objects, list):
+        refuse(objects)
+    for item in objects:
+        if (
+            not isinstance(item, dict)
+            or not item.keys() <= set(keys)
+            or None in item.values()
+        ):
+            refuse(item)
+    for key in keys:
+        row[part(name, key)] = json_text([item.get(key) for item in objects])
+
+
+def spread_object(
+    name: str, cell: str, keys: tuple[str, ...], row: dict[str, str]
+) -> None:
+    """Spread the keys of one object column over its key columns."""
+    try:
+        item = json.loads(cell)
+    except json.JSONDecodeError:
+        refuse(cell)
+    if (
+        not isinstance(item, dict)
+        or not item.keys() <= set(keys)
+        or None in item.values()
+    ):
+        refuse(item)
+    for key in keys:
+        row[part(name, key)] = json_text(item[key]) if key in item else ""
+
+
+def korba_splitter(lift: Lift) -> Splitter:
+    """Split KORBA rows, checking that the layers tell the documents.
+
+    Without ``member`` a document starts where a morphosyntax row
+    follows another layer. Segmentation identifiers repeat from one
+    document to the next, so the split refuses a table where a group of
+    documents that the layers do not tell apart has segmentation rows.
+    """
+    state: dict[str, Any] = {"directory": None, "layer": None}
+
+    def split(cells: dict[str, str]) -> dict[str, str]:
+        directory = cells["member"].rsplit("/", 1)[0]
+        layer = cells["layer"]
+        by_member = directory != state["directory"]
+        by_layer = layer == KORBA_MORPHOLOGY and state["layer"] != layer
+        if by_layer:
+            state["documents"], state["segmented"] = 0, False
+        state["documents"] += by_member
+        state["segmented"] |= layer == KORBA_SEGMENTATION
+        if (by_layer and not by_member) or (
+            state["segmented"] and state["documents"] > 1
+        ):
+            msg = f"KORBA documents of {cells['member']} are not told apart"
+            raise ValueError(msg)
+        state["directory"], state["layer"] = directory, layer
+        return lift.split_cells(cells)
+
+    return split
+
+
+def original_columns(
+    columns: Sequence[str], lifted: Mapping[str, Sequence[str]]
+) -> list[str]:
+    """Return the columns that ``columns`` were made from."""
+    return list(
+        dict.fromkeys(
+            prefix if prefix in lifted and key else name
+            for name in columns
+            for prefix, _, key in [name.partition(SEPARATOR)]
+        )
+    )
+
+
+def lifted_columns(summary: Mapping[str, Any]) -> dict[str, Sequence[str]]:
+    """Return the lifted columns named by the summary of a table."""
+    return {
+        **summary.get(LISTS_KEY, {}),
+        **summary.get(OBJECTS_KEY, {}),
+    }
+
+
+def join_cells(
+    cells: dict[str, str], names: Sequence[str], summary: Mapping[str, Any]
+) -> dict[str, str]:
+    """Rebuild the lifted columns ``names`` from their key columns."""
+    lists: Mapping[str, Sequence[str]] = summary.get(LISTS_KEY, {})
+    objects: Mapping[str, Sequence[str]] = summary.get(OBJECTS_KEY, {})
+    escaped: Sequence[str] = summary.get(ESCAPED_KEY, ())
+    row: dict[str, str] = {}
+    for name in names:
+        if name in lists:
+            row[name] = join_list(cells, name, lists[name])
+        elif name in objects:
+            text = join_object(cells, name, objects[name])
+            row[name] = escape(text) if name in escaped else text
+        else:
+            row[name] = cells[name]
+    return row
+
+
+def join_list(cells: dict[str, str], name: str, keys: Sequence[str]) -> str:
+    """Rebuild a list of objects from the lists of its keys."""
+    values: dict[str, Any] = {
+        key: json.loads(cells[part(name, key)] or "null") for key in keys
+    }
+    if all(items is None for items in values.values()):
+        return ""
+    count = len(next(v for v in values.values() if v is not None))
+    return json_text(
+        [
+            {
+                key: items[index]
+                for key, items in values.items()
+                if items[index] is not None
+            }
+            for index in range(count)
+        ]
+    )
+
+
+def join_object(cells: dict[str, str], name: str, keys: Sequence[str]) -> str:
+    """Rebuild an object from the columns of its keys."""
+    return json_text(
+        {
+            key: json.loads(cells[part(name, key)])
+            for key in keys
+            if cells[part(name, key)]
+        }
+    )
+
+
+KAIKKI_EN_LISTS: Keys = {
+    "antonyms": ("word", "source", "tags"),
+    "categories": (
+        "name",
+        "kind",
+        "parents",
+        "source",
+        "orig",
+        "langcode",
+        "_dis",
+    ),
+    "coordinate_terms": ("word", "_dis1", "sense", "english", "translation"),
+    "derived": (
+        "tags",
+        "word",
+        "_dis1",
+        "sense",
+        "english",
+        "translation",
+        "roman",
+        "alt",
+    ),
+    "descendants": (
+        "lang",
+        "lang_code",
+        "word",
+        "raw_tags",
+        "roman",
+        "descendants",
+        "sense",
+        "tags",
+    ),
+    "etymology_templates": ("name", "args", "expansion"),
+    "forms": (
+        "form",
+        "source",
+        "tags",
+        "links",
+        "head_nr",
+        "roman",
+        "raw_tags",
+    ),
+    "head_templates": ("name", "args", "expansion"),
+    "hypernyms": ("word", "source", "_dis1"),
+    "hyphenations": ("parts",),
+    "hyponyms": ("word", "source", "_dis1"),
+    "inflection_templates": ("name", "args"),
+    "info_templates": ("args", "name", "extra_data", "expansion"),
+    "meronyms": ("word", "source", "_dis1", "sense", "english", "translation"),
+    "related": (
+        "tags",
+        "word",
+        "_dis1",
+        "sense",
+        "english",
+        "translation",
+        "source",
+        "roman",
+    ),
+    "senses": (
+        "links",
+        "glosses",
+        "tags",
+        "id",
+        "synonyms",
+        "antonyms",
+        "derived",
+        "categories",
+        "topics",
+        "raw_glosses",
+        "qualifier",
+        "wikipedia",
+        "related",
+        "examples",
+        "coordinate_terms",
+        "form_of",
+        "alt_of",
+        "info_templates",
+        "raw_tags",
+        "senseid",
+        "wikidata",
+        "hypernyms",
+        "attestations",
+        "head_nr",
+        "hyponyms",
+        "holonyms",
+        "meronyms",
+        "taxonomic",
+    ),
+    "sounds": (
+        "ipa",
+        "rhymes",
+        "tags",
+        "note",
+        "homophone",
+        "other",
+        "audio",
+        "ogg_url",
+        "mp3_url",
+    ),
+    "synonyms": ("word", "source", "_dis1", "tags", "english", "translation"),
+}
+KAIKKI_PL_LISTS: Keys = {
+    "antonyms": ("word", "sense_index", "tags", "topics", "raw_tags"),
+    "categories": ("name", "kind", "parents", "source", "orig"),
+    "forms": ("form", "tags", "sense_index", "raw_tags"),
+    "holonyms": ("word", "sense_index", "tags", "topics"),
+    "hypernyms": ("word", "sense_index", "topics", "tags", "raw_tags"),
+    "hyphenations": ("parts",),
+    "hyponyms": ("word", "sense_index", "tags", "raw_tags", "topics"),
+    "meronyms": ("word", "sense_index", "tags", "topics", "raw_tags"),
+    "related": (
+        "word",
+        "sense_index",
+        "tags",
+        "translation",
+        "raw_tags",
+        "topics",
+    ),
+    "senses": (
+        "glosses",
+        "sense_index",
+        "examples",
+        "id",
+        "topics",
+        "notes",
+        "raw_tags",
+        "tags",
+        "form_of",
+        "categories",
+        "attestations",
+    ),
+    "sounds": (
+        "ipa",
+        "tags",
+        "audio",
+        "ogg_url",
+        "mp3_url",
+        "wav_url",
+        "homophone",
+        "oga_url",
+        "sense_index",
+    ),
+    "synonyms": (
+        "word",
+        "sense_index",
+        "tags",
+        "topics",
+        "raw_tags",
+        "translation",
+    ),
+}
+LIFTS = {
+    "kaikki_enwiktionary": Lift(
+        frozenset({"lang", "lang_code", "wikipedia"}), KAIKKI_EN_LISTS
+    ),
+    "kaikki_plwiktionary": Lift(
+        frozenset({"lang", "lang_code", "proverbs", "translations"}),
+        KAIKKI_PL_LISTS,
+    ),
+    "korba": Lift(
+        frozenset({"member"}),
+        objects={"record": ("tag", "attributes", "text", "tail", "children")},
+    ),
+    "polish_wfn": Lift(frozenset({"field_3", "field_4"})),
+    "wiktionary_prefixes": Lift(frozenset({"revid_en", "revid_pl"})),
+    "wiktionary_suffixes": Lift(frozenset({"revid_en", "revid_pl"})),
+    "unisegments_metamorphosis": Lift(
+        objects={
+            "annotation_json": (
+                "PPM",
+                "UD_feats",
+                "annot_name",
+                "segmentation",
+            )
+        },
+        escaped=frozenset({"annotation_json"}),
+    ),
+    "nkjp1m": Lift(
+        frozenset({"nkjp_ids", "nkjp_par", "nkjp_sent", "nkjp_text"})
+    ),
+    "obserwatorium_uw": Lift(
+        frozenset({"id", "lookup_url", "url"}),
+        {
+            "fields": ("label", "text", "html"),
+            "senses": ("tags", "fields"),
+            "tags": ("label",),
+        },
+    ),
+}
+SPLITTERS: dict[str, Callable[[Lift], Splitter]] = {
+    "korba": korba_splitter,
+}
+
+
+def splitter(source: str) -> Splitter:
+    """Return a new function that splits the rows of ``source``."""
+    lift = LIFTS[source]
+    make = SPLITTERS.get(source)
+    return make(lift) if make else lift.split_cells
