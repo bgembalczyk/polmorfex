@@ -232,6 +232,66 @@ Analiza (stan `HEAD` po `315fe6e`):
   `compound_detection/` nie wymienia re-eksportowanych nazw; zatwierdzić
   osobno przez `git -C agents`.
 
+### REF-06 — podział `segment_derivations`
+
+- [ ] Podzielić `segment_derivations` w
+  `src/polmorfex/pipeline/derivational_segmentation/functions.py` na
+  prostsze elementy.
+
+Analiza (stan `HEAD` po `1140d00`):
+
+- Commit `2c26e62` już wydzielił z tej funkcji `write_deferred_tables`,
+  `write_morph_tables`, `write_interfix_table`, `sort_words` i
+  `collect_cuts`. Zostało jednak około 120 linii: otwarcie czterech
+  writerów w jednym `ExitStack`, zebranie cięć, posortowanie słów, trzy
+  wywołania zapisu, słownik `SUMMARY.yaml` (z zagnieżdżonymi słownikami i
+  `**morph_summaries`) oraz składanie `DerivationalSegmentationResult`.
+  Ponad 20 zmiennych lokalnych, a dwukrotnie liczone są te same wartości
+  (`dict(sorted(sorted_out.ambiguous_reasons.items()))`,
+  `len(sorted_out.several)`, `len(sorted_out.uncut)`).
+- Proponowany podział, bez zmiany kolejności operacji:
+  1. `open_segmentation_tables(stack, out, public_sources)` — tworzy
+     writery `prefix`/`suffix`/`prefix_suffix` oraz `alternations`
+     (zwraca słownik tabel i writer alternacji);
+  2. `segmentation_summary(...)` — buduje słownik do `SUMMARY.yaml`;
+  3. `segmentation_result(...)` — składa
+     `DerivationalSegmentationResult`;
+  4. `segment_derivations` zostaje sekwencją: przygotowanie wyjścia,
+     `with ExitStack()` (otwarcie, `collect_cuts`, `sort_words`), zapisy
+     tabel, summary, wynik.
+- Sama `collect_cuts` (ok. 55 linii, dwie zagnieżdżone pętle) też jest
+  kandydatem: pętla `for pairs in sources: for pair in pairs` ma gałąź
+  zapisu alternacji, którą można wydzielić jako
+  `write_alternation(alternations, pair, reason, modulus)`, a
+  inicjalizację `CutSets(...)` z ośmioma argumentami zastąpić
+  `field(default_factory=...)` w klasie `CutSets` albo małą fabryką.
+  Zakres: zadanie dotyczy `segment_derivations`; `collect_cuts` ruszyć
+  tylko wtedy, gdy sama zmiana tego wymaga.
+- Wartości krotkowe (`write_deferred_tables` zwraca 4 podsumowania, a
+  `segment_derivations` rozpakowuje je w nawiasie) warto zastąpić klasą
+  danych w `derivational_segmentation/dataclasses.py`, jak w REF-04.
+- Ważne przy przenoszeniu: `SampledTsvWriter.summary(out)` i `.rows` są
+  wywoływane po zamknięciu `ExitStack`, więc podsumowania i liczniki
+  budować dopiero po wyjściu z bloku `with`. Nie zmieniać kolejności
+  zapisu tabel (prefiks/sufiks/prefiks+sufiks, potem deferred, tabele
+  morfów, interfiksy) ani kluczy `SUMMARY.yaml`.
+- Nowe funkcje i klasy dopisać do `__init__.py` pakietu (konwencja:
+  publiczne API jest re-eksportowane).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_derivational_segmentation.py`). Etap 03b trwa
+  ułamek sekundy, więc porównać wynik z istniejącym: uruchomić
+  `segment_derivations` z `DerivationalSegmentationOptions(
+  word_relations_dir=Path("data/stages/02_word_relations"),
+  output_dir=<nowy katalog poza repozytorium>)` i porównać pliki z
+  `data/stages/03b_segmentations/` przez `cmp` (tabele, próbki, katalogi
+  `deferred/` i `linguistic/` mają być identyczne; może się różnić tylko
+  `SUMMARY.yaml` — ścieżki i `pipeline_sources` z runnera — oraz brakować
+  `RUN_MANIFEST.yaml`). Skrypt z wieloma procesami musi mieć osłonę
+  `if __name__ == "__main__":`.
+- Wiki: dopisać podział do opisu `derivational_segmentation/` w
+  `agents/wiki/architektura.md` i zatwierdzić osobno przez
+  `git -C agents`.
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
