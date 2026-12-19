@@ -573,9 +573,18 @@ Analiza (stan `HEAD` po `4bb24fd`):
 
 ### REF-12 — `word_relations/__init__.py` bez importu spoza pakietu
 
-- [ ] Usunąć z `src/polmorfex/pipeline/word_relations/__init__.py` import
+- [x] Usunąć z `src/polmorfex/pipeline/word_relations/__init__.py` import
   (i odpowiadający mu wpis w `__all__`) pochodzący spoza
   `src/polmorfex/pipeline/word_relations/`.
+
+Wykonano 2026-12-19: usunięto z pakietu `word_relations` re-eksport
+`WorkerOutput` (import z `polmorfex.pipeline.types` oraz wpis w `__all__`).
+Nikt nie importował go z pakietu, więc niczego nie przepinano. W
+`agents/wiki/architektura.md` nie ma opisu wymieniającego `WorkerOutput`
+jako eksport pakietu `word_relations/` — wiki bez zmian. Weryfikacja:
+`ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`
+(237 passed) oraz import pakietu `polmorfex.pipeline` — wszystko
+przechodzi.
 
 Analiza (stan `HEAD` po `43148c5`):
 
@@ -613,9 +622,21 @@ Analiza (stan `HEAD` po `43148c5`):
 
 ### REF-13 — `words/__init__.py` bez importu spoza pakietu
 
-- [ ] Usunąć z `src/polmorfex/pipeline/words/__init__.py` import
+- [x] Usunąć z `src/polmorfex/pipeline/words/__init__.py` import
   (i odpowiadające mu wpisy w `__all__`) pochodzący spoza
   `src/polmorfex/pipeline/words/`.
+
+Wykonano 2026-12-19: usunięto z pakietu `words` re-eksporty `Counts`,
+`Facts` i `Removed` (import z `polmorfex.pipeline.types` oraz wpisy w
+`__all__`). Jedynego zewnętrznego użytkownika (`tests/test_words.py`)
+przepięto na `polmorfex.pipeline.types`; `Facts` trafił do bloku
+`TYPE_CHECKING` zgodnie z regułami `TC` ruffa. W
+`agents/wiki/architektura.md` opis `words/` już poprawnie umieszcza
+aliasy `Facts`, `Counts`, `Removed` w `pipeline/types.py` i nie wymienia
+ich jako eksportów pakietu — wiki bez zmian. Weryfikacja:
+`ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`
+(237 passed) oraz import pakietu `polmorfex.pipeline` — wszystko
+przechodzi.
 
 Analiza (stan `HEAD` po `e3e4bf7`):
 

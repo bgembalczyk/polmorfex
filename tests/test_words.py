@@ -9,13 +9,15 @@ import pytest
 
 from polmorfex.core.filters import WORD_LIST_FILTERS
 from polmorfex.core.io import SampledTsvWriter
-from polmorfex.pipeline.words import Facts, WordsOptions, collect_words
+from polmorfex.pipeline.words import WordsOptions, collect_words
 from polmorfex.pipeline.words.functions import record
 from polmorfex.readers import Entry
 from tests.test_base_lemmas_and_relations import create_fixture_sources
 
 if TYPE_CHECKING:
     from pathlib import Path
+
+    from polmorfex.pipeline.types import Facts
 
 
 def table(path: Path) -> dict[str, dict[str, str]]:
