@@ -29,34 +29,34 @@ stats:
     zabawa_english_loans: 13804
   total_records: 19171876
 tables:
-  8tags/test.jsonl/sample_records.tsv:
-    path: 8tags/test.jsonl/sample_records.tsv
+  8tags/test.jsonl/sample_records.jsonl:
+    path: 8tags/test.jsonl/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 31
-    sha256: f939e9c95809719f55c3dd51afb38f5f20b86c6029ee193f276185cdfc52f9fe
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - label
     - sentence
     - dataset
     - sources
-  8tags/train.jsonl/sample_records.tsv:
-    path: 8tags/train.jsonl/sample_records.tsv
+  8tags/train.jsonl/sample_records.jsonl:
+    path: 8tags/train.jsonl/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 31
-    sha256: f939e9c95809719f55c3dd51afb38f5f20b86c6029ee193f276185cdfc52f9fe
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - label
     - sentence
     - dataset
     - sources
-  8tags/validation.jsonl/sample_records.tsv:
-    path: 8tags/validation.jsonl/sample_records.tsv
+  8tags/validation.jsonl/sample_records.jsonl:
+    path: 8tags/validation.jsonl/sample_records.jsonl
     storage: git
     rows: 0
-    bytes: 31
-    sha256: f939e9c95809719f55c3dd51afb38f5f20b86c6029ee193f276185cdfc52f9fe
+    bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - label
     - sentence
