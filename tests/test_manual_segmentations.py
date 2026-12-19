@@ -47,11 +47,10 @@ def native_row(
     lemma: str,
     text: str,
     payload: object,
-    number: int = 1,
 ) -> tuple[str, ...]:
     """Build a native Stage 00b row of the manual source."""
     body = payload if isinstance(payload, str) else json.dumps(payload)
-    return (str(number), form, lemma, "NOUN", text, body)
+    return (form, lemma, "NOUN", text, body)
 
 
 def spans(*groups: list[int]) -> dict[str, object]:
@@ -142,7 +141,6 @@ def annotation(
     word: str,
     lemma: str,
     segments: tuple[str, ...],
-    number: int = 1,
     reason: str = "",
 ) -> Annotation:
     """Build an ``Annotation`` of the fixture source."""
@@ -153,7 +151,6 @@ def annotation(
         start += len(morph)
     return Annotation(
         SOURCE,
-        number,
         word,
         (lemma,),
         "NOUN",
@@ -182,8 +179,8 @@ def test_the_table_compares_manual_and_heuristic_segmentations(
         annotation("domów", "dom", ("dom", "ów")),
         annotation("kotu", "kot", ("kot", "u")),
         annotation("zły", "zły", (), reason="no_spans"),
-        annotation("mamy", "mama", ("mam", "y"), number=1),
-        annotation("mamy", "mama", ("ma", "my"), number=2),
+        annotation("mamy", "mama", ("mam", "y")),
+        annotation("mamy", "mama", ("ma", "my")),
     ]
     heuristic = {
         "słowem": [("słow+em", "03d_inflection", True)],

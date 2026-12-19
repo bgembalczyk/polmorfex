@@ -76,14 +76,13 @@ def test_every_record_and_cell_is_kept(tmp_path: Path) -> None:
     directory = export(tmp_path, rows)
     table = directory / "8tags" / "records.tsv"
     header, *lines = table.read_text(encoding="utf-8").splitlines()
-    assert header.split("\t") == ["source_row", "label", "sentence", "dataset"]
+    assert header.split("\t") == ["label", "sentence", "dataset"]
     assert len(lines) == len(rows)
     summary = yaml.safe_load((directory / "SUMMARY.yaml").read_text("utf-8"))
     entry = summary["tables"]["8tags"]["train.jsonl"]["records"]
     assert entry["rows"] == len(rows)
     assert entry["columns"] == ["label", "sentence", "dataset"]
     assert entry["json_columns"] == ["label", "sentence"]
-    assert entry["tsv_columns"] == header.split("\t")
     # The same records come back from the table as from Stage 00a.
     raw_entry = {
         "columns": ["label", "sentence", "dataset"],
@@ -195,7 +194,7 @@ def export_files(tmp_path: Path, files: dict[str, list[str]]) -> Path:
 
 
 def test_files_with_the_same_columns_share_one_table(tmp_path: Path) -> None:
-    """Rows of both files go to one table that names their file."""
+    """Rows of both files go to one table, one file after the other."""
     columns = ["sentence", "dataset"]
     directory = export_files(
         tmp_path, {"a.jsonl": columns, "b.jsonl": columns}
@@ -209,16 +208,7 @@ def test_files_with_the_same_columns_share_one_table(tmp_path: Path) -> None:
         .read_text(encoding="utf-8")
         .splitlines()
     )
-    assert header.split("\t") == [
-        "source_file",
-        "source_row",
-        "sentence",
-        "dataset",
-    ]
-    assert [line.split("\t")[:2] for line in lines] == [
-        ["a.jsonl", "1"],
-        ["b.jsonl", "1"],
-    ]
+    assert header.split("\t") == columns
     summary = yaml.safe_load((directory / "SUMMARY.yaml").read_text("utf-8"))
     assert list(summary["tables"]["8tags"]) == ["8tags"]
     table = summary["tables"]["8tags"]["8tags"]["records"]
@@ -228,8 +218,8 @@ def test_files_with_the_same_columns_share_one_table(tmp_path: Path) -> None:
         read_raw_records(directory / table["path"], "8tags", "records", table)
     )
     assert [(row.file, row.number) for row in records] == [
-        ("a.jsonl", 1),
-        ("b.jsonl", 1),
+        ("8tags", 1),
+        ("8tags", 2),
     ]
 
 

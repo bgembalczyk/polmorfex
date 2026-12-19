@@ -90,14 +90,14 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
 - **00b — tabele źródeł (`data/stages/00b_source_words/`)**
   (`source-words`, alias `stage00b`): bezstratna kopia 00a w postaci
   tabel TSV. Dla każdej tabeli 00a powstaje `<źródło>/<tabela>.tsv`
-  (przy kilku plikach źródła `<źródło>/<plik>/<tabela>.tsv`) oraz
+  (przy kilku plikach źródła o różnych kolumnach
+  `<źródło>/<plik>/<tabela>.tsv`) oraz
   `sample_<tabela>.tsv`. Jeden wiersz to jeden rekord 00a, w tej samej
-  kolejności: pierwsza kolumna `source_row` (numer rekordu od 1), potem
-  wszystkie kolumny 00a. Wartości zagnieżdżone są zwartym JSON-em w
+  kolejności, z kolumnami 00a (bez dodatkowych kolumn z numerem rekordu
+  lub plikiem). Wartości zagnieżdżone są zwartym JSON-em w
   komórce, pozostałe tekstem z ucieczką znaków sterujących, a brak
   klucza pustą komórką. Nic nie jest pomijane ani interpretowane.
-  `SUMMARY.yaml` ma ten sam układ co w 00a (`columns`, `json_columns`,
-  dodatkowo `tsv_columns`). Każde źródło można przeliczyć osobno, np.
+  `SUMMARY.yaml` ma ten sam układ co w 00a (`columns`, `json_columns`). Każde źródło można przeliczyć osobno, np.
   `uv run polmorfex stage00b --source nkjp1m`.
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
   (`normalize-sources`, alias `stage00c`): osobny `entries.parquet` dla
@@ -117,9 +117,8 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   natywne hasła, formy, relacje do słów lub wystąpienia korpusowe, z
   polami źródła, a dla tekstów z indeksem i zakresem znaków tokenu.
   Pusty wpis zachowuje rekord bez słowa. Tymczasowa tabela słów nie
-  jest zachowywana. Pola `source_file`,
-  `source_table`, `source_row`, `source_field` identyfikują pierwotny rekord
-  00a. Forma i lemat zostają takie, jak podało źródło; obok są `homonym`
+  jest zachowywana. Pola `source_table` i
+  `source_field` wskazują tabelę i pole pierwotnego rekordu. Forma i lemat zostają takie, jak podało źródło; obok są `homonym`
   (część lematu po `:`, np. `zamek:s1`) oraz kontrolne `form_key` i
   `lemma_key`, czyli kanoniczny klucz słowa
   ([`canonical_word`](src/polmorfex/core/morphology/functions.py): NFC,

@@ -101,8 +101,7 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
         "dataset",
     ]
     (source / "records.tsv").write_text(
-        "source_row\t" + "\t".join(columns) + "\n"
-        "1\tkot\tkotek\tN\tN\tek\tsuffix\tmorphynet\n",
+        "\t".join(columns) + "\nkot\tkotek\tN\tN\tek\tsuffix\tmorphynet\n",
         encoding="utf-8",
     )
     (native / "SUMMARY.yaml").write_text(
@@ -139,10 +138,9 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
         "source_word",
         "target_word",
     ]
-    assert all(
-        row["source_row"] == 1 and row["source_table"] == "records"
-        for row in rows
-    )
+    assert {row["source_table"] for row in rows} == {"records"}
+    assert "source_row" not in rows[0]
+    assert "source_file" not in rows[0]
     assert [row["form"] for row in rows] == ["kot", "kotek"]
 
 

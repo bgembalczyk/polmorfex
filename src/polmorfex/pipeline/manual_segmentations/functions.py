@@ -94,7 +94,7 @@ def partition(form: str, raw: object) -> list[dict[str, Any]] | None:
 
 def parse_annotation(source: str, row: tuple[str, ...]) -> Annotation:
     """Turn a native row of Stage 00b into an ``Annotation``."""
-    number, form, lemma, upos, text, payload = row
+    form, lemma, upos, text, payload = row
     lemmas = tuple(
         part.lower() for part in unescape(lemma).split(LEMMA_SEPARATOR) if part
     )
@@ -103,7 +103,6 @@ def parse_annotation(source: str, row: tuple[str, ...]) -> Annotation:
     make = partial(
         Annotation,
         source,
-        int(number),
         word,
         lemmas,
         upos or EMPTY_CELL,
@@ -263,9 +262,7 @@ def write_manual_segmentations(
         MANUAL_COLUMNS,
         public_sources=public_sources,
     )
-    for item in sorted(
-        annotations, key=lambda a: (a.source, a.word, a.number)
-    ):
+    for item in sorted(annotations, key=lambda a: (a.source, a.word)):
         split = splits[keys_of(item)[0]]
         others = sorted(
             {

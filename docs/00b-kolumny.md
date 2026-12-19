@@ -9,11 +9,12 @@ oznaczone „ok.”).
 
 ## Wspólne zasady
 
-- **`source_row`** jest zawsze pierwszą kolumną (w tabeli `ccpl` drugą, po
-  `source_file`). To numer rekordu w tabeli 00a, liczony od 1, więc wiersz
-  można odnaleźć w `records.jsonl` z 00a po numerze linii.
-- **`source_file`** występuje tylko w tabeli `ccpl`, bo łączy dwa pliki
-  zip o tych samych kolumnach. Wskazuje plik, z którego pochodzi rekord.
+- **Numer rekordu.** Tabela nie ma kolumny z numerem rekordu: wiersz
+  *n* tabeli (bez nagłówka) to rekord *n* tabeli 00a, w tej samej
+  kolejności.
+- **Jedna tabela z kilku plików.** Źródło, którego pliki mają te same
+  kolumny (CCPL: dwa archiwa), ma jedną tabelę z wierszami plik po pliku.
+  Archiwum wskazuje kolumna `member` (pierwszy człon ścieżki).
 - **`dataset`** jest ostatnią kolumną każdej tabeli i zawsze zawiera
   identyfikator źródła (np. `sgjp`).
 - **Typ komórki.** W kolumnach oznaczonych w tabelach jako *tekst* komórka
@@ -46,7 +47,6 @@ Słownik gramatyczny języka polskiego: jedna forma wyrazu na wiersz.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `source_row` | tekst | Numer rekordu w 00a. |
 | `form` | tekst | Forma wyrazu, np. `Anatolkom`, `Jaworach`. |
 | `lemma` | tekst | Lemat, w razie potrzeby z dodatkiem po dwukropku (kod homonimu i klasy fleksyjnej SGJP), np. `Bedra:Sm1`, `AA:Sm1_pt`. Dodatek ma ok. 19% lematów w pierwszych 3 mln wierszy. |
 | `tag` | tekst | Tag morfosyntaktyczny SGJP/NKJP, np. `subst:pl:dat:m1`, `subst:sg:inst:m1`. W próbce ponad 480 różnych tagów. |
@@ -57,7 +57,7 @@ Słownik gramatyczny języka polskiego: jedna forma wyrazu na wiersz.
 ### polimorf (`polimorf/records.tsv`, 8 505 685 wierszy)
 
 PoliMorf (SGJP z Morfologikiem) ma te same kolumny o tym samym znaczeniu co
-`sgjp`: `source_row`, `form`, `lemma`, `tag`, `name_category`
+`sgjp`: `form`, `lemma`, `tag`, `name_category`
 (puste w ok. 62%), `qualifier` (puste w ok. 86%) i `dataset` (`polimorf`).
 Lematy PoliMorf są zapisane bez dodatków po dwukropku (w pierwszych 3 mln wierszy żaden nie ma dwukropka), w przeciwieństwie do SGJP.
 
@@ -69,7 +69,6 @@ Pary derywacyjne z MorphyNet.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `source_row` | tekst | Numer rekordu w 00a. |
 | `source_word` | tekst | Słowo bazowe, np. `pisać`. |
 | `target_word` | tekst | Słowo pochodne. |
 | `source_pos` | tekst | Część mowy słowa bazowego w oznaczeniach MorphyNet: `N`, `V`, `J`, `R`, `U` itd. |
@@ -84,7 +83,6 @@ Polska sieć słowotwórcza 0.5: drzewo „słowo pochodzi od słowa”.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `source_row` | tekst | Numer rekordu w 00a. |
 | `node_id` | tekst | Numer węzła (liczba), unikalny w pliku. |
 | `word` | tekst | Słowo tego węzła. Cztery słowa zaczynają się od `+` (elementy złożeń). |
 | `field_3` | tekst | Kopia kolumny `word`: w całym pliku identyczna. Źródło nie podaje nazwy tej kolumny. |
@@ -98,7 +96,6 @@ Ręczna segmentacja morfologiczna 200 form (UniSegments 1.5).
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `source_row` | tekst | Numer rekordu w 00a. |
 | `form` | tekst | Segmentowana forma, np. `angela`, `nim`. |
 | `lemma` | tekst | Lemat; kilka lematów jednej formy rozdziela `\|`. |
 | `upos` | tekst | Część mowy w Universal Dependencies (`NOUN`, `VERB`, `ADJ`, `DET` itd.); przy kilku lematach po jednej na lemat, rozdzielone `\|`. |
@@ -113,7 +110,6 @@ oznacza pustą wartość.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `source_row` | tekst | Numer rekordu w 00a. |
 | `prefix` | tekst | Przedrostek, np. `a`, `aero`, `afro`. |
 | `variants` | tekst | Warianty przedrostka (`-` w ok. 91%). |
 | `meaning_en` | tekst | Znaczenie z angielskiego Wikisłownika. |
@@ -136,7 +132,7 @@ zamiast `prefix` jest:
 | `suffix` | tekst | Przyrostek, np. `a`, `ach`, `achna`. |
 | `kind` | tekst | `suffix`, `suffix_form` (odmieniona forma przyrostka) lub `suffix,suffix_form`. Większość to `suffix_form` (ok. 87%). |
 
-Pozostałe kolumny (`source_row`, `variants`, `meaning_en`, `meaning_pl`,
+Pozostałe kolumny (`variants`, `meaning_en`, `meaning_pl`,
 `source_languages`, `etymology_pl`, `examples`, `sources`, `revid_en`,
 `revid_pl`, `dataset`) znaczą to samo co w przedrostkach. Prawie wszystkie
 pola z polskiego Wikisłownika są puste (`-`), bo tylko niewielka część
@@ -148,7 +144,6 @@ Nieoficjalne nazwy ras psów z artykułu o socjolekcie miłośników psów.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `source_row` | tekst | Numer rekordu w 00a. |
 | `derivative` | tekst | Nazwa slangowa, np. `anatolek`, `bigielek`. |
 | `gloss` | tekst | Nazwa rasy, którą oznacza (często kilka słów), np. `owczarek anatolijski`. |
 | `type` | tekst | Sposób tworzenia: `sufiksacja` (61), `sufiksacja (suki)` (15), `neosemantyzm` (11), `skrótowiec` (9), `elipsa` (5), `derywacja paradygmatyczna` (5), `dezintegracja` (4). |
@@ -165,7 +160,6 @@ JSON. Kolumny z listami są równoległe: element o numerze *i* opisuje
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `source_row` | tekst | Numer rekordu w 00a. |
 | `cposes` | JSON, lista tekstów | Gruba część mowy tokenu: `N`, `V`, `A`, `Adv`, `Conj`, `Prep`, `Punct` itd. |
 | `lemmas` | JSON, lista tekstów | Lemat każdego tokenu. |
 | `nkjp_ids` | JSON, lista tekstów | Identyfikatory tokenów w oryginalnym korpusie, np. `morph_1.1-seg`. |
@@ -187,9 +181,7 @@ wiersze z `ccpl-3.05.zip` i 23 990 z `CCPL_rev_2.zip`).
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `source_file` | tekst | Archiwum: `ccpl-3.05.zip` lub `CCPL_rev_2.zip`. |
-| `source_row` | tekst | Numer rekordu w tabeli 00a tego archiwum. |
-| `member` | tekst | Dokument w archiwum, np. `CCPL_rev_2/00130666.ann.xml`. |
+| `member` | tekst | Dokument w archiwum, np. `CCPL_rev_2/00130666.ann.xml`; pierwszy człon ścieżki wskazuje archiwum (`CCPL_rev_2` lub `CCPL - uzupełnione tagi` dla `ccpl-3.05.zip`). |
 | `layer` | tekst | Zawsze `ccl`. |
 | `node_path` | tekst | Położenie elementu w drzewie dokumentu, np. `0/0/0`. Puste dla dokumentów, których nie dało się sparsować. |
 | `tag` | tekst | `sentence`; `chunkList` dla 2 dokumentów bez zdań; pusty dla 10 nieparsowalnych dokumentów. |
@@ -204,7 +196,6 @@ wiersz to jeden element z jednej z trzech warstw dokumentu.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `source_row` | tekst | Numer rekordu w 00a. |
 | `member` | tekst | Plik w archiwum, np. `TEI/TEI_korba1/AktaPozn_I_1/ann_morphosyntax.xml`. |
 | `layer` | tekst | Warstwa: `ann_morphosyntax.xml` (924 420), `ann_segmentation.xml` (924 523) lub `text.xml` (10 468). |
 | `node_path` | tekst | Położenie elementu w drzewie dokumentu. |
@@ -222,7 +213,6 @@ wiersz; wszystkie kolumny z wyjątkiem `dataset` to JSON.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `source_row` | tekst | Numer rekordu w 00a. |
 | `fields` | JSON, lista obiektów | Pola redakcyjne hasła: `label`, `text` i `html`. Występują m.in. `Hasło zgłoszone`, `Hasło opublikowane`, `Zgłoszenie hasła`, `Opracowanie hasła` (z autorami haseł), `Odsyłacze`, `Informacje dodatkowe`, `Wymowa`, `Warianty`. |
 | `headword` | JSON, tekst | Hasło, np. `smartfonistka`. 14 haseł występuje dwukrotnie. |
 | `headword_source` | JSON, tekst | `definition`, gdy puste hasło odzyskano z wyróżnionego słowa w definicji (3 wiersze). W pozostałych puste. |
@@ -239,7 +229,6 @@ Słowosieć 5.0 w formacie WN-LMF. Jeden wiersz to jedno hasło leksykalne.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `source_row` | tekst | Numer rekordu w 00a. |
 | `lexicon` | tekst | Zawsze `plwn`. |
 | `position` | tekst | Numer porządkowy elementu w pliku XML (liczba). |
 | `id` | tekst | Identyfikator hasła, np. `plwn-ent-1`. |
@@ -252,7 +241,6 @@ Słowosieć 5.0 w formacie WN-LMF. Jeden wiersz to jedno hasło leksykalne.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `source_row` | tekst | Numer rekordu w 00a. |
 | `lexicon` | tekst | Zawsze `plwn`. |
 | `position` | tekst | Numer porządkowy elementu w pliku XML (liczba), liczony dalej po hasłach, np. 196529. |
 | `id` | tekst | Identyfikator synsetu, np. `plwn-syn-f412a38f-aac4-11ed-aae5-0242ac130002`. |
@@ -262,7 +250,7 @@ Słowosieć 5.0 w formacie WN-LMF. Jeden wiersz to jedno hasło leksykalne.
 ## Słowniki Wikisłownika (Kaikki)
 
 Kaikki to wyciągi z Wikisłownika (Wiktextract). Jeden wiersz to jedno
-hasło w jednej części mowy. Wszystkie kolumny z wyjątkiem `source_row` i
+hasło w jednej części mowy. Wszystkie kolumny z wyjątkiem
 `dataset` to JSON. Klucz, którego rekord nie miał, daje pustą komórkę.
 Odsetki pustych komórek są z próbki co n-tego wiersza.
 
@@ -270,7 +258,6 @@ Odsetki pustych komórek są z próbki co n-tego wiersza.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `source_row` | tekst | Numer rekordu w 00a. |
 | `word` | JSON, tekst | Hasło. |
 | `lang` | JSON, tekst | Zawsze `język polski`. |
 | `lang_code` | JSON, tekst | Zawsze `pl`. |
@@ -297,7 +284,6 @@ Polskie hasła angielskiego Wikisłownika, z innym zestawem pól.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `source_row` | tekst | Numer rekordu w 00a. |
 | `word` | JSON, tekst | Hasło. |
 | `lang`, `lang_code` | JSON, tekst | Zawsze `Polish` i `pl`. |
 | `pos` | JSON, tekst | Część mowy: `noun`, `verb`, `name`, `adj` i inne (ok. 20 wartości). |

@@ -33,8 +33,6 @@ from polmorfex.core.paths import (
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids, require_supported
 from polmorfex.pipeline.word_extraction import (
-    FILE_COLUMN,
-    ROW_COLUMN,
     SAMPLE_MODULUS,
     RawSource,
     read_raw_records,
@@ -68,7 +66,7 @@ def mergeable(raw: RawSource) -> bool:
     """Tell whether all files of a source have the same tables.
 
     Files with the same tables, columns and JSON columns are written to
-    one table, with the file of each record in a ``source_file`` column.
+    one table, one file after the other.
     """
     files = list(raw.files.values())
     first = files[0]
@@ -96,21 +94,16 @@ def export_table(
     first = raw.files[files[0]][table]
     columns = list(first["columns"])
     merged = len(files) > 1
-    leading = (FILE_COLUMN, ROW_COLUMN) if merged else (ROW_COLUMN,)
-    header = (*leading, *columns)
-    if len(set(header)) != len(header):
-        msg = f"Duplicate Stage 00b column in {source}/{table}: {header}"
-        raise ValueError(msg)
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
     path = root / (Path(source) / name.name if merged else name)
     with ExitStack() as stack:
         writer = SampledTsvWriter(
             stack,
             (path, path.with_name(f"sample_{path.name}")),
-            header,
+            columns,
             public_sources=0,
         )
-        writer.key_columns = len(leading)
+        writer.key_columns = 0
         for file in files:
             raw_table = raw.files[file][table]
             records = read_raw_records(
@@ -123,21 +116,16 @@ def export_table(
                         " has keys outside its columns"
                     )
                     raise ValueError(msg)
-                values = (
-                    *((file,) if merged else ()),
-                    str(record.number),
-                    *(record.cells[column] for column in columns),
-                )
+                values = tuple(record.cells[column] for column in columns)
                 writer.write_public(
                     values,
                     [*values, source] if public else None,
                     sampled=in_canary_sample(
-                        "\t".join(values[: len(leading)]), SAMPLE_MODULUS
+                        f"{file}\t{record.number}", SAMPLE_MODULUS
                     ),
                 )
     summary = writer.summary(root)
     summary["columns"] = columns
-    summary["tsv_columns"] = list(header)
     summary["json_columns"] = list(first["json_columns"])
     return summary
 

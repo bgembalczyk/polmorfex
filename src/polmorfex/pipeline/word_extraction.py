@@ -33,10 +33,6 @@ BASE_COLUMNS = (
     "source_field",
 )
 SAMPLE_MODULUS = 300
-# The leading columns of a Stage 00b table: the Stage 00a file, when
-# the table merges several, and the row of the Stage 00a table.
-FILE_COLUMN = "source_file"
-ROW_COLUMN = "source_row"
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 
 
@@ -149,13 +145,9 @@ def read_raw_records(
                 yield Record(file, table, number, cells)
         else:
             header = split_tsv_line(next(handle))
-            for line in handle:
+            for number, line in enumerate(handle, start=1):
                 cells = dict(zip(header, split_tsv_line(line), strict=True))
-                number = int(cells.pop(ROW_COLUMN))
-                # A table merged from several files names each row's.
-                yield Record(
-                    cells.pop(FILE_COLUMN, file), table, number, cells
-                )
+                yield Record(file, table, number, cells)
 
 
 class WordTable:

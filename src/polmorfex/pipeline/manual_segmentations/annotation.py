@@ -8,7 +8,6 @@ class Annotation:
     """One manual segmentation of a form, or why it cannot be used."""
 
     source: str
-    number: int
     word: str
     lemmas: tuple[str, ...]
     pos: str

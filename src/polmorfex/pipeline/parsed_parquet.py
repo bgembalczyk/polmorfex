@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 
 PARQUET_FILENAME = "entries.parquet"
 KEY_COLUMNS = ("form_key", "lemma_key")
-PROVENANCE = ("source_file", "source_table", "source_row", "source_field")
+PROVENANCE = ("source_table", "source_field")
 ROW_GROUP_SIZE = 65_536
 READ_BATCH_SIZE = 16_384
 LINK = pa.struct(
@@ -42,7 +42,6 @@ FIELD_TYPES = {
     "token": pa.bool_(),
     "links": pa.list_(LINK),
     "inflection": INFLECTION,
-    "source_row": pa.int64(),
 }
 SCHEMA = pa.schema(
     [
@@ -67,9 +66,7 @@ def parquet_row(item: Normalized, source: str) -> tuple[object, ...]:
         canonical_word(entry.form),
         canonical_word(entry.lemma),
         source,
-        origin["source_file"],
         origin["source_table"],
-        int(origin["source_row"]),
         origin["source_field"],
     )
 

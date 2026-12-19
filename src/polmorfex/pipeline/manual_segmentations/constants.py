@@ -37,7 +37,6 @@ MANUAL_COLUMNS = [
     "heuristic",
 ]
 NATIVE_COLUMNS = (
-    "source_row",
     "form",
     "lemma",
     "upos",
