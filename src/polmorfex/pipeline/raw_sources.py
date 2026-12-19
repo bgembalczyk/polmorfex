@@ -431,7 +431,7 @@ def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
 
 
 def export_wordnet(tables: Tables, path: Path) -> None:
-    """Export a plWordNet XML file."""
+    """Export the entries and synsets of a plWordNet XML file."""
     entries = tables.jsonl(
         "lexical_entries",
         (
@@ -446,9 +446,6 @@ def export_wordnet(tables: Tables, path: Path) -> None:
     )
     synsets = tables.jsonl(
         "synsets", ("lexicon", "position", "id", "record"), ("record",)
-    )
-    other = tables.jsonl(
-        "metadata", ("lexicon", "position", "tag", "record"), ("record",)
     )
     stack: list[ET.Element] = []
     lexicon = ""
@@ -486,14 +483,13 @@ def export_wordnet(tables: Tables, path: Path) -> None:
                 elif tag == "Synset":
                     tables.row(synsets, (*base, payload))
                 else:
-                    tables.row(other, (lexicon, position, tag, payload))
+                    msg = f"Unexpected plWordNet element: {tag}"
+                    raise ValueError(msg)
                 stack[-2].remove(elem)
-            elif len(stack) <= LEXICON_DEPTH:
-                tables.row(
-                    other, (lexicon, "", tag_name(elem), xml_data(elem))
-                )
-                if len(stack) == LEXICON_DEPTH:
-                    stack[-2].remove(elem)
+            elif len(stack) == LEXICON_DEPTH:
+                # The lexicon description (label, licence, citation)
+                # is metadata, so it is not exported.
+                stack[-2].remove(elem)
             stack.pop()
 
 

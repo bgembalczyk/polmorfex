@@ -5,6 +5,8 @@ import json
 import zipfile
 from typing import TYPE_CHECKING, Any
 
+import pytest
+
 from polmorfex.pipeline.raw_sources import (
     RawSourcesOptions,
     export_raw_sources,
@@ -190,3 +192,50 @@ def test_korba_has_records_but_no_documents_table(tmp_path: Path) -> None:
         for row in read_jsonl(directory / "records.jsonl")
     ]
     assert layers == [("ann_segmentation.xml", "seg"), ("bad.xml", "")]
+
+
+def export_wordnet_xml(tmp_path: Path, body: str) -> Path:
+    """Export a tiny plWordNet file and return its output directory."""
+    sources = tmp_path / "sources"
+    wordnet = sources / "lexical" / "plwordnet"
+    write_manifest(wordnet, ["wn.xml.gz"], "git")
+    xml = (
+        '<LexicalResource><Lexicon id="plwn" label="L" license="x">'
+        + body
+        + "</Lexicon></LexicalResource>"
+    )
+    with gzip.open(wordnet / "wn.xml.gz", "wt", encoding="utf-8") as handle:
+        handle.write(xml)
+    result = export_raw_sources(
+        RawSourcesOptions(
+            sources_dir=sources, output_dir=tmp_path / "raw", workers=1
+        )
+    )
+    return result.summary_path.parent / "plwordnet" / "wn.xml.gz"
+
+
+def test_wordnet_exports_entries_and_synsets_without_metadata(
+    tmp_path: Path,
+) -> None:
+    """The lexicon description is not written as a table."""
+    directory = export_wordnet_xml(
+        tmp_path,
+        '<LexicalEntry id="e1"><Lemma writtenForm="kot" partOfSpeech="n"/>'
+        '<Sense id="u1" synset="s1"/></LexicalEntry>'
+        '<Synset id="s1" partOfSpeech="n"><Definition>zwierze</Definition>'
+        "</Synset>",
+    )
+    assert sorted(path.name for path in directory.iterdir()) == [
+        "lexical_entries.jsonl",
+        "sample_lexical_entries.jsonl",
+        "sample_synsets.jsonl",
+        "synsets.jsonl",
+    ]
+    entry = read_jsonl(directory / "lexical_entries.jsonl")[0]
+    assert entry["written_form"] == "kot"
+
+
+def test_wordnet_refuses_unknown_record_elements(tmp_path: Path) -> None:
+    """Nothing but entries and synsets may be dropped silently."""
+    with pytest.raises(ValueError, match="Unexpected plWordNet element"):
+        export_wordnet_xml(tmp_path, '<SenseAxis id="a"/>')
