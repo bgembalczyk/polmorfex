@@ -24,7 +24,12 @@ def json_text(value: object) -> str:
 
 
 class SampledJsonlWriter(SampledLineWriter):
-    """Write objects with stable content-based sampling."""
+    """Write objects with stable content-based sampling.
+
+    The full file keeps one compact object per line, which Stage 00b
+    reads; the sample holds the same objects indented, one after
+    another.
+    """
 
     def __init__(
         self,
@@ -39,6 +44,19 @@ class SampledJsonlWriter(SampledLineWriter):
         )
         super().__init__(stack, paths, columns, sample_columns)
         self.json_columns = list(json_columns)
+
+    @override
+    def render_line(self, line: str) -> str:
+        """Indent the compact JSON object of ``line``."""
+        return (
+            json.dumps(
+                json.loads(line),
+                ensure_ascii=False,
+                indent=2,
+                allow_nan=False,
+            )
+            + "\n"
+        )
 
     def set_columns(
         self, columns: Sequence[str], json_columns: Sequence[str]

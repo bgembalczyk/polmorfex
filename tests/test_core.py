@@ -20,6 +20,7 @@ from polmorfex.core.io import (
     read_key_value_map,
     write_tsv_summary,
 )
+from polmorfex.core.io.sampled_jsonl_writer import SampledJsonlWriter
 from polmorfex.core.morphology import (
     cut_positions,
     join_morphs,
@@ -227,6 +228,35 @@ def test_sample_is_capped_in_bytes(tmp_path: Path) -> None:
             )
     assert 0 < writer.sample_rows < MAX_SAMPLE_ROWS
     assert (tmp_path / "sample_t.tsv").stat().st_size <= MAX_SAMPLE_BYTES
+
+
+def test_jsonl_sample_is_indented_and_capped_in_bytes(
+    tmp_path: Path,
+) -> None:
+    """The full file stays compact; the sample is indented and fits."""
+    count = 900
+    with ExitStack() as stack:
+        writer = SampledJsonlWriter(
+            stack,
+            (tmp_path / "t.jsonl", tmp_path / "sample_t.jsonl"),
+            ["word", "nested", "dataset"],
+        )
+        for i in range(count):
+            record = {
+                "word": f"w{i}",
+                "nested": {"a": ["x" * 1000]},
+                "dataset": "d",
+            }
+            writer.write(record, public=True, modulus=1)
+    sample = (tmp_path / "sample_t.jsonl").read_text(encoding="utf-8")
+    assert '  "word": "w' in sample
+    assert '    "a": [\n' in sample
+    assert len(sample.encode()) <= MAX_SAMPLE_BYTES
+    assert 0 < writer.sample_rows < count
+    assert writer.sample_rows == sample.count('"dataset"')
+    full = (tmp_path / "t.jsonl").read_text(encoding="utf-8").splitlines()
+    assert len(full) == count
+    assert json.loads(full[0])["word"] == "w0"
 
 
 def sample_after(path: Path, order: list[int]) -> tuple[int, set[str]]:

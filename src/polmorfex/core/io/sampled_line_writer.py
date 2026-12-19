@@ -47,6 +47,14 @@ class LineSampler:
         )
         stack.callback(self._finish_sample)
 
+    def render_line(self, line: str) -> str:
+        """Return ``line`` as the sample writes and measures it.
+
+        The hash and the selection of a record use ``line`` as given;
+        subclasses may reformat what ends up in the file.
+        """
+        return line
+
     def write_header(self) -> None:
         """Write the header when sampling a TSV."""
         self._sample.write("\t".join(self.sample_columns) + "\n")
@@ -56,8 +64,9 @@ class LineSampler:
         digest = self._hash(line)
         if digest % (1 << self._level):
             return
-        self._kept.append((digest, row, line))
-        self._bytes += len(line.encode())
+        rendered = self.render_line(line)
+        self._kept.append((digest, row, rendered))
+        self._bytes += len(rendered.encode())
         while self._kept and (
             len(self._kept) > MAX_SAMPLE_ROWS or self._bytes > MAX_SAMPLE_BYTES
         ):
@@ -106,12 +115,13 @@ class LineSampler:
             return
         have = {row for _, row, _ in self._kept}
         for negative, row, line in sorted(self._reserve, reverse=True):
-            size = len(line.encode())
+            rendered = self.render_line(line)
+            size = len(rendered.encode())
             if len(self._kept) >= MIN_SAMPLE_ROWS:
                 break
             if row in have or self._bytes + size > MAX_SAMPLE_BYTES:
                 continue
-            self._kept.append((-negative, row, line))
+            self._kept.append((-negative, row, rendered))
             self._bytes += size
 
     def _finish_sample(self) -> None:
