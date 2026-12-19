@@ -79,6 +79,10 @@ def test_stage_outputs_match_golden_hashes(
     # Force several byte ranges even for tiny fixtures.
     monkeypatch.setattr(reader_base, "MIN_PARALLEL_BYTES", 0)
     sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
+    # Every fixture source, also those that are disabled by default.
+    declared = frozenset(
+        path.parent.name for path in sources_dir.glob("*/*/SOURCE.yaml")
+    )
     if compressed is not None:
         set_compression(downloads_dir, compressed=compressed)
     out = tmp_path / "out"
@@ -91,6 +95,7 @@ def test_stage_outputs_match_golden_hashes(
             downloads_dir=downloads_dir,
             output_dir=raw,
             workers=workers,
+            source_ids=declared,
         )
     )
     export_source_words(
@@ -99,6 +104,7 @@ def test_stage_outputs_match_golden_hashes(
             raw_dir=raw,
             output_dir=native,
             workers=workers,
+            sources=tuple(sorted(declared)),
         )
     )
     # Stage 00c must be able to work with unavailable source archives.
@@ -109,6 +115,7 @@ def test_stage_outputs_match_golden_hashes(
             source_words_dir=native,
             output_dir=parsed,
             workers=workers,
+            source_ids=declared,
         )
     )
     closed_sample = parsed / "polish_wfn" / "sample_entries.tsv"

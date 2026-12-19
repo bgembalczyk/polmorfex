@@ -149,6 +149,8 @@ DISABLED_BY_DEFAULT = frozenset(
         "ban_pl",
         "ban_pl_vulgarisms",
         "it_english_borrowings",
+        "klauze_dog_names",
+        "korba",
         "mtg_sociolect_wojcik",
         "ojikm_korpus",
         "ojikm_slownik",

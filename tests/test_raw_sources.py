@@ -188,7 +188,10 @@ def test_korba_has_records_but_no_documents_table(tmp_path: Path) -> None:
         archive.writestr("TEI/a/bad.xml", "<TEI><broken>")
     result = export_raw_sources(
         RawSourcesOptions(
-            sources_dir=sources, output_dir=tmp_path / "raw", workers=1
+            sources_dir=sources,
+            output_dir=tmp_path / "raw",
+            workers=1,
+            source_ids=frozenset({"korba"}),
         )
     )
     directory = result.summary_path.parent / "korba"
