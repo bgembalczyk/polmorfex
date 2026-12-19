@@ -1,100 +1,3518 @@
-{"sources":"ccpl","member":"CCPL_rev_2/00134350.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00139392.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00132956.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00132934.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00135749.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00133992.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00131703.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1","type":""},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00130955.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00133258.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1","type":""},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00125421.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00127817.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"},{"record_path":"0/0/4"},{"record_path":"0/0/5"},{"record_path":"0/0/6"},{"record_path":"0/0/7"},{"record_path":"0/0/8"},{"record_path":"0/0/9"},{"record_path":"0/0/10"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00128367.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"},{"record_path":"0/0/4"},{"record_path":"0/0/5"},{"record_path":"0/0/6"},{"record_path":"0/0/7"},{"record_path":"0/0/8"},{"record_path":"0/0/9"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00134953.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00139264.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00135132.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"},{"record_path":"0/0/4"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00133388.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1","type":""},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"},{"record_path":"0/0/4"},{"record_path":"0/0/5"},{"record_path":"0/0/6"},{"record_path":"0/0/7"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00135437.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00139609.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"},{"record_path":"0/0/4"},{"record_path":"0/0/5"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00134488.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00139305.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"},{"record_path":"0/0/4"},{"record_path":"0/0/5"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00133144.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1","type":""},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00134415.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00124826.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00127044.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00135826.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00135337.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00132556.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00132472.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"},{"record_path":"0/0/4"},{"record_path":"0/0/5"},{"record_path":"0/0/6"},{"record_path":"0/0/7"},{"record_path":"0/0/8"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00131574.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1","type":""},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00135984.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00139476.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"},{"record_path":"0/0/4"},{"record_path":"0/0/5"},{"record_path":"0/0/6"},{"record_path":"0/0/7"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00128320.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"},{"record_path":"0/0/4"},{"record_path":"0/0/5"},{"record_path":"0/0/6"},{"record_path":"0/0/7"},{"record_path":"0/0/8"},{"record_path":"0/0/9"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00126973.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00134736.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00130604.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"},{"record_path":"0/0/4"},{"record_path":"0/0/5"},{"record_path":"0/0/6"},{"record_path":"0/0/7"},{"record_path":"0/0/8"},{"record_path":"0/0/9"},{"record_path":"0/0/10"},{"record_path":"0/0/11"},{"record_path":"0/0/12"},{"record_path":"0/0/13"},{"record_path":"0/0/14"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00123525.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00131599.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1","type":""},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00130760.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"},{"record_path":"0/0/4"},{"record_path":"0/0/5"},{"record_path":"0/0/6"},{"record_path":"0/0/7"},{"record_path":"0/0/8"},{"record_path":"0/0/9"},{"record_path":"0/0/10"},{"record_path":"0/0/11"},{"record_path":"0/0/12"},{"record_path":"0/0/13"},{"record_path":"0/0/14"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00135230.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00134705.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00127082.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00130920.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00123923.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00135438.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00123915.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00132787.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00130906.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00136058.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00135332.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00123342.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00129489.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00135769.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00133460.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1","type":""},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"},{"record_path":"0/0/4"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00134996.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00128030.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1","type":""},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"},{"record_path":"0/0/4"},{"record_path":"0/0/5"},{"record_path":"0/0/6"},{"record_path":"0/0/7"},{"record_path":"0/0/8"},{"record_path":"0/0/9"},{"record_path":"0/0/10"},{"record_path":"0/0/11"},{"record_path":"0/0/12"},{"record_path":"0/0/13"},{"record_path":"0/0/14"},{"record_path":"0/0/15"},{"record_path":"0/0/16"},{"record_path":"0/0/17"},{"record_path":"0/0/18"},{"record_path":"0/0/19"},{"record_path":"0/0/20"},{"record_path":"0/0/21"},{"record_path":"0/0/22"},{"record_path":"0/0/23"},{"record_path":"0/0/24"},{"record_path":"0/0/25"},{"record_path":"0/0/26"},{"record_path":"0/0/27"},{"record_path":"0/0/28"},{"record_path":"0/0/29"},{"record_path":"0/0/30"},{"record_path":"0/0/31"},{"record_path":"0/0/32"},{"record_path":"0/0/33"},{"record_path":"0/0/34"},{"record_path":"0/0/35"},{"record_path":"0/0/36"},{"record_path":"0/0/37"},{"record_path":"0/0/38"},{"record_path":"0/0/39"},{"record_path":"0/0/40"},{"record_path":"0/0/41"},{"record_path":"0/0/42"},{"record_path":"0/0/43"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00131347.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00133651.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1","type":""},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00134962.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00132422.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00131017.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00126933.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00135376.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00127234.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00133456.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1","type":""},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"},{"record_path":"0/0/4"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00124332.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00132904.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00127997.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1","type":""},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"},{"record_path":"0/0/4"},{"record_path":"0/0/5"},{"record_path":"0/0/6"},{"record_path":"0/0/7"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00123601.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00132784.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00139508.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00127911.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1","type":""},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"},{"record_path":"0/0/4"},{"record_path":"0/0/5"},{"record_path":"0/0/6"},{"record_path":"0/0/7"},{"record_path":"0/0/8"},{"record_path":"0/0/9"},{"record_path":"0/0/10"},{"record_path":"0/0/11"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00132760.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"},{"record_path":"0/0/4"},{"record_path":"0/0/5"},{"record_path":"0/0/6"},{"record_path":"0/0/7"},{"record_path":"0/0/8"},{"record_path":"0/0/9"},{"record_path":"0/0/10"},{"record_path":"0/0/11"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00133557.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1","type":""},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00125362.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"},{"record_path":"0/0/4"},{"record_path":"0/0/5"},{"record_path":"0/0/6"},{"record_path":"0/0/7"},{"record_path":"0/0/8"},{"record_path":"0/0/9"},{"record_path":"0/0/10"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00133759.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00123548.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00127149.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00131023.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00135762.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00133334.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1","type":""},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00135155.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00125344.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00130787.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00128014.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1","type":""},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"},{"record_path":"0/0/4"},{"record_path":"0/0/5"},{"record_path":"0/0/6"},{"record_path":"0/0/7"},{"record_path":"0/0/8"},{"record_path":"0/0/9"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00136200.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00135364.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00134957.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00130875.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00134781.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00133616.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1","type":""},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00135144.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00132672.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00135890.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00134872.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00133690.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00129441.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00131165.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"},{"record_path":"0/0/3"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00135162.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00134355.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1"},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"},{"record_path":"0/0/2"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
-{"sources":"ccpl","member":"CCPL_rev_2/00133487.ann.xml","layer":"ccl","document":{"tag":"chunkList","text":"\n ","children":[{"tag":"chunk","attributes":{"id":"ch1","type":""},"text":"\n  ","tail":"\n","children":[{"record_path":"0/0/0"},{"record_path":"0/0/1"}]}]},"parse_error":"","raw_xml":"","dataset":"ccpl"}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00134350.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00139392.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00132956.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00132934.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00135749.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00133992.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00131703.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1",
+          "type": ""
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00130955.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00133258.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1",
+          "type": ""
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00125421.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00127817.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          },
+          {
+            "record_path": "0/0/4"
+          },
+          {
+            "record_path": "0/0/5"
+          },
+          {
+            "record_path": "0/0/6"
+          },
+          {
+            "record_path": "0/0/7"
+          },
+          {
+            "record_path": "0/0/8"
+          },
+          {
+            "record_path": "0/0/9"
+          },
+          {
+            "record_path": "0/0/10"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00128367.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          },
+          {
+            "record_path": "0/0/4"
+          },
+          {
+            "record_path": "0/0/5"
+          },
+          {
+            "record_path": "0/0/6"
+          },
+          {
+            "record_path": "0/0/7"
+          },
+          {
+            "record_path": "0/0/8"
+          },
+          {
+            "record_path": "0/0/9"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00134953.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00139264.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00135132.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          },
+          {
+            "record_path": "0/0/4"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00133388.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1",
+          "type": ""
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          },
+          {
+            "record_path": "0/0/4"
+          },
+          {
+            "record_path": "0/0/5"
+          },
+          {
+            "record_path": "0/0/6"
+          },
+          {
+            "record_path": "0/0/7"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00135437.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00139609.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          },
+          {
+            "record_path": "0/0/4"
+          },
+          {
+            "record_path": "0/0/5"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00134488.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00139305.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          },
+          {
+            "record_path": "0/0/4"
+          },
+          {
+            "record_path": "0/0/5"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00133144.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1",
+          "type": ""
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00134415.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00124826.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00127044.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00135826.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00135337.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00132556.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00132472.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          },
+          {
+            "record_path": "0/0/4"
+          },
+          {
+            "record_path": "0/0/5"
+          },
+          {
+            "record_path": "0/0/6"
+          },
+          {
+            "record_path": "0/0/7"
+          },
+          {
+            "record_path": "0/0/8"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00131574.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1",
+          "type": ""
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00135984.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00139476.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          },
+          {
+            "record_path": "0/0/4"
+          },
+          {
+            "record_path": "0/0/5"
+          },
+          {
+            "record_path": "0/0/6"
+          },
+          {
+            "record_path": "0/0/7"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00128320.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          },
+          {
+            "record_path": "0/0/4"
+          },
+          {
+            "record_path": "0/0/5"
+          },
+          {
+            "record_path": "0/0/6"
+          },
+          {
+            "record_path": "0/0/7"
+          },
+          {
+            "record_path": "0/0/8"
+          },
+          {
+            "record_path": "0/0/9"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00126973.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00134736.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00130604.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          },
+          {
+            "record_path": "0/0/4"
+          },
+          {
+            "record_path": "0/0/5"
+          },
+          {
+            "record_path": "0/0/6"
+          },
+          {
+            "record_path": "0/0/7"
+          },
+          {
+            "record_path": "0/0/8"
+          },
+          {
+            "record_path": "0/0/9"
+          },
+          {
+            "record_path": "0/0/10"
+          },
+          {
+            "record_path": "0/0/11"
+          },
+          {
+            "record_path": "0/0/12"
+          },
+          {
+            "record_path": "0/0/13"
+          },
+          {
+            "record_path": "0/0/14"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00123525.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00131599.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1",
+          "type": ""
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00130760.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          },
+          {
+            "record_path": "0/0/4"
+          },
+          {
+            "record_path": "0/0/5"
+          },
+          {
+            "record_path": "0/0/6"
+          },
+          {
+            "record_path": "0/0/7"
+          },
+          {
+            "record_path": "0/0/8"
+          },
+          {
+            "record_path": "0/0/9"
+          },
+          {
+            "record_path": "0/0/10"
+          },
+          {
+            "record_path": "0/0/11"
+          },
+          {
+            "record_path": "0/0/12"
+          },
+          {
+            "record_path": "0/0/13"
+          },
+          {
+            "record_path": "0/0/14"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00135230.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00134705.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00127082.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00130920.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00123923.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00135438.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00123915.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00132787.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00130906.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00136058.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00135332.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00123342.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00129489.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00135769.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00133460.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1",
+          "type": ""
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          },
+          {
+            "record_path": "0/0/4"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00134996.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00128030.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1",
+          "type": ""
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          },
+          {
+            "record_path": "0/0/4"
+          },
+          {
+            "record_path": "0/0/5"
+          },
+          {
+            "record_path": "0/0/6"
+          },
+          {
+            "record_path": "0/0/7"
+          },
+          {
+            "record_path": "0/0/8"
+          },
+          {
+            "record_path": "0/0/9"
+          },
+          {
+            "record_path": "0/0/10"
+          },
+          {
+            "record_path": "0/0/11"
+          },
+          {
+            "record_path": "0/0/12"
+          },
+          {
+            "record_path": "0/0/13"
+          },
+          {
+            "record_path": "0/0/14"
+          },
+          {
+            "record_path": "0/0/15"
+          },
+          {
+            "record_path": "0/0/16"
+          },
+          {
+            "record_path": "0/0/17"
+          },
+          {
+            "record_path": "0/0/18"
+          },
+          {
+            "record_path": "0/0/19"
+          },
+          {
+            "record_path": "0/0/20"
+          },
+          {
+            "record_path": "0/0/21"
+          },
+          {
+            "record_path": "0/0/22"
+          },
+          {
+            "record_path": "0/0/23"
+          },
+          {
+            "record_path": "0/0/24"
+          },
+          {
+            "record_path": "0/0/25"
+          },
+          {
+            "record_path": "0/0/26"
+          },
+          {
+            "record_path": "0/0/27"
+          },
+          {
+            "record_path": "0/0/28"
+          },
+          {
+            "record_path": "0/0/29"
+          },
+          {
+            "record_path": "0/0/30"
+          },
+          {
+            "record_path": "0/0/31"
+          },
+          {
+            "record_path": "0/0/32"
+          },
+          {
+            "record_path": "0/0/33"
+          },
+          {
+            "record_path": "0/0/34"
+          },
+          {
+            "record_path": "0/0/35"
+          },
+          {
+            "record_path": "0/0/36"
+          },
+          {
+            "record_path": "0/0/37"
+          },
+          {
+            "record_path": "0/0/38"
+          },
+          {
+            "record_path": "0/0/39"
+          },
+          {
+            "record_path": "0/0/40"
+          },
+          {
+            "record_path": "0/0/41"
+          },
+          {
+            "record_path": "0/0/42"
+          },
+          {
+            "record_path": "0/0/43"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00131347.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00133651.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1",
+          "type": ""
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00134962.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00132422.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00131017.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00126933.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00135376.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00127234.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00133456.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1",
+          "type": ""
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          },
+          {
+            "record_path": "0/0/4"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00124332.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00132904.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00127997.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1",
+          "type": ""
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          },
+          {
+            "record_path": "0/0/4"
+          },
+          {
+            "record_path": "0/0/5"
+          },
+          {
+            "record_path": "0/0/6"
+          },
+          {
+            "record_path": "0/0/7"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00123601.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00132784.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00139508.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00127911.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1",
+          "type": ""
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          },
+          {
+            "record_path": "0/0/4"
+          },
+          {
+            "record_path": "0/0/5"
+          },
+          {
+            "record_path": "0/0/6"
+          },
+          {
+            "record_path": "0/0/7"
+          },
+          {
+            "record_path": "0/0/8"
+          },
+          {
+            "record_path": "0/0/9"
+          },
+          {
+            "record_path": "0/0/10"
+          },
+          {
+            "record_path": "0/0/11"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00132760.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          },
+          {
+            "record_path": "0/0/4"
+          },
+          {
+            "record_path": "0/0/5"
+          },
+          {
+            "record_path": "0/0/6"
+          },
+          {
+            "record_path": "0/0/7"
+          },
+          {
+            "record_path": "0/0/8"
+          },
+          {
+            "record_path": "0/0/9"
+          },
+          {
+            "record_path": "0/0/10"
+          },
+          {
+            "record_path": "0/0/11"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00133557.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1",
+          "type": ""
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00125362.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          },
+          {
+            "record_path": "0/0/4"
+          },
+          {
+            "record_path": "0/0/5"
+          },
+          {
+            "record_path": "0/0/6"
+          },
+          {
+            "record_path": "0/0/7"
+          },
+          {
+            "record_path": "0/0/8"
+          },
+          {
+            "record_path": "0/0/9"
+          },
+          {
+            "record_path": "0/0/10"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00133759.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00123548.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00127149.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00131023.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00135762.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00133334.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1",
+          "type": ""
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00135155.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00125344.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00130787.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00128014.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1",
+          "type": ""
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          },
+          {
+            "record_path": "0/0/4"
+          },
+          {
+            "record_path": "0/0/5"
+          },
+          {
+            "record_path": "0/0/6"
+          },
+          {
+            "record_path": "0/0/7"
+          },
+          {
+            "record_path": "0/0/8"
+          },
+          {
+            "record_path": "0/0/9"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00136200.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00135364.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00134957.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00130875.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00134781.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00133616.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1",
+          "type": ""
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00135144.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00132672.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00135890.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00134872.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00133690.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00129441.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00131165.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          },
+          {
+            "record_path": "0/0/3"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00135162.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00134355.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1"
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          },
+          {
+            "record_path": "0/0/2"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}
+{
+  "sources": "ccpl",
+  "member": "CCPL_rev_2/00133487.ann.xml",
+  "layer": "ccl",
+  "document": {
+    "tag": "chunkList",
+    "text": "\n ",
+    "children": [
+      {
+        "tag": "chunk",
+        "attributes": {
+          "id": "ch1",
+          "type": ""
+        },
+        "text": "\n  ",
+        "tail": "\n",
+        "children": [
+          {
+            "record_path": "0/0/0"
+          },
+          {
+            "record_path": "0/0/1"
+          }
+        ]
+      }
+    ]
+  },
+  "parse_error": "",
+  "raw_xml": "",
+  "dataset": "ccpl"
+}

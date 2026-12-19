@@ -1,31 +1,186 @@
-{"sources":"polimorf","line":1,"text":"#!DICT-ID pl.waw.ipipan.polimorf-2026.11.16","dataset":"polimorf"}
-{"sources":"polimorf","line":2,"text":"#<COPYRIGHT>","dataset":"polimorf"}
-{"sources":"polimorf","line":3,"text":"Portions copyright © 2011 Marek Futrega, Piotr Gackiewicz, Mirosław Prywata,","dataset":"polimorf"}
-{"sources":"polimorf","line":4,"text":"Włodzimierz Macewicz, Marcin Miłkowski","dataset":"polimorf"}
-{"sources":"polimorf","line":5,"text":"Portions copyright © 2007–2026 Zygmunt Saloni, Zbigniew Bronk, Włodzimierz Gruszczyński, Witold Kieraś, Marcin Woliński, Robert Wołosz, Danuta Skowrońska","dataset":"polimorf"}
-{"sources":"polimorf","line":6,"text":"Portions copyright © 2011–2026 Institute of Computer Science, Polish Academy of Sciences","dataset":"polimorf"}
-{"sources":"polimorf","line":7,"text":"","dataset":"polimorf"}
-{"sources":"polimorf","line":8,"text":"All rights reserved.","dataset":"polimorf"}
-{"sources":"polimorf","line":9,"text":"","dataset":"polimorf"}
-{"sources":"polimorf","line":10,"text":"Redistribution and use in source and binary forms, with or without","dataset":"polimorf"}
-{"sources":"polimorf","line":11,"text":"modification, are permitted provided that the following conditions are","dataset":"polimorf"}
-{"sources":"polimorf","line":12,"text":"met:","dataset":"polimorf"}
-{"sources":"polimorf","line":13,"text":"","dataset":"polimorf"}
-{"sources":"polimorf","line":14,"text":"Redistributions of source code must retain the above copyright notice,","dataset":"polimorf"}
-{"sources":"polimorf","line":15,"text":"this list of conditions and the following disclaimer.","dataset":"polimorf"}
-{"sources":"polimorf","line":16,"text":"Redistributions in binary form must reproduce the above copyright","dataset":"polimorf"}
-{"sources":"polimorf","line":17,"text":"notice, this list of conditions and the following disclaimer in the","dataset":"polimorf"}
-{"sources":"polimorf","line":18,"text":"documentation and/or other materials provided with the distribution.","dataset":"polimorf"}
-{"sources":"polimorf","line":19,"text":"","dataset":"polimorf"}
-{"sources":"polimorf","line":20,"text":"THIS SOFTWARE IS PROVIDED BY COPYRIGHT HOLDERS “AS IS” AND ANY EXPRESS","dataset":"polimorf"}
-{"sources":"polimorf","line":21,"text":"OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED","dataset":"polimorf"}
-{"sources":"polimorf","line":22,"text":"WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE","dataset":"polimorf"}
-{"sources":"polimorf","line":23,"text":"DISCLAIMED. IN NO EVENT SHALL COPYRIGHT HOLDERS OR CONTRIBUTORS BE","dataset":"polimorf"}
-{"sources":"polimorf","line":24,"text":"LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR","dataset":"polimorf"}
-{"sources":"polimorf","line":25,"text":"CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF","dataset":"polimorf"}
-{"sources":"polimorf","line":26,"text":"SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS","dataset":"polimorf"}
-{"sources":"polimorf","line":27,"text":"INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN","dataset":"polimorf"}
-{"sources":"polimorf","line":28,"text":"CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)","dataset":"polimorf"}
-{"sources":"polimorf","line":29,"text":"ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF","dataset":"polimorf"}
-{"sources":"polimorf","line":30,"text":"THE POSSIBILITY OF SUCH DAMAGE.","dataset":"polimorf"}
-{"sources":"polimorf","line":31,"text":"#</COPYRIGHT>","dataset":"polimorf"}
+{
+  "sources": "polimorf",
+  "line": 1,
+  "text": "#!DICT-ID pl.waw.ipipan.polimorf-2026.11.16",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 2,
+  "text": "#<COPYRIGHT>",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 3,
+  "text": "Portions copyright © 2011 Marek Futrega, Piotr Gackiewicz, Mirosław Prywata,",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 4,
+  "text": "Włodzimierz Macewicz, Marcin Miłkowski",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 5,
+  "text": "Portions copyright © 2007–2026 Zygmunt Saloni, Zbigniew Bronk, Włodzimierz Gruszczyński, Witold Kieraś, Marcin Woliński, Robert Wołosz, Danuta Skowrońska",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 6,
+  "text": "Portions copyright © 2011–2026 Institute of Computer Science, Polish Academy of Sciences",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 7,
+  "text": "",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 8,
+  "text": "All rights reserved.",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 9,
+  "text": "",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 10,
+  "text": "Redistribution and use in source and binary forms, with or without",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 11,
+  "text": "modification, are permitted provided that the following conditions are",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 12,
+  "text": "met:",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 13,
+  "text": "",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 14,
+  "text": "Redistributions of source code must retain the above copyright notice,",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 15,
+  "text": "this list of conditions and the following disclaimer.",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 16,
+  "text": "Redistributions in binary form must reproduce the above copyright",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 17,
+  "text": "notice, this list of conditions and the following disclaimer in the",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 18,
+  "text": "documentation and/or other materials provided with the distribution.",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 19,
+  "text": "",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 20,
+  "text": "THIS SOFTWARE IS PROVIDED BY COPYRIGHT HOLDERS “AS IS” AND ANY EXPRESS",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 21,
+  "text": "OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 22,
+  "text": "WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 23,
+  "text": "DISCLAIMED. IN NO EVENT SHALL COPYRIGHT HOLDERS OR CONTRIBUTORS BE",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 24,
+  "text": "LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 25,
+  "text": "CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 26,
+  "text": "SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 27,
+  "text": "INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 28,
+  "text": "CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 29,
+  "text": "ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 30,
+  "text": "THE POSSIBILITY OF SUCH DAMAGE.",
+  "dataset": "polimorf"
+}
+{
+  "sources": "polimorf",
+  "line": 31,
+  "text": "#</COPYRIGHT>",
+  "dataset": "polimorf"
+}

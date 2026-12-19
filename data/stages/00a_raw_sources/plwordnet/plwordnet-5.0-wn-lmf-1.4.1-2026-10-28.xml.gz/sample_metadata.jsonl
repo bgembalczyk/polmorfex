@@ -1,1 +1,11 @@
-{"sources":"plwordnet","lexicon":"plwn","position":"","tag":"LexicalResource","record":{"tag":"LexicalResource","text":"\n"},"dataset":"plwordnet"}
+{
+  "sources": "plwordnet",
+  "lexicon": "plwn",
+  "position": "",
+  "tag": "LexicalResource",
+  "record": {
+    "tag": "LexicalResource",
+    "text": "\n"
+  },
+  "dataset": "plwordnet"
+}

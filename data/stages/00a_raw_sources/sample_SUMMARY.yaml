@@ -27,8 +27,8 @@ tables:
     path: ccpl/CCPL_rev_2.zip/sample_documents.jsonl
     storage: git
     rows: 100
-    bytes: 34728
-    sha256: e626d7266304e5c5f61cb22a2ee69acb638e4426d6011c2359d8a009b333af68
+    bytes: 63044
+    sha256: 6ff7497fc20fa60290ac2c831b776d4c07007e74bc1c6dc32a46cfe83ca66ff2
     columns:
     - member
     - layer
@@ -40,9 +40,9 @@ tables:
   ccpl/CCPL_rev_2.zip/sample_records.jsonl:
     path: ccpl/CCPL_rev_2.zip/sample_records.jsonl
     storage: git
-    rows: 74
-    bytes: 299795
-    sha256: ae67bdfcd88a8340b8194681df2bbeddadd973c693f48a5db7204f97c67c7ee3
+    rows: 34
+    bytes: 299517
+    sha256: ae2165a010d1ae3e4ac044188de1ee019dbf9e8aebf2e3c277706579c6606677
     columns:
     - member
     - layer
@@ -56,8 +56,8 @@ tables:
     path: ccpl/ccpl-3.05.zip/sample_documents.jsonl
     storage: git
     rows: 100
-    bytes: 35193
-    sha256: 1cee8e1cab6025bd4d1ba20a7edf4148caedd65bbd8770ec213a6e5b803a8bef
+    bytes: 62189
+    sha256: 12902e2aa5dbb1985251e7f7c9608be3637cba2e04e9e1436f2c6e73324aeb79
     columns:
     - member
     - layer
@@ -69,9 +69,9 @@ tables:
   ccpl/ccpl-3.05.zip/sample_records.jsonl:
     path: ccpl/ccpl-3.05.zip/sample_records.jsonl
     storage: git
-    rows: 67
-    bytes: 299614
-    sha256: ea7ee3ee67cbe61dbdb9302cd25b65d1e28eaabd4d3bebaad01cab3ea6ed178c
+    rows: 27
+    bytes: 299708
+    sha256: c6e2c9c641d78fd07a6eb4f6b66ef66a4acd0f814a4e50418933d430d5dc621f
     columns:
     - member
     - layer
@@ -85,8 +85,8 @@ tables:
     path: it_english_borrowings/LICENSE.txt/sample_lines.jsonl
     storage: git
     rows: 674
-    bytes: 95783
-    sha256: cbef8f8480ed7db2b7b2b18da6de024b4b24e601e1685a2fb0be7d04efb7a329
+    bytes: 107241
+    sha256: 90b690eb6d83428009482d46aee58e2205c9d7db3ca32dd9e931cdffeed42125
     columns:
     - line
     - text
@@ -96,8 +96,8 @@ tables:
     path: it_english_borrowings/borrowings.tsv/sample_records.jsonl
     storage: git
     rows: 150
-    bytes: 23247
-    sha256: 8fa54528711303511f27aea643d1bab15f209a6f377fa98a0513ddfa2e22ba4b
+    bytes: 26397
+    sha256: 2dbed41094d65831100a0d74ced30e3f7cddda240c3b4242f90639c10110e35e
     columns:
     - english
     - polonized
@@ -108,8 +108,8 @@ tables:
     path: it_english_borrowings/upstream-readme.txt/sample_lines.jsonl
     storage: git
     rows: 166
-    bytes: 22498
-    sha256: 2ecc5bd9240efc87333ae69a164795fa17d7e3e0f6efa6aaadaf21ab8b0cf3fc
+    bytes: 25320
+    sha256: ebb52ecdb027c157d5280c6741e1dd46ed3d9ad46b430e0257064e1d290626da
     columns:
     - line
     - text
@@ -118,9 +118,9 @@ tables:
   kaikki_enwiktionary/enwiktionary-pl.jsonl.gz/sample_records.jsonl:
     path: kaikki_enwiktionary/enwiktionary-pl.jsonl.gz/sample_records.jsonl
     storage: git
-    rows: 71
-    bytes: 299522
-    sha256: 73176eca14d7df477f060e456526711c6f723a0ddb263138ff90c9e9c9dc97cd
+    rows: 46
+    bytes: 299398
+    sha256: 1d532d47d6ccdb656002cb05630894b7c06e75f2bed52a534720939673e627b1
     columns:
     - antonyms
     - categories
@@ -156,9 +156,9 @@ tables:
   kaikki_plwiktionary/plwiktionary-pl.jsonl.gz/sample_records.jsonl:
     path: kaikki_plwiktionary/plwiktionary-pl.jsonl.gz/sample_records.jsonl
     storage: git
-    rows: 93
-    bytes: 299684
-    sha256: 0a118ed50ec52978b41aaf5e76ba307e9570a404f8295caacc0e0dd510d7b8ae
+    rows: 61
+    bytes: 299884
+    sha256: 3dd7e5ce39b1c55a25d9c4454a28bf3a4d84074de650d59128ab7aa7a1327123
     columns:
     - antonyms
     - categories
@@ -224,9 +224,9 @@ tables:
   korba/korba_xml.zip/sample_documents.jsonl:
     path: korba/korba_xml.zip/sample_documents.jsonl
     storage: git
-    rows: 37
-    bytes: 299968
-    sha256: 0f56b0bc646528121a29a51a500ca50d2a679bd0dafb34908462a2921836fbe8
+    rows: 23
+    bytes: 298991
+    sha256: fab01a7d7aab8fdaefb3b4e479be279c74442748723d15e2085d78866738c258
     columns:
     - member
     - layer
@@ -238,9 +238,9 @@ tables:
   korba/korba_xml.zip/sample_records.jsonl:
     path: korba/korba_xml.zip/sample_records.jsonl
     storage: git
-    rows: 100
-    bytes: 223257
-    sha256: d6b12553decc823aa4ffb206a766cdeef2be50375830305628e69028d03852fa
+    rows: 66
+    bytes: 299397
+    sha256: 2d611a0d50b4641905ed0e1be71f17f3b141df14812611f054e9b5b08d3fe1b8
     columns:
     - member
     - layer
@@ -254,8 +254,8 @@ tables:
     path: morphynet/pol.derivational.v1.tsv/sample_records.jsonl
     storage: git
     rows: 196
-    bytes: 33638
-    sha256: f13003c2cfbbcac13b2a25089b72a263defa3cb2507aad05d034d1b3c696a5dc
+    bytes: 40106
+    sha256: 888c681f520a071bcfb0fdbea95836af497c15fbd03d693dee61cd70a67bef49
     columns:
     - source_word
     - target_word
@@ -315,8 +315,8 @@ tables:
     path: nkjp1m/nkjp1m_dev.jsonl.gz/sample_records.jsonl
     storage: git
     rows: 100
-    bytes: 120425
-    sha256: 31a479f6420743e6de3a6697953f02b356d68aab437dd902b042b34f5051cc3d
+    bytes: 179855
+    sha256: e628169573c212e0d3da7feef8beaf809f4f3d0055f6f253012f274ac95ddbf3
     columns:
     - cposes
     - lemmas
@@ -334,8 +334,8 @@ tables:
     path: nkjp1m/nkjp1m_test.jsonl.gz/sample_records.jsonl
     storage: git
     rows: 100
-    bytes: 109383
-    sha256: f539d4298f3e57412e4f4a4950277f1be76254ceb81b8a879420b68210421e4f
+    bytes: 162863
+    sha256: 434896ac9adf0c7ab03219512e59d2bb2bafb790f17b4a4d08c38bb5313d84c5
     columns:
     - cposes
     - lemmas
@@ -352,9 +352,9 @@ tables:
   nkjp1m/nkjp1m_train.jsonl.gz/sample_records.jsonl:
     path: nkjp1m/nkjp1m_train.jsonl.gz/sample_records.jsonl
     storage: git
-    rows: 216
-    bytes: 262026
-    sha256: 6475b53560122e69c0a2f9021208462761a4bc9775a1b4a4b1accf6ac860c591
+    rows: 112
+    bytes: 206320
+    sha256: dbbce921d5c618f6b5a1e5b591da94a2800271a2b9c76d93f1a3fd1269dfe8d5
     columns:
     - cposes
     - lemmas
@@ -389,8 +389,8 @@ tables:
     path: plwordnet/LICENSE.txt/sample_lines.jsonl
     storage: git
     rows: 13
-    bytes: 2960
-    sha256: f896e227b8335a96c74048a9df2309807c2ad9450898a0654eb0e4a11feb1928
+    bytes: 3181
+    sha256: b1db2b69a339c5b7e4f54121658493a816a1a13ff06ffe503ee8601e7f117c26
     columns:
     - line
     - text
@@ -400,8 +400,8 @@ tables:
     path: plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_lexical_entries.jsonl
     storage: git
     rows: 159
-    bytes: 154781
-    sha256: 8ba17913df0b1cefe39384a36a6bddb931d87eb6dd81bd9789de53d7f3d43007
+    bytes: 234112
+    sha256: fd5ae03db07edee59d8e2915e2e7886b5b92e491b02bdd288d5c5171af001b44
     columns:
     - lexicon
     - position
@@ -415,8 +415,8 @@ tables:
     path: plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_metadata.jsonl
     storage: git
     rows: 1
-    bytes: 148
-    sha256: bf987db30d57b37537d55c6668a1d3092dd87903b813eaa90ed0ae1a0ac4a66e
+    bytes: 188
+    sha256: fe6f7c4a8880ca6da11a722647fbab695acf3f5bf7a26e36fbe1a5698bf83b72
     columns:
     - lexicon
     - position
@@ -428,8 +428,8 @@ tables:
     path: plwordnet/plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz/sample_synsets.jsonl
     storage: git
     rows: 183
-    bytes: 143879
-    sha256: 7c727a44097496e1afd45cb1e72078a8fd84a3eba8c1ce5a2be9586a75ac0586
+    bytes: 207591
+    sha256: 00ba5d42bda4aaad74e0bccb08b50e4da351c95d4a9852bd0a902f54c5f9a5a4
     columns:
     - lexicon
     - position
@@ -441,8 +441,8 @@ tables:
     path: polimorf/polimorf-20261115.tab.gz/sample_comments.jsonl
     storage: git
     rows: 31
-    bytes: 3622
-    sha256: 875f337adfe3ee1ecbfbd8a2413589d990613f51a88a9d09b77fbe19d8f4c5e8
+    bytes: 4149
+    sha256: 5aa90c23631b2d05c0d5b840f28a6379db21c7d2d89b5261173921d015ed2e14
     columns:
     - line
     - text
@@ -452,8 +452,8 @@ tables:
     path: polimorf/polimorf-20261115.tab.gz/sample_records.jsonl
     storage: git
     rows: 850
-    bytes: 135041
-    sha256: 54f86478bd89fc9344f6d6417c36754fbaea7bdb3a7d551ca5f20b31014cb1e5
+    bytes: 159691
+    sha256: f189034051d0fe593665a4a2fb5cd193b023526e8fd299fa6947a435a092fb55
     columns:
     - form
     - lemma
@@ -633,8 +633,8 @@ tables:
     path: sgjp/sgjp-20261115.tab.gz/sample_comments.jsonl
     storage: git
     rows: 28
-    bytes: 2978
-    sha256: b078c53aa58290e09233f517633407ec77a10f4e2d2e185a39aff2995eb3e5a6
+    bytes: 3454
+    sha256: 7c665597e2dc587f1a661deff0ea8465eb789d1d7c6f27e3cf18e45e5c0fb121
     columns:
     - line
     - text
@@ -644,8 +644,8 @@ tables:
     path: sgjp/sgjp-20261115.tab.gz/sample_records.jsonl
     storage: git
     rows: 759
-    bytes: 114444
-    sha256: f1273f5c3e447eb0214633d7283bf2890e5b7ef75eca45fd7bb37c3c424cc01a
+    bytes: 136455
+    sha256: ab9f2573b29eb4abb1c4020f1499d70a6e45e2edeae5d3d58db080da3d894f86
     columns:
     - form
     - lemma
@@ -658,8 +658,8 @@ tables:
     path: unisegments_metamorphosis/LICENSE.txt/sample_lines.jsonl
     storage: git
     rows: 3
-    bytes: 440
-    sha256: 36e73513449af8a5d37eee214bf59f765ec80d43bf55d22c4c93cf88a73a64dd
+    bytes: 491
+    sha256: afb13d2a5b658f479822fafd9e64bbda87f9e52335f3fdb94d9db28fa0e0a61f
     columns:
     - line
     - text
@@ -669,8 +669,8 @@ tables:
     path: unisegments_metamorphosis/pol-Metamorphosis.useg/sample_records.jsonl
     storage: git
     rows: 200
-    bytes: 74971
-    sha256: 1b5a7cc60555756e720ff3175d3ffa9167acba307ea2fc76185be5ca8fd135ee
+    bytes: 118378
+    sha256: c313f31ef4542f768eb9c6b1dcb8066be5c27a7c4ada3e62abafebc1e2850cce
     columns:
     - form
     - lemma
@@ -683,8 +683,8 @@ tables:
     path: wiktionary_prefixes/prefixes.tsv/sample_records.jsonl
     storage: git
     rows: 317
-    bytes: 105328
-    sha256: 72bd0567e3a5fd3543d8f012db5507ef78faa2e2cc440a532cb18668bacf0176
+    bytes: 119593
+    sha256: 34e59bc693d8f9a0d7380cdbb87c811ad39fd693ae622617a88c4d8decfc1870
     columns:
     - prefix
     - variants
@@ -701,8 +701,8 @@ tables:
     path: wiktionary_suffixes/suffixes.tsv/sample_records.jsonl
     storage: git
     rows: 100
-    bytes: 26709
-    sha256: 242cec17301dc9a8af2522ac14991aebf8c8339101821380ba4656d791a3c6b3
+    bytes: 31609
+    sha256: 6aad1f2c114508edb1b43eb3bb5f2c2783a1e86c6f6aed231b3ab5a8c022fef4
     columns:
     - suffix
     - kind
@@ -720,8 +720,8 @@ tables:
     path: zabawa_english_loans/book.pdf/sample_metadata.jsonl
     storage: git
     rows: 22
-    bytes: 3356
-    sha256: a2429ac0d7ab78289c7687f62cf9d6aa2f6c52d933173539882ae3679b91d633
+    bytes: 3730
+    sha256: 707b6cfcce52ac468b997ff49231a6948a3b26ca9b927bb39768f9860a282364
     columns:
     - field
     - value
@@ -731,8 +731,8 @@ tables:
     path: zabawa_english_loans/book.pdf/sample_page_lines.jsonl
     storage: git
     rows: 100
-    bytes: 18034
-    sha256: 38dfe1153e0a1703c1d5243685b364749d53219cacc8862b6551915db2f59fcb
+    bytes: 20134
+    sha256: a011f78b257764b18318d0829133aed0bc46839eaf55513a8fb11fc2226ff7bb
     columns:
     - page
     - line
@@ -743,8 +743,8 @@ tables:
     path: zabawa_english_loans/loans.tsv/sample_records.jsonl
     storage: git
     rows: 548
-    bytes: 70943
-    sha256: fd8ec41bfa13a08d8798ab674012a3e6b0f378be31b97693fc114347c2806491
+    bytes: 82451
+    sha256: d477e95e99e6a3e98428b28b75e05c711a276e2ff6a24444ef4da732680da11f
     columns:
     - loan
     - english_model
