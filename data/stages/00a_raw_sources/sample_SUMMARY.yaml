@@ -87,12 +87,12 @@ tables:
     - text
     - dataset
     - sources
-  ccpl/CCPL_rev_2.zip/sample_documents.tsv:
-    path: ccpl/CCPL_rev_2.zip/sample_documents.tsv
+  ccpl/CCPL_rev_2.zip/sample_documents.jsonl:
+    path: ccpl/CCPL_rev_2.zip/sample_documents.jsonl
     storage: git
     rows: 100
-    bytes: 25273
-    sha256: 90ac05486013371c7269b862658c6c659856a4f9e63e6dd0b2a51e7dc507c07e
+    bytes: 34728
+    sha256: e626d7266304e5c5f61cb22a2ee69acb638e4426d6011c2359d8a009b333af68
     columns:
     - member
     - layer
@@ -101,12 +101,12 @@ tables:
     - raw_xml
     - dataset
     - sources
-  ccpl/CCPL_rev_2.zip/sample_records.tsv:
-    path: ccpl/CCPL_rev_2.zip/sample_records.tsv
+  ccpl/CCPL_rev_2.zip/sample_records.jsonl:
+    path: ccpl/CCPL_rev_2.zip/sample_records.jsonl
     storage: git
-    rows: 67
-    bytes: 300011
-    sha256: 8035141d989d823bfc0bcf17bba7f94509ef71136fc76ae44e175be80f7d549c
+    rows: 74
+    bytes: 299795
+    sha256: ae67bdfcd88a8340b8194681df2bbeddadd973c693f48a5db7204f97c67c7ee3
     columns:
     - member
     - layer
@@ -116,12 +116,12 @@ tables:
     - record
     - dataset
     - sources
-  ccpl/ccpl-3.05.zip/sample_documents.tsv:
-    path: ccpl/ccpl-3.05.zip/sample_documents.tsv
+  ccpl/ccpl-3.05.zip/sample_documents.jsonl:
+    path: ccpl/ccpl-3.05.zip/sample_documents.jsonl
     storage: git
     rows: 100
-    bytes: 25952
-    sha256: 3d5e47db70092ce3ab5914e71b0bbd2b08c4c70993cc55654427a353b33408b3
+    bytes: 35193
+    sha256: 1cee8e1cab6025bd4d1ba20a7edf4148caedd65bbd8770ec213a6e5b803a8bef
     columns:
     - member
     - layer
@@ -130,12 +130,12 @@ tables:
     - raw_xml
     - dataset
     - sources
-  ccpl/ccpl-3.05.zip/sample_records.tsv:
-    path: ccpl/ccpl-3.05.zip/sample_records.tsv
+  ccpl/ccpl-3.05.zip/sample_records.jsonl:
+    path: ccpl/ccpl-3.05.zip/sample_records.jsonl
     storage: git
-    rows: 70
-    bytes: 299750
-    sha256: 210d3a56534017afa9cd3457100f611336e421388b628c00f8f1205bd1c36621
+    rows: 67
+    bytes: 299614
+    sha256: ea7ee3ee67cbe61dbdb9302cd25b65d1e28eaabd4d3bebaad01cab3ea6ed178c
     columns:
     - member
     - layer
