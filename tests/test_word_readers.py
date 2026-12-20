@@ -69,13 +69,14 @@ def assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:
     # The legacy readers know only the flat fields, and no row that is
     # neither a word nor a link (an affix, a synset, a sense relation).
     flat = Entry._fields.index("homonym") + 1
+    kept = [entry for entry in expected if entry.form or entry.links]
     assert [
         entry[:flat] for entry, _ in actual if entry.form or entry.links
-    ] == [entry[:flat] for entry in expected]
+    ] == [entry[:flat] for entry in kept]
     assert all(row["source_table"] for _, row in actual)
     rich = (Entry._field_defaults[name] for name in Entry._fields[flat:])
     tail = tuple(rich)
-    return [Entry._make((*entry[:flat], *tail)) for entry in expected]
+    return [Entry._make((*entry[:flat], *tail)) for entry in kept]
 
 
 def read(source_id: str, tmp_path: Path, *contents: str) -> list[Entry]:

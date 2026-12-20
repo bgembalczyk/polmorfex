@@ -153,3 +153,40 @@ gramatyczne docierają do nich przez 02, tak jak wcześniej.
 - Kaikki: `sense_ids` mają tylko 879 z 199 163 znaczeń EN (tyle ich
   jest w 00b).
 - 00b nie ma szablonów Kaikki PL (tylko EN), więc 00c ich nie ma.
+
+## Pełne zachowanie informacji Kaikki EN i PL (2026-12-20, gałąź `Antigravity`)
+
+Rozszerzono normalizację `kaikki_enwiktionary` i `kaikki_plwiktionary` w
+[`kaikki_rich.py`](../src/polmorfex/readers/lexical/kaikki_rich.py) i
+[`functions.py`](../src/polmorfex/readers/lexical/functions.py) (commit
+`5fb92be`), eliminując utratę informacji morfologicznych, fleksyjnych i
+słowotwórczych względem aktywnego 00b (`0` utraconych wystąpień dla
+wszystkich badanych kategorii):
+
+- **Afiksy (`prefix`, `suffix`, `interfix`):** przywrócono 901 haseł EN
+  (7 125 form) i 311 haseł PL (3 083 form) jako rekordy z `form=""`,
+  `affix_info` (`AffixInfo`), `analyses`, `senses`, `templates`,
+  `etymology`, `relations` i `labels` (pomijane pozostają tylko
+  `punct`, `symbol`, `character`).
+- **Powiązania form niefleksyjnych z hasłem nadrzędnym (EN: 46 930):**
+  każda forma otrzymuje typowaną relację w `relations` (`inflection`,
+  `aspect`, `derivation` — m.in. `forms:diminutive`, `forms:augmentative`,
+  `forms:feminine`, `forms:masculine`, `forms:adjective`, `forms:adverb`,
+  `forms:demonym` — oraz `variant`: `forms:alternative`,
+  `forms:historical`, `forms:regional`, `forms:abbreviation`,
+  `forms:canonical`) wraz ze wszystkimi oryginalnymi tagami.
+- **Jednowyrazowe formy haseł wielowyrazowych (550 EN, 794 PL):**
+  emitowane jako rekordy słów z pełnym hasłem nadrzędnym w `relations` i
+  `Feature("parent", title)` w `analyses` (bez zaśmiecania lematów 01).
+- **Struktura tabel fleksyjnych (EN: 88 348 nagłówków tabel, 1 774 011
+  form):** nagłówki `table-tags`/`inflection-template`/`class` zapisane
+  jako `Template(kind="inflection_table", ...)`, a przypisanie form do
+  tabel (`table_id`, `table_index`, `table_template`, `table_tags`,
+  `table_class`) w `Analysis.features`.
+- **Kategorie, relacje wielowyrazowe i dopiski `extra`:** kategorie
+  głównego poziomu (4 541 EN, 130 455 PL) w `Entry.labels` i
+  `Entry.fields`; wielowyrazowe cele `derived` (13 945 EN) i `related`
+  (2 736 EN, 88 737 PL) w `Entry.relations`; dopiski `form_of.extra`
+  (2 812 EN) i `alt_of.extra` (2 507 EN) w `Sense.fields`.
+- Rozmiar Parquet 00c: `kaikki_enwiktionary` 83,16 MB (`2 090 806`
+  wierszy), `kaikki_plwiktionary` 74,40 MB (`2 107 227` wierszy).

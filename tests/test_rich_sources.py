@@ -140,11 +140,15 @@ def test_kaikki_keeps_senses_templates_forms_and_phrases() -> None:
         ("sense_index", "1.1"),
         ("source", "declension"),
     ]
-    (relation,) = head.relations
+    relation, phrase_relation = head.relations
     assert (relation.source, relation.direction, relation.sense) == (
         "related",
         "symmetric",
         "1.1",
+    )
+    assert (phrase_relation.other, phrase_relation.relation) == (
+        "bardziej kot",
+        "inflection",
     )
 
 

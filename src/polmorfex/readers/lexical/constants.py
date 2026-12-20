@@ -3,10 +3,9 @@
 import re
 
 # --------------------------------------------------------------- Kaikki
-# Affixes and signs are not words.
-KAIKKI_SKIPPED = frozenset(
-    {"suffix", "prefix", "interfix", "punct", "symbol", "character"}
-)
+# Affixes are kept as AffixInfo entries; signs are skipped.
+KAIKKI_AFFIX_POS = frozenset({"prefix", "suffix", "interfix"})
+KAIKKI_SKIPPED = frozenset({"punct", "symbol", "character"})
 KAIKKI_POS = {
     "noun": "N",
     "name": "N",
@@ -40,10 +39,33 @@ KAIKKI_QUALIFIERS = {
     "offensive": "obraź.",
     "neologism": "neol.",
 }
-# Rows of an inflection table that are not forms.
-KAIKKI_NOT_FORMS = frozenset(
-    {"table-tags", "inflection-template", "class", "romanization"}
+# Rows of an inflection table that describe table metadata, not forms.
+KAIKKI_TABLE_META = frozenset({"table-tags", "inflection-template", "class"})
+KAIKKI_NOT_FORMS = KAIKKI_TABLE_META | {"romanization"}
+KAIKKI_INFLECTION_TAGS = frozenset({"comparative", "superlative"})
+KAIKKI_ASPECT_TAGS = frozenset(
+    {
+        "perfective",
+        "imperfective",
+        "frequentative",
+        "determinate",
+        "indeterminate",
+    }
 )
+KAIKKI_DERIVATION_TAGS = (
+    ("diminutive", "forms:diminutive"),
+    ("augmentative", "forms:augmentative"),
+    ("demonym", "forms:demonym"),
+    ("feminine", "forms:feminine"),
+    ("masculine", "forms:masculine"),
+    ("adjective", "forms:adjective"),
+    ("adverb", "forms:adverb"),
+    ("derived", "forms:derived"),
+)
+KAIKKI_HISTORICAL_TAGS = frozenset(
+    {"obsolete", "archaic", "dated", "Middle", "traditional"}
+)
+KAIKKI_REGIONAL_TAGS = frozenset({"dialectal", "regional", "Łowicz", "Poznań"})
 KAIKKI_WORD_LISTS = ("derived", "related", "synonyms", "antonyms")
 PL_LISTS = ("related", "synonyms", "antonyms", "hypernyms", "hyponyms")
 # Word lists naming a relation, and whether the listed word is the
