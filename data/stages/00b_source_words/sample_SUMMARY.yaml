@@ -81,19 +81,16 @@ tables:
   kaikki_plwiktionary/sample_records.tsv:
     path: kaikki_plwiktionary/sample_records.tsv
     storage: git
-    rows: 100
-    bytes: 154648
-    sha256: 457de2b79019d5a7aeb42193a2744d048ab2eeb62113a898981be6b5d0fd9887
+    rows: 108
+    bytes: 179516
+    sha256: 213c6771136347b7420bf3890929594823c3513eaf900558da5955f56667bbf1
     columns:
-    - antonyms.word
     - etymology_links
     - etymology_texts
     - forms.form
     - forms.tags
     - forms.sense_index
     - forms.raw_tags
-    - hypernyms.word
-    - hyponyms.word
     - pos
     - pos_title
     - raw_tags
@@ -107,7 +104,6 @@ tables:
     - senses.tags
     - senses.form_of
     - senses.categories
-    - synonyms.word
     - tags
     - word
     - dataset
