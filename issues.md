@@ -933,7 +933,16 @@ Proponowany układ: `constants.py`; `dataclasses.py` (`StageSpec`);
 
 #### REF-15 — `runner.py` (412 linii)
 
-- [ ] Podzielić na pakiet `pipeline/runner/`.
+- [x] Podzielić na pakiet `pipeline/runner/`. (Wykonano 2026-12-20:
+  pakiet `constants.py` (`STAGES`, `STAGE_DIRS`, `DEPENDENCIES`),
+  `dataclasses.py` (`PipelineOptions`, `PipelineResult`),
+  `protocols.py` (`StageResult`, `StageTask`), `stage_tasks.py`
+  (`stage_tasks`), `functions.py` (`load_source_config`, `stage_range`,
+  `execute`, `run_pipeline`) + `__init__.py` z re-eksportem publicznego
+  API; łatanie `code_fingerprint`/`stage_parameters` przepięte na
+  `runner.functions`; importy używane tylko w adnotacjach przeniesione
+  do bloków `TYPE_CHECKING` (reguła ruff TC001; adnotacje leniwe w
+  Pythonie 3.14).)
 
 Zawartość: stałe (`STAGES`, `STAGE_DIRS`, `DEPENDENCIES`), klasy danych
 `PipelineOptions` i `PipelineResult`, dwa `Protocol` (`StageResult`,

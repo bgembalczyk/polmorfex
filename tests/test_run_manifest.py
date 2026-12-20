@@ -15,14 +15,17 @@ from polmorfex.core.paths import (
     SOURCE_WORDS_DIRNAME,
     WORDS_DIRNAME,
 )
-from polmorfex.pipeline import runner
 from polmorfex.pipeline.run_manifest import (
     CODE_GROUPS,
     PACKAGE,
     code_fingerprint,
     stage_parameters,
 )
-from polmorfex.pipeline.runner import PipelineOptions, run_pipeline
+from polmorfex.pipeline.runner import (
+    PipelineOptions,
+    run_pipeline,
+)
+from polmorfex.pipeline.runner import functions as runner_functions
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
     export,
@@ -154,7 +157,7 @@ def test_changed_code_and_parameters_block_resume(
     original_code = code_fingerprint
     with monkeypatch.context() as patch:
         patch.setattr(
-            runner,
+            runner_functions,
             "code_fingerprint",
             lambda stage: "changed" if stage == "01" else original_code(stage),
         )
@@ -168,7 +171,7 @@ def test_changed_code_and_parameters_block_resume(
             result["sample_modulus"] = 999
         return result
 
-    monkeypatch.setattr(runner, "stage_parameters", changed)
+    monkeypatch.setattr(runner_functions, "stage_parameters", changed)
     with pytest.raises(ValueError, match="Stage 01: parameters mismatch"):
         run_pipeline(replace(opts, from_stage="02", to_stage="02"))
 
