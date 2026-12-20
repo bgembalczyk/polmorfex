@@ -525,21 +525,27 @@ OBSERVATORIUM_LABELS = (
 
 # The columns ``label.value`` of the fields that are accepted but not
 # kept, as Stage 00c reads only the headword.
-OBSERVATORIUM_SKIP = tuple(
-    f"{label}.text"
-    for label in (
-        "Hasło opublikowane",
-        "Opracowanie hasła",
-        "Zgłoszenie hasła",
-        "Hasło zgłoszone",
-        "Hasło zaktualizowane",
-        "Aktualizacja hasła",
-        "Wymowa",
-        "Informacja o wartościowaniu",
-        "Informacja o typie kontaktu",
-        "Kolokacje",
-        "Przykłady użycia",
-    )
+OBSERVATORIUM_DROPPED_LABELS = (
+    "Hasło opublikowane",
+    "Opracowanie hasła",
+    "Zgłoszenie hasła",
+    "Hasło zgłoszone",
+    "Hasło zaktualizowane",
+    "Aktualizacja hasła",
+)
+OBSERVATORIUM_SKIP = (
+    *(f"{label}.text" for label in OBSERVATORIUM_DROPPED_LABELS),
+    *(f"{label}.html" for label in OBSERVATORIUM_DROPPED_LABELS),
+    *(
+        f"{label}.text"
+        for label in (
+            "Wymowa",
+            "Informacja o wartościowaniu",
+            "Informacja o typie kontaktu",
+            "Kolokacje",
+            "Przykłady użycia",
+        )
+    ),
 )
 
 UD_FEATURES = (

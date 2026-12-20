@@ -634,10 +634,12 @@ def test_dropped_columns_are_not_in_the_tables() -> None:
     uw = ["fields", "headword", "id", "senses", "tags", "url", "dataset"]
     columns = LIFTS["obserwatorium_uw"].columns_of(uw)
     assert columns[:3] == [
-        "fields.Hasło opublikowane.html",
-        "fields.Opracowanie hasła.html",
-        "fields.Zgłoszenie hasła.html",
+        "fields.Odsyłacze.text",
+        "fields.Odsyłacze.html",
+        "fields.Informacje dodatkowe.text",
     ]
+    assert "fields.Hasło opublikowane.html" not in columns
+    assert "fields.Aktualizacja hasła.html" not in columns
     assert "fields.Odsyłacze.text" in columns
     assert "fields.Wymowa.text" not in columns
     assert columns[-5:] == [
@@ -647,7 +649,7 @@ def test_dropped_columns_are_not_in_the_tables() -> None:
         "tags.label",
         "dataset",
     ]
-    assert len(columns) == 2 * 22 - 11 + 5
+    assert len(columns) == 2 * 22 - 11 - 6 + 5
 
 
 def uw_cells(fields: str) -> dict[str, str]:
@@ -666,7 +668,7 @@ def test_observatory_fields_get_columns_by_label() -> None:
     lift = LIFTS["obserwatorium_uw"]
     fields = (
         '[{"label":"Wymowa","text":"t","html":"<p>t</p>"},'
-        '{"label":"Hasło opublikowane","text":"d"}]'
+        '{"label":"Hasło opublikowane","text":"d","html":"<p>d</p>"}]'
     )
     cells = uw_cells(fields)
     row = lift.split_cells(cells)
@@ -674,7 +676,7 @@ def test_observatory_fields_get_columns_by_label() -> None:
     assert "fields.Wymowa.text" not in row
     assert row["fields.Wymowa.html"] == '"<p>t</p>"'
     assert "fields.Hasło opublikowane.text" not in row
-    assert row["fields.Hasło opublikowane.html"] == ""
+    assert "fields.Hasło opublikowane.html" not in row
     assert row["fields.Odsyłacze.text"] == ""
     summary = lift.describe(list(cells))
     names = original_columns(list(row), lifted_columns(summary))
