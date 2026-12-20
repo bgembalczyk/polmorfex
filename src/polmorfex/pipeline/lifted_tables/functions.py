@@ -2,9 +2,11 @@
 
 import json
 from dataclasses import dataclass, field
+from pathlib import PurePath
 from typing import TYPE_CHECKING, Any, NoReturn
 
 from polmorfex.pipeline.lifted_tables.constants import (
+    DEPTHS_KEY,
     ESCAPED_KEY,
     FEATURE_SEPARATOR,
     FEATURES_KEY,
@@ -14,9 +16,12 @@ from polmorfex.pipeline.lifted_tables.constants import (
     LABEL_VALUES,
     LABELLED_KEY,
     LISTS_KEY,
+    NULLABLE_KEY,
     OBJECTS_KEY,
     OBSERVATORIUM_LABELS,
     OBSERVATORIUM_SKIP,
+    PLWN_RELATION_ATTRIBUTES,
+    PLWN_SENSE_ATTRIBUTES,
     SEPARATOR,
     UD_FEATURES,
 )
@@ -75,6 +80,13 @@ class Lift:
     skip: Keys = field(default_factory=dict)
     features: Keys = field(default_factory=dict)
     labelled: Keys = field(default_factory=dict)
+    # The lists of lists of objects (the children of the children of an
+    # XML element), by the number of levels of lists.
+    depths: dict[str, int] = field(default_factory=dict)
+    # The lists whose objects may be missing (``null``).
+    nullable: frozenset[str] = frozenset()
+    # The lifts of the tables of a source, by the name of the table.
+    tables: dict[str, Lift] = field(default_factory=dict)
 
     def keys_of(self, name: str) -> tuple[str, ...] | None:
         """Return the keys lifted from the column ``name``, if any."""
@@ -138,6 +150,10 @@ class Lift:
 
         found: dict[str, Any] = {
             LISTS_KEY: {k: v for k, v in self.lists.items() if present(k)},
+            DEPTHS_KEY: {k: v for k, v in self.depths.items() if present(k)},
+            NULLABLE_KEY: sorted(
+                name for name in self.nullable if present(name)
+            ),
             OBJECTS_KEY: {k: v for k, v in self.objects.items() if present(k)},
             FEATURES_KEY: {
                 k: v for k, v in self.features.items() if present(k)
@@ -157,6 +173,19 @@ class Lift:
                 self.spread(name, cell, row)
         return row
 
+    def spread_list(self, name: str, cell: str, row: dict[str, str]) -> None:
+        """Spread the objects of a list column over its key columns."""
+        keys = self.lists[name]
+        if not cell:
+            row.update({part(name, key): "" for key in keys})
+            return
+        objects = json.loads(cell)
+        depth = self.depths.get(name, 1)
+        allowed = {*keys, *self.skip.get(name, ())}
+        check_objects(objects, allowed, depth, nullable=name in self.nullable)
+        for key in keys:
+            row[part(name, key)] = json_text(pick(objects, key, depth))
+
     def spread(
         self,
         name: str,
@@ -172,8 +201,7 @@ class Lift:
         """
         found: dict[str, str] = {}
         if name in self.lists:
-            skipped = self.skip.get(name, ())
-            spread_list(name, cell, self.lists[name], skipped, found)
+            self.spread_list(name, cell, found)
         elif name in self.labelled:
             skipped = self.skip.get(name, ())
             spread_labelled(name, cell, self.labelled[name], skipped, found)
@@ -198,29 +226,43 @@ class Lift:
             self.spread(column, value, row, nested=True)
 
 
-def spread_list(
-    name: str,
-    cell: str,
-    keys: tuple[str, ...],
-    skipped: tuple[str, ...],
-    row: dict[str, str],
+def check_objects(
+    value: object,
+    allowed: set[str],
+    depth: int,
+    *,
+    nullable: bool,
 ) -> None:
-    """Spread the objects of one list column over its key columns."""
-    if not cell:
-        row.update({part(name, key): "" for key in keys})
-        return
-    objects = json.loads(cell)
-    if not isinstance(objects, list):
-        refuse(objects)
-    for item in objects:
+    """Refuse the objects of a list that the columns would not keep.
+
+    The items of a list that is ``depth`` levels deep are lists, or
+    ``null`` where an element has no such list. The objects at the
+    bottom may be ``null`` if the list is ``nullable``.
+    """
+    if depth == 0:
+        if value is None and nullable:
+            return
         if (
-            not isinstance(item, dict)
-            or not item.keys() <= {*keys, *skipped}
-            or None in item.values()
+            not isinstance(value, dict)
+            or not value.keys() <= allowed
+            or None in value.values()
         ):
-            refuse(item)
-    for key in keys:
-        row[part(name, key)] = json_text([item.get(key) for item in objects])
+            refuse(value)
+        return
+    if not isinstance(value, list):
+        refuse(value)
+    for item in value:
+        if item is not None or depth == 1:
+            check_objects(item, allowed, depth - 1, nullable=nullable)
+
+
+def pick(value: object, key: str, depth: int) -> object:
+    """Return the values of ``key`` in the objects of ``value``."""
+    if depth == 0:
+        return value.get(key) if isinstance(value, dict) else None
+    if not isinstance(value, list):
+        return None
+    return [pick(item, key, depth - 1) for item in value]
 
 
 def check_labelled(
@@ -382,7 +424,13 @@ def join_column(
     if name in features:
         return join_features(parts, name, keys, nested=nested)
     if name in lists:
-        return join_list(parts, name, keys)
+        return join_list(
+            parts,
+            name,
+            keys,
+            depth=summary.get(DEPTHS_KEY, {}).get(name, 1),
+            nullable=name in summary.get(NULLABLE_KEY, ()),
+        )
     text = join_object(parts, name, keys)
     if nested and text == "{}":
         return ""
@@ -432,24 +480,38 @@ def join_features(
     )
 
 
-def join_list(cells: dict[str, str], name: str, keys: Sequence[str]) -> str:
+def build(values: Mapping[str, Any], depth: int, *, nullable: bool) -> object:
+    """Rebuild objects nested ``depth`` levels deep from their keys."""
+    if depth == 0:
+        item = {key: v for key, v in values.items() if v is not None}
+        return item or None if nullable else item
+    lists = [v for v in values.values() if v is not None]
+    if not lists:
+        return None
+    return [
+        build(
+            {key: v[index] if v else None for key, v in values.items()},
+            depth - 1,
+            nullable=nullable,
+        )
+        for index in range(len(lists[0]))
+    ]
+
+
+def join_list(
+    cells: dict[str, str],
+    name: str,
+    keys: Sequence[str],
+    *,
+    depth: int = 1,
+    nullable: bool = False,
+) -> str:
     """Rebuild a list of objects from the lists of its keys."""
     values: dict[str, Any] = {
         key: json.loads(cells[part(name, key)] or "null") for key in keys
     }
-    if all(items is None for items in values.values()):
-        return ""
-    count = len(next(v for v in values.values() if v is not None))
-    return json_text(
-        [
-            {
-                key: items[index]
-                for key, items in values.items()
-                if items[index] is not None
-            }
-            for index in range(count)
-        ]
-    )
+    objects = build(values, depth, nullable=nullable)
+    return "" if objects is None else json_text(objects)
 
 
 def join_object(cells: dict[str, str], name: str, keys: Sequence[str]) -> str:
@@ -492,6 +554,59 @@ LIFTS = {
         },
         skip={"record": ("tag", "text", "tail")},
     ),
+    "plwordnet": Lift(
+        tables={
+            # The lemma is in ``written_form`` and ``part_of_speech``,
+            # and the senses and their relations are in the children.
+            "lexical_entries": Lift(
+                lists={
+                    "record.children": ("tag", "attributes", "children"),
+                    "record.children.attributes": PLWN_SENSE_ATTRIBUTES,
+                    "record.children.children": ("tag", "attributes", "text"),
+                    "record.children.children.attributes": (
+                        PLWN_RELATION_ATTRIBUTES
+                    ),
+                },
+                objects={"record": ("children",)},
+                skip={
+                    "record": ("tag", "attributes", "text", "tail"),
+                    "record.children": ("text", "tail"),
+                    "record.children.attributes": (
+                        "writtenForm",
+                        "partOfSpeech",
+                    ),
+                    "record.children.children": ("tail",),
+                },
+                depths={
+                    "record.children.children": 2,
+                    "record.children.children.attributes": 2,
+                },
+                nullable=frozenset(
+                    {
+                        "record.children.attributes",
+                        "record.children.children.attributes",
+                    }
+                ),
+            ),
+            # The definitions, examples and relations of a synset.
+            "synsets": Lift(
+                lists={
+                    "record.children": ("tag", "attributes", "text"),
+                    "record.children.attributes": PLWN_RELATION_ATTRIBUTES,
+                },
+                objects={
+                    "record": ("attributes", "children"),
+                    "record.attributes": ("ili", "partOfSpeech"),
+                },
+                skip={
+                    "record": ("tag", "text", "tail"),
+                    "record.attributes": ("id",),
+                    "record.children": ("tail",),
+                },
+                nullable=frozenset({"record.children.attributes"}),
+            ),
+        }
+    ),
     "polish_wfn": Lift(frozenset({"field_3", "field_4"})),
     "wiktionary_prefixes": Lift(frozenset({"revid_en", "revid_pl"})),
     "wiktionary_suffixes": Lift(frozenset({"revid_en", "revid_pl"})),
@@ -513,6 +628,12 @@ LIFTS = {
 }
 
 
-def splitter(source: str) -> Splitter:
-    """Return the function that splits the rows of ``source``."""
-    return LIFTS[source].split_cells
+def lift_of(source: str, path: str = "") -> Lift:
+    """Return the lift of the table at ``path`` of ``source``."""
+    lift = LIFTS[source]
+    return lift.tables.get(PurePath(path).stem, lift)
+
+
+def splitter(source: str, path: str = "") -> Splitter:
+    """Return the function that splits the rows of a table."""
+    return lift_of(source, path).split_cells

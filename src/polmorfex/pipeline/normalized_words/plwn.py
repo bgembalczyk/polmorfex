@@ -87,7 +87,8 @@ def plwn(rows: Iterable[Row]) -> Iterator[Normalized]:
                 "source_field",
             )
         }
-        elem = element(json.loads(first["entry"]))
+        # Stage 00b does not keep the tag of the root element.
+        elem = element({"tag": "LexicalEntry", **json.loads(first["entry"])})
         diminutive = False
         senses = []
         for number, sense in enumerate(elem.findall("Sense"), start=1):
@@ -196,7 +197,7 @@ def plwn_relations(found: Collected) -> Iterator[Normalized]:
     for sid, (_, payload, origin) in sorted(
         found.synsets.items(), key=lambda item: item[1][0]
     ):
-        synset = element(json.loads(payload))
+        synset = element({"tag": "Synset", **json.loads(payload)})
         hypernyms = []
         relations = []
         for rel in synset.findall("SynsetRelation"):
