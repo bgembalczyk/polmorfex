@@ -1,7 +1,7 @@
 """Functions of the ``derivational_segmentation`` stage."""
 
 import time
-from collections import Counter, defaultdict
+from collections import Counter
 from contextlib import ExitStack
 from typing import TYPE_CHECKING
 
@@ -10,7 +10,6 @@ from polmorfex.core.io import (
     TsvSampling,
     atomic_stage,
     prepare_output_dir,
-    read_columns,
     sample_path_of,
     write_count_table,
     write_summary_yaml,
@@ -19,22 +18,16 @@ from polmorfex.core.io import (
 from polmorfex.core.morphology import (
     INTERFIXES,
     MORPH_SEPARATOR,
-    SplitReason,
     render_cuts,
-    split_prefix,
-    split_suffix,
 )
 from polmorfex.core.paths import (
-    AMBIGUOUS_FILENAME,
     DERIVATIONAL_SEG_DIRNAME,
-    DERIVATIONS_FILENAME,
     NO_CUT_FILENAME,
 )
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import (
     SourceFlag,
     format_sources,
-    mask_from_csv,
     public_source_mask,
 )
 
@@ -67,32 +60,7 @@ def affixed_pairs(
     path: Path, relation: str, sources_column: str
 ) -> Iterator[Pair]:
     """Yield the affixed word pairs of one relation table."""
-    columns = (
-        "word",
-        "base_lemma",
-        "morpheme",
-        "affix_type",
-        sources_column,
-    )
-    for word, base, morpheme, affix_type, sources in read_columns(
-        path, columns
-    ):
-        if affix_type == "suffix":
-            split = split_suffix(word, base, morpheme)
-        elif affix_type == "prefix":
-            split = split_prefix(word, base, morpheme)
-        else:
-            msg = f"Unsupported affix_type '{affix_type}' in {path}"
-            raise ValueError(msg)
-        yield Pair(
-            word,
-            base,
-            relation,
-            morpheme,
-            affix_type,
-            split,
-            mask_from_csv(sources),
-        )
+    return Pair.from_table(path, relation, sources_column)
 
 
 def classify_direct_word(
@@ -312,23 +280,7 @@ def sort_words(
 
 def record_cuts(pair: Pair, split: Split, cut_sets: CutSets) -> None:
     """Record the cuts of ``pair`` in ``cut_sets``."""
-    word_cut, base_cut = split
-    cut_sets.all_words.add(pair.word)
-    cut_sets.word_sources[pair.word] |= pair.sources
-    if pair.sources != SourceFlag.POLISH_WFN:
-        cut_sets.all_words.add(pair.base)
-        cut_sets.word_sources[pair.base] |= pair.sources
-    else:
-        cut_sets.wfn_bases.add(pair.base)
-    if 0 < word_cut < len(pair.word):
-        cut_sets.direct_sources[pair.word] |= pair.sources
-        if pair.affix_type == "prefix":
-            cut_sets.direct_prefix[pair.word].add(word_cut)
-        else:
-            cut_sets.direct_suffix[pair.word].add(word_cut)
-    if 0 < base_cut < len(pair.base):
-        cut_sets.base_end[pair.base].add(base_cut)
-        cut_sets.base_sources[pair.base] |= pair.sources
+    cut_sets.record(pair, split)
 
 
 def collect_cuts(
@@ -336,55 +288,8 @@ def collect_cuts(
     alternations: SampledTsvWriter,
 ) -> tuple[CutSets, Counter[str], Counter[str]]:
     """Collect cuts for pairs; unsplittable pairs go to alternations."""
-    segmented: Counter[str] = Counter()
-    linguistic: Counter[str] = Counter()
-    cut_sets = CutSets(
-        all_words=set(),
-        direct_prefix=defaultdict(set),
-        direct_suffix=defaultdict(set),
-        base_end=defaultdict(set),
-        wfn_bases=set(),
-        word_sources=defaultdict(int),
-        direct_sources=defaultdict(int),
-        base_sources=defaultdict(int),
-    )
-    sources = (
-        affixed_pairs(
-            opts.word_relations_dir / DERIVATIONS_FILENAME,
-            "derivation",
-            "sources",
-        ),
-        affixed_pairs(
-            opts.word_relations_dir / AMBIGUOUS_FILENAME,
-            "ambiguous",
-            "derivation_sources",
-        ),
-    )
-    for pairs in sources:
-        for pair in pairs:
-            split = pair.split
-            if MORPH_SEPARATOR in pair.word or MORPH_SEPARATOR in pair.base:
-                split = SplitReason.PLUS_IN_WORD
-            if isinstance(split, SplitReason):
-                linguistic[split.value] += 1
-                alternations.write(
-                    (
-                        pair.word,
-                        pair.base,
-                        pair.relation,
-                        pair.morpheme,
-                        pair.affix_type,
-                        split.value,
-                    ),
-                    sources=pair.sources,
-                    sampled=in_canary_sample(
-                        pair.word, opts.alternation_sample_modulus
-                    ),
-                )
-                continue
-            segmented[pair.relation] += 1
-            record_cuts(pair, split, cut_sets)
-    return cut_sets, segmented, linguistic
+    cut_sets = CutSets.collect(opts, alternations)
+    return cut_sets, cut_sets.segmented, cut_sets.linguistic
 
 
 def segmentation_summary(ctx: SegmentationContext) -> dict[str, object]:
@@ -471,7 +376,7 @@ def segment_derivations(
         tables, alternations = open_segmentation_tables(
             stack, out, public_sources
         )
-        cut_sets, segmented, linguistic = collect_cuts(opts, alternations)
+        cut_sets = CutSets.collect(opts, alternations)
         morph_counts: dict[str, Counter[str]] = {
             name: Counter() for name in MORPH_LISTS
         }
@@ -483,7 +388,7 @@ def segment_derivations(
         )
 
     # Write deferred and uncut tables
-    wfn_bases = sorted(cut_sets.wfn_bases - cut_sets.all_words)
+    wfn_bases = cut_sets.wfn_only_bases()
     deferred = write_deferred_tables(
         out, public_sources, opts.sample_modulus, sorted_out, wfn_bases
     )
@@ -499,8 +404,8 @@ def segment_derivations(
     )
 
     counts = SegmentationCounts(
-        segmented=dict(segmented),
-        linguistic=dict(sorted(linguistic.items())),
+        segmented=dict(cut_sets.segmented),
+        linguistic=dict(sorted(cut_sets.linguistic.items())),
         ambiguous_cuts=dict(sorted(sorted_out.ambiguous_reasons.items())),
         words_with_several_cuts=len(sorted_out.several),
         words_with_no_cut=len(sorted_out.uncut),
