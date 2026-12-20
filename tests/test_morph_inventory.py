@@ -3,13 +3,18 @@
 from typing import TYPE_CHECKING
 
 import pytest
-import yaml
 
+from polmorfex.core.io import load_yaml
 from polmorfex.pipeline import (
     MorphInventoryOptions,
     PipelineOptions,
     build_morph_inventory,
     run_pipeline,
+)
+from polmorfex.pipeline.typed_segments import (
+    TypedSegmentRow,
+    TypedSegmentsWriter,
+    iter_typed_segments,
 )
 from tests.test_base_lemmas_and_relations import create_fixture_sources
 from tests.test_helpers import write_tsv
@@ -386,7 +391,7 @@ def test_morph_inventory_tables(tmp_path: Path) -> None:
     assert roles[("o",)]["suffix_words"] == "1"
     assert roles[("o",)]["clitic_words"] == "0"
 
-    summary = yaml.safe_load(result.summary_path.read_text(encoding="utf-8"))
+    summary = load_yaml(result.summary_path.read_text(encoding="utf-8"))
     assert summary["stage"] == "04_morphs"
     assert summary["pipeline_coverage"]["supported_word_rows"] == len(words)
     assert summary["morph_inventory"]["interfixes"]["morphs"] == ["o"]
@@ -483,9 +488,7 @@ def test_pipeline_selected_sources_and_resume(tmp_path: Path) -> None:
     )
     assert tuple(result.stages) == ("00a", "00b", "00c")
     for stage in result.stages.values():
-        summary = yaml.safe_load(
-            stage.summary_path.read_text(encoding="utf-8")
-        )
+        summary = load_yaml(stage.summary_path.read_text(encoding="utf-8"))
         assert set(summary["tables"]) == selected
     resumed = run_pipeline(
         PipelineOptions(
@@ -517,3 +520,34 @@ def test_pipeline_selected_sources_and_resume(tmp_path: Path) -> None:
                 from_stage="01",
             )
         )
+
+
+def test_typed_segments_merge_sorted_streams(tmp_path: Path) -> None:
+    """Merge sorted runs using Parquet file metadata."""
+    path = tmp_path / "typed_segments.parquet"
+    writer = TypedSegmentsWriter(path)
+    for word in ("kot", "zamek", "dom"):
+        if word == "dom":
+            writer.mark_stream_boundary()
+        writer.write(
+            TypedSegmentRow(
+                word=word,
+                base_lemma=word,
+                analysis_source="03d_inflection",
+                is_citation=True,
+                proper=False,
+                pos="",
+                source_mask=0,
+                nkjp1m_freq=0,
+                tags="",
+                zero_ending=False,
+                has_infl_prefix=False,
+                segments=(),
+            )
+        )
+    writer.close()
+    assert [row.word for row in iter_typed_segments(path)] == [
+        "dom",
+        "kot",
+        "zamek",
+    ]

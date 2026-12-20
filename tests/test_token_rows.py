@@ -4,8 +4,8 @@ import json
 from typing import TYPE_CHECKING, Any
 
 import pytest
-import yaml
 
+from polmorfex.core.io import dump_yaml, load_yaml
 from polmorfex.pipeline.ccpl_table import (
     TOKEN_ROWS,
     split_record,
@@ -151,7 +151,7 @@ def write_nkjp(root: Path, sentences: list[dict[str, Any]]) -> None:
         "json_columns": NKJP_COLUMNS,
     }
     (root / "SUMMARY.yaml").write_text(
-        yaml.safe_dump({"tables": {"nkjp1m": {"nkjp1m": {"records": table}}}}),
+        dump_yaml({"tables": {"nkjp1m": {"nkjp1m": {"records": table}}}}),
         encoding="utf-8",
     )
 
@@ -192,7 +192,7 @@ def export_nkjp(tmp_path: Path) -> tuple[Path, dict[str, Any]]:
         )
     )
     directory = result.summary_path.parent
-    summary = yaml.safe_load((directory / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
     return directory, summary["tables"]["nkjp1m"]
 
 
@@ -279,7 +279,7 @@ def write_ccpl(root: Path, records: list[dict[str, Any]]) -> None:
         "json_columns": ["record"],
     }
     (root / "SUMMARY.yaml").write_text(
-        yaml.safe_dump({"tables": {"ccpl": {name: {"records": table}}}}),
+        dump_yaml({"tables": {"ccpl": {name: {"records": table}}}}),
         encoding="utf-8",
     )
 
@@ -326,7 +326,7 @@ def test_ccpl_words_are_found_from_the_rows_of_tokens(
         )
     )
     directory = result.summary_path.parent
-    summary = yaml.safe_load((directory / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
     tables = summary["tables"]["ccpl"]
     scratch = tmp_path / "scratch"
     scratch.mkdir()

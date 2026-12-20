@@ -5,8 +5,8 @@ from typing import TYPE_CHECKING
 import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
-import yaml
 
+from polmorfex.core.io import dump_yaml, load_yaml
 from polmorfex.pipeline import parsed_parquet
 from polmorfex.pipeline.normalized_words import ADAPTERS
 from polmorfex.pipeline.parsed_parquet import (
@@ -103,7 +103,7 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     (native / "SUMMARY.yaml").write_text(
-        yaml.safe_dump(
+        dump_yaml(
             {
                 "tables": {
                     "morphynet": {
@@ -141,7 +141,7 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
     assert "source_file" not in rows[0]
     assert [row["form"] for row in rows] == ["kot", "kotek"]
     # Only the columns with a value are in the table and its sample.
-    summary = yaml.safe_load(result.summary_path.read_text(encoding="utf-8"))
+    summary = load_yaml(result.summary_path.read_text(encoding="utf-8"))
     kept = summary["tables"]["morphynet"]["columns"]
     assert pq.read_schema(path).names == kept
     assert {"form", "token", "form_key", "sources"} <= set(kept)

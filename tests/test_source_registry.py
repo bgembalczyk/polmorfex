@@ -7,9 +7,9 @@ import gzip
 from pathlib import Path
 
 import pytest
-import yaml
 
 from polmorfex.cli import build_parser, chosen_sources, main
+from polmorfex.core.io import load_yaml
 from polmorfex.core.paths import WORD_RELATIONS_DIRNAME
 from polmorfex.core.source_flags import (
     DISABLED_BY_DEFAULT,
@@ -181,7 +181,7 @@ def run_to_relations(
         )
     )
     directory = stages / WORD_RELATIONS_DIRNAME
-    summary = yaml.safe_load(
+    summary = load_yaml(
         (directory / "SUMMARY.yaml").read_text(encoding="utf-8")
     )
     rows = {

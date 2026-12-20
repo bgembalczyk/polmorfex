@@ -190,3 +190,46 @@ wszystkich badanych kategorii):
   (2 812 EN) i `alt_of.extra` (2 507 EN) w `Sense.fields`.
 - Rozmiar Parquet 00c: `kaikki_enwiktionary` 83,16 MB (`2 090 806`
   wierszy), `kaikki_plwiktionary` 74,40 MB (`2 107 227` wierszy).
+
+## Hasła wielowyrazowe Obserwatorium UW (2026-12-20)
+
+W 00b jest 2 903 haseł, a wcześniej do 00c trafiało 2 184. Funkcja
+`uw_entries` odrzucała 719 haseł wielowyrazowych, ponieważ `single_word`
+zwraca dla nich pusty wynik. Po poprawce wszystkie 2 903 hasła mają
+wiersz w `entries.parquet`; 719 wierszy ma `form=""`, pusty `lemma`
+i oryginalną frazę w `Analysis.form`, tak jak Kaikki.
+
+Znaczenia, etymologia, pola (w tym „Informacja słowotwórcza”), etykiety
+i relacje `see_also` oraz `variant` fraz pozostają w 00c. Relacje fraz
+są przechowywane w zagnieżdżonym `relations`, a płaskie `links` dotyczą
+haseł jednowyrazowych, dzięki czemu etap 02 nie tworzy par słów z fraz.
+Wszystkie 2 184 dotychczasowe wiersze mają identyczne wartości.
+
+### Weryfikacja etapów 01–04
+
+Przebudowa wyłącznie UW w kopii reflink danych i porównanie SHA-256
+wszystkich tabel TSV i Parquet (w tym próbek i raportów) dało:
+
+| Etap | Poprzednie tabele | Identyczne | Różnice |
+| --- | ---: | ---: | --- |
+| 01 | 24 | 24 | nowy `lemma_index.parquet` (AUD-12, `bdb3835`) |
+| 02 | 48 | 47 | `removed/relation_outside_word_list.tsv` |
+| 03a | 2 | 2 | — |
+| 03b | 24 | 24 | — |
+| 03c | 6 | 6 | — |
+| 03d | 24 | 24 | nowy `typed_segments.parquet` (AUD-14, `da2c513`) |
+| 04 | 20 | 20 | — |
+
+Różnica w raporcie 02 to usunięcie 37 odrzuconych relacji Kaikki EN
+z pustym `word` przez istniejący REF-155 (`776b3c8`), niezależna od UW.
+Projekcje UW w 01 (`facts`, `counts`) i klucze relacji w 02 są
+identyczne; 963 dodatkowe szczegóły `relations` nie mają dopasowania
+do kluczy relacji z poprzedniego 02. Wszystkie aktywne tabele TSV
+01–04 są identyczne.
+
+Polecenie `run --from-stage 01` odrzuciło kopię z powodu różnicy
+odcisku kodu 00a po scaleniu gałęzi. Wykonano indywidualne funkcje
+etapów na tej samej kopii, bez modyfikacji manifestów w głównym drzewie.
+Pierwsze 04 ujawniło błąd czytnika `typed_segments.parquet`; poprawka
+`57f227b` umożliwiła scalenie strumieni według metadanych pliku
+i ponowiony etap 04 wygenerował identyczne tabele.

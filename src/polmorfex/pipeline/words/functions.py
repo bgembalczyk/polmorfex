@@ -25,7 +25,6 @@ from polmorfex.core.morphology import canonical_word, clean, clean_word
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import (
     LEMMA_INDEX_FILENAME,
-    WORDS_DIRNAME,
     WORDS_FILENAME,
 )
 from polmorfex.core.sampling import in_canary_sample
@@ -528,32 +527,7 @@ def write_removed_tables(
     removed: Removed,
 ) -> list[dict[str, object]]:
     """Write the words each filter removed; return their summaries."""
-    out = opts.output_dir
-    rule_summaries: list[dict[str, object]] = []
-    for rule in WORD_LIST_FILTERS:
-        rows = sorted(removed[rule.name])
-        summary, _ = write_table(
-            (
-                out / "removed" / f"{rule.name}.tsv",
-                sample_path_of(out / "removed" / f"{rule.name}.tsv"),
-            ),
-            ("word", "sources"),
-            (
-                (f"{word}\t{sources}", f"{word}\t{shown}" if shown else "")
-                for word, sources, shown in rows
-            ),
-            opts.sample_modulus,
-            out,
-        )
-        rule_summaries.append(
-            {
-                "name": rule.name,
-                "description": rule.description,
-                "removed_count": len(rows),
-                **summary,
-            }
-        )
-    return rule_summaries
+    return MergedWords({}, 0, Counter(), removed).write_removed_tables(opts)
 
 
 def words_summary(
@@ -563,23 +537,12 @@ def words_summary(
     rule_summaries: list[dict[str, object]],
 ) -> dict[str, object]:
     """Build the ``SUMMARY.yaml`` content of the stage."""
-    return {
-        "stage": WORDS_DIRNAME,
-        "description": (
-            "Every unique lowercased word of every source, with the "
-            "metadata of all sources merged: one column per kind of "
-            "information, values joined by '|'."
-        ),
-        "tables": {"words": merged.table},
-        "stats": {
-            "total_words": total_words,
-            "words_listed_as_lemma": merged.stats["lemmas"],
-            "total_removed_unique": total_removed,
-            "per_source": counts_with_prefix(merged.stats, "source:"),
-            "only_in_source": counts_with_prefix(merged.stats, "only:"),
-        },
-        "removed": {"rules": rule_summaries},
-    }
+    summary = merged.summary(rule_summaries, counts_with_prefix)
+    stats = summary["stats"]
+    if isinstance(stats, dict):
+        stats["total_words"] = total_words
+        stats["total_removed_unique"] = total_removed
+    return summary
 
 
 @atomic_stage(WordsOptions)
@@ -609,18 +572,19 @@ def collect_words(options: WordsOptions | None = None) -> WordsResult:
             "analyses",
         ),
     )
-    merged = merge_source_batches(
-        opts, inputs, workers, public_source_ids(opts.sources_dir)
+    merged = MergedWords.build(
+        partial(
+            merge_source_batches,
+            opts,
+            inputs,
+            workers,
+            public_source_ids(opts.sources_dir),
+        )
     )
-    rule_summaries = write_removed_tables(opts, merged.removed)
-    total_removed = len(
-        {row[0] for rows in merged.removed.values() for row in rows}
-    )
-    total_words = merged.table["rows"]
-    assert isinstance(total_words, int)  # noqa: S101
+    rule_summaries = merged.write_removed_tables(opts)
     write_summary_yaml(
         summary_path,
-        words_summary(merged, total_words, total_removed, rule_summaries),
+        merged.summary(rule_summaries, counts_with_prefix),
         # Counts only, so the effect of a source shows in Git.
         public_keys=("stats",),
     )
@@ -628,8 +592,8 @@ def collect_words(options: WordsOptions | None = None) -> WordsResult:
         data_path=out / WORDS_FILENAME,
         sample_path=sample_path_of(out / WORDS_FILENAME),
         summary_path=summary_path,
-        total_words=total_words,
-        total_removed=total_removed,
+        total_words=merged.total_words,
+        total_removed=merged.total_removed,
         sample_rows=merged.sample_rows,
         elapsed_seconds=round(time.perf_counter() - t0, 2),
         workers=workers,

@@ -1,7 +1,6 @@
 """Reading and writing helpers for stage TSV and YAML files."""
 
 import hashlib
-from operator import itemgetter
 from typing import TYPE_CHECKING, Any, TextIO, cast
 
 import pyarrow as pa
@@ -89,7 +88,7 @@ def prepare_output_dir(output_dir: Path) -> Path:
     return summary_path
 
 
-def load_yaml(text: str) -> Any:  # noqa: ANN401
+def load_yaml(text: str | bytes) -> Any:  # noqa: ANN401
     """Parse ``text`` using LibYAML ``CSafeLoader`` when available."""
     if hasattr(yaml, "CSafeLoader"):
         return yaml.load(text, Loader=yaml.CSafeLoader)
@@ -146,39 +145,11 @@ def read_tsv_header(path: Path) -> list[str]:
         return split_tsv_line(handle.readline())
 
 
-def read_columns(
+def _arrow_tsv_options(
     tsv_path: Path,
     names: Sequence[str],
-) -> Iterator[tuple[str, ...]]:
-    """Yield the requested columns of each row, found by header name."""
-    with tsv_path.open("r", encoding="utf-8") as handle:
-        header = split_tsv_line(handle.readline())
-        missing = [name for name in names if name not in header]
-        if missing:
-            msg = f"{tsv_path} lacks columns: {', '.join(missing)}"
-            raise ValueError(msg)
-        indexes = [header.index(name) for name in names]
-        # Millions of rows: itemgetter beats a generator per row, but
-        # returns a bare value for a single index.
-        pick: Callable[[list[str]], tuple[str, ...]] = (
-            itemgetter(*indexes)
-            if len(indexes) > 1
-            else lambda parts: (parts[indexes[0]],)
-        )
-        width = len(header)
-        for number, line in enumerate(handle, start=2):
-            parts = split_tsv_line(line)
-            if len(parts) != width:
-                msg = f"Malformed row at {tsv_path}:{number}"
-                raise ValueError(msg)
-            yield pick(parts)
-
-
-def read_tsv_columns_arrow(
-    tsv_path: Path,
-    names: Sequence[str],
-) -> pa.Table:
-    """Read selected TSV columns as a PyArrow table of UTF-8 strings."""
+) -> tuple[pacsv.ParseOptions, pacsv.ConvertOptions]:
+    """Validate TSV header and return Arrow CSV reader options."""
     header = read_tsv_header(tsv_path)
     missing = [name for name in names if name not in header]
     if missing:
@@ -196,10 +167,57 @@ def read_tsv_columns_arrow(
         strings_can_be_null=False,
         null_values=[],
     )
+    return parse_opts, convert_opts
+
+
+def read_tsv_batches_arrow(
+    tsv_path: Path,
+    names: Sequence[str],
+) -> Iterator[pa.RecordBatch]:
+    """Stream selected TSV columns as Arrow ``RecordBatch``es."""
+    parse_opts, convert_opts = _arrow_tsv_options(tsv_path, names)
+    read_opts = pacsv.ReadOptions(
+        use_threads=False,
+        block_size=4 * 1024 * 1024,
+    )
+    try:
+        with pacsv.open_csv(
+            tsv_path,
+            read_options=read_opts,
+            parse_options=parse_opts,
+            convert_options=convert_opts,
+        ) as reader:
+            yield from reader
+    except pa.ArrowInvalid as exc:
+        msg = f"Malformed row in {tsv_path}: {exc}"
+        raise ValueError(msg) from exc
+
+
+def read_columns(
+    tsv_path: Path,
+    names: Sequence[str],
+) -> Iterator[tuple[str, ...]]:
+    """Yield the requested columns of each row, found by header name."""
+    for batch in read_tsv_batches_arrow(tsv_path, names):
+        cols = [
+            cast("list[str]", batch.column(name).to_pylist()) for name in names
+        ]
+        yield from zip(*cols, strict=True)
+
+
+def read_tsv_columns_arrow(
+    tsv_path: Path,
+    names: Sequence[str],
+) -> pa.Table:
+    """Read selected TSV columns as a PyArrow table of UTF-8 strings."""
+    parse_opts, convert_opts = _arrow_tsv_options(tsv_path, names)
     try:
         return pacsv.read_csv(
             tsv_path,
-            read_options=pacsv.ReadOptions(use_threads=True),
+            read_options=pacsv.ReadOptions(
+                use_threads=True,
+                block_size=4 * 1024 * 1024,
+            ),
             parse_options=parse_opts,
             convert_options=convert_opts,
         )

@@ -1654,8 +1654,10 @@ Mapa dawnych zadań na pojedyncze klasy (stan przed podziałem `94d354f`)
 
 ### REF-30 — `SegmentationContext`
 
-- [ ] Rozszerzyć klasę `SegmentationContext` w
+- [x] Rozszerzyć klasę `SegmentationContext` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`724c96f`: dodano `SegmentationContext.summary()` oraz
+  `STAGE_DESCRIPTION` w `constants.py`.)
 
 Zależności — REF-59, REF-58, REF-56.
 
@@ -1884,8 +1886,10 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-36 — `CutSets`
 
-- [ ] Rozszerzyć klasę `CutSets` w
+- [x] Rozszerzyć klasę `CutSets` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`d36a2d1`: `CutSets.record`, `CutSets.collect` z licznikami
+  `segmented`/`linguistic` oraz `wfn_only_bases`.)
 
 Zależności — REF-54.
 
@@ -1923,8 +1927,10 @@ Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relat
 
 ### REF-38 — `PairAccumulator`
 
-- [ ] Rozszerzyć klasę `PairAccumulator` w
+- [x] Rozszerzyć klasę `PairAccumulator` w
   `src/polmorfex/pipeline/word_relations/dataclasses.py`.
+  (`PairAccumulator.collect` i `worker_output`; `collect_pairs`
+  deleguje w workerze multiprocessing.)
 
 - `collect_pairs` (`functions.py:85`) oblicza stan przez
   `acc.record`, pakuje tagi i wyciąga cztery pola.
@@ -1999,8 +2005,10 @@ Weryfikacja — `test_manual_segmentations.py`, `test_golden.py` (04), `test_pub
 
 ### REF-42 — `MergedWords`
 
-- [ ] Rozszerzyć klasę `MergedWords` w
+- [x] Rozszerzyć klasę `MergedWords` w
   `src/polmorfex/pipeline/words/dataclasses.py`.
+  (`c07ccc3`: `MergedWords.build`, `write_removed_tables`, `summary`,
+  `total_words`, `total_removed`.)
 
 - `merge_sources` (`functions.py:270`) i `merge_columnar`
   (358) tworzą ten sam obiekt. Fabryka `MergedWords.build`
@@ -2226,8 +2234,9 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-54 — `Pair`
 
-- [ ] Rozszerzyć klasę `Pair` w
+- [x] Rozszerzyć klasę `Pair` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`d36a2d1`: `Pair.from_table` z delegującym `affixed_pairs`.)
 
 - `affixed_pairs` (`functions.py:66`) tworzy parę na podstawie
   wiersza relacji. Przenieść do fabryki/iteratora `Pair.from_table`
@@ -2261,8 +2270,10 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-56 — `SortContext`
 
-- [ ] Rozszerzyć klasę `SortContext` w
+- [x] Rozszerzyć klasę `SortContext` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`0f04a51`: `SortContext.create`, `classify_direct_word`,
+  `sort_words`, `write_morph_tables`.)
 
 Zależności — REF-36; REF-55 jeżeli zostanie wprowadzona.
 
@@ -2282,8 +2293,9 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-57 — `SortedOutputs`
 
-- [ ] Rozszerzyć klasę `SortedOutputs` w
+- [x] Rozszerzyć klasę `SortedOutputs` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`0f04a51`: `write_several`, `write_ambiguous`, `write_uncut`.)
 
 Zależności — REF-56.
 
@@ -2300,8 +2312,9 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-58 — `DeferredSummaries`
 
-- [ ] Rozszerzyć klasę `DeferredSummaries` w
+- [x] Rozszerzyć klasę `DeferredSummaries` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`7bc8d44`: `DeferredSummaries.write` i `summary_tables`.)
 
 Zależności — REF-57.
 
@@ -2318,8 +2331,9 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-59 — `SegmentationCounts`
 
-- [ ] Rozszerzyć klasę `SegmentationCounts` w
+- [x] Rozszerzyć klasę `SegmentationCounts` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`7bc8d44`: `SegmentationCounts.from_outputs` i `summary_fields`.)
 
 Zależności — REF-36, REF-57.
 
@@ -2336,8 +2350,9 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-60 — `DerivationalSegmentationResult`
 
-- [ ] Rozszerzyć klasę `DerivationalSegmentationResult` w
+- [x] Rozszerzyć klasę `DerivationalSegmentationResult` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`724c96f`: `DerivationalSegmentationResult.from_run`.)
 
 Zależności — REF-30.
 
@@ -4536,6 +4551,159 @@ Python z innymi silnikami (rapidgzip, Arrow, Polars/DuckDB). Wyniki
 porównywać w benchmarkach AUD-07/09 z uwzględnieniem AUD-11 i REF-158.
 
 [Python concurrent.futures](https://docs.python.org/3.14/library/concurrent.futures.html).
+
+## Rozszerzenie zastosowania wybranych rozwiązań po REF-154–167 (2026-12-20)
+
+Stan po `9c57d84`. Analiza całego `src/polmorfex/` i `tests/` pod kątem
+dalszego wykorzystania rozwiązań sprawdzonych i wdrożonych w
+`REF-154`–`REF-167` (PyArrow CSV/TSV, PyArrow `RecordBatch`/Parquet/IPC,
+LibYAML `CSafeLoader`/`CSafeDumper`, szybka ścieżka Unicode NFC,
+`graphlib.TopologicalSorter`, `Executor.map(buffersize=...)` z Python
+3.14) — bez dodawania nowych zewnętrznych zależności.
+
+### REF-168 — strumieniowy `read_tsv_batches_arrow` dla `read_source_masks` i etapów 03b–04
+
+- [x] Dodać strumieniowy `read_tsv_batches_arrow` oparty o
+  `pyarrow.csv.open_csv` w `core/io/functions.py` i przenieść na niego
+  wielokolumnowe odczyty TSV.
+  (`10041f1`: `read_tsv_batches_arrow` i przełączenie `read_columns` na
+  `open_csv`; na 629 MB `words.tsv` 2 kolumny: 1,091 s vs 3,001 s
+  Python = 2,75× szybciej przy stałym RAM.)
+
+Po `REF-157` z Arrow CSV korzystają tylko `read_column_set` i
+`read_key_value_map`, natomiast ok. 25 wywołań `read_columns` nadal
+parsuje miliony wierszy w Pythonie (`split_tsv_line`):
+`core/io/functions.py:read_source_masks`,
+`inflectional_segmentation/functions.py` (`load_identity_forms`,
+`load_inflections`, `load_proper_name_inflections`, `load_chain_splits`),
+`compound_detection/functions.py`,
+`derivational_segmentation/functions.py` oraz
+`morph_inventory/functions.py` (~14 wywołań). `open_csv` zachowuje stały,
+niski narzut RAM (jak `read_columns`) przy ~2× szybszym parsowaniu C++
+i ścisłej walidacji szerokości wiersza.
+
+### REF-169 — odczyt tabel Stage 00b przez PyArrow CSV w `word_extraction`
+
+- [x] Zmierzyć i wdrożyć `pyarrow.csv.open_csv` (z `quote_char=False`
+  i projekcją kolumn) w odczycie wielomilionowych tabel TSV Stage 00b
+  w `pipeline/word_extraction/raw_records.py`.
+  (`413eac9`: `_read_tsv_records` oparte o `read_tsv_batches_arrow`;
+  na 452,7 MB `00b/sgjp/records.tsv` / 7,46 mln wierszy: 4,744 s vs
+  5,358 s Python = 1,13× szybciej.)
+
+Etap 00c czyta dziesiątki milionów wierszy TSV (SGJP, PoliMorf, NKJP1M,
+CCPL, Kaikki) pętlą Pythona po liniach. Przeniesienie odczytu na
+`open_csv` (z zachowaniem semantyki pustych komórek, ucieczek znaków
+i walidacji nagłówka) ujednolici warstwę TSV z `core/io` i ograniczy
+koszt parsowania tekstu w 00b → 00c.
+
+### REF-170 — bezpośredni odczyt `pa.RecordBatch` w pozostałych konsumentach 00c
+
+- [x] Przenieść `manual_segmentations/functions.py:read_annotations` na
+  `parsed_word_batch_inputs` i uprościć nieużywane ścieżki `EntryReader`
+  w `relations/functions.py` oraz `word_relations/functions.py`.
+  (`2d3d39f`: `read_annotations` czyta `pa.RecordBatch` przez
+  `_AnnotationRow`; zachowano `collect_pairs` używane przez testy.)
+
+Po `REF-154`/`REF-155`/`REF-158` główne ścieżki Stage 01 i 02 nie
+tworzą już obiektów `Entry`, jednak `read_annotations` nadal korzysta z
+`parsed_word_inputs` (dla kolumn `form`, `lemma`, `segmentation`, `pos`,
+`links`), a w `relations` i `word_relations` pozostały pomocnicze ścieżki
+`EntryReader` (`spill`, `collect_inflections`, `collect_pairs`).
+Ujednolicenie ograniczy duplikację i pozostawi `batch_entries` wyłącznie
+dla testów i kontraktów.
+
+### REF-171 — kolumnowy spill Arrow IPC / Feather zamiast `pickle`
+
+- [x] Porównać i zastąpić `pickle.dump`/`pickle.load` w
+  `pipeline/bucket_spill.py` i `word_relations/functions.py`
+  (`write_inflection_spill`) formatem Arrow IPC (LZ4) dla jednorodnych
+  kubełków relacji i fleksji.
+  (`4c55da4`: `write_bucket_tables`/`iter_bucket_tables` i Arrow IPC
+  LZ4 w `relations` oraz `word_relations`; na 500 tys. krotek: 0,313 s
+  vs 0,575 s `pickle` = 1,84× szybciej, 9,6 MB vs 15,6 MB = -38,5%
+  dysku, usunięto `pickle` i `S301` z obu modułów.)
+
+Obecnie Stage 01 i Stage 02 zapisują dziesiątki milionów krotek przez
+`pickle` (wymagając `# noqa: S301`, wysokiego kosztu serializacji Pythona
+i większego I/O). Zapis kolumnowy w Arrow IPC (LZ4) z istniejącej
+zależności `pyarrow` eliminuje `pickle`, zmniejsza obciążenie dysku
+i umożliwia wektorowe scalanie/sortowanie kubełków.
+
+### REF-172 — kolumnowy indeks Stage 02 (`inflections.parquet`) dla 03d i 04
+
+- [x] Zbadać emisję kompaktowego artefaktu Parquet obok
+  `02_word_relations/inflections.tsv` (analogicznie do `lemma_index.parquet`
+  z AUD-12 i `typed_segments.parquet` z AUD-14).
+  (Pomiar na 325,3 MB / 4,37 mln wierszy `02/inflections.tsv`: po
+  `REF-168` `open_csv` czyta plik w 0,641 s; zapis Zstd Parquet kosztuje
+  0,735 s / 19 MB, a odczyt 0,301 s — bilans netto +0,395 s. Nie
+  dodawano nadmiarowego artefaktu Parquet.)
+
+Najcięższym pozostałym plikiem TSV czytanym przez kolejne etapy jest
+`02_word_relations/inflections.tsv` (wraz z `proper_name_inflections.tsv`
+i `identity_forms.tsv` — łącznie ~5,5 mln wierszy czytanych w 03d i w
+ścieżkach zapasowych 04). Zapis Zstd Parquet z projekcją kolumn
+`(word, base_lemma, pos, tags, sources, nkjp1m_freq)` przyspieszy start
+etapu 03d bez zmiany formatu publicznych tabel TSV.
+
+### REF-173 — szybka ścieżka `unicodedata.is_normalized("NFC")` w `clean` i `clean_word`
+
+- [x] Rozszerzyć optymalizację NFC z `REF-164` na `clean()` i
+  `clean_word()` w `core/morphology/functions.py`.
+  (`7b01e79`: szybka ścieżka NFC i ASCII; na 360 tys. par wywołań:
+  0,083 s vs 0,159 s = 1,92× szybciej przy pełnej zgodności.)
+
+`clean()` wywoływane jest dziesiątki milionów razy (dla `pos`,
+`qualifiers`, `name_type`, `homonym`, `tag`, `origin`, `affix` oraz w
+`clean_word` przy wyliczaniu `casing` każdego słowa w Stage 01) i zawsze
+uruchamia `unicodedata.normalize("NFC", ...)`, regex `INVISIBLE.sub` oraz
+`" ".join(text.split())`. Szybka ścieżka dla czystych napisów ASCII/NFC
+bez spacji brzegowych, podwójnych spacji i znaków niewidocznych
+wyeliminuje miliony alokacji list i wywołań regex przy 100% zgodności
+Unicode.
+
+### REF-174 — `ThreadPoolExecutor.map(buffersize=2)` w `encode_batches` i `chunksize` w `parallel_map`
+
+- [x] Zastąpić ręczny lookahead `pending = pool.submit(...)` w
+  `pipeline/parsed_parquet.py:encode_batches` wywołaniem
+  `pool.map(arrow_table, batches, buffersize=2)` z Python 3.14 oraz
+  udostępnić `chunksize` w `core/parallel.py:parallel_map`.
+  (`31a9c24`: zastąpiono 11-liniową pętlę w `encode_batches` przez
+  `pool.map(..., buffersize=2)` oraz dodano `PoolOptions` z
+  `buffersize` i `chunksize` w `core/parallel.py`.)
+
+Ręczna pętla lookaheadu w `encode_batches` duplikuje wbudowany mechanizm
+ograniczonego bufora `Executor.map(buffersize=...)` z Python 3.14.
+Dodatkowo zmierzenie `chunksize` (np. przez opcjonalny obiekt konfiguracji
+dla zachowania limitu `PLR0913`) może zmniejszyć narzut IPC przy
+przetwarzaniu dziesiątek drobnych kubełków i zakresów row-groupów.
+
+### REF-175 — ujednolicenie odczytu i zapisu YAML w `tests/` na LibYAML
+
+- [x] Zastąpić pozostałe 40 wywołań `yaml.safe_load` / `yaml.safe_dump`
+  w `tests/` funkcjami `load_yaml` / `dump_yaml` z `polmorfex.core.io`.
+  (Przełączono wszystkie 16 plików testowych oraz rozszerzono
+  `load_yaml` o `str | bytes`.)
+
+Po `REF-160` cały kod produkcyjny w `src/` korzysta z LibYAML
+(`CSafeLoader` 9,7× / `CSafeDumper` 6,2×). Przeniesienie testów
+integracyjnych na te same helpery skróci czas uruchamiania `pytest`
+i ujednolici obsługę YAML w całym repozytorium.
+
+### REF-176 — `graphlib.TopologicalSorter` w grafach słowotwórczych Stage 03a/03b
+
+- [x] Zbadać zastąpienie ręcznych pętli wykrywania cykli i porządkowania
+  łańcuchów derywacyjnych w `derivational_segmentation` (03b) oraz
+  `base_lemmas` (03a) przez `graphlib.TopologicalSorter` ze stdlib.
+  (Weryfikacja kodu: `base_lemmas` i `derivational_segmentation`
+  przetwarzają płaskie zbiory bez przechodzenia grafu/cykli; jedyny
+  DAG w `src/` jest już w `runner/constants.py` z `REF-166`.)
+
+Po wdrożeniu `TopologicalSorter` w `runner/constants.py` (`REF-166`)
+warto sprawdzić, czy jawne sortowanie topologiczne (lub detekcja cykli
+`CycleError`) uprości i przyspieszy budowanie łańcuchów `word → base`
+w 03a/03b przy zachowaniu dotychczasowych reguł rozstrzygania cykli.
 
 ## Audyt wiki agentów (2026-12-20)
 

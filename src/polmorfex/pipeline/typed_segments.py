@@ -206,7 +206,7 @@ def iter_typed_segments(path: Path) -> Iterator[TypedSegmentRow]:
         total = table.num_row_groups
         if total == 0:
             return
-        meta = table.schema_arrow.metadata or {}
+        meta = table.metadata.metadata or {}
         raw = meta.get(STREAM_RANGES_KEY)
         ranges: list[list[int]] = (
             json.loads(raw.decode("utf-8")) if raw else [[0, total]]

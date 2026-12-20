@@ -1,6 +1,5 @@
 """Functions of the ``word_relations`` stage."""
 
-import pickle
 import tempfile
 import time
 from functools import partial
@@ -8,6 +7,9 @@ from operator import itemgetter
 from pathlib import Path
 from sys import intern
 from typing import TYPE_CHECKING, cast
+
+import pyarrow as pa
+from pyarrow import feather
 
 from polmorfex.core.filters import (
     STANDARD_FILTERS,
@@ -70,8 +72,6 @@ from polmorfex.pipeline.relations import dump as dump_relations
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
 
-    import pyarrow as pa
-
     from polmorfex.pipeline.parsed_parquet import ArrowList, BatchReader
     from polmorfex.pipeline.relation_partition import PartitionedRelations
     from polmorfex.pipeline.relation_tables import WrittenRelationTables
@@ -130,26 +130,11 @@ def collect_pairs(
     """Collect the inflection pairs of one source in a worker."""
     source, reader = item
     allowed = WORKER_STATE["allowed"]
-    acc = PairAccumulator(count_freq=source == SourceFlag.NKJP1M)
-    for form, raw_lemmas, meta, raw_tag in reader():
-        # A lemma that is not a word makes the pair unallowed, and the
-        # report of rejections still names it.
-        named = [lemma for lemma in raw_lemmas if lemma.strip()]
-        keys = [canonical_word(lemma) for lemma in named]
-        pairs = zip(keys, named, strict=True)
-        lemmas = [key or clean(lemma).lower() for key, lemma in pairs]
-        lemma_allowed = bool(keys) and all(key in allowed for key in keys)
-        acc.record(
-            form,
-            lemmas,
-            (meta, raw_tag),
-            lemma_allowed=lemma_allowed,
-        )
-    packed_tags = {
-        pair: intern("|".join(sorted(tag_set)))
-        for pair, tag_set in acc.tags.items()
-    }
-    return source, acc.kept, acc.freq, packed_tags, acc.rejected
+    return PairAccumulator.collect(
+        reader,
+        allowed,
+        count_freq=source == SourceFlag.NKJP1M,
+    ).worker_output(source)
 
 
 def parsed_morphynet_rows(
@@ -491,6 +476,18 @@ def record_batch_derivations(
         affix_entries.extend(batch_entries(batch))
 
 
+INFLECTION_SPILL_SCHEMA = pa.schema(
+    [
+        pa.field("word", pa.string(), nullable=False),
+        pa.field("lemma", pa.string(), nullable=False),
+        pa.field("meta", pa.int64(), nullable=False),
+        pa.field("freq", pa.int64(), nullable=False),
+        pa.field("tag", pa.string(), nullable=False),
+        pa.field("is_rejected", pa.bool_(), nullable=False),
+    ]
+)
+
+
 def write_inflection_spill(
     tmp: Path,
     number: int,
@@ -498,21 +495,44 @@ def write_inflection_spill(
     infl_flag: SourceFlag,
     acc: PairAccumulator,
 ) -> Path:
-    """Write one worker's packed inflection accumulator to ``tmp``."""
-    packed_tags = {
-        pair: intern("|".join(sorted(tag_set)))
-        for pair, tag_set in acc.tags.items()
-    }
-    payload: WorkerOutput = (
-        infl_flag,
-        acc.kept,
-        acc.freq,
-        packed_tags,
-        acc.rejected,
+    """Write one worker's inflection accumulator as Arrow IPC (LZ4)."""
+    words: list[str] = []
+    lemmas: list[str] = []
+    metas: list[int] = []
+    freqs: list[int] = []
+    tags: list[str] = []
+    rejected_flags: list[bool] = []
+    for (word, lemma), meta in acc.kept.items():
+        words.append(word)
+        lemmas.append(lemma)
+        metas.append(meta)
+        freqs.append(acc.freq.get((word, lemma), 0))
+        tag_set = acc.tags.get((word, lemma))
+        tags.append("|".join(sorted(tag_set)) if tag_set else "")
+        rejected_flags.append(False)
+    for word, lemma in acc.rejected:
+        words.append(word)
+        lemmas.append(lemma)
+        metas.append(0)
+        freqs.append(0)
+        tags.append("")
+        rejected_flags.append(True)
+    schema = INFLECTION_SPILL_SCHEMA.with_metadata(
+        {b"infl_flag": str(int(infl_flag)).encode("ascii")}
     )
-    infl_path = tmp / f"infl-{number:04d}-{source_id}.pkl"
-    with infl_path.open("wb") as handle:
-        pickle.dump(payload, handle)
+    table = pa.table(
+        {
+            "word": pa.array(words, type=pa.string()),
+            "lemma": pa.array(lemmas, type=pa.string()),
+            "meta": pa.array(metas, type=pa.int64()),
+            "freq": pa.array(freqs, type=pa.int64()),
+            "tag": pa.array(tags, type=pa.string()),
+            "is_rejected": pa.array(rejected_flags, type=pa.bool_()),
+        },
+        schema=schema,
+    )
+    infl_path = tmp / f"infl-{number:04d}-{source_id}.feather"
+    feather.write_feather(table, infl_path, compression="lz4")
     return infl_path
 
 
@@ -592,24 +612,33 @@ def merge_inflection_chunks(
     kept_tags: dict[Pair, str] = {}
     rejected_pairs: dict[Pair, int] = {}
     for path in paths:
-        # Written by this run into its own temporary directory.
-        with path.open("rb") as handle:
-            bit, kept, freq, tags, rejected = pickle.load(handle)  # noqa: S301
+        table = feather.read_table(path)
         path.unlink()
-        for pair, meta in kept.items():
+        bit = int((table.schema.metadata or {})[b"infl_flag"])
+        words = cast("list[str]", table["word"].to_pylist())
+        lemmas = cast("list[str]", table["lemma"].to_pylist())
+        metas = cast("list[int]", table["meta"].to_pylist())
+        freqs = cast("list[int]", table["freq"].to_pylist())
+        tags = cast("list[str]", table["tag"].to_pylist())
+        flags = cast("list[bool]", table["is_rejected"].to_pylist())
+        for word, lemma, meta, count, tag_str, is_rejected in zip(
+            words, lemmas, metas, freqs, tags, flags, strict=True
+        ):
+            pair: Pair = (word, lemma)
+            if is_rejected:
+                rejected_pairs[pair] = rejected_pairs.get(pair, 0) | bit
+                continue
             kept_pairs[pair] = kept_pairs.get(pair, 0) | bit
             kept_meta[pair] = kept_meta.get(pair, 0) | meta
-        for pair, count in freq.items():
-            kept_freq[pair] = kept_freq.get(pair, 0) + count
-        for pair, tag_str in tags.items():
-            prev = kept_tags.get(pair)
-            kept_tags[pair] = (
-                intern(tag_str)
-                if prev is None
-                else merge_tag_strings(prev, tag_str)
-            )
-        for pair in rejected:
-            rejected_pairs[pair] = rejected_pairs.get(pair, 0) | bit
+            if count:
+                kept_freq[pair] = kept_freq.get(pair, 0) + count
+            if tag_str:
+                prev = kept_tags.get(pair)
+                kept_tags[pair] = (
+                    intern(tag_str)
+                    if prev is None
+                    else merge_tag_strings(prev, tag_str)
+                )
     return (
         kept_pairs,
         kept_meta,

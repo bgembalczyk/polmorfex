@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 
 import pytest
-import yaml
 
+from polmorfex.core.io import load_yaml
 from polmorfex.pipeline import (
     BaseLemmasOptions,
     CompoundDetectionOptions,
@@ -41,7 +41,7 @@ def digest(path: Path) -> str:
     """Return the SHA-256 of ``path``, ignoring absolute paths."""
     data = path.read_bytes()
     if path.name == "SUMMARY.yaml":
-        summary = yaml.safe_load(data)
+        summary = load_yaml(data)
         # The only absolute path in any artifact.
         summary.get("upstream_stage", {}).pop("file", None)
         data = json.dumps(summary, ensure_ascii=False).encode()
