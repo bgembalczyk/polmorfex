@@ -21,7 +21,6 @@ from polmorfex.pipeline.manual_segmentations.functions import (
     split_of,
     write_manual_segmentations,
 )
-from polmorfex.pipeline.types import Heuristic
 
 __all__ = [
     "AGREES",
@@ -35,7 +34,6 @@ __all__ = [
     "STATUSES",
     "TRAIN",
     "Annotation",
-    "Heuristic",
     "boundary_tables",
     "lemma_families",
     "parse_annotation",

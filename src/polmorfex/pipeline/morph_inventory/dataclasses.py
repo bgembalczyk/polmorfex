@@ -16,6 +16,7 @@ from polmorfex.core.paths import (
 from polmorfex.pipeline.morph_inventory.constants import (
     DEFAULT_STEM_SAMPLE_MODULUS,
     DEFAULT_WORD_SAMPLE_MODULUS,
+    EXAMPLE_LIMIT,
 )
 
 if TYPE_CHECKING:
@@ -85,9 +86,6 @@ class MorphInventoryResult:
     stems: int
     multi_role_morphs: int
     elapsed_seconds: float
-
-
-EXAMPLE_LIMIT = 3
 
 
 @dataclass(slots=True)

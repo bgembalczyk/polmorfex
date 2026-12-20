@@ -36,6 +36,43 @@ def read_single_table(path: Path) -> dict[str, list[str]]:
     }
 
 
+# Expected default thresholds of ``InflectionalSegmentationOptions``,
+# pinned after REF-32 moved the ``DEFAULT_*`` constants to
+# ``inflectional_segmentation/constants.py``.
+EXPECTED_DEFAULT_OPTIONS = {
+    "min_prefix_lemmas": 3,
+    "min_clitic_lemmas": 3,
+    "min_stem_length": 2,
+    "min_adverb_stem_length": 3,
+    "segmentation_sample_modulus": 10,
+    "proper_sample_modulus": 10,
+    "propagated_sample_modulus": 10,
+    "adverb_sample_modulus": 5,
+    "uninflected_sample_modulus": 10,
+    "alternation_sample_modulus": 10,
+    "non_alpha_sample_modulus": 10,
+}
+
+
+def test_options_defaults_unchanged() -> None:
+    """``InflectionalSegmentationOptions`` keeps its default values."""
+    opts = InflectionalSegmentationOptions()
+    actual = {
+        "min_prefix_lemmas": opts.min_prefix_lemmas,
+        "min_clitic_lemmas": opts.min_clitic_lemmas,
+        "min_stem_length": opts.min_stem_length,
+        "min_adverb_stem_length": opts.min_adverb_stem_length,
+        "segmentation_sample_modulus": opts.segmentation_sample_modulus,
+        "proper_sample_modulus": opts.proper_sample_modulus,
+        "propagated_sample_modulus": opts.propagated_sample_modulus,
+        "adverb_sample_modulus": opts.adverb_sample_modulus,
+        "uninflected_sample_modulus": opts.uninflected_sample_modulus,
+        "alternation_sample_modulus": opts.alternation_sample_modulus,
+        "non_alpha_sample_modulus": opts.non_alpha_sample_modulus,
+    }
+    assert actual == EXPECTED_DEFAULT_OPTIONS
+
+
 def test_stage03d_segments_inflections_and_propagates_cuts(
     tmp_path: Path,
 ) -> None:

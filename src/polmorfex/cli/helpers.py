@@ -1,29 +1,12 @@
 """Helper functions shared by the CLI modules."""
 
-import argparse
-from functools import partial
 from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.runner import load_source_config
 
 if TYPE_CHECKING:
+    import argparse
     from pathlib import Path
-
-
-def int_in_range(value: str, low: int, high: int | None = None) -> int:
-    """Parse ``value`` as an integer within ``low`` and ``high``."""
-    try:
-        number = int(value)
-    except ValueError:
-        msg = f"invalid integer: {value!r}"
-        raise argparse.ArgumentTypeError(msg) from None
-    if number < low or (high is not None and number > high):
-        msg = f"{number} is out of range"
-        raise argparse.ArgumentTypeError(msg)
-    return number
-
-
-positive_int = partial(int_in_range, low=1)
 
 
 def chosen_sources(args: argparse.Namespace) -> frozenset[str] | None:

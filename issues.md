@@ -1465,10 +1465,10 @@ Zgłoszone przez użytkownika 2026-12-20 w trakcie ręcznego przeglądu kodu.
 Zrobić **po REF-27** (ten sam plik; REF-27 zabiera z niego alias
 `AddParser`).
 
-- [ ] Podzielić `add_lexicon_commands` na mniejsze, prostsze funkcje.
-- [ ] Podzielić `add_segmentation_commands` na mniejsze, prostsze
+- [x] Podzielić `add_lexicon_commands` na mniejsze, prostsze funkcje.
+- [x] Podzielić `add_segmentation_commands` na mniejsze, prostsze
   funkcje.
-- [ ] Podzielić `add_inventory_and_run_commands` na mniejsze, prostsze
+- [x] Podzielić `add_inventory_and_run_commands` na mniejsze, prostsze
   funkcje.
 
 Analiza (stan `HEAD` po `250a4f5`, `subcommands.py` ma 375 linii):
@@ -1525,8 +1525,15 @@ Analiza (stan `HEAD` po `250a4f5`, `subcommands.py` ma 375 linii):
 Zgłoszone przez użytkownika 2026-12-20 w trakcie ręcznego przeglądu kodu.
 Zrobić **po REF-27** (REF-27 tworzy `cli/types.py`).
 
-- [ ] Przenieść `positive_int` z `src/polmorfex/cli/helpers.py` do
-  `src/polmorfex/cli/types.py`.
+- [x] Przenieść `positive_int` z `src/polmorfex/cli/helpers.py` do
+  `src/polmorfex/cli/types.py`. (Wykonano 2026-12-20: przeniesiono obie
+  funkcje — `int_in_range` i `positive_int` — zgodnie z zalecaną opcją 1;
+  `arguments.py` i `subcommands.py` importują `positive_int` z
+  `polmorfex.cli.types`; w `helpers.py` zostaje `chosen_sources`, a jego
+  import `argparse` przeniesiono pod `TYPE_CHECKING` (używany tylko w
+  adnotacji); komunikaty błędów `argparse` bez zmian; `grep -rn
+  "positive_int\|int_in_range" src tests` potwierdza brak innych
+  użytkowników.)
 
 Analiza (stan `HEAD` po `df7c03f`):
 
@@ -1688,9 +1695,19 @@ Zrobić **przed REF-31** (ten sam plik `dataclasses.py`). **Decyzja
 użytkownika (2026-12-20): wariant 1** — zachować dzisiejsze wartości
 (z `dataclasses.py`). Wartości w obu plikach się różnią, patrz niżej.
 
-- [ ] Przenieść stałe `DEFAULT_*` z
+- [x] Przenieść stałe `DEFAULT_*` z
   `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py`
   (`:24-33`) do `src/polmorfex/pipeline/inflectional_segmentation/constants.py`.
+
+Wykonano 2026-12-20 (wariant 1): w `constants.py` ustawiono wartości z
+`dataclasses.py` (3, 2, 3, 10, 10, 5, 10, 10, 10), usunięto z
+`dataclasses.py` blok 9 duplikatów z komentarzem „copied from constants.py
+to avoid circular import” i dodano zwykły import tych stałych z
+`constants.py` (używane w wartościach domyślnych pól). Domysły
+`InflectionalSegmentationOptions()` bez zmian — przypięte asercją
+`test_options_defaults_unchanged` w
+`tests/test_inflectional_segmentation.py`. Weryfikacja: `ruff check --fix`,
+`ruff format`, `mypy --strict src tests`, `pytest` (295 testów) — bez błędów.
 
 Analiza (stan `HEAD` po `f22a3c7`):
 
@@ -1765,9 +1782,14 @@ Warianty rozważone (wybrany: **1**):
 
 Zgłoszone przez użytkownika 2026-12-20 w trakcie ręcznego przeglądu kodu.
 
-- [ ] Usunąć z `src/polmorfex/pipeline/manual_segmentations/__init__.py`
+- [x] Usunąć z `src/polmorfex/pipeline/manual_segmentations/__init__.py`
   importy (reeksporty) pochodzące spoza pakietu
   `src/polmorfex/pipeline/manual_segmentations/`.
+
+Wykonano 2026-12-20: usunięto import `Heuristic` z `pipeline.types`
+oraz wpis `"Heuristic"` z `__all__`. Weryfikacja: `ruff check --fix`,
+`ruff format`, `mypy --strict src tests`, `pytest` (294 testy) — bez
+błędów, bez zmian w użytkownikach.
 
 Analiza (stan `HEAD` po `3a50362`):
 
@@ -1801,9 +1823,16 @@ Analiza (stan `HEAD` po `3a50362`):
 
 Zgłoszone przez użytkownika 2026-12-20 w trakcie ręcznego przeglądu kodu.
 
-- [ ] Przenieść stałe z
+- [x] Przenieść stałe z
   `src/polmorfex/pipeline/morph_inventory/dataclasses.py` do
   `src/polmorfex/pipeline/morph_inventory/constants.py`.
+
+  Wykonane 2026-12-20: `EXAMPLE_LIMIT = 3` przeniesione do `constants.py`
+  (z komentarzem o zbieraniu przykładów przez `StreamAudit`), definicja
+  usunięta z `dataclasses.py`, stała dopisana do istniejącego importu z
+  `constants.py`. Nazwy nie zmieniano (zgodnie z uwagą — bez zgody
+  użytkownika). Bramki: `ruff check --fix`, `ruff format`,
+  `mypy --strict src tests`, `pytest` — bez błędów (294 testów).
 
 Analiza (stan `HEAD` po `1522e9d`):
 
