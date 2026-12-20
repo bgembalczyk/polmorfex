@@ -18,7 +18,7 @@ CODE_GROUPS = {
     ),
     "00b": (
         "source_words.py",
-        "word_extraction.py",
+        "word_extraction",
         "ccpl_table",
         "lifted_tables",
         "sample_words.py",
@@ -31,7 +31,7 @@ CODE_GROUPS = {
         "parsed_parquet.py",
         "nested_columns.py",
         "normalized_words",
-        "word_extraction.py",
+        "word_extraction",
         "lifted_tables",
         "singleton_lists.py",
         "token_rows",

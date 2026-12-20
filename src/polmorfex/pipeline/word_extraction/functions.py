@@ -1,4 +1,4 @@
-"""Extract the words of the native tables, as Stage 00c needs them."""
+"""Functions of the ``word_extraction`` stage."""
 
 import html
 import json
