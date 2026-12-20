@@ -3794,8 +3794,14 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-127 — `source_words/reshape.py` (`Reshape`, `lifted`)
 
-- [ ] Wydzielić klasę `Reshape` i funkcję `lifted` (`source_words.py:53-84`)
+- [x] Wydzielić klasę `Reshape` i funkcję `lifted` (`source_words.py:53-84`)
   do `src/polmorfex/pipeline/source_words/reshape.py`.
+  (Wykonano 2026-12-21: `Reshape` i `lifted` przeniesione bez zmian do
+  `reshape.py` (`TokenRows` w bloku `TYPE_CHECKING`, używany tylko w
+  adnotacjach); `functions.py` importuje je z `reshape.py`, a `__init__.py`
+  re-eksportuje `Reshape`; `lifted` przestało być re-eksportowane pakietu —
+  grep nie znalazło importerów poza `functions.py`. ruff, mypy --strict
+  (261 plików) i 379 testów czyste.)
 
 Zależności — REF-124, REF-104, REF-106.
 
