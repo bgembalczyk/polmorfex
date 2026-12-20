@@ -20,6 +20,7 @@ class Analysis(NamedTuple):
     coarse_pos: str = ""  # the coarse part of speech of a corpus
     features: tuple[Feature, ...] = ()
     qualifiers: tuple[str, ...] = ()  # the labels as the source writes them
+    form: str = ""  # the form it analyses, if not that of the entry
 
 
 class Part(NamedTuple):
@@ -59,10 +60,13 @@ class Sense(NamedTuple):
     tags: tuple[str, ...] = ()
     qualifiers: tuple[str, ...] = ()  # the labels as the page writes them
     categories: tuple[str, ...] = ()
+    topics: tuple[str, ...] = ()
+    sense_ids: tuple[str, ...] = ()
     form_of: tuple[str, ...] = ()
     alt_of: tuple[str, ...] = ()
     examples: tuple[str, ...] = ()
     synset: str = ""
+    fields: tuple[Feature, ...] = ()  # labelled notes of the dictionary
 
 
 class Template(NamedTuple):
@@ -147,6 +151,9 @@ class Entry(NamedTuple):
     relations: tuple[Relation, ...] = ()
     node: Node | None = None
     affix_info: AffixInfo | None = None
+    # Labelled notes of a dictionary entry, and its labels.
+    fields: tuple[Feature, ...] = ()
+    labels: tuple[str, ...] = ()
     # The category and the qualifiers as the source writes them.
     source_category: str = ""
     source_qualifiers: str = ""

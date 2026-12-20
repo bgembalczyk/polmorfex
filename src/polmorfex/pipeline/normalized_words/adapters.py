@@ -13,11 +13,14 @@ from polmorfex.pipeline.normalized_words.functions import (
 from polmorfex.readers import Entry
 from polmorfex.readers.base import slang_headword, tokens
 from polmorfex.readers.base.entry import (
+    AffixInfo,
     Analysis,
     Context,
     Feature,
     Morph,
+    Node,
     Part,
+    Relation,
 )
 from polmorfex.readers.lexical import (
     TEI_NS,
@@ -122,11 +125,58 @@ def kaikki(
             yield entry, {**row, "source_field": field}
 
 
-def affix(row: Row, kind: str) -> Iterator[Entry]:
-    """Parse a Wiktionary affix row into entries."""
-    yield from wiktionary_affix_entries(
-        text(row, kind), text(row, "examples"), kind
+def listed(value: str) -> tuple[str, ...]:
+    """Split a comma-separated cell; ``-`` and nothing are no values."""
+    return tuple(
+        item
+        for item in (part.strip() for part in value.split(","))
+        if item and item != "-"
     )
+
+
+def affixes(rows: Iterable[Row], kind: str) -> Iterator[Normalized]:
+    """Normalize the affixes of a Wiktionary list and their examples.
+
+    An affix is a row of its own, even if it has no example; it has no
+    form, as it is not a word.
+    """
+    for row in records(rows):
+        name = text(row, kind)
+        examples = listed(text(row, "examples"))
+        info = AffixInfo(
+            name,
+            row.get("kind") or kind,
+            listed(text(row, "variants")),
+            "" if text(row, "meaning_en") == "-" else text(row, "meaning_en"),
+            "" if text(row, "meaning_pl") == "-" else text(row, "meaning_pl"),
+            listed(text(row, "source_languages")),
+            ""
+            if text(row, "etymology_pl") == "-"
+            else text(row, "etymology_pl"),
+            examples,
+            listed(text(row, "sources")),
+        )
+        yield (
+            Entry("", affix=f"{name}:{kind}", affix_info=info),
+            {**row, "source_field": kind},
+        )
+        for entry in wiktionary_affix_entries(
+            name, text(row, "examples"), kind
+        ):
+            yield (
+                entry._replace(
+                    relations=(
+                        Relation(
+                            entry.form,
+                            name,
+                            "affix",
+                            source="examples",
+                            direction="forward",
+                        ),
+                    )
+                ),
+                {**row, "source_field": "examples"},
+            )
 
 
 def zabawa(row: Row) -> Iterator[Entry]:
@@ -168,10 +218,13 @@ def vulgar(row: Row) -> Iterator[Entry]:
 
 
 def wfn(row: Row) -> Iterator[Entry]:
-    """Parse a Polish WFN row into an entry with its parent link."""
+    """Parse a Polish WFN row into an entry with its node and parent."""
     word, parent = text(row, "word"), text(row, "parent_word")
+    link = row["parent_id"] != ""
     yield Entry(
-        word, links=((word, parent, "derivation"),) if row["parent_id"] else ()
+        word,
+        links=((word, parent, "derivation"),) if link else (),
+        node=Node(row["node_id"], row["parent_id"]),
     )
 
 

@@ -66,13 +66,16 @@ def assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:
         extracted,
     )
     actual = list(normalize_words(reader.source_id, words))
-    # The legacy readers know only the flat fields.
+    # The legacy readers know only the flat fields, and no row that is
+    # neither a word nor a link (an affix, a synset, a sense relation).
     flat = Entry._fields.index("homonym") + 1
-    assert [entry[:flat] for entry, _ in actual] == [
-        entry[:flat] for entry in expected
-    ]
+    assert [
+        entry[:flat] for entry, _ in actual if entry.form or entry.links
+    ] == [entry[:flat] for entry in expected]
     assert all(row["source_table"] for _, row in actual)
-    return expected
+    rich = (Entry._field_defaults[name] for name in Entry._fields[flat:])
+    tail = tuple(rich)
+    return [Entry._make((*entry[:flat], *tail)) for entry in expected]
 
 
 def read(source_id: str, tmp_path: Path, *contents: str) -> list[Entry]:

@@ -2,16 +2,25 @@
 
 import json
 from itertools import groupby
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NamedTuple
 
 from polmorfex.pipeline.normalized_words.adapters import element
 from polmorfex.pipeline.normalized_words.functions import text
 from polmorfex.readers import Entry
 from polmorfex.readers.base import single_word
+from polmorfex.readers.base.entry import (
+    Analysis,
+    Node,
+    Relation,
+    Sense,
+)
 from polmorfex.readers.lexical import (
+    PLWN_DC_DESCRIPTION,
+    PLWN_DC_TYPE,
     PLWN_HYPERNYM,
     PLWN_POS,
     PLWN_SKIP,
+    PLWN_SYMMETRIC,
     plwn_hypernym_links,
     plwn_links,
     plwn_sense_relation,
@@ -19,14 +28,45 @@ from polmorfex.readers.lexical import (
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
+    from xml.etree import ElementTree as ET
 
     from polmorfex.pipeline.types import Normalized, Row
+
+type SenseRelation = tuple[str, str, ET.Element, str, Row]
+
+
+def relation_of(
+    word: str,
+    other: str,
+    mapped: str,
+    elem: ET.Element,
+    ids: tuple[str, str],
+) -> Relation:
+    """Return a relation of plWordNet with the type the source gives.
+
+    ``source`` is the ``relType``, with the number of the type of the
+    relations of type ``other`` (``other:plwn:19``).
+    """
+    kind = elem.attrib.get("relType", "")
+    number = elem.attrib.get(PLWN_DC_TYPE, "")
+    description = elem.attrib.get(PLWN_DC_DESCRIPTION, "")
+    return Relation(
+        word,
+        other,
+        mapped,
+        source=f"{kind}:{number}" if number else kind,
+        direction="symmetric" if kind in PLWN_SYMMETRIC else "forward",
+        word_id=ids[0],
+        other_id=ids[1],
+        tags=(description,) if description else (),
+    )
 
 
 def plwn(rows: Iterable[Row]) -> Iterator[Normalized]:
     """Normalize the rows of plWordNet into relation entries."""
     sense_word: dict[str, str] = {}
-    sense_rels: list[tuple[tuple[str, str, str], Row]] = []
+    sense_text: dict[str, str] = {}
+    sense_rels: list[SenseRelation] = []
     synset_words: dict[str, list[str]] = {}
     synsets: dict[str, tuple[int, str, Row]] = {}
     synset_origins: dict[str, Row] = {}
@@ -34,8 +74,9 @@ def plwn(rows: Iterable[Row]) -> Iterator[Normalized]:
         rows, key=lambda row: (row["source_file"], row["source_row"])
     ):
         first = next(group)
-        word = single_word(text(first, "written_form"))
-        if not word or word in PLWN_SKIP:
+        written = text(first, "written_form").strip()
+        word = single_word(written)
+        if not written or word in PLWN_SKIP:
             continue
         origin = {
             key: first[key]
@@ -48,22 +89,38 @@ def plwn(rows: Iterable[Row]) -> Iterator[Normalized]:
         }
         elem = element(json.loads(first["entry"]))
         diminutive = False
-        for sense in elem.findall("Sense"):
-            sense_word[sense.attrib["id"]] = word
-            sid = sense.attrib["synset"]
-            synset_words.setdefault(sid, []).append(word)
+        senses = []
+        for number, sense in enumerate(elem.findall("Sense"), start=1):
+            sid = sense.attrib["id"]
+            synset = sense.attrib["synset"]
+            sense_text[sid] = written
+            if word:
+                sense_word[sid] = word
+                synset_words.setdefault(synset, []).append(word)
             synset_origins.setdefault(
-                sid, {**origin, "source_field": "Sense.synset"}
+                synset, {**origin, "source_field": "Sense.synset"}
+            )
+            senses.append(
+                Sense(
+                    id=sid,
+                    number=str(number),
+                    examples=tuple(
+                        item.text or "" for item in sense.findall("Example")
+                    ),
+                    synset=synset,
+                )
             )
             for rel in sense.findall("SenseRelation"):
                 diminutive |= rel.attrib.get("relType") == "diminutive"
-                if kind := plwn_sense_relation(rel):
-                    sense_rels.append(
-                        (
-                            (word, rel.attrib["target"], kind),
-                            {**origin, "source_field": "Sense.SenseRelation"},
-                        )
+                sense_rels.append(
+                    (
+                        sid,
+                        rel.attrib["target"],
+                        rel,
+                        plwn_sense_relation(rel),
+                        {**origin, "source_field": "Sense.SenseRelation"},
                     )
+                )
         for row in (first, *group):
             if row["synset"]:
                 synsets.setdefault(
@@ -79,41 +136,97 @@ def plwn(rows: Iterable[Row]) -> Iterator[Normalized]:
                         },
                     ),
                 )
+        pos = text(first, "part_of_speech")
         yield (
             Entry(
                 word,
                 word,
-                PLWN_POS.get(text(first, "part_of_speech"), ""),
+                PLWN_POS.get(pos, ""),
                 qualifiers="zdrobn." if diminutive else "",
+                analyses=(
+                    Analysis(
+                        word or written, pos=pos, form="" if word else written
+                    ),
+                ),
+                senses=tuple(senses),
+                node=Node(text(first, "entry_id")),
             ),
             first,
         )
     yield from plwn_relations(
-        sense_word, sense_rels, synset_words, synsets, synset_origins
+        Collected(
+            sense_word,
+            sense_text,
+            sense_rels,
+            synset_words,
+            synsets,
+            synset_origins,
+        )
     )
 
 
-def plwn_relations(
-    sense_word: dict[str, str],
-    sense_rels: list[tuple[tuple[str, str, str], Row]],
-    synset_words: dict[str, list[str]],
-    synsets: dict[str, tuple[int, str, Row]],
-    synset_origins: dict[str, Row],
-) -> Iterator[Normalized]:
+class Collected(NamedTuple):
+    """What the entries of plWordNet say of senses and synsets."""
+
+    sense_word: dict[str, str]
+    sense_text: dict[str, str]
+    sense_rels: list[SenseRelation]
+    synset_words: dict[str, list[str]]
+    synsets: dict[str, tuple[int, str, Row]]
+    synset_origins: dict[str, Row]
+
+
+def plwn_relations(found: Collected) -> Iterator[Normalized]:
     """Yield the sense and synset relations of plWordNet."""
-    for relation, origin in sense_rels:
-        for entry in plwn_links(sense_word, [relation], {}, []):
-            yield entry, origin
-    for sid, words in synset_words.items():
+    for sid, target, rel, kind, origin in found.sense_rels:
+        word = found.sense_word.get(sid, "")
+        other = found.sense_word.get(target, "")
+        link = ((word, other, kind),) if kind and word and other else ()
+        relation = relation_of(
+            found.sense_text[sid],
+            found.sense_text.get(target, ""),
+            kind,
+            rel,
+            (sid, target),
+        )
+        yield Entry("", links=link, relations=(relation,)), origin
+    for sid, words in found.synset_words.items():
         for entry in plwn_links({}, [], {sid: words}, []):
-            yield entry, synset_origins[sid]
+            yield entry, found.synset_origins[sid]
     for sid, (_, payload, origin) in sorted(
-        synsets.items(), key=lambda item: item[1][0]
+        found.synsets.items(), key=lambda item: item[1][0]
     ):
-        hypernyms = [
-            (sid, rel.attrib["target"])
-            for rel in element(json.loads(payload)).findall("SynsetRelation")
-            if rel.attrib.get("relType") in PLWN_HYPERNYM
-        ]
-        for entry in plwn_hypernym_links(synset_words, hypernyms):
+        synset = element(json.loads(payload))
+        hypernyms = []
+        relations = []
+        for rel in synset.findall("SynsetRelation"):
+            target = rel.attrib["target"]
+            is_hypernym = rel.attrib.get("relType") in PLWN_HYPERNYM
+            if is_hypernym and sid in found.synset_words:
+                hypernyms.append((sid, target))
+            mapped = "hypernym" if is_hypernym else ""
+            relations.append(relation_of("", "", mapped, rel, (sid, target)))
+        for entry in plwn_hypernym_links(found.synset_words, hypernyms):
             yield entry, origin
+        yield (
+            Entry(
+                "",
+                senses=(
+                    Sense(
+                        id=sid,
+                        glosses=tuple(
+                            item.text or ""
+                            for item in synset.findall("Definition")
+                        ),
+                        examples=tuple(
+                            item.text or ""
+                            for item in synset.findall("Example")
+                        ),
+                        synset=sid,
+                    ),
+                ),
+                relations=tuple(relations),
+                node=Node(sid),
+            ),
+            origin,
+        )

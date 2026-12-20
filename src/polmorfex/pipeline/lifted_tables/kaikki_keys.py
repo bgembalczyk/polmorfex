@@ -169,13 +169,12 @@ KAIKKI_EN_SKIP: Keys = {
         "langcode",
         "_dis",
     ),
-    "derived": ("_dis1", "sense", "english", "translation", "roman", "alt"),
+    "derived": ("_dis1", "english", "translation", "roman", "alt"),
     "etymology_templates": ("expansion",),
     "forms": ("links", "head_nr", "roman"),
     "head_templates": ("expansion",),
     "related": (
         "_dis1",
-        "sense",
         "english",
         "translation",
         "source",
@@ -183,13 +182,10 @@ KAIKKI_EN_SKIP: Keys = {
     ),
     "senses": (
         "links",
-        "id",
         "raw_glosses",
-        "qualifier",
         "wikipedia",
         "coordinate_terms",
         "info_templates",
-        "senseid",
         "wikidata",
         "attestations",
         "head_nr",
@@ -197,7 +193,6 @@ KAIKKI_EN_SKIP: Keys = {
         "meronyms",
         "taxonomic",
         "examples",
-        "topics",
         "synonyms",
         "antonyms",
         "hypernyms",
@@ -206,7 +201,7 @@ KAIKKI_EN_SKIP: Keys = {
 }
 KAIKKI_PL_SKIP: Keys = {
     "related": ("translation", "topics"),
-    "senses": ("examples", "topics", "notes", "id", "attestations"),
+    "senses": ("examples", "notes", "attestations"),
 }
 KAIKKI_EN_DROP = frozenset(
     {
@@ -216,7 +211,6 @@ KAIKKI_EN_DROP = frozenset(
         "meronyms",
         "coordinate_terms",
         "descendants",
-        "etymology_links",
         "etymology_number",
         "hyphenation",
         "hyphenations",
@@ -238,7 +232,6 @@ KAIKKI_PL_DROP = frozenset(
         "translations",
         "holonyms",
         "meronyms",
-        "categories",
         "hyphenations",
         "sounds",
         "antonyms",

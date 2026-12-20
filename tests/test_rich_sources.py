@@ -3,11 +3,14 @@
 import json
 
 from polmorfex.pipeline.normalized_words.adapters import (
+    affixes,
     ccpl,
     nkjp,
     unisegments,
+    wfn,
 )
-from polmorfex.readers.lexical import TabReader
+from polmorfex.readers.base.entry import Feature, Node
+from polmorfex.readers.lexical import TabReader, kaikki_entries, uw_entries
 
 
 def test_dictionary_keeps_source_values_that_normalizing_loses() -> None:
@@ -94,3 +97,129 @@ def test_unisegments_keeps_features_upos_and_character_spans() -> None:
         ("a", 5, 6),
     ]
     assert entry.morphs[0].span == (0, 1, 2, 3, 4)
+
+
+def test_kaikki_keeps_senses_templates_forms_and_phrases() -> None:
+    """The headword has its senses, and the forms that are phrases."""
+    data = {
+        "word": "kot",
+        "pos": "noun",
+        "pos_title": "rzeczownik",
+        "tags": ["masculine"],
+        "etymology_texts": ["prasł."],
+        "etymology_links": [["kot", "kot#pl"]],
+        "senses": [
+            {
+                "id": "pl-kot-1",
+                "sense_index": "1.1",
+                "glosses": ["zwierzę"],
+                "raw_tags": ["zool."],
+                "topics": ["zoology"],
+                "form_of": [{"word": "kotek"}],
+            }
+        ],
+        "forms": [
+            {"form": "kota", "tags": ["genitive"], "sense_index": "1.1"},
+            {"form": "bardziej kot", "tags": ["comparative"]},
+        ],
+        "related": [{"word": "kotek", "sense_index": "1.1", "tags": ["x"]}],
+    }
+    pairs = list(kaikki_entries(data, "declension", ("related",)))
+    head = pairs[0][0]
+    assert head.senses[0].id == "pl-kot-1"
+    assert head.senses[0].number == "1.1"
+    assert head.senses[0].topics == ("zoology",)
+    assert head.etymology is not None
+    assert head.etymology.links == (Feature("kot", "kot#pl"),)
+    # The phrase is no entry of its own, but it is not lost.
+    assert [a.form for a in head.analyses] == ["", "bardziej kot"]
+    assert [entry.form for entry, _ in pairs] == ["kot", "kota", "kotek"]
+    form = pairs[1][0]
+    assert [(f.name, f.value) for f in form.analyses[0].features] == [
+        ("tag", "genitive"),
+        ("sense_index", "1.1"),
+        ("source", "declension"),
+    ]
+    (relation,) = head.relations
+    assert (relation.source, relation.direction, relation.sense) == (
+        "related",
+        "symmetric",
+        "1.1",
+    )
+
+
+def test_kaikki_phrase_headword_is_kept_without_a_form() -> None:
+    """A headword of several words has a row, but it is no word."""
+    data = {"word": "jak psu z gardła", "pos": "phrase", "senses": []}
+    ((entry, _),) = kaikki_entries(data, None, ())
+    assert entry.form == ""
+    assert entry.analyses[0].form == "jak psu z gardła"
+
+
+def test_observatory_keeps_senses_labels_and_notes() -> None:
+    """The fields and labels of an entry reach the entry."""
+    data = {
+        "headword": "fanfik",
+        "tags": [{"label": "Derywat prosty"}],
+        "fields": [
+            {"label": "Informacja słowotwórcza", "text": "od fanfic"},
+            {"label": "Informacja o pochodzeniu jednostki", "text": "ang."},
+        ],
+        "senses": [
+            {
+                "tags": [{"label": "pot."}],
+                "fields": [{"label": "Definicja", "text": "opowiadanie"}],
+            }
+        ],
+    }
+    (entry,) = uw_entries(data)
+    assert entry.labels == ("Derywat prosty",)
+    assert entry.fields == (Feature("Informacja słowotwórcza", "od fanfic"),)
+    assert entry.etymology is not None
+    assert entry.etymology.text == "ang."
+    assert entry.senses[0].glosses == ("opowiadanie",)
+    assert entry.senses[0].qualifiers == ("pot.",)
+
+
+def test_wfn_keeps_the_nodes_of_homographs_apart() -> None:
+    """Two nodes of one word keep their own ids and parents."""
+    first, second = (
+        next(
+            wfn(
+                {
+                    "node_id": node,
+                    "word": "zamek",
+                    "parent_id": parent,
+                    "parent_word": base,
+                }
+            )
+        )
+        for node, parent, base in (("1", "2", "zamykać"), ("3", "4", "zamek"))
+    )
+    assert first.node == Node("1", "2")
+    assert second.node == Node("3", "4")
+    assert first.links != second.links
+
+
+def test_an_affix_without_examples_is_still_an_entry() -> None:
+    """The affix has its own row with its variants and meaning."""
+    row = {
+        "prefix": "a",
+        "variants": "an,ar",
+        "meaning_en": "not",
+        "meaning_pl": "-",
+        "source_languages": "grc",
+        "etymology_pl": "-",
+        "examples": "-",
+        "sources": "en",
+    }
+    ((entry, origin),) = affixes(
+        [row | {"source_file": "f", "source_table": "t", "source_row": "1"}],
+        "prefix",
+    )
+    assert entry.form == ""
+    assert entry.affix_info is not None
+    assert entry.affix_info.variants == ("an", "ar")
+    assert entry.affix_info.meaning_pl == ""
+    assert entry.affix_info.examples == ()
+    assert origin["source_field"] == "prefix"

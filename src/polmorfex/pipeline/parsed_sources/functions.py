@@ -101,12 +101,31 @@ def sample_line(item: Normalized, source: str) -> str:
     return "\t".join(values) + "\n"
 
 
+def sample_key(entry: Entry) -> str:
+    """Return the word that decides whether a row is in the sample.
+
+    Most rows are a word. Those that are not name the word they are
+    about, or the affix, or else the identity of a node.
+    """
+    if entry.form:
+        return entry.form
+    if entry.affix_info:
+        return entry.affix_info.name
+    keys = (
+        *(analysis.form for analysis in entry.analyses),
+        *(relation.word for relation in entry.relations),
+        *(link[0] for link in entry.links),
+        *((entry.node.id,) if entry.node else ()),
+    )
+    return next(filter(None, keys), "")
+
+
 def sample_rows(
     sampler: LineSampler, source: str, items: Iterator[Normalized]
 ) -> Iterator[Normalized]:
     """Collect a TSV sample as the records pass through to Parquet."""
     for item in items:
-        form = escape(item[0].form)
+        form = escape(sample_key(item[0]))
         sampler.sample(
             sampled=in_canary_sample(form, SAMPLE_MODULUS),
             public_line=partial(sample_line, item, source),

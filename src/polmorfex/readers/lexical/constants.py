@@ -57,6 +57,14 @@ KAIKKI_LISTS = {
     "derived": ("derivation", True),
     "alt_of": ("variant", False),
 }
+# Relations that read the same from either word.
+KAIKKI_SYMMETRIC = frozenset({"synonym", "antonym", "family", "variant"})
+# The lists of templates, and what they are templates of.
+KAIKKI_TEMPLATES = {
+    "head_templates": "head",
+    "inflection_templates": "inflection",
+    "etymology_templates": "etymology",
+}
 KAIKKI_INFLECTION = frozenset({"declension", "conjugation", "inflection"})
 # Etymology templates naming the Polish base and formants of a word.
 KAIKKI_AFFIXED = frozenset({"af", "affix", "surf"})
@@ -81,6 +89,21 @@ PLWN_SENSE_RELATIONS = {
     "anto_simple": "antonym",
     "anto_converse": "antonym",
 }
+PLWN_DC_DESCRIPTION = (
+    "{https://globalwordnet.github.io/schemas/dc/}description"
+)
+# Relations of plWordNet that read the same from either end.
+PLWN_SYMMETRIC = frozenset(
+    {
+        "anto_gradable",
+        "anto_simple",
+        "anto_converse",
+        "similar",
+        "derivation",
+        "eq_synonym",
+        "also",
+    }
+)
 PLWN_OTHER_FAMILY = frozenset({"plwn:3425", "plwn:3426", "plwn:3587"})
 PLWN_HYPERNYM = frozenset({"hypernym", "instance_hypernym"})
 # ``Pochodzenie ...`` tags of the UW observatory.

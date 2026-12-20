@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.pipeline.normalized_words.adapters import (
-    affix,
+    affixes,
     borrowings,
     ccpl,
     dog,
@@ -46,12 +46,8 @@ ADAPTERS: dict[str, Adapter] = {
     "nkjp1m": partial(adapt, adapter=nkjp, once=False),
     "korba": partial(adapt, adapter=korba, once=False),
     "polish_wfn": partial(adapt, adapter=wfn),
-    "wiktionary_prefixes": partial(
-        adapt, adapter=partial(affix, kind="prefix"), field="examples"
-    ),
-    "wiktionary_suffixes": partial(
-        adapt, adapter=partial(affix, kind="suffix"), field="examples"
-    ),
+    "wiktionary_prefixes": partial(affixes, kind="prefix"),
+    "wiktionary_suffixes": partial(affixes, kind="suffix"),
     "kaikki_plwiktionary": partial(kaikki, reader=KaikkiPlWiktionaryReader),
     "kaikki_enwiktionary": partial(kaikki, reader=KaikkiEnWiktionaryReader),
     "plwordnet": plwn,

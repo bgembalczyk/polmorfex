@@ -714,12 +714,15 @@ def test_kaikki_keys_stage_00c_does_not_read_are_not_kept() -> None:
     columns = lift.columns_of(list(cells))
     assert not any(name.startswith("synonyms") for name in columns)
     assert "derived.word" in columns
-    assert "derived.sense" not in columns
-    assert "related.sense" not in columns
+    # The sense of a related word is read, to tell which sense it is of.
+    assert "derived.sense" in columns
+    assert "related.sense" in columns
+    assert "derived.english" not in columns
     assert "related.word" in columns
     assert not any(name.startswith(("meronyms", "sounds")) for name in columns)
     row = lift.split_cells(cells)
     assert json.loads(row["derived.word"]) == ["kotka"]
+    assert json.loads(row["derived.sense"]) == ["x"]
     assert json.loads(row["related.word"]) == ["kotek"]
     assert list(row) == columns
     unknown = cells | {"derived": '[{"word":"a","unknown":1}]'}

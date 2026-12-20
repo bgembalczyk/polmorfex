@@ -12,6 +12,13 @@ from polmorfex.readers.base import (
     single_word,
     variants,
 )
+from polmorfex.readers.base.entry import (
+    Analysis,
+    Etymology,
+    Feature,
+    Relation,
+    Sense,
+)
 from polmorfex.readers.lexical.constants import (
     CROSS_REFERENCE,
     KAIKKI_AFFIXED,
@@ -28,6 +35,13 @@ from polmorfex.readers.lexical.constants import (
     PLWN_SENSE_RELATIONS,
     UW_LINKS,
     UW_ORIGINS,
+)
+from polmorfex.readers.lexical.kaikki_rich import (
+    kaikki_etymology,
+    kaikki_form_analysis,
+    kaikki_relations,
+    kaikki_senses,
+    kaikki_templates,
 )
 
 if TYPE_CHECKING:
@@ -99,12 +113,45 @@ def kaikki_links(
     return tuple(links)
 
 
+def kaikki_forms(
+    data: dict[str, Any], title: str, form_source: str | None
+) -> tuple[list[tuple[str, dict[str, Any], bool, Analysis]], list[Analysis]]:
+    """Split the forms of an entry into words and longer phrases.
+
+    The forms of more than one word are no entries, but are kept.
+    """
+    phrases: list[Analysis] = []
+    forms = []
+    for form in data.get("forms", []):
+        labels = form.get("tags", [])
+        written = form.get("form", "")
+        if not written.strip() or KAIKKI_NOT_FORMS.intersection(labels):
+            continue
+        # The English edition also lists derivatives among the forms,
+        # outside its inflection tables.
+        inflected = form.get("source", form_source) in KAIKKI_INFLECTION
+        inflected |= bool({"comparative", "superlative"}.intersection(labels))
+        analysis = kaikki_form_analysis(
+            form,
+            title if inflected else "",
+            data.get("pos", "") if inflected else "",
+            written.strip(),
+            form_source or "",
+        )
+        if word := single_word(written):
+            forms.append((word, form, inflected, analysis))
+        else:
+            phrases.append(analysis)
+    return forms, phrases
+
+
 def kaikki_entries(
     data: dict[str, Any], form_source: str | None, lists: tuple[str, ...]
 ) -> Iterator[tuple[Entry, str]]:
     """Convert a Kaikki object into entries with their native fields."""
+    title = data["word"].strip()
     headword = single_word(data["word"])
-    if not headword or data.get("pos") in KAIKKI_SKIPPED:
+    if not title or data.get("pos") in KAIKKI_SKIPPED:
         return
     pos = KAIKKI_POS.get(data.get("pos", ""), "")
     senses = data.get("senses", [])
@@ -116,6 +163,7 @@ def kaikki_entries(
     for sense in senses:
         tags += sense.get("tags", []) + sense.get("raw_tags", [])
     formation, affix, origin = etymology(data.get("etymology_templates", []))
+    forms, phrases = kaikki_forms(data, title, form_source)
     yield (
         Entry(
             headword,
@@ -125,25 +173,39 @@ def kaikki_entries(
             affix=affix,
             formation=formation,
             origin=origin,
-            links=kaikki_links(data, headword, lists),
+            links=kaikki_links(data, headword, lists) if headword else (),
+            analyses=(
+                Analysis(
+                    lemma or title,
+                    pos=data.get("pos", ""),
+                    tag=data.get("pos_title", ""),
+                    features=tuple(
+                        Feature("tag", tag) for tag in data.get("tags", [])
+                    ),
+                    qualifiers=tuple(data.get("raw_tags", [])),
+                    form=title if not headword else "",
+                ),
+                *phrases,
+            ),
+            senses=kaikki_senses(data),
+            templates=kaikki_templates(data),
+            etymology=kaikki_etymology(data, origin),
+            relations=kaikki_relations(data, title, lists),
         ),
         "word",
     )
-    for form in data.get("forms", []):
-        labels = form.get("tags", [])
-        word = single_word(form.get("form", ""))
-        if not word or KAIKKI_NOT_FORMS.intersection(labels):
-            continue
-        # The English edition also lists derivatives among the forms,
-        # outside its inflection tables.
-        inflected = form.get("source", form_source) in KAIKKI_INFLECTION
-        inflected |= bool({"comparative", "superlative"}.intersection(labels))
+    if not headword:
+        return
+    for word, form, inflected, analysis in forms:
         yield (
             Entry(
                 word,
                 headword if inflected else "",
                 pos if inflected else "",
-                qualifiers=qualifiers(labels + form.get("raw_tags", [])),
+                qualifiers=qualifiers(
+                    form.get("tags", []) + form.get("raw_tags", [])
+                ),
+                analyses=(analysis,),
             ),
             "forms",
         )
@@ -238,6 +300,11 @@ def wiktionary_affix_entries(
             yield Entry(single_word(word), affix=f"{name}:{kind}")
 
 
+def uw_field(field: dict[str, Any]) -> str:
+    """Return the text of a field, or its HTML if it has no text."""
+    return str(field.get("text") or field.get("html") or "")
+
+
 def uw_links(
     entry: dict[str, Any], word: str
 ) -> Iterator[tuple[str, str, str]]:
@@ -246,9 +313,44 @@ def uw_links(
     for holder in (entry, *senses):
         for field in holder.get("fields", []):
             if relation := UW_LINKS.get(field["label"]):
-                text = CROSS_REFERENCE.sub(" ", field["text"])
+                text = CROSS_REFERENCE.sub(" ", uw_field(field))
                 for other in variants(text, ",;"):
                     yield word, other, relation
+
+
+def uw_relations(entry: dict[str, Any], word: str) -> Iterator[Relation]:
+    """Yield the links of a UW entry with their sense and label."""
+    for number, holder in enumerate((entry, *entry.get("senses", []))):
+        for field in holder.get("fields", []):
+            if relation := UW_LINKS.get(field["label"]):
+                text = CROSS_REFERENCE.sub(" ", uw_field(field))
+                for other in variants(text, ",;"):
+                    yield Relation(
+                        word,
+                        other,
+                        relation,
+                        source=field["label"],
+                        direction="forward",
+                        sense=str(number) if number else "",
+                    )
+
+
+def uw_sense(number: int, sense: dict[str, Any]) -> Sense:
+    """Return a sense of a UW entry with its fields and labels."""
+    fields = {
+        field["label"]: uw_field(field) for field in sense.get("fields", [])
+    }
+    return Sense(
+        number=str(number),
+        glosses=(fields.pop("Definicja"),) if "Definicja" in fields else (),
+        qualifiers=tuple(tag["label"] for tag in sense.get("tags", [])),
+        examples=(
+            (fields.pop("Przykłady użycia"),)
+            if "Przykłady użycia" in fields
+            else ()
+        ),
+        fields=tuple(Feature(label, text) for label, text in fields.items()),
+    )
 
 
 def uw_entries(entry: dict[str, Any]) -> Iterator[Entry]:
@@ -260,12 +362,31 @@ def uw_entries(entry: dict[str, Any]) -> Iterator[Entry]:
         UW_ORIGINS.get(tag["label"].removeprefix("Pochodzenie "), "")
         for tag in entry["tags"]
     }
+    fields = {
+        field["label"]: uw_field(field) for field in entry.get("fields", [])
+    }
+    origin_note = fields.pop("Informacja o pochodzeniu jednostki", "")
+    code = joined(origins)
     yield Entry(
         word,
         word,
         qualifiers="neol.",
-        origin=joined(origins),
+        origin=code,
         links=tuple(uw_links(entry, word)),
+        senses=tuple(
+            uw_sense(number, sense)
+            for number, sense in enumerate(entry.get("senses", []), start=1)
+        ),
+        etymology=(
+            Etymology(
+                origin_note, languages=tuple(filter(None, code.split("|")))
+            )
+            if origin_note or code
+            else None
+        ),
+        relations=tuple(uw_relations(entry, word)),
+        fields=tuple(Feature(label, text) for label, text in fields.items()),
+        labels=tuple(tag["label"] for tag in entry["tags"]),
     )
 
 
