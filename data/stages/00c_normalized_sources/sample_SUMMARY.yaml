@@ -1,7 +1,7 @@
 stage: 00c_normalized_sources
 stats:
   per_source:
-    ccpl: 801593
+    ccpl: 791981
     kaikki_enwiktionary: 2095571
     kaikki_plwiktionary: 2092716
     morphynet: 117422
@@ -14,14 +14,14 @@ stats:
     unisegments_metamorphosis: 203
     wiktionary_prefixes: 659
     wiktionary_suffixes: 1079
-  total_records: 22984087
+  total_records: 22974475
 tables:
   ccpl/sample_entries.tsv:
     path: ccpl/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 8693
-    sha256: 93a4c4f15afeb1dbb935c6165032c99edc55c19d6aa97e9fc6769abd72f1f104
+    bytes: 8864
+    sha256: d8514cb97770a955c1d85cd0de0785b4dcc92b08d87a869450ec9b08fab5f7dc
     columns:
     - form
     - lemma
