@@ -3,7 +3,6 @@
 from polmorfex.pipeline.parsed_sources.constants import (
     COLUMNS,
     ESCAPE,
-    SAMPLE_MODULUS,
     TSV_FILENAME,
 )
 from polmorfex.pipeline.parsed_sources.dataclasses import (
@@ -27,7 +26,6 @@ from polmorfex.pipeline.parsed_sources.functions import (
 __all__ = [
     "COLUMNS",
     "ESCAPE",
-    "SAMPLE_MODULUS",
     "TSV_FILENAME",
     "ParsedSourcesOptions",
     "ParsedSourcesResult",

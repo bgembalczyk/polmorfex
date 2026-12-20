@@ -6,7 +6,6 @@ from polmorfex.pipeline.raw_sources.constants import (
     LEXICON_RECORD_DEPTH,
     MORFEUSZ_COLUMNS,
     MORFEUSZ_REQUIRED_COLUMNS,
-    SAMPLE_MODULUS,
     SPLIT_SOURCES,
     XML_ID,
 )
@@ -48,7 +47,6 @@ __all__ = [
     "LEXICON_RECORD_DEPTH",
     "MORFEUSZ_COLUMNS",
     "MORFEUSZ_REQUIRED_COLUMNS",
-    "SAMPLE_MODULUS",
     "SPLIT_SOURCES",
     "XML_ID",
     "Input",

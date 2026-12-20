@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 from polmorfex.core.io import SampledTsvWriter, read_column_set, sample_path_of
 from polmorfex.core.morphology import MORPH_SEPARATOR, canonical_word
 from polmorfex.core.parallel import parallel_map
-from polmorfex.core.sampling import in_pair_sample
+from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids
 from polmorfex.pipeline.parsed_sources import parsed_word_inputs
 from polmorfex.pipeline.words import BUCKETS, bucket_of
@@ -169,9 +169,7 @@ def build_relations(
                 public_values = (
                     [word, other, relation, shown] if shown else None
                 )
-                sampled = in_pair_sample(
-                    word, other, opts.relation_sample_modulus
-                )
+                sampled = in_canary_sample(word, opts.relation_sample_modulus)
                 if word not in words or other not in words:
                     outside.append((values, public_values, sampled))
                     continue

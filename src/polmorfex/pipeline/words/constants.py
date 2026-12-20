@@ -1,9 +1,10 @@
 """Sizes, separators and column names of the word list."""
 
+from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.source_flags import Capability, sources_with
 
-# Two thousand or so of several million words, under the 512 kB limit.
-DEFAULT_WORD_LIST_MODULUS = 3000
+# The shared sample modulus: some hundreds of several million words.
+DEFAULT_WORD_LIST_MODULUS = SAMPLE_MODULUS
 BUCKETS = 64
 PART_SEPARATOR = "\x1e"
 # Words a worker holds before writing them out; bounds its memory, or

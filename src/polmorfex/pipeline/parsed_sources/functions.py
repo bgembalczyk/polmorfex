@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 
 import yaml
 
+from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io import (
     atomic_stage,
@@ -41,7 +42,6 @@ from polmorfex.pipeline.parsed_parquet import (
 from polmorfex.pipeline.parsed_sources.constants import (
     COLUMNS,
     ESCAPE,
-    SAMPLE_MODULUS,
     TSV_FILENAME,
 )
 from polmorfex.pipeline.parsed_sources.dataclasses import (

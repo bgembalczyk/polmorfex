@@ -434,9 +434,7 @@ def build_word_relations(
         removed,
         key_header="word\tbase_lemma",
         key_text="\t".join,
-        sampling=TsvSampling(
-            public_sources, opts.inflection_sample_modulus, key_columns=2
-        ),
+        sampling=TsvSampling(public_sources, opts.inflection_sample_modulus),
     )
     rule_summaries.append(
         write_outside_log(opts.output_dir, relations.outside)

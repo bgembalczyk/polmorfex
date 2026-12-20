@@ -2,9 +2,18 @@
 
 from typing import TYPE_CHECKING
 
+from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.io import sample_path_of
-from polmorfex.core.io.sampled_jsonl_writer import SampledJsonlWriter
-from polmorfex.pipeline.raw_sources.constants import SAMPLE_MODULUS
+from polmorfex.core.io.sampled_jsonl_writer import (
+    SampledJsonlWriter,
+    json_text,
+)
+from polmorfex.core.sampling import in_canary_sample
+from polmorfex.pipeline.sample_words import (
+    in_sample,
+    record_words,
+    sample_key,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -47,10 +56,15 @@ class Tables:
         self, table: SampledJsonlWriter, record: dict[str, object]
     ) -> None:
         """Write a native record tagged with the source."""
+        words = record_words(self.source, record)
+        key = sample_key(words, record.get("id") or json_text(record))
         table.write(
             {**record, "dataset": self.source},
             public=self.public,
-            modulus=SAMPLE_MODULUS,
+            sampled=in_sample(words)
+            if words
+            else in_canary_sample(key, SAMPLE_MODULUS),
+            key=key,
         )
 
     def row(self, table: SampledJsonlWriter, cells: Sequence[object]) -> None:

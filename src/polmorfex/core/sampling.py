@@ -3,21 +3,19 @@
 import hashlib
 
 
-def in_canary_sample(item: str, modulus: int) -> bool:
-    """Return True if ``item`` belongs to the stable canary sample.
+def in_canary_sample(word: str, modulus: int) -> bool:
+    """Return True if ``word`` belongs to the stable canary sample.
 
-    Selection depends only on ``item.lower()`` and ``modulus`` so the
-    sampled key set never shifts when sources or filters change.
+    Selection depends only on ``word.lower()`` and ``modulus``, so the
+    sampled words never shift when sources or filters change. Every
+    stage selects its rows by the word of the row (a morph in the
+    tables of morphs) with the same ``SAMPLE_MODULUS``; the rows of one
+    word are then in the sample of each stage that has them.
     """
     if modulus <= 1:
         return True
     digest = hashlib.blake2b(
-        item.lower().encode("utf-8"),
+        word.lower().encode("utf-8"),
         digest_size=8,
     ).digest()
     return int.from_bytes(digest, "big") % modulus == 0
-
-
-def in_pair_sample(word: str, base_lemma: str, modulus: int) -> bool:
-    """Return True if ``(word, base_lemma)`` is in the canary sample."""
-    return in_canary_sample(f"{word}\t{base_lemma}", modulus)

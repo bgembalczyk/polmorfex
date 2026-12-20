@@ -20,7 +20,6 @@ from polmorfex.core.paths import (
 )
 from polmorfex.core.sampling import (
     in_canary_sample,
-    in_pair_sample,
 )
 from polmorfex.core.source_flags import (
     INFLECTION_SOURCES,
@@ -107,7 +106,7 @@ def write_inflection_files(
                     annotations.tags.get(pair, EMPTY_CELL),
                 )
             table.write(
-                values, sampled=in_pair_sample(*pair, sampling.modulus)
+                values, sampled=in_canary_sample(pair[0], sampling.modulus)
             )
     return table_info(data_path, table.rows), table.summary(root)
 
@@ -123,7 +122,7 @@ def write_active_inflections_table(
     info, summary = write_inflection_files(
         data_path,
         pairs,
-        TsvSampling(public_sources, modulus, key_columns=2),
+        TsvSampling(public_sources, modulus),
         data_path.parent,
         annotations,
     )
@@ -221,7 +220,7 @@ def write_derivations_table(
         path,
         columns,
         rows,
-        TsvSampling(public_sources, modulus, key_columns=2),
+        TsvSampling(public_sources, modulus),
     )
     return table_info(path, len(rows)), summary
 
@@ -257,7 +256,7 @@ def write_ambiguous_table(
         path,
         columns,
         rows,
-        TsvSampling(public_sources, modulus, key_columns=2),
+        TsvSampling(public_sources, modulus),
     )
     return table_info(path, len(rows)), summary
 
@@ -320,7 +319,7 @@ def write_conflict_file(
 
 def pair_sampling(public_sources: int, modulus: int) -> TsvSampling:
     """Sample a queue by its word and lemma."""
-    return TsvSampling(public_sources, modulus, key_columns=2)
+    return TsvSampling(public_sources, modulus)
 
 
 def write_linguistic_queues(

@@ -44,7 +44,7 @@ from polmorfex.core.paths import (
     STEMS_FILENAME,
     UNINFLECTED_WORDS_FILENAME,
 )
-from polmorfex.core.sampling import in_canary_sample, in_pair_sample
+from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import (
     INFLECTION_SOURCES,
     format_sources,
@@ -476,9 +476,7 @@ def write_propagated(
             render_propagated(word, parts, lemma_cuts),
         ),
         sources=sources,
-        sampled=in_pair_sample(
-            word, lemma, ctx.opts.propagated_sample_modulus
-        ),
+        sampled=in_canary_sample(word, ctx.opts.propagated_sample_modulus),
     )
 
 
@@ -541,7 +539,7 @@ def record_segmentation(
             join_morphs(clitics),
             morphs,
         ),
-        sampled=in_pair_sample(word, lemma, modulus),
+        sampled=in_canary_sample(word, modulus),
         sources=sources,
     )
     record_clean_counters(pair, all_parts, ctx.counters, sources)
@@ -566,9 +564,7 @@ def process_pair(
         ctx.tables.alternations.write(
             (word, lemma, stem, "short_stem"),
             sources=sources,
-            sampled=in_pair_sample(
-                word, lemma, opts.alternation_sample_modulus
-            ),
+            sampled=in_canary_sample(word, opts.alternation_sample_modulus),
         )
         return
 
@@ -578,9 +574,7 @@ def process_pair(
         ctx.tables.alternations.write(
             (word, lemma, stem, "stem_alternation"),
             sources=sources,
-            sampled=in_pair_sample(
-                word, lemma, opts.alternation_sample_modulus
-            ),
+            sampled=in_canary_sample(word, opts.alternation_sample_modulus),
         )
         return
 
@@ -599,9 +593,7 @@ def process_pair(
             ctx.tables.non_alpha.write(
                 (word, lemma, prefix, stem, ending),
                 sources=sources,
-                sampled=in_pair_sample(
-                    word, lemma, opts.non_alpha_sample_modulus
-                ),
+                sampled=in_canary_sample(word, opts.non_alpha_sample_modulus),
             )
             return
         stem, separator, ending = sep_split
@@ -1022,9 +1014,7 @@ def segment_inflections(
         removed_urls_path,
         URL_COLUMNS,
         counters.removed_urls,
-        TsvSampling(
-            public_sources, opts.non_alpha_sample_modulus, key_columns=2
-        ),
+        TsvSampling(public_sources, opts.non_alpha_sample_modulus),
     )
 
     summary = inflection_summary(

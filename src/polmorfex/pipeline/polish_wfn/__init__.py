@@ -14,7 +14,6 @@ from polmorfex.pipeline.polish_wfn.constants import (
     MEMBER,
     MIN_PL_ONLY_LENGTH,
     NEGATION,
-    SAMPLE_MODULUS,
     UNKNOWN_POS,
 )
 from polmorfex.pipeline.polish_wfn.functions import (
@@ -32,7 +31,6 @@ __all__ = [
     "MEMBER",
     "MIN_PL_ONLY_LENGTH",
     "NEGATION",
-    "SAMPLE_MODULUS",
     "UNKNOWN_POS",
     "Derivations",
     "affix_of",

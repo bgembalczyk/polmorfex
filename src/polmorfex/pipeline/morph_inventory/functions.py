@@ -44,7 +44,7 @@ from polmorfex.core.paths import (
     WORD_MORPHS_FILENAME,
     WORD_RELATIONS_DIRNAME,
 )
-from polmorfex.core.sampling import in_pair_sample
+from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import (
     INFLECTION_SOURCES,
     LEMMA_SOURCES,
@@ -801,9 +801,7 @@ def stream_word_morphs(
                 watched[rec.word].append(
                     (rec.morphs_str(), rec.analysis_source, shown)
                 )
-            sampled = in_pair_sample(
-                rec.word, rec.base_lemma, opts.word_sample_modulus
-            )
+            sampled = in_canary_sample(rec.word, opts.word_sample_modulus)
             if shown:
                 writer.write(rec.as_tsv_tuple(), sampled=sampled)
             else:

@@ -1,6 +1,5 @@
 """Constants of the ``raw_sources`` stage."""
 
-SAMPLE_MODULUS = 300
 LEXICON_DEPTH = 2
 LEXICON_RECORD_DEPTH = 3
 MORFEUSZ_REQUIRED_COLUMNS = 2

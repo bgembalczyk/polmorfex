@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.paths import (
     DEFAULT_COMPOUNDS_DIR,
     DEFAULT_DERIVATIONAL_SEG_DIR,
@@ -59,7 +60,7 @@ class CompoundDetectionOptions:
     word_relations_dir: Path | None = DEFAULT_WORD_RELATIONS_DIR
     output_dir: Path = DEFAULT_COMPOUNDS_DIR
     sources_dir: Path = DEFAULT_SOURCES_DIR
-    sample_modulus: int = 10
+    sample_modulus: int = SAMPLE_MODULUS
     min_stem_length: int = 3
     zero_interfix: bool = False
 

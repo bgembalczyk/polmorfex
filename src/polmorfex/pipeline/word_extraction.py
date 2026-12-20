@@ -9,6 +9,7 @@ from functools import partial
 from itertools import groupby
 from typing import TYPE_CHECKING, Any
 
+from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io import (
     SampledTsvWriter,
@@ -39,7 +40,6 @@ BASE_COLUMNS = (
     "source_row",
     "source_field",
 )
-SAMPLE_MODULUS = 300
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 NS_ELEMENT = '{"tag":"ns"}'
 KORBA_MORPHOLOGY = "ann_morphosyntax"

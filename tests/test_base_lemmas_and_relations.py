@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 import pytest
 import yaml
 
-from polmorfex.core.sampling import in_canary_sample, in_pair_sample
+from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.pipeline.base_lemmas import (
     BaseLemmasOptions,
@@ -621,11 +621,7 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     assert res_seq.linguistic_morphemes.rows == len(morph_rows)
     assert res_seq.linguistic_pos.rows == len(pos_rows)
 
-    assert in_pair_sample("Słowa", "Słowo", 10) == in_pair_sample(
-        "słowa",
-        "słowo",
-        10,
-    )
+    assert in_canary_sample("Słowa", 10) == in_canary_sample("słowa", 10)
     assert res_seq.removed_by_rule["contains_non_latin_letter"] == 1
     assert res_seq.removed_by_rule["lemma_not_in_stage01"] >= 1
 

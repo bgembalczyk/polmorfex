@@ -112,15 +112,21 @@ class SampledTsvWriter(SampledLineWriter):
         public: list[str] | None,
         *,
         sampled: bool,
+        key: str | None = None,
     ) -> None:
-        """Write a row whose sample form the caller already filtered."""
-        self._emit(values, sampled, lambda: public)
+        """Write a row whose sample form the caller already filtered.
+
+        ``key`` is the word that orders the sample when it is cut; by
+        default the leading ``key_columns`` of the row.
+        """
+        self._emit(values, sampled, lambda: public, key)
 
     def _emit(
         self,
         values: tuple[str, ...],
         sampled: bool,  # noqa: FBT001
         public_values: Callable[[], list[str] | None],
+        key: str | None = None,
     ) -> None:
         def public_line() -> str | None:
             public = public_values()
@@ -130,5 +136,7 @@ class SampledTsvWriter(SampledLineWriter):
             "\t".join(values) + "\n",
             sampled=sampled,
             public_line=public_line,
-            key_hash=lambda: self._key_hash(values),
+            key_hash=lambda: (
+                self._key_hash(values) if key is None else thinning_hash(key)
+            ),
         )

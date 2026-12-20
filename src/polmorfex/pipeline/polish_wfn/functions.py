@@ -6,10 +6,11 @@ from collections import Counter
 from contextlib import ExitStack
 from typing import TYPE_CHECKING
 
+from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io import SampledTsvWriter, read_columns
 from polmorfex.core.morphology import Pair, canonical_word, is_word
-from polmorfex.core.sampling import in_pair_sample
+from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.pipeline.relation_partition import DerivMeta
 from polmorfex.readers import declared_files
@@ -26,7 +27,6 @@ from polmorfex.pipeline.polish_wfn.constants import (
     MEMBER,
     MIN_PL_ONLY_LENGTH,
     NEGATION,
-    SAMPLE_MODULUS,
     UNKNOWN_POS,
 )
 
@@ -163,7 +163,7 @@ def write_wfn_deferred(
         for (word, base), reason in deferred:
             table.write(
                 (word, base, reason),
-                sampled=in_pair_sample(word, base, SAMPLE_MODULUS),
+                sampled=in_canary_sample(word, SAMPLE_MODULUS),
                 sources=SourceFlag.POLISH_WFN,
             )
     reasons = Counter(reason for _, reason in deferred)

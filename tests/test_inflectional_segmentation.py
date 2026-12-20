@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING
 
 import yaml
 
+from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.io import write_tsv
 from polmorfex.pipeline.inflectional_segmentation import (
     InflectionalSegmentationOptions,
@@ -38,19 +39,20 @@ def read_single_table(path: Path) -> dict[str, list[str]]:
 
 # Expected default thresholds of ``InflectionalSegmentationOptions``,
 # pinned after REF-32 moved the ``DEFAULT_*`` constants to
-# ``inflectional_segmentation/constants.py``.
+# ``inflectional_segmentation/constants.py``; every sample modulus is
+# the one of all the stages.
 EXPECTED_DEFAULT_OPTIONS = {
     "min_prefix_lemmas": 3,
     "min_clitic_lemmas": 3,
     "min_stem_length": 2,
     "min_adverb_stem_length": 3,
-    "segmentation_sample_modulus": 10,
-    "proper_sample_modulus": 10,
-    "propagated_sample_modulus": 10,
-    "adverb_sample_modulus": 5,
-    "uninflected_sample_modulus": 10,
-    "alternation_sample_modulus": 10,
-    "non_alpha_sample_modulus": 10,
+    "segmentation_sample_modulus": SAMPLE_MODULUS,
+    "proper_sample_modulus": SAMPLE_MODULUS,
+    "propagated_sample_modulus": SAMPLE_MODULUS,
+    "adverb_sample_modulus": SAMPLE_MODULUS,
+    "uninflected_sample_modulus": SAMPLE_MODULUS,
+    "alternation_sample_modulus": SAMPLE_MODULUS,
+    "non_alpha_sample_modulus": SAMPLE_MODULUS,
 }
 
 

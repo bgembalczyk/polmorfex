@@ -8,4 +8,10 @@ FULL_SAMPLE_LIMIT = 1000
 MAX_SAMPLE_ROWS = 1000
 MIN_SAMPLE_ROWS = 100
 MAX_SAMPLE_BYTES = 300_000
-DEFAULT_SAMPLE_MODULUS = 100
+# One modulus for the samples of every stage: a row is in the sample if
+# the hash of its word is divisible by it, so the same words are in the
+# samples of Stages 00a to 04. The biggest tables (PoliMorf, SGJP and
+# the word lists of Stages 01 and 02, ten million rows each) still fit
+# in ``MAX_SAMPLE_ROWS`` rows without thinning.
+SAMPLE_MODULUS = 16384
+DEFAULT_SAMPLE_MODULUS = SAMPLE_MODULUS

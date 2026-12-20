@@ -3,8 +3,8 @@
 import json
 from typing import TYPE_CHECKING, override
 
+from polmorfex.core.io.functions import thinning_hash
 from polmorfex.core.io.sampled_line_writer import SampledLineWriter
-from polmorfex.core.sampling import in_canary_sample
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
@@ -69,19 +69,33 @@ class SampledJsonlWriter(SampledLineWriter):
         self.json_columns = list(json_columns)
 
     def write(
-        self, record: Mapping[str, object], *, public: bool, modulus: int
+        self,
+        record: Mapping[str, object],
+        *,
+        public: bool,
+        sampled: bool,
+        key: str | None = None,
     ) -> None:
-        """Write one native object and sample it when permitted."""
+        """Write one native object and sample it when permitted.
+
+        ``sampled`` says whether the word of the record is in the
+        canary sample, and ``key`` is the word that orders the sample
+        when it is cut; both default to the whole line.
+        """
         line = json_text(dict(record)) + "\n"
         self._emit_line(
             line,
-            sampled=public and in_canary_sample(line, modulus),
+            sampled=public and sampled,
             public_line=lambda: (
                 json_text({"sources": record["dataset"], **record}) + "\n"
                 if public
                 else None
             ),
-            key_hash=lambda: self._line_hash(line),
+            key_hash=lambda: (
+                thinning_hash(key)
+                if key is not None
+                else self._line_hash(line)
+            ),
         )
 
     @override

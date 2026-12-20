@@ -247,7 +247,7 @@ def test_jsonl_sample_is_indented_and_capped_in_bytes(
                 "nested": {"a": ["x" * 1000]},
                 "dataset": "d",
             }
-            writer.write(record, public=True, modulus=1)
+            writer.write(record, public=True, sampled=True)
     sample = (tmp_path / "sample_t.jsonl").read_text(encoding="utf-8")
     assert '  "word": "w' in sample
     assert '    "a": [\n' in sample

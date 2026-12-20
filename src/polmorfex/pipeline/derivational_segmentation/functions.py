@@ -30,7 +30,7 @@ from polmorfex.core.paths import (
     DERIVATIONS_FILENAME,
     NO_CUT_FILENAME,
 )
-from polmorfex.core.sampling import in_canary_sample, in_pair_sample
+from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import (
     SourceFlag,
     format_sources,
@@ -377,10 +377,8 @@ def collect_cuts(
                         split.value,
                     ),
                     sources=pair.sources,
-                    sampled=in_pair_sample(
-                        pair.word,
-                        pair.base,
-                        opts.alternation_sample_modulus,
+                    sampled=in_canary_sample(
+                        pair.word, opts.alternation_sample_modulus
                     ),
                 )
                 continue

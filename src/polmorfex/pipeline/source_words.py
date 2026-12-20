@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING, Any
 
 import yaml
 
+from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.io import (
     SampledTsvWriter,
     atomic_stage,
@@ -36,9 +37,13 @@ from polmorfex.core.paths import (
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids, require_supported
 from polmorfex.pipeline import ccpl_table, lifted_tables
+from polmorfex.pipeline.sample_words import (
+    in_sample,
+    row_words,
+    sample_key,
+)
 from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.pipeline.word_extraction import (
-    SAMPLE_MODULUS,
     RawSource,
     read_raw_records,
 )
@@ -216,6 +221,9 @@ def export_table(
     partition = reshaped.partition if reshaped else None
     if tokens:
         columns = tokens.columns_of(columns)
+    json_columns = set(
+        reshaped.json_columns(first) if reshaped else first["json_columns"]
+    )
     merged = len(files) > 1
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
     path = root / (Path(source) / name.name if merged else name)
@@ -235,13 +243,16 @@ def export_table(
                     columns,
                     public_sources=0,
                 )
-                # Thin rows of tokens by sentence, not one by one.
-                writers[part].key_columns = 1 if tokens else 0
             values = tuple(row[column] for column in columns)
+            words = row_words(source, row, json_columns)
+            word = sample_key(words, row.get("id") or key)
             writers[part].write_public(
                 values,
                 [*values, source] if public else None,
-                sampled=in_canary_sample(key, SAMPLE_MODULUS),
+                sampled=in_sample(words)
+                if words
+                else in_canary_sample(word, SAMPLE_MODULUS),
+                key=word,
             )
     summaries = {}
     for part, writer in writers.items():
