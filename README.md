@@ -101,17 +101,21 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   `SUMMARY.yaml` ma ten sam układ co w 00a (`columns`, `json_columns`). Każde źródło można przeliczyć osobno, np.
   `uv run polmorfex stage00b --source nkjp1m`.
   Wyjątek: tabela CCPL ma `record` rozbity na kolumny według tagów pod
-  zdaniem (`orth`, `lex.*` i `ann.*` dla zawartości tokenów, `ns`, `lex`, `chunk`,
-  `parse_error`, `raw_xml`), a kolumny `member`, `layer`, `node_path` i
-  `tag` nie są zachowywane
+  zdaniem (`orth`, `lex.*` dla zawartości tokenów, `segments`, `ns`,
+  `chunk`, `parse_error`, `raw_xml`), a kolumny `member`, `layer`,
+  `node_path` i `tag` nie są zachowywane. Tokeny jednej formy czasownika
+  (`kupiła` + `m`, `chciał` + `by`, `chciał` + `by` + `m`) są scalane w
+  jeden wiersz z tagiem SGJP, a ich pierwotne tokeny zostają w
+  `segments`
   ([`ccpl_table.py`](src/polmorfex/pipeline/ccpl_table.py)).
   Tabela KORBA jest podzielona według `layer` na trzy tabele
   (`ann_morphosyntax`, `ann_segmentation`, `text`) i ma kolumnę
   `member`, która rozróżnia dokumenty; 00c paruje wiersze
   morfosyntaktyczne i segmentacji tego samego dokumentu.
-  Tabele `kaikki_*` zachowują z list pokrewnych wyrazów (`synonyms`,
-  `antonyms`, `hypernyms`, `hyponyms`) tylko `word`, a nie mają
-  `holonyms`, `meronyms` i kluczy nieczytanych przez 00c.
+  Tabela `kaikki_enwiktionary` zachowuje z list pokrewnych wyrazów
+  (`synonyms`, `antonyms`, `hypernyms`, `hyponyms`) tylko `word`, a
+  `kaikki_plwiktionary` nie ma tych list wcale. Żadna nie ma `holonyms`,
+  `meronyms` i kluczy nieczytanych przez 00c.
   Tabele CCPL i NKJP1M mają wiersz na token: `sentence` to numer rekordu
   (zdania) w 00a, liczony od 1 po wszystkich plikach źródła, a
   `token_index` numer tokenu w zdaniu; komórki zdania, które nie należą

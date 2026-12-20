@@ -236,7 +236,7 @@ da się już przypisać do tekstu ani podziału.
 | `tokens` | JSON, tekst | Forma tokenu. |
 | `dataset` | tekst | `nkjp1m`. |
 
-### ccpl (`ccpl/records.tsv`, 800 881 wierszy)
+### ccpl (`ccpl/records.tsv`, 791 269 wierszy)
 
 Korpus Colloquial Polish (CCPL), w formacie CCL XML. `record` z 00a jest
 rozbity na kolumny według tagów tuż pod zdaniem (`ns`, `chunk`),
@@ -246,11 +246,29 @@ token ma wiersz. Kolumny `lex.*` to listy z jednym elementem na element
 zachowane. Nie są zachowane też adnotacje nazw własnych (`ann` w tokenie:
 `chan`, `head` i tekst) ani `lex` stojący pod zdaniem, bo nie czyta ich
 żaden etap. Zapis je przyjmuje (sprawdza ich układ), ale ich nie zapisuje.
-Tabela ma 11 kolumn.
+Tabela ma 12 kolumn.
+
+Tokeny jednej formy czasownika są scalone w jeden wiersz jeszcze przed
+rozbiciem na wiersze (`split_record`): `kupiła` + `m` (`praet` +
+`aglt`), `chciał` + `by` (`praet` + `qub`) i `chciał` + `by` + `m`.
+Scalony token ma sklejoną formę (`kupiłam`, `chciałbym`), lemat
+czasownika i tag w układzie SGJP: `praet:liczba:rodzaj:osoba:aspekt`
+albo `cond:…` (liczba, rodzaj i aspekt z czasownika, osoba z
+aglutynantu, a bez aglutynantu `ter`), a `ns` to `ns` ostatniego segmentu. Znaczniki `agl` i `nagl` tagu
+`praet` nie wchodzą do nowego tagu. Grupa jest scalana tylko wtedy, gdy
+każdy jej token oprócz ostatniego stoi bez spacji przed następnym,
+każdy ma jedną analizę (analizy powtórzone bez zmian liczą się za jedną),
+aglutynant to forma `być` (`m`, `em`, `ś`, `eś`, `śmy`, `ście`, także
+wielkimi literami) z tagiem `aglt` zgodnym z formą, partykuła to `by`
+z tagiem `qub`, a liczba czasownika i aglutynantu jest ta sama. Gdy
+któryś warunek nie jest spełniony, tokeny zostają osobno; także `by` z
+aglutynantem, który się nie zgadza, nie jest wtedy scalane. W zbiorze
+scalono 9 154 grup: 8 380 `praet` + `aglt`, 458 `praet` + `qub` + `aglt`
+i 316 `praet` + `qub`. Tokeny w drzewach `chunk` nie są scalane.
 
 Zdań (rekordów 00a) jest 48 283: najpierw te z `CCPL_rev_2.zip` (23 990),
 potem z `ccpl-3.05.zip` (24 293), a `sentence` liczy je razem. Wierszy
-tokenów jest 800 868, a do tego 13 wierszy zdania z pustym `token_index`:
+tokenów jest 791 256 (przed scaleniem 800 868), a do tego 13 wierszy zdania z pustym `token_index`:
 2 zdania z samym `chunk`, 10 dokumentów z błędem parsowania i 1 zdanie
 bez żadnej zawartości (`id` jest puste w 12 z nich). Bez kolumny `member` nie widać, z którego dokumentu i archiwum
 pochodzi zdanie. 5 987 dokumentów występuje w obu archiwach i każde
@@ -262,9 +280,10 @@ zdanie takiego dokumentu jest w tabeli dwa razy.
 | `token_index` | liczba całkowita | Numer tokenu w zdaniu (od 1); puste w wierszu zdania. |
 | `id` | tekst | Identyfikator zdania, np. `sent1`; puste dla wierszy bez zdania. |
 | `orth` | JSON, tekst lub `null` | Forma tokenu (element `orth`), np. `"Polecam"`. `null` w 10 tokenach, w których `orth` nie ma tekstu. |
-| `lex.base` | JSON, lista tekstów | Lemat każdej analizy tokenu (`base` z elementu `lex`), po jednym na analizę. Token ma zwykle jedną (798 758 tokenów); 2 017 ma dwie, 21 trzy, 60 cztery, 4 sześć, a 8 nie ma żadnej (`[]`). |
+| `lex.base` | JSON, lista tekstów | Lemat każdej analizy tokenu (`base` z elementu `lex`), po jednym na analizę. Token ma zwykle jedną (789 146 tokenów); 2 017 ma dwie, 21 trzy, 60 cztery, 4 sześć, a 8 nie ma żadnej (`[]`). |
 | `lex.ctag` | JSON, lista tekstów | Tag NKJP każdej analizy (`ctag`), np. `subst:sg:nom:n`, `fin:sg:pri:imperf`, w tej samej kolejności co `lex.base`. Wszystkie analizy mają w źródle `disamb="1"` (stałe, więc nie ma kolumny). |
-| `ns` | JSON, wartość logiczna | `true`, gdy po tokenie stoi znacznik `ns` („bez spacji”), czyli następny token nie jest oddzielony spacją (160 194 tokenów). W 00a to była lista numerów tokenów; zapis odmawia znacznika przed pierwszym tokenem i znacznika powtórzonego. Puste w wierszu zdania. |
+| `segments` | JSON, lista obiektów | Tokeny, z których scalono ten token: obiekty z `orth`, `lex.base`, `lex.ctag` i `ns` każdego z nich, np. `[{"orth":"kupiła","lex.base":["kupić"],"lex.ctag":["praet:sg:f:perf"],"ns":true},{"orth":"m","lex.base":["być"],"lex.ctag":["aglt:sg:pri:imperf:nwok"],"ns":false}]`. `[]` w niescalonych tokenach (782 102), 9 154 scalone; puste w wierszu zdania. |
+| `ns` | JSON, wartość logiczna | `true`, gdy po tokenie stoi znacznik `ns` („bez spacji”), czyli następny token nie jest oddzielony spacją (150 582 tokenów). W 00a to była lista numerów tokenów; zapis odmawia znacznika przed pierwszym tokenem i znacznika powtórzonego. Puste w wierszu zdania. |
 | `chunk` | JSON, lista obiektów | Elementy `chunk` stojące bezpośrednio pod zdaniem; tokeny są wewnątrz nich i zostają w tej komórce (2 wiersze zdania). |
 | `parse_error` | JSON, tekst | Komunikat błędu, gdy dokumentu nie dało się sparsować (10 wierszy zdania). W pozostałych puste. |
 | `raw_xml` | JSON, tekst | Surowy tekst XML takiego dokumentu. W pozostałych puste. |
