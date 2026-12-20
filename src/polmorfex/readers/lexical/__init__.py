@@ -1,11 +1,13 @@
 """Reader classes and parsers for ``data/sources/lexical/`` sources."""
 
-from polmorfex.readers.lexical.functions import (
+from polmorfex.readers.lexical.constants import (
     PLWN_HYPERNYM,
     PLWN_POS,
     PLWN_SKIP,
     TEI_NS,
     WFN_MEMBER,
+)
+from polmorfex.readers.lexical.functions import (
     BanPlVulgarismsReader,
     CcplReader,
     ItEnglishBorrowingsReader,
@@ -22,7 +24,6 @@ from polmorfex.readers.lexical.functions import (
     PolimorfReader,
     PolishWfnReader,
     SgjpReader,
-    SourceInput,
     SourceInputReader,
     TabReader,
     UnisegmentsMetamorphosisReader,
@@ -32,11 +33,17 @@ from polmorfex.readers.lexical.functions import (
     ZabawaEnglishLoansReader,
     ccl_token,
     dog_name_entries,
-    find_inputs,
     it_borrowing_entries,
     kaikki_entries,
-    korba_segment_record,
     loan_entries,
+    plwn_hypernym_links,
+    plwn_links,
+    plwn_sense_relation,
+    uw_entries,
+    wiktionary_affix_entries,
+)
+from polmorfex.readers.lexical.parsers import (
+    korba_segment_record,
     parse_korba,
     parse_korba_rich,
     parse_korba_xml,
@@ -48,12 +55,11 @@ from polmorfex.readers.lexical.functions import (
     parse_tab,
     parse_tab_annotated,
     parse_tab_rich,
-    plwn_hypernym_links,
-    plwn_links,
-    plwn_sense_relation,
     unisegments_pos,
-    uw_entries,
-    wiktionary_affix_entries,
+)
+from polmorfex.readers.lexical.source_input import (
+    SourceInput,
+    find_inputs,
 )
 
 __all__ = [

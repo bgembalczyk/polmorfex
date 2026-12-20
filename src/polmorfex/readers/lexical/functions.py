@@ -8,104 +8,72 @@ import re
 import xml.etree.ElementTree as ET
 import zipfile
 from abc import abstractmethod
-from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, ClassVar, Self, override
 
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.readers.base import (
-    TAB_TAG_COL,
     Entry,
     InflectionMeta,
     Parser,
     Reader,
-    Record,
-    RichRecord,
     SlangDictionaryReader,
     cells,
     declared_files,
-    find_tab_data_offset,
     iter_tab_rows,
     joined,
     json_values,
-    lines,
-    plain_as_rich,
     single_word,
-    split_byte_ranges,
     tab_meta,
     tag_pos_meta,
     text_lines,
     variants,
 )
-from polmorfex.sources import find_manifest
+from polmorfex.readers.lexical.constants import (
+    COMMON_NAME,
+    CROSS_REFERENCE,
+    KAIKKI_AFFIXED,
+    KAIKKI_BORROWED,
+    KAIKKI_INFLECTION,
+    KAIKKI_LISTS,
+    KAIKKI_NOT_FORMS,
+    KAIKKI_POS,
+    KAIKKI_QUALIFIERS,
+    KAIKKI_SKIPPED,
+    KAIKKI_WORD_LISTS,
+    PL_LISTS,
+    PLWN_DC_TYPE,
+    PLWN_HYPERNYM,
+    PLWN_OTHER_FAMILY,
+    PLWN_POS,
+    PLWN_SENSE_RELATIONS,
+    PLWN_SKIP,
+    UW_LINKS,
+    UW_ORIGINS,
+    WFN_MEMBER,
+    WFN_PARENT,
+)
+from polmorfex.readers.lexical.parsers import (
+    parse_korba,
+    parse_korba_xml,
+    parse_metamorphosis,
+    parse_morphynet,
+    parse_nkjp,
+    parse_tab,
+    unisegments_pos,
+)
+from polmorfex.readers.lexical.source_input import (
+    SourceInput,
+    split_input,
+    split_zip_members,
+)
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable, Iterator
+    from collections.abc import Iterable, Iterator
     from pathlib import Path
 
     from polmorfex.sources import SourceManifest
-
-
-# --------------------------------------------------------------- Kaikki
-# Affixes and signs are not words.
-KAIKKI_SKIPPED = frozenset(
-    {"suffix", "prefix", "interfix", "punct", "symbol", "character"}
-)
-KAIKKI_POS = {
-    "noun": "N",
-    "name": "N",
-    "adj": "J",
-    "adv": "R",
-    "verb": "V",
-    "intj": "interj",
-    "prep": "prep",
-    "conj": "conj",
-    "num": "num",
-    "particle": "part",
-}
-# Wiktionary labels as the dictionary qualifiers of SGJP and PoliMorf.
-KAIKKI_QUALIFIERS = {
-    "colloquial": "pot.",
-    "obsolete": "daw.",
-    "archaic": "daw.",
-    "dated": "przest.",
-    "vulgar": "wulg.",
-    "rare": "rzad.",
-    "dialectal": "gwar.",
-    "regional": "reg.",
-    "historical": "hist.",
-    "slang": "slang",
-    "diminutive": "zdrobn.",
-    "augmentative": "zgrub.",
-    "derogatory": "pejor.",
-    "pejorative": "pejor.",
-    "literary": "książk.",
-    "humorous": "żart.",
-    "offensive": "obraź.",
-    "neologism": "neol.",
-}
-# Rows of an inflection table that are not forms.
-KAIKKI_NOT_FORMS = frozenset(
-    {"table-tags", "inflection-template", "class", "romanization"}
-)
-KAIKKI_WORD_LISTS = ("derived", "related", "synonyms", "antonyms")
-PL_LISTS = ("related", "synonyms", "antonyms", "hypernyms", "hyponyms")
-# Word lists naming a relation, and whether the listed word is the
-# first of the pair.
-KAIKKI_LISTS = {
-    "related": ("family", False),
-    "synonyms": ("synonym", False),
-    "antonyms": ("antonym", False),
-    "hypernyms": ("hypernym", False),
-    "hyponyms": ("hypernym", True),
-    "derived": ("derivation", True),
-    "alt_of": ("variant", False),
-}
-KAIKKI_INFLECTION = frozenset({"declension", "conjugation", "inflection"})
-# Etymology templates naming the Polish base and formants of a word.
-KAIKKI_AFFIXED = frozenset({"af", "affix", "surf"})
-KAIKKI_BORROWED = frozenset({"bor", "bor+", "lbor", "ubor", "slbor"})
 
 
 def qualifiers(tags: Iterable[str]) -> str:
@@ -266,30 +234,6 @@ class KaikkiEnWiktionaryReader(KaikkiReader):
     source_id = "kaikki_enwiktionary"
     files: ClassVar[tuple[str, ...]] = ("enwiktionary-pl.jsonl.gz",)
     lists: ClassVar[tuple[str, ...]] = (*PL_LISTS, "derived", "alt_of")
-
-
-# ------------------------------------------------------------ plWordNet
-PLWN_DC_TYPE = "{https://globalwordnet.github.io/schemas/dc/}type"
-PLWN_POS = {"n": "N", "v": "V", "a": "J", "r": "R"}
-# Artificial all-caps roots of the plWordNet taxonomy, not Polish words.
-PLWN_SKIP = frozenset({"CZASOWNIK", "GERUNDIUM"})
-# Sense relations mapped to Stage 02 relation names; symmetric
-# ``derivation`` and aspect pairs belong to ``family``.
-PLWN_SENSE_RELATIONS = {
-    "diminutive": "derivation",
-    "augmentative": "derivation",
-    "feminine": "derivation",
-    "young": "derivation",
-    "derivation": "family",
-    "similar": "family",
-    "simple_aspect_pi": "family",
-    "secondary_aspect_pi": "family",
-    "anto_gradable": "antonym",
-    "anto_simple": "antonym",
-    "anto_converse": "antonym",
-}
-PLWN_OTHER_FAMILY = frozenset({"plwn:3425", "plwn:3426", "plwn:3587"})
-PLWN_HYPERNYM = frozenset({"hypernym", "instance_hypernym"})
 
 
 def plwn_sense_relation(elem: ET.Element) -> str:
@@ -499,21 +443,6 @@ class OjikmSlownikReader(SlangDictionaryReader):
     files: ClassVar[tuple[str, ...]] = ("entries.jsonl",)
 
 
-# ``Pochodzenie ...`` tags of the UW observatory.
-UW_ORIGINS = {
-    "angielskie": "en",
-    "francuskie": "fr",
-    "japońskie": "ja",
-    "niemieckie": "de",
-    "włoskie": "it",
-    "rosyjskie": "ru",
-    "łacińskie": "la",
-}
-# Fields of the observatory naming other words, and their relation.
-UW_LINKS = {"Odsyłacze": "see_also", "Warianty": "variant"}
-CROSS_REFERENCE = re.compile(r"\b(?:por|zob)\.(?: też)?")
-
-
 def uw_links(
     entry: dict[str, Any], word: str
 ) -> Iterator[tuple[str, str, str]]:
@@ -643,11 +572,6 @@ class CcplReader(Reader):
                     yield from ccl_document(archive.read(member))
 
 
-# ----------------------------------------------------------- Polish WFN
-WFN_MEMBER = "polish-wfn-0.5/polish-wfn.tsv"
-WFN_PARENT = 4  # column of the node a word derives from
-
-
 class PolishWfnReader(Reader):
     """Reader for the Polish Word-Formation Network."""
 
@@ -678,363 +602,6 @@ class PolishWfnReader(Reader):
                 else ()
             )
             yield Entry(row[1], links=links)
-
-
-# ---------------------------------------- Lemma & parallel core sources
-UPOS = {
-    "NOUN": "N",
-    "PROPN": "N",
-    "ADJ": "J",
-    "ADV": "R",
-    "VERB": "V",
-    "AUX": "V",
-}
-COMMON_NAME = "nazwa_pospolita"
-TEI_NS = "{http://www.tei-c.org/ns/1.0}"
-XML_ID_ATTR = "{http://www.w3.org/XML/1998/namespace}id"
-KORBA_MORPH_SUFFIX = "ann_morphosyntax.xml"
-
-
-def parse_morphynet(lines_iter: Iterable[str]) -> Iterator[Record]:
-    """Parse derivations; both words of a row count as lemmas."""
-    for line in lines_iter:
-        parts = line.split("\t")
-        yield "", [parts[0], parts[1]]
-
-
-def parse_metamorphosis(lines_iter: Iterable[str]) -> Iterator[Record]:
-    """Parse UniSegments rows; lemmas are separated by ``|``."""
-    for line in lines_iter:
-        parts = line.split("\t")
-        yield parts[0], parts[1].split("|")
-
-
-def unisegments_pos(upos: str, count: int) -> list[str]:
-    """Return the coarse POS of each of ``count`` lemmas of a form.
-
-    UniSegments lists one UPOS per lemma (``VERB|AUX|AUX``). A single
-    UPOS covers every lemma; any other number of them is ambiguous, so
-    no lemma gets a POS.
-    """
-    tags = [UPOS.get(item, "") for item in upos.split("|")]
-    if len(tags) == 1:
-        return tags * count
-    return tags if len(tags) == count else [""] * count
-
-
-def parse_metamorphosis_rich(
-    lines_iter: Iterable[str],
-) -> Iterator[RichRecord]:
-    """Parse UniSegments rows with non-brev flag and empty tag."""
-    flag = int(InflectionMeta.HAS_NON_BREV)
-    for form, lemmas in parse_metamorphosis(lines_iter):
-        yield form, lemmas, flag, ""
-
-
-def parse_tab(lines_iter: Iterable[str]) -> Iterator[Record]:
-    """Parse a Morfeusz dictionary, skipping comments and copyright."""
-    for parts in iter_tab_rows(lines_iter):
-        yield parts[0], [parts[1].split(":", 1)[0]]
-
-
-def parse_tab_annotated(
-    lines_iter: Iterable[str],
-) -> Iterator[tuple[str, list[str], int]]:
-    """Parse Morfeusz rows with POS and proper-name metadata flags."""
-    for form, lemmas, meta, _ in parse_tab_rich(lines_iter):
-        yield form, lemmas, meta
-
-
-def parse_tab_rich(lines_iter: Iterable[str]) -> Iterator[RichRecord]:
-    """Parse Morfeusz rows with metadata flags and raw tag."""
-    for parts in iter_tab_rows(lines_iter):
-        tag = parts[TAB_TAG_COL].strip() if len(parts) > TAB_TAG_COL else ""
-        yield parts[0], [parts[1].split(":", 1)[0]], tab_meta(parts), tag
-
-
-def parse_nkjp(lines_iter: Iterable[str]) -> Iterator[Record]:
-    """Parse NKJP1M JSON lines, one sentence per line."""
-    for line in lines_iter:
-        if not line:
-            continue
-        sentence = json.loads(line)
-        for token, lemma in zip(
-            sentence["tokens"], sentence["lemmas"], strict=True
-        ):
-            yield token, [lemma.split(":", 1)[0]]
-
-
-def parse_nkjp_rich(lines_iter: Iterable[str]) -> Iterator[RichRecord]:
-    """Parse NKJP1M JSON lines with metadata flags and raw tag."""
-    for line in lines_iter:
-        if not line:
-            continue
-        sentence = json.loads(line)
-        tags = sentence.get("tags") or sentence.get("poses")
-        toks = sentence["tokens"]
-        lemmas = sentence["lemmas"]
-        if tags is None:
-            for token, lemma in zip(toks, lemmas, strict=True):
-                yield (
-                    token,
-                    [lemma.split(":", 1)[0]],
-                    int(InflectionMeta.NONE),
-                    "",
-                )
-        else:
-            for token, lemma, tag in zip(toks, lemmas, tags, strict=True):
-                yield (
-                    token,
-                    [lemma.split(":", 1)[0]],
-                    int(tag_pos_meta(tag)),
-                    tag,
-                )
-
-
-def collect_korba_msds(
-    interps_elem: ET.Element,
-) -> dict[str, tuple[str, str, str]]:
-    """Map KORBA MSD symbol ids to ``(base, ctag, msd)`` tuples."""
-    msds: dict[str, tuple[str, str, str]] = {}
-    for lex in interps_elem:
-        base = ""
-        ctag = ""
-        for field in lex:
-            fname = field.attrib.get("name")
-            if fname == "base":
-                elem = field.find(f"{TEI_NS}string")
-                if elem is not None and elem.text:
-                    base = elem.text
-            elif fname == "ctag":
-                sym = field.find(f"{TEI_NS}symbol")
-                if sym is not None:
-                    ctag = sym.attrib.get("value", "")
-            elif fname == "msd":
-                for sym in field.iter(f"{TEI_NS}symbol"):
-                    msd_id = sym.attrib.get(XML_ID_ATTR)
-                    if msd_id:
-                        msds[msd_id] = (
-                            base,
-                            ctag,
-                            sym.attrib.get("value", ""),
-                        )
-    return msds
-
-
-def parse_korba_disamb(disamb_elem: ET.Element) -> tuple[str | None, str]:
-    """Read the disambiguated MSD id and interpretation string."""
-    choice_id: str | None = None
-    interp = ""
-    report = disamb_elem.find(f"{TEI_NS}fs")
-    if report is None:
-        return None, ""
-    for field in report:
-        fname = field.attrib.get("name")
-        if fname == "choice":
-            fval = field.attrib.get("fVal", "")
-            if fval.startswith("#"):
-                choice_id = fval[1:]
-        elif fname == "interpretation":
-            elem = field.find(f"{TEI_NS}string")
-            if elem is not None and elem.text:
-                interp = elem.text
-    return choice_id, interp
-
-
-def korba_segment_record(seg: ET.Element) -> RichRecord | None:
-    """Parse one KORBA TEI ``<seg>`` element into a ``RichRecord``."""
-    fs = seg.find(f"{TEI_NS}fs")
-    if fs is None:
-        return None
-    orth = ""
-    msds: dict[str, tuple[str, str, str]] = {}
-    choice_id: str | None = None
-    interp = ""
-    for field in fs:
-        fname = field.attrib.get("name")
-        if fname == "orth":
-            elem = field.find(f"{TEI_NS}string")
-            if elem is not None and elem.text:
-                orth = elem.text
-        elif fname == "interps":
-            msds = collect_korba_msds(field)
-        elif fname == "disamb":
-            choice_id, interp = parse_korba_disamb(field)
-    if choice_id and choice_id in msds:
-        base, ctag, msd = msds[choice_id]
-        tag = f"{ctag}:{msd}" if msd else ctag
-    elif interp:
-        parts = interp.split(":")
-        base = parts[0]
-        tag = ":".join(parts[1:])
-    else:
-        return None
-    lemma = base.split(":", 1)[0]
-    meta = int(tag_pos_meta(tag) | InflectionMeta.HAS_QUAL_ARCHAIC)
-    return orth, [lemma], meta, tag
-
-
-def parse_korba_xml(xml_bytes: bytes) -> Iterator[RichRecord]:
-    """Parse one KORBA TEI ``ann_morphosyntax.xml`` document."""
-    # Archive integrity is verified by SHA-256 before reading.
-    root = ET.fromstring(xml_bytes)  # noqa: S314
-    for seg in root.iter(f"{TEI_NS}seg"):
-        record = korba_segment_record(seg)
-        if record is not None:
-            yield record
-
-
-def parse_korba(lines_iter: Iterable[str]) -> Iterator[Record]:
-    """Parse one KORBA TEI XML stream into plain ``(form, lemmas)``."""
-    payload = "\n".join(lines_iter).encode("utf-8")
-    for form, lemmas, _, _ in parse_korba_xml(payload):
-        yield form, lemmas
-
-
-def parse_korba_rich(lines_iter: Iterable[str]) -> Iterator[RichRecord]:
-    """Parse one KORBA TEI XML stream with archaic metadata and tag."""
-    payload = "\n".join(lines_iter).encode("utf-8")
-    yield from parse_korba_xml(payload)
-
-
-RICH_PARSERS: dict[Parser, Callable[[Iterable[str]], Iterator[RichRecord]]] = {
-    parse_tab: parse_tab_rich,
-    parse_nkjp: parse_nkjp_rich,
-    parse_metamorphosis: parse_metamorphosis_rich,
-    parse_korba: parse_korba_rich,
-}
-
-
-@dataclass(frozen=True, slots=True)
-class SourceInput:
-    """One file, byte range, or zip member slice for a worker."""
-
-    source: SourceFlag
-    parser: Parser
-    path: Path
-    span: tuple[int, int] | None = None
-    members: tuple[str, ...] | None = None
-
-    def parse_with[T](
-        self,
-        parser: Callable[[Iterable[str]], Iterator[T]],
-    ) -> Iterator[T]:
-        """Read the input through ``parser``."""
-        try:
-            yield from parser(lines(self.path, self.span))
-        except (IndexError, KeyError, ValueError) as exc:
-            where = f"{self.path} (bytes {self.span})"
-            msg = f"Malformed input in {where}: {exc!r}"
-            raise ValueError(msg) from exc
-
-    def _iter_korba_zip(self) -> Iterator[RichRecord]:
-        assert self.members is not None  # noqa: S101
-        with zipfile.ZipFile(self.path) as archive:
-            for member in self.members:
-                try:
-                    yield from parse_korba_xml(archive.read(member))
-                except (ET.ParseError, KeyError, ValueError) as exc:
-                    where = f"{self.path}:{member}"
-                    msg = f"Malformed input in {where}: {exc!r}"
-                    raise ValueError(msg) from exc
-
-    def records(self) -> Iterator[Record]:
-        """Read and parse the input."""
-        if self.members is not None:
-            for form, lemmas, _, _ in self._iter_korba_zip():
-                yield form, lemmas
-            return
-        yield from self.parse_with(self.parser)
-
-    def rich_records(self) -> Iterator[RichRecord]:
-        """Read and parse with ``InflectionMeta`` flags and raw tag."""
-        if self.members is not None:
-            return self._iter_korba_zip()
-        parser = RICH_PARSERS.get(self.parser)
-        if parser is not None:
-            return self.parse_with(parser)
-        return self.parse_with(plain_as_rich(self.parser))
-
-
-def split_input(
-    source: SourceFlag,
-    parser: Parser,
-    packed: Path,
-    chunks: int,
-) -> list[SourceInput]:
-    """Prefer an unpacked copy, which can be read in byte ranges."""
-    plain = packed.with_suffix("")
-    if plain.is_file():
-        start = find_tab_data_offset(plain) if parser is parse_tab else 0
-        return [
-            SourceInput(source, parser, plain, span)
-            for span in split_byte_ranges(plain, start, chunks)
-        ]
-    if packed.is_file():
-        return [SourceInput(source, parser, packed)]
-    msg = f"Neither {plain} nor {packed} exists"
-    raise FileNotFoundError(msg)
-
-
-def split_zip_members(
-    source: SourceFlag,
-    parser: Parser,
-    archive_path: Path,
-    chunks: int,
-) -> list[SourceInput]:
-    """Split KORBA morphosyntax XML members into round-robin chunks."""
-    if not archive_path.is_file():
-        msg = f"Archive {archive_path} does not exist"
-        raise FileNotFoundError(msg)
-    with zipfile.ZipFile(archive_path) as archive:
-        members = sorted(
-            name
-            for name in archive.namelist()
-            if name.endswith(KORBA_MORPH_SUFFIX)
-        )
-    if not members:
-        msg = f"No {KORBA_MORPH_SUFFIX} files found in {archive_path}"
-        raise ValueError(msg)
-    bucket_count = max(1, min(chunks, len(members)))
-    # Round-robin distributes large and small XML files evenly.
-    buckets = [tuple(members[i::bucket_count]) for i in range(bucket_count)]
-    return [
-        SourceInput(source, parser, archive_path, members=bucket)
-        for bucket in buckets
-    ]
-
-
-def find_inputs(
-    sources_dir: Path,
-    downloads_dir: Path,
-    workers: int,
-    sources: tuple[SourceFlag, ...],
-) -> list[SourceInput]:
-    """List the inputs of ``sources``, as named by their manifests."""
-    plan: dict[SourceFlag, tuple[Parser, str, int]] = {
-        SourceFlag.MORPHYNET: (parse_morphynet, ".tsv", 0),
-        SourceFlag.UNISEGMENTS_METAMORPHOSIS: (
-            parse_metamorphosis,
-            ".useg",
-            0,
-        ),
-        SourceFlag.SGJP: (parse_tab, ".tab.gz", max(1, workers // 2)),
-        SourceFlag.POLIMORF: (parse_tab, ".tab.gz", max(1, workers // 2)),
-        SourceFlag.NKJP1M: (parse_nkjp, ".jsonl.gz", max(1, workers // 4)),
-        SourceFlag.KORBA: (parse_korba, ".zip", max(1, workers)),
-    }
-    inputs: list[SourceInput] = []
-    for source in sources:
-        parser, suffix, chunks = plan[source]
-        manifest = find_manifest(sources_dir, source.source_id)
-        for path in declared_files(manifest, downloads_dir, suffix):
-            if suffix == ".zip":
-                inputs += split_zip_members(source, parser, path, chunks)
-            elif chunks:
-                inputs += split_input(source, parser, path, chunks)
-            else:
-                inputs.append(SourceInput(source, parser, path))
-    return inputs
 
 
 class SourceInputReader(Reader):
