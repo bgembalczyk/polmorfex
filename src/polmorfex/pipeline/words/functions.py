@@ -105,7 +105,7 @@ def record_analyses(
     """
     found = facts[word]
     if entry.homonym and (lemma := canonical_word(entry.lemma)):
-        facts[lemma].add(("homonyms", intern(entry.homonym)))
+        facts[lemma].add(("homonyms", intern(clean(entry.homonym))))
     for analysis in entry.analyses:
         # An analysis of another form (a phrase) is not of this word.
         if analysis.form not in {"", entry.form}:
@@ -116,12 +116,12 @@ def record_analyses(
             )
             found.add(("lemmas", intern(lemma)))
             if analysis.homonym:
-                facts[lemma].add(("homonyms", intern(analysis.homonym)))
+                facts[lemma].add(("homonyms", intern(clean(analysis.homonym))))
         if entry.token and analysis.tag:
-            found.add(("pos", intern(analysis.tag)))
+            found.add(("pos", intern(clean(analysis.tag))))
         for value in (analysis.pos, analysis.coarse_pos):
             if value:
-                found.add(("source_pos", intern(value)))
+                found.add(("source_pos", intern(clean(value))))
 
 
 def bucket_of(word: str) -> int:

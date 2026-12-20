@@ -133,7 +133,9 @@ def merge(directory: Path, public: frozenset[str], bucket: int) -> Path:
             found[key].add(source_id)
         for word, other, relation, name in details:
             if name:
-                named[word, other, relation].add(f"{source_id}:{name}")
+                named[word, other, relation].add(
+                    f"{source_id}:{' '.join(name.split())}"
+                )
         path.unlink()
     part = directory / f"{bucket:02}.tsv"
     with part.open("w", encoding="utf-8", newline="\n") as out:

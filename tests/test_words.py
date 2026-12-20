@@ -11,7 +11,7 @@ from polmorfex.core.filters import WORD_LIST_FILTERS
 from polmorfex.core.io import SampledTsvWriter
 from polmorfex.pipeline.words import WordsOptions, collect_words
 from polmorfex.pipeline.words.functions import record
-from polmorfex.readers import Entry
+from polmorfex.readers.base.entry import Analysis, Entry
 from tests.test_base_lemmas_and_relations import create_fixture_sources
 from tests.test_helpers import stage_fixture
 
@@ -77,6 +77,30 @@ def test_line_breaks_in_a_value_stay_in_one_cell() -> None:
     facts: Facts = defaultdict(set)
     record(Entry("kot\n", qualifiers="a\tb"), "sgjp", facts, Counter())
     assert ("qualifiers", "a b") in facts["kot"]
+
+
+def test_analyses_add_lemmas_tags_and_homonyms_in_clean_cells() -> None:
+    """Each analysis of a token counts; a tab stays out of a cell."""
+    facts: Facts = defaultdict(set)
+    entry = Entry(
+        "pachnące",
+        "pachnieć",
+        "pact",
+        token=True,
+        analyses=(
+            Analysis("pachnieć", pos="pact", tag="\tpact:sg"),
+            Analysis("pachnąć", homonym="2", pos="pact", tag="pact:pl"),
+        ),
+    )
+    record(entry, "ccpl", facts, Counter())
+    found = facts["pachnące"]
+    assert ("lemmas", "pachnąć") in found
+    assert {value for column, value in found if column == "pos"} >= {
+        "pact:sg",
+        "pact:pl",
+    }
+    assert ("homonyms", "2") in facts["pachnąć"]
+    assert not any("\t" in value for _, value in found)
 
 
 def test_flushing_early_does_not_change_the_words(
