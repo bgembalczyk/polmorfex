@@ -3587,8 +3587,17 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-117 — `word_extraction/ccpl.py`
 
-- [ ] Wydzielić ekstraktor CCPL (`word_extraction.py:349-458`) do
+- [x] Wydzielić ekstraktor CCPL (`word_extraction.py:349-458`) do
   `src/polmorfex/pipeline/word_extraction/ccpl.py`.
+
+  (Wykonano 2026-12-20: funkcja `ccpl` przeniesiona bez zmian do
+  `word_extraction/ccpl.py`; `functions.py` importuje ją dla rejestru
+  `SOURCE_READERS`, a `__init__.py` re-eksportuje `ccpl` z nowego
+  modułu. Wymienione tu helpers `ccpl_nodes`, `ccpl_write`, `ccpl_chunks`,
+  `ccpl_broken` oraz importy `INDEX`/`RECORD` z `token_rows` nie
+  istnieją już we współczesnym kodzie — obsługa `parse_error` i
+  kolejność tokenów siedzą dziś w `RawSource.records` i `ccpl_table`.
+  ruff, mypy --strict i 379 testów czyste.)
 
 Zależności — REF-115, REF-114.
 
@@ -3603,7 +3612,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-118 — `word_extraction/kaikki.py`
 
-- [ ] Wydzielić ekstraktor Kaikki (`word_extraction.py:459-518`) do
+- [x] Wydzielić ekstraktor Kaikki (`word_extraction.py:459-518`) do
   `src/polmorfex/pipeline/word_extraction/kaikki.py`.
 
 Zależności — REF-116.
@@ -3617,8 +3626,14 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-119 — `word_extraction/korba.py`
 
-- [ ] Wydzielić ekstraktor KORBA (`word_extraction.py:519-638`) do
+- [x] Wydzielić ekstraktor KORBA (`word_extraction.py:519-638`) do
   `src/polmorfex/pipeline/word_extraction/korba.py`.
+
+  (Wykonano 2026-12-20: funkcje `korba_document`, `korba_documents` i
+  `korba` przeniesione bez zmian do `word_extraction/korba.py`;
+  `functions.py` importuje `korba` dla rejestru `SOURCE_READERS`, a
+  `__init__.py` re-eksportuje wszystkie trzy nazwy z nowego modułu.
+  ruff, mypy --strict i 379 testów czyste.)
 
 Zależności — REF-115, REF-114.
 
@@ -3633,7 +3648,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-120 — `word_extraction/wordnet.py`
 
-- [ ] Wydzielić ekstraktor plWordNet (`word_extraction.py:639-709`) do
+- [x] Wydzielić ekstraktor plWordNet (`word_extraction.py:639-709`) do
   `src/polmorfex/pipeline/word_extraction/wordnet.py`.
 
 Zależności — REF-116, REF-115.
@@ -3645,7 +3660,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-121 — `word_extraction/wfn.py`
 
-- [ ] Wydzielić ekstraktor Polish WFN (`word_extraction.py:710-730`) do
+- [x] Wydzielić ekstraktor Polish WFN (`word_extraction.py:710-730`) do
   `src/polmorfex/pipeline/word_extraction/wfn.py`.
 
 Zależności — REF-116.
@@ -3654,11 +3669,19 @@ Zależności — REF-116.
   Najmniejszy z ekstraktorów, ale osobne źródło z własną strukturą, więc
   własny moduł. `__init__.py` re-eksportuje `wfn`.
 
+Wykonano 2026-12-20: funkcja `wfn` przeniesiona bez zmian treści z
+`word_extraction/functions.py` do nowego modułu
+`word_extraction/wfn.py` (pachnie już jako pakiet po wcześniejszych
+refaktoryzacjach); `functions.py` importuje `wfn` z nowego modułu dla
+`SOURCE_READERS`, a `__init__.py` re-eksportuje `wfn` z `word_extraction.wfn`
+(z `__all__` bez zmian). Bramki: `ruff check`, `ruff format`,
+`mypy --strict`, `pytest` (379 passed), `polmorfex --help` — OK.
+
 Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-122 — `word_extraction/slang.py`
 
-- [ ] Wydzielić ekstraktory słowników slangu (`word_extraction.py:731-830`)
+- [x] Wydzielić ekstraktory słowników slangu (`word_extraction.py:731-830`)
   do `src/polmorfex/pipeline/word_extraction/slang.py`.
 
 Zależności — REF-116.
@@ -3669,11 +3692,20 @@ Zależności — REF-116.
   słowniki slangu, każdy z własną tabelą rekordów.
 - `__init__.py` re-eksportuje te trzy nazwy.
 
+Wykonano 2026-12-20: funkcje `mtg`, `psych` i `youth` przeniesione bez
+zmian treści z `word_extraction/functions.py` (kod jest już w pakiecie po
+wcześniejszych refaktoryzacjach) do nowego modułu
+`word_extraction/slang.py`; `functions.py` importuje je z nowego modułu
+dla `SOURCE_READERS`, a `__init__.py` re-eksportuje je z
+`word_extraction.slang` (`__all__` bez zmian). Bramki: `ruff check`,
+`ruff format`, `mypy --strict`, `pytest` (379 passed),
+`polmorfex --help` — OK.
+
 Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-123 — `word_extraction/registry.py` (`SOURCE_READERS`)
 
-- [ ] Wydzielić rejestr `SOURCE_READERS` (`word_extraction.py:831-880`)
+- [x] Wydzielić rejestr `SOURCE_READERS` (`word_extraction.py:831-880`)
   do `src/polmorfex/pipeline/word_extraction/registry.py`.
 
 Zależności — wszystkie moduły ekstraktorów tej grupy
@@ -3689,11 +3721,21 @@ Zależności — wszystkie moduły ekstraktorów tej grupy
 - Po tym issue `functions.py` zawiera tylko `extract_words` (`:882`);
   to ostatnie issue grupy.
 
+Wykonano 2026-12-20: rejestr `SOURCE_READERS` przeniesiony bez zmian treści
+do nowego modułu `word_extraction/registry.py` (klucze i kolejność 26 źródeł
+oraz parametry `partial` zachowane), alias `Extractor` przeniesiony do
+`pipeline/types.py` (sekcja „Word extraction types"), a `functions.py`
+importuje rejestr z nowego modułu i zawiera już tylko `extract_words`.
+`__init__.py` re-eksportuje `SOURCE_READERS` z `word_extraction.registry`
+i `Extractor` z `pipeline.types` (`__all__` bez zmian). Bramki: `ruff check`,
+`ruff format`, `mypy --strict`, `pytest` (379 passed), `polmorfex --help`
+— OK.
+
 Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-124 — `source_words.py` → pakiet `source_words/`
 
-- [ ] Zamienić `src/polmorfex/pipeline/source_words.py` w pakiet `src/polmorfex/pipeline/source_words/` bez
+- [x] Zamienić `src/polmorfex/pipeline/source_words.py` w pakiet `src/polmorfex/pipeline/source_words/` bez
   dzielenia treści (jak REF-14a).
 
 - Utworzyć `source_words/functions.py` z całą dotychczasową treścią pliku

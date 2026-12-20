@@ -1,14 +1,4 @@
-"""Stage 00b: the Stage 00a tables, copied as tab-separated tables.
-
-Every record of every table of a source becomes one row, with the cells
-in the form that ``read_raw_records`` gives them: structured values as
-compact JSON text, other values as escaped text, and a missing key as
-an empty cell. Some sources are reshaped: ``lifted_tables`` drops
-columns and gives the keys of JSON values columns of their own,
-``ccpl_table`` spreads the tags of a CCPL sentence over columns, and
-``token_rows`` replaces the row of a CCPL or NKJP1M sentence by a row
-for each token. The words of the records are found in Stage 00c.
-"""
+"""Functions of the ``source_words`` stage."""
 
 import shutil
 import time
