@@ -29,7 +29,7 @@ from polmorfex.cli.commands import (
     cmd_words,
 )
 from polmorfex.cli.constants import DEFAULT_CONFIG, PATHS_NOTE
-from polmorfex.cli.helpers import positive_int
+from polmorfex.cli.types import positive_int
 from polmorfex.core.paths import (
     DEFAULT_BASE_LEMMAS_DIR,
     DEFAULT_COMPOUNDS_DIR,

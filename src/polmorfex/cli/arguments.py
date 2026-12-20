@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from polmorfex.cli.helpers import positive_int
+from polmorfex.cli.types import positive_int
 from polmorfex.core.paths import (
     DEFAULT_DOWNLOADS_DIR,
     DEFAULT_PARSED_SOURCES_DIR,

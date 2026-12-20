@@ -1525,8 +1525,15 @@ Analiza (stan `HEAD` po `250a4f5`, `subcommands.py` ma 375 linii):
 Zgłoszone przez użytkownika 2026-12-20 w trakcie ręcznego przeglądu kodu.
 Zrobić **po REF-27** (REF-27 tworzy `cli/types.py`).
 
-- [ ] Przenieść `positive_int` z `src/polmorfex/cli/helpers.py` do
-  `src/polmorfex/cli/types.py`.
+- [x] Przenieść `positive_int` z `src/polmorfex/cli/helpers.py` do
+  `src/polmorfex/cli/types.py`. (Wykonano 2026-12-20: przeniesiono obie
+  funkcje — `int_in_range` i `positive_int` — zgodnie z zalecaną opcją 1;
+  `arguments.py` i `subcommands.py` importują `positive_int` z
+  `polmorfex.cli.types`; w `helpers.py` zostaje `chosen_sources`, a jego
+  import `argparse` przeniesiono pod `TYPE_CHECKING` (używany tylko w
+  adnotacji); komunikaty błędów `argparse` bez zmian; `grep -rn
+  "positive_int\|int_in_range" src tests` potwierdza brak innych
+  użytkowników.)
 
 Analiza (stan `HEAD` po `df7c03f`):
 
