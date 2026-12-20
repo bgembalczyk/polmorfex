@@ -16,16 +16,9 @@ from polmorfex.core.io import (
     write_summary_yaml,
 )
 from polmorfex.core.parallel import parallel_map, worker_count
-from polmorfex.core.paths import (
-    DEFAULT_RAW_SOURCES_DIR,
-    DEFAULT_SOURCE_WORDS_DIR,
-    DEFAULT_SOURCES_DIR,
-    SOURCE_WORDS_DIRNAME,
-    SUMMARY_FILENAME,
-)
+from polmorfex.core.paths import SOURCE_WORDS_DIRNAME, SUMMARY_FILENAME
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids, require_supported
-from polmorfex.pipeline import ccpl_table, lifted_tables
 from polmorfex.pipeline.sample_words import (
     in_sample,
     row_words,
@@ -43,98 +36,21 @@ from polmorfex.pipeline.singleton_lists import (
     unwrap_row,
     unwrapped_objects_for,
 )
-from polmorfex.pipeline.token_rows import TokenRows
+from polmorfex.pipeline.source_words.constants import TSV_SUFFIX
+from polmorfex.pipeline.source_words.dataclasses import (
+    SourceWordsOptions,
+    SourceWordsResult,
+)
+from polmorfex.pipeline.source_words.registry import RESHAPED
 from polmorfex.pipeline.word_extraction import (
     RawSource,
     read_raw_records,
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterator
+    from collections.abc import Iterator
 
-TSV_SUFFIX = ".tsv"
-
-
-@dataclass(frozen=True, slots=True)
-class Reshape:
-    """How a source's table differs from its Stage 00a table.
-
-    The functions take the Stage 00a summary of the table.
-    """
-
-    columns: Callable[[dict[str, Any]], list[str]]
-    json_columns: Callable[[dict[str, Any]], list[str]]
-    splitter: Callable[[str], Callable[[dict[str, str]], dict[str, str]]]
-    described: Callable[[dict[str, Any]], dict[str, Any]]
-    tokens: TokenRows | None = None
-    partition: str | None = None
-
-
-def lifted(
-    source: str,
-    tokens: TokenRows | None = None,
-    partition: str | None = None,
-) -> Reshape:
-    """Return the reshape of a source in ``LIFTS``."""
-
-    def lift(table: dict[str, Any]) -> lifted_tables.Lift:
-        return lifted_tables.lift_of(source, table["path"])
-
-    return Reshape(
-        lambda table: lift(table).columns_of(table["columns"]),
-        lambda table: lift(table).json_columns_of(
-            table["columns"], table["json_columns"]
-        ),
-        lambda path: lifted_tables.splitter(source, path),
-        lambda table: lift(table).describe(table["columns"]),
-        tokens,
-        partition,
-    )
-
-
-TOKEN_ROWS = {
-    "nkjp1m": TokenRows(
-        ("cposes", "lemmas", "nps", "poses", "tags", "tokens"),
-        shared=("dataset",),
-    ),
-}
-# A table of these sources has a table for each value of the column.
-PARTITIONS = {"korba": "layer"}
-RESHAPED = {
-    "ccpl": Reshape(
-        lambda _: list(ccpl_table.COLUMNS),
-        lambda _: list(ccpl_table.JSON_COLUMNS),
-        lambda _: ccpl_table.split_record,
-        lambda _: {},
-        ccpl_table.TOKEN_ROWS,
-    ),
-    **{
-        source: lifted(source, TOKEN_ROWS.get(source), PARTITIONS.get(source))
-        for source in lifted_tables.LIFTS
-    },
-}
-
-
-@dataclass(frozen=True, slots=True)
-class SourceWordsOptions:
-    """Paths and optional source IDs for Stage 00b."""
-
-    raw_dir: Path = DEFAULT_RAW_SOURCES_DIR
-    sources_dir: Path = DEFAULT_SOURCES_DIR
-    output_dir: Path = DEFAULT_SOURCE_WORDS_DIR
-    sources: tuple[str, ...] = ()
-    workers: int | None = None
-
-
-@dataclass(frozen=True, slots=True)
-class SourceWordsResult:
-    """Summary of the exported tables."""
-
-    summary_path: Path
-    sources: int
-    records: int
-    elapsed_seconds: float
-    deferred: int = 0
+    from polmorfex.pipeline.source_words.reshape import Reshape
 
 
 def mergeable(raw: RawSource) -> bool:

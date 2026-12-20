@@ -3771,8 +3771,13 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-125 — `source_words/constants.py`
 
-- [ ] Wydzielić stałe (`source_words.py:49`, `:93`) do
+- [x] Wydzielić stałe (`source_words.py:49`, `:93`) do
   `src/polmorfex/pipeline/source_words/constants.py`.
+  (Wykonano 2026-12-20: `TSV_SUFFIX` i `PARTITIONS` przeniesione bez zmian
+  wartości (razem z komentarzem przy `PARTITIONS`); `functions.py` importuje
+  je z `constants.py`, a `__init__.py` re-eksportuje pod nowym adresem.
+  `TOKEN_ROWS` i `RESHAPED` zostają w `functions.py` do REF-128. ruff,
+  mypy --strict (259 plików) i 379 testów czyste.)
 
 Zależności — REF-124.
 
@@ -3785,8 +3790,13 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-126 — `source_words/dataclasses.py`
 
-- [ ] Wydzielić `SourceWordsOptions` i `SourceWordsResult`
+- [x] Wydzielić `SourceWordsOptions` i `SourceWordsResult`
   (`source_words.py:110`, `:121`) do `src/polmorfex/pipeline/source_words/dataclasses.py`.
+  (Wykonano 2026-12-21: obie klasy przeniesione bez zmian do
+  `dataclasses.py` (wzorzec `raw_sources/dataclasses.py`, `Path` w bloku
+  `TYPE_CHECKING`); `functions.py` importuje je z `dataclasses.py` (także
+  dla `@atomic_stage`), a `__init__.py` re-eksportuje pod nowym adresem.
+  ruff, mypy --strict (260 plików) i 379 testów czyste.)
 
 Zależności — REF-124.
 
@@ -3799,8 +3809,14 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-127 — `source_words/reshape.py` (`Reshape`, `lifted`)
 
-- [ ] Wydzielić klasę `Reshape` i funkcję `lifted` (`source_words.py:53-84`)
+- [x] Wydzielić klasę `Reshape` i funkcję `lifted` (`source_words.py:53-84`)
   do `src/polmorfex/pipeline/source_words/reshape.py`.
+  (Wykonano 2026-12-21: `Reshape` i `lifted` przeniesione bez zmian do
+  `reshape.py` (`TokenRows` w bloku `TYPE_CHECKING`, używany tylko w
+  adnotacjach); `functions.py` importuje je z `reshape.py`, a `__init__.py`
+  re-eksportuje `Reshape`; `lifted` przestało być re-eksportowane pakietu —
+  grep nie znalazło importerów poza `functions.py`. ruff, mypy --strict
+  (261 plików) i 379 testów czyste.)
 
 Zależności — REF-124, REF-104, REF-106.
 
@@ -3816,8 +3832,15 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-128 — `source_words/registry.py` (`TOKEN_ROWS`, `RESHAPED`)
 
-- [ ] Wydzielić rejestry (`source_words.py:86-107`) do
+- [x] Wydzielić rejestry (`source_words.py:86-107`) do
   `src/polmorfex/pipeline/source_words/registry.py`.
+  (Wykonano 2026-12-21: `TOKEN_ROWS` i `RESHAPED` przeniesione bez zmian
+  do `registry.py` (klucze i kolejność `RESHAPED` — CCPL pierwszy, potem
+  `LIFTS` — bez zmian); `functions.py` importuje `RESHAPED` z `registry.py`,
+  a `Reshape` przenosi się do bloku `TYPE_CHECKING` (używane tylko w
+  adnotacjach, jak `TokenRows` w `reshape.py`); `__init__.py` re-eksportuje
+  oba rejestry z nowego adresu. ruff, mypy --strict (262 plików) i 379
+  testów czyste; to ostatnie issue grupy REF-124..REF-128.)
 
 Zależności — REF-127, REF-125, REF-97, REF-106.
 
