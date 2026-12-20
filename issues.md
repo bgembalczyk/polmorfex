@@ -1453,6 +1453,67 @@ Analiza (stan `HEAD` po scaleniu `opencode` do `master`, `6aca41f`):
 - Wiki: jeśli `agents/wiki/` wymienia układ `cli/`, dopisać `types.py`
   (osobny commit przez `git -C agents`).
 
+### REF-28 — podział dużych funkcji `add_*_commands` w `cli/subcommands.py`
+
+Zgłoszone przez użytkownika 2026-12-20 w trakcie ręcznego przeglądu kodu.
+Zrobić **po REF-27** (ten sam plik; REF-27 zabiera z niego alias
+`AddParser`).
+
+- [ ] Podzielić `add_lexicon_commands` na mniejsze, prostsze funkcje.
+- [ ] Podzielić `add_segmentation_commands` na mniejsze, prostsze
+  funkcje.
+- [ ] Podzielić `add_inventory_and_run_commands` na mniejsze, prostsze
+  funkcje.
+
+Analiza (stan `HEAD` po `250a4f5`, `subcommands.py` ma 375 linii):
+
+| Funkcja | Linie | Komendy |
+| --- | --- | --- |
+| `add_lexicon_commands` | 73–168 (ok. 96) | `raw-sources`, `source-words`, `parse-sources`, `words`, `word-relations`, `base-lemmas` |
+| `add_segmentation_commands` | 169–278 (ok. 110) | `segment-derivations`, `detect-compounds`, `segment-inflections` |
+| `add_inventory_and_run_commands` | 279–375 (ok. 97) | `morph-inventory`, `run` |
+
+- Każda z trzech funkcji jest długą sekwencją niezależnych bloków: blok
+  tworzy jeden podparser (`add_parser(...)`), ustawia `set_defaults(
+  handler=...)` i dodaje jego argumenty. Bloki nie dzielą stanu poza
+  `add_parser`, więc podział jest mechaniczny.
+- Dzisiejsza nazwa `add_inventory_and_run_commands` łączy dwie
+  niezwiązane komendy (`morph-inventory` i `run`); to też powód do
+  podziału.
+- Powtórzone bloki argumentów: `--word-relations-dir`/`--stage02-dir`,
+  `--derivations-dir`/`--stage03b-dir` i `--output-dir` występują w kilku
+  komendach prawie bez zmian (np. w `detect-compounds` i
+  `morph-inventory`). `cli/arguments.py` ma już takie pomocniki (np.
+  `words_dir_argument`, `parsed_sources_argument`).
+- Kroki (każdy krok to osobna, mała sesja agenta, jak przy REF-14):
+  1. `add_lexicon_commands`: jedna funkcja na komendę
+     (`add_raw_sources_command`, `add_source_words_command`, ...),
+     z jednym `add_parser` na funkcję. `add_lexicon_commands` zostaje
+     cienkim wywołaniem po kolei, żeby `cli/functions.py` (`build_parser`)
+     nie zmieniał się.
+  2. To samo dla `add_segmentation_commands` (3 komendy).
+  3. Rozdzielić `add_inventory_and_run_commands` na
+     `add_morph_inventory_command` i `add_run_command`; w
+     `build_parser` wołać obie, a starą nazwę usunąć (jedyny
+     użytkownik to `cli/functions.py:13,33`).
+  4. Opcjonalnie: wspólne bloki argumentów (patrz wyżej) wyjąć do
+     pomocników w `cli/arguments.py`. Robić tylko, jeśli kroki 1–3
+     zostawią wyraźne duplikaty; inaczej pominąć i odnotować w
+     commicie.
+- Do rozstrzygnięcia przy kroku 1: po podziale `subcommands.py` urośnie
+  (dochodzą sygnatury i docstringi), więc może przekroczyć ok. 400 linii.
+  Jeśli tak, przenieść komendy do pakietu `cli/subcommands/` według grup
+  (np. `lexicon.py`, `segmentation.py`, `inventory.py`), z `__init__.py`
+  reeksportującym `add_*_commands`, jak w REF-24. Nie robić tego z góry.
+- Do zachowania: `polmorfex --help`, `polmorfex <komenda> --help` dla
+  każdej z 11 komend i aliasów (`stageXX`) bez zmian: wyjście przed i po
+  porównać przez `cmp`; kolejność komend w `--help` musi zostać taka
+  sama, bo zależy od kolejności wywołań `add_parser`.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src
+  tests`, `pytest`; `ruff` ma limit 79 znaków (docstringi i komentarze 72).
+- Wiki: jeśli `agents/wiki/` opisuje układ `cli/`, uzupełnić (osobny
+  commit przez `git -C agents`).
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
