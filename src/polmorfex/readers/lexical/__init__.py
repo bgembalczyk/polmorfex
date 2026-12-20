@@ -1,5 +1,9 @@
 """Reader classes and parsers for ``data/sources/lexical/`` sources."""
 
+from polmorfex.readers.lexical.ban_pl_vulgarisms_reader import (
+    BanPlVulgarismsReader,
+)
+from polmorfex.readers.lexical.ccpl_reader import CcplReader
 from polmorfex.readers.lexical.constants import (
     PLWN_HYPERNYM,
     PLWN_POS,
@@ -8,19 +12,6 @@ from polmorfex.readers.lexical.constants import (
     WFN_MEMBER,
 )
 from polmorfex.readers.lexical.functions import (
-    BanPlVulgarismsReader,
-    CcplReader,
-    KlauzeDogNamesReader,
-    KorbaReader,
-    MorphyNetReader,
-    Nkjp1mReader,
-    ObserwatoriumUwReader,
-    PolimorfReader,
-    PolishWfnReader,
-    SgjpReader,
-    SourceInputReader,
-    TabReader,
-    UnisegmentsMetamorphosisReader,
     ccl_token,
     dog_name_entries,
     it_borrowing_entries,
@@ -40,6 +31,15 @@ from polmorfex.readers.lexical.kaikki_reader import (
     KaikkiPlWiktionaryReader,
     KaikkiReader,
 )
+from polmorfex.readers.lexical.klauze_dog_names_reader import (
+    KlauzeDogNamesReader,
+)
+from polmorfex.readers.lexical.korba_reader import KorbaReader
+from polmorfex.readers.lexical.morphynet_reader import MorphyNetReader
+from polmorfex.readers.lexical.nkjp1m_reader import Nkjp1mReader
+from polmorfex.readers.lexical.observatorium_uw_reader import (
+    ObserwatoriumUwReader,
+)
 from polmorfex.readers.lexical.ojikm_slownik_reader import OjikmSlownikReader
 from polmorfex.readers.lexical.parsers import (
     korba_segment_record,
@@ -57,9 +57,19 @@ from polmorfex.readers.lexical.parsers import (
     unisegments_pos,
 )
 from polmorfex.readers.lexical.plwordnet_reader import PlWordNetReader
+from polmorfex.readers.lexical.polish_wfn_reader import PolishWfnReader
 from polmorfex.readers.lexical.source_input import (
     SourceInput,
     find_inputs,
+)
+from polmorfex.readers.lexical.source_input_reader import SourceInputReader
+from polmorfex.readers.lexical.tab_reader import (
+    PolimorfReader,
+    SgjpReader,
+    TabReader,
+)
+from polmorfex.readers.lexical.unisegments_metamorphosis_reader import (
+    UnisegmentsMetamorphosisReader,
 )
 from polmorfex.readers.lexical.wiktionary_affix_reader import (
     WiktionaryAffixReader,
