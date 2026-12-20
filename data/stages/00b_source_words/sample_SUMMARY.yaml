@@ -137,21 +137,15 @@ tables:
     path: obserwatorium_uw/sample_records.tsv
     storage: git
     rows: 0
-    bytes: 1319
-    sha256: 64f07665964e5a1ac8fb118622e3d05d1a72bf9c904add0608853c27645dc809
+    bytes: 1129
+    sha256: 5136ff55d6ad321f05d61d19f5b4a4a30e7620ccfe120acaa9bc6b75c701b035
     columns:
-    - fields.Hasło opublikowane.html
-    - fields.Opracowanie hasła.html
-    - fields.Zgłoszenie hasła.html
-    - fields.Hasło zgłoszone.html
     - fields.Odsyłacze.text
     - fields.Odsyłacze.html
     - fields.Informacje dodatkowe.text
     - fields.Informacje dodatkowe.html
     - fields.Informacja o pochodzeniu jednostki.text
     - fields.Informacja o pochodzeniu jednostki.html
-    - fields.Hasło zaktualizowane.html
-    - fields.Aktualizacja hasła.html
     - fields.Informacje pozajęzykowe.text
     - fields.Informacje pozajęzykowe.html
     - fields.Informacja o rodzimości/obcości jednostki.text
