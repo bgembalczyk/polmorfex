@@ -326,6 +326,7 @@ def test_ccpl_token_content_gets_columns_and_comes_back() -> None:
         "orth": "Ala",
         "lex.base": ["Ala", "ala"],
         "lex.ctag": ["subst:sg:nom:f", "xxx"],
+        "segments": [],
     }
     cells = {name: json.dumps(value) for name, value in columns.items()}
     back = build_token(cells)
