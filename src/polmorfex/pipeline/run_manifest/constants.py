@@ -13,20 +13,20 @@ CODE_GROUPS = {
     "00a": (
         "raw_sources",
         "sample_words.py",
-        "ccpl_table.py",
+        "ccpl_table",
         "token_rows",
     ),
     "00b": (
         "source_words.py",
         "word_extraction.py",
-        "ccpl_table.py",
+        "ccpl_table",
         "lifted_tables",
         "sample_words.py",
         "token_rows",
     ),
     "00c": (
         "parsed_sources",
-        "ccpl_table.py",
+        "ccpl_table",
         "parsed_parquet.py",
         "nested_columns.py",
         "normalized_words",
