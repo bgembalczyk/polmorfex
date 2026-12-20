@@ -3641,8 +3641,14 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-119 — `word_extraction/korba.py`
 
-- [ ] Wydzielić ekstraktor KORBA (`word_extraction.py:519-638`) do
+- [x] Wydzielić ekstraktor KORBA (`word_extraction.py:519-638`) do
   `src/polmorfex/pipeline/word_extraction/korba.py`.
+
+  (Wykonano 2026-12-20: funkcje `korba_document`, `korba_documents` i
+  `korba` przeniesione bez zmian do `word_extraction/korba.py`;
+  `functions.py` importuje `korba` dla rejestru `SOURCE_READERS`, a
+  `__init__.py` re-eksportuje wszystkie trzy nazwy z nowego modułu.
+  ruff, mypy --strict i 379 testów czyste.)
 
 Zależności — REF-115, REF-114.
 
@@ -3657,7 +3663,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-120 — `word_extraction/wordnet.py`
 
-- [ ] Wydzielić ekstraktor plWordNet (`word_extraction.py:639-709`) do
+- [x] Wydzielić ekstraktor plWordNet (`word_extraction.py:639-709`) do
   `src/polmorfex/pipeline/word_extraction/wordnet.py`.
 
 Zależności — REF-116, REF-115.

@@ -20,16 +20,17 @@ from polmorfex.pipeline.word_extraction.functions import (
     SOURCE_READERS,
     Extractor,
     extract_words,
-    korba,
-    korba_document,
-    korba_documents,
     mtg,
     psych,
     wfn,
-    wordnet,
     youth,
 )
 from polmorfex.pipeline.word_extraction.kaikki import kaikki
+from polmorfex.pipeline.word_extraction.korba import (
+    korba,
+    korba_document,
+    korba_documents,
+)
 from polmorfex.pipeline.word_extraction.native import (
     cells,
     native_names,
@@ -43,6 +44,7 @@ from polmorfex.pipeline.word_extraction.raw_records import (
 )
 from polmorfex.pipeline.word_extraction.raw_source import RawSource
 from polmorfex.pipeline.word_extraction.word_table import WordTable
+from polmorfex.pipeline.word_extraction.wordnet import wordnet
 from polmorfex.pipeline.word_extraction.xml_nodes import (
     child_text,
     children,
