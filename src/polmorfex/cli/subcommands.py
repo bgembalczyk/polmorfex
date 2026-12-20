@@ -4,8 +4,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    import argparse
-    from collections.abc import Callable
+    from polmorfex.cli.types import AddParser
 
 from polmorfex.cli.arguments import (
     data_dirs_parser,
@@ -45,8 +44,6 @@ from polmorfex.core.paths import (
     DEFAULT_WORDS_DIR,
 )
 from polmorfex.pipeline.runner import STAGES
-
-type AddParser = Callable[..., argparse.ArgumentParser]
 
 
 def add_sync_commands(add_parser: AddParser) -> None:

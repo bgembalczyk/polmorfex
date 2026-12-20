@@ -1423,8 +1423,14 @@ Analiza (stan `HEAD` po `6756770`):
 
 Zgłoszone przez użytkownika 2026-12-20 w trakcie ręcznego przeglądu kodu.
 
-- [ ] Przenieść aliasy typów z `src/polmorfex/cli/subcommands.py` do nowego
-  modułu `src/polmorfex/cli/types.py`.
+- [x] Przenieść aliasy typów z `src/polmorfex/cli/subcommands.py` do nowego
+  modułu `src/polmorfex/cli/types.py`. (Wykonano 2026-12-20: utworzono
+  `cli/types.py` z `AddParser` (importy `argparse` i `Callable` pod
+  `TYPE_CHECKING`); `subcommands.py` importuje alias z `polmorfex.cli.types`
+  pod `TYPE_CHECKING` (używany tylko w adnotacjach); `cli/__init__.py`
+  reeksportuje `AddParser` i dopisano je do `__all__` — jak `Chain` w
+  `pipeline` i `StorageMode` w `sources`; wynik `polmorfex --help` bez
+  zmian.)
 
 Analiza (stan `HEAD` po scaleniu `opencode` do `master`, `6aca41f`):
 
