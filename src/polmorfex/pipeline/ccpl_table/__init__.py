@@ -18,7 +18,7 @@ sentence are accepted but not kept, as nothing reads them. The
 whitespace between elements is not kept, and nothing else is accepted.
 """
 
-from polmorfex.pipeline.ccpl_table.functions import (
+from polmorfex.pipeline.ccpl_table.constants import (
     CHILD_KEYS,
     COLUMNS,
     DISAMBIGUATED,
@@ -30,6 +30,8 @@ from polmorfex.pipeline.ccpl_table.functions import (
     SENTENCE_COLUMNS,
     TOKEN_COLUMNS,
     TOKEN_ROWS,
+)
+from polmorfex.pipeline.ccpl_table.functions import (
     blank,
     build_token,
     check,

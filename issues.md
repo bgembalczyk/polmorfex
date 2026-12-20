@@ -3337,8 +3337,16 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-106 — `ccpl_table/constants.py`
 
-- [ ] Wydzielić stałe (`ccpl_table.py:26-52`) do
+- [x] Wydzielić stałe (`ccpl_table.py:26-52`) do
   `src/polmorfex/pipeline/ccpl_table/constants.py`.
+
+Wykonano 2026-12-20: stałe przeniesione bez zmian do
+`src/polmorfex/pipeline/ccpl_table/constants.py` (instancja `TOKEN_ROWS`
+tworzona z importowanego `TokenRows`, bez cyklu); `functions.py`
+importuje je z `constants`, a `__init__.py` re-eksportuje `COLUMNS`,
+`JSON_COLUMNS`, `TOKEN_ROWS` i pozostałe nazwy publiczne. Bramki:
+`ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+`pytest` (295 passed), `polmorfex --help`.
 
 Zależności — REF-105, REF-97.
 
