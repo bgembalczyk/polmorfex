@@ -13,7 +13,8 @@ together in ``read_raw_records``.
 """
 
 from polmorfex.pipeline.token_rows.constants import INDEX, RECORD
-from polmorfex.pipeline.token_rows.functions import TokenRows, refuse
+from polmorfex.pipeline.token_rows.functions import refuse
+from polmorfex.pipeline.token_rows.token_rows import TokenRows
 
 __all__ = [
     "INDEX",

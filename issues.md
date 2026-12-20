@@ -3125,8 +3125,12 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-97 — `token_rows/token_rows.py` (`TokenRows`)
 
-- [ ] Wydzielić klasę `TokenRows` (`token_rows.py:36`, ok. 100 linii) do
+- [x] Wydzielić klasę `TokenRows` (`token_rows.py:36`, ok. 100 linii) do
   `src/polmorfex/pipeline/token_rows/token_rows.py`.
+  (Wykonano 2026-12-20: treść klasy bez zmian; `refuse` zostaje w
+  `functions.py` i klasa importuje go stamtąd; `__init__.py` re-eksportuje
+  `TokenRows`; importery nie wymagały zmian; ruff, mypy --strict i 295
+  testów czyste.)
 
 Zależności — REF-96.
 
