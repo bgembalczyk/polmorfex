@@ -1097,7 +1097,27 @@ najwolniejsze źródła jednoplikowe najpierw, by workery były zrównoważone),
 
 #### REF-20 — `readers/base.py` (418 linii)
 
-- [ ] Podzielić na pakiet `readers/base/`.
+- [x] Podzielić na pakiet `readers/base/`.
+
+Wykonano 2026-12-20: `readers/base.py` (418 linii) podzielony na pakiet
+`src/polmorfex/readers/base/` z pełnym re-eksportem publicznego API z
+`__init__.py`: `constants.py` (16 stałych, w tym `MIN_PARALLEL_BYTES`,
+`NOT_TEXT`, `TOKEN`), `types.py` (cztery aliasy; `Entry` w `TYPE_CHECKING`),
+`entry.py` (`Entry`), `inflection_meta.py` (`InflectionMeta`), `tags.py`
+(`*_meta`, `coarse_pos`, `is_base_participle_gerund_tag`,
+`common_lemma_pos_flag`), `files.py` (`lines`, `find_tab_data_offset`,
+`split_byte_ranges`, `declared_files`, `iter_tab_rows`), `functions.py`
+(`plain_as_rich`, `single_word`, `joined`, `text_lines`, `cells`,
+`variants`, `json_values`, `tokens`, `slang_headword`), `reader.py`
+(`Reader`) i `slang_dictionary_reader.py` (`SlangDictionaryReader`).
+Kod ciał funkcji bez zmian; `reader.py` importuje `files.py`, stałe nie
+importują niczego (bez cykli). Importerzy (`texts`, `lexical`, `registry`,
+`functions`, `pipeline/`) nietknięci — importują z `polmorfex.readers.base`
+i dalej działa re-eksport. Łatka w `tests/test_golden.py` przepięta na
+`polmorfex.readers.base.files.MIN_PARALLEL_BYTES` (moduł z
+`split_byte_ranges`). Weryfikacja: `ruff check --fix`, `ruff format`,
+`mypy --strict src tests`, `pytest` (239 passed), `import polmorfex.pipeline`
+oraz `polmorfex --help` — wszystko przechodzi.
 
 Zawartość: klasa `Entry` (NamedTuple, 20 linii, bez metod); aliasy
 `EntryReader`, `Record`, `Parser`, `RichRecord`; ok. 17 stałych
