@@ -48,7 +48,6 @@ class Morph(NamedTuple):
     start: int | None = None
     end: int | None = None
     span: tuple[int, ...] = ()  # the characters, as the source numbers them
-    group: int | None = None  # the token of a multi-token form it is in
 
 
 class Sense(NamedTuple):

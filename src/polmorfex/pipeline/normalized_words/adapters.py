@@ -12,11 +12,19 @@ from polmorfex.pipeline.normalized_words.functions import (
 )
 from polmorfex.readers import Entry
 from polmorfex.readers.base import slang_headword, tokens
+from polmorfex.readers.base.entry import (
+    Analysis,
+    Context,
+    Feature,
+    Morph,
+    Part,
+)
 from polmorfex.readers.lexical import (
     TEI_NS,
     MorphyNetReader,
     Nkjp1mReader,
     TabReader,
+    UnisegmentsMetamorphosisReader,
     ccl_token,
     dog_name_entries,
     it_borrowing_entries,
@@ -36,6 +44,9 @@ if TYPE_CHECKING:
         KaikkiEnWiktionaryReader,
         KaikkiPlWiktionaryReader,
     )
+
+
+UNISEGMENTS_COLUMNS = ("form", "lemma", "upos", "segmentation")
 
 
 def morphynet(rows: Iterable[Row]) -> Iterator[Normalized]:
@@ -70,15 +81,32 @@ def morfeusz(row: Row) -> Iterator[Entry]:
 
 
 def nkjp(row: Row) -> Iterator[Entry]:
-    """Parse an NKJP1M row into an entry."""
+    """Parse an NKJP1M row into an entry with its analysis and place."""
     lemma = json.loads(row["lemmas"])
     tag = json.loads(row.get("tags") or "null")
     pos = json.loads(row.get("poses") or "null")
-    yield Nkjp1mReader.parse_entry(
+    coarse = json.loads(row.get("cposes") or "null")
+    nps = json.loads(row.get("nps") or "null")
+    entry = Nkjp1mReader.parse_entry(
         text(row, "word"),
         lemma,
         tag if isinstance(tag, str) else "",
         tag if isinstance(tag, str) else pos if isinstance(pos, str) else None,
+    )
+    analysis = Analysis(
+        entry.lemma,
+        entry.homonym,
+        pos if isinstance(pos, str) else "",
+        tag if isinstance(tag, str) else "",
+        coarse if isinstance(coarse, str) else "",
+    )
+    yield entry._replace(
+        analyses=(analysis,),
+        context=Context(
+            int(row["source_row"]),
+            int(row["token_index"]),
+            no_space_before=nps if isinstance(nps, bool) else None,
+        ),
     )
 
 
@@ -203,7 +231,102 @@ def korba(row: Row) -> Iterator[Entry]:
         )
 
 
+def ccpl_analyses(lex: list[dict[str, Any]]) -> tuple[Analysis, ...]:
+    """Return the analyses of the ``lex`` elements, lemma with tag."""
+    found = []
+    for item in lex:
+        values = {
+            child["tag"]: child.get("text", "") for child in item["children"]
+        }
+        tag = values.get("ctag", "")
+        found.append(
+            Analysis(values.get("base", ""), pos=tag.split(":")[0], tag=tag)
+        )
+    return tuple(found)
+
+
+def ccpl_parts(segments: list[dict[str, Any]]) -> tuple[Part, ...]:
+    """Return the original segments of a merged token, with offsets."""
+    parts = []
+    start = 0
+    for segment in segments:
+        orth = segment["orth"] or ""
+        analyses = tuple(
+            Analysis(base, pos=ctag.split(":")[0], tag=ctag)
+            for base, ctag in zip(
+                segment["lex.base"], segment["lex.ctag"], strict=True
+            )
+        )
+        parts.append(
+            Part(
+                orth,
+                start,
+                start + len(orth),
+                no_space_after=segment["ns"],
+                analyses=analyses,
+            )
+        )
+        start += len(orth)
+    return tuple(parts)
+
+
 def ccpl(rows: Iterable[Row]) -> Iterator[Normalized]:
     """Normalize the tokens of the CCPL sentences."""
     for row in rows:
-        yield ccl_token(element(json.loads(row["token_record"]))), row
+        data = json.loads(row["token_record"])
+        entry = ccl_token(element(data))
+        ns = json.loads(row["ns"])
+        yield (
+            entry._replace(
+                analyses=ccpl_analyses(
+                    [c for c in data["children"] if c["tag"] == "lex"]
+                ),
+                parts=ccpl_parts(data.get("segments", [])),
+                context=Context(no_space_after=ns),
+            ),
+            row,
+        )
+
+
+def unisegments(row: Row) -> Iterator[Entry]:
+    """Normalize a segmented form with its grammar and spans."""
+    form = text(row, "form")
+    annotation = json.loads(text(row, "annotation_json") or "{}")
+    groups = annotation.get("UD_feats", "").split("||")
+    upos = text(row, "upos").split("|")
+    entries = list(
+        UnisegmentsMetamorphosisReader.parse_entries(
+            ("\t".join(text(row, key) for key in UNISEGMENTS_COLUMNS),)
+        )
+    )
+    morphs = tuple(
+        morph_of(form, item["span"])
+        for item in annotation.get("segmentation", [])
+    )
+    for number, entry in enumerate(entries):
+        feats = groups[number] if len(groups) == len(entries) else ""
+        yield entry._replace(
+            analyses=(
+                Analysis(
+                    entry.lemma,
+                    pos=upos[number] if len(upos) == len(entries) else upos[0],
+                    features=tuple(
+                        Feature(*pair.split("=", 1))
+                        for pair in feats.split("|")
+                        if "=" in pair
+                    ),
+                ),
+            ),
+            morphs=morphs,
+        )
+
+
+def morph_of(form: str, span: list[int]) -> Morph:
+    """Return the morph of the characters ``span`` of ``form``."""
+    contiguous = span == list(range(span[0], span[-1] + 1))
+    return Morph(
+        "".join(form[index] for index in span),
+        span[0] if contiguous else None,
+        span[-1] + 1 if contiguous else None,
+        tuple(span),
+    )

@@ -34,14 +34,20 @@ class TabReader(SourceInputReader):
             "",
         )[:5]
         base, _, homonym = lemma.partition(":")
+        category = "" if names == COMMON_NAME else names
+        qualifiers = quals.replace(",", "|")
         return Entry(
             form,
             base,
             tag,
-            "" if names == COMMON_NAME else names,
-            quals.replace(",", "|"),
+            category,
+            qualifiers,
             inflection=((parts[1].split(":", 1)[0],), tab_meta(parts), tag),
             homonym=homonym,
+            # Only where normalizing lost something: ``nazwa_pospolita``
+            # is not the same as no category, ``a,b`` not as ``a|b``.
+            source_category=names if names != category else "",
+            source_qualifiers=quals if quals != qualifiers else "",
         )
 
     @staticmethod

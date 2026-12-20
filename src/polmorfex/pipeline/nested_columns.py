@@ -80,9 +80,23 @@ def from_arrow(kind: Any, value: object) -> object:  # noqa: ANN401
     return value
 
 
+def pruned(value: object) -> object:
+    """Drop the empty keys of records, so a sample stays readable."""
+    if isinstance(value, dict):
+        kept = {key: pruned(item) for key, item in value.items()}
+        return {
+            key: item
+            for key, item in kept.items()
+            if item not in ("", None, [], {})
+        }
+    if isinstance(value, list):
+        return [pruned(item) for item in value]
+    return value
+
+
 def render_json(value: object) -> str:
     """Render a nested value as compact JSON, or nothing if empty."""
-    encoded = to_arrow(value)
+    encoded = pruned(to_arrow(value))
     if encoded in (None, [], ()):
         return ""
     return json.dumps(encoded, ensure_ascii=False, separators=(",", ":"))

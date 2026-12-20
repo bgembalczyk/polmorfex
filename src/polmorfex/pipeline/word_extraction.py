@@ -349,7 +349,7 @@ def child_text(node: dict[str, Any]) -> str:
 
 def ccpl(source: RawSource, out: WordTable) -> None:
     """Export the words of the CCPL documents, a row for each token."""
-    out.start(("analyses", "token_record"))
+    out.start(("analyses", "token_record", "ns"))
     for record in source.records("records"):
         token = build_token(record.cells)
         orth = children(token, "orth")
@@ -357,7 +357,11 @@ def ccpl(source: RawSource, out: WordTable) -> None:
             text(orth[0]) if orth else "",
             record,
             "tok.orth",
-            (json_text(children(token, "lex")), json_text(token)),
+            (
+                json_text(children(token, "lex")),
+                json_text(token),
+                record.cells["ns"],
+            ),
         )
 
 

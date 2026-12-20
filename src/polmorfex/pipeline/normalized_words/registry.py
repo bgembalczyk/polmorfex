@@ -18,18 +18,18 @@ from polmorfex.pipeline.normalized_words.adapters import (
     psych,
     slang,
     token,
+    unisegments,
     uw,
     vulgar,
     wfn,
     youth,
     zabawa,
 )
-from polmorfex.pipeline.normalized_words.functions import adapt, tabular
+from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.plwn import plwn
 from polmorfex.readers.lexical import (
     KaikkiEnWiktionaryReader,
     KaikkiPlWiktionaryReader,
-    UnisegmentsMetamorphosisReader,
 )
 
 if TYPE_CHECKING:
@@ -42,20 +42,7 @@ ADAPTERS: dict[str, Adapter] = {
     "morphynet": morphynet,
     "sgjp": partial(adapt, adapter=morfeusz, once=False),
     "polimorf": partial(adapt, adapter=morfeusz, once=False),
-    "unisegments_metamorphosis": partial(
-        adapt,
-        adapter=partial(
-            tabular,
-            columns=(
-                "form",
-                "lemma",
-                "upos",
-                "segmentation",
-                "annotation_json",
-            ),
-            parser=UnisegmentsMetamorphosisReader.parse_entries,
-        ),
-    ),
+    "unisegments_metamorphosis": partial(adapt, adapter=unisegments),
     "nkjp1m": partial(adapt, adapter=nkjp, once=False),
     "korba": partial(adapt, adapter=korba, once=False),
     "polish_wfn": partial(adapt, adapter=wfn),

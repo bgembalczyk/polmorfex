@@ -66,7 +66,11 @@ def assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:
         extracted,
     )
     actual = list(normalize_words(reader.source_id, words))
-    assert [entry for entry, _ in actual] == expected
+    # The legacy readers know only the flat fields.
+    flat = Entry._fields.index("homonym") + 1
+    assert [entry[:flat] for entry, _ in actual] == [
+        entry[:flat] for entry in expected
+    ]
     assert all(row["source_table"] for _, row in actual)
     return expected
 
