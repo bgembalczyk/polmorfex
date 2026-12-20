@@ -347,7 +347,7 @@ Kolumna `layer` jest w każdej tabeli stała (nazwa tabeli to warstwa bez
 ### obserwatorium_uw (`obserwatorium_uw/records.tsv`, 2 903 wiersze)
 
 Słownik neologizmów polskich Obserwatorium Językowego UW. Jedno hasło na
-wiersz; tabela ma 38 kolumn. Numer hasła (`id`), adres hasła (`url`) i
+wiersz; tabela ma 32 kolumny. Numer hasła (`id`), adres hasła (`url`) i
 adres pomocniczy (`lookup_url`) nie są zachowane.
 
 Pola redakcyjne hasła (`fields`) są rozbite po etykietach: każdej z 22
@@ -357,8 +357,9 @@ nie ma takiego pola. Nie ma kolumn `.text` jedenastu etykiet (`Hasło
 opublikowane`, `Opracowanie hasła`, `Zgłoszenie hasła`, `Hasło
 zgłoszone`, `Hasło zaktualizowane`, `Aktualizacja hasła`, `Wymowa`,
 `Informacja o wartościowaniu`, `Informacja o typie kontaktu`,
-`Kolokacje`, `Przykłady użycia`); ich `.html` zostały. Nie ma też
-`headword_source`. Zapis te wartości przyjmuje, ale ich nie zapisuje. Etykieta występuje w haśle co najwyżej raz, a
+`Kolokacje`, `Przykłady użycia`), a pierwszych sześciu z nich (pola
+redakcyjne) nie ma też `.html`; `.html` pozostałych pięciu zostały. Nie
+ma też `headword_source`. Zapis te wartości przyjmuje, ale ich nie zapisuje. Etykieta występuje w haśle co najwyżej raz, a
 zapis odmawia etykiety spoza listy. Kolejność pól w haśle nie jest
 zachowana (w 00a miała 391 układów), co zmienia w 106 hasłach kolejność
 `links` w etapie 00c (te same powiązania). Listy obiektów `senses` i
@@ -367,18 +368,12 @@ element (`null`, gdy element nie ma klucza).
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `fields.Hasło opublikowane.html` | JSON, tekst | To samo pole jako HTML. W każdym haśle `html` jest taki sam jak `text`. |
-| `fields.Opracowanie hasła.html` | JSON, tekst | To samo pole jako HTML. W każdym haśle `html` jest taki sam jak `text`. |
-| `fields.Zgłoszenie hasła.html` | JSON, tekst | To samo pole jako HTML. W każdym haśle `html` jest taki sam jak `text`. |
-| `fields.Hasło zgłoszone.html` | JSON, tekst | To samo pole jako HTML. W każdym haśle `html` jest taki sam jak `text`. |
 | `fields.Odsyłacze.text` | JSON, tekst | Odsyłacze do innych haseł jako zwykły tekst. Ma je 1 395 z 2 903 haseł. Przykład: `zob. fanfik`. |
 | `fields.Odsyłacze.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 1 381 z 1 395 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
 | `fields.Informacje dodatkowe.text` | JSON, tekst | Dodatkowe informacje o haśle, np. formy odmiany jako zwykły tekst. Ma je 761 z 2 903 haseł. Przykład: `D. lp. flipu a. flipa`. |
 | `fields.Informacje dodatkowe.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 649 z 761 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
 | `fields.Informacja o pochodzeniu jednostki.text` | JSON, tekst | Pochodzenie jednostki, np. wyraz obcy, z którego pochodzi jako zwykły tekst. Ma je 740 z 2 903 haseł. Przykład: `ang. fanfic`. |
 | `fields.Informacja o pochodzeniu jednostki.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 723 z 740 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Hasło zaktualizowane.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 519 z 519 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Aktualizacja hasła.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 492 z 492 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
 | `fields.Informacje pozajęzykowe.text` | JSON, tekst | Informacje pozajęzykowe o jednostce jako zwykły tekst. Ma je 423 z 2 903 haseł. Przykład: `zob. leming`. |
 | `fields.Informacje pozajęzykowe.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 288 z 423 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
 | `fields.Informacja o rodzimości/obcości jednostki.text` | JSON, tekst | Ocena, czy jednostka jest rodzima, czy obca jako zwykły tekst. Ma je 394 z 2 903 haseł. Przykład: `Wyraz można traktować jako zapożyczenie lub derywat.`. |
