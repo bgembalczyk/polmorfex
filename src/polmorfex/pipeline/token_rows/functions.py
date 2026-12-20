@@ -28,16 +28,19 @@ class TokenRows:
     ``positions`` hold JSON lists of the numbers (from 0) of the
     tokens they mark, and become a JSON boolean for each token.
     ``shared`` columns are copied to every row of the sentence. The
-    other columns are cells of the sentence only.
+    other columns are cells of the sentence only. Rows that are not
+    ``numbered`` have neither the ``sentence`` nor the ``token_index``
+    column: the order of the rows is all that is left of them.
     """
 
     columns: tuple[str, ...]
     positions: tuple[str, ...] = ()
     shared: tuple[str, ...] = ()
+    numbered: bool = True
 
     def columns_of(self, columns: Sequence[str]) -> list[str]:
         """Return the columns of the rows of tokens."""
-        return [RECORD, INDEX, *columns]
+        return [RECORD, INDEX, *columns] if self.numbered else list(columns)
 
     def describe(self) -> dict[str, Any]:
         """Return what ``from_summary`` needs to read the rows."""
@@ -45,6 +48,7 @@ class TokenRows:
             SUMMARY_KEY: {
                 "columns": list(self.columns),
                 "positions": list(self.positions),
+                "numbered": self.numbered,
             }
         }
 
@@ -54,7 +58,11 @@ class TokenRows:
         described = summary.get(SUMMARY_KEY)
         if described is None:
             return None
-        return cls(tuple(described["columns"]), tuple(described["positions"]))
+        return cls(
+            tuple(described["columns"]),
+            tuple(described["positions"]),
+            numbered=described.get("numbered", True),
+        )
 
     def explode(
         self, cells: Mapping[str, str], number: int
@@ -74,10 +82,14 @@ class TokenRows:
             for name in self.positions
             if name in cells
         }
-        base = {RECORD: str(number), INDEX: "", **dict.fromkeys(cells, "")}
+        base = dict.fromkeys(cells, "")
+        if self.numbered:
+            base = {RECORD: str(number), INDEX: "", **base}
         rows = []
         for position in range(size):
-            row = {**base, INDEX: str(position + 1)}
+            row = {**base}
+            if self.numbered:
+                row[INDEX] = str(position + 1)
             for name in self.shared:
                 row[name] = cells[name]
             for name, values in lists.items():

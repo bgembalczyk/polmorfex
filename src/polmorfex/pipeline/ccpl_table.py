@@ -4,9 +4,11 @@ A Stage 00a record of CCPL is a sentence, or a document without
 sentences, as a tree. Stage 00b spreads the tags directly under it over
 columns: ``ns`` (the tokens followed by no space) and ``chunk``, and
 for the tokens (the ``tok`` tags) the columns of their content, below.
-``token_rows`` gives every token a row. A document that is not
-well-formed XML keeps its ``parse_error`` and ``raw_xml``. The
-document, layer, path and tag of the record are not kept.
+``token_rows`` gives every token a row, without the number of the
+sentence or the token: the rows of a sentence follow one another, and
+the row that is not a token has no analyses (``lex.base``). A document
+that is not well-formed XML keeps its ``parse_error`` and ``raw_xml``.
+The document, layer, path, tag and ``id`` of the record are not kept.
 
 A token holds one ``orth`` (the form), one or more ``lex`` (an analysis
 with its ``base`` and ``ctag``, always marked ``disamb="1"``) and any
@@ -36,7 +38,6 @@ from typing import Any, NamedTuple
 from polmorfex.pipeline.token_rows import TokenRows
 
 SENTENCE_COLUMNS = (
-    "id",
     "orth",
     "lex.base",
     "lex.ctag",
@@ -48,7 +49,7 @@ SENTENCE_COLUMNS = (
     "dataset",
 )
 COLUMNS = SENTENCE_COLUMNS
-JSON_COLUMNS = tuple(name for name in COLUMNS if name not in {"id", "dataset"})
+JSON_COLUMNS = tuple(name for name in COLUMNS if name != "dataset")
 # What a token says, and the tokens it was merged from.
 CONTENT_COLUMNS = ("orth", "lex.base", "lex.ctag")
 SEGMENTS = "segments"
@@ -56,7 +57,7 @@ SEGMENTS = "segments"
 TOKEN_COLUMNS = (*CONTENT_COLUMNS, SEGMENTS)
 # Each token has a row: its content, and whether a space follows it.
 TOKEN_ROWS = TokenRows(
-    TOKEN_COLUMNS, positions=("ns",), shared=("id", "dataset")
+    TOKEN_COLUMNS, positions=("ns",), shared=("dataset",), numbered=False
 )
 # The tags whose elements are listed in a column of their own.
 LISTED = ("tok", "lex", "chunk")
@@ -364,7 +365,6 @@ def split_record(cells: dict[str, str]) -> dict[str, str]:
     """
     record = json.loads(cells["record"])
     row = dict.fromkeys(SENTENCE_COLUMNS, "")
-    row["id"] = cells["id"]
     row["dataset"] = cells["dataset"]
     if record.keys() >= ERROR_KEYS:
         check(valid=record.keys() == ERROR_KEYS, record=record)

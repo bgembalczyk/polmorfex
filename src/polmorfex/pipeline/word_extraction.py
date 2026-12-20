@@ -41,7 +41,6 @@ BASE_COLUMNS = (
     "source_field",
 )
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
-NS_ELEMENT = '{"tag":"ns"}'
 KORBA_MORPHOLOGY = "ann_morphosyntax"
 KORBA_SEGMENTATION = "ann_segmentation"
 
@@ -157,7 +156,8 @@ def read_raw_records(
             header = split_tsv_line(next(handle))
             names = native_columns(summary)
             joined = names != header
-            numbered = TokenRows.from_summary(summary) is not None
+            rows = TokenRows.from_summary(summary)
+            numbered = rows is not None and rows.numbered
             for position, line in enumerate(handle, start=1):
                 cells = dict(zip(header, split_tsv_line(line), strict=True))
                 yield Record(
@@ -172,7 +172,8 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
     """Return the columns of the records of a Stage 00b table.
 
     The key columns of a lifted column are one column again. The rows
-    of tokens keep their own columns, and are numbered by sentence.
+    of tokens keep their own columns, and are numbered by sentence if
+    the table has the sentence number.
     """
     columns = list(summary["columns"])
     if TokenRows.from_summary(summary):
@@ -346,114 +347,57 @@ def child_text(node: dict[str, Any]) -> str:
     return "".join(text(child) for child in node.get("children", []))
 
 
-def ccpl_nodes(
-    record: Record, node: dict[str, Any]
-) -> Iterator[tuple[Record, dict[str, Any]]]:
+def ccpl_nodes(node: dict[str, Any]) -> Iterator[dict[str, Any]]:
     """Yield the token nodes of a CCPL node."""
-    if tag_name(node) in {"tok", "ns"}:
-        yield record, node
+    if tag_name(node) == "tok":
+        yield node
     else:
         for child_node in node.get("children", []):
-            yield from ccpl_nodes(record, child_node)
+            yield from ccpl_nodes(child_node)
 
 
-def ccpl_write(
-    record: Record,
-    out: WordTable,
-    number: int,
-    token: tuple[str, dict[str, Any]],
-) -> None:
-    """Write a CCPL token that has the ``ns`` before it, or not."""
-    preceding_ns, child = token
-    orth = children(child, "orth")
+def ccpl_write(record: Record, out: WordTable, token: dict[str, Any]) -> None:
+    """Write a CCPL token."""
+    orth = children(token, "orth")
     out.write(
         text(orth[0]) if orth else "",
         record,
         "tok.orth",
-        (
-            record.cells["id"],
-            str(number),
-            preceding_ns,
-            json_text(children(child, "lex")),
-            json_text(child),
-            "",
-        ),
+        (json_text(children(token, "lex")), json_text(token), ""),
     )
-
-
-def ccpl_chunks(record: Record) -> Iterator[tuple[str, dict[str, Any]]]:
-    """Yield the tokens in the chunks of a CCPL sentence."""
-    for chunk in json.loads(record.cells["chunk"] or "[]"):
-        preceding = ""
-        for _, node in ccpl_nodes(record, chunk):
-            if tag_name(node) == "ns":
-                preceding = NS_ELEMENT
-                continue
-            yield preceding, node
-            preceding = ""
 
 
 def ccpl_broken(record: Record, out: WordTable) -> None:
     """Write the words found by pattern in a CCPL document."""
     error = json.loads(record.cells["parse_error"])
     raw_xml = json.loads(record.cells["raw_xml"])
-    for index, orth in enumerate(
-        re.findall(r"<orth>([^<]*)</orth>", raw_xml), start=1
-    ):
+    for orth in re.findall(r"<orth>([^<]*)</orth>", raw_xml):
         out.write(
             html.unescape(orth),
             record,
             "raw_xml.orth",
-            (
-                "",
-                str(index),
-                "",
-                "[]",
-                escape(f"<orth>{orth}</orth>"),
-                error,
-            ),
+            ("[]", escape(f"<orth>{orth}</orth>"), error),
         )
 
 
 def ccpl(source: RawSource, out: WordTable) -> None:
     """Export the words of the CCPL documents.
 
-    A sentence has a row for each of its tokens, which has the flag of
-    a space after it, and maybe a row of its own, which has the chunks
-    and the error. The tokens of the chunks are numbered after the
-    others.
+    A sentence has a row for each of its tokens, and maybe a row of its
+    own, which has the chunks and the error. The rows have no numbers
+    of the sentence or the token, and the row of a token is the one
+    that has analyses.
     """
-    out.start(
-        (
-            "sentence_id",
-            INDEX,
-            "preceding_ns",
-            "analyses",
-            "token_record",
-            "parse_error",
-        )
-    )
-    sentence = None
-    number = 0
-    follows = False
+    out.start(("analyses", "token_record", "parse_error"))
     for record in source.records("records"):
-        if record.number != sentence:
-            sentence, number, follows = record.number, 0, False
-        if record.cells[INDEX]:
-            number += 1
-            ccpl_write(
-                record,
-                out,
-                number,
-                (NS_ELEMENT if follows else "", build_token(record.cells)),
-            )
-            follows = json.loads(record.cells["ns"])
+        if record.cells["lex.base"]:
+            ccpl_write(record, out, build_token(record.cells))
         elif record.cells["parse_error"]:
             ccpl_broken(record, out)
         else:
-            for preceding in ccpl_chunks(record):
-                number += 1
-                ccpl_write(record, out, number, preceding)
+            for chunk in json.loads(record.cells["chunk"] or "[]"):
+                for token in ccpl_nodes(chunk):
+                    ccpl_write(record, out, token)
 
 
 def kaikki(source: RawSource, out: WordTable) -> None:

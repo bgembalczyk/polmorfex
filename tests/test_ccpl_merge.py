@@ -11,7 +11,6 @@ from polmorfex.pipeline.ccpl_table import (
     split_record,
 )
 from polmorfex.pipeline.normalized_words.adapters import ccpl
-from polmorfex.pipeline.token_rows import INDEX
 
 PRAET = "praet:sg:f:perf"
 AGLT = "aglt:sg:pri:imperf:nwok"
@@ -75,7 +74,6 @@ def test_praet_and_agglutinant_make_one_form() -> None:
     rows = merge([("kupiła", "kupić", PRAET), ("m", "być", AGLT)], joined={0})
     assert len(rows) == 1
     row = rows[0]
-    assert row[INDEX] == "1"
     assert row["orth"] == "kupiłam"
     assert row["lex.base"] == ["kupić"]
     assert row["lex.ctag"] == ["praet:sg:f:pri:perf"]
@@ -126,11 +124,10 @@ def test_praet_particle_and_agglutinant_make_one_form() -> None:
     assert rows[0]["lex.ctag"] == ["cond:sg:m1:pri:imperf"]
     assert [s["ns"] for s in rows[0]["segments"]] == [True, True, False]
     assert rows[1]["segments"] == []
-    assert [row[INDEX] for row in rows] == ["1", "2"]
 
 
-def test_ns_of_the_last_segment_and_the_numbers_are_kept() -> None:
-    """``ns`` follows the merged token; the later tokens are shifted."""
+def test_ns_of_the_last_segment_is_kept() -> None:
+    """``ns`` follows the merged token."""
     tokens = [
         ("Wczoraj", "wczoraj", "adv"),
         ("kupiła", "kupić", PRAET),
@@ -141,7 +138,6 @@ def test_ns_of_the_last_segment_and_the_numbers_are_kept() -> None:
     rows = merge(tokens, joined={1, 2})
     assert forms(rows) == ["Wczoraj", "kupiłam", ",", "ale"]
     assert [row["ns"] for row in rows] == [False, True, False, False]
-    assert [row[INDEX] for row in rows] == ["1", "2", "3", "4"]
     assert rows[1]["segments"][0]["ns"] is True
 
 

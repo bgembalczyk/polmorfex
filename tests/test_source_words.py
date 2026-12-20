@@ -277,7 +277,7 @@ def test_ccpl_sentence_is_spread_over_columns_by_tag() -> None:
         }
     )
     assert list(row) == list(COLUMNS)
-    assert row["id"] == "sent1"
+    assert "id" not in row
     assert row["orth"] == '["a","a","a"]'
     assert row["lex.base"] == "[[],[],[]]"
     assert "ann.chan" not in row

@@ -56,23 +56,21 @@ def test_ccpl_tokens_have_a_row_each_with_their_space_flag() -> None:
     """``ns`` after the first token marks only that token."""
     cells = sentence([token("a"), {"tag": "ns"}, token("b")])
     rows = TOKEN_ROWS.explode(cells, 7)
-    assert [(r[RECORD], r[INDEX], r["ns"]) for r in rows] == [
-        ("7", "1", "true"),
-        ("7", "2", "false"),
-    ]
+    assert [r["ns"] for r in rows] == ["true", "false"]
+    assert all(RECORD not in r and INDEX not in r for r in rows)
     assert [r["orth"] for r in rows] == ['"a"', '"b"']
     assert [r["lex.base"] for r in rows] == ["[]", "[]"]
-    assert {r["id"] for r in rows} == {"s1"}
+    assert all("id" not in r for r in rows)
     assert {r["dataset"] for r in rows} == {"ccpl"}
     assert all(r["chunk"] == "" for r in rows)
 
 
 def test_ccpl_cells_of_the_sentence_get_a_row_of_their_own() -> None:
-    """A sentence-level chunk is in a row without a token number."""
+    """A sentence-level chunk is in a row without analyses."""
     chunk = {"tag": "chunk", "children": [token("x")]}
     cells = sentence([token("a"), chunk])
     rows = TOKEN_ROWS.explode(cells, 1)
-    assert [r[INDEX] for r in rows] == ["1", ""]
+    assert [r["orth"] != "" for r in rows] == [True, False]
     assert rows[1]["chunk"] == cells["chunk"]
     assert rows[1]["orth"] == rows[1]["ns"] == ""
 
@@ -82,7 +80,7 @@ def test_a_sentence_without_tokens_keeps_a_row() -> None:
     for cells in (sentence([]), split_record(error_record())):
         rows = TOKEN_ROWS.explode(cells, 3)
         assert len(rows) == 1
-        assert rows[0][INDEX] == ""
+        assert rows[0]["orth"] == ""
 
 
 def error_record() -> dict[str, str]:
@@ -133,8 +131,9 @@ def test_the_summary_describes_the_rows() -> None:
     """A reader finds the layout of the rows in the table summary."""
     described = TOKEN_ROWS.describe()
     assert TokenRows.from_summary(described) == TokenRows(
-        TOKEN_ROWS.columns, TOKEN_ROWS.positions
+        TOKEN_ROWS.columns, TOKEN_ROWS.positions, numbered=False
     )
+    assert described["token_rows"]["numbered"] is False
     assert TokenRows.from_summary({}) is None
 
 
@@ -289,7 +288,7 @@ def write_ccpl(root: Path, records: list[dict[str, Any]]) -> None:
 def test_ccpl_words_are_found_from_the_rows_of_tokens(
     tmp_path: Path,
 ) -> None:
-    """The space flag of a token goes to the next, chunks come last."""
+    """The tokens of the chunks come after the others."""
     chunk = {"tag": "chunk", "children": [token("c"), token("d")]}
     records = [
         {**ccpl_record([token("a"), {"tag": "ns"}, token("b"), chunk])},
@@ -335,15 +334,5 @@ def test_ccpl_words_are_found_from_the_rows_of_tokens(
         dict(zip(header.split("\t"), line.split("\t"), strict=True))
         for line in lines
     ]
-    assert [
-        (r["word"], r["source_row"], r["token_index"], r["preceding_ns"])
-        for r in found
-    ] == [
-        ("a", "1", "1", ""),
-        ("b", "1", "2", '{"tag":"ns"}'),
-        ("c", "1", "3", ""),
-        ("d", "1", "4", ""),
-        ("e", "2", "1", ""),
-        ("x", "3", "1", ""),
-    ]
+    assert [r["word"] for r in found] == ["a", "b", "c", "d", "e", "x"]
     assert found[-1]["parse_error"] == "bad"
