@@ -814,7 +814,12 @@ potrzebny).
 
 #### REF-17 — `raw_sources.py` (680 linii, etap 00a)
 
-- [ ] Podzielić na pakiet `pipeline/raw_sources/`.
+- [x] Podzielić na pakiet `pipeline/raw_sources/`. (Wykonano 2026-12-19:
+  pakiet `constants.py`, `dataclasses.py`, `tables.py`, `tabular.py`,
+  `json_export.py`, `parquet_export.py`, `text_export.py`, `pdf_export.py`,
+  `xml_export.py`, `functions.py` + `__init__.py` z pełnym re-eksportem
+  publicznego API; `json_text` nie istnieje w `raw_sources.py` — wzmianka w
+  wpisie nieaktualna; `CODE_GROUPS["00a"]` zaktualizowane na `"raw_sources"`.)
 
 Zawartość: stałe (`SAMPLE_MODULUS`, `LEXICON_DEPTH`,
 `LEXICON_RECORD_DEPTH`, `MORFEUSZ_REQUIRED_COLUMNS`, `MORFEUSZ_COLUMNS`,
@@ -847,7 +852,7 @@ wybierają format i muszą importować pozostałe pliki, nie odwrotnie).
 
 #### REF-14 — `source_words.py` (942 linie, etap 00b)
 
-- [ ] Podzielić na pakiet `pipeline/source_words/`.
+- [x] Podzielić na pakiet `pipeline/source_words/`.
 
 Zawartość: stałe (`ESCAPE`, `TOKEN`, `BASE_COLUMNS`, `SAMPLE_MODULUS`,
 `XML_ID`), klasy danych `SourceWordsOptions`, `SourceWordsResult`,
@@ -884,7 +889,12 @@ danych); `word_table.py` (`WordTable`); alias `Extractor` do
 
 #### REF-16 — `run_manifest.py` (334 linie)
 
-- [ ] Podzielić na pakiet `pipeline/run_manifest/`.
+- [x] Podzielić na pakiet `pipeline/run_manifest/`. (Wykonano 2026-12-20:
+  pakiet `constants.py` (`PACKAGE` na `parents[2]`), `dataclasses.py`
+  (`StageSpec`), `run_ledger.py` (`RunLedger`), `functions.py` (11 funkcji)
+  - `__init__.py` z pełnym re-eksportem publicznego API; dodano testy
+  przypinające `PACKAGE` i istnienie każdego wpisu `CODE_GROUPS`; wpis
+  `PACKAGE / "sources.py"` w `code_fingerprint` bez zmian — REF-23.)
 
 Zawartość: stałe (`SCHEMA_VERSION`, `AFFIX_SOURCES`, `PACKAGE`,
 `CODE_GROUPS`), klasa danych `StageSpec`, klasa z logiką `RunLedger`
@@ -923,7 +933,16 @@ Proponowany układ: `constants.py`; `dataclasses.py` (`StageSpec`);
 
 #### REF-15 — `runner.py` (412 linii)
 
-- [ ] Podzielić na pakiet `pipeline/runner/`.
+- [x] Podzielić na pakiet `pipeline/runner/`. (Wykonano 2026-12-20:
+  pakiet `constants.py` (`STAGES`, `STAGE_DIRS`, `DEPENDENCIES`),
+  `dataclasses.py` (`PipelineOptions`, `PipelineResult`),
+  `protocols.py` (`StageResult`, `StageTask`), `stage_tasks.py`
+  (`stage_tasks`), `functions.py` (`load_source_config`, `stage_range`,
+  `execute`, `run_pipeline`) + `__init__.py` z re-eksportem publicznego
+  API; łatanie `code_fingerprint`/`stage_parameters` przepięte na
+  `runner.functions`; importy używane tylko w adnotacjach przeniesione
+  do bloków `TYPE_CHECKING` (reguła ruff TC001; adnotacje leniwe w
+  Pythonie 3.14).)
 
 Zawartość: stałe (`STAGES`, `STAGE_DIRS`, `DEPENDENCIES`), klasy danych
 `PipelineOptions` i `PipelineResult`, dwa `Protocol` (`StageResult`,
@@ -1034,8 +1053,21 @@ Analiza (stan `HEAD` po `9bc2a6a`):
 
 #### REF-25 — treść `readers/__init__.py` do innych plików
 
-- [ ] Przenieść z `src/polmorfex/readers/__init__.py` wszystko poza
+- [x] Przenieść z `src/polmorfex/readers/__init__.py` wszystko poza
   importami i `__all__` do innych plików.
+
+Wykonano 2026-12-20: utworzono `src/polmorfex/readers/registry.py`
+(`READERS`, `READERS_BY_ID`, `get_reader`; komentarz o kolejności
+zostawiony przy `READERS`) oraz `src/polmorfex/readers/functions.py`
+(`reader_inputs`; importuje `READERS` z `registry` i `find_manifest` z
+`polmorfex.sources`; kolejność iteracji po `READERS` bez zmian).
+`readers/__init__.py` zawiera już tylko importy (z `base`, `functions`,
+`lexical`, `registry`, `texts`) i `__all__`; publiczne API pakietu bez
+zmian — usunięto wyłącznie nieużywany re-import `find_manifest`
+(nie był w `__all__` i nikt nie importował go z `polmorfex.readers`).
+Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src
+tests`, `pytest` (239 passed), `import polmorfex.pipeline` oraz
+`polmorfex --help` — wszystko przechodzi.
 
 Zawartość do przeniesienia (linie 70–137): blok `TYPE_CHECKING` z
 `Path`, stała `READERS` (krotka 26 klas czytników, uporządkowana:
@@ -1065,7 +1097,27 @@ najwolniejsze źródła jednoplikowe najpierw, by workery były zrównoważone),
 
 #### REF-20 — `readers/base.py` (418 linii)
 
-- [ ] Podzielić na pakiet `readers/base/`.
+- [x] Podzielić na pakiet `readers/base/`.
+
+Wykonano 2026-12-20: `readers/base.py` (418 linii) podzielony na pakiet
+`src/polmorfex/readers/base/` z pełnym re-eksportem publicznego API z
+`__init__.py`: `constants.py` (16 stałych, w tym `MIN_PARALLEL_BYTES`,
+`NOT_TEXT`, `TOKEN`), `types.py` (cztery aliasy; `Entry` w `TYPE_CHECKING`),
+`entry.py` (`Entry`), `inflection_meta.py` (`InflectionMeta`), `tags.py`
+(`*_meta`, `coarse_pos`, `is_base_participle_gerund_tag`,
+`common_lemma_pos_flag`), `files.py` (`lines`, `find_tab_data_offset`,
+`split_byte_ranges`, `declared_files`, `iter_tab_rows`), `functions.py`
+(`plain_as_rich`, `single_word`, `joined`, `text_lines`, `cells`,
+`variants`, `json_values`, `tokens`, `slang_headword`), `reader.py`
+(`Reader`) i `slang_dictionary_reader.py` (`SlangDictionaryReader`).
+Kod ciał funkcji bez zmian; `reader.py` importuje `files.py`, stałe nie
+importują niczego (bez cykli). Importerzy (`texts`, `lexical`, `registry`,
+`functions`, `pipeline/`) nietknięci — importują z `polmorfex.readers.base`
+i dalej działa re-eksport. Łatka w `tests/test_golden.py` przepięta na
+`polmorfex.readers.base.files.MIN_PARALLEL_BYTES` (moduł z
+`split_byte_ranges`). Weryfikacja: `ruff check --fix`, `ruff format`,
+`mypy --strict src tests`, `pytest` (239 passed), `import polmorfex.pipeline`
+oraz `polmorfex --help` — wszystko przechodzi.
 
 Zawartość: klasa `Entry` (NamedTuple, 20 linii, bez metod); aliasy
 `EntryReader`, `Record`, `Parser`, `RichRecord`; ok. 17 stałych
@@ -1098,7 +1150,25 @@ Proponowany układ: `constants.py`; `types.py` (cztery aliasy; `Entry` w
 
 #### REF-21 — `readers/texts.py` (148 linii)
 
-- [ ] Podzielić na pakiet `readers/texts/`.
+- [x] Podzielić na pakiet `readers/texts/`.
+
+Wykonano 2026-12-20: `readers/texts.py` (148 linii) podzielony na pakiet
+`src/polmorfex/readers/texts/` z pełnym re-eksportem publicznego API z
+`__init__.py`: `constants.py` (`MTG_ENTRY`, `MTG_METADATA`), `functions.py`
+(`wordpress_tokens`) i po jednym pliku na klasę: `slangu_pl_reader.py`,
+`ojikm_korpus_reader.py`, `psychatog_mtg_slang_reader.py`,
+`mtg_sociolect_wojcik_reader.py`, `ban_pl_reader.py`, `eight_tags_reader.py`,
+`polish_youth_slang_reader.py`. Kody ciał bez zmian; cienka podklasa
+`SlanguPlReader` dostała własny plik zgodnie z konwencją `6077c96` (jedna
+klasa — jeden plik). Cykl zachowany jak w analizie:
+`psychatog_mtg_slang_reader.py` importuje `functions.py`, nie odwrotnie.
+Importerzy nietknięci — importują z `polmorfex.readers.texts` i dalej
+działa re-eksport: `registry.py`, `readers/__init__.py`,
+`pipeline/source_words/readers.py`,
+`pipeline/normalized_words/adapters.py`. Typy tylko adnotacyjne
+(`Entry`, `Iterator`) pod `TYPE_CHECKING`, jak w pakiecie `base`.
+Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+`pytest` (239 passed) — wszystko przechodzi.
 
 Zawartość: stałe `MTG_ENTRY` i `MTG_METADATA` (używana w
 `pipeline/normalized_words.py`), funkcja `wordpress_tokens` (używana w
@@ -1127,7 +1197,7 @@ podklasach z REF-22.
 
 #### REF-22 — `readers/lexical.py` (1299 linii)
 
-- [ ] Podzielić na pakiet `readers/lexical/`.
+- [x] Podzielić na pakiet `readers/lexical/`.
 
 To największy plik w projekcie; zawiera 23 klasy czytników i dataclass `SourceInput`, 10 stałych
 Kaikki, 6 stałych PLWN, 3 stałe UW, 5 stałych parserów i ok. 45 funkcji.
@@ -1192,7 +1262,18 @@ z nich w pliku swojej klasy bazowej (np. `KaikkiReader`, `TabReader`,
 
 #### REF-23 — `src/polmorfex/sources.py` (415 linii)
 
-- [ ] Podzielić na pakiet `src/polmorfex/sources/`.
+- [x] Podzielić na pakiet `src/polmorfex/sources/`. (Wykonano 2026-12-20:
+  pakiet `types.py` (`StorageMode`), `constants.py`, `source_error.py`
+  (`SourceError`), `dataclasses.py` (`SourceFile`, `SourceManifest`,
+  `SyncResult`), `enums.py` (`SyncStatus`, jak w REF-03), `manifest.py`
+  (8 funkcji), `download.py` (`fetch_verified` i `download_file` w jednym
+  pliku) i `sync.py` (3 funkcje) - `__init__.py` z pełnym re-eksportem
+  publicznego API i `__all__`; importy używane tylko w adnotacjach w
+  blokach `TYPE_CHECKING` (ruff TC001/TC003); łatka w `test_sources.py`
+  przepięta na `polmorfex.sources.download.download_file`; wpis
+  `PACKAGE / "sources.py"` w `code_fingerprint` zmieniony na
+  `PACKAGE / "sources"` w `run_manifest/functions.py` w tym samym
+  commicie.)
 
 Zawartość: alias `StorageMode`; stałe (`CHUNK_SIZE`, `TIMEOUT_SECONDS`,
 `ALLOWED_SCHEMES`, `SHA256_RE`, `USER_AGENT`); klasy `SourceError`
@@ -1226,7 +1307,7 @@ Proponowany układ: `types.py` (`StorageMode`); `constants.py`;
 
 #### REF-24 — `src/polmorfex/cli.py` (833 linie)
 
-- [ ] Podzielić na pakiet `src/polmorfex/cli/`.
+- [x] Podzielić na pakiet `src/polmorfex/cli/`.
 
 Zawartość (bez żadnych klas): alias `AddParser`; stałe `PATHS_NOTE`,
 `DEFAULT_CONFIG`; `int_in_range` i pochodne `positive_int` (stała

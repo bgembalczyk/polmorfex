@@ -31,7 +31,7 @@ from polmorfex.pipeline.source_words import (
     export_source_words,
 )
 from polmorfex.pipeline.words import WordsOptions, collect_words
-from polmorfex.readers import base as reader_base
+from polmorfex.readers.base import files as reader_files
 from tests.test_base_lemmas_and_relations import create_fixture_sources
 
 GOLDEN = Path(__file__).with_name("golden.json")
@@ -77,7 +77,7 @@ def test_stage_outputs_match_golden_hashes(
 ) -> None:
     """Outputs do not depend on workers, chunking or compression."""
     # Force several byte ranges even for tiny fixtures.
-    monkeypatch.setattr(reader_base, "MIN_PARALLEL_BYTES", 0)
+    monkeypatch.setattr(reader_files, "MIN_PARALLEL_BYTES", 0)
     sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
     # Every fixture source, also those that are disabled by default.
     declared = frozenset(

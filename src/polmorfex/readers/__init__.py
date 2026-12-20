@@ -1,7 +1,5 @@
 """Per-source reader classes built on the ``Reader`` base class."""
 
-from typing import TYPE_CHECKING
-
 from polmorfex.readers.base import (
     Entry,
     EntryReader,
@@ -17,6 +15,7 @@ from polmorfex.readers.base import (
     lines,
     split_byte_ranges,
 )
+from polmorfex.readers.functions import reader_inputs
 from polmorfex.readers.lexical import (
     BanPlVulgarismsReader,
     CcplReader,
@@ -55,6 +54,7 @@ from polmorfex.readers.lexical import (
     parse_tab_annotated,
     parse_tab_rich,
 )
+from polmorfex.readers.registry import READERS, READERS_BY_ID, get_reader
 from polmorfex.readers.texts import (
     MTG_ENTRY,
     BanPlReader,
@@ -65,77 +65,6 @@ from polmorfex.readers.texts import (
     PsychatogMtgSlangReader,
     SlanguPlReader,
 )
-from polmorfex.sources import find_manifest
-
-if TYPE_CHECKING:
-    from pathlib import Path
-
-# Ordered with slow single-file sources first so workers stay balanced.
-READERS: tuple[type[Reader], ...] = (
-    KaikkiPlWiktionaryReader,
-    KaikkiEnWiktionaryReader,
-    PlWordNetReader,
-    ZabawaEnglishLoansReader,
-    ItEnglishBorrowingsReader,
-    WiktionaryPrefixesReader,
-    WiktionarySuffixesReader,
-    OjikmSlownikReader,
-    SlanguPlReader,
-    ObserwatoriumUwReader,
-    OjikmKorpusReader,
-    KlauzeDogNamesReader,
-    PsychatogMtgSlangReader,
-    MtgSociolectWojcikReader,
-    BanPlReader,
-    EightTagsReader,
-    PolishYouthSlangReader,
-    BanPlVulgarismsReader,
-    CcplReader,
-    MorphyNetReader,
-    UnisegmentsMetamorphosisReader,
-    SgjpReader,
-    PolimorfReader,
-    Nkjp1mReader,
-    KorbaReader,
-    PolishWfnReader,
-)
-
-READERS_BY_ID: dict[str, type[Reader]] = {
-    reader_cls.source_id: reader_cls for reader_cls in READERS
-}
-
-
-def get_reader(source_id: str) -> type[Reader]:
-    """Return the ``Reader`` subclass registered for ``source_id``."""
-    try:
-        return READERS_BY_ID[source_id]
-    except KeyError as exc:
-        msg = f"No reader registered for source '{source_id}'"
-        raise KeyError(msg) from exc
-
-
-def reader_inputs(
-    sources_dir: Path,
-    downloads_dir: Path,
-    workers: int,
-    source_ids: frozenset[str] | None = None,
-) -> list[tuple[str, Reader]]:
-    """Build ``(source_id, reader)`` pairs for all present manifests."""
-    inputs: list[tuple[str, Reader]] = []
-    for reader_cls in READERS:
-        if source_ids is not None and reader_cls.source_id not in source_ids:
-            continue
-        if not any(sources_dir.glob(f"*/{reader_cls.source_id}/SOURCE.yaml")):
-            continue
-        manifest = find_manifest(sources_dir, reader_cls.source_id)
-        inputs.extend(
-            (reader_cls.source_id, reader)
-            for reader in reader_cls.from_manifest(
-                manifest, downloads_dir, workers
-            )
-        )
-    return inputs
-
 
 __all__ = [
     "MTG_ENTRY",

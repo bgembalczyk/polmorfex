@@ -1,0 +1,40 @@
+"""Stage identifiers, output directories, and stage dependencies."""
+
+from polmorfex.core.paths import (
+    BASE_LEMMAS_DIRNAME,
+    COMPOUNDS_DIRNAME,
+    DERIVATIONAL_SEG_DIRNAME,
+    INFLECTIONAL_SEG_DIRNAME,
+    MORPH_INVENTORY_DIRNAME,
+    PARSED_SOURCES_DIRNAME,
+    RAW_SOURCES_DIRNAME,
+    SOURCE_WORDS_DIRNAME,
+    WORD_RELATIONS_DIRNAME,
+    WORDS_DIRNAME,
+)
+
+STAGES = ("00a", "00b", "00c", "01", "02", "03a", "03b", "03c", "03d", "04")
+STAGE_DIRS = (
+    RAW_SOURCES_DIRNAME,
+    SOURCE_WORDS_DIRNAME,
+    PARSED_SOURCES_DIRNAME,
+    WORDS_DIRNAME,
+    WORD_RELATIONS_DIRNAME,
+    BASE_LEMMAS_DIRNAME,
+    DERIVATIONAL_SEG_DIRNAME,
+    COMPOUNDS_DIRNAME,
+    INFLECTIONAL_SEG_DIRNAME,
+    MORPH_INVENTORY_DIRNAME,
+)
+DEPENDENCIES = (
+    (),
+    (0,),
+    (1,),
+    (2,),
+    (2, 3),
+    (3,),
+    (4,),
+    (4, 6),
+    (4, 6, 7),
+    (1, 4, 5, 6, 7, 8),
+)
