@@ -2,7 +2,7 @@
 
 import hashlib
 from operator import itemgetter
-from typing import TYPE_CHECKING, TextIO, cast
+from typing import TYPE_CHECKING, Any, TextIO, cast
 
 import pyarrow as pa
 import pyarrow.csv as pacsv
@@ -20,6 +20,10 @@ from polmorfex.core.source_flags import (
     mask_from_csv,
 )
 from polmorfex.sources import compute_sha256
+
+YAML_DUMPER: type[yaml.CSafeDumper | yaml.SafeDumper] = getattr(
+    yaml, "CSafeDumper", yaml.SafeDumper
+)
 
 if TYPE_CHECKING:
     from collections.abc import (
@@ -55,7 +59,7 @@ def manifest_sha256(path: Path) -> str:
         if not manifest.is_file():
             continue
         try:
-            data = yaml.safe_load(manifest.read_text(encoding="utf-8"))
+            data = load_yaml(manifest.read_text(encoding="utf-8"))
         except OSError, yaml.YAMLError:
             continue
         if isinstance(data, dict):
@@ -85,12 +89,26 @@ def prepare_output_dir(output_dir: Path) -> Path:
     return summary_path
 
 
+def load_yaml(text: str) -> Any:  # noqa: ANN401
+    """Parse ``text`` using LibYAML ``CSafeLoader`` when available."""
+    if hasattr(yaml, "CSafeLoader"):
+        return yaml.load(text, Loader=yaml.CSafeLoader)
+    return yaml.safe_load(text)
+
+
+def dump_yaml(data: object) -> str:
+    """Serialize ``data`` with LibYAML ``CSafeDumper`` if available."""
+    return yaml.dump(
+        data,
+        Dumper=YAML_DUMPER,
+        sort_keys=False,
+        allow_unicode=True,
+    )
+
+
 def write_yaml(path: Path, data: Mapping[str, object]) -> None:
     """Write ``data`` to ``path`` as a YAML file."""
-    path.write_text(
-        yaml.safe_dump(dict(data), sort_keys=False, allow_unicode=True),
-        encoding="utf-8",
-    )
+    path.write_text(dump_yaml(dict(data)), encoding="utf-8")
 
 
 def write_summary_yaml(

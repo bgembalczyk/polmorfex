@@ -18,12 +18,11 @@ from functools import partial
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-import yaml
-
 from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.io import (
     SampledTsvWriter,
     atomic_stage,
+    load_yaml,
     write_summary_yaml,
 )
 from polmorfex.core.parallel import parallel_map, worker_count
@@ -434,7 +433,7 @@ def export_source_words(
     """Copy the completed Stage 00a tables as tab-separated tables."""
     t0 = time.perf_counter()
     opts = options if options is not None else SourceWordsOptions()
-    raw_summary = yaml.safe_load(
+    raw_summary = load_yaml(
         (opts.raw_dir / SUMMARY_FILENAME).read_text(encoding="utf-8")
     )
     selected = tuple(dict.fromkeys(opts.sources)) or tuple(
@@ -444,7 +443,7 @@ def export_source_words(
     opts.output_dir.mkdir(parents=True, exist_ok=True)
     summary_path = opts.output_dir / SUMMARY_FILENAME
     summary: dict[str, Any] = (
-        yaml.safe_load(summary_path.read_text(encoding="utf-8"))
+        load_yaml(summary_path.read_text(encoding="utf-8"))
         if summary_path.is_file()
         else {
             "stage": SOURCE_WORDS_DIRNAME,

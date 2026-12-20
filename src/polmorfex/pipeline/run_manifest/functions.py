@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any
 
 import yaml
 
+from polmorfex.core.io import load_yaml
 from polmorfex.core.io.constants import RUN_MANIFEST_FILENAME
 from polmorfex.pipeline.run_manifest.constants import CODE_GROUPS, PACKAGE
 from polmorfex.sources import (
@@ -117,7 +118,7 @@ def output_hashes(directory: Path) -> dict[str, str]:
 def read_yaml(path: Path) -> dict[str, Any]:
     """Read a YAML mapping, or raise ``ValueError`` if unusable."""
     try:
-        value = yaml.safe_load(path.read_text(encoding="utf-8"))
+        value = load_yaml(path.read_text(encoding="utf-8"))
     except (OSError, yaml.YAMLError) as exc:
         msg = f"Missing or unreadable pipeline manifest: {path}"
         raise ValueError(msg) from exc
