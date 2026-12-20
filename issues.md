@@ -1772,9 +1772,14 @@ Warianty rozważone (wybrany: **1**):
 
 Zgłoszone przez użytkownika 2026-12-20 w trakcie ręcznego przeglądu kodu.
 
-- [ ] Usunąć z `src/polmorfex/pipeline/manual_segmentations/__init__.py`
+- [x] Usunąć z `src/polmorfex/pipeline/manual_segmentations/__init__.py`
   importy (reeksporty) pochodzące spoza pakietu
   `src/polmorfex/pipeline/manual_segmentations/`.
+
+Wykonano 2026-12-20: usunięto import `Heuristic` z `pipeline.types`
+oraz wpis `"Heuristic"` z `__all__`. Weryfikacja: `ruff check --fix`,
+`ruff format`, `mypy --strict src tests`, `pytest` (294 testy) — bez
+błędów, bez zmian w użytkownikach.
 
 Analiza (stan `HEAD` po `3a50362`):
 
