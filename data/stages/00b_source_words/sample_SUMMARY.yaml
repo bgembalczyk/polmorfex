@@ -40,10 +40,9 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 237185
-    sha256: 1cd8709d57f008e0902ad16cf4bd0992d769ca6b274a807eef0e6d75d61faf97
+    bytes: 235177
+    sha256: 446e9a230162dc91ea76ca00a00105356b9011901a017b4aa43832cf3b38a271
     columns:
-    - antonyms.word
     - categories.name
     - derived.tags
     - derived.word
@@ -56,8 +55,6 @@ tables:
     - forms.raw_tags
     - head_templates.name
     - head_templates.args
-    - hypernyms.word
-    - hyponyms.word
     - inflection_templates.name
     - inflection_templates.args
     - pos
@@ -65,17 +62,12 @@ tables:
     - related.word
     - senses.glosses
     - senses.tags
-    - senses.synonyms
-    - senses.antonyms
     - senses.derived
     - senses.categories
     - senses.related
     - senses.form_of
     - senses.alt_of
     - senses.raw_tags
-    - senses.hypernyms
-    - senses.hyponyms
-    - synonyms.word
     - word
     - dataset
     - sources
