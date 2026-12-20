@@ -5,7 +5,7 @@ from polmorfex.core.source_flags import Capability, sources_with
 RELATIONS_FILENAME = "relations.tsv"
 
 
-RELATION_COLUMNS = ("word", "other", "relation", "sources")
+RELATION_COLUMNS = ("word", "other", "relation", "sources", "detail")
 
 
 # The sources whose relations are read.

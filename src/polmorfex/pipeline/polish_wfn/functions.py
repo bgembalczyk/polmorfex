@@ -21,6 +21,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.pipeline.types import Derivations
+    from polmorfex.readers import Entry
 from polmorfex.pipeline.polish_wfn.constants import (
     AFFIX_LISTS,
     COLUMNS,
@@ -54,6 +55,33 @@ def read_affixes(
                 untrusted[affix] = "pl_only_short_affix"
             else:
                 trusted.add(affix)
+    return trusted, untrusted
+
+
+def parsed_affixes(
+    entries: Iterable[Entry],
+) -> tuple[set[tuple[str, str]], dict[tuple[str, str], str]]:
+    """Return trusted affixes, and why the other ones are not.
+
+    The affixes are the rows of the Wiktionary lists of Stage 00c. The
+    variants of a trusted affix are trusted with it, as the forms it
+    takes before some sounds.
+    """
+    trusted: set[tuple[str, str]] = set()
+    untrusted: dict[tuple[str, str], str] = {}
+    for entry in entries:
+        info = entry.affix_info
+        if info is None:
+            continue
+        affix_type = entry.affix.rpartition(":")[2]
+        affix = (info.name, affix_type)
+        if info.kind == "suffix_form":
+            untrusted[affix] = "suffix_form_only"
+        elif len(info.name) < MIN_PL_ONLY_LENGTH and info.editions == ("pl",):
+            untrusted[affix] = "pl_only_short_affix"
+        else:
+            trusted.add(affix)
+            trusted.update((variant, affix_type) for variant in info.variants)
     return trusted, untrusted
 
 
@@ -97,6 +125,8 @@ def merge_polish_wfn(  # noqa: PLR0913
     *,
     links: Iterable[Pair] | None = None,
     source_ids: frozenset[str] | None = None,
+    affixes: tuple[set[tuple[str, str]], dict[tuple[str, str], str]]
+    | None = None,
 ) -> list[tuple[Pair, str]]:
     """Add usable links to ``derivations``; return the deferred ones."""
     if links is None:
@@ -108,7 +138,9 @@ def merge_polish_wfn(  # noqa: PLR0913
         for _, metas in derivations.values()
         for meta in metas
     }
-    trusted, untrusted = read_affixes(sources_dir, source_ids)
+    trusted, untrusted = (
+        read_affixes(sources_dir, source_ids) if affixes is None else affixes
+    )
     known |= trusted
     # A second cut of the same type would spoil MorphyNet's one.
     taken = {

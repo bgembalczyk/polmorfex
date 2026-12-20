@@ -32,6 +32,7 @@ from polmorfex.pipeline.parsed_sources import parsed_word_inputs
 from polmorfex.pipeline.polish_wfn import (
     AFFIX_LISTS,
     merge_polish_wfn,
+    parsed_affixes,
     write_wfn_deferred,
 )
 from polmorfex.pipeline.relation_partition import (
@@ -254,12 +255,19 @@ def load_derivations(
     inputs = parsed_word_inputs(
         opts.parsed_sources_dir,
         workers,
-        columns=("links", "affix", "base_pos", "pos"),
+        columns=("links", "affix", "affix_info", "base_pos", "pos"),
         source_ids={"morphynet", "polish_wfn", *(s for s, _ in AFFIX_LISTS)},
     )
     source_ids = frozenset(source for source, _ in inputs)
     morphynet_rows = parsed_morphynet_rows(
         reader for source, reader in inputs if source == "morphynet"
+    )
+    lists = {source for source, _ in AFFIX_LISTS}
+    affixes = parsed_affixes(
+        entry
+        for source, reader in inputs
+        if source in lists
+        for entry in reader()
     )
     wfn_links = parsed_wfn_links(
         reader for source, reader in inputs if source == "polish_wfn"
@@ -272,6 +280,7 @@ def load_derivations(
         allowed,
         links=wfn_links,
         source_ids=source_ids,
+        affixes=affixes,
     )
     return raw_deriv, rej_deriv, wfn_deferred
 

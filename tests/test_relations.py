@@ -2,13 +2,14 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.relations import entry_relations
+from polmorfex.pipeline.relations import entry_details, entry_relations
 from polmorfex.pipeline.word_relations import (
     WordRelationsOptions,
     build_word_relations,
 )
 from polmorfex.pipeline.words import WordsOptions, collect_words
 from polmorfex.readers import Entry
+from polmorfex.readers.base.entry import Analysis, Relation
 from tests.test_base_lemmas_and_relations import create_fixture_sources
 from tests.test_helpers import stage_fixture
 
@@ -75,7 +76,7 @@ def test_relations_cover_the_word_list(tmp_path: Path) -> None:
         .read_text(encoding="utf-8")
         .splitlines()
     )
-    assert header == "word\tother\trelation\tsources"
+    assert header == "word\tother\trelation\tsources\tdetail"
     assert rows == sorted(rows)
     pairs = {tuple(row.split("\t")[:3]) for row in rows}
     assert ("słowa", "słowo", "inflection") in pairs
@@ -84,3 +85,32 @@ def test_relations_cover_the_word_list(tmp_path: Path) -> None:
     )
     assert "słowa\tsłowo\tinflection\t" in sample
     assert result.relations["words_with_relation"]
+
+
+def test_every_analysis_of_a_token_gives_a_relation() -> None:
+    """A token with two lemmas is inflected from both."""
+    entry = Entry(
+        "mama",
+        "mama",
+        analyses=(
+            Analysis("mama"),
+            Analysis("mamić"),
+            Analysis("x", form="y"),
+        ),
+    )
+    assert {key[1] for key in entry_relations(entry)} == {"mamić"}
+
+
+def test_relation_names_of_the_source_are_kept_as_detail() -> None:
+    """The name plWordNet gives a relation goes to the detail."""
+    entry = Entry(
+        "",
+        links=(("kotek", "kot", "derivation"),),
+        relations=(
+            Relation("kotek", "kot", "derivation", source="diminutive"),
+            Relation("a", "b", "", source="has_diminutive"),
+        ),
+    )
+    assert list(entry_details(entry)) == [
+        ("kotek", "kot", "derivation", "diminutive")
+    ]

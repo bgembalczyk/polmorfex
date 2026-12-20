@@ -1,7 +1,6 @@
 """Tests for the manual morph boundaries carried by Stage 04."""
 
 import csv
-import json
 from pathlib import Path
 from typing import Any
 
@@ -21,8 +20,8 @@ from polmorfex.pipeline.manual_segmentations import (
     MANUAL_SEGMENTATIONS_FILENAME,
     TRAIN,
     Annotation,
+    annotation_of,
     lemma_families,
-    parse_annotation,
     split_of,
     write_manual_segmentations,
 )
@@ -36,84 +35,103 @@ from polmorfex.pipeline.runner import (
     PipelineOptions,
     run_pipeline,
 )
+from polmorfex.readers.base.entry import Analysis, Entry, Feature, Morph
 from tests.test_base_lemmas_and_relations import create_fixture_sources
 
 SOURCE = "unisegments_metamorphosis"
 TOLERANCE = 100
 
 
-def native_row(
+def record(
     form: str,
     lemma: str,
     text: str,
-    payload: object,
-) -> tuple[str, ...]:
-    """Build a native Stage 00b row of the manual source."""
-    body = payload if isinstance(payload, str) else json.dumps(payload)
-    return (form, lemma, "NOUN", text, body)
-
-
-def spans(*groups: list[int]) -> dict[str, object]:
-    """Build the annotation payload of the given index groups."""
-    return {
-        "annot_name": "tester",
-        "segmentation": [{"span": group} for group in groups],
-    }
+    groups: list[list[int]] | None,
+) -> list[Entry]:
+    """Build the Stage 00c rows of a manual record, one for a lemma."""
+    morphs = tuple(
+        Morph(
+            "".join(form[i] for i in group), group[0], group[-1] + 1
+        )._replace(span=tuple(group))
+        for group in groups or []
+    )
+    return [
+        Entry(
+            form,
+            lemma,
+            segmentation=text.replace(" ", ""),
+            inflection=((lemma,), 2, ""),
+            analyses=(
+                Analysis(
+                    lemma, pos="NOUN", features=(Feature("Case", "Nom"),)
+                ),
+            ),
+            morphs=morphs,
+        )
+    ]
 
 
 def test_spans_become_segments_and_unicode_intervals() -> None:
-    """Segments, their intervals and the annotator are kept."""
-    item = parse_annotation(
+    """Segments, their intervals and the features are kept."""
+    item = annotation_of(
         SOURCE,
-        native_row(
-            "hermionę",
-            "Hermiona",
-            "hermion + ę",
-            spans([0, 1, 2, 3, 4, 5, 6], [7]),
+        record(
+            "hermionę", "Hermiona", "hermion + ę", [[0, 1, 2, 3, 4, 5, 6], [7]]
         ),
     )
     assert item.reason == ""
     assert item.segments == ("hermion", "ę")
     assert item.spans == (((0, 7),), ((7, 8),))
     assert item.lemmas == ("hermiona",)
-    assert item.annotator == "tester"
+    assert item.features == "Case=Nom"
+    assert item.pos == "NOUN"
     assert item.annotation == "manual"
     assert format_spans(item.spans) == "0:7+7:8"
 
 
-def test_a_segment_may_be_split_into_intervals_and_carry_a_label() -> None:
-    """Non-contiguous segments keep every interval, and their labels."""
-    payload = {
-        "segmentation": [
-            {"span": [0, 1, 3], "type": "root"},
-            {"span": [2], "type": "infix"},
-        ]
-    }
-    item = parse_annotation(
-        SOURCE, native_row("kork", "kork", "kok + r", payload)
+def test_a_segment_may_be_split_into_intervals() -> None:
+    """Non-contiguous segments keep every interval."""
+    item = annotation_of(
+        SOURCE, record("kork", "kork", "kok + r", [[0, 1, 3], [2]])
     )
     assert item.segments == ("kok", "r")
     assert item.spans == (((0, 2), (3, 4)), ((2, 3),))
-    assert item.labels == ("root", "infix")
     assert intervals([5, 1, 2, 3]) == ((1, 4), (5, 6))
 
 
+def test_the_features_of_each_lemma_of_a_form_are_kept() -> None:
+    """A form with two lemmas has the features of both, in order."""
+    first, second = (
+        record("miałam", "mieć", "mia + ł + a + m", [[0, 1, 2], [3], [4], [5]])
+        * 2
+    )
+    first = first._replace(inflection=(("mieć", "być"), 2, ""))
+    second = second._replace(
+        inflection=None,
+        analyses=(
+            Analysis("być", pos="AUX", features=(Feature("Person", "1"),)),
+        ),
+    )
+    item = annotation_of(SOURCE, [first, second])
+    assert item.lemmas == ("mieć", "być")
+    assert item.pos == "NOUN|AUX"
+    assert item.features == "Case=Nom||Person=1"
+
+
 @pytest.mark.parametrize(
-    ("payload", "text", "reason"),
+    ("groups", "text", "reason"),
     [
-        ("not json", "ab + c", "invalid_annotation_json"),
-        ("[]", "ab + c", "invalid_annotation_json"),
-        ("{}", "ab + c", "no_spans"),
-        (spans([0, 1], [1, 2]), "ab + c", "spans_not_a_partition"),
-        (spans([0, 1]), "ab + c", "spans_not_a_partition"),
-        (spans([0, 1], [2]), "a + bc", "text_differs_from_spans"),
+        (None, "ab + c", "no_spans"),
+        ([[0, 1], [1, 2]], "ab + c", "spans_not_a_partition"),
+        ([[0, 1]], "ab + c", "spans_not_a_partition"),
+        ([[0, 1], [2]], "a + bc", "text_differs_from_spans"),
     ],
 )
 def test_unusable_annotations_say_why(
-    payload: object, text: str, reason: str
+    groups: list[list[int]] | None, text: str, reason: str
 ) -> None:
     """Every annotation that is set aside names its reason."""
-    item = parse_annotation(SOURCE, native_row("abc", "abc", text, payload))
+    item = annotation_of(SOURCE, record("abc", "abc", text, groups))
     assert item.reason == reason
     assert item.segments == ()
 
@@ -244,7 +262,9 @@ def test_pipeline_carries_the_manual_segmentation_to_the_result(
     assert rows["słowem"]["segments"] == "słow+em"
     assert rows["słowem"]["spans"] == "0:4+4:6"
     assert rows["słowem"]["status"] == "agrees"
-    # Stage 00b does not keep the name of the annotation (annot_name).
+    assert rows["słowem"]["pos"] == "NOUN"
+    assert "features" in rows["słowem"]
+    # The name of the annotation is not kept before Stage 00c.
     assert rows["słowem"]["annotator"] == "-"
     assert rows["chciałabym"]["status"] == "deferred"
     assert rows["chciałabym"]["reason"] == "no_spans"
@@ -277,6 +297,6 @@ def test_registry_annotation_matches_the_source_manifest() -> None:
     assert sources_with(Capability.BOUNDARIES) == {SOURCE}
 
 
-def test_stage_04_depends_on_the_native_tables_of_stage_00b() -> None:
+def test_stage_04_depends_on_the_normalized_tables_of_stage_00c() -> None:
     """A change of the manual tables makes Stage 04 stale."""
-    assert 1 in DEPENDENCIES[STAGES.index("04")]
+    assert STAGES.index("00c") in DEPENDENCIES[STAGES.index("04")]

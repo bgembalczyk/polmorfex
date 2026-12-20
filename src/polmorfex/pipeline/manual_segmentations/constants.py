@@ -12,7 +12,6 @@ NO_HEURISTIC = "no_heuristic"
 DEFERRED = "deferred"
 STATUSES = (AGREES, DIFFERS, NO_HEURISTIC, DEFERRED)
 # Why an annotation is not carried, or does not match.
-INVALID_JSON = "invalid_annotation_json"
 NO_SPANS = "no_spans"
 NOT_A_PARTITION = "spans_not_a_partition"
 TEXT_DIFFERS = "text_differs_from_spans"
@@ -22,6 +21,7 @@ MANUAL_COLUMNS = [
     "word",
     "lemmas",
     "pos",
+    "features",
     "segments",
     "spans",
     "labels",
@@ -36,12 +36,5 @@ MANUAL_COLUMNS = [
     "reason",
     "heuristic",
 ]
-NATIVE_COLUMNS = (
-    "form",
-    "lemma",
-    "upos",
-    "segmentation",
-)
-PAYLOAD_COLUMN = "annotation_json"
 LEMMA_SEPARATOR = "|"
 ALTERNATIVE_SEPARATOR = "|"

@@ -16,6 +16,7 @@ from polmorfex.pipeline.relations.constants import (
 from polmorfex.pipeline.relations.functions import (
     build_relations,
     dump,
+    entry_details,
     entry_relations,
     merge,
     rows,
@@ -36,6 +37,7 @@ __all__ = [
     "Relations",
     "build_relations",
     "dump",
+    "entry_details",
     "entry_relations",
     "merge",
     "rows",

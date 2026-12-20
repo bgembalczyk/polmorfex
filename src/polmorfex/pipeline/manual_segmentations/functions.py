@@ -1,6 +1,5 @@
 """Functions of the ``manual_segmentations`` step of Stage 04."""
 
-import json
 from collections import Counter, defaultdict
 from contextlib import ExitStack
 from functools import partial
@@ -9,18 +8,11 @@ from typing import TYPE_CHECKING, Any
 import yaml
 
 from polmorfex.core.constants import EMPTY_CELL
-from polmorfex.core.functions import split_tsv_line
-from polmorfex.core.io import SampledTsvWriter, read_columns, sample_path_of
+from polmorfex.core.io import SampledTsvWriter, sample_path_of
 from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.core.paths import SUMMARY_FILENAME
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import Capability, sources_with, spec_of
-from polmorfex.pipeline.lifted_tables import (
-    SEPARATOR,
-    escape,
-    join_object,
-    part,
-)
 from polmorfex.pipeline.manual_segmentations.annotation import Annotation
 from polmorfex.pipeline.manual_segmentations.constants import (
     AGREES,
@@ -30,27 +22,25 @@ from polmorfex.pipeline.manual_segmentations.constants import (
     EVAL,
     EVAL_MODULUS,
     HEURISTIC_DIFFERS,
-    INVALID_JSON,
     LEMMA_SEPARATOR,
     MANUAL_COLUMNS,
     MANUAL_SEGMENTATIONS_FILENAME,
-    NATIVE_COLUMNS,
     NO_HEURISTIC,
     NO_SPANS,
     NOT_A_PARTITION,
     NOT_IN_STAGE_04,
-    PAYLOAD_COLUMN,
     STATUSES,
     TEXT_DIFFERS,
     TRAIN,
 )
-from polmorfex.pipeline.word_extraction import unescape
+from polmorfex.pipeline.parsed_sources import parsed_word_inputs
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Iterator
+    from collections.abc import Iterable
     from pathlib import Path
 
     from polmorfex.pipeline.types import Heuristic
+    from polmorfex.readers import Entry
 
 
 def intervals(indexes: Iterable[int]) -> tuple[tuple[int, int], ...]:
@@ -72,15 +62,6 @@ def format_spans(spans: tuple[tuple[tuple[int, int], ...], ...]) -> str:
     )
 
 
-def decode_payload(text: str) -> dict[str, Any] | None:
-    """Parse the JSON annotation of a row; ``None`` if unusable."""
-    try:
-        data = json.loads(unescape(text))
-    except json.JSONDecodeError:
-        return None
-    return data if isinstance(data, dict) else None
-
-
 def partition(form: str, raw: object) -> list[dict[str, Any]] | None:
     """Return the segments of ``raw`` if they partition ``form``."""
     if not isinstance(raw, list) or not raw:
@@ -100,27 +81,38 @@ def partition(form: str, raw: object) -> list[dict[str, Any]] | None:
     return sorted(raw, key=lambda item: min(item["span"]))
 
 
-def parse_annotation(source: str, row: tuple[str, ...]) -> Annotation:
-    """Turn a native row of Stage 00b into an ``Annotation``."""
-    form, lemma, upos, text, payload = row
+def annotation_of(source: str, rows: list[Entry]) -> Annotation:
+    """Turn the rows of a manual record of Stage 00c into an annotation.
+
+    A form has a row for each of its lemmas; the first one has the
+    lemmas of the form together, and every one has the part of speech
+    and the grammatical features of its own lemma.
+    """
+    first = rows[0]
+    word = first.form
     lemmas = tuple(
-        part.lower() for part in unescape(lemma).split(LEMMA_SEPARATOR) if part
+        part.lower()
+        for part in (first.inflection[0] if first.inflection else ())
+        if part
     )
-    word = unescape(form)
-    data = decode_payload(payload)
+    analyses = [row.analyses[0] for row in rows if row.analyses]
+    features = "||".join(
+        "|".join(f"{f.name}={f.value}" for f in a.features) for a in analyses
+    )
+    if not features.strip("|"):
+        features = ""
     make = partial(
         Annotation,
         source,
         word,
         lemmas,
-        upos or EMPTY_CELL,
+        "|".join(a.pos for a in analyses) or EMPTY_CELL,
         spec_of(source).annotation,
-        str((data or {}).get("annot_name") or EMPTY_CELL),
-        str((data or {}).get("confidence") or EMPTY_CELL),
+        EMPTY_CELL,
+        EMPTY_CELL,
+        features=features,
     )
-    if data is None:
-        return make(reason=INVALID_JSON)
-    raw = data.get("segmentation")
+    raw = [{"span": list(morph.span)} for morph in first.morphs]
     if not raw:
         return make(reason=NO_SPANS)
     segments = partition(word, raw)
@@ -129,67 +121,57 @@ def parse_annotation(source: str, row: tuple[str, ...]) -> Annotation:
     morphs = tuple(
         "".join(word[i] for i in sorted(item["span"])) for item in segments
     )
-    written = tuple(part.strip() for part in unescape(text).split("+"))
+    written = tuple(part.strip() for part in first.segmentation.split("+"))
     if [m.casefold() for m in morphs] != [w.casefold() for w in written]:
         return make(reason=TEXT_DIFFERS)
     return make(
         segments=morphs,
         spans=tuple(intervals(item["span"]) for item in segments),
-        labels=tuple(
-            str(item.get("type") or item.get("label") or "")
-            for item in segments
-        ),
     )
 
 
-def boundary_tables(source_words_dir: Path) -> dict[str, Path]:
-    """Map the boundary sources of Stage 00b to their native tables."""
-    summary_path = source_words_dir / SUMMARY_FILENAME
+def boundary_tables(parsed_sources_dir: Path) -> dict[str, Path]:
+    """Map the boundary sources of Stage 00c to their tables."""
+    summary_path = parsed_sources_dir / SUMMARY_FILENAME
     if not summary_path.is_file():
-        msg = f"Stage 00b summary is missing: {summary_path}"
+        msg = f"Stage 00c summary is missing: {summary_path}"
         raise ValueError(msg)
     tables = yaml.safe_load(summary_path.read_text(encoding="utf-8"))["tables"]
     return {
-        source: source_words_dir
-        / next(iter(tables[source].values()))["records"]["path"]
+        source: parsed_sources_dir / tables[source]["path"]
         for source in sorted(
             sources_with(Capability.BOUNDARIES) & tables.keys()
         )
     }
 
 
-def native_rows(path: Path) -> Iterator[tuple[str, ...]]:
-    """Yield the native rows of a table, the payload as one text.
-
-    The keys of the payload are columns of Stage 00b; they are put back
-    into the escaped JSON text that ``parse_annotation`` reads. Only
-    the keys that have a column of their own are read: the ones lifted
-    further (``UD_feats``) and those that Stage 00b dropped are not
-    needed.
-    """
-    with path.open(encoding="utf-8") as handle:
-        header = split_tsv_line(handle.readline())
-    prefix = part(PAYLOAD_COLUMN, "")
-    columns = [
-        name
-        for name in header
-        if name.startswith(prefix) and SEPARATOR not in name[len(prefix) :]
-    ]
-    keys = [name.removeprefix(prefix) for name in columns]
-    width = len(NATIVE_COLUMNS)
-    for row in read_columns(path, (*NATIVE_COLUMNS, *columns)):
-        cells = dict(zip(columns, row[width:], strict=True))
-        payload = join_object(cells, PAYLOAD_COLUMN, keys)
-        yield (*row[:width], escape(payload))
-
-
-def read_annotations(source_words_dir: Path) -> list[Annotation]:
+def read_annotations(parsed_sources_dir: Path) -> list[Annotation]:
     """Read the manual annotations of the boundary sources."""
-    return [
-        parse_annotation(source, row)
-        for source, path in boundary_tables(source_words_dir).items()
-        for row in native_rows(path)
-    ]
+    annotations: list[Annotation] = []
+    inputs = parsed_word_inputs(
+        parsed_sources_dir,
+        1,
+        columns=(
+            "form",
+            "lemma",
+            "segmentation",
+            "inflection",
+            "analyses",
+            "morphs",
+        ),
+        source_ids=set(boundary_tables(parsed_sources_dir)),
+    )
+    for source, reader in inputs:
+        record: list[Entry] = []
+        for entry in reader():
+            # The first row of a record is the one with the lemmas.
+            if entry.inflection is not None and record:
+                annotations.append(annotation_of(source, record))
+                record = []
+            record.append(entry)
+        if record:
+            annotations.append(annotation_of(source, record))
+    return annotations
 
 
 def lemma_families(groups: Iterable[tuple[str, ...]]) -> dict[str, str]:
@@ -251,6 +233,7 @@ def row_of(
         annotation.word,
         LEMMA_SEPARATOR.join(annotation.lemmas) or EMPTY_CELL,
         annotation.pos,
+        annotation.features or EMPTY_CELL,
         MORPH_SEPARATOR.join(annotation.segments) if usable else EMPTY_CELL,
         format_spans(annotation.spans) if usable else EMPTY_CELL,
         MORPH_SEPARATOR.join(annotation.labels)

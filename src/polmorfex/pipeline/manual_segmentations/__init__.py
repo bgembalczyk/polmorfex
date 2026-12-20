@@ -14,9 +14,9 @@ from polmorfex.pipeline.manual_segmentations.constants import (
     TRAIN,
 )
 from polmorfex.pipeline.manual_segmentations.functions import (
+    annotation_of,
     boundary_tables,
     lemma_families,
-    parse_annotation,
     read_annotations,
     split_of,
     write_manual_segmentations,
@@ -34,9 +34,9 @@ __all__ = [
     "STATUSES",
     "TRAIN",
     "Annotation",
+    "annotation_of",
     "boundary_tables",
     "lemma_families",
-    "parse_annotation",
     "read_annotations",
     "split_of",
     "write_manual_segmentations",

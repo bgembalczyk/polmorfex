@@ -52,8 +52,6 @@ CODE_GROUPS = {
         "morph_inventory",
         "morph_stats",
         "manual_segmentations",
-        "word_extraction.py",
-        "lifted_tables",
-        "token_rows",
+        "parsed_parquet.py",
     ),
 }

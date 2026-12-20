@@ -89,8 +89,39 @@ def record(entry: Entry, source_id: str, facts: Facts, counts: Counts) -> None:
                 for item in clean(value).split("|")
                 if item
             )
+    record_analyses(entry, word, source_id, facts)
     if entry.token:
         counts[word, source_id] += 1
+
+
+def record_analyses(
+    entry: Entry, word: str, source_id: str, facts: Facts
+) -> None:
+    """Record what the analyses and the homonym of ``entry`` say.
+
+    A corpus token can have several analyses, each with its own lemma
+    and tag; each one counts. The lemmas keep the homonym marks of the
+    source, and the parts of speech are kept as the source writes them.
+    """
+    found = facts[word]
+    if entry.homonym and (lemma := canonical_word(entry.lemma)):
+        facts[lemma].add(("homonyms", intern(entry.homonym)))
+    for analysis in entry.analyses:
+        # An analysis of another form (a phrase) is not of this word.
+        if analysis.form not in {"", entry.form}:
+            continue
+        if lemma := canonical_word(analysis.lemma):
+            facts[lemma].update(
+                (("sources", source_id), ("lemma_in", source_id))
+            )
+            found.add(("lemmas", intern(lemma)))
+            if analysis.homonym:
+                facts[lemma].add(("homonyms", intern(analysis.homonym)))
+        if entry.token and analysis.tag:
+            found.add(("pos", intern(analysis.tag)))
+        for value in (analysis.pos, analysis.coarse_pos):
+            if value:
+                found.add(("source_pos", intern(value)))
 
 
 def bucket_of(word: str) -> int:
@@ -383,6 +414,8 @@ def collect_words(options: WordsOptions | None = None) -> WordsResult:
             "token",
             "formation",
             "origin",
+            "homonym",
+            "analyses",
         ),
     )
     merged = merge_sources(

@@ -24,6 +24,8 @@ SET_COLUMNS = (
     "affixes",
     "formations",
     "origin",
+    "homonyms",
+    "source_pos",
     "casing",
 )
 WORD_COLUMNS = ("word", *SET_COLUMNS, "freq")

@@ -171,7 +171,7 @@ def stage_tasks(
                 derivations_seg_dir=deriv_seg_dir,
                 compounds_dir=compounds_dir,
                 inflections_seg_dir=infl_seg_dir,
-                source_words_dir=stages / SOURCE_WORDS_DIRNAME,
+                parsed_sources_dir=parsed_dir,
                 output_dir=inventory_dir,
             ),
         ),

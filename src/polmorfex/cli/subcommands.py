@@ -365,11 +365,11 @@ def add_morph_inventory_command(add_parser: AddParser) -> None:
         help="Directory containing inflectional segmentation tables.",
     )
     inv_cmd.add_argument(
-        "--source-words-dir",
-        "--stage00b-dir",
+        "--parsed-sources-dir",
+        "--stage00c-dir",
         type=Path,
-        default=DEFAULT_SOURCE_WORDS_DIR,
-        help="Directory with the Stage 00b tables of manual boundaries.",
+        default=DEFAULT_PARSED_SOURCES_DIR,
+        help="Directory with the Stage 00c tables of manual boundaries.",
     )
     inv_cmd.add_argument(
         "--without-manual-segmentations",

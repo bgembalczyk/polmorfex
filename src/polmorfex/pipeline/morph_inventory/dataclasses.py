@@ -54,8 +54,8 @@ class MorphInventoryOptions:
     inflections_seg_dir: Path = DEFAULT_INFLECTIONAL_SEG_DIR
     output_dir: Path = DEFAULT_MORPH_INVENTORY_DIR
     sources_dir: Path = DEFAULT_SOURCES_DIR
-    # Stage 00b, where the manual boundaries are; ``None`` skips them.
-    source_words_dir: Path | None = None
+    # Stage 00c, where the manual boundaries are; ``None`` skips them.
+    parsed_sources_dir: Path | None = None
     word_sample_modulus: int = DEFAULT_WORD_SAMPLE_MODULUS
     stem_sample_modulus: int = DEFAULT_STEM_SAMPLE_MODULUS
 

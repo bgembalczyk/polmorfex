@@ -48,6 +48,8 @@ type Derivations = dict[Pair, tuple[int, set[DerivMeta]]]
 
 # Relations types
 type Key = tuple[str, str, str]
+# A key and the name the source gives to the relation.
+type Detail = tuple[str, str, str, str]
 
 
 type Outside = list[tuple[tuple[str, ...], list[str] | None, bool]]

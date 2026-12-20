@@ -11,6 +11,7 @@ from operator import itemgetter
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io import SampledTsvWriter, read_column_set, sample_path_of
 from polmorfex.core.morphology import MORPH_SEPARATOR, canonical_word
 from polmorfex.core.parallel import parallel_map
@@ -22,7 +23,7 @@ from polmorfex.pipeline.words import BUCKETS, bucket_of
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from polmorfex.pipeline.types import Key, Outside
+    from polmorfex.pipeline.types import Detail, Key, Outside
     from polmorfex.pipeline.word_relations import WordRelationsOptions
     from polmorfex.readers import Entry, EntryReader
 from polmorfex.pipeline.relations.constants import (
@@ -36,6 +37,18 @@ from polmorfex.pipeline.relations.constants import (
 from polmorfex.pipeline.relations.relations import Relations
 
 
+def analysis_relations(entry: Entry, word: str) -> Iterator[Key]:
+    """Yield the inflection of ``word`` to each lemma of the analyses.
+
+    A token can have several analyses, each with a lemma of its own.
+    """
+    for analysis in entry.analyses:
+        if analysis.form in {"", entry.form}:
+            lemma = canonical_word(analysis.lemma)
+            if word and lemma and lemma != word:
+                yield word, lemma, "inflection"
+
+
 def entry_relations(entry: Entry) -> Iterator[Key]:
     """Yield what one occurrence says about two words."""
     # Agglutinates are pieces of words, not words.
@@ -45,6 +58,7 @@ def entry_relations(entry: Entry) -> Iterator[Key]:
     lemma = canonical_word(entry.lemma)
     if word and lemma and lemma != word:
         yield word, lemma, "inflection"
+    yield from analysis_relations(entry, word)
     # ``base+-suffix`` or ``prefix-+base``: the words are the bases.
     for formation in filter(None, entry.formation.split("|")):
         for part in formation.split(MORPH_SEPARATOR):
@@ -59,11 +73,28 @@ def entry_relations(entry: Entry) -> Iterator[Key]:
             yield word, other, relation
 
 
-def dump(directory: Path, name: str, keys: set[Key]) -> None:
+def entry_details(entry: Entry) -> Iterator[Detail]:
+    """Yield the names a source gives to the relations of ``entry``."""
+    for relation in entry.relations:
+        word = canonical_word(relation.word)
+        other = canonical_word(relation.other)
+        if relation.relation and word and other and word != other:
+            if relation.relation in SYMMETRIC:
+                word, other = sorted((word, other))
+            yield word, other, relation.relation, relation.source
+
+
+def dump(
+    directory: Path, name: str, keys: set[Key], details: set[Detail]
+) -> None:
     """Pickle ``keys`` into one file per bucket of ``directory``."""
-    buckets: list[list[Key]] = [[] for _ in range(BUCKETS)]
+    buckets: list[tuple[list[Key], list[Detail]]] = [
+        ([], []) for _ in range(BUCKETS)
+    ]
     for key in keys:
-        buckets[bucket_of(key[0])].append(key)
+        buckets[bucket_of(key[0])][0].append(key)
+    for detail in details:
+        buckets[bucket_of(detail[0])][1].append(detail)
     for bucket, found in enumerate(buckets):
         with (directory / f"{bucket:02}-{name}.pkl").open("wb") as handle:
             pickle.dump(found, handle)
@@ -74,34 +105,50 @@ def spill(directory: Path, item: tuple[int, tuple[str, EntryReader]]) -> None:
     number, (source_id, reader) = item
     gc.disable()
     keys: set[Key] = set()
+    details: set[Detail] = set()
     flushed = 0
     for entry in reader():
         keys.update(entry_relations(entry))
+        details.update(entry_details(entry))
         if len(keys) >= FLUSH_PAIRS:
-            dump(directory, f"{number:04}.{flushed}-{source_id}", keys)
+            dump(
+                directory, f"{number:04}.{flushed}-{source_id}", keys, details
+            )
             flushed += 1
-            keys = set()
-    dump(directory, f"{number:04}.{flushed}-{source_id}", keys)
+            keys, details = set(), set()
+    dump(directory, f"{number:04}.{flushed}-{source_id}", keys, details)
 
 
 def merge(directory: Path, public: frozenset[str], bucket: int) -> Path:
     """Merge the spilled files of one bucket into a relation table."""
     gc.disable()
     found: defaultdict[Key, set[str]] = defaultdict(set)
+    named: defaultdict[Key, set[str]] = defaultdict(set)
     for path in sorted(directory.glob(f"{bucket:02}-*.pkl")):
         source_id = path.stem.split("-", 2)[2]
         # Written by this run into its own temporary directory.
         with path.open("rb") as handle:
-            for key in pickle.load(handle):  # noqa: S301
-                found[key].add(source_id)
+            keys, details = pickle.load(handle)  # noqa: S301
+        for key in keys:
+            found[key].add(source_id)
+        for word, other, relation, name in details:
+            if name:
+                named[word, other, relation].add(f"{source_id}:{name}")
         path.unlink()
     part = directory / f"{bucket:02}.tsv"
     with part.open("w", encoding="utf-8", newline="\n") as out:
         for key in sorted(found):
             sources = found[key]
             shown = ",".join(sorted(sources & public))
-            row = "\t".join((*key, ",".join(sorted(sources))))
-            out.write(f"{row}{PART_SEPARATOR}{shown}\n")
+            names = named.get(key, set())
+            detail = "|".join(sorted(names)) or EMPTY_CELL
+            visible = "|".join(
+                sorted(n for n in names if n.split(":", 1)[0] in public)
+            )
+            row = "\t".join((*key, ",".join(sorted(sources)), detail))
+            out.write(
+                f"{row}{PART_SEPARATOR}{shown}\t{visible or EMPTY_CELL}\n"
+            )
     return part
 
 
@@ -122,7 +169,15 @@ def build_relations(
     inputs = parsed_word_inputs(
         opts.parsed_sources_dir,
         workers,
-        columns=("form", "lemma", "pos", "formation", "links"),
+        columns=(
+            "form",
+            "lemma",
+            "pos",
+            "formation",
+            "links",
+            "analyses",
+            "relations",
+        ),
         source_ids=RELATION_SOURCES,
     )
     public = public_source_ids(opts.sources_dir)
@@ -154,9 +209,12 @@ def build_relations(
                 *map(rows, parts), key=itemgetter(0)
             ):
                 values = tuple(row.split("\t"))
-                word, other, relation, sources = values
+                word, other, relation, sources, _ = values
+                shown_sources, shown_detail = shown.split("\t")
                 public_values = (
-                    [word, other, relation, shown] if shown else None
+                    [word, other, relation, shown_sources, shown_detail]
+                    if shown_sources
+                    else None
                 )
                 sampled = in_canary_sample(word, opts.relation_sample_modulus)
                 if word not in words or other not in words:

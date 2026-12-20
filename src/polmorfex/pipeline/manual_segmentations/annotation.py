@@ -20,3 +20,5 @@ class Annotation:
     labels: tuple[str, ...] = ()
     # Why the annotation was set aside; empty if it can be used.
     reason: str = ""
+    # The grammatical features of each lemma, as ``Name=Value``.
+    features: str = ""

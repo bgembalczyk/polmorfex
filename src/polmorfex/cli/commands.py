@@ -291,9 +291,9 @@ def cmd_morph_inventory(args: argparse.Namespace) -> None:
             derivations_seg_dir=args.derivations_seg_dir,
             compounds_dir=args.compounds_dir,
             inflections_seg_dir=args.inflections_seg_dir,
-            source_words_dir=None
+            parsed_sources_dir=None
             if args.without_manual_segmentations
-            else args.source_words_dir,
+            else args.parsed_sources_dir,
             output_dir=args.output_dir,
         )
     )

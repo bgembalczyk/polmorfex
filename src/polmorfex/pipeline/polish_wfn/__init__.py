@@ -19,6 +19,7 @@ from polmorfex.pipeline.polish_wfn.constants import (
 from polmorfex.pipeline.polish_wfn.functions import (
     affix_of,
     merge_polish_wfn,
+    parsed_affixes,
     read_affixes,
     read_links,
     write_wfn_deferred,
@@ -35,6 +36,7 @@ __all__ = [
     "Derivations",
     "affix_of",
     "merge_polish_wfn",
+    "parsed_affixes",
     "read_affixes",
     "read_links",
     "write_wfn_deferred",

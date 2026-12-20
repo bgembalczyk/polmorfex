@@ -34,11 +34,11 @@ from polmorfex.core.paths import (
     LEMMAS_FILENAME,
     MORPH_INVENTORY_DIRNAME,
     NO_CUT_FILENAME,
+    PARSED_SOURCES_DIRNAME,
     PREFIX_SEGMENTATIONS_FILENAME,
     PREFIX_SUFFIX_SEGMENTATIONS_FILENAME,
     PROPER_INFLECTION_SEGMENTATIONS_FILENAME,
     PROPER_NAME_INFLECTIONS_FILENAME,
-    SOURCE_WORDS_DIRNAME,
     SUFFIX_SEGMENTATIONS_FILENAME,
     UNINFLECTED_WORDS_FILENAME,
     WORD_MORPHS_FILENAME,
@@ -728,10 +728,12 @@ def upstream_digests(
             opts.inflections_seg_dir / UNINFLECTED_WORDS_FILENAME,
         ),
     ]
-    if opts.source_words_dir is not None:
+    if opts.parsed_sources_dir is not None:
         inputs.extend(
-            (f"{SOURCE_WORDS_DIRNAME}/{source}/{path.name}", path)
-            for source, path in boundary_tables(opts.source_words_dir).items()
+            (f"{PARSED_SOURCES_DIRNAME}/{source}/{path.name}", path)
+            for source, path in boundary_tables(
+                opts.parsed_sources_dir
+            ).items()
         )
     return {
         label: {
@@ -839,8 +841,8 @@ def build_morph_inventory(
     )
     annotations = (
         []
-        if opts.source_words_dir is None
-        else read_annotations(opts.source_words_dir)
+        if opts.parsed_sources_dir is None
+        else read_annotations(opts.parsed_sources_dir)
     )
     watched: Heuristic = {item.word.lower(): [] for item in annotations}
     word_morphs_summary = stream_word_morphs(
@@ -848,7 +850,7 @@ def build_morph_inventory(
     )
     tables_extra: dict[str, object] = {}
     manual: dict[str, object] = {"requested": False}
-    if opts.source_words_dir is not None:
+    if opts.parsed_sources_dir is not None:
         tables_extra["manual_segmentations"], manual = (
             write_manual_segmentations(
                 out, annotations, watched, public_sources
