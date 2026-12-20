@@ -1,8 +1,8 @@
 stage: 00c_normalized_sources
 stats:
   per_source:
-    ccpl: 791977
-    kaikki_enwiktionary: 2104505
+    ccpl: 789873
+    kaikki_enwiktionary: 2089355
     kaikki_plwiktionary: 2106122
     morphynet: 117422
     nkjp1m: 1215875
@@ -14,14 +14,14 @@ stats:
     unisegments_metamorphosis: 203
     wiktionary_prefixes: 976
     wiktionary_suffixes: 4540
-  total_records: 23386903
+  total_records: 23369649
 tables:
   ccpl/sample_entries.tsv:
     path: ccpl/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 16954
-    sha256: b8cde15bf06b4f5ba98d817ea01664b1b9a7ef710e437db023a4e8eeac40e57b
+    bytes: 16794
+    sha256: a892f04649bcadd9f98c821d4b0dc4101527a617c4088b0eb39b908c72f9b5b8
     columns:
     - form
     - lemma
@@ -38,9 +38,9 @@ tables:
   kaikki_enwiktionary/sample_entries.tsv:
     path: kaikki_enwiktionary/sample_entries.tsv
     storage: git
-    rows: 161
-    bytes: 93168
-    sha256: f77d69ff8db18c4ab3a2df73b69e4ac56717712df789ce4ee9c7a5ee4e6af1aa
+    rows: 160
+    bytes: 92928
+    sha256: 7a952177083264f779346e46b06ca60a0eda194193aef7efae2357a17f3c7d0c
     columns:
     - form
     - lemma

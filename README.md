@@ -119,7 +119,7 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   (`kupiła` + `m`, `chciał` + `by`, `chciał` + `by` + `m`) są scalane w
   jeden wiersz z tagiem SGJP, a ich pierwotne tokeny zostają w
   `segments`
-  ([`ccpl_table.py`](src/polmorfex/pipeline/ccpl_table.py)).
+  ([`ccpl_table/`](src/polmorfex/pipeline/ccpl_table/__init__.py)).
   Tabela KORBA jest podzielona według `layer` na trzy tabele
   (`ann_morphosyntax`, `ann_segmentation`, `text`) i ma kolumnę
   `member`, która rozróżnia dokumenty; 00c paruje wiersze
@@ -144,6 +144,19 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   i oba słowniki afiksów Wikisłownika nie mają części kolumn 00a
   ([`lifted_tables/`](src/polmorfex/pipeline/lifted_tables/__init__.py)); opis
   w [`docs/00b-kolumny.md`](docs/00b-kolumny.md).
+  Kolumny z listami JSON, w których udział list wieloelementowych wśród
+  niepustych list jest ściśle mniejszy niż 1% (`ccpl`: `lex.base`,
+  `lex.ctag`; `kaikki_enwiktionary`: `head_templates.name`,
+  `head_templates.args`, `inflection_templates.name`,
+  `inflection_templates.args`), są upraszczane przez usunięcie
+  zewnętrznej listy przy zachowaniu typu jedynego elementu
+  ([`singleton_lists.py`](src/polmorfex/pipeline/singleton_lists.py),
+  metadane `unwrapped_lists` w `SUMMARY.yaml`). Wiersze zawierające listę
+  wieloelementową w przynajmniej jednej z tych kolumn trafiają raz do
+  `deferred/<źródło>/<tabela>.tsv` (wraz z próbką
+  `deferred/<źródło>/sample_<tabela>.tsv`) z oryginalnymi kolumnami oraz
+  `defer_reason` i `defer_columns`, a etap 00c je pomija i bezstratnie
+  odtwarza listy z kolumn aktywnych.
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
   (`normalize-sources`, alias `stage00c`): osobny `entries.parquet` dla
   każdego źródła, przed scalaniem i filtrowaniem słów. Zachowuje formę,

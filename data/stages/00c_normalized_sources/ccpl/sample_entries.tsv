@@ -19,7 +19,6 @@ calowy	calowy	adj:sg:nom:m3:pos	1	[{"lemma":"calowy","pos":"adj","tag":"adj:sg:n
 Rysuj	rysować	impt:sg:sec:imperf	1	[{"lemma":"rysować","pos":"impt","tag":"impt:sg:sec:imperf"}]		{"no_space_after":false}	rysuj	rysować	ccpl	records	tok.orth
 dotychczasowa	dotychczasowy	adj:sg:nom:f:pos	1	[{"lemma":"dotychczasowy","pos":"adj","tag":"adj:sg:nom:f:pos"}]		{"no_space_after":true}	dotychczasowa	dotychczasowy	ccpl	records	tok.orth
 wciska	wciskać	fin:sg:ter:imperf	1	[{"lemma":"wciskać","pos":"fin","tag":"fin:sg:ter:imperf"}]		{"no_space_after":false}	wciska	wciskać	ccpl	records	tok.orth
-znajdującego	znajdować	pact:sg:gen:m3:imperf:aff	1	[{"lemma":"znajdować","pos":"pact","tag":"pact:sg:gen:m3:imperf:aff"},{"lemma":"znajdywać","pos":"pact","tag":"pact:sg:gen:m3:imperf:aff"}]		{"no_space_after":false}	znajdującego	znajdować	ccpl	records	tok.orth
 Dziadek	dziadek	subst:sg:nom:m1	1	[{"lemma":"dziadek","pos":"subst","tag":"subst:sg:nom:m1"}]		{"no_space_after":false}	dziadek	dziadek	ccpl	records	tok.orth
 calowy	calowy	adj:sg:nom:m3:pos	1	[{"lemma":"calowy","pos":"adj","tag":"adj:sg:nom:m3:pos"}]		{"no_space_after":false}	calowy	calowy	ccpl	records	tok.orth
 wypisany	wypisać	ppas:sg:acc:m3:perf:aff	1	[{"lemma":"wypisać","pos":"ppas","tag":"ppas:sg:acc:m3:perf:aff"}]		{"no_space_after":false}	wypisany	wypisać	ccpl	records	tok.orth
@@ -30,6 +29,8 @@ zniszczy	zniszczyć	fin:sg:ter:perf	1	[{"lemma":"zniszczyć","pos":"fin","tag":"
 Rysuj	rysować	impt:sg:sec:imperf	1	[{"lemma":"rysować","pos":"impt","tag":"impt:sg:sec:imperf"}]		{"no_space_after":false}	rysuj	rysować	ccpl	records	tok.orth
 unikam	unikać	fin:sg:pri:imperf	1	[{"lemma":"unikać","pos":"fin","tag":"fin:sg:pri:imperf"}]		{"no_space_after":false}	unikam	unikać	ccpl	records	tok.orth
 dziadek	dziadek	subst:sg:nom:m1	1	[{"lemma":"dziadek","pos":"subst","tag":"subst:sg:nom:m1"}]		{"no_space_after":false}	dziadek	dziadek	ccpl	records	tok.orth
+rozświetlacz	rozświetlacz	subst:sg:nom:m3	1	[{"lemma":"rozświetlacz","pos":"subst","tag":"subst:sg:nom:m3"}]		{"no_space_after":false}	rozświetlacz	rozświetlacz	ccpl	records	tok.orth
+rozświetlacz	rozświetlacz	subst:sg:acc:m3	1	[{"lemma":"rozświetlacz","pos":"subst","tag":"subst:sg:acc:m3"}]		{"no_space_after":false}	rozświetlacz	rozświetlacz	ccpl	records	tok.orth
 rozświetlacz	rozświetlacz	subst:sg:acc:m3	1	[{"lemma":"rozświetlacz","pos":"subst","tag":"subst:sg:acc:m3"}]		{"no_space_after":false}	rozświetlacz	rozświetlacz	ccpl	records	tok.orth
 rozświetlacz	rozświetlacz	subst:sg:acc:m3	1	[{"lemma":"rozświetlacz","pos":"subst","tag":"subst:sg:acc:m3"}]		{"no_space_after":false}	rozświetlacz	rozświetlacz	ccpl	records	tok.orth
 OBCYMI	obcy	adj:pl:inst:m3:pos	1	[{"lemma":"obcy","pos":"adj","tag":"adj:pl:inst:m3:pos"}]		{"no_space_after":true}	obcymi	obcy	ccpl	records	tok.orth
@@ -59,7 +60,6 @@ wciska	wciskać	fin:sg:ter:imperf	1	[{"lemma":"wciskać","pos":"fin","tag":"fin:
 calowy	calowy	adj:sg:nom:m3:pos	1	[{"lemma":"calowy","pos":"adj","tag":"adj:sg:nom:m3:pos"}]		{"no_space_after":false}	calowy	calowy	ccpl	records	tok.orth
 calowy	calowy	adj:sg:nom:m3:pos	1	[{"lemma":"calowy","pos":"adj","tag":"adj:sg:nom:m3:pos"}]		{"no_space_after":false}	calowy	calowy	ccpl	records	tok.orth
 calowy	calowy	adj:sg:acc:m3:pos	1	[{"lemma":"calowy","pos":"adj","tag":"adj:sg:acc:m3:pos"}]		{"no_space_after":false}	calowy	calowy	ccpl	records	tok.orth
-znajdującego	znajdować	pact:sg:gen:m3:imperf:aff	1	[{"lemma":"znajdować","pos":"pact","tag":"pact:sg:gen:m3:imperf:aff"},{"lemma":"znajdywać","pos":"pact","tag":"pact:sg:gen:m3:imperf:aff"}]		{"no_space_after":false}	znajdującego	znajdować	ccpl	records	tok.orth
 Rysuj	rysować	impt:sg:sec:imperf	1	[{"lemma":"rysować","pos":"impt","tag":"impt:sg:sec:imperf"}]		{"no_space_after":false}	rysuj	rysować	ccpl	records	tok.orth
 Rozświetlacz	rozświetlacz	subst:sg:acc:m3	1	[{"lemma":"rozświetlacz","pos":"subst","tag":"subst:sg:acc:m3"}]		{"no_space_after":false}	rozświetlacz	rozświetlacz	ccpl	records	tok.orth
 zgadzało	zgadzać	praet:sg:n:imperf	1	[{"lemma":"zgadzać","pos":"praet","tag":"praet:sg:n:imperf"}]		{"no_space_after":false}	zgadzało	zgadzać	ccpl	records	tok.orth

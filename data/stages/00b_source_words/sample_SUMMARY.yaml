@@ -1,8 +1,8 @@
 stage: 00b_source_words
 stats:
   per_source:
-    ccpl: 791977
-    kaikki_enwiktionary: 200176
+    ccpl: 789873
+    kaikki_enwiktionary: 199639
     kaikki_plwiktionary: 126815
     morphynet: 58711
     nkjp1m: 1215875
@@ -14,14 +14,18 @@ stats:
     unisegments_metamorphosis: 200
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 19055547
+  total_records: 19052906
+  deferred_per_source:
+    ccpl: 2104
+    kaikki_enwiktionary: 537
+  total_deferred: 2641
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 6700
-    sha256: 7b359e5900359b66aa1db59ae2049adc349e8b5005acd498411376c33fe1e3ab
+    bytes: 6204
+    sha256: f71cca07ab9f7873abd5a4f7a1e1d0aba9ce53e4b92f788e44aff9cdac0dbee5
     columns:
     - orth
     - lex.base
@@ -30,12 +34,72 @@ tables:
     - ns
     - dataset
     - sources
+  deferred/ccpl/sample_records.tsv:
+    path: deferred/ccpl/sample_records.tsv
+    storage: git
+    rows: 100
+    bytes: 12770
+    sha256: 53c6b4e94dde4976787d2c192f653b96327397b2fc9fc252682b859d3db6f857
+    columns:
+    - orth
+    - lex.base
+    - lex.ctag
+    - segments
+    - ns
+    - dataset
+    - defer_reason
+    - defer_columns
+    - sources
+  deferred/kaikki_enwiktionary/sample_records.tsv:
+    path: deferred/kaikki_enwiktionary/sample_records.tsv
+    storage: git
+    rows: 1
+    bytes: 8623
+    sha256: effcbeeee8c3520c4b109757573286619c60a022c412a1735f9487a7ffbad369
+    columns:
+    - categories.name
+    - derived.tags
+    - derived.word
+    - derived.sense
+    - etymology_links
+    - etymology_templates.name
+    - etymology_templates.args
+    - etymology_text
+    - forms.form
+    - forms.source
+    - forms.tags
+    - forms.raw_tags
+    - head_templates.name
+    - head_templates.args
+    - inflection_templates.name
+    - inflection_templates.args
+    - pos
+    - related.tags
+    - related.word
+    - related.sense
+    - senses.glosses
+    - senses.tags
+    - senses.id
+    - senses.derived
+    - senses.categories
+    - senses.topics
+    - senses.qualifier
+    - senses.related
+    - senses.form_of
+    - senses.alt_of
+    - senses.raw_tags
+    - senses.senseid
+    - word
+    - dataset
+    - defer_reason
+    - defer_columns
+    - sources
   kaikki_enwiktionary/sample_records.tsv:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 246635
-    sha256: e1676cca3475e06be1ba57beb5bf9445c943f101f2e3241f05671461ed2b9b8d
+    bytes: 234588
+    sha256: 630168eff268304830178abf5fb08b404a7f715f15a852858a4650ad76582bf1
     columns:
     - categories.name
     - derived.tags
@@ -185,28 +249,49 @@ tables:
     path: plwordnet/sample_lexical_entries.tsv
     storage: git
     rows: 100
-    bytes: 90629
-    sha256: c5d74709ab7225c1e0e6503cd3616db57ad3958fbc4dbe7d24f8db2b7315fd41
+    bytes: 65816
+    sha256: ecc202f3139d122990b686e750aa831840d492d11e71910b8c4b0d86e4ce3028
     columns:
     - lexicon
     - position
     - id
     - written_form
     - part_of_speech
-    - record
+    - record.children.tag
+    - record.children.attributes.id
+    - record.children.attributes.synset
+    - record.children.children.tag
+    - record.children.children.attributes.target
+    - record.children.children.attributes.relType
+    - record.children.children.attributes.note
+    - record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}description
+    - record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}identifier
+    - record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}relation
+    - record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}type
+    - record.children.children.text
     - dataset
     - sources
   plwordnet/sample_synsets.tsv:
     path: plwordnet/sample_synsets.tsv
     storage: git
     rows: 100
-    bytes: 80343
-    sha256: 9f73c9cbeef9c47258882ffe27faeedd7edbe234ff63d251518d6a3111bf5a94
+    bytes: 57243
+    sha256: 8829de9a2a9a6ff0acc71508426a046abb05030f7bf000fe497cd750bf5924c8
     columns:
     - lexicon
     - position
     - id
-    - record
+    - record.attributes.ili
+    - record.attributes.partOfSpeech
+    - record.children.tag
+    - record.children.attributes.target
+    - record.children.attributes.relType
+    - record.children.attributes.note
+    - record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}description
+    - record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}identifier
+    - record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}relation
+    - record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}type
+    - record.children.text
     - dataset
     - sources
   polimorf/sample_records.tsv:
