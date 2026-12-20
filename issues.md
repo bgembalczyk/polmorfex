@@ -1262,7 +1262,18 @@ z nich w pliku swojej klasy bazowej (np. `KaikkiReader`, `TabReader`,
 
 #### REF-23 — `src/polmorfex/sources.py` (415 linii)
 
-- [ ] Podzielić na pakiet `src/polmorfex/sources/`.
+- [x] Podzielić na pakiet `src/polmorfex/sources/`. (Wykonano 2026-12-20:
+  pakiet `types.py` (`StorageMode`), `constants.py`, `source_error.py`
+  (`SourceError`), `dataclasses.py` (`SourceFile`, `SourceManifest`,
+  `SyncResult`), `enums.py` (`SyncStatus`, jak w REF-03), `manifest.py`
+  (8 funkcji), `download.py` (`fetch_verified` i `download_file` w jednym
+  pliku) i `sync.py` (3 funkcje) - `__init__.py` z pełnym re-eksportem
+  publicznego API i `__all__`; importy używane tylko w adnotacjach w
+  blokach `TYPE_CHECKING` (ruff TC001/TC003); łatka w `test_sources.py`
+  przepięta na `polmorfex.sources.download.download_file`; wpis
+  `PACKAGE / "sources.py"` w `code_fingerprint` zmieniony na
+  `PACKAGE / "sources"` w `run_manifest/functions.py` w tym samym
+  commicie.)
 
 Zawartość: alias `StorageMode`; stałe (`CHUNK_SIZE`, `TIMEOUT_SECONDS`,
 `ALLOWED_SCHEMES`, `SHA256_RE`, `USER_AGENT`); klasy `SourceError`

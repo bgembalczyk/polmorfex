@@ -92,7 +92,9 @@ def test_sync_sources_downloads_and_caches_external_file(
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(payload)
 
-    monkeypatch.setattr("polmorfex.sources.download_file", fake_download)
+    monkeypatch.setattr(
+        "polmorfex.sources.download.download_file", fake_download
+    )
 
     first = list(sync_sources(sources_dir, downloads_dir))
     assert first == [SyncResult("demo", "demo.tab", SyncStatus.DOWNLOADED)]
@@ -331,7 +333,9 @@ def test_failed_download_leaves_no_file(
         if error is not None:
             raise error
 
-    monkeypatch.setattr("polmorfex.sources.download_file", fake_download)
+    monkeypatch.setattr(
+        "polmorfex.sources.download.download_file", fake_download
+    )
 
     with pytest.raises(error or SourceError):
         list(sync_sources(tmp_path / "sources", tmp_path / "downloads"))
