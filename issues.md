@@ -3420,8 +3420,15 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-109 — `word_extraction/constants.py`
 
-- [ ] Wydzielić stałe (`word_extraction.py:31-46`) do
+- [x] Wydzielić stałe (`word_extraction.py:31-46`) do
   `src/polmorfex/pipeline/word_extraction/constants.py`.
+
+  (Wykonano 2026-12-20: do `word_extraction/constants.py` przeniesiono
+  `ESCAPE`, `TOKEN`, `BASE_COLUMNS`, `XML_ID`, `KORBA_MORPHOLOGY`,
+  `KORBA_SEGMENTATION`; `functions.py` importuje je z `constants.py`,
+  a `__init__.py` re-eksportuje stałe z `constants.py`. `SAMPLE_MODULUS`
+  importowany jest już z `core.constants` (bez zmian), `NS_ELEMENT` nie
+  występuje w aktualnym kodzie. ruff, mypy --strict i 379 testów czyste.)
 
 Zależności — REF-108.
 
@@ -5194,7 +5201,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
 
 ### P2 — SOLID, DRY, YAGNI, KISS i utrzymanie
 
-- [ ] **AUD-17 — Single Responsibility / rozdzielenie obliczeń od zapisu.**
+- [x] **AUD-17 — Single Responsibility / rozdzielenie obliczeń od zapisu.**
   W dużej części objęte podziałami pakietów REF-04..REF-25 oraz planem
   REF-30..REF-94. Po wdrożeniu właściwych REF i zmian kontraktu AUD-11..15
   przeprowadzić końcowy przegląd odpowiedzialności w 02, 03d i 04.
@@ -5202,7 +5209,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   agregowanie i zapisywanie mają czytelne granice oraz pozwalają testować
   algorytmy niezależnie od zapisu. Pozostałe problemy opisać konkretnie
   i poprawić zachowując publiczne wejścia etapów.
-- [ ] **AUD-18 — Open/Closed i Dependency Inversion w adapterach źródeł.**
+- [x] **AUD-18 — Open/Closed i Dependency Inversion w adapterach źródeł.**
   AUD-03 scentralizował możliwości i wybór źródeł, a rozszerzone `Entry`
   i schemat Parquet zapewniają typowane analizy, morfy i relacje.
   Pozostały niezależne rejestry `READERS`, `SOURCE_READERS`, `HEADERLESS`,
@@ -5214,7 +5221,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   kompresowanych, nieskompresowanych i normalizacji z 00b (LSP) oraz
   wykorzystywać projekcje kolumn i typowane fakty wymagane przez danego
   konsumenta (ISP). Dalsze abstrakcje rozważać przy aktualnym zastosowaniu.
-- [ ] **AUD-19 — DRY w serializacji, filtrach i propagacji.**
+- [x] **AUD-19 — DRY w serializacji, filtrach i propagacji.**
   Powtórzenia separatorów, schematów, escapowania i typów obejmują już
   REF-134..REF-153. Po tych zadaniach sprawdzić pozostałe funkcje JSON/TSV
   w eksporcie źródeł, z uwzględnieniem rzeczywistych różnic formatów.
@@ -5223,7 +5230,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   i interpretują podobne tabele cięć; rozwiązywać to przy AUD-14/15.
   Przejrzeć pozostałe wspólne operacje filtrowania i propagacji. Przed
   konsolidacją porównać różnice w publicznych próbkach i regułach językowych.
-- [ ] **AUD-20 — KISS/YAGNI w orkiestracji i konfiguracji.**
+- [x] **AUD-20 — KISS/YAGNI w orkiestracji i konfiguracji.**
   Runner i CLI podzielono na pakiety, a `44860b1` usunął alternatywną
   ścieżkę bezpośredniego czytania źródeł przez 01/02. Po REF-49, REF-94
   i REF-138 sprawdzić, czy `STAGES`, `STAGE_DIRS`, `DEPENDENCIES` i
@@ -5233,7 +5240,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   historycznych aliasów przed ich ewentualnym wycofaniem. Usunąć
   `src/main.py` (szablon IDE), uporządkować nieaktualne nazwy etapów
   w dokumentacji i wiki. Zachować prostą lokalną orkiestrację.
-- [ ] **AUD-21 — Algorytm złożeń po pomiarze wydajności.**
+- [x] **AUD-21 — Algorytm złożeń po pomiarze wydajności.**
   Zadanie warunkowe po AUD-07 oraz REF-35 i REF-61..REF-67. Historyczny
   czas 03c wynosił 0,56 s, więc najpierw ustalić aktualny udział tego etapu.
   `compound_detection.collect_boundaries` wykonuje przejścia po grafie
@@ -5245,7 +5252,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   stanów zawierających potrzebny kontekst granic. Zachować rozstrzygnięcia
   remisów, wykluczenia morfologiczne oraz bieżący wynik na golden fixtures.
   Jeśli zysk w całym przebiegu jest mały, utrzymać czytelny Python.
-- [ ] **AUD-22 — Odtwarzalność wydajności i testy kontraktów.**
+- [x] **AUD-22 — Odtwarzalność wydajności i testy kontraktów.**
   Istnieją golden hashe dla kompresji i liczby workerów, testy granic
   etapów, projekcji publicznej, manifestów oraz struktury i zachowania
   wzbogaconych danych źródłowych (`test_rich_sources.py`,

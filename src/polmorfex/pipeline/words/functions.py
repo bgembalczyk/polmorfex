@@ -1,11 +1,8 @@
 """Collect every word of every source with its merged metadata."""
 
-import gc
 import heapq
-import pickle
 import tempfile
 import time
-import zlib
 from collections import Counter, defaultdict
 from contextlib import ExitStack
 from functools import partial
@@ -27,6 +24,14 @@ from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import WORDS_DIRNAME, WORDS_FILENAME
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids
+from polmorfex.pipeline.bucket_spill import (
+    bucket_of,
+    gc_disabled,
+    iter_bucket_payloads,
+    read_part_rows,
+    spill_name,
+    write_bucket_payloads,
+)
 from polmorfex.pipeline.parsed_sources import parsed_word_inputs
 from polmorfex.pipeline.words.constants import (
     BUCKETS,
@@ -45,7 +50,7 @@ from polmorfex.pipeline.words.dataclasses import (
 from polmorfex.readers import coarse_pos
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Iterator
+    from collections.abc import Iterable
 
     from polmorfex.pipeline.types import Counts, Facts, Removed
     from polmorfex.readers import Entry, EntryReader
@@ -124,11 +129,6 @@ def record_analyses(
                 found.add(("source_pos", intern(clean(value))))
 
 
-def bucket_of(word: str) -> int:
-    """Return the bucket a word's rows are spilled into."""
-    return zlib.crc32(word.encode("utf-8")) % BUCKETS
-
-
 def dump(directory: Path, name: str, facts: Facts, counts: Counts) -> None:
     """Write what was gathered into one file per bucket."""
     facts_of: list[dict[str, set[tuple[str, str]]]] = [
@@ -139,29 +139,32 @@ def dump(directory: Path, name: str, facts: Facts, counts: Counts) -> None:
     counts_of: list[Counts] = [Counter() for _ in range(BUCKETS)]
     for (word, source), count in counts.items():
         counts_of[bucket_of(word)][word, source] = count
-    for bucket in range(BUCKETS):
-        path = directory / f"{bucket:02}-{name}.pkl"
-        with path.open("wb") as handle:
-            pickle.dump((facts_of[bucket], counts_of[bucket]), handle)
+    payloads = [
+        (facts_of[bucket], counts_of[bucket]) for bucket in range(BUCKETS)
+    ]
+    write_bucket_payloads(directory, name, payloads)
 
 
 def spill(directory: Path, item: tuple[int, tuple[str, EntryReader]]) -> None:
     """Read one source and flush its facts to ``directory``."""
     number, (source_id, reader) = item
     # No reference cycles here; scanning millions of sets wastes time.
-    gc.disable()
-    facts: Facts = defaultdict(set)
-    counts: Counts = Counter()
-    flushed = 0
-    for entry in reader():
-        record(entry, source_id, facts, counts)
-        if len(facts) >= FLUSH_WORDS:
-            name = f"{number:04}.{flushed}-{source_id}"
-            dump(directory, name, facts, counts)
-            flushed += 1
-            facts, counts = defaultdict(set), Counter()
-    dump(directory, f"{number:04}.{flushed}-{source_id}", facts, counts)
-    gc.enable()
+    with gc_disabled():
+        facts: Facts = defaultdict(set)
+        counts: Counts = Counter()
+        flushed = 0
+        for entry in reader():
+            record(entry, source_id, facts, counts)
+            if len(facts) >= FLUSH_WORDS:
+                dump(
+                    directory,
+                    spill_name(number, flushed, source_id),
+                    facts,
+                    counts,
+                )
+                flushed += 1
+                facts, counts = defaultdict(set), Counter()
+        dump(directory, spill_name(number, flushed, source_id), facts, counts)
 
 
 def render(
@@ -193,71 +196,61 @@ def merge_bucket(
     bucket: int,
 ) -> tuple[Path, Removed, Counter[str]]:
     """Merge the spilled files of one bucket into a part file."""
-    gc.disable()
-    facts: Facts = defaultdict(set)
-    public_facts: Facts = defaultdict(set)
-    freq: defaultdict[str, Counter[str]] = defaultdict(Counter)
-    for path in sorted(directory.glob(f"{bucket:02}-*.pkl")):
-        source_id = path.stem.split("-", 2)[2]
-        # Written by this run into its own temporary directory.
-        with path.open("rb") as handle:
-            found, counts = pickle.load(handle)  # noqa: S301
-        for word, values in found.items():
-            facts[word] |= values
-            if source_id in public:
-                public_facts[word] |= values
-        for (word, source), count in counts.items():
-            freq[word][source] += count
-        path.unlink()
+    with gc_disabled():
+        facts: Facts = defaultdict(set)
+        public_facts: Facts = defaultdict(set)
+        freq: defaultdict[str, Counter[str]] = defaultdict(Counter)
+        for source_id, (found, counts) in iter_bucket_payloads(
+            directory, bucket
+        ):
+            for word, values in found.items():
+                facts[word] |= values
+                if source_id in public:
+                    public_facts[word] |= values
+            for (word, source), count in counts.items():
+                freq[word][source] += count
 
-    removed: Removed = {rule.name: [] for rule in WORD_LIST_FILTERS}
-    stats: Counter[str] = Counter()
-    part = directory / f"{bucket:02}.tsv"
-    with part.open("w", encoding="utf-8", newline="\n") as out:
-        for word in sorted(facts):
-            row = render(word, facts[word], freq.get(word, {}))
-            found = public_facts.get(word)
-            shown = (
-                render(
-                    word,
-                    found,
-                    {
-                        source: count
-                        for source, count in freq.get(word, {}).items()
-                        if source in public
-                    },
+        removed: Removed = {rule.name: [] for rule in WORD_LIST_FILTERS}
+        stats: Counter[str] = Counter()
+        part = directory / f"{bucket:02}.tsv"
+        with part.open("w", encoding="utf-8", newline="\n") as out:
+            for word in sorted(facts):
+                row = render(word, facts[word], freq.get(word, {}))
+                found = public_facts.get(word)
+                shown = (
+                    render(
+                        word,
+                        found,
+                        {
+                            source: count
+                            for source, count in freq.get(word, {}).items()
+                            if source in public
+                        },
+                    )
+                    if found
+                    else ""
                 )
-                if found
-                else ""
-            )
-            sources = row.split("\t")[1]
-            listed = not DICTIONARIES.isdisjoint(sources.split(","))
-            rules = [
-                rule
-                for rule in WORD_LIST_FILTERS
-                if not (listed and rule.spares_listed) and rule.matches(word)
-            ]
-            hidden = not shown or any(rule.local_only for rule in rules)
-            public_sources = "" if hidden else shown.split("\t")[1]
-            for rule in rules:
-                removed[rule.name].append((word, sources, public_sources))
-            if rules:
-                continue
-            names = sources.split(",")
-            stats.update(f"source:{name}" for name in names)
-            if len(names) == 1:
-                stats[f"only:{names[0]}"] += 1
-            stats["lemmas"] += row.split("\t")[2] != EMPTY_CELL
-            out.write(f"{row}{PART_SEPARATOR}{shown}\n")
-    gc.enable()
+                sources = row.split("\t")[1]
+                listed = not DICTIONARIES.isdisjoint(sources.split(","))
+                rules = [
+                    rule
+                    for rule in WORD_LIST_FILTERS
+                    if not (listed and rule.spares_listed)
+                    and rule.matches(word)
+                ]
+                hidden = not shown or any(rule.local_only for rule in rules)
+                public_sources = "" if hidden else shown.split("\t")[1]
+                for rule in rules:
+                    removed[rule.name].append((word, sources, public_sources))
+                if rules:
+                    continue
+                names = sources.split(",")
+                stats.update(f"source:{name}" for name in names)
+                if len(names) == 1:
+                    stats[f"only:{names[0]}"] += 1
+                stats["lemmas"] += row.split("\t")[2] != EMPTY_CELL
+                out.write(f"{row}{PART_SEPARATOR}{shown}\n")
     return part, removed, stats
-
-
-def read_part_rows(part: Path) -> Iterator[list[str]]:
-    """Yield the split lines of one part file."""
-    with part.open(encoding="utf-8", newline="\n") as handle:
-        for line in handle:
-            yield line.rstrip("\n").split(PART_SEPARATOR)
 
 
 def word_of(row: list[str]) -> str:

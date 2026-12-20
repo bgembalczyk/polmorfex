@@ -40,6 +40,13 @@ from polmorfex.pipeline.runner import (
     PipelineResult,
     run_pipeline,
 )
+from polmorfex.pipeline.source_registry import (
+    SOURCE_BINDINGS,
+    SourceBinding,
+    binding_for,
+    bindings_with,
+    validate_source_registry,
+)
 from polmorfex.pipeline.types import Chain
 from polmorfex.pipeline.word_relations import (
     WordRelationsOptions,
@@ -53,6 +60,7 @@ from polmorfex.pipeline.words import (
 )
 
 __all__ = [
+    "SOURCE_BINDINGS",
     "BaseLemmasOptions",
     "BaseLemmasResult",
     "Chain",
@@ -70,10 +78,13 @@ __all__ = [
     "PipelineResult",
     "RawSourcesOptions",
     "RawSourcesResult",
+    "SourceBinding",
     "WordRelationsOptions",
     "WordRelationsResult",
     "WordsOptions",
     "WordsResult",
+    "binding_for",
+    "bindings_with",
     "build_morph_inventory",
     "build_word_relations",
     "collect_base_lemmas",
@@ -84,4 +95,5 @@ __all__ = [
     "run_pipeline",
     "segment_derivations",
     "segment_inflections",
+    "validate_source_registry",
 ]

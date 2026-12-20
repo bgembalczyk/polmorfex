@@ -76,10 +76,13 @@ from polmorfex.pipeline.inflectional_segmentation.constants import (
 )
 from polmorfex.pipeline.inflectional_segmentation.dataclasses import (
     BuildCounters,
+    IdentityClassification,
     InflectionalSegmentationOptions,
     InflectionalSegmentationResult,
     InflectionInputs,
+    InflectionRules,
     OutputTables,
+    PairClassification,
     ProcessingContext,
 )
 
@@ -547,6 +550,107 @@ def record_segmentation(
         write_propagated(pair, all_parts, sources, ctx)
 
 
+def classify_pair(
+    pair: tuple[str, str],
+    rules: InflectionRules,
+    *,
+    min_stem_length: int,
+    is_proper: bool = False,
+) -> PairClassification:
+    """Classify one ``(word, lemma)`` pair without performing I/O."""
+    word, lemma = pair
+    stem = rules.stems_by_lemma[lemma]
+    if len(stem) < min_stem_length:
+        return PairClassification(kind="short_stem", stem=stem)
+
+    split = split_inflection(word, lemma, stem, rules.prefixes)
+    if split is None:
+        return PairClassification(kind="stem_alternation", stem=stem)
+
+    prefix, ending = split
+    separator = ""
+    if ending and not ending.isalpha():
+        if is_url_token(word, ending):
+            return PairClassification(
+                kind="url", prefix=prefix, stem=stem, ending=ending
+            )
+        sep_split = split_separated_inflection(
+            word, lemma, prefix, stem, ending
+        )
+        if sep_split is None:
+            return PairClassification(
+                kind="non_alpha", prefix=prefix, stem=stem, ending=ending
+            )
+        stem, separator, ending = sep_split
+
+    clitics: tuple[str, ...] = ()
+    if not is_proper and not separator and ending:
+        ending, clitics = peel_clitics(
+            word,
+            ending,
+            rules.verb_buckets.get(lemma),
+            rules.cond_clitics,
+            rules.person_clitics,
+        )
+
+    return PairClassification(
+        kind="segmented",
+        prefix=prefix,
+        stem=stem,
+        separator=separator,
+        ending=ending,
+        clitics=clitics,
+    )
+
+
+def classify_identity(
+    word: str,
+    pos: str,
+    adj_by_stem: dict[str, str],
+    rules: InflectionRules,
+    *,
+    min_adverb_stem_length: int,
+) -> IdentityClassification:
+    """Classify an uninflected identity form without performing I/O."""
+    poses = pos.split(",")
+    if "R" in poses:
+        match = match_deadjectival_adverb(
+            word,
+            adj_by_stem,
+            rules.prefixes,
+            min_adverb_stem_length,
+        )
+        if match is not None:
+            base_adj, prefix, stem, suffix = match
+            propagated = render_propagated(
+                word,
+                (prefix, stem, "", suffix, ()),
+                rules.base_cuts.get(base_adj),
+            )
+            return IdentityClassification(
+                kind="adverb",
+                base_adj=base_adj,
+                prefix=prefix,
+                stem=stem,
+                suffix=suffix,
+                propagated=propagated,
+                pos=pos,
+            )
+    return IdentityClassification(kind="uninflected", pos=pos or EMPTY_CELL)
+
+
+def rules_from_context(ctx: ProcessingContext) -> InflectionRules:
+    """Extract the pure ``InflectionRules`` from a context."""
+    return InflectionRules(
+        stems_by_lemma=ctx.stems_by_lemma,
+        prefixes=ctx.prefixes,
+        cond_clitics=ctx.cond_clitics,
+        person_clitics=ctx.person_clitics,
+        verb_buckets=ctx.verb_buckets,
+        base_cuts=ctx.base_cuts,
+    )
+
+
 def process_pair(
     pair: tuple[str, str],
     sources: int,
@@ -556,59 +660,41 @@ def process_pair(
 ) -> None:
     """Segment one word-lemma pair and write its rows."""
     word, lemma = pair
-    stem = ctx.stems_by_lemma[lemma]
     opts = ctx.opts
-
-    if len(stem) < opts.min_stem_length:
-        ctx.counters.linguistic["short_stem"] += 1
+    decision = classify_pair(
+        pair,
+        rules_from_context(ctx),
+        min_stem_length=opts.min_stem_length,
+        is_proper=is_proper,
+    )
+    if decision.kind in {"short_stem", "stem_alternation"}:
+        ctx.counters.linguistic[decision.kind] += 1
         ctx.tables.alternations.write(
-            (word, lemma, stem, "short_stem"),
+            (word, lemma, decision.stem, decision.kind),
             sources=sources,
             sampled=in_canary_sample(word, opts.alternation_sample_modulus),
         )
         return
-
-    split = split_inflection(word, lemma, stem, ctx.prefixes)
-    if split is None:
-        ctx.counters.linguistic["stem_alternation"] += 1
-        ctx.tables.alternations.write(
-            (word, lemma, stem, "stem_alternation"),
+    if decision.kind == "url":
+        ctx.counters.removed_urls.append(
+            f"{word}\t{lemma}\t{format_sources(sources)}"
+        )
+        return
+    if decision.kind == "non_alpha":
+        ctx.tables.non_alpha.write(
+            (word, lemma, decision.prefix, decision.stem, decision.ending),
             sources=sources,
-            sampled=in_canary_sample(word, opts.alternation_sample_modulus),
+            sampled=in_canary_sample(word, opts.non_alpha_sample_modulus),
         )
         return
 
-    prefix, ending = split
-    separator = ""
-    if ending and not ending.isalpha():
-        if is_url_token(word, ending):
-            ctx.counters.removed_urls.append(
-                f"{word}\t{lemma}\t{format_sources(sources)}"
-            )
-            return
-        sep_split = split_separated_inflection(
-            word, lemma, prefix, stem, ending
-        )
-        if sep_split is None:
-            ctx.tables.non_alpha.write(
-                (word, lemma, prefix, stem, ending),
-                sources=sources,
-                sampled=in_canary_sample(word, opts.non_alpha_sample_modulus),
-            )
-            return
-        stem, separator, ending = sep_split
-
-    clitics: tuple[str, ...] = ()
-    if not is_proper and not separator and ending:
-        ending, clitics = peel_clitics(
-            word,
-            ending,
-            ctx.verb_buckets.get(lemma),
-            ctx.cond_clitics,
-            ctx.person_clitics,
-        )
-
-    all_parts = (prefix, stem, separator, ending, clitics)
+    all_parts = (
+        decision.prefix,
+        decision.stem,
+        decision.separator,
+        decision.ending,
+        decision.clitics,
+    )
     record_segmentation(pair, all_parts, sources, ctx, is_proper)
 
 
@@ -621,34 +707,38 @@ def process_uninflected_identities(
 ) -> None:
     """Write the identity forms that never inflect."""
     opts = ctx.opts
+    rules = rules_from_context(ctx)
     for word, pos in sorted(identities.items()):
         if word in active_words or pos == "proper":
             continue
         sources = identity_sources.get((word,), 0)
-        poses = pos.split(",")
-        if "R" in poses:
-            match = match_deadjectival_adverb(
-                word,
-                adj_by_stem,
-                ctx.prefixes,
-                opts.min_adverb_stem_length,
+        decision = classify_identity(
+            word,
+            pos,
+            adj_by_stem,
+            rules,
+            min_adverb_stem_length=opts.min_adverb_stem_length,
+        )
+        if decision.kind == "adverb":
+            morphs = join_morphs(
+                (decision.prefix, decision.stem, decision.suffix)
             )
-            if match is not None:
-                base_adj, prefix, stem, suffix = match
-                morphs = join_morphs((prefix, stem, suffix))
-                propagated = render_propagated(
+            ctx.tables.adverbs.write(
+                (
                     word,
-                    (prefix, stem, "", suffix, ()),
-                    ctx.base_cuts.get(base_adj),
-                )
-                ctx.tables.adverbs.write(
-                    (word, base_adj, prefix, stem, suffix, morphs, propagated),
-                    sources=sources,
-                    sampled=in_canary_sample(word, opts.adverb_sample_modulus),
-                )
-                continue
+                    decision.base_adj,
+                    decision.prefix,
+                    decision.stem,
+                    decision.suffix,
+                    morphs,
+                    decision.propagated,
+                ),
+                sources=sources,
+                sampled=in_canary_sample(word, opts.adverb_sample_modulus),
+            )
+            continue
         ctx.tables.uninflected.write(
-            (word, pos or EMPTY_CELL),
+            (word, decision.pos),
             sources=sources,
             sampled=in_canary_sample(word, opts.uninflected_sample_modulus),
         )
@@ -757,19 +847,12 @@ def load_inflection_inputs(
     )
 
 
-def build_contexts(
+def discover_inflection_rules(
     inputs: InflectionInputs,
     opts: InflectionalSegmentationOptions,
-    tables: OutputTables,
-    counters: BuildCounters,
-) -> tuple[
-    ProcessingContext,
-    ProcessingContext,
-    tuple[str, ...],
-    tuple[str, ...],
-    tuple[str, ...],
-]:
-    """Build both contexts and the data used by the summary."""
+    base_cuts: dict[str, set[int]],
+) -> tuple[InflectionRules, InflectionRules]:
+    """Discover common and proper inflection rules without I/O."""
     prefixes = discover_paradigm_prefixes(
         inputs.paradigms, opts.min_prefix_lemmas
     )
@@ -785,24 +868,57 @@ def build_contexts(
         lemma: base_stem(lemma, forms)
         for lemma, forms in inputs.proper_paradigms.items()
     }
-    ctx = ProcessingContext(
+    rules = InflectionRules(
         stems_by_lemma=stems_by_lemma,
         prefixes=prefixes,
         cond_clitics=cond_clitics,
         person_clitics=person_clitics,
         verb_buckets=verb_buckets,
-        base_cuts=load_base_cuts(opts.derivations_seg_dir, opts.compounds_dir),
+        base_cuts=base_cuts,
+    )
+    proper_rules = InflectionRules(stems_by_lemma=proper_stems)
+    return rules, proper_rules
+
+
+def build_contexts(
+    inputs: InflectionInputs,
+    opts: InflectionalSegmentationOptions,
+    tables: OutputTables,
+    counters: BuildCounters,
+) -> tuple[
+    ProcessingContext,
+    ProcessingContext,
+    tuple[str, ...],
+    tuple[str, ...],
+    tuple[str, ...],
+]:
+    """Build both contexts and the data used by the summary."""
+    base_cuts = load_base_cuts(opts.derivations_seg_dir, opts.compounds_dir)
+    rules, proper_rules = discover_inflection_rules(inputs, opts, base_cuts)
+    ctx = ProcessingContext(
+        stems_by_lemma=rules.stems_by_lemma,
+        prefixes=rules.prefixes,
+        cond_clitics=rules.cond_clitics,
+        person_clitics=rules.person_clitics,
+        verb_buckets=rules.verb_buckets,
+        base_cuts=rules.base_cuts,
         tables=tables,
         counters=counters,
         opts=opts,
     )
     proper_ctx = ProcessingContext.for_proper_names(
-        stems_by_lemma=proper_stems,
+        stems_by_lemma=proper_rules.stems_by_lemma,
         tables=tables,
         counters=counters,
         opts=opts,
     )
-    return ctx, proper_ctx, prefixes, cond_clitics, person_clitics
+    return (
+        ctx,
+        proper_ctx,
+        rules.prefixes,
+        rules.cond_clitics,
+        rules.person_clitics,
+    )
 
 
 def process_all(

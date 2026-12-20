@@ -3,8 +3,11 @@
 from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.compound_detection import (
+    Boundaries,
+    ChainConfig,
     CompoundDetectionOptions,
     detect_compounds,
+    find_filtered_chain,
 )
 
 if TYPE_CHECKING:
@@ -144,3 +147,37 @@ def test_detect_compounds_filters_false_positives_and_splits_interfixes(
         "centymetr\t\tcent+y+metr\t\t2\t",
     ]
     assert result.compounds == {"o": 2, "other": 1}
+
+
+def test_find_filtered_chain_long_multi_part_and_no_interfix() -> None:
+    """Long compounds resolve cleanly; absent interfixes return None."""
+    stems = frozenset({"auto", "moto", "term", "radio", "metr"})
+    cfg = ChainConfig(
+        first_stems=stems,
+        continue_stems=stems,
+        last_stems=stems,
+        interfixes=("o",),
+        min_stem_length=3,
+    )
+    word = "autoomotootermoradioometr"
+    bounds = Boundaries(
+        pref_ends=frozenset({0}),
+        suf_starts=frozenset({len(word)}),
+        pref_cuts=frozenset(),
+        suf_at={},
+        direct_cuts=(),
+    )
+    assert find_filtered_chain(word, bounds, {}, cfg) == (
+        0,
+        len(word),
+        ("auto", "o", "moto", "o", "term", "o", "radio", "o", "metr"),
+    )
+    no_o = "autametr"
+    no_o_bounds = Boundaries(
+        pref_ends=frozenset({0}),
+        suf_starts=frozenset({len(no_o)}),
+        pref_cuts=frozenset(),
+        suf_at={},
+        direct_cuts=(),
+    )
+    assert find_filtered_chain(no_o, no_o_bounds, {}, cfg) is None
