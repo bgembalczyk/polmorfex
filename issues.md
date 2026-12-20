@@ -3443,7 +3443,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-110 — `word_extraction/cells.py`
 
-- [ ] Wydzielić funkcje komórek (`word_extraction.py:49-80`) do
+- [x] Wydzielić funkcje komórek (`word_extraction.py:49-80`) do
   `src/polmorfex/pipeline/word_extraction/cells.py`.
 
 Zależności — REF-109.
@@ -3461,8 +3461,13 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-111 — `word_extraction/dataclasses.py` (`Record`)
 
-- [ ] Wydzielić klasę `Record` (`word_extraction.py:82`) do
+- [x] Wydzielić klasę `Record` (`word_extraction.py:82`) do
   `src/polmorfex/pipeline/word_extraction/dataclasses.py`.
+
+  (Wykonano 2026-12-20: klasę `Record` przeniesiono do
+  `word_extraction/dataclasses.py`; `functions.py` importuje ją z
+  `dataclasses.py`, a `__init__.py` re-eksportuje `Record` z
+  `dataclasses.py`. ruff, mypy --strict i 379 testów czyste.)
 
 Zależności — REF-109.
 
@@ -3475,8 +3480,16 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-112 — `word_extraction/raw_records.py`
 
-- [ ] Wydzielić czytanie rekordów (`word_extraction.py:131-182`) do
+- [x] Wydzielić czytanie rekordów (`word_extraction.py:131-182`) do
   `src/polmorfex/pipeline/word_extraction/raw_records.py`.
+
+  (Wykonano 2026-12-20: `read_raw_records` i `native_columns` przeniesione
+  do `word_extraction/raw_records.py`; `functions.py` importuje je z
+  `raw_records.py` (`Record` został tylko w adnotacjach, więc
+  TYPE_CHECKING), a `__init__.py` re-eksportuje obie funkcje z
+  `raw_records.py`. Zachowane: strumieniowe czytanie, obsługa `.useg`
+  i `annotation_json`, numeracja rekordów od 1. ruff, mypy --strict
+  i 379 testów czyste.)
 
 Zależności — REF-110, REF-111.
 

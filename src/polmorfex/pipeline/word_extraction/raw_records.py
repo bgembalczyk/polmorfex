@@ -1,0 +1,88 @@
+"""Reading of raw records for the ``word_extraction`` stage."""
+
+import json
+from typing import TYPE_CHECKING, Any
+
+from polmorfex.core.functions import split_tsv_line
+from polmorfex.pipeline.lifted_tables import (
+    join_cells,
+    lifted_columns,
+    original_columns,
+)
+from polmorfex.pipeline.lifted_tables.constants import LISTS_KEY
+from polmorfex.pipeline.singleton_lists import (
+    UNWRAPPED_LISTS_KEY,
+    UNWRAPPED_OBJECTS_KEY,
+    join_unwrapped_objects,
+    rewrap_cells,
+)
+from polmorfex.pipeline.token_rows import RECORD, TokenRows
+from polmorfex.pipeline.word_extraction.cells import escape, json_text
+from polmorfex.pipeline.word_extraction.dataclasses import Record
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
+    from pathlib import Path
+
+
+def read_raw_records(
+    path: Path, file: str, table: str, summary: dict[str, Any]
+) -> Iterator[Record]:
+    """Read the rows of a Stage 00a or 00b table as records."""
+    with path.open(encoding="utf-8") as handle:
+        if path.suffix == ".jsonl":
+            structured = set(summary["json_columns"])
+            defaults = dict.fromkeys(summary["columns"], "")
+            for number, line in enumerate(handle, start=1):
+                values = json.loads(line)
+                cells = defaults.copy()
+                for key, value in values.items():
+                    cells[key] = (
+                        json_text(value)
+                        if key in structured
+                        else escape(str(value))
+                    )
+                if file.endswith(".useg") and "annotation_json" in values:
+                    annotation = values["annotation_json"]
+                    cells["annotation_json"] = escape(
+                        annotation
+                        if isinstance(annotation, str)
+                        else json.dumps(annotation, ensure_ascii=False)
+                    )
+                yield Record(file, table, number, cells)
+        else:
+            header = split_tsv_line(next(handle))
+            names = native_columns(summary)
+            joined = names != header
+            unwrapped = tuple(summary.get(UNWRAPPED_LISTS_KEY, ()))
+            unwrapped_objs = summary.get(UNWRAPPED_OBJECTS_KEY, {})
+            list_cols = summary.get(LISTS_KEY, {})
+            rows = TokenRows.from_summary(summary)
+            numbered = rows is not None and rows.numbered
+            for position, line in enumerate(handle, start=1):
+                cells = dict(zip(header, split_tsv_line(line), strict=True))
+                if unwrapped_objs:
+                    cells = join_unwrapped_objects(
+                        cells, unwrapped_objs, list_cols
+                    )
+                if unwrapped:
+                    cells = rewrap_cells(cells, unwrapped)
+                yield Record(
+                    file,
+                    table,
+                    int(cells[RECORD]) if numbered else position,
+                    join_cells(cells, names, summary) if joined else cells,
+                )
+
+
+def native_columns(summary: dict[str, Any]) -> list[str]:
+    """Return the columns of the records of a Stage 00b table.
+
+    The key columns of a lifted column are one column again. The rows
+    of tokens keep their own columns, and are numbered by sentence if
+    the table has the sentence number.
+    """
+    columns = list(summary["columns"])
+    if TokenRows.from_summary(summary):
+        return columns
+    return original_columns(columns, lifted_columns(summary))
