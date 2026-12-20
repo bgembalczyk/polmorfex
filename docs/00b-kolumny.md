@@ -416,6 +416,17 @@ element (`null`, gdy element nie ma klucza).
 ### plwordnet, tabela lexical_entries (`plwordnet/lexical_entries.tsv`, 196 528 wierszy)
 
 Słowosieć 5.0 w formacie WN-LMF. Jeden wiersz to jedno hasło leksykalne.
+Tabela ma 18 kolumn: kolumna `record` z 00a jest rozbita na kolumny
+`record.klucz` (zasady jak w KORBA i Kaikki: komórka to lista JSON, po
+jednym elemencie na dziecko hasła, `null`, gdy dziecko nie ma danego
+klucza). Dzieci hasła to `Lemma` i jedno lub więcej `Sense`; dzieci
+`Sense` (relacje `SenseRelation` i przykłady `Example`) mają listę w
+liście, więc kolumny `record.children.children.*` zawierają listę list:
+pierwszy poziom to dziecko hasła, drugi to jego dziecko (`null` przy
+dziecku bez dzieci, np. `Lemma`). Pominięte (przyjmowane, ale nie
+zapisywane): znacznik, atrybuty (`id` jest w `id`), tekst i ogon samego
+hasła, białe znaki w `text` i `tail` dzieci oraz atrybuty `Lemma`
+(`writtenForm`, `partOfSpeech` są w `written_form` i `part_of_speech`).
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
@@ -424,18 +435,45 @@ Słowosieć 5.0 w formacie WN-LMF. Jeden wiersz to jedno hasło leksykalne.
 | `id` | tekst | Identyfikator hasła, np. `plwn-ent-1`. |
 | `written_form` | tekst | Zapis lematu, np. `dedlajn`, `zdolność aportowa`. |
 | `part_of_speech` | tekst | `n` (ok. 70%), `a`, `v`, `r`. |
-| `record` | JSON, obiekt | Element `LexicalEntry` z kluczami `tag`, `attributes`, `text`, `tail`, `children`. Dzieci to `Lemma`, jedno lub więcej `Sense` (z odnośnikiem `synset` do synsetu, relacjami `SenseRelation` i przykładami `Example`). |
+| `record.children.tag` | JSON, lista tekstów | Znaczniki dzieci hasła: `Lemma`, `Sense`. Przykład: `["Lemma","Sense"]`. |
+| `record.children.attributes.id` | JSON, lista (tekst lub `null`) | Identyfikator znaczenia (jednostki leksykalnej), np. `plwn-unt-f2642d44-aac4-11ed-aae5-0242ac130002`; `null` przy `Lemma`. |
+| `record.children.attributes.synset` | JSON, lista (tekst lub `null`) | Identyfikator synsetu znaczenia, np. `plwn-syn-01511d72-aac5-11ed-aae5-0242ac130002`. |
+| `record.children.children.tag` | JSON, lista (lista tekstów lub `null`) | Znaczniki dzieci znaczenia: `SenseRelation`, `Example`. Przykład: `[null,["SenseRelation","Example"]]`. |
+| `record.children.children.attributes.target` | JSON, lista (lista tekstów lub `null`) | Cel relacji między znaczeniami (identyfikator znaczenia); `null` przy przykładzie. |
+| `record.children.children.attributes.relType` | JSON, lista (lista tekstów lub `null`) | Rodzaj relacji, np. `diminutive`, `augmentative`, `feminine`, `simple_aspect_pi`, `derivation`, `other`. |
+| `record.children.children.attributes.note` | JSON, lista (lista tekstów lub `null`) | Uwaga przy relacji (rzadko). |
+| `record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}description` | JSON, lista (lista tekstów lub `null`) | Opis podtypu relacji, np. `fuzzynimia`. |
+| `record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}identifier` | JSON, lista (lista tekstów lub `null`) | Identyfikator wpisu relacji (rzadko). |
+| `record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}relation` | JSON, lista (lista tekstów lub `null`) | Relacja pokrewna wpisu (rzadko). |
+| `record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}type` | JSON, lista (lista tekstów lub `null`) | Typ relacji w słowniku Słowosieci, np. `plwn:19`. |
+| `record.children.children.text` | JSON, lista (lista tekstów lub `null`) | Tekst przykładu użycia (`Example`); `null` przy relacji. |
 | `dataset` | tekst | `plwordnet`. |
 
 ### plwordnet, tabela synsets (`plwordnet/synsets.tsv`, 231 449 wierszy)
+
+Tabela ma 15 kolumn; `record` jest rozbity jak wyżej. Pominięte: znacznik,
+tekst i ogon synsetu, atrybut `id` (jest w `id`) oraz białe znaki.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `lexicon` | tekst | Zawsze `plwn`. |
 | `position` | liczba całkowita | Numer porządkowy elementu w pliku XML (liczba), liczony dalej po hasłach, np. 196529. |
 | `id` | tekst | Identyfikator synsetu, np. `plwn-syn-f412a38f-aac4-11ed-aae5-0242ac130002`. |
-| `record` | JSON, obiekt | Element `Synset` z atrybutami (`id`, `ili`, `partOfSpeech`) i dziećmi: `Definition` oraz relacje `SynsetRelation` (`hypernym`, `hyponym`, `attribute`, `also` i inne) z celem w atrybucie `target`. |
+| `record.attributes.ili` | JSON, tekst | Identyfikator międzyjęzykowy (ILI), np. `i40881`. Pusty tekst `""` w 81% wierszy. |
+| `record.attributes.partOfSpeech` | JSON, tekst | Część mowy synsetu: `n`, `a`, `v`, `r`. |
+| `record.children.tag` | JSON, lista tekstów | Znaczniki dzieci: `Definition`, `Example`, `SynsetRelation`. Pusta komórka (3 601 synsetów) przy braku dzieci. |
+| `record.children.text` | JSON, lista (tekst lub `null`) | Tekst definicji lub przykładu; `null` przy relacji. |
+| `record.children.attributes.target` | JSON, lista (tekst lub `null`) | Cel relacji między synsetami (identyfikator synsetu). |
+| `record.children.attributes.relType` | JSON, lista (tekst lub `null`) | Rodzaj relacji: `hypernym`, `hyponym`, `attribute`, `also` i inne. |
+| `record.children.attributes.note` | JSON, lista (tekst lub `null`) | Uwaga przy relacji (413 relacji). |
+| `record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}description` | JSON, lista (tekst lub `null`) | Opis podtypu relacji (15 564 relacji). |
+| `record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}identifier` | JSON, lista (tekst lub `null`) | Identyfikator wpisu relacji (2 487 relacji). |
+| `record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}relation` | JSON, lista (tekst lub `null`) | Relacja pokrewna wpisu (413 relacji). |
+| `record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}type` | JSON, lista (tekst lub `null`) | Typ relacji w słowniku Słowosieci (15 564 relacji). |
 | `dataset` | tekst | `plwordnet`. |
+
+Klucze `{https://globalwordnet.github.io/schemas/dc/}…` są w nazwach
+kolumn w całości, razem z przestrzenią nazw i kropkami.
 
 ## Słowniki Wikisłownika (Kaikki)
 

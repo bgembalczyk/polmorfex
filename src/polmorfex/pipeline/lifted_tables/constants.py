@@ -4,6 +4,8 @@ SEPARATOR = "."
 GROUP_SEPARATOR = "||"
 FEATURE_SEPARATOR = "|"
 LISTS_KEY = "list_columns"
+DEPTHS_KEY = "list_depths"
+NULLABLE_KEY = "nullable_lists"
 OBJECTS_KEY = "object_columns"
 FEATURES_KEY = "feature_columns"
 LABELLED_KEY = "labelled_columns"
@@ -22,6 +24,20 @@ KORBA_ATTRIBUTES = (
     "type",
 )
 KORBA_CHILDREN = ("tag", "attributes", "text", "tail", "children")
+
+PLWN_DC = "{https://globalwordnet.github.io/schemas/dc/}"
+# The attributes of the elements of plWordNet, as the names of the
+# keys of the JSON: a sense, and a relation of a sense or of a synset.
+PLWN_SENSE_ATTRIBUTES = ("id", "synset")
+PLWN_RELATION_ATTRIBUTES = (
+    "target",
+    "relType",
+    "note",
+    f"{PLWN_DC}description",
+    f"{PLWN_DC}identifier",
+    f"{PLWN_DC}relation",
+    f"{PLWN_DC}type",
+)
 
 OBSERVATORIUM_LABELS = (
     "Hasło opublikowane",

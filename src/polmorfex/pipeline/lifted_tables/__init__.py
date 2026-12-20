@@ -71,12 +71,11 @@ from polmorfex.pipeline.lifted_tables.join import (
     original_columns,
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
-from polmorfex.pipeline.lifted_tables.registry import LIFTS, splitter
+from polmorfex.pipeline.lifted_tables.registry import LIFTS, lift_of, splitter
 from polmorfex.pipeline.lifted_tables.spread import (
     check_labelled,
     spread_features,
     spread_labelled,
-    spread_list,
     spread_object,
 )
 
@@ -108,6 +107,7 @@ __all__ = [
     "join_object",
     "json_text",
     "kept_keys",
+    "lift_of",
     "lifted_columns",
     "original_columns",
     "part",
@@ -115,7 +115,6 @@ __all__ = [
     "splitter",
     "spread_features",
     "spread_labelled",
-    "spread_list",
     "spread_object",
     "unescape",
 ]

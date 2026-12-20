@@ -63,7 +63,7 @@ class Reshape:
 
     columns: Callable[[dict[str, Any]], list[str]]
     json_columns: Callable[[dict[str, Any]], list[str]]
-    splitter: Callable[[], Callable[[dict[str, str]], dict[str, str]]]
+    splitter: Callable[[str], Callable[[dict[str, str]], dict[str, str]]]
     described: Callable[[dict[str, Any]], dict[str, Any]]
     tokens: TokenRows | None = None
     partition: str | None = None
@@ -75,14 +75,17 @@ def lifted(
     partition: str | None = None,
 ) -> Reshape:
     """Return the reshape of a source in ``LIFTS``."""
-    lift = lifted_tables.LIFTS[source]
+
+    def lift(table: dict[str, Any]) -> lifted_tables.Lift:
+        return lifted_tables.lift_of(source, table["path"])
+
     return Reshape(
-        lambda table: lift.columns_of(table["columns"]),
-        lambda table: lift.json_columns_of(
+        lambda table: lift(table).columns_of(table["columns"]),
+        lambda table: lift(table).json_columns_of(
             table["columns"], table["json_columns"]
         ),
-        lambda: lifted_tables.splitter(source),
-        lambda table: lift.describe(table["columns"]),
+        lambda path: lifted_tables.splitter(source, path),
+        lambda table: lift(table).describe(table["columns"]),
         tokens,
         partition,
     )
@@ -100,7 +103,7 @@ RESHAPED = {
     "ccpl": Reshape(
         lambda _: list(ccpl_table.COLUMNS),
         lambda _: list(ccpl_table.JSON_COLUMNS),
-        lambda: ccpl_table.split_record,
+        lambda _: ccpl_table.split_record,
         lambda _: {},
         ccpl_table.TOKEN_ROWS,
     ),
@@ -163,7 +166,8 @@ def table_rows(
     their ``sentence`` counts the records over all the ``files``.
     """
     source = raw.source
-    split = reshaped.splitter() if reshaped else None
+    path = raw.files[files[0]][table]["path"]
+    split = reshaped.splitter(path) if reshaped else None
     tokens = reshaped.tokens if reshaped else None
     columns = reshaped.columns(raw.files[files[0]][table]) if reshaped else []
     number = 0

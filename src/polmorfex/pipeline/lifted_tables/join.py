@@ -4,6 +4,7 @@ import json
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.pipeline.lifted_tables.constants import (
+    DEPTHS_KEY,
     ESCAPED_KEY,
     FEATURE_SEPARATOR,
     FEATURES_KEY,
@@ -11,6 +12,7 @@ from polmorfex.pipeline.lifted_tables.constants import (
     LABEL_VALUES,
     LABELLED_KEY,
     LISTS_KEY,
+    NULLABLE_KEY,
     OBJECTS_KEY,
     SEPARATOR,
 )
@@ -78,7 +80,13 @@ def join_column(
     if name in features:
         return join_features(parts, name, keys, nested=nested)
     if name in lists:
-        return join_list(parts, name, keys)
+        return join_list(
+            parts,
+            name,
+            keys,
+            depth=summary.get(DEPTHS_KEY, {}).get(name, 1),
+            nullable=name in summary.get(NULLABLE_KEY, ()),
+        )
     text = join_object(parts, name, keys)
     if nested and text == "{}":
         return ""
@@ -128,24 +136,38 @@ def join_features(
     )
 
 
-def join_list(cells: dict[str, str], name: str, keys: Sequence[str]) -> str:
+def build(values: Mapping[str, Any], depth: int, *, nullable: bool) -> object:
+    """Rebuild objects nested ``depth`` levels deep from their keys."""
+    if depth == 0:
+        item = {key: v for key, v in values.items() if v is not None}
+        return item or None if nullable else item
+    lists = [v for v in values.values() if v is not None]
+    if not lists:
+        return None
+    return [
+        build(
+            {key: v[index] if v else None for key, v in values.items()},
+            depth - 1,
+            nullable=nullable,
+        )
+        for index in range(len(lists[0]))
+    ]
+
+
+def join_list(
+    cells: dict[str, str],
+    name: str,
+    keys: Sequence[str],
+    *,
+    depth: int = 1,
+    nullable: bool = False,
+) -> str:
     """Rebuild a list of objects from the lists of its keys."""
     values: dict[str, Any] = {
         key: json.loads(cells[part(name, key)] or "null") for key in keys
     }
-    if all(items is None for items in values.values()):
-        return ""
-    count = len(next(v for v in values.values() if v is not None))
-    return json_text(
-        [
-            {
-                key: items[index]
-                for key, items in values.items()
-                if items[index] is not None
-            }
-            for index in range(count)
-        ]
-    )
+    objects = build(values, depth, nullable=nullable)
+    return "" if objects is None else json_text(objects)
 
 
 def join_object(cells: dict[str, str], name: str, keys: Sequence[str]) -> str:

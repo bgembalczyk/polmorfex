@@ -11,29 +11,43 @@ from polmorfex.pipeline.lifted_tables.constants import (
 from polmorfex.pipeline.lifted_tables.functions import json_text, part, refuse
 
 
-def spread_list(
-    name: str,
-    cell: str,
-    keys: tuple[str, ...],
-    skipped: tuple[str, ...],
-    row: dict[str, str],
+def check_objects(
+    value: object,
+    allowed: set[str],
+    depth: int,
+    *,
+    nullable: bool,
 ) -> None:
-    """Spread the objects of one list column over its key columns."""
-    if not cell:
-        row.update({part(name, key): "" for key in keys})
-        return
-    objects = json.loads(cell)
-    if not isinstance(objects, list):
-        refuse(objects)
-    for item in objects:
+    """Refuse the objects of a list that the columns would not keep.
+
+    The items of a list that is ``depth`` levels deep are lists, or
+    ``null`` where an element has no such list. The objects at the
+    bottom may be ``null`` if the list is ``nullable``.
+    """
+    if depth == 0:
+        if value is None and nullable:
+            return
         if (
-            not isinstance(item, dict)
-            or not item.keys() <= {*keys, *skipped}
-            or None in item.values()
+            not isinstance(value, dict)
+            or not value.keys() <= allowed
+            or None in value.values()
         ):
-            refuse(item)
-    for key in keys:
-        row[part(name, key)] = json_text([item.get(key) for item in objects])
+            refuse(value)
+        return
+    if not isinstance(value, list):
+        refuse(value)
+    for item in value:
+        if item is not None or depth == 1:
+            check_objects(item, allowed, depth - 1, nullable=nullable)
+
+
+def pick(value: object, key: str, depth: int) -> object:
+    """Return the values of ``key`` in the objects of ``value``."""
+    if depth == 0:
+        return value.get(key) if isinstance(value, dict) else None
+    if not isinstance(value, list):
+        return None
+    return [pick(item, key, depth - 1) for item in value]
 
 
 def check_labelled(
