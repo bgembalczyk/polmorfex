@@ -1,5 +1,6 @@
 """Functions of the ``inflectional_segmentation`` stage."""
 
+import heapq
 import time
 from collections import Counter, defaultdict
 from contextlib import ExitStack
@@ -13,9 +14,9 @@ from polmorfex.core.io import (
     prepare_output_dir,
     read_columns,
     read_key_value_map,
-    read_source_masks,
     read_tsv_header,
     sample_path_of,
+    source_columns,
     write_count_table,
     write_summary_yaml,
     write_tsv_summary,
@@ -48,13 +49,14 @@ from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import (
     INFLECTION_SOURCES,
     format_sources,
+    mask_from_csv,
     mask_from_flags,
     public_source_mask,
 )
 from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Iterable, Iterator, Sequence
     from pathlib import Path
 
     from polmorfex.pipeline.types import (
@@ -110,6 +112,40 @@ def load_base_cuts(
     return dict(cuts_by_word)
 
 
+def load_identity_forms(
+    word_relations_dir: Path,
+) -> tuple[dict[str, str], dict[tuple[str, ...], int]]:
+    """Load POS and source masks of identity forms in one pass."""
+    path = word_relations_dir / IDENTITY_FORMS_FILENAME
+    if not path.is_file():
+        return {}, {}
+    header = read_tsv_header(path)
+    csv_cols, flag_cols = source_columns(header)
+    columns = (
+        "word",
+        "pos",
+        *(header[i] for i in csv_cols),
+        *(header[i] for i, _ in flag_cols),
+    )
+    identity_pos: dict[str, str] = {}
+    identity_sources: dict[tuple[str, ...], int] = {}
+    csv_count = len(csv_cols)
+    for word, pos, *values in read_columns(path, columns):
+        identity_pos[word] = pos
+        if csv_cols or flag_cols:
+            key = (word,)
+            mask = identity_sources.get(key, 0)
+            for value in values[:csv_count]:
+                mask |= mask_from_csv(value)
+            for (_, bit), value in zip(
+                flag_cols, values[csv_count:], strict=True
+            ):
+                if value == "1":
+                    mask |= bit
+            identity_sources[key] = mask
+    return identity_pos, identity_sources
+
+
 def load_identity_pos(word_relations_dir: Path) -> dict[str, str]:
     """Map the identity forms to their part of speech."""
     path = word_relations_dir / IDENTITY_FORMS_FILENAME
@@ -133,8 +169,10 @@ def load_active_deriv_words(word_relations_dir: Path) -> set[str]:
 
 def load_tagged_pairs(
     path: Path,
+    *,
+    include_tags: bool = True,
 ) -> tuple[list[tuple[str, str, int]], dict[tuple[str, str], str]]:
-    """Load inflection pairs with their sources and tags."""
+    """Load inflection pairs with their sources and optional tags."""
     if not path.is_file():
         return [], {}
     header = read_tsv_header(path)
@@ -142,12 +180,13 @@ def load_tagged_pairs(
         source for source in INFLECTION_SOURCES if source.column in header
     )
     flags = tuple(source.column for source in sources)
-    tags = ("tags",) if "tags" in header else ()
+    tags = ("tags",) if include_tags and "tags" in header else ()
     columns = ("word", "base_lemma", *tags, *flags)
     pairs: list[tuple[str, str, int]] = []
     tags_by_pair: dict[tuple[str, str], str] = {}
+    tag_offset = len(tags)
     for word, lemma, *tail in read_columns(path, columns):
-        mask = mask_from_flags(tail[len(tags) :], sources)
+        mask = mask_from_flags(tail[tag_offset:], sources)
         pairs.append((word, lemma, mask))
         if tags and tail[0] and tail[0] != EMPTY_CELL:
             tags_by_pair[word, lemma] = tail[0]
@@ -657,13 +696,14 @@ def process_pair(
     ctx: ProcessingContext,
     *,
     is_proper: bool = False,
+    rules: InflectionRules | None = None,
 ) -> None:
     """Segment one word-lemma pair and write its rows."""
     word, lemma = pair
     opts = ctx.opts
     decision = classify_pair(
         pair,
-        rules_from_context(ctx),
+        rules_from_context(ctx) if rules is None else rules,
         min_stem_length=opts.min_stem_length,
         is_proper=is_proper,
     )
@@ -805,22 +845,21 @@ def load_inflection_inputs(
     relations = opts.word_relations_dir
     pairs, tags_by_pair = load_tagged_pairs(relations / INFLECTIONS_FILENAME)
     proper_pairs, _ = load_tagged_pairs(
-        relations / PROPER_NAME_INFLECTIONS_FILENAME
+        relations / PROPER_NAME_INFLECTIONS_FILENAME,
+        include_tags=False,
     )
 
-    paradigms = group_paradigms((w, lemma) for w, lemma, _ in pairs)
+    paradigms: defaultdict[str, set[str]] = defaultdict(set)
+    active_words = load_active_deriv_words(relations)
+    for word, lemma, _ in pairs:
+        paradigms[lemma].add(word)
+        active_words.add(word)
+        active_words.add(lemma)
     proper_paradigms = group_paradigms(
         (w, lemma) for w, lemma, _ in proper_pairs
     )
-    active_words = load_active_deriv_words(relations)
-    for word, lemma, _ in pairs:
-        active_words.add(word)
-        active_words.add(lemma)
 
-    identity_pos = load_identity_pos(relations)
-    identity_sources = read_source_masks(
-        relations / IDENTITY_FORMS_FILENAME, ("word",)
-    )
+    identity_pos, identity_sources = load_identity_forms(relations)
     citation_pairs = [
         (word, word, identity_sources.get((word,), 0))
         for word in sorted(identity_pos)
@@ -895,6 +934,9 @@ def build_contexts(
     """Build both contexts and the data used by the summary."""
     base_cuts = load_base_cuts(opts.derivations_seg_dir, opts.compounds_dir)
     rules, proper_rules = discover_inflection_rules(inputs, opts, base_cuts)
+    inputs.tags_by_pair.clear()
+    inputs.paradigms.clear()
+    inputs.proper_paradigms.clear()
     ctx = ProcessingContext(
         stems_by_lemma=rules.stems_by_lemma,
         prefixes=rules.prefixes,
@@ -921,18 +963,40 @@ def build_contexts(
     )
 
 
+def iter_sorted_pairs(
+    pairs: Sequence[tuple[str, str, int]],
+    citations: Sequence[tuple[str, str, int]],
+) -> Iterator[tuple[str, str, int]]:
+    """Merge ``pairs`` and ``citations`` in sorted order."""
+    is_sorted = all(pairs[i] <= pairs[i + 1] for i in range(len(pairs) - 1))
+    if is_sorted:
+        yield from heapq.merge(pairs, citations)
+    else:
+        yield from sorted((*pairs, *citations))
+
+
 def process_all(
     inputs: InflectionInputs,
     ctx: ProcessingContext,
     proper_ctx: ProcessingContext,
 ) -> None:
     """Run the three processing loops of the stage."""
-    for word, lemma, mask in sorted((*inputs.pairs, *inputs.citation_pairs)):
-        process_pair((word, lemma), mask, ctx, is_proper=False)
-    for word, lemma, mask in sorted(
-        (*inputs.proper_pairs, *inputs.proper_citation_pairs)
+    rules = rules_from_context(ctx)
+    for word, lemma, mask in iter_sorted_pairs(
+        inputs.pairs, inputs.citation_pairs
     ):
-        process_pair((word, lemma), mask, proper_ctx, is_proper=True)
+        process_pair((word, lemma), mask, ctx, is_proper=False, rules=rules)
+    proper_rules = rules_from_context(proper_ctx)
+    for word, lemma, mask in iter_sorted_pairs(
+        inputs.proper_pairs, inputs.proper_citation_pairs
+    ):
+        process_pair(
+            (word, lemma),
+            mask,
+            proper_ctx,
+            is_proper=True,
+            rules=proper_rules,
+        )
     adj_by_stem = build_adj_stem_map(ctx.stems_by_lemma, inputs.identity_pos)
     process_uninflected_identities(
         inputs.identity_pos,
