@@ -1,5 +1,6 @@
 """Extract the words of the native tables, as Stage 00c needs them."""
 
+from polmorfex.pipeline.word_extraction.ccpl import ccpl
 from polmorfex.pipeline.word_extraction.cells import (
     cell_value,
     escape,
@@ -18,9 +19,7 @@ from polmorfex.pipeline.word_extraction.dataclasses import Record
 from polmorfex.pipeline.word_extraction.functions import (
     SOURCE_READERS,
     Extractor,
-    ccpl,
     extract_words,
-    kaikki,
     korba,
     korba_document,
     korba_documents,
@@ -30,6 +29,7 @@ from polmorfex.pipeline.word_extraction.functions import (
     wordnet,
     youth,
 )
+from polmorfex.pipeline.word_extraction.kaikki import kaikki
 from polmorfex.pipeline.word_extraction.native import (
     cells,
     native_names,
