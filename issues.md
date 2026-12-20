@@ -3660,7 +3660,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-121 — `word_extraction/wfn.py`
 
-- [ ] Wydzielić ekstraktor Polish WFN (`word_extraction.py:710-730`) do
+- [x] Wydzielić ekstraktor Polish WFN (`word_extraction.py:710-730`) do
   `src/polmorfex/pipeline/word_extraction/wfn.py`.
 
 Zależności — REF-116.
@@ -3668,6 +3668,14 @@ Zależności — REF-116.
 - Funkcja `wfn` (źródło `polish_wfn`): słowa z kolumną `parent_word`.
   Najmniejszy z ekstraktorów, ale osobne źródło z własną strukturą, więc
   własny moduł. `__init__.py` re-eksportuje `wfn`.
+
+Wykonano 2026-12-20: funkcja `wfn` przeniesiona bez zmian treści z
+`word_extraction/functions.py` do nowego modułu
+`word_extraction/wfn.py` (pachnie już jako pakiet po wcześniejszych
+refaktoryzacjach); `functions.py` importuje `wfn` z nowego modułu dla
+`SOURCE_READERS`, a `__init__.py` re-eksportuje `wfn` z `word_extraction.wfn`
+(z `__all__` bez zmian). Bramki: `ruff check`, `ruff format`,
+`mypy --strict`, `pytest` (379 passed), `polmorfex --help` — OK.
 
 Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 

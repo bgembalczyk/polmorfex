@@ -22,7 +22,6 @@ from polmorfex.pipeline.word_extraction.functions import (
     extract_words,
     mtg,
     psych,
-    wfn,
     youth,
 )
 from polmorfex.pipeline.word_extraction.kaikki import kaikki
@@ -43,6 +42,7 @@ from polmorfex.pipeline.word_extraction.raw_records import (
     read_raw_records,
 )
 from polmorfex.pipeline.word_extraction.raw_source import RawSource
+from polmorfex.pipeline.word_extraction.wfn import wfn
 from polmorfex.pipeline.word_extraction.word_table import WordTable
 from polmorfex.pipeline.word_extraction.wordnet import wordnet
 from polmorfex.pipeline.word_extraction.xml_nodes import (
