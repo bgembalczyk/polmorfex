@@ -1,4 +1,5 @@
 form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	homonym	form_key	lemma_key	sources	source_table	source_field
+bracia						a:suffix	0							bracia		wiktionary_suffixes	records	examples
 pogrzebacz						acz:suffix	0							pogrzebacz		wiktionary_suffixes	records	examples
 żółtaczka						aczka:suffix	0							żółtaczka		wiktionary_suffixes	records	examples
 pływalnia						alnia:suffix	0							pływalnia		wiktionary_suffixes	records	examples
@@ -13,6 +14,7 @@ bestiarium						arium:suffix	0							bestiarium		wiktionary_suffixes	records	exa
 pisarka						arka:suffix	0							pisarka		wiktionary_suffixes	records	examples
 żeglarz						arz:suffix	0							żeglarz		wiktionary_suffixes	records	examples
 kolczatka						atka:suffix	0							kolczatka		wiktionary_suffixes	records	examples
+palczatka						atka:suffix	0							palczatka		wiktionary_suffixes	records	examples
 dzieciaty						aty:suffix	0							dzieciaty		wiktionary_suffixes	records	examples
 brzuchaty						aty:suffix	0							brzuchaty		wiktionary_suffixes	records	examples
 pijawka						awka:suffix	0							pijawka		wiktionary_suffixes	records	examples
@@ -21,7 +23,6 @@ azotawy						awy:suffix	0							azotawy		wiktionary_suffixes	records	examples
 siarkawy						awy:suffix	0							siarkawy		wiktionary_suffixes	records	examples
 zabrać						ać:suffix	0							zabrać		wiktionary_suffixes	records	examples
 sypiać						ać:suffix	0							sypiać		wiktionary_suffixes	records	examples
-nazwać						ać:suffix	0							nazwać		wiktionary_suffixes	records	examples
 znalazłby						by:suffix	0							znalazłby		wiktionary_suffixes	records	examples
 mógłby						by:suffix	0							mógłby		wiktionary_suffixes	records	examples
 wiocha						cha:suffix	0							wiocha		wiktionary_suffixes	records	examples
@@ -30,14 +31,13 @@ japończyk						czyk:suffix	0							japończyk		wiktionary_suffixes	records	exam
 romansidło						dło:suffix	0							romansidło		wiktionary_suffixes	records	examples
 strzelec						ec:suffix	0							strzelec		wiktionary_suffixes	records	examples
 biureczko						eczko:suffix	0							biureczko		wiktionary_suffixes	records	examples
-modrzeniec						eniec:suffix	0							modrzeniec		wiktionary_suffixes	records	examples
 magnateria						eria:suffix	0							magnateria		wiktionary_suffixes	records	examples
 mięsień						eń:suffix	0							mięsień		wiktionary_suffixes	records	examples
 cieniuteńki						eńki:suffix	0							cieniuteńki		wiktionary_suffixes	records	examples
+alofan						fan:suffix	0							alofan		wiktionary_suffixes	records	examples
 konfliktogenny						genny:suffix	0							konfliktogenny		wiktionary_suffixes	records	examples
 koci						i:suffix	0							koci		wiktionary_suffixes	records	examples
 niespokojnicki						icki:suffix	0							niespokojnicki		wiktionary_suffixes	records	examples
-popleczniczka						iczka:suffix	0							popleczniczka		wiktionary_suffixes	records	examples
 bogini						ini:suffix	0							bogini		wiktionary_suffixes	records	examples
 oględziny						iny:suffix	0							oględziny		wiktionary_suffixes	records	examples
 stoisko						isko:suffix	0							stoisko		wiktionary_suffixes	records	examples
@@ -50,12 +50,10 @@ syjonizm						izm:suffix	0							syjonizm		wiktionary_suffixes	records	examples
 cząstka						ka:suffix	0							cząstka		wiktionary_suffixes	records	examples
 endecki						ki:suffix	0							endecki		wiktionary_suffixes	records	examples
 warkot						kot:suffix	0							warkot		wiktionary_suffixes	records	examples
-stuletni						letni:suffix	0							stuletni		wiktionary_suffixes	records	examples
 nieletni						letni:suffix	0							nieletni		wiktionary_suffixes	records	examples
 burzliwy						liwy:suffix	0							burzliwy		wiktionary_suffixes	records	examples
 łamliwy						liwy:suffix	0							łamliwy		wiktionary_suffixes	records	examples
 atmoliza						liza:suffix	0							atmoliza		wiktionary_suffixes	records	examples
-światłolubny						lubny:suffix	0							światłolubny		wiktionary_suffixes	records	examples
 dwanaście						naście:suffix	0							dwanaście		wiktionary_suffixes	records	examples
 kwiaciarnia						nia:suffix	0							kwiaciarnia		wiktionary_suffixes	records	examples
 jedwabnica						nica:suffix	0							jedwabnica		wiktionary_suffixes	records	examples
@@ -64,6 +62,7 @@ mało						o:suffix	0							mało		wiktionary_suffixes	records	examples
 wiercioch						och:suffix	0							wiercioch		wiktionary_suffixes	records	examples
 wiadomy						omy:suffix	0							wiadomy		wiktionary_suffixes	records	examples
 ruchomy						omy:suffix	0							ruchomy		wiktionary_suffixes	records	examples
+papieros						os:suffix	0							papieros		wiktionary_suffixes	records	examples
 stukot						ot:suffix	0							stukot		wiktionary_suffixes	records	examples
 mecenasowa						owa:suffix	0							mecenasowa		wiktionary_suffixes	records	examples
 synowski						owski:suffix	0							synowski		wiktionary_suffixes	records	examples
@@ -89,6 +88,7 @@ chłopyszek						yszek:suffix	0							chłopyszek		wiktionary_suffixes	records	e
 grochówa						ówa:suffix	0							grochówa		wiktionary_suffixes	records	examples
 malinówka						ówka:suffix	0							malinówka		wiktionary_suffixes	records	examples
 kapiszonówka						ówka:suffix	0							kapiszonówka		wiktionary_suffixes	records	examples
+karkówka						ówka:suffix	0							karkówka		wiktionary_suffixes	records	examples
 kilarówna						ówna:suffix	0							kilarówna		wiktionary_suffixes	records	examples
 miecznikówna						ówna:suffix	0							miecznikówna		wiktionary_suffixes	records	examples
 buzię						ę:suffix	0							buzię		wiktionary_suffixes	records	examples

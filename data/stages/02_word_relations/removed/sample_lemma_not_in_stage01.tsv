@@ -95,6 +95,7 @@ ccm	cubic_centimetre	nkjp1m,polimorf,sgjp
 cd	ciąg_dalszy	nkjp1m,polimorf,sgjp
 cdn	ciąg_dalszy_nastąpi	polimorf,sgjp
 ceodwa	co2	nkjp1m
+cii	cii	nkjp1m
 cm3	centymetr_sześcienny	nkjp1m
 cm6000	cm6000	nkjp1m
 cnotka niewydymka	wydymać	morphynet
@@ -260,6 +261,7 @@ makroskopia	σκοπέω	morphynet
 mal	księga_malachiasza	polimorf,sgjp
 mb	matka_boska	nkjp1m,polimorf,sgjp
 mbps	megabajt_na_sekundę	nkjp1m
+mc	mc	nkjp1m
 mcdonald'sa	mc donald's	nkjp1m
 mch	księga_machabejska	polimorf,sgjp
 md-80	md-80	nkjp1m

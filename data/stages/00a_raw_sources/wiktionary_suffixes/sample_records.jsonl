@@ -1,6 +1,6 @@
 {
   "sources": "en",
-  "suffix": "achne",
+  "suffix": "achną",
   "kind": "suffix_form",
   "variants": "-",
   "meaning_en": "adjective form of -achny",
@@ -8,13 +8,13 @@
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95364111",
+  "revid_en": "95364075",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "aczach",
+  "suffix": "acza",
   "kind": "suffix_form",
   "variants": "-",
   "meaning_en": "noun form of -acz",
@@ -22,111 +22,83 @@
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95364091",
+  "revid_en": "95364077",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "aczy",
+  "suffix": "aczkami",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -acz",
+  "meaning_en": "noun form of -aczka",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95364079",
+  "revid_en": "95364083",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "anci",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "noun form of -ant",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95363410",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "ania",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "noun form of -anie",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95368445",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en,pl",
-  "suffix": "ak",
+  "suffix": "anin",
   "kind": "suffix",
   "variants": "-",
-  "meaning_en": "used to form demonyms; used to form various nouns, many of them colloquial; used to form names of dances and sports; used to form diminutives of animals",
-  "meaning_pl": "…tworzy nazwy istot niedorosłych; …tworzy spieszczenia; …tworzy rzeczowniki osobowe od rzeczowników; …tworzy rzeczowniki osobowe od przymiotników i imiesłowów przymiotnikowych; …tworzy rzeczowniki materialne; …tworzy nazwy narzędzi związanych z wykonywaniem określonych czynności; pot …tworzy nazwy osób od skrótowców; gw-pl Warszawa …tworzy rzeczowniki od innych części mowy; gwara …tworzy nazwy miejsc",
-  "source_languages": "zlw-opl",
-  "etymology_pl": "regionalizm mazowiecki (1.3-6) prasł *-akъ oraz prasł *-jakъ",
-  "examples": "chłopak,źrebak,kociak,psiak,biedak,ponurak,trzeciak,zdechlak,maliniak,miedziak,czerpak,ujociak,schaboszczak,warszawiak",
-  "revid_en": "95371010",
-  "revid_pl": "8812307",
+  "meaning_en": "forms nouns denoting an inhabitant",
+  "meaning_pl": "tworzy rzeczowniki rodzaju męskoosobowego",
+  "source_languages": "sla-pro",
+  "etymology_pl": "prasł *-janinъ",
+  "examples": "rosjanin,marsjanin,cieszynianin,franciszkanin,łebianin,powodzianin,ziemianin",
+  "revid_en": "93818021",
+  "revid_pl": "7616102",
   "dataset": "wiktionary_suffixes"
 }
 {
-  "sources": "en",
-  "suffix": "alnością",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "noun form of -alność",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "93947823",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "alów",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "noun form of -al",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95366403",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "ane",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "adjective form of -any",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "96354689",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "ano",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "verb form of -ać; verb form of -eć",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "96198444",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "ara",
+  "sources": "en,pl",
+  "suffix": "ant",
   "kind": "suffix",
   "variants": "-",
-  "meaning_en": "appended to form feminine nouns, often used in slang",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "typiara,gówniara,jesieniara",
-  "revid_en": "93848575",
-  "revid_pl": "-",
+  "meaning_en": "-ant (agent noun derived from verb)",
+  "meaning_pl": "… tworzący rzeczowniki rodzaju męskiego, oznaczające wykonawcę czynności",
+  "source_languages": "fr",
+  "etymology_pl": "łac",
+  "examples": "kursant,kolaborant,prymicjant",
+  "revid_en": "96341397",
+  "revid_pl": "8120811",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "ariom",
+  "suffix": "aria",
   "kind": "suffix_form",
   "variants": "-",
   "meaning_en": "noun form of -arium",
@@ -134,27 +106,55 @@
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95368468",
+  "revid_en": "96341401",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "arnią",
+  "suffix": "arom",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -arnia",
+  "meaning_en": "noun form of -ar; noun form of -ara",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95363907",
+  "revid_en": "95363921",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "asta",
+  "suffix": "asiach",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "noun form of -aś",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95363929",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "asom",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "noun form of -as",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95363394",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "aste",
   "kind": "suffix_form",
   "variants": "-",
   "meaning_en": "adjective form of -asty",
@@ -162,27 +162,13 @@
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95363368",
+  "revid_en": "95363380",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "asz",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "verb form of -ać",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95365867",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "atek",
+  "suffix": "atce",
   "kind": "suffix_form",
   "variants": "-",
   "meaning_en": "noun form of -atka",
@@ -190,13 +176,41 @@
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95363616",
+  "revid_en": "95363606",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "awic",
+  "suffix": "atem",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "noun form of -at",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95363317",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "atorów",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "noun form of -ator",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95363645",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "awicą",
   "kind": "suffix_form",
   "variants": "-",
   "meaning_en": "noun form of -awica",
@@ -204,27 +218,13 @@
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95363403",
+  "revid_en": "95363437",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "awki",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "noun form of -awka",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95363433",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "ałaby",
+  "suffix": "ałobyś",
   "kind": "suffix_form",
   "variants": "-",
   "meaning_en": "verb form of -ać; verb form of -eć",
@@ -232,167 +232,83 @@
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95366307",
+  "revid_en": "95366283",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "ańce",
+  "suffix": "ałyby",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -aniec",
+  "meaning_en": "verb form of -ać; verb form of -eć",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95363999",
+  "revid_en": "95366303",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "ażami",
+  "suffix": "bie",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -aż",
+  "meaning_en": "noun form of -ba",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95364034",
+  "revid_en": "95363408",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "bioncie",
+  "suffix": "cami",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -biont",
+  "meaning_en": "noun form of -ca; noun form of -ce; noun form of -ec; noun form of -iec",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95364040",
+  "revid_en": "95363824",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "blastem",
+  "suffix": "ckiemu",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -blast",
+  "meaning_en": "adjective form of -cki",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95363870",
+  "revid_en": "95363569",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "centryzmów",
+  "suffix": "ckimi",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -centryzm",
+  "meaning_en": "adjective form of -cki",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95363640",
+  "revid_en": "95363575",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "cesz",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "verb form of -tać",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95366309",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "ch",
-  "kind": "suffix,suffix_form",
-  "variants": "ich",
-  "meaning_en": "attached to truncated stems of common nouns to form masculine, often augmentative or derogatory, nouns; attached to truncated stems of masculine given names to form nicknames; noun form of -cha",
-  "meaning_pl": "-",
-  "source_languages": "zlw-opl",
-  "etymology_pl": "-",
-  "examples": "brach,kmoch,piach,strych,stach,zdzich,zbych",
-  "revid_en": "95363344",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "chami",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "noun form of -cha; noun form of -cho",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95363665",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "ctwu",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "noun form of -ctwo",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95363565",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "cytach",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "noun form of -cyt",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95363585",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "dromom",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "noun form of -drom",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95363787",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "dłami",
+  "suffix": "dłach",
   "kind": "suffix_form",
   "variants": "-",
   "meaning_en": "noun form of -dło",
@@ -400,167 +316,111 @@
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95363817",
+  "revid_en": "95363777",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "eczkach",
+  "suffix": "elecem",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -eczka; noun form of -eczko",
+  "meaning_en": "noun form of -elec",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95363812",
+  "revid_en": "95363517",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "eczkie",
+  "suffix": "elom",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "adjective form of -eczki",
+  "meaning_en": "noun form of -el",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95363786",
+  "revid_en": "95364017",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "eli",
+  "suffix": "enowi",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -el; verb form of -eć",
+  "meaning_en": "noun form of -en",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95366394",
+  "revid_en": "95364003",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "elniach",
+  "suffix": "erem",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -elnia",
+  "meaning_en": "noun form of -er",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95363516",
+  "revid_en": "95363396",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "enko",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "noun form of -enka",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95363977",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "era",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "infl of -er gen//acc s",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "96309833",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "ewach",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "noun form of -ew",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95363807",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "fagów",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "noun form of -fag",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95363472",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "filowi",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "noun form of -fil",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95364118",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "fon",
+  "suffix": "eć",
   "kind": "suffix",
   "variants": "-",
-  "meaning_en": "-phone",
+  "meaning_en": "forms verbs, with various sound shifts in stem",
   "meaning_pl": "-",
-  "source_languages": "grc",
+  "source_languages": "sla-pro",
   "etymology_pl": "-",
-  "examples": "telefon",
-  "revid_en": "93841307",
+  "examples": "bieleć,bordowieć,drożeć,jaśnieć",
+  "revid_en": "94596382",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "gennej",
+  "suffix": "eńskiemu",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "adjective form of -genny",
+  "meaning_en": "adjective form of -eński",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95364203",
+  "revid_en": "95363494",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "grafach",
+  "suffix": "fagię",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "noun form of -fagia",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95363474",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "grafów",
   "kind": "suffix_form",
   "variants": "-",
   "meaning_en": "noun form of -graf",
@@ -568,55 +428,97 @@
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95364247",
+  "revid_en": "95364266",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "inię",
+  "suffix": "inem",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -ini",
+  "meaning_en": "noun form of -in",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95364394",
+  "revid_en": "95364413",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "iszowi",
+  "suffix": "ingi",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -isz",
+  "meaning_en": "noun form of -ing",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95364483",
+  "revid_en": "95366327",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "itym",
+  "suffix": "inierem",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "adjective form of -ity",
+  "meaning_en": "noun form of -inier",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95364542",
+  "revid_en": "95364417",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "izacji",
+  "suffix": "ino",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "noun form of -ina",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "96365439",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en,pl",
+  "suffix": "isty",
+  "kind": "suffix,suffix_form",
+  "variants": "ysty",
+  "meaning_en": "forms masculine adjectives meaning \"similar to\"; forms masculine adjectives meaning \"possessing\"; noun form of -ista",
+  "meaning_pl": "…tworzący przymiotniki w znaczeniu „podobny do”; …tworzący przymiotniki w znaczeniu „posiadający”",
+  "source_languages": "sla-pro",
+  "etymology_pl": "prasł *-istъ",
+  "examples": "kolisty,ciernisty",
+  "revid_en": "95368609",
+  "revid_pl": "8820017",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "iwaliby",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "verb form of -iwać",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95365822",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "izacjom",
   "kind": "suffix_form",
   "variants": "-",
   "meaning_en": "noun form of -izacja",
@@ -624,153 +526,125 @@
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95364554",
+  "revid_en": "95364553",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "izmy",
+  "suffix": "kam",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -izm",
+  "meaning_en": "verb form of -kać",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95364563",
+  "revid_en": "95365821",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "izowałyśmy",
+  "suffix": "kich",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "verb form of -izować",
+  "meaning_en": "adjective form of -ki",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95366024",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "pl",
-  "suffix": "mab",
-  "kind": "suffix",
-  "variants": "-",
-  "meaning_en": "-",
-  "meaning_pl": "…służący do tworzenia nazw leków, które są przeciwciałami monoklonalnymi",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "abcyksymab",
-  "revid_en": "-",
-  "revid_pl": "6857830",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "macie",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "noun form of -mat",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95364493",
+  "revid_en": "95364601",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "maty",
+  "suffix": "krotne",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -mat",
+  "meaning_en": "adjective form of -krotny",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95364532",
+  "revid_en": "95364603",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "mycynie",
+  "suffix": "liwym",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -mycyna",
+  "meaning_en": "adjective form of -liwy",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95364758",
+  "revid_en": "95368511",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "merowi",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "noun form of -mer",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95364651",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "morfu",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "noun form of -morf",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95364728",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "na",
+  "kind": "suffix,suffix_form",
+  "variants": "-",
+  "meaning_en": "forms feminine adjective-like nouns -ess; forms feminine adjective-like nouns meaning \"wife of\"; noun form of -no; adjective form of -ny",
+  "meaning_pl": "-",
+  "source_languages": "zlw-opl",
+  "etymology_pl": "-",
+  "examples": "arcyksiężna",
+  "revid_en": "96341459",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en,pl",
-  "suffix": "nauta",
+  "suffix": "nica",
   "kind": "suffix",
   "variants": "-",
-  "meaning_en": "-naut",
-  "meaning_pl": "oznaczający podróżnika przemierzającego jakąś przestrzeń",
-  "source_languages": "grc",
-  "etymology_pl": "gr ναύτης (naútēs) → żeglarz",
-  "examples": "akwanauta,kosmonauta,cybernauta,aeronauta,chrononauta,selenonauta",
-  "revid_en": "93819609",
-  "revid_pl": "8119280",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en,pl",
-  "suffix": "naście",
-  "kind": "suffix",
-  "variants": "nadzieście,naćcie,nacie",
-  "meaning_en": "forms numerals from 11 to 19 -teen (+10)",
-  "meaning_pl": "tworzący liczebniki główne od 11 do 19 włącznie",
-  "source_languages": "sla-pro",
+  "meaning_en": "female equivalent of -nik; female equivalent of -eń; forms feminine nouns",
+  "meaning_pl": "…dodawany do rzeczowników, używany do tworzenia pochodnych rzeczowników rodzaju żeńskiego",
+  "source_languages": "zlw-opl",
   "etymology_pl": "-",
-  "examples": "dwanaście,jedenaście",
-  "revid_en": "93876291",
-  "revid_pl": "8461340",
+  "examples": "pracownica,uczennica,mydlnica,cukiernica,jedwabnica,łagiernica",
+  "revid_en": "93850837",
+  "revid_pl": "7902055",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "nego",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "adjective form of -ny",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95881830",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "nika",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "noun form of -nik",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95364683",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "nęlibyście",
+  "suffix": "niecie",
   "kind": "suffix_form",
   "variants": "-",
   "meaning_en": "verb form of -nąć",
@@ -778,7 +652,21 @@
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365971",
+  "revid_en": "95365948",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "ochną",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "adjective form of -ochny",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95364810",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
@@ -798,7 +686,7 @@
 }
 {
   "sources": "en",
-  "suffix": "olicie",
+  "suffix": "oliłem",
   "kind": "suffix_form",
   "variants": "-",
   "meaning_en": "verb form of -olić",
@@ -806,77 +694,7 @@
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95366040",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "oliliby",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "verb form of -olić",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95366039",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "oliliśmy",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "verb form of -olić",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95366060",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "oliłam",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "verb form of -olić",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95366050",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "oliłyby",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "verb form of -olić",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95366073",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "omi",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "adjective form of -omy",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95368476",
+  "revid_en": "95366064",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
@@ -896,57 +714,183 @@
 }
 {
   "sources": "en",
-  "suffix": "onkom",
+  "suffix": "onimowi",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -onka",
+  "meaning_en": "noun form of -onim",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95368494",
+  "revid_en": "95364829",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "owcami",
+  "suffix": "opsją",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -owiec",
+  "meaning_en": "noun form of -opsja",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95364983",
+  "revid_en": "95364869",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "owina",
+  "suffix": "osi",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "noun form of -os",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95364965",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "otałyby",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "verb form of -otać",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95366158",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "otem",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "noun form of -ot",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95364907",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en,pl",
+  "suffix": "owa",
+  "kind": "suffix,suffix_form",
+  "variants": "-",
+  "meaning_en": "(now, uncommon, colloquial) feminization suffix used to form a female surname from the corresponding male surname, used for wives; feminine of -owy; noun form of -ów; noun form of -owo; adjective form of -owy",
+  "meaning_pl": "przest …dodawany do rzeczownika rodzaju męskiego oznaczającego zawód, funkcję, tworzący wyrazy rodzaju żeńskiego oznaczające żonę wyrazu głównego; …używany do tworzenia żeńskich nazwisk odmężowskich od nazwisk męskich; tworzący nazwy miejscowe od innych wyrazów; ż od: -owy",
+  "source_languages": "zlw-opl",
+  "etymology_pl": "-",
+  "examples": "królowa,mecenasowa,profesorowa,nowakowa,kolbuszowa,krzyżowa,lipowa",
+  "revid_en": "95368547",
+  "revid_pl": "8616148",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "owaliby",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "verb form of -ować",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95683808",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "owatemu",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "adjective form of -owaty",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95365000",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "owałoby",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "verb form of -ować",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95683836",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "owały",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "verb form of -ować",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95683815",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "owiczowi",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "noun form of -owicz",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95365025",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "owiną",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "noun form of -owina",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95368509",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "owisko",
   "kind": "suffix",
   "variants": "-",
-  "meaning_en": "forms feminine nouns",
+  "meaning_en": "forms neuter nouns usually related to places",
   "meaning_pl": "-",
-  "source_languages": "-",
+  "source_languages": "zlw-opl",
   "etymology_pl": "-",
-  "examples": "wieprzowina",
-  "revid_en": "93861792",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "ownicę",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "noun form of -ownica",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95364977",
+  "examples": "kretowisko",
+  "revid_en": "93866877",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
@@ -965,22 +909,92 @@
   "dataset": "wiktionary_suffixes"
 }
 {
-  "sources": "en",
-  "suffix": "plast",
+  "sources": "en,pl",
+  "suffix": "owski",
   "kind": "suffix",
   "variants": "-",
-  "meaning_en": "-plast",
-  "meaning_pl": "-",
-  "source_languages": "grc",
+  "meaning_en": "forms relative adjectives from nouns; forms possessive surnames from given names",
+  "meaning_pl": "…dodawany do rzeczownika tworzy przymiotnik relacyjny; …dodawany do rzeczownika tworzy przymiotnik dzierżawczy; …dodawany do rzeczowników – nazw własnych – tworzy polskie nazwiska",
+  "source_languages": "sla-pro",
   "etymology_pl": "-",
-  "examples": "termoplast",
-  "revid_en": "93837482",
+  "examples": "merowski,synowski,szpiegowski,sienkiewiczowski,szopenowski,tuwimowski,janowski,michałowski,piotrowski",
+  "revid_en": "92385872",
+  "revid_pl": "7616126",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "owskich",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "adjective form of -owski",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95365055",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "ploidom",
+  "suffix": "ołakowi",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "noun form of -ołak",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95365085",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "planami",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "noun form of -plan",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95365120",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "plastom",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "noun form of -plast",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95365134",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "plastowi",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "noun form of -plast",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95365129",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "ploidowi",
   "kind": "suffix_form",
   "variants": "-",
   "meaning_en": "noun form of -ploid",
@@ -988,41 +1002,69 @@
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365133",
+  "revid_en": "95365131",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "skach",
+  "suffix": "si",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -sko",
+  "meaning_en": "noun form of -sia; adjective form of -szy",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365150",
+  "revid_en": "96336753",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
-  "sources": "en,pl",
-  "suffix": "szy",
-  "kind": "suffix",
+  "sources": "en",
+  "suffix": "statowi",
+  "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "forms comparative adjectives; -er; forms masculine adjectives from adverbs",
-  "meaning_pl": "…używany do tworzenia stopnia wyższego niektórych przymiotników",
-  "source_languages": "zlw-opl",
+  "meaning_en": "noun form of -stat",
+  "meaning_pl": "-",
+  "source_languages": "-",
   "etymology_pl": "-",
-  "examples": "głodniejszy,dzisiejszy,ciekawszy,brzydszy",
-  "revid_en": "95877277",
-  "revid_pl": "8369041",
+  "examples": "-",
+  "revid_en": "95365202",
+  "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "tałaby",
+  "suffix": "stazo",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "noun form of -staza",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95365195",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "steronu",
+  "kind": "suffix_form",
+  "variants": "-",
+  "meaning_en": "noun form of -steron",
+  "meaning_pl": "-",
+  "source_languages": "-",
+  "etymology_pl": "-",
+  "examples": "-",
+  "revid_en": "95365215",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "taliśmy",
   "kind": "suffix_form",
   "variants": "-",
   "meaning_en": "verb form of -tać",
@@ -1030,21 +1072,7 @@
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95366114",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "tekach",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "noun form of -teka",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95368514",
+  "revid_en": "95366116",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
@@ -1064,35 +1092,35 @@
 }
 {
   "sources": "en",
-  "suffix": "trofach",
+  "suffix": "termij",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -trof",
+  "meaning_en": "noun form of -termia",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365258",
+  "revid_en": "95365263",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "trofów",
+  "suffix": "trofiach",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -trof",
+  "meaning_en": "noun form of -trofia",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365271",
+  "revid_en": "95365256",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "two",
+  "suffix": "tw",
   "kind": "suffix_form",
   "variants": "-",
   "meaning_en": "noun form of -twa",
@@ -1100,83 +1128,69 @@
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95415165",
+  "revid_en": "95365308",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "uchnej",
+  "suffix": "tymio",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "adjective form of -uchny",
+  "meaning_en": "noun form of -tymia",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365331",
+  "revid_en": "95365306",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "uchni",
+  "suffix": "uki",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "adjective form of -uchny",
+  "meaning_en": "noun form of -uk",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365318",
+  "revid_en": "95365355",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "ulka",
-  "kind": "suffix,suffix_form",
-  "variants": "-",
-  "meaning_en": "forms diminutive nouns; noun form of -ulek",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "buziulka",
-  "revid_en": "95365363",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "ulkami",
+  "suffix": "ukowi",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -ulek; noun form of -ulka",
+  "meaning_en": "noun form of -uk",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365358",
+  "revid_en": "95365390",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "ulą",
+  "suffix": "ulem",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -ula",
+  "meaning_en": "noun form of -ul",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365367",
+  "revid_en": "95365351",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "usza",
+  "suffix": "uszami",
   "kind": "suffix_form",
   "variants": "-",
   "meaning_en": "noun form of -usz",
@@ -1184,111 +1198,139 @@
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365444",
+  "revid_en": "95365424",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "uszkach",
+  "suffix": "uszką",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -uszek; noun form of -uszka; noun form of -uszko",
+  "meaning_en": "noun form of -uszka",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365459",
+  "revid_en": "95368420",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "uśkimi",
+  "suffix": "wom",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "adjective form of -uśki",
+  "meaning_en": "noun form of -wa",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365484",
+  "revid_en": "95365472",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "wiami",
+  "suffix": "ycu",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -ew",
+  "meaning_en": "noun form of -yc",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365479",
+  "revid_en": "95365500",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "ychu",
+  "suffix": "yczkami",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -ych",
+  "meaning_en": "noun form of -yczka",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365516",
+  "revid_en": "95365494",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "ynach",
+  "suffix": "yjski",
+  "kind": "suffix",
+  "variants": "ijski",
+  "meaning_en": "forms adjectives; extended form of -ski",
+  "meaning_pl": "-",
+  "source_languages": "zlw-mpl",
+  "etymology_pl": "-",
+  "examples": "kanadyjski",
+  "revid_en": "95977670",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "yl",
+  "kind": "suffix",
+  "variants": "-",
+  "meaning_en": "forms nouns; -yl",
+  "meaning_pl": "-",
+  "source_languages": "sla-pro,en",
+  "etymology_pl": "-",
+  "examples": "szczyl",
+  "revid_en": "93942016",
+  "revid_pl": "-",
+  "dataset": "wiktionary_suffixes"
+}
+{
+  "sources": "en",
+  "suffix": "yliście",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -yn; noun form of -yna; noun form of -yny",
+  "meaning_en": "verb form of -yć",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365551",
+  "revid_en": "95365869",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "ynowi",
+  "suffix": "ynek",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -yn",
+  "meaning_en": "noun form of -ynka",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365574",
+  "revid_en": "95365558",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "ystach",
+  "suffix": "ynierze",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -ysta",
+  "meaning_en": "noun form of -ynier",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365614",
+  "revid_en": "95365549",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "ytem",
+  "suffix": "ytów",
   "kind": "suffix_form",
   "variants": "-",
   "meaning_en": "noun form of -yt",
@@ -1296,105 +1338,63 @@
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365649",
+  "revid_en": "95365658",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "ywałabyś",
+  "suffix": "ywego",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "verb form of -ywać; verb form of -wać",
+  "meaning_en": "adjective form of -ywy",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365924",
+  "revid_en": "95365670",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "ywałom",
+  "suffix": "yzowalibyśmy",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "verb form of -ywać; verb form of -wać",
+  "meaning_en": "verb form of -yzować",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365891",
+  "revid_en": "95365913",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "yzacjo",
+  "suffix": "yzowałem",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -yzacja",
+  "meaning_en": "verb form of -yzować",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365669",
+  "revid_en": "95366299",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }
 {
   "sources": "en",
-  "suffix": "yznę",
+  "suffix": "zkiemu",
   "kind": "suffix_form",
   "variants": "-",
-  "meaning_en": "noun form of -yzna",
+  "meaning_en": "adjective form of -zki",
   "meaning_pl": "-",
   "source_languages": "-",
   "etymology_pl": "-",
   "examples": "-",
-  "revid_en": "95365742",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "yści",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "noun form of -ysta; adjective form of -ysty",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95365703",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "zki",
-  "kind": "suffix",
-  "variants": "cki,ski",
-  "meaning_en": "forms surnames; forms adjectives",
-  "meaning_pl": "-",
-  "source_languages": "sla-pro",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "92931341",
-  "revid_pl": "-",
-  "dataset": "wiktionary_suffixes"
-}
-{
-  "sources": "en",
-  "suffix": "ówną",
-  "kind": "suffix_form",
-  "variants": "-",
-  "meaning_en": "noun form of -ówna",
-  "meaning_pl": "-",
-  "source_languages": "-",
-  "etymology_pl": "-",
-  "examples": "-",
-  "revid_en": "95365752",
+  "revid_en": "95365706",
   "revid_pl": "-",
   "dataset": "wiktionary_suffixes"
 }

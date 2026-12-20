@@ -1,771 +1,457 @@
 form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	homonym	form_key	lemma_key	sources	source_table	source_field
-Anatolkom	Anatolek	subst:pl:dat:m1	imię				0				[["Anatolek"], 32870, "subst:pl:dat:m1"]			anatolkom	anatolek	sgjp	records	form
-Bedrą	Bedra	subst:sg:inst:m1	nazwisko				0				[["Bedra"], 32870, "subst:sg:inst:m1"]		Sm1	bedrą	bedra	sgjp	records	form
-Bedrą	Bedra	subst:sg:inst:f	nazwisko				0				[["Bedra"], 32870, "subst:sg:inst:f"]		Sf	bedrą	bedra	sgjp	records	form
-Berezowami	Berezowo	subst:pl:inst:n:ncol	człon_nazwy_geograficznej				0				[["Berezowo"], 32870, "subst:pl:inst:n:ncol"]			berezowami	berezowo	sgjp	records	form
-Birgielowie	Birgiel	subst:pl:nom.voc:m1	nazwisko				0				[["Birgiel"], 32870, "subst:pl:nom.voc:m1"]		Sm1	birgielowie	birgiel	sgjp	records	form
-Bordonami	Bordon	subst:pl:inst:m1	nazwisko				0				[["Bordon"], 32870, "subst:pl:inst:m1"]		Sm1	bordonami	bordon	sgjp	records	form
-Borodziejem	Borodziej	subst:sg:inst:m1	nazwisko				0				[["Borodziej"], 32870, "subst:sg:inst:m1"]		Sm1	borodziejem	borodziej	sgjp	records	form
-Burytach	Buryta	subst:pl:loc:m1	nazwisko				0				[["Buryta"], 32870, "subst:pl:loc:m1"]		Sm1	burytach	buryta	sgjp	records	form
-Burytach	Buryta	subst:pl:loc:f	nazwisko				0				[["Buryta"], 32870, "subst:pl:loc:f"]		Sf	burytach	buryta	sgjp	records	form
-Bużko	Bużka	subst:sg:voc:f	nazwa_geograficzna				0				[["Bużka"], 32870, "subst:sg:voc:f"]			bużko	bużka	sgjp	records	form
-Danami	Dan	subst:pl:inst:m1	imię				0				[["Dan"], 32870, "subst:pl:inst:m1"]			danami	dan	sgjp	records	form
-Danami	Dana	subst:pl:inst:f	imię|nazwisko				0				[["Dana"], 32870, "subst:pl:inst:f"]		Sf	danami	dana	sgjp	records	form
-Danami	Dana	subst:pl:inst:m1	nazwisko				0				[["Dana"], 32870, "subst:pl:inst:m1"]		Sm1	danami	dana	sgjp	records	form
-Dragańscy	Dragański	subst:pl:nom.voc:m1	nazwisko				0				[["Dragański"], 32870, "subst:pl:nom.voc:m1"]			dragańscy	dragański	sgjp	records	form
-Dziamów	Dziama	subst:pl:gen.acc:m1	nazwisko				0				[["Dziama"], 32870, "subst:pl:gen.acc:m1"]		Sm1	dziamów	dziama	sgjp	records	form
-Faberskiemu	Faberski	subst:sg:dat:m1	nazwisko				0				[["Faberski"], 32870, "subst:sg:dat:m1"]			faberskiemu	faberski	sgjp	records	form
-Gaszakach	Gaszak	subst:pl:loc:m1	nazwisko				0				[["Gaszak"], 32870, "subst:pl:loc:m1"]		Sm1	gaszakach	gaszak	sgjp	records	form
-Gebhardach	Gebhard	subst:pl:loc:m1	imię				0				[["Gebhard"], 32870, "subst:pl:loc:m1"]			gebhardach	gebhard	sgjp	records	form
-Graużom	Grauże	subst:pl:dat:n:pt	człon_nazwy_geograficznej				0				[["Grauże"], 32870, "subst:pl:dat:n:pt"]			graużom	grauże	sgjp	records	form
-Gzelów	Gzel	subst:pl:gen.acc:m1	nazwisko				0				[["Gzel"], 32870, "subst:pl:gen.acc:m1"]		Sm1	gzelów	gzel	sgjp	records	form
-Gzelów	Gzela	subst:pl:gen.acc:m1	nazwisko				0				[["Gzela"], 32870, "subst:pl:gen.acc:m1"]		Sm1	gzelów	gzela	sgjp	records	form
-Głodkowska	Głodkowska	subst:sg:nom:f	nazwisko				0				[["Głodkowska"], 32870, "subst:sg:nom:f"]			głodkowska	głodkowska	sgjp	records	form
-Głodkowska	Głodkowska	subst:sg:voc:f	nazwisko				0				[["Głodkowska"], 32870, "subst:sg:voc:f"]			głodkowska	głodkowska	sgjp	records	form
-Jadeszką	Jadeszko	subst:sg:inst:m1	nazwisko				0				[["Jadeszko"], 32870, "subst:sg:inst:m1"]		Sm1	jadeszką	jadeszko	sgjp	records	form
-Janczukowiczów	Janczukowicz	subst:pl:gen.acc:m1	nazwisko				0				[["Janczukowicz"], 32870, "subst:pl:gen.acc:m1"]		Sm1	janczukowiczów	janczukowicz	sgjp	records	form
-Jarzębakowi	Jarzębak	subst:sg:dat:m1	nazwisko				0				[["Jarzębak"], 32870, "subst:sg:dat:m1"]		Sm1	jarzębakowi	jarzębak	sgjp	records	form
-Jeglij	Jeglia	subst:pl:gen:f	nazwa_geograficzna	arch.|char.			0				[["Jeglia"], 4198, "subst:pl:gen:f"]			jeglij	jeglia	sgjp	records	form
-Kaniaków	Kaniak	subst:pl:gen.acc:m1	nazwisko				0				[["Kaniak"], 32870, "subst:pl:gen.acc:m1"]		Sm1	kaniaków	kaniak	sgjp	records	form
-Kazmierczakiem	Kazmierczak	subst:sg:inst:m1	nazwisko				0				[["Kazmierczak"], 32870, "subst:sg:inst:m1"]		Sm1	kazmierczakiem	kazmierczak	sgjp	records	form
-Kleszyka	Kleszyk	subst:sg:gen.acc:m1	nazwisko				0				[["Kleszyk"], 32870, "subst:sg:gen.acc:m1"]		Sm1	kleszyka	kleszyk	sgjp	records	form
-Kompała	Kompała	subst:sg:nom:m1	nazwisko				0				[["Kompała"], 32870, "subst:sg:nom:m1"]		Sm1	kompała	kompała	sgjp	records	form
-Kompała	Kompała	subst:sg:nom:f	nazwisko				0				[["Kompała"], 32870, "subst:sg:nom:f"]		Sf	kompała	kompała	sgjp	records	form
-Kostelnik	Kostelnik	subst:sg:nom:m1	nazwisko				0				[["Kostelnik"], 32870, "subst:sg:nom:m1"]		Sm1	kostelnik	kostelnik	sgjp	records	form
-Kostelnik	Kostelnik	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f	nazwisko				0				[["Kostelnik"], 32870, "subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f"]		Sf	kostelnik	kostelnik	sgjp	records	form
-Kubaczyków	Kubaczyk	subst:pl:gen.acc:m1	nazwisko				0				[["Kubaczyk"], 32870, "subst:pl:gen.acc:m1"]		Sm1	kubaczyków	kubaczyk	sgjp	records	form
-Kulda	Kulda	subst:sg:nom:m1	nazwisko				0				[["Kulda"], 32870, "subst:sg:nom:m1"]		Sm1	kulda	kulda	sgjp	records	form
-Kulda	Kulda	subst:sg:nom:f	nazwisko				0				[["Kulda"], 32870, "subst:sg:nom:f"]		Sf	kulda	kulda	sgjp	records	form
-Kyrenio	Kyrenia	subst:sg:voc:f	nazwa_geograficzna				0				[["Kyrenia"], 32870, "subst:sg:voc:f"]			kyrenio	kyrenia	sgjp	records	form
-Lauksowi	Lauks	subst:sg:dat:m1	nazwisko				0				[["Lauks"], 32870, "subst:sg:dat:m1"]		Sm1	lauksowi	lauks	sgjp	records	form
-Legęciowi	Legęć	subst:sg:dat:m1	nazwisko				0				[["Legęć"], 32870, "subst:sg:dat:m1"]		Sm1	legęciowi	legęć	sgjp	records	form
-Lisowach	Lisowo	subst:pl:loc:n:ncol	nazwa_geograficzna				0				[["Lisowo"], 32870, "subst:pl:loc:n:ncol"]			lisowach	lisowo	sgjp	records	form
-Lisowach	Lisów	subst:pl:loc:m3	nazwa_geograficzna				0				[["Lisów"], 32870, "subst:pl:loc:m3"]			lisowach	lisów	sgjp	records	form
-Marklów	Markiel	subst:pl:gen.acc:m1	nazwisko				0				[["Markiel"], 32870, "subst:pl:gen.acc:m1"]		Sm1	marklów	markiel	sgjp	records	form
-Melnyczukach	Melnyczuk	subst:pl:loc:m1	nazwisko				0				[["Melnyczuk"], 32870, "subst:pl:loc:m1"]		Sm1	melnyczukach	melnyczuk	sgjp	records	form
-Mnichusom	Mnichus	subst:pl:dat:m3	nazwa_geograficzna				0				[["Mnichus"], 32870, "subst:pl:dat:m3"]			mnichusom	mnichus	sgjp	records	form
-Nieśmiałkami	Nieśmiałek	subst:pl:inst:m1	nazwisko				0				[["Nieśmiałek"], 32870, "subst:pl:inst:m1"]		Sm1	nieśmiałkami	nieśmiałek	sgjp	records	form
-Nigborowicze	Nigborowicz	depr:pl:nom.acc.voc:m2	nazwisko				0				[["Nigborowicz"], 32806, "depr:pl:nom.acc.voc:m2"]		Sm1	nigborowicze	nigborowicz	sgjp	records	form
-Nigborowicze	Nigborowicz	subst:pl:nom.voc:m1	nazwisko				0				[["Nigborowicz"], 32870, "subst:pl:nom.voc:m1"]		Sm1	nigborowicze	nigborowicz	sgjp	records	form
-Noiszewskiego	Noiszewski	subst:sg:gen.acc:m1	nazwisko				0				[["Noiszewski"], 32870, "subst:sg:gen.acc:m1"]			noiszewskiego	noiszewski	sgjp	records	form
-Norkach	Norek	subst:pl:loc:m1	nazwisko				0				[["Norek"], 32870, "subst:pl:loc:m1"]		Sm1	norkach	norek	sgjp	records	form
-Norkach	Norko	subst:pl:loc:m1	nazwisko				0				[["Norko"], 32870, "subst:pl:loc:m1"]		Sm1	norkach	norko	sgjp	records	form
-Ostrowicach	Ostrowica	subst:pl:loc:f	nazwa_geograficzna				0				[["Ostrowica"], 32870, "subst:pl:loc:f"]			ostrowicach	ostrowica	sgjp	records	form
-Ostrowicach	Ostrowice	subst:pl:loc:n:pt	nazwa_geograficzna				0				[["Ostrowice"], 32870, "subst:pl:loc:n:pt"]			ostrowicach	ostrowice	sgjp	records	form
-Pielechów	Pielech	subst:pl:gen.acc:m1	nazwisko				0				[["Pielech"], 32870, "subst:pl:gen.acc:m1"]		Sm1	pielechów	pielech	sgjp	records	form
-Pielechów	Pielecha	subst:pl:gen.acc:m1	nazwisko				0				[["Pielecha"], 32870, "subst:pl:gen.acc:m1"]		Sm1	pielechów	pielecha	sgjp	records	form
-Plewakowie	Plewak	subst:pl:nom.voc:m1	nazwisko				0				[["Plewak"], 32870, "subst:pl:nom.voc:m1"]		Sm1	plewakowie	plewak	sgjp	records	form
-Plewakowie	Plewako	subst:pl:nom.voc:m1	nazwisko				0				[["Plewako"], 32870, "subst:pl:nom.voc:m1"]		Sm1	plewakowie	plewako	sgjp	records	form
-Plutkowie	Plutka	subst:pl:nom.voc:m1	nazwisko				0				[["Plutka"], 32870, "subst:pl:nom.voc:m1"]		Sm1	plutkowie	plutka	sgjp	records	form
-Ponitka	Ponitka	subst:sg:nom:m1	nazwisko				0				[["Ponitka"], 32870, "subst:sg:nom:m1"]		Sm1	ponitka	ponitka	sgjp	records	form
-Ponitka	Ponitka	subst:sg:nom:f	nazwisko				0				[["Ponitka"], 32870, "subst:sg:nom:f"]		Sf	ponitka	ponitka	sgjp	records	form
-Promnikowi	Promnik	subst:sg:dat:m3	nazwa_geograficzna				0				[["Promnik"], 32870, "subst:sg:dat:m3"]			promnikowi	promnik	sgjp	records	form
-Prycanowem	Prycanowo	subst:sg:inst:n:ncol	nazwa_geograficzna				0				[["Prycanowo"], 32870, "subst:sg:inst:n:ncol"]			prycanowem	prycanowo	sgjp	records	form
-Purzyńskiej	Purzyńska	subst:sg:dat.loc:f	nazwisko				0				[["Purzyńska"], 32870, "subst:sg:dat.loc:f"]			purzyńskiej	purzyńska	sgjp	records	form
-Purzyńskiej	Purzyńska	subst:sg:gen:f	nazwisko				0				[["Purzyńska"], 32870, "subst:sg:gen:f"]			purzyńskiej	purzyńska	sgjp	records	form
-Rękawczynem	Rękawczyn	subst:sg:inst:m3	nazwa_geograficzna				0				[["Rękawczyn"], 32870, "subst:sg:inst:m3"]			rękawczynem	rękawczyn	sgjp	records	form
-Sadoka	Sadok	subst:sg:gen.acc:m1	imię|nazwisko				0				[["Sadok"], 32870, "subst:sg:gen.acc:m1"]		Sm1	sadoka	sadok	sgjp	records	form
-Sawośkę	Sawośko	subst:sg:acc:m1	nazwisko				0				[["Sawośko"], 32870, "subst:sg:acc:m1"]		Sm1	sawośkę	sawośko	sgjp	records	form
-Senami	Sen	subst:pl:inst:m1	imię|nazwisko				0				[["Sen"], 32870, "subst:pl:inst:m1"]		Sm1	senami	sen	sgjp	records	form
-Skarbikowo	Skarbikowo	subst:sg:nom.acc.voc:n:ncol	nazwa_geograficzna				0				[["Skarbikowo"], 32870, "subst:sg:nom.acc.voc:n:ncol"]			skarbikowo	skarbikowo	sgjp	records	form
-Strugałom	Strugała	subst:pl:dat:m1	nazwisko				0				[["Strugała"], 32870, "subst:pl:dat:m1"]		Sm1	strugałom	strugała	sgjp	records	form
-Strugałom	Strugała	subst:pl:dat:f	nazwisko				0				[["Strugała"], 32870, "subst:pl:dat:f"]		Sf	strugałom	strugała	sgjp	records	form
-Strużyka	Strużyk	subst:sg:gen.acc:m1	nazwisko				0				[["Strużyk"], 32870, "subst:sg:gen.acc:m1"]		Sm1	strużyka	strużyk	sgjp	records	form
-Styszyńskiego	Styszyński	subst:sg:gen.acc:m1	nazwisko				0				[["Styszyński"], 32870, "subst:sg:gen.acc:m1"]			styszyńskiego	styszyński	sgjp	records	form
-Suchorcami	Suchorzec	subst:pl:inst:m3	nazwa_geograficzna				0				[["Suchorzec"], 32870, "subst:pl:inst:m3"]			suchorcami	suchorzec	sgjp	records	form
-Symeonach	Symeon	subst:pl:loc:m1	imię				0				[["Symeon"], 32870, "subst:pl:loc:m1"]			symeonach	symeon	sgjp	records	form
-Tadeuszewach	Tadeuszewo	subst:pl:loc:n:ncol	nazwa_geograficzna				0				[["Tadeuszewo"], 32870, "subst:pl:loc:n:ncol"]			tadeuszewach	tadeuszewo	sgjp	records	form
-Wersoccy	Wersocki	subst:pl:nom.voc:m1	nazwisko				0				[["Wersocki"], 32870, "subst:pl:nom.voc:m1"]			wersoccy	wersocki	sgjp	records	form
-Wiadernami	Wiaderno	subst:pl:inst:n:ncol	nazwa_geograficzna				0				[["Wiaderno"], 32870, "subst:pl:inst:n:ncol"]			wiadernami	wiaderno	sgjp	records	form
-Zagość	Zagość	subst:sg:acc:f	człon_nazwy_geograficznej				0				[["Zagość"], 32870, "subst:sg:acc:f"]			zagość	zagość	sgjp	records	form
-Zagość	Zagość	subst:sg:nom:f	człon_nazwy_geograficznej				0				[["Zagość"], 32870, "subst:sg:nom:f"]			zagość	zagość	sgjp	records	form
-adresowało	adresować	praet:sg:n:imperf					0				[["adresować"], 34858, "praet:sg:n:imperf"]			adresowało	adresować	sgjp	records	form
-adresowało	adresować	praet:sg:n:ter:imperf					0				[["adresować"], 34858, "praet:sg:n:ter:imperf"]			adresowało	adresować	sgjp	records	form
-akwarystach	akwarysta	subst:pl:loc:m1					0				[["akwarysta"], 33130, "subst:pl:loc:m1"]			akwarystach	akwarysta	sgjp	records	form
-alabardę	alabarda	subst:sg:acc:f		daw.			0				[["alabarda"], 4458, "subst:sg:acc:f"]			alabardę	alabarda	sgjp	records	form
-alodiom	alodium	subst:pl:dat:n:ncol					0				[["alodium"], 33130, "subst:pl:dat:n:ncol"]			alodiom	alodium	sgjp	records	form
-anakondo	anakonda	subst:sg:voc:f					0				[["anakonda"], 33130, "subst:sg:voc:f"]			anakondo	anakonda	sgjp	records	form
-anglizując	anglizować	pcon:imperf					0				[["anglizować"], 34858, "pcon:imperf"]			anglizując	anglizować	sgjp	records	form
-arpedżiu	arpedżio	subst:sg:dat:n:ncol					0				[["arpedżio"], 33130, "subst:sg:dat:n:ncol"]			arpedżiu	arpedżio	sgjp	records	form
-arpedżiu	arpedżio	subst:sg:loc:n:ncol					0				[["arpedżio"], 33130, "subst:sg:loc:n:ncol"]			arpedżiu	arpedżio	sgjp	records	form
-balowości	balowość	subst:pl:gen:f					0				[["balowość"], 33130, "subst:pl:gen:f"]			balowości	balowość	sgjp	records	form
-balowości	balowość	subst:pl:nom.acc.voc:f					0				[["balowość"], 33130, "subst:pl:nom.acc.voc:f"]			balowości	balowość	sgjp	records	form
-balowości	balowość	subst:sg:dat.loc:f					0				[["balowość"], 33130, "subst:sg:dat.loc:f"]			balowości	balowość	sgjp	records	form
-balowości	balowość	subst:sg:gen:f					0				[["balowość"], 33130, "subst:sg:gen:f"]			balowości	balowość	sgjp	records	form
-balowości	balowość	subst:sg:voc:f					0				[["balowość"], 33130, "subst:sg:voc:f"]			balowości	balowość	sgjp	records	form
-biografa	biograf	subst:sg:gen.acc:m1					0				[["biograf"], 33130, "subst:sg:gen.acc:m1"]			biografa	biograf	sgjp	records	form
-biologistyczne	biologistyczny	adj:pl:acc:m2.m3.f.n:pos					0				[["biologistyczny"], 33386, "adj:pl:acc:m2.m3.f.n:pos"]			biologistyczne	biologistyczny	sgjp	records	form
-biologistyczne	biologistyczny	adj:pl:nom.voc:m2.m3.f.n:pos					0				[["biologistyczny"], 33386, "adj:pl:nom.voc:m2.m3.f.n:pos"]			biologistyczne	biologistyczny	sgjp	records	form
-biologistyczne	biologistyczny	adj:sg:acc:n:pos					0				[["biologistyczny"], 33386, "adj:sg:acc:n:pos"]			biologistyczne	biologistyczny	sgjp	records	form
-biologistyczne	biologistyczny	adj:sg:nom.voc:n:pos					0				[["biologistyczny"], 33386, "adj:sg:nom.voc:n:pos"]			biologistyczne	biologistyczny	sgjp	records	form
-borodziejem	borodziej	subst:sg:inst:m2					0				[["borodziej"], 33130, "subst:sg:inst:m2"]			borodziejem	borodziej	sgjp	records	form
-bukieciarstwa	bukieciarstwo	subst:pl:nom.acc.voc:n:ncol					0				[["bukieciarstwo"], 33130, "subst:pl:nom.acc.voc:n:ncol"]			bukieciarstwa	bukieciarstwo	sgjp	records	form
-bukieciarstwa	bukieciarstwo	subst:sg:gen:n:ncol					0				[["bukieciarstwo"], 33130, "subst:sg:gen:n:ncol"]			bukieciarstwa	bukieciarstwo	sgjp	records	form
-cenzusowiec	cenzusowiec	subst:sg:nom:m1					0				[["cenzusowiec"], 33130, "subst:sg:nom:m1"]			cenzusowiec	cenzusowiec	sgjp	records	form
-niechichrającej	chichrać	pact:sg:gen.dat.loc:f:imperf:neg					0				[["chichrać"], 34842, "pact:sg:gen.dat.loc:f:imperf:neg"]			niechichrającej	chichrać	sgjp	records	form
-chiragrze	chiragra	subst:sg:dat.loc:f		daw.			0				[["chiragra"], 4458, "subst:sg:dat.loc:f"]			chiragrze	chiragra	sgjp	records	form
-chybotałobym	chybotać	cond:sg:n:pri:imperf					0				[["chybotać"], 34858, "cond:sg:n:pri:imperf"]			chybotałobym	chybotać	sgjp	records	form
-danami	dan	subst:pl:inst:m3					0				[["dan"], 33130, "subst:pl:inst:m3"]			danami	dan	sgjp	records	form
-delegalizowałobyś	delegalizować	cond:sg:n:sec:imperf					0				[["delegalizować"], 34858, "cond:sg:n:sec:imperf"]			delegalizowałobyś	delegalizować	sgjp	records	form
-demagogizowanym	demagogizować	ppas:pl:dat:m1.m2.m3.f.n:imperf:aff					0				[["demagogizować"], 34842, "ppas:pl:dat:m1.m2.m3.f.n:imperf:aff"]			demagogizowanym	demagogizować	sgjp	records	form
-demagogizowanym	demagogizować	ppas:sg:inst.loc:m1.m2.m3.n:imperf:aff					0				[["demagogizować"], 34842, "ppas:sg:inst.loc:m1.m2.m3.n:imperf:aff"]			demagogizowanym	demagogizować	sgjp	records	form
-dereniowościami	dereniowość	subst:pl:inst:f					0				[["dereniowość"], 33130, "subst:pl:inst:f"]			dereniowościami	dereniowość	sgjp	records	form
-doawansowałyby	doawansować	cond:pl:m2.m3.f.n:ter:perf		rzad.			0				[["doawansować"], 18474, "cond:pl:m2.m3.f.n:ter:perf"]			doawansowałyby	doawansować	sgjp	records	form
-dochodnościom	dochodność	subst:pl:dat:f		daw.			0				[["dochodność"], 4458, "subst:pl:dat:f"]			dochodnościom	dochodność	sgjp	records	form
-dociągiem	dociąg	subst:sg:inst:m3					0				[["dociąg"], 33130, "subst:sg:inst:m3"]			dociągiem	dociąg	sgjp	records	form
-doktoryzują	doktoryzować	fin:pl:ter:imperf.perf					0				[["doktoryzować"], 34858, "fin:pl:ter:imperf.perf"]			doktoryzują	doktoryzować	sgjp	records	form
-domacalnym	domacalny	adj:pl:dat:m1.m2.m3.f.n:pos					0				[["domacalny"], 33386, "adj:pl:dat:m1.m2.m3.f.n:pos"]			domacalnym	domacalny	sgjp	records	form
-domacalnym	domacalny	adj:sg:inst:m1.m2.m3.n:pos					0				[["domacalny"], 33386, "adj:sg:inst:m1.m2.m3.n:pos"]			domacalnym	domacalny	sgjp	records	form
-domacalnym	domacalny	adj:sg:loc:m1.m2.m3.n:pos					0				[["domacalny"], 33386, "adj:sg:loc:m1.m2.m3.n:pos"]			domacalnym	domacalny	sgjp	records	form
-niedopierającą	dopierać	pact:sg:acc.inst:f:imperf:neg					0				[["dopierać"], 34842, "pact:sg:acc.inst:f:imperf:neg"]			niedopierającą	dopierać	sgjp	records	form
-dorwany	dorwać	ppas:sg:acc:m3:perf:aff					0				[["dorwać"], 34842, "ppas:sg:acc:m3:perf:aff"]			dorwany	dorwać	sgjp	records	form
-dorwany	dorwać	ppas:sg:nom.voc:m1.m2.m3:perf:aff					0				[["dorwać"], 34970, "ppas:sg:nom.voc:m1.m2.m3:perf:aff"]			dorwany	dorwać	sgjp	records	form
-niedorzezującemu	dorzezywać	pact:sg:dat:m1.m2.m3.n:imperf:neg					0				[["dorzezywać"], 34842, "pact:sg:dat:m1.m2.m3.n:imperf:neg"]			niedorzezującemu	dorzezywać	sgjp	records	form
-dostukiwaniem	dostukiwać	ger:sg:inst:n:imperf:aff					0				[["dostukiwać"], 34842, "ger:sg:inst:n:imperf:aff"]			dostukiwaniem	dostukiwać	sgjp	records	form
-niedoznawane	doznawać	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:neg					0				[["doznawać"], 34842, "ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:neg"]			niedoznawane	doznawać	sgjp	records	form
-niedoznawane	doznawać	ppas:sg:nom.acc.voc:n:imperf:neg					0				[["doznawać"], 34842, "ppas:sg:nom.acc.voc:n:imperf:neg"]			niedoznawane	doznawać	sgjp	records	form
-niedumnieniom	dumnieć	ger:pl:dat:n:imperf:neg		rzad.			0				[["dumnieć"], 18458, "ger:pl:dat:n:imperf:neg"]			niedumnieniom	dumnieć	sgjp	records	form
-dwuśladowca	dwuśladowiec	subst:sg:gen.acc:m2		pot.			0				[["dwuśladowiec"], 33130, "subst:sg:gen.acc:m2"]			dwuśladowca	dwuśladowiec	sgjp	records	form
-dwuśladowca	dwuśladowiec	subst:sg:gen:m3					0				[["dwuśladowiec"], 33130, "subst:sg:gen:m3"]			dwuśladowca	dwuśladowiec	sgjp	records	form
-niedysymulowań	dysymulować	ger:pl:gen:n:imperf:neg		daw.			0				[["dysymulować"], 6170, "ger:pl:gen:n:imperf:neg"]			niedysymulowań	dysymulować	sgjp	records	form
-długosiodlankami	długosiodlanka	subst:pl:inst:f					0				[["długosiodlanka"], 33130, "subst:pl:inst:f"]			długosiodlankami	długosiodlanka	sgjp	records	form
-ekspansjonizmu	ekspansjonizm	subst:sg:gen:m3					0				[["ekspansjonizm"], 33130, "subst:sg:gen:m3"]			ekspansjonizmu	ekspansjonizm	sgjp	records	form
-eleniach	elenium	subst:pl:loc:n:ncol					0				[["elenium"], 33130, "subst:pl:loc:n:ncol"]			eleniach	elenium	sgjp	records	form
-eliminacja	eliminacja	subst:sg:nom:f					0				[["eliminacja"], 33130, "subst:sg:nom:f"]			eliminacja	eliminacja	sgjp	records	form
-elitarnych	elitarny	adj:pl:acc:m1:pos					0				[["elitarny"], 33386, "adj:pl:acc:m1:pos"]			elitarnych	elitarny	sgjp	records	form
-elitarnych	elitarny	adj:pl:gen:m1.m2.m3.f.n:pos					0				[["elitarny"], 33386, "adj:pl:gen:m1.m2.m3.f.n:pos"]			elitarnych	elitarny	sgjp	records	form
-elitarnych	elitarny	adj:pl:loc:m1.m2.m3.f.n:pos					0				[["elitarny"], 33386, "adj:pl:loc:m1.m2.m3.f.n:pos"]			elitarnych	elitarny	sgjp	records	form
-erytrejsko	erytrejski	adja					0				[["erytrejski"], 33386, "adja"]			erytrejsko	erytrejski	sgjp	records	form
-erytrejsko	erytrejsko	adv:pos					0				[["erytrejsko"], 33898, "adv:pos"]			erytrejsko	erytrejsko	sgjp	records	form
-etymologizować	etymologizować	inf:imperf		jęz.			0				[["etymologizować"], 34858, "inf:imperf"]			etymologizować	etymologizować	sgjp	records	form
-ewakuowałyście	ewakuować	praet:pl:m2.m3.f.n:sec:imperf.perf					0				[["ewakuować"], 34858, "praet:pl:m2.m3.f.n:sec:imperf.perf"]			ewakuowałyście	ewakuować	sgjp	records	form
-fanaberyjne	fanaberyjny	adj:pl:acc:m2.m3.f.n:pos					0				[["fanaberyjny"], 33386, "adj:pl:acc:m2.m3.f.n:pos"]			fanaberyjne	fanaberyjny	sgjp	records	form
-fanaberyjne	fanaberyjny	adj:pl:nom.voc:m2.m3.f.n:pos					0				[["fanaberyjny"], 33386, "adj:pl:nom.voc:m2.m3.f.n:pos"]			fanaberyjne	fanaberyjny	sgjp	records	form
-fanaberyjne	fanaberyjny	adj:sg:acc:n:pos					0				[["fanaberyjny"], 33386, "adj:sg:acc:n:pos"]			fanaberyjne	fanaberyjny	sgjp	records	form
-fanaberyjne	fanaberyjny	adj:sg:nom.voc:n:pos					0				[["fanaberyjny"], 33386, "adj:sg:nom.voc:n:pos"]			fanaberyjne	fanaberyjny	sgjp	records	form
-fiordzkiej	fiordzki	adj:sg:dat:f:pos					0				[["fiordzki"], 33386, "adj:sg:dat:f:pos"]			fiordzkiej	fiordzki	sgjp	records	form
-fiordzkiej	fiordzki	adj:sg:gen:f:pos					0				[["fiordzki"], 33386, "adj:sg:gen:f:pos"]			fiordzkiej	fiordzki	sgjp	records	form
-fiordzkiej	fiordzki	adj:sg:loc:f:pos					0				[["fiordzki"], 33386, "adj:sg:loc:f:pos"]			fiordzkiej	fiordzki	sgjp	records	form
-fortalicjom	fortalicja	subst:pl:dat:f					0				[["fortalicja"], 33130, "subst:pl:dat:f"]			fortalicjom	fortalicja	sgjp	records	form
-fosfatazom	fosfataza	subst:pl:dat:f					0				[["fosfataza"], 33130, "subst:pl:dat:f"]			fosfatazom	fosfataza	sgjp	records	form
-frygowata	frygowaty	adj:sg:nom.voc:f:pos					0				[["frygowaty"], 33386, "adj:sg:nom.voc:f:pos"]			frygowata	frygowaty	sgjp	records	form
-niegalaretowani	galaretować	ppas:pl:nom.voc:m1:imperf:neg					0				[["galaretować"], 34842, "ppas:pl:nom.voc:m1:imperf:neg"]			niegalaretowani	galaretować	sgjp	records	form
-geognostyczność	geognostyczność	subst:sg:acc:f		przest.			0				[["geognostyczność"], 4458, "subst:sg:acc:f"]			geognostyczność	geognostyczność	sgjp	records	form
-geognostyczność	geognostyczność	subst:sg:nom:f		przest.			0				[["geognostyczność"], 4458, "subst:sg:nom:f"]			geognostyczność	geognostyczność	sgjp	records	form
-gipsującą	gipsować	pact:sg:acc.inst:f:imperf:aff					0				[["gipsować"], 34842, "pact:sg:acc.inst:f:imperf:aff"]			gipsującą	gipsować	sgjp	records	form
-gogolinianki	gogolinianka	subst:pl:nom.acc.voc:f					0				[["gogolinianka"], 33130, "subst:pl:nom.acc.voc:f"]			gogolinianki	gogolinianka	sgjp	records	form
-gogolinianki	gogolinianka	subst:sg:gen:f					0				[["gogolinianka"], 33130, "subst:sg:gen:f"]			gogolinianki	gogolinianka	sgjp	records	form
-niegorliwień	gorliwić	ger:pl:gen:n:imperf:neg					0				[["gorliwić"], 34842, "ger:pl:gen:n:imperf:neg"]			niegorliwień	gorliwić	sgjp	records	form
-hagiograficzność	hagiograficzność	subst:sg:acc:f					0				[["hagiograficzność"], 33130, "subst:sg:acc:f"]			hagiograficzność	hagiograficzność	sgjp	records	form
-hagiograficzność	hagiograficzność	subst:sg:nom:f					0				[["hagiograficzność"], 33130, "subst:sg:nom:f"]			hagiograficzność	hagiograficzność	sgjp	records	form
-hramotą	hramota	subst:sg:inst:f		daw.			0				[["hramota"], 4458, "subst:sg:inst:f"]			hramotą	hramota	sgjp	records	form
-hulałom	hulać	praet:sg:n:pri:imperf					0				[["hulać"], 34858, "praet:sg:n:pri:imperf"]			hulałom	hulać	sgjp	records	form
-niehurtującym	hurtować	pact:pl:dat:m1.m2.m3.f.n:imperf:neg		daw.			0				[["hurtować"], 6170, "pact:pl:dat:m1.m2.m3.f.n:imperf:neg"]			niehurtującym	hurtować	sgjp	records	form
-niehurtującym	hurtować	pact:sg:inst.loc:m1.m2.m3.n:imperf:neg		daw.			0				[["hurtować"], 6170, "pact:sg:inst.loc:m1.m2.m3.n:imperf:neg"]			niehurtującym	hurtować	sgjp	records	form
-hydraulicznemu	hydrauliczny	adj:sg:dat:m1.m2.m3.n:pos					0				[["hydrauliczny"], 33386, "adj:sg:dat:m1.m2.m3.n:pos"]			hydraulicznemu	hydrauliczny	sgjp	records	form
-hydrolizowałobyś	hydrolizować	cond:sg:n:sec:imperf					0				[["hydrolizować"], 34858, "cond:sg:n:sec:imperf"]			hydrolizowałobyś	hydrolizować	sgjp	records	form
-imagista	imagista	subst:sg:nom:m1					0				[["imagista"], 33130, "subst:sg:nom:m1"]			imagista	imagista	sgjp	records	form
-infernalności	infernalność	subst:pl:gen:f					0				[["infernalność"], 33130, "subst:pl:gen:f"]			infernalności	infernalność	sgjp	records	form
-infernalności	infernalność	subst:pl:nom.acc.voc:f					0				[["infernalność"], 33130, "subst:pl:nom.acc.voc:f"]			infernalności	infernalność	sgjp	records	form
-infernalności	infernalność	subst:sg:dat.loc:f					0				[["infernalność"], 33130, "subst:sg:dat.loc:f"]			infernalności	infernalność	sgjp	records	form
-infernalności	infernalność	subst:sg:gen:f					0				[["infernalność"], 33130, "subst:sg:gen:f"]			infernalności	infernalność	sgjp	records	form
-infernalności	infernalność	subst:sg:voc:f					0				[["infernalność"], 33130, "subst:sg:voc:f"]			infernalności	infernalność	sgjp	records	form
-integracyjną	integracyjny	adj:sg:acc:f:pos					0				[["integracyjny"], 33386, "adj:sg:acc:f:pos"]			integracyjną	integracyjny	sgjp	records	form
-integracyjną	integracyjny	adj:sg:inst:f:pos					0				[["integracyjny"], 33386, "adj:sg:inst:f:pos"]			integracyjną	integracyjny	sgjp	records	form
-intensyfikowałobyś	intensyfikować	cond:sg:n:sec:imperf					0				[["intensyfikować"], 34858, "cond:sg:n:sec:imperf"]			intensyfikowałobyś	intensyfikować	sgjp	records	form
-internowaliście	internować	praet:pl:m1:sec:imperf.perf					0				[["internować"], 34858, "praet:pl:m1:sec:imperf.perf"]			internowaliście	internować	sgjp	records	form
-izotoniczność	izotoniczność	subst:sg:acc:f					0				[["izotoniczność"], 33130, "subst:sg:acc:f"]			izotoniczność	izotoniczność	sgjp	records	form
-izotoniczność	izotoniczność	subst:sg:nom:f					0				[["izotoniczność"], 33130, "subst:sg:nom:f"]			izotoniczność	izotoniczność	sgjp	records	form
-jednodaniowość	jednodaniowość	subst:sg:acc:f					0				[["jednodaniowość"], 33130, "subst:sg:acc:f"]			jednodaniowość	jednodaniowość	sgjp	records	form
-jednodaniowość	jednodaniowość	subst:sg:nom:f					0				[["jednodaniowość"], 33130, "subst:sg:nom:f"]			jednodaniowość	jednodaniowość	sgjp	records	form
-jednorożczan	jednorożczanin	subst:pl:gen.acc:m1					0				[["jednorożczanin"], 33130, "subst:pl:gen.acc:m1"]			jednorożczan	jednorożczanin	sgjp	records	form
-kablujcie	kablować	impt:pl:sec:imperf		pot.			0				[["kablować"], 34858, "impt:pl:sec:imperf"]			kablujcie	kablować	sgjp	records	form
-kalikowałbyś	kalikować	cond:sg:m1.m2.m3:sec:imperf					0				[["kalikować"], 34858, "cond:sg:m1.m2.m3:sec:imperf"]			kalikowałbyś	kalikować	sgjp	records	form
-klaustrofobiach	klaustrofobia	subst:pl:loc:f		med.			0				[["klaustrofobia"], 33130, "subst:pl:loc:f"]			klaustrofobiach	klaustrofobia	sgjp	records	form
-kloacznymi	kloaczny	adj:pl:inst:m1.m2.m3.f.n:pos					0				[["kloaczny"], 33386, "adj:pl:inst:m1.m2.m3.f.n:pos"]			kloacznymi	kloaczny	sgjp	records	form
-koksarzy	koksarz	subst:pl:gen.acc:m1					0				[["koksarz"], 33130, "subst:pl:gen.acc:m1"]			koksarzy	koksarz	sgjp	records	form
-kondorom	kondor	subst:pl:dat:m2		zool.			0				[["kondor"], 33130, "subst:pl:dat:m2"]			kondorom	kondor	sgjp	records	form
-koniecpolankę	koniecpolanka	subst:sg:acc:f					0				[["koniecpolanka"], 33130, "subst:sg:acc:f"]			koniecpolankę	koniecpolanka	sgjp	records	form
-kosmopolityzowałabym	kosmopolityzować	cond:sg:f:pri:imperf					0				[["kosmopolityzować"], 34858, "cond:sg:f:pri:imperf"]			kosmopolityzowałabym	kosmopolityzować	sgjp	records	form
-kozetek	kozetka	subst:pl:gen:f					0				[["kozetka"], 33130, "subst:pl:gen:f"]			kozetek	kozetka	sgjp	records	form
-kołowrotkami	kołowrotek	subst:pl:inst:m3					0				[["kołowrotek"], 33130, "subst:pl:inst:m3"]			kołowrotkami	kołowrotek	sgjp	records	form
-krochmaliłobym	krochmalić	cond:sg:n:pri:imperf					0				[["krochmalić"], 34858, "cond:sg:n:pri:imperf"]			krochmaliłobym	krochmalić	sgjp	records	form
-kruczoczarna	kruczoczarny	adj:sg:nom.voc:f:pos					0				[["kruczoczarny"], 33386, "adj:sg:nom.voc:f:pos"]			kruczoczarna	kruczoczarny	sgjp	records	form
-niekrzyknięcia	krzyknąć	ger:pl:nom.acc:n:perf:neg					0				[["krzyknąć"], 34842, "ger:pl:nom.acc:n:perf:neg"]			niekrzyknięcia	krzyknąć	sgjp	records	form
-niekrzyknięcia	krzyknąć	ger:sg:gen:n:perf:neg					0				[["krzyknąć"], 34842, "ger:sg:gen:n:perf:neg"]			niekrzyknięcia	krzyknąć	sgjp	records	form
-krzywinianach	krzywinianin	subst:pl:loc:m1					0				[["krzywinianin"], 33130, "subst:pl:loc:m1"]			krzywinianach	krzywinianin	sgjp	records	form
-króciznach	krócizna	subst:pl:loc:f					0				[["krócizna"], 33130, "subst:pl:loc:f"]			króciznach	krócizna	sgjp	records	form
-ksylitolu	ksylitol	subst:sg:gen:m3					0				[["ksylitol"], 33130, "subst:sg:gen:m3"]			ksylitolu	ksylitol	sgjp	records	form
-ksylitolu	ksylitol	subst:sg:loc:m3					0				[["ksylitol"], 33130, "subst:sg:loc:m3"]			ksylitolu	ksylitol	sgjp	records	form
-ksylitolu	ksylitol	subst:sg:voc:m3					0				[["ksylitol"], 33130, "subst:sg:voc:m3"]			ksylitolu	ksylitol	sgjp	records	form
-kumałoś	kumać	praet:sg:n:sec:imperf					0				[["kumać"], 34858, "praet:sg:n:sec:imperf"]			kumałoś	kumać	sgjp	records	form
-kumplującemu	kumplować	pact:sg:dat:m1.m2.m3.n:imperf:aff		pot.			0				[["kumplować"], 34842, "pact:sg:dat:m1.m2.m3.n:imperf:aff"]			kumplującemu	kumplować	sgjp	records	form
-kurwą	kurwa	subst:sg:inst:f		wulg.			0				[["kurwa"], 33130, "subst:sg:inst:f"]		S	kurwą	kurwa	sgjp	records	form
-nielazurującej	lazurować	pact:sg:gen.dat.loc:f:imperf:neg		bud.			0				[["lazurować"], 34842, "pact:sg:gen.dat.loc:f:imperf:neg"]			nielazurującej	lazurować	sgjp	records	form
-limitację	limitacja	subst:sg:acc:f					0				[["limitacja"], 33130, "subst:sg:acc:f"]			limitację	limitacja	sgjp	records	form
-makrosocjologio	makrosocjologia	subst:sg:voc:f					0				[["makrosocjologia"], 33130, "subst:sg:voc:f"]			makrosocjologio	makrosocjologia	sgjp	records	form
-malmie	malm	subst:sg:loc:m3		geol.			0				[["malm"], 33130, "subst:sg:loc:m3"]			malmie	malm	sgjp	records	form
-malmie	malm	subst:sg:voc:m3		geol.			0				[["malm"], 33130, "subst:sg:voc:m3"]			malmie	malm	sgjp	records	form
-maryniści	marynista	subst:pl:nom.voc:m1					0				[["marynista"], 33130, "subst:pl:nom.voc:m1"]			maryniści	marynista	sgjp	records	form
-matusinościom	matusiność	subst:pl:dat:f		przest.			0				[["matusiność"], 4458, "subst:pl:dat:f"]			matusinościom	matusiność	sgjp	records	form
-medytująca	medytować	pact:sg:nom.voc:f:imperf:aff					0				[["medytować"], 34842, "pact:sg:nom.voc:f:imperf:aff"]			medytująca	medytować	sgjp	records	form
-mierżąc	mierzić	pcon:imperf					0				[["mierzić"], 34858, "pcon:imperf"]			mierżąc	mierzić	sgjp	records	form
-minutowym	minutowy	adj:pl:dat:m1.m2.m3.f.n:pos					0				[["minutowy"], 33386, "adj:pl:dat:m1.m2.m3.f.n:pos"]			minutowym	minutowy	sgjp	records	form
-minutowym	minutowy	adj:sg:inst:m1.m2.m3.n:pos					0				[["minutowy"], 33386, "adj:sg:inst:m1.m2.m3.n:pos"]			minutowym	minutowy	sgjp	records	form
-minutowym	minutowy	adj:sg:loc:m1.m2.m3.n:pos					0				[["minutowy"], 33386, "adj:sg:loc:m1.m2.m3.n:pos"]			minutowym	minutowy	sgjp	records	form
-moherową	moherowy	adj:sg:acc:f:pos					0				[["moherowy"], 33386, "adj:sg:acc:f:pos"]			moherową	moherowy	sgjp	records	form
-moherową	moherowy	adj:sg:inst:f:pos					0				[["moherowy"], 33386, "adj:sg:inst:f:pos"]			moherową	moherowy	sgjp	records	form
-motorkami	motorek	subst:pl:inst:m3					0				[["motorek"], 33130, "subst:pl:inst:m3"]			motorkami	motorek	sgjp	records	form
-mułowości	mułowość	subst:pl:gen:f					0				[["mułowość"], 33130, "subst:pl:gen:f"]			mułowości	mułowość	sgjp	records	form
-mułowości	mułowość	subst:pl:nom.acc.voc:f					0				[["mułowość"], 33130, "subst:pl:nom.acc.voc:f"]			mułowości	mułowość	sgjp	records	form
-mułowości	mułowość	subst:sg:dat.loc:f					0				[["mułowość"], 33130, "subst:sg:dat.loc:f"]			mułowości	mułowość	sgjp	records	form
-mułowości	mułowość	subst:sg:gen:f					0				[["mułowość"], 33130, "subst:sg:gen:f"]			mułowości	mułowość	sgjp	records	form
-mułowości	mułowość	subst:sg:voc:f					0				[["mułowość"], 33130, "subst:sg:voc:f"]			mułowości	mułowość	sgjp	records	form
-nacelowywałom	nacelowywać	praet:sg:n:pri:imperf					0				[["nacelowywać"], 34858, "praet:sg:n:pri:imperf"]			nacelowywałom	nacelowywać	sgjp	records	form
-naciosami	nacios	subst:pl:inst:m3					0				[["nacios"], 33130, "subst:pl:inst:m3"]			naciosami	nacios	sgjp	records	form
-nadałaś	nadać	praet:sg:f:sec:perf					0				[["nadać"], 34858, "praet:sg:f:sec:perf"]			nadałaś	nadać	sgjp	records	form
-naddniówkę	naddniówka	subst:sg:acc:f					0				[["naddniówka"], 33130, "subst:sg:acc:f"]			naddniówkę	naddniówka	sgjp	records	form
-nadsadzałaby	nadsadzać	cond:sg:f:ter:imperf		daw.			0				[["nadsadzać"], 6186, "cond:sg:f:ter:imperf"]			nadsadzałaby	nadsadzać	sgjp	records	form
-nienadwijań	nadwijać	ger:pl:gen:n:imperf:neg		daw.			0				[["nadwijać"], 6170, "ger:pl:gen:n:imperf:neg"]			nienadwijań	nadwijać	sgjp	records	form
-nagniotłybyśmy	nagnieść	cond:pl:m2.m3.f.n:pri:perf					0				[["nagnieść"], 34858, "cond:pl:m2.m3.f.n:pri:perf"]			nagniotłybyśmy	nagnieść	sgjp	records	form
-namieszono	namiesić	imps:perf					0				[["namiesić"], 34858, "imps:perf"]			namieszono	namiesić	sgjp	records	form
-naporządziliście	naporządzić	praet:pl:m1:sec:perf		daw.			0				[["naporządzić"], 6186, "praet:pl:m1:sec:perf"]			naporządziliście	naporządzić	sgjp	records	form
-nienaprzyjmowanymi	naprzyjmować	ppas:pl:inst:m1.m2.m3.f.n:perf:neg					0				[["naprzyjmować"], 34842, "ppas:pl:inst:m1.m2.m3.f.n:perf:neg"]			nienaprzyjmowanymi	naprzyjmować	sgjp	records	form
-nasiedlająco	nasiedlać	pacta					0				[["nasiedlać"], 32794, "pacta"]			nasiedlająco	nasiedlać	sgjp	records	form
-nienasiąknięcia	nasiąknąć	ger:pl:nom.acc:n:perf:neg					0				[["nasiąknąć"], 34842, "ger:pl:nom.acc:n:perf:neg"]			nienasiąknięcia	nasiąknąć	sgjp	records	form
-nienasiąknięcia	nasiąknąć	ger:sg:gen:n:perf:neg					0				[["nasiąknąć"], 34842, "ger:sg:gen:n:perf:neg"]			nienasiąknięcia	nasiąknąć	sgjp	records	form
-natrząsaniom	natrząsać	ger:pl:dat:n:perf:aff					0				[["natrząsać"], 34842, "ger:pl:dat:n:perf:aff"]		Vp	natrząsaniom	natrząsać	sgjp	records	form
-natrząsaniom	natrząsać	ger:pl:dat:n:imperf:aff					0				[["natrząsać"], 34842, "ger:pl:dat:n:imperf:aff"]		Vi	natrząsaniom	natrząsać	sgjp	records	form
-natuptaniem	natuptać	ger:sg:inst:n:perf:aff					0				[["natuptać"], 34842, "ger:sg:inst:n:perf:aff"]			natuptaniem	natuptać	sgjp	records	form
-nawtrajałyby	nawtrajać	cond:pl:m2.m3.f.n:ter:perf					0				[["nawtrajać"], 34858, "cond:pl:m2.m3.f.n:ter:perf"]			nawtrajałyby	nawtrajać	sgjp	records	form
-nażartowania	nażartować	ger:pl:nom.acc:n:perf:aff					0				[["nażartować"], 34842, "ger:pl:nom.acc:n:perf:aff"]			nażartowania	nażartować	sgjp	records	form
-nażartowania	nażartować	ger:sg:gen:n:perf:aff					0				[["nażartować"], 34842, "ger:sg:gen:n:perf:aff"]			nażartowania	nażartować	sgjp	records	form
-nażętej	nażąć	ppas:sg:gen.dat.loc:f:perf:aff					0				[["nażąć"], 34842, "ppas:sg:gen.dat.loc:f:perf:aff"]			nażętej	nażąć	sgjp	records	form
-nieantenowatego	nieantenowaty	adj:sg:acc:m1.m2:pos					0				[["nieantenowaty"], 33386, "adj:sg:acc:m1.m2:pos"]			nieantenowatego	nieantenowaty	sgjp	records	form
-nieantenowatego	nieantenowaty	adj:sg:gen:m1.m2.m3.n:pos					0				[["nieantenowaty"], 33386, "adj:sg:gen:m1.m2.m3.n:pos"]			nieantenowatego	nieantenowaty	sgjp	records	form
-nieattyckościach	nieattyckość	subst:pl:loc:f					0				[["nieattyckość"], 33130, "subst:pl:loc:f"]			nieattyckościach	nieattyckość	sgjp	records	form
-nieburakowego	nieburakowy	adj:sg:acc:m1.m2:pos					0				[["nieburakowy"], 33386, "adj:sg:acc:m1.m2:pos"]			nieburakowego	nieburakowy	sgjp	records	form
-nieburakowego	nieburakowy	adj:sg:gen:m1.m2.m3.n:pos					0				[["nieburakowy"], 33386, "adj:sg:gen:m1.m2.m3.n:pos"]			nieburakowego	nieburakowy	sgjp	records	form
-niedankowickość	niedankowickość	subst:sg:acc:f					0				[["niedankowickość"], 33130, "subst:sg:acc:f"]			niedankowickość	niedankowickość	sgjp	records	form
-niedankowickość	niedankowickość	subst:sg:nom:f					0				[["niedankowickość"], 33130, "subst:sg:nom:f"]			niedankowickość	niedankowickość	sgjp	records	form
-niedetektywistycznym	niedetektywistyczny	adj:pl:dat:m1.m2.m3.f.n:pos					0				[["niedetektywistyczny"], 33386, "adj:pl:dat:m1.m2.m3.f.n:pos"]			niedetektywistycznym	niedetektywistyczny	sgjp	records	form
-niedetektywistycznym	niedetektywistyczny	adj:sg:inst:m1.m2.m3.n:pos					0				[["niedetektywistyczny"], 33386, "adj:sg:inst:m1.m2.m3.n:pos"]			niedetektywistycznym	niedetektywistyczny	sgjp	records	form
-niedetektywistycznym	niedetektywistyczny	adj:sg:loc:m1.m2.m3.n:pos					0				[["niedetektywistyczny"], 33386, "adj:sg:loc:m1.m2.m3.n:pos"]			niedetektywistycznym	niedetektywistyczny	sgjp	records	form
-niedomykalnymi	niedomykalny	adj:pl:inst:m1.m2.m3.f.n:pos					0				[["niedomykalny"], 33386, "adj:pl:inst:m1.m2.m3.f.n:pos"]			niedomykalnymi	niedomykalny	sgjp	records	form
-nieegzogamicznej	nieegzogamiczny	adj:sg:dat:f:pos					0				[["nieegzogamiczny"], 33386, "adj:sg:dat:f:pos"]			nieegzogamicznej	nieegzogamiczny	sgjp	records	form
-nieegzogamicznej	nieegzogamiczny	adj:sg:gen:f:pos					0				[["nieegzogamiczny"], 33386, "adj:sg:gen:f:pos"]			nieegzogamicznej	nieegzogamiczny	sgjp	records	form
-nieegzogamicznej	nieegzogamiczny	adj:sg:loc:f:pos					0				[["nieegzogamiczny"], 33386, "adj:sg:loc:f:pos"]			nieegzogamicznej	nieegzogamiczny	sgjp	records	form
-nieeskulapskościom	nieeskulapskość	subst:pl:dat:f					0				[["nieeskulapskość"], 33130, "subst:pl:dat:f"]			nieeskulapskościom	nieeskulapskość	sgjp	records	form
-niefarbistość	niefarbistość	subst:sg:acc:f					0				[["niefarbistość"], 33130, "subst:sg:acc:f"]			niefarbistość	niefarbistość	sgjp	records	form
-niefarbistość	niefarbistość	subst:sg:nom:f					0				[["niefarbistość"], 33130, "subst:sg:nom:f"]			niefarbistość	niefarbistość	sgjp	records	form
-niegoszczanowskiej	niegoszczanowski	adj:sg:dat:f:pos					0				[["niegoszczanowski"], 33386, "adj:sg:dat:f:pos"]			niegoszczanowskiej	niegoszczanowski	sgjp	records	form
-niegoszczanowskiej	niegoszczanowski	adj:sg:gen:f:pos					0				[["niegoszczanowski"], 33386, "adj:sg:gen:f:pos"]			niegoszczanowskiej	niegoszczanowski	sgjp	records	form
-niegoszczanowskiej	niegoszczanowski	adj:sg:loc:f:pos					0				[["niegoszczanowski"], 33386, "adj:sg:loc:f:pos"]			niegoszczanowskiej	niegoszczanowski	sgjp	records	form
-niegrubiańskimi	niegrubiański	adj:pl:inst:m1.m2.m3.f.n:pos					0				[["niegrubiański"], 33386, "adj:pl:inst:m1.m2.m3.f.n:pos"]			niegrubiańskimi	niegrubiański	sgjp	records	form
-niehepatologiczny	niehepatologiczny	adj:sg:acc:m3:pos					0				[["niehepatologiczny"], 33386, "adj:sg:acc:m3:pos"]			niehepatologiczny	niehepatologiczny	sgjp	records	form
-niehepatologiczny	niehepatologiczny	adj:sg:nom.voc:m1.m2.m3:pos					0				[["niehepatologiczny"], 33386, "adj:sg:nom.voc:m1.m2.m3:pos"]			niehepatologiczny	niehepatologiczny	sgjp	records	form
-nieherbowna	nieherbowny	adj:sg:nom.voc:f:pos					0				[["nieherbowny"], 33386, "adj:sg:nom.voc:f:pos"]			nieherbowna	nieherbowny	sgjp	records	form
-niehercyńskościami	niehercyńskość	subst:pl:inst:f					0				[["niehercyńskość"], 33130, "subst:pl:inst:f"]			niehercyńskościami	niehercyńskość	sgjp	records	form
-nieinicjatorską	nieinicjatorski	adj:sg:acc:f:pos					0				[["nieinicjatorski"], 33386, "adj:sg:acc:f:pos"]			nieinicjatorską	nieinicjatorski	sgjp	records	form
-nieinicjatorską	nieinicjatorski	adj:sg:inst:f:pos					0				[["nieinicjatorski"], 33386, "adj:sg:inst:f:pos"]			nieinicjatorską	nieinicjatorski	sgjp	records	form
-niejadliwa	niejadliwy	adj:sg:nom.voc:f:pos					0				[["niejadliwy"], 33386, "adj:sg:nom.voc:f:pos"]			niejadliwa	niejadliwy	sgjp	records	form
-niejarzębiatościom	niejarzębiatość	subst:pl:dat:f					0				[["niejarzębiatość"], 33130, "subst:pl:dat:f"]			niejarzębiatościom	niejarzębiatość	sgjp	records	form
-niekarteczkowym	niekarteczkowy	adj:pl:dat:m1.m2.m3.f.n:pos					0				[["niekarteczkowy"], 33386, "adj:pl:dat:m1.m2.m3.f.n:pos"]			niekarteczkowym	niekarteczkowy	sgjp	records	form
-niekarteczkowym	niekarteczkowy	adj:sg:inst:m1.m2.m3.n:pos					0				[["niekarteczkowy"], 33386, "adj:sg:inst:m1.m2.m3.n:pos"]			niekarteczkowym	niekarteczkowy	sgjp	records	form
-niekarteczkowym	niekarteczkowy	adj:sg:loc:m1.m2.m3.n:pos					0				[["niekarteczkowy"], 33386, "adj:sg:loc:m1.m2.m3.n:pos"]			niekarteczkowym	niekarteczkowy	sgjp	records	form
-niekaszemirskością	niekaszemirskość	subst:sg:inst:f					0				[["niekaszemirskość"], 33130, "subst:sg:inst:f"]			niekaszemirskością	niekaszemirskość	sgjp	records	form
-niekażdziutkości	niekażdziutkość	subst:pl:gen:f					0				[["niekażdziutkość"], 33130, "subst:pl:gen:f"]			niekażdziutkości	niekażdziutkość	sgjp	records	form
-niekażdziutkości	niekażdziutkość	subst:pl:nom.acc.voc:f					0				[["niekażdziutkość"], 33130, "subst:pl:nom.acc.voc:f"]			niekażdziutkości	niekażdziutkość	sgjp	records	form
-niekażdziutkości	niekażdziutkość	subst:sg:dat.loc:f					0				[["niekażdziutkość"], 33130, "subst:sg:dat.loc:f"]			niekażdziutkości	niekażdziutkość	sgjp	records	form
-niekażdziutkości	niekażdziutkość	subst:sg:gen:f					0				[["niekażdziutkość"], 33130, "subst:sg:gen:f"]			niekażdziutkości	niekażdziutkość	sgjp	records	form
-niekażdziutkości	niekażdziutkość	subst:sg:voc:f					0				[["niekażdziutkość"], 33130, "subst:sg:voc:f"]			niekażdziutkości	niekażdziutkość	sgjp	records	form
-niekupkowata	niekupkowaty	adj:sg:nom.voc:f:pos					0				[["niekupkowaty"], 33386, "adj:sg:nom.voc:f:pos"]			niekupkowata	niekupkowaty	sgjp	records	form
-niekwartetowościom	niekwartetowość	subst:pl:dat:f					0				[["niekwartetowość"], 33130, "subst:pl:dat:f"]			niekwartetowościom	niekwartetowość	sgjp	records	form
-niemęczelkowatym	niemęczelkowaty	adj:pl:dat:m1.m2.m3.f.n:pos					0				[["niemęczelkowaty"], 33386, "adj:pl:dat:m1.m2.m3.f.n:pos"]			niemęczelkowatym	niemęczelkowaty	sgjp	records	form
-niemęczelkowatym	niemęczelkowaty	adj:sg:inst:m1.m2.m3.n:pos					0				[["niemęczelkowaty"], 33386, "adj:sg:inst:m1.m2.m3.n:pos"]			niemęczelkowatym	niemęczelkowaty	sgjp	records	form
-niemęczelkowatym	niemęczelkowaty	adj:sg:loc:m1.m2.m3.n:pos					0				[["niemęczelkowaty"], 33386, "adj:sg:loc:m1.m2.m3.n:pos"]			niemęczelkowatym	niemęczelkowaty	sgjp	records	form
-niemłyńskości	niemłyńskość	subst:pl:gen:f					0				[["niemłyńskość"], 33130, "subst:pl:gen:f"]			niemłyńskości	niemłyńskość	sgjp	records	form
-niemłyńskości	niemłyńskość	subst:pl:nom.acc.voc:f					0				[["niemłyńskość"], 33130, "subst:pl:nom.acc.voc:f"]			niemłyńskości	niemłyńskość	sgjp	records	form
-niemłyńskości	niemłyńskość	subst:sg:dat.loc:f					0				[["niemłyńskość"], 33130, "subst:sg:dat.loc:f"]			niemłyńskości	niemłyńskość	sgjp	records	form
-niemłyńskości	niemłyńskość	subst:sg:gen:f					0				[["niemłyńskość"], 33130, "subst:sg:gen:f"]			niemłyńskości	niemłyńskość	sgjp	records	form
-niemłyńskości	niemłyńskość	subst:sg:voc:f					0				[["niemłyńskość"], 33130, "subst:sg:voc:f"]			niemłyńskości	niemłyńskość	sgjp	records	form
-nienastycznościach	nienastyczność	subst:pl:loc:f					0				[["nienastyczność"], 33130, "subst:pl:loc:f"]			nienastycznościach	nienastyczność	sgjp	records	form
-nienowodębskościom	nienowodębskość	subst:pl:dat:f					0				[["nienowodębskość"], 33130, "subst:pl:dat:f"]			nienowodębskościom	nienowodębskość	sgjp	records	form
-nieogniotęczowego	nieogniotęczowy	adj:sg:acc:m1.m2:pos					0				[["nieogniotęczowy"], 33386, "adj:sg:acc:m1.m2:pos"]			nieogniotęczowego	nieogniotęczowy	sgjp	records	form
-nieogniotęczowego	nieogniotęczowy	adj:sg:gen:m1.m2.m3.n:pos					0				[["nieogniotęczowy"], 33386, "adj:sg:gen:m1.m2.m3.n:pos"]			nieogniotęczowego	nieogniotęczowy	sgjp	records	form
-nieoleckich	nieolecki	adj:pl:acc:m1:pos					0				[["nieolecki"], 33386, "adj:pl:acc:m1:pos"]			nieoleckich	nieolecki	sgjp	records	form
-nieoleckich	nieolecki	adj:pl:gen:m1.m2.m3.f.n:pos					0				[["nieolecki"], 33386, "adj:pl:gen:m1.m2.m3.f.n:pos"]			nieoleckich	nieolecki	sgjp	records	form
-nieoleckich	nieolecki	adj:pl:loc:m1.m2.m3.f.n:pos					0				[["nieolecki"], 33386, "adj:pl:loc:m1.m2.m3.f.n:pos"]			nieoleckich	nieolecki	sgjp	records	form
-nieopolskościom	nieopolskość	subst:pl:dat:f					0				[["nieopolskość"], 33130, "subst:pl:dat:f"]			nieopolskościom	nieopolskość	sgjp	records	form
-niepamirskimi	niepamirski	adj:pl:inst:m1.m2.m3.f.n:pos					0				[["niepamirski"], 33386, "adj:pl:inst:m1.m2.m3.f.n:pos"]			niepamirskimi	niepamirski	sgjp	records	form
-niepasznością	niepaszność	subst:sg:inst:f					0				[["niepaszność"], 33130, "subst:sg:inst:f"]			niepasznością	niepaszność	sgjp	records	form
-niepasztuńskościach	niepasztuńskość	subst:pl:loc:f					0				[["niepasztuńskość"], 33130, "subst:pl:loc:f"]			niepasztuńskościach	niepasztuńskość	sgjp	records	form
-niepeperowscy	niepeperowski	adj:pl:nom.voc:m1:pos					0				[["niepeperowski"], 33386, "adj:pl:nom.voc:m1:pos"]			niepeperowscy	niepeperowski	sgjp	records	form
-niepostyliońskich	niepostylioński	adj:pl:acc:m1:pos					0				[["niepostylioński"], 33386, "adj:pl:acc:m1:pos"]			niepostyliońskich	niepostylioński	sgjp	records	form
-niepostyliońskich	niepostylioński	adj:pl:gen:m1.m2.m3.f.n:pos					0				[["niepostylioński"], 33386, "adj:pl:gen:m1.m2.m3.f.n:pos"]			niepostyliońskich	niepostylioński	sgjp	records	form
-niepostyliońskich	niepostylioński	adj:pl:loc:m1.m2.m3.f.n:pos					0				[["niepostylioński"], 33386, "adj:pl:loc:m1.m2.m3.f.n:pos"]			niepostyliońskich	niepostylioński	sgjp	records	form
-niepromowy	niepromowy	adj:sg:acc:m3:pos					0				[["niepromowy"], 33386, "adj:sg:acc:m3:pos"]			niepromowy	niepromowy	sgjp	records	form
-niepromowy	niepromowy	adj:sg:nom.voc:m1.m2.m3:pos					0				[["niepromowy"], 33386, "adj:sg:nom.voc:m1.m2.m3:pos"]			niepromowy	niepromowy	sgjp	records	form
-niepskowskości	niepskowskość	subst:pl:gen:f					0				[["niepskowskość"], 33130, "subst:pl:gen:f"]			niepskowskości	niepskowskość	sgjp	records	form
-niepskowskości	niepskowskość	subst:pl:nom.acc.voc:f					0				[["niepskowskość"], 33130, "subst:pl:nom.acc.voc:f"]			niepskowskości	niepskowskość	sgjp	records	form
-niepskowskości	niepskowskość	subst:sg:dat.loc:f					0				[["niepskowskość"], 33130, "subst:sg:dat.loc:f"]			niepskowskości	niepskowskość	sgjp	records	form
-niepskowskości	niepskowskość	subst:sg:gen:f					0				[["niepskowskość"], 33130, "subst:sg:gen:f"]			niepskowskości	niepskowskość	sgjp	records	form
-niepskowskości	niepskowskość	subst:sg:voc:f					0				[["niepskowskość"], 33130, "subst:sg:voc:f"]			niepskowskości	niepskowskość	sgjp	records	form
-nierozbiegowymi	nierozbiegowy	adj:pl:inst:m1.m2.m3.f.n:pos					0				[["nierozbiegowy"], 33386, "adj:pl:inst:m1.m2.m3.f.n:pos"]			nierozbiegowymi	nierozbiegowy	sgjp	records	form
-nierynsztunkowego	nierynsztunkowy	adj:sg:acc:m1.m2:pos					0				[["nierynsztunkowy"], 33386, "adj:sg:acc:m1.m2:pos"]			nierynsztunkowego	nierynsztunkowy	sgjp	records	form
-nierynsztunkowego	nierynsztunkowy	adj:sg:gen:m1.m2.m3.n:pos					0				[["nierynsztunkowy"], 33386, "adj:sg:gen:m1.m2.m3.n:pos"]			nierynsztunkowego	nierynsztunkowy	sgjp	records	form
-nierównoletniego	nierównoletni	adj:sg:acc:m1.m2:pos					0				[["nierównoletni"], 33386, "adj:sg:acc:m1.m2:pos"]			nierównoletniego	nierównoletni	sgjp	records	form
-nierównoletniego	nierównoletni	adj:sg:gen:m1.m2.m3.n:pos					0				[["nierównoletni"], 33386, "adj:sg:gen:m1.m2.m3.n:pos"]			nierównoletniego	nierównoletni	sgjp	records	form
-nieskromniuteńkim	nieskromniuteńki	adj:pl:dat:m1.m2.m3.f.n:pos					0				[["nieskromniuteńki"], 33386, "adj:pl:dat:m1.m2.m3.f.n:pos"]			nieskromniuteńkim	nieskromniuteńki	sgjp	records	form
-nieskromniuteńkim	nieskromniuteńki	adj:sg:inst:m1.m2.m3.n:pos					0				[["nieskromniuteńki"], 33386, "adj:sg:inst:m1.m2.m3.n:pos"]			nieskromniuteńkim	nieskromniuteńki	sgjp	records	form
-nieskromniuteńkim	nieskromniuteńki	adj:sg:loc:m1.m2.m3.n:pos					0				[["nieskromniuteńki"], 33386, "adj:sg:loc:m1.m2.m3.n:pos"]			nieskromniuteńkim	nieskromniuteńki	sgjp	records	form
-niestarokatolickimi	niestarokatolicki	adj:pl:inst:m1.m2.m3.f.n:pos					0				[["niestarokatolicki"], 33386, "adj:pl:inst:m1.m2.m3.f.n:pos"]			niestarokatolickimi	niestarokatolicki	sgjp	records	form
-niestawropolskości	niestawropolskość	subst:pl:gen:f					0				[["niestawropolskość"], 33130, "subst:pl:gen:f"]			niestawropolskości	niestawropolskość	sgjp	records	form
-niestawropolskości	niestawropolskość	subst:pl:nom.acc.voc:f					0				[["niestawropolskość"], 33130, "subst:pl:nom.acc.voc:f"]			niestawropolskości	niestawropolskość	sgjp	records	form
-niestawropolskości	niestawropolskość	subst:sg:dat.loc:f					0				[["niestawropolskość"], 33130, "subst:sg:dat.loc:f"]			niestawropolskości	niestawropolskość	sgjp	records	form
-niestawropolskości	niestawropolskość	subst:sg:gen:f					0				[["niestawropolskość"], 33130, "subst:sg:gen:f"]			niestawropolskości	niestawropolskość	sgjp	records	form
-niestawropolskości	niestawropolskość	subst:sg:voc:f					0				[["niestawropolskość"], 33130, "subst:sg:voc:f"]			niestawropolskości	niestawropolskość	sgjp	records	form
-niestykowościach	niestykowość	subst:pl:loc:f					0				[["niestykowość"], 33130, "subst:pl:loc:f"]			niestykowościach	niestykowość	sgjp	records	form
-niesusieckich	niesusiecki	adj:pl:acc:m1:pos					0				[["niesusiecki"], 33386, "adj:pl:acc:m1:pos"]			niesusieckich	niesusiecki	sgjp	records	form
-niesusieckich	niesusiecki	adj:pl:gen:m1.m2.m3.f.n:pos					0				[["niesusiecki"], 33386, "adj:pl:gen:m1.m2.m3.f.n:pos"]			niesusieckich	niesusiecki	sgjp	records	form
-niesusieckich	niesusiecki	adj:pl:loc:m1.m2.m3.f.n:pos					0				[["niesusiecki"], 33386, "adj:pl:loc:m1.m2.m3.f.n:pos"]			niesusieckich	niesusiecki	sgjp	records	form
-niesybilijskość	niesybilijskość	subst:sg:acc:f					0				[["niesybilijskość"], 33130, "subst:sg:acc:f"]			niesybilijskość	niesybilijskość	sgjp	records	form
-niesybilijskość	niesybilijskość	subst:sg:nom:f					0				[["niesybilijskość"], 33130, "subst:sg:nom:f"]			niesybilijskość	niesybilijskość	sgjp	records	form
-niesześćgraniastą	niesześćgraniasty	adj:sg:acc:f:pos					0				[["niesześćgraniasty"], 33386, "adj:sg:acc:f:pos"]			niesześćgraniastą	niesześćgraniasty	sgjp	records	form
-niesześćgraniastą	niesześćgraniasty	adj:sg:inst:f:pos					0				[["niesześćgraniasty"], 33386, "adj:sg:inst:f:pos"]			niesześćgraniastą	niesześćgraniasty	sgjp	records	form
-niesztubacko	niesztubacko	adv:pos					0				[["niesztubacko"], 33898, "adv:pos"]			niesztubacko	niesztubacko	sgjp	records	form
-niesławuckościami	niesławuckość	subst:pl:inst:f					0				[["niesławuckość"], 33130, "subst:pl:inst:f"]			niesławuckościami	niesławuckość	sgjp	records	form
-nieteoriomodelowym	nieteoriomodelowy	adj:pl:dat:m1.m2.m3.f.n:pos					0				[["nieteoriomodelowy"], 33386, "adj:pl:dat:m1.m2.m3.f.n:pos"]			nieteoriomodelowym	nieteoriomodelowy	sgjp	records	form
-nieteoriomodelowym	nieteoriomodelowy	adj:sg:inst:m1.m2.m3.n:pos					0				[["nieteoriomodelowy"], 33386, "adj:sg:inst:m1.m2.m3.n:pos"]			nieteoriomodelowym	nieteoriomodelowy	sgjp	records	form
-nieteoriomodelowym	nieteoriomodelowy	adj:sg:loc:m1.m2.m3.n:pos					0				[["nieteoriomodelowy"], 33386, "adj:sg:loc:m1.m2.m3.n:pos"]			nieteoriomodelowym	nieteoriomodelowy	sgjp	records	form
-nieugaszonych	nieugaszony	adj:pl:acc:m1:pos					0				[["nieugaszony"], 33386, "adj:pl:acc:m1:pos"]			nieugaszonych	nieugaszony	sgjp	records	form
-nieugaszonych	nieugaszony	adj:pl:gen:m1.m2.m3.f.n:pos					0				[["nieugaszony"], 33386, "adj:pl:gen:m1.m2.m3.f.n:pos"]			nieugaszonych	nieugaszony	sgjp	records	form
-nieugaszonych	nieugaszony	adj:pl:loc:m1.m2.m3.f.n:pos					0				[["nieugaszony"], 33386, "adj:pl:loc:m1.m2.m3.f.n:pos"]			nieugaszonych	nieugaszony	sgjp	records	form
-nieujednanych	nieujednany	adj:pl:acc:m1:pos					0				[["nieujednany"], 33386, "adj:pl:acc:m1:pos"]			nieujednanych	nieujednany	sgjp	records	form
-nieujednanych	nieujednany	adj:pl:gen:m1.m2.m3.f.n:pos					0				[["nieujednany"], 33386, "adj:pl:gen:m1.m2.m3.f.n:pos"]			nieujednanych	nieujednany	sgjp	records	form
-nieujednanych	nieujednany	adj:pl:loc:m1.m2.m3.f.n:pos					0				[["nieujednany"], 33386, "adj:pl:loc:m1.m2.m3.f.n:pos"]			nieujednanych	nieujednany	sgjp	records	form
-niewewnątrzrodzinnościach	niewewnątrzrodzinność	subst:pl:loc:f					0				[["niewewnątrzrodzinność"], 33130, "subst:pl:loc:f"]			niewewnątrzrodzinnościach	niewewnątrzrodzinność	sgjp	records	form
-niewilkołaczym	niewilkołaczy	adj:pl:dat:m1.m2.m3.f.n:pos					0				[["niewilkołaczy"], 33386, "adj:pl:dat:m1.m2.m3.f.n:pos"]			niewilkołaczym	niewilkołaczy	sgjp	records	form
-niewilkołaczym	niewilkołaczy	adj:sg:inst:m1.m2.m3.n:pos					0				[["niewilkołaczy"], 33386, "adj:sg:inst:m1.m2.m3.n:pos"]			niewilkołaczym	niewilkołaczy	sgjp	records	form
-niewilkołaczym	niewilkołaczy	adj:sg:loc:m1.m2.m3.n:pos					0				[["niewilkołaczy"], 33386, "adj:sg:loc:m1.m2.m3.n:pos"]			niewilkołaczym	niewilkołaczy	sgjp	records	form
-niewykreślnością	niewykreślność	subst:sg:inst:f					0				[["niewykreślność"], 33130, "subst:sg:inst:f"]			niewykreślnością	niewykreślność	sgjp	records	form
-niezaalpejskościach	niezaalpejskość	subst:pl:loc:f					0				[["niezaalpejskość"], 33130, "subst:pl:loc:f"]			niezaalpejskościach	niezaalpejskość	sgjp	records	form
-niezdrajczościach	niezdrajczość	subst:pl:loc:f					0				[["niezdrajczość"], 33130, "subst:pl:loc:f"]			niezdrajczościach	niezdrajczość	sgjp	records	form
-nieziemną	nieziemny	adj:sg:acc:f:pos					0				[["nieziemny"], 33386, "adj:sg:acc:f:pos"]			nieziemną	nieziemny	sgjp	records	form
-nieziemną	nieziemny	adj:sg:inst:f:pos					0				[["nieziemny"], 33386, "adj:sg:inst:f:pos"]			nieziemną	nieziemny	sgjp	records	form
-nieśmiałkami	nieśmiałek	subst:pl:inst:m1		rzad.			0				[["nieśmiałek"], 16746, "subst:pl:inst:m1"]			nieśmiałkami	nieśmiałek	sgjp	records	form
-nieżywokostnych	nieżywokostny	adj:pl:acc:m1:pos					0				[["nieżywokostny"], 33386, "adj:pl:acc:m1:pos"]			nieżywokostnych	nieżywokostny	sgjp	records	form
-nieżywokostnych	nieżywokostny	adj:pl:gen:m1.m2.m3.f.n:pos					0				[["nieżywokostny"], 33386, "adj:pl:gen:m1.m2.m3.f.n:pos"]			nieżywokostnych	nieżywokostny	sgjp	records	form
-nieżywokostnych	nieżywokostny	adj:pl:loc:m1.m2.m3.f.n:pos					0				[["nieżywokostny"], 33386, "adj:pl:loc:m1.m2.m3.f.n:pos"]			nieżywokostnych	nieżywokostny	sgjp	records	form
-nieżółtodziobym	nieżółtodzioby	adj:pl:dat:m1.m2.m3.f.n:pos					0				[["nieżółtodzioby"], 33386, "adj:pl:dat:m1.m2.m3.f.n:pos"]			nieżółtodziobym	nieżółtodzioby	sgjp	records	form
-nieżółtodziobym	nieżółtodzioby	adj:sg:inst:m1.m2.m3.n:pos					0				[["nieżółtodzioby"], 33386, "adj:sg:inst:m1.m2.m3.n:pos"]			nieżółtodziobym	nieżółtodzioby	sgjp	records	form
-nieżółtodziobym	nieżółtodzioby	adj:sg:loc:m1.m2.m3.n:pos					0				[["nieżółtodzioby"], 33386, "adj:sg:loc:m1.m2.m3.n:pos"]			nieżółtodziobym	nieżółtodzioby	sgjp	records	form
-nonsensowną	nonsensowny	adj:sg:acc:f:pos					0				[["nonsensowny"], 33386, "adj:sg:acc:f:pos"]			nonsensowną	nonsensowny	sgjp	records	form
-nonsensowną	nonsensowny	adj:sg:inst:f:pos					0				[["nonsensowny"], 33386, "adj:sg:inst:f:pos"]			nonsensowną	nonsensowny	sgjp	records	form
-norkach	norka	subst:pl:loc:f					0				[["norka"], 33130, "subst:pl:loc:f"]			norkach	norka	sgjp	records	form
-norkach	norki	subst:pl:loc:n:pt					0				[["norki"], 33130, "subst:pl:loc:n:pt"]			norkach	norki	sgjp	records	form
-nieobeszczanym	obeszczać	ppas:pl:dat:m1.m2.m3.f.n:perf:neg		pot.			0				[["obeszczać"], 34842, "ppas:pl:dat:m1.m2.m3.f.n:perf:neg"]			nieobeszczanym	obeszczać	sgjp	records	form
-nieobeszczanym	obeszczać	ppas:sg:inst.loc:m1.m2.m3.n:perf:neg		pot.			0				[["obeszczać"], 34842, "ppas:sg:inst.loc:m1.m2.m3.n:perf:neg"]			nieobeszczanym	obeszczać	sgjp	records	form
-obstukiwaliby	obstukiwać	cond:pl:m1:ter:imperf					0				[["obstukiwać"], 34858, "cond:pl:m1:ter:imperf"]			obstukiwaliby	obstukiwać	sgjp	records	form
-oburkniętą	oburknąć	ppas:sg:acc.inst:f:perf:aff					0				[["oburknąć"], 34842, "ppas:sg:acc.inst:f:perf:aff"]			oburkniętą	oburknąć	sgjp	records	form
-obwałowałam	obwałować	praet:sg:f:pri:perf					0				[["obwałować"], 34858, "praet:sg:f:pri:perf"]			obwałowałam	obwałować	sgjp	records	form
-ochełznany	ochełznać	ppas:sg:acc:m3:perf:aff		daw.			0				[["ochełznać"], 6170, "ppas:sg:acc:m3:perf:aff"]			ochełznany	ochełznać	sgjp	records	form
-ochełznany	ochełznać	ppas:sg:nom.voc:m1.m2.m3:perf:aff		daw.			0				[["ochełznać"], 6298, "ppas:sg:nom.voc:m1.m2.m3:perf:aff"]			ochełznany	ochełznać	sgjp	records	form
-ocukrowywanemu	ocukrowywać	ppas:sg:dat:m1.m2.m3.n:imperf:aff					0				[["ocukrowywać"], 34842, "ppas:sg:dat:m1.m2.m3.n:imperf:aff"]			ocukrowywanemu	ocukrowywać	sgjp	records	form
-ocynkowałybyśmy	ocynkować	cond:pl:m2.m3.f.n:pri:perf					0				[["ocynkować"], 34858, "cond:pl:m2.m3.f.n:pri:perf"]			ocynkowałybyśmy	ocynkować	sgjp	records	form
-oczarowcem	oczarowiec	subst:sg:inst:m2		pot.			0				[["oczarowiec"], 33130, "subst:sg:inst:m2"]			oczarowcem	oczarowiec	sgjp	records	form
-oczarowcem	oczarowiec	subst:sg:inst:m3					0				[["oczarowiec"], 33130, "subst:sg:inst:m3"]			oczarowcem	oczarowiec	sgjp	records	form
-odbanalniłby	odbanalnić	cond:sg:m1.m2.m3:ter:perf					0				[["odbanalnić"], 34858, "cond:sg:m1.m2.m3:ter:perf"]			odbanalniłby	odbanalnić	sgjp	records	form
-odcinkowemu	odcinkowy	adj:sg:dat:m1.m2.m3.n:pos					0				[["odcinkowy"], 33386, "adj:sg:dat:m1.m2.m3.n:pos"]			odcinkowemu	odcinkowy	sgjp	records	form
-odciosywałby	odciosywać	cond:sg:m1.m2.m3:ter:imperf					0				[["odciosywać"], 34858, "cond:sg:m1.m2.m3:ter:imperf"]			odciosywałby	odciosywać	sgjp	records	form
-odczesywania	odczesywać	ger:pl:nom.acc:n:imperf:aff					0				[["odczesywać"], 34842, "ger:pl:nom.acc:n:imperf:aff"]			odczesywania	odczesywać	sgjp	records	form
-odczesywania	odczesywać	ger:sg:gen:n:imperf:aff					0				[["odczesywać"], 34842, "ger:sg:gen:n:imperf:aff"]			odczesywania	odczesywać	sgjp	records	form
-odkiblowywała	odkiblowywać	praet:sg:f:imperf		pot.			0				[["odkiblowywać"], 34858, "praet:sg:f:imperf"]			odkiblowywała	odkiblowywać	sgjp	records	form
-odkiblowywała	odkiblowywać	praet:sg:f:ter:imperf		pot.			0				[["odkiblowywać"], 34858, "praet:sg:f:ter:imperf"]			odkiblowywała	odkiblowywać	sgjp	records	form
-odprowadzinom	odprowadziny	subst:pl:dat:n:pt		przest.			0				[["odprowadziny"], 4458, "subst:pl:dat:n:pt"]			odprowadzinom	odprowadziny	sgjp	records	form
-odrętwiały	odrętwiać	praet:pl:m2.m3.f.n:imperf		przest.			0				[["odrętwiać"], 6186, "praet:pl:m2.m3.f.n:imperf"]			odrętwiały	odrętwiać	sgjp	records	form
-odrętwiały	odrętwiać	praet:pl:m2.m3.f.n:ter:imperf		przest.			0				[["odrętwiać"], 6186, "praet:pl:m2.m3.f.n:ter:imperf"]			odrętwiały	odrętwiać	sgjp	records	form
-odrętwiały	odrętwiały	adj:sg:acc:m3:pos					0				[["odrętwiały"], 33386, "adj:sg:acc:m3:pos"]			odrętwiały	odrętwiały	sgjp	records	form
-odrętwiały	odrętwiały	adj:sg:nom.voc:m1.m2.m3:pos					0				[["odrętwiały"], 33386, "adj:sg:nom.voc:m1.m2.m3:pos"]			odrętwiały	odrętwiały	sgjp	records	form
-odrętwiały	odrętwieć	praet:pl:m2.m3.f.n:perf					0				[["odrętwieć"], 34858, "praet:pl:m2.m3.f.n:perf"]			odrętwiały	odrętwieć	sgjp	records	form
-odrętwiały	odrętwieć	praet:pl:m2.m3.f.n:ter:perf					0				[["odrętwieć"], 34858, "praet:pl:m2.m3.f.n:ter:perf"]			odrętwiały	odrętwieć	sgjp	records	form
-nieodtaczającym	odtaczać	pact:pl:dat:m1.m2.m3.f.n:imperf:neg					0				[["odtaczać"], 34842, "pact:pl:dat:m1.m2.m3.f.n:imperf:neg"]			nieodtaczającym	odtaczać	sgjp	records	form
-nieodtaczającym	odtaczać	pact:sg:inst.loc:m1.m2.m3.n:imperf:neg					0				[["odtaczać"], 34842, "pact:sg:inst.loc:m1.m2.m3.n:imperf:neg"]			nieodtaczającym	odtaczać	sgjp	records	form
-odtentegowujące	odtentegowywać	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff		rzad.			0				[["odtentegowywać"], 18458, "pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff"]			odtentegowujące	odtentegowywać	sgjp	records	form
-odtentegowujące	odtentegowywać	pact:sg:nom.acc.voc:n:imperf:aff		rzad.			0				[["odtentegowywać"], 18458, "pact:sg:nom.acc.voc:n:imperf:aff"]			odtentegowujące	odtentegowywać	sgjp	records	form
-okrutniejszymi	okrutny	adj:pl:inst:m1.m2.m3.f.n:com					0				[["okrutny"], 33386, "adj:pl:inst:m1.m2.m3.f.n:com"]			okrutniejszymi	okrutny	sgjp	records	form
-olicowaniem	olicować	ger:sg:inst:n:perf:aff					0				[["olicować"], 34842, "ger:sg:inst:n:perf:aff"]			olicowaniem	olicować	sgjp	records	form
-olszniakom	olszniak	subst:pl:dat:m3		przest.			0				[["olszniak"], 4458, "subst:pl:dat:m3"]			olszniakom	olszniak	sgjp	records	form
-nieomatulenia	omatulić	ger:pl:nom.acc:n:perf:neg		gwar.			0				[["omatulić"], 10266, "ger:pl:nom.acc:n:perf:neg"]			nieomatulenia	omatulić	sgjp	records	form
-nieomatulenia	omatulić	ger:sg:gen:n:perf:neg		gwar.			0				[["omatulić"], 10266, "ger:sg:gen:n:perf:neg"]			nieomatulenia	omatulić	sgjp	records	form
-omokach	omok	subst:pl:loc:m3					0				[["omok"], 33130, "subst:pl:loc:m3"]			omokach	omok	sgjp	records	form
-omurowywały	omurowywać	praet:pl:m2.m3.f.n:imperf					0				[["omurowywać"], 34858, "praet:pl:m2.m3.f.n:imperf"]			omurowywały	omurowywać	sgjp	records	form
-omurowywały	omurowywać	praet:pl:m2.m3.f.n:ter:imperf					0				[["omurowywać"], 34858, "praet:pl:m2.m3.f.n:ter:imperf"]			omurowywały	omurowywać	sgjp	records	form
-oologią	oologia	subst:sg:inst:f					0				[["oologia"], 33130, "subst:sg:inst:f"]			oologią	oologia	sgjp	records	form
-nieopiekowaniem	opiekować	ger:sg:inst:n:imperf:neg					0				[["opiekować"], 34842, "ger:sg:inst:n:imperf:neg"]			nieopiekowaniem	opiekować	sgjp	records	form
-opisach	opis	subst:pl:loc:m3					0				[["opis"], 33130, "subst:pl:loc:m3"]			opisach	opis	sgjp	records	form
-oprzelibyśmy	oprzeć	cond:pl:m1:pri:perf		rzad.			0				[["oprzeć"], 18474, "cond:pl:m1:pri:perf"]		Vp~zeję	oprzelibyśmy	oprzeć	sgjp	records	form
-oprzędłybyśmy	oprząść	cond:pl:m2.m3.f.n:pri:perf					0				[["oprząść"], 34858, "cond:pl:m2.m3.f.n:pri:perf"]			oprzędłybyśmy	oprząść	sgjp	records	form
-oscylacjami	oscylacja	subst:pl:inst:f					0				[["oscylacja"], 33130, "subst:pl:inst:f"]			oscylacjami	oscylacja	sgjp	records	form
-nieotargiwanym	otargiwać	ppas:pl:dat:m1.m2.m3.f.n:imperf:neg					0				[["otargiwać"], 34842, "ppas:pl:dat:m1.m2.m3.f.n:imperf:neg"]			nieotargiwanym	otargiwać	sgjp	records	form
-nieotargiwanym	otargiwać	ppas:sg:inst.loc:m1.m2.m3.n:imperf:neg					0				[["otargiwać"], 34842, "ppas:sg:inst.loc:m1.m2.m3.n:imperf:neg"]			nieotargiwanym	otargiwać	sgjp	records	form
-ottońskiej	ottoński	adj:sg:dat:f:pos					0				[["ottoński"], 33386, "adj:sg:dat:f:pos"]			ottońskiej	ottoński	sgjp	records	form
-ottońskiej	ottoński	adj:sg:gen:f:pos					0				[["ottoński"], 33386, "adj:sg:gen:f:pos"]			ottońskiej	ottoński	sgjp	records	form
-ottońskiej	ottoński	adj:sg:loc:f:pos					0				[["ottoński"], 33386, "adj:sg:loc:f:pos"]			ottońskiej	ottoński	sgjp	records	form
-owłaszasz	owłaszać	fin:sg:sec:imperf		rzad.			0				[["owłaszać"], 18474, "fin:sg:sec:imperf"]			owłaszasz	owłaszać	sgjp	records	form
-papainie	papaina	subst:sg:dat.loc:f					0				[["papaina"], 33130, "subst:sg:dat.loc:f"]			papainie	papaina	sgjp	records	form
-papierkomanij	papierkomania	subst:pl:gen:f		arch.|char.			0				[["papierkomania"], 4458, "subst:pl:gen:f"]			papierkomanij	papierkomania	sgjp	records	form
-pawłosiowianin	pawłosiowianin	subst:sg:nom:m1					0				[["pawłosiowianin"], 33130, "subst:sg:nom:m1"]			pawłosiowianin	pawłosiowianin	sgjp	records	form
-peireskii	peireskia	subst:pl:gen:f		hom.			0				[["peireskia"], 33130, "subst:pl:gen:f"]			peireskii	peireskia	sgjp	records	form
-peireskii	peireskia	subst:sg:dat.loc:f					0				[["peireskia"], 33130, "subst:sg:dat.loc:f"]			peireskii	peireskia	sgjp	records	form
-peireskii	peireskia	subst:sg:gen:f					0				[["peireskia"], 33130, "subst:sg:gen:f"]			peireskii	peireskia	sgjp	records	form
-najpewniejszymi	pewny	adj:pl:inst:m1.m2.m3.f.n:sup					0				[["pewny"], 33386, "adj:pl:inst:m1.m2.m3.f.n:sup"]			najpewniejszymi	pewny	sgjp	records	form
-piratowałybyśmy	piratować	cond:pl:m2.m3.f.n:pri:imperf					0				[["piratować"], 34858, "cond:pl:m2.m3.f.n:pri:imperf"]			piratowałybyśmy	piratować	sgjp	records	form
-piukałyby	piukać	cond:pl:m2.m3.f.n:ter:imperf					0				[["piukać"], 34858, "cond:pl:m2.m3.f.n:ter:imperf"]			piukałyby	piukać	sgjp	records	form
-niepiętrzącemu	piętrzyć	pact:sg:dat:m1.m2.m3.n:imperf:neg					0				[["piętrzyć"], 34842, "pact:sg:dat:m1.m2.m3.n:imperf:neg"]			niepiętrzącemu	piętrzyć	sgjp	records	form
-nieplastrującej	plastrować	pact:sg:gen.dat.loc:f:imperf:neg		rzad.			0				[["plastrować"], 18458, "pact:sg:gen.dat.loc:f:imperf:neg"]			nieplastrującej	plastrować	sgjp	records	form
-pobożniejąco	pobożnieć	pacta					0				[["pobożnieć"], 32794, "pacta"]			pobożniejąco	pobożnieć	sgjp	records	form
-pocertujmy	pocertować	impt:pl:pri:perf					0				[["pocertować"], 34858, "impt:pl:pri:perf"]			pocertujmy	pocertować	sgjp	records	form
-pochwytałbym	pochwytać	cond:sg:m1.m2.m3:pri:perf					0				[["pochwytać"], 34858, "cond:sg:m1.m2.m3:pri:perf"]			pochwytałbym	pochwytać	sgjp	records	form
-pocmentarny	pocmentarny	adj:sg:acc:m3:pos					0				[["pocmentarny"], 33386, "adj:sg:acc:m3:pos"]			pocmentarny	pocmentarny	sgjp	records	form
-pocmentarny	pocmentarny	adj:sg:nom.voc:m1.m2.m3:pos					0				[["pocmentarny"], 33386, "adj:sg:nom.voc:m1.m2.m3:pos"]			pocmentarny	pocmentarny	sgjp	records	form
-podkolorowanej	podkolorować	ppas:sg:gen.dat.loc:f:perf:aff					0				[["podkolorować"], 34842, "ppas:sg:gen.dat.loc:f:perf:aff"]			podkolorowanej	podkolorować	sgjp	records	form
-niepodlewającymi	podlewać	pact:pl:inst:m1.m2.m3.f.n:imperf:neg					0				[["podlewać"], 34842, "pact:pl:inst:m1.m2.m3.f.n:imperf:neg"]			niepodlewającymi	podlewać	sgjp	records	form
-podmarznąłeś	podmarznąć	praet:sg:m1.m2.m3:sec:perf		rzad.			0				[["podmarznąć"], 18474, "praet:sg:m1.m2.m3:sec:perf"]			podmarznąłeś	podmarznąć	sgjp	records	form
-podmiatałyśmy	podmiatać	praet:pl:m2.m3.f.n:pri:imperf					0				[["podmiatać"], 34858, "praet:pl:m2.m3.f.n:pri:imperf"]			podmiatałyśmy	podmiatać	sgjp	records	form
-podostawał	podostawać	praet:sg:m1.m2.m3:perf					0				[["podostawać"], 34858, "praet:sg:m1.m2.m3:perf"]			podostawał	podostawać	sgjp	records	form
-podostawał	podostawać	praet:sg:m1.m2.m3:ter:perf					0				[["podostawać"], 34858, "praet:sg:m1.m2.m3:ter:perf"]			podostawał	podostawać	sgjp	records	form
-niepodpisaniu	podpisać	ger:sg:dat.loc:n:perf:neg					0				[["podpisać"], 34842, "ger:sg:dat.loc:n:perf:neg"]			niepodpisaniu	podpisać	sgjp	records	form
-podrażniałeś	podrażniać	praet:sg:m1.m2.m3:sec:imperf					0				[["podrażniać"], 34858, "praet:sg:m1.m2.m3:sec:imperf"]			podrażniałeś	podrażniać	sgjp	records	form
-podręczenia	podręczyć	ger:pl:nom.acc:n:perf:aff					0				[["podręczyć"], 34842, "ger:pl:nom.acc:n:perf:aff"]			podręczenia	podręczyć	sgjp	records	form
-podręczenia	podręczyć	ger:sg:gen:n:perf:aff					0				[["podręczyć"], 34842, "ger:sg:gen:n:perf:aff"]			podręczenia	podręczyć	sgjp	records	form
-podsmarowaniach	podsmarować	ger:pl:loc:n:perf:aff					0				[["podsmarować"], 34842, "ger:pl:loc:n:perf:aff"]			podsmarowaniach	podsmarować	sgjp	records	form
-niepodszeptaniu	podszeptać	ger:sg:dat.loc:n:perf:neg					0				[["podszeptać"], 34842, "ger:sg:dat.loc:n:perf:neg"]			niepodszeptaniu	podszeptać	sgjp	records	form
-podśpiewalibyśmy	podśpiewać	cond:pl:m1:pri:perf		rzad.			0				[["podśpiewać"], 18474, "cond:pl:m1:pri:perf"]			podśpiewalibyśmy	podśpiewać	sgjp	records	form
-pokrewnienia	pokrewnić	ger:pl:nom.acc:n:imperf.perf:aff		daw.			0				[["pokrewnić"], 6170, "ger:pl:nom.acc:n:imperf.perf:aff"]			pokrewnienia	pokrewnić	sgjp	records	form
-pokrewnienia	pokrewnić	ger:sg:gen:n:imperf.perf:aff		daw.			0				[["pokrewnić"], 6170, "ger:sg:gen:n:imperf.perf:aff"]			pokrewnienia	pokrewnić	sgjp	records	form
-pokrzepiłom	pokrzepić	praet:sg:n:pri:perf					0				[["pokrzepić"], 34858, "praet:sg:n:pri:perf"]			pokrzepiłom	pokrzepić	sgjp	records	form
-niepokwikiwań	pokwikiwać	ger:pl:gen:n:imperf:neg					0				[["pokwikiwać"], 34842, "ger:pl:gen:n:imperf:neg"]			niepokwikiwań	pokwikiwać	sgjp	records	form
-pomasowani	pomasować	ppas:pl:nom.voc:m1:perf:aff					0				[["pomasować"], 34842, "ppas:pl:nom.voc:m1:perf:aff"]			pomasowani	pomasować	sgjp	records	form
-pomidorowy	pomidorowy	adj:sg:acc:m3:pos					0				[["pomidorowy"], 33386, "adj:sg:acc:m3:pos"]			pomidorowy	pomidorowy	sgjp	records	form
-pomidorowy	pomidorowy	adj:sg:nom.voc:m1.m2.m3:pos					0				[["pomidorowy"], 33386, "adj:sg:nom.voc:m1.m2.m3:pos"]			pomidorowy	pomidorowy	sgjp	records	form
-ponowić	ponowić	inf:perf					0				[["ponowić"], 34858, "inf:perf"]			ponowić	ponowić	sgjp	records	form
-poobmiatałybyśmy	poobmiatać	cond:pl:m2.m3.f.n:pri:perf					0				[["poobmiatać"], 34858, "cond:pl:m2.m3.f.n:pri:perf"]			poobmiatałybyśmy	poobmiatać	sgjp	records	form
-poobniżałybyśmy	poobniżać	cond:pl:m2.m3.f.n:pri:perf					0				[["poobniżać"], 34858, "cond:pl:m2.m3.f.n:pri:perf"]			poobniżałybyśmy	poobniżać	sgjp	records	form
-porobionemu	porobić	ppas:sg:dat:m1.m2.m3.n:perf:aff					0				[["porobić"], 34842, "ppas:sg:dat:m1.m2.m3.n:perf:aff"]			porobionemu	porobić	sgjp	records	form
-portiernie	portiernia	subst:pl:nom.acc.voc:f					0				[["portiernia"], 33130, "subst:pl:nom.acc.voc:f"]			portiernie	portiernia	sgjp	records	form
-nieposkubań	poskubać	ger:pl:gen:n:perf:neg					0				[["poskubać"], 34842, "ger:pl:gen:n:perf:neg"]			nieposkubań	poskubać	sgjp	records	form
-pousypianiach	pousypiać	ger:pl:loc:n:perf:aff					0				[["pousypiać"], 34842, "ger:pl:loc:n:perf:aff"]			pousypianiach	pousypiać	sgjp	records	form
-powykrywaniach	powykrywać	ger:pl:loc:n:perf:aff					0				[["powykrywać"], 34842, "ger:pl:loc:n:perf:aff"]			powykrywaniach	powykrywać	sgjp	records	form
-niepowyszukiwanej	powyszukiwać	ppas:sg:gen.dat.loc:f:perf:neg					0				[["powyszukiwać"], 34842, "ppas:sg:gen.dat.loc:f:perf:neg"]			niepowyszukiwanej	powyszukiwać	sgjp	records	form
-pozesuwaniu	pozesuwać	ger:sg:dat.loc:n:perf:aff					0				[["pozesuwać"], 34842, "ger:sg:dat.loc:n:perf:aff"]			pozesuwaniu	pozesuwać	sgjp	records	form
-pozwiększałby	pozwiększać	cond:sg:m1.m2.m3:ter:perf					0				[["pozwiększać"], 34858, "cond:sg:m1.m2.m3:ter:perf"]			pozwiększałby	pozwiększać	sgjp	records	form
-pośmierdywaliśmy	pośmierdywać	praet:pl:m1:pri:imperf					0				[["pośmierdywać"], 34858, "praet:pl:m1:pri:imperf"]			pośmierdywaliśmy	pośmierdywać	sgjp	records	form
-pożądliwymi	pożądliwy	adj:pl:inst:m1.m2.m3.f.n:pos					0				[["pożądliwy"], 33386, "adj:pl:inst:m1.m2.m3.f.n:pos"]			pożądliwymi	pożądliwy	sgjp	records	form
-praktyczno	praktyczny	adja					0				[["praktyczny"], 33386, "adja"]			praktyczno	praktyczny	sgjp	records	form
-prawdziła	prawdzić	praet:sg:f:imperf		daw.			0				[["prawdzić"], 6186, "praet:sg:f:imperf"]			prawdziła	prawdzić	sgjp	records	form
-prawdziła	prawdzić	praet:sg:f:ter:imperf		daw.			0				[["prawdzić"], 6186, "praet:sg:f:ter:imperf"]			prawdziła	prawdzić	sgjp	records	form
-problematyzują	problematyzować	fin:pl:ter:imperf					0				[["problematyzować"], 34858, "fin:pl:ter:imperf"]			problematyzują	problematyzować	sgjp	records	form
-propylen	propylen	subst:sg:nom.acc:m3					0				[["propylen"], 33130, "subst:sg:nom.acc:m3"]			propylen	propylen	sgjp	records	form
-przeakcentowałby	przeakcentować	cond:sg:m1.m2.m3:ter:perf					0				[["przeakcentować"], 34858, "cond:sg:m1.m2.m3:ter:perf"]			przeakcentowałby	przeakcentować	sgjp	records	form
-nieprzebolana	przeboleć	ppas:sg:nom.voc:f:perf:neg					0				[["przeboleć"], 34842, "ppas:sg:nom.voc:f:perf:neg"]			nieprzebolana	przeboleć	sgjp	records	form
-przeciwzmarszczkowych	przeciwzmarszczkowy	adj:pl:acc:m1:pos					0				[["przeciwzmarszczkowy"], 33386, "adj:pl:acc:m1:pos"]			przeciwzmarszczkowych	przeciwzmarszczkowy	sgjp	records	form
-przeciwzmarszczkowych	przeciwzmarszczkowy	adj:pl:gen:m1.m2.m3.f.n:pos					0				[["przeciwzmarszczkowy"], 33386, "adj:pl:gen:m1.m2.m3.f.n:pos"]			przeciwzmarszczkowych	przeciwzmarszczkowy	sgjp	records	form
-przeciwzmarszczkowych	przeciwzmarszczkowy	adj:pl:loc:m1.m2.m3.f.n:pos					0				[["przeciwzmarszczkowy"], 33386, "adj:pl:loc:m1.m2.m3.f.n:pos"]			przeciwzmarszczkowych	przeciwzmarszczkowy	sgjp	records	form
-nieprzeczuwaniach	przeczuwać	ger:pl:loc:n:perf:neg					0				[["przeczuwać"], 34842, "ger:pl:loc:n:perf:neg"]		Vp	nieprzeczuwaniach	przeczuwać	sgjp	records	form
-nieprzeczuwaniach	przeczuwać	ger:pl:loc:n:imperf:neg					0				[["przeczuwać"], 34842, "ger:pl:loc:n:imperf:neg"]		Vi	nieprzeczuwaniach	przeczuwać	sgjp	records	form
-nieprzedrylowania	przedrylować	ger:pl:nom.acc:n:perf:neg					0				[["przedrylować"], 34842, "ger:pl:nom.acc:n:perf:neg"]			nieprzedrylowania	przedrylować	sgjp	records	form
-nieprzedrylowania	przedrylować	ger:sg:gen:n:perf:neg					0				[["przedrylować"], 34842, "ger:sg:gen:n:perf:neg"]			nieprzedrylowania	przedrylować	sgjp	records	form
-przedryndaj	przedryndać	impt:sg:sec:perf					0				[["przedryndać"], 34858, "impt:sg:sec:perf"]			przedryndaj	przedryndać	sgjp	records	form
-nieprzegarniętemu	przegarnąć	ppas:sg:dat:m1.m2.m3.n:perf:neg					0				[["przegarnąć"], 34842, "ppas:sg:dat:m1.m2.m3.n:perf:neg"]			nieprzegarniętemu	przegarnąć	sgjp	records	form
-przegotowałybyśmy	przegotować	cond:pl:m2.m3.f.n:pri:perf					0				[["przegotować"], 34858, "cond:pl:m2.m3.f.n:pri:perf"]			przegotowałybyśmy	przegotować	sgjp	records	form
-nieprzegłosowanemu	przegłosować	ppas:sg:dat:m1.m2.m3.n:perf:neg					0				[["przegłosować"], 34842, "ppas:sg:dat:m1.m2.m3.n:perf:neg"]			nieprzegłosowanemu	przegłosować	sgjp	records	form
-przejaśniającymi	przejaśniać	pact:pl:inst:m1.m2.m3.f.n:imperf:aff					0				[["przejaśniać"], 34842, "pact:pl:inst:m1.m2.m3.f.n:imperf:aff"]			przejaśniającymi	przejaśniać	sgjp	records	form
-przekierowujące	przekierowywać	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff					0				[["przekierowywać"], 34842, "pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff"]			przekierowujące	przekierowywać	sgjp	records	form
-przekierowujące	przekierowywać	pact:sg:nom.acc.voc:n:imperf:aff					0				[["przekierowywać"], 34842, "pact:sg:nom.acc.voc:n:imperf:aff"]			przekierowujące	przekierowywać	sgjp	records	form
-przeklętników	przeklętnik	subst:pl:gen.acc:m1		przest.			0				[["przeklętnik"], 4458, "subst:pl:gen.acc:m1"]			przeklętników	przeklętnik	sgjp	records	form
-przekochawszy	przekochać	pant:perf		daw.			0				[["przekochać"], 6186, "pant:perf"]			przekochawszy	przekochać	sgjp	records	form
-przeorganizujesz	przeorganizować	fin:sg:sec:perf					0				[["przeorganizować"], 34858, "fin:sg:sec:perf"]			przeorganizujesz	przeorganizować	sgjp	records	form
-przepoczwarczyłybyśmy	przepoczwarczyć	cond:pl:m2.m3.f.n:pri:perf					0				[["przepoczwarczyć"], 34858, "cond:pl:m2.m3.f.n:pri:perf"]			przepoczwarczyłybyśmy	przepoczwarczyć	sgjp	records	form
-przesypiającymi	przesypiać	pact:pl:inst:m1.m2.m3.f.n:imperf:aff					0				[["przesypiać"], 34842, "pact:pl:inst:m1.m2.m3.f.n:imperf:aff"]			przesypiającymi	przesypiać	sgjp	records	form
-przesypywanie	przesypywać	ger:sg:nom.acc:n:imperf:aff					0				[["przesypywać"], 34970, "ger:sg:nom.acc:n:imperf:aff"]			przesypywanie	przesypywać	sgjp	records	form
-prześwitywaniach	prześwitywać	ger:pl:loc:n:imperf:aff					0				[["prześwitywać"], 34842, "ger:pl:loc:n:imperf:aff"]			prześwitywaniach	prześwitywać	sgjp	records	form
-przychrzaniałbyś	przychrzaniać	cond:sg:m1.m2.m3:sec:imperf		pot.			0				[["przychrzaniać"], 34858, "cond:sg:m1.m2.m3:sec:imperf"]			przychrzaniałbyś	przychrzaniać	sgjp	records	form
-nieprzydepnięci	przydepnąć	ppas:pl:nom.voc:m1:perf:neg					0				[["przydepnąć"], 34842, "ppas:pl:nom.voc:m1:perf:neg"]			nieprzydepnięci	przydepnąć	sgjp	records	form
-nieprzydeptaniach	przydeptać	ger:pl:loc:n:perf:neg					0				[["przydeptać"], 34842, "ger:pl:loc:n:perf:neg"]			nieprzydeptaniach	przydeptać	sgjp	records	form
-przykazałyby	przykazać	cond:pl:m2.m3.f.n:ter:perf					0				[["przykazać"], 34858, "cond:pl:m2.m3.f.n:ter:perf"]			przykazałyby	przykazać	sgjp	records	form
-przylizałbyś	przylizać	cond:sg:m1.m2.m3:sec:perf					0				[["przylizać"], 34858, "cond:sg:m1.m2.m3:sec:perf"]			przylizałbyś	przylizać	sgjp	records	form
-nieprzyskrzybane	przyskrzybać	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:neg		rzad.			0				[["przyskrzybać"], 18458, "ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:neg"]			nieprzyskrzybane	przyskrzybać	sgjp	records	form
-nieprzyskrzybane	przyskrzybać	ppas:sg:nom.acc.voc:n:imperf:neg		rzad.			0				[["przyskrzybać"], 18458, "ppas:sg:nom.acc.voc:n:imperf:neg"]			nieprzyskrzybane	przyskrzybać	sgjp	records	form
-przyskrzynianego	przyskrzyniać	ppas:sg:acc:m1.m2:imperf:aff					0				[["przyskrzyniać"], 34842, "ppas:sg:acc:m1.m2:imperf:aff"]			przyskrzynianego	przyskrzyniać	sgjp	records	form
-przyskrzynianego	przyskrzyniać	ppas:sg:gen:m1.m2.m3.n:imperf:aff					0				[["przyskrzyniać"], 34842, "ppas:sg:gen:m1.m2.m3.n:imperf:aff"]			przyskrzynianego	przyskrzyniać	sgjp	records	form
-przysposobionościach	przysposobioność	subst:pl:loc:f					0				[["przysposobioność"], 33130, "subst:pl:loc:f"]			przysposobionościach	przysposobioność	sgjp	records	form
-przyzywną	przyzywny	adj:sg:acc:f:pos		daw.			0				[["przyzywny"], 4714, "adj:sg:acc:f:pos"]			przyzywną	przyzywny	sgjp	records	form
-przyzywną	przyzywny	adj:sg:inst:f:pos		daw.			0				[["przyzywny"], 4714, "adj:sg:inst:f:pos"]			przyzywną	przyzywny	sgjp	records	form
-nieprzyśmierzenie	przyśmierzyć	ger:sg:nom.acc:n:perf:neg		daw.			0				[["przyśmierzyć"], 6298, "ger:sg:nom.acc:n:perf:neg"]			nieprzyśmierzenie	przyśmierzyć	sgjp	records	form
-pysznogłówce	pysznogłówka	subst:sg:dat.loc:f					0				[["pysznogłówka"], 33130, "subst:sg:dat.loc:f"]			pysznogłówce	pysznogłówka	sgjp	records	form
-późnobarokowymi	późnobarokowy	adj:pl:inst:m1.m2.m3.f.n:pos					0				[["późnobarokowy"], 33386, "adj:pl:inst:m1.m2.m3.f.n:pos"]			późnobarokowymi	późnobarokowy	sgjp	records	form
-pępawami	pępawa	subst:pl:inst:f					0				[["pępawa"], 33130, "subst:pl:inst:f"]			pępawami	pępawa	sgjp	records	form
-pętlę	pętla	subst:sg:acc:f					0				[["pętla"], 33130, "subst:sg:acc:f"]			pętlę	pętla	sgjp	records	form
-płaśnie	płaśnia	subst:pl:nom.acc.voc:f					0				[["płaśnia"], 33130, "subst:pl:nom.acc.voc:f"]			płaśnie	płaśnia	sgjp	records	form
-płaśnie	płaśń	subst:pl:nom.acc.voc:f					0				[["płaśń"], 33130, "subst:pl:nom.acc.voc:f"]			płaśnie	płaśń	sgjp	records	form
-radiosygnał	radiosygnał	subst:sg:nom.acc:m3					0				[["radiosygnał"], 33130, "subst:sg:nom.acc:m3"]			radiosygnał	radiosygnał	sgjp	records	form
-raglanie	raglan	subst:sg:loc:m3					0				[["raglan"], 33130, "subst:sg:loc:m3"]			raglanie	raglan	sgjp	records	form
-raglanie	raglan	subst:sg:voc:m3					0				[["raglan"], 33130, "subst:sg:voc:m3"]			raglanie	raglan	sgjp	records	form
-rdzennych	rdzenny	adj:pl:acc:m1:pos					0				[["rdzenny"], 33386, "adj:pl:acc:m1:pos"]			rdzennych	rdzenny	sgjp	records	form
-rdzennych	rdzenny	adj:pl:gen:m1.m2.m3.f.n:pos					0				[["rdzenny"], 33386, "adj:pl:gen:m1.m2.m3.f.n:pos"]			rdzennych	rdzenny	sgjp	records	form
-rdzennych	rdzenny	adj:pl:loc:m1.m2.m3.f.n:pos					0				[["rdzenny"], 33386, "adj:pl:loc:m1.m2.m3.f.n:pos"]			rdzennych	rdzenny	sgjp	records	form
-reaktywne	reaktywny	adj:pl:acc:m2.m3.f.n:pos					0				[["reaktywny"], 33386, "adj:pl:acc:m2.m3.f.n:pos"]			reaktywne	reaktywny	sgjp	records	form
-reaktywne	reaktywny	adj:pl:nom.voc:m2.m3.f.n:pos					0				[["reaktywny"], 33386, "adj:pl:nom.voc:m2.m3.f.n:pos"]			reaktywne	reaktywny	sgjp	records	form
-reaktywne	reaktywny	adj:sg:acc:n:pos					0				[["reaktywny"], 33386, "adj:sg:acc:n:pos"]			reaktywne	reaktywny	sgjp	records	form
-reaktywne	reaktywny	adj:sg:nom.voc:n:pos					0				[["reaktywny"], 33386, "adj:sg:nom.voc:n:pos"]			reaktywne	reaktywny	sgjp	records	form
-rozbrzęczające	rozbrzęczać	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff					0				[["rozbrzęczać"], 34842, "pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff"]			rozbrzęczające	rozbrzęczać	sgjp	records	form
-rozbrzęczające	rozbrzęczać	pact:sg:nom.acc.voc:n:imperf:aff					0				[["rozbrzęczać"], 34842, "pact:sg:nom.acc.voc:n:imperf:aff"]			rozbrzęczające	rozbrzęczać	sgjp	records	form
-rozdrabnialibyście	rozdrabniać	cond:pl:m1:sec:imperf					0				[["rozdrabniać"], 34858, "cond:pl:m1:sec:imperf"]			rozdrabnialibyście	rozdrabniać	sgjp	records	form
-rozdysponowują	rozdysponowywać	fin:pl:ter:imperf					0				[["rozdysponowywać"], 34858, "fin:pl:ter:imperf"]			rozdysponowują	rozdysponowywać	sgjp	records	form
-rozdzwanianie	rozdzwaniać	ger:sg:nom.acc:n:imperf:aff					0				[["rozdzwaniać"], 34970, "ger:sg:nom.acc:n:imperf:aff"]			rozdzwanianie	rozdzwaniać	sgjp	records	form
-nierozepchanie	rozepchać	ger:sg:nom.acc:n:perf:neg					0				[["rozepchać"], 34970, "ger:sg:nom.acc:n:perf:neg"]			nierozepchanie	rozepchać	sgjp	records	form
-rozgotowywania	rozgotowywać	ger:pl:nom.acc:n:imperf:aff					0				[["rozgotowywać"], 34842, "ger:pl:nom.acc:n:imperf:aff"]			rozgotowywania	rozgotowywać	sgjp	records	form
-rozgotowywania	rozgotowywać	ger:sg:gen:n:imperf:aff					0				[["rozgotowywać"], 34842, "ger:sg:gen:n:imperf:aff"]			rozgotowywania	rozgotowywać	sgjp	records	form
-nierozjazgotanie	rozjazgotać	ger:sg:nom.acc:n:perf:neg					0				[["rozjazgotać"], 34970, "ger:sg:nom.acc:n:perf:neg"]			nierozjazgotanie	rozjazgotać	sgjp	records	form
-rozkruszająca	rozkruszać	pact:sg:nom.voc:f:imperf:aff					0				[["rozkruszać"], 34842, "pact:sg:nom.voc:f:imperf:aff"]			rozkruszająca	rozkruszać	sgjp	records	form
-nierozpatrzeniu	rozpatrzeć	ger:sg:dat.loc:n:perf:neg		rzad.			0				[["rozpatrzeć"], 18458, "ger:sg:dat.loc:n:perf:neg"]			nierozpatrzeniu	rozpatrzeć	sgjp	records	form
-nierozpatrzeniu	rozpatrzyć	ger:sg:dat.loc:n:perf:neg					0				[["rozpatrzyć"], 34842, "ger:sg:dat.loc:n:perf:neg"]			nierozpatrzeniu	rozpatrzyć	sgjp	records	form
-nierozplakatowywanego	rozplakatowywać	ppas:sg:acc:m1.m2:imperf:neg					0				[["rozplakatowywać"], 34842, "ppas:sg:acc:m1.m2:imperf:neg"]			nierozplakatowywanego	rozplakatowywać	sgjp	records	form
-nierozplakatowywanego	rozplakatowywać	ppas:sg:gen:m1.m2.m3.n:imperf:neg					0				[["rozplakatowywać"], 34842, "ppas:sg:gen:m1.m2.m3.n:imperf:neg"]			nierozplakatowywanego	rozplakatowywać	sgjp	records	form
-rozpuszczalne	rozpuszczalny	adj:pl:acc:m2.m3.f.n:pos					0				[["rozpuszczalny"], 33386, "adj:pl:acc:m2.m3.f.n:pos"]			rozpuszczalne	rozpuszczalny	sgjp	records	form
-rozpuszczalne	rozpuszczalny	adj:pl:nom.voc:m2.m3.f.n:pos					0				[["rozpuszczalny"], 33386, "adj:pl:nom.voc:m2.m3.f.n:pos"]			rozpuszczalne	rozpuszczalny	sgjp	records	form
-rozpuszczalne	rozpuszczalny	adj:sg:acc:n:pos					0				[["rozpuszczalny"], 33386, "adj:sg:acc:n:pos"]			rozpuszczalne	rozpuszczalny	sgjp	records	form
-rozpuszczalne	rozpuszczalny	adj:sg:nom.voc:n:pos					0				[["rozpuszczalny"], 33386, "adj:sg:nom.voc:n:pos"]			rozpuszczalne	rozpuszczalny	sgjp	records	form
-rozpłatywało	rozpłatywać	praet:sg:n:imperf					0				[["rozpłatywać"], 34858, "praet:sg:n:imperf"]			rozpłatywało	rozpłatywać	sgjp	records	form
-rozpłatywało	rozpłatywać	praet:sg:n:ter:imperf					0				[["rozpłatywać"], 34858, "praet:sg:n:ter:imperf"]			rozpłatywało	rozpłatywać	sgjp	records	form
-nierozryglowanie	rozryglować	ger:sg:nom.acc:n:perf:neg		przest.			0				[["rozryglować"], 6298, "ger:sg:nom.acc:n:perf:neg"]			nierozryglowanie	rozryglować	sgjp	records	form
-nierozrysowanym	rozrysować	ppas:pl:dat:m1.m2.m3.f.n:perf:neg					0				[["rozrysować"], 34842, "ppas:pl:dat:m1.m2.m3.f.n:perf:neg"]			nierozrysowanym	rozrysować	sgjp	records	form
-nierozrysowanym	rozrysować	ppas:sg:inst.loc:m1.m2.m3.n:perf:neg					0				[["rozrysować"], 34842, "ppas:sg:inst.loc:m1.m2.m3.n:perf:neg"]			nierozrysowanym	rozrysować	sgjp	records	form
-ryboznawczości	ryboznawczość	subst:pl:gen:f					0				[["ryboznawczość"], 33130, "subst:pl:gen:f"]			ryboznawczości	ryboznawczość	sgjp	records	form
-ryboznawczości	ryboznawczość	subst:pl:nom.acc.voc:f					0				[["ryboznawczość"], 33130, "subst:pl:nom.acc.voc:f"]			ryboznawczości	ryboznawczość	sgjp	records	form
-ryboznawczości	ryboznawczość	subst:sg:dat.loc:f					0				[["ryboznawczość"], 33130, "subst:sg:dat.loc:f"]			ryboznawczości	ryboznawczość	sgjp	records	form
-ryboznawczości	ryboznawczość	subst:sg:gen:f					0				[["ryboznawczość"], 33130, "subst:sg:gen:f"]			ryboznawczości	ryboznawczość	sgjp	records	form
-ryboznawczości	ryboznawczość	subst:sg:voc:f					0				[["ryboznawczość"], 33130, "subst:sg:voc:f"]			ryboznawczości	ryboznawczość	sgjp	records	form
-sadyzmy	sadyzm	subst:pl:nom.acc.voc:m3					0				[["sadyzm"], 33130, "subst:pl:nom.acc.voc:m3"]			sadyzmy	sadyzm	sgjp	records	form
-samowarowego	samowarowy	adj:sg:acc:m1.m2:pos					0				[["samowarowy"], 33386, "adj:sg:acc:m1.m2:pos"]			samowarowego	samowarowy	sgjp	records	form
-samowarowego	samowarowy	adj:sg:gen:m1.m2.m3.n:pos					0				[["samowarowy"], 33386, "adj:sg:gen:m1.m2.m3.n:pos"]			samowarowego	samowarowy	sgjp	records	form
-senami	sen	subst:pl:inst:m2		monet.			0				[["sen"], 33130, "subst:pl:inst:m2"]		Sm2.m3	senami	sen	sgjp	records	form
-senami	sen	subst:pl:inst:m3		monet.			0				[["sen"], 33130, "subst:pl:inst:m3"]		Sm2.m3	senami	sen	sgjp	records	form
-niesiarkowaniami	siarkować	ger:pl:inst:n:imperf:neg					0				[["siarkować"], 34842, "ger:pl:inst:n:imperf:neg"]			niesiarkowaniami	siarkować	sgjp	records	form
-sikhizmem	sikhizm	subst:sg:inst:m3					0				[["sikhizm"], 33130, "subst:sg:inst:m3"]			sikhizmem	sikhizm	sgjp	records	form
-siódmymi	siódma	subst:pl:inst:f					0				[["siódma"], 33130, "subst:pl:inst:f"]			siódmymi	siódma	sgjp	records	form
-siódmymi	siódmy	adj:pl:inst:m1.m2.m3.f.n:pos					0				[["siódmy"], 33386, "adj:pl:inst:m1.m2.m3.f.n:pos"]		A	siódmymi	siódmy	sgjp	records	form
-siódmymi	siódmy	subst:pl:inst:m2					0				[["siódmy"], 33130, "subst:pl:inst:m2"]		S	siódmymi	siódmy	sgjp	records	form
-siódmymi	siódmy	subst:pl:inst:m3					0				[["siódmy"], 33130, "subst:pl:inst:m3"]		S	siódmymi	siódmy	sgjp	records	form
-siąpieniu	siąpić	ger:sg:dat.loc:n:imperf:aff					0				[["siąpić"], 34842, "ger:sg:dat.loc:n:imperf:aff"]			siąpieniu	siąpić	sgjp	records	form
-skablować	skablować	inf:perf		techn.			0				[["skablować"], 34858, "inf:perf"]			skablować	skablować	sgjp	records	form
-nieskoncypowaną	skoncypować	ppas:sg:acc.inst:f:perf:neg		przest.			0				[["skoncypować"], 6170, "ppas:sg:acc.inst:f:perf:neg"]			nieskoncypowaną	skoncypować	sgjp	records	form
-skonkretyzowałby	skonkretyzować	cond:sg:m1.m2.m3:ter:perf					0				[["skonkretyzować"], 34858, "cond:sg:m1.m2.m3:ter:perf"]			skonkretyzowałby	skonkretyzować	sgjp	records	form
-skopywaliby	skopywać	cond:pl:m1:ter:imperf					0				[["skopywać"], 34858, "cond:pl:m1:ter:imperf"]			skopywaliby	skopywać	sgjp	records	form
-skościałeś	skościeć	praet:sg:m1.m2.m3:sec:perf		daw.			0				[["skościeć"], 6186, "praet:sg:m1.m2.m3:sec:perf"]			skościałeś	skościeć	sgjp	records	form
-skłopotałeś	skłopotać	praet:sg:m1.m2.m3:sec:perf		przest.			0				[["skłopotać"], 6186, "praet:sg:m1.m2.m3:sec:perf"]			skłopotałeś	skłopotać	sgjp	records	form
-slegowych	slegowy	adj:pl:acc:m1:pos					0				[["slegowy"], 33386, "adj:pl:acc:m1:pos"]			slegowych	slegowy	sgjp	records	form
-slegowych	slegowy	adj:pl:gen:m1.m2.m3.f.n:pos					0				[["slegowy"], 33386, "adj:pl:gen:m1.m2.m3.f.n:pos"]			slegowych	slegowy	sgjp	records	form
-slegowych	slegowy	adj:pl:loc:m1.m2.m3.f.n:pos					0				[["slegowy"], 33386, "adj:pl:loc:m1.m2.m3.f.n:pos"]			slegowych	slegowy	sgjp	records	form
-smukłym	smukły	adj:pl:dat:m1.m2.m3.f.n:pos					0				[["smukły"], 33386, "adj:pl:dat:m1.m2.m3.f.n:pos"]			smukłym	smukły	sgjp	records	form
-smukłym	smukły	adj:sg:inst:m1.m2.m3.n:pos					0				[["smukły"], 33386, "adj:sg:inst:m1.m2.m3.n:pos"]			smukłym	smukły	sgjp	records	form
-smukłym	smukły	adj:sg:loc:m1.m2.m3.n:pos					0				[["smukły"], 33386, "adj:sg:loc:m1.m2.m3.n:pos"]			smukłym	smukły	sgjp	records	form
-spodlałbym	spodleć	cond:sg:m1.m2.m3:pri:perf					0				[["spodleć"], 34858, "cond:sg:m1.m2.m3:pri:perf"]			spodlałbym	spodleć	sgjp	records	form
-spoliczkuj	spoliczkować	impt:sg:sec:perf					0				[["spoliczkować"], 34858, "impt:sg:sec:perf"]			spoliczkuj	spoliczkować	sgjp	records	form
-sprawdzalno	sprawdzalny	adja					0				[["sprawdzalny"], 33386, "adja"]			sprawdzalno	sprawdzalny	sgjp	records	form
-sprywatyzowaniach	sprywatyzować	ger:pl:loc:n:perf:aff					0				[["sprywatyzować"], 34842, "ger:pl:loc:n:perf:aff"]			sprywatyzowaniach	sprywatyzować	sgjp	records	form
-spójrzenie	spójrzenie	subst:sg:nom.acc.voc:n:ncol		daw.			0				[["spójrzenie"], 4458, "subst:sg:nom.acc.voc:n:ncol"]			spójrzenie	spójrzenie	sgjp	records	form
-spójrzenie	spójrzeć	ger:sg:nom.acc:n:perf:aff		daw.			0				[["spójrzeć"], 6298, "ger:sg:nom.acc:n:perf:aff"]			spójrzenie	spójrzeć	sgjp	records	form
-srożejąca	srożeć	pact:sg:nom.voc:f:imperf:aff		daw.			0				[["srożeć"], 6170, "pact:sg:nom.voc:f:imperf:aff"]			srożejąca	srożeć	sgjp	records	form
-stabuizowanymi	stabuizować	ppas:pl:inst:m1.m2.m3.f.n:perf:aff					0				[["stabuizować"], 34842, "ppas:pl:inst:m1.m2.m3.f.n:perf:aff"]			stabuizowanymi	stabuizować	sgjp	records	form
-niestemplowań	stemplować	ger:pl:gen:n:imperf:neg					0				[["stemplować"], 34842, "ger:pl:gen:n:imperf:neg"]			niestemplowań	stemplować	sgjp	records	form
-stetryczeli	stetryczeć	praet:pl:m1:perf					0				[["stetryczeć"], 34858, "praet:pl:m1:perf"]			stetryczeli	stetryczeć	sgjp	records	form
-stetryczeli	stetryczeć	praet:pl:m1:ter:perf					0				[["stetryczeć"], 34858, "praet:pl:m1:ter:perf"]			stetryczeli	stetryczeć	sgjp	records	form
-strugałom	strugać	praet:sg:n:pri:imperf					0				[["strugać"], 34858, "praet:sg:n:pri:imperf"]			strugałom	strugać	sgjp	records	form
-niestrupieszenia	strupieszeć	ger:pl:nom.acc:n:perf:neg					0				[["strupieszeć"], 34842, "ger:pl:nom.acc:n:perf:neg"]			niestrupieszenia	strupieszeć	sgjp	records	form
-niestrupieszenia	strupieszeć	ger:sg:gen:n:perf:neg					0				[["strupieszeć"], 34842, "ger:sg:gen:n:perf:neg"]			niestrupieszenia	strupieszeć	sgjp	records	form
-strzępiłom	strzępić	praet:sg:n:pri:imperf					0				[["strzępić"], 34858, "praet:sg:n:pri:imperf"]			strzępiłom	strzępić	sgjp	records	form
-stulistnej	stulistny	adj:sg:dat:f:pos					0				[["stulistny"], 33386, "adj:sg:dat:f:pos"]			stulistnej	stulistny	sgjp	records	form
-stulistnej	stulistny	adj:sg:gen:f:pos					0				[["stulistny"], 33386, "adj:sg:gen:f:pos"]			stulistnej	stulistny	sgjp	records	form
-stulistnej	stulistny	adj:sg:loc:f:pos					0				[["stulistny"], 33386, "adj:sg:loc:f:pos"]			stulistnej	stulistny	sgjp	records	form
-nieszlichtowane	szlichtować	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:neg					0				[["szlichtować"], 34842, "ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:neg"]			nieszlichtowane	szlichtować	sgjp	records	form
-nieszlichtowane	szlichtować	ppas:sg:nom.acc.voc:n:imperf:neg					0				[["szlichtować"], 34842, "ppas:sg:nom.acc.voc:n:imperf:neg"]			nieszlichtowane	szlichtować	sgjp	records	form
-sztywniactwa	sztywniactwo	subst:pl:nom.acc.voc:n:ncol					0				[["sztywniactwo"], 33130, "subst:pl:nom.acc.voc:n:ncol"]			sztywniactwa	sztywniactwo	sgjp	records	form
-sztywniactwa	sztywniactwo	subst:sg:gen:n:ncol					0				[["sztywniactwo"], 33130, "subst:sg:gen:n:ncol"]			sztywniactwa	sztywniactwo	sgjp	records	form
-sztywnieniom	sztywnieć	ger:pl:dat:n:imperf:aff					0				[["sztywnieć"], 34842, "ger:pl:dat:n:imperf:aff"]			sztywnieniom	sztywnieć	sgjp	records	form
-sztywnieniom	sztywnić	ger:pl:dat:n:imperf:aff					0				[["sztywnić"], 34842, "ger:pl:dat:n:imperf:aff"]			sztywnieniom	sztywnić	sgjp	records	form
-szydłowczan	szydłowczanin	subst:pl:gen.acc:m1					0				[["szydłowczanin"], 33130, "subst:pl:gen.acc:m1"]			szydłowczan	szydłowczanin	sgjp	records	form
-słabiusieńki	słabiusieńki	adj:sg:acc:m3:pos					0				[["słabiusieńki"], 33386, "adj:sg:acc:m3:pos"]			słabiusieńki	słabiusieńki	sgjp	records	form
-słabiusieńki	słabiusieńki	adj:sg:nom.voc:m1.m2.m3:pos					0				[["słabiusieńki"], 33386, "adj:sg:nom.voc:m1.m2.m3:pos"]			słabiusieńki	słabiusieńki	sgjp	records	form
-słonecznij	słonecznić	impt:sg:sec:imperf					0				[["słonecznić"], 34858, "impt:sg:sec:imperf"]			słonecznij	słonecznić	sgjp	records	form
-słuchała	słuchać	praet:sg:f:imperf					0				[["słuchać"], 34858, "praet:sg:f:imperf"]			słuchała	słuchać	sgjp	records	form
-słuchała	słuchać	praet:sg:f:ter:imperf					0				[["słuchać"], 34858, "praet:sg:f:ter:imperf"]			słuchała	słuchać	sgjp	records	form
-tarkocący	tarkotać	pact:pl:nom.voc:m1:imperf:aff		daw.			0				[["tarkotać"], 6170, "pact:pl:nom.voc:m1:imperf:aff"]			tarkocący	tarkotać	sgjp	records	form
-tarkocący	tarkotać	pact:sg:acc:m3:imperf:aff		daw.			0				[["tarkotać"], 6170, "pact:sg:acc:m3:imperf:aff"]			tarkocący	tarkotać	sgjp	records	form
-tarkocący	tarkotać	pact:sg:nom.voc:m1.m2.m3:imperf:aff		daw.			0				[["tarkotać"], 6298, "pact:sg:nom.voc:m1.m2.m3:imperf:aff"]			tarkocący	tarkotać	sgjp	records	form
-termomechanicznemu	termomechaniczny	adj:sg:dat:m1.m2.m3.n:pos					0				[["termomechaniczny"], 33386, "adj:sg:dat:m1.m2.m3.n:pos"]			termomechanicznemu	termomechaniczny	sgjp	records	form
-tygielków	tygielek	subst:pl:gen:m3					0				[["tygielek"], 33130, "subst:pl:gen:m3"]			tygielków	tygielek	sgjp	records	form
-ubijemy	ubić	fin:pl:pri:perf					0				[["ubić"], 34858, "fin:pl:pri:perf"]			ubijemy	ubić	sgjp	records	form
-nieubodzonej	ubość	ppas:sg:gen.dat.loc:f:perf:neg		przest.			0				[["ubość"], 6170, "ppas:sg:gen.dat.loc:f:perf:neg"]			nieubodzonej	ubość	sgjp	records	form
-nieubodzonej	ubóść	ppas:sg:gen.dat.loc:f:perf:neg					0				[["ubóść"], 34842, "ppas:sg:gen.dat.loc:f:perf:neg"]			nieubodzonej	ubóść	sgjp	records	form
-nieuchrześcijanionym	uchrześcijanić	ppas:pl:dat:m1.m2.m3.f.n:perf:neg		daw.			0				[["uchrześcijanić"], 6170, "ppas:pl:dat:m1.m2.m3.f.n:perf:neg"]			nieuchrześcijanionym	uchrześcijanić	sgjp	records	form
-nieuchrześcijanionym	uchrześcijanić	ppas:sg:inst.loc:m1.m2.m3.n:perf:neg		daw.			0				[["uchrześcijanić"], 6170, "ppas:sg:inst.loc:m1.m2.m3.n:perf:neg"]			nieuchrześcijanionym	uchrześcijanić	sgjp	records	form
-nieuefektywnionych	uefektywnić	ppas:pl:acc:m1:perf:neg					0				[["uefektywnić"], 34842, "ppas:pl:acc:m1:perf:neg"]			nieuefektywnionych	uefektywnić	sgjp	records	form
-nieuefektywnionych	uefektywnić	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:neg					0				[["uefektywnić"], 34842, "ppas:pl:gen.loc:m1.m2.m3.f.n:perf:neg"]			nieuefektywnionych	uefektywnić	sgjp	records	form
-uformujecie	uformować	fin:pl:sec:perf					0				[["uformować"], 34858, "fin:pl:sec:perf"]			uformujecie	uformować	sgjp	records	form
-nieugaszonych	ugasić	ppas:pl:acc:m1:perf:neg					0				[["ugasić"], 34842, "ppas:pl:acc:m1:perf:neg"]			nieugaszonych	ugasić	sgjp	records	form
-nieugaszonych	ugasić	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:neg					0				[["ugasić"], 34842, "ppas:pl:gen.loc:m1.m2.m3.f.n:perf:neg"]			nieugaszonych	ugasić	sgjp	records	form
-ugrabieni	ugrabić	ppas:pl:nom.voc:m1:perf:aff					0				[["ugrabić"], 34842, "ppas:pl:nom.voc:m1:perf:aff"]			ugrabieni	ugrabić	sgjp	records	form
-ugładziłbym	ugładzić	cond:sg:m1.m2.m3:pri:perf					0				[["ugładzić"], 34858, "cond:sg:m1.m2.m3:pri:perf"]			ugładziłbym	ugładzić	sgjp	records	form
-nieujednanych	ujednać	ppas:pl:acc:m1:perf:neg		przest.			0				[["ujednać"], 6170, "ppas:pl:acc:m1:perf:neg"]			nieujednanych	ujednać	sgjp	records	form
-nieujednanych	ujednać	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:neg		przest.			0				[["ujednać"], 6170, "ppas:pl:gen.loc:m1.m2.m3.f.n:perf:neg"]			nieujednanych	ujednać	sgjp	records	form
-układno	układny	adja					0				[["układny"], 33386, "adja"]			układno	układny	sgjp	records	form
-unipolarnymi	unipolarny	adj:pl:inst:m1.m2.m3.f.n:pos					0				[["unipolarny"], 33386, "adj:pl:inst:m1.m2.m3.f.n:pos"]			unipolarnymi	unipolarny	sgjp	records	form
-uposażylibyście	uposażyć	cond:pl:m1:sec:perf					0				[["uposażyć"], 34858, "cond:pl:m1:sec:perf"]			uposażylibyście	uposażyć	sgjp	records	form
-urwisostwu	urwisostwo	subst:sg:dat:n:ncol					0				[["urwisostwo"], 33130, "subst:sg:dat:n:ncol"]			urwisostwu	urwisostwo	sgjp	records	form
-nieusadowienie	usadowić	ger:sg:nom.acc:n:perf:neg					0				[["usadowić"], 34970, "ger:sg:nom.acc:n:perf:neg"]			nieusadowienie	usadowić	sgjp	records	form
-usiadasz	usiadać	fin:sg:sec:imperf		rzad.			0				[["usiadać"], 18474, "fin:sg:sec:imperf"]			usiadasz	usiadać	sgjp	records	form
-nieusposabianiom	usposabiać	ger:pl:dat:n:imperf:neg					0				[["usposabiać"], 34842, "ger:pl:dat:n:imperf:neg"]			nieusposabianiom	usposabiać	sgjp	records	form
-ustawą	ustawa	subst:sg:inst:f					0				[["ustawa"], 33130, "subst:sg:inst:f"]			ustawą	ustawa	sgjp	records	form
-nieusłonecznieniem	usłonecznić	ger:sg:inst:n:perf:neg		rzad.|term.			0				[["usłonecznić"], 18458, "ger:sg:inst:n:perf:neg"]			nieusłonecznieniem	usłonecznić	sgjp	records	form
-nieutragiczniona	utragicznić	ppas:sg:nom.voc:f:perf:neg					0				[["utragicznić"], 34842, "ppas:sg:nom.voc:f:perf:neg"]			nieutragiczniona	utragicznić	sgjp	records	form
-utłumianą	utłumiać	ppas:sg:acc.inst:f:imperf:aff		daw.			0				[["utłumiać"], 6170, "ppas:sg:acc.inst:f:imperf:aff"]			utłumianą	utłumiać	sgjp	records	form
-uślinieniach	uślinić	ger:pl:loc:n:perf:aff		daw.			0				[["uślinić"], 6170, "ger:pl:loc:n:perf:aff"]			uślinieniach	uślinić	sgjp	records	form
-walczącemu	walczyć	pact:sg:dat:m1.m2.m3.n:imperf:aff					0				[["walczyć"], 34842, "pact:sg:dat:m1.m2.m3.n:imperf:aff"]			walczącemu	walczyć	sgjp	records	form
-walczącemu	walczący	adj:sg:dat:m1.m2.m3.n:pos					0				[["walczący"], 33386, "adj:sg:dat:m1.m2.m3.n:pos"]		A	walczącemu	walczący	sgjp	records	form
-walczącemu	walczący	subst:sg:dat:m1					0				[["walczący"], 33130, "subst:sg:dat:m1"]		S	walczącemu	walczący	sgjp	records	form
-warkoczowej	warkoczowy	adj:sg:dat:f:pos					0				[["warkoczowy"], 33386, "adj:sg:dat:f:pos"]			warkoczowej	warkoczowy	sgjp	records	form
-warkoczowej	warkoczowy	adj:sg:gen:f:pos					0				[["warkoczowy"], 33386, "adj:sg:gen:f:pos"]			warkoczowej	warkoczowy	sgjp	records	form
-warkoczowej	warkoczowy	adj:sg:loc:f:pos					0				[["warkoczowy"], 33386, "adj:sg:loc:f:pos"]			warkoczowej	warkoczowy	sgjp	records	form
-wbierałybyśmy	wbierać	cond:pl:m2.m3.f.n:pri:imperf		daw.			0				[["wbierać"], 6186, "cond:pl:m2.m3.f.n:pri:imperf"]			wbierałybyśmy	wbierać	sgjp	records	form
-wiarowano	wiarować	imps:imperf		gwar.			0				[["wiarować"], 10282, "imps:imperf"]			wiarowano	wiarować	sgjp	records	form
-wieloczęściowi	wieloczęściowy	adj:pl:nom.voc:m1:pos					0				[["wieloczęściowy"], 33386, "adj:pl:nom.voc:m1:pos"]			wieloczęściowi	wieloczęściowy	sgjp	records	form
-wiosłonosami	wiosłonos	subst:pl:inst:m2					0				[["wiosłonos"], 33130, "subst:pl:inst:m2"]			wiosłonosami	wiosłonos	sgjp	records	form
-wiotczeją	wiotczeć	fin:pl:ter:imperf					0				[["wiotczeć"], 34858, "fin:pl:ter:imperf"]			wiotczeją	wiotczeć	sgjp	records	form
-witrynowymi	witrynowy	adj:pl:inst:m1.m2.m3.f.n:pos					0				[["witrynowy"], 33386, "adj:pl:inst:m1.m2.m3.f.n:pos"]			witrynowymi	witrynowy	sgjp	records	form
-niewnoszeniach	wnosić	ger:pl:loc:n:imperf:neg					0				[["wnosić"], 34842, "ger:pl:loc:n:imperf:neg"]			niewnoszeniach	wnosić	sgjp	records	form
-niewpakowywanego	wpakowywać	ppas:sg:acc:m1.m2:imperf:neg					0				[["wpakowywać"], 34842, "ppas:sg:acc:m1.m2:imperf:neg"]			niewpakowywanego	wpakowywać	sgjp	records	form
-niewpakowywanego	wpakowywać	ppas:sg:gen:m1.m2.m3.n:imperf:neg					0				[["wpakowywać"], 34842, "ppas:sg:gen:m1.m2.m3.n:imperf:neg"]			niewpakowywanego	wpakowywać	sgjp	records	form
-wskórałaś	wskórać	praet:sg:f:sec:perf					0				[["wskórać"], 34858, "praet:sg:f:sec:perf"]			wskórałaś	wskórać	sgjp	records	form
-wtoki	wtok	subst:pl:nom.acc.voc:m3					0				[["wtok"], 33130, "subst:pl:nom.acc.voc:m3"]			wtoki	wtok	sgjp	records	form
-wydziaranego	wydziarać	ppas:sg:acc:m1.m2:perf:aff		pot.			0				[["wydziarać"], 34842, "ppas:sg:acc:m1.m2:perf:aff"]			wydziaranego	wydziarać	sgjp	records	form
-wydziaranego	wydziarać	ppas:sg:gen:m1.m2.m3.n:perf:aff		pot.			0				[["wydziarać"], 34842, "ppas:sg:gen:m1.m2.m3.n:perf:aff"]			wydziaranego	wydziarać	sgjp	records	form
-wygarbiałam	wygarbiać	praet:sg:f:pri:imperf					0				[["wygarbiać"], 34858, "praet:sg:f:pri:imperf"]			wygarbiałam	wygarbiać	sgjp	records	form
-wygospodarowującą	wygospodarowywać	pact:sg:acc.inst:f:imperf:aff					0				[["wygospodarowywać"], 34842, "pact:sg:acc.inst:f:imperf:aff"]			wygospodarowującą	wygospodarowywać	sgjp	records	form
-niewygrzmiewającemu	wygrzmiewać	pact:sg:dat:m1.m2.m3.n:imperf:neg					0				[["wygrzmiewać"], 34842, "pact:sg:dat:m1.m2.m3.n:imperf:neg"]			niewygrzmiewającemu	wygrzmiewać	sgjp	records	form
-wyhodowującej	wyhodowywać	pact:sg:gen.dat.loc:f:imperf:aff		rzad.			0				[["wyhodowywać"], 18458, "pact:sg:gen.dat.loc:f:imperf:aff"]			wyhodowującej	wyhodowywać	sgjp	records	form
-niewykasływanie	wykasływać	ger:sg:nom.acc:n:imperf:neg					0				[["wykasływać"], 34970, "ger:sg:nom.acc:n:imperf:neg"]			niewykasływanie	wykasływać	sgjp	records	form
-wykonturowaniem	wykonturować	ger:sg:inst:n:perf:aff					0				[["wykonturować"], 34842, "ger:sg:inst:n:perf:aff"]			wykonturowaniem	wykonturować	sgjp	records	form
-niewykradający	wykradać	pact:pl:nom.voc:m1:imperf:neg					0				[["wykradać"], 34842, "pact:pl:nom.voc:m1:imperf:neg"]			niewykradający	wykradać	sgjp	records	form
-niewykradający	wykradać	pact:sg:acc:m3:imperf:neg					0				[["wykradać"], 34842, "pact:sg:acc:m3:imperf:neg"]			niewykradający	wykradać	sgjp	records	form
-niewykradający	wykradać	pact:sg:nom.voc:m1.m2.m3:imperf:neg					0				[["wykradać"], 34970, "pact:sg:nom.voc:m1.m2.m3:imperf:neg"]			niewykradający	wykradać	sgjp	records	form
-wykuszeniom	wykusić	ger:pl:dat:n:perf:aff		daw.			0				[["wykusić"], 6170, "ger:pl:dat:n:perf:aff"]			wykuszeniom	wykusić	sgjp	records	form
-wylogowywanemu	wylogowywać	ppas:sg:dat:m1.m2.m3.n:imperf:aff					0				[["wylogowywać"], 34842, "ppas:sg:dat:m1.m2.m3.n:imperf:aff"]			wylogowywanemu	wylogowywać	sgjp	records	form
-niewymamlaniom	wymamlać	ger:pl:dat:n:perf:neg					0				[["wymamlać"], 34842, "ger:pl:dat:n:perf:neg"]			niewymamlaniom	wymamlać	sgjp	records	form
-wymoszczająca	wymoszczać	pact:sg:nom.voc:f:imperf:aff		rzad.			0				[["wymoszczać"], 18458, "pact:sg:nom.voc:f:imperf:aff"]			wymoszczająca	wymoszczać	sgjp	records	form
-wypchałabyś	wypchać	cond:sg:f:sec:perf					0				[["wypchać"], 34858, "cond:sg:f:sec:perf"]			wypchałabyś	wypchać	sgjp	records	form
-wypestkowalibyśmy	wypestkować	cond:pl:m1:pri:perf					0				[["wypestkować"], 34858, "cond:pl:m1:pri:perf"]			wypestkowalibyśmy	wypestkować	sgjp	records	form
-wypijaliby	wypijać	cond:pl:m1:ter:imperf					0				[["wypijać"], 34858, "cond:pl:m1:ter:imperf"]			wypijaliby	wypijać	sgjp	records	form
-niewypiętrzanego	wypiętrzać	ppas:sg:acc:m1.m2:imperf:neg					0				[["wypiętrzać"], 34842, "ppas:sg:acc:m1.m2:imperf:neg"]			niewypiętrzanego	wypiętrzać	sgjp	records	form
-niewypiętrzanego	wypiętrzać	ppas:sg:gen:m1.m2.m3.n:imperf:neg					0				[["wypiętrzać"], 34842, "ppas:sg:gen:m1.m2.m3.n:imperf:neg"]			niewypiętrzanego	wypiętrzać	sgjp	records	form
-niewyprzedzonego	wyprzedzić	ppas:sg:acc:m1.m2:perf:neg					0				[["wyprzedzić"], 34842, "ppas:sg:acc:m1.m2:perf:neg"]			niewyprzedzonego	wyprzedzić	sgjp	records	form
-niewyprzedzonego	wyprzedzić	ppas:sg:gen:m1.m2.m3.n:perf:neg					0				[["wyprzedzić"], 34842, "ppas:sg:gen:m1.m2.m3.n:perf:neg"]			niewyprzedzonego	wyprzedzić	sgjp	records	form
-wyprzysięgło	wyprzysięgnąć	praet:sg:n:perf		daw.			0				[["wyprzysięgnąć"], 6186, "praet:sg:n:perf"]			wyprzysięgło	wyprzysięgnąć	sgjp	records	form
-wyprzysięgło	wyprzysięgnąć	praet:sg:n:ter:perf		daw.			0				[["wyprzysięgnąć"], 6186, "praet:sg:n:ter:perf"]			wyprzysięgło	wyprzysięgnąć	sgjp	records	form
-wyprzęgnięta	wyprzęgnąć	ppas:sg:nom.voc:f:perf:aff					0				[["wyprzęgnąć"], 34842, "ppas:sg:nom.voc:f:perf:aff"]			wyprzęgnięta	wyprzęgnąć	sgjp	records	form
-wyprężałyby	wyprężać	cond:pl:m2.m3.f.n:ter:imperf					0				[["wyprężać"], 34858, "cond:pl:m2.m3.f.n:ter:imperf"]			wyprężałyby	wyprężać	sgjp	records	form
-wypętanymi	wypętać	ppas:pl:inst:m1.m2.m3.f.n:perf:aff					0				[["wypętać"], 34842, "ppas:pl:inst:m1.m2.m3.f.n:perf:aff"]			wypętanymi	wypętać	sgjp	records	form
-wyrafinowałobyś	wyrafinować	cond:sg:n:sec:perf					0				[["wyrafinować"], 34858, "cond:sg:n:sec:perf"]			wyrafinowałobyś	wyrafinować	sgjp	records	form
-wysforowalibyście	wysforować	cond:pl:m1:sec:perf					0				[["wysforować"], 34858, "cond:pl:m1:sec:perf"]			wysforowalibyście	wysforować	sgjp	records	form
-wysiepań	wysiepać	ger:pl:gen:n:perf:aff					0				[["wysiepać"], 34842, "ger:pl:gen:n:perf:aff"]			wysiepań	wysiepać	sgjp	records	form
-wysokoprzetworzony	wysokoprzetworzony	adj:sg:acc:m3:pos					0				[["wysokoprzetworzony"], 33386, "adj:sg:acc:m3:pos"]			wysokoprzetworzony	wysokoprzetworzony	sgjp	records	form
-wysokoprzetworzony	wysokoprzetworzony	adj:sg:nom.voc:m1.m2.m3:pos					0				[["wysokoprzetworzony"], 33386, "adj:sg:nom.voc:m1.m2.m3:pos"]			wysokoprzetworzony	wysokoprzetworzony	sgjp	records	form
-wyszczekiwali	wyszczekiwać	praet:pl:m1:imperf					0				[["wyszczekiwać"], 34858, "praet:pl:m1:imperf"]			wyszczekiwali	wyszczekiwać	sgjp	records	form
-wyszczekiwali	wyszczekiwać	praet:pl:m1:ter:imperf					0				[["wyszczekiwać"], 34858, "praet:pl:m1:ter:imperf"]			wyszczekiwali	wyszczekiwać	sgjp	records	form
-wytańcowane	wytańcować	ppas:pl:nom.acc.voc:m2.m3.f.n:perf:aff					0				[["wytańcować"], 34842, "ppas:pl:nom.acc.voc:m2.m3.f.n:perf:aff"]			wytańcowane	wytańcować	sgjp	records	form
-wytańcowane	wytańcować	ppas:sg:nom.acc.voc:n:perf:aff					0				[["wytańcować"], 34842, "ppas:sg:nom.acc.voc:n:perf:aff"]			wytańcowane	wytańcować	sgjp	records	form
-wyużyciu	wyużyć	ger:sg:dat.loc:n:perf:aff		daw.			0				[["wyużyć"], 6170, "ger:sg:dat.loc:n:perf:aff"]			wyużyciu	wyużyć	sgjp	records	form
-niewyzerowani	wyzerować	ppas:pl:nom.voc:m1:perf:neg					0				[["wyzerować"], 34842, "ppas:pl:nom.voc:m1:perf:neg"]			niewyzerowani	wyzerować	sgjp	records	form
-wędrownikami	wędrownik	subst:pl:inst:m1		przest._dziś_książk.			0				[["wędrownik"], 33130, "subst:pl:inst:m1"]			wędrownikami	wędrownik	sgjp	records	form
-wściągnij	wściągnąć	impt:sg:sec:perf		daw.			0				[["wściągnąć"], 6186, "impt:sg:sec:perf"]			wściągnij	wściągnąć	sgjp	records	form
-zabrzękał	zabrzękać	praet:sg:m1.m2.m3:perf					0				[["zabrzękać"], 34858, "praet:sg:m1.m2.m3:perf"]			zabrzękał	zabrzękać	sgjp	records	form
-zabrzękał	zabrzękać	praet:sg:m1.m2.m3:ter:perf					0				[["zabrzękać"], 34858, "praet:sg:m1.m2.m3:ter:perf"]			zabrzękał	zabrzękać	sgjp	records	form
-zaczerpujecie	zaczerpywać	fin:pl:sec:imperf					0				[["zaczerpywać"], 34858, "fin:pl:sec:imperf"]			zaczerpujecie	zaczerpywać	sgjp	records	form
-zadyrygujcie	zadyrygować	impt:pl:sec:perf					0				[["zadyrygować"], 34858, "impt:pl:sec:perf"]			zadyrygujcie	zadyrygować	sgjp	records	form
-zagość	zagościć	impt:sg:sec:perf		przest.			0				[["zagościć"], 6186, "impt:sg:sec:perf"]			zagość	zagościć	sgjp	records	form
-zajątrzającymi	zajątrzać	pact:pl:inst:m1.m2.m3.f.n:imperf:aff		przest.			0				[["zajątrzać"], 6170, "pact:pl:inst:m1.m2.m3.f.n:imperf:aff"]			zajątrzającymi	zajątrzać	sgjp	records	form
-zakasujący	zakasywać	pact:pl:nom.voc:m1:imperf:aff					0				[["zakasywać"], 34842, "pact:pl:nom.voc:m1:imperf:aff"]			zakasujący	zakasywać	sgjp	records	form
-zakasujący	zakasywać	pact:sg:acc:m3:imperf:aff					0				[["zakasywać"], 34842, "pact:sg:acc:m3:imperf:aff"]			zakasujący	zakasywać	sgjp	records	form
-zakasujący	zakasywać	pact:sg:nom.voc:m1.m2.m3:imperf:aff					0				[["zakasywać"], 34970, "pact:sg:nom.voc:m1.m2.m3:imperf:aff"]			zakasujący	zakasywać	sgjp	records	form
-zakierowująca	zakierowywać	pact:sg:nom.voc:f:imperf:aff					0				[["zakierowywać"], 34842, "pact:sg:nom.voc:f:imperf:aff"]			zakierowująca	zakierowywać	sgjp	records	form
-zakotwiczałyśmy	zakotwiczać	praet:pl:m2.m3.f.n:pri:imperf					0				[["zakotwiczać"], 34858, "praet:pl:m2.m3.f.n:pri:imperf"]			zakotwiczałyśmy	zakotwiczać	sgjp	records	form
-niezapienionymi	zapienić	ppas:pl:inst:m1.m2.m3.f.n:perf:neg					0				[["zapienić"], 34842, "ppas:pl:inst:m1.m2.m3.f.n:perf:neg"]			niezapienionymi	zapienić	sgjp	records	form
-zapieprzonych	zapieprzyć	ppas:pl:acc:m1:perf:aff		pot.			0				[["zapieprzyć"], 34842, "ppas:pl:acc:m1:perf:aff"]			zapieprzonych	zapieprzyć	sgjp	records	form
-zapieprzonych	zapieprzyć	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff		pot.			0				[["zapieprzyć"], 34842, "ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff"]			zapieprzonych	zapieprzyć	sgjp	records	form
-zapieszczeniami	zapieścić	ger:pl:inst:n:perf:aff					0				[["zapieścić"], 34842, "ger:pl:inst:n:perf:aff"]			zapieszczeniami	zapieścić	sgjp	records	form
-niezapijanymi	zapijać	ppas:pl:inst:m1.m2.m3.f.n:imperf:neg					0				[["zapijać"], 34842, "ppas:pl:inst:m1.m2.m3.f.n:imperf:neg"]			niezapijanymi	zapijać	sgjp	records	form
-zapiszczały	zapiszczeć	praet:pl:m2.m3.f.n:perf					0				[["zapiszczeć"], 34858, "praet:pl:m2.m3.f.n:perf"]			zapiszczały	zapiszczeć	sgjp	records	form
-zapiszczały	zapiszczeć	praet:pl:m2.m3.f.n:ter:perf					0				[["zapiszczeć"], 34858, "praet:pl:m2.m3.f.n:ter:perf"]			zapiszczały	zapiszczeć	sgjp	records	form
-zaprychałyby	zaprychać	cond:pl:m2.m3.f.n:ter:perf					0				[["zaprychać"], 34858, "cond:pl:m2.m3.f.n:ter:perf"]			zaprychałyby	zaprychać	sgjp	records	form
-zaprzedawałeś	zaprzedawać	praet:sg:m1.m2.m3:sec:imperf					0				[["zaprzedawać"], 34858, "praet:sg:m1.m2.m3:sec:imperf"]			zaprzedawałeś	zaprzedawać	sgjp	records	form
-zarzecznościami	zarzeczność	subst:pl:inst:f					0				[["zarzeczność"], 33130, "subst:pl:inst:f"]			zarzecznościami	zarzeczność	sgjp	records	form
-zasuszałabym	zasuszać	cond:sg:f:pri:imperf					0				[["zasuszać"], 34858, "cond:sg:f:pri:imperf"]			zasuszałabym	zasuszać	sgjp	records	form
-zasłał	zasłać	praet:sg:m1.m2.m3:perf					0				[["zasłać"], 34858, "praet:sg:m1.m2.m3:perf"]		Vp~cielę	zasłał	zasłać	sgjp	records	form
-zasłał	zasłać	praet:sg:m1.m2.m3:ter:perf					0				[["zasłać"], 34858, "praet:sg:m1.m2.m3:ter:perf"]		Vp~cielę	zasłał	zasłać	sgjp	records	form
-zasłał	zasłać	praet:sg:m1.m2.m3:perf		przest.			0				[["zasłać"], 6186, "praet:sg:m1.m2.m3:perf"]		Vp~ślę	zasłał	zasłać	sgjp	records	form
-zasłał	zasłać	praet:sg:m1.m2.m3:ter:perf		przest.			0				[["zasłać"], 6186, "praet:sg:m1.m2.m3:ter:perf"]		Vp~ślę	zasłał	zasłać	sgjp	records	form
-zatykają	zatykać	fin:pl:ter:perf					0				[["zatykać"], 34858, "fin:pl:ter:perf"]		Vp	zatykają	zatykać	sgjp	records	form
-zatykają	zatykać	fin:pl:ter:imperf					0				[["zatykać"], 34858, "fin:pl:ter:imperf"]		Vi	zatykają	zatykać	sgjp	records	form
-zawalaniu	zawalać	ger:sg:dat.loc:n:perf:aff					0				[["zawalać"], 34842, "ger:sg:dat.loc:n:perf:aff"]		Vp	zawalaniu	zawalać	sgjp	records	form
-zawalaniu	zawalać	ger:sg:dat.loc:n:imperf:aff					0				[["zawalać"], 34842, "ger:sg:dat.loc:n:imperf:aff"]		Vi	zawalaniu	zawalać	sgjp	records	form
-zawilgacali	zawilgacać	praet:pl:m1:imperf					0				[["zawilgacać"], 34858, "praet:pl:m1:imperf"]			zawilgacali	zawilgacać	sgjp	records	form
-zawilgacali	zawilgacać	praet:pl:m1:ter:imperf					0				[["zawilgacać"], 34858, "praet:pl:m1:ter:imperf"]			zawilgacali	zawilgacać	sgjp	records	form
-niezawęszającemu	zawęszać	pact:sg:dat:m1.m2.m3.n:imperf:neg					0				[["zawęszać"], 34842, "pact:sg:dat:m1.m2.m3.n:imperf:neg"]			niezawęszającemu	zawęszać	sgjp	records	form
-zaznaliście	zaznać	praet:pl:m1:sec:perf					0				[["zaznać"], 34858, "praet:pl:m1:sec:perf"]			zaznaliście	zaznać	sgjp	records	form
-niezdepersonalizowanej	zdepersonalizować	ppas:sg:gen.dat.loc:f:perf:neg					0				[["zdepersonalizować"], 34842, "ppas:sg:gen.dat.loc:f:perf:neg"]			niezdepersonalizowanej	zdepersonalizować	sgjp	records	form
-zdeptaniach	zdeptać	ger:pl:loc:n:perf:aff					0				[["zdeptać"], 34842, "ger:pl:loc:n:perf:aff"]			zdeptaniach	zdeptać	sgjp	records	form
-niezdrażań	zdrażać	ger:pl:gen:n:imperf:neg		daw.			0				[["zdrażać"], 6170, "ger:pl:gen:n:imperf:neg"]			niezdrażań	zdrażać	sgjp	records	form
-zdrzymnęłyby	zdrzymnąć	cond:pl:m2.m3.f.n:ter:perf		daw.			0				[["zdrzymnąć"], 6186, "cond:pl:m2.m3.f.n:ter:perf"]			zdrzymnęłyby	zdrzymnąć	sgjp	records	form
-zdziobywanymi	zdziobywać	ppas:pl:inst:m1.m2.m3.f.n:imperf:aff					0				[["zdziobywać"], 34842, "ppas:pl:inst:m1.m2.m3.f.n:imperf:aff"]			zdziobywanymi	zdziobywać	sgjp	records	form
-zgadzało	zgadzać	praet:sg:n:imperf					0				[["zgadzać"], 34858, "praet:sg:n:imperf"]			zgadzało	zgadzać	sgjp	records	form
-zgadzało	zgadzać	praet:sg:n:ter:imperf					0				[["zgadzać"], 34858, "praet:sg:n:ter:imperf"]			zgadzało	zgadzać	sgjp	records	form
-zgęstwieniu	zgęstwieć	ger:sg:dat.loc:n:perf:aff		daw.			0				[["zgęstwieć"], 6170, "ger:sg:dat.loc:n:perf:aff"]			zgęstwieniu	zgęstwieć	sgjp	records	form
-zgęstwieniu	zgęstwić	ger:sg:dat.loc:n:perf:aff		daw.			0				[["zgęstwić"], 6170, "ger:sg:dat.loc:n:perf:aff"]			zgęstwieniu	zgęstwić	sgjp	records	form
-niezlataniem	zlatać	ger:sg:inst:n:perf:neg					0				[["zlatać"], 34842, "ger:sg:inst:n:perf:neg"]		Vp	niezlataniem	zlatać	sgjp	records	form
-niezlataniem	zlatać	ger:sg:inst:n:imperf:neg		daw.			0				[["zlatać"], 6170, "ger:sg:inst:n:imperf:neg"]		Vi	niezlataniem	zlatać	sgjp	records	form
-zmaterializowaliście	zmaterializować	praet:pl:m1:sec:perf					0				[["zmaterializować"], 34858, "praet:pl:m1:sec:perf"]			zmaterializowaliście	zmaterializować	sgjp	records	form
-zmieszacie	zmieszać	fin:pl:sec:perf					0				[["zmieszać"], 34858, "fin:pl:sec:perf"]			zmieszacie	zmieszać	sgjp	records	form
-zmiękczalnią	zmiękczalnia	subst:sg:inst:f					0				[["zmiękczalnia"], 33130, "subst:sg:inst:f"]			zmiękczalnią	zmiękczalnia	sgjp	records	form
-niezmiętoszenia	zmiętosić	ger:pl:nom.acc:n:perf:neg		pot.			0				[["zmiętosić"], 34842, "ger:pl:nom.acc:n:perf:neg"]			niezmiętoszenia	zmiętosić	sgjp	records	form
-niezmiętoszenia	zmiętosić	ger:sg:gen:n:perf:neg		pot.			0				[["zmiętosić"], 34842, "ger:sg:gen:n:perf:neg"]			niezmiętoszenia	zmiętosić	sgjp	records	form
-nieznarowieniu	znarowić	ger:sg:dat.loc:n:perf:neg					0				[["znarowić"], 34842, "ger:sg:dat.loc:n:perf:neg"]			nieznarowieniu	znarowić	sgjp	records	form
-zogniskowałobyś	zogniskować	cond:sg:n:sec:perf					0				[["zogniskować"], 34858, "cond:sg:n:sec:perf"]			zogniskowałobyś	zogniskować	sgjp	records	form
-niezostrzona	zostrzyć	ppas:sg:nom.voc:f:perf:neg		daw.			0				[["zostrzyć"], 6170, "ppas:sg:nom.voc:f:perf:neg"]			niezostrzona	zostrzyć	sgjp	records	form
-zreprodukowany	zreprodukować	ppas:sg:acc:m3:perf:aff					0				[["zreprodukować"], 34842, "ppas:sg:acc:m3:perf:aff"]			zreprodukowany	zreprodukować	sgjp	records	form
-zreprodukowany	zreprodukować	ppas:sg:nom.voc:m1.m2.m3:perf:aff					0				[["zreprodukować"], 34970, "ppas:sg:nom.voc:m1.m2.m3:perf:aff"]			zreprodukowany	zreprodukować	sgjp	records	form
-niezrysowującym	zrysowywać	pact:pl:dat:m1.m2.m3.f.n:imperf:neg					0				[["zrysowywać"], 34842, "pact:pl:dat:m1.m2.m3.f.n:imperf:neg"]			niezrysowującym	zrysowywać	sgjp	records	form
-niezrysowującym	zrysowywać	pact:sg:inst.loc:m1.m2.m3.n:imperf:neg					0				[["zrysowywać"], 34842, "pact:sg:inst.loc:m1.m2.m3.n:imperf:neg"]			niezrysowującym	zrysowywać	sgjp	records	form
-zszeregowaliście	zszeregować	praet:pl:m1:sec:perf					0				[["zszeregować"], 34858, "praet:pl:m1:sec:perf"]			zszeregowaliście	zszeregować	sgjp	records	form
-ćwiekująco	ćwiekować	pacta					0				[["ćwiekować"], 32794, "pacta"]			ćwiekująco	ćwiekować	sgjp	records	form
-Łepikowie	Łepik	subst:pl:nom.voc:m1	nazwisko				0				[["Łepik"], 32870, "subst:pl:nom.voc:m1"]		Sm1	łepikowie	łepik	sgjp	records	form
-łachmanne	łachmanny	adj:pl:acc:m2.m3.f.n:pos		daw.			0				[["łachmanny"], 4714, "adj:pl:acc:m2.m3.f.n:pos"]			łachmanne	łachmanny	sgjp	records	form
-łachmanne	łachmanny	adj:pl:nom.voc:m2.m3.f.n:pos		daw.			0				[["łachmanny"], 4714, "adj:pl:nom.voc:m2.m3.f.n:pos"]			łachmanne	łachmanny	sgjp	records	form
-łachmanne	łachmanny	adj:sg:acc:n:pos		daw.			0				[["łachmanny"], 4714, "adj:sg:acc:n:pos"]			łachmanne	łachmanny	sgjp	records	form
-łachmanne	łachmanny	adj:sg:nom.voc:n:pos		daw.			0				[["łachmanny"], 4714, "adj:sg:nom.voc:n:pos"]			łachmanne	łachmanny	sgjp	records	form
-łechtalibyście	łechtać	cond:pl:m1:sec:imperf					0				[["łechtać"], 34858, "cond:pl:m1:sec:imperf"]			łechtalibyście	łechtać	sgjp	records	form
-łobuzujesz	łobuzować	fin:sg:sec:imperf		pot.			0				[["łobuzować"], 34858, "fin:sg:sec:imperf"]			łobuzujesz	łobuzować	sgjp	records	form
-Ściwiarskim	Ściwiarska	subst:pl:dat:f	nazwisko				0				[["Ściwiarska"], 32870, "subst:pl:dat:f"]			ściwiarskim	ściwiarska	sgjp	records	form
-Ściwiarskim	Ściwiarski	subst:pl:dat:m1	nazwisko				0				[["Ściwiarski"], 32870, "subst:pl:dat:m1"]			ściwiarskim	ściwiarski	sgjp	records	form
-Ściwiarskim	Ściwiarski	subst:sg:inst:m1	nazwisko				0				[["Ściwiarski"], 32870, "subst:sg:inst:m1"]			ściwiarskim	ściwiarski	sgjp	records	form
-Ściwiarskim	Ściwiarski	subst:sg:loc:m1	nazwisko				0				[["Ściwiarski"], 32870, "subst:sg:loc:m1"]			ściwiarskim	ściwiarski	sgjp	records	form
-Śniatkowska	Śniatkowska	subst:sg:nom:f	nazwisko				0				[["Śniatkowska"], 32870, "subst:sg:nom:f"]			śniatkowska	śniatkowska	sgjp	records	form
-Śniatkowska	Śniatkowska	subst:sg:voc:f	nazwisko				0				[["Śniatkowska"], 32870, "subst:sg:voc:f"]			śniatkowska	śniatkowska	sgjp	records	form
-Świokłę	Świokło	subst:sg:acc:m1	nazwisko				0				[["Świokło"], 32870, "subst:sg:acc:m1"]		Sm1	świokłę	świokło	sgjp	records	form
-światłolubny	światłolubny	adj:sg:acc:m3:pos					0				[["światłolubny"], 33386, "adj:sg:acc:m3:pos"]			światłolubny	światłolubny	sgjp	records	form
-światłolubny	światłolubny	adj:sg:nom.voc:m1.m2.m3:pos					0				[["światłolubny"], 33386, "adj:sg:nom.voc:m1.m2.m3:pos"]			światłolubny	światłolubny	sgjp	records	form
-świetniłbym	świetnić	cond:sg:m1.m2.m3:pri:imperf		daw.			0				[["świetnić"], 6186, "cond:sg:m1.m2.m3:pri:imperf"]			świetniłbym	świetnić	sgjp	records	form
-żegotająca	żegotać	pact:sg:nom.voc:f:imperf:aff		rzad.			0				[["żegotać"], 18458, "pact:sg:nom.voc:f:imperf:aff"]			żegotająca	żegotać	sgjp	records	form
-żuchwowy	żuchwowy	adj:sg:acc:m3:pos					0				[["żuchwowy"], 33386, "adj:sg:acc:m3:pos"]			żuchwowy	żuchwowy	sgjp	records	form
-żuchwowy	żuchwowy	adj:sg:nom.voc:m1.m2.m3:pos					0				[["żuchwowy"], 33386, "adj:sg:nom.voc:m1.m2.m3:pos"]			żuchwowy	żuchwowy	sgjp	records	form
-żłobaki	żłobak	subst:pl:nom.acc.voc:m3		techn.			0				[["żłobak"], 33130, "subst:pl:nom.acc.voc:m3"]			żłobaki	żłobak	sgjp	records	form
+Ampulskiej	Ampulska	subst:sg:dat.loc:f	nazwisko				0				[["Ampulska"], 32870, "subst:sg:dat.loc:f"]			ampulskiej	ampulska	sgjp	records	form
+Ampulskiej	Ampulska	subst:sg:gen:f	nazwisko				0				[["Ampulska"], 32870, "subst:sg:gen:f"]			ampulskiej	ampulska	sgjp	records	form
+Bachorzyny	Bachorzyn	subst:pl:nom.acc.voc:m3	nazwa_geograficzna				0				[["Bachorzyn"], 32870, "subst:pl:nom.acc.voc:m3"]			bachorzyny	bachorzyn	sgjp	records	form
+Bartczyszyn	Bartczyszyn	subst:sg:nom:m1	nazwisko				0				[["Bartczyszyn"], 32870, "subst:sg:nom:m1"]		Sm1	bartczyszyn	bartczyszyn	sgjp	records	form
+Bartczyszyn	Bartczyszyn	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f	nazwisko				0				[["Bartczyszyn"], 32870, "subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f"]		Sf	bartczyszyn	bartczyszyn	sgjp	records	form
+Drzewucka	Drzewucka	subst:sg:nom:f	nazwisko				0				[["Drzewucka"], 32870, "subst:sg:nom:f"]			drzewucka	drzewucka	sgjp	records	form
+Drzewucka	Drzewucka	subst:sg:voc:f	nazwisko				0				[["Drzewucka"], 32870, "subst:sg:voc:f"]			drzewucka	drzewucka	sgjp	records	form
+Frańczakami	Frańczak	subst:pl:inst:m1	nazwisko				0				[["Frańczak"], 32870, "subst:pl:inst:m1"]		Sm1	frańczakami	frańczak	sgjp	records	form
+Gibcom	Gibiec	subst:pl:dat:m1	nazwisko				0				[["Gibiec"], 32870, "subst:pl:dat:m1"]		Sm1	gibcom	gibiec	sgjp	records	form
+Gibowiczem	Gibowicz	subst:sg:inst:m1	nazwisko				0				[["Gibowicz"], 32870, "subst:sg:inst:m1"]		Sm1	gibowiczem	gibowicz	sgjp	records	form
+Hatłasowi	Hatłas	subst:sg:dat:m1	nazwisko				0				[["Hatłas"], 32870, "subst:sg:dat:m1"]		Sm1	hatłasowi	hatłas	sgjp	records	form
+Jaskierscy	Jaskierski	subst:pl:nom.voc:m1	nazwisko				0				[["Jaskierski"], 32870, "subst:pl:nom.voc:m1"]			jaskierscy	jaskierski	sgjp	records	form
+Jeżach	Jeż	subst:pl:loc:m1	nazwisko				0				[["Jeż"], 32870, "subst:pl:loc:m1"]		Sm1	jeżach	jeż	sgjp	records	form
+Jeżach	Jeże	subst:pl:loc:n:pt	nazwa_geograficzna				0				[["Jeże"], 32870, "subst:pl:loc:n:pt"]			jeżach	jeże	sgjp	records	form
+Karchach	Karch	subst:pl:loc:m1	nazwisko				0				[["Karch"], 32870, "subst:pl:loc:m1"]		Sm1	karchach	karch	sgjp	records	form
+Kokotowu	Kokotów	subst:sg:dat:m3	nazwa_geograficzna	arch._(tylko_po_\"ku\")			0				[["Kokotów"], 32870, "subst:sg:dat:m3"]			kokotowu	kokotów	sgjp	records	form
+Kłaczkiewiczowie	Kłaczkiewicz	subst:pl:nom.voc:m1	nazwisko				0				[["Kłaczkiewicz"], 32870, "subst:pl:nom.voc:m1"]		Sm1	kłaczkiewiczowie	kłaczkiewicz	sgjp	records	form
+Liburskie	Liburska	subst:pl:nom.acc.voc:f	nazwisko				0				[["Liburska"], 32870, "subst:pl:nom.acc.voc:f"]			liburskie	liburska	sgjp	records	form
+Liburskie	Liburski	depr:pl:nom.acc.voc:m2	nazwisko				0				[["Liburski"], 32806, "depr:pl:nom.acc.voc:m2"]			liburskie	liburski	sgjp	records	form
+Lizińskich	Lizińska	subst:pl:gen:f	nazwisko				0				[["Lizińska"], 32870, "subst:pl:gen:f"]			lizińskich	lizińska	sgjp	records	form
+Lizińskich	Lizińska	subst:pl:loc:f	nazwisko				0				[["Lizińska"], 32870, "subst:pl:loc:f"]			lizińskich	lizińska	sgjp	records	form
+Lizińskich	Liziński	subst:pl:gen.acc:m1	nazwisko				0				[["Liziński"], 32870, "subst:pl:gen.acc:m1"]			lizińskich	liziński	sgjp	records	form
+Lizińskich	Liziński	subst:pl:loc:m1	nazwisko				0				[["Liziński"], 32870, "subst:pl:loc:m1"]			lizińskich	liziński	sgjp	records	form
+Majtka	Majtka	subst:sg:nom:m1	nazwisko				0				[["Majtka"], 32870, "subst:sg:nom:m1"]		Sm1	majtka	majtka	sgjp	records	form
+Majtka	Majtka	subst:sg:nom:f	nazwisko				0				[["Majtka"], 32870, "subst:sg:nom:f"]		Sf	majtka	majtka	sgjp	records	form
+Maniakowskiego	Maniakowski	subst:sg:gen.acc:m1	nazwisko				0				[["Maniakowski"], 32870, "subst:sg:gen.acc:m1"]			maniakowskiego	maniakowski	sgjp	records	form
+Mardasowi	Mardas	subst:sg:dat:m1	nazwisko				0				[["Mardas"], 32870, "subst:sg:dat:m1"]		Sm1	mardasowi	mardas	sgjp	records	form
+Mendów	Mende	subst:pl:gen.acc:m1	nazwisko				0				[["Mende"], 32870, "subst:pl:gen.acc:m1"]		Sm1	mendów	mende	sgjp	records	form
+Nicewiczem	Nicewicz	subst:sg:inst:m1	nazwisko				0				[["Nicewicz"], 32870, "subst:sg:inst:m1"]		Sm1	nicewiczem	nicewicz	sgjp	records	form
+Nowaczkami	Nowaczek	subst:pl:inst:m1	nazwisko				0				[["Nowaczek"], 32870, "subst:pl:inst:m1"]		Sm1	nowaczkami	nowaczek	sgjp	records	form
+OPZZ-owsku	OPZZ-owski	adjp:dat					0				[["OPZZ-owski"], 33322, "adjp:dat"]			opzz-owsku	opzz-owski	sgjp	records	form
+Omsku	Omsk	subst:sg:loc:m3	nazwa_geograficzna				0				[["Omsk"], 32870, "subst:sg:loc:m3"]			omsku	omsk	sgjp	records	form
+Omsku	Omsk	subst:sg:voc:m3	nazwa_geograficzna				0				[["Omsk"], 32870, "subst:sg:voc:m3"]			omsku	omsk	sgjp	records	form
+Opydy	Opyd	depr:pl:nom.acc.voc:m2	nazwisko				0				[["Opyd"], 32806, "depr:pl:nom.acc.voc:m2"]		Sm1	opydy	opyd	sgjp	records	form
+Opydy	Opydo	depr:pl:nom.acc.voc:m2	nazwisko				0				[["Opydo"], 32806, "depr:pl:nom.acc.voc:m2"]		Sm1	opydy	opydo	sgjp	records	form
+Opydy	Opydo	subst:sg:gen:m1	nazwisko				0				[["Opydo"], 32870, "subst:sg:gen:m1"]		Sm1	opydy	opydo	sgjp	records	form
+Pompera	Pomper	subst:sg:gen.acc:m1	nazwisko				0				[["Pomper"], 32870, "subst:sg:gen.acc:m1"]		Sm1	pompera	pomper	sgjp	records	form
+Pustułem	Pustuł	subst:sg:inst:m1	nazwisko				0				[["Pustuł"], 32870, "subst:sg:inst:m1"]		Sm1	pustułem	pustuł	sgjp	records	form
+Randzie	Randzio	depr:pl:nom.acc.voc:m2	nazwisko				0				[["Randzio"], 32806, "depr:pl:nom.acc.voc:m2"]		Sm1	randzie	randzio	sgjp	records	form
+Rzężawami	Rzężawy	subst:pl:inst:n:pt	nazwa_geograficzna				0				[["Rzężawy"], 32870, "subst:pl:inst:n:pt"]			rzężawami	rzężawy	sgjp	records	form
+SUDANAIR-ach	SUDANAIR	subst:pl:loc:m3	nazwa_firmy				0				[["SUDANAIR"], 32870, "subst:pl:loc:m3"]			sudanair-ach	sudanair	sgjp	records	form
+Smogurowie	Smogur	subst:pl:nom.voc:m1	nazwisko				0				[["Smogur"], 32870, "subst:pl:nom.voc:m1"]		Sm1	smogurowie	smogur	sgjp	records	form
+Spiczynie	Spiczyn	subst:sg:loc:m3	nazwa_geograficzna				0				[["Spiczyn"], 32870, "subst:sg:loc:m3"]			spiczynie	spiczyn	sgjp	records	form
+Spiczynie	Spiczyn	subst:sg:voc:m3	nazwa_geograficzna				0				[["Spiczyn"], 32870, "subst:sg:voc:m3"]			spiczynie	spiczyn	sgjp	records	form
+Stechurze	Stechura	subst:sg:dat.loc:m1	nazwisko				0				[["Stechura"], 32870, "subst:sg:dat.loc:m1"]		Sm1	stechurze	stechura	sgjp	records	form
+Stechurze	Stechura	subst:sg:dat.loc:f	nazwisko				0				[["Stechura"], 32870, "subst:sg:dat.loc:f"]		Sf	stechurze	stechura	sgjp	records	form
+Stenderowie	Stendera	subst:pl:nom.voc:m1	nazwisko				0				[["Stendera"], 32870, "subst:pl:nom.voc:m1"]		Sm1	stenderowie	stendera	sgjp	records	form
+Strycharskiemu	Strycharski	subst:sg:dat:m1	nazwisko				0				[["Strycharski"], 32870, "subst:sg:dat:m1"]			strycharskiemu	strycharski	sgjp	records	form
+Trejdów	Trejda	subst:pl:gen.acc:m1	nazwisko				0				[["Trejda"], 32870, "subst:pl:gen.acc:m1"]		Sm1	trejdów	trejda	sgjp	records	form
+Urwanami	Urwan	subst:pl:inst:m1	nazwisko				0				[["Urwan"], 32870, "subst:pl:inst:m1"]		Sm1	urwanami	urwan	sgjp	records	form
+Waloniach	Walonia	subst:pl:loc:f	nazwa_geograficzna				0				[["Walonia"], 32870, "subst:pl:loc:f"]			waloniach	walonia	sgjp	records	form
+Wodnickiej	Wodnicka	subst:sg:dat.loc:f	nazwisko				0				[["Wodnicka"], 32870, "subst:sg:dat.loc:f"]			wodnickiej	wodnicka	sgjp	records	form
+Wodnickiej	Wodnicka	subst:sg:gen:f	nazwisko				0				[["Wodnicka"], 32870, "subst:sg:gen:f"]			wodnickiej	wodnicka	sgjp	records	form
+Wrąbczynem	Wrąbczyn	subst:sg:inst:m3	nazwa_geograficzna				0				[["Wrąbczyn"], 32870, "subst:sg:inst:m3"]			wrąbczynem	wrąbczyn	sgjp	records	form
+Wysoczan	Wysoczany	subst:pl:gen:n:pt	nazwa_geograficzna				0				[["Wysoczany"], 32870, "subst:pl:gen:n:pt"]			wysoczan	wysoczany	sgjp	records	form
+Węglowymi	Węglowa	subst:pl:inst:f	człon_nazwy_geograficznej				0				[["Węglowa"], 32870, "subst:pl:inst:f"]			węglowymi	węglowa	sgjp	records	form
+Zabełczami	Zabełcze	subst:pl:inst:n:ncol	nazwa_geograficzna				0				[["Zabełcze"], 32870, "subst:pl:inst:n:ncol"]			zabełczami	zabełcze	sgjp	records	form
+Zajdzińskiemu	Zajdziński	subst:sg:dat:m1	nazwisko				0				[["Zajdziński"], 32870, "subst:sg:dat:m1"]			zajdzińskiemu	zajdziński	sgjp	records	form
+najagresywniejszemu	agresywny	adj:sg:dat:m1.m2.m3.n:sup					0				[["agresywny"], 33386, "adj:sg:dat:m1.m2.m3.n:sup"]			najagresywniejszemu	agresywny	sgjp	records	form
+angobowałobym	angobować	cond:sg:n:pri:imperf		rzad.			0				[["angobować"], 18474, "cond:sg:n:pri:imperf"]			angobowałobym	angobować	sgjp	records	form
+apetyczniejszy	apetyczny	adj:sg:acc:m3:com					0				[["apetyczny"], 33386, "adj:sg:acc:m3:com"]			apetyczniejszy	apetyczny	sgjp	records	form
+apetyczniejszy	apetyczny	adj:sg:nom.voc:m1.m2.m3:com					0				[["apetyczny"], 33386, "adj:sg:nom.voc:m1.m2.m3:com"]			apetyczniejszy	apetyczny	sgjp	records	form
+arietcie	arietta	subst:sg:dat.loc:f					0				[["arietta"], 33130, "subst:sg:dat.loc:f"]			arietcie	arietta	sgjp	records	form
+arystotelesowskościami	arystotelesowskość	subst:pl:inst:f					0				[["arystotelesowskość"], 33130, "subst:pl:inst:f"]			arystotelesowskościami	arystotelesowskość	sgjp	records	form
+baboszami	babosz	subst:pl:inst:m3		daw.			0				[["babosz"], 4458, "subst:pl:inst:m3"]			baboszami	babosz	sgjp	records	form
+benefisy	benefis	subst:pl:nom.acc.voc:m3					0				[["benefis"], 33130, "subst:pl:nom.acc.voc:m3"]			benefisy	benefis	sgjp	records	form
+bezpostaciowcowi	bezpostaciowiec	subst:sg:dat:m2					0				[["bezpostaciowiec"], 33130, "subst:sg:dat:m2"]			bezpostaciowcowi	bezpostaciowiec	sgjp	records	form
+brankardierzy	brankardier	subst:pl:nom.voc:m1					0				[["brankardier"], 33130, "subst:pl:nom.voc:m1"]			brankardierzy	brankardier	sgjp	records	form
+bukowościom	bukowość	subst:pl:dat:f					0				[["bukowość"], 33130, "subst:pl:dat:f"]			bukowościom	bukowość	sgjp	records	form
+cedowałaś	cedować	praet:sg:f:sec:imperf					0				[["cedować"], 34858, "praet:sg:f:sec:imperf"]			cedowałaś	cedować	sgjp	records	form
+chandrowatości	chandrowatość	subst:pl:gen:f					0				[["chandrowatość"], 33130, "subst:pl:gen:f"]			chandrowatości	chandrowatość	sgjp	records	form
+chandrowatości	chandrowatość	subst:pl:nom.acc.voc:f					0				[["chandrowatość"], 33130, "subst:pl:nom.acc.voc:f"]			chandrowatości	chandrowatość	sgjp	records	form
+chandrowatości	chandrowatość	subst:sg:dat.loc:f					0				[["chandrowatość"], 33130, "subst:sg:dat.loc:f"]			chandrowatości	chandrowatość	sgjp	records	form
+chandrowatości	chandrowatość	subst:sg:gen:f					0				[["chandrowatość"], 33130, "subst:sg:gen:f"]			chandrowatości	chandrowatość	sgjp	records	form
+chandrowatości	chandrowatość	subst:sg:voc:f					0				[["chandrowatość"], 33130, "subst:sg:voc:f"]			chandrowatości	chandrowatość	sgjp	records	form
+ciotowatością	ciotowatość	subst:sg:inst:f					0				[["ciotowatość"], 33130, "subst:sg:inst:f"]			ciotowatością	ciotowatość	sgjp	records	form
+ciupnięci	ciupnąć	ppas:pl:nom.voc:m1:perf:aff					0				[["ciupnąć"], 34842, "ppas:pl:nom.voc:m1:perf:aff"]			ciupnięci	ciupnąć	sgjp	records	form
+czerwonomorska	czerwonomorski	adj:sg:nom.voc:f:pos					0				[["czerwonomorski"], 33386, "adj:sg:nom.voc:f:pos"]			czerwonomorska	czerwonomorski	sgjp	records	form
+czworoboczni	czworoboczny	adj:pl:nom.voc:m1:pos					0				[["czworoboczny"], 33386, "adj:pl:nom.voc:m1:pos"]			czworoboczni	czworoboczny	sgjp	records	form
+dachówkowościom	dachówkowość	subst:pl:dat:f					0				[["dachówkowość"], 33130, "subst:pl:dat:f"]			dachówkowościom	dachówkowość	sgjp	records	form
+niedeflorowanych	deflorować	ppas:pl:acc:m1:imperf:neg					0				[["deflorować"], 34842, "ppas:pl:acc:m1:imperf:neg"]			niedeflorowanych	deflorować	sgjp	records	form
+niedeflorowanych	deflorować	ppas:pl:gen.loc:m1.m2.m3.f.n:imperf:neg					0				[["deflorować"], 34842, "ppas:pl:gen.loc:m1.m2.m3.f.n:imperf:neg"]			niedeflorowanych	deflorować	sgjp	records	form
+delegacyjnościami	delegacyjność	subst:pl:inst:f					0				[["delegacyjność"], 33130, "subst:pl:inst:f"]			delegacyjnościami	delegacyjność	sgjp	records	form
+niedepolonizowanemu	depolonizować	ppas:sg:dat:m1.m2.m3.n:imperf:neg					0				[["depolonizować"], 34842, "ppas:sg:dat:m1.m2.m3.n:imperf:neg"]			niedepolonizowanemu	depolonizować	sgjp	records	form
+dermografizmami	dermografizm	subst:pl:inst:m3					0				[["dermografizm"], 33130, "subst:pl:inst:m3"]			dermografizmami	dermografizm	sgjp	records	form
+domaniowskiej	domaniowski	adj:sg:dat:f:pos					0				[["domaniowski"], 33386, "adj:sg:dat:f:pos"]			domaniowskiej	domaniowski	sgjp	records	form
+domaniowskiej	domaniowski	adj:sg:gen:f:pos					0				[["domaniowski"], 33386, "adj:sg:gen:f:pos"]			domaniowskiej	domaniowski	sgjp	records	form
+domaniowskiej	domaniowski	adj:sg:loc:f:pos					0				[["domaniowski"], 33386, "adj:sg:loc:f:pos"]			domaniowskiej	domaniowski	sgjp	records	form
+domarzną	domarznąć	fin:pl:ter:perf					0				[["domarznąć"], 34858, "fin:pl:ter:perf"]			domarzną	domarznąć	sgjp	records	form
+niedoprzędzony	doprząść	ppas:sg:acc:m3:perf:neg					0				[["doprząść"], 34842, "ppas:sg:acc:m3:perf:neg"]			niedoprzędzony	doprząść	sgjp	records	form
+niedoprzędzony	doprząść	ppas:sg:nom.voc:m1.m2.m3:perf:neg					0				[["doprząść"], 34970, "ppas:sg:nom.voc:m1.m2.m3:perf:neg"]			niedoprzędzony	doprząść	sgjp	records	form
+druczkowano	druczkować	imps:imperf		techn.			0				[["druczkować"], 34858, "imps:imperf"]			druczkowano	druczkować	sgjp	records	form
+drwiącemu	drwiący	adj:sg:dat:m1.m2.m3.n:pos					0				[["drwiący"], 33386, "adj:sg:dat:m1.m2.m3.n:pos"]			drwiącemu	drwiący	sgjp	records	form
+drwiącemu	drwić	pact:sg:dat:m1.m2.m3.n:imperf:aff					0				[["drwić"], 34842, "pact:sg:dat:m1.m2.m3.n:imperf:aff"]			drwiącemu	drwić	sgjp	records	form
+drżeniu	drżenie	subst:sg:dat:n:ncol					0				[["drżenie"], 33130, "subst:sg:dat:n:ncol"]			drżeniu	drżenie	sgjp	records	form
+drżeniu	drżenie	subst:sg:loc:n:ncol					0				[["drżenie"], 33130, "subst:sg:loc:n:ncol"]			drżeniu	drżenie	sgjp	records	form
+drżeniu	drżeć	ger:sg:dat.loc:n:imperf:aff					0				[["drżeć"], 34842, "ger:sg:dat.loc:n:imperf:aff"]			drżeniu	drżeć	sgjp	records	form
+dukostwami	dukostwo	subst:pl:inst:n:ncol		daw.			0				[["dukostwo"], 4458, "subst:pl:inst:n:ncol"]			dukostwami	dukostwo	sgjp	records	form
+durowych	durowy	adj:pl:acc:m1:pos					0				[["durowy"], 33386, "adj:pl:acc:m1:pos"]			durowych	durowy	sgjp	records	form
+durowych	durowy	adj:pl:gen:m1.m2.m3.f.n:pos					0				[["durowy"], 33386, "adj:pl:gen:m1.m2.m3.f.n:pos"]			durowych	durowy	sgjp	records	form
+durowych	durowy	adj:pl:loc:m1.m2.m3.f.n:pos					0				[["durowy"], 33386, "adj:pl:loc:m1.m2.m3.f.n:pos"]			durowych	durowy	sgjp	records	form
+dwukoleśność	dwukoleśność	subst:sg:acc:f		daw.			0				[["dwukoleśność"], 4458, "subst:sg:acc:f"]			dwukoleśność	dwukoleśność	sgjp	records	form
+dwukoleśność	dwukoleśność	subst:sg:nom:f		daw.			0				[["dwukoleśność"], 4458, "subst:sg:nom:f"]			dwukoleśność	dwukoleśność	sgjp	records	form
+dygitalizuję	dygitalizować	fin:sg:pri:imperf					0				[["dygitalizować"], 34858, "fin:sg:pri:imperf"]			dygitalizuję	dygitalizować	sgjp	records	form
+dyżurna	dyżurna	subst:sg:nom:f					0				[["dyżurna"], 33130, "subst:sg:nom:f"]			dyżurna	dyżurna	sgjp	records	form
+dyżurna	dyżurna	subst:sg:voc:f					0				[["dyżurna"], 33130, "subst:sg:voc:f"]			dyżurna	dyżurna	sgjp	records	form
+dyżurna	dyżurny	adj:sg:nom.voc:f:pos					0				[["dyżurny"], 33386, "adj:sg:nom.voc:f:pos"]		A	dyżurna	dyżurny	sgjp	records	form
+dziedziczyłem	dziedziczyć	praet:sg:m1.m2.m3:pri:imperf					0				[["dziedziczyć"], 34858, "praet:sg:m1.m2.m3:pri:imperf"]			dziedziczyłem	dziedziczyć	sgjp	records	form
+dębiczanka	dębiczanka	subst:sg:nom:f					0				[["dębiczanka"], 33130, "subst:sg:nom:f"]			dębiczanka	dębiczanka	sgjp	records	form
+eksportowałobym	eksportować	cond:sg:n:pri:imperf.perf					0				[["eksportować"], 34858, "cond:sg:n:pri:imperf.perf"]			eksportowałobym	eksportować	sgjp	records	form
+esmańskościami	esmańskość	subst:pl:inst:f					0				[["esmańskość"], 33130, "subst:pl:inst:f"]			esmańskościami	esmańskość	sgjp	records	form
+fosforyzowałem	fosforyzować	praet:sg:m1.m2.m3:pri:imperf					0				[["fosforyzować"], 34858, "praet:sg:m1.m2.m3:pri:imperf"]			fosforyzowałem	fosforyzować	sgjp	records	form
+garbarskościami	garbarskość	subst:pl:inst:f					0				[["garbarskość"], 33130, "subst:pl:inst:f"]			garbarskościami	garbarskość	sgjp	records	form
+gderaczek	gderaczka	subst:pl:gen:f					0				[["gderaczka"], 33130, "subst:pl:gen:f"]			gderaczek	gderaczka	sgjp	records	form
+geostacjonarno	geostacjonarny	adja					0				[["geostacjonarny"], 33386, "adja"]			geostacjonarno	geostacjonarny	sgjp	records	form
+grobowczyku	grobowczyk	subst:sg:loc:m3					0				[["grobowczyk"], 33130, "subst:sg:loc:m3"]			grobowczyku	grobowczyk	sgjp	records	form
+grobowczyku	grobowczyk	subst:sg:voc:m3					0				[["grobowczyk"], 33130, "subst:sg:voc:m3"]			grobowczyku	grobowczyk	sgjp	records	form
+grzebącego	grześć	pact:sg:acc:m1.m2:imperf:aff		daw.			0				[["grześć"], 6170, "pact:sg:acc:m1.m2:imperf:aff"]			grzebącego	grześć	sgjp	records	form
+grzebącego	grześć	pact:sg:gen:m1.m2.m3.n:imperf:aff		daw.			0				[["grześć"], 6170, "pact:sg:gen:m1.m2.m3.n:imperf:aff"]			grzebącego	grześć	sgjp	records	form
+niegrzybieniami	grzybieć	ger:pl:inst:n:imperf:neg					0				[["grzybieć"], 34842, "ger:pl:inst:n:imperf:neg"]			niegrzybieniami	grzybieć	sgjp	records	form
+gwiezdnookości	gwiezdnookość	subst:pl:gen:f					0				[["gwiezdnookość"], 33130, "subst:pl:gen:f"]			gwiezdnookości	gwiezdnookość	sgjp	records	form
+gwiezdnookości	gwiezdnookość	subst:pl:nom.acc.voc:f					0				[["gwiezdnookość"], 33130, "subst:pl:nom.acc.voc:f"]			gwiezdnookości	gwiezdnookość	sgjp	records	form
+gwiezdnookości	gwiezdnookość	subst:sg:dat.loc:f					0				[["gwiezdnookość"], 33130, "subst:sg:dat.loc:f"]			gwiezdnookości	gwiezdnookość	sgjp	records	form
+gwiezdnookości	gwiezdnookość	subst:sg:gen:f					0				[["gwiezdnookość"], 33130, "subst:sg:gen:f"]			gwiezdnookości	gwiezdnookość	sgjp	records	form
+gwiezdnookości	gwiezdnookość	subst:sg:voc:f					0				[["gwiezdnookość"], 33130, "subst:sg:voc:f"]			gwiezdnookości	gwiezdnookość	sgjp	records	form
+handikapowało	handikapować	praet:sg:n:imperf					0				[["handikapować"], 34858, "praet:sg:n:imperf"]			handikapowało	handikapować	sgjp	records	form
+handikapowało	handikapować	praet:sg:n:ter:imperf					0				[["handikapować"], 34858, "praet:sg:n:ter:imperf"]			handikapowało	handikapować	sgjp	records	form
+hazardowałeś	hazardować	praet:sg:m1.m2.m3:sec:imperf					0				[["hazardować"], 34858, "praet:sg:m1.m2.m3:sec:imperf"]			hazardowałeś	hazardować	sgjp	records	form
+humanoidalnościach	humanoidalność	subst:pl:loc:f					0				[["humanoidalność"], 33130, "subst:pl:loc:f"]			humanoidalnościach	humanoidalność	sgjp	records	form
+hungarologom	hungarolog	subst:pl:dat:m1					0				[["hungarolog"], 33130, "subst:pl:dat:m1"]			hungarologom	hungarolog	sgjp	records	form
+nieinfantylizująca	infantylizować	pact:sg:nom.voc:f:imperf:neg					0				[["infantylizować"], 34842, "pact:sg:nom.voc:f:imperf:neg"]			nieinfantylizująca	infantylizować	sgjp	records	form
+instrumentalizacji	instrumentalizacja	subst:pl:gen:f		hom.			0				[["instrumentalizacja"], 33130, "subst:pl:gen:f"]			instrumentalizacji	instrumentalizacja	sgjp	records	form
+instrumentalizacji	instrumentalizacja	subst:sg:dat.loc:f					0				[["instrumentalizacja"], 33130, "subst:sg:dat.loc:f"]			instrumentalizacji	instrumentalizacja	sgjp	records	form
+instrumentalizacji	instrumentalizacja	subst:sg:gen:f					0				[["instrumentalizacja"], 33130, "subst:sg:gen:f"]			instrumentalizacji	instrumentalizacja	sgjp	records	form
+jeżach	jeż	subst:pl:loc:m2		zool.			0				[["jeż"], 33130, "subst:pl:loc:m2"]		Sm2	jeżach	jeż	sgjp	records	form
+jeżach	jeż	subst:pl:loc:m3					0				[["jeż"], 33130, "subst:pl:loc:m3"]		Sm3	jeżach	jeż	sgjp	records	form
+judaszowych	judaszowy	adj:pl:acc:m1:pos					0				[["judaszowy"], 33386, "adj:pl:acc:m1:pos"]			judaszowych	judaszowy	sgjp	records	form
+judaszowych	judaszowy	adj:pl:gen:m1.m2.m3.f.n:pos					0				[["judaszowy"], 33386, "adj:pl:gen:m1.m2.m3.f.n:pos"]			judaszowych	judaszowy	sgjp	records	form
+judaszowych	judaszowy	adj:pl:loc:m1.m2.m3.f.n:pos					0				[["judaszowy"], 33386, "adj:pl:loc:m1.m2.m3.f.n:pos"]			judaszowych	judaszowy	sgjp	records	form
+kapslowy	kapslowy	adj:sg:acc:m3:pos					0				[["kapslowy"], 33386, "adj:sg:acc:m3:pos"]			kapslowy	kapslowy	sgjp	records	form
+kapslowy	kapslowy	adj:sg:nom.voc:m1.m2.m3:pos					0				[["kapslowy"], 33386, "adj:sg:nom.voc:m1.m2.m3:pos"]			kapslowy	kapslowy	sgjp	records	form
+niekiepkującemu	kiepkować	pact:sg:dat:m1.m2.m3.n:imperf:neg		daw.			0				[["kiepkować"], 6170, "pact:sg:dat:m1.m2.m3.n:imperf:neg"]			niekiepkującemu	kiepkować	sgjp	records	form
+kipnąłem	kipnąć	praet:sg:m1.m2.m3:pri:perf		pot.			0				[["kipnąć"], 34858, "praet:sg:m1.m2.m3:pri:perf"]			kipnąłem	kipnąć	sgjp	records	form
+klubowiczkę	klubowiczka	subst:sg:acc:f					0				[["klubowiczka"], 33130, "subst:sg:acc:f"]			klubowiczkę	klubowiczka	sgjp	records	form
+koedukacyjne	koedukacyjny	adj:pl:acc:m2.m3.f.n:pos					0				[["koedukacyjny"], 33386, "adj:pl:acc:m2.m3.f.n:pos"]			koedukacyjne	koedukacyjny	sgjp	records	form
+koedukacyjne	koedukacyjny	adj:pl:nom.voc:m2.m3.f.n:pos					0				[["koedukacyjny"], 33386, "adj:pl:nom.voc:m2.m3.f.n:pos"]			koedukacyjne	koedukacyjny	sgjp	records	form
+koedukacyjne	koedukacyjny	adj:sg:acc:n:pos					0				[["koedukacyjny"], 33386, "adj:sg:acc:n:pos"]			koedukacyjne	koedukacyjny	sgjp	records	form
+koedukacyjne	koedukacyjny	adj:sg:nom.voc:n:pos					0				[["koedukacyjny"], 33386, "adj:sg:nom.voc:n:pos"]			koedukacyjne	koedukacyjny	sgjp	records	form
+koksotwórczością	koksotwórczość	subst:sg:inst:f					0				[["koksotwórczość"], 33130, "subst:sg:inst:f"]			koksotwórczością	koksotwórczość	sgjp	records	form
+kooperacyjnej	kooperacyjny	adj:sg:dat:f:pos					0				[["kooperacyjny"], 33386, "adj:sg:dat:f:pos"]			kooperacyjnej	kooperacyjny	sgjp	records	form
+kooperacyjnej	kooperacyjny	adj:sg:gen:f:pos					0				[["kooperacyjny"], 33386, "adj:sg:gen:f:pos"]			kooperacyjnej	kooperacyjny	sgjp	records	form
+kooperacyjnej	kooperacyjny	adj:sg:loc:f:pos					0				[["kooperacyjny"], 33386, "adj:sg:loc:f:pos"]			kooperacyjnej	kooperacyjny	sgjp	records	form
+korumpowałabym	korumpować	cond:sg:f:pri:imperf					0				[["korumpować"], 34858, "cond:sg:f:pri:imperf"]			korumpowałabym	korumpować	sgjp	records	form
+kropidlakami	kropidlak	subst:pl:inst:m2		mikol.			0				[["kropidlak"], 33130, "subst:pl:inst:m2"]			kropidlakami	kropidlak	sgjp	records	form
+krwiożerno	krwiożerny	adja		przest.			0				[["krwiożerny"], 4714, "adja"]			krwiożerno	krwiożerny	sgjp	records	form
+lotnielibyście	lotnieć	cond:pl:m1:sec:imperf		rzad.			0				[["lotnieć"], 18474, "cond:pl:m1:sec:imperf"]			lotnielibyście	lotnieć	sgjp	records	form
+majtka	majtek	subst:sg:gen.acc:m1		przest.|żegl.			0				[["majtek"], 4458, "subst:sg:gen.acc:m1"]			majtka	majtek	sgjp	records	form
+metodyce	metodyka	subst:sg:dat.loc:f					0				[["metodyka"], 33130, "subst:sg:dat.loc:f"]			metodyce	metodyka	sgjp	records	form
+miksistów	miksista	subst:pl:gen.acc:m1					0				[["miksista"], 33130, "subst:pl:gen.acc:m1"]			miksistów	miksista	sgjp	records	form
+ministranturę	ministrantura	subst:sg:acc:f					0				[["ministrantura"], 33130, "subst:sg:acc:f"]			ministranturę	ministrantura	sgjp	records	form
+mozambijsku	mozambijski	adjp:dat					0				[["mozambijski"], 33322, "adjp:dat"]			mozambijsku	mozambijski	sgjp	records	form
+myjki	myjka	subst:pl:nom.acc.voc:f					0				[["myjka"], 33130, "subst:pl:nom.acc.voc:f"]			myjki	myjka	sgjp	records	form
+myjki	myjka	subst:sg:gen:f					0				[["myjka"], 33130, "subst:sg:gen:f"]			myjki	myjka	sgjp	records	form
+nienabzdyczeniem	nabzdyczyć	ger:sg:inst:n:perf:neg		pot.			0				[["nabzdyczyć"], 34842, "ger:sg:inst:n:perf:neg"]			nienabzdyczeniem	nabzdyczyć	sgjp	records	form
+nadchodziłbyś	nadchodzić	cond:sg:m1.m2.m3:sec:imperf					0				[["nadchodzić"], 34858, "cond:sg:m1.m2.m3:sec:imperf"]			nadchodziłbyś	nadchodzić	sgjp	records	form
+nadskakiwałyście	nadskakiwać	praet:pl:m2.m3.f.n:sec:imperf					0				[["nadskakiwać"], 34858, "praet:pl:m2.m3.f.n:sec:imperf"]			nadskakiwałyście	nadskakiwać	sgjp	records	form
+nagliło	naglić	praet:sg:n:imperf					0				[["naglić"], 34858, "praet:sg:n:imperf"]			nagliło	naglić	sgjp	records	form
+nagliło	naglić	praet:sg:n:ter:imperf					0				[["naglić"], 34858, "praet:sg:n:ter:imperf"]			nagliło	naglić	sgjp	records	form
+nahukawszy	nahukać	pant:perf					0				[["nahukać"], 34858, "pant:perf"]			nahukawszy	nahukać	sgjp	records	form
+naimającą	naimać	pact:sg:acc.inst:f:imperf:aff		daw.			0				[["naimać"], 6170, "pact:sg:acc.inst:f:imperf:aff"]			naimającą	naimać	sgjp	records	form
+naparciom	naprzeć	ger:pl:dat:n:perf:aff					0				[["naprzeć"], 34842, "ger:pl:dat:n:perf:aff"]			naparciom	naprzeć	sgjp	records	form
+nasiarczanie	nasiarczanie	subst:sg:nom.acc.voc:n:ncol					0				[["nasiarczanie"], 33130, "subst:sg:nom.acc.voc:n:ncol"]			nasiarczanie	nasiarczanie	sgjp	records	form
+nasiarczanie	nasiarczać	ger:sg:nom.acc:n:imperf:aff					0				[["nasiarczać"], 34970, "ger:sg:nom.acc:n:imperf:aff"]			nasiarczanie	nasiarczać	sgjp	records	form
+nasiekiwani	nasiekiwać	ppas:pl:nom.voc:m1:imperf:aff		gwar.			0				[["nasiekiwać"], 10266, "ppas:pl:nom.voc:m1:imperf:aff"]			nasiekiwani	nasiekiwać	sgjp	records	form
+naszczypuj	naszczypywać	impt:sg:sec:imperf					0				[["naszczypywać"], 34858, "impt:sg:sec:imperf"]			naszczypuj	naszczypywać	sgjp	records	form
+nasłupność	nasłupność	subst:sg:acc:f					0				[["nasłupność"], 33130, "subst:sg:acc:f"]			nasłupność	nasłupność	sgjp	records	form
+nasłupność	nasłupność	subst:sg:nom:f					0				[["nasłupność"], 33130, "subst:sg:nom:f"]			nasłupność	nasłupność	sgjp	records	form
+nażerając	nażerać	pcon:imperf					0				[["nażerać"], 34858, "pcon:imperf"]			nażerając	nażerać	sgjp	records	form
+nieargonowemu	nieargonowy	adj:sg:dat:m1.m2.m3.n:pos					0				[["nieargonowy"], 33386, "adj:sg:dat:m1.m2.m3.n:pos"]			nieargonowemu	nieargonowy	sgjp	records	form
+niebimetalowymi	niebimetalowy	adj:pl:inst:m1.m2.m3.f.n:pos					0				[["niebimetalowy"], 33386, "adj:pl:inst:m1.m2.m3.f.n:pos"]			niebimetalowymi	niebimetalowy	sgjp	records	form
+niebistrowościami	niebistrowość	subst:pl:inst:f					0				[["niebistrowość"], 33130, "subst:pl:inst:f"]			niebistrowościami	niebistrowość	sgjp	records	form
+niechwytalnymi	niechwytalny	adj:pl:inst:m1.m2.m3.f.n:pos					0				[["niechwytalny"], 33386, "adj:pl:inst:m1.m2.m3.f.n:pos"]			niechwytalnymi	niechwytalny	sgjp	records	form
+niefałdowi	niefałdowy	adj:pl:nom.voc:m1:pos					0				[["niefałdowy"], 33386, "adj:pl:nom.voc:m1:pos"]			niefałdowi	niefałdowy	sgjp	records	form
+niegodnych	niegodny	adj:pl:acc:m1:pos					0				[["niegodny"], 33386, "adj:pl:acc:m1:pos"]			niegodnych	niegodny	sgjp	records	form
+niegodnych	niegodny	adj:pl:gen:m1.m2.m3.f.n:pos					0				[["niegodny"], 33386, "adj:pl:gen:m1.m2.m3.f.n:pos"]			niegodnych	niegodny	sgjp	records	form
+niegodnych	niegodny	adj:pl:loc:m1.m2.m3.f.n:pos					0				[["niegodny"], 33386, "adj:pl:loc:m1.m2.m3.f.n:pos"]			niegodnych	niegodny	sgjp	records	form
+niegłodniuteńka	niegłodniuteńki	adj:sg:nom.voc:f:pos					0				[["niegłodniuteńki"], 33386, "adj:sg:nom.voc:f:pos"]			niegłodniuteńka	niegłodniuteńki	sgjp	records	form
+niegłoskowi	niegłoskowy	adj:pl:nom.voc:m1:pos					0				[["niegłoskowy"], 33386, "adj:pl:nom.voc:m1:pos"]			niegłoskowi	niegłoskowy	sgjp	records	form
+niejarzmowość	niejarzmowość	subst:sg:acc:f					0				[["niejarzmowość"], 33130, "subst:sg:acc:f"]			niejarzmowość	niejarzmowość	sgjp	records	form
+niejarzmowość	niejarzmowość	subst:sg:nom:f					0				[["niejarzmowość"], 33130, "subst:sg:nom:f"]			niejarzmowość	niejarzmowość	sgjp	records	form
+niejukagirski	niejukagirski	adj:sg:acc:m3:pos					0				[["niejukagirski"], 33386, "adj:sg:acc:m3:pos"]			niejukagirski	niejukagirski	sgjp	records	form
+niejukagirski	niejukagirski	adj:sg:nom.voc:m1.m2.m3:pos					0				[["niejukagirski"], 33386, "adj:sg:nom.voc:m1.m2.m3:pos"]			niejukagirski	niejukagirski	sgjp	records	form
+niekadrowymi	niekadrowy	adj:pl:inst:m1.m2.m3.f.n:pos					0				[["niekadrowy"], 33386, "adj:pl:inst:m1.m2.m3.f.n:pos"]			niekadrowymi	niekadrowy	sgjp	records	form
+niekalamburowościami	niekalamburowość	subst:pl:inst:f					0				[["niekalamburowość"], 33130, "subst:pl:inst:f"]			niekalamburowościami	niekalamburowość	sgjp	records	form
+niekatastroficznym	niekatastroficzny	adj:pl:dat:m1.m2.m3.f.n:pos					0				[["niekatastroficzny"], 33386, "adj:pl:dat:m1.m2.m3.f.n:pos"]			niekatastroficznym	niekatastroficzny	sgjp	records	form
+niekatastroficznym	niekatastroficzny	adj:sg:inst:m1.m2.m3.n:pos					0				[["niekatastroficzny"], 33386, "adj:sg:inst:m1.m2.m3.n:pos"]			niekatastroficznym	niekatastroficzny	sgjp	records	form
+niekatastroficznym	niekatastroficzny	adj:sg:loc:m1.m2.m3.n:pos					0				[["niekatastroficzny"], 33386, "adj:sg:loc:m1.m2.m3.n:pos"]			niekatastroficznym	niekatastroficzny	sgjp	records	form
+niekępowościach	niekępowość	subst:pl:loc:f					0				[["niekępowość"], 33130, "subst:pl:loc:f"]			niekępowościach	niekępowość	sgjp	records	form
+nielokowskiej	nielokowski	adj:sg:dat:f:pos					0				[["nielokowski"], 33386, "adj:sg:dat:f:pos"]			nielokowskiej	nielokowski	sgjp	records	form
+nielokowskiej	nielokowski	adj:sg:gen:f:pos					0				[["nielokowski"], 33386, "adj:sg:gen:f:pos"]			nielokowskiej	nielokowski	sgjp	records	form
+nielokowskiej	nielokowski	adj:sg:loc:f:pos					0				[["nielokowski"], 33386, "adj:sg:loc:f:pos"]			nielokowskiej	nielokowski	sgjp	records	form
+niemalenieczcy	niemalenieczki	adj:pl:nom.voc:m1:pos					0				[["niemalenieczki"], 33386, "adj:pl:nom.voc:m1:pos"]			niemalenieczcy	niemalenieczki	sgjp	records	form
+niemorałowość	niemorałowość	subst:sg:acc:f					0				[["niemorałowość"], 33130, "subst:sg:acc:f"]			niemorałowość	niemorałowość	sgjp	records	form
+niemorałowość	niemorałowość	subst:sg:nom:f					0				[["niemorałowość"], 33130, "subst:sg:nom:f"]			niemorałowość	niemorałowość	sgjp	records	form
+nienearktycznościami	nienearktyczność	subst:pl:inst:f					0				[["nienearktyczność"], 33130, "subst:pl:inst:f"]			nienearktycznościami	nienearktyczność	sgjp	records	form
+nieniżniościom	nieniżniość	subst:pl:dat:f					0				[["nieniżniość"], 33130, "subst:pl:dat:f"]			nieniżniościom	nieniżniość	sgjp	records	form
+nieokruchowe	nieokruchowy	adj:pl:acc:m2.m3.f.n:pos					0				[["nieokruchowy"], 33386, "adj:pl:acc:m2.m3.f.n:pos"]			nieokruchowe	nieokruchowy	sgjp	records	form
+nieokruchowe	nieokruchowy	adj:pl:nom.voc:m2.m3.f.n:pos					0				[["nieokruchowy"], 33386, "adj:pl:nom.voc:m2.m3.f.n:pos"]			nieokruchowe	nieokruchowy	sgjp	records	form
+nieokruchowe	nieokruchowy	adj:sg:acc:n:pos					0				[["nieokruchowy"], 33386, "adj:sg:acc:n:pos"]			nieokruchowe	nieokruchowy	sgjp	records	form
+nieokruchowe	nieokruchowy	adj:sg:nom.voc:n:pos					0				[["nieokruchowy"], 33386, "adj:sg:nom.voc:n:pos"]			nieokruchowe	nieokruchowy	sgjp	records	form
+nieozimiości	nieozimiość	subst:pl:gen:f					0				[["nieozimiość"], 33130, "subst:pl:gen:f"]			nieozimiości	nieozimiość	sgjp	records	form
+nieozimiości	nieozimiość	subst:pl:nom.acc.voc:f					0				[["nieozimiość"], 33130, "subst:pl:nom.acc.voc:f"]			nieozimiości	nieozimiość	sgjp	records	form
+nieozimiości	nieozimiość	subst:sg:dat.loc:f					0				[["nieozimiość"], 33130, "subst:sg:dat.loc:f"]			nieozimiości	nieozimiość	sgjp	records	form
+nieozimiości	nieozimiość	subst:sg:gen:f					0				[["nieozimiość"], 33130, "subst:sg:gen:f"]			nieozimiości	nieozimiość	sgjp	records	form
+nieozimiości	nieozimiość	subst:sg:voc:f					0				[["nieozimiość"], 33130, "subst:sg:voc:f"]			nieozimiości	nieozimiość	sgjp	records	form
+niepensylwańskościach	niepensylwańskość	subst:pl:loc:f					0				[["niepensylwańskość"], 33130, "subst:pl:loc:f"]			niepensylwańskościach	niepensylwańskość	sgjp	records	form
+nieprzykoszarowej	nieprzykoszarowy	adj:sg:dat:f:pos					0				[["nieprzykoszarowy"], 33386, "adj:sg:dat:f:pos"]			nieprzykoszarowej	nieprzykoszarowy	sgjp	records	form
+nieprzykoszarowej	nieprzykoszarowy	adj:sg:gen:f:pos					0				[["nieprzykoszarowy"], 33386, "adj:sg:gen:f:pos"]			nieprzykoszarowej	nieprzykoszarowy	sgjp	records	form
+nieprzykoszarowej	nieprzykoszarowy	adj:sg:loc:f:pos					0				[["nieprzykoszarowy"], 33386, "adj:sg:loc:f:pos"]			nieprzykoszarowej	nieprzykoszarowy	sgjp	records	form
+nieprzysłabła	nieprzysłabły	adj:sg:nom.voc:f:pos					0				[["nieprzysłabły"], 33386, "adj:sg:nom.voc:f:pos"]			nieprzysłabła	nieprzysłabły	sgjp	records	form
+nieprzywiędłościami	nieprzywiędłość	subst:pl:inst:f					0				[["nieprzywiędłość"], 33130, "subst:pl:inst:f"]			nieprzywiędłościami	nieprzywiędłość	sgjp	records	form
+niesiedmiowodność	niesiedmiowodność	subst:sg:acc:f					0				[["niesiedmiowodność"], 33130, "subst:sg:acc:f"]			niesiedmiowodność	niesiedmiowodność	sgjp	records	form
+niesiedmiowodność	niesiedmiowodność	subst:sg:nom:f					0				[["niesiedmiowodność"], 33130, "subst:sg:nom:f"]			niesiedmiowodność	niesiedmiowodność	sgjp	records	form
+niesolutreńskiego	niesolutreński	adj:sg:acc:m1.m2:pos					0				[["niesolutreński"], 33386, "adj:sg:acc:m1.m2:pos"]			niesolutreńskiego	niesolutreński	sgjp	records	form
+niesolutreńskiego	niesolutreński	adj:sg:gen:m1.m2.m3.n:pos					0				[["niesolutreński"], 33386, "adj:sg:gen:m1.m2.m3.n:pos"]			niesolutreńskiego	niesolutreński	sgjp	records	form
+niesośnieńsku	niesośnieński	adjp:dat					0				[["niesośnieński"], 33322, "adjp:dat"]			niesośnieńsku	niesośnieński	sgjp	records	form
+niesumnego	niesumny	adj:sg:acc:m1.m2:pos					0				[["niesumny"], 33386, "adj:sg:acc:m1.m2:pos"]			niesumnego	niesumny	sgjp	records	form
+niesumnego	niesumny	adj:sg:gen:m1.m2.m3.n:pos					0				[["niesumny"], 33386, "adj:sg:gen:m1.m2.m3.n:pos"]			niesumnego	niesumny	sgjp	records	form
+nietoczniowi	nietoczniowy	adj:pl:nom.voc:m1:pos					0				[["nietoczniowy"], 33386, "adj:pl:nom.voc:m1:pos"]			nietoczniowi	nietoczniowy	sgjp	records	form
+niezakładowym	niezakładowy	adj:pl:dat:m1.m2.m3.f.n:pos					0				[["niezakładowy"], 33386, "adj:pl:dat:m1.m2.m3.f.n:pos"]			niezakładowym	niezakładowy	sgjp	records	form
+niezakładowym	niezakładowy	adj:sg:inst:m1.m2.m3.n:pos					0				[["niezakładowy"], 33386, "adj:sg:inst:m1.m2.m3.n:pos"]			niezakładowym	niezakładowy	sgjp	records	form
+niezakładowym	niezakładowy	adj:sg:loc:m1.m2.m3.n:pos					0				[["niezakładowy"], 33386, "adj:sg:loc:m1.m2.m3.n:pos"]			niezakładowym	niezakładowy	sgjp	records	form
+niezawrotnymi	niezawrotny	adj:pl:inst:m1.m2.m3.f.n:pos					0				[["niezawrotny"], 33386, "adj:pl:inst:m1.m2.m3.f.n:pos"]			niezawrotnymi	niezawrotny	sgjp	records	form
+niełuseczkowej	niełuseczkowy	adj:sg:dat:f:pos					0				[["niełuseczkowy"], 33386, "adj:sg:dat:f:pos"]			niełuseczkowej	niełuseczkowy	sgjp	records	form
+niełuseczkowej	niełuseczkowy	adj:sg:gen:f:pos					0				[["niełuseczkowy"], 33386, "adj:sg:gen:f:pos"]			niełuseczkowej	niełuseczkowy	sgjp	records	form
+niełuseczkowej	niełuseczkowy	adj:sg:loc:f:pos					0				[["niełuseczkowy"], 33386, "adj:sg:loc:f:pos"]			niełuseczkowej	niełuseczkowy	sgjp	records	form
+niełącki	niełącki	adj:sg:acc:m3:pos					0				[["niełącki"], 33386, "adj:sg:acc:m3:pos"]			niełącki	niełącki	sgjp	records	form
+niełącki	niełącki	adj:sg:nom.voc:m1.m2.m3:pos					0				[["niełącki"], 33386, "adj:sg:nom.voc:m1.m2.m3:pos"]			niełącki	niełącki	sgjp	records	form
+niełęgowatość	niełęgowatość	subst:sg:acc:f					0				[["niełęgowatość"], 33130, "subst:sg:acc:f"]			niełęgowatość	niełęgowatość	sgjp	records	form
+niełęgowatość	niełęgowatość	subst:sg:nom:f					0				[["niełęgowatość"], 33130, "subst:sg:nom:f"]			niełęgowatość	niełęgowatość	sgjp	records	form
+nitrozowałaś	nitrozować	praet:sg:f:sec:imperf					0				[["nitrozować"], 34858, "praet:sg:f:sec:imperf"]			nitrozowałaś	nitrozować	sgjp	records	form
+nota	nota	subst:sg:nom:f					0				[["nota"], 33130, "subst:sg:nom:f"]			nota	nota	sgjp	records	form
+obchodowość	obchodowość	subst:sg:acc:f					0				[["obchodowość"], 33130, "subst:sg:acc:f"]			obchodowość	obchodowość	sgjp	records	form
+obchodowość	obchodowość	subst:sg:nom:f					0				[["obchodowość"], 33130, "subst:sg:nom:f"]			obchodowość	obchodowość	sgjp	records	form
+obcięciami	obciąć	ger:pl:inst:n:perf:aff					0				[["obciąć"], 34842, "ger:pl:inst:n:perf:aff"]			obcięciami	obciąć	sgjp	records	form
+oberwałabym	oberwać	cond:sg:f:pri:perf					0				[["oberwać"], 34858, "cond:sg:f:pri:perf"]			oberwałabym	oberwać	sgjp	records	form
+obojętnieniom	obojętnieć	ger:pl:dat:n:imperf:aff					0				[["obojętnieć"], 34842, "ger:pl:dat:n:imperf:aff"]			obojętnieniom	obojętnieć	sgjp	records	form
+nieobstawioną	obstawić	ppas:sg:acc.inst:f:perf:neg					0				[["obstawić"], 34842, "ppas:sg:acc.inst:f:perf:neg"]			nieobstawioną	obstawić	sgjp	records	form
+obumarłoby	obumrzeć	cond:sg:n:ter:perf					0				[["obumrzeć"], 34858, "cond:sg:n:ter:perf"]			obumarłoby	obumrzeć	sgjp	records	form
+nieodlatującemu	odlatywać	pact:sg:dat:m1.m2.m3.n:imperf:neg					0				[["odlatywać"], 34842, "pact:sg:dat:m1.m2.m3.n:imperf:neg"]			nieodlatującemu	odlatywać	sgjp	records	form
+odpiłoś	odpić	praet:sg:n:sec:perf					0				[["odpić"], 34858, "praet:sg:n:sec:perf"]			odpiłoś	odpić	sgjp	records	form
+okandyzujecie	okandyzować	fin:pl:sec:perf					0				[["okandyzować"], 34858, "fin:pl:sec:perf"]			okandyzujecie	okandyzować	sgjp	records	form
+oktostychom	oktostych	subst:pl:dat:m3					0				[["oktostych"], 33130, "subst:pl:dat:m3"]			oktostychom	oktostych	sgjp	records	form
+omsku	omski	adjp:dat					0				[["omski"], 33322, "adjp:dat"]			omsku	omski	sgjp	records	form
+omurowującą	omurowywać	pact:sg:acc.inst:f:imperf:aff					0				[["omurowywać"], 34842, "pact:sg:acc.inst:f:imperf:aff"]			omurowującą	omurowywać	sgjp	records	form
+opalikowało	opalikować	praet:sg:n:perf					0				[["opalikować"], 34858, "praet:sg:n:perf"]			opalikowało	opalikować	sgjp	records	form
+opalikowało	opalikować	praet:sg:n:ter:perf					0				[["opalikować"], 34858, "praet:sg:n:ter:perf"]			opalikowało	opalikować	sgjp	records	form
+opędzona	opędzić	ppas:sg:nom.voc:f:perf:aff					0				[["opędzić"], 34842, "ppas:sg:nom.voc:f:perf:aff"]			opędzona	opędzić	sgjp	records	form
+orienburska	orienburski	adj:sg:nom.voc:f:pos					0				[["orienburski"], 33386, "adj:sg:nom.voc:f:pos"]			orienburska	orienburski	sgjp	records	form
+ostrokręgom	ostrokrąg	subst:pl:dat:m3		daw.			0				[["ostrokrąg"], 4458, "subst:pl:dat:m3"]			ostrokręgom	ostrokrąg	sgjp	records	form
+owarowałeś	owarować	praet:sg:m1.m2.m3:sec:perf					0				[["owarować"], 34858, "praet:sg:m1.m2.m3:sec:perf"]			owarowałeś	owarować	sgjp	records	form
+niepanierowań	panierować	ger:pl:gen:n:imperf:neg					0				[["panierować"], 34842, "ger:pl:gen:n:imperf:neg"]			niepanierowań	panierować	sgjp	records	form
+paryżanek	paryżanka	subst:pl:gen:f					0				[["paryżanka"], 33130, "subst:pl:gen:f"]			paryżanek	paryżanka	sgjp	records	form
+paskowałbym	paskować	cond:sg:m1.m2.m3:pri:imperf					0				[["paskować"], 34858, "cond:sg:m1.m2.m3:pri:imperf"]			paskowałbym	paskować	sgjp	records	form
+pasznym	paszny	adj:pl:dat:m1.m2.m3.f.n:pos		daw.			0				[["paszny"], 4714, "adj:pl:dat:m1.m2.m3.f.n:pos"]			pasznym	paszny	sgjp	records	form
+pasznym	paszny	adj:sg:inst:m1.m2.m3.n:pos		daw.			0				[["paszny"], 4714, "adj:sg:inst:m1.m2.m3.n:pos"]			pasznym	paszny	sgjp	records	form
+pasznym	paszny	adj:sg:loc:m1.m2.m3.n:pos		daw.			0				[["paszny"], 4714, "adj:sg:loc:m1.m2.m3.n:pos"]			pasznym	paszny	sgjp	records	form
+pawiacką	pawiacki	adj:sg:acc:f:pos					0				[["pawiacki"], 33386, "adj:sg:acc:f:pos"]			pawiacką	pawiacki	sgjp	records	form
+pawiacką	pawiacki	adj:sg:inst:f:pos					0				[["pawiacki"], 33386, "adj:sg:inst:f:pos"]			pawiacką	pawiacki	sgjp	records	form
+niepełniącą	pełnić	pact:sg:acc.inst:f:imperf:neg					0				[["pełnić"], 34842, "pact:sg:acc.inst:f:imperf:neg"]			niepełniącą	pełnić	sgjp	records	form
+pochopni	pochopny	adj:pl:nom.voc:m1:pos					0				[["pochopny"], 33386, "adj:pl:nom.voc:m1:pos"]			pochopni	pochopny	sgjp	records	form
+poczerwieniałaś	poczerwienieć	praet:sg:f:sec:perf					0				[["poczerwienieć"], 34858, "praet:sg:f:sec:perf"]			poczerwieniałaś	poczerwienieć	sgjp	records	form
+podhumorzeniu	podhumorzyć	ger:sg:dat.loc:n:perf:aff		rzad.			0				[["podhumorzyć"], 18458, "ger:sg:dat.loc:n:perf:aff"]			podhumorzeniu	podhumorzyć	sgjp	records	form
+niepodkryślonych	podkryślić	ppas:pl:acc:m1:perf:neg		daw.			0				[["podkryślić"], 6170, "ppas:pl:acc:m1:perf:neg"]			niepodkryślonych	podkryślić	sgjp	records	form
+niepodkryślonych	podkryślić	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:neg		daw.			0				[["podkryślić"], 6170, "ppas:pl:gen.loc:m1.m2.m3.f.n:perf:neg"]			niepodkryślonych	podkryślić	sgjp	records	form
+podstawowym	podstawowy	adj:pl:dat:m1.m2.m3.f.n:pos					0				[["podstawowy"], 33386, "adj:pl:dat:m1.m2.m3.f.n:pos"]			podstawowym	podstawowy	sgjp	records	form
+podstawowym	podstawowy	adj:sg:inst:m1.m2.m3.n:pos					0				[["podstawowy"], 33386, "adj:sg:inst:m1.m2.m3.n:pos"]			podstawowym	podstawowy	sgjp	records	form
+podstawowym	podstawowy	adj:sg:loc:m1.m2.m3.n:pos					0				[["podstawowy"], 33386, "adj:sg:loc:m1.m2.m3.n:pos"]			podstawowym	podstawowy	sgjp	records	form
+poistnielibyśmy	poistnieć	cond:pl:m1:pri:perf		rzad.			0				[["poistnieć"], 18474, "cond:pl:m1:pri:perf"]			poistnielibyśmy	poistnieć	sgjp	records	form
+pokolorowanych	pokolorować	ppas:pl:acc:m1:perf:aff					0				[["pokolorować"], 34842, "ppas:pl:acc:m1:perf:aff"]			pokolorowanych	pokolorować	sgjp	records	form
+pokolorowanych	pokolorować	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff					0				[["pokolorować"], 34842, "ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff"]			pokolorowanych	pokolorować	sgjp	records	form
+pomiarę	pomiara	subst:sg:acc:f		daw.			0				[["pomiara"], 4458, "subst:sg:acc:f"]			pomiarę	pomiara	sgjp	records	form
+poporodowa	poporodowy	adj:sg:nom.voc:f:pos					0				[["poporodowy"], 33386, "adj:sg:nom.voc:f:pos"]			poporodowa	poporodowy	sgjp	records	form
+porozciągałby	porozciągać	cond:sg:m1.m2.m3:ter:perf					0				[["porozciągać"], 34858, "cond:sg:m1.m2.m3:ter:perf"]			porozciągałby	porozciągać	sgjp	records	form
+potrajali	potrajać	praet:pl:m1:imperf					0				[["potrajać"], 34858, "praet:pl:m1:imperf"]			potrajali	potrajać	sgjp	records	form
+potrajali	potrajać	praet:pl:m1:ter:imperf					0				[["potrajać"], 34858, "praet:pl:m1:ter:imperf"]			potrajali	potrajać	sgjp	records	form
+niepoubieraniach	poubierać	ger:pl:loc:n:perf:neg					0				[["poubierać"], 34842, "ger:pl:loc:n:perf:neg"]			niepoubieraniach	poubierać	sgjp	records	form
+powstawałobym	powstawać	cond:sg:n:pri:perf					0				[["powstawać"], 34858, "cond:sg:n:pri:perf"]		Vp	powstawałobym	powstawać	sgjp	records	form
+powstawałobym	powstawać	cond:sg:n:pri:imperf					0				[["powstawać"], 34858, "cond:sg:n:pri:imperf"]		Vi	powstawałobym	powstawać	sgjp	records	form
+powyzwalanej	powyzwalać	ppas:sg:gen.dat.loc:f:perf:aff					0				[["powyzwalać"], 34842, "ppas:sg:gen.dat.loc:f:perf:aff"]			powyzwalanej	powyzwalać	sgjp	records	form
+pozabiblijno	pozabiblijny	adja					0				[["pozabiblijny"], 33386, "adja"]			pozabiblijno	pozabiblijny	sgjp	records	form
+niepozapisywana	pozapisywać	ppas:sg:nom.voc:f:perf:neg					0				[["pozapisywać"], 34842, "ppas:sg:nom.voc:f:perf:neg"]			niepozapisywana	pozapisywać	sgjp	records	form
+pożytkowałaś	pożytkować	praet:sg:f:sec:imperf		daw.			0				[["pożytkować"], 6186, "praet:sg:f:sec:imperf"]			pożytkowałaś	pożytkować	sgjp	records	form
+przedzielanymi	przedzielać	ppas:pl:inst:m1.m2.m3.f.n:imperf:aff					0				[["przedzielać"], 34842, "ppas:pl:inst:m1.m2.m3.f.n:imperf:aff"]			przedzielanymi	przedzielać	sgjp	records	form
+nieprzejustowań	przejustować	ger:pl:gen:n:perf:neg					0				[["przejustować"], 34842, "ger:pl:gen:n:perf:neg"]			nieprzejustowań	przejustować	sgjp	records	form
+przekoziołkowywałby	przekoziołkowywać	cond:sg:m1.m2.m3:ter:imperf					0				[["przekoziołkowywać"], 34858, "cond:sg:m1.m2.m3:ter:imperf"]			przekoziołkowywałby	przekoziołkowywać	sgjp	records	form
+nieprzekrochmalana	przekrochmalać	ppas:sg:nom.voc:f:imperf:neg					0				[["przekrochmalać"], 34842, "ppas:sg:nom.voc:f:imperf:neg"]			nieprzekrochmalana	przekrochmalać	sgjp	records	form
+przerąbywałybyśmy	przerąbywać	cond:pl:m2.m3.f.n:pri:imperf					0				[["przerąbywać"], 34858, "cond:pl:m2.m3.f.n:pri:imperf"]			przerąbywałybyśmy	przerąbywać	sgjp	records	form
+przesiękową	przesiękowy	adj:sg:acc:f:pos					0				[["przesiękowy"], 33386, "adj:sg:acc:f:pos"]			przesiękową	przesiękowy	sgjp	records	form
+przesiękową	przesiękowy	adj:sg:inst:f:pos					0				[["przesiękowy"], 33386, "adj:sg:inst:f:pos"]			przesiękową	przesiękowy	sgjp	records	form
+przesmródź	przesmrodzić	impt:sg:sec:perf					0				[["przesmrodzić"], 34858, "impt:sg:sec:perf"]			przesmródź	przesmrodzić	sgjp	records	form
+przesublimowań	przesublimować	ger:pl:gen:n:perf:aff					0				[["przesublimować"], 34842, "ger:pl:gen:n:perf:aff"]			przesublimowań	przesublimować	sgjp	records	form
+przesłoniona	przesłonić	ppas:sg:nom.voc:f:perf:aff		przest.			0				[["przesłonić"], 6170, "ppas:sg:nom.voc:f:perf:aff"]			przesłoniona	przesłonić	sgjp	records	form
+nieprzetrzymywanych	przetrzymywać	ppas:pl:acc:m1:imperf:neg					0				[["przetrzymywać"], 34842, "ppas:pl:acc:m1:imperf:neg"]			nieprzetrzymywanych	przetrzymywać	sgjp	records	form
+nieprzetrzymywanych	przetrzymywać	ppas:pl:gen.loc:m1.m2.m3.f.n:imperf:neg					0				[["przetrzymywać"], 34842, "ppas:pl:gen.loc:m1.m2.m3.f.n:imperf:neg"]			nieprzetrzymywanych	przetrzymywać	sgjp	records	form
+przyholowałybyście	przyholować	cond:pl:m2.m3.f.n:sec:perf					0				[["przyholować"], 34858, "cond:pl:m2.m3.f.n:sec:perf"]			przyholowałybyście	przyholować	sgjp	records	form
+przykładniejszym	przykładny	adj:pl:dat:m1.m2.m3.f.n:com		daw.			0				[["przykładny"], 4714, "adj:pl:dat:m1.m2.m3.f.n:com"]			przykładniejszym	przykładny	sgjp	records	form
+przykładniejszym	przykładny	adj:sg:inst:m1.m2.m3.n:com		daw.			0				[["przykładny"], 4714, "adj:sg:inst:m1.m2.m3.n:com"]			przykładniejszym	przykładny	sgjp	records	form
+przykładniejszym	przykładny	adj:sg:loc:m1.m2.m3.n:com		daw.			0				[["przykładny"], 4714, "adj:sg:loc:m1.m2.m3.n:com"]			przykładniejszym	przykładny	sgjp	records	form
+nieprzyryczonej	przyryczyć	ppas:sg:gen.dat.loc:f:perf:neg					0				[["przyryczyć"], 34842, "ppas:sg:gen.dat.loc:f:perf:neg"]			nieprzyryczonej	przyryczyć	sgjp	records	form
+przytulice	przytulica	subst:pl:nom.acc.voc:f		przest.			0				[["przytulica"], 4458, "subst:pl:nom.acc.voc:f"]			przytulice	przytulica	sgjp	records	form
+półfiretu	półfiret	subst:sg:gen:m3					0				[["półfiret"], 33130, "subst:sg:gen:m3"]			półfiretu	półfiret	sgjp	records	form
+półzwiązało	półzwiązać	praet:sg:n:perf		rzad.			0				[["półzwiązać"], 18474, "praet:sg:n:perf"]			półzwiązało	półzwiązać	sgjp	records	form
+półzwiązało	półzwiązać	praet:sg:n:ter:perf		rzad.			0				[["półzwiązać"], 18474, "praet:sg:n:ter:perf"]			półzwiązało	półzwiązać	sgjp	records	form
+rabiałyśmy	rabiać	praet:pl:m2.m3.f.n:pri:imperf		daw.			0				[["rabiać"], 6186, "praet:pl:m2.m3.f.n:pri:imperf"]			rabiałyśmy	rabiać	sgjp	records	form
+radioźródle	radioźródło	subst:sg:loc:n:ncol					0				[["radioźródło"], 33130, "subst:sg:loc:n:ncol"]			radioźródle	radioźródło	sgjp	records	form
+radłowianką	radłowianka	subst:sg:inst:f					0				[["radłowianka"], 33130, "subst:sg:inst:f"]			radłowianką	radłowianka	sgjp	records	form
+randzie	rand	subst:sg:loc:m2		monet.			0				[["rand"], 33130, "subst:sg:loc:m2"]			randzie	rand	sgjp	records	form
+randzie	rand	subst:sg:voc:m2		monet.			0				[["rand"], 33130, "subst:sg:voc:m2"]			randzie	rand	sgjp	records	form
+recyklingowałby	recyklingować	cond:sg:m1.m2.m3:ter:imperf					0				[["recyklingować"], 34858, "cond:sg:m1.m2.m3:ter:imperf"]			recyklingowałby	recyklingować	sgjp	records	form
+rekomendatorowi	rekomendator	subst:sg:dat:m1					0				[["rekomendator"], 33130, "subst:sg:dat:m1"]			rekomendatorowi	rekomendator	sgjp	records	form
+roisz	roić	fin:sg:sec:imperf					0				[["roić"], 34858, "fin:sg:sec:imperf"]			roisz	roić	sgjp	records	form
+nierozbudzań	rozbudzać	ger:pl:gen:n:imperf:neg					0				[["rozbudzać"], 34842, "ger:pl:gen:n:imperf:neg"]			nierozbudzań	rozbudzać	sgjp	records	form
+rozkołatałem	rozkołatać	praet:sg:m1.m2.m3:pri:perf					0				[["rozkołatać"], 34858, "praet:sg:m1.m2.m3:pri:perf"]			rozkołatałem	rozkołatać	sgjp	records	form
+rozmarzyłbym	rozmarzyć	cond:sg:m1.m2.m3:pri:perf					0				[["rozmarzyć"], 34858, "cond:sg:m1.m2.m3:pri:perf"]			rozmarzyłbym	rozmarzyć	sgjp	records	form
+rozmierzę	rozmierzyć	fin:sg:pri:perf					0				[["rozmierzyć"], 34858, "fin:sg:pri:perf"]			rozmierzę	rozmierzyć	sgjp	records	form
+rozmuzykowanej	rozmuzykować	ppas:sg:gen.dat.loc:f:perf:aff		przest.			0				[["rozmuzykować"], 6170, "ppas:sg:gen.dat.loc:f:perf:aff"]			rozmuzykowanej	rozmuzykować	sgjp	records	form
+rozpulchniamy	rozpulchniać	fin:pl:pri:imperf					0				[["rozpulchniać"], 34858, "fin:pl:pri:imperf"]			rozpulchniamy	rozpulchniać	sgjp	records	form
+rozpławiłbyś	rozpławić	cond:sg:m1.m2.m3:sec:perf					0				[["rozpławić"], 34858, "cond:sg:m1.m2.m3:sec:perf"]			rozpławiłbyś	rozpławić	sgjp	records	form
+nierozpłukiwaniom	rozpłukiwać	ger:pl:dat:n:imperf:neg					0				[["rozpłukiwać"], 34842, "ger:pl:dat:n:imperf:neg"]			nierozpłukiwaniom	rozpłukiwać	sgjp	records	form
+roztłamszonych	roztłamsić	ppas:pl:acc:m1:perf:aff					0				[["roztłamsić"], 34842, "ppas:pl:acc:m1:perf:aff"]			roztłamszonych	roztłamsić	sgjp	records	form
+roztłamszonych	roztłamsić	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff					0				[["roztłamsić"], 34842, "ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff"]			roztłamszonych	roztłamsić	sgjp	records	form
+rozżerać	rozżerać	inf:imperf					0				[["rozżerać"], 34858, "inf:imperf"]			rozżerać	rozżerać	sgjp	records	form
+rzeszność	rzeszność	subst:sg:acc:f		indyw.			0				[["rzeszność"], 8554, "subst:sg:acc:f"]			rzeszność	rzeszność	sgjp	records	form
+rzeszność	rzeszność	subst:sg:nom:f		indyw.			0				[["rzeszność"], 8554, "subst:sg:nom:f"]			rzeszność	rzeszność	sgjp	records	form
+samiutkością	samiutkość	subst:sg:inst:f					0				[["samiutkość"], 33130, "subst:sg:inst:f"]			samiutkością	samiutkość	sgjp	records	form
+samokształceń	samokształcenie	subst:pl:gen:n:ncol					0				[["samokształcenie"], 33130, "subst:pl:gen:n:ncol"]			samokształceń	samokształcenie	sgjp	records	form
+samokształceń	samokształcić	ger:pl:gen:n:imperf:aff		rzad.			0				[["samokształcić"], 18458, "ger:pl:gen:n:imperf:aff"]			samokształceń	samokształcić	sgjp	records	form
+niesamplowanymi	samplować	ppas:pl:inst:m1.m2.m3.f.n:imperf:neg					0				[["samplować"], 34842, "ppas:pl:inst:m1.m2.m3.f.n:imperf:neg"]			niesamplowanymi	samplować	sgjp	records	form
+scenografom	scenograf	subst:pl:dat:m1					0				[["scenograf"], 33130, "subst:pl:dat:m1"]			scenografom	scenograf	sgjp	records	form
+sestynie	sestyna	subst:sg:dat.loc:f					0				[["sestyna"], 33130, "subst:sg:dat.loc:f"]			sestynie	sestyna	sgjp	records	form
+sieczonej	siec	ppas:sg:gen.dat.loc:f:imperf:aff					0				[["siec"], 34842, "ppas:sg:gen.dat.loc:f:imperf:aff"]			sieczonej	siec	sgjp	records	form
+nieskowyknięciom	skowyknąć	ger:pl:dat:n:perf:neg		daw.			0				[["skowyknąć"], 6170, "ger:pl:dat:n:perf:neg"]			nieskowyknięciom	skowyknąć	sgjp	records	form
+spadochroniarzu	spadochroniarz	subst:sg:loc:m1					0				[["spadochroniarz"], 33130, "subst:sg:loc:m1"]			spadochroniarzu	spadochroniarz	sgjp	records	form
+spadochroniarzu	spadochroniarz	subst:sg:voc:m1					0				[["spadochroniarz"], 33130, "subst:sg:voc:m1"]			spadochroniarzu	spadochroniarz	sgjp	records	form
+niespoczęciem	spocząć	ger:sg:inst:n:perf:neg					0				[["spocząć"], 34842, "ger:sg:inst:n:perf:neg"]			niespoczęciem	spocząć	sgjp	records	form
+spółdziałające	spółdziałać	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff		przest.			0				[["spółdziałać"], 6170, "pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff"]			spółdziałające	spółdziałać	sgjp	records	form
+spółdziałające	spółdziałać	pact:sg:nom.acc.voc:n:imperf:aff		przest.			0				[["spółdziałać"], 6170, "pact:sg:nom.acc.voc:n:imperf:aff"]			spółdziałające	spółdziałać	sgjp	records	form
+spóźnialskościom	spóźnialskość	subst:pl:dat:f					0				[["spóźnialskość"], 33130, "subst:pl:dat:f"]			spóźnialskościom	spóźnialskość	sgjp	records	form
+najstraszliwszemu	straszliwy	adj:sg:dat:m1.m2.m3.n:sup					0				[["straszliwy"], 33386, "adj:sg:dat:m1.m2.m3.n:sup"]			najstraszliwszemu	straszliwy	sgjp	records	form
+strycharskiemu	strycharski	adj:sg:dat:m1.m2.m3.n:pos					0				[["strycharski"], 33386, "adj:sg:dat:m1.m2.m3.n:pos"]			strycharskiemu	strycharski	sgjp	records	form
+sysuni	sysun	subst:pl:nom.voc:m1		daw.			0				[["sysun"], 4458, "subst:pl:nom.voc:m1"]			sysuni	sysun	sgjp	records	form
+sztywniąco	sztywnić	pacta					0				[["sztywnić"], 32794, "pacta"]			sztywniąco	sztywnić	sgjp	records	form
+transsudacjami	transsudacja	subst:pl:inst:f					0				[["transsudacja"], 33130, "subst:pl:inst:f"]			transsudacjami	transsudacja	sgjp	records	form
+tryumfującego	tryumfować	pact:sg:acc:m1.m2:imperf:aff					0				[["tryumfować"], 34842, "pact:sg:acc:m1.m2:imperf:aff"]			tryumfującego	tryumfować	sgjp	records	form
+tryumfującego	tryumfować	pact:sg:gen:m1.m2.m3.n:imperf:aff					0				[["tryumfować"], 34842, "pact:sg:gen:m1.m2.m3.n:imperf:aff"]			tryumfującego	tryumfować	sgjp	records	form
+tryumfującego	tryumfujący	adj:sg:acc:m1.m2:pos					0				[["tryumfujący"], 33386, "adj:sg:acc:m1.m2:pos"]			tryumfującego	tryumfujący	sgjp	records	form
+tryumfującego	tryumfujący	adj:sg:gen:m1.m2.m3.n:pos					0				[["tryumfujący"], 33386, "adj:sg:gen:m1.m2.m3.n:pos"]			tryumfującego	tryumfujący	sgjp	records	form
+trzynastogodzinności	trzynastogodzinność	subst:pl:gen:f					0				[["trzynastogodzinność"], 33130, "subst:pl:gen:f"]			trzynastogodzinności	trzynastogodzinność	sgjp	records	form
+trzynastogodzinności	trzynastogodzinność	subst:pl:nom.acc.voc:f					0				[["trzynastogodzinność"], 33130, "subst:pl:nom.acc.voc:f"]			trzynastogodzinności	trzynastogodzinność	sgjp	records	form
+trzynastogodzinności	trzynastogodzinność	subst:sg:dat.loc:f					0				[["trzynastogodzinność"], 33130, "subst:sg:dat.loc:f"]			trzynastogodzinności	trzynastogodzinność	sgjp	records	form
+trzynastogodzinności	trzynastogodzinność	subst:sg:gen:f					0				[["trzynastogodzinność"], 33130, "subst:sg:gen:f"]			trzynastogodzinności	trzynastogodzinność	sgjp	records	form
+trzynastogodzinności	trzynastogodzinność	subst:sg:voc:f					0				[["trzynastogodzinność"], 33130, "subst:sg:voc:f"]			trzynastogodzinności	trzynastogodzinność	sgjp	records	form
+udogodniano	udogodniać	imps:imperf					0				[["udogodniać"], 34858, "imps:imperf"]			udogodniano	udogodniać	sgjp	records	form
+ukujmy	ukuć	impt:pl:pri:perf					0				[["ukuć"], 34858, "impt:pl:pri:perf"]			ukujmy	ukuć	sgjp	records	form
+uprzykrzać	uprzykrzać	inf:imperf					0				[["uprzykrzać"], 34858, "inf:imperf"]			uprzykrzać	uprzykrzać	sgjp	records	form
+urównuję	urównywać	fin:sg:pri:imperf		przest.			0				[["urównywać"], 6186, "fin:sg:pri:imperf"]			urównuję	urównywać	sgjp	records	form
+uskładanemu	uskładać	ppas:sg:dat:m1.m2.m3.n:perf:aff					0				[["uskładać"], 34842, "ppas:sg:dat:m1.m2.m3.n:perf:aff"]			uskładanemu	uskładać	sgjp	records	form
+nieutłuszczane	utłuszczać	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:neg					0				[["utłuszczać"], 34842, "ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:neg"]			nieutłuszczane	utłuszczać	sgjp	records	form
+nieutłuszczane	utłuszczać	ppas:sg:nom.acc.voc:n:imperf:neg					0				[["utłuszczać"], 34842, "ppas:sg:nom.acc.voc:n:imperf:neg"]			nieutłuszczane	utłuszczać	sgjp	records	form
+niewapniejącym	wapnieć	pact:pl:dat:m1.m2.m3.f.n:imperf:neg					0				[["wapnieć"], 34842, "pact:pl:dat:m1.m2.m3.f.n:imperf:neg"]			niewapniejącym	wapnieć	sgjp	records	form
+niewapniejącym	wapnieć	pact:sg:inst.loc:m1.m2.m3.n:imperf:neg					0				[["wapnieć"], 34842, "pact:sg:inst.loc:m1.m2.m3.n:imperf:neg"]			niewapniejącym	wapnieć	sgjp	records	form
+wmarzyłobyś	wmarzyć	cond:sg:n:sec:perf					0				[["wmarzyć"], 34858, "cond:sg:n:sec:perf"]			wmarzyłobyś	wmarzyć	sgjp	records	form
+wmyślono	wmyślić	imps:perf					0				[["wmyślić"], 34858, "imps:perf"]			wmyślono	wmyślić	sgjp	records	form
+woltoamperomierzom	woltoamperomierz	subst:pl:dat:m3		elektr.			0				[["woltoamperomierz"], 33130, "subst:pl:dat:m3"]			woltoamperomierzom	woltoamperomierz	sgjp	records	form
+woltoamperomierzów	woltoamperomierz	subst:pl:gen:m3		rzad.|elektr.			0				[["woltoamperomierz"], 16746, "subst:pl:gen:m3"]			woltoamperomierzów	woltoamperomierz	sgjp	records	form
+wpraszamy	wpraszać	fin:pl:pri:imperf					0				[["wpraszać"], 34858, "fin:pl:pri:imperf"]			wpraszamy	wpraszać	sgjp	records	form
+wrycia	wryć	ger:pl:nom.acc:n:perf:aff					0				[["wryć"], 34842, "ger:pl:nom.acc:n:perf:aff"]			wrycia	wryć	sgjp	records	form
+wrycia	wryć	ger:sg:gen:n:perf:aff					0				[["wryć"], 34842, "ger:sg:gen:n:perf:aff"]			wrycia	wryć	sgjp	records	form
+wrzęchowatej	wrzęchowaty	adj:sg:dat:f:pos					0				[["wrzęchowaty"], 33386, "adj:sg:dat:f:pos"]			wrzęchowatej	wrzęchowaty	sgjp	records	form
+wrzęchowatej	wrzęchowaty	adj:sg:gen:f:pos					0				[["wrzęchowaty"], 33386, "adj:sg:gen:f:pos"]			wrzęchowatej	wrzęchowaty	sgjp	records	form
+wrzęchowatej	wrzęchowaty	adj:sg:loc:f:pos					0				[["wrzęchowaty"], 33386, "adj:sg:loc:f:pos"]			wrzęchowatej	wrzęchowaty	sgjp	records	form
+współrozstrzygaliby	współrozstrzygać	cond:pl:m1:ter:imperf					0				[["współrozstrzygać"], 34858, "cond:pl:m1:ter:imperf"]			współrozstrzygaliby	współrozstrzygać	sgjp	records	form
+wycackałybyście	wycackać	cond:pl:m2.m3.f.n:sec:perf					0				[["wycackać"], 34858, "cond:pl:m2.m3.f.n:sec:perf"]			wycackałybyście	wycackać	sgjp	records	form
+wydyma	wydymać	fin:sg:ter:perf		wulg.			0				[["wydymać"], 34858, "fin:sg:ter:perf"]		Vp	wydyma	wydymać	sgjp	records	form
+wydyma	wydymać	fin:sg:ter:imperf					0				[["wydymać"], 34858, "fin:sg:ter:imperf"]		Vi	wydyma	wydymać	sgjp	records	form
+wyfarbujcie	wyfarbować	impt:pl:sec:perf					0				[["wyfarbować"], 34858, "impt:pl:sec:perf"]			wyfarbujcie	wyfarbować	sgjp	records	form
+wygawrowałoby	wygawrować	cond:sg:n:ter:perf		łow.			0				[["wygawrować"], 34858, "cond:sg:n:ter:perf"]			wygawrowałoby	wygawrować	sgjp	records	form
+wyjebywani	wyjebywać	ppas:pl:nom.voc:m1:imperf:aff		przen.|rzad.|wulg.			0				[["wyjebywać"], 18458, "ppas:pl:nom.voc:m1:imperf:aff"]			wyjebywani	wyjebywać	sgjp	records	form
+wykrzyknikowości	wykrzyknikowość	subst:pl:gen:f					0				[["wykrzyknikowość"], 33130, "subst:pl:gen:f"]			wykrzyknikowości	wykrzyknikowość	sgjp	records	form
+wykrzyknikowości	wykrzyknikowość	subst:pl:nom.acc.voc:f					0				[["wykrzyknikowość"], 33130, "subst:pl:nom.acc.voc:f"]			wykrzyknikowości	wykrzyknikowość	sgjp	records	form
+wykrzyknikowości	wykrzyknikowość	subst:sg:dat.loc:f					0				[["wykrzyknikowość"], 33130, "subst:sg:dat.loc:f"]			wykrzyknikowości	wykrzyknikowość	sgjp	records	form
+wykrzyknikowości	wykrzyknikowość	subst:sg:gen:f					0				[["wykrzyknikowość"], 33130, "subst:sg:gen:f"]			wykrzyknikowości	wykrzyknikowość	sgjp	records	form
+wykrzyknikowości	wykrzyknikowość	subst:sg:voc:f					0				[["wykrzyknikowość"], 33130, "subst:sg:voc:f"]			wykrzyknikowości	wykrzyknikowość	sgjp	records	form
+najwykwintniejszych	wykwintny	adj:pl:acc:m1:sup					0				[["wykwintny"], 33386, "adj:pl:acc:m1:sup"]			najwykwintniejszych	wykwintny	sgjp	records	form
+najwykwintniejszych	wykwintny	adj:pl:gen:m1.m2.m3.f.n:sup					0				[["wykwintny"], 33386, "adj:pl:gen:m1.m2.m3.f.n:sup"]			najwykwintniejszych	wykwintny	sgjp	records	form
+najwykwintniejszych	wykwintny	adj:pl:loc:m1.m2.m3.f.n:sup					0				[["wykwintny"], 33386, "adj:pl:loc:m1.m2.m3.f.n:sup"]			najwykwintniejszych	wykwintny	sgjp	records	form
+wymarzaniu	wymarzać	ger:sg:dat.loc:n:imperf:aff					0				[["wymarzać"], 34842, "ger:sg:dat.loc:n:imperf:aff"]			wymarzaniu	wymarzać	sgjp	records	form
+wyplewianym	wyplewiać	ppas:pl:dat:m1.m2.m3.f.n:imperf:aff		reg.			0				[["wyplewiać"], 10266, "ppas:pl:dat:m1.m2.m3.f.n:imperf:aff"]			wyplewianym	wyplewiać	sgjp	records	form
+wyplewianym	wyplewiać	ppas:sg:inst.loc:m1.m2.m3.n:imperf:aff		reg.			0				[["wyplewiać"], 10266, "ppas:sg:inst.loc:m1.m2.m3.n:imperf:aff"]			wyplewianym	wyplewiać	sgjp	records	form
+wyskarżeniem	wyskarżyć	ger:sg:inst:n:perf:aff					0				[["wyskarżyć"], 34842, "ger:sg:inst:n:perf:aff"]			wyskarżeniem	wyskarżyć	sgjp	records	form
+wysoczan	wysoczanin	subst:pl:gen.acc:m1					0				[["wysoczanin"], 33130, "subst:pl:gen.acc:m1"]			wysoczan	wysoczanin	sgjp	records	form
+wyszczuplalibyście	wyszczuplać	cond:pl:m1:sec:imperf					0				[["wyszczuplać"], 34858, "cond:pl:m1:sec:imperf"]			wyszczuplalibyście	wyszczuplać	sgjp	records	form
+wyszemrywali	wyszemrywać	praet:pl:m1:imperf					0				[["wyszemrywać"], 34858, "praet:pl:m1:imperf"]			wyszemrywali	wyszemrywać	sgjp	records	form
+wyszemrywali	wyszemrywać	praet:pl:m1:ter:imperf					0				[["wyszemrywać"], 34858, "praet:pl:m1:ter:imperf"]			wyszemrywali	wyszemrywać	sgjp	records	form
+wytatarujesz	wytatarować	fin:sg:sec:perf		daw.			0				[["wytatarować"], 6186, "fin:sg:sec:perf"]			wytatarujesz	wytatarować	sgjp	records	form
+wytrzeźwilibyśmy	wytrzeźwić	cond:pl:m1:pri:perf					0				[["wytrzeźwić"], 34858, "cond:pl:m1:pri:perf"]			wytrzeźwilibyśmy	wytrzeźwić	sgjp	records	form
+wywiłam	wywić	praet:sg:f:pri:perf		daw.			0				[["wywić"], 6186, "praet:sg:f:pri:perf"]			wywiłam	wywić	sgjp	records	form
+niewyznaczanymi	wyznaczać	ppas:pl:inst:m1.m2.m3.f.n:imperf:neg					0				[["wyznaczać"], 34842, "ppas:pl:inst:m1.m2.m3.f.n:imperf:neg"]			niewyznaczanymi	wyznaczać	sgjp	records	form
+wyślepiane	wyślepiać	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff		przest.			0				[["wyślepiać"], 6170, "ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff"]			wyślepiane	wyślepiać	sgjp	records	form
+wyślepiane	wyślepiać	ppas:sg:nom.acc.voc:n:imperf:aff		przest.			0				[["wyślepiać"], 6170, "ppas:sg:nom.acc.voc:n:imperf:aff"]			wyślepiane	wyślepiać	sgjp	records	form
+węglowymi	węglowy	adj:pl:inst:m1.m2.m3.f.n:pos					0				[["węglowy"], 33386, "adj:pl:inst:m1.m2.m3.f.n:pos"]			węglowymi	węglowy	sgjp	records	form
+zabsolutyzowanych	zabsolutyzować	ppas:pl:acc:m1:perf:aff					0				[["zabsolutyzować"], 34842, "ppas:pl:acc:m1:perf:aff"]			zabsolutyzowanych	zabsolutyzować	sgjp	records	form
+zabsolutyzowanych	zabsolutyzować	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff					0				[["zabsolutyzować"], 34842, "ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff"]			zabsolutyzowanych	zabsolutyzować	sgjp	records	form
+niezacerowaniu	zacerować	ger:sg:dat.loc:n:perf:neg					0				[["zacerować"], 34842, "ger:sg:dat.loc:n:perf:neg"]			niezacerowaniu	zacerować	sgjp	records	form
+zaczarowywałobyś	zaczarowywać	cond:sg:n:sec:imperf					0				[["zaczarowywać"], 34858, "cond:sg:n:sec:imperf"]			zaczarowywałobyś	zaczarowywać	sgjp	records	form
+zadawniłaś	zadawnić	praet:sg:f:sec:perf		daw.			0				[["zadawnić"], 6186, "praet:sg:f:sec:perf"]			zadawniłaś	zadawnić	sgjp	records	form
+zagajona	zagaić	ppas:sg:nom.voc:f:perf:aff					0				[["zagaić"], 34842, "ppas:sg:nom.voc:f:perf:aff"]			zagajona	zagaić	sgjp	records	form
+zagrzęzanie	zagrzęzać	ger:sg:nom.acc:n:imperf:aff		rzad.			0				[["zagrzęzać"], 18586, "ger:sg:nom.acc:n:imperf:aff"]			zagrzęzanie	zagrzęzać	sgjp	records	form
+zagrzęźnięta	zagrzęznąć	ppas:sg:nom.voc:f:perf:aff		przest.			0				[["zagrzęznąć"], 6170, "ppas:sg:nom.voc:f:perf:aff"]			zagrzęźnięta	zagrzęznąć	sgjp	records	form
+zakomenderowalibyście	zakomenderować	cond:pl:m1:sec:perf					0				[["zakomenderować"], 34858, "cond:pl:m1:sec:perf"]			zakomenderowalibyście	zakomenderować	sgjp	records	form
+zakładcą	zakładca	subst:sg:inst:m1		daw.			0				[["zakładca"], 4458, "subst:sg:inst:m1"]			zakładcą	zakładca	sgjp	records	form
+zakłóciłabym	zakłócić	cond:sg:f:pri:perf					0				[["zakłócić"], 34858, "cond:sg:f:pri:perf"]			zakłóciłabym	zakłócić	sgjp	records	form
+zaoczeń	zaoczyć	ger:pl:gen:n:perf:aff		rzad.			0				[["zaoczyć"], 18458, "ger:pl:gen:n:perf:aff"]			zaoczeń	zaoczyć	sgjp	records	form
+niezarampowanemu	zarampować	ppas:sg:dat:m1.m2.m3.n:perf:neg					0				[["zarampować"], 34842, "ppas:sg:dat:m1.m2.m3.n:perf:neg"]			niezarampowanemu	zarampować	sgjp	records	form
+niezewidencjonowań	zewidencjonować	ger:pl:gen:n:perf:neg					0				[["zewidencjonować"], 34842, "ger:pl:gen:n:perf:neg"]			niezewidencjonowań	zewidencjonować	sgjp	records	form
+ześliznęłoś	ześliznąć	praet:sg:n:sec:perf					0				[["ześliznąć"], 34858, "praet:sg:n:sec:perf"]			ześliznęłoś	ześliznąć	sgjp	records	form
+zgrzewane	zgrzewać	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff					0				[["zgrzewać"], 34842, "ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff"]			zgrzewane	zgrzewać	sgjp	records	form
+zgrzewane	zgrzewać	ppas:sg:nom.acc.voc:n:imperf:aff					0				[["zgrzewać"], 34842, "ppas:sg:nom.acc.voc:n:imperf:aff"]			zgrzewane	zgrzewać	sgjp	records	form
+zmagazynowałybyśmy	zmagazynować	cond:pl:m2.m3.f.n:pri:perf					0				[["zmagazynować"], 34858, "cond:pl:m2.m3.f.n:pri:perf"]			zmagazynowałybyśmy	zmagazynować	sgjp	records	form
+zmonotonizowaliście	zmonotonizować	praet:pl:m1:sec:perf					0				[["zmonotonizować"], 34858, "praet:pl:m1:sec:perf"]			zmonotonizowaliście	zmonotonizować	sgjp	records	form
+zmorfologizowali	zmorfologizować	praet:pl:m1:perf		jęz.			0				[["zmorfologizować"], 34858, "praet:pl:m1:perf"]			zmorfologizowali	zmorfologizować	sgjp	records	form
+zmorfologizowali	zmorfologizować	praet:pl:m1:ter:perf		jęz.			0				[["zmorfologizować"], 34858, "praet:pl:m1:ter:perf"]			zmorfologizowali	zmorfologizować	sgjp	records	form
+niezmylającą	zmylać	pact:sg:acc.inst:f:imperf:neg					0				[["zmylać"], 34842, "pact:sg:acc.inst:f:imperf:neg"]			niezmylającą	zmylać	sgjp	records	form
+zmyłkowym	zmyłkowy	adj:pl:dat:m1.m2.m3.f.n:pos					0				[["zmyłkowy"], 33386, "adj:pl:dat:m1.m2.m3.f.n:pos"]			zmyłkowym	zmyłkowy	sgjp	records	form
+zmyłkowym	zmyłkowy	adj:sg:inst:m1.m2.m3.n:pos					0				[["zmyłkowy"], 33386, "adj:sg:inst:m1.m2.m3.n:pos"]			zmyłkowym	zmyłkowy	sgjp	records	form
+zmyłkowym	zmyłkowy	adj:sg:loc:m1.m2.m3.n:pos					0				[["zmyłkowy"], 33386, "adj:sg:loc:m1.m2.m3.n:pos"]			zmyłkowym	zmyłkowy	sgjp	records	form
+znajdującego	znajdować	pact:sg:acc:m1.m2:imperf:aff					0				[["znajdować"], 34842, "pact:sg:acc:m1.m2:imperf:aff"]			znajdującego	znajdować	sgjp	records	form
+znajdującego	znajdować	pact:sg:gen:m1.m2.m3.n:imperf:aff					0				[["znajdować"], 34842, "pact:sg:gen:m1.m2.m3.n:imperf:aff"]			znajdującego	znajdować	sgjp	records	form
+znajdującego	znajdywać	pact:sg:acc:m1.m2:imperf:aff		rzad.			0				[["znajdywać"], 18458, "pact:sg:acc:m1.m2:imperf:aff"]			znajdującego	znajdywać	sgjp	records	form
+znajdującego	znajdywać	pact:sg:gen:m1.m2.m3.n:imperf:aff		rzad.			0				[["znajdywać"], 18458, "pact:sg:gen:m1.m2.m3.n:imperf:aff"]			znajdującego	znajdywać	sgjp	records	form
+zniszczy	zniszczyć	fin:sg:ter:perf					0				[["zniszczyć"], 34858, "fin:sg:ter:perf"]			zniszczy	zniszczyć	sgjp	records	form
+zwierzchnictwami	zwierzchnictwo	subst:pl:inst:n:ncol					0				[["zwierzchnictwo"], 33130, "subst:pl:inst:n:ncol"]			zwierzchnictwami	zwierzchnictwo	sgjp	records	form
+zwilżmy	zwilżyć	impt:pl:pri:perf					0				[["zwilżyć"], 34858, "impt:pl:pri:perf"]			zwilżmy	zwilżyć	sgjp	records	form
+ćpać	ćpać	inf:imperf					0				[["ćpać"], 34858, "inf:imperf"]			ćpać	ćpać	sgjp	records	form
+Łobaczewskie	Łobaczewska	subst:pl:nom.acc.voc:f	nazwisko				0				[["Łobaczewska"], 32870, "subst:pl:nom.acc.voc:f"]			łobaczewskie	łobaczewska	sgjp	records	form
+Łobaczewskie	Łobaczewski	depr:pl:nom.acc.voc:m2	nazwisko				0				[["Łobaczewski"], 32806, "depr:pl:nom.acc.voc:m2"]			łobaczewskie	łobaczewski	sgjp	records	form
+Świechocinami	Świechocin	subst:pl:inst:m3	nazwa_geograficzna				0				[["Świechocin"], 32870, "subst:pl:inst:m3"]			świechocinami	świechocin	sgjp	records	form
+świetlikowe	świetlikowy	adj:pl:acc:m2.m3.f.n:pos					0				[["świetlikowy"], 33386, "adj:pl:acc:m2.m3.f.n:pos"]			świetlikowe	świetlikowy	sgjp	records	form
+świetlikowe	świetlikowy	adj:pl:nom.voc:m2.m3.f.n:pos					0				[["świetlikowy"], 33386, "adj:pl:nom.voc:m2.m3.f.n:pos"]			świetlikowe	świetlikowy	sgjp	records	form
+świetlikowe	świetlikowy	adj:sg:acc:n:pos					0				[["świetlikowy"], 33386, "adj:sg:acc:n:pos"]			świetlikowe	świetlikowy	sgjp	records	form
+świetlikowe	świetlikowy	adj:sg:nom.voc:n:pos					0				[["świetlikowy"], 33386, "adj:sg:nom.voc:n:pos"]			świetlikowe	świetlikowy	sgjp	records	form
+Żychlewicz	Żychlewicz	subst:sg:nom:m1	nazwisko				0				[["Żychlewicz"], 32870, "subst:sg:nom:m1"]		Sm1	żychlewicz	żychlewicz	sgjp	records	form
+Żychlewicz	Żychlewicz	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f	nazwisko				0				[["Żychlewicz"], 32870, "subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f"]		Sf	żychlewicz	żychlewicz	sgjp	records	form
+żgaj	żgać	impt:sg:sec:imperf					0				[["żgać"], 34858, "impt:sg:sec:imperf"]			żgaj	żgać	sgjp	records	form
+żonobójco	żonobójca	subst:sg:voc:m1					0				[["żonobójca"], 33130, "subst:sg:voc:m1"]			żonobójco	żonobójca	sgjp	records	form

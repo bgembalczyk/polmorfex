@@ -1,20 +1,20 @@
 stage: 02_word_relations
 stats:
-  words: 5601088
-  words_with_relation: 5582540
+  words: 5598170
+  words_with_relation: 5577088
   per_relation:
-    antonym: 21930
-    derivation: 255416
-    family: 320915
-    hypernym: 299704
-    inflection: 5471423
+    antonym: 6941
+    derivation: 255412
+    family: 320912
+    hypernym: 278522
+    inflection: 5471422
     see_also: 4339
-    synonym: 178377
+    synonym: 56401
     variant: 7284
   per_source:
-    ccpl: 27956
-    kaikki_enwiktionary: 1366670
-    kaikki_plwiktionary: 1227189
+    ccpl: 28568
+    kaikki_enwiktionary: 1272973
+    kaikki_plwiktionary: 1120123
     morphynet: 58004
     nkjp1m: 96860
     obserwatorium_uw: 4665
@@ -27,9 +27,9 @@ tables:
   deferred/sample_archaic_inflections.tsv:
     path: deferred/sample_archaic_inflections.tsv
     storage: git
-    rows: 227
-    bytes: 8078
-    sha256: f3023453d361c4d777cc05fd5a4b671ed89d5bd1b3b91d03a02b01c2d17d57ae
+    rows: 100
+    bytes: 3594
+    sha256: 001063f086a86f75ae9d5991f4b6a173705328c4b2d86a5d2e94ac9f3299b940
     columns:
     - word
     - base_lemma
@@ -47,9 +47,9 @@ tables:
   deferred/sample_polimorf_only_conflict.tsv:
     path: deferred/sample_polimorf_only_conflict.tsv
     storage: git
-    rows: 308
-    bytes: 10145
-    sha256: 3c7ac0d78c979913c71c2c8d6b8ff6298f1cb85e5b9fb905b2210d533a99a175
+    rows: 100
+    bytes: 3264
+    sha256: 4dad00e1909125fdbf40a1450a470ad3692e09073b9afd7361ce2866d4fb88b2
     columns:
     - word
     - base_lemma
@@ -68,9 +68,9 @@ tables:
   deferred/sample_proper_name_inflections.tsv:
     path: deferred/sample_proper_name_inflections.tsv
     storage: git
-    rows: 129
-    bytes: 4511
-    sha256: c6b2b3075360366e50aefa85a0488b8ae18ac48e82730588a68a81fe4a438c35
+    rows: 100
+    bytes: 3462
+    sha256: 6b4c41de1a3f7ea8d4182f094c3b3a6061896bd988f050f547166fe9000aae66
     columns:
     - word
     - base_lemma
@@ -78,9 +78,9 @@ tables:
   deferred/sample_rare_inflections.tsv:
     path: deferred/sample_rare_inflections.tsv
     storage: git
-    rows: 296
-    bytes: 11673
-    sha256: 6cfc757ba10a3dfde8515b47c3015ffb8a6d2cb8678b8db925a99d5d3176e41d
+    rows: 100
+    bytes: 3898
+    sha256: d20c7f12b275357b9556887684ff90049a32d7f0a32723e70862d755d602bd65
     columns:
     - word
     - base_lemma
@@ -120,9 +120,9 @@ tables:
   linguistic/sample_multi_lemma_inflections.tsv:
     path: linguistic/sample_multi_lemma_inflections.tsv
     storage: git
-    rows: 521
-    bytes: 18708
-    sha256: cf50e89b9b4922773bbdf9983a3ee32aa0325c53f767c82884dbfc57e4a44336
+    rows: 100
+    bytes: 3516
+    sha256: 752337e6a6441f315da599e9e3563442613dc2a9ec75ccf8172efef950dfafb4
     columns:
     - word
     - base_lemma
@@ -160,9 +160,9 @@ tables:
   removed/sample_lemma_not_in_stage01.tsv:
     path: removed/sample_lemma_not_in_stage01.tsv
     storage: git
-    rows: 550
-    bytes: 16130
-    sha256: 9e015705158982d4b84b327d34dd7b258c1d7fb8dc6832d208bef2047e37f794
+    rows: 552
+    bytes: 16158
+    sha256: 0ba72346a13ec42e4ec3493aa7dac40b6708d325dd4af7e95bee131a0261e17d
     columns:
     - word
     - base_lemma
@@ -181,8 +181,8 @@ tables:
     path: removed/sample_participle_gerund_shortcut.tsv
     storage: git
     rows: 100
-    bytes: 3961
-    sha256: b0d1bc963abfde23b1d668ba66884ccdfe93ae0983f3c73e8796d25651c6bbed
+    bytes: 3939
+    sha256: 32ffde50e76adb3c8c8aa433079af2f0b5b10e0394ccefc97359e4decb8c2105
     columns:
     - word
     - base_lemma
@@ -191,8 +191,8 @@ tables:
     path: removed/sample_relation_outside_word_list.tsv
     storage: git
     rows: 100
-    bytes: 4961
-    sha256: 2f263fee33201cb6f44529796027c4969a5f4c0e7e3f0d1a0ae74fa3239677fa
+    bytes: 5012
+    sha256: 73684e8babc0ccec38cbdb0374772d60425bd0c6fe21b50a3f17af633c8532d8
     columns:
     - word
     - other
@@ -221,9 +221,9 @@ tables:
   sample_ambiguous.tsv:
     path: sample_ambiguous.tsv
     storage: git
-    rows: 775
-    bytes: 47358
-    sha256: 9724ed8f290582bf9159ad7e17067e9b45d5663fcbf1e788763be4700e8d7db5
+    rows: 100
+    bytes: 6253
+    sha256: 342affe7988e06db1219a56f0af00831d22d1ec7908a7741d09e20be4dec83c1
     columns:
     - word
     - base_lemma
@@ -236,9 +236,9 @@ tables:
   sample_derivations.tsv:
     path: sample_derivations.tsv
     storage: git
-    rows: 628
-    bytes: 28777
-    sha256: 8291b77ee2c784a5fdd8cbb7245765e7d6ad7c8571f66bde0fe71203ef57146f
+    rows: 100
+    bytes: 4667
+    sha256: bbdb70a3a7e6c8eac761a3817aa153d8d55959f237f15d0b48c5d02f7e727ec6
     columns:
     - word
     - base_lemma
@@ -250,18 +250,18 @@ tables:
   sample_identity_forms.tsv:
     path: sample_identity_forms.tsv
     storage: git
-    rows: 895
-    bytes: 23482
-    sha256: 47f896a06ed6d8ebaed73903230711c31bfc0354091262bcb547bd872bd46a14
+    rows: 100
+    bytes: 2637
+    sha256: e7751f68e075c09ab917089509220612dbfcd35755875c6ead43c2fb59dac71c
     columns:
     - word
     - sources
   sample_inflections.tsv:
     path: sample_inflections.tsv
     storage: git
-    rows: 761
-    bytes: 30585
-    sha256: 59521b0d8bfe78ae70110aedc88937ffe0821de21b3b06abc4cd234872660235
+    rows: 277
+    bytes: 11164
+    sha256: b26bce219c80cdf10ccc6f64f48ead7aef44c94c618f60240dae1be425f4e265
     columns:
     - word
     - base_lemma
@@ -269,9 +269,9 @@ tables:
   sample_proper_name_inflections.tsv:
     path: sample_proper_name_inflections.tsv
     storage: git
-    rows: 364
-    bytes: 12184
-    sha256: f9619b1862d4b483f80fe846f2ccd653fe33066c1090d6f3c894d6df84d8e1a4
+    rows: 100
+    bytes: 3380
+    sha256: e9d6ae7d441805dcdf9899f8e0b76b3d4b076ad1592649e579b602a1ca84e542
     columns:
     - word
     - base_lemma
@@ -279,9 +279,9 @@ tables:
   sample_relations.tsv:
     path: sample_relations.tsv
     storage: git
-    rows: 554
-    bytes: 31073
-    sha256: 49baa191f98da8163a06d05d76500f0fcd42d1dd204126e2f0033dcdbecc74e5
+    rows: 376
+    bytes: 21154
+    sha256: e22169f280af2ba24b322dff9ab5347f41d015ae50a5326d5eb3fa8ebd87b6a6
     columns:
     - word
     - other

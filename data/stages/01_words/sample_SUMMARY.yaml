@@ -1,14 +1,14 @@
 stage: 01_words
 stats:
-  total_words: 5601088
-  words_listed_as_lemma: 464275
-  total_removed_unique: 2062
+  total_words: 5598170
+  words_listed_as_lemma: 464271
+  total_removed_unique: 2015
   per_source:
-    ccpl: 44510
-    kaikki_enwiktionary: 1189625
-    kaikki_plwiktionary: 1001892
+    ccpl: 45118
+    kaikki_enwiktionary: 1189585
+    kaikki_plwiktionary: 993092
     morphynet: 74455
-    nkjp1m: 143344
+    nkjp1m: 143342
     obserwatorium_uw: 2146
     plwordnet: 131915
     polimorf: 5353697
@@ -18,19 +18,19 @@ stats:
     wiktionary_prefixes: 659
     wiktionary_suffixes: 1069
   only_in_source:
-    ccpl: 3841
-    kaikki_enwiktionary: 67153
-    kaikki_plwiktionary: 128361
-    morphynet: 791
-    nkjp1m: 9451
-    obserwatorium_uw: 1249
-    plwordnet: 11524
-    polimorf: 359410
+    ccpl: 3854
+    kaikki_enwiktionary: 67345
+    kaikki_plwiktionary: 125461
+    morphynet: 799
+    nkjp1m: 9475
+    obserwatorium_uw: 1261
+    plwordnet: 11784
+    polimorf: 359589
     polish_wfn: 437
     sgjp: 1380
     unisegments_metamorphosis: 5
     wiktionary_prefixes: 14
-    wiktionary_suffixes: 25
+    wiktionary_suffixes: 26
 tables:
   removed/sample_code_or_id.tsv:
     path: removed/sample_code_or_id.tsv
@@ -44,9 +44,9 @@ tables:
   removed/sample_combining_form.tsv:
     path: removed/sample_combining_form.tsv
     storage: git
-    rows: 744
-    bytes: 20931
-    sha256: 8dc2d002368ca73529a7c1d64ade8cf1f3566331cfe0892dc40898076ab0a8d7
+    rows: 719
+    bytes: 20202
+    sha256: 2ea828fb6e1557224a22031857482a0be3b5bfba4240407ab308cfb9013c8bfb
     columns:
     - word
     - sources
@@ -62,9 +62,9 @@ tables:
   removed/sample_contains_non_latin_letter.tsv:
     path: removed/sample_contains_non_latin_letter.tsv
     storage: git
-    rows: 86
-    bytes: 1865
-    sha256: 900a481d5ffbaa21f27948fbfe02cc2e2f37339a40abcb3cc241e9ddf65b60f5
+    rows: 71
+    bytes: 1349
+    sha256: d7589aea7345d0db0ee4cb8d7d128f54ab02e5f76a325cb3c86da8f5bf1ec392
     columns:
     - word
     - sources
@@ -89,27 +89,27 @@ tables:
   removed/sample_reserved_character.tsv:
     path: removed/sample_reserved_character.tsv
     storage: git
-    rows: 14
-    bytes: 273
-    sha256: 6872148b2de02d97fd15aa051f448931ef4b0c57d9dcb0dc5aee91087d2b0157
+    rows: 13
+    bytes: 246
+    sha256: 106557f6731169f74ea028d195115ef20bc5bad8257b47eaa7421907c9733765
     columns:
     - word
     - sources
   removed/sample_roman_numeral.tsv:
     path: removed/sample_roman_numeral.tsv
     storage: git
-    rows: 22
-    bytes: 310
-    sha256: caa10971c1f3039e3caa5e77b5caf2ba9ac60029c24dc20fabc516ab4e508c51
+    rows: 25
+    bytes: 344
+    sha256: 1e52fce9fc1c99212c9002205236664b353f6187517f6a929b32a786d426f6b6
     columns:
     - word
     - sources
   removed/sample_starts_with_punctuation.tsv:
     path: removed/sample_starts_with_punctuation.tsv
     storage: git
-    rows: 486
-    bytes: 13520
-    sha256: a15c0a91b3930bbb153e19f1a5e50d18d6e2b7cf8e58c52799eb750542ac430d
+    rows: 471
+    bytes: 12870
+    sha256: cdfcfe8aac7537f6f3f444d9cf4ea8381043297c8f9467858fac5651338f5460
     columns:
     - word
     - sources
@@ -117,8 +117,8 @@ tables:
     path: removed/sample_starts_with_symbol.tsv
     storage: git
     rows: 10
-    bytes: 165
-    sha256: d641aed667b2867ec1a7fa09dd2943d865dfb5ec651b9e19ed93cdde2e5cd6ac
+    bytes: 145
+    sha256: ff6234eeccfbe26a53b5b9e7342c1c5c44aafdc102d4aedbd8f9ae9b4c6cdfc5
     columns:
     - word
     - sources
@@ -134,9 +134,9 @@ tables:
   sample_words.tsv:
     path: sample_words.tsv
     storage: git
-    rows: 970
-    bytes: 102920
-    sha256: 92bb2f8d58cabe267f964c3a687c7a6c302a5adb41358bd5856b9cb911e4e78c
+    rows: 348
+    bytes: 36864
+    sha256: bef87732badaeda4e92e78e20196574081043cbc3e5116a2f5d17f774c2d1a04
     columns:
     - word
     - sources

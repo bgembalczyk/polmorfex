@@ -22,9 +22,9 @@ tables:
   linguistic/sample_alternations.tsv:
     path: linguistic/sample_alternations.tsv
     storage: git
-    rows: 571
-    bytes: 37637
-    sha256: 9a9a0063acb5ad5f6c7f6045c42cd6d08e3b94e0a01482d48bdc0bc39dd7e93d
+    rows: 100
+    bytes: 6671
+    sha256: 9de73d44dba1f74877740e639781ff3066f8ec5622c015c50d851d8978945550
     columns:
     - word
     - base_lemma
@@ -56,18 +56,18 @@ tables:
   sample_no_cut.tsv:
     path: sample_no_cut.tsv
     storage: git
-    rows: 618
-    bytes: 11236
-    sha256: 30f81900f10ceba6b9f654220dfbb0e3e2cdc3c101a3f0f11cc87e60649c60de
+    rows: 100
+    bytes: 1831
+    sha256: 3e052b5f157786830da874219b67a7c6c5959b87b5b9aaf8893a47e90d3d450c
     columns:
     - word
     - sources
   sample_prefix_segmentations.tsv:
     path: sample_prefix_segmentations.tsv
     storage: git
-    rows: 617
-    bytes: 21139
-    sha256: 3268ee391fb4fab0f241d8d6cbcd793b7887ae7aff6018c664223b53b7457dfe
+    rows: 100
+    bytes: 3466
+    sha256: c77e215816424ae164ccdc851f69157b90e0cb368046f1872a40128ca327df60
     columns:
     - word
     - morphs
@@ -75,9 +75,9 @@ tables:
   sample_prefix_suffix_segmentations.tsv:
     path: sample_prefix_suffix_segmentations.tsv
     storage: git
-    rows: 173
-    bytes: 6034
-    sha256: 9cf5868a019991ba148d4b863d3d8bccb010dbc1568bffc095dd0ad50cfc35cc
+    rows: 100
+    bytes: 3564
+    sha256: 3569b52d577155093998ab7b0c2d384f5d468d7c7950cf15ed26f0f644c08da0
     columns:
     - word
     - morphs
@@ -95,9 +95,9 @@ tables:
   sample_stems.tsv:
     path: sample_stems.tsv
     storage: git
-    rows: 652
-    bytes: 13577
-    sha256: e22e207ebe9e5ada2e51c51a232fe40ead7f719388c88e8d6cbd70cca9217111
+    rows: 100
+    bytes: 2101
+    sha256: 952e8c4d499ef5c2c522f91a5304c119548ca6f7ff3010f362a29c4e16e24565
     columns:
     - morph
     - words
@@ -105,9 +105,9 @@ tables:
   sample_suffix_segmentations.tsv:
     path: sample_suffix_segmentations.tsv
     storage: git
-    rows: 643
-    bytes: 21775
-    sha256: 75146d503eaaa0949d4bce93e52ebf6f4b952c2ac0017d7b6655584b9f5cc7c5
+    rows: 100
+    bytes: 3392
+    sha256: 404f5f4b54e62839d1d767e4fd7b148394b31ebf229c78da1887d2ff830f581b
     columns:
     - word
     - morphs

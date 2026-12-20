@@ -1,851 +1,141 @@
 form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	homonym	form_key	lemma_key	sources	source_table	source_field
-senami	sen	N					0							senami	sen	kaikki_plwiktionary	records	forms
-okrutniejszymi	okrutny	J					0							okrutniejszymi	okrutny	kaikki_plwiktionary	records	forms
-szpeknąć							0							szpeknąć		kaikki_plwiktionary	records	related
-dla	dla	prep					0			[["dla", "kupić", "family"], ["dla", "zrobić", "family"], ["dla", "ciebie", "family"], ["dla", "niego", "family"], ["dla", "niej", "family"], ["dla", "nas", "family"], ["dla", "was", "family"], ["dla", "nich", "family"], ["dla", "Pana", "family"], ["dla", "Pani", "family"], ["dla", "Jolki", "family"], ["dla", "…)", "family"], ["dla", "żywić", "family"], ["dla", "podziw", "family"], ["dla", "miłość", "family"], ["dla", "pogardę", "family"], ["dla", "uprzejmym", "family"], ["dla", "niegrzecznym", "family"], ["dla", "dlaczego", "family"]]				dla	dla	kaikki_plwiktionary	records	word
-wylogowuj	wylogowywać	V					0							wylogowuj	wylogowywać	kaikki_plwiktionary	records	forms
-żelazownik							0							żelazownik		kaikki_plwiktionary	records	related
-najczarniejszych	czarny	J					0							najczarniejszych	czarny	kaikki_plwiktionary	records	forms
-najczarniejszych	czarny	J					0							najczarniejszych	czarny	kaikki_plwiktionary	records	forms
-najczarniejszych	czarny	J					0							najczarniejszych	czarny	kaikki_plwiktionary	records	forms
-aliasami	alias	N					0							aliasami	alias	kaikki_plwiktionary	records	forms
-ponowić							0							ponowić		kaikki_plwiktionary	records	related
-etymologizować							0							etymologizować		kaikki_plwiktionary	records	related
-alfą	alfa	N					0							alfą	alfa	kaikki_plwiktionary	records	forms
-morem	moro	N					0							morem	moro	kaikki_plwiktionary	records	forms
-passusik							0							passusik		kaikki_plwiktionary	records	related
-ponowić							0							ponowić		kaikki_plwiktionary	records	related
-siódmymi	siódmy	J					0							siódmymi	siódmy	kaikki_plwiktionary	records	forms
-pomidorowy							0							pomidorowy		kaikki_plwiktionary	records	related
-pomidorowy							0							pomidorowy		kaikki_plwiktionary	records	related
-konserwować							0							konserwować		kaikki_plwiktionary	records	related
-instrumentalny							0							instrumentalny		kaikki_plwiktionary	records	related
-pokazywać							0							pokazywać		kaikki_plwiktionary	records	related
-pokazywać							0							pokazywać		kaikki_plwiktionary	records	related
-pomidorowy							0							pomidorowy		kaikki_plwiktionary	records	related
-dla							0							dla		kaikki_plwiktionary	records	related
-dla							0							dla		kaikki_plwiktionary	records	related
-wagowość							0							wagowość		kaikki_plwiktionary	records	related
-wagowość							0							wagowość		kaikki_plwiktionary	records	related
-technicznego	techniczny	J					0							technicznego	techniczny	kaikki_plwiktionary	records	forms
-technicznego	techniczny	J					0							technicznego	techniczny	kaikki_plwiktionary	records	forms
-technicznego	techniczny	J					0							technicznego	techniczny	kaikki_plwiktionary	records	forms
-niełżący	łgać	V					0							niełżący	łgać	kaikki_plwiktionary	records	forms
-żuchwowy							0							żuchwowy		kaikki_plwiktionary	records	related
-bór							0							bór		kaikki_plwiktionary	records	related
-bór							0							bór		kaikki_plwiktionary	records	related
-bór							0							bór		kaikki_plwiktionary	records	related
-maskowy							0							maskowy		kaikki_plwiktionary	records	related
-szabaśniki	szabaśnik	N					0							szabaśniki	szabaśnik	kaikki_plwiktionary	records	forms
-szabaśniki	szabaśnik	N					0							szabaśniki	szabaśnik	kaikki_plwiktionary	records	forms
-szabaśniki	szabaśnik	N					0							szabaśniki	szabaśnik	kaikki_plwiktionary	records	forms
-internowaliście	internować	V					0							internowaliście	internować	kaikki_plwiktionary	records	forms
-inkryminowałybyście	inkryminować	V					0							inkryminowałybyście	inkryminować	kaikki_plwiktionary	records	forms
-bór	bora	N					0							bór	bora	kaikki_plwiktionary	records	forms
-przykawiarniany							0							przykawiarniany		kaikki_plwiktionary	records	related
-Ghana	Ghana	N					0			[["Ghana", "Ghańczyk", "family"], ["Ghana", "Ghanka", "family"], ["Ghana", "ghański", "family"]]				ghana	ghana	kaikki_plwiktionary	records	word
-przyprawiony							0							przyprawiony		kaikki_plwiktionary	records	related
-najpewniejszymi	pewien	J					0							najpewniejszymi	pewien	kaikki_plwiktionary	records	forms
-słuchała	słuchać	V					0							słuchała	słuchać	kaikki_plwiktionary	records	forms
-morem	mór	N					0							morem	mór	kaikki_plwiktionary	records	forms
-Maroka	Maroko	N					0							maroka	maroko	kaikki_plwiktionary	records	forms
-muzułman							0							muzułman		kaikki_plwiktionary	records	related
-ustawą	ustawa	N					0							ustawą	ustawa	kaikki_plwiktionary	records	forms
-snusie	snus	N					0							snusie	snus	kaikki_plwiktionary	records	forms
-snusie	snus	N					0							snusie	snus	kaikki_plwiktionary	records	forms
-snusie	snus	N					0							snusie	snus	kaikki_plwiktionary	records	forms
-snusie	snus	N					0							snusie	snus	kaikki_plwiktionary	records	forms
-pętlę	pętla	N					0							pętlę	pętla	kaikki_plwiktionary	records	forms
-rozdzwanianie							0							rozdzwanianie		kaikki_plwiktionary	records	related
-jedwabnik							0							jedwabnik		kaikki_plwiktionary	records	related
-najpewniejszymi	pewny	J					0							najpewniejszymi	pewny	kaikki_plwiktionary	records	forms
-cynamonu	cynamon	N					0							cynamonu	cynamon	kaikki_plwiktionary	records	forms
-biografa	biograf	N					0							biografa	biograf	kaikki_plwiktionary	records	forms
-biografa	biograf	N					0							biografa	biograf	kaikki_plwiktionary	records	forms
-słabiusieńki							0							słabiusieńki		kaikki_plwiktionary	records	related
-pralnica							0							pralnica		kaikki_plwiktionary	records	related
-pralnica							0							pralnica		kaikki_plwiktionary	records	related
-żelazownik							0							żelazownik		kaikki_plwiktionary	records	related
-dolmenie	dolmen	N					0							dolmenie	dolmen	kaikki_plwiktionary	records	forms
-dolmenie	dolmen	N					0							dolmenie	dolmen	kaikki_plwiktionary	records	forms
-bór							0							bór		kaikki_plwiktionary	records	related
-bór							0							bór		kaikki_plwiktionary	records	related
-chujówka							0							chujówka		kaikki_plwiktionary	records	related
-pamiętałaś	pamiętać	V					0							pamiętałaś	pamiętać	kaikki_plwiktionary	records	forms
-rabatyjce	rabatyjka	N					0							rabatyjce	rabatyjka	kaikki_plwiktionary	records	forms
-rabatyjce	rabatyjka	N					0							rabatyjce	rabatyjka	kaikki_plwiktionary	records	forms
-honiaranka	honiaranka	N					0			[["honiaranka", "Honiara", "family"], ["honiaranka", "honiarański", "family"]]				honiaranka	honiaranka	kaikki_plwiktionary	records	word
-luandczyku	luandczyk	N					0							luandczyku	luandczyk	kaikki_plwiktionary	records	forms
-luandczyku	luandczyk	N					0							luandczyku	luandczyk	kaikki_plwiktionary	records	forms
-różnorodnym	różnorodny	J					0							różnorodnym	różnorodny	kaikki_plwiktionary	records	forms
-różnorodnym	różnorodny	J					0							różnorodnym	różnorodny	kaikki_plwiktionary	records	forms
-różnorodnym	różnorodny	J					0							różnorodnym	różnorodny	kaikki_plwiktionary	records	forms
-różnorodnym	różnorodny	J					0							różnorodnym	różnorodny	kaikki_plwiktionary	records	forms
-różnorodnym	różnorodny	J					0							różnorodnym	różnorodny	kaikki_plwiktionary	records	forms
-spojrzeniami	spojrzenie	N					0							spojrzeniami	spojrzenie	kaikki_plwiktionary	records	forms
-Ghana							0							ghana		kaikki_plwiktionary	records	related
-Ghana							0							ghana		kaikki_plwiktionary	records	related
-niedokonani	dokonać	V					0							niedokonani	dokonać	kaikki_plwiktionary	records	forms
-opiera	opierać	V					0							opiera	opierać	kaikki_plwiktionary	records	forms
-opłacałbym	opłacać	V					0							opłacałbym	opłacać	kaikki_plwiktionary	records	forms
-smukłym	smukły	J					0							smukłym	smukły	kaikki_plwiktionary	records	forms
-smukłym	smukły	J					0							smukłym	smukły	kaikki_plwiktionary	records	forms
-smukłym	smukły	J					0							smukłym	smukły	kaikki_plwiktionary	records	forms
-smukłym	smukły	J					0							smukłym	smukły	kaikki_plwiktionary	records	forms
-smukłym	smukły	J					0							smukłym	smukły	kaikki_plwiktionary	records	forms
-wytrąbili	wytrąbić	V					0							wytrąbili	wytrąbić	kaikki_plwiktionary	records	forms
-ponowić							0							ponowić		kaikki_plwiktionary	records	related
-ponowić							0							ponowić		kaikki_plwiktionary	records	related
-Ghana							0							ghana		kaikki_plwiktionary	records	related
-honiaranka							0							honiaranka		kaikki_plwiktionary	records	related
-panował	panować	V					0							panował	panować	kaikki_plwiktionary	records	forms
-eliminacja							0							eliminacja		kaikki_plwiktionary	records	related
-bezsensowniejszymi	bezsensowny	J					0							bezsensowniejszymi	bezsensowny	kaikki_plwiktionary	records	forms
-adorujcie	adorować	V					0							adorujcie	adorować	kaikki_plwiktionary	records	forms
-najciekawsza	ciekawy	J					0							najciekawsza	ciekawy	kaikki_plwiktionary	records	forms
-najciekawsza	ciekawy	J					0							najciekawsza	ciekawy	kaikki_plwiktionary	records	forms
-pokazywać							0							pokazywać		kaikki_plwiktionary	records	related
-pokazywać							0							pokazywać		kaikki_plwiktionary	records	related
-nadałaś	nadać	V					0							nadałaś	nadać	kaikki_plwiktionary	records	forms
-przedłóż	przedłożyć	V					0							przedłóż	przedłożyć	kaikki_plwiktionary	records	forms
-konserwować	konserwować	V					0			[["konserwować", "konserwacja", "family"], ["konserwować", "konserwa", "family"], ["konserwować", "konserwator", "family"], ["konserwować", "konserwatorium", "family"], ["konserwować", "konserwowanie", "family"], ["konserwować", "konserwatyzm", "family"], ["konserwować", "konserwatywny", "family"]]				konserwować	konserwować	kaikki_plwiktionary	records	word
-honiaranka							0							honiaranka		kaikki_plwiktionary	records	related
-ponowić	ponowić	V					0			[["ponowić", "nów", "family"], ["ponowić", "nowina", "family"], ["ponowić", "ponawianie", "family"], ["ponowić", "ponawiać", "family"], ["ponowić", "ponownie", "family"], ["ponowić", "nowiowy", "family"]]				ponowić	ponowić	kaikki_plwiktionary	records	word
-krochmaliłobym	krochmalić	V		rzad.			0							krochmaliłobym	krochmalić	kaikki_plwiktionary	records	forms
-oscylacjami	oscylacja	N					0							oscylacjami	oscylacja	kaikki_plwiktionary	records	forms
-rozkoszowały	rozkoszować	V					0							rozkoszowały	rozkoszować	kaikki_plwiktionary	records	forms
-grejpfrutami	grejpfrut	N					0							grejpfrutami	grejpfrut	kaikki_plwiktionary	records	forms
-grejpfrutami	grejpfrut	N					0							grejpfrutami	grejpfrut	kaikki_plwiktionary	records	forms
-europarlamentarnymi	europarlamentarny	J					0							europarlamentarnymi	europarlamentarny	kaikki_plwiktionary	records	forms
-sanitariuszami	sanitariusz	N					0							sanitariuszami	sanitariusz	kaikki_plwiktionary	records	forms
-imponujemy	imponować	V					0							imponujemy	imponować	kaikki_plwiktionary	records	forms
-przyprawiony	przyprawić	V					0							przyprawiony	przyprawić	kaikki_plwiktionary	records	forms
-wywlekać							0							wywlekać		kaikki_plwiktionary	records	related
-przemyją	przemyć	V					0							przemyją	przemyć	kaikki_plwiktionary	records	forms
-waderze	wadera	N					0							waderze	wadera	kaikki_plwiktionary	records	forms
-waderze	wadera	N					0							waderze	wadera	kaikki_plwiktionary	records	forms
-elitarnych	elitarny	J					0							elitarnych	elitarny	kaikki_plwiktionary	records	forms
-elitarnych	elitarny	J					0							elitarnych	elitarny	kaikki_plwiktionary	records	forms
-elitarnych	elitarny	J					0							elitarnych	elitarny	kaikki_plwiktionary	records	forms
-zgadzało	zgadzać	V					0							zgadzało	zgadzać	kaikki_plwiktionary	records	forms
-pokazywać	pokazywać	V					0			[["pokazywać", "chętnie", "family"], ["pokazywać", "pokaz", "family"], ["pokazywać", "pokazówka", "family"], ["pokazywać", "pokazanie", "family"], ["pokazywać", "pokazywanie", "family"], ["pokazywać", "pokazowy", "family"], ["pokazywać", "pokaźny", "family"], ["pokazywać", "pokazowo", "family"], ["pokazywać", "pokazać", "family"]]				pokazywać	pokazywać	kaikki_plwiktionary	records	word
-pokazywać	pokazywać	V					0			[["pokazywać", "pokaz", "family"], ["pokazywać", "pokazówka", "family"], ["pokazywać", "pokazanie", "family"], ["pokazywać", "pokazywanie", "family"], ["pokazywać", "pokazowy", "family"], ["pokazywać", "pokaźny", "family"], ["pokazywać", "pokazowo", "family"], ["pokazywać", "pokazać", "family"]]				pokazywać	pokazywać	kaikki_plwiktionary	records	word
-żuchwowy							0							żuchwowy		kaikki_plwiktionary	records	related
-żelazownik	żelazownik	N					0			[["żelazownik", "żelazowiec", "family"], ["żelazownik", "żelazo", "family"], ["żelazownik", "żelastwo", "family"], ["żelazownik", "żelazko", "family"], ["żelazownik", "żelaźniak", "family"], ["żelazownik", "żeleźniak", "family"], ["żelazownik", "żelazowanie", "family"], ["żelazownik", "żelazować", "family"], ["żelazownik", "żelazny", "family"], ["żelazownik", "żelazisty", "family"]]				żelazownik	żelazownik	kaikki_plwiktionary	records	word
-żelazownik							0							żelazownik		kaikki_plwiktionary	records	related
-wyjątku	wyjątek	N					0							wyjątku	wyjątek	kaikki_plwiktionary	records	forms
-wyjątku	wyjątek	N					0							wyjątku	wyjątek	kaikki_plwiktionary	records	forms
-wyjątku	wyjątek	N					0							wyjątku	wyjątek	kaikki_plwiktionary	records	forms
-anakondo	anakonda	N					0							anakondo	anakonda	kaikki_plwiktionary	records	forms
-attykach	attyka	N					0							attykach	attyka	kaikki_plwiktionary	records	forms
-powołane	powołać	V					0							powołane	powołać	kaikki_plwiktionary	records	forms
-powołane	powołać	V					0							powołane	powołać	kaikki_plwiktionary	records	forms
-zapalałoby	zapalać	V					0							zapalałoby	zapalać	kaikki_plwiktionary	records	forms
-zapalałoby	zapalać	V					0							zapalałoby	zapalać	kaikki_plwiktionary	records	forms
-eklerce	eklerka	N					0							eklerce	eklerka	kaikki_plwiktionary	records	forms
-eklerce	eklerka	N					0							eklerce	eklerka	kaikki_plwiktionary	records	forms
-Chodzieży	Chodzież	N					0							chodzieży	chodzież	kaikki_plwiktionary	records	forms
-Chodzieży	Chodzież	N					0							chodzieży	chodzież	kaikki_plwiktionary	records	forms
-Chodzieży	Chodzież	N					0							chodzieży	chodzież	kaikki_plwiktionary	records	forms
-Chodzieży	Chodzież	N					0							chodzieży	chodzież	kaikki_plwiktionary	records	forms
-Kluczborkiem	Kluczbork	N					0							kluczborkiem	kluczbork	kaikki_plwiktionary	records	forms
-Włodawy	Włodawa	N		rzad.			0							włodawy	włodawa	kaikki_plwiktionary	records	forms
-Włodawy	Włodawa	N					0							włodawy	włodawa	kaikki_plwiktionary	records	forms
-Włodawy	Włodawa	N		rzad.			0							włodawy	włodawa	kaikki_plwiktionary	records	forms
-Włodawy	Włodawa	N		rzad.			0							włodawy	włodawa	kaikki_plwiktionary	records	forms
-wyśpiewywaliście	wyśpiewywać	V					0							wyśpiewywaliście	wyśpiewywać	kaikki_plwiktionary	records	forms
-kumałoś	kumać	V		rzad.			0							kumałoś	kumać	kaikki_plwiktionary	records	forms
-zazulkach	zazulka	N					0							zazulkach	zazulka	kaikki_plwiktionary	records	forms
-jedwabnik	jedwabnik	N					0			[["jedwabnik", "jedwab", "family"], ["jedwabnik", "jedwabnica", "family"], ["jedwabnik", "jedwabnictwo", "family"], ["jedwabnik", "jedwabistość", "family"], ["jedwabnik", "jedwabność", "family"], ["jedwabnik", "jedwabny", "family"]]				jedwabnik	jedwabnik	kaikki_plwiktionary	records	word
-bobrowa	bobrowy	J					0							bobrowa	bobrowy	kaikki_plwiktionary	records	forms
-bobrowa	bobrowy	J					0							bobrowa	bobrowy	kaikki_plwiktionary	records	forms
-ciulnęłyście	ciulnąć	V					0							ciulnęłyście	ciulnąć	kaikki_plwiktionary	records	forms
-gasnąca	gasnąć	V					0							gasnąca	gasnąć	kaikki_plwiktionary	records	forms
-gasnąca	gasnąć	V					0							gasnąca	gasnąć	kaikki_plwiktionary	records	forms
-olsztynianko	olsztynianka	N					0							olsztynianko	olsztynianka	kaikki_plwiktionary	records	forms
-pokazywać							0							pokazywać		kaikki_plwiktionary	records	related
-konserwować							0							konserwować		kaikki_plwiktionary	records	related
-pralnica							0							pralnica		kaikki_plwiktionary	records	related
-patokami	patoka	N					0							patokami	patoka	kaikki_plwiktionary	records	forms
-przyprawiony							0							przyprawiony		kaikki_plwiktionary	records	related
-bór	bór	N					0			[["bór", "świerkowy", "family"], ["bór", "borowy", "family"], ["bór", "borowik", "family"], ["bór", "borowina", "family"], ["bór", "borówka", "family"], ["bór", "Borek", "family"], ["bór", "Boreczek", "family"], ["bór", "borek", "family"], ["bór", "boreczek", "family"], ["bór", "borowy", "family"]]				bór	bór	kaikki_plwiktionary	records	word
-żelazownik							0							żelazownik		kaikki_plwiktionary	records	related
-aksonów	akson	N					0							aksonów	akson	kaikki_plwiktionary	records	forms
-podejrzane	podejrzany	J					0							podejrzane	podejrzany	kaikki_plwiktionary	records	forms
-podejrzane	podejrzany	J					0							podejrzane	podejrzany	kaikki_plwiktionary	records	forms
-podejrzane	podejrzany	J					0							podejrzane	podejrzany	kaikki_plwiktionary	records	forms
-podejrzane	podejrzany	J					0							podejrzane	podejrzany	kaikki_plwiktionary	records	forms
-podejrzane	podejrzany	J					0							podejrzane	podejrzany	kaikki_plwiktionary	records	forms
-podejrzane	podejrzany	J					0							podejrzane	podejrzany	kaikki_plwiktionary	records	forms
-wegetarianie	wegetarianin	N					0							wegetarianie	wegetarianin	kaikki_plwiktionary	records	forms
-wegetarianie	wegetarianin	N					0							wegetarianie	wegetarianin	kaikki_plwiktionary	records	forms
-wyrzucane	wyrzucać	V					0							wyrzucane	wyrzucać	kaikki_plwiktionary	records	forms
-wyrzucane	wyrzucać	V					0							wyrzucane	wyrzucać	kaikki_plwiktionary	records	forms
-notowałybyśmy	notować	V					0							notowałybyśmy	notować	kaikki_plwiktionary	records	forms
-harowania	harowanie	N					0							harowania	harowanie	kaikki_plwiktionary	records	forms
-grafitowi	grafit	N					0							grafitowi	grafit	kaikki_plwiktionary	records	forms
-rysek	ryska	N					0							rysek	ryska	kaikki_plwiktionary	records	forms
-Dosze	Doha	N					0							dosze	doha	kaikki_plwiktionary	records	forms
-Dosze	Doha	N					0							dosze	doha	kaikki_plwiktionary	records	forms
-cyklistek	cyklistka	N					0							cyklistek	cyklistka	kaikki_plwiktionary	records	forms
-lektorów	lektor	N					0							lektorów	lektor	kaikki_plwiktionary	records	forms
-lektorów	lektor	N					0							lektorów	lektor	kaikki_plwiktionary	records	forms
-lektorów	lektor	N					0							lektorów	lektor	kaikki_plwiktionary	records	forms
-instrumentalny							0							instrumentalny		kaikki_plwiktionary	records	related
-pomidorowy							0							pomidorowy		kaikki_plwiktionary	records	related
-doskonalsza	doskonały	J					0							doskonalsza	doskonały	kaikki_plwiktionary	records	forms
-doskonalsza	doskonały	J					0							doskonalsza	doskonały	kaikki_plwiktionary	records	forms
-łapaniu	łapanie	N					0							łapaniu	łapanie	kaikki_plwiktionary	records	forms
-łapaniu	łapanie	N					0							łapaniu	łapanie	kaikki_plwiktionary	records	forms
-kurwą	kurwa	N					0							kurwą	kurwa	kaikki_plwiktionary	records	forms
-rozkurwienie							0							rozkurwienie		kaikki_plwiktionary	records	related
-rozkurwienie							0							rozkurwienie		kaikki_plwiktionary	records	related
-rozkurwienie							0							rozkurwienie		kaikki_plwiktionary	records	related
-blamowanie							0							blamowanie		kaikki_plwiktionary	records	related
-słabiusieńki							0							słabiusieńki		kaikki_plwiktionary	records	related
-Bozie	Bozia	N					0							bozie	bozia	kaikki_plwiktionary	records	forms
-Bozie	Bozia	N					0							bozie	bozia	kaikki_plwiktionary	records	forms
-Bozie	Bozia	N					0							bozie	bozia	kaikki_plwiktionary	records	forms
-instrumentalny							0							instrumentalny		kaikki_plwiktionary	records	related
-pięćdziesięciogroszówek	pięćdziesięciogroszówka	N					0							pięćdziesięciogroszówek	pięćdziesięciogroszówka	kaikki_plwiktionary	records	forms
-gwarancjom	gwarancja	N					0							gwarancjom	gwarancja	kaikki_plwiktionary	records	forms
-bór							0							bór		kaikki_plwiktionary	records	related
-przeciwzmarszczkowych	przeciwzmarszczkowy	J					0							przeciwzmarszczkowych	przeciwzmarszczkowy	kaikki_plwiktionary	records	forms
-przeciwzmarszczkowych	przeciwzmarszczkowy	J					0							przeciwzmarszczkowych	przeciwzmarszczkowy	kaikki_plwiktionary	records	forms
-przeciwzmarszczkowych	przeciwzmarszczkowy	J					0							przeciwzmarszczkowych	przeciwzmarszczkowy	kaikki_plwiktionary	records	forms
-foliogramów	foliogram	N					0							foliogramów	foliogram	kaikki_plwiktionary	records	forms
-eliminacja							0							eliminacja		kaikki_plwiktionary	records	related
-pokazywać							0							pokazywać		kaikki_plwiktionary	records	related
-maskowy	maskowy	J					0			[["maskowy", "maska", "family"], ["maskowy", "maseczka", "family"]]				maskowy	maskowy	kaikki_plwiktionary	records	word
-kundlu	kundel	N					0							kundlu	kundel	kaikki_plwiktionary	records	forms
-kundlu	kundel	N					0							kundlu	kundel	kaikki_plwiktionary	records	forms
-pomidorowy	pomidorowy	J					0			[["pomidorowy", "sos", "family"], ["pomidorowy", "przecier", "family"], ["pomidorowy", "pomidor", "family"], ["pomidorowy", "pomidorek", "family"], ["pomidorowy", "pomidorówka", "family"], ["pomidorowy", "pomidorowa", "family"], ["pomidorowy", "pomidorowo", "family"]]				pomidorowy	pomidorowy	kaikki_plwiktionary	records	word
-pomidorowy	pomidorowy	J					0			[["pomidorowy", "pomidor", "family"], ["pomidorowy", "pomidorek", "family"], ["pomidorowy", "pomidorówka", "family"], ["pomidorowy", "pomidorowa", "family"], ["pomidorowy", "pomidorowo", "family"]]				pomidorowy	pomidorowy	kaikki_plwiktionary	records	word
-propylen	propylen	N					0							propylen	propylen	kaikki_plwiktionary	records	word
-eurosierotę	eurosierota	N					0							eurosierotę	eurosierota	kaikki_plwiktionary	records	forms
-medytująca	medytować	V					0							medytująca	medytować	kaikki_plwiktionary	records	forms
-opisach	opis	N					0							opisach	opis	kaikki_plwiktionary	records	forms
-jedwabnik							0							jedwabnik		kaikki_plwiktionary	records	related
-nieobrabowywania	nieobrabowywanie	N					0							nieobrabowywania	nieobrabowywanie	kaikki_plwiktionary	records	forms
-dietetyków	dietetyk	N					0							dietetyków	dietetyk	kaikki_plwiktionary	records	forms
-dietetyków	dietetyk	N					0							dietetyków	dietetyk	kaikki_plwiktionary	records	forms
-wieloczęściowi	wieloczęściowy	J					0							wieloczęściowi	wieloczęściowy	kaikki_plwiktionary	records	forms
-wieloczęściowi	wieloczęściowy	J					0							wieloczęściowi	wieloczęściowy	kaikki_plwiktionary	records	forms
-Orawa							0							orawa		kaikki_plwiktionary	records	related
-Orawa							0							orawa		kaikki_plwiktionary	records	related
-najszczuplejszą	szczupły	J					0							najszczuplejszą	szczupły	kaikki_plwiktionary	records	forms
-najszczuplejszą	szczupły	J					0							najszczuplejszą	szczupły	kaikki_plwiktionary	records	forms
-przykawiarniany	przykawiarniany	J					0			[["przykawiarniany", "kawiarnia", "family"]]				przykawiarniany	przykawiarniany	kaikki_plwiktionary	records	word
-wymiarowalibyście	wymiarować	V					0							wymiarowalibyście	wymiarować	kaikki_plwiktionary	records	forms
-nieszyfrujące	szyfrować	V					0							nieszyfrujące	szyfrować	kaikki_plwiktionary	records	forms
-nieszyfrujące	szyfrować	V					0							nieszyfrujące	szyfrować	kaikki_plwiktionary	records	forms
-popularyzację	popularyzacja	N					0							popularyzację	popularyzacja	kaikki_plwiktionary	records	forms
-bór							0							bór		kaikki_plwiktionary	records	related
-baobabowej	baobabowy	J					0							baobabowej	baobabowy	kaikki_plwiktionary	records	forms
-baobabowej	baobabowy	J					0							baobabowej	baobabowy	kaikki_plwiktionary	records	forms
-baobabowej	baobabowy	J					0							baobabowej	baobabowy	kaikki_plwiktionary	records	forms
-konserwować							0							konserwować		kaikki_plwiktionary	records	related
-konserwować							0							konserwować		kaikki_plwiktionary	records	related
-przeciwmiażdżycowe	przeciwmiażdżycowy	J					0							przeciwmiażdżycowe	przeciwmiażdżycowy	kaikki_plwiktionary	records	forms
-przeciwmiażdżycowe	przeciwmiażdżycowy	J					0							przeciwmiażdżycowe	przeciwmiażdżycowy	kaikki_plwiktionary	records	forms
-przeciwmiażdżycowe	przeciwmiażdżycowy	J					0							przeciwmiażdżycowe	przeciwmiażdżycowy	kaikki_plwiktionary	records	forms
-przeciwmiażdżycowe	przeciwmiażdżycowy	J					0							przeciwmiażdżycowe	przeciwmiażdżycowy	kaikki_plwiktionary	records	forms
-przeciwmiażdżycowe	przeciwmiażdżycowy	J					0							przeciwmiażdżycowe	przeciwmiażdżycowy	kaikki_plwiktionary	records	forms
-przeciwmiażdżycowe	przeciwmiażdżycowy	J					0							przeciwmiażdżycowe	przeciwmiażdżycowy	kaikki_plwiktionary	records	forms
-przeciwnerwicowej	przeciwnerwicowy	J					0							przeciwnerwicowej	przeciwnerwicowy	kaikki_plwiktionary	records	forms
-przeciwnerwicowej	przeciwnerwicowy	J					0							przeciwnerwicowej	przeciwnerwicowy	kaikki_plwiktionary	records	forms
-przeciwnerwicowej	przeciwnerwicowy	J					0							przeciwnerwicowej	przeciwnerwicowy	kaikki_plwiktionary	records	forms
-słabiusieńki							0							słabiusieńki		kaikki_plwiktionary	records	related
-niedokonani	niedokonany	J					0							niedokonani	niedokonany	kaikki_plwiktionary	records	forms
-niedokonani	niedokonany	J					0							niedokonani	niedokonany	kaikki_plwiktionary	records	forms
-pieluszeczkom	pieluszeczka	N					0							pieluszeczkom	pieluszeczka	kaikki_plwiktionary	records	forms
-czteroczłonowi	czteroczłonowy	J					0							czteroczłonowi	czteroczłonowy	kaikki_plwiktionary	records	forms
-czteroczłonowi	czteroczłonowy	J					0							czteroczłonowi	czteroczłonowy	kaikki_plwiktionary	records	forms
-słabiusieńki							0							słabiusieńki		kaikki_plwiktionary	records	related
-słabiusieńki	słabiusieńki	J		pot.|zdrobn.			0			[["słabiusieńki", "słaby", "family"], ["słabiusieńki", "słabiutki", "family"], ["słabiusieńki", "słabiuśki", "family"], ["słabiusieńki", "słabo", "family"], ["słabiusieńki", "słabiutko", "family"], ["słabiusieńki", "słabiuśko", "family"], ["słabiusieńki", "słabiusieńko", "family"]]				słabiusieńki	słabiusieńki	kaikki_plwiktionary	records	word
-litością	litość	N					0							litością	litość	kaikki_plwiktionary	records	forms
-hydraulicznemu	hydrauliczny	J					0							hydraulicznemu	hydrauliczny	kaikki_plwiktionary	records	forms
-hydraulicznemu	hydrauliczny	J					0							hydraulicznemu	hydrauliczny	kaikki_plwiktionary	records	forms
-kostuchom	kostucha	N					0							kostuchom	kostucha	kaikki_plwiktionary	records	forms
-mrówkolwie	mrówkolew	N					0							mrówkolwie	mrówkolew	kaikki_plwiktionary	records	forms
-mrówkolwie	mrówkolew	N					0							mrówkolwie	mrówkolew	kaikki_plwiktionary	records	forms
-Danami	Dana	N					0							danami	dana	kaikki_plwiktionary	records	forms
-kalikowałbyś	kalikować	V					0							kalikowałbyś	kalikować	kaikki_plwiktionary	records	forms
-jedwabnik							0							jedwabnik		kaikki_plwiktionary	records	related
-ponowić							0							ponowić		kaikki_plwiktionary	records	related
-tygielków	tygielek	N					0							tygielków	tygielek	kaikki_plwiktionary	records	forms
-fikcyjnemu	fikcyjny	J					0							fikcyjnemu	fikcyjny	kaikki_plwiktionary	records	forms
-fikcyjnemu	fikcyjny	J					0							fikcyjnemu	fikcyjny	kaikki_plwiktionary	records	forms
-zachwycał	zachwycać	V					0							zachwycał	zachwycać	kaikki_plwiktionary	records	forms
-mierżąc	mierzić	V					0							mierżąc	mierzić	kaikki_plwiktionary	records	forms
-dźwigało	dźwigać	V					0							dźwigało	dźwigać	kaikki_plwiktionary	records	forms
-nockę	nocka	N					0							nockę	nocka	kaikki_plwiktionary	records	forms
-osiemdziesięciojednoletnimi	osiemdziesięciojednoletni	J					0							osiemdziesięciojednoletnimi	osiemdziesięciojednoletni	kaikki_plwiktionary	records	forms
-ilosekundowym	ilosekundowy						0							ilosekundowym	ilosekundowy	kaikki_plwiktionary	records	forms
-ilosekundowym	ilosekundowy						0							ilosekundowym	ilosekundowy	kaikki_plwiktionary	records	forms
-ilosekundowym	ilosekundowy						0							ilosekundowym	ilosekundowy	kaikki_plwiktionary	records	forms
-ilosekundowym	ilosekundowy						0							ilosekundowym	ilosekundowy	kaikki_plwiktionary	records	forms
-ilosekundowym	ilosekundowy						0							ilosekundowym	ilosekundowy	kaikki_plwiktionary	records	forms
-ilomandatowi	ilomandatowy						0							ilomandatowi	ilomandatowy	kaikki_plwiktionary	records	forms
-ilomandatowi	ilomandatowy						0							ilomandatowi	ilomandatowy	kaikki_plwiktionary	records	forms
-ilolistnymi	ilolistny						0							ilolistnymi	ilolistny	kaikki_plwiktionary	records	forms
-kruczoczarna	kruczoczarny	J					0							kruczoczarna	kruczoczarny	kaikki_plwiktionary	records	forms
-kruczoczarna	kruczoczarny	J					0							kruczoczarna	kruczoczarny	kaikki_plwiktionary	records	forms
-niewpadająca	wpadać	V					0							niewpadająca	wpadać	kaikki_plwiktionary	records	forms
-niewpadająca	wpadać	V					0							niewpadająca	wpadać	kaikki_plwiktionary	records	forms
-szkodziliby	szkodzić	V					0							szkodziliby	szkodzić	kaikki_plwiktionary	records	forms
-ponowić							0							ponowić		kaikki_plwiktionary	records	related
-najżarłoczniejsza	żarłoczny	J					0							najżarłoczniejsza	żarłoczny	kaikki_plwiktionary	records	forms
-najżarłoczniejsza	żarłoczny	J					0							najżarłoczniejsza	żarłoczny	kaikki_plwiktionary	records	forms
-niewypały	niewypał	N					0							niewypały	niewypał	kaikki_plwiktionary	records	forms
-niewypały	niewypał	N					0							niewypały	niewypał	kaikki_plwiktionary	records	forms
-niewypały	niewypał	N					0							niewypały	niewypał	kaikki_plwiktionary	records	forms
-agregatownia							0							agregatownia		kaikki_plwiktionary	records	related
-agregatownia							0							agregatownia		kaikki_plwiktionary	records	related
-konserwować							0							konserwować		kaikki_plwiktionary	records	related
-juhaski							0							juhaski		kaikki_plwiktionary	records	related
-Jacusiu	Jacuś	N					0							jacusiu	jacuś	kaikki_plwiktionary	records	forms
-Jacusiu	Jacuś	N					0							jacusiu	jacuś	kaikki_plwiktionary	records	forms
-pokazywać							0							pokazywać		kaikki_plwiktionary	records	related
-jedwabnik							0							jedwabnik		kaikki_plwiktionary	records	related
-cherlawymi	cherlawy	J					0							cherlawymi	cherlawy	kaikki_plwiktionary	records	forms
-żyrobusoli	żyrobusola	N					0							żyrobusoli	żyrobusola	kaikki_plwiktionary	records	forms
-żyrobusoli	żyrobusola	N					0							żyrobusoli	żyrobusola	kaikki_plwiktionary	records	forms
-żyrobusoli	żyrobusola	N					0							żyrobusoli	żyrobusola	kaikki_plwiktionary	records	forms
-żyrobusoli	żyrobusola	N					0							żyrobusoli	żyrobusola	kaikki_plwiktionary	records	forms
-niegalaretowani	galaretować	V					0							niegalaretowani	galaretować	kaikki_plwiktionary	records	forms
-ciasnogłowego	ciasnogłowy	J					0							ciasnogłowego	ciasnogłowy	kaikki_plwiktionary	records	forms
-ciasnogłowego	ciasnogłowy	J					0							ciasnogłowego	ciasnogłowy	kaikki_plwiktionary	records	forms
-ciasnogłowego	ciasnogłowy	J					0							ciasnogłowego	ciasnogłowy	kaikki_plwiktionary	records	forms
-eliminacja							0							eliminacja		kaikki_plwiktionary	records	related
-zgrzać							0							zgrzać		kaikki_plwiktionary	records	related
-sąsiadujesz	sąsiadować	V					0							sąsiadujesz	sąsiadować	kaikki_plwiktionary	records	forms
-dorżnęlibyśmy	dorżnąć	V					0							dorżnęlibyśmy	dorżnąć	kaikki_plwiktionary	records	forms
-niegniazdowanie	gniazdować	V					0							niegniazdowanie	gniazdować	kaikki_plwiktionary	records	forms
-niegniazdowanie	gniazdować	V					0							niegniazdowanie	gniazdować	kaikki_plwiktionary	records	forms
-brunatnoczarnych	brunatnoczarny	J					0							brunatnoczarnych	brunatnoczarny	kaikki_plwiktionary	records	forms
-brunatnoczarnych	brunatnoczarny	J					0							brunatnoczarnych	brunatnoczarny	kaikki_plwiktionary	records	forms
-brunatnoczarnych	brunatnoczarny	J					0							brunatnoczarnych	brunatnoczarny	kaikki_plwiktionary	records	forms
-szaropopielate	szaropopielaty	J					0							szaropopielate	szaropopielaty	kaikki_plwiktionary	records	forms
-szaropopielate	szaropopielaty	J					0							szaropopielate	szaropopielaty	kaikki_plwiktionary	records	forms
-szaropopielate	szaropopielaty	J					0							szaropopielate	szaropopielaty	kaikki_plwiktionary	records	forms
-szaropopielate	szaropopielaty	J					0							szaropopielate	szaropopielaty	kaikki_plwiktionary	records	forms
-szaropopielate	szaropopielaty	J					0							szaropopielate	szaropopielaty	kaikki_plwiktionary	records	forms
-szaropopielate	szaropopielaty	J					0							szaropopielate	szaropopielaty	kaikki_plwiktionary	records	forms
-kozetek	kozetka	N					0							kozetek	kozetka	kaikki_plwiktionary	records	forms
-wiózłbym	wieźć	V					0							wiózłbym	wieźć	kaikki_plwiktionary	records	forms
-zażartowałybyśmy	zażartować	V					0							zażartowałybyśmy	zażartować	kaikki_plwiktionary	records	forms
-żelazownik							0							żelazownik		kaikki_plwiktionary	records	related
-zatykają	zatykać	V					0							zatykają	zatykać	kaikki_plwiktionary	records	forms
-zatykają	zatykać	V					0							zatykają	zatykać	kaikki_plwiktionary	records	forms
-przyświecałaby	przyświecać	V					0							przyświecałaby	przyświecać	kaikki_plwiktionary	records	forms
-naszywkę	naszywka	N					0							naszywkę	naszywka	kaikki_plwiktionary	records	forms
-nakłuwałobym	nakłuwać	V		rzad.			0							nakłuwałobym	nakłuwać	kaikki_plwiktionary	records	forms
-ewakuowałyście	ewakuować	V					0							ewakuowałyście	ewakuować	kaikki_plwiktionary	records	forms
-fundnęłyśmy	fundnąć	V					0							fundnęłyśmy	fundnąć	kaikki_plwiktionary	records	forms
-pralnica							0							pralnica		kaikki_plwiktionary	records	related
-konserwować							0							konserwować		kaikki_plwiktionary	records	related
-antretenowałybyśmy	antretenować	V					0							antretenowałybyśmy	antretenować	kaikki_plwiktionary	records	forms
-Orawa	Orawa	N					0			[["Orawa", "Orawianin", "family"], ["Orawa", "Orawianka", "family"], ["Orawa", "orawski", "family"]]				orawa	orawa	kaikki_plwiktionary	records	word
-fungowałabym	fungować	V					0							fungowałabym	fungować	kaikki_plwiktionary	records	forms
-wywlekać							0							wywlekać		kaikki_plwiktionary	records	related
-wywlekać							0							wywlekać		kaikki_plwiktionary	records	related
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-uśmieszkami	uśmieszek	N					0							uśmieszkami	uśmieszek	kaikki_plwiktionary	records	forms
-fortalicjom	fortalicja	N					0							fortalicjom	fortalicja	kaikki_plwiktionary	records	forms
-rezultowała	rezultować	V					0							rezultowała	rezultować	kaikki_plwiktionary	records	forms
-bór							0							bór		kaikki_plwiktionary	records	related
-łyżworolkarz							0							łyżworolkarz		kaikki_plwiktionary	records	related
-abbusiów	abbuś	N					0							abbusiów	abbuś	kaikki_plwiktionary	records	forms
-abbusiów	abbuś	N					0							abbusiów	abbuś	kaikki_plwiktionary	records	forms
-strugałom	strugać	V		rzad.			0							strugałom	strugać	kaikki_plwiktionary	records	forms
-strugałom	strugać	V		rzad.			0							strugałom	strugać	kaikki_plwiktionary	records	forms
-tolerujmy	tolerować	V					0							tolerujmy	tolerować	kaikki_plwiktionary	records	forms
-podtrzymywany	podtrzymywać	V					0							podtrzymywany	podtrzymywać	kaikki_plwiktionary	records	forms
-uformujecie	uformować	V					0							uformujecie	uformować	kaikki_plwiktionary	records	forms
-ukoronowaniu	ukoronowanie	N					0							ukoronowaniu	ukoronowanie	kaikki_plwiktionary	records	forms
-ukoronowaniu	ukoronowanie	N					0							ukoronowaniu	ukoronowanie	kaikki_plwiktionary	records	forms
-muliło	mulić	V					0							muliło	mulić	kaikki_plwiktionary	records	forms
-pokojówkom	pokojówka	N					0							pokojówkom	pokojówka	kaikki_plwiktionary	records	forms
-źrzałą	źrzały	J					0							źrzałą	źrzały	kaikki_plwiktionary	records	forms
-źrzałą	źrzały	J					0							źrzałą	źrzały	kaikki_plwiktionary	records	forms
-ukroiłom	ukroić	V		rzad.			0							ukroiłom	ukroić	kaikki_plwiktionary	records	forms
-bór							0							bór		kaikki_plwiktionary	records	related
-traki	trak	N					0							traki	trak	kaikki_plwiktionary	records	forms
-traki	trak	N					0							traki	trak	kaikki_plwiktionary	records	forms
-traki	trak	N					0							traki	trak	kaikki_plwiktionary	records	forms
-traki	trak	N					0							traki	trak	kaikki_plwiktionary	records	forms
-wylewkom	wylewka	N					0							wylewkom	wylewka	kaikki_plwiktionary	records	forms
-adresowało	adresować	V					0							adresowało	adresować	kaikki_plwiktionary	records	forms
-antyfaszystom	antyfaszysta	N					0							antyfaszystom	antyfaszysta	kaikki_plwiktionary	records	forms
-groźbę	groźba	N					0							groźbę	groźba	kaikki_plwiktionary	records	forms
-przesypywanie	przesypywać	V					0							przesypywanie	przesypywać	kaikki_plwiktionary	records	forms
-przesypywanie							0							przesypywanie		kaikki_plwiktionary	records	related
-halucynacjami	halucynacja	N					0							halucynacjami	halucynacja	kaikki_plwiktionary	records	forms
-kondorom	kondor	N					0							kondorom	kondor	kaikki_plwiktionary	records	forms
-oologią	oologia	N					0							oologią	oologia	kaikki_plwiktionary	records	forms
-eliminacja							0							eliminacja		kaikki_plwiktionary	records	related
-ksylitolu	ksylitol	N					0							ksylitolu	ksylitol	kaikki_plwiktionary	records	forms
-ksylitolu	ksylitol	N					0							ksylitolu	ksylitol	kaikki_plwiktionary	records	forms
-ksylitolu	ksylitol	N					0							ksylitolu	ksylitol	kaikki_plwiktionary	records	forms
-zielonoskrzydłych	zielonoskrzydły	J					0							zielonoskrzydłych	zielonoskrzydły	kaikki_plwiktionary	records	forms
-zielonoskrzydłych	zielonoskrzydły	J					0							zielonoskrzydłych	zielonoskrzydły	kaikki_plwiktionary	records	forms
-zielonoskrzydłych	zielonoskrzydły	J					0							zielonoskrzydłych	zielonoskrzydły	kaikki_plwiktionary	records	forms
-pomologiom	pomologia	N		rzad.			0							pomologiom	pomologia	kaikki_plwiktionary	records	forms
-rozdzwanianie							0							rozdzwanianie		kaikki_plwiktionary	records	related
-niepodpisaniu	niepodpisanie	N					0							niepodpisaniu	niepodpisanie	kaikki_plwiktionary	records	forms
-niepodpisaniu	niepodpisanie	N					0							niepodpisaniu	niepodpisanie	kaikki_plwiktionary	records	forms
-niegniazdowanie	niegniazdowanie	N					0							niegniazdowanie	niegniazdowanie	kaikki_plwiktionary	records	word
-nierozpatrzeniu	nierozpatrzenie	N					0							nierozpatrzeniu	nierozpatrzenie	kaikki_plwiktionary	records	forms
-nierozpatrzeniu	nierozpatrzenie	N					0							nierozpatrzeniu	nierozpatrzenie	kaikki_plwiktionary	records	forms
-mierzalnymi	mierzalny	J					0							mierzalnymi	mierzalny	kaikki_plwiktionary	records	forms
-Orawa							0							orawa		kaikki_plwiktionary	records	related
-niekrzyknięcia	niekrzyknięcie	N					0							niekrzyknięcia	niekrzyknięcie	kaikki_plwiktionary	records	forms
-morfinistkom	morfinistka	N					0							morfinistkom	morfinistka	kaikki_plwiktionary	records	forms
-rzęchom	rzęch	N					0							rzęchom	rzęch	kaikki_plwiktionary	records	forms
-nienasiąknięcia	nienasiąknięcie	N					0							nienasiąknięcia	nienasiąknięcie	kaikki_plwiktionary	records	forms
-grafitowi	grafitowy	J					0							grafitowi	grafitowy	kaikki_plwiktionary	records	forms
-grafitowi	grafitowy	J					0							grafitowi	grafitowy	kaikki_plwiktionary	records	forms
-grafitowi	grafitowy	J					0							grafitowi	grafitowy	kaikki_plwiktionary	records	forms
-grafitowi	grafitowy	J					0							grafitowi	grafitowy	kaikki_plwiktionary	records	forms
-baszkirskiemu	baszkirski	J					0							baszkirskiemu	baszkirski	kaikki_plwiktionary	records	forms
-baszkirskiemu	baszkirski	J					0							baszkirskiemu	baszkirski	kaikki_plwiktionary	records	forms
-baszkirskiemu	baszkirski	N					0							baszkirskiemu	baszkirski	kaikki_plwiktionary	records	forms
-norkach	norka	N					0							norkach	norka	kaikki_plwiktionary	records	forms
-generalicją	generalicja	N					0							generalicją	generalicja	kaikki_plwiktionary	records	forms
-wakujemy	wakować	V					0							wakujemy	wakować	kaikki_plwiktionary	records	forms
-minionych	miniony	J					0							minionych	miniony	kaikki_plwiktionary	records	forms
-minionych	miniony	J					0							minionych	miniony	kaikki_plwiktionary	records	forms
-minionych	miniony	J					0							minionych	miniony	kaikki_plwiktionary	records	forms
-egzorcyzmowano	egzorcyzmować	V					0							egzorcyzmowano	egzorcyzmować	kaikki_plwiktionary	records	forms
-czterdziestogodzinni	czterdziestogodzinny	J					0							czterdziestogodzinni	czterdziestogodzinny	kaikki_plwiktionary	records	forms
-czterdziestogodzinni	czterdziestogodzinny	J					0							czterdziestogodzinni	czterdziestogodzinny	kaikki_plwiktionary	records	forms
-felietonie	felieton	N					0							felietonie	felieton	kaikki_plwiktionary	records	forms
-felietonie	felieton	N					0							felietonie	felieton	kaikki_plwiktionary	records	forms
-portiernie	portiernia	N					0							portiernie	portiernia	kaikki_plwiktionary	records	forms
-portiernie	portiernia	N					0							portiernie	portiernia	kaikki_plwiktionary	records	forms
-portiernie	portiernia	N					0							portiernie	portiernia	kaikki_plwiktionary	records	forms
-Sabaudię	Sabaudia	N					0							sabaudię	sabaudia	kaikki_plwiktionary	records	forms
-bilbilowiec							0							bilbilowiec		kaikki_plwiktionary	records	related
-sądeckimi	sądecki	J					0							sądeckimi	sądecki	kaikki_plwiktionary	records	forms
-wywlekać							0							wywlekać		kaikki_plwiktionary	records	related
-ciskajcie	ciskać	V					0							ciskajcie	ciskać	kaikki_plwiktionary	records	forms
-Gierlach	Gierlach	N					0			[["Gierlach", "gierlachowski", "family"]]				gierlach	gierlach	kaikki_plwiktionary	records	word
-Gierlach							0							gierlach		kaikki_plwiktionary	records	related
-piszczałką	piszczałka	N					0							piszczałką	piszczałka	kaikki_plwiktionary	records	forms
-etymologizować							0							etymologizować		kaikki_plwiktionary	records	related
-etymologizować							0							etymologizować		kaikki_plwiktionary	records	related
-etymologizować							0							etymologizować		kaikki_plwiktionary	records	related
-etymologizować							0							etymologizować		kaikki_plwiktionary	records	related
-matowieję	matowieć	V					0							matowieję	matowieć	kaikki_plwiktionary	records	forms
-odindywidualizowało	odindywidualizować	V					0							odindywidualizowało	odindywidualizować	kaikki_plwiktionary	records	forms
-wkradzenie							0							wkradzenie		kaikki_plwiktionary	records	related
-frasować							0							frasować		kaikki_plwiktionary	records	related
-zgrzać							0							zgrzać		kaikki_plwiktionary	records	related
-wywlekać							0							wywlekać		kaikki_plwiktionary	records	related
-uwstecznianiu	uwstecznianie	N					0							uwstecznianiu	uwstecznianie	kaikki_plwiktionary	records	forms
-uwstecznianiu	uwstecznianie	N					0							uwstecznianiu	uwstecznianie	kaikki_plwiktionary	records	forms
-stradania	stradanie	N					0							stradania	stradanie	kaikki_plwiktionary	records	forms
-klajdaniem	klajdanie	N					0							klajdaniem	klajdanie	kaikki_plwiktionary	records	forms
-przepękaniem	przepękanie	N					0							przepękaniem	przepękanie	kaikki_plwiktionary	records	forms
-owocowaniu	owocowanie	N					0							owocowaniu	owocowanie	kaikki_plwiktionary	records	forms
-owocowaniu	owocowanie	N					0							owocowaniu	owocowanie	kaikki_plwiktionary	records	forms
-przesypywanie	przesypywanie	N					0			[["przesypywanie", "przesypywać", "family"]]				przesypywanie	przesypywanie	kaikki_plwiktionary	records	word
-niespiskowania	niespiskowanie	N					0							niespiskowania	niespiskowanie	kaikki_plwiktionary	records	forms
-nawiązywaniem	nawiązywanie	N					0							nawiązywaniem	nawiązywanie	kaikki_plwiktionary	records	forms
-dekretał							0							dekretał		kaikki_plwiktionary	records	related
-dekretał							0							dekretał		kaikki_plwiktionary	records	related
-instrumentalny							0							instrumentalny		kaikki_plwiktionary	records	related
-instrumentalny							0							instrumentalny		kaikki_plwiktionary	records	related
-gzymsowaniem	gzymsowanie	N					0							gzymsowaniem	gzymsowanie	kaikki_plwiktionary	records	forms
-animizowaniem	animizowanie	N					0							animizowaniem	animizowanie	kaikki_plwiktionary	records	forms
-asymilowaniem	asymilowanie	N					0							asymilowaniem	asymilowanie	kaikki_plwiktionary	records	forms
-blamowanie	blamowanie	N					0			[["blamowanie", "blamaż", "family"]]				blamowanie	blamowanie	kaikki_plwiktionary	records	word
-ciemięga	ciemięga	N		obraź.|pot.			0			[["ciemięga", "Ciemięga", "family"], ["ciemięga", "ciemięgostwo", "family"], ["ciemięga", "ciemięgowstwo", "family"], ["ciemięga", "ciemięgać", "family"]]				ciemięga	ciemięga	kaikki_plwiktionary	records	word
-Ciemięga							0							ciemięga		kaikki_plwiktionary	records	related
-ciemięga	ciemięga	N		daw.			0			[["ciemięga", "Ciemięga", "family"], ["ciemięga", "ciemięgostwo", "family"], ["ciemięga", "ciemięgowstwo", "family"], ["ciemięga", "ciemięgać", "family"]]				ciemięga	ciemięga	kaikki_plwiktionary	records	word
-Ciemięga							0							ciemięga		kaikki_plwiktionary	records	related
-instrumentalny							0							instrumentalny		kaikki_plwiktionary	records	related
-rdzennych	rdzenny	J					0							rdzennych	rdzenny	kaikki_plwiktionary	records	forms
-rdzennych	rdzenny	J					0							rdzennych	rdzenny	kaikki_plwiktionary	records	forms
-rdzennych	rdzenny	J					0							rdzennych	rdzenny	kaikki_plwiktionary	records	forms
-odpustowi	odpust	N					0							odpustowi	odpust	kaikki_plwiktionary	records	forms
-przeraźliwościami	przeraźliwość	N					0							przeraźliwościami	przeraźliwość	kaikki_plwiktionary	records	forms
-rozpuszczalne	rozpuszczalny	J					0							rozpuszczalne	rozpuszczalny	kaikki_plwiktionary	records	forms
-rozpuszczalne	rozpuszczalny	J					0							rozpuszczalne	rozpuszczalny	kaikki_plwiktionary	records	forms
-rozpuszczalne	rozpuszczalny	J					0							rozpuszczalne	rozpuszczalny	kaikki_plwiktionary	records	forms
-rozpuszczalne	rozpuszczalny	J					0							rozpuszczalne	rozpuszczalny	kaikki_plwiktionary	records	forms
-rozpuszczalne	rozpuszczalny	J					0							rozpuszczalne	rozpuszczalny	kaikki_plwiktionary	records	forms
-rozpuszczalne	rozpuszczalny	J					0							rozpuszczalne	rozpuszczalny	kaikki_plwiktionary	records	forms
-instrumentalny							0							instrumentalny		kaikki_plwiktionary	records	related
-instrumentalny							0							instrumentalny		kaikki_plwiktionary	records	related
-instrumentalny							0							instrumentalny		kaikki_plwiktionary	records	related
-antyzambijscy	antyzambijski	J					0							antyzambijscy	antyzambijski	kaikki_plwiktionary	records	forms
-antyzambijscy	antyzambijski	J					0							antyzambijscy	antyzambijski	kaikki_plwiktionary	records	forms
-srebrnoszarych	srebrnoszary	J					0							srebrnoszarych	srebrnoszary	kaikki_plwiktionary	records	forms
-srebrnoszarych	srebrnoszary	J					0							srebrnoszarych	srebrnoszary	kaikki_plwiktionary	records	forms
-srebrnoszarych	srebrnoszary	J					0							srebrnoszarych	srebrnoszary	kaikki_plwiktionary	records	forms
-mitygowana	mitygować	V					0							mitygowana	mitygować	kaikki_plwiktionary	records	forms
-mitygowana	mitygować	V					0							mitygowana	mitygować	kaikki_plwiktionary	records	forms
-instrumentalny	instrumentalny	J					0			[["instrumentalny", "multiinstrumentalistka", "family"], ["instrumentalny", "multiinstrumentalista", "family"], ["instrumentalny", "instrument", "family"], ["instrumentalny", "instrumentacja", "family"], ["instrumentalny", "instrumentalista", "family"], ["instrumentalny", "instrumentalistka", "family"], ["instrumentalny", "instrumentalizm", "family"], ["instrumentalny", "instrumentarium", "family"], ["instrumentalny", "instrumentariusz", "family"], ["instrumentalny", "instrumentariuszka", "family"], ["instrumentalny", "instrumentalizowanie", "family"], ["instrumentalny", "zinstrumentalizowanie", "family"], ["instrumentalny", "instrumentalnie", "family"], ["instrumentalny", "instrumentalnie", "family"]]				instrumentalny	instrumentalny	kaikki_plwiktionary	records	word
-helowymi	helowy	J					0							helowymi	helowy	kaikki_plwiktionary	records	forms
-kaspijskich	kaspijski	J					0							kaspijskich	kaspijski	kaikki_plwiktionary	records	forms
-kaspijskich	kaspijski	J					0							kaspijskich	kaspijski	kaikki_plwiktionary	records	forms
-kaspijskich	kaspijski	J					0							kaspijskich	kaspijski	kaikki_plwiktionary	records	forms
-nieagresywnie							0							nieagresywnie		kaikki_plwiktionary	records	related
-koczownikowi	koczownik	N					0							koczownikowi	koczownik	kaikki_plwiktionary	records	forms
-frasować	frasować	V					0			[["frasować", "frasowanie", "family"]]				frasować	frasować	kaikki_plwiktionary	records	word
-bladł	blednąć	V					0							bladł	blednąć	kaikki_plwiktionary	records	forms
-muzułman	muzułman	N		gwar.|przest.			0			[["muzułman", "muzułmanin", "family"], ["muzułman", "muzułmańskość", "family"]]				muzułman	muzułman	kaikki_plwiktionary	records	word
-powstrzymaliście	powstrzymać	V					0							powstrzymaliście	powstrzymać	kaikki_plwiktionary	records	forms
-zbratany	zbratać	V					0							zbratany	zbratać	kaikki_plwiktionary	records	forms
-przymilałoś	przymilać	V		rzad.			0							przymilałoś	przymilać	kaikki_plwiktionary	records	forms
-odbezpieczyłaby	odbezpieczyć	V					0							odbezpieczyłaby	odbezpieczyć	kaikki_plwiktionary	records	forms
-zmieszacie	zmieszać	V					0							zmieszacie	zmieszać	kaikki_plwiktionary	records	forms
-dosze	docha	N					0							dosze	docha	kaikki_plwiktionary	records	forms
-dosze	docha	N					0							dosze	docha	kaikki_plwiktionary	records	forms
-prenumerowałaby	prenumerować	V					0							prenumerowałaby	prenumerować	kaikki_plwiktionary	records	forms
-niegospodarująca	gospodarować	V					0							niegospodarująca	gospodarować	kaikki_plwiktionary	records	forms
-konserwować							0							konserwować		kaikki_plwiktionary	records	related
-wysforowalibyście	wysforować	V					0							wysforowalibyście	wysforować	kaikki_plwiktionary	records	forms
-poliestrom	poliester	N					0							poliestrom	poliester	kaikki_plwiktionary	records	forms
-pastafariańskiemu	pastafariański	J					0							pastafariańskiemu	pastafariański	kaikki_plwiktionary	records	forms
-pastafariańskiemu	pastafariański	J					0							pastafariańskiemu	pastafariański	kaikki_plwiktionary	records	forms
-zdiagnozowane	zdiagnozować	V					0							zdiagnozowane	zdiagnozować	kaikki_plwiktionary	records	forms
-zdiagnozowane	zdiagnozować	V					0							zdiagnozowane	zdiagnozować	kaikki_plwiktionary	records	forms
-rozrodem	rozród	N					0							rozrodem	rozród	kaikki_plwiktionary	records	forms
-pożądliwymi	pożądliwy	J					0							pożądliwymi	pożądliwy	kaikki_plwiktionary	records	forms
-sprecyzował	sprecyzować	V					0							sprecyzował	sprecyzować	kaikki_plwiktionary	records	forms
-nieskomponowane	skomponować	V					0							nieskomponowane	skomponować	kaikki_plwiktionary	records	forms
-nieskomponowane	skomponować	V					0							nieskomponowane	skomponować	kaikki_plwiktionary	records	forms
-pralnica	pralnica	N					0			[["pralnica", "pranie", "family"], ["pralnica", "pralnia", "family"], ["pralnica", "praczka", "family"], ["pralnica", "pralka", "family"]]				pralnica	pralnica	kaikki_plwiktionary	records	word
-najciekawsza	ciekaw	J					0							najciekawsza	ciekaw	kaikki_plwiktionary	records	forms
-najciekawsza	ciekaw	J					0							najciekawsza	ciekaw	kaikki_plwiktionary	records	forms
-entomolożką	entomolożka	N					0							entomolożką	entomolożka	kaikki_plwiktionary	records	forms
-rozdzwanianie							0							rozdzwanianie		kaikki_plwiktionary	records	related
-pomidorowy							0							pomidorowy		kaikki_plwiktionary	records	related
-pomidorowy							0							pomidorowy		kaikki_plwiktionary	records	related
-eliminacja	eliminacja	N					0			[["eliminacja", "całkowita", "family"], ["eliminacja", "faktyczna", "family"], ["eliminacja", "skuteczna", "family"], ["eliminacja", "bezrobocia", "family"], ["eliminacja", "bezdomności", "family"], ["eliminacja", "korupcji", "family"], ["eliminacja", "przestępczości", "family"], ["eliminacja", "wroga", "family"], ["eliminacja", "eliminowanie", "family"], ["eliminacja", "wyeliminowanie", "family"], ["eliminacja", "eliminować", "family"], ["eliminacja", "wyeliminować", "family"], ["eliminacja", "eliminacyjny", "family"]]				eliminacja	eliminacja	kaikki_plwiktionary	records	word
-integracyjną	integracyjny	J					0							integracyjną	integracyjny	kaikki_plwiktionary	records	forms
-integracyjną	integracyjny	J					0							integracyjną	integracyjny	kaikki_plwiktionary	records	forms
-minutowym	minutowy	J					0							minutowym	minutowy	kaikki_plwiktionary	records	forms
-minutowym	minutowy	J					0							minutowym	minutowy	kaikki_plwiktionary	records	forms
-minutowym	minutowy	J					0							minutowym	minutowy	kaikki_plwiktionary	records	forms
-minutowym	minutowy	J					0							minutowym	minutowy	kaikki_plwiktionary	records	forms
-minutowym	minutowy	J					0							minutowym	minutowy	kaikki_plwiktionary	records	forms
-bijekcję	bijekcja	N					0							bijekcję	bijekcja	kaikki_plwiktionary	records	forms
-allogenicznym	allogeniczny	J					0							allogenicznym	allogeniczny	kaikki_plwiktionary	records	forms
-allogenicznym	allogeniczny	J					0							allogenicznym	allogeniczny	kaikki_plwiktionary	records	forms
-allogenicznym	allogeniczny	J					0							allogenicznym	allogeniczny	kaikki_plwiktionary	records	forms
-allogenicznym	allogeniczny	J					0							allogenicznym	allogeniczny	kaikki_plwiktionary	records	forms
-allogenicznym	allogeniczny	J					0							allogenicznym	allogeniczny	kaikki_plwiktionary	records	forms
-odpustowi	odpustowy	J					0							odpustowi	odpustowy	kaikki_plwiktionary	records	forms
-odpustowi	odpustowy	J					0							odpustowi	odpustowy	kaikki_plwiktionary	records	forms
-odpustowi	odpustowy	J					0							odpustowi	odpustowy	kaikki_plwiktionary	records	forms
-odpustowi	odpustowy	J					0							odpustowi	odpustowy	kaikki_plwiktionary	records	forms
-niegeneralizowanie	generalizować	V					0							niegeneralizowanie	generalizować	kaikki_plwiktionary	records	forms
-Ałazeje	Ałazeja	N		rzad.			0							ałazeje	ałazeja	kaikki_plwiktionary	records	forms
-Ałazeje	Ałazeja	N		rzad.			0							ałazeje	ałazeja	kaikki_plwiktionary	records	forms
-Ałazeje	Ałazeja	N		rzad.			0							ałazeje	ałazeja	kaikki_plwiktionary	records	forms
-Elohim	Elohim	N					0			[["Elohim", "elohista", "family"], ["Elohim", "elohistyczny", "family"]]				elohim	elohim	kaikki_plwiktionary	records	word
-Elohim							0							elohim		kaikki_plwiktionary	records	related
-Elohim							0							elohim		kaikki_plwiktionary	records	related
-Berezowami	Berezów	N		rzad.			0							berezowami	berezów	kaikki_plwiktionary	records	forms
-dyskretnością	dyskretność	N					0							dyskretnością	dyskretność	kaikki_plwiktionary	records	forms
-andrespolscy	andrespolski	J					0							andrespolscy	andrespolski	kaikki_plwiktionary	records	forms
-andrespolscy	andrespolski	J					0							andrespolscy	andrespolski	kaikki_plwiktionary	records	forms
-Grzymałowu	Grzymałów	N		przest.			0							grzymałowu	grzymałów	kaikki_plwiktionary	records	forms
-horyńczaninem	horyńczanin	N					0							horyńczaninem	horyńczanin	kaikki_plwiktionary	records	forms
-trenikom	trenik	N					0							trenikom	trenik	kaikki_plwiktionary	records	forms
-glejcikami	glejcik	N					0							glejcikami	glejcik	kaikki_plwiktionary	records	forms
-fonciki	foncik	N					0							fonciki	foncik	kaikki_plwiktionary	records	forms
-fonciki	foncik	N					0							fonciki	foncik	kaikki_plwiktionary	records	forms
-fonciki	foncik	N					0							fonciki	foncik	kaikki_plwiktionary	records	forms
-antynomijnymi	antynomijny	J					0							antynomijnymi	antynomijny	kaikki_plwiktionary	records	forms
-obszarnikiem	obszarnik	N					0							obszarnikiem	obszarnik	kaikki_plwiktionary	records	forms
-Pasmarach	Pasmar	N		rzad.			0							pasmarach	pasmar	kaikki_plwiktionary	records	forms
-izotoniczność	izotoniczność	N					0			[["izotoniczność", "izotoniczny", "family"], ["izotoniczność", "izotonicznie", "family"]]				izotoniczność	izotoniczność	kaikki_plwiktionary	records	word
-jedwabnik							0							jedwabnik		kaikki_plwiktionary	records	related
-niezgrabnościach	niezgrabność	N		rzad.			0							niezgrabnościach	niezgrabność	kaikki_plwiktionary	records	forms
-konfrontacyjnościami	konfrontacyjność	N					0							konfrontacyjnościami	konfrontacyjność	kaikki_plwiktionary	records	forms
-antykolonialnościami	antykolonialność	N					0							antykolonialnościami	antykolonialność	kaikki_plwiktionary	records	forms
-świętochłowickiej	świętochłowicki	J					0							świętochłowickiej	świętochłowicki	kaikki_plwiktionary	records	forms
-świętochłowickiej	świętochłowicki	J					0							świętochłowickiej	świętochłowicki	kaikki_plwiktionary	records	forms
-świętochłowickiej	świętochłowicki	J					0							świętochłowickiej	świętochłowicki	kaikki_plwiktionary	records	forms
-akompaniamentowego	akompaniamentowy	J					0							akompaniamentowego	akompaniamentowy	kaikki_plwiktionary	records	forms
-akompaniamentowego	akompaniamentowy	J					0							akompaniamentowego	akompaniamentowy	kaikki_plwiktionary	records	forms
-akompaniamentowego	akompaniamentowy	J					0							akompaniamentowego	akompaniamentowy	kaikki_plwiktionary	records	forms
-ahmadabadzkiej	ahmadabadzki	J					0							ahmadabadzkiej	ahmadabadzki	kaikki_plwiktionary	records	forms
-ahmadabadzkiej	ahmadabadzki	J					0							ahmadabadzkiej	ahmadabadzki	kaikki_plwiktionary	records	forms
-ahmadabadzkiej	ahmadabadzki	J					0							ahmadabadzkiej	ahmadabadzki	kaikki_plwiktionary	records	forms
-neapolskiej	neapolski	J					0							neapolskiej	neapolski	kaikki_plwiktionary	records	forms
-neapolskiej	neapolski	J					0							neapolskiej	neapolski	kaikki_plwiktionary	records	forms
-neapolskiej	neapolski	J					0							neapolskiej	neapolski	kaikki_plwiktionary	records	forms
-lukańskim	lukański	J					0							lukańskim	lukański	kaikki_plwiktionary	records	forms
-lukańską	lukański	J					0							lukańską	lukański	kaikki_plwiktionary	records	forms
-lukańskim	lukański	J					0							lukańskim	lukański	kaikki_plwiktionary	records	forms
-lukańską	lukański	J					0							lukańską	lukański	kaikki_plwiktionary	records	forms
-lukańskim	lukański	J					0							lukańskim	lukański	kaikki_plwiktionary	records	forms
-lukańskim	lukański	J					0							lukańskim	lukański	kaikki_plwiktionary	records	forms
-lukańskim	lukański	J					0							lukańskim	lukański	kaikki_plwiktionary	records	forms
-fryburską	fryburski	J					0							fryburską	fryburski	kaikki_plwiktionary	records	forms
-fryburską	fryburski	J					0							fryburską	fryburski	kaikki_plwiktionary	records	forms
-karłowickiego	karłowicki	J					0							karłowickiego	karłowicki	kaikki_plwiktionary	records	forms
-karłowickiego	karłowicki	J					0							karłowickiego	karłowicki	kaikki_plwiktionary	records	forms
-karłowickiego	karłowicki	J					0							karłowickiego	karłowicki	kaikki_plwiktionary	records	forms
-wilujską	wilujski	J					0							wilujską	wilujski	kaikki_plwiktionary	records	forms
-wilujską	wilujski	J					0							wilujską	wilujski	kaikki_plwiktionary	records	forms
-magnitogorscy	magnitogorski	J					0							magnitogorscy	magnitogorski	kaikki_plwiktionary	records	forms
-magnitogorscy	magnitogorski	J					0							magnitogorscy	magnitogorski	kaikki_plwiktionary	records	forms
-jedwabnik							0							jedwabnik		kaikki_plwiktionary	records	related
-gradologiom	gradologia	N		rzad.			0							gradologiom	gradologia	kaikki_plwiktionary	records	forms
-agregatownia							0							agregatownia		kaikki_plwiktionary	records	related
-agregatownia							0							agregatownia		kaikki_plwiktionary	records	related
-agregatownia	agregatownia	N					0			[["agregatownia", "agregacja", "family"], ["agregatownia", "agregat", "family"], ["agregatownia", "agregatka", "family"], ["agregatownia", "agregator", "family"], ["agregatownia", "agregatornia", "family"], ["agregatownia", "agregatowanie", "family"], ["agregatownia", "agregatować", "family"], ["agregatownia", "agregacyjny", "family"], ["agregatownia", "agregatowy", "family"]]				agregatownia	agregatownia	kaikki_plwiktionary	records	word
-astrometrycznych	astrometryczny	J					0							astrometrycznych	astrometryczny	kaikki_plwiktionary	records	forms
-astrometrycznych	astrometryczny	J					0							astrometrycznych	astrometryczny	kaikki_plwiktionary	records	forms
-astrometrycznych	astrometryczny	J					0							astrometrycznych	astrometryczny	kaikki_plwiktionary	records	forms
-dozymetrycznym	dozymetryczny	J					0							dozymetrycznym	dozymetryczny	kaikki_plwiktionary	records	forms
-dozymetrycznym	dozymetryczny	J					0							dozymetrycznym	dozymetryczny	kaikki_plwiktionary	records	forms
-dozymetrycznym	dozymetryczny	J					0							dozymetrycznym	dozymetryczny	kaikki_plwiktionary	records	forms
-dozymetrycznym	dozymetryczny	J					0							dozymetrycznym	dozymetryczny	kaikki_plwiktionary	records	forms
-dozymetrycznym	dozymetryczny	J					0							dozymetrycznym	dozymetryczny	kaikki_plwiktionary	records	forms
-aklimatyzacjom	aklimatyzacja	N					0							aklimatyzacjom	aklimatyzacja	kaikki_plwiktionary	records	forms
-motorkami	motorek	N					0							motorkami	motorek	kaikki_plwiktionary	records	forms
-hotentockim	hotentocki	J					0							hotentockim	hotentocki	kaikki_plwiktionary	records	forms
-hotentockim	hotentocki	J					0							hotentockim	hotentocki	kaikki_plwiktionary	records	forms
-hotentockim	hotentocki	J					0							hotentockim	hotentocki	kaikki_plwiktionary	records	forms
-hotentockim	hotentocki	J					0							hotentockim	hotentocki	kaikki_plwiktionary	records	forms
-hotentockim	hotentocki	J					0							hotentockim	hotentocki	kaikki_plwiktionary	records	forms
-Sadoka	Sadok	N					0							sadoka	sadok	kaikki_plwiktionary	records	forms
-Sadoka	Sadok	N					0							sadoka	sadok	kaikki_plwiktionary	records	forms
-kaniowską	kaniowski	J					0							kaniowską	kaniowski	kaikki_plwiktionary	records	forms
-kaniowską	kaniowski	J					0							kaniowską	kaniowski	kaikki_plwiktionary	records	forms
-induski							0							induski		kaikki_plwiktionary	records	related
-speleologicznego	speleologiczny	J					0							speleologicznego	speleologiczny	kaikki_plwiktionary	records	forms
-speleologicznego	speleologiczny	J					0							speleologicznego	speleologiczny	kaikki_plwiktionary	records	forms
-speleologicznego	speleologiczny	J					0							speleologicznego	speleologiczny	kaikki_plwiktionary	records	forms
-łykowej	łykowy	J					0							łykowej	łykowy	kaikki_plwiktionary	records	forms
-łykowej	łykowy	J					0							łykowej	łykowy	kaikki_plwiktionary	records	forms
-łykowej	łykowy	J					0							łykowej	łykowy	kaikki_plwiktionary	records	forms
-pokazywać							0							pokazywać		kaikki_plwiktionary	records	related
-pokazywać							0							pokazywać		kaikki_plwiktionary	records	related
-punkcyjnej	punkcyjny	J					0							punkcyjnej	punkcyjny	kaikki_plwiktionary	records	forms
-punkcyjnej	punkcyjny	J					0							punkcyjnej	punkcyjny	kaikki_plwiktionary	records	forms
-punkcyjnej	punkcyjny	J					0							punkcyjnej	punkcyjny	kaikki_plwiktionary	records	forms
-moherową	moherowy	J					0							moherową	moherowy	kaikki_plwiktionary	records	forms
-moherową	moherowy	J					0							moherową	moherowy	kaikki_plwiktionary	records	forms
-dwuszynową	dwuszynowy	J					0							dwuszynową	dwuszynowy	kaikki_plwiktionary	records	forms
-dwuszynową	dwuszynowy	J					0							dwuszynową	dwuszynowy	kaikki_plwiktionary	records	forms
-Arizonkom	Arizonka	N					0							arizonkom	arizonka	kaikki_plwiktionary	records	forms
-leningradczykiem	leningradczyk	N					0							leningradczykiem	leningradczyk	kaikki_plwiktionary	records	forms
-Nawarki	Nawarka	N					0							nawarki	nawarka	kaikki_plwiktionary	records	forms
-Nawarki	Nawarka	N					0							nawarki	nawarka	kaikki_plwiktionary	records	forms
-Nawarki	Nawarka	N					0							nawarki	nawarka	kaikki_plwiktionary	records	forms
-Nawarki	Nawarka	N					0							nawarki	nawarka	kaikki_plwiktionary	records	forms
-Cyklad	Cyklady	N					0							cyklad	cyklady	kaikki_plwiktionary	records	forms
-pestkówkach	pestkówka	N					0							pestkówkach	pestkówka	kaikki_plwiktionary	records	forms
-hulałom	hulać	V		rzad.			0							hulałom	hulać	kaikki_plwiktionary	records	forms
-Induski	Induska	N					0							induski	induska	kaikki_plwiktionary	records	forms
-Induski	Induska	N					0							induski	induska	kaikki_plwiktionary	records	forms
-Induski	Induska	N					0							induski	induska	kaikki_plwiktionary	records	forms
-Induski	Induska	N					0							induski	induska	kaikki_plwiktionary	records	forms
-żuchwowy	żuchwowy	J					0			[["żuchwowy", "żuchwa", "family"]]				żuchwowy	żuchwowy	kaikki_plwiktionary	records	word
-pomidorowy							0							pomidorowy		kaikki_plwiktionary	records	related
-czeskościom	czeskość	N		rzad.			0							czeskościom	czeskość	kaikki_plwiktionary	records	forms
-instrumentalny							0							instrumentalny		kaikki_plwiktionary	records	related
-muzułman							0							muzułman		kaikki_plwiktionary	records	related
-fotoefekty	fotoefekt	N		rzad.			0							fotoefekty	fotoefekt	kaikki_plwiktionary	records	forms
-fotoefekty	fotoefekt	N		rzad.			0							fotoefekty	fotoefekt	kaikki_plwiktionary	records	forms
-fotoefekty	fotoefekt	N		rzad.			0							fotoefekty	fotoefekt	kaikki_plwiktionary	records	forms
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-karasiowych	karasiowy	J					0							karasiowych	karasiowy	kaikki_plwiktionary	records	forms
-karasiowych	karasiowy	J					0							karasiowych	karasiowy	kaikki_plwiktionary	records	forms
-karasiowych	karasiowy	J					0							karasiowych	karasiowy	kaikki_plwiktionary	records	forms
-karasiowych	karasiowy	J					0							karasiowych	karasiowy	kaikki_plwiktionary	records	forms
-karasiowych	karasiowy	J					0							karasiowych	karasiowy	kaikki_plwiktionary	records	forms
-karasiowych	karasiowy	J					0							karasiowych	karasiowy	kaikki_plwiktionary	records	forms
-karasiowych	karasiowy	J					0							karasiowych	karasiowy	kaikki_plwiktionary	records	forms
-karasiowych	karasiowy	J					0							karasiowych	karasiowy	kaikki_plwiktionary	records	forms
-karasiowych	karasiowy	J					0							karasiowych	karasiowy	kaikki_plwiktionary	records	forms
-piacentyński							0							piacentyński		kaikki_plwiktionary	records	related
-piacentyński	piacentyński	J		rzad.			0			[["piacentyński", "Piacenza", "family"], ["piacentyński", "piacencki", "family"]]				piacentyński	piacentyński	kaikki_plwiktionary	records	word
-foggiańskimi	foggiański	J					0							foggiańskimi	foggiański	kaikki_plwiktionary	records	forms
-józefowczan	józefowczanin	N					0							józefowczan	józefowczanin	kaikki_plwiktionary	records	forms
-józefowczan	józefowczanin	N					0							józefowczan	józefowczanin	kaikki_plwiktionary	records	forms
-piacentyński							0							piacentyński		kaikki_plwiktionary	records	related
-instrumentalny							0							instrumentalny		kaikki_plwiktionary	records	related
-mazowszańską	mazowszański	J					0							mazowszańską	mazowszański	kaikki_plwiktionary	records	forms
-mazowszańską	mazowszański	J					0							mazowszańską	mazowszański	kaikki_plwiktionary	records	forms
-akwarystach	akwarysta	N					0							akwarystach	akwarysta	kaikki_plwiktionary	records	forms
-YIVO	YIVO	N					0							yivo	yivo	kaikki_plwiktionary	records	word
-wschowianinem	wschowianin	N					0							wschowianinem	wschowianin	kaikki_plwiktionary	records	forms
-ksenofobek	ksenofobka	N					0							ksenofobek	ksenofobka	kaikki_plwiktionary	records	forms
-pokazywać							0							pokazywać		kaikki_plwiktionary	records	related
-Traki	Trak	N					0							traki	trak	kaikki_plwiktionary	records	forms
-rutewkowaty	rutewkowaty	J					0			[["rutewkowaty", "rutewka", "family"]]				rutewkowaty	rutewkowaty	kaikki_plwiktionary	records	word
-dranicom	dranica	N					0							dranicom	dranica	kaikki_plwiktionary	records	forms
-napowietrzyłbym	napowietrzyć	V					0							napowietrzyłbym	napowietrzyć	kaikki_plwiktionary	records	forms
-eliminacja							0							eliminacja		kaikki_plwiktionary	records	related
-obseduje	obsedować	V					0							obseduje	obsedować	kaikki_plwiktionary	records	forms
-wymodliłybyście	wymodlić	V					0							wymodliłybyście	wymodlić	kaikki_plwiktionary	records	forms
-kołowrotkami	kołowrotek	N					0							kołowrotkami	kołowrotek	kaikki_plwiktionary	records	forms
-przykazałyby	przykazać	V					0							przykazałyby	przykazać	kaikki_plwiktionary	records	forms
-wędrownikami	wędrownik	N					0							wędrownikami	wędrownik	kaikki_plwiktionary	records	forms
-świniłyby	świnić	V					0							świniłyby	świnić	kaikki_plwiktionary	records	forms
-odcinkowemu	odcinkowy	J					0							odcinkowemu	odcinkowy	kaikki_plwiktionary	records	forms
-odcinkowemu	odcinkowy	J					0							odcinkowemu	odcinkowy	kaikki_plwiktionary	records	forms
-bozie	bozia	N					0							bozie	bozia	kaikki_plwiktionary	records	forms
-bozie	bozia	N					0							bozie	bozia	kaikki_plwiktionary	records	forms
-bozie	bozia	N					0							bozie	bozia	kaikki_plwiktionary	records	forms
-arpedżiu	arpedżio	N					0							arpedżiu	arpedżio	kaikki_plwiktionary	records	forms
-arpedżiu	arpedżio	N					0							arpedżiu	arpedżio	kaikki_plwiktionary	records	forms
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-chrypliwość	chrypliwość	N					0			[["chrypliwość", "chrypnięcie", "family"], ["chrypliwość", "zachrypnięcie", "family"], ["chrypliwość", "zachrypienie", "family"], ["chrypliwość", "ochrypnięcie", "family"], ["chrypliwość", "chrypa", "family"], ["chrypliwość", "chrypienie", "family"], ["chrypliwość", "chrypka", "family"], ["chrypliwość", "ochrypłość", "family"], ["chrypliwość", "chrypieć", "family"], ["chrypliwość", "chrypnąć", "family"], ["chrypliwość", "zachrypieć", "family"], ["chrypliwość", "zachrypnąć", "family"], ["chrypliwość", "ochrypnąć", "family"], ["chrypliwość", "chrypły", "family"], ["chrypliwość", "chrypliwy", "family"], ["chrypliwość", "zachrypły", "family"], ["chrypliwość", "zachrypnięty", "family"], ["chrypliwość", "ochrypły", "family"], ["chrypliwość", "ochrypnięty", "family"], ["chrypliwość", "chrypliwie", "family"], ["chrypliwość", "ochryple", "family"]]				chrypliwość	chrypliwość	kaikki_plwiktionary	records	word
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-chrypliwość							0							chrypliwość		kaikki_plwiktionary	records	related
-bukieciarstwa	bukieciarstwo	N					0							bukieciarstwa	bukieciarstwo	kaikki_plwiktionary	records	forms
-bukieciarstwa	bukieciarstwo	N					0							bukieciarstwa	bukieciarstwo	kaikki_plwiktionary	records	forms
-bukieciarstwa	bukieciarstwo	N					0							bukieciarstwa	bukieciarstwo	kaikki_plwiktionary	records	forms
-bukieciarstwa	bukieciarstwo	N					0							bukieciarstwa	bukieciarstwo	kaikki_plwiktionary	records	forms
-sturzić	sturzić	V					0							sturzić	sturzić	kaikki_plwiktionary	records	word
-witkacologiom	witkacologia	N					0							witkacologiom	witkacologia	kaikki_plwiktionary	records	forms
-noclegujesz	noclegować	V					0							noclegujesz	noclegować	kaikki_plwiktionary	records	forms
-Antify	Antifa	N					0							antify	antifa	kaikki_plwiktionary	records	forms
-Antify	Antifa	N					0							antify	antifa	kaikki_plwiktionary	records	forms
-Antify	Antifa	N					0							antify	antifa	kaikki_plwiktionary	records	forms
-Antify	Antifa	N					0							antify	antifa	kaikki_plwiktionary	records	forms
-podglądnęłoś	podglądnąć	V		rzad.			0							podglądnęłoś	podglądnąć	kaikki_plwiktionary	records	forms
-niepodglądnięta	podglądnąć	V					0							niepodglądnięta	podglądnąć	kaikki_plwiktionary	records	forms
-zamerdałobyś	zamerdać	V		rzad.			0							zamerdałobyś	zamerdać	kaikki_plwiktionary	records	forms
-zgrzać							0							zgrzać		kaikki_plwiktionary	records	related
-zborsuczelibyśmy	zborsuczeć	V					0							zborsuczelibyśmy	zborsuczeć	kaikki_plwiktionary	records	forms
-konserwować							0							konserwować		kaikki_plwiktionary	records	related
-siodlaści	siodlasty	J					0							siodlaści	siodlasty	kaikki_plwiktionary	records	forms
-siodlaści	siodlasty	J					0							siodlaści	siodlasty	kaikki_plwiktionary	records	forms
-siodlaści	siodlasty	J					0							siodlaści	siodlasty	kaikki_plwiktionary	records	forms
-siodlaści	siodlasty	J					0							siodlaści	siodlasty	kaikki_plwiktionary	records	forms
-kaszetek	kaszetka	N					0							kaszetek	kaszetka	kaikki_plwiktionary	records	forms
-ikonopisarstwach	ikonopisarstwo	N					0							ikonopisarstwach	ikonopisarstwo	kaikki_plwiktionary	records	forms
-Hazaka	Hazak	N					0							hazaka	hazak	kaikki_plwiktionary	records	forms
-Hazaka	Hazak	N					0							hazaka	hazak	kaikki_plwiktionary	records	forms
-żółtawośniademu	żółtawośniady	J					0							żółtawośniademu	żółtawośniady	kaikki_plwiktionary	records	forms
-żółtawośniademu	żółtawośniady	J					0							żółtawośniademu	żółtawośniady	kaikki_plwiktionary	records	forms
-seledynowo-szafirowi	seledynowo-szafirowy	J					0							seledynowo-szafirowi	seledynowo-szafirowy	kaikki_plwiktionary	records	forms
-seledynowo-szafirowi	seledynowo-szafirowy	J					0							seledynowo-szafirowi	seledynowo-szafirowy	kaikki_plwiktionary	records	forms
-zwiotczeniu	zwiotczenie	N					0							zwiotczeniu	zwiotczenie	kaikki_plwiktionary	records	forms
-zwiotczeniu	zwiotczenie	N					0							zwiotczeniu	zwiotczenie	kaikki_plwiktionary	records	forms
-żelazownik							0							żelazownik		kaikki_plwiktionary	records	related
-niezniemczali	zniemczeć	V					0							niezniemczali	zniemczeć	kaikki_plwiktionary	records	forms
-opłukiwano	opłukiwać	V					0							opłukiwano	opłukiwać	kaikki_plwiktionary	records	forms
-Temistoklesa	Temistokles	N					0							temistoklesa	temistokles	kaikki_plwiktionary	records	forms
-Temistoklesa	Temistokles	N					0							temistoklesa	temistokles	kaikki_plwiktionary	records	forms
-zaskarżyłeś	zaskarżyć	V					0							zaskarżyłeś	zaskarżyć	kaikki_plwiktionary	records	forms
-deprekuj	deprekować	V					0							deprekuj	deprekować	kaikki_plwiktionary	records	forms
-ceracie	cerata	N					0							ceracie	cerata	kaikki_plwiktionary	records	forms
-ceracie	cerata	N					0							ceracie	cerata	kaikki_plwiktionary	records	forms
-popodrzynałyby	popodrzynać	V					0							popodrzynałyby	popodrzynać	kaikki_plwiktionary	records	forms
-pysznogłówce	pysznogłówka	N					0							pysznogłówce	pysznogłówka	kaikki_plwiktionary	records	forms
-pysznogłówce	pysznogłówka	N					0							pysznogłówce	pysznogłówka	kaikki_plwiktionary	records	forms
-etymologizować	etymologizować	V					0			[["etymologizować", "etymologia", "family"], ["etymologizować", "etymolog", "family"], ["etymologizować", "etymolożka", "family"], ["etymologizować", "etymologizowanie", "family"], ["etymologizować", "zetymologizowanie", "family"], ["etymologizować", "zetymologizować", "family"], ["etymologizować", "etymologiczny", "family"], ["etymologizować", "etymologicznie", "family"]]				etymologizować	etymologizować	kaikki_plwiktionary	records	word
-agregatownia							0							agregatownia		kaikki_plwiktionary	records	related
-michałowicką	michałowicki	J					0							michałowicką	michałowicki	kaikki_plwiktionary	records	forms
-michałowicką	michałowicki	J					0							michałowicką	michałowicki	kaikki_plwiktionary	records	forms
-kuźwiłybyście	kuźwić	V					0							kuźwiłybyście	kuźwić	kaikki_plwiktionary	records	forms
-oligobiontowi	oligobiont	N					0							oligobiontowi	oligobiont	kaikki_plwiktionary	records	forms
-światłolubny	światłolubny	J					0							światłolubny	światłolubny	kaikki_plwiktionary	records	word
-zaowocowałyby	zaowocować	V					0							zaowocowałyby	zaowocować	kaikki_plwiktionary	records	forms
-najbzdurniejsze	bzdurny	J					0							najbzdurniejsze	bzdurny	kaikki_plwiktionary	records	forms
-najbzdurniejsze	bzdurny	J					0							najbzdurniejsze	bzdurny	kaikki_plwiktionary	records	forms
-najbzdurniejsze	bzdurny	J					0							najbzdurniejsze	bzdurny	kaikki_plwiktionary	records	forms
-najbzdurniejsze	bzdurny	J					0							najbzdurniejsze	bzdurny	kaikki_plwiktionary	records	forms
-najbzdurniejsze	bzdurny	J					0							najbzdurniejsze	bzdurny	kaikki_plwiktionary	records	forms
-najbzdurniejsze	bzdurny	J					0							najbzdurniejsze	bzdurny	kaikki_plwiktionary	records	forms
-apoteozujecie	apoteozować	V					0							apoteozujecie	apoteozować	kaikki_plwiktionary	records	forms
-PUR-y	PUR						0							pur-y	pur	kaikki_plwiktionary	records	forms
-PUR-y	PUR						0							pur-y	pur	kaikki_plwiktionary	records	forms
-PUR-y	PUR						0							pur-y	pur	kaikki_plwiktionary	records	forms
-naturocentrycznemu	naturocentryczny	J					0							naturocentrycznemu	naturocentryczny	kaikki_plwiktionary	records	forms
-naturocentrycznemu	naturocentryczny	J					0							naturocentrycznemu	naturocentryczny	kaikki_plwiktionary	records	forms
-wersalkowymi	wersalkowy	J					0							wersalkowymi	wersalkowy	kaikki_plwiktionary	records	forms
-Podhalankach	Podhalanka	N					0							podhalankach	podhalanka	kaikki_plwiktionary	records	forms
-podhalankach	podhalanka	N					0							podhalankach	podhalanka	kaikki_plwiktionary	records	forms
-Syrofenicjanki	Syrofenicjanka	N					0							syrofenicjanki	syrofenicjanka	kaikki_plwiktionary	records	forms
-Syrofenicjanki	Syrofenicjanka	N					0							syrofenicjanki	syrofenicjanka	kaikki_plwiktionary	records	forms
-Syrofenicjanki	Syrofenicjanka	N					0							syrofenicjanki	syrofenicjanka	kaikki_plwiktionary	records	forms
-Syrofenicjanki	Syrofenicjanka	N					0							syrofenicjanki	syrofenicjanka	kaikki_plwiktionary	records	forms
-delegalizowałobyś	delegalizować	V		rzad.			0							delegalizowałobyś	delegalizować	kaikki_plwiktionary	records	forms
-krezo	kreza	N					0							krezo	kreza	kaikki_plwiktionary	records	forms
-ponowić							0							ponowić		kaikki_plwiktionary	records	related
-wysokoprzetworzony	wysokoprzetworzony	J					0							wysokoprzetworzony	wysokoprzetworzony	kaikki_plwiktionary	records	word
-przyoczko	przyoczko	N					0			[["przyoczko", "przyoczkowy", "family"]]				przyoczko	przyoczko	kaikki_plwiktionary	records	word
-konserwować							0							konserwować		kaikki_plwiktionary	records	related
-pierwospom	pierwospy	N					0							pierwospom	pierwospy	kaikki_plwiktionary	records	forms
-instrumentalny							0							instrumentalny		kaikki_plwiktionary	records	related
-międzyrządowego	międzyrządowy	J					0							międzyrządowego	międzyrządowy	kaikki_plwiktionary	records	forms
-międzyrządowego	międzyrządowy	J					0							międzyrządowego	międzyrządowy	kaikki_plwiktionary	records	forms
-międzyrządowego	międzyrządowy	J					0							międzyrządowego	międzyrządowy	kaikki_plwiktionary	records	forms
-stulistnej	stulistny	J					0							stulistnej	stulistny	kaikki_plwiktionary	records	forms
-stulistnej	stulistny	J					0							stulistnej	stulistny	kaikki_plwiktionary	records	forms
-stulistnej	stulistny	J					0							stulistnej	stulistny	kaikki_plwiktionary	records	forms
-agregatownia							0							agregatownia		kaikki_plwiktionary	records	related
-chiragrze	chiragra	N					0							chiragrze	chiragra	kaikki_plwiktionary	records	forms
-chiragrze	chiragra	N					0							chiragrze	chiragra	kaikki_plwiktionary	records	forms
-dwudziestceósemce	dwudziestkaósemka	N					0							dwudziestceósemce	dwudziestkaósemka	kaikki_plwiktionary	records	forms
-dwudziestceósemce	dwudziestkaósemka	N					0							dwudziestceósemce	dwudziestkaósemka	kaikki_plwiktionary	records	forms
-wysmukleliby	wysmukleć	V					0							wysmukleliby	wysmukleć	kaikki_plwiktionary	records	forms
-bacowałbyś	bacować	V					0							bacowałbyś	bacować	kaikki_plwiktionary	records	forms
-bojuje	bojować	V					0							bojuje	bojować	kaikki_plwiktionary	records	forms
-uatrakcyjniałaby	uatrakcyjniać	V					0							uatrakcyjniałaby	uatrakcyjniać	kaikki_plwiktionary	records	forms
-agregatownia							0							agregatownia		kaikki_plwiktionary	records	related
-skomplikowałom	skomplikować	V		rzad.			0							skomplikowałom	skomplikować	kaikki_plwiktionary	records	forms
-niefingowane	fingować	V					0							niefingowane	fingować	kaikki_plwiktionary	records	forms
-niefingowane	fingować	V					0							niefingowane	fingować	kaikki_plwiktionary	records	forms
-izotoniczność							0							izotoniczność		kaikki_plwiktionary	records	related
-parametryzowałobym	parametryzować	V		rzad.			0							parametryzowałobym	parametryzować	kaikki_plwiktionary	records	forms
-radiosygnał	radiosygnał	N					0							radiosygnał	radiosygnał	kaikki_plwiktionary	records	word
-profesur	profesura	N		rzad.			0							profesur	profesura	kaikki_plwiktionary	records	forms
-objadałbym	objadać	V					0							objadałbym	objadać	kaikki_plwiktionary	records	forms
-zakasujący	zakasować	V					0							zakasujący	zakasować	kaikki_plwiktionary	records	forms
-intensyfikowałobyś	intensyfikować	V		rzad.			0							intensyfikowałobyś	intensyfikować	kaikki_plwiktionary	records	forms
-naszpikowałyśmy	naszpikować	V					0							naszpikowałyśmy	naszpikować	kaikki_plwiktionary	records	forms
-nazlatywać							0							nazlatywać		kaikki_plwiktionary	records	related
-ambicyjnym	ambicyjny	J					0							ambicyjnym	ambicyjny	kaikki_plwiktionary	records	forms
-ambicyjnym	ambicyjny	J					0							ambicyjnym	ambicyjny	kaikki_plwiktionary	records	forms
-ambicyjnym	ambicyjny	J					0							ambicyjnym	ambicyjny	kaikki_plwiktionary	records	forms
-ambicyjnym	ambicyjny	J					0							ambicyjnym	ambicyjny	kaikki_plwiktionary	records	forms
-ambicyjnym	ambicyjny	J					0							ambicyjnym	ambicyjny	kaikki_plwiktionary	records	forms
-spoliczkuj	spoliczkować	V					0							spoliczkuj	spoliczkować	kaikki_plwiktionary	records	forms
-tabaczę	tabaczyć	V					0							tabaczę	tabaczyć	kaikki_plwiktionary	records	forms
-akinezję	akinezja	N					0							akinezję	akinezja	kaikki_plwiktionary	records	forms
-serwantkami	serwantka	N					0							serwantkami	serwantka	kaikki_plwiktionary	records	forms
-rozdzwanianie							0							rozdzwanianie		kaikki_plwiktionary	records	related
-rozdzwanianie							0							rozdzwanianie		kaikki_plwiktionary	records	related
-przedzieleni	przedzielić	V					0							przedzieleni	przedzielić	kaikki_plwiktionary	records	forms
-przedzieleni	przedzielić	V					0							przedzieleni	przedzielić	kaikki_plwiktionary	records	forms
-powieczerze	powieczerze	N					0							powieczerze	powieczerze	kaikki_plwiktionary	records	word
-instrumentalny							0							instrumentalny		kaikki_plwiktionary	records	related
-strzępiłam	strzępić	V					0							strzępiłam	strzępić	kaikki_plwiktionary	records	forms
-strzępiłom	strzępić	V		rzad.			0							strzępiłom	strzępić	kaikki_plwiktionary	records	forms
-skłopotałeś	skłopotać	V					0							skłopotałeś	skłopotać	kaikki_plwiktionary	records	forms
-skłopotałeś	skłopotać	V					0							skłopotałeś	skłopotać	kaikki_plwiktionary	records	forms
-ubłagał	ubłagać	V					0							ubłagał	ubłagać	kaikki_plwiktionary	records	forms
+najstraszliwszemu	straszliwy	J					0							najstraszliwszemu	straszliwy	kaikki_plwiktionary	records	forms
+najstraszliwszemu	straszliwy	J					0							najstraszliwszemu	straszliwy	kaikki_plwiktionary	records	forms
+węglowymi	węglowy	J					0							węglowymi	węglowy	kaikki_plwiktionary	records	forms
+dziedziczyłem	dziedziczyć	V					0							dziedziczyłem	dziedziczyć	kaikki_plwiktionary	records	forms
+nota	nota	N					0			[["nota", "notatka", "family"], ["nota", "notka", "family"], ["nota", "notatnik", "family"], ["nota", "notować", "family"]]				nota	nota	kaikki_plwiktionary	records	word
+jeżach	jeż	N					0							jeżach	jeż	kaikki_plwiktionary	records	forms
+podstawowym	podstawowy	J					0							podstawowym	podstawowy	kaikki_plwiktionary	records	forms
+podstawowym	podstawowy	J					0							podstawowym	podstawowy	kaikki_plwiktionary	records	forms
+podstawowym	podstawowy	J					0							podstawowym	podstawowy	kaikki_plwiktionary	records	forms
+podstawowym	podstawowy	J					0							podstawowym	podstawowy	kaikki_plwiktionary	records	forms
+podstawowym	podstawowy	J					0							podstawowym	podstawowy	kaikki_plwiktionary	records	forms
+paryżanek	paryżanka	N					0							paryżanek	paryżanka	kaikki_plwiktionary	records	forms
+nota							0							nota		kaikki_plwiktionary	records	related
+Timorką	Timorka	N					0							timorką	timorka	kaikki_plwiktionary	records	forms
+najagresywniejszemu	agresywny	J					0							najagresywniejszemu	agresywny	kaikki_plwiktionary	records	forms
+najagresywniejszemu	agresywny	J					0							najagresywniejszemu	agresywny	kaikki_plwiktionary	records	forms
+zniszczy	zniszczyć	V					0							zniszczy	zniszczyć	kaikki_plwiktionary	records	forms
+uprzykrzać							0							uprzykrzać		kaikki_plwiktionary	records	related
+dębiczanka							0							dębiczanka		kaikki_plwiktionary	records	related
+dębiczanka	dębiczanka	N					0			[["dębiczanka", "Dębica", "family"], ["dębiczanka", "dębicki", "family"]]				dębiczanka	dębiczanka	kaikki_plwiktionary	records	word
+ćpać	ćpać	V		pot.			0			[["ćpać", "ćpacz", "family"], ["ćpać", "ćpanie", "family"], ["ćpać", "ćpnięcie", "family"], ["ćpać", "ćpun", "family"], ["ćpać", "ćpunka", "family"], ["ćpać", "ćpuńskość", "family"], ["ćpać", "naćpanie", "family"], ["ćpać", "oćpanie", "family"], ["ćpać", "wyćpnięcie", "family"], ["ćpać", "zaćpanie", "family"], ["ćpać", "ćpnąć", "family"], ["ćpać", "wyćpnąć", "family"], ["ćpać", "zaćpać", "family"], ["ćpać", "ćpalniczy", "family"], ["ćpać", "ćpuński", "family"], ["ćpać", "zaćpany", "family"], ["ćpać", "naćpany", "family"], ["ćpać", "naćpany", "family"], ["ćpać", "zaćpany", "family"]]				ćpać	ćpać	kaikki_plwiktionary	records	word
+ćpać	ćpać	V					0			[["ćpać", "ćpacz", "family"], ["ćpać", "ćpanie", "family"], ["ćpać", "ćpnięcie", "family"], ["ćpać", "ćpun", "family"], ["ćpać", "ćpunka", "family"], ["ćpać", "ćpuńskość", "family"], ["ćpać", "naćpanie", "family"], ["ćpać", "oćpanie", "family"], ["ćpać", "wyćpnięcie", "family"], ["ćpać", "zaćpanie", "family"], ["ćpać", "ćpnąć", "family"], ["ćpać", "wyćpnąć", "family"], ["ćpać", "zaćpać", "family"], ["ćpać", "ćpalniczy", "family"], ["ćpać", "ćpuński", "family"], ["ćpać", "zaćpany", "family"], ["ćpać", "naćpany", "family"], ["ćpać", "naćpany", "family"], ["ćpać", "zaćpany", "family"]]				ćpać	ćpać	kaikki_plwiktionary	records	word
+dębiczanka							0							dębiczanka		kaikki_plwiktionary	records	related
+ćpać							0							ćpać		kaikki_plwiktionary	records	related
+nota							0							nota		kaikki_plwiktionary	records	related
+kapslowy							0							kapslowy		kaikki_plwiktionary	records	related
+kapslowy							0							kapslowy		kaikki_plwiktionary	records	related
+benefisy	benefis	N					0							benefisy	benefis	kaikki_plwiktionary	records	forms
+benefisy	benefis	N					0							benefisy	benefis	kaikki_plwiktionary	records	forms
+benefisy	benefis	N					0							benefisy	benefis	kaikki_plwiktionary	records	forms
+drżeniu	drżenie	N					0							drżeniu	drżenie	kaikki_plwiktionary	records	forms
+drżeniu	drżenie	N					0							drżeniu	drżenie	kaikki_plwiktionary	records	forms
+uprzykrzać							0							uprzykrzać		kaikki_plwiktionary	records	related
+ćpać							0							ćpać		kaikki_plwiktionary	records	related
+spadochroniarzu	spadochroniarz	N					0							spadochroniarzu	spadochroniarz	kaikki_plwiktionary	records	forms
+spadochroniarzu	spadochroniarz	N					0							spadochroniarzu	spadochroniarz	kaikki_plwiktionary	records	forms
+nadchodziłbyś	nadchodzić	V					0							nadchodziłbyś	nadchodzić	kaikki_plwiktionary	records	forms
+cedowałaś	cedować	V					0							cedowałaś	cedować	kaikki_plwiktionary	records	forms
+nota							0							nota		kaikki_plwiktionary	records	related
+nota							0							nota		kaikki_plwiktionary	records	related
+dyżurna	dyżurny	J					0							dyżurna	dyżurny	kaikki_plwiktionary	records	forms
+dyżurna	dyżurny	J					0							dyżurna	dyżurny	kaikki_plwiktionary	records	forms
+eksportowałobym	eksportować	V		rzad.			0							eksportowałobym	eksportować	kaikki_plwiktionary	records	forms
+ćpać							0							ćpać		kaikki_plwiktionary	records	related
+zwilżmy	zwilżyć	V					0							zwilżmy	zwilżyć	kaikki_plwiktionary	records	forms
+wydyma	wydymać	V					0							wydyma	wydymać	kaikki_plwiktionary	records	forms
+dyżurna							0							dyżurna		kaikki_plwiktionary	records	related
+asp.	asp.						0							asp.	asp.	kaikki_plwiktionary	records	word
+ciupnięci	ciupnąć	V					0							ciupnięci	ciupnąć	kaikki_plwiktionary	records	forms
+apetyczniejszy	apetyczny	J					0							apetyczniejszy	apetyczny	kaikki_plwiktionary	records	forms
+apetyczniejszy	apetyczny	J					0							apetyczniejszy	apetyczny	kaikki_plwiktionary	records	forms
+apetyczniejszy	apetyczny	J					0							apetyczniejszy	apetyczny	kaikki_plwiktionary	records	forms
+apetyczniejszy	apetyczny	J					0							apetyczniejszy	apetyczny	kaikki_plwiktionary	records	forms
+koedukacyjne	koedukacyjny	J					0							koedukacyjne	koedukacyjny	kaikki_plwiktionary	records	forms
+koedukacyjne	koedukacyjny	J					0							koedukacyjne	koedukacyjny	kaikki_plwiktionary	records	forms
+koedukacyjne	koedukacyjny	J					0							koedukacyjne	koedukacyjny	kaikki_plwiktionary	records	forms
+koedukacyjne	koedukacyjny	J					0							koedukacyjne	koedukacyjny	kaikki_plwiktionary	records	forms
+koedukacyjne	koedukacyjny	J					0							koedukacyjne	koedukacyjny	kaikki_plwiktionary	records	forms
+koedukacyjne	koedukacyjny	J					0							koedukacyjne	koedukacyjny	kaikki_plwiktionary	records	forms
+nota							0							nota		kaikki_plwiktionary	records	related
+poczerwieniałaś	poczerwienieć	V					0							poczerwieniałaś	poczerwienieć	kaikki_plwiktionary	records	forms
+kipnąłem	kipnąć	V					0							kipnąłem	kipnąć	kaikki_plwiktionary	records	forms
+żgaj	żgać	V					0							żgaj	żgać	kaikki_plwiktionary	records	forms
+wełnowczankę	wełnowczanka	N					0							wełnowczankę	wełnowczanka	kaikki_plwiktionary	records	forms
+nagliło	naglić	V					0							nagliło	naglić	kaikki_plwiktionary	records	forms
+żonobójco	żonobójca	N					0							żonobójco	żonobójca	kaikki_plwiktionary	records	forms
+ćpać							0							ćpać		kaikki_plwiktionary	records	related
+dyżurna							0							dyżurna		kaikki_plwiktionary	records	related
+dyżurna							0							dyżurna		kaikki_plwiktionary	records	related
+dyżurna							0							dyżurna		kaikki_plwiktionary	records	related
+poporodowa	poporodowy	J					0							poporodowa	poporodowy	kaikki_plwiktionary	records	forms
+poporodowa	poporodowy	J					0							poporodowa	poporodowy	kaikki_plwiktionary	records	forms
+spółdziałające	spółdziałać	V					0							spółdziałające	spółdziałać	kaikki_plwiktionary	records	forms
+spółdziałające	spółdziałać	V					0							spółdziałające	spółdziałać	kaikki_plwiktionary	records	forms
+ćpać							0							ćpać		kaikki_plwiktionary	records	related
+ministranturę	ministrantura	N					0							ministranturę	ministrantura	kaikki_plwiktionary	records	forms
+niegodnych	niegodny	J					0							niegodnych	niegodny	kaikki_plwiktionary	records	forms
+niegodnych	niegodny	J					0							niegodnych	niegodny	kaikki_plwiktionary	records	forms
+niegodnych	niegodny	J					0							niegodnych	niegodny	kaikki_plwiktionary	records	forms
+uprzykrzać							0							uprzykrzać		kaikki_plwiktionary	records	related
+uprzykrzać							0							uprzykrzać		kaikki_plwiktionary	records	related
+ćpać							0							ćpać		kaikki_plwiktionary	records	related
+antyarabskie	antyarabski	J					0							antyarabskie	antyarabski	kaikki_plwiktionary	records	forms
+antyarabskie	antyarabski	J					0							antyarabskie	antyarabski	kaikki_plwiktionary	records	forms
+antyarabskie	antyarabski	J					0							antyarabskie	antyarabski	kaikki_plwiktionary	records	forms
+antyarabskie	antyarabski	J					0							antyarabskie	antyarabski	kaikki_plwiktionary	records	forms
+antyarabskie	antyarabski	J					0							antyarabskie	antyarabski	kaikki_plwiktionary	records	forms
+antyarabskie	antyarabski	J					0							antyarabskie	antyarabski	kaikki_plwiktionary	records	forms
+durowych	durowy	J					0							durowych	durowy	kaikki_plwiktionary	records	forms
+durowych	durowy	J					0							durowych	durowy	kaikki_plwiktionary	records	forms
+durowych	durowy	J					0							durowych	durowy	kaikki_plwiktionary	records	forms
+Omsku	Omsk	N					0							omsku	omsk	kaikki_plwiktionary	records	forms
+Omsku	Omsk	N					0							omsku	omsk	kaikki_plwiktionary	records	forms
+Waloniach	Walonia	N		rzad.			0							waloniach	walonia	kaikki_plwiktionary	records	forms
+pochopni	pochopny	J					0							pochopni	pochopny	kaikki_plwiktionary	records	forms
+pochopni	pochopny	J					0							pochopni	pochopny	kaikki_plwiktionary	records	forms
+judaszowych	judaszowy	J					0							judaszowych	judaszowy	kaikki_plwiktionary	records	forms
+judaszowych	judaszowy	J					0							judaszowych	judaszowy	kaikki_plwiktionary	records	forms
+judaszowych	judaszowy	J					0							judaszowych	judaszowy	kaikki_plwiktionary	records	forms
+kapslowy							0							kapslowy		kaikki_plwiktionary	records	related
+horoszczańskiemu	horoszczański	J					0							horoszczańskiemu	horoszczański	kaikki_plwiktionary	records	forms
+horoszczańskiemu	horoszczański	J					0							horoszczańskiemu	horoszczański	kaikki_plwiktionary	records	forms
+nowaczkami	nowaczek	N					0							nowaczkami	nowaczek	kaikki_plwiktionary	records	forms
+Wyżówek	Wyżówka	N		rzad.			0							wyżówek	wyżówka	kaikki_plwiktionary	records	forms
+czworoboczni	czworoboczny	J					0							czworoboczni	czworoboczny	kaikki_plwiktionary	records	forms
+czworoboczni	czworoboczny	J					0							czworoboczni	czworoboczny	kaikki_plwiktionary	records	forms
+szerokootworowy	szerokootworowy	J					0							szerokootworowy	szerokootworowy	kaikki_plwiktionary	records	word
+humanoidalnościach	humanoidalność	N		rzad.			0							humanoidalnościach	humanoidalność	kaikki_plwiktionary	records	forms
+czerwonomorska	czerwonomorski	J					0							czerwonomorska	czerwonomorski	kaikki_plwiktionary	records	forms
+czerwonomorska	czerwonomorski	J					0							czerwonomorska	czerwonomorski	kaikki_plwiktionary	records	forms
+trzystumetrowa	trzystumetrowy	J					0							trzystumetrowa	trzystumetrowy	kaikki_plwiktionary	records	forms
+trzystumetrowa	trzystumetrowy	J					0							trzystumetrowa	trzystumetrowy	kaikki_plwiktionary	records	forms
+Judaszowych	Judaszowy	J					0							judaszowych	judaszowy	kaikki_plwiktionary	records	forms
+Judaszowych	Judaszowy	J					0							judaszowych	judaszowy	kaikki_plwiktionary	records	forms
+Judaszowych	Judaszowy	J					0							judaszowych	judaszowy	kaikki_plwiktionary	records	forms
+myjki	myjka	N					0							myjki	myjka	kaikki_plwiktionary	records	forms
+myjki	myjka	N					0							myjki	myjka	kaikki_plwiktionary	records	forms
+myjki	myjka	N					0							myjki	myjka	kaikki_plwiktionary	records	forms
+myjki	myjka	N					0							myjki	myjka	kaikki_plwiktionary	records	forms
+poporodowa							0							poporodowa		kaikki_plwiktionary	records	related
+nota							0							nota		kaikki_plwiktionary	records	related
+majtka	majtek	N					0							majtka	majtek	kaikki_plwiktionary	records	forms
+majtka	majtek	N					0							majtka	majtek	kaikki_plwiktionary	records	forms
+ćpać							0							ćpać		kaikki_plwiktionary	records	related
+kapslowy	kapslowy	J					0			[["kapslowy", "kapsel", "family"], ["kapslowy", "kapselek", "family"]]				kapslowy	kapslowy	kaikki_plwiktionary	records	word
+niegodnych	niegodzien	J					0							niegodnych	niegodzien	kaikki_plwiktionary	records	forms
+niegodnych	niegodzien	J					0							niegodnych	niegodzien	kaikki_plwiktionary	records	forms
+niegodnych	niegodzien	J					0							niegodnych	niegodzien	kaikki_plwiktionary	records	forms
+ćpać							0							ćpać		kaikki_plwiktionary	records	related
+dyżurna	dyżurna	N					0			[["dyżurna", "podyżurowanie", "family"], ["dyżurna", "dyżurowanie", "family"], ["dyżurna", "dyżurny", "family"], ["dyżurna", "dyżur", "family"], ["dyżurna", "dyżurka", "family"], ["dyżurna", "dyżurny", "family"]]				dyżurna	dyżurna	kaikki_plwiktionary	records	word
+oberwałabym	oberwać	V					0							oberwałabym	oberwać	kaikki_plwiktionary	records	forms
+oberwałabym	oberwać	V					0							oberwałabym	oberwać	kaikki_plwiktionary	records	forms
+zakomenderowalibyście	zakomenderować	V					0							zakomenderowalibyście	zakomenderować	kaikki_plwiktionary	records	forms
+metodyce	metodyka	N					0							metodyce	metodyka	kaikki_plwiktionary	records	forms
+metodyce	metodyka	N					0							metodyce	metodyka	kaikki_plwiktionary	records	forms
+popodziwiałaby	popodziwiać	V					0							popodziwiałaby	popodziwiać	kaikki_plwiktionary	records	forms
+drwiącemu	drwiący	J					0							drwiącemu	drwiący	kaikki_plwiktionary	records	forms
+drwiącemu	drwiący	J					0							drwiącemu	drwiący	kaikki_plwiktionary	records	forms
+drwiącemu	drwiący	V					0							drwiącemu	drwiący	kaikki_plwiktionary	records	forms
+drwiącemu	drwiący	V					0							drwiącemu	drwiący	kaikki_plwiktionary	records	forms

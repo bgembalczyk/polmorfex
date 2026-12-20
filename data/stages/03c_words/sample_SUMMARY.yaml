@@ -17,8 +17,8 @@ tables:
     path: sample_compounds_o.tsv
     storage: git
     rows: 100
-    bytes: 4342
-    sha256: 53e4031c9fd35c7559557713da466c979f42be6a5e1c80784adbc394c9f6a150
+    bytes: 4278
+    sha256: 820b918184d82a3c9a7d3589cbd0a8b519a8fd16c63f0d646c2d33bca6830eb0
     columns:
     - word
     - before
@@ -29,9 +29,9 @@ tables:
   sample_words.tsv:
     path: sample_words.tsv
     storage: git
-    rows: 735
-    bytes: 15781
-    sha256: 62265a36065e7b29d2b72f38c6d766b3137bbd9c8d9ef92c0e4c482846cb1467
+    rows: 100
+    bytes: 2149
+    sha256: a33971989f0936f5583a7815101763ac455d97759fc337f2cfdeba01ec0ac9bf
     columns:
     - word
     - sources

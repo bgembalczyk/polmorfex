@@ -1,785 +1,101 @@
 word	base_lemma	prefix	stem	separator	ending	clitics	morphs	sources
-accessami	access		access		ami		access+ami	polimorf
-achajkach	achajka		achajk		ach		achajk+ach	polimorf
-adamawom	adamawa		adamaw		om		adamaw+om	polimorf
-akusom	akus		akus		om		akus+om	polimorf,sgjp
-alkamenesowie	alkamenes		alkamenes		owie		alkamenes+owie	polimorf
-alpuharą	alpuhara		alpuhar		ą		alpuhar+ą	polimorf,sgjp
-androniku	andronik		andronik		u		andronik+u	polimorf,sgjp
-andrulewiczach	andrulewicz		andrulewicz		ach		andrulewicz+ach	polimorf,sgjp
-anetki	anetka		anetk		i		anetk+i	polimorf,sgjp
-antiguankom	antiguanka		antiguank		om		antiguank+om	polimorf
-antymowie	antym		antym		owie		antym+owie	polimorf,sgjp
-anubisa	anubis		anubis		a		anubis+a	polimorf
-ariannie	arianna		ariann		ie		ariann+ie	polimorf,sgjp
-armadów	armada		armad		ów		armad+ów	polimorf,sgjp
-aronowiczowie	aronowicz		aronowicz		owie		aronowicz+owie	polimorf,sgjp
-astaire’a	astaire		astaire	’	a		astaire+’+a	polimorf,sgjp
-astramowiczu	astramowicz		astramowicz		u		astramowicz+u	polimorf,sgjp
-auksencjusza	auksencjusz		auksencjusz		a		auksencjusz+a	polimorf,sgjp
-awarkę	awarka		awark		ę		awark+ę	polimorf
-babańczyki	babańczyk		babańczyk		i		babańczyk+i	polimorf,sgjp
-babeufy	babeuf		babeuf		y		babeuf+y	polimorf
-babilony	babilon		babilon		y		babilon+y	polimorf,sgjp
-baborówk	baborówko		baborówk				baborówk	polimorf
-bachleda	bachleda		bachled		a		bachled+a	nkjp1m,polimorf,sgjp
-balazsów	balazs		balazs		ów		balazs+ów	polimorf,sgjp
-bandurowskiemu	bandurowski		bandurowsk		iemu		bandurowsk+iemu	polimorf,sgjp
-bandzarewicza	bandzarewicz		bandzarewicz		a		bandzarewicz+a	polimorf,sgjp
-barchnowom	barchnowy		barchnow		om		barchnow+om	polimorf,sgjp
-bardzynin	bardzynin		bardzynin				bardzynin	polimorf,sgjp
-bartoldowie	bartold		bartold		owie		bartold+owie	polimorf,sgjp
-batiukowie	batiuk		batiuk		owie		batiuk+owie	polimorf,sgjp
-berezówka	berezówka		berezówk		a		berezówk+a	polimorf,sgjp
-biadunów	biadun		biadun		ów		biadun+ów	polimorf,sgjp
-białocerkiewiczu	białocerkiewicz		białocerkiewicz		u		białocerkiewicz+u	polimorf
-biberów	biber		biber		ów		biber+ów	polimorf,sgjp
-bibianę	bibiana		bibian		ę		bibian+ę	polimorf,sgjp
-biegański	biegański		biegańsk		i		biegańsk+i	polimorf,sgjp
-bierzami	bierza		bierz		ami		bierz+ami	polimorf,sgjp
-bieździadkami	bieździadka		bieździadk		ami		bieździadk+ami	polimorf,sgjp
-big-ami	big		big	-	ami		big+-+ami	polimorf,sgjp
-bigotty	bigott		bigott		y		bigott+y	polimorf,sgjp
-bilnikom	bilnik		bilnik		om		bilnik+om	polimorf,sgjp
-binderach	binder		binder		ach		binder+ach	polimorf,sgjp
-blimelów	blimel		blimel		ów		blimel+ów	polimorf,sgjp
-bochenkiewiczowi	bochenkiewicz		bochenkiewicz		owi		bochenkiewicz+owi	polimorf,sgjp
-bohdano	bohdana		bohdan		o		bohdan+o	polimorf,sgjp
-bohonosy	bohonos		bohonos		y		bohonos+y	polimorf,sgjp
-bolechowicami	bolechowice		bolechowic		ami		bolechowic+ami	polimorf,sgjp
-boleszczynów	boleszczyn		boleszczyn		ów		boleszczyn+ów	polimorf,sgjp
-bolivarowie	bolivar		bolivar		owie		bolivar+owie	polimorf,sgjp
-boluś	boluś		boluś				boluś	polimorf,sgjp
-borczykach	borczyk		borczyk		ach		borczyk+ach	polimorf,sgjp
-borczykom	borczyk		borczyk		om		borczyk+om	polimorf,sgjp
-borusewicz	borusewicz		borusewicz				borusewicz	nkjp1m,polimorf,sgjp
-bosewem	bosewo		bosew		em		bosew+em	polimorf,sgjp
-brabancja	brabancja		brabancj		a		brabancj+a	polimorf,sgjp
-bregułami	breguła		breguł		ami		breguł+ami	polimorf,sgjp
-brenic	brenica		brenic				brenic	polimorf,sgjp
-broja	broj		broj		a		broj+a	polimorf,sgjp
-bronisławiów	bronisław		bronisław		iów		bronisław+iów	polimorf,sgjp
-broyu	broy		br		oyu		br+oyu	polimorf,sgjp
-brygiera	brygier		brygier		a		brygier+a	polimorf,sgjp
-brynczko	brynczka		brynczk		o		brynczk+o	polimorf,sgjp
-brzezichom	brzezicha		brzezich		om		brzezich+om	polimorf,sgjp
-brzozogajom	brzozogaj		brzozogaj		om		brzozogaj+om	polimorf,sgjp
-brzuśników	brzuśnik		brzuśnik		ów		brzuśnik+ów	polimorf,sgjp
-bularza	bularz		bularz		a		bularz+a	polimorf,sgjp
-buliro	bulira		bulir		o		bulir+o	polimorf,sgjp
-burbankach	burbank		burbank		ach		burbank+ach	polimorf
-buławskiemu	buławski		buławsk		iemu		buławsk+iemu	polimorf,sgjp
-błażejczykowi	błażejczyk		błażejczyk		owi		błażejczyk+owi	polimorf,sgjp
-błażejewiczom	błażejewicz		błażejewicz		om		błażejewicz+om	polimorf,sgjp
-błędowo	błędowo		błędow		o		błędow+o	polimorf,sgjp
-capłapa	capłap		capłap		a		capłap+a	polimorf,sgjp
-cecenowach	cecenowo		cecenow		ach		cecenow+ach	polimorf,sgjp
-cecorach	cecora		cecor		ach		cecor+ach	polimorf,sgjp
-chappellach	chappell		chappell		ach		chappell+ach	polimorf
-chedą	cheda		ched		ą		ched+ą	polimorf,sgjp
-chiniewiczów	chiniewicz		chiniewicz		ów		chiniewicz+ów	polimorf,sgjp
-chlebińska	chlebińska		chlebińsk		a		chlebińsk+a	polimorf,sgjp
-chlewnicami	chlewnica		chlewnic		ami		chlewnic+ami	polimorf,sgjp
-chochółom	chochół		chochół		om		chochół+om	polimorf,sgjp
-chodynicką	chodynicka		chodynick		ą		chodynick+ą	polimorf,sgjp
-chołowicami	chołowice		chołowic		ami		chołowic+ami	polimorf,sgjp
-chronosami	chronos		chronos		ami		chronos+ami	polimorf,sgjp
-churchill	churchill		churchill				churchill	nkjp1m,polimorf,sgjp
-chwalimira	chwalimir		chwalimir		a		chwalimir+a	polimorf,sgjp
-chwastykiem	chwastyk		chwastyk		iem		chwastyk+iem	polimorf,sgjp
-cielmami	cielma		cielm		ami		cielm+ami	polimorf,sgjp
-czaporami	czapor		czapor		ami		czapor+ami	polimorf,sgjp
-czarniewską	czarniewska		czarniewsk		ą		czarniewsk+ą	polimorf,sgjp
-czarnymi	czarne		czarn		ymi		czarn+ymi	polimorf,sgjp
-czeberaki	czeberaki		czeberak		i		czeberak+i	polimorf,sgjp
-czeczottów	czeczott		czeczott		ów		czeczott+ów	polimorf,sgjp
-czerewko	czerewko		czerewk		o		czerewk+o	polimorf,sgjp
-czermno	czermno		czermn		o		czermn+o	nkjp1m,polimorf,sgjp
-czeszkiewiczowi	czeszkiewicz		czeszkiewicz		owi		czeszkiewicz+owi	polimorf,sgjp
-czurykach	czuryk		czuryk		ach		czuryk+ach	polimorf,sgjp
-czuwaszjach	czuwaszja		czuwaszj		ach		czuwaszj+ach	polimorf,sgjp
-czykiele	czykiel		czykiel		e		czykiel+e	polimorf,sgjp
-daczkowskiego	daczkowski		daczkowsk		iego		daczkowsk+iego	polimorf,sgjp
-danilewska	danilewska		danilewsk		a		danilewsk+a	polimorf,sgjp
-dankwart	dankwart		dankwart				dankwart	polimorf
-dargi	darga		darg		i		darg+i	polimorf,sgjp
-dawiskibach	dawiskiba		dawiskib		ach		dawiskib+ach	polimorf,sgjp
-deinertom	deinert		deinert		om		deinert+om	polimorf,sgjp
-derain	derain		derain				derain	polimorf
-dereczankom	dereczanka		dereczank		om		dereczank+om	polimorf,sgjp
-derendów	derenda		derend		ów		derend+ów	polimorf,sgjp
-dereźnio	dereźnia		dereźn		io		dereźn+io	polimorf,sgjp
-dittmanna	dittmann		dittmann		a		dittmann+a	polimorf,sgjp
-dmitrzakiem	dmitrzak		dmitrzak		iem		dmitrzak+iem	polimorf,sgjp
-dobrzykow	dobrzykowo		dobrzykow				dobrzykow	polimorf,sgjp
-dochanow	dochanowo		dochanow				dochanow	polimorf,sgjp
-dolabella	dolabella		dolabell		a		dolabell+a	polimorf,sgjp
-dolników	dolnik		dolnik		ów		dolnik+ów	polimorf,sgjp
-donarską	donarska		donarsk		ą		donarsk+ą	polimorf,sgjp
-doroszuku	doroszuk		doroszuk		u		doroszuk+u	polimorf,sgjp
-dorotom	dorota		dorot		om		dorot+om	polimorf,sgjp
-dosz	dosz		dosz				dosz	polimorf,sgjp
-drakule	drakula		drakul		e		drakul+e	polimorf,sgjp
-draniakowi	draniak		draniak		owi		draniak+owi	polimorf,sgjp
-drelicharzach	drelicharz		drelicharz		ach		drelicharz+ach	polimorf,sgjp
-dreństwie	dreństwo		dreństw		ie		dreństw+ie	polimorf,sgjp
-drobnowie	drobny		drobn		owie		drobn+owie	polimorf,sgjp
-droguszom	drogusza		drogusz		om		drogusz+om	polimorf,sgjp
-dryjasom	dryjas		dryjas		om		dryjas+om	polimorf,sgjp
-duchniakami	duchniak		duchniak		ami		duchniak+ami	polimorf,sgjp
-dulewicza	dulewicz		dulewicz		a		dulewicz+a	polimorf,sgjp
-dutkowiaków	dutkowiak		dutkowiak		ów		dutkowiak+ów	polimorf,sgjp
-duvalle	duvall		duvall		e		duvall+e	polimorf
-dymanusach	dymanus		dymanus		ach		dymanus+ach	polimorf,sgjp
-dzianachem	dzianach		dzianach		em		dzianach+em	polimorf,sgjp
-dziduchem	dziduch		dziduch		em		dziduch+em	polimorf,sgjp
-dziergowskiej	dziergowska		dziergowsk		iej		dziergowsk+iej	polimorf,sgjp
-dziewoklicze	dziewoklicz		dziewoklicz		e		dziewoklicz+e	polimorf,sgjp
-dzilińskiego	dziliński		dzilińsk		iego		dzilińsk+iego	polimorf,sgjp
-dzięglew	dzięglewo		dzięglew				dzięglew	polimorf,sgjp
-dziękiewicz	dziękiewicz		dziękiewicz				dziękiewicz	polimorf
-dźwierzyńską	dźwierzyńska		dźwierzyńsk		ą		dźwierzyńsk+ą	polimorf,sgjp
-dżakarto	dżakarta		dżakart		o		dżakart+o	polimorf,sgjp
-ehrenberga	ehrenberg		ehrenberg		a		ehrenberg+a	polimorf
-elgertami	elgert		elgert		ami		elgert+ami	polimorf,sgjp
-enniusza	enniusz		enniusz		a		enniusz+a	polimorf
-fajgery	fajger		fajger		y		fajger+y	polimorf,sgjp
-feligami	feliga		felig		ami		felig+ami	polimorf,sgjp
-fionij	fionia		fion		ij		fion+ij	polimorf
-fisiory	fisior		fisior		y		fisior+y	polimorf,sgjp
-fitasów	fitas		fitas		ów		fitas+ów	polimorf,sgjp
-flamandią	flamandia		flamand		ią		flamand+ią	polimorf,sgjp
-fogel	fogel		fogel				fogel	polimorf,sgjp
-franaszczykami	franaszczyk		franaszczyk		ami		franaszczyk+ami	polimorf,sgjp
-franczesko	franczeska		franczesk		o		franczesk+o	polimorf
-franopoli	franopol		franopol		i		franopol+i	polimorf,sgjp
-froelichy	froelich		froelich		y		froelich+y	polimorf,sgjp
-gabrusewiczach	gabrusewicz		gabrusewicz		ach		gabrusewicz+ach	polimorf
-gabrychowiczu	gabrychowicz		gabrychowicz		u		gabrychowicz+u	polimorf,sgjp
-gajewiczowi	gajewicz		gajewicz		owi		gajewicz+owi	polimorf,sgjp
-gajsko	gajska		gajsk		o		gajsk+o	polimorf,sgjp
-galisyjczyk	galisyjczyk		galisyjczyk				galisyjczyk	polimorf
-galuminach	galumin		galumin		ach		galumin+ach	polimorf,sgjp
-garulo	garula		garul		o		garul+o	polimorf,sgjp
-gałuszkiewiczu	gałuszkiewicz		gałuszkiewicz		u		gałuszkiewicz+u	polimorf,sgjp
-gałęzewu	gałęzewo		gałęzew		u		gałęzew+u	polimorf,sgjp
-gershwinem	gershwin		gershwin		em		gershwin+em	polimorf,sgjp
-gierlotkowie	gierlotka		gierlotk		owie		gierlotk+owie	polimorf,sgjp
-gierulom	gierula		gierul		om		gierul+om	polimorf,sgjp
-gizowskiej	gizowska		gizowsk		iej		gizowsk+iej	polimorf,sgjp
-giłką	giłka		giłk		ą		giłk+ą	polimorf,sgjp
-gmyrek	gmyrek		gmyrek				gmyrek	polimorf,sgjp
-gnichami	gnich		gnich		ami		gnich+ami	polimorf,sgjp
-gniewoszyc	gniewoszyce		gniewoszyc				gniewoszyc	polimorf,sgjp
-gorodczynami	gorodczyno		gorodczyn		ami		gorodczyn+ami	polimorf,sgjp
-gorusa	gorus		gorus		a		gorus+a	polimorf,sgjp
-goryniaku	goryniak		goryniak		u		goryniak+u	polimorf,sgjp
-gorzędowskiej	gorzędowska		gorzędowsk		iej		gorzędowsk+iej	polimorf,sgjp
-gowidlinem	gowidlino		gowidlin		em		gowidlin+em	polimorf,sgjp
-gołębowska	gołębowska		gołębowsk		a		gołębowsk+a	polimorf,sgjp
-goździchowom	goździchowo		goździchow		om		goździchow+om	polimorf,sgjp
-grablowska	grablowska		grablowsk		a		grablowsk+a	polimorf,sgjp
-grabowniach	grabownia		grabown		iach		grabown+iach	polimorf,sgjp
-grabowę	grabowa		grabow		ę		grabow+ę	polimorf,sgjp
-grell	grell		grell				grell	polimorf,sgjp
-gruszkowską	gruszkowska		gruszkowsk		ą		gruszkowsk+ą	polimorf,sgjp
-grzebieniaków	grzebieniak		grzebieniak		ów		grzebieniak+ów	polimorf,sgjp
-grzechców	grzechca		grzechc		ów		grzechc+ów	polimorf,sgjp
-grzesiakowski	grzesiakowski		grzesiakowsk		i		grzesiakowsk+i	polimorf,sgjp
-grzybińskiemu	grzybiński		grzybińsk		iemu		grzybińsk+iemu	polimorf,sgjp
-grzębską	grzębska		grzębsk		ą		grzębsk+ą	polimorf,sgjp
-grzędzicami	grzędzice		grzędzic		ami		grzędzic+ami	polimorf,sgjp
-gulbińskiej	gulbińska		gulbińsk		iej		gulbińsk+iej	polimorf,sgjp
-guzewska	guzewska		guzewsk		a		guzewsk+a	polimorf,sgjp
-gzulom	gzula		gzul		om		gzul+om	polimorf,sgjp
-gzyl	gzyl		gzyl				gzyl	polimorf,sgjp
-górnioków	górniok		górniok		ów		górniok+ów	polimorf,sgjp
-głudnych	głudna		głudn		ych		głudn+ych	polimorf,sgjp
-głuszczuków	głuszczuk		głuszczuk		ów		głuszczuk+ów	polimorf,sgjp
-haburę	habura		habur		ę		habur+ę	polimorf,sgjp
-harchutach	harchut		harchut		ach		harchut+ach	polimorf,sgjp
-hausmanem	hausman		hausman		em		hausman+em	polimorf,sgjp
-hawelowi	hawel		hawel		owi		hawel+owi	polimorf,sgjp
-hawrylewiczu	hawrylewicz		hawrylewicz		u		hawrylewicz+u	polimorf,sgjp
-hańczewska	hańczewska		hańczewsk		a		hańczewsk+a	polimorf,sgjp
-hebisz	hebisz		hebisz				hebisz	polimorf,sgjp
-hejdukami	hejduk		hejduk		ami		hejduk+ami	polimorf,sgjp
-hejmy	hejmo		hejm		y		hejm+y	nkjp1m,polimorf,sgjp
-hermaszowi	hermasz		hermasz		owi		hermasz+owi	polimorf,sgjp
-hirnemu	hirny		hirn		emu		hirn+emu	polimorf,sgjp
-hogiele	hogiel		hogiel		e		hogiel+e	polimorf,sgjp
-horojdką	horojdko		horojdk		ą		horojdk+ą	polimorf,sgjp
-hołubem	hołub		hołub		em		hołub+em	polimorf,sgjp
-hudali	hudala		hudal		i		hudal+i	polimorf,sgjp
-hudsonie	hudson		hudson		ie		hudson+ie	polimorf,sgjp
-hyginie	hygin		hygin		ie		hygin+ie	polimorf,sgjp
-igdrasilom	igdrasil		igdrasil		om		igdrasil+om	polimorf
-igielskiego	igielski		igielsk		iego		igielsk+iego	polimorf,sgjp
-irę	ira		ir		ę		ir+ę	polimorf,sgjp
-izaakami	izaak		izaak		ami		izaak+ami	polimorf,sgjp
-iłowiecką	iłowiecka		iłowieck		ą		iłowieck+ą	polimorf,sgjp
-jacksonach	jackson		jackson		ach		jackson+ach	polimorf,sgjp
-jagiellonach	jagiellon		jagiellon		ach		jagiellon+ach	polimorf,sgjp
-jagiellonki	jagiellonka		jagiellonk		i		jagiellonk+i	nkjp1m,polimorf,sgjp
-jakobszowie	jakobsze		jakobsz		owie		jakobsz+owie	polimorf,sgjp
-jancarzowi	jancarz		jancarz		owi		jancarz+owi	polimorf
-janczewicami	janczewice		janczewic		ami		janczewic+ami	polimorf,sgjp
-janusów	janus		janus		ów		janus+ów	polimorf,sgjp
-jaszczyszynowi	jaszczyszyn		jaszczyszyn		owi		jaszczyszyn+owi	polimorf,sgjp
-jaślikowskiej	jaślikowska		jaślikowsk		iej		jaślikowsk+iej	polimorf,sgjp
-jensowie	jens		jens		owie		jens+owie	polimorf,sgjp
-jochymom	jochym		jochym		om		jochym+om	polimorf,sgjp
-joczu	jocz		jocz		u		jocz+u	polimorf,sgjp
-johannem	johann		johann		em		johann+em	nkjp1m,polimorf
-judyckiego	judycki		judyck		iego		judyck+iego	polimorf,sgjp
-jugowiec	jugowiec		jugowiec				jugowiec	polimorf,sgjp
-juralewiczów	juralewicz		juralewicz		ów		juralewicz+ów	polimorf,sgjp
-jurgielewicze	jurgielewicz		jurgielewicz		e		jurgielewicz+e	polimorf,sgjp
-jusisem	jusis		jusis		em		jusis+em	polimorf,sgjp
-juzalach	juzala		juzal		ach		juzal+ach	polimorf,sgjp
-józefczuka	józefczuk		józefczuk		a		józefczuk+a	polimorf,sgjp
-jóźwikowskiemu	jóźwikowski		jóźwikowsk		iemu		jóźwikowsk+iemu	polimorf,sgjp
-jēkabpilsie	jēkabpils		jēkabpils		ie		jēkabpils+ie	polimorf
-jędraszyków	jędraszyk		jędraszyk		ów		jędraszyk+ów	polimorf,sgjp
-jędrecki	jędrecki		jędreck		i		jędreck+i	polimorf,sgjp
-kacner	kacner		kacner				kacner	polimorf,sgjp
-kacprzakach	kacprzak		kacprzak		ach		kacprzak+ach	polimorf,sgjp
-kaczmarczyków	kaczmarczyk		kaczmarczyk		ów		kaczmarczyk+ów	polimorf,sgjp
-kajde	kajdy		kajd		e		kajd+e	polimorf,sgjp
-kalwikach	kalwik		kalwik		ach		kalwik+ach	polimorf,sgjp
-kamieńszczyzn	kamieńszczyzna		kamieńszczyzn				kamieńszczyzn	polimorf,sgjp
-kancelarczykami	kancelarczyk		kancelarczyk		ami		kancelarczyk+ami	polimorf,sgjp
-kanikułowie	kanikuła		kanikuł		owie		kanikuł+owie	polimorf,sgjp
-karamańską	karamańska		karamańsk		ą		karamańsk+ą	polimorf,sgjp
-karandysowi	karandys		karandys		owi		karandys+owi	polimorf,sgjp
-karczewiczów	karczewicz		karczewicz		ów		karczewicz+ów	polimorf,sgjp
-karkowie	karkowo		karkow		ie		karkow+ie	polimorf,sgjp
-karpuka	karpuk		karpuk		a		karpuk+a	polimorf,sgjp
-kartnami	kartno		kartn		ami		kartn+ami	polimorf,sgjp
-karwieńskiem	karwieńskie		karwieńsk		iem		karwieńsk+iem	polimorf,sgjp
-kasieczko	kasieczka		kasieczk		o		kasieczk+o	polimorf,sgjp
-kassem	kass		kass		em		kass+em	polimorf,sgjp
-kastylijczykowi	kastylijczyk		kastylijczyk		owi		kastylijczyk+owi	polimorf
-kauch	kauch		kauch				kauch	polimorf,sgjp
-kałczakom	kałczak		kałczak		om		kałczak+om	polimorf,sgjp
-kbn-u	kbn		kbn	-	u		kbn+-+u	polimorf,sgjp
-kidawy	kidawa		kidaw		y		kidaw+y	polimorf,sgjp
-kidę	kida		kid		ę		kid+ę	polimorf,sgjp
-kielichowskiemu	kielichowski		kielichowsk		iemu		kielichowsk+iemu	polimorf,sgjp
-kieplinom	kieplin		kieplin		om		kieplin+om	polimorf,sgjp
-kiersztanie	kiersztan		kiersztan		ie		kiersztan+ie	polimorf,sgjp
-kierzenko	kierzenko		kierzenk		o		kierzenk+o	polimorf,sgjp
-kiklicami	kiklica		kiklic		ami		kiklic+ami	polimorf,sgjp
-kitajewska	kitajewska		kitajewsk		a		kitajewsk+a	polimorf,sgjp
-kiżuka	kiżuk		kiżuk		a		kiżuk+a	polimorf,sgjp
-knopinowi	knopin		knopin		owi		knopin+owi	polimorf,sgjp
-kobysewem	kobysewo		kobysew		em		kobysew+em	polimorf,sgjp
-kociębami	kocięba		kocięb		ami		kocięb+ami	polimorf,sgjp
-kofela	kofel		kofel		a		kofel+a	polimorf,sgjp
-komoryjkach	komoryjka		komoryjk		ach		komoryjk+ach	polimorf
-koniarczykami	koniarczyk		koniarczyk		ami		koniarczyk+ami	polimorf,sgjp
-kopczak	kopczak		kopczak				kopczak	polimorf,sgjp
-kopniakowie	kopniak		kopniak		owie		kopniak+owie	polimorf,sgjp
-kopruszo	koprusza		koprusz		o		koprusz+o	polimorf,sgjp
-kordykami	kordyka		kordyk		ami		kordyk+ami	polimorf,sgjp
-korzeniakach	korzeniak		korzeniak		ach		korzeniak+ach	polimorf,sgjp
-korzybski	korzybski		korzybsk		i		korzybsk+i	polimorf,sgjp
-kosiackiej	kosiacka		kosiack		iej		kosiack+iej	polimorf,sgjp
-kostrowską	kostrowska		kostrowsk		ą		kostrowsk+ą	polimorf,sgjp
-koszelewskim	koszelewska		koszelewsk		im		koszelewsk+im	polimorf,sgjp
-koszukowie	koszuk		koszuk		owie		koszuk+owie	polimorf,sgjp
-kotarakach	kotarak		kotarak		ach		kotarak+ach	polimorf,sgjp
-kotelnicach	kotelnica		kotelnic		ach		kotelnic+ach	polimorf,sgjp
-kotorydzu	kotorydz		kotorydz		u		kotorydz+u	polimorf,sgjp
-kowerskowi	kowersk		kowersk		owi		kowersk+owi	polimorf,sgjp
-kozakiewicza	kozakiewicz		kozakiewicz		a		kozakiewicz+a	polimorf,sgjp
-kozinogi	kozinoga		kozinog		i		kozinog+i	polimorf,sgjp
-kozyriewowi	kozyriew		kozyriew		owi		kozyriew+owi	polimorf,sgjp
-kołgujewem	kołgujew		kołgujew		em		kołgujew+em	polimorf
-kościuchy	kościuch		kościuch		y		kościuch+y	polimorf,sgjp
-kościukiewiczami	kościukiewicz		kościukiewicz		ami		kościukiewicz+ami	polimorf,sgjp
-koźmianom	koźmian		koźmian		om		koźmian+om	polimorf,sgjp
-krajcarzów	krajcarz		krajcarz		ów		krajcarz+ów	polimorf,sgjp
-krajniewskiej	krajniewska		krajniewsk		iej		krajniewsk+iej	polimorf,sgjp
-krasocinem	krasocin		krasocin		em		krasocin+em	polimorf,sgjp
-kraszewów	kraszew		kraszew		ów		kraszew+ów	polimorf,sgjp
-kropiwno	kropiwno		kropiwn		o		kropiwn+o	polimorf,sgjp
-krowicę	krowica		krowic		ę		krowic+ę	polimorf,sgjp
-kruczykami	kruczyk		kruczyk		ami		kruczyk+ami	polimorf,sgjp
-krynicznami	kryniczno		kryniczn		ami		kryniczn+ami	polimorf,sgjp
-krystyniaków	krystyniak		krystyniak		ów		krystyniak+ów	polimorf,sgjp
-kubajewskiej	kubajewska		kubajewsk		iej		kubajewsk+iej	polimorf,sgjp
-kuczmańską	kuczmańska		kuczmańsk		ą		kuczmańsk+ą	polimorf,sgjp
-kudlaszyki	kudlaszyk		kudlaszyk		i		kudlaszyk+i	polimorf,sgjp
-kulasza	kulasza		kulasz		a		kulasz+a	polimorf,sgjp
-kulita	kulita		kulit		a		kulit+a	polimorf,sgjp
-kulitowie	kulita		kulit		owie		kulit+owie	polimorf,sgjp
-kulwickiego	kulwicki		kulwick		iego		kulwick+iego	polimorf,sgjp
-kurdykiem	kurdyk		kurdyk		iem		kurdyk+iem	polimorf,sgjp
-kurianka	kurianka		kuriank		a		kuriank+a	polimorf,sgjp
-kurjatami	kurjata		kurjat		ami		kurjat+ami	polimorf,sgjp
-kwiejce	kwiejce		kwiejc		e		kwiejc+e	polimorf,sgjp
-kąklewski	kąklewski		kąklewsk		i		kąklewsk+i	polimorf,sgjp
-kęszyca	kęszyca		kęszyc		a		kęszyc+a	polimorf,sgjp
-kłaczyński	kłaczyński		kłaczyńsk		i		kłaczyńsk+i	polimorf,sgjp
-kłapkowskiej	kłapkowska		kłapkowsk		iej		kłapkowsk+iej	polimorf,sgjp
-kłodnemu	kłodne		kłodn		emu		kłodn+emu	polimorf,sgjp
-lajsy	lajs		lajs		y		lajs+y	polimorf,sgjp
-lamkowo	lamkowo		lamkow		o		lamkow+o	polimorf,sgjp
-lancasterach	lancaster		lancaster		ach		lancaster+ach	polimorf,sgjp
-lanceloty	lancelot		lancelot		y		lancelot+y	polimorf,sgjp
-lasykom	lasyk		lasyk		om		lasyk+om	polimorf,sgjp
-latosiewicz	latosiewicz		latosiewicz				latosiewicz	polimorf,sgjp
-latuszkiewicz	latuszkiewicz		latuszkiewicz				latuszkiewicz	polimorf,sgjp
-lebkowskiego	lebkowski		lebkowsk		iego		lebkowsk+iego	polimorf
-legierską	legierska		legiersk		ą		legiersk+ą	polimorf,sgjp
-lekow	lekowo		lekow				lekow	polimorf,sgjp
-lennonowi	lennon		lennon		owi		lennon+owi	polimorf,sgjp
-lenorom	lenora		lenor		om		lenor+om	polimorf
-leonarcikami	leonarcik		leonarcik		ami		leonarcik+ami	polimorf,sgjp
-leonhardzie	leonhard		leonhard		zie		leonhard+zie	polimorf,sgjp
-leszczyco	leszczyca		leszczyc		o		leszczyc+o	polimorf,sgjp
-letalnicami	letalnica		letalnic		ami		letalnic+ami	polimorf
-lewczyka	lewczyk		lewczyk		a		lewczyk+a	polimorf,sgjp
-leśmierzem	leśmierz		leśmierz		em		leśmierz+em	polimorf,sgjp
-leśniewie	leśniewo		leśniew		ie		leśniew+ie	polimorf,sgjp
-lichtańską	lichtańska		lichtańsk		ą		lichtańsk+ą	polimorf,sgjp
-lierowie	lier		lier		owie		lier+owie	polimorf,sgjp
-ligoń	ligoń		ligoń				ligoń	polimorf,sgjp
-lisewiec	lisewiec		lisewiec				lisewiec	polimorf,sgjp
-lorent	lorent		lorent				lorent	polimorf,sgjp
-lubiczynom	lubiczyn		lubiczyn		om		lubiczyn+om	polimorf,sgjp
-lubnauowi	lubnau		lubn		auowi		lubn+auowi	polimorf,sgjp
-lubodzieża	lubodzież		lubodzież		a		lubodzież+a	polimorf,sgjp
-ludorfie	ludorf		ludorf		ie		ludorf+ie	polimorf,sgjp
-ludwichowami	ludwichowo		ludwichow		ami		ludwichow+ami	polimorf,sgjp
-lutomierzyn	lutomierzyn		lutomierzyn				lutomierzyn	polimorf,sgjp
-maciejczakowi	maciejczak		maciejczak		owi		maciejczak+owi	polimorf,sgjp
-maciułę	maciuła		maciuł		ę		maciuł+ę	polimorf,sgjp
-magrynie	magryn		magryn		ie		magryn+ie	polimorf,sgjp
-majanka	majanka		majank		a		majank+a	polimorf
-majtczakom	majtczak		majtczak		om		majtczak+om	polimorf,sgjp
-majzelów	majzel		majzel		ów		majzel+ów	polimorf,sgjp
-malachiaszów	malachiasz		malachiasz		ów		malachiasz+ów	polimorf,sgjp
-maleńczakami	maleńczak		maleńczak		ami		maleńczak+ami	polimorf,sgjp
-maleńczaku	maleńczak		maleńczak		u		maleńczak+u	polimorf,sgjp
-malone’ów	malone		malone	’	ów		malone+’+ów	polimorf
-mamaka	mamak		mamak		a		mamak+a	polimorf,sgjp
-mamcarzowie	mamcarz		mamcarz		owie		mamcarz+owie	polimorf,sgjp
-mamełkami	mamełka		mamełk		ami		mamełk+ami	polimorf,sgjp
-marchwacze	marchwacz		marchwacz		e		marchwacz+e	polimorf,sgjp
-mariasikowi	mariasik		mariasik		owi		mariasik+owi	polimorf,sgjp
-markocinów	markocin		markocin		ów		markocin+ów	polimorf,sgjp
-marszałkiewiczom	marszałkiewicz		marszałkiewicz		om		marszałkiewicz+om	polimorf,sgjp
-maruniaków	maruniak		maruniak		ów		maruniak+ów	polimorf,sgjp
-maszczyku	maszczyk		maszczyk		u		maszczyk+u	polimorf,sgjp
-matałowski	matałowski		matałowsk		i		matałowsk+i	polimorf,sgjp
-materkowskiemu	materkowski		materkowsk		iemu		materkowsk+iemu	polimorf,sgjp
-małaja	małaj		małaj		a		małaj+a	polimorf,sgjp
-małczewowi	małczew		małczew		owi		małczew+owi	polimorf,sgjp
-maślorzu	maślorz		maślorz		u		maślorz+u	polimorf,sgjp
-medajom	medaj		medaj		om		medaj+om	polimorf,sgjp
-mehringowi	mehring		mehring		owi		mehring+owi	polimorf,sgjp
-melerom	meler		meler		om		meler+om	polimorf,sgjp
-melilla	melilla		melill		a		melill+a	polimorf
-mencele	mencel		mencel		e		mencel+e	polimorf,sgjp
-mergnera	mergner		mergner		a		mergner+a	polimorf,sgjp
-meyerholdowi	meyerhold		meyerhold		owi		meyerhold+owi	polimorf
-miaśkiewiczach	miaśkiewicz		miaśkiewicz		ach		miaśkiewicz+ach	polimorf,sgjp
-michalukiem	michaluk		michaluk		iem		michaluk+iem	polimorf,sgjp
-miedzeszynom	miedzeszyn		miedzeszyn		om		miedzeszyn+om	polimorf,sgjp
-mielochami	mieloch		mieloch		ami		mieloch+ami	polimorf,sgjp
-mierżączki	mierżączka		mierżączk		i		mierżączk+i	polimorf,sgjp
-migutach	migut		migut		ach		migut+ach	polimorf,sgjp
-mikułowskiemu	mikułowski		mikułowsk		iemu		mikułowsk+iemu	polimorf,sgjp
-mikłasie	mikłas		mikłas		ie		mikłas+ie	polimorf,sgjp
-mileszczykowie	mileszczyk		mileszczyk		owie		mileszczyk+owie	polimorf,sgjp
-milwinem	milwino		milwin		em		milwin+em	polimorf,sgjp
-mirostowicom	mirostowice		mirostowic		om		mirostowic+om	polimorf,sgjp
-mitrydatesa	mitrydates		mitrydates		a		mitrydates+a	polimorf
-mituniewicze	mituniewicz		mituniewicz		e		mituniewicz+e	polimorf,sgjp
-mniewo	mniewo		mniew		o		mniew+o	polimorf,sgjp
-mniszakach	mniszak		mniszak		ach		mniszak+ach	polimorf,sgjp
-modzelanie	modzelan		modzelan		ie		modzelan+ie	polimorf,sgjp
-mojnowu	mojnowo		mojnow		u		mojnow+u	polimorf,sgjp
-mokrzeszu	mokrzesz		mokrzesz		u		mokrzesz+u	polimorf,sgjp
-morzyk	morzyk		morzyk				morzyk	polimorf,sgjp
-morzynami	morzyna		morzyn		ami		morzyn+ami	polimorf,sgjp
-moszczenicę	moszczenica		moszczenic		ę		moszczenic+ę	polimorf,sgjp
-mroczykach	mroczyk		mroczyk		ach		mroczyk+ach	polimorf,sgjp
-mroziakami	mroziak		mroziak		ami		mroziak+ami	polimorf,sgjp
-mrożewskiej	mrożewska		mrożewsk		iej		mrożewsk+iej	polimorf,sgjp
-mszadlo	mszadla		mszadl		o		mszadl+o	polimorf,sgjp
-muszali	muszala		muszal		i		muszal+i	polimorf,sgjp
-muszynami	muszyna		muszyn		ami		muszyn+ami	polimorf,sgjp
-mystkow	mystkowo		mystkow				mystkow	polimorf,sgjp
-myślimira	myślimira		myślimir		a		myślimir+a	polimorf
-mąkolicom	mąkolice		mąkolic		om		mąkolic+om	polimorf,sgjp
-mętlewiczem	mętlewicz		mętlewicz		em		mętlewicz+em	polimorf,sgjp
-naguckiej	nagucka		naguck		iej		naguck+iej	polimorf,sgjp
-nagórza	nagórze		nagórz		a		nagórz+a	polimorf,sgjp
-nakończego	nakończy		nakończ		ego		nakończ+ego	polimorf,sgjp
-nasiedlom	nasiedle		nasiedl		om		nasiedl+om	polimorf,sgjp
-natanów	natan		natan		ów		natan+ów	polimorf,sgjp
-nawrocikami	nawrocik		nawrocik		ami		nawrocik+ami	polimorf,sgjp
-netsprintów	netsprint		netsprint		ów		netsprint+ów	polimorf
-nett	netta		nett				nett	polimorf,sgjp
-newach	newa		new		ach		new+ach	polimorf,sgjp
-niedobeckiego	niedobecki		niedobeck		iego		niedobeck+iego	polimorf,sgjp
-niemierkach	niemierka		niemierk		ach		niemierk+ach	polimorf,sgjp
-nienajadłach	nienajadło		nienajadł		ach		nienajadł+ach	polimorf,sgjp
-nietrzanowie	nietrzanowo		nietrzanow		ie		nietrzanow+ie	polimorf,sgjp
-nikodym	nikodym		nikodym				nikodym	polimorf,sgjp
-nikodymowie	nikodym		nikodym		owie		nikodym+owie	polimorf,sgjp
-nikończukach	nikończuk		nikończuk		ach		nikończuk+ach	polimorf,sgjp
-niksowizną	niksowizna		niksowizn		ą		niksowizn+ą	polimorf,sgjp
-nitrasem	nitras		nitras		em		nitras+em	polimorf
-noiszewskiego	noiszewski		noiszewsk		iego		noiszewsk+iego	polimorf,sgjp
-nojszewowi	nojszew		nojszew		owi		nojszew+owi	polimorf,sgjp
-nowaki	nowaki		nowak		i		nowak+i	polimorf,sgjp
-nowet	noweta		nowet				nowet	polimorf,sgjp
-nowosielskiego	nowosielski		nowosielsk		iego		nowosielsk+iego	nkjp1m,polimorf,sgjp
-nykielem	nykiel		nykiel		em		nykiel+em	polimorf,sgjp
-nyklewicza	nyklewicz		nyklewicz		a		nyklewicz+a	polimorf,sgjp
-oborzanom	oborzany		oborzan		om		oborzan+om	polimorf,sgjp
-obyrtaczów	obyrtacz		obyrtacz		ów		obyrtacz+ów	polimorf,sgjp
-oksińskiej	oksińska		oksińsk		iej		oksińsk+iej	polimorf,sgjp
-oksztulski	oksztulski		oksztulsk		i		oksztulsk+i	polimorf,sgjp
-oleksiejukowi	oleksiejuk		oleksiejuk		owi		oleksiejuk+owi	polimorf,sgjp
-olewskiego	olewski		olewsk		iego		olewsk+iego	polimorf,sgjp
-olivierach	olivier		olivier		ach		olivier+ach	polimorf,sgjp
-oparczyków	oparczyk		oparczyk		ów		oparczyk+ów	polimorf,sgjp
-oppenheimerach	oppenheimer		oppenheimer		ach		oppenheimer+ach	polimorf,sgjp
-ordakowi	ordak		ordak		owi		ordak+owi	polimorf,sgjp
-orpelu	orpel		orpel		u		orpel+u	polimorf,sgjp
-ortmanami	ortman		ortman		ami		ortman+ami	polimorf,sgjp
-oryszczakowie	oryszczak		oryszczak		owie		oryszczak+owie	polimorf,sgjp
-orłowicza	orłowicz		orłowicz		a		orłowicz+a	polimorf,sgjp
-oszkiniach	oszkinie		oszkin		iach		oszkin+iach	polimorf,sgjp
-ołdakowizna	ołdakowizna		ołdakowizn		a		ołdakowizn+a	polimorf,sgjp
-oświecimską	oświecimska		oświecimsk		ą		oświecimsk+ą	polimorf,sgjp
-pacanek	pacanek		pacanek				pacanek	polimorf,sgjp
-pajchrowskiej	pajchrowska		pajchrowsk		iej		pajchrowsk+iej	polimorf,sgjp
-pakiełowie	pakieła		pakieł		owie		pakieł+owie	polimorf,sgjp
-panderami	pander		pander		ami		pander+ami	polimorf,sgjp
-papina	papin		papin		a		papin+a	polimorf
-parafian	parafian		parafian				parafian	polimorf,sgjp
-parczewowi	parczew		parczew		owi		parczew+owi	polimorf,sgjp
-parisach	paris		paris		ach		paris+ach	polimorf,sgjp
-parkerom	parker		parker		om		parker+om	polimorf
-paszkielowi	paszkiel		paszkiel		owi		paszkiel+owi	polimorf,sgjp
-patermanie	paterman		paterman		ie		paterman+ie	polimorf,sgjp
-pawelczuków	pawelczuk		pawelczuk		ów		pawelczuk+ów	polimorf,sgjp
-pawęzkom	pawęzka		pawęzk		om		pawęzk+om	polimorf,sgjp
-pendowskiemu	pendowski		pendowsk		iemu		pendowsk+iemu	polimorf,sgjp
-perdon	perdon		perdon				perdon	polimorf,sgjp
-perespom	perespa		peresp		om		peresp+om	polimorf,sgjp
-perszewskiego	perszewski		perszewsk		iego		perszewsk+iego	polimorf,sgjp
-perygami	peryga		peryg		ami		peryg+ami	polimorf,sgjp
-piekielski	piekielski		piekielsk		i		piekielsk+i	polimorf,sgjp
-piekunkę	piekunko		piekunk		ę		piekunk+ę	polimorf,sgjp
-pieleszkach	pieleszki		pieleszk		ach		pieleszk+ach	polimorf
-pieniążkowem	pieniążkowo		pieniążkow		em		pieniążkow+em	polimorf,sgjp
-piepiorze	piepiora		piepior		ze		piepior+ze	polimorf,sgjp
-pierami	piera		pier		ami		pier+ami	polimorf,sgjp
-pierwągach	pierwągi		pierwąg		ach		pierwąg+ach	polimorf,sgjp
-pierzchnicach	pierzchnica		pierzchnic		ach		pierzchnic+ach	polimorf,sgjp
-pietrucha	pietruch		pietruch		a		pietruch+a	polimorf,sgjp
-pietruszy	pietrusza		pietrusz		y		pietrusz+y	polimorf,sgjp
-pietrzniaka	pietrzniak		pietrzniak		a		pietrzniak+a	polimorf,sgjp
-pilas	pilas		pilas				pilas	polimorf,sgjp
-pisiewiczom	pisiewicz		pisiewicz		om		pisiewicz+om	polimorf,sgjp
-piskorzewom	piskorzewo		piskorzew		om		piskorzew+om	polimorf,sgjp
-piłsudska	piłsudska		piłsudsk		a		piłsudsk+a	polimorf,sgjp
-plaza	plaza		plaz		a		plaz+a	polimorf,sgjp
-pociejowie	pociej		pociej		owie		pociej+owie	polimorf,sgjp
-podobas	podobas		podobas				podobas	polimorf,sgjp
-pokrzydowie	pokrzydowo		pokrzydow		ie		pokrzydow+ie	polimorf,sgjp
-poliszukowi	poliszuk		poliszuk		owi		poliszuk+owi	polimorf,sgjp
-popielarczyków	popielarczyk		popielarczyk		ów		popielarczyk+ów	polimorf,sgjp
-porewitowie	porewit		porewit		owie		porewit+owie	polimorf,sgjp
-porąbki	porąbka		porąbk		i		porąbk+i	polimorf,sgjp
-posadówka	posadówka		posadówk		a		posadówk+a	polimorf,sgjp
-poterałami	poterała		poterał		ami		poterał+ami	polimorf,sgjp
-pozańskiego	pozański		pozańsk		iego		pozańsk+iego	polimorf,sgjp
-połacika	połacik		połacik		a		połacik+a	polimorf,sgjp
-połapinów	połapin		połapin		ów		połapin+ów	polimorf,sgjp
-połupin	połupin		połupin				połupin	polimorf,sgjp
-pradel	pradela		pradel				pradel	polimorf,sgjp
-pradeloki	pradelok		pradelok		i		pradelok+i	polimorf,sgjp
-pradeloku	pradelok		pradelok		u		pradelok+u	polimorf,sgjp
-pradelska	pradelska		pradelsk		a		pradelsk+a	polimorf,sgjp
-prawdowo	prawdowo		prawdow		o		prawdow+o	polimorf,sgjp
-prosinom	prosino		prosin		om		prosin+om	polimorf,sgjp
-przechlewach	przechlewo		przechlew		ach		przechlew+ach	polimorf,sgjp
-przeciszewku	przeciszewko		przeciszewk		u		przeciszewk+u	polimorf,sgjp
-przedlesie	przedlesie		przedles		ie		przedles+ie	polimorf,sgjp
-przeginiach	przeginia		przegin		iach		przegin+iach	polimorf,sgjp
-przesławskiego	przesławski		przesławsk		iego		przesławsk+iego	polimorf,sgjp
-przezwodami	przezwody		przezwod		ami		przezwod+ami	polimorf,sgjp
-przycłapach	przycłapy		przycłap		ach		przycłap+ach	polimorf,sgjp
-przypustem	przypust		przypust		em		przypust+em	polimorf,sgjp
-przywecki	przywecki		przyweck		i		przyweck+i	polimorf,sgjp
-przyłubskach	przyłubsko		przyłubsk		ach		przyłubsk+ach	polimorf,sgjp
-puccinim	puccini		puccin		im		puccin+im	polimorf,sgjp
-puchniaków	puchniak		puchniak		ów		puchniak+ów	polimorf,sgjp
-pucułów	pucuła		pucuł		ów		pucuł+ów	polimorf,sgjp
-pukasy	pukas		pukas		y		pukas+y	polimorf,sgjp
-pupecka	pupecka		pupeck		a		pupeck+a	polimorf,sgjp
-purszkem	purszke		purszk		em		purszk+em	polimorf,sgjp
-pączkowom	pączkowo		pączkow		om		pączkow+om	polimorf,sgjp
-pędowskiej	pędowska		pędowsk		iej		pędowsk+iej	polimorf,sgjp
-pędzierską	pędzierska		pędziersk		ą		pędziersk+ą	polimorf,sgjp
-płocieniaki	płocieniak		płocieniak		i		płocieniak+i	polimorf,sgjp
-rabiakowie	rabiak		rabiak		owie		rabiak+owie	polimorf,sgjp
-radunin	radunin		radunin				radunin	polimorf,sgjp
-raganowi	ragan		ragan		owi		ragan+owi	polimorf,sgjp
-rajmanom	rajman		rajman		om		rajman+om	polimorf,sgjp
-rakowicach	rakowice		rakowic		ach		rakowic+ach	polimorf,sgjp
-raszelki	raszelki		raszelk		i		raszelk+i	polimorf,sgjp
-rawałowicach	rawałowice		rawałowic		ach		rawałowic+ach	polimorf,sgjp
-reidami	reid		reid		ami		reid+ami	polimorf
-rejnery	rejner		rejner		y		rejner+y	polimorf,sgjp
-remezowie	remez		remez		owie		remez+owie	polimorf,sgjp
-remisławie	remisław		remisław		ie		remisław+ie	polimorf
-rerichami	rerich		rerich		ami		rerich+ami	polimorf,sgjp
-ringelblumównie	ringelblumówna		ringelblumówn		ie		ringelblumówn+ie	polimorf,sgjp
-ringelblumównę	ringelblumówna		ringelblumówn		ę		ringelblumówn+ę	polimorf,sgjp
-riosami	rios		rios		ami		rios+ami	polimorf
-rmf-u	rmf		rmf	-	u		rmf+-+u	polimorf,sgjp
-robaczewska	robaczewska		robaczewsk		a		robaczewsk+a	polimorf,sgjp
-robakow	robakowo		robakow				robakow	polimorf,sgjp
-rodgers	rodgers		rodgers				rodgers	polimorf
-rogoziewiczem	rogoziewicz		rogoziewicz		em		rogoziewicz+em	polimorf,sgjp
-rolewiczowi	rolewicz		rolewicz		owi		rolewicz+owi	polimorf,sgjp
-rorotom	rorot		rorot		om		rorot+om	polimorf,sgjp
-rosadzińskiemu	rosadziński		rosadzińsk		iemu		rosadzińsk+iemu	polimorf,sgjp
-rostankowskiego	rostankowski		rostankowsk		iego		rostankowsk+iego	polimorf,sgjp
-roszowickich	roszowicki		roszowick		ich		roszowick+ich	polimorf,sgjp
-roszowickimi	roszowicki		roszowick		imi		roszowick+imi	polimorf,sgjp
-rotkiewicz	rotkiewicz		rotkiewicz				rotkiewicz	polimorf,sgjp
-rozentalskiej	rozentalska		rozentalsk		iej		rozentalsk+iej	polimorf,sgjp
-rośniak	rośniak		rośniak				rośniak	polimorf,sgjp
-rubaszewski	rubaszewski		rubaszewsk		i		rubaszewsk+i	polimorf,sgjp
-rubensów	rubens		rubens		ów		rubens+ów	polimorf,sgjp
-rudaw	rudaw		rudaw				rudaw	polimorf,sgjp
-rudowom	rudowo		rudow		om		rudow+om	polimorf,sgjp
-rudunek	rudunek		rudunek				rudunek	polimorf,sgjp
-rukasze	rukasz		rukasz		e		rukasz+e	polimorf,sgjp
-rumanów	ruman		ruman		ów		ruman+ów	polimorf,sgjp
-rychlicę	rychlica		rychlic		ę		rychlic+ę	polimorf,sgjp
-rygielu	rygiel		rygiel		u		rygiel+u	polimorf,sgjp
-ryglewskiemu	ryglewski		ryglewsk		iemu		ryglewsk+iemu	polimorf,sgjp
-ryjakach	ryjak		ryjak		ach		ryjak+ach	polimorf,sgjp
-rynowiecka	rynowiecka		rynowieck		a		rynowieck+a	polimorf,sgjp
-rzeckiemu	rzecki		rzeck		iemu		rzeck+iemu	polimorf,sgjp
-rzeszewiczem	rzeszewicz		rzeszewicz		em		rzeszewicz+em	polimorf,sgjp
-ręszewom	ręszew		ręszew		om		ręszew+om	polimorf,sgjp
-saben-y	sabena		saben	-	y		saben+-+y	polimorf,sgjp
-sadłochą	sadłocha		sadłoch		ą		sadłoch+ą	polimorf,sgjp
-sahar	sahara		sahar				sahar	polimorf,sgjp
-samagowie	samagowo		samagow		ie		samagow+ie	polimorf,sgjp
-saram	sarama		saram				saram	polimorf,sgjp
-sarnocińska	sarnocińska		sarnocińsk		a		sarnocińsk+a	polimorf,sgjp
-sałkowicami	sałkowice		sałkowic		ami		sałkowic+ami	polimorf,sgjp
-schreiery	schreier		schreier		y		schreier+y	polimorf,sgjp
-segiedy	segieda		segied		y		segied+y	polimorf,sgjp
-seilerem	seiler		seiler		em		seiler+em	polimorf,sgjp
-sekleckiego	seklecki		sekleck		iego		sekleck+iego	polimorf,sgjp
-sendrowski	sendrowski		sendrowsk		i		sendrowsk+i	polimorf,sgjp
-senetrę	senetra		senetr		ę		senetr+ę	polimorf,sgjp
-seredach	sereda		sered		ach		sered+ach	polimorf,sgjp
-seremakom	seremak		seremak		om		seremak+om	polimorf,sgjp
-shandongi	shandong		shandong		i		shandong+i	polimorf
-shuttleworthowie	shuttleworth		shuttleworth		owie		shuttleworth+owie	polimorf
-sidorowskiego	sidorowski		sidorowsk		iego		sidorowsk+iego	polimorf,sgjp
-sienicznom	sieniczno		sieniczn		om		sieniczn+om	polimorf,sgjp
-siluków	siluk		siluk		ów		siluk+ów	polimorf,sgjp
-singapurze	singapur		singapur		ze		singapur+ze	nkjp1m,polimorf,sgjp
-siodłowskiego	siodłowski		siodłowsk		iego		siodłowsk+iego	polimorf,sgjp
-sitkach	sitki		sitk		ach		sitk+ach	polimorf,sgjp
-siwerskiej	siwerska		siwersk		iej		siwersk+iej	polimorf,sgjp
-siwielach	siwiela		siwiel		ach		siwiel+ach	polimorf,sgjp
-skabom	skaba		skab		om		skab+om	polimorf,sgjp
-skalmierzom	skalmierz		skalmierz		om		skalmierz+om	polimorf,sgjp
-skandenberg	skandenberg		skandenberg				skandenberg	polimorf
-skarydzewami	skarydzew		skarydzew		ami		skarydzew+ami	polimorf,sgjp
-skałub	skałuba		skałub				skałub	polimorf,sgjp
-skrajnic	skrajnica		skrajnic				skrajnic	polimorf,sgjp
-skroniów	skroniów		skroniów				skroniów	polimorf,sgjp
-skrzeczowie	skrzecz		skrzecz		owie		skrzecz+owie	polimorf,sgjp
-skrzesińskiego	skrzesiński		skrzesińsk		iego		skrzesińsk+iego	polimorf,sgjp
-skucińskiego	skuciński		skucińsk		iego		skucińsk+iego	polimorf,sgjp
-skutelach	skutela		skutel		ach		skutel+ach	polimorf,sgjp
-slawonią	slawonia		slawon		ią		slawon+ią	polimorf,sgjp
-smagło	smagło		smagł		o		smagł+o	polimorf,sgjp
-smerdyno	smerdyna		smerdyn		o		smerdyn+o	polimorf,sgjp
-smolnicom	smolnica		smolnic		om		smolnic+om	polimorf,sgjp
-sobieszczykom	sobieszczyk		sobieszczyk		om		sobieszczyk+om	polimorf,sgjp
-sowierszenko	sowierszenko		sowierszenk		o		sowierszenk+o	polimorf,sgjp
-sołaczami	sołacz		sołacz		ami		sołacz+ami	polimorf,sgjp
-sołowiński	sołowiński		sołowińsk		i		sołowińsk+i	polimorf,sgjp
-spasiuki	spasiuk		spasiuk		i		spasiuk+i	polimorf,sgjp
-spicę	spica		spic		ę		spic+ę	polimorf,sgjp
-spodenkiewicz	spodenkiewicz		spodenkiewicz				spodenkiewicz	polimorf
-spychałowie	spychała		spychał		owie		spychał+owie	polimorf,sgjp
-spyrków	spyrka		spyrk		ów		spyrk+ów	polimorf,sgjp
-stachewiczami	stachewicz		stachewicz		ami		stachewicz+ami	polimorf,sgjp
-stachlewami	stachlew		stachlew		ami		stachlew+ami	polimorf,sgjp
-stachniukom	stachniuk		stachniuk		om		stachniuk+om	polimorf,sgjp
-staciwą	staciwa		staciw		ą		staciw+ą	polimorf,sgjp
-stanisławczukach	stanisławczuk		stanisławczuk		ach		stanisławczuk+ach	polimorf,sgjp
-stawczyki	stawczyk		stawczyk		i		stawczyk+i	polimorf,sgjp
-staśki	staśki		staśk		i		staśk+i	polimorf,sgjp
-stefańczyków	stefańczyk		stefańczyk		ów		stefańczyk+ów	polimorf,sgjp
-stenią	stenia		sten		ią		sten+ią	polimorf,sgjp
-sterławkom	sterławki		sterławk		om		sterławk+om	polimorf,sgjp
-stećkę	stećko		stećk		ę		stećk+ę	polimorf,sgjp
-stolpe	stolpe		stolp		e		stolp+e	nkjp1m,polimorf,sgjp
-stompórem	stompór		stompór		em		stompór+em	polimorf,sgjp
-strawów	strawa		straw		ów		straw+ów	polimorf,sgjp
-struża	struża		struż		a		struż+a	polimorf,sgjp
-studziannach	studzianna		studziann		ach		studziann+ach	polimorf,sgjp
-sudnikach	sudnik		sudnik		ach		sudnik+ach	polimorf,sgjp
-sul	sul		sul				sul	nkjp1m,polimorf,sgjp
-sulichnom	sulichna		sulichn		om		sulichn+om	polimorf
-sulkiewicze	sulkiewicz		sulkiewicz		e		sulkiewicz+e	polimorf,sgjp
-sulko	sulka		sulk		o		sulk+o	polimorf,sgjp
-surałowie	surała		surał		owie		surał+owie	polimorf,sgjp
-surele	surel		surel		e		surel+e	polimorf,sgjp
-suławowie	suława		suław		owie		suław+owie	polimorf,sgjp
-swiatosławowi	swiatosław		swiatosław		owi		swiatosław+owi	polimorf,sgjp
-swornowskiego	swornowski		swornowsk		iego		swornowsk+iego	polimorf,sgjp
-sybidłę	sybidło		sybidł		ę		sybidł+ę	polimorf,sgjp
-sycewu	sycewo		sycew		u		sycew+u	polimorf,sgjp
-syktusom	syktus		syktus		om		syktus+om	polimorf,sgjp
-sylweriuszów	sylweriusz		sylweriusz		ów		sylweriusz+ów	polimorf,sgjp
-symberów	symber		symber		ów		symber+ów	polimorf,sgjp
-szachniewiczem	szachniewicz		szachniewicz		em		szachniewicz+em	polimorf,sgjp
-szaforzowi	szaforz		szaforz		owi		szaforz+owi	polimorf,sgjp
-szafronów	szafron		szafron		ów		szafron+ów	polimorf,sgjp
-szarganowi	szargan		szargan		owi		szargan+owi	polimorf,sgjp
-szczepanowicami	szczepanowice		szczepanowic		ami		szczepanowic+ami	polimorf,sgjp
-szczerek	szczerek		szczerek				szczerek	polimorf,sgjp
-szczypuło	szczypuła		szczypuł		o		szczypuł+o	polimorf,sgjp
-szeflerem	szefler		szefler		em		szefler+em	polimorf,sgjp
-szenajd	szenajda		szenajd				szenajd	polimorf,sgjp
-szepielak	szepielak		szepielak				szepielak	polimorf,sgjp
-szewczykowski	szewczykowski		szewczykowsk		i		szewczykowsk+i	polimorf,sgjp
-szkielę	szkiela		szkiel		ę		szkiel+ę	polimorf,sgjp
-szomkowie	szomko		szomk		owie		szomk+owie	polimorf,sgjp
-szomę	szoma		szom		ę		szom+ę	polimorf,sgjp
-szpiganowicza	szpiganowicz		szpiganowicz		a		szpiganowicz+a	polimorf,sgjp
-szpilera	szpiler		szpiler		a		szpiler+a	polimorf,sgjp
-sztorca	sztorc		sztorc		a		sztorc+a	polimorf,sgjp
-szuchnickiego	szuchnicki		szuchnick		iego		szuchnick+iego	polimorf,sgjp
-szutowiczowie	szutowicz		szutowicz		owie		szutowicz+owie	polimorf,sgjp
-szyndzielorz	szyndzielorz		szyndzielorz				szyndzielorz	polimorf,sgjp
-szynkówku	szynkówko		szynkówk		u		szynkówk+u	polimorf,sgjp
-sędzisławia	sędzisław		sędzisław		ia		sędzisław+ia	polimorf,sgjp
-sędłakowi	sędłak		sędłak		owi		sędłak+owi	polimorf,sgjp
-sławomierzowie	sławomierz		sławomierz		owie		sławomierz+owie	polimorf,sgjp
-tajsterze	tajster		tajster		ze		tajster+ze	polimorf
-talleyrandom	talleyrand		talleyrand		om		talleyrand+om	polimorf,sgjp
-tarara	tarara		tarar		a		tarar+a	polimorf,sgjp
-tarnówką	tarnówka		tarnówk		ą		tarnówk+ą	polimorf,sgjp
-telków	telka		telk		ów		telk+ów	polimorf,sgjp
-teofilak	teofilak		teofilak				teofilak	polimorf,sgjp
-terebińska	terebińska		terebińsk		a		terebińsk+a	polimorf,sgjp
-toborowiczach	toborowicz		toborowicz		ach		toborowicz+ach	polimorf,sgjp
-toporska	toporska		toporsk		a		toporsk+a	polimorf,sgjp
-tortolach	tortola		tortol		ach		tortol+ach	polimorf
-transwalów	transwal		transwal		ów		transwal+ów	polimorf
-troady	troada		troad		y		troad+y	polimorf
-tulsą	tulsa		tuls		ą		tuls+ą	polimorf
-tumasów	tumas		tumas		ów		tumas+ów	polimorf,sgjp
-turbio	turbia		turb		io		turb+io	polimorf,sgjp
-tusiewiczem	tusiewicz		tusiewicz		em		tusiewicz+em	polimorf
-tyszlerowie	tyszler		tyszler		owie		tyszler+owie	polimorf,sgjp
-uef-ie	uefa		uef	-	ie		uef+-+ie	polimorf,sgjp
-uhruskiem	uhrusk		uhrusk		iem		uhrusk+iem	polimorf,sgjp
-uriasz	uriasz		uriasz				uriasz	polimorf,sgjp
-urielowi	uriel		uriel		owi		uriel+owi	polimorf,sgjp
-urli	urle		url		i		url+i	polimorf,sgjp
-urszulki	urszulka		urszulk		i		urszulk+i	polimorf,sgjp
-viscontiego	visconti		viscont		iego		viscont+iego	polimorf,sgjp
-wabczów	wabcz		wabcz		ów		wabcz+ów	polimorf,sgjp
-waliskę	walisko		walisk		ę		walisk+ę	polimorf,sgjp
-waliszewic	waliszewice		waliszewic				waliszewic	polimorf,sgjp
-walulików	walulik		walulik		ów		walulik+ów	polimorf,sgjp
-wankiewiczom	wankiewicz		wankiewicz		om		wankiewicz+om	polimorf,sgjp
-warylaki	warylak		warylak		i		warylak+i	polimorf,sgjp
-watralom	watral		watral		om		watral+om	polimorf,sgjp
-wawrzyńczuku	wawrzyńczuk		wawrzyńczuk		u		wawrzyńczuk+u	polimorf,sgjp
-waśkowiaka	waśkowiak		waśkowiak		a		waśkowiak+a	polimorf,sgjp
-wciórkami	wciórka		wciórk		ami		wciórk+ami	polimorf,sgjp
-wencowi	wenc		wenc		owi		wenc+owi	polimorf,sgjp
-wendzonków	wendzonka		wendzonk		ów		wendzonk+ów	polimorf,sgjp
-werencem	werenc		werenc		em		werenc+em	polimorf,sgjp
-wełtawach	wełtawa		wełtaw		ach		wełtaw+ach	polimorf,sgjp
-whartonie	wharton		wharton		ie		wharton+ie	polimorf,sgjp
-whiteheadem	whitehead		whitehead		em		whitehead+em	polimorf
-wichorzami	wichorze		wichorz		ami		wichorz+ami	polimorf,sgjp
-widalski	widalski		widalsk		i		widalsk+i	polimorf,sgjp
-wielimiów	wielim		wielim		iów		wielim+iów	polimorf,sgjp
-wietorem	wietor		wietor		em		wietor+em	polimorf
-wilkowię	wilkowia		wilkow		ię		wilkow+ię	polimorf,sgjp
-winckiewiczów	winckiewicz		winckiewicz		ów		winckiewicz+ów	polimorf,sgjp
-witasiki	witasik		witasik		i		witasik+i	polimorf,sgjp
-więdłocho	więdłocha		więdłoch		o		więdłoch+o	polimorf,sgjp
-wiślińskiego	wiśliński		wiślińsk		iego		wiślińsk+iego	polimorf,sgjp
-wojciechow	wojciechowo		wojciechow				wojciechow	polimorf,sgjp
-wolnickiego	wolnicki		wolnick		iego		wolnick+iego	polimorf,sgjp
-worda	word		word		a		word+a	polimorf,sgjp
-woszczaka	woszczak		woszczak		a		woszczak+a	polimorf,sgjp
-wołosów	wołos		wołos		ów		wołos+ów	polimorf,sgjp
-wryka	wryk		wryk		a		wryk+a	polimorf,sgjp
-wymiatałowi	wymiatał		wymiatał		owi		wymiatał+owi	polimorf,sgjp
-wysiecka	wysiecka		wysieck		a		wysieck+a	polimorf,sgjp
-wyskiem	wysk		wysk		iem		wysk+iem	polimorf,sgjp
-wysocza	wysocze		wysocz		a		wysocz+a	polimorf,sgjp
-wyzińska	wyzińska		wyzińsk		a		wyzińsk+a	polimorf,sgjp
-wódkiewiczami	wódkiewicz		wódkiewicz		ami		wódkiewicz+ami	polimorf,sgjp
-wążowie	wąż		wąż		owie		wąż+owie	polimorf,sgjp
-węgorzewie	węgorzewo		węgorzew		ie		węgorzew+ie	nkjp1m,polimorf,sgjp
-zagdanem	zagdan		zagdan		em		zagdan+em	polimorf,sgjp
-zajuszach	zajusz		zajusz		ach		zajusz+ach	polimorf,sgjp
-zamojcinom	zamojcin		zamojcin		om		zamojcin+om	polimorf,sgjp
-zaporowską	zaporowska		zaporowsk		ą		zaporowsk+ą	polimorf,sgjp
-zarubów	zaruba		zarub		ów		zarub+ów	polimorf,sgjp
-zawarżom	zawarża		zawarż		om		zawarż+om	polimorf,sgjp
-zbelutki	zbelutka		zbelutk		i		zbelutk+i	polimorf,sgjp
-zelmów	zelma		zelm		ów		zelm+ów	polimorf,sgjp
-zgodzińskiej	zgodzińska		zgodzińsk		iej		zgodzińsk+iej	polimorf,sgjp
-zientalaku	zientalak		zientalak		u		zientalak+u	polimorf,sgjp
-zientkiewiczom	zientkiewicz		zientkiewicz		om		zientkiewicz+om	polimorf,sgjp
-ziubińską	ziubińska		ziubińsk		ą		ziubińsk+ą	polimorf,sgjp
-zomerfelda	zomerfeld		zomerfeld		a		zomerfeld+a	polimorf,sgjp
-zwolskiego	zwolski		zwolsk		iego		zwolsk+iego	polimorf,sgjp
-zyllami	zylla		zyll		ami		zyll+ami	polimorf,sgjp
-ćwiertniewiczach	ćwiertniewicz		ćwiertniewicz		ach		ćwiertniewicz+ach	polimorf,sgjp
-łacniakach	łacniak		łacniak		ach		łacniak+ach	polimorf,sgjp
-łagódów	łagód		łagód		ów		łagód+ów	polimorf,sgjp
-ławnicom	ławnica		ławnic		om		ławnic+om	polimorf,sgjp
-łaśmiadom	łaśmiady		łaśmiad		om		łaśmiad+om	polimorf,sgjp
-łobaz	łobaza		łobaz				łobaz	polimorf,sgjp
-łopatowska	łopatowska		łopatowsk		a		łopatowsk+a	polimorf,sgjp
-łękomirzy	łękomir		łękomir		zy		łękomir+zy	polimorf,sgjp
-łętkowskiej	łętkowska		łętkowsk		iej		łętkowsk+iej	polimorf,sgjp
-łętowskiej	łętowska		łętowsk		iej		łętowsk+iej	polimorf,sgjp
-ślebiody	ślebioda		ślebiod		y		ślebiod+y	polimorf,sgjp
-śliwkowu	śliwkowo		śliwkow		u		śliwkow+u	polimorf,sgjp
-ślęzom	ślęza		ślęz		om		ślęz+om	polimorf,sgjp
-śmitkowskiego	śmitkowski		śmitkowsk		iego		śmitkowsk+iego	polimorf,sgjp
-śramskiego	śramski		śramsk		iego		śramsk+iego	polimorf,sgjp
-środecki	środecki		środeck		i		środeck+i	polimorf,sgjp
-świd	świda		świd				świd	polimorf,sgjp
-świecińskiemu	świeciński		świecińsk		iemu		świecińsk+iemu	polimorf,sgjp
-świerżewską	świerżewska		świerżewsk		ą		świerżewsk+ą	polimorf,sgjp
-świlczom	świlcza		świlcz		om		świlcz+om	polimorf,sgjp
-świokło	świokło		świokł		o		świokł+o	polimorf,sgjp
-świtoński	świtoński		świtońsk		i		świtońsk+i	polimorf,sgjp
-świąderowie	świąder		świąder		owie		świąder+owie	polimorf,sgjp
-żdanukiem	żdanuk		żdanuk		iem		żdanuk+iem	polimorf,sgjp
-żołędowskiemu	żołędowski		żołędowsk		iemu		żołędowsk+iemu	polimorf,sgjp
-żygułami	żyguła		żyguł		ami		żyguł+ami	polimorf,sgjp
+alchimowiczowi	alchimowicz		alchimowicz		owi		alchimowicz+owi	polimorf,sgjp
+ampulskiej	ampulska		ampulsk		iej		ampulsk+iej	polimorf,sgjp
+andruszczakami	andruszczak		andruszczak		ami		andruszczak+ami	polimorf,sgjp
+bachorzyny	bachorzyn		bachorzyn		y		bachorzyn+y	polimorf,sgjp
+barcikowów	barcikowo		barcikow		ów		barcikow+ów	polimorf,sgjp
+bartczyszyn	bartczyszyn		bartczyszyn				bartczyszyn	polimorf,sgjp
+berliozie	berlioz		berlioz		ie		berlioz+ie	polimorf,sgjp
+bojańczykach	bojańczyk		bojańczyk		ach		bojańczyk+ach	polimorf,sgjp
+bryniarskiej	bryniarska		bryniarsk		iej		bryniarsk+iej	polimorf,sgjp
+błocian	błocian		błocian				błocian	polimorf,sgjp
+chmurzewskiego	chmurzewski		chmurzewsk		iego		chmurzewsk+iego	polimorf,sgjp
+drzewucka	drzewucka		drzewuck		a		drzewuck+a	polimorf,sgjp
+dębokierza	dębokierz		dębokierz		a		dębokierz+a	polimorf,sgjp
+enniuszem	enniusz		enniusz		em		enniusz+em	polimorf
+famielec	famielec		famielec				famielec	polimorf,sgjp
+finchem	finch		finch		em		finch+em	polimorf
+frańczakami	frańczak		frańczak		ami		frańczak+ami	polimorf,sgjp
+gibowiczem	gibowicz		gibowicz		em		gibowicz+em	polimorf,sgjp
+goździkiewiczami	goździkiewicz		goździkiewicz		ami		goździkiewicz+ami	polimorf
+gramsze	gramsz		gramsz		e		gramsz+e	polimorf,sgjp
+gurbowiczom	gurbowicz		gurbowicz		om		gurbowicz+om	polimorf,sgjp
+harań	harań		harań				harań	polimorf,sgjp
+hatłasowi	hatłas		hatłas		owi		hatłas+owi	polimorf,sgjp
+herodotowie	herodot		herodot		owie		herodot+owie	polimorf,sgjp
+huygensów	huygens		huygens		ów		huygens+ów	polimorf
+justowskiemu	justowski		justowsk		iemu		justowsk+iemu	polimorf
+karchach	karch		karch		ach		karch+ach	polimorf,sgjp
+kopik	kopik		kopik				kopik	polimorf,sgjp
+kozanom	kozan		kozan		om		kozan+om	polimorf,sgjp
+krykowski	krykowski		krykowsk		i		krykowsk+i	polimorf,sgjp
+krzykawiaka	krzykawiak		krzykawiak		a		krzykawiak+a	polimorf,sgjp
+kunas	kunas		kunas				kunas	polimorf,sgjp
+kurpiszów	kurpisz		kurpisz		ów		kurpisz+ów	polimorf,sgjp
+kłaczkiewiczowie	kłaczkiewicz		kłaczkiewicz		owie		kłaczkiewicz+owie	polimorf,sgjp
+licyniuszom	licyniusz		licyniusz		om		licyniusz+om	polimorf
+lęcznarów	lęcznar		lęcznar		ów		lęcznar+ów	polimorf,sgjp
+majtka	majtka		majtk		a		majtk+a	polimorf,sgjp
+maniakowskiego	maniakowski		maniakowsk		iego		maniakowsk+iego	polimorf,sgjp
+maniurką	maniurka		maniurk		ą		maniurk+ą	polimorf,sgjp
+mardasowi	mardas		mardas		owi		mardas+owi	polimorf,sgjp
+masztalskiego	masztalski		masztalsk		iego		masztalsk+iego	polimorf
+mendów	mende		mend		ów		mend+ów	polimorf,sgjp
+misztalów	misztal		misztal		ów		misztal+ów	polimorf,sgjp
+naftalowie	naftali		naftal		owie		naftal+owie	polimorf,sgjp
+nguyenowi	nguyen		nguyen		owi		nguyen+owi	polimorf,sgjp
+nicewiczem	nicewicz		nicewicz		em		nicewicz+em	polimorf,sgjp
+olejnice	olejnica		olejnic		e		olejnic+e	polimorf,sgjp
+paszuk	paszuk		paszuk				paszuk	polimorf,sgjp
+pawellowie	pawella		pawell		owie		pawell+owie	polimorf,sgjp
+podraz	podraza		podraz				podraz	polimorf,sgjp
+polmozbytowi	polmozbyt		polmozbyt		owi		polmozbyt+owi	polimorf,sgjp
+pompera	pomper		pomper		a		pomper+a	polimorf,sgjp
+potrzebnach	potrzebna		potrzebn		ach		potrzebn+ach	polimorf,sgjp
+pustułem	pustuł		pustuł		em		pustuł+em	polimorf,sgjp
+płatosie	płatos		płatos		ie		płatos+ie	polimorf,sgjp
+pławin	pławin		pławin				pławin	polimorf,sgjp
+radówek	radówek		radówek				radówek	polimorf,sgjp
+rapcewicza	rapcewicz		rapcewicz		a		rapcewicz+a	polimorf,sgjp
+rzężawami	rzężawy		rzężaw		ami		rzężaw+ami	polimorf,sgjp
+rąbelu	rąbel		rąbel		u		rąbel+u	polimorf,sgjp
+sanguszkom	sanguszko		sanguszk		om		sanguszk+om	polimorf,sgjp
+sarp-om	sarp		sarp	-	om		sarp+-+om	polimorf
+skrodziukach	skrodziuk		skrodziuk		ach		skrodziuk+ach	polimorf,sgjp
+smagacze	smagacz		smagacz		e		smagacz+e	polimorf,sgjp
+smogurowie	smogur		smogur		owie		smogur+owie	polimorf,sgjp
+sofipolami	sofipol		sofipol		ami		sofipol+ami	polimorf,sgjp
+soluchom	soluch		soluch		om		soluch+om	polimorf,sgjp
+spiczynie	spiczyn		spiczyn		ie		spiczyn+ie	polimorf,sgjp
+spochaczach	spochacz		spochacz		ach		spochacz+ach	polimorf,sgjp
+stanienda	stanienda		staniend		a		staniend+a	polimorf,sgjp
+stechurze	stechura		stechur		ze		stechur+ze	polimorf,sgjp
+stefa	stefa		stef		a		stef+a	polimorf,sgjp
+stenderowie	stendera		stender		owie		stender+owie	polimorf,sgjp
+streichem	streich		streich		em		streich+em	polimorf,sgjp
+strzebulo	strzebula		strzebul		o		strzebul+o	polimorf,sgjp
+styrczula	styrczula		styrczul		a		styrczul+a	polimorf,sgjp
+sudanair-ach	sudanair		sudanair	-	ach		sudanair+-+ach	polimorf,sgjp
+sukta	sukta		sukt		a		sukt+a	polimorf,sgjp
+swadzim	swadzim		swadzim				swadzim	polimorf,sgjp
+szuflity	szuflita		szuflit		y		szuflit+y	polimorf,sgjp
+sęczykiem	sęczyk		sęczyk		iem		sęczyk+iem	polimorf,sgjp
+tadeuszewa	tadeuszewo		tadeuszew		a		tadeuszew+a	polimorf,sgjp
+teresiaku	teresiak		teresiak		u		teresiak+u	polimorf,sgjp
+timorką	timorka		timork		ą		timork+ą	polimorf
+trejdów	trejda		trejd		ów		trejd+ów	polimorf,sgjp
+trzęsimiechach	trzęsimiech		trzęsimiech		ach		trzęsimiech+ach	polimorf,sgjp
+urwanami	urwan		urwan		ami		urwan+ami	polimorf,sgjp
+waloniach	walonia		walon		iach		walon+iach	polimorf,sgjp
+waluśkiewiczów	waluśkiewicz		waluśkiewicz		ów		waluśkiewicz+ów	polimorf,sgjp
+wawerem	wawer		wawer		em		wawer+em	polimorf,sgjp
+wierzbicę	wierzbica		wierzbic		ę		wierzbic+ę	polimorf,sgjp
+wodnickiej	wodnicka		wodnick		iej		wodnick+iej	polimorf,sgjp
+wrąbczynem	wrąbczyn		wrąbczyn		em		wrąbczyn+em	polimorf,sgjp
+zabełczami	zabełcze		zabełcz		ami		zabełcz+ami	polimorf,sgjp
+zajdzińskiemu	zajdziński		zajdzińsk		iemu		zajdzińsk+iemu	polimorf,sgjp
+zarzetka	zarzetka		zarzetk		a		zarzetk+a	polimorf,sgjp
+zbierkowom	zbierkowo		zbierkow		om		zbierkow+om	polimorf,sgjp
+ślotałami	ślotała		ślotał		ami		ślotał+ami	polimorf,sgjp
+świechocinami	świechocin		świechocin		ami		świechocin+ami	polimorf,sgjp
+żychlewicz	żychlewicz		żychlewicz				żychlewicz	polimorf,sgjp

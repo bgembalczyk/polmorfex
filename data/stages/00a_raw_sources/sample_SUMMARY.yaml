@@ -19,9 +19,9 @@ tables:
   ccpl/CCPL_rev_2.zip/sample_records.jsonl:
     path: ccpl/CCPL_rev_2.zip/sample_records.jsonl
     storage: git
-    rows: 34
-    bytes: 299517
-    sha256: ae2165a010d1ae3e4ac044188de1ee019dbf9e8aebf2e3c277706579c6606677
+    rows: 18
+    bytes: 296518
+    sha256: bbb83ddd1fdc7f01fb04635f07c616baaf32f46bd977f59c0a6dbb821de98aa5
     columns:
     - member
     - layer
@@ -34,9 +34,9 @@ tables:
   ccpl/ccpl-3.05.zip/sample_records.jsonl:
     path: ccpl/ccpl-3.05.zip/sample_records.jsonl
     storage: git
-    rows: 27
-    bytes: 299708
-    sha256: c6e2c9c641d78fd07a6eb4f6b66ef66a4acd0f814a4e50418933d430d5dc621f
+    rows: 20
+    bytes: 297862
+    sha256: 33c41bc4059175525ec3e085b78d2576edec0a197435f5d303852143df9556b5
     columns:
     - member
     - layer
@@ -50,8 +50,8 @@ tables:
     path: kaikki_enwiktionary/sample_records.jsonl
     storage: git
     rows: 46
-    bytes: 299398
-    sha256: 1d532d47d6ccdb656002cb05630894b7c06e75f2bed52a534720939673e627b1
+    bytes: 299735
+    sha256: 22d7e5a1645264568de4d6d911e9c2fd805df2a3eee9baf0f87a6a9621eae7c2
     columns:
     - antonyms
     - categories
@@ -87,9 +87,9 @@ tables:
   kaikki_plwiktionary/sample_records.jsonl:
     path: kaikki_plwiktionary/sample_records.jsonl
     storage: git
-    rows: 61
-    bytes: 299884
-    sha256: 3dd7e5ce39b1c55a25d9c4454a28bf3a4d84074de650d59128ab7aa7a1327123
+    rows: 56
+    bytes: 299537
+    sha256: 6875bb52ab963776335bcaee066af16ba1b1bed16de4025454d20a1b41474e03
     columns:
     - antonyms
     - categories
@@ -119,9 +119,9 @@ tables:
   morphynet/sample_records.jsonl:
     path: morphynet/sample_records.jsonl
     storage: git
-    rows: 196
-    bytes: 40106
-    sha256: 888c681f520a071bcfb0fdbea95836af497c15fbd03d693dee61cd70a67bef49
+    rows: 100
+    bytes: 20456
+    sha256: 480518d24beeae6a064a1a3821cbc89a1bfe2014f0956f23dfc96c156ab56cf1
     columns:
     - source_word
     - target_word
@@ -134,9 +134,9 @@ tables:
   nkjp1m/sample_records.jsonl:
     path: nkjp1m/sample_records.jsonl
     storage: git
-    rows: 122
-    bytes: 216307
-    sha256: 5ea7f3baff1b6de5fc2cef7d0d8da985ecee0cec6a824a3839862c29dfb34acd
+    rows: 100
+    bytes: 201070
+    sha256: aee2b62d7d54e10030470adba57264a3dd08c6843bfcc53cde67d0cb2ab47c96
     columns:
     - cposes
     - lemmas
@@ -171,9 +171,9 @@ tables:
   plwordnet/sample_lexical_entries.jsonl:
     path: plwordnet/sample_lexical_entries.jsonl
     storage: git
-    rows: 159
-    bytes: 234112
-    sha256: fd5ae03db07edee59d8e2915e2e7886b5b92e491b02bdd288d5c5171af001b44
+    rows: 100
+    bytes: 152021
+    sha256: db0b466a17ab3decc53829cb65651ad0d4091e1dd70f305215fc4c38816c0d94
     columns:
     - lexicon
     - position
@@ -186,9 +186,9 @@ tables:
   plwordnet/sample_synsets.jsonl:
     path: plwordnet/sample_synsets.jsonl
     storage: git
-    rows: 183
-    bytes: 207591
-    sha256: 00ba5d42bda4aaad74e0bccb08b50e4da351c95d4a9852bd0a902f54c5f9a5a4
+    rows: 100
+    bytes: 125866
+    sha256: f0585057d4b3c48ce9b2eb8ee9d1c70b2759eeb56f49812ae9ce7a528d7ed9a7
     columns:
     - lexicon
     - position
@@ -199,9 +199,9 @@ tables:
   polimorf/sample_records.jsonl:
     path: polimorf/sample_records.jsonl
     storage: git
-    rows: 850
-    bytes: 159691
-    sha256: f189034051d0fe593665a4a2fb5cd193b023526e8fd299fa6947a435a092fb55
+    rows: 514
+    bytes: 96196
+    sha256: 3968fb396e0720b358b0df01f29ffabb26f3f46bbda0bc11a335a23f81ed9507
     columns:
     - form
     - lemma
@@ -227,9 +227,9 @@ tables:
   sgjp/sample_records.jsonl:
     path: sgjp/sample_records.jsonl
     storage: git
-    rows: 759
-    bytes: 136455
-    sha256: ab9f2573b29eb4abb1c4020f1499d70a6e45e2edeae5d3d58db080da3d894f86
+    rows: 456
+    bytes: 81834
+    sha256: 47e509eecd74750d3ba5b92232f2a4a3bdd5e907037bd4a159a6081ec2c2fba2
     columns:
     - form
     - lemma
@@ -274,8 +274,8 @@ tables:
     path: wiktionary_suffixes/sample_records.jsonl
     storage: git
     rows: 100
-    bytes: 31609
-    sha256: 6aad1f2c114508edb1b43eb3bb5f2c2783a1e86c6f6aed231b3ab5a8c022fef4
+    bytes: 31864
+    sha256: 2ba6c79e0238d4ce1708efc42328958391a7395659456eeb659c30dcc6912f5f
     columns:
     - suffix
     - kind

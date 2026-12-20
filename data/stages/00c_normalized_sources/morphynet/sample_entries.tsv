@@ -1,360 +1,101 @@
 form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	homonym	form_key	lemma_key	sources	source_table	source_field
-pokonać	pokonać	V				po:prefix	0			[["pokonać", "konać", "derivation"]]		V		pokonać	pokonać	morphynet	records	target_word
-nazwać	nazwać	V					0							nazwać	nazwać	morphynet	records	source_word
-nazwać	nazwać	V					0							nazwać	nazwać	morphynet	records	source_word
-uprowadzić	uprowadzić	V					0							uprowadzić	uprowadzić	morphynet	records	source_word
-wierzbownica	wierzbownica	N				nica:suffix	0			[["wierzbownica", "wierzbowy", "derivation"]]		J		wierzbownica	wierzbownica	morphynet	records	target_word
-kotew	kotew	N					0							kotew	kotew	morphynet	records	source_word
-legalista	legalista	N				ista:suffix	0			[["legalista", "legalny", "derivation"]]		J		legalista	legalista	morphynet	records	target_word
-cyberprzestrzeń	cyberprzestrzeń	N				cyber:prefix	0			[["cyberprzestrzeń", "przestrzeń", "derivation"]]		N		cyberprzestrzeń	cyberprzestrzeń	morphynet	records	target_word
-bór	bór	N					0							bór	bór	morphynet	records	source_word
-bór	bór	N					0							bór	bór	morphynet	records	source_word
-jedwabnik	jedwabnik	N				nik:suffix	0			[["jedwabnik", "jedwab", "derivation"]]		N		jedwabnik	jedwabnik	morphynet	records	target_word
-drganie	drganie	N				anie:suffix	0			[["drganie", "drgać", "derivation"]]		V		drganie	drganie	morphynet	records	target_word
-palarnia	palarnia	N				arnia:suffix	0			[["palarnia", "palić", "derivation"]]		V		palarnia	palarnia	morphynet	records	target_word
-swobodnie	swobodnie	R				ie:suffix	0			[["swobodnie", "swobodny", "derivation"]]		J		swobodnie	swobodnie	morphynet	records	target_word
-uprowadzić	uprowadzić	V					0							uprowadzić	uprowadzić	morphynet	records	source_word
-uprowadzić	uprowadzić	V				u:prefix	0			[["uprowadzić", "prowadzić", "derivation"]]		V		uprowadzić	uprowadzić	morphynet	records	target_word
-bór	bór	N					0							bór	bór	morphynet	records	source_word
-anarchokapitalizm	anarchokapitalizm	N				anarcho:prefix	0			[["anarchokapitalizm", "kapitalizm", "derivation"]]		N		anarchokapitalizm	anarchokapitalizm	morphynet	records	target_word
-wierzący	wierzący	N				ący:suffix	0			[["wierzący", "wierzyć", "derivation"]]		V		wierzący	wierzący	morphynet	records	target_word
-przodkini	przodkini	N				ini:suffix	0			[["przodkini", "przodek", "derivation"]]		N		przodkini	przodkini	morphynet	records	target_word
-bór	bór	N					0							bór	bór	morphynet	records	source_word
-adwokat	adwokat	N					0							adwokat	adwokat	morphynet	records	source_word
-ponowić	ponowić	V					0							ponowić	ponowić	morphynet	records	source_word
-pośrednik	pośrednik	N				ik:suffix	0			[["pośrednik", "pośredni", "derivation"]]		J		pośrednik	pośrednik	morphynet	records	target_word
-pośrednik	pośrednik	N					0							pośrednik	pośrednik	morphynet	records	source_word
-bór	bór	N					0							bór	bór	morphynet	records	source_word
-bór	bór	N					0							bór	bór	morphynet	records	source_word
-Orawa	Orawa	N					0							orawa	orawa	morphynet	records	source_word
-bór	bór	N					0							bór	bór	morphynet	records	source_word
-Tomkiewicz	Tomkiewicz	N				wicz:suffix	0			[["Tomkiewicz", "Tomek", "derivation"]]		N		tomkiewicz	tomkiewicz	morphynet	records	target_word
-bór	bór	N					0							bór	bór	morphynet	records	source_word
-grzybica	grzybica	N				ica:suffix	0			[["grzybica", "grzyb", "derivation"]]		N		grzybica	grzybica	morphynet	records	target_word
-swatka	swatka	N					0							swatka	swatka	morphynet	records	source_word
-swatka	swatka	N					0							swatka	swatka	morphynet	records	source_word
-przyoczko	przyoczko	N				przy:prefix	0			[["przyoczko", "oczko", "derivation"]]		N		przyoczko	przyoczko	morphynet	records	target_word
-przęśl	przęśl	N					0							przęśl	przęśl	morphynet	records	source_word
-przęśl	przęśl	N					0							przęśl	przęśl	morphynet	records	source_word
-tamże	tamże	U				że:suffix	0			[["tamże", "tam", "derivation"]]		N		tamże	tamże	morphynet	records	target_word
-żelazownik	żelazownik	N				ownik:suffix	0			[["żelazownik", "żelazo", "derivation"]]		N		żelazownik	żelazownik	morphynet	records	target_word
-zapadanie	zapadanie	N				anie:suffix	0			[["zapadanie", "zapadać", "derivation"]]		V		zapadanie	zapadanie	morphynet	records	target_word
-błazen	błazen	N					0							błazen	błazen	morphynet	records	source_word
-kaliszanka	kaliszanka	N				anka:suffix	0			[["kaliszanka", "Kalisz", "derivation"]]		N		kaliszanka	kaliszanka	morphynet	records	target_word
-kreatywny	kreatywny	J					0							kreatywny	kreatywny	morphynet	records	source_word
-bredzenie	bredzenie	N				enie:suffix	0			[["bredzenie", "bredzić", "derivation"]]		V		bredzenie	bredzenie	morphynet	records	target_word
-adwokat	adwokat	N					0							adwokat	adwokat	morphynet	records	source_word
-strugawka	strugawka	N				awka:suffix	0			[["strugawka", "strugać", "derivation"]]		V		strugawka	strugawka	morphynet	records	target_word
-akt	akt	N					0							akt	akt	morphynet	records	source_word
-konsola	konsola	N					0							konsola	konsola	morphynet	records	source_word
-dydaktyczny	dydaktyczny	J				yczny:suffix	0			[["dydaktyczny", "dydaktyka", "derivation"]]		N		dydaktyczny	dydaktyczny	morphynet	records	target_word
-maseczka	maseczka	N				ka:suffix	0			[["maseczka", "maska", "derivation"]]		N		maseczka	maseczka	morphynet	records	target_word
-maskowy	maskowy	J				owy:suffix	0			[["maskowy", "maska", "derivation"]]		N		maskowy	maskowy	morphynet	records	target_word
-zdopingować	zdopingować	V				z:prefix	0			[["zdopingować", "dopingować", "derivation"]]		V		zdopingować	zdopingować	morphynet	records	target_word
-ponowić	ponowić	V					0							ponowić	ponowić	morphynet	records	source_word
-żuchwowy	żuchwowy	J				owy:suffix	0			[["żuchwowy", "żuchwa", "derivation"]]		N		żuchwowy	żuchwowy	morphynet	records	target_word
-formalny	formalny	J					0							formalny	formalny	morphynet	records	source_word
-przesypać	przesypać	V				prze:prefix	0			[["przesypać", "sypać", "derivation"]]		V		przesypać	przesypać	morphynet	records	target_word
-nazwać	nazwać	V				na:prefix	0			[["nazwać", "zwać", "derivation"]]		V		nazwać	nazwać	morphynet	records	target_word
-pomidorowy	pomidorowy	J				owy:suffix	0			[["pomidorowy", "pomidor", "derivation"]]		N		pomidorowy	pomidorowy	morphynet	records	target_word
-poddawać	poddawać	V				pod:prefix	0			[["poddawać", "dawać", "derivation"]]		V		poddawać	poddawać	morphynet	records	target_word
-wierzący	wierzący	N					0							wierzący	wierzący	morphynet	records	source_word
-sens	sens	N					0							sens	sens	morphynet	records	source_word
-podzielać	podzielać	V				ać:suffix	0			[["podzielać", "podzielić", "derivation"]]		V		podzielać	podzielać	morphynet	records	target_word
-zgrzać	zgrzać	V				z:prefix	0			[["zgrzać", "grzać", "derivation"]]		V		zgrzać	zgrzać	morphynet	records	target_word
-szelma	szelma	N					0							szelma	szelma	morphynet	records	source_word
-zrozumiale	zrozumiale	R				e:suffix	0			[["zrozumiale", "zrozumiały", "derivation"]]		J		zrozumiale	zrozumiale	morphynet	records	target_word
-przybić	przybić	V				przy:prefix	0			[["przybić", "bić", "derivation"]]		V		przybić	przybić	morphynet	records	target_word
-przybić	przybić	V					0							przybić	przybić	morphynet	records	source_word
-przybić	przybić	V					0							przybić	przybić	morphynet	records	source_word
-przybić	przybić	V					0							przybić	przybić	morphynet	records	source_word
-umrzyk	umrzyk	N				yk:suffix	0			[["umrzyk", "umrzeć", "derivation"]]		V		umrzyk	umrzyk	morphynet	records	target_word
-nadpisać	nadpisać	V				nad:prefix	0			[["nadpisać", "pisać", "derivation"]]		U		nadpisać	nadpisać	morphynet	records	target_word
-gadulstwo	gadulstwo	N				stwo:suffix	0			[["gadulstwo", "gaduła", "derivation"]]		N		gadulstwo	gadulstwo	morphynet	records	target_word
-nazwać	nazwać	V					0							nazwać	nazwać	morphynet	records	source_word
-treść	treść	N					0							treść	treść	morphynet	records	source_word
-skorzystać	skorzystać	V				s:prefix	0			[["skorzystać", "korzystać", "derivation"]]		V		skorzystać	skorzystać	morphynet	records	target_word
-ewakuować	ewakuować	V					0							ewakuować	ewakuować	morphynet	records	source_word
-popleczniczka	popleczniczka	N				iczka:suffix	0			[["popleczniczka", "poplecznik", "derivation"]]		N		popleczniczka	popleczniczka	morphynet	records	target_word
-pokonać	pokonać	V					0							pokonać	pokonać	morphynet	records	source_word
-zesrywać	zesrywać	V				ywać:suffix	0			[["zesrywać", "zesrać", "derivation"]]		V		zesrywać	zesrywać	morphynet	records	target_word
-następujący	następujący	J					0							następujący	następujący	morphynet	records	source_word
-następujący	następujący	U				ący:suffix	0			[["następujący", "następować", "derivation"]]		V		następujący	następujący	morphynet	records	target_word
-parskać	parskać	V					0							parskać	parskać	morphynet	records	source_word
-niewolnictwo	niewolnictwo	N				stwo:suffix	0			[["niewolnictwo", "niewolnik", "derivation"]]		N		niewolnictwo	niewolnictwo	morphynet	records	target_word
-mandatowy	mandatowy	J				owy:suffix	0			[["mandatowy", "mandat", "derivation"]]		N		mandatowy	mandatowy	morphynet	records	target_word
-Gibraltar	Gibraltar	N					0							gibraltar	gibraltar	morphynet	records	source_word
-Gibraltar	Gibraltar	N					0							gibraltar	gibraltar	morphynet	records	source_word
-instrumentalny	instrumentalny	J				alny:suffix	0			[["instrumentalny", "instrument", "derivation"]]		N		instrumentalny	instrumentalny	morphynet	records	target_word
-kawosz	kawosz	N				osz:suffix	0			[["kawosz", "kawa", "derivation"]]		N		kawosz	kawosz	morphynet	records	target_word
-rebus	rebus	V					0							rebus	rebus	morphynet	records	source_word
-manager	manager	N					0							manager	manager	morphynet	records	source_word
-manager	manager	N					0							manager	manager	morphynet	records	source_word
-manager	manager	N					0							manager	manager	morphynet	records	source_word
-Ghana	Ghana	N					0							ghana	ghana	morphynet	records	source_word
-Ghana	Ghana	N					0							ghana	ghana	morphynet	records	source_word
-nadpisać	nadpisać	V				nad:prefix	0			[["nadpisać", "pisać", "derivation"]]		V		nadpisać	nadpisać	morphynet	records	target_word
-pomocny	pomocny	J				ny:suffix	0			[["pomocny", "pomoc", "derivation"]]		N		pomocny	pomocny	morphynet	records	target_word
-znaczący	znaczący	J				ący:suffix	0			[["znaczący", "znaczyć", "derivation"]]		V		znaczący	znaczący	morphynet	records	target_word
-foka	foka	N					0							foka	foka	morphynet	records	source_word
-adwokat	adwokat	N					0							adwokat	adwokat	morphynet	records	source_word
-adwokat	adwokat	N					0							adwokat	adwokat	morphynet	records	source_word
-adwokat	adwokat	N					0							adwokat	adwokat	morphynet	records	source_word
-adwokat	adwokat	N					0							adwokat	adwokat	morphynet	records	source_word
-adwokat	adwokat	N					0							adwokat	adwokat	morphynet	records	source_word
-kołchoz	kołchoz	N					0							kołchoz	kołchoz	morphynet	records	source_word
-kołchoz	kołchoz	N					0							kołchoz	kołchoz	morphynet	records	source_word
-kołchoz	kołchoz	N					0							kołchoz	kołchoz	morphynet	records	source_word
-świerzbowy	świerzbowy	J				owy:suffix	0			[["świerzbowy", "świerzb", "derivation"]]		N		świerzbowy	świerzbowy	morphynet	records	target_word
-rozstrzelać	rozstrzelać	V				roz:prefix	0			[["rozstrzelać", "strzelać", "derivation"]]		V		rozstrzelać	rozstrzelać	morphynet	records	target_word
-laurowy	laurowy	J				owy:suffix	0			[["laurowy", "laur", "derivation"]]		N		laurowy	laurowy	morphynet	records	target_word
-tokaj	tokaj	N					0							tokaj	tokaj	morphynet	records	source_word
-skansenowy	skansenowy	J				owy:suffix	0			[["skansenowy", "skansen", "derivation"]]		N		skansenowy	skansenowy	morphynet	records	target_word
-Zającowa	Zającowa	N				owa:suffix	0			[["Zającowa", "Zając", "derivation"]]		N		zającowa	zającowa	morphynet	records	target_word
-anarchokapitalizm	anarchokapitalizm	N					0							anarchokapitalizm	anarchokapitalizm	morphynet	records	source_word
-obruszyć	obruszyć	V				ob:prefix	0			[["obruszyć", "ruszyć", "derivation"]]		V		obruszyć	obruszyć	morphynet	records	target_word
-treść	treść	N					0							treść	treść	morphynet	records	source_word
-czynszówka	czynszówka	N				ówka:suffix	0			[["czynszówka", "czynsz", "derivation"]]		N		czynszówka	czynszówka	morphynet	records	target_word
-pośrednik	pośrednik	N					0							pośrednik	pośrednik	morphynet	records	source_word
-pośrednik	pośrednik	N					0							pośrednik	pośrednik	morphynet	records	source_word
-bezcenny	bezcenny	J				bez:prefix	0			[["bezcenny", "cenny", "derivation"]]		J		bezcenny	bezcenny	morphynet	records	target_word
-Kosztowniakowa	Kosztowniakowa	N				owa:suffix	0			[["Kosztowniakowa", "Kosztowniak", "derivation"]]		N		kosztowniakowa	kosztowniakowa	morphynet	records	target_word
-dydaktyczny	dydaktyczny	J					0							dydaktyczny	dydaktyczny	morphynet	records	source_word
-światłocień	światłocień	N					0							światłocień	światłocień	morphynet	records	source_word
-bezzasadność	bezzasadność	N				ość:suffix	0			[["bezzasadność", "bezzasadny", "derivation"]]		J		bezzasadność	bezzasadność	morphynet	records	target_word
-eliminacja	eliminacja	N					0							eliminacja	eliminacja	morphynet	records	source_word
-dydaktyczny	dydaktyczny	J				ny:suffix	0			[["dydaktyczny", "dydaktyka", "derivation"]]		N		dydaktyczny	dydaktyczny	morphynet	records	target_word
-przekorny	przekorny	J					0							przekorny	przekorny	morphynet	records	source_word
-muszelkowaty	muszelkowaty	J				owaty:suffix	0			[["muszelkowaty", "muszelka", "derivation"]]		N		muszelkowaty	muszelkowaty	morphynet	records	target_word
-Gierlach	Gierlach	N					0							gierlach	gierlach	morphynet	records	source_word
-idyllik	idyllik	N				ik:suffix	0			[["idyllik", "idylla", "derivation"]]		N		idyllik	idyllik	morphynet	records	target_word
-konsola	konsola	N					0							konsola	konsola	morphynet	records	source_word
-akt	akt	N					0							akt	akt	morphynet	records	source_word
-nazwać	nazwać	V				ać:suffix	0			[["nazwać", "nazwa", "derivation"]]		N		nazwać	nazwać	morphynet	records	target_word
-polon	polon	N					0							polon	polon	morphynet	records	source_word
-kwestionować	kwestionować	V				ować:suffix	0			[["kwestionować", "kwestia", "derivation"]]		N		kwestionować	kwestionować	morphynet	records	target_word
-wigiliowy	wigiliowy	J				owy:suffix	0			[["wigiliowy", "wigilia", "derivation"]]		N		wigiliowy	wigiliowy	morphynet	records	target_word
-bibliotekarstwo	bibliotekarstwo	N				stwo:suffix	0			[["bibliotekarstwo", "bibliotekarz", "derivation"]]		N		bibliotekarstwo	bibliotekarstwo	morphynet	records	target_word
-antysemityzm	antysemityzm	N				yzm:suffix	0			[["antysemityzm", "antysemita", "derivation"]]		N		antysemityzm	antysemityzm	morphynet	records	target_word
-wzgórzowy	wzgórzowy	J				owy:suffix	0			[["wzgórzowy", "wzgórze", "derivation"]]		N		wzgórzowy	wzgórzowy	morphynet	records	target_word
-grzybica	grzybica	N					0							grzybica	grzybica	morphynet	records	source_word
-podoić	podoić	V				po:prefix	0			[["podoić", "doić", "derivation"]]		V		podoić	podoić	morphynet	records	target_word
-burmistrzować	burmistrzować	V				ować:suffix	0			[["burmistrzować", "burmistrz", "derivation"]]		N		burmistrzować	burmistrzować	morphynet	records	target_word
-amidystyczny	amidystyczny	J				yczny:suffix	0			[["amidystyczny", "amidyzm", "derivation"]]		N		amidystyczny	amidystyczny	morphynet	records	target_word
-anortytowy	anortytowy	J				owy:suffix	0			[["anortytowy", "anortyt", "derivation"]]		N		anortytowy	anortytowy	morphynet	records	target_word
-arcydzięglowy	arcydzięglowy	J				owy:suffix	0			[["arcydzięglowy", "arcydzięgiel", "derivation"]]		N		arcydzięglowy	arcydzięglowy	morphynet	records	target_word
-jachtingowy	jachtingowy	J				owy:suffix	0			[["jachtingowy", "jachting", "derivation"]]		N		jachtingowy	jachtingowy	morphynet	records	target_word
-bezprogramowy	bezprogramowy	J					0							bezprogramowy	bezprogramowy	morphynet	records	source_word
-Biafrańczyk	Biafrańczyk	N				czyk:suffix	0			[["Biafrańczyk", "Biafra", "derivation"]]		N		biafrańczyk	biafrańczyk	morphynet	records	target_word
-słotliwy	słotliwy	J				liwy:suffix	0			[["słotliwy", "słota", "derivation"]]		N		słotliwy	słotliwy	morphynet	records	target_word
-turbanik	turbanik	N				ik:suffix	0			[["turbanik", "turban", "derivation"]]		N		turbanik	turbanik	morphynet	records	target_word
-kraterek	kraterek	N				ek:suffix	0			[["kraterek", "krater", "derivation"]]		N		kraterek	kraterek	morphynet	records	target_word
-redaktorunio	redaktorunio	N				unio:suffix	0			[["redaktorunio", "redaktor", "derivation"]]		N		redaktorunio	redaktorunio	morphynet	records	target_word
-deistka	deistka	N				ka:suffix	0			[["deistka", "deista", "derivation"]]		N		deistka	deistka	morphynet	records	target_word
-formalny	formalny	J				alny:suffix	0			[["formalny", "forma", "derivation"]]		N		formalny	formalny	morphynet	records	target_word
-patriarcha	patriarcha	N					0							patriarcha	patriarcha	morphynet	records	source_word
-patriarcha	patriarcha	N					0							patriarcha	patriarcha	morphynet	records	source_word
-patriarcha	patriarcha	N					0							patriarcha	patriarcha	morphynet	records	source_word
-patriarcha	patriarcha	N					0							patriarcha	patriarcha	morphynet	records	source_word
-triadyczny	triadyczny	J				yczny:suffix	0			[["triadyczny", "triada", "derivation"]]		N		triadyczny	triadyczny	morphynet	records	target_word
-passus	passus	N					0							passus	passus	morphynet	records	source_word
-passusik	passusik	N				ik:suffix	0			[["passusik", "passus", "derivation"]]		N		passusik	passusik	morphynet	records	target_word
-japońszczyzna	japońszczyzna	N				yzna:suffix	0			[["japońszczyzna", "japoński", "derivation"]]		J		japońszczyzna	japońszczyzna	morphynet	records	target_word
-maseczka	maseczka	N				eczka:suffix	0			[["maseczka", "maska", "derivation"]]		N		maseczka	maseczka	morphynet	records	target_word
-sens	sens	N					0							sens	sens	morphynet	records	source_word
-sens	sens	N					0							sens	sens	morphynet	records	source_word
-akt	akt	N					0							akt	akt	morphynet	records	source_word
-przyprawiony	przyprawiony	J				ony:suffix	0			[["przyprawiony", "przyprawiać", "derivation"]]		V		przyprawiony	przyprawiony	morphynet	records	target_word
-górniczka	górniczka	N				ka:suffix	0			[["górniczka", "górnik", "derivation"]]		N		górniczka	górniczka	morphynet	records	target_word
-prawiczek	prawiczek	N				iczek:suffix	0			[["prawiczek", "prawy", "derivation"]]		J		prawiczek	prawiczek	morphynet	records	target_word
-zajefajnie	zajefajnie	R				ie:suffix	0			[["zajefajnie", "zajefajny", "derivation"]]		J		zajefajnie	zajefajnie	morphynet	records	target_word
-płużny	płużny	J				ny:suffix	0			[["płużny", "pług", "derivation"]]		N		płużny	płużny	morphynet	records	target_word
-prymityw	prymityw	N					0							prymityw	prymityw	morphynet	records	source_word
-prymityw	prymityw	N					0							prymityw	prymityw	morphynet	records	source_word
-prymityw	prymityw	N					0							prymityw	prymityw	morphynet	records	source_word
-prymityw	prymityw	N					0							prymityw	prymityw	morphynet	records	source_word
-diadem	diadem	N					0							diadem	diadem	morphynet	records	source_word
-apijka	apijka	N				ka:suffix	0			[["apijka", "apijczyk", "derivation"]]		N		apijka	apijka	morphynet	records	target_word
-honiaranka	honiaranka	N				ka:suffix	0			[["honiaranka", "honiarańczyk", "derivation"]]		N		honiaranka	honiaranka	morphynet	records	target_word
-niewolnictwo	niewolnictwo	N				ctwo:suffix	0			[["niewolnictwo", "niewolnik", "derivation"]]		N		niewolnictwo	niewolnictwo	morphynet	records	target_word
-afrykańskość	afrykańskość	N				ość:suffix	0			[["afrykańskość", "afrykański", "derivation"]]		J		afrykańskość	afrykańskość	morphynet	records	target_word
-ostrzegawczy	ostrzegawczy	J				czy:suffix	0			[["ostrzegawczy", "ostrzegać", "derivation"]]		V		ostrzegawczy	ostrzegawczy	morphynet	records	target_word
-eliminacja	eliminacja	N				cja:suffix	0			[["eliminacja", "eliminować", "derivation"]]		V		eliminacja	eliminacja	morphynet	records	target_word
-pokazywać	pokazywać	V				ywać:suffix	0			[["pokazywać", "pokazać", "derivation"]]		V		pokazywać	pokazywać	morphynet	records	target_word
-przybić	przybić	V					0							przybić	przybić	morphynet	records	source_word
-pokonać	pokonać	V					0							pokonać	pokonać	morphynet	records	source_word
-akceptacja	akceptacja	N				cja:suffix	0			[["akceptacja", "akceptować", "derivation"]]		V		akceptacja	akceptacja	morphynet	records	target_word
-konserwować	konserwować	V					0							konserwować	konserwować	morphynet	records	source_word
-konserwować	konserwować	V					0							konserwować	konserwować	morphynet	records	source_word
-konserwować	konserwować	V					0							konserwować	konserwować	morphynet	records	source_word
-Melchior	Melchior	N					0							melchior	melchior	morphynet	records	source_word
-Melchior	Melchior	N					0							melchior	melchior	morphynet	records	source_word
-Melchior	Melchior	N					0							melchior	melchior	morphynet	records	source_word
-Melchior	Melchior	N					0							melchior	melchior	morphynet	records	source_word
-Melchior	Melchior	N					0							melchior	melchior	morphynet	records	source_word
-Gabriela	Gabriela	N				a:suffix	0			[["Gabriela", "Gabriel", "derivation"]]		N		gabriela	gabriela	morphynet	records	target_word
-emocjonowanie	emocjonowanie	N				anie:suffix	0			[["emocjonowanie", "emocjonować", "derivation"]]		V		emocjonowanie	emocjonowanie	morphynet	records	target_word
-wiązkowy	wiązkowy	J				owy:suffix	0			[["wiązkowy", "wiązka", "derivation"]]		N		wiązkowy	wiązkowy	morphynet	records	target_word
-długopisik	długopisik	N				ik:suffix	0			[["długopisik", "długopis", "derivation"]]		N		długopisik	długopisik	morphynet	records	target_word
-cyberprzestrzeń	cyberprzestrzeń	N					0							cyberprzestrzeń	cyberprzestrzeń	morphynet	records	source_word
-uszczęśliwienie	uszczęśliwienie	N				enie:suffix	0			[["uszczęśliwienie", "uszczęśliwić", "derivation"]]		V		uszczęśliwienie	uszczęśliwienie	morphynet	records	target_word
-pokazywać	pokazywać	V					0							pokazywać	pokazywać	morphynet	records	source_word
-hymenopterologia	hymenopterologia	N					0							hymenopterologia	hymenopterologia	morphynet	records	source_word
-nagrzanie	nagrzanie	N				anie:suffix	0			[["nagrzanie", "nagrzać", "derivation"]]		V		nagrzanie	nagrzanie	morphynet	records	target_word
-sygnalista	sygnalista	N				ista:suffix	0			[["sygnalista", "sygnał", "derivation"]]		N		sygnalista	sygnalista	morphynet	records	target_word
-dyktować	dyktować	V				ować:suffix	0			[["dyktować", "dyktat", "derivation"]]		N		dyktować	dyktować	morphynet	records	target_word
-mazowiecki	mazowiecki	J					0							mazowiecki	mazowiecki	morphynet	records	source_word
-kwestionować	kwestionować	V					0							kwestionować	kwestionować	morphynet	records	source_word
-kwestionować	kwestionować	V					0							kwestionować	kwestionować	morphynet	records	source_word
-wędliniarnia	wędliniarnia	N				arnia:suffix	0			[["wędliniarnia", "wędlina", "derivation"]]		N		wędliniarnia	wędliniarnia	morphynet	records	target_word
-jedwabnik	jedwabnik	N					0							jedwabnik	jedwabnik	morphynet	records	source_word
-jedwabnik	jedwabnik	N					0							jedwabnik	jedwabnik	morphynet	records	source_word
-kreatywny	kreatywny	J					0							kreatywny	kreatywny	morphynet	records	source_word
-zagrodniczy	zagrodniczy	J				czy:suffix	0			[["zagrodniczy", "zagroda", "derivation"]]		N		zagrodniczy	zagrodniczy	morphynet	records	target_word
-kadzielniczka	kadzielniczka	N				ka:suffix	0			[["kadzielniczka", "kadzielnica", "derivation"]]		N		kadzielniczka	kadzielniczka	morphynet	records	target_word
-swatka	swatka	N				ka:suffix	0			[["swatka", "swat", "derivation"]]		N		swatka	swatka	morphynet	records	target_word
-koronkarz	koronkarz	N				arz:suffix	0			[["koronkarz", "koronka", "derivation"]]		N		koronkarz	koronkarz	morphynet	records	target_word
-stuletni	stuletni	J					0							stuletni	stuletni	morphynet	records	source_word
-przytośtanie	przytośtanie	N				anie:suffix	0			[["przytośtanie", "przytośtać", "derivation"]]		V		przytośtanie	przytośtanie	morphynet	records	target_word
-pomidorowy	pomidorowy	J					0							pomidorowy	pomidorowy	morphynet	records	source_word
-piwoniowaty	piwoniowaty	J				owaty:suffix	0			[["piwoniowaty", "piwonia", "derivation"]]		N		piwoniowaty	piwoniowaty	morphynet	records	target_word
-blondyna	blondyna	N				a:suffix	0			[["blondyna", "blondyn", "derivation"]]		N		blondyna	blondyna	morphynet	records	target_word
-pośrednik	pośrednik	N				nik:suffix	0			[["pośrednik", "pośredni", "derivation"]]		J		pośrednik	pośrednik	morphynet	records	target_word
-powracanie	powracanie	N				anie:suffix	0			[["powracanie", "powracać", "derivation"]]		V		powracanie	powracanie	morphynet	records	target_word
-wesolutki	wesolutki	J					0							wesolutki	wesolutki	morphynet	records	source_word
-słabiusieńki	słabiusieńki	J					0							słabiusieńki	słabiusieńki	morphynet	records	source_word
-przenośnie	przenośnie	R				ie:suffix	0			[["przenośnie", "przenośny", "derivation"]]		J		przenośnie	przenośnie	morphynet	records	target_word
-opłakany	opłakany	J					0							opłakany	opłakany	morphynet	records	source_word
-prawiczek	prawiczek	N				ek:suffix	0			[["prawiczek", "prawica", "derivation"]]		N		prawiczek	prawiczek	morphynet	records	target_word
-Martynikańczyk	Martynikańczyk	N				czyk:suffix	0			[["Martynikańczyk", "Martynika", "derivation"]]		N		martynikańczyk	martynikańczyk	morphynet	records	target_word
-wytrzebić	wytrzebić	V					0							wytrzebić	wytrzebić	morphynet	records	source_word
-opłakany	opłakany	J				any:suffix	0			[["opłakany", "opłakać", "derivation"]]		V		opłakany	opłakany	morphynet	records	target_word
-błazen	błazen	N					0							błazen	błazen	morphynet	records	source_word
-błazen	błazen	N					0							błazen	błazen	morphynet	records	source_word
-błazen	błazen	N					0							błazen	błazen	morphynet	records	source_word
-błazen	błazen	N					0							błazen	błazen	morphynet	records	source_word
-błazen	błazen	N					0							błazen	błazen	morphynet	records	source_word
-obezwładnianie	obezwładnianie	N				anie:suffix	0			[["obezwładnianie", "obezwładniać", "derivation"]]		V		obezwładnianie	obezwładnianie	morphynet	records	target_word
-akceptacja	akceptacja	N					0							akceptacja	akceptacja	morphynet	records	source_word
-zębodół	zębodół	N					0							zębodół	zębodół	morphynet	records	source_word
-drachmowy	drachmowy	J				owy:suffix	0			[["drachmowy", "drachma", "derivation"]]		N		drachmowy	drachmowy	morphynet	records	target_word
-nosowość	nosowość	N				ość:suffix	0			[["nosowość", "nosowy", "derivation"]]		J		nosowość	nosowość	morphynet	records	target_word
-juhaski	juhaski	J				ki:suffix	0			[["juhaski", "juhas", "derivation"]]		N		juhaski	juhaski	morphynet	records	target_word
-pąsowienie	pąsowienie	N				enie:suffix	0			[["pąsowienie", "pąsowieć", "derivation"]]		V		pąsowienie	pąsowienie	morphynet	records	target_word
-formalny	formalny	J					0							formalny	formalny	morphynet	records	source_word
-formalny	formalny	J					0							formalny	formalny	morphynet	records	source_word
-formalny	formalny	J					0							formalny	formalny	morphynet	records	source_word
-niekonkluzywnie	niekonkluzywnie	R				ie:suffix	0			[["niekonkluzywnie", "niekonkluzywny", "derivation"]]		J		niekonkluzywnie	niekonkluzywnie	morphynet	records	target_word
-kaliszanka	kaliszanka	N				ka:suffix	0			[["kaliszanka", "kaliszanin", "derivation"]]		N		kaliszanka	kaliszanka	morphynet	records	target_word
-Chodelica	Chodelica	N				ica:suffix	0			[["Chodelica", "Chodel", "derivation"]]		N		chodelica	chodelica	morphynet	records	target_word
-pałowanie	pałowanie	N					0							pałowanie	pałowanie	morphynet	records	source_word
-pałowanie	pałowanie	N					0							pałowanie	pałowanie	morphynet	records	source_word
-ostrzegawczy	ostrzegawczy	J					0							ostrzegawczy	ostrzegawczy	morphynet	records	source_word
-znaczący	znaczący	J					0							znaczący	znaczący	morphynet	records	source_word
-poddawać	poddawać	V					0							poddawać	poddawać	morphynet	records	source_word
-sygnalista	sygnalista	N					0							sygnalista	sygnalista	morphynet	records	source_word
-konsola	konsola	N					0							konsola	konsola	morphynet	records	source_word
-ewakuować	ewakuować	V					0							ewakuować	ewakuować	morphynet	records	source_word
-ewakuować	ewakuować	V					0							ewakuować	ewakuować	morphynet	records	source_word
-wytrzebić	wytrzebić	V				wy:prefix	0			[["wytrzebić", "trzebić", "derivation"]]		V		wytrzebić	wytrzebić	morphynet	records	target_word
-pałowanie	pałowanie	N				anie:suffix	0			[["pałowanie", "pałować", "derivation"]]		V		pałowanie	pałowanie	morphynet	records	target_word
-pralnica	pralnica	N				ca:suffix	0			[["pralnica", "pralnia", "derivation"]]		N		pralnica	pralnica	morphynet	records	target_word
-postumencik	postumencik	N				ik:suffix	0			[["postumencik", "postument", "derivation"]]		N		postumencik	postumencik	morphynet	records	target_word
-konserwować	konserwować	V				ować:suffix	0			[["konserwować", "konserwa", "derivation"]]		N		konserwować	konserwować	morphynet	records	target_word
-zaraza	zaraza	N					0							zaraza	zaraza	morphynet	records	source_word
-zaraza	zaraza	N					0							zaraza	zaraza	morphynet	records	source_word
-dydaktyczny	dydaktyczny	J					0							dydaktyczny	dydaktyczny	morphynet	records	source_word
-kamerowanie	kamerowanie	N				anie:suffix	0			[["kamerowanie", "kamerować", "derivation"]]		V		kamerowanie	kamerowanie	morphynet	records	target_word
-ekstrakcja	ekstrakcja	N					0							ekstrakcja	ekstrakcja	morphynet	records	source_word
-pomocny	pomocny	J					0							pomocny	pomocny	morphynet	records	source_word
-pomocny	pomocny	J					0							pomocny	pomocny	morphynet	records	source_word
-pomocny	pomocny	J					0							pomocny	pomocny	morphynet	records	source_word
-zrażanie	zrażanie	N				anie:suffix	0			[["zrażanie", "zrażać", "derivation"]]		V		zrażanie	zrażanie	morphynet	records	target_word
-foliak	foliak	N				ak:suffix	0			[["foliak", "folia", "derivation"]]		N		foliak	foliak	morphynet	records	target_word
-gadulstwo	gadulstwo	N					0							gadulstwo	gadulstwo	morphynet	records	source_word
-kawosz	kawosz	N					0							kawosz	kawosz	morphynet	records	source_word
-wymuszanie	wymuszanie	N				anie:suffix	0			[["wymuszanie", "wymuszać", "derivation"]]		V		wymuszanie	wymuszanie	morphynet	records	target_word
-rozstrzelać	rozstrzelać	V				ać:suffix	0			[["rozstrzelać", "rozstrzelić", "derivation"]]		V		rozstrzelać	rozstrzelać	morphynet	records	target_word
-przesypywanie	przesypywanie	N				anie:suffix	0			[["przesypywanie", "przesypywać", "derivation"]]		V		przesypywanie	przesypywanie	morphynet	records	target_word
-tromtadracki	tromtadracki	J				cki:suffix	0			[["tromtadracki", "tromtadracja", "derivation"]]		N		tromtadracki	tromtadracki	morphynet	records	target_word
-kilówka	kilówka	N				ka:suffix	0			[["kilówka", "kilowy", "derivation"]]		J		kilówka	kilówka	morphynet	records	target_word
-blondyna	blondyna	N					0							blondyna	blondyna	morphynet	records	source_word
-chłopięcość	chłopięcość	N				ość:suffix	0			[["chłopięcość", "chłopięcy", "derivation"]]		J		chłopięcość	chłopięcość	morphynet	records	target_word
-rozpieczętowanie	rozpieczętowanie	N				roz:prefix	0			[["rozpieczętowanie", "pieczętowanie", "derivation"]]		N		rozpieczętowanie	rozpieczętowanie	morphynet	records	target_word
-rozpaczanie	rozpaczanie	N				anie:suffix	0			[["rozpaczanie", "rozpaczać", "derivation"]]		V		rozpaczanie	rozpaczanie	morphynet	records	target_word
-cepeliowy	cepeliowy	J				owy:suffix	0			[["cepeliowy", "cepelia", "derivation"]]		N		cepeliowy	cepeliowy	morphynet	records	target_word
-dialektyk	dialektyk	N					0							dialektyk	dialektyk	morphynet	records	source_word
-dialektyk	dialektyk	N					0							dialektyk	dialektyk	morphynet	records	source_word
-ćwierkliwy	ćwierkliwy	J				liwy:suffix	0			[["ćwierkliwy", "ćwierkać", "derivation"]]		V		ćwierkliwy	ćwierkliwy	morphynet	records	target_word
-pośrednik	pośrednik	N					0							pośrednik	pośrednik	morphynet	records	source_word
-bilbilowiec	bilbilowiec	N				owiec:suffix	0			[["bilbilowiec", "bilbil", "derivation"]]		N		bilbilowiec	bilbilowiec	morphynet	records	target_word
-huraoptymistyczny	huraoptymistyczny	J				yczny:suffix	0			[["huraoptymistyczny", "huraoptymizm", "derivation"]]		N		huraoptymistyczny	huraoptymistyczny	morphynet	records	target_word
-lichtarz	lichtarz	N					0							lichtarz	lichtarz	morphynet	records	source_word
-Alaskijka	Alaskijka	N				ka:suffix	0			[["Alaskijka", "Alaskijczyk", "derivation"]]		N		alaskijka	alaskijka	morphynet	records	target_word
-grabieżyć	grabieżyć	V					0							grabieżyć	grabieżyć	morphynet	records	source_word
-Rusłan	Rusłan	N					0							rusłan	rusłan	morphynet	records	source_word
-nieupupianie	nieupupianie	N				nie:prefix	0			[["nieupupianie", "upupianie", "derivation"]]		N		nieupupianie	nieupupianie	morphynet	records	target_word
-nienarajanie	nienarajanie	N				nie:prefix	0			[["nienarajanie", "narajanie", "derivation"]]		N		nienarajanie	nienarajanie	morphynet	records	target_word
-piankowanie	piankowanie	N					0							piankowanie	piankowanie	morphynet	records	source_word
-pudełkowanie	pudełkowanie	N					0							pudełkowanie	pudełkowanie	morphynet	records	source_word
-dystrybutor	dystrybutor	N					0							dystrybutor	dystrybutor	morphynet	records	source_word
-ciemięga	ciemięga	N					0							ciemięga	ciemięga	morphynet	records	source_word
-Gryf	Gryf	N					0							gryf	gryf	morphynet	records	source_word
-Gryf	Gryf	N					0							gryf	gryf	morphynet	records	source_word
-Kemoszowy	Kemoszowy	J				owy:suffix	0			[["Kemoszowy", "Kemosz", "derivation"]]		N		kemoszowy	kemoszowy	morphynet	records	target_word
-Boromeuszek	Boromeuszek	N				ek:suffix	0			[["Boromeuszek", "Boromeusz", "derivation"]]		N		boromeuszek	boromeuszek	morphynet	records	target_word
-antyserbskość	antyserbskość	N				ość:suffix	0			[["antyserbskość", "antyserbski", "derivation"]]		J		antyserbskość	antyserbskość	morphynet	records	target_word
-instrumentalny	instrumentalny	J					0							instrumentalny	instrumentalny	morphynet	records	source_word
-dekliczek	dekliczek	N				ek:suffix	0			[["dekliczek", "deklik", "derivation"]]		N		dekliczek	dekliczek	morphynet	records	target_word
-poturczeniec	poturczeniec	N				iec:suffix	0			[["poturczeniec", "poturczenie", "derivation"]]		N		poturczeniec	poturczeniec	morphynet	records	target_word
-przelotnie	przelotnie	R				ie:suffix	0			[["przelotnie", "przelotny", "derivation"]]		J		przelotnie	przelotnie	morphynet	records	target_word
-frasować	frasować	V					0							frasować	frasować	morphynet	records	source_word
-skorzystać	skorzystać	V					0							skorzystać	skorzystać	morphynet	records	source_word
-wierzący	wierzący	N					0							wierzący	wierzący	morphynet	records	source_word
-szlamik	szlamik	N				ik:suffix	0			[["szlamik", "szlam", "derivation"]]		N		szlamik	szlamik	morphynet	records	target_word
-dyktować	dyktować	V					0							dyktować	dyktować	morphynet	records	source_word
-dyktować	dyktować	V					0							dyktować	dyktować	morphynet	records	source_word
-dyktować	dyktować	V					0							dyktować	dyktować	morphynet	records	source_word
-tekturka	tekturka	N				ka:suffix	0			[["tekturka", "tektura", "derivation"]]		N		tekturka	tekturka	morphynet	records	target_word
-zbieżność	zbieżność	N				ość:suffix	0			[["zbieżność", "zbieżny", "derivation"]]		J		zbieżność	zbieżność	morphynet	records	target_word
-następujący	następujący	J					0							następujący	następujący	morphynet	records	source_word
-tromtadracki	tromtadracki	J					0							tromtadracki	tromtadracki	morphynet	records	source_word
-uklepywać	uklepywać	V				ywać:suffix	0			[["uklepywać", "uklepać", "derivation"]]		V		uklepywać	uklepywać	morphynet	records	target_word
-grzybica	grzybica	N					0							grzybica	grzybica	morphynet	records	source_word
-konstancinianka	konstancinianka	N				ka:suffix	0			[["konstancinianka", "konstancinianin", "derivation"]]		N		konstancinianka	konstancinianka	morphynet	records	target_word
-zamian	zamian	N					0							zamian	zamian	morphynet	records	source_word
-blefowanie	blefowanie	N				anie:suffix	0			[["blefowanie", "blefować", "derivation"]]		V		blefowanie	blefowanie	morphynet	records	target_word
-zaczepność	zaczepność	N				ość:suffix	0			[["zaczepność", "zaczepny", "derivation"]]		J		zaczepność	zaczepność	morphynet	records	target_word
-Turenia	Turenia	N					0							turenia	turenia	morphynet	records	source_word
-Turenia	Turenia	N					0							turenia	turenia	morphynet	records	source_word
-syntetyk	syntetyk	N					0							syntetyk	syntetyk	morphynet	records	source_word
-rozstrzelać	rozstrzelać	V					0							rozstrzelać	rozstrzelać	morphynet	records	source_word
-barwiarstwo	barwiarstwo	N				stwo:suffix	0			[["barwiarstwo", "barwiarski", "derivation"]]		J		barwiarstwo	barwiarstwo	morphynet	records	target_word
-firlejanin	firlejanin	N					0							firlejanin	firlejanin	morphynet	records	source_word
-ignacowianin	ignacowianin	N					0							ignacowianin	ignacowianin	morphynet	records	source_word
-preawizować	preawizować	V				ować:suffix	0			[["preawizować", "preawizacja", "derivation"]]		N		preawizować	preawizować	morphynet	records	target_word
-foliak	foliak	N					0							foliak	foliak	morphynet	records	source_word
-orenburski	orenburski	J					0							orenburski	orenburski	morphynet	records	source_word
-mielnianka	mielnianka	N				ka:suffix	0			[["mielnianka", "mielnianin", "derivation"]]		N		mielnianka	mielnianka	morphynet	records	target_word
-agregatownia	agregatownia	N				nia:suffix	0			[["agregatownia", "agregatować", "derivation"]]		V		agregatownia	agregatownia	morphynet	records	target_word
-Oldenburka	Oldenburka	N				ka:suffix	0			[["Oldenburka", "Oldenburczyk", "derivation"]]		N		oldenburka	oldenburka	morphynet	records	target_word
-oldenburka	oldenburka	N				ka:suffix	0			[["oldenburka", "oldenburczyk", "derivation"]]		N		oldenburka	oldenburka	morphynet	records	target_word
-słowakofilstwo	słowakofilstwo	N				stwo:suffix	0			[["słowakofilstwo", "słowakofilski", "derivation"]]		J		słowakofilstwo	słowakofilstwo	morphynet	records	target_word
-domaganie	domaganie	N				anie:suffix	0			[["domaganie", "domagać", "derivation"]]		V		domaganie	domaganie	morphynet	records	target_word
-szelma	szelma	N					0							szelma	szelma	morphynet	records	source_word
-szelma	szelma	N					0							szelma	szelma	morphynet	records	source_word
-szelma	szelma	N					0							szelma	szelma	morphynet	records	source_word
-popleczniczka	popleczniczka	N				ka:suffix	0			[["popleczniczka", "poplecznik", "derivation"]]		N		popleczniczka	popleczniczka	morphynet	records	target_word
-przegubny	przegubny	J				ny:suffix	0			[["przegubny", "przegub", "derivation"]]		N		przegubny	przegubny	morphynet	records	target_word
-kłak	kłak	N					0							kłak	kłak	morphynet	records	source_word
-karaim	karaim	N					0							karaim	karaim	morphynet	records	source_word
-karaim	karaim	N					0							karaim	karaim	morphynet	records	source_word
-karaim	karaim	N					0							karaim	karaim	morphynet	records	source_word
-szahidka	szahidka	N				ka:suffix	0			[["szahidka", "szahid", "derivation"]]		N		szahidka	szahidka	morphynet	records	target_word
-moralistyczny	moralistyczny	J				ny:suffix	0			[["moralistyczny", "moralistyka", "derivation"]]		N		moralistyczny	moralistyczny	morphynet	records	target_word
-futerbachowy	futerbachowy	J				owy:suffix	0			[["futerbachowy", "futerbach", "derivation"]]		N		futerbachowy	futerbachowy	morphynet	records	target_word
-węgorzewianin	węgorzewianin	N					0							węgorzewianin	węgorzewianin	morphynet	records	source_word
-pabianiczanka	pabianiczanka	N				ka:suffix	0			[["pabianiczanka", "pabianiczanin", "derivation"]]		N		pabianiczanka	pabianiczanka	morphynet	records	target_word
-przekorny	przekorny	J				ny:suffix	0			[["przekorny", "przekór", "derivation"]]		N		przekorny	przekorny	morphynet	records	target_word
-legalista	legalista	N				ista:suffix	0			[["legalista", "legalizm", "derivation"]]		N		legalista	legalista	morphynet	records	target_word
-chrypliwość	chrypliwość	N				ość:suffix	0			[["chrypliwość", "chrypliwy", "derivation"]]		J		chrypliwość	chrypliwość	morphynet	records	target_word
+mięsień	mięsień	N				eń:suffix	0			[["mięsień", "mięso", "derivation"]]		N		mięsień	mięsień	morphynet	records	target_word
+dziadek	dziadek	N				ek:suffix	0			[["dziadek", "dziad", "derivation"]]		N		dziadek	dziadek	morphynet	records	target_word
+uważny	uważny	J				ny:suffix	0			[["uważny", "uwaga", "derivation"]]		N		uważny	uważny	morphynet	records	target_word
+uważny	uważny	J					0							uważny	uważny	morphynet	records	source_word
+dziadek	dziadek	N					0							dziadek	dziadek	morphynet	records	source_word
+mięsień	mięsień	N					0							mięsień	mięsień	morphynet	records	source_word
+mililitr	mililitr	N				mili:prefix	0			[["mililitr", "litr", "derivation"]]		N		mililitr	mililitr	morphynet	records	target_word
+Biegoń	Biegoń	N				oń:suffix	0			[["Biegoń", "bieg", "derivation"]]		N		biegoń	biegoń	morphynet	records	target_word
+dziadek	dziadek	N					0							dziadek	dziadek	morphynet	records	source_word
+ćpać	ćpać	V					0							ćpać	ćpać	morphynet	records	source_word
+prababka	prababka	N				pra:prefix	0			[["prababka", "babka", "derivation"]]		N		prababka	prababka	morphynet	records	target_word
+mięsień	mięsień	N					0							mięsień	mięsień	morphynet	records	source_word
+ćpać	ćpać	V					0							ćpać	ćpać	morphynet	records	source_word
+jankes	jankes	N					0							jankes	jankes	morphynet	records	source_word
+liściak	liściak	N				ak:suffix	0			[["liściak", "liść", "derivation"]]		N		liściak	liściak	morphynet	records	target_word
+sowietologia	sowietologia	N				logia:suffix	0			[["sowietologia", "Sowiet", "derivation"]]		N		sowietologia	sowietologia	morphynet	records	target_word
+sowietologia	sowietologia	N					0							sowietologia	sowietologia	morphynet	records	source_word
+jankes	jankes	N					0							jankes	jankes	morphynet	records	source_word
+Jankes	Jankes	N					0							jankes	jankes	morphynet	records	source_word
+łono	łono	N					0							łono	łono	morphynet	records	source_word
+powolny	powolny	J					0							powolny	powolny	morphynet	records	source_word
+przyznawać	przyznawać	V				wać:suffix	0			[["przyznawać", "przyznać", "derivation"]]		V		przyznawać	przyznawać	morphynet	records	target_word
+powolny	powolny	J					0							powolny	powolny	morphynet	records	source_word
+przedsprzedaż	przedsprzedaż	N				przed:prefix	0			[["przedsprzedaż", "sprzedaż", "derivation"]]		N		przedsprzedaż	przedsprzedaż	morphynet	records	target_word
+niecykliczny	niecykliczny	J				nie:prefix	0			[["niecykliczny", "cykliczny", "derivation"]]		J		niecykliczny	niecykliczny	morphynet	records	target_word
+uważny	uważny	J					0							uważny	uważny	morphynet	records	source_word
+uważny	uważny	J					0							uważny	uważny	morphynet	records	source_word
+suszka	suszka	N				ka:suffix	0			[["suszka", "suszyć", "derivation"]]		V		suszka	suszka	morphynet	records	target_word
+korelacja	korelacja	N					0							korelacja	korelacja	morphynet	records	source_word
+beciak	beciak	N				ak:suffix	0			[["beciak", "beta", "derivation"]]		N		beciak	beciak	morphynet	records	target_word
+mruknąć	mruknąć	V				nąć:suffix	0			[["mruknąć", "mruczeć", "derivation"]]		V		mruknąć	mruknąć	morphynet	records	target_word
+przyznawać	przyznawać	V				przy:prefix	0			[["przyznawać", "znać", "derivation"]]		V		przyznawać	przyznawać	morphynet	records	target_word
+bezstronny	bezstronny	J					0							bezstronny	bezstronny	morphynet	records	source_word
+busolowy	busolowy	J				owy:suffix	0			[["busolowy", "busola", "derivation"]]		N		busolowy	busolowy	morphynet	records	target_word
+menopauzalny	menopauzalny	J				alny:suffix	0			[["menopauzalny", "menopauza", "derivation"]]		N		menopauzalny	menopauzalny	morphynet	records	target_word
+mililitr	mililitr	N					0							mililitr	mililitr	morphynet	records	source_word
+proboszczowski	proboszczowski	J				owski:suffix	0			[["proboszczowski", "proboszcz", "derivation"]]		N		proboszczowski	proboszczowski	morphynet	records	target_word
+natryskowy	natryskowy	J				owy:suffix	0			[["natryskowy", "natrysk", "derivation"]]		N		natryskowy	natryskowy	morphynet	records	target_word
+Hirszowa	Hirszowa	N				owa:suffix	0			[["Hirszowa", "Hirsz", "derivation"]]		N		hirszowa	hirszowa	morphynet	records	target_word
+brygadowy	brygadowy	J				owy:suffix	0			[["brygadowy", "brygada", "derivation"]]		N		brygadowy	brygadowy	morphynet	records	target_word
+nagłosowy	nagłosowy	J				owy:suffix	0			[["nagłosowy", "nagłos", "derivation"]]		N		nagłosowy	nagłosowy	morphynet	records	target_word
+nota	nota	N					0							nota	nota	morphynet	records	source_word
+androginia	androginia	N					0							androginia	androginia	morphynet	records	source_word
+arkuszowy	arkuszowy	J				owy:suffix	0			[["arkuszowy", "arkusz", "derivation"]]		N		arkuszowy	arkuszowy	morphynet	records	target_word
+asymetria	asymetria	N					0							asymetria	asymetria	morphynet	records	source_word
+asymetria	asymetria	N					0							asymetria	asymetria	morphynet	records	source_word
+atrialny	atrialny	J				alny:suffix	0			[["atrialny", "atrium", "derivation"]]		N		atrialny	atrialny	morphynet	records	target_word
+bezstronny	bezstronny	J					0							bezstronny	bezstronny	morphynet	records	source_word
+euroentuzjastka	euroentuzjastka	N				ka:suffix	0			[["euroentuzjastka", "euroentuzjasta", "derivation"]]		N		euroentuzjastka	euroentuzjastka	morphynet	records	target_word
+dziadek	dziadek	N					0							dziadek	dziadek	morphynet	records	source_word
+dziadek	dziadek	N					0							dziadek	dziadek	morphynet	records	source_word
+nota	nota	N					0							nota	nota	morphynet	records	source_word
+zwrotniczy	zwrotniczy	J				czy:suffix	0			[["zwrotniczy", "zwrotnica", "derivation"]]		N		zwrotniczy	zwrotniczy	morphynet	records	target_word
+Saudyjczyk	Saudyjczyk	N					0							saudyjczyk	saudyjczyk	morphynet	records	source_word
+zauważanie	zauważanie	N				anie:suffix	0			[["zauważanie", "zauważać", "derivation"]]		V		zauważanie	zauważanie	morphynet	records	target_word
+korelacja	korelacja	N				cja:suffix	0			[["korelacja", "korelować", "derivation"]]		V		korelacja	korelacja	morphynet	records	target_word
+łopatologicznie	łopatologicznie	R				ie:suffix	0			[["łopatologicznie", "łopatologiczny", "derivation"]]		J		łopatologicznie	łopatologicznie	morphynet	records	target_word
+echolalia	echolalia	N					0							echolalia	echolalia	morphynet	records	source_word
+okradziony	okradziony	J				ony:suffix	0			[["okradziony", "okraść", "derivation"]]		V		okradziony	okradziony	morphynet	records	target_word
+mruknąć	mruknąć	V				nąć:suffix	0			[["mruknąć", "mruk", "derivation"]]		N		mruknąć	mruknąć	morphynet	records	target_word
+powolny	powolny	J					0							powolny	powolny	morphynet	records	source_word
+korelacja	korelacja	N					0							korelacja	korelacja	morphynet	records	source_word
+korelacja	korelacja	N					0							korelacja	korelacja	morphynet	records	source_word
+uparciuszek	uparciuszek	N				ek:suffix	0			[["uparciuszek", "uparciuch", "derivation"]]		N		uparciuszek	uparciuszek	morphynet	records	target_word
+dębiczanka	dębiczanka	N				ka:suffix	0			[["dębiczanka", "dębiczanin", "derivation"]]		N		dębiczanka	dębiczanka	morphynet	records	target_word
+ćpać	ćpać	V					0							ćpać	ćpać	morphynet	records	source_word
+ćpać	ćpać	V					0							ćpać	ćpać	morphynet	records	source_word
+ćpać	ćpać	V					0							ćpać	ćpać	morphynet	records	source_word
+ceklarz	ceklarz	N					0							ceklarz	ceklarz	morphynet	records	source_word
+ceklarz	ceklarz	N					0							ceklarz	ceklarz	morphynet	records	source_word
+ceklarz	ceklarz	N					0							ceklarz	ceklarz	morphynet	records	source_word
+kapslowy	kapslowy	J				owy:suffix	0			[["kapslowy", "kapsel", "derivation"]]		N		kapslowy	kapslowy	morphynet	records	target_word
+powątpiewać	powątpiewać	V					0							powątpiewać	powątpiewać	morphynet	records	source_word
+przyznawać	przyznawać	V					0							przyznawać	przyznawać	morphynet	records	source_word
+dziurawcowy	dziurawcowy	J				owy:suffix	0			[["dziurawcowy", "dziurawiec", "derivation"]]		N		dziurawcowy	dziurawcowy	morphynet	records	target_word
+dyżurna	dyżurna	N				a:suffix	0			[["dyżurna", "dyżurny", "derivation"]]		J		dyżurna	dyżurna	morphynet	records	target_word
+timokracja	timokracja	N					0							timokracja	timokracja	morphynet	records	source_word
+timokratyczny	timokratyczny	J				yczny:suffix	0			[["timokratyczny", "timokracja", "derivation"]]		N		timokratyczny	timokratyczny	morphynet	records	target_word
+łono	łono	N					0							łono	łono	morphynet	records	source_word
+cheronejczyk	cheronejczyk	N				czyk:suffix	0			[["cheronejczyk", "cheronejski", "derivation"]]		J		cheronejczyk	cheronejczyk	morphynet	records	target_word
+ceklarz	ceklarz	N				arz:suffix	0			[["ceklarz", "ceklować", "derivation"]]		V		ceklarz	ceklarz	morphynet	records	target_word
+proklamować	proklamować	V					0							proklamować	proklamować	morphynet	records	source_word
+proklamować	proklamować	V					0							proklamować	proklamować	morphynet	records	source_word
+suszka	suszka	N				ka:suffix	0			[["suszka", "suszak", "derivation"]]		N		suszka	suszka	morphynet	records	target_word
+kartkowanie	kartkowanie	N				anie:suffix	0			[["kartkowanie", "kartkować", "derivation"]]		V		kartkowanie	kartkowanie	morphynet	records	target_word
+makulatura	makulatura	N					0							makulatura	makulatura	morphynet	records	source_word
+smakowicie	smakowicie	R				ie:suffix	0			[["smakowicie", "smakowity", "derivation"]]		J		smakowicie	smakowicie	morphynet	records	target_word
+falset	falset	N					0							falset	falset	morphynet	records	source_word
+falset	falset	N					0							falset	falset	morphynet	records	source_word
+falset	falset	N					0							falset	falset	morphynet	records	source_word
+sowietologia	sowietologia	N				ia:suffix	0			[["sowietologia", "sowietolog", "derivation"]]		N		sowietologia	sowietologia	morphynet	records	target_word
+filomatyczny	filomatyczny	J				yczny:suffix	0			[["filomatyczny", "filomata", "derivation"]]		N		filomatyczny	filomatyczny	morphynet	records	target_word
+utrwalać	utrwalać	V					0							utrwalać	utrwalać	morphynet	records	source_word
+utrwalać	utrwalać	V					0							utrwalać	utrwalać	morphynet	records	source_word
+antyangolskość	antyangolskość	N				ość:suffix	0			[["antyangolskość", "antyangolski", "derivation"]]		J		antyangolskość	antyangolskość	morphynet	records	target_word
+odciągnięcie	odciągnięcie	N				ęcie:suffix	0			[["odciągnięcie", "odciągnąć", "derivation"]]		V		odciągnięcie	odciągnięcie	morphynet	records	target_word
+władysławianin	władysławianin	N					0							władysławianin	władysławianin	morphynet	records	source_word
+proklamować	proklamować	V				ować:suffix	0			[["proklamować", "proklama", "derivation"]]		N		proklamować	proklamować	morphynet	records	target_word
+poganizowanie	poganizowanie	N				anie:suffix	0			[["poganizowanie", "poganizować", "derivation"]]		V		poganizowanie	poganizowanie	morphynet	records	target_word
+poganizowanie	poganizowanie	N					0							poganizowanie	poganizowanie	morphynet	records	source_word
