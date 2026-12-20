@@ -56,35 +56,6 @@ from polmorfex.pipeline.constants import (
 )
 
 
-def find_compound_chain(
-    word: str,
-    stems: frozenset[str],
-    interfixes: tuple[str, ...],
-    min_stem_length: int,
-) -> Chain | None:
-    """Return the longest run of two or more stems and interfixes."""
-    best: Chain | None = None
-
-    def walk(start: int, at: int, parts: tuple[str, ...]) -> None:
-        nonlocal best
-        for end in range(at + min_stem_length, len(word) + 1):
-            stem = word[at:end]
-            if stem not in stems:
-                continue
-            found = (*parts, stem)
-            if len(found) > 1 and (
-                best is None or end - start > best[1] - best[0]
-            ):
-                best = (start, end, found)
-            for interfix in interfixes:
-                if word.startswith(interfix, end):
-                    walk(start, end + len(interfix), (*found, interfix))
-
-    for start in range(len(word)):
-        walk(start, start, ())
-    return best
-
-
 def read_splits(path: Path) -> dict[str, tuple[str, str]]:
     """Read ``word -> (head, tail)`` splits from a table."""
     splits: dict[str, tuple[str, str]] = {}

@@ -1,7 +1,6 @@
 """Reading and writing helpers for stage TSV and YAML files."""
 
 import hashlib
-from contextlib import ExitStack
 from operator import itemgetter
 from typing import TYPE_CHECKING, TextIO
 
@@ -26,6 +25,7 @@ if TYPE_CHECKING:
         Mapping,
         Sequence,
     )
+    from contextlib import ExitStack
     from pathlib import Path
 
 
@@ -205,13 +205,6 @@ def open_tsv(
     )
     handle.write("\t".join(columns) + "\n")
     return handle
-
-
-def write_tsv(path: Path, columns: Sequence[str], rows: Iterable[str]) -> None:
-    """Write a header and tab-separated rows."""
-    with ExitStack() as stack:
-        out = open_tsv(stack, path, columns)
-        out.writelines(f"{row}\n" for row in rows)
 
 
 def source_columns(

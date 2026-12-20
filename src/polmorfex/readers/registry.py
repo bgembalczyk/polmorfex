@@ -69,12 +69,3 @@ READERS: tuple[type[Reader], ...] = (
 READERS_BY_ID: dict[str, type[Reader]] = {
     reader_cls.source_id: reader_cls for reader_cls in READERS
 }
-
-
-def get_reader(source_id: str) -> type[Reader]:
-    """Return the ``Reader`` subclass registered for ``source_id``."""
-    try:
-        return READERS_BY_ID[source_id]
-    except KeyError as exc:
-        msg = f"No reader registered for source '{source_id}'"
-        raise KeyError(msg) from exc

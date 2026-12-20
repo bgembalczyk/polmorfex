@@ -5,11 +5,11 @@ from typing import TYPE_CHECKING
 import yaml
 
 from polmorfex.core.constants import SAMPLE_MODULUS
-from polmorfex.core.io import write_tsv
 from polmorfex.pipeline.inflectional_segmentation import (
     InflectionalSegmentationOptions,
     segment_inflections,
 )
+from tests.test_helpers import write_tsv
 
 if TYPE_CHECKING:
     from pathlib import Path

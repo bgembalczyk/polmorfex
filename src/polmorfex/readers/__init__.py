@@ -51,10 +51,9 @@ from polmorfex.readers.lexical import (
     parse_nkjp,
     parse_nkjp_rich,
     parse_tab,
-    parse_tab_annotated,
     parse_tab_rich,
 )
-from polmorfex.readers.registry import READERS, READERS_BY_ID, get_reader
+from polmorfex.readers.registry import READERS, READERS_BY_ID
 from polmorfex.readers.texts import (
     MTG_ENTRY,
     BanPlReader,
@@ -112,7 +111,6 @@ __all__ = [
     "coarse_pos",
     "declared_files",
     "find_inputs",
-    "get_reader",
     "json_values",
     "lines",
     "parse_korba",
@@ -124,7 +122,6 @@ __all__ = [
     "parse_nkjp",
     "parse_nkjp_rich",
     "parse_tab",
-    "parse_tab_annotated",
     "parse_tab_rich",
     "reader_inputs",
     "split_byte_ranges",

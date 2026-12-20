@@ -83,7 +83,6 @@ from polmorfex.readers.lexical.parsers import (
     parse_nkjp,
     parse_nkjp_rich,
     parse_tab,
-    parse_tab_annotated,
     parse_tab_rich,
     unisegments_pos,
 )
@@ -188,7 +187,6 @@ __all__ = [
     "parse_nkjp",
     "parse_nkjp_rich",
     "parse_tab",
-    "parse_tab_annotated",
     "parse_tab_rich",
     "plwn_hypernym_links",
     "plwn_links",

@@ -14,7 +14,6 @@ from polmorfex.core.source_flags.constants import (
     SOURCES,
     SPECS_BY_ID,
 )
-from polmorfex.core.source_flags.enums import Capability
 from polmorfex.sources import (
     SourceError,
     discover_manifests,
@@ -26,7 +25,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
     from pathlib import Path
 
-    from polmorfex.core.source_flags.enums import SourceFlag
+    from polmorfex.core.source_flags.enums import Capability, SourceFlag
     from polmorfex.core.source_flags.source_spec import SourceSpec
     from polmorfex.sources import SourceManifest
 
@@ -123,19 +122,6 @@ def spec_of(source_id: str) -> SourceSpec:
     except KeyError as exc:
         msg = f"Unsupported source '{source_id}': not in the registry"
         raise SourceError(msg) from exc
-
-
-def data_kinds(source_ids: Iterable[str]) -> dict[str, list[str]]:
-    """Map each kind of data to the chosen sources that provide it."""
-    chosen = sorted(source_ids)
-    return {
-        capability.value: [
-            source_id
-            for source_id in chosen
-            if capability in spec_of(source_id).capabilities
-        ]
-        for capability in Capability
-    }
 
 
 def require_supported(source_ids: Iterable[str]) -> None:

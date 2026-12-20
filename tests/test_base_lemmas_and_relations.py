@@ -24,7 +24,8 @@ from polmorfex.pipeline.word_relations import (
     build_word_relations,
 )
 from polmorfex.pipeline.words import WordsOptions, collect_words
-from polmorfex.readers import InflectionMeta, parse_tab_annotated
+from polmorfex.readers import InflectionMeta
+from tests.test_helpers import parse_tab_annotated
 
 if TYPE_CHECKING:
     from pathlib import Path

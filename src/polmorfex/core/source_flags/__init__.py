@@ -16,7 +16,6 @@ from polmorfex.core.source_flags.constants import (
 )
 from polmorfex.core.source_flags.enums import Capability, SourceFlag
 from polmorfex.core.source_flags.functions import (
-    data_kinds,
     flag_columns,
     format_flags,
     format_short_sources,
@@ -50,7 +49,6 @@ __all__ = [
     "Capability",
     "SourceFlag",
     "SourceSpec",
-    "data_kinds",
     "flag_columns",
     "format_flags",
     "format_short_sources",

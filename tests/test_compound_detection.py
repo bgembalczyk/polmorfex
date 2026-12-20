@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 from polmorfex.pipeline.compound_detection import (
     CompoundDetectionOptions,
     detect_compounds,
-    find_compound_chain,
 )
 
 if TYPE_CHECKING:
@@ -48,14 +47,6 @@ def test_detect_compounds_lists_words_of_both_tables(tmp_path: Path) -> None:
 
     lines = result.words_path.read_text(encoding="utf-8").splitlines()
     assert lines == ["word", "aaronita", "abdykować", "pożar"]
-    chain = find_compound_chain(
-        "autoplagiat", frozenset({"aut", "plagiat"}), ("o",), 3
-    )
-    assert chain == (0, 11, ("aut", "o", "plagiat"))
-    assert (
-        find_compound_chain("autoplagiat", frozenset({"aut"}), ("o",), 3)
-        is None
-    )
     header = ["word\tbefore\tchain\tafter\tstems\tsources"]
     o_lines = result.compounds_o_path.read_text(encoding="utf-8").splitlines()
     other_lines = result.compounds_other_path.read_text(

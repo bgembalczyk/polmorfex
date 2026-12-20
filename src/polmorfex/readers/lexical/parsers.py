@@ -62,14 +62,6 @@ def parse_tab(lines_iter: Iterable[str]) -> Iterator[Record]:
         yield parts[0], [parts[1].split(":", 1)[0]]
 
 
-def parse_tab_annotated(
-    lines_iter: Iterable[str],
-) -> Iterator[tuple[str, list[str], int]]:
-    """Parse Morfeusz rows with POS and proper-name metadata flags."""
-    for form, lemmas, meta, _ in parse_tab_rich(lines_iter):
-        yield form, lemmas, meta
-
-
 def parse_tab_rich(lines_iter: Iterable[str]) -> Iterator[RichRecord]:
     """Parse Morfeusz rows with metadata flags and raw tag."""
     for parts in iter_tab_rows(lines_iter):

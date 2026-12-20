@@ -11,11 +11,11 @@ from polmorfex.readers import (
     BanPlVulgarismsReader,
     Entry,
     Reader,
-    get_reader,
     reader_inputs,
 )
 from polmorfex.sources import discover_manifests
 from tests.test_base_lemmas_and_relations import create_fixture_sources
+from tests.test_helpers import get_reader
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SOURCES_DIR = REPO_ROOT / "data" / "sources"

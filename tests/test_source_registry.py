@@ -18,7 +18,6 @@ from polmorfex.core.source_flags import (
     SPECS_BY_ID,
     Capability,
     SourceFlag,
-    data_kinds,
     public_source_ids,
     select_sources,
     sources_with,
@@ -32,6 +31,7 @@ from polmorfex.pipeline.word_extraction import SOURCE_READERS
 from polmorfex.readers import READERS_BY_ID
 from polmorfex.sources import SourceError, discover_manifests
 from tests.test_base_lemmas_and_relations import create_fixture_sources
+from tests.test_helpers import data_kinds
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SOURCES_DIR = REPO_ROOT / "data" / "sources"
@@ -226,22 +226,6 @@ def test_affix_lists_are_read_only_from_chosen_sources(
     trusted, untrusted = read_affixes(sources, only_suffixes)
     assert {kind for _, kind in trusted | set(untrusted)} == {"suffix"}
     assert read_affixes(sources, frozenset({"sgjp"})) == (set(), {})
-
-
-def test_data_kinds_names_the_sources_of_each_kind() -> None:
-    """The summary of a selection lists every kind, empty or not."""
-    kinds = data_kinds(["sgjp", "morphynet", "nkjp1m", "ban_pl"])
-    assert set(kinds) == {capability.value for capability in Capability}
-    assert kinds["words"] == [
-        "ban_pl",
-        "morphynet",
-        "nkjp1m",
-        "sgjp",
-    ]
-    assert kinds["inflections"] == ["nkjp1m", "sgjp"]
-    assert kinds["derivations"] == ["morphynet"]
-    assert kinds["frequencies"] == ["nkjp1m"]
-    assert kinds["boundaries"] == []
 
 
 def test_cli_chooses_sources_the_same_way_for_every_command(

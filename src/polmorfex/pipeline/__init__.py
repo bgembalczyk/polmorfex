@@ -9,7 +9,6 @@ from polmorfex.pipeline.compound_detection import (
     CompoundDetectionOptions,
     CompoundDetectionResult,
     detect_compounds,
-    find_compound_chain,
 )
 from polmorfex.pipeline.derivational_segmentation import (
     DerivationalSegmentationOptions,
@@ -81,7 +80,6 @@ __all__ = [
     "collect_words",
     "detect_compounds",
     "export_raw_sources",
-    "find_compound_chain",
     "parse_sources",
     "run_pipeline",
     "segment_derivations",

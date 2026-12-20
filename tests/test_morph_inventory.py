@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 import pytest
 import yaml
 
-from polmorfex.core.io import write_tsv
 from polmorfex.pipeline import (
     MorphInventoryOptions,
     PipelineOptions,
@@ -13,6 +12,7 @@ from polmorfex.pipeline import (
     run_pipeline,
 )
 from tests.test_base_lemmas_and_relations import create_fixture_sources
+from tests.test_helpers import write_tsv
 
 if TYPE_CHECKING:
     from pathlib import Path

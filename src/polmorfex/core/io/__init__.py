@@ -28,7 +28,6 @@ from polmorfex.core.io.functions import (
     table_info,
     thinning_hash,
     write_summary_yaml,
-    write_tsv,
     write_yaml,
 )
 from polmorfex.core.io.sampled_tsv_writer import (
@@ -75,7 +74,6 @@ __all__ = [
     "write_count_table",
     "write_removed_logs",
     "write_summary_yaml",
-    "write_tsv",
     "write_tsv_summary",
     "write_yaml",
 ]
