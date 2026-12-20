@@ -3806,6 +3806,143 @@ Zależności — REF-132.
 
 Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_word_readers.py`, `test_korba_layers.py`, `test_golden.py`; 00c identyczny.
 
+## Współdzielenie stałych po audycie `constants.py` (2026-12-20)
+
+Audyt objął 27 modułów i 247 definicji, również stałe obliczane oraz
+kolekcje. Poniższe zadania dotyczą wspólnych pojęć i formatów. Wspólna
+wartość powinna mieć jedną definicję w najbliższym wspólnym pakiecie
+lub w istniejącym module warstwy `core`, jeśli korzystają z niej różne
+warstwy. Zachować kierunek zależności między pakietami. Dostosować ścieżki
+do podziałów REF-95..REF-133, zależnie od kolejności ich wykonania.
+
+Wspólna weryfikacja każdego zadania — `ruff check`, `ruff format`,
+`mypy --strict src tests`, `pytest` oraz zgodność wyników etapów z tymi
+sprzed refaktoryzacji. Sprawdzić aktualność importów, re-eksportów,
+`CODE_GROUPS` i odcisków kodu w manifestach. Zaktualizować wiki po
+wdrożeniu i zatwierdzić każde spójne zadanie osobnym commitem.
+
+### REF-134 — wspólny `PART_SEPARATOR`
+
+- [ ] Przenieść `PART_SEPARATOR = "\x1e"` z `pipeline/words/constants.py`
+  i `pipeline/relations/constants.py` do `pipeline/constants.py`.
+
+Oba etapy używają separatora między wierszem tabeli a informacją o jego
+publicznych źródłach w tymczasowych plikach. Przepiąć zapis i odczyt na
+wspólną stałą, zachowując format plików.
+
+### REF-135 — wspólna ścieżka archiwum Polish WFN
+
+- [ ] Zastąpić `MEMBER` z `pipeline/polish_wfn/constants.py` i
+  `WFN_MEMBER` z `readers/lexical/constants.py` jedną definicją.
+
+Wartość to `polish-wfn-0.5/polish-wfn.tsv`. Wspólną nazwą powinno być
+`WFN_MEMBER`. Umieścić ją w `core/constants.py` lub zachować istniejącą
+definicję w `readers/lexical/constants.py`, jeśli wszystkie zastosowania
+mogą korzystać z niej zgodnie z kierunkiem zależności. Uwzględnić czytnik
+Polish WFN, eksport 00a, etap 02 i publiczne re-eksporty.
+
+### REF-136 — wspólne stałe przestrzeni nazw XML
+
+- [ ] Przenieść `XML_NS` oraz identyfikator `XML_ID` do
+  `core/constants.py` i używać `XML_ID = f"{XML_NS}id"`.
+
+Obecne definicje są w `pipeline/raw_sources/constants.py`,
+`pipeline/lifted_tables/constants.py`, `pipeline/word_extraction.py`
+(po REF-109 w pakiecie) i `readers/lexical/constants.py` (`XML_ID_ATTR`).
+Ujednolicić także użycie identyfikatora w `KORBA_ATTRIBUTES`. Zweryfikować
+eksport i odczyt XML, w szczególności KORBY.
+
+### REF-137 — wspólna klasyfikacja relacji symetrycznych
+
+- [ ] Wydzielić wspólne typy relacji symetrycznych do `core/constants.py`
+  i wykorzystać je w `pipeline/relations/constants.py` oraz
+  `readers/lexical/constants.py`.
+
+`SYMMETRIC` obejmuje `family`, `synonym`, `antonym`, `variant`, `see_also`.
+`KAIKKI_SYMMETRIC` obejmuje pierwsze cztery. Wyprowadzić podzbiór Kaikki
+ze wspólnej definicji, zachowując obsługę kierunku relacji. Sprawdzić
+również pozostałe zastosowania typów relacji. `PLWN_SYMMETRIC` opisuje
+natywne typy relacji plWordNet i wymaga zachowania własnej semantyki.
+
+### REF-138 — wspólne identyfikatory etapów
+
+- [ ] Przenieść kanoniczne `STAGES` do `pipeline/constants.py` i powiązać
+  z nim klucze `CODE_GROUPS` w `pipeline/run_manifest/constants.py`.
+
+`pipeline/runner/constants.py` oraz `CODE_GROUPS` opisują te same dziesięć
+etapów. Zapewnić zgodność kluczy i kolejności bez utrzymywania dwóch
+niezależnych list. Zachować przypisanie plików do każdego etapu i relacje
+zależności oraz sprawdzić, czy wpisy odcisków kodu istnieją.
+
+### REF-139 — wspólne natywne schematy UniSegments i Morfeusza
+
+- [ ] Wydzielić wspólne schematy tabel do `core/constants.py` i używać
+  ich w eksporcie, normalizacji i czytnikach.
+
+UniSegments — `HEADERLESS["unisegments_metamorphosis"]` w
+`pipeline/raw_sources/constants.py`, `NATIVE_COLUMNS` i `PAYLOAD_COLUMN`
+w `pipeline/manual_segmentations/constants.py` oraz lista przekazywana
+adapterowi 00c. Wspólny schemat musi obejmować `annotation_json`.
+Morfeusz — `MORFEUSZ_COLUMNS` i indeksy `TAB_TAG_COL`,
+`TAB_SEMANTIC_COL`, `TAB_QUALIFIER_COL` w `readers/base/constants.py`.
+Wyznaczyć indeksy z kanonicznego schematu i ponownie użyć nazw kolumn
+w adapterach SGJP i PoliMorf. Zachować kolejność oraz obsługę brakujących
+opcjonalnych pól.
+
+### REF-140 — wspólny rejestr źródeł afiksów
+
+- [ ] Powiązać `AFFIX_LISTS` z `pipeline/polish_wfn/constants.py` z
+  rejestrem `core/source_flags` i `AFFIX_SOURCES` z
+  `pipeline/run_manifest/constants.py`.
+
+Oba miejsca wymieniają źródła `wiktionary_prefixes` i
+`wiktionary_suffixes`. Deklarować tożsamość źródła oraz jego typ afiksu
+w jednym miejscu. Wyprowadzać listę źródeł i pary źródło–typ z tej
+definicji, zachowując kolejność i reguły zaufania afiksom w etapie 02.
+
+### REF-141 — wspólne etykiety Obserwatorium UW i nazwy pospolitej
+
+- [ ] Ujednolicić nazwy `Odsyłacze` i `Warianty` używane w
+  `OBSERVATORIUM_LABELS` i `UW_LINKS` oraz `COMMON_NAME` używane w
+  `readers/lexical/constants.py` i jako literał w `readers/base/tags.py`.
+
+Umieścić współdzielone etykiety Obserwatorium w `core/constants.py`,
+a `COMMON_NAME` w `readers/constants.py` lub innym istniejącym wspólnym
+module czytników. Zachować oryginalną pisownię i mapowania relacji oraz
+reguły metadanych nazw pospolitych.
+
+### REF-142 — wspólne identyfikatory rodzajów segmentacji
+
+- [ ] Przenieść wspólne nazwy `analysis_source` do
+  `pipeline/constants.py` i używać ich w `morph_inventory` oraz
+  `morph_stats`.
+
+`morph_stats/constants.py` zawiera `INFL_SOURCES` i `DERIV_ONLY_SOURCES`,
+których 11 wartości powtarza się w `morph_inventory/functions.py`, np.
+`03d_inflection`, `03d_propagated_compound`, `03c_compound`, `03b_prefix`
+i `03b_no_cut`. Wyprowadzić zbiory do klasyfikacji statystyk z tych samych
+definicji, których używa producent rekordów. Zachować wszystkie napisy
+w wynikowych tabelach i reguły klasyfikacji.
+
+### REF-143 — wspólne reguły escapowania komórek TSV
+
+- [ ] Przenieść `ESCAPE` z `pipeline/parsed_sources/constants.py` oraz
+  `pipeline/word_extraction.py` do `core/io/constants.py`.
+
+Oba miejsca mają identyczne wyrażenie `re.compile(r'[\x00-\x1f"\\]')`
+i korzystają z niego przy kodowaniu komórek. Sprawdzić funkcje `escape`
+i `unescape` obu modułów i współdzielić ich implementację w `core/io`,
+jeśli zachowuje identyczny format. Uwzględnić tabulatory, znaki sterujące,
+cudzysłowy, ukośniki odwrotne i Unicode; sprawdzić zgodność 00b i 00c.
+
+### Granice współdzielenia
+
+Wartości `2`, `3`, `4`, `5`, `200_000` oraz `"|"` powtarzają się także
+w niezależnych progach, indeksach i formatach. Zachować osobne definicje
+tam, gdzie parametry mają odrębne znaczenie lub mogą się niezależnie
+zmieniać. Domyślne moduły próbkowania o wartości 16384 już korzystają
+ze wspólnego `SAMPLE_MODULUS` w `core/constants.py`.
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
