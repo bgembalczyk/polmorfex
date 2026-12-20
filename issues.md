@@ -889,7 +889,12 @@ danych); `word_table.py` (`WordTable`); alias `Extractor` do
 
 #### REF-16 — `run_manifest.py` (334 linie)
 
-- [ ] Podzielić na pakiet `pipeline/run_manifest/`.
+- [x] Podzielić na pakiet `pipeline/run_manifest/`. (Wykonano 2026-12-20:
+  pakiet `constants.py` (`PACKAGE` na `parents[2]`), `dataclasses.py`
+  (`StageSpec`), `run_ledger.py` (`RunLedger`), `functions.py` (11 funkcji)
+  - `__init__.py` z pełnym re-eksportem publicznego API; dodano testy
+  przypinające `PACKAGE` i istnienie każdego wpisu `CODE_GROUPS`; wpis
+  `PACKAGE / "sources.py"` w `code_fingerprint` bez zmian — REF-23.)
 
 Zawartość: stałe (`SCHEMA_VERSION`, `AFFIX_SOURCES`, `PACKAGE`,
 `CODE_GROUPS`), klasa danych `StageSpec`, klasa z logiką `RunLedger`

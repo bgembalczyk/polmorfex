@@ -16,7 +16,12 @@ from polmorfex.core.paths import (
     WORDS_DIRNAME,
 )
 from polmorfex.pipeline import runner
-from polmorfex.pipeline.run_manifest import code_fingerprint, stage_parameters
+from polmorfex.pipeline.run_manifest import (
+    CODE_GROUPS,
+    PACKAGE,
+    code_fingerprint,
+    stage_parameters,
+)
 from polmorfex.pipeline.runner import PipelineOptions, run_pipeline
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
@@ -283,3 +288,16 @@ def test_concurrent_process_cannot_write_into_locked_root(
     assert (
         opts.stages_dir / RAW_SOURCES_DIRNAME / RUN_MANIFEST_FILENAME
     ).is_file()
+
+
+def test_package_root_points_at_the_project() -> None:
+    """Pin ``PACKAGE`` at the project tree root after the split."""
+    assert PACKAGE.name == "polmorfex"
+    assert (PACKAGE.parents[1] / "pyproject.toml").is_file()
+
+
+def test_every_code_group_entry_exists() -> None:
+    """Each ``CODE_GROUPS`` entry must resolve inside ``pipeline/``."""
+    for names in CODE_GROUPS.values():
+        for name in names:
+            assert (PACKAGE / "pipeline" / name).exists(), name

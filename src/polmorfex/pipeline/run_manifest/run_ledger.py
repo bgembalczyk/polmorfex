@@ -1,194 +1,32 @@
-"""Provenance and validation for managed pipeline runs."""
+"""Ledger validating dependencies and publishing stage manifests."""
 
-import hashlib
-import json
-import sys
-from dataclasses import dataclass, field, fields
-from importlib.metadata import version
-from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
 import yaml
 
 from polmorfex.core.io.constants import RUN_MANIFEST_FILENAME
 from polmorfex.core.paths import SUMMARY_FILENAME
-from polmorfex.core.source_flags import Capability, sources_with
-from polmorfex.sources import (
-    compute_sha256,
-    raw_source_path,
-    resolve_file_path,
+from polmorfex.pipeline.run_manifest.constants import (
+    AFFIX_SOURCES,
+    SCHEMA_VERSION,
+)
+from polmorfex.pipeline.run_manifest.functions import (
+    code_fingerprint,
+    declared_outputs,
+    manifest_fingerprints,
+    output_hashes,
+    raw_files,
+    read_yaml,
+    source_fingerprints,
+    value_digest,
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from pathlib import Path
 
-    from _typeshed import DataclassInstance
-
+    from polmorfex.pipeline.run_manifest.dataclasses import StageSpec
     from polmorfex.sources import SourceManifest
-
-SCHEMA_VERSION = 1
-AFFIX_SOURCES = sources_with(Capability.AFFIX_LISTS)
-PACKAGE = Path(__file__).resolve().parents[1]
-# Include shared code plus the actual modules imported by each stage.
-CODE_GROUPS = {
-    "00a": ("raw_sources", "parsed_sources"),
-    "00b": ("source_words",),
-    "00c": ("parsed_sources", "parsed_parquet.py", "normalized_words"),
-    "01": ("words", "parsed_sources", "parsed_parquet.py"),
-    "02": (
-        "word_relations",
-        "relations",
-        "relation_partition",
-        "relation_tables",
-        "polish_wfn",
-        "words",
-        "parsed_sources",
-        "parsed_parquet.py",
-    ),
-    "03a": ("base_lemmas",),
-    "03b": ("derivational_segmentation",),
-    "03c": ("compound_detection",),
-    "03d": ("inflectional_segmentation",),
-    "04": (
-        "morph_inventory",
-        "morph_stats",
-        "manual_segmentations",
-        "source_words",
-    ),
-}
-
-
-def value_digest(value: object) -> str:
-    """Return the SHA-256 of ``value`` serialized as JSON."""
-    encoded = json.dumps(
-        value, sort_keys=True, ensure_ascii=False, separators=(",", ":")
-    ).encode("utf-8")
-    return hashlib.sha256(encoded).hexdigest()
-
-
-def code_files(path: Path) -> Iterable[Path]:
-    """Return the Python files under ``path``, or ``path`` itself."""
-    return sorted(path.rglob("*.py")) if path.is_dir() else [path]
-
-
-def code_fingerprint(stage: str) -> str:
-    """Fingerprint stage code and shared working tree modules."""
-    paths = [PACKAGE / "core", PACKAGE / "readers", PACKAGE / "sources.py"]
-    paths.extend(PACKAGE / "pipeline" / name for name in CODE_GROUPS[stage])
-    return value_digest(
-        {
-            file.relative_to(PACKAGE).as_posix(): compute_sha256(file)
-            for path in paths
-            for file in code_files(path)
-        }
-    )
-
-
-def runtime_fingerprint() -> dict[str, str]:
-    """Capture the interpreter and locked runtime dependencies."""
-    runtime = {
-        "python": sys.version,
-        "pyyaml": version("PyYAML"),
-        "pyarrow": version("pyarrow"),
-        "duckdb": version("duckdb"),
-    }
-    for name in ("pyproject.toml", "uv.lock"):
-        path = PACKAGE.parents[1] / name
-        if path.is_file():
-            runtime[name] = compute_sha256(path)
-    return runtime
-
-
-def stage_parameters(options: DataclassInstance) -> dict[str, object]:
-    """Select semantic parameters, separating paths and worker count."""
-    return {
-        item.name: getattr(options, item.name)
-        for item in fields(options)
-        if not item.name.endswith("_dir")
-        and item.name not in {"workers", "source_ids", "sources"}
-    }
-
-
-def manifest_fingerprints(
-    manifests: Iterable[SourceManifest],
-) -> dict[str, str]:
-    """Hash source manifests, including licenses and versions."""
-    return {
-        manifest.source_id: compute_sha256(manifest.directory / "SOURCE.yaml")
-        for manifest in manifests
-    }
-
-
-def source_fingerprints(
-    manifests: Iterable[SourceManifest], downloads_dir: Path
-) -> dict[str, str | None]:
-    """Hash accessible inputs without requiring missing archives."""
-    result: dict[str, str | None] = {}
-    for manifest in manifests:
-        for item in manifest.files:
-            path = raw_source_path(
-                resolve_file_path(manifest, item, downloads_dir)
-            )
-            result[f"{manifest.source_id}/{item.path}"] = (
-                compute_sha256(path) if path.is_file() else None
-            )
-    return result
-
-
-def output_hashes(directory: Path) -> dict[str, str]:
-    """Map the output files of ``directory`` to their SHA-256."""
-    return {
-        path.relative_to(directory).as_posix(): compute_sha256(path)
-        for path in sorted(directory.rglob("*"))
-        if path.is_file() and path != directory / RUN_MANIFEST_FILENAME
-    }
-
-
-def read_yaml(path: Path) -> dict[str, Any]:
-    """Read a YAML mapping, or raise ``ValueError`` if unusable."""
-    try:
-        value = yaml.safe_load(path.read_text(encoding="utf-8"))
-    except (OSError, yaml.YAMLError) as exc:
-        msg = f"Missing or unreadable pipeline manifest: {path}"
-        raise ValueError(msg) from exc
-    if not isinstance(value, dict):
-        msg = f"Invalid pipeline manifest: {path}"
-        raise ValueError(msg)  # noqa: TRY004 - invalid serialized data
-    return value
-
-
-def declared_outputs(value: object) -> Iterable[tuple[str, str]]:
-    """Yield the ``(path, sha256)`` pairs declared in ``value``."""
-    if isinstance(value, dict):
-        if isinstance(value.get("path"), str) and isinstance(
-            value.get("sha256"), str
-        ):
-            yield value["path"], value["sha256"]
-        for child in value.values():
-            yield from declared_outputs(child)
-    elif isinstance(value, list):
-        for child in value:
-            yield from declared_outputs(child)
-
-
-def raw_files(summary: dict[str, Any]) -> dict[str, str]:
-    """Map the raw input files of a summary to their SHA-256."""
-    return {
-        f"{source}/{name}": info["sha256"]
-        for source, files in summary["input_files"].items()
-        for name, info in files.items()
-    }
-
-
-@dataclass(frozen=True, slots=True)
-class StageSpec:
-    """Expected stage path, identity and execution settings."""
-
-    stage: str
-    path: Path
-    parameters: dict[str, object]
-    workers: int | None
-    code: str
 
 
 @dataclass(slots=True)
