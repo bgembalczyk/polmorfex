@@ -3388,8 +3388,14 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-108 — `word_extraction.py` → pakiet `word_extraction/`
 
-- [ ] Zamienić `src/polmorfex/pipeline/word_extraction.py` w pakiet `src/polmorfex/pipeline/word_extraction/` bez
-  dzielenia treści (jak REF-14a).
+- [x] Zamienić `src/polmorfex/pipeline/word_extraction.py` w pakiet `src/polmorfex/pipeline/word_extraction/` bez
+  dzielenia treści (jak REF-14a). (Wykonano 2026-12-20: `git mv` do
+  `word_extraction/functions.py` bez zmian kodu, tylko konwencjonalny
+  docstring modułu; docstring przeniesiony do `__init__.py` z re-eksportem
+  i `__all__` (wszystkie nazwy własne modułu, w tym `Extractor`);
+  `CODE_GROUPS`: `"word_extraction.py"` → `"word_extraction"` w 00b, 00c
+  i 04; importerzy nie wymagali zmian (brak monkeypatchy tego modułu);
+  ruff, mypy --strict i 295 testów czyste.)
 
 - Utworzyć `word_extraction/functions.py` z całą dotychczasową treścią pliku
   (bez zmian kodu) oraz `word_extraction/__init__.py`, który re-eksportuje
