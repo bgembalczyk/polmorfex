@@ -1,12 +1,12 @@
 stage: 01_words
 stats:
-  total_words: 5597432
+  total_words: 5597684
   words_listed_as_lemma: 464272
-  total_removed_unique: 2015
+  total_removed_unique: 2016
   per_source:
     ccpl: 45036
-    kaikki_enwiktionary: 1183473
-    kaikki_plwiktionary: 993092
+    kaikki_enwiktionary: 1183596
+    kaikki_plwiktionary: 993661
     morphynet: 74455
     nkjp1m: 143342
     obserwatorium_uw: 2146
@@ -18,14 +18,14 @@ stats:
     wiktionary_prefixes: 659
     wiktionary_suffixes: 1069
   only_in_source:
-    ccpl: 3854
-    kaikki_enwiktionary: 66608
-    kaikki_plwiktionary: 125612
+    ccpl: 3852
+    kaikki_enwiktionary: 66625
+    kaikki_plwiktionary: 125816
     morphynet: 806
     nkjp1m: 9477
-    obserwatorium_uw: 1261
-    plwordnet: 11785
-    polimorf: 359634
+    obserwatorium_uw: 1253
+    plwordnet: 11783
+    polimorf: 359626
     polish_wfn: 437
     sgjp: 1380
     unisegments_metamorphosis: 5
@@ -44,9 +44,9 @@ tables:
   removed/sample_combining_form.tsv:
     path: removed/sample_combining_form.tsv
     storage: git
-    rows: 719
-    bytes: 20182
-    sha256: 2c3557a326de077137f71d12bfa0f5a805bf35d4a4192e477ab471ce17a190f9
+    rows: 720
+    bytes: 20207
+    sha256: 70a78a7cd2277d1a7c35e09d49b3421f3d8c98b95bff366533f5f2dceed47849
     columns:
     - word
     - sources
