@@ -10,27 +10,17 @@ from polmorfex.readers.lexical.constants import (
 from polmorfex.readers.lexical.functions import (
     BanPlVulgarismsReader,
     CcplReader,
-    ItEnglishBorrowingsReader,
-    KaikkiEnWiktionaryReader,
-    KaikkiPlWiktionaryReader,
-    KaikkiReader,
     KlauzeDogNamesReader,
     KorbaReader,
     MorphyNetReader,
     Nkjp1mReader,
     ObserwatoriumUwReader,
-    OjikmSlownikReader,
-    PlWordNetReader,
     PolimorfReader,
     PolishWfnReader,
     SgjpReader,
     SourceInputReader,
     TabReader,
     UnisegmentsMetamorphosisReader,
-    WiktionaryAffixReader,
-    WiktionaryPrefixesReader,
-    WiktionarySuffixesReader,
-    ZabawaEnglishLoansReader,
     ccl_token,
     dog_name_entries,
     it_borrowing_entries,
@@ -42,6 +32,15 @@ from polmorfex.readers.lexical.functions import (
     uw_entries,
     wiktionary_affix_entries,
 )
+from polmorfex.readers.lexical.it_english_borrowings_reader import (
+    ItEnglishBorrowingsReader,
+)
+from polmorfex.readers.lexical.kaikki_reader import (
+    KaikkiEnWiktionaryReader,
+    KaikkiPlWiktionaryReader,
+    KaikkiReader,
+)
+from polmorfex.readers.lexical.ojikm_slownik_reader import OjikmSlownikReader
 from polmorfex.readers.lexical.parsers import (
     korba_segment_record,
     parse_korba,
@@ -57,9 +56,18 @@ from polmorfex.readers.lexical.parsers import (
     parse_tab_rich,
     unisegments_pos,
 )
+from polmorfex.readers.lexical.plwordnet_reader import PlWordNetReader
 from polmorfex.readers.lexical.source_input import (
     SourceInput,
     find_inputs,
+)
+from polmorfex.readers.lexical.wiktionary_affix_reader import (
+    WiktionaryAffixReader,
+    WiktionaryPrefixesReader,
+    WiktionarySuffixesReader,
+)
+from polmorfex.readers.lexical.zabawa_english_loans_reader import (
+    ZabawaEnglishLoansReader,
 )
 
 __all__ = [

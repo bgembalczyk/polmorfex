@@ -1,6 +1,5 @@
 """Reader classes and parsers for ``data/sources/lexical/`` sources."""
 
-import gzip
 import html
 import io
 import json
@@ -18,7 +17,6 @@ from polmorfex.readers.base import (
     InflectionMeta,
     Parser,
     Reader,
-    SlangDictionaryReader,
     cells,
     declared_files,
     iter_tab_rows,
@@ -42,13 +40,9 @@ from polmorfex.readers.lexical.constants import (
     KAIKKI_QUALIFIERS,
     KAIKKI_SKIPPED,
     KAIKKI_WORD_LISTS,
-    PL_LISTS,
     PLWN_DC_TYPE,
-    PLWN_HYPERNYM,
     PLWN_OTHER_FAMILY,
-    PLWN_POS,
     PLWN_SENSE_RELATIONS,
-    PLWN_SKIP,
     UW_LINKS,
     UW_ORIGINS,
     WFN_MEMBER,
@@ -203,39 +197,6 @@ def kaikki_entry(
         yield entry
 
 
-class KaikkiReader(Reader):
-    """Shared base for Kaikki Wiktionary JSONL editions."""
-
-    form_source: ClassVar[str | None] = None
-    lists: ClassVar[tuple[str, ...]] = ()
-
-    @override
-    def read(self) -> Iterator[Entry]:
-        """Yield entries parsed from a Kaikki Wiktionary dump."""
-        with gzip.open(self.paths[0], "rt", encoding="utf-8") as handle:
-            for line in handle:
-                yield from kaikki_entry(
-                    json.loads(line), self.form_source, self.lists
-                )
-
-
-class KaikkiPlWiktionaryReader(KaikkiReader):
-    """Reader for Polish Wiktionary (Kaikki extract)."""
-
-    source_id = "kaikki_plwiktionary"
-    files: ClassVar[tuple[str, ...]] = ("plwiktionary-pl.jsonl.gz",)
-    form_source: ClassVar[str | None] = "declension"
-    lists: ClassVar[tuple[str, ...]] = PL_LISTS
-
-
-class KaikkiEnWiktionaryReader(KaikkiReader):
-    """Reader for Polish entries in English Wiktionary (Kaikki)."""
-
-    source_id = "kaikki_enwiktionary"
-    files: ClassVar[tuple[str, ...]] = ("enwiktionary-pl.jsonl.gz",)
-    lists: ClassVar[tuple[str, ...]] = (*PL_LISTS, "derived", "alt_of")
-
-
 def plwn_sense_relation(elem: ET.Element) -> str:
     """Map a plWordNet ``<SenseRelation>`` element to a relation."""
     rel_type = elem.attrib.get("relType", "")
@@ -285,66 +246,6 @@ def plwn_hypernym_links(
             yield Entry("", links=pairs)
 
 
-class PlWordNetReader(Reader):
-    """Reader for plWordNet 5.0 (Słowosieć) WN-LMF XML."""
-
-    source_id = "plwordnet"
-    files: ClassVar[tuple[str, ...]] = (
-        "plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml.gz",
-    )
-
-    @override
-    def read(self) -> Iterator[Entry]:
-        """Yield single-word lemmas and relations from plWordNet."""
-        sense_word: dict[str, str] = {}
-        sense_rels: list[tuple[str, str, str]] = []
-        synset_words: dict[str, list[str]] = {}
-        hypernyms: list[tuple[str, str]] = []
-        with gzip.open(self.paths[0], "rb") as handle:
-            # Archive integrity is verified by SHA-256.
-            for _, elem in ET.iterparse(handle, events=("end",)):  # noqa: S314
-                if elem.tag == "LexicalEntry":
-                    lemma = elem.find("Lemma")
-                    word = (
-                        single_word(lemma.attrib["writtenForm"])
-                        if lemma is not None
-                        else ""
-                    )
-                    if word and word not in PLWN_SKIP and lemma is not None:
-                        pos = PLWN_POS.get(lemma.attrib["partOfSpeech"], "")
-                        diminutive = False
-                        for sense in elem.findall("Sense"):
-                            sense_id = sense.attrib["id"]
-                            sense_word[sense_id] = word
-                            synset_words.setdefault(
-                                sense.attrib["synset"], []
-                            ).append(word)
-                            for rel in sense.findall("SenseRelation"):
-                                if rel.attrib.get("relType") == "diminutive":
-                                    diminutive = True
-                                if kind := plwn_sense_relation(rel):
-                                    sense_rels.append(
-                                        (word, rel.attrib["target"], kind)
-                                    )
-                        yield Entry(
-                            word,
-                            word,
-                            pos,
-                            qualifiers="zdrobn." if diminutive else "",
-                        )
-                    elem.clear()
-                elif elem.tag == "Synset":
-                    synset_id = elem.attrib["id"]
-                    if synset_id in synset_words:
-                        hypernyms.extend(
-                            (synset_id, rel.attrib["target"])
-                            for rel in elem.findall("SynsetRelation")
-                            if rel.attrib.get("relType") in PLWN_HYPERNYM
-                        )
-                    elem.clear()
-        yield from plwn_links(sense_word, sense_rels, synset_words, hypernyms)
-
-
 # ------------------------------------------- Loanwords, affixes & slang
 def loan_entries(value: str) -> Iterator[Entry]:
     """Normalize variants of English lexical loans."""
@@ -371,76 +272,6 @@ def wiktionary_affix_entries(
     for word in examples.split(","):
         if word != "-" and single_word(word):
             yield Entry(single_word(word), affix=f"{name}:{kind}")
-
-
-class ZabawaEnglishLoansReader(Reader):
-    """Reader for M. Zabawa's English lexical loans table."""
-
-    source_id = "zabawa_english_loans"
-    files: ClassVar[tuple[str, ...]] = ("loans.tsv",)
-
-    @override
-    def read(self) -> Iterator[Entry]:
-        """Yield English loanwords from ``loans.tsv``."""
-        for row in cells(self.paths[0]):
-            yield from loan_entries(row[0])
-
-
-class ItEnglishBorrowingsReader(Reader):
-    """Reader for English-to-Polish IT borrowings."""
-
-    source_id = "it_english_borrowings"
-    files: ClassVar[tuple[str, ...]] = ("borrowings.tsv",)
-
-    @override
-    def read(self) -> Iterator[Entry]:
-        """Yield IT loanwords and Polish equivalents."""
-        for _, polonized, equivalent in cells(self.paths[0]):
-            for entry, _ in it_borrowing_entries(polonized, equivalent):
-                yield entry
-
-
-class WiktionaryAffixReader(Reader):
-    """Shared base for Wiktionary prefix and suffix example tables."""
-
-    affix_kind_name: ClassVar[str]
-
-    @override
-    def read(self) -> Iterator[Entry]:
-        """Yield example words annotated with their affix."""
-        rows = text_lines(self.paths[0])
-        header = split_tsv_line(next(rows))
-        examples = header.index("examples")
-        for line in rows:
-            row_cells = split_tsv_line(line)
-            yield from wiktionary_affix_entries(
-                row_cells[0],
-                row_cells[examples],
-                self.affix_kind_name,
-            )
-
-
-class WiktionaryPrefixesReader(WiktionaryAffixReader):
-    """Reader for the Wiktionary Polish prefixes table."""
-
-    source_id = "wiktionary_prefixes"
-    files: ClassVar[tuple[str, ...]] = ("prefixes.tsv",)
-    affix_kind_name = "prefix"
-
-
-class WiktionarySuffixesReader(WiktionaryAffixReader):
-    """Reader for the Wiktionary Polish suffixes table."""
-
-    source_id = "wiktionary_suffixes"
-    files: ClassVar[tuple[str, ...]] = ("suffixes.tsv",)
-    affix_kind_name = "suffix"
-
-
-class OjikmSlownikReader(SlangDictionaryReader):
-    """Reader for the OJiKM youth slang dictionary."""
-
-    source_id = "ojikm_slownik"
-    files: ClassVar[tuple[str, ...]] = ("entries.jsonl",)
 
 
 def uw_links(
