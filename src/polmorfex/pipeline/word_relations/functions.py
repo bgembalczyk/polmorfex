@@ -130,26 +130,11 @@ def collect_pairs(
     """Collect the inflection pairs of one source in a worker."""
     source, reader = item
     allowed = WORKER_STATE["allowed"]
-    acc = PairAccumulator(count_freq=source == SourceFlag.NKJP1M)
-    for form, raw_lemmas, meta, raw_tag in reader():
-        # A lemma that is not a word makes the pair unallowed, and the
-        # report of rejections still names it.
-        named = [lemma for lemma in raw_lemmas if lemma.strip()]
-        keys = [canonical_word(lemma) for lemma in named]
-        pairs = zip(keys, named, strict=True)
-        lemmas = [key or clean(lemma).lower() for key, lemma in pairs]
-        lemma_allowed = bool(keys) and all(key in allowed for key in keys)
-        acc.record(
-            form,
-            lemmas,
-            (meta, raw_tag),
-            lemma_allowed=lemma_allowed,
-        )
-    packed_tags = {
-        pair: intern("|".join(sorted(tag_set)))
-        for pair, tag_set in acc.tags.items()
-    }
-    return source, acc.kept, acc.freq, packed_tags, acc.rejected
+    return PairAccumulator.collect(
+        reader,
+        allowed,
+        count_freq=source == SourceFlag.NKJP1M,
+    ).worker_output(source)
 
 
 def parsed_morphynet_rows(
