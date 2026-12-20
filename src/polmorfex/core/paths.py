@@ -59,4 +59,5 @@ PROPER_INFLECTION_SEGMENTATIONS_FILENAME = (
 PROPAGATED_SEGMENTATIONS_FILENAME = "propagated_segmentations.tsv"
 ADVERB_SEGMENTATIONS_FILENAME = "adverb_segmentations.tsv"
 UNINFLECTED_WORDS_FILENAME = "uninflected_words.tsv"
+TYPED_SEGMENTS_FILENAME = "typed_segments.parquet"
 WORD_MORPHS_FILENAME = "word_morphs.tsv"
