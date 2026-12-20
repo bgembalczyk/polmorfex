@@ -30,18 +30,20 @@ from polmorfex.pipeline.word_extraction.functions import (
     korba_document,
     korba_documents,
     mtg,
-    native_columns,
     native_names,
     native_words,
     nkjp,
     psych,
-    read_raw_records,
     tag_name,
     text,
     token_words,
     wfn,
     wordnet,
     youth,
+)
+from polmorfex.pipeline.word_extraction.raw_records import (
+    native_columns,
+    read_raw_records,
 )
 
 __all__ = [
