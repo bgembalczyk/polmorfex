@@ -3461,8 +3461,13 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-111 — `word_extraction/dataclasses.py` (`Record`)
 
-- [ ] Wydzielić klasę `Record` (`word_extraction.py:82`) do
+- [x] Wydzielić klasę `Record` (`word_extraction.py:82`) do
   `src/polmorfex/pipeline/word_extraction/dataclasses.py`.
+
+  (Wykonano 2026-12-20: klasę `Record` przeniesiono do
+  `word_extraction/dataclasses.py`; `functions.py` importuje ją z
+  `dataclasses.py`, a `__init__.py` re-eksportuje `Record` z
+  `dataclasses.py`. ruff, mypy --strict i 379 testów czyste.)
 
 Zależności — REF-109.
 

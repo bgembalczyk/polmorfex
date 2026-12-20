@@ -41,22 +41,13 @@ from polmorfex.pipeline.word_extraction.constants import (
     KORBA_SEGMENTATION,
     TOKEN,
 )
+from polmorfex.pipeline.word_extraction.dataclasses import Record
 from polmorfex.readers import READERS_BY_ID
 from polmorfex.readers.texts import wordpress_tokens
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterator, Sequence
     from pathlib import Path
-
-
-@dataclass(frozen=True, slots=True)
-class Record:
-    """One row of a raw source table."""
-
-    file: str
-    table: str
-    number: int
-    cells: dict[str, str]
 
 
 @dataclass(frozen=True, slots=True)

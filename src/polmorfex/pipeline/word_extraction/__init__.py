@@ -14,11 +14,11 @@ from polmorfex.pipeline.word_extraction.constants import (
     TOKEN,
     XML_ID,
 )
+from polmorfex.pipeline.word_extraction.dataclasses import Record
 from polmorfex.pipeline.word_extraction.functions import (
     SOURCE_READERS,
     Extractor,
     RawSource,
-    Record,
     WordTable,
     ccpl,
     cells,
