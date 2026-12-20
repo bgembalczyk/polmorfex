@@ -338,3 +338,18 @@ def test_ccpl_words_are_found_from_the_rows_of_tokens(
     ]
     assert [r["word"] for r in found] == ["a", "b", "e", "c", "d"]
     assert "parse_error" not in found[-1]
+
+
+def test_a_lex_under_the_sentence_is_accepted_and_not_kept() -> None:
+    """Nothing reads the analyses outside of the tokens."""
+    lex = {
+        "tag": "lex",
+        "attributes": {"disamb": "1"},
+        "children": [
+            {"tag": "base", "text": "S"},
+            {"tag": "ctag", "text": "brev:pun"},
+        ],
+    }
+    cells = sentence([token("a"), lex])
+    assert json.loads(cells["orth"]) == ["a"]
+    assert "lex" not in cells
