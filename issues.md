@@ -1654,8 +1654,10 @@ Mapa dawnych zadań na pojedyncze klasy (stan przed podziałem `94d354f`)
 
 ### REF-30 — `SegmentationContext`
 
-- [ ] Rozszerzyć klasę `SegmentationContext` w
+- [x] Rozszerzyć klasę `SegmentationContext` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`724c96f`: dodano `SegmentationContext.summary()` oraz
+  `STAGE_DESCRIPTION` w `constants.py`.)
 
 Zależności — REF-59, REF-58, REF-56.
 
@@ -1884,8 +1886,10 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-36 — `CutSets`
 
-- [ ] Rozszerzyć klasę `CutSets` w
+- [x] Rozszerzyć klasę `CutSets` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`d36a2d1`: `CutSets.record`, `CutSets.collect` z licznikami
+  `segmented`/`linguistic` oraz `wfn_only_bases`.)
 
 Zależności — REF-54.
 
@@ -1923,8 +1927,10 @@ Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relat
 
 ### REF-38 — `PairAccumulator`
 
-- [ ] Rozszerzyć klasę `PairAccumulator` w
+- [x] Rozszerzyć klasę `PairAccumulator` w
   `src/polmorfex/pipeline/word_relations/dataclasses.py`.
+  (`PairAccumulator.collect` i `worker_output`; `collect_pairs`
+  deleguje w workerze multiprocessing.)
 
 - `collect_pairs` (`functions.py:85`) oblicza stan przez
   `acc.record`, pakuje tagi i wyciąga cztery pola.
@@ -1999,8 +2005,10 @@ Weryfikacja — `test_manual_segmentations.py`, `test_golden.py` (04), `test_pub
 
 ### REF-42 — `MergedWords`
 
-- [ ] Rozszerzyć klasę `MergedWords` w
+- [x] Rozszerzyć klasę `MergedWords` w
   `src/polmorfex/pipeline/words/dataclasses.py`.
+  (`c07ccc3`: `MergedWords.build`, `write_removed_tables`, `summary`,
+  `total_words`, `total_removed`.)
 
 - `merge_sources` (`functions.py:270`) i `merge_columnar`
   (358) tworzą ten sam obiekt. Fabryka `MergedWords.build`
@@ -2226,8 +2234,9 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-54 — `Pair`
 
-- [ ] Rozszerzyć klasę `Pair` w
+- [x] Rozszerzyć klasę `Pair` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`d36a2d1`: `Pair.from_table` z delegującym `affixed_pairs`.)
 
 - `affixed_pairs` (`functions.py:66`) tworzy parę na podstawie
   wiersza relacji. Przenieść do fabryki/iteratora `Pair.from_table`
@@ -2261,8 +2270,10 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-56 — `SortContext`
 
-- [ ] Rozszerzyć klasę `SortContext` w
+- [x] Rozszerzyć klasę `SortContext` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`0f04a51`: `SortContext.create`, `classify_direct_word`,
+  `sort_words`, `write_morph_tables`.)
 
 Zależności — REF-36; REF-55 jeżeli zostanie wprowadzona.
 
@@ -2282,8 +2293,9 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-57 — `SortedOutputs`
 
-- [ ] Rozszerzyć klasę `SortedOutputs` w
+- [x] Rozszerzyć klasę `SortedOutputs` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`0f04a51`: `write_several`, `write_ambiguous`, `write_uncut`.)
 
 Zależności — REF-56.
 
@@ -2300,8 +2312,9 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-58 — `DeferredSummaries`
 
-- [ ] Rozszerzyć klasę `DeferredSummaries` w
+- [x] Rozszerzyć klasę `DeferredSummaries` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`7bc8d44`: `DeferredSummaries.write` i `summary_tables`.)
 
 Zależności — REF-57.
 
@@ -2318,8 +2331,9 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-59 — `SegmentationCounts`
 
-- [ ] Rozszerzyć klasę `SegmentationCounts` w
+- [x] Rozszerzyć klasę `SegmentationCounts` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`7bc8d44`: `SegmentationCounts.from_outputs` i `summary_fields`.)
 
 Zależności — REF-36, REF-57.
 
@@ -2336,8 +2350,9 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-60 — `DerivationalSegmentationResult`
 
-- [ ] Rozszerzyć klasę `DerivationalSegmentationResult` w
+- [x] Rozszerzyć klasę `DerivationalSegmentationResult` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`724c96f`: `DerivationalSegmentationResult.from_run`.)
 
 Zależności — REF-30.
 
