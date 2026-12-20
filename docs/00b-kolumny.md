@@ -484,21 +484,23 @@ jak w `kaikki_enwiktionary`.
 
 Polskie hasła angielskiego Wikisłownika. Tabela jest drugą, którą 00b
 przekształca: 12 kolumn z 00a, których wartością jest lista obiektów,
-zostało rozbitych na kolumny `kolumna.klucz`. Tabela ma 35 kolumn (w
+zostało rozbitych na kolumny `kolumna.klucz`. Tabela ma 27 kolumn (w
 00a było 30, a przed ograniczeniem 123): zostały tylko te, które czyta
 etap 00c.
 
 Nie są zachowane: `lang` (zawsze `Polish`), `lang_code` (zawsze `pl`),
 `wikipedia`, `meronyms`, `coordinate_terms`, `descendants`,
 `hyphenation`, `hyphenations`, `info_templates`, `sounds`,
-`etymology_links`, `etymology_number`, `original_title` i `source`.
-Z `antonyms`, `hypernyms`, `hyponyms` i `synonyms` pozostaje tylko `word`
-(tak samo `senses.synonyms`, `senses.antonyms`, `senses.hypernyms` i
-`senses.hyponyms`, które 00c czyta jako relacje znaczeń), z `derived` i
-`related` `word` i `tags`, z `categories` samo `name`, a z `forms` pola
-`form`, `source`, `tags` i `raw_tags`. Nie ma też `expansion` w
-`etymology_templates` i `head_templates` oraz większości kluczy
-`senses`. Zapis te klucze przyjmuje, ale ich nie zapisuje.
+`etymology_links`, `etymology_number`, `original_title` i `source`, a
+także listy relacji `antonyms`, `hypernyms`, `hyponyms` i `synonyms` i
+ich odpowiedniki w znaczeniach (`senses.synonyms`, `senses.antonyms`,
+`senses.hypernyms`, `senses.hyponyms`). Te osiem kolumn usunięto na
+wyraźną prośbę, choć czytał je etap 00c, który nie dostaje już z nich
+relacji znaczeniowych ani słów. Z `derived` i `related` zostają `word` i
+`tags`, z `categories` samo `name`, a z `forms` pola `form`, `source`,
+`tags` i `raw_tags`. Nie ma też `expansion` w `etymology_templates` i
+`head_templates` oraz większości kluczy `senses`. Zapis te klucze
+przyjmuje, ale ich nie zapisuje.
 
 **Kolumny `kolumna.klucz`.** Komórka to lista JSON wartości jednego
 klucza, po jednej na każdy obiekt listy z 00a, w tej samej kolejności
@@ -518,7 +520,6 @@ gdyby obiekt miał klucz bez kolumny lub jawną wartość `null`.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `antonyms.word` | JSON, lista tekstów | Hasło antonimu. Ma je każdy z 47 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"zły"`. |
 | `derived.tags` | JSON, lista (lista tekstów lub `null`) | Cechy wyrazu pochodnego po angielsku, np. `noun`, `perfective`, `colloquial`. Ma je 34 034 z 34 978 obiektów. Komórka pusta (brak listy) w ok. 96% wierszy. Przykład elementu: `["adjective"]`. |
 | `derived.word` | JSON, lista tekstów | Hasło wyrazu pochodnego. Ma je każdy z 34 978 obiektów. Komórka pusta (brak listy) w ok. 96% wierszy. Przykład elementu: `"jak psu z gardła wyjęty"`. |
 | `etymology_templates.name` | JSON, lista tekstów | Nazwa szablonu etymologii, np. `ety`, `yesno`, `m-g`. Ma je każdy z 202 890 obiektów. Komórka pusta (brak listy) w ok. 55% wierszy. Przykład elementu: `"ety"`. |
@@ -530,8 +531,6 @@ gdyby obiekt miał klucz bez kolumny lub jawną wartość `null`.
 | `forms.raw_tags` | JSON, lista (lista tekstów lub `null`) | Uwagi do formy w brzmieniu ze strony, np. `for word "męka"`. Ma je 8 z 2 684 405 obiektów. Komórka pusta (brak listy) w ok. 51% wierszy. Przykład elementu: `["in capitals", "in correspondence"]`. |
 | `head_templates.name` | JSON, lista tekstów | Nazwa szablonu nagłówka hasła, np. `head`, `pl-noun`, `pl-proper noun`. Ma je każdy z 199 407 obiektów. Przykład elementu: `"pl-noun"`. |
 | `head_templates.args` | JSON, lista obiektów | Argumenty szablonu nagłówka (obiekt), np. `{"1":"pl","2":"verb form"}`. Ma je każdy z 199 407 obiektów. Przykład elementu: `{"1": "m-in"}`. |
-| `hypernyms.word` | JSON, lista tekstów | Hasło hiperonimu. Ma je każdy z 11 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"duchowny"`. |
-| `hyponyms.word` | JSON, lista tekstów | Hasło hiponimu. Ma je każdy z 42 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"blant"`. |
 | `inflection_templates.name` | JSON, lista tekstów | Nazwa szablonu odmiany, np. `pl-decl-noun-m-pr`, `pl-decl-noun-f`, `pl-adecl`. Ma je każdy z 76 238 obiektów. Komórka pusta (brak listy) w ok. 62% wierszy. Przykład elementu: `"pl-decl-noun-m-in"`. |
 | `inflection_templates.args` | JSON, lista obiektów | Argumenty szablonu odmiany (obiekt), np. `{"tantum":"s"}`; w 40 427 przypadkach `{}`. Ma je każdy z 76 238 obiektów. Komórka pusta (brak listy) w ok. 62% wierszy. Przykład elementu: `{}`. |
 | `pos` | JSON, tekst | Część mowy: `noun`, `verb`, `name`, `adj` i inne (ok. 20 wartości). |
@@ -539,16 +538,11 @@ gdyby obiekt miał klucz bez kolumny lub jawną wartość `null`.
 | `related.word` | JSON, lista tekstów | Hasło wyrazu pokrewnego. Ma je każdy z 44 365 obiektów. Komórka pusta (brak listy) w ok. 96% wierszy. Przykład elementu: `"piesko"`. |
 | `senses.glosses` | JSON, lista (lista tekstów lub `null`) | Definicje znaczenia po angielsku; jeden element to lista z definicją. Ma je 267 927 z 267 966 obiektów. Przykład elementu: `["perquisite, free gift"]`. |
 | `senses.tags` | JSON, lista (lista tekstów lub `null`) | Cechy znaczenia po angielsku, np. `feminine`, `masculine`, `person`, `inanimate`. Ma je 259 153 z 267 966 obiektów. Przykład elementu: `["inanimate", "masculine"]`. |
-| `senses.synonyms` | JSON, lista (lista obiektów lub `null`) | Synonimy przypisane znaczeniu; jeden element to lista obiektów z kluczami `word`, a czasem `source`, `tags`, `sense`. Ma je 48 420 z 267 966 obiektów. Przykład elementu: `[{"word": "glina"}, {"word": "gliniarz"}]`. |
-| `senses.antonyms` | JSON, lista (lista obiektów lub `null`) | Antonimy przypisane znaczeniu; jeden element to lista obiektów z kluczami `word`, a czasem `source`, `tags`, `sense`. Ma je 3 656 z 267 966 obiektów. Przykład elementu: `[{"word": "odpłatnie"}, {"word": "płatnie"}]`. |
 | `senses.derived` | JSON, lista (lista obiektów lub `null`) | Wyrazy pochodne przypisane znaczeniu; jeden element to lista obiektów z kluczami `word`, a czasem `source`, `tags`, `sense`. Ma je 8 957 z 267 966 obiektów. Przykład elementu: `[{"tags": ["adjective"], "word": "quizowy"}]`. |
 | `senses.categories` | JSON, lista (lista obiektów lub `null`) | Kategorie znaczenia; lista obiektów `name`, `kind`, `parents`, `source`, `orig`, ... (puste `[]` w 13 707 znaczeniach). Ma je 255 941 z 267 966 obiektów. Przykład elementu: `[{"name": "Biecz Polish", "kind": "other", "parents": [], "source": "w"}]`. |
 | `senses.related` | JSON, lista (lista obiektów lub `null`) | Wyrazy pokrewne przypisane znaczeniu; jeden element to lista obiektów z kluczami `word`, a czasem `source`, `tags`, `sense`. Ma je 16 672 z 267 966 obiektów. Przykład elementu: `[{"tags": ["noun"], "word": "abandonware"}]`. |
 | `senses.form_of` | JSON, lista (lista obiektów lub `null`) | Odesłanie do hasła, którego formą jest znaczenie; lista obiektów `word`, np. `iść`. Ma je 101 226 z 267 966 obiektów. Przykład elementu: `[{"word": "kuna"}]`. |
 | `senses.alt_of` | JSON, lista (lista obiektów lub `null`) | Odesłanie do hasła, którego wariantem jest znaczenie; lista obiektów `word`. Ma je 8 745 z 267 966 obiektów. Przykład elementu: `[{"word": "no", "extra": "yes"}]`. |
 | `senses.raw_tags` | JSON, lista (lista tekstów lub `null`) | Kwalifikatory znaczenia w brzmieniu ze strony, np. `with się`, `of people`. Ma je 12 973 z 267 966 obiektów. Przykład elementu: `["used in descriptions"]`. |
-| `senses.hypernyms` | JSON, lista (lista obiektów lub `null`) | Hiperonimy przypisane znaczeniu; jeden element to lista obiektów z kluczami `word`, a czasem `source`, `tags`, `sense`. Ma je 2 982 z 267 966 obiektów. Przykład elementu: `[{"word": "szal"}]`. |
-| `senses.hyponyms` | JSON, lista (lista obiektów lub `null`) | Hiponimy przypisane znaczeniu; jeden element to lista obiektów z kluczami `word`, a czasem `source`, `tags`, `sense`. Ma je 13 z 267 966 obiektów. Przykład elementu: `[{"word": "lody włoskie"}, {"word": "lody amerykańskie"}]`. |
-| `synonyms.word` | JSON, lista tekstów | Hasło synonimu. Ma je każdy z 1 440 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"bladź"`. |
 | `word` | JSON, tekst | Hasło. |
 | `dataset` | tekst | `kaikki_enwiktionary`. |

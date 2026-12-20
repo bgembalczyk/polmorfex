@@ -112,10 +112,10 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   (`ann_morphosyntax`, `ann_segmentation`, `text`) i ma kolumnę
   `member`, która rozróżnia dokumenty; 00c paruje wiersze
   morfosyntaktyczne i segmentacji tego samego dokumentu.
-  Tabela `kaikki_enwiktionary` zachowuje z list pokrewnych wyrazów
-  (`synonyms`, `antonyms`, `hypernyms`, `hyponyms`) tylko `word`, a
-  `kaikki_plwiktionary` nie ma tych list wcale. Żadna nie ma `holonyms`,
-  `meronyms` i kluczy nieczytanych przez 00c.
+  Tabele `kaikki_enwiktionary` i `kaikki_plwiktionary` nie mają list
+  relacji `synonyms`, `antonyms`, `hypernyms` i `hyponyms` (ani
+  `holonyms`, `meronyms` i kluczy nieczytanych przez 00c); 00c nie
+  dostaje z nich relacji znaczeniowych.
   Tabele CCPL i NKJP1M mają wiersz na token: `sentence` to numer rekordu
   (zdania) w 00a, liczony od 1 po wszystkich plikach źródła, a
   `token_index` numer tokenu w zdaniu; komórki zdania, które nie należą
