@@ -21,6 +21,10 @@ from polmorfex.pipeline.lifted_tables import (
     lifted_columns,
     original_columns,
 )
+from polmorfex.pipeline.singleton_lists import (
+    UNWRAPPED_LISTS_KEY,
+    rewrap_cells,
+)
 from polmorfex.pipeline.token_rows import INDEX, RECORD, TokenRows
 from polmorfex.readers import READERS_BY_ID
 from polmorfex.readers.texts import wordpress_tokens
@@ -156,10 +160,13 @@ def read_raw_records(
             header = split_tsv_line(next(handle))
             names = native_columns(summary)
             joined = names != header
+            unwrapped = tuple(summary.get(UNWRAPPED_LISTS_KEY, ()))
             rows = TokenRows.from_summary(summary)
             numbered = rows is not None and rows.numbered
             for position, line in enumerate(handle, start=1):
                 cells = dict(zip(header, split_tsv_line(line), strict=True))
+                if unwrapped:
+                    cells = rewrap_cells(cells, unwrapped)
                 yield Record(
                     file,
                     table,

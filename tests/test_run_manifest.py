@@ -203,7 +203,7 @@ def test_interruption_preserves_old_stage_and_retry_cleans_work(
 
     def interrupted(
         root: Path, public: frozenset[str], raw: RawSource
-    ) -> tuple[str, dict[str, dict[str, Any]], int]:
+    ) -> tuple[str, dict[str, dict[str, dict[str, Any]]], int, int]:
         result = original(root, public, raw)
         if raw.source == "morphynet":
             msg = "interrupted after writing a source"

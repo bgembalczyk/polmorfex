@@ -1,0 +1,403 @@
+"""Tests for Stage 00b singleton-list unwrapping and deferral."""
+
+import json
+from typing import TYPE_CHECKING, Any
+
+import pytest
+import yaml
+
+from polmorfex.pipeline.ccpl_table import build_token
+from polmorfex.pipeline.singleton_lists import (
+    DEFER_COLUMNS_COLUMN,
+    DEFER_REASON_COLUMN,
+    MULTI_ELEMENT_REASON,
+    UNWRAPPED_LISTS_KEY,
+    ListColumnStats,
+    rewrap_cell,
+    unwrap_cell,
+    unwrap_row,
+)
+from polmorfex.pipeline.source_words import (
+    SourceWordsOptions,
+    export_source_words,
+)
+from polmorfex.pipeline.word_extraction import RawSource, read_raw_records
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+TWO = 2
+
+
+def write_manifest(sources_dir: Path, source_id: str) -> None:
+    """Write a minimal public ``SOURCE.yaml`` for ``source_id``."""
+    directory = sources_dir / source_id
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "SOURCE.yaml").write_text(
+        f"id: {source_id}\nname: {source_id}\nlicense: CC-BY-4.0\n"
+        f"files:\n  - path: data.tsv\n    sha256: {'0' * 64}\n",
+        encoding="utf-8",
+    )
+
+
+def test_list_column_stats_strict_one_percent_threshold() -> None:
+    """Only columns strictly below 1% multi-element lists qualify."""
+    assert ListColumnStats(single_lists=100, multi_lists=1).qualifies
+    assert not ListColumnStats(single_lists=198, multi_lists=2).qualifies
+    assert not ListColumnStats(
+        single_lists=100, multi_lists=0, non_lists=1
+    ).qualifies
+    assert not ListColumnStats(empty_lists=10).qualifies
+
+
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [
+        ('["kot"]', '"kot"'),
+        ("[42]", "42"),
+        ("[true]", "true"),
+        ('[{"1":"m-in"}]', '{"1":"m-in"}'),
+        ('[["noun","masculine"]]', '["noun","masculine"]'),
+        ("[null]", "null"),
+        ("[]", "[]"),
+        ("", ""),
+    ],
+)
+def test_unwrap_and_rewrap_cell_preserves_types(
+    before: str, after: str
+) -> None:
+    """Unwrapping removes the outer list and round-trips cleanly."""
+    unwrapped, is_multi = unwrap_cell(before)
+    assert unwrapped == after
+    assert not is_multi
+    assert rewrap_cell(unwrapped) == before
+
+
+def test_unwrap_cell_flags_multi_element_and_rejects_non_list() -> None:
+    """Multi-element lists stay intact and trigger deferral."""
+    cell = '["a","b"]'
+    assert unwrap_cell(cell) == (cell, True)
+    with pytest.raises(TypeError, match="JSON list"):
+        unwrap_cell('{"a":1}')
+
+
+def test_unwrap_row_preserves_all_original_columns_when_deferred() -> None:
+    """Deferred rows keep original values even in singleton columns."""
+    row = {
+        "a": '["one"]',
+        "b": '["x","y"]',
+        "c": "[1,2]",
+        "other": "keep",
+    }
+    processed, multi = unwrap_row(row, ("a", "b", "c"))
+    assert processed == row
+    assert multi == ("b", "c")
+
+
+def test_ccpl_build_token_accepts_unwrapped_lex_cells() -> None:
+    """``build_token`` reads unwrapped scalar ``lex.*`` cells."""
+    token = build_token(
+        {
+            "orth": '"kot"',
+            "lex.base": '"kot"',
+            "lex.ctag": '"subst:sg:nom:m2"',
+            "segments": "[]",
+        }
+    )
+    lexes = [c for c in token["children"] if c["tag"] == "lex"]
+    assert len(lexes) == 1
+    assert lexes[0]["children"] == [
+        {"tag": "base", "text": "kot"},
+        {"tag": "ctag", "text": "subst:sg:nom:m2"},
+    ]
+
+
+def write_raw_jsonl(
+    raw_dir: Path,
+    source: str,
+    file_name: str,
+    records: list[dict[str, Any]],
+    json_columns: list[str],
+) -> None:
+    """Write a minimal Stage 00a JSONL table and SUMMARY.yaml."""
+    table_path = raw_dir / source / "records.jsonl"
+    table_path.parent.mkdir(parents=True, exist_ok=True)
+    table_path.write_text(
+        "".join(
+            json.dumps(record, ensure_ascii=False) + "\n" for record in records
+        ),
+        encoding="utf-8",
+    )
+    columns = list(dict.fromkeys(k for r in records for k in r))
+    summary = {
+        "stage": "00a_raw_sources",
+        "tables": {
+            source: {
+                file_name: {
+                    "records": {
+                        "path": f"{source}/records.jsonl",
+                        "rows": len(records),
+                        "columns": columns,
+                        "json_columns": json_columns,
+                    }
+                }
+            }
+        },
+    }
+    (raw_dir / "SUMMARY.yaml").write_text(
+        yaml.safe_dump(summary, sort_keys=False), encoding="utf-8"
+    )
+
+
+def test_stage00b_ccpl_unwraps_and_defers_multi_lex(tmp_path: Path) -> None:
+    """CCPL unwraps singleton ``lex.*`` and defers multi-lex tokens."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "ccpl")
+    sentence = {
+        "tag": "sentence",
+        "children": [
+            {
+                "tag": "tok",
+                "children": [
+                    {"tag": "orth", "text": "kot"},
+                    {
+                        "tag": "lex",
+                        "attributes": {"disamb": "1"},
+                        "children": [
+                            {"tag": "base", "text": "kot"},
+                            {"tag": "ctag", "text": "subst:sg:nom:m2"},
+                        ],
+                    },
+                ],
+            },
+            {
+                "tag": "tok",
+                "children": [{"tag": "orth", "text": "x"}],
+            },
+            {
+                "tag": "tok",
+                "children": [
+                    {"tag": "orth", "text": "Ala"},
+                    {
+                        "tag": "lex",
+                        "attributes": {"disamb": "1"},
+                        "children": [
+                            {"tag": "base", "text": "Ala"},
+                            {"tag": "ctag", "text": "subst:sg:nom:f"},
+                        ],
+                    },
+                    {
+                        "tag": "lex",
+                        "attributes": {"disamb": "1"},
+                        "children": [
+                            {"tag": "base", "text": "ala"},
+                            {"tag": "ctag", "text": "xxx"},
+                        ],
+                    },
+                ],
+            },
+        ],
+    }
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "ccpl",
+        "a.xml",
+        [
+            {
+                "member": "a/1.ann.xml",
+                "layer": "ccl",
+                "node_path": "0/0/0",
+                "tag": "sentence",
+                "id": "s1",
+                "record": sentence,
+                "dataset": "ccpl",
+            }
+        ],
+        json_columns=["record"],
+    )
+    out = tmp_path / "00b"
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("ccpl",),
+        )
+    )
+    assert result.records == TWO
+    assert result.deferred == 1
+    summary = yaml.safe_load((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["ccpl"]["a.xml"]["records"]
+    assert table[UNWRAPPED_LISTS_KEY] == ["lex.base", "lex.ctag"]
+    assert summary["stats"]["deferred_per_source"] == {"ccpl": 1}
+    assert summary["stats"]["total_deferred"] == 1
+    assert table["deferred_file"]["path"] == "deferred/ccpl/records.tsv"
+    assert table["deferred_file"]["rows"] == 1
+
+    # Active TSV has unwrapped scalar for single analysis and [].
+    lines = (out / "ccpl" / "records.tsv").read_text("utf-8").splitlines()
+    header = lines[0].split("\t")
+    active = [
+        dict(zip(header, ln.split("\t"), strict=True)) for ln in lines[1:]
+    ]
+    assert [r["lex.base"] for r in active] == ['"kot"', "[]"]
+    assert [r["lex.ctag"] for r in active] == ['"subst:sg:nom:m2"', "[]"]
+
+    # Deferred TSV keeps original lists plus reason and column names.
+    d_lines = (
+        (out / "deferred" / "ccpl" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    d_header = d_lines[0].split("\t")
+    deferred = [
+        dict(zip(d_header, ln.split("\t"), strict=True)) for ln in d_lines[1:]
+    ]
+    assert len(deferred) == 1
+    assert deferred[0]["orth"] == '"Ala"'
+    assert deferred[0]["lex.base"] == '["Ala","ala"]'
+    assert deferred[0]["lex.ctag"] == '["subst:sg:nom:f","xxx"]'
+    assert deferred[0][DEFER_REASON_COLUMN] == MULTI_ELEMENT_REASON
+    assert deferred[0][DEFER_COLUMNS_COLUMN] == "lex.base,lex.ctag"
+
+    # Stage 00c reader skips deferred and restores JSON lists.
+    raw_00b = RawSource(out, "ccpl", summary["tables"]["ccpl"])
+    read_back = list(raw_00b.records("records"))
+    assert len(read_back) == TWO
+    assert [r.cells["lex.base"] for r in read_back] == ['["kot"]', "[]"]
+    assert [r.cells["lex.ctag"] for r in read_back] == [
+        '["subst:sg:nom:m2"]',
+        "[]",
+    ]
+
+
+def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
+    tmp_path: Path,
+) -> None:
+    """Kaikki EN unwraps templates and writes multi-reason rows once."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+    records = [
+        {
+            "word": "kot",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-anml"}}],
+            "inflection_templates": [{"name": "pl-decl-noun", "args": {}}],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "bez",
+            "head_templates": [{"name": "pl-prep", "args": {"1": "gen"}}],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "dwa",
+            "head_templates": [
+                {"name": "h1", "args": {"1": "a"}},
+                {"name": "h2", "args": {"1": "b"}},
+            ],
+            "inflection_templates": [{"name": "i1", "args": {"1": "c"}}],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "oba",
+            "head_templates": [
+                {"name": "h1", "args": {}},
+                {"name": "h2", "args": {}},
+            ],
+            "inflection_templates": [
+                {"name": "i1", "args": {}},
+                {"name": "i2", "args": {}},
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_enwiktionary",
+        "enwiktionary-pl.jsonl.gz",
+        records,
+        json_columns=["word", "head_templates", "inflection_templates"],
+    )
+    out = tmp_path / "00b"
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    assert result.records == TWO
+    assert result.deferred == TWO
+
+    summary = yaml.safe_load((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["kaikki_enwiktionary"][
+        "enwiktionary-pl.jsonl.gz"
+    ]["records"]
+    assert table[UNWRAPPED_LISTS_KEY] == [
+        "head_templates.name",
+        "head_templates.args",
+        "inflection_templates.name",
+        "inflection_templates.args",
+    ]
+    sample_summary = yaml.safe_load(
+        (out / "sample_SUMMARY.yaml").read_text("utf-8")
+    )
+    assert (
+        "deferred/kaikki_enwiktionary/sample_records.tsv"
+        in sample_summary["tables"]
+    )
+
+    # Check active rows: unwrapped scalars and preserved missing cells.
+    lines = (
+        (out / "kaikki_enwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    hdr = lines[0].split("\t")
+    active = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
+    assert active[0]["head_templates.name"] == '"pl-noun"'
+    assert active[0]["head_templates.args"] == '{"1":"m-anml"}'
+    assert active[0]["inflection_templates.name"] == '"pl-decl-noun"'
+    assert active[0]["inflection_templates.args"] == "{}"
+    assert active[1]["head_templates.name"] == '"pl-prep"'
+    assert active[1]["inflection_templates.name"] == ""
+    assert active[1]["inflection_templates.args"] == ""
+
+    # Check deferred rows: written once each, original lists intact.
+    d_lines = (
+        (out / "deferred" / "kaikki_enwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    d_hdr = d_lines[0].split("\t")
+    deferred = [
+        dict(zip(d_hdr, ln.split("\t"), strict=True)) for ln in d_lines[1:]
+    ]
+    assert [r["word"] for r in deferred] == ['"dwa"', '"oba"']
+    assert deferred[0]["inflection_templates.name"] == '["i1"]'
+    assert deferred[0][DEFER_COLUMNS_COLUMN] == (
+        "head_templates.name,head_templates.args"
+    )
+    assert deferred[1][DEFER_COLUMNS_COLUMN] == (
+        "head_templates.name,head_templates.args,"
+        "inflection_templates.name,inflection_templates.args"
+    )
+
+    # Stage 00c reconstructs full template lists.
+    read_back = list(
+        read_raw_records(
+            out / table["path"],
+            "enwiktionary-pl.jsonl.gz",
+            "records",
+            table,
+        )
+    )
+    assert len(read_back) == TWO
+    assert json.loads(read_back[0].cells["head_templates"]) == [
+        {"name": "pl-noun", "args": {"1": "m-anml"}}
+    ]
+    assert json.loads(read_back[0].cells["inflection_templates"]) == [
+        {"name": "pl-decl-noun", "args": {}}
+    ]
+    assert read_back[1].cells["inflection_templates"] == ""

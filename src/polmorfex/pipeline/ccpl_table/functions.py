@@ -143,7 +143,13 @@ def build_token(cells: dict[str, str]) -> dict[str, Any]:
     if value["orth"] is not None:
         orth["text"] = value["orth"]
     children = [orth]
-    for base, ctag in zip(value["lex.base"], value["lex.ctag"], strict=True):
+    bases = value["lex.base"]
+    ctags = value["lex.ctag"]
+    if not isinstance(bases, list):
+        bases = [bases]
+    if not isinstance(ctags, list):
+        ctags = [ctags]
+    for base, ctag in zip(bases, ctags, strict=True):
         children.append(
             {
                 "tag": "lex",
