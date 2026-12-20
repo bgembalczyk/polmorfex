@@ -151,8 +151,8 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   metadanych i tagiem. Dla każdego źródła powstaje publiczna próbka
   `sample_entries.tsv`, a wspólny `SUMMARY.yaml` podaje liczby rekordów.
   Etapy 01 i 02 czytają potrzebne kolumny Parquet w grupach wierszy.
-  Samodzielne polecenia etapów obsługują także wcześniejsze `entries.tsv`
-  ze zgodnym nagłówkiem. Po zmianie kodu zarządzany `run` weryfikuje
+  Starszy format `entries.tsv` nie jest obsługiwany. Po zmianie kodu
+  zarządzany `run` weryfikuje
   manifesty i wskazuje etapy wymagające przebudowy.
   00c korzysta wyłącznie z tabel etapu 00b i manifestów licencji. Na
   początku każdego źródła wyciąga z nich słowa

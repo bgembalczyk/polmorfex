@@ -25,7 +25,7 @@ from polmorfex.pipeline.word_relations import (
 )
 from polmorfex.pipeline.words import WordsOptions, collect_words
 from polmorfex.readers import InflectionMeta
-from tests.test_helpers import parse_tab_annotated
+from tests.test_helpers import parse_tab_annotated, stage_fixture
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -256,6 +256,9 @@ def test_stage03a_collects_only_base_lemmas_of_the_word_list(
     for name, workers in (("seq", 1), ("par", 4)):
         words = collect_words(
             WordsOptions(
+                parsed_sources_dir=stage_fixture(
+                    sources_dir, downloads_dir, tmp_path
+                ),
                 sources_dir=sources_dir,
                 downloads_dir=downloads_dir,
                 output_dir=tmp_path / f"words_{name}",
@@ -476,6 +479,9 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     stage01_dir = tmp_path / "stage01"
     collect_words(
         WordsOptions(
+            parsed_sources_dir=stage_fixture(
+                sources_dir, downloads_dir, tmp_path
+            ),
             sources_dir=sources_dir,
             downloads_dir=downloads_dir,
             output_dir=stage01_dir,
@@ -485,6 +491,9 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
 
     res_seq = build_word_relations(
         WordRelationsOptions(
+            parsed_sources_dir=stage_fixture(
+                sources_dir, downloads_dir, tmp_path
+            ),
             words_dir=stage01_dir,
             sources_dir=sources_dir,
             downloads_dir=downloads_dir,
@@ -499,6 +508,9 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     )
     res_par = build_word_relations(
         WordRelationsOptions(
+            parsed_sources_dir=stage_fixture(
+                sources_dir, downloads_dir, tmp_path
+            ),
             words_dir=stage01_dir,
             sources_dir=sources_dir,
             downloads_dir=downloads_dir,
@@ -666,6 +678,9 @@ def test_interrupted_build_keeps_previous_generation(
     def run_both() -> None:
         collect_words(
             WordsOptions(
+                parsed_sources_dir=stage_fixture(
+                    sources_dir, downloads_dir, tmp_path
+                ),
                 sources_dir=sources_dir,
                 downloads_dir=downloads_dir,
                 output_dir=tmp_path / "s1",
@@ -674,6 +689,9 @@ def test_interrupted_build_keeps_previous_generation(
         )
         build_word_relations(
             WordRelationsOptions(
+                parsed_sources_dir=stage_fixture(
+                    sources_dir, downloads_dir, tmp_path
+                ),
                 words_dir=tmp_path / "s1",
                 sources_dir=sources_dir,
                 downloads_dir=downloads_dir,

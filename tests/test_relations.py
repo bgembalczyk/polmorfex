@@ -10,6 +10,7 @@ from polmorfex.pipeline.word_relations import (
 from polmorfex.pipeline.words import WordsOptions, collect_words
 from polmorfex.readers import Entry
 from tests.test_base_lemmas_and_relations import create_fixture_sources
+from tests.test_helpers import stage_fixture
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -48,6 +49,9 @@ def test_relations_cover_the_word_list(tmp_path: Path) -> None:
     sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
     collect_words(
         WordsOptions(
+            parsed_sources_dir=stage_fixture(
+                sources_dir, downloads_dir, tmp_path
+            ),
             sources_dir=sources_dir,
             downloads_dir=downloads_dir,
             output_dir=tmp_path / "words",
@@ -56,6 +60,9 @@ def test_relations_cover_the_word_list(tmp_path: Path) -> None:
     )
     result = build_word_relations(
         WordRelationsOptions(
+            parsed_sources_dir=stage_fixture(
+                sources_dir, downloads_dir, tmp_path
+            ),
             words_dir=tmp_path / "words",
             sources_dir=sources_dir,
             downloads_dir=downloads_dir,

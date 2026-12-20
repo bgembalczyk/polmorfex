@@ -3,6 +3,7 @@
 from typing import TYPE_CHECKING
 
 import pyarrow.parquet as pq
+import pytest
 import yaml
 
 from polmorfex.pipeline import parsed_parquet
@@ -15,7 +16,6 @@ from polmorfex.pipeline.parsed_parquet import (
 from polmorfex.pipeline.parsed_sources import (
     COLUMNS,
     ParsedSourcesOptions,
-    decode,
     encode,
     parse_sources,
     parsed_word_inputs,
@@ -26,8 +26,6 @@ from tests.test_base_lemmas_and_relations import write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-    import pytest
 
 
 def test_entry_export_round_trips_source_values(
@@ -45,7 +43,6 @@ def test_entry_export_round_trips_source_values(
     )
     row = "\t".join(encode(entry, "sgjp"))
     assert "\n" not in row
-    assert decode(row) == entry
 
     origin = {
         "source_file": "words.tsv",
@@ -68,8 +65,8 @@ def test_entry_export_round_trips_source_values(
     ]
 
 
-def test_legacy_tsv_is_still_readable(tmp_path: Path) -> None:
-    """A standalone consumer can still read older normalized tables."""
+def test_legacy_tsv_is_rejected(tmp_path: Path) -> None:
+    """Older normalized TSV tables are rejected with a clear error."""
     entry = Entry("starsze", "stary")
     path = tmp_path / "sgjp" / "entries.tsv"
     path.parent.mkdir()
@@ -80,10 +77,8 @@ def test_legacy_tsv_is_still_readable(tmp_path: Path) -> None:
     (tmp_path / "SUMMARY.yaml").write_text(
         "tables:\n  sgjp:\n    path: sgjp/entries.tsv\n", encoding="utf-8"
     )
-    inputs = parsed_word_inputs(tmp_path, 1)
-    assert [(source, list(reader())) for source, reader in inputs] == [
-        ("sgjp", [entry])
-    ]
+    with pytest.raises(ValueError, match="Expected a Parquet source table"):
+        parsed_word_inputs(tmp_path, 1)
 
 
 def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:

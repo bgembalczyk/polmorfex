@@ -11,7 +11,6 @@ from polmorfex.core.filters import (
     RemovedRule,
     apply_filters,
 )
-from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io import (
     TsvSampling,
     atomic_stage,
@@ -46,19 +45,15 @@ from polmorfex.pipeline.relation_tables import (
     write_relations_summary,
 )
 from polmorfex.pipeline.relations import build_relations, write_outside_log
-from polmorfex.readers import declared_files, find_inputs
-from polmorfex.sources import find_manifest
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
-    from pathlib import Path
 
     from polmorfex.pipeline.relation_partition import PartitionedRelations
     from polmorfex.pipeline.relation_tables import WrittenRelationTables
     from polmorfex.pipeline.types import WorkerOutput
     from polmorfex.readers import EntryReader, RichRecord
 from polmorfex.pipeline.word_relations.constants import (
-    MORPHYNET_COLUMNS,
     WORKER_STATE,
 )
 from polmorfex.pipeline.word_relations.dataclasses import (
@@ -108,19 +103,6 @@ def collect_pairs(
         for pair, tag_set in acc.tags.items()
     }
     return source, acc.kept, acc.freq, packed_tags, acc.rejected
-
-
-def read_morphynet_rows(sources_dir: Path) -> Iterator[tuple[str, ...]]:
-    """Yield the validated rows of the MorphyNet table."""
-    manifest = find_manifest(sources_dir, SourceFlag.MORPHYNET.source_id)
-    (tsv_path,) = declared_files(manifest, sources_dir, ".tsv")
-    with tsv_path.open("r", encoding="utf-8") as handle:
-        for number, line in enumerate(handle, start=1):
-            parts = split_tsv_line(line)
-            if len(parts) != MORPHYNET_COLUMNS:
-                msg = f"Malformed row at {tsv_path}:{number}"
-                raise ValueError(msg)
-            yield tuple(parts)
 
 
 def parsed_morphynet_rows(
@@ -194,27 +176,16 @@ def collect_inflections(
 ]:
     """Collect the inflection pairs of all the sources."""
     inputs: list[tuple[SourceFlag, Callable[[], Iterator[RichRecord]]]]
-    if opts.parsed_sources_dir is not None:
-        flags = {source.source_id: source for source in INFLECTION_SOURCES}
-        inputs = [
-            (flags[source], partial(rich_records, reader))
-            for source, reader in parsed_word_inputs(
-                opts.parsed_sources_dir,
-                workers,
-                columns=("form", "inflection"),
-                source_ids=flags,
-            )
-        ]
-    else:
-        inputs = [
-            (source.source, source.rich_records)
-            for source in find_inputs(
-                opts.sources_dir,
-                opts.downloads_dir,
-                workers,
-                INFLECTION_SOURCES,
-            )
-        ]
+    flags = {source.source_id: source for source in INFLECTION_SOURCES}
+    inputs = [
+        (flags[source], partial(rich_records, reader))
+        for source, reader in parsed_word_inputs(
+            opts.parsed_sources_dir,
+            workers,
+            columns=("form", "inflection"),
+            source_ids=flags,
+        )
+    ]
     outputs = parallel_map(
         collect_pairs,
         inputs,
@@ -280,27 +251,19 @@ def load_derivations(
     Return the kept pairs, the rejected ones, and the WFN links that
     were set aside.
     """
-    morphynet_rows = read_morphynet_rows(opts.sources_dir)
-    wfn_links = None
-    source_ids = None
-    if opts.parsed_sources_dir is not None:
-        inputs = parsed_word_inputs(
-            opts.parsed_sources_dir,
-            workers,
-            columns=("links", "affix", "base_pos", "pos"),
-            source_ids={
-                "morphynet",
-                "polish_wfn",
-                *(s for s, _ in AFFIX_LISTS),
-            },
-        )
-        source_ids = frozenset(source for source, _ in inputs)
-        morphynet_rows = parsed_morphynet_rows(
-            reader for source, reader in inputs if source == "morphynet"
-        )
-        wfn_links = parsed_wfn_links(
-            reader for source, reader in inputs if source == "polish_wfn"
-        )
+    inputs = parsed_word_inputs(
+        opts.parsed_sources_dir,
+        workers,
+        columns=("links", "affix", "base_pos", "pos"),
+        source_ids={"morphynet", "polish_wfn", *(s for s, _ in AFFIX_LISTS)},
+    )
+    source_ids = frozenset(source for source, _ in inputs)
+    morphynet_rows = parsed_morphynet_rows(
+        reader for source, reader in inputs if source == "morphynet"
+    )
+    wfn_links = parsed_wfn_links(
+        reader for source, reader in inputs if source == "polish_wfn"
+    )
     raw_deriv, rej_deriv = load_morphynet_derivations(morphynet_rows, allowed)
     wfn_deferred = merge_polish_wfn(
         raw_deriv,

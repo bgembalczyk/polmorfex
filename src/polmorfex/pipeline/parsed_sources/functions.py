@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING
 import yaml
 
 from polmorfex.core.constants import SAMPLE_MODULUS
-from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io import (
     atomic_stage,
     prepare_output_dir,
@@ -42,7 +41,6 @@ from polmorfex.pipeline.parsed_parquet import (
 from polmorfex.pipeline.parsed_sources.constants import (
     COLUMNS,
     ESCAPE,
-    TSV_FILENAME,
 )
 from polmorfex.pipeline.parsed_sources.dataclasses import (
     ParsedSourcesOptions,
@@ -52,8 +50,6 @@ from polmorfex.pipeline.word_extraction import RawSource, extract_words
 from polmorfex.readers import (
     Entry,
     EntryReader,
-    lines,
-    split_byte_ranges,
 )
 from polmorfex.sources import compute_sha256
 
@@ -72,14 +68,6 @@ def escape(value: str) -> str:
     )
 
 
-def unescape(value: str) -> str:
-    """Undo the escaping done by ``escape``."""
-    if "\\" in value:
-        decoded: str = json.loads(f'"{value}"')
-        return decoded
-    return value
-
-
 def encode(entry: Entry, source: str) -> tuple[str, ...]:
     """Encode ``entry`` and its ``source`` as a table row."""
     return (
@@ -96,40 +84,6 @@ def encode(entry: Entry, source: str) -> tuple[str, ...]:
         escape(canonical_word(entry.form)),
         escape(canonical_word(entry.lemma)),
         source,
-    )
-
-
-def decode(line: str) -> Entry:
-    """Decode a line of a parsed table into an entry."""
-    parts = line.split("\t")
-    if len(parts) not in {len(COLUMNS), len(COLUMNS) + len(PROVENANCE)}:
-        msg = "Malformed parsed source record"
-        raise ValueError(msg)
-    form, lemma, pos, names, qual, seg, affix = map(unescape, parts[:7])
-    links = (
-        tuple(tuple(link) for link in json.loads(parts[10]))
-        if parts[10]
-        else ()
-    )
-    inflection = None
-    if parts[11]:
-        lemmas, meta, tag = json.loads(parts[11])
-        inflection = (tuple(lemmas), meta, tag)
-    return Entry(
-        form,
-        lemma,
-        pos,
-        names,
-        qual,
-        seg,
-        affix,
-        parts[7] == "1",
-        unescape(parts[8]),
-        unescape(parts[9]),
-        links,
-        inflection,
-        unescape(parts[12]),
-        unescape(parts[13]),
     )
 
 
@@ -258,26 +212,6 @@ def parse_sources(
     )
 
 
-def read(path: Path, span: tuple[int, int]) -> Iterator[Entry]:
-    """Yield the entries of one line range of a parsed table."""
-    for line in lines(path, span):
-        yield decode(line)
-
-
-def tsv_readers(path: Path, workers: int) -> list[EntryReader]:
-    """Read previous Stage 00c artifacts in line-aligned ranges."""
-    with path.open("rb") as handle:
-        header = split_tsv_line(handle.readline().decode("utf-8"))
-        if header not in (list(COLUMNS), [*COLUMNS, *PROVENANCE]):
-            msg = f"Unexpected columns in {path}"
-            raise ValueError(msg)
-        offset = handle.tell()
-    return [
-        partial(read, path, span)
-        for span in split_byte_ranges(path, offset, max(1, workers // 2))
-    ]
-
-
 def parsed_word_inputs(
     directory: Path,
     workers: int,
@@ -292,11 +226,10 @@ def parsed_word_inputs(
     for source, table in summary["tables"].items():
         if source_ids is not None and source not in source_ids:
             continue
-        path = directory / table.get("path", f"{source}/{TSV_FILENAME}")
-        readers = (
-            tsv_readers(path, workers)
-            if path.suffix == ".tsv"
-            else parquet_readers(path, workers, columns)
-        )
+        path = directory / table.get("path", f"{source}/{PARQUET_FILENAME}")
+        if path.suffix != ".parquet":
+            msg = f"Expected a Parquet source table: {path}"
+            raise ValueError(msg)
+        readers = parquet_readers(path, workers, columns)
         inputs.extend((source, reader) for reader in readers)
     return inputs

@@ -12,7 +12,6 @@ from polmorfex.pipeline.word_relations.constants import (
     DEFAULT_PROPER_NAME_MODULUS,
     DEFAULT_RARE_MODULUS,
     DEFAULT_RELATION_MODULUS,
-    MORPHYNET_COLUMNS,
     WORKER_STATE,
 )
 from polmorfex.pipeline.word_relations.dataclasses import (
@@ -34,7 +33,6 @@ from polmorfex.pipeline.word_relations.functions import (
     parsed_morphynet_rows,
     parsed_wfn_links,
     partition_removed_rules,
-    read_morphynet_rows,
     rich_records,
     split_abbreviations,
     word_relations_result,
@@ -52,7 +50,6 @@ __all__ = [
     "DEFAULT_PROPER_NAME_MODULUS",
     "DEFAULT_RARE_MODULUS",
     "DEFAULT_RELATION_MODULUS",
-    "MORPHYNET_COLUMNS",
     "WORKER_STATE",
     "PairAccumulator",
     "RunSummary",
@@ -70,7 +67,6 @@ __all__ = [
     "parsed_morphynet_rows",
     "parsed_wfn_links",
     "partition_removed_rules",
-    "read_morphynet_rows",
     "rich_records",
     "split_abbreviations",
     "word_relations_result",

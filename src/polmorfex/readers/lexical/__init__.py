@@ -90,7 +90,6 @@ from polmorfex.readers.lexical.plwordnet_reader import PlWordNetReader
 from polmorfex.readers.lexical.polish_wfn_reader import PolishWfnReader
 from polmorfex.readers.lexical.source_input import (
     SourceInput,
-    find_inputs,
     split_input,
     split_zip_members,
 )
@@ -170,7 +169,6 @@ __all__ = [
     "collect_korba_msds",
     "dog_name_entries",
     "etymology",
-    "find_inputs",
     "it_borrowing_entries",
     "kaikki_entries",
     "kaikki_entry",

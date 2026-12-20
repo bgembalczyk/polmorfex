@@ -11,7 +11,6 @@ from polmorfex.core.morphology import canonical_word, clean_word
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.pipeline.parsed_sources import (
     COLUMNS,
-    decode,
     encode,
 )
 from polmorfex.pipeline.relations import entry_relations
@@ -186,8 +185,6 @@ def test_a_source_entry_keeps_its_form_homonym_and_key() -> None:
     assert named["lemma_key"] == "dom"
     assert named["homonym"] == "2"
     assert named["sources"] == "sgjp"
-    back = decode("\t".join(row))
-    assert (back.form, back.lemma, back.homonym) == ("Do­mu", "Dom", "2")
 
 
 @pytest.mark.parametrize(

@@ -7,4 +7,3 @@ from polmorfex.readers import Entry
 
 COLUMNS = (*Entry._fields, *KEY_COLUMNS, "sources")
 ESCAPE = re.compile(r'[\x00-\x1f"\\]')
-TSV_FILENAME = "entries.tsv"

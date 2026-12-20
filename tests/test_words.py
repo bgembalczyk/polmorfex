@@ -13,6 +13,7 @@ from polmorfex.pipeline.words import WordsOptions, collect_words
 from polmorfex.pipeline.words.functions import record
 from polmorfex.readers import Entry
 from tests.test_base_lemmas_and_relations import create_fixture_sources
+from tests.test_helpers import stage_fixture
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -43,6 +44,9 @@ def test_words_merge_metadata_and_keep_closed_sources_local(
         archive.writestr(member, rows)
     result = collect_words(
         WordsOptions(
+            parsed_sources_dir=stage_fixture(
+                sources_dir, downloads_dir, tmp_path
+            ),
             sources_dir=sources_dir,
             downloads_dir=downloads_dir,
             output_dir=tmp_path / "out",
@@ -84,6 +88,9 @@ def test_flushing_early_does_not_change_the_words(
     def run(name: str) -> str:
         result = collect_words(
             WordsOptions(
+                parsed_sources_dir=stage_fixture(
+                    sources_dir, downloads_dir, tmp_path
+                ),
                 sources_dir=sources_dir,
                 downloads_dir=downloads_dir,
                 output_dir=tmp_path / name,

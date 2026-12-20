@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 from polmorfex.core.morphology import Pair, canonical_word
 from polmorfex.core.paths import (
     DEFAULT_DOWNLOADS_DIR,
+    DEFAULT_PARSED_SOURCES_DIR,
     DEFAULT_SOURCES_DIR,
     DEFAULT_WORD_RELATIONS_DIR,
     DEFAULT_WORDS_DIR,
@@ -51,7 +52,7 @@ class WordRelationsOptions:
     ambiguous_sample_modulus: int = DEFAULT_AMBIGUOUS_MODULUS
     relation_sample_modulus: int = DEFAULT_RELATION_MODULUS
     workers: int | None = None
-    parsed_sources_dir: Path | None = None
+    parsed_sources_dir: Path = DEFAULT_PARSED_SOURCES_DIR
 
 
 @dataclass(slots=True)

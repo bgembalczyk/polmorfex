@@ -130,7 +130,6 @@ def test_stage_outputs_match_golden_hashes(
             sample_modulus=1,
             workers=workers,
             parsed_sources_dir=parsed,
-            aggregation_engine="duckdb" if workers > 1 else "python",
         )
     )
     build_word_relations(

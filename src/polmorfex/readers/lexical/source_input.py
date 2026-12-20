@@ -5,11 +5,9 @@ import zipfile
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from polmorfex.core.source_flags import SourceFlag
 from polmorfex.readers.base import (
     Parser,
     RichRecord,
-    declared_files,
     find_tab_data_offset,
     lines,
     plain_as_rich,
@@ -18,19 +16,15 @@ from polmorfex.readers.base import (
 from polmorfex.readers.lexical.constants import KORBA_MORPH_SUFFIX
 from polmorfex.readers.lexical.parsers import (
     RICH_PARSERS,
-    parse_korba,
     parse_korba_xml,
-    parse_metamorphosis,
-    parse_morphynet,
-    parse_nkjp,
     parse_tab,
 )
-from polmorfex.sources import find_manifest
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
     from pathlib import Path
 
+    from polmorfex.core.source_flags import SourceFlag
     from polmorfex.readers.base import Record
 
 
@@ -131,36 +125,3 @@ def split_zip_members(
         SourceInput(source, parser, archive_path, members=bucket)
         for bucket in buckets
     ]
-
-
-def find_inputs(
-    sources_dir: Path,
-    downloads_dir: Path,
-    workers: int,
-    sources: tuple[SourceFlag, ...],
-) -> list[SourceInput]:
-    """List the inputs of ``sources``, as named by their manifests."""
-    plan: dict[SourceFlag, tuple[Parser, str, int]] = {
-        SourceFlag.MORPHYNET: (parse_morphynet, ".tsv", 0),
-        SourceFlag.UNISEGMENTS_METAMORPHOSIS: (
-            parse_metamorphosis,
-            ".useg",
-            0,
-        ),
-        SourceFlag.SGJP: (parse_tab, ".tab.gz", max(1, workers // 2)),
-        SourceFlag.POLIMORF: (parse_tab, ".tab.gz", max(1, workers // 2)),
-        SourceFlag.NKJP1M: (parse_nkjp, ".jsonl.gz", max(1, workers // 4)),
-        SourceFlag.KORBA: (parse_korba, ".zip", max(1, workers)),
-    }
-    inputs: list[SourceInput] = []
-    for source in sources:
-        parser, suffix, chunks = plan[source]
-        manifest = find_manifest(sources_dir, source.source_id)
-        for path in declared_files(manifest, downloads_dir, suffix):
-            if suffix == ".zip":
-                inputs += split_zip_members(source, parser, path, chunks)
-            elif chunks:
-                inputs += split_input(source, parser, path, chunks)
-            else:
-                inputs.append(SourceInput(source, parser, path))
-    return inputs

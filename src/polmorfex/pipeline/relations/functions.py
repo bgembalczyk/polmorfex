@@ -18,7 +18,6 @@ from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids
 from polmorfex.pipeline.parsed_sources import parsed_word_inputs
 from polmorfex.pipeline.words import BUCKETS, bucket_of
-from polmorfex.readers import reader_inputs
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -120,21 +119,11 @@ def build_relations(
 ) -> Relations:
     """Write ``relations.tsv`` for the words of Stage 01."""
     output_dir = opts.output_dir
-    inputs = (
-        parsed_word_inputs(
-            opts.parsed_sources_dir,
-            workers,
-            columns=("form", "lemma", "pos", "formation", "links"),
-            source_ids=RELATION_SOURCES,
-        )
-        if opts.parsed_sources_dir is not None
-        else [
-            item
-            for item in reader_inputs(
-                opts.sources_dir, opts.downloads_dir, workers
-            )
-            if item[0] in RELATION_SOURCES
-        ]
+    inputs = parsed_word_inputs(
+        opts.parsed_sources_dir,
+        workers,
+        columns=("form", "lemma", "pos", "formation", "links"),
+        source_ids=RELATION_SOURCES,
     )
     public = public_source_ids(opts.sources_dir)
     words = read_column_set(words_path, "word")

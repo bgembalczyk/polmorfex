@@ -143,9 +143,6 @@ def add_words_command(add_parser: AddParser) -> None:
     )
     words_cmd.set_defaults(handler=cmd_words)
     parsed_sources_argument(words_cmd)
-    words_cmd.add_argument(
-        "--aggregation-engine", choices=("python", "duckdb"), default="python"
-    )
 
 
 def add_word_relations_command(add_parser: AddParser) -> None:

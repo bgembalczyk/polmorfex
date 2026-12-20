@@ -117,7 +117,6 @@ def cmd_words(args: argparse.Namespace) -> None:
             output_dir=args.output_dir,
             workers=args.workers,
             parsed_sources_dir=args.parsed_sources_dir,
-            aggregation_engine=args.aggregation_engine,
         )
     )
     sys.stdout.write(

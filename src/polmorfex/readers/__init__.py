@@ -15,7 +15,6 @@ from polmorfex.readers.base import (
     lines,
     split_byte_ranges,
 )
-from polmorfex.readers.functions import reader_inputs
 from polmorfex.readers.lexical import (
     BanPlVulgarismsReader,
     CcplReader,
@@ -41,7 +40,6 @@ from polmorfex.readers.lexical import (
     WiktionaryPrefixesReader,
     WiktionarySuffixesReader,
     ZabawaEnglishLoansReader,
-    find_inputs,
     parse_korba,
     parse_korba_rich,
     parse_korba_xml,
@@ -110,7 +108,6 @@ __all__ = [
     "ZabawaEnglishLoansReader",
     "coarse_pos",
     "declared_files",
-    "find_inputs",
     "json_values",
     "lines",
     "parse_korba",
@@ -123,6 +120,5 @@ __all__ = [
     "parse_nkjp_rich",
     "parse_tab",
     "parse_tab_rich",
-    "reader_inputs",
     "split_byte_ranges",
 ]

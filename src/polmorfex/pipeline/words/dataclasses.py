@@ -1,10 +1,11 @@
 """Dataclasses of the ``words`` stage."""
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING
 
 from polmorfex.core.paths import (
     DEFAULT_DOWNLOADS_DIR,
+    DEFAULT_PARSED_SOURCES_DIR,
     DEFAULT_SOURCES_DIR,
     DEFAULT_WORDS_DIR,
 )
@@ -26,8 +27,7 @@ class WordsOptions:
     output_dir: Path = DEFAULT_WORDS_DIR
     sample_modulus: int = DEFAULT_WORD_LIST_MODULUS
     workers: int | None = None
-    parsed_sources_dir: Path | None = None
-    aggregation_engine: Literal["python", "duckdb"] = "python"
+    parsed_sources_dir: Path = DEFAULT_PARSED_SOURCES_DIR
 
 
 @dataclass(frozen=True, slots=True)
