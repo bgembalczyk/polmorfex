@@ -1783,7 +1783,7 @@ Analiza (stan `HEAD` po `f22a3c7`):
 Warianty rozważone (wybrany: **1**):
 
   1. **Zachować dzisiejsze zachowanie.** W `constants.py` ustawić wartości
-     z `dataclasses.py` (3, 10, 10, 5, 10, 10, 10), usunąć duplikat,
+     z `dataclasses.py` (3, 2, 3, 10, 10, 5, 10, 10, 10), usunąć duplikat,
      `dataclasses.py` importuje z `constants.py`. Wynik etapu bez zmian
      (`data/stages` identyczne bajt w bajt); refaktoryzacja czysta.
      **WYBRANY** (decyzja użytkownika 2026-12-20): REF nie zmienia wyniku.
@@ -1795,10 +1795,10 @@ Warianty rozważone (wybrany: **1**):
      osobnego commita z danymi. Robić jako osobne zadanie, nie w ramach
      tej refaktoryzacji.
 
-- Kroki (jedna mała sesja): w `constants.py` zastąpić 7 wartości z
-  tabeli tymi z `dataclasses.py` (`DEFAULT_MIN_STEM_LENGTH` i
-  `DEFAULT_NON_ALPHA_MODULUS` mają już te same: 2 i 10;
-  `DEFAULT_MIN_ADVERB_STEM_LENGTH` też: 3), usunąć blok z komentarzem
+- Kroki (jedna mała sesja): w `constants.py` zastąpić 6 różniących się
+  wartości z tabeli tymi z `dataclasses.py` (`DEFAULT_MIN_STEM_LENGTH`,
+  `DEFAULT_MIN_ADVERB_STEM_LENGTH` i `DEFAULT_NON_ALPHA_MODULUS` mają już
+  te same: 2, 3 i 10), usunąć blok z komentarzem
   z `dataclasses.py`, dodać import tych stałych z `constants.py`
   (jeśli `ruff` wymaga, pod zwykłym importem, bo są używane w
   wartościach domyślnych pól, nie tylko w adnotacjach). Nie zmieniać
