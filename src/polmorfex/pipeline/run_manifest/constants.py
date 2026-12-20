@@ -12,7 +12,6 @@ PACKAGE = Path(__file__).resolve().parents[2]
 CODE_GROUPS = {
     "00a": (
         "raw_sources",
-        "parsed_sources",
         "sample_words.py",
         "ccpl_table.py",
         "token_rows",
