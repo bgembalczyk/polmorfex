@@ -1737,9 +1737,9 @@ Zakres i kolejność (każdy krok to osobna sesja, jak przy REF-14):
 ### REF-32 — stałe z `inflectional_segmentation/dataclasses.py` do `constants.py` (etap 03d)
 
 Zgłoszone przez użytkownika 2026-12-20 w trakcie ręcznego przeglądu kodu.
-Zrobić **przed REF-31** (ten sam plik `dataclasses.py`). **Uwaga:
-wartości w obu plikach się różnią — decyzja użytkownika w „Do
-rozstrzygnięcia” jest wymagana przed kodem.**
+Zrobić **przed REF-31** (ten sam plik `dataclasses.py`). **Decyzja
+użytkownika (2026-12-20): wariant 1** — zachować dzisiejsze wartości
+(z `dataclasses.py`). Wartości w obu plikach się różnią, patrz niżej.
 
 - [ ] Przenieść stałe `DEFAULT_*` z
   `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py`
@@ -1780,22 +1780,36 @@ Analiza (stan `HEAD` po `f22a3c7`):
   Analogiczny komentarz „Local type aliases to avoid circular imports” jest
   też w `compound_detection/dataclasses.py:17` (sprawdzić osobno).
 
-Do rozstrzygnięcia przez użytkownika (przed kodem):
+Warianty rozważone (wybrany: **1**):
 
   1. **Zachować dzisiejsze zachowanie.** W `constants.py` ustawić wartości
      z `dataclasses.py` (3, 10, 10, 5, 10, 10, 10), usunąć duplikat,
      `dataclasses.py` importuje z `constants.py`. Wynik etapu bez zmian
      (`data/stages` identyczne bajt w bajt); refaktoryzacja czysta.
-     **Domyślne w tej sesji**, bo REF mają nie zmieniać wyniku.
-  2. **Przywrócić pierwotne wartości** (100, 1500, 300, 50, 25, 500).
+     **WYBRANY** (decyzja użytkownika 2026-12-20): REF nie zmienia wyniku.
+  2. *(odrzucony, na razie nie robić)* **Przywrócić pierwotne wartości**
+     (100, 1500, 300, 50, 25, 500).
      To zmienia domyślne parametry etapu 03d, więc zmienia jego wyniki i
      próbki w `data/stages/03d_inflections` (i etapy zależne: `04`).
      Wymaga przeliczenia etapów 03d i 04 (nie całego potoku) oraz
      osobnego commita z danymi. Robić jako osobne zadanie, nie w ramach
      tej refaktoryzacji.
 
+- Kroki (jedna mała sesja): w `constants.py` zastąpić 7 wartości z
+  tabeli tymi z `dataclasses.py` (`DEFAULT_MIN_STEM_LENGTH` i
+  `DEFAULT_NON_ALPHA_MODULUS` mają już te same: 2 i 10;
+  `DEFAULT_MIN_ADVERB_STEM_LENGTH` też: 3), usunąć blok z komentarzem
+  z `dataclasses.py`, dodać import tych stałych z `constants.py`
+  (jeśli `ruff` wymaga, pod zwykłym importem, bo są używane w
+  wartościach domyślnych pól, nie tylko w adnotacjach). Nie zmieniać
+  adnotacji `: int` na stałych bez potrzeby. W komentarzu przy stałych w
+  `constants.py` nie wspominać o cyklu importów.
+- Do zachowania: `InflectionalSegmentationOptions()` ma te same wartości
+  domyślne co przed zmianą (dodać asercję w teście albo sprawdzić
+  ręcznie); `data/stages/03d_inflections` i etapy zależne identyczne
+  bajt w bajt (`cmp` po uruchomieniu etapu 03d osobno).
 - Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src
-  tests`, `pytest`; przy wariancie 1 dodatkowo `cmp` wyniku etapu 03d.
+  tests`, `pytest`.
 - Wiki: jeśli `agents/wiki/` podaje domyślne parametry etapu 03d,
   sprawdzić, czy zgadzają się z wybranym wariantem (osobny commit przez
   `git -C agents`).
