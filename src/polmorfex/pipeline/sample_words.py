@@ -59,11 +59,19 @@ SEPARATORS = re.compile(r"[/,;]")
 
 
 def listed_words(value: object, *, listed: bool) -> list[str]:
-    """Return the words in a cell of text, without empty ones."""
+    """Return the words in a cell of text, without empty ones.
+
+    In a list a ``-`` stands for no word; a single cell, such as the
+    token of a corpus, is a word even if it is a dash.
+    """
     if not isinstance(value, str):
         return []
     parts = SEPARATORS.split(value) if listed else [value]
-    return [word for part in parts if (word := part.strip()) and word != "-"]
+    return [
+        word
+        for part in parts
+        if (word := part.strip()) and not (listed and word == "-")
+    ]
 
 
 def orth_texts(node: object) -> Iterable[str]:

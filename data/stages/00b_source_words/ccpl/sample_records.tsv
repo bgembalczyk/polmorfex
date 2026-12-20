@@ -1,101 +1,101 @@
-sentence	token_index	id	orth	lex.base	lex.ctag	segments	ns	chunk	parse_error	raw_xml	dataset	sources
-69	2	sent1	"powolny"	["powolny"]	["adj:sg:nom:m3:pos"]	[]	false				ccpl	ccpl
-162	3	sent30	"zniszczy"	["zniszczyć"]	["fin:sg:ter:perf"]	[]	false				ccpl	ccpl
-603	71	sent5	"znajdującego"	["znajdować"]	["pact:sg:gen:m3:imperf:aff"]	[]	false				ccpl	ccpl
-1403	8	sent1	"wyglądali"	["wyglądać"]	["praet:pl:m1:imperf"]	[]	true				ccpl	ccpl
-1580	8	sent1	"wartą"	["warta"]	["subst:sg:inst:f"]	[]	false				ccpl	ccpl
-2170	10	sent4	"wycisnę"	["wycisnąć"]	["fin:sg:pri:perf"]	[]	false				ccpl	ccpl
-2377	13	sent12	"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false				ccpl	ccpl
-2573	58	sent2	"zgadzało"	["zgadzać"]	["praet:sg:n:imperf"]	[]	false				ccpl	ccpl
-2651	19	sent2	"okradane"	["okradać"]	["ppas:sg:nom:n:imperf:aff"]	[]	true				ccpl	ccpl
-2738	21	sent11	"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false				ccpl	ccpl
-2750	21	sent23	"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false				ccpl	ccpl
-3153	14	sent9	"calowy"	["calowy"]	["adj:sg:acc:m3:pos"]	[]	false				ccpl	ccpl
-6773	9	sent4	"bylo"	["bylo"]	["praet"]	[]	false				ccpl	ccpl
-7436	7	sent1	"calowy"	["calowy"]	["adj:sg:acc:m3:pos"]	[]	false				ccpl	ccpl
-7932	8	sent11	"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false				ccpl	ccpl
-7948	13	sent27	"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false				ccpl	ccpl
-7977	24	sent56	"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false				ccpl	ccpl
-8331	1	sent4	"Rysuj"	["rysować"]	["impt:sg:sec:imperf"]	[]	false				ccpl	ccpl
-9408	17	sent9	"dotychczasowa"	["dotychczasowy"]	["adj:sg:nom:f:pos"]	[]	true				ccpl	ccpl
-9674	2	sent1	"wciska"	["wciskać"]	["fin:sg:ter:imperf"]	[]	false				ccpl	ccpl
-10168	74	sent5	"znajdującego"	["znajdować","znajdywać"]	["pact:sg:gen:m3:imperf:aff","pact:sg:gen:m3:imperf:aff"]	[]	false				ccpl	ccpl
-11176	3	sent1	"Dziadek"	["dziadek"]	["subst:sg:nom:m1"]	[]	false				ccpl	ccpl
-12124	31	sent9	"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false				ccpl	ccpl
-14205	4	sent1	"wypisany"	["wypisać"]	["ppas:sg:acc:m3:perf:aff"]	[]	false				ccpl	ccpl
-14305	45	sent1	"wciska"	["wciskać"]	["fin:sg:ter:imperf"]	[]	false				ccpl	ccpl
-14534	24	sent7	"wciska"	["wciskać"]	["fin:sg:ter:imperf"]	[]	true				ccpl	ccpl
-15281	9	sent1	"zniszczy"	["zniszczyć"]	["fin:sg:ter:perf"]	[]	false				ccpl	ccpl
-15981	16	sent1	"1471589692960705"	["1471589692960705"]	["num:pl:nom:m3:congr"]	[]	false				ccpl	ccpl
-17874	1	sent4	"Rysuj"	["rysować"]	["impt:sg:sec:imperf"]	[]	false				ccpl	ccpl
-17903	5	sent4	"unikam"	["unikać"]	["fin:sg:pri:imperf"]	[]	false				ccpl	ccpl
-18188	3	sent1	"dziadek"	["dziadek"]	["subst:sg:nom:m1"]	[]	false				ccpl	ccpl
-18824	34	sent2	"rozświetlacz"	["rozświetlacz"]	["subst:sg:acc:m3"]	[]	false				ccpl	ccpl
-18996	94	sent2	"OBCYMI"	["obcy"]	["adj:pl:inst:m3:pos"]	[]	true				ccpl	ccpl
-19367	7	sent2	"wycisnę"	["wycisnąć"]	["fin:sg:pri:perf"]	[]	true				ccpl	ccpl
-20474	1	sent4	"Rysuj"	["rysować"]	["impt:sg:sec:imperf"]	[]	false				ccpl	ccpl
-20890	8	sent2	"wartą"	["wart"]	["adj:sg:inst:f:pos"]	[]	false				ccpl	ccpl
-21120	6	sent3	"rozświetlacz"	["rozświetlacz"]	["subst:sg:acc:m2"]	[]	false				ccpl	ccpl
-21123	9	sent6	"rozświetlacz"	["rozświetlacz"]	["subst:sg:nom:m3"]	[]	false				ccpl	ccpl
-21161	61	sent1	"zgadzało"	["zgadzać"]	["praet:sg:n:imperf"]	[]	false				ccpl	ccpl
-21752	22	sent10	"wciska"	["wciskać"]	["fin:sg:ter:imperf"]	[]	false				ccpl	ccpl
-22036	10	sent6	"calowy"	["calowy"]	["adj:sg:acc:m3:pos"]	[]	false				ccpl	ccpl
-22075	19	sent14	"spisała"	["spisać"]	["praet:sg:f:perf"]	[]	false				ccpl	ccpl
-22138	1	sent4	"Rysuj"	["rysować"]	["impt:sg:sec:imperf"]	[]	false				ccpl	ccpl
-22843	14	sent8	"zniszczy"	["zniszczyć"]	["fin:sg:ter:perf"]	[]	false				ccpl	ccpl
-22979	18	sent6	"starterem"	["starter"]	["subst:sg:inst:m3"]	[]	false				ccpl	ccpl
-23500	16	sent2	"okradane"	["okradać"]	["ppas:sg:nom:n:imperf:aff"]	[]	true				ccpl	ccpl
-23884	13	sent3	"Rozświetlacz"	["rozświetlacz"]	["subst:sg:nom:m3"]	[]	false				ccpl	ccpl
-24519	10	sent4	"wycisnę"	["wycisnąć"]	["fin:sg:pri:perf"]	[]	false				ccpl	ccpl
-24952	2	sent1	"powolny"	["powolny"]	["adj:sg:nom:m3:pos"]	[]	false				ccpl	ccpl
-24969	13	sent12	"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false				ccpl	ccpl
-25484	94	sent2	"OBCYMI"	["obcy"]	["adj:pl:inst:m3:pos"]	[]	true				ccpl	ccpl
-25506	3	sent1	"Dziadek"	["dziadek"]	["subst:sg:nom:m1"]	[]	false				ccpl	ccpl
-25913	17	sent9	"dotychczasowa"	["dotychczasowy"]	["adj:sg:nom:f:pos"]	[]	true				ccpl	ccpl
-26671	4	sent1	"wypisany"	["wypisać"]	["ppas:sg:acc:m3:perf:aff"]	[]	false				ccpl	ccpl
-26894	12	sent1	"znajdującego"	["znajdować"]	["pact:sg:gen:m3:imperf:aff"]	[]	false				ccpl	ccpl
-27267	24	sent7	"wciska"	["wciskać"]	["fin:sg:ter:imperf"]	[]	true				ccpl	ccpl
-27985	21	sent11	"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false				ccpl	ccpl
-27997	21	sent23	"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false				ccpl	ccpl
-28754	10	sent6	"calowy"	["calowy"]	["adj:sg:acc:m3:pos"]	[]	false				ccpl	ccpl
-29418	74	sent5	"znajdującego"	["znajdować","znajdywać"]	["pact:sg:gen:m3:imperf:aff","pact:sg:gen:m3:imperf:aff"]	[]	false				ccpl	ccpl
-29915	1	sent4	"Rysuj"	["rysować"]	["impt:sg:sec:imperf"]	[]	false				ccpl	ccpl
-30327	1	sent1	"Rozświetlacz"	["rozświetlacz"]	["subst:sg:acc:m3"]	[]	false				ccpl	ccpl
-30481	61	sent1	"zgadzało"	["zgadzać"]	["praet:sg:n:imperf"]	[]	false				ccpl	ccpl
-31974	13	sent3	"Rozświetlacz"	["rozświetlacz"]	["subst:sg:nom:m3"]	[]	false				ccpl	ccpl
-32090	2	sent1	"rozświetlacz"	["rozświetlacz"]	["subst:sg:acc:m3"]	[]	false				ccpl	ccpl
-33817	12	sent3	"rozświetlacz"	["rozświetlacz"]	["subst:sg:nom:m3"]	[]	false				ccpl	ccpl
-33818	3	sent4	"rozświetlacz"	["rozświetlacz"]	["subst:sg:acc:m3"]	[]	false				ccpl	ccpl
-34433	16	sent2	"okradane"	["okradać"]	["ppas:sg:nom:n:imperf:aff"]	[]	true				ccpl	ccpl
-35153	7	sent2	"wycisnę"	["wycisnąć"]	["fin:sg:pri:perf"]	[]	true				ccpl	ccpl
-35440	45	sent1	"wciska"	["wciskać"]	["fin:sg:ter:imperf"]	[]	false				ccpl	ccpl
-35901	8	sent11	"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false				ccpl	ccpl
-35917	13	sent27	"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false				ccpl	ccpl
-35946	24	sent56	"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false				ccpl	ccpl
-36075	8	sent1	"wartą"	["warta"]	["subst:sg:inst:f"]	[]	false				ccpl	ccpl
-38819	1	sent4	"Rysuj"	["rysować"]	["impt:sg:sec:imperf"]	[]	false				ccpl	ccpl
-40940	22	sent10	"wciska"	["wciskać"]	["fin:sg:ter:imperf"]	[]	false				ccpl	ccpl
-41296	31	sent9	"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false				ccpl	ccpl
-41321	19	sent14	"spisała"	["spisać"]	["praet:sg:f:perf"]	[]	false				ccpl	ccpl
-41775	8	sent1	"wyglądali"	["wyglądać"]	["praet:pl:m1:imperf"]	[]	true				ccpl	ccpl
-41956	58	sent2	"zgadzało"	["zgadzać"]	["praet:sg:n:imperf"]	[]	false				ccpl	ccpl
-42441	3	sent30	"zniszczy"	["zniszczyć"]	["fin:sg:ter:perf"]	[]	false				ccpl	ccpl
-42518	3	sent1	"dziadek"	["dziadek"]	["subst:sg:nom:m1"]	[]	false				ccpl	ccpl
-43010	6	sent3	"rozświetlacz"	["rozświetlacz"]	["subst:sg:acc:m2"]	[]	false				ccpl	ccpl
-43013	9	sent6	"rozświetlacz"	["rozświetlacz"]	["subst:sg:nom:m3"]	[]	false				ccpl	ccpl
-43973	9	sent1	"zniszczy"	["zniszczyć"]	["fin:sg:ter:perf"]	[]	false				ccpl	ccpl
-44437	14	sent8	"zniszczy"	["zniszczyć"]	["fin:sg:ter:perf"]	[]	false				ccpl	ccpl
-44451	15	sent2	"rozświetlacz"	["rozświetlacz"]	["subst:sg:acc:m3"]	[]	false				ccpl	ccpl
-44451	34	sent2	"rozświetlacz"	["rozświetlacz"]	["subst:sg:acc:m3"]	[]	false				ccpl	ccpl
-45154	18	sent6	"starterem"	["starter"]	["subst:sg:inst:m3"]	[]	false				ccpl	ccpl
-45190	8	sent5	"podlegają"	["podlegać"]	["fin:pl:ter:imperf"]	[]	false				ccpl	ccpl
-45214	71	sent5	"znajdującego"	["znajdować"]	["pact:sg:gen:m3:imperf:aff"]	[]	false				ccpl	ccpl
-45705	19	sent2	"okradane"	["okradać"]	["ppas:sg:nom:n:imperf:aff"]	[]	true				ccpl	ccpl
-45721									"not well-formed (invalid token): line 45, column 3"	"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE chunkList SYSTEM \"ccl.dtd\">\n<chunkList>\n <chunk id=\"ch1\">\n  <sentence id=\"sent1\">\n   <tok>\n    <orth>No</orth>\n    <lex disamb=\"1\"><base>no</base><ctag>qub</ctag></lex>\n   </tok>\n   <tok>\n    <orth>ale</orth>\n    <lex disamb=\"1\"><base>ale</base><ctag>conj</ctag></lex>\n   </tok>\n   <tok>\n    <orth>wtedy</orth>\n    <lex disamb=\"1\"><base>wtedy</base><ctag>adv</ctag></lex>\n   </tok>\n   <tok>\n    <orth>to</orth>\n    <lex disamb=\"1\"><base>ten</base><ctag>adj:sg:nom:n:pos</ctag></lex>\n   </tok>\n   <tok>\n    <orth>nie</orth>\n    <lex disamb=\"1\"><base>nie</base><ctag>qub</ctag></lex>\n   </tok>\n   <tok>\n    <orth>on</orth>\n    <lex disamb=\"1\"><base>on</base><ctag>ppron3:sg:nom:m1:ter:akc:npraep</ctag></lex>\n   </tok>\n   <tok>\n    <orth>był</orth>\n    <lex disamb=\"1\"><base>być</base><ctag>praet:sg:m1:imperf</ctag></lex>\n   </tok>\n   <tok>\n    <orth>liderem</orth>\n    <lex disamb=\"1\"><base>lider</base><ctag>subst:sg:inst:m1</ctag></lex>\n   </tok>\n   <tok>\n    <orth>opozycji</orth>\n    <lex disamb=\"1\"><base>opozycja</base><ctag>subst:sg:gen:f</ctag></lex>\n   </tok>\n   <tok>\n    <orth>co</orth>\n\t<lex disamb=\"1\"><base>co</base><ctag>qub</ctag></lex\n   </tok>\n   <tok>\n    <orth>nie</orth>\n    <lex disamb=\"1\"><base>nie</base><ctag>qub</ctag></lex>\n   </tok>\n   <ns/>\n   <tok>\n    <orth>?</orth>\n    <lex disamb=\"1\"><base>?</base><ctag>interp</ctag></lex>\n   </tok>\n  </sentence>\n  <sentence id=\"sent2\">\n   <tok>\n    <orth>;</orth>\n    <lex disamb=\"1\"><base>;</base><ctag>interj</ctag></lex>\n   </tok>\n   <ns/>\n   <tok>\n    <orth>)</orth>\n    <lex disamb=\"1\"><base>)</base><ctag>blank</ctag></lex>\n   </tok>\n   <tok>\n    <orth>@www</orth>\n    <lex disamb=\"1\"><base>@www</base><ctag>subst:sg:nom:m3</ctag></lex>\n   </tok>\n  </sentence>\n </chunk>\n</chunkList>"	ccpl	ccpl
-46030	1	sent4	"Rysuj"	["rysować"]	["impt:sg:sec:imperf"]	[]	false				ccpl	ccpl
-47195	8	sent2	"wartą"	["wart"]	["adj:sg:inst:f:pos"]	[]	false				ccpl	ccpl
-47446	9	sent4	"bylo"	["bylo"]	["ign"]	[]	false				ccpl	ccpl
-47565	1	sent4	"Rysuj"	["rysować"]	["impt:sg:sec:imperf"]	[]	false				ccpl	ccpl
-47825	2	sent1	"wciska"	["wciskać"]	["fin:sg:ter:imperf"]	[]	false				ccpl	ccpl
-48009	16	sent1	"1471589692960705"	["1471589692960705"]	["num:pl:nom:m3:congr"]	[]	false				ccpl	ccpl
-48047	7	sent1	"calowy"	["calowy"]	["adj:sg:acc:m3:pos"]	[]	false				ccpl	ccpl
+orth	lex.base	lex.ctag	segments	ns	dataset	sources
+"powolny"	["powolny"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
+"zniszczy"	["zniszczyć"]	["fin:sg:ter:perf"]	[]	false	ccpl	ccpl
+"znajdującego"	["znajdować"]	["pact:sg:gen:m3:imperf:aff"]	[]	false	ccpl	ccpl
+"wyglądali"	["wyglądać"]	["praet:pl:m1:imperf"]	[]	true	ccpl	ccpl
+"wartą"	["warta"]	["subst:sg:inst:f"]	[]	false	ccpl	ccpl
+"wycisnę"	["wycisnąć"]	["fin:sg:pri:perf"]	[]	false	ccpl	ccpl
+"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
+"zgadzało"	["zgadzać"]	["praet:sg:n:imperf"]	[]	false	ccpl	ccpl
+"okradane"	["okradać"]	["ppas:sg:nom:n:imperf:aff"]	[]	true	ccpl	ccpl
+"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
+"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
+"calowy"	["calowy"]	["adj:sg:acc:m3:pos"]	[]	false	ccpl	ccpl
+"bylo"	["bylo"]	["praet"]	[]	false	ccpl	ccpl
+"calowy"	["calowy"]	["adj:sg:acc:m3:pos"]	[]	false	ccpl	ccpl
+"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
+"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
+"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
+"Rysuj"	["rysować"]	["impt:sg:sec:imperf"]	[]	false	ccpl	ccpl
+"dotychczasowa"	["dotychczasowy"]	["adj:sg:nom:f:pos"]	[]	true	ccpl	ccpl
+"wciska"	["wciskać"]	["fin:sg:ter:imperf"]	[]	false	ccpl	ccpl
+"znajdującego"	["znajdować","znajdywać"]	["pact:sg:gen:m3:imperf:aff","pact:sg:gen:m3:imperf:aff"]	[]	false	ccpl	ccpl
+"Dziadek"	["dziadek"]	["subst:sg:nom:m1"]	[]	false	ccpl	ccpl
+"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
+"wypisany"	["wypisać"]	["ppas:sg:acc:m3:perf:aff"]	[]	false	ccpl	ccpl
+"wciska"	["wciskać"]	["fin:sg:ter:imperf"]	[]	false	ccpl	ccpl
+"wciska"	["wciskać"]	["fin:sg:ter:imperf"]	[]	true	ccpl	ccpl
+"zniszczy"	["zniszczyć"]	["fin:sg:ter:perf"]	[]	false	ccpl	ccpl
+"1471589692960705"	["1471589692960705"]	["num:pl:nom:m3:congr"]	[]	false	ccpl	ccpl
+"Rysuj"	["rysować"]	["impt:sg:sec:imperf"]	[]	false	ccpl	ccpl
+"unikam"	["unikać"]	["fin:sg:pri:imperf"]	[]	false	ccpl	ccpl
+"dziadek"	["dziadek"]	["subst:sg:nom:m1"]	[]	false	ccpl	ccpl
+"rozświetlacz"	["rozświetlacz"]	["subst:sg:acc:m3"]	[]	false	ccpl	ccpl
+"rozświetlacz"	["rozświetlacz"]	["subst:sg:acc:m3"]	[]	false	ccpl	ccpl
+"OBCYMI"	["obcy"]	["adj:pl:inst:m3:pos"]	[]	true	ccpl	ccpl
+"wycisnę"	["wycisnąć"]	["fin:sg:pri:perf"]	[]	true	ccpl	ccpl
+"Rysuj"	["rysować"]	["impt:sg:sec:imperf"]	[]	false	ccpl	ccpl
+"wartą"	["wart"]	["adj:sg:inst:f:pos"]	[]	false	ccpl	ccpl
+"rozświetlacz"	["rozświetlacz"]	["subst:sg:acc:m2"]	[]	false	ccpl	ccpl
+"rozświetlacz"	["rozświetlacz"]	["subst:sg:nom:m3"]	[]	false	ccpl	ccpl
+"zgadzało"	["zgadzać"]	["praet:sg:n:imperf"]	[]	false	ccpl	ccpl
+"wciska"	["wciskać"]	["fin:sg:ter:imperf"]	[]	false	ccpl	ccpl
+"calowy"	["calowy"]	["adj:sg:acc:m3:pos"]	[]	false	ccpl	ccpl
+"spisała"	["spisać"]	["praet:sg:f:perf"]	[]	false	ccpl	ccpl
+"Rysuj"	["rysować"]	["impt:sg:sec:imperf"]	[]	false	ccpl	ccpl
+"zniszczy"	["zniszczyć"]	["fin:sg:ter:perf"]	[]	false	ccpl	ccpl
+"starterem"	["starter"]	["subst:sg:inst:m3"]	[]	false	ccpl	ccpl
+"okradane"	["okradać"]	["ppas:sg:nom:n:imperf:aff"]	[]	true	ccpl	ccpl
+"Rozświetlacz"	["rozświetlacz"]	["subst:sg:nom:m3"]	[]	false	ccpl	ccpl
+"wycisnę"	["wycisnąć"]	["fin:sg:pri:perf"]	[]	false	ccpl	ccpl
+"powolny"	["powolny"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
+"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
+"OBCYMI"	["obcy"]	["adj:pl:inst:m3:pos"]	[]	true	ccpl	ccpl
+"Dziadek"	["dziadek"]	["subst:sg:nom:m1"]	[]	false	ccpl	ccpl
+"dotychczasowa"	["dotychczasowy"]	["adj:sg:nom:f:pos"]	[]	true	ccpl	ccpl
+"wypisany"	["wypisać"]	["ppas:sg:acc:m3:perf:aff"]	[]	false	ccpl	ccpl
+"znajdującego"	["znajdować"]	["pact:sg:gen:m3:imperf:aff"]	[]	false	ccpl	ccpl
+"wciska"	["wciskać"]	["fin:sg:ter:imperf"]	[]	true	ccpl	ccpl
+"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
+"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
+"calowy"	["calowy"]	["adj:sg:acc:m3:pos"]	[]	false	ccpl	ccpl
+"znajdującego"	["znajdować","znajdywać"]	["pact:sg:gen:m3:imperf:aff","pact:sg:gen:m3:imperf:aff"]	[]	false	ccpl	ccpl
+"Rysuj"	["rysować"]	["impt:sg:sec:imperf"]	[]	false	ccpl	ccpl
+"Rozświetlacz"	["rozświetlacz"]	["subst:sg:acc:m3"]	[]	false	ccpl	ccpl
+"zgadzało"	["zgadzać"]	["praet:sg:n:imperf"]	[]	false	ccpl	ccpl
+"Rozświetlacz"	["rozświetlacz"]	["subst:sg:nom:m3"]	[]	false	ccpl	ccpl
+"rozświetlacz"	["rozświetlacz"]	["subst:sg:acc:m3"]	[]	false	ccpl	ccpl
+"rozświetlacz"	["rozświetlacz"]	["subst:sg:nom:m3"]	[]	false	ccpl	ccpl
+"rozświetlacz"	["rozświetlacz"]	["subst:sg:acc:m3"]	[]	false	ccpl	ccpl
+"okradane"	["okradać"]	["ppas:sg:nom:n:imperf:aff"]	[]	true	ccpl	ccpl
+"wycisnę"	["wycisnąć"]	["fin:sg:pri:perf"]	[]	true	ccpl	ccpl
+"wciska"	["wciskać"]	["fin:sg:ter:imperf"]	[]	false	ccpl	ccpl
+"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
+"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
+"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
+"wartą"	["warta"]	["subst:sg:inst:f"]	[]	false	ccpl	ccpl
+"Rysuj"	["rysować"]	["impt:sg:sec:imperf"]	[]	false	ccpl	ccpl
+"wciska"	["wciskać"]	["fin:sg:ter:imperf"]	[]	false	ccpl	ccpl
+"calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
+"spisała"	["spisać"]	["praet:sg:f:perf"]	[]	false	ccpl	ccpl
+"wyglądali"	["wyglądać"]	["praet:pl:m1:imperf"]	[]	true	ccpl	ccpl
+"zgadzało"	["zgadzać"]	["praet:sg:n:imperf"]	[]	false	ccpl	ccpl
+"zniszczy"	["zniszczyć"]	["fin:sg:ter:perf"]	[]	false	ccpl	ccpl
+"dziadek"	["dziadek"]	["subst:sg:nom:m1"]	[]	false	ccpl	ccpl
+"rozświetlacz"	["rozświetlacz"]	["subst:sg:acc:m2"]	[]	false	ccpl	ccpl
+"rozświetlacz"	["rozświetlacz"]	["subst:sg:nom:m3"]	[]	false	ccpl	ccpl
+"zniszczy"	["zniszczyć"]	["fin:sg:ter:perf"]	[]	false	ccpl	ccpl
+"zniszczy"	["zniszczyć"]	["fin:sg:ter:perf"]	[]	false	ccpl	ccpl
+"rozświetlacz"	["rozświetlacz"]	["subst:sg:acc:m3"]	[]	false	ccpl	ccpl
+"rozświetlacz"	["rozświetlacz"]	["subst:sg:acc:m3"]	[]	false	ccpl	ccpl
+"starterem"	["starter"]	["subst:sg:inst:m3"]	[]	false	ccpl	ccpl
+"podlegają"	["podlegać"]	["fin:pl:ter:imperf"]	[]	false	ccpl	ccpl
+"znajdującego"	["znajdować"]	["pact:sg:gen:m3:imperf:aff"]	[]	false	ccpl	ccpl
+"okradane"	["okradać"]	["ppas:sg:nom:n:imperf:aff"]	[]	true	ccpl	ccpl
+"Rysuj"	["rysować"]	["impt:sg:sec:imperf"]	[]	false	ccpl	ccpl
+"wartą"	["wart"]	["adj:sg:inst:f:pos"]	[]	false	ccpl	ccpl
+"bylo"	["bylo"]	["ign"]	[]	false	ccpl	ccpl
+"Rysuj"	["rysować"]	["impt:sg:sec:imperf"]	[]	false	ccpl	ccpl
+"wciska"	["wciskać"]	["fin:sg:ter:imperf"]	[]	false	ccpl	ccpl
+"1471589692960705"	["1471589692960705"]	["num:pl:nom:m3:congr"]	[]	false	ccpl	ccpl
+"calowy"	["calowy"]	["adj:sg:acc:m3:pos"]	[]	false	ccpl	ccpl

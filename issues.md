@@ -3087,7 +3087,7 @@ Wspólne ustalenia
   modułu zamiast przeniesionego; docstring przeniesiony do `__init__.py`
   z re-eksportem i `__all__` (`INDEX`, `RECORD`, `SUMMARY_KEY`, `TokenRows`,
   `refuse`); `CODE_GROUPS`: `"token_rows.py"` → `"token_rows"` w 00b, 00c
-  i 04; ruff, mypy --strict i 295 testów czyste.)
+  i 04; link w README na pakiet; ruff, mypy --strict i 295 testów czyste.)
 
 - Utworzyć `token_rows/functions.py` z całą dotychczasową treścią pliku
   (bez zmian kodu) oraz `token_rows/__init__.py`, który re-eksportuje

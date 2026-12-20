@@ -60,7 +60,7 @@ TOKEN_ROWS = TokenRows(
     TOKEN_COLUMNS, positions=("ns",), shared=("dataset",), numbered=False
 )
 # The tags whose elements are listed in a column of their own.
-LISTED = ("tok", "chunk")
+LISTED = ("tok", "lex", "chunk")
 NS = "ns"
 ERROR_KEYS = frozenset({"parse_error", "raw_xml"})
 CHUNK_KEYS = frozenset({"tag", "attributes", "text", "tail"})
