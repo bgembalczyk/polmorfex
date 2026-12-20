@@ -21,12 +21,22 @@ if TYPE_CHECKING:
 
 def clean(value: str) -> str:
     """Compose, drop invisible characters, collapse breaks and tabs."""
-    text = unicodedata.normalize("NFC", value)
+    if value.isalpha() and unicodedata.is_normalized("NFC", value):
+        return value
+    if value.isascii():
+        return " ".join(value.split())
+    text = (
+        value
+        if unicodedata.is_normalized("NFC", value)
+        else unicodedata.normalize("NFC", value)
+    )
     return " ".join(INVISIBLE.sub("", text).split())
 
 
 def clean_word(value: str) -> str:
     """Clean a word and cut what a source glued to its end."""
+    if value.isalpha() and unicodedata.is_normalized("NFC", value):
+        return value
     return clean(value).partition(TEMPLATE)[0].rstrip(GLUED)
 
 
