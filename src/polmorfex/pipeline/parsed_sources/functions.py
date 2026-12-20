@@ -31,8 +31,10 @@ from polmorfex.core.source_flags import (
     require_supported,
     select_sources,
 )
+from polmorfex.pipeline.nested_columns import render_json
 from polmorfex.pipeline.normalized_words import normalize_words
 from polmorfex.pipeline.parsed_parquet import (
+    NESTED,
     PARQUET_FILENAME,
     PROVENANCE,
     parquet_readers,
@@ -68,19 +70,24 @@ def escape(value: str) -> str:
     )
 
 
+def encode_field(name: str, value: object) -> str:
+    """Encode one field of an entry as a cell of the sample."""
+    if name == "token":
+        return "1" if value else "0"
+    if name in {"links", "inflection"}:
+        return json.dumps(value, ensure_ascii=False) if value else ""
+    if name in NESTED:
+        return render_json(value)
+    return escape(str(value))
+
+
 def encode(entry: Entry, source: str) -> tuple[str, ...]:
     """Encode ``entry`` and its ``source`` as a table row."""
     return (
-        *map(escape, entry[:7]),
-        "1" if entry.token else "0",
-        escape(entry.formation),
-        escape(entry.origin),
-        json.dumps(entry.links, ensure_ascii=False) if entry.links else "",
-        json.dumps(entry.inflection, ensure_ascii=False)
-        if entry.inflection
-        else "",
-        escape(entry.base_pos),
-        escape(entry.homonym),
+        *(
+            encode_field(name, value)
+            for name, value in zip(Entry._fields, entry, strict=True)
+        ),
         escape(canonical_word(entry.form)),
         escape(canonical_word(entry.lemma)),
         source,

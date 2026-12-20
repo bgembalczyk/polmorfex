@@ -5,13 +5,18 @@ from contextlib import ExitStack
 from functools import partial
 from itertools import batched, pairwise, repeat
 from math import ceil
-from typing import TYPE_CHECKING, Any, NamedTuple, cast
+from typing import TYPE_CHECKING, Any, NamedTuple, cast, get_type_hints
 
 import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 from polmorfex.core.morphology import canonical_word
+from polmorfex.pipeline.nested_columns import (
+    arrow_type,
+    from_arrow,
+    to_arrow,
+)
 from polmorfex.readers import Entry
 
 if TYPE_CHECKING:
@@ -44,12 +49,21 @@ FIELD_TYPES = {
     "links": pa.list_(LINK),
     "inflection": INFLECTION,
 }
+HINTS = get_type_hints(Entry)
+# The fields that are not text; those after ``homonym`` are nested.
+NESTED = tuple(
+    name
+    for name in Entry._fields[Entry._fields.index("homonym") + 1 :]
+    if HINTS[name] is not str
+)
 SCHEMA = pa.schema(
     [
         pa.field(
             name,
-            FIELD_TYPES.get(name, pa.string()),
-            nullable=name == "inflection",
+            FIELD_TYPES[name]
+            if name in FIELD_TYPES
+            else arrow_type(HINTS.get(name, str)),
+            nullable=name == "inflection" or name in NESTED,
         )
         for name in (*Entry._fields, *KEY_COLUMNS, "sources", *PROVENANCE)
     ]
@@ -73,7 +87,10 @@ def parquet_row(item: Normalized, source: str) -> tuple[object, ...]:
     """Keep native Unicode and nested relation and inflection values."""
     entry, origin = item
     return (
-        *entry,
+        *(
+            to_arrow(value) if name in NESTED else value
+            for name, value in zip(Entry._fields, entry, strict=True)
+        ),
         canonical_word(entry.form),
         canonical_word(entry.lemma),
         source,
@@ -232,6 +249,13 @@ def decode_inflection(
         )
 
 
+def decode_nested(
+    kind: object, array: pa.Array[pa.Scalar[pa.DataType]]
+) -> list[object]:
+    """Rebuild the nested values of ``array`` of the type ``kind``."""
+    return [from_arrow(kind, value) for value in array.to_pylist()]
+
+
 def batch_entries(batch: pa.RecordBatch) -> Iterator[Entry]:
     """Restore entries, using defaults for unrequested fields."""
     data: dict[str, Iterable[object]] = {}
@@ -240,6 +264,8 @@ def batch_entries(batch: pa.RecordBatch) -> Iterator[Entry]:
             data[name] = decode_links(cast("ArrowList", array))
         elif name == "inflection":
             data[name] = decode_inflection(cast("pa.StructArray", array))
+        elif name in NESTED:
+            data[name] = decode_nested(HINTS[name], array)
         else:
             data[name] = array.to_pylist()
     columns = (
