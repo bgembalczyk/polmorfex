@@ -2,8 +2,8 @@ stage: 00c_normalized_sources
 stats:
   per_source:
     ccpl: 789873
-    kaikki_enwiktionary: 2089355
-    kaikki_plwiktionary: 2106122
+    kaikki_enwiktionary: 2090806
+    kaikki_plwiktionary: 2107227
     morphynet: 117422
     nkjp1m: 1215875
     obserwatorium_uw: 2184
@@ -14,7 +14,7 @@ stats:
     unisegments_metamorphosis: 203
     wiktionary_prefixes: 976
     wiktionary_suffixes: 4540
-  total_records: 23369649
+  total_records: 23372205
 tables:
   ccpl/sample_entries.tsv:
     path: ccpl/sample_entries.tsv
@@ -39,8 +39,8 @@ tables:
     path: kaikki_enwiktionary/sample_entries.tsv
     storage: git
     rows: 160
-    bytes: 92928
-    sha256: 7a952177083264f779346e46b06ca60a0eda194193aef7efae2357a17f3c7d0c
+    bytes: 178383
+    sha256: 680fc900a36c6c10426139d0233b4a12a825a36d59613e139bfb421a79ed6425
     columns:
     - form
     - lemma
@@ -56,6 +56,8 @@ tables:
     - templates
     - etymology
     - relations
+    - affix_info
+    - labels
     - form_key
     - lemma_key
     - sources
@@ -65,19 +67,23 @@ tables:
     path: kaikki_plwiktionary/sample_entries.tsv
     storage: git
     rows: 141
-    bytes: 84497
-    sha256: 21f18256e018d87fc734d520a81c9f448bdfa9f43ecbcc8450bb226e89e040c1
+    bytes: 130473
+    sha256: cfd58e026e8f3251b4011b6e2209b6359625bb0d49cdcd1389561eeff116722d
     columns:
     - form
     - lemma
     - pos
     - qualifiers
+    - affix
     - token
     - links
     - analyses
     - senses
     - etymology
     - relations
+    - affix_info
+    - fields
+    - labels
     - form_key
     - lemma_key
     - sources
