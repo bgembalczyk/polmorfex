@@ -151,7 +151,14 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   i kolejność rekordów. Jawny schemat Arrow przechowuje `links` jako
   listę struktur, a `inflection` jako strukturę z listą lematów, maską
   metadanych i tagiem. Dla każdego źródła powstaje publiczna próbka
-  `sample_entries.tsv`, a wspólny `SUMMARY.yaml` podaje liczby rekordów.
+  `sample_entries.tsv`, a wspólny `SUMMARY.yaml` podaje liczby rekordów
+  i kolumny każdej tabeli. Obowiązkowe są tylko `form`, `token`,
+  `form_key`, `sources`, `source_table` i `source_field`; każda inna
+  kolumna jest w tabeli i w jej próbce tylko wtedy, gdy ma wartość w
+  choć jednym wierszu źródła (np. CCPL ma 9 z 19 kolumn, a
+  `wiktionary_prefixes` 7). Brakująca kolumna ma dla etapów 01 i 02
+  wartość domyślną pola `Entry`
+  ([`parsed_parquet.py`](src/polmorfex/pipeline/parsed_parquet.py)).
   Etapy 01 i 02 czytają potrzebne kolumny Parquet w grupach wierszy.
   Starszy format `entries.tsv` nie jest obsługiwany. Po zmianie kodu
   zarządzany `run` weryfikuje

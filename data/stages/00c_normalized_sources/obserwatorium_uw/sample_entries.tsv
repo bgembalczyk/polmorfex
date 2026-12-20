@@ -1,1 +1,1 @@
-form	lemma	pos	name_type	qualifiers	segmentation	affix	token	formation	origin	links	inflection	base_pos	homonym	form_key	lemma_key	sources	source_table	source_field
+form	lemma	qualifiers	token	origin	links	form_key	lemma_key	sources	source_table	source_field
