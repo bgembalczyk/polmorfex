@@ -18,7 +18,6 @@ from polmorfex.pipeline.word_extraction.dataclasses import Record
 from polmorfex.pipeline.word_extraction.functions import (
     SOURCE_READERS,
     Extractor,
-    RawSource,
     WordTable,
     ccpl,
     cells,
@@ -45,6 +44,7 @@ from polmorfex.pipeline.word_extraction.raw_records import (
     native_columns,
     read_raw_records,
 )
+from polmorfex.pipeline.word_extraction.raw_source import RawSource
 
 __all__ = [
     "BASE_COLUMNS",

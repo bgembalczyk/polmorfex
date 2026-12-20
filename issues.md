@@ -3506,8 +3506,15 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-113 — `word_extraction/raw_source.py` (`RawSource`)
 
-- [ ] Wydzielić klasę `RawSource` (`word_extraction.py:92-130`) do
+- [x] Wydzielić klasę `RawSource` (`word_extraction.py:92-130`) do
   `src/polmorfex/pipeline/word_extraction/raw_source.py`.
+
+  (Wykonano 2026-12-20: klasę `RawSource` przeniesiono do
+  `word_extraction/raw_source.py`; `functions.py` importuje ją z
+  `raw_source.py`, a `__init__.py` re-eksportuje `RawSource` z
+  `raw_source.py`. Zachowane: `READERS_BY_ID` jako źródło kolejności
+  plików i brak zależności od `source_words`. ruff, mypy --strict
+  i 379 testów czyste.)
 
 Zależności — REF-112.
 
