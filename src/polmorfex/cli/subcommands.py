@@ -191,8 +191,8 @@ def add_lexicon_commands(add_parser: AddParser) -> None:
     add_base_lemmas_command(add_parser)
 
 
-def add_segmentation_commands(add_parser: AddParser) -> None:
-    """Add the segmentation and compound commands."""
+def add_segment_derivations_command(add_parser: AddParser) -> None:
+    """Add the ``segment-derivations`` command."""
     deriv_cmd = add_parser(
         "segment-derivations",
         aliases=["stage03b"],
@@ -216,6 +216,9 @@ def add_segmentation_commands(add_parser: AddParser) -> None:
         help="Output directory for derivational segmentations.",
     )
 
+
+def add_detect_compounds_command(add_parser: AddParser) -> None:
+    """Add the ``detect-compounds`` command."""
     comp_cmd = add_parser(
         "detect-compounds",
         aliases=["stage03c"],
@@ -258,6 +261,9 @@ def add_segmentation_commands(add_parser: AddParser) -> None:
         help="Output directory for compound tables.",
     )
 
+
+def add_segment_inflections_command(add_parser: AddParser) -> None:
+    """Add the ``segment-inflections`` command."""
     infl_cmd = add_parser(
         "segment-inflections",
         aliases=["stage03d"],
@@ -299,6 +305,13 @@ def add_segmentation_commands(add_parser: AddParser) -> None:
         default=DEFAULT_INFLECTIONAL_SEG_DIR,
         help="Output directory for inflectional segmentations.",
     )
+
+
+def add_segmentation_commands(add_parser: AddParser) -> None:
+    """Add the segmentation and compound commands."""
+    add_segment_derivations_command(add_parser)
+    add_detect_compounds_command(add_parser)
+    add_segment_inflections_command(add_parser)
 
 
 def add_inventory_and_run_commands(add_parser: AddParser) -> None:
