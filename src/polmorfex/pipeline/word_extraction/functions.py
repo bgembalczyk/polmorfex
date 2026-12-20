@@ -192,7 +192,7 @@ def wordnet(source: RawSource, out: WordTable) -> None:
         node = json.loads(record.cells["record"])
         word = unescape(record.cells["written_form"])
         prefix = (
-            record.cells["lexicon"],
+            record.cells.get("lexicon", ""),
             record.cells["id"],
             record.cells["written_form"],
             record.cells["part_of_speech"],

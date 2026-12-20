@@ -782,6 +782,7 @@ def test_plwordnet_entry_keys_become_columns_and_come_back() -> None:
         "record": json.dumps(ENTRY),
     }
     row = splitter("plwordnet", "plwordnet/lexical_entries.jsonl")(cells)
+    assert "lexicon" not in row
     assert not {"record", "record.tag", "record.attributes.id"} & row.keys()
     assert row["record.children.tag"] == '["Lemma","Sense","Sense"]'
     assert row["record.children.attributes.id"] == '[null,"s-1","s-3"]'
@@ -799,7 +800,7 @@ def test_plwordnet_entry_keys_become_columns_and_come_back() -> None:
     )
     summary = lift.describe(list(cells))
     names = original_columns(list(row), lifted_columns(summary))
-    assert names == ["lexicon", "id", "written_form", "record"]
+    assert names == ["id", "written_form", "record"]
     back = json.loads(join_cells(row, names, summary)["record"])
     # Neither the tag of the entry, its attributes, the whitespace, nor
     # the attributes of the lemma (already in ``written_form``) stay.
@@ -817,6 +818,7 @@ def test_plwordnet_synset_keys_become_columns_and_come_back() -> None:
     lift = lift_of("plwordnet", "plwordnet/synsets.jsonl")
     cells = {"lexicon": "plwn", "id": "y-1", "record": json.dumps(SYNSET)}
     row = splitter("plwordnet", "plwordnet/synsets.jsonl")(cells)
+    assert "lexicon" not in row
     assert row["record.attributes.ili"] == '"i1"'
     assert row["record.attributes.partOfSpeech"] == '"n"'
     assert row["record.children.tag"] == '["Definition","SynsetRelation"]'
