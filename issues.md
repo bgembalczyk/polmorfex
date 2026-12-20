@@ -3106,8 +3106,12 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-96 — `token_rows/constants.py`
 
-- [ ] Wydzielić stałe `SUMMARY_KEY`, `RECORD` i `INDEX`
+- [x] Wydzielić stałe `SUMMARY_KEY`, `RECORD` i `INDEX`
   (`token_rows.py:24-26`) do `src/polmorfex/pipeline/token_rows/constants.py`.
+  (Wykonano 2026-12-20: wartości bez zmian; `functions.py` importuje je z
+  `constants.py`, a `__init__.py` re-eksportuje `INDEX` i `RECORD` —
+  `SUMMARY_KEY` używany jest tylko wewnątrz pakietu, więc zniknął z
+  re-eksportu; ruff, mypy --strict i 295 testów czyste.)
 
 Zależności — REF-95.
 

@@ -5,13 +5,10 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, NoReturn
 
 from polmorfex.pipeline.lifted_tables import json_text
+from polmorfex.pipeline.token_rows.constants import INDEX, RECORD, SUMMARY_KEY
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
-
-SUMMARY_KEY = "token_rows"
-RECORD = "sentence"
-INDEX = "token_index"
 
 
 def refuse(detail: str) -> NoReturn:
