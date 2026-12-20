@@ -11,6 +11,11 @@ from polmorfex.pipeline import (
     build_morph_inventory,
     run_pipeline,
 )
+from polmorfex.pipeline.typed_segments import (
+    TypedSegmentRow,
+    TypedSegmentsWriter,
+    iter_typed_segments,
+)
 from tests.test_base_lemmas_and_relations import create_fixture_sources
 from tests.test_helpers import write_tsv
 
@@ -515,3 +520,34 @@ def test_pipeline_selected_sources_and_resume(tmp_path: Path) -> None:
                 from_stage="01",
             )
         )
+
+
+def test_typed_segments_merge_sorted_streams(tmp_path: Path) -> None:
+    """Merge sorted runs using Parquet file metadata."""
+    path = tmp_path / "typed_segments.parquet"
+    writer = TypedSegmentsWriter(path)
+    for word in ("kot", "zamek", "dom"):
+        if word == "dom":
+            writer.mark_stream_boundary()
+        writer.write(
+            TypedSegmentRow(
+                word=word,
+                base_lemma=word,
+                analysis_source="03d_inflection",
+                is_citation=True,
+                proper=False,
+                pos="",
+                source_mask=0,
+                nkjp1m_freq=0,
+                tags="",
+                zero_ending=False,
+                has_infl_prefix=False,
+                segments=(),
+            )
+        )
+    writer.close()
+    assert [row.word for row in iter_typed_segments(path)] == [
+        "dom",
+        "kot",
+        "zamek",
+    ]
