@@ -239,9 +239,11 @@ da się już przypisać do tekstu ani podziału.
 ### ccpl (`ccpl/records.tsv`, 800 883 wiersze)
 
 Korpus Colloquial Polish (CCPL), w formacie CCL XML. `record` z 00a jest
-rozbity na kolumny według tagów tuż pod zdaniem (`tok`, `ns`, `lex`,
-`chunk`), klucze tokenów `tok` mają kolumny `tok.klucz`, a każdy token ma
-wiersz. Kolumny `member`, `layer`, `node_path` i `tag` z 00a nie są
+rozbity na kolumny według tagów tuż pod zdaniem (`ns`, `lex`, `chunk`),
+zawartość każdego tokenu (`tok`) ma kolumny `orth`, `lex.*` i `ann.*`, a
+każdy token ma wiersz. Kolumny `lex.*` i `ann.*` to listy z jednym
+elementem na element `lex` lub `ann` tokenu; kolumna `lex` (bez kropki)
+to inna rzecz: `lex` stojący pod zdaniem, a nie pod tokenem. Kolumny `member`, `layer`, `node_path` i `tag` z 00a nie są
 zachowane.
 
 Zdań (rekordów 00a) jest 48 283: najpierw te z `CCPL_rev_2.zip` (23 990),
@@ -258,10 +260,12 @@ zdanie takiego dokumentu jest w tabeli dwa razy.
 | `sentence` | liczba całkowita | Numer zdania, czyli rekordu 00a (od 1, po obu archiwach). |
 | `token_index` | liczba całkowita | Numer tokenu w zdaniu (od 1); puste w wierszu zdania. |
 | `id` | tekst | Identyfikator zdania, np. `sent1`; puste dla wierszy bez zdania. |
-| `tok.tag` | JSON, tekst | Nazwa elementu tokenu; zawsze `tok`. |
-| `tok.text` | JSON, tekst | Tekst tokenu przed jego pierwszym elementem; zawsze same białe znaki (`\n` i spacje). |
-| `tok.tail` | JSON, tekst | Tekst po tokenie; zawsze same białe znaki (`\n` i spacje). |
-| `tok.children` | JSON, lista obiektów | Elementy tokenu: `orth` (forma), `lex` (lemat w `base`, tag NKJP w `ctag`, `disamb="1"` przy wybranej interpretacji; kilka `lex` w 1 322 tokenach) i `ann` (kanały nazw własnych `nam_*`, w `CCPL_rev_2` też `user`, `osoba`, `inne`, `www`, `miejsce`). Najczęstszy układ to `orth`, `lex` (543 039 tokenów), potem `orth`, `lex`, `ann` (169 674). |
+| `orth` | JSON, tekst lub `null` | Forma tokenu (element `orth`), np. `"Polecam"`. `null` w 10 tokenach, w których `orth` nie ma tekstu. |
+| `lex.base` | JSON, lista tekstów | Lemat każdej analizy tokenu (`base` z elementu `lex`), po jednym na analizę. Token ma zwykle jedną (798 758 tokenów); 2 017 ma dwie, 21 trzy, 60 cztery, 4 sześć, a 8 nie ma żadnej (`[]`). |
+| `lex.ctag` | JSON, lista tekstów | Tag NKJP każdej analizy (`ctag`), np. `subst:sg:nom:n`, `fin:sg:pri:imperf`, w tej samej kolejności co `lex.base`. Wszystkie analizy mają w źródle `disamb="1"` (stałe, więc nie ma kolumny). |
+| `ann.chan` | JSON, lista tekstów | Kanał każdej adnotacji nazw własnych (`ann`): `nam_org` (95 086), `nam_pro` (72 472), `nam_oth` (66 299), `nam_loc` (59 660), `nam_liv` (57 688), `nam_eve`, `nam_adj`, `nam_fac`, `nam_num`, a w `CCPL_rev_2` także `user`, `www`, `osoba`, `miejsce` i `inne`. Token ma od 0 do 5 adnotacji (544 438 tokenów nie ma żadnej, `[]`). |
+| `ann.head` | JSON, lista (tekst lub `null`) | `"1"`, gdy adnotacja ma atrybut `head` (18 875 adnotacji); `null`, gdy go nie ma. Po jednym na adnotację, w kolejności `ann.chan`. |
+| `ann.text` | JSON, lista tekstów | Tekst adnotacji, liczba zapisana tekstem: `"0"` (340 245 adnotacji), `"1"` (28 300), `"2"` (3 739), potem coraz rzadziej do `"12"`, a kilkaset różnych wartości ośmiocyfrowych (od `"12793937"`) po 1–12 razy. W kolejności `ann.chan`. |
 | `ns` | JSON, wartość logiczna | `true`, gdy po tokenie stoi znacznik `ns` („bez spacji”), czyli następny token nie jest oddzielony spacją (160 194 tokenów). W 00a to była lista numerów tokenów; zapis odmawia znacznika przed pierwszym tokenem i znacznika powtórzonego. Puste w wierszu zdania. |
 | `lex` | JSON, lista obiektów | Element `lex` stojący bezpośrednio pod zdaniem, a nie pod tokenem (2 wiersze zdania). |
 | `chunk` | JSON, lista obiektów | Elementy `chunk` stojące bezpośrednio pod zdaniem; tokeny są wewnątrz nich i zostają w tej komórce (2 wiersze zdania). |
@@ -269,10 +273,13 @@ zdanie takiego dokumentu jest w tabeli dwa razy.
 | `raw_xml` | JSON, tekst | Surowy tekst XML takiego dokumentu. W pozostałych puste. |
 | `dataset` | tekst | `ccpl`. |
 
-Tekst i przerwy wokół elementów zdania (`text`, `tail`, w całym zbiorze
-tylko białe znaki) oraz atrybuty zdania poza `id` nie są zachowane;
-zapis odmawia, gdyby w nich było coś innego niż białe znaki, i gdyby
-pod zdaniem pojawił się tag bez kolumny.
+Tekst i przerwy wokół elementów (`text`, `tail` zdania, tokenów i ich
+elementów, w całym zbiorze tylko białe znaki), nazwa tokenu `tok` oraz
+atrybuty zdania poza `id` nie są zachowane. Zapis odmawia, gdyby w nich
+było coś innego niż białe znaki, gdyby pod zdaniem pojawił się tag bez
+kolumny, a w tokenie element poza układem `orth`, `lex`*, `ann`* (inna
+kolejność, inny tag, `disamb` różne od `1`, atrybut `ann` poza `chan` i
+`head`).
 
 ### korba (`korba/ann_morphosyntax.tsv`, `ann_segmentation.tsv`, `text.tsv`)
 

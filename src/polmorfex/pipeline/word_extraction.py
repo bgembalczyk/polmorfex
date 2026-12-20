@@ -14,9 +14,8 @@ from polmorfex.core.io import (
     SampledTsvWriter,
 )
 from polmorfex.core.sampling import in_canary_sample
-from polmorfex.pipeline.ccpl_table import TOKEN_KEYS
+from polmorfex.pipeline.ccpl_table import build_token
 from polmorfex.pipeline.lifted_tables import (
-    SEPARATOR,
     join_cells,
     lifted_columns,
     original_columns,
@@ -358,14 +357,6 @@ def ccpl_nodes(
             yield from ccpl_nodes(record, child_node)
 
 
-def ccpl_token(cells: dict[str, str]) -> dict[str, Any]:
-    """Return the token of a row of tokens, as in Stage 00a."""
-    token = {
-        key: json.loads(cells[f"tok{SEPARATOR}{key}"]) for key in TOKEN_KEYS
-    }
-    return {key: value for key, value in token.items() if value is not None}
-
-
 def ccpl_write(
     record: Record,
     out: WordTable,
@@ -454,7 +445,7 @@ def ccpl(source: RawSource, out: WordTable) -> None:
                 record,
                 out,
                 number,
-                (NS_ELEMENT if follows else "", ccpl_token(record.cells)),
+                (NS_ELEMENT if follows else "", build_token(record.cells)),
             )
             follows = json.loads(record.cells["ns"])
         elif record.cells["parse_error"]:

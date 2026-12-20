@@ -6,7 +6,12 @@ from typing import TYPE_CHECKING, Any
 import pytest
 import yaml
 
-from polmorfex.pipeline.ccpl_table import COLUMNS, DESCRIBED, split_record
+from polmorfex.pipeline.ccpl_table import (
+    COLUMNS,
+    build_token,
+    split_record,
+    split_token,
+)
 from polmorfex.pipeline.lifted_tables import (
     LIFTS,
     join_cells,
@@ -273,18 +278,108 @@ def test_ccpl_sentence_is_spread_over_columns_by_tag() -> None:
     )
     assert list(row) == list(COLUMNS)
     assert row["id"] == "sent1"
-    assert row["tok.tag"] == '["tok","tok","tok"]'
-    assert row["tok.text"] == "[null,null,null]"
-    assert json.loads(row["tok.children"]) == [token["children"]] * 3
-    summary = DESCRIBED
-    names = original_columns(list(row), lifted_columns(summary))
-    assert json.loads(join_cells(row, names, summary)["tok"]) == [
-        token,
-        token,
-        token,
-    ]
+    assert row["orth"] == '["a","a","a"]'
+    assert row["lex.base"] == "[[],[],[]]"
+    assert row["ann.chan"] == "[[],[],[]]"
     assert json.loads(row["ns"]) == [0, 1]
     assert (row["lex"], row["chunk"], row["parse_error"]) == ("", "", "")
+
+
+FULL_TOKEN = {
+    "tag": "tok",
+    "text": "\n ",
+    "tail": "\n",
+    "children": [
+        {"tag": "orth", "text": "Ala", "tail": "\n "},
+        {
+            "tag": "lex",
+            "attributes": {"disamb": "1"},
+            "tail": "\n",
+            "children": [
+                {"tag": "base", "text": "Ala"},
+                {"tag": "ctag", "text": "subst:sg:nom:f"},
+            ],
+        },
+        {
+            "tag": "lex",
+            "attributes": {"disamb": "1"},
+            "children": [
+                {"tag": "base", "text": "ala"},
+                {"tag": "ctag", "text": "xxx"},
+            ],
+        },
+        {"tag": "ann", "attributes": {"chan": "chan_one"}, "text": "1"},
+        {
+            "tag": "ann",
+            "attributes": {"chan": "chan_two", "head": "1"},
+            "text": "2",
+            "tail": "\n",
+        },
+    ],
+}
+
+
+def test_ccpl_token_content_gets_columns_and_comes_back() -> None:
+    """The form, analyses and names of a token are lists and values."""
+    columns = split_token(FULL_TOKEN)
+    assert columns == {
+        "orth": "Ala",
+        "lex.base": ["Ala", "ala"],
+        "lex.ctag": ["subst:sg:nom:f", "xxx"],
+        "ann.chan": ["chan_one", "chan_two"],
+        "ann.head": [None, "1"],
+        "ann.text": ["1", "2"],
+    }
+    cells = {name: json.dumps(value) for name, value in columns.items()}
+    back = build_token(cells)
+    # Only the white space around the elements is not kept.
+    assert [c["tag"] for c in back["children"]] == [
+        "orth",
+        "lex",
+        "lex",
+        "ann",
+        "ann",
+    ]
+    assert split_token(back) == columns
+
+
+@pytest.mark.parametrize(
+    "children",
+    [
+        [{"tag": "lex", "attributes": {"disamb": "1"}, "children": []}],
+        [{"tag": "orth", "text": "a"}, {"tag": "x"}],
+        [
+            {"tag": "orth", "text": "a"},
+            {"tag": "ann", "attributes": {"chan": "c"}, "text": "0"},
+            {
+                "tag": "lex",
+                "attributes": {"disamb": "1"},
+                "children": [
+                    {"tag": "base", "text": "a"},
+                    {"tag": "ctag", "text": "b"},
+                ],
+            },
+        ],
+        [
+            {"tag": "orth", "text": "a"},
+            {
+                "tag": "lex",
+                "attributes": {"disamb": "0"},
+                "children": [
+                    {"tag": "base", "text": "a"},
+                    {"tag": "ctag", "text": "b"},
+                ],
+            },
+        ],
+        [{"tag": "orth", "text": "a", "tail": "x"}],
+    ],
+)
+def test_ccpl_token_content_that_would_be_lost_is_refused(
+    children: list[dict[str, Any]],
+) -> None:
+    """Another order, tag, ``disamb`` or text is an error."""
+    with pytest.raises(ValueError, match="outside the columns"):
+        split_token({"tag": "tok", "children": children})
 
 
 def test_ccpl_broken_document_keeps_its_error_and_text() -> None:
@@ -303,7 +398,7 @@ def test_ccpl_broken_document_keeps_its_error_and_text() -> None:
     )
     assert json.loads(row["parse_error"]) == "mismatched tag"
     assert json.loads(row["raw_xml"]) == "<tok>"
-    assert row["tok.tag"] == row["tok.children"] == ""
+    assert row["orth"] == row["ann.chan"] == ""
 
 
 def test_ccpl_content_outside_the_columns_is_refused() -> None:

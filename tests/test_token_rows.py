@@ -60,7 +60,8 @@ def test_ccpl_tokens_have_a_row_each_with_their_space_flag() -> None:
         ("7", "1", "true"),
         ("7", "2", "false"),
     ]
-    assert [r["tok.tag"] for r in rows] == ['"tok"', '"tok"']
+    assert [r["orth"] for r in rows] == ['"a"', '"b"']
+    assert [r["lex.base"] for r in rows] == ["[]", "[]"]
     assert {r["id"] for r in rows} == {"s1"}
     assert {r["dataset"] for r in rows} == {"ccpl"}
     assert all(r["lex"] == r["chunk"] == "" for r in rows)
@@ -73,7 +74,7 @@ def test_ccpl_cells_of_the_sentence_get_a_row_of_their_own() -> None:
     rows = TOKEN_ROWS.explode(cells, 1)
     assert [r[INDEX] for r in rows] == ["1", ""]
     assert rows[1]["lex"] == cells["lex"]
-    assert rows[1]["tok.children"] == rows[1]["ns"] == ""
+    assert rows[1]["orth"] == rows[1]["ns"] == ""
 
 
 def test_a_sentence_without_tokens_keeps_a_row() -> None:
@@ -103,7 +104,7 @@ def test_marks_that_cannot_come_back_are_refused(ns: str) -> None:
 
 def test_lists_of_unequal_length_are_refused() -> None:
     """Parallel lists must have one element for each token."""
-    cells = {**sentence([token("a"), token("b")]), "tok.tail": '["\\n"]'}
+    cells = {**sentence([token("a"), token("b")]), "orth": '["a"]'}
     with pytest.raises(ValueError, match="unequal"):
         TOKEN_ROWS.explode(cells, 1)
 

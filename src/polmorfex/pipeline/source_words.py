@@ -96,7 +96,7 @@ RESHAPED = {
         lambda _: list(ccpl_table.COLUMNS),
         lambda _: list(ccpl_table.JSON_COLUMNS),
         lambda: ccpl_table.split_record,
-        lambda _: ccpl_table.DESCRIBED,
+        lambda _: {},
         ccpl_table.TOKEN_ROWS,
     ),
     **{

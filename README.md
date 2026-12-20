@@ -101,7 +101,7 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   `SUMMARY.yaml` ma ten sam układ co w 00a (`columns`, `json_columns`). Każde źródło można przeliczyć osobno, np.
   `uv run polmorfex stage00b --source nkjp1m`.
   Wyjątek: tabela CCPL ma `record` rozbity na kolumny według tagów pod
-  zdaniem (`tok.klucz` dla kluczy tokenów, `ns`, `lex`, `chunk`,
+  zdaniem (`orth`, `lex.*` i `ann.*` dla zawartości tokenów, `ns`, `lex`, `chunk`,
   `parse_error`, `raw_xml`), a kolumny `member`, `layer`, `node_path` i
   `tag` nie są zachowywane
   ([`ccpl_table.py`](src/polmorfex/pipeline/ccpl_table.py)).
