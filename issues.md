@@ -3817,8 +3817,15 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-128 — `source_words/registry.py` (`TOKEN_ROWS`, `RESHAPED`)
 
-- [ ] Wydzielić rejestry (`source_words.py:86-107`) do
+- [x] Wydzielić rejestry (`source_words.py:86-107`) do
   `src/polmorfex/pipeline/source_words/registry.py`.
+  (Wykonano 2026-12-21: `TOKEN_ROWS` i `RESHAPED` przeniesione bez zmian
+  do `registry.py` (klucze i kolejność `RESHAPED` — CCPL pierwszy, potem
+  `LIFTS` — bez zmian); `functions.py` importuje `RESHAPED` z `registry.py`,
+  a `Reshape` przenosi się do bloku `TYPE_CHECKING` (używane tylko w
+  adnotacjach, jak `TokenRows` w `reshape.py`); `__init__.py` re-eksportuje
+  oba rejestry z nowego adresu. ruff, mypy --strict (262 plików) i 379
+  testów czyste; to ostatnie issue grupy REF-124..REF-128.)
 
 Zależności — REF-127, REF-125, REF-97, REF-106.
 

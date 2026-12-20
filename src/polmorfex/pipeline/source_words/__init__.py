@@ -16,8 +16,6 @@ from polmorfex.pipeline.source_words.dataclasses import (
     SourceWordsResult,
 )
 from polmorfex.pipeline.source_words.functions import (
-    RESHAPED,
-    TOKEN_ROWS,
     TableWriters,
     deferred_summary,
     export_source,
@@ -28,6 +26,7 @@ from polmorfex.pipeline.source_words.functions import (
     partition_name,
     table_rows,
 )
+from polmorfex.pipeline.source_words.registry import RESHAPED, TOKEN_ROWS
 from polmorfex.pipeline.source_words.reshape import Reshape
 
 __all__ = [

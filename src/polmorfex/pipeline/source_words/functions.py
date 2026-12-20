@@ -20,7 +20,6 @@ from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import SOURCE_WORDS_DIRNAME, SUMMARY_FILENAME
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids, require_supported
-from polmorfex.pipeline import ccpl_table, lifted_tables
 from polmorfex.pipeline.sample_words import (
     in_sample,
     row_words,
@@ -38,13 +37,12 @@ from polmorfex.pipeline.singleton_lists import (
     unwrap_row,
     unwrapped_objects_for,
 )
-from polmorfex.pipeline.source_words.constants import PARTITIONS, TSV_SUFFIX
+from polmorfex.pipeline.source_words.constants import TSV_SUFFIX
 from polmorfex.pipeline.source_words.dataclasses import (
     SourceWordsOptions,
     SourceWordsResult,
 )
-from polmorfex.pipeline.source_words.reshape import Reshape, lifted
-from polmorfex.pipeline.token_rows import TokenRows
+from polmorfex.pipeline.source_words.registry import RESHAPED
 from polmorfex.pipeline.word_extraction import (
     RawSource,
     read_raw_records,
@@ -53,26 +51,7 @@ from polmorfex.pipeline.word_extraction import (
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-
-TOKEN_ROWS = {
-    "nkjp1m": TokenRows(
-        ("cposes", "lemmas", "nps", "poses", "tags", "tokens"),
-        shared=("dataset",),
-    ),
-}
-RESHAPED = {
-    "ccpl": Reshape(
-        lambda _: list(ccpl_table.COLUMNS),
-        lambda _: list(ccpl_table.JSON_COLUMNS),
-        lambda _: ccpl_table.split_record,
-        lambda _: {},
-        ccpl_table.TOKEN_ROWS,
-    ),
-    **{
-        source: lifted(source, TOKEN_ROWS.get(source), PARTITIONS.get(source))
-        for source in lifted_tables.LIFTS
-    },
-}
+    from polmorfex.pipeline.source_words.reshape import Reshape
 
 
 def mergeable(raw: RawSource) -> bool:
