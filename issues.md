@@ -852,7 +852,7 @@ wybierają format i muszą importować pozostałe pliki, nie odwrotnie).
 
 #### REF-14 — `source_words.py` (942 linie, etap 00b)
 
-- [ ] Podzielić na pakiet `pipeline/source_words/`.
+- [x] Podzielić na pakiet `pipeline/source_words/`.
 
 Zawartość: stałe (`ESCAPE`, `TOKEN`, `BASE_COLUMNS`, `SAMPLE_MODULUS`,
 `XML_ID`), klasy danych `SourceWordsOptions`, `SourceWordsResult`,

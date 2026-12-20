@@ -10,6 +10,8 @@ if TYPE_CHECKING:
 
     from polmorfex.core.io import TableInfo
     from polmorfex.pipeline.relation_partition import DerivMeta
+    from polmorfex.pipeline.source_words.dataclasses import RawSource
+    from polmorfex.pipeline.source_words.word_table import WordTable
     from polmorfex.readers import Entry
 
 type Chain = tuple[int, int, tuple[str, ...]]  # start, end, stems+interfixes
@@ -78,3 +80,7 @@ type Row = dict[str, str]
 type Normalized = tuple[Entry, Row]
 type Adapter = Callable[[Iterable[Row]], Iterator[Normalized]]
 type RowAdapter = Callable[[Row], Iterator[Entry]]
+
+
+# Source words types
+type Extractor = Callable[[RawSource, WordTable], None]

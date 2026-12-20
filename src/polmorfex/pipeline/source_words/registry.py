@@ -20,12 +20,7 @@ from polmorfex.pipeline.source_words.readers import (
 from polmorfex.pipeline.source_words.wordnet import wordnet
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
-
-    from polmorfex.pipeline.source_words.dataclasses import RawSource
-    from polmorfex.pipeline.source_words.word_table import WordTable
-
-type Extractor = Callable[[RawSource, WordTable], None]
+    from polmorfex.pipeline.types import Extractor
 
 # Register one source at a time; each has its own native word table.
 SOURCE_READERS: dict[str, Extractor] = {
