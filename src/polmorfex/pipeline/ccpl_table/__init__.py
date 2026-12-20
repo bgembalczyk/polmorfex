@@ -47,13 +47,15 @@ from polmorfex.pipeline.ccpl_table.constants import (
 )
 from polmorfex.pipeline.ccpl_table.functions import (
     Found,
-    blank,
-    build_token,
     check,
     json_text,
     merge_verbs,
     recover_tokens,
     split_record,
+)
+from polmorfex.pipeline.ccpl_table.tokens import (
+    blank,
+    build_token,
     split_token,
     text_of,
 )

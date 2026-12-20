@@ -3367,8 +3367,17 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-107 — `ccpl_table/tokens.py`
 
-- [ ] Wydzielić funkcje tokenów (`ccpl_table.py:67-152`) do
+- [x] Wydzielić funkcje tokenów (`ccpl_table.py:67-152`) do
   `src/polmorfex/pipeline/ccpl_table/tokens.py`.
+
+Wykonano 2026-12-20: `blank`, `text_of`, `split_token` i `build_token`
+przeniesione bez zmian do `src/polmorfex/pipeline/ccpl_table/tokens.py`;
+`functions.py` zostaje z `json_text`, `check` i `split_record`, a
+`split_record` importuje `split_token` lokalnie (unikł cyklu
+`functions` ↔ `tokens`; `tokens` importuje `check` z góry).
+`__init__.py` re-eksportuje te same nazwy. Bramki: `ruff check --fix`,
+`ruff format`, `mypy --strict src tests`, `pytest` (295 passed),
+`polmorfex --help`.
 
 Zależności — REF-106.
 
