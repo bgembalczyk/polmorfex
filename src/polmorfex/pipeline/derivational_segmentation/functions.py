@@ -16,9 +16,6 @@ from polmorfex.core.io import (
 from polmorfex.core.morphology import (
     INTERFIXES,
 )
-from polmorfex.core.paths import (
-    DERIVATIONAL_SEG_DIRNAME,
-)
 from polmorfex.core.source_flags import (
     public_source_mask,
 )
@@ -163,60 +160,14 @@ def collect_cuts(
 
 def segmentation_summary(ctx: SegmentationContext) -> dict[str, object]:
     """Build the ``SUMMARY.yaml`` mapping for the stage."""
-    counts = ctx.counts
-    tables = ctx.tables
-    return {
-        "stage": DERIVATIONAL_SEG_DIRNAME,
-        "description": (
-            "One row per word of the derivational and ambiguous Stage 02 "
-            "pairs, prioritizing direct word affixes over reverse base-end "
-            "cuts. Words with a single prefix, a single suffix, or one "
-            "non-overlapping prefix+suffix pair go to active tables; words "
-            "with multiple direct suffix cuts go to deferred/; alternations "
-            "and ambiguous cuts (multiple base-end or prefix cuts) live "
-            "under linguistic/."
-        ),
-        "words": {
-            affix_type: table.rows for affix_type, table in tables.items()
-        },
-        **counts.summary_fields(),
-        "wfn_only_bases": len(ctx.wfn_bases),
-        "tables": {
-            "prefix_segmentations": tables["prefix"].summary(ctx.out),
-            "suffix_segmentations": tables["suffix"].summary(ctx.out),
-            "prefix_suffix_segmentations": tables["prefix_suffix"].summary(
-                ctx.out
-            ),
-            "alternations": ctx.alternations.summary(ctx.out),
-            **ctx.deferred.summary_tables(),
-            **ctx.morph_summaries,
-            "interfixes": ctx.interfixes_summary,
-        },
-    }
+    return ctx.summary()
 
 
 def segmentation_result(
     ctx: SegmentationContext, elapsed_seconds: float
 ) -> DerivationalSegmentationResult:
     """Build the stage result from the shared run context."""
-    counts = ctx.counts
-    tables = ctx.tables
-    return DerivationalSegmentationResult(
-        prefixes_path=tables["prefix"].path,
-        suffixes_path=tables["suffix"].path,
-        prefix_suffix_path=tables["prefix_suffix"].path,
-        summary_path=ctx.summary_path,
-        prefix_words=tables["prefix"].rows,
-        suffix_words=tables["suffix"].rows,
-        prefix_suffix_words=tables["prefix_suffix"].rows,
-        segmented=dict(counts.segmented),
-        linguistic=dict(counts.linguistic),
-        ambiguous_cuts=dict(counts.ambiguous_cuts),
-        words_with_several_cuts=counts.words_with_several_cuts,
-        words_with_no_cut=counts.words_with_no_cut,
-        morphs={name: len(freqs) for name, freqs in ctx.morph_counts.items()},
-        elapsed_seconds=elapsed_seconds,
-    )
+    return DerivationalSegmentationResult.from_run(ctx, elapsed_seconds)
 
 
 @atomic_stage(DerivationalSegmentationOptions)
@@ -270,5 +221,7 @@ def segment_derivations(
         interfixes_summary=interfixes_summary,
         counts=counts,
     )
-    write_summary_yaml(summary_path, segmentation_summary(ctx))
-    return segmentation_result(ctx, round(time.perf_counter() - t0, 2))
+    write_summary_yaml(summary_path, ctx.summary())
+    return DerivationalSegmentationResult.from_run(
+        ctx, round(time.perf_counter() - t0, 2)
+    )

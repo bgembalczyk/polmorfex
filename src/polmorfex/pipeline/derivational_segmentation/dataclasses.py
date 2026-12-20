@@ -23,6 +23,7 @@ from polmorfex.core.paths import (
     DEFAULT_DERIVATIONAL_SEG_DIR,
     DEFAULT_SOURCES_DIR,
     DEFAULT_WORD_RELATIONS_DIR,
+    DERIVATIONAL_SEG_DIRNAME,
     DERIVATIONS_FILENAME,
     NO_CUT_FILENAME,
 )
@@ -36,6 +37,7 @@ from polmorfex.pipeline.derivational_segmentation.constants import (
     AMBIGUOUS_CUT_COLUMNS,
     COLUMNS,
     MORPH_LISTS,
+    STAGE_DESCRIPTION,
 )
 
 if TYPE_CHECKING:
@@ -481,6 +483,34 @@ class SegmentationContext:
     interfixes_summary: dict[str, object]
     counts: SegmentationCounts
 
+    def summary(self) -> dict[str, object]:
+        """Build the ``SUMMARY.yaml`` mapping for the stage."""
+        return {
+            "stage": DERIVATIONAL_SEG_DIRNAME,
+            "description": STAGE_DESCRIPTION,
+            "words": {
+                affix_type: table.rows
+                for affix_type, table in self.tables.items()
+            },
+            **self.counts.summary_fields(),
+            "wfn_only_bases": len(self.wfn_bases),
+            "tables": {
+                "prefix_segmentations": self.tables["prefix"].summary(
+                    self.out
+                ),
+                "suffix_segmentations": self.tables["suffix"].summary(
+                    self.out
+                ),
+                "prefix_suffix_segmentations": self.tables[
+                    "prefix_suffix"
+                ].summary(self.out),
+                "alternations": self.alternations.summary(self.out),
+                **self.deferred.summary_tables(),
+                **self.morph_summaries,
+                "interfixes": self.interfixes_summary,
+            },
+        }
+
 
 @dataclass(frozen=True, slots=True)
 class DerivationalSegmentationOptions:
@@ -511,3 +541,29 @@ class DerivationalSegmentationResult:
     words_with_no_cut: int
     morphs: dict[str, int]
     elapsed_seconds: float
+
+    @classmethod
+    def from_run(
+        cls, ctx: SegmentationContext, elapsed_seconds: float
+    ) -> DerivationalSegmentationResult:
+        """Build the stage result from the shared run context."""
+        counts = ctx.counts
+        tables = ctx.tables
+        return cls(
+            prefixes_path=tables["prefix"].path,
+            suffixes_path=tables["suffix"].path,
+            prefix_suffix_path=tables["prefix_suffix"].path,
+            summary_path=ctx.summary_path,
+            prefix_words=tables["prefix"].rows,
+            suffix_words=tables["suffix"].rows,
+            prefix_suffix_words=tables["prefix_suffix"].rows,
+            segmented=dict(counts.segmented),
+            linguistic=dict(counts.linguistic),
+            ambiguous_cuts=dict(counts.ambiguous_cuts),
+            words_with_several_cuts=counts.words_with_several_cuts,
+            words_with_no_cut=counts.words_with_no_cut,
+            morphs={
+                name: len(freqs) for name, freqs in ctx.morph_counts.items()
+            },
+            elapsed_seconds=elapsed_seconds,
+        )
