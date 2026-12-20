@@ -20,8 +20,8 @@ from polmorfex.pipeline.run_manifest import code_fingerprint, stage_parameters
 from polmorfex.pipeline.runner import PipelineOptions, run_pipeline
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
+    export,
     export_source_words,
-    functions,
 )
 from polmorfex.pipeline.words import WordsOptions
 from tests.test_base_lemmas_and_relations import create_fixture_sources
@@ -191,7 +191,7 @@ def test_interruption_preserves_old_stage_and_retry_cleans_work(
         for file in path.rglob("*")
         if file.is_file()
     }
-    original = functions.export_source
+    original = export.export_source
 
     def interrupted(
         root: Path, public: frozenset[str], raw: RawSource
@@ -204,7 +204,7 @@ def test_interruption_preserves_old_stage_and_retry_cleans_work(
 
     retry = replace(opts, from_stage="00b", to_stage="00b")
     with monkeypatch.context() as patch:
-        patch.setattr(functions, "export_source", interrupted)
+        patch.setattr(export, "export_source", interrupted)
         with pytest.raises(RuntimeError, match="interrupted"):
             run_pipeline(retry)
     assert {

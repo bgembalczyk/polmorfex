@@ -13,12 +13,12 @@ from polmorfex.pipeline.source_words.dataclasses import (
     SourceWordsOptions,
     SourceWordsResult,
 )
+from polmorfex.pipeline.source_words.export import export_source_words
 from polmorfex.pipeline.source_words.functions import (
-    SOURCE_READERS,
-    export_source_words,
     read_raw_records,
     unescape,
 )
+from polmorfex.pipeline.source_words.registry import SOURCE_READERS
 from polmorfex.pipeline.source_words.word_table import WordTable
 
 __all__ = [
