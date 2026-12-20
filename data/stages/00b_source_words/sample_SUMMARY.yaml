@@ -1,7 +1,7 @@
 stage: 00b_source_words
 stats:
   per_source:
-    ccpl: 800883
+    ccpl: 800881
     kaikki_enwiktionary: 200176
     kaikki_plwiktionary: 126815
     morphynet: 58711
@@ -14,14 +14,14 @@ stats:
     unisegments_metamorphosis: 200
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 19064453
+  total_records: 19064451
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
     storage: git
     rows: 734
-    bytes: 64013
-    sha256: 9ddfda1fa32e380312d66948065d65b3dfb35a33350a3f8d915654d923f1d112
+    bytes: 49246
+    sha256: 1628871ceebc8ffd3798f6cb006b3eae2a6568c3379490c2f7bc160aa3015c83
     columns:
     - sentence
     - token_index
@@ -29,11 +29,7 @@ tables:
     - orth
     - lex.base
     - lex.ctag
-    - ann.chan
-    - ann.head
-    - ann.text
     - ns
-    - lex
     - chunk
     - parse_error
     - raw_xml
@@ -86,12 +82,10 @@ tables:
     path: kaikki_plwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 171209
-    sha256: 82810a348ab9ec0e46f68b4ed902c181d4f50bb9aa534b347620bd3709bdf68b
+    bytes: 154648
+    sha256: 457de2b79019d5a7aeb42193a2744d048ab2eeb62113a898981be6b5d0fd9887
     columns:
     - antonyms.word
-    - categories.name
-    - categories.orig
     - etymology_links
     - etymology_texts
     - forms.form
@@ -99,7 +93,6 @@ tables:
     - forms.sense_index
     - forms.raw_tags
     - hypernyms.word
-    - hyphenations.parts
     - hyponyms.word
     - pos
     - pos_title
@@ -107,20 +100,13 @@ tables:
     - related.word
     - related.sense_index
     - related.tags
-    - related.translation
     - related.raw_tags
-    - related.topics
     - senses.glosses
     - senses.sense_index
-    - senses.id
     - senses.raw_tags
     - senses.tags
     - senses.form_of
     - senses.categories
-    - senses.attestations
-    - sounds.ipa
-    - sounds.tags
-    - sounds.sense_index
     - synonyms.word
     - tags
     - word
@@ -162,16 +148,12 @@ tables:
     path: obserwatorium_uw/sample_records.tsv
     storage: git
     rows: 0
-    bytes: 1678
-    sha256: 84191312d91b5551a9d714ca98a776d89d475369c1b9893bee862fc267df9a67
+    bytes: 1319
+    sha256: 64f07665964e5a1ac8fb118622e3d05d1a72bf9c904add0608853c27645dc809
     columns:
-    - fields.Hasło opublikowane.text
     - fields.Hasło opublikowane.html
-    - fields.Opracowanie hasła.text
     - fields.Opracowanie hasła.html
-    - fields.Zgłoszenie hasła.text
     - fields.Zgłoszenie hasła.html
-    - fields.Hasło zgłoszone.text
     - fields.Hasło zgłoszone.html
     - fields.Odsyłacze.text
     - fields.Odsyłacze.html
@@ -179,9 +161,7 @@ tables:
     - fields.Informacje dodatkowe.html
     - fields.Informacja o pochodzeniu jednostki.text
     - fields.Informacja o pochodzeniu jednostki.html
-    - fields.Hasło zaktualizowane.text
     - fields.Hasło zaktualizowane.html
-    - fields.Aktualizacja hasła.text
     - fields.Aktualizacja hasła.html
     - fields.Informacje pozajęzykowe.text
     - fields.Informacje pozajęzykowe.html
@@ -189,7 +169,6 @@ tables:
     - fields.Informacja o rodzimości/obcości jednostki.html
     - fields.Informacja słowotwórcza.text
     - fields.Informacja słowotwórcza.html
-    - fields.Wymowa.text
     - fields.Wymowa.html
     - fields.Warianty.text
     - fields.Warianty.html
@@ -197,20 +176,15 @@ tables:
     - fields.Informacja o przyczynie umieszczenia jednostki w słowniku.html
     - fields.Informacja gramatyczna.text
     - fields.Informacja gramatyczna.html
-    - fields.Informacja o wartościowaniu.text
     - fields.Informacja o wartościowaniu.html
-    - fields.Informacja o typie kontaktu.text
     - fields.Informacja o typie kontaktu.html
     - fields.Informacja frazeologiczna.text
     - fields.Informacja frazeologiczna.html
     - fields.Informacja o wartości ekspresywnej jednostki.text
     - fields.Informacja o wartości ekspresywnej jednostki.html
-    - fields.Kolokacje.text
     - fields.Kolokacje.html
-    - fields.Przykłady użycia.text
     - fields.Przykłady użycia.html
     - headword
-    - headword_source
     - senses.tags
     - senses.fields
     - tags.label
