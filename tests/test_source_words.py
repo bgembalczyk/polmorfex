@@ -280,9 +280,9 @@ def test_ccpl_sentence_is_spread_over_columns_by_tag() -> None:
     assert row["id"] == "sent1"
     assert row["orth"] == '["a","a","a"]'
     assert row["lex.base"] == "[[],[],[]]"
-    assert row["ann.chan"] == "[[],[],[]]"
+    assert "ann.chan" not in row
     assert json.loads(row["ns"]) == [0, 1]
-    assert (row["lex"], row["chunk"], row["parse_error"]) == ("", "", "")
+    assert (row["chunk"], row["parse_error"]) == ("", "")
 
 
 FULL_TOKEN = {
@@ -326,20 +326,11 @@ def test_ccpl_token_content_gets_columns_and_comes_back() -> None:
         "orth": "Ala",
         "lex.base": ["Ala", "ala"],
         "lex.ctag": ["subst:sg:nom:f", "xxx"],
-        "ann.chan": ["chan_one", "chan_two"],
-        "ann.head": [None, "1"],
-        "ann.text": ["1", "2"],
     }
     cells = {name: json.dumps(value) for name, value in columns.items()}
     back = build_token(cells)
-    # Only the white space around the elements is not kept.
-    assert [c["tag"] for c in back["children"]] == [
-        "orth",
-        "lex",
-        "lex",
-        "ann",
-        "ann",
-    ]
+    # The ``ann`` elements and the white space are not kept.
+    assert [c["tag"] for c in back["children"]] == ["orth", "lex", "lex"]
     assert split_token(back) == columns
 
 
@@ -398,7 +389,7 @@ def test_ccpl_broken_document_keeps_its_error_and_text() -> None:
     )
     assert json.loads(row["parse_error"]) == "mismatched tag"
     assert json.loads(row["raw_xml"]) == "<tok>"
-    assert row["orth"] == row["ann.chan"] == ""
+    assert row["orth"] == row["lex.base"] == ""
 
 
 def test_ccpl_content_outside_the_columns_is_refused() -> None:
@@ -641,12 +632,13 @@ def test_dropped_columns_are_not_in_the_tables() -> None:
     assert LIFTS["nkjp1m"].columns_of(nkjp) == ["tokens", "dataset"]
     uw = ["fields", "headword", "id", "senses", "tags", "url", "dataset"]
     columns = LIFTS["obserwatorium_uw"].columns_of(uw)
-    assert columns[:4] == [
-        "fields.Hasło opublikowane.text",
+    assert columns[:3] == [
         "fields.Hasło opublikowane.html",
-        "fields.Opracowanie hasła.text",
         "fields.Opracowanie hasła.html",
+        "fields.Zgłoszenie hasła.html",
     ]
+    assert "fields.Odsyłacze.text" in columns
+    assert "fields.Wymowa.text" not in columns
     assert columns[-5:] == [
         "headword",
         "senses.tags",
@@ -654,7 +646,7 @@ def test_dropped_columns_are_not_in_the_tables() -> None:
         "tags.label",
         "dataset",
     ]
-    assert len(columns) == 2 * 22 + 5
+    assert len(columns) == 2 * 22 - 11 + 5
 
 
 def uw_cells(fields: str) -> dict[str, str]:
@@ -677,9 +669,10 @@ def test_observatory_fields_get_columns_by_label() -> None:
     )
     cells = uw_cells(fields)
     row = lift.split_cells(cells)
-    assert row["fields.Wymowa.text"] == '"t"'
+    # The texts of some labels are accepted, but not kept.
+    assert "fields.Wymowa.text" not in row
     assert row["fields.Wymowa.html"] == '"<p>t</p>"'
-    assert row["fields.Hasło opublikowane.text"] == '"d"'
+    assert "fields.Hasło opublikowane.text" not in row
     assert row["fields.Hasło opublikowane.html"] == ""
     assert row["fields.Odsyłacze.text"] == ""
     summary = lift.describe(list(cells))
@@ -687,10 +680,7 @@ def test_observatory_fields_get_columns_by_label() -> None:
     assert names == ["fields", "headword", "senses", "tags", "dataset"]
     back = json.loads(join_cells(row, names, summary)["fields"])
     # The order of the labels is the one of the columns.
-    assert back == [
-        {"label": "Hasło opublikowane", "text": "d"},
-        {"label": "Wymowa", "text": "t", "html": "<p>t</p>"},
-    ]
+    assert back == [{"label": "Wymowa", "html": "<p>t</p>"}]
     empty = lift.split_cells(uw_cells(""))
     assert join_cells(empty, names, summary)["fields"] == ""
 

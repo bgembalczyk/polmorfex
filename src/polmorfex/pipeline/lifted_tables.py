@@ -113,10 +113,12 @@ class Lift:
         if keys is None:
             return [name]
         if name in self.labelled:
+            skipped = self.skip.get(name, ())
             return [
                 part(part(name, label), value)
                 for label in keys
                 for value in LABEL_VALUES
+                if f"{label}{SEPARATOR}{value}" not in skipped
             ]
         return [
             leaf for key in keys for leaf in self.leaves_of(part(name, key))
@@ -195,7 +197,8 @@ class Lift:
             skipped = self.skip.get(name, ())
             spread_list(name, cell, self.lists[name], skipped, found)
         elif name in self.labelled:
-            spread_labelled(name, cell, self.labelled[name], found)
+            skipped = self.skip.get(name, ())
+            spread_labelled(name, cell, self.labelled[name], skipped, found)
         elif name in self.features:
             keys = self.features[name]
             if nested and not cell:
@@ -242,13 +245,37 @@ def spread_list(
         row[part(name, key)] = json_text([item.get(key) for item in objects])
 
 
-def spread_labelled(
-    name: str, cell: str, labels: tuple[str, ...], row: dict[str, str]
+def check_labelled(
+    item: object, labels: tuple[str, ...], seen: set[str]
 ) -> None:
-    """Spread the labelled objects of a column over its columns."""
+    """Refuse a labelled object that the columns would not keep."""
+    if (
+        not isinstance(item, dict)
+        or not isinstance(item.get("label"), str)
+        or item["label"] not in labels
+        or item["label"] in seen
+        or not item.keys() <= {"label", *LABEL_VALUES}
+        or not item.keys() & set(LABEL_VALUES)
+        or None in item.values()
+    ):
+        refuse(item)
+
+
+def spread_labelled(
+    name: str,
+    cell: str,
+    labels: tuple[str, ...],
+    skipped: tuple[str, ...],
+    row: dict[str, str],
+) -> None:
+    """Spread the labelled objects of a column over its columns.
+
+    The ``label.value`` pairs in ``skipped`` are accepted, not kept.
+    """
     for label in labels:
         for value in LABEL_VALUES:
-            row[part(part(name, label), value)] = ""
+            if f"{label}{SEPARATOR}{value}" not in skipped:
+                row[part(part(name, label), value)] = ""
     if not cell:
         return
     try:
@@ -259,20 +286,11 @@ def spread_labelled(
         refuse(items)
     seen: set[str] = set()
     for item in items:
-        if (
-            not isinstance(item, dict)
-            or not isinstance(item.get("label"), str)
-            or item["label"] not in labels
-            or item["label"] in seen
-            or not item.keys() <= {"label", *LABEL_VALUES}
-            or not item.keys() & set(LABEL_VALUES)
-            or None in item.values()
-        ):
-            refuse(item)
+        check_labelled(item, labels, seen)
         seen.add(item["label"])
         for value in LABEL_VALUES:
-            if value in item:
-                column = part(part(name, item["label"]), value)
+            column = part(part(name, item["label"]), value)
+            if value in item and column in row:
                 row[column] = json_text(item[value])
 
 
@@ -401,7 +419,8 @@ def join_labelled(
     for label in labels:
         item: dict[str, Any] = {"label": label}
         for value in LABEL_VALUES:
-            cell = cells[part(part(name, label), value)]
+            # A column that is not kept is missing, as is its text.
+            cell = cells.get(part(part(name, label), value), "")
             if cell:
                 item[value] = json.loads(cell)
         if len(item) > 1:
@@ -502,6 +521,25 @@ OBSERVATORIUM_LABELS = (
     "Informacja o wartości ekspresywnej jednostki",
     "Kolokacje",
     "Przykłady użycia",
+)
+
+# The columns ``label.value`` of the fields that are accepted but not
+# kept, as Stage 00c reads only the headword.
+OBSERVATORIUM_SKIP = tuple(
+    f"{label}.text"
+    for label in (
+        "Hasło opublikowane",
+        "Opracowanie hasła",
+        "Zgłoszenie hasła",
+        "Hasło zgłoszone",
+        "Hasło zaktualizowane",
+        "Aktualizacja hasła",
+        "Wymowa",
+        "Informacja o wartościowaniu",
+        "Informacja o typie kontaktu",
+        "Kolokacje",
+        "Przykłady użycia",
+    )
 )
 
 UD_FEATURES = (
@@ -729,18 +767,10 @@ KAIKKI_EN_SKIP: Keys = {
 }
 KAIKKI_PL_SKIP: Keys = {
     "antonyms": ("sense_index", "tags", "topics", "raw_tags"),
-    "categories": ("kind", "parents", "source"),
     "hypernyms": ("sense_index", "topics", "tags", "raw_tags"),
     "hyponyms": ("sense_index", "tags", "raw_tags", "topics"),
-    "senses": ("examples", "topics", "notes"),
-    "sounds": (
-        "audio",
-        "ogg_url",
-        "mp3_url",
-        "wav_url",
-        "homophone",
-        "oga_url",
-    ),
+    "related": ("translation", "topics"),
+    "senses": ("examples", "topics", "notes", "id", "attestations"),
     "synonyms": ("sense_index", "tags", "topics", "raw_tags", "translation"),
 }
 KAIKKI_EN_DROP = frozenset(
@@ -762,7 +792,17 @@ KAIKKI_EN_DROP = frozenset(
     }
 )
 KAIKKI_PL_DROP = frozenset(
-    {"lang", "lang_code", "proverbs", "translations", "holonyms", "meronyms"}
+    {
+        "lang",
+        "lang_code",
+        "proverbs",
+        "translations",
+        "holonyms",
+        "meronyms",
+        "categories",
+        "hyphenations",
+        "sounds",
+    }
 )
 
 
@@ -808,8 +848,9 @@ LIFTS = {
         frozenset({"nkjp_ids", "nkjp_par", "nkjp_sent", "nkjp_text", "split"})
     ),
     "obserwatorium_uw": Lift(
-        frozenset({"id", "lookup_url", "url"}),
+        frozenset({"id", "lookup_url", "url", "headword_source"}),
         {"senses": ("tags", "fields"), "tags": ("label",)},
+        skip={"fields": OBSERVATORIUM_SKIP},
         labelled={"fields": OBSERVATORIUM_LABELS},
     ),
 }

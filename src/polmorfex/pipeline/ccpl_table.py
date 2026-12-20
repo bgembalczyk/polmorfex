@@ -2,20 +2,20 @@
 
 A Stage 00a record of CCPL is a sentence, or a document without
 sentences, as a tree. Stage 00b spreads the tags directly under it over
-columns: ``ns`` (the tokens followed by no space), ``lex`` and
-``chunk``, and for the tokens (the ``tok`` tags) the columns of their
-content, below. ``token_rows`` gives every token a row. A document that
-is not well-formed XML keeps its ``parse_error`` and ``raw_xml``. The
+columns: ``ns`` (the tokens followed by no space) and ``chunk``, and
+for the tokens (the ``tok`` tags) the columns of their content, below.
+``token_rows`` gives every token a row. A document that is not
+well-formed XML keeps its ``parse_error`` and ``raw_xml``. The
 document, layer, path and tag of the record are not kept.
 
 A token holds one ``orth`` (the form), one or more ``lex`` (an analysis
 with its ``base`` and ``ctag``, always marked ``disamb="1"``) and any
 number of ``ann`` (a ``chan`` of proper names, maybe the ``head``, and
 a number as ``text``), in this order. The columns are ``orth``,
-``lex.base``, ``lex.ctag``, ``ann.chan``, ``ann.head`` and ``ann.text``;
-the ones of ``lex`` and ``ann`` are lists with one element for each of
-them. The whitespace between elements is not kept, and nothing else
-than what the columns hold is accepted.
+``lex.base`` and ``lex.ctag``, the last two lists with one element for
+each ``lex``. The ``ann`` elements and the ``lex`` directly under the
+sentence are accepted but not kept, as nothing reads them. The
+whitespace between elements is not kept, and nothing else is accepted.
 """
 
 import json
@@ -28,11 +28,7 @@ SENTENCE_COLUMNS = (
     "orth",
     "lex.base",
     "lex.ctag",
-    "ann.chan",
-    "ann.head",
-    "ann.text",
     "ns",
-    "lex",
     "chunk",
     "parse_error",
     "raw_xml",
@@ -41,14 +37,7 @@ SENTENCE_COLUMNS = (
 COLUMNS = SENTENCE_COLUMNS
 JSON_COLUMNS = tuple(name for name in COLUMNS if name not in {"id", "dataset"})
 # The columns of the content of a token: one element for each token.
-TOKEN_COLUMNS = (
-    "orth",
-    "lex.base",
-    "lex.ctag",
-    "ann.chan",
-    "ann.head",
-    "ann.text",
-)
+TOKEN_COLUMNS = ("orth", "lex.base", "lex.ctag")
 # Each token has a row: its content, and whether a space follows it.
 TOKEN_ROWS = TokenRows(
     TOKEN_COLUMNS, positions=("ns",), shared=("id", "dataset")
@@ -113,9 +102,6 @@ def split_token(token: dict[str, Any]) -> dict[str, Any]:
         "orth": text_of(elements[0], frozenset({"tag", "text", "tail"})),
         "lex.base": [],
         "lex.ctag": [],
-        "ann.chan": [],
-        "ann.head": [],
-        "ann.text": [],
     }
     for element in elements[1:]:
         if element["tag"] == "lex":
@@ -139,13 +125,7 @@ def split_token(token: dict[str, Any]) -> dict[str, Any]:
                 and attributes.keys() <= {"chan", "head"},
                 record=element,
             )
-            columns["ann.chan"].append(attributes["chan"])
-            columns["ann.head"].append(attributes.get("head"))
-            columns["ann.text"].append(
-                text_of(
-                    element, frozenset({"tag", "attributes", "text", "tail"})
-                )
-            )
+            text_of(element, frozenset({"tag", "attributes", "text", "tail"}))
     return columns
 
 
@@ -167,11 +147,6 @@ def build_token(cells: dict[str, str]) -> dict[str, Any]:
                 ],
             }
         )
-    for chan, head, text in zip(
-        value["ann.chan"], value["ann.head"], value["ann.text"], strict=True
-    ):
-        attributes = {"chan": chan} | ({} if head is None else {"head": head})
-        children.append({"tag": "ann", "attributes": attributes, "text": text})
     return {"tag": "tok", "children": children}
 
 
@@ -215,7 +190,7 @@ def split_record(cells: dict[str, str]) -> dict[str, str]:
     for name in TOKEN_COLUMNS:
         if tokens:
             row[name] = json_text([token[name] for token in tokens])
-    for tag in ("lex", "chunk"):
-        row[tag] = json_text(found[tag]) if found[tag] else ""
+    if found["chunk"]:
+        row["chunk"] = json_text(found["chunk"])
     row[NS] = json_text(follows) if follows else ""
     return row

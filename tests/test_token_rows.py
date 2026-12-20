@@ -64,16 +64,16 @@ def test_ccpl_tokens_have_a_row_each_with_their_space_flag() -> None:
     assert [r["lex.base"] for r in rows] == ["[]", "[]"]
     assert {r["id"] for r in rows} == {"s1"}
     assert {r["dataset"] for r in rows} == {"ccpl"}
-    assert all(r["lex"] == r["chunk"] == "" for r in rows)
+    assert all(r["chunk"] == "" for r in rows)
 
 
 def test_ccpl_cells_of_the_sentence_get_a_row_of_their_own() -> None:
-    """A sentence-level ``lex`` is in a row without a token number."""
-    lex = {"tag": "lex", "children": [{"tag": "base", "text": "x"}]}
-    cells = sentence([token("a"), lex])
+    """A sentence-level chunk is in a row without a token number."""
+    chunk = {"tag": "chunk", "children": [token("x")]}
+    cells = sentence([token("a"), chunk])
     rows = TOKEN_ROWS.explode(cells, 1)
     assert [r[INDEX] for r in rows] == ["1", ""]
-    assert rows[1]["lex"] == cells["lex"]
+    assert rows[1]["chunk"] == cells["chunk"]
     assert rows[1]["orth"] == rows[1]["ns"] == ""
 
 
