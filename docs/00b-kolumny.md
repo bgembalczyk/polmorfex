@@ -420,31 +420,30 @@ Odsetki pustych komórek są z próbki co n-tego wiersza.
 
 ### kaikki_plwiktionary (`kaikki_plwiktionary/records.tsv`, 126 815 wierszy)
 
-Tabela ma 26 kolumn (w 00a było 28). Kolumny `lang` (zawsze `język
+Tabela ma 22 kolumny (w 00a było 28). Kolumny `lang` (zawsze `język
 polski`), `lang_code` (zawsze `pl`), `proverbs`, `translations`,
-`holonyms`, `meronyms`, `categories`, `hyphenations` i `sounds` nie są
-zachowane. Z kluczy list pozostają tylko
-te, które czyta etap 00c: z `antonyms`, `hypernyms`, `hyponyms` i
-`synonyms` samo `word`, z `related` wszystkie poza `translation` i
-`topics`, a z `senses` wszystkie poza `examples`, `topics`, `notes`,
-`id` i `attestations`. Pominięte klucze zapis przyjmuje, ale ich nie
-zapisuje. Każda z 7 kolumn z listą obiektów jest rozbita na kolumny
-`kolumna.klucz`, a komórka to lista JSON wartości danego klucza, po
-jednej na obiekt, w tej samej kolejności (`null`, gdy obiekt nie ma
-klucza; pusta komórka, gdy hasło nie miało kolumny; `[]` przy pustej
-liście). Zasady są takie same jak w `kaikki_enwiktionary`.
+`holonyms`, `meronyms`, `categories`, `hyphenations`, `sounds`,
+`antonyms`, `hypernyms`, `hyponyms` i `synonyms` nie są zachowane. Dwie
+ostatnie grupy (cztery listy relacji) usunięto na wyraźną prośbę, więc
+etap 00c nie dostaje już z nich słów ani powiązań. Z kluczy pozostałych
+list zostają te, które czyta etap 00c: z `related` wszystkie poza
+`translation` i `topics`, a z `senses` wszystkie poza `examples`,
+`topics`, `notes`, `id` i `attestations`. Pominięte klucze zapis
+przyjmuje, ale ich nie zapisuje. Każda z 3 kolumn z listą obiektów
+(`forms`, `related`, `senses`) jest rozbita na kolumny `kolumna.klucz`, a
+komórka to lista JSON wartości danego klucza, po jednej na obiekt, w tej
+samej kolejności (`null`, gdy obiekt nie ma klucza; pusta komórka, gdy
+hasło nie miało kolumny; `[]` przy pustej liście). Zasady są takie same
+jak w `kaikki_enwiktionary`.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `antonyms.word` | JSON, lista tekstów | Hasło wyrazu przeciwstawnego (antonimu), po jednym na element listy. Ma je każdy z 22 103 obiektów. Komórka pusta (brak listy) w ok. 88% wierszy. Przykład elementu: `"półotworek"`. |
 | `etymology_links` | JSON, lista list tekstów | Odnośniki z etymologii: para tekst i cel, np. `["czytać","czytać#czytać (język polski)"]`. Puste w ok. 64% wierszy. |
 | `etymology_texts` | JSON, lista tekstów | Fragmenty etymologii, np. `prasł. *čitati < prasł. *čisti`. Puste w ok. 62% wierszy. |
 | `forms.form` | JSON, lista tekstów | Forma odmieniona hasła (zapis wyrazu), np. `kontentym`; dla czasowników także złożone `będę trącić`. Ma je każdy z 2 233 092 obiektów. Komórka pusta (brak listy) w ok. 31% wierszy. Przykład elementu: `"czytam"`. |
 | `forms.tags` | JSON, lista (lista tekstów lub `null`) | Cechy gramatyczne formy po angielsku: przypadek, liczba, osoba, czas, tryb, np. `genitive`, `singular`, `third-person`, `conditional`. Ma je 2 232 967 z 2 233 092 obiektów. Komórka pusta (brak listy) w ok. 31% wierszy. Przykład elementu: `["singular", "first-person", "present"]`. |
 | `forms.sense_index` | JSON, lista (tekst lub `null`) | Numery znaczeń, których dotyczy forma, np. `1.1`, `1.1-2`, `1`; zakres, gdy forma jest wspólna dla kilku znaczeń. Ma je 2 212 505 z 2 233 092 obiektów. Komórka pusta (brak listy) w ok. 31% wierszy. Przykład elementu: `"1.1-4"`. |
 | `forms.raw_tags` | JSON, lista (lista tekstów lub `null`) | Dodatkowe uwagi do formy w brzmieniu ze strony, np. `sprawdzone`, `char.`, `tryb oznajmujący`. Ma je 207 z 2 233 092 obiektów. Komórka pusta (brak listy) w ok. 31% wierszy. Przykład elementu: `["sprawdzone"]`. |
-| `hypernyms.word` | JSON, lista tekstów | Hasło wyrazu nadrzędnego (hiperonimu), po jednym na element listy. Ma je każdy z 23 089 obiektów. Komórka pusta (brak listy) w ok. 86% wierszy. Przykład elementu: `"pies"`. |
-| `hyponyms.word` | JSON, lista tekstów | Hasło wyrazu podrzędnego (hiponimu), po jednym na element listy. Ma je każdy z 13 651 obiektów. Komórka pusta (brak listy) w ok. 98% wierszy. Przykład elementu: `"kasztel"`. |
 | `pos` | JSON, tekst | Część mowy po angielsku: `noun` (70 369), `adj` (22 577), `verb` (12 564), `name` (9 389), `adv`, `phrase`, `abbrev`, `proverb` i inne (25 wartości). |
 | `pos_title` | JSON, tekst | Część mowy po polsku jak na stronie: `rzeczownik` (64 437), `przymiotnik`, `czasownik`, `nazwa własna`, `przysłowie polskie` itd. (45 wartości; puste w 42 hasłach). |
 | `raw_tags` | JSON, lista tekstów | Cechy hasła w brzmieniu ze strony, np. `sposobu`, `dokonana`, `funkcji`, `rzeczownika` (200 wartości). Puste w ok. 98% wierszy. |
@@ -458,7 +457,6 @@ liście). Zasady są takie same jak w `kaikki_enwiktionary`.
 | `senses.tags` | JSON, lista (lista tekstów lub `null`) | Cechy znaczenia po angielsku, np. `colloquial`, `obsolete`, `diminutive`, `metaphoric`, `dated`. Ma je 36 664 z 174 192 obiektów. Przykład elementu: `["offensive", "slang"]`. |
 | `senses.form_of` | JSON, lista (lista obiektów lub `null`) | Odesłanie do hasła bazowego, gdy znaczenie jest formą innego wyrazu; lista obiektów `word` (np. `być`). Ma je 3 098 z 174 192 obiektów. Przykład elementu: `[{"word": "star"}]`. |
 | `senses.categories` | JSON, lista (lista obiektów lub `null`) | Kategorie przypisane znaczeniu; lista obiektów `name`, `kind`, `parents`, `source` (a przy 158 `orig`), np. `Dialektyzmy polskie`. Ma je 19 149 z 174 192 obiektów. Przykład elementu: `[{"name": "Gwara lwowska", "kind": "other", "parents": [], "source": "w"}]`. |
-| `synonyms.word` | JSON, lista tekstów | Hasło wyrazu bliskoznacznego (synonimu), po jednym na element listy. Ma je każdy z 111 745 obiektów. Komórka pusta (brak listy) w ok. 69% wierszy. Przykład elementu: `"warownia"`. |
 | `tags` | JSON, lista tekstów | Cechy hasła po angielsku: rodzaj (`masculine`, `feminine`, `neuter`, `inanimate`, `animate`), aspekt (`imperfective`, `perfective`), `transitive`, `reflexive`, `form-of` itd. (35 wartości). Puste w ok. 16% wierszy. |
 | `word` | JSON, tekst | Hasło. |
 | `dataset` | tekst | `kaikki_plwiktionary`. |
