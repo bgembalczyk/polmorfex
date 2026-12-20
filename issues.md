@@ -1423,8 +1423,14 @@ Analiza (stan `HEAD` po `6756770`):
 
 Zgłoszone przez użytkownika 2026-12-20 w trakcie ręcznego przeglądu kodu.
 
-- [ ] Przenieść aliasy typów z `src/polmorfex/cli/subcommands.py` do nowego
-  modułu `src/polmorfex/cli/types.py`.
+- [x] Przenieść aliasy typów z `src/polmorfex/cli/subcommands.py` do nowego
+  modułu `src/polmorfex/cli/types.py`. (Wykonano 2026-12-20: utworzono
+  `cli/types.py` z `AddParser` (importy `argparse` i `Callable` pod
+  `TYPE_CHECKING`); `subcommands.py` importuje alias z `polmorfex.cli.types`
+  pod `TYPE_CHECKING` (używany tylko w adnotacjach); `cli/__init__.py`
+  reeksportuje `AddParser` i dopisano je do `__all__` — jak `Chain` w
+  `pipeline` i `StorageMode` w `sources`; wynik `polmorfex --help` bez
+  zmian.)
 
 Analiza (stan `HEAD` po scaleniu `opencode` do `master`, `6aca41f`):
 
@@ -1996,7 +2002,7 @@ Weryfikacja — `test_sources.py`, `test_source_registry.py`, `test_word_readers
 ### REF-44 — `SourceInput`
 
 - [ ] Rozszerzyć klasę `SourceInput` w
-  `src/polmorfex/readers/lexical/source_input.py`.
+  `src/polmorfex/readers/lexical/source_input/source_input.py`.
 
 Zależności — REF-90.
 
@@ -2008,12 +2014,14 @@ Zależności — REF-90.
   wywołania w `source_input_reader.py`, offsety
   SGJP/PoliMorf, walidację i round-robin KORBA.
 
+Numery linii w tym wpisie pochodzą sprzed podziału REF-95..REF-133; po nim szukać funkcji po nazwie.
+
 Weryfikacja — `test_word_readers.py`, `test_korba_layers.py`.
 
 ### REF-45 — `RawSource`
 
 - [ ] Rozszerzyć klasę `RawSource` w
-  `src/polmorfex/pipeline/word_extraction.py`.
+  `src/polmorfex/pipeline/word_extraction/raw_source.py`.
 
 Zależności — REF-91.
 
@@ -2029,6 +2037,8 @@ Zależności — REF-91.
   ekstraktorami 00c. Uniknąć zależności zwrotnej od
   `source_words.py`; wybór ekstraktora, zapis i scalanie
   tabel pozostają funkcjami.
+
+Numery linii w tym wpisie pochodzą sprzed podziału REF-95..REF-133; po nim szukać funkcji po nazwie.
 
 Weryfikacja — `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_parsed_sources.py`; identyczne 00b i 00c.
 
@@ -2851,7 +2861,7 @@ Weryfikacja — `test_sources.py`, `test_source_registry.py`, `test_word_readers
 ### REF-91 — `Record`
 
 - [ ] Rozszerzyć klasę `Record` w
-  `src/polmorfex/pipeline/word_extraction.py`.
+  `src/polmorfex/pipeline/word_extraction/dataclasses.py`.
 
 - `cells` (249) → `Record.values_for(columns)`
   (nazwa `cells` jest polem). `read_raw_records` (131)
@@ -2861,12 +2871,14 @@ Weryfikacja — `test_sources.py`, `test_source_registry.py`, `test_word_readers
   Specyficzne dla źródeł funkcje CCPL/KORBA pozostają
   w adapterach.
 
+Numery linii w tym wpisie pochodzą sprzed podziału REF-95..REF-133; po nim szukać funkcji po nazwie.
+
 Weryfikacja — `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_parsed_sources.py`; identyczne 00b i 00c.
 
 ### REF-92 — `Reshape`
 
 - [ ] Rozszerzyć klasę `Reshape` w
-  `src/polmorfex/pipeline/source_words.py`.
+  `src/polmorfex/pipeline/source_words/reshape.py`.
 
 Zależności — REF-45.
 
@@ -2881,6 +2893,8 @@ Zależności — REF-45.
   `export_source` (263) nadal zarządzają zapisem.
   Dostosować ścieżki przy realizacji REF-14, jeżeli
   wcześniej powstanie pakiet `source_words/`.
+
+Numery linii w tym wpisie pochodzą sprzed podziału REF-95..REF-133; po nim szukać funkcji po nazwie.
 
 Weryfikacja — `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_parsed_sources.py`; identyczne 00b i 00c.
 
