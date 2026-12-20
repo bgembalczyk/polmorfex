@@ -9,6 +9,8 @@ from operator import itemgetter
 from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
+import pyarrow as pa
+
 from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io import SampledTsvWriter, read_column_set, sample_path_of
 from polmorfex.core.morphology import MORPH_SEPARATOR, canonical_word
@@ -19,10 +21,10 @@ from polmorfex.pipeline.bucket_spill import (
     BUCKETS,
     bucket_of,
     gc_disabled,
-    iter_bucket_payloads,
+    iter_bucket_tables,
     read_part_rows,
     spill_name,
-    write_bucket_payloads,
+    write_bucket_tables,
 )
 from polmorfex.pipeline.parsed_parquet import (
     HINTS,
@@ -33,8 +35,6 @@ from polmorfex.pipeline.parsed_sources import parsed_word_batch_inputs
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
-
-    import pyarrow as pa
 
     from polmorfex.pipeline.parsed_parquet import ArrowList, BatchReader
     from polmorfex.pipeline.types import Detail, Key, Outside
@@ -225,10 +225,21 @@ def spill_batches(
         dump(directory, spill_name(number, flushed, source_id), keys, details)
 
 
+RELATION_SPILL_SCHEMA = pa.schema(
+    [
+        pa.field("word", pa.string(), nullable=False),
+        pa.field("other", pa.string(), nullable=False),
+        pa.field("relation", pa.string(), nullable=False),
+        pa.field("name", pa.string(), nullable=False),
+        pa.field("is_detail", pa.bool_(), nullable=False),
+    ]
+)
+
+
 def dump(
     directory: Path, name: str, keys: set[Key], details: set[Detail]
 ) -> None:
-    """Pickle ``keys`` into one file per bucket of ``directory``."""
+    """Write ``keys`` and ``details`` as Arrow IPC (LZ4) buckets."""
     buckets: list[tuple[list[Key], list[Detail]]] = [
         ([], []) for _ in range(BUCKETS)
     ]
@@ -236,7 +247,26 @@ def dump(
         buckets[bucket_of(key[0])][0].append(key)
     for detail in details:
         buckets[bucket_of(detail[0])][1].append(detail)
-    write_bucket_payloads(directory, name, buckets)
+    tables: list[pa.Table] = []
+    for bucket_keys, bucket_details in buckets:
+        words = [k[0] for k in bucket_keys] + [d[0] for d in bucket_details]
+        others = [k[1] for k in bucket_keys] + [d[1] for d in bucket_details]
+        rels = [k[2] for k in bucket_keys] + [d[2] for d in bucket_details]
+        names = [""] * len(bucket_keys) + [d[3] for d in bucket_details]
+        flags = [False] * len(bucket_keys) + [True] * len(bucket_details)
+        tables.append(
+            pa.table(
+                {
+                    "word": pa.array(words, type=pa.string()),
+                    "other": pa.array(others, type=pa.string()),
+                    "relation": pa.array(rels, type=pa.string()),
+                    "name": pa.array(names, type=pa.string()),
+                    "is_detail": pa.array(flags, type=pa.bool_()),
+                },
+                schema=RELATION_SPILL_SCHEMA,
+            )
+        )
+    write_bucket_tables(directory, name, tables)
 
 
 def spill(directory: Path, item: tuple[int, tuple[str, EntryReader]]) -> None:
@@ -266,16 +296,22 @@ def merge(directory: Path, public: frozenset[str], bucket: int) -> Path:
     with gc_disabled():
         found: defaultdict[Key, set[str]] = defaultdict(set)
         named: defaultdict[Key, set[str]] = defaultdict(set)
-        for source_id, (keys, details) in iter_bucket_payloads(
-            directory, bucket
-        ):
-            for key in keys:
-                found[key].add(source_id)
-            for word, other, relation, name in details:
-                if name:
-                    named[word, other, relation].add(
-                        f"{source_id}:{' '.join(name.split())}"
-                    )
+        for source_id, table in iter_bucket_tables(directory, bucket):
+            words = cast("list[str]", table["word"].to_pylist())
+            others = cast("list[str]", table["other"].to_pylist())
+            rels = cast("list[str]", table["relation"].to_pylist())
+            detail_names = cast("list[str]", table["name"].to_pylist())
+            flags = cast("list[bool]", table["is_detail"].to_pylist())
+            for word, other, relation, name, is_detail in zip(
+                words, others, rels, detail_names, flags, strict=True
+            ):
+                if is_detail:
+                    if name:
+                        named[word, other, relation].add(
+                            f"{source_id}:{' '.join(name.split())}"
+                        )
+                else:
+                    found[word, other, relation].add(source_id)
         part = directory / f"{bucket:02}.tsv"
         with part.open("w", encoding="utf-8", newline="\n") as out:
             for key in sorted(found):
