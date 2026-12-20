@@ -183,14 +183,7 @@ def encode_batches(
     batches: Iterable[Sequence[tuple[object, ...]]], pool: ThreadPoolExecutor
 ) -> Iterator[pa.Table]:
     """Overlap bounded Arrow encoding and ordered Parquet writes."""
-    pending = None
-    for rows in batches:
-        next_batch = pool.submit(arrow_table, rows)
-        if pending is not None:
-            yield pending.result()
-        pending = next_batch
-    if pending is not None:
-        yield pending.result()
+    yield from pool.map(arrow_table, batches, buffersize=2)
 
 
 def arrow_table(rows: Sequence[tuple[object, ...]]) -> pa.Table:
