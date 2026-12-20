@@ -1307,7 +1307,7 @@ Proponowany układ: `types.py` (`StorageMode`); `constants.py`;
 
 #### REF-24 — `src/polmorfex/cli.py` (833 linie)
 
-- [ ] Podzielić na pakiet `src/polmorfex/cli/`.
+- [x] Podzielić na pakiet `src/polmorfex/cli/`.
 
 Zawartość (bez żadnych klas): alias `AddParser`; stałe `PATHS_NOTE`,
 `DEFAULT_CONFIG`; `int_in_range` i pochodne `positive_int` (stała
