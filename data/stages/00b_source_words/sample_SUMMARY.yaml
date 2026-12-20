@@ -24,13 +24,16 @@ tables:
     path: ccpl/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 6204
-    sha256: f71cca07ab9f7873abd5a4f7a1e1d0aba9ce53e4b92f788e44aff9cdac0dbee5
+    bytes: 7157
+    sha256: 7029c5fc374b01e8fd31706a5311240a59467455a1b802435175032fd891f48b
     columns:
     - orth
     - lex.base
     - lex.ctag
-    - segments
+    - segments.orth
+    - segments.lex.base
+    - segments.lex.ctag
+    - segments.ns
     - ns
     - dataset
     - sources
@@ -38,13 +41,16 @@ tables:
     path: deferred/ccpl/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 12770
-    sha256: 53c6b4e94dde4976787d2c192f653b96327397b2fc9fc252682b859d3db6f857
+    bytes: 13723
+    sha256: c3e6ee46f98986dc4644eb17b6cd9687f6023e45b396d4da692cedb8309f758f
     columns:
     - orth
     - lex.base
     - lex.ctag
-    - segments
+    - segments.orth
+    - segments.lex.base
+    - segments.lex.ctag
+    - segments.ns
     - ns
     - dataset
     - defer_reason
@@ -54,8 +60,8 @@ tables:
     path: deferred/kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 1
-    bytes: 8623
-    sha256: effcbeeee8c3520c4b109757573286619c60a022c412a1735f9487a7ffbad369
+    bytes: 13434
+    sha256: 53b6cbd2f1ae69124c7ff3b2bbb88757218df8b87c4146a9fb5b5981b709dd05
     columns:
     - categories.name
     - derived.tags
@@ -63,7 +69,123 @@ tables:
     - derived.sense
     - etymology_links
     - etymology_templates.name
-    - etymology_templates.args
+    - etymology_templates.args.1
+    - etymology_templates.args.10
+    - etymology_templates.args.11
+    - etymology_templates.args.12
+    - etymology_templates.args.13
+    - etymology_templates.args.2
+    - etymology_templates.args.3
+    - etymology_templates.args.4
+    - etymology_templates.args.5
+    - etymology_templates.args.6
+    - etymology_templates.args.7
+    - etymology_templates.args.8
+    - etymology_templates.args.9
+    - etymology_templates.args.allow family
+    - etymology_templates.args.alt
+    - etymology_templates.args.alt1
+    - etymology_templates.args.alt2
+    - etymology_templates.args.alt3
+    - etymology_templates.args.alt4
+    - etymology_templates.args.archivedate
+    - etymology_templates.args.archiveurl
+    - etymology_templates.args.author
+    - etymology_templates.args.born
+    - etymology_templates.args.by
+    - etymology_templates.args.cap
+    - etymology_templates.args.chapter
+    - etymology_templates.args.date
+    - etymology_templates.args.died
+    - etymology_templates.args.doublet
+    - etymology_templates.args.dwv
+    - etymology_templates.args.etydate
+    - etymology_templates.args.etystub
+    - etymology_templates.args.g
+    - etymology_templates.args.g1
+    - etymology_templates.args.g2
+    - etymology_templates.args.g3
+    - etymology_templates.args.gloss
+    - etymology_templates.args.gloss1
+    - etymology_templates.args.gloss2
+    - etymology_templates.args.gloss3
+    - etymology_templates.args.id
+    - etymology_templates.args.id1
+    - etymology_templates.args.id2
+    - etymology_templates.args.in
+    - etymology_templates.args.inh
+    - etymology_templates.args.isbn
+    - etymology_templates.args.issue
+    - etymology_templates.args.issueurl
+    - etymology_templates.args.journal
+    - etymology_templates.args.lang
+    - etymology_templates.args.lang1
+    - etymology_templates.args.lang2
+    - etymology_templates.args.lit
+    - etymology_templates.args.location
+    - etymology_templates.args.mp
+    - etymology_templates.args.name
+    - etymology_templates.args.nat
+    - etymology_templates.args.nationality
+    - etymology_templates.args.ng
+    - etymology_templates.args.nl
+    - etymology_templates.args.nobycat
+    - etymology_templates.args.nocap
+    - etymology_templates.args.nocat
+    - etymology_templates.args.nodot
+    - etymology_templates.args.nodots
+    - etymology_templates.args.notext
+    - etymology_templates.args.occ
+    - etymology_templates.args.occ1
+    - etymology_templates.args.occ2
+    - etymology_templates.args.occupation
+    - etymology_templates.args.occupation2
+    - etymology_templates.args.page
+    - etymology_templates.args.pageurl
+    - etymology_templates.args.pos
+    - etymology_templates.args.pos1
+    - etymology_templates.args.pos2
+    - etymology_templates.args.pos3
+    - etymology_templates.args.pos4
+    - etymology_templates.args.pos5
+    - etymology_templates.args.publisher
+    - etymology_templates.args.q
+    - etymology_templates.args.qq1
+    - etymology_templates.args.qq2
+    - etymology_templates.args.qq3
+    - etymology_templates.args.ref
+    - etymology_templates.args.ref1
+    - etymology_templates.args.ref1n
+    - etymology_templates.args.ref2
+    - etymology_templates.args.ref2n
+    - etymology_templates.args.rfe
+    - etymology_templates.args.sc
+    - etymology_templates.args.senseid
+    - etymology_templates.args.sl
+    - etymology_templates.args.sort
+    - etymology_templates.args.t
+    - etymology_templates.args.t1
+    - etymology_templates.args.t2
+    - etymology_templates.args.t3
+    - etymology_templates.args.t4
+    - etymology_templates.args.text
+    - etymology_templates.args.title
+    - etymology_templates.args.tr
+    - etymology_templates.args.tr1
+    - etymology_templates.args.tr2
+    - etymology_templates.args.translator
+    - etymology_templates.args.tree
+    - etymology_templates.args.ts
+    - etymology_templates.args.type
+    - etymology_templates.args.type1
+    - etymology_templates.args.uc
+    - etymology_templates.args.url
+    - etymology_templates.args.volume
+    - etymology_templates.args.volumeurl
+    - etymology_templates.args.w
+    - etymology_templates.args.worklang
+    - etymology_templates.args.wplink
+    - etymology_templates.args.year
     - etymology_text
     - forms.form
     - forms.source
@@ -80,13 +202,33 @@ tables:
     - senses.glosses
     - senses.tags
     - senses.id
-    - senses.derived
-    - senses.categories
+    - senses.derived.word
+    - senses.derived.sense
+    - senses.derived.tags
+    - senses.derived.roman
+    - senses.derived._dis1
+    - senses.categories.name
+    - senses.categories.kind
+    - senses.categories.parents
+    - senses.categories.source
+    - senses.categories.orig
+    - senses.categories.langcode
+    - senses.categories._dis
     - senses.topics
     - senses.qualifier
-    - senses.related
-    - senses.form_of
-    - senses.alt_of
+    - senses.related.word
+    - senses.related.sense
+    - senses.related.tags
+    - senses.related.topics
+    - senses.related.source
+    - senses.related.english
+    - senses.related.translation
+    - senses.related.roman
+    - senses.related._dis1
+    - senses.form_of.word
+    - senses.form_of.extra
+    - senses.alt_of.word
+    - senses.alt_of.extra
     - senses.raw_tags
     - senses.senseid
     - word
@@ -98,8 +240,8 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 234588
-    sha256: 630168eff268304830178abf5fb08b404a7f715f15a852858a4650ad76582bf1
+    bytes: 297600
+    sha256: 6fd5e72c2ad34fd5689e127578bc7010c957379d32dd6755ca77f4e13e3a4836
     columns:
     - categories.name
     - derived.tags
@@ -107,16 +249,255 @@ tables:
     - derived.sense
     - etymology_links
     - etymology_templates.name
-    - etymology_templates.args
+    - etymology_templates.args.1
+    - etymology_templates.args.10
+    - etymology_templates.args.11
+    - etymology_templates.args.12
+    - etymology_templates.args.13
+    - etymology_templates.args.2
+    - etymology_templates.args.3
+    - etymology_templates.args.4
+    - etymology_templates.args.5
+    - etymology_templates.args.6
+    - etymology_templates.args.7
+    - etymology_templates.args.8
+    - etymology_templates.args.9
+    - etymology_templates.args.allow family
+    - etymology_templates.args.alt
+    - etymology_templates.args.alt1
+    - etymology_templates.args.alt2
+    - etymology_templates.args.alt3
+    - etymology_templates.args.alt4
+    - etymology_templates.args.archivedate
+    - etymology_templates.args.archiveurl
+    - etymology_templates.args.author
+    - etymology_templates.args.born
+    - etymology_templates.args.by
+    - etymology_templates.args.cap
+    - etymology_templates.args.chapter
+    - etymology_templates.args.date
+    - etymology_templates.args.died
+    - etymology_templates.args.doublet
+    - etymology_templates.args.dwv
+    - etymology_templates.args.etydate
+    - etymology_templates.args.etystub
+    - etymology_templates.args.g
+    - etymology_templates.args.g1
+    - etymology_templates.args.g2
+    - etymology_templates.args.g3
+    - etymology_templates.args.gloss
+    - etymology_templates.args.gloss1
+    - etymology_templates.args.gloss2
+    - etymology_templates.args.gloss3
+    - etymology_templates.args.id
+    - etymology_templates.args.id1
+    - etymology_templates.args.id2
+    - etymology_templates.args.in
+    - etymology_templates.args.inh
+    - etymology_templates.args.isbn
+    - etymology_templates.args.issue
+    - etymology_templates.args.issueurl
+    - etymology_templates.args.journal
+    - etymology_templates.args.lang
+    - etymology_templates.args.lang1
+    - etymology_templates.args.lang2
+    - etymology_templates.args.lit
+    - etymology_templates.args.location
+    - etymology_templates.args.mp
+    - etymology_templates.args.name
+    - etymology_templates.args.nat
+    - etymology_templates.args.nationality
+    - etymology_templates.args.ng
+    - etymology_templates.args.nl
+    - etymology_templates.args.nobycat
+    - etymology_templates.args.nocap
+    - etymology_templates.args.nocat
+    - etymology_templates.args.nodot
+    - etymology_templates.args.nodots
+    - etymology_templates.args.notext
+    - etymology_templates.args.occ
+    - etymology_templates.args.occ1
+    - etymology_templates.args.occ2
+    - etymology_templates.args.occupation
+    - etymology_templates.args.occupation2
+    - etymology_templates.args.page
+    - etymology_templates.args.pageurl
+    - etymology_templates.args.pos
+    - etymology_templates.args.pos1
+    - etymology_templates.args.pos2
+    - etymology_templates.args.pos3
+    - etymology_templates.args.pos4
+    - etymology_templates.args.pos5
+    - etymology_templates.args.publisher
+    - etymology_templates.args.q
+    - etymology_templates.args.qq1
+    - etymology_templates.args.qq2
+    - etymology_templates.args.qq3
+    - etymology_templates.args.ref
+    - etymology_templates.args.ref1
+    - etymology_templates.args.ref1n
+    - etymology_templates.args.ref2
+    - etymology_templates.args.ref2n
+    - etymology_templates.args.rfe
+    - etymology_templates.args.sc
+    - etymology_templates.args.senseid
+    - etymology_templates.args.sl
+    - etymology_templates.args.sort
+    - etymology_templates.args.t
+    - etymology_templates.args.t1
+    - etymology_templates.args.t2
+    - etymology_templates.args.t3
+    - etymology_templates.args.t4
+    - etymology_templates.args.text
+    - etymology_templates.args.title
+    - etymology_templates.args.tr
+    - etymology_templates.args.tr1
+    - etymology_templates.args.tr2
+    - etymology_templates.args.translator
+    - etymology_templates.args.tree
+    - etymology_templates.args.ts
+    - etymology_templates.args.type
+    - etymology_templates.args.type1
+    - etymology_templates.args.uc
+    - etymology_templates.args.url
+    - etymology_templates.args.volume
+    - etymology_templates.args.volumeurl
+    - etymology_templates.args.w
+    - etymology_templates.args.worklang
+    - etymology_templates.args.wplink
+    - etymology_templates.args.year
     - etymology_text
     - forms.form
     - forms.source
     - forms.tags
     - forms.raw_tags
     - head_templates.name
-    - head_templates.args
+    - head_templates.args.1
+    - head_templates.args.10
+    - head_templates.args.2
+    - head_templates.args.3
+    - head_templates.args.4
+    - head_templates.args.5
+    - head_templates.args.6
+    - head_templates.args.7
+    - head_templates.args.8
+    - head_templates.args.9
+    - head_templates.args.a
+    - head_templates.args.abbr
+    - head_templates.args.abbr2
+    - head_templates.args.adj
+    - head_templates.args.adj2
+    - head_templates.args.adj3
+    - head_templates.args.adv
+    - head_templates.args.adv2
+    - head_templates.args.aug
+    - head_templates.args.cat2
+    - head_templates.args.def
+    - head_templates.args.dem
+    - head_templates.args.det
+    - head_templates.args.dim
+    - head_templates.args.dim2
+    - head_templates.args.dim3
+    - head_templates.args.f
+    - head_templates.args.f2
+    - head_templates.args.fdem
+    - head_templates.args.freq
+    - head_templates.args.freq2
+    - head_templates.args.g
+    - head_templates.args.g1
+    - head_templates.args.g2
+    - head_templates.args.g3
+    - head_templates.args.gerund
+    - head_templates.args.head
+    - head_templates.args.impf
+    - head_templates.args.impf2
+    - head_templates.args.impf3
+    - head_templates.args.indecl
+    - head_templates.args.indet
+    - head_templates.args.m
+    - head_templates.args.marr
+    - head_templates.args.mpcomp
+    - head_templates.args.mpsup
+    - head_templates.args.n
+    - head_templates.args.nolink
+    - head_templates.args.nolinkhead
+    - head_templates.args.pf
+    - head_templates.args.pf2
+    - head_templates.args.poss
+    - head_templates.args.rel
+    - head_templates.args.sup
+    - head_templates.args.unmarr
     - inflection_templates.name
-    - inflection_templates.args
+    - inflection_templates.args.1
+    - inflection_templates.args.10
+    - inflection_templates.args.11
+    - inflection_templates.args.12
+    - inflection_templates.args.13
+    - inflection_templates.args.14
+    - inflection_templates.args.15
+    - inflection_templates.args.16
+    - inflection_templates.args.17
+    - inflection_templates.args.18
+    - inflection_templates.args.19
+    - inflection_templates.args.2
+    - inflection_templates.args.20
+    - inflection_templates.args.21
+    - inflection_templates.args.22
+    - inflection_templates.args.23
+    - inflection_templates.args.24
+    - inflection_templates.args.25
+    - inflection_templates.args.26
+    - inflection_templates.args.27
+    - inflection_templates.args.28
+    - inflection_templates.args.29
+    - inflection_templates.args.3
+    - inflection_templates.args.30
+    - inflection_templates.args.31
+    - inflection_templates.args.32
+    - inflection_templates.args.33
+    - inflection_templates.args.34
+    - inflection_templates.args.35
+    - inflection_templates.args.4
+    - inflection_templates.args.5
+    - inflection_templates.args.6
+    - inflection_templates.args.7
+    - inflection_templates.args.8
+    - inflection_templates.args.9
+    - inflection_templates.args.acc
+    - inflection_templates.args.accp
+    - inflection_templates.args.accs
+    - inflection_templates.args.datp
+    - inflection_templates.args.dats
+    - inflection_templates.args.f!lemma
+    - inflection_templates.args.gen
+    - inflection_templates.args.genp
+    - inflection_templates.args.gens
+    - inflection_templates.args.ges
+    - inflection_templates.args.gp
+    - inflection_templates.args.heads
+    - inflection_templates.args.insp
+    - inflection_templates.args.inss
+    - inflection_templates.args.lemma
+    - inflection_templates.args.locp
+    - inflection_templates.args.locs
+    - inflection_templates.args.nocat
+    - inflection_templates.args.nom
+    - inflection_templates.args.nomp
+    - inflection_templates.args.noms
+    - inflection_templates.args.num
+    - inflection_templates.args.rnoms
+    - inflection_templates.args.tantum
+    - inflection_templates.args.tantum-
+    - inflection_templates.args.tantumm
+    - inflection_templates.args.tantums
+    - inflection_templates.args.tantun
+    - inflection_templates.args.tanutm
+    - inflection_templates.args.tanutum
+    - inflection_templates.args.tatnum
+    - inflection_templates.args.title
+    - inflection_templates.args.vocp
+    - inflection_templates.args.vocs
+    - inflection_templates.args.width
     - pos
     - related.tags
     - related.word
@@ -124,13 +505,33 @@ tables:
     - senses.glosses
     - senses.tags
     - senses.id
-    - senses.derived
-    - senses.categories
+    - senses.derived.word
+    - senses.derived.sense
+    - senses.derived.tags
+    - senses.derived.roman
+    - senses.derived._dis1
+    - senses.categories.name
+    - senses.categories.kind
+    - senses.categories.parents
+    - senses.categories.source
+    - senses.categories.orig
+    - senses.categories.langcode
+    - senses.categories._dis
     - senses.topics
     - senses.qualifier
-    - senses.related
-    - senses.form_of
-    - senses.alt_of
+    - senses.related.word
+    - senses.related.sense
+    - senses.related.tags
+    - senses.related.topics
+    - senses.related.source
+    - senses.related.english
+    - senses.related.translation
+    - senses.related.roman
+    - senses.related._dis1
+    - senses.form_of.word
+    - senses.form_of.extra
+    - senses.alt_of.word
+    - senses.alt_of.extra
     - senses.raw_tags
     - senses.senseid
     - word
@@ -140,8 +541,8 @@ tables:
     path: kaikki_plwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 196697
-    sha256: 23d8e7a11568811cf5fe1c7fbfe40df0b11fb76a6da8cb55fc6dcdc29a2f278c
+    bytes: 199285
+    sha256: 8577ef665693e4c0044b1b29f226b37298f6496e841794711deb49b88dc34380
     columns:
     - categories.name
     - categories.kind
@@ -167,8 +568,12 @@ tables:
     - senses.topics
     - senses.raw_tags
     - senses.tags
-    - senses.form_of
-    - senses.categories
+    - senses.form_of.word
+    - senses.categories.name
+    - senses.categories.kind
+    - senses.categories.parents
+    - senses.categories.source
+    - senses.categories.orig
     - tags
     - word
     - dataset
@@ -209,8 +614,8 @@ tables:
     path: obserwatorium_uw/sample_records.tsv
     storage: git
     rows: 0
-    bytes: 1129
-    sha256: 5136ff55d6ad321f05d61d19f5b4a4a30e7620ccfe120acaa9bc6b75c701b035
+    bytes: 1179
+    sha256: dcdbc57819b6925be2ae93b55df13e726c131af73c9b8b55374dbb59322bc76e
     columns:
     - fields.Odsyłacze.text
     - fields.Odsyłacze.html
@@ -240,8 +645,10 @@ tables:
     - fields.Kolokacje.html
     - fields.Przykłady użycia.html
     - headword
-    - senses.tags
-    - senses.fields
+    - senses.tags.label
+    - senses.fields.label
+    - senses.fields.text
+    - senses.fields.html
     - tags.label
     - dataset
     - sources
@@ -338,8 +745,8 @@ tables:
     path: unisegments_metamorphosis/sample_records.tsv
     storage: git
     rows: 200
-    bytes: 58754
-    sha256: 8be0c80536dff19ebbf07c4febf7cef4e9fc181ac5c30beb59a1a8554e5b7923
+    bytes: 53881
+    sha256: d886b1357eb6864d3739c16e3aebd366b84e4a761e9f5038d4ed79db79de0971
     columns:
     - form
     - lemma
@@ -367,7 +774,7 @@ tables:
     - annotation_json.UD_feats.VerbForm
     - annotation_json.UD_feats.VerbType
     - annotation_json.UD_feats.Voice
-    - annotation_json.segmentation
+    - annotation_json.segmentation.span
     - dataset
     - sources
   wiktionary_prefixes/sample_records.tsv:

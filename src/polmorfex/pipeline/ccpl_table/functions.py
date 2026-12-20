@@ -23,6 +23,8 @@ from polmorfex.pipeline.ccpl_table.constants import (
     PAST_FIELDS,
     PAST_MARKS,
     RECORD_KEYS,
+    SEGMENT_COLUMNS,
+    SEGMENT_KEYS,
     SEGMENTS,
     SENTENCE_COLUMNS,
     TOKEN_COLUMNS,
@@ -143,14 +145,18 @@ def merged_token(
     """Return the token that the tokens of ``group`` make together."""
     kind = "cond" if conditional else "praet"
     ctag = f"{kind}:{past.number}:{past.gender}:{person}:{past.aspect}"
+    segments = [
+        segment_of(token, attached=flag)
+        for token, flag in zip(group, attached, strict=True)
+    ]
     return {
         "orth": "".join(token["orth"] for token in group),
         "lex.base": [past.base],
         "lex.ctag": [ctag],
-        SEGMENTS: [
-            segment_of(token, attached=flag)
-            for token, flag in zip(group, attached, strict=True)
-        ],
+        **{
+            f"{SEGMENTS}.{key}": [seg[key] for seg in segments]
+            for key in SEGMENT_KEYS
+        },
     }
 
 
@@ -325,7 +331,7 @@ def recover_token(body: str) -> tuple[dict[str, Any], bool] | None:
         "orth": html.unescape(found.group(1)),
         "lex.base": [],
         "lex.ctag": [],
-        SEGMENTS: [],
+        **{name: [] for name in SEGMENT_COLUMNS},
     }
     return columns, False
 

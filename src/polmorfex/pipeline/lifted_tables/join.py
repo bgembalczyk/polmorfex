@@ -163,6 +163,8 @@ def join_list(
     nullable: bool = False,
 ) -> str:
     """Rebuild a list of objects from the lists of its keys."""
+    if not any(cells[part(name, key)] for key in keys):
+        return ""
     values: dict[str, Any] = {
         key: json.loads(cells[part(name, key)] or "null") for key in keys
     }

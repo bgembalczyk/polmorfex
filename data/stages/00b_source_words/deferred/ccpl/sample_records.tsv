@@ -1,101 +1,101 @@
-orth	lex.base	lex.ctag	segments	ns	dataset	defer_reason	defer_columns	sources
-"Ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Z"	["Z","zeszyt"]	["brev:pun","brev:pun"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"owa"	["ow","ów"]	["adj:sg:nom:f:pos","adj:sg:nom:f:pos"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Calorie"	["Calorie","calorie"]	["subst:sg:acc:n","subst:sg:gen:m3"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"WC"	["WC","wc"]	["subst:sg:gen:n","subst:sg:gen:n"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"dobrach"	["dobra","dobro"]	["subst:pl:loc:n","subst:pl:loc:n"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Stańmy"	["stanąć","stać"]	["impt:pl:pri:perf","impt:pl:pri:perf"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"patrz"	["patrzeć","patrzyć"]	["impt:sg:sec:imperf","impt:sg:sec:imperf"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"znajdującego"	["znajdować","znajdywać"]	["pact:sg:gen:m3:imperf:aff","pact:sg:gen:m3:imperf:aff"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"w"	["W","wiek","wielki","wiersz","wieś","wyspa"]	["brev:pun","brev:pun","brev:pun","brev:pun","brev:pun","brev:pun"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"LUDZIE"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Przewiń"	["przewinić","przewinąć"]	["impt:sg:sec:perf","impt:sg:sec:perf"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"patrz"	["patrzeć","patrzyć"]	["impt:sg:sec:imperf","impt:sg:sec:imperf"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"HYUNDAI"	["Hyundai","hyundai"]	["subst:sg:nom:m2","subst:sg:nom:m2"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"zaburzenia"	["zaburzenia","zaburzenie"]	["subst:pl:acc:n","subst:pl:acc:n"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"patrz"	["patrzeć","patrzyć"]	["impt:sg:sec:imperf","impt:sg:sec:imperf"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"patrz"	["patrzeć","patrzyć"]	["impt:sg:sec:imperf","impt:sg:sec:imperf"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"patrz"	["patrzeć","patrzyć"]	["impt:sg:sec:imperf","impt:sg:sec:imperf"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Z"	["Z","zeszyt"]	["brev:pun","brev:pun"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"zaburzenia"	["zaburzenia","zaburzenie"]	["subst:pl:acc:n","subst:pl:acc:n"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"znajdującego"	["znajdować","znajdywać"]	["pact:sg:gen:m3:imperf:aff","pact:sg:gen:m3:imperf:aff"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Calorie"	["Calorie","calorie"]	["subst:sg:acc:n","subst:sg:gen:m3"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"owa"	["ow","ów"]	["adj:sg:nom:f:pos","adj:sg:nom:f:pos"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"rozpatrzenia"	["rozpatrzeć","rozpatrzyć"]	["ger:sg:gen:n:perf:aff","ger:sg:gen:n:perf:aff"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"patrz"	["patrzeć","patrzyć"]	["impt:sg:sec:imperf","impt:sg:sec:imperf"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"patrz"	["patrzeć","patrzyć"]	["impt:sg:sec:imperf","impt:sg:sec:imperf"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"HYUNDAI"	["Hyundai","hyundai"]	["subst:sg:nom:m2","subst:sg:nom:m2"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"dobrach"	["dobra","dobro"]	["subst:pl:loc:n","subst:pl:loc:n"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"wieczoru"	["wieczor","wieczór"]	["subst:sg:gen:m3","subst:sg:gen:m3"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"wieczoru"	["wieczor","wieczór"]	["subst:sg:gen:m3","subst:sg:gen:m3"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"w"	["W","wiek","wielki","wiersz","wieś","wyspa"]	["brev:pun","brev:pun","brev:pun","brev:pun","brev:pun","brev:pun"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"LUDZIE"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Stańmy"	["stanąć","stać"]	["impt:pl:pri:perf","impt:pl:pri:perf"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"wieczoru"	["wieczor","wieczór"]	["subst:sg:gen:m3","subst:sg:gen:m3"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"patrz"	["patrzeć","patrzyć"]	["impt:sg:sec:imperf","impt:sg:sec:imperf"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"wieczoru"	["wieczor","wieczór"]	["subst:sg:gen:m3","subst:sg:gen:m3"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"WC"	["WC","wc"]	["subst:sg:gen:n","subst:sg:gen:n"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"Przewiń"	["przewinić","przewinąć"]	["impt:sg:sec:perf","impt:sg:sec:perf"]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
-"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+orth	lex.base	lex.ctag	segments.orth	segments.lex.base	segments.lex.ctag	segments.ns	ns	dataset	defer_reason	defer_columns	sources
+"Ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Z"	["Z","zeszyt"]	["brev:pun","brev:pun"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"owa"	["ow","ów"]	["adj:sg:nom:f:pos","adj:sg:nom:f:pos"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Calorie"	["Calorie","calorie"]	["subst:sg:acc:n","subst:sg:gen:m3"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"WC"	["WC","wc"]	["subst:sg:gen:n","subst:sg:gen:n"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"dobrach"	["dobra","dobro"]	["subst:pl:loc:n","subst:pl:loc:n"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Stańmy"	["stanąć","stać"]	["impt:pl:pri:perf","impt:pl:pri:perf"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"patrz"	["patrzeć","patrzyć"]	["impt:sg:sec:imperf","impt:sg:sec:imperf"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"znajdującego"	["znajdować","znajdywać"]	["pact:sg:gen:m3:imperf:aff","pact:sg:gen:m3:imperf:aff"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"w"	["W","wiek","wielki","wiersz","wieś","wyspa"]	["brev:pun","brev:pun","brev:pun","brev:pun","brev:pun","brev:pun"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"LUDZIE"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Przewiń"	["przewinić","przewinąć"]	["impt:sg:sec:perf","impt:sg:sec:perf"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"patrz"	["patrzeć","patrzyć"]	["impt:sg:sec:imperf","impt:sg:sec:imperf"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"HYUNDAI"	["Hyundai","hyundai"]	["subst:sg:nom:m2","subst:sg:nom:m2"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"zaburzenia"	["zaburzenia","zaburzenie"]	["subst:pl:acc:n","subst:pl:acc:n"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"patrz"	["patrzeć","patrzyć"]	["impt:sg:sec:imperf","impt:sg:sec:imperf"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"patrz"	["patrzeć","patrzyć"]	["impt:sg:sec:imperf","impt:sg:sec:imperf"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"patrz"	["patrzeć","patrzyć"]	["impt:sg:sec:imperf","impt:sg:sec:imperf"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Z"	["Z","zeszyt"]	["brev:pun","brev:pun"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"zaburzenia"	["zaburzenia","zaburzenie"]	["subst:pl:acc:n","subst:pl:acc:n"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"znajdującego"	["znajdować","znajdywać"]	["pact:sg:gen:m3:imperf:aff","pact:sg:gen:m3:imperf:aff"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Calorie"	["Calorie","calorie"]	["subst:sg:acc:n","subst:sg:gen:m3"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"owa"	["ow","ów"]	["adj:sg:nom:f:pos","adj:sg:nom:f:pos"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"rozpatrzenia"	["rozpatrzeć","rozpatrzyć"]	["ger:sg:gen:n:perf:aff","ger:sg:gen:n:perf:aff"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"patrz"	["patrzeć","patrzyć"]	["impt:sg:sec:imperf","impt:sg:sec:imperf"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"patrz"	["patrzeć","patrzyć"]	["impt:sg:sec:imperf","impt:sg:sec:imperf"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"HYUNDAI"	["Hyundai","hyundai"]	["subst:sg:nom:m2","subst:sg:nom:m2"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"dobrach"	["dobra","dobro"]	["subst:pl:loc:n","subst:pl:loc:n"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"wieczoru"	["wieczor","wieczór"]	["subst:sg:gen:m3","subst:sg:gen:m3"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"wieczoru"	["wieczor","wieczór"]	["subst:sg:gen:m3","subst:sg:gen:m3"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"w"	["W","wiek","wielki","wiersz","wieś","wyspa"]	["brev:pun","brev:pun","brev:pun","brev:pun","brev:pun","brev:pun"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"LUDZIE"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Stańmy"	["stanąć","stać"]	["impt:pl:pri:perf","impt:pl:pri:perf"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"wieczoru"	["wieczor","wieczór"]	["subst:sg:gen:m3","subst:sg:gen:m3"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"patrz"	["patrzeć","patrzyć"]	["impt:sg:sec:imperf","impt:sg:sec:imperf"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"wieczoru"	["wieczor","wieczór"]	["subst:sg:gen:m3","subst:sg:gen:m3"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Panie"	["Pan","pan"]	["subst:sg:voc:m1","subst:sg:voc:m1"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"internetem"	["Internet","internet"]	["subst:sg:inst:m3","subst:sg:inst:m3"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"WC"	["WC","wc"]	["subst:sg:gen:n","subst:sg:gen:n"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"Przewiń"	["przewinić","przewinąć"]	["impt:sg:sec:perf","impt:sg:sec:perf"]	[]	[]	[]	[]	false	ccpl	multi_element_list	lex.base,lex.ctag	ccpl
+"ludzie"	["człowiek","ludzie"]	["subst:pl:nom:m1","subst:pl:nom:m1"]	[]	[]	[]	[]	true	ccpl	multi_element_list	lex.base,lex.ctag	ccpl

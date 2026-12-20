@@ -64,19 +64,26 @@ tabel z próbki co n-tego wiersza, oznaczone „ok.”).
 - **Układ plików.** Źródło z jednym plikiem ma `<źródło>/<tabela>.tsv`
   (np. `sgjp/records.tsv`). `plwordnet` ma dwie tabele, a `ccpl` jedną
   wspólną dla obu archiwów.
-- **Rozpakowywanie jednoelementowych list JSON i `deferred/`.** Kolumny
-  list JSON o udziale list wieloelementowych wśród niepustych list
-  ściśle poniżej 1% (`ccpl`: `lex.base`, `lex.ctag`;
-  `kaikki_enwiktionary`: `head_templates.name`, `head_templates.args`,
-  `inflection_templates.name`, `inflection_templates.args`) mają w
-  tabelach aktywnych usuniętą zewnętrzną listę przy zachowaniu typu JSON
-  elementu (pusta lista pozostaje `[]`, brak wartości pustą komórką;
-  wykaz w `unwrapped_lists` w `SUMMARY.yaml`). Wiersze z listą
-  wieloelementową w co najmniej jednej z tych kolumn są przenoszone raz
-  do `deferred/<źródło>/<tabela>.tsv` (z próbką
-  `deferred/<źródło>/sample_<tabela>.tsv`), wszystkimi oryginalnymi
-  wartościami oraz kolumnami `defer_reason` i `defer_columns`. Etap 00c
-  pomija `deferred/` i odtwarza listy dla kolumn z `unwrapped_lists`.
+- **Rozpakowywanie jednoelementowych list JSON, pojedynczych obiektów i
+  `deferred/`.** Kolumny list JSON o udziale list wieloelementowych
+  wśród niepustych list ściśle poniżej 1% (`ccpl`: `lex.base`,
+  `lex.ctag`; `kaikki_enwiktionary`: `head_templates.name`,
+  `head_templates.args`, `inflection_templates.name`,
+  `inflection_templates.args`) mają w tabelach aktywnych usuniętą
+  zewnętrzną listę przy zachowaniu typu JSON elementu (pusta lista
+  pozostaje `[]`, brak wartości pustą komórką; wykaz w
+  `unwrapped_lists` w `SUMMARY.yaml`). Powstałe po rozpakowaniu
+  pojedyncze obiekty JSON (`head_templates.args` — 55 kluczy,
+  `inflection_templates.args` — 70 kluczy) są dodatkowo rozbijane na
+  kolumny kluczy (`unwrapped_objects` w `SUMMARY.yaml`). Wiersze z
+  listą wieloelementową w co najmniej jednej z kolumn z
+  `unwrapped_lists` są przenoszone raz do
+  `deferred/<źródło>/<tabela>.tsv` (z próbką
+  `deferred/<źródło>/sample_<tabela>.tsv`), zachowując wszystkie
+  oryginalne kolumny (przed rozpakowaniem list i obiektów) oraz
+  kolumny `defer_reason` i `defer_columns`. Etap 00c pomija
+  `deferred/` i bezstratnie odtwarza obiekty z `unwrapped_objects`
+  oraz listy z `unwrapped_lists`.
 
 Źródła wyłączone domyślnie (`DISABLED_BY_DEFAULT`) nie mają tabel w 00b,
 dopóki nie wskaże się ich w `--config`.
@@ -177,7 +184,7 @@ a zapis odmawia cechy spoza listy, powtórzonej lub w innej kolejności.
 | `annotation_json.UD_feats.VerbForm` | JSON, lista (tekst lub `null`) | Cecha UD `VerbForm`: forma czasownika. Wartości w danych: `Fin` (34), `Inf` (8), `Conv` (1); w UD także `Fin` (osobowa), `Inf` (bezokolicznik), `Conv` (imiesłów przysłówkowy). Ma ją 43 z 203 grup cech. |
 | `annotation_json.UD_feats.VerbType` | JSON, lista (tekst lub `null`) | Cecha UD `VerbType`: typ czasownika. Wartości w danych: `Quasi` (1); w UD także `Quasi`. Ma ją 1 z 203 grup cech. |
 | `annotation_json.UD_feats.Voice` | JSON, lista (tekst lub `null`) | Cecha UD `Voice`: strona. Wartości w danych: `Act` (42); w UD także `Act` (czynna). Ma ją 42 z 203 grup cech. |
-| `annotation_json.segmentation` | JSON, lista obiektów | Morfy formy po kolei: obiekt z kluczem `span`, czyli listą indeksów znaków formy (od 0). Spany pokrywają całą formę bez przerw i dają ten sam podział co `segmentation`. |
+| `annotation_json.segmentation.span` | JSON, lista list liczb całkowitych | Spany (listy indeksów znaków od 0) kolejnych morfów formy; zastępuje listę obiektów `{"span": ...}` i daje ten sam podział co `segmentation`. |
 | `dataset` | tekst | `unisegments_metamorphosis`. |
 
 ### wiktionary_prefixes (`wiktionary_prefixes/records.tsv`, 317 wierszy)
@@ -263,7 +270,8 @@ nie widać. Kolumny `lex.*` to listy z jednym elementem na element
 zachowane. Nie są zachowane też adnotacje nazw własnych (`ann` w tokenie:
 `chan`, `head` i tekst) ani `lex` stojący pod zdaniem, bo nie czyta ich
 żaden etap. Zapis je przyjmuje (sprawdza ich układ), ale ich nie zapisuje.
-Tabela ma 6 kolumn.
+Tabela ma 9 kolumn (789 873 wiersze aktywne + 2 104 odłożone do
+`deferred/ccpl/records.tsv`).
 
 Tokeny jednej formy czasownika są scalone w jeden wiersz jeszcze przed
 rozbiciem na wiersze (`split_record`): `kupiła` + `m` (`praet` +
@@ -310,7 +318,10 @@ w tym 4 scalone), 7 tylko `orth` (`M`, `t`, `CO`, `co`, `Things`, `l`,
 | `orth` | JSON, tekst lub `null` | Forma tokenu (element `orth`), np. `"Polecam"`. `null` w 10 tokenach, w których `orth` nie ma tekstu. |
 | `lex.base` | JSON, lista tekstów | Lemat każdej analizy tokenu (`base` z elementu `lex`), po jednym na analizę. Token ma zwykle jedną (789 858 tokenów); 2 019 ma dwie, 21 trzy, 60 cztery, 4 sześć, a 15 nie ma żadnej (`[]`: 8 z dokumentów poprawnych i 7 odzyskanych samym `orth`). |
 | `lex.ctag` | JSON, lista tekstów | Tag NKJP każdej analizy (`ctag`), np. `subst:sg:nom:n`, `fin:sg:pri:imperf`, w tej samej kolejności co `lex.base`. Wszystkie analizy mają w źródle `disamb="1"` (stałe, więc nie ma kolumny). |
-| `segments` | JSON, lista obiektów | Tokeny, z których scalono ten token: obiekty z `orth`, `lex.base`, `lex.ctag` i `ns` każdego z nich, np. `[{"orth":"kupiła","lex.base":["kupić"],"lex.ctag":["praet:sg:f:perf"],"ns":true},{"orth":"m","lex.base":["być"],"lex.ctag":["aglt:sg:pri:imperf:nwok"],"ns":false}]`. `[]` w niescalonych tokenach (782 819), 9 158 scalone. |
+| `segments.orth` | JSON, lista tekstów | Formy tokenów składowych scalonego czasownika (`[]` w 780 715 niescalonych tokenach, niepuste w 9 158 scalonych). |
+| `segments.lex.base` | JSON, lista list tekstów | Listy lematów poszczególnych tokenów składowych w kolejności `segments.orth`. |
+| `segments.lex.ctag` | JSON, lista list tekstów | Listy tagów NKJP poszczególnych tokenów składowych w kolejności `segments.orth`. |
+| `segments.ns` | JSON, lista wartości logicznych | Znaczniki braku spacji `ns` dla poszczególnych tokenów składowych w kolejności `segments.orth`. |
 | `ns` | JSON, wartość logiczna | `true`, gdy po tokenie stoi znacznik `ns` („bez spacji”), czyli następny token nie jest oddzielony spacją (150 756 tokenów). W 00a to była lista numerów tokenów; zapis odmawia znacznika przed pierwszym tokenem i znacznika powtórzonego. |
 | `dataset` | tekst | `ccpl`. |
 
@@ -372,7 +383,7 @@ Kolumna `layer` jest w każdej tabeli stała (nazwa tabeli to warstwa bez
 ### obserwatorium_uw (`obserwatorium_uw/records.tsv`, 2 903 wiersze)
 
 Słownik neologizmów polskich Obserwatorium Językowego UW. Jedno hasło na
-wiersz; tabela ma 32 kolumny. Numer hasła (`id`), adres hasła (`url`) i
+wiersz; tabela ma 34 kolumny. Numer hasła (`id`), adres hasła (`url`) i
 adres pomocniczy (`lookup_url`) nie są zachowane.
 
 Pola redakcyjne hasła (`fields`) są rozbite po etykietach: każdej z 22
@@ -421,8 +432,10 @@ element (`null`, gdy element nie ma klucza).
 | `fields.Kolokacje.html` | JSON, tekst | To samo pole jako HTML. W każdym haśle `html` jest taki sam jak `text`. |
 | `fields.Przykłady użycia.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 1 z 1 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
 | `headword` | JSON, tekst | Hasło, np. `smartfonistka`. 14 haseł występuje dwukrotnie. |
-| `senses.tags` | JSON, lista list obiektów | Etykiety każdego znaczenia (lista obiektów `{"label": …}`). Wiersz bez znaczeń (552 hasła) ma `[]`. |
-| `senses.fields` | JSON, lista list obiektów | Pola każdego znaczenia (lista obiektów z `label`, `text`, `html`): `Definicja`, `Przykłady użycia`, `Odsyłacze`, `Warianty`, `Informacja gramatyczna`, `Wymowa`. Tu pola nie są rozbite po etykietach. |
+| `senses.tags.label` | JSON, lista list tekstów | Etykiety każdego znaczenia rozbite z obiektów `{"label": …}`. Wiersz bez znaczeń (552 hasła) ma `[]`. |
+| `senses.fields.label` | JSON, lista list tekstów | Nazwy pól każdego znaczenia (`Definicja`, `Przykłady użycia`, `Odsyłacze`, `Warianty`, `Informacja gramatyczna`, `Wymowa`). |
+| `senses.fields.text` | JSON, lista list (tekst lub `null`) | Tekstowe wartości pól każdego znaczenia w kolejności `senses.fields.label`. |
+| `senses.fields.html` | JSON, lista list (tekst lub `null`) | Wartości HTML pól każdego znaczenia w kolejności `senses.fields.label`. |
 | `tags.label` | JSON, lista tekstów | Etykiety hasła, np. `Jednostka ciągła`, `Derywat prosty`, `Pochodzenie angielskie`, `Zarejestrowane w 2021` (45 różnych). |
 | `dataset` | tekst | `obserwatorium_uw`. |
 
@@ -497,7 +510,8 @@ Odsetki pustych komórek są z próbki co n-tego wiersza.
 
 ### kaikki_plwiktionary (`kaikki_plwiktionary/records.tsv`, 126 815 wierszy)
 
-Tabela ma 29 kolumn (w 00a było 28). Kolumny `lang` (zawsze `język
+Tabela ma 33 kolumny (w 00a było 28; po spłaszczeniu `senses.form_of`
+i `senses.categories` na kolumny kluczy). Kolumny `lang` (zawsze `język
 polski`), `lang_code` (zawsze `pl`), `proverbs`, `translations`,
 `holonyms`, `meronyms`, `hyphenations`, `sounds`,
 `antonyms`, `hypernyms`, `hyponyms` i `synonyms` nie są zachowane. Dwie
@@ -534,19 +548,25 @@ jak w `kaikki_enwiktionary`.
 | `senses.sense_index` | JSON, lista (tekst lub `null`) | Numer znaczenia w polskim Wikisłowniku, np. `1.1`, `1.2`, `2.1` (pierwsza liczba to numer części mowy lub układu, druga numer znaczenia). Ma je 174 189 z 174 192 obiektów. Przykład elementu: `"1.1"`. |
 | `senses.raw_tags` | JSON, lista (lista tekstów lub `null`) | Kwalifikatory znaczenia w brzmieniu ze strony, np. `stpol.`, `środ.`, `syst.`, `hydron.`. Ma je 5 434 z 174 192 obiektów. Przykład elementu: `["środ."]`. |
 | `senses.tags` | JSON, lista (lista tekstów lub `null`) | Cechy znaczenia po angielsku, np. `colloquial`, `obsolete`, `diminutive`, `metaphoric`, `dated`. Ma je 36 664 z 174 192 obiektów. Przykład elementu: `["offensive", "slang"]`. |
-| `senses.form_of` | JSON, lista (lista obiektów lub `null`) | Odesłanie do hasła bazowego, gdy znaczenie jest formą innego wyrazu; lista obiektów `word` (np. `być`). Ma je 3 098 z 174 192 obiektów. Przykład elementu: `[{"word": "star"}]`. |
-| `senses.categories` | JSON, lista (lista obiektów lub `null`) | Kategorie przypisane znaczeniu; lista obiektów `name`, `kind`, `parents`, `source` (a przy 158 `orig`), np. `Dialektyzmy polskie`. Ma je 19 149 z 174 192 obiektów. Przykład elementu: `[{"name": "Gwara lwowska", "kind": "other", "parents": [], "source": "w"}]`. |
+| `senses.form_of.word` | JSON, lista (lista tekstów lub `null`) | Hasła bazowe z `senses.form_of` (np. `być`), po jednym na obiekt i znaczenie (`null`, gdy znaczenie nie ma `form_of`). |
+| `senses.categories.*` | JSON, lista (lista wartości lub `null`) | Kategorie przypisane znaczeniu rozbite na 5 kolumn kluczy: `senses.categories.name`, `kind`, `parents`, `source`, `orig`. |
 | `tags` | JSON, lista tekstów | Cechy hasła po angielsku: rodzaj (`masculine`, `feminine`, `neuter`, `inanimate`, `animate`), aspekt (`imperfective`, `perfective`), `transitive`, `reflexive`, `form-of` itd. (35 wartości). Puste w ok. 16% wierszy. |
 | `word` | JSON, tekst | Hasło. |
 | `dataset` | tekst | `kaikki_plwiktionary`. |
 
 ### kaikki_enwiktionary (`kaikki_enwiktionary/records.tsv`, 200 176 wierszy)
 
-Polskie hasła angielskiego Wikisłownika. Tabela jest drugą, którą 00b
-przekształca: 12 kolumn z 00a, których wartością jest lista obiektów,
-zostało rozbitych na kolumny `kolumna.klucz`. Tabela ma 34 kolumny (w
-00a było 30, a przed ograniczeniem 123): zostały tylko te, które czyta
-etap 00c.
+Polskie hasła angielskiego Wikisłownika. Tabela ma 293 kolumny w
+części aktywnej (199 639 wierszy; 537 wierszy odłożonych do
+`deferred/kaikki_enwiktionary/records.tsv` zachowuje oryginalne listy
+`head_templates.*` i `inflection_templates.*`). Wszystkie obiekty JSON
+z list (`etymology_templates.args` — 117 kluczy, `senses.categories` —
+7, `senses.related` — 9, `senses.derived` — 5, `senses.form_of` — 2,
+`senses.alt_of` — 2) oraz pojedyncze obiekty powstałe po rozpakowaniu
+jednoelementowych list szablonów (`head_templates.args` — 55 kluczy,
+`inflection_templates.args` — 70 kluczy) są rozbite na osobne kolumny
+kluczy, dzięki czemu aktywna tabela nie zawiera już żadnej kolumny z
+obiektami JSON.
 
 Nie są zachowane: `lang` (zawsze `Polish`), `lang_code` (zawsze `pl`),
 `wikipedia`, `meronyms`, `coordinate_terms`, `descendants`,
@@ -585,26 +605,26 @@ gdyby obiekt miał klucz bez kolumny lub jawną wartość `null`.
 | `derived.tags` | JSON, lista (lista tekstów lub `null`) | Cechy wyrazu pochodnego po angielsku, np. `noun`, `perfective`, `colloquial`. Ma je 34 034 z 34 978 obiektów. Komórka pusta (brak listy) w ok. 96% wierszy. Przykład elementu: `["adjective"]`. |
 | `derived.word` | JSON, lista tekstów | Hasło wyrazu pochodnego. Ma je każdy z 34 978 obiektów. Komórka pusta (brak listy) w ok. 96% wierszy. Przykład elementu: `"jak psu z gardła wyjęty"`. |
 | `etymology_templates.name` | JSON, lista tekstów | Nazwa szablonu etymologii, np. `ety`, `yesno`, `m-g`. Ma je każdy z 202 890 obiektów. Komórka pusta (brak listy) w ok. 55% wierszy. Przykład elementu: `"ety"`. |
-| `etymology_templates.args` | JSON, lista obiektów | Argumenty szablonu etymologii (obiekt), np. `{"1":"pl","rfe":"1"}`. Ma je każdy z 202 890 obiektów. Komórka pusta (brak listy) w ok. 55% wierszy. Przykład elementu: `{"1": "pl", "id": "letter"}`. |
+| `etymology_templates.args.*` | JSON, lista (tekst lub `null`) | 117 kolumn kluczy argumentów szablonów etymologii (`etymology_templates.args.1` … `year`), po jednym elemencie na szablon (`null`, gdy szablon nie ma danego klucza; puste komórki przy braku `etymology_templates`). |
 | `etymology_text` | JSON, tekst | Etymologia jako tekst. Puste w ok. 52%. |
 | `forms.form` | JSON, lista tekstów | Forma hasła; wiersze techniczne mają w tym miejscu `no-table-tags` lub nazwę szablonu odmiany (np. `pl-decl-noun-f`). Ma je każdy z 2 684 405 obiektów. Komórka pusta (brak listy) w ok. 51% wierszy. Przykład elementu: `"no-table-tags"`. |
 | `forms.source` | JSON, lista (tekst lub `null`) | Skąd pochodzi forma: `declension` (odmiana rzeczownika), `conjugation` (koniugacja) lub `inflection`. Ma je 2 618 374 z 2 684 405 obiektów. Komórka pusta (brak listy) w ok. 51% wierszy. Przykład elementu: `"declension"`. |
 | `forms.tags` | JSON, lista (lista tekstów lub `null`) | Cechy gramatyczne formy po angielsku, np. `genitive`, `singular`; techniczne wiersze mają `table-tags` lub `inflection-template`. Ma je 2 684 323 z 2 684 405 obiektów. Komórka pusta (brak listy) w ok. 51% wierszy. Przykład elementu: `["table-tags"]`. |
 | `forms.raw_tags` | JSON, lista (lista tekstów lub `null`) | Uwagi do formy w brzmieniu ze strony, np. `for word "męka"`. Ma je 8 z 2 684 405 obiektów. Komórka pusta (brak listy) w ok. 51% wierszy. Przykład elementu: `["in capitals", "in correspondence"]`. |
-| `head_templates.name` | JSON, lista tekstów | Nazwa szablonu nagłówka hasła, np. `head`, `pl-noun`, `pl-proper noun`. Ma je każdy z 199 407 obiektów. Przykład elementu: `"pl-noun"`. |
-| `head_templates.args` | JSON, lista obiektów | Argumenty szablonu nagłówka (obiekt), np. `{"1":"pl","2":"verb form"}`. Ma je każdy z 199 407 obiektów. Przykład elementu: `{"1": "m-in"}`. |
-| `inflection_templates.name` | JSON, lista tekstów | Nazwa szablonu odmiany, np. `pl-decl-noun-m-pr`, `pl-decl-noun-f`, `pl-adecl`. Ma je każdy z 76 238 obiektów. Komórka pusta (brak listy) w ok. 62% wierszy. Przykład elementu: `"pl-decl-noun-m-in"`. |
-| `inflection_templates.args` | JSON, lista obiektów | Argumenty szablonu odmiany (obiekt), np. `{"tantum":"s"}`; w 40 427 przypadkach `{}`. Ma je każdy z 76 238 obiektów. Komórka pusta (brak listy) w ok. 62% wierszy. Przykład elementu: `{}`. |
+| `head_templates.name` | JSON, tekst | Rozpakowana nazwa pojedynczego szablonu nagłówka hasła, np. `"pl-noun"` (wiersze z wieloma szablonami trafiają do `deferred/`). |
+| `head_templates.args.*` | JSON, tekst | 55 kolumn kluczy argumentów pojedynczego szablonu nagłówka (`head_templates.args.1` … `unmarr`), pusta komórka przy braku klucza lub pustym `{}`. |
+| `inflection_templates.name` | JSON, tekst | Rozpakowana nazwa pojedynczego szablonu odmiany, np. `"pl-decl-noun-m-in"` (pusta komórka przy braku szablonu; wielokrotne szablony trafiają do `deferred/`). |
+| `inflection_templates.args.*` | JSON, tekst | 70 kolumn kluczy argumentów pojedynczego szablonu odmiany (`inflection_templates.args.1` … `width`), pusta komórka przy braku klucza lub pustym `{}`. |
 | `pos` | JSON, tekst | Część mowy: `noun`, `verb`, `name`, `adj` i inne (ok. 20 wartości). |
 | `related.tags` | JSON, lista (lista tekstów lub `null`) | Cechy wyrazu pokrewnego po angielsku, np. `noun`, `perfective`, `colloquial`. Ma je 43 257 z 44 365 obiektów. Komórka pusta (brak listy) w ok. 96% wierszy. Przykład elementu: `["adverb"]`. |
 | `related.word` | JSON, lista tekstów | Hasło wyrazu pokrewnego. Ma je każdy z 44 365 obiektów. Komórka pusta (brak listy) w ok. 96% wierszy. Przykład elementu: `"piesko"`. |
 | `senses.glosses` | JSON, lista (lista tekstów lub `null`) | Definicje znaczenia po angielsku; jeden element to lista z definicją. Ma je 267 927 z 267 966 obiektów. Przykład elementu: `["perquisite, free gift"]`. |
 | `senses.tags` | JSON, lista (lista tekstów lub `null`) | Cechy znaczenia po angielsku, np. `feminine`, `masculine`, `person`, `inanimate`. Ma je 259 153 z 267 966 obiektów. Przykład elementu: `["inanimate", "masculine"]`. |
-| `senses.derived` | JSON, lista (lista obiektów lub `null`) | Wyrazy pochodne przypisane znaczeniu; jeden element to lista obiektów z kluczami `word`, a czasem `source`, `tags`, `sense`. Ma je 8 957 z 267 966 obiektów. Przykład elementu: `[{"tags": ["adjective"], "word": "quizowy"}]`. |
-| `senses.categories` | JSON, lista (lista obiektów lub `null`) | Kategorie znaczenia; lista obiektów `name`, `kind`, `parents`, `source`, `orig`, ... (puste `[]` w 13 707 znaczeniach). Ma je 255 941 z 267 966 obiektów. Przykład elementu: `[{"name": "Biecz Polish", "kind": "other", "parents": [], "source": "w"}]`. |
-| `senses.related` | JSON, lista (lista obiektów lub `null`) | Wyrazy pokrewne przypisane znaczeniu; jeden element to lista obiektów z kluczami `word`, a czasem `source`, `tags`, `sense`. Ma je 16 672 z 267 966 obiektów. Przykład elementu: `[{"tags": ["noun"], "word": "abandonware"}]`. |
-| `senses.form_of` | JSON, lista (lista obiektów lub `null`) | Odesłanie do hasła, którego formą jest znaczenie; lista obiektów `word`, np. `iść`. Ma je 101 226 z 267 966 obiektów. Przykład elementu: `[{"word": "kuna"}]`. |
-| `senses.alt_of` | JSON, lista (lista obiektów lub `null`) | Odesłanie do hasła, którego wariantem jest znaczenie; lista obiektów `word`. Ma je 8 745 z 267 966 obiektów. Przykład elementu: `[{"word": "no", "extra": "yes"}]`. |
+| `senses.derived.*` | JSON, lista (lista wartości lub `null`) | 5 kolumn kluczy wyrazów pochodnych przypisanych znaczeniu (`word`, `sense`, `tags`, `roman`, `_dis1`). |
+| `senses.categories.*` | JSON, lista (lista wartości lub `null`) | 7 kolumn kluczy kategorii znaczenia (`name`, `kind`, `parents`, `source`, `orig`, `langcode`, `_dis`; zachowują rozróżnienie `null` vs `[]`). |
+| `senses.related.*` | JSON, lista (lista wartości lub `null`) | 9 kolumn kluczy wyrazów pokrewnych przypisanych znaczeniu (`word`, `sense`, `tags`, `topics`, `source`, `english`, `translation`, `roman`, `_dis1`). |
+| `senses.form_of.*` | JSON, lista (lista wartości lub `null`) | 2 kolumny kluczy (`word`, `extra`) odesłań do hasła bazowego w znaczeniu. |
+| `senses.alt_of.*` | JSON, lista (lista wartości lub `null`) | 2 kolumny kluczy (`word`, `extra`) odesłań do wariantu w znaczeniu. |
 | `senses.raw_tags` | JSON, lista (lista tekstów lub `null`) | Kwalifikatory znaczenia w brzmieniu ze strony, np. `with się`, `of people`. Ma je 12 973 z 267 966 obiektów. Przykład elementu: `["used in descriptions"]`. |
 | `word` | JSON, tekst | Hasło. |
 | `dataset` | tekst | `kaikki_enwiktionary`. |
