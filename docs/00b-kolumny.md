@@ -236,22 +236,23 @@ da się już przypisać do tekstu ani podziału.
 | `tokens` | JSON, tekst | Forma tokenu. |
 | `dataset` | tekst | `nkjp1m`. |
 
-### ccpl (`ccpl/records.tsv`, 800 883 wiersze)
+### ccpl (`ccpl/records.tsv`, 800 881 wierszy)
 
 Korpus Colloquial Polish (CCPL), w formacie CCL XML. `record` z 00a jest
-rozbity na kolumny według tagów tuż pod zdaniem (`ns`, `lex`, `chunk`),
-zawartość każdego tokenu (`tok`) ma kolumny `orth`, `lex.*` i `ann.*`, a
-każdy token ma wiersz. Kolumny `lex.*` i `ann.*` to listy z jednym
-elementem na element `lex` lub `ann` tokenu; kolumna `lex` (bez kropki)
-to inna rzecz: `lex` stojący pod zdaniem, a nie pod tokenem. Kolumny `member`, `layer`, `node_path` i `tag` z 00a nie są
-zachowane.
+rozbity na kolumny według tagów tuż pod zdaniem (`ns`, `chunk`),
+zawartość każdego tokenu (`tok`) ma kolumny `orth` i `lex.*`, a każdy
+token ma wiersz. Kolumny `lex.*` to listy z jednym elementem na element
+`lex` tokenu. Kolumny `member`, `layer`, `node_path` i `tag` z 00a nie są
+zachowane. Nie są zachowane też adnotacje nazw własnych (`ann` w tokenie:
+`chan`, `head` i tekst) ani `lex` stojący pod zdaniem, bo nie czyta ich
+żaden etap. Zapis je przyjmuje (sprawdza ich układ), ale ich nie zapisuje.
+Tabela ma 11 kolumn.
 
 Zdań (rekordów 00a) jest 48 283: najpierw te z `CCPL_rev_2.zip` (23 990),
 potem z `ccpl-3.05.zip` (24 293), a `sentence` liczy je razem. Wierszy
-tokenów jest 800 868, a do tego 15 wierszy zdania z pustym `token_index`:
-2 zdania z `lex` pod zdaniem, 2 z samym `chunk`, 10 dokumentów z błędem
-parsowania i 1 zdanie bez żadnej zawartości (`id` jest puste w 12 z
-nich). Bez kolumny `member` nie widać, z którego dokumentu i archiwum
+tokenów jest 800 868, a do tego 13 wierszy zdania z pustym `token_index`:
+2 zdania z samym `chunk`, 10 dokumentów z błędem parsowania i 1 zdanie
+bez żadnej zawartości (`id` jest puste w 12 z nich). Bez kolumny `member` nie widać, z którego dokumentu i archiwum
 pochodzi zdanie. 5 987 dokumentów występuje w obu archiwach i każde
 zdanie takiego dokumentu jest w tabeli dwa razy.
 
@@ -263,11 +264,7 @@ zdanie takiego dokumentu jest w tabeli dwa razy.
 | `orth` | JSON, tekst lub `null` | Forma tokenu (element `orth`), np. `"Polecam"`. `null` w 10 tokenach, w których `orth` nie ma tekstu. |
 | `lex.base` | JSON, lista tekstów | Lemat każdej analizy tokenu (`base` z elementu `lex`), po jednym na analizę. Token ma zwykle jedną (798 758 tokenów); 2 017 ma dwie, 21 trzy, 60 cztery, 4 sześć, a 8 nie ma żadnej (`[]`). |
 | `lex.ctag` | JSON, lista tekstów | Tag NKJP każdej analizy (`ctag`), np. `subst:sg:nom:n`, `fin:sg:pri:imperf`, w tej samej kolejności co `lex.base`. Wszystkie analizy mają w źródle `disamb="1"` (stałe, więc nie ma kolumny). |
-| `ann.chan` | JSON, lista tekstów | Kanał każdej adnotacji nazw własnych (`ann`): `nam_org` (95 086), `nam_pro` (72 472), `nam_oth` (66 299), `nam_loc` (59 660), `nam_liv` (57 688), `nam_eve`, `nam_adj`, `nam_fac`, `nam_num`, a w `CCPL_rev_2` także `user`, `www`, `osoba`, `miejsce` i `inne`. Token ma od 0 do 5 adnotacji (544 438 tokenów nie ma żadnej, `[]`). |
-| `ann.head` | JSON, lista (tekst lub `null`) | `"1"`, gdy adnotacja ma atrybut `head` (18 875 adnotacji); `null`, gdy go nie ma. Po jednym na adnotację, w kolejności `ann.chan`. |
-| `ann.text` | JSON, lista tekstów | Tekst adnotacji, liczba zapisana tekstem: `"0"` (340 245 adnotacji), `"1"` (28 300), `"2"` (3 739), potem coraz rzadziej do `"12"`, a kilkaset różnych wartości ośmiocyfrowych (od `"12793937"`) po 1–12 razy. W kolejności `ann.chan`. |
 | `ns` | JSON, wartość logiczna | `true`, gdy po tokenie stoi znacznik `ns` („bez spacji”), czyli następny token nie jest oddzielony spacją (160 194 tokenów). W 00a to była lista numerów tokenów; zapis odmawia znacznika przed pierwszym tokenem i znacznika powtórzonego. Puste w wierszu zdania. |
-| `lex` | JSON, lista obiektów | Element `lex` stojący bezpośrednio pod zdaniem, a nie pod tokenem (2 wiersze zdania). |
 | `chunk` | JSON, lista obiektów | Elementy `chunk` stojące bezpośrednio pod zdaniem; tokeny są wewnątrz nich i zostają w tej komórce (2 wiersze zdania). |
 | `parse_error` | JSON, tekst | Komunikat błędu, gdy dokumentu nie dało się sparsować (10 wierszy zdania). W pozostałych puste. |
 | `raw_xml` | JSON, tekst | Surowy tekst XML takiego dokumentu. W pozostałych puste. |
@@ -331,13 +328,18 @@ Kolumna `layer` jest w każdej tabeli stała (nazwa tabeli to warstwa bez
 ### obserwatorium_uw (`obserwatorium_uw/records.tsv`, 2 903 wiersze)
 
 Słownik neologizmów polskich Obserwatorium Językowego UW. Jedno hasło na
-wiersz; tabela ma 50 kolumn. Numer hasła (`id`), adres hasła (`url`) i
+wiersz; tabela ma 38 kolumn. Numer hasła (`id`), adres hasła (`url`) i
 adres pomocniczy (`lookup_url`) nie są zachowane.
 
 Pola redakcyjne hasła (`fields`) są rozbite po etykietach: każdej z 22
 etykiet odpowiadają kolumny `fields.etykieta.text` i
 `fields.etykieta.html` z wartością pola (JSON, tekst), puste, gdy hasło
-nie ma takiego pola. Etykieta występuje w haśle co najwyżej raz, a
+nie ma takiego pola. Nie ma kolumn `.text` jedenastu etykiet (`Hasło
+opublikowane`, `Opracowanie hasła`, `Zgłoszenie hasła`, `Hasło
+zgłoszone`, `Hasło zaktualizowane`, `Aktualizacja hasła`, `Wymowa`,
+`Informacja o wartościowaniu`, `Informacja o typie kontaktu`,
+`Kolokacje`, `Przykłady użycia`); ich `.html` zostały. Nie ma też
+`headword_source`. Zapis te wartości przyjmuje, ale ich nie zapisuje. Etykieta występuje w haśle co najwyżej raz, a
 zapis odmawia etykiety spoza listy. Kolejność pól w haśle nie jest
 zachowana (w 00a miała 391 układów), co zmienia w 106 hasłach kolejność
 `links` w etapie 00c (te same powiązania). Listy obiektów `senses` i
@@ -346,13 +348,9 @@ element (`null`, gdy element nie ma klucza).
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `fields.Hasło opublikowane.text` | JSON, tekst | Data opublikowania hasła jako zwykły tekst. Ma je 2 903 z 2 903 haseł. Przykład: `2 maja 2022`. |
 | `fields.Hasło opublikowane.html` | JSON, tekst | To samo pole jako HTML. W każdym haśle `html` jest taki sam jak `text`. |
-| `fields.Opracowanie hasła.text` | JSON, tekst | Autor opracowania hasła jako zwykły tekst. Ma je 2 903 z 2 903 haseł. Przykład: `Agata Hącia`. |
 | `fields.Opracowanie hasła.html` | JSON, tekst | To samo pole jako HTML. W każdym haśle `html` jest taki sam jak `text`. |
-| `fields.Zgłoszenie hasła.text` | JSON, tekst | Osoba, która zgłosiła hasło jako zwykły tekst. Ma je 2 896 z 2 903 haseł. Przykład: `Agata Hącia`. |
 | `fields.Zgłoszenie hasła.html` | JSON, tekst | To samo pole jako HTML. W każdym haśle `html` jest taki sam jak `text`. |
-| `fields.Hasło zgłoszone.text` | JSON, tekst | Data zgłoszenia hasła jako zwykły tekst. Ma je 2 883 z 2 903 haseł. Przykład: `3 maja 2022`. |
 | `fields.Hasło zgłoszone.html` | JSON, tekst | To samo pole jako HTML. W każdym haśle `html` jest taki sam jak `text`. |
 | `fields.Odsyłacze.text` | JSON, tekst | Odsyłacze do innych haseł jako zwykły tekst. Ma je 1 395 z 2 903 haseł. Przykład: `zob. fanfik`. |
 | `fields.Odsyłacze.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 1 381 z 1 395 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
@@ -360,9 +358,7 @@ element (`null`, gdy element nie ma klucza).
 | `fields.Informacje dodatkowe.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 649 z 761 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
 | `fields.Informacja o pochodzeniu jednostki.text` | JSON, tekst | Pochodzenie jednostki, np. wyraz obcy, z którego pochodzi jako zwykły tekst. Ma je 740 z 2 903 haseł. Przykład: `ang. fanfic`. |
 | `fields.Informacja o pochodzeniu jednostki.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 723 z 740 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Hasło zaktualizowane.text` | JSON, tekst | Data aktualizacji hasła jako zwykły tekst. Ma je 519 z 2 903 haseł. Przykład: `8 maja 2023`. |
 | `fields.Hasło zaktualizowane.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 519 z 519 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Aktualizacja hasła.text` | JSON, tekst | Autor aktualizacji hasła jako zwykły tekst. Ma je 492 z 2 903 haseł. Przykład: `Agata Hącia`. |
 | `fields.Aktualizacja hasła.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 492 z 492 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
 | `fields.Informacje pozajęzykowe.text` | JSON, tekst | Informacje pozajęzykowe o jednostce jako zwykły tekst. Ma je 423 z 2 903 haseł. Przykład: `zob. leming`. |
 | `fields.Informacje pozajęzykowe.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 288 z 423 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
@@ -370,7 +366,6 @@ element (`null`, gdy element nie ma klucza).
 | `fields.Informacja o rodzimości/obcości jednostki.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 203 z 394 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
 | `fields.Informacja słowotwórcza.text` | JSON, tekst | Informacja o budowie słowotwórczej jako zwykły tekst. Ma je 353 z 2 903 haseł. Przykład: `Wyraz utworzony od rzeczownika OP.`. |
 | `fields.Informacja słowotwórcza.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 329 z 353 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Wymowa.text` | JSON, tekst | Wymowa jednostki jako zwykły tekst. Ma je 294 z 2 903 haseł. Przykład: `[fanfikowy]`. |
 | `fields.Wymowa.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 16 z 294 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
 | `fields.Warianty.text` | JSON, tekst | Warianty jednostki jako zwykły tekst. Ma je 265 z 2 903 haseł. Przykład: `podcasterka`. |
 | `fields.Warianty.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 158 z 265 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
@@ -378,20 +373,15 @@ element (`null`, gdy element nie ma klucza).
 | `fields.Informacja o przyczynie umieszczenia jednostki w słowniku.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 136 z 161 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
 | `fields.Informacja gramatyczna.text` | JSON, tekst | Informacja gramatyczna, np. odmiana jako zwykły tekst. Ma je 152 z 2 903 haseł. Przykład: `D. lp rarytasa`. |
 | `fields.Informacja gramatyczna.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 98 z 152 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Informacja o wartościowaniu.text` | JSON, tekst | Wartościowanie (nacechowanie) jednostki jako zwykły tekst. Ma je 39 z 2 903 haseł. Przykład: `Gdy słowo to jest odnoszone do autora pasków grozy, zwykle ma nacechowanie negatywne.`. |
 | `fields.Informacja o wartościowaniu.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 33 z 39 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Informacja o typie kontaktu.text` | JSON, tekst | Typ kontaktu, w którym jednostka jest używana jako zwykły tekst. Ma je 29 z 2 903 haseł. Przykład: `Słowo najczęściej jest używane w środowiskach naukowców oraz działaczy społecznych i ekolo`. |
 | `fields.Informacja o typie kontaktu.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 15 z 29 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
 | `fields.Informacja frazeologiczna.text` | JSON, tekst | Informacja frazeologiczna jako zwykły tekst. Ma je 26 z 2 903 haseł. Przykład: `Jednostka powstała od frazy Jebać PiS!`. |
 | `fields.Informacja frazeologiczna.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 24 z 26 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
 | `fields.Informacja o wartości ekspresywnej jednostki.text` | JSON, tekst | Wartość ekspresywna jednostki jako zwykły tekst. Ma je 11 z 2 903 haseł. Przykład: `Gdy słowo to jest odnoszone do autora pasków grozy, jest używane prześmiewczo.`. |
 | `fields.Informacja o wartości ekspresywnej jednostki.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 9 z 11 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Kolokacje.text` | JSON, tekst | Kolokacje jednostki jako zwykły tekst. Ma je 1 z 2 903 haseł. Przykład: `pokolenie eluwiny`. |
 | `fields.Kolokacje.html` | JSON, tekst | To samo pole jako HTML. W każdym haśle `html` jest taki sam jak `text`. |
-| `fields.Przykłady użycia.text` | JSON, tekst | Przykłady użycia jednostki jako zwykły tekst. Ma je 1 z 2 903 haseł. Przykład: `Prognozy wskazują, że w nadchodzących dekadach seniorzy staną się jedną z największych i n`. |
 | `fields.Przykłady użycia.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 1 z 1 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
 | `headword` | JSON, tekst | Hasło, np. `smartfonistka`. 14 haseł występuje dwukrotnie. |
-| `headword_source` | JSON, tekst | `definition`, gdy puste hasło odzyskano z wyróżnionego słowa w definicji (3 wiersze). W pozostałych puste. |
 | `senses.tags` | JSON, lista list obiektów | Etykiety każdego znaczenia (lista obiektów `{"label": …}`). Wiersz bez znaczeń (552 hasła) ma `[]`. |
 | `senses.fields` | JSON, lista list obiektów | Pola każdego znaczenia (lista obiektów z `label`, `text`, `html`): `Definicja`, `Przykłady użycia`, `Odsyłacze`, `Warianty`, `Informacja gramatyczna`, `Wymowa`. Tu pola nie są rozbite po etykietach. |
 | `tags.label` | JSON, lista tekstów | Etykiety hasła, np. `Jednostka ciągła`, `Derywat prosty`, `Pochodzenie angielskie`, `Zarejestrowane w 2021` (45 różnych). |
@@ -430,16 +420,15 @@ Odsetki pustych komórek są z próbki co n-tego wiersza.
 
 ### kaikki_plwiktionary (`kaikki_plwiktionary/records.tsv`, 126 815 wierszy)
 
-Tabela ma 36 kolumn (w 00a było 28). Kolumny `lang` (zawsze `język
+Tabela ma 26 kolumn (w 00a było 28). Kolumny `lang` (zawsze `język
 polski`), `lang_code` (zawsze `pl`), `proverbs`, `translations`,
-`holonyms` i `meronyms` nie są zachowane. Z kluczy list pozostają tylko
+`holonyms`, `meronyms`, `categories`, `hyphenations` i `sounds` nie są
+zachowane. Z kluczy list pozostają tylko
 te, które czyta etap 00c: z `antonyms`, `hypernyms`, `hyponyms` i
-`synonyms` samo `word`, a z `categories`, `senses` i `sounds` wszystkie
-poza `categories.kind`, `categories.parents`, `categories.source`,
-`senses.examples`, `senses.topics`, `senses.notes` oraz plikami
-dźwiękowymi i homofonami z `sounds` (`audio`, `ogg_url`, `mp3_url`,
-`wav_url`, `oga_url`, `homophone`). Pominięte klucze zapis przyjmuje, ale
-ich nie zapisuje. Każda z 10 kolumn z listą obiektów jest rozbita na kolumny
+`synonyms` samo `word`, z `related` wszystkie poza `translation` i
+`topics`, a z `senses` wszystkie poza `examples`, `topics`, `notes`,
+`id` i `attestations`. Pominięte klucze zapis przyjmuje, ale ich nie
+zapisuje. Każda z 7 kolumn z listą obiektów jest rozbita na kolumny
 `kolumna.klucz`, a komórka to lista JSON wartości danego klucza, po
 jednej na obiekt, w tej samej kolejności (`null`, gdy obiekt nie ma
 klucza; pusta komórka, gdy hasło nie miało kolumny; `[]` przy pustej
@@ -448,8 +437,6 @@ liście). Zasady są takie same jak w `kaikki_enwiktionary`.
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `antonyms.word` | JSON, lista tekstów | Hasło wyrazu przeciwstawnego (antonimu), po jednym na element listy. Ma je każdy z 22 103 obiektów. Komórka pusta (brak listy) w ok. 88% wierszy. Przykład elementu: `"półotworek"`. |
-| `categories.name` | JSON, lista tekstów | Nazwa kategorii strony, np. `Polski (indeks)` (prawie wszystkie hasła), `Polskie przysłowia`, `Nieznany kod języka (formy fleksyjne)`. Ma je każdy z 130 494 obiektów. Przykład elementu: `"Polski (indeks)"`. |
-| `categories.orig` | JSON, lista (tekst lub `null`) | Pierwotna nazwa kategorii, np. `polski (indeks)`; tylko przy kategorii `Polski (indeks)`. Ma je 126 101 z 130 494 obiektów. Przykład elementu: `"polski (indeks)"`. |
 | `etymology_links` | JSON, lista list tekstów | Odnośniki z etymologii: para tekst i cel, np. `["czytać","czytać#czytać (język polski)"]`. Puste w ok. 64% wierszy. |
 | `etymology_texts` | JSON, lista tekstów | Fragmenty etymologii, np. `prasł. *čitati < prasł. *čisti`. Puste w ok. 62% wierszy. |
 | `forms.form` | JSON, lista tekstów | Forma odmieniona hasła (zapis wyrazu), np. `kontentym`; dla czasowników także złożone `będę trącić`. Ma je każdy z 2 233 092 obiektów. Komórka pusta (brak listy) w ok. 31% wierszy. Przykład elementu: `"czytam"`. |
@@ -457,7 +444,6 @@ liście). Zasady są takie same jak w `kaikki_enwiktionary`.
 | `forms.sense_index` | JSON, lista (tekst lub `null`) | Numery znaczeń, których dotyczy forma, np. `1.1`, `1.1-2`, `1`; zakres, gdy forma jest wspólna dla kilku znaczeń. Ma je 2 212 505 z 2 233 092 obiektów. Komórka pusta (brak listy) w ok. 31% wierszy. Przykład elementu: `"1.1-4"`. |
 | `forms.raw_tags` | JSON, lista (lista tekstów lub `null`) | Dodatkowe uwagi do formy w brzmieniu ze strony, np. `sprawdzone`, `char.`, `tryb oznajmujący`. Ma je 207 z 2 233 092 obiektów. Komórka pusta (brak listy) w ok. 31% wierszy. Przykład elementu: `["sprawdzone"]`. |
 | `hypernyms.word` | JSON, lista tekstów | Hasło wyrazu nadrzędnego (hiperonimu), po jednym na element listy. Ma je każdy z 23 089 obiektów. Komórka pusta (brak listy) w ok. 86% wierszy. Przykład elementu: `"pies"`. |
-| `hyphenations.parts` | JSON, lista list tekstów | Podział hasła na sylaby; jeden element to lista sylab, np. `["je","den"]`. Ma je każdy z 2 156 obiektów. Komórka pusta (brak listy) w ok. 98% wierszy. Przykład elementu: `["Pol", "ska"]`. |
 | `hyponyms.word` | JSON, lista tekstów | Hasło wyrazu podrzędnego (hiponimu), po jednym na element listy. Ma je każdy z 13 651 obiektów. Komórka pusta (brak listy) w ok. 98% wierszy. Przykład elementu: `"kasztel"`. |
 | `pos` | JSON, tekst | Część mowy po angielsku: `noun` (70 369), `adj` (22 577), `verb` (12 564), `name` (9 389), `adv`, `phrase`, `abbrev`, `proverb` i inne (25 wartości). |
 | `pos_title` | JSON, tekst | Część mowy po polsku jak na stronie: `rzeczownik` (64 437), `przymiotnik`, `czasownik`, `nazwa własna`, `przysłowie polskie` itd. (45 wartości; puste w 42 hasłach). |
@@ -465,20 +451,13 @@ liście). Zasady są takie same jak w `kaikki_enwiktionary`.
 | `related.word` | JSON, lista tekstów | Hasło wyrazu pokrewnego, po jednym na element listy. Ma je każdy z 536 785 obiektów. Komórka pusta (brak listy) w ok. 27% wierszy. Przykład elementu: `"czytać książkę"`. |
 | `related.sense_index` | JSON, lista (tekst lub `null`) | Numer znaczenia hasła w polskim Wikisłowniku, którego dotyczy ta pozycja, np. `1.1`; przy kilku znaczeniach zakres lub lista, np. `1.1-2`. Ma je 121 452 z 536 785 obiektów. Komórka pusta (brak listy) w ok. 27% wierszy. Przykład elementu: `"1.1"`. |
 | `related.tags` | JSON, lista (lista tekstów lub `null`) | Cechy wyrazu pokrewnego: część mowy i rodzaj (`noun`, `adjective`, `feminine`, `masculine`) albo cecha stylistyczna (`diminutive`, `obsolete`). Ma je 369 706 z 536 785 obiektów. Komórka pusta (brak listy) w ok. 27% wierszy. Przykład elementu: `["noun", "neuter"]`. |
-| `related.translation` | JSON, lista (tekst lub `null`) | Objaśnienie lub tłumaczenie podane na stronie przy wyrazu pokrewnego. Ma je 53 z 536 785 obiektów. Komórka pusta (brak listy) w ok. 27% wierszy. Przykład elementu: `"taki"`. |
 | `related.raw_tags` | JSON, lista (lista tekstów lub `null`) | Kwalifikatory wyrazu pokrewnego w brzmieniu ze strony, np. `stpol.` (staropolskie), `środ.` (środowiskowe). Ma je 165 z 536 785 obiektów. Komórka pusta (brak listy) w ok. 27% wierszy. Przykład elementu: `["stpol."]`. |
-| `related.topics` | JSON, lista (lista tekstów lub `null`) | Dziedziny przypisane pozycji (angielskie nazwy), np. `history`, `region`, `medicine`. Ma je 342 z 536 785 obiektów. Komórka pusta (brak listy) w ok. 27% wierszy. Przykład elementu: `["mathematics"]`. |
 | `senses.glosses` | JSON, lista list tekstów | Definicja znaczenia. Każdy element jest listą z jednym tekstem; po jednym na znaczenie. Ma je każdy z 174 192 obiektów. Przykład elementu: `["wypowiadać na głos zapisane słowa"]`. |
 | `senses.sense_index` | JSON, lista (tekst lub `null`) | Numer znaczenia w polskim Wikisłowniku, np. `1.1`, `1.2`, `2.1` (pierwsza liczba to numer części mowy lub układu, druga numer znaczenia). Ma je 174 189 z 174 192 obiektów. Przykład elementu: `"1.1"`. |
-| `senses.id` | JSON, lista tekstów | Identyfikator znaczenia w Wiktextract, np. `pl-czytać-pl-verb-e-kPXjVg`. Ma je każdy z 174 192 obiektów. Przykład elementu: `"pl-czytać-pl-verb-e-kPXjVg"`. |
 | `senses.raw_tags` | JSON, lista (lista tekstów lub `null`) | Kwalifikatory znaczenia w brzmieniu ze strony, np. `stpol.`, `środ.`, `syst.`, `hydron.`. Ma je 5 434 z 174 192 obiektów. Przykład elementu: `["środ."]`. |
 | `senses.tags` | JSON, lista (lista tekstów lub `null`) | Cechy znaczenia po angielsku, np. `colloquial`, `obsolete`, `diminutive`, `metaphoric`, `dated`. Ma je 36 664 z 174 192 obiektów. Przykład elementu: `["offensive", "slang"]`. |
 | `senses.form_of` | JSON, lista (lista obiektów lub `null`) | Odesłanie do hasła bazowego, gdy znaczenie jest formą innego wyrazu; lista obiektów `word` (np. `być`). Ma je 3 098 z 174 192 obiektów. Przykład elementu: `[{"word": "star"}]`. |
 | `senses.categories` | JSON, lista (lista obiektów lub `null`) | Kategorie przypisane znaczeniu; lista obiektów `name`, `kind`, `parents`, `source` (a przy 158 `orig`), np. `Dialektyzmy polskie`. Ma je 19 149 z 174 192 obiektów. Przykład elementu: `[{"name": "Gwara lwowska", "kind": "other", "parents": [], "source": "w"}]`. |
-| `senses.attestations` | JSON, lista (lista obiektów lub `null`) | Poświadczenia znaczenia; lista obiektów z kluczem `date`, np. `od 1850 r.`, `od XV wieku`. Ma je 53 z 174 192 obiektów. Przykład elementu: `[{"date": "od 1850 r."}]`. |
-| `sounds.ipa` | JSON, lista (tekst lub `null`) | Zapis wymowy w IPA. Ma je 103 105 z 204 068 obiektów. Komórka pusta (brak listy) w ok. 21% wierszy. Przykład elementu: `"ˈt͡ʃɨtat͡ɕ"`. |
-| `sounds.tags` | JSON, lista (lista tekstów lub `null`) | Oznaczenia wpisu: `Slavic-alphabet` (przy większości wpisów), `singular`, `plural`. Ma je 51 583 z 204 068 obiektów. Komórka pusta (brak listy) w ok. 21% wierszy. Przykład elementu: `["Slavic-alphabet"]`. |
-| `sounds.sense_index` | JSON, lista (tekst lub `null`) | Numery znaczeń, do których pasuje ta wymowa (wypełnione tylko wtedy, gdy wymowa różni się między znaczeniami). Ma je 574 z 204 068 obiektów. Komórka pusta (brak listy) w ok. 21% wierszy. Przykład elementu: `"1.1"`. |
 | `synonyms.word` | JSON, lista tekstów | Hasło wyrazu bliskoznacznego (synonimu), po jednym na element listy. Ma je każdy z 111 745 obiektów. Komórka pusta (brak listy) w ok. 69% wierszy. Przykład elementu: `"warownia"`. |
 | `tags` | JSON, lista tekstów | Cechy hasła po angielsku: rodzaj (`masculine`, `feminine`, `neuter`, `inanimate`, `animate`), aspekt (`imperfective`, `perfective`), `transitive`, `reflexive`, `form-of` itd. (35 wartości). Puste w ok. 16% wierszy. |
 | `word` | JSON, tekst | Hasło. |
@@ -523,7 +502,6 @@ gdyby obiekt miał klucz bez kolumny lub jawną wartość `null`.
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `antonyms.word` | JSON, lista tekstów | Hasło antonimu. Ma je każdy z 47 obiektów. Komórka pusta (brak listy) w ok. 100% wierszy. Przykład elementu: `"zły"`. |
-| `categories.name` | JSON, lista tekstów | Nazwa kategorii hasła, np. `People`, `Pages with entries`. Ma je każdy z 4 593 obiektów. Komórka pusta (brak listy) w ok. 99% wierszy. Przykład elementu: `"Espionage"`. |
 | `derived.tags` | JSON, lista (lista tekstów lub `null`) | Cechy wyrazu pochodnego po angielsku, np. `noun`, `perfective`, `colloquial`. Ma je 34 034 z 34 978 obiektów. Komórka pusta (brak listy) w ok. 96% wierszy. Przykład elementu: `["adjective"]`. |
 | `derived.word` | JSON, lista tekstów | Hasło wyrazu pochodnego. Ma je każdy z 34 978 obiektów. Komórka pusta (brak listy) w ok. 96% wierszy. Przykład elementu: `"jak psu z gardła wyjęty"`. |
 | `etymology_templates.name` | JSON, lista tekstów | Nazwa szablonu etymologii, np. `ety`, `yesno`, `m-g`. Ma je każdy z 202 890 obiektów. Komórka pusta (brak listy) w ok. 55% wierszy. Przykład elementu: `"ety"`. |
