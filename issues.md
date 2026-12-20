@@ -1879,10 +1879,9 @@ Analiza (stan `HEAD` po `1522e9d`):
 - Kroki: dodać `EXAMPLE_LIMIT = 3` do `constants.py` (z opisem, czego
   dotyczy limit: liczby przykładów zbieranych przez `StreamAudit`),
   usunąć definicję z `dataclasses.py`, dopisać stałą do importu z
-  `constants.py`. Jeśli `ruff` zgłosi, że pusty podwójny odstęp po
-  usunięciu zostaje, uruchomić `ruff format`.
+  `constants.py`. Po usunięciu uruchomić `ruff format`.
 - Do zachowania: wynik etapu 04 bez zmian (zmiana nie dotyka logiki);
-  `data/stages/04_morph_inventory` bez różnic po uruchomieniu etapu 04
+  `data/stages/04_morphs` bez różnic po uruchomieniu etapu 04
   osobno.
 - Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src
   tests`, `pytest`.
