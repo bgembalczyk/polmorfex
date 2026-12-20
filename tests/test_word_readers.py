@@ -213,13 +213,15 @@ def test_english_kaikki_keeps_derivatives_apart(tmp_path: Path) -> None:
 def test_english_kaikki_links_derivatives_and_variants(
     tmp_path: Path,
 ) -> None:
-    """Word lists of the entry and of its senses name relations."""
+    """Word lists of the entry and of its senses name relations.
+
+    The relations of synonymy, antonymy, hypernymy and hyponymy are not
+    in the Stage 00b table, so the staged reader does not see them.
+    """
     entry = {
         "word": "kot",
         "pos": "noun",
-        "senses": [
-            {"synonyms": [{"word": "kocur"}], "alt_of": [{"word": "kotek"}]}
-        ],
+        "senses": [{"alt_of": [{"word": "kotek"}]}],
         "derived": [{"word": "kotka"}],
     }
     path = tmp_path / "k.jsonl.gz"
@@ -233,7 +235,6 @@ def test_english_kaikki_links_derivatives_and_variants(
             "N",
             links=(
                 ("kotka", "kot", "derivation"),
-                ("kot", "kocur", "synonym"),
                 ("kot", "kotek", "variant"),
             ),
         ),

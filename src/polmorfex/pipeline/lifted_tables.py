@@ -722,7 +722,6 @@ KAIKKI_PL_LISTS: Keys = {
 # The keys of the lists of Kaikki that Stage 00c does not read. Of the
 # lists of related words it reads only the ``word``.
 KAIKKI_EN_SKIP: Keys = {
-    "antonyms": ("source", "tags"),
     "categories": (
         "kind",
         "parents",
@@ -735,8 +734,6 @@ KAIKKI_EN_SKIP: Keys = {
     "etymology_templates": ("expansion",),
     "forms": ("links", "head_nr", "roman"),
     "head_templates": ("expansion",),
-    "hypernyms": ("source", "_dis1"),
-    "hyponyms": ("source", "_dis1"),
     "related": (
         "_dis1",
         "sense",
@@ -762,8 +759,11 @@ KAIKKI_EN_SKIP: Keys = {
         "taxonomic",
         "examples",
         "topics",
+        "synonyms",
+        "antonyms",
+        "hypernyms",
+        "hyponyms",
     ),
-    "synonyms": ("source", "_dis1", "tags", "english", "translation"),
 }
 KAIKKI_PL_SKIP: Keys = {
     "related": ("translation", "topics"),
@@ -785,6 +785,10 @@ KAIKKI_EN_DROP = frozenset(
         "original_title",
         "sounds",
         "source",
+        "synonyms",
+        "antonyms",
+        "hypernyms",
+        "hyponyms",
     }
 )
 KAIKKI_PL_DROP = frozenset(

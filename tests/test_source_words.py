@@ -706,20 +706,22 @@ def test_kaikki_keys_stage_00c_does_not_read_are_not_kept() -> None:
     lift = LIFTS["kaikki_enwiktionary"]
     cells = kaikki_cells() | {
         "synonyms": '[{"word":"kotek","source":"x","english":"cat"}]',
+        "derived": '[{"word":"kotka","sense":"x","english":"cat"}]',
         "meronyms": '[{"word":"łapa"}]',
         "sounds": '[{"ipa":"/kɔt/"}]',
         "related": '[{"word":"kotek","sense":"x","roman":"y"}]',
     }
     columns = lift.columns_of(list(cells))
-    assert "synonyms.word" in columns
-    assert "synonyms.source" not in columns
+    assert not any(name.startswith("synonyms") for name in columns)
+    assert "derived.word" in columns
+    assert "derived.sense" not in columns
     assert "related.sense" not in columns
     assert "related.word" in columns
     assert not any(name.startswith(("meronyms", "sounds")) for name in columns)
     row = lift.split_cells(cells)
-    assert json.loads(row["synonyms.word"]) == ["kotek"]
+    assert json.loads(row["derived.word"]) == ["kotka"]
     assert json.loads(row["related.word"]) == ["kotek"]
     assert list(row) == columns
-    unknown = cells | {"synonyms": '[{"word":"a","unknown":1}]'}
+    unknown = cells | {"derived": '[{"word":"a","unknown":1}]'}
     with pytest.raises(ValueError, match="outside the columns"):
         lift.split_cells(unknown)
