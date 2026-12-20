@@ -1,7 +1,6 @@
 """Functions of the ``derivational_segmentation`` stage."""
 
 import time
-from collections import Counter
 from contextlib import ExitStack
 from typing import TYPE_CHECKING
 
@@ -11,20 +10,15 @@ from polmorfex.core.io import (
     atomic_stage,
     prepare_output_dir,
     sample_path_of,
-    write_count_table,
     write_summary_yaml,
     write_tsv_summary,
 )
 from polmorfex.core.morphology import (
     INTERFIXES,
-    MORPH_SEPARATOR,
-    render_cuts,
 )
 from polmorfex.core.paths import (
     DERIVATIONAL_SEG_DIRNAME,
-    NO_CUT_FILENAME,
 )
-from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import (
     SourceFlag,
     format_sources,
@@ -32,15 +26,14 @@ from polmorfex.core.source_flags import (
 )
 
 if TYPE_CHECKING:
+    from collections import Counter
     from collections.abc import Iterator
     from pathlib import Path
 
     from polmorfex.core.morphology import Split
 from polmorfex.pipeline.derivational_segmentation.constants import (
-    AMBIGUOUS_CUT_COLUMNS,
     COLUMNS,
     DEFERRED_COLUMNS,
-    MORPH_LISTS,
     TABLE_FILENAMES,
 )
 from polmorfex.pipeline.derivational_segmentation.dataclasses import (
@@ -71,57 +64,7 @@ def classify_direct_word(
     sctx: SortContext,
 ) -> None:
     """Sort a word with direct cuts into its output lists."""
-    out = sctx.out
-    source_text = format_sources(sources)
-    if len(prefs) > 1:
-        morphs = render_cuts(word, prefs | suffs)
-        out.ambiguous.append(
-            f"{word}\t{morphs}\tmultiple_prefix_cuts\t{source_text}"
-        )
-        out.ambiguous_reasons["multiple_prefix_cuts"] += 1
-        return
-    if len(suffs) > 1:
-        morphs = render_cuts(word, prefs | suffs)
-        out.several.append(f"{word}\t{morphs}\t{source_text}")
-        return
-    if len(prefs) == 1 and not suffs:
-        morphs = render_cuts(word, prefs)
-        sctx.tables["prefix"].write(
-            (word, morphs, source_text),
-            sampled=in_canary_sample(word, sctx.sample_modulus),
-        )
-        head, tail = morphs.split(MORPH_SEPARATOR)
-        sctx.record_morph("prefixes", head, sources)
-        sctx.record_morph("stems", tail, sources)
-        return
-    if len(suffs) == 1 and not prefs:
-        morphs = render_cuts(word, suffs)
-        sctx.tables["suffix"].write(
-            (word, morphs, source_text),
-            sampled=in_canary_sample(word, sctx.sample_modulus),
-        )
-        head, tail = morphs.split(MORPH_SEPARATOR)
-        sctx.record_morph("stems", head, sources)
-        sctx.record_morph("suffixes", tail, sources)
-        return
-    p_cut = next(iter(prefs))
-    s_cut = next(iter(suffs))
-    if p_cut >= s_cut:
-        morphs = render_cuts(word, prefs | suffs)
-        out.ambiguous.append(
-            f"{word}\t{morphs}\toverlapping_affixes\t{source_text}"
-        )
-        out.ambiguous_reasons["overlapping_affixes"] += 1
-        return
-    morphs = render_cuts(word, {p_cut, s_cut})
-    sctx.tables["prefix_suffix"].write(
-        (word, morphs, source_text),
-        sampled=in_canary_sample(word, sctx.sample_modulus),
-    )
-    pref_part, stem_part, suff_part = morphs.split(MORPH_SEPARATOR)
-    sctx.record_morph("prefixes", pref_part, sources)
-    sctx.record_morph("stems", stem_part, sources)
-    sctx.record_morph("suffixes", suff_part, sources)
+    sctx.classify_direct_word(word, prefs, suffs, sources)
 
 
 def write_deferred_tables(
@@ -132,20 +75,9 @@ def write_deferred_tables(
     wfn_bases: list[str],
 ) -> DeferredSummaries:
     """Write deferred output tables and return their summaries."""
-    several_summary = write_tsv_summary(
-        out,
-        out / "deferred" / "several_cuts.tsv",
-        COLUMNS,
-        sorted_out.several,
-        TsvSampling(public_sources, sample_modulus),
-    )
-    ambiguous_summary = write_tsv_summary(
-        out,
-        out / "linguistic" / "ambiguous_cuts.tsv",
-        AMBIGUOUS_CUT_COLUMNS,
-        sorted_out.ambiguous,
-        TsvSampling(public_sources, sample_modulus),
-    )
+    sampling = TsvSampling(public_sources, sample_modulus)
+    several_summary = sorted_out.write_several(out, sampling)
+    ambiguous_summary = sorted_out.write_ambiguous(out, sampling)
     wfn_bases_summary = write_tsv_summary(
         out,
         out / "deferred" / "wfn_only_bases.tsv",
@@ -154,15 +86,9 @@ def write_deferred_tables(
             f"{word}\t{format_sources(SourceFlag.POLISH_WFN)}"
             for word in wfn_bases
         ),
-        TsvSampling(public_sources, sample_modulus),
+        sampling,
     )
-    uncut_summary = write_tsv_summary(
-        out,
-        out / NO_CUT_FILENAME,
-        ["word", "sources"],
-        sorted_out.uncut,
-        TsvSampling(public_sources, sample_modulus),
-    )
+    uncut_summary = sorted_out.write_uncut(out, sampling)
     return DeferredSummaries(
         several=several_summary,
         ambiguous=ambiguous_summary,
@@ -179,16 +105,13 @@ def write_morph_tables(
     morph_sources: dict[str, dict[str, int]],
 ) -> dict[str, dict[str, object]]:
     """Write morph count tables and return their summaries."""
-    return {
-        name: write_count_table(
-            out,
-            out / f"{name}.tsv",
-            counts,
-            morph_sources[name],
-            TsvSampling(public_sources, sample_modulus),
-        )
-        for name, counts in morph_counts.items()
-    }
+    return SortContext(
+        tables={},
+        morph_counts=morph_counts,
+        morph_sources=morph_sources,
+        sample_modulus=sample_modulus,
+        out=SortedOutputs(),
+    ).write_morph_tables(out, public_sources)
 
 
 def write_interfix_table(
@@ -237,45 +160,10 @@ def sort_words(
     sample_modulus: int,
 ) -> SortedOutputs:
     """Route every word to active, deferred, or linguistic outputs."""
-    out = SortedOutputs(
-        several=[],
-        uncut=[],
-        ambiguous=[],
-        ambiguous_reasons=Counter(),
-    )
     sctx = SortContext(
-        tables, morph_counts, morph_sources, sample_modulus, out
+        tables, morph_counts, morph_sources, sample_modulus, SortedOutputs()
     )
-    for word in sorted(cut_sets.all_words):
-        prefs = cut_sets.direct_prefix.get(word, set())
-        suffs = cut_sets.direct_suffix.get(word, set())
-        if prefs or suffs:
-            classify_direct_word(
-                word, prefs, suffs, cut_sets.direct_sources[word], sctx
-            )
-            continue
-        bases = cut_sets.base_end.get(word, set())
-        sources = cut_sets.base_sources[word]
-        if not bases:
-            out.uncut.append(
-                f"{word}\t{format_sources(cut_sets.word_sources[word])}"
-            )
-        elif len(bases) == 1:
-            morphs = render_cuts(word, bases)
-            tables["suffix"].write(
-                (word, morphs, format_sources(sources)),
-                sampled=in_canary_sample(word, sample_modulus),
-            )
-            head, tail = morphs.split(MORPH_SEPARATOR)
-            sctx.record_morph("stems", head, sources)
-            sctx.record_morph("suffixes", tail, sources)
-        else:
-            morphs = render_cuts(word, bases)
-            out.ambiguous.append(
-                f"{word}\t{morphs}\tmultiple_base_cuts\t{format_sources(sources)}"
-            )
-            out.ambiguous_reasons["multiple_base_cuts"] += 1
-    return out
+    return sctx.sort_words(cut_sets)
 
 
 def record_cuts(pair: Pair, split: Split, cut_sets: CutSets) -> None:
@@ -377,15 +265,8 @@ def segment_derivations(
             stack, out, public_sources
         )
         cut_sets = CutSets.collect(opts, alternations)
-        morph_counts: dict[str, Counter[str]] = {
-            name: Counter() for name in MORPH_LISTS
-        }
-        morph_sources: dict[str, dict[str, int]] = {
-            name: {} for name in MORPH_LISTS
-        }
-        sorted_out = sort_words(
-            cut_sets, tables, morph_counts, morph_sources, opts.sample_modulus
-        )
+        sctx = SortContext.create(tables, opts.sample_modulus)
+        sorted_out = sctx.sort_words(cut_sets)
 
     # Write deferred and uncut tables
     wfn_bases = cut_sets.wfn_only_bases()
@@ -394,9 +275,7 @@ def segment_derivations(
     )
 
     # Write morph count tables
-    morph_summaries = write_morph_tables(
-        out, public_sources, opts.sample_modulus, morph_counts, morph_sources
-    )
+    morph_summaries = sctx.write_morph_tables(out, public_sources)
 
     # Write interfix table
     interfixes_summary = write_interfix_table(
@@ -417,7 +296,7 @@ def segment_derivations(
         alternations=alternations,
         wfn_bases=wfn_bases,
         deferred=deferred,
-        morph_counts=morph_counts,
+        morph_counts=sctx.morph_counts,
         morph_summaries=morph_summaries,
         interfixes_summary=interfixes_summary,
         counts=counts,
