@@ -8,11 +8,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import TYPE_CHECKING
 
-import yaml
-
 from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.io import (
     atomic_stage,
+    load_yaml,
     prepare_output_dir,
     sample_path_of,
     thinning_hash,
@@ -203,7 +202,7 @@ def parse_sources(
     opts = options if options is not None else ParsedSourcesOptions()
     summary_path = prepare_output_dir(opts.output_dir)
     workers = worker_count(opts.workers)
-    summary = yaml.safe_load(
+    summary = load_yaml(
         (opts.source_words_dir / SUMMARY_FILENAME).read_text(encoding="utf-8")
     )
     available = summary["tables"]
@@ -264,7 +263,7 @@ def _parsed_table_paths(
 ) -> list[tuple[str, Path]]:
     """Resolve Stage 00c Parquet paths listed in ``SUMMARY.yaml``."""
     summary_path = directory / SUMMARY_FILENAME
-    summary = yaml.safe_load(summary_path.read_text(encoding="utf-8"))
+    summary = load_yaml(summary_path.read_text(encoding="utf-8"))
     paths: list[tuple[str, Path]] = []
     for source, table in summary["tables"].items():
         if source_ids is not None and source not in source_ids:

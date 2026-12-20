@@ -14,8 +14,10 @@ from polmorfex.core.io.context_managers import (
 )
 from polmorfex.core.io.decorators import atomic_stage
 from polmorfex.core.io.functions import (
+    dump_yaml,
     load_lemma_masks,
     load_words_and_lemma_masks,
+    load_yaml,
     manifest_sha256,
     open_tsv,
     prepare_output_dir,
@@ -60,8 +62,10 @@ __all__ = [
     "TableInfo",
     "TsvSampling",
     "atomic_stage",
+    "dump_yaml",
     "load_lemma_masks",
     "load_words_and_lemma_masks",
+    "load_yaml",
     "locked_roots",
     "manifest_sha256",
     "open_tsv",

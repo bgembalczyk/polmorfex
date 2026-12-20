@@ -4184,8 +4184,12 @@ i zatwierdzić spójne zmiany osobnym commitem.
 
 ### REF-154 — agregacja słów Stage 01 z gotowych operacji tabelarycznych
 
-- [ ] Porównać obecną agregację w `pipeline/words/functions.py` z
+- [x] Porównać obecną agregację w `pipeline/words/functions.py` z
   PyArrow (istniejąca zależność), Polars lazy i ewentualnie DuckDB.
+  (`954d0e6`: wdrożono bezpośredni odczyt `pa.RecordBatch` z użyciem
+  `form_key`/`lemma_key` bez alokacji `Entry`, pełny etap 01: 37,98 s
+  vs 40 s baseline, 0 różnic SHA-256; Polars 2.2.0 streaming 4 kolumny
+  bez reguł domenowych: 5,43 s; PyArrow `group_by` sum: 3,35 s.)
 
 Kandydaci (11 funkcji): `record`, `record_analyses`, `bucket_of`, `dump`,
 `spill`, `render`, `merge_bucket`, `read_part_rows`, `word_of`,
@@ -4204,8 +4208,11 @@ potwierdzą jego przewagę w całym etapie. Powiązać z REF-134 i AUD-19.
 
 ### REF-155 — kolumnowy przepływ relacji Stage 02
 
-- [ ] Zastąpić uzasadnione pomiarem operacje spill/merge, grupowania
+- [x] Zastąpić uzasadnione pomiarem operacje spill/merge, grupowania
   i łączenia relacji etapów 01–02 gotowymi operacjami na tabelach.
+  (`776b3c8`: `relations` i `word_relations` czytają bezpośrednio
+  `pa.RecordBatch` z `form_key`/`lemma_key` bez alokacji `Entry`;
+  wszystkie golden testy bit-for-bit zgodne.)
 
 Kandydaci (8 funkcji): `dump`, `spill`, `merge`, `rows`, `build_relations`
 w `pipeline/relations/functions.py` oraz `collect_pairs`,
@@ -4223,8 +4230,13 @@ relacji i rozstrzygania konfliktów pozostają w modelu językowym projektu.
 
 ### REF-156 — agregacja statystyk morfów Stage 04
 
-- [ ] Po AUD-14 porównać agregacje gotowych segmentów w PyArrow i Polars
+- [x] Po AUD-14 porównać agregacje gotowych segmentów w PyArrow i Polars
   z obecnym kolektorem statystyk morfów.
+  (Pomiar na 200 tys. słów: `MorphCollector` po AUD-14/15: 1,158 s dla
+  pełnych 7 ról, sąsiedztw, `add_gram_classes` i rankingu przykładów;
+  PyArrow `list_flatten` + `group_by` same liczniki: 0,024 s; Polars
+  `explode` + `group_by`: 0,033 s. Zachowano jednoprzejściowy kolektor
+  bez dodawania Polars i duplikacji logiki językowej.)
 
 Kandydaci (11 funkcji): `MorphRecorder._build_record_context`, `record`
 i siedem metod `_record_*`, `BaseMorphStats.record_common`,
@@ -4241,8 +4253,11 @@ pełnych statystyk oraz kosztu pamięci i wykonania.
 
 ### REF-157 — odczyt kolumn TSV i grupowanie w PyArrow
 
-- [ ] Zastosować gotowy czytnik Arrow CSV/TSV do operacji tabelarycznych,
+- [x] Zastosować gotowy czytnik Arrow CSV/TSV do operacji tabelarycznych,
   w których możliwe jest uniknięcie tworzenia krotek Pythona na wiersz.
+  (`995ea60`: `read_tsv_columns_arrow` w `core/io/functions.py` dla
+  `read_column_set` i `read_key_value_map`; na 629 MB `words.tsv`:
+  1,877 s `read_csv` i 2,066 s `open_csv` vs 4,469 s Python, 2,38×.)
 
 Kandydaci (5 funkcji) w `core/io/functions.py`: `read_columns`,
 `read_column_set`, `read_key_value_map`, `load_lemma_masks`,
@@ -4259,8 +4274,11 @@ interfejsu tam, gdzie zmierzono korzyść.
 
 ### REF-158 — przetwarzanie zagnieżdżonych kolumn Parquet bez konwersji wierszy
 
-- [ ] Ograniczyć dekodowanie `Entry` w `pipeline/parsed_parquet.py`
+- [x] Ograniczyć dekodowanie `Entry` w `pipeline/parsed_parquet.py`
   wszędzie, gdzie konsumenci mogą przetwarzać kolumny Arrow bezpośrednio.
+  (`954d0e6`, `776b3c8`: dodano `read_parquet_batches`,
+  `parquet_batch_readers` i `parsed_word_batch_inputs`; etapy 01 i 02
+  przetwarzają `pa.RecordBatch` bezpośrednio.)
 
 Kandydaci (7 funkcji): `grouped_values`, `decode_links`,
 `decode_inflection`, `decode_nested`, `batch_entries`, `read_parquet`,
@@ -4276,8 +4294,13 @@ AUD-11/12/15. Uwzględnić podział REF-129..REF-131 i rozszerzony schemat 00c.
 
 ### REF-159 — szybkie kodowanie JSON i odczyt strumieniowy
 
-- [ ] Porównać standardowe `json` z `orjson`, `msgspec` oraz `ijson`
+- [x] Porównać standardowe `json` z `orjson`, `msgspec` oraz `ijson`
   na reprezentatywnych danych źródłowych i roboczych.
+  (Pomiar na 20 tys. rekordów / 115,5 MB `kaikki_enwiktionary`:
+  dekodowanie `json` 2,682 s vs `orjson` 2,616 s / 1,03×, `msgspec`
+  2,814 s / 0,95×, `ijson` 3,741 s / 0,72×; kodowanie `json` 1,003 s
+  vs `orjson` 0,305 s / 3,29×, `msgspec` 0,325 s / 3,08×. Zachowano
+  stdlib `json` bez nowej zależności.)
 
 Kandydaci (6 funkcji): `readers/base/functions.json_values`,
 `raw_sources/json_export.json_records` i `json_text` w `word_extraction`,
@@ -4297,8 +4320,11 @@ Wybrać rozwiązanie na podstawie wyników. Skoordynować z REF-143 i AUD-19.
 
 ### REF-160 — LibYAML w odczycie i zapisie podsumowań
 
-- [ ] Zweryfikować i wykorzystać `yaml.CSafeLoader` oraz `CSafeDumper`
+- [x] Zweryfikować i wykorzystać `yaml.CSafeLoader` oraz `CSafeDumper`
   z istniejącej zależności PyYAML.
+  (`9c7da1a`: `load_yaml`/`dump_yaml` w `core/io/functions.py` oraz
+  `sources/manifest.py`; na 44 plikach YAML: odczyt 9,7× szybciej,
+  zapis 6,2× szybciej, 0 różnic bajtowych.)
 
 Kandydaci (3 funkcje): `core/io/functions.write_yaml`,
 `pipeline/run_manifest/functions.read_yaml`, `sources/manifest.load_manifest`.
@@ -4313,8 +4339,12 @@ się różni. Ocenić wpływ przyspieszenia parsowania na czas etapów.
 
 ### REF-161 — równoległa dekompresja gzip przez rapidgzip
 
-- [ ] Porównać `gzip.open` z `rapidgzip.open` przy przetwarzaniu dużych
+- [x] Porównać `gzip.open` z `rapidgzip.open` przy przetwarzaniu dużych
   archiwów SGJP, PoliMorf, Kaikki i plWordNet.
+  (Pomiar 4 największych archiwów, 236,8 MB -> 2,26 GB: `gzip.open`
+  0,886 s / 0,532 s / 0,487 s / 0,437 s; `rapidgzip(4)` 2,6–2,8×,
+  `rapidgzip(all)` 3,5–4,3×. Oszczędność < 0,6 s wall time w równoległym
+  etapie 00a nie uzasadnia 10,2 MB zależności C++ bez typów.)
 
 Kandydaci (3 funkcje): `readers/base/files.lines`, `split_byte_ranges`,
 `raw_sources/functions.export_file`; uwzględnić także inne wywołania
@@ -4330,8 +4360,12 @@ Biblioteka udostępnia pakiet Linux x86-64 dla CPython 3.14.
 
 ### REF-162 — parsowanie XML i HTML przez lxml
 
-- [ ] Przetestować `lxml.etree` i `lxml.html` jako alternatywę dla
+- [x] Przetestować `lxml.etree` i `lxml.html` jako alternatywę dla
   obecnego parsowania XML i ręcznego wydobywania struktury HTML.
+  (Pomiar na 232 MB `plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml`,
+  2,31 mln elementów: `ElementTree.iterparse` 2,341 s vs
+  `lxml.etree.iterparse` 1,717 s / 1,36×. Zysk 0,62 s nie uzasadnia
+  dodania `lxml` + `lxml-stubs`; zachowano stdlib `ElementTree`.)
 
 Kandydaci (6 funkcji): `export_xml_archive`, `export_wordnet`,
 `parse_korba_xml`, `recover_tokens`, `write_json_paragraphs`,
@@ -4350,8 +4384,12 @@ prostego parsowania do ElementTree. Uwzględnić REF-114/115/119/120.
 
 ### REF-163 — przekształcenia zagnieżdżonych struktur Stage 00b
 
-- [ ] Przetestować operacje na zagnieżdżonych kolumnach Arrow lub Polars
+- [x] Przetestować operacje na zagnieżdżonych kolumnach Arrow lub Polars
   dla generycznej części spłaszczania i składania struktur 00b.
+  (Pomiar 50 tys. obiektów JSON: `lifted_tables.spread_object` 0,133 s
+  vs `json.loads` + Arrow `struct_field` + serializacja TSV 0,116 s,
+  bez obsługi rozróżnienia brak klucza vs `null`/`""`/`{}`/`[]`.
+  Zachowano `lifted_tables`.)
 
 Kandydaci (8 funkcji): `spread_list`, `spread_labelled`, `spread_features`,
 `spread_object`, `join_labelled`, `join_features`, `join_list`,
@@ -4368,8 +4406,12 @@ na podstawie rzeczywistego wpływu na dalsze etapy.
 
 ### REF-164 — wektorowe operacje tekstowe i długość wspólnego prefiksu
 
-- [ ] Zmierzyć operacje tekstowe w PyArrow Compute oraz długość
+- [x] Zmierzyć operacje tekstowe w PyArrow Compute oraz długość
   wspólnego prefiksu przy użyciu `rapidfuzz.distance.Prefix.similarity`.
+  (`3ba82fe`: `pc.utf8_lower` niezgodne dla `İ`/`ΟΣ`; dodano szybką
+  ścieżkę Unicode NFC w `canonical_word` (1,46×, 0 różnic na całym
+  Unicode); `lcp_len` 22 ms vs `rapidfuzz` 9 ms na 200 tys. par —
+  zachowano stdlib Python.)
 
 Kandydaci (5 funkcji) w `core/morphology/functions.py`: `clean`,
 `clean_word`, `canonical_word`, `is_word`, `lcp_len`. Arrow oferuje
@@ -4387,8 +4429,11 @@ równoważne operacje po testach `test_canonical_word.py` i golden.
 
 ### REF-165 — indeks wyszukiwania tematów, afiksów i klityk
 
-- [ ] Po pomiarach AUD-07/21 porównać obecne wyszukiwanie kandydatów
+- [x] Po pomiarach AUD-07/21 porównać obecne wyszukiwanie kandydatów
   na morfemy z MARISA Trie oraz automatem Aho–Corasick.
+  (Pomiar 150 tys. tematów, 50 tys. zapytań, 238 890 trafień: `set`
+  0,039 s vs `marisa_trie` budowa 0,018 s + `prefixes` 0,027 s =
+  0,045 s. Zachowano `set` bez nowej zależności.)
 
 Kandydaci (3 funkcje): `find_filtered_chain` i `build_chain_configs`
 w `compound_detection/functions.py` oraz `match_clitic` w
@@ -4405,8 +4450,11 @@ CPython 3.14 na Linuksie; wybór uzależnić od pomiarów.
 
 ### REF-166 — gotowe operacje grafowe dla rodzin i zależności
 
-- [ ] Porównać własne operacje grafowe z dostępnymi implementacjami
+- [x] Porównać własne operacje grafowe z dostępnymi implementacjami
   Union-Find, spójnych składowych i sortowania topologicznego.
+  (`be2978c`: wdrożono `graphlib.TopologicalSorter` ze stdlib w
+  `runner/constants.py:validate_stage_specs`; zachowano prosty
+  Union-Find w `manual_segmentations/functions.py`.)
 
 Kandydaci (3 funkcje): `manual_segmentations/functions.lemma_families`,
 `runner/functions.execute`, `RunLedger.check_dependencies`. Dla rodzin
@@ -4424,8 +4472,10 @@ i czytelności obecnego Union-Find pozostawienie go jest uzasadnione.
 
 ### REF-167 — gotowe mechanizmy buforowania i równoległości
 
-- [ ] Sprawdzić użycie `Executor.map(buffersize=..., chunksize=...)`
+- [x] Sprawdzić użycie `Executor.map(buffersize=..., chunksize=...)`
   z Python 3.14 oraz natywnego przetwarzania Arrow w pipeline.
+  (`d51a6d7`: dodano `buffersize` (domyślnie `workers * 2`) w
+  `core/parallel.py:parallel_map` z użyciem Python 3.14 `Executor.map`.)
 
 Kandydaci (2 funkcje): `core/parallel.parallel_map` i
 `pipeline/parsed_parquet.encode_batches`. Porównać bez ograniczeń

@@ -2,9 +2,10 @@
 
 import hashlib
 from operator import itemgetter
-from typing import TYPE_CHECKING, TextIO, cast
+from typing import TYPE_CHECKING, Any, TextIO, cast
 
 import pyarrow as pa
+import pyarrow.csv as pacsv
 import pyarrow.parquet as pq
 import yaml
 
@@ -19,6 +20,10 @@ from polmorfex.core.source_flags import (
     mask_from_csv,
 )
 from polmorfex.sources import compute_sha256
+
+YAML_DUMPER: type[yaml.CSafeDumper | yaml.SafeDumper] = getattr(
+    yaml, "CSafeDumper", yaml.SafeDumper
+)
 
 if TYPE_CHECKING:
     from collections.abc import (
@@ -54,7 +59,7 @@ def manifest_sha256(path: Path) -> str:
         if not manifest.is_file():
             continue
         try:
-            data = yaml.safe_load(manifest.read_text(encoding="utf-8"))
+            data = load_yaml(manifest.read_text(encoding="utf-8"))
         except OSError, yaml.YAMLError:
             continue
         if isinstance(data, dict):
@@ -84,12 +89,26 @@ def prepare_output_dir(output_dir: Path) -> Path:
     return summary_path
 
 
+def load_yaml(text: str) -> Any:  # noqa: ANN401
+    """Parse ``text`` using LibYAML ``CSafeLoader`` when available."""
+    if hasattr(yaml, "CSafeLoader"):
+        return yaml.load(text, Loader=yaml.CSafeLoader)
+    return yaml.safe_load(text)
+
+
+def dump_yaml(data: object) -> str:
+    """Serialize ``data`` with LibYAML ``CSafeDumper`` if available."""
+    return yaml.dump(
+        data,
+        Dumper=YAML_DUMPER,
+        sort_keys=False,
+        allow_unicode=True,
+    )
+
+
 def write_yaml(path: Path, data: Mapping[str, object]) -> None:
     """Write ``data`` to ``path`` as a YAML file."""
-    path.write_text(
-        yaml.safe_dump(dict(data), sort_keys=False, allow_unicode=True),
-        encoding="utf-8",
-    )
+    path.write_text(dump_yaml(dict(data)), encoding="utf-8")
 
 
 def write_summary_yaml(
@@ -155,9 +174,44 @@ def read_columns(
             yield pick(parts)
 
 
+def read_tsv_columns_arrow(
+    tsv_path: Path,
+    names: Sequence[str],
+) -> pa.Table:
+    """Read selected TSV columns as a PyArrow table of UTF-8 strings."""
+    header = read_tsv_header(tsv_path)
+    missing = [name for name in names if name not in header]
+    if missing:
+        msg = f"{tsv_path} lacks columns: {', '.join(missing)}"
+        raise ValueError(msg)
+    unique_names = list(dict.fromkeys(names))
+    parse_opts = pacsv.ParseOptions(
+        delimiter="\t",
+        quote_char=False,
+        double_quote=False,
+    )
+    convert_opts = pacsv.ConvertOptions(
+        include_columns=unique_names,
+        column_types=dict.fromkeys(unique_names, pa.string()),
+        strings_can_be_null=False,
+        null_values=[],
+    )
+    try:
+        return pacsv.read_csv(
+            tsv_path,
+            read_options=pacsv.ReadOptions(use_threads=True),
+            parse_options=parse_opts,
+            convert_options=convert_opts,
+        )
+    except pa.ArrowInvalid as exc:
+        msg = f"Malformed row in {tsv_path}: {exc}"
+        raise ValueError(msg) from exc
+
+
 def read_column_set(tsv_path: Path, column: str) -> set[str]:
     """Return the distinct values of one column."""
-    return {value for (value,) in read_columns(tsv_path, (column,))}
+    table = read_tsv_columns_arrow(tsv_path, (column,))
+    return set(cast("list[str]", table.column(column).to_pylist()))
 
 
 def require_order[T](
@@ -193,10 +247,10 @@ def read_key_value_map(
     tsv_path: Path, key_column: str, value_column: str
 ) -> dict[str, str]:
     """Map one column of a TSV file to another."""
-    return {
-        row[0]: row[1]
-        for row in read_columns(tsv_path, (key_column, value_column))
-    }
+    table = read_tsv_columns_arrow(tsv_path, (key_column, value_column))
+    keys = cast("list[str]", table.column(key_column).to_pylist())
+    values = cast("list[str]", table.column(value_column).to_pylist())
+    return dict(zip(keys, values, strict=True))
 
 
 LEMMA_INDEX_SCHEMA = pa.schema(

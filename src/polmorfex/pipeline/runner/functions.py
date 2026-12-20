@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 
 import yaml
 
-from polmorfex.core.io import locked_roots, stage_finalizer
+from polmorfex.core.io import load_yaml, locked_roots, stage_finalizer
 from polmorfex.core.source_flags import select_sources
 from polmorfex.pipeline.run_manifest import (
     RunLedger,
@@ -38,7 +38,7 @@ if TYPE_CHECKING:
 def load_source_config(path: Path) -> frozenset[str]:
     """Load a nonempty allowlist of source IDs from YAML."""
     try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = load_yaml(path.read_text(encoding="utf-8"))
     except yaml.YAMLError as exc:
         msg = f"Invalid YAML in {path}: {exc}"
         raise ValueError(msg) from exc

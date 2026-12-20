@@ -7,7 +7,7 @@ from contextlib import ExitStack
 from functools import partial
 from operator import itemgetter
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io import SampledTsvWriter, read_column_set, sample_path_of
@@ -24,14 +24,23 @@ from polmorfex.pipeline.bucket_spill import (
     spill_name,
     write_bucket_payloads,
 )
-from polmorfex.pipeline.parsed_sources import parsed_word_inputs
+from polmorfex.pipeline.parsed_parquet import (
+    HINTS,
+    decode_links,
+    decode_nested,
+)
+from polmorfex.pipeline.parsed_sources import parsed_word_batch_inputs
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Iterable, Iterator
 
+    import pyarrow as pa
+
+    from polmorfex.pipeline.parsed_parquet import ArrowList, BatchReader
     from polmorfex.pipeline.types import Detail, Key, Outside
     from polmorfex.pipeline.word_relations import WordRelationsOptions
     from polmorfex.readers import Entry, EntryReader
+    from polmorfex.readers.base.entry import Analysis, Relation
 from polmorfex.pipeline.relations.constants import (
     FLUSH_PAIRS,
     PART_SEPARATOR,
@@ -88,6 +97,132 @@ def entry_details(entry: Entry) -> Iterator[Detail]:
             if relation.relation in SYMMETRIC:
                 word, other = sorted((word, other))
             yield word, other, relation.relation, relation.source
+
+
+def _record_batch_formations(
+    batch: pa.RecordBatch, row_words: list[str | None], keys: set[Key]
+) -> None:
+    """Add derivation relations from ``formation`` to ``keys``."""
+    formations = cast("list[str]", batch["formation"].to_pylist())
+    for word, formation_col in zip(row_words, formations, strict=True):
+        if not word or not formation_col:
+            continue
+        for formation in filter(None, formation_col.split("|")):
+            for part in formation.split(MORPH_SEPARATOR):
+                base = (
+                    "" if part.startswith("-") or part.endswith("-") else part
+                )
+                if (base := canonical_word(base)) and base != word:
+                    keys.add((word, base, "derivation"))
+
+
+def _record_batch_links(
+    batch: pa.RecordBatch, row_words: list[str | None], keys: set[Key]
+) -> None:
+    """Add explicit ``links`` relations from ``batch`` to ``keys``."""
+    links_iter = decode_links(cast("ArrowList", batch["links"]))
+    for keep_word, links in zip(row_words, links_iter, strict=True):
+        if keep_word is None or not links:
+            continue
+        for raw_word, raw_other, relation in links:
+            w = canonical_word(raw_word)
+            other = canonical_word(raw_other)
+            if w and other and w != other:
+                if relation in SYMMETRIC:
+                    w, other = sorted((w, other))
+                keys.add((w, other, relation))
+
+
+def _record_batch_analyses(
+    batch: pa.RecordBatch, row_words: list[str | None], keys: set[Key]
+) -> None:
+    """Add analysis inflection relations from ``batch`` to ``keys``."""
+    forms = cast("list[str]", batch["form"].to_pylist())
+    analyses_iter = cast(
+        "Iterable[tuple[Analysis, ...]]",
+        decode_nested(HINTS["analyses"], batch["analyses"]),
+    )
+    for word, form, analyses in zip(
+        row_words, forms, analyses_iter, strict=True
+    ):
+        if not word or not analyses:
+            continue
+        for analysis in analyses:
+            if analysis.form in {"", form}:
+                lemma = canonical_word(analysis.lemma)
+                if lemma and lemma != word:
+                    keys.add((word, lemma, "inflection"))
+
+
+def _record_batch_details(batch: pa.RecordBatch, details: set[Detail]) -> None:
+    """Add source-named relation ``details`` from ``batch``."""
+    rels_iter = cast(
+        "Iterable[tuple[Relation, ...]]",
+        decode_nested(HINTS["relations"], batch["relations"]),
+    )
+    for rels in rels_iter:
+        for relation in rels:
+            w = canonical_word(relation.word)
+            other = canonical_word(relation.other)
+            if relation.relation and w and other and w != other:
+                if relation.relation in SYMMETRIC:
+                    w, other = sorted((w, other))
+                details.add((w, other, relation.relation, relation.source))
+
+
+def record_batch_relations(
+    batch: pa.RecordBatch, keys: set[Key], details: set[Detail]
+) -> None:
+    """Extract relation ``keys`` and ``details`` directly from Arrow."""
+    names = set(batch.schema.names)
+    words = cast("list[str]", batch["form_key"].to_pylist())
+    lemmas = (
+        cast("list[str]", batch["lemma_key"].to_pylist())
+        if "lemma_key" in names
+        else None
+    )
+    pos_col = (
+        cast("list[str]", batch["pos"].to_pylist()) if "pos" in names else None
+    )
+    row_words: list[str | None] = [None] * batch.num_rows
+    for idx, word in enumerate(words):
+        if pos_col is not None and pos_col[idx].startswith("aglt"):
+            continue
+        row_words[idx] = word
+        lemma = lemmas[idx] if lemmas is not None else ""
+        if word and lemma and lemma != word:
+            keys.add((word, lemma, "inflection"))
+    if "analyses" in names:
+        _record_batch_analyses(batch, row_words, keys)
+    if "formation" in names:
+        _record_batch_formations(batch, row_words, keys)
+    if "links" in names:
+        _record_batch_links(batch, row_words, keys)
+    if "relations" in names:
+        _record_batch_details(batch, details)
+
+
+def spill_batches(
+    directory: Path, item: tuple[int, tuple[str, BatchReader]]
+) -> None:
+    """Read Arrow batches of one source and flush relation keys."""
+    number, (source_id, reader) = item
+    with gc_disabled():
+        keys: set[Key] = set()
+        details: set[Detail] = set()
+        flushed = 0
+        for batch in reader():
+            record_batch_relations(batch, keys, details)
+            if len(keys) >= FLUSH_PAIRS:
+                dump(
+                    directory,
+                    spill_name(number, flushed, source_id),
+                    keys,
+                    details,
+                )
+                flushed += 1
+                keys, details = set(), set()
+        dump(directory, spill_name(number, flushed, source_id), keys, details)
 
 
 def dump(
@@ -232,12 +367,13 @@ def build_relations(
 ) -> Relations:
     """Write ``relations.tsv`` for the words of Stage 01."""
     output_dir = opts.output_dir
-    inputs = parsed_word_inputs(
+    inputs = parsed_word_batch_inputs(
         opts.parsed_sources_dir,
         workers,
         columns=(
             "form",
-            "lemma",
+            "form_key",
+            "lemma_key",
             "pos",
             "formation",
             "links",
@@ -255,7 +391,7 @@ def build_relations(
     with tempfile.TemporaryDirectory(dir=output_dir) as name:
         tmp = Path(name)
         for _ in parallel_map(
-            partial(spill, tmp), list(enumerate(inputs)), workers
+            partial(spill_batches, tmp), list(enumerate(inputs)), workers
         ):
             pass
         return merge_relation_buckets(

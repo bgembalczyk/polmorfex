@@ -3,8 +3,7 @@
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-import yaml
-
+from polmorfex.core.io import dump_yaml
 from polmorfex.core.io.constants import RUN_MANIFEST_FILENAME
 from polmorfex.core.paths import SUMMARY_FILENAME
 from polmorfex.pipeline.run_manifest.constants import (
@@ -142,10 +141,7 @@ class RunLedger:
         summary_path = pending / SUMMARY_FILENAME
         summary = read_yaml(summary_path)
         summary["pipeline_sources"] = sorted(self.source_manifests)
-        summary_path.write_text(
-            yaml.safe_dump(summary, allow_unicode=True, sort_keys=False),
-            encoding="utf-8",
-        )
+        summary_path.write_text(dump_yaml(summary), encoding="utf-8")
         payload = self._expected(index)
         if index == 0:
             files = raw_files(summary)
@@ -163,8 +159,7 @@ class RunLedger:
             "execution": {"workers": spec.workers},
         }
         (pending / RUN_MANIFEST_FILENAME).write_text(
-            yaml.safe_dump(manifest, sort_keys=False, allow_unicode=True),
-            encoding="utf-8",
+            dump_yaml(manifest), encoding="utf-8"
         )
 
     def published(self, index: int) -> None:

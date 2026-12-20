@@ -37,6 +37,12 @@ def canonical_word(value: str) -> str:
     if the value holds no letter. Joiners of the later tables stay in
     the key; Stage 01 removes those words as ``reserved_character``.
     """
+    if (
+        value.isalpha()
+        and value.islower()
+        and unicodedata.is_normalized("NFC", value)
+    ):
+        return value
     word = clean_word(value)
     if not is_word(word):
         return ""

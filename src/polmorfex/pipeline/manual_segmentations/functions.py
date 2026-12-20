@@ -5,10 +5,8 @@ from contextlib import ExitStack
 from functools import partial
 from typing import TYPE_CHECKING, Any
 
-import yaml
-
 from polmorfex.core.constants import EMPTY_CELL
-from polmorfex.core.io import SampledTsvWriter, sample_path_of
+from polmorfex.core.io import SampledTsvWriter, load_yaml, sample_path_of
 from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.core.paths import SUMMARY_FILENAME
 from polmorfex.core.sampling import in_canary_sample
@@ -136,7 +134,7 @@ def boundary_tables(parsed_sources_dir: Path) -> dict[str, Path]:
     if not summary_path.is_file():
         msg = f"Stage 00c summary is missing: {summary_path}"
         raise ValueError(msg)
-    tables = yaml.safe_load(summary_path.read_text(encoding="utf-8"))["tables"]
+    tables = load_yaml(summary_path.read_text(encoding="utf-8"))["tables"]
     return {
         source: parsed_sources_dir / tables[source]["path"]
         for source in sorted(
