@@ -1547,193 +1547,133 @@ Analiza (stan `HEAD` po `df7c03f`):
 - Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src
   tests`, `pytest`.
 
-### REF-30 — czytelność `segmentation_summary` i `segmentation_result` (etap 03b)
+### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
-Zgłoszone przez użytkownika 2026-12-20 w trakcie ręcznego przeglądu kodu.
-Użytkownik nie ma gotowego rozwiązania; **przed kodem wybrać wariant**
-(patrz „Do rozstrzygnięcia”).
+Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
+`3a50362`, w tym 84 definicje oznaczone `@dataclass`. Sprawdzono drzewo
+AST (definicje, pola, metody, adnotacje argumentów i wyników, wywołania
+konstruktorów), użycie pól i funkcji w kodzie oraz miejsca importu w
+`src/` i `tests/`. Przejrzano również klasy już posiadające metody,
+ponieważ część ich zachowania nadal realizują funkcje lub inne klasy.
+W `tests/` nie ma własnych dataclassów.
 
-- [ ] Uprościć `segmentation_summary` i `segmentation_result` w
-  `src/polmorfex/pipeline/derivational_segmentation/functions.py`, tak
-  żeby nie zwracały dużych, trudnych do przeczytania obiektów.
+Wspólne ustalenia dla REF-30, REF-31 i REF-35..REF-94.
 
-Analiza (stan `HEAD` po `df7c03f`; `functions.py:392` i `:435`):
+- Fabryki tworzące obiekt z plików lub innych danych umieszczać w jego
+  klasie jako `@classmethod`. Operacje na stanie obiektu umieszczać
+  w metodach instancji. Zachować `@dataclass`, w tym dotychczasowe
+  `frozen`, `slots`, wartości domyślne i typy pól, chyba że osobno
+  uzgodniono zmianę reprezentacji.
+- Przypisać metodę właścicielowi danych. Funkcje działające na całej
+  kolekcji obiektów, generyczne algorytmy i operacje I/O wspólne dla
+  różnych typów mogą zostać funkcjami. Funkcje wejściowe etapów z
+  `@atomic_stage` nadal są punktami wejścia potoku.
+- Przed migracją sprawdzić importy z `__init__.py`, wywołania spoza
+  pakietu i cele `monkeypatch` w testach. Aktualizować wywołania w tym
+  samym commicie. Zachować dotychczasowe publiczne API (w razie
+  potrzeby delegująca funkcja), także dla trybu użycia bez runnera.
+- W przypadku cyklu importów oddzielić rzeczywiście wspólne funkcje
+  pomocnicze lub rozdzielić klasy na pliki zgodnie z konwencją
+  REF-17..REF-24. Nie przenosić importów do ciał metod wyłącznie celem
+  ukrycia cyklu. Unikać przenoszenia całej funkcji do klasy, jeśli
+  większość operacji dotyczy kilku niezależnych obiektów.
+- Do zachowania: kolejność i bajty TSV/Parquet/JSONL, próbek oraz
+  `SUMMARY.yaml` (w tym wersji publicznej), komunikaty CLI, pola
+  wyników, domyślne konfiguracje, strumieniowanie, bezpieczeństwo
+  ścieżek, maski źródeł i kolejność operacji atomowych. Manifesty
+  przebiegu zawierają odcisk kodu, więc po refaktoryzacji odcisk sam
+  w sobie będzie inny.
+- Każde zadanie realizować osobno, a większe zadania etapami.
+  Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `pytest` oraz porównanie odpowiedniego etapu w tymczasowych
+  katalogach przed i po zmianie (pełne wejście, jeśli dostępne).
+  Przy wspólnym kodzie `core/`, źródłach lub runnerze sprawdzić także
+  pełny przebieg lub odpowiednie zależne etapy. Commit kodu i wiki
+  zgodnie z `AGENTS.md`.
 
-- `segmentation_summary(ctx)` (ok. 40 linii) buduje jeden zagnieżdżony
-  `dict[str, object]` do `SUMMARY.yaml`: 9 kluczy najwyższego
-  poziomu, w tym sekcja `tables` (9 stałych pozycji plus podsumowania
-  morfów). Wewnątrz jest też
-  kilkuwierszowy opis prozą wpisany w literał słownika, a wartości mieszają
-  liczby, liczniki i podsumowania tabel. Typ wyniku `dict[str, object]`
-  nic nie mówi o zawartości, a `mypy` nie sprawdzi kluczy.
-- `segmentation_result(ctx, elapsed)` (ok. 20 linii) tworzy
-  `DerivationalSegmentationResult` o 14 polach (3 ścieżki TSV, 3 liczby
-  słów, 4 słowniki liczników, `morphs`, `summary_path`, czas). Te same
-  liczniki są także w `SUMMARY.yaml`, więc obie funkcje wyciągają
-  z `ctx` to samo dwa razy.
-- Obie przyjmują cały `SegmentationContext` (10 pól:
-  `out`, `summary_path`, `tables`, `alternations`, `wfn_bases`,
-  `deferred`, `morph_counts`, `morph_summaries`, `interfixes_summary`,
-  `counts`), który istnieje tylko po to, żeby te dwie funkcje go
-  dostały (`dataclasses.py:98`). Funkcja `segment_derivations` składa
-  go na końcu ze zmiennych lokalnych.
-- Wynik jest używany w trzech miejscach: `cli/commands.py:196`
-  (`cmd_segment_derivations` czyta wszystkie 14 pól, żeby wypisać podsumowanie),
-  `pipeline/runner/dataclasses.py:73` (tylko typ) i
-  `tests/test_derivational_segmentation.py`. Zmiana pól wyniku dotyka
-  więc CLI i testów, a zmiana kluczy `SUMMARY.yaml` dotyka konsumentów
-  tego pliku i może zmienić bajty wyniku etapu.
-- Podobny układ mają też `compound_summary` / `compound_detection_result`
-  (`compound_detection/functions.py:533,562`) i `inflection_summary`
-  (z `# noqa: PLR0913`, `inflectional_segmentation/functions.py:880`) /
-  `inflection_result`. Wybrane tu rozwiązanie warto potem rozważyć dla
-  nich (osobne issue, nie w tej sesji).
+Decyzja użytkownika z 2026-12-20 — każda klasa ma własny numer,
+niezależny zakres, zależności i weryfikację. Rozdzielono wszystkie
+60 klas z audytu oraz dwa wcześniej rozważane nowe obiekty (zadania
+warunkowe). Dotychczasowe numery REF-30, REF-31 i REF-35–49 pozostają
+przy jednej klasie z dawnej grupy; dodatkowe zadania to REF-50–94.
+Wcześniejszy pełny opis decyzji i analizy jest w historii Git
+(`94d354f`). Numery linii odnoszą się do kodu z tamtego audytu.
 
-Do rozstrzygnięcia (warianty, od najmniejszej do największej zmiany):
+Kolejność zalecana, z uwzględnieniem zależności
 
-  1. **Podział na sekcje.** `segmentation_summary` składa wynik z kilku
-     małych funkcji (`words_section`, `linguistic_section`,
-     `tables_section`), a opis prozą idzie do stałej w `constants.py`.
-     Typy i wynik bez zmian; `SUMMARY.yaml` identyczny bajt w bajt.
-     Najbezpieczniejszy; nie zmniejsza liczby pól wyniku.
-  2. **Typowane podsumowanie.** Zamiast `dict[str, object]` zwracać
-     małe dataclassy (`WordCounts`, `TableSummaries`), a słownik do YAML
-     robić jednym `asdict`/`to_mapping`. `SegmentationCounts` już istnieje
-     i jest współdzielony przez summary i result; rozszerzyć go zamiast
-     powtarzać liczniki. Wynik `DerivationalSegmentationResult` może
-     wtedy zawierać `counts: SegmentationCounts` zamiast 6 osobnych pól.
-  3. **Bez `SegmentationContext`.** Funkcje przyjmują tylko to, czego
-     używają (np. `counts`, `tables`, `deferred`), a kontekst znika.
-     Można łączyć z 1 lub 2.
+- 03d po REF-32 — REF-31 → REF-50 → REF-51 → REF-52 → REF-53.
+- 03b — REF-54 → REF-36 → REF-55 (warunkowo) → REF-56 → REF-57 → REF-58 → REF-59 → REF-30 → REF-60.
+- 03c — REF-35 → REF-61 → REF-62 → REF-63 → REF-64 → REF-65 → REF-66 → REF-67.
+- 02 — REF-68 → REF-37 → REF-38 → REF-69 → REF-70 (warunkowo) → REF-71 → REF-72 → REF-73.
+- 04 po REF-34 — REF-40 → REF-84 → REF-74 → REF-75 → REF-76 → REF-77 → REF-78 → REF-79 → REF-80 → REF-81 → REF-82 → REF-83 → REF-85 → REF-86 → REF-39 → REF-87 (warunkowo) → REF-88.
+- 01 — REF-42 → REF-89 (warunkowo).
+- Źródła i 00b/00c — REF-43 → REF-90 → REF-44 → REF-91 → REF-45 → REF-92.
+- Niezależne mniejsze zadania — REF-41 → REF-46 (warunkowo) → REF-47 → REF-93 → REF-48 → REF-49 → REF-94.
+  Adnotacja wymaga wcześniejszego REF-33. W obrębie grupy można
+  zmieniać kolejność prac o niezależnych zależnościach.
 
-  Uwaga 2026-12-20: użytkownik zaproponował w REF-31 dla etapu 03d inny
-  kierunek, czyli przeróbkę na metody klas. Rozstrzygnąć oba issue razem,
-  żeby 03b i 03d miały tę samą konwencję.
+Mapa dawnych zadań na pojedyncze klasy (stan przed podziałem `94d354f`)
 
-  Pierwotne zalecenie (sprzed decyzji REF-31): zacząć od 1 + 3.
-  Po decyzji o metodach klas zastosować tę konwencję również w 03b;
-  REF-36 rozszerza zadanie o zbieranie, sortowanie i zapis cięć.
-  Zachować dotychczasowe pola publicznego wyniku i CLI.
-
-- Do zachowania: `SUMMARY.yaml` etapu 03b i wszystkie jego tabele
-  identyczne bajt w bajt (`cmp` przed i po na wyniku `segment-derivations`
-  dla pełnych danych albo na danych testowych); wyjście
-  `cmd_segment_derivations` bez zmian. Przy wariancie 2 zmiana pól
-  wyniku wymaga aktualizacji CLI i testów w tej samej sesji.
-- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src
-  tests`, `pytest`. Etap 03b można uruchomić osobno, nie trzeba całego
-  potoku.
-- Wiki: jeśli `agents/wiki/` opisuje strukturę `SUMMARY.yaml` etapu 03b,
-  uzupełnić (osobny commit przez `git -C agents`).
-
-### REF-31 — dataclassy etapu 03d jako prawdziwe klasy z metodami
-
-Zgłoszone przez użytkownika 2026-12-20 w trakcie ręcznego przeglądu kodu.
-**Decyzja użytkownika (2026-12-20):** połączyć dataclassy z funkcjami,
-które na nich operują, w prawdziwe klasy z metodami (zamiast funkcji
-zwracających duże, nieczytelne obiekty), i zrobić tak samo dla
-`build_contexts`. Zrobić **po REF-32** (ten sam plik `dataclasses.py`).
-To ta sama uwaga co w REF-30 (etap 03b); patrz „Związek z REF-30”.
-
-- [ ] `open_tables` (`functions.py:665`) → metoda klasy `OutputTables`.
-- [ ] `load_inflection_inputs` (`functions.py:719`) → metoda klasy
-  `InflectionInputs`.
-- [ ] `build_contexts` (`functions.py:768`) → metoda klasy (kandydat:
-  `ProcessingContext`), bez zwracania 5-elementowej krotki.
-- [ ] `inflection_summary` (`functions.py:880`) → metody klas, bez
-  `# noqa: PLR0913`.
-- [ ] `inflection_result` (`functions.py:953`) → metoda klasy
-  `InflectionalSegmentationResult`.
-- [ ] Pozostałe funkcje z `functions.py`, które przyjmują te klasy jako
-  argument (patrz „Funkcje do przeniesienia”), też stają się metodami.
-
-Analiza (stan `HEAD` po `f22a3c7`; `functions.py` ma 1049 linii):
-
-- Dane i logika są dziś rozdzielone: klasy w `dataclasses.py` to same
-  pola (`InflectionInputs` 10 pól, `OutputTables` 7, `BuildCounters`
-  z jedną metodą `record_morph`, `ProcessingContext` z fabryką
-  `for_proper_names`, `InflectionalSegmentationResult` 28 pól), a
-  operujące na nich funkcje leżą obok w `functions.py`.
-- `open_tables(stack, out, public_sources)` ręcznie wylicza 7 tabel
-  z lokalną funkcją `table(...)`: to fabryka `OutputTables`.
-- `load_inflection_inputs(opts)` czyta pliki Stage 02, buduje
-  paradygmaty, zbiór aktywnych słów i listy par cytowania, po czym składa
-  `InflectionInputs`: to fabryka `InflectionInputs`.
-- `build_contexts(inputs, opts, tables, counters)` oblicza prefiksy,
-  klityki, rdzenie i cięcia bazowe, składa dwa `ProcessingContext`
-  (zwykły i dla nazw własnych) i zwraca **krotkę 5 elementów**: dwa
-  konteksty oraz prefiksy, `cond_clitics` i `person_clitics` — te trzy
-  ostatnie służą tylko do `SUMMARY.yaml`. `segment_inflections`
-  rozpakowuje krotkę i przekazuje dalej. Po przeróbce dane do podsumowania
-  mają być polami klasy (np. `prefixes`, `cond_clitics`, `person_clitics`
-  w kontekście), nie wartościami z krotki.
-- `inflection_summary` przyjmuje **10 argumentów nazwanych** (`out`,
-  `infl_path`, `inputs`, `prefixes`, `cond_clitics`, `person_clitics`,
-  `tables`, `counters`, `count_summaries`, `removed_urls_summary`;
-  stąd `# noqa: PLR0913`) i zwraca jeden zagnieżdżony `dict[str, object]`
-  z sekcjami `upstream_stage`, `discovered_*`, `stats` (14 pozycji),
-  `tables`, `deferred`, `linguistic`, `removed`. Każda sekcja zależy od
-  innej klasy, więc rozpada się na metody tych klas.
-- `inflection_result` przepisuje pole po polu z `tables` i `counters` do
-  28-polowego `InflectionalSegmentationResult`. Obiekt czyta
-  `cmd_segment_inflections` (19 odwołań `result.*`), a używają go też
-  `pipeline/runner/stage_tasks.py`, `tests/test_inflectional_segmentation.py`
-  i `tests/test_golden.py`.
-
-Funkcje do przeniesienia (stan `f22a3c7`; numery linii `functions.py`):
-
-| Klasa | Funkcje, które ją przyjmują |
+| Dawne issue | Issue po podziale |
 | --- | --- |
-| `ProcessingContext` | `write_propagated` (`:460`), `record_segmentation` (`:512`), `process_pair` (`:552`), `process_uninflected_identities` (`:623`) |
-| `BuildCounters` | `record_clean_counters` (`:485`), `write_count_tables` (`:838`) |
-| `OutputTables` | `open_tables` (`:665`), `build_contexts` (`:768`), `inflection_summary` (`:880`), `inflection_result` (`:953`) |
-| `InflectionInputs` | `load_inflection_inputs` (`:719`), `build_contexts`, `process_all` (`:816`), `inflection_summary` |
+| REF-30 | REF-59 (`SegmentationCounts`), REF-30 (`SegmentationContext`), REF-60 (`DerivationalSegmentationResult`) |
+| REF-31 | REF-31 (`OutputTables`), REF-50 (`InflectionInputs`), REF-51 (`BuildCounters`), REF-52 (`ProcessingContext`), REF-53 (`InflectionalSegmentationResult`) |
+| REF-35 | REF-35 (`BoundaryAcc`), REF-61 (`Boundaries`), REF-62 (`WordIndex`), REF-63 (`ChainConfig`), REF-64 (`CompoundPaths`), REF-65 (`CompoundRows`), REF-66 (`MorphologyData`), REF-67 (`CompoundDetectionResult`) |
+| REF-36 | REF-54 (`Pair`), REF-36 (`CutSets`), REF-55 (`SegmentationTables`), REF-56 (`SortContext`), REF-57 (`SortedOutputs`), REF-58 (`DeferredSummaries`) |
+| REF-37 | REF-68 (`QualifiedSplit`), REF-37 (`PartitionedRelations`) |
+| REF-38 | REF-38 (`PairAccumulator`), REF-69 (`PairAnnotations`), REF-70 (`CollectedInflections`), REF-71 (`WrittenRelationTables`), REF-72 (`RunSummary`), REF-73 (`WordRelationsResult`) |
+| REF-39 | REF-86 (`InflSegRow`), REF-39 (`UpstreamContext`), REF-87 (`WrittenMorphTables`), REF-88 (`MorphInventoryResult`) |
+| REF-40 | REF-40 (`RecordContext`), REF-74 (`PrefixStats`), REF-75 (`SuffixStats`), REF-76 (`InterfixStats`), REF-77 (`SeparatorStats`), REF-78 (`CliticStats`), REF-79 (`EndingStats`), REF-80 (`StemStats`), REF-81 (`DerivPosIndex`), REF-82 (`DerivationalSplits`), REF-83 (`TypedSpan`), REF-84 (`WordRecord`), REF-85 (`RoleStats`) |
+| REF-41 | REF-41 (`Annotation`) |
+| REF-42 | REF-42 (`MergedWords`), REF-89 (`WordsResult`) |
+| REF-43 | REF-43 (`SourceFile`), REF-90 (`SourceManifest`) |
+| REF-44 | REF-44 (`SourceInput`) |
+| REF-45 | REF-91 (`Record`), REF-45 (`RawSource`), REF-92 (`Reshape`) |
+| REF-46 | REF-46 (`Input`) |
+| REF-47 | REF-47 (`TableInfo`), REF-93 (`TsvSampling`) |
+| REF-48 | REF-48 (`FilterRule`) |
+| REF-49 | REF-49 (`PipelineOptions`), REF-94 (`StageSpec`) |
 
-  Numery i przypisania sprawdzić przy pracy (to zrzut z `f22a3c7`);
-  każdą funkcję przenosić do klasy, której stan faktycznie zmienia lub
-  czyta najwięcej. Funkcje czysto pomocnicze (np. `base_stem`,
-  `match_clitic`, `peel_clitics`) zostają wolnymi funkcjami.
+### REF-30 — `SegmentationContext`
 
-Zakres i kolejność (każdy krok to osobna sesja, jak przy REF-14):
+- [ ] Rozszerzyć klasę `SegmentationContext` w
+  `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
 
-  1. `OutputTables.open(stack, out, public_sources)` zamiast
-     `open_tables`.
-  2. `InflectionInputs.load(opts)` zamiast `load_inflection_inputs`.
-  3. Metody `BuildCounters` i `ProcessingContext`: przeniesienie funkcji
-     z tabeli wyżej (`record_clean_counters`, `write_count_tables`,
-     `write_propagated`, `record_segmentation`, `process_pair`,
-     `process_uninflected_identities`).
-  4. `build_contexts` jako fabryka (np. `ProcessingContext.build(...)`),
-     bez krotki; `process_all` jako metoda tej samej klasy lub
-     `InflectionInputs`.
-  5. Podsumowanie: metody sekcji (`InflectionInputs.upstream_summary`,
-     `BuildCounters.stats_summary`, `OutputTables.summary`), usunięcie
-     `inflection_summary` wraz z `# noqa: PLR0913`.
-  6. `InflectionalSegmentationResult.from_run(...)` zamiast
-     `inflection_result`; odhaczyć REF-31, zaktualizować wiki.
+Zależności — REF-59, REF-58, REF-56.
 
-- Konwencja projektu: klasy leżą w `dataclasses.py` pakietu (jak w
-  REF-14..REF-24), więc metody dodajemy tam, a `functions.py` traci
-  przenoszone funkcje. Jeśli `dataclasses.py` urośnie za bardzo, rozdzielić
-  na jeden plik na klasę (konwencja z REF-17..REF-19); nie robić tego z
-  góry. Usunięte nazwy (`open_tables`, `load_inflection_inputs`,
-  `inflection_summary`, `inflection_result`, `build_contexts` itd.) są w
-  `inflectional_segmentation/__init__.py` (importy i `__all__`); usunąć
-  je stamtąd. Poza pakietem nikt ich nie importuje (stan `f22a3c7`;
-  sprawdzić `grep -rn` na każdą przenoszoną nazwę w `src` i `tests`).
-- Związek z REF-30: tu decyzja zapadła — metody klas. Ta sama konwencja
-  ma objąć etap 03b (`SegmentationContext`, `segmentation_summary`,
-  `segmentation_result`); w REF-30 wariant 2/3 (typowane klasy, bez
-  kontekstu) jest z nią zgodny. Etap 03c (`compound_summary`,
-  `compound_detection_result`) — osobne issue po 03b i 03d.
-- Do zachowania: `SUMMARY.yaml` etapu 03d i wszystkie jego tabele
-  identyczne bajt w bajt (`cmp` przed i po), kolejność kluczy w
-  `SUMMARY.yaml` bez zmian, wyjście `cmd_segment_inflections` bez zmian,
-  pola `InflectionalSegmentationResult` bez zmian.
-- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src
-  tests`, `pytest`; etap 03d można uruchomić osobno.
-- Wiki: jeśli `agents/wiki/` opisuje układ pakietu etapu 03d,
-  uzupełnić (osobny commit przez `git -C agents`).
+- `segmentation_summary` (`functions.py:392`) zwraca duży
+  słownik do YAML, a `SegmentationContext` ma 10 pól używanych
+  podczas składania podsumowania i wyniku.
+- Przenieść składanie sekcji do `SegmentationContext.summary`,
+  korzystając z metod liczników, odłożonych tabel i writerów.
+  Zachować typy wyjściowych danych i dokładną kolejność
+  kluczy/tabel, a opis etapu wydzielić do istniejących stałych.
+- Ograniczyć kontekst do rzeczywiście współdzielonego stanu,
+  bez kolejnego pośredniego obiektu. Nie dublować liczników
+  ani podsumowań. Zmienić wywołanie `write_summary_yaml`;
+  składanie publicznego wyniku ma osobne issue.
+
+Weryfikacja — `test_derivational_segmentation.py`, `test_golden.py` (03b),
+identyczne TSV, `SUMMARY.yaml` i CLI.
+
+### REF-31 — `OutputTables`
+
+- [ ] Rozszerzyć klasę `OutputTables` w
+  `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py`.
+
+Zależności — REF-32.
+
+- `functions.py:665` (`open_tables`) otwiera siedem writerów w
+  `ExitStack`. Przenieść fabrykę jako `OutputTables.open`.
+- Wydzielić metody podsumowujące własne tabele z
+  `inflection_summary` (880), w tym tabele aktywne, kolejkę
+  non-alpha i alternacje. Zachować kolejność tabel i kluczy.
+- Wywołać fabrykę w `segment_inflections`; aktualizować istniejącą
+  funkcję podsumowania, aby korzystała z metod. Liczniki i wejścia
+  będą przenoszone w osobnych zadaniach.
+
+Weryfikacja — `test_inflectional_segmentation.py`, `test_golden.py` (03d),
+identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-32 — stałe z `inflectional_segmentation/dataclasses.py` do `constants.py` (etap 03d)
 
@@ -1887,507 +1827,1130 @@ Analiza (stan `HEAD` po `1522e9d`):
 - Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src
   tests`, `pytest`.
 
-### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
-
-Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
-`3a50362`, w tym 84 definicje oznaczone `@dataclass`. Sprawdzono drzewo
-AST (definicje, pola, metody, adnotacje argumentów i wyników, wywołania
-konstruktorów), użycie pól i funkcji w kodzie oraz miejsca importu w
-`src/` i `tests/`. Przejrzano również klasy już posiadające metody,
-ponieważ część ich zachowania nadal realizują funkcje lub inne klasy.
-W `tests/` nie ma własnych dataclassów.
-
-Wspólne ustalenia dla REF-35..REF-49:
-
-- Fabryki tworzące obiekt z plików lub innych danych umieszczać w jego
-  klasie jako `@classmethod`. Operacje na stanie obiektu umieszczać
-  w metodach instancji. Zachować `@dataclass`, w tym dotychczasowe
-  `frozen`, `slots`, wartości domyślne i typy pól, chyba że osobno
-  uzgodniono zmianę reprezentacji.
-- Przypisać metodę właścicielowi danych. Funkcje działające na całej
-  kolekcji obiektów, generyczne algorytmy i operacje I/O wspólne dla
-  różnych typów mogą zostać funkcjami. Funkcje wejściowe etapów z
-  `@atomic_stage` nadal są punktami wejścia potoku.
-- Przed migracją sprawdzić importy z `__init__.py`, wywołania spoza
-  pakietu i cele `monkeypatch` w testach. Aktualizować wywołania w tym
-  samym commicie. Zachować dotychczasowe publiczne API (w razie
-  potrzeby delegująca funkcja), także dla trybu użycia bez runnera.
-- W przypadku cyklu importów oddzielić rzeczywiście wspólne funkcje
-  pomocnicze lub rozdzielić klasy na pliki zgodnie z konwencją
-  REF-17..REF-24. Nie przenosić importów do ciał metod wyłącznie celem
-  ukrycia cyklu. Unikać przenoszenia całej funkcji do klasy, jeśli
-  większość operacji dotyczy kilku niezależnych obiektów.
-- Do zachowania: kolejność i bajty TSV/Parquet/JSONL, próbek oraz
-  `SUMMARY.yaml` (w tym wersji publicznej), komunikaty CLI, pola
-  wyników, domyślne konfiguracje, strumieniowanie, bezpieczeństwo
-  ścieżek, maski źródeł i kolejność operacji atomowych. Manifesty
-  przebiegu zawierają odcisk kodu, więc po refaktoryzacji odcisk sam
-  w sobie będzie inny.
-- Każde zadanie realizować osobno, a większe zadania etapami.
-  Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
-  `pytest` oraz porównanie odpowiedniego etapu w tymczasowych
-  katalogach przed i po zmianie (pełne wejście, jeśli dostępne).
-  Przy wspólnym kodzie `core/`, źródłach lub runnerze sprawdzić także
-  pełny przebieg lub odpowiednie zależne etapy. Commit kodu i wiki
-  zgodnie z `AGENTS.md`.
-
-Priorytet proponowany: najpierw REF-32 → REF-31, następnie REF-30 wraz
-z REF-36 i REF-35 (te same konwencje 03b–03d); potem REF-37, REF-38,
-REF-40, REF-39, REF-42, REF-43, REF-45 i REF-41. Mniejsze REF-44 oraz REF-46–REF-49
-można wykonywać niezależnie od dużych etapów, przy czym REF-44 korzysta
-z API źródeł z REF-43. REF-33 wykonać przed REF-41,
-a REF-34 przed REF-39 (te same pakiety). Numery linii odnoszą się
-do stanu audytu.
-
-### REF-35 — klasy z metodami w `compound_detection/` (etap 03c)
-
-- [ ] Przenieść operacje dotyczące indeksu, granic, konfiguracji łańcucha,
-  danych morfologicznych i wyników do ich klas.
-
-Wszystkie dziewięć dataclassów z `compound_detection/dataclasses.py`
-jest pozbawionych metod. Analogicznie do REF-31, `detect_compounds`
-(`functions.py:585`) buduje i przekazuje duże obiekty, a funkcje
-oddzielnie czytają ich pola. Proponowane przypisanie (`functions.py`):
-
-| Klasa | Funkcje / proponowane metody |
-| --- | --- |
-| `BoundaryAcc` / `WordIndex` | `expand_boundary_state` (114) jako metoda akumulatora lub indeksu; akumulator dopisuje granice, indeks dostarcza relacje. |
-| `WordIndex` | `collect_boundaries` (170) → `boundaries_for(word)`; zachować przeszukiwanie i budowę `Boundaries`. |
-| `Boundaries` | `valid_chain_end` (204), `interfix_allowed` (234) – walidacja własnych granic. |
-| `ChainConfig` | `find_filtered_chain` (262) → metoda wyszukiwania; fabryki konfiguracji z `build_chain_configs` (377). |
-| `MorphologyData` | `load_morphology_data` (333) → `load`; `scan_words` (468) → metoda z własnym indeksem, maskami i tabelami cięć. |
-| `CompoundPaths` | `prepare_compound_detection` (314) → `prepare`; zachować tworzenie katalogów i usuwanie starych nazw plików. |
-| `CompoundRows` | `write_compound_tables` (496) – zapis dwóch tabel wynikowych oraz metoda zliczająca `o` i `other`. |
-| `CompoundDetectionResult` | `compound_detection_result` (562) → `from_run`, korzysta z liczników `CompoundRows` i danych `MorphologyData`. |
-
-`compound_summary` (533) rozdzielić na sekcje metod `MorphologyData`
-i `CompoundRows`, a zapis tabeli słów przypisać do `MorphologyData`.
-`process_word_for_compounds` (406) koordynuje dwa wyszukiwania i też
-może wejść do metody skanowania. `MorphologyData` zawiera dziś
-`pref_splits`, `suf_splits` i `known` także wewnątrz `index`;
-korzystać z jednego indeksu przy wyszukiwaniu. `load_splits` (448)
-zwraca trzy wartości wykorzystywane przy ładowaniu morfologii; można
-włączyć ją do fabryki, zachowując liczenie tabel.
-
-`CompoundDetectionOptions` pozostaje konfiguracją. Czyste algorytmy
-`find_compound_chain`, `pick_longer`, `format_compound_row` i
-czytniki TSV pozostają funkcjami. Najpierw granice i konfiguracje,
-potem ładowanie i skanowanie, na końcu summary i result. Sprawdzić
-`test_compound_detection.py` oraz golden etapu 03c, szczególnie wygraną
-pierwszego łańcucha przy remisie i kolejność słów/interfiksów.
-
-### REF-36 — zbieranie i zapisywanie cięć w klasach 03b (uzupełnienie REF-30)
-
-- [ ] Rozszerzyć REF-30 o warstwę przetwarzania cięć w
-  `derivational_segmentation/`, zgodnie z REF-31.
-
-W `functions.py` oprócz dwóch funkcji opisanych w REF-30 występują:
-
-- `CutSets`: `record_cuts` (313) → metoda `record`;
-  `collect_cuts` (334) → fabryka zbierająca cięcia. Dziś zwraca krotkę
-  `CutSets, Counter, Counter`: liczniki segmented/linguistic powinny
-  mieć właściciela (np. stan zbierania lub istniejące
-  `SegmentationCounts`), zamiast być osobno rozpakowywane.
-- `Pair`: `affixed_pairs` (66) → fabryka/iterator `from_table`
-  lub konstruktor pojedynczej pary z wiersza, który oblicza `split`.
-  Samo `split_prefix` / `split_suffix` zostaje w warstwie morfologii.
-- `SortContext`: `classify_direct_word` (98) → metoda obok
-  `record_morph`; `sort_words` (264) tworzy kontekst i powtarza dostęp
-  do jego tabel, liczników i `out` – główna pętla jako metoda
-  klasy przyjmująca `CutSets`.
-- `SortedOutputs` / `DeferredSummaries`: `write_deferred_tables`
-  (159) → metoda wyjść lub fabryka zapisująca ich podsumowania.
-  `write_morph_tables` (206) korzysta z liczników/masek będących
-  stanem `SortContext`; przypisać zapis liczników temu właścicielowi.
-- `open_segmentation_tables` (239) to odpowiednik `open_tables`
-  w REF-31 – zwraca słownik writerów i oddzielny writer alternacji.
-  Rozważyć wspólny obiekt tabel 03b otwierany przez fabrykę, używany
-  przez kontekst, zamiast rozpakowywania krotki.
-- `SegmentationCounts`, `SegmentationContext` i
-  `DerivationalSegmentationResult` – sekcje podsumowania i fabryka
-  wyniku w zakresie wcześniejszego REF-30.
-
-Kolejność: najpierw zbieranie cięć, następnie sortowanie i zapis,
-na końcu podsumowanie (REF-30). Zachować m.in. wyjątkowe bazy WFN,
-przenoszenie masek, powody odłożenia i kolejność wierszy.
-`DerivationalSegmentationOptions` pozostaje konfiguracją.
-Testy: `test_derivational_segmentation.py`, golden etapu 03b.
-
-### REF-37 — logika partycjonowania relacji (etap 02)
-
-- [ ] W `relation_partition/` połączyć klasy ze składaniem i odczytem
-  wyników partycjonowania.
-
-- `PartitionedRelations` ma 16 pól. `partition_word_relations`
-  (`functions.py:574`) składa je po rozdzieleniu relacji
-  fleksyjnych, derywacyjnych i konfliktów → `PartitionedRelations.build`.
-  `collect_related_words` (626) czyta 12 własnych kolekcji →
-  `related_words()`. `partition_removed_rules` z
-  `word_relations/functions.py:349` czyta dwa pola usuniętych par →
-  `removed_rules()`. Zastąpić wywołania w etapie 02 i jego tabelach.
-- `QualifiedSplit`: `resolve_qualified_multi_lemma`
-  (`relation_partition/functions.py:268`) → fabryka `resolve`
-  budująca pięć kolekcji. `promote_multi_lemma_infl` (519) dodatkowo
-  modyfikuje zewnętrzne `only_infl` i `active_links`, więc zostaje
-  koordynacją; korzysta z fabryki kwalifikatorów.
-- Pozostałe funkcje rozwiązywania konfliktów przetwarzają słowniki par
-  i są algorytmami używanymi przy budowie obiektu. Nie uzależniać ich
-  od już zbudowanego `PartitionedRelations`.
-
-Zachować rozłączność tabel, promocję kaskadową, kolejność i przyczyny
-usunięcia. `partition_word_relations` jest bezpośrednio importowana
-w `test_core.py` i `test_base_lemmas_and_relations.py`; zachować
-punkt wejścia delegujący do klasy.
-
-### REF-38 — kolekcja par, zapis tabel i wynik relacji (etap 02)
-
-- [ ] Uzupełnić klasy z `word_relations/` i `relation_tables/`
-  o metody gromadzenia danych, generowania podsumowań i wyniku.
-
-| Klasa | Funkcje / proponowane metody |
-| --- | --- |
-| `PairAccumulator` | `collect_pairs` (`word_relations/functions.py:85`) oblicza stan przez `acc.record`, pakuje tagi i wyciąga cztery pola → `collect(reader, allowed)` i `worker_output(source)`; zewnętrzny worker nadal może być funkcją. |
-| `PairAnnotations` | `write_inflection_files` i `write_identity_forms_table` (`relation_tables/functions.py:78,160`) powtarzają odczyt częstości i tagu → `cells_for(pair)`, z dotychczasowymi wartościami domyślnymi. |
-| `WrittenRelationTables` | `write_relation_tables` (483) → `write`/fabryka; `write_relations_summary` (497) → metody sekcji tabel aktywnych, kolejek odłożonych i lingwistycznych. |
-| `WordRelationsResult` / `RunSummary` | `word_relations_result` (`word_relations/functions.py:380`) → `from_run(written, run)`; zachować wszystkie 18 pól wyniku. |
-
-`collect_inflections` (185) scala wyniki workerów, buduje
-`PairAnnotations` i zwraca czteroelementową krotkę. Rozważyć jeden
-obiekt scalonych wyników, jeśli pozwoli wspólnie obsłużyć stan par,
-metadanych, adnotacji i odrzuceń. `PairAccumulator` jest stanem
-pojedynczego workera (inne typy masek i tagów), więc nie używać go w
-tym celu bez uwzględnienia różnic. `write_active_tables`,
-`write_deferred_queues`, `write_linguistic_queues` pozostają
-wewnętrznymi krokami fabryki piszącej tabele; mogą przyjmować tylko
-potrzebne dane. `WordRelationsOptions` pozostaje konfiguracją.
-
-Realizować po REF-37 i z zachowaniem serializacji workerów,
-normalizacji, projekcji publicznej oraz kolejności zapisu podsumowania.
-Testy: `test_base_lemmas_and_relations.py`, `test_relations.py`,
-`test_public_projection.py`, golden etapu 02.
-
-### REF-39 — kontekst wejściowy i wynik inwentarza morfów (etap 04)
-
-- [ ] Przypisać operacje ze `morph_inventory/functions.py` do
-  istniejących klas, korzystając z klas `morph_stats`.
-
-- `UpstreamContext` (11 pól) i `load_upstream_context` (279) →
-  fabryka `load(opts)`. `lookup_pos` (355), `classify_propagated`
-  (366), `check_lemma` (443), `iter_inflection_stream` (453),
-  `iter_adverbs` (538), `iter_uninflected` (595),
-  `iter_deriv_and_compound_only` (618) czytają indeksy tego
-  kontekstu lub zmieniają jego audyt – metody kontekstu. Zbiór słów
-  derywacyjnych/złożonych w `build_morph_inventory` też należy do
-  kontekstu, podobnie obliczenie z nich słów bez wpisu fleksyjnego.
-- `InflSegRow`: `iter_infl_rows` (387) → `from_table` /
-  iterator fabryczny, `assemble_inflection_pieces` (406) →
-  metoda budowy morfów pojedynczego wiersza, korzysta z metod kontekstu.
-  Obecnie wynik to `pieces, analysis_source`.
-- `load_derivations_and_compounds` (234) zwraca cztery kolekcje,
-  `load_deriv_meta` (156) – trzy; są krokami budowy kontekstu lub
-  klas indeksów z REF-40. Unikać dublowania tych kolekcji.
-- `MorphInventoryResult`: obecnie 22 pola składane bezpośrednio w
-  końcówce `build_morph_inventory` (816); fabryka `from_run` i
-  metody podsumowań na `UpstreamContext`, `MorphCollector` oraz
-  `WrittenMorphTables` (REF-40) powinny uprościć tę funkcję.
-- `StreamAudit` już ma `note` oraz `summary`; nadal ma własną
-  odpowiedzialność. `stream_word_morphs` (746) scala generatory,
-  zapisuje tabelę i przekazuje rekordy do niezależnego kolektora:
-  zostawić tę koordynację jako funkcję, korzystającą z metod kontekstu.
-  `MorphInventoryOptions` pozostaje konfiguracją.
-
-Ważne: zachować strumieniowanie, sprawdzenie porządku także w końcówce
-łączenia fleksji, liczenie braków, publiczne maski faktów, porządek
-`heapq.merge`, zawartość manualnego porównania i pola wyniku.
-Testy: `test_morph_inventory.py`, `test_manual_segmentations.py`,
-`test_public_projection.py`, golden etapu 04.
-
-### REF-40 — zachowanie klas `morph_stats/` (etap 04)
-
-- [ ] Rozszerzyć istniejące klasy statystyk o logikę liczenia ich pól.
-
-Tu część refaktoryzacji już zrobiono (`BaseMorphStats.record_common`,
-`usage_columns`, `RoleStats`, `CoverageCounters`, `WordRecord`).
-Jednak `MorphRecorder` dalej jest właścicielem metod zmieniających
-pola siedmiu wyspecjalizowanych dataclassów.
-
-| Klasa | Przeniesienie / metoda |
-| --- | --- |
-| `RecordContext` | `MorphRecorder._build_record_context` (40) → `from_record(rec, public_sources)`: flagi, przykłady, morfy danego słowa. |
-| `PrefixStats` | `MorphRecorder._record_prefix` (97) → `record_occurrence`. |
-| `SuffixStats` | `_record_suffix` (121) → `record_occurrence`. |
-| `InterfixStats` | `_record_interfix` (154) → `record_occurrence`. |
-| `SeparatorStats` | `_record_separator` (171) → `record_occurrence`. |
-| `CliticStats` | `_record_clitic` (185) → `record_occurrence`. |
-| `EndingStats` | `_record_ending_occurrence` (200) → metoda wystąpienia, również końcówki zerowej. |
-| `StemStats` | `_record_stem` (219) → `record_occurrence`. |
-| `DerivPosIndex` | `MorphTableWriter._deriv_pos_counts` (63) → metoda indeksu, agregująca jego znaczniki POS. |
-| `DerivationalSplits` | `functions.py:18,66`, `suffix_cut_for_word` i `build_lemma_spans` → metody map segmentacji. |
-| `TypedSpan` | W `clip_spans` (106) przenieść obliczanie pojedynczego `MorphPiece` do metody zakresu; pętla po uporządkowanych zakresach nadal może być funkcją. |
-| `WordRecord` | `ending_stem` (164) → metoda rekordu, bo operuje na jego `pieces`. |
-| `RoleStats` | `MorphTableWriter._build_inventory` (425) buduje statystyki ról na podstawie wspólnego stanu i zbiorów ról; metoda liczenia/podsumowania na `RoleStats`. |
-
-Kandydat na dalszy mały krok: metody poszczególnych statystyk
-przygotowujące ich kolumny dodatkowe w `MorphTableWriter._write_*`,
-analogicznie do istniejącego `usage_columns`. Writer pozostaje
-odpowiedzialny za ścieżki, kolejność kolumn, próbkowanie i zapis.
-`MorphRecorder.record` pozostaje koordynatorem wyboru licznika według
-roli, internowania klucza i kolejności aktualizacji. Nie tworzyć
-odrębnego systemu dziedziczenia ani podwójnego zestawu liczników.
-`WrittenMorphTables` jest gotowym wynikiem zapisu; ewentualna metoda
-sekcji podsumowania jest częścią REF-39. `MorphPiece` jest pojedynczą
-wartością, na której brak odrębnej operacji do przeniesienia.
-
-Zachować przykład i maskę źródeł, klasy gramatyczne, limity (w tym osobny
-limit interfiksów), wszystkie liczniki i kolejność zapisu.
-Testy: `test_morph_inventory.py`, `test_public_projection.py`
-oraz golden etapu 04. Można wykonać przed REF-39.
-
-### REF-41 — ręczna adnotacja jako obiekt z metodami (etap 04)
-
-- [ ] W `manual_segmentations/` przenieść logikę pojedynczej adnotacji
-  do `Annotation` w `annotation.py`.
-
-`Annotation` (11 pól) nie ma metod, a w `functions.py` istnieją
-`parse_annotation` (fabryka z natywnego wiersza 00b), `classify`
-(ocena wobec heurystyki), `keys_of` (klucze rodziny) oraz `row_of`
-(renderowanie własnych pól, statusu i alternatyw). Proponowane metody:
-`from_row`, `classify`, `family_keys`, `as_row`. Wywołać je w
-`read_annotations` i `write_manual_segmentations`. Zachować
-`parse_annotation` jako delegujące API używane przez testy.
-
-`partition`, `intervals`, `decode_payload`, `format_spans` to
-pomocnicze operacje bez stanu adnotacji. Łączenie rodzin, rozdział
-train/eval i agregacja porównania zależą od całej kolekcji, więc
-pozostają osobnymi funkcjami. Zachować przyczyny odłożenia, zakresy
-znaków, alternatywy, kolejność TSV i filtrowanie heurystyk prywatnych.
-Testy: `test_manual_segmentations.py` i golden etapu 04.
-
-### REF-42 — agregacja i podsumowanie słów (etap 01)
-
-- [ ] W `words/` połączyć `MergedWords` z funkcjami wyniku agregacji.
-
-`MergedWords` posiada cztery pola (tabela, liczba próbek, liczniki
-i usunięcia). W `functions.py` dwie funkcje tworzą ten sam obiekt:
-`merge_sources` (270), w tym wybór silnika, oraz `merge_columnar`
-(358) – fabryka `MergedWords.build` z osobnymi krokami Python/DuckDB.
-`write_removed_tables` (387) otrzymuje dziś wyłącznie
-`merged.removed`; metoda `write_removed_tables(opts)`.
-`words_summary` (420) → metoda podsumowania, korzystająca z własnej
-tabeli, liczników i obliczonych liczebności. `counts_with_prefix`
-(261) zostaje generyczną operacją na licznikach. Dwa liczniki
-(`total_words` z tabeli i `total_removed` z unii słów) można
-obliczać metodami `MergedWords`. `WordsResult` (8 pól) powstaje
-w `collect_words` (447) → ewentualna fabryka `from_merge`, jeśli
-po przeniesieniu podsumowania nadal kopiuje te same dane.
-
-`WordsOptions` pozostaje konfiguracją; mechanizmy spill, merge,
-DuckDB i filtrowania strumienia są osobnymi algorytmami. Nie zmieniać
-silnika domyślnego, liczby materializowanych wierszy i sortowania,
-projekcji publicznej ani SQL (REF-26). Testy: `test_words.py`,
-`test_public_projection.py`, oba silniki i golden etapu 01.
-
-### REF-43 — manifest i plik źródłowy z własnymi metodami
-
-- [ ] Połączyć `SourceFile` i `SourceManifest` z operacjami w
-  `sources/manifest.py`, `download.py` i `sync.py`.
-
-| Klasa | Funkcje / proponowane metody |
-| --- | --- |
-| `SourceFile` | `parse_file_entry` (`manifest.py:54`) → `from_mapping`; `verify_file` (download.py:112) → `verify`; `is_valid` (136) → `is_valid`; `fetch_verified` (100) → `fetch_verified`, weryfikacja przed atomowym zastąpieniem. |
-| `SourceManifest` | `load_manifest` (`manifest.py:105`) → `load`; `resolve_file_path` (164) → `resolve_file`; `declared_files` z `readers/base/files.py:92` → metoda filtrowania i rozwiązywania plików, z tym samym błędem dla braku sufiksu. |
-| `SourceFile` / `SourceManifest` | `sync_file` (`sync.py:39`) → metoda pliku lub manifestu, łącząca rozwiązywanie ścieżki, wybór algorytmu, weryfikację i pobieranie. |
-
-Dodatkowo `manifest_fingerprints` i `source_fingerprints` z
-`pipeline/run_manifest/functions.py:81,91` operują na kolekcjach
-manifestów: można korzystać z metod wyliczania ścieżek/hashów
-pojedynczego manifestu. Polityka wyboru plików do odcisku przebiegu
-pozostaje w warstwie run manifest. `discover_manifests`,
-`find_manifest`, `select_manifests`, `sync_sources` nadal
-koordynują wiele obiektów; `download_file`, `compute_digest`,
-`latest_sha1` i `source_request` to generyczne operacje.
-`SyncResult` jest małym wynikiem pojedynczej operacji.
-
-Zachować publiczne funkcje `sources` i ich importy (także
-`readers/`, `core/source_flags/`), kontrolę wyjścia poza katalog,
-te same błędy i statusy plików git/local/external, algorytmy SHA-1
-i SHA-256, atomowość pobierania i testy z podmienianiem
-`download_file`. Kroki: parsowanie, weryfikacja i ścieżki,
-na końcu synchronizacja. Testy: `test_sources.py`,
-`test_source_registry.py`, `test_word_readers.py`,
-`test_run_manifest.py`.
-
-### REF-44 — fabryki wejść czytników w `SourceInput`
-
-- [ ] Przenieść do klasy `SourceInput` jej fabryki w
-  `readers/lexical/source_input.py`.
-
-Klasa ma już `parse_with`, `_iter_korba_zip`, `records`,
-`rich_records`, ale `split_input` (88) i `split_zip_members`
-(108) budują listy jej instancji. Fabryki `from_packed` oraz
-`from_zip_members` wybierają odpowiednie zakresy/pliki i tworzą
-obiekty przez `cls`. `find_inputs` (136) wybiera źródła i
-konfiguracje parserów, w tym liczbę workerów – zostaje funkcją
-koordynującą fabryki. Zachować re-eksporty i wywołania w
-`source_input_reader.py`, walidację, offset danych SGJP/PoliMorf
-oraz round-robin KORBA. Testy: `test_word_readers.py`,
-`test_korba_layers.py`.
-
-### REF-45 — surowe źródło, rekord i przekształcenie tabel (00b/00c)
-
-- [ ] W `source_words.py` i `word_extraction.py` uzupełnić klasy
-  `RawSource`, `Reshape`, `Record` o spójne metody.
-
-- `RawSource` ma już `columns`, `ordered_files`, `records` w
-  `word_extraction.py:92`. `mergeable` (`source_words.py:130`)
-  czyta jego schematy; → `mergeable()`. `table_rows` (149) używa
-  jego pól `root`, `source`, `files` i odczytu rekordów; bazową
-  iterację nad wskazanymi plikami/tabelą wydzielić jako metodę
-  `RawSource`, wykorzystywaną także przez istniejące `records`.
-- `Reshape` (6 pól, w tym cztery funkcje strategii): `lifted`
-  (`source_words.py:67`) → fabryka `Reshape.lifted`.
-  `table_rows` oraz `export_table` (198) pobierają jego splitter,
-  opisy kolumn, tokeny i podział. Przypisać klasie obliczanie
-  kolumn/opisu tabeli i przekształcenie pojedynczego rekordu lub
-  iteratora rekordów. Splitter jest tworzony raz na tabelę, należy
-  zachować jego stan (np. dla podziałów etykietowanych). Obsłużyć
-  także źródła bez `Reshape`. `export_table` i `export_source`
-  (263) są koordynacją zapisu plików i próbek.
-- `Record` (4 pola): `cells` (`word_extraction.py:249`) →
-  metoda `values_for(columns)` (nazwa `cells` jest polem).
-  `read_raw_records` (131) → fabryka iteratora w klasie lub metoda
-  czytnika `RawSource`, zachowując odczyt obu formatów i możliwość
-  czytania pojedynczego pliku. Funkcje CCPL/KORBA
-  (`ccpl_nodes`, `ccpl_chunks`, `korba_document` itd.) zależą od
-  specyficznych schematów źródeł, pozostają w adapterach.
-
-`RawSource` jest współdzielony z `parsed_sources/` i ekstraktorami
-00c; uniknąć zależności zwrotnej od `source_words.py`. Wybór
-ekstraktora `extract_words` i zapis 00c mogą pozostać funkcjami.
-Zadanie dotyczy obecnego pliku `source_words.py`; jeżeli REF-14
-zostanie dokończony wcześniej, dostosować ścieżki do docelowego
-pakietu. Zachować kolejność plików, numerowanie zdań i rekordów,
-klucze próbek, rekonstrukcję kolumn i tablic oraz wszystkie próbki 00b
-i dane 00c. Testy: `test_source_words.py`, `test_token_rows.py`,
-`test_korba_layers.py`, `test_parsed_sources.py`.
-
-### REF-46 — eksport pojedynczego wejścia Stage 00a
-
-- [ ] W `raw_sources/` rozważyć małą metodę `Input.export_into`.
-
-`Input` (`dataclasses.py:38`, 5 pól) posiada ścieżkę, zadeklarowany
-hash i split. W `functions.py:116`, w pętli `export`, dla każdego
-obiektu wykonywane są: ustawienie `tables.split`, wybór
-`raw_source_path(item.path)`, wywołanie `export_file`, opis
-`sha256`, `bytes` i `declared_sha256`. To spójna operacja
-pojedynczego wejścia, którą można przenieść do metody zwracającej jego
-opis. Funkcja `export` nadal zarządza zadaniem wieloplikowym,
-wspólnym kontekstem `Tables`, wyborem katalogu i podsumowaniem
-całego zadania. `export_file` i parsery poszczególnych formatów są
-operacjami na formatach, zachować ich współdzielenie i kierunek
-zależności. Przy okazji nie zmieniać rozgrupowania SPLIT_SOURCES.
-Mały kandydat, do realizacji jeśli pozwala uprościć pętlę bez cyklu
-importów. Testy: `test_raw_sources.py` i bajtowe porównanie 00a.
-
-### REF-47 — małe metody klas `core/io/`
-
-- [ ] `TableInfo` oraz `TsvSampling` powinny udostępnić własne
-  operacje, z których korzysta zapis etapów.
-
-- `TableInfo`: `core/io/functions.py:47`, `table_info(path, rows)`
-  oblicza hash i buduje 3-polowy obiekt. Fabryka
-  `TableInfo.from_file(path, rows)`; wszystkie obecne wywołania
-  są w `relation_tables/functions.py`. Zachować dotychczasową
-  funkcję publiczną jako delegację. Użyć istniejącego
-  `sources.compute_sha256`.
-- `TsvSampling`: `core/io/table_writers.py:20`,
-  `write_tsv_summary` korzysta z wszystkich 4 pól (maski,
-  modulus, liczby kolumn klucza i flagi stałych). Przenieść
-  obliczanie klucza i decyzję o próbkowaniu do metody np.
-  `includes(values)`; uwzględnić rozróżnienie samplingu wstępnego
-  i późniejszego limitowania próbek. `write_count_table` i
-  `write_removed_logs` są wspólnymi funkcjami zapisu, korzystają
-  z tej polityki. W `relation_tables` istnieje osobna reguła
-  `in_pair_sample`; zachować jej klucz i nie zamieniać jej
-  mechanicznie na sampling po komórkach.
-
-To drobne uspójnienie, bez przenoszenia całego I/O do klasy
-parametrów. Testy: `test_core.py`, `test_public_projection.py`,
-`test_base_lemmas_and_relations.py`, golden.
-
-### REF-48 — warunek odrzucenia w `FilterRule`
-
-- [ ] W `core/filters/rules.py` dać `FilterRule` metodę
-  `excludes(word, *, listed=False)` uwzględniającą
-  `matches` i `spares_listed`.
-
-Ten sam warunek
-`not (listed and rule.spares_listed) and rule.matches(word)`
-występuje w `pipeline/words/functions.py:209,342`
-(`merge_bucket` i `filtered_rows`, oba silniki agregacji).
-`core/filters/functions.py:128`, `apply_filters`, sprawdza samo
-`matches`; wywołanie metody z domyślnym `listed=False` zachowuje
-jego obecną semantykę. Decyzja o projekcji publicznej na podstawie
-wielu reguł `local_only` nadal zależy od grupy reguł i źródeł.
-Nie zmieniać list reguł ani ich dopasowań. Testy obu silników
-`test_words.py`, `test_core.py` i `test_public_projection.py`.
-
-### REF-49 — małe fabryki i wybór etapu w runnerze
-
-- [ ] Połączyć `PipelineOptions` i `StageSpec` z operacjami
-  dotyczącymi ich pól.
-
-`stage_range` (`runner/functions.py:59`) czyta wyłącznie
-`opts.from_stage` i `opts.to_stage`, sprawdza aliasy i granice.
-Metoda `PipelineOptions.stage_range()` korzysta ze `STAGES`
-z `runner/constants.py`. W `execute` (73) każdorazowo składany
-jest 5-polowy `StageSpec` z identyfikatora, katalogu, parametrów
-opcji, liczby workerów i odcisku kodu → fabryka
-`StageSpec.from_options(stage, path, options)` korzystająca z
-`stage_parameters` i `code_fingerprint`.
-
-`RunLedger` już jest klasą zarządzającą manifestami, a
-`PipelineResult` ma akcesory dla etapów. `stage_tasks` wiąże
-funkcje dziesięciu etapów i ich różne opcje; wraz z `execute`
-i `run_pipeline` pozostaje funkcją orkiestracji. Zachować zakres
-inkluzywny, aliasy, błędy, odciski semantycznych parametrów,
-blokady oraz kolejność validate/finalize/published. Testy:
-`test_cli.py`, `test_run_manifest.py`, `test_stage_boundaries.py`.
+### REF-35 — `BoundaryAcc`
+
+- [ ] Rozszerzyć klasę `BoundaryAcc` w
+  `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
+
+- `expand_boundary_state` (`functions.py:114`) dopisuje
+  granice do czterech kolekcji akumulatora, odczytując indeks.
+  Przenieść jako metodę `BoundaryAcc.expand(state, index)`.
+- Aktualizować wywołanie w `collect_boundaries`; zachować
+  reguły cięć prefiksowych/sufiksowych, listę następnych stanów
+  i kolejność jej budowy.
+
+Weryfikacja — `test_compound_detection.py`, `test_golden.py` (03c),
+identyczne TSV, `SUMMARY.yaml` i CLI.
+
+### REF-36 — `CutSets`
+
+- [ ] Rozszerzyć klasę `CutSets` w
+  `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+
+Zależności — REF-54.
+
+- `record_cuts` (`functions.py:313`) → `CutSets.record`,
+  aktualizuje osiem kolekcji cięć i masek.
+- `collect_cuts` (334) → fabryka `CutSets.collect` korzystająca
+  z fabryki `Pair`. Przechowywać liczniki `segmented` i
+  `linguistic` razem ze stanem zbierania zamiast zwracać
+  trzy niezależne wartości. Zaktualizować miejsca użycia.
+- Zachować pierwszeństwo bezpośrednich cięć i wyjątkowe bazy WFN,
+  kody alternacji, maski źródeł i sampling.
+
+Weryfikacja — `test_derivational_segmentation.py`, `test_golden.py` (03b),
+identyczne TSV, `SUMMARY.yaml` i CLI.
+
+### REF-37 — `PartitionedRelations`
+
+- [ ] Rozszerzyć klasę `PartitionedRelations` w
+  `src/polmorfex/pipeline/relation_partition/dataclasses.py`.
+
+Zależności — REF-68.
+
+- `partition_word_relations` (`functions.py:574`) składa
+  16 pól po rozdzieleniu relacji fleksyjnych, derywacyjnych
+  i konfliktów. Przenieść do `PartitionedRelations.build`.
+- `collect_related_words` (626) → `related_words()`;
+  `partition_removed_rules` z `word_relations/functions.py:349`
+  → `removed_rules()`. Zmienić wywołania w etapie 02.
+- Zachować rozłączność tabel, promocję kaskadową i przyczyny
+  usunięcia. `partition_word_relations` jest bezpośrednio
+  importowana przez testy, zachować delegujące API. Algorytmy
+  rozwiązujące konflikty na słownikach pozostają funkcjami.
+
+Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relations.py`, `test_public_projection.py`, `test_golden.py` (02).
+
+### REF-38 — `PairAccumulator`
+
+- [ ] Rozszerzyć klasę `PairAccumulator` w
+  `src/polmorfex/pipeline/word_relations/dataclasses.py`.
+
+- `collect_pairs` (`functions.py:85`) oblicza stan przez
+  `acc.record`, pakuje tagi i wyciąga cztery pola.
+  Wydzielić `PairAccumulator.collect(reader, allowed)`
+  i `worker_output(source)`.
+- Funkcja workera pozostaje wejściem multiprocessing i
+  deleguje do metod. Zachować serializację, internowanie
+  tagów, normalizację i odrzucone pary.
+
+Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relations.py`, `test_public_projection.py`, `test_golden.py` (02).
+
+### REF-39 — `UpstreamContext`
+
+- [ ] Rozszerzyć klasę `UpstreamContext` w
+  `src/polmorfex/pipeline/morph_inventory/dataclasses.py`.
+
+Zależności — REF-34, REF-86, REF-81, REF-82.
+
+- `load_upstream_context` (`functions.py:279`) → `load(opts)`
+  budująca 11 pól; `load_derivations_and_compounds` (234) i
+  `load_deriv_meta` (156) są krokami budowy indeksów.
+- Przenieść `lookup_pos` (355), `classify_propagated` (366),
+  `check_lemma` (443), `iter_inflection_stream` (453),
+  `iter_adverbs` (538), `iter_uninflected` (595) oraz
+  `iter_deriv_and_compound_only` (618) do metod tego
+  kontekstu. Przepiąć także fabrykę morfów `InflSegRow`.
+- Własną metodą obliczać zbiór słów derywacyjnych/złożonych
+  i słowa bez wpisu fleksyjnego. Zachować wspólny
+  `StreamAudit` oraz weryfikację porządku, także po
+  ostatnim dopasowaniu fleksji, maski faktów i strumieniowanie.
+- `stream_word_morphs` (746) koordynuje generatory,
+  `heapq.merge`, zapis i niezależnego kolektora; użyć metod
+  kontekstu bez zmiany tej orkiestracji. Dodać metodę
+  podsumowania integralności korzystającą z audytu tylko
+  jeśli jest potrzebna do uproszczenia wyniku.
+
+Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_golden.py` (04); liczniki, kolejność i maski źródeł, `test_manual_segmentations.py`.
+
+### REF-40 — `RecordContext`
+
+- [ ] Rozszerzyć klasę `RecordContext` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+
+- `MorphRecorder._build_record_context`
+  (`morph_recorder.py:40`) buduje 11 pól flag, przykładu
+  i morfów słowa. Przenieść do
+  `RecordContext.from_record(rec, public_sources)`.
+- Przepiąć `MorphRecorder.record`. Zachować internowanie,
+  kolejność przykładów, maskę publiczną i końcówkę zerową.
+
+Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_golden.py` (04); liczniki, kolejność i maski źródeł.
+
+### REF-41 — `Annotation`
+
+- [ ] Rozszerzyć klasę `Annotation` w
+  `src/polmorfex/pipeline/manual_segmentations/annotation.py`.
+
+Zależności — REF-33.
+
+- Przenieść z `functions.py`: `parse_annotation` → fabryka
+  `from_row`, `classify`, `keys_of` → `family_keys`
+  i `row_of` → `as_row`. Wywołać metody w
+  `read_annotations` i `write_manual_segmentations`.
+- Zachować delegujące `parse_annotation` (używają jej testy),
+  powody odłożenia, zakresy, alternatywy, kolejność TSV
+  i filtrowanie heurystyk prywatnych. Łączenie rodzin,
+  rozdział train/eval oraz pomocnicze algorytmy
+  `partition`, `intervals`, `decode_payload`, `format_spans`
+  pozostają funkcjami.
+
+Weryfikacja — `test_manual_segmentations.py`, `test_golden.py` (04), `test_public_projection.py`.
+
+### REF-42 — `MergedWords`
+
+- [ ] Rozszerzyć klasę `MergedWords` w
+  `src/polmorfex/pipeline/words/dataclasses.py`.
+
+- `merge_sources` (`functions.py:270`) i `merge_columnar`
+  (358) tworzą ten sam obiekt. Fabryka `MergedWords.build`
+  z osobnymi krokami Python/DuckDB, bez zmiany mechanizmów
+  spill i merge.
+- `write_removed_tables` (387) → metoda korzystająca
+  z `removed`; `words_summary` (420) → metoda korzystająca
+  z tabeli, próbki i liczników. Liczby `total_words` i
+  `total_removed` wyprowadzić z własnego stanu.
+- Zachować sortowanie, projekcję i liczbę materializowanych
+  wierszy, domyślny silnik i SQL (REF-26).
+  `counts_with_prefix` pozostaje funkcją pomocniczą.
+
+Weryfikacja — `test_words.py`, `test_public_projection.py`, oba silniki agregacji, `test_golden.py` (01).
+
+### REF-43 — `SourceFile`
+
+- [ ] Rozszerzyć klasę `SourceFile` w
+  `src/polmorfex/sources/dataclasses.py`.
+
+- `manifest.py:54`, `parse_file_entry` → fabryka
+  `SourceFile.from_mapping`. `download.py:112,136,100`,
+  `verify_file`, `is_valid`, `fetch_verified` →
+  metody weryfikacji i pobierania tego pliku.
+- Zachować publiczne funkcje delegujące, błędy rozmiaru
+  i hashów, SHA-1/SHA-256, weryfikację przed atomowym
+  zastąpieniem oraz testy z `monkeypatch` na `download_file`.
+  Generyczne `download_file`, `compute_digest`,
+  `source_request` i `latest_sha1` pozostają funkcjami.
+
+Weryfikacja — `test_sources.py`, `test_source_registry.py`, `test_word_readers.py`, `test_run_manifest.py`.
+
+### REF-44 — `SourceInput`
+
+- [ ] Rozszerzyć klasę `SourceInput` w
+  `src/polmorfex/readers/lexical/source_input.py`.
+
+Zależności — REF-90.
+
+- `split_input` (88) i `split_zip_members` (108)
+  budują listy instancji; przenieść do fabryk
+  `from_packed` oraz `from_zip_members`.
+- `find_inputs` (136) nadal koordynuje wybór źródeł,
+  parserów i liczby workerów. Zachować re-eksporty,
+  wywołania w `source_input_reader.py`, offsety
+  SGJP/PoliMorf, walidację i round-robin KORBA.
+
+Weryfikacja — `test_word_readers.py`, `test_korba_layers.py`.
+
+### REF-45 — `RawSource`
+
+- [ ] Rozszerzyć klasę `RawSource` w
+  `src/polmorfex/pipeline/word_extraction.py`.
+
+Zależności — REF-91.
+
+- Klasa ma już `columns`, `ordered_files`, `records`.
+  Przenieść `mergeable` (`source_words.py:130`) do
+  metody sprawdzającej zgodność schematów.
+- W `table_rows` (149) wydzielić bazową iterację
+  nad wskazanymi plikami/tabelą jako metodę `RawSource`,
+  współdzieląc ją z `records` i fabryką `Record`.
+  Zachować kolejność plików, klucze próbek i numerację
+  zdań/rekordów.
+- Klasa jest współdzielona z `parsed_sources/` i
+  ekstraktorami 00c. Uniknąć zależności zwrotnej od
+  `source_words.py`; wybór ekstraktora, zapis i scalanie
+  tabel pozostają funkcjami.
+
+Weryfikacja — `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_parsed_sources.py`; identyczne 00b i 00c.
+
+### REF-46 — `Input` (warunkowo)
+
+- [ ] Rozszerzyć klasę `Input` w
+  `src/polmorfex/pipeline/raw_sources/dataclasses.py`.
+
+- W `functions.py:116`, w pętli `export`, dla
+  pojedynczego wejścia ustawia się `tables.split`,
+  rozwiązuje `raw_source_path(item.path)`, wykonuje
+  eksport i zapisuje opis hash/bytes/declared_sha256.
+- Rozważyć metodę `Input.export_into` zwracającą ten
+  opis, jeśli upraszcza pętlę bez cyklu importów.
+  Zachować wspólny kontekst `Tables`, grupowanie
+  SPLIT_SOURCES, wybór katalogu oraz parsery formatów
+  w funkcjach I/O.
+
+Weryfikacja — `test_raw_sources.py`, bajtowe porównanie 00a.
+
+### REF-47 — `TableInfo`
+
+- [ ] Rozszerzyć klasę `TableInfo` w
+  `src/polmorfex/core/io/table_info.py`.
+
+- `core/io/functions.py:47`, `table_info(path, rows)`
+  oblicza hash i tworzy obiekt trzech pól. Przenieść
+  do fabryki `TableInfo.from_file(path, rows)`.
+- Przepiąć wywołania w `relation_tables/functions.py`,
+  zachować publiczną funkcję jako delegację i użyć
+  istniejącego `sources.compute_sha256`.
+
+Weryfikacja — `test_core.py`, `test_public_projection.py`, `test_base_lemmas_and_relations.py`, `test_golden.py`.
+
+### REF-48 — `FilterRule`
+
+- [ ] Rozszerzyć klasę `FilterRule` w
+  `src/polmorfex/core/filters/rules.py`.
+
+- Dodać `excludes(word, *, listed=False)` z obecnym
+  warunkiem `not (listed and rule.spares_listed) and rule.matches(word)`.
+  Warunek powtarza się w `pipeline/words/functions.py:209,342`
+  w obu silnikach.
+- `apply_filters` (`core/filters/functions.py:128`)
+  korzysta z domyślnego `listed=False`, zachowując
+  aktualną semantykę. Projekcja publiczna wielu reguł
+  `local_only` pozostaje operacją na kolekcji reguł.
+
+Weryfikacja — `test_words.py` (oba silniki), `test_core.py`, `test_public_projection.py`.
+
+### REF-49 — `PipelineOptions`
+
+- [ ] Rozszerzyć klasę `PipelineOptions` w
+  `src/polmorfex/pipeline/runner/dataclasses.py`.
+
+- `stage_range` (`runner/functions.py:59`) czyta
+  `from_stage` i `to_stage`; przenieść do metody
+  `PipelineOptions.stage_range()` korzystającej ze
+  `STAGES` z constants.py.
+- Zachować inkluzywny zakres, aliasy, błędy i delegujące
+  dotychczasowe API. `stage_tasks`, `execute` oraz
+  `run_pipeline` pozostają koordynacją etapów.
+
+Weryfikacja — `test_cli.py`, `test_run_manifest.py`, `test_stage_boundaries.py`.
+
+### REF-50 — `InflectionInputs`
+
+- [ ] Rozszerzyć klasę `InflectionInputs` w
+  `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py`.
+
+Zależności — REF-31.
+
+- `load_inflection_inputs` (`functions.py:719`) ładuje Stage 02,
+  paradygmaty, aktywne słowa i pary cytowania do 10 pól.
+  Zastąpić przez `InflectionInputs.load(opts)`.
+- Przenieść sekcję `upstream_stage` z `inflection_summary` (880)
+  do `upstream_summary(infl_path)`, razem z odciskiem wejścia
+  i licznikami par. Zachować osobne pary cytowania nazw własnych.
+- Zaktualizować wywołania w `segment_inflections` i podsumowaniu.
+
+Weryfikacja — `test_inflectional_segmentation.py`, `test_golden.py` (03d),
+identyczne TSV, `SUMMARY.yaml` i CLI.
+
+### REF-51 — `BuildCounters`
+
+- [ ] Rozszerzyć klasę `BuildCounters` w
+  `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py`.
+
+Zależności — REF-50.
+
+- `record_clean_counters` (`functions.py:485`) i
+  `write_count_tables` (838) → metody obok `record_morph`.
+  Zachować maski źródeł, liczniki i próbki wszystkich czterech
+  tabel zliczeń.
+- Z `inflection_summary` (880) wydzielić sekcję statystyk
+  liczników i powodów lingwistycznych, np. `stats_summary(tables)`.
+  Zachować 14 pozycji i ich kolejność, w tym zagnieżdżone
+  posortowane liczniki. Liczby wierszy dostarcza obiekt tabel.
+- Podpiąć metody do istniejącego kodu zapisu i podsumowania,
+  zachowując wyniki także dla nazw własnych.
+
+Weryfikacja — `test_inflectional_segmentation.py`, `test_golden.py` (03d),
+identyczne TSV, `SUMMARY.yaml` i CLI.
+
+### REF-52 — `ProcessingContext`
+
+- [ ] Rozszerzyć klasę `ProcessingContext` w
+  `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py`.
+
+Zależności — REF-51, REF-50, REF-31.
+
+- `write_propagated` (460), `record_segmentation` (512),
+  `process_pair` (552) i `process_uninflected_identities` (623)
+  z `functions.py` → metody korzystające z własnych pól, tabel
+  oraz metod liczników.
+- `build_contexts` (768) → fabryka budująca kontekst; usunąć
+  pięcioelementową krotkę z dwóch kontekstów i trzech list
+  odkrytych prefiksów/klityk. Zbudować kontekst nazw własnych
+  przez istniejące `for_proper_names`, a prefiksy, `cond_clitics`
+  i `person_clitics` odczytywać z właściwego kontekstu.
+- `process_all` (816) → metoda koordynująca trzy pętle, z
+  wykorzystaniem zwykłego i właściwego kontekstu nazw własnych.
+  Zachować sortowanie i rozpoznawanie przysłówków.
+- Dodać metodę sekcji odkrytych prefiksów/klityk. Połączyć metody
+  sekcji z wcześniejszych zadań w zapis `SUMMARY.yaml`.
+  Usunąć `inflection_summary` (880) z dziesięcioma argumentami
+  i `# noqa: PLR0913`. Zachować kolejność kluczy, również sekcji
+  `removed`. Czyste algorytmy, m.in. `base_stem`, `match_clitic`
+  i `peel_clitics`, pozostają funkcjami.
+- Przepiąć `segment_inflections` i aktualizować eksporty.
+
+Weryfikacja — `test_inflectional_segmentation.py`, `test_golden.py` (03d),
+identyczne TSV, `SUMMARY.yaml` i CLI.
+
+### REF-53 — `InflectionalSegmentationResult`
+
+- [ ] Rozszerzyć klasę `InflectionalSegmentationResult` w
+  `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py`.
+
+Zależności — REF-52.
+
+- `inflection_result` (`functions.py:953`) przepisuje 28 pól
+  z tabel, liczników i ścieżek do wyniku. Przenieść składanie
+  do fabryki `InflectionalSegmentationResult.from_run`.
+- Użyć w `segment_inflections` metod gotowych klas. Zachować
+  wszystkie pola i ich typy, w tym 19 odwołań `result.*` w CLI,
+  pomiar czasu oraz wywołania runnera i testów.
+
+Weryfikacja — `test_inflectional_segmentation.py`, `test_golden.py` (03d),
+identyczne TSV, `SUMMARY.yaml` i CLI.
+
+### REF-54 — `Pair`
+
+- [ ] Rozszerzyć klasę `Pair` w
+  `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+
+- `affixed_pairs` (`functions.py:66`) tworzy parę na podstawie
+  wiersza relacji. Przenieść do fabryki/iteratora `Pair.from_table`
+  lub klasycznej fabryki pojedynczej pary.
+- Zachować obliczanie `split`, maskę źródeł, błędy typów afiksu
+  i kolejność wierszy. Algorytmy `split_prefix` oraz
+  `split_suffix` pozostają w warstwie morfologii.
+
+Weryfikacja — `test_derivational_segmentation.py`, `test_golden.py` (03b),
+identyczne TSV, `SUMMARY.yaml` i CLI.
+
+### REF-55 — `SegmentationTables` (warunkowo)
+
+- [ ] Rozważyć wprowadzenie klasy `SegmentationTables` w
+  `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+
+Zależności — REF-36.
+
+- Kandydat na nową klasę writerów 03b (nazwa robocza).
+  `open_segmentation_tables` (`functions.py:239`) zwraca
+  słownik tabel i osobnego writera alternacji. Rozważyć
+  `SegmentationTables.open` i przechowywanie obu w jednym
+  obiekcie, analogicznie do `OutputTables` (REF-31).
+- Wprowadzić wspólny obiekt tylko jeśli upraszcza przekazywanie
+  tabel do kontekstów. Zachować `ExitStack`, zakres życia
+  writerów, kolejność i nazwy plików. Zmiana innych klas tylko
+  w zakresie podłączenia nowego obiektu.
+
+Weryfikacja — `test_derivational_segmentation.py`, `test_golden.py` (03b),
+identyczne TSV, `SUMMARY.yaml` i CLI.
+
+### REF-56 — `SortContext`
+
+- [ ] Rozszerzyć klasę `SortContext` w
+  `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+
+Zależności — REF-36; REF-55 jeżeli zostanie wprowadzona.
+
+- Przenieść `classify_direct_word` (`functions.py:98`) do
+  metody obok `record_morph`. `sort_words` (264) tworzy
+  kontekst, lecz pętla odczytuje jego tabele, liczniki i `out`
+  z zewnątrz; przenieść pętlę do metody przyjmującej `CutSets`.
+- Przenieść `write_morph_tables` (206) jako metodę korzystającą
+  z własnych liczników/masek morfów. Utrzymać kontekst dostępny
+  po zapisie aktywnych tabel, bez ponownego zliczania.
+- Zachować klasyfikację konfliktów, kolejność sortowania,
+  normalizację źródeł i statystyki. Jeśli powstanie wspólny
+  obiekt tabel, użyć go w kontekście.
+
+Weryfikacja — `test_derivational_segmentation.py`, `test_golden.py` (03b),
+identyczne TSV, `SUMMARY.yaml` i CLI.
+
+### REF-57 — `SortedOutputs`
+
+- [ ] Rozszerzyć klasę `SortedOutputs` w
+  `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+
+Zależności — REF-56.
+
+- `write_deferred_tables` (`functions.py:159`) odczytuje
+  `several`, `ambiguous` i `uncut`. Przenieść operacje
+  piszące te trzy kolekcje do metod `SortedOutputs`, zwracających
+  ich rzeczywiste podsumowania.
+- Zachować zapis `wfn_only_bases` jako osobny krok, ponieważ
+  zbiór WFN pochodzi ze zbierania cięć. Składanie wszystkich
+  czterech podsumowań należy do REF-58.
+
+Weryfikacja — `test_derivational_segmentation.py`, `test_golden.py` (03b),
+identyczne TSV, `SUMMARY.yaml` i CLI.
+
+### REF-58 — `DeferredSummaries`
+
+- [ ] Rozszerzyć klasę `DeferredSummaries` w
+  `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+
+Zależności — REF-57.
+
+- W `functions.py:159`, `write_deferred_tables` składa
+  cztery podsumowania po zapisie kolekcji. Dodać fabrykę
+  `DeferredSummaries.write` wykorzystującą metody
+  `SortedOutputs` i zapis listy WFN.
+- Zwracać sekcję własnych tabel w kolejności dotychczasowej
+  `segmentation_summary` (392): ambiguous, several, no_cut,
+  wfn_only_bases. Przepiąć odczyt podsumowań w kontekście.
+
+Weryfikacja — `test_derivational_segmentation.py`, `test_golden.py` (03b),
+identyczne TSV, `SUMMARY.yaml` i CLI.
+
+### REF-59 — `SegmentationCounts`
+
+- [ ] Rozszerzyć klasę `SegmentationCounts` w
+  `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+
+Zależności — REF-36, REF-57.
+
+- Końcówka `segment_derivations` (`functions.py:460`) składa
+  pięć pól z liczników cięć i `SortedOutputs`. Dodać
+  `SegmentationCounts.from_outputs`, zachowując sortowanie
+  liczników powodów i liczbę odłożonych/brakujących cięć.
+- Dodać metody sekcji liczników używanych w
+  `segmentation_summary` (392) i `segmentation_result` (435).
+  Wykorzystywać te same liczby i słowniki w obu miejscach.
+
+Weryfikacja — `test_derivational_segmentation.py`, `test_golden.py` (03b),
+identyczne TSV, `SUMMARY.yaml` i CLI.
+
+### REF-60 — `DerivationalSegmentationResult`
+
+- [ ] Rozszerzyć klasę `DerivationalSegmentationResult` w
+  `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+
+Zależności — REF-30.
+
+- `segmentation_result` (`functions.py:435`) tworzy wynik
+  o 14 polach z kontekstu i czasu. Przenieść do fabryki
+  `DerivationalSegmentationResult.from_run`, korzystającej
+  z przygotowanych podsumowań i liczników.
+- Zastąpić wywołanie w `segment_derivations`; zachować
+  wszystkie pola publicznego wyniku, ich typy oraz
+  odwołania w CLI, runnerze i testach.
+
+Weryfikacja — `test_derivational_segmentation.py`, `test_golden.py` (03b),
+identyczne TSV, `SUMMARY.yaml` i CLI.
+
+### REF-61 — `Boundaries`
+
+- [ ] Rozszerzyć klasę `Boundaries` w
+  `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
+
+Zależności — REF-35.
+
+- Przenieść `valid_chain_end` (`functions.py:204`) oraz
+  `interfix_allowed` (234) do metod tej niemutowalnej klasy.
+  Własne granice, cięcia wewnętrzne i sufiksy odczytywać
+  przez `self`.
+- Przepiąć wyszukiwanie łańcucha, zachowując wszystkie warunki
+  dopuszczenia końca oraz zakaz błędnego początku interfiksu.
+
+Weryfikacja — `test_compound_detection.py`, `test_golden.py` (03c),
+identyczne TSV, `SUMMARY.yaml` i CLI.
+
+### REF-62 — `WordIndex`
+
+- [ ] Rozszerzyć klasę `WordIndex` w
+  `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
+
+Zależności — REF-35, REF-61.
+
+- `collect_boundaries` (`functions.py:170`) przeszukuje
+  mapy cięć i relacje indeksu. Przenieść do
+  `WordIndex.boundaries_for(word)`; korzystać z metody
+  akumulatora.
+- Zachować inicjalizację stanów, kolejkę, kontrolę odwiedzonych
+  stanów i wynikowe zbiory granic. Przepiąć skanowanie słów.
+
+Weryfikacja — `test_compound_detection.py`, `test_golden.py` (03c),
+identyczne TSV, `SUMMARY.yaml` i CLI.
+
+### REF-63 — `ChainConfig`
+
+- [ ] Rozszerzyć klasę `ChainConfig` w
+  `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
+
+Zależności — REF-61.
+
+- `find_filtered_chain` (`functions.py:262`) czyta pięć
+  pól konfiguracji. Przenieść wyszukiwanie do metody klasy,
+  korzystając z metod `Boundaries`.
+- `build_chain_configs` (377) przygotowuje dwie konfiguracje.
+  Dodać fabryki konfiguracji dla -o- i innych interfiksów;
+  zachować ich zakres i regułę zero_interfix.
+- Algorytmy `find_compound_chain` i `pick_longer` pozostają
+  funkcjami. Sprawdzić wygraną pierwszego łańcucha przy remisie.
+
+Weryfikacja — `test_compound_detection.py`, `test_golden.py` (03c),
+identyczne TSV, `SUMMARY.yaml` i CLI.
+
+### REF-64 — `CompoundPaths`
+
+- [ ] Rozszerzyć klasę `CompoundPaths` w
+  `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
+
+- `prepare_compound_detection` (`functions.py:314`) tworzy
+  katalog i obiekt pięciu ścieżek. Przenieść do
+  `CompoundPaths.prepare(opts)`.
+- Zachować usuwanie starych nazw plików i miejsce wywołania
+  wewnątrz atomowej publikacji.
+
+Weryfikacja — `test_compound_detection.py`, `test_golden.py` (03c),
+identyczne TSV, `SUMMARY.yaml` i CLI.
+
+### REF-65 — `CompoundRows`
+
+- [ ] Rozszerzyć klasę `CompoundRows` w
+  `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
+
+Zależności — REF-64.
+
+- Z `write_compound_tables` (`functions.py:496`) przenieść
+  zapis dwóch własnych list (tabela `compounds_o` i
+  `compounds_other`) do metody. Zapis osobnej tabeli słów
+  przekaże metoda `MorphologyData`.
+- Dodać metodę zliczania `o` i `other` wykorzystywaną
+  w `compound_summary` (533) oraz `compound_detection_result`
+  (562). Zachować kolejność kluczy, źródła i sampling.
+
+Weryfikacja — `test_compound_detection.py`, `test_golden.py` (03c),
+identyczne TSV, `SUMMARY.yaml` i CLI.
+
+### REF-66 — `MorphologyData`
+
+- [ ] Rozszerzyć klasę `MorphologyData` w
+  `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
+
+Zależności — REF-62, REF-63, REF-65.
+
+- `load_morphology_data` (`functions.py:333`) → `load(opts)`;
+  włączyć krok `load_splits` (448) zwracający trzy kolekcje
+  z zachowaniem liczenia słów per tabela.
+- `scan_words` (468) → metoda korzystająca z własnego indeksu,
+  masek i konfiguracji łańcuchów. `process_word_for_compounds`
+  (406) może być jej krokiem koordynującym dwa wyszukiwania.
+  Korzystać z jednego indeksu zamiast powtarzać mapy cięć
+  i zbiór `known`.
+- Przenieść do metody zapis tabeli słów z
+  `write_compound_tables` (496); użyć metod `CompoundRows`
+  dla tabel wynikowych. `compound_summary` (533) uprościć
+  przez metodę sekcji danych morfologicznych i metody
+  `CompoundRows`, zachowując kolejność kluczy i sortowanie.
+- Przepiąć `detect_compounds`. Czytniki TSV oraz
+  `format_compound_row` pozostają funkcjami.
+
+Weryfikacja — `test_compound_detection.py`, `test_golden.py` (03c),
+identyczne TSV, `SUMMARY.yaml` i CLI.
+
+### REF-67 — `CompoundDetectionResult`
+
+- [ ] Rozszerzyć klasę `CompoundDetectionResult` w
+  `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
+
+Zależności — REF-66, REF-64.
+
+- `compound_detection_result` (`functions.py:562`) →
+  `CompoundDetectionResult.from_run`. Wykorzystać ścieżki,
+  liczniki `CompoundRows` i dane `MorphologyData`.
+- Przepiąć `detect_compounds`, zachowując siedem pól,
+  liczniki słów per tabela i łącznie, czas oraz publiczny wynik.
+
+Weryfikacja — `test_compound_detection.py`, `test_golden.py` (03c),
+identyczne TSV, `SUMMARY.yaml` i CLI.
+
+### REF-68 — `QualifiedSplit`
+
+- [ ] Rozszerzyć klasę `QualifiedSplit` w
+  `src/polmorfex/pipeline/relation_partition/dataclasses.py`.
+
+- `resolve_qualified_multi_lemma` (`functions.py:268`)
+  tworzy pięć kolekcji. Przenieść do fabryki
+  `QualifiedSplit.resolve`; zachować rozdział kwalifikatorów.
+- `promote_multi_lemma_infl` (519) korzysta z fabryki, ale
+  nadal koordynuje szerszą promocję, modyfikując zewnętrzne
+  kolekcje i usuwając skróty. Zachować kaskadową promocję.
+
+Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relations.py`, `test_public_projection.py`, `test_golden.py` (02).
+
+### REF-69 — `PairAnnotations`
+
+- [ ] Rozszerzyć klasę `PairAnnotations` w
+  `src/polmorfex/pipeline/relation_tables/data_classes.py`.
+
+- `relation_tables/functions.py:78,160`,
+  `write_inflection_files` oraz `write_identity_forms_table`
+  powtarzają odczyt częstości i tagu pary.
+- Dodać `PairAnnotations.cells_for(pair)`, użyć w obu
+  miejscach, także dla pary `(word, word)`, zachowując
+  domyślną częstość 0 i `EMPTY_CELL`.
+
+Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relations.py`, `test_public_projection.py`, `test_golden.py` (02).
+
+### REF-70 — `CollectedInflections` (warunkowo)
+
+- [ ] Rozważyć wprowadzenie klasy `CollectedInflections` w
+  `src/polmorfex/pipeline/word_relations/dataclasses.py`.
+
+Zależności — REF-38, REF-69.
+
+- Kandydat na nową klasę (nazwa robocza).
+  `collect_inflections` (`word_relations/functions.py:185`)
+  scala wyniki workerów, buduje `PairAnnotations` i zwraca
+  krotkę z czterech wartości.
+- Rozważyć jeden obiekt z fabryką scalającą wyniki i polami
+  par, metadanych, adnotacji i odrzuceń. Wprowadzić tylko
+  jeżeli upraszcza przekazywanie danych w etapie 02.
+  Zachować różnicę między typami masek/tagów tego wyniku
+  i stanem pojedynczego workera `PairAccumulator`,
+  kolejność agregacji i publiczne API.
+
+Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relations.py`, `test_public_projection.py`, `test_golden.py` (02).
+
+### REF-71 — `WrittenRelationTables`
+
+- [ ] Rozszerzyć klasę `WrittenRelationTables` w
+  `src/polmorfex/pipeline/relation_tables/data_classes.py`.
+
+Zależności — REF-37, REF-69.
+
+- `write_relation_tables` (`functions.py:483`) składa
+  wynik trzynastu tabel. Przenieść do fabryki
+  `WrittenRelationTables.write` korzystającej z kroków
+  `write_active_tables`, `write_deferred_queues` i
+  `write_linguistic_queues`.
+- Z `write_relations_summary` (497) wydzielić metody
+  sekcji własnych tabel aktywnych, kolejek odłożonych
+  i lingwistycznych. Zachować w podsumowaniu także dane
+  `Relations` i dodatkową kolejkę WFN oraz kolejność
+  zapisu i projekcję publiczną.
+
+Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relations.py`, `test_public_projection.py`, `test_golden.py` (02).
+
+### REF-72 — `RunSummary`
+
+- [ ] Rozszerzyć klasę `RunSummary` w
+  `src/polmorfex/pipeline/word_relations/dataclasses.py`.
+
+Zależności — REF-71.
+
+- W `build_word_relations` (`functions.py:408`) składane
+  jest pięć pól podsumowania przebiegu (ścieżka, usunięcia,
+  statystyki relacji, czas i liczba workerów). Dodać
+  `RunSummary.from_run` przygotowującą te dane z wyników
+  przebiegu.
+- Zachować pola, moment pomiaru czasu i źródło
+  `relations.stats`. Fabryka publicznego wyniku należy do
+  REF-73.
+
+Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relations.py`, `test_public_projection.py`, `test_golden.py` (02).
+
+### REF-73 — `WordRelationsResult`
+
+- [ ] Rozszerzyć klasę `WordRelationsResult` w
+  `src/polmorfex/pipeline/word_relations/dataclasses.py`.
+
+Zależności — REF-72, REF-71.
+
+- `word_relations_result` (`functions.py:380`) przepisuje
+  18 pól z `WrittenRelationTables` i `RunSummary`.
+  Przenieść do `WordRelationsResult.from_run(written, run)`.
+- Zaktualizować `build_word_relations`, zachowując wszystkie
+  pola, typy i CLI. Korzystać z przygotowanych obiektów,
+  bez odczytywania zapisanych tabel od nowa.
+
+Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relations.py`, `test_public_projection.py`, `test_golden.py` (02).
+
+### REF-74 — `PrefixStats`
+
+- [ ] Rozszerzyć klasę `PrefixStats` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+
+Zależności — REF-40.
+
+- W `morph_recorder.py:97`, `MorphRecorder._record_prefix`
+  wybiera licznik i aktualizuje jego pola. Przenieść aktualizację
+  do `PrefixStats.record_occurrence`, korzystając z istniejącej
+  `record_common`. Zostawić wybór/internowanie klucza po
+  stronie recordera i przepiąć wywołanie wyłącznie tej roli.
+- Zachować rodzaj prefiksu, lematy, liczniki fleksyjne, propagację, przysłówki/złożenia i następny morf.
+- Drobny dodatkowy krok: jeśli `MorphTableWriter._write_prefixes`
+  odczytuje wiele pól statystyki, wydzielić obliczanie jej
+  własnych dodatkowych kolumn analogicznie do `usage_columns`.
+  Writer zachowuje kolejność kolumn, próbkowanie i zapis.
+
+Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_golden.py` (04); liczniki, kolejność i maski źródeł.
+
+### REF-75 — `SuffixStats`
+
+- [ ] Rozszerzyć klasę `SuffixStats` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+
+Zależności — REF-40.
+
+- W `morph_recorder.py:121`, `MorphRecorder._record_suffix`
+  wybiera licznik i aktualizuje jego pola. Przenieść aktualizację
+  do `SuffixStats.record_occurrence`, korzystając z istniejącej
+  `record_common`. Zostawić wybór/internowanie klucza po
+  stronie recordera i przepiąć wywołanie wyłącznie tej roli.
+- Zachować rodzaj i kanoniczną formę sufiksu, pochodzenie adwerbialne, clipped/propagated, lematy i sąsiednie morfy.
+- Drobny dodatkowy krok: jeśli `MorphTableWriter._write_suffixes`
+  odczytuje wiele pól statystyki, wydzielić obliczanie jej
+  własnych dodatkowych kolumn analogicznie do `usage_columns`.
+  Writer zachowuje kolejność kolumn, próbkowanie i zapis.
+
+Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_golden.py` (04); liczniki, kolejność i maski źródeł.
+
+### REF-76 — `InterfixStats`
+
+- [ ] Rozszerzyć klasę `InterfixStats` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+
+Zależności — REF-40.
+
+- W `morph_recorder.py:154`, `MorphRecorder._record_interfix`
+  wybiera licznik i aktualizuje jego pola. Przenieść aktualizację
+  do `InterfixStats.record_occurrence`, korzystając z istniejącej
+  `record_common`. Zostawić wybór/internowanie klucza po
+  stronie recordera i przepiąć wywołanie wyłącznie tej roli.
+- Zachować lematy złożeń, propagację, lewy/prawy rdzeń i INTERFIX_EXAMPLE_LIMIT.
+- Drobny dodatkowy krok: jeśli `MorphTableWriter._write_interfixes`
+  odczytuje wiele pól statystyki, wydzielić obliczanie jej
+  własnych dodatkowych kolumn analogicznie do `usage_columns`.
+  Writer zachowuje kolejność kolumn, próbkowanie i zapis.
+
+Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_golden.py` (04); liczniki, kolejność i maski źródeł.
+
+### REF-77 — `SeparatorStats`
+
+- [ ] Rozszerzyć klasę `SeparatorStats` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+
+Zależności — REF-40.
+
+- W `morph_recorder.py:171`, `MorphRecorder._record_separator`
+  wybiera licznik i aktualizuje jego pola. Przenieść aktualizację
+  do `SeparatorStats.record_occurrence`, korzystając z istniejącej
+  `record_common`. Zostawić wybór/internowanie klucza po
+  stronie recordera i przepiąć wywołanie wyłącznie tej roli.
+- Zachować sąsiadujący rdzeń i końcówkę.
+- Drobny dodatkowy krok: jeśli `MorphTableWriter._write_separators`
+  odczytuje wiele pól statystyki, wydzielić obliczanie jej
+  własnych dodatkowych kolumn analogicznie do `usage_columns`.
+  Writer zachowuje kolejność kolumn, próbkowanie i zapis.
+
+Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_golden.py` (04); liczniki, kolejność i maski źródeł.
+
+### REF-78 — `CliticStats`
+
+- [ ] Rozszerzyć klasę `CliticStats` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+
+Zależności — REF-40.
+
+- W `morph_recorder.py:185`, `MorphRecorder._record_clitic`
+  wybiera licznik i aktualizuje jego pola. Przenieść aktualizację
+  do `CliticStats.record_occurrence`, korzystając z istniejącej
+  `record_common`. Zostawić wybór/internowanie klucza po
+  stronie recordera i przepiąć wywołanie wyłącznie tej roli.
+- Zachować zbiory rdzeni/końcówek oraz klasy gramatyczne.
+- Drobny dodatkowy krok: jeśli `MorphTableWriter._write_clitics`
+  odczytuje wiele pól statystyki, wydzielić obliczanie jej
+  własnych dodatkowych kolumn analogicznie do `usage_columns`.
+  Writer zachowuje kolejność kolumn, próbkowanie i zapis.
+
+Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_golden.py` (04); liczniki, kolejność i maski źródeł.
+
+### REF-79 — `EndingStats`
+
+- [ ] Rozszerzyć klasę `EndingStats` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+
+Zależności — REF-40, REF-84.
+
+- W `morph_recorder.py:200`, `MorphRecorder._record_ending_occurrence`
+  wybiera licznik i aktualizuje jego pola. Przenieść aktualizację
+  do `EndingStats.record_occurrence`, korzystając z istniejącej
+  `record_common`. Zostawić wybór/internowanie klucza po
+  stronie recordera i przepiąć wywołanie wyłącznie tej roli.
+- Zachować cytowania, fleksję, rdzeń, prefiks i klasy gramatyczne, także końcówkę zerową.
+- Drobny dodatkowy krok: jeśli `MorphTableWriter._write_endings`
+  odczytuje wiele pól statystyki, wydzielić obliczanie jej
+  własnych dodatkowych kolumn analogicznie do `usage_columns`.
+  Writer zachowuje kolejność kolumn, próbkowanie i zapis.
+
+Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_golden.py` (04); liczniki, kolejność i maski źródeł.
+
+### REF-80 — `StemStats`
+
+- [ ] Rozszerzyć klasę `StemStats` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+
+Zależności — REF-40.
+
+- W `morph_recorder.py:219`, `MorphRecorder._record_stem`
+  wybiera licznik i aktualizuje jego pola. Przenieść aktualizację
+  do `StemStats.record_occurrence`, korzystając z istniejącej
+  `record_common`. Zostawić wybór/internowanie klucza po
+  stronie recordera i przepiąć wywołanie wyłącznie tej roli.
+- Zachować role źródłowe, lewą/prawą stronę złożeń oraz zbiory prefiksów, sufiksów i końcówek.
+- Drobny dodatkowy krok: jeśli `MorphTableWriter._write_stems`
+  odczytuje wiele pól statystyki, wydzielić obliczanie jej
+  własnych dodatkowych kolumn analogicznie do `usage_columns`.
+  Writer zachowuje kolejność kolumn, próbkowanie i zapis.
+
+Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_golden.py` (04); liczniki, kolejność i maski źródeł.
+
+### REF-81 — `DerivPosIndex`
+
+- [ ] Rozszerzyć klasę `DerivPosIndex` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+
+- `MorphTableWriter._deriv_pos_counts`
+  (`morph_table_writer.py:63`) agreguje znaczniki POS
+  z map indeksu. Przenieść do metody indeksu, np.
+  `counts_for(lemmas)`, zachowując format liczników.
+- W `morph_inventory/functions.py:156`, `load_deriv_meta`
+  buduje również indeks POS; zachować mapy źródłowe i docelowe
+  oraz współdzielenie ich z kontekstem.
+
+Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_golden.py` (04); liczniki, kolejność i maski źródeł.
+
+### REF-82 — `DerivationalSplits`
+
+- [ ] Rozszerzyć klasę `DerivationalSplits` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+
+- `morph_stats/functions.py:18,66`, `suffix_cut_for_word`
+  oraz `build_lemma_spans` czytają trzy mapy segmentacji.
+  Przenieść do metod klasy.
+- Przepiąć `load_derivations_and_compounds` z
+  `morph_inventory/functions.py:234`; zachować pierwszeństwo
+  złożeń oraz znane cięcia prefiksów/sufiksów.
+
+Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_golden.py` (04); liczniki, kolejność i maski źródeł.
+
+### REF-83 — `TypedSpan`
+
+- [ ] Rozszerzyć klasę `TypedSpan` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+
+- W `functions.py:106`, `clip_spans` przycina zakresy
+  i tworzy dla nich pojedyncze `MorphPiece`.
+  Przenieść obliczanie pojedynczego morfu do metody
+  `TypedSpan`, np. `clip_to(text, propagated=...)`.
+- Pętla po uporządkowanych zakresach pozostaje funkcją.
+  Zachować zakończenie iteracji, pochodzenie i postać
+  kanoniczną sufiksów/prefiksów oraz granice znaków.
+
+Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_golden.py` (04); liczniki, kolejność i maski źródeł.
+
+### REF-84 — `WordRecord`
+
+- [ ] Rozszerzyć klasę `WordRecord` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+
+- `ending_stem` (`functions.py:164`) odczytuje krotkę
+  `pieces` rekordu przy indeksie końcówki. Przenieść do
+  `WordRecord.ending_stem(idx)` obok metod zapisu rekordu.
+- Przepiąć wywołanie `MorphRecorder.record` i zachować
+  przypadek separatora i braku poprzedniego morfu.
+
+Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_golden.py` (04); liczniki, kolejność i maski źródeł.
+
+### REF-85 — `RoleStats`
+
+- [ ] Rozszerzyć klasę `RoleStats` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+
+Zależności — REF-74, REF-75, REF-76, REF-77, REF-78, REF-79, REF-80.
+
+- `MorphTableWriter._build_inventory`
+  (`morph_table_writer.py:425`) liczy role, rodzaje
+  prefiksów/sufiksów oraz role współdzielone.
+  Przenieść obliczanie podsumowania własnych statystyk do
+  `RoleStats.inventory_summary`.
+- Korzystać z istniejących `role_sets` i `by_role`.
+  Przepiąć writer, zachowując kolejność kluczy, zbiory
+  i wszystkie liczniki.
+
+Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_golden.py` (04); liczniki, kolejność i maski źródeł.
+
+### REF-86 — `InflSegRow`
+
+- [ ] Rozszerzyć klasę `InflSegRow` w
+  `src/polmorfex/pipeline/morph_inventory/dataclasses.py`.
+
+Zależności — REF-34, REF-83.
+
+- `iter_infl_rows` (`functions.py:387`) tworzy siedmiopolowe
+  rekordy. Przenieść do fabryki/iteratora
+  `InflSegRow.from_table`, uwzględniając starsze wejścia bez
+  kolumny `clitics`.
+- `assemble_inflection_pieces` (406) → metoda rekordu
+  składająca morfy i pochodzenie z pomocą kontekstu.
+  Początkowo korzysta z obecnych funkcji kontekstu; ich
+  migracja ma osobne issue. Zachować przypadek nazw własnych
+  oraz propagowane, przycięte zakresy.
+
+Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_golden.py` (04); liczniki, kolejność i maski źródeł, `test_manual_segmentations.py`.
+
+### REF-87 — `WrittenMorphTables` (warunkowo)
+
+- [ ] Rozszerzyć klasę `WrittenMorphTables` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+
+Zależności — REF-85.
+
+- `MorphTableWriter.write_morph_tables` tworzy obiekt
+  `WrittenMorphTables` z tabel, inwentarza i liczby
+  wieloról. W `build_morph_inventory` jego pola są
+  przekazywane wprost do kilku sekcji podsumowania.
+- Dodać metodę sekcji tabel łączącą własne podsumowania
+  z `word_morphs` i dodatkowymi tabelami w istniejącej
+  kolejności, jeżeli uprości składanie końcowego YAML.
+  Zachować `inventory` i `multi_role_morphs` oraz API
+  istniejącego writera.
+
+Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_golden.py` (04); liczniki, kolejność i maski źródeł, `test_manual_segmentations.py`.
+
+### REF-88 — `MorphInventoryResult`
+
+- [ ] Rozszerzyć klasę `MorphInventoryResult` w
+  `src/polmorfex/pipeline/morph_inventory/dataclasses.py`.
+
+Zależności — REF-39, REF-85; REF-87 jeżeli zadanie zostanie wykonane.
+
+- Końcówka `build_morph_inventory` (`functions.py:816`)
+  tworzy 22-polowy wynik. Przenieść składanie do
+  `MorphInventoryResult.from_run`, korzystając z gotowych
+  pól `MorphCollector` oraz `WrittenMorphTables`.
+- Przy przepinaniu zapisu podsumowania używać metod
+  przygotowanych w innych zadaniach. Zachować pola
+  wyniku, czas, ścieżki, kolejność sekcji i zawartość
+  porównania ręcznych segmentacji.
+
+Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_golden.py` (04); liczniki, kolejność i maski źródeł, `test_manual_segmentations.py`.
+
+### REF-89 — `WordsResult` (warunkowo)
+
+- [ ] Rozszerzyć klasę `WordsResult` w
+  `src/polmorfex/pipeline/words/dataclasses.py`.
+
+Zależności — REF-42.
+
+- W `collect_words` (`functions.py:447`) ośmiopolowy
+  wynik nadal może powtarzać dane podsumowania. Rozważyć
+  `WordsResult.from_merge` korzystającą z gotowych
+  liczników i ścieżek `MergedWords`.
+- Zrealizować jeśli po REF-42 fabryka rzeczywiście
+  upraszcza składanie wyniku; zachować wszystkie pola,
+  ścieżki, czas i liczbę workerów.
+
+Weryfikacja — `test_words.py`, `test_public_projection.py`, oba silniki agregacji, `test_golden.py` (01).
+
+### REF-90 — `SourceManifest`
+
+- [ ] Rozszerzyć klasę `SourceManifest` w
+  `src/polmorfex/sources/dataclasses.py`.
+
+Zależności — REF-43.
+
+- `manifest.py:105,164`, `load_manifest` i
+  `resolve_file_path` → `load` oraz `resolve_file`.
+  `declared_files` (`readers/base/files.py:92`) →
+  metoda rozwiązująca ścieżki plików według sufiksu.
+- `sync_file` (`sync.py:39`) → metoda manifestu korzystająca
+  z metod `SourceFile`; zachować wybór algorytmu, statusy
+  git/local/external. Wykorzystać metody ścieżek w
+  `manifest_fingerprints` i `source_fingerprints`
+  z `pipeline/run_manifest/functions.py:81,91` bez
+  przenoszenia polityki odcisków przebiegu do manifestu.
+- Zachować delegujące API, kontrolę wyjścia poza katalog,
+  błędy i obsługę plików brakujących. Wyszukiwanie i
+  synchronizacja kolekcji manifestów pozostają funkcjami.
+
+Weryfikacja — `test_sources.py`, `test_source_registry.py`, `test_word_readers.py`, `test_run_manifest.py`.
+
+### REF-91 — `Record`
+
+- [ ] Rozszerzyć klasę `Record` w
+  `src/polmorfex/pipeline/word_extraction.py`.
+
+- `cells` (249) → `Record.values_for(columns)`
+  (nazwa `cells` jest polem). `read_raw_records` (131)
+  → fabryka iteratora w klasie lub jej delegujące API.
+- Zachować brakujące wartości, poprzednią obsługę JSONL
+  i TSV, rekonstrukcję kolumn i tablic oraz numer rekordu.
+  Specyficzne dla źródeł funkcje CCPL/KORBA pozostają
+  w adapterach.
+
+Weryfikacja — `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_parsed_sources.py`; identyczne 00b i 00c.
+
+### REF-92 — `Reshape`
+
+- [ ] Rozszerzyć klasę `Reshape` w
+  `src/polmorfex/pipeline/source_words.py`.
+
+Zależności — REF-45.
+
+- `lifted` (`source_words.py:67`) → fabryka
+  `Reshape.lifted`.
+- `table_rows` (149) i `export_table` (198) pobierają
+  splitter, opis kolumn, tokeny i podział. Przenieść
+  obliczanie opisu/kolumn i przekształcenie rekordów
+  do metod klasy. Splitter ma powstawać raz na tabelę,
+  zachować jego stan i identyczny klucz próbki.
+- Obsłużyć źródła bez `Reshape`. `export_table` i
+  `export_source` (263) nadal zarządzają zapisem.
+  Dostosować ścieżki przy realizacji REF-14, jeżeli
+  wcześniej powstanie pakiet `source_words/`.
+
+Weryfikacja — `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_parsed_sources.py`; identyczne 00b i 00c.
+
+### REF-93 — `TsvSampling`
+
+- [ ] Rozszerzyć klasę `TsvSampling` w
+  `src/polmorfex/core/io/tsv_sampling.py`.
+
+- W `core/io/table_writers.py:20`, `write_tsv_summary`
+  korzysta z czterech pól polityki próbkowania.
+  Przenieść obliczanie klucza i decyzję o próbce do
+  metody np. `TsvSampling.includes(values)`.
+- Zachować maski, flagę stałych, rozróżnienie samplingu
+  wstępnego i późniejszego ograniczania próbki; osobnej
+  reguły `in_pair_sample` nie zmieniać na klucz komórek.
+  Funkcje wspólnego zapisu nadal korzystają z polityki.
+
+Weryfikacja — `test_core.py`, `test_public_projection.py`, `test_base_lemmas_and_relations.py`, `test_golden.py`.
+
+### REF-94 — `StageSpec`
+
+- [ ] Rozszerzyć klasę `StageSpec` w
+  `src/polmorfex/pipeline/run_manifest/dataclasses.py`.
+
+- `execute` (`runner/functions.py:73`) buduje pięciopolowy
+  `StageSpec` z identyfikatora, katalogu, parametrów
+  opcji, liczby workerów i odcisku kodu.
+- Przenieść do `StageSpec.from_options(stage, path, options)`,
+  korzystając z `stage_parameters` i `code_fingerprint`.
+  Przepiąć konstrukcję w runnerze, zachować semantyczne
+  parametry, blokady oraz kolejność validate/finalize/published.
+
+Weryfikacja — `test_cli.py`, `test_run_manifest.py`, `test_stage_boundaries.py`.
 
 ### Pokrycie audytu klas danych
 
 Poniższy spis grupuje wszystkie 84 dataclassy według modułów.
 60 klas (włącznie z REF-30/31 oraz drobnymi kandydatami warunkowymi)
 objęto zadaniami, 24 pozostawiono jako konfiguracje, proste wartości
-lub klasy o spójnych metodach. W nawiasach podano liczbę klas w module. Zadania obejmują także
-uzasadnione przypadki, gdzie logika jest już częściowo w innej klasie.
+lub klasy o spójnych metodach. W nawiasach podano liczbę klas
+w module. Każda z 60 klas ma własne issue. Dwa dodatkowe zadania są warunkowe i dotyczą nowych klas
+`SegmentationTables` oraz `CollectedInflections` (nie wliczają się
+do 84 zastanych dataclassów).
 
 | Moduł | Objęte zadaniem | Pozostałe i powód |
 | --- | --- | --- |
 | `core/filters/rules.py` (1) | `FilterRule` (REF-48) | — |
-| `core/io/table_info.py`, `tsv_sampling.py` (2) | `TableInfo`, `TsvSampling` (REF-47) | — |
+| `core/io/table_info.py`, `tsv_sampling.py` (2) | `TableInfo` (REF-47), `TsvSampling` (REF-93) | — |
 | `core/source_flags/source_spec.py` (1) | — | `SourceSpec` ma fabrykę `of`; wyszukiwania w rejestrze dotyczą zbioru źródeł. |
 | `pipeline/base_lemmas/dataclasses.py` (2) | — | `BaseLemmasOptions`, `BaseLemmasResult`: konfiguracja i prosty wynik, jedna funkcja etapu. |
-| `pipeline/compound_detection/dataclasses.py` (9) | `BoundaryAcc`, `Boundaries`, `ChainConfig`, `CompoundPaths`, `CompoundRows`, `MorphologyData`, `WordIndex`, `CompoundDetectionResult` (REF-35) | `CompoundDetectionOptions`: konfiguracja. |
-| `pipeline/derivational_segmentation/dataclasses.py` (9) | `CutSets`, `Pair`, `SortContext`, `SortedOutputs`, `DeferredSummaries` (REF-36); `SegmentationCounts`, `SegmentationContext`, `DerivationalSegmentationResult` (REF-30/36) | `DerivationalSegmentationOptions`: konfiguracja. |
-| `pipeline/inflectional_segmentation/dataclasses.py` (6) | `BuildCounters`, `InflectionInputs`, `OutputTables`, `ProcessingContext`, `InflectionalSegmentationResult` (REF-31) | `InflectionalSegmentationOptions`: konfiguracja, REF-32 dla stałych. |
+| `pipeline/compound_detection/dataclasses.py` (9) | `BoundaryAcc` (REF-35), `Boundaries` (REF-61), `ChainConfig` (REF-63), `CompoundPaths` (REF-64), `CompoundRows` (REF-65), `MorphologyData` (REF-66), `WordIndex` (REF-62), `CompoundDetectionResult` (REF-67) | `CompoundDetectionOptions`: konfiguracja. |
+| `pipeline/derivational_segmentation/dataclasses.py` (9) | `CutSets` (REF-36), `Pair` (REF-54), `SortContext` (REF-56), `SortedOutputs` (REF-57), `DeferredSummaries` (REF-58), `SegmentationCounts` (REF-59), `SegmentationContext` (REF-30), `DerivationalSegmentationResult` (REF-60) | `DerivationalSegmentationOptions`: konfiguracja. |
+| `pipeline/inflectional_segmentation/dataclasses.py` (6) | `BuildCounters` (REF-51), `InflectionInputs` (REF-50), `OutputTables` (REF-31), `ProcessingContext` (REF-52), `InflectionalSegmentationResult` (REF-53) | `InflectionalSegmentationOptions`: konfiguracja, REF-32 dla stałych. |
 | `pipeline/lifted_tables.py` (1) | — | `Lift` już ma metody schematu, kolumn, opisu i rozkładu pól; funkcje XML/JSON są generyczne. |
 | `pipeline/manual_segmentations/annotation.py` (1) | `Annotation` (REF-41) | — |
-| `pipeline/morph_inventory/dataclasses.py` (5) | `InflSegRow`, `UpstreamContext`, `MorphInventoryResult` (REF-39) | `StreamAudit` ma metody; `MorphInventoryOptions` to konfiguracja. |
-| `pipeline/morph_stats/dataclasses.py` (17) | `PrefixStats`, `SuffixStats`, `InterfixStats`, `SeparatorStats`, `CliticStats`, `EndingStats`, `StemStats`, `RecordContext`, `DerivPosIndex`, `DerivationalSplits`, `TypedSpan`, `WordRecord`, `RoleStats` (REF-40); `WrittenMorphTables` (REF-39/40) | `BaseMorphStats`, `CoverageCounters` mają metody; `MorphPiece` to pojedynczy segment. |
+| `pipeline/morph_inventory/dataclasses.py` (5) | `InflSegRow` (REF-86), `UpstreamContext` (REF-39), `MorphInventoryResult` (REF-88) | `StreamAudit` ma metody; `MorphInventoryOptions` to konfiguracja. |
+| `pipeline/morph_stats/dataclasses.py` (17) | `PrefixStats` (REF-74), `SuffixStats` (REF-75), `InterfixStats` (REF-76), `SeparatorStats` (REF-77), `CliticStats` (REF-78), `EndingStats` (REF-79), `StemStats` (REF-80), `RecordContext` (REF-40), `DerivPosIndex` (REF-81), `DerivationalSplits` (REF-82), `TypedSpan` (REF-83), `WordRecord` (REF-84), `RoleStats` (REF-85), `WrittenMorphTables` (REF-87) | `BaseMorphStats`, `CoverageCounters` mają metody; `MorphPiece` to pojedynczy segment. |
 | `pipeline/parsed_sources/dataclasses.py` (2) | — | `ParsedSourcesOptions`, `ParsedSourcesResult`: konfiguracja i prosty wynik. |
 | `pipeline/raw_sources/dataclasses.py` (3) | `Input` (REF-46) | `RawSourcesOptions`, `RawSourcesResult`: konfiguracja i prosty wynik. |
-| `pipeline/relation_partition/dataclasses.py` (2) | `PartitionedRelations`, `QualifiedSplit` (REF-37) | — |
-| `pipeline/relation_tables/data_classes.py` (2) | `WrittenRelationTables`, `PairAnnotations` (REF-38) | — |
-| `pipeline/run_manifest/dataclasses.py`, `run_ledger.py` (2) | `StageSpec` (REF-49) | `RunLedger` posiada metody walidacji i publikowania. |
+| `pipeline/relation_partition/dataclasses.py` (2) | `PartitionedRelations` (REF-37), `QualifiedSplit` (REF-68) | — |
+| `pipeline/relation_tables/data_classes.py` (2) | `WrittenRelationTables` (REF-71), `PairAnnotations` (REF-69) | — |
+| `pipeline/run_manifest/dataclasses.py`, `run_ledger.py` (2) | `StageSpec` (REF-94) | `RunLedger` posiada metody walidacji i publikowania. |
 | `pipeline/runner/dataclasses.py` (2) | `PipelineOptions` (REF-49) | `PipelineResult` ma akcesory wyników. |
-| `pipeline/source_words.py` (3) | `Reshape` (REF-45) | `SourceWordsOptions`, `SourceWordsResult`: konfiguracja i prosty wynik. |
+| `pipeline/source_words.py` (3) | `Reshape` (REF-92) | `SourceWordsOptions`, `SourceWordsResult`: konfiguracja i prosty wynik. |
 | `pipeline/token_rows.py` (1) | — | `TokenRows` posiada fabrykę, rozbijanie tokenów, metody opisu kolumn. |
-| `pipeline/word_extraction.py` (2) | `Record`, `RawSource` (REF-45) | — |
-| `pipeline/word_relations/dataclasses.py` (4) | `PairAccumulator`, `WordRelationsResult`, `RunSummary` (REF-38) | `WordRelationsOptions`: konfiguracja. |
-| `pipeline/words/dataclasses.py` (3) | `MergedWords`, opcjonalnie `WordsResult` (REF-42) | `WordsOptions`: konfiguracja. |
+| `pipeline/word_extraction.py` (2) | `Record` (REF-91), `RawSource` (REF-45) | — |
+| `pipeline/word_relations/dataclasses.py` (4) | `PairAccumulator` (REF-38), `WordRelationsResult` (REF-73), `RunSummary` (REF-72) | `WordRelationsOptions`: konfiguracja. |
+| `pipeline/words/dataclasses.py` (3) | `MergedWords` (REF-42), `WordsResult` (REF-89) | `WordsOptions`: konfiguracja. |
 | `readers/lexical/source_input.py` (1) | `SourceInput` (REF-44) | — |
-| `sources/dataclasses.py` (3) | `SourceFile`, `SourceManifest` (REF-43) | `SyncResult`: mała wartość wyniku synchronizacji. |
+| `sources/dataclasses.py` (3) | `SourceFile` (REF-43), `SourceManifest` (REF-90) | `SyncResult`: mała wartość wyniku synchronizacji. |
 
 Poza dataclassami sprawdzono istniejące klasy czytników, writerów,
 kolektorów (`Tables`, `WordTable`, `Sampled*Writer`, `Reader`,
