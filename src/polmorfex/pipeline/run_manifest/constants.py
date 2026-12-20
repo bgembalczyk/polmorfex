@@ -22,6 +22,7 @@ CODE_GROUPS = {
         "ccpl_table",
         "lifted_tables",
         "sample_words.py",
+        "singleton_lists.py",
         "token_rows",
     ),
     "00c": (
@@ -32,6 +33,7 @@ CODE_GROUPS = {
         "normalized_words",
         "word_extraction.py",
         "lifted_tables",
+        "singleton_lists.py",
         "token_rows",
     ),
     "01": (

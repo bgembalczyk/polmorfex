@@ -64,6 +64,19 @@ tabel z próbki co n-tego wiersza, oznaczone „ok.”).
 - **Układ plików.** Źródło z jednym plikiem ma `<źródło>/<tabela>.tsv`
   (np. `sgjp/records.tsv`). `plwordnet` ma dwie tabele, a `ccpl` jedną
   wspólną dla obu archiwów.
+- **Rozpakowywanie jednoelementowych list JSON i `deferred/`.** Kolumny
+  list JSON o udziale list wieloelementowych wśród niepustych list
+  ściśle poniżej 1% (`ccpl`: `lex.base`, `lex.ctag`;
+  `kaikki_enwiktionary`: `head_templates.name`, `head_templates.args`,
+  `inflection_templates.name`, `inflection_templates.args`) mają w
+  tabelach aktywnych usuniętą zewnętrzną listę przy zachowaniu typu JSON
+  elementu (pusta lista pozostaje `[]`, brak wartości pustą komórką;
+  wykaz w `unwrapped_lists` w `SUMMARY.yaml`). Wiersze z listą
+  wieloelementową w co najmniej jednej z tych kolumn są przenoszone raz
+  do `deferred/<źródło>/<tabela>.tsv` (z próbką
+  `deferred/<źródło>/sample_<tabela>.tsv`), wszystkimi oryginalnymi
+  wartościami oraz kolumnami `defer_reason` i `defer_columns`. Etap 00c
+  pomija `deferred/` i odtwarza listy dla kolumn z `unwrapped_lists`.
 
 Źródła wyłączone domyślnie (`DISABLED_BY_DEFAULT`) nie mają tabel w 00b,
 dopóki nie wskaże się ich w `--config`.

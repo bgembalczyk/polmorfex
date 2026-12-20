@@ -101,9 +101,11 @@ def cmd_source_words(args: argparse.Namespace) -> None:
             workers=args.workers,
         )
     )
+    deferred_note = f" ({result.deferred} deferred)" if result.deferred else ""
     sys.stdout.write(
         f"source-words complete in {result.elapsed_seconds:.2f}s: "
-        f"{result.records} records from {result.sources} sources\n"
+        f"{result.records} records{deferred_note} from "
+        f"{result.sources} sources\n"
         f"Summary -> {result.summary_path}\n"
     )
 
