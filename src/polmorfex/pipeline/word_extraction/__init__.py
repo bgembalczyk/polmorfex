@@ -19,21 +19,23 @@ from polmorfex.pipeline.word_extraction.functions import (
     SOURCE_READERS,
     Extractor,
     ccpl,
-    cells,
     extract_words,
     kaikki,
     korba,
     korba_document,
     korba_documents,
     mtg,
-    native_names,
-    native_words,
-    nkjp,
     psych,
-    token_words,
     wfn,
     wordnet,
     youth,
+)
+from polmorfex.pipeline.word_extraction.native import (
+    cells,
+    native_names,
+    native_words,
+    nkjp,
+    token_words,
 )
 from polmorfex.pipeline.word_extraction.raw_records import (
     native_columns,

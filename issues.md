@@ -3570,7 +3570,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-116 — `word_extraction/native.py`
 
-- [ ] Wydzielić ogólne ekstraktory tabel (`word_extraction.py:241-323`)
+- [x] Wydzielić ogólne ekstraktory tabel (`word_extraction.py:241-323`)
   do `src/polmorfex/pipeline/word_extraction/native.py`.
 
 Zależności — REF-114, REF-112.
