@@ -3,9 +3,8 @@
 from typing import TYPE_CHECKING
 
 import pytest
-import yaml
 
-from polmorfex.core.io import require_order
+from polmorfex.core.io import load_yaml, require_order
 from polmorfex.pipeline import build_morph_inventory
 from polmorfex.pipeline.runner import (
     DEPENDENCIES,
@@ -30,7 +29,7 @@ RELATIONS = "inflections.tsv"
 def integrity(opts: MorphInventoryOptions) -> dict[str, dict[str, object]]:
     """Build Stage 04 and return the integrity part of its summary."""
     result = build_morph_inventory(opts)
-    summary = yaml.safe_load(result.summary_path.read_text("utf-8"))
+    summary = load_yaml(result.summary_path.read_text("utf-8"))
     found: dict[str, dict[str, object]] = summary["integrity"]
     return found
 

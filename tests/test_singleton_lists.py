@@ -4,8 +4,8 @@ import json
 from typing import TYPE_CHECKING, Any
 
 import pytest
-import yaml
 
+from polmorfex.core.io import dump_yaml, load_yaml
 from polmorfex.pipeline.ccpl_table import build_token
 from polmorfex.pipeline.singleton_lists import (
     DEFER_COLUMNS_COLUMN,
@@ -145,9 +145,7 @@ def write_raw_jsonl(
             }
         },
     }
-    (raw_dir / "SUMMARY.yaml").write_text(
-        yaml.safe_dump(summary, sort_keys=False), encoding="utf-8"
-    )
+    (raw_dir / "SUMMARY.yaml").write_text(dump_yaml(summary), encoding="utf-8")
 
 
 def test_stage00b_ccpl_unwraps_and_defers_multi_lex(tmp_path: Path) -> None:
@@ -227,7 +225,7 @@ def test_stage00b_ccpl_unwraps_and_defers_multi_lex(tmp_path: Path) -> None:
     )
     assert result.records == TWO
     assert result.deferred == 1
-    summary = yaml.safe_load((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["ccpl"]["a.xml"]["records"]
     assert table[UNWRAPPED_LISTS_KEY] == ["lex.base", "lex.ctag"]
     assert summary["stats"]["deferred_per_source"] == {"ccpl": 1}
@@ -331,7 +329,7 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
     assert result.records == TWO
     assert result.deferred == TWO
 
-    summary = yaml.safe_load((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_enwiktionary"][
         "enwiktionary-pl.jsonl.gz"
     ]["records"]
@@ -341,7 +339,7 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
         "inflection_templates.name",
         "inflection_templates.args",
     ]
-    sample_summary = yaml.safe_load(
+    sample_summary = load_yaml(
         (out / "sample_SUMMARY.yaml").read_text("utf-8")
     )
     assert (
@@ -509,7 +507,7 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
                 sources=(src,),
             )
         )
-        summary = yaml.safe_load((out_dir / "SUMMARY.yaml").read_text("utf-8"))
+        summary = load_yaml((out_dir / "SUMMARY.yaml").read_text("utf-8"))
         table = summary["tables"][src][fname]["records"]
         read_back = list(
             read_raw_records(out_dir / table["path"], fname, "records", table)

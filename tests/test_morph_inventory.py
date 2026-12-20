@@ -3,8 +3,8 @@
 from typing import TYPE_CHECKING
 
 import pytest
-import yaml
 
+from polmorfex.core.io import load_yaml
 from polmorfex.pipeline import (
     MorphInventoryOptions,
     PipelineOptions,
@@ -386,7 +386,7 @@ def test_morph_inventory_tables(tmp_path: Path) -> None:
     assert roles[("o",)]["suffix_words"] == "1"
     assert roles[("o",)]["clitic_words"] == "0"
 
-    summary = yaml.safe_load(result.summary_path.read_text(encoding="utf-8"))
+    summary = load_yaml(result.summary_path.read_text(encoding="utf-8"))
     assert summary["stage"] == "04_morphs"
     assert summary["pipeline_coverage"]["supported_word_rows"] == len(words)
     assert summary["morph_inventory"]["interfixes"]["morphs"] == ["o"]
@@ -483,9 +483,7 @@ def test_pipeline_selected_sources_and_resume(tmp_path: Path) -> None:
     )
     assert tuple(result.stages) == ("00a", "00b", "00c")
     for stage in result.stages.values():
-        summary = yaml.safe_load(
-            stage.summary_path.read_text(encoding="utf-8")
-        )
+        summary = load_yaml(stage.summary_path.read_text(encoding="utf-8"))
         assert set(summary["tables"]) == selected
     resumed = run_pipeline(
         PipelineOptions(

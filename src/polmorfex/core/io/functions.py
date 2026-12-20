@@ -88,7 +88,7 @@ def prepare_output_dir(output_dir: Path) -> Path:
     return summary_path
 
 
-def load_yaml(text: str) -> Any:  # noqa: ANN401
+def load_yaml(text: str | bytes) -> Any:  # noqa: ANN401
     """Parse ``text`` using LibYAML ``CSafeLoader`` when available."""
     if hasattr(yaml, "CSafeLoader"):
         return yaml.load(text, Loader=yaml.CSafeLoader)

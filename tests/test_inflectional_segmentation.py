@@ -2,9 +2,8 @@
 
 from typing import TYPE_CHECKING
 
-import yaml
-
 from polmorfex.core.constants import SAMPLE_MODULUS
+from polmorfex.core.io import load_yaml
 from polmorfex.pipeline.inflectional_segmentation import (
     InflectionalSegmentationOptions,
     segment_inflections,
@@ -270,7 +269,7 @@ def test_stage03d_segments_inflections_and_propagates_cuts(
     assert result.zero_ending_rows == len({"abak", "słownik"})
     assert result.linguistic == {"short_stem": 1, "stem_alternation": 3}
 
-    summary = yaml.safe_load(result.summary_path.read_text(encoding="utf-8"))
+    summary = load_yaml(result.summary_path.read_text(encoding="utf-8"))
     assert summary["stage"] == "03d_inflections"
     assert summary["discovered_prefixes"] == ["nie"]
     assert summary["stats"]["clean_rows"] == len(seg)

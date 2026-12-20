@@ -8,8 +8,8 @@ from typing import TYPE_CHECKING
 
 import pyarrow as pa
 import pyarrow.parquet as pq
-import yaml
 
+from polmorfex.core.io import load_yaml
 from polmorfex.pipeline.normalized_words import normalize_words
 from polmorfex.pipeline.raw_sources import (
     RawSourcesOptions,
@@ -56,7 +56,7 @@ def assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:
     export_source_words(
         SourceWordsOptions(sources_dir=sources, raw_dir=raw, output_dir=native)
     )
-    summary = yaml.safe_load((native / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml((native / "SUMMARY.yaml").read_text("utf-8"))
     extracted = tmp_path / "extracted"
     extracted.mkdir()
     words = extract_words(

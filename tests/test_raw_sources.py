@@ -6,8 +6,8 @@ import zipfile
 from typing import TYPE_CHECKING, Any
 
 import pytest
-import yaml
 
+from polmorfex.core.io import dump_yaml, load_yaml
 from polmorfex.pipeline.raw_sources import (
     RawSourcesOptions,
     export_raw_sources,
@@ -329,12 +329,12 @@ def test_nkjp1m_splits_become_one_table_with_a_split_column(
     nkjp = sources / "lexical" / "nkjp1m"
     names = ["nkjp1m_train.jsonl.gz", "nkjp1m_dev.jsonl.gz"]
     write_manifest(nkjp, names, "git")
-    manifest = yaml.safe_load((nkjp / "SOURCE.yaml").read_text("utf-8"))
+    manifest = load_yaml((nkjp / "SOURCE.yaml").read_text("utf-8"))
     for entry, split in zip(
         manifest["files"], ("train", "validation"), strict=True
     ):
         entry["split"] = split
-    (nkjp / "SOURCE.yaml").write_text(yaml.safe_dump(manifest), "utf-8")
+    (nkjp / "SOURCE.yaml").write_text(dump_yaml(manifest), "utf-8")
     for name, word in zip(names, ("ala", "kot"), strict=True):
         with gzip.open(nkjp / name, "wt", encoding="utf-8") as handle:
             handle.write(json.dumps({"tokens": [word]}) + "\n")
@@ -353,7 +353,7 @@ def test_nkjp1m_splits_become_one_table_with_a_split_column(
         ("train", ["ala"]),
         ("validation", ["kot"]),
     ]
-    summary = yaml.safe_load(result.summary_path.read_text("utf-8"))
+    summary = load_yaml(result.summary_path.read_text("utf-8"))
     assert list(summary["tables"]["nkjp1m"]) == ["nkjp1m"]
     assert sorted(summary["input_files"]["nkjp1m"]) == sorted(names)
 
@@ -399,12 +399,12 @@ def test_youth_slang_parquet_splits_become_one_table(
     slang = sources / "texts" / "polish_youth_slang_classification"
     names = ["train.parquet", "validation.parquet"]
     write_manifest(slang, names, "git")
-    manifest = yaml.safe_load((slang / "SOURCE.yaml").read_text("utf-8"))
+    manifest = load_yaml((slang / "SOURCE.yaml").read_text("utf-8"))
     for entry, split in zip(
         manifest["files"], ("train", "validation"), strict=True
     ):
         entry["split"] = split
-    (slang / "SOURCE.yaml").write_text(yaml.safe_dump(manifest), "utf-8")
+    (slang / "SOURCE.yaml").write_text(dump_yaml(manifest), "utf-8")
     for name, word in zip(names, ("furta", "buch"), strict=True):
         pq.write_table(pa.table({"słowo slangowe": [word]}), slang / name)
     result = export_raw_sources(

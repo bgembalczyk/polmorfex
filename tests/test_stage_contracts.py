@@ -4,8 +4,7 @@ import csv
 from collections import Counter
 from typing import TYPE_CHECKING
 
-import yaml
-
+from polmorfex.core.io import load_yaml
 from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.core.paths import (
     MORPH_INVENTORY_DIRNAME,
@@ -89,7 +88,7 @@ def _assert_morph_and_public_contract(
     assert word_morphs
     for row in word_morphs:
         assert row["morphs"].replace(MORPH_SEPARATOR, "") == row["word"]
-    summary_04 = yaml.safe_load(
+    summary_04 = load_yaml(
         (morph_dir / "SUMMARY.yaml").read_text(encoding="utf-8")
     )
     assert summary_04["integrity"].get("surface_differs_from_word") is None

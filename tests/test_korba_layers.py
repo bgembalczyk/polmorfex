@@ -4,8 +4,8 @@ import json
 from typing import TYPE_CHECKING, Any
 
 import pytest
-import yaml
 
+from polmorfex.core.io import dump_yaml, load_yaml
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
     export_source_words,
@@ -47,7 +47,7 @@ def export(tmp_path: Path, rows: list[dict[str, Any]]) -> tuple[Path, Any]:
         "json_columns": ["record"],
     }
     (raw / "SUMMARY.yaml").write_text(
-        yaml.safe_dump({"tables": {"korba": {FILE: {"records": table}}}}),
+        dump_yaml({"tables": {"korba": {FILE: {"records": table}}}}),
         encoding="utf-8",
     )
     sources = tmp_path / "sources"
@@ -61,7 +61,7 @@ def export(tmp_path: Path, rows: list[dict[str, Any]]) -> tuple[Path, Any]:
         )
     )
     directory = result.summary_path.parent
-    summary = yaml.safe_load((directory / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
     return directory, summary["tables"]["korba"]
 
 
