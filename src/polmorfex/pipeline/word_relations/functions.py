@@ -7,7 +7,7 @@ from functools import partial
 from operator import itemgetter
 from pathlib import Path
 from sys import intern
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from polmorfex.core.filters import (
     STANDARD_FILTERS,
@@ -33,7 +33,15 @@ from polmorfex.core.source_flags import (
     public_source_mask,
 )
 from polmorfex.pipeline.bucket_spill import gc_disabled, spill_name
-from polmorfex.pipeline.parsed_sources import parsed_word_inputs
+from polmorfex.pipeline.parsed_parquet import (
+    batch_entries,
+    decode_inflection,
+    decode_links,
+)
+from polmorfex.pipeline.parsed_sources import (
+    parsed_word_batch_inputs,
+    parsed_word_inputs,
+)
 from polmorfex.pipeline.polish_wfn import (
     AFFIX_LISTS,
     merge_polish_wfn,
@@ -53,9 +61,8 @@ from polmorfex.pipeline.relation_tables import (
 from polmorfex.pipeline.relations import (
     FLUSH_PAIRS,
     RELATION_SOURCES,
-    entry_details,
-    entry_relations,
     merge_relation_buckets,
+    record_batch_relations,
     write_outside_log,
 )
 from polmorfex.pipeline.relations import dump as dump_relations
@@ -63,6 +70,9 @@ from polmorfex.pipeline.relations import dump as dump_relations
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
 
+    import pyarrow as pa
+
+    from polmorfex.pipeline.parsed_parquet import ArrowList, BatchReader
     from polmorfex.pipeline.relation_partition import PartitionedRelations
     from polmorfex.pipeline.relation_tables import WrittenRelationTables
     from polmorfex.pipeline.relations import Relations
@@ -416,7 +426,7 @@ def columns_for_source(source_id: str) -> tuple[str, ...]:
     """Return the minimal Stage 00c columns needed for ``source_id``."""
     cols: list[str] = []
     if source_id in RELATION_SOURCES:
-        cols.extend(RELATION_SCAN_COLUMNS)
+        cols.extend((*RELATION_SCAN_COLUMNS, "form_key", "lemma_key"))
     if source_id in INFLECTION_FLAGS:
         cols.extend(("form", "inflection"))
     if source_id == "morphynet":
@@ -428,15 +438,16 @@ def columns_for_source(source_id: str) -> tuple[str, ...]:
     return tuple(dict.fromkeys(cols))
 
 
-def record_inflection_entry(
-    entry: Entry,
+def record_inflection_row(
+    form: str,
+    inflection: tuple[tuple[str, ...], int, str] | None,
     acc: PairAccumulator,
     allowed: frozenset[str],
 ) -> None:
-    """Record the inflection data of one ``entry`` into ``acc``."""
-    if entry.inflection is None:
+    """Record one inflection struct into ``acc``."""
+    if inflection is None:
         return
-    raw_lemmas, meta, raw_tag = entry.inflection
+    raw_lemmas, meta, raw_tag = inflection
     named = [lemma for lemma in raw_lemmas if lemma.strip()]
     keys = [canonical_word(lemma) for lemma in named]
     lemmas = [
@@ -445,32 +456,39 @@ def record_inflection_entry(
     ]
     lemma_allowed = bool(keys) and all(key in allowed for key in keys)
     acc.record(
-        entry.form,
+        form,
         lemmas,
         (meta, raw_tag),
         lemma_allowed=lemma_allowed,
     )
 
 
-def record_derivation_entry(
+def record_batch_derivations(
     source_id: str,
-    entry: Entry,
+    batch: pa.RecordBatch,
     morphynet_rows: list[tuple[str, ...]],
     wfn_links: list[Pair],
     affix_entries: list[Entry],
 ) -> None:
-    """Extract MorphyNet, WFN, or affix-list data from one ``entry``."""
-    if source_id == "morphynet":
-        for word, base, _ in entry.links:
-            morph, atype = entry.affix.rsplit(":", 1)
-            morphynet_rows.append(
-                (base, word, entry.base_pos, entry.pos, morph, atype)
-            )
-    elif source_id == "polish_wfn":
-        for word, base, _ in entry.links:
-            wfn_links.append((canonical_word(word), canonical_word(base)))
+    """Extract MorphyNet, WFN, or affix-list rows from a batch."""
+    names = set(batch.schema.names)
+    if source_id == "morphynet" and "links" in names:
+        links_iter = decode_links(cast("ArrowList", batch["links"]))
+        affixes = cast("list[str]", batch["affix"].to_pylist())
+        base_pos = cast("list[str]", batch["base_pos"].to_pylist())
+        pos_col = cast("list[str]", batch["pos"].to_pylist())
+        for links, affix, bpos, pos in zip(
+            links_iter, affixes, base_pos, pos_col, strict=True
+        ):
+            for word, base, _ in links:
+                morph, atype = affix.rsplit(":", 1)
+                morphynet_rows.append((base, word, bpos, pos, morph, atype))
+    elif source_id == "polish_wfn" and "links" in names:
+        for links in decode_links(cast("ArrowList", batch["links"])):
+            for word, base, _ in links:
+                wfn_links.append((canonical_word(word), canonical_word(base)))
     elif source_id in AFFIX_SOURCE_IDS:
-        affix_entries.append(entry)
+        affix_entries.extend(batch_entries(batch))
 
 
 def write_inflection_spill(
@@ -500,9 +518,9 @@ def write_inflection_spill(
 
 def scan_unified_chunk(
     tmp: Path,
-    item: tuple[int, tuple[str, EntryReader]],
+    item: tuple[int, tuple[str, BatchReader]],
 ) -> UnifiedWorkerChunk:
-    """Scan one Stage 00c chunk once for all Stage 02 outputs."""
+    """Scan one Stage 00c Arrow chunk once for all Stage 02 outputs."""
     number, (source_id, reader) = item
     want_rel = source_id in RELATION_SOURCES
     infl_flag = INFLECTION_FLAGS.get(source_id)
@@ -519,10 +537,9 @@ def scan_unified_chunk(
         keys: set[Key] = set()
         details: set[Detail] = set()
         flushed = 0
-        for entry in reader():
+        for batch in reader():
             if want_rel:
-                keys.update(entry_relations(entry))
-                details.update(entry_details(entry))
+                record_batch_relations(batch, keys, details)
                 if len(keys) >= FLUSH_PAIRS:
                     dump_relations(
                         tmp,
@@ -532,10 +549,15 @@ def scan_unified_chunk(
                     )
                     flushed += 1
                     keys, details = set(), set()
-            if acc is not None:
-                record_inflection_entry(entry, acc, allowed)
-            record_derivation_entry(
-                source_id, entry, morphynet_rows, wfn_links, affix_entries
+            if acc is not None and "inflection" in batch.schema.names:
+                forms = cast("list[str]", batch["form"].to_pylist())
+                infls = decode_inflection(
+                    cast("pa.StructArray", batch["inflection"])
+                )
+                for form, infl in zip(forms, infls, strict=True):
+                    record_inflection_row(form, infl, acc, allowed)
+            record_batch_derivations(
+                source_id, batch, morphynet_rows, wfn_links, affix_entries
             )
         if want_rel:
             dump_relations(
@@ -599,12 +621,12 @@ def merge_inflection_chunks(
 def unified_stage02_inputs(
     opts: WordRelationsOptions,
     workers: int,
-) -> list[tuple[str, EntryReader]]:
-    """Build per-source Stage 00c readers with minimal projections."""
-    inputs: list[tuple[str, EntryReader]] = []
+) -> list[tuple[str, BatchReader]]:
+    """Build per-source Stage 00c Arrow batch readers."""
+    inputs: list[tuple[str, BatchReader]] = []
     for source_id in sorted(STAGE02_SOURCES):
         inputs.extend(
-            parsed_word_inputs(
+            parsed_word_batch_inputs(
                 opts.parsed_sources_dir,
                 workers,
                 columns=columns_for_source(source_id),
