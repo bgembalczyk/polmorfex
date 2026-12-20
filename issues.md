@@ -4513,7 +4513,7 @@ zatwierdzić je osobno w głównym repozytorium.
 
 ### WIKI-01 — Aktualizacja indeksu wiki (P0)
 
-- [ ] Przebudować `agents/wiki/README.md` tak, aby stanowił aktualną mapę
+- [x] Przebudować `agents/wiki/README.md` tak, aby stanowił aktualną mapę
   wiedzy i punkt wejścia do zadania agenta.
 - Dodać nawigację według etapów i tematów oraz wskazania, które strony
   czytać przy zmianach źródeł, algorytmów, schematów i narzędzi.
@@ -4526,9 +4526,12 @@ zatwierdzić je osobno w głównym repozytorium.
 Kryterium ukończenia — wszystkie strony wiki mają wpis w indeksie,
 aktualne odnośniki i krótką informację o przeznaczeniu.
 
+Wykonano 2026-12-20 w `agents/` (commit `6b444b4`, `6a661c2`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-02 — Aktualny stan i archiwum decyzji (P0/P1)
 
-- [ ] Oddzielić obowiązujące zasady projektu od historii decyzji,
+- [x] Oddzielić obowiązujące zasady projektu od historii decyzji,
   zastąpionych rozwiązań i zakończonych eksperymentów.
 - Zweryfikować aktualne nazwy etapów z `core/paths.py`, DAG z
   `pipeline/runner/constants.py`, zasady próbek z `core/constants.py`,
@@ -4543,9 +4546,12 @@ aktualne odnośniki i krótką informację o przeznaczeniu.
 Kryterium ukończenia — aktualna dokumentacja jest spójna z kodem, a
 zastąpione reguły i historyczne wyniki są dostępne w archiwum.
 
+Wykonano 2026-12-20 w `agents/` (commit `73e718e`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-03 — Dokumentacja poszczególnych etapów (P1)
 
-- [ ] Rozdzielić treść `etapy-i-decyzje.md` na aktualne strony etapów
+- [x] Rozdzielić treść `etapy-i-decyzje.md` na aktualne strony etapów
   00a, 00b, 00c, 01, 02, 03a, 03b, 03c, 03d i 04.
 - Dla każdego etapu opisać cel, wejścia, wyjścia, kanoniczne ścieżki,
   schemat, algorytm, filtry, zależności, CLI, testy i ograniczenia.
@@ -4557,9 +4563,12 @@ zastąpione reguły i historyczne wyniki są dostępne w archiwum.
 Kryterium ukończenia — opis każdego z dziesięciu etapów pozwala ustalić
 jego aktualny kontrakt i miejsce w pipeline bez odczytu całej historii.
 
+Wykonano 2026-12-20 w `agents/` (commit `5e6a2dd`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-04 — Uproszczenie mapy architektury (P1)
 
-- [ ] Przebudować `architektura.md` na aktualną mapę odpowiedzialności
+- [x] Przebudować `architektura.md` na aktualną mapę odpowiedzialności
   pakietów, kontraktów oraz kierunków zależności.
 - Zastąpić długi katalog przenoszenia pojedynczych funkcji, klas i
   stałych krótkimi opisami aktualnych pakietów i ich publicznego API.
@@ -4572,9 +4581,12 @@ jego aktualny kontrakt i miejsce w pipeline bez odczytu całej historii.
 Kryterium ukończenia — mapa odpowiada aktualnemu układowi kodu,
 umożliwia znalezienie implementacji i zawiera odnośniki do jej historii.
 
+Wykonano 2026-12-20 w `agents/` (commit `9175637`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-05 — Pełny katalog źródeł (P2)
 
-- [ ] Uzupełnić `zrodla-danych.md` na podstawie wszystkich manifestów
+- [x] Uzupełnić `zrodla-danych.md` na podstawie wszystkich manifestów
   `data/sources/*/*/SOURCE.yaml` oraz rejestru źródeł.
 - Dla każdego źródła wskazać identyfikator, przeznaczenie, możliwości,
   status aktywności, format, licencję, dopuszczalność publikacji próbek,
@@ -4588,9 +4600,12 @@ umożliwia znalezienie implementacji i zawiera odnośniki do jej historii.
 Kryterium ukończenia — katalog obejmuje każde źródło z rejestru i ma
 zgodne z manifestami, działające odnośniki oraz aktualny status.
 
+Wykonano 2026-12-20 w `agents/` (commit `a9cc02a`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-06 — Mapa przepływu informacji (P2)
 
-- [ ] Udokumentować przepływ informacji źródłowej od 00a przez 00b i
+- [x] Udokumentować przepływ informacji źródłowej od 00a przez 00b i
   00c do konsumentów w etapach 01–04.
 - Dla istotnych kategorii danych wskazać reprezentację wejściową,
   transformacje, reprezentację w 00c, faktycznego konsumenta oraz
@@ -4604,9 +4619,12 @@ zgodne z manifestami, działające odnośniki oraz aktualny status.
 Kryterium ukończenia — mapa pozwala prześledzić każdy istotny rodzaj
 informacji ze źródła do wyjścia oraz wskazuje potwierdzone straty.
 
+Wykonano 2026-12-20 w `agents/` (commit `1b2d0fb`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-07 — Naprawa odnośników (P0)
 
-- [ ] Usunąć wszystkie niedziałające odnośniki względne do plików,
+- [x] Usunąć wszystkie niedziałające odnośniki względne do plików,
   katalogów i nagłówków wiki.
 - Audyt wykazał 54 uszkodzone wystąpienia odnośników do 38 różnych
   ścieżek (4 w architekturze, 41 w etapach, 2 w otwartych sprawach,
@@ -4620,9 +4638,12 @@ informacji ze źródła do wyjścia oraz wskazuje potwierdzone straty.
 Kryterium ukończenia — lokalne odnośniki do aktualnej dokumentacji i
 kodu są poprawne, a historyczne lub lokalne artefakty opisane czytelnie.
 
+Wykonano 2026-12-20 w `agents/` (commit `e8438c4`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-08 — Uporządkowanie otwartych spraw (P2)
 
-- [ ] Przejrzeć `otwarte-sprawy.md` i uzgodnić aktualne zadania z
+- [x] Przejrzeć `otwarte-sprawy.md` i uzgodnić aktualne zadania z
   `issues.md` (kanonicznym backlogiem projektu).
 - Przenieść zakończone zadania, rozwiązane błędy i stare eksperymenty
   do historii, a pomiary do miejsca wskazanego w WIKI-10.
@@ -4634,9 +4655,12 @@ kodu są poprawne, a historyczne lub lokalne artefakty opisane czytelnie.
 Kryterium ukończenia — aktualna lista nie zawiera zakończonych spraw
 jako otwartych, a status zadań ma jedno źródło w `issues.md`.
 
+Wykonano 2026-12-20 w `agents/` (commit `f8ddca2`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-09 — Dokumentacja algorytmów językowych (P2)
 
-- [ ] Opracować aktualne opisy lematyzacji i homonimii, rozpoznawania
+- [x] Opracować aktualne opisy lematyzacji i homonimii, rozpoznawania
   fleksji i derywacji, segmentacji, złożeń, oboczności, klityk,
   klasyfikacji afiksów oraz konfliktów między źródłami.
 - Dla każdego algorytmu opisać wejścia i wyjścia, reguły decyzyjne,
@@ -4649,9 +4673,12 @@ jako otwartych, a status zadań ma jedno źródło w `issues.md`.
 Kryterium ukończenia — opisy umożliwiają zrozumienie reguł językowych
 bez konieczności rekonstruowania ich z historii commitów.
 
+Wykonano 2026-12-20 w `agents/` (commit `197a543`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-10 — Archiwum pomiarów wydajności (P3)
 
-- [ ] Zebrać pomiary rozproszone w `architektura.md`, `etapy-i-decyzje.md`,
+- [x] Zebrać pomiary rozproszone w `architektura.md`, `etapy-i-decyzje.md`,
   `otwarte-sprawy.md` i `narzedzia-i-jakosc.md` na dedykowanej stronie.
 - Dla każdego pomiaru podać datę, commit, konfigurację źródeł, wersje
   narzędzi i środowisko, liczbę workerów, wielkość danych, czas,
@@ -4664,9 +4691,12 @@ bez konieczności rekonstruowania ich z historii commitów.
 Kryterium ukończenia — pomiary zachowują kontekst, pozwalają ocenić
 porównywalność wyników i wskazują właściwe zadania optymalizacyjne.
 
+Wykonano 2026-12-20 w `agents/` (commit `926900a`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-11 — Aktualizacja procedur roboczych (P3)
 
-- [ ] Przebudować `narzedzia-i-jakosc.md` na aktualny przewodnik pracy
+- [x] Przebudować `narzedzia-i-jakosc.md` na aktualny przewodnik pracy
   z repozytorium. Zweryfikować polecenia względem CLI i konfiguracji.
 - Opisać uruchamianie pojedynczych etapów i podzbiorów źródeł,
   wznowienie pipeline, walidację manifestów i diagnostykę przerwanego
@@ -4680,9 +4710,12 @@ porównywalność wyników i wskazują właściwe zadania optymalizacyjne.
 Kryterium ukończenia — procedury są wykonywalne na bieżącym kodzie,
 zgodne z `AGENTS.md` i odsyłają do aktualnej konfiguracji jakości.
 
+Wykonano 2026-12-20 w `agents/` (commit `4ad360c`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-12 — Metadane aktualności stron (P3)
 
-- [ ] Ustalić spójny, prosty format metadanych każdej aktualnej strony:
+- [x] Ustalić spójny, prosty format metadanych każdej aktualnej strony:
   data ostatniej weryfikacji, commit kodu i pliki będące podstawą opisu.
 - Zaktualizować zasady wiki w indeksie i dokumentować weryfikację przy
   zmianach. Dla archiwum zachować datę i commit historycznej decyzji.
@@ -4694,9 +4727,12 @@ zgodne z `AGENTS.md` i odsyłają do aktualnej konfiguracji jakości.
 Kryterium ukończenia — agent może ustalić podstawę aktualności każdej
 strony i szybko odnaleźć właściwe miejsca w kodzie lub konfiguracji.
 
+Wykonano 2026-12-20 w `agents/` (commit `e7d6e78`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-13 — Automatyczna kontrola jakości wiki (P3)
 
-- [ ] Dodać lekką, powtarzalną kontrolę poprawności wiki preferując
+- [x] Dodać lekką, powtarzalną kontrolę poprawności wiki preferując
   istniejące narzędzia i mechanizmy Git.
 - Sprawdzać lokalne odnośniki, nagłówki, wzajemne powiązania stron,
   indeks, metadane aktualności oraz zgodność nazw etapów i źródeł z
@@ -4709,6 +4745,9 @@ strony i szybko odnaleźć właściwe miejsca w kodzie lub konfiguracji.
 
 Kryterium ukończenia — kontrola przechodzi dla poprawnego stanu wiki
 oraz wykrywa przykładowy błędny link lub brak zgodności ze schematem.
+
+Wykonano 2026-12-20 w `agents/` (commit `da16bad`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
 
 ## Globalny audyt potoku (2026-12-18)
 
