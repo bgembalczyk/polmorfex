@@ -53,13 +53,11 @@ from polmorfex.pipeline.lifted_tables.constants import (
     XML_NS,
 )
 from polmorfex.pipeline.lifted_tables.functions import (
-    LIFTS,
     escape,
     json_text,
     kept_keys,
     part,
     refuse,
-    splitter,
     unescape,
 )
 from polmorfex.pipeline.lifted_tables.join import (
@@ -73,6 +71,7 @@ from polmorfex.pipeline.lifted_tables.join import (
     original_columns,
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
+from polmorfex.pipeline.lifted_tables.registry import LIFTS, splitter
 from polmorfex.pipeline.lifted_tables.spread import (
     check_labelled,
     spread_features,

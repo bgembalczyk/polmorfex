@@ -3289,7 +3289,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-104 — `lifted_tables/registry.py` (`LIFTS`, `splitter`)
 
-- [ ] Wydzielić rejestr `LIFTS` i `splitter`
+- [x] Wydzielić rejestr `LIFTS` i `splitter`
   (`lifted_tables.py:818-861`) do `src/polmorfex/pipeline/lifted_tables/registry.py`.
 
 Zależności — REF-103, REF-100.
