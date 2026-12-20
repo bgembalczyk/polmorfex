@@ -70,12 +70,13 @@ tables:
     path: sample_manual_segmentations.tsv
     storage: git
     rows: 200
-    bytes: 26325
-    sha256: 4efa6e85c56536cfd55efef98e000112124221ba112296e6232ed480668b0244
+    bytes: 35575
+    sha256: 99808df8b2a4cc9aa9e28dd4f94ee37cb36858a3b68a101227fa0b8612317a6d
     columns:
     - word
     - lemmas
     - pos
+    - features
     - segments
     - spans
     - labels
@@ -92,9 +93,9 @@ tables:
   sample_morph_roles.tsv:
     path: sample_morph_roles.tsv
     storage: git
-    rows: 306
-    bytes: 22335
-    sha256: f6a456edf89055ffc52286d498966e6c17ce68952b48ca82af5dfb813694f90b
+    rows: 307
+    bytes: 22394
+    sha256: 623b4b147eb61ae04b276118dfb83457cd327d73658d7f42e4bdbb5e76e01d9e
     columns:
     - morph
     - role_count
@@ -112,8 +113,8 @@ tables:
     path: sample_prefixes.tsv
     storage: git
     rows: 130
-    bytes: 22005
-    sha256: eec439efef1538f9096b35c390ef79c3191f48a096ace33ccc1e95b36beb9809
+    bytes: 22012
+    sha256: f1a438c25da4f1382a1c993df0f132b5cac937916d213fe23504e86d43c74881
     columns:
     - morph
     - kind

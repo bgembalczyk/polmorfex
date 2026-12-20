@@ -75,7 +75,7 @@ ego	2	stem,ending	65189	0	19	0	0	65170	0	1	morphynet,nkjp1m,polimorf,sgjp,uniseg
 ei	2	stem,ending	85	0	1	0	0	84	0	1	nkjp1m,polimorf,sgjp
 ej	3	stem,suffix,ending	64949	0	1	0	21	64927	0	1	nkjp1m,polimorf,sgjp
 eko	2	prefix,stem	38	37	1	0	0	0	0	1	morphynet,nkjp1m,polimorf,sgjp
-eks	2	prefix,stem	92	70	22	0	0	0	0	1	morphynet,polimorf,sgjp
+eks	3	prefix,stem,suffix	101	70	22	0	9	0	0	1	morphynet,polimorf,sgjp
 el	2	stem,suffix	63	0	29	0	34	0	0	1	morphynet,nkjp1m,polimorf,sgjp
 elektro	2	prefix,stem	79	78	1	0	0	0	0	1	morphynet,nkjp1m,polimorf,sgjp
 eli	2	stem,ending	3915	0	1	0	0	3914	0	1	nkjp1m,polimorf,sgjp
@@ -188,6 +188,7 @@ ocz	2	stem,suffix	312	0	311	0	1	0	0	0	morphynet,polimorf,sgjp
 od	2	prefix,stem	34999	34947	52	0	0	0	0	1	morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
 oe	2	stem,ending	2	0	1	0	0	1	0	1	nkjp1m,polimorf,sgjp
 oem	2	stem,ending	2	0	1	0	0	1	0	1	nkjp1m,polimorf,sgjp
+og	2	stem,suffix	124	0	80	0	44	0	0	0	polimorf,sgjp
 oiom	2	stem,ending	11	0	10	0	0	1	0	1	polimorf
 ok	2	stem,suffix	56	0	23	0	33	0	0	1	morphynet,nkjp1m,polimorf,sgjp
 około	2	prefix,stem	86	85	1	0	0	0	0	1	morphynet,nkjp1m,polimorf,sgjp

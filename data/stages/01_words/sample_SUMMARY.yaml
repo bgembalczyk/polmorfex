@@ -1,10 +1,10 @@
 stage: 01_words
 stats:
-  total_words: 5598170
-  words_listed_as_lemma: 464271
-  total_removed_unique: 2015
+  total_words: 5598171
+  words_listed_as_lemma: 464293
+  total_removed_unique: 2016
   per_source:
-    ccpl: 45117
+    ccpl: 45156
     kaikki_enwiktionary: 1189585
     kaikki_plwiktionary: 993092
     morphynet: 74455
@@ -18,7 +18,7 @@ stats:
     wiktionary_prefixes: 659
     wiktionary_suffixes: 1069
   only_in_source:
-    ccpl: 3854
+    ccpl: 3855
     kaikki_enwiktionary: 67345
     kaikki_plwiktionary: 125461
     morphynet: 799
@@ -71,9 +71,9 @@ tables:
   removed/sample_multiword.tsv:
     path: removed/sample_multiword.tsv
     storage: git
-    rows: 362
-    bytes: 9999
-    sha256: fb4ddee0c31395e26674d63e94ecae20492bb2726e3a70f09ea62a8f5e9380cb
+    rows: 363
+    bytes: 10025
+    sha256: 4940a92eb9c06dd1b0f421ca46c1f5815fbeca4b23ea93c34e4e799d87e1825c
     columns:
     - word
     - sources
@@ -135,8 +135,8 @@ tables:
     path: sample_words.tsv
     storage: git
     rows: 348
-    bytes: 36864
-    sha256: bef87732badaeda4e92e78e20196574081043cbc3e5116a2f5d17f774c2d1a04
+    bytes: 38671
+    sha256: beb2027960324308dd5199d4b174d17015f14d3d1cfa52ab6455d8b74d209df8
     columns:
     - word
     - sources
@@ -149,5 +149,7 @@ tables:
     - affixes
     - formations
     - origin
+    - homonyms
+    - source_pos
     - casing
     - freq

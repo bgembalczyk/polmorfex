@@ -1,18 +1,18 @@
 stage: 02_word_relations
 stats:
-  words: 5598170
+  words: 5598171
   words_with_relation: 5577088
   per_relation:
     antonym: 6941
     derivation: 255412
     family: 320912
     hypernym: 278522
-    inflection: 5471422
+    inflection: 5471423
     see_also: 4339
     synonym: 56401
     variant: 7284
   per_source:
-    ccpl: 28574
+    ccpl: 28698
     kaikki_enwiktionary: 1272973
     kaikki_plwiktionary: 1120123
     morphynet: 58004
@@ -191,13 +191,14 @@ tables:
     path: removed/sample_relation_outside_word_list.tsv
     storage: git
     rows: 100
-    bytes: 5012
-    sha256: 73684e8babc0ccec38cbdb0374772d60425bd0c6fe21b50a3f17af633c8532d8
+    bytes: 5969
+    sha256: d1d8b19e22cac1e4e80de854e633938889ef5bc53950d14cb3e04b15ba8e47d7
     columns:
     - word
     - other
     - relation
     - sources
+    - detail
   removed/sample_starts_with_punctuation.tsv:
     path: removed/sample_starts_with_punctuation.tsv
     storage: git
@@ -280,10 +281,11 @@ tables:
     path: sample_relations.tsv
     storage: git
     rows: 376
-    bytes: 21154
-    sha256: e22169f280af2ba24b322dff9ab5347f41d015ae50a5326d5eb3fa8ebd87b6a6
+    bytes: 22522
+    sha256: 457a3f6ad5ed1eb657cfd1a1a9d24be14daf348d4327d817ba6946f75cb27557
     columns:
     - word
     - other
     - relation
     - sources
+    - detail

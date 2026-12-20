@@ -2,31 +2,34 @@ stage: 00c_normalized_sources
 stats:
   per_source:
     ccpl: 791977
-    kaikki_enwiktionary: 2094485
-    kaikki_plwiktionary: 2092716
+    kaikki_enwiktionary: 2104505
+    kaikki_plwiktionary: 2106122
     morphynet: 117422
     nkjp1m: 1215875
     obserwatorium_uw: 2184
-    plwordnet: 429650
+    plwordnet: 815964
     polimorf: 8505685
     polish_wfn: 262887
     sgjp: 7458563
     unisegments_metamorphosis: 203
-    wiktionary_prefixes: 659
-    wiktionary_suffixes: 1079
-  total_records: 22973385
+    wiktionary_prefixes: 976
+    wiktionary_suffixes: 4540
+  total_records: 23386903
 tables:
   ccpl/sample_entries.tsv:
     path: ccpl/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 7970
-    sha256: e26ed386c70bf0ae8395c57f219685417a267c7aea3ea3d3398ccfdcaa6b9092
+    bytes: 16954
+    sha256: b8cde15bf06b4f5ba98d817ea01664b1b9a7ef710e437db023a4e8eeac40e57b
     columns:
     - form
     - lemma
     - pos
     - token
+    - analyses
+    - parts
+    - context
     - form_key
     - lemma_key
     - sources
@@ -36,8 +39,8 @@ tables:
     path: kaikki_enwiktionary/sample_entries.tsv
     storage: git
     rows: 161
-    bytes: 14529
-    sha256: 75f6fb428e4ccc34f195248b82420347855c5ed95c07aaa7d253f8d6e1269bc2
+    bytes: 93168
+    sha256: f77d69ff8db18c4ab3a2df73b69e4ac56717712df789ce4ee9c7a5ee4e6af1aa
     columns:
     - form
     - lemma
@@ -48,6 +51,11 @@ tables:
     - formation
     - origin
     - links
+    - analyses
+    - senses
+    - templates
+    - etymology
+    - relations
     - form_key
     - lemma_key
     - sources
@@ -56,9 +64,9 @@ tables:
   kaikki_plwiktionary/sample_entries.tsv:
     path: kaikki_plwiktionary/sample_entries.tsv
     storage: git
-    rows: 140
-    bytes: 13061
-    sha256: 9d2c4aa62e2f6277640cdb0a8ab8e5f13e4c554caf8c139e4e305a709156b841
+    rows: 141
+    bytes: 84497
+    sha256: 21f18256e018d87fc734d520a81c9f448bdfa9f43ecbcc8450bb226e89e040c1
     columns:
     - form
     - lemma
@@ -66,6 +74,10 @@ tables:
     - qualifiers
     - token
     - links
+    - analyses
+    - senses
+    - etymology
+    - relations
     - form_key
     - lemma_key
     - sources
@@ -94,8 +106,8 @@ tables:
     path: nkjp1m/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 12126
-    sha256: 6b400b34874a939ef9c181aab7724bc01a2c759f3ec6abf4466bc8539538a800
+    bytes: 25580
+    sha256: 03f9b5402ed17d68d0de8ba1fb90b4425f5b184be213ff42cda5d293d156874c
     columns:
     - form
     - lemma
@@ -103,6 +115,8 @@ tables:
     - token
     - inflection
     - homonym
+    - analyses
+    - context
     - form_key
     - lemma_key
     - sources
@@ -112,8 +126,8 @@ tables:
     path: obserwatorium_uw/sample_entries.tsv
     storage: git
     rows: 0
-    bytes: 94
-    sha256: d587ae1686ba009401acd2e92e6afb3dd19d5eac582ddbfd2840c1c99aeaeef8
+    bytes: 135
+    sha256: ef54bbd36de02665e874717ce382a49c76d9cb58759e8a9905ecae3c2fbf074b
     columns:
     - form
     - lemma
@@ -121,6 +135,11 @@ tables:
     - token
     - origin
     - links
+    - senses
+    - etymology
+    - relations
+    - fields
+    - labels
     - form_key
     - lemma_key
     - sources
@@ -130,8 +149,8 @@ tables:
     path: plwordnet/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 9453
-    sha256: d6e0f4703de5be09883a531e037a42222631740d9f49ce129efd008eb58cf6a0
+    bytes: 52686
+    sha256: f28d0183da47d02379db043d030e592c452743e7903b78c198c86079889e561e
     columns:
     - form
     - lemma
@@ -139,6 +158,10 @@ tables:
     - qualifiers
     - token
     - links
+    - analyses
+    - senses
+    - relations
+    - node
     - form_key
     - lemma_key
     - sources
@@ -148,8 +171,8 @@ tables:
     path: polimorf/sample_entries.tsv
     storage: git
     rows: 514
-    bytes: 77218
-    sha256: c7e446e36f713726f90670016955bd723e5c32354597391b348f87ad7acee465
+    bytes: 79713
+    sha256: be42f6b9f013f2d07d7c931fae30fa0c31e193f24f2d3f1e3347585a1bd1f5f2
     columns:
     - form
     - lemma
@@ -158,6 +181,7 @@ tables:
     - qualifiers
     - token
     - inflection
+    - source_category
     - form_key
     - lemma_key
     - sources
@@ -167,12 +191,13 @@ tables:
     path: polish_wfn/sample_entries.tsv
     storage: git
     rows: 0
-    bytes: 60
-    sha256: c509c804e579b88fe6072e1c1c2aedd9115150015793db047a178038da855a3b
+    bytes: 65
+    sha256: 06714621c63bd6192772752711839ed288dfd1a41179d228ed6101f79487a228
     columns:
     - form
     - token
     - links
+    - node
     - form_key
     - sources
     - source_table
@@ -181,8 +206,8 @@ tables:
     path: sgjp/sample_entries.tsv
     storage: git
     rows: 456
-    bytes: 67444
-    sha256: 169fd67f18d79054bcad5bd010ca1c943122390dc2a2db759e4d90cb1fc7df13
+    bytes: 70145
+    sha256: 580cccd7355e925ac6fa15dcf4d0a626226a9c29490c82cc5cc7c705bfe3023e
     columns:
     - form
     - lemma
@@ -192,6 +217,8 @@ tables:
     - token
     - inflection
     - homonym
+    - source_category
+    - source_qualifiers
     - form_key
     - lemma_key
     - sources
@@ -201,8 +228,8 @@ tables:
     path: unisegments_metamorphosis/sample_entries.tsv
     storage: git
     rows: 203
-    bytes: 20841
-    sha256: 833b2b33525744b71fd0a8877b99f7e5b7578dea900577d7768f25e407722ac8
+    bytes: 82735
+    sha256: ad18644aa0bbbbd18d9a0816c84b61c4e52b7dee0994e51c2b0872cd85264f52
     columns:
     - form
     - lemma
@@ -210,6 +237,8 @@ tables:
     - segmentation
     - token
     - inflection
+    - analyses
+    - morphs
     - form_key
     - lemma_key
     - sources
@@ -218,13 +247,15 @@ tables:
   wiktionary_prefixes/sample_entries.tsv:
     path: wiktionary_prefixes/sample_entries.tsv
     storage: git
-    rows: 659
-    bytes: 48390
-    sha256: 939f5e7288f7325d54533ad163ba29a2b20f556735c8fc59bd9dd35aca3cdaa2
+    rows: 976
+    bytes: 204964
+    sha256: 7fe12a5642243ac1bc8d4d221e523f5898eca60e739042fd8a13706fe539c993
     columns:
     - form
     - affix
     - token
+    - relations
+    - affix_info
     - form_key
     - sources
     - source_table
@@ -233,12 +264,14 @@ tables:
     path: wiktionary_suffixes/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 7095
-    sha256: 133be430c33f5add1464d37c292b213e1b4d76f9b9a123344ef455e694cea275
+    bytes: 17197
+    sha256: cb852b0828b38ebdcf7eeb038a9ffe816ce9fb3847ec84c22915b76b260174b6
     columns:
     - form
     - affix
     - token
+    - relations
+    - affix_info
     - form_key
     - sources
     - source_table

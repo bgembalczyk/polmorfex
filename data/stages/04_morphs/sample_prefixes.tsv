@@ -29,7 +29,7 @@ dys	derivational	208	16	16	0	208	0	9	16	U:13,N:4	U:13,N:3,V:1	N:138,V:70	14.15	8
 dziesięcio	derivational	12	1	1	0	12	0	0	1	J:1	J:1	J:12	19.83	0	0	0	-	dziesięcio+tysięczn+a,dziesięcio+tysięczn+e,dziesięcio+tysięczn+i,dziesięcio+tysięczn+o,dziesięcio+tysięczn+y	morphynet,polimorf,sgjp
 e	derivational	488	32	32	0	484	0	0	32	U:32,V:4,N:2	U:32,N:4,J:1	V:257,N:206,J:24,proper:1	9.96	23	112	1	suffix,ending	-	morphynet,nkjp1m,polimorf,sgjp
 eko	derivational	37	5	5	0	36	0	0	5	N:3,U:2	N:3,U:2	N:37	11.14	4	5	1	stem	eko+system,eko+system+u,eko+system+y,eko+system+ami	morphynet,nkjp1m,polimorf,sgjp
-eks	derivational	70	8	8	0	70	1	0	8	U:6,N:2	U:6,N:2	N:57,J:12,R:1	11.81	7	21	1	stem	-	morphynet,polimorf
+eks	derivational	70	8	8	0	70	1	0	8	U:6,N:2	U:6,N:2	N:57,J:12,R:1	11.81	7	21	1	stem,suffix	-	morphynet,polimorf
 elektro	derivational	78	8	8	0	78	0	0	8	U:7,N:1	U:7,N:1	N:78	16.12	1	2	1	stem	-	morphynet,polimorf,sgjp
 geo	derivational	287	30	30	0	286	1	0	29	U:27,N:5	U:27,N:4,J:1	N:214,J:72,R:1	12.83	3	3	0	-	-	morphynet,polimorf,sgjp
 giga	derivational	30	4	4	0	29	0	0	4	N:2,U:2	N:2,U:2	N:30	10.37	1	0	1	-	giga+dżul,giga+bajt,giga+bajt+a,giga+bajt+y	morphynet,nkjp1m,polimorf,sgjp

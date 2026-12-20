@@ -34,12 +34,14 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 223050
-    sha256: 37178a18d73888b27a45cf6af563a44947d17392508e79a896ea8b98e62a5a60
+    bytes: 246635
+    sha256: e1676cca3475e06be1ba57beb5bf9445c943f101f2e3241f05671461ed2b9b8d
     columns:
     - categories.name
     - derived.tags
     - derived.word
+    - derived.sense
+    - etymology_links
     - etymology_templates.name
     - etymology_templates.args
     - etymology_text
@@ -54,14 +56,19 @@ tables:
     - pos
     - related.tags
     - related.word
+    - related.sense
     - senses.glosses
     - senses.tags
+    - senses.id
     - senses.derived
     - senses.categories
+    - senses.topics
+    - senses.qualifier
     - senses.related
     - senses.form_of
     - senses.alt_of
     - senses.raw_tags
+    - senses.senseid
     - word
     - dataset
     - sources
@@ -69,9 +76,14 @@ tables:
     path: kaikki_plwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 183860
-    sha256: 618093220050f4f6c613fc9a47c2bb424bcdb19f599b876e13b247c3b5916227
+    bytes: 196697
+    sha256: 23d8e7a11568811cf5fe1c7fbfe40df0b11fb76a6da8cb55fc6dcdc29a2f278c
     columns:
+    - categories.name
+    - categories.kind
+    - categories.parents
+    - categories.source
+    - categories.orig
     - etymology_links
     - etymology_texts
     - forms.form
@@ -87,6 +99,8 @@ tables:
     - related.raw_tags
     - senses.glosses
     - senses.sense_index
+    - senses.id
+    - senses.topics
     - senses.raw_tags
     - senses.tags
     - senses.form_of
