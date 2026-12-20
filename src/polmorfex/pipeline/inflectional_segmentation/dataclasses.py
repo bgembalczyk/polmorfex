@@ -27,8 +27,8 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.core.io import SampledTsvWriter
-
-if TYPE_CHECKING:
+    from polmorfex.pipeline.morph_stats import TypedSpan
+    from polmorfex.pipeline.typed_segments import TypedSegmentsWriter
     from polmorfex.pipeline.types import VerbBuckets
 
 
@@ -74,6 +74,13 @@ class InflectionInputs:
     identity_sources: dict[tuple[str, ...], int]
     citation_pairs: list[tuple[str, str, int]]
     proper_citation_pairs: list[tuple[str, str, int]]
+    pair_meta: dict[tuple[str, str], tuple[int, str]] = field(
+        default_factory=dict
+    )
+    proper_pair_meta: dict[tuple[str, str], tuple[int, str]] = field(
+        default_factory=dict
+    )
+    identity_rich: dict[str, tuple[int, str]] = field(default_factory=dict)
 
 
 @dataclass(slots=True)
@@ -87,6 +94,7 @@ class OutputTables:
     uninflected: SampledTsvWriter
     non_alpha: SampledTsvWriter
     alternations: SampledTsvWriter
+    typed_segments: TypedSegmentsWriter | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -145,6 +153,13 @@ class ProcessingContext:
     tables: OutputTables
     counters: BuildCounters
     opts: InflectionalSegmentationOptions
+    lemma_spans: dict[str, tuple[TypedSpan, ...]] = field(default_factory=dict)
+    compounds: set[str] = field(default_factory=set)
+    pair_meta: dict[tuple[str, str], tuple[int, str]] = field(
+        default_factory=dict
+    )
+    identity_rich: dict[str, tuple[int, str]] = field(default_factory=dict)
+    identity_pos: dict[str, str] = field(default_factory=dict)
 
     @classmethod
     def for_proper_names(

@@ -6,6 +6,7 @@ import time
 from collections import Counter, defaultdict
 from contextlib import ExitStack
 from functools import partial
+from operator import itemgetter
 from pathlib import Path
 from sys import intern
 from typing import TYPE_CHECKING
@@ -17,13 +18,22 @@ from polmorfex.core.io import (
     atomic_stage,
     prepare_output_dir,
     sample_path_of,
+    write_lemma_index,
     write_summary_yaml,
 )
 from polmorfex.core.morphology import canonical_word, clean, clean_word
 from polmorfex.core.parallel import parallel_map, worker_count
-from polmorfex.core.paths import WORDS_DIRNAME, WORDS_FILENAME
+from polmorfex.core.paths import (
+    LEMMA_INDEX_FILENAME,
+    WORDS_DIRNAME,
+    WORDS_FILENAME,
+)
 from polmorfex.core.sampling import in_canary_sample
-from polmorfex.core.source_flags import public_source_ids
+from polmorfex.core.source_flags import (
+    LEMMA_SOURCES,
+    mask_from_csv,
+    public_source_ids,
+)
 from polmorfex.pipeline.bucket_spill import (
     bucket_of,
     gc_disabled,
@@ -50,10 +60,14 @@ from polmorfex.pipeline.words.dataclasses import (
 from polmorfex.readers import coarse_pos
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Iterable, Iterator
 
     from polmorfex.pipeline.types import Counts, Facts, Removed
     from polmorfex.readers import Entry, EntryReader
+
+LEMMA_IN_COL = WORD_COLUMNS.index("lemma_in")
+HOMONYMS_COL = WORD_COLUMNS.index("homonyms")
+ACCEPTED_LEMMA_MASK = sum(LEMMA_SOURCES)
 
 
 def casing(token: str) -> str:
@@ -271,11 +285,12 @@ def write_table(
             stack, paths, tuple(columns), public_sources=0
         )
         for row, shown in rows:
-            values = tuple(row.split("\t"))
-            table.write_public(
-                values,
-                shown.split("\t") if shown else None,
-                sampled=in_canary_sample(values[0], modulus),
+            word = row.partition("\t")[0]
+            table.write_raw_public(
+                row,
+                shown or None,
+                sampled=in_canary_sample(word, modulus),
+                key=word,
             )
     return table.summary(root), table.sample_rows
 
@@ -289,6 +304,22 @@ def counts_with_prefix(stats: Counter[str], prefix: str) -> dict[str, int]:
     }
 
 
+def iter_with_lemma_index(
+    merged: Iterable[tuple[str, str, str]],
+    lemma_rows: list[tuple[str, int, str]],
+) -> Iterator[tuple[str, str]]:
+    """Yield rows for ``write_table`` and collect lemma index rows."""
+    for word, row, shown in merged:
+        head = row.split("\t", LEMMA_IN_COL + 1)
+        listed = head[LEMMA_IN_COL]
+        if listed != EMPTY_CELL:
+            mask = mask_from_csv(listed) & ACCEPTED_LEMMA_MASK
+            if mask:
+                homonyms = row.split("\t")[HOMONYMS_COL]
+                lemma_rows.append((word, mask, homonyms))
+        yield row, shown
+
+
 def merge_sources(
     opts: WordsOptions,
     inputs: Iterable[tuple[str, EntryReader]],
@@ -300,6 +331,7 @@ def merge_sources(
     removed: Removed = {rule.name: [] for rule in WORD_LIST_FILTERS}
     stats: Counter[str] = Counter()
     parts: list[Path] = []
+    lemma_rows: list[tuple[str, int, str]] = []
     with tempfile.TemporaryDirectory(dir=out) as name:
         tmp = Path(name)
         for _ in parallel_map(
@@ -314,15 +346,23 @@ def merge_sources(
             for name_of_rule, rows in found.items():
                 removed[name_of_rule].extend(rows)
         merged = heapq.merge(
-            *(read_part_rows(part) for part in parts), key=word_of
+            *(
+                (
+                    (row.partition("\t")[0], row, shown)
+                    for row, shown in read_part_rows(part)
+                )
+                for part in parts
+            ),
+            key=itemgetter(0),
         )
         table, sample_rows = write_table(
             (out / WORDS_FILENAME, sample_path_of(out / WORDS_FILENAME)),
             WORD_COLUMNS,
-            ((row, shown) for row, shown in merged),
+            iter_with_lemma_index(merged, lemma_rows),
             opts.sample_modulus,
             out,
         )
+    write_lemma_index(out / LEMMA_INDEX_FILENAME, lemma_rows)
     return MergedWords(table, sample_rows, stats, removed)
 
 

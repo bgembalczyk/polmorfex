@@ -301,3 +301,37 @@ def test_sample_of_a_few_frequent_keys_keeps_a_hundred_rows(
                 (f"w{i % 3}", str(i)), sampled=True, sources=SourceFlag.SGJP
             )
     assert MIN_SAMPLE_ROWS <= writer.sample_rows <= MAX_SAMPLE_ROWS
+
+
+def test_streamed_sha256_matches_disk_bytes(tmp_path: Path) -> None:
+    """Streamed SHA-256 matches disk bytes and manifest lookup."""
+    from polmorfex.core.io import (  # noqa: PLC0415
+        RUN_MANIFEST_FILENAME,
+        manifest_sha256,
+    )
+    from polmorfex.sources import compute_sha256  # noqa: PLC0415
+
+    full = tmp_path / "words.tsv"
+    sample = tmp_path / "sample_words.tsv"
+    with ExitStack() as stack:
+        writer = SampledTsvWriter(
+            stack,
+            (full, sample),
+            ["word", "note"],
+            public_sources=SourceFlag.SGJP,
+        )
+        for word in ("zażółć", "gęślą", "jaźń"):
+            writer.write((word, "ok"), sampled=True, sources=SourceFlag.SGJP)
+    summary = writer.summary(tmp_path)
+    assert summary["bytes"] == full.stat().st_size
+    assert summary["sha256"] == compute_sha256(full)
+    sample_info = summary["sample_file"]
+    assert isinstance(sample_info, dict)
+    assert sample_info["bytes"] == sample.stat().st_size
+    assert sample_info["sha256"] == compute_sha256(sample)
+
+    assert manifest_sha256(full) == compute_sha256(full)
+    (tmp_path / RUN_MANIFEST_FILENAME).write_text(
+        "outputs:\n  words.tsv: deadbeef\n", encoding="utf-8"
+    )
+    assert manifest_sha256(full) == "deadbeef"

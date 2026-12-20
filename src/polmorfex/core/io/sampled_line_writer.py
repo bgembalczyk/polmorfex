@@ -1,5 +1,6 @@
 """Shared bounded sampling for line-oriented stage files."""
 
+import hashlib
 import heapq
 from typing import TYPE_CHECKING
 
@@ -41,11 +42,22 @@ class LineSampler:
         self.rows = 0
         self.sample_rows = 0
         self._buffer: list[tuple[str, bool, int]] = []
+        self._sample_hasher = hashlib.sha256()
+        self._sample_written_bytes = 0
+        self._sample_hash_valid = True
         self.sample_path.parent.mkdir(parents=True, exist_ok=True)
-        self._sample = stack.enter_context(
-            self.sample_path.open("w", encoding="utf-8")
-        )
+        self._sample = stack.enter_context(self.sample_path.open("wb"))
         stack.callback(self._finish_sample)
+
+    def _write_sample_line(self, line: str) -> None:
+        data = line.encode("utf-8")
+        self._sample.write(data)
+        self._sample_hasher.update(data)
+        self._sample_written_bytes += len(data)
+
+    def invalidate_sample_hash(self) -> None:
+        """Mark the streamed sample hash stale after external edits."""
+        self._sample_hash_valid = False
 
     def render_line(self, line: str) -> str:
         """Return ``line`` as the sample writes and measures it.
@@ -57,7 +69,7 @@ class LineSampler:
 
     def write_header(self) -> None:
         """Write the header when sampling a TSV."""
-        self._sample.write("\t".join(self.sample_columns) + "\n")
+        self._write_sample_line("\t".join(self.sample_columns) + "\n")
 
     def _write_sample(self, line: str, row: int) -> None:
         """Keep ``line`` unless the current thinning level drops it."""
@@ -129,7 +141,7 @@ class LineSampler:
         self._top_up()
         self._kept.sort(key=lambda item: item[1])
         for _, _, line in self._kept:
-            self._sample.write(line)
+            self._write_sample_line(line)
         self.sample_rows = len(self._kept)
         self._kept.clear()
         self._reserve.clear()
@@ -164,12 +176,18 @@ class LineSampler:
 
     def sample_summary(self, root: Path) -> dict[str, object]:
         """Describe the closed sample for the stage summary."""
+        if self._sample_hash_valid:
+            size = self._sample_written_bytes
+            sha256 = self._sample_hasher.hexdigest()
+        else:
+            size = self.sample_path.stat().st_size
+            sha256 = compute_sha256(self.sample_path)
         return {
             "path": self.sample_path.relative_to(root).as_posix(),
             "storage": "git",
             "rows": self.sample_rows,
-            "bytes": self.sample_path.stat().st_size,
-            "sha256": compute_sha256(self.sample_path),
+            "bytes": size,
+            "sha256": sha256,
             "columns": self.sample_columns,
         }
 
@@ -187,9 +205,17 @@ class SampledLineWriter(LineSampler):
         """Open the full file and its sample."""
         self.path, sample_path = paths
         self.columns = list(columns)
+        self._full_hasher = hashlib.sha256()
+        self._full_written_bytes = 0
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self._full = stack.enter_context(self.path.open("w", encoding="utf-8"))
+        self._full = stack.enter_context(self.path.open("wb"))
         super().__init__(stack, sample_path, sample_columns, self._line_hash)
+
+    def _write_full_line(self, line: str) -> None:
+        data = line.encode("utf-8")
+        self._full.write(data)
+        self._full_hasher.update(data)
+        self._full_written_bytes += len(data)
 
     def _line_hash(self, line: str) -> int:
         return thinning_hash(line.rstrip("\n"))
@@ -202,7 +228,7 @@ class SampledLineWriter(LineSampler):
         public_line: Callable[[], str | None],
         key_hash: Callable[[], int],
     ) -> None:
-        self._full.write(line)
+        self._write_full_line(line)
         self.sample(
             sampled=sampled, public_line=public_line, key_hash=key_hash
         )
@@ -213,8 +239,8 @@ class SampledLineWriter(LineSampler):
             "path": self.path.relative_to(root).as_posix(),
             "storage": "local",
             "rows": self.rows,
-            "bytes": self.path.stat().st_size,
-            "sha256": compute_sha256(self.path),
+            "bytes": self._full_written_bytes,
+            "sha256": self._full_hasher.hexdigest(),
             "columns": self.columns,
             "sample_file": self.sample_summary(root),
         }

@@ -171,3 +171,35 @@ def test_e_mail_addresses_never_reach_a_sample(tmp_path: Path) -> None:
             table.write_public((word,), [word], sampled=True)
     assert paths[0].read_text().splitlines()[1:] == ["kot", "a@b.pl"]
     assert paths[1].read_text().splitlines()[1:] == ["kot"]
+
+
+def test_lemma_index_roundtrip_and_fallback(tmp_path: Path) -> None:
+    """Lemma index matches words.tsv fallback and preserves homonyms."""
+    from polmorfex.core.io import (  # noqa: PLC0415
+        load_lemma_masks,
+        read_lemma_homonyms,
+        write_lemma_index,
+    )
+    from polmorfex.core.paths import (  # noqa: PLC0415
+        LEMMA_INDEX_FILENAME,
+        WORDS_FILENAME,
+    )
+    from polmorfex.core.source_flags import SourceFlag  # noqa: PLC0415
+
+    words_path = tmp_path / WORDS_FILENAME
+    words_path.write_text(
+        "word\tsources\tlemma_in\thomonyms\n"
+        "zamek\tsgjp\tsgjp\t1|2\n"
+        "zamku\tsgjp\t-\t-\n",
+        encoding="utf-8",
+    )
+    fallback = load_lemma_masks(words_path)
+    assert fallback == {"zamek": int(SourceFlag.SGJP)}
+
+    index_path = tmp_path / LEMMA_INDEX_FILENAME
+    count = write_lemma_index(
+        index_path, [("zamek", int(SourceFlag.SGJP), "1|2")]
+    )
+    assert count == 1
+    assert load_lemma_masks(words_path) == fallback
+    assert read_lemma_homonyms(index_path) == {"zamek": ("1", "2")}

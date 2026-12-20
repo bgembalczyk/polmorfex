@@ -48,7 +48,7 @@ class SampledTsvWriter(SampledLineWriter):
         if compact or (not csv and not flags):
             sample_columns.append("sources")
         super().__init__(stack, paths, columns, sample_columns)
-        self._full.write("\t".join(self.columns) + "\n")
+        self._write_full_line("\t".join(self.columns) + "\n")
         self.write_header()
 
     def _public_values(
@@ -120,6 +120,22 @@ class SampledTsvWriter(SampledLineWriter):
         default the leading ``key_columns`` of the row.
         """
         self._emit(values, sampled, lambda: public, key)
+
+    def write_raw_public(
+        self,
+        row: str,
+        public: str | None,
+        *,
+        sampled: bool,
+        key: str,
+    ) -> None:
+        """Write a pre-joined TSV row and its filtered sample row."""
+        self._emit_line(
+            f"{row}\n",
+            sampled=sampled,
+            public_line=lambda: f"{public}\n" if public else None,
+            key_hash=lambda: thinning_hash(key),
+        )
 
     def _emit(
         self,

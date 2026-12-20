@@ -1,5 +1,11 @@
 """Extract the words of the native tables, as Stage 00c needs them."""
 
+from polmorfex.pipeline.word_extraction.cells import (
+    cell_value,
+    escape,
+    json_text,
+    unescape,
+)
 from polmorfex.pipeline.word_extraction.constants import (
     BASE_COLUMNS,
     ESCAPE,
@@ -8,38 +14,36 @@ from polmorfex.pipeline.word_extraction.constants import (
     TOKEN,
     XML_ID,
 )
+from polmorfex.pipeline.word_extraction.dataclasses import Record
 from polmorfex.pipeline.word_extraction.functions import (
     SOURCE_READERS,
     Extractor,
     RawSource,
-    Record,
     WordTable,
     ccpl,
-    cell_value,
     cells,
     child_text,
     children,
-    escape,
     extract_words,
-    json_text,
     kaikki,
     korba,
     korba_document,
     korba_documents,
     mtg,
-    native_columns,
     native_names,
     native_words,
     nkjp,
     psych,
-    read_raw_records,
     tag_name,
     text,
     token_words,
-    unescape,
     wfn,
     wordnet,
     youth,
+)
+from polmorfex.pipeline.word_extraction.raw_records import (
+    native_columns,
+    read_raw_records,
 )
 
 __all__ = [

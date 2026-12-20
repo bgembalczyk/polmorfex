@@ -2,14 +2,17 @@
 
 import hashlib
 from operator import itemgetter
-from typing import TYPE_CHECKING, TextIO
+from typing import TYPE_CHECKING, TextIO, cast
 
+import pyarrow as pa
+import pyarrow.parquet as pq
 import yaml
 
+from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.functions import split_tsv_line
-from polmorfex.core.io.constants import SAMPLE_PREFIX
+from polmorfex.core.io.constants import RUN_MANIFEST_FILENAME, SAMPLE_PREFIX
 from polmorfex.core.io.table_info import TableInfo
-from polmorfex.core.paths import SUMMARY_FILENAME
+from polmorfex.core.paths import LEMMA_INDEX_FILENAME, SUMMARY_FILENAME
 from polmorfex.core.source_flags import (
     ALL_SOURCES,
     LEMMA_SOURCES,
@@ -42,6 +45,26 @@ def thinning_hash(key: str) -> int:
 def sample_path_of(path: Path) -> Path:
     """Return the path of the public sample kept beside ``path``."""
     return path.with_name(f"{SAMPLE_PREFIX}{path.name}")
+
+
+def manifest_sha256(path: Path) -> str:
+    """Return SHA-256 of ``path`` from manifest, or hash it."""
+    for root in (path.parent, path.parent.parent):
+        manifest = root / RUN_MANIFEST_FILENAME
+        if not manifest.is_file():
+            continue
+        try:
+            data = yaml.safe_load(manifest.read_text(encoding="utf-8"))
+        except OSError, yaml.YAMLError:
+            continue
+        if isinstance(data, dict):
+            outputs = data.get("outputs")
+            rel = path.relative_to(root).as_posix()
+            if isinstance(outputs, dict) and isinstance(
+                digest := outputs.get(rel), str
+            ):
+                return digest
+    return compute_sha256(path)
 
 
 def table_info(path: Path, rows: int) -> TableInfo:
@@ -176,6 +199,80 @@ def read_key_value_map(
     }
 
 
+LEMMA_INDEX_SCHEMA = pa.schema(
+    [
+        pa.field("lemma", pa.string(), nullable=False),
+        pa.field("lemma_mask", pa.int64(), nullable=False),
+        pa.field("homonyms", pa.string(), nullable=False),
+    ]
+)
+
+
+def write_lemma_index(
+    path: Path,
+    rows: Sequence[tuple[str, int, str]],
+) -> int:
+    """Write the accepted lemma index as a Zstd Parquet file."""
+    lemmas = [row[0] for row in rows]
+    masks = [row[1] for row in rows]
+    homonyms = [row[2] for row in rows]
+    table = pa.table(
+        {
+            "lemma": pa.array(lemmas, type=pa.string()),
+            "lemma_mask": pa.array(masks, type=pa.int64()),
+            "homonyms": pa.array(homonyms, type=pa.string()),
+        },
+        schema=LEMMA_INDEX_SCHEMA,
+    )
+    pq.write_table(table, path, compression="zstd")
+    return len(rows)
+
+
+def read_lemma_index(path: Path) -> dict[str, int]:
+    """Load accepted lemma masks from ``lemma_index.parquet``."""
+    table = pq.read_table(path, columns=["lemma", "lemma_mask"])
+    lemmas = cast("list[str]", table.column("lemma").to_pylist())
+    masks = cast("list[int]", table.column("lemma_mask").to_pylist())
+    return dict(zip(lemmas, masks, strict=True))
+
+
+def read_lemma_homonyms(path: Path) -> dict[str, tuple[str, ...]]:
+    """Load homonym marks of accepted lemmas from the index."""
+    table = pq.read_table(path, columns=["lemma", "homonyms"])
+    lemmas = cast("list[str]", table.column("lemma").to_pylist())
+    homonyms = cast("list[str]", table.column("homonyms").to_pylist())
+    return {
+        lemma: tuple(item for item in raw.split("|") if item)
+        for lemma, raw in zip(lemmas, homonyms, strict=True)
+        if raw and raw != EMPTY_CELL
+    }
+
+
+def load_words_and_lemma_masks(
+    words_path: Path,
+) -> tuple[frozenset[str], dict[str, int]]:
+    """Read all words and accepted lemma masks in one pass."""
+    if not words_path.is_file():
+        msg = (
+            f"Required input stage file not found: {words_path}. "
+            "Run the preceding stage first."
+        )
+        raise FileNotFoundError(msg)
+    index_path = words_path.with_name(LEMMA_INDEX_FILENAME)
+    if index_path.is_file():
+        words = frozenset(read_column_set(words_path, "word"))
+        return words, read_lemma_index(index_path)
+    accepted = sum(LEMMA_SOURCES)
+    word_set: set[str] = set()
+    masks: dict[str, int] = {}
+    for word, listed in read_columns(words_path, ("word", "lemma_in")):
+        word_set.add(word)
+        mask = mask_from_csv(listed) & accepted
+        if mask:
+            masks[word] = mask
+    return frozenset(word_set), masks
+
+
 def load_lemma_masks(words_path: Path) -> dict[str, int]:
     """Map words that lemma sources list as lemmas to those sources."""
     if not words_path.is_file():
@@ -184,12 +281,10 @@ def load_lemma_masks(words_path: Path) -> dict[str, int]:
             "Run the preceding stage first."
         )
         raise FileNotFoundError(msg)
-    accepted = sum(LEMMA_SOURCES)
-    masks: dict[str, int] = {}
-    for word, listed in read_columns(words_path, ("word", "lemma_in")):
-        mask = mask_from_csv(listed) & accepted
-        if mask:
-            masks[word] = mask
+    index_path = words_path.with_name(LEMMA_INDEX_FILENAME)
+    if index_path.is_file():
+        return read_lemma_index(index_path)
+    _, masks = load_words_and_lemma_masks(words_path)
     return masks
 
 

@@ -1,10 +1,21 @@
 """Nested Arrow columns derived from the types of ``Entry`` fields."""
 
 import json
+from functools import cache
 from types import UnionType
-from typing import Any, Union, get_args, get_origin, get_type_hints
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Union,
+    get_args,
+    get_origin,
+    get_type_hints,
+)
 
 import pyarrow as pa
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 SCALARS: dict[type, pa.DataType] = {
     str: pa.string(),
@@ -59,25 +70,51 @@ def to_arrow(value: object) -> object:
     return [to_arrow(item) for item in value]  # type: ignore[attr-defined]
 
 
+@cache
+def decoder_for(kind: Any) -> Callable[[object], object]:  # noqa: ANN401
+    """Build a cached decoder that rebuilds values of ``kind``."""
+    base, optional = unwrapped(kind)
+    none_value: object = None if optional else ()
+    if get_origin(base) is tuple:
+        item_decoder = decoder_for(get_args(base)[0])
+
+        def decode_tuple(value: object) -> object:
+            if value is None:
+                return none_value
+            if not value:
+                return ()
+            return tuple(item_decoder(element) for element in value)  # type: ignore[attr-defined]
+
+        return decode_tuple
+    if is_record(base):
+        hints = get_type_hints(base)
+        fields = tuple(
+            (name, decoder_for(hints[name])) for name in base._fields
+        )
+
+        def decode_record(value: object) -> object:
+            if value is None:
+                return none_value
+            data: dict[str, Any] = value  # type: ignore[assignment]
+            return base(
+                **{
+                    name: field_decoder(raw)
+                    for name, field_decoder in fields
+                    if (raw := data.get(name)) is not None
+                }
+            )
+
+        return decode_record
+
+    def decode_scalar(value: object) -> object:
+        return none_value if value is None else value
+
+    return decode_scalar
+
+
 def from_arrow(kind: Any, value: object) -> object:  # noqa: ANN401
     """Rebuild a value of ``kind`` from what Arrow gives back."""
-    kind, optional = unwrapped(kind)
-    if value is None:
-        return None if optional else ()
-    if get_origin(kind) is tuple:
-        item = get_args(kind)[0]
-        return tuple(from_arrow(item, element) for element in value)  # type: ignore[attr-defined]
-    if is_record(kind):
-        hints = get_type_hints(kind)
-        data: dict[str, Any] = value  # type: ignore[assignment]
-        return kind(
-            **{
-                name: from_arrow(hints[name], data[name])
-                for name in kind._fields
-                if data.get(name) is not None
-            }
-        )
-    return value
+    return decoder_for(kind)(value)
 
 
 def pruned(value: object) -> object:

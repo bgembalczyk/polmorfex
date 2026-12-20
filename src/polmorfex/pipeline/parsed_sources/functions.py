@@ -149,6 +149,7 @@ def keep_sample_columns(
         "".join(f"{line}\n" for line in projected), encoding="utf-8"
     )
     sampler.sample_columns = list(kept)
+    sampler.invalidate_sample_hash()
 
 
 def export(

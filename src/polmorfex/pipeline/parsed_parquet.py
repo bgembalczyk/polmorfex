@@ -14,7 +14,7 @@ import pyarrow.parquet as pq
 from polmorfex.core.morphology import canonical_word
 from polmorfex.pipeline.nested_columns import (
     arrow_type,
-    from_arrow,
+    decoder_for,
     to_arrow,
 )
 from polmorfex.readers import Entry
@@ -251,9 +251,16 @@ def decode_inflection(
 
 def decode_nested(
     kind: object, array: pa.Array[pa.Scalar[pa.DataType]]
-) -> list[object]:
+) -> Iterable[object]:
     """Rebuild the nested values of ``array`` of the type ``kind``."""
-    return [from_arrow(kind, value) for value in array.to_pylist()]
+    decode = decoder_for(kind)
+    if array.null_count == len(array):
+        return repeat(decode(None), len(array))
+    if pa.types.is_list(array.type) and not len(
+        cast("ArrowList", array).values
+    ):
+        return repeat((), len(array))
+    return [decode(value) for value in array.to_pylist()]
 
 
 def batch_entries(batch: pa.RecordBatch) -> Iterator[Entry]:
