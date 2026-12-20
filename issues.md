@@ -2961,6 +2961,770 @@ Są to odrębne przypadki od dataclassów. Ewentualna metoda budowania
 wiersza lub wyniku na nich wymaga osobnego uzasadnienia; nie przewiduje
 się migracji reprezentacji tych typów w powyższych zadaniach.
 
+### Podział siedmiu modułów na samodzielne pakiety (REF-95..REF-133)
+
+Zlecenie użytkownika z 2026-12-20: rozbić na samodzielne moduły, tak jak
+w REF-14..REF-24, siedem plików: `pipeline/word_extraction.py` (891
+linii), `pipeline/token_rows.py` (137), `pipeline/source_words.py` (341),
+`pipeline/parsed_parquet.py` (223), `pipeline/lifted_tables.py` (861),
+`pipeline/ccpl_table.py` (196) i `readers/lexical/source_input.py`
+(166). **Jeden nowy moduł — jedno issue.** Każda grupa zaczyna od
+zamiany pliku w pakiet bez dzielenia treści (jak REF-14a), a dalej każde
+issue wydziela jeden moduł.
+
+Konwencja (jak REF-14..REF-24, `1cc89e9`; numery linii i nazw to stan
+`35a4534`): pakiet `X/` z `constants.py`, `dataclasses.py` (małe klasy
+danych bez logiki), `functions.py` (reszta funkcji) i osobnym plikiem na
+klasę z metodami; rejestry w `registry.py`; aliasy `type` w
+`pipeline/types.py`. `__init__.py` re-eksportuje to samo publiczne API co
+dziś, bez nowych re-eksportów z `pipeline.types` i `pipeline.constants`.
+Jedno issue = jeden commit.
+
+Grupy i kolejność od liści do korzenia (zależą od siebie jak w REF-14..19):
+
+| Grupa | Issue | Moduły |
+| --- | --- | --- |
+| `token_rows` | REF-95..REF-97 | pakiet, `constants`, `token_rows` |
+| `lifted_tables` | REF-98..REF-104 | pakiet, `constants`, `kaikki_keys`, `spread`, `join`, `lift`, `registry` |
+| `ccpl_table` | REF-105..REF-107 | pakiet, `constants`, `tokens` |
+| `word_extraction` | REF-108..REF-123 | pakiet, `constants`, `cells`, `dataclasses`, `raw_records`, `raw_source`, `word_table`, `xml_nodes`, `native`, `ccpl`, `kaikki`, `korba`, `wordnet`, `wfn`, `slang`, `registry` |
+| `source_words` | REF-124..REF-128 | pakiet, `constants`, `dataclasses`, `reshape`, `registry` |
+| `parsed_parquet` | REF-129..REF-131 | pakiet, `constants`, `reading` |
+| `source_input` | REF-132..REF-133 | pakiet, `source_input` |
+
+Zalecana kolejność: `token_rows` → `lifted_tables` → `ccpl_table` →
+`word_extraction` → `source_words`; `parsed_parquet` i `source_input` są
+niezależne od reszty.
+
+Wspólne ustalenia
+
+- `word_extraction` importuje `lifted_tables`, `ccpl_table` i
+  `token_rows`; `ccpl_table` importuje `token_rows`; `source_words`
+  importuje wszystkie cztery. Stąd kolejność. Wewnątrz grupy: stałe i
+  funkcje pomocnicze przed modułami, które z nich korzystają; `registry.py`
+  zawsze na końcu.
+- Odcisk kodu: `CODE_GROUPS` w `pipeline/run_manifest/constants.py`
+  wymienia pliki `source_words.py`, `word_extraction.py`, `ccpl_table.py`,
+  `lifted_tables.py`, `token_rows.py` i `parsed_parquet.py`. Po zamianie
+  w pakiet wpis z `.py` wskazuje nieistniejący plik, a `compute_sha256`
+  się wywali; zmiana nazwy na pakiet jest częścią issue zamieniającego
+  plik. Zapisane `RUN_MANIFEST.yaml` w `data/stages/` przestają pasować
+  po każdej zmianie kodu, więc etapy 00b i 00c trzeba przeliczyć przed
+  wznowieniem potoku od środka.
+- Testy łatają atrybuty modułów (`source_words.export_source`,
+  `parsed_parquet.ROW_GROUP_SIZE`); po podziale celem ma być moduł, w
+  którym funkcja jest wywoływana. Pozostałe testy importują z
+  `polmorfex.pipeline.<pakiet>`; to API zostaje.
+- Związek z issue klas danych (REF-30..REF-94): REF-44 (`SourceInput`),
+  REF-45 (`RawSource`), REF-91 (`Record`) i REF-92 (`Reshape`) podają
+  ścieżki starych plików (`source_input.py`, `word_extraction.py`,
+  `source_words.py`). REF-92 już zakłada, że ścieżki trzeba dostosować po
+  powstaniu pakietu. Rekomendacja: wykonać podziały przed REF-44, REF-45,
+  REF-91 i REF-92 i w ostatnim issue każdej grupy zaktualizować ścieżki w
+  tych issue (nowe pliki: `readers/lexical/source_input/source_input.py`,
+  `pipeline/word_extraction/raw_source.py`,
+  `pipeline/word_extraction/dataclasses.py`,
+  `pipeline/source_words/reshape.py`).
+- Powtórzenia (`escape`, `unescape`, `json_text`, `XML_ID`, `tag_name`,
+  `SAMPLE_MODULUS`) w tych plikach i w `parsed_sources`/`raw_sources`
+  zostają tak, jak są (zob. REF-14..REF-19); usuwanie duplikatów to
+  osobne zadanie.
+- To czysta zmiana położenia kodu. Na końcu każdej grupy uruchomić etapy
+  00b i 00c (nie cały potok) do tymczasowych katalogów i porównać z
+  `data/stages` (`cmp`); po `word_extraction` i `source_words` wystarczy
+  jeden taki przebieg. Wiki (`agents/wiki/architektura.md`): po każdej
+  grupie przenieść wpis o niepodzielonych plikach do opisanej konwencji,
+  osobny commit przez `git -C agents`.
+
+### REF-95 — `token_rows.py` → pakiet `token_rows/`
+
+- [ ] Zamienić `src/polmorfex/pipeline/token_rows.py` w pakiet `src/polmorfex/pipeline/token_rows/` bez
+  dzielenia treści (jak REF-14a).
+
+- Utworzyć `token_rows/functions.py` z całą dotychczasową treścią pliku
+  (bez zmian kodu) oraz `token_rows/__init__.py`, który re-eksportuje
+  dokładnie to samo publiczne API co dziś, z `__all__` (tylko nazwy własne
+  pakietu, bez nowych re-eksportów z `pipeline.types` ani
+  `pipeline.constants`). Docstring modułu przenieść do `__init__.py`.
+- `CODE_GROUPS` w `pipeline/run_manifest/constants.py`: `"token_rows.py"` → `"token_rows"` w grupach `00b`, `00c` i `04`. Wpis
+  z `.py` po zamianie wskazuje nieistniejący plik i `compute_sha256`
+  się wywali.
+- Importerzy do sprawdzenia (`grep -rn "token_rows" src tests`): `word_extraction.py:23`, `source_words.py:39`, `ccpl_table.py:24`, `tests/test_token_rows.py:20` (importują `INDEX`, `RECORD`, `TokenRows`).
+  Testy łatają atrybuty modułu: celem `monkeypatch` ma być moduł, w którym
+  funkcja jest wywoływana (po zamianie `token_rows.functions`).
+- Kolejne issue tej grupy wydzielają z `functions.py` po jednym module.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_token_rows.py`, `test_source_words.py`, `test_korba_layers.py`; 00b i 00c identyczne.
+
+### REF-96 — `token_rows/constants.py`
+
+- [ ] Wydzielić stałe `SUMMARY_KEY`, `RECORD` i `INDEX`
+  (`token_rows.py:24-26`) do `src/polmorfex/pipeline/token_rows/constants.py`.
+
+Zależności — REF-95.
+
+- Wydzielić tylko te trzy stałe napisowe; `functions.py` importuje je z
+  `constants.py`, a `__init__.py` re-eksportuje `INDEX` i `RECORD`
+  (używają ich `word_extraction.py` i `tests/test_token_rows.py`).
+- Wartości bez zmian: `"token_rows"`, `"sentence"`, `"token_index"` są
+  zapisane w `SUMMARY.yaml` etapu 00b i nazwach kolumn.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_token_rows.py`, `test_source_words.py`, `test_korba_layers.py`; 00b i 00c identyczne.
+
+### REF-97 — `token_rows/token_rows.py` (`TokenRows`)
+
+- [ ] Wydzielić klasę `TokenRows` (`token_rows.py:36`, ok. 100 linii) do
+  `src/polmorfex/pipeline/token_rows/token_rows.py`.
+
+Zależności — REF-96.
+
+- Klasa ma metody (`columns_of`, `describe`, fabryka `from_summary`,
+  `explode`, `listed`, `marked`), więc leży w osobnym pliku (konwencja
+  REF-17..REF-24). W `functions.py` zostaje `refuse` (`:29`), z którego
+  klasa korzysta; importować go z `functions.py` (nie z `__init__.py`).
+- Zależności `TokenRows` od `lifted_tables.json_text` zostają bez zmian
+  (po REF-98..REF-104 importować z odpowiedniego modułu pakietu
+  `lifted_tables`).
+- `__init__.py` re-eksportuje `TokenRows`; `ccpl_table`, `source_words`,
+  `word_extraction` i testy importują `TokenRows` z `pipeline.token_rows`.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_token_rows.py`, `test_source_words.py`, `test_korba_layers.py`; 00b i 00c identyczne.
+
+### REF-98 — `lifted_tables.py` → pakiet `lifted_tables/`
+
+- [ ] Zamienić `src/polmorfex/pipeline/lifted_tables.py` w pakiet `src/polmorfex/pipeline/lifted_tables/` bez
+  dzielenia treści (jak REF-14a).
+
+- Utworzyć `lifted_tables/functions.py` z całą dotychczasową treścią pliku
+  (bez zmian kodu) oraz `lifted_tables/__init__.py`, który re-eksportuje
+  dokładnie to samo publiczne API co dziś, z `__all__` (tylko nazwy własne
+  pakietu, bez nowych re-eksportów z `pipeline.types` ani
+  `pipeline.constants`). Docstring modułu przenieść do `__init__.py`.
+- `CODE_GROUPS` w `pipeline/run_manifest/constants.py`: `"lifted_tables.py"` → `"lifted_tables"` w grupach `00b`, `00c` i `04`. Wpis
+  z `.py` po zamianie wskazuje nieistniejący plik i `compute_sha256`
+  się wywali.
+- Importerzy do sprawdzenia (`grep -rn "lifted_tables" src tests`): `token_rows.py:19` (`json_text`), `word_extraction.py:18`, `source_words.py:38` (`lifted_tables.LIFTS`, `splitter`), `manual_segmentations/functions.py:18` (`SEPARATOR`, `escape`, `join_object`, `part`), `tests/test_source_words.py:15`.
+  Testy łatają atrybuty modułu: celem `monkeypatch` ma być moduł, w którym
+  funkcja jest wywoływana (po zamianie `lifted_tables.functions`).
+- Plik ma 861 linii; ok. 370 z nich to tablice kluczy źródeł (REF-99, REF-100).
+- Kolejne issue tej grupy wydzielają z `functions.py` po jednym module.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_manual_segmentations.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-99 — `lifted_tables/constants.py`
+
+- [ ] Wydzielić stałe do `src/polmorfex/pipeline/lifted_tables/constants.py`.
+
+Zależności — REF-98.
+
+- Stałe ogólne (`lifted_tables.py:46-54`): `SEPARATOR`, `GROUP_SEPARATOR`,
+  `FEATURE_SEPARATOR`, `LISTS_KEY`, `OBJECTS_KEY`, `FEATURES_KEY`,
+  `LABELLED_KEY`, `LABEL_VALUES`, `ESCAPED_KEY`.
+- Stałe pojedynczych źródeł z końca pliku (`:488-569`): `XML_NS`,
+  `NKJP_NS`, `KORBA_ATTRIBUTES`, `KORBA_CHILDREN`,
+  `OBSERVATORIUM_LABELS`, `OBSERVATORIUM_SKIP`, `UD_FEATURES`.
+  Tablice Kaikki (`:570-808`) idą osobno (REF-100).
+- Aliasy `Keys` i `Splitter` (`:56-57`) przenieść do
+  `pipeline/types.py` (konwencja `1cc89e9`: aliasy `type` nie leżą w
+  pakietach); importować je tam, gdzie są używane.
+- `__init__.py` re-eksportuje `SEPARATOR` (używa go
+  `manual_segmentations/functions.py`) oraz pozostałe nazwy publiczne.
+- Wartości bez zmian: klucze `*_KEY` trafiają do `SUMMARY.yaml` etapu
+  00b.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_manual_segmentations.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-100 — `lifted_tables/kaikki_keys.py`
+
+- [ ] Wydzielić tablice kluczy Kaikki (`lifted_tables.py:570-808`) do
+  `src/polmorfex/pipeline/lifted_tables/kaikki_keys.py`.
+
+Zależności — REF-99.
+
+- Nazwy: `KAIKKI_EN_LISTS`, `KAIKKI_PL_LISTS`, `KAIKKI_EN_SKIP`,
+  `KAIKKI_PL_SKIP`, `KAIKKI_EN_DROP`, `KAIKKI_PL_DROP` (ok. 240 linii
+  danych). To jedyne duże zbiory danych w pliku, a każdy opisuje jedno
+  źródło (wiktionary EN/PL), więc nie należą do `constants.py`.
+- Kolejność kluczy w tuplach i słownikach musi zostać bez zmian: kolejność
+  kolumn trafia do 00b/00c i do `SUMMARY.yaml`.
+- Importuje je tylko `LIFTS` (REF-104), a `kept_keys` dostaje je jako
+  argumenty. Nie re-eksportować w `__init__.py` (nikt spoza pakietu
+  ich nie używa; sprawdzić `grep -rn KAIKKI_ src tests`).
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_manual_segmentations.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-101 — `lifted_tables/spread.py`
+
+- [ ] Wydzielić funkcje rozkładające komórki na kolumny kluczy
+  (`lifted_tables.py:223-348`) do `src/polmorfex/pipeline/lifted_tables/spread.py`.
+
+Zależności — REF-99.
+
+- Funkcje: `spread_list`, `check_labelled`, `spread_labelled`,
+  `spread_features`, `spread_object`. Używa ich metoda `Lift.spread`, więc
+  moduł musi powstać przed `lift.py` (REF-103).
+- Importy z `functions.py`: `part`, `refuse`, `escape`/`unescape`,
+  `json_text`; stałe z `constants.py`. Nie importować z `lift.py` (cykl).
+- Zachować komunikaty błędów (`refuse`), kolejność kluczy i obsługę
+  `null`/brakujących kluczy; to samo wejście ma dać te same komórki.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_manual_segmentations.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-102 — `lifted_tables/join.py`
+
+- [ ] Wydzielić funkcje składające komórki z powrotem
+  (`lifted_tables.py:349-487`) do `src/polmorfex/pipeline/lifted_tables/join.py`.
+
+Zależności — REF-99.
+
+- Funkcje: `original_columns`, `lifted_columns`, `join_cells`,
+  `join_column`, `join_labelled`, `join_features`, `join_list`,
+  `join_object`. To strona etapu 00c: `manual_segmentations/functions.py`
+  importuje `join_object`, a `parsed_sources` przez `word_extraction`.
+- `__init__.py` re-eksportuje wszystkie nazwy publiczne (zwłaszcza
+  `join_object`), żeby importy z `pipeline.lifted_tables` działały.
+- Nie importować z `lift.py` (cykl); używa tylko `functions.py` i
+  `constants.py`.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_manual_segmentations.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-103 — `lifted_tables/lift.py` (`Lift`)
+
+- [ ] Wydzielić klasę `Lift` (`lifted_tables.py:90-222`) do
+  `src/polmorfex/pipeline/lifted_tables/lift.py`.
+
+Zależności — REF-101.
+
+- Klasa ma metody (`keys_of`, `leaves_of`, `columns_of`,
+  `json_columns_of`, `describe`, `split_cells`, `spread`), więc leży w
+  osobnym pliku. Importuje funkcje `spread_*` z `spread.py` oraz `part` z
+  `functions.py`.
+- `LIFTS` (`:818`) tworzy instancje `Lift`; zostaje do REF-104.
+  Do tego czasu `functions.py` importuje `Lift` z `lift.py`, a `LIFTS` i
+  `splitter` zostają tam, gdzie są.
+- `__init__.py` re-eksportuje `Lift`.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_manual_segmentations.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-104 — `lifted_tables/registry.py` (`LIFTS`, `splitter`)
+
+- [ ] Wydzielić rejestr `LIFTS` i `splitter`
+  (`lifted_tables.py:818-861`) do `src/polmorfex/pipeline/lifted_tables/registry.py`.
+
+Zależności — REF-103, REF-100.
+
+- Rejestr nie może leżeć w `constants.py`: tworzy `Lift(...)`, a
+  `Lift` używa stałych (cykl). `kept_keys` (`:809`) zostaje w
+  `functions.py` i jest importowane do rejestru.
+- Zachować klucze `LIFTS` (dziewięć źródeł) i ich kolejność: porządek
+  kolumn zależy od definicji, a `source_words.py` iteruje po
+  `lifted_tables.LIFTS`.
+- `__init__.py` re-eksportuje `LIFTS` i `splitter`
+  (`source_words.py` używa `lifted_tables.LIFTS` i `lifted_tables.splitter`).
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_manual_segmentations.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-105 — `ccpl_table.py` → pakiet `ccpl_table/`
+
+- [ ] Zamienić `src/polmorfex/pipeline/ccpl_table.py` w pakiet `src/polmorfex/pipeline/ccpl_table/` bez
+  dzielenia treści (jak REF-14a).
+
+- Utworzyć `ccpl_table/functions.py` z całą dotychczasową treścią pliku
+  (bez zmian kodu) oraz `ccpl_table/__init__.py`, który re-eksportuje
+  dokładnie to samo publiczne API co dziś, z `__all__` (tylko nazwy własne
+  pakietu, bez nowych re-eksportów z `pipeline.types` ani
+  `pipeline.constants`). Docstring modułu przenieść do `__init__.py`.
+- `CODE_GROUPS` w `pipeline/run_manifest/constants.py`: `"ccpl_table.py"` → `"ccpl_table"` w grupie `00b`. Wpis
+  z `.py` po zamianie wskazuje nieistniejący plik i `compute_sha256`
+  się wywali.
+- Importerzy do sprawdzenia (`grep -rn "ccpl_table" src tests`): `source_words.py:38` (`ccpl_table.COLUMNS`, `JSON_COLUMNS`, `TOKEN_ROWS`, `split_record`), `word_extraction.py:17` (`build_token`), `tests/test_token_rows.py:9`, `tests/test_source_words.py:9`.
+  Testy łatają atrybuty modułu: celem `monkeypatch` ma być moduł, w którym
+  funkcja jest wywoływana (po zamianie `ccpl_table.functions`).
+- Uwaga: `CODE_GROUPS` wymienia `ccpl_table.py` tylko w `00b`, a `word_extraction.py` (etap 00c) importuje `build_token` z tego modułu. Sprawdzić, czy `00c` i `04` też powinny go wymieniać (odcisk kodu nie wykryje zmian w nim); zmianę zgłosić, nie robić po cichu.
+- Kolejne issue tej grupy wydzielają z `functions.py` po jednym module.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_token_rows.py`, `test_source_words.py`; 00b i 00c identyczne.
+
+### REF-106 — `ccpl_table/constants.py`
+
+- [ ] Wydzielić stałe (`ccpl_table.py:26-52`) do
+  `src/polmorfex/pipeline/ccpl_table/constants.py`.
+
+Zależności — REF-105, REF-97.
+
+- Stałe: `SENTENCE_COLUMNS`, `COLUMNS`, `JSON_COLUMNS`, `TOKEN_COLUMNS`,
+  `TOKEN_ROWS` (instancja `TokenRows`, importowana z pakietu
+  `token_rows`, bez cyklu), `LISTED`, `NS`, `ERROR_KEYS`, `RECORD_KEYS`,
+  `CHILD_KEYS`, `TOKEN_KEYS`, `DISAMBIGUATED`.
+- `__init__.py` re-eksportuje `COLUMNS`, `JSON_COLUMNS`, `TOKEN_ROWS`
+  (używa ich `source_words.py`) i pozostałe nazwy publiczne.
+- Kolejność kolumn bez zmian; trafia do 00b/00c.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_token_rows.py`, `test_source_words.py`; 00b i 00c identyczne.
+
+### REF-107 — `ccpl_table/tokens.py`
+
+- [ ] Wydzielić funkcje tokenów (`ccpl_table.py:67-152`) do
+  `src/polmorfex/pipeline/ccpl_table/tokens.py`.
+
+Zależności — REF-106.
+
+- Funkcje: `blank`, `text_of`, `split_token`, `build_token`. W
+  `functions.py` zostają `json_text`, `check` i `split_record`
+  (rekord zdania), które wołają funkcje tokenów.
+- `build_token` jest importowany spoza pakietu przez
+  `word_extraction.py` (etap 00c); `__init__.py` re-eksportuje go.
+- Zachować komunikaty błędów `check` i brak zmian w kolejności kluczy
+  tokena.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_token_rows.py`, `test_source_words.py`; 00b i 00c identyczne.
+
+### REF-108 — `word_extraction.py` → pakiet `word_extraction/`
+
+- [ ] Zamienić `src/polmorfex/pipeline/word_extraction.py` w pakiet `src/polmorfex/pipeline/word_extraction/` bez
+  dzielenia treści (jak REF-14a).
+
+- Utworzyć `word_extraction/functions.py` z całą dotychczasową treścią pliku
+  (bez zmian kodu) oraz `word_extraction/__init__.py`, który re-eksportuje
+  dokładnie to samo publiczne API co dziś, z `__all__` (tylko nazwy własne
+  pakietu, bez nowych re-eksportów z `pipeline.types` ani
+  `pipeline.constants`). Docstring modułu przenieść do `__init__.py`.
+- `CODE_GROUPS` w `pipeline/run_manifest/constants.py`: `"word_extraction.py"` → `"word_extraction"` w grupach `00b`, `00c` i `04`. Wpis
+  z `.py` po zamianie wskazuje nieistniejący plik i `compute_sha256`
+  się wywali.
+- Importerzy do sprawdzenia (`grep -rn "word_extraction" src tests`): `source_words.py:40`, `parsed_sources/functions.py:51` (`RawSource`, `extract_words`), `manual_segmentations/functions.py:47` (`unescape`), `tests/test_word_readers.py:22`, `tests/test_source_registry.py:31` i `tests/test_parsed_sources.py:23` (`SOURCE_READERS`), `tests/test_korba_layers.py:13` (`korba_documents`), `tests/test_token_rows.py:21`, `tests/test_source_words.py:26`, `tests/test_run_manifest.py:43`.
+  Testy łatają atrybuty modułu: celem `monkeypatch` ma być moduł, w którym
+  funkcja jest wywoływana (po zamianie `word_extraction.functions`).
+- Plik ma 891 linii; po całej grupie (REF-108..REF-123) w `functions.py` zostaje `extract_words`. Zależy od `token_rows`, `lifted_tables` i `ccpl_table` (importuje `json_text`, `build_token`, `INDEX`, `RECORD`), więc robić po ich grupach.
+- Kolejne issue tej grupy wydzielają z `functions.py` po jednym module.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-109 — `word_extraction/constants.py`
+
+- [ ] Wydzielić stałe (`word_extraction.py:31-46`) do
+  `src/polmorfex/pipeline/word_extraction/constants.py`.
+
+Zależności — REF-108.
+
+- Stałe: `ESCAPE`, `TOKEN` (skompilowane wyrażenia), `BASE_COLUMNS`,
+  `SAMPLE_MODULUS` (300, klucz próbek 00b/00c — nie zmieniać), `XML_ID`,
+  `NS_ELEMENT`, `KORBA_MORPHOLOGY`, `KORBA_SEGMENTATION`.
+- `ESCAPE`, `XML_ID` i `SAMPLE_MODULUS` powtarzają się w innych pakietach
+  (`parsed_sources`, `raw_sources`); zostawić każde w swoim pakiecie
+  (usuwanie duplikatów to osobne zadanie, jak w REF-14..REF-19).
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-110 — `word_extraction/cells.py`
+
+- [ ] Wydzielić funkcje komórek (`word_extraction.py:49-80`) do
+  `src/polmorfex/pipeline/word_extraction/cells.py`.
+
+Zależności — REF-109.
+
+- Funkcje: `escape`, `unescape`, `json_text`, `cell_value`. Używają ich
+  prawie wszystkie ekstraktory, więc moduł musi powstać pierwszy po
+  `constants.py`.
+- `manual_segmentations/functions.py:47` importuje `unescape` z
+  `pipeline.word_extraction`; `__init__.py` re-eksportuje `unescape`
+  (i `escape`, `json_text`, `cell_value`).
+- `json_text` jest też w `lifted_tables` i `ccpl_table`; to osobne
+  duplikaty (inne warianty w `raw_sources`), nie scalać.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-111 — `word_extraction/dataclasses.py` (`Record`)
+
+- [ ] Wydzielić klasę `Record` (`word_extraction.py:82`) do
+  `src/polmorfex/pipeline/word_extraction/dataclasses.py`.
+
+Zależności — REF-109.
+
+- `Record` to mała klasa danych bez logiki (`file`, `table`, `number`,
+  `cells`), więc idzie do `dataclasses.py` (konwencja: małe klasy danych
+  w jednym pliku). REF-91 rozszerzy ją o metody.
+- `__init__.py` re-eksportuje `Record`.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-112 — `word_extraction/raw_records.py`
+
+- [ ] Wydzielić czytanie rekordów (`word_extraction.py:131-182`) do
+  `src/polmorfex/pipeline/word_extraction/raw_records.py`.
+
+Zależności — REF-110, REF-111.
+
+- Funkcje: `read_raw_records` (JSONL i dawny TSV do komórek 00b) oraz
+  `native_columns`. Używa ich `RawSource.records` (REF-113) i
+  `source_words.py` (`read_raw_records`).
+- Importuje `INDEX` i `RECORD` z pakietu `token_rows` (używa ich przy
+  rozbijaniu zdań na tokeny).
+- Zachować strumieniowe czytanie (nie materializować pliku), obsługę
+  `.useg` i `annotation_json` oraz numerację rekordów od 1.
+- `__init__.py` re-eksportuje `read_raw_records` i `native_columns`.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-113 — `word_extraction/raw_source.py` (`RawSource`)
+
+- [ ] Wydzielić klasę `RawSource` (`word_extraction.py:92-130`) do
+  `src/polmorfex/pipeline/word_extraction/raw_source.py`.
+
+Zależności — REF-112.
+
+- Klasa ma metody (`columns`, `ordered_files`, `records`), więc leży w
+  osobnym pliku. Jest współdzielona z `parsed_sources` (etap 00c) i
+  ekstraktorami; nie wprowadzać zależności od `source_words`.
+- Zachować `READERS_BY_ID` jako źródło kolejności plików. REF-45
+  rozszerzy tę klasę o metody; po tym issue edytuje się już
+  `word_extraction/raw_source.py`.
+- `__init__.py` re-eksportuje `RawSource`.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-114 — `word_extraction/word_table.py` (`WordTable`)
+
+- [ ] Wydzielić klasę `WordTable` (`word_extraction.py:183-240`) do
+  `src/polmorfex/pipeline/word_extraction/word_table.py`.
+
+Zależności — REF-109, REF-110, REF-111.
+
+- Klasa zapisuje `words.tsv` i próbkę (`start`, `write`) przez
+  `SampledTsvWriter`; używa `BASE_COLUMNS`, `SAMPLE_MODULUS`, `escape` i
+  `Record`.
+- Zachować walidację duplikatów kolumn, szerokość wiersza i jawny
+  `public_sources=0`.
+- `__init__.py` re-eksportuje `WordTable`.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-115 — `word_extraction/xml_nodes.py`
+
+- [ ] Wydzielić funkcje węzłów XML (`word_extraction.py:324-348`) do
+  `src/polmorfex/pipeline/word_extraction/xml_nodes.py`.
+
+Zależności — REF-109.
+
+- Funkcje: `tag_name`, `children`, `text`, `child_text`. Używają ich
+  `ccpl.py` (`tag_name`, `children`, `text`), `korba.py` (`child_text`,
+  `children`) i `wordnet.py` (`children`). Nazwa `text` jest też
+  zmienną lokalną w innych ekstraktorach; przy przenoszeniu nie mylić.
+- `__init__.py` re-eksportuje te nazwy (`korba_documents` i testy
+  korzystają z części z nich; sprawdzić `grep`).
+- W `raw_sources/xml_export.py` istnieje własne `tag_name`; nie scalać.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-116 — `word_extraction/native.py`
+
+- [ ] Wydzielić ogólne ekstraktory tabel (`word_extraction.py:241-323`)
+  do `src/polmorfex/pipeline/word_extraction/native.py`.
+
+Zależności — REF-114, REF-112.
+
+- Funkcje: `native_names`, `cells`, `native_words`, `token_words`,
+  `nkjp`. Obsługują źródła bez własnej struktury; w rejestrze używane
+  przez `partial(native_words, ...)` i `partial(token_words, ...)`.
+- `nkjp` importuje `INDEX` i `RECORD` z pakietu `token_rows`.
+- `cells` jest nazwą funkcji i jednocześnie polem `Record.cells`
+  (REF-91 zmienia ją na `Record.values_for`); nie zmieniać tu nazwy.
+- `__init__.py` re-eksportuje te nazwy.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-117 — `word_extraction/ccpl.py`
+
+- [ ] Wydzielić ekstraktor CCPL (`word_extraction.py:349-458`) do
+  `src/polmorfex/pipeline/word_extraction/ccpl.py`.
+
+Zależności — REF-115, REF-114.
+
+- Funkcje: `ccpl_nodes`, `ccpl_write`, `ccpl_chunks`, `ccpl_broken`,
+  `ccpl`. Importuje `build_token` z `ccpl_table`, `INDEX` i `RECORD` z
+  `token_rows`.
+- Zachować obsługę dokumentów, których XML się nie sparsował (wiersz z
+  `parse_error`), i kolejność tokenów.
+- `__init__.py` re-eksportuje nazwy publiczne; rejestr używa `ccpl`.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-118 — `word_extraction/kaikki.py`
+
+- [ ] Wydzielić ekstraktor Kaikki (`word_extraction.py:459-518`) do
+  `src/polmorfex/pipeline/word_extraction/kaikki.py`.
+
+Zależności — REF-116.
+
+- Funkcja `kaikki` obsługuje oba źródła (`kaikki_enwiktionary`,
+  `kaikki_plwiktionary`). Zachować listę pól odsyłaczy (`links`) i
+  zestaw kolumn minimalnych (`keep`); zmiana zmienia 00b/00c.
+- `__init__.py` re-eksportuje `kaikki`.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-119 — `word_extraction/korba.py`
+
+- [ ] Wydzielić ekstraktor KORBA (`word_extraction.py:519-638`) do
+  `src/polmorfex/pipeline/word_extraction/korba.py`.
+
+Zależności — REF-115, REF-114.
+
+- Funkcje: `korba_document`, `korba_documents`, `korba`. Używa
+  `KORBA_MORPHOLOGY` i `KORBA_SEGMENTATION`.
+- `tests/test_korba_layers.py` importuje `korba_documents` z
+  `pipeline.word_extraction`; `__init__.py` re-eksportuje ją.
+- Zachować grupowanie dokumentów i dopasowanie warstw
+  (segmentacja ↔ morfosyntaksa).
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-120 — `word_extraction/wordnet.py`
+
+- [ ] Wydzielić ekstraktor plWordNet (`word_extraction.py:639-709`) do
+  `src/polmorfex/pipeline/word_extraction/wordnet.py`.
+
+Zależności — REF-116, REF-115.
+
+- Funkcja `wordnet` (źródło `plwordnet`). `__init__.py` re-eksportuje
+  `wordnet`.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-121 — `word_extraction/wfn.py`
+
+- [ ] Wydzielić ekstraktor Polish WFN (`word_extraction.py:710-730`) do
+  `src/polmorfex/pipeline/word_extraction/wfn.py`.
+
+Zależności — REF-116.
+
+- Funkcja `wfn` (źródło `polish_wfn`): słowa z kolumną `parent_word`.
+  Najmniejszy z ekstraktorów, ale osobne źródło z własną strukturą, więc
+  własny moduł. `__init__.py` re-eksportuje `wfn`.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-122 — `word_extraction/slang.py`
+
+- [ ] Wydzielić ekstraktory słowników slangu (`word_extraction.py:731-830`)
+  do `src/polmorfex/pipeline/word_extraction/slang.py`.
+
+Zależności — REF-116.
+
+- Funkcje: `mtg` (`mtg_sociolect_wojcik`, tokenizuje wpisy przez `TOKEN`),
+  `psych` (`psychatog_mtg_slang`, używa `wordpress_tokens` z
+  `readers.texts`) i `youth` (`polish_youth_slang_classification`). Trzy
+  słowniki slangu, każdy z własną tabelą rekordów.
+- `__init__.py` re-eksportuje te trzy nazwy.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-123 — `word_extraction/registry.py` (`SOURCE_READERS`)
+
+- [ ] Wydzielić rejestr `SOURCE_READERS` (`word_extraction.py:831-880`)
+  do `src/polmorfex/pipeline/word_extraction/registry.py`.
+
+Zależności — wszystkie moduły ekstraktorów tej grupy
+(REF-116..REF-122).
+
+- Rejestr jest słownikiem `partial(...)` i funkcji, więc nie może leżeć w
+  `constants.py` (cykl; konwencja REF-14..REF-19).
+- Alias `Extractor` (`:831`) przenieść do `pipeline/types.py`.
+- `tests/test_source_registry.py:31` i `tests/test_parsed_sources.py:23`
+  importują `SOURCE_READERS` z `pipeline.word_extraction`;
+  `__init__.py` re-eksportuje go.
+- Zachować klucze i ich kolejność (26 źródeł) oraz parametry `partial`.
+- Po tym issue `functions.py` zawiera tylko `extract_words` (`:882`);
+  to ostatnie issue grupy.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+
+### REF-124 — `source_words.py` → pakiet `source_words/`
+
+- [ ] Zamienić `src/polmorfex/pipeline/source_words.py` w pakiet `src/polmorfex/pipeline/source_words/` bez
+  dzielenia treści (jak REF-14a).
+
+- Utworzyć `source_words/functions.py` z całą dotychczasową treścią pliku
+  (bez zmian kodu) oraz `source_words/__init__.py`, który re-eksportuje
+  dokładnie to samo publiczne API co dziś, z `__all__` (tylko nazwy własne
+  pakietu, bez nowych re-eksportów z `pipeline.types` ani
+  `pipeline.constants`). Docstring modułu przenieść do `__init__.py`.
+- `CODE_GROUPS` w `pipeline/run_manifest/constants.py`: `"source_words.py"` → `"source_words"` w grupie `00b`. Wpis
+  z `.py` po zamianie wskazuje nieistniejący plik i `compute_sha256`
+  się wywali.
+- Importerzy do sprawdzenia (`grep -rn "source_words" src tests`): `cli/commands.py:30`, `pipeline/runner/stage_tasks.py:46`, `tests/test_run_manifest.py:18` (`from polmorfex.pipeline import source_words`, łata `source_words.export_source`), `tests/test_source_words.py:22`, `tests/test_golden.py:29`, `tests/test_token_rows.py:13,16`, `tests/test_korba_layers.py:9`, `tests/test_word_readers.py:18`.
+  Testy łatają atrybuty modułu: celem `monkeypatch` ma być moduł, w którym
+  funkcja jest wywoływana (po zamianie `source_words.functions`).
+- Cel `monkeypatch` `source_words.export_source` w `tests/test_run_manifest.py` zmienić na `source_words.functions` (tam jest wywoływany przez `export_source_words`); `export_source` i `export_source_words` zostają w jednym pliku.
+- Kolejne issue tej grupy wydzielają z `functions.py` po jednym module.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_run_manifest.py`, `test_golden.py`; 00b i 00c identyczne.
+
+### REF-125 — `source_words/constants.py`
+
+- [ ] Wydzielić stałe (`source_words.py:49`, `:93`) do
+  `src/polmorfex/pipeline/source_words/constants.py`.
+
+Zależności — REF-124.
+
+- Stałe: `TSV_SUFFIX` i `PARTITIONS` (`{"korba": "layer"}`). `TOKEN_ROWS`
+  i `RESHAPED` tworzą obiekty z logiką, więc idą do `registry.py`
+  (REF-128).
+- Importerzy: `functions.py`; nikt spoza pakietu.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_run_manifest.py`, `test_golden.py`; 00b i 00c identyczne.
+
+### REF-126 — `source_words/dataclasses.py`
+
+- [ ] Wydzielić `SourceWordsOptions` i `SourceWordsResult`
+  (`source_words.py:110`, `:121`) do `src/polmorfex/pipeline/source_words/dataclasses.py`.
+
+Zależności — REF-124.
+
+- To proste klasy danych bez logiki, więc razem w `dataclasses.py`.
+- `__init__.py` re-eksportuje obie (importują je `cli/commands.py`,
+  `runner/stage_tasks.py` i testy). `@atomic_stage(SourceWordsOptions, ...)`
+  w `functions.py` importuje opcje z `dataclasses.py`.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_run_manifest.py`, `test_golden.py`; 00b i 00c identyczne.
+
+### REF-127 — `source_words/reshape.py` (`Reshape`, `lifted`)
+
+- [ ] Wydzielić klasę `Reshape` i funkcję `lifted` (`source_words.py:53-84`)
+  do `src/polmorfex/pipeline/source_words/reshape.py`.
+
+Zależności — REF-124, REF-104, REF-106.
+
+- `Reshape` opisuje, czym tabela 00b różni się od tabeli 00a (kolumny,
+  kolumny JSON, rozdzielacz, opis, tokeny, podział). `lifted` tworzy ją z
+  `lifted_tables.LIFTS`, więc musi leżeć razem z `Reshape` (rejestr
+  importuje oba; `functions.py` nie może importować rejestru i być
+  importowany przez niego). REF-92 zamieni `lifted` na `Reshape.lifted`.
+- `__init__.py` re-eksportuje `Reshape` (i `lifted`, jeśli ktoś go
+  importuje; sprawdzić `grep`).
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_run_manifest.py`, `test_golden.py`; 00b i 00c identyczne.
+
+### REF-128 — `source_words/registry.py` (`TOKEN_ROWS`, `RESHAPED`)
+
+- [ ] Wydzielić rejestry (`source_words.py:86-107`) do
+  `src/polmorfex/pipeline/source_words/registry.py`.
+
+Zależności — REF-127, REF-125, REF-97, REF-106.
+
+- `TOKEN_ROWS` (`nkjp1m`) i `RESHAPED` (CCPL plus źródła z `LIFTS`)
+  składają obiekty `Reshape` i `TokenRows`, więc nie mogą leżeć w
+  `constants.py`.
+- Zachować klucze i kolejność `RESHAPED` (CCPL pierwszy, potem `LIFTS`):
+  zmiana kolejności zmieni kolejność kolumn w 00b.
+- Po tym issue `functions.py` zawiera `mergeable`, `table_rows`,
+  `partition_name`, `export_table`, `export_source` i `export_source_words`
+  (punkt wejścia z `@atomic_stage`); to ostatnie issue grupy.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_run_manifest.py`, `test_golden.py`; 00b i 00c identyczne.
+
+### REF-129 — `parsed_parquet.py` → pakiet `parsed_parquet/`
+
+- [ ] Zamienić `src/polmorfex/pipeline/parsed_parquet.py` w pakiet `src/polmorfex/pipeline/parsed_parquet/` bez
+  dzielenia treści (jak REF-14a).
+
+- Utworzyć `parsed_parquet/functions.py` z całą dotychczasową treścią pliku
+  (bez zmian kodu) oraz `parsed_parquet/__init__.py`, który re-eksportuje
+  dokładnie to samo publiczne API co dziś, z `__all__` (tylko nazwy własne
+  pakietu, bez nowych re-eksportów z `pipeline.types` ani
+  `pipeline.constants`). Docstring modułu przenieść do `__init__.py`.
+- `CODE_GROUPS` w `pipeline/run_manifest/constants.py`: `"parsed_parquet.py"` → `"parsed_parquet"` w grupach `00c`, `01` i `02`. Wpis
+  z `.py` po zamianie wskazuje nieistniejący plik i `compute_sha256`
+  się wywali.
+- Importerzy do sprawdzenia (`grep -rn "parsed_parquet" src tests`): `parsed_sources/constants.py:5` (`KEY_COLUMNS`), `parsed_sources/functions.py:35`, `tests/test_parsed_sources.py:8,10`.
+  Testy łatają atrybuty modułu: celem `monkeypatch` ma być moduł, w którym
+  funkcja jest wywoływana (po zamianie `parsed_parquet.functions`).
+- `tests/test_parsed_sources.py:58` łata `parsed_parquet.ROW_GROUP_SIZE`; po podziale stała musi być czytana z modułu, który ją wywołuje (`parsed_parquet.functions`), albo test łata właściwy moduł.
+- Kolejne issue tej grupy wydzielają z `functions.py` po jednym module.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_parsed_sources.py`, `test_golden.py`; 00c identyczny.
+
+### REF-130 — `parsed_parquet/constants.py`
+
+- [ ] Wydzielić stałe i schemat Arrow (`parsed_parquet.py:23-56`) do
+  `src/polmorfex/pipeline/parsed_parquet/constants.py`.
+
+Zależności — REF-129.
+
+- Stałe: `PARQUET_FILENAME`, `KEY_COLUMNS`, `PROVENANCE`,
+  `ROW_GROUP_SIZE`, `READ_BATCH_SIZE`, typy `LINK`, `INFLECTION`,
+  `FIELD_TYPES`, `SCHEMA` oraz `EMPTY_ENTRY`. Schemat jest wartością
+  stałą (`pa.struct`, `pa.schema`), nie zależy od funkcji.
+- Alias `ArrowList` (`:58`) przenieść do `pipeline/types.py`.
+- `KEY_COLUMNS` importuje `parsed_sources/constants.py`; `__init__.py`
+  re-eksportuje `KEY_COLUMNS`, `PARQUET_FILENAME` i pozostałe publiczne
+  stałe.
+- Test łata `ROW_GROUP_SIZE`: wymusić, żeby funkcja zapisu czytała stałą z
+  modułu, który test łata (zob. REF-129).
+- Zachować schemat bajt w bajt: zmiana kolejności pól zmieni plik
+  Parquet.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_parsed_sources.py`, `test_golden.py`; 00c identyczny.
+
+### REF-131 — `parsed_parquet/reading.py`
+
+- [ ] Wydzielić czytanie (`parsed_parquet.py:125-223`) do
+  `src/polmorfex/pipeline/parsed_parquet/reading.py`.
+
+Zależności — REF-130.
+
+- Funkcje: `grouped_values`, `decode_links`, `decode_inflection`,
+  `batch_entries`, `read_parquet`, `parquet_readers`. Zapis
+  (`parquet_row`, `write_parquet`, `encode_batches`, `arrow_table`) zostaje
+  w `functions.py`; to ostatnie issue grupy.
+- Zachować strumieniowanie po partiach (`READ_BATCH_SIZE`); nie
+  materializować całej tabeli.
+- `__init__.py` re-eksportuje `read_parquet` i `parquet_readers`
+  (`parsed_sources/functions.py` importuje `parquet_readers`,
+  `write_parquet`, `PARQUET_FILENAME` i `PROVENANCE`).
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_parsed_sources.py`, `test_golden.py`; 00c identyczny.
+
+### REF-132 — `readers/lexical/source_input.py` → pakiet `source_input/`
+
+- [ ] Zamienić `src/polmorfex/readers/lexical/source_input.py` w pakiet `src/polmorfex/readers/lexical/source_input/` bez
+  dzielenia treści (jak REF-14a).
+
+- Utworzyć `source_input/functions.py` z całą dotychczasową treścią pliku
+  (bez zmian kodu) oraz `source_input/__init__.py`, który re-eksportuje
+  dokładnie to samo publiczne API co dziś, z `__all__` (tylko nazwy własne
+  pakietu, bez nowych re-eksportów z `pipeline.types` ani
+  `pipeline.constants`). Docstring modułu przenieść do `__init__.py`.
+- `CODE_GROUPS` w `pipeline/run_manifest/constants.py`: bez wpisu (moduł nie należy do `CODE_GROUPS`; sprawdzić `grep`). Wpis
+  z `.py` po zamianie wskazuje nieistniejący plik i `compute_sha256`
+  się wywali.
+- Importerzy do sprawdzenia (`grep -rn "source_input" src tests`): `readers/lexical/__init__.py:92`, `readers/lexical/source_input_reader.py:7`.
+  Testy łatają atrybuty modułu: celem `monkeypatch` ma być moduł, w którym
+  funkcja jest wywoływana (po zamianie `source_input.functions`).
+- REF-44 rozszerza klasę `SourceInput` i podaje ścieżkę `readers/lexical/source_input.py`; po REF-133 klasa leży w `readers/lexical/source_input/source_input.py`.
+- Kolejne issue tej grupy wydzielają z `functions.py` po jednym module.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_word_readers.py`, `test_korba_layers.py`, `test_golden.py`; 00c identyczny.
+
+### REF-133 — `source_input/source_input.py` (`SourceInput`)
+
+- [ ] Wydzielić klasę `SourceInput` (`source_input.py:38-87`) do
+  `src/polmorfex/readers/lexical/source_input/source_input.py`.
+
+Zależności — REF-132.
+
+- Klasa ma metody (`parse_with`, `_iter_korba_zip`, `records`,
+  `rich_records`), więc leży
+  w osobnym pliku, nazwanym od klasy (jak `manual_segmentations/annotation.py`).
+  W `functions.py` zostają `split_input`, `split_zip_members` i
+  `find_inputs`; to ostatnie issue grupy.
+- `__init__.py` re-eksportuje `SourceInput`, `find_inputs`,
+  `split_input`, `split_zip_members`; importują je `readers/lexical/__init__.py`
+  i `source_input_reader.py`.
+- REF-44 po tym issue edytuje `readers/lexical/source_input/source_input.py`.
+
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_word_readers.py`, `test_korba_layers.py`, `test_golden.py`; 00c identyczny.
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
