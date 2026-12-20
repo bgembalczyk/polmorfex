@@ -67,8 +67,8 @@ def add_sync_commands(add_parser: AddParser) -> None:
         )
 
 
-def add_lexicon_commands(add_parser: AddParser) -> None:
-    """Add the commands of the source and word stages."""
+def add_raw_sources_command(add_parser: AddParser) -> None:
+    """Add the ``raw-sources`` command."""
     raw_cmd = add_parser(
         "raw-sources",
         aliases=["stage00a"],
@@ -80,6 +80,10 @@ def add_lexicon_commands(add_parser: AddParser) -> None:
         epilog=PATHS_NOTE,
     )
     raw_cmd.set_defaults(handler=cmd_raw_sources)
+
+
+def add_source_words_command(add_parser: AddParser) -> None:
+    """Add the ``source-words`` command."""
     source_words_cmd = add_parser(
         "source-words",
         aliases=["stage00b"],
@@ -102,6 +106,10 @@ def add_lexicon_commands(add_parser: AddParser) -> None:
     )
     source_words_cmd.add_argument("--source", action="append", dest="sources")
     source_words_cmd.add_argument("--workers", type=positive_int)
+
+
+def add_normalize_sources_command(add_parser: AddParser) -> None:
+    """Add the ``normalize-sources`` command."""
     parsed_cmd = add_parser(
         "normalize-sources",
         aliases=["stage00c", "parse-sources", "stage00", "stage0"],
@@ -122,6 +130,10 @@ def add_lexicon_commands(add_parser: AddParser) -> None:
         default=DEFAULT_SOURCE_WORDS_DIR,
         help="Directory containing native Stage 00b word tables.",
     )
+
+
+def add_words_command(add_parser: AddParser) -> None:
+    """Add the ``words`` command."""
     words_cmd = add_parser(
         "words",
         aliases=["stage01"],
@@ -135,6 +147,9 @@ def add_lexicon_commands(add_parser: AddParser) -> None:
         "--aggregation-engine", choices=("python", "duckdb"), default="python"
     )
 
+
+def add_word_relations_command(add_parser: AddParser) -> None:
+    """Add the ``word-relations`` command."""
     rel_cmd = add_parser(
         "word-relations",
         aliases=["stage02"],
@@ -146,6 +161,9 @@ def add_lexicon_commands(add_parser: AddParser) -> None:
     words_dir_argument(rel_cmd)
     parsed_sources_argument(rel_cmd)
 
+
+def add_base_lemmas_command(add_parser: AddParser) -> None:
+    """Add the ``base-lemmas`` command."""
     base_cmd = add_parser(
         "base-lemmas",
         aliases=["stage03a"],
@@ -161,6 +179,16 @@ def add_lexicon_commands(add_parser: AddParser) -> None:
         default=DEFAULT_BASE_LEMMAS_DIR,
         help="Output directory for the lemma table.",
     )
+
+
+def add_lexicon_commands(add_parser: AddParser) -> None:
+    """Add the commands of the source and word stages."""
+    add_raw_sources_command(add_parser)
+    add_source_words_command(add_parser)
+    add_normalize_sources_command(add_parser)
+    add_words_command(add_parser)
+    add_word_relations_command(add_parser)
+    add_base_lemmas_command(add_parser)
 
 
 def add_segmentation_commands(add_parser: AddParser) -> None:
