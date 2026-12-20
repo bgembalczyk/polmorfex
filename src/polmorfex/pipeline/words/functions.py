@@ -6,6 +6,7 @@ import time
 from collections import Counter, defaultdict
 from contextlib import ExitStack
 from functools import partial
+from operator import itemgetter
 from pathlib import Path
 from sys import intern
 from typing import TYPE_CHECKING
@@ -271,11 +272,12 @@ def write_table(
             stack, paths, tuple(columns), public_sources=0
         )
         for row, shown in rows:
-            values = tuple(row.split("\t"))
-            table.write_public(
-                values,
-                shown.split("\t") if shown else None,
-                sampled=in_canary_sample(values[0], modulus),
+            word = row.partition("\t")[0]
+            table.write_raw_public(
+                row,
+                shown or None,
+                sampled=in_canary_sample(word, modulus),
+                key=word,
             )
     return table.summary(root), table.sample_rows
 
@@ -314,12 +316,19 @@ def merge_sources(
             for name_of_rule, rows in found.items():
                 removed[name_of_rule].extend(rows)
         merged = heapq.merge(
-            *(read_part_rows(part) for part in parts), key=word_of
+            *(
+                (
+                    (row.partition("\t")[0], row, shown)
+                    for row, shown in read_part_rows(part)
+                )
+                for part in parts
+            ),
+            key=itemgetter(0),
         )
         table, sample_rows = write_table(
             (out / WORDS_FILENAME, sample_path_of(out / WORDS_FILENAME)),
             WORD_COLUMNS,
-            ((row, shown) for row, shown in merged),
+            ((row, shown) for _, row, shown in merged),
             opts.sample_modulus,
             out,
         )

@@ -121,6 +121,22 @@ class SampledTsvWriter(SampledLineWriter):
         """
         self._emit(values, sampled, lambda: public, key)
 
+    def write_raw_public(
+        self,
+        row: str,
+        public: str | None,
+        *,
+        sampled: bool,
+        key: str,
+    ) -> None:
+        """Write a pre-joined TSV row and its filtered sample row."""
+        self._emit_line(
+            f"{row}\n",
+            sampled=sampled,
+            public_line=lambda: f"{public}\n" if public else None,
+            key_hash=lambda: thinning_hash(key),
+        )
+
     def _emit(
         self,
         values: tuple[str, ...],
