@@ -32,7 +32,10 @@ by no space, each token has one analysis, and the verb and the
 agglutinant agree in number; otherwise every token stays as it was.
 """
 
+import html
 import json
+import re
+import xml.etree.ElementTree as ET
 from typing import Any, NamedTuple
 
 from polmorfex.pipeline.token_rows import TokenRows
@@ -43,9 +46,6 @@ SENTENCE_COLUMNS = (
     "lex.ctag",
     "segments",
     "ns",
-    "chunk",
-    "parse_error",
-    "raw_xml",
     "dataset",
 )
 COLUMNS = SENTENCE_COLUMNS
@@ -60,9 +60,16 @@ TOKEN_ROWS = TokenRows(
     TOKEN_COLUMNS, positions=("ns",), shared=("dataset",), numbered=False
 )
 # The tags whose elements are listed in a column of their own.
-LISTED = ("tok", "lex", "chunk")
+LISTED = ("tok", "chunk")
 NS = "ns"
 ERROR_KEYS = frozenset({"parse_error", "raw_xml"})
+CHUNK_KEYS = frozenset({"tag", "attributes", "text", "tail"})
+CHUNK_ATTRIBUTES = frozenset({"id", "type"})
+# The parts of a broken document that tell where a token and a
+# sentence begin and end.
+MARKS = re.compile(r"<tok>|</tok>|<ns\s*/>|<sentence\b[^>]*>|</sentence>")
+NS_MARK = re.compile(r"<ns\s*/>")
+ORTH = re.compile(r"<orth>([^<]*)</orth>")
 RECORD_KEYS = frozenset({"tag", "attributes", "text", "tail", "children"})
 CHILD_KEYS = frozenset({"tag", "tail"})
 TOKEN_KEYS = frozenset({"tag", "text", "tail", "children"})
@@ -357,6 +364,168 @@ def merge_verbs(
     ]
 
 
+class Found(NamedTuple):
+    """A token of a broken document: its place and what it says."""
+
+    sentence: int | None
+    token: dict[str, Any]
+    ns: bool
+    analysed: bool
+
+
+class Span:
+    """The text of one ``tok`` of a broken document, and its place."""
+
+    def __init__(self, start: int, sentence: int | None) -> None:
+        """Start a ``tok`` at ``start`` in a sentence (or none)."""
+        self.start = start
+        self.end: int | None = None
+        self.sentence = sentence
+        self.ns = False
+
+
+def tree_of(element: ET.Element) -> dict[str, Any]:
+    """Return ``element`` as the 00a record of an XML node."""
+    node: dict[str, Any] = {"tag": element.tag}
+    if element.attrib:
+        node["attributes"] = dict(element.attrib)
+    if element.text is not None:
+        node["text"] = element.text
+    if element.tail is not None:
+        node["tail"] = element.tail
+    if len(element):
+        node["children"] = [tree_of(child) for child in element]
+    return node
+
+
+class Scan:
+    """The ``tok`` elements of a document that is not XML.
+
+    A ``tok`` ends at its ``</tok>``, or where the next ``tok`` or the
+    end of the sentence begins. ``closed`` has the sentences that were
+    closed by their own tag.
+    """
+
+    def __init__(self, raw_xml: str) -> None:
+        """Cut the ``tok`` elements out of ``raw_xml``."""
+        self.spans: list[Span] = []
+        self.closed: set[int] = set()
+        self.sentence: int | None = None
+        self.count = 0
+        self.opened: Span | None = None
+        for mark in MARKS.finditer(raw_xml):
+            self.read(mark)
+        self.finish(len(raw_xml))
+
+    def read(self, mark: re.Match[str]) -> None:
+        """Take a mark of the document into account."""
+        name = mark.group()
+        if name == "</tok>":
+            self.finish(mark.end())
+        elif name.startswith("<ns"):
+            if self.spans and self.spans[-1].sentence == self.sentence:
+                self.spans[-1].ns = True
+        else:
+            self.finish(mark.start())
+            if name == "<tok>":
+                self.opened = Span(mark.start(), self.sentence)
+                self.spans.append(self.opened)
+            elif name == "</sentence>":
+                if self.sentence is not None:
+                    self.closed.add(self.sentence)
+                self.sentence = None
+            else:
+                self.count += 1
+                self.sentence = self.count
+
+    def finish(self, end: int) -> None:
+        """End the ``tok`` that is open at ``end``."""
+        if self.opened is not None:
+            self.opened.end = end
+            self.opened = None
+
+
+def recover_token(body: str) -> tuple[dict[str, Any], bool] | None:
+    """Return the token in ``body`` and whether it has its analyses.
+
+    A ``tok`` that lacks only its ``</tok>`` is closed. One that is
+    still not well-formed, or says what the columns would not keep, is
+    only known by its ``orth``, if it has one.
+    """
+    attempts = [body]
+    if "</tok>" not in body:
+        attempts.append(NS_MARK.sub("", body).rstrip() + "</tok>")
+    for attempt in attempts:
+        try:
+            tree = ET.fromstring(attempt)  # noqa: S314
+            return split_token(tree_of(tree)), True
+        except ET.ParseError, ValueError:
+            continue
+    found = ORTH.search(body)
+    if found is None:
+        return None
+    columns: dict[str, Any] = {
+        "orth": html.unescape(found.group(1)),
+        "lex.base": [],
+        "lex.ctag": [],
+        SEGMENTS: [],
+    }
+    return columns, False
+
+
+def recover_tokens(raw_xml: str) -> list[Found]:
+    """Return the tokens of a document that is not well-formed XML.
+
+    Each ``tok`` is read on its own. The tokens of a verb form are
+    merged only inside a sentence that its own tag closes.
+    """
+    scan = Scan(raw_xml)
+    spans, closed = scan.spans, scan.closed
+    found: list[Found] = []
+    for span in spans:
+        recovered = recover_token(raw_xml[span.start : span.end])
+        if recovered is not None:
+            token, analysed = recovered
+            found.append(Found(span.sentence, token, span.ns, analysed))
+    merged: list[Found] = []
+    for sentence in dict.fromkeys(item.sentence for item in found):
+        group = [item for item in found if item.sentence == sentence]
+        tokens = [item.token for item in group]
+        follows = [n for n, item in enumerate(group) if item.ns]
+        if sentence in closed:
+            tokens, follows = merge_verbs(tokens, follows)
+        merged.extend(
+            Found(
+                sentence,
+                token,
+                number in follows,
+                analysed=bool(token["lex.base"]),
+            )
+            for number, token in enumerate(tokens)
+        )
+    return merged
+
+
+def fill_row(
+    row: dict[str, str], tokens: list[dict[str, Any]], follows: list[int]
+) -> dict[str, str]:
+    """Put ``tokens`` and the numbers of the ``ns`` in ``row``."""
+    for name in TOKEN_COLUMNS:
+        if tokens:
+            row[name] = json_text([token[name] for token in tokens])
+    row[NS] = json_text(follows) if follows else ""
+    return row
+
+
+def fill(row: dict[str, str], found: list[Found]) -> dict[str, str]:
+    """Put the recovered tokens of a broken document in ``row``."""
+    return fill_row(
+        row,
+        [item.token for item in found],
+        [number for number, item in enumerate(found) if item.ns],
+    )
+
+
 def split_record(cells: dict[str, str]) -> dict[str, str]:
     """Spread the record of one Stage 00a CCPL row over the columns.
 
@@ -368,9 +537,7 @@ def split_record(cells: dict[str, str]) -> dict[str, str]:
     row["dataset"] = cells["dataset"]
     if record.keys() >= ERROR_KEYS:
         check(valid=record.keys() == ERROR_KEYS, record=record)
-        row["parse_error"] = json_text(record["parse_error"])
-        row["raw_xml"] = json_text(record["raw_xml"])
-        return row
+        return fill(row, recover_tokens(record["raw_xml"]))
     check(
         valid=record.keys() <= RECORD_KEYS
         and set(record.get("attributes", {})) <= {"id"}
@@ -391,14 +558,16 @@ def split_record(cells: dict[str, str]) -> dict[str, str]:
             follows.append(len(found["tok"]) - 1)
         else:
             check(valid=tag in found, record=child)
+            if tag == "chunk":
+                check(
+                    valid=child.keys() <= CHUNK_KEYS
+                    and set(child.get("attributes", {})) <= CHUNK_ATTRIBUTES
+                    and blank(child.get("text"))
+                    and blank(child.get("tail")),
+                    record=child,
+                )
             found[tag].append(child)
     tokens, follows = merge_verbs(
         [split_token(node) for node in found["tok"]], follows
     )
-    for name in TOKEN_COLUMNS:
-        if tokens:
-            row[name] = json_text([token[name] for token in tokens])
-    if found["chunk"]:
-        row["chunk"] = json_text(found["chunk"])
-    row[NS] = json_text(follows) if follows else ""
-    return row
+    return fill_row(row, tokens, follows)

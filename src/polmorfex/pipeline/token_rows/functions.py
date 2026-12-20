@@ -30,7 +30,8 @@ class TokenRows:
     ``shared`` columns are copied to every row of the sentence. The
     other columns are cells of the sentence only. Rows that are not
     ``numbered`` have neither the ``sentence`` nor the ``token_index``
-    column: the order of the rows is all that is left of them.
+    column: the order of the rows is all that is left of them, and a
+    sentence that has no tokens and no cells of its own has no row.
     """
 
     columns: tuple[str, ...]
@@ -98,7 +99,7 @@ class TokenRows:
                 row[name] = json_text(position in found)
             rows.append(row)
         own = {*self.columns, *self.positions}
-        if size == 0 or any(
+        if (size == 0 and self.numbered) or any(
             cells[name] for name in cells if name not in own | set(self.shared)
         ):
             rows.append(

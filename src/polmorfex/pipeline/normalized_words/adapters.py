@@ -206,9 +206,4 @@ def korba(row: Row) -> Iterator[Entry]:
 def ccpl(rows: Iterable[Row]) -> Iterator[Normalized]:
     """Normalize the tokens of the CCPL sentences."""
     for row in rows:
-        entry = (
-            Entry(text(row, "word"), token=True)
-            if row["parse_error"]
-            else ccl_token(element(json.loads(row["token_record"])))
-        )
-        yield entry, row
+        yield ccl_token(element(json.loads(row["token_record"]))), row

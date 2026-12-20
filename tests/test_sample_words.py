@@ -74,12 +74,12 @@ def test_ccpl_sentence_has_the_forms_stage_00b_makes() -> None:
     assert record_words("ccpl", record) == ["kupiłam"]
 
 
-def test_ccpl_document_that_does_not_parse_has_its_orth_texts() -> None:
-    """The words of a broken document are found by pattern."""
+def test_ccpl_document_that_does_not_parse_has_its_recovered_words() -> None:
+    """The words of a broken document are those of its tokens."""
     record = {
         "record": {
             "parse_error": "x",
-            "raw_xml": "<orth>kot</orth><orth>a&amp;b</orth>",
+            "raw_xml": "<tok><orth>kot</orth></tok><tok><orth>a&amp;b</orth>",
         }
     }
     assert record_words("ccpl", record) == ["kot", "a&b"]

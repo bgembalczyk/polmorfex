@@ -11,7 +11,6 @@ from. The words are those that Stage 00c reads from the same cells
 has its headword only, not the words of its lists.
 """
 
-import html
 import json
 import re
 from typing import TYPE_CHECKING, Any
@@ -56,7 +55,6 @@ LISTED = frozenset(
 )
 # Sources whose rows of Stage 00b are tokens, and the column of a token.
 TOKEN_COLUMNS = {"ccpl": "orth", "nkjp1m": "tokens"}
-ORTH = re.compile(r"<orth>([^<]*)</orth>")
 SEPARATORS = re.compile(r"[/,;]")
 
 
@@ -83,11 +81,10 @@ def ccpl_words(record: Mapping[str, Any]) -> list[str]:
     """Return the forms of the tokens of a CCPL sentence.
 
     The tokens of one verb form are the form that Stage 00b merges them
-    into, as the table of Stage 00b has a row of the merged token.
+    into, as the table of Stage 00b has a row of the merged token. The
+    tokens of a document that is not XML are the ones it recovers.
     """
     tree = record.get("record")
-    if isinstance(tree, dict) and "raw_xml" in tree:
-        return [html.unescape(orth) for orth in ORTH.findall(tree["raw_xml"])]
     cells = {
         "id": "",
         "record": json.dumps(tree, ensure_ascii=False),

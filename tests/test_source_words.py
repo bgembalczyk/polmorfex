@@ -282,7 +282,7 @@ def test_ccpl_sentence_is_spread_over_columns_by_tag() -> None:
     assert row["lex.base"] == "[[],[],[]]"
     assert "ann.chan" not in row
     assert json.loads(row["ns"]) == [0, 1]
-    assert (row["chunk"], row["parse_error"]) == ("", "")
+    assert not {"chunk", "parse_error", "raw_xml"} & row.keys()
 
 
 FULL_TOKEN = {
@@ -374,9 +374,9 @@ def test_ccpl_token_content_that_would_be_lost_is_refused(
         split_token({"tag": "tok", "children": children})
 
 
-def test_ccpl_broken_document_keeps_its_error_and_text() -> None:
-    """A document that is not XML has no tags, only its error."""
-    record = {"parse_error": "mismatched tag", "raw_xml": "<tok>"}
+def test_ccpl_broken_document_without_tokens_has_no_cells() -> None:
+    """A document that is not XML and has no ``tok`` is empty."""
+    record = {"parse_error": "mismatched tag", "raw_xml": "<sentence>"}
     row = split_record(
         {
             "member": "a/1.ann.xml",
@@ -388,9 +388,7 @@ def test_ccpl_broken_document_keeps_its_error_and_text() -> None:
             "dataset": "ccpl",
         }
     )
-    assert json.loads(row["parse_error"]) == "mismatched tag"
-    assert json.loads(row["raw_xml"]) == "<tok>"
-    assert row["orth"] == row["lex.base"] == ""
+    assert row["orth"] == row["lex.base"] == row["ns"] == ""
 
 
 def test_ccpl_content_outside_the_columns_is_refused() -> None:

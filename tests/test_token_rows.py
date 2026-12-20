@@ -62,30 +62,29 @@ def test_ccpl_tokens_have_a_row_each_with_their_space_flag() -> None:
     assert [r["lex.base"] for r in rows] == ["[]", "[]"]
     assert all("id" not in r for r in rows)
     assert {r["dataset"] for r in rows} == {"ccpl"}
-    assert all(r["chunk"] == "" for r in rows)
 
 
-def test_ccpl_cells_of_the_sentence_get_a_row_of_their_own() -> None:
-    """A sentence-level chunk is in a row without analyses."""
+def test_an_empty_chunk_is_dropped_and_one_with_tokens_refused() -> None:
+    """Nothing is lost with the chunks: they have no content here."""
+    empty = {"tag": "chunk", "attributes": {"id": "c", "type": ""}}
+    assert "chunk" not in sentence([token("a"), empty])
     chunk = {"tag": "chunk", "children": [token("x")]}
-    cells = sentence([token("a"), chunk])
-    rows = TOKEN_ROWS.explode(cells, 1)
-    assert [r["orth"] != "" for r in rows] == [True, False]
-    assert rows[1]["chunk"] == cells["chunk"]
-    assert rows[1]["orth"] == rows[1]["ns"] == ""
+    with pytest.raises(ValueError, match="outside the columns"):
+        sentence([token("a"), chunk])
 
 
-def test_a_sentence_without_tokens_keeps_a_row() -> None:
-    """Nothing is lost for an empty or a broken document."""
-    for cells in (sentence([]), split_record(error_record())):
-        rows = TOKEN_ROWS.explode(cells, 3)
-        assert len(rows) == 1
-        assert rows[0]["orth"] == ""
+def test_a_sentence_without_tokens_has_no_row() -> None:
+    """It has no cell of its own either, so nothing is lost."""
+    assert TOKEN_ROWS.explode(sentence([]), 3) == []
+    assert TOKEN_ROWS.explode(split_record(error_record()), 3) != []
 
 
 def error_record() -> dict[str, str]:
     """Return a Stage 00a CCPL row of a document that did not parse."""
-    record = {"parse_error": "mismatched tag", "raw_xml": "<orth>a</orth>"}
+    record = {
+        "parse_error": "mismatched tag",
+        "raw_xml": "<tok><orth>a</orth></tok>",
+    }
     return {"id": "", "record": json.dumps(record), "dataset": "ccpl"}
 
 
@@ -288,15 +287,18 @@ def write_ccpl(root: Path, records: list[dict[str, Any]]) -> None:
 def test_ccpl_words_are_found_from_the_rows_of_tokens(
     tmp_path: Path,
 ) -> None:
-    """The tokens of the chunks come after the others."""
-    chunk = {"tag": "chunk", "children": [token("c"), token("d")]}
+    """The tokens of a broken document follow its tokens' order."""
     records = [
-        {**ccpl_record([token("a"), {"tag": "ns"}, token("b"), chunk])},
+        {**ccpl_record([token("a"), {"tag": "ns"}, token("b")])},
         {**ccpl_record([token("e")]), "id": "s2"},
         {
             "id": "s3",
             "record": json.dumps(
-                {"parse_error": "bad", "raw_xml": "<orth>x</orth>"}
+                {
+                    "parse_error": "bad",
+                    "raw_xml": "<tok><orth>c</orth></tok>"
+                    "<tok><orth>d</orth></tok>",
+                }
             ),
             "dataset": "ccpl",
         },
@@ -334,5 +336,5 @@ def test_ccpl_words_are_found_from_the_rows_of_tokens(
         dict(zip(header.split("\t"), line.split("\t"), strict=True))
         for line in lines
     ]
-    assert [r["word"] for r in found] == ["a", "b", "c", "d", "e", "x"]
-    assert found[-1]["parse_error"] == "bad"
+    assert [r["word"] for r in found] == ["a", "b", "e", "c", "d"]
+    assert "parse_error" not in found[-1]

@@ -347,57 +347,18 @@ def child_text(node: dict[str, Any]) -> str:
     return "".join(text(child) for child in node.get("children", []))
 
 
-def ccpl_nodes(node: dict[str, Any]) -> Iterator[dict[str, Any]]:
-    """Yield the token nodes of a CCPL node."""
-    if tag_name(node) == "tok":
-        yield node
-    else:
-        for child_node in node.get("children", []):
-            yield from ccpl_nodes(child_node)
-
-
-def ccpl_write(record: Record, out: WordTable, token: dict[str, Any]) -> None:
-    """Write a CCPL token."""
-    orth = children(token, "orth")
-    out.write(
-        text(orth[0]) if orth else "",
-        record,
-        "tok.orth",
-        (json_text(children(token, "lex")), json_text(token), ""),
-    )
-
-
-def ccpl_broken(record: Record, out: WordTable) -> None:
-    """Write the words found by pattern in a CCPL document."""
-    error = json.loads(record.cells["parse_error"])
-    raw_xml = json.loads(record.cells["raw_xml"])
-    for orth in re.findall(r"<orth>([^<]*)</orth>", raw_xml):
-        out.write(
-            html.unescape(orth),
-            record,
-            "raw_xml.orth",
-            ("[]", escape(f"<orth>{orth}</orth>"), error),
-        )
-
-
 def ccpl(source: RawSource, out: WordTable) -> None:
-    """Export the words of the CCPL documents.
-
-    A sentence has a row for each of its tokens, and maybe a row of its
-    own, which has the chunks and the error. The rows have no numbers
-    of the sentence or the token, and the row of a token is the one
-    that has analyses.
-    """
-    out.start(("analyses", "token_record", "parse_error"))
+    """Export the words of the CCPL documents, a row for each token."""
+    out.start(("analyses", "token_record"))
     for record in source.records("records"):
-        if record.cells["lex.base"]:
-            ccpl_write(record, out, build_token(record.cells))
-        elif record.cells["parse_error"]:
-            ccpl_broken(record, out)
-        else:
-            for chunk in json.loads(record.cells["chunk"] or "[]"):
-                for token in ccpl_nodes(chunk):
-                    ccpl_write(record, out, token)
+        token = build_token(record.cells)
+        orth = children(token, "orth")
+        out.write(
+            text(orth[0]) if orth else "",
+            record,
+            "tok.orth",
+            (json_text(children(token, "lex")), json_text(token)),
+        )
 
 
 def kaikki(source: RawSource, out: WordTable) -> None:
