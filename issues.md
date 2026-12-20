@@ -3648,7 +3648,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-120 — `word_extraction/wordnet.py`
 
-- [ ] Wydzielić ekstraktor plWordNet (`word_extraction.py:639-709`) do
+- [x] Wydzielić ekstraktor plWordNet (`word_extraction.py:639-709`) do
   `src/polmorfex/pipeline/word_extraction/wordnet.py`.
 
 Zależności — REF-116, REF-115.
