@@ -1197,7 +1197,7 @@ podklasach z REF-22.
 
 #### REF-22 — `readers/lexical.py` (1299 linii)
 
-- [ ] Podzielić na pakiet `readers/lexical/`.
+- [x] Podzielić na pakiet `readers/lexical/`.
 
 To największy plik w projekcie; zawiera 23 klasy czytników i dataclass `SourceInput`, 10 stałych
 Kaikki, 6 stałych PLWN, 3 stałe UW, 5 stałych parserów i ok. 45 funkcji.
