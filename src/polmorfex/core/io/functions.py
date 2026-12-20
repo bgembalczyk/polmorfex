@@ -176,8 +176,10 @@ def read_key_value_map(
     }
 
 
-def load_lemma_masks(words_path: Path) -> dict[str, int]:
-    """Map words that lemma sources list as lemmas to those sources."""
+def load_words_and_lemma_masks(
+    words_path: Path,
+) -> tuple[frozenset[str], dict[str, int]]:
+    """Read all words and accepted lemma masks in one pass."""
     if not words_path.is_file():
         msg = (
             f"Required input stage file not found: {words_path}. "
@@ -185,11 +187,19 @@ def load_lemma_masks(words_path: Path) -> dict[str, int]:
         )
         raise FileNotFoundError(msg)
     accepted = sum(LEMMA_SOURCES)
+    words: set[str] = set()
     masks: dict[str, int] = {}
     for word, listed in read_columns(words_path, ("word", "lemma_in")):
+        words.add(word)
         mask = mask_from_csv(listed) & accepted
         if mask:
             masks[word] = mask
+    return frozenset(words), masks
+
+
+def load_lemma_masks(words_path: Path) -> dict[str, int]:
+    """Map words that lemma sources list as lemmas to those sources."""
+    _, masks = load_words_and_lemma_masks(words_path)
     return masks
 
 

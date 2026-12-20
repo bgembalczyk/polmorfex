@@ -30,6 +30,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.core.io import TableInfo
+    from polmorfex.readers import Entry
 
 
 @dataclass(frozen=True, slots=True)
@@ -132,3 +133,14 @@ class RunSummary:
     relations: dict[str, object]
     elapsed_seconds: float
     workers: int
+
+
+@dataclass(frozen=True, slots=True)
+class UnifiedWorkerChunk:
+    """Outputs produced by one worker in the unified Stage 02 scan."""
+
+    source_id: str
+    inflection_spill: Path | None
+    morphynet_rows: list[tuple[str, ...]]
+    wfn_links: list[Pair]
+    affix_entries: list[Entry]

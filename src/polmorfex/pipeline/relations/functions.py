@@ -161,10 +161,74 @@ def merge(directory: Path, public: frozenset[str], bucket: int) -> Path:
 rows = read_part_rows
 
 
+def merge_relation_buckets(
+    tmp: Path,
+    opts: WordRelationsOptions,
+    words: frozenset[str],
+    public: frozenset[str],
+    workers: int,
+) -> Relations:
+    """Merge spilled relation buckets and write ``relations.tsv``."""
+    output_dir = opts.output_dir
+    sample_modulus = opts.relation_sample_modulus
+    unrelated = set(words)
+    kinds: Counter[str] = Counter()
+    per_source: Counter[str] = Counter()
+    outside: Outside = []
+    parts = list(
+        parallel_map(
+            partial(merge, tmp, public), list(range(BUCKETS)), workers
+        )
+    )
+    with ExitStack() as stack:
+        path = output_dir / RELATIONS_FILENAME
+        table = SampledTsvWriter(
+            stack,
+            (path, sample_path_of(path)),
+            RELATION_COLUMNS,
+            public_sources=0,
+        )
+        for row, shown in heapq.merge(*map(rows, parts), key=itemgetter(0)):
+            values = tuple(row.split("\t"))
+            word, other, relation, sources, _ = values
+            shown_sources, shown_detail = shown.split("\t")
+            sampled = in_canary_sample(word, sample_modulus)
+            if word not in words or other not in words:
+                public_values = (
+                    [word, other, relation, shown_sources, shown_detail]
+                    if shown_sources
+                    else None
+                )
+                outside.append((values, public_values, sampled))
+                continue
+            public_row = (
+                f"{word}\t{other}\t{relation}\t{shown_sources}\t{shown_detail}"
+                if shown_sources
+                else None
+            )
+            table.write_raw_public(row, public_row, sampled=sampled, key=word)
+            unrelated.discard(word)
+            unrelated.discard(other)
+            kinds[relation] += 1
+            per_source.update(sources.split(","))
+    return Relations(
+        table.summary(output_dir),
+        {
+            "words": len(words),
+            "words_with_relation": len(words) - len(unrelated),
+            "per_relation": dict(sorted(kinds.items())),
+            "per_source": dict(sorted(per_source.items())),
+        },
+        outside,
+    )
+
+
 def build_relations(
     opts: WordRelationsOptions,
     words_path: Path,
     workers: int,
+    *,
+    words: frozenset[str] | None = None,
 ) -> Relations:
     """Write ``relations.tsv`` for the words of Stage 01."""
     output_dir = opts.output_dir
@@ -183,60 +247,24 @@ def build_relations(
         source_ids=RELATION_SOURCES,
     )
     public = public_source_ids(opts.sources_dir)
-    words = read_column_set(words_path, "word")
-    unrelated = set(words)
-    kinds: Counter[str] = Counter()
-    per_source: Counter[str] = Counter()
-    outside: Outside = []
+    accepted_words = (
+        frozenset(read_column_set(words_path, "word"))
+        if words is None
+        else words
+    )
     with tempfile.TemporaryDirectory(dir=output_dir) as name:
         tmp = Path(name)
         for _ in parallel_map(
             partial(spill, tmp), list(enumerate(inputs)), workers
         ):
             pass
-        parts = list(
-            parallel_map(
-                partial(merge, tmp, public), list(range(BUCKETS)), workers
-            )
+        return merge_relation_buckets(
+            tmp,
+            opts,
+            accepted_words,
+            public,
+            workers,
         )
-        with ExitStack() as stack:
-            path = output_dir / RELATIONS_FILENAME
-            table = SampledTsvWriter(
-                stack,
-                (path, sample_path_of(path)),
-                RELATION_COLUMNS,
-                public_sources=0,
-            )
-            for row, shown in heapq.merge(
-                *map(rows, parts), key=itemgetter(0)
-            ):
-                values = tuple(row.split("\t"))
-                word, other, relation, sources, _ = values
-                shown_sources, shown_detail = shown.split("\t")
-                public_values = (
-                    [word, other, relation, shown_sources, shown_detail]
-                    if shown_sources
-                    else None
-                )
-                sampled = in_canary_sample(word, opts.relation_sample_modulus)
-                if word not in words or other not in words:
-                    outside.append((values, public_values, sampled))
-                    continue
-                table.write_public(values, public_values, sampled=sampled)
-                unrelated.discard(word)
-                unrelated.discard(other)
-                kinds[relation] += 1
-                per_source.update(sources.split(","))
-    return Relations(
-        table.summary(output_dir),
-        {
-            "words": len(words),
-            "words_with_relation": len(words) - len(unrelated),
-            "per_relation": dict(sorted(kinds.items())),
-            "per_source": dict(sorted(per_source.items())),
-        },
-        outside,
-    )
 
 
 def write_outside_log(output_dir: Path, outside: Outside) -> dict[str, object]:

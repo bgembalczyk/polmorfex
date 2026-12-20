@@ -15,6 +15,7 @@ from polmorfex.core.io.context_managers import (
 from polmorfex.core.io.decorators import atomic_stage
 from polmorfex.core.io.functions import (
     load_lemma_masks,
+    load_words_and_lemma_masks,
     open_tsv,
     prepare_output_dir,
     read_column_set,
@@ -56,6 +57,7 @@ __all__ = [
     "TsvSampling",
     "atomic_stage",
     "load_lemma_masks",
+    "load_words_and_lemma_masks",
     "locked_roots",
     "open_tsv",
     "pending_directory",
