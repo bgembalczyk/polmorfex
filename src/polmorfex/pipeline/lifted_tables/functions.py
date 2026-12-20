@@ -1,25 +1,30 @@
 """Functions of the ``lifted_tables`` stage."""
 
 import json
-from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, NoReturn
+
+from polmorfex.pipeline.lifted_tables.constants import (
+    ESCAPED_KEY,
+    FEATURE_SEPARATOR,
+    FEATURES_KEY,
+    GROUP_SEPARATOR,
+    KORBA_ATTRIBUTES,
+    KORBA_CHILDREN,
+    LABEL_VALUES,
+    LABELLED_KEY,
+    LISTS_KEY,
+    OBJECTS_KEY,
+    OBSERVATORIUM_LABELS,
+    OBSERVATORIUM_SKIP,
+    SEPARATOR,
+    UD_FEATURES,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
-SEPARATOR = "."
-GROUP_SEPARATOR = "||"
-FEATURE_SEPARATOR = "|"
-LISTS_KEY = "list_columns"
-OBJECTS_KEY = "object_columns"
-FEATURES_KEY = "feature_columns"
-LABELLED_KEY = "labelled_columns"
-LABEL_VALUES = ("text", "html")
-ESCAPED_KEY = "escaped_columns"
-
-type Keys = dict[str, tuple[str, ...]]
-type Splitter = Callable[[dict[str, str]], dict[str, str]]
+    from polmorfex.pipeline.types import Keys, Splitter
 
 
 def json_text(value: object) -> str:
@@ -449,88 +454,6 @@ def join_object(cells: dict[str, str], name: str, keys: Sequence[str]) -> str:
         }
     )
 
-
-XML_NS = "{http://www.w3.org/XML/1998/namespace}"
-NKJP_NS = "{http://www.nkjp.pl/ns/1.0}"
-KORBA_ATTRIBUTES = (
-    f"{XML_NS}id",
-    "corresp",
-    f"{NKJP_NS}nps",
-    f"{NKJP_NS}rejected",
-    f"{NKJP_NS}manual",
-    "n",
-    "type",
-)
-KORBA_CHILDREN = ("tag", "attributes", "text", "tail", "children")
-
-OBSERVATORIUM_LABELS = (
-    "Hasło opublikowane",
-    "Opracowanie hasła",
-    "Zgłoszenie hasła",
-    "Hasło zgłoszone",
-    "Odsyłacze",
-    "Informacje dodatkowe",
-    "Informacja o pochodzeniu jednostki",
-    "Hasło zaktualizowane",
-    "Aktualizacja hasła",
-    "Informacje pozajęzykowe",
-    "Informacja o rodzimości/obcości jednostki",
-    "Informacja słowotwórcza",
-    "Wymowa",
-    "Warianty",
-    "Informacja o przyczynie umieszczenia jednostki w słowniku",
-    "Informacja gramatyczna",
-    "Informacja o wartościowaniu",
-    "Informacja o typie kontaktu",
-    "Informacja frazeologiczna",
-    "Informacja o wartości ekspresywnej jednostki",
-    "Kolokacje",
-    "Przykłady użycia",
-)
-
-# The columns ``label.value`` of the fields that are accepted but not
-# kept, as Stage 00c reads only the headword.
-OBSERVATORIUM_SKIP = tuple(
-    f"{label}.text"
-    for label in (
-        "Hasło opublikowane",
-        "Opracowanie hasła",
-        "Zgłoszenie hasła",
-        "Hasło zgłoszone",
-        "Hasło zaktualizowane",
-        "Aktualizacja hasła",
-        "Wymowa",
-        "Informacja o wartościowaniu",
-        "Informacja o typie kontaktu",
-        "Kolokacje",
-        "Przykłady użycia",
-    )
-)
-
-UD_FEATURES = (
-    "AdpType",
-    "Animacy",
-    "Aspect",
-    "Case",
-    "Clitic",
-    "ConjType",
-    "Degree",
-    "Gender",
-    "Mood",
-    "Number",
-    "Number[psor]",
-    "NumForm",
-    "NumType",
-    "Person",
-    "Poss",
-    "PrepCase",
-    "PronType",
-    "Tense",
-    "Variant",
-    "VerbForm",
-    "VerbType",
-    "Voice",
-)
 
 KAIKKI_EN_LISTS: Keys = {
     "antonyms": ("word", "source", "tags"),

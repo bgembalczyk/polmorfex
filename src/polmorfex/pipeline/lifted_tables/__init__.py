@@ -35,22 +35,15 @@ refused. ``describe`` gives what Stage 00c needs to
 join the columns back, innermost first.
 """
 
-from polmorfex.pipeline.lifted_tables.functions import (
+from polmorfex.pipeline.lifted_tables.constants import (
     ESCAPED_KEY,
     FEATURE_SEPARATOR,
     FEATURES_KEY,
     GROUP_SEPARATOR,
-    KAIKKI_EN_DROP,
-    KAIKKI_EN_LISTS,
-    KAIKKI_EN_SKIP,
-    KAIKKI_PL_DROP,
-    KAIKKI_PL_LISTS,
-    KAIKKI_PL_SKIP,
     KORBA_ATTRIBUTES,
     KORBA_CHILDREN,
     LABEL_VALUES,
     LABELLED_KEY,
-    LIFTS,
     LISTS_KEY,
     NKJP_NS,
     OBSERVATORIUM_LABELS,
@@ -58,9 +51,16 @@ from polmorfex.pipeline.lifted_tables.functions import (
     SEPARATOR,
     UD_FEATURES,
     XML_NS,
-    Keys,
+)
+from polmorfex.pipeline.lifted_tables.functions import (
+    KAIKKI_EN_DROP,
+    KAIKKI_EN_LISTS,
+    KAIKKI_EN_SKIP,
+    KAIKKI_PL_DROP,
+    KAIKKI_PL_LISTS,
+    KAIKKI_PL_SKIP,
+    LIFTS,
     Lift,
-    Splitter,
     check_labelled,
     escape,
     join_cells,
@@ -106,9 +106,7 @@ __all__ = [
     "SEPARATOR",
     "UD_FEATURES",
     "XML_NS",
-    "Keys",
     "Lift",
-    "Splitter",
     "check_labelled",
     "escape",
     "join_cells",

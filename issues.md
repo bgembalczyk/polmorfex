@@ -3177,7 +3177,17 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-99 — `lifted_tables/constants.py`
 
-- [ ] Wydzielić stałe do `src/polmorfex/pipeline/lifted_tables/constants.py`.
+- [x] Wydzielić stałe do `src/polmorfex/pipeline/lifted_tables/constants.py`.
+  (Wykonano 2026-12-20: dziewięć stałych ogólnych (`SEPARATOR`..`ESCAPED_KEY`)
+  i siedem stałych pojedynczych źródeł (`XML_NS`, `NKJP_NS`,
+  `KORBA_ATTRIBUTES`, `KORBA_CHILDREN`, `OBSERVATORIUM_LABELS`,
+  `OBSERVATORIUM_SKIP`, `UD_FEATURES`) przeniesione bez zmian wartości;
+  `functions.py` importuje je z `constants.py`, a `__init__.py` re-eksportuje
+  je pod nowym adresem (z `SEPARATOR` dla `manual_segmentations`). Aliasy
+  `Keys` i `Splitter` przeniesione do `pipeline/types.py` (konwencja
+  `1cc89e9`) i zniknęły z `__all__` pakietu (nikt ich spoza pakietu nie
+  używa). Tablice Kaikki zostają w `functions.py` do REF-100. ruff,
+  mypy --strict (222 plików) i 295 testów czyste.)
 
 Zależności — REF-98.
 
