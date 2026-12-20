@@ -10,6 +10,8 @@ if TYPE_CHECKING:
 
     from polmorfex.core.io import TableInfo
     from polmorfex.pipeline.relation_partition import DerivMeta
+    from polmorfex.pipeline.word_extraction.raw_source import RawSource
+    from polmorfex.pipeline.word_extraction.word_table import WordTable
     from polmorfex.readers import Entry
 
 type Chain = tuple[int, int, tuple[str, ...]]  # start, end, stems+interfixes
@@ -85,3 +87,7 @@ type RowAdapter = Callable[[Row], Iterator[Entry]]
 # Lifted tables types
 type Keys = dict[str, tuple[str, ...]]
 type Splitter = Callable[[dict[str, str]], dict[str, str]]
+
+
+# Word extraction types
+type Extractor = Callable[[RawSource, WordTable], None]
