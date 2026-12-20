@@ -5,7 +5,6 @@ import json
 import re
 import time
 from contextlib import ExitStack
-from dataclasses import dataclass
 from functools import partial
 from itertools import groupby
 from pathlib import Path
@@ -15,40 +14,26 @@ from typing import TYPE_CHECKING, Any
 import yaml
 
 from polmorfex.core.functions import split_tsv_line
-from polmorfex.core.io import (
-    SampledTsvWriter,
-    atomic_stage,
-    write_summary_yaml,
-)
+from polmorfex.core.io import atomic_stage, write_summary_yaml
 from polmorfex.core.parallel import parallel_map, worker_count
-from polmorfex.core.paths import (
-    DEFAULT_RAW_SOURCES_DIR,
-    DEFAULT_SOURCE_WORDS_DIR,
-    DEFAULT_SOURCES_DIR,
-    SOURCE_WORDS_DIRNAME,
-    SUMMARY_FILENAME,
-)
-from polmorfex.core.sampling import in_canary_sample
+from polmorfex.core.paths import SOURCE_WORDS_DIRNAME, SUMMARY_FILENAME
 from polmorfex.core.source_flags import public_source_ids, require_supported
-from polmorfex.readers import READERS_BY_ID
+from polmorfex.pipeline.source_words.constants import (
+    BASE_COLUMNS,
+    ESCAPE,
+    TOKEN,
+)
+from polmorfex.pipeline.source_words.dataclasses import (
+    RawSource,
+    Record,
+    SourceWordsOptions,
+    SourceWordsResult,
+)
+from polmorfex.pipeline.source_words.word_table import WordTable
 from polmorfex.readers.texts import wordpress_tokens
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterator, Sequence
-
-ESCAPE = re.compile(r'[\x00-\x1f"\\]')
-TOKEN = re.compile(
-    r"https?://\S+|www\.\S+|@\w+|\S*\w\*\w\S*|\w+(?:[-'\u2019]\w+)*|[^\w\s]+"
-)
-BASE_COLUMNS = (
-    "word",
-    "source_file",
-    "source_table",
-    "source_row",
-    "source_field",
-)
-SAMPLE_MODULUS = 300
-XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 
 
 def escape(value: str) -> str:
@@ -83,74 +68,6 @@ def cell_value(raw: str, *, json_cell: bool) -> str:
     return value if isinstance(value, str) else ""
 
 
-@dataclass(frozen=True, slots=True)
-class SourceWordsOptions:
-    """Paths and optional source IDs for Stage 00b."""
-
-    raw_dir: Path = DEFAULT_RAW_SOURCES_DIR
-    sources_dir: Path = DEFAULT_SOURCES_DIR
-    output_dir: Path = DEFAULT_SOURCE_WORDS_DIR
-    sources: tuple[str, ...] = ()
-    workers: int | None = None
-
-
-@dataclass(frozen=True, slots=True)
-class SourceWordsResult:
-    """Summary of the exported word tables."""
-
-    summary_path: Path
-    sources: int
-    records: int
-    elapsed_seconds: float
-
-
-@dataclass(frozen=True, slots=True)
-class Record:
-    """One row of a raw source table."""
-
-    file: str
-    table: str
-    number: int
-    cells: dict[str, str]
-
-
-@dataclass(frozen=True, slots=True)
-class RawSource:
-    """The raw export of one source, read from its files."""
-
-    root: Path
-    source: str
-    files: dict[str, dict[str, dict[str, Any]]]
-
-    def columns(self, table: str) -> tuple[str, ...]:
-        """Return the column names of ``table`` across all files."""
-        return tuple(
-            dict.fromkeys(
-                name
-                for tables in self.files.values()
-                if table in tables
-                for name in tables[table]["columns"]
-                if name != "dataset"
-            )
-        )
-
-    def records(self, table: str) -> Iterator[Record]:
-        """Yield the records of ``table``, files in the source order."""
-        order = READERS_BY_ID[self.source].files
-        files = sorted(
-            self.files,
-            key=lambda file: (
-                order.index(file) if file in order else len(order)
-            ),
-        )
-        for file in files:
-            tables = self.files[file]
-            if table not in tables:
-                continue
-            path = self.root / tables[table]["path"]
-            yield from read_raw_records(path, file, table, tables[table])
-
-
 def read_raw_records(
     path: Path, file: str, table: str, summary: dict[str, Any]
 ) -> Iterator[Record]:
@@ -181,64 +98,6 @@ def read_raw_records(
             for number, line in enumerate(handle, start=1):
                 cells = dict(zip(header, split_tsv_line(line), strict=True))
                 yield Record(file, table, number, cells)
-
-
-class WordTable:
-    """Write one source-specific TSV and its licensed sample."""
-
-    def __init__(
-        self, stack: ExitStack, directory: Path, source: str, *, public: bool
-    ) -> None:
-        """Set up the lazily started word table of one source."""
-        self.stack = stack
-        self.directory = directory
-        self.source = source
-        self.public = public
-        self.table: SampledTsvWriter | None = None
-
-    def start(self, columns: Sequence[str]) -> None:
-        """Open the table with the given native ``columns``."""
-        names = (*BASE_COLUMNS, *columns, "dataset")
-        if len(set(names)) != len(names):
-            msg = f"Duplicate Stage 00b column in {self.source}: {names}"
-            raise ValueError(msg)
-        self.table = SampledTsvWriter(
-            self.stack,
-            (
-                self.directory / "words.tsv",
-                self.directory / "sample_words.tsv",
-            ),
-            names,
-            public_sources=0,
-        )
-
-    def write(
-        self, word: str, record: Record, field: str, values: Sequence[str]
-    ) -> None:
-        """Write a ``word`` of ``record`` with its field and values."""
-        assert self.table is not None  # noqa: S101
-        cells = (
-            escape(word),
-            escape(record.file),
-            record.table,
-            str(record.number),
-            field,
-            *values,
-            self.source,
-        )
-        if len(cells) != len(self.table.columns):
-            msg = f"Incorrect Stage 00b row width for {self.source}: {field}"
-            raise ValueError(msg)
-        public = None
-        if self.public:
-            public = list(cells)
-            if len(self.table.sample_columns) > len(cells):
-                public.append(self.source)
-        self.table.write_public(
-            cells,
-            public,
-            sampled=in_canary_sample(cells[0], SAMPLE_MODULUS),
-        )
 
 
 def native_names(columns: Sequence[str]) -> tuple[str, ...]:
