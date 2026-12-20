@@ -1514,6 +1514,112 @@ Analiza (stan `HEAD` po `250a4f5`, `subcommands.py` ma 375 linii):
 - Wiki: jeśli `agents/wiki/` opisuje układ `cli/`, uzupełnić (osobny
   commit przez `git -C agents`).
 
+### REF-29 — `positive_int` z `cli/helpers.py` do `cli/types.py`
+
+Zgłoszone przez użytkownika 2026-12-20 w trakcie ręcznego przeglądu kodu.
+Zrobić **po REF-27** (REF-27 tworzy `cli/types.py`).
+
+- [ ] Przenieść `positive_int` z `src/polmorfex/cli/helpers.py` do
+  `src/polmorfex/cli/types.py`.
+
+Analiza (stan `HEAD` po `df7c03f`):
+
+- `positive_int` to nie alias typu, tylko wywoływalny obiekt:
+  `positive_int = partial(int_in_range, low=1)` (`helpers.py:22`), używany
+  jako `type=` w `argparse`. Polecenie użytkownika jest jednoznaczne
+  (`types.py`), więc go wykonujemy; nazwa modułu pasuje tu tylko
+  w sensie „typ argumentu `argparse`”.
+- Zależność: `positive_int` wywołuje `int_in_range` z tego samego pliku.
+  Są dwie drogi, do wyboru przy pracy:
+  1. Przenieść do `types.py` oba: `int_in_range` i `positive_int`
+     (czysta para, zero importów z `helpers.py`). **Zalecane**, bo
+     `helpers.py` importuje `polmorfex.pipeline.runner`, a `types.py`
+     nie powinien go ciągnąć.
+  2. Przenieść tylko `positive_int` i zaimportować `int_in_range` z
+     `helpers.py`; to zostawia w `types.py` import ciężkiego modułu.
+- Użytkownicy `positive_int` (stan `df7c03f`): `cli/arguments.py:6,82`
+  oraz `cli/subcommands.py:33,107,372`. W `helpers.py` zostaje tylko
+  `chosen_sources` (importowany w `cli/commands.py` i `cli/__init__.py`).
+  Zmienić te importy na `polmorfex.cli.types`. Sprawdzić
+  `grep -rn "positive_int\|int_in_range" src tests` przed zmianą.
+- Do zachowania: komunikaty błędów `argparse` bez zmian (`invalid
+  integer: ...`, `... is out of range`) i zakres `--workers`.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src
+  tests`, `pytest`.
+
+### REF-30 — czytelność `segmentation_summary` i `segmentation_result` (etap 03b)
+
+Zgłoszone przez użytkownika 2026-12-20 w trakcie ręcznego przeglądu kodu.
+Użytkownik nie ma gotowego rozwiązania; **przed kodem wybrać wariant**
+(patrz „Do rozstrzygnięcia”).
+
+- [ ] Uprościć `segmentation_summary` i `segmentation_result` w
+  `src/polmorfex/pipeline/derivational_segmentation/functions.py`, tak
+  żeby nie zwracały dużych, trudnych do przeczytania obiektów.
+
+Analiza (stan `HEAD` po `df7c03f`; `functions.py:392` i `:435`):
+
+- `segmentation_summary(ctx)` (ok. 40 linii) buduje jeden zagnieżdżony
+  `dict[str, object]` do `SUMMARY.yaml`: ok. 10 kluczy najwyższego
+  poziomu, w tym sekcja `tables` o 11 pozycjach. Wewnątrz jest też
+  14-wierszowy opis prozą wpisany w literał słownika, a wartości mieszają
+  liczby, liczniki i podsumowania tabel. Typ wyniku `dict[str, object]`
+  nic nie mówi o zawartości, a `mypy` nie sprawdzi kluczy.
+- `segmentation_result(ctx, elapsed)` (ok. 20 linii) tworzy
+  `DerivationalSegmentationResult` o 14 polach (3 ścieżki TSV, 3 liczby
+  słów, 4 słowniki liczników, `morphs`, `summary_path`, czas). Te same
+  liczniki są także w `SUMMARY.yaml`, więc obie funkcje wyciągają
+  z `ctx` to samo dwa razy.
+- Obie przyjmują cały `SegmentationContext` (10 pól:
+  `out`, `summary_path`, `tables`, `alternations`, `wfn_bases`,
+  `deferred`, `morph_counts`, `morph_summaries`, `interfixes_summary`,
+  `counts`), który istnieje tylko po to, żeby te dwie funkcje go
+  dostały (`dataclasses.py:98`). Funkcja `segment_derivations` składa
+  go na końcu ze zmiennych lokalnych.
+- Wynik jest używany w trzech miejscach: `cli/commands.py:196`
+  (`cmd_segment_derivations` czyta 11 pól, żeby wypisać podsumowanie),
+  `pipeline/runner/dataclasses.py:73` (tylko typ) i
+  `tests/test_derivational_segmentation.py`. Zmiana pól wyniku dotyka
+  więc CLI i testów, a zmiana kluczy `SUMMARY.yaml` dotyka konsumentów
+  tego pliku i może zmienić bajty wyniku etapu.
+- Podobny układ mają też `compound_summary` / `compound_detection_result`
+  (`compound_detection/functions.py:533,562`) i `inflection_summary`
+  (z `# noqa: PLR0913`, `inflectional_segmentation/functions.py:880`) /
+  `inflection_result`. Wybrane tu rozwiązanie warto potem rozważyć dla
+  nich (osobne issue, nie w tej sesji).
+
+Do rozstrzygnięcia (warianty, od najmniejszej do największej zmiany):
+
+  1. **Podział na sekcje.** `segmentation_summary` składa wynik z kilku
+     małych funkcji (`words_section`, `linguistic_section`,
+     `tables_section`), a opis prozą idzie do stałej w `constants.py`.
+     Typy i wynik bez zmian; `SUMMARY.yaml` identyczny bajt w bajt.
+     Najbezpieczniejszy; nie zmniejsza liczby pól wyniku.
+  2. **Typowane podsumowanie.** Zamiast `dict[str, object]` zwracać
+     małe dataclassy (`WordCounts`, `TableSummaries`), a słownik do YAML
+     robić jednym `asdict`/`to_mapping`. `SegmentationCounts` już istnieje
+     i jest współdzielony przez summary i result; rozszerzyć go zamiast
+     powtarzać liczniki. Wynik `DerivationalSegmentationResult` może
+     wtedy zawierać `counts: SegmentationCounts` zamiast 6 osobnych pól.
+  3. **Bez `SegmentationContext`.** Funkcje przyjmują tylko to, czego
+     używają (np. `counts`, `tables`, `deferred`), a kontekst znika.
+     Można łączyć z 1 lub 2.
+
+  Wstępne zalecenie (do potwierdzenia przez użytkownika): zacząć od 1 +
+  3 jako jednej sesji (bez zmian wyniku), a 2 zostawić na osobną sesję po
+  przeglądzie, bo zmienia pola publicznego wyniku i CLI.
+
+- Do zachowania: `SUMMARY.yaml` etapu 03b i wszystkie jego tabele
+  identyczne bajt w bajt (`cmp` przed i po na wyniku `segment-derivations`
+  dla pełnych danych albo na danych testowych); wyjście
+  `cmd_segment_derivations` bez zmian. Przy wariancie 2 zmiana pól
+  wyniku wymaga aktualizacji CLI i testów w tej samej sesji.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src
+  tests`, `pytest`. Etap 03b można uruchomić osobno, nie trzeba całego
+  potoku.
+- Wiki: jeśli `agents/wiki/` opisuje strukturę `SUMMARY.yaml` etapu 03b,
+  uzupełnić (osobny commit przez `git -C agents`).
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
