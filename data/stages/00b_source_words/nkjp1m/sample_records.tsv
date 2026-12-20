@@ -5,7 +5,6 @@ sentence	token_index	cposes	lemmas	nps	poses	tags	tokens	dataset	sources
 1374	34	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
 1527	23	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
 2395	13	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m	nkjp1m
-3083	1	"Punct"	"-"	false	"interp"	"interp"	"-"	nkjp1m	nkjp1m
 3422	1	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"Podstawowym"	nkjp1m	nkjp1m
 4039	4	"V"	"kontrolować"	false	"ppas"	"ppas:sg:gen:n:imperf:aff"	"kontrolowanego"	nkjp1m	nkjp1m
 4057	17	"V"	"zniszczyć"	false	"fin"	"fin:sg:ter:perf"	"zniszczy"	nkjp1m	nkjp1m
@@ -21,8 +20,8 @@ sentence	token_index	cposes	lemmas	nps	poses	tags	tokens	dataset	sources
 10989	4	"V"	"znajdować"	false	"pact"	"pact:sg:gen:m3:imperf:aff"	"znajdującego"	nkjp1m	nkjp1m
 11210	7	"V"	"znajdować"	false	"pact"	"pact:sg:gen:n:imperf:aff"	"znajdującego"	nkjp1m	nkjp1m
 12127	15	"V"	"zakupić"	false	"praet"	"praet:sg:m1:perf"	"zakupił"	nkjp1m	nkjp1m
+12635	7	"V"	"odsiedzieć"	false	"ger"	"ger:sg:gen:n:perf:aff"	"odsiedzenia"	nkjp1m	nkjp1m
 13224	11	"V"	"znajdować"	false	"pact"	"pact:sg:gen:m3:imperf:aff"	"znajdującego"	nkjp1m	nkjp1m
-13586	8	"Punct"	"-"	false	"interp"	"interp"	"-"	nkjp1m	nkjp1m
 14005	1	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:n:pos"	"Podstawowym"	nkjp1m	nkjp1m
 14038	2	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
 15070	6	"V"	"zniszczyć"	false	"fin"	"fin:sg:ter:perf"	"zniszczy"	nkjp1m	nkjp1m
@@ -75,7 +74,6 @@ sentence	token_index	cposes	lemmas	nps	poses	tags	tokens	dataset	sources
 61096	2	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m	nkjp1m
 61998	7	"V"	"zakupić"	false	"praet"	"praet:sg:m1:perf"	"zakupił"	nkjp1m	nkjp1m
 62828	9	"A"	"niegodny"	false	"adj"	"adj:pl:gen:f:pos"	"niegodnych"	nkjp1m	nkjp1m
-63077	1	"Punct"	"-"	false	"interp"	"interp"	"-"	nkjp1m	nkjp1m
 63137	12	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
 64414	12	"V"	"zakupić"	false	"praet"	"praet:sg:m1:perf"	"zakupił"	nkjp1m	nkjp1m
 67768	5	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
@@ -89,13 +87,15 @@ sentence	token_index	cposes	lemmas	nps	poses	tags	tokens	dataset	sources
 74522	8	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m	nkjp1m
 76786	16	"N"	"scenograf"	false	"subst"	"subst:pl:dat:m1"	"scenografom"	nkjp1m	nkjp1m
 76787	28	"V"	"powątpiewać"	false	"inf"	"inf:imperf"	"powątpiewać"	nkjp1m	nkjp1m
+77757	12	"V"	"przywiązywać"	false	"fin"	"fin:pl:ter:imperf"	"przywiązują"	nkjp1m	nkjp1m
 77788	2	"A"	"dyżurny"	false	"adj"	"adj:sg:nom:f:pos"	"dyżurna"	nkjp1m	nkjp1m
+77835	29	"V"	"przywiązywać"	false	"fin"	"fin:pl:ter:imperf"	"przywiązują"	nkjp1m	nkjp1m
 78174	1	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:n:pos"	"Podstawowym"	nkjp1m	nkjp1m
 78421	8	"V"	"kontrolować"	false	"ppas"	"ppas:sg:gen:m3:imperf:aff"	"kontrolowanego"	nkjp1m	nkjp1m
-78464	14	"Punct"	"-"	false	"interp"	"interp"	"-"	nkjp1m	nkjp1m
 80173	10	"X"	"nota"	false	"xxx"	"xxx"	"nota"	nkjp1m	nkjp1m
 82202	2	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
 82204	9	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
+82890	5	"V"	"przywiązywać"	false	"fin"	"fin:pl:ter:imperf"	"przywiązują"	nkjp1m	nkjp1m
 82890	11	"V"	"przywiązywać"	false	"fin"	"fin:pl:ter:imperf"	"przywiązują"	nkjp1m	nkjp1m
 82990	1	"V"	"zwiększać"	false	"impt"	"impt:pl:pri:imperf"	"zwiększajmy"	nkjp1m	nkjp1m
 82990	2	"V"	"zwiększać"	false	"impt"	"impt:pl:pri:imperf"	"zwiększajmy"	nkjp1m	nkjp1m

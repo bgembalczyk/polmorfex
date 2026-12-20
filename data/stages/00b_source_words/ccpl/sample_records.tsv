@@ -11,7 +11,6 @@ orth	lex.base	lex.ctag	segments	ns	dataset	sources
 "calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
 "calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
 "calowy"	["calowy"]	["adj:sg:acc:m3:pos"]	[]	false	ccpl	ccpl
-"-"	["-"]	["interp"]	[]	false	ccpl	ccpl
 "bylo"	["bylo"]	["praet"]	[]	false	ccpl	ccpl
 "calowy"	["calowy"]	["adj:sg:acc:m3:pos"]	[]	false	ccpl	ccpl
 "calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
@@ -31,10 +30,13 @@ orth	lex.base	lex.ctag	segments	ns	dataset	sources
 "Rysuj"	["rysować"]	["impt:sg:sec:imperf"]	[]	false	ccpl	ccpl
 "unikam"	["unikać"]	["fin:sg:pri:imperf"]	[]	false	ccpl	ccpl
 "dziadek"	["dziadek"]	["subst:sg:nom:m1"]	[]	false	ccpl	ccpl
+"rozświetlacz"	["rozświetlacz"]	["subst:sg:acc:m3"]	[]	false	ccpl	ccpl
+"rozświetlacz"	["rozświetlacz"]	["subst:sg:acc:m3"]	[]	false	ccpl	ccpl
 "OBCYMI"	["obcy"]	["adj:pl:inst:m3:pos"]	[]	true	ccpl	ccpl
 "wycisnę"	["wycisnąć"]	["fin:sg:pri:perf"]	[]	true	ccpl	ccpl
 "Rysuj"	["rysować"]	["impt:sg:sec:imperf"]	[]	false	ccpl	ccpl
 "wartą"	["wart"]	["adj:sg:inst:f:pos"]	[]	false	ccpl	ccpl
+"rozświetlacz"	["rozświetlacz"]	["subst:sg:acc:m2"]	[]	false	ccpl	ccpl
 "rozświetlacz"	["rozświetlacz"]	["subst:sg:nom:m3"]	[]	false	ccpl	ccpl
 "zgadzało"	["zgadzać"]	["praet:sg:n:imperf"]	[]	false	ccpl	ccpl
 "wciska"	["wciskać"]	["fin:sg:ter:imperf"]	[]	false	ccpl	ccpl
@@ -46,7 +48,6 @@ orth	lex.base	lex.ctag	segments	ns	dataset	sources
 "okradane"	["okradać"]	["ppas:sg:nom:n:imperf:aff"]	[]	true	ccpl	ccpl
 "Rozświetlacz"	["rozświetlacz"]	["subst:sg:nom:m3"]	[]	false	ccpl	ccpl
 "wycisnę"	["wycisnąć"]	["fin:sg:pri:perf"]	[]	false	ccpl	ccpl
-"-"	["-"]	["interp"]	[]	true	ccpl	ccpl
 "powolny"	["powolny"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
 "calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
 "OBCYMI"	["obcy"]	["adj:pl:inst:m3:pos"]	[]	true	ccpl	ccpl
@@ -73,7 +74,6 @@ orth	lex.base	lex.ctag	segments	ns	dataset	sources
 "calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
 "calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
 "wartą"	["warta"]	["subst:sg:inst:f"]	[]	false	ccpl	ccpl
-"-"	["-"]	["interp"]	[]	false	ccpl	ccpl
 "Rysuj"	["rysować"]	["impt:sg:sec:imperf"]	[]	false	ccpl	ccpl
 "wciska"	["wciskać"]	["fin:sg:ter:imperf"]	[]	false	ccpl	ccpl
 "calowy"	["calowy"]	["adj:sg:nom:m3:pos"]	[]	false	ccpl	ccpl
