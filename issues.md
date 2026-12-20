@@ -3081,8 +3081,13 @@ Wspólne ustalenia
 
 ### REF-95 — `token_rows.py` → pakiet `token_rows/`
 
-- [ ] Zamienić `src/polmorfex/pipeline/token_rows.py` w pakiet `src/polmorfex/pipeline/token_rows/` bez
-  dzielenia treści (jak REF-14a).
+- [x] Zamienić `src/polmorfex/pipeline/token_rows.py` w pakiet `src/polmorfex/pipeline/token_rows/` bez
+  dzielenia treści (jak REF-14a). (Wykonano 2026-12-20: `git mv` do
+  `token_rows/functions.py` bez zmian kodu, tylko konwencjonalny docstring
+  modułu zamiast przeniesionego; docstring przeniesiony do `__init__.py`
+  z re-eksportem i `__all__` (`INDEX`, `RECORD`, `SUMMARY_KEY`, `TokenRows`,
+  `refuse`); `CODE_GROUPS`: `"token_rows.py"` → `"token_rows"` w 00b, 00c
+  i 04; ruff, mypy --strict i 295 testów czyste.)
 
 - Utworzyć `token_rows/functions.py` z całą dotychczasową treścią pliku
   (bez zmian kodu) oraz `token_rows/__init__.py`, który re-eksportuje
