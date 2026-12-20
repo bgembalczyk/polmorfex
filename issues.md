@@ -1469,7 +1469,7 @@ Analiza (stan `HEAD` po `250a4f5`, `subcommands.py` ma 375 linii):
 
 | Funkcja | Linie | Komendy |
 | --- | --- | --- |
-| `add_lexicon_commands` | 73–168 (ok. 96) | `raw-sources`, `source-words`, `parse-sources`, `words`, `word-relations`, `base-lemmas` |
+| `add_lexicon_commands` | 73–168 (ok. 96) | `raw-sources`, `source-words`, `normalize-sources`, `words`, `word-relations`, `base-lemmas` |
 | `add_segmentation_commands` | 169–278 (ok. 110) | `segment-derivations`, `detect-compounds`, `segment-inflections` |
 | `add_inventory_and_run_commands` | 279–375 (ok. 97) | `morph-inventory`, `run` |
 
