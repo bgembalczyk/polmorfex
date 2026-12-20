@@ -1813,9 +1813,16 @@ Analiza (stan `HEAD` po `3a50362`):
 
 Zgłoszone przez użytkownika 2026-12-20 w trakcie ręcznego przeglądu kodu.
 
-- [ ] Przenieść stałe z
+- [x] Przenieść stałe z
   `src/polmorfex/pipeline/morph_inventory/dataclasses.py` do
   `src/polmorfex/pipeline/morph_inventory/constants.py`.
+
+  Wykonane 2026-12-20: `EXAMPLE_LIMIT = 3` przeniesione do `constants.py`
+  (z komentarzem o zbieraniu przykładów przez `StreamAudit`), definicja
+  usunięta z `dataclasses.py`, stała dopisana do istniejącego importu z
+  `constants.py`. Nazwy nie zmieniano (zgodnie z uwagą — bez zgody
+  użytkownika). Bramki: `ruff check --fix`, `ruff format`,
+  `mypy --strict src tests`, `pytest` — bez błędów (294 testów).
 
 Analiza (stan `HEAD` po `1522e9d`):
 

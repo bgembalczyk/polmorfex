@@ -11,6 +11,10 @@ DEFAULT_WORD_SAMPLE_MODULUS = 1500
 DEFAULT_STEM_SAMPLE_MODULUS = 100
 
 
+# Number of examples ``StreamAudit`` keeps for each kind.
+EXAMPLE_LIMIT = 3
+
+
 WORD_MORPHS_COLUMNS = [
     "word",
     "base_lemma",
