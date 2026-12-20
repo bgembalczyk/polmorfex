@@ -20,8 +20,6 @@ from polmorfex.core.paths import (
     DERIVATIONAL_SEG_DIRNAME,
 )
 from polmorfex.core.source_flags import (
-    SourceFlag,
-    format_sources,
     public_source_mask,
 )
 
@@ -75,25 +73,8 @@ def write_deferred_tables(
     wfn_bases: list[str],
 ) -> DeferredSummaries:
     """Write deferred output tables and return their summaries."""
-    sampling = TsvSampling(public_sources, sample_modulus)
-    several_summary = sorted_out.write_several(out, sampling)
-    ambiguous_summary = sorted_out.write_ambiguous(out, sampling)
-    wfn_bases_summary = write_tsv_summary(
-        out,
-        out / "deferred" / "wfn_only_bases.tsv",
-        ["word", "sources"],
-        (
-            f"{word}\t{format_sources(SourceFlag.POLISH_WFN)}"
-            for word in wfn_bases
-        ),
-        sampling,
-    )
-    uncut_summary = sorted_out.write_uncut(out, sampling)
-    return DeferredSummaries(
-        several=several_summary,
-        ambiguous=ambiguous_summary,
-        wfn_bases=wfn_bases_summary,
-        uncut=uncut_summary,
+    return DeferredSummaries.write(
+        out, TsvSampling(public_sources, sample_modulus), sorted_out, wfn_bases
     )
 
 
@@ -198,13 +179,7 @@ def segmentation_summary(ctx: SegmentationContext) -> dict[str, object]:
         "words": {
             affix_type: table.rows for affix_type, table in tables.items()
         },
-        "pairs_used": dict(counts.segmented),
-        "linguistic": {
-            "alternations": dict(counts.linguistic),
-            "ambiguous_cuts": dict(counts.ambiguous_cuts),
-        },
-        "words_with_several_cuts": counts.words_with_several_cuts,
-        "words_with_no_cut": counts.words_with_no_cut,
+        **counts.summary_fields(),
         "wfn_only_bases": len(ctx.wfn_bases),
         "tables": {
             "prefix_segmentations": tables["prefix"].summary(ctx.out),
@@ -213,10 +188,7 @@ def segmentation_summary(ctx: SegmentationContext) -> dict[str, object]:
                 ctx.out
             ),
             "alternations": ctx.alternations.summary(ctx.out),
-            "ambiguous_cuts": ctx.deferred.ambiguous,
-            "several_cuts": ctx.deferred.several,
-            "no_cut": ctx.deferred.uncut,
-            "wfn_only_bases": ctx.deferred.wfn_bases,
+            **ctx.deferred.summary_tables(),
             **ctx.morph_summaries,
             "interfixes": ctx.interfixes_summary,
         },
@@ -270,8 +242,11 @@ def segment_derivations(
 
     # Write deferred and uncut tables
     wfn_bases = cut_sets.wfn_only_bases()
-    deferred = write_deferred_tables(
-        out, public_sources, opts.sample_modulus, sorted_out, wfn_bases
+    deferred = DeferredSummaries.write(
+        out,
+        TsvSampling(public_sources, opts.sample_modulus),
+        sorted_out,
+        wfn_bases,
     )
 
     # Write morph count tables
@@ -282,13 +257,7 @@ def segment_derivations(
         out, public_sources, opts.sample_modulus
     )
 
-    counts = SegmentationCounts(
-        segmented=dict(cut_sets.segmented),
-        linguistic=dict(sorted(cut_sets.linguistic.items())),
-        ambiguous_cuts=dict(sorted(sorted_out.ambiguous_reasons.items())),
-        words_with_several_cuts=len(sorted_out.several),
-        words_with_no_cut=len(sorted_out.uncut),
-    )
+    counts = SegmentationCounts.from_outputs(cut_sets, sorted_out)
     ctx = SegmentationContext(
         out=out,
         summary_path=summary_path,

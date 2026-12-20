@@ -391,6 +391,44 @@ class DeferredSummaries:
     wfn_bases: dict[str, object]
     uncut: dict[str, object]
 
+    @classmethod
+    def write(
+        cls,
+        out: Path,
+        sampling: TsvSampling,
+        sorted_out: SortedOutputs,
+        wfn_bases: list[str],
+    ) -> DeferredSummaries:
+        """Write deferred, uncut, and WFN tables; return summaries."""
+        several = sorted_out.write_several(out, sampling)
+        ambiguous = sorted_out.write_ambiguous(out, sampling)
+        wfn_summary = write_tsv_summary(
+            out,
+            out / "deferred" / "wfn_only_bases.tsv",
+            ["word", "sources"],
+            (
+                f"{word}\t{format_sources(SourceFlag.POLISH_WFN)}"
+                for word in wfn_bases
+            ),
+            sampling,
+        )
+        uncut = sorted_out.write_uncut(out, sampling)
+        return cls(
+            several=several,
+            ambiguous=ambiguous,
+            wfn_bases=wfn_summary,
+            uncut=uncut,
+        )
+
+    def summary_tables(self) -> dict[str, dict[str, object]]:
+        """Return deferred table summaries in ``SUMMARY.yaml`` order."""
+        return {
+            "ambiguous_cuts": self.ambiguous,
+            "several_cuts": self.several,
+            "no_cut": self.uncut,
+            "wfn_only_bases": self.wfn_bases,
+        }
+
 
 @dataclass(frozen=True, slots=True)
 class SegmentationCounts:
@@ -401,6 +439,31 @@ class SegmentationCounts:
     ambiguous_cuts: dict[str, int]
     words_with_several_cuts: int
     words_with_no_cut: int
+
+    @classmethod
+    def from_outputs(
+        cls, cut_sets: CutSets, sorted_out: SortedOutputs
+    ) -> SegmentationCounts:
+        """Build counts from ``cut_sets`` and ``sorted_out``."""
+        return cls(
+            segmented=dict(cut_sets.segmented),
+            linguistic=dict(sorted(cut_sets.linguistic.items())),
+            ambiguous_cuts=dict(sorted(sorted_out.ambiguous_reasons.items())),
+            words_with_several_cuts=len(sorted_out.several),
+            words_with_no_cut=len(sorted_out.uncut),
+        )
+
+    def summary_fields(self) -> dict[str, object]:
+        """Return count sections for ``SUMMARY.yaml``."""
+        return {
+            "pairs_used": dict(self.segmented),
+            "linguistic": {
+                "alternations": dict(self.linguistic),
+                "ambiguous_cuts": dict(self.ambiguous_cuts),
+            },
+            "words_with_several_cuts": self.words_with_several_cuts,
+            "words_with_no_cut": self.words_with_no_cut,
+        }
 
 
 @dataclass(frozen=True, slots=True)
