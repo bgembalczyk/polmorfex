@@ -28,7 +28,7 @@ CODE_GROUPS = {
     "00c": (
         "parsed_sources",
         "ccpl_table",
-        "parsed_parquet.py",
+        "parsed_parquet",
         "nested_columns.py",
         "normalized_words",
         "word_extraction",
@@ -39,7 +39,7 @@ CODE_GROUPS = {
     "01": (
         "words",
         "parsed_sources",
-        "parsed_parquet.py",
+        "parsed_parquet",
         "nested_columns.py",
     ),
     "02": (
@@ -50,7 +50,7 @@ CODE_GROUPS = {
         "polish_wfn",
         "words",
         "parsed_sources",
-        "parsed_parquet.py",
+        "parsed_parquet",
         "nested_columns.py",
     ),
     "03a": ("base_lemmas",),
@@ -61,7 +61,7 @@ CODE_GROUPS = {
         "morph_inventory",
         "morph_stats",
         "manual_segmentations",
-        "parsed_parquet.py",
+        "parsed_parquet",
         "nested_columns.py",
     ),
 }

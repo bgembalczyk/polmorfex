@@ -3842,8 +3842,16 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-129 — `parsed_parquet.py` → pakiet `parsed_parquet/`
 
-- [ ] Zamienić `src/polmorfex/pipeline/parsed_parquet.py` w pakiet `src/polmorfex/pipeline/parsed_parquet/` bez
+- [x] Zamienić `src/polmorfex/pipeline/parsed_parquet.py` w pakiet `src/polmorfex/pipeline/parsed_parquet/` bez
   dzielenia treści (jak REF-14a).
+  (Wykonano 2026-12-21: `git mv` do `parsed_parquet/functions.py` bez zmian
+  kodu, konwencjonalny docstring modułu; `__init__.py` z przeniesionym
+  docstringiem i re-eksportem wszystkich 30 publicznych nazw z `__all__`
+  (tylko nazwy własne pakietu); `CODE_GROUPS`: `"parsed_parquet.py"` →
+  `"parsed_parquet"` w grupach 00c, 01, 02 oraz 04 (wpis był też w 04);
+  `test_parsed_sources.py` łata teraz `ROW_GROUP_SIZE` na module
+  `parsed_parquet.functions`, gdzie `write_parquet` go czyta; importery
+  bez zmian; ruff, mypy --strict (263 plików) i 379 testów czyste.)
 
 - Utworzyć `parsed_parquet/functions.py` z całą dotychczasową treścią pliku
   (bez zmian kodu) oraz `parsed_parquet/__init__.py`, który re-eksportuje

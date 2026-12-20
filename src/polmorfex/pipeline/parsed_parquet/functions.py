@@ -1,4 +1,4 @@
-"""Columnar storage for normalized source records."""
+"""Functions of the ``parsed_parquet`` package."""
 
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack

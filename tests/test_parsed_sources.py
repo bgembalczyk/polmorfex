@@ -7,10 +7,10 @@ import pyarrow.parquet as pq
 import pytest
 import yaml
 
-from polmorfex.pipeline import parsed_parquet
 from polmorfex.pipeline.normalized_words import ADAPTERS
 from polmorfex.pipeline.parsed_parquet import (
     PARQUET_FILENAME,
+    functions,
     parquet_readers,
     write_parquet,
 )
@@ -53,7 +53,7 @@ def test_entry_export_round_trips_source_values(
     }
     other = Entry("drugi", homonym="2")
     path = tmp_path / PARQUET_FILENAME
-    monkeypatch.setattr(parsed_parquet, "ROW_GROUP_SIZE", 1)
+    monkeypatch.setattr(functions, "ROW_GROUP_SIZE", 1)
     records = [(entry, origin), (other, origin)]
     written = write_parquet(path, "sgjp", records, threaded=True)
     assert written.rows == len(records)
