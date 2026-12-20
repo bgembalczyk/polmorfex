@@ -3681,7 +3681,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-122 — `word_extraction/slang.py`
 
-- [ ] Wydzielić ekstraktory słowników slangu (`word_extraction.py:731-830`)
+- [x] Wydzielić ekstraktory słowników slangu (`word_extraction.py:731-830`)
   do `src/polmorfex/pipeline/word_extraction/slang.py`.
 
 Zależności — REF-116.
@@ -3691,6 +3691,15 @@ Zależności — REF-116.
   `readers.texts`) i `youth` (`polish_youth_slang_classification`). Trzy
   słowniki slangu, każdy z własną tabelą rekordów.
 - `__init__.py` re-eksportuje te trzy nazwy.
+
+Wykonano 2026-12-20: funkcje `mtg`, `psych` i `youth` przeniesione bez
+zmian treści z `word_extraction/functions.py` (kod jest już w pakiecie po
+wcześniejszych refaktoryzacjach) do nowego modułu
+`word_extraction/slang.py`; `functions.py` importuje je z nowego modułu
+dla `SOURCE_READERS`, a `__init__.py` re-eksportuje je z
+`word_extraction.slang` (`__all__` bez zmian). Bramki: `ruff check`,
+`ruff format`, `mypy --strict`, `pytest` (379 passed),
+`polmorfex --help` — OK.
 
 Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
