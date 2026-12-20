@@ -42,9 +42,18 @@ class MorphCollector:
             self.stats, base_lemmas, deriv_pos, public_sources
         )
 
-    def record(self, rec: WordRecord) -> None:
+    def record(
+        self,
+        rec: WordRecord,
+        *,
+        morphs: str | None = None,
+        types: str | None = None,
+        shown_mask: int | None = None,
+    ) -> None:
         """Update global and per-morph stats from one ``WordRecord``."""
-        self._recorder.record(rec)
+        self._recorder.record(
+            rec, morphs=morphs, types=types, shown_mask=shown_mask
+        )
 
     def write_morph_tables(
         self,

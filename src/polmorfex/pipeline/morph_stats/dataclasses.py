@@ -231,13 +231,18 @@ class WordRecord:
         """Render aligned morph roles joined by ``+``."""
         return MORPH_SEPARATOR.join(piece.role for piece in self.pieces)
 
-    def as_tsv_tuple(self) -> tuple[str, ...]:
+    def as_tsv_tuple(
+        self,
+        *,
+        morphs: str | None = None,
+        types: str | None = None,
+    ) -> tuple[str, ...]:
         """Serialize record into a ``word_morphs.tsv`` row."""
         return (
             self.word,
             self.base_lemma,
-            self.morphs_str(),
-            self.types_str(),
+            self.morphs_str() if morphs is None else morphs,
+            self.types_str() if types is None else types,
             str(len(self.pieces)),
             self.analysis_source,
             "1" if self.is_citation else "0",
@@ -313,7 +318,13 @@ class CoverageCounters:
     last_word: str = ""
     last_word_counted_dual: bool = False
 
-    def update(self, rec: WordRecord, *, in_nkjp: bool) -> None:
+    def update(
+        self,
+        rec: WordRecord,
+        *,
+        in_nkjp: bool,
+        types: str | None = None,
+    ) -> None:
         """Count one record; words come in sorted order."""
         self.total_rows += 1
         if rec.word != self.last_word:
@@ -330,7 +341,7 @@ class CoverageCounters:
         self.nkjp1m_freq_total += rec.nkjp1m_freq
         self.by_analysis_source[rec.analysis_source] += 1
         self.by_morph_count[len(rec.pieces)] += 1
-        self.by_morph_pattern[rec.types_str()] += 1
+        self.by_morph_pattern[rec.types_str() if types is None else types] += 1
 
     def summary(self, base_lemmas: int) -> dict[str, object]:
         """Return word coverage and pattern stats for SUMMARY.yaml."""

@@ -1006,23 +1006,27 @@ def stream_word_morphs(
             public_sources=collector.public_sources,
         )
         for rec in merged:
-            collector.record(rec)
-            shown = rec.shown_mask(public) != 0
-            if rec.morphs_str().replace(MORPH_SEPARATOR, "") != rec.word:
+            morphs = rec.morphs_str()
+            types = rec.types_str()
+            shown_mask = rec.shown_mask(public)
+            collector.record(
+                rec, morphs=morphs, types=types, shown_mask=shown_mask
+            )
+            shown = shown_mask != 0
+            if morphs.replace(MORPH_SEPARATOR, "") != rec.word:
                 ctx.audit.note(
                     "surface_differs_from_word",
-                    f"{rec.word}={rec.morphs_str()}",
+                    f"{rec.word}={morphs}",
                 )
             if rec.word in watched:
-                watched[rec.word].append(
-                    (rec.morphs_str(), rec.analysis_source, shown)
-                )
+                watched[rec.word].append((morphs, rec.analysis_source, shown))
             sampled = in_canary_sample(rec.word, opts.word_sample_modulus)
+            row = rec.as_tsv_tuple(morphs=morphs, types=types)
             if shown:
-                writer.write(rec.as_tsv_tuple(), sampled=sampled)
+                writer.write(row, sampled=sampled)
             else:
                 # A fact of a closed source stays out of the sample.
-                writer.write_public(rec.as_tsv_tuple(), None, sampled=sampled)
+                writer.write_public(row, None, sampled=sampled)
     return writer.summary(out)
 
 
