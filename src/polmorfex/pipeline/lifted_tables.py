@@ -766,12 +766,8 @@ KAIKKI_EN_SKIP: Keys = {
     "synonyms": ("source", "_dis1", "tags", "english", "translation"),
 }
 KAIKKI_PL_SKIP: Keys = {
-    "antonyms": ("sense_index", "tags", "topics", "raw_tags"),
-    "hypernyms": ("sense_index", "topics", "tags", "raw_tags"),
-    "hyponyms": ("sense_index", "tags", "raw_tags", "topics"),
     "related": ("translation", "topics"),
     "senses": ("examples", "topics", "notes", "id", "attestations"),
-    "synonyms": ("sense_index", "tags", "topics", "raw_tags", "translation"),
 }
 KAIKKI_EN_DROP = frozenset(
     {
@@ -802,6 +798,10 @@ KAIKKI_PL_DROP = frozenset(
         "categories",
         "hyphenations",
         "sounds",
+        "antonyms",
+        "hypernyms",
+        "hyponyms",
+        "synonyms",
     }
 )
 
