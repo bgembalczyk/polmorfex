@@ -3756,8 +3756,13 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-125 — `source_words/constants.py`
 
-- [ ] Wydzielić stałe (`source_words.py:49`, `:93`) do
+- [x] Wydzielić stałe (`source_words.py:49`, `:93`) do
   `src/polmorfex/pipeline/source_words/constants.py`.
+  (Wykonano 2026-12-20: `TSV_SUFFIX` i `PARTITIONS` przeniesione bez zmian
+  wartości (razem z komentarzem przy `PARTITIONS`); `functions.py` importuje
+  je z `constants.py`, a `__init__.py` re-eksportuje pod nowym adresem.
+  `TOKEN_ROWS` i `RESHAPED` zostają w `functions.py` do REF-128. ruff,
+  mypy --strict (259 plików) i 379 testów czyste.)
 
 Zależności — REF-124.
 

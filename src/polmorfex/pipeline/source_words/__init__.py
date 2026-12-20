@@ -10,11 +10,10 @@ columns and gives the keys of JSON values columns of their own,
 for each token. The words of the records are found in Stage 00c.
 """
 
+from polmorfex.pipeline.source_words.constants import PARTITIONS, TSV_SUFFIX
 from polmorfex.pipeline.source_words.functions import (
-    PARTITIONS,
     RESHAPED,
     TOKEN_ROWS,
-    TSV_SUFFIX,
     Reshape,
     SourceWordsOptions,
     SourceWordsResult,

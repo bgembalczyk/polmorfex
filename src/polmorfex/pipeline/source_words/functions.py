@@ -44,6 +44,7 @@ from polmorfex.pipeline.singleton_lists import (
     unwrap_row,
     unwrapped_objects_for,
 )
+from polmorfex.pipeline.source_words.constants import PARTITIONS, TSV_SUFFIX
 from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.pipeline.word_extraction import (
     RawSource,
@@ -52,8 +53,6 @@ from polmorfex.pipeline.word_extraction import (
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterator
-
-TSV_SUFFIX = ".tsv"
 
 
 @dataclass(frozen=True, slots=True)
@@ -99,8 +98,6 @@ TOKEN_ROWS = {
         shared=("dataset",),
     ),
 }
-# A table of these sources has a table for each value of the column.
-PARTITIONS = {"korba": "layer"}
 RESHAPED = {
     "ccpl": Reshape(
         lambda _: list(ccpl_table.COLUMNS),
