@@ -3241,7 +3241,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-101 — `lifted_tables/spread.py`
 
-- [ ] Wydzielić funkcje rozkładające komórki na kolumny kluczy
+- [x] Wydzielić funkcje rozkładające komórki na kolumny kluczy
   (`lifted_tables.py:223-348`) do `src/polmorfex/pipeline/lifted_tables/spread.py`.
 
 Zależności — REF-99.
@@ -3258,7 +3258,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-102 — `lifted_tables/join.py`
 
-- [ ] Wydzielić funkcje składające komórki z powrotem
+- [x] Wydzielić funkcje składające komórki z powrotem
   (`lifted_tables.py:349-487`) do `src/polmorfex/pipeline/lifted_tables/join.py`.
 
 Zależności — REF-99.
@@ -3276,7 +3276,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-103 — `lifted_tables/lift.py` (`Lift`)
 
-- [ ] Wydzielić klasę `Lift` (`lifted_tables.py:90-222`) do
+- [x] Wydzielić klasę `Lift` (`lifted_tables.py:90-222`) do
   `src/polmorfex/pipeline/lifted_tables/lift.py`.
 
 Zależności — REF-101.
@@ -3294,7 +3294,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-104 — `lifted_tables/registry.py` (`LIFTS`, `splitter`)
 
-- [ ] Wydzielić rejestr `LIFTS` i `splitter`
+- [x] Wydzielić rejestr `LIFTS` i `splitter`
   (`lifted_tables.py:818-861`) do `src/polmorfex/pipeline/lifted_tables/registry.py`.
 
 Zależności — REF-103, REF-100.
@@ -3312,8 +3312,17 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-105 — `ccpl_table.py` → pakiet `ccpl_table/`
 
-- [ ] Zamienić `src/polmorfex/pipeline/ccpl_table.py` w pakiet `src/polmorfex/pipeline/ccpl_table/` bez
-  dzielenia treści (jak REF-14a).
+- [x] Zamienić `src/polmorfex/pipeline/ccpl_table.py` w pakiet `src/polmorfex/pipeline/ccpl_table/` bez
+  dzielenia treści (jak REF-14a). (Wykonano 2026-12-20: `git mv` do
+  `ccpl_table/functions.py` bez zmian kodu, tylko konwencjonalny docstring
+  modułu zamiast przeniesionego; docstring przeniesiony do `__init__.py`
+  z re-eksportem i `__all__` (18 nazw własnych pakietu, bez `TokenRows`
+  z `token_rows`); `CODE_GROUPS`: `"ccpl_table.py"` → `"ccpl_table"` w 00b;
+  ruff, mypy --strict i 295 testów czyste. Zgłoszenie: `word_extraction.py`
+  (w 00c i 04) importuje `build_token` z `ccpl_table`, a `CODE_GROUPS`
+  wymienia pakiet tylko w 00b, więc odcisk kodu 00c/04 nie wykryje w nim
+  zmian; link w `README.md` do `ccpl_table.py` wymaga aktualizacji na
+  pakiet.)
 
 - Utworzyć `ccpl_table/functions.py` z całą dotychczasową treścią pliku
   (bez zmian kodu) oraz `ccpl_table/__init__.py`, który re-eksportuje
@@ -3333,8 +3342,16 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-106 — `ccpl_table/constants.py`
 
-- [ ] Wydzielić stałe (`ccpl_table.py:26-52`) do
+- [x] Wydzielić stałe (`ccpl_table.py:26-52`) do
   `src/polmorfex/pipeline/ccpl_table/constants.py`.
+
+Wykonano 2026-12-20: stałe przeniesione bez zmian do
+`src/polmorfex/pipeline/ccpl_table/constants.py` (instancja `TOKEN_ROWS`
+tworzona z importowanego `TokenRows`, bez cyklu); `functions.py`
+importuje je z `constants`, a `__init__.py` re-eksportuje `COLUMNS`,
+`JSON_COLUMNS`, `TOKEN_ROWS` i pozostałe nazwy publiczne. Bramki:
+`ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+`pytest` (295 passed), `polmorfex --help`.
 
 Zależności — REF-105, REF-97.
 

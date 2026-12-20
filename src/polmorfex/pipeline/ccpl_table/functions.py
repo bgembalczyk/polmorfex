@@ -1,93 +1,37 @@
-"""The Stage 00b table of CCPL: a row for each token of a sentence.
-
-A Stage 00a record of CCPL is a sentence, or a document without
-sentences, as a tree. Stage 00b spreads the tags directly under it over
-columns: ``ns`` (the tokens followed by no space) and ``chunk``, and
-for the tokens (the ``tok`` tags) the columns of their content, below.
-``token_rows`` gives every token a row, without the number of the
-sentence or the token: the rows of a sentence follow one another, and
-the row that is not a token has no analyses (``lex.base``). A document
-that is not well-formed XML keeps its ``parse_error`` and ``raw_xml``.
-The document, layer, path, tag and ``id`` of the record are not kept.
-
-A token holds one ``orth`` (the form), one or more ``lex`` (an analysis
-with its ``base`` and ``ctag``, always marked ``disamb="1"``) and any
-number of ``ann`` (a ``chan`` of proper names, maybe the ``head``, and
-a number as ``text``), in this order. The columns are ``orth``,
-``lex.base`` and ``lex.ctag``, the last two lists with one element for
-each ``lex``. The ``ann`` elements and the ``lex`` directly under the
-sentence are accepted but not kept, as nothing reads them. The
-whitespace between elements is not kept, and nothing else is accepted.
-
-The tokens that make up one past or conditional form of a verb are
-merged into one token before the rows are made: ``kupiła`` + ``m``
-(``praet`` + ``aglt``), ``chciał`` + ``by`` (``praet`` + ``qub``) and
-``chciał`` + ``by`` + ``m``. The merged token has the joined ``orth``,
-the lemma of the verb, an SGJP tag ``praet:number:gender:person:aspect``
-(or ``cond:...``; the person is ``ter`` without an agglutinant) and the
-``ns`` of its last segment. Its ``segments`` hold the original tokens
-(``orth``, ``lex.base``, ``lex.ctag``, ``ns``); other tokens have
-``[]``. A group is merged only if each token but the last is followed
-by no space, each token has one analysis, and the verb and the
-agglutinant agree in number; otherwise every token stays as it was.
-"""
+"""Functions of the ``ccpl_table`` stage."""
 
 import html
 import json
-import re
 import xml.etree.ElementTree as ET
-from typing import Any, NamedTuple
+from typing import TYPE_CHECKING, Any, NamedTuple
 
-from polmorfex.pipeline.token_rows import TokenRows
+from polmorfex.pipeline.ccpl_table.constants import (
+    AGLT_FIELDS,
+    AGLUTINANTS,
+    CHILD_KEYS,
+    CHUNK_ATTRIBUTES,
+    CHUNK_KEYS,
+    CONDITIONAL_PERSON,
+    CONTENT_COLUMNS,
+    DISAMBIGUATED,
+    ERROR_KEYS,
+    LISTED,
+    MARKS,
+    NS,
+    NS_MARK,
+    NUMBERS,
+    ORTH,
+    PAST_FIELDS,
+    PAST_MARKS,
+    RECORD_KEYS,
+    SEGMENTS,
+    SENTENCE_COLUMNS,
+    TOKEN_COLUMNS,
+    TOKEN_KEYS,
+)
 
-SENTENCE_COLUMNS = (
-    "orth",
-    "lex.base",
-    "lex.ctag",
-    "segments",
-    "ns",
-    "dataset",
-)
-COLUMNS = SENTENCE_COLUMNS
-JSON_COLUMNS = tuple(name for name in COLUMNS if name != "dataset")
-# What a token says, and the tokens it was merged from.
-CONTENT_COLUMNS = ("orth", "lex.base", "lex.ctag")
-SEGMENTS = "segments"
-# The columns of the content of a token: one element for each token.
-TOKEN_COLUMNS = (*CONTENT_COLUMNS, SEGMENTS)
-# Each token has a row: its content, and whether a space follows it.
-TOKEN_ROWS = TokenRows(
-    TOKEN_COLUMNS, positions=("ns",), shared=("dataset",), numbered=False
-)
-# The tags whose elements are listed in a column of their own.
-LISTED = ("tok", "lex", "chunk")
-NS = "ns"
-ERROR_KEYS = frozenset({"parse_error", "raw_xml"})
-CHUNK_KEYS = frozenset({"tag", "attributes", "text", "tail"})
-CHUNK_ATTRIBUTES = frozenset({"id", "type"})
-# The parts of a broken document that tell where a token and a
-# sentence begin and end.
-MARKS = re.compile(r"<tok>|</tok>|<ns\s*/>|<sentence\b[^>]*>|</sentence>")
-NS_MARK = re.compile(r"<ns\s*/>")
-ORTH = re.compile(r"<orth>([^<]*)</orth>")
-RECORD_KEYS = frozenset({"tag", "attributes", "text", "tail", "children"})
-CHILD_KEYS = frozenset({"tag", "tail"})
-TOKEN_KEYS = frozenset({"tag", "text", "tail", "children"})
-DISAMBIGUATED = {"disamb": "1"}
-# The agglutinants of the verb "być": the form, its number and person.
-AGLUTINANTS = {
-    "m": ("sg", "pri"),
-    "em": ("sg", "pri"),
-    "ś": ("sg", "sec"),
-    "eś": ("sg", "sec"),
-    "śmy": ("pl", "pri"),
-    "ście": ("pl", "sec"),
-}
-NUMBERS = frozenset({"sg", "pl"})
-PAST_FIELDS = (4, 5)
-AGLT_FIELDS = 3  # aglt:number:person, then aspect and "wok"
-PAST_MARKS = frozenset({"agl", "nagl"})
-CONDITIONAL_PERSON = "ter"
+if TYPE_CHECKING:
+    import re
 
 
 def json_text(value: object) -> str:
