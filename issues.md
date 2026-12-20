@@ -4079,6 +4079,306 @@ do adnotacji. Zwrócić uwagę na cykle wynikające ze wskazań na `RawSource`,
 np. `Split` reprezentuje pozycje cięć w dwóch słowach, a przedziały
 znaków lub zakresy bajtów plików mają własne zastosowania.
 
+## Audyt gotowych rozwiązań zamiast własnych implementacji (2026-12-20)
+
+Stan po `97ffd6d`. Przejrzano 197 plików Pythona zawierających 752
+funkcje i metody. Wytypowano 81 funkcji w 14 obszarach (ok. 1601 linii
+ich definicji), które można uprościć, zastąpić w części lub w całości
+albo przyspieszyć gotowymi operacjami. Liczby opisują zakres kandydatów,
+nie liczbę linii przewidzianych do usunięcia. Poniższe zadania są
+szczegółowymi krokami realizacji odpowiednich AUD; pomiary i prototypy
+wykonać wspólnie, bez tworzenia drugiego niezależnego silnika dla tego
+samego zadania. Wybierać rozwiązania na podstawie zachowania, wydajności
+i kosztu utrzymania, z uwzględnieniem Python 3.14 oraz `mypy --strict`.
+
+### Pomiary wstępne
+
+Na pierwszym milionie rekordów `00b_source_words/sgjp/records.tsv`
+(56 983 298 B) porównano odczyt kolumny `lemma` i grupowanie frekwencji.
+Pięć powtórzeń na rozgrzanym cache, cztery wątki dla PyArrow i DuckDB,
+identyczne liczniki 111 970 różnych lematów.
+
+| Rozwiązanie | Mediana | Przyspieszenie |
+| --- | ---: | ---: |
+| `read_columns` + `Counter` | 422,4 ms | 1× |
+| DuckDB 1.5.6 | 93,2 ms | 4,5× |
+| PyArrow 26.0.1 | 50,2 ms | 8,4× |
+
+PyArrow używał `csv.read_csv` z projekcją `lemma`, jawnym typem `string`,
+tabulatorem i wyłączonym quotingiem, następnie `Table.group_by` oraz
+konwersji wyników do słownika. DuckDB (pozostały w lokalnym środowisku
+po wcześniejszym prototypie) używał `read_csv` i `GROUP BY lemma`.
+Python odczytywał tę samą kolumnę z TSV. Zysk dotyczy tej operacji,
+a jego wpływ na cały etap wymaga pomiaru AUD-07/AUD-23.
+
+Na `00b_source_words/SUMMARY.yaml` (26 580 B), mediana siedmiu odczytów
+`SafeLoader` wyniosła 15,53 ms, `CSafeLoader` 1,62 ms (9,6×).
+Obie wersje zwróciły identyczne dane. Serializacja przez `CSafeDumper`
+z `sort_keys=False, allow_unicode=True` była zgodna bajtowo dla tego
+pliku. Zgodność pozostałych podsumowań pozostaje do sprawdzenia.
+
+Wspólna weryfikacja — używać pomiarów i testów AUD-07/22/23, porównywać
+pełne rezultaty, publiczną projekcję faktów, Unicode, kolejność i hashe.
+Uwzględnić pamięć całego drzewa procesów, koszt I/O i konwersji typów.
+Po zmianach uruchomić bramki jakości z `AGENTS.md`, uaktualnić wiki
+i zatwierdzić spójne zmiany osobnym commitem.
+
+### REF-154 — agregacja słów Stage 01 z gotowych operacji tabelarycznych
+
+- [ ] Porównać obecną agregację w `pipeline/words/functions.py` z
+  PyArrow (istniejąca zależność), Polars lazy i ewentualnie DuckDB.
+
+Kandydaci (11 funkcji): `record`, `record_analyses`, `bucket_of`, `dump`,
+`spill`, `render`, `merge_bucket`, `read_part_rows`, `word_of`,
+`write_table`, `merge_sources`. Sprawdzić `Table.group_by`, `unique`,
+`value_counts`, `sort_indices` i projekcje kolumn. Porównać z
+`scan_parquet`, `group_by`, `explode`, `collect(engine="streaming")`
+i `sink_parquet` w Polars oraz grupowaniem SQL w DuckDB. Sprawdzić plan
+strumieniowania i ograniczenia pamięci agregacji list. Zachować reguły
+kwalifikacji słów, źródła każdego faktu, analizy, homonimy, frekwencje
+i wyjątki słownikowe. Wdrożyć rozwiązanie, jeśli wyniki AUD-10/23
+potwierdzą jego przewagę w całym etapie. Powiązać z REF-134 i AUD-19.
+
+[PyArrow Compute](https://arrow.apache.org/docs/python/compute.html),
+[Polars Streaming](https://docs.pola.rs/user-guide/concepts/streaming/),
+[DuckDB Tuning](https://duckdb.org/docs/guides/performance/how_to_tune_workloads).
+
+### REF-155 — kolumnowy przepływ relacji Stage 02
+
+- [ ] Zastąpić uzasadnione pomiarem operacje spill/merge, grupowania
+  i łączenia relacji etapów 01–02 gotowymi operacjami na tabelach.
+
+Kandydaci (8 funkcji): `dump`, `spill`, `merge`, `rows`, `build_relations`
+w `pipeline/relations/functions.py` oraz `collect_pairs`,
+`collect_inflections`, `merge_tag_strings` w `word_relations/functions.py`.
+W ramach AUD-11/12/23 współtworzyć typowane fakty krawędzi i wykorzystać
+projekcje Arrow, `Table.join`, `group_by`, deduplikację i agregację
+masek oraz tagów; porównać odpowiedniki Polars i DuckDB, jeśli potrzebne.
+Zachować rozróżnienie relacji ogólnej i aktywnej, kierunek, typ źródłowy,
+analizy wielolematowe i liczenie częstotliwości. Reguły kwalifikowania
+relacji i rozstrzygania konfliktów pozostają w modelu językowym projektu.
+
+[PyArrow Table](https://arrow.apache.org/docs/python/generated/pyarrow.Table.html),
+[Arrow Dataset](https://arrow.apache.org/docs/python/dataset.html),
+[Polars Sources and Sinks](https://docs.pola.rs/user-guide/lazy/sources_sinks/).
+
+### REF-156 — agregacja statystyk morfów Stage 04
+
+- [ ] Po AUD-14 porównać agregacje gotowych segmentów w PyArrow i Polars
+  z obecnym kolektorem statystyk morfów.
+
+Kandydaci (11 funkcji): `MorphRecorder._build_record_context`, `record`
+i siedem metod `_record_*`, `BaseMorphStats.record_common`,
+`CoverageCounters.update`. W ramach AUD-15/23 rozwijać listy segmentów
+przez `list_flatten`, `list_parent_indices` lub `explode`; grupować po
+morfie i roli, dołączać sąsiadujące segmenty, liczyć unikatowe lematy,
+frekwencje i stabilnie rankowane przykłady. Zachować końcówkę zerową,
+role kanoniczne, maski źródeł i publiczną projekcję przykładów.
+Uwzględnić REF-40, REF-74..REF-88 i REF-142. Wdrożyć po porównaniu
+pełnych statystyk oraz kosztu pamięci i wykonania.
+
+[Arrow Compute](https://arrow.apache.org/docs/python/compute.html),
+[list_parent_indices](https://arrow.apache.org/docs/python/generated/pyarrow.compute.list_parent_indices.html).
+
+### REF-157 — odczyt kolumn TSV i grupowanie w PyArrow
+
+- [ ] Zastosować gotowy czytnik Arrow CSV/TSV do operacji tabelarycznych,
+  w których możliwe jest uniknięcie tworzenia krotek Pythona na wiersz.
+
+Kandydaci (5 funkcji) w `core/io/functions.py`: `read_columns`,
+`read_column_set`, `read_key_value_map`, `load_lemma_masks`,
+`read_source_masks`. Wykorzystać pomiar miliona rekordów SGJP powyżej
+i porównać również pełne tabele 01/02/03d. Ustawić jawne typy i projekcje,
+tabulator, właściwy quoting i obsługę pustych komórek. Zachować kolejność,
+walidację szerokości wierszy i brakujących kolumn oraz zasady masek.
+`open_csv()` jest strumieniowe i jednowątkowe; osobno porównać je z
+wielowątkowym `read_csv()` oraz obecnym iteratorem `read_columns`.
+Uwzględnić AUD-12/13/16 i REF-143. Sprowadzić konsumentów do wspólnego
+interfejsu tam, gdzie zmierzono korzyść.
+
+[Arrow CSV](https://arrow.apache.org/docs/python/csv.html).
+
+### REF-158 — przetwarzanie zagnieżdżonych kolumn Parquet bez konwersji wierszy
+
+- [ ] Ograniczyć dekodowanie `Entry` w `pipeline/parsed_parquet.py`
+  wszędzie, gdzie konsumenci mogą przetwarzać kolumny Arrow bezpośrednio.
+
+Kandydaci (7 funkcji): `grouped_values`, `decode_links`,
+`decode_inflection`, `decode_nested`, `batch_entries`, `read_parquet`,
+`parquet_readers`. Sprawdzić `Dataset.scanner` z projekcjami i filtrami,
+`struct_field`, `list_flatten`, `list_parent_indices` oraz przetwarzanie
+`RecordBatch`. Zachować obsługę nieobecnych kolumn, pustych list, null,
+tagów, homonimów i powiązań analiz. Konsumenci wymagający `Entry` nadal
+potrzebują czytelnego dekodera; szybka ścieżka tabelaryczna realizuje
+AUD-11/12/15. Uwzględnić podział REF-129..REF-131 i rozszerzony schemat 00c.
+
+[Arrow Dataset](https://arrow.apache.org/docs/python/dataset.html),
+[Arrow Compute](https://arrow.apache.org/docs/python/compute.html).
+
+### REF-159 — szybkie kodowanie JSON i odczyt strumieniowy
+
+- [ ] Porównać standardowe `json` z `orjson`, `msgspec` oraz `ijson`
+  na reprezentatywnych danych źródłowych i roboczych.
+
+Kandydaci (6 funkcji): `readers/base/functions.json_values`,
+`raw_sources/json_export.json_records` i `json_text` w `word_extraction`,
+`ccpl_table`, `lifted_tables` i `core/io/sampled_jsonl_writer.py`.
+Sprawdzić szybkość dekodowania i kodowania JSONL oraz pamięć. Dla
+`json_values` sprawdzić `ijson.items(..., multiple_values=True)` z
+zachowaniem wartości liczbowych i obsługi wielu obiektów na najwyższym
+poziomie. Dla `orjson` uwzględnić wynik `bytes`, sposób formatowania
+i ograniczenia typów JSON; dla `msgspec` porównać zwykłe słowniki
+i ewentualne typowane dekodowanie. Zachować różnicę między brakiem
+klucza a `null`, polskie znaki, kolejność pól i deterministyczne próbki.
+Wybrać rozwiązanie na podstawie wyników. Skoordynować z REF-143 i AUD-19.
+
+[orjson](https://github.com/ijl/orjson),
+[msgspec — benchmarks](https://github.com/msgspec/msgspec/blob/main/docs/benchmarks.rst),
+[ijson](https://github.com/ICRAR/ijson).
+
+### REF-160 — LibYAML w odczycie i zapisie podsumowań
+
+- [ ] Zweryfikować i wykorzystać `yaml.CSafeLoader` oraz `CSafeDumper`
+  z istniejącej zależności PyYAML.
+
+Kandydaci (3 funkcje): `core/io/functions.write_yaml`,
+`pipeline/run_manifest/functions.read_yaml`, `sources/manifest.load_manifest`.
+Pierwszy pomiar odczytu `SUMMARY.yaml` wykazał 9,6-krotne przyspieszenie.
+Porównać wszystkie reprezentatywne manifesty i podsumowania, włączając
+Unicode, typy YAML, daty, formatowanie, kolejność kluczy i komunikaty
+błędów. Zapewnić użycie bezpiecznych loaderów. Zachować zgodność bajtową
+podsumowań i hashe lub pozostawić obecny dumper dla plików, których zapis
+się różni. Ocenić wpływ przyspieszenia parsowania na czas etapów.
+
+[PyYAML — dokumentacja](https://pyyaml.org/wiki/PyYAMLDocumentation).
+
+### REF-161 — równoległa dekompresja gzip przez rapidgzip
+
+- [ ] Porównać `gzip.open` z `rapidgzip.open` przy przetwarzaniu dużych
+  archiwów SGJP, PoliMorf, Kaikki i plWordNet.
+
+Kandydaci (3 funkcje): `readers/base/files.lines`, `split_byte_ranges`,
+`raw_sources/functions.export_file`; uwzględnić także inne wywołania
+`gzip.open` (w tym eksporterów JSON/XML z REF-159/162). Zmierzyć odczyt,
+dekompresję i pełny eksport 00a, sprawdzić dostęp do zakresów skompresowanych
+plików oraz podział na granicach wierszy. Dopasować liczbę wątków
+dekompresji do puli procesów całego etapu, żeby ocenić łączną wydajność.
+Zachować kolejność, kompletność rekordów i weryfikację plików źródłowych.
+Biblioteka udostępnia pakiet Linux x86-64 dla CPython 3.14.
+
+[rapidgzip](https://github.com/mxmlnkn/rapidgzip),
+[rapidgzip na PyPI](https://pypi.org/project/rapidgzip/).
+
+### REF-162 — parsowanie XML i HTML przez lxml
+
+- [ ] Przetestować `lxml.etree` i `lxml.html` jako alternatywę dla
+  obecnego parsowania XML i ręcznego wydobywania struktury HTML.
+
+Kandydaci (6 funkcji): `export_xml_archive`, `export_wordnet`,
+`parse_korba_xml`, `recover_tokens`, `write_json_paragraphs`,
+`wordpress_tokens`. Porównać `iterparse` i XPath przy dużych zasobach
+KORBA/CCPL/plWordNet, z zachowaniem identyfikatorów, namespace, tekstu,
+`tail`, kolejności i kontraktu eksportu. Sprawdzić opcję `recover`
+na przypadkach uszkodzonego CCPL. Reguły odzyskiwania tokenów muszą
+zachować wszystkie dotychczas odzyskiwane wartości oraz diagnostykę
+uszkodzeń. W HTML sprawdzić encje, tekst akapitów i znaczniki `strong`;
+zachować oryginalne fragmenty tam, gdzie stanowią dane źródłowe.
+Pomierzyć RAM i wall time; benchmarki lxml wskazują zbliżony koszt
+prostego parsowania do ElementTree. Uwzględnić REF-114/115/119/120.
+
+[lxml — parsowanie](https://lxml.de/parsing.html),
+[lxml — wydajność](https://lxml.de/performance.html).
+
+### REF-163 — przekształcenia zagnieżdżonych struktur Stage 00b
+
+- [ ] Przetestować operacje na zagnieżdżonych kolumnach Arrow lub Polars
+  dla generycznej części spłaszczania i składania struktur 00b.
+
+Kandydaci (8 funkcji): `spread_list`, `spread_labelled`, `spread_features`,
+`spread_object`, `join_labelled`, `join_features`, `join_list`,
+`join_object` w `pipeline/lifted_tables/functions.py`. Sprawdzić typy
+`struct`/`list`, `unnest`, `explode`, pola struktur i rekonstrukcję list
+z indeksami rodziców. Zachować rozróżnienie pomiędzy brakiem pola, null,
+pustą listą i pustym tekstem oraz powiązania między kluczami i pozycjami
+elementów. Uwzględnić podziały REF-101..REF-104; po zmianie porównać pełne
+tabele 00b/00c i publiczne próbki. Większą zmianę formatu roboczego ocenić
+na podstawie rzeczywistego wpływu na dalsze etapy.
+
+[Arrow Compute](https://arrow.apache.org/docs/python/compute.html),
+[Polars Streaming](https://docs.pola.rs/user-guide/concepts/streaming/).
+
+### REF-164 — wektorowe operacje tekstowe i długość wspólnego prefiksu
+
+- [ ] Zmierzyć operacje tekstowe w PyArrow Compute oraz długość
+  wspólnego prefiksu przy użyciu `rapidfuzz.distance.Prefix.similarity`.
+
+Kandydaci (5 funkcji) w `core/morphology/functions.py`: `clean`,
+`clean_word`, `canonical_word`, `is_word`, `lcp_len`. Arrow oferuje
+`utf8_lower`, `utf8_normalize`, zastępowanie regex i badanie znaków.
+W lokalnym porównaniu `utf8_lower("İ")` daje `i`, a Python `i̇`;
+dla `ΟΣ` Arrow daje `οσ`, a Python `ος`. Zachować projektową semantykę
+`canonical_word`, w tym NFC, znaki niewidoczne, przycinanie i małe litery,
+testować Unicode oraz zgodność kluczy na całych źródłach. `lcp_len` ma
+mało wywołań w kodzie; ocenić koszt konwersji i wywołań natywnych w
+przypadkach rzeczywiście mierzonych w profilu. Wdrożyć szybsze,
+równoważne operacje po testach `test_canonical_word.py` i golden.
+
+[Arrow Compute](https://arrow.apache.org/docs/python/compute.html),
+[RapidFuzz Prefix](https://rapidfuzz.github.io/RapidFuzz/reference/distance/Prefix.html).
+
+### REF-165 — indeks wyszukiwania tematów, afiksów i klityk
+
+- [ ] Po pomiarach AUD-07/21 porównać obecne wyszukiwanie kandydatów
+  na morfemy z MARISA Trie oraz automatem Aho–Corasick.
+
+Kandydaci (3 funkcje): `find_filtered_chain` i `build_chain_configs`
+w `compound_detection/functions.py` oraz `match_clitic` w
+`inflectional_segmentation/functions.py`. `marisa_trie.Trie.prefixes`
+pozwala wyszukiwać pasujące tematy bez sprawdzania każdego podciągu,
+a `pyahocorasick` może indeksować wiele wzorców naraz. Zmierzyć czas
+budowy indeksów, dopasowań, pamięć i wpływ na cały etap. Utrzymać
+lingwistyczne ograniczenia algorytmu, remisy, interfiksy i granice.
+Uwzględnić REF-35, REF-61..REF-67 i REF-52. Oba pakiety mają koła dla
+CPython 3.14 na Linuksie; wybór uzależnić od pomiarów.
+
+[MARISA Trie](https://marisa-trie.readthedocs.io/en/latest/tutorial.html),
+[pyahocorasick](https://pyahocorasick.readthedocs.io/en/latest/index.html).
+
+### REF-166 — gotowe operacje grafowe dla rodzin i zależności
+
+- [ ] Porównać własne operacje grafowe z dostępnymi implementacjami
+  Union-Find, spójnych składowych i sortowania topologicznego.
+
+Kandydaci (3 funkcje): `manual_segmentations/functions.lemma_families`,
+`runner/functions.execute`, `RunLedger.check_dependencies`. Dla rodzin
+porównać `networkx.utils.UnionFind` i, jeśli skala uzasadnia, SciPy
+`sparse.csgraph.connected_components`. Zachować najmniejszy lemat jako
+jednoznaczną nazwę rodziny oraz dokładny podział train/eval. Dla runnera
+sprawdzić standardowy `graphlib.TopologicalSorter` (bez nowej zależności)
+przy wspólnym opisie DAG z AUD-20 i REF-138. Zachować walidację manifestów,
+kolejność etapów, zakresy, blokady oraz publikację. Przy niewielkim koszcie
+i czytelności obecnego Union-Find pozostawienie go jest uzasadnione.
+
+[NetworkX Union-Find](https://networkx.org/documentation/stable/_modules/networkx/utils/union_find.html),
+[SciPy connected_components](https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.csgraph.connected_components.html),
+[Python graphlib](https://docs.python.org/3.14/library/graphlib.html).
+
+### REF-167 — gotowe mechanizmy buforowania i równoległości
+
+- [ ] Sprawdzić użycie `Executor.map(buffersize=..., chunksize=...)`
+  z Python 3.14 oraz natywnego przetwarzania Arrow w pipeline.
+
+Kandydaci (2 funkcje): `core/parallel.parallel_map` i
+`pipeline/parsed_parquet.encode_batches`. Porównać bez ograniczeń
+buforowania oraz z kontrolowanym buforem i odpowiednim chunkowaniem;
+zachować kolejność wyników, inicjalizację workerów, błędy i ścieżkę
+jednoprocesową. Sprawdzić łączny koszt serializacji obiektów i wykorzystanie
+wątków Arrow przy odczycie i zapisie batchy. Uwzględnić interakcję puli
+Python z innymi silnikami (rapidgzip, Arrow, Polars/DuckDB). Wyniki
+porównywać w benchmarkach AUD-07/09 z uwzględnieniem AUD-11 i REF-158.
+
+[Python concurrent.futures](https://docs.python.org/3.14/library/concurrent.futures.html).
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
