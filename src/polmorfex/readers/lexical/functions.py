@@ -385,9 +385,10 @@ def uw_sense(number: int, sense: dict[str, Any]) -> Sense:
 
 def uw_entries(entry: dict[str, Any]) -> Iterator[Entry]:
     """Normalize an observatory headword and its lexical relations."""
-    word = single_word(entry["headword"])
-    if not word:
+    title = entry["headword"].strip()
+    if not title:
         return
+    word = single_word(title)
     origins = {
         UW_ORIGINS.get(tag["label"].removeprefix("Pochodzenie "), "")
         for tag in entry["tags"]
@@ -402,7 +403,8 @@ def uw_entries(entry: dict[str, Any]) -> Iterator[Entry]:
         word,
         qualifiers="neol.",
         origin=code,
-        links=tuple(uw_links(entry, word)),
+        links=tuple(uw_links(entry, word)) if word else (),
+        analyses=() if word else (Analysis(form=title),),
         senses=tuple(
             uw_sense(number, sense)
             for number, sense in enumerate(entry.get("senses", []), start=1)
@@ -414,7 +416,7 @@ def uw_entries(entry: dict[str, Any]) -> Iterator[Entry]:
             if origin_note or code
             else None
         ),
-        relations=tuple(uw_relations(entry, word)),
+        relations=tuple(uw_relations(entry, word or title)),
         fields=tuple(Feature(label, text) for label, text in fields.items()),
         labels=tuple(tag["label"] for tag in entry["tags"]),
     )

@@ -190,3 +190,17 @@ wszystkich badanych kategorii):
   (2 812 EN) i `alt_of.extra` (2 507 EN) w `Sense.fields`.
 - Rozmiar Parquet 00c: `kaikki_enwiktionary` 83,16 MB (`2 090 806`
   wierszy), `kaikki_plwiktionary` 74,40 MB (`2 107 227` wierszy).
+
+## Hasła wielowyrazowe Obserwatorium UW (2026-12-20)
+
+W 00b jest 2 903 haseł, a wcześniej do 00c trafiało 2 184. Funkcja
+`uw_entries` odrzucała 719 haseł wielowyrazowych, ponieważ `single_word`
+zwraca dla nich pusty wynik. Po poprawce wszystkie 2 903 hasła mają
+wiersz w `entries.parquet`; 719 wierszy ma `form=""`, pusty `lemma`
+i oryginalną frazę w `Analysis.form`, tak jak Kaikki.
+
+Znaczenia, etymologia, pola (w tym „Informacja słowotwórcza”), etykiety
+i relacje `see_also` oraz `variant` fraz pozostają w 00c. Relacje fraz
+są przechowywane w zagnieżdżonym `relations`, a płaskie `links` dotyczą
+haseł jednowyrazowych, dzięki czemu etap 02 nie tworzy par słów z fraz.
+Wszystkie 2 184 dotychczasowe wiersze mają identyczne wartości.
