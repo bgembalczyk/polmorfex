@@ -3530,7 +3530,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-114 — `word_extraction/word_table.py` (`WordTable`)
 
-- [ ] Wydzielić klasę `WordTable` (`word_extraction.py:183-240`) do
+- [x] Wydzielić klasę `WordTable` (`word_extraction.py:183-240`) do
   `src/polmorfex/pipeline/word_extraction/word_table.py`.
 
 Zależności — REF-109, REF-110, REF-111.
