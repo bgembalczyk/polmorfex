@@ -20,8 +20,6 @@ from polmorfex.pipeline.word_extraction.functions import (
     Extractor,
     ccpl,
     cells,
-    child_text,
-    children,
     extract_words,
     kaikki,
     korba,
@@ -32,8 +30,6 @@ from polmorfex.pipeline.word_extraction.functions import (
     native_words,
     nkjp,
     psych,
-    tag_name,
-    text,
     token_words,
     wfn,
     wordnet,
@@ -45,6 +41,12 @@ from polmorfex.pipeline.word_extraction.raw_records import (
 )
 from polmorfex.pipeline.word_extraction.raw_source import RawSource
 from polmorfex.pipeline.word_extraction.word_table import WordTable
+from polmorfex.pipeline.word_extraction.xml_nodes import (
+    child_text,
+    children,
+    tag_name,
+    text,
+)
 
 __all__ = [
     "BASE_COLUMNS",

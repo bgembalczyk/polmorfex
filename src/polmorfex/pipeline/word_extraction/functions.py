@@ -6,7 +6,7 @@ import re
 from contextlib import ExitStack
 from functools import partial
 from itertools import groupby
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.ccpl_table import build_token
 from polmorfex.pipeline.token_rows import INDEX, RECORD
@@ -24,6 +24,11 @@ from polmorfex.pipeline.word_extraction.constants import (
 )
 from polmorfex.pipeline.word_extraction.raw_source import RawSource
 from polmorfex.pipeline.word_extraction.word_table import WordTable
+from polmorfex.pipeline.word_extraction.xml_nodes import (
+    child_text,
+    children,
+    text,
+)
 from polmorfex.readers.texts import wordpress_tokens
 
 if TYPE_CHECKING:
@@ -114,31 +119,6 @@ def nkjp(source: RawSource, out: WordTable) -> None:
                 "tokens",
                 (record.cells[INDEX], *cells(record, columns)),
             )
-
-
-def tag_name(node: dict[str, Any]) -> str:
-    """Return the tag of ``node`` without its namespace."""
-    return str(node["tag"]).rsplit("}", 1)[-1]
-
-
-def children(node: dict[str, Any], tag: str) -> list[dict[str, Any]]:
-    """Return the children of ``node`` that have the given ``tag``."""
-    return [
-        child for child in node.get("children", []) if tag_name(child) == tag
-    ]
-
-
-def text(node: dict[str, Any]) -> str:
-    """Return the text of ``node`` with its descendants."""
-    return (node.get("text") or "") + "".join(
-        text(child) + (child.get("tail") or "")
-        for child in node.get("children", [])
-    )
-
-
-def child_text(node: dict[str, Any]) -> str:
-    """Return the text of the children of ``node``."""
-    return "".join(text(child) for child in node.get("children", []))
 
 
 def ccpl(source: RawSource, out: WordTable) -> None:
