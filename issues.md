@@ -3443,7 +3443,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-110 — `word_extraction/cells.py`
 
-- [ ] Wydzielić funkcje komórek (`word_extraction.py:49-80`) do
+- [x] Wydzielić funkcje komórek (`word_extraction.py:49-80`) do
   `src/polmorfex/pipeline/word_extraction/cells.py`.
 
 Zależności — REF-109.

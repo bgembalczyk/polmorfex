@@ -29,9 +29,14 @@ from polmorfex.pipeline.singleton_lists import (
     rewrap_cells,
 )
 from polmorfex.pipeline.token_rows import INDEX, RECORD, TokenRows
+from polmorfex.pipeline.word_extraction.cells import (
+    cell_value,
+    escape,
+    json_text,
+    unescape,
+)
 from polmorfex.pipeline.word_extraction.constants import (
     BASE_COLUMNS,
-    ESCAPE,
     KORBA_MORPHOLOGY,
     KORBA_SEGMENTATION,
     TOKEN,
@@ -42,38 +47,6 @@ from polmorfex.readers.texts import wordpress_tokens
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterator, Sequence
     from pathlib import Path
-
-
-def escape(value: str) -> str:
-    """Escape ``value`` for a tab-separated cell."""
-    return (
-        json.dumps(value, ensure_ascii=False)[1:-1]
-        if ESCAPE.search(value)
-        else value
-    )
-
-
-def unescape(value: str) -> str:
-    """Undo the escaping done by ``escape``."""
-    if "\\" in value:
-        decoded: str = json.loads(f'"{value}"')
-        return decoded
-    return value
-
-
-def json_text(value: object) -> str:
-    """Return ``value`` as compact JSON text."""
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
-
-
-def cell_value(raw: str, *, json_cell: bool) -> str:
-    """Return the text of a raw cell, decoding JSON when needed."""
-    if not raw:
-        return ""
-    if not json_cell:
-        return unescape(raw)
-    value = json.loads(raw)
-    return value if isinstance(value, str) else ""
 
 
 @dataclass(frozen=True, slots=True)
