@@ -9,7 +9,7 @@ from functools import partial
 from operator import itemgetter
 from pathlib import Path
 from sys import intern
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.filters import WORD_LIST_FILTERS
@@ -42,7 +42,8 @@ from polmorfex.pipeline.bucket_spill import (
     spill_name,
     write_bucket_payloads,
 )
-from polmorfex.pipeline.parsed_sources import parsed_word_inputs
+from polmorfex.pipeline.parsed_parquet import HINTS, decode_nested
+from polmorfex.pipeline.parsed_sources import parsed_word_batch_inputs
 from polmorfex.pipeline.words.constants import (
     BUCKETS,
     DICTIONARIES,
@@ -62,12 +63,25 @@ from polmorfex.readers import coarse_pos
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
+    import pyarrow as pa
+
+    from polmorfex.pipeline.parsed_parquet import BatchReader
     from polmorfex.pipeline.types import Counts, Facts, Removed
     from polmorfex.readers import Entry, EntryReader
+    from polmorfex.readers.base.entry import Analysis
 
 LEMMA_IN_COL = WORD_COLUMNS.index("lemma_in")
 HOMONYMS_COL = WORD_COLUMNS.index("homonyms")
 ACCEPTED_LEMMA_MASK = sum(LEMMA_SOURCES)
+BATCH_EXTRA_COLUMNS = (
+    ("pos", "pos"),
+    ("name_types", "name_type"),
+    ("qualifiers", "qualifiers"),
+    ("segmentations", "segmentation"),
+    ("affixes", "affix"),
+    ("formations", "formation"),
+    ("origin", "origin"),
+)
 
 
 def casing(token: str) -> str:
@@ -113,6 +127,33 @@ def record(entry: Entry, source_id: str, facts: Facts, counts: Counts) -> None:
         counts[word, source_id] += 1
 
 
+def record_analysis_items(
+    analyses: tuple[Analysis, ...],
+    row_info: tuple[str, str, bool],
+    source_id: str,
+    facts: Facts,
+) -> None:
+    """Record ``analyses`` for one row into ``facts``."""
+    form, word, is_token = row_info
+    found = facts[word]
+    for analysis in analyses:
+        # An analysis of another form (a phrase) is not of this word.
+        if analysis.form not in {"", form}:
+            continue
+        if lemma := canonical_word(analysis.lemma):
+            facts[lemma].update(
+                (("sources", source_id), ("lemma_in", source_id))
+            )
+            found.add(("lemmas", intern(lemma)))
+            if analysis.homonym:
+                facts[lemma].add(("homonyms", intern(clean(analysis.homonym))))
+        if is_token and analysis.tag:
+            found.add(("pos", intern(clean(analysis.tag))))
+        for value in (analysis.pos, analysis.coarse_pos):
+            if value:
+                found.add(("source_pos", intern(clean(value))))
+
+
 def record_analyses(
     entry: Entry, word: str, source_id: str, facts: Facts
 ) -> None:
@@ -122,25 +163,92 @@ def record_analyses(
     and tag; each one counts. The lemmas keep the homonym marks of the
     source, and the parts of speech are kept as the source writes them.
     """
-    found = facts[word]
     if entry.homonym and (lemma := canonical_word(entry.lemma)):
         facts[lemma].add(("homonyms", intern(clean(entry.homonym))))
-    for analysis in entry.analyses:
-        # An analysis of another form (a phrase) is not of this word.
-        if analysis.form not in {"", entry.form}:
+    if entry.analyses:
+        record_analysis_items(
+            entry.analyses,
+            (entry.form, word, entry.token),
+            source_id,
+            facts,
+        )
+
+
+def _record_batch_extras(
+    batch: pa.RecordBatch,
+    names: set[str],
+    row_words: list[str | None],
+    facts: Facts,
+) -> None:
+    """Add present optional text columns of ``batch`` to ``facts``."""
+    for target_col, src_col in BATCH_EXTRA_COLUMNS:
+        if src_col not in names:
             continue
-        if lemma := canonical_word(analysis.lemma):
-            facts[lemma].update(
-                (("sources", source_id), ("lemma_in", source_id))
-            )
+        values = cast("list[str]", batch[src_col].to_pylist())
+        for word, value in zip(row_words, values, strict=True):
+            if not word or not value:
+                continue
+            found = facts[word]
+            for item in clean(value).split("|"):
+                if item:
+                    found.add((target_col, intern(item)))
+
+
+def record_batch(
+    batch: pa.RecordBatch, source_id: str, facts: Facts, counts: Counts
+) -> None:
+    """Record one Arrow ``RecordBatch`` directly without ``Entry``."""
+    names = set(batch.schema.names)
+    forms = cast("list[str]", batch["form"].to_pylist())
+    words = cast("list[str]", batch["form_key"].to_pylist())
+    tokens = cast("list[bool]", batch["token"].to_pylist())
+    lemmas = (
+        cast("list[str]", batch["lemma_key"].to_pylist())
+        if "lemma_key" in names
+        else None
+    )
+    pos_col = (
+        cast("list[str]", batch["pos"].to_pylist()) if "pos" in names else None
+    )
+    homonyms = (
+        cast("list[str]", batch["homonym"].to_pylist())
+        if "homonym" in names
+        else None
+    )
+    src_fact = ("sources", source_id)
+    lemma_facts = (src_fact, ("lemma_in", source_id))
+    row_words: list[str | None] = [None] * batch.num_rows
+    for idx, word in enumerate(words):
+        lemma = lemmas[idx] if lemmas is not None else ""
+        if lemma:
+            facts[lemma].update(lemma_facts)
+        if not word or (
+            pos_col is not None and pos_col[idx].startswith("aglt")
+        ):
+            continue
+        row_words[idx] = word
+        found = facts[word]
+        found.add(src_fact)
+        found.add(("casing", casing(clean_word(forms[idx]))))
+        if lemma:
             found.add(("lemmas", intern(lemma)))
-            if analysis.homonym:
-                facts[lemma].add(("homonyms", intern(clean(analysis.homonym))))
-        if entry.token and analysis.tag:
-            found.add(("pos", intern(clean(analysis.tag))))
-        for value in (analysis.pos, analysis.coarse_pos):
-            if value:
-                found.add(("source_pos", intern(clean(value))))
+            if homonyms is not None and homonyms[idx]:
+                facts[lemma].add(("homonyms", intern(clean(homonyms[idx]))))
+        if tokens[idx]:
+            counts[word, source_id] += 1
+    _record_batch_extras(batch, names, row_words, facts)
+    if "analyses" in names:
+        analyses_iter = cast(
+            "Iterable[tuple[Analysis, ...]]",
+            decode_nested(HINTS["analyses"], batch["analyses"]),
+        )
+        for row_word, form, is_token, analyses in zip(
+            row_words, forms, tokens, analyses_iter, strict=True
+        ):
+            if row_word and analyses:
+                record_analysis_items(
+                    analyses, (form, row_word, is_token), source_id, facts
+                )
 
 
 def dump(directory: Path, name: str, facts: Facts, counts: Counts) -> None:
@@ -169,6 +277,29 @@ def spill(directory: Path, item: tuple[int, tuple[str, EntryReader]]) -> None:
         flushed = 0
         for entry in reader():
             record(entry, source_id, facts, counts)
+            if len(facts) >= FLUSH_WORDS:
+                dump(
+                    directory,
+                    spill_name(number, flushed, source_id),
+                    facts,
+                    counts,
+                )
+                flushed += 1
+                facts, counts = defaultdict(set), Counter()
+        dump(directory, spill_name(number, flushed, source_id), facts, counts)
+
+
+def spill_batches(
+    directory: Path, item: tuple[int, tuple[str, BatchReader]]
+) -> None:
+    """Read Arrow batches of one source and flush facts."""
+    number, (source_id, reader) = item
+    with gc_disabled():
+        facts: Facts = defaultdict(set)
+        counts: Counts = Counter()
+        flushed = 0
+        for batch in reader():
+            record_batch(batch, source_id, facts, counts)
             if len(facts) >= FLUSH_WORDS:
                 dump(
                     directory,
@@ -320,6 +451,46 @@ def iter_with_lemma_index(
         yield row, shown
 
 
+def _merge_buckets_and_write(
+    opts: WordsOptions,
+    tmp: Path,
+    workers: int,
+    public: frozenset[str],
+) -> MergedWords:
+    """Merge spilled buckets in ``tmp`` and write Stage 01 tables."""
+    out = opts.output_dir
+    removed: Removed = {rule.name: [] for rule in WORD_LIST_FILTERS}
+    stats: Counter[str] = Counter()
+    parts: list[Path] = []
+    lemma_rows: list[tuple[str, int, str]] = []
+    for part, found, counted in parallel_map(
+        partial(merge_bucket, tmp, public), list(range(BUCKETS)), workers
+    ):
+        parts.append(part)
+        stats.update(counted)
+        for name_of_rule, rows in found.items():
+            removed[name_of_rule].extend(rows)
+    merged = heapq.merge(
+        *(
+            (
+                (row.partition("\t")[0], row, shown)
+                for row, shown in read_part_rows(part)
+            )
+            for part in parts
+        ),
+        key=itemgetter(0),
+    )
+    table, sample_rows = write_table(
+        (out / WORDS_FILENAME, sample_path_of(out / WORDS_FILENAME)),
+        WORD_COLUMNS,
+        iter_with_lemma_index(merged, lemma_rows),
+        opts.sample_modulus,
+        out,
+    )
+    write_lemma_index(out / LEMMA_INDEX_FILENAME, lemma_rows)
+    return MergedWords(table, sample_rows, stats, removed)
+
+
 def merge_sources(
     opts: WordsOptions,
     inputs: Iterable[tuple[str, EntryReader]],
@@ -327,43 +498,29 @@ def merge_sources(
     public: frozenset[str],
 ) -> MergedWords:
     """Spill every source into buckets, merge them, write the table."""
-    out = opts.output_dir
-    removed: Removed = {rule.name: [] for rule in WORD_LIST_FILTERS}
-    stats: Counter[str] = Counter()
-    parts: list[Path] = []
-    lemma_rows: list[tuple[str, int, str]] = []
-    with tempfile.TemporaryDirectory(dir=out) as name:
+    with tempfile.TemporaryDirectory(dir=opts.output_dir) as name:
         tmp = Path(name)
         for _ in parallel_map(
             partial(spill, tmp), list(enumerate(inputs)), workers
         ):
             pass
-        for part, found, counted in parallel_map(
-            partial(merge_bucket, tmp, public), list(range(BUCKETS)), workers
+        return _merge_buckets_and_write(opts, tmp, workers, public)
+
+
+def merge_source_batches(
+    opts: WordsOptions,
+    inputs: Iterable[tuple[str, BatchReader]],
+    workers: int,
+    public: frozenset[str],
+) -> MergedWords:
+    """Spill Arrow batch sources, merge buckets, write the table."""
+    with tempfile.TemporaryDirectory(dir=opts.output_dir) as name:
+        tmp = Path(name)
+        for _ in parallel_map(
+            partial(spill_batches, tmp), list(enumerate(inputs)), workers
         ):
-            parts.append(part)
-            stats.update(counted)
-            for name_of_rule, rows in found.items():
-                removed[name_of_rule].extend(rows)
-        merged = heapq.merge(
-            *(
-                (
-                    (row.partition("\t")[0], row, shown)
-                    for row, shown in read_part_rows(part)
-                )
-                for part in parts
-            ),
-            key=itemgetter(0),
-        )
-        table, sample_rows = write_table(
-            (out / WORDS_FILENAME, sample_path_of(out / WORDS_FILENAME)),
-            WORD_COLUMNS,
-            iter_with_lemma_index(merged, lemma_rows),
-            opts.sample_modulus,
-            out,
-        )
-    write_lemma_index(out / LEMMA_INDEX_FILENAME, lemma_rows)
-    return MergedWords(table, sample_rows, stats, removed)
+            pass
+        return _merge_buckets_and_write(opts, tmp, workers, public)
 
 
 def write_removed_tables(
@@ -433,12 +590,13 @@ def collect_words(options: WordsOptions | None = None) -> WordsResult:
     workers = worker_count(opts.workers)
     out = opts.output_dir
     summary_path = prepare_output_dir(out)
-    inputs = parsed_word_inputs(
+    inputs = parsed_word_batch_inputs(
         opts.parsed_sources_dir,
         workers,
         columns=(
             "form",
-            "lemma",
+            "form_key",
+            "lemma_key",
             "pos",
             "name_type",
             "qualifiers",
@@ -451,7 +609,7 @@ def collect_words(options: WordsOptions | None = None) -> WordsResult:
             "analyses",
         ),
     )
-    merged = merge_sources(
+    merged = merge_source_batches(
         opts, inputs, workers, public_source_ids(opts.sources_dir)
     )
     rule_summaries = write_removed_tables(opts, merged.removed)

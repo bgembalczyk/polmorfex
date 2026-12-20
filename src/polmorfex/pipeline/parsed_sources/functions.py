@@ -37,6 +37,7 @@ from polmorfex.pipeline.parsed_parquet import (
     NESTED,
     PARQUET_FILENAME,
     PROVENANCE,
+    parquet_batch_readers,
     parquet_readers,
     write_parquet,
 )
@@ -58,6 +59,7 @@ from polmorfex.sources import compute_sha256
 if TYPE_CHECKING:
     from collections.abc import Collection, Iterator, Sequence
 
+    from polmorfex.pipeline.parsed_parquet import BatchReader
     from polmorfex.pipeline.types import Normalized
 
 
@@ -257,6 +259,24 @@ def parse_sources(
     )
 
 
+def _parsed_table_paths(
+    directory: Path, source_ids: Collection[str] | None
+) -> list[tuple[str, Path]]:
+    """Resolve Stage 00c Parquet paths listed in ``SUMMARY.yaml``."""
+    summary_path = directory / SUMMARY_FILENAME
+    summary = yaml.safe_load(summary_path.read_text(encoding="utf-8"))
+    paths: list[tuple[str, Path]] = []
+    for source, table in summary["tables"].items():
+        if source_ids is not None and source not in source_ids:
+            continue
+        path = directory / table.get("path", f"{source}/{PARQUET_FILENAME}")
+        if path.suffix != ".parquet":
+            msg = f"Expected a Parquet source table: {path}"
+            raise ValueError(msg)
+        paths.append((source, path))
+    return paths
+
+
 def parsed_word_inputs(
     directory: Path,
     workers: int,
@@ -265,16 +285,23 @@ def parsed_word_inputs(
     source_ids: Collection[str] | None = None,
 ) -> list[tuple[str, EntryReader]]:
     """Read selected columns of Stage 00c tables in ordered ranges."""
-    summary_path = directory / SUMMARY_FILENAME
-    summary = yaml.safe_load(summary_path.read_text(encoding="utf-8"))
     inputs: list[tuple[str, EntryReader]] = []
-    for source, table in summary["tables"].items():
-        if source_ids is not None and source not in source_ids:
-            continue
-        path = directory / table.get("path", f"{source}/{PARQUET_FILENAME}")
-        if path.suffix != ".parquet":
-            msg = f"Expected a Parquet source table: {path}"
-            raise ValueError(msg)
+    for source, path in _parsed_table_paths(directory, source_ids):
         readers = parquet_readers(path, workers, columns)
+        inputs.extend((source, reader) for reader in readers)
+    return inputs
+
+
+def parsed_word_batch_inputs(
+    directory: Path,
+    workers: int,
+    *,
+    columns: Sequence[str],
+    source_ids: Collection[str] | None = None,
+) -> list[tuple[str, BatchReader]]:
+    """Read selected Stage 00c columns directly as Arrow batches."""
+    inputs: list[tuple[str, BatchReader]] = []
+    for source, path in _parsed_table_paths(directory, source_ids):
+        readers = parquet_batch_readers(path, workers, columns)
         inputs.extend((source, reader) for reader in readers)
     return inputs
