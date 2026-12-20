@@ -1,12 +1,12 @@
 stage: 01_words
 stats:
-  total_words: 5598171
-  words_listed_as_lemma: 464293
+  total_words: 5597684
+  words_listed_as_lemma: 464272
   total_removed_unique: 2016
   per_source:
-    ccpl: 45156
-    kaikki_enwiktionary: 1189585
-    kaikki_plwiktionary: 993092
+    ccpl: 45036
+    kaikki_enwiktionary: 1183596
+    kaikki_plwiktionary: 993661
     morphynet: 74455
     nkjp1m: 143342
     obserwatorium_uw: 2146
@@ -18,14 +18,14 @@ stats:
     wiktionary_prefixes: 659
     wiktionary_suffixes: 1069
   only_in_source:
-    ccpl: 3855
-    kaikki_enwiktionary: 67345
-    kaikki_plwiktionary: 125461
-    morphynet: 799
-    nkjp1m: 9475
-    obserwatorium_uw: 1261
-    plwordnet: 11784
-    polimorf: 359589
+    ccpl: 3852
+    kaikki_enwiktionary: 66625
+    kaikki_plwiktionary: 125816
+    morphynet: 806
+    nkjp1m: 9477
+    obserwatorium_uw: 1253
+    plwordnet: 11783
+    polimorf: 359626
     polish_wfn: 437
     sgjp: 1380
     unisegments_metamorphosis: 5
@@ -44,9 +44,9 @@ tables:
   removed/sample_combining_form.tsv:
     path: removed/sample_combining_form.tsv
     storage: git
-    rows: 719
-    bytes: 20202
-    sha256: 2ea828fb6e1557224a22031857482a0be3b5bfba4240407ab308cfb9013c8bfb
+    rows: 720
+    bytes: 20207
+    sha256: 70a78a7cd2277d1a7c35e09d49b3421f3d8c98b95bff366533f5f2dceed47849
     columns:
     - word
     - sources
@@ -71,9 +71,9 @@ tables:
   removed/sample_multiword.tsv:
     path: removed/sample_multiword.tsv
     storage: git
-    rows: 363
-    bytes: 10025
-    sha256: 4940a92eb9c06dd1b0f421ca46c1f5815fbeca4b23ea93c34e4e799d87e1825c
+    rows: 362
+    bytes: 9999
+    sha256: fb4ddee0c31395e26674d63e94ecae20492bb2726e3a70f09ea62a8f5e9380cb
     columns:
     - word
     - sources
@@ -108,8 +108,8 @@ tables:
     path: removed/sample_starts_with_punctuation.tsv
     storage: git
     rows: 471
-    bytes: 12870
-    sha256: cdfcfe8aac7537f6f3f444d9cf4ea8381043297c8f9467858fac5651338f5460
+    bytes: 12850
+    sha256: c7451e57eb1b1499b65fa8d24788509b5c3f6d34b09a9f5a7323c01f03da1a9d
     columns:
     - word
     - sources
@@ -136,7 +136,7 @@ tables:
     storage: git
     rows: 348
     bytes: 38671
-    sha256: beb2027960324308dd5199d4b174d17015f14d3d1cfa52ab6455d8b74d209df8
+    sha256: b1c1db0f98b1d4b433dc2d8337f0399dc68fb612227fb062928a487c6b89c98b
     columns:
     - word
     - sources

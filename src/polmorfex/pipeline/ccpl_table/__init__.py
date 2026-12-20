@@ -32,7 +32,7 @@ by no space, each token has one analysis, and the verb and the
 agglutinant agree in number; otherwise every token stays as it was.
 """
 
-from polmorfex.pipeline.ccpl_table.functions import (
+from polmorfex.pipeline.ccpl_table.constants import (
     CHILD_KEYS,
     COLUMNS,
     DISAMBIGUATED,
@@ -46,13 +46,18 @@ from polmorfex.pipeline.ccpl_table.functions import (
     SENTENCE_COLUMNS,
     TOKEN_COLUMNS,
     TOKEN_ROWS,
+)
+from polmorfex.pipeline.ccpl_table.functions import (
     Found,
-    blank,
-    build_token,
     check,
     json_text,
+    merge_verbs,
     recover_tokens,
     split_record,
+)
+from polmorfex.pipeline.ccpl_table.tokens import (
+    blank,
+    build_token,
     split_token,
     text_of,
 )
@@ -76,6 +81,7 @@ __all__ = [
     "build_token",
     "check",
     "json_text",
+    "merge_verbs",
     "recover_tokens",
     "split_record",
     "split_token",

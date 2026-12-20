@@ -2,60 +2,36 @@
 
 import html
 import json
-import re
 import xml.etree.ElementTree as ET
-from typing import Any, NamedTuple
+from typing import TYPE_CHECKING, Any, NamedTuple
 
-from polmorfex.pipeline.token_rows import TokenRows
-
-# What a token says, and the tokens it was merged from.
-CONTENT_COLUMNS = ("orth", "lex.base", "lex.ctag")
-NS = "ns"
-SEGMENTS = "segments"
-SEGMENT_KEYS = (*CONTENT_COLUMNS, NS)
-SEGMENT_COLUMNS = tuple(f"{SEGMENTS}.{key}" for key in SEGMENT_KEYS)
-SENTENCE_COLUMNS = (
-    *CONTENT_COLUMNS,
-    *SEGMENT_COLUMNS,
+from polmorfex.pipeline.ccpl_table.constants import (
+    AGLT_FIELDS,
+    AGLUTINANTS,
+    CHILD_KEYS,
+    CHUNK_ATTRIBUTES,
+    CHUNK_KEYS,
+    CONDITIONAL_PERSON,
+    CONTENT_COLUMNS,
+    ERROR_KEYS,
+    LISTED,
+    MARKS,
     NS,
-    "dataset",
+    NS_MARK,
+    NUMBERS,
+    ORTH,
+    PAST_FIELDS,
+    PAST_MARKS,
+    RECORD_KEYS,
+    SEGMENT_COLUMNS,
+    SEGMENT_KEYS,
+    SEGMENTS,
+    SENTENCE_COLUMNS,
+    TOKEN_COLUMNS,
 )
-COLUMNS = SENTENCE_COLUMNS
-JSON_COLUMNS = tuple(name for name in COLUMNS if name != "dataset")
-# The columns of the content of a token: one element for each token.
-TOKEN_COLUMNS = (*CONTENT_COLUMNS, *SEGMENT_COLUMNS)
-# Each token has a row: its content, and whether a space follows it.
-TOKEN_ROWS = TokenRows(
-    TOKEN_COLUMNS, positions=(NS,), shared=("dataset",), numbered=False
-)
-# The tags whose elements are listed in a column of their own.
-LISTED = ("tok", "lex", "chunk")
-ERROR_KEYS = frozenset({"parse_error", "raw_xml"})
-CHUNK_KEYS = frozenset({"tag", "attributes", "text", "tail"})
-CHUNK_ATTRIBUTES = frozenset({"id", "type"})
-# The parts of a broken document that tell where a token and a
-# sentence begin and end.
-MARKS = re.compile(r"<tok>|</tok>|<ns\s*/>|<sentence\b[^>]*>|</sentence>")
-NS_MARK = re.compile(r"<ns\s*/>")
-ORTH = re.compile(r"<orth>([^<]*)</orth>")
-RECORD_KEYS = frozenset({"tag", "attributes", "text", "tail", "children"})
-CHILD_KEYS = frozenset({"tag", "tail"})
-TOKEN_KEYS = frozenset({"tag", "text", "tail", "children"})
-DISAMBIGUATED = {"disamb": "1"}
-# The agglutinants of the verb "być": the form, its number and person.
-AGLUTINANTS = {
-    "m": ("sg", "pri"),
-    "em": ("sg", "pri"),
-    "ś": ("sg", "sec"),
-    "eś": ("sg", "sec"),
-    "śmy": ("pl", "pri"),
-    "ście": ("pl", "sec"),
-}
-NUMBERS = frozenset({"sg", "pl"})
-PAST_FIELDS = (4, 5)
-AGLT_FIELDS = 3  # aglt:number:person, then aspect and "wok"
-PAST_MARKS = frozenset({"agl", "nagl"})
-CONDITIONAL_PERSON = "ter"
+
+if TYPE_CHECKING:
+    import re
 
 
 def json_text(value: object) -> str:
@@ -68,114 +44,6 @@ def check(*, valid: bool, record: dict[str, Any]) -> None:
     if not valid:
         msg = f"CCPL record has content outside the columns: {record}"
         raise ValueError(msg)
-
-
-def blank(value: object) -> bool:
-    """Tell whether ``value`` is missing or only white space."""
-    return value is None or (isinstance(value, str) and not value.strip())
-
-
-def text_of(element: dict[str, Any], keys: frozenset[str]) -> str | None:
-    """Return the text of an ``element`` with only the ``keys``."""
-    check(
-        valid=element.keys() <= keys and blank(element.get("tail")),
-        record=element,
-    )
-    text = element.get("text")
-    check(valid=text is None or isinstance(text, str), record=element)
-    return text
-
-
-def split_token(token: dict[str, Any]) -> dict[str, Any]:
-    """Return the content of a CCPL ``token`` as its columns."""
-    check(
-        valid=token.keys() <= TOKEN_KEYS
-        and token.get("tag") == "tok"
-        and blank(token.get("text"))
-        and blank(token.get("tail")),
-        record=token,
-    )
-    elements = token.get("children") or []
-    tags = [element.get("tag") for element in elements]
-    rest = tags[1:]
-    check(
-        valid=tags[:1] == ["orth"]
-        and all(tag in {"lex", "ann"} for tag in rest)
-        and rest == sorted(rest, key=("lex", "ann").index),
-        record=token,
-    )
-    columns: dict[str, Any] = {
-        "orth": text_of(elements[0], frozenset({"tag", "text", "tail"})),
-        "lex.base": [],
-        "lex.ctag": [],
-        **{name: [] for name in SEGMENT_COLUMNS},
-    }
-    for element in elements[1:]:
-        if element["tag"] == "lex":
-            check(
-                valid=element.keys()
-                <= {"tag", "attributes", "children", "tail"}
-                and element.get("attributes") == DISAMBIGUATED
-                and blank(element.get("tail"))
-                and [c.get("tag") for c in element.get("children", [])]
-                == ["base", "ctag"],
-                record=element,
-            )
-            base, ctag = element["children"]
-            keys = frozenset({"tag", "text"})
-            columns["lex.base"].append(text_of(base, keys))
-            columns["lex.ctag"].append(text_of(ctag, keys))
-        else:
-            attributes = element.get("attributes", {})
-            check(
-                valid=isinstance(attributes.get("chan"), str)
-                and attributes.keys() <= {"chan", "head"},
-                record=element,
-            )
-            text_of(element, frozenset({"tag", "attributes", "text", "tail"}))
-    return columns
-
-
-def build_token(cells: dict[str, str]) -> dict[str, Any]:
-    """Return the token that the cells of a row of tokens hold."""
-    value = {name: json.loads(cells[name]) for name in CONTENT_COLUMNS}
-    orth: dict[str, Any] = {"tag": "orth"}
-    if value["orth"] is not None:
-        orth["text"] = value["orth"]
-    children = [orth]
-    bases = value["lex.base"]
-    ctags = value["lex.ctag"]
-    if not isinstance(bases, list):
-        bases = [bases]
-    if not isinstance(ctags, list):
-        ctags = [ctags]
-    for base, ctag in zip(bases, ctags, strict=True):
-        children.append(
-            {
-                "tag": "lex",
-                "attributes": dict(DISAMBIGUATED),
-                "children": [
-                    {"tag": "base", "text": base},
-                    {"tag": "ctag", "text": ctag},
-                ],
-            }
-        )
-    token: dict[str, Any] = {"tag": "tok", "children": children}
-    if SEGMENT_COLUMNS[0] in cells:
-        seg_lists = {
-            key: json.loads(cells[f"{SEGMENTS}.{key}"]) for key in SEGMENT_KEYS
-        }
-        count = len(seg_lists[SEGMENT_KEYS[0]])
-        if count:
-            token[SEGMENTS] = [
-                {key: seg_lists[key][index] for key in SEGMENT_KEYS}
-                for index in range(count)
-            ]
-    elif SEGMENTS in cells:
-        segments = json.loads(cells[SEGMENTS])
-        if segments:
-            token[SEGMENTS] = segments
-    return token
 
 
 class Analysis(NamedTuple):
@@ -442,6 +310,11 @@ def recover_token(body: str) -> tuple[dict[str, Any], bool] | None:
     still not well-formed, or says what the columns would not keep, is
     only known by its ``orth``, if it has one.
     """
+    # Local import: tokens imports check from this module.
+    from polmorfex.pipeline.ccpl_table.tokens import (  # noqa: PLC0415
+        split_token,
+    )
+
     attempts = [body]
     if "</tok>" not in body:
         attempts.append(NS_MARK.sub("", body).rstrip() + "</tok>")
@@ -522,6 +395,12 @@ def split_record(cells: dict[str, str]) -> dict[str, str]:
     ``ns`` lists, for each ``ns`` element, the number (from 0) of the
     token it follows, or -1 if it comes first.
     """
+    # Local import: tokens imports check from this module.
+    from polmorfex.pipeline.ccpl_table.tokens import (  # noqa: PLC0415
+        blank,
+        split_token,
+    )
+
     record = json.loads(cells["record"])
     row = dict.fromkeys(SENTENCE_COLUMNS, "")
     row["dataset"] = cells["dataset"]

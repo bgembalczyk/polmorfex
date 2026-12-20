@@ -1,4 +1,4 @@
-"""Extract the words of the native tables, as Stage 00c needs them."""
+"""Functions of the ``word_extraction`` stage."""
 
 import html
 import json
@@ -29,27 +29,19 @@ from polmorfex.pipeline.singleton_lists import (
     rewrap_cells,
 )
 from polmorfex.pipeline.token_rows import INDEX, RECORD, TokenRows
+from polmorfex.pipeline.word_extraction.constants import (
+    BASE_COLUMNS,
+    ESCAPE,
+    KORBA_MORPHOLOGY,
+    KORBA_SEGMENTATION,
+    TOKEN,
+)
 from polmorfex.readers import READERS_BY_ID
 from polmorfex.readers.texts import wordpress_tokens
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterator, Sequence
     from pathlib import Path
-
-ESCAPE = re.compile(r'[\x00-\x1f"\\]')
-TOKEN = re.compile(
-    r"https?://\S+|www\.\S+|@\w+|\S*\w\*\w\S*|\w+(?:[-'\u2019]\w+)*|[^\w\s]+"
-)
-BASE_COLUMNS = (
-    "word",
-    "source_file",
-    "source_table",
-    "source_row",
-    "source_field",
-)
-XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
-KORBA_MORPHOLOGY = "ann_morphosyntax"
-KORBA_SEGMENTATION = "ann_segmentation"
 
 
 def escape(value: str) -> str:

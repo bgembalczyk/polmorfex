@@ -3342,8 +3342,16 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-106 — `ccpl_table/constants.py`
 
-- [ ] Wydzielić stałe (`ccpl_table.py:26-52`) do
+- [x] Wydzielić stałe (`ccpl_table.py:26-52`) do
   `src/polmorfex/pipeline/ccpl_table/constants.py`.
+
+Wykonano 2026-12-20: stałe przeniesione bez zmian do
+`src/polmorfex/pipeline/ccpl_table/constants.py` (instancja `TOKEN_ROWS`
+tworzona z importowanego `TokenRows`, bez cyklu); `functions.py`
+importuje je z `constants`, a `__init__.py` re-eksportuje `COLUMNS`,
+`JSON_COLUMNS`, `TOKEN_ROWS` i pozostałe nazwy publiczne. Bramki:
+`ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+`pytest` (295 passed), `polmorfex --help`.
 
 Zależności — REF-105, REF-97.
 
@@ -3359,8 +3367,17 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-107 — `ccpl_table/tokens.py`
 
-- [ ] Wydzielić funkcje tokenów (`ccpl_table.py:67-152`) do
+- [x] Wydzielić funkcje tokenów (`ccpl_table.py:67-152`) do
   `src/polmorfex/pipeline/ccpl_table/tokens.py`.
+
+Wykonano 2026-12-20: `blank`, `text_of`, `split_token` i `build_token`
+przeniesione bez zmian do `src/polmorfex/pipeline/ccpl_table/tokens.py`;
+`functions.py` zostaje z `json_text`, `check` i `split_record`, a
+`split_record` importuje `split_token` lokalnie (unikł cyklu
+`functions` ↔ `tokens`; `tokens` importuje `check` z góry).
+`__init__.py` re-eksportuje te same nazwy. Bramki: `ruff check --fix`,
+`ruff format`, `mypy --strict src tests`, `pytest` (295 passed),
+`polmorfex --help`.
 
 Zależności — REF-106.
 
@@ -3376,8 +3393,14 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-108 — `word_extraction.py` → pakiet `word_extraction/`
 
-- [ ] Zamienić `src/polmorfex/pipeline/word_extraction.py` w pakiet `src/polmorfex/pipeline/word_extraction/` bez
-  dzielenia treści (jak REF-14a).
+- [x] Zamienić `src/polmorfex/pipeline/word_extraction.py` w pakiet `src/polmorfex/pipeline/word_extraction/` bez
+  dzielenia treści (jak REF-14a). (Wykonano 2026-12-20: `git mv` do
+  `word_extraction/functions.py` bez zmian kodu, tylko konwencjonalny
+  docstring modułu; docstring przeniesiony do `__init__.py` z re-eksportem
+  i `__all__` (wszystkie nazwy własne modułu, w tym `Extractor`);
+  `CODE_GROUPS`: `"word_extraction.py"` → `"word_extraction"` w 00b, 00c
+  i 04; importerzy nie wymagali zmian (brak monkeypatchy tego modułu);
+  ruff, mypy --strict i 295 testów czyste.)
 
 - Utworzyć `word_extraction/functions.py` z całą dotychczasową treścią pliku
   (bez zmian kodu) oraz `word_extraction/__init__.py`, który re-eksportuje
@@ -3397,8 +3420,15 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-109 — `word_extraction/constants.py`
 
-- [ ] Wydzielić stałe (`word_extraction.py:31-46`) do
+- [x] Wydzielić stałe (`word_extraction.py:31-46`) do
   `src/polmorfex/pipeline/word_extraction/constants.py`.
+
+  (Wykonano 2026-12-20: do `word_extraction/constants.py` przeniesiono
+  `ESCAPE`, `TOKEN`, `BASE_COLUMNS`, `XML_ID`, `KORBA_MORPHOLOGY`,
+  `KORBA_SEGMENTATION`; `functions.py` importuje je z `constants.py`,
+  a `__init__.py` re-eksportuje stałe z `constants.py`. `SAMPLE_MODULUS`
+  importowany jest już z `core.constants` (bez zmian), `NS_ELEMENT` nie
+  występuje w aktualnym kodzie. ruff, mypy --strict i 379 testów czyste.)
 
 Zależności — REF-108.
 
@@ -4387,6 +4417,221 @@ Python z innymi silnikami (rapidgzip, Arrow, Polars/DuckDB). Wyniki
 porównywać w benchmarkach AUD-07/09 z uwzględnieniem AUD-11 i REF-158.
 
 [Python concurrent.futures](https://docs.python.org/3.14/library/concurrent.futures.html).
+
+## Audyt wiki agentów (2026-12-20)
+
+Stan audytu: główne repozytorium `b3426b5`, repozytorium `agents/`
+`42bb930`. Sześć stron wiki miało 2 914 linii, 19 845 słów i 381
+odnośników względnych, z których 54 prowadziły do 38 nieistniejących
+ścieżek. `architektura.md` i `etapy-i-decyzje.md` zajmowały około 76%
+objętości. Wzajemne odnośniki między sześcioma stronami były kompletne.
+
+Zakres prac: `agents/wiki/`, z uwzględnieniem `AGENTS.md`. Wiki ma być
+aktualnym źródłem wiedzy roboczej. Zachować udokumentowane decyzje,
+uzasadnienia, pomiary i identyfikatory commitów w historii. Stan kodu,
+źródeł i backlogu sprawdzić ponownie przed każdą zmianą. Zatwierdzać
+zmiany wiki osobno w `git -C agents`, zgodnie z jej hookami. Zachować
+transkrypty `agents/sessions/` bajt w bajt. W razie zmian instrukcji
+zatwierdzić je osobno w głównym repozytorium.
+
+### WIKI-01 — Aktualizacja indeksu wiki (P0)
+
+- [ ] Przebudować `agents/wiki/README.md` tak, aby stanowił aktualną mapę
+  wiedzy i punkt wejścia do zadania agenta.
+- Dodać nawigację według etapów i tematów oraz wskazania, które strony
+  czytać przy zmianach źródeł, algorytmów, schematów i narzędzi.
+- Uzupełnić odnośniki do `docs/00b-kolumny.md`, `docs/00c-audyt.md`,
+  `issues.md`, `AGENTS.md` i katalogu `agents/sessions/` (obecny link do
+  katalogu prowadzi do jednego starego transkryptu).
+- Poprawić opis liczby źródeł i aktualnej numeracji etapów. Po wykonaniu
+  kolejnych zadań WIKI utrzymywać indeks w zgodzie z nową strukturą.
+
+Kryterium ukończenia — wszystkie strony wiki mają wpis w indeksie,
+aktualne odnośniki i krótką informację o przeznaczeniu.
+
+### WIKI-02 — Aktualny stan i archiwum decyzji (P0/P1)
+
+- [ ] Oddzielić obowiązujące zasady projektu od historii decyzji,
+  zastąpionych rozwiązań i zakończonych eksperymentów.
+- Zweryfikować aktualne nazwy etapów z `core/paths.py`, DAG z
+  `pipeline/runner/constants.py`, zasady próbek z `core/constants.py`,
+  publikację plików z `.gitignore` i źródła z ich rejestrem.
+- Poprawić m.in. nieaktualne nazwy 01 i 03a–03c, moduł próbek 100
+  zamiast 16 384, twierdzenie o przechowywaniu pełnych `SUMMARY.yaml`
+  w Gicie, dawny odczyt segmentacji ręcznych z 00b i opis pól
+  pochodzenia 00c. Zweryfikować wartości względem stanu przy realizacji.
+- Zachować historyczne decyzje, daty, commity, uzasadnienia i powiązania.
+  Oznaczyć status decyzji oraz wskazać decyzję ją zastępującą.
+
+Kryterium ukończenia — aktualna dokumentacja jest spójna z kodem, a
+zastąpione reguły i historyczne wyniki są dostępne w archiwum.
+
+### WIKI-03 — Dokumentacja poszczególnych etapów (P1)
+
+- [ ] Rozdzielić treść `etapy-i-decyzje.md` na aktualne strony etapów
+  00a, 00b, 00c, 01, 02, 03a, 03b, 03c, 03d i 04.
+- Dla każdego etapu opisać cel, wejścia, wyjścia, kanoniczne ścieżki,
+  schemat, algorytm, filtry, zależności, CLI, testy i ograniczenia.
+- Powiązać strony z aktualnymi modułami, dokumentacją schematów oraz
+  właściwymi decyzjami historycznymi. Uaktualnić indeks i odnośniki.
+- Wykorzystać rozdzielenie historii z WIKI-02 zamiast kopiować całą
+  chronologię na każdą stronę.
+
+Kryterium ukończenia — opis każdego z dziesięciu etapów pozwala ustalić
+jego aktualny kontrakt i miejsce w pipeline bez odczytu całej historii.
+
+### WIKI-04 — Uproszczenie mapy architektury (P1)
+
+- [ ] Przebudować `architektura.md` na aktualną mapę odpowiedzialności
+  pakietów, kontraktów oraz kierunków zależności.
+- Zastąpić długi katalog przenoszenia pojedynczych funkcji, klas i
+  stałych krótkimi opisami aktualnych pakietów i ich publicznego API.
+- Zachować ważne decyzje o refaktoryzacji w historii z odpowiednimi
+  commitami. Zweryfikować aktualne ścieżki modułów, w tym pakiety
+  `readers`, `core`, `pipeline`, `sources` i `cli`.
+- Zachować aktualny DAG, zasady determinizmu, izolacji etapów,
+  próbkowania i zarządzania artefaktami, odsyłając do stron etapów.
+
+Kryterium ukończenia — mapa odpowiada aktualnemu układowi kodu,
+umożliwia znalezienie implementacji i zawiera odnośniki do jej historii.
+
+### WIKI-05 — Pełny katalog źródeł (P2)
+
+- [ ] Uzupełnić `zrodla-danych.md` na podstawie wszystkich manifestów
+  `data/sources/*/*/SOURCE.yaml` oraz rejestru źródeł.
+- Dla każdego źródła wskazać identyfikator, przeznaczenie, możliwości,
+  status aktywności, format, licencję, dopuszczalność publikacji próbek,
+  czytniki, znane ograniczenia i odnośnik do manifestu.
+- Rozróżnić źródła domyślnej konfiguracji, dostępne przez
+  `run --all-sources` i dopuszczane przez jawną konfigurację. W dniu
+  audytu istniało 26 manifestów, z czego 13 źródeł wyłączono domyślnie.
+- Powiązać katalog z `data/sources/README.md` i zachować historię
+  odzyskania lub ponownego zrzutu danych.
+
+Kryterium ukończenia — katalog obejmuje każde źródło z rejestru i ma
+zgodne z manifestami, działające odnośniki oraz aktualny status.
+
+### WIKI-06 — Mapa przepływu informacji (P2)
+
+- [ ] Udokumentować przepływ informacji źródłowej od 00a przez 00b i
+  00c do konsumentów w etapach 01–04.
+- Dla istotnych kategorii danych wskazać reprezentację wejściową,
+  transformacje, reprezentację w 00c, faktycznego konsumenta oraz
+  informacje odkładane, świadomie pomijane lub jeszcze niewykorzystywane.
+- Ująć dane fleksyjne, morfologiczne, słowotwórcze, relacje, przykłady,
+  etymologię, cechy UD, segmentacje, afiksy i metadane pochodzenia.
+- Uwzględnić rozpakowywanie struktur, list i obiektów JSON oraz kolejki
+  `deferred/`, `removed/` i `linguistic/`. Oprzeć szczegółowy opis
+  kolumn na `docs/00b-kolumny.md` i `docs/00c-audyt.md`.
+
+Kryterium ukończenia — mapa pozwala prześledzić każdy istotny rodzaj
+informacji ze źródła do wyjścia oraz wskazuje potwierdzone straty.
+
+### WIKI-07 — Naprawa odnośników (P0)
+
+- [ ] Usunąć wszystkie niedziałające odnośniki względne do plików,
+  katalogów i nagłówków wiki.
+- Audyt wykazał 54 uszkodzone wystąpienia odnośników do 38 różnych
+  ścieżek (4 w architekturze, 41 w etapach, 2 w otwartych sprawach,
+  7 w źródłach danych). Ponowić pomiar na aktualnych stronach.
+- Poprawić odnośniki po przeniesieniu źródeł do `lexical/` i `texts/`,
+  zmianie numeracji etapów oraz rozbiciu modułów na pakiety.
+- Historyczne odnośniki opatrzyć właściwym commitem i ścieżką z epoki.
+  Dla lokalnych artefaktów wyraźnie wskazać ich etap oraz ścieżkę;
+  pełne pliki wynikowe mogą nie istnieć w czystym checkoutcie.
+
+Kryterium ukończenia — lokalne odnośniki do aktualnej dokumentacji i
+kodu są poprawne, a historyczne lub lokalne artefakty opisane czytelnie.
+
+### WIKI-08 — Uporządkowanie otwartych spraw (P2)
+
+- [ ] Przejrzeć `otwarte-sprawy.md` i uzgodnić aktualne zadania z
+  `issues.md` (kanonicznym backlogiem projektu).
+- Przenieść zakończone zadania, rozwiązane błędy i stare eksperymenty
+  do historii, a pomiary do miejsca wskazanego w WIKI-10.
+- Zachować otwarte decyzje językowe, niepotwierdzone hipotezy oraz
+  obserwacje niezbędne przy realizacji poszczególnych zadań.
+- Linkować do identyfikatora issue zamiast duplikować jego stan lub
+  listę kroków. Zaktualizować stare stwierdzenia po weryfikacji kodu.
+
+Kryterium ukończenia — aktualna lista nie zawiera zakończonych spraw
+jako otwartych, a status zadań ma jedno źródło w `issues.md`.
+
+### WIKI-09 — Dokumentacja algorytmów językowych (P2)
+
+- [ ] Opracować aktualne opisy lematyzacji i homonimii, rozpoznawania
+  fleksji i derywacji, segmentacji, złożeń, oboczności, klityk,
+  klasyfikacji afiksów oraz konfliktów między źródłami.
+- Dla każdego algorytmu opisać wejścia i wyjścia, reguły decyzyjne,
+  priorytety, przypadki brzegowe, przykłady i znane ograniczenia.
+- Wskazać rzeczywiste funkcje i odpowiednie testy oraz powiązania ze
+  stronami etapów i źródeł. Opisy zasad odróżnić od pomysłów i hipotez.
+- Wykorzystać istniejące decyzje projektowe i przykłady, sprawdzając
+  ich aktualność względem implementacji.
+
+Kryterium ukończenia — opisy umożliwiają zrozumienie reguł językowych
+bez konieczności rekonstruowania ich z historii commitów.
+
+### WIKI-10 — Archiwum pomiarów wydajności (P3)
+
+- [ ] Zebrać pomiary rozproszone w `architektura.md`, `etapy-i-decyzje.md`,
+  `otwarte-sprawy.md` i `narzedzia-i-jakosc.md` na dedykowanej stronie.
+- Dla każdego pomiaru podać datę, commit, konfigurację źródeł, wersje
+  narzędzi i środowisko, liczbę workerów, wielkość danych, czas,
+  zużycie pamięci (jeśli zmierzone), metodę i punkt odniesienia.
+- Oznaczyć wyniki sprzed zmian schematów lub algorytmów jako historyczne.
+  Brakujące metadane oznaczyć jako nieznane, bez odtwarzania ich z pamięci.
+- Powiązać porównania z AUD-07, AUD-22, AUD-23 i odpowiednimi REF, w tym
+  z pomiarami gotowych rozwiązań z REF-154–167.
+
+Kryterium ukończenia — pomiary zachowują kontekst, pozwalają ocenić
+porównywalność wyników i wskazują właściwe zadania optymalizacyjne.
+
+### WIKI-11 — Aktualizacja procedur roboczych (P3)
+
+- [ ] Przebudować `narzedzia-i-jakosc.md` na aktualny przewodnik pracy
+  z repozytorium. Zweryfikować polecenia względem CLI i konfiguracji.
+- Opisać uruchamianie pojedynczych etapów i podzbiorów źródeł,
+  wznowienie pipeline, walidację manifestów i diagnostykę przerwanego
+  przebiegu, odzyskanie plików oraz różnicę między `fetch` i `run`.
+- Uporządkować pracę równoległą, izolowane worktree, kontrolę cudzych
+  zmian i commitowanie z obowiązkowymi hookami. Usuwanie oczekujących
+  katalogów wynikowych opisywać z uwzględnieniem trwających przebiegów.
+- Usunąć z głównego przewodnika dawne, jednorazowe instrukcje scalania
+  gałęzi i opisy stanu worktree, zachowując je w historii.
+
+Kryterium ukończenia — procedury są wykonywalne na bieżącym kodzie,
+zgodne z `AGENTS.md` i odsyłają do aktualnej konfiguracji jakości.
+
+### WIKI-12 — Metadane aktualności stron (P3)
+
+- [ ] Ustalić spójny, prosty format metadanych każdej aktualnej strony:
+  data ostatniej weryfikacji, commit kodu i pliki będące podstawą opisu.
+- Zaktualizować zasady wiki w indeksie i dokumentować weryfikację przy
+  zmianach. Dla archiwum zachować datę i commit historycznej decyzji.
+- Oznaczać, które opisy wymagają ponownego sprawdzenia po zmianie
+  wskazanych modułów, schematów, źródeł lub konfiguracji.
+- Utrzymywać metadane w sposób, który nie wymaga przepisywania całej
+  wiki przy każdym commicie niezwiązanym z danym tematem.
+
+Kryterium ukończenia — agent może ustalić podstawę aktualności każdej
+strony i szybko odnaleźć właściwe miejsca w kodzie lub konfiguracji.
+
+### WIKI-13 — Automatyczna kontrola jakości wiki (P3)
+
+- [ ] Dodać lekką, powtarzalną kontrolę poprawności wiki preferując
+  istniejące narzędzia i mechanizmy Git.
+- Sprawdzać lokalne odnośniki, nagłówki, wzajemne powiązania stron,
+  indeks, metadane aktualności oraz zgodność nazw etapów i źródeł z
+  kanonicznymi rejestrami. Uwzględniać historyczne commity i ignorowane
+  artefakty lokalne przy sprawdzaniu odnośników.
+- Zapewnić możliwość uruchomienia kontroli dla całej wiki i wykrycie
+  błędu przed zatwierdzeniem zmian. Udokumentować polecenie.
+- Ograniczyć zakres do `agents/wiki/`; nie formatować ani nie modyfikować
+  zapisów w `agents/sessions/`. Zachować obowiązkową kontrolę sekretów.
+
+Kryterium ukończenia — kontrola przechodzi dla poprawnego stanu wiki
+oraz wykrywa przykładowy błędny link lub brak zgodności ze schematem.
 
 ## Globalny audyt potoku (2026-12-18)
 
