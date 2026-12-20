@@ -1610,9 +1610,10 @@ Do rozstrzygnięcia (warianty, od najmniejszej do największej zmiany):
   kierunek, czyli przeróbkę na metody klas. Rozstrzygnąć oba issue razem,
   żeby 03b i 03d miały tę samą konwencję.
 
-  Wstępne zalecenie (do potwierdzenia przez użytkownika): zacząć od 1 +
-  3 jako jednej sesji (bez zmian wyniku), a 2 zostawić na osobną sesję po
-  przeglądzie, bo zmienia pola publicznego wyniku i CLI.
+  Pierwotne zalecenie (sprzed decyzji REF-31): zacząć od 1 + 3.
+  Po decyzji o metodach klas zastosować tę konwencję również w 03b;
+  REF-36 rozszerza zadanie o zbieranie, sortowanie i zapis cięć.
+  Zachować dotychczasowe pola publicznego wyniku i CLI.
 
 - Do zachowania: `SUMMARY.yaml` etapu 03b i wszystkie jego tabele
   identyczne bajt w bajt (`cmp` przed i po na wyniku `segment-derivations`
@@ -1885,6 +1886,517 @@ Analiza (stan `HEAD` po `1522e9d`):
   osobno.
 - Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src
   tests`, `pytest`.
+
+### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
+
+Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
+`3a50362`, w tym 84 definicje oznaczone `@dataclass`. Sprawdzono drzewo
+AST (definicje, pola, metody, adnotacje argumentów i wyników, wywołania
+konstruktorów), użycie pól i funkcji w kodzie oraz miejsca importu w
+`src/` i `tests/`. Przejrzano również klasy już posiadające metody,
+ponieważ część ich zachowania nadal realizują funkcje lub inne klasy.
+W `tests/` nie ma własnych dataclassów.
+
+Wspólne ustalenia dla REF-35..REF-49:
+
+- Fabryki tworzące obiekt z plików lub innych danych umieszczać w jego
+  klasie jako `@classmethod`. Operacje na stanie obiektu umieszczać
+  w metodach instancji. Zachować `@dataclass`, w tym dotychczasowe
+  `frozen`, `slots`, wartości domyślne i typy pól, chyba że osobno
+  uzgodniono zmianę reprezentacji.
+- Przypisać metodę właścicielowi danych. Funkcje działające na całej
+  kolekcji obiektów, generyczne algorytmy i operacje I/O wspólne dla
+  różnych typów mogą zostać funkcjami. Funkcje wejściowe etapów z
+  `@atomic_stage` nadal są punktami wejścia potoku.
+- Przed migracją sprawdzić importy z `__init__.py`, wywołania spoza
+  pakietu i cele `monkeypatch` w testach. Aktualizować wywołania w tym
+  samym commicie. Zachować dotychczasowe publiczne API (w razie
+  potrzeby delegująca funkcja), także dla trybu użycia bez runnera.
+- W przypadku cyklu importów oddzielić rzeczywiście wspólne funkcje
+  pomocnicze lub rozdzielić klasy na pliki zgodnie z konwencją
+  REF-17..REF-24. Nie przenosić importów do ciał metod wyłącznie celem
+  ukrycia cyklu. Unikać przenoszenia całej funkcji do klasy, jeśli
+  większość operacji dotyczy kilku niezależnych obiektów.
+- Do zachowania: kolejność i bajty TSV/Parquet/JSONL, próbek oraz
+  `SUMMARY.yaml` (w tym wersji publicznej), komunikaty CLI, pola
+  wyników, domyślne konfiguracje, strumieniowanie, bezpieczeństwo
+  ścieżek, maski źródeł i kolejność operacji atomowych. Manifesty
+  przebiegu zawierają odcisk kodu, więc po refaktoryzacji odcisk sam
+  w sobie będzie inny.
+- Każde zadanie realizować osobno, a większe zadania etapami.
+  Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `pytest` oraz porównanie odpowiedniego etapu w tymczasowych
+  katalogach przed i po zmianie (pełne wejście, jeśli dostępne).
+  Przy wspólnym kodzie `core/`, źródłach lub runnerze sprawdzić także
+  pełny przebieg lub odpowiednie zależne etapy. Commit kodu i wiki
+  zgodnie z `AGENTS.md`.
+
+Priorytet proponowany: najpierw REF-32 → REF-31, następnie REF-30 wraz
+z REF-36 i REF-35 (te same konwencje 03b–03d); potem REF-37, REF-38,
+REF-40, REF-39, REF-42, REF-43, REF-45 i REF-41. Mniejsze REF-44 oraz REF-46–REF-49
+można wykonywać niezależnie od dużych etapów, przy czym REF-44 korzysta
+z API źródeł z REF-43. REF-33 wykonać przed REF-41,
+a REF-34 przed REF-39 (te same pakiety). Numery linii odnoszą się
+do stanu audytu.
+
+### REF-35 — klasy z metodami w `compound_detection/` (etap 03c)
+
+- [ ] Przenieść operacje dotyczące indeksu, granic, konfiguracji łańcucha,
+  danych morfologicznych i wyników do ich klas.
+
+Wszystkie dziewięć dataclassów z `compound_detection/dataclasses.py`
+jest pozbawionych metod. Analogicznie do REF-31, `detect_compounds`
+(`functions.py:585`) buduje i przekazuje duże obiekty, a funkcje
+oddzielnie czytają ich pola. Proponowane przypisanie (`functions.py`):
+
+| Klasa | Funkcje / proponowane metody |
+| --- | --- |
+| `BoundaryAcc` / `WordIndex` | `expand_boundary_state` (114) jako metoda akumulatora lub indeksu; akumulator dopisuje granice, indeks dostarcza relacje. |
+| `WordIndex` | `collect_boundaries` (170) → `boundaries_for(word)`; zachować przeszukiwanie i budowę `Boundaries`. |
+| `Boundaries` | `valid_chain_end` (204), `interfix_allowed` (234) – walidacja własnych granic. |
+| `ChainConfig` | `find_filtered_chain` (262) → metoda wyszukiwania; fabryki konfiguracji z `build_chain_configs` (377). |
+| `MorphologyData` | `load_morphology_data` (333) → `load`; `scan_words` (468) → metoda z własnym indeksem, maskami i tabelami cięć. |
+| `CompoundPaths` | `prepare_compound_detection` (314) → `prepare`; zachować tworzenie katalogów i usuwanie starych nazw plików. |
+| `CompoundRows` | `write_compound_tables` (496) – zapis dwóch tabel wynikowych oraz metoda zliczająca `o` i `other`. |
+| `CompoundDetectionResult` | `compound_detection_result` (562) → `from_run`, korzysta z liczników `CompoundRows` i danych `MorphologyData`. |
+
+`compound_summary` (533) rozdzielić na sekcje metod `MorphologyData`
+i `CompoundRows`, a zapis tabeli słów przypisać do `MorphologyData`.
+`process_word_for_compounds` (406) koordynuje dwa wyszukiwania i też
+może wejść do metody skanowania. `MorphologyData` zawiera dziś
+`pref_splits`, `suf_splits` i `known` także wewnątrz `index`;
+korzystać z jednego indeksu przy wyszukiwaniu. `load_splits` (448)
+zwraca trzy wartości wykorzystywane przy ładowaniu morfologii; można
+włączyć ją do fabryki, zachowując liczenie tabel.
+
+`CompoundDetectionOptions` pozostaje konfiguracją. Czyste algorytmy
+`find_compound_chain`, `pick_longer`, `format_compound_row` i
+czytniki TSV pozostają funkcjami. Najpierw granice i konfiguracje,
+potem ładowanie i skanowanie, na końcu summary i result. Sprawdzić
+`test_compound_detection.py` oraz golden etapu 03c, szczególnie wygraną
+pierwszego łańcucha przy remisie i kolejność słów/interfiksów.
+
+### REF-36 — zbieranie i zapisywanie cięć w klasach 03b (uzupełnienie REF-30)
+
+- [ ] Rozszerzyć REF-30 o warstwę przetwarzania cięć w
+  `derivational_segmentation/`, zgodnie z REF-31.
+
+W `functions.py` oprócz dwóch funkcji opisanych w REF-30 występują:
+
+- `CutSets`: `record_cuts` (313) → metoda `record`;
+  `collect_cuts` (334) → fabryka zbierająca cięcia. Dziś zwraca krotkę
+  `CutSets, Counter, Counter`: liczniki segmented/linguistic powinny
+  mieć właściciela (np. stan zbierania lub istniejące
+  `SegmentationCounts`), zamiast być osobno rozpakowywane.
+- `Pair`: `affixed_pairs` (66) → fabryka/iterator `from_table`
+  lub konstruktor pojedynczej pary z wiersza, który oblicza `split`.
+  Samo `split_prefix` / `split_suffix` zostaje w warstwie morfologii.
+- `SortContext`: `classify_direct_word` (98) → metoda obok
+  `record_morph`; `sort_words` (264) tworzy kontekst i powtarza dostęp
+  do jego tabel, liczników i `out` – główna pętla jako metoda
+  klasy przyjmująca `CutSets`.
+- `SortedOutputs` / `DeferredSummaries`: `write_deferred_tables`
+  (159) → metoda wyjść lub fabryka zapisująca ich podsumowania.
+  `write_morph_tables` (206) korzysta z liczników/masek będących
+  stanem `SortContext`; przypisać zapis liczników temu właścicielowi.
+- `open_segmentation_tables` (239) to odpowiednik `open_tables`
+  w REF-31 – zwraca słownik writerów i oddzielny writer alternacji.
+  Rozważyć wspólny obiekt tabel 03b otwierany przez fabrykę, używany
+  przez kontekst, zamiast rozpakowywania krotki.
+- `SegmentationCounts`, `SegmentationContext` i
+  `DerivationalSegmentationResult` – sekcje podsumowania i fabryka
+  wyniku w zakresie wcześniejszego REF-30.
+
+Kolejność: najpierw zbieranie cięć, następnie sortowanie i zapis,
+na końcu podsumowanie (REF-30). Zachować m.in. wyjątkowe bazy WFN,
+przenoszenie masek, powody odłożenia i kolejność wierszy.
+`DerivationalSegmentationOptions` pozostaje konfiguracją.
+Testy: `test_derivational_segmentation.py`, golden etapu 03b.
+
+### REF-37 — logika partycjonowania relacji (etap 02)
+
+- [ ] W `relation_partition/` połączyć klasy ze składaniem i odczytem
+  wyników partycjonowania.
+
+- `PartitionedRelations` ma 16 pól. `partition_word_relations`
+  (`functions.py:574`) składa je po rozdzieleniu relacji
+  fleksyjnych, derywacyjnych i konfliktów → `PartitionedRelations.build`.
+  `collect_related_words` (626) czyta 12 własnych kolekcji →
+  `related_words()`. `partition_removed_rules` z
+  `word_relations/functions.py:349` czyta dwa pola usuniętych par →
+  `removed_rules()`. Zastąpić wywołania w etapie 02 i jego tabelach.
+- `QualifiedSplit`: `resolve_qualified_multi_lemma`
+  (`relation_partition/functions.py:268`) → fabryka `resolve`
+  budująca pięć kolekcji. `promote_multi_lemma_infl` (519) dodatkowo
+  modyfikuje zewnętrzne `only_infl` i `active_links`, więc zostaje
+  koordynacją; korzysta z fabryki kwalifikatorów.
+- Pozostałe funkcje rozwiązywania konfliktów przetwarzają słowniki par
+  i są algorytmami używanymi przy budowie obiektu. Nie uzależniać ich
+  od już zbudowanego `PartitionedRelations`.
+
+Zachować rozłączność tabel, promocję kaskadową, kolejność i przyczyny
+usunięcia. `partition_word_relations` jest bezpośrednio importowana
+w `test_core.py` i `test_base_lemmas_and_relations.py`; zachować
+punkt wejścia delegujący do klasy.
+
+### REF-38 — kolekcja par, zapis tabel i wynik relacji (etap 02)
+
+- [ ] Uzupełnić klasy z `word_relations/` i `relation_tables/`
+  o metody gromadzenia danych, generowania podsumowań i wyniku.
+
+| Klasa | Funkcje / proponowane metody |
+| --- | --- |
+| `PairAccumulator` | `collect_pairs` (`word_relations/functions.py:85`) oblicza stan przez `acc.record`, pakuje tagi i wyciąga cztery pola → `collect(reader, allowed)` i `worker_output(source)`; zewnętrzny worker nadal może być funkcją. |
+| `PairAnnotations` | `write_inflection_files` i `write_identity_forms_table` (`relation_tables/functions.py:78,160`) powtarzają odczyt częstości i tagu → `cells_for(pair)`, z dotychczasowymi wartościami domyślnymi. |
+| `WrittenRelationTables` | `write_relation_tables` (483) → `write`/fabryka; `write_relations_summary` (497) → metody sekcji tabel aktywnych, kolejek odłożonych i lingwistycznych. |
+| `WordRelationsResult` / `RunSummary` | `word_relations_result` (`word_relations/functions.py:380`) → `from_run(written, run)`; zachować wszystkie 18 pól wyniku. |
+
+`collect_inflections` (185) scala wyniki workerów, buduje
+`PairAnnotations` i zwraca czteroelementową krotkę. Rozważyć jeden
+obiekt scalonych wyników, jeśli pozwoli wspólnie obsłużyć stan par,
+metadanych, adnotacji i odrzuceń. `PairAccumulator` jest stanem
+pojedynczego workera (inne typy masek i tagów), więc nie używać go w
+tym celu bez uwzględnienia różnic. `write_active_tables`,
+`write_deferred_queues`, `write_linguistic_queues` pozostają
+wewnętrznymi krokami fabryki piszącej tabele; mogą przyjmować tylko
+potrzebne dane. `WordRelationsOptions` pozostaje konfiguracją.
+
+Realizować po REF-37 i z zachowaniem serializacji workerów,
+normalizacji, projekcji publicznej oraz kolejności zapisu podsumowania.
+Testy: `test_base_lemmas_and_relations.py`, `test_relations.py`,
+`test_public_projection.py`, golden etapu 02.
+
+### REF-39 — kontekst wejściowy i wynik inwentarza morfów (etap 04)
+
+- [ ] Przypisać operacje ze `morph_inventory/functions.py` do
+  istniejących klas, korzystając z klas `morph_stats`.
+
+- `UpstreamContext` (11 pól) i `load_upstream_context` (279) →
+  fabryka `load(opts)`. `lookup_pos` (355), `classify_propagated`
+  (366), `check_lemma` (443), `iter_inflection_stream` (453),
+  `iter_adverbs` (538), `iter_uninflected` (595),
+  `iter_deriv_and_compound_only` (618) czytają indeksy tego
+  kontekstu lub zmieniają jego audyt – metody kontekstu. Zbiór słów
+  derywacyjnych/złożonych w `build_morph_inventory` też należy do
+  kontekstu, podobnie obliczenie z nich słów bez wpisu fleksyjnego.
+- `InflSegRow`: `iter_infl_rows` (387) → `from_table` /
+  iterator fabryczny, `assemble_inflection_pieces` (406) →
+  metoda budowy morfów pojedynczego wiersza, korzysta z metod kontekstu.
+  Obecnie wynik to `pieces, analysis_source`.
+- `load_derivations_and_compounds` (234) zwraca cztery kolekcje,
+  `load_deriv_meta` (156) – trzy; są krokami budowy kontekstu lub
+  klas indeksów z REF-40. Unikać dublowania tych kolekcji.
+- `MorphInventoryResult`: obecnie 22 pola składane bezpośrednio w
+  końcówce `build_morph_inventory` (816); fabryka `from_run` i
+  metody podsumowań na `UpstreamContext`, `MorphCollector` oraz
+  `WrittenMorphTables` (REF-40) powinny uprościć tę funkcję.
+- `StreamAudit` już ma `note` oraz `summary`; nadal ma własną
+  odpowiedzialność. `stream_word_morphs` (746) scala generatory,
+  zapisuje tabelę i przekazuje rekordy do niezależnego kolektora:
+  zostawić tę koordynację jako funkcję, korzystającą z metod kontekstu.
+  `MorphInventoryOptions` pozostaje konfiguracją.
+
+Ważne: zachować strumieniowanie, sprawdzenie porządku także w końcówce
+łączenia fleksji, liczenie braków, publiczne maski faktów, porządek
+`heapq.merge`, zawartość manualnego porównania i pola wyniku.
+Testy: `test_morph_inventory.py`, `test_manual_segmentations.py`,
+`test_public_projection.py`, golden etapu 04.
+
+### REF-40 — zachowanie klas `morph_stats/` (etap 04)
+
+- [ ] Rozszerzyć istniejące klasy statystyk o logikę liczenia ich pól.
+
+Tu część refaktoryzacji już zrobiono (`BaseMorphStats.record_common`,
+`usage_columns`, `RoleStats`, `CoverageCounters`, `WordRecord`).
+Jednak `MorphRecorder` dalej jest właścicielem metod zmieniających
+pola siedmiu wyspecjalizowanych dataclassów.
+
+| Klasa | Przeniesienie / metoda |
+| --- | --- |
+| `RecordContext` | `MorphRecorder._build_record_context` (40) → `from_record(rec, public_sources)`: flagi, przykłady, morfy danego słowa. |
+| `PrefixStats` | `MorphRecorder._record_prefix` (97) → `record_occurrence`. |
+| `SuffixStats` | `_record_suffix` (121) → `record_occurrence`. |
+| `InterfixStats` | `_record_interfix` (154) → `record_occurrence`. |
+| `SeparatorStats` | `_record_separator` (171) → `record_occurrence`. |
+| `CliticStats` | `_record_clitic` (185) → `record_occurrence`. |
+| `EndingStats` | `_record_ending_occurrence` (200) → metoda wystąpienia, również końcówki zerowej. |
+| `StemStats` | `_record_stem` (219) → `record_occurrence`. |
+| `DerivPosIndex` | `MorphTableWriter._deriv_pos_counts` (63) → metoda indeksu, agregująca jego znaczniki POS. |
+| `DerivationalSplits` | `functions.py:18,66`, `suffix_cut_for_word` i `build_lemma_spans` → metody map segmentacji. |
+| `TypedSpan` | W `clip_spans` (106) przenieść obliczanie pojedynczego `MorphPiece` do metody zakresu; pętla po uporządkowanych zakresach nadal może być funkcją. |
+| `WordRecord` | `ending_stem` (164) → metoda rekordu, bo operuje na jego `pieces`. |
+| `RoleStats` | `MorphTableWriter._build_inventory` (425) buduje statystyki ról na podstawie wspólnego stanu i zbiorów ról; metoda liczenia/podsumowania na `RoleStats`. |
+
+Kandydat na dalszy mały krok: metody poszczególnych statystyk
+przygotowujące ich kolumny dodatkowe w `MorphTableWriter._write_*`,
+analogicznie do istniejącego `usage_columns`. Writer pozostaje
+odpowiedzialny za ścieżki, kolejność kolumn, próbkowanie i zapis.
+`MorphRecorder.record` pozostaje koordynatorem wyboru licznika według
+roli, internowania klucza i kolejności aktualizacji. Nie tworzyć
+odrębnego systemu dziedziczenia ani podwójnego zestawu liczników.
+`WrittenMorphTables` jest gotowym wynikiem zapisu; ewentualna metoda
+sekcji podsumowania jest częścią REF-39. `MorphPiece` jest pojedynczą
+wartością, na której brak odrębnej operacji do przeniesienia.
+
+Zachować przykład i maskę źródeł, klasy gramatyczne, limity (w tym osobny
+limit interfiksów), wszystkie liczniki i kolejność zapisu.
+Testy: `test_morph_inventory.py`, `test_public_projection.py`
+oraz golden etapu 04. Można wykonać przed REF-39.
+
+### REF-41 — ręczna adnotacja jako obiekt z metodami (etap 04)
+
+- [ ] W `manual_segmentations/` przenieść logikę pojedynczej adnotacji
+  do `Annotation` w `annotation.py`.
+
+`Annotation` (11 pól) nie ma metod, a w `functions.py` istnieją
+`parse_annotation` (fabryka z natywnego wiersza 00b), `classify`
+(ocena wobec heurystyki), `keys_of` (klucze rodziny) oraz `row_of`
+(renderowanie własnych pól, statusu i alternatyw). Proponowane metody:
+`from_row`, `classify`, `family_keys`, `as_row`. Wywołać je w
+`read_annotations` i `write_manual_segmentations`. Zachować
+`parse_annotation` jako delegujące API używane przez testy.
+
+`partition`, `intervals`, `decode_payload`, `format_spans` to
+pomocnicze operacje bez stanu adnotacji. Łączenie rodzin, rozdział
+train/eval i agregacja porównania zależą od całej kolekcji, więc
+pozostają osobnymi funkcjami. Zachować przyczyny odłożenia, zakresy
+znaków, alternatywy, kolejność TSV i filtrowanie heurystyk prywatnych.
+Testy: `test_manual_segmentations.py` i golden etapu 04.
+
+### REF-42 — agregacja i podsumowanie słów (etap 01)
+
+- [ ] W `words/` połączyć `MergedWords` z funkcjami wyniku agregacji.
+
+`MergedWords` posiada cztery pola (tabela, liczba próbek, liczniki
+i usunięcia). W `functions.py` dwie funkcje tworzą ten sam obiekt:
+`merge_sources` (270), w tym wybór silnika, oraz `merge_columnar`
+(358) – fabryka `MergedWords.build` z osobnymi krokami Python/DuckDB.
+`write_removed_tables` (387) otrzymuje dziś wyłącznie
+`merged.removed`; metoda `write_removed_tables(opts)`.
+`words_summary` (420) → metoda podsumowania, korzystająca z własnej
+tabeli, liczników i obliczonych liczebności. `counts_with_prefix`
+(261) zostaje generyczną operacją na licznikach. Dwa liczniki
+(`total_words` z tabeli i `total_removed` z unii słów) można
+obliczać metodami `MergedWords`. `WordsResult` (8 pól) powstaje
+w `collect_words` (447) → ewentualna fabryka `from_merge`, jeśli
+po przeniesieniu podsumowania nadal kopiuje te same dane.
+
+`WordsOptions` pozostaje konfiguracją; mechanizmy spill, merge,
+DuckDB i filtrowania strumienia są osobnymi algorytmami. Nie zmieniać
+silnika domyślnego, liczby materializowanych wierszy i sortowania,
+projekcji publicznej ani SQL (REF-26). Testy: `test_words.py`,
+`test_public_projection.py`, oba silniki i golden etapu 01.
+
+### REF-43 — manifest i plik źródłowy z własnymi metodami
+
+- [ ] Połączyć `SourceFile` i `SourceManifest` z operacjami w
+  `sources/manifest.py`, `download.py` i `sync.py`.
+
+| Klasa | Funkcje / proponowane metody |
+| --- | --- |
+| `SourceFile` | `parse_file_entry` (`manifest.py:54`) → `from_mapping`; `verify_file` (download.py:112) → `verify`; `is_valid` (136) → `is_valid`; `fetch_verified` (100) → `fetch_verified`, weryfikacja przed atomowym zastąpieniem. |
+| `SourceManifest` | `load_manifest` (`manifest.py:105`) → `load`; `resolve_file_path` (164) → `resolve_file`; `declared_files` z `readers/base/files.py:92` → metoda filtrowania i rozwiązywania plików, z tym samym błędem dla braku sufiksu. |
+| `SourceFile` / `SourceManifest` | `sync_file` (`sync.py:39`) → metoda pliku lub manifestu, łącząca rozwiązywanie ścieżki, wybór algorytmu, weryfikację i pobieranie. |
+
+Dodatkowo `manifest_fingerprints` i `source_fingerprints` z
+`pipeline/run_manifest/functions.py:81,91` operują na kolekcjach
+manifestów: można korzystać z metod wyliczania ścieżek/hashów
+pojedynczego manifestu. Polityka wyboru plików do odcisku przebiegu
+pozostaje w warstwie run manifest. `discover_manifests`,
+`find_manifest`, `select_manifests`, `sync_sources` nadal
+koordynują wiele obiektów; `download_file`, `compute_digest`,
+`latest_sha1` i `source_request` to generyczne operacje.
+`SyncResult` jest małym wynikiem pojedynczej operacji.
+
+Zachować publiczne funkcje `sources` i ich importy (także
+`readers/`, `core/source_flags/`), kontrolę wyjścia poza katalog,
+te same błędy i statusy plików git/local/external, algorytmy SHA-1
+i SHA-256, atomowość pobierania i testy z podmienianiem
+`download_file`. Kroki: parsowanie, weryfikacja i ścieżki,
+na końcu synchronizacja. Testy: `test_sources.py`,
+`test_source_registry.py`, `test_word_readers.py`,
+`test_run_manifest.py`.
+
+### REF-44 — fabryki wejść czytników w `SourceInput`
+
+- [ ] Przenieść do klasy `SourceInput` jej fabryki w
+  `readers/lexical/source_input.py`.
+
+Klasa ma już `parse_with`, `_iter_korba_zip`, `records`,
+`rich_records`, ale `split_input` (88) i `split_zip_members`
+(108) budują listy jej instancji. Fabryki `from_packed` oraz
+`from_zip_members` wybierają odpowiednie zakresy/pliki i tworzą
+obiekty przez `cls`. `find_inputs` (136) wybiera źródła i
+konfiguracje parserów, w tym liczbę workerów – zostaje funkcją
+koordynującą fabryki. Zachować re-eksporty i wywołania w
+`source_input_reader.py`, walidację, offset danych SGJP/PoliMorf
+oraz round-robin KORBA. Testy: `test_word_readers.py`,
+`test_korba_layers.py`.
+
+### REF-45 — surowe źródło, rekord i przekształcenie tabel (00b/00c)
+
+- [ ] W `source_words.py` i `word_extraction.py` uzupełnić klasy
+  `RawSource`, `Reshape`, `Record` o spójne metody.
+
+- `RawSource` ma już `columns`, `ordered_files`, `records` w
+  `word_extraction.py:92`. `mergeable` (`source_words.py:130`)
+  czyta jego schematy; → `mergeable()`. `table_rows` (149) używa
+  jego pól `root`, `source`, `files` i odczytu rekordów; bazową
+  iterację nad wskazanymi plikami/tabelą wydzielić jako metodę
+  `RawSource`, wykorzystywaną także przez istniejące `records`.
+- `Reshape` (6 pól, w tym cztery funkcje strategii): `lifted`
+  (`source_words.py:67`) → fabryka `Reshape.lifted`.
+  `table_rows` oraz `export_table` (198) pobierają jego splitter,
+  opisy kolumn, tokeny i podział. Przypisać klasie obliczanie
+  kolumn/opisu tabeli i przekształcenie pojedynczego rekordu lub
+  iteratora rekordów. Splitter jest tworzony raz na tabelę, należy
+  zachować jego stan (np. dla podziałów etykietowanych). Obsłużyć
+  także źródła bez `Reshape`. `export_table` i `export_source`
+  (263) są koordynacją zapisu plików i próbek.
+- `Record` (4 pola): `cells` (`word_extraction.py:249`) →
+  metoda `values_for(columns)` (nazwa `cells` jest polem).
+  `read_raw_records` (131) → fabryka iteratora w klasie lub metoda
+  czytnika `RawSource`, zachowując odczyt obu formatów i możliwość
+  czytania pojedynczego pliku. Funkcje CCPL/KORBA
+  (`ccpl_nodes`, `ccpl_chunks`, `korba_document` itd.) zależą od
+  specyficznych schematów źródeł, pozostają w adapterach.
+
+`RawSource` jest współdzielony z `parsed_sources/` i ekstraktorami
+00c; uniknąć zależności zwrotnej od `source_words.py`. Wybór
+ekstraktora `extract_words` i zapis 00c mogą pozostać funkcjami.
+Zadanie dotyczy obecnego pliku `source_words.py`; jeżeli REF-14
+zostanie dokończony wcześniej, dostosować ścieżki do docelowego
+pakietu. Zachować kolejność plików, numerowanie zdań i rekordów,
+klucze próbek, rekonstrukcję kolumn i tablic oraz wszystkie próbki 00b
+i dane 00c. Testy: `test_source_words.py`, `test_token_rows.py`,
+`test_korba_layers.py`, `test_parsed_sources.py`.
+
+### REF-46 — eksport pojedynczego wejścia Stage 00a
+
+- [ ] W `raw_sources/` rozważyć małą metodę `Input.export_into`.
+
+`Input` (`dataclasses.py:38`, 5 pól) posiada ścieżkę, zadeklarowany
+hash i split. W `functions.py:116`, w pętli `export`, dla każdego
+obiektu wykonywane są: ustawienie `tables.split`, wybór
+`raw_source_path(item.path)`, wywołanie `export_file`, opis
+`sha256`, `bytes` i `declared_sha256`. To spójna operacja
+pojedynczego wejścia, którą można przenieść do metody zwracającej jego
+opis. Funkcja `export` nadal zarządza zadaniem wieloplikowym,
+wspólnym kontekstem `Tables`, wyborem katalogu i podsumowaniem
+całego zadania. `export_file` i parsery poszczególnych formatów są
+operacjami na formatach, zachować ich współdzielenie i kierunek
+zależności. Przy okazji nie zmieniać rozgrupowania SPLIT_SOURCES.
+Mały kandydat, do realizacji jeśli pozwala uprościć pętlę bez cyklu
+importów. Testy: `test_raw_sources.py` i bajtowe porównanie 00a.
+
+### REF-47 — małe metody klas `core/io/`
+
+- [ ] `TableInfo` oraz `TsvSampling` powinny udostępnić własne
+  operacje, z których korzysta zapis etapów.
+
+- `TableInfo`: `core/io/functions.py:47`, `table_info(path, rows)`
+  oblicza hash i buduje 3-polowy obiekt. Fabryka
+  `TableInfo.from_file(path, rows)`; wszystkie obecne wywołania
+  są w `relation_tables/functions.py`. Zachować dotychczasową
+  funkcję publiczną jako delegację. Użyć istniejącego
+  `sources.compute_sha256`.
+- `TsvSampling`: `core/io/table_writers.py:20`,
+  `write_tsv_summary` korzysta z wszystkich 4 pól (maski,
+  modulus, liczby kolumn klucza i flagi stałych). Przenieść
+  obliczanie klucza i decyzję o próbkowaniu do metody np.
+  `includes(values)`; uwzględnić rozróżnienie samplingu wstępnego
+  i późniejszego limitowania próbek. `write_count_table` i
+  `write_removed_logs` są wspólnymi funkcjami zapisu, korzystają
+  z tej polityki. W `relation_tables` istnieje osobna reguła
+  `in_pair_sample`; zachować jej klucz i nie zamieniać jej
+  mechanicznie na sampling po komórkach.
+
+To drobne uspójnienie, bez przenoszenia całego I/O do klasy
+parametrów. Testy: `test_core.py`, `test_public_projection.py`,
+`test_base_lemmas_and_relations.py`, golden.
+
+### REF-48 — warunek odrzucenia w `FilterRule`
+
+- [ ] W `core/filters/rules.py` dać `FilterRule` metodę
+  `excludes(word, *, listed=False)` uwzględniającą
+  `matches` i `spares_listed`.
+
+Ten sam warunek
+`not (listed and rule.spares_listed) and rule.matches(word)`
+występuje w `pipeline/words/functions.py:209,342`
+(`merge_bucket` i `filtered_rows`, oba silniki agregacji).
+`core/filters/functions.py:128`, `apply_filters`, sprawdza samo
+`matches`; wywołanie metody z domyślnym `listed=False` zachowuje
+jego obecną semantykę. Decyzja o projekcji publicznej na podstawie
+wielu reguł `local_only` nadal zależy od grupy reguł i źródeł.
+Nie zmieniać list reguł ani ich dopasowań. Testy obu silników
+`test_words.py`, `test_core.py` i `test_public_projection.py`.
+
+### REF-49 — małe fabryki i wybór etapu w runnerze
+
+- [ ] Połączyć `PipelineOptions` i `StageSpec` z operacjami
+  dotyczącymi ich pól.
+
+`stage_range` (`runner/functions.py:59`) czyta wyłącznie
+`opts.from_stage` i `opts.to_stage`, sprawdza aliasy i granice.
+Metoda `PipelineOptions.stage_range()` korzysta ze `STAGES`
+z `runner/constants.py`. W `execute` (73) każdorazowo składany
+jest 5-polowy `StageSpec` z identyfikatora, katalogu, parametrów
+opcji, liczby workerów i odcisku kodu → fabryka
+`StageSpec.from_options(stage, path, options)` korzystająca z
+`stage_parameters` i `code_fingerprint`.
+
+`RunLedger` już jest klasą zarządzającą manifestami, a
+`PipelineResult` ma akcesory dla etapów. `stage_tasks` wiąże
+funkcje dziesięciu etapów i ich różne opcje; wraz z `execute`
+i `run_pipeline` pozostaje funkcją orkiestracji. Zachować zakres
+inkluzywny, aliasy, błędy, odciski semantycznych parametrów,
+blokady oraz kolejność validate/finalize/published. Testy:
+`test_cli.py`, `test_run_manifest.py`, `test_stage_boundaries.py`.
+
+### Pokrycie audytu klas danych
+
+Poniższy spis grupuje wszystkie 84 dataclassy według modułów.
+60 klas (włącznie z REF-30/31 oraz drobnymi kandydatami warunkowymi)
+objęto zadaniami, 24 pozostawiono jako konfiguracje, proste wartości
+lub klasy o spójnych metodach. W nawiasach podano liczbę klas w module. Zadania obejmują także
+uzasadnione przypadki, gdzie logika jest już częściowo w innej klasie.
+
+| Moduł | Objęte zadaniem | Pozostałe i powód |
+| --- | --- | --- |
+| `core/filters/rules.py` (1) | `FilterRule` (REF-48) | — |
+| `core/io/table_info.py`, `tsv_sampling.py` (2) | `TableInfo`, `TsvSampling` (REF-47) | — |
+| `core/source_flags/source_spec.py` (1) | — | `SourceSpec` ma fabrykę `of`; wyszukiwania w rejestrze dotyczą zbioru źródeł. |
+| `pipeline/base_lemmas/dataclasses.py` (2) | — | `BaseLemmasOptions`, `BaseLemmasResult`: konfiguracja i prosty wynik, jedna funkcja etapu. |
+| `pipeline/compound_detection/dataclasses.py` (9) | `BoundaryAcc`, `Boundaries`, `ChainConfig`, `CompoundPaths`, `CompoundRows`, `MorphologyData`, `WordIndex`, `CompoundDetectionResult` (REF-35) | `CompoundDetectionOptions`: konfiguracja. |
+| `pipeline/derivational_segmentation/dataclasses.py` (9) | `CutSets`, `Pair`, `SortContext`, `SortedOutputs`, `DeferredSummaries` (REF-36); `SegmentationCounts`, `SegmentationContext`, `DerivationalSegmentationResult` (REF-30/36) | `DerivationalSegmentationOptions`: konfiguracja. |
+| `pipeline/inflectional_segmentation/dataclasses.py` (6) | `BuildCounters`, `InflectionInputs`, `OutputTables`, `ProcessingContext`, `InflectionalSegmentationResult` (REF-31) | `InflectionalSegmentationOptions`: konfiguracja, REF-32 dla stałych. |
+| `pipeline/lifted_tables.py` (1) | — | `Lift` już ma metody schematu, kolumn, opisu i rozkładu pól; funkcje XML/JSON są generyczne. |
+| `pipeline/manual_segmentations/annotation.py` (1) | `Annotation` (REF-41) | — |
+| `pipeline/morph_inventory/dataclasses.py` (5) | `InflSegRow`, `UpstreamContext`, `MorphInventoryResult` (REF-39) | `StreamAudit` ma metody; `MorphInventoryOptions` to konfiguracja. |
+| `pipeline/morph_stats/dataclasses.py` (17) | `PrefixStats`, `SuffixStats`, `InterfixStats`, `SeparatorStats`, `CliticStats`, `EndingStats`, `StemStats`, `RecordContext`, `DerivPosIndex`, `DerivationalSplits`, `TypedSpan`, `WordRecord`, `RoleStats` (REF-40); `WrittenMorphTables` (REF-39/40) | `BaseMorphStats`, `CoverageCounters` mają metody; `MorphPiece` to pojedynczy segment. |
+| `pipeline/parsed_sources/dataclasses.py` (2) | — | `ParsedSourcesOptions`, `ParsedSourcesResult`: konfiguracja i prosty wynik. |
+| `pipeline/raw_sources/dataclasses.py` (3) | `Input` (REF-46) | `RawSourcesOptions`, `RawSourcesResult`: konfiguracja i prosty wynik. |
+| `pipeline/relation_partition/dataclasses.py` (2) | `PartitionedRelations`, `QualifiedSplit` (REF-37) | — |
+| `pipeline/relation_tables/data_classes.py` (2) | `WrittenRelationTables`, `PairAnnotations` (REF-38) | — |
+| `pipeline/run_manifest/dataclasses.py`, `run_ledger.py` (2) | `StageSpec` (REF-49) | `RunLedger` posiada metody walidacji i publikowania. |
+| `pipeline/runner/dataclasses.py` (2) | `PipelineOptions` (REF-49) | `PipelineResult` ma akcesory wyników. |
+| `pipeline/source_words.py` (3) | `Reshape` (REF-45) | `SourceWordsOptions`, `SourceWordsResult`: konfiguracja i prosty wynik. |
+| `pipeline/token_rows.py` (1) | — | `TokenRows` posiada fabrykę, rozbijanie tokenów, metody opisu kolumn. |
+| `pipeline/word_extraction.py` (2) | `Record`, `RawSource` (REF-45) | — |
+| `pipeline/word_relations/dataclasses.py` (4) | `PairAccumulator`, `WordRelationsResult`, `RunSummary` (REF-38) | `WordRelationsOptions`: konfiguracja. |
+| `pipeline/words/dataclasses.py` (3) | `MergedWords`, opcjonalnie `WordsResult` (REF-42) | `WordsOptions`: konfiguracja. |
+| `readers/lexical/source_input.py` (1) | `SourceInput` (REF-44) | — |
+| `sources/dataclasses.py` (3) | `SourceFile`, `SourceManifest` (REF-43) | `SyncResult`: mała wartość wyniku synchronizacji. |
+
+Poza dataclassami sprawdzono istniejące klasy czytników, writerów,
+kolektorów (`Tables`, `WordTable`, `Sampled*Writer`, `Reader`,
+`MorphCollector` itd.). Mają już metody związane ze swoim stanem.
+`Entry`, `Relations`, `RemovedRule`, `DeferredRow`, `DerivMeta`
+są `NamedTuple`, a `Pair` z `core/types.py` to alias krotki.
+Są to odrębne przypadki od dataclassów. Ewentualna metoda budowania
+wiersza lub wyniku na nich wymaga osobnego uzasadnienia; nie przewiduje
+się migracji reprezentacji tych typów w powyższych zadaniach.
 
 ## Globalny audyt potoku (2026-12-18)
 
