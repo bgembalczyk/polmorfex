@@ -4495,6 +4495,133 @@ porównywać w benchmarkach AUD-07/09 z uwzględnieniem AUD-11 i REF-158.
 
 [Python concurrent.futures](https://docs.python.org/3.14/library/concurrent.futures.html).
 
+## Rozszerzenie zastosowania wybranych rozwiązań po REF-154–167 (2026-12-20)
+
+Stan po `9c57d84`. Analiza całego `src/polmorfex/` i `tests/` pod kątem
+dalszego wykorzystania rozwiązań sprawdzonych i wdrożonych w
+`REF-154`–`REF-167` (PyArrow CSV/TSV, PyArrow `RecordBatch`/Parquet/IPC,
+LibYAML `CSafeLoader`/`CSafeDumper`, szybka ścieżka Unicode NFC,
+`graphlib.TopologicalSorter`, `Executor.map(buffersize=...)` z Python
+3.14) — bez dodawania nowych zewnętrznych zależności.
+
+### REF-168 — strumieniowy `read_tsv_batches_arrow` dla `read_source_masks` i etapów 03b–04
+
+- [ ] Dodać strumieniowy `read_tsv_batches_arrow` oparty o
+  `pyarrow.csv.open_csv` w `core/io/functions.py` i przenieść na niego
+  wielokolumnowe odczyty TSV.
+
+Po `REF-157` z Arrow CSV korzystają tylko `read_column_set` i
+`read_key_value_map`, natomiast ok. 25 wywołań `read_columns` nadal
+parsuje miliony wierszy w Pythonie (`split_tsv_line`):
+`core/io/functions.py:read_source_masks`,
+`inflectional_segmentation/functions.py` (`load_identity_forms`,
+`load_inflections`, `load_proper_name_inflections`, `load_chain_splits`),
+`compound_detection/functions.py`,
+`derivational_segmentation/functions.py` oraz
+`morph_inventory/functions.py` (~14 wywołań). `open_csv` zachowuje stały,
+niski narzut RAM (jak `read_columns`) przy ~2× szybszym parsowaniu C++
+i ścisłej walidacji szerokości wiersza.
+
+### REF-169 — odczyt tabel Stage 00b przez PyArrow CSV w `word_extraction`
+
+- [ ] Zmierzyć i wdrożyć `pyarrow.csv.open_csv` (z `quote_char=False`
+  i projekcją kolumn) w odczycie wielomilionowych tabel TSV Stage 00b
+  w `pipeline/word_extraction/raw_records.py`.
+
+Etap 00c czyta dziesiątki milionów wierszy TSV (SGJP, PoliMorf, NKJP1M,
+CCPL, Kaikki) pętlą Pythona po liniach. Przeniesienie odczytu na
+`open_csv` (z zachowaniem semantyki pustych komórek, ucieczek znaków
+i walidacji nagłówka) ujednolici warstwę TSV z `core/io` i ograniczy
+koszt parsowania tekstu w 00b → 00c.
+
+### REF-170 — bezpośredni odczyt `pa.RecordBatch` w pozostałych konsumentach 00c
+
+- [ ] Przenieść `manual_segmentations/functions.py:read_annotations` na
+  `parsed_word_batch_inputs` i uprościć nieużywane ścieżki `EntryReader`
+  w `relations/functions.py` oraz `word_relations/functions.py`.
+
+Po `REF-154`/`REF-155`/`REF-158` główne ścieżki Stage 01 i 02 nie
+tworzą już obiektów `Entry`, jednak `read_annotations` nadal korzysta z
+`parsed_word_inputs` (dla kolumn `form`, `lemma`, `segmentation`, `pos`,
+`links`), a w `relations` i `word_relations` pozostały pomocnicze ścieżki
+`EntryReader` (`spill`, `collect_inflections`, `collect_pairs`).
+Ujednolicenie ograniczy duplikację i pozostawi `batch_entries` wyłącznie
+dla testów i kontraktów.
+
+### REF-171 — kolumnowy spill Arrow IPC / Feather zamiast `pickle`
+
+- [ ] Porównać i zastąpić `pickle.dump`/`pickle.load` w
+  `pipeline/bucket_spill.py` i `word_relations/functions.py`
+  (`write_inflection_spill`) formatem Arrow IPC (LZ4) dla jednorodnych
+  kubełków relacji i fleksji.
+
+Obecnie Stage 01 i Stage 02 zapisują dziesiątki milionów krotek przez
+`pickle` (wymagając `# noqa: S301`, wysokiego kosztu serializacji Pythona
+i większego I/O). Zapis kolumnowy w Arrow IPC (LZ4) z istniejącej
+zależności `pyarrow` eliminuje `pickle`, zmniejsza obciążenie dysku
+i umożliwia wektorowe scalanie/sortowanie kubełków.
+
+### REF-172 — kolumnowy indeks Stage 02 (`inflections.parquet`) dla 03d i 04
+
+- [ ] Zbadać emisję kompaktowego artefaktu Parquet obok
+  `02_word_relations/inflections.tsv` (analogicznie do `lemma_index.parquet`
+  z AUD-12 i `typed_segments.parquet` z AUD-14).
+
+Najcięższym pozostałym plikiem TSV czytanym przez kolejne etapy jest
+`02_word_relations/inflections.tsv` (wraz z `proper_name_inflections.tsv`
+i `identity_forms.tsv` — łącznie ~5,5 mln wierszy czytanych w 03d i w
+ścieżkach zapasowych 04). Zapis Zstd Parquet z projekcją kolumn
+`(word, base_lemma, pos, tags, sources, nkjp1m_freq)` przyspieszy start
+etapu 03d bez zmiany formatu publicznych tabel TSV.
+
+### REF-173 — szybka ścieżka `unicodedata.is_normalized("NFC")` w `clean` i `clean_word`
+
+- [ ] Rozszerzyć optymalizację NFC z `REF-164` na `clean()` i
+  `clean_word()` w `core/morphology/functions.py`.
+
+`clean()` wywoływane jest dziesiątki milionów razy (dla `pos`,
+`qualifiers`, `name_type`, `homonym`, `tag`, `origin`, `affix` oraz w
+`clean_word` przy wyliczaniu `casing` każdego słowa w Stage 01) i zawsze
+uruchamia `unicodedata.normalize("NFC", ...)`, regex `INVISIBLE.sub` oraz
+`" ".join(text.split())`. Szybka ścieżka dla czystych napisów ASCII/NFC
+bez spacji brzegowych, podwójnych spacji i znaków niewidocznych
+wyeliminuje miliony alokacji list i wywołań regex przy 100% zgodności
+Unicode.
+
+### REF-174 — `ThreadPoolExecutor.map(buffersize=2)` w `encode_batches` i `chunksize` w `parallel_map`
+
+- [ ] Zastąpić ręczny lookahead `pending = pool.submit(...)` w
+  `pipeline/parsed_parquet.py:encode_batches` wywołaniem
+  `pool.map(arrow_table, batches, buffersize=2)` z Python 3.14 oraz
+  udostępnić `chunksize` w `core/parallel.py:parallel_map`.
+
+Ręczna pętla lookaheadu w `encode_batches` duplikuje wbudowany mechanizm
+ograniczonego bufora `Executor.map(buffersize=...)` z Python 3.14.
+Dodatkowo zmierzenie `chunksize` (np. przez opcjonalny obiekt konfiguracji
+dla zachowania limitu `PLR0913`) może zmniejszyć narzut IPC przy
+przetwarzaniu dziesiątek drobnych kubełków i zakresów row-groupów.
+
+### REF-175 — ujednolicenie odczytu i zapisu YAML w `tests/` na LibYAML
+
+- [ ] Zastąpić pozostałe 40 wywołań `yaml.safe_load` / `yaml.safe_dump`
+  w `tests/` funkcjami `load_yaml` / `dump_yaml` z `polmorfex.core.io`.
+
+Po `REF-160` cały kod produkcyjny w `src/` korzysta z LibYAML
+(`CSafeLoader` 9,7× / `CSafeDumper` 6,2×). Przeniesienie testów
+integracyjnych na te same helpery skróci czas uruchamiania `pytest`
+i ujednolici obsługę YAML w całym repozytorium.
+
+### REF-176 — `graphlib.TopologicalSorter` w grafach słowotwórczych Stage 03a/03b
+
+- [ ] Zbadać zastąpienie ręcznych pętli wykrywania cykli i porządkowania
+  łańcuchów derywacyjnych w `derivational_segmentation` (03b) oraz
+  `base_lemmas` (03a) przez `graphlib.TopologicalSorter` ze stdlib.
+
+Po wdrożeniu `TopologicalSorter` w `runner/constants.py` (`REF-166`)
+warto sprawdzić, czy jawne sortowanie topologiczne (lub detekcja cykli
+`CycleError`) uprości i przyspieszy budowanie łańcuchów `word → base`
+w 03a/03b przy zachowaniu dotychczasowych reguł rozstrzygania cykli.
+
 ## Audyt wiki agentów (2026-12-20)
 
 Stan audytu: główne repozytorium `b3426b5`, repozytorium `agents/`
