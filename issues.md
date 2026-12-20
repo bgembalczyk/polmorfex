@@ -3271,7 +3271,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-103 — `lifted_tables/lift.py` (`Lift`)
 
-- [ ] Wydzielić klasę `Lift` (`lifted_tables.py:90-222`) do
+- [x] Wydzielić klasę `Lift` (`lifted_tables.py:90-222`) do
   `src/polmorfex/pipeline/lifted_tables/lift.py`.
 
 Zależności — REF-101.

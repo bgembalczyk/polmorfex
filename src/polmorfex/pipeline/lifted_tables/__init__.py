@@ -54,7 +54,6 @@ from polmorfex.pipeline.lifted_tables.constants import (
 )
 from polmorfex.pipeline.lifted_tables.functions import (
     LIFTS,
-    Lift,
     escape,
     json_text,
     kept_keys,
@@ -73,6 +72,7 @@ from polmorfex.pipeline.lifted_tables.join import (
     lifted_columns,
     original_columns,
 )
+from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.spread import (
     check_labelled,
     spread_features,
