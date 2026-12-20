@@ -20,7 +20,6 @@ from polmorfex.pipeline.word_extraction.functions import (
     SOURCE_READERS,
     Extractor,
     extract_words,
-    kaikki,
     korba,
     korba_document,
     korba_documents,
@@ -30,6 +29,7 @@ from polmorfex.pipeline.word_extraction.functions import (
     wordnet,
     youth,
 )
+from polmorfex.pipeline.word_extraction.kaikki import kaikki
 from polmorfex.pipeline.word_extraction.native import (
     cells,
     native_names,

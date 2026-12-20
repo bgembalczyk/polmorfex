@@ -3612,7 +3612,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-118 — `word_extraction/kaikki.py`
 
-- [ ] Wydzielić ekstraktor Kaikki (`word_extraction.py:459-518`) do
+- [x] Wydzielić ekstraktor Kaikki (`word_extraction.py:459-518`) do
   `src/polmorfex/pipeline/word_extraction/kaikki.py`.
 
 Zależności — REF-116.
