@@ -17,11 +17,21 @@ import json
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from polmorfex.pipeline.lifted_tables.constants import SEPARATOR
+from polmorfex.pipeline.lifted_tables.functions import part
+from polmorfex.pipeline.lifted_tables.join import join_object
+from polmorfex.pipeline.lifted_tables.kaikki_keys import (
+    KAIKKI_EN_HEAD_TEMPLATE_ARGS,
+    KAIKKI_EN_INFLECTION_TEMPLATE_ARGS,
+)
+from polmorfex.pipeline.lifted_tables.spread import spread_object
+
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
 DEFERRED_DIRNAME = "deferred"
 UNWRAPPED_LISTS_KEY = "unwrapped_lists"
+UNWRAPPED_OBJECTS_KEY = "unwrapped_objects"
 DEFER_REASON_COLUMN = "defer_reason"
 DEFER_COLUMNS_COLUMN = "defer_columns"
 DEFER_METADATA_COLUMNS = (DEFER_REASON_COLUMN, DEFER_COLUMNS_COLUMN)
@@ -38,6 +48,15 @@ SINGLETON_LISTS: dict[str, tuple[str, ...]] = {
         "inflection_templates.name",
         "inflection_templates.args",
     ),
+}
+
+# Unwrapped singleton-list columns that become single JSON objects and
+# are lifted into per-key columns in active tables.
+UNWRAPPED_OBJECTS: dict[str, dict[str, tuple[str, ...]]] = {
+    "kaikki_enwiktionary": {
+        "head_templates.args": KAIKKI_EN_HEAD_TEMPLATE_ARGS,
+        "inflection_templates.args": KAIKKI_EN_INFLECTION_TEMPLATE_ARGS,
+    },
 }
 
 
@@ -152,4 +171,80 @@ def rewrap_cells(
     for column in columns:
         if column in updated:
             updated[column] = rewrap_cell(updated[column])
+    return updated
+
+
+def unwrapped_objects_for(
+    source: str, unwrapped: Sequence[str]
+) -> dict[str, tuple[str, ...]]:
+    """Return configured single-object lifts among ``unwrapped``."""
+    configured = UNWRAPPED_OBJECTS.get(source, {})
+    if not configured or not unwrapped:
+        return {}
+    present = set(unwrapped)
+    return {name: keys for name, keys in configured.items() if name in present}
+
+
+def expand_columns(
+    columns: Sequence[str], objects: Mapping[str, Sequence[str]]
+) -> list[str]:
+    """Replace each object column in ``columns`` with its keys."""
+    if not objects:
+        return list(columns)
+    expanded: list[str] = []
+    for name in columns:
+        keys = objects.get(name)
+        if keys is None:
+            expanded.append(name)
+        else:
+            expanded.extend(part(name, key) for key in keys)
+    return expanded
+
+
+def spread_unwrapped_objects(
+    row: Mapping[str, str], objects: Mapping[str, Sequence[str]]
+) -> dict[str, str]:
+    """Spread unwrapped single-object columns of ``row`` into keys."""
+    if not objects:
+        return dict(row)
+    out: dict[str, str] = {}
+    for name, cell in row.items():
+        keys = objects.get(name)
+        if keys is None:
+            out[name] = cell
+        elif not cell:
+            for key in keys:
+                out[part(name, key)] = ""
+        else:
+            spread_object(name, cell, tuple(keys), (), out)
+    return out
+
+
+def join_unwrapped_objects(
+    cells: Mapping[str, str],
+    objects: Mapping[str, Sequence[str]],
+    list_columns: Mapping[str, Sequence[str]] | None = None,
+) -> dict[str, str]:
+    """Rebuild unwrapped single-object columns from their key columns.
+
+    When all key columns are empty, an empty object ``"{}"`` is told
+    apart from an absent parent list by checking sibling columns of the
+    same lifted list in ``list_columns``.
+    """
+    if not objects:
+        return dict(cells)
+    updated = dict(cells)
+    lists = list_columns or {}
+    for name, keys in objects.items():
+        text = join_object(updated, name, keys)
+        if text == "{}":
+            parent, sep, child = name.rpartition(SEPARATOR)
+            siblings = lists.get(parent) if sep else None
+            if siblings and not any(
+                updated.get(part(parent, key), "")
+                for key in siblings
+                if key != child
+            ):
+                text = ""
+        updated[name] = text
     return updated

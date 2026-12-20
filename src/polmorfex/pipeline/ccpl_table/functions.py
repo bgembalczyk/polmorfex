@@ -8,28 +8,28 @@ from typing import Any, NamedTuple
 
 from polmorfex.pipeline.token_rows import TokenRows
 
+# What a token says, and the tokens it was merged from.
+CONTENT_COLUMNS = ("orth", "lex.base", "lex.ctag")
+NS = "ns"
+SEGMENTS = "segments"
+SEGMENT_KEYS = (*CONTENT_COLUMNS, NS)
+SEGMENT_COLUMNS = tuple(f"{SEGMENTS}.{key}" for key in SEGMENT_KEYS)
 SENTENCE_COLUMNS = (
-    "orth",
-    "lex.base",
-    "lex.ctag",
-    "segments",
-    "ns",
+    *CONTENT_COLUMNS,
+    *SEGMENT_COLUMNS,
+    NS,
     "dataset",
 )
 COLUMNS = SENTENCE_COLUMNS
 JSON_COLUMNS = tuple(name for name in COLUMNS if name != "dataset")
-# What a token says, and the tokens it was merged from.
-CONTENT_COLUMNS = ("orth", "lex.base", "lex.ctag")
-SEGMENTS = "segments"
 # The columns of the content of a token: one element for each token.
-TOKEN_COLUMNS = (*CONTENT_COLUMNS, SEGMENTS)
+TOKEN_COLUMNS = (*CONTENT_COLUMNS, *SEGMENT_COLUMNS)
 # Each token has a row: its content, and whether a space follows it.
 TOKEN_ROWS = TokenRows(
-    TOKEN_COLUMNS, positions=("ns",), shared=("dataset",), numbered=False
+    TOKEN_COLUMNS, positions=(NS,), shared=("dataset",), numbered=False
 )
 # The tags whose elements are listed in a column of their own.
 LISTED = ("tok", "lex", "chunk")
-NS = "ns"
 ERROR_KEYS = frozenset({"parse_error", "raw_xml"})
 CHUNK_KEYS = frozenset({"tag", "attributes", "text", "tail"})
 CHUNK_ATTRIBUTES = frozenset({"id", "type"})
@@ -108,7 +108,7 @@ def split_token(token: dict[str, Any]) -> dict[str, Any]:
         "orth": text_of(elements[0], frozenset({"tag", "text", "tail"})),
         "lex.base": [],
         "lex.ctag": [],
-        SEGMENTS: [],
+        **{name: [] for name in SEGMENT_COLUMNS},
     }
     for element in elements[1:]:
         if element["tag"] == "lex":
@@ -138,7 +138,7 @@ def split_token(token: dict[str, Any]) -> dict[str, Any]:
 
 def build_token(cells: dict[str, str]) -> dict[str, Any]:
     """Return the token that the cells of a row of tokens hold."""
-    value = {name: json.loads(cells[name]) for name in TOKEN_COLUMNS}
+    value = {name: json.loads(cells[name]) for name in CONTENT_COLUMNS}
     orth: dict[str, Any] = {"tag": "orth"}
     if value["orth"] is not None:
         orth["text"] = value["orth"]
@@ -161,8 +161,20 @@ def build_token(cells: dict[str, str]) -> dict[str, Any]:
             }
         )
     token: dict[str, Any] = {"tag": "tok", "children": children}
-    if value[SEGMENTS]:
-        token[SEGMENTS] = value[SEGMENTS]
+    if SEGMENT_COLUMNS[0] in cells:
+        seg_lists = {
+            key: json.loads(cells[f"{SEGMENTS}.{key}"]) for key in SEGMENT_KEYS
+        }
+        count = len(seg_lists[SEGMENT_KEYS[0]])
+        if count:
+            token[SEGMENTS] = [
+                {key: seg_lists[key][index] for key in SEGMENT_KEYS}
+                for index in range(count)
+            ]
+    elif SEGMENTS in cells:
+        segments = json.loads(cells[SEGMENTS])
+        if segments:
+            token[SEGMENTS] = segments
     return token
 
 
@@ -265,14 +277,18 @@ def merged_token(
     """Return the token that the tokens of ``group`` make together."""
     kind = "cond" if conditional else "praet"
     ctag = f"{kind}:{past.number}:{past.gender}:{person}:{past.aspect}"
+    segments = [
+        segment_of(token, attached=flag)
+        for token, flag in zip(group, attached, strict=True)
+    ]
     return {
         "orth": "".join(token["orth"] for token in group),
         "lex.base": [past.base],
         "lex.ctag": [ctag],
-        SEGMENTS: [
-            segment_of(token, attached=flag)
-            for token, flag in zip(group, attached, strict=True)
-        ],
+        **{
+            f"{SEGMENTS}.{key}": [seg[key] for seg in segments]
+            for key in SEGMENT_KEYS
+        },
     }
 
 
@@ -442,7 +458,7 @@ def recover_token(body: str) -> tuple[dict[str, Any], bool] | None:
         "orth": html.unescape(found.group(1)),
         "lex.base": [],
         "lex.ctag": [],
-        SEGMENTS: [],
+        **{name: [] for name in SEGMENT_COLUMNS},
     }
     return columns, False
 

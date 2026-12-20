@@ -47,8 +47,12 @@ from polmorfex.pipeline.singleton_lists import (
     DEFERRED_DIRNAME,
     MULTI_ELEMENT_REASON,
     UNWRAPPED_LISTS_KEY,
+    UNWRAPPED_OBJECTS_KEY,
+    expand_columns,
     singleton_columns_for,
+    spread_unwrapped_objects,
     unwrap_row,
+    unwrapped_objects_for,
 )
 from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.pipeline.word_extraction import (
@@ -248,8 +252,10 @@ class TableWriters:
     root: Path
     source: str
     columns: list[str]
+    active_columns: list[str]
     json_columns: list[str]
     unwrapped: tuple[str, ...]
+    unwrapped_objs: dict[str, tuple[str, ...]]
     public: bool
     active: dict[str, SampledTsvWriter]
     deferred: dict[str, SampledTsvWriter]
@@ -265,7 +271,7 @@ class TableWriters:
     ) -> None:
         """Write one row to the active or deferred table."""
         if part not in self.active:
-            self.active[part] = open_writer(stack, target, self.columns)
+            self.active[part] = open_writer(stack, target, self.active_columns)
         words = row_words(self.source, row, self.json_columns)
         word = sample_key(words, row.get("id") or key)
         sampled = (
@@ -301,7 +307,11 @@ class TableWriters:
             counts = self.deferred_by_cols.setdefault(part, {})
             counts[cols_text] = counts.get(cols_text, 0) + 1
             return
-        values = tuple(processed[column] for column in self.columns)
+        if self.unwrapped_objs:
+            processed = spread_unwrapped_objects(
+                processed, self.unwrapped_objs
+            )
+        values = tuple(processed[column] for column in self.active_columns)
         self.active[part].write_public(
             values,
             [*values, self.source] if self.public else None,
@@ -337,6 +347,9 @@ def export_table(
         else list(first["json_columns"])
     )
     unwrapped = singleton_columns_for(source, columns)
+    unwrapped_objs = unwrapped_objects_for(source, unwrapped)
+    active_columns = expand_columns(columns, unwrapped_objs)
+    active_json = expand_columns(json_list, unwrapped_objs)
     merged = len(files) > 1
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
     path = root / (Path(source) / name.name if merged else name)
@@ -344,8 +357,10 @@ def export_table(
         root=root,
         source=source,
         columns=columns,
+        active_columns=active_columns,
         json_columns=json_list,
         unwrapped=unwrapped,
+        unwrapped_objs=unwrapped_objs,
         public=public,
         active={},
         deferred={},
@@ -361,10 +376,14 @@ def export_table(
     summaries = {}
     for part, writer in writers.active.items():
         summary = writer.summary(root)
-        summary["columns"] = columns
-        summary["json_columns"] = json_list
+        summary["columns"] = active_columns
+        summary["json_columns"] = active_json
         if unwrapped:
             summary[UNWRAPPED_LISTS_KEY] = list(unwrapped)
+        if unwrapped_objs:
+            summary[UNWRAPPED_OBJECTS_KEY] = {
+                name: list(keys) for name, keys in unwrapped_objs.items()
+            }
         if tokens:
             summary.update(tokens.describe())
         elif reshaped:

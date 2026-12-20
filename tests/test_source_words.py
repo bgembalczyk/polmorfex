@@ -327,7 +327,10 @@ def test_ccpl_token_content_gets_columns_and_comes_back() -> None:
         "orth": "Ala",
         "lex.base": ["Ala", "ala"],
         "lex.ctag": ["subst:sg:nom:f", "xxx"],
-        "segments": [],
+        "segments.orth": [],
+        "segments.lex.base": [],
+        "segments.lex.ctag": [],
+        "segments.ns": [],
     }
     cells = {name: json.dumps(value) for name, value in columns.items()}
     back = build_token(cells)
@@ -575,9 +578,7 @@ def test_unisegments_annotation_keys_become_columns_and_come_back() -> None:
     assert row["annotation_json.UD_feats.Case"] == '["Nom"]'
     assert row["annotation_json.UD_feats.Number"] == '["Sing"]'
     assert row["annotation_json.UD_feats.Gender"] == "[null]"
-    assert json.loads(row["annotation_json.segmentation"]) == [
-        {"span": [0, 1]}
-    ]
+    assert json.loads(row["annotation_json.segmentation.span"]) == [[0, 1]]
     summary = lift.describe(list(cells))
     names = original_columns(list(row), lifted_columns(summary))
     assert names == ["form", "annotation_json", "dataset"]
@@ -641,14 +642,16 @@ def test_dropped_columns_are_not_in_the_tables() -> None:
     assert "fields.Aktualizacja hasła.html" not in columns
     assert "fields.Odsyłacze.text" in columns
     assert "fields.Wymowa.text" not in columns
-    assert columns[-5:] == [
+    assert columns[-7:] == [
         "headword",
-        "senses.tags",
-        "senses.fields",
+        "senses.tags.label",
+        "senses.fields.label",
+        "senses.fields.text",
+        "senses.fields.html",
         "tags.label",
         "dataset",
     ]
-    assert len(columns) == 2 * 22 - 11 - 6 + 5
+    assert len(columns) == 2 * 22 - 11 - 6 + 7
 
 
 def uw_cells(fields: str) -> dict[str, str]:
