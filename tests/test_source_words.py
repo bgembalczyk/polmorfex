@@ -445,7 +445,7 @@ def test_kaikki_keys_become_columns_of_values() -> None:
     assert json.loads(row["forms.source"]) == ["declension", None]
     assert json.loads(row["forms.tags"]) == [["genitive"], None]
     assert row["senses.glosses"] == ""
-    assert row["sounds.ipa"] == "[]"
+    assert "sounds.ipa" not in row
     assert row["word"] == '"kot"'
 
 
@@ -456,11 +456,10 @@ def test_kaikki_columns_join_back_to_the_lists_of_objects() -> None:
     row = lift.split_cells(cells)
     summary = lift.describe(list(cells))
     names = original_columns(list(row), lifted_columns(summary))
-    assert names == ["forms", "senses", "sounds", "word", "dataset"]
+    assert names == ["forms", "senses", "word", "dataset"]
     back = join_cells(row, names, summary)
     assert json.loads(back["forms"]) == json.loads(cells["forms"])
     assert back["senses"] == ""
-    assert back["sounds"] == "[]"
     assert back["word"] == cells["word"]
 
 
@@ -717,16 +716,18 @@ def test_kaikki_keys_stage_00c_does_not_read_are_not_kept() -> None:
     cells = kaikki_cells() | {
         "synonyms": '[{"word":"kotek","source":"x","english":"cat"}]',
         "meronyms": '[{"word":"łapa"}]',
-        "sounds": '[{"ipa":"/kɔt/","audio":"kot.ogg","mp3_url":"u"}]',
+        "sounds": '[{"ipa":"/kɔt/"}]',
+        "related": '[{"word":"kotek","sense":"x","roman":"y"}]',
     }
     columns = lift.columns_of(list(cells))
     assert "synonyms.word" in columns
     assert "synonyms.source" not in columns
-    assert "sounds.audio" not in columns
-    assert not any(name.startswith("meronyms") for name in columns)
+    assert "related.sense" not in columns
+    assert "related.word" in columns
+    assert not any(name.startswith(("meronyms", "sounds")) for name in columns)
     row = lift.split_cells(cells)
     assert json.loads(row["synonyms.word"]) == ["kotek"]
-    assert json.loads(row["sounds.ipa"]) == ["/kɔt/"]
+    assert json.loads(row["related.word"]) == ["kotek"]
     assert list(row) == columns
     unknown = cells | {"synonyms": '[{"word":"a","unknown":1}]'}
     with pytest.raises(ValueError, match="outside the columns"):

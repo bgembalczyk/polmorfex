@@ -685,11 +685,46 @@ KAIKKI_PL_LISTS: Keys = {
 # lists of related words it reads only the ``word``.
 KAIKKI_EN_SKIP: Keys = {
     "antonyms": ("source", "tags"),
-    "categories": ("kind", "parents", "source"),
+    "categories": (
+        "kind",
+        "parents",
+        "source",
+        "orig",
+        "langcode",
+        "_dis",
+    ),
+    "derived": ("_dis1", "sense", "english", "translation", "roman", "alt"),
+    "etymology_templates": ("expansion",),
+    "forms": ("links", "head_nr", "roman"),
+    "head_templates": ("expansion",),
     "hypernyms": ("source", "_dis1"),
     "hyponyms": ("source", "_dis1"),
-    "senses": ("examples", "topics"),
-    "sounds": ("audio", "ogg_url", "mp3_url", "homophone"),
+    "related": (
+        "_dis1",
+        "sense",
+        "english",
+        "translation",
+        "source",
+        "roman",
+    ),
+    "senses": (
+        "links",
+        "id",
+        "raw_glosses",
+        "qualifier",
+        "wikipedia",
+        "coordinate_terms",
+        "info_templates",
+        "senseid",
+        "wikidata",
+        "attestations",
+        "head_nr",
+        "holonyms",
+        "meronyms",
+        "taxonomic",
+        "examples",
+        "topics",
+    ),
     "synonyms": ("source", "_dis1", "tags", "english", "translation"),
 }
 KAIKKI_PL_SKIP: Keys = {
@@ -708,7 +743,24 @@ KAIKKI_PL_SKIP: Keys = {
     ),
     "synonyms": ("sense_index", "tags", "topics", "raw_tags", "translation"),
 }
-KAIKKI_EN_DROP = frozenset({"lang", "lang_code", "wikipedia", "meronyms"})
+KAIKKI_EN_DROP = frozenset(
+    {
+        "lang",
+        "lang_code",
+        "wikipedia",
+        "meronyms",
+        "coordinate_terms",
+        "descendants",
+        "etymology_links",
+        "etymology_number",
+        "hyphenation",
+        "hyphenations",
+        "info_templates",
+        "original_title",
+        "sounds",
+        "source",
+    }
+)
 KAIKKI_PL_DROP = frozenset(
     {"lang", "lang_code", "proverbs", "translations", "holonyms", "meronyms"}
 )
