@@ -1,14 +1,12 @@
 stage: 01_words
 stats:
-  total_words: 5620099
-  words_listed_as_lemma: 474113
-  total_removed_unique: 2378
+  total_words: 5601088
+  words_listed_as_lemma: 464275
+  total_removed_unique: 2062
   per_source:
     ccpl: 44510
     kaikki_enwiktionary: 1189625
     kaikki_plwiktionary: 1001892
-    klauze_dog_names: 110
-    korba: 104156
     morphynet: 74455
     nkjp1m: 143344
     obserwatorium_uw: 2146
@@ -20,19 +18,17 @@ stats:
     wiktionary_prefixes: 659
     wiktionary_suffixes: 1069
   only_in_source:
-    ccpl: 3814
-    kaikki_enwiktionary: 66729
-    kaikki_plwiktionary: 127900
-    klauze_dog_names: 55
-    korba: 18955
-    morphynet: 786
-    nkjp1m: 9336
-    obserwatorium_uw: 1248
-    plwordnet: 11482
-    polimorf: 359081
+    ccpl: 3841
+    kaikki_enwiktionary: 67153
+    kaikki_plwiktionary: 128361
+    morphynet: 791
+    nkjp1m: 9451
+    obserwatorium_uw: 1249
+    plwordnet: 11524
+    polimorf: 359410
     polish_wfn: 437
-    sgjp: 1379
-    unisegments_metamorphosis: 3
+    sgjp: 1380
+    unisegments_metamorphosis: 5
     wiktionary_prefixes: 14
     wiktionary_suffixes: 25
 tables:
@@ -48,45 +44,45 @@ tables:
   removed/sample_combining_form.tsv:
     path: removed/sample_combining_form.tsv
     storage: git
-    rows: 788
-    bytes: 21469
-    sha256: ed29008fd457eac20091ddc8069d38053242d9df533742430ab0f46301d70d37
+    rows: 744
+    bytes: 20931
+    sha256: 8dc2d002368ca73529a7c1d64ade8cf1f3566331cfe0892dc40898076ab0a8d7
     columns:
     - word
     - sources
   removed/sample_contains_cyrillic.tsv:
     path: removed/sample_contains_cyrillic.tsv
     storage: git
-    rows: 24
-    bytes: 460
-    sha256: b485cbd3dbc2cfa4b7cc60c2cded7223bb2dcfea18735c2f7618ea432be02a7c
+    rows: 22
+    bytes: 433
+    sha256: 195b766aea1ecc164ca8bc50a8de28db03136a83db31f0b57b53b0b1ede38441
     columns:
     - word
     - sources
   removed/sample_contains_non_latin_letter.tsv:
     path: removed/sample_contains_non_latin_letter.tsv
     storage: git
-    rows: 88
-    bytes: 1892
-    sha256: c33fd3996a4ec2be48f2312a7e99ff24bfec080b8221bfc1a817210536ea8fe8
+    rows: 86
+    bytes: 1865
+    sha256: 900a481d5ffbaa21f27948fbfe02cc2e2f37339a40abcb3cc241e9ddf65b60f5
     columns:
     - word
     - sources
   removed/sample_multiword.tsv:
     path: removed/sample_multiword.tsv
     storage: git
-    rows: 535
-    bytes: 14883
-    sha256: 14f600a767934c2d070664706c24a4c08210b837f74893e13b1dab249589166a
+    rows: 362
+    bytes: 9999
+    sha256: fb4ddee0c31395e26674d63e94ecae20492bb2726e3a70f09ea62a8f5e9380cb
     columns:
     - word
     - sources
   removed/sample_number_with_unit.tsv:
     path: removed/sample_number_with_unit.tsv
     storage: git
-    rows: 94
-    bytes: 937
-    sha256: 02d674660e63d9894f25c4a1e270db7fc20ad6453d488ecd575c69993cd351a2
+    rows: 88
+    bytes: 877
+    sha256: 65ece6da62c8b320df06c849ba66e3afc6992f1e2dd7a9a35c33243b0b15933f
     columns:
     - word
     - sources
@@ -94,17 +90,17 @@ tables:
     path: removed/sample_reserved_character.tsv
     storage: git
     rows: 14
-    bytes: 279
-    sha256: f7e65903b187aa9e7df081d31b384105c15a38d3c61c56742692f9e06e2dc7c5
+    bytes: 273
+    sha256: 6872148b2de02d97fd15aa051f448931ef4b0c57d9dcb0dc5aee91087d2b0157
     columns:
     - word
     - sources
   removed/sample_roman_numeral.tsv:
     path: removed/sample_roman_numeral.tsv
     storage: git
-    rows: 111
-    bytes: 1515
-    sha256: 01d4767f986751d537d940c5f6acd855ccb4362b2474543ae96dde909c8b53b6
+    rows: 22
+    bytes: 310
+    sha256: caa10971c1f3039e3caa5e77b5caf2ba9ac60029c24dc20fabc516ab4e508c51
     columns:
     - word
     - sources
@@ -120,9 +116,9 @@ tables:
   removed/sample_starts_with_symbol.tsv:
     path: removed/sample_starts_with_symbol.tsv
     storage: git
-    rows: 11
-    bytes: 181
-    sha256: 577886e940f3d93d127f7d800e94417d8521887a54c39c5a145a7887dbc8af4a
+    rows: 10
+    bytes: 165
+    sha256: d641aed667b2867ec1a7fa09dd2943d865dfb5ec651b9e19ed93cdde2e5cd6ac
     columns:
     - word
     - sources
@@ -138,9 +134,9 @@ tables:
   sample_words.tsv:
     path: sample_words.tsv
     storage: git
-    rows: 974
-    bytes: 103587
-    sha256: 243fdba3c8c65ce119cce4031fd45b67eebe8fdf69f436c975a391543651a0db
+    rows: 970
+    bytes: 102920
+    sha256: 92bb2f8d58cabe267f964c3a687c7a6c302a5adb41358bd5856b9cb911e4e78c
     columns:
     - word
     - sources

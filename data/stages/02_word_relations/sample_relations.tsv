@@ -106,7 +106,7 @@ inteligenciak	inteligent	hypernym	kaikki_enwiktionary
 interstelarno	interstelarny	inflection	polimorf
 jadane	jadać	inflection	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp
 jagodzkie	jagodzki	inflection	polimorf,sgjp
-jajowym	jajowy	inflection	kaikki_enwiktionary,kaikki_plwiktionary,korba,polimorf,sgjp
+jajowym	jajowy	inflection	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp
 janikulowie	janikula	inflection	polimorf,sgjp
 jaszczuroczłowiek	reptilianin	synonym	kaikki_plwiktionary
 jednakowiuśkości	jednakowiuśkość	inflection	polimorf,sgjp
@@ -135,7 +135,7 @@ kobylenie	kobylina	synonym	kaikki_enwiktionary
 kociołkowskim	kociołkowski	inflection	polimorf,sgjp
 kohezje	kohezja	inflection	polimorf,sgjp
 kojarzą	kojarzyć	inflection	kaikki_enwiktionary,kaikki_plwiktionary,nkjp1m,polimorf,sgjp
-kompanijkę	kompanijka	inflection	kaikki_enwiktionary,korba,polimorf,sgjp
+kompanijkę	kompanijka	inflection	kaikki_enwiktionary,polimorf,sgjp
 konulariom	konularia	inflection	polimorf,sgjp
 koryntównom	koryntówna	inflection	kaikki_plwiktionary,polimorf,sgjp
 kosmetycznego	kosmetyczny	inflection	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp
@@ -150,7 +150,7 @@ kupnie	kupno	inflection	kaikki_enwiktionary,nkjp1m,polimorf,sgjp
 kwotowościach	kwotowość	inflection	polimorf,sgjp
 kętrzyńskich	kętrzyński	inflection	kaikki_plwiktionary,polimorf,sgjp
 kłopocącemu	kłopocić	inflection	polimorf,sgjp
-kłopotami	kłopot	inflection	kaikki_enwiktionary,kaikki_plwiktionary,korba,nkjp1m,polimorf,sgjp
+kłopotami	kłopot	inflection	kaikki_enwiktionary,kaikki_plwiktionary,nkjp1m,polimorf,sgjp
 logopeda	terapeuta	hypernym	plwordnet
 lutacjuszu	lutacjusz	inflection	kaikki_plwiktionary
 lęgniszewami	lęgniszewo	inflection	polimorf,sgjp
@@ -440,7 +440,7 @@ sklnienie	sklnić	derivation	morphynet
 sklnienie	sklnić	family	kaikki_plwiktionary
 sklnienie	sklnić	inflection	kaikki_plwiktionary,polimorf,sgjp
 skubiance	skubianka	inflection	polimorf,sgjp
-składamy	składać	inflection	kaikki_enwiktionary,kaikki_plwiktionary,korba,nkjp1m,polimorf,sgjp
+składamy	składać	inflection	kaikki_enwiktionary,kaikki_plwiktionary,nkjp1m,polimorf,sgjp
 sojusznik	wróg	antonym	kaikki_plwiktionary
 sojusznika	sojusznik	inflection	kaikki_enwiktionary,kaikki_plwiktionary,nkjp1m,polimorf,sgjp
 spełnienie	ukontentowanie	synonym	plwordnet
@@ -470,7 +470,7 @@ trzonkowskimi	trzonkowski	inflection	polimorf,sgjp
 trzydziestolatka	trzydziestoletni	family	kaikki_enwiktionary,kaikki_plwiktionary
 trąciłobyś	trącić	inflection	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp
 ubałyście	ubać	inflection	polimorf,sgjp
-uczczenia	uczcić	inflection	korba,nkjp1m,polimorf,sgjp
+uczczenia	uczcić	inflection	nkjp1m,polimorf,sgjp
 udaninianek	udaninianka	inflection	kaikki_plwiktionary,polimorf,sgjp
 ugwarzają	ugwarzać	inflection	polimorf,sgjp
 uhandlowawszy	uhandlować	inflection	polimorf,sgjp

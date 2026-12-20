@@ -3,9 +3,9 @@ tables:
   sample_lemmas.tsv:
     path: sample_lemmas.tsv
     storage: git
-    rows: 967
-    bytes: 26996
-    sha256: d9afb1bb90eb5070b853e8c6a950836ae29af5bb8bad227dee0cc65c34f0107e
+    rows: 939
+    bytes: 26199
+    sha256: 0cc699ff81b44f7c63d22b3e20415c2bc46d087cce85c55f0dbf0aeeb2a89a15
     columns:
     - lemma
     - sources

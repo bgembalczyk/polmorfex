@@ -4,8 +4,6 @@ stats:
     ccpl: 801593
     kaikki_enwiktionary: 2095571
     kaikki_plwiktionary: 2192823
-    klauze_dog_names: 110
-    korba: 826569
     morphynet: 117422
     nkjp1m: 1215875
     obserwatorium_uw: 2184
@@ -16,7 +14,7 @@ stats:
     unisegments_metamorphosis: 203
     wiktionary_prefixes: 659
     wiktionary_suffixes: 1079
-  total_records: 23910873
+  total_records: 23084194
 tables:
   ccpl/sample_entries.tsv:
     path: ccpl/sample_entries.tsv
@@ -76,58 +74,6 @@ tables:
     rows: 887
     bytes: 89786
     sha256: 77f02183bf479ffc5bed0a7e1e1e092efaf5d9615a11450c3a49dbaf67c6d5b7
-    columns:
-    - form
-    - lemma
-    - pos
-    - name_type
-    - qualifiers
-    - segmentation
-    - affix
-    - token
-    - formation
-    - origin
-    - links
-    - inflection
-    - base_pos
-    - homonym
-    - form_key
-    - lemma_key
-    - sources
-    - source_table
-    - source_field
-  klauze_dog_names/sample_entries.tsv:
-    path: klauze_dog_names/sample_entries.tsv
-    storage: git
-    rows: 0
-    bytes: 165
-    sha256: 5f7833d69348982164591fbd76d652402a804383faa01d795fcdd104d11fc26b
-    columns:
-    - form
-    - lemma
-    - pos
-    - name_type
-    - qualifiers
-    - segmentation
-    - affix
-    - token
-    - formation
-    - origin
-    - links
-    - inflection
-    - base_pos
-    - homonym
-    - form_key
-    - lemma_key
-    - sources
-    - source_table
-    - source_field
-  korba/sample_entries.tsv:
-    path: korba/sample_entries.tsv
-    storage: git
-    rows: 100
-    bytes: 13373
-    sha256: eaf2cf1b3f0e67fbf94ab91c9fcdf001a0b3ee0c0f64c322cd3c31ce890b2d67
     columns:
     - form
     - lemma

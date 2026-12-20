@@ -4,8 +4,8 @@ tables:
     path: sample_clitics.tsv
     storage: git
     rows: 7
-    bytes: 1265
-    sha256: c8c4e3de3cd92c9844d5fbc37bf83f944e755c5a7194fa0e53bab5122bc30263
+    bytes: 1247
+    sha256: 67d60dded85f5b20d1dd3598cc9b2d3e700cd54ad15a75ed4694e741bc687047
     columns:
     - morph
     - total_words
@@ -25,8 +25,8 @@ tables:
     path: sample_endings.tsv
     storage: git
     rows: 100
-    bytes: 12575
-    sha256: 7aa315ac4783023385ce549b3e235a493e9078d1327770b776b2953a977990e5
+    bytes: 12221
+    sha256: 22665042de96e6705daa12abe4f3a15a7ec10590162a034c481b9ad2ced26508
     columns:
     - morph
     - total_words
@@ -48,8 +48,8 @@ tables:
     path: sample_interfixes.tsv
     storage: git
     rows: 1
-    bytes: 463
-    sha256: 80b5526ac255f0727592658fc067643429687aa12b7e1b466333df932f7f08b7
+    bytes: 457
+    sha256: 862232ae574ad26c8c0496d41088585529892d54e2974801936cdf55cef50e9d
     columns:
     - morph
     - total_words
@@ -92,9 +92,9 @@ tables:
   sample_morph_roles.tsv:
     path: sample_morph_roles.tsv
     storage: git
-    rows: 307
-    bytes: 23757
-    sha256: 472b8a500a6346907bd45c88a909ce1ff85a3a38a96887ce12c4abf7cc4ca7f9
+    rows: 306
+    bytes: 22335
+    sha256: f6a456edf89055ffc52286d498966e6c17ce68952b48ca82af5dfb813694f90b
     columns:
     - morph
     - role_count
@@ -112,8 +112,8 @@ tables:
     path: sample_prefixes.tsv
     storage: git
     rows: 130
-    bytes: 22281
-    sha256: 917797ba78ebb98e005eb010221ba514b9e74885deac3cf42f35f51266aa1f1e
+    bytes: 22005
+    sha256: eec439efef1538f9096b35c390ef79c3191f48a096ace33ccc1e95b36beb9809
     columns:
     - morph
     - kind
@@ -157,8 +157,8 @@ tables:
     path: sample_stems.tsv
     storage: git
     rows: 694
-    bytes: 83463
-    sha256: 480b2ec083242f3cc0f30ed9b703419f054aab91c49af2440900483a7c42101c
+    bytes: 83223
+    sha256: be0bc11edc649d764c6dc50717d0dea6bed3fe04abc3f835e0343331c21aad48
     columns:
     - morph
     - total_words
@@ -184,8 +184,8 @@ tables:
     path: sample_suffixes.tsv
     storage: git
     rows: 333
-    bytes: 54547
-    sha256: 3110b65617d518d194c929fb7e69e4f6bb6500dbec67639d82c66fed1b65e976
+    bytes: 53449
+    sha256: 16ff8d2b8e59dc3c088fba366f628e356222bbae47400376bd73c147d62d7111
     columns:
     - morph
     - kind
@@ -211,8 +211,8 @@ tables:
     path: sample_word_morphs.tsv
     storage: git
     rows: 635
-    bytes: 81699
-    sha256: 23eb14d91f3c42f2693895f92d5d18de0ada65f122a52fd97358346a06be3d17
+    bytes: 81456
+    sha256: b907372566487c67a2f345a51cb27501ee3934adf62866b5abbaf11b4e9c89de
     columns:
     - word
     - base_lemma

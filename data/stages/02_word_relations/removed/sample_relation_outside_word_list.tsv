@@ -8,6 +8,7 @@ word	other	relation	sources
 -owałoby	-ować	inflection	kaikki_plwiktionary
 -stanów	-stan	inflection	kaikki_plwiktionary
 achondroplazja	grc:πλάσις	derivation	kaikki_enwiktionary
+afro-	zafrykanizować	family	kaikki_plwiktionary
 agunua	stwórca	hypernym	kaikki_plwiktionary
 ajtra	okeanida	hypernym	kaikki_plwiktionary
 androginia	grc:ἀνδρόγῠνος	derivation	kaikki_enwiktionary
@@ -17,6 +18,7 @@ astrydyt	jadelit	hypernym	kaikki_plwiktionary
 ateca	seat	hypernym	kaikki_plwiktionary
 bazalny	en:basal	derivation	kaikki_enwiktionary
 biom	grc:-μα	derivation	kaikki_enwiktionary
+blm	bez_liczby_mnogiej	inflection	polimorf,sgjp
 borowczakówna	borowczak	derivation	kaikki_enwiktionary
 brylówna	bryl	derivation	kaikki_enwiktionary
 brylówna	pindel	derivation	kaikki_enwiktionary
@@ -92,10 +94,8 @@ tsavoryt	grossular	hypernym	kaikki_plwiktionary
 tt	list_do_tytusa	inflection	polimorf,sgjp
 w.c	wartości_chrześcijańskie	inflection	nkjp1m
 w.c	water_closet	inflection	nkjp1m
+wezdrgnąć	wzdragać	family	kaikki_enwiktionary
 whitefieldyjski	metodystyczny	hypernym	kaikki_plwiktionary
 wschodnio-	wschodzić	family	kaikki_plwiktionary
 zwiercanówna	zwiercan	derivation	kaikki_enwiktionary
 zzuć	zlw-opl:zuć	derivation	kaikki_enwiktionary
-złp	złote_polskie	inflection	korba
-złp	złoty_polski	inflection	korba
-śśś	święty_święty_święty	inflection	korba

@@ -54,7 +54,7 @@ borczykach	borczyk		borczyk		ach		borczyk+ach	polimorf,sgjp
 borczykom	borczyk		borczyk		om		borczyk+om	polimorf,sgjp
 borusewicz	borusewicz		borusewicz				borusewicz	nkjp1m,polimorf,sgjp
 bosewem	bosewo		bosew		em		bosew+em	polimorf,sgjp
-brabancja	brabancja		brabancj		a		brabancj+a	korba,polimorf,sgjp
+brabancja	brabancja		brabancj		a		brabancj+a	polimorf,sgjp
 bregułami	breguła		breguł		ami		breguł+ami	polimorf,sgjp
 brenic	brenica		brenic				brenic	polimorf,sgjp
 broja	broj		broj		a		broj+a	polimorf,sgjp
@@ -231,7 +231,7 @@ jensowie	jens		jens		owie		jens+owie	polimorf,sgjp
 jochymom	jochym		jochym		om		jochym+om	polimorf,sgjp
 joczu	jocz		jocz		u		jocz+u	polimorf,sgjp
 johannem	johann		johann		em		johann+em	nkjp1m,polimorf
-judyckiego	judycki		judyck		iego		judyck+iego	korba,polimorf,sgjp
+judyckiego	judycki		judyck		iego		judyck+iego	polimorf,sgjp
 jugowiec	jugowiec		jugowiec				jugowiec	polimorf,sgjp
 juralewiczów	juralewicz		juralewicz		ów		juralewicz+ów	polimorf,sgjp
 jurgielewicze	jurgielewicz		jurgielewicz		e		jurgielewicz+e	polimorf,sgjp
@@ -258,7 +258,7 @@ karpuka	karpuk		karpuk		a		karpuk+a	polimorf,sgjp
 kartnami	kartno		kartn		ami		kartn+ami	polimorf,sgjp
 karwieńskiem	karwieńskie		karwieńsk		iem		karwieńsk+iem	polimorf,sgjp
 kasieczko	kasieczka		kasieczk		o		kasieczk+o	polimorf,sgjp
-kassem	kass		kass		em		kass+em	korba,polimorf,sgjp
+kassem	kass		kass		em		kass+em	polimorf,sgjp
 kastylijczykowi	kastylijczyk		kastylijczyk		owi		kastylijczyk+owi	polimorf
 kauch	kauch		kauch				kauch	polimorf,sgjp
 kałczakom	kałczak		kałczak		om		kałczak+om	polimorf,sgjp
@@ -396,7 +396,7 @@ mikłasie	mikłas		mikłas		ie		mikłas+ie	polimorf,sgjp
 mileszczykowie	mileszczyk		mileszczyk		owie		mileszczyk+owie	polimorf,sgjp
 milwinem	milwino		milwin		em		milwin+em	polimorf,sgjp
 mirostowicom	mirostowice		mirostowic		om		mirostowic+om	polimorf,sgjp
-mitrydatesa	mitrydates		mitrydates		a		mitrydates+a	korba,polimorf
+mitrydatesa	mitrydates		mitrydates		a		mitrydates+a	polimorf
 mituniewicze	mituniewicz		mituniewicz		e		mituniewicz+e	polimorf,sgjp
 mniewo	mniewo		mniew		o		mniew+o	polimorf,sgjp
 mniszakach	mniszak		mniszak		ach		mniszak+ach	polimorf,sgjp
@@ -472,7 +472,7 @@ patermanie	paterman		paterman		ie		paterman+ie	polimorf,sgjp
 pawelczuków	pawelczuk		pawelczuk		ów		pawelczuk+ów	polimorf,sgjp
 pawęzkom	pawęzka		pawęzk		om		pawęzk+om	polimorf,sgjp
 pendowskiemu	pendowski		pendowsk		iemu		pendowsk+iemu	polimorf,sgjp
-perdon	perdon		perdon				perdon	korba,polimorf,sgjp
+perdon	perdon		perdon				perdon	polimorf,sgjp
 perespom	perespa		peresp		om		peresp+om	polimorf,sgjp
 perszewskiego	perszewski		perszewsk		iego		perszewsk+iego	polimorf,sgjp
 perygami	peryga		peryg		ami		peryg+ami	polimorf,sgjp
@@ -612,7 +612,7 @@ skrzesińskiego	skrzesiński		skrzesińsk		iego		skrzesińsk+iego	polimorf,sgjp
 skucińskiego	skuciński		skucińsk		iego		skucińsk+iego	polimorf,sgjp
 skutelach	skutela		skutel		ach		skutel+ach	polimorf,sgjp
 slawonią	slawonia		slawon		ią		slawon+ią	polimorf,sgjp
-smagło	smagło		smagł		o		smagł+o	korba,polimorf,sgjp
+smagło	smagło		smagł		o		smagł+o	polimorf,sgjp
 smerdyno	smerdyna		smerdyn		o		smerdyn+o	polimorf,sgjp
 smolnicom	smolnica		smolnic		om		smolnic+om	polimorf,sgjp
 sobieszczykom	sobieszczyk		sobieszczyk		om		sobieszczyk+om	polimorf,sgjp
@@ -690,7 +690,7 @@ toborowiczach	toborowicz		toborowicz		ach		toborowicz+ach	polimorf,sgjp
 toporska	toporska		toporsk		a		toporsk+a	polimorf,sgjp
 tortolach	tortola		tortol		ach		tortol+ach	polimorf
 transwalów	transwal		transwal		ów		transwal+ów	polimorf
-troady	troada		troad		y		troad+y	korba,polimorf
+troady	troada		troad		y		troad+y	polimorf
 tulsą	tulsa		tuls		ą		tuls+ą	polimorf
 tumasów	tumas		tumas		ów		tumas+ów	polimorf,sgjp
 turbio	turbia		turb		io		turb+io	polimorf,sgjp
@@ -698,7 +698,7 @@ tusiewiczem	tusiewicz		tusiewicz		em		tusiewicz+em	polimorf
 tyszlerowie	tyszler		tyszler		owie		tyszler+owie	polimorf,sgjp
 uef-ie	uefa		uef	-	ie		uef+-+ie	polimorf,sgjp
 uhruskiem	uhrusk		uhrusk		iem		uhrusk+iem	polimorf,sgjp
-uriasz	uriasz		uriasz				uriasz	korba,polimorf,sgjp
+uriasz	uriasz		uriasz				uriasz	polimorf,sgjp
 urielowi	uriel		uriel		owi		uriel+owi	polimorf,sgjp
 urli	urle		url		i		url+i	polimorf,sgjp
 urszulki	urszulka		urszulk		i		urszulk+i	polimorf,sgjp

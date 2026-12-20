@@ -87,7 +87,7 @@ tables:
     storage: git
     rows: 153
     bytes: 2765
-    sha256: 646bf7e7c278d057c1e1d270034bb974d6639370e0b336a46288d8aa72cf1b1d
+    sha256: 04de559ef9a4664cd3549b01821a2633733be7d41f6911f1ac716ddbd3a95d76
     columns:
     - morph
     - words
@@ -97,7 +97,7 @@ tables:
     storage: git
     rows: 652
     bytes: 13577
-    sha256: bd4e58d396aba4487eb229d99ced365cd02af6e2a794c873229a3ca3d0568b52
+    sha256: e22e207ebe9e5ada2e51c51a232fe40ead7f719388c88e8d6cbd70cca9217111
     columns:
     - morph
     - words
@@ -117,7 +117,7 @@ tables:
     storage: git
     rows: 337
     bytes: 5856
-    sha256: 73851227ec523d3152fe4fb083d148cf495dc70eb70fd10b26412b797fd07c86
+    sha256: e0d1cf3a7be7f21b6f55aa852f282b6e2aad3dd97668f167af18cd94e2aef4cb
     columns:
     - morph
     - words

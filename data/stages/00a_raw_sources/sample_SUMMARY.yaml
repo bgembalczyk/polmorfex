@@ -4,8 +4,6 @@ stats:
     ccpl: 48283
     kaikki_enwiktionary: 200176
     kaikki_plwiktionary: 126815
-    klauze_dog_names: 110
-    korba: 1859411
     morphynet: 58711
     nkjp1m: 85662
     obserwatorium_uw: 2903
@@ -16,7 +14,7 @@ stats:
     unisegments_metamorphosis: 200
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 19041161
+  total_records: 17181640
 tables:
   ccpl/CCPL_rev_2.zip/sample_records.jsonl:
     path: ccpl/CCPL_rev_2.zip/sample_records.jsonl
@@ -116,34 +114,6 @@ tables:
     - tags
     - translations
     - word
-    - dataset
-    - sources
-  klauze_dog_names/sample_records.jsonl:
-    path: klauze_dog_names/sample_records.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    columns:
-    - derivative
-    - gloss
-    - type
-    - affix
-    - dataset
-    - sources
-  korba/sample_records.jsonl:
-    path: korba/sample_records.jsonl
-    storage: git
-    rows: 66
-    bytes: 299397
-    sha256: 2d611a0d50b4641905ed0e1be71f17f3b141df14812611f054e9b5b08d3fe1b8
-    columns:
-    - member
-    - layer
-    - node_path
-    - tag
-    - id
-    - record
     - dataset
     - sources
   morphynet/sample_records.jsonl:

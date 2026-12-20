@@ -58,7 +58,7 @@ doholujcie	doholować	doholow	stem_alternation	polimorf,sgjp
 dolegującym	dolegiwać	dolegiw	stem_alternation	polimorf,sgjp
 domarłom	domrzeć	domrz	stem_alternation	polimorf,sgjp
 dopomogłybyście	dopomóc	dopomóc	stem_alternation	polimorf,sgjp
-dorósł	dorosnąć	dorosnąć	stem_alternation	korba,nkjp1m,polimorf,sgjp
+dorósł	dorosnąć	dorosnąć	stem_alternation	nkjp1m,polimorf,sgjp
 drobińskości	drobińskość	drobińskość	stem_alternation	polimorf,sgjp
 drużbująca	drużbować	drużbow	stem_alternation	polimorf,sgjp
 dwurożca	dwurożec	dwurożec	stem_alternation	polimorf,sgjp
@@ -77,7 +77,7 @@ fermerscy	fermerski	fermersk	stem_alternation	polimorf,sgjp
 ferrostopowościom	ferrostopowość	ferrostopowość	stem_alternation	polimorf,sgjp
 galluksowościami	galluksowość	galluksowość	stem_alternation	polimorf,sgjp
 gotowalce	gotowalka	gotowalk	stem_alternation	polimorf,sgjp
-gościnności	gościnność	gościnność	stem_alternation	korba,nkjp1m,polimorf,sgjp
+gościnności	gościnność	gościnność	stem_alternation	nkjp1m,polimorf,sgjp
 grochoczę	grochotać	grochot	stem_alternation	polimorf,sgjp
 gronowościami	gronowość	gronowość	stem_alternation	polimorf,sgjp
 gruszkowaci	gruszkowaty	gruszkowat	stem_alternation	polimorf,sgjp
@@ -99,7 +99,7 @@ inkarnatce	inkarnatka	inkarnatk	stem_alternation	polimorf,sgjp
 interfoliuje	interfoliować	interfoliow	stem_alternation	polimorf,sgjp
 iperytowościami	iperytowość	iperytowość	stem_alternation	polimorf,sgjp
 islandek	islandka	islandk	stem_alternation	polimorf,sgjp
-jakichści	jakiści	jakiśc	stem_alternation	korba,polimorf,sgjp
+jakichści	jakiści	jakiśc	stem_alternation	polimorf,sgjp
 janikowianach	janikowianin	janikowianin	stem_alternation	polimorf,sgjp
 jednofazowości	jednofazowość	jednofazowość	stem_alternation	polimorf,sgjp
 jednopokładowcach	jednopokładowiec	jednopokładowiec	stem_alternation	polimorf,sgjp
@@ -161,7 +161,7 @@ nadjem	nadjeść	nadjeść	stem_alternation	polimorf,sgjp
 nadojadłbyś	nadojeść	nadojeść	stem_alternation	polimorf,sgjp
 nadpracowujące	nadpracowywać	nadpracowyw	stem_alternation	polimorf,sgjp
 nadskakuję	nadskakiwać	nadskakiw	stem_alternation	polimorf,sgjp
-najmiększą	miękki	miękk	stem_alternation	korba,polimorf,sgjp
+najmiększą	miękki	miękk	stem_alternation	polimorf,sgjp
 najprzebieglejszymi	przebiegły	przebiegł	stem_alternation	polimorf,sgjp
 naparsteczkami	naparsteczek	naparsteczek	stem_alternation	polimorf,sgjp
 nastrzygło	nastrzyc	nastrzyc	stem_alternation	polimorf,sgjp
@@ -357,7 +357,7 @@ nieświegoczący	świegotać	świegot	stem_alternation	polimorf,sgjp
 nieżakardowościom	nieżakardowość	nieżakardowość	stem_alternation	polimorf,sgjp
 nieżywnościowości	nieżywnościowość	nieżywnościowość	stem_alternation	polimorf,sgjp
 noruje	norować	norow	stem_alternation	polimorf,sgjp
-o	ojciec	ojciec	stem_alternation	korba,nkjp1m,polimorf,sgjp
+o	ojciec	ojciec	stem_alternation	nkjp1m,polimorf,sgjp
 obramujecie	obramować	obramow	stem_alternation	polimorf,sgjp
 obrodem	obród	obród	stem_alternation	polimorf,sgjp
 obróżek	obróżka	obróżk	stem_alternation	polimorf,sgjp
@@ -375,7 +375,7 @@ oseskom	osesek	osesek	stem_alternation	polimorf,sgjp
 ostroszowcom	ostroszowiec	ostroszowiec	stem_alternation	polimorf
 ostrzygli	ostrzyc	ostrzyc	stem_alternation	polimorf,sgjp
 osłomule	osłomuł	osłomuł	stem_alternation	polimorf,sgjp
-otwarłszy	otworzyć	otworz	stem_alternation	korba,nkjp1m,polimorf,sgjp
+otwarłszy	otworzyć	otworz	stem_alternation	nkjp1m,polimorf,sgjp
 pajacuję	pajacować	pajacow	stem_alternation	polimorf,sgjp
 paleozoolodzy	paleozoolog	paleozoolog	stem_alternation	polimorf,sgjp
 pamiętnikarskościom	pamiętnikarskość	pamiętnikarskość	stem_alternation	polimorf,sgjp
@@ -383,7 +383,7 @@ parasolkowatości	parasolkowatość	parasolkowatość	stem_alternation	polimorf,
 parlamentarskości	parlamentarskość	parlamentarskość	stem_alternation	polimorf,sgjp
 pergaminowościom	pergaminowość	pergaminowość	stem_alternation	polimorf,sgjp
 pertraktantce	pertraktantka	pertraktantk	stem_alternation	polimorf
-pieczęciami	pieczęć	pieczęć	stem_alternation	korba,polimorf,sgjp
+pieczęciami	pieczęć	pieczęć	stem_alternation	polimorf,sgjp
 pięciopalcowością	pięciopalcowość	pięciopalcowość	stem_alternation	polimorf,sgjp
 piłowościom	piłowość	piłowość	stem_alternation	polimorf,sgjp
 plamca	plamiec	plamiec	stem_alternation	polimorf,sgjp
@@ -475,7 +475,7 @@ salinarnościach	salinarność	salinarność	stem_alternation	polimorf,sgjp
 sandałki	sandałek	sandałek	stem_alternation	polimorf,sgjp
 sapliwościach	sapliwość	sapliwość	stem_alternation	polimorf,sgjp
 sitkowościom	sitkowość	sitkowość	stem_alternation	polimorf,sgjp
-skazują	skazywać	skazyw	stem_alternation	korba,nkjp1m,polimorf,sgjp
+skazują	skazywać	skazyw	stem_alternation	nkjp1m,polimorf,sgjp
 skompresuję	skompresować	skompresow	stem_alternation	polimorf,sgjp
 skreczujmy	skreczować	skreczow	stem_alternation	polimorf,sgjp
 skrupulizującym	skrupulizować	skrupulizow	stem_alternation	polimorf,sgjp

@@ -1,6 +1,6 @@
 word	base_lemma	sources
 badającej	badać	nkjp1m,polimorf,sgjp
-bolejąca	boleć	korba,polimorf,sgjp
+bolejąca	boleć	polimorf,sgjp
 chowaniami	chować	polimorf,sgjp
 cykania	cykać	polimorf,sgjp
 darć	drzeć	polimorf,sgjp
@@ -81,7 +81,7 @@ rozwadnianiami	rozwadniać	polimorf,sgjp
 rozweselającemu	rozweselać	polimorf,sgjp
 seksowaniach	seksować	polimorf,sgjp
 skrzywdzonego	skrzywdzić	nkjp1m,polimorf,sgjp
-strapieni	strapić	korba,polimorf,sgjp
+strapieni	strapić	polimorf,sgjp
 uniewinnieniem	uniewinnić	polimorf,sgjp
 upominających	upominać	polimorf,sgjp
 usprawiedliwieniu	usprawiedliwić	polimorf,sgjp
@@ -98,4 +98,4 @@ zasiedzianej	zasiedzieć	polimorf,sgjp
 zbywająca	zbywać	polimorf,sgjp
 zsubordynowaną	zsubordynować	polimorf,sgjp
 zwężeń	zwęzić	polimorf,sgjp
-życia	żyć	korba,nkjp1m,polimorf,sgjp
+życia	żyć	nkjp1m,polimorf,sgjp
