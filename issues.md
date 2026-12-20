@@ -1663,7 +1663,7 @@ Analiza (stan `HEAD` po `edf6c92`; `functions.py` ma 1049 linii):
   `tables`, `counters`, `count_summaries`, `removed_urls_summary`;
   dlatego `# noqa: PLR0913`) i zwraca jeden zagnieżdżony
   `dict[str, object]` z sekcjami `upstream_stage`, `discovered_*`,
-  `stats` (13 pozycji), `tables`, `deferred`, `linguistic`, `removed`.
+  `stats` (14 pozycji), `tables`, `deferred`, `linguistic`, `removed`.
   Każda sekcja zależy od innej klasy: `upstream_stage` od
   `InflectionInputs`, `stats` od `BuildCounters` i `OutputTables`,
   `tables`/`deferred`/`linguistic` od `OutputTables`.
