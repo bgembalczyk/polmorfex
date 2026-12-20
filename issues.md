@@ -1465,10 +1465,10 @@ Zgłoszone przez użytkownika 2026-12-20 w trakcie ręcznego przeglądu kodu.
 Zrobić **po REF-27** (ten sam plik; REF-27 zabiera z niego alias
 `AddParser`).
 
-- [ ] Podzielić `add_lexicon_commands` na mniejsze, prostsze funkcje.
-- [ ] Podzielić `add_segmentation_commands` na mniejsze, prostsze
+- [x] Podzielić `add_lexicon_commands` na mniejsze, prostsze funkcje.
+- [x] Podzielić `add_segmentation_commands` na mniejsze, prostsze
   funkcje.
-- [ ] Podzielić `add_inventory_and_run_commands` na mniejsze, prostsze
+- [x] Podzielić `add_inventory_and_run_commands` na mniejsze, prostsze
   funkcje.
 
 Analiza (stan `HEAD` po `250a4f5`, `subcommands.py` ma 375 linii):

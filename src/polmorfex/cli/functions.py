@@ -10,8 +10,9 @@ if TYPE_CHECKING:
 
 from polmorfex.cli.constants import PATHS_NOTE
 from polmorfex.cli.subcommands import (
-    add_inventory_and_run_commands,
     add_lexicon_commands,
+    add_morph_inventory_command,
+    add_run_command,
     add_segmentation_commands,
     add_sync_commands,
 )
@@ -30,7 +31,8 @@ def build_parser() -> argparse.ArgumentParser:
     add_sync_commands(subparsers.add_parser)
     add_lexicon_commands(subparsers.add_parser)
     add_segmentation_commands(subparsers.add_parser)
-    add_inventory_and_run_commands(subparsers.add_parser)
+    add_morph_inventory_command(subparsers.add_parser)
+    add_run_command(subparsers.add_parser)
     return parser
 
 

@@ -314,8 +314,8 @@ def add_segmentation_commands(add_parser: AddParser) -> None:
     add_segment_inflections_command(add_parser)
 
 
-def add_inventory_and_run_commands(add_parser: AddParser) -> None:
-    """Add the ``morph-inventory`` and ``run`` commands."""
+def add_morph_inventory_command(add_parser: AddParser) -> None:
+    """Add the ``morph-inventory`` command."""
     inv_cmd = add_parser(
         "morph-inventory",
         aliases=["stage04"],
@@ -386,6 +386,9 @@ def add_inventory_and_run_commands(add_parser: AddParser) -> None:
         help="Output directory for morph inventory artifacts.",
     )
 
+
+def add_run_command(add_parser: AddParser) -> None:
+    """Add the ``run`` command."""
     run_cmd = add_parser(
         "run",
         help="Run an inclusive range of pipeline stages.",
