@@ -3148,8 +3148,16 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-98 — `lifted_tables.py` → pakiet `lifted_tables/`
 
-- [ ] Zamienić `src/polmorfex/pipeline/lifted_tables.py` w pakiet `src/polmorfex/pipeline/lifted_tables/` bez
+- [x] Zamienić `src/polmorfex/pipeline/lifted_tables.py` w pakiet `src/polmorfex/pipeline/lifted_tables/` bez
   dzielenia treści (jak REF-14a).
+  (Wykonano 2026-12-20: `git mv` do `lifted_tables/functions.py` bez zmian
+  kodu, konwencjonalny docstring modułu; `__init__.py` z przeniesionym
+  docstringiem i re-eksportem wszystkich 46 publicznych nazw z `__all__`
+  (tylko nazwy własne pakietu); `CODE_GROUPS`: `"lifted_tables.py"` →
+  `"lifted_tables"` w grupach 00b, 00c i 04; importery i testy bez zmian —
+  `source_words.py` używa atrybutów pakietu (`lifted_tables.LIFTS`,
+  `lifted_tables.splitter`), a testy nie łatają atrybutów tego modułu;
+  ruff, mypy --strict (221 plików) i 295 testów czyste.)
 
 - Utworzyć `lifted_tables/functions.py` z całą dotychczasową treścią pliku
   (bez zmian kodu) oraz `lifted_tables/__init__.py`, który re-eksportuje

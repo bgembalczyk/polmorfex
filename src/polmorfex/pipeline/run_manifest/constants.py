@@ -15,7 +15,7 @@ CODE_GROUPS = {
         "source_words.py",
         "word_extraction.py",
         "ccpl_table.py",
-        "lifted_tables.py",
+        "lifted_tables",
         "token_rows",
     ),
     "00c": (
@@ -23,7 +23,7 @@ CODE_GROUPS = {
         "parsed_parquet.py",
         "normalized_words",
         "word_extraction.py",
-        "lifted_tables.py",
+        "lifted_tables",
         "token_rows",
     ),
     "01": ("words", "parsed_sources", "parsed_parquet.py"),
@@ -46,7 +46,7 @@ CODE_GROUPS = {
         "morph_stats",
         "manual_segmentations",
         "word_extraction.py",
-        "lifted_tables.py",
+        "lifted_tables",
         "token_rows",
     ),
 }
