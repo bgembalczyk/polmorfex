@@ -3,6 +3,13 @@
 ## Zasady projektu i jakość kodu
 
 - Środowisko: Python 3.14 zarządzany przez `uv` (`uv sync`, `uv run ...`).
+- Zawsze staraj się korzystać z gotowych, sprawdzonych rozwiązań. Przed
+  napisaniem własnej implementacji sprawdź bibliotekę standardową Pythona,
+  istniejące zależności projektu oraz dojrzałe biblioteki zewnętrzne.
+  Preferuj rozwiązania zgodne z wymaganiami projektu, łatwe w utrzymaniu
+  i wydajne. Własną implementację wybieraj, gdy dostępne rozwiązania nie
+  spełniają konkretnych potrzeb, i uzasadnij ten wybór. Przy zmianach
+  wydajnościowych porównuj rozwiązania na reprezentatywnych danych.
 - Obowiązkowe bramki jakości (`.pre-commit-config.yaml` i lokalne hooki w
   `.git/quality-hooks` podpięte przez `core.hooksPath`):
   - `ruff check` (`select = ["ALL"]`, limit 79 znaków dla kodu i 72 znaki dla
