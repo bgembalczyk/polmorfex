@@ -1,6 +1,7 @@
 """Constants of the ``relations`` stage."""
 
 from polmorfex.core.source_flags import Capability, sources_with
+from polmorfex.pipeline.bucket_spill import PART_SEPARATOR
 
 RELATIONS_FILENAME = "relations.tsv"
 
@@ -16,7 +17,13 @@ RELATION_SOURCES = sources_with(Capability.RELATIONS)
 SYMMETRIC = frozenset({"family", "synonym", "antonym", "variant", "see_also"})
 
 
-PART_SEPARATOR = "\x1e"
-
-
 FLUSH_PAIRS = 200_000
+
+__all__ = [
+    "FLUSH_PAIRS",
+    "PART_SEPARATOR",
+    "RELATIONS_FILENAME",
+    "RELATION_COLUMNS",
+    "RELATION_SOURCES",
+    "SYMMETRIC",
+]

@@ -1,8 +1,6 @@
 """Functions of the ``relations`` stage."""
 
-import gc
 import heapq
-import pickle
 import tempfile
 from collections import Counter, defaultdict
 from contextlib import ExitStack
@@ -17,8 +15,16 @@ from polmorfex.core.morphology import MORPH_SEPARATOR, canonical_word
 from polmorfex.core.parallel import parallel_map
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids
+from polmorfex.pipeline.bucket_spill import (
+    BUCKETS,
+    bucket_of,
+    gc_disabled,
+    iter_bucket_payloads,
+    read_part_rows,
+    spill_name,
+    write_bucket_payloads,
+)
 from polmorfex.pipeline.parsed_sources import parsed_word_inputs
-from polmorfex.pipeline.words import BUCKETS, bucket_of
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -95,70 +101,64 @@ def dump(
         buckets[bucket_of(key[0])][0].append(key)
     for detail in details:
         buckets[bucket_of(detail[0])][1].append(detail)
-    for bucket, found in enumerate(buckets):
-        with (directory / f"{bucket:02}-{name}.pkl").open("wb") as handle:
-            pickle.dump(found, handle)
+    write_bucket_payloads(directory, name, buckets)
 
 
 def spill(directory: Path, item: tuple[int, tuple[str, EntryReader]]) -> None:
     """Read one source and flush its relation keys to ``directory``."""
     number, (source_id, reader) = item
-    gc.disable()
-    keys: set[Key] = set()
-    details: set[Detail] = set()
-    flushed = 0
-    for entry in reader():
-        keys.update(entry_relations(entry))
-        details.update(entry_details(entry))
-        if len(keys) >= FLUSH_PAIRS:
-            dump(
-                directory, f"{number:04}.{flushed}-{source_id}", keys, details
-            )
-            flushed += 1
-            keys, details = set(), set()
-    dump(directory, f"{number:04}.{flushed}-{source_id}", keys, details)
+    with gc_disabled():
+        keys: set[Key] = set()
+        details: set[Detail] = set()
+        flushed = 0
+        for entry in reader():
+            keys.update(entry_relations(entry))
+            details.update(entry_details(entry))
+            if len(keys) >= FLUSH_PAIRS:
+                dump(
+                    directory,
+                    spill_name(number, flushed, source_id),
+                    keys,
+                    details,
+                )
+                flushed += 1
+                keys, details = set(), set()
+        dump(directory, spill_name(number, flushed, source_id), keys, details)
 
 
 def merge(directory: Path, public: frozenset[str], bucket: int) -> Path:
     """Merge the spilled files of one bucket into a relation table."""
-    gc.disable()
-    found: defaultdict[Key, set[str]] = defaultdict(set)
-    named: defaultdict[Key, set[str]] = defaultdict(set)
-    for path in sorted(directory.glob(f"{bucket:02}-*.pkl")):
-        source_id = path.stem.split("-", 2)[2]
-        # Written by this run into its own temporary directory.
-        with path.open("rb") as handle:
-            keys, details = pickle.load(handle)  # noqa: S301
-        for key in keys:
-            found[key].add(source_id)
-        for word, other, relation, name in details:
-            if name:
-                named[word, other, relation].add(
-                    f"{source_id}:{' '.join(name.split())}"
+    with gc_disabled():
+        found: defaultdict[Key, set[str]] = defaultdict(set)
+        named: defaultdict[Key, set[str]] = defaultdict(set)
+        for source_id, (keys, details) in iter_bucket_payloads(
+            directory, bucket
+        ):
+            for key in keys:
+                found[key].add(source_id)
+            for word, other, relation, name in details:
+                if name:
+                    named[word, other, relation].add(
+                        f"{source_id}:{' '.join(name.split())}"
+                    )
+        part = directory / f"{bucket:02}.tsv"
+        with part.open("w", encoding="utf-8", newline="\n") as out:
+            for key in sorted(found):
+                sources = found[key]
+                shown = ",".join(sorted(sources & public))
+                names = named.get(key, set())
+                detail = "|".join(sorted(names)) or EMPTY_CELL
+                visible = "|".join(
+                    sorted(n for n in names if n.split(":", 1)[0] in public)
                 )
-        path.unlink()
-    part = directory / f"{bucket:02}.tsv"
-    with part.open("w", encoding="utf-8", newline="\n") as out:
-        for key in sorted(found):
-            sources = found[key]
-            shown = ",".join(sorted(sources & public))
-            names = named.get(key, set())
-            detail = "|".join(sorted(names)) or EMPTY_CELL
-            visible = "|".join(
-                sorted(n for n in names if n.split(":", 1)[0] in public)
-            )
-            row = "\t".join((*key, ",".join(sorted(sources)), detail))
-            out.write(
-                f"{row}{PART_SEPARATOR}{shown}\t{visible or EMPTY_CELL}\n"
-            )
+                row = "\t".join((*key, ",".join(sorted(sources)), detail))
+                out.write(
+                    f"{row}{PART_SEPARATOR}{shown}\t{visible or EMPTY_CELL}\n"
+                )
     return part
 
 
-def rows(part: Path) -> Iterator[list[str]]:
-    """Yield the split lines of one part file."""
-    with part.open(encoding="utf-8", newline="\n") as handle:
-        for line in handle:
-            yield line.rstrip("\n").split(PART_SEPARATOR)
+rows = read_part_rows
 
 
 def build_relations(

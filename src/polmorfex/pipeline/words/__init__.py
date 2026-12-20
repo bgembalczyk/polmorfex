@@ -6,6 +6,7 @@ so memory stays bounded. Values of open-licensed sources are merged a
 second time on their own: only they reach the committed sample.
 """
 
+from polmorfex.pipeline.bucket_spill import bucket_of, read_part_rows
 from polmorfex.pipeline.words.constants import (
     BUCKETS,
     DEFAULT_WORD_LIST_MODULUS,
@@ -22,14 +23,12 @@ from polmorfex.pipeline.words.dataclasses import (
     WordsResult,
 )
 from polmorfex.pipeline.words.functions import (
-    bucket_of,
     casing,
     collect_words,
     counts_with_prefix,
     dump,
     merge_bucket,
     merge_sources,
-    read_part_rows,
     record,
     render,
     spill,
