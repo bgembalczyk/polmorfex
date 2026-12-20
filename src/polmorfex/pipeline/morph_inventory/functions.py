@@ -70,7 +70,7 @@ from polmorfex.pipeline.morph_stats import (
 from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Iterable, Iterator
     from pathlib import Path
 
     from polmorfex.pipeline.types import (
@@ -745,15 +745,26 @@ def upstream_digests(
     }
 
 
-def stream_word_morphs(
+def merge_word_streams(
+    streams: Iterable[Iterator[WordRecord]],
+) -> Iterator[WordRecord]:
+    """Merge sorted ``WordRecord`` streams and validate their order."""
+    return require_order(
+        heapq.merge(
+            *streams,
+            key=lambda rec: (rec.word, rec.base_lemma, rec.analysis_source),
+        ),
+        lambda rec: (rec.word, rec.base_lemma, rec.analysis_source),
+        "merged word records",
+    )
+
+
+def iter_merged_word_records(
     opts: MorphInventoryOptions,
     ctx: UpstreamContext,
-    collector: MorphCollector,
     deriv_compound_only: list[str],
-    watched: Heuristic,
-) -> dict[str, object]:
-    """Write the word-to-morph table and feed the collector."""
-    out = opts.output_dir
+) -> Iterator[WordRecord]:
+    """Yield all Stage 04 ``WordRecord`` items in canonical order."""
     streams = (
         iter_inflection_stream(
             opts.word_relations_dir,
@@ -771,14 +782,19 @@ def stream_word_morphs(
         iter_uninflected(opts.inflections_seg_dir, ctx),
         iter_deriv_and_compound_only(deriv_compound_only, ctx),
     )
-    merged = require_order(
-        heapq.merge(
-            *streams,
-            key=lambda rec: (rec.word, rec.base_lemma, rec.analysis_source),
-        ),
-        lambda rec: (rec.word, rec.base_lemma, rec.analysis_source),
-        "merged word records",
-    )
+    return merge_word_streams(streams)
+
+
+def stream_word_morphs(
+    opts: MorphInventoryOptions,
+    ctx: UpstreamContext,
+    collector: MorphCollector,
+    deriv_compound_only: list[str],
+    watched: Heuristic,
+) -> dict[str, object]:
+    """Write the word-to-morph table and feed the collector."""
+    out = opts.output_dir
+    merged = iter_merged_word_records(opts, ctx, deriv_compound_only)
     public = collector.public_sources
 
     with ExitStack() as stack:
