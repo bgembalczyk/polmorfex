@@ -105,14 +105,16 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   `sample_<tabela>.tsv`. Jeden wiersz to jeden rekord 00a, w tej samej
   kolejności, z kolumnami 00a (bez dodatkowych kolumn z numerem rekordu
   lub plikiem); wyjątkiem są CCPL i NKJP1M, które mają wiersz na token
-  (pierwsze kolumny `sentence` i `token_index`, zob. niżej). Wartości zagnieżdżone są zwartym JSON-em w
+  (NKJP1M ma pierwsze kolumny `sentence` i `token_index`, CCPL nie, zob.
+  niżej). Wartości zagnieżdżone są zwartym JSON-em w
   komórce, pozostałe tekstem z ucieczką znaków sterujących, a brak
   klucza pustą komórką. Nic nie jest pomijane ani interpretowane.
   `SUMMARY.yaml` ma ten sam układ co w 00a (`columns`, `json_columns`). Każde źródło można przeliczyć osobno, np.
   `uv run polmorfex stage00b --source nkjp1m`.
   Wyjątek: tabela CCPL ma `record` rozbity na kolumny według tagów pod
-  zdaniem (`orth`, `lex.*` dla zawartości tokenów, `segments`, `ns`,
-  `chunk`, `parse_error`, `raw_xml`), a kolumny `member`, `layer`,
+  zdaniem (`orth`, `lex.*` dla zawartości tokenów, `segments`, `ns`), a
+  tokeny dokumentów z błędem parsowania są odzyskiwane po jednym i mają
+  zwykłe wiersze (bez `chunk`, `parse_error` i `raw_xml`), a kolumny `member`, `layer`,
   `node_path` i `tag` nie są zachowywane. Tokeny jednej formy czasownika
   (`kupiła` + `m`, `chciał` + `by`, `chciał` + `by` + `m`) są scalane w
   jeden wiersz z tagiem SGJP, a ich pierwotne tokeny zostają w
@@ -126,10 +128,10 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   relacji `synonyms`, `antonyms`, `hypernyms` i `hyponyms` (ani
   `holonyms`, `meronyms` i kluczy nieczytanych przez 00c); 00c nie
   dostaje z nich relacji znaczeniowych.
-  Tabele CCPL i NKJP1M mają wiersz na token: `sentence` to numer rekordu
-  (zdania) w 00a, liczony od 1 po wszystkich plikach źródła, a
-  `token_index` numer tokenu w zdaniu; komórki zdania, które nie należą
-  do tokenu, ma dodatkowy wiersz bez `token_index`. Etap 00c czyta
+  Tabele CCPL i NKJP1M mają wiersz na token: w NKJP1M `sentence` to
+  numer rekordu (zdania) w 00a, liczony od 1 po wszystkich plikach
+  źródła, a `token_index` numer tokenu w zdaniu; komórki zdania, które
+  nie należą do tokenu, ma dodatkowy wiersz bez `token_index`. Etap 00c czyta
   wiersze tokenów wprost, numerując rekord wartością `sentence`
   ([`token_rows.py`](src/polmorfex/pipeline/token_rows.py)); układ opisuje
   w `SUMMARY.yaml` klucz `token_rows`.
