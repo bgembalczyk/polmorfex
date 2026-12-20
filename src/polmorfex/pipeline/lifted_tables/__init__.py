@@ -55,7 +55,6 @@ from polmorfex.pipeline.lifted_tables.constants import (
 from polmorfex.pipeline.lifted_tables.functions import (
     LIFTS,
     Lift,
-    check_labelled,
     escape,
     join_cells,
     join_column,
@@ -70,11 +69,14 @@ from polmorfex.pipeline.lifted_tables.functions import (
     part,
     refuse,
     splitter,
+    unescape,
+)
+from polmorfex.pipeline.lifted_tables.spread import (
+    check_labelled,
     spread_features,
     spread_labelled,
     spread_list,
     spread_object,
-    unescape,
 )
 
 __all__ = [

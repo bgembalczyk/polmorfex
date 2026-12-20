@@ -3236,7 +3236,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-101 — `lifted_tables/spread.py`
 
-- [ ] Wydzielić funkcje rozkładające komórki na kolumny kluczy
+- [x] Wydzielić funkcje rozkładające komórki na kolumny kluczy
   (`lifted_tables.py:223-348`) do `src/polmorfex/pipeline/lifted_tables/spread.py`.
 
 Zależności — REF-99.
