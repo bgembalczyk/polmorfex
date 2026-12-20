@@ -1695,9 +1695,19 @@ Zrobić **przed REF-31** (ten sam plik `dataclasses.py`). **Decyzja
 użytkownika (2026-12-20): wariant 1** — zachować dzisiejsze wartości
 (z `dataclasses.py`). Wartości w obu plikach się różnią, patrz niżej.
 
-- [ ] Przenieść stałe `DEFAULT_*` z
+- [x] Przenieść stałe `DEFAULT_*` z
   `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py`
   (`:24-33`) do `src/polmorfex/pipeline/inflectional_segmentation/constants.py`.
+
+Wykonano 2026-12-20 (wariant 1): w `constants.py` ustawiono wartości z
+`dataclasses.py` (3, 2, 3, 10, 10, 5, 10, 10, 10), usunięto z
+`dataclasses.py` blok 9 duplikatów z komentarzem „copied from constants.py
+to avoid circular import” i dodano zwykły import tych stałych z
+`constants.py` (używane w wartościach domyślnych pól). Domysły
+`InflectionalSegmentationOptions()` bez zmian — przypięte asercją
+`test_options_defaults_unchanged` w
+`tests/test_inflectional_segmentation.py`. Weryfikacja: `ruff check --fix`,
+`ruff format`, `mypy --strict src tests`, `pytest` (295 testów) — bez błędów.
 
 Analiza (stan `HEAD` po `f22a3c7`):
 

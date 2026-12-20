@@ -11,6 +11,17 @@ from polmorfex.core.paths import (
     DEFAULT_SOURCES_DIR,
     DEFAULT_WORD_RELATIONS_DIR,
 )
+from polmorfex.pipeline.inflectional_segmentation.constants import (
+    DEFAULT_ADVERB_MODULUS,
+    DEFAULT_ALTERNATION_MODULUS,
+    DEFAULT_MIN_ADVERB_STEM_LENGTH,
+    DEFAULT_MIN_PREFIX_LEMMAS,
+    DEFAULT_MIN_STEM_LENGTH,
+    DEFAULT_NON_ALPHA_MODULUS,
+    DEFAULT_PROPAGATED_MODULUS,
+    DEFAULT_SEGMENTATION_MODULUS,
+    DEFAULT_UNINFLECTED_MODULUS,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -19,18 +30,6 @@ if TYPE_CHECKING:
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.types import VerbBuckets
-
-
-# Constants (copied from constants.py to avoid circular import)
-DEFAULT_MIN_PREFIX_LEMMAS: int = 3
-DEFAULT_MIN_STEM_LENGTH: int = 2
-DEFAULT_MIN_ADVERB_STEM_LENGTH: int = 3
-DEFAULT_SEGMENTATION_MODULUS: int = 10
-DEFAULT_PROPAGATED_MODULUS: int = 10
-DEFAULT_ADVERB_MODULUS: int = 5
-DEFAULT_UNINFLECTED_MODULUS: int = 10
-DEFAULT_ALTERNATION_MODULUS: int = 10
-DEFAULT_NON_ALPHA_MODULUS: int = 10
 
 
 @dataclass(slots=True)
