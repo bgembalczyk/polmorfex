@@ -17,13 +17,7 @@ from polmorfex.core.io import (
     write_summary_yaml,
 )
 from polmorfex.core.parallel import parallel_map, worker_count
-from polmorfex.core.paths import (
-    DEFAULT_RAW_SOURCES_DIR,
-    DEFAULT_SOURCE_WORDS_DIR,
-    DEFAULT_SOURCES_DIR,
-    SOURCE_WORDS_DIRNAME,
-    SUMMARY_FILENAME,
-)
+from polmorfex.core.paths import SOURCE_WORDS_DIRNAME, SUMMARY_FILENAME
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids, require_supported
 from polmorfex.pipeline import ccpl_table, lifted_tables
@@ -45,6 +39,10 @@ from polmorfex.pipeline.singleton_lists import (
     unwrapped_objects_for,
 )
 from polmorfex.pipeline.source_words.constants import PARTITIONS, TSV_SUFFIX
+from polmorfex.pipeline.source_words.dataclasses import (
+    SourceWordsOptions,
+    SourceWordsResult,
+)
 from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.pipeline.word_extraction import (
     RawSource,
@@ -111,28 +109,6 @@ RESHAPED = {
         for source in lifted_tables.LIFTS
     },
 }
-
-
-@dataclass(frozen=True, slots=True)
-class SourceWordsOptions:
-    """Paths and optional source IDs for Stage 00b."""
-
-    raw_dir: Path = DEFAULT_RAW_SOURCES_DIR
-    sources_dir: Path = DEFAULT_SOURCES_DIR
-    output_dir: Path = DEFAULT_SOURCE_WORDS_DIR
-    sources: tuple[str, ...] = ()
-    workers: int | None = None
-
-
-@dataclass(frozen=True, slots=True)
-class SourceWordsResult:
-    """Summary of the exported tables."""
-
-    summary_path: Path
-    sources: int
-    records: int
-    elapsed_seconds: float
-    deferred: int = 0
 
 
 def mergeable(raw: RawSource) -> bool:

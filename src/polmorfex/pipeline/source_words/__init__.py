@@ -11,12 +11,14 @@ for each token. The words of the records are found in Stage 00c.
 """
 
 from polmorfex.pipeline.source_words.constants import PARTITIONS, TSV_SUFFIX
+from polmorfex.pipeline.source_words.dataclasses import (
+    SourceWordsOptions,
+    SourceWordsResult,
+)
 from polmorfex.pipeline.source_words.functions import (
     RESHAPED,
     TOKEN_ROWS,
     Reshape,
-    SourceWordsOptions,
-    SourceWordsResult,
     TableWriters,
     deferred_summary,
     export_source,
