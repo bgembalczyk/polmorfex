@@ -108,6 +108,23 @@ def sample_rows(
         yield item
 
 
+def keep_sample_columns(
+    sampler: LineSampler, columns: Sequence[str], kept: Sequence[str]
+) -> None:
+    """Drop from the closed sample the columns the table dropped."""
+    positions = [number for number, name in enumerate(columns) if name in kept]
+    path = sampler.sample_path
+    lines = path.read_text(encoding="utf-8").split("\n")
+    projected = (
+        "\t".join(cells[number] for number in positions)
+        for cells in (line.split("\t") for line in lines[:-1])
+    )
+    path.write_text(
+        "".join(f"{line}\n" for line in projected), encoding="utf-8"
+    )
+    sampler.sample_columns = list(kept)
+
+
 def export(
     output: Path,
     public: frozenset[str],
@@ -130,19 +147,20 @@ def export(
         )
         sampler.write_header()
         items = normalize_words(source, extract_words(native, Path(scratch)))
-        rows = write_parquet(
+        written = write_parquet(
             path,
             source,
             sample_rows(sampler, source, items) if source in public else items,
             threaded=threaded,
         )
+    keep_sample_columns(sampler, columns, written.columns)
     return source, {
         "path": path.relative_to(output).as_posix(),
         "storage": "local",
-        "rows": rows,
+        "rows": written.rows,
         "bytes": path.stat().st_size,
         "sha256": compute_sha256(path),
-        "columns": list(columns),
+        "columns": list(written.columns),
         "sample_file": sampler.sample_summary(output),
     }
 

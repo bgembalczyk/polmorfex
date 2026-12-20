@@ -2,6 +2,7 @@
 
 from typing import TYPE_CHECKING
 
+import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 import yaml
@@ -54,7 +55,9 @@ def test_entry_export_round_trips_source_values(
     path = tmp_path / PARQUET_FILENAME
     monkeypatch.setattr(parsed_parquet, "ROW_GROUP_SIZE", 1)
     records = [(entry, origin), (other, origin)]
-    assert write_parquet(path, "sgjp", records, threaded=True) == len(records)
+    written = write_parquet(path, "sgjp", records, threaded=True)
+    assert written.rows == len(records)
+    assert not list(tmp_path.glob("*.full"))
     full = parquet_readers(path, 4, Entry._fields)
     assert len(full) == len(records)
     assert [item for reader in full for item in reader()] == [entry, other]
@@ -137,8 +140,89 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
     assert "source_row" not in rows[0]
     assert "source_file" not in rows[0]
     assert [row["form"] for row in rows] == ["kot", "kotek"]
+    # Only the columns with a value are in the table and its sample.
+    summary = yaml.safe_load(result.summary_path.read_text(encoding="utf-8"))
+    kept = summary["tables"]["morphynet"]["columns"]
+    assert pq.read_schema(path).names == kept
+    assert {"form", "token", "form_key", "sources"} <= set(kept)
+    assert {"affix", "pos", "links"} <= set(kept)
+    assert not {"name_type", "inflection", "homonym"} & set(kept)
+    sample = path.with_name("sample_entries.tsv")
+    header = sample.read_text(encoding="utf-8").split("\n", 1)[0]
+    assert header.split("\t") == kept
+    assert summary["tables"]["morphynet"]["sample_file"]["columns"] == kept
 
 
 def test_every_reader_has_a_native_normalization_adapter() -> None:
     """No registered source can accidentally bypass Stage 00b."""
     assert ADAPTERS.keys() == SOURCE_READERS.keys() == READERS_BY_ID.keys()
+
+
+def test_a_column_without_values_is_not_written(tmp_path: Path) -> None:
+    """Optional columns with only empty cells are not written."""
+    origin = {"source_table": "records", "source_field": "form"}
+    records = [
+        (Entry("kot", "kot", token=True), origin),
+        (Entry("pies", "pies", token=True), origin),
+    ]
+    path = tmp_path / PARQUET_FILENAME
+    written = write_parquet(path, "x", records)
+    assert written.columns == (
+        "form",
+        "lemma",
+        "token",
+        "form_key",
+        "lemma_key",
+        "sources",
+        "source_table",
+        "source_field",
+    )
+    assert pq.read_schema(path).names == list(written.columns)
+    readers = parquet_readers(path, 1, Entry._fields)
+    assert [item for reader in readers for item in reader()] == [
+        Entry("kot", "kot", token=True),
+        Entry("pies", "pies", token=True),
+    ]
+
+
+def test_required_columns_stay_when_they_are_empty(tmp_path: Path) -> None:
+    """A source with no form still has the six columns."""
+    origin = {"source_table": "records", "source_field": "form"}
+    path = tmp_path / PARQUET_FILENAME
+    written = write_parquet(path, "x", [(Entry(""), origin)])
+    assert written.columns == (
+        "form",
+        "token",
+        "form_key",
+        "sources",
+        "source_table",
+        "source_field",
+    )
+
+
+def test_a_column_with_one_value_is_kept(tmp_path: Path) -> None:
+    """One row of a source is enough to have the column."""
+    origin = {"source_table": "records", "source_field": "form"}
+    path = tmp_path / PARQUET_FILENAME
+    records = [
+        (Entry("a"), origin),
+        (
+            Entry("b", inflection=(("b",), 1, "x"), links=(("b", "c", "r"),)),
+            origin,
+        ),
+    ]
+    written = write_parquet(path, "x", records)
+    assert {"inflection", "links"} <= set(written.columns)
+    readers = parquet_readers(path, 1, ("form", "inflection", "affix"))
+    assert [item for reader in readers for item in reader()] == [
+        Entry("a"),
+        Entry("b", inflection=(("b",), 1, "x")),
+    ]
+
+
+def test_a_table_with_a_foreign_column_is_refused(tmp_path: Path) -> None:
+    """Only the columns of the schema, with their types, are read."""
+    path = tmp_path / PARQUET_FILENAME
+    pq.write_table(pa.table({"form": ["a"], "other": ["b"]}), path)
+    with pytest.raises(ValueError, match="Unexpected Parquet schema"):
+        parquet_readers(path, 1, ("form",))
