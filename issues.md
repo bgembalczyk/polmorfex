@@ -3054,7 +3054,7 @@ Wspólne ustalenia
   funkcja jest wywoływana (po zamianie `token_rows.functions`).
 - Kolejne issue tej grupy wydzielają z `functions.py` po jednym module.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_token_rows.py`, `test_source_words.py`, `test_korba_layers.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_token_rows.py`, `test_source_words.py`, `test_korba_layers.py`; 00b i 00c identyczne.
 
 ### REF-96 — `token_rows/constants.py`
 
@@ -3069,7 +3069,7 @@ Zależności — REF-95.
 - Wartości bez zmian: `"token_rows"`, `"sentence"`, `"token_index"` są
   zapisane w `SUMMARY.yaml` etapu 00b i nazwach kolumn.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_token_rows.py`, `test_source_words.py`, `test_korba_layers.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_token_rows.py`, `test_source_words.py`, `test_korba_layers.py`; 00b i 00c identyczne.
 
 ### REF-97 — `token_rows/token_rows.py` (`TokenRows`)
 
@@ -3088,7 +3088,7 @@ Zależności — REF-96.
 - `__init__.py` re-eksportuje `TokenRows`; `ccpl_table`, `source_words`,
   `word_extraction` i testy importują `TokenRows` z `pipeline.token_rows`.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_token_rows.py`, `test_source_words.py`, `test_korba_layers.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_token_rows.py`, `test_source_words.py`, `test_korba_layers.py`; 00b i 00c identyczne.
 
 ### REF-98 — `lifted_tables.py` → pakiet `lifted_tables/`
 
@@ -3109,7 +3109,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 - Plik ma 861 linii; ok. 370 z nich to tablice kluczy źródeł (REF-99, REF-100).
 - Kolejne issue tej grupy wydzielają z `functions.py` po jednym module.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_manual_segmentations.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_manual_segmentations.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-99 — `lifted_tables/constants.py`
 
@@ -3132,7 +3132,7 @@ Zależności — REF-98.
 - Wartości bez zmian: klucze `*_KEY` trafiają do `SUMMARY.yaml` etapu
   00b.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_manual_segmentations.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_manual_segmentations.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-100 — `lifted_tables/kaikki_keys.py`
 
@@ -3151,7 +3151,7 @@ Zależności — REF-99.
   argumenty. Nie re-eksportować w `__init__.py` (nikt spoza pakietu
   ich nie używa; sprawdzić `grep -rn KAIKKI_ src tests`).
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_manual_segmentations.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_manual_segmentations.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-101 — `lifted_tables/spread.py`
 
@@ -3168,7 +3168,7 @@ Zależności — REF-99.
 - Zachować komunikaty błędów (`refuse`), kolejność kluczy i obsługę
   `null`/brakujących kluczy; to samo wejście ma dać te same komórki.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_manual_segmentations.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_manual_segmentations.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-102 — `lifted_tables/join.py`
 
@@ -3186,7 +3186,7 @@ Zależności — REF-99.
 - Nie importować z `lift.py` (cykl); używa tylko `functions.py` i
   `constants.py`.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_manual_segmentations.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_manual_segmentations.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-103 — `lifted_tables/lift.py` (`Lift`)
 
@@ -3204,7 +3204,7 @@ Zależności — REF-101.
   `splitter` zostają tam, gdzie są.
 - `__init__.py` re-eksportuje `Lift`.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_manual_segmentations.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_manual_segmentations.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-104 — `lifted_tables/registry.py` (`LIFTS`, `splitter`)
 
@@ -3222,7 +3222,7 @@ Zależności — REF-103, REF-100.
 - `__init__.py` re-eksportuje `LIFTS` i `splitter`
   (`source_words.py` używa `lifted_tables.LIFTS` i `lifted_tables.splitter`).
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_manual_segmentations.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_manual_segmentations.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-105 — `ccpl_table.py` → pakiet `ccpl_table/`
 
@@ -3243,7 +3243,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 - Uwaga: `CODE_GROUPS` wymienia `ccpl_table.py` tylko w `00b`, a `word_extraction.py` (etap 00c) importuje `build_token` z tego modułu. Sprawdzić, czy `00c` i `04` też powinny go wymieniać (odcisk kodu nie wykryje zmian w nim); zmianę zgłosić, nie robić po cichu.
 - Kolejne issue tej grupy wydzielają z `functions.py` po jednym module.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_token_rows.py`, `test_source_words.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_token_rows.py`, `test_source_words.py`; 00b i 00c identyczne.
 
 ### REF-106 — `ccpl_table/constants.py`
 
@@ -3260,7 +3260,7 @@ Zależności — REF-105, REF-97.
   (używa ich `source_words.py`) i pozostałe nazwy publiczne.
 - Kolejność kolumn bez zmian; trafia do 00b/00c.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_token_rows.py`, `test_source_words.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_token_rows.py`, `test_source_words.py`; 00b i 00c identyczne.
 
 ### REF-107 — `ccpl_table/tokens.py`
 
@@ -3277,7 +3277,7 @@ Zależności — REF-106.
 - Zachować komunikaty błędów `check` i brak zmian w kolejności kluczy
   tokena.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_token_rows.py`, `test_source_words.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_token_rows.py`, `test_source_words.py`; 00b i 00c identyczne.
 
 ### REF-108 — `word_extraction.py` → pakiet `word_extraction/`
 
@@ -3298,7 +3298,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 - Plik ma 891 linii; po całej grupie (REF-108..REF-123) w `functions.py` zostaje `extract_words`. Zależy od `token_rows`, `lifted_tables` i `ccpl_table` (importuje `json_text`, `build_token`, `INDEX`, `RECORD`), więc robić po ich grupach.
 - Kolejne issue tej grupy wydzielają z `functions.py` po jednym module.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-109 — `word_extraction/constants.py`
 
@@ -3314,7 +3314,7 @@ Zależności — REF-108.
   (`parsed_sources`, `raw_sources`); zostawić każde w swoim pakiecie
   (usuwanie duplikatów to osobne zadanie, jak w REF-14..REF-19).
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-110 — `word_extraction/cells.py`
 
@@ -3332,7 +3332,7 @@ Zależności — REF-109.
 - `json_text` jest też w `lifted_tables` i `ccpl_table`; to osobne
   duplikaty (inne warianty w `raw_sources`), nie scalać.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-111 — `word_extraction/dataclasses.py` (`Record`)
 
@@ -3346,7 +3346,7 @@ Zależności — REF-109.
   w jednym pliku). REF-91 rozszerzy ją o metody.
 - `__init__.py` re-eksportuje `Record`.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-112 — `word_extraction/raw_records.py`
 
@@ -3364,7 +3364,7 @@ Zależności — REF-110, REF-111.
   `.useg` i `annotation_json` oraz numerację rekordów od 1.
 - `__init__.py` re-eksportuje `read_raw_records` i `native_columns`.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-113 — `word_extraction/raw_source.py` (`RawSource`)
 
@@ -3381,7 +3381,7 @@ Zależności — REF-112.
   `word_extraction/raw_source.py`.
 - `__init__.py` re-eksportuje `RawSource`.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-114 — `word_extraction/word_table.py` (`WordTable`)
 
@@ -3397,7 +3397,7 @@ Zależności — REF-109, REF-110, REF-111.
   `public_sources=0`.
 - `__init__.py` re-eksportuje `WordTable`.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-115 — `word_extraction/xml_nodes.py`
 
@@ -3414,7 +3414,7 @@ Zależności — REF-109.
   korzystają z części z nich; sprawdzić `grep`).
 - W `raw_sources/xml_export.py` istnieje własne `tag_name`; nie scalać.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-116 — `word_extraction/native.py`
 
@@ -3431,7 +3431,7 @@ Zależności — REF-114, REF-112.
   (REF-91 zmienia ją na `Record.values_for`); nie zmieniać tu nazwy.
 - `__init__.py` re-eksportuje te nazwy.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-117 — `word_extraction/ccpl.py`
 
@@ -3447,7 +3447,7 @@ Zależności — REF-115, REF-114.
   `parse_error`), i kolejność tokenów.
 - `__init__.py` re-eksportuje nazwy publiczne; rejestr używa `ccpl`.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-118 — `word_extraction/kaikki.py`
 
@@ -3461,7 +3461,7 @@ Zależności — REF-116.
   zestaw kolumn minimalnych (`keep`); zmiana zmienia 00b/00c.
 - `__init__.py` re-eksportuje `kaikki`.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-119 — `word_extraction/korba.py`
 
@@ -3477,7 +3477,7 @@ Zależności — REF-115, REF-114.
 - Zachować grupowanie dokumentów i dopasowanie warstw
   (segmentacja ↔ morfosyntaksa).
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-120 — `word_extraction/wordnet.py`
 
@@ -3489,7 +3489,7 @@ Zależności — REF-116, REF-115.
 - Funkcja `wordnet` (źródło `plwordnet`). `__init__.py` re-eksportuje
   `wordnet`.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-121 — `word_extraction/wfn.py`
 
@@ -3502,7 +3502,7 @@ Zależności — REF-116.
   Najmniejszy z ekstraktorów, ale osobne źródło z własną strukturą, więc
   własny moduł. `__init__.py` re-eksportuje `wfn`.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-122 — `word_extraction/slang.py`
 
@@ -3517,7 +3517,7 @@ Zależności — REF-116.
   słowniki slangu, każdy z własną tabelą rekordów.
 - `__init__.py` re-eksportuje te trzy nazwy.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-123 — `word_extraction/registry.py` (`SOURCE_READERS`)
 
@@ -3537,7 +3537,7 @@ Zależności — wszystkie moduły ekstraktorów tej grupy
 - Po tym issue `functions.py` zawiera tylko `extract_words` (`:882`);
   to ostatnie issue grupy.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_source_registry.py`, `test_parsed_sources.py`; 00b i 00c identyczne.
 
 ### REF-124 — `source_words.py` → pakiet `source_words/`
 
@@ -3558,7 +3558,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 - Cel `monkeypatch` `source_words.export_source` w `tests/test_run_manifest.py` zmienić na `source_words.functions` (tam jest wywoływany przez `export_source_words`); `export_source` i `export_source_words` zostają w jednym pliku.
 - Kolejne issue tej grupy wydzielają z `functions.py` po jednym module.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_run_manifest.py`, `test_golden.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_run_manifest.py`, `test_golden.py`; 00b i 00c identyczne.
 
 ### REF-125 — `source_words/constants.py`
 
@@ -3572,7 +3572,7 @@ Zależności — REF-124.
   (REF-128).
 - Importerzy: `functions.py`; nikt spoza pakietu.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_run_manifest.py`, `test_golden.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_run_manifest.py`, `test_golden.py`; 00b i 00c identyczne.
 
 ### REF-126 — `source_words/dataclasses.py`
 
@@ -3586,7 +3586,7 @@ Zależności — REF-124.
   `runner/stage_tasks.py` i testy). `@atomic_stage(SourceWordsOptions, ...)`
   w `functions.py` importuje opcje z `dataclasses.py`.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_run_manifest.py`, `test_golden.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_run_manifest.py`, `test_golden.py`; 00b i 00c identyczne.
 
 ### REF-127 — `source_words/reshape.py` (`Reshape`, `lifted`)
 
@@ -3603,7 +3603,7 @@ Zależności — REF-124, REF-104, REF-106.
 - `__init__.py` re-eksportuje `Reshape` (i `lifted`, jeśli ktoś go
   importuje; sprawdzić `grep`).
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_run_manifest.py`, `test_golden.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_run_manifest.py`, `test_golden.py`; 00b i 00c identyczne.
 
 ### REF-128 — `source_words/registry.py` (`TOKEN_ROWS`, `RESHAPED`)
 
@@ -3621,7 +3621,7 @@ Zależności — REF-127, REF-125, REF-97, REF-106.
   `partition_name`, `export_table`, `export_source` i `export_source_words`
   (punkt wejścia z `@atomic_stage`); to ostatnie issue grupy.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_run_manifest.py`, `test_golden.py`; 00b i 00c identyczne.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_word_readers.py`, `test_run_manifest.py`, `test_golden.py`; 00b i 00c identyczne.
 
 ### REF-129 — `parsed_parquet.py` → pakiet `parsed_parquet/`
 
@@ -3642,7 +3642,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 - `tests/test_parsed_sources.py:58` łata `parsed_parquet.ROW_GROUP_SIZE`; po podziale stała musi być czytana z modułu, który ją wywołuje (`parsed_parquet.functions`), albo test łata właściwy moduł.
 - Kolejne issue tej grupy wydzielają z `functions.py` po jednym module.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_parsed_sources.py`, `test_golden.py`; 00c identyczny.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_parsed_sources.py`, `test_golden.py`; 00c identyczny.
 
 ### REF-130 — `parsed_parquet/constants.py`
 
@@ -3664,7 +3664,7 @@ Zależności — REF-129.
 - Zachować schemat bajt w bajt: zmiana kolejności pól zmieni plik
   Parquet.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_parsed_sources.py`, `test_golden.py`; 00c identyczny.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_parsed_sources.py`, `test_golden.py`; 00c identyczny.
 
 ### REF-131 — `parsed_parquet/reading.py`
 
@@ -3683,7 +3683,7 @@ Zależności — REF-130.
   (`parsed_sources/functions.py` importuje `parquet_readers`,
   `write_parquet`, `PARQUET_FILENAME` i `PROVENANCE`).
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_parsed_sources.py`, `test_golden.py`; 00c identyczny.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_parsed_sources.py`, `test_golden.py`; 00c identyczny.
 
 ### REF-132 — `readers/lexical/source_input.py` → pakiet `source_input/`
 
@@ -3704,7 +3704,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 - REF-44 rozszerza klasę `SourceInput` i podaje ścieżkę `readers/lexical/source_input.py`; po REF-133 klasa leży w `readers/lexical/source_input/source_input.py`.
 - Kolejne issue tej grupy wydzielają z `functions.py` po jednym module.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_word_readers.py`, `test_korba_layers.py`, `test_golden.py`; 00c identyczny.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_word_readers.py`, `test_korba_layers.py`, `test_golden.py`; 00c identyczny.
 
 ### REF-133 — `source_input/source_input.py` (`SourceInput`)
 
@@ -3723,7 +3723,7 @@ Zależności — REF-132.
   i `source_input_reader.py`.
 - REF-44 po tym issue edytuje `readers/lexical/source_input/source_input.py`.
 
-Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`, tests: `test_word_readers.py`, `test_korba_layers.py`, `test_golden.py`; 00c identyczny.
+Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`, `uv run polmorfex --help`; testy: `test_word_readers.py`, `test_korba_layers.py`, `test_golden.py`; 00c identyczny.
 
 ## Globalny audyt potoku (2026-12-18)
 
