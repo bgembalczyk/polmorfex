@@ -1419,6 +1419,40 @@ Analiza (stan `HEAD` po `6756770`):
 - Wiki: opisać nowe położenie zapytań w `agents/wiki/architektura.md`
   (silnik DuckDB) i zatwierdzić osobno przez `git -C agents`.
 
+### REF-27 — alias `AddParser` z `cli/subcommands.py` do `cli/types.py`
+
+Zgłoszone przez użytkownika 2026-12-20 w trakcie ręcznego przeglądu kodu.
+
+- [ ] Przenieść aliasy typów z `src/polmorfex/cli/subcommands.py` do nowego
+  modułu `src/polmorfex/cli/types.py`.
+
+Analiza (stan `HEAD` po scaleniu `opencode` do `master`, `6aca41f`):
+
+- W `subcommands.py:49` jest jedyny alias typu: `type AddParser =
+  Callable[..., argparse.ArgumentParser]`. Używają go cztery funkcje w tym
+  samym pliku (`add_sync_commands`, `add_lexicon_commands`,
+  `add_segmentation_commands`, `add_inventory_and_run_commands`); poza
+  `subcommands.py` nikt go nie importuje (stan na `6aca41f`; sprawdzić
+  `grep -rn AddParser src tests` przed zmianą).
+- Konwencja pakietów w projekcie to osobny `types.py` na aliasy
+  (`pipeline/types.py`, `sources/types.py`). `cli/` jej jeszcze nie
+  stosuje.
+- Kroki:
+  1. Utworzyć `cli/types.py` z `AddParser`; importy `argparse` i
+     `Callable` przenieść pod `TYPE_CHECKING`, bo alias `type` jest
+     leniwy (tak jak dziś w `subcommands.py`).
+  2. W `subcommands.py` usunąć definicję i zaimportować `AddParser` z
+     `polmorfex.cli.types` (pod `TYPE_CHECKING`, jeśli `ruff` tego
+     wymaga, bo jest używany tylko w adnotacjach).
+  3. Sprawdzić `cli/__init__.py`: jeśli reeksportuje publiczne API,
+     dodać `AddParser` do importów i `__all__` (tak jak w REF-24).
+- Do zachowania: zachowanie CLI bez zmian (`polmorfex --help` i `python
+  -m polmorfex --help` dają ten sam wynik przed i po).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src
+  tests`, `pytest`.
+- Wiki: jeśli `agents/wiki/` wymienia układ `cli/`, dopisać `types.py`
+  (osobny commit przez `git -C agents`).
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
