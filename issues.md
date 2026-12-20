@@ -3210,8 +3210,15 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-100 — `lifted_tables/kaikki_keys.py`
 
-- [ ] Wydzielić tablice kluczy Kaikki (`lifted_tables.py:570-808`) do
+- [x] Wydzielić tablice kluczy Kaikki (`lifted_tables.py:570-808`) do
   `src/polmorfex/pipeline/lifted_tables/kaikki_keys.py`.
+  (Wykonano 2026-12-20: sześć tablic (`KAIKKI_EN_LISTS`, `KAIKKI_PL_LISTS`,
+  `KAIKKI_EN_SKIP`, `KAIKKI_PL_SKIP`, `KAIKKI_EN_DROP`, `KAIKKI_PL_DROP`)
+  przeniesione 1:1 — kolejność kluczy bez zmian, potwierdzone `diff`em z
+  blokiem z `git show HEAD:...`; `functions.py` importuje je z
+  `kaikki_keys.py`, a `__init__.py` przestał je re-eksportować (nikt
+  spoza pakietu ich nie używa). ruff, mypy --strict (223 plików) i 295
+  testów czyste.)
 
 Zależności — REF-99.
 
