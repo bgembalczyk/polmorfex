@@ -1,6 +1,7 @@
 """Stage specifications, output directories, and named dependencies."""
 
 from dataclasses import dataclass
+from graphlib import CycleError, TopologicalSorter
 
 from polmorfex.core.paths import (
     BASE_LEMMAS_DIRNAME,
@@ -44,8 +45,9 @@ STAGE_SPECS: tuple[StageSpec, ...] = (
 
 
 def validate_stage_specs(specs: tuple[StageSpec, ...] = STAGE_SPECS) -> None:
-    """Verify stage names are unique and dependencies topological."""
+    """Verify stage names are unique and dependencies form a DAG."""
     seen: dict[str, int] = {}
+    graph: dict[str, tuple[str, ...]] = {}
     for index, spec in enumerate(specs):
         if spec.name in seen:
             msg = f"Duplicate stage name: {spec.name!r}"
@@ -58,6 +60,12 @@ def validate_stage_specs(specs: tuple[StageSpec, ...] = STAGE_SPECS) -> None:
                 )
                 raise ValueError(msg)
         seen[spec.name] = index
+        graph[spec.name] = spec.depends_on
+    try:
+        TopologicalSorter(graph).prepare()
+    except CycleError as exc:
+        msg = f"Cyclic stage dependencies: {exc}"
+        raise ValueError(msg) from exc
 
 
 validate_stage_specs()
