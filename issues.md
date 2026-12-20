@@ -3106,8 +3106,12 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-96 — `token_rows/constants.py`
 
-- [ ] Wydzielić stałe `SUMMARY_KEY`, `RECORD` i `INDEX`
+- [x] Wydzielić stałe `SUMMARY_KEY`, `RECORD` i `INDEX`
   (`token_rows.py:24-26`) do `src/polmorfex/pipeline/token_rows/constants.py`.
+  (Wykonano 2026-12-20: wartości bez zmian; `functions.py` importuje je z
+  `constants.py`, a `__init__.py` re-eksportuje `INDEX` i `RECORD` —
+  `SUMMARY_KEY` używany jest tylko wewnątrz pakietu, więc zniknął z
+  re-eksportu; ruff, mypy --strict i 295 testów czyste.)
 
 Zależności — REF-95.
 
@@ -3121,8 +3125,12 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-97 — `token_rows/token_rows.py` (`TokenRows`)
 
-- [ ] Wydzielić klasę `TokenRows` (`token_rows.py:36`, ok. 100 linii) do
+- [x] Wydzielić klasę `TokenRows` (`token_rows.py:36`, ok. 100 linii) do
   `src/polmorfex/pipeline/token_rows/token_rows.py`.
+  (Wykonano 2026-12-20: treść klasy bez zmian; `refuse` zostaje w
+  `functions.py` i klasa importuje go stamtąd; `__init__.py` re-eksportuje
+  `TokenRows`; importery nie wymagały zmian; ruff, mypy --strict i 295
+  testów czyste.)
 
 Zależności — REF-96.
 
@@ -3140,8 +3148,16 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-98 — `lifted_tables.py` → pakiet `lifted_tables/`
 
-- [ ] Zamienić `src/polmorfex/pipeline/lifted_tables.py` w pakiet `src/polmorfex/pipeline/lifted_tables/` bez
+- [x] Zamienić `src/polmorfex/pipeline/lifted_tables.py` w pakiet `src/polmorfex/pipeline/lifted_tables/` bez
   dzielenia treści (jak REF-14a).
+  (Wykonano 2026-12-20: `git mv` do `lifted_tables/functions.py` bez zmian
+  kodu, konwencjonalny docstring modułu; `__init__.py` z przeniesionym
+  docstringiem i re-eksportem wszystkich 46 publicznych nazw z `__all__`
+  (tylko nazwy własne pakietu); `CODE_GROUPS`: `"lifted_tables.py"` →
+  `"lifted_tables"` w grupach 00b, 00c i 04; importery i testy bez zmian —
+  `source_words.py` używa atrybutów pakietu (`lifted_tables.LIFTS`,
+  `lifted_tables.splitter`), a testy nie łatają atrybutów tego modułu;
+  ruff, mypy --strict (221 plików) i 295 testów czyste.)
 
 - Utworzyć `lifted_tables/functions.py` z całą dotychczasową treścią pliku
   (bez zmian kodu) oraz `lifted_tables/__init__.py`, który re-eksportuje
@@ -3161,7 +3177,17 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-99 — `lifted_tables/constants.py`
 
-- [ ] Wydzielić stałe do `src/polmorfex/pipeline/lifted_tables/constants.py`.
+- [x] Wydzielić stałe do `src/polmorfex/pipeline/lifted_tables/constants.py`.
+  (Wykonano 2026-12-20: dziewięć stałych ogólnych (`SEPARATOR`..`ESCAPED_KEY`)
+  i siedem stałych pojedynczych źródeł (`XML_NS`, `NKJP_NS`,
+  `KORBA_ATTRIBUTES`, `KORBA_CHILDREN`, `OBSERVATORIUM_LABELS`,
+  `OBSERVATORIUM_SKIP`, `UD_FEATURES`) przeniesione bez zmian wartości;
+  `functions.py` importuje je z `constants.py`, a `__init__.py` re-eksportuje
+  je pod nowym adresem (z `SEPARATOR` dla `manual_segmentations`). Aliasy
+  `Keys` i `Splitter` przeniesione do `pipeline/types.py` (konwencja
+  `1cc89e9`) i zniknęły z `__all__` pakietu (nikt ich spoza pakietu nie
+  używa). Tablice Kaikki zostają w `functions.py` do REF-100. ruff,
+  mypy --strict (222 plików) i 295 testów czyste.)
 
 Zależności — REF-98.
 
@@ -3184,8 +3210,15 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-100 — `lifted_tables/kaikki_keys.py`
 
-- [ ] Wydzielić tablice kluczy Kaikki (`lifted_tables.py:570-808`) do
+- [x] Wydzielić tablice kluczy Kaikki (`lifted_tables.py:570-808`) do
   `src/polmorfex/pipeline/lifted_tables/kaikki_keys.py`.
+  (Wykonano 2026-12-20: sześć tablic (`KAIKKI_EN_LISTS`, `KAIKKI_PL_LISTS`,
+  `KAIKKI_EN_SKIP`, `KAIKKI_PL_SKIP`, `KAIKKI_EN_DROP`, `KAIKKI_PL_DROP`)
+  przeniesione 1:1 — kolejność kluczy bez zmian, potwierdzone `diff`em z
+  blokiem z `git show HEAD:...`; `functions.py` importuje je z
+  `kaikki_keys.py`, a `__init__.py` przestał je re-eksportować (nikt
+  spoza pakietu ich nie używa). ruff, mypy --strict (223 plików) i 295
+  testów czyste.)
 
 Zależności — REF-99.
 

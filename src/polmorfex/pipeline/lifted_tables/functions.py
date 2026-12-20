@@ -1,60 +1,38 @@
-"""Stage 00b tables whose JSON keys are columns of their own.
-
-A source listed in ``LIFTS`` has other columns in Stage 00b than in
-Stage 00a: some columns are dropped, and the keys of the JSON in others
-become columns named ``column.key``. Two kinds of columns are lifted:
-
-* a list of objects, such as ``forms``: ``[{"form": "kota"}, ...]``.
-  Each key gets a column with the list of its values, one for each
-  object (``null`` where the object has no such key).
-* an object, such as the KORBA ``record``, which every row has. Each
-  key gets a column with its value (an empty cell where the object has
-  no such key, so ``{}`` has only empty cells). Such a column of Stage
-  00a may hold the JSON as escaped text (``escaped``).
-
-* a feature string, such as the UD features ``Case=Nom|Number=Sing``,
-  whose groups (one for each token) are told apart by ``||``. Each
-  feature gets a column with the list of its values, one for each group
-  (``null`` where the group lacks it). The features must come in the
-  order of the listed keys, so that the string can be put back.
-
-* a list of labelled objects, such as the fields of an entry of the
-  Observatory dictionary: ``[{"label": "Wymowa", "text": ..., "html":
-  ...}]``. Each listed label gets the columns ``column.label.text`` and
-  ``column.label.html``, empty where the entry has no such label. The
-  order of the objects is not kept, a label occurs once, and a label
-  that is not listed is refused.
-
-A key column may be lifted again when its name is listed too (KORBA:
-``record`` gives ``record.attributes``, which gives
-``record.attributes.corresp``). Anything below a listed level stays
-JSON. The order of the keys inside an object is not kept. A key that is
-neither listed nor in ``skip`` (keys of an object or of the objects of
-a list that are accepted but not kept), or a ``null`` value, is
-refused. ``describe`` gives what Stage 00c needs to
-join the columns back, innermost first.
-"""
+"""Functions of the ``lifted_tables`` stage."""
 
 import json
-from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, NoReturn
+
+from polmorfex.pipeline.lifted_tables.constants import (
+    ESCAPED_KEY,
+    FEATURE_SEPARATOR,
+    FEATURES_KEY,
+    GROUP_SEPARATOR,
+    KORBA_ATTRIBUTES,
+    KORBA_CHILDREN,
+    LABEL_VALUES,
+    LABELLED_KEY,
+    LISTS_KEY,
+    OBJECTS_KEY,
+    OBSERVATORIUM_LABELS,
+    OBSERVATORIUM_SKIP,
+    SEPARATOR,
+    UD_FEATURES,
+)
+from polmorfex.pipeline.lifted_tables.kaikki_keys import (
+    KAIKKI_EN_DROP,
+    KAIKKI_EN_LISTS,
+    KAIKKI_EN_SKIP,
+    KAIKKI_PL_DROP,
+    KAIKKI_PL_LISTS,
+    KAIKKI_PL_SKIP,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
-SEPARATOR = "."
-GROUP_SEPARATOR = "||"
-FEATURE_SEPARATOR = "|"
-LISTS_KEY = "list_columns"
-OBJECTS_KEY = "object_columns"
-FEATURES_KEY = "feature_columns"
-LABELLED_KEY = "labelled_columns"
-LABEL_VALUES = ("text", "html")
-ESCAPED_KEY = "escaped_columns"
-
-type Keys = dict[str, tuple[str, ...]]
-type Splitter = Callable[[dict[str, str]], dict[str, str]]
+    from polmorfex.pipeline.types import Keys, Splitter
 
 
 def json_text(value: object) -> str:
@@ -483,337 +461,6 @@ def join_object(cells: dict[str, str], name: str, keys: Sequence[str]) -> str:
             if cells[part(name, key)]
         }
     )
-
-
-XML_NS = "{http://www.w3.org/XML/1998/namespace}"
-NKJP_NS = "{http://www.nkjp.pl/ns/1.0}"
-KORBA_ATTRIBUTES = (
-    f"{XML_NS}id",
-    "corresp",
-    f"{NKJP_NS}nps",
-    f"{NKJP_NS}rejected",
-    f"{NKJP_NS}manual",
-    "n",
-    "type",
-)
-KORBA_CHILDREN = ("tag", "attributes", "text", "tail", "children")
-
-OBSERVATORIUM_LABELS = (
-    "Hasło opublikowane",
-    "Opracowanie hasła",
-    "Zgłoszenie hasła",
-    "Hasło zgłoszone",
-    "Odsyłacze",
-    "Informacje dodatkowe",
-    "Informacja o pochodzeniu jednostki",
-    "Hasło zaktualizowane",
-    "Aktualizacja hasła",
-    "Informacje pozajęzykowe",
-    "Informacja o rodzimości/obcości jednostki",
-    "Informacja słowotwórcza",
-    "Wymowa",
-    "Warianty",
-    "Informacja o przyczynie umieszczenia jednostki w słowniku",
-    "Informacja gramatyczna",
-    "Informacja o wartościowaniu",
-    "Informacja o typie kontaktu",
-    "Informacja frazeologiczna",
-    "Informacja o wartości ekspresywnej jednostki",
-    "Kolokacje",
-    "Przykłady użycia",
-)
-
-# The columns ``label.value`` of the fields that are accepted but not
-# kept, as Stage 00c reads only the headword.
-OBSERVATORIUM_DROPPED_LABELS = (
-    "Hasło opublikowane",
-    "Opracowanie hasła",
-    "Zgłoszenie hasła",
-    "Hasło zgłoszone",
-    "Hasło zaktualizowane",
-    "Aktualizacja hasła",
-)
-OBSERVATORIUM_SKIP = (
-    *(f"{label}.text" for label in OBSERVATORIUM_DROPPED_LABELS),
-    *(f"{label}.html" for label in OBSERVATORIUM_DROPPED_LABELS),
-    *(
-        f"{label}.text"
-        for label in (
-            "Wymowa",
-            "Informacja o wartościowaniu",
-            "Informacja o typie kontaktu",
-            "Kolokacje",
-            "Przykłady użycia",
-        )
-    ),
-)
-
-UD_FEATURES = (
-    "AdpType",
-    "Animacy",
-    "Aspect",
-    "Case",
-    "Clitic",
-    "ConjType",
-    "Degree",
-    "Gender",
-    "Mood",
-    "Number",
-    "Number[psor]",
-    "NumForm",
-    "NumType",
-    "Person",
-    "Poss",
-    "PrepCase",
-    "PronType",
-    "Tense",
-    "Variant",
-    "VerbForm",
-    "VerbType",
-    "Voice",
-)
-
-KAIKKI_EN_LISTS: Keys = {
-    "antonyms": ("word", "source", "tags"),
-    "categories": (
-        "name",
-        "kind",
-        "parents",
-        "source",
-        "orig",
-        "langcode",
-        "_dis",
-    ),
-    "coordinate_terms": ("word", "_dis1", "sense", "english", "translation"),
-    "derived": (
-        "tags",
-        "word",
-        "_dis1",
-        "sense",
-        "english",
-        "translation",
-        "roman",
-        "alt",
-    ),
-    "descendants": (
-        "lang",
-        "lang_code",
-        "word",
-        "raw_tags",
-        "roman",
-        "descendants",
-        "sense",
-        "tags",
-    ),
-    "etymology_templates": ("name", "args", "expansion"),
-    "forms": (
-        "form",
-        "source",
-        "tags",
-        "links",
-        "head_nr",
-        "roman",
-        "raw_tags",
-    ),
-    "head_templates": ("name", "args", "expansion"),
-    "hypernyms": ("word", "source", "_dis1"),
-    "hyphenations": ("parts",),
-    "hyponyms": ("word", "source", "_dis1"),
-    "inflection_templates": ("name", "args"),
-    "info_templates": ("args", "name", "extra_data", "expansion"),
-    "meronyms": ("word", "source", "_dis1", "sense", "english", "translation"),
-    "related": (
-        "tags",
-        "word",
-        "_dis1",
-        "sense",
-        "english",
-        "translation",
-        "source",
-        "roman",
-    ),
-    "senses": (
-        "links",
-        "glosses",
-        "tags",
-        "id",
-        "synonyms",
-        "antonyms",
-        "derived",
-        "categories",
-        "topics",
-        "raw_glosses",
-        "qualifier",
-        "wikipedia",
-        "related",
-        "examples",
-        "coordinate_terms",
-        "form_of",
-        "alt_of",
-        "info_templates",
-        "raw_tags",
-        "senseid",
-        "wikidata",
-        "hypernyms",
-        "attestations",
-        "head_nr",
-        "hyponyms",
-        "holonyms",
-        "meronyms",
-        "taxonomic",
-    ),
-    "sounds": (
-        "ipa",
-        "rhymes",
-        "tags",
-        "note",
-        "homophone",
-        "other",
-        "audio",
-        "ogg_url",
-        "mp3_url",
-    ),
-    "synonyms": ("word", "source", "_dis1", "tags", "english", "translation"),
-}
-KAIKKI_PL_LISTS: Keys = {
-    "antonyms": ("word", "sense_index", "tags", "topics", "raw_tags"),
-    "categories": ("name", "kind", "parents", "source", "orig"),
-    "forms": ("form", "tags", "sense_index", "raw_tags"),
-    "holonyms": ("word", "sense_index", "tags", "topics"),
-    "hypernyms": ("word", "sense_index", "topics", "tags", "raw_tags"),
-    "hyphenations": ("parts",),
-    "hyponyms": ("word", "sense_index", "tags", "raw_tags", "topics"),
-    "meronyms": ("word", "sense_index", "tags", "topics", "raw_tags"),
-    "related": (
-        "word",
-        "sense_index",
-        "tags",
-        "translation",
-        "raw_tags",
-        "topics",
-    ),
-    "senses": (
-        "glosses",
-        "sense_index",
-        "examples",
-        "id",
-        "topics",
-        "notes",
-        "raw_tags",
-        "tags",
-        "form_of",
-        "categories",
-        "attestations",
-    ),
-    "sounds": (
-        "ipa",
-        "tags",
-        "audio",
-        "ogg_url",
-        "mp3_url",
-        "wav_url",
-        "homophone",
-        "oga_url",
-        "sense_index",
-    ),
-    "synonyms": (
-        "word",
-        "sense_index",
-        "tags",
-        "topics",
-        "raw_tags",
-        "translation",
-    ),
-}
-# The keys of the lists of Kaikki that Stage 00c does not read. Of the
-# lists of related words it reads only the ``word``.
-KAIKKI_EN_SKIP: Keys = {
-    "categories": (
-        "kind",
-        "parents",
-        "source",
-        "orig",
-        "langcode",
-        "_dis",
-    ),
-    "derived": ("_dis1", "sense", "english", "translation", "roman", "alt"),
-    "etymology_templates": ("expansion",),
-    "forms": ("links", "head_nr", "roman"),
-    "head_templates": ("expansion",),
-    "related": (
-        "_dis1",
-        "sense",
-        "english",
-        "translation",
-        "source",
-        "roman",
-    ),
-    "senses": (
-        "links",
-        "id",
-        "raw_glosses",
-        "qualifier",
-        "wikipedia",
-        "coordinate_terms",
-        "info_templates",
-        "senseid",
-        "wikidata",
-        "attestations",
-        "head_nr",
-        "holonyms",
-        "meronyms",
-        "taxonomic",
-        "examples",
-        "topics",
-        "synonyms",
-        "antonyms",
-        "hypernyms",
-        "hyponyms",
-    ),
-}
-KAIKKI_PL_SKIP: Keys = {
-    "related": ("translation", "topics"),
-    "senses": ("examples", "topics", "notes", "id", "attestations"),
-}
-KAIKKI_EN_DROP = frozenset(
-    {
-        "lang",
-        "lang_code",
-        "wikipedia",
-        "meronyms",
-        "coordinate_terms",
-        "descendants",
-        "etymology_links",
-        "etymology_number",
-        "hyphenation",
-        "hyphenations",
-        "info_templates",
-        "original_title",
-        "sounds",
-        "source",
-        "synonyms",
-        "antonyms",
-        "hypernyms",
-        "hyponyms",
-    }
-)
-KAIKKI_PL_DROP = frozenset(
-    {
-        "lang",
-        "lang_code",
-        "proverbs",
-        "translations",
-        "holonyms",
-        "meronyms",
-        "categories",
-        "hyphenations",
-        "sounds",
-        "antonyms",
-        "hypernyms",
-        "hyponyms",
-        "synonyms",
-    }
-)
 
 
 def kept_keys(lists: Keys, skip: Keys, drop: frozenset[str]) -> Keys:

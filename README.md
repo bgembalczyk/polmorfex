@@ -142,7 +142,7 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   UniSegments cechy UD po nazwach cech), a `ccpl`, `kaikki_*`, `korba`,
   `nkjp1m`, `obserwatorium_uw`, `polish_wfn`, `unisegments_metamorphosis`
   i oba słowniki afiksów Wikisłownika nie mają części kolumn 00a
-  ([`lifted_tables.py`](src/polmorfex/pipeline/lifted_tables.py)); opis
+  ([`lifted_tables/`](src/polmorfex/pipeline/lifted_tables/__init__.py)); opis
   w [`docs/00b-kolumny.md`](docs/00b-kolumny.md).
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
   (`normalize-sources`, alias `stage00c`): osobny `entries.parquet` dla
