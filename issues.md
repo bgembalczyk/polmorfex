@@ -1525,7 +1525,7 @@ Zrobić **po REF-27** (REF-27 tworzy `cli/types.py`).
 Analiza (stan `HEAD` po `df7c03f`):
 
 - `positive_int` to nie alias typu, tylko wywoływalny obiekt:
-  `positive_int = partial(int_in_range, low=1)` (`helpers.py:22`), używany
+  `positive_int = partial(int_in_range, low=1)` (`helpers.py:26`), używany
   jako `type=` w `argparse`. Polecenie użytkownika jest jednoznaczne
   (`types.py`), więc go wykonujemy; nazwa modułu pasuje tu tylko
   w sensie „typ argumentu `argparse`”.
@@ -1560,9 +1560,10 @@ Użytkownik nie ma gotowego rozwiązania; **przed kodem wybrać wariant**
 Analiza (stan `HEAD` po `df7c03f`; `functions.py:392` i `:435`):
 
 - `segmentation_summary(ctx)` (ok. 40 linii) buduje jeden zagnieżdżony
-  `dict[str, object]` do `SUMMARY.yaml`: ok. 10 kluczy najwyższego
-  poziomu, w tym sekcja `tables` o 11 pozycjach. Wewnątrz jest też
-  14-wierszowy opis prozą wpisany w literał słownika, a wartości mieszają
+  `dict[str, object]` do `SUMMARY.yaml`: 9 kluczy najwyższego
+  poziomu, w tym sekcja `tables` (9 stałych pozycji plus podsumowania
+  morfów). Wewnątrz jest też
+  kilkuwierszowy opis prozą wpisany w literał słownika, a wartości mieszają
   liczby, liczniki i podsumowania tabel. Typ wyniku `dict[str, object]`
   nic nie mówi o zawartości, a `mypy` nie sprawdzi kluczy.
 - `segmentation_result(ctx, elapsed)` (ok. 20 linii) tworzy
@@ -1577,7 +1578,7 @@ Analiza (stan `HEAD` po `df7c03f`; `functions.py:392` i `:435`):
   dostały (`dataclasses.py:98`). Funkcja `segment_derivations` składa
   go na końcu ze zmiennych lokalnych.
 - Wynik jest używany w trzech miejscach: `cli/commands.py:196`
-  (`cmd_segment_derivations` czyta 11 pól, żeby wypisać podsumowanie),
+  (`cmd_segment_derivations` czyta wszystkie 14 pól, żeby wypisać podsumowanie),
   `pipeline/runner/dataclasses.py:73` (tylko typ) i
   `tests/test_derivational_segmentation.py`. Zmiana pól wyniku dotyka
   więc CLI i testów, a zmiana kluczy `SUMMARY.yaml` dotyka konsumentów
