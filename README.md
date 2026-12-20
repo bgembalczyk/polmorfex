@@ -117,7 +117,7 @@ z dotychczasową proporcją dla tabel, które już miały próbki.
   `token_index` numer tokenu w zdaniu; komórki zdania, które nie należą
   do tokenu, ma dodatkowy wiersz bez `token_index`. Etap 00c czyta
   wiersze tokenów wprost, numerując rekord wartością `sentence`
-  ([`token_rows.py`](src/polmorfex/pipeline/token_rows.py)); układ opisuje
+  ([`token_rows/`](src/polmorfex/pipeline/token_rows/__init__.py)); układ opisuje
   w `SUMMARY.yaml` klucz `token_rows`.
   Tabele `kaikki_enwiktionary`, `kaikki_plwiktionary`, `korba`,
   `obserwatorium_uw` i `unisegments_metamorphosis` mają klucze JSON jako
