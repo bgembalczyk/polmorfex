@@ -11,6 +11,7 @@ from polmorfex.core.io import (
     SampledTsvWriter,
     TsvSampling,
     atomic_stage,
+    manifest_sha256,
     prepare_output_dir,
     read_columns,
     read_key_value_map,
@@ -68,7 +69,6 @@ from polmorfex.pipeline.typed_segments import (
     TypedSegmentRow,
     TypedSegmentsWriter,
 )
-from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
@@ -1360,7 +1360,7 @@ def inflection_summary(  # noqa: PLR0913
             "proper_inflection_rows": len(inputs.proper_pairs),
             "citation_rows": len(inputs.citation_pairs),
             "proper_citation_rows": len(inputs.proper_citation_pairs),
-            "sha256": compute_sha256(infl_path),
+            "sha256": manifest_sha256(infl_path),
         },
         "discovered_prefixes": list(prefixes),
         "discovered_clitics": {

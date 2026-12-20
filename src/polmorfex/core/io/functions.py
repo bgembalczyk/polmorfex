@@ -10,7 +10,7 @@ import yaml
 
 from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.functions import split_tsv_line
-from polmorfex.core.io.constants import SAMPLE_PREFIX
+from polmorfex.core.io.constants import RUN_MANIFEST_FILENAME, SAMPLE_PREFIX
 from polmorfex.core.io.table_info import TableInfo
 from polmorfex.core.paths import LEMMA_INDEX_FILENAME, SUMMARY_FILENAME
 from polmorfex.core.source_flags import (
@@ -45,6 +45,26 @@ def thinning_hash(key: str) -> int:
 def sample_path_of(path: Path) -> Path:
     """Return the path of the public sample kept beside ``path``."""
     return path.with_name(f"{SAMPLE_PREFIX}{path.name}")
+
+
+def manifest_sha256(path: Path) -> str:
+    """Return SHA-256 of ``path`` from manifest, or hash it."""
+    for root in (path.parent, path.parent.parent):
+        manifest = root / RUN_MANIFEST_FILENAME
+        if not manifest.is_file():
+            continue
+        try:
+            data = yaml.safe_load(manifest.read_text(encoding="utf-8"))
+        except OSError, yaml.YAMLError:
+            continue
+        if isinstance(data, dict):
+            outputs = data.get("outputs")
+            rel = path.relative_to(root).as_posix()
+            if isinstance(outputs, dict) and isinstance(
+                digest := outputs.get(rel), str
+            ):
+                return digest
+    return compute_sha256(path)
 
 
 def table_info(path: Path, rows: int) -> TableInfo:

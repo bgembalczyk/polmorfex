@@ -48,7 +48,7 @@ class SampledTsvWriter(SampledLineWriter):
         if compact or (not csv and not flags):
             sample_columns.append("sources")
         super().__init__(stack, paths, columns, sample_columns)
-        self._full.write("\t".join(self.columns) + "\n")
+        self._write_full_line("\t".join(self.columns) + "\n")
         self.write_header()
 
     def _public_values(

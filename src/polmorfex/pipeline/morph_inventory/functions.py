@@ -10,6 +10,7 @@ from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io import (
     SampledTsvWriter,
     atomic_stage,
+    manifest_sha256,
     prepare_output_dir,
     read_column_set,
     read_columns,
@@ -69,7 +70,6 @@ from polmorfex.pipeline.morph_stats import (
     clip_spans,
 )
 from polmorfex.pipeline.typed_segments import iter_typed_segments
-from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
@@ -821,7 +821,7 @@ def upstream_digests(
     return {
         label: {
             "bytes": path.stat().st_size,
-            "sha256": compute_sha256(path),
+            "sha256": manifest_sha256(path),
         }
         for label, path in inputs
         if path.is_file()

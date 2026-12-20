@@ -9,6 +9,7 @@ from polmorfex.core.io import (
     SampledTsvWriter,
     TableInfo,
     TsvSampling,
+    manifest_sha256,
     sample_path_of,
     table_info,
     write_summary_yaml,
@@ -28,7 +29,6 @@ from polmorfex.core.source_flags import (
     source_names,
 )
 from polmorfex.pipeline.relation_partition import collect_related_words
-from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -522,7 +522,7 @@ def write_relations_summary(
             "stage": WORDS_DIRNAME,
             "file": str(stage01_path),
             "lemmas": lemma_count,
-            "sha256": compute_sha256(stage01_path),
+            "sha256": manifest_sha256(stage01_path),
         },
         "tables": {
             "inflections": written.inflections[1],
