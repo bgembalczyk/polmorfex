@@ -56,20 +56,22 @@ from polmorfex.pipeline.lifted_tables.functions import (
     LIFTS,
     Lift,
     escape,
+    json_text,
+    kept_keys,
+    part,
+    refuse,
+    splitter,
+    unescape,
+)
+from polmorfex.pipeline.lifted_tables.join import (
     join_cells,
     join_column,
     join_features,
     join_labelled,
     join_list,
     join_object,
-    json_text,
-    kept_keys,
     lifted_columns,
     original_columns,
-    part,
-    refuse,
-    splitter,
-    unescape,
 )
 from polmorfex.pipeline.lifted_tables.spread import (
     check_labelled,

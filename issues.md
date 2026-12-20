@@ -3253,7 +3253,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-102 — `lifted_tables/join.py`
 
-- [ ] Wydzielić funkcje składające komórki z powrotem
+- [x] Wydzielić funkcje składające komórki z powrotem
   (`lifted_tables.py:349-487`) do `src/polmorfex/pipeline/lifted_tables/join.py`.
 
 Zależności — REF-99.
