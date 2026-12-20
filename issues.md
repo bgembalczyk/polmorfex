@@ -3943,6 +3943,137 @@ tam, gdzie parametry mają odrębne znaczenie lub mogą się niezależnie
 zmieniać. Domyślne moduły próbkowania o wartości 16384 już korzystają
 ze wspólnego `SAMPLE_MODULUS` w `core/constants.py`.
 
+## Współdzielenie typów po audycie `types.py` (2026-12-20)
+
+Audyt objął pięć modułów `types.py` z 30 aliasami oraz adnotacje typów
+w pozostałych modułach. Definicje współdzielone przez etapy powinny leżeć
+w `pipeline/types.py`, a typy wspólne dla czytników i potoku w
+`core/types.py`. Wykorzystywać istniejące aliasy, zachowując ich znaczenie
+i kierunek zależności pakietów. Uwzględnić importy `TYPE_CHECKING`,
+re-eksporty i aktualne ścieżki po wykonaniu REF-95..REF-133.
+
+Weryfikacja każdego zadania — `ruff check`, `ruff format`,
+`mypy --strict src tests`, `pytest` oraz zgodność typów, publicznego API
+i wyników etapów z tymi sprzed refaktoryzacji. Po wdrożeniu uaktualnić
+wiki i zatwierdzić spójne zmiany osobnym commitem.
+
+### REF-144 — usunięcie podwójnego `ParentRel`
+
+- [ ] Usunąć lokalny alias `ParentRel` z
+  `pipeline/compound_detection/dataclasses.py` i importować alias
+  z `pipeline/types.py` pod `TYPE_CHECKING`.
+
+Obie definicje to `tuple[str, str, str]` w kolejności `base_lemma`,
+`morpheme`, `affix_type`. Funkcje detekcji złożeń już korzystają z aliasu
+wspólnego. Zachować adnotację `WordIndex.parents_02` i kolejność pól.
+
+### REF-145 — konsekwentne wykorzystanie `WrittenTable`
+
+- [ ] Zastąpić powtórzoną adnotację `tuple[TableInfo, dict[str, object]]`
+  aliasem `WrittenTable` z `pipeline/types.py` w całym
+  `pipeline/relation_tables`.
+
+Audyt znalazł 13 pól `WrittenRelationTables` w `data_classes.py` oraz
+siedem zwracanych typów funkcji w `functions.py`. Ten sam alias jest już
+używany do typowania słowników wynikowych tabel. Usunąć zbędne importy
+`TableInfo`, jeżeli po zmianie w danym pliku nie są potrzebne.
+
+### REF-146 — konsekwentne wykorzystanie `Derivations`
+
+- [ ] Zastąpić powtórzone adnotacje `dict[Pair, tuple[int, set[DerivMeta]]]`
+  istniejącym aliasem `Derivations` z `pipeline/types.py`.
+
+Dziewięć wystąpień jest w `relation_partition/dataclasses.py`,
+`relation_partition/functions.py`, `word_relations/functions.py`
+i `relation_tables/functions.py`. Uwzględnić także zagnieżdżone adnotacje
+typów zwracanych. Zachować strukturę masek źródeł i zbiorów metadanych.
+
+### REF-147 — wspólny typ znormalizowanej relacji leksykalnej
+
+- [ ] Wydzielić `RelationKey = tuple[str, str, str]` jako alias `type`
+  w `core/types.py` i korzystać z niego w czytnikach oraz pipeline.
+
+Reprezentuje trójkę `word`, `other`, `relation`, m.in. w `Entry.links`,
+`readers/lexical/functions.py`, `pipeline/parsed_parquet.py` oraz
+`pipeline/types.py` (alias `Key`). Uwspólnić adnotacje i zachować
+kompatybilność aliasu `Key`, jeśli jest nadal importowany. Oddzielnie
+typować relacje do identyfikatorów znaczeń plWordNet i rozszerzony
+`Relation` z `readers/base/entry.py`, zgodnie z ich własną strukturą.
+
+### REF-148 — wspólny typ metadanych fleksyjnych rekordu
+
+- [ ] Wydzielić alias `Inflection` dla typu
+  `tuple[tuple[str, ...], int, str]` w `core/types.py`.
+
+Obecne powtórzenia to `Entry.inflection` w `readers/base/entry.py` oraz
+`decode_inflection` wraz z rzutowaniem w `pipeline/parsed_parquet.py`.
+Zachować kolejność grupy lematów, maski metadanych i tagu oraz możliwość
+wartości `None`. Istniejący `InflMeta` dotyczy innej struktury metadanych
+etapu 04 i pozostaje osobnym aliasem. Sprawdzić zgodność schematu Arrow.
+
+### REF-149 — konsekwentne wykorzystanie `Row` i `Splitter`
+
+- [ ] Zdefiniować `Splitter` jako `Callable[[Row], Row]` i stosować
+  oba aliasy z `pipeline/types.py` w przetwarzaniu wierszy tabel.
+
+`Row = dict[str, str]` powtarza się w adnotacjach `lifted_tables`,
+`source_words`, `word_extraction`, `token_rows` i `ccpl_table`. W klasie
+`Reshape` z `source_words.py` użyć `Callable[[], Splitter]`. Wartość
+`Record.cells` oraz funkcje rozbijania i składania kolumn również opisują
+wiersze tabel. Sprawdzić poszczególne użycia `dict[str, str]` i zachować
+jawne typy słowników reprezentujących inne mapowania (np. lematy, hasze
+lub identyfikatory). Po zmianie sprawdzić pełny przepływ 00b–00c.
+
+### REF-150 — wspólny alias `RichParser`
+
+- [ ] Dodać `type RichParser = Callable[[Iterable[str]], Iterator[RichRecord]]`
+  do `readers/base/types.py` obok `Parser` i `RichRecord`.
+
+Przepiąć adnotację zwracaną przez `plain_as_rich` w
+`readers/base/functions.py` oraz wartości `RICH_PARSERS` w
+`readers/lexical/parsers.py`. Używać aliasu w pozostałych miejscach,
+które przyjmują parser o tej samej sygnaturze. Zachować re-eksporty
+publicznych typów czytników.
+
+### REF-151 — wspólne typy segmentacji i map podziałów
+
+- [ ] Dodać alias `CompoundSplit = tuple[str, str, str]` w
+  `pipeline/types.py` dla trójki `before`, `chain`, `after` i użyć go
+  w `morph_inventory` oraz `morph_stats`.
+- [ ] W tym samym module wydzielić alias mapy słów na dwuczłonową
+  segmentację dla `compound_detection/functions.py` i `dataclasses.py`.
+
+Uwzględnić typy pól `UpstreamContext.compounds`, funkcje odczytu złożeń
+i budowy ich segmentacji. Mapy `pref_splits` i `suf_splits` opisują
+te same struktury podziałów słowotwórczych. Zachować kolejność członów.
+Identyczne typy występujące w parserze KORBY mają inną semantykę.
+
+### REF-152 — konsekwentne wykorzystanie `Pair`
+
+- [ ] Korzystać z `Pair` z `core/types.py` w adnotacjach rzeczywiście
+  opisujących parę formy i lematu albo słowa i podstawy słowotwórczej.
+
+Audyt znalazł 46 wystąpień `tuple[str, str]` w 13 modułach, także wewnątrz
+kolekcji. Sprawdzić szczególnie `inflectional_segmentation` i
+`morph_inventory`. Zachować jawne typy lub odrębne aliasy par mających
+inne znaczenie, np. nazwy afiksu i rodzaju, identyfikatorów oraz wyników
+odczytu. `Pair` z `derivational_segmentation/dataclasses.py` jest klasą
+danych o odrębnej strukturze.
+
+### REF-153 — pozostałe aliasy w `pipeline/types.py`
+
+- [ ] Przenieść `SenseRelation` z `pipeline/normalized_words/plwn.py`
+  do `pipeline/types.py`, zachowując typ `ET.Element` i `Row`.
+- [ ] Zweryfikować przeniesienie `Extractor` oraz `ArrowList` przewidziane
+  odpowiednio w REF-123 i REF-130. Jeżeli nadal są zdefiniowane lokalnie,
+  dokończyć zakres tych issue w porozumieniu z ich wykonawcą.
+
+Zachować zależności pod `TYPE_CHECKING`, gdzie są potrzebne wyłącznie
+do adnotacji. Zwrócić uwagę na cykle wynikające ze wskazań na `RawSource`,
+`WordTable` i typy Arrow. Pozostałe aliasy rozdzielać według ich znaczenia,
+np. `Split` reprezentuje pozycje cięć w dwóch słowach, a przedziały
+znaków lub zakresy bajtów plików mają własne zastosowania.
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
