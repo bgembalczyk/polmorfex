@@ -63,8 +63,18 @@ sprawdza kolejność i unikalność kluczy wejść złączenia fleksji i liczy
 niespójności w sekcji `integrity` pliku `SUMMARY.yaml`.
 Tabele do 1000
 wierszy danych włącznie zawierają w próbce wszystkie takie wiersze.
-Powyżej tego progu działa deterministyczne próbkowanie haszem BLAKE2b,
-z dotychczasową proporcją dla tabel, które już miały próbki.
+Powyżej tego progu próbkę wybiera hasz BLAKE2b słowa wiersza (w tabelach
+morfów: morfu), jeden moduł `SAMPLE_MODULUS` (16384) we wszystkich
+etapach 00a–04
+([`constants.py`](src/polmorfex/core/constants.py),
+[`sampling.py`](src/polmorfex/core/sampling.py)). Dzięki temu te same
+słowa są w próbkach wszystkich etapów i widać, co się z nimi dzieje
+od rekordu źródła do tabel morfów. W 00a i 00b rekord jest w próbce, gdy
+choć jedno z jego słów (hasło, a w korpusach token; dla
+`wiktionary_*` także warianty i przykłady) wpada do próbki
+([`sample_words.py`](src/polmorfex/pipeline/sample_words.py)). Rekord
+bez słowa (synset wordnetu) wybiera hasz jego `id`. Próbka większej
+tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
 
 - **00a — źródła surowe (`data/stages/00a_raw_sources/`)** (`raw-sources`,
   alias `stage00a`): eksport wszystkich plików zadeklarowanych w manifestach
