@@ -3420,8 +3420,15 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-109 — `word_extraction/constants.py`
 
-- [ ] Wydzielić stałe (`word_extraction.py:31-46`) do
+- [x] Wydzielić stałe (`word_extraction.py:31-46`) do
   `src/polmorfex/pipeline/word_extraction/constants.py`.
+
+  (Wykonano 2026-12-20: do `word_extraction/constants.py` przeniesiono
+  `ESCAPE`, `TOKEN`, `BASE_COLUMNS`, `XML_ID`, `KORBA_MORPHOLOGY`,
+  `KORBA_SEGMENTATION`; `functions.py` importuje je z `constants.py`,
+  a `__init__.py` re-eksportuje stałe z `constants.py`. `SAMPLE_MODULUS`
+  importowany jest już z `core.constants` (bez zmian), `NS_ELEMENT` nie
+  występuje w aktualnym kodzie. ruff, mypy --strict i 379 testów czyste.)
 
 Zależności — REF-108.
 

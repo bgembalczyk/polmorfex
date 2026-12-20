@@ -1,13 +1,15 @@
 """Extract the words of the native tables, as Stage 00c needs them."""
 
-from polmorfex.pipeline.word_extraction.functions import (
+from polmorfex.pipeline.word_extraction.constants import (
     BASE_COLUMNS,
     ESCAPE,
     KORBA_MORPHOLOGY,
     KORBA_SEGMENTATION,
-    SOURCE_READERS,
     TOKEN,
     XML_ID,
+)
+from polmorfex.pipeline.word_extraction.functions import (
+    SOURCE_READERS,
     Extractor,
     RawSource,
     Record,
