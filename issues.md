@@ -1814,6 +1814,42 @@ Warianty rozważone (wybrany: **1**):
   sprawdzić, czy zgadzają się z wybranym wariantem (osobny commit przez
   `git -C agents`).
 
+### REF-33 — `manual_segmentations/__init__.py`: usunąć importy spoza pakietu
+
+Zgłoszone przez użytkownika 2026-12-20 w trakcie ręcznego przeglądu kodu.
+
+- [ ] Usunąć z `src/polmorfex/pipeline/manual_segmentations/__init__.py`
+  importy (reeksporty) pochodzące spoza pakietu
+  `src/polmorfex/pipeline/manual_segmentations/`.
+
+Analiza (stan `HEAD` po `3a50362`):
+
+- Jedyny import spoza pakietu to `from polmorfex.pipeline.types import
+  Heuristic` (`__init__.py:24`) wraz z wpisem `"Heuristic"` w `__all__`
+  (`:38`). Pozostałe importy (`annotation`, `constants`, `functions`)
+  pochodzą z samego pakietu.
+- `Heuristic` jest aliasem z `pipeline/types.py`; pakiet używa go tylko w
+  `manual_segmentations/functions.py:53,279` (import pod `TYPE_CHECKING`
+  z `pipeline.types`), a `morph_inventory/functions.py:77,751,847` bierze
+  go też bezpośrednio z `pipeline.types`. **Nikt nie importuje
+  `Heuristic` przez `manual_segmentations`**: `morph_inventory` importuje
+  z pakietu tylko `boundary_tables`, `read_annotations` i
+  `write_manual_segmentations`, a `tests/test_manual_segmentations.py`
+  tylko stałe, `Annotation`, `lemma_families`, `parse_annotation`,
+  `split_of` i `write_manual_segmentations`.
+- Zmiana: usunąć import i wpis `"Heuristic"` z `__all__`. Nie trzeba
+  zmieniać żadnych użytkowników.
+- Sprawdzone wstępnie (na kopii roboczej, zmiana cofnięta): po usunięciu
+  przechodzą `ruff check`, `ruff format --check`, `mypy --strict src
+  tests` i `pytest` (294 testy).
+- Ten sam wzorzec (import z `pipeline/types.py` w `__init__.py`) jest
+  jeszcze w `pipeline/polish_wfn/__init__.py`; inne pakiety
+  `pipeline/*/__init__.py` go nie mają (stan `3a50362`). Nie zmieniać
+  `polish_wfn` w tym issue bez potwierdzenia użytkownika; jeśli uwaga ma
+  być ogólna, dopisać osobne issue.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src
+  tests`, `pytest`.
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
