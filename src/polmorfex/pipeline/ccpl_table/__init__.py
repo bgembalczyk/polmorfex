@@ -32,11 +32,13 @@ from polmorfex.pipeline.ccpl_table.constants import (
     TOKEN_ROWS,
 )
 from polmorfex.pipeline.ccpl_table.functions import (
-    blank,
-    build_token,
     check,
     json_text,
     split_record,
+)
+from polmorfex.pipeline.ccpl_table.tokens import (
+    blank,
+    build_token,
     split_token,
     text_of,
 )
