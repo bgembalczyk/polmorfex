@@ -21,11 +21,10 @@ from polmorfex.readers.base.entry import (
 )
 from polmorfex.readers.lexical.constants import (
     CROSS_REFERENCE,
+    KAIKKI_AFFIX_POS,
     KAIKKI_AFFIXED,
     KAIKKI_BORROWED,
-    KAIKKI_INFLECTION,
     KAIKKI_LISTS,
-    KAIKKI_NOT_FORMS,
     KAIKKI_POS,
     KAIKKI_QUALIFIERS,
     KAIKKI_SKIPPED,
@@ -37,11 +36,13 @@ from polmorfex.readers.lexical.constants import (
     UW_ORIGINS,
 )
 from polmorfex.readers.lexical.kaikki_rich import (
+    kaikki_affix_info,
+    kaikki_categories,
     kaikki_etymology,
-    kaikki_form_analysis,
     kaikki_relations,
     kaikki_senses,
     kaikki_templates,
+    parse_kaikki_forms,
 )
 
 if TYPE_CHECKING:
@@ -113,36 +114,61 @@ def kaikki_links(
     return tuple(links)
 
 
-def kaikki_forms(
-    data: dict[str, Any], title: str, form_source: str | None
-) -> tuple[list[tuple[str, dict[str, Any], bool, Analysis]], list[Analysis]]:
-    """Split the forms of an entry into words and longer phrases.
+def kaikki_tags(data: dict[str, Any]) -> list[str]:
+    """Collect entry-level and sense-level tags of a Kaikki object."""
+    tags = list(data.get("tags", [])) + list(data.get("raw_tags", []))
+    for sense in data.get("senses", []):
+        tags += sense.get("tags", []) + sense.get("raw_tags", [])
+    return tags
 
-    The forms of more than one word are no entries, but are kept.
-    """
-    phrases: list[Analysis] = []
-    forms = []
-    for form in data.get("forms", []):
-        labels = form.get("tags", [])
-        written = form.get("form", "")
-        if not written.strip() or KAIKKI_NOT_FORMS.intersection(labels):
-            continue
-        # The English edition also lists derivatives among the forms,
-        # outside its inflection tables.
-        inflected = form.get("source", form_source) in KAIKKI_INFLECTION
-        inflected |= bool({"comparative", "superlative"}.intersection(labels))
-        analysis = kaikki_form_analysis(
-            form,
-            title if inflected else "",
-            data.get("pos", "") if inflected else "",
-            written.strip(),
-            form_source or "",
-        )
-        if word := single_word(written):
-            forms.append((word, form, inflected, analysis))
-        else:
-            phrases.append(analysis)
-    return forms, phrases
+
+def kaikki_affix_entry(
+    data: dict[str, Any],
+    form_source: str | None,
+    lists: tuple[str, ...],
+) -> Entry:
+    """Build an ``Entry`` with ``AffixInfo`` for a Kaikki affix."""
+    title = data["word"].strip()
+    raw_pos = data.get("pos", "")
+    formation, affix, origin = etymology(data.get("etymology_templates", []))
+    affix_mark = f"{title.strip('-')}:{raw_pos}"
+    affix = f"{affix_mark}|{affix}" if affix else affix_mark
+    parsed = parse_kaikki_forms(data, title, "", form_source)
+    cat_labels, cat_fields = kaikki_categories(data)
+    head_analysis = Analysis(
+        title,
+        pos=raw_pos,
+        tag=data.get("pos_title", ""),
+        features=tuple(Feature("tag", tag) for tag in data.get("tags", [])),
+        qualifiers=tuple(data.get("raw_tags", [])),
+        form=title,
+    )
+    return Entry(
+        "",
+        pos=raw_pos,
+        qualifiers=qualifiers(kaikki_tags(data)),
+        affix=affix,
+        formation=formation,
+        origin=origin,
+        analyses=(
+            head_analysis,
+            *(analysis for _, _, _, analysis, _ in parsed.word_forms),
+            *parsed.phrase_analyses,
+        ),
+        senses=kaikki_senses(data),
+        templates=(*kaikki_templates(data), *parsed.table_templates),
+        etymology=kaikki_etymology(data, origin),
+        relations=(
+            *kaikki_relations(data, title, lists),
+            *(rel for _, _, _, _, rel in parsed.word_forms),
+            *parsed.phrase_relations,
+        ),
+        affix_info=kaikki_affix_info(
+            data, title, raw_pos, origin, form_source
+        ),
+        fields=cat_fields,
+        labels=cat_labels,
+    )
 
 
 def kaikki_entries(
@@ -150,65 +176,69 @@ def kaikki_entries(
 ) -> Iterator[tuple[Entry, str]]:
     """Convert a Kaikki object into entries with their native fields."""
     title = data["word"].strip()
-    headword = single_word(data["word"])
-    if not title or data.get("pos") in KAIKKI_SKIPPED:
+    raw_pos = data.get("pos", "")
+    if not title or raw_pos in KAIKKI_SKIPPED:
         return
-    pos = KAIKKI_POS.get(data.get("pos", ""), "")
+    if raw_pos in KAIKKI_AFFIX_POS:
+        yield kaikki_affix_entry(data, form_source, lists), "word"
+        return
+    headword = single_word(data["word"])
+    pos = KAIKKI_POS.get(raw_pos, "")
     senses = data.get("senses", [])
     lemma = headword
     # An entry that only describes a form belongs to another lemma.
     if senses and all(sense.get("form_of") for sense in senses):
         lemma = single_word(senses[0]["form_of"][0].get("word", ""))
-    tags = list(data.get("tags", [])) + list(data.get("raw_tags", []))
-    for sense in senses:
-        tags += sense.get("tags", []) + sense.get("raw_tags", [])
     formation, affix, origin = etymology(data.get("etymology_templates", []))
-    forms, phrases = kaikki_forms(data, title, form_source)
+    parsed = parse_kaikki_forms(data, title, headword, form_source)
+    cat_labels, cat_fields = kaikki_categories(data)
+    head_analysis = Analysis(
+        lemma or title,
+        pos=raw_pos,
+        tag=data.get("pos_title", ""),
+        features=tuple(Feature("tag", tag) for tag in data.get("tags", [])),
+        qualifiers=tuple(data.get("raw_tags", [])),
+        form=title if not headword else "",
+    )
     yield (
         Entry(
             headword,
             lemma,
             pos,
-            qualifiers=qualifiers(tags),
+            qualifiers=qualifiers(kaikki_tags(data)),
             affix=affix,
             formation=formation,
             origin=origin,
             links=kaikki_links(data, headword, lists) if headword else (),
-            analyses=(
-                Analysis(
-                    lemma or title,
-                    pos=data.get("pos", ""),
-                    tag=data.get("pos_title", ""),
-                    features=tuple(
-                        Feature("tag", tag) for tag in data.get("tags", [])
-                    ),
-                    qualifiers=tuple(data.get("raw_tags", [])),
-                    form=title if not headword else "",
-                ),
-                *phrases,
-            ),
+            analyses=(head_analysis, *parsed.phrase_analyses),
             senses=kaikki_senses(data),
-            templates=kaikki_templates(data),
+            templates=(*kaikki_templates(data), *parsed.table_templates),
             etymology=kaikki_etymology(data, origin),
-            relations=kaikki_relations(data, title, lists),
+            relations=(
+                *kaikki_relations(data, title, lists),
+                *parsed.phrase_relations,
+            ),
+            fields=cat_fields,
+            labels=cat_labels,
         ),
         "word",
     )
-    if not headword:
-        return
-    for word, form, inflected, analysis in forms:
+    for word, form, inflected, analysis, relation in parsed.word_forms:
         yield (
             Entry(
                 word,
-                headword if inflected else "",
-                pos if inflected else "",
+                headword if (inflected and headword) else "",
+                pos if (inflected and headword) else "",
                 qualifiers=qualifiers(
                     form.get("tags", []) + form.get("raw_tags", [])
                 ),
                 analyses=(analysis,),
+                relations=(relation,),
             ),
             "forms",
         )
+    if not headword:
+        return
     for name in KAIKKI_WORD_LISTS:
         for item in data.get(name, []):
             if word := single_word(item.get("word", "")):
