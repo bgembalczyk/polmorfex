@@ -1,5 +1,7 @@
 # Audyt 00b → 00c: co etap 00c zachowuje
 
+Ostatnia sekcja („Wynik po przebudowie”) opisuje stan po zmianie.
+
 Stan bazowy z 2026-12-20, commit `1b87f1f` (przed przebudową modelu 00c).
 Liczby pochodzą z `entries.parquet` każdego źródła (skrypt zliczający
 wiersze, formy, lematy, niepuste kolumny i relacje).
@@ -58,3 +60,96 @@ Straty z wcześniejszych próśb o usunięcie kolumn z 00b (nie są
 odwracane): `kaikki_*` listy `synonyms`, `antonyms`, `hypernyms`,
 `hyponyms`, `nkjp1m` identyfikatory `nkjp_*` i `split`, `ccpl` zdania i
 `ann`, `unisegments_metamorphosis` `PPM` i `annot_name`.
+
+## Nowy model 00c
+
+`Entry` zachowuje 14 pierwszych, spłaszczonych pól (kolejność bez zmian,
+żeby działały czytniki pozycyjne) i dostaje 14 pól zagnieżdżonych.
+Schemat Parquet jest wyprowadzany z adnotacji typów
+(`nested_columns.py`), więc zagnieżdżone struktury (listy struktur) nie
+są ręcznie opisywane drugi raz. Kolumna zagnieżdżona jest zapisywana
+tylko wtedy, gdy ma wartość w którymś wierszu, a próbka `.tsv` pokazuje
+ją jako JSON bez pustych kluczy.
+
+| Pole | Typ | Zawartość |
+| --- | --- | --- |
+| `analyses` | lista `Analysis` | lemat, homonim, UPOS, tag, gruba część mowy, cechy (`Feature`), kwalifikatory; każda analiza osobno, bez sklejania |
+| `parts` | lista `Part` | segmenty scalonej formy z offsetami, odstępem i analizami każdego |
+| `context` | `Context` | zdanie, pozycja tokenu, odstępy przed i po |
+| `morphs` | lista `Morph` | tekst, początek, koniec i dokładne pozycje znaków morfu |
+| `senses` | lista `Sense` | identyfikator, numer, definicje, etykiety, kwalifikatory, kategorie, tematy, `form_of`, `alt_of`, przykłady, synset |
+| `templates` | lista `Template` | szablon odmiany lub nagłówka z argumentami |
+| `etymology` | lista `Etymology` | tekst, odnośniki, języki |
+| `relations` | lista `Relation` | słowo, drugie słowo, rodzaj, nazwa w źródle, kierunek, znaczenie, identyfikatory, opisy |
+| `node` | `Node` | identyfikator węzła i rodzica (WFN), identyfikator jednostki (plWordNet) |
+| `affix_info` | `AffixInfo` | nazwa, rodzaj, warianty, znaczenia, języki, etymologia, przykłady, edycje |
+| `fields`, `labels` | listy par | pola i etykiety obserwatorium UW |
+| `source_category`, `source_qualifiers` | tekst | oryginalna wartość, gdy normalizacja traci rozróżnienie |
+
+Kierunek relacji (`Relation.direction`): `forward` – para (słowo, drugie)
+tak, jak wynika z hasła; `reverse` – odwrotnie; `symmetric` – bez
+kierunku.
+
+## Wynik po przebudowie
+
+Pełny przebieg `polmorfex run --all-sources` od 00a do 04 zakończył się
+bez błędów. Poprzednie kolumny i `links` są **identyczne** jak przed
+zmianą dla każdego źródła (formy, lematy i relacje bez zmian), a nowe
+informacje leżą w kolumnach zagnieżdżonych.
+
+### Liczby przed i po
+
+| Źródło | Wiersze przed → po | Nowe kolumny (wiersze z wartością) |
+| --- | --- | --- |
+| ccpl | 791 977 → 791 977 | `analyses` 791 962 (2 104 tokeny z >1 analizą), `parts` 9 158, `context` 791 977 |
+| nkjp1m | 1 215 875 → 1 215 875 | `analyses` 1 215 875, `context` 1 215 875 (zdanie, pozycja, odstępy) |
+| unisegments_metamorphosis | 203 → 203 | `analyses` 203 (cechy UD w 189), `morphs` 203 |
+| kaikki_enwiktionary | 2 094 485 → 2 104 505 | `analyses` 2 037 061, `senses` 199 163, `templates` 198 808, `etymology` 94 197, `relations` 40 698 |
+| kaikki_plwiktionary | 2 092 716 → 2 106 122 | `analyses` 1 664 749, `senses` 126 465, `etymology` 48 219, `relations` 87 815 |
+| wiktionary_prefixes | 659 → 976 | `affix_info` 317, `relations` 659 |
+| wiktionary_suffixes | 1 079 → 4 540 | `affix_info` 3 461, `relations` 1 079 |
+| obserwatorium_uw | 2 184 → 2 184 | `senses` 1 813, `etymology` 546, `relations` 1 745, `fields` 1 784, `labels` 2 181 |
+| plwordnet | 429 650 → 815 964 | `analyses` 196 526, `senses` 427 973, `relations` 441 300, `node` 427 973 |
+| polish_wfn | 262 887 → 262 887 | `node` 262 887 (rodzic w 189 217) |
+| sgjp | 7 458 563 → 7 458 563 | `source_category` 1 526 639, `source_qualifiers` 33 184 |
+| polimorf | 8 505 685 → 8 505 685 | `source_category` 1 753 713 |
+| morphynet | 117 422 → 117 422 | bez zmian (nic nie ginęło) |
+
+Nowe wiersze: hasła wielowyrazowe Kaikki (10 020 EN, 13 406 PL, jako
+wiersze bez formy z analizą `form=fraza`), wiersze samych relacji i
+synsetów plWordNet (386 314) oraz wiersze afiksów (317 + 3 461) wraz z
+przykładami. Formy wielowyrazowe (659 757 EN, 691 294 PL) są zachowane
+jako `Analysis(form=fraza)` na haśle, a nie osobnymi wierszami, żeby
+nie zalać etapu 01.
+
+Rozmiar `00c_normalized_sources`: 228 MB → 367 MB (Kaikki EN 22 → 67 MB,
+PL 24 → 62 MB, plWordNet 9 → 57 MB).
+
+### Co z tego czytają etapy 01–04
+
+| Etap | Co czyta | Skutek (przed → po) |
+| --- | --- | --- |
+| 01 | wszystkie `analyses` i `homonym` | nowe kolumny `homonyms` (37 073 słów) i `source_pos` (1 651 170 słów); lematy z wielu analiz: słów z >1 lematem 323 688 → 323 698; `words.tsv` 5 598 171 → 5 598 172 wierszy |
+| 02 | `analyses` | relacja `inflection` dla każdego lematu analizy (CCPL dopisuje swoje źródło do 124 wierszy `relations.tsv`) |
+| 02 | `relations` | nowa kolumna `detail` w `relations.tsv` z nazwą relacji w źródle (np. `plwordnet:diminutive` 3 150, `feminine` 3 481, `augmentative` 792, `simple_aspect_pi` 5 763, `secondary_aspect_pi` 1 972, `young` 74, `derivation` 26 567; Kaikki `related`/`alt_of`/`derived`; UW `Odsyłacze`, `Warianty`); 347 681 wierszy ma szczegół |
+| 02 | `affix_info` | afiksy z list Wiktionary czytane z 00c (nie z surowych `.tsv`), a warianty zaufanego afiksu są zaufane; 73 246 → 73 251 derywacji (np. `alkoholog`, `dermatolog`, `ichtiolog`, `patolog` przez wariant `-olog`, `lumpeks`), WFN odroczone 140 275 → 140 270 |
+| 03a–03d | pośrednio przez 02 | 5 nowych derywacji zmienia `stems`, `suffixes`, `suffix_segmentations`, `no_cut`, `wfn_only_bases`, `propagated_segmentations`, `words` |
+| 04 | `morphs`, `analyses` z 00c (zamiast 00b) | `manual_segmentations.tsv` ma kolumnę `features` (UD, 187 z 201 wierszy); pozostałe 16 kolumn tej tabeli identyczne jak przed zmianą; tabele morfów różnią się tylko przez 5 nowych derywacji |
+
+Etapy 03a–03d nie czytają kolumn zagnieżdżonych bezpośrednio: pracują
+na listach lematów (01) i relacjach (02). Dane słowotwórcze i
+gramatyczne docierają do nich przez 02, tak jak wcześniej.
+
+### Pozostałe straty (świadome)
+
+- Listy Kaikki `synonyms`, `antonyms`, `hypernyms`, `hyponyms` (także
+  w znaczeniach), identyfikatory `nkjp_*` i `split` NKJP, zdania i `ann`
+  CCPL, `PPM` i `annot_name` UniSegments oraz pola redakcyjne UW zostały
+  usunięte z 00b na wcześniejsze prośby. Nie odwracałem tego; można je
+  przywrócić jedną zmianą `kaikki_keys.py` i przebudową od 00b.
+- Przywrócone w 00b tylko klucze, które 00c teraz czyta: identyfikatory
+  i `senseid`, `qualifier`, `topics` znaczeń Kaikki, `sense` w `derived`
+  i `related`, `etymology_links` EN, `categories` PL.
+- Kaikki: `sense_ids` mają tylko 879 z 199 163 znaczeń EN (tyle ich
+  jest w 00b).
+- 00b nie ma szablonów Kaikki PL (tylko EN), więc 00c ich nie ma.

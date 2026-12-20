@@ -150,7 +150,19 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   lemat, tagi, kwalifikatory, segmentacje, formanty, relacje, powtórzenia
   i kolejność rekordów. Jawny schemat Arrow przechowuje `links` jako
   listę struktur, a `inflection` jako strukturę z listą lematów, maską
-  metadanych i tagiem. Dla każdego źródła powstaje publiczna próbka
+  metadanych i tagiem. Obok tych pól są zagnieżdżone kolumny z pełną
+  informacją źródła: `analyses` (każda analiza z lematem, homonimem,
+  UPOS, tagiem i cechami), `parts` (segmenty scalonych form CCPL),
+  `context` (zdanie, pozycja, odstępy), `morphs` (pozycje znaków
+  morfów), `senses`, `templates`, `etymology`, `relations` (rodzaj,
+  nazwa w źródle, kierunek, znaczenie, identyfikatory), `node`
+  (identyfikatory drzewa WFN i plWordNet), `affix_info` (warianty,
+  znaczenia, etymologia afiksu), `fields`, `labels` oraz
+  `source_category` i `source_qualifiers` (oryginalne wartości, gdy
+  normalizacja gubi rozróżnienie). Schemat wynika z adnotacji typów
+  ([`nested_columns.py`](src/polmorfex/pipeline/nested_columns.py)),
+  a zestawienie strat i zysków jest w
+  [`docs/00c-audyt.md`](docs/00c-audyt.md). Dla każdego źródła powstaje publiczna próbka
   `sample_entries.tsv`, a wspólny `SUMMARY.yaml` podaje liczby rekordów
   i kolumny każdej tabeli. Obowiązkowe są tylko `form`, `token`,
   `form_key`, `sources`, `source_table` i `source_field`; każda inna
@@ -188,7 +200,8 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   `affixes` (formanty: MorphyNet, Wikisłowniki, nazwy ras psów),
   `formations` (baza i formanty z etymologii angielskiego Wikisłownika,
   np. `słowo+-nik`), `origin` (kod języka, z którego zapożyczono),
-  `casing` i `freq` (wystąpienia w korpusach). Segmenty aglutynacyjne
+  `homonyms` (lemat z numerem homonimu), `source_pos` (części mowy w
+  zapisie źródła, np. UPOS), `casing` i `freq` (wystąpienia w korpusach). Segmenty aglutynacyjne
   (`m`, `śmy`) nie są słowami i nie trafiają na listę. Z tekstów brane są
   słowa, bez adresów, wzmianek `@konto` i wyrazów z gwiazdką; ze słowników
   hasła i formy, bez definicji i przykładów. `SUMMARY.yaml` podaje liczbę
@@ -227,7 +240,9 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
     i słowotwórczych (próbka [`sample_ambiguous.tsv`](data/stages/02_word_relations/sample_ambiguous.tsv)),
   - `relations.tsv` — osobno od tabel powyżej, wszystkie relacje między
     dowolnymi dwoma słowami z etapu 01, ze wszystkich źródeł z `lexical/`:
-    kolumny `word`, `other`, `relation`, `sources`. Rodzaje: `inflection`
+    kolumny `word`, `other`, `relation`, `sources`, `detail` (nazwa relacji
+    w źródle, np. `plwordnet:diminutive`, `plwordnet:simple_aspect_pi`,
+    `kaikki_enwiktionary:alt_of`). Rodzaje: `inflection`
     (forma → lemat), `derivation` (pochodne → baza, z MorphyNet, Polish WFN,
     etymologii i list Wiktionary, nazw psów, Słowosieci), `family` (słowa
     pokrewne), `synonym`, `antonym`, `hypernym` (słowo → nadrzędne), `variant`
@@ -281,8 +296,8 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   `interfixes.tsv`, `separators.tsv`, `clitics.tsv`, `endings.tsv`, `stems.tsv`,
   `morph_roles.tsv`) i [`sample_SUMMARY.yaml`](data/stages/04_morphs/sample_SUMMARY.yaml).
   Ręczne granice morfów (źródła z możliwością `boundaries`, dziś
-  Metamorphosis) trafiają jawnie do `manual_segmentations.tsv`: lista
-  segmentów, przedziały Unicode, etykiety, źródło, annotator, alternatywne
+  Metamorphosis; czytane z etapu 00c) trafiają jawnie do
+  `manual_segmentations.tsv`: lista segmentów, części mowy i cechy UD, przedziały Unicode, etykiety, źródło, annotator, alternatywne
   analizy, porównanie z rozkładem heurystycznym oraz podział `eval`/`train`
   po rodzinach lematów (bez przecieku). Adnotacje, których nie da się
   przenieść, dostają przyczynę odłożenia, a `SUMMARY.yaml` zawiera pokrycie

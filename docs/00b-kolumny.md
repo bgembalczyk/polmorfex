@@ -446,15 +446,17 @@ Odsetki pustych komórek są z próbki co n-tego wiersza.
 
 ### kaikki_plwiktionary (`kaikki_plwiktionary/records.tsv`, 126 815 wierszy)
 
-Tabela ma 22 kolumny (w 00a było 28). Kolumny `lang` (zawsze `język
+Tabela ma 29 kolumn (w 00a było 28). Kolumny `lang` (zawsze `język
 polski`), `lang_code` (zawsze `pl`), `proverbs`, `translations`,
-`holonyms`, `meronyms`, `categories`, `hyphenations`, `sounds`,
+`holonyms`, `meronyms`, `hyphenations`, `sounds`,
 `antonyms`, `hypernyms`, `hyponyms` i `synonyms` nie są zachowane. Dwie
 ostatnie grupy (cztery listy relacji) usunięto na wyraźną prośbę, więc
 etap 00c nie dostaje już z nich słów ani powiązań. Z kluczy pozostałych
 list zostają te, które czyta etap 00c: z `related` wszystkie poza
-`translation` i `topics`, a z `senses` wszystkie poza `examples`,
-`topics`, `notes`, `id` i `attestations`. Pominięte klucze zapis
+`translation` i `topics`, z `senses` wszystkie poza `examples`,
+`notes` i `attestations` (od 2026-12-20 są też `id` i `topics`), a
+`categories` zostaje w całości (`categories.name`, `kind`, `parents`,
+`source`, `orig`). Pominięte klucze zapis
 przyjmuje, ale ich nie zapisuje. Każda z 3 kolumn z listą obiektów
 (`forms`, `related`, `senses`) jest rozbita na kolumny `kolumna.klucz`, a
 komórka to lista JSON wartości danego klucza, po jednej na obiekt, w tej
@@ -491,20 +493,22 @@ jak w `kaikki_enwiktionary`.
 
 Polskie hasła angielskiego Wikisłownika. Tabela jest drugą, którą 00b
 przekształca: 12 kolumn z 00a, których wartością jest lista obiektów,
-zostało rozbitych na kolumny `kolumna.klucz`. Tabela ma 27 kolumn (w
+zostało rozbitych na kolumny `kolumna.klucz`. Tabela ma 34 kolumny (w
 00a było 30, a przed ograniczeniem 123): zostały tylko te, które czyta
 etap 00c.
 
 Nie są zachowane: `lang` (zawsze `Polish`), `lang_code` (zawsze `pl`),
 `wikipedia`, `meronyms`, `coordinate_terms`, `descendants`,
 `hyphenation`, `hyphenations`, `info_templates`, `sounds`,
-`etymology_links`, `etymology_number`, `original_title` i `source`, a
+`etymology_number`, `original_title` i `source`, a
 także listy relacji `antonyms`, `hypernyms`, `hyponyms` i `synonyms` i
 ich odpowiedniki w znaczeniach (`senses.synonyms`, `senses.antonyms`,
 `senses.hypernyms`, `senses.hyponyms`). Te osiem kolumn usunięto na
 wyraźną prośbę, choć czytał je etap 00c, który nie dostaje już z nich
-relacji znaczeniowych ani słów. Z `derived` i `related` zostają `word` i
-`tags`, z `categories` samo `name`, a z `forms` pola `form`, `source`,
+relacji znaczeniowych ani słów. Od 2026-12-20 wracają klucze, które czyta etap 00c: `etymology_links`,
+`derived.sense`, `related.sense` oraz `senses.id`, `senses.senseid`,
+`senses.qualifier` i `senses.topics`. Z `derived` i `related` zostają
+`word`, `tags` i `sense`, z `categories` samo `name`, a z `forms` pola `form`, `source`,
 `tags` i `raw_tags`. Nie ma też `expansion` w `etymology_templates` i
 `head_templates` oraz większości kluczy `senses`. Zapis te klucze
 przyjmuje, ale ich nie zapisuje.
