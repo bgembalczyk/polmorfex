@@ -1053,8 +1053,21 @@ Analiza (stan `HEAD` po `9bc2a6a`):
 
 #### REF-25 — treść `readers/__init__.py` do innych plików
 
-- [ ] Przenieść z `src/polmorfex/readers/__init__.py` wszystko poza
+- [x] Przenieść z `src/polmorfex/readers/__init__.py` wszystko poza
   importami i `__all__` do innych plików.
+
+Wykonano 2026-12-20: utworzono `src/polmorfex/readers/registry.py`
+(`READERS`, `READERS_BY_ID`, `get_reader`; komentarz o kolejności
+zostawiony przy `READERS`) oraz `src/polmorfex/readers/functions.py`
+(`reader_inputs`; importuje `READERS` z `registry` i `find_manifest` z
+`polmorfex.sources`; kolejność iteracji po `READERS` bez zmian).
+`readers/__init__.py` zawiera już tylko importy (z `base`, `functions`,
+`lexical`, `registry`, `texts`) i `__all__`; publiczne API pakietu bez
+zmian — usunięto wyłącznie nieużywany re-import `find_manifest`
+(nie był w `__all__` i nikt nie importował go z `polmorfex.readers`).
+Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src
+tests`, `pytest` (239 passed), `import polmorfex.pipeline` oraz
+`polmorfex --help` — wszystko przechodzi.
 
 Zawartość do przeniesienia (linie 70–137): blok `TYPE_CHECKING` z
 `Path`, stała `READERS` (krotka 26 klas czytników, uporządkowana:
