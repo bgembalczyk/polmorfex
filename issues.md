@@ -1150,7 +1150,25 @@ Proponowany układ: `constants.py`; `types.py` (cztery aliasy; `Entry` w
 
 #### REF-21 — `readers/texts.py` (148 linii)
 
-- [ ] Podzielić na pakiet `readers/texts/`.
+- [x] Podzielić na pakiet `readers/texts/`.
+
+Wykonano 2026-12-20: `readers/texts.py` (148 linii) podzielony na pakiet
+`src/polmorfex/readers/texts/` z pełnym re-eksportem publicznego API z
+`__init__.py`: `constants.py` (`MTG_ENTRY`, `MTG_METADATA`), `functions.py`
+(`wordpress_tokens`) i po jednym pliku na klasę: `slangu_pl_reader.py`,
+`ojikm_korpus_reader.py`, `psychatog_mtg_slang_reader.py`,
+`mtg_sociolect_wojcik_reader.py`, `ban_pl_reader.py`, `eight_tags_reader.py`,
+`polish_youth_slang_reader.py`. Kody ciał bez zmian; cienka podklasa
+`SlanguPlReader` dostała własny plik zgodnie z konwencją `6077c96` (jedna
+klasa — jeden plik). Cykl zachowany jak w analizie:
+`psychatog_mtg_slang_reader.py` importuje `functions.py`, nie odwrotnie.
+Importerzy nietknięci — importują z `polmorfex.readers.texts` i dalej
+działa re-eksport: `registry.py`, `readers/__init__.py`,
+`pipeline/source_words/readers.py`,
+`pipeline/normalized_words/adapters.py`. Typy tylko adnotacyjne
+(`Entry`, `Iterator`) pod `TYPE_CHECKING`, jak w pakiecie `base`.
+Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+`pytest` (239 passed) — wszystko przechodzi.
 
 Zawartość: stałe `MTG_ENTRY` i `MTG_METADATA` (używana w
 `pipeline/normalized_words.py`), funkcja `wordpress_tokens` (używana w
