@@ -8,7 +8,7 @@ from functools import partial
 from itertools import groupby
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.ccpl_table import build_token
+from polmorfex.pipeline.word_extraction.ccpl import ccpl
 from polmorfex.pipeline.word_extraction.cells import (
     cell_value,
     escape,
@@ -32,7 +32,6 @@ from polmorfex.pipeline.word_extraction.word_table import WordTable
 from polmorfex.pipeline.word_extraction.xml_nodes import (
     child_text,
     children,
-    text,
 )
 from polmorfex.readers.texts import wordpress_tokens
 
@@ -41,24 +40,6 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.pipeline.word_extraction.dataclasses import Record
-
-
-def ccpl(source: RawSource, out: WordTable) -> None:
-    """Export the words of the CCPL documents, a row for each token."""
-    out.start(("analyses", "token_record", "ns"))
-    for record in source.records("records"):
-        token = build_token(record.cells)
-        orth = children(token, "orth")
-        out.write(
-            text(orth[0]) if orth else "",
-            record,
-            "tok.orth",
-            (
-                json_text(children(token, "lex")),
-                json_text(token),
-                record.cells["ns"],
-            ),
-        )
 
 
 def kaikki(source: RawSource, out: WordTable) -> None:

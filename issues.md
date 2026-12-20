@@ -3587,8 +3587,17 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-117 — `word_extraction/ccpl.py`
 
-- [ ] Wydzielić ekstraktor CCPL (`word_extraction.py:349-458`) do
+- [x] Wydzielić ekstraktor CCPL (`word_extraction.py:349-458`) do
   `src/polmorfex/pipeline/word_extraction/ccpl.py`.
+
+  (Wykonano 2026-12-20: funkcja `ccpl` przeniesiona bez zmian do
+  `word_extraction/ccpl.py`; `functions.py` importuje ją dla rejestru
+  `SOURCE_READERS`, a `__init__.py` re-eksportuje `ccpl` z nowego
+  modułu. Wymienione tu helpers `ccpl_nodes`, `ccpl_write`, `ccpl_chunks`,
+  `ccpl_broken` oraz importy `INDEX`/`RECORD` z `token_rows` nie
+  istnieją już we współczesnym kodzie — obsługa `parse_error` i
+  kolejność tokenów siedzą dziś w `RawSource.records` i `ccpl_table`.
+  ruff, mypy --strict i 379 testów czyste.)
 
 Zależności — REF-115, REF-114.
 
