@@ -1850,6 +1850,43 @@ Analiza (stan `HEAD` po `3a50362`):
 - Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src
   tests`, `pytest`.
 
+### REF-34 — stała `EXAMPLE_LIMIT` z `morph_inventory/dataclasses.py` do `constants.py`
+
+Zgłoszone przez użytkownika 2026-12-20 w trakcie ręcznego przeglądu kodu.
+
+- [ ] Przenieść stałe z
+  `src/polmorfex/pipeline/morph_inventory/dataclasses.py` do
+  `src/polmorfex/pipeline/morph_inventory/constants.py`.
+
+Analiza (stan `HEAD` po `1522e9d`):
+
+- W `dataclasses.py` jest **jedna** stała modułowa: `EXAMPLE_LIMIT = 3`
+  (`:90`, między `MorphInventoryResult` a `StreamAudit`). Używa jej tylko
+  `StreamAudit` (`:104`, `if len(found) < EXAMPLE_LIMIT`). Poza tym
+  plikiem nikt jej nie importuje i nie ma jej w `__init__.py`.
+  Pozostałe `DEFAULT_*` w `dataclasses.py` to ścieżki zaimportowane z
+  `core.paths` oraz `DEFAULT_WORD_SAMPLE_MODULUS` i
+  `DEFAULT_STEM_SAMPLE_MODULUS`, które już leżą w `constants.py`; nie ma
+  więc co przenosić poza `EXAMPLE_LIMIT`.
+- `dataclasses.py` już importuje z `constants.py` (dwie stałe `DEFAULT_*`
+  modułu próbkowania), więc nie ma ryzyka cyklu importów; wystarczy
+  dopisać `EXAMPLE_LIMIT` do istniejącego importu.
+- Uwaga o nazwie: `morph_stats/constants.py` ma `DEFAULT_EXAMPLE_LIMIT =
+  5` i `INTERFIX_EXAMPLE_LIMIT = 10`. To inny pakiet i inne znaczenie
+  (limit przykładów w statystykach), ale przy przenoszeniu sprawdzić,
+  czy nazwa `EXAMPLE_LIMIT` nie myli się z nimi. Zmiana nazwy tylko za
+  zgodą użytkownika; wartość 3 zachować.
+- Kroki: dodać `EXAMPLE_LIMIT = 3` do `constants.py` (z opisem, czego
+  dotyczy limit: liczby przykładów zbieranych przez `StreamAudit`),
+  usunąć definicję z `dataclasses.py`, dopisać stałą do importu z
+  `constants.py`. Jeśli `ruff` zgłosi, że pusty podwójny odstęp po
+  usunięciu zostaje, uruchomić `ruff format`.
+- Do zachowania: wynik etapu 04 bez zmian (zmiana nie dotyka logiki);
+  `data/stages/04_morph_inventory` bez różnic po uruchomieniu etapu 04
+  osobno.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src
+  tests`, `pytest`.
+
 ## Globalny audyt potoku (2026-12-18)
 
 Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
