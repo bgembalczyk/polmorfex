@@ -17,7 +17,7 @@ CODE_GROUPS = {
         "token_rows",
     ),
     "00b": (
-        "source_words.py",
+        "source_words",
         "word_extraction",
         "ccpl_table",
         "lifted_tables",

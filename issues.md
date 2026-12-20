@@ -3735,7 +3735,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-124 — `source_words.py` → pakiet `source_words/`
 
-- [ ] Zamienić `src/polmorfex/pipeline/source_words.py` w pakiet `src/polmorfex/pipeline/source_words/` bez
+- [x] Zamienić `src/polmorfex/pipeline/source_words.py` w pakiet `src/polmorfex/pipeline/source_words/` bez
   dzielenia treści (jak REF-14a).
 
 - Utworzyć `source_words/functions.py` z całą dotychczasową treścią pliku
