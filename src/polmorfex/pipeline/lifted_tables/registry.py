@@ -14,9 +14,11 @@ from polmorfex.pipeline.lifted_tables.constants import (
 )
 from polmorfex.pipeline.lifted_tables.functions import kept_keys
 from polmorfex.pipeline.lifted_tables.kaikki_keys import (
+    KAIKKI_EN_DEPTHS,
     KAIKKI_EN_DROP,
     KAIKKI_EN_LISTS,
     KAIKKI_EN_SKIP,
+    KAIKKI_PL_DEPTHS,
     KAIKKI_PL_DROP,
     KAIKKI_PL_LISTS,
     KAIKKI_PL_SKIP,
@@ -31,11 +33,13 @@ LIFTS = {
         KAIKKI_EN_DROP,
         kept_keys(KAIKKI_EN_LISTS, KAIKKI_EN_SKIP, KAIKKI_EN_DROP),
         skip=KAIKKI_EN_SKIP,
+        depths=KAIKKI_EN_DEPTHS,
     ),
     "kaikki_plwiktionary": Lift(
         KAIKKI_PL_DROP,
         kept_keys(KAIKKI_PL_LISTS, KAIKKI_PL_SKIP, KAIKKI_PL_DROP),
         skip=KAIKKI_PL_SKIP,
+        depths=KAIKKI_PL_DEPTHS,
     ),
     "korba": Lift(
         frozenset({"node_path", "tag"}),
@@ -103,6 +107,7 @@ LIFTS = {
     "wiktionary_prefixes": Lift(frozenset({"revid_en", "revid_pl"})),
     "wiktionary_suffixes": Lift(frozenset({"revid_en", "revid_pl"})),
     "unisegments_metamorphosis": Lift(
+        lists={"annotation_json.segmentation": ("span",)},
         objects={"annotation_json": ("UD_feats", "segmentation")},
         escaped=frozenset({"annotation_json"}),
         skip={"annotation_json": ("PPM", "annot_name")},
@@ -113,9 +118,15 @@ LIFTS = {
     ),
     "obserwatorium_uw": Lift(
         frozenset({"id", "lookup_url", "url", "headword_source"}),
-        {"senses": ("tags", "fields"), "tags": ("label",)},
+        {
+            "senses": ("tags", "fields"),
+            "senses.fields": ("label", "text", "html"),
+            "senses.tags": ("label",),
+            "tags": ("label",),
+        },
         skip={"fields": OBSERVATORIUM_SKIP},
         labelled={"fields": OBSERVATORIUM_LABELS},
+        depths={"senses.fields": 2, "senses.tags": 2},
     ),
 }
 

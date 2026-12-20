@@ -12,6 +12,7 @@ from polmorfex.pipeline.singleton_lists import (
     DEFER_REASON_COLUMN,
     MULTI_ELEMENT_REASON,
     UNWRAPPED_LISTS_KEY,
+    UNWRAPPED_OBJECTS_KEY,
     ListColumnStats,
     rewrap_cell,
     unwrap_cell,
@@ -348,7 +349,10 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
         in sample_summary["tables"]
     )
 
-    # Check active rows: unwrapped scalars and preserved missing cells.
+    # Check active rows: scalars, spread object keys and missing cells.
+    assert UNWRAPPED_OBJECTS_KEY in table
+    assert "head_templates.args" in table[UNWRAPPED_OBJECTS_KEY]
+    assert "inflection_templates.args" in table[UNWRAPPED_OBJECTS_KEY]
     lines = (
         (out / "kaikki_enwiktionary" / "records.tsv")
         .read_text("utf-8")
@@ -356,13 +360,17 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
     )
     hdr = lines[0].split("\t")
     active = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
+    assert "head_templates.args" not in hdr
+    assert "inflection_templates.args" not in hdr
     assert active[0]["head_templates.name"] == '"pl-noun"'
-    assert active[0]["head_templates.args"] == '{"1":"m-anml"}'
+    assert active[0]["head_templates.args.1"] == '"m-anml"'
+    assert active[0]["head_templates.args.dim"] == ""
     assert active[0]["inflection_templates.name"] == '"pl-decl-noun"'
-    assert active[0]["inflection_templates.args"] == "{}"
+    assert active[0]["inflection_templates.args.1"] == ""
     assert active[1]["head_templates.name"] == '"pl-prep"'
+    assert active[1]["head_templates.args.1"] == '"gen"'
     assert active[1]["inflection_templates.name"] == ""
-    assert active[1]["inflection_templates.args"] == ""
+    assert active[1]["inflection_templates.args.1"] == ""
 
     # Check deferred rows: written once each, original lists intact.
     d_lines = (
@@ -401,3 +409,111 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
         {"name": "pl-decl-noun", "args": {}}
     ]
     assert read_back[1].cells["inflection_templates"] == ""
+
+
+def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
+    """Nested-object list columns flatten and reconstruct losslessly."""
+    sources = tmp_path / "sources"
+    for src in (
+        "kaikki_enwiktionary",
+        "kaikki_plwiktionary",
+        "obserwatorium_uw",
+    ):
+        write_manifest(sources, src)
+
+    en_record = {
+        "word": "pies",
+        "head_templates": [
+            {
+                "name": "pl-noun",
+                "args": {"1": "m-anml", "dim": "piesek", "aug": "psisko"},
+            }
+        ],
+        "etymology_templates": [
+            {"name": "inh", "args": {"1": "pl", "2": "sla-pro", "3": "*pьsъ"}},
+            {"name": "empty", "args": {}},
+        ],
+        "senses": [
+            {
+                "glosses": ["dog"],
+                "categories": [{"name": "Polish nouns", "kind": "other"}],
+                "derived": [{"word": "piesek", "tags": ["diminutive"]}],
+                "related": [{"word": "psi", "sense": "dog"}],
+                "form_of": [{"word": "pies", "extra": "note"}],
+                "alt_of": [{"word": "ps", "extra": "abbr"}],
+            },
+            {
+                "glosses": ["hound"],
+                "categories": [],
+            },
+            {
+                "glosses": ["bare"],
+            },
+        ],
+        "dataset": "kaikki_enwiktionary",
+    }
+    pl_record = {
+        "word": "kot",
+        "senses": [
+            {
+                "glosses": ["zwierzę"],
+                "categories": [{"name": "rzeczowniki", "kind": "pos"}],
+                "form_of": [{"word": "kot"}],
+            },
+            {"glosses": ["inne"]},
+        ],
+        "dataset": "kaikki_plwiktionary",
+    }
+    uw_record = {
+        "headword": "kot",
+        "fields": [{"label": "Odsyłacze", "text": "x", "html": "<p>x</p>"}],
+        "senses": [
+            {
+                "tags": [{"label": "pot."}],
+                "fields": [{"label": "Definicja", "text": "d", "html": "d"}],
+            },
+            {"tags": [], "fields": []},
+        ],
+        "tags": [{"label": "rzecz."}],
+        "dataset": "obserwatorium_uw",
+    }
+
+    for src, fname, rec, jcols in (
+        (
+            "kaikki_enwiktionary",
+            "en.jsonl.gz",
+            en_record,
+            ["word", "head_templates", "etymology_templates", "senses"],
+        ),
+        (
+            "kaikki_plwiktionary",
+            "pl.jsonl.gz",
+            pl_record,
+            ["word", "senses"],
+        ),
+        (
+            "obserwatorium_uw",
+            "uw.jsonl",
+            uw_record,
+            ["headword", "fields", "senses", "tags"],
+        ),
+    ):
+        raw_dir = tmp_path / f"raw_{src}"
+        out_dir = tmp_path / f"out_{src}"
+        write_raw_jsonl(raw_dir, src, fname, [rec], json_columns=jcols)
+        export_source_words(
+            SourceWordsOptions(
+                raw_dir=raw_dir,
+                sources_dir=sources,
+                output_dir=out_dir,
+                sources=(src,),
+            )
+        )
+        summary = yaml.safe_load((out_dir / "SUMMARY.yaml").read_text("utf-8"))
+        table = summary["tables"][src][fname]["records"]
+        read_back = list(
+            read_raw_records(out_dir / table["path"], fname, "records", table)
+        )
+        assert len(read_back) == 1
+        for col in jcols:
+            assert json.loads(read_back[0].cells[col]) == rec[col]

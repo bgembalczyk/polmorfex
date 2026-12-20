@@ -4,9 +4,11 @@ import json
 from typing import Any
 
 from polmorfex.pipeline.ccpl_table.constants import (
+    CONTENT_COLUMNS,
     DISAMBIGUATED,
+    SEGMENT_COLUMNS,
+    SEGMENT_KEYS,
     SEGMENTS,
-    TOKEN_COLUMNS,
     TOKEN_KEYS,
 )
 from polmorfex.pipeline.ccpl_table.functions import check
@@ -50,7 +52,7 @@ def split_token(token: dict[str, Any]) -> dict[str, Any]:
         "orth": text_of(elements[0], frozenset({"tag", "text", "tail"})),
         "lex.base": [],
         "lex.ctag": [],
-        SEGMENTS: [],
+        **{name: [] for name in SEGMENT_COLUMNS},
     }
     for element in elements[1:]:
         if element["tag"] == "lex":
@@ -80,7 +82,7 @@ def split_token(token: dict[str, Any]) -> dict[str, Any]:
 
 def build_token(cells: dict[str, str]) -> dict[str, Any]:
     """Return the token that the cells of a row of tokens hold."""
-    value = {name: json.loads(cells[name]) for name in TOKEN_COLUMNS}
+    value = {name: json.loads(cells[name]) for name in CONTENT_COLUMNS}
     orth: dict[str, Any] = {"tag": "orth"}
     if value["orth"] is not None:
         orth["text"] = value["orth"]
@@ -103,6 +105,18 @@ def build_token(cells: dict[str, str]) -> dict[str, Any]:
             }
         )
     token: dict[str, Any] = {"tag": "tok", "children": children}
-    if value[SEGMENTS]:
-        token[SEGMENTS] = value[SEGMENTS]
+    if SEGMENT_COLUMNS[0] in cells:
+        seg_lists = {
+            key: json.loads(cells[f"{SEGMENTS}.{key}"]) for key in SEGMENT_KEYS
+        }
+        count = len(seg_lists[SEGMENT_KEYS[0]])
+        if count:
+            token[SEGMENTS] = [
+                {key: seg_lists[key][index] for key in SEGMENT_KEYS}
+                for index in range(count)
+            ]
+    elif SEGMENTS in cells:
+        segments = json.loads(cells[SEGMENTS])
+        if segments:
+            token[SEGMENTS] = segments
     return token

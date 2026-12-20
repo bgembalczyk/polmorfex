@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 
 from polmorfex.core.paths import (
     DEFAULT_COMPOUNDS_DIR,
@@ -87,6 +87,49 @@ class OutputTables:
     uninflected: SampledTsvWriter
     non_alpha: SampledTsvWriter
     alternations: SampledTsvWriter
+
+
+@dataclass(frozen=True, slots=True)
+class InflectionRules:
+    """Pure paradigm rules discovered for inflectional segmentation."""
+
+    stems_by_lemma: dict[str, str]
+    prefixes: tuple[str, ...] = ()
+    cond_clitics: tuple[str, ...] = ()
+    person_clitics: tuple[str, ...] = ()
+    verb_buckets: VerbBuckets = field(default_factory=dict)
+    base_cuts: dict[str, set[int]] = field(default_factory=dict)
+
+
+@dataclass(frozen=True, slots=True)
+class PairClassification:
+    """Pure classification result for one ``(word, lemma)`` pair."""
+
+    kind: Literal[
+        "segmented",
+        "short_stem",
+        "stem_alternation",
+        "url",
+        "non_alpha",
+    ]
+    prefix: str = ""
+    stem: str = ""
+    separator: str = ""
+    ending: str = ""
+    clitics: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class IdentityClassification:
+    """Pure classification result for an uninflected identity form."""
+
+    kind: Literal["adverb", "uninflected"]
+    base_adj: str = ""
+    prefix: str = ""
+    stem: str = ""
+    suffix: str = ""
+    propagated: str = ""
+    pos: str = ""
 
 
 @dataclass(slots=True)

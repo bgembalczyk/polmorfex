@@ -72,7 +72,7 @@ def test_verb_forms_are_merged_inside_a_closed_sentence() -> None:
     )
     merged = recover_tokens(xml.format(end="</sentence>"))
     assert forms(merged) == ["kupiłam"]
-    assert merged[0].token["segments"][0]["orth"] == "kupiła"
+    assert merged[0].token["segments.orth"][0] == "kupiła"
     # A sentence without its end tag is not confirmed: no merge.
     assert forms(recover_tokens(xml.format(end=""))) == ["kupiła", "m"]
 

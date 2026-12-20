@@ -4,28 +4,28 @@ import re
 
 from polmorfex.pipeline.token_rows import TokenRows
 
+# What a token says, and the tokens it was merged from.
+CONTENT_COLUMNS = ("orth", "lex.base", "lex.ctag")
+NS = "ns"
+SEGMENTS = "segments"
+SEGMENT_KEYS = (*CONTENT_COLUMNS, NS)
+SEGMENT_COLUMNS = tuple(f"{SEGMENTS}.{key}" for key in SEGMENT_KEYS)
 SENTENCE_COLUMNS = (
-    "orth",
-    "lex.base",
-    "lex.ctag",
-    "segments",
-    "ns",
+    *CONTENT_COLUMNS,
+    *SEGMENT_COLUMNS,
+    NS,
     "dataset",
 )
 COLUMNS = SENTENCE_COLUMNS
 JSON_COLUMNS = tuple(name for name in COLUMNS if name != "dataset")
-# What a token says, and the tokens it was merged from.
-CONTENT_COLUMNS = ("orth", "lex.base", "lex.ctag")
-SEGMENTS = "segments"
 # The columns of the content of a token: one element for each token.
-TOKEN_COLUMNS = (*CONTENT_COLUMNS, SEGMENTS)
+TOKEN_COLUMNS = (*CONTENT_COLUMNS, *SEGMENT_COLUMNS)
 # Each token has a row: its content, and whether a space follows it.
 TOKEN_ROWS = TokenRows(
-    TOKEN_COLUMNS, positions=("ns",), shared=("dataset",), numbered=False
+    TOKEN_COLUMNS, positions=(NS,), shared=("dataset",), numbered=False
 )
 # The tags whose elements are listed in a column of their own.
 LISTED = ("tok", "lex", "chunk")
-NS = "ns"
 ERROR_KEYS = frozenset({"parse_error", "raw_xml"})
 CHUNK_KEYS = frozenset({"tag", "attributes", "text", "tail"})
 CHUNK_ATTRIBUTES = frozenset({"id", "type"})

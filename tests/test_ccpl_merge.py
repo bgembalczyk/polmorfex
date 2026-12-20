@@ -78,20 +78,10 @@ def test_praet_and_agglutinant_make_one_form() -> None:
     assert row["lex.base"] == ["kupić"]
     assert row["lex.ctag"] == ["praet:sg:f:pri:perf"]
     assert row["ns"] is False
-    assert row["segments"] == [
-        {
-            "orth": "kupiła",
-            "lex.base": ["kupić"],
-            "lex.ctag": [PRAET],
-            "ns": True,
-        },
-        {
-            "orth": "m",
-            "lex.base": ["być"],
-            "lex.ctag": [AGLT],
-            "ns": False,
-        },
-    ]
+    assert row["segments.orth"] == ["kupiła", "m"]
+    assert row["segments.lex.base"] == [["kupić"], ["być"]]
+    assert row["segments.lex.ctag"] == [[PRAET], [AGLT]]
+    assert row["segments.ns"] == [True, False]
 
 
 def test_praet_and_particle_make_a_conditional_in_third_person() -> None:
@@ -106,7 +96,7 @@ def test_praet_and_particle_make_a_conditional_in_third_person() -> None:
     assert forms(rows) == ["chciałby"]
     assert rows[0]["lex.ctag"] == ["cond:sg:m1:ter:imperf"]
     assert rows[0]["lex.base"] == ["chcieć"]
-    assert [s["orth"] for s in rows[0]["segments"]] == ["chciał", "by"]
+    assert rows[0]["segments.orth"] == ["chciał", "by"]
 
 
 def test_praet_particle_and_agglutinant_make_one_form() -> None:
@@ -122,8 +112,8 @@ def test_praet_particle_and_agglutinant_make_one_form() -> None:
     )
     assert forms(rows) == ["chciałbym", "tego"]
     assert rows[0]["lex.ctag"] == ["cond:sg:m1:pri:imperf"]
-    assert [s["ns"] for s in rows[0]["segments"]] == [True, True, False]
-    assert rows[1]["segments"] == []
+    assert rows[0]["segments.ns"] == [True, True, False]
+    assert rows[1]["segments.orth"] == []
 
 
 def test_ns_of_the_last_segment_is_kept() -> None:
@@ -138,7 +128,7 @@ def test_ns_of_the_last_segment_is_kept() -> None:
     rows = merge(tokens, joined={1, 2})
     assert forms(rows) == ["Wczoraj", "kupiłam", ",", "ale"]
     assert [row["ns"] for row in rows] == [False, True, False, False]
-    assert rows[1]["segments"][0]["ns"] is True
+    assert rows[1]["segments.ns"][0] is True
 
 
 def test_ns_before_the_first_token_stays_before_it() -> None:
@@ -218,7 +208,7 @@ def test_repeated_identical_analyses_count_as_one() -> None:
         {"id": "s1", "record": json.dumps(record), "dataset": "ccpl"}
     )
     assert json.loads(row["orth"]) == ["kupiłam"]
-    assert json.loads(row["segments"])[0][0]["lex.base"] == [
+    assert json.loads(row["segments.lex.base"])[0][0] == [
         "kupić",
         "kupić",
     ]
@@ -301,7 +291,7 @@ def test_tokens_that_do_not_fit_stay_as_they_were(
     rows = merge(tokens, joined)
     assert forms(rows) == [form for form, _, _ in tokens]
     assert [row["lex.ctag"] for row in rows] == [[c] for _, _, c in tokens]
-    assert all(row["segments"] == [] for row in rows)
+    assert all(row["segments.orth"] == [] for row in rows)
 
 
 def test_agglutinant_after_a_space_is_left_out_of_the_conditional() -> None:
@@ -335,7 +325,7 @@ def test_ambiguous_analyses_are_not_merged() -> None:
         {"id": "s1", "record": json.dumps(record), "dataset": "ccpl"}
     )
     assert json.loads(row["orth"]) == ["kupiła", "m"]
-    assert json.loads(row["segments"]) == [[], []]
+    assert json.loads(row["segments.orth"]) == [[], []]
 
 
 def test_stage_00c_gets_the_merged_form_with_its_lemma_and_tag() -> None:

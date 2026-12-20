@@ -21,8 +21,11 @@ from polmorfex.pipeline.lifted_tables import (
     lifted_columns,
     original_columns,
 )
+from polmorfex.pipeline.lifted_tables.constants import LISTS_KEY
 from polmorfex.pipeline.singleton_lists import (
     UNWRAPPED_LISTS_KEY,
+    UNWRAPPED_OBJECTS_KEY,
+    join_unwrapped_objects,
     rewrap_cells,
 )
 from polmorfex.pipeline.token_rows import INDEX, RECORD, TokenRows
@@ -161,10 +164,16 @@ def read_raw_records(
             names = native_columns(summary)
             joined = names != header
             unwrapped = tuple(summary.get(UNWRAPPED_LISTS_KEY, ()))
+            unwrapped_objs = summary.get(UNWRAPPED_OBJECTS_KEY, {})
+            list_cols = summary.get(LISTS_KEY, {})
             rows = TokenRows.from_summary(summary)
             numbered = rows is not None and rows.numbered
             for position, line in enumerate(handle, start=1):
                 cells = dict(zip(header, split_tsv_line(line), strict=True))
+                if unwrapped_objs:
+                    cells = join_unwrapped_objects(
+                        cells, unwrapped_objs, list_cols
+                    )
                 if unwrapped:
                     cells = rewrap_cells(cells, unwrapped)
                 yield Record(

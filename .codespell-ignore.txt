@@ -1,3 +1,5 @@
+ges
+inh
 nowe
 tekst
 useg
