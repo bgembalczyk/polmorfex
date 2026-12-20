@@ -102,3 +102,12 @@ def test_a_record_is_in_the_sample_if_any_of_its_words_is() -> None:
     )
     assert in_sample(["nie", sampled])
     assert not in_sample([])
+
+
+def test_a_dash_is_a_word_for_a_token_and_no_word_in_a_list() -> None:
+    """``-`` as a token of a corpus is sampled like any other form."""
+    assert row_words("ccpl", {"orth": '"-"'}, {"orth"}) == ["-"]
+    assert row_words("nkjp1m", {"tokens": '"-"'}, {"tokens"}) == ["-"]
+    assert record_words("nkjp1m", {"tokens": ["-", "a"]}) == ["-", "a"]
+    prefix = {"prefix": "a", "variants": "-", "examples": "-,b"}
+    assert record_words("wiktionary_prefixes", prefix) == ["a", "b"]
