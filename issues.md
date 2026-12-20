@@ -1625,110 +1625,180 @@ Do rozstrzygnięcia (warianty, od najmniejszej do największej zmiany):
 - Wiki: jeśli `agents/wiki/` opisuje strukturę `SUMMARY.yaml` etapu 03b,
   uzupełnić (osobny commit przez `git -C agents`).
 
-### REF-31 — klasy zamiast funkcji-kolosów w `inflectional_segmentation/functions.py` (etap 03d)
+### REF-31 — dataclassy etapu 03d jako prawdziwe klasy z metodami
 
 Zgłoszone przez użytkownika 2026-12-20 w trakcie ręcznego przeglądu kodu.
-To ta sama uwaga co w REF-30 (etap 03b), tylko dla etapu 03d. Użytkownik
-proponuje inny kierunek niż REF-30: skoro funkcje operują na tak dużych
-obiektach, **przerobić je na metody klas** zamiast funkcji zwracających
-nieczytelne kolosy. **Rozstrzygnąć razem z REF-30** (jedna konwencja
-dla obu etapów, patrz „Do rozstrzygnięcia”), a dopiero potem kodować.
+**Decyzja użytkownika (2026-12-20):** połączyć dataclassy z funkcjami,
+które na nich operują, w prawdziwe klasy z metodami (zamiast funkcji
+zwracających duże, nieczytelne obiekty), i zrobić tak samo dla
+`build_contexts`. Zrobić **po REF-32** (ten sam plik `dataclasses.py`).
+To ta sama uwaga co w REF-30 (etap 03b); patrz „Związek z REF-30”.
 
-- [ ] `open_tables` (`functions.py:665`) — przerobić na metodę klasy
-  (kandydat: `OutputTables`).
-- [ ] `load_inflection_inputs` (`functions.py:719`) — przerobić na metodę
-  klasy (kandydat: `InflectionInputs`).
-- [ ] `inflection_summary` (`functions.py:880`) — przerobić na metody
-  klas, bez `# noqa: PLR0913`.
-- [ ] `inflection_result` (`functions.py:953`) — przerobić na metodę
-  klasy (kandydat: `InflectionalSegmentationResult`).
+- [ ] `open_tables` (`functions.py:665`) → metoda klasy `OutputTables`.
+- [ ] `load_inflection_inputs` (`functions.py:719`) → metoda klasy
+  `InflectionInputs`.
+- [ ] `build_contexts` (`functions.py:768`) → metoda klasy (kandydat:
+  `ProcessingContext`), bez zwracania 5-elementowej krotki.
+- [ ] `inflection_summary` (`functions.py:880`) → metody klas, bez
+  `# noqa: PLR0913`.
+- [ ] `inflection_result` (`functions.py:953`) → metoda klasy
+  `InflectionalSegmentationResult`.
+- [ ] Pozostałe funkcje z `functions.py`, które przyjmują te klasy jako
+  argument (patrz „Funkcje do przeniesienia”), też stają się metodami.
 
-Analiza (stan `HEAD` po `edf6c92`; `functions.py` ma 1049 linii):
+Analiza (stan `HEAD` po `f22a3c7`; `functions.py` ma 1049 linii):
 
-- Klasy, na których te funkcje już operują, istnieją w
-  `dataclasses.py` jako dane bez zachowania: `InflectionInputs` (10 pól,
-  `:65`), `OutputTables` (7 pól, `:81`), `BuildCounters` (`:37`, ma
-  już jedną metodę `record_morph`), `ProcessingContext` (`:94`, ma
-  fabrykę `for_proper_names`) i `InflectionalSegmentationResult`
-  (28 pól). Logika, która do nich należy, leży obok w `functions.py`
-  jako wolne funkcje.
-- `open_tables(stack, out, public_sources)` ma wewnątrz lokalną funkcję
-  `table(...)` i ręcznie wylicza 7 tabel (nazwa pliku, kolumny,
-  podkatalog). To fabryka `OutputTables`.
+- Dane i logika są dziś rozdzielone: klasy w `dataclasses.py` to same
+  pola (`InflectionInputs` 10 pól, `OutputTables` 7, `BuildCounters`
+  z jedną metodą `record_morph`, `ProcessingContext` z fabryką
+  `for_proper_names`, `InflectionalSegmentationResult` 28 pól), a
+  operujące na nich funkcje leżą obok w `functions.py`.
+- `open_tables(stack, out, public_sources)` ręcznie wylicza 7 tabel
+  z lokalną funkcją `table(...)`: to fabryka `OutputTables`.
 - `load_inflection_inputs(opts)` czyta pliki Stage 02, buduje
-  paradygmaty, zbiór aktywnych słów i dwie listy par cytowania, po czym
-  składa `InflectionInputs` z 10 pól. To fabryka `InflectionInputs`.
+  paradygmaty, zbiór aktywnych słów i listy par cytowania, po czym składa
+  `InflectionInputs`: to fabryka `InflectionInputs`.
+- `build_contexts(inputs, opts, tables, counters)` oblicza prefiksy,
+  klityki, rdzenie i cięcia bazowe, składa dwa `ProcessingContext`
+  (zwykły i dla nazw własnych) i zwraca **krotkę 5 elementów**: dwa
+  konteksty oraz prefiksy, `cond_clitics` i `person_clitics` — te trzy
+  ostatnie służą tylko do `SUMMARY.yaml`. `segment_inflections`
+  rozpakowuje krotkę i przekazuje dalej. Po przeróbce dane do podsumowania
+  mają być polami klasy (np. `prefixes`, `cond_clitics`, `person_clitics`
+  w kontekście), nie wartościami z krotki.
 - `inflection_summary` przyjmuje **10 argumentów nazwanych** (`out`,
   `infl_path`, `inputs`, `prefixes`, `cond_clitics`, `person_clitics`,
   `tables`, `counters`, `count_summaries`, `removed_urls_summary`;
-  dlatego `# noqa: PLR0913`) i zwraca jeden zagnieżdżony
-  `dict[str, object]` z sekcjami `upstream_stage`, `discovered_*`,
-  `stats` (14 pozycji), `tables`, `deferred`, `linguistic`, `removed`.
-  Każda sekcja zależy od innej klasy: `upstream_stage` od
-  `InflectionInputs`, `stats` od `BuildCounters` i `OutputTables`,
-  `tables`/`deferred`/`linguistic` od `OutputTables`.
+  stąd `# noqa: PLR0913`) i zwraca jeden zagnieżdżony `dict[str, object]`
+  z sekcjami `upstream_stage`, `discovered_*`, `stats` (14 pozycji),
+  `tables`, `deferred`, `linguistic`, `removed`. Każda sekcja zależy od
+  innej klasy, więc rozpada się na metody tych klas.
 - `inflection_result` przepisuje pole po polu z `tables` i `counters` do
   28-polowego `InflectionalSegmentationResult`. Obiekt czyta
   `cmd_segment_inflections` (19 odwołań `result.*`), a używają go też
   `pipeline/runner/stage_tasks.py`, `tests/test_inflectional_segmentation.py`
   i `tests/test_golden.py`.
-- Powiązane, ale poza zakresem tej uwagi: `build_contexts`
-  (`functions.py:768`) zwraca 5-elementową krotkę (dwa konteksty i trzy
-  krotki danych do podsumowania), a `segment_inflections` (`:995`)
-  rozpakowuje ją i przekazuje dalej. To też „kolos”; po przeróbce
-  fabryk i podsumowania sprawdzić, czy krotka nie powinna zniknąć. Nie
-  robić bez potwierdzenia użytkownika.
 
-Do rozstrzygnięcia (razem z REF-30; warianty od najmniejszej zmiany):
+Funkcje do przeniesienia (stan `f22a3c7`; numery linii `functions.py`):
 
-  1. **Metody na istniejących klasach.** Fabryki jako `@classmethod`:
-     `OutputTables.open(stack, out, public_sources)`,
-     `InflectionInputs.load(opts)`. Podsumowanie składane z metod
-     sekcji: `InflectionInputs.upstream_summary(path)`,
-     `BuildCounters.stats_summary()`, `OutputTables.summary(out)`, a
-     `InflectionalSegmentationResult.from_run(tables, counters, ...)`
-     zastępuje `inflection_result`. `inflection_summary` znika albo
-     zostaje cienkim składaniem 4–5 wywołań. Zmiana lokalna, bez zmiany
-     pól wyniku ani bajtów `SUMMARY.yaml`.
-  2. **Klasa przebiegu** (np. `InflectionalSegmentationRun`), która
-     trzyma `opts`, `inputs`, `tables`, `counters` i wyniki zapisu
-     tabel, a `segment_inflections` staje się krótkim: `run =
-     ...Run(opts); run.execute(); return run.result()`. Metody
-     `summary()` i `result()` biorą stan z `self`, więc znika lista 10
-     argumentów, a `build_contexts` może przestać zwracać krotkę. Większa
-     zmiana (nowa klasa, zmiana sposobu składania etapu), ale najbliższa
-     temu, o co prosi użytkownik.
-  3. **Typowane podsumowanie** jak w wariancie 2 z REF-30 (dataclassy
-     zamiast `dict[str, object]`); da się połączyć z 1 lub 2.
+| Klasa | Funkcje, które ją przyjmują |
+| --- | --- |
+| `ProcessingContext` | `write_propagated` (`:460`), `record_segmentation` (`:512`), `process_pair` (`:552`), `process_uninflected_identities` (`:623`) |
+| `BuildCounters` | `record_clean_counters` (`:485`), `write_count_tables` (`:838`) |
+| `OutputTables` | `open_tables` (`:665`), `build_contexts` (`:768`), `inflection_summary` (`:880`), `inflection_result` (`:953`) |
+| `InflectionInputs` | `load_inflection_inputs` (`:719`), `build_contexts`, `process_all` (`:816`), `inflection_summary` |
 
-  Wstępne zalecenie (do potwierdzenia): wariant 1 jako pierwsza sesja,
-  bo jest mały i nie zmienia wyniku; wariant 2 dopiero jeśli po 1
-  `segment_inflections` nadal jest zbyt rozgałęziony. Ta sama
-  konwencja ma objąć REF-30 (`SegmentationContext` w 03b) i, osobnym
-  issue, etap 03c (`compound_summary`, `compound_detection_result`).
+  Numery i przypisania sprawdzić przy pracy (to zrzut z `f22a3c7`);
+  każdą funkcję przenosić do klasy, której stan faktycznie zmienia lub
+  czyta najwięcej. Funkcje czysto pomocnicze (np. `base_stem`,
+  `match_clitic`, `peel_clitics`) zostają wolnymi funkcjami.
 
-- Konwencja projektu: klasy danych leżą w `dataclasses.py` pakietu (jak w
+Zakres i kolejność (każdy krok to osobna sesja, jak przy REF-14):
+
+  1. `OutputTables.open(stack, out, public_sources)` zamiast
+     `open_tables`.
+  2. `InflectionInputs.load(opts)` zamiast `load_inflection_inputs`.
+  3. Metody `BuildCounters` i `ProcessingContext`: przeniesienie funkcji
+     z tabeli wyżej (`record_clean_counters`, `write_count_tables`,
+     `write_propagated`, `record_segmentation`, `process_pair`,
+     `process_uninflected_identities`).
+  4. `build_contexts` jako fabryka (np. `ProcessingContext.build(...)`),
+     bez krotki; `process_all` jako metoda tej samej klasy lub
+     `InflectionInputs`.
+  5. Podsumowanie: metody sekcji (`InflectionInputs.upstream_summary`,
+     `BuildCounters.stats_summary`, `OutputTables.summary`), usunięcie
+     `inflection_summary` wraz z `# noqa: PLR0913`.
+  6. `InflectionalSegmentationResult.from_run(...)` zamiast
+     `inflection_result`; odhaczyć REF-31, zaktualizować wiki.
+
+- Konwencja projektu: klasy leżą w `dataclasses.py` pakietu (jak w
   REF-14..REF-24), więc metody dodajemy tam, a `functions.py` traci
-  przenoszone funkcje. Usunięte nazwy (`open_tables`,
-  `load_inflection_inputs`, `inflection_summary`, `inflection_result`)
-  są w `inflectional_segmentation/__init__.py` (importy i `__all__`,
-  linie ok. 76–139); usunąć je stamtąd. Poza pakietem nikt ich nie
-  importuje (stan `edf6c92`; sprawdzić
-  `grep -rn "open_tables\|load_inflection_inputs\|inflection_summary\|inflection_result" src tests`).
-- Kroki (każdy to osobna sesja, jak przy REF-14): (1) `OutputTables.open`
-  zamiast `open_tables`; (2) `InflectionInputs.load` zamiast
-  `load_inflection_inputs`; (3) podsumowanie: metody sekcji i usunięcie
-  `inflection_summary` wraz z `# noqa: PLR0913`; (4)
-  `InflectionalSegmentationResult.from_run` zamiast `inflection_result`.
-  Ostatni krok odhacza REF-31 i aktualizuje wiki.
+  przenoszone funkcje. Jeśli `dataclasses.py` urośnie za bardzo, rozdzielić
+  na jeden plik na klasę (konwencja z REF-17..REF-19); nie robić tego z
+  góry. Usunięte nazwy (`open_tables`, `load_inflection_inputs`,
+  `inflection_summary`, `inflection_result`, `build_contexts` itd.) są w
+  `inflectional_segmentation/__init__.py` (importy i `__all__`); usunąć
+  je stamtąd. Poza pakietem nikt ich nie importuje (stan `f22a3c7`;
+  sprawdzić `grep -rn` na każdą przenoszoną nazwę w `src` i `tests`).
+- Związek z REF-30: tu decyzja zapadła — metody klas. Ta sama konwencja
+  ma objąć etap 03b (`SegmentationContext`, `segmentation_summary`,
+  `segmentation_result`); w REF-30 wariant 2/3 (typowane klasy, bez
+  kontekstu) jest z nią zgodny. Etap 03c (`compound_summary`,
+  `compound_detection_result`) — osobne issue po 03b i 03d.
 - Do zachowania: `SUMMARY.yaml` etapu 03d i wszystkie jego tabele
   identyczne bajt w bajt (`cmp` przed i po), kolejność kluczy w
   `SUMMARY.yaml` bez zmian, wyjście `cmd_segment_inflections` bez zmian,
-  pola `InflectionalSegmentationResult` bez zmian (wariant 1 i 2).
+  pola `InflectionalSegmentationResult` bez zmian.
 - Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src
   tests`, `pytest`; etap 03d można uruchomić osobno.
 - Wiki: jeśli `agents/wiki/` opisuje układ pakietu etapu 03d,
   uzupełnić (osobny commit przez `git -C agents`).
+
+### REF-32 — stałe z `inflectional_segmentation/dataclasses.py` do `constants.py` (etap 03d)
+
+Zgłoszone przez użytkownika 2026-12-20 w trakcie ręcznego przeglądu kodu.
+Zrobić **przed REF-31** (ten sam plik `dataclasses.py`). **Uwaga:
+wartości w obu plikach się różnią — decyzja użytkownika w „Do
+rozstrzygnięcia” jest wymagana przed kodem.**
+
+- [ ] Przenieść stałe `DEFAULT_*` z
+  `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py`
+  (`:24-33`) do `src/polmorfex/pipeline/inflectional_segmentation/constants.py`.
+
+Analiza (stan `HEAD` po `f22a3c7`):
+
+- `dataclasses.py` ma blok 9 stałych `DEFAULT_*`, opisany komentarzem
+  „copied from constants.py to avoid circular import”. `constants.py`
+  ma **te same nazwy z innymi wartościami**:
+
+| Stała | `dataclasses.py` (używana) | `constants.py` (nieużywana) |
+| --- | --- | --- |
+| `DEFAULT_MIN_PREFIX_LEMMAS` | 3 | 100 |
+| `DEFAULT_MIN_STEM_LENGTH` | 2 | 2 |
+| `DEFAULT_MIN_ADVERB_STEM_LENGTH` | 3 | 3 |
+| `DEFAULT_SEGMENTATION_MODULUS` | 10 | 1500 |
+| `DEFAULT_PROPAGATED_MODULUS` | 10 | 300 |
+| `DEFAULT_ADVERB_MODULUS` | 5 | 50 |
+| `DEFAULT_UNINFLECTED_MODULUS` | 10 | 25 |
+| `DEFAULT_ALTERNATION_MODULUS` | 10 | 500 |
+| `DEFAULT_NON_ALPHA_MODULUS` | 10 | 10 |
+
+- Używane są wartości z `dataclasses.py`: to z nich korzysta
+  `InflectionalSegmentationOptions` (`:138-148`), a runner tworzy
+  `InflectionalSegmentationOptions(...)` bez nadpisywania tych pól
+  (`pipeline/runner/stage_tasks.py:157`). Stałe z `constants.py` nie są
+  nigdzie importowane (`functions.py` i `__init__.py` importują stamtąd
+  tylko kolumny i `MAX_*`/`MIN_*`).
+- Wartości z `constants.py` (100, 1500, 300, ...) są **pierwotne**: tak
+  wyglądał moduł przed podziałem (`e50e16a`, 2026-12-18), a kopia z innymi
+  wartościami pojawiła się w `2c26e62` (2026-12-19, „consolidate
+  dataclasses and types”). Efekt: domyślne parametry etapu 03d zmieniły
+  się po cichu (np. próg prefiksu z 100 na 3 lemmaty, moduł próbki z
+  1500 na 10).
+- Komentarz o cyklu importów jest nieprawdziwy: `constants.py` niczego
+  nie importuje, więc `dataclasses.py` może z niego importować bez cyklu.
+  Analogiczny komentarz „Local type aliases to avoid circular imports” jest
+  też w `compound_detection/dataclasses.py:17` (sprawdzić osobno).
+
+Do rozstrzygnięcia przez użytkownika (przed kodem):
+
+  1. **Zachować dzisiejsze zachowanie.** W `constants.py` ustawić wartości
+     z `dataclasses.py` (3, 10, 10, 5, 10, 10, 10), usunąć duplikat,
+     `dataclasses.py` importuje z `constants.py`. Wynik etapu bez zmian
+     (`data/stages` identyczne bajt w bajt); refaktoryzacja czysta.
+     **Domyślne w tej sesji**, bo REF mają nie zmieniać wyniku.
+  2. **Przywrócić pierwotne wartości** (100, 1500, 300, 50, 25, 500).
+     To zmienia domyślne parametry etapu 03d, więc zmienia jego wyniki i
+     próbki w `data/stages/03d_inflections` (i etapy zależne: `04`).
+     Wymaga przeliczenia etapów 03d i 04 (nie całego potoku) oraz
+     osobnego commita z danymi. Robić jako osobne zadanie, nie w ramach
+     tej refaktoryzacji.
+
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src
+  tests`, `pytest`; przy wariancie 1 dodatkowo `cmp` wyniku etapu 03d.
+- Wiki: jeśli `agents/wiki/` podaje domyślne parametry etapu 03d,
+  sprawdzić, czy zgadzają się z wybranym wariantem (osobny commit przez
+  `git -C agents`).
 
 ## Globalny audyt potoku (2026-12-18)
 
