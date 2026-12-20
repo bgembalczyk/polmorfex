@@ -18,33 +18,37 @@ from polmorfex.pipeline.word_extraction.dataclasses import Record
 from polmorfex.pipeline.word_extraction.functions import (
     SOURCE_READERS,
     Extractor,
-    WordTable,
     ccpl,
-    cells,
-    child_text,
-    children,
     extract_words,
     kaikki,
     korba,
     korba_document,
     korba_documents,
     mtg,
-    native_names,
-    native_words,
-    nkjp,
     psych,
-    tag_name,
-    text,
-    token_words,
     wfn,
     wordnet,
     youth,
+)
+from polmorfex.pipeline.word_extraction.native import (
+    cells,
+    native_names,
+    native_words,
+    nkjp,
+    token_words,
 )
 from polmorfex.pipeline.word_extraction.raw_records import (
     native_columns,
     read_raw_records,
 )
 from polmorfex.pipeline.word_extraction.raw_source import RawSource
+from polmorfex.pipeline.word_extraction.word_table import WordTable
+from polmorfex.pipeline.word_extraction.xml_nodes import (
+    child_text,
+    children,
+    tag_name,
+    text,
+)
 
 __all__ = [
     "BASE_COLUMNS",

@@ -6,15 +6,9 @@ import re
 from contextlib import ExitStack
 from functools import partial
 from itertools import groupby
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
-from polmorfex.core.constants import SAMPLE_MODULUS
-from polmorfex.core.io import (
-    SampledTsvWriter,
-)
-from polmorfex.core.sampling import in_canary_sample
 from polmorfex.pipeline.ccpl_table import build_token
-from polmorfex.pipeline.token_rows import INDEX, RECORD
 from polmorfex.pipeline.word_extraction.cells import (
     cell_value,
     escape,
@@ -22,185 +16,31 @@ from polmorfex.pipeline.word_extraction.cells import (
     unescape,
 )
 from polmorfex.pipeline.word_extraction.constants import (
-    BASE_COLUMNS,
     KORBA_MORPHOLOGY,
     KORBA_SEGMENTATION,
     TOKEN,
 )
+from polmorfex.pipeline.word_extraction.native import (
+    cells,
+    native_names,
+    native_words,
+    nkjp,
+    token_words,
+)
 from polmorfex.pipeline.word_extraction.raw_source import RawSource
+from polmorfex.pipeline.word_extraction.word_table import WordTable
+from polmorfex.pipeline.word_extraction.xml_nodes import (
+    child_text,
+    children,
+    text,
+)
 from polmorfex.readers.texts import wordpress_tokens
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterator, Sequence
+    from collections.abc import Callable, Iterator
     from pathlib import Path
 
     from polmorfex.pipeline.word_extraction.dataclasses import Record
-
-
-class WordTable:
-    """Write one source-specific TSV and its licensed sample."""
-
-    def __init__(
-        self, stack: ExitStack, directory: Path, source: str, *, public: bool
-    ) -> None:
-        """Set up the lazily started word table of one source."""
-        self.stack = stack
-        self.directory = directory
-        self.source = source
-        self.public = public
-        self.table: SampledTsvWriter | None = None
-
-    def start(self, columns: Sequence[str]) -> None:
-        """Open the table with the given native ``columns``."""
-        names = (*BASE_COLUMNS, *columns, "dataset")
-        if len(set(names)) != len(names):
-            msg = f"Duplicate Stage 00b column in {self.source}: {names}"
-            raise ValueError(msg)
-        self.table = SampledTsvWriter(
-            self.stack,
-            (
-                self.directory / "words.tsv",
-                self.directory / "sample_words.tsv",
-            ),
-            names,
-            public_sources=0,
-        )
-
-    def write(
-        self, word: str, record: Record, field: str, values: Sequence[str]
-    ) -> None:
-        """Write a ``word`` of ``record`` with its field and values."""
-        assert self.table is not None  # noqa: S101
-        cells = (
-            escape(word),
-            escape(record.file),
-            record.table,
-            str(record.number),
-            field,
-            *values,
-            self.source,
-        )
-        if len(cells) != len(self.table.columns):
-            msg = f"Incorrect Stage 00b row width for {self.source}: {field}"
-            raise ValueError(msg)
-        public = None
-        if self.public:
-            public = list(cells)
-            if len(self.table.sample_columns) > len(cells):
-                public.append(self.source)
-        self.table.write_public(
-            cells,
-            public,
-            sampled=in_canary_sample(cells[0], SAMPLE_MODULUS),
-        )
-
-
-def native_names(columns: Sequence[str]) -> tuple[str, ...]:
-    """Return the native column names, renaming those that clash."""
-    return tuple(
-        f"raw_{name}" if name in BASE_COLUMNS else name or "raw_unnamed_column"
-        for name in columns
-    )
-
-
-def cells(record: Record, columns: Sequence[str]) -> tuple[str, ...]:
-    """Return the cells of ``record`` for ``columns``."""
-    return tuple(record.cells.get(name, "") for name in columns)
-
-
-def native_words(
-    source: RawSource,
-    out: WordTable,
-    *,
-    fields: tuple[str, ...],
-    table: str = "records",
-    lists: tuple[str, ...] = (),
-) -> None:
-    """Export the words of the ``fields`` and ``lists`` of a table."""
-    columns = source.columns(table)
-    out.start(native_names(columns))
-    for record in source.records(table):
-        values = cells(record, columns)
-        json_cells = record.file.endswith(
-            (".json", ".jsonl", ".jsonl.gz", ".parquet")
-        )
-        emitted = False
-        for field in fields:
-            word = cell_value(
-                record.cells.get(field, ""), json_cell=json_cells
-            )
-            words = re.split(r"[/,;]", word) if field in lists else [word]
-            for value in words:
-                # Separators belong to the source's list syntax.
-                item = value.strip() if field in lists else value
-                if item and (field not in lists or item != "-"):
-                    out.write(item, record, field, values)
-                    emitted = True
-        if not emitted:
-            out.write("", record, fields[0], values)
-
-
-def token_words(
-    source: RawSource, out: WordTable, *, field: str, json_cells: bool
-) -> None:
-    """Export the tokens of the text in ``field``."""
-    columns = tuple(
-        name for name in source.columns("records") if name != field
-    )
-    out.start(("token_index", "start", "end", *native_names(columns)))
-    for record in source.records("records"):
-        text = cell_value(record.cells.get(field, ""), json_cell=json_cells)
-        metadata = cells(record, columns)
-        for index, match in enumerate(TOKEN.finditer(text), start=1):
-            out.write(
-                match.group(),
-                record,
-                field,
-                (str(index), str(match.start()), str(match.end()), *metadata),
-            )
-
-
-def nkjp(source: RawSource, out: WordTable) -> None:
-    """Export the tokens of the NKJP1M sentences, a row each."""
-    columns = tuple(
-        name
-        for name in source.columns("records")
-        if name not in {"tokens", RECORD, INDEX}
-    )
-    out.start((INDEX, *native_names(columns)))
-    for record in source.records("records"):
-        if record.cells[INDEX]:
-            out.write(
-                json.loads(record.cells["tokens"]),
-                record,
-                "tokens",
-                (record.cells[INDEX], *cells(record, columns)),
-            )
-
-
-def tag_name(node: dict[str, Any]) -> str:
-    """Return the tag of ``node`` without its namespace."""
-    return str(node["tag"]).rsplit("}", 1)[-1]
-
-
-def children(node: dict[str, Any], tag: str) -> list[dict[str, Any]]:
-    """Return the children of ``node`` that have the given ``tag``."""
-    return [
-        child for child in node.get("children", []) if tag_name(child) == tag
-    ]
-
-
-def text(node: dict[str, Any]) -> str:
-    """Return the text of ``node`` with its descendants."""
-    return (node.get("text") or "") + "".join(
-        text(child) + (child.get("tail") or "")
-        for child in node.get("children", [])
-    )
-
-
-def child_text(node: dict[str, Any]) -> str:
-    """Return the text of the children of ``node``."""
-    return "".join(text(child) for child in node.get("children", []))
 
 
 def ccpl(source: RawSource, out: WordTable) -> None:

@@ -3530,7 +3530,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-114 — `word_extraction/word_table.py` (`WordTable`)
 
-- [ ] Wydzielić klasę `WordTable` (`word_extraction.py:183-240`) do
+- [x] Wydzielić klasę `WordTable` (`word_extraction.py:183-240`) do
   `src/polmorfex/pipeline/word_extraction/word_table.py`.
 
 Zależności — REF-109, REF-110, REF-111.
@@ -3546,8 +3546,15 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-115 — `word_extraction/xml_nodes.py`
 
-- [ ] Wydzielić funkcje węzłów XML (`word_extraction.py:324-348`) do
+- [x] Wydzielić funkcje węzłów XML (`word_extraction.py:324-348`) do
   `src/polmorfex/pipeline/word_extraction/xml_nodes.py`.
+
+  (Wykonano 2026-12-20: `tag_name`, `children`, `text` i `child_text`
+  przeniesione do `word_extraction/xml_nodes.py`; `functions.py`
+  importuje `child_text`, `children` i `text` z `xml_nodes.py`, a
+  `__init__.py` re-eksportuje wszystkie cztery nazwy z `xml_nodes.py`.
+  `raw_sources/xml_export.py` ma własne `tag_name` — nietknięte. ruff,
+  mypy --strict i 379 testów czyste.)
 
 Zależności — REF-109.
 
@@ -3563,7 +3570,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-116 — `word_extraction/native.py`
 
-- [ ] Wydzielić ogólne ekstraktory tabel (`word_extraction.py:241-323`)
+- [x] Wydzielić ogólne ekstraktory tabel (`word_extraction.py:241-323`)
   do `src/polmorfex/pipeline/word_extraction/native.py`.
 
 Zależności — REF-114, REF-112.
