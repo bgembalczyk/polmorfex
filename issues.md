@@ -5101,7 +5101,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   workerach nakłada kodowanie następnej grupy wierszy Arrow na zapis
   poprzedniej. Testy golden porównują przebiegi z 1 i 8 workerami.
   Pojedynczy strumień gzip zachowuje sekwencyjną dekompresję.
-- [ ] **AUD-10 — Ocenić silnik agregacji Stage 01 po benchmarku.**
+- [x] **AUD-10 — Ocenić silnik agregacji Stage 01 po benchmarku.**
   Prototyp DuckDB z `ebced72` usunięto w `44860b1`; obecny kod w
   `words/functions.py` korzysta z Pythona. `record` gromadzi fakty,
   `dump` dzieli je na koszyki CRC32 i serializuje `pickle`,
@@ -5117,7 +5117,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   ewentualnego ponownego wyboru SQL.
   [DuckDB](https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads),
   [Polars](https://docs.pola.rs/user-guide/lazy/using/).
-- [ ] **AUD-11 — Jeden przepływ relacji w Stage 02.**
+- [x] **AUD-11 — Jeden przepływ relacji w Stage 02.**
   `build_relations` buduje ogólne krawędzie z `entry_relations`, a
   `collect_inflections` odczytuje dane 00c ponownie, buduje pary
   i przesyła wiele słowników z workerów. Następnie osobny odczyt MorphyNet
@@ -5134,7 +5134,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   REF-69, REF-70 i REF-146..REF-148 bez powielania ich refaktoryzacji.
   Testować grupy wielolematowe, homonimy, alternatywne analizy i frekwencje.
   Uniknąć transportu milionów Pythonowych krotek w `ProcessPoolExecutor`.
-- [ ] **AUD-12 — Wspólny indeks lematów i relacji.**
+- [x] **AUD-12 — Wspólny indeks lematów i relacji.**
   `load_lemma_masks` uruchamia się w 02 i 03a; `partition_word_relations`
   tworzy kolejne mapy, zbiory par i liczniki, a `relation_tables` sortuje
   po partycjonowaniu. Wygenerować wspólny indeks zaakceptowanych lematów
@@ -5145,7 +5145,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   oraz AUD-23 (np. Parquet/PyArrow lub prosty indeks Pythona).
   Przed zmianą reguł zmierzyć rozmiar danych pośrednich i profil funkcji
   rozstrzygających konflikty źródeł, derywacje i łańcuchy imiesłowowe.
-- [ ] **AUD-13 — Metadane i indeksy w 03d.**
+- [x] **AUD-13 — Metadane i indeksy w 03d.**
   `load_inflection_inputs` i `build_contexts` przechowują `pairs`,
   `tags_by_pair`, osobne
   `proper_pairs`, `paradigms`, `proper_paradigms`, `verb_buckets` i
@@ -5159,7 +5159,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   przetwarzania. Odkrywanie klityk i prefiksów wymaga
   globalnych statystyk; po ich ustaleniu samo cięcie jest kandydatem do
   równoległości. Zachować uporządkowaną emisję i zliczanie cytatów.
-- [ ] **AUD-14 — Przenieść gotowe, typowane segmenty z 03d do 04.**
+- [x] **AUD-14 — Przenieść gotowe, typowane segmenty z 03d do 04.**
   `morph_inventory.load_upstream_context`, `find_seen_deriv_in_infl`,
   `iter_inflection_stream` i `upstream_digests` wykonują wielokrotne
   skany 02/03b/03c/03d. `assemble_inflection_pieces` rekonstruuje
@@ -5174,7 +5174,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   porównywać je z adnotacjami ręcznymi. Sprawdzić przypadki
   klityk, prefiksów, złożeń, końcówki zerowej i homografów. Zmniejszyć
   liczbę skanów bez gubienia metadanych i odmiennych analiz.
-- [ ] **AUD-15 — Agregacje Stage 04 z gotowej tabeli segmentów.**
+- [x] **AUD-15 — Agregacje Stage 04 z gotowej tabeli segmentów.**
   `MorphCollector`, `MorphRecorder` i klasy statystyk aktualizują odrębne
   liczniki i rankingi; budowa `RecordContext`, `WordRecord.as_tsv_tuple`
   i liczniki wzorców powtarzają renderowanie `morphs_str` i `types_str`.
@@ -5186,7 +5186,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   Najpierw porównać dokładne liczniki, unikatowe lematy, przykłady,
   częstości i kanoniczne role z aktualnym 04. W Pythonie bez zmiany formatu
   można już uniknąć powtórnego renderowania i wspólnych wyliczeń kontekstu.
-- [ ] **AUD-16 — Hashowanie i próbki podczas emisji.**
+- [x] **AUD-16 — Hashowanie i próbki podczas emisji.**
   `SampledLineWriter.summary` ponownie czyta plik i próbkę dla SHA-256,
   `upstream_digests` 04 ponownie haszuje wejścia (również tabele 00c
   z anotacjami granic), a podsumowanie 03d ponownie haszuje pary.
