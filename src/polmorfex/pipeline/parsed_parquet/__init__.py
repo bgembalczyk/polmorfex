@@ -1,7 +1,6 @@
 """Columnar storage for normalized source records."""
 
-from polmorfex.pipeline.parsed_parquet.functions import (
-    COMPUTE,
+from polmorfex.pipeline.parsed_parquet.constants import (
     EMPTY_ENTRY,
     FIELD_TYPES,
     HINTS,
@@ -12,10 +11,12 @@ from polmorfex.pipeline.parsed_parquet.functions import (
     PARQUET_FILENAME,
     PROVENANCE,
     READ_BATCH_SIZE,
-    REQUIRED,
     ROW_GROUP_SIZE,
     SCHEMA,
-    ArrowList,
+)
+from polmorfex.pipeline.parsed_parquet.functions import (
+    COMPUTE,
+    REQUIRED,
     Written,
     arrow_table,
     batch_entries,
@@ -48,7 +49,6 @@ __all__ = [
     "REQUIRED",
     "ROW_GROUP_SIZE",
     "SCHEMA",
-    "ArrowList",
     "Written",
     "arrow_table",
     "batch_entries",

@@ -5,17 +5,22 @@ from contextlib import ExitStack
 from functools import partial
 from itertools import batched, pairwise, repeat
 from math import ceil
-from typing import TYPE_CHECKING, Any, NamedTuple, cast, get_type_hints
+from typing import TYPE_CHECKING, Any, NamedTuple, cast
 
 import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 from polmorfex.core.morphology import canonical_word
-from polmorfex.pipeline.nested_columns import (
-    arrow_type,
-    from_arrow,
-    to_arrow,
+from polmorfex.pipeline.nested_columns import from_arrow, to_arrow
+from polmorfex.pipeline.parsed_parquet.constants import (
+    EMPTY_ENTRY,
+    HINTS,
+    NESTED,
+    PROVENANCE,
+    READ_BATCH_SIZE,
+    ROW_GROUP_SIZE,
+    SCHEMA,
 )
 from polmorfex.readers import Entry
 
@@ -23,51 +28,9 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
     from pathlib import Path
 
-    from polmorfex.pipeline.types import Normalized
+    from polmorfex.pipeline.types import ArrowList, Normalized
     from polmorfex.readers import EntryReader
 
-PARQUET_FILENAME = "entries.parquet"
-KEY_COLUMNS = ("form_key", "lemma_key")
-PROVENANCE = ("source_table", "source_field")
-ROW_GROUP_SIZE = 65_536
-READ_BATCH_SIZE = 16_384
-LINK = pa.struct(
-    [
-        pa.field(name, pa.string(), nullable=False)
-        for name in ("word", "other", "relation")
-    ]
-)
-INFLECTION = pa.struct(
-    [
-        pa.field("lemmas", pa.list_(pa.string()), nullable=False),
-        pa.field("meta", pa.int64(), nullable=False),
-        pa.field("tag", pa.string(), nullable=False),
-    ]
-)
-FIELD_TYPES = {
-    "token": pa.bool_(),
-    "links": pa.list_(LINK),
-    "inflection": INFLECTION,
-}
-HINTS = get_type_hints(Entry)
-# The fields that are not text; those after ``homonym`` are nested.
-NESTED = tuple(
-    name
-    for name in Entry._fields[Entry._fields.index("homonym") + 1 :]
-    if HINTS[name] is not str
-)
-SCHEMA = pa.schema(
-    [
-        pa.field(
-            name,
-            FIELD_TYPES[name]
-            if name in FIELD_TYPES
-            else arrow_type(HINTS.get(name, str)),
-            nullable=name == "inflection" or name in NESTED,
-        )
-        for name in (*Entry._fields, *KEY_COLUMNS, "sources", *PROVENANCE)
-    ]
-)
 # ``pyarrow.compute`` has overloads that the stubs do not follow.
 COMPUTE: Any = pc
 # The columns every table has; the others are there if a value is.
@@ -78,9 +41,6 @@ REQUIRED = (
     "sources",
     *PROVENANCE,
 )
-EMPTY_ENTRY = Entry("")
-
-type ArrowList = pa.ListArray[pa.Scalar[pa.DataType]]
 
 
 def parquet_row(item: Normalized, source: str) -> tuple[object, ...]:

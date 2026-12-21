@@ -3871,8 +3871,18 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-130 — `parsed_parquet/constants.py`
 
-- [ ] Wydzielić stałe i schemat Arrow (`parsed_parquet.py:23-56`) do
+- [x] Wydzielić stałe i schemat Arrow (`parsed_parquet.py:23-56`) do
   `src/polmorfex/pipeline/parsed_parquet/constants.py`.
+  (Wykonano 2026-12-21: przeniesione `PARQUET_FILENAME`, `KEY_COLUMNS`,
+  `PROVENANCE`, `ROW_GROUP_SIZE`, `READ_BATCH_SIZE`, `LINK`, `INFLECTION`,
+  `FIELD_TYPES`, `SCHEMA`, `EMPTY_ENTRY` oraz `HINTS`/`NESTED` wymagane do
+  zbudowania `SCHEMA`; schemat bajt w bajt. `ArrowList` do
+  `pipeline/types.py` (z runtime `import pyarrow`), z re-eksportu pakietu
+  usunięty. `functions.py` importuje stałe z `constants`, więc test
+  nadal łata `functions.ROW_GROUP_SIZE` i `write_parquet` czyta binding z
+  tego modułu; `parsed_sources/constants.py` bez zmian. `__init__.py`
+  re-eksportuje stałe z `constants`. Ruff, mypy --strict (264 plików) i
+  379 testów czyste; `polmorfex --help` działa.)
 
 Zależności — REF-129.
 

@@ -3,6 +3,8 @@
 from collections import Counter, defaultdict
 from typing import TYPE_CHECKING
 
+import pyarrow as pa
+
 from polmorfex.core.morphology import Pair
 
 if TYPE_CHECKING:
@@ -91,3 +93,7 @@ type Splitter = Callable[[dict[str, str]], dict[str, str]]
 
 # Word extraction types
 type Extractor = Callable[[RawSource, WordTable], None]
+
+
+# Columnar storage types
+type ArrowList = pa.ListArray[pa.Scalar[pa.DataType]]
