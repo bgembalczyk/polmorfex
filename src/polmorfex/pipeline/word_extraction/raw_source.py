@@ -8,7 +8,7 @@ from polmorfex.pipeline.word_extraction.raw_records import native_columns
 from polmorfex.readers import READERS_BY_ID
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Iterator, Sequence
     from pathlib import Path
 
 
@@ -42,11 +42,37 @@ class RawSource:
             ),
         )
 
+    def mergeable(self) -> bool:
+        """Tell whether all files of the source have the same tables.
+
+        Files with the same tables, columns and JSON columns are
+        written to one table, one file after the other.
+        """
+        files = list(self.files.values())
+        first = files[0]
+        return len(files) > 1 and all(
+            tables.keys() == first.keys()
+            and all(
+                tables[name]["columns"] == first[name]["columns"]
+                and tables[name]["json_columns"] == first[name]["json_columns"]
+                for name in tables
+            )
+            for tables in files[1:]
+        )
+
     def records(self, table: str) -> Iterator[Record]:
         """Yield the records of ``table``, files in the source order."""
-        for file in self.ordered_files():
-            tables = self.files[file]
-            if table not in tables:
+        yield from self.records_in(table, self.ordered_files())
+
+    def records_in(self, table: str, files: Sequence[str]) -> Iterator[Record]:
+        """Yield the records of ``table`` in ``files``, in their order.
+
+        The records come from the ``Record`` factory, one file after
+        the other; files without ``table`` are skipped.
+        """
+        for file in files:
+            raw_table = self.files[file].get(table)
+            if raw_table is None:
                 continue
-            path = self.root / tables[table]["path"]
-            yield from Record.read(path, file, table, tables[table])
+            path = self.root / raw_table["path"]
+            yield from Record.read(path, file, table, raw_table)

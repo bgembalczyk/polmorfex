@@ -2062,7 +2062,7 @@ Weryfikacja — `test_word_readers.py`, `test_korba_layers.py`.
 
 ### REF-45 — `RawSource`
 
-- [ ] Rozszerzyć klasę `RawSource` w
+- [x] Rozszerzyć klasę `RawSource` w
   `src/polmorfex/pipeline/word_extraction/raw_source.py`.
 
 Zależności — REF-91.

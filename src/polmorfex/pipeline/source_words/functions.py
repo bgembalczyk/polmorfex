@@ -42,34 +42,12 @@ from polmorfex.pipeline.source_words.dataclasses import (
     SourceWordsResult,
 )
 from polmorfex.pipeline.source_words.registry import RESHAPED
-from polmorfex.pipeline.word_extraction import (
-    RawSource,
-    Record,
-)
+from polmorfex.pipeline.word_extraction import RawSource
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
     from polmorfex.pipeline.source_words.reshape import Reshape
-
-
-def mergeable(raw: RawSource) -> bool:
-    """Tell whether all files of a source have the same tables.
-
-    Files with the same tables, columns and JSON columns are written to
-    one table, one file after the other.
-    """
-    files = list(raw.files.values())
-    first = files[0]
-    return len(files) > 1 and all(
-        tables.keys() == first.keys()
-        and all(
-            tables[name]["columns"] == first[name]["columns"]
-            and tables[name]["json_columns"] == first[name]["json_columns"]
-            for name in tables
-        )
-        for tables in files[1:]
-    )
 
 
 def table_rows(
@@ -88,29 +66,24 @@ def table_rows(
     split = reshaped.splitter(path) if reshaped else None
     tokens = reshaped.tokens if reshaped else None
     columns = reshaped.columns(raw.files[files[0]][table]) if reshaped else []
-    number = 0
-    for file in files:
-        raw_table = raw.files[file][table]
-        for record in Record.read(
-            raw.root / raw_table["path"], file, table, raw_table
-        ):
-            number += 1
-            if split:
-                cells = split(record.cells)
-            elif len(record.cells) == len(raw_table["columns"]):
-                cells = record.cells
-            else:
-                msg = (
-                    f"Stage 00a row {record.number} of {source}/{table}"
-                    " has keys outside its columns"
-                )
-                raise ValueError(msg)
-            key = f"{file}\t{record.number}"
-            if tokens:
-                cells = {name: cells[name] for name in columns}
-            rows = tokens.explode(cells, number) if tokens else [cells]
-            for row in rows:
-                yield key, row
+    for number, record in enumerate(raw.records_in(table, files), start=1):
+        raw_table = raw.files[record.file][table]
+        if split:
+            cells = split(record.cells)
+        elif len(record.cells) == len(raw_table["columns"]):
+            cells = record.cells
+        else:
+            msg = (
+                f"Stage 00a row {record.number} of {source}/{table}"
+                " has keys outside its columns"
+            )
+            raise ValueError(msg)
+        key = f"{record.file}\t{record.number}"
+        if tokens:
+            cells = {name: cells[name] for name in columns}
+        rows = tokens.explode(cells, number) if tokens else [cells]
+        for row in rows:
+            yield key, row
 
 
 def partition_name(value: str) -> str:
@@ -315,7 +288,7 @@ def export_source(
     rows = 0
     deferred = 0
     files = raw.ordered_files()
-    if mergeable(raw):
+    if raw.mergeable():
         groups = {raw.source: files}
     else:
         groups = {file: [file] for file in files}
