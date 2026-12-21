@@ -10,6 +10,9 @@ MIN_PARALLEL_BYTES = 4 * 1024 * 1024
 TAB_TAG_COL = MORFEUSZ_COLUMNS.index("tag")
 TAB_SEMANTIC_COL = MORFEUSZ_COLUMNS.index("name_category")
 TAB_QUALIFIER_COL = MORFEUSZ_COLUMNS.index("qualifier")
+# Value of the Morfeusz ``name_category`` column that marks a common
+# noun name; the lexical readers and the base tab helper agree on it.
+COMMON_NAME = "nazwa_pospolita"
 GER_TAG_MIN_PARTS = 3
 PARTICIPLE_TAG_MIN_PARTS = 4
 PARTICIPLE_GERUND_POS = frozenset({"ger", "pact", "pacta", "ppas"})

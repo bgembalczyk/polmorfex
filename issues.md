@@ -3058,9 +3058,20 @@ definicji, zachowując kolejność i reguły zaufania afiksom w etapie 02.
 
 ### REF-141 — wspólne etykiety Obserwatorium UW i nazwy pospolitej
 
-- [ ] Ujednolicić nazwy `Odsyłacze` i `Warianty` używane w
+- [x] Ujednolicić nazwy `Odsyłacze` i `Warianty` używane w
   `OBSERVATORIUM_LABELS` i `UW_LINKS` oraz `COMMON_NAME` używane w
   `readers/lexical/constants.py` i jako literał w `readers/base/tags.py`.
+
+  Wykonane 2026-12-21: `OBSERVATORIUM_SEE_ALSO_LABEL` i
+  `OBSERVATORIUM_VARIANT_LABEL` dodano do `core/constants.py`;
+  `OBSERVATORIUM_LABELS` w `pipeline/lifted_tables/constants.py` oraz
+  `UW_LINKS` w `readers/lexical/constants.py` używają tych stałych
+  (pisownia i mapowania relacji bez zmian). `COMMON_NAME` przeniesiono
+  do `readers/base/constants.py` (re-eksport z `readers.base`);
+  `readers/base/tags.py` i `readers/lexical/tab_reader.py` korzystają ze
+  współdzielonej stałej zamiast literału i własnej definicji. Bramki:
+  `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`
+  — bez błędów (407 testów).
 
 Umieścić współdzielone etykiety Obserwatorium w `core/constants.py`,
 a `COMMON_NAME` w `readers/constants.py` lub innym istniejącym wspólnym

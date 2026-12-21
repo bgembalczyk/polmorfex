@@ -37,6 +37,12 @@ SYMMETRIC_RELATIONS = frozenset(
     {"family", "synonym", "antonym", "variant", "see_also"}
 )
 
+# Labels of the UW Observatory field columns that name other words.
+# The lexical reader maps them to relations (``UW_LINKS``) and the
+# Stage 00c lift keeps the columns they label.
+OBSERVATORIUM_SEE_ALSO_LABEL = "Odsyłacze"
+OBSERVATORIUM_VARIANT_LABEL = "Warianty"
+
 # Namespace of the XML attribute names and the identifier attribute in
 # it, as ``ElementTree`` spells them in attribute keys.
 XML_NS = "{http://www.w3.org/XML/1998/namespace}"

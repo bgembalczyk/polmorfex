@@ -2,7 +2,11 @@
 
 import re
 
-from polmorfex.core.constants import SYMMETRIC_RELATIONS
+from polmorfex.core.constants import (
+    OBSERVATORIUM_SEE_ALSO_LABEL,
+    OBSERVATORIUM_VARIANT_LABEL,
+    SYMMETRIC_RELATIONS,
+)
 
 # --------------------------------------------------------------- Kaikki
 # Affixes are kept as AffixInfo entries; signs are skipped.
@@ -142,7 +146,10 @@ UW_ORIGINS = {
     "łacińskie": "la",
 }
 # Fields of the observatory naming other words, and their relation.
-UW_LINKS = {"Odsyłacze": "see_also", "Warianty": "variant"}
+UW_LINKS = {
+    OBSERVATORIUM_SEE_ALSO_LABEL: "see_also",
+    OBSERVATORIUM_VARIANT_LABEL: "variant",
+}
 CROSS_REFERENCE = re.compile(r"\b(?:por|zob)\.(?: też)?")
 # ----------------------------------------------------------- Polish WFN
 WFN_MEMBER = "polish-wfn-0.5/polish-wfn.tsv"
@@ -156,6 +163,5 @@ UPOS = {
     "VERB": "V",
     "AUX": "V",
 }
-COMMON_NAME = "nazwa_pospolita"
 TEI_NS = "{http://www.tei-c.org/ns/1.0}"
 KORBA_MORPH_SUFFIX = "ann_morphosyntax.xml"

@@ -1,6 +1,10 @@
 """Constants of the ``lifted_tables`` stage."""
 
-from polmorfex.core.constants import XML_ID
+from polmorfex.core.constants import (
+    OBSERVATORIUM_SEE_ALSO_LABEL,
+    OBSERVATORIUM_VARIANT_LABEL,
+    XML_ID,
+)
 
 SEPARATOR = "."
 GROUP_SEPARATOR = "||"
@@ -45,7 +49,7 @@ OBSERVATORIUM_LABELS = (
     "Opracowanie hasła",
     "Zgłoszenie hasła",
     "Hasło zgłoszone",
-    "Odsyłacze",
+    OBSERVATORIUM_SEE_ALSO_LABEL,
     "Informacje dodatkowe",
     "Informacja o pochodzeniu jednostki",
     "Hasło zaktualizowane",
@@ -54,7 +58,7 @@ OBSERVATORIUM_LABELS = (
     "Informacja o rodzimości/obcości jednostki",
     "Informacja słowotwórcza",
     "Wymowa",
-    "Warianty",
+    OBSERVATORIUM_VARIANT_LABEL,
     "Informacja o przyczynie umieszczenia jednostki w słowniku",
     "Informacja gramatyczna",
     "Informacja o wartościowaniu",

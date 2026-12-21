@@ -3,8 +3,13 @@
 from typing import TYPE_CHECKING, override
 
 from polmorfex.core.source_flags import SourceFlag
-from polmorfex.readers.base import Entry, Parser, iter_tab_rows, tab_meta
-from polmorfex.readers.lexical.constants import COMMON_NAME
+from polmorfex.readers.base import (
+    COMMON_NAME,
+    Entry,
+    Parser,
+    iter_tab_rows,
+    tab_meta,
+)
 from polmorfex.readers.lexical.parsers import parse_tab
 from polmorfex.readers.lexical.source_input_reader import SourceInputReader
 
