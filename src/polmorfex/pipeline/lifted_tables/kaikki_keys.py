@@ -568,6 +568,15 @@ KAIKKI_EN_SPARSE_COLUMNS: tuple[str, ...] = (
     "senses.raw_tags",
     "senses.senseid",
 )
+KAIKKI_EN_REQUIRED_COLUMNS: tuple[str, ...] = (
+    "head_templates.name",
+    "head_templates.args.1",
+    "senses.glosses",
+    "senses.tags",
+    "senses.categories.name",
+    "senses.categories.kind",
+    "senses.categories.source",
+)
 KAIKKI_PL_SPARSE_COLUMNS: tuple[str, ...] = (
     "categories.parents",
     "forms.raw_tags",

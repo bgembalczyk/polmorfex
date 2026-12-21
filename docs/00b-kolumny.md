@@ -564,13 +564,18 @@ jak w `kaikki_enwiktionary`.
 ### kaikki_enwiktionary (`kaikki_enwiktionary/records.tsv`, 200 176 wierszy)
 
 Polskie hasła angielskiego Wikisłownika. Aktywna tabela ma 29 kolumn i
-70 517 wierszy; 129 659 wierszy trafia do
+67 556 wierszy; 132 620 wierszy trafia do
 `deferred/kaikki_enwiktionary/records.tsv` (537 z powodu list
-wieloelementowych `head_templates.*`/`inflection_templates.*` oraz
-129 122 z powodu niepustych kolumn z `dropped_sparse_columns`). Wiersze
-w `deferred/` zachowują oryginalne kolumny przed rozpakowaniem list i
-obiektów (w tym `categories.name`, `derived.*`, `related.*`,
-`head_templates.args`, `inflection_templates.args`, wszystkie klucze
+wieloelementowych `head_templates.*`/`inflection_templates.*`,
+129 122 z powodu niepustych kolumn z `dropped_sparse_columns` oraz
+2 961 z powodu braku wartości w co najmniej jednej z 7 wymaganych kolumn
+z `required_columns`: `head_templates.name`, `head_templates.args.1`,
+`senses.glosses`, `senses.tags`, `senses.categories.name`,
+`senses.categories.kind`, `senses.categories.source`, które pozostają w
+tabeli aktywnej). Wiersze w `deferred/` zachowują oryginalne kolumny
+przed rozpakowaniem list i obiektów (w tym `categories.name`,
+`derived.*`, `related.*`, `head_templates.args`,
+`inflection_templates.args`, wszystkie klucze
 `etymology_templates.args.*` i odkładane kolumny `senses.*`). W
 aktywnej tabeli zostają m.in. `etymology_templates.args` (`1`–`4`,
 `text`, `tree`), `head_templates.args.1` i `head_templates.args.2`

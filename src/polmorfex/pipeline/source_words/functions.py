@@ -36,7 +36,9 @@ from polmorfex.pipeline.sample_words import (
 from polmorfex.pipeline.singleton_lists import (
     DEFER_METADATA_COLUMNS,
     DEFERRED_DIRNAME,
+    MISSING_REQUIRED_REASON,
     MULTI_ELEMENT_REASON,
+    REQUIRED_COLUMNS_KEY,
     SPARSE_COLUMN_REASON,
     SPARSE_COLUMNS_KEY,
     UNWRAPPED_LISTS_KEY,
@@ -44,6 +46,8 @@ from polmorfex.pipeline.singleton_lists import (
     drop_columns,
     expand_columns,
     filter_unwrapped_objects,
+    missing_required_hits,
+    required_columns_for,
     singleton_columns_for,
     sparse_columns_for,
     sparse_hits,
@@ -214,6 +218,7 @@ class TableWriters:
     unwrapped: tuple[str, ...]
     unwrapped_objs: dict[str, tuple[str, ...]]
     sparse: tuple[str, ...]
+    required: tuple[str, ...]
     public: bool
     active: dict[str, SampledTsvWriter]
     deferred: dict[str, SampledTsvWriter]
@@ -234,6 +239,9 @@ class TableWriters:
         sparse_cols = sparse_hits(processed, self.sparse)
         if sparse_cols:
             return row, SPARSE_COLUMN_REASON, sparse_cols
+        missing_cols = missing_required_hits(processed, self.required)
+        if missing_cols:
+            return row, MISSING_REQUIRED_REASON, missing_cols
         return processed, "", ()
 
     def write(
@@ -334,6 +342,7 @@ def export_table(
     expanded_columns = expand_columns(columns, unwrapped_objs)
     sparse = sparse_columns_for(source, expanded_columns)
     active_columns = drop_columns(expanded_columns, sparse)
+    required = required_columns_for(source, active_columns)
     active_json = drop_columns(
         expand_columns(json_list, unwrapped_objs), sparse
     )
@@ -350,6 +359,7 @@ def export_table(
         unwrapped=unwrapped,
         unwrapped_objs=unwrapped_objs,
         sparse=sparse,
+        required=required,
         public=public,
         active={},
         deferred={},
@@ -377,6 +387,8 @@ def export_table(
             }
         if sparse:
             summary[SPARSE_COLUMNS_KEY] = list(sparse)
+        if required:
+            summary[REQUIRED_COLUMNS_KEY] = list(required)
         if reshaped:
             summary.update(
                 filter_sparse_metadata(reshaped.describe(first), sparse)

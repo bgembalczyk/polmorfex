@@ -2,7 +2,7 @@ stage: 00b_source_words
 stats:
   per_source:
     ccpl: 780715
-    kaikki_enwiktionary: 70517
+    kaikki_enwiktionary: 67556
     kaikki_plwiktionary: 124801
     morphynet: 58711
     nkjp1m: 1215875
@@ -14,15 +14,15 @@ stats:
     unisegments_metamorphosis: 195
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 18909793
+  total_records: 18906832
   deferred_per_source:
     ccpl: 11262
-    kaikki_enwiktionary: 129659
+    kaikki_enwiktionary: 132620
     kaikki_plwiktionary: 2014
     obserwatorium_uw: 352
     plwordnet: 2462
     unisegments_metamorphosis: 5
-  total_deferred: 145754
+  total_deferred: 148715
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -57,9 +57,9 @@ tables:
   deferred/kaikki_enwiktionary/sample_records.tsv:
     path: deferred/kaikki_enwiktionary/sample_records.tsv
     storage: git
-    rows: 74
-    bytes: 304053
-    sha256: d2f66a9e339dd540c737b5268d14a77d4c809dd7aa0e12759afe49373f52d3a8
+    rows: 80
+    bytes: 304378
+    sha256: 52529285796e0d04bd2050c262254e16b4046f1b87c241257d016c9d81f0bc10
     columns:
     - categories.name
     - derived.tags
@@ -408,8 +408,8 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 66437
-    sha256: 85f4a315f9708fc83193715b91edfc5f3a1627caf7ba40c638536640fc4aa455
+    bytes: 64866
+    sha256: d5b988faaa6cd063ee02d6fc56b0f39ab8615368369f3ea2f8820e372a03ea88
     columns:
     - etymology_links
     - etymology_templates.name

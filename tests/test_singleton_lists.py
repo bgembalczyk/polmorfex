@@ -10,13 +10,17 @@ from polmorfex.pipeline.ccpl_table import SEGMENT_COLUMNS, build_token
 from polmorfex.pipeline.singleton_lists import (
     DEFER_COLUMNS_COLUMN,
     DEFER_REASON_COLUMN,
+    MISSING_REQUIRED_REASON,
     MULTI_ELEMENT_REASON,
+    REQUIRED_COLUMNS_KEY,
     SPARSE_COLUMN_REASON,
     SPARSE_COLUMNS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
     ListColumnStats,
     cell_has_non_null,
+    cell_has_value,
+    missing_required_hits,
     rewrap_cell,
     sparse_hits,
     unwrap_cell,
@@ -515,7 +519,14 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
         "senses": [
             {
                 "glosses": ["dog"],
-                "categories": [{"name": "Polish nouns", "kind": "other"}],
+                "tags": ["animate"],
+                "categories": [
+                    {
+                        "name": "Polish nouns",
+                        "kind": "other",
+                        "source": "w",
+                    }
+                ],
                 "form_of": [{"word": "pies"}],
             },
             {
@@ -608,12 +619,22 @@ def test_cell_has_non_null_and_sparse_hits() -> None:
     assert cell_has_non_null('[null,[null,"note"]]')
     assert cell_has_non_null('[null,"Yes"]')
     assert cell_has_non_null("plain")
+    assert not cell_has_value("")
+    assert not cell_has_value('""')
+    assert not cell_has_value('"   "')
+    assert not cell_has_value("[null]")
+    assert not cell_has_value("[[]]")
+    assert cell_has_value('"pl-noun"')
+    assert cell_has_value('[["Polish nouns"]]')
     row = {
         "a": "[null]",
         "b": '["Plur"]',
         "c": '["Yes"]',
     }
     assert sparse_hits(row, ("a", "b", "c")) == ("b", "c")
+    assert missing_required_hits(
+        {"a": '""', "b": '"ok"', "c": "[[]]"}, ("a", "b", "c")
+    ) == ("a", "c")
 
 
 def test_stage00b_unisegments_defers_and_drops_sparse_ud_feats(
@@ -757,6 +778,19 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
                 ],
                 "inflection_templates": [
                     {"name": "pl-decl-noun-m-anml", "args": {}}
+                ],
+                "senses": [
+                    {
+                        "glosses": ["cat"],
+                        "tags": ["masculine"],
+                        "categories": [
+                            {
+                                "name": "Polish nouns",
+                                "kind": "other",
+                                "source": "w",
+                            }
+                        ],
+                    }
                 ],
                 "dataset": "kaikki_enwiktionary",
             },
@@ -1286,3 +1320,100 @@ def test_stage00b_unwraps_new_singleton_lists_and_defers_multi(
         us_back[0].cells["annotation_json"].replace('\\"', '"')
     )
     assert restored["UD_feats"] == "Case=Nom|Number=Sing"
+
+
+def test_stage00b_kaikki_en_defers_missing_required_columns(
+    tmp_path: Path,
+) -> None:
+    """Defer Kaikki EN rows missing required values, keep columns."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+    full_sense = {
+        "glosses": ["cat"],
+        "tags": ["masculine"],
+        "categories": [
+            {"name": "Polish nouns", "kind": "other", "source": "w"}
+        ],
+    }
+    records = [
+        {
+            "word": "kot",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-anml"}}],
+            "senses": [full_sense],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "bez",
+            "head_templates": [{"name": "pl-noun", "args": {"1": ""}}],
+            "senses": [full_sense],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "pies",
+            "senses": [{"glosses": ["dog"]}],
+            "dataset": "kaikki_enwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        records,
+        json_columns=["word", "head_templates", "senses"],
+    )
+    out = tmp_path / "00b"
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    assert result.records == 1
+    assert result.deferred == TWO
+
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
+    required = [
+        "head_templates.name",
+        "head_templates.args.1",
+        "senses.glosses",
+        "senses.tags",
+        "senses.categories.name",
+        "senses.categories.kind",
+        "senses.categories.source",
+    ]
+    assert table[REQUIRED_COLUMNS_KEY] == required
+    assert set(required) <= set(table["columns"])
+    assert set(required) <= set(table["json_columns"])
+    assert table["deferred_file"]["reasons"] == {MISSING_REQUIRED_REASON: TWO}
+
+    d_lines = (
+        (out / "deferred" / "kaikki_enwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    d_hdr = d_lines[0].split("\t")
+    d_rows = [
+        dict(zip(d_hdr, ln.split("\t"), strict=True)) for ln in d_lines[1:]
+    ]
+    assert [row["word"] for row in d_rows] == ['"bez"', '"pies"']
+    assert all(
+        row[DEFER_REASON_COLUMN] == MISSING_REQUIRED_REASON for row in d_rows
+    )
+    assert d_rows[0][DEFER_COLUMNS_COLUMN] == "head_templates.args.1"
+    assert d_rows[1][DEFER_COLUMNS_COLUMN] == (
+        "head_templates.name,head_templates.args.1,senses.tags,"
+        "senses.categories.name,senses.categories.kind,"
+        "senses.categories.source"
+    )
+
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_enwiktionary",
+            summary["tables"]["kaikki_enwiktionary"],
+        ).records("records")
+    )
+    assert [json.loads(r.cells["word"]) for r in read_back] == ["kot"]

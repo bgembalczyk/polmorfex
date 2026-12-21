@@ -172,6 +172,13 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   `inflection_templates.args.*`, `forms.raw_tags` oraz
   `senses.categories.parents`, `senses.topics`, `senses.qualifier`,
   `senses.form_of.extra`, `senses.raw_tags` i `senses.senseid`.
+  Dodatkowo w `kaikki_enwiktionary` wiersze bez wypełnionej choćby jednej
+  z siedmiu wymaganych kolumn (`head_templates.name`,
+  `head_templates.args.1`, `senses.glosses`, `senses.tags`,
+  `senses.categories.name`, `senses.categories.kind`,
+  `senses.categories.source`; `required_columns` w `SUMMARY.yaml`)
+  trafiają do `deferred/` (`missing_required_column`), a same kolumny
+  pozostają w tabeli aktywnej.
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
   (`normalize-sources`, alias `stage00c`): osobny `entries.parquet` dla
   każdego źródła, przed scalaniem i filtrowaniem słów. Zachowuje formę,

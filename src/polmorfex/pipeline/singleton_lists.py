@@ -28,6 +28,7 @@ from polmorfex.pipeline.lifted_tables.join import join_object
 from polmorfex.pipeline.lifted_tables.kaikki_keys import (
     KAIKKI_EN_HEAD_TEMPLATE_ARGS,
     KAIKKI_EN_INFLECTION_TEMPLATE_ARGS,
+    KAIKKI_EN_REQUIRED_COLUMNS,
     KAIKKI_EN_SPARSE_COLUMNS,
     KAIKKI_PL_SPARSE_COLUMNS,
 )
@@ -40,11 +41,13 @@ DEFERRED_DIRNAME = "deferred"
 UNWRAPPED_LISTS_KEY = "unwrapped_lists"
 UNWRAPPED_OBJECTS_KEY = "unwrapped_objects"
 SPARSE_COLUMNS_KEY = "dropped_sparse_columns"
+REQUIRED_COLUMNS_KEY = "required_columns"
 DEFER_REASON_COLUMN = "defer_reason"
 DEFER_COLUMNS_COLUMN = "defer_columns"
 DEFER_METADATA_COLUMNS = (DEFER_REASON_COLUMN, DEFER_COLUMNS_COLUMN)
 MULTI_ELEMENT_REASON = "multi_element_list"
 SPARSE_COLUMN_REASON = "sparse_column"
+MISSING_REQUIRED_REASON = "missing_required_column"
 SINGLETON_THRESHOLD = 0.01
 SPARSE_NULL_THRESHOLD = 0.99
 
@@ -102,6 +105,13 @@ SPARSE_COLUMNS: dict[str, tuple[str, ...]] = {
         f"record.children.attributes.{PLWN_DC}relation",
     ),
     "unisegments_metamorphosis": UNISEGMENTS_SPARSE,
+}
+
+# Columns that must be populated in active tables; rows missing a
+# meaningful value move to ``deferred/``, while the columns stay in
+# active tables.
+REQUIRED_COLUMNS: dict[str, tuple[str, ...]] = {
+    "kaikki_enwiktionary": KAIKKI_EN_REQUIRED_COLUMNS,
 }
 
 # Unwrapped singleton-list columns that become single JSON objects and
@@ -170,6 +180,17 @@ def sparse_columns_for(source: str, columns: Sequence[str]) -> tuple[str, ...]:
     return tuple(name for name in configured if name in present)
 
 
+def required_columns_for(
+    source: str, columns: Sequence[str]
+) -> tuple[str, ...]:
+    """Return configured required columns present in ``columns``."""
+    configured = REQUIRED_COLUMNS.get(source, ())
+    if not configured:
+        return ()
+    present = set(columns)
+    return tuple(name for name in configured if name in present)
+
+
 def _has_non_null(value: object) -> bool:
     """Return whether nested JSON ``value`` has any non-null scalar."""
     if value is None:
@@ -178,6 +199,19 @@ def _has_non_null(value: object) -> bool:
         return any(_has_non_null(item) for item in value)
     if isinstance(value, dict):
         return any(_has_non_null(item) for item in value.values())
+    return True
+
+
+def _has_value(value: object) -> bool:
+    """Return whether nested JSON ``value`` has a non-blank scalar."""
+    if value is None:
+        return False
+    if isinstance(value, str):
+        return bool(value.strip())
+    if isinstance(value, list):
+        return any(_has_value(item) for item in value)
+    if isinstance(value, dict):
+        return any(_has_value(item) for item in value.values())
     return True
 
 
@@ -192,6 +226,17 @@ def cell_has_non_null(cell: str) -> bool:
     return _has_non_null(value)
 
 
+def cell_has_value(cell: str) -> bool:
+    """Return whether ``cell`` holds any non-null, non-blank value."""
+    if not cell or cell in {"null", '""', "[]", "[null]", "{}", "[[]]"}:
+        return False
+    try:
+        value = json.loads(cell)
+    except json.JSONDecodeError:
+        return bool(cell.strip())
+    return _has_value(value)
+
+
 def sparse_hits(
     row: Mapping[str, str], columns: Sequence[str]
 ) -> tuple[str, ...]:
@@ -199,6 +244,15 @@ def sparse_hits(
     if not columns:
         return ()
     return tuple(col for col in columns if cell_has_non_null(row[col]))
+
+
+def missing_required_hits(
+    row: Mapping[str, str], columns: Sequence[str]
+) -> tuple[str, ...]:
+    """Return required ``columns`` of ``row`` lacking a value."""
+    if not columns:
+        return ()
+    return tuple(col for col in columns if not cell_has_value(row[col]))
 
 
 def drop_columns(columns: Sequence[str], dropped: Sequence[str]) -> list[str]:
