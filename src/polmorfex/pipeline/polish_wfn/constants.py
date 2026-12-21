@@ -6,9 +6,6 @@ AFFIX_LISTS = (
 )
 
 
-MEMBER = "polish-wfn-0.5/polish-wfn.tsv"
-
-
 COLUMNS = 5
 
 

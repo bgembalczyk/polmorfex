@@ -11,7 +11,6 @@ MorphyNet annotations always win. Everything else is deferred.
 from polmorfex.pipeline.polish_wfn.constants import (
     AFFIX_LISTS,
     COLUMNS,
-    MEMBER,
     MIN_PL_ONLY_LENGTH,
     NEGATION,
     UNKNOWN_POS,
@@ -29,7 +28,6 @@ from polmorfex.pipeline.types import Derivations
 __all__ = [
     "AFFIX_LISTS",
     "COLUMNS",
-    "MEMBER",
     "MIN_PL_ONLY_LENGTH",
     "NEGATION",
     "UNKNOWN_POS",

@@ -14,6 +14,7 @@ from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.pipeline.relation_partition import DerivMeta
 from polmorfex.readers import declared_files
+from polmorfex.readers.lexical import WFN_MEMBER
 from polmorfex.sources import find_manifest
 
 if TYPE_CHECKING:
@@ -25,7 +26,6 @@ if TYPE_CHECKING:
 from polmorfex.pipeline.polish_wfn.constants import (
     AFFIX_LISTS,
     COLUMNS,
-    MEMBER,
     MIN_PL_ONLY_LENGTH,
     NEGATION,
     UNKNOWN_POS,
@@ -89,7 +89,7 @@ def read_links(path: Path) -> Iterator[Pair]:
     """Yield ``(word, base_lemma)`` for every node with a parent."""
     words: dict[str, str] = {}
     links: list[tuple[str, str]] = []
-    with zipfile.ZipFile(path) as archive, archive.open(MEMBER) as raw:
+    with zipfile.ZipFile(path) as archive, archive.open(WFN_MEMBER) as raw:
         lines = io.TextIOWrapper(raw, encoding="utf-8")
         for number, line in enumerate(lines, start=1):
             parts = split_tsv_line(line)

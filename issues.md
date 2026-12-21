@@ -2950,7 +2950,7 @@ importują ją ze wspólnego modułu, a `tests/test_bucket_spill.py` z
 
 ### REF-135 — wspólna ścieżka archiwum Polish WFN
 
-- [ ] Zastąpić `MEMBER` z `pipeline/polish_wfn/constants.py` i
+- [x] Zastąpić `MEMBER` z `pipeline/polish_wfn/constants.py` i
   `WFN_MEMBER` z `readers/lexical/constants.py` jedną definicją.
 
 Wartość to `polish-wfn-0.5/polish-wfn.tsv`. Wspólną nazwą powinno być
@@ -2958,6 +2958,16 @@ Wartość to `polish-wfn-0.5/polish-wfn.tsv`. Wspólną nazwą powinno być
 definicję w `readers/lexical/constants.py`, jeśli wszystkie zastosowania
 mogą korzystać z niej zgodnie z kierunkiem zależności. Uwzględnić czytnik
 Polish WFN, eksport 00a, etap 02 i publiczne re-eksporty.
+
+Wykonano 2026-12-21: jedyną definicją pozostało `WFN_MEMBER` w
+`readers/lexical/constants.py` (kierunek zależności zachowany — `pipeline`
+importuje `readers.lexical`, a eksport 00a korzystał z niej już wcześniej).
+`MEMBER` usunięto z `pipeline/polish_wfn/constants.py` i z re-eksportów
+pakietu (brak zewnętrznych użytkowników); etap 02
+(`pipeline/polish_wfn/functions.py`) importuje `WFN_MEMBER` z
+`polmorfex.readers.lexical`. Czytnik, eksport 00a i testy bez zmian.
+Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+`pytest` (406 testów), `polmorfex --help` — bez błędów.
 
 ### REF-136 — wspólne stałe przestrzeni nazw XML
 
