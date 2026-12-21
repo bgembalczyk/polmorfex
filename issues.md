@@ -2438,7 +2438,7 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-63 — `ChainConfig`
 
-- [ ] Rozszerzyć klasę `ChainConfig` w
+- [x] Rozszerzyć klasę `ChainConfig` w
   `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
 
 Zależności — REF-61.

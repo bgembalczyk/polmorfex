@@ -7,7 +7,7 @@ from polmorfex.pipeline.compound_detection import (
     ChainConfig,
     CompoundDetectionOptions,
     detect_compounds,
-    find_filtered_chain,
+    pick_longer,
 )
 
 if TYPE_CHECKING:
@@ -149,7 +149,7 @@ def test_detect_compounds_filters_false_positives_and_splits_interfixes(
     assert result.compounds == {"o": 2, "other": 1}
 
 
-def test_find_filtered_chain_long_multi_part_and_no_interfix() -> None:
+def test_find_chain_long_multi_part_and_no_interfix() -> None:
     """Long compounds resolve cleanly; absent interfixes return None."""
     stems = frozenset({"auto", "moto", "term", "radio", "metr"})
     cfg = ChainConfig(
@@ -167,7 +167,7 @@ def test_find_filtered_chain_long_multi_part_and_no_interfix() -> None:
         suf_at={},
         direct_cuts=(),
     )
-    assert find_filtered_chain(word, bounds, {}, cfg) == (
+    assert cfg.find_chain(word, bounds, {}) == (
         0,
         len(word),
         ("auto", "o", "moto", "o", "term", "o", "radio", "o", "metr"),
@@ -180,4 +180,16 @@ def test_find_filtered_chain_long_multi_part_and_no_interfix() -> None:
         suf_at={},
         direct_cuts=(),
     )
-    assert find_filtered_chain(no_o, no_o_bounds, {}, cfg) is None
+    assert cfg.find_chain(no_o, no_o_bounds, {}) is None
+
+
+def test_pick_longer_first_chain_wins_tie() -> None:
+    """The incumbent chain wins when a candidate is no longer."""
+    first = (0, 6, ("auto", "o", "metr"))
+    same_len = (0, 6, ("radi", "o", "ometr"))
+    longer = (0, 8, ("auto", "o", "metr", "o"))
+    shorter = (0, 4, ("auto",))
+    assert pick_longer(None, first) == first
+    assert pick_longer(first, same_len) == first
+    assert pick_longer(first, shorter) == first
+    assert pick_longer(first, longer) == longer

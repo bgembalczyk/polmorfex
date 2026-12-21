@@ -2,10 +2,16 @@
 
 from collections import defaultdict
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 
 from polmorfex.core.constants import SAMPLE_MODULUS
-from polmorfex.core.morphology import SplitReason, split_prefix, split_suffix
+from polmorfex.core.morphology import (
+    INTERFIXES,
+    O_INTERFIX,
+    SplitReason,
+    split_prefix,
+    split_suffix,
+)
 from polmorfex.core.paths import (
     DEFAULT_COMPOUNDS_DIR,
     DEFAULT_DERIVATIONAL_SEG_DIR,
@@ -19,6 +25,7 @@ if TYPE_CHECKING:
 # Local type aliases to avoid circular imports
 if TYPE_CHECKING:
     ParentRel = tuple[str, str, str]  # base_lemma, morpheme, affix_type
+    Chain = tuple[int, int, tuple[str, ...]]  # start, end, chain parts
 
 
 @dataclass(frozen=True, slots=True)
@@ -127,6 +134,13 @@ class BoundaryAcc:
         return next_states
 
 
+def pick_longer(best: Chain | None, candidate: Chain) -> Chain:
+    """Return the longer chain; ``best`` wins a tie."""
+    if best is None or candidate[1] - candidate[0] > best[1] - best[0]:
+        return candidate
+    return best
+
+
 @dataclass(frozen=True, slots=True)
 class ChainConfig:
     """Stems and limits used to find a compound chain."""
@@ -136,6 +150,84 @@ class ChainConfig:
     continue_stems: frozenset[str]
     interfixes: tuple[str, ...]
     min_stem_length: int
+
+    def find_chain(
+        self,
+        word: str,
+        boundaries: Boundaries,
+        suf_splits: dict[str, tuple[str, str]],
+    ) -> Chain | None:
+        """Return the longest morphologically aligned interfix chain."""
+        if not self.interfixes or not any(
+            interfix in word for interfix in self.interfixes
+        ):
+            return None
+        best: Chain | None = None
+
+        def walk(start: int, at: int, parts: tuple[str, ...]) -> None:
+            nonlocal best
+            for end in range(at + self.min_stem_length, len(word) + 1):
+                seg = word[at:end]
+                if (
+                    parts
+                    and seg in self.last_stems
+                    and boundaries.valid_chain_end(
+                        start, end, (*parts, seg), suf_splits
+                    )
+                ):
+                    best = pick_longer(best, (start, end, (*parts, seg)))
+                allowed = (
+                    self.first_stems if not parts else self.continue_stems
+                )
+                if seg not in allowed:
+                    continue
+                for interfix in self.interfixes:
+                    if boundaries.interfix_allowed(word, interfix, start, end):
+                        walk(
+                            start, end + len(interfix), (*parts, seg, interfix)
+                        )
+
+        for start in sorted(boundaries.pref_ends):
+            if start < len(word):
+                walk(start, start, ())
+        return best
+
+    @classmethod
+    def for_o(
+        cls,
+        word_stems: frozenset[str],
+        o_stems: frozenset[str],
+        min_stem_length: int,
+    ) -> ChainConfig:
+        """Config for chains through the -o- interfix."""
+        return cls(
+            first_stems=o_stems,
+            last_stems=word_stems,
+            continue_stems=o_stems | word_stems,
+            interfixes=(O_INTERFIX,),
+            min_stem_length=min_stem_length,
+        )
+
+    @classmethod
+    def for_other_interfixes(
+        cls,
+        word_stems: frozenset[str],
+        min_stem_length: int,
+        zero_interfix: Literal[True, False],
+    ) -> ChainConfig:
+        """Config for chains through interfixes other than -o-."""
+        other_interfixes = tuple(
+            "" if interfix == "0" else interfix
+            for interfix in INTERFIXES
+            if interfix != O_INTERFIX and (interfix != "0" or zero_interfix)
+        )
+        return cls(
+            first_stems=word_stems,
+            last_stems=word_stems,
+            continue_stems=word_stems,
+            interfixes=other_interfixes,
+            min_stem_length=min_stem_length,
+        )
 
 
 @dataclass(frozen=True, slots=True)

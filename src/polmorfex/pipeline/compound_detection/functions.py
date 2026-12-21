@@ -14,7 +14,7 @@ from polmorfex.core.io import (
     write_summary_yaml,
     write_tsv_summary,
 )
-from polmorfex.core.morphology import INTERFIXES, MORPH_SEPARATOR, O_INTERFIX
+from polmorfex.core.morphology import MORPH_SEPARATOR, O_INTERFIX
 from polmorfex.core.paths import (
     COMPOUNDS_DIRNAME,
     COMPOUNDS_O_FILENAME,
@@ -101,53 +101,6 @@ def read_prefix_suffix_splits(
     return count
 
 
-def pick_longer(best: Chain | None, candidate: Chain) -> Chain:
-    """Return the longer chain; ``best`` wins a tie."""
-    if best is None or candidate[1] - candidate[0] > best[1] - best[0]:
-        return candidate
-    return best
-
-
-def find_filtered_chain(
-    word: str,
-    boundaries: Boundaries,
-    suf_splits: dict[str, tuple[str, str]],
-    config: ChainConfig,
-) -> Chain | None:
-    """Return the longest morphologically aligned interfix chain."""
-    if not config.interfixes or not any(
-        interfix in word for interfix in config.interfixes
-    ):
-        return None
-    best: Chain | None = None
-
-    def walk(start: int, at: int, parts: tuple[str, ...]) -> None:
-        nonlocal best
-        for end in range(at + config.min_stem_length, len(word) + 1):
-            seg = word[at:end]
-            if (
-                parts
-                and seg in config.last_stems
-                and boundaries.valid_chain_end(
-                    start, end, (*parts, seg), suf_splits
-                )
-            ):
-                best = pick_longer(best, (start, end, (*parts, seg)))
-            allowed = (
-                config.first_stems if not parts else config.continue_stems
-            )
-            if seg not in allowed:
-                continue
-            for interfix in config.interfixes:
-                if boundaries.interfix_allowed(word, interfix, start, end):
-                    walk(start, end + len(interfix), (*parts, seg, interfix))
-
-    for start in sorted(boundaries.pref_ends):
-        if start < len(word):
-            walk(start, start, ())
-    return best
-
-
 def format_compound_row(word: str, match: Chain) -> str:
     """Format the TSV row of a compound ``match``."""
     start, end, parts = match
@@ -231,27 +184,13 @@ def build_chain_configs(
     min_stem_length: int,
     zero_interfix: Literal[True, False],
 ) -> tuple[ChainConfig, ChainConfig]:
-    """Build ChainConfig for -o- and other interfixes."""
-    other_interfixes = tuple(
-        "" if interfix == "0" else interfix
-        for interfix in INTERFIXES
-        if interfix != O_INTERFIX and (interfix != "0" or zero_interfix)
+    """Prepare the -o- config and the remaining-interfix config."""
+    return (
+        ChainConfig.for_o(word_stems, o_stems, min_stem_length),
+        ChainConfig.for_other_interfixes(
+            word_stems, min_stem_length, zero_interfix
+        ),
     )
-    cfg_o = ChainConfig(
-        first_stems=o_stems,
-        last_stems=word_stems,
-        continue_stems=o_stems | word_stems,
-        interfixes=(O_INTERFIX,),
-        min_stem_length=min_stem_length,
-    )
-    cfg_other = ChainConfig(
-        first_stems=word_stems,
-        last_stems=word_stems,
-        continue_stems=word_stems,
-        interfixes=other_interfixes,
-        min_stem_length=min_stem_length,
-    )
-    return cfg_o, cfg_other
 
 
 def process_word_for_compounds(
@@ -264,8 +203,8 @@ def process_word_for_compounds(
     """Process a single word and return compound rows if found."""
     cfg_o, cfg_other = configs
     sources = format_sources(mask)
-    match_o = find_filtered_chain(word, boundaries, suf_splits, cfg_o)
-    match_other = find_filtered_chain(word, boundaries, suf_splits, cfg_other)
+    match_o = cfg_o.find_chain(word, boundaries, suf_splits)
+    match_other = cfg_other.find_chain(word, boundaries, suf_splits)
 
     row_o = None
     row_other = None
