@@ -1518,6 +1518,90 @@ Analiza (stan `HEAD` po `cb726d8`):
   `pytest` oraz pełny `pre-commit run --all-files` (w tym kontrola
   `python tests naming`).
 
+### REF-223 — wydzielić klasy z metodami z 11 plików `dataclasses.py` / `data_classes.py` do osobnych modułów
+
+- [ ] Wydzielić wskazane klasy (wszystkie klasy z metodami, po jednej
+  klasie na plik `snake_case.py` w ramach tego samego pakietu, z zachowaniem
+  re-eksportów w `__init__.py` i zaktualizowaniem importów) z poniższych
+  11 plików:
+  - `src/polmorfex/pipeline/words/dataclasses.py` → `MergedWords`
+  - `src/polmorfex/pipeline/word_relations/dataclasses.py` →
+    `PairAccumulator`, `WordRelationsResult`, `RunSummary`
+  - `src/polmorfex/pipeline/runner/dataclasses.py` → `PipelineResult`
+  - `src/polmorfex/pipeline/relation_tables/data_classes.py` →
+    `WrittenRelationTables`, `PairAnnotations`
+  - `src/polmorfex/pipeline/relation_partition/dataclasses.py` →
+    `PartitionedRelations`, `QualifiedSplit`
+  - `src/polmorfex/pipeline/morph_stats/dataclasses.py` → `BaseMorphStats`,
+    `CliticStats`, `EndingStats`, `InterfixStats`, `PrefixStats`,
+    `RecordContext`, `SeparatorStats`, `StemStats`, `SuffixStats`,
+    `WordRecord`, `RoleStats`, `CoverageCounters`
+  - `src/polmorfex/pipeline/morph_inventory/dataclasses.py` → `StreamAudit`
+  - `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py` →
+    `BuildCounters`, `InflectionInputs`, `OutputTables`,
+    `ProcessingContext`, `InflectionalSegmentationResult`
+  - `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py` →
+    `Pair`, `CutSets`, `SortedOutputs`, `SortContext`, `DeferredSummaries`,
+    `SegmentationCounts`, `SegmentationContext`,
+    `DerivationalSegmentationResult`
+  - `src/polmorfex/pipeline/compound_detection/dataclasses.py` →
+    `Boundaries`, `BoundaryAcc`, `ChainConfig`, `CompoundDetectionResult`,
+    `WordIndex`, `CompoundPaths`, `MorphologyData`, `CompoundRows`
+  - `src/polmorfex/sources/dataclasses.py` → `SourceFile`, `SourceManifest`
+
+Analiza (stan `HEAD` `4e2140d`):
+
+- Wspólna reguła: w każdym z 11 plików wskazano dokładnie wszystkie klasy
+  posiadające metody (`>= 1` metody), pozostawiając w `dataclasses.py`
+  wyłącznie czyste rekordy danych (DTO bez metod). Łącznie **43 klasy** do
+  wydzielenia:
+
+| Plik źródłowy | Wydzielane klasy | Pozostaje w `dataclasses.py` | Uwagi |
+| --- | --- | --- | --- |
+| `pipeline/words/dataclasses.py` | `MergedWords` | `WordsOptions`, `WordsResult` | — |
+| `pipeline/word_relations/dataclasses.py` | `PairAccumulator`, `WordRelationsResult`, `RunSummary` | `WordRelationsOptions`, `UnifiedWorkerChunk` | Powiązane z `REF-210`. |
+| `pipeline/runner/dataclasses.py` | `PipelineResult` | `PipelineOptions` | Powiązane z `REF-203` (przeniesienie `StageSpec`). |
+| `pipeline/relation_tables/data_classes.py` | `WrittenRelationTables`, `PairAnnotations` | *(pusty)* | Po wydzieleniu usunąć `data_classes.py`. Powiązane z `REF-198` i `REF-199`. |
+| `pipeline/relation_partition/dataclasses.py` | `PartitionedRelations`, `QualifiedSplit` | *(pusty)* | Przenieść też pomocniczą `qualifier_bucket` (do `qualified_split.py` lub `functions.py`) i usunąć `dataclasses.py`. Powiązane z `REF-196`. |
+| `pipeline/morph_stats/dataclasses.py` | 12 klas (`BaseMorphStats`, `CliticStats`, `EndingStats`, `InterfixStats`, `PrefixStats`, `RecordContext`, `SeparatorStats`, `StemStats`, `SuffixStats`, `WordRecord`, `RoleStats`, `CoverageCounters`) | `DerivPosIndex`, `DerivationalSplits`, `MorphPiece`, `TypedSpan`, `WrittenMorphTables` | 7 klas `*_stats.py` dziedziczy z `BaseMorphStats` (brak cykli po wydzieleniu `base_morph_stats.py`). |
+| `pipeline/morph_inventory/dataclasses.py` | `StreamAudit` | `InflSegRow`, `MorphInventoryOptions`, `MorphInventoryResult`, `UpstreamContext` | Powiązane z `REF-188` i `REF-33` (`EXAMPLE_LIMIT`). |
+| `pipeline/inflectional_segmentation/dataclasses.py` | `BuildCounters`, `InflectionInputs`, `OutputTables`, `ProcessingContext`, `InflectionalSegmentationResult` | `InflectionRules`, `PairClassification`, `IdentityClassification`, `InflectionalSegmentationOptions` | Powiązane z `REF-182` i `REF-183`. |
+| `pipeline/derivational_segmentation/dataclasses.py` | `Pair`, `CutSets`, `SortedOutputs`, `SortContext`, `DeferredSummaries`, `SegmentationCounts`, `SegmentationContext`, `DerivationalSegmentationResult` | `DerivationalSegmentationOptions` | — |
+| `pipeline/compound_detection/dataclasses.py` | `Boundaries`, `BoundaryAcc`, `ChainConfig`, `CompoundDetectionResult`, `WordIndex`, `CompoundPaths`, `MorphologyData`, `CompoundRows` | `CompoundDetectionOptions` | Przenieść `build_chain_configs` (obok `ChainConfig` lub do `functions.py`); `pick_longer` osobno w `REF-180`. |
+| `sources/dataclasses.py` | `SourceFile`, `SourceManifest` | `SyncResult` | Przenieść `_parse_optional_metadata` do `source_file.py`; zachować brak cykli z `sources/manifest.py` i `sources/download.py`. |
+
+- Związek z innymi zadaniami:
+  - Wykonywać spójnie z `REF-179` (schemat zależności modułów), `REF-180`,
+    `REF-182`, `REF-183`, `REF-188`, `REF-196`, `REF-198`, `REF-199`,
+    `REF-203`, `REF-210`.
+  - Sprawdzić `CODE_GROUPS` w `pipeline/run_manifest/constants.py` —
+    wszystkie 10 pakietów `pipeline/` są już katalogami (hashowanymi
+    rekurencyjnie), więc nowe pliki wewnątrz pakietów zostaną objęte
+    automatycznie.
+- Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `pytest` oraz sprawdzenie braku importów cyklicznych.
+
+### REF-224 — zmienić nazwę `pipeline/word_extraction/dataclasses.py` na `record.py`
+
+- [ ] Zmienić nazwę pliku
+  `src/polmorfex/pipeline/word_extraction/dataclasses.py` na
+  `src/polmorfex/pipeline/word_extraction/record.py` i zaktualizować
+  importy.
+
+Analiza (stan `HEAD` `4e2140d`):
+
+- `src/polmorfex/pipeline/word_extraction/dataclasses.py` (38 linii)
+  zawiera wyłącznie jedną klasę `Record` z 2 metodami (spójne z `REF-223`,
+  gdzie każda klasa z metodami ma własny plik `snake_case.py`).
+- Obecni wywołujący (5 plików, wyłącznie w pakiecie `word_extraction/`):
+  - `src/polmorfex/pipeline/word_extraction/__init__.py:19`,
+  - `src/polmorfex/pipeline/word_extraction/korba.py:23`,
+  - `src/polmorfex/pipeline/word_extraction/raw_records.py:21`,
+  - `src/polmorfex/pipeline/word_extraction/raw_source.py:6`,
+  - `src/polmorfex/pipeline/word_extraction/word_table.py:16`.
+- Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `pytest`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
