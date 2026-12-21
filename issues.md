@@ -1915,8 +1915,13 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-37 — `PartitionedRelations`
 
-- [ ] Rozszerzyć klasę `PartitionedRelations` w
-  `src/polmorfex/pipeline/relation_partition/dataclasses.py`.
+- [x] Rozszerzyć klasę `PartitionedRelations` w
+  `src/polmorfex/pipeline/relation_partition/dataclasses.py`
+  (`build`, `related_words`, `removed_rules`;
+  `partition_word_relations` i `collect_related_words`
+  pozostają delegujące, `partition_removed_rules`
+  deleguje do `removed_rules`; algorytmy konfliktów
+  pozostają funkcjami).
 
 Zależności — REF-68.
 

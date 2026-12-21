@@ -52,8 +52,8 @@ from polmorfex.pipeline.polish_wfn import (
 )
 from polmorfex.pipeline.relation_partition import (
     DerivMeta,
+    PartitionedRelations,
     is_abbreviation_only,
-    partition_word_relations,
 )
 from polmorfex.pipeline.relation_tables import (
     PairAnnotations,
@@ -72,7 +72,6 @@ from polmorfex.pipeline.relations import dump as dump_relations
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
 
-    from polmorfex.pipeline.relation_partition import PartitionedRelations
     from polmorfex.pipeline.relation_tables import WrittenRelationTables
     from polmorfex.pipeline.relations import Relations
     from polmorfex.pipeline.types import (
@@ -358,20 +357,7 @@ def partition_removed_rules(
     part: PartitionedRelations,
 ) -> list[RemovedRule[Pair]]:
     """Describe the pairs the partition took out of the tables."""
-    return [
-        RemovedRule(
-            "nkjp1m_only_conflict",
-            "Exclude NKJP1M-only inflectional pairs conflicting with a "
-            "dictionary source on the same word.",
-            sorted(part.removed_nkjp_conflicts.items()),
-        ),
-        RemovedRule(
-            "participle_gerund_shortcut",
-            "Exclude direct verb->form participle/gerund shortcuts when an "
-            "unambiguous intermediate lemma exists in Stage 02.",
-            sorted(part.removed_participle_gerund_shortcuts.items()),
-        ),
-    ]
+    return part.removed_rules()
 
 
 def merge_rejected(
@@ -750,8 +736,8 @@ def build_word_relations(
     clean_infl, removed = filter_inflections(
         raw_infl, infl_meta, merge_rejected(rej_infl, rej_deriv)
     )
-    part = partition_word_relations(clean_infl, raw_deriv, infl_meta)
-    removed.extend(partition_removed_rules(part))
+    part = PartitionedRelations.build(clean_infl, raw_deriv, infl_meta)
+    removed.extend(part.removed_rules())
 
     public_sources = public_source_mask(opts.sources_dir)
     removed_by_rule, rule_summaries = write_removed_logs(

@@ -1,7 +1,6 @@
 """Functions of the ``relation_partition`` stage."""
 
 from collections import Counter
-from itertools import chain
 
 from polmorfex.core.morphology import (
     POLISH_VOWELS,
@@ -528,66 +527,9 @@ def partition_word_relations(
     infl_meta: dict[Pair, int] | None = None,
 ) -> PartitionedRelations:
     """Split pairs into the Stage 02 tables and queues."""
-    meta_by_pair = infl_meta if infl_meta is not None else {}
-    contemporary_infl, korba_archaic = split_korba_archaic(clean_infl)
-
-    overlap = set(contemporary_infl) & set(raw_deriv)
-    common_infl, proper_name_infl, identity_forms, identity_pos = (
-        split_contemporary_infl(contemporary_infl, overlap, meta_by_pair)
-    )
-    resolved_infl, removed_nkjp, removed_polimorf = resolve_source_conflicts(
-        common_infl
-    )
-    only_infl, multi_lemma_infl = split_by_lemma_count(resolved_infl)
-
-    only_deriv, ambiguous, deferred_morph, deferred_pos = (
-        partition_derivations(
-            contemporary_infl, raw_deriv, overlap, meta_by_pair
-        )
-    )
-
-    active_links = set(only_infl) | set(only_deriv) | set(ambiguous)
-    qual, multi_lemma_infl, removed_shortcuts = promote_multi_lemma_infl(
-        only_infl, multi_lemma_infl, active_links, meta_by_pair
-    )
-    active_proper_infl, deferred_proper_infl = split_proper_names(
-        proper_name_infl, only_infl
-    )
-
-    return PartitionedRelations(
-        inflections=only_infl,
-        proper_name_inflections=active_proper_infl,
-        identity_forms=identity_forms,
-        identity_pos=identity_pos,
-        derivations=only_deriv,
-        ambiguous=ambiguous,
-        deferred_morph=deferred_morph,
-        deferred_pos=deferred_pos,
-        deferred_proper_name_infl=deferred_proper_infl,
-        deferred_archaic_infl={**qual.archaic, **korba_archaic},
-        deferred_dialect_infl=qual.dialect,
-        deferred_rare_infl=qual.rare,
-        deferred_polimorf_conflicts=removed_polimorf,
-        deferred_multi_lemma_infl=multi_lemma_infl,
-        removed_nkjp_conflicts=removed_nkjp,
-        removed_participle_gerund_shortcuts=removed_shortcuts,
-    )
+    return PartitionedRelations.build(clean_infl, raw_deriv, infl_meta)
 
 
 def collect_related_words(part: PartitionedRelations) -> set[str]:
     """Return words taking part in any non-identity relation."""
-    pairs = chain(
-        part.inflections,
-        part.proper_name_inflections,
-        part.deferred_proper_name_infl,
-        part.deferred_archaic_infl,
-        part.deferred_dialect_infl,
-        part.deferred_rare_infl,
-        part.deferred_polimorf_conflicts,
-        part.deferred_multi_lemma_infl,
-        part.derivations,
-        part.ambiguous,
-        (row.pair for row in part.deferred_morph),
-        (row.pair for row in part.deferred_pos),
-    )
-    return set(chain.from_iterable(pairs))
+    return part.related_words()

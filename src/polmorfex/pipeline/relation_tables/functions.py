@@ -28,7 +28,6 @@ from polmorfex.core.source_flags import (
     format_sources,
     source_names,
 )
-from polmorfex.pipeline.relation_partition import collect_related_words
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -193,7 +192,7 @@ def write_identity_forms_table(
                 sampled=in_canary_sample(word, modulus),
             )
     info = table_info(path, table.rows)
-    related = len(forms.keys() & collect_related_words(part))
+    related = len(forms.keys() & part.related_words())
     return info, {
         **table.summary(output_dir),
         "isolated_without_other_relations": info.rows - related,
