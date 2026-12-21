@@ -32,6 +32,7 @@ if TYPE_CHECKING:
 
     from polmorfex.core.io import TableInfo
     from polmorfex.core.source_flags import SourceFlag
+    from polmorfex.pipeline.relations import Relations
     from polmorfex.pipeline.types import WorkerOutput
     from polmorfex.readers import Entry, RichRecord
 
@@ -170,6 +171,24 @@ class RunSummary:
     relations: dict[str, object]
     elapsed_seconds: float
     workers: int
+
+    @classmethod
+    def from_run(
+        cls,
+        summary_path: Path,
+        removed_by_rule: dict[str, int],
+        relations: Relations,
+        elapsed_seconds: float,
+        workers: int,
+    ) -> RunSummary:
+        """Assemble the summary from the results of a stage run."""
+        return cls(
+            summary_path=summary_path,
+            removed_by_rule=removed_by_rule,
+            relations=relations.stats,
+            elapsed_seconds=elapsed_seconds,
+            workers=workers,
+        )
 
 
 @dataclass(frozen=True, slots=True)

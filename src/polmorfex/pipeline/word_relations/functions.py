@@ -764,10 +764,10 @@ def build_word_relations(
     )
     return word_relations_result(
         written,
-        RunSummary(
+        RunSummary.from_run(
             summary_path,
             removed_by_rule,
-            relations.stats,
+            relations,
             round(time.perf_counter() - t0, 2),
             count,
         ),

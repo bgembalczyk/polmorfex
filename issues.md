@@ -2610,8 +2610,9 @@ Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relat
 
 ### REF-72 — `RunSummary`
 
-- [ ] Rozszerzyć klasę `RunSummary` w
-  `src/polmorfex/pipeline/word_relations/dataclasses.py`.
+- [x] Rozszerzyć klasę `RunSummary` w
+  `src/polmorfex/pipeline/word_relations/dataclasses.py`
+  (`from_run`; `build_word_relations` przepięte na fabrykę).
 
 Zależności — REF-71.
 
