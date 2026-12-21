@@ -3079,3 +3079,81 @@ def test_stage00b_kaikki_pl_strips_technical_categories(
         {"name": "Ssaki", "kind": "other", "source": "w"}
     ]
     assert json.loads(read_back[1].cells["senses"])[0]["categories"] == []
+
+
+def test_stage00b_kaikki_pl_normalizes_forms_tags_dictionary(
+    tmp_path: Path,
+) -> None:
+    """Normalize Kaikki PL ``forms.tags`` into a lookup TSV."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_plwiktionary")
+    records: list[dict[str, Any]] = [
+        {
+            "word": "kot",
+            "pos": "noun",
+            "pos_title": "rzeczownik",
+            "forms": [
+                {"form": "kota", "tags": ["genitive"], "sense_index": "1.1"},
+                {"form": "koty", "tags": ["plural"], "sense_index": "1.1"},
+            ],
+            "senses": [{"glosses": ["zwierzę"], "sense_index": "1.1"}],
+            "dataset": "kaikki_plwiktionary",
+        },
+        {
+            "word": "pies",
+            "pos": "noun",
+            "pos_title": "rzeczownik",
+            "forms": [
+                {"form": "psa", "tags": ["genitive"], "sense_index": "1.1"},
+                {"form": "psa", "tags": ["genitive"], "sense_index": "1.1"},
+                {"form": "psy", "tags": ["plural"], "sense_index": "1.1"},
+            ],
+            "senses": [{"glosses": ["zwierzę"], "sense_index": "1.1"}],
+            "dataset": "kaikki_plwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_plwiktionary",
+        "pl.jsonl.gz",
+        records,
+        json_columns=["word", "pos", "pos_title", "forms", "senses"],
+    )
+    out = tmp_path / "00b"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_plwiktionary",),
+        )
+    )
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
+    dict_meta = table[DICTIONARY_COLUMNS_KEY]["forms.tags"]
+    assert dict_meta["path"] == "kaikki_plwiktionary/forms_tags_schemas.tsv"
+    # After dedup both rows share schema 1.
+    assert dict_meta["rows"] == 1
+    assert "forms.tags" not in table["json_columns"]
+
+    lines = (
+        (out / "kaikki_plwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    hdr = lines[0].split("\t")
+    rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
+    assert [r["forms.tags"] for r in rows] == ["1", "1"]
+
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_plwiktionary",
+            summary["tables"]["kaikki_plwiktionary"],
+        ).records("records")
+    )
+    assert json.loads(read_back[0].cells["forms"]) == records[0]["forms"]
+    assert json.loads(read_back[1].cells["forms"]) == [
+        records[1]["forms"][0],
+        records[1]["forms"][2],
+    ]

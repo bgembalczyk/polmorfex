@@ -89,6 +89,12 @@ DICTIONARY_COLUMNS: dict[str, tuple[DictionaryColumnSpec, ...]] = {
             table_name="forms_tags_schemas",
         ),
     ),
+    "kaikki_plwiktionary": (
+        DictionaryColumnSpec(
+            column="forms.tags",
+            table_name="forms_tags_schemas",
+        ),
+    ),
 }
 
 # Lifted list groups whose exact duplicate items (across all active
