@@ -7,12 +7,38 @@ from typing import TYPE_CHECKING, cast
 
 import yaml
 
-from polmorfex.sources.download import latest_sha1
+from polmorfex.sources.download import compute_sha256, latest_sha1
 from polmorfex.sources.enums import SyncStatus
+from polmorfex.sources.local_fetchers import local_fetcher_for
+from polmorfex.sources.manifest_update import (
+    count_and_validate_jsonl,
+    update_manifest_file_entry,
+    validate_ratchet,
+)
 from polmorfex.sources.source_error import SourceError
 
 if TYPE_CHECKING:
     from polmorfex.sources.types import StorageMode
+
+
+def _parse_optional_metadata(
+    entry: dict[object, object],
+) -> tuple[int | None, tuple[str, ...]]:
+    """Extract optional ``stats.rows`` and ``columns`` from an entry."""
+    expected_rows: int | None = None
+    raw_stats = entry.get("stats")
+    if isinstance(raw_stats, dict):
+        raw_rows = raw_stats.get("rows")
+        if isinstance(raw_rows, int) and not isinstance(raw_rows, bool):
+            expected_rows = raw_rows
+
+    columns: tuple[str, ...] = ()
+    raw_columns = entry.get("columns")
+    if isinstance(raw_columns, list) and all(
+        isinstance(col, str) for col in raw_columns
+    ):
+        columns = tuple(raw_columns)
+    return expected_rows, columns
 
 
 @dataclass(frozen=True, slots=True)
@@ -24,6 +50,8 @@ class SourceFile:
     storage: StorageMode = "git"
     url: str | None = None
     expected_bytes: int | None = None
+    expected_rows: int | None = None
+    columns: tuple[str, ...] = ()
     sha1sums_url: str | None = None
     # The part of a dataset the file holds, e.g. ``train``.
     split: str = ""
@@ -75,12 +103,16 @@ class SourceFile:
             msg = f"Invalid 'split' for '{path}' in {ctx}"
             raise SourceError(msg)
 
+        expected_rows, columns = _parse_optional_metadata(entry)
+
         return cls(
             path=path,
             sha256=sha256,
             storage=storage,
             url=url,
             expected_bytes=expected_bytes,
+            expected_rows=expected_rows,
+            columns=columns,
             sha1sums_url=sha1sums_url,
             split=raw_split,
         )
@@ -223,17 +255,67 @@ class SourceManifest:
             raise ValueError(msg)
         return paths
 
+    def sync_local_file(
+        self,
+        item: SourceFile,
+        downloads_dir: Path,
+        algorithm: str,
+        digest: str,
+        *,
+        allow_shrink: bool,
+    ) -> SyncStatus:
+        """Fetch or build a ``storage: local`` file with ratchet."""
+        target = self.resolve_file(item, downloads_dir)
+        fetcher = local_fetcher_for(self.source_id, item.path)
+        if item.is_valid(target, algorithm, digest):
+            return SyncStatus.CACHED if fetcher is not None else SyncStatus.OK
+        if fetcher is None:
+            return (
+                SyncStatus.LOCAL_MISSING
+                if not target.exists()
+                else SyncStatus.LOCAL_MISMATCH
+            )
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=target.parent) as temporary:
+            part_path = Path(temporary) / target.name
+            fetcher.build(self, item, downloads_dir, part_path)
+            if not fetcher.ratchet:
+                item.verify(part_path, algorithm, digest)
+                part_path.replace(target)
+                return SyncStatus.DOWNLOADED
+            actual_rows = count_and_validate_jsonl(part_path, item.columns)
+            validate_ratchet(
+                source_id=self.source_id,
+                item_path=item.path,
+                actual_rows=actual_rows,
+                expected_rows=item.expected_rows,
+                allow_shrink=allow_shrink,
+            )
+            matched = item.is_valid(part_path, algorithm, digest)
+            actual_sha256 = compute_sha256(part_path)
+            actual_bytes = part_path.stat().st_size
+            part_path.replace(target)
+        if matched:
+            return SyncStatus.DOWNLOADED
+        update_manifest_file_entry(
+            self.manifest_path,
+            item.path,
+            sha256=actual_sha256,
+            size_bytes=actual_bytes,
+            rows=actual_rows,
+        )
+        return SyncStatus.UPDATED
+
     def sync_file(
         self,
         item: SourceFile,
         downloads_dir: Path,
         *,
         verify_only: bool,
+        allow_shrink: bool = False,
     ) -> SyncStatus:
         """Verify one file, downloading it first if allowed."""
         target = self.resolve_file(item, downloads_dir)
-        if item.storage == "local" and not verify_only and not target.exists():
-            return SyncStatus.LOCAL_MISSING
         algorithm = "sha256"
         digest = item.sha256
         if item.sha1sums_url is not None and item.url is not None:
@@ -242,6 +324,14 @@ class SourceManifest:
         if digest is None:
             msg = f"Missing checksum for {self.source_id}/{item.path}"
             raise SourceError(msg)
+        if item.storage == "local" and not verify_only:
+            return self.sync_local_file(
+                item,
+                downloads_dir,
+                algorithm,
+                digest,
+                allow_shrink=allow_shrink,
+            )
         if item.storage != "external" or verify_only:
             item.verify(target, algorithm, digest)
             return SyncStatus.OK

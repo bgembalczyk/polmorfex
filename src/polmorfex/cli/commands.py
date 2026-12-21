@@ -46,6 +46,7 @@ def cmd_sync(args: argparse.Namespace) -> None:
         args.downloads_dir,
         source_ids=None if source_ids is None else set(source_ids),
         verify_only=args.command == "verify",
+        allow_shrink=bool(getattr(args, "allow_shrink", False)),
     )
     for result in results:
         sys.stdout.write(

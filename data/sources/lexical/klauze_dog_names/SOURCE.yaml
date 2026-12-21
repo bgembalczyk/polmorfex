@@ -36,8 +36,8 @@ files:
       pages: 16
   - path: names.tsv
     storage: local
-    sha256: ba5443c0f9f2d1bbc8d1f22570d32c55dbeb21f501d3ca3f8a02271f43802e0f
-    bytes: 5107
+    sha256: 0b05d91148ff9784e47a32ce84c2f20318120a0acd07509dd50029ddbfebf0a7
+    bytes: 5118
     kind: name_list
     format: tsv
     encoding: utf-8
@@ -48,11 +48,11 @@ notes:
     how they are formed: suffixes, suffixes for bitches, acronyms,
     clippings, ellipses, paradigmatic derivation and new meanings.
   - >-
-    names.tsv next to the download is a local transcription of those
-    lists (columns derivative, gloss, type, affix; 110 rows), made from
-    pdftotext -layout output. fetch does not create it. type follows the
-    article's sections; affix is empty where the article names none.
-    Phrases such as "lampart Bałkanów" are left out.
+    names.tsv next to the download is a local extraction of those lists
+    (columns derivative, gloss, type, affix; 110 rows), built by fetch
+    from article.pdf via pdftotext. type follows the article's sections;
+    affix is empty where the article names none. Phrases such as
+    "lampart Bałkanów" are left out.
   - >-
     The article analyses 213 names (163 formed words, 45 new meanings, 5
     phrases) and prints only examples of them.

@@ -41,7 +41,6 @@ notes:
     Used as plain text: slang entries with definitions and example
     sentences. About 17 700 words.
   - >-
-    slownik.txt next to the download was made with
-    pdftotext -enc UTF-8 -nopgbrk slownik.pdf - |
-    sed -E '/^[[:space:]]*[0-9]+[[:space:]]*$/d' > slownik.txt
-    (poppler); fetch does not create it.
+    slownik.txt next to the download is built by fetch from slownik.pdf
+    via pdftotext -enc UTF-8 -nopgbrk (poppler) with page-number lines
+    stripped.
