@@ -2478,8 +2478,11 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-81 — `DerivPosIndex`
 
-- [ ] Rozszerzyć klasę `DerivPosIndex` w
-  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+- [x] Rozszerzyć klasę `DerivPosIndex` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`
+  (`counts_for(lemmas)` przeniesiona z `MorphTableWriter._deriv_pos_counts`;
+  `load_deriv_meta` bez zmian — mapy źródłowe i docelowe współdzielone
+  z kontekstem).
 
 - `MorphTableWriter._deriv_pos_counts`
   (`morph_table_writer.py:63`) agreguje znaczniki POS
@@ -2493,8 +2496,14 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-82 — `DerivationalSplits`
 
-- [ ] Rozszerzyć klasę `DerivationalSplits` w
-  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+- [x] Rozszerzyć klasę `DerivationalSplits` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`
+  (`suffix_cut_for_word` i `build_lemma_spans` jako metody klasy,
+  obsługa złożeń w statycznej `_compound_spans`;
+  `load_derivations_and_compounds`,
+  `load_derivations_compounds_and_masks` i 03d przepięte na metody,
+  stare funkcje usunięte z `functions.py` i `__init__.py`;
+  pierwszeństwo złożeń i znane cięcia zachowane, 397 testów przechodzi).
 
 - `morph_stats/functions.py:18,66`, `suffix_cut_for_word`
   oraz `build_lemma_spans` czytają trzy mapy segmentacji.
@@ -2507,8 +2516,11 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-83 — `TypedSpan`
 
-- [ ] Rozszerzyć klasę `TypedSpan` w
-  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+- [x] Rozszerzyć klasę `TypedSpan` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`
+  (metoda `clip_to(text, propagated=...)` oblicza pojedynczy
+  `MorphPiece`; `clip_spans` w `functions.py` pozostaje pętlą
+  korzystającą z metody).
 
 - W `functions.py:106`, `clip_spans` przycina zakresy
   i tworzy dla nich pojedyncze `MorphPiece`.
@@ -2538,8 +2550,11 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-85 — `RoleStats`
 
-- [ ] Rozszerzyć klasę `RoleStats` w
-  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+- [x] Rozszerzyć klasę `RoleStats` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`
+  (metoda `inventory_summary(role_sets, base_lemmas)` liczy
+  podsumowanie inwentarza; `MorphTableWriter._build_inventory`
+  usunięty, writer przepięty na metodę).
 
 Zależności — REF-74, REF-75, REF-76, REF-77, REF-78, REF-79, REF-80.
 
@@ -2556,8 +2571,12 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-86 — `InflSegRow`
 
-- [ ] Rozszerzyć klasę `InflSegRow` w
-  `src/polmorfex/pipeline/morph_inventory/dataclasses.py`.
+- [x] Rozszerzyć klasę `InflSegRow` w
+  `src/polmorfex/pipeline/morph_inventory/dataclasses.py`
+  (fabryka-iterator `from_table` tworzy rekordy z tabel, także
+  starszych bez kolumny `clitics`; metoda `assemble_pieces`
+  składa morfy i pochodzenie z pomocą obecnych funkcji
+  kontekstu — `clip_spans` i `classify_propagated`).
 
 Zależności — REF-34, REF-83.
 

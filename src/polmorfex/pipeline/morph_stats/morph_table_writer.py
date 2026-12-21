@@ -1,6 +1,5 @@
 """The ``MorphTableWriter`` class."""
 
-from collections import Counter
 from contextlib import ExitStack
 from typing import TYPE_CHECKING
 
@@ -26,10 +25,7 @@ from polmorfex.pipeline.morph_stats.constants import (
     STEM_COLUMNS,
     SUFFIX_COLUMNS,
 )
-from polmorfex.pipeline.morph_stats.counters import (
-    format_counter,
-    format_examples,
-)
+from polmorfex.pipeline.morph_stats.counters import format_examples
 from polmorfex.pipeline.morph_stats.dataclasses import WrittenMorphTables
 from polmorfex.pipeline.morph_stats.functions import other_roles
 
@@ -60,19 +56,6 @@ class MorphTableWriter:
         self.deriv_pos = deriv_pos
         self.public_sources = public_sources
 
-    def _deriv_pos_counts(
-        self,
-        lemmas: Iterable[str],
-    ) -> tuple[str, str]:
-        src: Counter[str] = Counter()
-        tgt: Counter[str] = Counter()
-        for lemma in lemmas:
-            for tag in self.deriv_pos.source_pos.get(lemma, ()):
-                src[tag] += 1
-            for tag in self.deriv_pos.target_pos.get(lemma, ()):
-                tgt[tag] += 1
-        return format_counter(src), format_counter(tgt)
-
     def write_morph_tables(
         self,
         output_dir: Path,
@@ -97,7 +80,7 @@ class MorphTableWriter:
         tables["morph_roles"] = morph_roles
         return WrittenMorphTables(
             tables,
-            self._build_inventory(role_sets),
+            self.stats.inventory_summary(role_sets, self.base_lemmas),
             multi_role_morphs,
         )
 
@@ -142,7 +125,7 @@ class MorphTableWriter:
     ) -> dict[str, object]:
         rows = []
         for morph, st in sorted(self.stats.prefixes.items()):
-            src_pos, tgt_pos = self._deriv_pos_counts(st.deriv_lemmas)
+            src_pos, tgt_pos = self.deriv_pos.counts_for(st.deriv_lemmas)
             rows.append(
                 "\t".join(
                     (
@@ -171,7 +154,7 @@ class MorphTableWriter:
     ) -> dict[str, object]:
         rows = []
         for morph, st in sorted(self.stats.suffixes.items()):
-            src_pos, tgt_pos = self._deriv_pos_counts(st.deriv_lemmas)
+            src_pos, tgt_pos = self.deriv_pos.counts_for(st.deriv_lemmas)
             rows.append(
                 "\t".join(
                     (
@@ -368,67 +351,3 @@ class MorphTableWriter:
             TsvSampling(self.public_sources),
         )
         return summary, len(rows)
-
-    def _build_inventory(
-        self,
-        role_sets: dict[str, set[str]],
-    ) -> dict[str, object]:
-        prefix_kinds = Counter(
-            "both"
-            if st.kinds == {"derivational", "inflectional"}
-            else ",".join(sorted(st.kinds))
-            for st in self.stats.prefixes.values()
-        )
-        suffix_kinds = Counter(
-            ",".join(sorted(st.kinds)) for st in self.stats.suffixes.values()
-        )
-        all_morphs: set[str] = set()
-        for morphs in role_sets.values():
-            all_morphs.update(morphs)
-        role_counts = Counter(
-            sum(1 for role in ROLE_ORDER if morph in role_sets[role])
-            for morph in all_morphs
-        )
-        multi_role = {
-            str(count): total
-            for count, total in sorted(role_counts.items())
-            if count > 1
-        }
-        return {
-            "prefixes": {
-                "total": len(self.stats.prefixes),
-                "by_kind": dict(sorted(prefix_kinds.items())),
-            },
-            "suffixes": {
-                "total": len(self.stats.suffixes),
-                "by_kind": dict(sorted(suffix_kinds.items())),
-            },
-            "interfixes": {
-                "total": len(self.stats.interfixes),
-                "morphs": sorted(self.stats.interfixes),
-            },
-            "separators": {
-                "total": len(self.stats.separators),
-                "morphs": sorted(self.stats.separators),
-            },
-            "clitics": {
-                "total": len(self.stats.clitics),
-                "morphs": sorted(self.stats.clitics),
-            },
-            "endings": {
-                "total": len(self.stats.endings),
-                "includes_zero_ending": ZERO_ENDING in self.stats.endings,
-            },
-            "stems": {
-                "total": len(self.stats.stems),
-                "stems_that_are_base_lemmas": sum(
-                    1
-                    for morph in self.stats.stems
-                    if morph in self.base_lemmas
-                ),
-            },
-            "multi_role_morphs": {
-                "total": sum(multi_role.values()),
-                "by_role_count": multi_role,
-            },
-        }
