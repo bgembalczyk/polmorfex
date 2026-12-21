@@ -300,6 +300,15 @@ class WordRecord:
             self.tags or EMPTY_CELL,
         )
 
+    def ending_stem(self, idx: int) -> str | None:
+        """Return the morph before the ending at ``idx``, if any."""
+        if idx <= 0:
+            return None
+        prev = idx - 1
+        if prev > 0 and self.pieces[prev].role == "separator":
+            prev -= 1
+        return self.pieces[prev].morph
+
 
 @dataclass(slots=True)
 class RoleStats:

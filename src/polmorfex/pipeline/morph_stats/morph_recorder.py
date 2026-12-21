@@ -7,7 +7,6 @@ from polmorfex.core.morphology import ZERO_ENDING
 from polmorfex.pipeline.morph_stats.constants import INTERFIX_EXAMPLE_LIMIT
 from polmorfex.pipeline.morph_stats.counters import add_gram_classes
 from polmorfex.pipeline.morph_stats.dataclasses import RecordContext
-from polmorfex.pipeline.morph_stats.functions import ending_stem
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.morph_stats.dataclasses import (
@@ -60,7 +59,7 @@ class MorphRecorder:
             elif piece.role == "clitic":
                 self._record_clitic(piece, rctx)
             elif piece.role == "ending":
-                stem = ending_stem(idx, rec.pieces)
+                stem = rec.ending_stem(idx)
                 self._record_ending_occurrence(intern(piece.morph), stem, rctx)
             else:
                 self._record_stem(idx, piece, rctx)

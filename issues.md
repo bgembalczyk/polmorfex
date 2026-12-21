@@ -2839,8 +2839,11 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-84 — `WordRecord`
 
-- [ ] Rozszerzyć klasę `WordRecord` w
-  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+- [x] Rozszerzyć klasę `WordRecord` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`
+  (`ending_stem(idx)` obok metod zapisu rekordu;
+  `MorphRecorder.record` przepięte na metodę, funkcja
+  `ending_stem` usunięta z `functions.py` i `__init__.py`).
 
 - `ending_stem` (`functions.py:164`) odczytuje krotkę
   `pieces` rekordu przy indeksie końcówki. Przenieść do
