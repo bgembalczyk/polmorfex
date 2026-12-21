@@ -224,10 +224,7 @@ class MorphTableWriter:
             "\t".join(
                 (
                     morph,
-                    str(st.total_words),
-                    str(len(st.lemmas)),
-                    str(len(st.stems)),
-                    str(len(st.endings)),
+                    *st.count_columns(),
                     *st.usage_columns(),
                     format_examples(st.examples),
                 )

@@ -114,12 +114,13 @@ class MorphRecorder:
         rctx: RecordContext,
     ) -> None:
         rec = rctx.rec
-        st = self.stats.separators[intern(piece.morph)]
-        st.record_common(rctx)
-        if idx > 0:
-            st.stems.add(rec.pieces[idx - 1].morph)
-        if idx + 1 < len(rec.pieces):
-            st.endings.add(rec.pieces[idx + 1].morph)
+        prev_morph = rec.pieces[idx - 1].morph if idx > 0 else None
+        next_morph = (
+            rec.pieces[idx + 1].morph if idx + 1 < len(rec.pieces) else None
+        )
+        self.stats.separators[intern(piece.morph)].record_occurrence(
+            rctx, prev_morph=prev_morph, next_morph=next_morph
+        )
 
     def _record_clitic(
         self,

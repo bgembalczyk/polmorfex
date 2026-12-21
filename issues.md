@@ -2725,8 +2725,12 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-77 — `SeparatorStats`
 
-- [ ] Rozszerzyć klasę `SeparatorStats` w
-  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+- [x] Rozszerzyć klasę `SeparatorStats` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`
+  (`record_occurrence(rctx, *, prev_morph, next_morph)` na bazie
+  `record_common`; `count_columns` użyte w
+  `MorphTableWriter._write_separators`; recorder zostawia
+  internowanie klucza i wyznaczanie sąsiadów).
 
 Zależności — REF-40.
 
