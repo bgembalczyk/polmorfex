@@ -2043,7 +2043,7 @@ Weryfikacja — `test_sources.py`, `test_source_registry.py`, `test_word_readers
 
 ### REF-44 — `SourceInput`
 
-- [ ] Rozszerzyć klasę `SourceInput` w
+- [x] Rozszerzyć klasę `SourceInput` w
   `src/polmorfex/readers/lexical/source_input/source_input.py`.
 
 Zależności — REF-90.

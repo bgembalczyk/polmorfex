@@ -8,12 +8,16 @@ from typing import TYPE_CHECKING
 from polmorfex.readers.base import (
     Parser,
     RichRecord,
+    find_tab_data_offset,
     lines,
     plain_as_rich,
+    split_byte_ranges,
 )
+from polmorfex.readers.lexical.constants import KORBA_MORPH_SUFFIX
 from polmorfex.readers.lexical.parsers import (
     RICH_PARSERS,
     parse_korba_xml,
+    parse_tab,
 )
 
 if TYPE_CHECKING:
@@ -33,6 +37,58 @@ class SourceInput:
     path: Path
     span: tuple[int, int] | None = None
     members: tuple[str, ...] | None = None
+
+    @classmethod
+    def from_packed(
+        cls,
+        source: SourceFlag,
+        parser: Parser,
+        packed: Path,
+        chunks: int,
+    ) -> list[SourceInput]:
+        """Prefer an unpacked copy, readable in byte ranges."""
+        plain = packed.with_suffix("")
+        if plain.is_file():
+            start = find_tab_data_offset(plain) if parser is parse_tab else 0
+            return [
+                cls(source, parser, plain, span)
+                for span in split_byte_ranges(plain, start, chunks)
+            ]
+        if packed.is_file():
+            return [cls(source, parser, packed)]
+        msg = f"Neither {plain} nor {packed} exists"
+        raise FileNotFoundError(msg)
+
+    @classmethod
+    def from_zip_members(
+        cls,
+        source: SourceFlag,
+        parser: Parser,
+        archive_path: Path,
+        chunks: int,
+    ) -> list[SourceInput]:
+        """Split KORBA XML members into round-robin chunks."""
+        if not archive_path.is_file():
+            msg = f"Archive {archive_path} does not exist"
+            raise FileNotFoundError(msg)
+        with zipfile.ZipFile(archive_path) as archive:
+            members = sorted(
+                name
+                for name in archive.namelist()
+                if name.endswith(KORBA_MORPH_SUFFIX)
+            )
+        if not members:
+            msg = f"No {KORBA_MORPH_SUFFIX} files found in {archive_path}"
+            raise ValueError(msg)
+        bucket_count = max(1, min(chunks, len(members)))
+        # Round-robin distributes large and small XML files evenly.
+        buckets = [
+            tuple(members[i::bucket_count]) for i in range(bucket_count)
+        ]
+        return [
+            cls(source, parser, archive_path, members=bucket)
+            for bucket in buckets
+        ]
 
     def parse_with[T](
         self,
