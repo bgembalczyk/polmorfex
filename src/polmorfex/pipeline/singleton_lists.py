@@ -17,7 +17,11 @@ import json
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.lifted_tables.constants import PLWN_DC, SEPARATOR
+from polmorfex.pipeline.lifted_tables.constants import (
+    PLWN_DC,
+    SEPARATOR,
+    UD_FEATURES,
+)
 from polmorfex.pipeline.lifted_tables.functions import part
 from polmorfex.pipeline.lifted_tables.join import join_object
 from polmorfex.pipeline.lifted_tables.kaikki_keys import (
@@ -44,14 +48,30 @@ SINGLETON_THRESHOLD = 0.01
 SPARSE_NULL_THRESHOLD = 0.99
 
 # Columns verified on full Stage 00b data to have < 1% multi-element
-# lists among non-empty lists.
+# list rows (<= 1% for UniSegments' 2/200 clitic rows).
+UNISEGMENTS_SPARSE: tuple[str, ...] = (
+    "annotation_json.UD_feats.ConjType",
+    "annotation_json.UD_feats.Number[psor]",
+    "annotation_json.UD_feats.Poss",
+    "annotation_json.UD_feats.VerbType",
+)
 SINGLETON_LISTS: dict[str, tuple[str, ...]] = {
     "ccpl": ("lex.base", "lex.ctag"),
     "kaikki_enwiktionary": (
+        "categories.name",
         "head_templates.name",
         "head_templates.args",
         "inflection_templates.name",
         "inflection_templates.args",
+    ),
+    "kaikki_plwiktionary": (
+        "etymology_texts",
+        "raw_tags",
+    ),
+    "unisegments_metamorphosis": tuple(
+        f"annotation_json.UD_feats.{feat}"
+        for feat in UD_FEATURES
+        if f"annotation_json.UD_feats.{feat}" not in UNISEGMENTS_SPARSE
     ),
 }
 
@@ -79,12 +99,7 @@ SPARSE_COLUMNS: dict[str, tuple[str, ...]] = {
         f"record.children.attributes.{PLWN_DC}identifier",
         f"record.children.attributes.{PLWN_DC}relation",
     ),
-    "unisegments_metamorphosis": (
-        "annotation_json.UD_feats.ConjType",
-        "annotation_json.UD_feats.Number[psor]",
-        "annotation_json.UD_feats.Poss",
-        "annotation_json.UD_feats.VerbType",
-    ),
+    "unisegments_metamorphosis": UNISEGMENTS_SPARSE,
 }
 
 # Unwrapped singleton-list columns that become single JSON objects and

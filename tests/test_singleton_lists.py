@@ -912,3 +912,185 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
     )
     assert len(wn_back) == 1
     assert wn_back[0].cells["id"] == "s1"
+
+
+def test_stage00b_unwraps_new_singleton_lists_and_defers_multi(
+    tmp_path: Path,
+) -> None:
+    """Kaikki EN/PL and UniSegments unwrap list columns and defer."""
+    sources = tmp_path / "sources"
+    for src in (
+        "kaikki_enwiktionary",
+        "kaikki_plwiktionary",
+        "unisegments_metamorphosis",
+    ):
+        write_manifest(sources, src)
+
+    # 1. Kaikki EN: categories.name unwraps single and defers multi.
+    en_raw = tmp_path / "raw_en_cat"
+    en_out = tmp_path / "out_en_cat"
+    write_raw_jsonl(
+        en_raw,
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        [
+            {
+                "word": "kot",
+                "categories": [{"name": "Polish nouns"}],
+                "dataset": "kaikki_enwiktionary",
+            },
+            {
+                "word": "pies",
+                "categories": [
+                    {"name": "Polish nouns"},
+                    {"name": "Polish lemmas"},
+                ],
+                "dataset": "kaikki_enwiktionary",
+            },
+        ],
+        json_columns=["word", "categories"],
+    )
+    en_res = export_source_words(
+        SourceWordsOptions(
+            raw_dir=en_raw,
+            sources_dir=sources,
+            output_dir=en_out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    assert en_res.records == 1
+    assert en_res.deferred == 1
+    en_sum = load_yaml((en_out / "SUMMARY.yaml").read_text("utf-8"))
+    en_lines = (
+        (en_out / "kaikki_enwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    en_row = dict(
+        zip(en_lines[0].split("\t"), en_lines[1].split("\t"), strict=True)
+    )
+    assert en_row["categories.name"] == '"Polish nouns"'
+    en_back = list(
+        RawSource(
+            en_out,
+            "kaikki_enwiktionary",
+            en_sum["tables"]["kaikki_enwiktionary"],
+        ).records("records")
+    )
+    assert json.loads(en_back[0].cells["categories"]) == [
+        {"name": "Polish nouns"}
+    ]
+
+    # 2. Kaikki PL: etymology_texts and raw_tags unwrap and defer multi.
+    pl_raw = tmp_path / "raw_pl_lists"
+    pl_out = tmp_path / "out_pl_lists"
+    write_raw_jsonl(
+        pl_raw,
+        "kaikki_plwiktionary",
+        "pl.jsonl.gz",
+        [
+            {
+                "word": "kot",
+                "etymology_texts": ["prasł."],
+                "raw_tags": ["pot."],
+                "dataset": "kaikki_plwiktionary",
+            },
+            {
+                "word": "pies",
+                "etymology_texts": ["a", "b"],
+                "raw_tags": ["x", "y"],
+                "dataset": "kaikki_plwiktionary",
+            },
+        ],
+        json_columns=["word", "etymology_texts", "raw_tags"],
+    )
+    pl_res = export_source_words(
+        SourceWordsOptions(
+            raw_dir=pl_raw,
+            sources_dir=sources,
+            output_dir=pl_out,
+            sources=("kaikki_plwiktionary",),
+        )
+    )
+    assert pl_res.records == 1
+    assert pl_res.deferred == 1
+    pl_sum = load_yaml((pl_out / "SUMMARY.yaml").read_text("utf-8"))
+    pl_lines = (
+        (pl_out / "kaikki_plwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    pl_row = dict(
+        zip(pl_lines[0].split("\t"), pl_lines[1].split("\t"), strict=True)
+    )
+    assert pl_row["etymology_texts"] == '"prasł."'
+    assert pl_row["raw_tags"] == '"pot."'
+    pl_back = list(
+        RawSource(
+            pl_out,
+            "kaikki_plwiktionary",
+            pl_sum["tables"]["kaikki_plwiktionary"],
+        ).records("records")
+    )
+    assert json.loads(pl_back[0].cells["etymology_texts"]) == ["prasł."]
+    assert json.loads(pl_back[0].cells["raw_tags"]) == ["pot."]
+
+    # 3. UniSegments: single-token UD_feats unwrap; multi-token defers.
+    us_raw = tmp_path / "raw_us_lists"
+    us_out = tmp_path / "out_us_lists"
+
+    def us_rec(form: str, feats: str) -> dict[str, Any]:
+        payload = json.dumps(
+            {"UD_feats": feats, "segmentation": [{"span": [0, len(form)]}]}
+        )
+        return {
+            "form": form,
+            "lemma": form,
+            "upos": "VERB",
+            "segmentation": form,
+            "annotation_json": payload,
+            "dataset": "unisegments_metamorphosis",
+        }
+
+    write_raw_jsonl(
+        us_raw,
+        "unisegments_metamorphosis",
+        "pol-Metamorphosis.useg",
+        [
+            us_rec("kot", "Case=Nom|Number=Sing"),
+            us_rec("miałam", "Aspect=Imp||Clitic=Yes|Person=1"),
+        ],
+        json_columns=[],
+    )
+    us_res = export_source_words(
+        SourceWordsOptions(
+            raw_dir=us_raw,
+            sources_dir=sources,
+            output_dir=us_out,
+            sources=("unisegments_metamorphosis",),
+        )
+    )
+    assert us_res.records == 1
+    assert us_res.deferred == 1
+    us_sum = load_yaml((us_out / "SUMMARY.yaml").read_text("utf-8"))
+    us_lines = (
+        (us_out / "unisegments_metamorphosis" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    us_row = dict(
+        zip(us_lines[0].split("\t"), us_lines[1].split("\t"), strict=True)
+    )
+    assert us_row["annotation_json.UD_feats.Case"] == '"Nom"'
+    assert us_row["annotation_json.UD_feats.Gender"] == "null"
+    us_back = list(
+        RawSource(
+            us_out,
+            "unisegments_metamorphosis",
+            us_sum["tables"]["unisegments_metamorphosis"],
+        ).records("records")
+    )
+    restored = json.loads(
+        us_back[0].cells["annotation_json"].replace('\\"', '"')
+    )
+    assert restored["UD_feats"] == "Case=Nom|Number=Sing"
