@@ -8,6 +8,21 @@ from polmorfex.readers import InflectionMeta
 
 ITEM_COLUMN = "lemma"
 
+# Canonical stage names and their order; the single source of truth
+# for every stage name used across the pipeline.
+STAGES: tuple[str, ...] = (
+    "00a",
+    "00b",
+    "00c",
+    "01",
+    "02",
+    "03a",
+    "03b",
+    "03c",
+    "03d",
+    "04",
+)
+
 PREFIX_TABLE, SUFFIX_TABLE, PREFIX_SUFFIX_TABLE = DERIV_SEGMENTATION_FILES
 
 COMPOUND_COLUMNS = ["word", "before", "chain", "after", "stems"]
