@@ -40,7 +40,6 @@ from polmorfex.pipeline.compound_detection.dataclasses import (
     WordIndex,
 )
 from polmorfex.pipeline.constants import (
-    COMPOUND_COLUMNS,
     PREFIX_SUFFIX_TABLE,
     PREFIX_TABLE,
     SUFFIX_TABLE,
@@ -273,7 +272,6 @@ def write_compound_tables(
     sampling = TsvSampling(
         public_source_mask(opts.sources_dir), opts.sample_modulus
     )
-    compound_columns = [*COMPOUND_COLUMNS, "sources"]
     return {
         "words": write_tsv_summary(
             paths.out,
@@ -282,20 +280,7 @@ def write_compound_tables(
             ((word, masks.get(word, 0)) for word in ordered),
             sampling,
         ),
-        "compounds_o": write_tsv_summary(
-            paths.out,
-            paths.compounds_o_path,
-            compound_columns,
-            rows.compounds_o,
-            sampling,
-        ),
-        "compounds_other": write_tsv_summary(
-            paths.out,
-            paths.compounds_other_path,
-            compound_columns,
-            rows.compounds_other,
-            sampling,
-        ),
+        **rows.write_tables(paths, sampling),
     }
 
 
@@ -316,10 +301,7 @@ def compound_summary(
         ),
         "words": len(ordered),
         "words_per_table": morph.per_table,
-        "compounds": {
-            "o": len(rows.compounds_o),
-            "other": len(rows.compounds_other),
-        },
+        "compounds": rows.counts(),
         "stems_that_are_words": len(morph.word_stems),
         "o_combining_stems": len(morph.o_stems - morph.word_stems),
         "min_stem_length": opts.min_stem_length,
@@ -342,10 +324,7 @@ def compound_detection_result(
         compounds_other_path=paths.compounds_other_path,
         summary_path=paths.summary_path,
         words=morph.per_table | {"total": len(ordered)},
-        compounds={
-            "o": len(rows.compounds_o),
-            "other": len(rows.compounds_other),
-        },
+        compounds=rows.counts(),
         elapsed_seconds=round(time.perf_counter() - t0, 2),
     )
 

@@ -2471,8 +2471,10 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-65 — `CompoundRows`
 
-- [ ] Rozszerzyć klasę `CompoundRows` w
+- [x] Rozszerzyć klasę `CompoundRows` w
   `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
+  (`CompoundRows.counts` i `CompoundRows.write_tables`; zapis
+  dwóch tabel i zliczanie korzystają z metod.)
 
 Zależności — REF-64.
 
