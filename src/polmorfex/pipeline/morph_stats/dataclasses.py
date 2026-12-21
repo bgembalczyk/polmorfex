@@ -2,17 +2,22 @@
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
+from sys import intern
 from typing import TYPE_CHECKING
 
 from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.morphology import MORPH_SEPARATOR, ZERO_ENDING
-from polmorfex.core.source_flags import format_short_sources
+from polmorfex.core.source_flags import SourceFlag, format_short_sources
 from polmorfex.pipeline.morph_stats.constants import (
     DEFAULT_EXAMPLE_LIMIT,
+    DERIV_ONLY_SOURCES,
+    INFL_SOURCES,
+    INTERFIX_EXAMPLE_LIMIT,
     TOP_PATTERNS,
 )
 from polmorfex.pipeline.morph_stats.counters import (
     add_example,
+    add_gram_classes,
     add_pos,
     format_counter,
 )
@@ -73,6 +78,27 @@ class CliticStats(BaseMorphStats):
     endings: set[str] = field(default_factory=set)
     gram_classes: Counter[str] = field(default_factory=Counter)
 
+    def record_occurrence(self, rctx: RecordContext) -> None:
+        """Accumulate one clitic with the word's stems and endings."""
+        rec = rctx.rec
+        self.record_common(rctx)
+        for piece in rec.pieces:
+            if piece.role == "stem":
+                self.stems.add(piece.morph)
+            elif piece.role == "ending":
+                self.endings.add(piece.morph)
+        add_gram_classes(self.gram_classes, rec.tags)
+
+    def count_columns(self) -> tuple[str, ...]:
+        """Format the clitic counting columns for TSV output."""
+        return (
+            str(self.total_words),
+            str(len(self.lemmas)),
+            str(len(self.stems)),
+            str(len(self.endings)),
+            format_counter(self.gram_classes),
+        )
+
 
 @dataclass(frozen=True, slots=True)
 class DerivPosIndex:
@@ -101,6 +127,37 @@ class EndingStats(BaseMorphStats):
     prefixed_words: int = 0
     gram_classes: Counter[str] = field(default_factory=Counter)
 
+    def record_occurrence(
+        self,
+        rctx: RecordContext,
+        *,
+        stem: str | None,
+    ) -> None:
+        """Accumulate one ending with citation, stem and classes."""
+        rec = rctx.rec
+        self.record_common(rctx)
+        if rec.is_citation:
+            self.citation_words += 1
+        else:
+            self.inflected_words += 1
+        if stem is not None:
+            self.stems.add(stem)
+        if rec.has_infl_prefix:
+            self.prefixed_words += 1
+        add_gram_classes(self.gram_classes, rec.tags)
+
+    def count_columns(self) -> tuple[str, ...]:
+        """Format the ending counting columns for TSV output."""
+        return (
+            str(self.total_words),
+            str(self.citation_words),
+            str(self.inflected_words),
+            str(len(self.lemmas)),
+            str(len(self.stems)),
+            str(self.prefixed_words),
+            format_counter(self.gram_classes),
+        )
+
 
 @dataclass(slots=True)
 class InterfixStats(BaseMorphStats):
@@ -110,6 +167,35 @@ class InterfixStats(BaseMorphStats):
     propagated_words: int = 0
     left_stems: set[str] = field(default_factory=set)
     right_stems: set[str] = field(default_factory=set)
+
+    def record_occurrence(
+        self,
+        rctx: RecordContext,
+        *,
+        left_morph: str | None,
+        right_morph: str | None,
+    ) -> None:
+        """Accumulate one interfix with its stems and propagation."""
+        rec = rctx.rec
+        self.record_common(rctx, example_limit=INTERFIX_EXAMPLE_LIMIT)
+        self.compound_lemmas.add(rec.base_lemma)
+        if rctx.is_infl or rctx.is_adverb:
+            self.propagated_words += 1
+        if left_morph is not None:
+            self.left_stems.add(left_morph)
+        if right_morph is not None:
+            self.right_stems.add(right_morph)
+
+    def count_columns(self) -> tuple[str, ...]:
+        """Format the interfix counting columns for TSV output."""
+        return (
+            str(self.total_words),
+            str(len(self.lemmas)),
+            str(len(self.compound_lemmas)),
+            str(self.propagated_words),
+            str(len(self.left_stems)),
+            str(len(self.right_stems)),
+        )
 
 
 @dataclass(frozen=True, slots=True)
@@ -134,6 +220,50 @@ class PrefixStats(BaseMorphStats):
     compound_words: int = 0
     next_morphs: set[str] = field(default_factory=set)
 
+    def record_occurrence(
+        self,
+        rctx: RecordContext,
+        *,
+        origin: str,
+        next_morph: str | None,
+    ) -> None:
+        """Accumulate one prefix occurrence with kind and adjacency."""
+        rec = rctx.rec
+        self.record_common(rctx)
+        if origin == "inflectional":
+            self.kinds.add("inflectional")
+            self.infl_words += 1
+        else:
+            self.kinds.add("derivational")
+            self.deriv_lemmas.add(rec.base_lemma)
+            if origin == "propagated":
+                self.propagated_words += 1
+        if rctx.is_adverb:
+            self.adverb_words += 1
+        if rctx.is_compound:
+            self.compound_words += 1
+        if next_morph is not None:
+            self.next_morphs.add(next_morph)
+
+    def count_columns(self) -> tuple[str, ...]:
+        """Format the prefix counting columns for TSV output."""
+        kind = (
+            "both"
+            if self.kinds == {"derivational", "inflectional"}
+            else ",".join(sorted(self.kinds))
+        )
+        return (
+            kind,
+            str(self.total_words),
+            str(len(self.lemmas)),
+            str(len(self.deriv_lemmas)),
+            str(self.infl_words),
+            str(self.propagated_words),
+            str(self.adverb_words),
+            str(self.compound_words),
+            str(len(self.next_morphs)),
+        )
+
 
 @dataclass(frozen=True, slots=True)
 class RecordContext:
@@ -151,6 +281,51 @@ class RecordContext:
     word_suffixes: list[str]
     word_endings: list[str]
 
+    @classmethod
+    def from_record(
+        cls,
+        rec: WordRecord,
+        public_sources: int,
+        *,
+        morphs: str | None = None,
+        shown_mask: int | None = None,
+    ) -> RecordContext:
+        """Build the counting context from one word record."""
+        in_nkjp = bool(rec.source_mask & SourceFlag.NKJP1M)
+        word_prefixes: list[str] = []
+        word_suffixes: list[str] = []
+        word_endings: list[str] = []
+        for piece in rec.pieces:
+            if piece.role == "prefix":
+                word_prefixes.append(intern(piece.morph))
+            elif piece.role == "suffix":
+                word_suffixes.append(intern(piece.morph))
+            elif piece.role == "ending":
+                word_endings.append(intern(piece.morph))
+        if rec.zero_ending:
+            word_endings.append(ZERO_ENDING)
+        return cls(
+            rec=rec,
+            example=(
+                0 if in_nkjp else 1,
+                -rec.nkjp1m_freq,
+                len(rec.word),
+                rec.morphs_str() if morphs is None else morphs,
+                rec.shown_mask(public_sources)
+                if shown_mask is None
+                else shown_mask,
+            ),
+            in_nkjp=in_nkjp,
+            is_compound="compound" in rec.analysis_source,
+            is_adverb="adverb" in rec.analysis_source,
+            is_infl=rec.analysis_source in INFL_SOURCES,
+            is_deriv_only=rec.analysis_source in DERIV_ONLY_SOURCES,
+            is_uninflected=rec.analysis_source == "03d_uninflected",
+            word_prefixes=word_prefixes,
+            word_suffixes=word_suffixes,
+            word_endings=word_endings,
+        )
+
 
 @dataclass(slots=True)
 class SeparatorStats(BaseMorphStats):
@@ -158,6 +333,29 @@ class SeparatorStats(BaseMorphStats):
 
     stems: set[str] = field(default_factory=set)
     endings: set[str] = field(default_factory=set)
+
+    def record_occurrence(
+        self,
+        rctx: RecordContext,
+        *,
+        prev_morph: str | None,
+        next_morph: str | None,
+    ) -> None:
+        """Accumulate one separator with adjacent stem and ending."""
+        self.record_common(rctx)
+        if prev_morph is not None:
+            self.stems.add(prev_morph)
+        if next_morph is not None:
+            self.endings.add(next_morph)
+
+    def count_columns(self) -> tuple[str, ...]:
+        """Format the separator counting columns for TSV output."""
+        return (
+            str(self.total_words),
+            str(len(self.lemmas)),
+            str(len(self.stems)),
+            str(len(self.endings)),
+        )
 
 
 @dataclass(slots=True)
@@ -174,6 +372,47 @@ class StemStats(BaseMorphStats):
     suffixes: set[str] = field(default_factory=set)
     endings: set[str] = field(default_factory=set)
 
+    def record_occurrence(
+        self,
+        rctx: RecordContext,
+        *,
+        prev_role: str | None,
+        next_role: str | None,
+    ) -> None:
+        """Accumulate one stem with role counts and affix sets."""
+        self.record_common(rctx)
+        if rctx.is_infl:
+            self.infl_words += 1
+        elif rctx.is_deriv_only:
+            self.deriv_only_words += 1
+        elif rctx.is_adverb:
+            self.adverb_words += 1
+        elif rctx.is_uninflected:
+            self.uninflected_words += 1
+        if next_role == "interfix":
+            self.compound_left_words += 1
+        if prev_role == "interfix":
+            self.compound_right_words += 1
+        self.prefixes.update(rctx.word_prefixes)
+        self.suffixes.update(rctx.word_suffixes)
+        self.endings.update(rctx.word_endings)
+
+    def count_columns(self) -> tuple[str, ...]:
+        """Format the stem counting columns for TSV output."""
+        return (
+            str(self.total_words),
+            str(len(self.lemmas)),
+            str(self.infl_words),
+            str(self.deriv_only_words),
+            str(self.compound_left_words),
+            str(self.compound_right_words),
+            str(self.adverb_words),
+            str(self.uninflected_words),
+            str(len(self.prefixes)),
+            str(len(self.suffixes)),
+            str(len(self.endings)),
+        )
+
 
 @dataclass(slots=True)
 class SuffixStats(BaseMorphStats):
@@ -186,6 +425,60 @@ class SuffixStats(BaseMorphStats):
     adverb_words: int = 0
     compound_words: int = 0
     prev_morphs: set[str] = field(default_factory=set)
+
+    def record_occurrence(
+        self,
+        rctx: RecordContext,
+        *,
+        origin: str,
+        canonical: str,
+        prev_morph: str | None,
+    ) -> None:
+        """Accumulate one suffix occurrence with kind and adjacency."""
+        rec = rctx.rec
+        self.record_common(rctx)
+        if origin == "adverbial":
+            self.kinds.add("adverbial")
+            self.adverb_words += 1
+        elif origin == "derivational_clipped":
+            self.kinds.add("derivational_clipped")
+            self.deriv_lemmas.add(rec.base_lemma)
+            if rctx.is_adverb:
+                self.adverb_words += 1
+            else:
+                self.propagated_words += 1
+        else:
+            self.kinds.add("derivational")
+            self.deriv_lemmas.add(rec.base_lemma)
+            if origin == "propagated":
+                self.propagated_words += 1
+            if rctx.is_adverb:
+                self.adverb_words += 1
+        if canonical:
+            self.canonical_forms.add(intern(canonical))
+        if rctx.is_compound:
+            self.compound_words += 1
+        if prev_morph is not None:
+            self.prev_morphs.add(prev_morph)
+
+    def count_columns(self) -> tuple[str, ...]:
+        """Format the suffix counting columns for TSV output."""
+        canon = (
+            ",".join(sorted(self.canonical_forms))
+            if self.canonical_forms
+            else EMPTY_CELL
+        )
+        return (
+            ",".join(sorted(self.kinds)),
+            canon,
+            str(self.total_words),
+            str(len(self.lemmas)),
+            str(len(self.deriv_lemmas)),
+            str(self.propagated_words),
+            str(self.adverb_words),
+            str(self.compound_words),
+            str(len(self.prev_morphs)),
+        )
 
 
 @dataclass(frozen=True, slots=True)
@@ -251,6 +544,15 @@ class WordRecord:
             str(self.nkjp1m_freq),
             self.tags or EMPTY_CELL,
         )
+
+    def ending_stem(self, idx: int) -> str | None:
+        """Return the morph before the ending at ``idx``, if any."""
+        if idx <= 0:
+            return None
+        prev = idx - 1
+        if prev > 0 and self.pieces[prev].role == "separator":
+            prev -= 1
+        return self.pieces[prev].morph
 
 
 @dataclass(slots=True)

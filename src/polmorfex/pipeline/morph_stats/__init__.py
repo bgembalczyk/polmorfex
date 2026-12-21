@@ -47,7 +47,6 @@ from polmorfex.pipeline.morph_stats.functions import (
     build_lemma_spans,
     clip_spans,
     compound_spans,
-    ending_stem,
     other_roles,
     suffix_cut_for_word,
 )
@@ -103,7 +102,6 @@ __all__ = [
     "build_lemma_spans",
     "clip_spans",
     "compound_spans",
-    "ending_stem",
     "format_counter",
     "format_examples",
     "other_roles",

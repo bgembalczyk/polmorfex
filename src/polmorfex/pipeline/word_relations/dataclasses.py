@@ -32,6 +32,10 @@ if TYPE_CHECKING:
 
     from polmorfex.core.io import TableInfo
     from polmorfex.core.source_flags import SourceFlag
+    from polmorfex.pipeline.relation_tables.data_classes import (
+        WrittenRelationTables,
+    )
+    from polmorfex.pipeline.relations import Relations
     from polmorfex.pipeline.types import WorkerOutput
     from polmorfex.readers import Entry, RichRecord
 
@@ -160,6 +164,34 @@ class WordRelationsResult:
     elapsed_seconds: float
     workers: int
 
+    @classmethod
+    def from_run(
+        cls,
+        written: WrittenRelationTables,
+        run: RunSummary,
+    ) -> WordRelationsResult:
+        """Collect table handles and the run summary into a result."""
+        return cls(
+            inflections=written.inflections[0],
+            proper_name_inflections=written.proper_name_inflections[0],
+            identity_forms=written.identity_forms[0],
+            derivations=written.derivations[0],
+            ambiguous=written.ambiguous[0],
+            linguistic_morphemes=written.linguistic_morphemes[0],
+            linguistic_pos=written.linguistic_pos[0],
+            linguistic_multi_lemma=written.linguistic_multi_lemma[0],
+            deferred_proper_names=written.deferred_proper_names[0],
+            deferred_archaic=written.deferred_archaic[0],
+            deferred_dialect=written.deferred_dialect[0],
+            deferred_rare=written.deferred_rare[0],
+            deferred_polimorf_conflicts=written.deferred_polimorf_conflicts[0],
+            summary_path=run.summary_path,
+            removed_by_rule=run.removed_by_rule,
+            relations=run.relations,
+            elapsed_seconds=run.elapsed_seconds,
+            workers=run.workers,
+        )
+
 
 @dataclass(frozen=True, slots=True)
 class RunSummary:
@@ -170,6 +202,24 @@ class RunSummary:
     relations: dict[str, object]
     elapsed_seconds: float
     workers: int
+
+    @classmethod
+    def from_run(
+        cls,
+        summary_path: Path,
+        removed_by_rule: dict[str, int],
+        relations: Relations,
+        elapsed_seconds: float,
+        workers: int,
+    ) -> RunSummary:
+        """Assemble the summary from the results of a stage run."""
+        return cls(
+            summary_path=summary_path,
+            removed_by_rule=removed_by_rule,
+            relations=relations.stats,
+            elapsed_seconds=elapsed_seconds,
+            workers=workers,
+        )
 
 
 @dataclass(frozen=True, slots=True)
