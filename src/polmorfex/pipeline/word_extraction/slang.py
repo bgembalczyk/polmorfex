@@ -5,11 +5,8 @@ import json
 import re
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.word_extraction.cells import (
-    cell_value,
-    escape,
-    unescape,
-)
+from polmorfex.core.io import escape, unescape
+from polmorfex.pipeline.word_extraction.cells import cell_value
 from polmorfex.pipeline.word_extraction.constants import TOKEN
 from polmorfex.pipeline.word_extraction.native import native_names
 from polmorfex.readers.texts import wordpress_tokens

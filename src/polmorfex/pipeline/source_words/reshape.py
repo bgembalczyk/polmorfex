@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Sequence
 
     from polmorfex.pipeline.token_rows import TokenRows
+    from polmorfex.pipeline.types import Row, Splitter
     from polmorfex.pipeline.word_extraction import Record
 
 
@@ -21,7 +22,7 @@ class Reshape:
 
     columns: Callable[[dict[str, Any]], list[str]]
     json_columns: Callable[[dict[str, Any]], list[str]]
-    splitter: Callable[[str], Callable[[dict[str, str]], dict[str, str]]]
+    splitter: Callable[[str], Splitter]
     described: Callable[[dict[str, Any]], dict[str, Any]]
     tokens: TokenRows | None = None
     partition: str | None = None
@@ -66,9 +67,9 @@ class Reshape:
         self,
         record: Record,
         number: int,
-        split: Callable[[dict[str, str]], dict[str, str]],
+        split: Splitter,
         columns: Sequence[str],
-    ) -> list[dict[str, str]]:
+    ) -> list[Row]:
         """Return the rows of ``record`` in the sentence ``number``."""
         cells = split(record.cells)
         if self.tokens:

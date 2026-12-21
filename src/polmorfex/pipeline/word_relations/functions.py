@@ -72,10 +72,12 @@ from polmorfex.pipeline.relations import dump as dump_relations
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
 
+    from polmorfex.core.types import Inflection
     from polmorfex.pipeline.relations import Relations
     from polmorfex.pipeline.types import (
         ArrowList,
         BatchReader,
+        Derivations,
         Detail,
         Key,
         WorkerOutput,
@@ -162,9 +164,9 @@ def parsed_wfn_links(readers: Iterable[EntryReader]) -> Iterator[Pair]:
 def load_morphynet_derivations(
     rows: Iterable[tuple[str, ...]],
     allowed: frozenset[str],
-) -> tuple[dict[Pair, tuple[int, set[DerivMeta]]], dict[Pair, int]]:
+) -> tuple[Derivations, dict[Pair, int]]:
     """Split MorphyNet rows into kept and rejected pairs."""
-    kept: dict[Pair, tuple[int, set[DerivMeta]]] = {}
+    kept: Derivations = {}
     rejected: dict[Pair, int] = {}
     for sw, tw, sp, tp, morph, atype in rows:
         source_lemma = canonical_word(sw)
@@ -277,7 +279,7 @@ def load_derivations(
     allowed: frozenset[str],
     workers: int,
 ) -> tuple[
-    dict[Pair, tuple[int, set[DerivMeta]]],
+    Derivations,
     dict[Pair, int],
     list[tuple[Pair, str]],
 ]:
@@ -388,7 +390,7 @@ def columns_for_source(source_id: str) -> tuple[str, ...]:
 
 def record_inflection_row(
     form: str,
-    inflection: tuple[tuple[str, ...], int, str] | None,
+    inflection: Inflection | None,
     acc: PairAccumulator,
     allowed: frozenset[str],
 ) -> None:
@@ -637,7 +639,7 @@ def run_unified_scan(
     Relations,
     tuple[dict[Pair, int], dict[Pair, int], PairAnnotations, dict[Pair, int]],
     tuple[
-        dict[Pair, tuple[int, set[DerivMeta]]],
+        Derivations,
         dict[Pair, int],
         list[tuple[Pair, str]],
     ],

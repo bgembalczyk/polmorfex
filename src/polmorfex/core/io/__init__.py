@@ -13,6 +13,10 @@ from polmorfex.core.io.context_managers import (
     stage_finalizer,
 )
 from polmorfex.core.io.decorators import atomic_stage
+from polmorfex.core.io.escaping import (
+    escape,
+    unescape,
+)
 from polmorfex.core.io.functions import (
     dump_yaml,
     load_lemma_masks,
@@ -65,6 +69,7 @@ __all__ = [
     "TsvSampling",
     "atomic_stage",
     "dump_yaml",
+    "escape",
     "load_lemma_masks",
     "load_words_and_lemma_masks",
     "load_yaml",
@@ -88,6 +93,7 @@ __all__ = [
     "stage_finalizer",
     "table_info",
     "thinning_hash",
+    "unescape",
     "write_count_table",
     "write_lemma_index",
     "write_removed_logs",

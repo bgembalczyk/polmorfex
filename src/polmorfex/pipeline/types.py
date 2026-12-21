@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 import pyarrow as pa
 
 from polmorfex.core.morphology import Pair
+from polmorfex.core.types import RelationKey
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
@@ -51,7 +52,9 @@ type Derivations = dict[Pair, tuple[int, set[DerivMeta]]]
 
 
 # Relations types
-type Key = tuple[str, str, str]
+# A key of the stage 02 relation table; kept as an alias of the shared
+# normalized relation type.
+type Key = RelationKey
 # A key and the name the source gives to the relation.
 type Detail = tuple[str, str, str, str]
 
@@ -88,7 +91,7 @@ type RowAdapter = Callable[[Row], Iterator[Entry]]
 
 # Lifted tables types
 type Keys = dict[str, tuple[str, ...]]
-type Splitter = Callable[[dict[str, str]], dict[str, str]]
+type Splitter = Callable[[Row], Row]
 
 
 # Word extraction types

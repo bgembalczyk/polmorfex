@@ -14,6 +14,7 @@ if TYPE_CHECKING:
         DeferredRow,
         DerivMeta,
     )
+    from polmorfex.pipeline.types import Derivations
 
 
 def qualifier_bucket(meta: int) -> str | None:
@@ -37,7 +38,7 @@ class PartitionedRelations:
     proper_name_inflections: dict[Pair, int]
     identity_forms: dict[str, int]
     identity_pos: dict[str, str]
-    derivations: dict[Pair, tuple[int, set[DerivMeta]]]
+    derivations: Derivations
     ambiguous: dict[Pair, tuple[int, int, set[DerivMeta]]]
     deferred_morph: list[DeferredRow]
     deferred_pos: list[DeferredRow]
@@ -54,7 +55,7 @@ class PartitionedRelations:
     def build(
         cls,
         clean_infl: dict[Pair, int],
-        raw_deriv: dict[Pair, tuple[int, set[DerivMeta]]],
+        raw_deriv: Derivations,
         infl_meta: dict[Pair, int] | None = None,
     ) -> PartitionedRelations:
         """Split pairs into the Stage 02 tables and queues."""

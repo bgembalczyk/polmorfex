@@ -1,6 +1,7 @@
 """Functions of the ``relation_partition`` stage."""
 
 from collections import Counter
+from typing import TYPE_CHECKING
 
 from polmorfex.core.morphology import (
     POLISH_VOWELS,
@@ -22,6 +23,9 @@ from polmorfex.pipeline.relation_partition.named_tuples import (
     DerivMeta,
 )
 from polmorfex.readers import InflectionMeta
+
+if TYPE_CHECKING:
+    from polmorfex.pipeline.types import Derivations
 
 
 def has_conflicting_morpheme(metas: set[DerivMeta]) -> bool:
@@ -299,17 +303,17 @@ def resolve_source_conflicts(
 
 def partition_derivations(
     clean_infl: dict[Pair, int],
-    raw_deriv: dict[Pair, tuple[int, set[DerivMeta]]],
+    raw_deriv: Derivations,
     overlap: set[Pair],
     meta_by_pair: dict[Pair, int],
 ) -> tuple[
-    dict[Pair, tuple[int, set[DerivMeta]]],
+    Derivations,
     dict[Pair, tuple[int, int, set[DerivMeta]]],
     list[DeferredRow],
     list[DeferredRow],
 ]:
     """Split the derivations into kept, ambiguous and deferred rows."""
-    only_deriv: dict[Pair, tuple[int, set[DerivMeta]]] = {}
+    only_deriv: Derivations = {}
     ambiguous: dict[Pair, tuple[int, int, set[DerivMeta]]] = {}
     deferred_morph: list[DeferredRow] = []
     deferred_pos: list[DeferredRow] = []
@@ -523,7 +527,7 @@ def split_proper_names(
 
 def partition_word_relations(
     clean_infl: dict[Pair, int],
-    raw_deriv: dict[Pair, tuple[int, set[DerivMeta]]],
+    raw_deriv: Derivations,
     infl_meta: dict[Pair, int] | None = None,
 ) -> PartitionedRelations:
     """Split pairs into the Stage 02 tables and queues."""

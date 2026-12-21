@@ -11,6 +11,8 @@ from polmorfex.pipeline.token_rows.functions import refuse
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
+    from polmorfex.pipeline.types import Row
+
 
 @dataclass(frozen=True, slots=True)
 class TokenRows:
@@ -57,9 +59,7 @@ class TokenRows:
             numbered=described.get("numbered", True),
         )
 
-    def explode(
-        self, cells: Mapping[str, str], number: int
-    ) -> list[dict[str, str]]:
+    def explode(self, cells: Mapping[str, str], number: int) -> list[Row]:
         """Return the rows of the sentence ``number`` in ``cells``."""
         lists = {
             name: self.listed(cells, name)

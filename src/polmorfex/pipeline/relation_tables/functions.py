@@ -42,7 +42,7 @@ if TYPE_CHECKING:
         WrittenRelationTables,
     )
     from polmorfex.pipeline.relations import Relations
-    from polmorfex.pipeline.types import WrittenTable
+    from polmorfex.pipeline.types import Derivations, WrittenTable
     from polmorfex.pipeline.word_relations import WordRelationsOptions
 from polmorfex.pipeline.relation_tables.constants import (
     ACTIVE_INFLECTION_COLUMNS,
@@ -75,7 +75,7 @@ def write_inflection_files(
     sampling: TsvSampling,
     root: Path,
     annotations: PairAnnotations | None = None,
-) -> tuple[TableInfo, dict[str, object]]:
+) -> WrittenTable:
     """Write an inflection table and return its summary."""
     columns = (
         INFLECTION_COLUMNS
@@ -109,7 +109,7 @@ def write_active_inflections_table(
     modulus: int,
     annotations: PairAnnotations,
     public_sources: int,
-) -> tuple[TableInfo, dict[str, object]]:
+) -> WrittenTable:
     """Write the table of active inflections."""
     info, summary = write_inflection_files(
         data_path,
@@ -128,7 +128,7 @@ def write_queued_inflections_file(
     description: str,
     pairs: dict[Pair, int],
     sampling: TsvSampling,
-) -> tuple[TableInfo, dict[str, object]]:
+) -> WrittenTable:
     """Write a queued inflection file and describe it."""
     info, summary = write_inflection_files(
         queue_dir / f"{name}.tsv",
@@ -154,7 +154,7 @@ def write_identity_forms_table(
     modulus: int,
     annotations: PairAnnotations,
     public_sources: int,
-) -> tuple[TableInfo, dict[str, object]]:
+) -> WrittenTable:
     """Write the table of identity forms."""
     path = output_dir / "identity_forms.tsv"
     forms = part.identity_forms
@@ -195,10 +195,10 @@ def write_identity_forms_table(
 
 def write_derivations_table(
     output_dir: Path,
-    pairs: dict[Pair, tuple[int, set[DerivMeta]]],
+    pairs: Derivations,
     modulus: int,
     public_sources: int,
-) -> tuple[TableInfo, dict[str, object]]:
+) -> WrittenTable:
     """Write the table of derivations."""
     rows = [
         "\t".join((*pair, format_deriv_meta(metas), format_sources(mask)))
@@ -221,7 +221,7 @@ def write_ambiguous_table(
     pairs: dict[Pair, tuple[int, int, set[DerivMeta]]],
     modulus: int,
     public_sources: int,
-) -> tuple[TableInfo, dict[str, object]]:
+) -> WrittenTable:
     """Write the table of ambiguous inflection-derivation pairs."""
     rows = [
         "\t".join(
@@ -258,7 +258,7 @@ def write_conflict_file(
     description: str,
     conflict_rows: list[DeferredRow],
     sampling: TsvSampling,
-) -> tuple[TableInfo, dict[str, object]]:
+) -> WrittenTable:
     """Write a queue file of the deferred conflicting rows."""
     queue_dir.mkdir(parents=True, exist_ok=True)
     subdir = queue_dir.name

@@ -48,6 +48,8 @@ from polmorfex.readers.lexical.kaikki_rich import (
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
+    from polmorfex.core.types import RelationKey
+
 
 def qualifiers(tags: Iterable[str]) -> str:
     """Join the known labels; Polish abbreviations stay as they are."""
@@ -98,7 +100,7 @@ def etymology(templates: list[dict[str, Any]]) -> tuple[str, str, str]:
 
 def kaikki_links(
     data: dict[str, Any], headword: str, lists: tuple[str, ...]
-) -> tuple[tuple[str, str, str], ...]:
+) -> tuple[RelationKey, ...]:
     """Collect word-list relations for a Kaikki headword."""
     links = []
     # The English edition also lists words under each sense.
@@ -268,6 +270,7 @@ def plwn_sense_relation(elem: ET.Element) -> str:
 
 def plwn_links(
     sense_word: dict[str, str],
+    # ``(word, sense ID, relation)``; the target is not yet a word.
     sense_rels: list[tuple[str, str, str]],
     synset_words: dict[str, list[str]],
     hypernyms: list[tuple[str, str]],
@@ -335,9 +338,7 @@ def uw_field(field: dict[str, Any]) -> str:
     return str(field.get("text") or field.get("html") or "")
 
 
-def uw_links(
-    entry: dict[str, Any], word: str
-) -> Iterator[tuple[str, str, str]]:
+def uw_links(entry: dict[str, Any], word: str) -> Iterator[RelationKey]:
     """Yield cross-reference and variant links from a UW entry."""
     senses = entry.get("senses", [])
     for holder in (entry, *senses):

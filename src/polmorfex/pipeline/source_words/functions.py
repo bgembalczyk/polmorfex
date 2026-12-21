@@ -80,6 +80,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
 
     from polmorfex.pipeline.source_words.reshape import Reshape
+    from polmorfex.pipeline.types import Row
 
 
 def table_rows(
@@ -87,7 +88,7 @@ def table_rows(
     table: str,
     files: list[str],
     reshaped: Reshape | None,
-) -> Iterator[tuple[str, dict[str, str]]]:
+) -> Iterator[tuple[str, Row]]:
     """Yield the rows of the ``table`` of ``files`` with a sample key.
 
     The rows of one record have the same key. If the rows are tokens,
@@ -279,7 +280,7 @@ class TableWriters:
         stack: ExitStack,
         part: str,
         target: Path,
-        row: dict[str, str],
+        row: Row,
         key: str,
     ) -> None:
         """Write one row to the active or deferred table."""

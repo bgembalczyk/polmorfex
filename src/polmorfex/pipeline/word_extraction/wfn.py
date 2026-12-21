@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.word_extraction.cells import unescape
+from polmorfex.core.io import unescape
 from polmorfex.pipeline.word_extraction.native import native_names
 
 if TYPE_CHECKING:

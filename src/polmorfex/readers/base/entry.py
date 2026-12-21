@@ -2,6 +2,11 @@
 
 from typing import NamedTuple
 
+from polmorfex.core.types import Inflection, RelationKey  # noqa: TC001
+
+# The import above stays at runtime: ``get_type_hints(Entry)`` in
+# ``pipeline/parsed_parquet/constants.py`` resolves ``links``.
+
 
 class Feature(NamedTuple):
     """A name and a value: ``Case`` and ``Nom``, say."""
@@ -134,9 +139,9 @@ class Entry(NamedTuple):
     formation: str = ""  # base and formants, joined by "+"
     origin: str = ""  # codes of the languages it was borrowed from
     # ``(word, other word, relation)``, which need not name ``form``
-    links: tuple[tuple[str, str, str], ...] = ()
+    links: tuple[RelationKey, ...] = ()
     # Original groups and annotations used by morphological analysis.
-    inflection: tuple[tuple[str, ...], int, str] | None = None
+    inflection: Inflection | None = None
     base_pos: str = ""
     # What a source put after ``:`` in a lemma to tell homonyms apart.
     homonym: str = ""

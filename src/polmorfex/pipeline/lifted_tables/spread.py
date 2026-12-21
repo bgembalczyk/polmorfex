@@ -1,6 +1,7 @@
 """Spread functions of the ``lifted_tables`` stage."""
 
 import json
+from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.lifted_tables.constants import (
     FEATURE_SEPARATOR,
@@ -9,6 +10,9 @@ from polmorfex.pipeline.lifted_tables.constants import (
     SEPARATOR,
 )
 from polmorfex.pipeline.lifted_tables.functions import json_text, part, refuse
+
+if TYPE_CHECKING:
+    from polmorfex.pipeline.types import Row
 
 
 def check_objects(
@@ -71,7 +75,7 @@ def spread_labelled(
     cell: str,
     labels: tuple[str, ...],
     skipped: tuple[str, ...],
-    row: dict[str, str],
+    row: Row,
 ) -> None:
     """Spread the labelled objects of a column over its columns.
 
@@ -100,7 +104,7 @@ def spread_labelled(
 
 
 def spread_features(
-    name: str, cell: str, keys: tuple[str, ...], row: dict[str, str]
+    name: str, cell: str, keys: tuple[str, ...], row: Row
 ) -> None:
     """Spread a feature string over the columns of its features."""
     try:
@@ -134,7 +138,7 @@ def spread_object(
     cell: str,
     keys: tuple[str, ...],
     skipped: tuple[str, ...],
-    row: dict[str, str],
+    row: Row,
 ) -> None:
     """Spread the keys of one object column over its key columns."""
     try:

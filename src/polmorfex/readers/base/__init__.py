@@ -55,6 +55,7 @@ from polmorfex.readers.base.types import (
     EntryReader,
     Parser,
     Record,
+    RichParser,
     RichRecord,
 )
 
@@ -82,6 +83,7 @@ __all__ = [
     "Parser",
     "Reader",
     "Record",
+    "RichParser",
     "RichRecord",
     "SlangDictionaryReader",
     "cells",

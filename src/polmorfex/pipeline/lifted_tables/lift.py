@@ -31,7 +31,7 @@ from polmorfex.pipeline.lifted_tables.spread import (
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from polmorfex.pipeline.types import Keys
+    from polmorfex.pipeline.types import Keys, Row
 
 
 @dataclass(frozen=True, slots=True)
@@ -130,15 +130,15 @@ class Lift:
         }
         return {key: value for key, value in found.items() if value}
 
-    def split_cells(self, cells: dict[str, str]) -> dict[str, str]:
+    def split_cells(self, cells: Row) -> Row:
         """Return the cells of a Stage 00a row as the columns of 00b."""
-        row: dict[str, str] = {}
+        row: Row = {}
         for name, cell in cells.items():
             if name not in self.drop:
                 self.spread(name, cell, row)
         return row
 
-    def spread_list(self, name: str, cell: str, row: dict[str, str]) -> None:
+    def spread_list(self, name: str, cell: str, row: Row) -> None:
         """Spread the objects of a list column over its key columns."""
         keys = self.lists[name]
         if not cell:
@@ -155,7 +155,7 @@ class Lift:
         self,
         name: str,
         cell: str,
-        row: dict[str, str],
+        row: Row,
         *,
         nested: bool = False,
     ) -> None:
@@ -164,7 +164,7 @@ class Lift:
         A ``nested`` object (itself a key of a lifted column) may be
         missing, which leaves its key columns empty.
         """
-        found: dict[str, str] = {}
+        found: Row = {}
         if name in self.lists:
             self.spread_list(name, cell, found)
         elif name in self.labelled:

@@ -3093,7 +3093,7 @@ w wynikowych tabelach i reguły klasyfikacji.
 
 ### REF-143 — wspólne reguły escapowania komórek TSV
 
-- [ ] Przenieść `ESCAPE` z `pipeline/parsed_sources/constants.py` oraz
+- [x] Przenieść `ESCAPE` z `pipeline/parsed_sources/constants.py` oraz
   `pipeline/word_extraction.py` do `core/io/constants.py`.
 
 Oba miejsca mają identyczne wyrażenie `re.compile(r'[\x00-\x1f"\\]')`
@@ -3126,7 +3126,7 @@ wiki i zatwierdzić spójne zmiany osobnym commitem.
 
 ### REF-144 — usunięcie podwójnego `ParentRel`
 
-- [ ] Usunąć lokalny alias `ParentRel` z
+- [x] Usunąć lokalny alias `ParentRel` z
   `pipeline/compound_detection/dataclasses.py` i importować alias
   z `pipeline/types.py` pod `TYPE_CHECKING`.
 
@@ -3134,9 +3134,15 @@ Obie definicje to `tuple[str, str, str]` w kolejności `base_lemma`,
 `morpheme`, `affix_type`. Funkcje detekcji złożeń już korzystają z aliasu
 wspólnego. Zachować adnotację `WordIndex.parents_02` i kolejność pól.
 
+Wykonano 2026-12-21: lokalny alias `ParentRel` usunięty z
+`compound_detection/dataclasses.py`, alias importowany z
+`pipeline.types` pod `TYPE_CHECKING` (adnotacja `WordIndex.parents_02`
+bez zmian). Weryfikacja: `ruff check --fix`, `ruff format`,
+`mypy --strict src tests`, `pytest` (407 testów) — bez błędów.
+
 ### REF-145 — konsekwentne wykorzystanie `WrittenTable`
 
-- [ ] Zastąpić powtórzoną adnotację `tuple[TableInfo, dict[str, object]]`
+- [x] Zastąpić powtórzoną adnotację `tuple[TableInfo, dict[str, object]]`
   aliasem `WrittenTable` z `pipeline/types.py` w całym
   `pipeline/relation_tables`.
 
@@ -3147,7 +3153,7 @@ używany do typowania słowników wynikowych tabel. Usunąć zbędne importy
 
 ### REF-146 — konsekwentne wykorzystanie `Derivations`
 
-- [ ] Zastąpić powtórzone adnotacje `dict[Pair, tuple[int, set[DerivMeta]]]`
+- [x] Zastąpić powtórzone adnotacje `dict[Pair, tuple[int, set[DerivMeta]]]`
   istniejącym aliasem `Derivations` z `pipeline/types.py`.
 
 Dziewięć wystąpień jest w `relation_partition/dataclasses.py`,
@@ -3155,9 +3161,15 @@ Dziewięć wystąpień jest w `relation_partition/dataclasses.py`,
 i `relation_tables/functions.py`. Uwzględnić także zagnieżdżone adnotacje
 typów zwracanych. Zachować strukturę masek źródeł i zbiorów metadanych.
 
+Wykonano 2026-12-21: we wszystkich dziewięciu wystąpieniach (cztery
+pliki, także zagnieżdżone adnotacje typów zwracanych) użyto aliasu
+`Derivations` z `pipeline/types.py`, importowanego w blokach
+`TYPE_CHECKING`. Weryfikacja: `ruff check --fix`, `ruff format`,
+`mypy --strict src tests`, `pytest` (407 testów) — bez błędów.
+
 ### REF-147 — wspólny typ znormalizowanej relacji leksykalnej
 
-- [ ] Wydzielić `RelationKey = tuple[str, str, str]` jako alias `type`
+- [x] Wydzielić `RelationKey = tuple[str, str, str]` jako alias `type`
   w `core/types.py` i korzystać z niego w czytnikach oraz pipeline.
 
 Reprezentuje trójkę `word`, `other`, `relation`, m.in. w `Entry.links`,
@@ -3167,9 +3179,25 @@ kompatybilność aliasu `Key`, jeśli jest nadal importowany. Oddzielnie
 typować relacje do identyfikatorów znaczeń plWordNet i rozszerzony
 `Relation` z `readers/base/entry.py`, zgodnie z ich własną strukturą.
 
+Wykonano 2026-12-21: dodano alias `RelationKey` w `core/types.py`
+(obok `Pair` i `Split`); użyto go w `Entry.links` (import czasu
+wykonania, bo `get_type_hints(Entry)` go rozwiązuje), w
+`readers/lexical/functions.py` (`kaikki_links`, `uw_links`) oraz w
+`pipeline/parsed_parquet/reading.py` (`decode_links`). Alias `Key`
+w `pipeline/types.py` zachowano jako zgodny alias `RelationKey`
+(nadal importowany przez `relations/`, `word_relations/` i testy).
+Relacje plWordNet do identyfikatorów znaczeń
+(`sense_rels`, `plwn_links`, `plwn_sense_relation`) oraz rozszerzony
+`Relation` z `readers/base/entry.py` pozostają oddzielnymi typami
+zgodnie z ich strukturą; komentarze wyjaśniają tę różnicę. Inne
+struktury trójek stringów o odmiennej semantyce (`ParentRel`, MSD KORBA,
+`classify_form_relation`, pola morfologiczne) nie zostały ruszone.
+Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src
+tests`, `pytest` (407 testów) — bez błędów.
+
 ### REF-148 — wspólny typ metadanych fleksyjnych rekordu
 
-- [ ] Wydzielić alias `Inflection` dla typu
+- [x] Wydzielić alias `Inflection` dla typu
   `tuple[tuple[str, ...], int, str]` w `core/types.py`.
 
 Obecne powtórzenia to `Entry.inflection` w `readers/base/entry.py` oraz
@@ -3180,7 +3208,7 @@ etapu 04 i pozostaje osobnym aliasem. Sprawdzić zgodność schematu Arrow.
 
 ### REF-149 — konsekwentne wykorzystanie `Row` i `Splitter`
 
-- [ ] Zdefiniować `Splitter` jako `Callable[[Row], Row]` i stosować
+- [x] Zdefiniować `Splitter` jako `Callable[[Row], Row]` i stosować
   oba aliasy z `pipeline/types.py` w przetwarzaniu wierszy tabel.
 
 `Row = dict[str, str]` powtarza się w adnotacjach `lifted_tables`,
@@ -3191,9 +3219,20 @@ wiersze tabel. Sprawdzić poszczególne użycia `dict[str, str]` i zachować
 jawne typy słowników reprezentujących inne mapowania (np. lematy, hasze
 lub identyfikatory). Po zmianie sprawdzić pełny przepływ 00b–00c.
 
+Wykonano 2026-12-21: `Splitter = Callable[[Row], Row]` w
+`pipeline/types.py`; aliasy `Row`/`Splitter` użyto w `lifted_tables`
+(lift, join, spread), `source_words` (reshape, functions),
+`word_extraction` (dataclasses), `token_rows` i `ccpl_table` (fill,
+fill_row, split_record, build_token). `Reshape.splitter` ma typ
+`Callable[[str], Splitter]`, bo fabryka z registry przyjmuje ścieżkę
+tabeli. Jawne `dict[str, str]` pozostawiono dla mapowań innych niż
+wiersze (lematy, hasze, identyfikatory, cechy, zakresy). Weryfikacja:
+`ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`
+(407 testów) — bez błędów; przepływu 00b–00c nie uruchamiano (zakaz).
+
 ### REF-150 — wspólny alias `RichParser`
 
-- [ ] Dodać `type RichParser = Callable[[Iterable[str]], Iterator[RichRecord]]`
+- [x] Dodać `type RichParser = Callable[[Iterable[str]], Iterator[RichRecord]]`
   do `readers/base/types.py` obok `Parser` i `RichRecord`.
 
 Przepiąć adnotację zwracaną przez `plain_as_rich` w
@@ -3201,6 +3240,15 @@ Przepiąć adnotację zwracaną przez `plain_as_rich` w
 `readers/lexical/parsers.py`. Używać aliasu w pozostałych miejscach,
 które przyjmują parser o tej samej sygnaturze. Zachować re-eksporty
 publicznych typów czytników.
+
+Wykonano 2026-12-21: dodano alias `RichParser` w `readers/base/types.py`
+i przepięto nim adnotację zwrotną `plain_as_rich` oraz typ wartości
+`RICH_PARSERS`; alias dodano do re-eksportów `readers/base` i
+`readers`. Inne adnotacje parserów (`Callable[[Iterable[str]], Iterator[T]]`
+w `source_input.py`, `Iterator[Entry]` w `normalized_words`) mają inną
+sygnaturę lub znaczenie i zostały bez zmian. Weryfikacja: `ruff check
+--fix`, `ruff format`, `mypy --strict src tests`, `pytest` (407 testów)
+— bez błędów.
 
 ### REF-151 — wspólne typy segmentacji i map podziałów
 
