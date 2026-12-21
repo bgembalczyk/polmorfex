@@ -66,7 +66,6 @@ from polmorfex.pipeline.morph_stats import (
     MorphPiece,
     TypedSpan,
     WordRecord,
-    build_lemma_spans,
     clip_spans,
 )
 from polmorfex.pipeline.typed_segments import iter_typed_segments
@@ -272,7 +271,7 @@ def load_derivations_and_compounds(
         set(prefix) | set(suffix) | set(prefix_suffix) | set(compounds)
     )
     lemma_spans = {
-        word: build_lemma_spans(word, deriv_splits, compounds)
+        word: deriv_splits.build_lemma_spans(word, compounds)
         for word in segmented_words
     }
     return deriv_splits, no_cut_words, compounds, lemma_spans
@@ -352,7 +351,7 @@ def load_derivations_compounds_and_masks(
         set(prefix) | set(suffix) | set(prefix_suffix) | set(compounds)
     )
     lemma_spans = {
-        word: build_lemma_spans(word, deriv_splits, compounds)
+        word: deriv_splits.build_lemma_spans(word, compounds)
         for word in segmented_words
     }
     return deriv_splits, no_cut_words, compounds, lemma_spans, dict(cut_masks)

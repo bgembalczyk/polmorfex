@@ -46,7 +46,6 @@ from polmorfex.pipeline.morph_stats import (
     DerivationalSplits,
     MorphPiece,
     TypedSpan,
-    build_lemma_spans,
     clip_spans,
 )
 from polmorfex.pipeline.typed_segments import TypedSegmentRow
@@ -760,7 +759,7 @@ def load_lemma_spans(
             compounds[word] = (before, chain, after)
     segmented = set(prefix) | set(suffix) | set(prefix_suffix) | set(compounds)
     spans = {
-        word: build_lemma_spans(word, splits, compounds) for word in segmented
+        word: splits.build_lemma_spans(word, compounds) for word in segmented
     }
     return spans, set(compounds)
 

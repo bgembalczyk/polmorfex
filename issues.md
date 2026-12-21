@@ -2833,8 +2833,14 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-82 — `DerivationalSplits`
 
-- [ ] Rozszerzyć klasę `DerivationalSplits` w
-  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+- [x] Rozszerzyć klasę `DerivationalSplits` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`
+  (`suffix_cut_for_word` i `build_lemma_spans` jako metody klasy,
+  obsługa złożeń w statycznej `_compound_spans`;
+  `load_derivations_and_compounds`,
+  `load_derivations_compounds_and_masks` i 03d przepięte na metody,
+  stare funkcje usunięte z `functions.py` i `__init__.py`;
+  pierwszeństwo złożeń i znane cięcia zachowane, 397 testów przechodzi).
 
 - `morph_stats/functions.py:18,66`, `suffix_cut_for_word`
   oraz `build_lemma_spans` czytają trzy mapy segmentacji.
