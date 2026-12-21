@@ -3467,3 +3467,90 @@ def test_stage00b_uw_splits_html_into_companion_table(
     for rec, expected in zip(read_back, records, strict=True):
         assert json.loads(rec.cells["fields"]) == expected["fields"]
         assert json.loads(rec.cells["senses"]) == expected["senses"]
+
+
+def test_stage00b_uw_normalizes_tags_label_dictionary(
+    tmp_path: Path,
+) -> None:
+    """Encode UW ``tags.label`` elements via ``tags_labels.tsv``."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "obserwatorium_uw")
+    std_field = [{"label": "Odsyłacze", "text": "x", "html": "<p>x</p>"}]
+    records: list[dict[str, Any]] = [
+        {
+            "headword": "kot",
+            "fields": std_field,
+            "senses": [],
+            "tags": [{"label": "Rzeczownik"}, {"label": "Derywat prosty"}],
+            "dataset": "obserwatorium_uw",
+        },
+        {
+            "headword": "pies",
+            "fields": std_field,
+            "senses": [],
+            "tags": [
+                {"label": "Derywat prosty"},
+                {"label": "Rzeczownik"},
+                {"label": "Język potoczny"},
+            ],
+            "dataset": "obserwatorium_uw",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "obserwatorium_uw",
+        "uw.jsonl",
+        records,
+        json_columns=["headword", "fields", "senses", "tags"],
+    )
+    out = tmp_path / "00b"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("obserwatorium_uw",),
+        )
+    )
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["obserwatorium_uw"]["uw.jsonl"]["records"]
+    dict_meta = table[DICTIONARY_COLUMNS_KEY]["tags.label"]
+    expected_labels = 3
+    assert dict_meta["path"] == "obserwatorium_uw/tags_labels.tsv"
+    assert dict_meta["rows"] == expected_labels
+    assert dict_meta["key_column"] == "label_id"
+    assert dict_meta["value_column"] == "label"
+    assert dict_meta["element_wise"] is True
+    assert "tags.label" in table["json_columns"]
+
+    lines = (
+        (out / "obserwatorium_uw" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    hdr = lines[0].split("\t")
+    rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
+    assert [r["tags.label"] for r in rows] == ["[1,2]", "[2,1,3]"]
+
+    dict_lines = (
+        (out / "obserwatorium_uw" / "tags_labels.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    assert dict_lines == [
+        "label_id\tlabel",
+        '1\t"Rzeczownik"',
+        '2\t"Derywat prosty"',
+        '3\t"Język potoczny"',
+    ]
+
+    # Stage 00c restores exact label lists in original order.
+    read_back = list(
+        RawSource(
+            out,
+            "obserwatorium_uw",
+            summary["tables"]["obserwatorium_uw"],
+        ).records("records")
+    )
+    for rec, expected in zip(read_back, records, strict=True):
+        assert json.loads(rec.cells["tags"]) == expected["tags"]

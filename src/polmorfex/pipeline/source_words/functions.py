@@ -1,5 +1,6 @@
 """Functions of the ``source_words`` stage."""
 
+import json
 import shutil
 import time
 from contextlib import ExitStack
@@ -84,6 +85,7 @@ from polmorfex.pipeline.singleton_lists import (
     filter_unwrapped_labelled,
     filter_unwrapped_objects,
     filtered_values_for,
+    json_text,
     mapped_columns_for,
     missing_required_hits,
     non_constant_hits,
@@ -275,11 +277,14 @@ def dictionary_summary(
     spec: DictionaryColumnSpec,
 ) -> dict[str, Any]:
     """Return the summary dictionary of a lookup-dictionary table."""
+    val_col = spec.dict_value_column
     entry = writer.summary(root)
-    entry["columns"] = [spec.key_column, spec.column]
-    entry["json_columns"] = [spec.column]
+    entry["columns"] = [spec.key_column, val_col]
+    entry["json_columns"] = [val_col]
     entry["key_column"] = spec.key_column
-    entry["value_column"] = spec.column
+    entry["value_column"] = val_col
+    if spec.element_wise:
+        entry["element_wise"] = True
     return entry
 
 
@@ -628,6 +633,39 @@ class TableWriters:
             self.dedup_affected[key] = self.dedup_affected.get(key, 0) + 1
         return updated
 
+    def _intern_dict_value(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        spec: DictionaryColumnSpec,
+        encoded_val: str,
+    ) -> str:
+        """Return or assign a deterministic ID for ``encoded_val``."""
+        part, active_target = location
+        key = (part, spec.column)
+        mapping = self.dict_ids.setdefault(key, {})
+        item_id = mapping.get(encoded_val)
+        if item_id is not None:
+            return item_id
+        item_id = str(len(mapping) + 1)
+        mapping[encoded_val] = item_id
+        if key not in self.dict_writers:
+            dict_target = active_target.with_name(
+                f"{spec.table_name}{TSV_SUFFIX}"
+            )
+            self.dict_writers[key] = open_writer(
+                stack, dict_target, [spec.key_column, spec.dict_value_column]
+            )
+        dict_writer = self.dict_writers[key]
+        pair = (item_id, encoded_val)
+        dict_writer.write_public(
+            pair,
+            self._public_row(dict_writer, pair),
+            sampled=True,
+            key=item_id,
+        )
+        return item_id
+
     def _encode_dictionaries(
         self,
         stack: ExitStack,
@@ -636,36 +674,30 @@ class TableWriters:
         row: dict[str, str],
         part_cols: set[str],
     ) -> dict[str, str]:
-        """Replace dictionary-encoded cells with stable schema IDs."""
+        """Replace dictionary-encoded cells with stable IDs."""
         updated = dict(row)
+        location = (part, active_target)
         for spec in self.dictionary_specs:
             if spec.column not in part_cols:
                 continue
             val = updated.get(spec.column, "")
             if not val:
                 continue
-            key = (part, spec.column)
-            mapping = self.dict_ids.setdefault(key, {})
-            schema_id = mapping.get(val)
-            if schema_id is None:
-                schema_id = str(len(mapping) + 1)
-                mapping[val] = schema_id
-                if key not in self.dict_writers:
-                    dict_target = active_target.with_name(
-                        f"{spec.table_name}{TSV_SUFFIX}"
+            if spec.element_wise:
+                items = json.loads(val)
+                ids = [
+                    int(
+                        self._intern_dict_value(
+                            stack, location, spec, json_text(item)
+                        )
                     )
-                    self.dict_writers[key] = open_writer(
-                        stack, dict_target, [spec.key_column, spec.column]
-                    )
-                dict_writer = self.dict_writers[key]
-                pair = (schema_id, val)
-                dict_writer.write_public(
-                    pair,
-                    self._public_row(dict_writer, pair),
-                    sampled=True,
-                    key=schema_id,
+                    for item in items
+                ]
+                updated[spec.column] = json_text(ids)
+            else:
+                updated[spec.column] = self._intern_dict_value(
+                    stack, location, spec, val
                 )
-            updated[spec.column] = schema_id
         return updated
 
     def _deferred_forms_writer(
@@ -746,7 +778,8 @@ class TableWriters:
         part_dict_cols = tuple(
             spec.column
             for spec in self.dictionary_specs
-            if (part, spec.column) in self.dict_writers
+            if not spec.element_wise
+            and (part, spec.column) in self.dict_writers
         )
         companion_cols = tuple(
             col for _, cols in self.companions for col in cols

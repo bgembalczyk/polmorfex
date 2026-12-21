@@ -70,7 +70,7 @@ def _read_jsonl_records(
 def _restore_cells(
     cells: dict[str, str],
     summary: dict[str, Any],
-    dictionaries: dict[str, dict[str, str]],
+    dictionaries: dict[str, tuple[dict[str, str], bool]],
 ) -> dict[str, str]:
     """Apply Stage 00b metadata reversals to one row's cell mapping."""
     if constants := summary.get(CONSTANT_COLUMNS_KEY):

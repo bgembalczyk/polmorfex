@@ -76,11 +76,18 @@ FORM_DEFERRAL_RULES: dict[str, FormDeferralRule] = {
 
 @dataclass(frozen=True, slots=True)
 class DictionaryColumnSpec:
-    """Rule replacing repeated JSON cell values with dictionary IDs."""
+    """Rule replacing repeated JSON values with dictionary IDs."""
 
     column: str
     table_name: str
     key_column: str = "schema_id"
+    value_column: str = ""
+    element_wise: bool = False
+
+    @property
+    def dict_value_column(self) -> str:
+        """Return the value column name stored in the dictionary TSV."""
+        return self.value_column or self.column
 
 
 DICTIONARY_COLUMNS: dict[str, tuple[DictionaryColumnSpec, ...]] = {
@@ -94,6 +101,15 @@ DICTIONARY_COLUMNS: dict[str, tuple[DictionaryColumnSpec, ...]] = {
         DictionaryColumnSpec(
             column="forms.tags",
             table_name="forms_tags_schemas",
+        ),
+    ),
+    "obserwatorium_uw": (
+        DictionaryColumnSpec(
+            column="tags.label",
+            table_name="tags_labels",
+            key_column="label_id",
+            value_column="label",
+            element_wise=True,
         ),
     ),
 }
@@ -294,7 +310,7 @@ def resolve_dictionary_path(
 
 def load_column_dictionaries(
     table_path: Path, summary: Mapping[str, Any]
-) -> dict[str, dict[str, str]]:
+) -> dict[str, tuple[dict[str, str], bool]]:
     """Load all dictionary lookup tables referenced by ``summary``."""
     raw_dicts: Mapping[str, Mapping[str, Any]] = summary.get(
         DICTIONARY_COLUMNS_KEY, {}
@@ -302,38 +318,50 @@ def load_column_dictionaries(
     if not raw_dicts:
         return {}
     table_rel = str(summary["path"])
-    loaded: dict[str, dict[str, str]] = {}
+    loaded: dict[str, tuple[dict[str, str], bool]] = {}
     for column, meta in raw_dicts.items():
         dict_path = resolve_dictionary_path(
             table_path, table_rel, str(meta["path"])
         )
         key_col = str(meta["key_column"])
         val_col = str(meta["value_column"])
+        element_wise = bool(meta.get("element_wise", False))
         lookup: dict[str, str] = {}
         for batch in read_tsv_batches_arrow(dict_path, [key_col, val_col]):
             keys = cast("list[str]", batch.column(key_col).to_pylist())
             vals = cast("list[str]", batch.column(val_col).to_pylist())
             lookup.update(zip(keys, vals, strict=True))
-        loaded[column] = lookup
+        loaded[column] = (lookup, element_wise)
     return loaded
 
 
 def expand_dictionary_cells(
     cells: Mapping[str, str],
-    dictionaries: Mapping[str, Mapping[str, str]],
+    dictionaries: Mapping[str, tuple[Mapping[str, str], bool]],
 ) -> dict[str, str]:
-    """Replace dictionary schema IDs in ``cells`` with full values."""
+    """Replace dictionary IDs in ``cells`` with full JSON values."""
     if not dictionaries:
         return dict(cells)
     updated = dict(cells)
-    for column, lookup in dictionaries.items():
-        schema_id = updated.get(column, "")
-        if not schema_id:
+    for column, (lookup, element_wise) in dictionaries.items():
+        raw_val = updated.get(column, "")
+        if not raw_val:
             continue
-        if schema_id not in lookup:
-            msg = f"Unknown dictionary id {schema_id!r} for {column!r}"
+        if element_wise:
+            ids = json.loads(raw_val)
+            restored: list[object] = []
+            for item_id in ids:
+                key = str(item_id)
+                if key not in lookup:
+                    msg = f"Unknown dictionary id {key!r} for {column!r}"
+                    raise KeyError(msg)
+                restored.append(json.loads(lookup[key]))
+            updated[column] = json_text(restored)
+            continue
+        if raw_val not in lookup:
+            msg = f"Unknown dictionary id {raw_val!r} for {column!r}"
             raise KeyError(msg)
-        updated[column] = lookup[schema_id]
+        updated[column] = lookup[raw_val]
     return updated
 
 
