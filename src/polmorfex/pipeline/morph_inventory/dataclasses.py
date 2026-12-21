@@ -4,6 +4,7 @@ from collections import Counter, deque
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
+from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io import (
     read_columns,
     read_tsv_header,
@@ -23,6 +24,7 @@ from polmorfex.core.paths import (
     INFLECTIONS_FILENAME,
     PROPER_INFLECTION_SEGMENTATIONS_FILENAME,
     PROPER_NAME_INFLECTIONS_FILENAME,
+    UNINFLECTED_WORDS_FILENAME,
 )
 from polmorfex.pipeline.morph_inventory.constants import (
     DEFAULT_STEM_SAMPLE_MODULUS,
@@ -443,3 +445,79 @@ class UpstreamContext:
                     ),
                 ),
             )
+
+    def iter_uninflected(
+        self, inflections_seg_dir: Path
+    ) -> Iterator[WordRecord]:
+        """Yield the word records of the uninflected words."""
+        path = inflections_seg_dir / UNINFLECTED_WORDS_FILENAME
+        if not path.is_file():
+            return
+        for word, pos in read_columns(path, ("word", "pos")):
+            id_mask, _, freq, tags = self.identity_meta.get(word, EMPTY_ID)
+            yield WordRecord(
+                word=word,
+                base_lemma=word,
+                pieces=(MorphPiece(morph=word, role="stem"),),
+                analysis_source="03d_uninflected",
+                is_citation=True,
+                pos="" if pos == EMPTY_CELL else pos,
+                source_mask=id_mask | self.base_lemma_masks.get(word, 0),
+                nkjp1m_freq=freq,
+                tags=tags,
+            )
+
+    def iter_deriv_and_compound_only(
+        self, words: list[str]
+    ) -> Iterator[WordRecord]:
+        """Yield records of words known only from derivation."""
+        for word in words:
+            spans = self.lemma_spans.get(word)
+            if word in self.compounds and spans is not None:
+                analysis_source = "03c_compound"
+                pieces = tuple(clip_spans(word, spans, propagated=False))
+            elif word in self.deriv_splits.prefix_suffix and spans is not None:
+                analysis_source = "03b_prefix_suffix"
+                pieces = tuple(clip_spans(word, spans, propagated=False))
+            elif word in self.deriv_splits.prefix and spans is not None:
+                analysis_source = "03b_prefix"
+                pieces = tuple(clip_spans(word, spans, propagated=False))
+            elif word in self.deriv_splits.suffix and spans is not None:
+                analysis_source = "03b_suffix"
+                pieces = tuple(clip_spans(word, spans, propagated=False))
+            else:
+                analysis_source = "03b_no_cut"
+                pieces = (MorphPiece(morph=word, role="stem"),)
+
+            id_mask, _, freq, tags = self.identity_meta.get(word, EMPTY_ID)
+            mask = (
+                id_mask
+                | self.deriv_sources.get(word, 0)
+                | self.base_lemma_masks.get(word, 0)
+            )
+            yield WordRecord(
+                word=word,
+                base_lemma=word,
+                pieces=pieces,
+                analysis_source=analysis_source,
+                is_citation=True,
+                pos=self.lookup_pos(word, word),
+                source_mask=mask,
+                nkjp1m_freq=freq,
+                tags=tags,
+                facts=(self.cut_masks.get(word, 0),),
+            )
+
+    def deriv_compound_words(self) -> set[str]:
+        """Return words known only from derivation or compounding.
+
+        These are the words without an inflection entry of their own;
+        the merged stream yields them through the fallback merge.
+        """
+        return (
+            set(self.deriv_splits.prefix)
+            | set(self.deriv_splits.suffix)
+            | set(self.deriv_splits.prefix_suffix)
+            | self.no_cut_words
+            | set(self.compounds)
+        )

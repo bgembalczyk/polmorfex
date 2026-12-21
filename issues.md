@@ -1924,8 +1924,19 @@ Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relat
 
 ### REF-39 — `UpstreamContext`
 
-- [ ] Rozszerzyć klasę `UpstreamContext` w
+- [x] Rozszerzyć klasę `UpstreamContext` w
   `src/polmorfex/pipeline/morph_inventory/dataclasses.py`.
+
+Wykonano 2026-12-21. `iter_uninflected` i
+`iter_deriv_and_compound_only` przeniesione do metod
+`UpstreamContext` (ciała 1:1, `ctx.` -> `self.`); zbiór słów
+derywacyjnych/złożonych bez własnego wpisu fleksyjnego liczy
+metoda `deriv_compound_words()` (`build_morph_inventory`
+przepięty); `InflSegRow.from_table` istniała już od REF-86.
+`stream_word_morphs` przepięty na metody kontekstu bez zmiany
+orkiestracji; eksporty obu generatorów usunięte z
+`__init__.py`. Weryfikacja: `ruff check`, `ruff format`,
+`mypy --strict src tests`, `pytest` (406 passed).
 
 Zależności — REF-34, REF-86, REF-81, REF-82.
 

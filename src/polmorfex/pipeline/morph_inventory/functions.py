@@ -62,10 +62,8 @@ from polmorfex.pipeline.morph_stats import (
     DerivationalSplits,
     DerivPosIndex,
     MorphCollector,
-    MorphPiece,
     TypedSpan,
     WordRecord,
-    clip_spans,
 )
 from polmorfex.pipeline.typed_segments import iter_typed_segments
 
@@ -79,7 +77,6 @@ if TYPE_CHECKING:
         InflMeta,
     )
 from polmorfex.pipeline.morph_inventory.constants import (
-    EMPTY_ID,
     WORD_MORPHS_COLUMNS,
 )
 from polmorfex.pipeline.morph_inventory.dataclasses import (
@@ -336,72 +333,6 @@ def iter_relation_infl_meta(
         yield (row[0], row[1]), (mask, freq, tags)
 
 
-def iter_uninflected(
-    inflections_seg_dir: Path,
-    ctx: UpstreamContext,
-) -> Iterator[WordRecord]:
-    """Yield the word records of the uninflected words."""
-    path = inflections_seg_dir / UNINFLECTED_WORDS_FILENAME
-    if not path.is_file():
-        return
-    for word, pos in read_columns(path, ("word", "pos")):
-        id_mask, _, freq, tags = ctx.identity_meta.get(word, EMPTY_ID)
-        yield WordRecord(
-            word=word,
-            base_lemma=word,
-            pieces=(MorphPiece(morph=word, role="stem"),),
-            analysis_source="03d_uninflected",
-            is_citation=True,
-            pos="" if pos == EMPTY_CELL else pos,
-            source_mask=id_mask | ctx.base_lemma_masks.get(word, 0),
-            nkjp1m_freq=freq,
-            tags=tags,
-        )
-
-
-def iter_deriv_and_compound_only(
-    words: list[str],
-    ctx: UpstreamContext,
-) -> Iterator[WordRecord]:
-    """Yield records of words known only from derivation."""
-    for word in words:
-        spans = ctx.lemma_spans.get(word)
-        if word in ctx.compounds and spans is not None:
-            analysis_source = "03c_compound"
-            pieces = tuple(clip_spans(word, spans, propagated=False))
-        elif word in ctx.deriv_splits.prefix_suffix and spans is not None:
-            analysis_source = "03b_prefix_suffix"
-            pieces = tuple(clip_spans(word, spans, propagated=False))
-        elif word in ctx.deriv_splits.prefix and spans is not None:
-            analysis_source = "03b_prefix"
-            pieces = tuple(clip_spans(word, spans, propagated=False))
-        elif word in ctx.deriv_splits.suffix and spans is not None:
-            analysis_source = "03b_suffix"
-            pieces = tuple(clip_spans(word, spans, propagated=False))
-        else:
-            analysis_source = "03b_no_cut"
-            pieces = (MorphPiece(morph=word, role="stem"),)
-
-        id_mask, _, freq, tags = ctx.identity_meta.get(word, EMPTY_ID)
-        mask = (
-            id_mask
-            | ctx.deriv_sources.get(word, 0)
-            | ctx.base_lemma_masks.get(word, 0)
-        )
-        yield WordRecord(
-            word=word,
-            base_lemma=word,
-            pieces=pieces,
-            analysis_source=analysis_source,
-            is_citation=True,
-            pos=ctx.lookup_pos(word, word),
-            source_mask=mask,
-            nkjp1m_freq=freq,
-            tags=tags,
-            facts=(ctx.cut_masks.get(word, 0),),
-        )
-
-
 def upstream_digests(
     opts: MorphInventoryOptions,
 ) -> dict[str, dict[str, object]]:
@@ -599,7 +530,7 @@ def iter_with_deriv_fallback(
             word = sorted_deriv[idx]
             idx += 1
             if word not in seen:
-                yield from iter_deriv_and_compound_only([word], ctx)
+                yield from ctx.iter_deriv_and_compound_only([word])
         if rec.word in deriv_compound_words:
             seen.add(rec.word)
         yield rec
@@ -607,7 +538,7 @@ def iter_with_deriv_fallback(
         word = sorted_deriv[idx]
         idx += 1
         if word not in seen:
-            yield from iter_deriv_and_compound_only([word], ctx)
+            yield from ctx.iter_deriv_and_compound_only([word])
 
 
 def iter_merged_word_records(
@@ -632,7 +563,7 @@ def iter_merged_word_records(
             opts.word_relations_dir, opts.inflections_seg_dir, proper=True
         ),
         ctx.iter_adverbs(opts.inflections_seg_dir),
-        iter_uninflected(opts.inflections_seg_dir, ctx),
+        ctx.iter_uninflected(opts.inflections_seg_dir),
     )
     primary = merge_word_streams(streams)
     return iter_with_deriv_fallback(primary, set(deriv_compound_only), ctx)
@@ -696,14 +627,7 @@ def build_morph_inventory(
     summary_path = prepare_output_dir(out)
 
     ctx = UpstreamContext.load(opts)
-    deriv_compound_words = (
-        set(ctx.deriv_splits.prefix)
-        | set(ctx.deriv_splits.suffix)
-        | set(ctx.deriv_splits.prefix_suffix)
-        | ctx.no_cut_words
-        | set(ctx.compounds)
-    )
-    deriv_compound_only = sorted(deriv_compound_words)
+    deriv_compound_only = sorted(ctx.deriv_compound_words())
 
     public_sources = public_source_mask(opts.sources_dir)
     collector = MorphCollector(
