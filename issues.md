@@ -2695,8 +2695,10 @@ Weryfikacja — `test_core.py`, `test_public_projection.py`, `test_base_lemmas_a
 
 ### REF-94 — `StageSpec`
 
-- [ ] Rozszerzyć klasę `StageSpec` w
-  `src/polmorfex/pipeline/run_manifest/dataclasses.py`.
+- [x] Rozszerzyć klasę `StageSpec` w
+  `src/polmorfex/pipeline/run_manifest/dataclasses.py`
+  (`StageSpec.from_options` z `stage_parameters` i `code_fingerprint`;
+  runner buduje specje fabryką, test łata `run_manifest.dataclasses`).
 
 - `execute` (`runner/functions.py:73`) buduje pięciopolowy
   `StageSpec` z identyfikatora, katalogu, parametrów

@@ -11,11 +11,9 @@ from polmorfex.core.source_flags import select_sources
 from polmorfex.pipeline.run_manifest import (
     RunLedger,
     StageSpec,
-    code_fingerprint,
     manifest_fingerprints,
     runtime_fingerprint,
     source_fingerprints,
-    stage_parameters,
 )
 from polmorfex.pipeline.runner.constants import (
     DEPENDENCIES,
@@ -70,12 +68,8 @@ def execute(
     t0 = time.perf_counter()
     tasks = stage_tasks(opts)
     specs = tuple(
-        StageSpec(
-            stage,
-            opts.stages_dir / directory,
-            stage_parameters(task.args[0]),
-            getattr(task.args[0], "workers", None),
-            code_fingerprint(stage),
+        StageSpec.from_options(
+            stage, opts.stages_dir / directory, task.args[0]
         )
         for stage, directory, task in zip(
             STAGES, STAGE_DIRS, tasks, strict=True
