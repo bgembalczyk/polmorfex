@@ -2792,8 +2792,11 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-80 — `StemStats`
 
-- [ ] Rozszerzyć klasę `StemStats` w
-  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+- [x] Rozszerzyć klasę `StemStats` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`
+  (`record_occurrence` na bazie `record_common` z rolami sąsiadów;
+  `count_columns`; `_write_stems` przepięte, recorder wyznacza tylko
+  sąsiadów i klucz).
 
 Zależności — REF-40.
 

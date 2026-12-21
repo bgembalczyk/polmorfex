@@ -143,23 +143,10 @@ class MorphRecorder:
         rctx: RecordContext,
     ) -> None:
         rec = rctx.rec
-        st = self.stats.stems[piece.morph]
-        st.record_common(rctx)
-        if rctx.is_infl:
-            st.infl_words += 1
-        elif rctx.is_deriv_only:
-            st.deriv_only_words += 1
-        elif rctx.is_adverb:
-            st.adverb_words += 1
-        elif rctx.is_uninflected:
-            st.uninflected_words += 1
-        if (
-            idx + 1 < len(rec.pieces)
-            and rec.pieces[idx + 1].role == "interfix"
-        ):
-            st.compound_left_words += 1
-        if idx > 0 and rec.pieces[idx - 1].role == "interfix":
-            st.compound_right_words += 1
-        st.prefixes.update(rctx.word_prefixes)
-        st.suffixes.update(rctx.word_suffixes)
-        st.endings.update(rctx.word_endings)
+        prev_role = rec.pieces[idx - 1].role if idx > 0 else None
+        next_role = (
+            rec.pieces[idx + 1].role if idx + 1 < len(rec.pieces) else None
+        )
+        self.stats.stems[piece.morph].record_occurrence(
+            rctx, prev_role=prev_role, next_role=next_role
+        )

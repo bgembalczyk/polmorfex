@@ -309,17 +309,7 @@ class MorphTableWriter:
             "\t".join(
                 (
                     morph,
-                    str(st.total_words),
-                    str(len(st.lemmas)),
-                    str(st.infl_words),
-                    str(st.deriv_only_words),
-                    str(st.compound_left_words),
-                    str(st.compound_right_words),
-                    str(st.adverb_words),
-                    str(st.uninflected_words),
-                    str(len(st.prefixes)),
-                    str(len(st.suffixes)),
-                    str(len(st.endings)),
+                    *st.count_columns(),
                     *st.usage_columns(),
                     "1" if morph in self.base_lemmas else "0",
                     other_roles(morph, "stem", role_sets),
