@@ -196,17 +196,31 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   a same cztery stałe kolumny są usuwane z aktywnego TSV i zapisywane raz
   w `SUMMARY.yaml` (`constant_columns`) z bezstratnym odtwarzaniem w 00c. W `kaikki_enwiktionary`
   pomijane są dodatkowo nieczytane przez 00c kolumny metadanych kategorii
-  (`senses.categories.{kind,source,_dis}`), a trzy techniczne kategorie
-  administracyjne Wikisłownika (`Pages with 1 entry`, `Pages with entries`,
-  `Polish entries with incorrect language header`) są usuwane z aktywnej
-  kolumny `senses.categories.name` (`filtered_values` w `SUMMARY.yaml`;
-  wiersze w `deferred/` zachowują oryginał). Ponadto aktywne wpisy form
-  fleksyjnych w `kaikki_enwiktionary` (z niepustym `senses.form_of.word`
-  i bez etymologii, list `forms.*` oraz `inflection_templates.name`) są
+  (`senses.categories.{kind,source,_dis}`), a osiem technicznych kategorii
+  administracyjnych Wikisłownika (`Pages using etymon with no ID`,
+  `Pages with 1 entry`, `Pages with entries`, `Polish entries referencing
+  missing etymons`, `Polish entries with incorrect language header`,
+  `Polish links with manual fragments`, `Polish links with redundant alt
+  parameters`, `Polish links with redundant wikilinks`) jest usuwanych z
+  aktywnej kolumny `senses.categories.name` (`filtered_values` w
+  `SUMMARY.yaml`; wiersze w `deferred/` zachowują oryginał). Ponadto
+  aktywne kolumny `senses.glosses` i `senses.form_of.word` są rozpakowywane
+  dwupoziomowo do wartości skalarnych (`unwrapped_list_depths`), aktywne
+  wpisy form fleksyjnych (z niepustym `senses.form_of.word` i bez
+  etymologii, list `forms.*` oraz `inflection_templates.name`) są
   wydzielane do osobnej, węższej tabeli
   `kaikki_enwiktionary/inflected_forms.tsv` (11 kolumn), podczas gdy
   lematy i pozostałe wpisy zostają w `kaikki_enwiktionary/records.tsv`
-  (23 kolumny); etap 00c odczytuje obie tabele.
+  (23 kolumny). W `records.tsv` błędnie zinterpretowane formy
+  (`error-unrecognized-form`) trafiają do osobnej tabeli
+  `deferred/kaikki_enwiktionary/forms.tsv` (z zachowaniem `record_row`,
+  `form_index`, wszystkich właściwości i nagłówków tabel fleksyjnych),
+  jednolite listy `forms.source` są upraszczane do pojedynczej wartości
+  (`collapsed_uniform_lists`), a powtarzalne listy `forms.tags` są
+  normalizowane do słownika
+  `kaikki_enwiktionary/forms_tags_schemas.tsv` (`dictionary_columns`);
+  etap 00c odczytuje obie aktywne tabele i bezstratnie odtwarza
+  przekształcone kolumny.
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
   (`normalize-sources`, alias `stage00c`): osobny `entries.parquet` dla
   każdego źródła, przed scalaniem i filtrowaniem słów. Zachowuje formę,

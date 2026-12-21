@@ -54,6 +54,26 @@ tables:
     - dataset
     - defer_reason
     - defer_columns
+  deferred/kaikki_enwiktionary/sample_forms.tsv:
+    path: deferred/kaikki_enwiktionary/sample_forms.tsv
+    storage: git
+    rows: 100
+    bytes: 21345
+    sha256: 2ce49561d99b2bbd3b462047db09d4bf5d7e61e17dde013140f58e1634673c45
+    columns:
+    - record_row
+    - word
+    - pos
+    - senses.id
+    - form_index
+    - form
+    - source
+    - tags
+    - table_tags
+    - inflection_template
+    - table_class
+    - defer_reason
+    - sources
   deferred/kaikki_enwiktionary/sample_records.tsv:
     path: deferred/kaikki_enwiktionary/sample_records.tsv
     storage: git
@@ -401,12 +421,22 @@ tables:
     - dataset
     - defer_reason
     - defer_columns
+  kaikki_enwiktionary/sample_forms_tags_schemas.tsv:
+    path: kaikki_enwiktionary/sample_forms_tags_schemas.tsv
+    storage: git
+    rows: 61
+    bytes: 43938
+    sha256: 1c60da5d769487c65d67717650595960a10762e16b7a358ab9d2a34ab579af07
+    columns:
+    - schema_id
+    - forms.tags
+    - sources
   kaikki_enwiktionary/sample_inflected_forms.tsv:
     path: kaikki_enwiktionary/sample_inflected_forms.tsv
     storage: git
     rows: 100
-    bytes: 20918
-    sha256: 251e7c44ee53f3d41aaac8efcd25ae3c8613bf5839368807671e1cb95ec19406
+    bytes: 20518
+    sha256: f1dd2e5a3ff9941f96d6295f60aa3182a3537606f7577b7cc3a12975da98a18c
     columns:
     - head_templates.name
     - head_templates.args.1
@@ -423,8 +453,8 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 159933
-    sha256: 8d7cb19af1bcc236d75e942fb961a367d2eabf4eb093ed17234e444170fff494
+    bytes: 61754
+    sha256: 22c65b5c0041a6524fa6b37aeb27615b59db2d174b95e7d9319492458ab62c9c
     columns:
     - etymology_links
     - etymology_templates.name
