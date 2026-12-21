@@ -568,11 +568,11 @@ dodatkowo: `categories.parents`, `forms.raw_tags`, `raw_tags`,
 ### kaikki_enwiktionary (`kaikki_enwiktionary/records.tsv`, 200 176 wierszy)
 
 Polskie hasła angielskiego Wikisłownika. Aktywna tabela ma 23 kolumny i
-59 874 wiersze; 140 302 wiersze trafiają do
-`deferred/kaikki_enwiktionary/records.tsv` (537 z powodu list
-wieloelementowych `head_templates.*`/`inflection_templates.*`,
-138 062 z powodu niepustych kolumn z `dropped_sparse_columns` oraz
-1 703 z powodu braku wartości w co najmniej jednej z 5 wymaganych kolumn
+51 126 wierszy; 149 050 wierszy trafia do
+`deferred/kaikki_enwiktionary/records.tsv` (36 374 z powodu list
+wieloelementowych `head_templates.*`/`inflection_templates.*`/`senses.*`,
+111 049 z powodu niepustych kolumn z `dropped_sparse_columns` oraz
+1 627 z powodu braku wartości w co najmniej jednej z 5 wymaganych kolumn
 z `required_columns`: `head_templates.name`, `head_templates.args.1`,
 `senses.glosses`, `senses.tags`, `senses.categories.name`, które
 pozostają w tabeli aktywnej). Z aktywnych komórek `senses.categories.name`
@@ -580,7 +580,9 @@ usuwane są dodatkowo trzy techniczne kategorie administracyjne
 Wikisłownika (`Pages with 1 entry`, `Pages with entries`, `Polish entries
 with incorrect language header`; wykaz w `filtered_values` w
 `SUMMARY.yaml`), a nieużywane przez 00c klucze `senses.categories.kind`,
-`source` i `_dis` są pomijane (`KAIKKI_EN_SKIP`). Wiersze w `deferred/`
+`source` i `_dis` są pomijane (`KAIKKI_EN_SKIP`). Pierwszy poziom
+wszystkich pięciu aktywnych kolumn `senses.*` jest rozpakowany (wiersze
+wieloznaczeniowe trafiają do `deferred/`). Wiersze w `deferred/`
 zachowują oryginalne kolumny przed rozpakowaniem list i obiektów oraz
 oryginalne nazwy kategorii (w tym `categories.name`, `derived.*`,
 `related.*`, `head_templates.args`, `inflection_templates.args`,
@@ -638,11 +640,11 @@ gdyby obiekt miał klucz bez kolumny lub jawną wartość `null`.
 | `head_templates.args.1`, `head_templates.args.2` | JSON, tekst | Dwa aktywne klucze argumentów pojedynczego szablonu nagłówka; pozostałe 53 klucze odkładają wiersz do `deferred/`. |
 | `inflection_templates.name` | JSON, tekst | Rozpakowana nazwa pojedynczego szablonu odmiany, np. `"pl-decl-noun-m-in"` (pusta komórka przy braku szablonu; wielokrotne szablony i szablony z niepustym `args` trafiają do `deferred/`). |
 | `pos` | JSON, tekst | Część mowy: `noun`, `verb`, `name`, `adj` i inne (ok. 20 wartości). |
-| `senses.glosses` | JSON, lista (lista tekstów lub `null`) | Definicje znaczenia po angielsku; jeden element to lista z definicją. Ma je 267 927 z 267 966 obiektów. Przykład elementu: `["perquisite, free gift"]`. |
-| `senses.tags` | JSON, lista (lista tekstów lub `null`) | Cechy znaczenia po angielsku, np. `feminine`, `masculine`, `person`, `inanimate`. Ma je 259 153 z 267 966 obiektów. Przykład elementu: `["inanimate", "masculine"]`. |
-| `senses.id` | JSON, lista (tekst lub `null`) | Identyfikatory znaczeń. |
-| `senses.categories.name` | JSON, lista (lista tekstów lub `null`) | Nazwy merytorycznych kategorii znaczenia po usunięciu trzech technicznych kategorii administracyjnych Wikisłownika (`kind`, `source`, `_dis` są pomijane, a `parents`, `orig` i `langcode` tylko w `deferred/`). |
-| `senses.form_of.word` | JSON, lista (lista tekstów lub `null`) | Hasła bazowe w odesłaniach znaczenia (`senses.form_of.extra` tylko w `deferred/`). |
+| `senses.glosses` | JSON, lista tekstów | Rozpakowana lista definicji jedynego znaczenia po angielsku. Przykład: `["perquisite, free gift"]`. |
+| `senses.tags` | JSON, lista tekstów | Rozpakowana lista cech jedynego znaczenia po angielsku, np. `["inanimate", "masculine"]`. |
+| `senses.id` | JSON, tekst lub `null` | Rozpakowany identyfikator jedynego znaczenia. |
+| `senses.categories.name` | JSON, lista tekstów lub `null` | Rozpakowane nazwy merytorycznych kategorii jedynego znaczenia po usunięciu trzech technicznych kategorii administracyjnych Wikisłownika (`kind`, `source`, `_dis` są pomijane, a `parents`, `orig` i `langcode` tylko w `deferred/`). |
+| `senses.form_of.word` | JSON, lista tekstów lub `null` | Rozpakowane hasła bazowe w odesłaniach jedynego znaczenia (`senses.form_of.extra` tylko w `deferred/`). |
 | `word` | JSON, tekst | Hasło. |
 | `dataset` | tekst | `kaikki_enwiktionary`. |
 

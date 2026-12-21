@@ -147,7 +147,9 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   Kolumny z listami JSON, w których udział wierszy z listą wieloelementową
   jest mniejszy niż 1% (`ccpl`: `lex.base`, `lex.ctag`;
   `kaikki_enwiktionary`: `head_templates.name`, `head_templates.args`,
-  `inflection_templates.name`, `inflection_templates.args`;
+  `inflection_templates.name`, `inflection_templates.args`, oraz
+  aktywne kolumny znaczeń `senses.glosses`, `senses.tags`, `senses.id`,
+  `senses.categories.name`, `senses.form_of.word`;
   `kaikki_plwiktionary`: `etymology_texts`; `unisegments_metamorphosis`:
   aktywne kolumny
   `annotation_json.UD_feats.*` — 2/200 wierszy klitykowych), są upraszczane

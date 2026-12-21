@@ -77,7 +77,7 @@ def _read_tsv_records(
                     cells, unwrapped_objs, list_cols
                 )
             if unwrapped:
-                cells = rewrap_cells(cells, unwrapped)
+                cells = rewrap_cells(cells, unwrapped, list_cols)
             yield Record(
                 file,
                 table,

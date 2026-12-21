@@ -69,6 +69,11 @@ SINGLETON_LISTS: dict[str, tuple[str, ...]] = {
         "head_templates.args",
         "inflection_templates.name",
         "inflection_templates.args",
+        "senses.glosses",
+        "senses.tags",
+        "senses.id",
+        "senses.categories.name",
+        "senses.form_of.word",
     ),
     "kaikki_plwiktionary": ("etymology_texts",),
     "unisegments_metamorphosis": tuple(
@@ -398,16 +403,51 @@ def rewrap_cell(cell: str) -> str:
     return f"[{cell}]"
 
 
+def _has_non_empty_sibling(
+    cells: Mapping[str, str],
+    column: str,
+    unwrapped: set[str],
+    list_columns: Mapping[str, Sequence[str]],
+) -> bool:
+    """Return whether a lifted-list sibling holds a non-empty value."""
+    parent = column.partition(SEPARATOR)[0]
+    if parent not in list_columns:
+        return False
+    prefix = f"{parent}{SEPARATOR}"
+    return any(
+        other != column
+        and other.startswith(prefix)
+        and cells.get(other, "") not in {"", "[]"}
+        for other in unwrapped
+    )
+
+
 def rewrap_cells(
-    cells: Mapping[str, str], columns: Sequence[str]
+    cells: Mapping[str, str],
+    columns: Sequence[str],
+    list_columns: Mapping[str, Sequence[str]] | None = None,
 ) -> dict[str, str]:
-    """Restore unwrapped singleton-list ``columns`` in ``cells``."""
+    """Restore unwrapped singleton-list ``columns`` in ``cells``.
+
+    When ``cell == "[]"`` belongs to a lifted list whose sibling column
+    holds a non-empty singleton value, ``"[]"`` is that sole element and
+    rewraps to ``"[[]]"`` instead of an empty outer list.
+    """
     if not columns:
         return dict(cells)
     updated = dict(cells)
+    lists = list_columns or {}
+    unwrapped_set = set(columns)
     for column in columns:
-        if column in updated:
-            updated[column] = rewrap_cell(updated[column])
+        if column not in updated:
+            continue
+        cell = updated[column]
+        if cell == "[]" and _has_non_empty_sibling(
+            updated, column, unwrapped_set, lists
+        ):
+            updated[column] = "[[]]"
+        else:
+            updated[column] = rewrap_cell(cell)
     return updated
 
 

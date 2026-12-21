@@ -528,13 +528,6 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
                 ],
                 "form_of": [{"word": "pies"}],
             },
-            {
-                "glosses": ["hound"],
-                "categories": [],
-            },
-            {
-                "glosses": ["bare"],
-            },
         ],
         "dataset": "kaikki_enwiktionary",
     }
@@ -1632,7 +1625,6 @@ def test_stage00b_kaikki_en_strips_admin_categories(tmp_path: Path) -> None:
                         {"name": "Polish nouns", "kind": "other"},
                     ],
                 },
-                {"glosses": ["alias"], "tags": ["colloquial"]},
             ],
             "dataset": "kaikki_enwiktionary",
         },
@@ -1690,8 +1682,8 @@ def test_stage00b_kaikki_en_strips_admin_categories(tmp_path: Path) -> None:
     )
     hdr = lines[0].split("\t")
     rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
-    assert rows[0]["senses.categories.name"] == "[[]]"
-    assert rows[1]["senses.categories.name"] == '[["Polish nouns"],null]'
+    assert rows[0]["senses.categories.name"] == "[]"
+    assert rows[1]["senses.categories.name"] == '["Polish nouns"]'
     d_lines = (
         (out / "deferred" / "kaikki_enwiktionary" / "records.tsv")
         .read_text("utf-8")
@@ -1711,4 +1703,109 @@ def test_stage00b_kaikki_en_strips_admin_categories(tmp_path: Path) -> None:
     assert json.loads(read_back[0].cells["senses"])[0]["categories"] == []
     senses_kot = json.loads(read_back[1].cells["senses"])
     assert senses_kot[0]["categories"] == [{"name": "Polish nouns"}]
-    assert "categories" not in senses_kot[1]
+
+
+def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
+    """Unwrap single-sense Kaikki EN rows and defer multi-sense rows."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+    records: list[dict[str, Any]] = [
+        {
+            "word": "kota",
+            "head_templates": [{"name": "head", "args": {"1": "pl"}}],
+            "senses": [
+                {
+                    "glosses": ["genitive of kot"],
+                    "tags": ["form-of", "genitive"],
+                    "id": "en-kota-1",
+                    "categories": [{"name": "Pages with 1 entry"}],
+                    "form_of": [{"word": "kot"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "zamek",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-in"}}],
+            "senses": [
+                {
+                    "glosses": ["castle"],
+                    "tags": ["masculine"],
+                    "id": "en-zamek-1",
+                    "categories": [{"name": "Polish nouns"}],
+                },
+                {
+                    "glosses": ["lock"],
+                    "tags": ["masculine"],
+                    "id": "en-zamek-2",
+                    "categories": [{"name": "Polish nouns"}],
+                },
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        records,
+        json_columns=["word", "head_templates", "senses"],
+    )
+    out = tmp_path / "00b"
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    assert (result.records, result.deferred) == (1, 1)
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
+    for col in (
+        "senses.glosses",
+        "senses.tags",
+        "senses.id",
+        "senses.categories.name",
+        "senses.form_of.word",
+    ):
+        assert col in table[UNWRAPPED_LISTS_KEY]
+    lines = (
+        (out / "kaikki_enwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    row = dict(zip(lines[0].split("\t"), lines[1].split("\t"), strict=True))
+    assert row["senses.glosses"] == '["genitive of kot"]'
+    assert row["senses.tags"] == '["form-of","genitive"]'
+    assert row["senses.id"] == '"en-kota-1"'
+    assert row["senses.categories.name"] == "[]"
+    assert row["senses.form_of.word"] == '["kot"]'
+    d_lines = (
+        (out / "deferred" / "kaikki_enwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    d_row = dict(
+        zip(d_lines[0].split("\t"), d_lines[1].split("\t"), strict=True)
+    )
+    assert d_row["word"] == '"zamek"'
+    assert d_row[DEFER_REASON_COLUMN] == MULTI_ELEMENT_REASON
+    assert d_row["senses.glosses"] == '[["castle"],["lock"]]'
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_enwiktionary",
+            summary["tables"]["kaikki_enwiktionary"],
+        ).records("records")
+    )
+    assert json.loads(read_back[0].cells["senses"]) == [
+        {
+            "glosses": ["genitive of kot"],
+            "tags": ["form-of", "genitive"],
+            "id": "en-kota-1",
+            "categories": [],
+            "form_of": [{"word": "kot"}],
+        }
+    ]
