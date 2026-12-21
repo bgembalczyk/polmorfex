@@ -15,7 +15,7 @@ For every qualifying column:
 
 import json
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from polmorfex.pipeline.ccpl_table.constants import SEGMENT_COLUMNS
 from polmorfex.pipeline.lifted_tables.constants import (
@@ -48,6 +48,8 @@ UNWRAPPED_OBJECTS_KEY = "unwrapped_objects"
 SPARSE_COLUMNS_KEY = "dropped_sparse_columns"
 REQUIRED_COLUMNS_KEY = "required_columns"
 CONSTANT_COLUMNS_KEY = "constant_columns"
+MAPPED_COLUMNS_KEY = "mapped_columns"
+SHAPE_CONSTANT_COLUMNS_KEY = "shape_constant_columns"
 FILTERED_VALUES_KEY = "filtered_values"
 UNIFORM_LISTS_KEY = "collapsed_uniform_lists"
 DEFER_REASON_COLUMN = "defer_reason"
@@ -57,6 +59,7 @@ MULTI_ELEMENT_REASON = "multi_element_list"
 SPARSE_COLUMN_REASON = "sparse_column"
 MISSING_REQUIRED_REASON = "missing_required_column"
 NON_CONSTANT_REASON = "non_constant_column"
+AMBIGUOUS_MAPPED_REASON = "ambiguous_mapped_column"
 SINGLETON_THRESHOLD = 0.01
 SPARSE_NULL_THRESHOLD = 0.99
 
@@ -154,6 +157,36 @@ REQUIRED_COLUMNS: dict[str, tuple[str, ...]] = {
 # omitted from active TSVs (reconstructed in Stage 00c from metadata).
 CONSTANT_COLUMNS: dict[str, dict[str, str]] = {
     "kaikki_plwiktionary": KAIKKI_PL_CONSTANT_COLUMNS,
+}
+
+
+@dataclass(frozen=True, slots=True)
+class ShapeConstantSpec:
+    """Column sharing a template column's JSON list/null shape."""
+
+    template_column: str
+    leaf_value: str
+
+
+# Columns whose value is uniquely determined by another active column;
+# omitted from active TSV and reconstructed in Stage 00c from metadata.
+MAPPED_COLUMNS: dict[str, dict[str, str]] = {
+    "kaikki_plwiktionary": {"pos": "pos_title"},
+}
+
+# Columns whose nested JSON list/null shape mirrors a template column
+# with a single constant leaf string; omitted from active TSV.
+SHAPE_CONSTANT_COLUMNS: dict[str, dict[str, ShapeConstantSpec]] = {
+    "kaikki_plwiktionary": {
+        "senses.categories.kind": ShapeConstantSpec(
+            template_column="senses.categories.name",
+            leaf_value="other",
+        ),
+        "senses.categories.source": ShapeConstantSpec(
+            template_column="senses.categories.name",
+            leaf_value="w",
+        ),
+    },
 }
 
 # Technical/maintenance values stripped from JSON list cells of active
@@ -310,6 +343,100 @@ def non_constant_hits(
     return tuple(
         col for col, expected in constants.items() if row[col] != expected
     )
+
+
+def mapped_columns_for(source: str, columns: Sequence[str]) -> dict[str, str]:
+    """Return configured mapped ``target -> source`` columns present."""
+    configured = MAPPED_COLUMNS.get(source, {})
+    if not configured:
+        return {}
+    present = set(columns)
+    return {
+        target: src
+        for target, src in configured.items()
+        if target in present and src in present
+    }
+
+
+def shape_constant_columns_for(
+    source: str, columns: Sequence[str]
+) -> dict[str, ShapeConstantSpec]:
+    """Return configured shape-constant specs whose columns exist."""
+    configured = SHAPE_CONSTANT_COLUMNS.get(source, {})
+    if not configured:
+        return {}
+    present = set(columns)
+    return {
+        col: spec
+        for col, spec in configured.items()
+        if col in present and spec.template_column in present
+    }
+
+
+def _fill_shape(value: object, leaf_value: str) -> object:
+    """Replace non-null leaves in nested lists with ``leaf_value``."""
+    if isinstance(value, list):
+        return [_fill_shape(item, leaf_value) for item in value]
+    if value is None:
+        return None
+    return leaf_value
+
+
+def fill_json_shape(template_cell: str, leaf_value: str) -> str:
+    """Return a JSON cell mirroring ``template_cell`` with one leaf."""
+    if not template_cell:
+        return ""
+    return json_text(_fill_shape(json.loads(template_cell), leaf_value))
+
+
+def shape_constant_hits(
+    row: Mapping[str, str],
+    specs: Mapping[str, ShapeConstantSpec],
+) -> tuple[str, ...]:
+    """Return shape-constant columns differing from their template."""
+    if not specs:
+        return ()
+    hits: list[str] = []
+    for col, spec in specs.items():
+        expected = fill_json_shape(row[spec.template_column], spec.leaf_value)
+        if row[col] != expected:
+            hits.append(col)
+    return tuple(hits)
+
+
+def expand_mapped_cells(
+    cells: Mapping[str, str],
+    mapped: Mapping[str, Mapping[str, Any]],
+) -> dict[str, str]:
+    """Restore mapped columns from their source columns and lookup."""
+    if not mapped:
+        return dict(cells)
+    updated = dict(cells)
+    for target, spec in mapped.items():
+        src_val = updated.get(str(spec["source"]), "")
+        lookup: Mapping[str, str] = spec["mapping"]
+        if src_val in lookup:
+            updated[target] = lookup[src_val]
+        elif not src_val:
+            updated[target] = ""
+        else:
+            msg = f"Unmapped source value {src_val!r} for {target!r}"
+            raise KeyError(msg)
+    return updated
+
+
+def expand_shape_constants(
+    cells: Mapping[str, str],
+    specs: Mapping[str, Mapping[str, str]],
+) -> dict[str, str]:
+    """Restore shape-constant columns from their template columns."""
+    if not specs:
+        return dict(cells)
+    updated = dict(cells)
+    for target, spec in specs.items():
+        template_cell = updated.get(spec["template"], "")
+        updated[target] = fill_json_shape(template_cell, spec["value"])
+    return updated
 
 
 def filtered_values_for(

@@ -47,20 +47,24 @@ from polmorfex.pipeline.sample_words import (
     sample_key,
 )
 from polmorfex.pipeline.singleton_lists import (
+    AMBIGUOUS_MAPPED_REASON,
     CONSTANT_COLUMNS_KEY,
     DEFER_METADATA_COLUMNS,
     DEFERRED_DIRNAME,
     FILTERED_VALUES_KEY,
+    MAPPED_COLUMNS_KEY,
     MISSING_REQUIRED_REASON,
     MULTI_ELEMENT_REASON,
     NON_CONSTANT_REASON,
     REQUIRED_COLUMNS_KEY,
+    SHAPE_CONSTANT_COLUMNS_KEY,
     SPARSE_COLUMN_REASON,
     SPARSE_COLUMNS_KEY,
     UNIFORM_LISTS_KEY,
     UNWRAPPED_LIST_DEPTHS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
+    ShapeConstantSpec,
     TableSplit,
     collapse_uniform_row,
     constant_columns_for,
@@ -69,9 +73,12 @@ from polmorfex.pipeline.singleton_lists import (
     filter_row_values,
     filter_unwrapped_objects,
     filtered_values_for,
+    mapped_columns_for,
     missing_required_hits,
     non_constant_hits,
     required_columns_for,
+    shape_constant_columns_for,
+    shape_constant_hits,
     singleton_columns_for,
     singleton_depths_for,
     sparse_columns_for,
@@ -278,6 +285,8 @@ class TableWriters:
     sparse: tuple[str, ...]
     required: tuple[str, ...]
     constants: dict[str, str]
+    mapped: dict[str, str]
+    shape_constants: dict[str, ShapeConstantSpec]
     filtered_values: dict[str, frozenset[str]]
     uniform_lists: tuple[str, ...]
     form_deferral: FormDeferralRule | None
@@ -293,6 +302,7 @@ class TableWriters:
     deferred_forms_rows: dict[str, int]
     dict_writers: dict[tuple[str, str], SampledTsvWriter]
     dict_ids: dict[tuple[str, str], dict[str, str]]
+    mapped_values: dict[tuple[str, str], dict[str, str]]
 
     def _prepare_row(
         self, row: dict[str, str]
@@ -316,6 +326,9 @@ class TableWriters:
         non_const_cols = non_constant_hits(processed, self.constants)
         if non_const_cols:
             return row, NON_CONSTANT_REASON, non_const_cols
+        shape_cols = shape_constant_hits(processed, self.shape_constants)
+        if shape_cols:
+            return row, NON_CONSTANT_REASON, shape_cols
         if self.filtered_values:
             processed = filter_row_values(processed, self.filtered_values)
         return processed, "", ()
@@ -349,39 +362,26 @@ class TableWriters:
             else in_canary_sample(word, SAMPLE_MODULUS)
         )
         processed, reason, defer_cols = self._prepare_row(row)
+        if not defer_cols and self.mapped:
+            active_part_hint = (
+                self.split.table_name
+                if self.split and self.split.matches(processed)
+                else part
+            )
+            bad_mapped = self._record_mapped(active_part_hint, processed)
+            if bad_mapped:
+                processed, reason, defer_cols = (
+                    row,
+                    AMBIGUOUS_MAPPED_REASON,
+                    bad_mapped,
+                )
         if defer_cols:
-            if part not in self.active:
-                self.active[part] = open_writer(
-                    stack, target, self.active_columns
-                )
-            if part not in self.deferred:
-                deferred_target = (
-                    self.root
-                    / DEFERRED_DIRNAME
-                    / target.relative_to(self.root)
-                )
-                self.deferred[part] = open_writer(
-                    stack,
-                    deferred_target,
-                    [*self.columns, *DEFER_METADATA_COLUMNS],
-                )
-            cols_text = ",".join(defer_cols)
-            values = (
-                *(processed[column] for column in self.columns),
-                reason,
-                cols_text,
+            self._write_deferred(
+                stack,
+                (part, target),
+                (processed, reason, defer_cols),
+                (sampled, word),
             )
-            writer = self.deferred[part]
-            writer.write_public(
-                values,
-                self._public_row(writer, values),
-                sampled=sampled,
-                key=word,
-            )
-            reason_counts = self.deferred_by_reason.setdefault(part, {})
-            reason_counts[reason] = reason_counts.get(reason, 0) + 1
-            col_counts = self.deferred_by_cols.setdefault(part, {})
-            col_counts[cols_text] = col_counts.get(cols_text, 0) + 1
             return
         active_part = part
         active_target = target
@@ -421,6 +421,72 @@ class TableWriters:
             sampled=sampled,
             key=word,
         )
+
+    def _write_deferred(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        payload: tuple[dict[str, str], str, tuple[str, ...]],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Write one deferred row with its reason and columns."""
+        part, target = location
+        processed, reason, defer_cols = payload
+        sampled, word = sampling
+        if part not in self.active:
+            self.active[part] = open_writer(stack, target, self.active_columns)
+        if part not in self.deferred:
+            deferred_target = (
+                self.root / DEFERRED_DIRNAME / target.relative_to(self.root)
+            )
+            self.deferred[part] = open_writer(
+                stack,
+                deferred_target,
+                [*self.columns, *DEFER_METADATA_COLUMNS],
+            )
+        cols_text = ",".join(defer_cols)
+        values = (
+            *(processed[column] for column in self.columns),
+            reason,
+            cols_text,
+        )
+        writer = self.deferred[part]
+        writer.write_public(
+            values,
+            self._public_row(writer, values),
+            sampled=sampled,
+            key=word,
+        )
+        reason_counts = self.deferred_by_reason.setdefault(part, {})
+        reason_counts[reason] = reason_counts.get(reason, 0) + 1
+        col_counts = self.deferred_by_cols.setdefault(part, {})
+        col_counts[cols_text] = col_counts.get(cols_text, 0) + 1
+
+    def _record_mapped(
+        self, part: str, row: dict[str, str]
+    ) -> tuple[str, ...]:
+        """Record ``source -> target`` pairs or report conflicts."""
+        conflicts: list[str] = []
+        pending: list[tuple[tuple[str, str], str, str]] = []
+        for target, src in self.mapped.items():
+            src_val = row.get(src, "")
+            tgt_val = row.get(target, "")
+            if not src_val:
+                if tgt_val:
+                    conflicts.append(target)
+                continue
+            key = (part, target)
+            mapping = self.mapped_values.get(key)
+            if mapping is not None and src_val in mapping:
+                if mapping[src_val] != tgt_val:
+                    conflicts.append(target)
+            else:
+                pending.append((key, src_val, tgt_val))
+        if conflicts:
+            return tuple(conflicts)
+        for key, src_val, tgt_val in pending:
+            self.mapped_values.setdefault(key, {})[src_val] = tgt_val
+        return ()
 
     def _encode_dictionaries(
         self,
@@ -544,7 +610,13 @@ class TableWriters:
         )
         active_json = drop_columns(
             expand_columns(self.json_columns, self.unwrapped_objs),
-            (*omitted, *self.constants, *part_dict_cols),
+            (
+                *omitted,
+                *self.constants,
+                *self.mapped,
+                *self.shape_constants,
+                *part_dict_cols,
+            ),
         )
         active_unwrapped_objs = {
             name: keys
@@ -606,6 +678,26 @@ class TableWriters:
             summary[REQUIRED_COLUMNS_KEY] = part_required
         if self.constants:
             summary[CONSTANT_COLUMNS_KEY] = dict(self.constants)
+        part_mapped = {
+            target: {
+                "source": src,
+                "mapping": dict(
+                    sorted(self.mapped_values.get((part, target), {}).items())
+                ),
+            }
+            for target, src in self.mapped.items()
+            if (part, target) in self.mapped_values
+        }
+        if part_mapped:
+            summary[MAPPED_COLUMNS_KEY] = part_mapped
+        if self.shape_constants:
+            summary[SHAPE_CONSTANT_COLUMNS_KEY] = {
+                col: {
+                    "template": spec.template_column,
+                    "value": spec.leaf_value,
+                }
+                for col, spec in self.shape_constants.items()
+            }
         part_filtered = {
             col: sorted(vals)
             for col, vals in self.filtered_values.items()
@@ -658,7 +750,10 @@ def export_table(
     sparse = sparse_columns_for(source, expanded_columns)
     remaining = drop_columns(expanded_columns, sparse)
     constants = constant_columns_for(source, remaining)
-    active_columns = drop_columns(remaining, tuple(constants))
+    after_const = drop_columns(remaining, tuple(constants))
+    mapped = mapped_columns_for(source, after_const)
+    shape_constants = shape_constant_columns_for(source, after_const)
+    active_columns = drop_columns(after_const, (*mapped, *shape_constants))
     required = required_columns_for(source, active_columns)
     filtered_values = filtered_values_for(source, active_columns)
     uniform_lists = uniform_list_columns_for(source, active_columns)
@@ -680,6 +775,8 @@ def export_table(
         sparse=sparse,
         required=required,
         constants=constants,
+        mapped=mapped,
+        shape_constants=shape_constants,
         filtered_values={k: frozenset(v) for k, v in filtered_values.items()},
         uniform_lists=uniform_lists,
         form_deferral=form_deferral,
@@ -695,6 +792,7 @@ def export_table(
         deferred_forms_rows={},
         dict_writers={},
         dict_ids={},
+        mapped_values={},
     )
     with ExitStack() as stack:
         for key, row in table_rows(raw, table, files, reshaped):

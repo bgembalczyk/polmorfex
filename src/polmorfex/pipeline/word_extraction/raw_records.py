@@ -16,10 +16,14 @@ from polmorfex.pipeline.lifted_tables import (
 from polmorfex.pipeline.lifted_tables.constants import LISTS_KEY
 from polmorfex.pipeline.singleton_lists import (
     CONSTANT_COLUMNS_KEY,
+    MAPPED_COLUMNS_KEY,
+    SHAPE_CONSTANT_COLUMNS_KEY,
     UNIFORM_LISTS_KEY,
     UNWRAPPED_LIST_DEPTHS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
+    expand_mapped_cells,
+    expand_shape_constants,
     expand_uniform_cells,
     join_unwrapped_objects,
     rewrap_cells,
@@ -66,10 +70,18 @@ def _read_tsv_records(
     header = read_tsv_header(path)
     names = native_columns(summary)
     constants: dict[str, str] = summary.get(CONSTANT_COLUMNS_KEY, {})
+    mapped_cols: dict[str, dict[str, Any]] = summary.get(
+        MAPPED_COLUMNS_KEY, {}
+    )
+    shape_constants: dict[str, dict[str, str]] = summary.get(
+        SHAPE_CONSTANT_COLUMNS_KEY, {}
+    )
     dictionaries = load_column_dictionaries(path, summary)
     uniform_lists = tuple(summary.get(UNIFORM_LISTS_KEY, ()))
     joined = (
         bool(constants)
+        or bool(mapped_cols)
+        or bool(shape_constants)
         or bool(dictionaries)
         or bool(uniform_lists)
         or names != header
@@ -91,6 +103,8 @@ def _read_tsv_records(
             cells = dict(zip(header, values, strict=True))
             if constants:
                 cells.update(constants)
+            if mapped_cols:
+                cells = expand_mapped_cells(cells, mapped_cols)
             if dictionaries:
                 cells = expand_dictionary_cells(cells, dictionaries)
             if unwrapped_objs:
@@ -101,6 +115,8 @@ def _read_tsv_records(
                 cells = rewrap_cells(
                     cells, unwrapped, list_cols, unwrapped_depths
                 )
+            if shape_constants:
+                cells = expand_shape_constants(cells, shape_constants)
             if uniform_lists:
                 cells = expand_uniform_cells(cells, uniform_lists, list_cols)
             yield Record(
@@ -128,7 +144,12 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
     of tokens keep their own columns, and are numbered by sentence if
     the table has the sentence number.
     """
-    columns = [*summary["columns"], *summary.get(CONSTANT_COLUMNS_KEY, ())]
+    columns = [
+        *summary["columns"],
+        *summary.get(CONSTANT_COLUMNS_KEY, ()),
+        *summary.get(MAPPED_COLUMNS_KEY, ()),
+        *summary.get(SHAPE_CONSTANT_COLUMNS_KEY, ()),
+    ]
     if TokenRows.from_summary(summary):
         return columns
     return original_columns(columns, lifted_columns(summary))

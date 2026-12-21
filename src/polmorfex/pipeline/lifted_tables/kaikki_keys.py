@@ -625,4 +625,5 @@ KAIKKI_PL_CONSTANT_COLUMNS: dict[str, str] = {
     "categories.kind": '["other"]',
     "categories.source": '["w"]',
     "categories.orig": '["polski (indeks)"]',
+    "dataset": "kaikki_plwiktionary",
 }

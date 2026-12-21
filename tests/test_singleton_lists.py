@@ -18,14 +18,17 @@ from polmorfex.pipeline.form_cleanup import (
     split_deferred_forms,
 )
 from polmorfex.pipeline.singleton_lists import (
+    AMBIGUOUS_MAPPED_REASON,
     CONSTANT_COLUMNS_KEY,
     DEFER_COLUMNS_COLUMN,
     DEFER_REASON_COLUMN,
     FILTERED_VALUES_KEY,
+    MAPPED_COLUMNS_KEY,
     MISSING_REQUIRED_REASON,
     MULTI_ELEMENT_REASON,
     NON_CONSTANT_REASON,
     REQUIRED_COLUMNS_KEY,
+    SHAPE_CONSTANT_COLUMNS_KEY,
     SPARSE_COLUMN_REASON,
     SPARSE_COLUMNS_KEY,
     UNIFORM_LISTS_KEY,
@@ -37,6 +40,7 @@ from polmorfex.pipeline.singleton_lists import (
     cell_has_value,
     collapse_uniform_cell,
     expand_uniform_cells,
+    fill_json_shape,
     missing_required_hits,
     rewrap_cell,
     sparse_hits,
@@ -577,7 +581,9 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
         "senses": [
             {
                 "glosses": ["zwierzę"],
-                "categories": [{"name": "rzeczowniki", "kind": "pos"}],
+                "categories": [
+                    {"name": "rzeczowniki", "kind": "other", "source": "w"}
+                ],
             },
             {"glosses": ["inne"]},
         ],
@@ -2499,3 +2505,148 @@ def test_stage00b_kaikki_en_normalizes_forms_tags_dictionary(
     )
     for rec, expected in zip(read_back, records, strict=True):
         assert json.loads(rec.cells["forms"]) == expected["forms"]
+
+
+def test_fill_json_shape_preserves_nesting_and_nulls() -> None:
+    """Shape filling mirrors list depth and keeps nulls intact."""
+    assert fill_json_shape('[["a","b"],null,[]]', "other") == (
+        '[["other","other"],null,[]]'
+    )
+    assert fill_json_shape("[null]", "w") == "[null]"
+    assert fill_json_shape("", "w") == ""
+
+
+def test_stage00b_kaikki_pl_drops_redundant_columns_losslessly(
+    tmp_path: Path,
+) -> None:
+    """Drop dataset, pos and sense-category kind/source losslessly."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_plwiktionary")
+    records: list[dict[str, Any]] = [
+        {
+            "word": "kot",
+            "pos": "noun",
+            "pos_title": "rzeczownik",
+            "senses": [
+                {
+                    "glosses": ["zwierzę"],
+                    "categories": [
+                        {
+                            "name": "Język polski",
+                            "kind": "other",
+                            "source": "w",
+                        },
+                        {
+                            "name": "Ssaki",
+                            "kind": "other",
+                            "source": "w",
+                        },
+                    ],
+                },
+            ],
+            "dataset": "kaikki_plwiktionary",
+        },
+        {
+            "word": "pies",
+            "pos": "noun",
+            "pos_title": "rzeczownik",
+            "senses": [{"glosses": ["zwierzę"]}],
+            "dataset": "kaikki_plwiktionary",
+        },
+        {
+            "word": "biec",
+            "pos": "verb",
+            "pos_title": "czasownik",
+            "senses": [{"glosses": ["poruszać się szybko"]}],
+            "dataset": "kaikki_plwiktionary",
+        },
+        {
+            "word": "konflikt",
+            "pos": "adj",
+            "pos_title": "rzeczownik",
+            "senses": [{"glosses": ["sprzeczny pos"]}],
+            "dataset": "kaikki_plwiktionary",
+        },
+        {
+            "word": "inny_kind",
+            "pos": "noun",
+            "pos_title": "rzeczownik",
+            "senses": [
+                {
+                    "glosses": ["zły kind"],
+                    "categories": [
+                        {"name": "Kat", "kind": "pos", "source": "w"}
+                    ],
+                }
+            ],
+            "dataset": "kaikki_plwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_plwiktionary",
+        "pl.jsonl.gz",
+        records,
+        json_columns=["word", "pos", "pos_title", "senses"],
+    )
+    out = tmp_path / "00b"
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_plwiktionary",),
+        )
+    )
+    expected_active = 3
+    assert (result.records, result.deferred) == (expected_active, TWO)
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
+    for dropped in (
+        "dataset",
+        "pos",
+        "senses.categories.kind",
+        "senses.categories.source",
+    ):
+        assert dropped not in table["columns"]
+        assert dropped not in table["json_columns"]
+    assert table[CONSTANT_COLUMNS_KEY]["dataset"] == "kaikki_plwiktionary"
+    assert table[MAPPED_COLUMNS_KEY] == {
+        "pos": {
+            "source": "pos_title",
+            "mapping": {
+                '"czasownik"': '"verb"',
+                '"rzeczownik"': '"noun"',
+            },
+        }
+    }
+    assert table[SHAPE_CONSTANT_COLUMNS_KEY] == {
+        "senses.categories.kind": {
+            "template": "senses.categories.name",
+            "value": "other",
+        },
+        "senses.categories.source": {
+            "template": "senses.categories.name",
+            "value": "w",
+        },
+    }
+    assert table["deferred_file"]["reasons"] == {
+        AMBIGUOUS_MAPPED_REASON: 1,
+        NON_CONSTANT_REASON: 1,
+    }
+
+    # Stage 00c restores dataset, pos, and full categories losslessly.
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_plwiktionary",
+            summary["tables"]["kaikki_plwiktionary"],
+        ).records("records")
+    )
+    assert len(read_back) == expected_active
+    for rec, expected in zip(
+        read_back, records[:expected_active], strict=True
+    ):
+        assert rec.cells["dataset"] == "kaikki_plwiktionary"
+        assert json.loads(rec.cells["pos"]) == expected["pos"]
+        assert json.loads(rec.cells["senses"]) == expected["senses"]
