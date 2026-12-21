@@ -490,6 +490,30 @@ class MorphologyData:
             compounds_o=compounds_o, compounds_other=compounds_other
         )
 
+    def write_words_table(
+        self,
+        paths: CompoundPaths,
+        sampling: TsvSampling,
+        ordered: Sequence[str],
+    ) -> dict[str, object]:
+        """Write the words list table; return its summary."""
+        return write_tsv_summary(
+            paths.out,
+            paths.words_path,
+            ["word"],
+            ((word, self.masks.get(word, 0)) for word in ordered),
+            sampling,
+        )
+
+    def summary_section(self, compounds: dict[str, int]) -> dict[str, object]:
+        """Return the summary entries derived from morphology data."""
+        return {
+            "words_per_table": self.per_table,
+            "compounds": compounds,
+            "stems_that_are_words": len(self.word_stems),
+            "o_combining_stems": len(self.o_stems - self.word_stems),
+        }
+
 
 @dataclass(frozen=True, slots=True)
 class CompoundRows:

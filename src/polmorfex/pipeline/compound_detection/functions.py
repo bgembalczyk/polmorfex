@@ -10,7 +10,6 @@ from polmorfex.core.io import (
     read_column_set,
     read_columns,
     write_summary_yaml,
-    write_tsv_summary,
 )
 from polmorfex.core.morphology import MORPH_SEPARATOR, O_INTERFIX
 from polmorfex.core.paths import (
@@ -147,29 +146,6 @@ def o_combining_stems(
     )
 
 
-def write_compound_tables(
-    paths: CompoundPaths,
-    opts: CompoundDetectionOptions,
-    ordered: Sequence[str],
-    masks: dict[str, int],
-    rows: CompoundRows,
-) -> dict[str, dict[str, object]]:
-    """Write the words list and both compound tables."""
-    sampling = TsvSampling(
-        public_source_mask(opts.sources_dir), opts.sample_modulus
-    )
-    return {
-        "words": write_tsv_summary(
-            paths.out,
-            paths.words_path,
-            ["word"],
-            ((word, masks.get(word, 0)) for word in ordered),
-            sampling,
-        ),
-        **rows.write_tables(paths, sampling),
-    }
-
-
 def compound_summary(
     opts: CompoundDetectionOptions,
     morph: MorphologyData,
@@ -186,10 +162,7 @@ def compound_summary(
             "into -o- and deferred other interfixes."
         ),
         "words": len(ordered),
-        "words_per_table": morph.per_table,
-        "compounds": rows.counts(),
-        "stems_that_are_words": len(morph.word_stems),
-        "o_combining_stems": len(morph.o_stems - morph.word_stems),
+        **morph.summary_section(rows.counts()),
         "min_stem_length": opts.min_stem_length,
         "zero_interfix": opts.zero_interfix,
         "tables": tables,
@@ -233,7 +206,13 @@ def detect_compounds(
         opts.zero_interfix,
     )
     rows = morph.scan_words(ordered, configs)
-    tables = write_compound_tables(paths, opts, ordered, morph.masks, rows)
+    sampling = TsvSampling(
+        public_source_mask(opts.sources_dir), opts.sample_modulus
+    )
+    tables = {
+        "words": morph.write_words_table(paths, sampling, ordered),
+        **rows.write_tables(paths, sampling),
+    }
     summary = compound_summary(opts, morph, ordered, rows, tables)
     write_summary_yaml(paths.summary_path, summary)
     return compound_detection_result(paths, morph, ordered, rows, t0)

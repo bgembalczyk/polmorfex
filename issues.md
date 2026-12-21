@@ -2491,7 +2491,7 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-66 — `MorphologyData`
 
-- [ ] Rozszerzyć klasę `MorphologyData` w
+- [x] Rozszerzyć klasę `MorphologyData` w
   `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
 
 Zależności — REF-62, REF-63, REF-65.
