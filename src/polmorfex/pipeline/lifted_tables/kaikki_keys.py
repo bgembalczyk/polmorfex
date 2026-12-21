@@ -315,6 +315,7 @@ KAIKKI_EN_SKIP: Keys = {
     ),
     "derived": ("_dis1", "english", "translation", "roman", "alt"),
     "etymology_templates": ("expansion",),
+    "etymology_templates.args": ("text", "tree"),
     "forms": ("links", "head_nr", "roman"),
     "head_templates": ("expansion",),
     "related": (
@@ -325,6 +326,7 @@ KAIKKI_EN_SKIP: Keys = {
         "roman",
     ),
     "senses": (
+        "glosses",
         "links",
         "raw_glosses",
         "wikipedia",
@@ -499,6 +501,7 @@ KAIKKI_EN_DROP = frozenset(
         "coordinate_terms",
         "descendants",
         "etymology_number",
+        "etymology_text",
         "hyphenation",
         "hyphenations",
         "info_templates",
@@ -528,12 +531,12 @@ KAIKKI_PL_DROP = frozenset(
     }
 )
 # Template-argument keys kept in active Kaikki EN Stage 00b tables.
-KAIKKI_EN_KEPT_ETYMOLOGY_ARGS = frozenset({"1", "2", "3", "text", "tree"})
+KAIKKI_EN_KEPT_ETYMOLOGY_ARGS = frozenset({"1", "2", "3"})
 KAIKKI_EN_KEPT_HEAD_ARGS = frozenset({"1", "2"})
 # Columns deferred to ``deferred/`` and omitted from active Stage 00b
 # tables: >99%-null columns plus explicitly deferred Kaikki EN fields
 # (categories, top-level and sense-level derived/related, alt_of,
-# etymology_templates.args outside ``1``-``3``/``text``/``tree``,
+# etymology_templates.args outside ``1``-``3`` and skipped keys,
 # head_templates.args beyond ``1``/``2``, all inflection_templates.args,
 # and selected sense metadata columns).
 KAIKKI_EN_SPARSE_COLUMNS: tuple[str, ...] = (
@@ -545,6 +548,7 @@ KAIKKI_EN_SPARSE_COLUMNS: tuple[str, ...] = (
         f"etymology_templates.args.{key}"
         for key in KAIKKI_EN_LISTS["etymology_templates.args"]
         if key not in KAIKKI_EN_KEPT_ETYMOLOGY_ARGS
+        and key not in KAIKKI_EN_SKIP["etymology_templates.args"]
     ),
     "forms.raw_tags",
     *(
@@ -574,7 +578,6 @@ KAIKKI_EN_SPARSE_COLUMNS: tuple[str, ...] = (
 KAIKKI_EN_REQUIRED_COLUMNS: tuple[str, ...] = (
     "head_templates.name",
     "head_templates.args.1",
-    "senses.glosses",
     "senses.tags",
     "senses.categories.name",
 )
@@ -598,9 +601,6 @@ KAIKKI_EN_LEMMA_ONLY_COLUMNS: tuple[str, ...] = (
     "etymology_templates.args.1",
     "etymology_templates.args.2",
     "etymology_templates.args.3",
-    "etymology_templates.args.text",
-    "etymology_templates.args.tree",
-    "etymology_text",
     "forms.form",
     "forms.source",
     "forms.tags",

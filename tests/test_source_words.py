@@ -438,7 +438,8 @@ def test_kaikki_keys_become_columns_of_values() -> None:
     assert json.loads(row["forms.form"]) == ["kota", "kot"]
     assert json.loads(row["forms.source"]) == ["declension", None]
     assert json.loads(row["forms.tags"]) == [["genitive"], None]
-    assert row["senses.glosses"] == ""
+    assert "senses.glosses" not in row
+    assert row["senses.tags"] == ""
     assert "sounds.ipa" not in row
     assert row["word"] == '"kot"'
 

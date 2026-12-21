@@ -636,20 +636,19 @@ dodatkowo: `categories.name`, `categories.kind`, `categories.source`,
 
 ### kaikki_enwiktionary (`kaikki_enwiktionary/records.tsv`, `inflected_forms.tsv`, `forms_tags_schemas.tsv`, 200 176 wierszy)
 
-Polskie hasła angielskiego Wikisłownika. Aktywne rekordy (51 126
+Polskie hasła angielskiego Wikisłownika. Aktywne rekordy (51 127
 wierszy) są podzielone na dwie tabele główne i tabelę słownikową:
 
-- `kaikki_enwiktionary/records.tsv` (23 kolumny, 3 819 wierszy, 2,02 MB)
+- `kaikki_enwiktionary/records.tsv` (19 kolumn, 3 820 wierszy, 1,75 MiB)
   — lematy i pozostałe wpisy (wszystkie rekordy z etymologią, listą form,
   szablonem odmiany albo bez `senses.form_of.word`),
-- `kaikki_enwiktionary/inflected_forms.tsv` (11 kolumn, 47 307 wierszy,
-  9,22 MB) — aktywne formy fleksyjne z niepustym `senses.form_of.word` i
-  pustymi wszystkimi 12 kolumnami lematowymi (`etymology_*`, `forms.*`,
+- `kaikki_enwiktionary/inflected_forms.tsv` (10 kolumn, 47 307 wierszy,
+  7,24 MiB) — aktywne formy fleksyjne z niepustym `senses.form_of.word` i
+  pustymi wszystkimi 9 kolumnami lematowymi (`etymology_*`, `forms.*`,
   `inflection_templates.name`); tabela zawiera wyłącznie niepuste
   kolumny (`head_templates.name`, `head_templates.args.1`,
-  `head_templates.args.2`, `pos`, `senses.glosses`, `senses.tags`,
-  `senses.id`, `senses.categories.name`, `senses.form_of.word`, `word`,
-  `dataset`),
+  `head_templates.args.2`, `pos`, `senses.tags`, `senses.id`,
+  `senses.categories.name`, `senses.form_of.word`, `word`, `dataset`),
 - `kaikki_enwiktionary/forms_tags_schemas.tsv` (2 kolumny: `schema_id`,
   `forms.tags`, 61 wierszy, 41,7 KB) — słownik unikalnych schematów
   fleksyjnych dla kolumny `forms.tags` w `records.tsv`
@@ -660,13 +659,13 @@ wierszy) są podzielone na dwie tabele główne i tabelę słownikową:
 Etap 00c odczytuje obie tabele aktywne i bezstratnie odtwarza wszystkie
 przekształcone kolumny.
 
-Pozostałe 149 050 rekordów trafia do
-`deferred/kaikki_enwiktionary/records.tsv` (36 374 z powodu list
+Pozostałe 149 049 rekordów trafia do
+`deferred/kaikki_enwiktionary/records.tsv` (36 394 z powodu list
 wieloelementowych `head_templates.*`/`inflection_templates.*`/`senses.*`,
-111 049 z powodu niepustych kolumn z `dropped_sparse_columns` oraz
-1 627 z powodu braku wartości w co najmniej jednej z 5 wymaganych kolumn
+111 029 z powodu niepustych kolumn z `dropped_sparse_columns` oraz
+1 626 z powodu braku wartości w co najmniej jednej z 4 wymaganych kolumn
 z `required_columns`: `head_templates.name`, `head_templates.args.1`,
-`senses.glosses`, `senses.tags`, `senses.categories.name`, które
+`senses.tags`, `senses.categories.name`, które
 pozostają w obu tabelach aktywnych). Ponadto z aktywnej tabeli
 `records.tsv` wydzielane jest 16 570 błędnie zinterpretowanych form
 (`error-unrecognized-form` z 1 657 wierszy szablonu `pl-adecl`) do
@@ -682,9 +681,9 @@ z przyczyną `orphaned_table_header`.
 
 Dodatkowe oczyszczanie aktywnych tabel `kaikki_enwiktionary`:
 
-- `senses.glosses` i `senses.form_of.word` są rozpakowywane dwupoziomowo
-  (`unwrapped_list_depths: {senses.glosses: 2, senses.form_of.word: 2}`)
-  do wartości skalarnych (lub `null` przy braku `form_of`), podczas gdy
+- `senses.form_of.word` jest rozpakowywane dwupoziomowo
+  (`unwrapped_list_depths: {senses.form_of.word: 2}`)
+  do wartości skalarnej (lub `null` przy braku `form_of`), podczas gdy
   pozostałe trzy aktywne kolumny `senses.*` (`senses.tags`, `senses.id`,
   `senses.categories.name`) mają rozpakowany pierwszy poziom;
 - jednolite niepuste listy w `forms.source` (2 776 z 2 914 wierszy z
@@ -706,9 +705,8 @@ Wiersze w `deferred/kaikki_enwiktionary/records.tsv` zachowują
 oryginalne kolumny przed rozpakowaniem list i obiektów oraz oryginalne
 nazwy kategorii (w tym `categories.name`, `derived.*`, `related.*`,
 `head_templates.args`, `inflection_templates.args`, wszystkie klucze
-`etymology_templates.args.*` i odkładane kolumny `senses.*`). W aktywnej
-tabeli zostają m.in. `etymology_templates.args` (`1`–`3`, `text`,
-`tree`), `head_templates.args.1` i `head_templates.args.2` (dla
+`etymology_templates.args.*` i odkładane kolumny `senses.*`). W aktywnej tabeli zostają m.in. `etymology_templates.args` (`1`–`3`),
+`head_templates.args.1` i `head_templates.args.2` (dla
 `inflection_templates.args` aktywna lista kluczy jest pusta, a wiersze z
 pustym `{}` odtwarzają obiekt bezstratnie), zaś pozostałe odkładane
 kolumny występują wyłącznie w `deferred/`. Aktywna tabela nie zawiera
@@ -717,7 +715,8 @@ kolumny występują wyłącznie w `deferred/`. Aktywna tabela nie zawiera
 Nie są zachowane: `lang` (zawsze `Polish`), `lang_code` (zawsze `pl`),
 `wikipedia`, `meronyms`, `coordinate_terms`, `descendants`,
 `hyphenation`, `hyphenations`, `info_templates`, `sounds`,
-`etymology_number`, `original_title` i `source`, a
+`etymology_number`, `etymology_text`, `etymology_templates.args.{text,tree}`,
+`senses.glosses`, `original_title` i `source`, a
 także listy relacji `antonyms`, `hypernyms`, `hyponyms` i `synonyms` i
 ich odpowiedniki w znaczeniach (`senses.synonyms`, `senses.antonyms`,
 `senses.hypernyms`, `senses.hyponyms`). Te osiem kolumn usunięto na

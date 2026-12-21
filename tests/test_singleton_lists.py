@@ -568,7 +568,6 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
         ],
         "senses": [
             {
-                "glosses": ["dog"],
                 "tags": ["animate"],
                 "categories": [
                     {
@@ -1536,7 +1535,6 @@ def test_stage00b_kaikki_en_defers_missing_required_columns(
     required = [
         "head_templates.name",
         "head_templates.args.1",
-        "senses.glosses",
         "senses.tags",
         "senses.categories.name",
     ]
@@ -1869,15 +1867,14 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
     summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
     for col in (
-        "senses.glosses",
         "senses.tags",
         "senses.id",
         "senses.categories.name",
         "senses.form_of.word",
     ):
         assert col in table[UNWRAPPED_LISTS_KEY]
+    assert "senses.glosses" not in table["columns"]
     assert table[UNWRAPPED_LIST_DEPTHS_KEY] == {
-        "senses.glosses": TWO,
         "senses.form_of.word": TWO,
     }
     lines = (
@@ -1886,7 +1883,6 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
         .splitlines()
     )
     row = dict(zip(lines[0].split("\t"), lines[1].split("\t"), strict=True))
-    assert row["senses.glosses"] == '"cat"'
     assert row["senses.tags"] == '["masculine"]'
     assert row["senses.id"] == '"en-kot-1"'
     assert row["senses.categories.name"] == "[]"
@@ -1901,7 +1897,7 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
     )
     assert d_row["word"] == '"zamek"'
     assert d_row[DEFER_REASON_COLUMN] == MULTI_ELEMENT_REASON
-    assert d_row["senses.glosses"] == '[["castle"],["lock"]]'
+    assert d_row["senses.id"] == '["en-zamek-1","en-zamek-2"]'
     read_back = list(
         RawSource(
             out,
@@ -1911,7 +1907,6 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
     )
     assert json.loads(read_back[0].cells["senses"]) == [
         {
-            "glosses": ["cat"],
             "tags": ["masculine"],
             "id": "en-kot-1",
             "categories": [],
@@ -1945,6 +1940,13 @@ def test_stage00b_kaikki_en_splits_inflected_forms(tmp_path: Path) -> None:
             "word": "koty",
             "pos": "noun",
             "etymology_text": "From kot + -y.",
+            "etymology_links": [["kot", "kot#Polish"]],
+            "etymology_templates": [
+                {
+                    "name": "ety",
+                    "args": {"1": "pl", "text": "+", "tree": "1"},
+                }
+            ],
             "head_templates": [
                 {"name": "head", "args": {"1": "pl", "2": "noun form"}}
             ],
@@ -1985,6 +1987,8 @@ def test_stage00b_kaikki_en_splits_inflected_forms(tmp_path: Path) -> None:
             "word",
             "pos",
             "etymology_text",
+            "etymology_links",
+            "etymology_templates",
             "head_templates",
             "inflection_templates",
             "forms",
@@ -2005,20 +2009,28 @@ def test_stage00b_kaikki_en_splits_inflected_forms(tmp_path: Path) -> None:
     summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
     file_tables = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]
     assert set(file_tables) == {"records", "inflected_forms"}
-    assert file_tables["records"]["rows"] == TWO
+    rec_tbl = file_tables["records"]
+    assert rec_tbl["rows"] == TWO
+    for dropped in (
+        "etymology_templates.args.text",
+        "etymology_templates.args.tree",
+        "etymology_text",
+        "senses.glosses",
+    ):
+        assert dropped not in rec_tbl["columns"]
     inf_tbl = file_tables["inflected_forms"]
     assert inf_tbl["rows"] == 1
     assert inf_tbl["path"] == "kaikki_enwiktionary/inflected_forms.tsv"
     for omitted in (
-        "etymology_text",
+        "etymology_links",
         "forms.form",
         "inflection_templates.name",
+        "senses.glosses",
     ):
         assert omitted not in inf_tbl["columns"]
     assert "inflection_templates.args" not in inf_tbl[UNWRAPPED_OBJECTS_KEY]
     assert "inflection_templates.name" not in inf_tbl[UNWRAPPED_LISTS_KEY]
     assert inf_tbl[UNWRAPPED_LIST_DEPTHS_KEY] == {
-        "senses.glosses": TWO,
         "senses.form_of.word": TWO,
     }
     inf_lines = (
@@ -2029,7 +2041,6 @@ def test_stage00b_kaikki_en_splits_inflected_forms(tmp_path: Path) -> None:
     inf_row = dict(
         zip(inf_lines[0].split("\t"), inf_lines[1].split("\t"), strict=True)
     )
-    assert inf_row["senses.glosses"] == '"genitive of kot"'
     assert inf_row["senses.form_of.word"] == '"kot"'
 
     # Stage 00c extractor reads both records and inflected_forms.

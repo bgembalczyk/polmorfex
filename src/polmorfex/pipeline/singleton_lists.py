@@ -83,7 +83,6 @@ SINGLETON_LISTS: dict[str, tuple[str, ...]] = {
         "head_templates.args",
         "inflection_templates.name",
         "inflection_templates.args",
-        "senses.glosses",
         "senses.tags",
         "senses.id",
         "senses.categories.name",
@@ -116,7 +115,6 @@ SINGLETON_LISTS: dict[str, tuple[str, ...]] = {
 # single element is itself a singleton list (or null).
 SINGLETON_LIST_DEPTHS: dict[str, dict[str, int]] = {
     "kaikki_enwiktionary": {
-        "senses.glosses": 2,
         "senses.form_of.word": 2,
     },
     "kaikki_plwiktionary": {

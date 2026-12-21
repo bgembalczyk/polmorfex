@@ -198,8 +198,8 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   `element_wise: true`).
   Dodatkowo wiersze bez wypełnionej choćby jednej z wymaganych kolumn
   (`required_columns` w `SUMMARY.yaml`; w `kaikki_enwiktionary`:
-  `head_templates.name`, `head_templates.args.1`, `senses.glosses`,
-  `senses.tags`, `senses.categories.name`; w `kaikki_plwiktionary`:
+  `head_templates.name`, `head_templates.args.1`, `senses.tags`,
+  `senses.categories.name`; w `kaikki_plwiktionary`:
   `pos_title`; w `obserwatorium_uw`: `headword`, `tags.label`) trafiają
   do `deferred/` (`missing_required_column`), a same kolumny pozostają w
   tabeli aktywnej. W `kaikki_plwiktionary` wiersze, w których kolumny
@@ -233,15 +233,16 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   `Polish links with manual fragments`, `Polish links with redundant alt
   parameters`, `Polish links with redundant wikilinks`) jest usuwanych z
   aktywnej kolumny `senses.categories.name` (`filtered_values` w
-  `SUMMARY.yaml`; wiersze w `deferred/` zachowują oryginał). Ponadto
-  aktywne kolumny `senses.glosses` i `senses.form_of.word` są rozpakowywane
-  dwupoziomowo do wartości skalarnych (`unwrapped_list_depths`), aktywne
-  wpisy form fleksyjnych (z niepustym `senses.form_of.word` i bez
-  etymologii, list `forms.*` oraz `inflection_templates.name`) są
-  wydzielane do osobnej, węższej tabeli
-  `kaikki_enwiktionary/inflected_forms.tsv` (11 kolumn), podczas gdy
+  `SUMMARY.yaml`; wiersze w `deferred/` zachowują oryginał). Pomijane są
+  również `etymology_text`, `etymology_templates.args.{text,tree}` oraz
+  `senses.glosses`. Ponadto aktywna kolumna `senses.form_of.word` jest
+  rozpakowywana dwupoziomowo do wartości skalarnej
+  (`unwrapped_list_depths`), aktywne wpisy form fleksyjnych (z niepustym
+  `senses.form_of.word` i bez etymologii, list `forms.*` oraz
+  `inflection_templates.name`) są wydzielane do osobnej, węższej tabeli
+  `kaikki_enwiktionary/inflected_forms.tsv` (10 kolumn), podczas gdy
   lematy i pozostałe wpisy zostają w `kaikki_enwiktionary/records.tsv`
-  (23 kolumny). W `records.tsv` błędnie zinterpretowane formy
+  (19 kolumn). W `records.tsv` błędnie zinterpretowane formy
   (`error-unrecognized-form`) trafiają do osobnej tabeli
   `deferred/kaikki_enwiktionary/forms.tsv` (z zachowaniem `record_row`,
   `form_index`, wszystkich właściwości i nagłówków tabel fleksyjnych),
