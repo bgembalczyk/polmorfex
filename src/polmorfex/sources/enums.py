@@ -10,3 +10,4 @@ class SyncStatus(StrEnum):
     CACHED = "ok (cached)"
     DOWNLOADED = "downloaded"
     LOCAL_MISSING = "local copy missing"
+    LOCAL_MISMATCH = "local copy mismatch"

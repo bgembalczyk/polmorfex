@@ -242,6 +242,12 @@ class SourceManifest:
         if digest is None:
             msg = f"Missing checksum for {self.source_id}/{item.path}"
             raise SourceError(msg)
+        if item.storage == "local" and not verify_only:
+            return (
+                SyncStatus.OK
+                if item.is_valid(target, algorithm, digest)
+                else SyncStatus.LOCAL_MISMATCH
+            )
         if item.storage != "external" or verify_only:
             item.verify(target, algorithm, digest)
             return SyncStatus.OK

@@ -131,6 +131,13 @@ def test_sync_sources_checks_local_snapshot(tmp_path: Path) -> None:
 
     target = downloads_dir / "texts" / "demo" / "entries.jsonl"
     target.parent.mkdir(parents=True)
+    target.write_bytes(b'{"headword": "stare"}\n')
+    assert list(sync_sources(sources_dir, downloads_dir)) == [
+        SyncResult("demo", "entries.jsonl", SyncStatus.LOCAL_MISMATCH)
+    ]
+    with pytest.raises(SourceError, match="mismatch"):
+        list(sync_sources(sources_dir, downloads_dir, verify_only=True))
+
     target.write_bytes(data)
     expected = [SyncResult("demo", "entries.jsonl", SyncStatus.OK)]
     assert list(sync_sources(sources_dir, downloads_dir)) == expected
