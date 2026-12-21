@@ -43,6 +43,7 @@ if TYPE_CHECKING:
 
 DEFERRED_DIRNAME = "deferred"
 UNWRAPPED_LISTS_KEY = "unwrapped_lists"
+UNWRAPPED_LIST_DEPTHS_KEY = "unwrapped_list_depths"
 UNWRAPPED_OBJECTS_KEY = "unwrapped_objects"
 SPARSE_COLUMNS_KEY = "dropped_sparse_columns"
 REQUIRED_COLUMNS_KEY = "required_columns"
@@ -85,6 +86,14 @@ SINGLETON_LISTS: dict[str, tuple[str, ...]] = {
         for feat in UD_FEATURES
         if f"annotation_json.UD_feats.{feat}" not in UNISEGMENTS_SPARSE
     ),
+}
+# Nested unwrapping depths (> 1) for singleton-list columns whose
+# single element is itself a singleton list (or null).
+SINGLETON_LIST_DEPTHS: dict[str, dict[str, int]] = {
+    "kaikki_enwiktionary": {
+        "senses.glosses": 2,
+        "senses.form_of.word": 2,
+    },
 }
 
 # Columns with > 99% null or empty rows, plus explicitly deferred fields
@@ -235,6 +244,21 @@ def singleton_columns_for(
         return ()
     present = set(columns)
     return tuple(name for name in configured if name in present)
+
+
+def singleton_depths_for(
+    source: str, unwrapped: Sequence[str]
+) -> dict[str, int]:
+    """Return nested unwrapping depths (> 1) among ``unwrapped``."""
+    configured = SINGLETON_LIST_DEPTHS.get(source, {})
+    if not configured or not unwrapped:
+        return {}
+    present = set(unwrapped)
+    return {
+        name: depth
+        for name, depth in configured.items()
+        if name in present and depth > 1
+    }
 
 
 def sparse_columns_for(source: str, columns: Sequence[str]) -> tuple[str, ...]:
@@ -426,31 +450,39 @@ def filter_unwrapped_objects(
     }
 
 
-def unwrap_cell(cell: str) -> tuple[str, bool]:
-    """Unwrap one JSON list cell.
+def unwrap_cell(cell: str, depth: int = 1) -> tuple[str, bool]:
+    """Unwrap ``depth`` levels of one JSON list cell.
 
     Returns ``(new_cell, is_multi)``. Missing cells (``""``) and empty
     lists (``"[]"``) stay unchanged; single-element lists lose the outer
-    list while preserving the JSON type of their sole element; lists
-    with two or more elements return the original cell with
-    ``is_multi=True``.
+    list while preserving the JSON type of their sole element (``null``
+    at inner levels stays ``"null"``); lists with two or more elements
+    return the original cell with ``is_multi=True``.
     """
     if not cell:
         return "", False
-    value = json.loads(cell)
-    if not isinstance(value, list):
-        msg = f"Expected a JSON list cell for unwrapping, got: {cell!r}"
-        raise TypeError(msg)
-    count = len(value)
-    if count == 0:
-        return "[]", False
-    if count == 1:
-        return json_text(value[0]), False
-    return cell, True
+    current = cell
+    for level in range(depth):
+        value = json.loads(current)
+        if level > 0 and value is None:
+            return "null", False
+        if not isinstance(value, list):
+            msg = f"Expected a JSON list cell for unwrapping, got: {cell!r}"
+            raise TypeError(msg)
+        count = len(value)
+        if count == 0:
+            return "[]", False
+        if count == 1:
+            current = json_text(value[0])
+            continue
+        return cell, True
+    return current, False
 
 
 def unwrap_row(
-    row: Mapping[str, str], columns: Sequence[str]
+    row: Mapping[str, str],
+    columns: Sequence[str],
+    depths: Mapping[str, int] | None = None,
 ) -> tuple[dict[str, str], tuple[str, ...]]:
     """Unwrap singleton-list ``columns`` of ``row`` or mark it deferred.
 
@@ -460,10 +492,11 @@ def unwrap_row(
     """
     if not columns:
         return dict(row), ()
+    depth_map = depths or {}
     unwrapped: dict[str, str] = {}
     multi: list[str] = []
     for column in columns:
-        new_cell, is_multi = unwrap_cell(row[column])
+        new_cell, is_multi = unwrap_cell(row[column], depth_map.get(column, 1))
         if is_multi:
             multi.append(column)
         else:
@@ -473,11 +506,15 @@ def unwrap_row(
     return {**row, **unwrapped}, ()
 
 
-def rewrap_cell(cell: str) -> str:
+def rewrap_cell(cell: str, depth: int = 1) -> str:
     """Restore a JSON list cell from its unwrapped representation."""
     if not cell or cell == "[]":
         return cell
-    return f"[{cell}]"
+    current = cell
+    for _ in range(depth - 1):
+        if current != "null":
+            current = f"[{current}]"
+    return f"[{current}]"
 
 
 def _has_non_empty_sibling(
@@ -503,6 +540,7 @@ def rewrap_cells(
     cells: Mapping[str, str],
     columns: Sequence[str],
     list_columns: Mapping[str, Sequence[str]] | None = None,
+    depths: Mapping[str, int] | None = None,
 ) -> dict[str, str]:
     """Restore unwrapped singleton-list ``columns`` in ``cells``.
 
@@ -514,17 +552,19 @@ def rewrap_cells(
         return dict(cells)
     updated = dict(cells)
     lists = list_columns or {}
+    depth_map = depths or {}
     unwrapped_set = set(columns)
     for column in columns:
         if column not in updated:
             continue
         cell = updated[column]
+        depth = depth_map.get(column, 1)
         if cell == "[]" and _has_non_empty_sibling(
-            updated, column, unwrapped_set, lists
+            cells, column, unwrapped_set, lists
         ):
             updated[column] = "[[]]"
         else:
-            updated[column] = rewrap_cell(cell)
+            updated[column] = rewrap_cell(cell, depth)
     return updated
 
 

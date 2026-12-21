@@ -18,6 +18,7 @@ from polmorfex.pipeline.singleton_lists import (
     REQUIRED_COLUMNS_KEY,
     SPARSE_COLUMN_REASON,
     SPARSE_COLUMNS_KEY,
+    UNWRAPPED_LIST_DEPTHS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
     ListColumnStats,
@@ -89,10 +90,31 @@ def test_unwrap_and_rewrap_cell_preserves_types(
     assert rewrap_cell(unwrapped) == before
 
 
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [
+        ('[["cat"]]', '"cat"'),
+        ("[null]", "null"),
+        ("[[]]", "[]"),
+        ("[]", "[]"),
+        ("", ""),
+    ],
+)
+def test_unwrap_and_rewrap_cell_nested_depth(before: str, after: str) -> None:
+    """Nested unwrapping peels two list levels while keeping null."""
+    unwrapped, is_multi = unwrap_cell(before, depth=TWO)
+    assert unwrapped == after
+    assert not is_multi
+    if before != "[[]]":
+        assert rewrap_cell(unwrapped, depth=TWO) == before
+
+
 def test_unwrap_cell_flags_multi_element_and_rejects_non_list() -> None:
     """Multi-element lists stay intact and trigger deferral."""
     cell = '["a","b"]'
     assert unwrap_cell(cell) == (cell, True)
+    nested_multi = '[["a","b"]]'
+    assert unwrap_cell(nested_multi, depth=TWO) == (nested_multi, True)
     with pytest.raises(TypeError, match="JSON list"):
         unwrap_cell('{"a":1}')
 
@@ -1815,13 +1837,17 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
         "senses.form_of.word",
     ):
         assert col in table[UNWRAPPED_LISTS_KEY]
+    assert table[UNWRAPPED_LIST_DEPTHS_KEY] == {
+        "senses.glosses": TWO,
+        "senses.form_of.word": TWO,
+    }
     lines = (
         (out / "kaikki_enwiktionary" / "records.tsv")
         .read_text("utf-8")
         .splitlines()
     )
     row = dict(zip(lines[0].split("\t"), lines[1].split("\t"), strict=True))
-    assert row["senses.glosses"] == '["cat"]'
+    assert row["senses.glosses"] == '"cat"'
     assert row["senses.tags"] == '["masculine"]'
     assert row["senses.id"] == '"en-kot-1"'
     assert row["senses.categories.name"] == "[]"
@@ -1952,6 +1978,20 @@ def test_stage00b_kaikki_en_splits_inflected_forms(tmp_path: Path) -> None:
         assert omitted not in inf_tbl["columns"]
     assert "inflection_templates.args" not in inf_tbl[UNWRAPPED_OBJECTS_KEY]
     assert "inflection_templates.name" not in inf_tbl[UNWRAPPED_LISTS_KEY]
+    assert inf_tbl[UNWRAPPED_LIST_DEPTHS_KEY] == {
+        "senses.glosses": TWO,
+        "senses.form_of.word": TWO,
+    }
+    inf_lines = (
+        (out / "kaikki_enwiktionary" / "inflected_forms.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    inf_row = dict(
+        zip(inf_lines[0].split("\t"), inf_lines[1].split("\t"), strict=True)
+    )
+    assert inf_row["senses.glosses"] == '"genitive of kot"'
+    assert inf_row["senses.form_of.word"] == '"kot"'
 
     # Stage 00c extractor reads both records and inflected_forms.
     extracted = tmp_path / "extracted"

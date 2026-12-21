@@ -12,6 +12,7 @@ from polmorfex.pipeline.lifted_tables import (
 from polmorfex.pipeline.lifted_tables.constants import LISTS_KEY
 from polmorfex.pipeline.singleton_lists import (
     CONSTANT_COLUMNS_KEY,
+    UNWRAPPED_LIST_DEPTHS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
     join_unwrapped_objects,
@@ -61,6 +62,7 @@ def _read_tsv_records(
     constants: dict[str, str] = summary.get(CONSTANT_COLUMNS_KEY, {})
     joined = bool(constants) or names != header
     unwrapped = tuple(summary.get(UNWRAPPED_LISTS_KEY, ()))
+    unwrapped_depths = summary.get(UNWRAPPED_LIST_DEPTHS_KEY, {})
     unwrapped_objs = summary.get(UNWRAPPED_OBJECTS_KEY, {})
     list_cols = summary.get(LISTS_KEY, {})
     rows = TokenRows.from_summary(summary)
@@ -81,7 +83,9 @@ def _read_tsv_records(
                     cells, unwrapped_objs, list_cols
                 )
             if unwrapped:
-                cells = rewrap_cells(cells, unwrapped, list_cols)
+                cells = rewrap_cells(
+                    cells, unwrapped, list_cols, unwrapped_depths
+                )
             yield Record(
                 file,
                 table,

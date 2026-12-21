@@ -45,6 +45,7 @@ from polmorfex.pipeline.singleton_lists import (
     REQUIRED_COLUMNS_KEY,
     SPARSE_COLUMN_REASON,
     SPARSE_COLUMNS_KEY,
+    UNWRAPPED_LIST_DEPTHS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
     TableSplit,
@@ -58,6 +59,7 @@ from polmorfex.pipeline.singleton_lists import (
     non_constant_hits,
     required_columns_for,
     singleton_columns_for,
+    singleton_depths_for,
     sparse_columns_for,
     sparse_hits,
     spread_unwrapped_objects,
@@ -227,6 +229,7 @@ class TableWriters:
     active_columns: list[str]
     json_columns: list[str]
     unwrapped: tuple[str, ...]
+    unwrapped_depths: dict[str, int]
     unwrapped_objs: dict[str, tuple[str, ...]]
     sparse: tuple[str, ...]
     required: tuple[str, ...]
@@ -243,7 +246,9 @@ class TableWriters:
         self, row: dict[str, str]
     ) -> tuple[dict[str, str], str, tuple[str, ...]]:
         """Unwrap, spread objects, and check for deferral triggers."""
-        processed, multi_cols = unwrap_row(row, self.unwrapped)
+        processed, multi_cols = unwrap_row(
+            row, self.unwrapped, self.unwrapped_depths
+        )
         if multi_cols:
             return row, MULTI_ELEMENT_REASON, multi_cols
         if self.unwrapped_objs:
@@ -394,6 +399,13 @@ class TableWriters:
         summary["json_columns"] = active_json
         if part_unwrapped:
             summary[UNWRAPPED_LISTS_KEY] = part_unwrapped
+        part_depths = {
+            col: depth
+            for col, depth in self.unwrapped_depths.items()
+            if col in part_cols_set
+        }
+        if part_depths:
+            summary[UNWRAPPED_LIST_DEPTHS_KEY] = part_depths
         if active_unwrapped_objs:
             summary[UNWRAPPED_OBJECTS_KEY] = {
                 name: list(keys)
@@ -450,6 +462,7 @@ def export_table(
         json_list = reshaped.json_columns(first)
         partition = reshaped.partition
     unwrapped = singleton_columns_for(source, columns)
+    unwrapped_depths = singleton_depths_for(source, unwrapped)
     unwrapped_objs = unwrapped_objects_for(source, unwrapped)
     expanded_columns = expand_columns(columns, unwrapped_objs)
     sparse = sparse_columns_for(source, expanded_columns)
@@ -469,6 +482,7 @@ def export_table(
         active_columns=active_columns,
         json_columns=json_list,
         unwrapped=unwrapped,
+        unwrapped_depths=unwrapped_depths,
         unwrapped_objs=unwrapped_objs,
         sparse=sparse,
         required=required,
