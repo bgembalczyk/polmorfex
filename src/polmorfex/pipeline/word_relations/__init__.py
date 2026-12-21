@@ -35,7 +35,6 @@ from polmorfex.pipeline.word_relations.functions import (
     partition_removed_rules,
     rich_records,
     split_abbreviations,
-    word_relations_result,
 )
 
 __all__ = [
@@ -69,5 +68,4 @@ __all__ = [
     "partition_removed_rules",
     "rich_records",
     "split_abbreviations",
-    "word_relations_result",
 ]

@@ -1915,8 +1915,13 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-37 — `PartitionedRelations`
 
-- [ ] Rozszerzyć klasę `PartitionedRelations` w
-  `src/polmorfex/pipeline/relation_partition/dataclasses.py`.
+- [x] Rozszerzyć klasę `PartitionedRelations` w
+  `src/polmorfex/pipeline/relation_partition/dataclasses.py`
+  (`build`, `related_words`, `removed_rules`;
+  `partition_word_relations` i `collect_related_words`
+  pozostają delegujące, `partition_removed_rules`
+  deleguje do `removed_rules`; algorytmy konfliktów
+  pozostają funkcjami).
 
 Zależności — REF-68.
 
@@ -1979,8 +1984,16 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-40 — `RecordContext`
 
-- [ ] Rozszerzyć klasę `RecordContext` w
+- [x] Rozszerzyć klasę `RecordContext` w
   `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+
+Wykonano 2026-12-21. Budowa kontekstu przeniesiona z
+`MorphRecorder._build_record_context` do fabryki klasowej
+`RecordContext.from_record(rec, public_sources)` (nadpisania
+`morphs`/`shown_mask` jako opcjonalne keyword-only); `MorphRecorder.record`
+przepięte do fabryki, internowanie, kolejność przykładów, maska
+publiczna i końcówka zerowa zachowane. Weryfikacja: `ruff check`,
+`ruff format`, `mypy --strict src tests`, `pytest` (397 passed).
 
 - `MorphRecorder._build_record_context`
   (`morph_recorder.py:40`) buduje 11 pól flag, przykładu
@@ -2491,7 +2504,7 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-66 — `MorphologyData`
 
-- [ ] Rozszerzyć klasę `MorphologyData` w
+- [x] Rozszerzyć klasę `MorphologyData` w
   `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
 
 Zależności — REF-62, REF-63, REF-65.
@@ -2517,8 +2530,9 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-67 — `CompoundDetectionResult`
 
-- [ ] Rozszerzyć klasę `CompoundDetectionResult` w
-  `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
+- [x] Rozszerzyć klasę `CompoundDetectionResult` w
+  `src/polmorfex/pipeline/compound_detection/dataclasses.py`
+  (`from_run`; `compound_detection_result` pozostaje delegujący).
 
 Zależności — REF-66, REF-64.
 
@@ -2533,8 +2547,11 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-68 — `QualifiedSplit`
 
-- [ ] Rozszerzyć klasę `QualifiedSplit` w
-  `src/polmorfex/pipeline/relation_partition/dataclasses.py`.
+- [x] Rozszerzyć klasę `QualifiedSplit` w
+  `src/polmorfex/pipeline/relation_partition/dataclasses.py`
+  (`resolve`; `resolve_qualified_multi_lemma` pozostaje
+  delegujący, `qualifier_bucket` przeniesiony do
+  `dataclasses.py`).
 
 - `resolve_qualified_multi_lemma` (`functions.py:268`)
   tworzy pięć kolekcji. Przenieść do fabryki
@@ -2547,7 +2564,7 @@ Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relat
 
 ### REF-69 — `PairAnnotations`
 
-- [ ] Rozszerzyć klasę `PairAnnotations` w
+- [x] Rozszerzyć klasę `PairAnnotations` w
   `src/polmorfex/pipeline/relation_tables/data_classes.py`.
 
 - `relation_tables/functions.py:78,160`,
@@ -2581,7 +2598,7 @@ Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relat
 
 ### REF-71 — `WrittenRelationTables`
 
-- [ ] Rozszerzyć klasę `WrittenRelationTables` w
+- [x] Rozszerzyć klasę `WrittenRelationTables` w
   `src/polmorfex/pipeline/relation_tables/data_classes.py`.
 
 Zależności — REF-37, REF-69.
@@ -2601,8 +2618,9 @@ Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relat
 
 ### REF-72 — `RunSummary`
 
-- [ ] Rozszerzyć klasę `RunSummary` w
-  `src/polmorfex/pipeline/word_relations/dataclasses.py`.
+- [x] Rozszerzyć klasę `RunSummary` w
+  `src/polmorfex/pipeline/word_relations/dataclasses.py`
+  (`from_run`; `build_word_relations` przepięte na fabrykę).
 
 Zależności — REF-71.
 
@@ -2619,8 +2637,10 @@ Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relat
 
 ### REF-73 — `WordRelationsResult`
 
-- [ ] Rozszerzyć klasę `WordRelationsResult` w
-  `src/polmorfex/pipeline/word_relations/dataclasses.py`.
+- [x] Rozszerzyć klasę `WordRelationsResult` w
+  `src/polmorfex/pipeline/word_relations/dataclasses.py`
+  (`from_run`; `build_word_relations` przepięte na fabrykę,
+  funkcja `word_relations_result` usunięta).
 
 Zależności — REF-72, REF-71.
 
@@ -2635,8 +2655,14 @@ Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relat
 
 ### REF-74 — `PrefixStats`
 
-- [ ] Rozszerzyć klasę `PrefixStats` w
-  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+- [x] Rozszerzyć klasę `PrefixStats` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`
+  (`record_occurrence(rctx, *, origin, next_morph)` na bazie
+  `record_common`; `MorphRecorder._record_prefix` przepięte —
+  wybór/internowanie klucza po stronie recordera; własne
+  kolumny TSV prefiksów wyodrębnione do `count_columns()`
+  analogicznie do `usage_columns`, writer zachowuje kolejność,
+  próbkowanie i zapis).
 
 Zależności — REF-40.
 
@@ -2655,7 +2681,7 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-75 — `SuffixStats`
 
-- [ ] Rozszerzyć klasę `SuffixStats` w
+- [x] Rozszerzyć klasę `SuffixStats` w
   `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
 
 Zależności — REF-40.
@@ -2675,8 +2701,12 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-76 — `InterfixStats`
 
-- [ ] Rozszerzyć klasę `InterfixStats` w
-  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+- [x] Rozszerzyć klasę `InterfixStats` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`
+  (`record_occurrence` na bazie `record_common` z limitem
+  INTERFIX_EXAMPLE_LIMIT; `count_columns` użyte w
+  `MorphTableWriter._write_interfixes`; recorder zostawia
+  internowanie klucza i wyznaczanie sąsiadów).
 
 Zależności — REF-40.
 
@@ -2695,8 +2725,12 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-77 — `SeparatorStats`
 
-- [ ] Rozszerzyć klasę `SeparatorStats` w
-  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+- [x] Rozszerzyć klasę `SeparatorStats` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`
+  (`record_occurrence(rctx, *, prev_morph, next_morph)` na bazie
+  `record_common`; `count_columns` użyte w
+  `MorphTableWriter._write_separators`; recorder zostawia
+  internowanie klucza i wyznaczanie sąsiadów).
 
 Zależności — REF-40.
 
@@ -2715,7 +2749,7 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-78 — `CliticStats`
 
-- [ ] Rozszerzyć klasę `CliticStats` w
+- [x] Rozszerzyć klasę `CliticStats` w
   `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
 
 Zależności — REF-40.
@@ -2735,8 +2769,11 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-79 — `EndingStats`
 
-- [ ] Rozszerzyć klasę `EndingStats` w
-  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+- [x] Rozszerzyć klasę `EndingStats` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`
+  (`record_occurrence(rctx, *, stem)` na bazie `record_common` przejęła
+  aktualizację pól z `MorphRecorder._record_ending_occurrence`, które
+  zostało przepięte na metodę; `_write_endings` używa `count_columns`).
 
 Zależności — REF-40, REF-84.
 
@@ -2755,8 +2792,11 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-80 — `StemStats`
 
-- [ ] Rozszerzyć klasę `StemStats` w
-  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+- [x] Rozszerzyć klasę `StemStats` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`
+  (`record_occurrence` na bazie `record_common` z rolami sąsiadów;
+  `count_columns`; `_write_stems` przepięte, recorder wyznacza tylko
+  sąsiadów i klucz).
 
 Zależności — REF-40.
 
@@ -2819,8 +2859,11 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-84 — `WordRecord`
 
-- [ ] Rozszerzyć klasę `WordRecord` w
-  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+- [x] Rozszerzyć klasę `WordRecord` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`
+  (`ending_stem(idx)` obok metod zapisu rekordu;
+  `MorphRecorder.record` przepięte na metodę, funkcja
+  `ending_stem` usunięta z `functions.py` i `__init__.py`).
 
 - `ending_stem` (`functions.py:164`) odczytuje krotkę
   `pieces` rekordu przy indeksie końcówki. Przenieść do

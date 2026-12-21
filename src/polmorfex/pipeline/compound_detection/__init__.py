@@ -33,14 +33,10 @@ from polmorfex.pipeline.compound_detection.functions import (
     detect_compounds,
     expand_boundary_state,
     format_compound_row,
-    load_morphology_data,
     load_relation_parents,
-    load_splits,
     o_combining_stems,
     read_prefix_suffix_splits,
     read_splits,
-    scan_words,
-    write_compound_tables,
 )
 
 __all__ = [
@@ -58,13 +54,9 @@ __all__ = [
     "detect_compounds",
     "expand_boundary_state",
     "format_compound_row",
-    "load_morphology_data",
     "load_relation_parents",
-    "load_splits",
     "o_combining_stems",
     "pick_longer",
     "read_prefix_suffix_splits",
     "read_splits",
-    "scan_words",
-    "write_compound_tables",
 ]

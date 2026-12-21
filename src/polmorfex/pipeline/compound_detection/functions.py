@@ -2,24 +2,20 @@
 
 import time
 from collections import defaultdict
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING
 
 from polmorfex.core.io import (
     TsvSampling,
     atomic_stage,
     read_column_set,
     read_columns,
-    read_source_masks,
     write_summary_yaml,
-    write_tsv_summary,
 )
 from polmorfex.core.morphology import MORPH_SEPARATOR, O_INTERFIX
 from polmorfex.core.paths import (
     COMPOUNDS_DIRNAME,
     DERIV_RELATION_FILES,
-    NO_CUT_FILENAME,
     PREFIXES_FILENAME,
-    STEMS_FILENAME,
 )
 from polmorfex.core.source_flags import format_sources, public_source_mask
 
@@ -38,11 +34,7 @@ from polmorfex.pipeline.compound_detection.dataclasses import (
     CompoundRows,
     MorphologyData,
     WordIndex,
-)
-from polmorfex.pipeline.constants import (
-    PREFIX_SUFFIX_TABLE,
-    PREFIX_TABLE,
-    SUFFIX_TABLE,
+    build_chain_configs,
 )
 
 
@@ -112,65 +104,6 @@ def format_compound_row(word: str, match: Chain) -> str:
     )
 
 
-def load_morphology_data(
-    opts: CompoundDetectionOptions,
-) -> MorphologyData:
-    """Load all morphology data needed for compound detection."""
-    seg_dir = opts.derivations_seg_dir
-    pref_splits, suf_splits, per_table = load_splits(opts)
-    words = set(pref_splits) | set(suf_splits)
-
-    masks: defaultdict[str, int] = defaultdict(int)
-    for name in (PREFIX_TABLE, SUFFIX_TABLE, PREFIX_SUFFIX_TABLE):
-        for (word,), mask in read_source_masks(
-            seg_dir / name, ("word",)
-        ).items():
-            masks[word] |= mask
-
-    known = frozenset(
-        words | read_column_set(seg_dir / NO_CUT_FILENAME, "word")
-    )
-    index = WordIndex(
-        pref_splits=pref_splits,
-        suf_splits=suf_splits,
-        known=known,
-        parents_02=load_relation_parents(opts.word_relations_dir),
-    )
-
-    all_stems = read_column_set(seg_dir / STEMS_FILENAME, "morph")
-    word_stems = frozenset(all_stems & known)
-    o_stems = word_stems | o_combining_stems(
-        seg_dir, all_stems, opts.min_stem_length
-    )
-
-    return MorphologyData(
-        pref_splits=pref_splits,
-        suf_splits=suf_splits,
-        per_table=per_table,
-        words=words,
-        known=known,
-        index=index,
-        o_stems=o_stems,
-        word_stems=word_stems,
-        masks=dict(masks),
-    )
-
-
-def build_chain_configs(
-    word_stems: frozenset[str],
-    o_stems: frozenset[str],
-    min_stem_length: int,
-    zero_interfix: Literal[True, False],
-) -> tuple[ChainConfig, ChainConfig]:
-    """Prepare the -o- config and the remaining-interfix config."""
-    return (
-        ChainConfig.for_o(word_stems, o_stems, min_stem_length),
-        ChainConfig.for_other_interfixes(
-            word_stems, min_stem_length, zero_interfix
-        ),
-    )
-
-
 def process_word_for_compounds(
     word: str,
     mask: int,
@@ -213,77 +146,6 @@ def o_combining_stems(
     )
 
 
-def load_splits(
-    opts: CompoundDetectionOptions,
-) -> tuple[
-    dict[str, tuple[str, str]], dict[str, tuple[str, str]], dict[str, int]
-]:
-    """Read the prefix/suffix splits and count words per table."""
-    seg_dir = opts.derivations_seg_dir
-    pref_splits = read_splits(seg_dir / PREFIX_TABLE)
-    suf_splits = read_splits(seg_dir / SUFFIX_TABLE)
-    per_table = {
-        PREFIX_TABLE: len(pref_splits),
-        SUFFIX_TABLE: len(suf_splits),
-    }
-    both_path = seg_dir / PREFIX_SUFFIX_TABLE
-    both_count = read_prefix_suffix_splits(both_path, pref_splits, suf_splits)
-    if both_count or both_path.is_file():
-        per_table[PREFIX_SUFFIX_TABLE] = both_count
-    return pref_splits, suf_splits, per_table
-
-
-def scan_words(
-    ordered: Sequence[str],
-    masks: dict[str, int],
-    index: WordIndex,
-    configs: tuple[ChainConfig, ChainConfig],
-    suf_splits: dict[str, tuple[str, str]],
-) -> CompoundRows:
-    """Find compound rows for every word, for both configs."""
-    compounds_o: list[str] = []
-    compounds_other: list[str] = []
-    for word in ordered:
-        boundaries = index.boundaries_for(word)
-        row_o, row_other = process_word_for_compounds(
-            word,
-            masks.get(word, 0),
-            boundaries,
-            configs,
-            suf_splits,
-        )
-        if row_o is not None:
-            compounds_o.append(row_o)
-        if row_other is not None:
-            compounds_other.append(row_other)
-    return CompoundRows(
-        compounds_o=compounds_o, compounds_other=compounds_other
-    )
-
-
-def write_compound_tables(
-    paths: CompoundPaths,
-    opts: CompoundDetectionOptions,
-    ordered: Sequence[str],
-    masks: dict[str, int],
-    rows: CompoundRows,
-) -> dict[str, dict[str, object]]:
-    """Write the words list and both compound tables."""
-    sampling = TsvSampling(
-        public_source_mask(opts.sources_dir), opts.sample_modulus
-    )
-    return {
-        "words": write_tsv_summary(
-            paths.out,
-            paths.words_path,
-            ["word"],
-            ((word, masks.get(word, 0)) for word in ordered),
-            sampling,
-        ),
-        **rows.write_tables(paths, sampling),
-    }
-
-
 def compound_summary(
     opts: CompoundDetectionOptions,
     morph: MorphologyData,
@@ -300,10 +162,7 @@ def compound_summary(
             "into -o- and deferred other interfixes."
         ),
         "words": len(ordered),
-        "words_per_table": morph.per_table,
-        "compounds": rows.counts(),
-        "stems_that_are_words": len(morph.word_stems),
-        "o_combining_stems": len(morph.o_stems - morph.word_stems),
+        **morph.summary_section(rows.counts()),
         "min_stem_length": opts.min_stem_length,
         "zero_interfix": opts.zero_interfix,
         "tables": tables,
@@ -318,13 +177,11 @@ def compound_detection_result(
     t0: float,
 ) -> CompoundDetectionResult:
     """Assemble the result of the compound detection stage."""
-    return CompoundDetectionResult(
-        words_path=paths.words_path,
-        compounds_o_path=paths.compounds_o_path,
-        compounds_other_path=paths.compounds_other_path,
-        summary_path=paths.summary_path,
-        words=morph.per_table | {"total": len(ordered)},
-        compounds=rows.counts(),
+    return CompoundDetectionResult.from_run(
+        paths=paths,
+        morph=morph,
+        ordered=ordered,
+        rows=rows,
         elapsed_seconds=round(time.perf_counter() - t0, 2),
     )
 
@@ -338,7 +195,7 @@ def detect_compounds(
     opts = options if options is not None else CompoundDetectionOptions()
 
     paths = CompoundPaths.prepare(opts)
-    morph = load_morphology_data(opts)
+    morph = MorphologyData.load(opts)
     ordered = sorted(morph.words)
     configs = build_chain_configs(
         morph.word_stems,
@@ -346,10 +203,20 @@ def detect_compounds(
         opts.min_stem_length,
         opts.zero_interfix,
     )
-    rows = scan_words(
-        ordered, morph.masks, morph.index, configs, morph.suf_splits
+    rows = morph.scan_words(ordered, configs)
+    sampling = TsvSampling(
+        public_source_mask(opts.sources_dir), opts.sample_modulus
     )
-    tables = write_compound_tables(paths, opts, ordered, morph.masks, rows)
+    tables = {
+        "words": morph.write_words_table(paths, sampling, ordered),
+        **rows.write_tables(paths, sampling),
+    }
     summary = compound_summary(opts, morph, ordered, rows, tables)
     write_summary_yaml(paths.summary_path, summary)
-    return compound_detection_result(paths, morph, ordered, rows, t0)
+    return CompoundDetectionResult.from_run(
+        paths=paths,
+        morph=morph,
+        ordered=ordered,
+        rows=rows,
+        elapsed_seconds=round(time.perf_counter() - t0, 2),
+    )

@@ -7,6 +7,7 @@ from polmorfex.pipeline.constants import (
 from polmorfex.pipeline.relation_partition.dataclasses import (
     PartitionedRelations,
     QualifiedSplit,
+    qualifier_bucket,
 )
 from polmorfex.pipeline.relation_partition.functions import (
     collect_common_lemma_pos,
@@ -27,7 +28,6 @@ from polmorfex.pipeline.relation_partition.functions import (
     partition_word_relations,
     pick_cautious_affix,
     promote_multi_lemma_infl,
-    qualifier_bucket,
     resolve_morpheme_conflict,
     resolve_participle_gerund_chains,
     resolve_pos_conflict,

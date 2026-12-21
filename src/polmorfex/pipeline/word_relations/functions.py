@@ -52,12 +52,12 @@ from polmorfex.pipeline.polish_wfn import (
 )
 from polmorfex.pipeline.relation_partition import (
     DerivMeta,
+    PartitionedRelations,
     is_abbreviation_only,
-    partition_word_relations,
 )
 from polmorfex.pipeline.relation_tables import (
     PairAnnotations,
-    write_relation_tables,
+    WrittenRelationTables,
     write_relations_summary,
 )
 from polmorfex.pipeline.relations import (
@@ -72,8 +72,6 @@ from polmorfex.pipeline.relations import dump as dump_relations
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
 
-    from polmorfex.pipeline.relation_partition import PartitionedRelations
-    from polmorfex.pipeline.relation_tables import WrittenRelationTables
     from polmorfex.pipeline.relations import Relations
     from polmorfex.pipeline.types import (
         ArrowList,
@@ -358,20 +356,7 @@ def partition_removed_rules(
     part: PartitionedRelations,
 ) -> list[RemovedRule[Pair]]:
     """Describe the pairs the partition took out of the tables."""
-    return [
-        RemovedRule(
-            "nkjp1m_only_conflict",
-            "Exclude NKJP1M-only inflectional pairs conflicting with a "
-            "dictionary source on the same word.",
-            sorted(part.removed_nkjp_conflicts.items()),
-        ),
-        RemovedRule(
-            "participle_gerund_shortcut",
-            "Exclude direct verb->form participle/gerund shortcuts when an "
-            "unambiguous intermediate lemma exists in Stage 02.",
-            sorted(part.removed_participle_gerund_shortcuts.items()),
-        ),
-    ]
+    return part.removed_rules()
 
 
 def merge_rejected(
@@ -383,33 +368,6 @@ def merge_rejected(
     for pair, mask in rej_deriv.items():
         rejected[pair] = rejected.get(pair, 0) | mask
     return rejected
-
-
-def word_relations_result(
-    written: WrittenRelationTables,
-    run: RunSummary,
-) -> WordRelationsResult:
-    """Collect the table handles and the run summary into a result."""
-    return WordRelationsResult(
-        inflections=written.inflections[0],
-        proper_name_inflections=written.proper_name_inflections[0],
-        identity_forms=written.identity_forms[0],
-        derivations=written.derivations[0],
-        ambiguous=written.ambiguous[0],
-        linguistic_morphemes=written.linguistic_morphemes[0],
-        linguistic_pos=written.linguistic_pos[0],
-        linguistic_multi_lemma=written.linguistic_multi_lemma[0],
-        deferred_proper_names=written.deferred_proper_names[0],
-        deferred_archaic=written.deferred_archaic[0],
-        deferred_dialect=written.deferred_dialect[0],
-        deferred_rare=written.deferred_rare[0],
-        deferred_polimorf_conflicts=written.deferred_polimorf_conflicts[0],
-        summary_path=run.summary_path,
-        removed_by_rule=run.removed_by_rule,
-        relations=run.relations,
-        elapsed_seconds=run.elapsed_seconds,
-        workers=run.workers,
-    )
 
 
 def columns_for_source(source_id: str) -> tuple[str, ...]:
@@ -750,8 +708,8 @@ def build_word_relations(
     clean_infl, removed = filter_inflections(
         raw_infl, infl_meta, merge_rejected(rej_infl, rej_deriv)
     )
-    part = partition_word_relations(clean_infl, raw_deriv, infl_meta)
-    removed.extend(partition_removed_rules(part))
+    part = PartitionedRelations.build(clean_infl, raw_deriv, infl_meta)
+    removed.extend(part.removed_rules())
 
     public_sources = public_source_mask(opts.sources_dir)
     removed_by_rule, rule_summaries = write_removed_logs(
@@ -764,7 +722,9 @@ def build_word_relations(
     rule_summaries.append(
         write_outside_log(opts.output_dir, relations.outside)
     )
-    written = write_relation_tables(opts, part, annotations, public_sources)
+    written = WrittenRelationTables.write(
+        opts, part, annotations, public_sources
+    )
     wfn_summary = write_wfn_deferred(
         opts.output_dir, wfn_deferred, public_sources
     )
@@ -775,12 +735,12 @@ def build_word_relations(
         rule_summaries,
         (wfn_summary, relations),
     )
-    return word_relations_result(
+    return WordRelationsResult.from_run(
         written,
-        RunSummary(
+        RunSummary.from_run(
             summary_path,
             removed_by_rule,
-            relations.stats,
+            relations,
             round(time.perf_counter() - t0, 2),
             count,
         ),

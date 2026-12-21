@@ -142,25 +142,12 @@ class MorphTableWriter:
     ) -> dict[str, object]:
         rows = []
         for morph, st in sorted(self.stats.prefixes.items()):
-            kind = (
-                "both"
-                if st.kinds == {"derivational", "inflectional"}
-                else ",".join(sorted(st.kinds))
-            )
             src_pos, tgt_pos = self._deriv_pos_counts(st.deriv_lemmas)
             rows.append(
                 "\t".join(
                     (
                         morph,
-                        kind,
-                        str(st.total_words),
-                        str(len(st.lemmas)),
-                        str(len(st.deriv_lemmas)),
-                        str(st.infl_words),
-                        str(st.propagated_words),
-                        str(st.adverb_words),
-                        str(st.compound_words),
-                        str(len(st.next_morphs)),
+                        *st.count_columns(),
                         src_pos,
                         tgt_pos,
                         *st.usage_columns(),
@@ -185,24 +172,11 @@ class MorphTableWriter:
         rows = []
         for morph, st in sorted(self.stats.suffixes.items()):
             src_pos, tgt_pos = self._deriv_pos_counts(st.deriv_lemmas)
-            canon = (
-                ",".join(sorted(st.canonical_forms))
-                if st.canonical_forms
-                else EMPTY_CELL
-            )
             rows.append(
                 "\t".join(
                     (
                         morph,
-                        ",".join(sorted(st.kinds)),
-                        canon,
-                        str(st.total_words),
-                        str(len(st.lemmas)),
-                        str(len(st.deriv_lemmas)),
-                        str(st.propagated_words),
-                        str(st.adverb_words),
-                        str(st.compound_words),
-                        str(len(st.prev_morphs)),
+                        *st.count_columns(),
                         src_pos,
                         tgt_pos,
                         *st.usage_columns(),
@@ -224,24 +198,20 @@ class MorphTableWriter:
         output_dir: Path,
         role_sets: dict[str, set[str]],
     ) -> dict[str, object]:
-        rows = [
-            "\t".join(
-                (
-                    morph,
-                    str(st.total_words),
-                    str(len(st.lemmas)),
-                    str(len(st.compound_lemmas)),
-                    str(st.propagated_words),
-                    str(len(st.left_stems)),
-                    str(len(st.right_stems)),
-                    *st.usage_columns(),
-                    "1" if morph in self.base_lemmas else "0",
-                    other_roles(morph, "interfix", role_sets),
-                    format_examples(st.examples),
+        rows = []
+        for morph, st in sorted(self.stats.interfixes.items()):
+            rows.append(
+                "\t".join(
+                    (
+                        morph,
+                        *st.count_columns(),
+                        *st.usage_columns(),
+                        "1" if morph in self.base_lemmas else "0",
+                        other_roles(morph, "interfix", role_sets),
+                        format_examples(st.examples),
+                    )
                 )
             )
-            for morph, st in sorted(self.stats.interfixes.items())
-        ]
         return self._write_role_table(
             output_dir / "interfixes.tsv",
             INTERFIX_COLUMNS,
@@ -254,10 +224,7 @@ class MorphTableWriter:
             "\t".join(
                 (
                     morph,
-                    str(st.total_words),
-                    str(len(st.lemmas)),
-                    str(len(st.stems)),
-                    str(len(st.endings)),
+                    *st.count_columns(),
                     *st.usage_columns(),
                     format_examples(st.examples),
                 )
@@ -280,11 +247,7 @@ class MorphTableWriter:
             "\t".join(
                 (
                     morph,
-                    str(st.total_words),
-                    str(len(st.lemmas)),
-                    str(len(st.stems)),
-                    str(len(st.endings)),
-                    format_counter(st.gram_classes),
+                    *st.count_columns(),
                     *st.usage_columns(),
                     "1" if morph in self.base_lemmas else "0",
                     other_roles(morph, "clitic", role_sets),
@@ -321,13 +284,7 @@ class MorphTableWriter:
                 "\t".join(
                     (
                         morph,
-                        str(st.total_words),
-                        str(st.citation_words),
-                        str(st.inflected_words),
-                        str(len(st.lemmas)),
-                        str(len(st.stems)),
-                        str(st.prefixed_words),
-                        format_counter(st.gram_classes),
+                        *st.count_columns(),
                         *st.usage_columns(),
                         is_lemma,
                         other,
@@ -352,17 +309,7 @@ class MorphTableWriter:
             "\t".join(
                 (
                     morph,
-                    str(st.total_words),
-                    str(len(st.lemmas)),
-                    str(st.infl_words),
-                    str(st.deriv_only_words),
-                    str(st.compound_left_words),
-                    str(st.compound_right_words),
-                    str(st.adverb_words),
-                    str(st.uninflected_words),
-                    str(len(st.prefixes)),
-                    str(len(st.suffixes)),
-                    str(len(st.endings)),
+                    *st.count_columns(),
                     *st.usage_columns(),
                     "1" if morph in self.base_lemmas else "0",
                     other_roles(morph, "stem", role_sets),

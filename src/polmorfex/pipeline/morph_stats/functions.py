@@ -159,13 +159,3 @@ def other_roles(
         if role != own_role and morph in role_sets[role]
     ]
     return ",".join(others) if others else EMPTY_CELL
-
-
-def ending_stem(idx: int, pieces: tuple[MorphPiece, ...]) -> str | None:
-    """Return the morph before the ending at ``idx``, if any."""
-    if idx <= 0:
-        return None
-    prev = idx - 1
-    if prev > 0 and pieces[prev].role == "separator":
-        prev -= 1
-    return pieces[prev].morph

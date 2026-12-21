@@ -4,7 +4,6 @@ from collections import Counter
 from contextlib import ExitStack
 from typing import TYPE_CHECKING
 
-from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io import (
     SampledTsvWriter,
     TableInfo,
@@ -28,7 +27,6 @@ from polmorfex.core.source_flags import (
     format_sources,
     source_names,
 )
-from polmorfex.pipeline.relation_partition import collect_related_words
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -42,6 +40,7 @@ if TYPE_CHECKING:
     )
     from polmorfex.pipeline.relation_tables.data_classes import (
         PairAnnotations,
+        WrittenRelationTables,
     )
     from polmorfex.pipeline.relations import Relations
     from polmorfex.pipeline.types import WrittenTable
@@ -51,9 +50,6 @@ from polmorfex.pipeline.relation_tables.constants import (
     DERIVATION_COLUMNS,
     INFLECTION_COLUMNS,
     INFLECTION_FLAG_COLUMNS,
-)
-from polmorfex.pipeline.relation_tables.data_classes import (
-    WrittenRelationTables,
 )
 
 
@@ -101,10 +97,7 @@ def write_inflection_files(
                 *format_flags(mask, INFLECTION_SOURCES).split("\t"),
             )
             if annotations is not None:
-                values += (
-                    str(annotations.nkjp_freq.get(pair, 0)),
-                    annotations.tags.get(pair, EMPTY_CELL),
-                )
+                values += annotations.cells_for(pair)
             table.write(
                 values, sampled=in_canary_sample(pair[0], sampling.modulus)
             )
@@ -187,13 +180,12 @@ def write_identity_forms_table(
                     word,
                     *format_flags(mask, INFLECTION_SOURCES).split("\t"),
                     part.identity_pos.get(word, ""),
-                    str(annotations.nkjp_freq.get((word, word), 0)),
-                    annotations.tags.get((word, word), EMPTY_CELL),
+                    *annotations.cells_for((word, word)),
                 ),
                 sampled=in_canary_sample(word, modulus),
             )
     info = table_info(path, table.rows)
-    related = len(forms.keys() & collect_related_words(part))
+    related = len(forms.keys() & part.related_words())
     return info, {
         **table.summary(output_dir),
         "isolated_without_other_relations": info.rows - related,
@@ -479,20 +471,6 @@ def write_active_tables(
     }
 
 
-def write_relation_tables(
-    opts: WordRelationsOptions,
-    part: PartitionedRelations,
-    annotations: PairAnnotations,
-    public_sources: int,
-) -> WrittenRelationTables:
-    """Write every table, deferred queue, and linguistic queue."""
-    return WrittenRelationTables(
-        **write_linguistic_queues(opts, part, public_sources),
-        **write_deferred_queues(opts, part, public_sources),
-        **write_active_tables(opts, part, annotations, public_sources),
-    )
-
-
 def write_relations_summary(
     summary_path: Path,
     upstream: tuple[Path, int],
@@ -525,31 +503,12 @@ def write_relations_summary(
             "sha256": manifest_sha256(stage01_path),
         },
         "tables": {
-            "inflections": written.inflections[1],
-            "proper_name_inflections": written.proper_name_inflections[1],
-            "identity_forms": written.identity_forms[1],
-            "derivations": written.derivations[1],
-            "ambiguous": written.ambiguous[1],
+            **written.active_tables_section(),
             "relations": relations.table,
         },
         "stats": relations.stats,
-        "deferred": {
-            "rules": [
-                written.deferred_proper_names[1],
-                written.deferred_archaic[1],
-                written.deferred_dialect[1],
-                written.deferred_rare[1],
-                written.deferred_polimorf_conflicts[1],
-                wfn_summary,
-            ],
-        },
-        "linguistic": {
-            "rules": [
-                written.linguistic_morphemes[1],
-                written.linguistic_pos[1],
-                written.linguistic_multi_lemma[1],
-            ],
-        },
+        "deferred": written.deferred_queues_section(wfn_summary),
+        "linguistic": written.linguistic_queues_section(),
         "filtering": {
             "rules": rule_summaries,
         },

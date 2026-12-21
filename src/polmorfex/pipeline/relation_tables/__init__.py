@@ -24,7 +24,6 @@ from polmorfex.pipeline.relation_tables.functions import (
     write_inflection_files,
     write_linguistic_queues,
     write_queued_inflections_file,
-    write_relation_tables,
     write_relations_summary,
 )
 
@@ -48,6 +47,5 @@ __all__ = [
     "write_inflection_files",
     "write_linguistic_queues",
     "write_queued_inflections_file",
-    "write_relation_tables",
     "write_relations_summary",
 ]
