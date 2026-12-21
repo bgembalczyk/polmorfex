@@ -2026,7 +2026,7 @@ Weryfikacja — `test_words.py`, `test_public_projection.py`, oba silniki agrega
 
 ### REF-43 — `SourceFile`
 
-- [ ] Rozszerzyć klasę `SourceFile` w
+- [x] Rozszerzyć klasę `SourceFile` w
   `src/polmorfex/sources/dataclasses.py`.
 
 - `manifest.py:54`, `parse_file_entry` → fabryka

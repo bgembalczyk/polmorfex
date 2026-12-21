@@ -53,53 +53,7 @@ def parse_checksums(
 
 def parse_file_entry(raw: object, ctx: str) -> SourceFile:
     """Parse one file entry of a source manifest."""
-    if not isinstance(raw, dict):
-        msg = f"File entry in {ctx} must be a mapping"
-        raise SourceError(msg)
-    entry = cast("dict[object, object]", raw)
-    path = require_str(entry, "path", ctx)
-    raw_storage = entry.get("storage", "git")
-    if raw_storage not in ("git", "external", "local"):
-        msg = f"Unsupported storage '{raw_storage}' for '{path}' in {ctx}"
-        raise SourceError(msg)
-    storage: StorageMode = raw_storage
-
-    sha256, sha1sums_url = parse_checksums(entry, path, storage, ctx)
-
-    raw_url = entry.get("url")
-    url: str | None = None
-    if raw_url is not None:
-        if not isinstance(raw_url, str) or not raw_url.strip():
-            msg = f"Invalid 'url' for '{path}' in {ctx}"
-            raise SourceError(msg)
-        url = raw_url
-
-    if storage == "external" and url is None:
-        msg = f"External file '{path}' in {ctx} requires a 'url'"
-        raise SourceError(msg)
-
-    raw_bytes = entry.get("bytes")
-    expected_bytes: int | None = None
-    if raw_bytes is not None:
-        if isinstance(raw_bytes, bool) or not isinstance(raw_bytes, int):
-            msg = f"Invalid 'bytes' for '{path}' in {ctx}"
-            raise SourceError(msg)
-        expected_bytes = raw_bytes
-
-    raw_split = entry.get("split", "")
-    if not isinstance(raw_split, str):
-        msg = f"Invalid 'split' for '{path}' in {ctx}"
-        raise SourceError(msg)
-
-    return SourceFile(
-        path=path,
-        sha256=sha256,
-        storage=storage,
-        url=url,
-        expected_bytes=expected_bytes,
-        sha1sums_url=sha1sums_url,
-        split=raw_split,
-    )
+    return SourceFile.from_mapping(raw, ctx)
 
 
 def load_manifest(manifest_path: Path) -> SourceManifest:

@@ -7,12 +7,7 @@ from polmorfex.sources.dataclasses import (
     SourceManifest,
     SyncResult,
 )
-from polmorfex.sources.download import (
-    fetch_verified,
-    is_valid,
-    latest_sha1,
-    verify_file,
-)
+from polmorfex.sources.download import latest_sha1
 from polmorfex.sources.enums import SyncStatus
 from polmorfex.sources.manifest import discover_manifests, resolve_file_path
 from polmorfex.sources.source_error import SourceError
@@ -56,14 +51,14 @@ def sync_file(
         msg = f"Missing checksum for {manifest.source_id}/{item.path}"
         raise SourceError(msg)
     if item.storage != "external" or verify_only:
-        verify_file(target, item, algorithm, digest)
+        item.verify(target, algorithm, digest)
         return SyncStatus.OK
-    if is_valid(target, item, algorithm, digest):
+    if item.is_valid(target, algorithm, digest):
         return SyncStatus.CACHED
     if item.url is None:
         msg = f"External file {manifest.source_id}/{item.path} has no URL"
         raise SourceError(msg)
-    fetch_verified(item.url, target, item, algorithm, digest)
+    item.fetch_verified(item.url, target, algorithm, digest)
     return SyncStatus.DOWNLOADED
 
 
