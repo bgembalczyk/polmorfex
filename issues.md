@@ -2247,8 +2247,9 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-53 — `InflectionalSegmentationResult`
 
-- [ ] Rozszerzyć klasę `InflectionalSegmentationResult` w
-  `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py`.
+- [x] Rozszerzyć klasę `InflectionalSegmentationResult` w
+  `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py`
+  (`from_run`; `inflection_result` pozostaje delegujący).
 
 Zależności — REF-52.
 

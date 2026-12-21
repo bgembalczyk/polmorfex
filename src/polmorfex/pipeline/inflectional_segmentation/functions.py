@@ -840,34 +840,11 @@ def inflection_result(
     elapsed_seconds: float,
 ) -> InflectionalSegmentationResult:
     """Assemble the result of a completed segmentation."""
-    return InflectionalSegmentationResult(
-        segmentations_path=tables.segmentations.path,
-        proper_segmentations_path=tables.proper_segmentations.path,
-        propagated_path=tables.propagated.path,
-        adverbs_path=tables.adverbs.path,
-        uninflected_path=tables.uninflected.path,
-        alternations_path=tables.alternations.path,
-        non_alpha_path=tables.non_alpha.path,
+    return InflectionalSegmentationResult.from_run(
+        tables=tables,
+        counters=counters,
         removed_urls_path=removed_urls_path,
         summary_path=summary_path,
-        clean_rows=tables.segmentations.rows,
-        proper_clean_rows=tables.proper_segmentations.rows,
-        citation_rows=counters.citation,
-        prefixed_rows=counters.prefixed,
-        separated_rows=counters.separated,
-        clitic_rows=counters.clitic_rows,
-        zero_ending_rows=counters.zero_ending,
-        propagated_rows=tables.propagated.rows,
-        adverb_rows=tables.adverbs.rows,
-        uninflected_rows=tables.uninflected.rows,
-        non_alpha_rows=tables.non_alpha.rows,
-        removed_url_rows=len(counters.removed_urls),
-        linguistic=dict(sorted(counters.linguistic.items())),
-        prefixes=dict(sorted(counters.prefixes.items())),
-        separators=dict(sorted(counters.separators.items())),
-        clitics=dict(sorted(counters.clitics.items())),
-        unique_stems=len(counters.stems),
-        unique_endings=len(counters.endings),
         elapsed_seconds=elapsed_seconds,
     )
 
@@ -910,7 +887,7 @@ def segment_inflections(
         inputs, infl_path, count_summaries, removed_urls_summary
     )
     write_summary_yaml(summary_path, summary)
-    return inflection_result(
+    return InflectionalSegmentationResult.from_run(
         tables=tables,
         counters=counters,
         removed_urls_path=removed_urls_path,
