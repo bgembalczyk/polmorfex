@@ -182,7 +182,20 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   także `fields.Warianty.{text,html}`,
   `fields.Informacja o przyczynie umieszczenia jednostki w słowniku.{text,html}`,
   `fields.Informacja gramatyczna.{text,html}`,
-  `fields.Informacja o wartościowaniu.html` oraz `senses.tags.label`.
+  `fields.Informacja o wartościowaniu.html`,
+  `senses.fields.{Informacja gramatyczna,Wymowa,Kolokacje}.{text,html}`
+  oraz `senses.tags.label`. W `obserwatorium_uw` usuwane są ponadto
+  dokładne duplikaty wierszy (`deduplicated_rows`), stała kolumna
+  `dataset` jest zapisana w `constant_columns`, pierwszy poziom
+  `senses.*` jest rozpakowywany (wiersze wieloznaczeniowe trafiają do
+  `deferred/`, wiersze bez znaczeń zostają), pola `senses.fields.*` są
+  rozbijane według etykiet (`unwrapped_labelled`), wszystkie aktywne
+  kolumny `.html` trafiają do tabeli towarzyszącej
+  `obserwatorium_uw/html_fields.tsv` (`companion_tables`, łączonej
+  strumieniowo po `record_row` w 00c), a etykiety w `tags.label` są
+  normalizowane element po elemencie do słownika
+  `obserwatorium_uw/tags_labels.tsv` (`dictionary_columns`,
+  `element_wise: true`).
   Dodatkowo wiersze bez wypełnionej choćby jednej z wymaganych kolumn
   (`required_columns` w `SUMMARY.yaml`; w `kaikki_enwiktionary`:
   `head_templates.name`, `head_templates.args.1`, `senses.glosses`,

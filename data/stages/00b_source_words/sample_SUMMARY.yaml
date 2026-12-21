@@ -6,7 +6,7 @@ stats:
     kaikki_plwiktionary: 88989
     morphynet: 58711
     nkjp1m: 1215875
-    obserwatorium_uw: 2121
+    obserwatorium_uw: 1741
     plwordnet: 425515
     polimorf: 8505685
     polish_wfn: 262887
@@ -14,15 +14,15 @@ stats:
     unisegments_metamorphosis: 195
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 18854160
+  total_records: 18853780
   deferred_per_source:
     ccpl: 11262
     kaikki_enwiktionary: 149050
     kaikki_plwiktionary: 37826
-    obserwatorium_uw: 782
+    obserwatorium_uw: 1149
     plwordnet: 2462
     unisegments_metamorphosis: 5
-  total_deferred: 201387
+  total_deferred: 201754
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -544,31 +544,56 @@ tables:
     - tags
     - tokens
     - dataset
+  obserwatorium_uw/sample_html_fields.tsv:
+    path: obserwatorium_uw/sample_html_fields.tsv
+    storage: git
+    rows: 0
+    bytes: 387
+    sha256: 3be073a70a742a15fd7c5f2caefd239a181de85dfc3a248b15b2b413e7c0c139
+    columns:
+    - record_row
+    - headword
+    - fields.Odsyłacze.html
+    - fields.Informacje dodatkowe.html
+    - fields.Informacja o pochodzeniu jednostki.html
+    - fields.Informacje pozajęzykowe.html
+    - fields.Informacja o rodzimości/obcości jednostki.html
+    - fields.Informacja słowotwórcza.html
+    - senses.fields.Definicja.html
+    - senses.fields.Przykłady użycia.html
+    - senses.fields.Odsyłacze.html
+    - senses.fields.Warianty.html
+    - sources
   obserwatorium_uw/sample_records.tsv:
     path: obserwatorium_uw/sample_records.tsv
     storage: git
     rows: 0
-    bytes: 554
-    sha256: 44d02ed3ee62bd1521a8cc0a96519e56c4503d81c5795d691eecec4a0e02a1e2
+    bytes: 387
+    sha256: 35532d6bb3824ad524bc8bd746bd565460674189cb1e19772168a9eeafe1eb6a
     columns:
     - fields.Odsyłacze.text
-    - fields.Odsyłacze.html
     - fields.Informacje dodatkowe.text
-    - fields.Informacje dodatkowe.html
     - fields.Informacja o pochodzeniu jednostki.text
-    - fields.Informacja o pochodzeniu jednostki.html
     - fields.Informacje pozajęzykowe.text
-    - fields.Informacje pozajęzykowe.html
     - fields.Informacja o rodzimości/obcości jednostki.text
-    - fields.Informacja o rodzimości/obcości jednostki.html
     - fields.Informacja słowotwórcza.text
-    - fields.Informacja słowotwórcza.html
     - headword
-    - senses.fields.label
-    - senses.fields.text
-    - senses.fields.html
+    - senses.fields.Definicja.text
+    - senses.fields.Przykłady użycia.text
+    - senses.fields.Odsyłacze.text
+    - senses.fields.Warianty.text
     - tags.label
-    - dataset
+    - sources
+  obserwatorium_uw/sample_tags_labels.tsv:
+    path: obserwatorium_uw/sample_tags_labels.tsv
+    storage: git
+    rows: 0
+    bytes: 23
+    sha256: db52da6f11981e2d612449f4ce0bce9ddf80157414573a4daf33c75e4a0ea606
+    columns:
+    - label_id
+    - label
+    - sources
   plwordnet/sample_lexical_entries.tsv:
     path: plwordnet/sample_lexical_entries.tsv
     storage: git

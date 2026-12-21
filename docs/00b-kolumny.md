@@ -387,63 +387,86 @@ Kolumna `layer` jest w każdej tabeli stała (nazwa tabeli to warstwa bez
 
 ## Słowniki i sieci semantyczne
 
-### obserwatorium_uw (`obserwatorium_uw/records.tsv`, 2 903 wiersze)
+### obserwatorium_uw (`obserwatorium_uw/records.tsv`, `html_fields.tsv`, `tags_labels.tsv`, 2 903 wiersze)
 
-Słownik neologizmów polskich Obserwatorium Językowego UW. Aktywna tabela
-ma 18 kolumn i 2 121 wierszy; 782 wiersze trafiają do
-`deferred/obserwatorium_uw/records.tsv` (774 z powodu niepustych kolumn
-z `dropped_sparse_columns` oraz 8 z powodu braku wartości w wymaganych
-kolumnach `headword` lub `tags.label`, które pozostają w aktywnej
-tabeli). Numer hasła (`id`), adres hasła (`url`) i adres pomocniczy
+Słownik neologizmów polskich Obserwatorium Językowego UW. Aktywne dane
+(1 741 wierszy, po usunięciu 13 dokładnych duplikatów z 00a przy
+zachowaniu obu różniących się rekordów hasła `szkiełkowiczka`) są
+zapisane w trzech powiązanych tabelach:
+
+- `obserwatorium_uw/records.tsv` (12 kolumn, 1 741 wierszy, 2,05 MiB) —
+  tabela główna z polami tekstowymi (w tym zachowanymi podziałami wierszy
+  `\n`), hasłem i znormalizowanymi etykietami; wszystkie kolumny mają
+  wypełnienie powyżej 10% (472 wiersze bez znaczeń i 1 269 z jednym
+  znaczeniem),
+- `obserwatorium_uw/html_fields.tsv` (12 kolumn, 1 740 wierszy,
+  3,32 MiB) — tabela towarzysząca (`companion_tables`) ze wszystkimi 10
+  aktywnymi kolumnami `.html` (6 górnopoziomowych `fields.*.html` oraz
+  4 znaczeniowe `senses.fields.*.html`), powiązana jednoznacznie z
+  `records.tsv` przez `record_row` (z kontekstową kolumną `headword`) i
+  strumieniowo łączona z powrotem w etapie 00c,
+- `obserwatorium_uw/tags_labels.tsv` (2 kolumny: `label_id`, `label`,
+  44 unikalne etykiety aktywne, 1,45 KiB) — słownik etykiet dla kolumny
+  `tags.label` (`dictionary_columns`, `element_wise: true`); w
+  `records.tsv` kolumna `tags.label` przechowuje uporządkowane listy
+  identyfikatorów JSON (np. `[1,2,3]`), odtwarzane bezstratnie w 00c.
+
+Pozostałe 1 149 wierszy trafia do
+`deferred/obserwatorium_uw/records.tsv` (950 z powodu niepustych kolumn
+z `dropped_sparse_columns`, w tym kolumn `senses.fields.*` wypełnionych w
+<10%: `Informacja gramatyczna`, `Wymowa`, `Kolokacje`; 191 z powodu
+wieloznaczeniowych `senses.*`; 8 z powodu braku wartości w wymaganych
+kolumnach `headword` lub `tags.label`). Stała kolumna `dataset`
+(`obserwatorium_uw`) jest usunięta z aktywnego TSV i zapisana raz w
+`SUMMARY.yaml` (`constant_columns`) z bezstratnym odtwarzaniem w 00c.
+Numer hasła (`id`), adres hasła (`url`) i adres pomocniczy
 (`lookup_url`) nie są zachowane.
 
-Pola redakcyjne hasła (`fields`) są rozbite po etykietach: każdej z 22
-etykiet odpowiadają kolumny `fields.etykieta.text` i
-`fields.etykieta.html` z wartością pola (JSON, tekst), puste, gdy hasło
-nie ma takiego pola. Nie ma kolumn `.text` jedenastu etykiet (`Hasło
+Pola redakcyjne hasła (`fields`) oraz pola rozpakowanego pojedynczego
+znaczenia (`senses.fields`, `unwrapped_labelled` w `SUMMARY.yaml`) są
+rozbite po etykietach na kolumny `<prefiks>.<etykieta>.text` (w
+`records.tsv`) i `<prefiks>.<etykieta>.html` (w `html_fields.tsv`). Nie
+ma kolumn `.text` jedenastu etykiet górnopoziomowych (`Hasło
 opublikowane`, `Opracowanie hasła`, `Zgłoszenie hasła`, `Hasło
 zgłoszone`, `Hasło zaktualizowane`, `Aktualizacja hasła`, `Wymowa`,
 `Informacja o wartościowaniu`, `Informacja o typie kontaktu`,
 `Kolokacje`, `Przykłady użycia`), a pierwszych sześciu z nich (pola
-redakcyjne) nie ma też `.html`; `.html` pozostałych pięciu zostały. Nie
-ma też `headword_source`. Zapis te wartości przyjmuje, ale ich nie zapisuje. Etykieta występuje w haśle co najwyżej raz, a
-zapis odmawia etykiety spoza listy. Kolejność pól w haśle nie jest
-zachowana (w 00a miała 391 układów), co zmienia w 106 hasłach kolejność
-`links` w etapie 00c (te same powiązania). Listy obiektów `senses` i
-`tags` mają kolumny `kolumna.klucz` z listą wartości, po jednej na
-element (`null`, gdy element nie ma klucza).
+redakcyjne) nie ma też `.html`. Nie ma też `headword_source`. Zapis te
+wartości przyjmuje, ale ich nie zapisuje. Etykieta występuje w haśle i w
+znaczeniu co najwyżej raz, a zapis odmawia etykiety spoza listy.
+Kolejność pól w haśle nie jest zachowana (w 00a miała 391 układów), co
+zmienia w 106 hasłach kolejność `links` w etapie 00c (te same
+powiązania).
 
-| Kolumna | Typ | Zawartość |
+| Kolumna (`records.tsv`) | Typ | Zawartość |
 | --- | --- | --- |
-| `fields.Odsyłacze.text` | JSON, tekst | Odsyłacze do innych haseł jako zwykły tekst. Ma je 1 395 z 2 903 haseł. Przykład: `zob. fanfik`. |
-| `fields.Odsyłacze.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 1 381 z 1 395 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Informacje dodatkowe.text` | JSON, tekst | Dodatkowe informacje o haśle, np. formy odmiany jako zwykły tekst. Ma je 761 z 2 903 haseł. Przykład: `D. lp. flipu a. flipa`. |
-| `fields.Informacje dodatkowe.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 649 z 761 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Informacja o pochodzeniu jednostki.text` | JSON, tekst | Pochodzenie jednostki, np. wyraz obcy, z którego pochodzi jako zwykły tekst. Ma je 740 z 2 903 haseł. Przykład: `ang. fanfic`. |
-| `fields.Informacja o pochodzeniu jednostki.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 723 z 740 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Informacje pozajęzykowe.text` | JSON, tekst | Informacje pozajęzykowe o jednostce jako zwykły tekst. Ma je 423 z 2 903 haseł. Przykład: `zob. leming`. |
-| `fields.Informacje pozajęzykowe.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 288 z 423 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Informacja o rodzimości/obcości jednostki.text` | JSON, tekst | Ocena, czy jednostka jest rodzima, czy obca jako zwykły tekst. Ma je 394 z 2 903 haseł. Przykład: `Wyraz można traktować jako zapożyczenie lub derywat.`. |
-| `fields.Informacja o rodzimości/obcości jednostki.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 203 z 394 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Informacja słowotwórcza.text` | JSON, tekst | Informacja o budowie słowotwórczej jako zwykły tekst. Ma je 353 z 2 903 haseł. Przykład: `Wyraz utworzony od rzeczownika OP.`. |
-| `fields.Informacja słowotwórcza.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 329 z 353 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `headword` | JSON, tekst | Hasło, np. `smartfonistka`; wymagane w tabeli aktywnej. |
-| `senses.fields.label` | JSON, lista list tekstów | Nazwy pól każdego znaczenia (`Definicja`, `Przykłady użycia`, `Odsyłacze`, `Warianty`, `Informacja gramatyczna`, `Wymowa`). |
-| `senses.fields.text` | JSON, lista list (tekst lub `null`) | Tekstowe wartości pól każdego znaczenia w kolejności `senses.fields.label`. |
-| `senses.fields.html` | JSON, lista list (tekst lub `null`) | Wartości HTML pól każdego znaczenia w kolejności `senses.fields.label`. |
-| `tags.label` | JSON, lista tekstów | Etykiety hasła, np. `Jednostka ciągła`, `Derywat prosty`, `Pochodzenie angielskie`, `Zarejestrowane w 2021` (45 różnych); wymagane w tabeli aktywnej. |
-| `dataset` | tekst | `obserwatorium_uw`. |
+| `fields.Odsyłacze.text` | JSON, tekst | Odsyłacze do innych haseł jako zwykły tekst (52,0% aktywnych); HTML w `html_fields.tsv`. |
+| `fields.Informacje dodatkowe.text` | JSON, tekst | Dodatkowe informacje o haśle jako zwykły tekst (23,7%); HTML w `html_fields.tsv`. |
+| `fields.Informacja o pochodzeniu jednostki.text` | JSON, tekst | Pochodzenie jednostki jako zwykły tekst (17,9%); HTML w `html_fields.tsv`. |
+| `fields.Informacje pozajęzykowe.text` | JSON, tekst | Informacje pozajęzykowe o jednostce jako zwykły tekst (12,5%); HTML w `html_fields.tsv`. |
+| `fields.Informacja o rodzimości/obcości jednostki.text` | JSON, tekst | Ocena rodzimości lub obcości jednostki jako zwykły tekst (12,6%); HTML w `html_fields.tsv`. |
+| `fields.Informacja słowotwórcza.text` | JSON, tekst | Informacja o budowie słowotwórczej jako zwykły tekst (10,7%); HTML w `html_fields.tsv`. |
+| `headword` | JSON, tekst | Hasło, np. `"smartfonistka"`; wymagane w tabeli aktywnej. |
+| `senses.fields.Definicja.text` | JSON, tekst | Definicja jedynego znaczenia jako zwykły tekst (72,9%; puste dla 472 haseł bez znaczeń); HTML w `html_fields.tsv`. |
+| `senses.fields.Przykłady użycia.text` | JSON, tekst | Przykłady użycia dla jedynego znaczenia (72,8%); HTML w `html_fields.tsv`. |
+| `senses.fields.Odsyłacze.text` | JSON, tekst | Odsyłacze przypisane do jedynego znaczenia (28,1%); HTML w `html_fields.tsv`. |
+| `senses.fields.Warianty.text` | JSON, tekst | Warianty przypisane do jedynego znaczenia (11,6%); HTML w `html_fields.tsv`. |
+| `tags.label` | JSON, lista liczb całkowitych | Uporządkowana lista identyfikatorów `label_id` ze słownika `tags_labels.tsv` (44 aktywne etykiety); wymagana w tabeli aktywnej. |
 
 Wyłącznie w tabeli `deferred/obserwatorium_uw/records.tsv` występują
-dodatkowo: `fields.Wymowa.html`, `fields.Warianty.{text,html}`,
+dodatkowo: `dataset` (w tabeli aktywnej stałe w `constant_columns`),
+`senses.fields.{label,text,html}` (w tabeli aktywnej rozpakowane i
+rozbite po etykietach), `fields.Wymowa.html`, `fields.Warianty.{text,html}`,
 `fields.Informacja o przyczynie umieszczenia jednostki w słowniku.{text,html}`,
 `fields.Informacja gramatyczna.{text,html}`,
 `fields.Informacja o wartościowaniu.html`,
 `fields.Informacja o typie kontaktu.html`,
 `fields.Informacja frazeologiczna.{text,html}`,
 `fields.Informacja o wartości ekspresywnej jednostki.{text,html}`,
-`fields.Kolokacje.html`, `fields.Przykłady użycia.html` oraz
-`senses.tags.label`.
+`fields.Kolokacje.html`, `fields.Przykłady użycia.html`,
+`senses.fields.Informacja gramatyczna.{text,html}`,
+`senses.fields.Wymowa.{text,html}`, `senses.fields.Kolokacje.{text,html}`
+oraz `senses.tags.label`.
 
 ### plwordnet, tabela lexical_entries (`plwordnet/lexical_entries.tsv`, 196 528 wierszy)
 
