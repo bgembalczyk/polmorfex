@@ -6292,159 +6292,17 @@ wystarczy po dokręceniu.
 
 ## `src/polmorfex/__init__.py` — przegląd kodu (2026-12-14)
 
-Numery linii odnoszą się do commita `11001ae`.
-
-### Błędy (`__init__.py`)
-
-- [x] Błędy etapów kończą się tracebackiem (`stage01`, `stage02`, `graphs`);
-  `SourceError` jest łapany tylko dla `fetch` i `verify` (`:221-280`). Łapać
-  `SourceError`, `OSError` i `ValueError` w jednym miejscu w `main`.
-- [x] `--workers -3` jest przyjmowane i po cichu zamieniane na 1. Dodać typ
-  `positive_int`. To samo dla `--top-paradigms` i `--expand-multilevel`
-  (patrz sekcja `stage02_graphs.py`).
-- [x] `--port 99999` kończy się `OverflowError` z tracebackiem. Walidować
-  zakres 0-65535.
-- [x] `verify --sources-dir <nieistniejący>` kończy się kodem 0 bez żadnego
-  komunikatu. Przyczyna i poprawka w `sources.py` (sekcja wyżej).
-
-### Podział (`__init__.py`)
-
-- [x] `__init__.py` to całe CLI i importuje wszystkie etapy, więc
-  `import polmorfex.sources` ładuje też `networkx`, `rustworkx`, `ipysigma`
-  i `IPython` (ok. 295 ms, z czego samo `sources` ok. 37 ms). Przenieść CLI do
-  `cli.py`, w `__init__.py` zostawić docstring, a w `pyproject.toml` ustawić
-  `polmorfex = "polmorfex.cli:main"`.
-- [x] Drabinę `if args.command == ...` zastąpić funkcjami `_cmd_fetch`,
-  `_cmd_stage01` itd. podpiętymi przez `set_defaults(handler=...)`.
-- [x] `--sources-dir` i `--downloads-dir` są zdefiniowane dwa razy. Wydzielić
-  parser nadrzędny i użyć `parents=[...]`.
-- [x] `_DEFAULT_SOURCES_DIR` i `_DEFAULT_DOWNLOADS_DIR` powielają stałe
-  z `stages/common.py`. Zostawić jedną definicję w lekkim module.
-
-### Drobne (`__init__.py`)
-
-- [x] `--serve` i `--serve-only` powinny być w grupie wzajemnie wykluczającej.
-- [x] `graph_res`, `res02`, `result`: ujednolicić nazwy.
-- [x] `build_stage02` dostaje `workers` obok `Stage02Options`, a
-  `build_stage02_graphs` wszystko w opcjach. Ujednolicić.
-- [x] Brak `__main__.py`, więc `python -m polmorfex` nie działa.
-- [x] Domyślne ścieżki są względne wobec katalogu roboczego. Napisać to
-  w `--help`.
-
-### Testy do dopisania (`__init__.py`)
-
-- [x] CLI nie ma testów. Dodać: parsowanie podkomend, złe `--workers`
-  i `--port`, brak danych wejściowych daje `error: ...` i kod 1.
-
 ### Czego nie dodawać (`__init__.py`)
 
 `click`, `typer`, klas komend, rejestru pluginów. `argparse` wystarczy.
 
 ## `stages/stage02_word_relations.py` — przegląd kodu (2026-12-14)
 
-Numery linii odnoszą się do commita `11001ae`.
-
-### Błędy (`stages/stage02_word_relations.py`)
-
-- [x] Rozpakowane `.jsonl` są dzielone przez `str.splitlines()` (`:227`),
-  który tnie też na U+2028 wewnątrz napisu JSON. Ten sam rekord przechodzi
-  z `.gz`, a z `.jsonl` daje `JSONDecodeError`. Dzielić tylko po `\n`. To samo
-  w `:177` i w `common.py` (`:262`, `:324`). Nie sprawdzono, czy U+2028
-  występuje w prawdziwych danych (brak ich w `data/downloads`).
-- [x] Wyniki są zapisywane nieatomowo. Przerwany przebieg zostawia mieszankę
-  nowych i starych tabel oraz stary `SUMMARY.yaml`. Pisać do katalogu
-  tymczasowego i podmienić na końcu (albo najpierw usuwać `SUMMARY.yaml`).
-  Częściowo: przerwany przebieg nie zostawia już `SUMMARY.yaml`; tabele
-  nadal mogą być wymieszane.
-- [x] Ustalone (2026-12-14): para tożsamościowa nie liczy się jako drugi
-  lemat. Dla `rad`→`rad` i `rad`→`rada` druga para zostaje w `inflections`.
-  Zachowanie bez zmian, utrwalone testem i komentarzem.
-
-### Wydajność (z lektury kodu, nie mierzone) (`stages/stage02_word_relations.py`)
-
-- [x] `handle.read(end - start)` z `decode` i `splitlines` (`:176`, `:226`)
-  trzyma w pamięci cały fragment w kilku kopiach; przy 1-3 procesach to cały
-  plik `.tab`. Czytać linia po linii.
-- [x] `lemmas.tsv` jest czytany dwa razy (`:988` i `_init_allowed_lemmas`),
-  w każdym procesie ponownie.
-
-### Reużywalność (`stages/stage02_word_relations.py`)
-
-- [x] Parsery źródeł i `_build_tasks` są napisane drugi raz względem
-  `common.py`. Wydzielić `stages/readers.py`: po jednej funkcji na format,
-  zwracającej `(forma, lemat)`, używanej przez etapy 01 i 02.
-- [x] `_run_task` i krotki `tuple[object, ...]` z łańcuchem `isinstance`
-  (`:324-353`) są zbędne. Zadanie jako `functools.partial` funkcji modułowej
-  da się przekazać do procesu i nie gubi typów. Nie wiązać w nim `allowed`,
-  bo zbiór lematów byłby serializowany dla każdego zadania: zostawić
-  `initializer` i przekazywać `allowed` przy wywołaniu w procesie.
-- [x] `_format_sources` (`:389`) jest identyczne w `common.py`,
-  a `in_pair_sample(w, l, m)` to `in_canary_sample(f"{w}\t{l}", m)`.
-- [x] Filtrowanie i zapis `removed/` (`:429-497`) powiela
-  `common._apply_filters`.
-- [x] Pięć funkcji zapisu tabel (`:512-884`) różni się głównie kolumnami.
-  Jedna `write_table(path, columns, rows)` i jedna funkcja opisu pliku
-  (`bytes`, `sha256`, `rows`).
-
-### Podział i typy (`stages/stage02_word_relations.py`)
-
-- [x] Plik ma 1159 linii. Po wydzieleniu czytników podzielić resztę na
-  zbieranie, partycjonowanie i zapis.
-- [x] `DerivMeta` i `DeferredRow` jako `NamedTuple` zamiast `meta[0..3]`
-  i rozpakowania `_, _, _, _`.
-- [x] `dict[str, object]` w opisach tabel wymusza `str(summary["sha256"])`
-  (`:1124-1128`). Użyć `TypedDict` lub dataclass.
-- [x] `Stage02Result` ma 22 pola. Wprowadzić dataclass `TableInfo` (`path`,
-  `rows`, `sha256`) i po jednym typowanym polu na tabelę. Zmienia to CLI
-  i testy.
-- [x] Przed zmianą nazw uwzględnić zależności: `stage02_graphs.py` importuje
-  `DEFAULT_OUTPUT_DIR`, a testy `Stage02Options`, `build_stage02`
-  i `in_pair_sample`.
-- [x] `build_stage02` (`:976-1131`) liczy, zapisuje i buduje `SUMMARY`.
-  Rozdzielić.
-- [x] `main()` i `__main__` (`:1134-1159`) powielają wypisywanie z CLI.
-  Usunąć.
-
-### Kolejność prac (`stages/stage02_word_relations.py`)
-
-1. Test zgodności: skróty SHA-256 wszystkich plików wyjściowych na fixture.
-2. Poprawki błędów.
-3. `readers.py`, potem wspólny zapis, na końcu podział pliku.
-
 ### Czego nie dodawać (`stages/stage02_word_relations.py`)
 
 pandas, polars, klas bazowych czytników ani rejestru pluginów.
 
 ## `stages/stage02_graphs.py` — przegląd kodu (2026-12-14)
-
-Numery linii odnoszą się do commita `11001ae`.
-
-### Błędy (`stages/stage02_graphs.py`)
-
-- [x] `--word` jest po cichu ignorowane, gdy lemat słowa nie należy do
-  szkieletu ani do `top_paradigms`. Trafia do `expanded` (`:391-397`), ale
-  żadna pętla rysująca go nie obejmuje (`:523`, `:532`). Sprawdzone:
-  `--word domu` przy `top_paradigms=1`. Na prawdziwych danych (4,8 mln par,
-  120 paradygmatów) dotyczy to większości słów. Dopisać takie lematy do
-  `standalone_paradigms` poza limitem i ostrzegać, gdy słowa nie ma w TSV.
-  Test tego nie łapie, bo `dom` mieści się w top 10.
-- [x] Ujemne `top_paradigms` usuwa wszystkie paradygmaty, a
-  `expand_multilevel=-1` działa jak `[:-1]`, czyli „wszystkie bez
-  ostatniego” (`:399`, `:405`).
-
-### Wydajność (`stages/stage02_graphs.py`)
-
-- [x] `_cycle_edges_rx` (`:149-157`) wylicza wszystkie cykle proste, co jest
-  wykładnicze (graf pełny: 9 węzłów 0,18 s, 11 węzłów 18,5 s; to najgorszy
-  przypadek, nie obserwacja z danych). Krawędź leży na cyklu, gdy oba końce
-  są w tej samej silnie spójnej składowej:
-  `rx.strongly_connected_components`, koszt liniowy, ten sam wynik na 300
-  losowych grafach bez pętli własnych.
-- [x] `lemma_to_comp` (`:387-389`) tworzy zbiór dla każdego węzła, więc koszt
-  rośnie kwadratowo ze składową (4000 węzłów: 0,35 s). Mapować węzeł na
-  indeks składowej.
-- [x] `inflections.tsv` jest czytany 3-4 razy. Połączyć przebieg dla
-  `focus_words` ze zbieraniem form (nie mierzone).
 
 ### Ograniczenia (`stages/stage02_graphs.py`)
 
@@ -6453,30 +6311,12 @@ Numery linii odnoszą się do commita `11001ae`.
   `ipysigma.js`.
   Odłożone: wymaga dołączenia cudzych plików JS do repozytorium, czyli
   decyzji o licencjach i rozmiarze.
-- [x] Graf derywacji pomija pary z `ambiguous.tsv` i `deferred/`, a graf
-  fleksji pary wielolematowe. Opisać to lub dodać.
 
 ### Reużywalność i podział (`stages/stage02_graphs.py`)
 
-- [x] Kolumny są czytane pozycyjnie, a nagłówek pomijany bez sprawdzenia.
-  `_SOURCE_SHORT` (`meta`) to osobne nazewnictwo źródeł. Brać nazwy z kolumn
-  `in_*` w nagłówku.
-- [x] Dwa bloki `Sigma(...)` po ok. 25 linii i dwa razy `selected = next(...)`
-  zastąpić jedną funkcją z parametrami stylu.
-- [x] Podzielić moduł: wczytywanie, układ, renderowanie, serwer HTTP. Po
-  wydzieleniu serwera `--serve-only` nie musi ładować `networkx`
-  i `rustworkx` (patrz sekcja `__init__.py`). Wypisywanie z
-  `serve_graphs_directory` przenieść do CLI.
 - [ ] `graphs/` leży w katalogu wyjściowym etapu 02. Podmiana całego
   katalogu (propozycja atomowego zapisu) by go usunęła.
   Odłożone: nie dotyczy, dopóki nie ma podmiany całego katalogu.
-- [x] Drobne: POS węzła zależy od kolejności wierszy (`:125-134`).
-
-### Kolejność prac (`stages/stage02_graphs.py`)
-
-1. Test i poprawka `--word`.
-2. Silnie spójne składowe zamiast wyliczania cykli.
-3. Parsowanie po nagłówku, wspólna funkcja `Sigma`, wydzielenie serwera.
 
 ### Czego nie dodawać (`stages/stage02_graphs.py`)
 
@@ -6484,33 +6324,6 @@ Własnej abstrakcji nad bibliotekami grafów, zmiany biblioteki wizualizacji,
 budowania JS.
 
 ## `stages/stage01_base_lemmas.py` — przegląd kodu (2026-12-14)
-
-Numery linii odnoszą się do commita `11001ae`. Sam plik (63 linie) jest
-czytelny; błędów w nim nie znaleziono.
-
-### Do poprawy w pliku (`stages/stage01_base_lemmas.py`)
-
-- [x] `main()` i `__main__` (`:48-63`) powielają wypisywanie z CLI. Usunąć,
-  jak w etapie 02.
-- [x] Nazwa `lemmas.tsv` (`:38`) jest powtórzona na sztywno w
-  `stage02_word_relations.py` (`:987`). Wydzielić `LEMMAS_FILENAME`.
-- [x] Opis (`:30-35`) ma na sztywno „all 5 imported Polish datasets” i trafia
-  do `SUMMARY.yaml`. Liczbę brać z `len(SOURCE_BITS)`.
-- [x] `build_stage01` bierze pięć osobnych argumentów, a etapy 02 i grafy
-  klasę opcji. Ujednolicić.
-
-### Zbędna ogólność w `common.py` (`stages/stage01_base_lemmas.py`)
-
-Etap 01 to jedyny użytkownik `build_vocabulary_stage`, więc poniższe jest
-nieużywane w `src` i `tests`:
-
-- [x] tryb `mode="words"` i parametr `include_forms` we wszystkich parserach,
-- [x] `extra_removed` i `upstream_stage`,
-- [x] `StageWriteRequest` jako osobny etap przekazywania do
-  `write_stage_outputs`.
-
-Usunąć przed wydzieleniem `stages/readers.py`; czytniki i tak mają zwracać
-`(forma, lemat)`.
 
 ### Czego nie dodawać (`stages/stage01_base_lemmas.py`)
 
