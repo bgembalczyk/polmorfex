@@ -198,24 +198,20 @@ class MorphTableWriter:
         output_dir: Path,
         role_sets: dict[str, set[str]],
     ) -> dict[str, object]:
-        rows = [
-            "\t".join(
-                (
-                    morph,
-                    str(st.total_words),
-                    str(len(st.lemmas)),
-                    str(len(st.compound_lemmas)),
-                    str(st.propagated_words),
-                    str(len(st.left_stems)),
-                    str(len(st.right_stems)),
-                    *st.usage_columns(),
-                    "1" if morph in self.base_lemmas else "0",
-                    other_roles(morph, "interfix", role_sets),
-                    format_examples(st.examples),
+        rows = []
+        for morph, st in sorted(self.stats.interfixes.items()):
+            rows.append(
+                "\t".join(
+                    (
+                        morph,
+                        *st.count_columns(),
+                        *st.usage_columns(),
+                        "1" if morph in self.base_lemmas else "0",
+                        other_roles(morph, "interfix", role_sets),
+                        format_examples(st.examples),
+                    )
                 )
             )
-            for morph, st in sorted(self.stats.interfixes.items())
-        ]
         return self._write_role_table(
             output_dir / "interfixes.tsv",
             INTERFIX_COLUMNS,

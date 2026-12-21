@@ -12,6 +12,7 @@ from polmorfex.pipeline.morph_stats.constants import (
     DEFAULT_EXAMPLE_LIMIT,
     DERIV_ONLY_SOURCES,
     INFL_SOURCES,
+    INTERFIX_EXAMPLE_LIMIT,
     TOP_PATTERNS,
 )
 from polmorfex.pipeline.morph_stats.counters import (
@@ -113,6 +114,35 @@ class InterfixStats(BaseMorphStats):
     propagated_words: int = 0
     left_stems: set[str] = field(default_factory=set)
     right_stems: set[str] = field(default_factory=set)
+
+    def record_occurrence(
+        self,
+        rctx: RecordContext,
+        *,
+        left_morph: str | None,
+        right_morph: str | None,
+    ) -> None:
+        """Accumulate one interfix with its stems and propagation."""
+        rec = rctx.rec
+        self.record_common(rctx, example_limit=INTERFIX_EXAMPLE_LIMIT)
+        self.compound_lemmas.add(rec.base_lemma)
+        if rctx.is_infl or rctx.is_adverb:
+            self.propagated_words += 1
+        if left_morph is not None:
+            self.left_stems.add(left_morph)
+        if right_morph is not None:
+            self.right_stems.add(right_morph)
+
+    def count_columns(self) -> tuple[str, ...]:
+        """Format the interfix counting columns for TSV output."""
+        return (
+            str(self.total_words),
+            str(len(self.lemmas)),
+            str(len(self.compound_lemmas)),
+            str(self.propagated_words),
+            str(len(self.left_stems)),
+            str(len(self.right_stems)),
+        )
 
 
 @dataclass(frozen=True, slots=True)

@@ -4,7 +4,6 @@ from sys import intern
 from typing import TYPE_CHECKING
 
 from polmorfex.core.morphology import ZERO_ENDING
-from polmorfex.pipeline.morph_stats.constants import INTERFIX_EXAMPLE_LIMIT
 from polmorfex.pipeline.morph_stats.counters import add_gram_classes
 from polmorfex.pipeline.morph_stats.dataclasses import RecordContext
 
@@ -100,15 +99,13 @@ class MorphRecorder:
         rctx: RecordContext,
     ) -> None:
         rec = rctx.rec
-        st = self.stats.interfixes[intern(piece.morph)]
-        st.record_common(rctx, example_limit=INTERFIX_EXAMPLE_LIMIT)
-        st.compound_lemmas.add(rec.base_lemma)
-        if rctx.is_infl or rctx.is_adverb:
-            st.propagated_words += 1
-        if idx > 0:
-            st.left_stems.add(rec.pieces[idx - 1].morph)
-        if idx + 1 < len(rec.pieces):
-            st.right_stems.add(rec.pieces[idx + 1].morph)
+        left_morph = rec.pieces[idx - 1].morph if idx > 0 else None
+        right_morph = (
+            rec.pieces[idx + 1].morph if idx + 1 < len(rec.pieces) else None
+        )
+        self.stats.interfixes[intern(piece.morph)].record_occurrence(
+            rctx, left_morph=left_morph, right_morph=right_morph
+        )
 
     def _record_separator(
         self,

@@ -2701,8 +2701,12 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-76 — `InterfixStats`
 
-- [ ] Rozszerzyć klasę `InterfixStats` w
-  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+- [x] Rozszerzyć klasę `InterfixStats` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`
+  (`record_occurrence` na bazie `record_common` z limitem
+  INTERFIX_EXAMPLE_LIMIT; `count_columns` użyte w
+  `MorphTableWriter._write_interfixes`; recorder zostawia
+  internowanie klucza i wyznaczanie sąsiadów).
 
 Zależności — REF-40.
 
