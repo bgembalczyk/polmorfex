@@ -3252,16 +3252,27 @@ sygnaturę lub znaczenie i zostały bez zmian. Weryfikacja: `ruff check
 
 ### REF-151 — wspólne typy segmentacji i map podziałów
 
-- [ ] Dodać alias `CompoundSplit = tuple[str, str, str]` w
+- [x] Dodać alias `CompoundSplit = tuple[str, str, str]` w
   `pipeline/types.py` dla trójki `before`, `chain`, `after` i użyć go
   w `morph_inventory` oraz `morph_stats`.
-- [ ] W tym samym module wydzielić alias mapy słów na dwuczłonową
+- [x] W tym samym module wydzielić alias mapy słów na dwuczłonową
   segmentację dla `compound_detection/functions.py` i `dataclasses.py`.
 
 Uwzględnić typy pól `UpstreamContext.compounds`, funkcje odczytu złożeń
 i budowy ich segmentacji. Mapy `pref_splits` i `suf_splits` opisują
 te same struktury podziałów słowotwórczych. Zachować kolejność członów.
 Identyczne typy występujące w parserze KORBY mają inną semantykę.
+
+Wykonano 2026-12-21: dodano aliasy `CompoundSplit` (trójka
+`before`, `chain`, `after`) i `MorphSplits` (mapa słowo → dwuczłonowy
+podział) w `pipeline/types.py`; przepięto nimi `UpstreamContext.compounds`
+i `load_derivations_compounds_and_masks` w `morph_inventory`,
+`_compound_spans`/`WrittenMorphTables.compounds` w `morph_stats`,
+funkcję odczytu złożeń w `inflectional_segmentation` oraz `pref_splits`/
+`suf_splits` w `compound_detection` (`functions.py` i `dataclasses.py`).
+Typy KORBY i pozostałe nietrafione (`words`, `split_separated_inflection`)
+zostawiono bez zmian. Weryfikacja: `ruff check --fix`, `ruff format`,
+`mypy --strict src tests`, `pytest` (407 testów) — bez błędów.
 
 ### REF-152 — konsekwentne wykorzystanie `Pair`
 

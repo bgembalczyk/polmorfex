@@ -55,6 +55,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.pipeline.types import (
+        CompoundSplit,
         SlotKey,
         VerbBuckets,
     )
@@ -751,7 +752,7 @@ def load_lemma_spans(
     )
     splits = DerivationalSplits(prefix, suffix, prefix_suffix)
     comp_path = compounds_dir / COMPOUNDS_O_FILENAME
-    compounds: dict[str, tuple[str, str, str]] = {}
+    compounds: dict[str, CompoundSplit] = {}
     if comp_path.is_file():
         for word, before, chain, after in read_columns(
             comp_path, ("word", "before", "chain", "after")

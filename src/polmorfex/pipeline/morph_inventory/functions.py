@@ -72,6 +72,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.pipeline.types import (
+        CompoundSplit,
         Heuristic,
         IdentityMeta,
         InflMeta,
@@ -235,7 +236,7 @@ def load_derivations_compounds_and_masks(
 ) -> tuple[
     DerivationalSplits,
     set[str],
-    dict[str, tuple[str, str, str]],
+    dict[str, CompoundSplit],
     dict[str, tuple[TypedSpan, ...]],
     dict[str, int],
 ]:
@@ -264,7 +265,7 @@ def load_derivations_compounds_and_masks(
             if has_src:
                 cut_masks[row[0]] |= mask_from_csv(row[1])
     comp_path = compounds_dir / COMPOUNDS_O_FILENAME
-    compounds: dict[str, tuple[str, str, str]] = {}
+    compounds: dict[str, CompoundSplit] = {}
     if comp_path.is_file():
         has_src = "sources" in read_tsv_header(comp_path)
         cols = (

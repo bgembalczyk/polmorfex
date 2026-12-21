@@ -41,7 +41,7 @@ if TYPE_CHECKING:
 
 # Local type aliases to avoid circular imports
 if TYPE_CHECKING:
-    from polmorfex.pipeline.types import ParentRel
+    from polmorfex.pipeline.types import MorphSplits, ParentRel
 
     Chain = tuple[int, int, tuple[str, ...]]  # start, end, chain parts
 
@@ -61,7 +61,7 @@ class Boundaries:
         start: int,
         end: int,
         parts: tuple[str, ...],
-        suf_splits: dict[str, tuple[str, str]],
+        suf_splits: MorphSplits,
     ) -> bool:
         """Check 03b/02 boundary and cut alignment for a candidate."""
         if end not in self.suf_starts:
@@ -173,7 +173,7 @@ class ChainConfig:
         self,
         word: str,
         boundaries: Boundaries,
-        suf_splits: dict[str, tuple[str, str]],
+        suf_splits: MorphSplits,
     ) -> Chain | None:
         """Return the longest morphologically aligned interfix chain."""
         if not self.interfixes or not any(
@@ -313,8 +313,8 @@ class CompoundDetectionResult:
 class WordIndex:
     """Known splits and parent relations of the words, for lookup."""
 
-    pref_splits: dict[str, tuple[str, str]]
-    suf_splits: dict[str, tuple[str, str]]
+    pref_splits: MorphSplits
+    suf_splits: MorphSplits
     known: frozenset[str]
     parents_02: dict[str, tuple[ParentRel, ...]]
 
@@ -386,8 +386,8 @@ class CompoundPaths:
 class MorphologyData:
     """Morphology data loaded once for compound detection."""
 
-    pref_splits: dict[str, tuple[str, str]]
-    suf_splits: dict[str, tuple[str, str]]
+    pref_splits: MorphSplits
+    suf_splits: MorphSplits
     per_table: dict[str, int]
     words: set[str]
     known: frozenset[str]
@@ -453,8 +453,8 @@ class MorphologyData:
         cls,
         opts: CompoundDetectionOptions,
     ) -> tuple[
-        dict[str, tuple[str, str]],
-        dict[str, tuple[str, str]],
+        MorphSplits,
+        MorphSplits,
         dict[str, int],
     ]:
         """Read the prefix/suffix splits and count words per table."""

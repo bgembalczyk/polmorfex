@@ -23,7 +23,7 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
     from pathlib import Path
 
-    from polmorfex.pipeline.types import Chain, ParentRel
+    from polmorfex.pipeline.types import Chain, MorphSplits, ParentRel
 from polmorfex.pipeline.compound_detection.dataclasses import (
     Boundaries,
     BoundaryAcc,
@@ -38,9 +38,9 @@ from polmorfex.pipeline.compound_detection.dataclasses import (
 )
 
 
-def read_splits(path: Path) -> dict[str, tuple[str, str]]:
+def read_splits(path: Path) -> MorphSplits:
     """Read ``word -> (head, tail)`` splits from a table."""
-    splits: dict[str, tuple[str, str]] = {}
+    splits: MorphSplits = {}
     for word, morphs in read_columns(path, ("word", "morphs")):
         head, tail = morphs.split(MORPH_SEPARATOR)
         splits[word] = (head, tail)
@@ -75,8 +75,8 @@ def expand_boundary_state(
 
 def read_prefix_suffix_splits(
     path: Path,
-    pref_splits: dict[str, tuple[str, str]],
-    suf_splits: dict[str, tuple[str, str]],
+    pref_splits: MorphSplits,
+    suf_splits: MorphSplits,
 ) -> int:
     """Read prefix and suffix splits into both tables."""
     if not path.is_file():
@@ -109,7 +109,7 @@ def process_word_for_compounds(
     mask: int,
     boundaries: Boundaries,
     configs: tuple[ChainConfig, ChainConfig],
-    suf_splits: dict[str, tuple[str, str]],
+    suf_splits: MorphSplits,
 ) -> tuple[str | None, str | None]:
     """Process a single word and return compound rows if found."""
     cfg_o, cfg_other = configs

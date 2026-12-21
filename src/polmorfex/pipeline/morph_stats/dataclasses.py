@@ -26,7 +26,7 @@ from polmorfex.pipeline.morph_stats.counters import (
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
 
-    from polmorfex.pipeline.types import ExampleKey
+    from polmorfex.pipeline.types import CompoundSplit, ExampleKey
 
 
 @dataclass(slots=True)
@@ -144,7 +144,7 @@ class DerivationalSplits:
 
     @staticmethod
     def _compound_spans(
-        compound: tuple[str, str, str],
+        compound: CompoundSplit,
         suffix_cut: tuple[int, str] | None,
     ) -> tuple[TypedSpan, ...]:
         """Build the typed spans of a compound split."""
@@ -179,7 +179,7 @@ class DerivationalSplits:
     def build_lemma_spans(
         self,
         word: str,
-        compounds: Mapping[str, tuple[str, str, str]],
+        compounds: Mapping[str, CompoundSplit],
     ) -> tuple[TypedSpan, ...]:
         """Build typed character spans for a derived/compound word."""
         if word in compounds:
