@@ -627,3 +627,9 @@ KAIKKI_PL_CONSTANT_COLUMNS: dict[str, str] = {
     "categories.orig": '["polski (indeks)"]',
     "dataset": "kaikki_plwiktionary",
 }
+# Technical Wiktionary maintenance categories stripped from active
+# ``senses.categories.name`` cells in Stage 00b.
+KAIKKI_PL_ADMIN_CATEGORIES: tuple[str, ...] = (
+    "Cudzysłowy w parametrze „hasło”",
+    "Zerwane miękkie przekierowania",
+)

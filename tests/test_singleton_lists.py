@@ -2957,3 +2957,125 @@ def test_stage00b_kaikki_pl_deduplicates_forms_and_related(
         records[0]["related"][2],
         records[0]["related"][3],
     ]
+
+
+def test_stage00b_kaikki_pl_strips_technical_categories(
+    tmp_path: Path,
+) -> None:
+    """Strip technical PL categories while keeping linguistic ones."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_plwiktionary")
+    tech_cats = [
+        {
+            "name": "Cudzysłowy w parametrze „hasło”",
+            "kind": "other",
+            "source": "w",
+        },
+        {
+            "name": "Zerwane miękkie przekierowania",
+            "kind": "other",
+            "source": "w",
+        },
+    ]
+    records: list[dict[str, Any]] = [
+        {
+            "word": "kot",
+            "pos": "noun",
+            "pos_title": "rzeczownik",
+            "senses": [
+                {
+                    "glosses": ["zwierzę"],
+                    "sense_index": "1.1",
+                    "categories": [
+                        *tech_cats,
+                        {"name": "Ssaki", "kind": "other", "source": "w"},
+                    ],
+                }
+            ],
+            "dataset": "kaikki_plwiktionary",
+        },
+        {
+            "word": "pies",
+            "pos": "noun",
+            "pos_title": "rzeczownik",
+            "senses": [
+                {
+                    "glosses": ["zwierzę"],
+                    "sense_index": "1.1",
+                    "categories": tech_cats,
+                }
+            ],
+            "dataset": "kaikki_plwiktionary",
+        },
+        {
+            "word": "zamek",
+            "pos": "noun",
+            "pos_title": "rzeczownik",
+            "senses": [
+                {
+                    "glosses": ["budowla"],
+                    "sense_index": "1.1",
+                    "categories": tech_cats,
+                },
+                {"glosses": ["zamknięcie"], "sense_index": "1.2"},
+            ],
+            "dataset": "kaikki_plwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_plwiktionary",
+        "pl.jsonl.gz",
+        records,
+        json_columns=["word", "pos", "pos_title", "senses"],
+    )
+    out = tmp_path / "00b"
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_plwiktionary",),
+        )
+    )
+    assert (result.records, result.deferred) == (TWO, 1)
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
+    assert table[FILTERED_VALUES_KEY] == {
+        "senses.categories.name": [
+            "Cudzysłowy w parametrze „hasło”",
+            "Zerwane miękkie przekierowania",
+        ]
+    }
+    lines = (
+        (out / "kaikki_plwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    hdr = lines[0].split("\t")
+    rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
+    assert rows[0]["senses.categories.name"] == '["Ssaki"]'
+    assert rows[1]["senses.categories.name"] == "[]"
+
+    d_lines = (
+        (out / "deferred" / "kaikki_plwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    d_row = dict(
+        zip(d_lines[0].split("\t"), d_lines[1].split("\t"), strict=True)
+    )
+    assert "Zerwane miękkie przekierowania" in d_row["senses.categories.name"]
+
+    # Stage 00c reconstructs categories with matching kind/source.
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_plwiktionary",
+            summary["tables"]["kaikki_plwiktionary"],
+        ).records("records")
+    )
+    assert json.loads(read_back[0].cells["senses"])[0]["categories"] == [
+        {"name": "Ssaki", "kind": "other", "source": "w"}
+    ]
+    assert json.loads(read_back[1].cells["senses"])[0]["categories"] == []

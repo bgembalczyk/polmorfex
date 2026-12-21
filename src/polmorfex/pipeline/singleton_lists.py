@@ -32,6 +32,7 @@ from polmorfex.pipeline.lifted_tables.kaikki_keys import (
     KAIKKI_EN_LEMMA_ONLY_COLUMNS,
     KAIKKI_EN_REQUIRED_COLUMNS,
     KAIKKI_EN_SPARSE_COLUMNS,
+    KAIKKI_PL_ADMIN_CATEGORIES,
     KAIKKI_PL_CONSTANT_COLUMNS,
     KAIKKI_PL_REQUIRED_COLUMNS,
     KAIKKI_PL_SPARSE_COLUMNS,
@@ -207,6 +208,9 @@ SHAPE_CONSTANT_COLUMNS: dict[str, dict[str, ShapeConstantSpec]] = {
 FILTERED_VALUES: dict[str, dict[str, tuple[str, ...]]] = {
     "kaikki_enwiktionary": {
         "senses.categories.name": KAIKKI_EN_ADMIN_CATEGORIES,
+    },
+    "kaikki_plwiktionary": {
+        "senses.categories.name": KAIKKI_PL_ADMIN_CATEGORIES,
     },
 }
 
