@@ -84,7 +84,17 @@ SINGLETON_LISTS: dict[str, tuple[str, ...]] = {
         "senses.categories.name",
         "senses.form_of.word",
     ),
-    "kaikki_plwiktionary": ("etymology_texts",),
+    "kaikki_plwiktionary": (
+        "etymology_texts",
+        "senses.glosses",
+        "senses.sense_index",
+        "senses.id",
+        "senses.topics",
+        "senses.tags",
+        "senses.categories.name",
+        "senses.categories.kind",
+        "senses.categories.source",
+    ),
     "unisegments_metamorphosis": tuple(
         f"annotation_json.UD_feats.{feat}"
         for feat in UD_FEATURES
@@ -97,6 +107,9 @@ SINGLETON_LIST_DEPTHS: dict[str, dict[str, int]] = {
     "kaikki_enwiktionary": {
         "senses.glosses": 2,
         "senses.form_of.word": 2,
+    },
+    "kaikki_plwiktionary": {
+        "senses.glosses": 2,
     },
 }
 

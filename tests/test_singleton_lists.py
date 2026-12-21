@@ -585,7 +585,6 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
                     {"name": "rzeczowniki", "kind": "other", "source": "w"}
                 ],
             },
-            {"glosses": ["inne"]},
         ],
         "dataset": "kaikki_plwiktionary",
     }
@@ -2650,3 +2649,121 @@ def test_stage00b_kaikki_pl_drops_redundant_columns_losslessly(
         assert rec.cells["dataset"] == "kaikki_plwiktionary"
         assert json.loads(rec.cells["pos"]) == expected["pos"]
         assert json.loads(rec.cells["senses"]) == expected["senses"]
+
+
+def test_stage00b_kaikki_pl_unwraps_senses_and_glosses(
+    tmp_path: Path,
+) -> None:
+    """Unwrap single-sense Kaikki PL rows and defer multi-sense rows."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_plwiktionary")
+    records: list[dict[str, Any]] = [
+        {
+            "word": "kot",
+            "pos": "noun",
+            "pos_title": "rzeczownik",
+            "senses": [
+                {
+                    "glosses": ["zwierzę domowe"],
+                    "sense_index": "1.1",
+                    "id": "pl-kot-1",
+                    "topics": ["zoology"],
+                    "tags": ["animate"],
+                    "categories": [
+                        {"name": "Ssaki", "kind": "other", "source": "w"}
+                    ],
+                }
+            ],
+            "dataset": "kaikki_plwiktionary",
+        },
+        {
+            "word": "pies",
+            "pos": "noun",
+            "pos_title": "rzeczownik",
+            "senses": [
+                {
+                    "glosses": ["zwierzę"],
+                    "sense_index": "1.1",
+                    "id": "pl-pies-1",
+                }
+            ],
+            "dataset": "kaikki_plwiktionary",
+        },
+        {
+            "word": "zamek",
+            "pos": "noun",
+            "pos_title": "rzeczownik",
+            "senses": [
+                {"glosses": ["budowla"], "sense_index": "1.1"},
+                {"glosses": ["zamknięcie"], "sense_index": "1.2"},
+            ],
+            "dataset": "kaikki_plwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_plwiktionary",
+        "pl.jsonl.gz",
+        records,
+        json_columns=["word", "pos", "pos_title", "senses"],
+    )
+    out = tmp_path / "00b"
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_plwiktionary",),
+        )
+    )
+    assert (result.records, result.deferred) == (TWO, 1)
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
+    for col in (
+        "senses.glosses",
+        "senses.sense_index",
+        "senses.id",
+        "senses.topics",
+        "senses.tags",
+        "senses.categories.name",
+    ):
+        assert col in table[UNWRAPPED_LISTS_KEY]
+    assert "senses.categories.kind" not in table[UNWRAPPED_LISTS_KEY]
+    assert table[UNWRAPPED_LIST_DEPTHS_KEY] == {"senses.glosses": TWO}
+
+    lines = (
+        (out / "kaikki_plwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    hdr = lines[0].split("\t")
+    rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
+    assert rows[0]["senses.glosses"] == '"zwierzę domowe"'
+    assert rows[0]["senses.sense_index"] == '"1.1"'
+    assert rows[0]["senses.categories.name"] == '["Ssaki"]'
+    assert rows[1]["senses.glosses"] == '"zwierzę"'
+    assert rows[1]["senses.topics"] == "null"
+    assert rows[1]["senses.categories.name"] == "null"
+
+    d_lines = (
+        (out / "deferred" / "kaikki_plwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    d_row = dict(
+        zip(d_lines[0].split("\t"), d_lines[1].split("\t"), strict=True)
+    )
+    assert d_row["word"] == '"zamek"'
+    assert d_row[DEFER_REASON_COLUMN] == MULTI_ELEMENT_REASON
+    assert d_row["senses.glosses"] == '[["budowla"],["zamknięcie"]]'
+
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_plwiktionary",
+            summary["tables"]["kaikki_plwiktionary"],
+        ).records("records")
+    )
+    assert len(read_back) == TWO
+    assert json.loads(read_back[0].cells["senses"]) == records[0]["senses"]
+    assert json.loads(read_back[1].cells["senses"]) == records[1]["senses"]
