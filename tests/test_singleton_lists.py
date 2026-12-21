@@ -7,6 +7,10 @@ import pytest
 
 from polmorfex.core.io import dump_yaml, load_yaml
 from polmorfex.pipeline.ccpl_table import SEGMENT_COLUMNS, build_token
+from polmorfex.pipeline.etymology_cleanup import (
+    ETYMOLOGY_NODES_KEY,
+    UNPARSABLE_ETYMOLOGY_REASON,
+)
 from polmorfex.pipeline.form_cleanup import (
     COMPANION_TABLES_KEY,
     DEDUPLICATED_LISTS_KEY,
@@ -3667,3 +3671,179 @@ def test_stage00b_kaikki_en_filters_and_deduplicates_etymology(
         ["French", "French#English"],
     ]
     assert read_back[1].cells["etymology_templates"] == ""
+
+
+def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
+    tmp_path: Path,
+) -> None:
+    """Clean HTML/refs/TEMPLATE, extract trees, defer unparsable."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+    sense = {
+        "tags": ["masculine"],
+        "id": "en-w-1",
+        "categories": [{"name": "Polish nouns"}],
+    }
+    records: list[dict[str, Any]] = [
+        {
+            "word": "live",
+            "pos": "adv",
+            "head_templates": [{"name": "pl-adv", "args": {"1": "-"}}],
+            "etymology_templates": [
+                {
+                    "name": "ety",
+                    "args": {
+                        "1": "pl",
+                        "2": ":ubor",
+                        "3": "en:live<id:alive>",
+                    },
+                },
+            ],
+            "senses": [sense],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "wolej",
+            "pos": "noun",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-in"}}],
+            "etymology_templates": [
+                {
+                    "name": "ety",
+                    "args": {
+                        "1": "pl",
+                        "2": ":bor<unc>",
+                        "3": (
+                            "en:volley<ety:uder<frm:volée"
+                            '<ref:<span class="x">Ref</span>>>>'
+                        ),
+                    },
+                },
+                {
+                    "name": "ety",
+                    "args": {
+                        "1": "pl",
+                        "2": ":bor<unc>",
+                        "3": (
+                            "['en:volley<ety:uder<frm:volée<ref:', "
+                            "<TEMPLATE(['R:pl:WSWO']){} >, '>>>']"
+                        ),
+                    },
+                },
+            ],
+            "senses": [sense],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "na maksa",
+            "pos": "adv",
+            "head_templates": [{"name": "pl-adv", "args": {"1": "-"}}],
+            "etymology_templates": [
+                {
+                    "name": "af",
+                    "args": {
+                        "1": "pl",
+                        "2": "na",
+                        "3": 'English <i class="Latn" lang="en">full</i>',
+                    },
+                },
+            ],
+            "senses": [sense],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "bad_ety",
+            "pos": "noun",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-in"}}],
+            "etymology_templates": [
+                {
+                    "name": "ety",
+                    "args": {"1": "pl", "2": ":bor", "3": "en:x<unknown:1>"},
+                },
+            ],
+            "senses": [sense],
+            "dataset": "kaikki_enwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        records,
+        json_columns=[
+            "word",
+            "pos",
+            "head_templates",
+            "etymology_templates",
+            "senses",
+        ],
+    )
+    out = tmp_path / "00b"
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    expected_active = 3
+    assert (result.records, result.deferred) == (expected_active, 1)
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
+    assert table["deferred_file"]["reasons"] == {
+        UNPARSABLE_ETYMOLOGY_REASON: 1
+    }
+    nodes_meta = table[ETYMOLOGY_NODES_KEY]
+    assert nodes_meta["path"] == "kaikki_enwiktionary/etymology_nodes.tsv"
+    assert nodes_meta["affected_rows"] == TWO
+
+    # Check cleaned args in records.tsv.
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_enwiktionary",
+            summary["tables"]["kaikki_enwiktionary"],
+        ).records("records")
+    )
+    assert json.loads(read_back[0].cells["etymology_templates"]) == [
+        {"name": "ety", "args": {"1": "pl", "2": ":ubor", "3": "en:live"}}
+    ]
+    # Duplicate wolej template collapsed after stripping ref markup.
+    assert json.loads(read_back[1].cells["etymology_templates"]) == [
+        {"name": "ety", "args": {"1": "pl", "2": ":bor", "3": "en:volley"}}
+    ]
+    assert json.loads(read_back[2].cells["etymology_templates"]) == [
+        {"name": "af", "args": {"1": "pl", "2": "na", "3": "English full"}}
+    ]
+
+    # Check extracted structured nodes in etymology_nodes.tsv.
+    n_lines = (
+        (out / "kaikki_enwiktionary" / "etymology_nodes.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    n_hdr = n_lines[0].split("\t")
+    n_rows = [
+        dict(zip(n_hdr, ln.split("\t"), strict=True)) for ln in n_lines[1:]
+    ]
+    live_arg3 = [
+        r for r in n_rows if r["word"] == '"live"' and r["arg_index"] == "3"
+    ]
+    assert len(live_arg3) == 1
+    assert (
+        live_arg3[0]["lang"],
+        live_arg3[0]["term"],
+        live_arg3[0]["sense_id"],
+    ) == ('"en"', '"live"', '"alive"')
+
+    wolej_arg3 = [
+        r for r in n_rows if r["word"] == '"wolej"' and r["arg_index"] == "3"
+    ]
+    assert len(wolej_arg3) == TWO
+    assert wolej_arg3[0]["term"] == '"volley"'
+    assert (
+        wolej_arg3[1]["parent_node_id"],
+        wolej_arg3[1]["relation"],
+        wolej_arg3[1]["lang"],
+        wolej_arg3[1]["term"],
+    ) == ("1", '"uder"', '"frm"', '"volée"')

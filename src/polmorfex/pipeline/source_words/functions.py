@@ -20,6 +20,15 @@ from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import SOURCE_WORDS_DIRNAME, SUMMARY_FILENAME
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids, require_supported
+from polmorfex.pipeline.etymology_cleanup import (
+    ETYMOLOGY_CLEANUP_SOURCES,
+    ETYMOLOGY_NODE_COLUMNS,
+    ETYMOLOGY_NODE_JSON_COLUMNS,
+    ETYMOLOGY_NODES_KEY,
+    UNPARSABLE_ETYMOLOGY_REASON,
+    EtymologyNode,
+    clean_etymology_row,
+)
 from polmorfex.pipeline.form_cleanup import (
     COMPANION_TABLES_KEY,
     DEDUPLICATED_LISTS_KEY,
@@ -307,6 +316,19 @@ def companion_summary(
     return entry
 
 
+def etymology_nodes_summary(
+    root: Path,
+    writer: SampledTsvWriter,
+    affected_rows: int,
+) -> dict[str, Any]:
+    """Return the summary dictionary of ``etymology_nodes.tsv``."""
+    entry = writer.summary(root)
+    entry["columns"] = list(ETYMOLOGY_NODE_COLUMNS)
+    entry["json_columns"] = list(ETYMOLOGY_NODE_JSON_COLUMNS)
+    entry["affected_rows"] = affected_rows
+    return entry
+
+
 @dataclass(slots=True)
 class TableWriters:
     """Active and deferred TSV writers for one Stage 00b table."""
@@ -329,6 +351,7 @@ class TableWriters:
     uniform_lists: tuple[str, ...]
     form_deferral: FormDeferralRule | None
     template_filters: tuple[TemplateFilterRule, ...]
+    clean_etymology: bool
     dedup_groups: dict[str, tuple[str, ...]]
     deduplicate_rows: bool
     companions: tuple[tuple[CompanionTableSpec, tuple[str, ...]], ...]
@@ -346,6 +369,8 @@ class TableWriters:
     dedup_affected: dict[tuple[str, str], int]
     tmpl_filtered_removed: dict[tuple[str, str], int]
     tmpl_filtered_affected: dict[tuple[str, str], int]
+    etymology_nodes: dict[str, SampledTsvWriter]
+    etymology_nodes_rows: dict[str, int]
     seen_rows: dict[str, set[tuple[str, ...]]]
     dropped_dup_rows: dict[str, int]
     companion_writers: dict[tuple[str, str], SampledTsvWriter]
@@ -417,6 +442,15 @@ class TableWriters:
             else in_canary_sample(word, SAMPLE_MODULUS)
         )
         processed, reason, defer_cols = self._prepare_row(row)
+        ety_nodes: tuple[EtymologyNode, ...] = ()
+        if not defer_cols:
+            ety_nodes, bad_ety = self._check_etymology(processed)
+            if bad_ety:
+                processed, reason, defer_cols = (
+                    row,
+                    UNPARSABLE_ETYMOLOGY_REASON,
+                    bad_ety,
+                )
         if not defer_cols and self.mapped:
             active_part_hint = (
                 self.split.table_name
@@ -455,6 +489,13 @@ class TableWriters:
             (writer.rows + 1, processed, part_cols),
             (sampled, word),
         )
+        if ety_nodes and active_part == part:
+            self._write_etymology_nodes(
+                stack,
+                (active_part, active_target),
+                (writer.rows + 1, processed.get("word", ""), ety_nodes),
+                (sampled, word),
+            )
         values = tuple(processed[column] for column in part_cols)
         writer.write_public(
             values,
@@ -504,6 +545,23 @@ class TableWriters:
             processed = self._filter_templates(
                 active_part, processed, part_cols_set
             )
+        if (
+            self.clean_etymology
+            and "etymology_templates.name" in part_cols_set
+        ):
+            before_names = processed.get("etymology_templates.name", "")
+            before_count = len(json.loads(before_names)) if before_names else 0
+            processed, _, _ = clean_etymology_row(processed)
+            after_names = processed.get("etymology_templates.name", "")
+            after_count = len(json.loads(after_names)) if after_names else 0
+            if removed_dups := before_count - after_count:
+                dkey = (active_part, "etymology_templates")
+                self.dedup_removed[dkey] = (
+                    self.dedup_removed.get(dkey, 0) + removed_dups
+                )
+                self.dedup_affected[dkey] = (
+                    self.dedup_affected.get(dkey, 0) + 1
+                )
         if self.dedup_groups:
             processed = self._deduplicate_lists(
                 active_part, processed, part_cols_set
@@ -625,6 +683,47 @@ class TableWriters:
         for key, src_val, tgt_val in pending:
             self.mapped_values.setdefault(key, {})[src_val] = tgt_val
         return ()
+
+    def _check_etymology(
+        self, row: dict[str, str]
+    ) -> tuple[tuple[EtymologyNode, ...], tuple[str, ...]]:
+        """Parse etymology args and return extracted nodes or errors."""
+        if not self.clean_etymology:
+            return (), ()
+        temp_row = row
+        for rule in self.template_filters:
+            temp_row, _ = filter_template_group(temp_row, rule)
+        _, nodes, bad = clean_etymology_row(temp_row)
+        return nodes, bad
+
+    def _write_etymology_nodes(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        payload: tuple[int, str, tuple[EtymologyNode, ...]],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Stream structured etymology nodes to ``etymology_nodes``."""
+        part, active_target = location
+        record_row, word_cell, nodes = payload
+        sampled, key = sampling
+        if part not in self.etymology_nodes:
+            target = active_target.with_name(f"etymology_nodes{TSV_SUFFIX}")
+            self.etymology_nodes[part] = open_writer(
+                stack, target, list(ETYMOLOGY_NODE_COLUMNS)
+            )
+        writer = self.etymology_nodes[part]
+        self.etymology_nodes_rows[part] = (
+            self.etymology_nodes_rows.get(part, 0) + 1
+        )
+        for node in nodes:
+            values = node.to_cells(record_row, word_cell)
+            writer.write_public(
+                values,
+                self._public_row(writer, values),
+                sampled=sampled,
+                key=key,
+            )
 
     def _filter_templates(
         self, part: str, row: dict[str, str], part_cols: set[str]
@@ -887,6 +986,12 @@ class TableWriters:
                 self.deferred_forms_reasons[part],
                 self.deferred_forms_rows[part],
             )
+        if part in self.etymology_nodes:
+            summary[ETYMOLOGY_NODES_KEY] = etymology_nodes_summary(
+                self.root,
+                self.etymology_nodes[part],
+                self.etymology_nodes_rows[part],
+            )
         return summary
 
     def _apply_column_metadata(
@@ -1064,6 +1169,7 @@ def export_table(
         uniform_lists=uniform_lists,
         form_deferral=form_deferral,
         template_filters=template_filters,
+        clean_etymology=source in ETYMOLOGY_CLEANUP_SOURCES,
         dedup_groups=dedup_groups,
         deduplicate_rows=source in DEDUPLICATE_ROWS,
         companions=companions,
@@ -1081,6 +1187,8 @@ def export_table(
         dedup_affected={},
         tmpl_filtered_removed={},
         tmpl_filtered_affected={},
+        etymology_nodes={},
+        etymology_nodes_rows={},
         seen_rows={},
         dropped_dup_rows={},
         companion_writers={},
