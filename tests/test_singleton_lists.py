@@ -31,7 +31,11 @@ from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
     export_source_words,
 )
-from polmorfex.pipeline.word_extraction import RawSource, read_raw_records
+from polmorfex.pipeline.word_extraction import (
+    RawSource,
+    extract_words,
+    read_raw_records,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -1711,15 +1715,14 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
     write_manifest(sources, "kaikki_enwiktionary")
     records: list[dict[str, Any]] = [
         {
-            "word": "kota",
-            "head_templates": [{"name": "head", "args": {"1": "pl"}}],
+            "word": "kot",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-anml"}}],
             "senses": [
                 {
-                    "glosses": ["genitive of kot"],
-                    "tags": ["form-of", "genitive"],
-                    "id": "en-kota-1",
+                    "glosses": ["cat"],
+                    "tags": ["masculine"],
+                    "id": "en-kot-1",
                     "categories": [{"name": "Pages with 1 entry"}],
-                    "form_of": [{"word": "kot"}],
                 }
             ],
             "dataset": "kaikki_enwiktionary",
@@ -1777,11 +1780,11 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
         .splitlines()
     )
     row = dict(zip(lines[0].split("\t"), lines[1].split("\t"), strict=True))
-    assert row["senses.glosses"] == '["genitive of kot"]'
-    assert row["senses.tags"] == '["form-of","genitive"]'
-    assert row["senses.id"] == '"en-kota-1"'
+    assert row["senses.glosses"] == '["cat"]'
+    assert row["senses.tags"] == '["masculine"]'
+    assert row["senses.id"] == '"en-kot-1"'
     assert row["senses.categories.name"] == "[]"
-    assert row["senses.form_of.word"] == '["kot"]'
+    assert row["senses.form_of.word"] == "null"
     d_lines = (
         (out / "deferred" / "kaikki_enwiktionary" / "records.tsv")
         .read_text("utf-8")
@@ -1802,10 +1805,127 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
     )
     assert json.loads(read_back[0].cells["senses"]) == [
         {
-            "glosses": ["genitive of kot"],
-            "tags": ["form-of", "genitive"],
-            "id": "en-kota-1",
+            "glosses": ["cat"],
+            "tags": ["masculine"],
+            "id": "en-kot-1",
             "categories": [],
-            "form_of": [{"word": "kot"}],
         }
     ]
+
+
+def test_stage00b_kaikki_en_splits_inflected_forms(tmp_path: Path) -> None:
+    """Split Kaikki EN inflected forms into a narrower active table."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+    records: list[dict[str, Any]] = [
+        {
+            "word": "kota",
+            "pos": "noun",
+            "head_templates": [
+                {"name": "head", "args": {"1": "pl", "2": "noun form"}}
+            ],
+            "senses": [
+                {
+                    "glosses": ["genitive of kot"],
+                    "tags": ["form-of", "genitive"],
+                    "id": "en-kota-1",
+                    "categories": [{"name": "Pages with 1 entry"}],
+                    "form_of": [{"word": "kot"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "koty",
+            "pos": "noun",
+            "etymology_text": "From kot + -y.",
+            "head_templates": [
+                {"name": "head", "args": {"1": "pl", "2": "noun form"}}
+            ],
+            "senses": [
+                {
+                    "glosses": ["plural of kot"],
+                    "tags": ["form-of", "plural"],
+                    "id": "en-koty-1",
+                    "categories": [{"name": "Pages with 1 entry"}],
+                    "form_of": [{"word": "kot"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "kot",
+            "pos": "noun",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-anml"}}],
+            "inflection_templates": [{"name": "pl-decl-noun", "args": {}}],
+            "forms": [{"form": "kota", "source": "declension"}],
+            "senses": [
+                {
+                    "glosses": ["cat"],
+                    "tags": ["masculine"],
+                    "id": "en-kot-1",
+                    "categories": [{"name": "Polish nouns"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        records,
+        json_columns=[
+            "word",
+            "pos",
+            "etymology_text",
+            "head_templates",
+            "inflection_templates",
+            "forms",
+            "senses",
+        ],
+    )
+    out = tmp_path / "00b"
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    expected_total = 3
+    assert (result.records, result.deferred) == (expected_total, 0)
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    file_tables = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]
+    assert set(file_tables) == {"records", "inflected_forms"}
+    assert file_tables["records"]["rows"] == TWO
+    inf_tbl = file_tables["inflected_forms"]
+    assert inf_tbl["rows"] == 1
+    assert inf_tbl["path"] == "kaikki_enwiktionary/inflected_forms.tsv"
+    for omitted in (
+        "etymology_text",
+        "forms.form",
+        "inflection_templates.name",
+    ):
+        assert omitted not in inf_tbl["columns"]
+    assert "inflection_templates.args" not in inf_tbl[UNWRAPPED_OBJECTS_KEY]
+    assert "inflection_templates.name" not in inf_tbl[UNWRAPPED_LISTS_KEY]
+
+    # Stage 00c extractor reads both records and inflected_forms.
+    extracted = tmp_path / "extracted"
+    extracted.mkdir()
+    raw_src = RawSource(
+        out, "kaikki_enwiktionary", summary["tables"]["kaikki_enwiktionary"]
+    )
+    words_path = extract_words(raw_src, extracted)
+    lines = words_path.read_text("utf-8").splitlines()
+    hdr = lines[0].split("\t")
+    rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
+    assert {r["source_table"] for r in rows} == {"records", "inflected_forms"}
+    inf_words = [
+        (r["word"], r["source_field"])
+        for r in rows
+        if r["source_table"] == "inflected_forms"
+    ]
+    assert inf_words == [("kota", "word"), ("kot", "senses.form_of")]

@@ -401,12 +401,30 @@ tables:
     - dataset
     - defer_reason
     - defer_columns
+  kaikki_enwiktionary/sample_inflected_forms.tsv:
+    path: kaikki_enwiktionary/sample_inflected_forms.tsv
+    storage: git
+    rows: 100
+    bytes: 20918
+    sha256: 251e7c44ee53f3d41aaac8efcd25ae3c8613bf5839368807671e1cb95ec19406
+    columns:
+    - head_templates.name
+    - head_templates.args.1
+    - head_templates.args.2
+    - pos
+    - senses.glosses
+    - senses.tags
+    - senses.id
+    - senses.categories.name
+    - senses.form_of.word
+    - word
+    - dataset
   kaikki_enwiktionary/sample_records.tsv:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 31420
-    sha256: 3c5bb0f42cbc64cc1790f3e9d236f71281baa3e17117b664d34681e1eb065333
+    bytes: 159933
+    sha256: 8d7cb19af1bcc236d75e942fb961a367d2eabf4eb093ed17234e444170fff494
     columns:
     - etymology_links
     - etymology_templates.name

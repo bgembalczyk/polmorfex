@@ -195,7 +195,13 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   administracyjne Wikisłownika (`Pages with 1 entry`, `Pages with entries`,
   `Polish entries with incorrect language header`) są usuwane z aktywnej
   kolumny `senses.categories.name` (`filtered_values` w `SUMMARY.yaml`;
-  wiersze w `deferred/` zachowują oryginał).
+  wiersze w `deferred/` zachowują oryginał). Ponadto aktywne wpisy form
+  fleksyjnych w `kaikki_enwiktionary` (z niepustym `senses.form_of.word`
+  i bez etymologii, list `forms.*` oraz `inflection_templates.name`) są
+  wydzielane do osobnej, węższej tabeli
+  `kaikki_enwiktionary/inflected_forms.tsv` (11 kolumn), podczas gdy
+  lematy i pozostałe wpisy zostają w `kaikki_enwiktionary/records.tsv`
+  (23 kolumny); etap 00c odczytuje obie tabele.
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
   (`normalize-sources`, alias `stage00c`): osobny `entries.parquet` dla
   każdego źródła, przed scalaniem i filtrowaniem słów. Zachowuje formę,

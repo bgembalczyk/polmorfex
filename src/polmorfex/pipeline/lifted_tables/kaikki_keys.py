@@ -585,6 +585,22 @@ KAIKKI_EN_ADMIN_CATEGORIES: tuple[str, ...] = (
     "Pages with entries",
     "Polish entries with incorrect language header",
 )
+# Columns that are always empty in Kaikki EN inflected-form entries
+# and omitted from the split ``inflected_forms`` table.
+KAIKKI_EN_LEMMA_ONLY_COLUMNS: tuple[str, ...] = (
+    "etymology_links",
+    "etymology_templates.name",
+    "etymology_templates.args.1",
+    "etymology_templates.args.2",
+    "etymology_templates.args.3",
+    "etymology_templates.args.text",
+    "etymology_templates.args.tree",
+    "etymology_text",
+    "forms.form",
+    "forms.source",
+    "forms.tags",
+    "inflection_templates.name",
+)
 KAIKKI_PL_SPARSE_COLUMNS: tuple[str, ...] = (
     "categories.parents",
     "forms.raw_tags",

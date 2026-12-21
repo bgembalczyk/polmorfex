@@ -565,17 +565,31 @@ dodatkowo: `categories.parents`, `forms.raw_tags`, `raw_tags`,
 `related.raw_tags`, `senses.raw_tags`, `senses.form_of.word`,
 `senses.categories.parents` i `senses.categories.orig`.
 
-### kaikki_enwiktionary (`kaikki_enwiktionary/records.tsv`, 200 176 wierszy)
+### kaikki_enwiktionary (`kaikki_enwiktionary/records.tsv`, `inflected_forms.tsv`, 200 176 wierszy)
 
-Polskie hasła angielskiego Wikisłownika. Aktywna tabela ma 23 kolumny i
-51 126 wierszy; 149 050 wierszy trafia do
+Polskie hasła angielskiego Wikisłownika. Aktywne rekordy (51 126
+wierszy) są podzielone na dwie tabele:
+
+- `kaikki_enwiktionary/records.tsv` (23 kolumny, 3 819 wierszy) — lematy
+  i pozostałe wpisy (wszystkie rekordy z etymologią, listą form,
+  szablonem odmiany albo bez `senses.form_of.word`),
+- `kaikki_enwiktionary/inflected_forms.tsv` (11 kolumn, 47 307 wierszy)
+  — aktywne formy fleksyjne z niepustym `senses.form_of.word` i pustymi
+  wszystkimi 12 kolumnami lematowymi (`etymology_*`, `forms.*`,
+  `inflection_templates.name`); tabela zawiera wyłącznie niepuste
+  kolumny (`head_templates.name`, `head_templates.args.1`,
+  `head_templates.args.2`, `pos`, `senses.glosses`, `senses.tags`,
+  `senses.id`, `senses.categories.name`, `senses.form_of.word`, `word`,
+  `dataset`), a etap 00c odczytuje obie tabele bezstratnie.
+
+Pozostałe 149 050 wierszy trafia do
 `deferred/kaikki_enwiktionary/records.tsv` (36 374 z powodu list
 wieloelementowych `head_templates.*`/`inflection_templates.*`/`senses.*`,
 111 049 z powodu niepustych kolumn z `dropped_sparse_columns` oraz
 1 627 z powodu braku wartości w co najmniej jednej z 5 wymaganych kolumn
 z `required_columns`: `head_templates.name`, `head_templates.args.1`,
 `senses.glosses`, `senses.tags`, `senses.categories.name`, które
-pozostają w tabeli aktywnej). Z aktywnych komórek `senses.categories.name`
+pozostają w obu tabelach aktywnych). Z aktywnych komórek `senses.categories.name`
 usuwane są dodatkowo trzy techniczne kategorie administracyjne
 Wikisłownika (`Pages with 1 entry`, `Pages with entries`, `Polish entries
 with incorrect language header`; wykaz w `filtered_values` w

@@ -29,6 +29,7 @@ from polmorfex.pipeline.lifted_tables.kaikki_keys import (
     KAIKKI_EN_ADMIN_CATEGORIES,
     KAIKKI_EN_HEAD_TEMPLATE_ARGS,
     KAIKKI_EN_INFLECTION_TEMPLATE_ARGS,
+    KAIKKI_EN_LEMMA_ONLY_COLUMNS,
     KAIKKI_EN_REQUIRED_COLUMNS,
     KAIKKI_EN_SPARSE_COLUMNS,
     KAIKKI_PL_REQUIRED_COLUMNS,
@@ -154,6 +155,32 @@ UNWRAPPED_OBJECTS: dict[str, dict[str, tuple[str, ...]]] = {
 
 
 @dataclass(frozen=True, slots=True)
+class TableSplit:
+    """Rule routing matching active rows to a narrower sub-table."""
+
+    table_name: str
+    required_column: str
+    empty_columns: tuple[str, ...]
+
+    def matches(self, row: Mapping[str, str]) -> bool:
+        """Return whether ``row`` belongs to this sub-table."""
+        if not cell_has_value(row.get(self.required_column, "")):
+            return False
+        return not any(row.get(col, "") for col in self.empty_columns)
+
+
+# Per-source active table split rules (e.g., inflected forms without
+# etymology or form paradigms routed to ``inflected_forms.tsv``).
+TABLE_SPLITS: dict[str, TableSplit] = {
+    "kaikki_enwiktionary": TableSplit(
+        table_name="inflected_forms",
+        required_column="senses.form_of.word",
+        empty_columns=KAIKKI_EN_LEMMA_ONLY_COLUMNS,
+    ),
+}
+
+
+@dataclass(frozen=True, slots=True)
 class ListColumnStats:
     """List-cardinality statistics for one JSON column."""
 
@@ -231,6 +258,22 @@ def filtered_values_for(
     return {
         name: values for name, values in configured.items() if name in present
     }
+
+
+def table_split_for(
+    source: str, active_columns: Sequence[str]
+) -> TableSplit | None:
+    """Return the active sub-table split rule for ``source``, if any."""
+    configured = TABLE_SPLITS.get(source)
+    if configured is None:
+        return None
+    present = set(active_columns)
+    if configured.required_column not in present:
+        return None
+    empty_cols = tuple(c for c in configured.empty_columns if c in present)
+    return TableSplit(
+        configured.table_name, configured.required_column, empty_cols
+    )
 
 
 def _strip_values(value: object, excluded: frozenset[str]) -> object:

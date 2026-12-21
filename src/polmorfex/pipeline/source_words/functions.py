@@ -26,6 +26,7 @@ from polmorfex.pipeline.lifted_tables.constants import (
     LISTS_KEY,
     NULLABLE_KEY,
     OBJECTS_KEY,
+    SEPARATOR,
 )
 from polmorfex.pipeline.lifted_tables.functions import part as lifted_part
 from polmorfex.pipeline.sample_words import (
@@ -44,6 +45,7 @@ from polmorfex.pipeline.singleton_lists import (
     SPARSE_COLUMNS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
+    TableSplit,
     drop_columns,
     expand_columns,
     filter_row_values,
@@ -55,6 +57,7 @@ from polmorfex.pipeline.singleton_lists import (
     sparse_columns_for,
     sparse_hits,
     spread_unwrapped_objects,
+    table_split_for,
     unwrap_row,
     unwrapped_objects_for,
 )
@@ -223,6 +226,7 @@ class TableWriters:
     sparse: tuple[str, ...]
     required: tuple[str, ...]
     filtered_values: dict[str, frozenset[str]]
+    split: TableSplit | None
     public: bool
     active: dict[str, SampledTsvWriter]
     deferred: dict[str, SampledTsvWriter]
@@ -250,6 +254,18 @@ class TableWriters:
             processed = filter_row_values(processed, self.filtered_values)
         return processed, "", ()
 
+    def _columns_for(self, part: str) -> list[str]:
+        """Return active TSV columns for ``part``."""
+        if self.split and part == self.split.table_name:
+            return drop_columns(self.active_columns, self.split.empty_columns)
+        return self.active_columns
+
+    def _omitted_for(self, part: str) -> tuple[str, ...]:
+        """Return all omitted columns for ``part``."""
+        if self.split and part == self.split.table_name:
+            return (*self.sparse, *self.split.empty_columns)
+        return self.sparse
+
     def write(
         self,
         stack: ExitStack,
@@ -259,8 +275,6 @@ class TableWriters:
         key: str,
     ) -> None:
         """Write one row to the active or deferred table."""
-        if part not in self.active:
-            self.active[part] = open_writer(stack, target, self.active_columns)
         words = row_words(self.source, row, self.json_columns)
         word = sample_key(words, row.get("id") or key)
         sampled = (
@@ -270,6 +284,10 @@ class TableWriters:
         )
         processed, reason, defer_cols = self._prepare_row(row)
         if defer_cols:
+            if part not in self.active:
+                self.active[part] = open_writer(
+                    stack, target, self.active_columns
+                )
             if part not in self.deferred:
                 deferred_target = (
                     self.root
@@ -299,8 +317,18 @@ class TableWriters:
             col_counts = self.deferred_by_cols.setdefault(part, {})
             col_counts[cols_text] = col_counts.get(cols_text, 0) + 1
             return
-        values = tuple(processed[column] for column in self.active_columns)
-        writer = self.active[part]
+        active_part = part
+        active_target = target
+        if self.split and self.split.matches(processed):
+            active_part = self.split.table_name
+            active_target = target.with_name(f"{active_part}{TSV_SUFFIX}")
+        part_cols = self._columns_for(active_part)
+        if active_part not in self.active:
+            self.active[active_part] = open_writer(
+                stack, active_target, part_cols
+            )
+        values = tuple(processed[column] for column in part_cols)
+        writer = self.active[active_part]
         writer.write_public(
             values,
             self._public_row(writer, values),
@@ -319,34 +347,61 @@ class TableWriters:
         return list(values)
 
     def active_summary(
-        self, part: str, lifted_meta: dict[str, Any]
+        self, part: str, base_lifted: dict[str, Any]
     ) -> dict[str, Any]:
         """Return the summary dictionary of one active table."""
+        part_cols = self._columns_for(part)
+        part_cols_set = set(part_cols)
+        omitted = self._omitted_for(part)
+        raw_objs = filter_unwrapped_objects(self.unwrapped_objs, omitted)
+        dead_objs = tuple(
+            name
+            for name, keys in raw_objs.items()
+            if not keys
+            and not any(
+                col.startswith(f"{name.rpartition(SEPARATOR)[0]}{SEPARATOR}")
+                for col in part_cols
+            )
+        )
+        lifted_meta = filter_sparse_metadata(
+            base_lifted, (*omitted, *dead_objs)
+        )
         active_json = drop_columns(
             expand_columns(self.json_columns, self.unwrapped_objs),
-            self.sparse,
+            omitted,
         )
-        active_unwrapped_objs = filter_unwrapped_objects(
-            self.unwrapped_objs, self.sparse
-        )
+        active_unwrapped_objs = {
+            name: keys
+            for name, keys in raw_objs.items()
+            if name not in dead_objs
+        }
+        part_unwrapped = [
+            col
+            for col in self.unwrapped
+            if col in part_cols_set or col in active_unwrapped_objs
+        ]
         summary = self.active[part].summary(self.root)
-        summary["columns"] = self.active_columns
+        summary["columns"] = part_cols
         summary["json_columns"] = active_json
-        if self.unwrapped:
-            summary[UNWRAPPED_LISTS_KEY] = list(self.unwrapped)
+        if part_unwrapped:
+            summary[UNWRAPPED_LISTS_KEY] = part_unwrapped
         if active_unwrapped_objs:
             summary[UNWRAPPED_OBJECTS_KEY] = {
                 name: list(keys)
                 for name, keys in active_unwrapped_objs.items()
             }
-        if self.sparse:
+        if self.sparse and (not self.split or part != self.split.table_name):
             summary[SPARSE_COLUMNS_KEY] = list(self.sparse)
-        if self.required:
-            summary[REQUIRED_COLUMNS_KEY] = list(self.required)
-        if self.filtered_values:
-            summary[FILTERED_VALUES_KEY] = {
-                col: sorted(vals) for col, vals in self.filtered_values.items()
-            }
+        part_required = [c for c in self.required if c in part_cols_set]
+        if part_required:
+            summary[REQUIRED_COLUMNS_KEY] = part_required
+        part_filtered = {
+            col: sorted(vals)
+            for col, vals in self.filtered_values.items()
+            if col in part_cols_set
+        }
+        if part_filtered:
+            summary[FILTERED_VALUES_KEY] = part_filtered
         summary.update(lifted_meta)
         if part in self.deferred:
             summary["deferred_file"] = deferred_summary(
@@ -390,6 +445,7 @@ def export_table(
     active_columns = drop_columns(expanded_columns, sparse)
     required = required_columns_for(source, active_columns)
     filtered_values = filtered_values_for(source, active_columns)
+    split = table_split_for(source, active_columns)
     merged = len(files) > 1
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
     path = root / (Path(source) / name.name if merged else name)
@@ -404,6 +460,7 @@ def export_table(
         sparse=sparse,
         required=required,
         filtered_values={k: frozenset(v) for k, v in filtered_values.items()},
+        split=split,
         public=public,
         active={},
         deferred={},
@@ -417,13 +474,9 @@ def export_table(
                 path.with_name(f"{part}{TSV_SUFFIX}") if partition else path
             )
             writers.write(stack, part, target, row, key)
-    lifted_meta = (
-        filter_sparse_metadata(reshaped.describe(first), sparse)
-        if reshaped
-        else {}
-    )
+    base_lifted = reshaped.describe(first) if reshaped else {}
     return {
-        part: writers.active_summary(part, lifted_meta)
+        part: writers.active_summary(part, base_lifted)
         for part in writers.active
     }
 
