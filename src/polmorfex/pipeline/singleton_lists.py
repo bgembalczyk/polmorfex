@@ -30,6 +30,7 @@ from polmorfex.pipeline.lifted_tables.kaikki_keys import (
     KAIKKI_EN_INFLECTION_TEMPLATE_ARGS,
     KAIKKI_EN_REQUIRED_COLUMNS,
     KAIKKI_EN_SPARSE_COLUMNS,
+    KAIKKI_PL_REQUIRED_COLUMNS,
     KAIKKI_PL_SPARSE_COLUMNS,
 )
 from polmorfex.pipeline.lifted_tables.spread import spread_object
@@ -67,10 +68,7 @@ SINGLETON_LISTS: dict[str, tuple[str, ...]] = {
         "inflection_templates.name",
         "inflection_templates.args",
     ),
-    "kaikki_plwiktionary": (
-        "etymology_texts",
-        "raw_tags",
-    ),
+    "kaikki_plwiktionary": ("etymology_texts",),
     "unisegments_metamorphosis": tuple(
         f"annotation_json.UD_feats.{feat}"
         for feat in UD_FEATURES
@@ -112,6 +110,7 @@ SPARSE_COLUMNS: dict[str, tuple[str, ...]] = {
 # active tables.
 REQUIRED_COLUMNS: dict[str, tuple[str, ...]] = {
     "kaikki_enwiktionary": KAIKKI_EN_REQUIRED_COLUMNS,
+    "kaikki_plwiktionary": KAIKKI_PL_REQUIRED_COLUMNS,
 }
 
 # Unwrapped singleton-list columns that become single JSON objects and

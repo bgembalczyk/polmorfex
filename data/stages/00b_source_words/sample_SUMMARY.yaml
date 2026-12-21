@@ -3,7 +3,7 @@ stats:
   per_source:
     ccpl: 780715
     kaikki_enwiktionary: 67556
-    kaikki_plwiktionary: 124801
+    kaikki_plwiktionary: 115104
     morphynet: 58711
     nkjp1m: 1215875
     obserwatorium_uw: 2551
@@ -14,15 +14,15 @@ stats:
     unisegments_metamorphosis: 195
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 18906832
+  total_records: 18897135
   deferred_per_source:
     ccpl: 11262
     kaikki_enwiktionary: 132620
-    kaikki_plwiktionary: 2014
+    kaikki_plwiktionary: 11711
     obserwatorium_uw: 352
     plwordnet: 2462
     unisegments_metamorphosis: 5
-  total_deferred: 148715
+  total_deferred: 158412
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -237,8 +237,8 @@ tables:
     path: deferred/kaikki_plwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 228676
-    sha256: 1b3372b19e473b2c503b2e21bd33b170c84b5e82c0727e118153286c4d208856
+    bytes: 136720
+    sha256: e5cd8b110782cdc7ceb9e7a0c49a1714fac73d6187656f5747552d4e9951061f
     columns:
     - categories.name
     - categories.kind
@@ -444,8 +444,8 @@ tables:
     path: kaikki_plwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 188207
-    sha256: e53ca25056e0521def54df336e4d8d4e195d0dcfa6df7cf8ba772553e3e2792f
+    bytes: 180899
+    sha256: 9fa50e1ead90dae8df8dd9e03971077539fbdcd4576cfe70474de9b92ddf1c82
     columns:
     - categories.name
     - categories.kind
@@ -458,7 +458,6 @@ tables:
     - forms.sense_index
     - pos
     - pos_title
-    - raw_tags
     - related.word
     - related.sense_index
     - related.tags
@@ -466,9 +465,7 @@ tables:
     - senses.sense_index
     - senses.id
     - senses.topics
-    - senses.raw_tags
     - senses.tags
-    - senses.form_of.word
     - senses.categories.name
     - senses.categories.kind
     - senses.categories.source

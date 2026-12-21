@@ -580,7 +580,14 @@ KAIKKI_EN_REQUIRED_COLUMNS: tuple[str, ...] = (
 KAIKKI_PL_SPARSE_COLUMNS: tuple[str, ...] = (
     "categories.parents",
     "forms.raw_tags",
+    "raw_tags",
     "related.raw_tags",
+    "senses.raw_tags",
+    "senses.form_of.word",
     "senses.categories.parents",
     "senses.categories.orig",
+)
+KAIKKI_PL_REQUIRED_COLUMNS: tuple[str, ...] = (
+    "pos_title",
+    "categories.orig",
 )

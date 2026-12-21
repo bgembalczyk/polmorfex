@@ -517,49 +517,54 @@ Odsetki pustych komórek są z próbki co n-tego wiersza.
 
 ### kaikki_plwiktionary (`kaikki_plwiktionary/records.tsv`, 126 815 wierszy)
 
-Tabela ma 33 kolumny (w 00a było 28; po spłaszczeniu `senses.form_of`
-i `senses.categories` na kolumny kluczy). Kolumny `lang` (zawsze `język
-polski`), `lang_code` (zawsze `pl`), `proverbs`, `translations`,
-`holonyms`, `meronyms`, `hyphenations`, `sounds`,
-`antonyms`, `hypernyms`, `hyponyms` i `synonyms` nie są zachowane. Dwie
-ostatnie grupy (cztery listy relacji) usunięto na wyraźną prośbę, więc
-etap 00c nie dostaje już z nich słów ani powiązań. Z kluczy pozostałych
-list zostają te, które czyta etap 00c: z `related` wszystkie poza
-`translation` i `topics`, z `senses` wszystkie poza `examples`,
+Aktywna tabela ma 25 kolumn i 115 104 wiersze; 11 711 wierszy trafia do
+`deferred/kaikki_plwiktionary/records.tsv` (1 232 z powodu wieloelementowego
+`etymology_texts`, 10 308 z powodu niepustych kolumn z
+`dropped_sparse_columns` oraz 171 z powodu braku wartości w wymaganych
+kolumnach `pos_title` lub `categories.orig`, które pozostają w aktywnej
+tabeli). Kolumny `lang` (zawsze `język polski`), `lang_code` (zawsze `pl`),
+`proverbs`, `translations`, `holonyms`, `meronyms`, `hyphenations`,
+`sounds`, `antonyms`, `hypernyms`, `hyponyms` i `synonyms` nie są
+zachowane. Dwie ostatnie grupy (cztery listy relacji) usunięto na wyraźną
+prośbę, więc etap 00c nie dostaje już z nich słów ani powiązań. Z kluczy
+pozostałych list zostają te, które czyta etap 00c: z `related` wszystkie
+poza `translation` i `topics`, z `senses` wszystkie poza `examples`,
 `notes` i `attestations` (od 2026-12-20 są też `id` i `topics`), a
-`categories` zostaje w całości (`categories.name`, `kind`, `parents`,
-`source`, `orig`). Pominięte klucze zapis
-przyjmuje, ale ich nie zapisuje. Każda z 3 kolumn z listą obiektów
-(`forms`, `related`, `senses`) jest rozbita na kolumny `kolumna.klucz`, a
-komórka to lista JSON wartości danego klucza, po jednej na obiekt, w tej
-samej kolejności (`null`, gdy obiekt nie ma klucza; pusta komórka, gdy
-hasło nie miało kolumny; `[]` przy pustej liście). Zasady są takie same
-jak w `kaikki_enwiktionary`.
+`categories` ma `name`, `kind`, `source` i `orig` (`parents` tylko w
+`deferred/`). Pominięte klucze zapis przyjmuje, ale ich nie zapisuje.
+Każda z kolumn z listą obiektów (`categories`, `forms`, `related`,
+`senses`) jest rozbita na kolumny `kolumna.klucz`, a komórka to lista JSON
+wartości danego klucza, po jednej na obiekt, w tej samej kolejności
+(`null`, gdy obiekt nie ma klucza; pusta komórka, gdy hasło nie miało
+kolumny; `[]` przy pustej liście). Zasady są takie same jak w
+`kaikki_enwiktionary`.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
+| `categories.name`, `kind`, `source`, `orig` | JSON, lista (tekst lub `null`) | Kategorie hasła (`categories.orig` jest wymagana w tabeli aktywnej; `categories.parents` tylko w `deferred/`). |
 | `etymology_links` | JSON, lista list tekstów | Odnośniki z etymologii: para tekst i cel, np. `["czytać","czytać#czytać (język polski)"]`. Puste w ok. 64% wierszy. |
-| `etymology_texts` | JSON, lista tekstów | Fragmenty etymologii, np. `prasł. *čitati < prasł. *čisti`. Puste w ok. 62% wierszy. |
+| `etymology_texts` | JSON, tekst | Rozpakowany pojedynczy fragment etymologii, np. `"prasł. *čitati < prasł. *čisti"` (wieloelementowe trafiają do `deferred/`). |
 | `forms.form` | JSON, lista tekstów | Forma odmieniona hasła (zapis wyrazu), np. `kontentym`; dla czasowników także złożone `będę trącić`. Ma je każdy z 2 233 092 obiektów. Komórka pusta (brak listy) w ok. 31% wierszy. Przykład elementu: `"czytam"`. |
 | `forms.tags` | JSON, lista (lista tekstów lub `null`) | Cechy gramatyczne formy po angielsku: przypadek, liczba, osoba, czas, tryb, np. `genitive`, `singular`, `third-person`, `conditional`. Ma je 2 232 967 z 2 233 092 obiektów. Komórka pusta (brak listy) w ok. 31% wierszy. Przykład elementu: `["singular", "first-person", "present"]`. |
 | `forms.sense_index` | JSON, lista (tekst lub `null`) | Numery znaczeń, których dotyczy forma, np. `1.1`, `1.1-2`, `1`; zakres, gdy forma jest wspólna dla kilku znaczeń. Ma je 2 212 505 z 2 233 092 obiektów. Komórka pusta (brak listy) w ok. 31% wierszy. Przykład elementu: `"1.1-4"`. |
-| `forms.raw_tags` | JSON, lista (lista tekstów lub `null`) | Dodatkowe uwagi do formy w brzmieniu ze strony, np. `sprawdzone`, `char.`, `tryb oznajmujący`. Ma je 207 z 2 233 092 obiektów. Komórka pusta (brak listy) w ok. 31% wierszy. Przykład elementu: `["sprawdzone"]`. |
 | `pos` | JSON, tekst | Część mowy po angielsku: `noun` (70 369), `adj` (22 577), `verb` (12 564), `name` (9 389), `adv`, `phrase`, `abbrev`, `proverb` i inne (25 wartości). |
-| `pos_title` | JSON, tekst | Część mowy po polsku jak na stronie: `rzeczownik` (64 437), `przymiotnik`, `czasownik`, `nazwa własna`, `przysłowie polskie` itd. (45 wartości; puste w 42 hasłach). |
-| `raw_tags` | JSON, lista tekstów | Cechy hasła w brzmieniu ze strony, np. `sposobu`, `dokonana`, `funkcji`, `rzeczownika` (200 wartości). Puste w ok. 98% wierszy. |
+| `pos_title` | JSON, tekst | Część mowy po polsku jak na stronie: `rzeczownik` (64 437), `przymiotnik`, `czasownik`, `nazwa własna`, `przysłowie polskie` itd.; wymagana w tabeli aktywnej. |
 | `related.word` | JSON, lista tekstów | Hasło wyrazu pokrewnego, po jednym na element listy. Ma je każdy z 536 785 obiektów. Komórka pusta (brak listy) w ok. 27% wierszy. Przykład elementu: `"czytać książkę"`. |
 | `related.sense_index` | JSON, lista (tekst lub `null`) | Numer znaczenia hasła w polskim Wikisłowniku, którego dotyczy ta pozycja, np. `1.1`; przy kilku znaczeniach zakres lub lista, np. `1.1-2`. Ma je 121 452 z 536 785 obiektów. Komórka pusta (brak listy) w ok. 27% wierszy. Przykład elementu: `"1.1"`. |
 | `related.tags` | JSON, lista (lista tekstów lub `null`) | Cechy wyrazu pokrewnego: część mowy i rodzaj (`noun`, `adjective`, `feminine`, `masculine`) albo cecha stylistyczna (`diminutive`, `obsolete`). Ma je 369 706 z 536 785 obiektów. Komórka pusta (brak listy) w ok. 27% wierszy. Przykład elementu: `["noun", "neuter"]`. |
-| `related.raw_tags` | JSON, lista (lista tekstów lub `null`) | Kwalifikatory wyrazu pokrewnego w brzmieniu ze strony, np. `stpol.` (staropolskie), `środ.` (środowiskowe). Ma je 165 z 536 785 obiektów. Komórka pusta (brak listy) w ok. 27% wierszy. Przykład elementu: `["stpol."]`. |
 | `senses.glosses` | JSON, lista list tekstów | Definicja znaczenia. Każdy element jest listą z jednym tekstem; po jednym na znaczenie. Ma je każdy z 174 192 obiektów. Przykład elementu: `["wypowiadać na głos zapisane słowa"]`. |
 | `senses.sense_index` | JSON, lista (tekst lub `null`) | Numer znaczenia w polskim Wikisłowniku, np. `1.1`, `1.2`, `2.1` (pierwsza liczba to numer części mowy lub układu, druga numer znaczenia). Ma je 174 189 z 174 192 obiektów. Przykład elementu: `"1.1"`. |
-| `senses.raw_tags` | JSON, lista (lista tekstów lub `null`) | Kwalifikatory znaczenia w brzmieniu ze strony, np. `stpol.`, `środ.`, `syst.`, `hydron.`. Ma je 5 434 z 174 192 obiektów. Przykład elementu: `["środ."]`. |
+| `senses.id`, `senses.topics` | JSON, lista | Identyfikatory i tematy znaczeń. |
 | `senses.tags` | JSON, lista (lista tekstów lub `null`) | Cechy znaczenia po angielsku, np. `colloquial`, `obsolete`, `diminutive`, `metaphoric`, `dated`. Ma je 36 664 z 174 192 obiektów. Przykład elementu: `["offensive", "slang"]`. |
-| `senses.form_of.word` | JSON, lista (lista tekstów lub `null`) | Hasła bazowe z `senses.form_of` (np. `być`), po jednym na obiekt i znaczenie (`null`, gdy znaczenie nie ma `form_of`). |
-| `senses.categories.*` | JSON, lista (lista wartości lub `null`) | Kategorie przypisane znaczeniu rozbite na 5 kolumn kluczy: `senses.categories.name`, `kind`, `parents`, `source`, `orig`. |
+| `senses.categories.*` | JSON, lista (lista wartości lub `null`) | 3 aktywne kolumny kluczy kategorii znaczenia (`name`, `kind`, `source`; `parents` i `orig` tylko w `deferred/`). |
 | `tags` | JSON, lista tekstów | Cechy hasła po angielsku: rodzaj (`masculine`, `feminine`, `neuter`, `inanimate`, `animate`), aspekt (`imperfective`, `perfective`), `transitive`, `reflexive`, `form-of` itd. (35 wartości). Puste w ok. 16% wierszy. |
 | `word` | JSON, tekst | Hasło. |
 | `dataset` | tekst | `kaikki_plwiktionary`. |
+
+Wyłącznie w tabeli `deferred/kaikki_plwiktionary/records.tsv` występują
+dodatkowo: `categories.parents`, `forms.raw_tags`, `raw_tags`,
+`related.raw_tags`, `senses.raw_tags`, `senses.form_of.word`,
+`senses.categories.parents` i `senses.categories.orig`.
 
 ### kaikki_enwiktionary (`kaikki_enwiktionary/records.tsv`, 200 176 wierszy)
 

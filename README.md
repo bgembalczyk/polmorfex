@@ -148,8 +148,8 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   jest mniejszy niż 1% (`ccpl`: `lex.base`, `lex.ctag`;
   `kaikki_enwiktionary`: `head_templates.name`, `head_templates.args`,
   `inflection_templates.name`, `inflection_templates.args`;
-  `kaikki_plwiktionary`: `etymology_texts`,
-  `raw_tags`; `unisegments_metamorphosis`: aktywne kolumny
+  `kaikki_plwiktionary`: `etymology_texts`; `unisegments_metamorphosis`:
+  aktywne kolumny
   `annotation_json.UD_feats.*` — 2/200 wierszy klitykowych), są upraszczane
   przez usunięcie zewnętrznej listy przy zachowaniu typu jedynego elementu
   ([`singleton_lists.py`](src/polmorfex/pipeline/singleton_lists.py),
@@ -171,14 +171,18 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   `head_templates.args.*` poza `1` i `2`, wszystkie
   `inflection_templates.args.*`, `forms.raw_tags` oraz
   `senses.categories.parents`, `senses.topics`, `senses.qualifier`,
-  `senses.form_of.extra`, `senses.raw_tags` i `senses.senseid`.
-  Dodatkowo w `kaikki_enwiktionary` wiersze bez wypełnionej choćby jednej
-  z siedmiu wymaganych kolumn (`head_templates.name`,
-  `head_templates.args.1`, `senses.glosses`, `senses.tags`,
-  `senses.categories.name`, `senses.categories.kind`,
-  `senses.categories.source`; `required_columns` w `SUMMARY.yaml`)
-  trafiają do `deferred/` (`missing_required_column`), a same kolumny
-  pozostają w tabeli aktywnej.
+  `senses.form_of.extra`, `senses.raw_tags` i `senses.senseid`, a w
+  `kaikki_plwiktionary` kolumny `categories.parents`,
+  `senses.categories.parents`, `related.raw_tags`,
+  `senses.categories.orig`, `forms.raw_tags`, `raw_tags`,
+  `senses.form_of.word` i `senses.raw_tags`.
+  Dodatkowo wiersze bez wypełnionej choćby jednej z wymaganych kolumn
+  (`required_columns` w `SUMMARY.yaml`; w `kaikki_enwiktionary`:
+  `head_templates.name`, `head_templates.args.1`, `senses.glosses`,
+  `senses.tags`, `senses.categories.name`, `senses.categories.kind`,
+  `senses.categories.source`; w `kaikki_plwiktionary`: `pos_title`,
+  `categories.orig`) trafiają do `deferred/` (`missing_required_column`),
+  a same kolumny pozostają w tabeli aktywnej.
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
   (`normalize-sources`, alias `stage00c`): osobny `entries.parquet` dla
   każdego źródła, przed scalaniem i filtrowaniem słów. Zachowuje formę,
