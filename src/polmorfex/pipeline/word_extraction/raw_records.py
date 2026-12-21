@@ -10,6 +10,7 @@ from polmorfex.pipeline.form_cleanup import (
     expand_dictionary_cells,
     load_column_dictionaries,
 )
+from polmorfex.pipeline.form_headers import FormHeaderMerger
 from polmorfex.pipeline.lifted_tables import (
     join_cells,
     lifted_columns,
@@ -106,12 +107,14 @@ def _read_tsv_records(
     names = native_columns(summary)
     dictionaries = load_column_dictionaries(path, summary)
     companions = CompanionMerger(path, summary)
+    form_headers = FormHeaderMerger(path, summary)
     joined = (
         bool(summary.get(CONSTANT_COLUMNS_KEY))
         or bool(summary.get(MAPPED_COLUMNS_KEY))
         or bool(summary.get(SHAPE_CONSTANT_COLUMNS_KEY))
         or bool(dictionaries)
         or companions.active
+        or form_headers.active
         or bool(summary.get(UNIFORM_LISTS_KEY))
         or names != header
     )
@@ -129,6 +132,8 @@ def _read_tsv_records(
             if companions.active:
                 companions.merge_into(position, raw_cells)
             cells = _restore_cells(raw_cells, summary, dictionaries)
+            if form_headers.active:
+                form_headers.merge_into(position, cells)
             yield Record(
                 file,
                 table,

@@ -24,6 +24,7 @@ from polmorfex.pipeline.form_cleanup import (
     merge_deferred_forms,
     split_deferred_forms,
 )
+from polmorfex.pipeline.form_headers import FORM_HEADERS_KEY
 from polmorfex.pipeline.lifted_tables.kaikki_keys import (
     KAIKKI_EN_ADMIN_CATEGORIES,
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
@@ -3866,3 +3867,160 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
         wolej_arg3[1]["lang"],
         wolej_arg3[1]["term"],
     ) == ("1", '"uder"', '"frm"', '"volée"')
+
+
+def test_stage00b_kaikki_en_extracts_form_table_headers(
+    tmp_path: Path,
+) -> None:
+    """Extract standard and non-standard form headers losslessly."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+    std_forms = [
+        {
+            "form": "no-table-tags",
+            "source": "declension",
+            "tags": ["table-tags"],
+        },
+        {
+            "form": "pl-decl-noun-m-in",
+            "source": "declension",
+            "tags": ["inflection-template"],
+        },
+        {
+            "form": "domu",
+            "source": "declension",
+            "tags": ["genitive", "singular"],
+        },
+    ]
+    nonstd_forms = [
+        {
+            "form": "imperfective",
+            "source": "conjugation",
+            "tags": ["table-tags"],
+        },
+        {
+            "form": "l",
+            "source": "conjugation",
+            "tags": ["inflection-template"],
+        },
+        {
+            "form": "V",
+            "source": "conjugation",
+            "tags": ["class"],
+        },
+        {
+            "form": "klęczę",
+            "source": "conjugation",
+            "tags": ["first-person", "present", "singular"],
+        },
+    ]
+    no_hdr_forms = [
+        {
+            "form": "kota",
+            "source": "declension",
+            "tags": ["genitive", "singular"],
+        },
+    ]
+    records: list[dict[str, Any]] = [
+        {
+            "word": "dom",
+            "pos": "noun",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-in"}}],
+            "inflection_templates": [
+                {"name": "pl-decl-noun-m-in", "args": {}}
+            ],
+            "forms": std_forms,
+            "senses": [
+                {
+                    "tags": ["inanimate"],
+                    "id": "en-dom-1",
+                    "categories": [{"name": "Polish nouns"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "klęczeć",
+            "pos": "verb",
+            "head_templates": [{"name": "pl-verb", "args": {"1": "impf"}}],
+            "forms": nonstd_forms,
+            "senses": [
+                {
+                    "tags": ["imperfective"],
+                    "id": "en-kleczec-1",
+                    "categories": [{"name": "Polish verbs"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "kot",
+            "pos": "noun",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-anml"}}],
+            "inflection_templates": [
+                {"name": "pl-decl-noun-m-anml", "args": {}}
+            ],
+            "forms": no_hdr_forms,
+            "senses": [
+                {
+                    "tags": ["animate"],
+                    "id": "en-kot-1",
+                    "categories": [{"name": "Polish nouns"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        records,
+        json_columns=[
+            "word",
+            "pos",
+            "head_templates",
+            "inflection_templates",
+            "forms",
+            "senses",
+        ],
+    )
+    out = tmp_path / "00b"
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    expected_rows = 3
+    assert (result.records, result.deferred) == (expected_rows, 0)
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
+    hdr_meta = table[FORM_HEADERS_KEY]
+    assert hdr_meta["path"] == "kaikki_enwiktionary/form_table_headers.tsv"
+    assert hdr_meta["standard_rows"] == 1
+    assert hdr_meta["affected_rows"] == TWO
+
+    # Active TSV and forms_tags_schemas.tsv omit technical headers.
+    tsv_text = (out / "kaikki_enwiktionary" / "records.tsv").read_text("utf-8")
+    assert "no-table-tags" not in tsv_text
+    schemas_text = (
+        out / "kaikki_enwiktionary" / "forms_tags_schemas.tsv"
+    ).read_text("utf-8")
+    assert "table-tags" not in schemas_text
+    assert "inflection-template" not in schemas_text
+    assert '"class"' not in schemas_text
+
+    # Stage 00c reconstructs every row's forms list losslessly.
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_enwiktionary",
+            summary["tables"]["kaikki_enwiktionary"],
+        ).records("records")
+    )
+    assert json.loads(read_back[0].cells["forms"]) == std_forms
+    assert json.loads(read_back[1].cells["forms"]) == nonstd_forms
+    assert json.loads(read_back[2].cells["forms"]) == no_hdr_forms

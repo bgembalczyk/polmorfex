@@ -52,6 +52,16 @@ from polmorfex.pipeline.form_cleanup import (
     split_deferred_forms,
     template_filters_for,
 )
+from polmorfex.pipeline.form_headers import (
+    FORM_HEADER_COLUMNS,
+    FORM_HEADER_JSON_COLUMNS,
+    FORM_HEADERS_KEY,
+    FormHeaderRow,
+    FormHeaderRule,
+    default_rule_summary,
+    extract_form_headers,
+    form_header_rule_for,
+)
 from polmorfex.pipeline.lifted_tables.constants import (
     DEPTHS_KEY,
     ESCAPED_KEY,
@@ -332,6 +342,25 @@ def etymology_nodes_summary(
     return entry
 
 
+def form_headers_summary(
+    root: Path,
+    writer: SampledTsvWriter | None,
+    rule: FormHeaderRule,
+    counts: tuple[int, int],
+) -> dict[str, Any]:
+    """Return the summary dictionary of ``form_table_headers``."""
+    affected_rows, standard_rows = counts
+    entry: dict[str, Any] = {}
+    if writer is not None:
+        entry = writer.summary(root)
+        entry["columns"] = list(FORM_HEADER_COLUMNS)
+        entry["json_columns"] = list(FORM_HEADER_JSON_COLUMNS)
+        entry["affected_rows"] = affected_rows
+    entry["standard_rows"] = standard_rows
+    entry["default_rule"] = default_rule_summary(rule)
+    return entry
+
+
 @dataclass(slots=True)
 class TableWriters:
     """Active and deferred TSV writers for one Stage 00b table."""
@@ -354,6 +383,7 @@ class TableWriters:
     filtered_patterns: dict[str, tuple[re.Pattern[str], ...]]
     uniform_lists: tuple[str, ...]
     form_deferral: FormDeferralRule | None
+    form_header_rule: FormHeaderRule | None
     template_filters: tuple[TemplateFilterRule, ...]
     clean_etymology: bool
     dedup_groups: dict[str, tuple[str, ...]]
@@ -369,6 +399,9 @@ class TableWriters:
     deferred_forms: dict[str, SampledTsvWriter]
     deferred_forms_reasons: dict[str, dict[str, int]]
     deferred_forms_rows: dict[str, int]
+    form_headers: dict[str, SampledTsvWriter]
+    form_headers_rows: dict[str, int]
+    form_headers_standard: dict[str, int]
     dedup_removed: dict[tuple[str, str], int]
     dedup_affected: dict[tuple[str, str], int]
     tmpl_filtered_removed: dict[tuple[str, str], int]
@@ -547,6 +580,13 @@ class TableWriters:
                     sampling,
                 )
         part_cols_set = set(part_cols)
+        if self.form_header_rule and active_part == part:
+            processed = self._extract_form_headers(
+                stack,
+                (active_part, active_target),
+                (record_row, processed),
+                sampling,
+            )
         if self.template_filters:
             processed = self._filter_templates(
                 active_part, processed, part_cols_set
@@ -555,19 +595,7 @@ class TableWriters:
             self.clean_etymology
             and "etymology_templates.name" in part_cols_set
         ):
-            before_names = processed.get("etymology_templates.name", "")
-            before_count = len(json.loads(before_names)) if before_names else 0
-            processed, _, _ = clean_etymology_row(processed)
-            after_names = processed.get("etymology_templates.name", "")
-            after_count = len(json.loads(after_names)) if after_names else 0
-            if removed_dups := before_count - after_count:
-                dkey = (active_part, "etymology_templates")
-                self.dedup_removed[dkey] = (
-                    self.dedup_removed.get(dkey, 0) + removed_dups
-                )
-                self.dedup_affected[dkey] = (
-                    self.dedup_affected.get(dkey, 0) + 1
-                )
+            processed = self._clean_etymology_active(active_part, processed)
         if self.dedup_groups:
             processed = self._deduplicate_lists(
                 active_part, processed, part_cols_set
@@ -586,6 +614,23 @@ class TableWriters:
                 sampling,
             )
         return processed
+
+    def _clean_etymology_active(
+        self, part: str, row: dict[str, str]
+    ) -> dict[str, str]:
+        """Clean etymology args and count collapsed duplicates."""
+        before_names = row.get("etymology_templates.name", "")
+        before_count = len(json.loads(before_names)) if before_names else 0
+        updated, _, _ = clean_etymology_row(row)
+        after_names = updated.get("etymology_templates.name", "")
+        after_count = len(json.loads(after_names)) if after_names else 0
+        if removed_dups := before_count - after_count:
+            dkey = (part, "etymology_templates")
+            self.dedup_removed[dkey] = (
+                self.dedup_removed.get(dkey, 0) + removed_dups
+            )
+            self.dedup_affected[dkey] = self.dedup_affected.get(dkey, 0) + 1
+        return updated
 
     def _write_companions(
         self,
@@ -880,6 +925,63 @@ class TableWriters:
             )
             reasons[item.reason] = reasons.get(item.reason, 0) + 1
 
+    def _extract_form_headers(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        record: tuple[int, dict[str, str]],
+        sampling: tuple[bool, str],
+    ) -> dict[str, str]:
+        """Strip table headers from ``forms.*`` and log exceptions."""
+        rule = self.form_header_rule
+        if rule is None:
+            return record[1]
+        part, active_target = location
+        record_row, row = record
+        updated, exceptions, is_standard = extract_form_headers(row, rule)
+        if is_standard:
+            self.form_headers_standard[part] = (
+                self.form_headers_standard.get(part, 0) + 1
+            )
+            return updated
+        if exceptions:
+            self._write_form_headers(
+                stack,
+                (part, active_target),
+                (record_row, updated.get("word", ""), exceptions),
+                sampling,
+                rule,
+            )
+        return updated
+
+    def _write_form_headers(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        payload: tuple[int, str, tuple[FormHeaderRow, ...]],
+        sampling: tuple[bool, str],
+        rule: FormHeaderRule,
+    ) -> None:
+        """Stream non-standard headers to ``form_table_headers``."""
+        part, active_target = location
+        record_row, word_cell, items = payload
+        sampled, key = sampling
+        if part not in self.form_headers:
+            target = active_target.with_name(f"{rule.table_name}{TSV_SUFFIX}")
+            self.form_headers[part] = open_writer(
+                stack, target, list(FORM_HEADER_COLUMNS)
+            )
+        writer = self.form_headers[part]
+        self.form_headers_rows[part] = self.form_headers_rows.get(part, 0) + 1
+        for item in items:
+            values = item.to_cells(record_row, word_cell)
+            writer.write_public(
+                values,
+                self._public_row(writer, values),
+                sampled=sampled,
+                key=key,
+            )
+
     def _public_row(
         self, writer: SampledTsvWriter, values: tuple[str, ...]
     ) -> list[str] | None:
@@ -997,6 +1099,19 @@ class TableWriters:
                 self.root,
                 self.etymology_nodes[part],
                 self.etymology_nodes_rows[part],
+            )
+        if self.form_header_rule and (
+            part in self.form_headers
+            or self.form_headers_standard.get(part, 0) > 0
+        ):
+            summary[FORM_HEADERS_KEY] = form_headers_summary(
+                self.root,
+                self.form_headers.get(part),
+                self.form_header_rule,
+                (
+                    self.form_headers_rows.get(part, 0),
+                    self.form_headers_standard.get(part, 0),
+                ),
             )
         return summary
 
@@ -1166,6 +1281,7 @@ def export_table(
     filtered_patterns = filtered_value_patterns_for(source, active_columns)
     uniform_lists = uniform_list_columns_for(source, active_columns)
     form_deferral = form_deferral_rule_for(source, active_columns)
+    form_header_rule = form_header_rule_for(source, active_columns)
     template_filters = template_filters_for(source, active_columns)
     dedup_groups = deduplicated_lists_for(source, active_columns)
     dictionary_specs = dictionary_columns_for(source, active_columns)
@@ -1195,6 +1311,7 @@ def export_table(
         },
         uniform_lists=uniform_lists,
         form_deferral=form_deferral,
+        form_header_rule=form_header_rule,
         template_filters=template_filters,
         clean_etymology=source in ETYMOLOGY_CLEANUP_SOURCES,
         dedup_groups=dedup_groups,
@@ -1210,6 +1327,9 @@ def export_table(
         deferred_forms={},
         deferred_forms_reasons={},
         deferred_forms_rows={},
+        form_headers={},
+        form_headers_rows={},
+        form_headers_standard={},
         dedup_removed={},
         dedup_affected={},
         tmpl_filtered_removed={},
