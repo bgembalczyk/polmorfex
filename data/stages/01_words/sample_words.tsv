@@ -30,7 +30,7 @@ domarzną	polimorf,sgjp	-	domarznąć	fin:pl:ter:perf	-	rzad.	-	-	-	-	-	-	lower	
 druczkowano	polimorf,sgjp	-	druczkować	imps:imperf	-	techn.	-	-	-	-	-	-	lower	-
 drwiącemu	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	drwiący|drwić	adj:sg:dat:m1.m2.m3.n:pos|pact:sg:dat:m1.m2.m3.n:imperf:aff	-	-	-	-	-	-	-	adj|verb	lower	-
 drzewucka	polimorf,sgjp	polimorf,sgjp	drzewucka	subst:sg:nom:f|subst:sg:voc:f	nazwisko	-	-	-	-	-	-	-	title	-
-drżeniu	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	drżenie|drżeć|drżeń	ger:sg:dat.loc:n:imperf:aff|subst:sg:dat:n:ncol|subst:sg:loc:n:ncol	-	-	-	-	-	-	-	noun	lower	-
+drżeniu	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	drżenie|drżeć	ger:sg:dat.loc:n:imperf:aff|subst:sg:dat:n:ncol|subst:sg:loc:n:ncol	-	-	-	-	-	-	-	noun	lower	-
 dukostwami	polimorf,sgjp	-	dukostwo	subst:pl:inst:n:ncol	-	daw.	-	-	-	-	-	-	lower	-
 durowych	kaikki_plwiktionary,polimorf,sgjp	-	durowy	adj:pl:acc:m1:pos|adj:pl:gen:m1.m2.m3.f.n:pos|adj:pl:loc:m1.m2.m3.f.n:pos	-	-	-	-	-	-	-	adj	lower	-
 dwukoleśność	polimorf,sgjp	polimorf,sgjp	dwukoleśność	subst:sg:acc:f|subst:sg:nom:f	-	daw.	-	-	-	-	-	-	lower	-
@@ -85,7 +85,7 @@ liburskie	polimorf,sgjp	-	liburska|liburski	depr:pl:nom.acc.voc:m2|subst:pl:nom.
 lirscy	polimorf	-	lirski	subst:pl:nom.voc:m1	nazwisko	-	-	-	-	-	-	-	title	-
 lizińskich	polimorf,sgjp	-	lizińska|liziński	subst:pl:gen.acc:m1|subst:pl:gen:f|subst:pl:loc:f|subst:pl:loc:m1	nazwisko	-	-	-	-	-	-	-	title	-
 lotnielibyście	kaikki_enwiktionary,polimorf,sgjp	-	lotnieć	cond:pl:m1:sec:imperf	-	rzad.	-	-	-	-	-	verb	lower	-
-majtka	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	polimorf,sgjp	majtek|majtka	subst:sg:gen.acc:m1|subst:sg:nom:f|subst:sg:nom:m1	nazwisko	przest.|żegl.	-	-	-	-	Sf|Sm1	noun	lower|title	-
+majtka	kaikki_plwiktionary,polimorf,sgjp	polimorf,sgjp	majtek|majtka	subst:sg:gen.acc:m1|subst:sg:nom:f|subst:sg:nom:m1	nazwisko	przest.|żegl.	-	-	-	-	Sf|Sm1	noun	lower|title	-
 maniakowskiego	polimorf,sgjp	-	maniakowski	subst:sg:gen.acc:m1	nazwisko	-	-	-	-	-	-	-	title	-
 mardasowi	polimorf,sgjp	-	mardas	subst:sg:dat:m1	nazwisko	-	-	-	-	-	-	-	title	-
 mendów	polimorf,sgjp	-	mende	subst:pl:gen.acc:m1	nazwisko	-	-	-	-	-	-	-	title	-
@@ -180,7 +180,7 @@ niełuseczkowej	polimorf,sgjp	-	niełuseczkowy	adj:sg:dat:f:pos|adj:sg:gen:f:pos
 niełącki	polimorf,sgjp	polimorf,sgjp	niełącki	adj:sg:acc:m3:pos|adj:sg:nom.voc:m1.m2.m3:pos	-	-	-	-	-	-	-	-	lower	-
 niełęgowatość	polimorf,sgjp	polimorf,sgjp	niełęgowatość	subst:sg:acc:f|subst:sg:nom:f	-	-	-	-	-	-	-	-	lower	-
 nitrozowałaś	polimorf,sgjp	-	nitrozować	praet:sg:f:sec:imperf	-	-	-	-	-	-	-	-	lower	-
-nota	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,morphynet,nkjp1m,plwordnet,polimorf,sgjp	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,morphynet,nkjp1m,plwordnet,polimorf,sgjp	nota	interj|subst:sg:nom:f|xxx	-	-	-	-	-	fr	-	N|X|intj|n|noun|subst|xxx	lower|upper	nkjp1m=4
+nota	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,morphynet,nkjp1m,plwordnet,polimorf,sgjp	ccpl,kaikki_enwiktionary,kaikki_plwiktionary,morphynet,nkjp1m,plwordnet,polimorf,sgjp	nota	interj|subst:sg:nom:f|xxx	-	-	-	-	-	-	-	N|X|intj|n|noun|subst|xxx	lower|upper	nkjp1m=4
 nowaczkami	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	nowaczek	subst:pl:inst:m1	nazwisko	-	-	-	-	-	-	name|noun	lower|title	-
 nowokorczyniance	polimorf	-	nowokorczynianka	subst:sg:dat.loc:f	-	-	-	-	-	-	-	-	lower	-
 obchodowość	polimorf,sgjp	polimorf,sgjp	obchodowość	subst:sg:acc:f|subst:sg:nom:f	-	-	-	-	-	-	-	-	lower	-
@@ -209,7 +209,7 @@ pobankrutowane	kaikki_enwiktionary	-	pobankrutować	V	-	-	-	-	-	-	-	verb	lower	-
 pochopni	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	pochopny	adj:pl:nom.voc:m1:pos	-	-	-	-	-	-	-	adj	lower	-
 poczerwieniałaś	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	poczerwienieć	praet:sg:f:sec:perf	-	-	-	-	-	-	-	verb	lower	-
 podhumorzeniu	polimorf,sgjp	-	podhumorzyć	ger:sg:dat.loc:n:perf:aff	-	rzad.	-	-	-	-	-	-	lower	-
-podstawowym	kaikki_enwiktionary,kaikki_plwiktionary,nkjp1m,polimorf,sgjp	-	podstawowy	adj:pl:dat:m1.m2.m3.f.n:pos|adj:sg:inst:m1.m2.m3.n:pos|adj:sg:inst:m3:pos|adj:sg:inst:n:pos|adj:sg:loc:m1.m2.m3.n:pos|adj:sg:loc:m3:pos|adj:sg:loc:n:pos	-	-	-	-	-	-	-	A|adj	lower|title	nkjp1m=19
+podstawowym	kaikki_plwiktionary,nkjp1m,polimorf,sgjp	-	podstawowy	adj:pl:dat:m1.m2.m3.f.n:pos|adj:sg:inst:m1.m2.m3.n:pos|adj:sg:inst:m3:pos|adj:sg:inst:n:pos|adj:sg:loc:m1.m2.m3.n:pos|adj:sg:loc:m3:pos|adj:sg:loc:n:pos	-	-	-	-	-	-	-	A|adj	lower|title	nkjp1m=19
 poistnielibyśmy	polimorf,sgjp	-	poistnieć	cond:pl:m1:pri:perf	-	rzad.	-	-	-	-	-	-	lower	-
 pokolorowanych	polimorf,sgjp	-	pokolorować	ppas:pl:acc:m1:perf:aff|ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff	-	-	-	-	-	-	-	-	lower	-
 pomiarę	polimorf,sgjp	-	pomiara	subst:sg:acc:f	-	daw.	-	-	-	-	-	-	lower	-
@@ -239,7 +239,7 @@ rabiałyśmy	polimorf,sgjp	-	rabiać	praet:pl:m2.m3.f.n:pri:imperf	-	daw.	-	-	-	
 radioźródle	polimorf,sgjp	-	radioźródło	subst:sg:loc:n:ncol	-	-	-	-	-	-	-	-	lower	-
 radłowianką	polimorf,sgjp	-	radłowianka	subst:sg:inst:f	-	-	-	-	-	-	-	-	lower	-
 radżkocku	polimorf	-	radżkocki	adjp:dat	-	-	-	-	-	-	-	-	lower	-
-randzie	kaikki_enwiktionary,polimorf,sgjp	-	rand|randzio	depr:pl:nom.acc.voc:m2|subst:sg:loc:m2|subst:sg:voc:m2	nazwisko	monet.	-	-	-	-	-	noun	lower|title	-
+randzie	polimorf,sgjp	-	rand|randzio	depr:pl:nom.acc.voc:m2|subst:sg:loc:m2|subst:sg:voc:m2	nazwisko	monet.	-	-	-	-	-	-	lower|title	-
 recyklingowałby	polimorf,sgjp	-	recyklingować	cond:sg:m1.m2.m3:ter:imperf	-	-	-	-	-	-	-	-	lower	-
 rekomendatorowi	polimorf,sgjp	-	rekomendator	subst:sg:dat:m1	-	-	-	-	-	-	-	-	lower	-
 reytanem	nkjp1m	-	reytan	subst:sg:inst:m1	-	-	-	-	-	-	-	N|subst	title	nkjp1m=1

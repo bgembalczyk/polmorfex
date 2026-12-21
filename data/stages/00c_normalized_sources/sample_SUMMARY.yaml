@@ -2,19 +2,19 @@ stage: 00c_normalized_sources
 stats:
   per_source:
     ccpl: 789873
-    kaikki_enwiktionary: 2090806
-    kaikki_plwiktionary: 2107227
+    kaikki_enwiktionary: 1899699
+    kaikki_plwiktionary: 2098530
     morphynet: 117422
     nkjp1m: 1215875
-    obserwatorium_uw: 2903
-    plwordnet: 815964
+    obserwatorium_uw: 2835
+    plwordnet: 807314
     polimorf: 8505685
     polish_wfn: 262887
     sgjp: 7458563
     unisegments_metamorphosis: 200
     wiktionary_prefixes: 976
     wiktionary_suffixes: 4540
-  total_records: 23372921
+  total_records: 23164399
 tables:
   ccpl/sample_entries.tsv:
     path: ccpl/sample_entries.tsv
@@ -38,9 +38,9 @@ tables:
   kaikki_enwiktionary/sample_entries.tsv:
     path: kaikki_enwiktionary/sample_entries.tsv
     storage: git
-    rows: 160
-    bytes: 178383
-    sha256: 680fc900a36c6c10426139d0233b4a12a825a36d59613e139bfb421a79ed6425
+    rows: 147
+    bytes: 168519
+    sha256: 8fb6d2f2c9cfab03f5ac906336875db65c258410efa2448469de5b0155f017ec
     columns:
     - form
     - lemma
@@ -67,8 +67,8 @@ tables:
     path: kaikki_plwiktionary/sample_entries.tsv
     storage: git
     rows: 141
-    bytes: 130473
-    sha256: cfd58e026e8f3251b4011b6e2209b6359625bb0d49cdcd1389561eeff116722d
+    bytes: 130338
+    sha256: 31e69d707f9177a00b4f90e2735ec080a5bcd799890420e7fbb2fb695a5fca29
     columns:
     - form
     - lemma

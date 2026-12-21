@@ -2,24 +2,27 @@ stage: 00b_source_words
 stats:
   per_source:
     ccpl: 789873
-    kaikki_enwiktionary: 199639
-    kaikki_plwiktionary: 126815
+    kaikki_enwiktionary: 188372
+    kaikki_plwiktionary: 126398
     morphynet: 58711
     nkjp1m: 1215875
-    obserwatorium_uw: 2903
-    plwordnet: 427977
+    obserwatorium_uw: 2835
+    plwordnet: 425515
     polimorf: 8505685
     polish_wfn: 262887
     sgjp: 7458563
     unisegments_metamorphosis: 197
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 19052903
+  total_records: 19038689
   deferred_per_source:
     ccpl: 2104
-    kaikki_enwiktionary: 537
+    kaikki_enwiktionary: 11804
+    kaikki_plwiktionary: 417
+    obserwatorium_uw: 68
+    plwordnet: 2462
     unisegments_metamorphosis: 3
-  total_deferred: 2644
+  total_deferred: 16858
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -58,9 +61,9 @@ tables:
   deferred/kaikki_enwiktionary/sample_records.tsv:
     path: deferred/kaikki_enwiktionary/sample_records.tsv
     storage: git
-    rows: 1
-    bytes: 13406
-    sha256: 419a25ca998ad8027d45c0df84b495b2d08eb5f0a92b11aeb10bed1fe94d8fad
+    rows: 55
+    bytes: 302907
+    sha256: 5f30c9196aa42a4b3f978abd2cf13a007e3f977979ce92a85428c720fea28999
     columns:
     - categories.name
     - derived.tags
@@ -234,6 +237,140 @@ tables:
     - dataset
     - defer_reason
     - defer_columns
+  deferred/kaikki_plwiktionary/sample_records.tsv:
+    path: deferred/kaikki_plwiktionary/sample_records.tsv
+    storage: git
+    rows: 0
+    bytes: 529
+    sha256: efcd17e169f676e85bebaa920bc7ce34a7e3d143ec74540a85f20de07b8137df
+    columns:
+    - categories.name
+    - categories.kind
+    - categories.parents
+    - categories.source
+    - categories.orig
+    - etymology_links
+    - etymology_texts
+    - forms.form
+    - forms.tags
+    - forms.sense_index
+    - forms.raw_tags
+    - pos
+    - pos_title
+    - raw_tags
+    - related.word
+    - related.sense_index
+    - related.tags
+    - related.raw_tags
+    - senses.glosses
+    - senses.sense_index
+    - senses.id
+    - senses.topics
+    - senses.raw_tags
+    - senses.tags
+    - senses.form_of.word
+    - senses.categories.name
+    - senses.categories.kind
+    - senses.categories.parents
+    - senses.categories.source
+    - senses.categories.orig
+    - tags
+    - word
+    - dataset
+    - defer_reason
+    - defer_columns
+  deferred/obserwatorium_uw/sample_records.tsv:
+    path: deferred/obserwatorium_uw/sample_records.tsv
+    storage: git
+    rows: 0
+    bytes: 1198
+    sha256: f33167d8a0a25fb7448a8c2431f89ac8a2dcdeaab5312928c423b32fe53f5ef5
+    columns:
+    - fields.Odsyłacze.text
+    - fields.Odsyłacze.html
+    - fields.Informacje dodatkowe.text
+    - fields.Informacje dodatkowe.html
+    - fields.Informacja o pochodzeniu jednostki.text
+    - fields.Informacja o pochodzeniu jednostki.html
+    - fields.Informacje pozajęzykowe.text
+    - fields.Informacje pozajęzykowe.html
+    - fields.Informacja o rodzimości/obcości jednostki.text
+    - fields.Informacja o rodzimości/obcości jednostki.html
+    - fields.Informacja słowotwórcza.text
+    - fields.Informacja słowotwórcza.html
+    - fields.Wymowa.html
+    - fields.Warianty.text
+    - fields.Warianty.html
+    - fields.Informacja o przyczynie umieszczenia jednostki w słowniku.text
+    - fields.Informacja o przyczynie umieszczenia jednostki w słowniku.html
+    - fields.Informacja gramatyczna.text
+    - fields.Informacja gramatyczna.html
+    - fields.Informacja o wartościowaniu.html
+    - fields.Informacja o typie kontaktu.html
+    - fields.Informacja frazeologiczna.text
+    - fields.Informacja frazeologiczna.html
+    - fields.Informacja o wartości ekspresywnej jednostki.text
+    - fields.Informacja o wartości ekspresywnej jednostki.html
+    - fields.Kolokacje.html
+    - fields.Przykłady użycia.html
+    - headword
+    - senses.tags.label
+    - senses.fields.label
+    - senses.fields.text
+    - senses.fields.html
+    - tags.label
+    - dataset
+    - defer_reason
+    - defer_columns
+  deferred/plwordnet/sample_lexical_entries.tsv:
+    path: deferred/plwordnet/sample_lexical_entries.tsv
+    storage: git
+    rows: 66
+    bytes: 209670
+    sha256: 7cd7522021954696a9acbd27285b54cbf39d32c82aa42d5d30c1afc1ce199fe5
+    columns:
+    - position
+    - id
+    - written_form
+    - part_of_speech
+    - record.children.tag
+    - record.children.attributes.id
+    - record.children.attributes.synset
+    - record.children.children.tag
+    - record.children.children.attributes.target
+    - record.children.children.attributes.relType
+    - record.children.children.attributes.note
+    - record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}description
+    - record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}identifier
+    - record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}relation
+    - record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}type
+    - record.children.children.text
+    - dataset
+    - defer_reason
+    - defer_columns
+  deferred/plwordnet/sample_synsets.tsv:
+    path: deferred/plwordnet/sample_synsets.tsv
+    storage: git
+    rows: 100
+    bytes: 102729
+    sha256: e5061f0b3cfb22b20e3e3d07297cf453124e8547bf0fe4a4bf067283022bf9a2
+    columns:
+    - position
+    - id
+    - record.attributes.ili
+    - record.attributes.partOfSpeech
+    - record.children.tag
+    - record.children.attributes.target
+    - record.children.attributes.relType
+    - record.children.attributes.note
+    - record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}description
+    - record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}identifier
+    - record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}relation
+    - record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}type
+    - record.children.text
+    - dataset
+    - defer_reason
+    - defer_columns
   deferred/unisegments_metamorphosis/sample_records.tsv:
     path: deferred/unisegments_metamorphosis/sample_records.tsv
     storage: git
@@ -275,276 +412,66 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 295592
-    sha256: 1158682b5cae0ff19f8f4cb9ffad2c960dede1b2a0471a01de3b0aa38fc21ecc
+    bytes: 206284
+    sha256: ab009358677b176e7e5eeb2b4b2cb18080d0081395b94ef4a83f943990d4ba70
     columns:
     - categories.name
     - derived.tags
     - derived.word
-    - derived.sense
     - etymology_links
     - etymology_templates.name
     - etymology_templates.args.1
-    - etymology_templates.args.10
-    - etymology_templates.args.11
-    - etymology_templates.args.12
-    - etymology_templates.args.13
     - etymology_templates.args.2
     - etymology_templates.args.3
     - etymology_templates.args.4
     - etymology_templates.args.5
     - etymology_templates.args.6
-    - etymology_templates.args.7
-    - etymology_templates.args.8
-    - etymology_templates.args.9
-    - etymology_templates.args.allow family
-    - etymology_templates.args.alt
-    - etymology_templates.args.alt1
-    - etymology_templates.args.alt2
-    - etymology_templates.args.alt3
-    - etymology_templates.args.alt4
-    - etymology_templates.args.archivedate
-    - etymology_templates.args.archiveurl
-    - etymology_templates.args.author
-    - etymology_templates.args.born
-    - etymology_templates.args.by
-    - etymology_templates.args.cap
-    - etymology_templates.args.chapter
-    - etymology_templates.args.date
-    - etymology_templates.args.died
-    - etymology_templates.args.doublet
-    - etymology_templates.args.dwv
     - etymology_templates.args.etydate
-    - etymology_templates.args.etystub
-    - etymology_templates.args.g
-    - etymology_templates.args.g1
-    - etymology_templates.args.g2
-    - etymology_templates.args.g3
-    - etymology_templates.args.gloss
-    - etymology_templates.args.gloss1
-    - etymology_templates.args.gloss2
-    - etymology_templates.args.gloss3
     - etymology_templates.args.id
-    - etymology_templates.args.id1
-    - etymology_templates.args.id2
-    - etymology_templates.args.in
-    - etymology_templates.args.inh
-    - etymology_templates.args.isbn
-    - etymology_templates.args.issue
-    - etymology_templates.args.issueurl
-    - etymology_templates.args.journal
-    - etymology_templates.args.lang
-    - etymology_templates.args.lang1
-    - etymology_templates.args.lang2
-    - etymology_templates.args.lit
-    - etymology_templates.args.location
-    - etymology_templates.args.mp
-    - etymology_templates.args.name
-    - etymology_templates.args.nat
-    - etymology_templates.args.nationality
-    - etymology_templates.args.ng
     - etymology_templates.args.nl
-    - etymology_templates.args.nobycat
-    - etymology_templates.args.nocap
-    - etymology_templates.args.nocat
-    - etymology_templates.args.nodot
-    - etymology_templates.args.nodots
-    - etymology_templates.args.notext
-    - etymology_templates.args.occ
-    - etymology_templates.args.occ1
-    - etymology_templates.args.occ2
-    - etymology_templates.args.occupation
-    - etymology_templates.args.occupation2
-    - etymology_templates.args.page
-    - etymology_templates.args.pageurl
-    - etymology_templates.args.pos
-    - etymology_templates.args.pos1
-    - etymology_templates.args.pos2
-    - etymology_templates.args.pos3
-    - etymology_templates.args.pos4
-    - etymology_templates.args.pos5
-    - etymology_templates.args.publisher
-    - etymology_templates.args.q
-    - etymology_templates.args.qq1
-    - etymology_templates.args.qq2
-    - etymology_templates.args.qq3
-    - etymology_templates.args.ref
-    - etymology_templates.args.ref1
-    - etymology_templates.args.ref1n
-    - etymology_templates.args.ref2
-    - etymology_templates.args.ref2n
     - etymology_templates.args.rfe
-    - etymology_templates.args.sc
-    - etymology_templates.args.senseid
-    - etymology_templates.args.sl
-    - etymology_templates.args.sort
-    - etymology_templates.args.t
-    - etymology_templates.args.t1
-    - etymology_templates.args.t2
-    - etymology_templates.args.t3
-    - etymology_templates.args.t4
     - etymology_templates.args.text
-    - etymology_templates.args.title
-    - etymology_templates.args.tr
-    - etymology_templates.args.tr1
-    - etymology_templates.args.tr2
-    - etymology_templates.args.translator
     - etymology_templates.args.tree
-    - etymology_templates.args.ts
-    - etymology_templates.args.type
-    - etymology_templates.args.type1
-    - etymology_templates.args.uc
-    - etymology_templates.args.url
-    - etymology_templates.args.volume
-    - etymology_templates.args.volumeurl
-    - etymology_templates.args.w
-    - etymology_templates.args.worklang
-    - etymology_templates.args.wplink
-    - etymology_templates.args.year
     - etymology_text
     - forms.form
     - forms.source
     - forms.tags
-    - forms.raw_tags
     - head_templates.name
     - head_templates.args.1
-    - head_templates.args.10
     - head_templates.args.2
-    - head_templates.args.3
-    - head_templates.args.4
-    - head_templates.args.5
-    - head_templates.args.6
-    - head_templates.args.7
-    - head_templates.args.8
-    - head_templates.args.9
-    - head_templates.args.a
-    - head_templates.args.abbr
-    - head_templates.args.abbr2
     - head_templates.args.adj
-    - head_templates.args.adj2
-    - head_templates.args.adj3
     - head_templates.args.adv
-    - head_templates.args.adv2
-    - head_templates.args.aug
-    - head_templates.args.cat2
-    - head_templates.args.def
-    - head_templates.args.dem
-    - head_templates.args.det
     - head_templates.args.dim
-    - head_templates.args.dim2
-    - head_templates.args.dim3
     - head_templates.args.f
-    - head_templates.args.f2
-    - head_templates.args.fdem
-    - head_templates.args.freq
-    - head_templates.args.freq2
     - head_templates.args.g
-    - head_templates.args.g1
-    - head_templates.args.g2
-    - head_templates.args.g3
     - head_templates.args.gerund
     - head_templates.args.head
     - head_templates.args.impf
-    - head_templates.args.impf2
-    - head_templates.args.impf3
     - head_templates.args.indecl
-    - head_templates.args.indet
     - head_templates.args.m
     - head_templates.args.marr
-    - head_templates.args.mpcomp
-    - head_templates.args.mpsup
-    - head_templates.args.n
-    - head_templates.args.nolink
-    - head_templates.args.nolinkhead
     - head_templates.args.pf
-    - head_templates.args.pf2
-    - head_templates.args.poss
-    - head_templates.args.rel
-    - head_templates.args.sup
     - head_templates.args.unmarr
     - inflection_templates.name
     - inflection_templates.args.1
-    - inflection_templates.args.10
-    - inflection_templates.args.11
-    - inflection_templates.args.12
-    - inflection_templates.args.13
-    - inflection_templates.args.14
-    - inflection_templates.args.15
-    - inflection_templates.args.16
-    - inflection_templates.args.17
-    - inflection_templates.args.18
-    - inflection_templates.args.19
     - inflection_templates.args.2
-    - inflection_templates.args.20
-    - inflection_templates.args.21
-    - inflection_templates.args.22
-    - inflection_templates.args.23
-    - inflection_templates.args.24
-    - inflection_templates.args.25
-    - inflection_templates.args.26
-    - inflection_templates.args.27
-    - inflection_templates.args.28
-    - inflection_templates.args.29
     - inflection_templates.args.3
-    - inflection_templates.args.30
-    - inflection_templates.args.31
-    - inflection_templates.args.32
-    - inflection_templates.args.33
-    - inflection_templates.args.34
-    - inflection_templates.args.35
     - inflection_templates.args.4
     - inflection_templates.args.5
     - inflection_templates.args.6
     - inflection_templates.args.7
-    - inflection_templates.args.8
-    - inflection_templates.args.9
-    - inflection_templates.args.acc
-    - inflection_templates.args.accp
-    - inflection_templates.args.accs
-    - inflection_templates.args.datp
-    - inflection_templates.args.dats
-    - inflection_templates.args.f!lemma
-    - inflection_templates.args.gen
     - inflection_templates.args.genp
     - inflection_templates.args.gens
-    - inflection_templates.args.ges
-    - inflection_templates.args.gp
-    - inflection_templates.args.heads
-    - inflection_templates.args.insp
-    - inflection_templates.args.inss
-    - inflection_templates.args.lemma
-    - inflection_templates.args.locp
-    - inflection_templates.args.locs
-    - inflection_templates.args.nocat
-    - inflection_templates.args.nom
     - inflection_templates.args.nomp
-    - inflection_templates.args.noms
-    - inflection_templates.args.num
-    - inflection_templates.args.rnoms
     - inflection_templates.args.tantum
-    - inflection_templates.args.tantum-
-    - inflection_templates.args.tantumm
-    - inflection_templates.args.tantums
-    - inflection_templates.args.tantun
-    - inflection_templates.args.tanutm
-    - inflection_templates.args.tanutum
-    - inflection_templates.args.tatnum
-    - inflection_templates.args.title
-    - inflection_templates.args.vocp
-    - inflection_templates.args.vocs
-    - inflection_templates.args.width
     - pos
     - related.tags
     - related.word
-    - related.sense
     - senses.glosses
     - senses.tags
     - senses.id
     - senses.derived.word
-    - senses.derived.sense
     - senses.derived.tags
-    - senses.derived.roman
-    - senses.derived._dis1
     - senses.categories.name
     - senses.categories.kind
     - senses.categories.parents
@@ -555,32 +482,23 @@ tables:
     - senses.topics
     - senses.qualifier
     - senses.related.word
-    - senses.related.sense
     - senses.related.tags
-    - senses.related.topics
-    - senses.related.source
-    - senses.related.english
-    - senses.related.translation
-    - senses.related.roman
-    - senses.related._dis1
     - senses.form_of.word
     - senses.form_of.extra
     - senses.alt_of.word
     - senses.alt_of.extra
     - senses.raw_tags
-    - senses.senseid
     - word
     - dataset
   kaikki_plwiktionary/sample_records.tsv:
     path: kaikki_plwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 197277
-    sha256: f6d0c3b5471e66a56dabaa2a7e5a3331f9311ea581b22637f058f38a3dbdc342
+    bytes: 188283
+    sha256: 060e5d3f5629b288c57f9ce36356cf58920b099a2e69e05b10ff869e46c744f7
     columns:
     - categories.name
     - categories.kind
-    - categories.parents
     - categories.source
     - categories.orig
     - etymology_links
@@ -588,14 +506,12 @@ tables:
     - forms.form
     - forms.tags
     - forms.sense_index
-    - forms.raw_tags
     - pos
     - pos_title
     - raw_tags
     - related.word
     - related.sense_index
     - related.tags
-    - related.raw_tags
     - senses.glosses
     - senses.sense_index
     - senses.id
@@ -605,9 +521,7 @@ tables:
     - senses.form_of.word
     - senses.categories.name
     - senses.categories.kind
-    - senses.categories.parents
     - senses.categories.source
-    - senses.categories.orig
     - tags
     - word
     - dataset
@@ -645,8 +559,8 @@ tables:
     path: obserwatorium_uw/sample_records.tsv
     storage: git
     rows: 0
-    bytes: 1171
-    sha256: 63165b712f36798432eb0ccefc995f0e353d055434bfdecc09b3745c443bd293
+    bytes: 867
+    sha256: b1cf7b2dfae44bf5544b649b408bb20096e891d7c786ada41733e1229e7e929c
     columns:
     - fields.Odsyłacze.text
     - fields.Odsyłacze.html
@@ -660,7 +574,6 @@ tables:
     - fields.Informacja o rodzimości/obcości jednostki.html
     - fields.Informacja słowotwórcza.text
     - fields.Informacja słowotwórcza.html
-    - fields.Wymowa.html
     - fields.Warianty.text
     - fields.Warianty.html
     - fields.Informacja o przyczynie umieszczenia jednostki w słowniku.text
@@ -668,13 +581,6 @@ tables:
     - fields.Informacja gramatyczna.text
     - fields.Informacja gramatyczna.html
     - fields.Informacja o wartościowaniu.html
-    - fields.Informacja o typie kontaktu.html
-    - fields.Informacja frazeologiczna.text
-    - fields.Informacja frazeologiczna.html
-    - fields.Informacja o wartości ekspresywnej jednostki.text
-    - fields.Informacja o wartości ekspresywnej jednostki.html
-    - fields.Kolokacje.html
-    - fields.Przykłady użycia.html
     - headword
     - senses.tags.label
     - senses.fields.label
@@ -686,8 +592,8 @@ tables:
     path: plwordnet/sample_lexical_entries.tsv
     storage: git
     rows: 100
-    bytes: 64300
-    sha256: 868e97347f2b1cdf8981b6c167d12d59e2962c5660794e8f93831130fad04a4d
+    bytes: 57243
+    sha256: 071e568b011fdb2c6bb44fd7d61abc8d16e99599895785f1ce25c6f9e744c1eb
     columns:
     - position
     - id
@@ -699,10 +605,7 @@ tables:
     - record.children.children.tag
     - record.children.children.attributes.target
     - record.children.children.attributes.relType
-    - record.children.children.attributes.note
     - record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}description
-    - record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}identifier
-    - record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}relation
     - record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}type
     - record.children.children.text
     - dataset
@@ -710,8 +613,8 @@ tables:
     path: plwordnet/sample_synsets.tsv
     storage: git
     rows: 100
-    bytes: 55727
-    sha256: 7d91da95a14eb010fb092292a05af4c2dc0869d3684ee3fc4650af446b3ba0c5
+    bytes: 48724
+    sha256: 6e3f822ab6ece84eecd852b3c7692137f6e641ac7231ae60a11bd0d59a8bbdd2
     columns:
     - position
     - id
@@ -720,10 +623,7 @@ tables:
     - record.children.tag
     - record.children.attributes.target
     - record.children.attributes.relType
-    - record.children.attributes.note
     - record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}description
-    - record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}identifier
-    - record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}relation
     - record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}type
     - record.children.text
     - dataset

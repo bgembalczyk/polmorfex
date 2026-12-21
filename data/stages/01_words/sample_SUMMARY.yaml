@@ -1,16 +1,16 @@
 stage: 01_words
 stats:
-  total_words: 5597684
-  words_listed_as_lemma: 464272
-  total_removed_unique: 2016
+  total_words: 5591526
+  words_listed_as_lemma: 463699
+  total_removed_unique: 2003
   per_source:
     ccpl: 45036
-    kaikki_enwiktionary: 1183596
-    kaikki_plwiktionary: 993661
+    kaikki_enwiktionary: 1110302
+    kaikki_plwiktionary: 991667
     morphynet: 74455
     nkjp1m: 143342
-    obserwatorium_uw: 2146
-    plwordnet: 131915
+    obserwatorium_uw: 2113
+    plwordnet: 131724
     polimorf: 5353697
     polish_wfn: 261084
     sgjp: 4935013
@@ -18,16 +18,16 @@ stats:
     wiktionary_prefixes: 659
     wiktionary_suffixes: 1069
   only_in_source:
-    ccpl: 3852
-    kaikki_enwiktionary: 66625
-    kaikki_plwiktionary: 125816
-    morphynet: 806
-    nkjp1m: 9477
-    obserwatorium_uw: 1253
-    plwordnet: 11783
-    polimorf: 359626
+    ccpl: 3863
+    kaikki_enwiktionary: 60930
+    kaikki_plwiktionary: 126621
+    morphynet: 869
+    nkjp1m: 9500
+    obserwatorium_uw: 1246
+    plwordnet: 11825
+    polimorf: 360306
     polish_wfn: 437
-    sgjp: 1380
+    sgjp: 1381
     unisegments_metamorphosis: 5
     wiktionary_prefixes: 14
     wiktionary_suffixes: 26
@@ -44,9 +44,9 @@ tables:
   removed/sample_combining_form.tsv:
     path: removed/sample_combining_form.tsv
     storage: git
-    rows: 720
-    bytes: 20207
-    sha256: 70a78a7cd2277d1a7c35e09d49b3421f3d8c98b95bff366533f5f2dceed47849
+    rows: 709
+    bytes: 19783
+    sha256: 40717a8401f84bbd54387c7fe8e690b6b64587de7351b40c715eaa8de6d313fa
     columns:
     - word
     - sources
@@ -107,9 +107,9 @@ tables:
   removed/sample_starts_with_punctuation.tsv:
     path: removed/sample_starts_with_punctuation.tsv
     storage: git
-    rows: 471
-    bytes: 12850
-    sha256: c7451e57eb1b1499b65fa8d24788509b5c3f6d34b09a9f5a7323c01f03da1a9d
+    rows: 462
+    bytes: 12566
+    sha256: c2c989da3c0aa4c3d4eb544687791ee11d59b799679836d0f5473c7ae886915b
     columns:
     - word
     - sources
@@ -135,8 +135,8 @@ tables:
     path: sample_words.tsv
     storage: git
     rows: 348
-    bytes: 38671
-    sha256: b1c1db0f98b1d4b433dc2d8337f0399dc68fb612227fb062928a487c6b89c98b
+    bytes: 38599
+    sha256: b43d4cde07c276e6732a030da6bb6f7057f7e5101a451d8ddb2509c48fea29d3
     columns:
     - word
     - sources
