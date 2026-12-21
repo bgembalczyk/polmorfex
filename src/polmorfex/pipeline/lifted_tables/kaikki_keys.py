@@ -526,3 +526,82 @@ KAIKKI_PL_DROP = frozenset(
         "synonyms",
     }
 )
+# Template-argument keys populated in >= 1% of full Kaikki EN rows.
+KAIKKI_EN_KEPT_ETYMOLOGY_ARGS = frozenset(
+    {
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "etydate",
+        "id",
+        "nl",
+        "rfe",
+        "text",
+        "tree",
+    }
+)
+KAIKKI_EN_KEPT_HEAD_ARGS = frozenset(
+    {
+        "1",
+        "2",
+        "adj",
+        "adv",
+        "dim",
+        "f",
+        "g",
+        "gerund",
+        "head",
+        "impf",
+        "indecl",
+        "m",
+        "marr",
+        "pf",
+        "unmarr",
+    }
+)
+KAIKKI_EN_KEPT_INFLECTION_ARGS = frozenset(
+    {"1", "2", "3", "4", "5", "6", "7", "genp", "gens", "nomp", "tantum"}
+)
+# Columns verified on full Stage 00b data (active + deferred) to have
+# strictly > 99% null or empty rows.
+KAIKKI_EN_SPARSE_COLUMNS: tuple[str, ...] = (
+    "derived.sense",
+    *(
+        f"etymology_templates.args.{key}"
+        for key in KAIKKI_EN_LISTS["etymology_templates.args"]
+        if key not in KAIKKI_EN_KEPT_ETYMOLOGY_ARGS
+    ),
+    "forms.raw_tags",
+    *(
+        f"head_templates.args.{key}"
+        for key in KAIKKI_EN_HEAD_TEMPLATE_ARGS
+        if key not in KAIKKI_EN_KEPT_HEAD_ARGS
+    ),
+    *(
+        f"inflection_templates.args.{key}"
+        for key in KAIKKI_EN_INFLECTION_TEMPLATE_ARGS
+        if key not in KAIKKI_EN_KEPT_INFLECTION_ARGS
+    ),
+    "related.sense",
+    "senses.derived._dis1",
+    "senses.derived.roman",
+    "senses.derived.sense",
+    "senses.related._dis1",
+    "senses.related.english",
+    "senses.related.roman",
+    "senses.related.sense",
+    "senses.related.source",
+    "senses.related.topics",
+    "senses.related.translation",
+    "senses.senseid",
+)
+KAIKKI_PL_SPARSE_COLUMNS: tuple[str, ...] = (
+    "categories.parents",
+    "forms.raw_tags",
+    "related.raw_tags",
+    "senses.categories.parents",
+    "senses.categories.orig",
+)

@@ -40,6 +40,7 @@ from polmorfex.pipeline.singleton_lists import (
     UNWRAPPED_OBJECTS_KEY,
     drop_columns,
     expand_columns,
+    filter_unwrapped_objects,
     singleton_columns_for,
     sparse_columns_for,
     sparse_hits,
@@ -176,21 +177,21 @@ class TableWriters:
     deferred_by_reason: dict[str, dict[str, int]]
     deferred_by_cols: dict[str, dict[str, int]]
 
-    def _defer_details(
+    def _prepare_row(
         self, row: dict[str, str]
     ) -> tuple[dict[str, str], str, tuple[str, ...]]:
-        """Evaluate singleton unwrapping and sparse-column deferral."""
-        sparse_cols = sparse_hits(row, self.sparse)
+        """Unwrap, spread objects, and check for deferral triggers."""
         processed, multi_cols = unwrap_row(row, self.unwrapped)
-        if not multi_cols and not sparse_cols:
-            return processed, "", ()
-        reasons: list[str] = []
         if multi_cols:
-            reasons.append(MULTI_ELEMENT_REASON)
+            return row, MULTI_ELEMENT_REASON, multi_cols
+        if self.unwrapped_objs:
+            processed = spread_unwrapped_objects(
+                processed, self.unwrapped_objs
+            )
+        sparse_cols = sparse_hits(processed, self.sparse)
         if sparse_cols:
-            reasons.append(SPARSE_COLUMN_REASON)
-        cols = tuple(dict.fromkeys((*multi_cols, *sparse_cols)))
-        return row, ",".join(reasons), cols
+            return row, SPARSE_COLUMN_REASON, sparse_cols
+        return processed, "", ()
 
     def write(
         self,
@@ -210,7 +211,7 @@ class TableWriters:
             if words
             else in_canary_sample(word, SAMPLE_MODULUS)
         )
-        processed, reason, defer_cols = self._defer_details(row)
+        processed, reason, defer_cols = self._prepare_row(row)
         if defer_cols:
             if part not in self.deferred:
                 deferred_target = (
@@ -241,10 +242,6 @@ class TableWriters:
             col_counts = self.deferred_by_cols.setdefault(part, {})
             col_counts[cols_text] = col_counts.get(cols_text, 0) + 1
             return
-        if self.unwrapped_objs:
-            processed = spread_unwrapped_objects(
-                processed, self.unwrapped_objs
-            )
         values = tuple(processed[column] for column in self.active_columns)
         writer = self.active[part]
         writer.write_public(
@@ -291,13 +288,13 @@ def export_table(
         partition = reshaped.partition
     unwrapped = singleton_columns_for(source, columns)
     unwrapped_objs = unwrapped_objects_for(source, unwrapped)
-    sparse = sparse_columns_for(source, columns)
-    active_columns = drop_columns(
-        expand_columns(columns, unwrapped_objs), sparse
-    )
+    expanded_columns = expand_columns(columns, unwrapped_objs)
+    sparse = sparse_columns_for(source, expanded_columns)
+    active_columns = drop_columns(expanded_columns, sparse)
     active_json = drop_columns(
         expand_columns(json_list, unwrapped_objs), sparse
     )
+    active_unwrapped_objs = filter_unwrapped_objects(unwrapped_objs, sparse)
     merged = len(files) > 1
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
     path = root / (Path(source) / name.name if merged else name)
@@ -330,9 +327,10 @@ def export_table(
         summary["json_columns"] = active_json
         if unwrapped:
             summary[UNWRAPPED_LISTS_KEY] = list(unwrapped)
-        if unwrapped_objs:
+        if active_unwrapped_objs:
             summary[UNWRAPPED_OBJECTS_KEY] = {
-                name: list(keys) for name, keys in unwrapped_objs.items()
+                name: list(keys)
+                for name, keys in active_unwrapped_objs.items()
             }
         if sparse:
             summary[SPARSE_COLUMNS_KEY] = list(sparse)

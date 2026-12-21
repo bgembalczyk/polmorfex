@@ -428,7 +428,7 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
         "head_templates": [
             {
                 "name": "pl-noun",
-                "args": {"1": "m-anml", "dim": "piesek", "aug": "psisko"},
+                "args": {"1": "m-anml", "dim": "piesek", "f": "suka"},
             }
         ],
         "etymology_templates": [
@@ -440,7 +440,7 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
                 "glosses": ["dog"],
                 "categories": [{"name": "Polish nouns", "kind": "other"}],
                 "derived": [{"word": "piesek", "tags": ["diminutive"]}],
-                "related": [{"word": "psi", "sense": "dog"}],
+                "related": [{"word": "psi"}],
                 "form_of": [{"word": "pies", "extra": "note"}],
                 "alt_of": [{"word": "ps", "extra": "abbr"}],
             },
@@ -528,7 +528,10 @@ def test_cell_has_non_null_and_sparse_hits() -> None:
     assert not cell_has_non_null("[]")
     assert not cell_has_non_null("[null]")
     assert not cell_has_non_null("[null,null,null]")
+    assert not cell_has_non_null("[[null],[null,null]]")
+    assert not cell_has_non_null("[[],[]]")
     assert cell_has_non_null('["Pred"]')
+    assert cell_has_non_null('[null,[null,"note"]]')
     assert cell_has_non_null('[null,"Yes"]')
     assert cell_has_non_null("plain")
     row = {
@@ -656,3 +659,256 @@ def test_stage00b_unisegments_defers_and_drops_sparse_ud_feats(
         read_back[0].cells["annotation_json"].replace('\\"', '"')
     )
     assert restored["UD_feats"] == "AdpType=Prep"
+
+
+def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
+    """Kaikki EN and PL defer sparse rows and round-trip active ones."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+    write_manifest(sources, "kaikki_plwiktionary")
+
+    # Kaikki EN: sparse spread template arg (aug) defers original row.
+    en_raw = tmp_path / "raw_en"
+    en_out = tmp_path / "out_en"
+    write_raw_jsonl(
+        en_raw,
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        [
+            {
+                "word": "kot",
+                "head_templates": [
+                    {"name": "pl-noun", "args": {"1": "m-anml", "dim": "k"}}
+                ],
+                "dataset": "kaikki_enwiktionary",
+            },
+            {
+                "word": "pies",
+                "head_templates": [
+                    {"name": "pl-noun", "args": {"1": "m-anml", "aug": "p"}}
+                ],
+                "dataset": "kaikki_enwiktionary",
+            },
+        ],
+        json_columns=["word", "head_templates"],
+    )
+    en_res = export_source_words(
+        SourceWordsOptions(
+            raw_dir=en_raw,
+            sources_dir=sources,
+            output_dir=en_out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    assert en_res.records == 1
+    assert en_res.deferred == 1
+    en_sum = load_yaml((en_out / "SUMMARY.yaml").read_text("utf-8"))
+    en_tbl = en_sum["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
+    assert "head_templates.args.aug" not in en_tbl["columns"]
+    assert "aug" not in en_tbl[UNWRAPPED_OBJECTS_KEY]["head_templates.args"]
+    assert "dim" in en_tbl[UNWRAPPED_OBJECTS_KEY]["head_templates.args"]
+    en_back = list(
+        RawSource(
+            en_out,
+            "kaikki_enwiktionary",
+            en_sum["tables"]["kaikki_enwiktionary"],
+        ).records("records")
+    )
+    assert len(en_back) == 1
+    assert json.loads(en_back[0].cells["word"]) == "kot"
+    en_def = (
+        (en_out / "deferred" / "kaikki_enwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    en_dhdr = en_def[0].split("\t")
+    en_drow = dict(zip(en_dhdr, en_def[1].split("\t"), strict=True))
+    assert en_drow["word"] == '"pies"'
+    assert en_drow[DEFER_REASON_COLUMN] == SPARSE_COLUMN_REASON
+    assert en_drow[DEFER_COLUMNS_COLUMN] == "head_templates.args.aug"
+
+    # 2. Kaikki PL: empty parents=[[]] stays active; raw_tags defers.
+    pl_raw = tmp_path / "raw_pl"
+    pl_out = tmp_path / "out_pl"
+    write_raw_jsonl(
+        pl_raw,
+        "kaikki_plwiktionary",
+        "pl.jsonl.gz",
+        [
+            {
+                "word": "kot",
+                "categories": [{"name": "rzecz", "parents": []}],
+                "forms": [{"form": "kota"}],
+                "dataset": "kaikki_plwiktionary",
+            },
+            {
+                "word": "pies",
+                "categories": [{"name": "rzecz", "parents": []}],
+                "forms": [{"form": "psa", "raw_tags": ["pot."]}],
+                "dataset": "kaikki_plwiktionary",
+            },
+        ],
+        json_columns=["word", "categories", "forms"],
+    )
+    pl_res = export_source_words(
+        SourceWordsOptions(
+            raw_dir=pl_raw,
+            sources_dir=sources,
+            output_dir=pl_out,
+            sources=("kaikki_plwiktionary",),
+        )
+    )
+    assert pl_res.records == 1
+    assert pl_res.deferred == 1
+    pl_sum = load_yaml((pl_out / "SUMMARY.yaml").read_text("utf-8"))
+    pl_tbl = pl_sum["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
+    assert "categories.parents" not in pl_tbl["columns"]
+    assert "forms.raw_tags" not in pl_tbl["columns"]
+    pl_back = list(
+        RawSource(
+            pl_out,
+            "kaikki_plwiktionary",
+            pl_sum["tables"]["kaikki_plwiktionary"],
+        ).records("records")
+    )
+    assert len(pl_back) == 1
+    assert json.loads(pl_back[0].cells["word"]) == "kot"
+
+
+def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
+    tmp_path: Path,
+) -> None:
+    """UW and plWordNet defer sparse rows and round-trip active ones."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "obserwatorium_uw")
+    write_manifest(sources, "plwordnet")
+
+    # Obserwatorium UW: sparse labelled html defers; active round-trips.
+    uw_raw = tmp_path / "raw_uw"
+    uw_out = tmp_path / "out_uw"
+    write_raw_jsonl(
+        uw_raw,
+        "obserwatorium_uw",
+        "uw.jsonl",
+        [
+            {
+                "headword": "kot",
+                "fields": [{"label": "Odsyłacze", "text": "x", "html": "x"}],
+                "dataset": "obserwatorium_uw",
+            },
+            {
+                "headword": "pies",
+                "fields": [{"label": "Wymowa", "text": "p", "html": "<p>p"}],
+                "dataset": "obserwatorium_uw",
+            },
+        ],
+        json_columns=["headword", "fields"],
+    )
+    uw_res = export_source_words(
+        SourceWordsOptions(
+            raw_dir=uw_raw,
+            sources_dir=sources,
+            output_dir=uw_out,
+            sources=("obserwatorium_uw",),
+        )
+    )
+    assert uw_res.records == 1
+    assert uw_res.deferred == 1
+    uw_sum = load_yaml((uw_out / "SUMMARY.yaml").read_text("utf-8"))
+    uw_tbl = uw_sum["tables"]["obserwatorium_uw"]["uw.jsonl"]["records"]
+    assert "fields.Wymowa.html" not in uw_tbl["columns"]
+    uw_back = list(
+        RawSource(
+            uw_out,
+            "obserwatorium_uw",
+            uw_sum["tables"]["obserwatorium_uw"],
+        ).records("records")
+    )
+    assert len(uw_back) == 1
+    assert json.loads(uw_back[0].cells["headword"]) == "kot"
+
+    # 4. plWordNet synsets: sparse note defers; active round-trips.
+    wn_raw = tmp_path / "raw_wn"
+    wn_out = tmp_path / "out_wn"
+    syn_path = wn_raw / "plwordnet" / "synsets.jsonl"
+    syn_path.parent.mkdir(parents=True, exist_ok=True)
+    syn_records = [
+        {
+            "id": "s1",
+            "record": {
+                "tag": "Synset",
+                "attributes": {"id": "s1", "ili": "i1", "partOfSpeech": "n"},
+                "children": [
+                    {
+                        "tag": "SynsetRelation",
+                        "attributes": {"target": "s2", "relType": "hypernym"},
+                    }
+                ],
+            },
+            "dataset": "plwordnet",
+        },
+        {
+            "id": "s2",
+            "record": {
+                "tag": "Synset",
+                "attributes": {"id": "s2", "ili": "i2", "partOfSpeech": "n"},
+                "children": [
+                    {
+                        "tag": "SynsetRelation",
+                        "attributes": {
+                            "target": "s1",
+                            "relType": "hypernym",
+                            "note": "rare",
+                        },
+                    }
+                ],
+            },
+            "dataset": "plwordnet",
+        },
+    ]
+    syn_path.write_text(
+        "".join(
+            json.dumps(rec, ensure_ascii=False) + "\n" for rec in syn_records
+        ),
+        encoding="utf-8",
+    )
+    (wn_raw / "SUMMARY.yaml").write_text(
+        dump_yaml(
+            {
+                "stage": "00a_raw_sources",
+                "tables": {
+                    "plwordnet": {
+                        "wn.xml.gz": {
+                            "synsets": {
+                                "path": "plwordnet/synsets.jsonl",
+                                "rows": TWO,
+                                "columns": ["id", "record", "dataset"],
+                                "json_columns": ["record"],
+                            }
+                        }
+                    }
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    wn_res = export_source_words(
+        SourceWordsOptions(
+            raw_dir=wn_raw,
+            sources_dir=sources,
+            output_dir=wn_out,
+            sources=("plwordnet",),
+        )
+    )
+    assert wn_res.records == 1
+    assert wn_res.deferred == 1
+    wn_sum = load_yaml((wn_out / "SUMMARY.yaml").read_text("utf-8"))
+    wn_tbl = wn_sum["tables"]["plwordnet"]["wn.xml.gz"]["synsets"]
+    assert "record.children.attributes.note" not in wn_tbl["columns"]
+    wn_back = list(
+        RawSource(wn_out, "plwordnet", wn_sum["tables"]["plwordnet"]).records(
+            "synsets"
+        )
+    )
+    assert len(wn_back) == 1
+    assert wn_back[0].cells["id"] == "s1"
