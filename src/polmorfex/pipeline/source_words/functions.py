@@ -171,9 +171,10 @@ class TableWriters:
                 MULTI_ELEMENT_REASON,
                 cols_text,
             )
-            self.deferred[part].write_public(
+            writer = self.deferred[part]
+            writer.write_public(
                 values,
-                [*values, self.source] if self.public else None,
+                self._public_row(writer, values),
                 sampled=sampled,
                 key=word,
             )
@@ -185,12 +186,23 @@ class TableWriters:
                 processed, self.unwrapped_objs
             )
         values = tuple(processed[column] for column in self.active_columns)
-        self.active[part].write_public(
+        writer = self.active[part]
+        writer.write_public(
             values,
-            [*values, self.source] if self.public else None,
+            self._public_row(writer, values),
             sampled=sampled,
             key=word,
         )
+
+    def _public_row(
+        self, writer: SampledTsvWriter, values: tuple[str, ...]
+    ) -> list[str] | None:
+        """Return the sample row matching ``writer.sample_columns``."""
+        if not self.public:
+            return None
+        if len(writer.sample_columns) > len(values):
+            return [*values, self.source]
+        return list(values)
 
 
 def export_table(

@@ -45,7 +45,8 @@ class SampledTsvWriter(SampledLineWriter):
         self.constants = False
         self._compact = tuple(columns.index(col) for col in compact)
         sample_columns = list(compact or columns)
-        if compact or (not csv and not flags):
+        has_provenance = bool(csv or flags) or "dataset" in columns
+        if compact or not has_provenance:
             sample_columns.append("sources")
         super().__init__(stack, paths, columns, sample_columns)
         self._write_full_line("\t".join(self.columns) + "\n")
@@ -75,7 +76,7 @@ class SampledTsvWriter(SampledLineWriter):
             return None
         if self._compact:
             return [*(values[i] for i in self._compact), format_sources(mask)]
-        if not self._csv and not self._flags:
+        if not self._csv and not self._flags and "dataset" not in self.columns:
             result.append(format_sources(mask))
         if self._flags and "source_count" in self.columns:
             result[self.columns.index("source_count")] = str(

@@ -858,3 +858,85 @@ def test_plwordnet_tables_do_not_share_columns() -> None:
     assert entries is not synsets
     assert "record.attributes.ili" not in entries.columns_of(["record"])
     assert "record.children.children.tag" not in synsets.columns_of(["record"])
+
+
+def test_00b_sample_does_not_duplicate_dataset_with_sources(
+    tmp_path: Path,
+) -> None:
+    """Samples keep ``dataset`` and omit redundant ``sources``."""
+    sources = tmp_path / "sources"
+    write_manifest(sources / "lexical" / "sgjp", ["sgjp.tab"], "git")
+    write_manifest(
+        sources / "lexical" / "wiktionary_prefixes", ["prefixes.tsv"], "git"
+    )
+    raw = tmp_path / "raw"
+    sgjp_path = raw / "sgjp" / "records.jsonl"
+    sgjp_path.parent.mkdir(parents=True)
+    sgjp_path.write_text(
+        json.dumps({"form": "kota", "lemma": "kot", "dataset": "sgjp"}) + "\n",
+        encoding="utf-8",
+    )
+    pref_path = raw / "wiktionary_prefixes" / "records.jsonl"
+    pref_path.parent.mkdir(parents=True)
+    pref_path.write_text(
+        json.dumps(
+            {
+                "prefix": "a",
+                "sources": "en,pl",
+                "dataset": "wiktionary_prefixes",
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    (raw / "SUMMARY.yaml").write_text(
+        dump_yaml(
+            {
+                "tables": {
+                    "sgjp": {
+                        "sgjp.tab": {
+                            "records": {
+                                "path": "sgjp/records.jsonl",
+                                "columns": ["form", "lemma", "dataset"],
+                                "json_columns": [],
+                            }
+                        }
+                    },
+                    "wiktionary_prefixes": {
+                        "prefixes.tsv": {
+                            "records": {
+                                "path": "wiktionary_prefixes/records.jsonl",
+                                "columns": ["prefix", "sources", "dataset"],
+                                "json_columns": [],
+                            }
+                        }
+                    },
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    out = tmp_path / "words"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=raw,
+            sources_dir=sources,
+            output_dir=out,
+            sources=("sgjp", "wiktionary_prefixes"),
+        )
+    )
+    sgjp_lines = (
+        (out / "sgjp" / "sample_records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert sgjp_lines == ["form\tlemma\tdataset", "kota\tkot\tsgjp"]
+    pref_lines = (
+        (out / "wiktionary_prefixes" / "sample_records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert pref_lines == [
+        "prefix\tsources\tdataset",
+        "a\ten,pl\twiktionary_prefixes",
+    ]
