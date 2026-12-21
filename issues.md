@@ -3958,7 +3958,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-133 — `source_input/source_input.py` (`SourceInput`)
 
-- [ ] Wydzielić klasę `SourceInput` (`source_input.py:38-87`) do
+- [x] Wydzielić klasę `SourceInput` (`source_input.py:38-87`) do
   `src/polmorfex/readers/lexical/source_input/source_input.py`.
 
 Zależności — REF-132.
