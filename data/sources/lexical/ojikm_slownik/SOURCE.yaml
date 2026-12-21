@@ -19,8 +19,8 @@ citation:
 files:
   - path: entries.jsonl
     storage: local
-    sha256: 0a8ecfd52ad44143d60442fe53e47cd9f0339392939e2f67d90be2e7b2edf19d
-    bytes: 781691
+    sha256: 2000ea7682e633196d2b75e2989b048e36e67c1b6a00344a0ce0ff8237ae9bdf
+    bytes: 776056
     kind: dictionary_snapshot
     format: jsonl
     encoding: utf-8

@@ -37,9 +37,15 @@ def sync_file(
     downloads_dir: Path,
     *,
     verify_only: bool,
+    allow_shrink: bool = False,
 ) -> SyncStatus:
     """Verify one file, downloading it first when allowed and needed."""
-    return manifest.sync_file(item, downloads_dir, verify_only=verify_only)
+    return manifest.sync_file(
+        item,
+        downloads_dir,
+        verify_only=verify_only,
+        allow_shrink=allow_shrink,
+    )
 
 
 def sync_sources(
@@ -48,12 +54,17 @@ def sync_sources(
     *,
     source_ids: set[str] | None = None,
     verify_only: bool = False,
+    allow_shrink: bool = False,
 ) -> Iterator[SyncResult]:
     """Sync declared files one by one, yielding each result."""
     manifests = select_manifests(discover_manifests(sources_dir), source_ids)
     for manifest in manifests:
         for item in manifest.files:
             status = sync_file(
-                manifest, item, downloads_dir, verify_only=verify_only
+                manifest,
+                item,
+                downloads_dir,
+                verify_only=verify_only,
+                allow_shrink=allow_shrink,
             )
             yield SyncResult(manifest.source_id, item.path, status)

@@ -65,6 +65,15 @@ def add_sync_commands(add_parser: AddParser) -> None:
             dest="sources",
             help="Limit operation to one or more source IDs.",
         )
+        if command == "fetch":
+            sync.add_argument(
+                "--allow-shrink",
+                action="store_true",
+                help=(
+                    "Accept a live web snapshot with fewer rows than "
+                    "recorded in SOURCE.yaml."
+                ),
+            )
 
 
 def add_raw_sources_command(add_parser: AddParser) -> None:
