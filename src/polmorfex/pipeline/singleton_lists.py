@@ -59,7 +59,6 @@ UNISEGMENTS_SPARSE: tuple[str, ...] = (
 SINGLETON_LISTS: dict[str, tuple[str, ...]] = {
     "ccpl": ("lex.base", "lex.ctag"),
     "kaikki_enwiktionary": (
-        "categories.name",
         "head_templates.name",
         "head_templates.args",
         "inflection_templates.name",
@@ -77,8 +76,9 @@ SINGLETON_LISTS: dict[str, tuple[str, ...]] = {
 }
 
 # Columns with > 99% null or empty rows, plus explicitly deferred fields
-# (CCPL merged-token segments). Non-null rows move to ``deferred/`` and
-# the columns are omitted from active tables.
+# (CCPL merged-token segments and selected Kaikki EN fields). Non-null
+# rows move to ``deferred/`` and the columns are omitted from active
+# tables.
 SPARSE_COLUMNS: dict[str, tuple[str, ...]] = {
     "ccpl": SEGMENT_COLUMNS,
     "kaikki_enwiktionary": KAIKKI_EN_SPARSE_COLUMNS,

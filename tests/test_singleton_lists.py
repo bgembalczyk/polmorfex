@@ -439,15 +439,17 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
     active = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
     assert "head_templates.args" not in hdr
     assert "inflection_templates.args" not in hdr
+    assert "head_templates.args.dim" not in hdr
+    assert not any(c.startswith("inflection_templates.args.") for c in hdr)
+    assert table[UNWRAPPED_OBJECTS_KEY]["head_templates.args"] == ["1", "2"]
+    assert table[UNWRAPPED_OBJECTS_KEY]["inflection_templates.args"] == []
     assert active[0]["head_templates.name"] == '"pl-noun"'
     assert active[0]["head_templates.args.1"] == '"m-anml"'
-    assert active[0]["head_templates.args.dim"] == ""
+    assert active[0]["head_templates.args.2"] == ""
     assert active[0]["inflection_templates.name"] == '"pl-decl-noun"'
-    assert active[0]["inflection_templates.args.1"] == ""
     assert active[1]["head_templates.name"] == '"pl-prep"'
     assert active[1]["head_templates.args.1"] == '"gen"'
     assert active[1]["inflection_templates.name"] == ""
-    assert active[1]["inflection_templates.args.1"] == ""
 
     # Check deferred rows: written once each, original lists intact.
     d_lines = (
@@ -503,7 +505,7 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
         "head_templates": [
             {
                 "name": "pl-noun",
-                "args": {"1": "m-anml", "dim": "piesek", "f": "suka"},
+                "args": {"1": "m-anml", "2": "psa"},
             }
         ],
         "etymology_templates": [
@@ -742,7 +744,8 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
     write_manifest(sources, "kaikki_enwiktionary")
     write_manifest(sources, "kaikki_plwiktionary")
 
-    # Kaikki EN: sparse spread template arg (aug) defers original row.
+    # Kaikki EN: only head_templates.args 1/2 stay active; other head
+    # args, all inflection args, categories, derived, related defer.
     en_raw = tmp_path / "raw_en"
     en_out = tmp_path / "out_en"
     write_raw_jsonl(
@@ -753,19 +756,43 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
             {
                 "word": "kot",
                 "head_templates": [
-                    {"name": "pl-noun", "args": {"1": "m-anml", "dim": "k"}}
+                    {"name": "pl-noun", "args": {"1": "m-anml", "2": "kota"}}
+                ],
+                "inflection_templates": [
+                    {"name": "pl-decl-noun-m-anml", "args": {}}
                 ],
                 "dataset": "kaikki_enwiktionary",
             },
             {
                 "word": "pies",
                 "head_templates": [
-                    {"name": "pl-noun", "args": {"1": "m-anml", "aug": "p"}}
+                    {"name": "pl-noun", "args": {"1": "m-anml", "dim": "p"}}
                 ],
                 "dataset": "kaikki_enwiktionary",
             },
+            {
+                "word": "lis",
+                "inflection_templates": [
+                    {"name": "pl-decl-noun", "args": {"1": "lisa"}}
+                ],
+                "dataset": "kaikki_enwiktionary",
+            },
+            {
+                "word": "wilk",
+                "categories": [{"name": "Polish nouns"}],
+                "derived": [{"word": "wilczek", "tags": ["noun"]}],
+                "related": [{"word": "wilczy", "sense": "of a wolf"}],
+                "dataset": "kaikki_enwiktionary",
+            },
         ],
-        json_columns=["word", "head_templates"],
+        json_columns=[
+            "word",
+            "categories",
+            "derived",
+            "related",
+            "head_templates",
+            "inflection_templates",
+        ],
     )
     en_res = export_source_words(
         SourceWordsOptions(
@@ -775,13 +802,28 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
             sources=("kaikki_enwiktionary",),
         )
     )
+    expected_en_deferred = 3
     assert en_res.records == 1
-    assert en_res.deferred == 1
+    assert en_res.deferred == expected_en_deferred
     en_sum = load_yaml((en_out / "SUMMARY.yaml").read_text("utf-8"))
     en_tbl = en_sum["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
-    assert "head_templates.args.aug" not in en_tbl["columns"]
-    assert "aug" not in en_tbl[UNWRAPPED_OBJECTS_KEY]["head_templates.args"]
-    assert "dim" in en_tbl[UNWRAPPED_OBJECTS_KEY]["head_templates.args"]
+    for dropped in (
+        "categories.name",
+        "derived.tags",
+        "derived.word",
+        "derived.sense",
+        "head_templates.args.dim",
+        "head_templates.args.aug",
+        "inflection_templates.args.1",
+        "inflection_templates.args.tantum",
+        "related.tags",
+        "related.word",
+        "related.sense",
+    ):
+        assert dropped not in en_tbl["columns"]
+        assert dropped in en_tbl[SPARSE_COLUMNS_KEY]
+    assert en_tbl[UNWRAPPED_OBJECTS_KEY]["head_templates.args"] == ["1", "2"]
+    assert en_tbl[UNWRAPPED_OBJECTS_KEY]["inflection_templates.args"] == []
     en_back = list(
         RawSource(
             en_out,
@@ -791,16 +833,33 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
     )
     assert len(en_back) == 1
     assert json.loads(en_back[0].cells["word"]) == "kot"
+    assert json.loads(en_back[0].cells["head_templates"]) == [
+        {"name": "pl-noun", "args": {"1": "m-anml", "2": "kota"}}
+    ]
+    assert json.loads(en_back[0].cells["inflection_templates"]) == [
+        {"name": "pl-decl-noun-m-anml", "args": {}}
+    ]
     en_def = (
         (en_out / "deferred" / "kaikki_enwiktionary" / "records.tsv")
         .read_text("utf-8")
         .splitlines()
     )
     en_dhdr = en_def[0].split("\t")
-    en_drow = dict(zip(en_dhdr, en_def[1].split("\t"), strict=True))
-    assert en_drow["word"] == '"pies"'
-    assert en_drow[DEFER_REASON_COLUMN] == SPARSE_COLUMN_REASON
-    assert en_drow[DEFER_COLUMNS_COLUMN] == "head_templates.args.aug"
+    en_drows = [
+        dict(zip(en_dhdr, ln.split("\t"), strict=True)) for ln in en_def[1:]
+    ]
+    assert [row["word"] for row in en_drows] == ['"pies"', '"lis"', '"wilk"']
+    assert all(
+        row[DEFER_REASON_COLUMN] == SPARSE_COLUMN_REASON for row in en_drows
+    )
+    assert en_drows[0][DEFER_COLUMNS_COLUMN] == "head_templates.args.dim"
+    assert en_drows[1][DEFER_COLUMNS_COLUMN] == "inflection_templates.args.1"
+    assert en_drows[2][DEFER_COLUMNS_COLUMN] == (
+        "categories.name,derived.tags,derived.word,related.word,related.sense"
+    )
+    assert en_drows[2]["categories.name"] == '["Polish nouns"]'
+    assert en_drows[2]["derived.word"] == '["wilczek"]'
+    assert en_drows[2]["related.sense"] == '["of a wolf"]'
 
     # 2. Kaikki PL: empty parents=[[]] stays active; raw_tags defers.
     pl_raw = tmp_path / "raw_pl"
@@ -1001,7 +1060,7 @@ def test_stage00b_unwraps_new_singleton_lists_and_defers_multi(
     ):
         write_manifest(sources, src)
 
-    # 1. Kaikki EN: categories.name unwraps single and defers multi.
+    # 1. Kaikki EN: categories.name is deferred regardless of length.
     en_raw = tmp_path / "raw_en_cat"
     en_out = tmp_path / "out_en_cat"
     write_raw_jsonl(
@@ -1009,6 +1068,10 @@ def test_stage00b_unwraps_new_singleton_lists_and_defers_multi(
         "kaikki_enwiktionary",
         "en.jsonl.gz",
         [
+            {
+                "word": "bez",
+                "dataset": "kaikki_enwiktionary",
+            },
             {
                 "word": "kot",
                 "categories": [{"name": "Polish nouns"}],
@@ -1034,17 +1097,25 @@ def test_stage00b_unwraps_new_singleton_lists_and_defers_multi(
         )
     )
     assert en_res.records == 1
-    assert en_res.deferred == 1
+    assert en_res.deferred == TWO
     en_sum = load_yaml((en_out / "SUMMARY.yaml").read_text("utf-8"))
-    en_lines = (
-        (en_out / "kaikki_enwiktionary" / "records.tsv")
+    en_tbl = en_sum["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
+    assert "categories.name" not in en_tbl["columns"]
+    assert "categories.name" not in en_tbl.get(UNWRAPPED_LISTS_KEY, [])
+    en_def = (
+        (en_out / "deferred" / "kaikki_enwiktionary" / "records.tsv")
         .read_text("utf-8")
         .splitlines()
     )
-    en_row = dict(
-        zip(en_lines[0].split("\t"), en_lines[1].split("\t"), strict=True)
-    )
-    assert en_row["categories.name"] == '"Polish nouns"'
+    en_dhdr = en_def[0].split("\t")
+    en_drows = [
+        dict(zip(en_dhdr, ln.split("\t"), strict=True)) for ln in en_def[1:]
+    ]
+    assert [r["word"] for r in en_drows] == ['"kot"', '"pies"']
+    assert [r["categories.name"] for r in en_drows] == [
+        '["Polish nouns"]',
+        '["Polish nouns","Polish lemmas"]',
+    ]
     en_back = list(
         RawSource(
             en_out,
@@ -1052,9 +1123,7 @@ def test_stage00b_unwraps_new_singleton_lists_and_defers_multi(
             en_sum["tables"]["kaikki_enwiktionary"],
         ).records("records")
     )
-    assert json.loads(en_back[0].cells["categories"]) == [
-        {"name": "Polish nouns"}
-    ]
+    assert [json.loads(r.cells["word"]) for r in en_back] == ["bez"]
 
     # 2. Kaikki PL: etymology_texts and raw_tags unwrap and defer multi.
     pl_raw = tmp_path / "raw_pl_lists"

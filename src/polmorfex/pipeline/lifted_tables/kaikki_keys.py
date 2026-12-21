@@ -543,31 +543,15 @@ KAIKKI_EN_KEPT_ETYMOLOGY_ARGS = frozenset(
         "tree",
     }
 )
-KAIKKI_EN_KEPT_HEAD_ARGS = frozenset(
-    {
-        "1",
-        "2",
-        "adj",
-        "adv",
-        "dim",
-        "f",
-        "g",
-        "gerund",
-        "head",
-        "impf",
-        "indecl",
-        "m",
-        "marr",
-        "pf",
-        "unmarr",
-    }
-)
-KAIKKI_EN_KEPT_INFLECTION_ARGS = frozenset(
-    {"1", "2", "3", "4", "5", "6", "7", "genp", "gens", "nomp", "tantum"}
-)
-# Columns verified on full Stage 00b data (active + deferred) to have
-# strictly > 99% null or empty rows.
+KAIKKI_EN_KEPT_HEAD_ARGS = frozenset({"1", "2"})
+# Columns deferred to ``deferred/`` and omitted from active Stage 00b
+# tables: >99%-null columns plus explicitly deferred Kaikki EN fields
+# (categories, top-level derived/related, head_templates.args beyond
+# ``1``/``2``, and all inflection_templates.args).
 KAIKKI_EN_SPARSE_COLUMNS: tuple[str, ...] = (
+    "categories.name",
+    "derived.tags",
+    "derived.word",
     "derived.sense",
     *(
         f"etymology_templates.args.{key}"
@@ -583,8 +567,9 @@ KAIKKI_EN_SPARSE_COLUMNS: tuple[str, ...] = (
     *(
         f"inflection_templates.args.{key}"
         for key in KAIKKI_EN_INFLECTION_TEMPLATE_ARGS
-        if key not in KAIKKI_EN_KEPT_INFLECTION_ARGS
     ),
+    "related.tags",
+    "related.word",
     "related.sense",
     "senses.derived._dis1",
     "senses.derived.roman",

@@ -2,11 +2,11 @@ stage: 00b_source_words
 stats:
   per_source:
     ccpl: 780715
-    kaikki_enwiktionary: 187943
+    kaikki_enwiktionary: 93385
     kaikki_plwiktionary: 124801
     morphynet: 58711
     nkjp1m: 1215875
-    obserwatorium_uw: 2835
+    obserwatorium_uw: 2551
     plwordnet: 425515
     polimorf: 8505685
     polish_wfn: 262887
@@ -14,15 +14,15 @@ stats:
     unisegments_metamorphosis: 195
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 19027503
+  total_records: 18932661
   deferred_per_source:
     ccpl: 11262
-    kaikki_enwiktionary: 12233
+    kaikki_enwiktionary: 106791
     kaikki_plwiktionary: 2014
-    obserwatorium_uw: 68
+    obserwatorium_uw: 352
     plwordnet: 2462
     unisegments_metamorphosis: 5
-  total_deferred: 28044
+  total_deferred: 122886
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -57,9 +57,9 @@ tables:
   deferred/kaikki_enwiktionary/sample_records.tsv:
     path: deferred/kaikki_enwiktionary/sample_records.tsv
     storage: git
-    rows: 56
-    bytes: 304301
-    sha256: 26f67e7c0a8f3ee7768f17a2545da2de8a78390f41a906eed3e30cf9581bf191
+    rows: 77
+    bytes: 304246
+    sha256: 2ed259ea3b5a58356a9e8371657b12890b74937c27fe20eac8a0be0f76228323
     columns:
     - categories.name
     - derived.tags
@@ -408,12 +408,9 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 206276
-    sha256: 85ecfd2f5bca5893a25a12d6889b46024b36168c9514327e0321a0bd465d6954
+    bytes: 133860
+    sha256: c82963311b85f383f7372ea65c40884809f0c9de0e5ce2c20818c316c52afb3c
     columns:
-    - categories.name
-    - derived.tags
-    - derived.word
     - etymology_links
     - etymology_templates.name
     - etymology_templates.args.1
@@ -435,34 +432,8 @@ tables:
     - head_templates.name
     - head_templates.args.1
     - head_templates.args.2
-    - head_templates.args.adj
-    - head_templates.args.adv
-    - head_templates.args.dim
-    - head_templates.args.f
-    - head_templates.args.g
-    - head_templates.args.gerund
-    - head_templates.args.head
-    - head_templates.args.impf
-    - head_templates.args.indecl
-    - head_templates.args.m
-    - head_templates.args.marr
-    - head_templates.args.pf
-    - head_templates.args.unmarr
     - inflection_templates.name
-    - inflection_templates.args.1
-    - inflection_templates.args.2
-    - inflection_templates.args.3
-    - inflection_templates.args.4
-    - inflection_templates.args.5
-    - inflection_templates.args.6
-    - inflection_templates.args.7
-    - inflection_templates.args.genp
-    - inflection_templates.args.gens
-    - inflection_templates.args.nomp
-    - inflection_templates.args.tantum
     - pos
-    - related.tags
-    - related.word
     - senses.glosses
     - senses.tags
     - senses.id

@@ -146,9 +146,9 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   w [`docs/00b-kolumny.md`](docs/00b-kolumny.md).
   Kolumny z listami JSON, w których udział wierszy z listą wieloelementową
   jest mniejszy niż 1% (`ccpl`: `lex.base`, `lex.ctag`;
-  `kaikki_enwiktionary`: `categories.name`, `head_templates.name`,
-  `head_templates.args`, `inflection_templates.name`,
-  `inflection_templates.args`; `kaikki_plwiktionary`: `etymology_texts`,
+  `kaikki_enwiktionary`: `head_templates.name`, `head_templates.args`,
+  `inflection_templates.name`, `inflection_templates.args`;
+  `kaikki_plwiktionary`: `etymology_texts`,
   `raw_tags`; `unisegments_metamorphosis`: aktywne kolumny
   `annotation_json.UD_feats.*` — 2/200 wierszy klitykowych), są upraszczane
   przez usunięcie zewnętrznej listy przy zachowaniu typu jedynego elementu
@@ -164,7 +164,10 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   wartością trafiają do `deferred/<źródło>/<tabela>.tsv`, a same kolumny są
   usuwane z tabeli aktywnej (`dropped_sparse_columns` w `SUMMARY.yaml`).
   W CCPL ta sama reguła obejmuje wszystkie cztery kolumny `segments.*`,
-  aby tymczasowo odłożyć scalone formy czasowników wraz z ich segmentami.
+  aby tymczasowo odłożyć scalone formy czasowników wraz z ich segmentami,
+  a w `kaikki_enwiktionary` także `categories.name`, górnopoziomowe
+  `derived.*` i `related.*`, wszystkie `head_templates.args.*` poza `1`
+  i `2` oraz wszystkie `inflection_templates.args.*`.
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
   (`normalize-sources`, alias `stage00c`): osobny `entries.parquet` dla
   każdego źródła, przed scalaniem i filtrowaniem słów. Zachowuje formę,
