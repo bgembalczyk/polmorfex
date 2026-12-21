@@ -270,8 +270,10 @@ nie widać. Kolumny `lex.*` to listy z jednym elementem na element
 zachowane. Nie są zachowane też adnotacje nazw własnych (`ann` w tokenie:
 `chan`, `head` i tekst) ani `lex` stojący pod zdaniem, bo nie czyta ich
 żaden etap. Zapis je przyjmuje (sprawdza ich układ), ale ich nie zapisuje.
-Tabela ma 9 kolumn (789 873 wiersze aktywne + 2 104 odłożone do
-`deferred/ccpl/records.tsv`).
+Aktywna tabela ma 5 kolumn i 780 715 wierszy. Do
+`deferred/ccpl/records.tsv` trafia 2 104 wierszy z wieloma analizami
+oraz 9 158 wierszy z niepustymi kolumnami `segments.*` (11 262 razem).
+Odłożone wiersze zachowują wszystkie oryginalne kolumny i wartości.
 
 Tokeny jednej formy czasownika są scalone w jeden wiersz jeszcze przed
 rozbiciem na wiersze (`split_record`): `kupiła` + `m` (`praet` +
@@ -316,14 +318,19 @@ w tym 4 scalone), 7 tylko `orth` (`M`, `t`, `CO`, `co`, `Things`, `l`,
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `orth` | JSON, tekst lub `null` | Forma tokenu (element `orth`), np. `"Polecam"`. `null` w 10 tokenach, w których `orth` nie ma tekstu. |
-| `lex.base` | JSON, lista tekstów | Lemat każdej analizy tokenu (`base` z elementu `lex`), po jednym na analizę. Token ma zwykle jedną (789 858 tokenów); 2 019 ma dwie, 21 trzy, 60 cztery, 4 sześć, a 15 nie ma żadnej (`[]`: 8 z dokumentów poprawnych i 7 odzyskanych samym `orth`). |
-| `lex.ctag` | JSON, lista tekstów | Tag NKJP każdej analizy (`ctag`), np. `subst:sg:nom:n`, `fin:sg:pri:imperf`, w tej samej kolejności co `lex.base`. Wszystkie analizy mają w źródle `disamb="1"` (stałe, więc nie ma kolumny). |
-| `segments.orth` | JSON, lista tekstów | Formy tokenów składowych scalonego czasownika (`[]` w 780 715 niescalonych tokenach, niepuste w 9 158 scalonych). |
+| `lex.base` | JSON, tekst lub `[]` | Lemat jedynej analizy tokenu (`base` z elementu `lex`); pusta lista w 15 tokenach bez analizy. W `deferred/` pozostaje lista wszystkich lematów. |
+| `lex.ctag` | JSON, tekst lub `[]` | Tag NKJP jedynej analizy (`ctag`), np. `subst:sg:nom:n`, `fin:sg:pri:imperf`. W `deferred/` pozostaje lista tagów w kolejności `lex.base`. Wszystkie analizy mają w źródle `disamb="1"`. |
+| `ns` | JSON, wartość logiczna | `true`, gdy po tokenie stoi znacznik `ns` („bez spacji”), czyli następny token nie jest oddzielony spacją (150 756 tokenów). W 00a to była lista numerów tokenów; zapis odmawia znacznika przed pierwszym tokenem i znacznika powtórzonego. |
+| `dataset` | tekst | `ccpl`. |
+
+Wyłącznie w tabeli `deferred/ccpl/records.tsv` występują dodatkowo:
+
+| Kolumna | Typ | Zawartość |
+| --- | --- | --- |
+| `segments.orth` | JSON, lista tekstów | Formy tokenów składowych scalonego czasownika. |
 | `segments.lex.base` | JSON, lista list tekstów | Listy lematów poszczególnych tokenów składowych w kolejności `segments.orth`. |
 | `segments.lex.ctag` | JSON, lista list tekstów | Listy tagów NKJP poszczególnych tokenów składowych w kolejności `segments.orth`. |
 | `segments.ns` | JSON, lista wartości logicznych | Znaczniki braku spacji `ns` dla poszczególnych tokenów składowych w kolejności `segments.orth`. |
-| `ns` | JSON, wartość logiczna | `true`, gdy po tokenie stoi znacznik `ns` („bez spacji”), czyli następny token nie jest oddzielony spacją (150 756 tokenów). W 00a to była lista numerów tokenów; zapis odmawia znacznika przed pierwszym tokenem i znacznika powtórzonego. |
-| `dataset` | tekst | `ccpl`. |
 
 Tekst i przerwy wokół elementów (`text`, `tail` zdania, tokenów i ich
 elementów, w całym zbiorze tylko białe znaki), nazwa tokenu `tok` oraz

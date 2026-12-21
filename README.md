@@ -163,6 +163,8 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   `obserwatorium_uw`, `plwordnet`, `unisegments_metamorphosis`) wiersze z
   wartością trafiają do `deferred/<źródło>/<tabela>.tsv`, a same kolumny są
   usuwane z tabeli aktywnej (`dropped_sparse_columns` w `SUMMARY.yaml`).
+  W CCPL ta sama reguła obejmuje wszystkie cztery kolumny `segments.*`,
+  aby tymczasowo odłożyć scalone formy czasowników wraz z ich segmentami.
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
   (`normalize-sources`, alias `stage00c`): osobny `entries.parquet` dla
   każdego źródła, przed scalaniem i filtrowaniem słów. Zachowuje formę,

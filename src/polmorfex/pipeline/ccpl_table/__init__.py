@@ -30,6 +30,8 @@ the lemma of the verb, an SGJP tag ``praet:number:gender:person:aspect``
 ``[]``. A group is merged only if each token but the last is followed
 by no space, each token has one analysis, and the verb and the
 agglutinant agree in number; otherwise every token stays as it was.
+Stage 00b moves all merged tokens with their segments to ``deferred/``.
+The active table omits the four ``segments.*`` columns.
 """
 
 from polmorfex.pipeline.ccpl_table.constants import (

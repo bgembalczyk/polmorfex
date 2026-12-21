@@ -17,6 +17,7 @@ import json
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from polmorfex.pipeline.ccpl_table.constants import SEGMENT_COLUMNS
 from polmorfex.pipeline.lifted_tables.constants import (
     PLWN_DC,
     SEPARATOR,
@@ -75,10 +76,11 @@ SINGLETON_LISTS: dict[str, tuple[str, ...]] = {
     ),
 }
 
-# Columns verified on full Stage 00b data to have strictly > 99% null or
-# empty rows; non-null rows move to ``deferred/`` and the columns are
-# omitted from active tables.
+# Columns with > 99% null or empty rows, plus explicitly deferred fields
+# (CCPL merged-token segments). Non-null rows move to ``deferred/`` and
+# the columns are omitted from active tables.
 SPARSE_COLUMNS: dict[str, tuple[str, ...]] = {
+    "ccpl": SEGMENT_COLUMNS,
     "kaikki_enwiktionary": KAIKKI_EN_SPARSE_COLUMNS,
     "kaikki_plwiktionary": KAIKKI_PL_SPARSE_COLUMNS,
     "obserwatorium_uw": (
@@ -160,7 +162,7 @@ def singleton_columns_for(
 
 
 def sparse_columns_for(source: str, columns: Sequence[str]) -> tuple[str, ...]:
-    """Return configured >99%-null columns present in ``columns``."""
+    """Return configured deferred columns present in ``columns``."""
     configured = SPARSE_COLUMNS.get(source, ())
     if not configured:
         return ()

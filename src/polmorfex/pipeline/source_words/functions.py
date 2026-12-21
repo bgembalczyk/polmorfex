@@ -54,6 +54,9 @@ from polmorfex.pipeline.source_words.dataclasses import (
     SourceWordsResult,
 )
 from polmorfex.pipeline.source_words.registry import RESHAPED
+from polmorfex.pipeline.token_rows.constants import (
+    SUMMARY_KEY as TOKEN_ROWS_KEY,
+)
 from polmorfex.pipeline.word_extraction import RawSource
 
 if TYPE_CHECKING:
@@ -122,6 +125,13 @@ def filter_sparse_metadata(
         return described
     omitted = set(sparse)
     filtered = dict(described)
+    if TOKEN_ROWS_KEY in filtered:
+        tokens = filtered[TOKEN_ROWS_KEY]
+        filtered[TOKEN_ROWS_KEY] = {
+            **tokens,
+            "columns": drop_columns(tokens["columns"], sparse),
+            "positions": drop_columns(tokens["positions"], sparse),
+        }
     for key in (LISTS_KEY, OBJECTS_KEY, FEATURES_KEY):
         mapping = filtered.get(key)
         if not mapping:
