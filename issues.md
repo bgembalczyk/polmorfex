@@ -2655,8 +2655,14 @@ Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relat
 
 ### REF-74 — `PrefixStats`
 
-- [ ] Rozszerzyć klasę `PrefixStats` w
-  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+- [x] Rozszerzyć klasę `PrefixStats` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`
+  (`record_occurrence(rctx, *, origin, next_morph)` na bazie
+  `record_common`; `MorphRecorder._record_prefix` przepięte —
+  wybór/internowanie klucza po stronie recordera; własne
+  kolumny TSV prefiksów wyodrębnione do `count_columns()`
+  analogicznie do `usage_columns`, writer zachowuje kolejność,
+  próbkowanie i zapis).
 
 Zależności — REF-40.
 

@@ -142,25 +142,12 @@ class MorphTableWriter:
     ) -> dict[str, object]:
         rows = []
         for morph, st in sorted(self.stats.prefixes.items()):
-            kind = (
-                "both"
-                if st.kinds == {"derivational", "inflectional"}
-                else ",".join(sorted(st.kinds))
-            )
             src_pos, tgt_pos = self._deriv_pos_counts(st.deriv_lemmas)
             rows.append(
                 "\t".join(
                     (
                         morph,
-                        kind,
-                        str(st.total_words),
-                        str(len(st.lemmas)),
-                        str(len(st.deriv_lemmas)),
-                        str(st.infl_words),
-                        str(st.propagated_words),
-                        str(st.adverb_words),
-                        str(st.compound_words),
-                        str(len(st.next_morphs)),
+                        *st.count_columns(),
                         src_pos,
                         tgt_pos,
                         *st.usage_columns(),
