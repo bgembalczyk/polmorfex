@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING, Literal
 
 from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io import (
-    SampledTsvWriter,
     TsvSampling,
     atomic_stage,
     manifest_sha256,
@@ -16,7 +15,6 @@ from polmorfex.core.io import (
     read_columns,
     read_key_value_map,
     read_tsv_header,
-    sample_path_of,
     source_columns,
     write_count_table,
     write_summary_yaml,
@@ -31,24 +29,18 @@ from polmorfex.core.morphology import (
     render_cuts,
 )
 from polmorfex.core.paths import (
-    ADVERB_SEGMENTATIONS_FILENAME,
     COMPOUNDS_O_FILENAME,
     DERIV_RELATION_FILES,
     DERIV_SEGMENTATION_FILES,
     IDENTITY_FORMS_FILENAME,
-    INFLECTION_SEGMENTATIONS_FILENAME,
     INFLECTIONAL_SEG_DIRNAME,
     INFLECTIONS_FILENAME,
     PREFIX_SEGMENTATIONS_FILENAME,
     PREFIX_SUFFIX_SEGMENTATIONS_FILENAME,
     PREFIXES_FILENAME,
-    PROPAGATED_SEGMENTATIONS_FILENAME,
-    PROPER_INFLECTION_SEGMENTATIONS_FILENAME,
     PROPER_NAME_INFLECTIONS_FILENAME,
     STEMS_FILENAME,
     SUFFIX_SEGMENTATIONS_FILENAME,
-    TYPED_SEGMENTS_FILENAME,
-    UNINFLECTED_WORDS_FILENAME,
 )
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import (
@@ -65,10 +57,7 @@ from polmorfex.pipeline.morph_stats import (
     build_lemma_spans,
     clip_spans,
 )
-from polmorfex.pipeline.typed_segments import (
-    TypedSegmentRow,
-    TypedSegmentsWriter,
-)
+from polmorfex.pipeline.typed_segments import TypedSegmentRow
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
@@ -79,16 +68,10 @@ if TYPE_CHECKING:
         VerbBuckets,
     )
 from polmorfex.pipeline.inflectional_segmentation.constants import (
-    ADV_COLUMNS,
-    ALT_COLUMNS,
-    INFL_COLUMNS,
     MAX_CLITIC_LEN,
     MAX_PREFIX_LEN,
     MIN_INFINITIVE_LEN,
     MIN_TAG_PARTS,
-    NON_ALPHA_COLUMNS,
-    PROP_COLUMNS,
-    UNINFLECTED_COLUMNS,
     URL_COLUMNS,
 )
 from polmorfex.pipeline.inflectional_segmentation.dataclasses import (
@@ -1047,42 +1030,6 @@ def load_lemma_spans(
     return spans, set(compounds)
 
 
-def open_tables(
-    stack: ExitStack,
-    out: Path,
-    public_sources: int,
-) -> OutputTables:
-    """Open the output tables of the stage in ``stack``."""
-
-    def table(
-        name: str, columns: list[str], subdir: str = ""
-    ) -> SampledTsvWriter:
-        directory = out / subdir
-        return SampledTsvWriter(
-            stack,
-            (directory / name, sample_path_of(directory / name)),
-            columns,
-            public_sources=public_sources,
-        )
-
-    typed_writer = TypedSegmentsWriter(out / TYPED_SEGMENTS_FILENAME)
-    stack.callback(typed_writer.close)
-    return OutputTables(
-        segmentations=table(INFLECTION_SEGMENTATIONS_FILENAME, INFL_COLUMNS),
-        proper_segmentations=table(
-            PROPER_INFLECTION_SEGMENTATIONS_FILENAME, INFL_COLUMNS
-        ),
-        propagated=table(PROPAGATED_SEGMENTATIONS_FILENAME, PROP_COLUMNS),
-        adverbs=table(ADVERB_SEGMENTATIONS_FILENAME, ADV_COLUMNS),
-        uninflected=table(UNINFLECTED_WORDS_FILENAME, UNINFLECTED_COLUMNS),
-        non_alpha=table(
-            "non_alphabetic_endings.tsv", NON_ALPHA_COLUMNS, "deferred"
-        ),
-        alternations=table("alternations.tsv", ALT_COLUMNS, "linguistic"),
-        typed_segments=typed_writer,
-    )
-
-
 def group_paradigms(pairs: Iterable[tuple[str, str]]) -> dict[str, set[str]]:
     """Group the words of ``pairs`` by their lemma."""
     paradigms: defaultdict[str, set[str]] = defaultdict(set)
@@ -1384,24 +1331,16 @@ def inflection_summary(  # noqa: PLR0913
             "unique_endings": len(counters.endings),
         },
         "tables": {
-            "inflection_segmentations": tables.segmentations.summary(out),
-            "proper_inflection_segmentations": (
-                tables.proper_segmentations.summary(out)
-            ),
-            "propagated_segmentations": tables.propagated.summary(out),
-            "adverb_segmentations": tables.adverbs.summary(out),
-            "uninflected_words": tables.uninflected.summary(out),
+            **tables.summary_tables(out),
             "prefixes": count_summaries["prefixes"],
             "clitics": count_summaries["clitics"],
             "endings": count_summaries["endings"],
             "stems": count_summaries["stems"],
         },
-        "deferred": {
-            "non_alphabetic_endings": tables.non_alpha.summary(out),
-        },
+        "deferred": tables.summary_deferred(out),
         "linguistic": {
             "reasons": dict(sorted(counters.linguistic.items())),
-            "alternations": tables.alternations.summary(out),
+            **tables.summary_linguistic(out),
         },
         "removed": {
             "urls": removed_urls_summary,
@@ -1468,7 +1407,7 @@ def segment_inflections(
     counters = BuildCounters()
 
     with ExitStack() as stack:
-        tables = open_tables(stack, out, public_sources)
+        tables = OutputTables.open(stack, out, public_sources)
         ctx, proper_ctx, prefixes, cond_clitics, person_clitics = (
             build_contexts(inputs, opts, tables, counters)
         )

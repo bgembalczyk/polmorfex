@@ -4,14 +4,23 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Literal
 
+from polmorfex.core.io import SampledTsvWriter, sample_path_of
 from polmorfex.core.paths import (
+    ADVERB_SEGMENTATIONS_FILENAME,
     DEFAULT_COMPOUNDS_DIR,
     DEFAULT_DERIVATIONAL_SEG_DIR,
     DEFAULT_INFLECTIONAL_SEG_DIR,
     DEFAULT_SOURCES_DIR,
     DEFAULT_WORD_RELATIONS_DIR,
+    INFLECTION_SEGMENTATIONS_FILENAME,
+    PROPAGATED_SEGMENTATIONS_FILENAME,
+    PROPER_INFLECTION_SEGMENTATIONS_FILENAME,
+    TYPED_SEGMENTS_FILENAME,
+    UNINFLECTED_WORDS_FILENAME,
 )
 from polmorfex.pipeline.inflectional_segmentation.constants import (
+    ADV_COLUMNS,
+    ALT_COLUMNS,
     DEFAULT_ADVERB_MODULUS,
     DEFAULT_ALTERNATION_MODULUS,
     DEFAULT_MIN_ADVERB_STEM_LENGTH,
@@ -21,14 +30,18 @@ from polmorfex.pipeline.inflectional_segmentation.constants import (
     DEFAULT_PROPAGATED_MODULUS,
     DEFAULT_SEGMENTATION_MODULUS,
     DEFAULT_UNINFLECTED_MODULUS,
+    INFL_COLUMNS,
+    NON_ALPHA_COLUMNS,
+    PROP_COLUMNS,
+    UNINFLECTED_COLUMNS,
 )
+from polmorfex.pipeline.typed_segments import TypedSegmentsWriter
 
 if TYPE_CHECKING:
+    from contextlib import ExitStack
     from pathlib import Path
 
-    from polmorfex.core.io import SampledTsvWriter
     from polmorfex.pipeline.morph_stats import TypedSpan
-    from polmorfex.pipeline.typed_segments import TypedSegmentsWriter
     from polmorfex.pipeline.types import VerbBuckets
 
 
@@ -95,6 +108,65 @@ class OutputTables:
     non_alpha: SampledTsvWriter
     alternations: SampledTsvWriter
     typed_segments: TypedSegmentsWriter | None = None
+
+    @classmethod
+    def open(
+        cls,
+        stack: ExitStack,
+        out: Path,
+        public_sources: int,
+    ) -> OutputTables:
+        """Open the output tables of the stage in ``stack``."""
+
+        def table(
+            name: str, columns: list[str], subdir: str = ""
+        ) -> SampledTsvWriter:
+            directory = out / subdir
+            return SampledTsvWriter(
+                stack,
+                (directory / name, sample_path_of(directory / name)),
+                columns,
+                public_sources=public_sources,
+            )
+
+        typed_writer = TypedSegmentsWriter(out / TYPED_SEGMENTS_FILENAME)
+        stack.callback(typed_writer.close)
+        return cls(
+            segmentations=table(
+                INFLECTION_SEGMENTATIONS_FILENAME, INFL_COLUMNS
+            ),
+            proper_segmentations=table(
+                PROPER_INFLECTION_SEGMENTATIONS_FILENAME, INFL_COLUMNS
+            ),
+            propagated=table(PROPAGATED_SEGMENTATIONS_FILENAME, PROP_COLUMNS),
+            adverbs=table(ADVERB_SEGMENTATIONS_FILENAME, ADV_COLUMNS),
+            uninflected=table(UNINFLECTED_WORDS_FILENAME, UNINFLECTED_COLUMNS),
+            non_alpha=table(
+                "non_alphabetic_endings.tsv", NON_ALPHA_COLUMNS, "deferred"
+            ),
+            alternations=table("alternations.tsv", ALT_COLUMNS, "linguistic"),
+            typed_segments=typed_writer,
+        )
+
+    def summary_tables(self, out: Path) -> dict[str, dict[str, object]]:
+        """Return the active table summaries in ``SUMMARY`` order."""
+        return {
+            "inflection_segmentations": self.segmentations.summary(out),
+            "proper_inflection_segmentations": (
+                self.proper_segmentations.summary(out)
+            ),
+            "propagated_segmentations": self.propagated.summary(out),
+            "adverb_segmentations": self.adverbs.summary(out),
+            "uninflected_words": self.uninflected.summary(out),
+        }
+
+    def summary_deferred(self, out: Path) -> dict[str, dict[str, object]]:
+        """Return the deferred queue summary for ``SUMMARY.yaml``."""
+        return {"non_alphabetic_endings": self.non_alpha.summary(out)}
+
+    def summary_linguistic(self, out: Path) -> dict[str, dict[str, object]]:
+        """Return the linguistic table summary for ``SUMMARY.yaml``."""
+        return {"alternations": self.alternations.summary(out)}
 
 
 @dataclass(frozen=True, slots=True)

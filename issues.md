@@ -1678,10 +1678,17 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-31 — `OutputTables`
 
-- [ ] Rozszerzyć klasę `OutputTables` w
+- [x] Rozszerzyć klasę `OutputTables` w
   `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py`.
 
 Zależności — REF-32.
+
+Wykonano 2026-12-21. Fabryka `open_tables` przeniesiona jako
+`OutputTables.open` (classmethod), wywoływana w `segment_inflections`;
+z `inflection_summary` wydzielono metody `summary_tables`,
+`summary_deferred` i `summary_linguistic`, zachowując kolejność tabel
+i kluczy. Weryfikacja: `ruff check`, `ruff format`,
+`mypy --strict src tests`, `pytest` (396 passed) — bez błędów.
 
 - `functions.py:665` (`open_tables`) otwiera siedem writerów w
   `ExitStack`. Przenieść fabrykę jako `OutputTables.open`.
