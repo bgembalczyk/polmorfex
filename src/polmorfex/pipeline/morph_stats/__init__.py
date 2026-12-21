@@ -44,11 +44,8 @@ from polmorfex.pipeline.morph_stats.dataclasses import (
     WrittenMorphTables,
 )
 from polmorfex.pipeline.morph_stats.functions import (
-    build_lemma_spans,
     clip_spans,
-    compound_spans,
     other_roles,
-    suffix_cut_for_word,
 )
 from polmorfex.pipeline.morph_stats.morph_collector import (
     MorphCollector,
@@ -99,11 +96,8 @@ __all__ = [
     "add_example",
     "add_gram_classes",
     "add_pos",
-    "build_lemma_spans",
     "clip_spans",
-    "compound_spans",
     "format_counter",
     "format_examples",
     "other_roles",
-    "suffix_cut_for_word",
 ]

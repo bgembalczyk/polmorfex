@@ -13,6 +13,7 @@ from polmorfex.pipeline.morph_stats.constants import (
     DERIV_ONLY_SOURCES,
     INFL_SOURCES,
     INTERFIX_EXAMPLE_LIMIT,
+    ROLE_ORDER,
     TOP_PATTERNS,
 )
 from polmorfex.pipeline.morph_stats.counters import (
@@ -23,7 +24,7 @@ from polmorfex.pipeline.morph_stats.counters import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Iterable, Mapping
 
     from polmorfex.pipeline.types import ExampleKey
 
@@ -107,6 +108,17 @@ class DerivPosIndex:
     source_pos: dict[str, set[str]]
     target_pos: dict[str, set[str]]
 
+    def counts_for(self, lemmas: Iterable[str]) -> tuple[str, str]:
+        """Format POS tag counters aggregated over the given lemmas."""
+        src: Counter[str] = Counter()
+        tgt: Counter[str] = Counter()
+        for lemma in lemmas:
+            for tag in self.source_pos.get(lemma, ()):
+                src[tag] += 1
+            for tag in self.target_pos.get(lemma, ()):
+                tgt[tag] += 1
+        return format_counter(src), format_counter(tgt)
+
 
 @dataclass(frozen=True, slots=True)
 class DerivationalSplits:
@@ -115,6 +127,93 @@ class DerivationalSplits:
     prefix: dict[str, str]
     suffix: dict[str, str]
     prefix_suffix: dict[str, str]
+
+    def suffix_cut_for_word(self, word: str) -> tuple[int, str] | None:
+        """Return the suffix cut of ``word`` and its suffix, if any."""
+        suff_morphs = self.suffix.get(word)
+        if suff_morphs is not None:
+            stem_part, suffix_part = suff_morphs.split(MORPH_SEPARATOR, 1)
+            return len(stem_part), suffix_part
+        ps_morphs = self.prefix_suffix.get(word)
+        if ps_morphs is not None:
+            pref_part, stem_part, suffix_part = ps_morphs.split(
+                MORPH_SEPARATOR
+            )
+            return len(pref_part) + len(stem_part), suffix_part
+        return None
+
+    @staticmethod
+    def _compound_spans(
+        compound: tuple[str, str, str],
+        suffix_cut: tuple[int, str] | None,
+    ) -> tuple[TypedSpan, ...]:
+        """Build the typed spans of a compound split."""
+        before, chain, after = compound
+        spans: list[TypedSpan] = []
+        pos = 0
+        if before:
+            spans.append(TypedSpan(pos, pos + len(before), "prefix", before))
+            pos += len(before)
+        for idx, part in enumerate(chain.split(MORPH_SEPARATOR)):
+            role = "stem" if idx % 2 == 0 else "interfix"
+            spans.append(TypedSpan(pos, pos + len(part), role))
+            pos += len(part)
+        if after:
+            spans.append(TypedSpan(pos, pos + len(after), "suffix", after))
+        if suffix_cut is not None:
+            cut, suffix_part = suffix_cut
+            refined: list[TypedSpan] = []
+            for span in spans:
+                if span.start < cut < span.end:
+                    refined.append(
+                        TypedSpan(span.start, cut, span.role, span.canonical)
+                    )
+                    refined.append(
+                        TypedSpan(cut, span.end, "suffix", suffix_part)
+                    )
+                else:
+                    refined.append(span)
+            spans = refined
+        return tuple(spans)
+
+    def build_lemma_spans(
+        self,
+        word: str,
+        compounds: Mapping[str, tuple[str, str, str]],
+    ) -> tuple[TypedSpan, ...]:
+        """Build typed character spans for a derived/compound word."""
+        if word in compounds:
+            return self._compound_spans(
+                compounds[word],
+                self.suffix_cut_for_word(word),
+            )
+        ps_morphs = self.prefix_suffix.get(word)
+        if ps_morphs is not None:
+            pref_part, stem_part, suff_part = ps_morphs.split(MORPH_SEPARATOR)
+            p_end = len(pref_part)
+            s_start = p_end + len(stem_part)
+            return (
+                TypedSpan(0, p_end, "prefix", pref_part),
+                TypedSpan(p_end, s_start, "stem"),
+                TypedSpan(s_start, len(word), "suffix", suff_part),
+            )
+        pref_morphs = self.prefix.get(word)
+        if pref_morphs is not None:
+            prefix_part, _ = pref_morphs.split(MORPH_SEPARATOR, 1)
+            cut = len(prefix_part)
+            return (
+                TypedSpan(0, cut, "prefix", prefix_part),
+                TypedSpan(cut, len(word), "stem"),
+            )
+        suff_morphs = self.suffix.get(word)
+        if suff_morphs is not None:
+            stem_part, suffix_part = suff_morphs.split(MORPH_SEPARATOR, 1)
+            cut = len(stem_part)
+            return (
+                TypedSpan(0, cut, "stem"),
+                TypedSpan(cut, len(word), "suffix", suffix_part),
+            )
+        return (TypedSpan(0, len(word), "stem"),)
 
 
 @dataclass(slots=True)
@@ -490,6 +589,41 @@ class TypedSpan:
     role: str
     canonical: str = ""
 
+    def clip_to(self, text: str, *, propagated: bool) -> MorphPiece | None:
+        """Clip this span to ``text``, building its single morph piece.
+
+        Returns ``None`` if the span starts past the end of ``text``.
+        Keeps the canonical form of suffix and prefix pieces and the
+        character boundaries of the cut.
+        """
+        limit = len(text)
+        if self.start >= limit:
+            return None
+        end = min(self.end, limit)
+        surface = text[self.start : end]
+        if self.role == "suffix":
+            is_clipped = end < self.end
+            origin = (
+                "derivational_clipped"
+                if is_clipped
+                else ("propagated" if propagated else "derivational")
+            )
+            return MorphPiece(
+                morph=surface,
+                role="suffix",
+                origin=origin,
+                canonical=self.canonical or surface,
+            )
+        if self.role == "prefix":
+            origin = "propagated" if propagated else "derivational"
+            return MorphPiece(
+                morph=surface,
+                role="prefix",
+                origin=origin,
+                canonical=self.canonical or surface,
+            )
+        return MorphPiece(morph=surface, role=self.role)
+
 
 @dataclass(frozen=True, slots=True)
 class WordRecord:
@@ -601,6 +735,74 @@ class RoleStats:
             "suffix": self.suffixes,
             "ending": self.endings,
             "clitic": self.clitics,
+        }
+
+    def inventory_summary(
+        self,
+        role_sets: dict[str, set[str]],
+        base_lemmas: set[str],
+    ) -> dict[str, object]:
+        """Summarize the counted stats for the inventory section.
+
+        ``role_sets`` comes from :meth:`role_sets` and ``base_lemmas``
+        is the set of base lemmas the inventory checks against.
+        """
+        prefix_kinds = Counter(
+            "both"
+            if st.kinds == {"derivational", "inflectional"}
+            else ",".join(sorted(st.kinds))
+            for st in self.prefixes.values()
+        )
+        suffix_kinds = Counter(
+            ",".join(sorted(st.kinds)) for st in self.suffixes.values()
+        )
+        all_morphs: set[str] = set()
+        for morphs in role_sets.values():
+            all_morphs.update(morphs)
+        role_counts = Counter(
+            sum(1 for role in ROLE_ORDER if morph in role_sets[role])
+            for morph in all_morphs
+        )
+        multi_role = {
+            str(count): total
+            for count, total in sorted(role_counts.items())
+            if count > 1
+        }
+        return {
+            "prefixes": {
+                "total": len(self.prefixes),
+                "by_kind": dict(sorted(prefix_kinds.items())),
+            },
+            "suffixes": {
+                "total": len(self.suffixes),
+                "by_kind": dict(sorted(suffix_kinds.items())),
+            },
+            "interfixes": {
+                "total": len(self.interfixes),
+                "morphs": sorted(self.interfixes),
+            },
+            "separators": {
+                "total": len(self.separators),
+                "morphs": sorted(self.separators),
+            },
+            "clitics": {
+                "total": len(self.clitics),
+                "morphs": sorted(self.clitics),
+            },
+            "endings": {
+                "total": len(self.endings),
+                "includes_zero_ending": ZERO_ENDING in self.endings,
+            },
+            "stems": {
+                "total": len(self.stems),
+                "stems_that_are_base_lemmas": sum(
+                    1 for morph in self.stems if morph in base_lemmas
+                ),
+            },
+            "multi_role_morphs": {
+                "total": sum(multi_role.values()),
+                "by_role_count": multi_role,
+            },
         }
 
 

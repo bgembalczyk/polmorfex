@@ -12,7 +12,6 @@ from polmorfex.core.io import (
     atomic_stage,
     manifest_sha256,
     prepare_output_dir,
-    read_column_set,
     read_columns,
     read_tsv_header,
     require_order,
@@ -66,7 +65,6 @@ from polmorfex.pipeline.morph_stats import (
     MorphPiece,
     TypedSpan,
     WordRecord,
-    build_lemma_spans,
     clip_spans,
 )
 from polmorfex.pipeline.typed_segments import iter_typed_segments
@@ -215,69 +213,6 @@ def read_split_map(
     return splits
 
 
-def load_cut_masks(
-    derivations_seg_dir: Path, compounds_dir: Path
-) -> dict[str, int]:
-    """Map the segmented words to the sources of their cut."""
-    masks: defaultdict[str, int] = defaultdict(int)
-    for path in (
-        derivations_seg_dir / PREFIX_SEGMENTATIONS_FILENAME,
-        derivations_seg_dir / SUFFIX_SEGMENTATIONS_FILENAME,
-        derivations_seg_dir / PREFIX_SUFFIX_SEGMENTATIONS_FILENAME,
-        derivations_seg_dir / NO_CUT_FILENAME,
-        compounds_dir / COMPOUNDS_O_FILENAME,
-    ):
-        if path.is_file():
-            for word, listed in read_columns(path, ("word", "sources")):
-                masks[word] |= mask_from_csv(listed)
-    return dict(masks)
-
-
-def load_derivations_and_compounds(
-    derivations_seg_dir: Path,
-    compounds_dir: Path,
-    audit: StreamAudit | None = None,
-) -> tuple[
-    DerivationalSplits,
-    set[str],
-    dict[str, tuple[str, str, str]],
-    dict[str, tuple[TypedSpan, ...]],
-]:
-    """Load the derivational splits, compounds and compound spans."""
-    audit = audit or StreamAudit()
-    prefix = read_split_map(
-        derivations_seg_dir / PREFIX_SEGMENTATIONS_FILENAME, audit
-    )
-    suffix = read_split_map(
-        derivations_seg_dir / SUFFIX_SEGMENTATIONS_FILENAME, audit
-    )
-    prefix_suffix = read_split_map(
-        derivations_seg_dir / PREFIX_SUFFIX_SEGMENTATIONS_FILENAME, audit
-    )
-    deriv_splits = DerivationalSplits(prefix, suffix, prefix_suffix)
-    nocut_path = derivations_seg_dir / NO_CUT_FILENAME
-    no_cut_words = (
-        read_column_set(nocut_path, "word") if nocut_path.is_file() else set()
-    )
-    comp_path = compounds_dir / COMPOUNDS_O_FILENAME
-    compounds: dict[str, tuple[str, str, str]] = {}
-    if comp_path.is_file():
-        for row in read_columns(
-            comp_path, ("word", "before", "chain", "after")
-        ):
-            put_once(
-                compounds, row[0], (row[1], row[2], row[3]), audit, "compounds"
-            )
-    segmented_words = (
-        set(prefix) | set(suffix) | set(prefix_suffix) | set(compounds)
-    )
-    lemma_spans = {
-        word: build_lemma_spans(word, deriv_splits, compounds)
-        for word in segmented_words
-    }
-    return deriv_splits, no_cut_words, compounds, lemma_spans
-
-
 def read_splits_and_masks(
     path: Path,
     cut_masks: defaultdict[str, int],
@@ -352,42 +287,10 @@ def load_derivations_compounds_and_masks(
         set(prefix) | set(suffix) | set(prefix_suffix) | set(compounds)
     )
     lemma_spans = {
-        word: build_lemma_spans(word, deriv_splits, compounds)
+        word: deriv_splits.build_lemma_spans(word, compounds)
         for word in segmented_words
     }
     return deriv_splits, no_cut_words, compounds, lemma_spans, dict(cut_masks)
-
-
-def load_upstream_context(opts: MorphInventoryOptions) -> UpstreamContext:
-    """Load what the inventory needs from the earlier stages."""
-    audit = StreamAudit()
-    base_lemma_masks = load_base_lemma_masks(opts.base_lemmas_dir, audit)
-    identity_meta = load_identity_meta(opts.word_relations_dir, audit)
-    deriv_sources, deriv_pos, word_target_pos = load_deriv_meta(
-        opts.word_relations_dir
-    )
-    (
-        deriv_splits,
-        no_cut_words,
-        compounds,
-        lemma_spans,
-        cut_masks,
-    ) = load_derivations_compounds_and_masks(
-        opts.derivations_seg_dir, opts.compounds_dir, audit
-    )
-    return UpstreamContext(
-        base_lemma_masks=base_lemma_masks,
-        identity_meta=identity_meta,
-        deriv_sources=deriv_sources,
-        deriv_pos=deriv_pos,
-        word_target_pos=word_target_pos,
-        deriv_splits=deriv_splits,
-        no_cut_words=no_cut_words,
-        compounds=compounds,
-        lemma_spans=lemma_spans,
-        cut_masks=cut_masks,
-        audit=audit,
-    )
 
 
 def find_seen_deriv_in_infl(
@@ -435,104 +338,6 @@ def iter_relation_infl_meta(
         yield (row[0], row[1]), (mask, freq, tags)
 
 
-def lookup_pos(
-    word: str,
-    base_lemma: str,
-    ctx: UpstreamContext,
-) -> str:
-    """Return the part of speech of ``base_lemma`` from the context."""
-    target = word if word == base_lemma else base_lemma
-    id_pos = ctx.identity_meta.get(target, EMPTY_ID)[1]
-    return id_pos or ctx.word_target_pos.get(target, "")
-
-
-def classify_propagated(
-    clipped: list[MorphPiece],
-    lemma: str,
-    ctx: UpstreamContext,
-) -> str:
-    """Return the analysis source of a propagated inflection."""
-    if len(clipped) <= 1:
-        return "03d_inflection"
-    if lemma in ctx.compounds and any(
-        piece.role == "interfix" for piece in clipped
-    ):
-        return "03d_propagated_compound"
-    has_prefix = any(piece.role == "prefix" for piece in clipped)
-    has_suffix = any(piece.role == "suffix" for piece in clipped)
-    if has_prefix and has_suffix:
-        return "03d_propagated_prefix_suffix"
-    if has_prefix:
-        return "03d_propagated_prefix"
-    return "03d_propagated_suffix"
-
-
-def iter_infl_rows(path: Path) -> Iterator[InflSegRow]:
-    """Yield the rows of an inflectional segmentation table."""
-    has_clitics = "clitics" in read_tsv_header(path)
-    base_cols = ("word", "base_lemma", "prefix", "stem", "separator", "ending")
-    columns: tuple[str, ...] = (
-        (*base_cols, "clitics") if has_clitics else base_cols
-    )
-    for row in read_columns(path, columns):
-        yield InflSegRow(
-            word=row[0],
-            lemma=row[1],
-            prefix=row[2],
-            stem=row[3],
-            separator=row[4],
-            ending=row[5],
-            clitics_col=row[6] if has_clitics else "",
-        )
-
-
-def assemble_inflection_pieces(
-    row: InflSegRow,
-    ctx: UpstreamContext,
-    *,
-    proper: bool,
-) -> tuple[tuple[MorphPiece, ...], str]:
-    """Build the morph pieces of an inflection row."""
-    pieces: list[MorphPiece] = []
-    if row.prefix:
-        pieces.append(
-            MorphPiece(morph=row.prefix, role="prefix", origin="inflectional")
-        )
-    if proper:
-        pieces.append(MorphPiece(morph=row.stem, role="stem"))
-        analysis_source = "03d_proper_inflection"
-    else:
-        spans = ctx.lemma_spans.get(row.lemma)
-        if spans is not None:
-            clipped = clip_spans(row.stem, spans, propagated=True)
-            analysis_source = classify_propagated(clipped, row.lemma, ctx)
-            pieces.extend(clipped)
-        else:
-            pieces.append(MorphPiece(morph=row.stem, role="stem"))
-            analysis_source = "03d_inflection"
-    if row.separator:
-        pieces.append(MorphPiece(morph=row.separator, role="separator"))
-    if row.ending:
-        pieces.append(MorphPiece(morph=row.ending, role="ending"))
-    if row.clitics_col:
-        pieces.extend(
-            MorphPiece(morph=clitic, role="clitic")
-            for clitic in row.clitics_col.split(MORPH_SEPARATOR)
-            if clitic
-        )
-    return tuple(pieces), analysis_source
-
-
-def check_lemma(
-    row: InflSegRow, ctx: UpstreamContext, *, proper: bool
-) -> None:
-    """Count the rows of lemmas that Stage 03a does not list."""
-    if not proper and row.lemma not in ctx.base_lemma_masks:
-        ctx.audit.note("lemma_not_in_base_lemmas", row.lemma)
-    if row.word == row.lemma and row.word not in ctx.identity_meta:
-        ctx.audit.note("missing_identity_form", row.word)
-
-
 def iter_inflection_stream(
     word_relations_dir: Path,
     inflections_seg_dir: Path,
@@ -565,12 +370,14 @@ def iter_inflection_stream(
     )
 
     rows = require_order(
-        iter_infl_rows(path), lambda row: (row.word, row.lemma), seg_name
+        InflSegRow.from_table(path),
+        lambda row: (row.word, row.lemma),
+        seg_name,
     )
     for row in rows:
         is_citation = row.word == row.lemma
         facts: list[int] = []
-        check_lemma(row, ctx, proper=proper)
+        ctx.check_lemma(row, proper=proper)
         if is_citation:
             id_mask, _, freq, tags = ctx.identity_meta.get(row.word, EMPTY_ID)
             if id_mask:
@@ -597,16 +404,14 @@ def iter_inflection_stream(
         if not proper and row.lemma in ctx.lemma_spans:
             facts.append(ctx.cut_masks.get(row.lemma, 0))
 
-        pieces, analysis_source = assemble_inflection_pieces(
-            row, ctx, proper=proper
-        )
+        pieces, analysis_source = row.assemble_pieces(ctx, proper=proper)
         yield WordRecord(
             word=row.word,
             base_lemma=row.lemma,
             pieces=pieces,
             analysis_source=analysis_source,
             is_citation=is_citation,
-            pos="proper" if proper else lookup_pos(row.word, row.lemma, ctx),
+            pos="proper" if proper else ctx.lookup_pos(row.word, row.lemma),
             source_mask=mask,
             nkjp1m_freq=freq,
             tags=tags,
@@ -733,7 +538,7 @@ def iter_deriv_and_compound_only(
             pieces=pieces,
             analysis_source=analysis_source,
             is_citation=True,
-            pos=lookup_pos(word, word, ctx),
+            pos=ctx.lookup_pos(word, word),
             source_mask=mask,
             nkjp1m_freq=freq,
             tags=tags,
@@ -1040,7 +845,7 @@ def build_morph_inventory(
     out = opts.output_dir
     summary_path = prepare_output_dir(out)
 
-    ctx = load_upstream_context(opts)
+    ctx = UpstreamContext.load(opts)
     deriv_compound_words = (
         set(ctx.deriv_splits.prefix)
         | set(ctx.deriv_splits.suffix)
