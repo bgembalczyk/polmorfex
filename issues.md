@@ -2991,9 +2991,16 @@ eksport i odczyt XML, w szczególności KORBY.
 
 ### REF-137 — wspólna klasyfikacja relacji symetrycznych
 
-- [ ] Wydzielić wspólne typy relacji symetrycznych do `core/constants.py`
+- [x] Wydzielić wspólne typy relacji symetrycznych do `core/constants.py`
   i wykorzystać je w `pipeline/relations/constants.py` oraz
   `readers/lexical/constants.py`.
+
+Wykonane (2026-12-21, commit patrz `git log`): `SYMMETRIC_RELATIONS`
+w `core/constants.py` definiuje pięć typów; `SYMMETRIC` w etapie
+`relations` to alias wspólnej definicji, a `KAIKKI_SYMMETRIC` to
+wyprowadzony podzbiór bez `see_also` (Kaikki go nie zgłasza).
+`PLWN_SYMMETRIC` zachowuje własną semantykę typów natywnych plWordNet.
+Bramki: ruff, mypy --strict, pytest (406 passed).
 
 `SYMMETRIC` obejmuje `family`, `synonym`, `antonym`, `variant`, `see_also`.
 `KAIKKI_SYMMETRIC` obejmuje pierwsze cztery. Wyprowadzić podzbiór Kaikki

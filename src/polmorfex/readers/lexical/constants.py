@@ -2,6 +2,8 @@
 
 import re
 
+from polmorfex.core.constants import SYMMETRIC_RELATIONS
+
 # --------------------------------------------------------------- Kaikki
 # Affixes are kept as AffixInfo entries; signs are skipped.
 KAIKKI_AFFIX_POS = frozenset({"prefix", "suffix", "interfix"})
@@ -79,8 +81,9 @@ KAIKKI_LISTS = {
     "derived": ("derivation", True),
     "alt_of": ("variant", False),
 }
-# Relations that read the same from either word.
-KAIKKI_SYMMETRIC = frozenset({"synonym", "antonym", "family", "variant"})
+# Relations that read the same from either word. Kaikki never reports
+# ``see_also``, so its symmetric set is the shared one without it.
+KAIKKI_SYMMETRIC = SYMMETRIC_RELATIONS - {"see_also"}
 # The lists of templates, and what they are templates of.
 KAIKKI_TEMPLATES = {
     "head_templates": "head",

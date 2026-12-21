@@ -1,5 +1,6 @@
 """Constants of the ``relations`` stage."""
 
+from polmorfex.core.constants import SYMMETRIC_RELATIONS
 from polmorfex.core.source_flags import Capability, sources_with
 from polmorfex.pipeline.constants import PART_SEPARATOR
 
@@ -14,7 +15,7 @@ RELATION_SOURCES = sources_with(Capability.RELATIONS)
 
 
 # Relations without a direction are stored once, in sorted order.
-SYMMETRIC = frozenset({"family", "synonym", "antonym", "variant", "see_also"})
+SYMMETRIC = SYMMETRIC_RELATIONS
 
 
 FLUSH_PAIRS = 200_000
