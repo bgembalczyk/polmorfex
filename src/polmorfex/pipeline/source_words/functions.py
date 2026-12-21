@@ -19,6 +19,15 @@ from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import SOURCE_WORDS_DIRNAME, SUMMARY_FILENAME
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids, require_supported
+from polmorfex.pipeline.form_cleanup import (
+    DEFERRED_FORM_COLUMNS,
+    DEFERRED_FORM_JSON_COLUMNS,
+    DEFERRED_FORMS_KEY,
+    DeferredFormRow,
+    FormDeferralRule,
+    form_deferral_rule_for,
+    split_deferred_forms,
+)
 from polmorfex.pipeline.lifted_tables.constants import (
     DEPTHS_KEY,
     ESCAPED_KEY,
@@ -222,6 +231,21 @@ def deferred_summary(
     return entry
 
 
+def deferred_forms_summary(
+    root: Path,
+    writer: SampledTsvWriter,
+    reasons: dict[str, int],
+    affected_rows: int,
+) -> dict[str, Any]:
+    """Return the summary dictionary of a deferred-forms table."""
+    entry = writer.summary(root)
+    entry["columns"] = list(DEFERRED_FORM_COLUMNS)
+    entry["json_columns"] = list(DEFERRED_FORM_JSON_COLUMNS)
+    entry["affected_rows"] = affected_rows
+    entry["reasons"] = dict(sorted(reasons.items()))
+    return entry
+
+
 @dataclass(slots=True)
 class TableWriters:
     """Active and deferred TSV writers for one Stage 00b table."""
@@ -239,12 +263,16 @@ class TableWriters:
     constants: dict[str, str]
     filtered_values: dict[str, frozenset[str]]
     uniform_lists: tuple[str, ...]
+    form_deferral: FormDeferralRule | None
     split: TableSplit | None
     public: bool
     active: dict[str, SampledTsvWriter]
     deferred: dict[str, SampledTsvWriter]
     deferred_by_reason: dict[str, dict[str, int]]
     deferred_by_cols: dict[str, dict[str, int]]
+    deferred_forms: dict[str, SampledTsvWriter]
+    deferred_forms_reasons: dict[str, dict[str, int]]
+    deferred_forms_rows: dict[str, int]
 
     def _prepare_row(
         self, row: dict[str, str]
@@ -270,8 +298,6 @@ class TableWriters:
             return row, NON_CONSTANT_REASON, non_const_cols
         if self.filtered_values:
             processed = filter_row_values(processed, self.filtered_values)
-        if self.uniform_lists:
-            processed = collapse_uniform_row(processed, self.uniform_lists)
         return processed, "", ()
 
     def _columns_for(self, part: str) -> list[str]:
@@ -347,14 +373,75 @@ class TableWriters:
             self.active[active_part] = open_writer(
                 stack, active_target, part_cols
             )
-        values = tuple(processed[column] for column in part_cols)
         writer = self.active[active_part]
+        if self.form_deferral and active_part == part:
+            processed, deferred_items = split_deferred_forms(
+                processed, self.form_deferral
+            )
+            if deferred_items:
+                df_writer = self._deferred_forms_writer(
+                    stack, active_part, active_target, self.form_deferral
+                )
+                self._write_deferred_forms(
+                    df_writer,
+                    active_part,
+                    (writer.rows + 1, processed, deferred_items),
+                    (sampled, word),
+                )
+        if self.uniform_lists:
+            processed = collapse_uniform_row(processed, self.uniform_lists)
+        values = tuple(processed[column] for column in part_cols)
         writer.write_public(
             values,
             self._public_row(writer, values),
             sampled=sampled,
             key=word,
         )
+
+    def _deferred_forms_writer(
+        self,
+        stack: ExitStack,
+        part: str,
+        active_target: Path,
+        rule: FormDeferralRule,
+    ) -> SampledTsvWriter:
+        """Return or open the deferred-forms TSV writer for ``part``."""
+        if part not in self.deferred_forms:
+            deferred_target = (
+                self.root
+                / DEFERRED_DIRNAME
+                / active_target.relative_to(self.root).with_name(
+                    f"{rule.table_name}{TSV_SUFFIX}"
+                )
+            )
+            self.deferred_forms[part] = open_writer(
+                stack, deferred_target, list(DEFERRED_FORM_COLUMNS)
+            )
+        return self.deferred_forms[part]
+
+    def _write_deferred_forms(
+        self,
+        writer: SampledTsvWriter,
+        part: str,
+        record: tuple[int, dict[str, str], tuple[DeferredFormRow, ...]],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Stream malformed form elements to the deferred-forms TSV."""
+        record_row, row, items = record
+        sampled, key = sampling
+        reasons = self.deferred_forms_reasons.setdefault(part, {})
+        self.deferred_forms_rows[part] = (
+            self.deferred_forms_rows.get(part, 0) + 1
+        )
+        for item in items:
+            values = item.to_cells(record_row, row)
+            writer.write_public(
+                values,
+                self._public_row(writer, values),
+                sampled=sampled,
+                key=key,
+            )
+            reasons[item.reason] = reasons.get(item.reason, 0) + 1
 
     def _public_row(
         self, writer: SampledTsvWriter, values: tuple[str, ...]
@@ -427,6 +514,13 @@ class TableWriters:
                 self.deferred_by_reason[part],
                 self.deferred_by_cols[part],
             )
+        if part in self.deferred_forms:
+            summary[DEFERRED_FORMS_KEY] = deferred_forms_summary(
+                self.root,
+                self.deferred_forms[part],
+                self.deferred_forms_reasons[part],
+                self.deferred_forms_rows[part],
+            )
         return summary
 
     def _apply_column_metadata(
@@ -490,6 +584,7 @@ def export_table(
     required = required_columns_for(source, active_columns)
     filtered_values = filtered_values_for(source, active_columns)
     uniform_lists = uniform_list_columns_for(source, active_columns)
+    form_deferral = form_deferral_rule_for(source, active_columns)
     split = table_split_for(source, active_columns)
     merged = len(files) > 1
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
@@ -508,12 +603,16 @@ def export_table(
         constants=constants,
         filtered_values={k: frozenset(v) for k, v in filtered_values.items()},
         uniform_lists=uniform_lists,
+        form_deferral=form_deferral,
         split=split,
         public=public,
         active={},
         deferred={},
         deferred_by_reason={},
         deferred_by_cols={},
+        deferred_forms={},
+        deferred_forms_reasons={},
+        deferred_forms_rows={},
     )
     with ExitStack() as stack:
         for key, row in table_rows(raw, table, files, reshaped):

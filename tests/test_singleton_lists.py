@@ -7,6 +7,15 @@ import pytest
 
 from polmorfex.core.io import dump_yaml, load_yaml
 from polmorfex.pipeline.ccpl_table import SEGMENT_COLUMNS, build_token
+from polmorfex.pipeline.form_cleanup import (
+    DEFERRED_FORMS_KEY,
+    ERROR_FORM_REASON,
+    FORM_DEFERRAL_RULES,
+    ORPHANED_HEADER_REASON,
+    DeferredFormRow,
+    merge_deferred_forms,
+    split_deferred_forms,
+)
 from polmorfex.pipeline.singleton_lists import (
     CONSTANT_COLUMNS_KEY,
     DEFER_COLUMNS_COLUMN,
@@ -2153,3 +2162,228 @@ def test_stage00b_kaikki_en_collapses_uniform_forms_source(
     )
     for rec, expected in zip(read_back, records, strict=True):
         assert json.loads(rec.cells["forms"]) == expected["forms"]
+
+
+def test_split_deferred_forms_handles_headers_and_roundtrips() -> None:
+    """Defer error forms and orphaned headers, preserving roundtrip."""
+    rule = FORM_DEFERRAL_RULES["kaikki_enwiktionary"]
+    orig_forms = [
+        "no-table-tags",
+        "pl-adecl",
+        "pity",
+        "imperfective",
+        "pl-conj",
+        "zły",
+        "dobry",
+    ]
+    orig_sources = ["declension"] * 3 + ["conjugation"] * 4
+    orig_tags = [
+        ["table-tags"],
+        ["inflection-template"],
+        ["error-unrecognized-form", "masculine"],
+        ["table-tags"],
+        ["inflection-template"],
+        ["error-unrecognized-form", "plural"],
+        ["first-person", "singular"],
+    ]
+    row = {
+        "forms.form": json.dumps(orig_forms),
+        "forms.source": json.dumps(orig_sources),
+        "forms.tags": json.dumps(orig_tags),
+    }
+    updated, deferred = split_deferred_forms(row, rule)
+    # First table had only an error form, so its headers move too.
+    assert json.loads(updated["forms.form"]) == [
+        "imperfective",
+        "pl-conj",
+        "dobry",
+    ]
+    assert json.loads(updated["forms.source"]) == ["conjugation"] * 3
+    assert json.loads(updated["forms.tags"]) == [
+        ["table-tags"],
+        ["inflection-template"],
+        ["first-person", "singular"],
+    ]
+    assert [(d.form_index, d.form, d.reason) for d in deferred] == [
+        (0, "no-table-tags", ORPHANED_HEADER_REASON),
+        (1, "pl-adecl", ORPHANED_HEADER_REASON),
+        (2, "pity", ERROR_FORM_REASON),
+        (5, "zły", ERROR_FORM_REASON),
+    ]
+    assert deferred[2].table_tags == "no-table-tags"
+    assert deferred[2].inflection_template == "pl-adecl"
+    assert deferred[3].table_tags == "imperfective"
+    assert deferred[3].inflection_template == "pl-conj"
+
+    rebuilt = merge_deferred_forms(
+        json.loads(updated["forms.form"]),
+        json.loads(updated["forms.source"]),
+        json.loads(updated["forms.tags"]),
+        deferred,
+    )
+    assert rebuilt == (orig_forms, orig_sources, orig_tags)
+
+
+def test_stage00b_kaikki_en_defers_error_forms_to_separate_table(
+    tmp_path: Path,
+) -> None:
+    """Split ``error-unrecognized-form`` entries into deferred TSV."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+    records: list[dict[str, Any]] = [
+        {
+            "word": "pity",
+            "pos": "verb",
+            "head_templates": [{"name": "pl-part", "args": {"1": "p"}}],
+            "inflection_templates": [{"name": "pl-adecl", "args": {}}],
+            "forms": [
+                {
+                    "form": "no-table-tags",
+                    "source": "declension",
+                    "tags": ["table-tags"],
+                },
+                {
+                    "form": "pl-adecl",
+                    "source": "declension",
+                    "tags": ["inflection-template"],
+                },
+                {
+                    "form": "pity",
+                    "source": "declension",
+                    "tags": [
+                        "error-unrecognized-form",
+                        "masculine",
+                        "singular",
+                    ],
+                },
+                {
+                    "form": "pitego",
+                    "source": "declension",
+                    "tags": ["genitive", "masculine", "singular"],
+                },
+                {
+                    "form": "pitych",
+                    "source": "declension",
+                    "tags": ["error-unrecognized-form", "genitive", "plural"],
+                },
+            ],
+            "senses": [
+                {
+                    "glosses": ["drunk"],
+                    "tags": ["participle"],
+                    "id": "en-pity-1",
+                    "categories": [{"name": "Polish participles"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        records,
+        json_columns=[
+            "word",
+            "pos",
+            "head_templates",
+            "inflection_templates",
+            "forms",
+            "senses",
+        ],
+    )
+    out = tmp_path / "00b"
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    assert (result.records, result.deferred) == (1, 0)
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
+    df_meta = table[DEFERRED_FORMS_KEY]
+    assert df_meta["path"] == "deferred/kaikki_enwiktionary/forms.tsv"
+    assert df_meta["rows"] == TWO
+    assert df_meta["affected_rows"] == 1
+    assert df_meta["reasons"] == {ERROR_FORM_REASON: TWO}
+
+    sample_summary = load_yaml(
+        (out / "sample_SUMMARY.yaml").read_text("utf-8")
+    )
+    assert (
+        "deferred/kaikki_enwiktionary/sample_forms.tsv"
+        in sample_summary["tables"]
+    )
+
+    df_lines = (
+        (out / "deferred" / "kaikki_enwiktionary" / "forms.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    df_hdr = df_lines[0].split("\t")
+    df_rows = [
+        dict(zip(df_hdr, ln.split("\t"), strict=True)) for ln in df_lines[1:]
+    ]
+    assert len(df_rows) == TWO
+    assert [r["record_row"] for r in df_rows] == ["1", "1"]
+    assert [r["form_index"] for r in df_rows] == ["2", "4"]
+    assert [json.loads(r["form"]) for r in df_rows] == ["pity", "pitych"]
+    assert [json.loads(r["table_tags"]) for r in df_rows] == [
+        "no-table-tags",
+        "no-table-tags",
+    ]
+    assert [json.loads(r["inflection_template"]) for r in df_rows] == [
+        "pl-adecl",
+        "pl-adecl",
+    ]
+    assert all(r["defer_reason"] == ERROR_FORM_REASON for r in df_rows)
+
+    # Stage 00c reads active rows with synchronized headers and forms.
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_enwiktionary",
+            summary["tables"]["kaikki_enwiktionary"],
+        ).records("records")
+    )
+    active_forms = json.loads(read_back[0].cells["forms"])
+    assert [f["form"] for f in active_forms] == [
+        "no-table-tags",
+        "pl-adecl",
+        "pitego",
+    ]
+    # Combining active forms with deferred_forms restores all 5 items.
+    deferred_objs = [
+        DeferredFormRow(
+            form_index=int(r["form_index"]),
+            form=json.loads(r["form"]),
+            source=json.loads(r["source"]),
+            tags=json.loads(r["tags"]),
+            table_tags=(
+                json.loads(r["table_tags"]) if r["table_tags"] else None
+            ),
+            inflection_template=(
+                json.loads(r["inflection_template"])
+                if r["inflection_template"]
+                else None
+            ),
+            table_class=(
+                json.loads(r["table_class"]) if r["table_class"] else None
+            ),
+            reason=r["defer_reason"],
+        )
+        for r in df_rows
+    ]
+    rebuilt_f, rebuilt_s, rebuilt_t = merge_deferred_forms(
+        [f["form"] for f in active_forms],
+        [f["source"] for f in active_forms],
+        [f["tags"] for f in active_forms],
+        deferred_objs,
+    )
+    assert [
+        {"form": fm, "source": src, "tags": tgs}
+        for fm, src, tgs in zip(rebuilt_f, rebuilt_s, rebuilt_t, strict=True)
+    ] == records[0]["forms"]
