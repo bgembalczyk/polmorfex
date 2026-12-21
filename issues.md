@@ -3937,7 +3937,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-132 — `readers/lexical/source_input.py` → pakiet `source_input/`
 
-- [ ] Zamienić `src/polmorfex/readers/lexical/source_input.py` w pakiet `src/polmorfex/readers/lexical/source_input/` bez
+- [x] Zamienić `src/polmorfex/readers/lexical/source_input.py` w pakiet `src/polmorfex/readers/lexical/source_input/` bez
   dzielenia treści (jak REF-14a).
 
 - Utworzyć `source_input/functions.py` z całą dotychczasową treścią pliku

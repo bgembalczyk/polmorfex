@@ -1,4 +1,4 @@
-"""Splitting source files into per-worker input slices."""
+"""Functions of the ``source_input`` package."""
 
 import xml.etree.ElementTree as ET
 import zipfile
