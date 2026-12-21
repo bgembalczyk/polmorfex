@@ -20,6 +20,7 @@ from polmorfex.core.paths import (
     WORDS_DIRNAME,
 )
 from polmorfex.pipeline import source_words
+from polmorfex.pipeline.constants import STAGES
 from polmorfex.pipeline.run_manifest import (
     CODE_GROUPS,
     PACKAGE,
@@ -301,6 +302,11 @@ def test_package_root_points_at_the_project() -> None:
     """Pin ``PACKAGE`` at the project tree root after the split."""
     assert PACKAGE.name == "polmorfex"
     assert (PACKAGE.parents[1] / "pyproject.toml").is_file()
+
+
+def test_code_group_keys_match_stages() -> None:
+    """``CODE_GROUPS`` keys equal ``STAGES`` in the same order."""
+    assert tuple(CODE_GROUPS) == STAGES
 
 
 def test_every_code_group_entry_exists() -> None:

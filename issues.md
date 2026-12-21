@@ -3010,7 +3010,7 @@ natywne typy relacji plWordNet i wymaga zachowania własnej semantyki.
 
 ### REF-138 — wspólne identyfikatory etapów
 
-- [ ] Przenieść kanoniczne `STAGES` do `pipeline/constants.py` i powiązać
+- [x] Przenieść kanoniczne `STAGES` do `pipeline/constants.py` i powiązać
   z nim klucze `CODE_GROUPS` w `pipeline/run_manifest/constants.py`.
 
 `pipeline/runner/constants.py` oraz `CODE_GROUPS` opisują te same dziesięć
