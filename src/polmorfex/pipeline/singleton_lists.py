@@ -214,6 +214,7 @@ FILTERED_VALUES: dict[str, dict[str, tuple[str, ...]]] = {
 # value and expand back in Stage 00c using a sibling list's length.
 UNIFORM_LISTS: dict[str, tuple[str, ...]] = {
     "kaikki_enwiktionary": ("forms.source",),
+    "kaikki_plwiktionary": ("forms.sense_index",),
 }
 
 # Unwrapped singleton-list columns that become single JSON objects and

@@ -2767,3 +2767,88 @@ def test_stage00b_kaikki_pl_unwraps_senses_and_glosses(
     assert len(read_back) == TWO
     assert json.loads(read_back[0].cells["senses"]) == records[0]["senses"]
     assert json.loads(read_back[1].cells["senses"]) == records[1]["senses"]
+
+
+def test_stage00b_kaikki_pl_collapses_uniform_forms_sense_index(
+    tmp_path: Path,
+) -> None:
+    """Collapse uniform ``forms.sense_index`` lists and keep mixed."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_plwiktionary")
+    records: list[dict[str, Any]] = [
+        {
+            "word": "kot",
+            "pos": "noun",
+            "pos_title": "rzeczownik",
+            "forms": [
+                {"form": "kota", "sense_index": "1.1", "tags": ["genitive"]},
+                {"form": "koty", "sense_index": "1.1", "tags": ["plural"]},
+            ],
+            "senses": [{"glosses": ["zwierzę"], "sense_index": "1.1"}],
+            "dataset": "kaikki_plwiktionary",
+        },
+        {
+            "word": "pies",
+            "pos": "noun",
+            "pos_title": "rzeczownik",
+            "forms": [
+                {"form": "psa", "tags": ["genitive"]},
+                {"form": "psy", "tags": ["plural"]},
+            ],
+            "senses": [{"glosses": ["zwierzę"], "sense_index": "1.1"}],
+            "dataset": "kaikki_plwiktionary",
+        },
+        {
+            "word": "zamek",
+            "pos": "noun",
+            "pos_title": "rzeczownik",
+            "forms": [
+                {"form": "zamku", "sense_index": "1.1", "tags": ["genitive"]},
+                {"form": "zamka", "sense_index": "1.2", "tags": ["genitive"]},
+            ],
+            "senses": [{"glosses": ["budowla"], "sense_index": "1.1"}],
+            "dataset": "kaikki_plwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_plwiktionary",
+        "pl.jsonl.gz",
+        records,
+        json_columns=["word", "pos", "pos_title", "forms", "senses"],
+    )
+    out = tmp_path / "00b"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_plwiktionary",),
+        )
+    )
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
+    assert table[UNIFORM_LISTS_KEY] == ["forms.sense_index"]
+
+    lines = (
+        (out / "kaikki_plwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    hdr = lines[0].split("\t")
+    rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
+    assert [r["forms.sense_index"] for r in rows] == [
+        '"1.1"',
+        "null",
+        '["1.1","1.2"]',
+    ]
+
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_plwiktionary",
+            summary["tables"]["kaikki_plwiktionary"],
+        ).records("records")
+    )
+    for rec, expected in zip(read_back, records, strict=True):
+        assert json.loads(rec.cells["forms"]) == expected["forms"]
