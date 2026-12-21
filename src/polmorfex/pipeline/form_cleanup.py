@@ -19,6 +19,7 @@ if TYPE_CHECKING:
 
 DEFERRED_FORMS_KEY = "deferred_forms_file"
 DICTIONARY_COLUMNS_KEY = "dictionary_columns"
+DEDUPLICATED_LISTS_KEY = "deduplicated_lists"
 ERROR_FORM_REASON = "error_unrecognized_form"
 ORPHANED_HEADER_REASON = "orphaned_table_header"
 TABLE_HEADER_TAGS = frozenset({"table-tags", "inflection-template", "class"})
@@ -89,6 +90,81 @@ DICTIONARY_COLUMNS: dict[str, tuple[DictionaryColumnSpec, ...]] = {
         ),
     ),
 }
+
+# Lifted list groups whose exact duplicate items (across all active
+# columns in the group) are deduplicated, keeping first occurrences.
+DEDUPLICATED_LISTS: dict[str, dict[str, tuple[str, ...]]] = {
+    "kaikki_plwiktionary": {
+        "forms": ("forms.form", "forms.tags", "forms.sense_index"),
+        "related": (
+            "related.word",
+            "related.sense_index",
+            "related.tags",
+        ),
+    },
+}
+
+
+def deduplicated_lists_for(
+    source: str, columns: Sequence[str]
+) -> dict[str, tuple[str, ...]]:
+    """Return deduplication column groups present in ``columns``."""
+    configured = DEDUPLICATED_LISTS.get(source, {})
+    if not configured:
+        return {}
+    present = set(columns)
+    result: dict[str, tuple[str, ...]] = {}
+    for group, cols in configured.items():
+        active = tuple(col for col in cols if col in present)
+        if active:
+            result[group] = active
+    return result
+
+
+def deduplicate_list_group(
+    row: Mapping[str, str], columns: Sequence[str]
+) -> tuple[dict[str, str], int]:
+    """Deduplicate synchronized lifted-list ``columns`` in order."""
+    if not columns or not any(row.get(col, "") for col in columns):
+        return dict(row), 0
+    lists = [json.loads(row[col]) for col in columns]
+    if not all(isinstance(items, list) for items in lists):
+        msg = f"Expected JSON lists for deduplication in {columns!r}"
+        raise TypeError(msg)
+    length = len(lists[0])
+    if any(len(items) != length for items in lists[1:]):
+        msg = f"Unsynchronized list lengths across {columns!r}"
+        raise ValueError(msg)
+    seen: set[str] = set()
+    kept: list[int] = []
+    for idx in range(length):
+        key = json_text([items[idx] for items in lists])
+        if key not in seen:
+            seen.add(key)
+            kept.append(idx)
+    removed = length - len(kept)
+    if not removed:
+        return dict(row), 0
+    updated = dict(row)
+    for col, items in zip(columns, lists, strict=True):
+        updated[col] = json_text([items[i] for i in kept])
+    return updated, removed
+
+
+def deduplicate_row_lists(
+    row: Mapping[str, str],
+    groups: Mapping[str, Sequence[str]],
+) -> tuple[dict[str, str], dict[str, int]]:
+    """Deduplicate all configured lifted-list groups in ``row``."""
+    if not groups:
+        return dict(row), {}
+    updated = dict(row)
+    removed_by_group: dict[str, int] = {}
+    for group, cols in groups.items():
+        updated, removed = deduplicate_list_group(updated, cols)
+        if removed:
+            removed_by_group[group] = removed
+    return updated, removed_by_group
 
 
 def dictionary_columns_for(

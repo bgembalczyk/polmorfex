@@ -20,6 +20,7 @@ from polmorfex.core.paths import SOURCE_WORDS_DIRNAME, SUMMARY_FILENAME
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids, require_supported
 from polmorfex.pipeline.form_cleanup import (
+    DEDUPLICATED_LISTS_KEY,
     DEFERRED_FORM_COLUMNS,
     DEFERRED_FORM_JSON_COLUMNS,
     DEFERRED_FORMS_KEY,
@@ -27,6 +28,8 @@ from polmorfex.pipeline.form_cleanup import (
     DeferredFormRow,
     DictionaryColumnSpec,
     FormDeferralRule,
+    deduplicate_row_lists,
+    deduplicated_lists_for,
     dictionary_columns_for,
     form_deferral_rule_for,
     split_deferred_forms,
@@ -290,6 +293,7 @@ class TableWriters:
     filtered_values: dict[str, frozenset[str]]
     uniform_lists: tuple[str, ...]
     form_deferral: FormDeferralRule | None
+    dedup_groups: dict[str, tuple[str, ...]]
     dictionary_specs: tuple[DictionaryColumnSpec, ...]
     split: TableSplit | None
     public: bool
@@ -300,6 +304,8 @@ class TableWriters:
     deferred_forms: dict[str, SampledTsvWriter]
     deferred_forms_reasons: dict[str, dict[str, int]]
     deferred_forms_rows: dict[str, int]
+    dedup_removed: dict[tuple[str, str], int]
+    dedup_affected: dict[tuple[str, str], int]
     dict_writers: dict[tuple[str, str], SampledTsvWriter]
     dict_ids: dict[tuple[str, str], dict[str, str]]
     mapped_values: dict[tuple[str, str], dict[str, str]]
@@ -394,6 +400,30 @@ class TableWriters:
                 stack, active_target, part_cols
             )
         writer = self.active[active_part]
+        processed = self._transform_active_row(
+            stack,
+            (part, active_part, active_target),
+            (writer.rows + 1, processed, part_cols),
+            (sampled, word),
+        )
+        values = tuple(processed[column] for column in part_cols)
+        writer.write_public(
+            values,
+            self._public_row(writer, values),
+            sampled=sampled,
+            key=word,
+        )
+
+    def _transform_active_row(
+        self,
+        stack: ExitStack,
+        parts: tuple[str, str, Path],
+        payload: tuple[int, dict[str, str], list[str]],
+        sampling: tuple[bool, str],
+    ) -> dict[str, str]:
+        """Run active-only form deferral, dedup, collapse and dicts."""
+        part, active_part, active_target = parts
+        record_row, processed, part_cols = payload
         if self.form_deferral and active_part == part:
             processed, deferred_items = split_deferred_forms(
                 processed, self.form_deferral
@@ -405,22 +435,21 @@ class TableWriters:
                 self._write_deferred_forms(
                     df_writer,
                     active_part,
-                    (writer.rows + 1, processed, deferred_items),
-                    (sampled, word),
+                    (record_row, processed, deferred_items),
+                    sampling,
                 )
+        part_cols_set = set(part_cols)
+        if self.dedup_groups:
+            processed = self._deduplicate_lists(
+                active_part, processed, part_cols_set
+            )
         if self.uniform_lists:
             processed = collapse_uniform_row(processed, self.uniform_lists)
         if self.dictionary_specs:
             processed = self._encode_dictionaries(
-                stack, active_part, active_target, processed, set(part_cols)
+                stack, active_part, active_target, processed, part_cols_set
             )
-        values = tuple(processed[column] for column in part_cols)
-        writer.write_public(
-            values,
-            self._public_row(writer, values),
-            sampled=sampled,
-            key=word,
-        )
+        return processed
 
     def _write_deferred(
         self,
@@ -487,6 +516,24 @@ class TableWriters:
         for key, src_val, tgt_val in pending:
             self.mapped_values.setdefault(key, {})[src_val] = tgt_val
         return ()
+
+    def _deduplicate_lists(
+        self, part: str, row: dict[str, str], part_cols: set[str]
+    ) -> dict[str, str]:
+        """Deduplicate configured list groups in ``part_cols``."""
+        active_groups = {
+            group: cols
+            for group, cols in self.dedup_groups.items()
+            if set(cols) <= part_cols
+        }
+        if not active_groups:
+            return row
+        updated, removed = deduplicate_row_lists(row, active_groups)
+        for group, count in removed.items():
+            key = (part, group)
+            self.dedup_removed[key] = self.dedup_removed.get(key, 0) + count
+            self.dedup_affected[key] = self.dedup_affected.get(key, 0) + 1
+        return updated
 
     def _encode_dictionaries(
         self,
@@ -708,6 +755,17 @@ class TableWriters:
         part_uniform = [c for c in self.uniform_lists if c in part_cols_set]
         if part_uniform:
             summary[UNIFORM_LISTS_KEY] = part_uniform
+        part_dedup = {
+            group: {
+                "columns": list(cols),
+                "affected_rows": self.dedup_affected.get((part, group), 0),
+                "removed_items": self.dedup_removed.get((part, group), 0),
+            }
+            for group, cols in self.dedup_groups.items()
+            if set(cols) <= part_cols_set
+        }
+        if part_dedup:
+            summary[DEDUPLICATED_LISTS_KEY] = part_dedup
         part_dicts = {
             spec.column: dictionary_summary(
                 self.root, self.dict_writers[(part, spec.column)], spec
@@ -758,6 +816,7 @@ def export_table(
     filtered_values = filtered_values_for(source, active_columns)
     uniform_lists = uniform_list_columns_for(source, active_columns)
     form_deferral = form_deferral_rule_for(source, active_columns)
+    dedup_groups = deduplicated_lists_for(source, active_columns)
     dictionary_specs = dictionary_columns_for(source, active_columns)
     split = table_split_for(source, active_columns)
     merged = len(files) > 1
@@ -780,6 +839,7 @@ def export_table(
         filtered_values={k: frozenset(v) for k, v in filtered_values.items()},
         uniform_lists=uniform_lists,
         form_deferral=form_deferral,
+        dedup_groups=dedup_groups,
         dictionary_specs=dictionary_specs,
         split=split,
         public=public,
@@ -790,6 +850,8 @@ def export_table(
         deferred_forms={},
         deferred_forms_reasons={},
         deferred_forms_rows={},
+        dedup_removed={},
+        dedup_affected={},
         dict_writers={},
         dict_ids={},
         mapped_values={},

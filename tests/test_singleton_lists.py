@@ -8,6 +8,7 @@ import pytest
 from polmorfex.core.io import dump_yaml, load_yaml
 from polmorfex.pipeline.ccpl_table import SEGMENT_COLUMNS, build_token
 from polmorfex.pipeline.form_cleanup import (
+    DEDUPLICATED_LISTS_KEY,
     DEFERRED_FORMS_KEY,
     DICTIONARY_COLUMNS_KEY,
     ERROR_FORM_REASON,
@@ -2852,3 +2853,107 @@ def test_stage00b_kaikki_pl_collapses_uniform_forms_sense_index(
     )
     for rec, expected in zip(read_back, records, strict=True):
         assert json.loads(rec.cells["forms"]) == expected["forms"]
+
+
+def test_stage00b_kaikki_pl_deduplicates_forms_and_related(
+    tmp_path: Path,
+) -> None:
+    """Deduplicate exact duplicate forms/related items keeping order."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_plwiktionary")
+    records: list[dict[str, Any]] = [
+        {
+            "word": "czytać",
+            "pos": "verb",
+            "pos_title": "czasownik",
+            "forms": [
+                {
+                    "form": "będę czytać",
+                    "tags": ["singular", "future"],
+                    "sense_index": "1.1",
+                },
+                {
+                    "form": "będę czytać",
+                    "tags": ["singular", "future"],
+                    "sense_index": "1.1",
+                },
+                {
+                    "form": "będę czytać",
+                    "tags": ["singular", "future"],
+                    "sense_index": "1.2",
+                },
+                {
+                    "form": "czytam",
+                    "tags": ["singular", "present"],
+                    "sense_index": "1.1",
+                },
+            ],
+            "related": [
+                {"word": "czytanie", "sense_index": "1.1", "tags": ["noun"]},
+                {"word": "czytanie", "sense_index": "1.1", "tags": ["noun"]},
+                {"word": "czytanie", "sense_index": "1.1", "tags": ["gerund"]},
+                {"word": "czytelnik", "sense_index": "1.1"},
+            ],
+            "senses": [{"glosses": ["odbierać tekst"], "sense_index": "1.1"}],
+            "dataset": "kaikki_plwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_plwiktionary",
+        "pl.jsonl.gz",
+        records,
+        json_columns=[
+            "word",
+            "pos",
+            "pos_title",
+            "forms",
+            "related",
+            "senses",
+        ],
+    )
+    out = tmp_path / "00b"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_plwiktionary",),
+        )
+    )
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
+    assert table[DEDUPLICATED_LISTS_KEY] == {
+        "forms": {
+            "columns": ["forms.form", "forms.tags", "forms.sense_index"],
+            "affected_rows": 1,
+            "removed_items": 1,
+        },
+        "related": {
+            "columns": [
+                "related.word",
+                "related.sense_index",
+                "related.tags",
+            ],
+            "affected_rows": 1,
+            "removed_items": 1,
+        },
+    }
+
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_plwiktionary",
+            summary["tables"]["kaikki_plwiktionary"],
+        ).records("records")
+    )
+    assert json.loads(read_back[0].cells["forms"]) == [
+        records[0]["forms"][0],
+        records[0]["forms"][2],
+        records[0]["forms"][3],
+    ]
+    assert json.loads(read_back[0].cells["related"]) == [
+        records[0]["related"][0],
+        records[0]["related"][2],
+        records[0]["related"][3],
+    ]
