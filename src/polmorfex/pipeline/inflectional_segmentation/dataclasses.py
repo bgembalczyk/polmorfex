@@ -21,6 +21,7 @@ from polmorfex.core.paths import (
     DEFAULT_SOURCES_DIR,
     DEFAULT_WORD_RELATIONS_DIR,
     INFLECTION_SEGMENTATIONS_FILENAME,
+    INFLECTIONAL_SEG_DIRNAME,
     INFLECTIONS_FILENAME,
     PREFIXES_FILENAME,
     PROPAGATED_SEGMENTATIONS_FILENAME,
@@ -786,6 +787,52 @@ class ProcessingContext:
                         segments=(MorphPiece(morph=word, role="stem"),),
                     )
                 )
+
+    def discovered_sections(self) -> dict[str, object]:
+        """Return the discovered prefix and clitic sections."""
+        return {
+            "discovered_prefixes": list(self.prefixes),
+            "discovered_clitics": {
+                "conditional": list(self.cond_clitics),
+                "personal": list(self.person_clitics),
+            },
+        }
+
+    def build_summary(
+        self,
+        inputs: InflectionInputs,
+        infl_path: Path,
+        count_summaries: dict[str, dict[str, object]],
+        removed_urls_summary: dict[str, object],
+    ) -> dict[str, object]:
+        """Assemble the ``SUMMARY.yaml`` mapping of the stage."""
+        from polmorfex.pipeline.inflectional_segmentation.functions import (  # noqa: PLC0415
+            description,
+        )
+
+        out = self.opts.output_dir
+        return {
+            "stage": INFLECTIONAL_SEG_DIRNAME,
+            "description": description(),
+            "upstream_stage": inputs.upstream_summary(infl_path),
+            **self.discovered_sections(),
+            "stats": self.counters.stats_summary(self.tables),
+            "tables": {
+                **self.tables.summary_tables(out),
+                "prefixes": count_summaries["prefixes"],
+                "clitics": count_summaries["clitics"],
+                "endings": count_summaries["endings"],
+                "stems": count_summaries["stems"],
+            },
+            "deferred": self.tables.summary_deferred(out),
+            "linguistic": {
+                "reasons": self.counters.linguistic_reasons(),
+                **self.tables.summary_linguistic(out),
+            },
+            "removed": {
+                "urls": removed_urls_summary,
+            },
+        }
 
 
 @dataclass(frozen=True, slots=True)

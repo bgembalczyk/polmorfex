@@ -2217,7 +2217,7 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-52 — `ProcessingContext`
 
-- [ ] Rozszerzyć klasę `ProcessingContext` w
+- [x] Rozszerzyć klasę `ProcessingContext` w
   `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py`.
 
 Zależności — REF-51, REF-50, REF-31.

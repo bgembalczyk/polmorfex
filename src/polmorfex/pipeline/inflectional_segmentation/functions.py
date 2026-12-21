@@ -31,7 +31,6 @@ from polmorfex.core.paths import (
     DERIV_RELATION_FILES,
     DERIV_SEGMENTATION_FILES,
     IDENTITY_FORMS_FILENAME,
-    INFLECTIONAL_SEG_DIRNAME,
     INFLECTIONS_FILENAME,
     PREFIX_SEGMENTATIONS_FILENAME,
     PREFIX_SUFFIX_SEGMENTATIONS_FILENAME,
@@ -832,48 +831,6 @@ def iter_sorted_pairs(
         yield from sorted((*pairs, *citations))
 
 
-def inflection_summary(  # noqa: PLR0913
-    *,
-    out: Path,
-    infl_path: Path,
-    inputs: InflectionInputs,
-    prefixes: tuple[str, ...],
-    cond_clitics: tuple[str, ...],
-    person_clitics: tuple[str, ...],
-    tables: OutputTables,
-    counters: BuildCounters,
-    count_summaries: dict[str, dict[str, object]],
-    removed_urls_summary: dict[str, object],
-) -> dict[str, object]:
-    """Build the ``SUMMARY.yaml`` mapping of the stage."""
-    return {
-        "stage": INFLECTIONAL_SEG_DIRNAME,
-        "description": description(),
-        "upstream_stage": inputs.upstream_summary(infl_path),
-        "discovered_prefixes": list(prefixes),
-        "discovered_clitics": {
-            "conditional": list(cond_clitics),
-            "personal": list(person_clitics),
-        },
-        "stats": counters.stats_summary(tables),
-        "tables": {
-            **tables.summary_tables(out),
-            "prefixes": count_summaries["prefixes"],
-            "clitics": count_summaries["clitics"],
-            "endings": count_summaries["endings"],
-            "stems": count_summaries["stems"],
-        },
-        "deferred": tables.summary_deferred(out),
-        "linguistic": {
-            "reasons": counters.linguistic_reasons(),
-            **tables.summary_linguistic(out),
-        },
-        "removed": {
-            "urls": removed_urls_summary,
-        },
-    }
-
-
 def inflection_result(
     *,
     tables: OutputTables,
@@ -949,17 +906,8 @@ def segment_inflections(
         TsvSampling(public_sources, opts.non_alpha_sample_modulus),
     )
 
-    summary = inflection_summary(
-        out=out,
-        infl_path=infl_path,
-        inputs=inputs,
-        prefixes=ctx.prefixes,
-        cond_clitics=ctx.cond_clitics,
-        person_clitics=ctx.person_clitics,
-        tables=tables,
-        counters=counters,
-        count_summaries=count_summaries,
-        removed_urls_summary=removed_urls_summary,
+    summary = ctx.build_summary(
+        inputs, infl_path, count_summaries, removed_urls_summary
     )
     write_summary_yaml(summary_path, summary)
     return inflection_result(
