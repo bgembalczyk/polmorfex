@@ -2155,10 +2155,20 @@ Weryfikacja — `test_cli.py`, `test_run_manifest.py`, `test_stage_boundaries.py
 
 ### REF-50 — `InflectionInputs`
 
-- [ ] Rozszerzyć klasę `InflectionInputs` w
+- [x] Rozszerzyć klasę `InflectionInputs` w
   `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py`.
 
 Zależności — REF-31.
+
+Wykonano 2026-12-21. `load_inflection_inputs` przeniesiona jako
+`InflectionInputs.load` (classmethod z lokalnym importem funkcji
+etapu); sekcja `upstream_stage` z `inflection_summary` wydzielona
+do `InflectionInputs.upstream_summary(infl_path)` razem z odciskiem
+SHA-256 i licznikami par (w tym osobne pary cytowania nazw własnych).
+Wywołania w `segment_inflections` i podsumowaniu zaktualizowane,
+eksport `load_inflection_inputs` usunięty. Weryfikacja: `ruff check`,
+`ruff format`, `mypy --strict src tests`, `pytest` (396 passed) —
+bez błędów.
 
 - `load_inflection_inputs` (`functions.py:719`) ładuje Stage 02,
   paradygmaty, aktywne słowa i pary cytowania do 10 pól.

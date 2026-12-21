@@ -10,7 +10,6 @@ from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io import (
     TsvSampling,
     atomic_stage,
-    manifest_sha256,
     prepare_output_dir,
     read_columns,
     read_key_value_map,
@@ -38,7 +37,6 @@ from polmorfex.core.paths import (
     PREFIX_SEGMENTATIONS_FILENAME,
     PREFIX_SUFFIX_SEGMENTATIONS_FILENAME,
     PREFIXES_FILENAME,
-    PROPER_NAME_INFLECTIONS_FILENAME,
     STEMS_FILENAME,
     SUFFIX_SEGMENTATIONS_FILENAME,
 )
@@ -1051,61 +1049,6 @@ def description() -> str:
     )
 
 
-def load_inflection_inputs(
-    opts: InflectionalSegmentationOptions,
-) -> InflectionInputs:
-    """Load the Stage 02 inputs and build the citation pairs."""
-    relations = opts.word_relations_dir
-    pairs, tags_by_pair, pair_meta = load_tagged_pairs_with_meta(
-        relations / INFLECTIONS_FILENAME
-    )
-    proper_pairs, _, proper_pair_meta = load_tagged_pairs_with_meta(
-        relations / PROPER_NAME_INFLECTIONS_FILENAME,
-        include_tags=False,
-    )
-
-    paradigms: defaultdict[str, set[str]] = defaultdict(set)
-    active_words = load_active_deriv_words(relations)
-    for word, lemma, _ in pairs:
-        paradigms[lemma].add(word)
-        active_words.add(word)
-        active_words.add(lemma)
-    proper_paradigms = group_paradigms(
-        (w, lemma) for w, lemma, _ in proper_pairs
-    )
-
-    identity_pos, identity_sources, identity_rich = load_identity_forms(
-        relations
-    )
-    citation_pairs = [
-        (word, word, identity_sources.get((word,), 0))
-        for word in sorted(identity_pos)
-        if word in paradigms
-    ]
-    proper_citation_pairs = [
-        (word, word, identity_sources.get((word,), 0))
-        for word, pos in sorted(identity_pos.items())
-        if pos == "proper"
-        and word in proper_paradigms
-        and word not in paradigms
-    ]
-    return InflectionInputs(
-        pairs=pairs,
-        tags_by_pair=tags_by_pair,
-        proper_pairs=proper_pairs,
-        paradigms=paradigms,
-        proper_paradigms=proper_paradigms,
-        active_words=active_words,
-        identity_pos=identity_pos,
-        identity_sources=identity_sources,
-        citation_pairs=citation_pairs,
-        proper_citation_pairs=proper_citation_pairs,
-        pair_meta=pair_meta,
-        proper_pair_meta=proper_pair_meta,
-        identity_rich=identity_rich,
-    )
-
-
 def discover_inflection_rules(
     inputs: InflectionInputs,
     opts: InflectionalSegmentationOptions,
@@ -1300,15 +1243,7 @@ def inflection_summary(  # noqa: PLR0913
     return {
         "stage": INFLECTIONAL_SEG_DIRNAME,
         "description": description(),
-        "upstream_stage": {
-            "stage": "02_word_relations",
-            "file": str(infl_path),
-            "inflection_rows": len(inputs.pairs),
-            "proper_inflection_rows": len(inputs.proper_pairs),
-            "citation_rows": len(inputs.citation_pairs),
-            "proper_citation_rows": len(inputs.proper_citation_pairs),
-            "sha256": manifest_sha256(infl_path),
-        },
+        "upstream_stage": inputs.upstream_summary(infl_path),
         "discovered_prefixes": list(prefixes),
         "discovered_clitics": {
             "conditional": list(cond_clitics),
@@ -1402,7 +1337,7 @@ def segment_inflections(
     summary_path = prepare_output_dir(out)
     public_sources = public_source_mask(opts.sources_dir)
 
-    inputs = load_inflection_inputs(opts)
+    inputs = InflectionInputs.load(opts)
     infl_path = opts.word_relations_dir / INFLECTIONS_FILENAME
     counters = BuildCounters()
 

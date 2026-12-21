@@ -4,7 +4,11 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Literal
 
-from polmorfex.core.io import SampledTsvWriter, sample_path_of
+from polmorfex.core.io import (
+    SampledTsvWriter,
+    manifest_sha256,
+    sample_path_of,
+)
 from polmorfex.core.paths import (
     ADVERB_SEGMENTATIONS_FILENAME,
     DEFAULT_COMPOUNDS_DIR,
@@ -13,8 +17,10 @@ from polmorfex.core.paths import (
     DEFAULT_SOURCES_DIR,
     DEFAULT_WORD_RELATIONS_DIR,
     INFLECTION_SEGMENTATIONS_FILENAME,
+    INFLECTIONS_FILENAME,
     PROPAGATED_SEGMENTATIONS_FILENAME,
     PROPER_INFLECTION_SEGMENTATIONS_FILENAME,
+    PROPER_NAME_INFLECTIONS_FILENAME,
     TYPED_SEGMENTS_FILENAME,
     UNINFLECTED_WORDS_FILENAME,
 )
@@ -94,6 +100,83 @@ class InflectionInputs:
         default_factory=dict
     )
     identity_rich: dict[str, tuple[int, str]] = field(default_factory=dict)
+
+    @classmethod
+    def load(
+        cls,
+        opts: InflectionalSegmentationOptions,
+    ) -> InflectionInputs:
+        """Load the Stage 02 inputs and build the citation pairs."""
+        # Local import: the stage functions import this module at
+        # module level, so a top-level import would be circular.
+        from polmorfex.pipeline.inflectional_segmentation.functions import (  # noqa: PLC0415
+            group_paradigms,
+            load_active_deriv_words,
+            load_identity_forms,
+            load_tagged_pairs_with_meta,
+        )
+
+        relations = opts.word_relations_dir
+        pairs, tags_by_pair, pair_meta = load_tagged_pairs_with_meta(
+            relations / INFLECTIONS_FILENAME
+        )
+        proper_pairs, _, proper_pair_meta = load_tagged_pairs_with_meta(
+            relations / PROPER_NAME_INFLECTIONS_FILENAME,
+            include_tags=False,
+        )
+
+        paradigms: defaultdict[str, set[str]] = defaultdict(set)
+        active_words = load_active_deriv_words(relations)
+        for word, lemma, _ in pairs:
+            paradigms[lemma].add(word)
+            active_words.add(word)
+            active_words.add(lemma)
+        proper_paradigms = group_paradigms(
+            (w, lemma) for w, lemma, _ in proper_pairs
+        )
+
+        identity_pos, identity_sources, identity_rich = load_identity_forms(
+            relations
+        )
+        citation_pairs = [
+            (word, word, identity_sources.get((word,), 0))
+            for word in sorted(identity_pos)
+            if word in paradigms
+        ]
+        proper_citation_pairs = [
+            (word, word, identity_sources.get((word,), 0))
+            for word, pos in sorted(identity_pos.items())
+            if pos == "proper"
+            and word in proper_paradigms
+            and word not in paradigms
+        ]
+        return cls(
+            pairs=pairs,
+            tags_by_pair=tags_by_pair,
+            proper_pairs=proper_pairs,
+            paradigms=paradigms,
+            proper_paradigms=proper_paradigms,
+            active_words=active_words,
+            identity_pos=identity_pos,
+            identity_sources=identity_sources,
+            citation_pairs=citation_pairs,
+            proper_citation_pairs=proper_citation_pairs,
+            pair_meta=pair_meta,
+            proper_pair_meta=proper_pair_meta,
+            identity_rich=identity_rich,
+        )
+
+    def upstream_summary(self, infl_path: Path) -> dict[str, object]:
+        """Return the ``upstream_stage`` section of the summary."""
+        return {
+            "stage": "02_word_relations",
+            "file": str(infl_path),
+            "inflection_rows": len(self.pairs),
+            "proper_inflection_rows": len(self.proper_pairs),
+            "citation_rows": len(self.citation_pairs),
+            "proper_citation_rows": len(self.proper_citation_pairs),
+            "sha256": manifest_sha256(infl_path),
+        }
 
 
 @dataclass(slots=True)
