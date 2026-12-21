@@ -820,60 +820,6 @@ def discover_inflection_rules(
     return rules, proper_rules
 
 
-def build_contexts(
-    inputs: InflectionInputs,
-    opts: InflectionalSegmentationOptions,
-    tables: OutputTables,
-    counters: BuildCounters,
-) -> tuple[
-    ProcessingContext,
-    ProcessingContext,
-    tuple[str, ...],
-    tuple[str, ...],
-    tuple[str, ...],
-]:
-    """Build both contexts and the data used by the summary."""
-    base_cuts = load_base_cuts(opts.derivations_seg_dir, opts.compounds_dir)
-    lemma_spans, compounds = load_lemma_spans(
-        opts.derivations_seg_dir, opts.compounds_dir
-    )
-    rules, proper_rules = discover_inflection_rules(inputs, opts, base_cuts)
-    inputs.tags_by_pair.clear()
-    inputs.paradigms.clear()
-    inputs.proper_paradigms.clear()
-    ctx = ProcessingContext(
-        stems_by_lemma=rules.stems_by_lemma,
-        prefixes=rules.prefixes,
-        cond_clitics=rules.cond_clitics,
-        person_clitics=rules.person_clitics,
-        verb_buckets=rules.verb_buckets,
-        base_cuts=rules.base_cuts,
-        tables=tables,
-        counters=counters,
-        opts=opts,
-        lemma_spans=lemma_spans,
-        compounds=compounds,
-        pair_meta=inputs.pair_meta,
-        identity_rich=inputs.identity_rich,
-        identity_pos=inputs.identity_pos,
-    )
-    proper_ctx = ProcessingContext.for_proper_names(
-        stems_by_lemma=proper_rules.stems_by_lemma,
-        tables=tables,
-        counters=counters,
-        opts=opts,
-    )
-    proper_ctx.pair_meta = inputs.proper_pair_meta
-    proper_ctx.identity_rich = inputs.identity_rich
-    return (
-        ctx,
-        proper_ctx,
-        rules.prefixes,
-        rules.cond_clitics,
-        rules.person_clitics,
-    )
-
-
 def iter_sorted_pairs(
     pairs: Sequence[tuple[str, str, int]],
     citations: Sequence[tuple[str, str, int]],
@@ -884,40 +830,6 @@ def iter_sorted_pairs(
         yield from heapq.merge(pairs, citations)
     else:
         yield from sorted((*pairs, *citations))
-
-
-def process_all(
-    inputs: InflectionInputs,
-    ctx: ProcessingContext,
-    proper_ctx: ProcessingContext,
-) -> None:
-    """Run the three processing loops of the stage."""
-    rules = rules_from_context(ctx)
-    for word, lemma, mask in iter_sorted_pairs(
-        inputs.pairs, inputs.citation_pairs
-    ):
-        ctx.process_pair((word, lemma), mask, is_proper=False, rules=rules)
-    if ctx.tables.typed_segments is not None:
-        ctx.tables.typed_segments.mark_stream_boundary()
-    proper_rules = rules_from_context(proper_ctx)
-    for word, lemma, mask in iter_sorted_pairs(
-        inputs.proper_pairs, inputs.proper_citation_pairs
-    ):
-        proper_ctx.process_pair(
-            (word, lemma),
-            mask,
-            is_proper=True,
-            rules=proper_rules,
-        )
-    if ctx.tables.typed_segments is not None:
-        ctx.tables.typed_segments.mark_stream_boundary()
-    adj_by_stem = build_adj_stem_map(ctx.stems_by_lemma, inputs.identity_pos)
-    ctx.process_uninflected_identities(
-        inputs.identity_pos,
-        inputs.identity_sources,
-        inputs.active_words,
-        adj_by_stem,
-    )
 
 
 def inflection_summary(  # noqa: PLR0913
@@ -1022,10 +934,10 @@ def segment_inflections(
 
     with ExitStack() as stack:
         tables = OutputTables.open(stack, out, public_sources)
-        ctx, proper_ctx, prefixes, cond_clitics, person_clitics = (
-            build_contexts(inputs, opts, tables, counters)
+        ctx, proper_ctx = ProcessingContext.build(
+            inputs, opts, tables, counters
         )
-        process_all(inputs, ctx, proper_ctx)
+        ctx.process_all(inputs, proper_ctx)
 
     count_summaries = counters.write_count_tables(out, public_sources, opts)
     removed_urls_path = out / "removed" / "urls.tsv"
@@ -1041,9 +953,9 @@ def segment_inflections(
         out=out,
         infl_path=infl_path,
         inputs=inputs,
-        prefixes=prefixes,
-        cond_clitics=cond_clitics,
-        person_clitics=person_clitics,
+        prefixes=ctx.prefixes,
+        cond_clitics=ctx.cond_clitics,
+        person_clitics=ctx.person_clitics,
         tables=tables,
         counters=counters,
         count_summaries=count_summaries,

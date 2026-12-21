@@ -439,6 +439,102 @@ class ProcessingContext:
             opts=opts,
         )
 
+    @classmethod
+    def build(
+        cls,
+        inputs: InflectionInputs,
+        opts: InflectionalSegmentationOptions,
+        tables: OutputTables,
+        counters: BuildCounters,
+    ) -> tuple[ProcessingContext, ProcessingContext]:
+        """Build the regular and the proper-name contexts."""
+        from polmorfex.pipeline.inflectional_segmentation.functions import (  # noqa: PLC0415
+            discover_inflection_rules,
+            load_base_cuts,
+            load_lemma_spans,
+        )
+
+        base_cuts = load_base_cuts(
+            opts.derivations_seg_dir, opts.compounds_dir
+        )
+        lemma_spans, compounds = load_lemma_spans(
+            opts.derivations_seg_dir, opts.compounds_dir
+        )
+        rules, proper_rules = discover_inflection_rules(
+            inputs, opts, base_cuts
+        )
+        inputs.tags_by_pair.clear()
+        inputs.paradigms.clear()
+        inputs.proper_paradigms.clear()
+        ctx = cls(
+            stems_by_lemma=rules.stems_by_lemma,
+            prefixes=rules.prefixes,
+            cond_clitics=rules.cond_clitics,
+            person_clitics=rules.person_clitics,
+            verb_buckets=rules.verb_buckets,
+            base_cuts=rules.base_cuts,
+            tables=tables,
+            counters=counters,
+            opts=opts,
+            lemma_spans=lemma_spans,
+            compounds=compounds,
+            pair_meta=inputs.pair_meta,
+            identity_rich=inputs.identity_rich,
+            identity_pos=inputs.identity_pos,
+        )
+        proper_ctx = cls.for_proper_names(
+            stems_by_lemma=proper_rules.stems_by_lemma,
+            tables=tables,
+            counters=counters,
+            opts=opts,
+        )
+        proper_ctx.pair_meta = inputs.proper_pair_meta
+        proper_ctx.identity_rich = inputs.identity_rich
+        return ctx, proper_ctx
+
+    def process_all(
+        self,
+        inputs: InflectionInputs,
+        proper_ctx: ProcessingContext,
+    ) -> None:
+        """Run the three processing loops of the stage."""
+        from polmorfex.pipeline.inflectional_segmentation.functions import (  # noqa: PLC0415
+            build_adj_stem_map,
+            iter_sorted_pairs,
+            rules_from_context,
+        )
+
+        rules = rules_from_context(self)
+        for word, lemma, mask in iter_sorted_pairs(
+            inputs.pairs, inputs.citation_pairs
+        ):
+            self.process_pair(
+                (word, lemma), mask, is_proper=False, rules=rules
+            )
+        if self.tables.typed_segments is not None:
+            self.tables.typed_segments.mark_stream_boundary()
+        proper_rules = rules_from_context(proper_ctx)
+        for word, lemma, mask in iter_sorted_pairs(
+            inputs.proper_pairs, inputs.proper_citation_pairs
+        ):
+            proper_ctx.process_pair(
+                (word, lemma),
+                mask,
+                is_proper=True,
+                rules=proper_rules,
+            )
+        if self.tables.typed_segments is not None:
+            self.tables.typed_segments.mark_stream_boundary()
+        adj_by_stem = build_adj_stem_map(
+            self.stems_by_lemma, inputs.identity_pos
+        )
+        self.process_uninflected_identities(
+            inputs.identity_pos,
+            inputs.identity_sources,
+            inputs.active_words,
+            adj_by_stem,
+        )
+
     def write_propagated(
         self,
         pair: tuple[str, str],
