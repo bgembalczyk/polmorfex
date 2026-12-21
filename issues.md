@@ -1984,8 +1984,16 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-40 — `RecordContext`
 
-- [ ] Rozszerzyć klasę `RecordContext` w
+- [x] Rozszerzyć klasę `RecordContext` w
   `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+
+Wykonano 2026-12-21. Budowa kontekstu przeniesiona z
+`MorphRecorder._build_record_context` do fabryki klasowej
+`RecordContext.from_record(rec, public_sources)` (nadpisania
+`morphs`/`shown_mask` jako opcjonalne keyword-only); `MorphRecorder.record`
+przepięte do fabryki, internowanie, kolejność przykładów, maska
+publiczna i końcówka zerowa zachowane. Weryfikacja: `ruff check`,
+`ruff format`, `mypy --strict src tests`, `pytest` (397 passed).
 
 - `MorphRecorder._build_record_context`
   (`morph_recorder.py:40`) buduje 11 pól flag, przykładu

@@ -2,13 +2,16 @@
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
+from sys import intern
 from typing import TYPE_CHECKING
 
 from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.morphology import MORPH_SEPARATOR, ZERO_ENDING
-from polmorfex.core.source_flags import format_short_sources
+from polmorfex.core.source_flags import SourceFlag, format_short_sources
 from polmorfex.pipeline.morph_stats.constants import (
     DEFAULT_EXAMPLE_LIMIT,
+    DERIV_ONLY_SOURCES,
+    INFL_SOURCES,
     TOP_PATTERNS,
 )
 from polmorfex.pipeline.morph_stats.counters import (
@@ -150,6 +153,51 @@ class RecordContext:
     word_prefixes: list[str]
     word_suffixes: list[str]
     word_endings: list[str]
+
+    @classmethod
+    def from_record(
+        cls,
+        rec: WordRecord,
+        public_sources: int,
+        *,
+        morphs: str | None = None,
+        shown_mask: int | None = None,
+    ) -> RecordContext:
+        """Build the counting context from one word record."""
+        in_nkjp = bool(rec.source_mask & SourceFlag.NKJP1M)
+        word_prefixes: list[str] = []
+        word_suffixes: list[str] = []
+        word_endings: list[str] = []
+        for piece in rec.pieces:
+            if piece.role == "prefix":
+                word_prefixes.append(intern(piece.morph))
+            elif piece.role == "suffix":
+                word_suffixes.append(intern(piece.morph))
+            elif piece.role == "ending":
+                word_endings.append(intern(piece.morph))
+        if rec.zero_ending:
+            word_endings.append(ZERO_ENDING)
+        return cls(
+            rec=rec,
+            example=(
+                0 if in_nkjp else 1,
+                -rec.nkjp1m_freq,
+                len(rec.word),
+                rec.morphs_str() if morphs is None else morphs,
+                rec.shown_mask(public_sources)
+                if shown_mask is None
+                else shown_mask,
+            ),
+            in_nkjp=in_nkjp,
+            is_compound="compound" in rec.analysis_source,
+            is_adverb="adverb" in rec.analysis_source,
+            is_infl=rec.analysis_source in INFL_SOURCES,
+            is_deriv_only=rec.analysis_source in DERIV_ONLY_SOURCES,
+            is_uninflected=rec.analysis_source == "03d_uninflected",
+            word_prefixes=word_prefixes,
+            word_suffixes=word_suffixes,
+            word_endings=word_endings,
+        )
 
 
 @dataclass(slots=True)
