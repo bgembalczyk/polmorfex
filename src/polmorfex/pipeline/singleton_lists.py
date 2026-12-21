@@ -29,6 +29,7 @@ from polmorfex.pipeline.lifted_tables.functions import part
 from polmorfex.pipeline.lifted_tables.join import join_object
 from polmorfex.pipeline.lifted_tables.kaikki_keys import (
     KAIKKI_EN_ADMIN_CATEGORIES,
+    KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
     KAIKKI_EN_HEAD_TEMPLATE_ARGS,
     KAIKKI_EN_INFLECTION_TEMPLATE_ARGS,
     KAIKKI_EN_LEMMA_ONLY_COLUMNS,
@@ -42,6 +43,7 @@ from polmorfex.pipeline.lifted_tables.kaikki_keys import (
 from polmorfex.pipeline.lifted_tables.spread import spread_object
 
 if TYPE_CHECKING:
+    import re
     from collections.abc import Mapping, Sequence
 
 DEFERRED_DIRNAME = "deferred"
@@ -56,6 +58,7 @@ MAPPED_COLUMNS_KEY = "mapped_columns"
 SHAPE_CONSTANT_COLUMNS_KEY = "shape_constant_columns"
 DEDUPLICATED_ROWS_KEY = "deduplicated_rows"
 FILTERED_VALUES_KEY = "filtered_values"
+FILTERED_VALUE_PATTERNS_KEY = "filtered_value_patterns"
 UNIFORM_LISTS_KEY = "collapsed_uniform_lists"
 DEFER_REASON_COLUMN = "defer_reason"
 DEFER_COLUMNS_COLUMN = "defer_columns"
@@ -230,6 +233,14 @@ FILTERED_VALUES: dict[str, dict[str, tuple[str, ...]]] = {
     },
     "kaikki_plwiktionary": {
         "senses.categories.name": KAIKKI_PL_ADMIN_CATEGORIES,
+    },
+}
+
+# Regex patterns of technical/maintenance values stripped from JSON
+# list cells of active rows (deferred rows keep original values).
+FILTERED_VALUE_PATTERNS: dict[str, dict[str, tuple[str, ...]]] = {
+    "kaikki_enwiktionary": {
+        "senses.categories.name": KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
     },
 }
 
@@ -497,6 +508,21 @@ def filtered_values_for(
     }
 
 
+def filtered_value_patterns_for(
+    source: str, columns: Sequence[str]
+) -> dict[str, tuple[str, ...]]:
+    """Return configured stripped regex patterns for ``columns``."""
+    configured = FILTERED_VALUE_PATTERNS.get(source, {})
+    if not configured:
+        return {}
+    present = set(columns)
+    return {
+        name: patterns
+        for name, patterns in configured.items()
+        if name in present
+    }
+
+
 def uniform_list_columns_for(
     source: str, columns: Sequence[str]
 ) -> tuple[str, ...]:
@@ -600,34 +626,62 @@ def table_split_for(
     )
 
 
-def _strip_values(value: object, excluded: frozenset[str]) -> object:
-    """Recursively strip strings in ``excluded`` from nested lists."""
+def _is_excluded(
+    item: object,
+    excluded: frozenset[str],
+    patterns: tuple[re.Pattern[str], ...],
+) -> bool:
+    """Return whether ``item`` matches an exact value or pattern."""
+    if not isinstance(item, str):
+        return False
+    if item in excluded:
+        return True
+    return any(pat.match(item) is not None for pat in patterns)
+
+
+def _strip_values(
+    value: object,
+    excluded: frozenset[str],
+    patterns: tuple[re.Pattern[str], ...] = (),
+) -> object:
+    """Recursively strip excluded strings from nested lists."""
     if isinstance(value, list):
         return [
-            _strip_values(item, excluded)
+            _strip_values(item, excluded, patterns)
             for item in value
-            if not (isinstance(item, str) and item in excluded)
+            if not _is_excluded(item, excluded, patterns)
         ]
     return value
 
 
-def filter_cell_values(cell: str, excluded: frozenset[str]) -> str:
-    """Strip values in ``excluded`` from JSON list ``cell``."""
-    if not cell or not excluded:
+def filter_cell_values(
+    cell: str,
+    excluded: frozenset[str],
+    patterns: tuple[re.Pattern[str], ...] = (),
+) -> str:
+    """Strip excluded values and patterns from JSON list ``cell``."""
+    if not cell or (not excluded and not patterns):
         return cell
-    return json_text(_strip_values(json.loads(cell), excluded))
+    return json_text(_strip_values(json.loads(cell), excluded, patterns))
 
 
 def filter_row_values(
-    row: Mapping[str, str], filtered: Mapping[str, frozenset[str]]
+    row: Mapping[str, str],
+    filtered: Mapping[str, frozenset[str]],
+    patterns: Mapping[str, tuple[re.Pattern[str], ...]] | None = None,
 ) -> dict[str, str]:
-    """Strip configured values from matching cells of ``row``."""
-    if not filtered:
+    """Strip configured values and patterns from cells of ``row``."""
+    pattern_map = patterns or {}
+    if not filtered and not pattern_map:
         return dict(row)
     updated = dict(row)
-    for col, excluded in filtered.items():
+    for col in dict.fromkeys((*filtered, *pattern_map)):
         if col in updated:
-            updated[col] = filter_cell_values(updated[col], excluded)
+            updated[col] = filter_cell_values(
+                updated[col],
+                filtered.get(col, frozenset()),
+                pattern_map.get(col, ()),
+            )
     return updated
 
 

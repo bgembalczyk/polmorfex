@@ -1,6 +1,7 @@
 """Functions of the ``source_words`` stage."""
 
 import json
+import re
 import shutil
 import time
 from contextlib import ExitStack
@@ -73,6 +74,7 @@ from polmorfex.pipeline.singleton_lists import (
     DEDUPLICATED_ROWS_KEY,
     DEFER_METADATA_COLUMNS,
     DEFERRED_DIRNAME,
+    FILTERED_VALUE_PATTERNS_KEY,
     FILTERED_VALUES_KEY,
     MAPPED_COLUMNS_KEY,
     MISSING_REQUIRED_REASON,
@@ -97,6 +99,7 @@ from polmorfex.pipeline.singleton_lists import (
     filter_row_values,
     filter_unwrapped_labelled,
     filter_unwrapped_objects,
+    filtered_value_patterns_for,
     filtered_values_for,
     json_text,
     mapped_columns_for,
@@ -348,6 +351,7 @@ class TableWriters:
     mapped: dict[str, str]
     shape_constants: dict[str, ShapeConstantSpec]
     filtered_values: dict[str, frozenset[str]]
+    filtered_patterns: dict[str, tuple[re.Pattern[str], ...]]
     uniform_lists: tuple[str, ...]
     form_deferral: FormDeferralRule | None
     template_filters: tuple[TemplateFilterRule, ...]
@@ -407,8 +411,10 @@ class TableWriters:
         shape_cols = shape_constant_hits(processed, self.shape_constants)
         if shape_cols:
             return row, NON_CONSTANT_REASON, shape_cols
-        if self.filtered_values:
-            processed = filter_row_values(processed, self.filtered_values)
+        if self.filtered_values or self.filtered_patterns:
+            processed = filter_row_values(
+                processed, self.filtered_values, self.filtered_patterns
+            )
         return processed, "", ()
 
     def _columns_for(self, part: str) -> list[str]:
@@ -1046,6 +1052,22 @@ class TableWriters:
         }
         if part_filtered:
             summary[FILTERED_VALUES_KEY] = part_filtered
+        part_patterns = {
+            col: [pat.pattern for pat in pats]
+            for col, pats in self.filtered_patterns.items()
+            if col in part_cols_set
+        }
+        if part_patterns:
+            summary[FILTERED_VALUE_PATTERNS_KEY] = part_patterns
+        self._apply_collection_metadata(summary, part, part_cols_set)
+
+    def _apply_collection_metadata(
+        self,
+        summary: dict[str, Any],
+        part: str,
+        part_cols_set: set[str],
+    ) -> None:
+        """Attach uniform, template, dedup, dict, and companion meta."""
         part_uniform = [c for c in self.uniform_lists if c in part_cols_set]
         if part_uniform:
             summary[UNIFORM_LISTS_KEY] = part_uniform
@@ -1141,6 +1163,7 @@ def export_table(
     active_columns = drop_columns(kept_columns, companion_cols)
     required = required_columns_for(source, active_columns)
     filtered_values = filtered_values_for(source, active_columns)
+    filtered_patterns = filtered_value_patterns_for(source, active_columns)
     uniform_lists = uniform_list_columns_for(source, active_columns)
     form_deferral = form_deferral_rule_for(source, active_columns)
     template_filters = template_filters_for(source, active_columns)
@@ -1166,6 +1189,10 @@ def export_table(
         mapped=mapped,
         shape_constants=shape_constants,
         filtered_values={k: frozenset(v) for k, v in filtered_values.items()},
+        filtered_patterns={
+            k: tuple(re.compile(p) for p in pats)
+            for k, pats in filtered_patterns.items()
+        },
         uniform_lists=uniform_lists,
         form_deferral=form_deferral,
         template_filters=template_filters,

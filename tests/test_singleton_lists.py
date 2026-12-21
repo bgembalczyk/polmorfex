@@ -24,12 +24,17 @@ from polmorfex.pipeline.form_cleanup import (
     merge_deferred_forms,
     split_deferred_forms,
 )
+from polmorfex.pipeline.lifted_tables.kaikki_keys import (
+    KAIKKI_EN_ADMIN_CATEGORIES,
+    KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
+)
 from polmorfex.pipeline.singleton_lists import (
     AMBIGUOUS_MAPPED_REASON,
     CONSTANT_COLUMNS_KEY,
     DEDUPLICATED_ROWS_KEY,
     DEFER_COLUMNS_COLUMN,
     DEFER_REASON_COLUMN,
+    FILTERED_VALUE_PATTERNS_KEY,
     FILTERED_VALUES_KEY,
     MAPPED_COLUMNS_KEY,
     MISSING_REQUIRED_REASON,
@@ -1684,13 +1689,22 @@ def test_stage00b_kaikki_en_strips_admin_categories(tmp_path: Path) -> None:
     sources = tmp_path / "sources"
     write_manifest(sources, "kaikki_enwiktionary")
     admin_cats = [
+        {"name": "Pages using catfix", "kind": "other"},
         {"name": "Pages using etymon with no ID", "kind": "other"},
         {"name": "Pages with 1 entry", "kind": "other", "source": "w"},
+        {"name": "Pages with 5 entries", "kind": "other", "source": "w"},
         {"name": "Pages with entries", "kind": "other", "source": "w"},
+        {"name": "Pages with etymology trees", "kind": "other"},
+        {"name": "Pages with etymon", "kind": "other"},
         {
             "name": "Polish entries referencing missing etymons",
             "kind": "other",
         },
+        {
+            "name": "Polish entries with Template:pl-pr with extra",
+            "kind": "other",
+        },
+        {"name": "Polish entries with etymology texts", "kind": "other"},
         {
             "name": "Polish entries with incorrect language header",
             "kind": "other",
@@ -1698,6 +1712,10 @@ def test_stage00b_kaikki_en_strips_admin_categories(tmp_path: Path) -> None:
             "_dis": "50 50",
         },
         {"name": "Polish links with manual fragments", "kind": "other"},
+        {
+            "name": "Latin links with redundant target parameters",
+            "kind": "other",
+        },
         {
             "name": "Polish links with redundant alt parameters",
             "kind": "other",
@@ -1727,6 +1745,7 @@ def test_stage00b_kaikki_en_strips_admin_categories(tmp_path: Path) -> None:
                     "categories": [
                         *admin_cats,
                         {"name": "Polish nouns", "kind": "other"},
+                        {"name": "Greater Poland Polish", "kind": "other"},
                     ],
                 },
             ],
@@ -1773,16 +1792,10 @@ def test_stage00b_kaikki_en_strips_admin_categories(tmp_path: Path) -> None:
     ):
         assert skipped not in table["columns"]
     assert table[FILTERED_VALUES_KEY] == {
-        "senses.categories.name": [
-            "Pages using etymon with no ID",
-            "Pages with 1 entry",
-            "Pages with entries",
-            "Polish entries referencing missing etymons",
-            "Polish entries with incorrect language header",
-            "Polish links with manual fragments",
-            "Polish links with redundant alt parameters",
-            "Polish links with redundant wikilinks",
-        ]
+        "senses.categories.name": list(KAIKKI_EN_ADMIN_CATEGORIES),
+    }
+    assert table[FILTERED_VALUE_PATTERNS_KEY] == {
+        "senses.categories.name": list(KAIKKI_EN_ADMIN_CATEGORY_PATTERNS),
     }
     lines = (
         (out / "kaikki_enwiktionary" / "records.tsv")
@@ -1792,7 +1805,10 @@ def test_stage00b_kaikki_en_strips_admin_categories(tmp_path: Path) -> None:
     hdr = lines[0].split("\t")
     rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
     assert rows[0]["senses.categories.name"] == "[]"
-    assert rows[1]["senses.categories.name"] == '["Polish nouns"]'
+    assert (
+        rows[1]["senses.categories.name"]
+        == '["Polish nouns","Greater Poland Polish"]'
+    )
     d_lines = (
         (out / "deferred" / "kaikki_enwiktionary" / "records.tsv")
         .read_text("utf-8")
@@ -1811,7 +1827,10 @@ def test_stage00b_kaikki_en_strips_admin_categories(tmp_path: Path) -> None:
     )
     assert json.loads(read_back[0].cells["senses"])[0]["categories"] == []
     senses_kot = json.loads(read_back[1].cells["senses"])
-    assert senses_kot[0]["categories"] == [{"name": "Polish nouns"}]
+    assert senses_kot[0]["categories"] == [
+        {"name": "Polish nouns"},
+        {"name": "Greater Poland Polish"},
+    ]
 
 
 def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:

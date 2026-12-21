@@ -584,14 +584,32 @@ KAIKKI_EN_REQUIRED_COLUMNS: tuple[str, ...] = (
 # Technical Wiktionary maintenance categories stripped from active
 # ``senses.categories.name`` cells in Stage 00b.
 KAIKKI_EN_ADMIN_CATEGORIES: tuple[str, ...] = (
+    "Entries with collapsible category lists for nonexistent categories",
+    "Pages linking to anchors not found in Appendix:Glossary",
+    "Pages using catfix",
     "Pages using etymon with no ID",
     "Pages with 1 entry",
     "Pages with entries",
+    "Pages with etymology trees",
+    "Pages with etymon",
+    "Polish entries referencing ambiguous etymons",
     "Polish entries referencing missing etymons",
-    "Polish entries with incorrect language header",
-    "Polish links with manual fragments",
-    "Polish links with redundant alt parameters",
-    "Polish links with redundant wikilinks",
+    "Polish entries referencing pages with multiple etymons missing IDs",
+    "Polish entries with etymology texts",
+    "Polish entries with etymology trees",
+    "Polish entries with etymon",
+    "Quotations using quoted-in parameter",
+)
+# Regex patterns matching technical Wiktionary maintenance categories
+# stripped from active ``senses.categories.name`` cells in Stage 00b.
+KAIKKI_EN_ADMIN_CATEGORY_PATTERNS: tuple[str, ...] = (
+    r"^Pages with \d+ entries$",
+    r"^.+ entries with incorrect language header$",
+    r"^.+ entries with Template:.+$",
+    (
+        r"^.+ links with (?:manual fragments"
+        r"|redundant (?:alt|target) parameters|redundant wikilinks)$"
+    ),
 )
 # Columns that are always empty in Kaikki EN inflected-form entries
 # and omitted from the split ``inflected_forms`` table.
