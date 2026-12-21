@@ -27,6 +27,19 @@ from polmorfex.core.paths import (
     UNINFLECTED_WORDS_FILENAME,
     WORD_MORPHS_FILENAME,
 )
+from polmorfex.pipeline.constants import (
+    ANALYSIS_COMPOUND,
+    ANALYSIS_INFLECTION,
+    ANALYSIS_NO_CUT,
+    ANALYSIS_PREFIX,
+    ANALYSIS_PREFIX_SUFFIX,
+    ANALYSIS_PROPAGATED_COMPOUND,
+    ANALYSIS_PROPAGATED_PREFIX,
+    ANALYSIS_PROPAGATED_PREFIX_SUFFIX,
+    ANALYSIS_PROPAGATED_SUFFIX,
+    ANALYSIS_PROPER_INFLECTION,
+    ANALYSIS_SUFFIX,
+)
 from polmorfex.pipeline.morph_inventory.constants import (
     DEFAULT_STEM_SAMPLE_MODULUS,
     DEFAULT_WORD_SAMPLE_MODULUS,
@@ -117,7 +130,7 @@ class InflSegRow:
             )
         if proper:
             pieces.append(MorphPiece(morph=self.stem, role="stem"))
-            analysis_source = "03d_proper_inflection"
+            analysis_source = ANALYSIS_PROPER_INFLECTION
         else:
             spans = ctx.lemma_spans.get(self.lemma)
             if spans is not None:
@@ -126,7 +139,7 @@ class InflSegRow:
                 pieces.extend(clipped)
             else:
                 pieces.append(MorphPiece(morph=self.stem, role="stem"))
-                analysis_source = "03d_inflection"
+                analysis_source = ANALYSIS_INFLECTION
         if self.separator:
             pieces.append(MorphPiece(morph=self.separator, role="separator"))
         if self.ending:
@@ -315,18 +328,18 @@ class UpstreamContext:
     ) -> str:
         """Return the analysis source of a propagated inflection."""
         if len(clipped) <= 1:
-            return "03d_inflection"
+            return ANALYSIS_INFLECTION
         if lemma in self.compounds and any(
             piece.role == "interfix" for piece in clipped
         ):
-            return "03d_propagated_compound"
+            return ANALYSIS_PROPAGATED_COMPOUND
         has_prefix = any(piece.role == "prefix" for piece in clipped)
         has_suffix = any(piece.role == "suffix" for piece in clipped)
         if has_prefix and has_suffix:
-            return "03d_propagated_prefix_suffix"
+            return ANALYSIS_PROPAGATED_PREFIX_SUFFIX
         if has_prefix:
-            return "03d_propagated_prefix"
-        return "03d_propagated_suffix"
+            return ANALYSIS_PROPAGATED_PREFIX
+        return ANALYSIS_PROPAGATED_SUFFIX
 
     def check_lemma(self, row: InflSegRow, *, proper: bool) -> None:
         """Count the rows of lemmas that Stage 03a does not list."""
@@ -520,19 +533,19 @@ class UpstreamContext:
         for word in words:
             spans = self.lemma_spans.get(word)
             if word in self.compounds and spans is not None:
-                analysis_source = "03c_compound"
+                analysis_source = ANALYSIS_COMPOUND
                 pieces = tuple(clip_spans(word, spans, propagated=False))
             elif word in self.deriv_splits.prefix_suffix and spans is not None:
-                analysis_source = "03b_prefix_suffix"
+                analysis_source = ANALYSIS_PREFIX_SUFFIX
                 pieces = tuple(clip_spans(word, spans, propagated=False))
             elif word in self.deriv_splits.prefix and spans is not None:
-                analysis_source = "03b_prefix"
+                analysis_source = ANALYSIS_PREFIX
                 pieces = tuple(clip_spans(word, spans, propagated=False))
             elif word in self.deriv_splits.suffix and spans is not None:
-                analysis_source = "03b_suffix"
+                analysis_source = ANALYSIS_SUFFIX
                 pieces = tuple(clip_spans(word, spans, propagated=False))
             else:
-                analysis_source = "03b_no_cut"
+                analysis_source = ANALYSIS_NO_CUT
                 pieces = (MorphPiece(morph=word, role="stem"),)
 
             id_mask, _, freq, tags = self.identity_meta.get(word, EMPTY_ID)

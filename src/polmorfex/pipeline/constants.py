@@ -23,6 +23,21 @@ STAGES: tuple[str, ...] = (
     "04",
 )
 
+# Analysis-source identifiers of segmentation records
+# (Stages 03b--03d), shared by the morph inventory producer and the
+# morphology statistics classification.
+ANALYSIS_PREFIX = "03b_prefix"
+ANALYSIS_SUFFIX = "03b_suffix"
+ANALYSIS_PREFIX_SUFFIX = "03b_prefix_suffix"
+ANALYSIS_NO_CUT = "03b_no_cut"
+ANALYSIS_COMPOUND = "03c_compound"
+ANALYSIS_INFLECTION = "03d_inflection"
+ANALYSIS_PROPER_INFLECTION = "03d_proper_inflection"
+ANALYSIS_PROPAGATED_COMPOUND = "03d_propagated_compound"
+ANALYSIS_PROPAGATED_PREFIX = "03d_propagated_prefix"
+ANALYSIS_PROPAGATED_SUFFIX = "03d_propagated_suffix"
+ANALYSIS_PROPAGATED_PREFIX_SUFFIX = "03d_propagated_prefix_suffix"
+
 PREFIX_TABLE, SUFFIX_TABLE, PREFIX_SUFFIX_TABLE = DERIV_SEGMENTATION_FILES
 
 COMPOUND_COLUMNS = ["word", "before", "chain", "after", "stems"]

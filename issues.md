@@ -3080,7 +3080,7 @@ reguły metadanych nazw pospolitych.
 
 ### REF-142 — wspólne identyfikatory rodzajów segmentacji
 
-- [ ] Przenieść wspólne nazwy `analysis_source` do
+- [x] Przenieść wspólne nazwy `analysis_source` do
   `pipeline/constants.py` i używać ich w `morph_inventory` oraz
   `morph_stats`.
 

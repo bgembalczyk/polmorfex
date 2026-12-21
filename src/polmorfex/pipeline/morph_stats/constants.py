@@ -1,5 +1,19 @@
 """Constants of the ``morph_stats`` stage."""
 
+from polmorfex.pipeline.constants import (
+    ANALYSIS_COMPOUND,
+    ANALYSIS_INFLECTION,
+    ANALYSIS_NO_CUT,
+    ANALYSIS_PREFIX,
+    ANALYSIS_PREFIX_SUFFIX,
+    ANALYSIS_PROPAGATED_COMPOUND,
+    ANALYSIS_PROPAGATED_PREFIX,
+    ANALYSIS_PROPAGATED_PREFIX_SUFFIX,
+    ANALYSIS_PROPAGATED_SUFFIX,
+    ANALYSIS_PROPER_INFLECTION,
+    ANALYSIS_SUFFIX,
+)
+
 DEFAULT_EXAMPLE_LIMIT = 5
 
 
@@ -169,22 +183,22 @@ MORPH_ROLES_COLUMNS = [
 
 INFL_SOURCES = frozenset(
     {
-        "03d_inflection",
-        "03d_proper_inflection",
-        "03d_propagated_prefix",
-        "03d_propagated_suffix",
-        "03d_propagated_prefix_suffix",
-        "03d_propagated_compound",
+        ANALYSIS_INFLECTION,
+        ANALYSIS_PROPER_INFLECTION,
+        ANALYSIS_PROPAGATED_PREFIX,
+        ANALYSIS_PROPAGATED_SUFFIX,
+        ANALYSIS_PROPAGATED_PREFIX_SUFFIX,
+        ANALYSIS_PROPAGATED_COMPOUND,
     }
 )
 
 
 DERIV_ONLY_SOURCES = frozenset(
     {
-        "03c_compound",
-        "03b_prefix",
-        "03b_suffix",
-        "03b_prefix_suffix",
-        "03b_no_cut",
+        ANALYSIS_COMPOUND,
+        ANALYSIS_PREFIX,
+        ANALYSIS_SUFFIX,
+        ANALYSIS_PREFIX_SUFFIX,
+        ANALYSIS_NO_CUT,
     }
 )
