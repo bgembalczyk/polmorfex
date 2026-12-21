@@ -284,13 +284,7 @@ class MorphTableWriter:
                 "\t".join(
                     (
                         morph,
-                        str(st.total_words),
-                        str(st.citation_words),
-                        str(st.inflected_words),
-                        str(len(st.lemmas)),
-                        str(len(st.stems)),
-                        str(st.prefixed_words),
-                        format_counter(st.gram_classes),
+                        *st.count_columns(),
                         *st.usage_columns(),
                         is_lemma,
                         other,

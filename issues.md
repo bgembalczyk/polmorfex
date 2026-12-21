@@ -2769,8 +2769,11 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-79 — `EndingStats`
 
-- [ ] Rozszerzyć klasę `EndingStats` w
-  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+- [x] Rozszerzyć klasę `EndingStats` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`
+  (`record_occurrence(rctx, *, stem)` na bazie `record_common` przejęła
+  aktualizację pól z `MorphRecorder._record_ending_occurrence`, które
+  zostało przepięte na metodę; `_write_endings` używa `count_columns`).
 
 Zależności — REF-40, REF-84.
 

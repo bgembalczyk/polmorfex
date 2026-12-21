@@ -4,7 +4,6 @@ from sys import intern
 from typing import TYPE_CHECKING
 
 from polmorfex.core.morphology import ZERO_ENDING
-from polmorfex.pipeline.morph_stats.counters import add_gram_classes
 from polmorfex.pipeline.morph_stats.dataclasses import RecordContext
 
 if TYPE_CHECKING:
@@ -135,18 +134,7 @@ class MorphRecorder:
         stem: str | None,
         rctx: RecordContext,
     ) -> None:
-        rec = rctx.rec
-        st = self.stats.endings[ending]
-        st.record_common(rctx)
-        if rec.is_citation:
-            st.citation_words += 1
-        else:
-            st.inflected_words += 1
-        if stem is not None:
-            st.stems.add(stem)
-        if rec.has_infl_prefix:
-            st.prefixed_words += 1
-        add_gram_classes(st.gram_classes, rec.tags)
+        self.stats.endings[ending].record_occurrence(rctx, stem=stem)
 
     def _record_stem(
         self,
