@@ -2674,8 +2674,10 @@ Weryfikacja — `test_words.py`, `test_public_projection.py`, oba silniki agrega
 
 ### REF-93 — `TsvSampling`
 
-- [ ] Rozszerzyć klasę `TsvSampling` w
+- [x] Rozszerzyć klasę `TsvSampling` w
   `src/polmorfex/core/io/tsv_sampling.py`.
+  (`TsvSampling.includes(values)` przejmuje klucz i decyzję
+  canary; maski, stałe i ograniczanie próbki bez zmian.)
 
 - W `core/io/table_writers.py:20`, `write_tsv_summary`
   korzysta z czterech pól polityki próbkowania.
