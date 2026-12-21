@@ -673,27 +673,10 @@ def build_morph_inventory(
     }
     write_summary_yaml(summary_path, summary)
 
-    return MorphInventoryResult(
-        word_morphs_path=out / WORD_MORPHS_FILENAME,
-        prefixes_path=out / "prefixes.tsv",
-        suffixes_path=out / "suffixes.tsv",
-        interfixes_path=out / "interfixes.tsv",
-        separators_path=out / "separators.tsv",
-        clitics_path=out / "clitics.tsv",
-        endings_path=out / "endings.tsv",
-        stems_path=out / "stems.tsv",
-        morph_roles_path=out / "morph_roles.tsv",
-        summary_path=summary_path,
-        word_rows=collector.coverage.total_rows,
-        unique_words=collector.coverage.unique_words,
-        dual_analysis_words=collector.coverage.dual_analysis_words,
-        prefixes=len(collector.stats.prefixes),
-        suffixes=len(collector.stats.suffixes),
-        interfixes=len(collector.stats.interfixes),
-        separators=len(collector.stats.separators),
-        clitics=len(collector.stats.clitics),
-        endings=len(collector.stats.endings),
-        stems=len(collector.stats.stems),
-        multi_role_morphs=written.multi_role_morphs,
-        elapsed_seconds=round(time.perf_counter() - t0, 2),
+    return MorphInventoryResult.from_run(
+        out,
+        summary_path,
+        collector,
+        written,
+        round(time.perf_counter() - t0, 2),
     )

@@ -2624,8 +2624,20 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-88 — `MorphInventoryResult`
 
-- [ ] Rozszerzyć klasę `MorphInventoryResult` w
+- [x] Rozszerzyć klasę `MorphInventoryResult` w
   `src/polmorfex/pipeline/morph_inventory/dataclasses.py`.
+
+Wykonano 2026-12-21. Składanie 22-polowego wyniku przeniesione
+do fabryki `MorphInventoryResult.from_run`, korzystającej z gotowych
+pól `MorphCollector` (`coverage`, `stats`) oraz
+`WrittenMorphTables.multi_role_morphs`; `build_morph_inventory`
+przepięty na wywołanie fabryki z `out`, `summary_path`, kolektorem,
+zapisanymi tabelami i czasem (`round(..., 2)`). Pola wyniku,
+ścieżki, kolejność sekcji SUMMARY.yaml i zawartość porównania
+ręcznych segmentacji bez zmian. REF-87 nierozwiązane, więc fabryka
+korzysta z istniejących pól `WrittenMorphTables`. Weryfikacja:
+`ruff check`, `ruff format`, `mypy --strict src tests`,
+`pytest` (406 passed).
 
 Zależności — REF-39, REF-85; REF-87 jeżeli zadanie zostanie wykonane.
 

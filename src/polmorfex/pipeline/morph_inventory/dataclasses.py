@@ -25,6 +25,7 @@ from polmorfex.core.paths import (
     PROPER_INFLECTION_SEGMENTATIONS_FILENAME,
     PROPER_NAME_INFLECTIONS_FILENAME,
     UNINFLECTED_WORDS_FILENAME,
+    WORD_MORPHS_FILENAME,
 )
 from polmorfex.pipeline.morph_inventory.constants import (
     DEFAULT_STEM_SAMPLE_MODULUS,
@@ -33,7 +34,12 @@ from polmorfex.pipeline.morph_inventory.constants import (
     EMPTY_INFL,
     EXAMPLE_LIMIT,
 )
-from polmorfex.pipeline.morph_stats import MorphPiece, WordRecord, clip_spans
+from polmorfex.pipeline.morph_stats import (
+    MorphCollector,
+    MorphPiece,
+    WordRecord,
+    clip_spans,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -43,6 +49,7 @@ if TYPE_CHECKING:
         DerivationalSplits,
         DerivPosIndex,
         TypedSpan,
+        WrittenMorphTables,
     )
     from polmorfex.pipeline.types import IdentityMeta
 
@@ -176,6 +183,45 @@ class MorphInventoryResult:
     stems: int
     multi_role_morphs: int
     elapsed_seconds: float
+
+    @classmethod
+    def from_run(
+        cls,
+        output_dir: Path,
+        summary_path: Path,
+        collector: MorphCollector,
+        written: WrittenMorphTables,
+        elapsed_seconds: float,
+    ) -> MorphInventoryResult:
+        """Assemble the stage result from a completed run.
+
+        Reads the counters and table sizes from the ``collector``
+        and the multi-role count from the ``written`` tables.
+        """
+        return cls(
+            word_morphs_path=output_dir / WORD_MORPHS_FILENAME,
+            prefixes_path=output_dir / "prefixes.tsv",
+            suffixes_path=output_dir / "suffixes.tsv",
+            interfixes_path=output_dir / "interfixes.tsv",
+            separators_path=output_dir / "separators.tsv",
+            clitics_path=output_dir / "clitics.tsv",
+            endings_path=output_dir / "endings.tsv",
+            stems_path=output_dir / "stems.tsv",
+            morph_roles_path=output_dir / "morph_roles.tsv",
+            summary_path=summary_path,
+            word_rows=collector.coverage.total_rows,
+            unique_words=collector.coverage.unique_words,
+            dual_analysis_words=collector.coverage.dual_analysis_words,
+            prefixes=len(collector.stats.prefixes),
+            suffixes=len(collector.stats.suffixes),
+            interfixes=len(collector.stats.interfixes),
+            separators=len(collector.stats.separators),
+            clitics=len(collector.stats.clitics),
+            endings=len(collector.stats.endings),
+            stems=len(collector.stats.stems),
+            multi_role_morphs=written.multi_role_morphs,
+            elapsed_seconds=elapsed_seconds,
+        )
 
 
 @dataclass(slots=True)
