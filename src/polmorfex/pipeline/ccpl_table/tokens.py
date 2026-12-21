@@ -1,7 +1,7 @@
 """Token functions of the ``ccpl_table`` stage."""
 
 import json
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from polmorfex.pipeline.ccpl_table.constants import (
     CONTENT_COLUMNS,
@@ -12,6 +12,9 @@ from polmorfex.pipeline.ccpl_table.constants import (
     TOKEN_KEYS,
 )
 from polmorfex.pipeline.ccpl_table.functions import check
+
+if TYPE_CHECKING:
+    from polmorfex.pipeline.types import Row
 
 
 def blank(value: object) -> bool:
@@ -80,7 +83,7 @@ def split_token(token: dict[str, Any]) -> dict[str, Any]:
     return columns
 
 
-def build_token(cells: dict[str, str]) -> dict[str, Any]:
+def build_token(cells: Row) -> dict[str, Any]:
     """Return the token that the cells of a row of tokens hold."""
     value = {name: json.loads(cells[name]) for name in CONTENT_COLUMNS}
     orth: dict[str, Any] = {"tag": "orth"}

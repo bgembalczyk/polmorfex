@@ -7,6 +7,8 @@ if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
     from pathlib import Path
 
+    from polmorfex.pipeline.types import Row
+
 
 @dataclass(frozen=True, slots=True)
 class Record:
@@ -15,7 +17,7 @@ class Record:
     file: str
     table: str
     number: int
-    cells: dict[str, str]
+    cells: Row
 
     def values_for(self, columns: Sequence[str]) -> tuple[str, ...]:
         """Return the cells of this record for ``columns``."""

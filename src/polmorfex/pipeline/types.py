@@ -91,7 +91,7 @@ type RowAdapter = Callable[[Row], Iterator[Entry]]
 
 # Lifted tables types
 type Keys = dict[str, tuple[str, ...]]
-type Splitter = Callable[[dict[str, str]], dict[str, str]]
+type Splitter = Callable[[Row], Row]
 
 
 # Word extraction types

@@ -33,6 +33,8 @@ from polmorfex.pipeline.ccpl_table.constants import (
 if TYPE_CHECKING:
     import re
 
+    from polmorfex.pipeline.types import Row
+
 
 def json_text(value: object) -> str:
     """Return ``value`` as compact JSON text."""
@@ -370,8 +372,8 @@ def recover_tokens(raw_xml: str) -> list[Found]:
 
 
 def fill_row(
-    row: dict[str, str], tokens: list[dict[str, Any]], follows: list[int]
-) -> dict[str, str]:
+    row: Row, tokens: list[dict[str, Any]], follows: list[int]
+) -> Row:
     """Put ``tokens`` and the numbers of the ``ns`` in ``row``."""
     for name in TOKEN_COLUMNS:
         if tokens:
@@ -380,7 +382,7 @@ def fill_row(
     return row
 
 
-def fill(row: dict[str, str], found: list[Found]) -> dict[str, str]:
+def fill(row: Row, found: list[Found]) -> Row:
     """Put the recovered tokens of a broken document in ``row``."""
     return fill_row(
         row,
@@ -389,7 +391,7 @@ def fill(row: dict[str, str], found: list[Found]) -> dict[str, str]:
     )
 
 
-def split_record(cells: dict[str, str]) -> dict[str, str]:
+def split_record(cells: Row) -> Row:
     """Spread the record of one Stage 00a CCPL row over the columns.
 
     ``ns`` lists, for each ``ns`` element, the number (from 0) of the

@@ -3208,7 +3208,7 @@ etapu 04 i pozostaje osobnym aliasem. Sprawdzić zgodność schematu Arrow.
 
 ### REF-149 — konsekwentne wykorzystanie `Row` i `Splitter`
 
-- [ ] Zdefiniować `Splitter` jako `Callable[[Row], Row]` i stosować
+- [x] Zdefiniować `Splitter` jako `Callable[[Row], Row]` i stosować
   oba aliasy z `pipeline/types.py` w przetwarzaniu wierszy tabel.
 
 `Row = dict[str, str]` powtarza się w adnotacjach `lifted_tables`,
@@ -3218,6 +3218,17 @@ etapu 04 i pozostaje osobnym aliasem. Sprawdzić zgodność schematu Arrow.
 wiersze tabel. Sprawdzić poszczególne użycia `dict[str, str]` i zachować
 jawne typy słowników reprezentujących inne mapowania (np. lematy, hasze
 lub identyfikatory). Po zmianie sprawdzić pełny przepływ 00b–00c.
+
+Wykonano 2026-12-21: `Splitter = Callable[[Row], Row]` w
+`pipeline/types.py`; aliasy `Row`/`Splitter` użyto w `lifted_tables`
+(lift, join, spread), `source_words` (reshape, functions),
+`word_extraction` (dataclasses), `token_rows` i `ccpl_table` (fill,
+fill_row, split_record, build_token). `Reshape.splitter` ma typ
+`Callable[[str], Splitter]`, bo fabryka z registry przyjmuje ścieżkę
+tabeli. Jawne `dict[str, str]` pozostawiono dla mapowań innych niż
+wiersze (lematy, hasze, identyfikatory, cechy, zakresy). Weryfikacja:
+`ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`
+(407 testów) — bez błędów; przepływu 00b–00c nie uruchamiano (zakaz).
 
 ### REF-150 — wspólny alias `RichParser`
 
