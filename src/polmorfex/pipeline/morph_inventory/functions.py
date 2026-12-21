@@ -2,7 +2,7 @@
 
 import heapq
 import time
-from collections import defaultdict, deque
+from collections import defaultdict
 from contextlib import ExitStack
 from typing import TYPE_CHECKING
 
@@ -80,11 +80,9 @@ if TYPE_CHECKING:
     )
 from polmorfex.pipeline.morph_inventory.constants import (
     EMPTY_ID,
-    EMPTY_INFL,
     WORD_MORPHS_COLUMNS,
 )
 from polmorfex.pipeline.morph_inventory.dataclasses import (
-    InflSegRow,
     MorphInventoryOptions,
     MorphInventoryResult,
     StreamAudit,
@@ -336,148 +334,6 @@ def iter_relation_infl_meta(
         freq = int(row[flag_end]) if has_rich and row[flag_end] else 0
         tags = clean_tags(row[flag_end + 1]) if has_rich else ""
         yield (row[0], row[1]), (mask, freq, tags)
-
-
-def iter_inflection_stream(
-    word_relations_dir: Path,
-    inflections_seg_dir: Path,
-    ctx: UpstreamContext,
-    *,
-    proper: bool,
-) -> Iterator[WordRecord]:
-    """Yield the word records of the inflection tables."""
-    seg_name = (
-        PROPER_INFLECTION_SEGMENTATIONS_FILENAME
-        if proper
-        else INFLECTION_SEGMENTATIONS_FILENAME
-    )
-    rel_name = (
-        PROPER_NAME_INFLECTIONS_FILENAME if proper else INFLECTIONS_FILENAME
-    )
-    path = inflections_seg_dir / seg_name
-    if not path.is_file():
-        return
-    infl_iter = require_order(
-        iter_relation_infl_meta(word_relations_dir / rel_name),
-        lambda item: item[0],
-        rel_name,
-    )
-    current_infl = next(infl_iter, None)
-    missing = (
-        "missing_proper_inflection_row"
-        if proper
-        else ("missing_inflection_row")
-    )
-
-    rows = require_order(
-        InflSegRow.from_table(path),
-        lambda row: (row.word, row.lemma),
-        seg_name,
-    )
-    for row in rows:
-        is_citation = row.word == row.lemma
-        facts: list[int] = []
-        ctx.check_lemma(row, proper=proper)
-        if is_citation:
-            id_mask, _, freq, tags = ctx.identity_meta.get(row.word, EMPTY_ID)
-            if id_mask:
-                facts.append(id_mask)
-            mask = (
-                id_mask
-                if proper
-                else id_mask | ctx.deriv_sources.get(row.word, 0)
-            )
-        else:
-            key = (row.word, row.lemma)
-            while current_infl is not None and current_infl[0] < key:
-                current_infl = next(infl_iter, None)
-            found = current_infl is not None and current_infl[0] == key
-            if not found:
-                ctx.audit.note(missing, f"{row.word}/{row.lemma}")
-            mask, freq, tags = (
-                current_infl[1]
-                if current_infl is not None and found
-                else EMPTY_INFL
-            )
-            if mask:
-                facts.append(mask)
-        if not proper and row.lemma in ctx.lemma_spans:
-            facts.append(ctx.cut_masks.get(row.lemma, 0))
-
-        pieces, analysis_source = row.assemble_pieces(ctx, proper=proper)
-        yield WordRecord(
-            word=row.word,
-            base_lemma=row.lemma,
-            pieces=pieces,
-            analysis_source=analysis_source,
-            is_citation=is_citation,
-            pos="proper" if proper else ctx.lookup_pos(row.word, row.lemma),
-            source_mask=mask,
-            nkjp1m_freq=freq,
-            tags=tags,
-            zero_ending=not row.ending,
-            has_infl_prefix=bool(row.prefix),
-            facts=tuple(facts),
-        )
-    # What the join did not need must still be in order.
-    deque(infl_iter, maxlen=0)
-
-
-def iter_adverbs(
-    inflections_seg_dir: Path,
-    ctx: UpstreamContext,
-) -> Iterator[WordRecord]:
-    """Yield the word records of the adverb segmentations."""
-    path = inflections_seg_dir / ADVERB_SEGMENTATIONS_FILENAME
-    if not path.is_file():
-        return
-    for word, base_adj, prefix, stem, suffix in read_columns(
-        path, ("word", "base_adj", "prefix", "stem", "suffix")
-    ):
-        pieces: list[MorphPiece] = []
-        if prefix:
-            pieces.append(
-                MorphPiece(morph=prefix, role="prefix", origin="inflectional")
-            )
-        spans = ctx.lemma_spans.get(base_adj)
-        if spans is not None:
-            clipped = clip_spans(stem, spans, propagated=True)
-            analysis_source = (
-                "03d_adverb_propagated" if len(clipped) > 1 else "03d_adverb"
-            )
-            pieces.extend(clipped)
-        else:
-            pieces.append(MorphPiece(morph=stem, role="stem"))
-            analysis_source = "03d_adverb"
-        pieces.append(
-            MorphPiece(
-                morph=suffix,
-                role="suffix",
-                origin="adverbial",
-                canonical=suffix,
-            )
-        )
-        id_mask, id_pos, freq, tags = ctx.identity_meta.get(word, EMPTY_ID)
-        yield WordRecord(
-            word=word,
-            base_lemma=base_adj,
-            pieces=tuple(pieces),
-            analysis_source=analysis_source,
-            is_citation=False,
-            pos=id_pos or "R",
-            source_mask=id_mask | ctx.base_lemma_masks.get(word, 0),
-            nkjp1m_freq=freq,
-            tags=tags,
-            has_infl_prefix=bool(prefix),
-            facts=(
-                *((id_mask,) if id_mask else ()),
-                *(
-                    (ctx.cut_masks.get(base_adj, 0),)
-                    if spans is not None
-                    else ()
-                ),
-            ),
-        )
 
 
 def iter_uninflected(
@@ -769,19 +625,13 @@ def iter_merged_word_records(
         )
         return iter_with_deriv_fallback(primary, set(deriv_compound_only), ctx)
     streams = (
-        iter_inflection_stream(
-            opts.word_relations_dir,
-            opts.inflections_seg_dir,
-            ctx,
-            proper=False,
+        ctx.iter_inflection_stream(
+            opts.word_relations_dir, opts.inflections_seg_dir, proper=False
         ),
-        iter_inflection_stream(
-            opts.word_relations_dir,
-            opts.inflections_seg_dir,
-            ctx,
-            proper=True,
+        ctx.iter_inflection_stream(
+            opts.word_relations_dir, opts.inflections_seg_dir, proper=True
         ),
-        iter_adverbs(opts.inflections_seg_dir, ctx),
+        ctx.iter_adverbs(opts.inflections_seg_dir),
         iter_uninflected(opts.inflections_seg_dir, ctx),
     )
     primary = merge_word_streams(streams)
