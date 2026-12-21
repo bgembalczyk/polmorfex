@@ -194,7 +194,24 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   indeksowej (`["Polski (indeks)"]`, `["other"]`, `["w"]`,
   `["polski (indeks)"]`), trafiają do `deferred/` (`non_constant_column`),
   a same cztery stałe kolumny są usuwane z aktywnego TSV i zapisywane raz
-  w `SUMMARY.yaml` (`constant_columns`) z bezstratnym odtwarzaniem w 00c. W `kaikki_enwiktionary`
+  w `SUMMARY.yaml` (`constant_columns`, razem ze stałą kolumną
+  `dataset: kaikki_plwiktionary`) z bezstratnym odtwarzaniem w 00c.
+  Ponadto w `kaikki_plwiktionary` kolumna `pos` jest odtwarzana z
+  `pos_title` (`mapped_columns`), `senses.categories.{kind,source}` są
+  odtwarzane ze struktury `senses.categories.name`
+  (`shape_constant_columns`), wszystkie aktywne kolumny `senses.*` mają
+  rozpakowany pierwszy poziom (wiersze wieloznaczeniowe trafiają do
+  `deferred/`), a `senses.glosses` jest rozpakowane dwupoziomowo do
+  wartości skalarnej (`unwrapped_list_depths`), z aktywnych
+  `senses.categories.name` usuwane są dwie kategorie techniczne
+  (`Cudzysłowy w parametrze „hasło”`, `Zerwane miękkie przekierowania`),
+  dokładne duplikaty elementów w `forms.*` i `related.*` są usuwane z
+  zachowaniem kolejności pierwszych wystąpień (`deduplicated_lists`),
+  jednolite listy `forms.sense_index` są upraszczane do pojedynczej
+  wartości (`collapsed_uniform_lists`), a powtarzalne listy `forms.tags`
+  są normalizowane do słownika
+  `kaikki_plwiktionary/forms_tags_schemas.tsv` (`dictionary_columns`).
+  W `kaikki_enwiktionary`
   pomijane są dodatkowo nieczytane przez 00c kolumny metadanych kategorii
   (`senses.categories.{kind,source,_dis}`), a osiem technicznych kategorii
   administracyjnych Wikisłownika (`Pages using etymon with no ID`,

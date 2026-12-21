@@ -3,7 +3,7 @@ stats:
   per_source:
     ccpl: 780715
     kaikki_enwiktionary: 51126
-    kaikki_plwiktionary: 113833
+    kaikki_plwiktionary: 88989
     morphynet: 58711
     nkjp1m: 1215875
     obserwatorium_uw: 2121
@@ -14,15 +14,15 @@ stats:
     unisegments_metamorphosis: 195
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 18879004
+  total_records: 18854160
   deferred_per_source:
     ccpl: 11262
     kaikki_enwiktionary: 149050
-    kaikki_plwiktionary: 12982
+    kaikki_plwiktionary: 37826
     obserwatorium_uw: 782
     plwordnet: 2462
     unisegments_metamorphosis: 5
-  total_deferred: 176543
+  total_deferred: 201387
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -254,8 +254,8 @@ tables:
     path: deferred/kaikki_plwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 133521
-    sha256: 6a0de1da5370486ca01a13348fdfbda70afd1c71a5229f9c8474624e27d13d18
+    bytes: 235618
+    sha256: cf05c913f3954639282654fff75f3b40aef21c8e425489a9cffc13a8adb039b9
     columns:
     - categories.name
     - categories.kind
@@ -479,19 +479,28 @@ tables:
     - senses.form_of.word
     - word
     - dataset
+  kaikki_plwiktionary/sample_forms_tags_schemas.tsv:
+    path: kaikki_plwiktionary/sample_forms_tags_schemas.tsv
+    storage: git
+    rows: 108
+    bytes: 162496
+    sha256: fe3e15604e518969efaced2cd7c87cf9235de044580a7744669e2f12ac6d41a2
+    columns:
+    - schema_id
+    - forms.tags
+    - sources
   kaikki_plwiktionary/sample_records.tsv:
     path: kaikki_plwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 177047
-    sha256: 3e718b4c0b24ae050ddf6e44382eb15952ac33550f39e40783f151042030fc3b
+    bytes: 71021
+    sha256: 484910ae300ebf5380a8124614e9b3a52a0b2e694dabd896e075076b0cd6b0ce
     columns:
     - etymology_links
     - etymology_texts
     - forms.form
     - forms.tags
     - forms.sense_index
-    - pos
     - pos_title
     - related.word
     - related.sense_index
@@ -502,11 +511,9 @@ tables:
     - senses.topics
     - senses.tags
     - senses.categories.name
-    - senses.categories.kind
-    - senses.categories.source
     - tags
     - word
-    - dataset
+    - sources
   morphynet/sample_records.tsv:
     path: morphynet/sample_records.tsv
     storage: git
