@@ -567,12 +567,12 @@ dodatkowo: `categories.parents`, `forms.raw_tags`, `raw_tags`,
 
 ### kaikki_enwiktionary (`kaikki_enwiktionary/records.tsv`, 200 176 wierszy)
 
-Polskie hasła angielskiego Wikisłownika. Aktywna tabela ma 29 kolumn i
-67 556 wierszy; 132 620 wierszy trafia do
+Polskie hasła angielskiego Wikisłownika. Aktywna tabela ma 26 kolumn i
+59 874 wiersze; 140 302 wiersze trafiają do
 `deferred/kaikki_enwiktionary/records.tsv` (537 z powodu list
 wieloelementowych `head_templates.*`/`inflection_templates.*`,
-129 122 z powodu niepustych kolumn z `dropped_sparse_columns` oraz
-2 961 z powodu braku wartości w co najmniej jednej z 7 wymaganych kolumn
+138 062 z powodu niepustych kolumn z `dropped_sparse_columns` oraz
+1 703 z powodu braku wartości w co najmniej jednej z 7 wymaganych kolumn
 z `required_columns`: `head_templates.name`, `head_templates.args.1`,
 `senses.glosses`, `senses.tags`, `senses.categories.name`,
 `senses.categories.kind`, `senses.categories.source`, które pozostają w
@@ -581,7 +581,7 @@ przed rozpakowaniem list i obiektów (w tym `categories.name`,
 `derived.*`, `related.*`, `head_templates.args`,
 `inflection_templates.args`, wszystkie klucze
 `etymology_templates.args.*` i odkładane kolumny `senses.*`). W
-aktywnej tabeli zostają m.in. `etymology_templates.args` (`1`–`4`,
+aktywnej tabeli zostają m.in. `etymology_templates.args` (`1`–`3`,
 `text`, `tree`), `head_templates.args.1` i `head_templates.args.2`
 (dla `inflection_templates.args` aktywna lista kluczy jest pusta, a
 wiersze z pustym `{}` odtwarzają obiekt bezstratnie), zaś pozostałe
@@ -624,7 +624,7 @@ gdyby obiekt miał klucz bez kolumny lub jawną wartość `null`.
 | --- | --- | --- |
 | `etymology_links` | JSON, lista list tekstów | Odnośniki z etymologii (pary tekst i cel). |
 | `etymology_templates.name` | JSON, lista tekstów | Nazwa szablonu etymologii, np. `ety`, `yesno`, `m-g`. Ma je każdy z 202 890 obiektów. Komórka pusta (brak listy) w ok. 55% wierszy. Przykład elementu: `"ety"`. |
-| `etymology_templates.args.*` | JSON, lista (tekst lub `null`) | 6 aktywnych kluczy argumentów szablonów etymologii (`1`–`4`, `text`, `tree`); pozostałe 111 kluczy tylko w `deferred/`. |
+| `etymology_templates.args.*` | JSON, lista (tekst lub `null`) | 5 aktywnych kluczy argumentów szablonów etymologii (`1`–`3`, `text`, `tree`); pozostałe 112 kluczy tylko w `deferred/`. |
 | `etymology_text` | JSON, tekst | Etymologia jako tekst. Puste w ok. 52%. |
 | `forms.form` | JSON, lista tekstów | Forma hasła; wiersze techniczne mają w tym miejscu `no-table-tags` lub nazwę szablonu odmiany (np. `pl-decl-noun-f`). Ma je każdy z 2 684 405 obiektów. Komórka pusta (brak listy) w ok. 51% wierszy. Przykład elementu: `"no-table-tags"`. |
 | `forms.source` | JSON, lista (tekst lub `null`) | Skąd pochodzi forma: `declension` (odmiana rzeczownika), `conjugation` (koniugacja) lub `inflection`. Ma je 2 618 374 z 2 684 405 obiektów. Komórka pusta (brak listy) w ok. 51% wierszy. Przykład elementu: `"declension"`. |
@@ -636,17 +636,18 @@ gdyby obiekt miał klucz bez kolumny lub jawną wartość `null`.
 | `senses.glosses` | JSON, lista (lista tekstów lub `null`) | Definicje znaczenia po angielsku; jeden element to lista z definicją. Ma je 267 927 z 267 966 obiektów. Przykład elementu: `["perquisite, free gift"]`. |
 | `senses.tags` | JSON, lista (lista tekstów lub `null`) | Cechy znaczenia po angielsku, np. `feminine`, `masculine`, `person`, `inanimate`. Ma je 259 153 z 267 966 obiektów. Przykład elementu: `["inanimate", "masculine"]`. |
 | `senses.id` | JSON, lista (tekst lub `null`) | Identyfikatory znaczeń. |
-| `senses.categories.*` | JSON, lista (lista wartości lub `null`) | 6 aktywnych kolumn kluczy kategorii znaczenia (`name`, `kind`, `source`, `orig`, `langcode`, `_dis`; `parents` tylko w `deferred/`). |
+| `senses.categories.*` | JSON, lista (lista wartości lub `null`) | 4 aktywne kolumny kluczy kategorii znaczenia (`name`, `kind`, `source`, `_dis`; `parents`, `orig` i `langcode` tylko w `deferred/`). |
 | `senses.form_of.word` | JSON, lista (lista tekstów lub `null`) | Hasła bazowe w odesłaniach znaczenia (`senses.form_of.extra` tylko w `deferred/`). |
 | `word` | JSON, tekst | Hasło. |
 | `dataset` | tekst | `kaikki_enwiktionary`. |
 
 Wyłącznie w tabeli `deferred/kaikki_enwiktionary/records.tsv` występują
-dodatkowo: `categories.name`, `derived.*`, `related.*`, 111 kluczy
-`etymology_templates.args.*` (poza `1`–`4`, `text`, `tree`),
+dodatkowo: `categories.name`, `derived.*`, `related.*`, 112 kluczy
+`etymology_templates.args.*` (poza `1`–`3`, `text`, `tree`),
 `forms.raw_tags`, oryginalne `head_templates.args` (w tym 53 odkładane
 klucze poza `1` i `2`), oryginalne `inflection_templates.args`
 (wszystkie 70 kluczy) oraz `senses.derived.*`,
-`senses.categories.parents`, `senses.topics`, `senses.qualifier`,
+`senses.categories.parents`, `senses.categories.orig`,
+`senses.categories.langcode`, `senses.topics`, `senses.qualifier`,
 `senses.related.*`, `senses.form_of.extra`, `senses.alt_of.*`,
 `senses.raw_tags` i `senses.senseid`.

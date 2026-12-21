@@ -167,10 +167,11 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   aby tymczasowo odłożyć scalone formy czasowników wraz z ich segmentami,
   a w `kaikki_enwiktionary` także `categories.name`, górnopoziomowe i
   znaczeniowe `derived.*`/`related.*`, `senses.alt_of.*`,
-  `etymology_templates.args.*` poza `1`–`4`/`text`/`tree`,
+  `etymology_templates.args.*` poza `1`–`3`/`text`/`tree`,
   `head_templates.args.*` poza `1` i `2`, wszystkie
   `inflection_templates.args.*`, `forms.raw_tags` oraz
-  `senses.categories.parents`, `senses.topics`, `senses.qualifier`,
+  `senses.categories.parents`, `senses.categories.orig`,
+  `senses.categories.langcode`, `senses.topics`, `senses.qualifier`,
   `senses.form_of.extra`, `senses.raw_tags` i `senses.senseid`, a w
   `kaikki_plwiktionary` kolumny `categories.parents`,
   `senses.categories.parents`, `related.raw_tags`,

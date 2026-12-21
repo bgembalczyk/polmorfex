@@ -815,13 +815,21 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
             {
                 "word": "kuna",
                 "etymology_templates": [
-                    {"name": "af", "args": {"1": "pl", "5": "extra"}}
+                    {
+                        "name": "af",
+                        "args": {"1": "pl", "4": "four", "5": "extra"},
+                    }
                 ],
                 "senses": [
                     {
                         "glosses": ["marten"],
                         "categories": [
-                            {"name": "Polish nouns", "parents": ["Polish"]}
+                            {
+                                "name": "Polish nouns",
+                                "parents": ["Polish"],
+                                "orig": "Polish nouns",
+                                "langcode": "pl",
+                            }
                         ],
                         "derived": [{"word": "kunka"}],
                         "related": [{"word": "kuni"}],
@@ -864,6 +872,7 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
         "derived.tags",
         "derived.word",
         "derived.sense",
+        "etymology_templates.args.4",
         "etymology_templates.args.5",
         "head_templates.args.dim",
         "head_templates.args.aug",
@@ -874,6 +883,8 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
         "related.sense",
         "senses.derived.word",
         "senses.categories.parents",
+        "senses.categories.orig",
+        "senses.categories.langcode",
         "senses.topics",
         "senses.qualifier",
         "senses.related.word",
@@ -934,10 +945,11 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
     assert en_drows[2]["derived.word"] == '["wilczek"]'
     assert en_drows[2]["related.sense"] == '["of a wolf"]'
     assert en_drows[3][DEFER_COLUMNS_COLUMN] == (
-        "etymology_templates.args.5,senses.derived.word,"
-        "senses.categories.parents,senses.topics,senses.qualifier,"
-        "senses.related.word,senses.form_of.extra,senses.alt_of.word,"
-        "senses.raw_tags"
+        "etymology_templates.args.4,etymology_templates.args.5,"
+        "senses.derived.word,senses.categories.parents,"
+        "senses.categories.orig,senses.categories.langcode,"
+        "senses.topics,senses.qualifier,senses.related.word,"
+        "senses.form_of.extra,senses.alt_of.word,senses.raw_tags"
     )
 
 
