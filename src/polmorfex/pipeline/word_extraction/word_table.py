@@ -3,9 +3,8 @@
 from typing import TYPE_CHECKING
 
 from polmorfex.core.constants import SAMPLE_MODULUS
-from polmorfex.core.io import SampledTsvWriter
+from polmorfex.core.io import SampledTsvWriter, escape
 from polmorfex.core.sampling import in_canary_sample
-from polmorfex.pipeline.word_extraction.cells import escape
 from polmorfex.pipeline.word_extraction.constants import BASE_COLUMNS
 
 if TYPE_CHECKING:

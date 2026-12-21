@@ -3,7 +3,7 @@
 import json
 from typing import TYPE_CHECKING, Any, cast
 
-from polmorfex.core.io import read_tsv_batches_arrow, read_tsv_header
+from polmorfex.core.io import escape, read_tsv_batches_arrow, read_tsv_header
 from polmorfex.pipeline.lifted_tables import (
     join_cells,
     lifted_columns,
@@ -17,7 +17,7 @@ from polmorfex.pipeline.singleton_lists import (
     rewrap_cells,
 )
 from polmorfex.pipeline.token_rows import RECORD, TokenRows
-from polmorfex.pipeline.word_extraction.cells import escape, json_text
+from polmorfex.pipeline.word_extraction.cells import json_text
 from polmorfex.pipeline.word_extraction.dataclasses import Record
 
 if TYPE_CHECKING:

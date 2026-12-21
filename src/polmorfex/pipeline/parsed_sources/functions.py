@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.io import (
     atomic_stage,
+    escape,
     load_yaml,
     prepare_output_dir,
     sample_path_of,
@@ -40,10 +41,7 @@ from polmorfex.pipeline.parsed_parquet import (
     parquet_readers,
     write_parquet,
 )
-from polmorfex.pipeline.parsed_sources.constants import (
-    COLUMNS,
-    ESCAPE,
-)
+from polmorfex.pipeline.parsed_sources.constants import COLUMNS
 from polmorfex.pipeline.parsed_sources.dataclasses import (
     ParsedSourcesOptions,
     ParsedSourcesResult,
@@ -59,15 +57,6 @@ if TYPE_CHECKING:
     from collections.abc import Collection, Iterator, Sequence
 
     from polmorfex.pipeline.types import BatchReader, Normalized
-
-
-def escape(value: str) -> str:
-    """Escape ``value`` for a tab-separated cell."""
-    return (
-        json.dumps(value, ensure_ascii=False)[1:-1]
-        if ESCAPE.search(value)
-        else value
-    )
 
 
 def encode_field(name: str, value: object) -> str:

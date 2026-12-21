@@ -3,11 +3,8 @@
 import json
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.word_extraction.cells import (
-    cell_value,
-    escape,
-    json_text,
-)
+from polmorfex.core.io import escape
+from polmorfex.pipeline.word_extraction.cells import cell_value, json_text
 from polmorfex.pipeline.word_extraction.native import native_names
 
 if TYPE_CHECKING:

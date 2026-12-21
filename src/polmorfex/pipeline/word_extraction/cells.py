@@ -2,24 +2,7 @@
 
 import json
 
-from polmorfex.pipeline.word_extraction.constants import ESCAPE
-
-
-def escape(value: str) -> str:
-    """Escape ``value`` for a tab-separated cell."""
-    return (
-        json.dumps(value, ensure_ascii=False)[1:-1]
-        if ESCAPE.search(value)
-        else value
-    )
-
-
-def unescape(value: str) -> str:
-    """Undo the escaping done by ``escape``."""
-    if "\\" in value:
-        decoded: str = json.loads(f'"{value}"')
-        return decoded
-    return value
+from polmorfex.core.io import unescape
 
 
 def json_text(value: object) -> str:

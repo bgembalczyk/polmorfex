@@ -2,7 +2,6 @@
 
 import re
 
-ESCAPE = re.compile(r'[\x00-\x1f"\\]')
 TOKEN = re.compile(
     r"https?://\S+|www\.\S+|@\w+|\S*\w\*\w\S*|\w+(?:[-'\u2019]\w+)*|[^\w\s]+"
 )

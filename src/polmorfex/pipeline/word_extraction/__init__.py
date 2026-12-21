@@ -5,13 +5,10 @@ from polmorfex.pipeline.types import Extractor
 from polmorfex.pipeline.word_extraction.ccpl import ccpl
 from polmorfex.pipeline.word_extraction.cells import (
     cell_value,
-    escape,
     json_text,
-    unescape,
 )
 from polmorfex.pipeline.word_extraction.constants import (
     BASE_COLUMNS,
-    ESCAPE,
     KORBA_MORPHOLOGY,
     KORBA_SEGMENTATION,
     TOKEN,
@@ -49,7 +46,6 @@ from polmorfex.pipeline.word_extraction.xml_nodes import (
 
 __all__ = [
     "BASE_COLUMNS",
-    "ESCAPE",
     "KORBA_MORPHOLOGY",
     "KORBA_SEGMENTATION",
     "SOURCE_READERS",
@@ -63,7 +59,6 @@ __all__ = [
     "cell_value",
     "child_text",
     "children",
-    "escape",
     "extract_words",
     "json_text",
     "kaikki",
@@ -80,7 +75,6 @@ __all__ = [
     "tag_name",
     "text",
     "token_words",
-    "unescape",
     "wfn",
     "wordnet",
     "youth",

@@ -3093,7 +3093,7 @@ w wynikowych tabelach i reguły klasyfikacji.
 
 ### REF-143 — wspólne reguły escapowania komórek TSV
 
-- [ ] Przenieść `ESCAPE` z `pipeline/parsed_sources/constants.py` oraz
+- [x] Przenieść `ESCAPE` z `pipeline/parsed_sources/constants.py` oraz
   `pipeline/word_extraction.py` do `core/io/constants.py`.
 
 Oba miejsca mają identyczne wyrażenie `re.compile(r'[\x00-\x1f"\\]')`
