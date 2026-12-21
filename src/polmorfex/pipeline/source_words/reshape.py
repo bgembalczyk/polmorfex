@@ -1,4 +1,4 @@
-"""``Reshape`` and ``lifted`` of the ``source_words`` stage."""
+"""``Reshape`` of the ``source_words`` stage."""
 
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
@@ -6,9 +6,10 @@ from typing import TYPE_CHECKING, Any
 from polmorfex.pipeline import lifted_tables
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Sequence
 
     from polmorfex.pipeline.token_rows import TokenRows
+    from polmorfex.pipeline.word_extraction import Record
 
 
 @dataclass(frozen=True, slots=True)
@@ -25,24 +26,52 @@ class Reshape:
     tokens: TokenRows | None = None
     partition: str | None = None
 
+    @classmethod
+    def lifted(
+        cls,
+        source: str,
+        tokens: TokenRows | None = None,
+        partition: str | None = None,
+    ) -> Reshape:
+        """Return the reshape of a source in ``LIFTS``."""
 
-def lifted(
-    source: str,
-    tokens: TokenRows | None = None,
-    partition: str | None = None,
-) -> Reshape:
-    """Return the reshape of a source in ``LIFTS``."""
+        def lift(table: dict[str, Any]) -> lifted_tables.Lift:
+            return lifted_tables.lift_of(source, table["path"])
 
-    def lift(table: dict[str, Any]) -> lifted_tables.Lift:
-        return lifted_tables.lift_of(source, table["path"])
+        return cls(
+            lambda table: lift(table).columns_of(table["columns"]),
+            lambda table: lift(table).json_columns_of(
+                table["columns"], table["json_columns"]
+            ),
+            lambda path: lifted_tables.splitter(source, path),
+            lambda table: lift(table).describe(table["columns"]),
+            tokens,
+            partition,
+        )
 
-    return Reshape(
-        lambda table: lift(table).columns_of(table["columns"]),
-        lambda table: lift(table).json_columns_of(
-            table["columns"], table["json_columns"]
-        ),
-        lambda path: lifted_tables.splitter(source, path),
-        lambda table: lift(table).describe(table["columns"]),
-        tokens,
-        partition,
-    )
+    def export_columns(self, table: dict[str, Any]) -> list[str]:
+        """Return the columns of the exported rows of ``table``."""
+        columns = self.columns(table)
+        if self.tokens:
+            columns = self.tokens.columns_of(columns)
+        return columns
+
+    def describe(self, table: dict[str, Any]) -> dict[str, Any]:
+        """Return the summary part that describes the reshaped table."""
+        if self.tokens:
+            return self.tokens.describe()
+        return self.described(table)
+
+    def rows_for(
+        self,
+        record: Record,
+        number: int,
+        split: Callable[[dict[str, str]], dict[str, str]],
+        columns: Sequence[str],
+    ) -> list[dict[str, str]]:
+        """Return the rows of ``record`` in the sentence ``number``."""
+        cells = split(record.cells)
+        if self.tokens:
+            cells = {name: cells[name] for name in columns}
+            return self.tokens.explode(cells, number)
+        return [cells]

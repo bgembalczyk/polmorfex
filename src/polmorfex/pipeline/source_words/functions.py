@@ -61,28 +61,23 @@ def table_rows(
     The rows of one record have the same key. If the rows are tokens,
     their ``sentence`` counts the records over all the ``files``.
     """
-    source = raw.source
-    path = raw.files[files[0]][table]["path"]
-    split = reshaped.splitter(path) if reshaped else None
-    tokens = reshaped.tokens if reshaped else None
-    columns = reshaped.columns(raw.files[files[0]][table]) if reshaped else []
+    if reshaped is None:
+        for record in raw.records_in(table, files):
+            raw_table = raw.files[record.file][table]
+            if len(record.cells) != len(raw_table["columns"]):
+                msg = (
+                    f"Stage 00a row {record.number} of {raw.source}/{table}"
+                    " has keys outside its columns"
+                )
+                raise ValueError(msg)
+            yield f"{record.file}\t{record.number}", record.cells
+        return
+    first = raw.files[files[0]][table]
+    split = reshaped.splitter(first["path"])
+    columns = reshaped.columns(first)
     for number, record in enumerate(raw.records_in(table, files), start=1):
-        raw_table = raw.files[record.file][table]
-        if split:
-            cells = split(record.cells)
-        elif len(record.cells) == len(raw_table["columns"]):
-            cells = record.cells
-        else:
-            msg = (
-                f"Stage 00a row {record.number} of {source}/{table}"
-                " has keys outside its columns"
-            )
-            raise ValueError(msg)
         key = f"{record.file}\t{record.number}"
-        if tokens:
-            cells = {name: cells[name] for name in columns}
-        rows = tokens.explode(cells, number) if tokens else [cells]
-        for row in rows:
+        for row in reshaped.rows_for(record, number, split, columns):
             yield key, row
 
 
@@ -214,16 +209,14 @@ def export_table(
     source = raw.source
     first = raw.files[files[0]][table]
     reshaped = RESHAPED.get(source)
-    columns = reshaped.columns(first) if reshaped else list(first["columns"])
-    tokens = reshaped.tokens if reshaped else None
-    partition = reshaped.partition if reshaped else None
-    if tokens:
-        columns = tokens.columns_of(columns)
-    json_list = (
-        reshaped.json_columns(first)
-        if reshaped
-        else list(first["json_columns"])
-    )
+    if reshaped is None:
+        columns = list(first["columns"])
+        json_list = list(first["json_columns"])
+        partition = None
+    else:
+        columns = reshaped.export_columns(first)
+        json_list = reshaped.json_columns(first)
+        partition = reshaped.partition
     unwrapped = singleton_columns_for(source, columns)
     unwrapped_objs = unwrapped_objects_for(source, unwrapped)
     active_columns = expand_columns(columns, unwrapped_objs)
@@ -262,10 +255,8 @@ def export_table(
             summary[UNWRAPPED_OBJECTS_KEY] = {
                 name: list(keys) for name, keys in unwrapped_objs.items()
             }
-        if tokens:
-            summary.update(tokens.describe())
-        elif reshaped:
-            summary.update(reshaped.described(first))
+        if reshaped:
+            summary.update(reshaped.describe(first))
         if part in writers.deferred:
             summary["deferred_file"] = deferred_summary(
                 root,

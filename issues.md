@@ -2933,8 +2933,14 @@ Weryfikacja — `test_source_words.py`, `test_token_rows.py`, `test_korba_layers
 
 ### REF-92 — `Reshape`
 
-- [ ] Rozszerzyć klasę `Reshape` w
+- [x] Rozszerzyć klasę `Reshape` w
   `src/polmorfex/pipeline/source_words/reshape.py`.
+  (Wykonano 2026-12-21: `lifted` stało się fabryką
+  `Reshape.lifted`; obliczanie kolumn/opisu (`export_columns`,
+  `describe`) i przekształcanie rekordów (`rows_for`) przeniesione
+  do metod klasy; splitter tworzy się raz na tabelę w `table_rows`,
+  stan splittera i klucz próbki bez zmian; `export_table` i
+  `export_source` nadal zarządzają zapisem.)
 
 Zależności — REF-45.
 
