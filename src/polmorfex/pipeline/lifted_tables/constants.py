@@ -1,5 +1,11 @@
 """Constants of the ``lifted_tables`` stage."""
 
+from polmorfex.core.constants import (
+    OBSERVATORIUM_SEE_ALSO_LABEL,
+    OBSERVATORIUM_VARIANT_LABEL,
+    XML_ID,
+)
+
 SEPARATOR = "."
 GROUP_SEPARATOR = "||"
 FEATURE_SEPARATOR = "|"
@@ -12,10 +18,9 @@ LABELLED_KEY = "labelled_columns"
 LABEL_VALUES = ("text", "html")
 ESCAPED_KEY = "escaped_columns"
 
-XML_NS = "{http://www.w3.org/XML/1998/namespace}"
 NKJP_NS = "{http://www.nkjp.pl/ns/1.0}"
 KORBA_ATTRIBUTES = (
-    f"{XML_NS}id",
+    XML_ID,
     "corresp",
     f"{NKJP_NS}nps",
     f"{NKJP_NS}rejected",
@@ -44,7 +49,7 @@ OBSERVATORIUM_LABELS = (
     "Opracowanie hasła",
     "Zgłoszenie hasła",
     "Hasło zgłoszone",
-    "Odsyłacze",
+    OBSERVATORIUM_SEE_ALSO_LABEL,
     "Informacje dodatkowe",
     "Informacja o pochodzeniu jednostki",
     "Hasło zaktualizowane",
@@ -53,7 +58,7 @@ OBSERVATORIUM_LABELS = (
     "Informacja o rodzimości/obcości jednostki",
     "Informacja słowotwórcza",
     "Wymowa",
-    "Warianty",
+    OBSERVATORIUM_VARIANT_LABEL,
     "Informacja o przyczynie umieszczenia jednostki w słowniku",
     "Informacja gramatyczna",
     "Informacja o wartościowaniu",

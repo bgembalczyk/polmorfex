@@ -1,12 +1,18 @@
 """Dataclasses of the ``morph_inventory`` stage."""
 
-from collections import Counter
+from collections import Counter, deque
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from polmorfex.core.io import read_columns, read_tsv_header
+from polmorfex.core.constants import EMPTY_CELL
+from polmorfex.core.io import (
+    read_columns,
+    read_tsv_header,
+    require_order,
+)
 from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.core.paths import (
+    ADVERB_SEGMENTATIONS_FILENAME,
     DEFAULT_BASE_LEMMAS_DIR,
     DEFAULT_COMPOUNDS_DIR,
     DEFAULT_DERIVATIONAL_SEG_DIR,
@@ -14,14 +20,39 @@ from polmorfex.core.paths import (
     DEFAULT_MORPH_INVENTORY_DIR,
     DEFAULT_SOURCES_DIR,
     DEFAULT_WORD_RELATIONS_DIR,
+    INFLECTION_SEGMENTATIONS_FILENAME,
+    INFLECTIONS_FILENAME,
+    PROPER_INFLECTION_SEGMENTATIONS_FILENAME,
+    PROPER_NAME_INFLECTIONS_FILENAME,
+    UNINFLECTED_WORDS_FILENAME,
+    WORD_MORPHS_FILENAME,
+)
+from polmorfex.pipeline.constants import (
+    ANALYSIS_COMPOUND,
+    ANALYSIS_INFLECTION,
+    ANALYSIS_NO_CUT,
+    ANALYSIS_PREFIX,
+    ANALYSIS_PREFIX_SUFFIX,
+    ANALYSIS_PROPAGATED_COMPOUND,
+    ANALYSIS_PROPAGATED_PREFIX,
+    ANALYSIS_PROPAGATED_PREFIX_SUFFIX,
+    ANALYSIS_PROPAGATED_SUFFIX,
+    ANALYSIS_PROPER_INFLECTION,
+    ANALYSIS_SUFFIX,
 )
 from polmorfex.pipeline.morph_inventory.constants import (
     DEFAULT_STEM_SAMPLE_MODULUS,
     DEFAULT_WORD_SAMPLE_MODULUS,
     EMPTY_ID,
+    EMPTY_INFL,
     EXAMPLE_LIMIT,
 )
-from polmorfex.pipeline.morph_stats import MorphPiece, clip_spans
+from polmorfex.pipeline.morph_stats import (
+    MorphCollector,
+    MorphPiece,
+    WordRecord,
+    clip_spans,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -31,6 +62,7 @@ if TYPE_CHECKING:
         DerivationalSplits,
         DerivPosIndex,
         TypedSpan,
+        WrittenMorphTables,
     )
     from polmorfex.pipeline.types import IdentityMeta
 
@@ -98,7 +130,7 @@ class InflSegRow:
             )
         if proper:
             pieces.append(MorphPiece(morph=self.stem, role="stem"))
-            analysis_source = "03d_proper_inflection"
+            analysis_source = ANALYSIS_PROPER_INFLECTION
         else:
             spans = ctx.lemma_spans.get(self.lemma)
             if spans is not None:
@@ -107,7 +139,7 @@ class InflSegRow:
                 pieces.extend(clipped)
             else:
                 pieces.append(MorphPiece(morph=self.stem, role="stem"))
-                analysis_source = "03d_inflection"
+                analysis_source = ANALYSIS_INFLECTION
         if self.separator:
             pieces.append(MorphPiece(morph=self.separator, role="separator"))
         if self.ending:
@@ -164,6 +196,45 @@ class MorphInventoryResult:
     stems: int
     multi_role_morphs: int
     elapsed_seconds: float
+
+    @classmethod
+    def from_run(
+        cls,
+        output_dir: Path,
+        summary_path: Path,
+        collector: MorphCollector,
+        written: WrittenMorphTables,
+        elapsed_seconds: float,
+    ) -> MorphInventoryResult:
+        """Assemble the stage result from a completed run.
+
+        Reads the counters and table sizes from the ``collector``
+        and the multi-role count from the ``written`` tables.
+        """
+        return cls(
+            word_morphs_path=output_dir / WORD_MORPHS_FILENAME,
+            prefixes_path=output_dir / "prefixes.tsv",
+            suffixes_path=output_dir / "suffixes.tsv",
+            interfixes_path=output_dir / "interfixes.tsv",
+            separators_path=output_dir / "separators.tsv",
+            clitics_path=output_dir / "clitics.tsv",
+            endings_path=output_dir / "endings.tsv",
+            stems_path=output_dir / "stems.tsv",
+            morph_roles_path=output_dir / "morph_roles.tsv",
+            summary_path=summary_path,
+            word_rows=collector.coverage.total_rows,
+            unique_words=collector.coverage.unique_words,
+            dual_analysis_words=collector.coverage.dual_analysis_words,
+            prefixes=len(collector.stats.prefixes),
+            suffixes=len(collector.stats.suffixes),
+            interfixes=len(collector.stats.interfixes),
+            separators=len(collector.stats.separators),
+            clitics=len(collector.stats.clitics),
+            endings=len(collector.stats.endings),
+            stems=len(collector.stats.stems),
+            multi_role_morphs=written.multi_role_morphs,
+            elapsed_seconds=elapsed_seconds,
+        )
 
 
 @dataclass(slots=True)
@@ -257,18 +328,18 @@ class UpstreamContext:
     ) -> str:
         """Return the analysis source of a propagated inflection."""
         if len(clipped) <= 1:
-            return "03d_inflection"
+            return ANALYSIS_INFLECTION
         if lemma in self.compounds and any(
             piece.role == "interfix" for piece in clipped
         ):
-            return "03d_propagated_compound"
+            return ANALYSIS_PROPAGATED_COMPOUND
         has_prefix = any(piece.role == "prefix" for piece in clipped)
         has_suffix = any(piece.role == "suffix" for piece in clipped)
         if has_prefix and has_suffix:
-            return "03d_propagated_prefix_suffix"
+            return ANALYSIS_PROPAGATED_PREFIX_SUFFIX
         if has_prefix:
-            return "03d_propagated_prefix"
-        return "03d_propagated_suffix"
+            return ANALYSIS_PROPAGATED_PREFIX
+        return ANALYSIS_PROPAGATED_SUFFIX
 
     def check_lemma(self, row: InflSegRow, *, proper: bool) -> None:
         """Count the rows of lemmas that Stage 03a does not list."""
@@ -276,3 +347,236 @@ class UpstreamContext:
             self.audit.note("lemma_not_in_base_lemmas", row.lemma)
         if row.word == row.lemma and row.word not in self.identity_meta:
             self.audit.note("missing_identity_form", row.word)
+
+    def iter_inflection_stream(
+        self,
+        word_relations_dir: Path,
+        inflections_seg_dir: Path,
+        *,
+        proper: bool,
+    ) -> Iterator[WordRecord]:
+        """Yield the word records of the inflection tables."""
+        # Local import: the stage functions import this module at
+        # module level, so a top-level import would be circular.
+        from polmorfex.pipeline.morph_inventory.functions import (  # noqa: PLC0415
+            iter_relation_infl_meta,
+        )
+
+        seg_name = (
+            PROPER_INFLECTION_SEGMENTATIONS_FILENAME
+            if proper
+            else INFLECTION_SEGMENTATIONS_FILENAME
+        )
+        rel_name = (
+            PROPER_NAME_INFLECTIONS_FILENAME
+            if proper
+            else INFLECTIONS_FILENAME
+        )
+        path = inflections_seg_dir / seg_name
+        if not path.is_file():
+            return
+        infl_iter = require_order(
+            iter_relation_infl_meta(word_relations_dir / rel_name),
+            lambda item: item[0],
+            rel_name,
+        )
+        current_infl = next(infl_iter, None)
+        missing = (
+            "missing_proper_inflection_row"
+            if proper
+            else ("missing_inflection_row")
+        )
+
+        rows = require_order(
+            InflSegRow.from_table(path),
+            lambda row: (row.word, row.lemma),
+            seg_name,
+        )
+        for row in rows:
+            is_citation = row.word == row.lemma
+            facts: list[int] = []
+            self.check_lemma(row, proper=proper)
+            if is_citation:
+                id_mask, _, freq, tags = self.identity_meta.get(
+                    row.word, EMPTY_ID
+                )
+                if id_mask:
+                    facts.append(id_mask)
+                mask = (
+                    id_mask
+                    if proper
+                    else id_mask | self.deriv_sources.get(row.word, 0)
+                )
+            else:
+                key = (row.word, row.lemma)
+                while current_infl is not None and current_infl[0] < key:
+                    current_infl = next(infl_iter, None)
+                found = current_infl is not None and current_infl[0] == key
+                if not found:
+                    self.audit.note(missing, f"{row.word}/{row.lemma}")
+                mask, freq, tags = (
+                    current_infl[1]
+                    if current_infl is not None and found
+                    else EMPTY_INFL
+                )
+                if mask:
+                    facts.append(mask)
+            if not proper and row.lemma in self.lemma_spans:
+                facts.append(self.cut_masks.get(row.lemma, 0))
+
+            pieces, analysis_source = row.assemble_pieces(self, proper=proper)
+            yield WordRecord(
+                word=row.word,
+                base_lemma=row.lemma,
+                pieces=pieces,
+                analysis_source=analysis_source,
+                is_citation=is_citation,
+                pos=(
+                    "proper"
+                    if proper
+                    else self.lookup_pos(row.word, row.lemma)
+                ),
+                source_mask=mask,
+                nkjp1m_freq=freq,
+                tags=tags,
+                zero_ending=not row.ending,
+                has_infl_prefix=bool(row.prefix),
+                facts=tuple(facts),
+            )
+        # What the join did not need must still be in order.
+        deque(infl_iter, maxlen=0)
+
+    def iter_adverbs(self, inflections_seg_dir: Path) -> Iterator[WordRecord]:
+        """Yield the word records of the adverb segmentations."""
+        path = inflections_seg_dir / ADVERB_SEGMENTATIONS_FILENAME
+        if not path.is_file():
+            return
+        for word, base_adj, prefix, stem, suffix in read_columns(
+            path, ("word", "base_adj", "prefix", "stem", "suffix")
+        ):
+            pieces: list[MorphPiece] = []
+            if prefix:
+                pieces.append(
+                    MorphPiece(
+                        morph=prefix, role="prefix", origin="inflectional"
+                    )
+                )
+            spans = self.lemma_spans.get(base_adj)
+            if spans is not None:
+                clipped = clip_spans(stem, spans, propagated=True)
+                analysis_source = (
+                    "03d_adverb_propagated"
+                    if len(clipped) > 1
+                    else "03d_adverb"
+                )
+                pieces.extend(clipped)
+            else:
+                pieces.append(MorphPiece(morph=stem, role="stem"))
+                analysis_source = "03d_adverb"
+            pieces.append(
+                MorphPiece(
+                    morph=suffix,
+                    role="suffix",
+                    origin="adverbial",
+                    canonical=suffix,
+                )
+            )
+            id_mask, id_pos, freq, tags = self.identity_meta.get(
+                word, EMPTY_ID
+            )
+            yield WordRecord(
+                word=word,
+                base_lemma=base_adj,
+                pieces=tuple(pieces),
+                analysis_source=analysis_source,
+                is_citation=False,
+                pos=id_pos or "R",
+                source_mask=id_mask | self.base_lemma_masks.get(word, 0),
+                nkjp1m_freq=freq,
+                tags=tags,
+                has_infl_prefix=bool(prefix),
+                facts=(
+                    *((id_mask,) if id_mask else ()),
+                    *(
+                        (self.cut_masks.get(base_adj, 0),)
+                        if spans is not None
+                        else ()
+                    ),
+                ),
+            )
+
+    def iter_uninflected(
+        self, inflections_seg_dir: Path
+    ) -> Iterator[WordRecord]:
+        """Yield the word records of the uninflected words."""
+        path = inflections_seg_dir / UNINFLECTED_WORDS_FILENAME
+        if not path.is_file():
+            return
+        for word, pos in read_columns(path, ("word", "pos")):
+            id_mask, _, freq, tags = self.identity_meta.get(word, EMPTY_ID)
+            yield WordRecord(
+                word=word,
+                base_lemma=word,
+                pieces=(MorphPiece(morph=word, role="stem"),),
+                analysis_source="03d_uninflected",
+                is_citation=True,
+                pos="" if pos == EMPTY_CELL else pos,
+                source_mask=id_mask | self.base_lemma_masks.get(word, 0),
+                nkjp1m_freq=freq,
+                tags=tags,
+            )
+
+    def iter_deriv_and_compound_only(
+        self, words: list[str]
+    ) -> Iterator[WordRecord]:
+        """Yield records of words known only from derivation."""
+        for word in words:
+            spans = self.lemma_spans.get(word)
+            if word in self.compounds and spans is not None:
+                analysis_source = ANALYSIS_COMPOUND
+                pieces = tuple(clip_spans(word, spans, propagated=False))
+            elif word in self.deriv_splits.prefix_suffix and spans is not None:
+                analysis_source = ANALYSIS_PREFIX_SUFFIX
+                pieces = tuple(clip_spans(word, spans, propagated=False))
+            elif word in self.deriv_splits.prefix and spans is not None:
+                analysis_source = ANALYSIS_PREFIX
+                pieces = tuple(clip_spans(word, spans, propagated=False))
+            elif word in self.deriv_splits.suffix and spans is not None:
+                analysis_source = ANALYSIS_SUFFIX
+                pieces = tuple(clip_spans(word, spans, propagated=False))
+            else:
+                analysis_source = ANALYSIS_NO_CUT
+                pieces = (MorphPiece(morph=word, role="stem"),)
+
+            id_mask, _, freq, tags = self.identity_meta.get(word, EMPTY_ID)
+            mask = (
+                id_mask
+                | self.deriv_sources.get(word, 0)
+                | self.base_lemma_masks.get(word, 0)
+            )
+            yield WordRecord(
+                word=word,
+                base_lemma=word,
+                pieces=pieces,
+                analysis_source=analysis_source,
+                is_citation=True,
+                pos=self.lookup_pos(word, word),
+                source_mask=mask,
+                nkjp1m_freq=freq,
+                tags=tags,
+                facts=(self.cut_masks.get(word, 0),),
+            )
+
+    def deriv_compound_words(self) -> set[str]:
+        """Return words known only from derivation or compounding.
+
+        These are the words without an inflection entry of their own;
+        the merged stream yields them through the fallback merge.
+        """
+        return (
+            set(self.deriv_splits.prefix)
+            | set(self.deriv_splits.suffix)
+            | set(self.deriv_splits.prefix_suffix)
+            | self.no_cut_words
+            | set(self.compounds)
+        )

@@ -1,5 +1,6 @@
 """Extract the words of the native tables, as Stage 00c needs them."""
 
+from polmorfex.core.constants import XML_ID
 from polmorfex.pipeline.types import Extractor
 from polmorfex.pipeline.word_extraction.ccpl import ccpl
 from polmorfex.pipeline.word_extraction.cells import (
@@ -14,7 +15,6 @@ from polmorfex.pipeline.word_extraction.constants import (
     KORBA_MORPHOLOGY,
     KORBA_SEGMENTATION,
     TOKEN,
-    XML_ID,
 )
 from polmorfex.pipeline.word_extraction.dataclasses import Record
 from polmorfex.pipeline.word_extraction.functions import extract_words

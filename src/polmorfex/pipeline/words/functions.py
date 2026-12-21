@@ -378,8 +378,7 @@ def merge_bucket(
                 rules = [
                     rule
                     for rule in WORD_LIST_FILTERS
-                    if not (listed and rule.spares_listed)
-                    and rule.matches(word)
+                    if rule.excludes(word, listed=listed)
                 ]
                 hidden = not shown or any(rule.local_only for rule in rules)
                 public_sources = "" if hidden else shown.split("\t")[1]

@@ -15,6 +15,19 @@ from polmorfex.core.paths import (
     WORD_RELATIONS_DIRNAME,
     WORDS_DIRNAME,
 )
+from polmorfex.pipeline.constants import STAGES
+
+# STAGES is re-exported from polmorfex.pipeline.constants, where it is
+# the single source of truth for stage names and their order.
+__all__ = [
+    "DEPENDENCIES",
+    "STAGES",
+    "STAGE_BY_NAME",
+    "STAGE_DIRS",
+    "STAGE_SPECS",
+    "StageSpec",
+    "validate_stage_specs",
+]
 
 
 @dataclass(frozen=True, slots=True)
@@ -42,6 +55,16 @@ STAGE_SPECS: tuple[StageSpec, ...] = (
         ("00c", "02", "03a", "03b", "03c", "03d"),
     ),
 )
+
+# The stage names declared by STAGE_SPECS must match the canonical
+# STAGES tuple (names and order) from polmorfex.pipeline.constants.
+_spec_names: tuple[str, ...] = tuple(spec.name for spec in STAGE_SPECS)
+if _spec_names != STAGES:
+    msg = (
+        f"STAGE_SPECS names {_spec_names} differ from the canonical "
+        f"STAGES order {STAGES}"
+    )
+    raise ValueError(msg)
 
 
 def validate_stage_specs(specs: tuple[StageSpec, ...] = STAGE_SPECS) -> None:
@@ -71,7 +94,6 @@ def validate_stage_specs(specs: tuple[StageSpec, ...] = STAGE_SPECS) -> None:
 validate_stage_specs()
 
 STAGE_BY_NAME: dict[str, StageSpec] = {spec.name: spec for spec in STAGE_SPECS}
-STAGES: tuple[str, ...] = tuple(spec.name for spec in STAGE_SPECS)
 STAGE_DIRS: tuple[str, ...] = tuple(spec.dirname for spec in STAGE_SPECS)
 _STAGE_INDEX: dict[str, int] = {
     spec.name: index for index, spec in enumerate(STAGE_SPECS)

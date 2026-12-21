@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING
 from polmorfex.core.io.constants import COUNT_COLUMNS, SAMPLE_PREFIX
 from polmorfex.core.io.functions import sample_path_of
 from polmorfex.core.io.sampled_tsv_writer import SampledTsvWriter
-from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import format_sources
 
 if TYPE_CHECKING:
@@ -36,10 +35,9 @@ def write_tsv_summary(
         for row in rows:
             text, mask = (row, 0) if isinstance(row, str) else row
             values = tuple(text.split("\t"))
-            key = "\t".join(values[: sampling.key_columns])
             table.write(
                 values,
-                sampled=in_canary_sample(key, sampling.modulus),
+                sampled=sampling.includes(values),
                 sources=mask,
             )
     return table.summary(root)

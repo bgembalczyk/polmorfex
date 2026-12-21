@@ -4,6 +4,7 @@ import json
 import xml.etree.ElementTree as ET
 from typing import TYPE_CHECKING
 
+from polmorfex.core.constants import XML_ID
 from polmorfex.readers.base import (
     TAB_TAG_COL,
     InflectionMeta,
@@ -14,7 +15,7 @@ from polmorfex.readers.base import (
     tab_meta,
     tag_pos_meta,
 )
-from polmorfex.readers.lexical.constants import TEI_NS, UPOS, XML_ID_ATTR
+from polmorfex.readers.lexical.constants import TEI_NS, UPOS
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
@@ -128,7 +129,7 @@ def collect_korba_msds(
                     ctag = sym.attrib.get("value", "")
             elif fname == "msd":
                 for sym in field.iter(f"{TEI_NS}symbol"):
-                    msd_id = sym.attrib.get(XML_ID_ATTR)
+                    msd_id = sym.attrib.get(XML_ID)
                     if msd_id:
                         msds[msd_id] = (
                             base,

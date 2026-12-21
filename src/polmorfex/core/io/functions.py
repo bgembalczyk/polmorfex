@@ -73,7 +73,7 @@ def manifest_sha256(path: Path) -> str:
 
 def table_info(path: Path, rows: int) -> TableInfo:
     """Describe the already written table at ``path``."""
-    return TableInfo(path, rows, compute_sha256(path))
+    return TableInfo.from_file(path, rows)
 
 
 def prepare_output_dir(output_dir: Path) -> Path:

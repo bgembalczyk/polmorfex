@@ -5,6 +5,7 @@ from polmorfex.readers.base.constants import (
     COARSE_ADJ_POS,
     COARSE_NOUN_POS,
     COARSE_VERB_POS,
+    COMMON_NAME,
     DIALECT_QUALIFIERS,
     GER_TAG_MIN_PARTS,
     NOMINAL_MODIFIER_POS,
@@ -104,7 +105,7 @@ def tab_meta(parts: list[str]) -> int:
         if len(parts) > TAB_SEMANTIC_COL
         else ""
     )
-    if not sem or "nazwa_pospolita" in sem.split("|"):
+    if not sem or COMMON_NAME in sem.split("|"):
         meta |= InflectionMeta.HAS_COMMON
         meta |= common_lemma_pos_flag(tag.split(":", 1)[0])
     else:

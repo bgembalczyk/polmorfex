@@ -139,7 +139,7 @@ def apply_filters[K](
         word = word_of(item)
         excluded = False
         for rule, bucket in zip(filters, removed, strict=True):
-            if rule.matches(word):
+            if rule.excludes(word):
                 bucket.matches.append((item, mask))
                 excluded = True
         if not excluded:

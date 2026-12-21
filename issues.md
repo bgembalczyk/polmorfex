@@ -1924,8 +1924,19 @@ Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relat
 
 ### REF-39 — `UpstreamContext`
 
-- [ ] Rozszerzyć klasę `UpstreamContext` w
+- [x] Rozszerzyć klasę `UpstreamContext` w
   `src/polmorfex/pipeline/morph_inventory/dataclasses.py`.
+
+Wykonano 2026-12-21. `iter_uninflected` i
+`iter_deriv_and_compound_only` przeniesione do metod
+`UpstreamContext` (ciała 1:1, `ctx.` -> `self.`); zbiór słów
+derywacyjnych/złożonych bez własnego wpisu fleksyjnego liczy
+metoda `deriv_compound_words()` (`build_morph_inventory`
+przepięty); `InflSegRow.from_table` istniała już od REF-86.
+`stream_word_morphs` przepięty na metody kontekstu bez zmiany
+orkiestracji; eksporty obu generatorów usunięte z
+`__init__.py`. Weryfikacja: `ruff check`, `ruff format`,
+`mypy --strict src tests`, `pytest` (406 passed).
 
 Zależności — REF-34, REF-86, REF-81, REF-82.
 
@@ -1973,8 +1984,10 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-41 — `Annotation`
 
-- [ ] Rozszerzyć klasę `Annotation` w
+- [x] Rozszerzyć klasę `Annotation` w
   `src/polmorfex/pipeline/manual_segmentations/annotation.py`.
+  (`Annotation.from_row`, `family_keys`, `classify`, `as_row`;
+  `annotation_of` zostaje delegatem dla testów.)
 
 Zależności — REF-33.
 
@@ -2031,8 +2044,9 @@ Weryfikacja — `test_raw_sources.py`, bajtowe porównanie 00a.
 
 ### REF-47 — `TableInfo`
 
-- [ ] Rozszerzyć klasę `TableInfo` w
+- [x] Rozszerzyć klasę `TableInfo` w
   `src/polmorfex/core/io/table_info.py`.
+  (`TableInfo.from_file`; `table_info` pozostaje delegacją.)
 
 - `core/io/functions.py:47`, `table_info(path, rows)`
   oblicza hash i tworzy obiekt trzech pól. Przenieść
@@ -2045,8 +2059,10 @@ Weryfikacja — `test_core.py`, `test_public_projection.py`, `test_base_lemmas_a
 
 ### REF-48 — `FilterRule`
 
-- [ ] Rozszerzyć klasę `FilterRule` w
+- [x] Rozszerzyć klasę `FilterRule` w
   `src/polmorfex/core/filters/rules.py`.
+  (`FilterRule.excludes`; `apply_filters` i `merge_bucket`
+  korzystają z metody.)
 
 - Dodać `excludes(word, *, listed=False)` z obecnym
   warunkiem `not (listed and rule.spares_listed) and rule.matches(word)`.
@@ -2061,8 +2077,9 @@ Weryfikacja — `test_words.py` (oba silniki), `test_core.py`, `test_public_proj
 
 ### REF-49 — `PipelineOptions`
 
-- [ ] Rozszerzyć klasę `PipelineOptions` w
+- [x] Rozszerzyć klasę `PipelineOptions` w
   `src/polmorfex/pipeline/runner/dataclasses.py`.
+  (`PipelineOptions.stage_range`; `stage_range` pozostaje delegacją.)
 
 - `stage_range` (`runner/functions.py:59`) czyta
   `from_stage` i `to_stage`; przenieść do metody
@@ -2613,8 +2630,20 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-88 — `MorphInventoryResult`
 
-- [ ] Rozszerzyć klasę `MorphInventoryResult` w
+- [x] Rozszerzyć klasę `MorphInventoryResult` w
   `src/polmorfex/pipeline/morph_inventory/dataclasses.py`.
+
+Wykonano 2026-12-21. Składanie 22-polowego wyniku przeniesione
+do fabryki `MorphInventoryResult.from_run`, korzystającej z gotowych
+pól `MorphCollector` (`coverage`, `stats`) oraz
+`WrittenMorphTables.multi_role_morphs`; `build_morph_inventory`
+przepięty na wywołanie fabryki z `out`, `summary_path`, kolektorem,
+zapisanymi tabelami i czasem (`round(..., 2)`). Pola wyniku,
+ścieżki, kolejność sekcji SUMMARY.yaml i zawartość porównania
+ręcznych segmentacji bez zmian. REF-87 nierozwiązane, więc fabryka
+korzysta z istniejących pól `WrittenMorphTables`. Weryfikacja:
+`ruff check`, `ruff format`, `mypy --strict src tests`,
+`pytest` (406 passed).
 
 Zależności — REF-39, REF-85; REF-87 jeżeli zadanie zostanie wykonane.
 
@@ -2648,8 +2677,10 @@ Weryfikacja — `test_words.py`, `test_public_projection.py`, oba silniki agrega
 
 ### REF-93 — `TsvSampling`
 
-- [ ] Rozszerzyć klasę `TsvSampling` w
+- [x] Rozszerzyć klasę `TsvSampling` w
   `src/polmorfex/core/io/tsv_sampling.py`.
+  (`TsvSampling.includes(values)` przejmuje klucz i decyzję
+  canary; maski, stałe i ograniczanie próbki bez zmian.)
 
 - W `core/io/table_writers.py:20`, `write_tsv_summary`
   korzysta z czterech pól polityki próbkowania.
@@ -2664,8 +2695,10 @@ Weryfikacja — `test_core.py`, `test_public_projection.py`, `test_base_lemmas_a
 
 ### REF-94 — `StageSpec`
 
-- [ ] Rozszerzyć klasę `StageSpec` w
-  `src/polmorfex/pipeline/run_manifest/dataclasses.py`.
+- [x] Rozszerzyć klasę `StageSpec` w
+  `src/polmorfex/pipeline/run_manifest/dataclasses.py`
+  (`StageSpec.from_options` z `stage_parameters` i `code_fingerprint`;
+  runner buduje specje fabryką, test łata `run_manifest.dataclasses`).
 
 - `execute` (`runner/functions.py:73`) buduje pięciopolowy
   `StageSpec` z identyfikatora, katalogu, parametrów
@@ -2900,16 +2933,24 @@ wdrożeniu i zatwierdzić każde spójne zadanie osobnym commitem.
 
 ### REF-134 — wspólny `PART_SEPARATOR`
 
-- [ ] Przenieść `PART_SEPARATOR = "\x1e"` z `pipeline/words/constants.py`
+- [x] Przenieść `PART_SEPARATOR = "\x1e"` z `pipeline/words/constants.py`
   i `pipeline/relations/constants.py` do `pipeline/constants.py`.
 
 Oba etapy używają separatora między wierszem tabeli a informacją o jego
 publicznych źródłach w tymczasowych plikach. Przepiąć zapis i odczyt na
 wspólną stałą, zachowując format plików.
 
+Wykonano 2026-12-21: definicja (wcześniej w `pipeline/bucket_spill.py`,
+wydzielonym po powstaniu wpisu) przeniesiona do `pipeline/constants.py`;
+`bucket_spill.py`, `words/constants.py` i `relations/constants.py`
+importują ją ze wspólnego modułu, a `tests/test_bucket_spill.py` z
+`pipeline.constants`. Format plików tymczasowych bez zmian. Weryfikacja:
+`ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`
+(406 testów) — bez błędów.
+
 ### REF-135 — wspólna ścieżka archiwum Polish WFN
 
-- [ ] Zastąpić `MEMBER` z `pipeline/polish_wfn/constants.py` i
+- [x] Zastąpić `MEMBER` z `pipeline/polish_wfn/constants.py` i
   `WFN_MEMBER` z `readers/lexical/constants.py` jedną definicją.
 
 Wartość to `polish-wfn-0.5/polish-wfn.tsv`. Wspólną nazwą powinno być
@@ -2918,10 +2959,29 @@ definicję w `readers/lexical/constants.py`, jeśli wszystkie zastosowania
 mogą korzystać z niej zgodnie z kierunkiem zależności. Uwzględnić czytnik
 Polish WFN, eksport 00a, etap 02 i publiczne re-eksporty.
 
+Wykonano 2026-12-21: jedyną definicją pozostało `WFN_MEMBER` w
+`readers/lexical/constants.py` (kierunek zależności zachowany — `pipeline`
+importuje `readers.lexical`, a eksport 00a korzystał z niej już wcześniej).
+`MEMBER` usunięto z `pipeline/polish_wfn/constants.py` i z re-eksportów
+pakietu (brak zewnętrznych użytkowników); etap 02
+(`pipeline/polish_wfn/functions.py`) importuje `WFN_MEMBER` z
+`polmorfex.readers.lexical`. Czytnik, eksport 00a i testy bez zmian.
+Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+`pytest` (406 testów), `polmorfex --help` — bez błędów.
+
 ### REF-136 — wspólne stałe przestrzeni nazw XML
 
-- [ ] Przenieść `XML_NS` oraz identyfikator `XML_ID` do
+- [x] Przenieść `XML_NS` oraz identyfikator `XML_ID` do
   `core/constants.py` i używać `XML_ID = f"{XML_NS}id"`.
+
+  Wykonane 2026-12-21: `XML_NS` i `XML_ID = f"{XML_NS}id"` przeniesione do
+  `core/constants.py`. Usunięto definicje z `raw_sources/constants.py`,
+  `lifted_tables/constants.py` (`KORBA_ATTRIBUTES` używa teraz `XML_ID`),
+  `word_extraction/constants.py` oraz `readers/lexical/constants.py`
+  (`XML_ID_ATTR` usunięty, `parsers.py` używa `XML_ID`). Pakiety
+  re-eksportują stałe z `core` przez `__init__.py`. Bramki:
+  `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest` —
+  bez błędów (406 testów).
 
 Obecne definicje są w `pipeline/raw_sources/constants.py`,
 `pipeline/lifted_tables/constants.py`, `pipeline/word_extraction.py`
@@ -2931,9 +2991,16 @@ eksport i odczyt XML, w szczególności KORBY.
 
 ### REF-137 — wspólna klasyfikacja relacji symetrycznych
 
-- [ ] Wydzielić wspólne typy relacji symetrycznych do `core/constants.py`
+- [x] Wydzielić wspólne typy relacji symetrycznych do `core/constants.py`
   i wykorzystać je w `pipeline/relations/constants.py` oraz
   `readers/lexical/constants.py`.
+
+Wykonane (2026-12-21, commit patrz `git log`): `SYMMETRIC_RELATIONS`
+w `core/constants.py` definiuje pięć typów; `SYMMETRIC` w etapie
+`relations` to alias wspólnej definicji, a `KAIKKI_SYMMETRIC` to
+wyprowadzony podzbiór bez `see_also` (Kaikki go nie zgłasza).
+`PLWN_SYMMETRIC` zachowuje własną semantykę typów natywnych plWordNet.
+Bramki: ruff, mypy --strict, pytest (406 passed).
 
 `SYMMETRIC` obejmuje `family`, `synonym`, `antonym`, `variant`, `see_also`.
 `KAIKKI_SYMMETRIC` obejmuje pierwsze cztery. Wyprowadzić podzbiór Kaikki
@@ -2943,7 +3010,7 @@ natywne typy relacji plWordNet i wymaga zachowania własnej semantyki.
 
 ### REF-138 — wspólne identyfikatory etapów
 
-- [ ] Przenieść kanoniczne `STAGES` do `pipeline/constants.py` i powiązać
+- [x] Przenieść kanoniczne `STAGES` do `pipeline/constants.py` i powiązać
   z nim klucze `CODE_GROUPS` w `pipeline/run_manifest/constants.py`.
 
 `pipeline/runner/constants.py` oraz `CODE_GROUPS` opisują te same dziesięć
@@ -2953,7 +3020,7 @@ zależności oraz sprawdzić, czy wpisy odcisków kodu istnieją.
 
 ### REF-139 — wspólne natywne schematy UniSegments i Morfeusza
 
-- [ ] Wydzielić wspólne schematy tabel do `core/constants.py` i używać
+- [x] Wydzielić wspólne schematy tabel do `core/constants.py` i używać
   ich w eksporcie, normalizacji i czytnikach.
 
 UniSegments — `HEADERLESS["unisegments_metamorphosis"]` w
@@ -2968,9 +3035,21 @@ opcjonalnych pól.
 
 ### REF-140 — wspólny rejestr źródeł afiksów
 
-- [ ] Powiązać `AFFIX_LISTS` z `pipeline/polish_wfn/constants.py` z
+- [x] Powiązać `AFFIX_LISTS` z `pipeline/polish_wfn/constants.py` z
   rejestrem `core/source_flags` i `AFFIX_SOURCES` z
   `pipeline/run_manifest/constants.py`.
+
+  Wykonane 2026-12-21: `SourceSpec` dostał pole `affix_type`, a wpisety
+  `wiktionary_prefixes`/`wiktionary_suffixes` w rejestrze
+  `core/source_flags/constants.py` deklarują obok możliwości
+  `AFFIX_LISTS` swój typ afiksu (`prefix`/`suffix`). `AFFIX_LISTS` w
+  `pipeline/polish_wfn/constants.py` jest teraz wyprowadzone z rejestru
+  (kolejność: prefiksy, potem sufiksy, zgodna z dotychczasową
+  definicją); `AFFIX_SOURCES` w `pipeline/run_manifest/constants.py`
+  wyprowadzał się już z rejestru (`sources_with(Capability.AFFIX_LISTS)`)
+  i bez zmian. Reguły zaufania afiksom w etapie 02 nietknięte. Bramki:
+  `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`
+  — bez błędów (407 testów).
 
 Oba miejsca wymieniają źródła `wiktionary_prefixes` i
 `wiktionary_suffixes`. Deklarować tożsamość źródła oraz jego typ afiksu
@@ -2979,9 +3058,20 @@ definicji, zachowując kolejność i reguły zaufania afiksom w etapie 02.
 
 ### REF-141 — wspólne etykiety Obserwatorium UW i nazwy pospolitej
 
-- [ ] Ujednolicić nazwy `Odsyłacze` i `Warianty` używane w
+- [x] Ujednolicić nazwy `Odsyłacze` i `Warianty` używane w
   `OBSERVATORIUM_LABELS` i `UW_LINKS` oraz `COMMON_NAME` używane w
   `readers/lexical/constants.py` i jako literał w `readers/base/tags.py`.
+
+  Wykonane 2026-12-21: `OBSERVATORIUM_SEE_ALSO_LABEL` i
+  `OBSERVATORIUM_VARIANT_LABEL` dodano do `core/constants.py`;
+  `OBSERVATORIUM_LABELS` w `pipeline/lifted_tables/constants.py` oraz
+  `UW_LINKS` w `readers/lexical/constants.py` używają tych stałych
+  (pisownia i mapowania relacji bez zmian). `COMMON_NAME` przeniesiono
+  do `readers/base/constants.py` (re-eksport z `readers.base`);
+  `readers/base/tags.py` i `readers/lexical/tab_reader.py` korzystają ze
+  współdzielonej stałej zamiast literału i własnej definicji. Bramki:
+  `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`
+  — bez błędów (407 testów).
 
 Umieścić współdzielone etykiety Obserwatorium w `core/constants.py`,
 a `COMMON_NAME` w `readers/constants.py` lub innym istniejącym wspólnym
@@ -2990,7 +3080,7 @@ reguły metadanych nazw pospolitych.
 
 ### REF-142 — wspólne identyfikatory rodzajów segmentacji
 
-- [ ] Przenieść wspólne nazwy `analysis_source` do
+- [x] Przenieść wspólne nazwy `analysis_source` do
   `pipeline/constants.py` i używać ich w `morph_inventory` oraz
   `morph_stats`.
 

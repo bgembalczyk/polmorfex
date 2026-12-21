@@ -2,6 +2,12 @@
 
 import re
 
+from polmorfex.core.constants import (
+    OBSERVATORIUM_SEE_ALSO_LABEL,
+    OBSERVATORIUM_VARIANT_LABEL,
+    SYMMETRIC_RELATIONS,
+)
+
 # --------------------------------------------------------------- Kaikki
 # Affixes are kept as AffixInfo entries; signs are skipped.
 KAIKKI_AFFIX_POS = frozenset({"prefix", "suffix", "interfix"})
@@ -79,8 +85,9 @@ KAIKKI_LISTS = {
     "derived": ("derivation", True),
     "alt_of": ("variant", False),
 }
-# Relations that read the same from either word.
-KAIKKI_SYMMETRIC = frozenset({"synonym", "antonym", "family", "variant"})
+# Relations that read the same from either word. Kaikki never reports
+# ``see_also``, so its symmetric set is the shared one without it.
+KAIKKI_SYMMETRIC = SYMMETRIC_RELATIONS - {"see_also"}
 # The lists of templates, and what they are templates of.
 KAIKKI_TEMPLATES = {
     "head_templates": "head",
@@ -139,7 +146,10 @@ UW_ORIGINS = {
     "łacińskie": "la",
 }
 # Fields of the observatory naming other words, and their relation.
-UW_LINKS = {"Odsyłacze": "see_also", "Warianty": "variant"}
+UW_LINKS = {
+    OBSERVATORIUM_SEE_ALSO_LABEL: "see_also",
+    OBSERVATORIUM_VARIANT_LABEL: "variant",
+}
 CROSS_REFERENCE = re.compile(r"\b(?:por|zob)\.(?: też)?")
 # ----------------------------------------------------------- Polish WFN
 WFN_MEMBER = "polish-wfn-0.5/polish-wfn.tsv"
@@ -153,7 +163,5 @@ UPOS = {
     "VERB": "V",
     "AUX": "V",
 }
-COMMON_NAME = "nazwa_pospolita"
 TEI_NS = "{http://www.tei-c.org/ns/1.0}"
-XML_ID_ATTR = "{http://www.w3.org/XML/1998/namespace}id"
 KORBA_MORPH_SUFFIX = "ann_morphosyntax.xml"

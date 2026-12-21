@@ -5,7 +5,6 @@ from polmorfex.readers.lexical.ban_pl_vulgarisms_reader import (
 )
 from polmorfex.readers.lexical.ccpl_reader import CcplReader
 from polmorfex.readers.lexical.constants import (
-    COMMON_NAME,
     CROSS_REFERENCE,
     KAIKKI_AFFIXED,
     KAIKKI_BORROWED,
@@ -32,7 +31,6 @@ from polmorfex.readers.lexical.constants import (
     UW_ORIGINS,
     WFN_MEMBER,
     WFN_PARENT,
-    XML_ID_ATTR,
 )
 from polmorfex.readers.lexical.functions import (
     affix_kind,
@@ -114,7 +112,6 @@ from polmorfex.readers.lexical.zabawa_english_loans_reader import (
 )
 
 __all__ = [
-    "COMMON_NAME",
     "CROSS_REFERENCE",
     "KAIKKI_AFFIXED",
     "KAIKKI_BORROWED",
@@ -142,7 +139,6 @@ __all__ = [
     "UW_ORIGINS",
     "WFN_MEMBER",
     "WFN_PARENT",
-    "XML_ID_ATTR",
     "BanPlVulgarismsReader",
     "CcplReader",
     "ItEnglishBorrowingsReader",

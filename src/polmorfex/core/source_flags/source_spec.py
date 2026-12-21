@@ -18,6 +18,8 @@ class SourceSpec:
     sampled: bool = True
     # How its morph boundaries were annotated, e.g. ``manual``.
     annotation: str = ""
+    # The kind of affix its AFFIX_LISTS list holds, e.g. ``prefix``.
+    affix_type: str = ""
 
     @classmethod
     def of(
@@ -26,6 +28,7 @@ class SourceSpec:
         *capabilities: Capability,
         sampled: bool = True,
         annotation: str = "",
+        affix_type: str = "",
     ) -> Self:
         """Build the entry of ``source_id``; every source has words."""
         return cls(
@@ -34,4 +37,5 @@ class SourceSpec:
             SourceFlag.__members__.get(source_id.upper()),
             sampled=sampled,
             annotation=annotation,
+            affix_type=affix_type,
         )

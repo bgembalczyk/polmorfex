@@ -20,17 +20,18 @@ from polmorfex.core.paths import (
     WORDS_DIRNAME,
 )
 from polmorfex.pipeline import source_words
+from polmorfex.pipeline.constants import STAGES
 from polmorfex.pipeline.run_manifest import (
     CODE_GROUPS,
     PACKAGE,
     code_fingerprint,
     stage_parameters,
 )
+from polmorfex.pipeline.run_manifest import dataclasses as manifest_dataclasses
 from polmorfex.pipeline.runner import (
     PipelineOptions,
     run_pipeline,
 )
-from polmorfex.pipeline.runner import functions as runner_functions
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
     export_source_words,
@@ -161,7 +162,7 @@ def test_changed_code_and_parameters_block_resume(
     original_code = code_fingerprint
     with monkeypatch.context() as patch:
         patch.setattr(
-            runner_functions,
+            manifest_dataclasses,
             "code_fingerprint",
             lambda stage: "changed" if stage == "01" else original_code(stage),
         )
@@ -175,7 +176,7 @@ def test_changed_code_and_parameters_block_resume(
             result["sample_modulus"] = 999
         return result
 
-    monkeypatch.setattr(runner_functions, "stage_parameters", changed)
+    monkeypatch.setattr(manifest_dataclasses, "stage_parameters", changed)
     with pytest.raises(ValueError, match="Stage 01: parameters mismatch"):
         run_pipeline(replace(opts, from_stage="02", to_stage="02"))
 
@@ -301,6 +302,11 @@ def test_package_root_points_at_the_project() -> None:
     """Pin ``PACKAGE`` at the project tree root after the split."""
     assert PACKAGE.name == "polmorfex"
     assert (PACKAGE.parents[1] / "pyproject.toml").is_file()
+
+
+def test_code_group_keys_match_stages() -> None:
+    """``CODE_GROUPS`` keys equal ``STAGES`` in the same order."""
+    assert tuple(CODE_GROUPS) == STAGES
 
 
 def test_every_code_group_entry_exists() -> None:

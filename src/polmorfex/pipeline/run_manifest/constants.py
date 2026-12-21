@@ -3,13 +3,14 @@
 from pathlib import Path
 
 from polmorfex.core.source_flags import Capability, sources_with
+from polmorfex.pipeline.constants import STAGES
 
 SCHEMA_VERSION = 1
 AFFIX_SOURCES = sources_with(Capability.AFFIX_LISTS)
 # ``run_manifest`` is a package, so the tree root sits two levels up.
 PACKAGE = Path(__file__).resolve().parents[2]
-# Include shared code plus the actual modules imported by each stage.
-CODE_GROUPS = {
+# Shared code plus the modules imported by each stage, keyed by stage.
+_GROUP_FILES: dict[str, tuple[str, ...]] = {
     "00a": (
         "raw_sources",
         "sample_words.py",
@@ -65,3 +66,15 @@ CODE_GROUPS = {
         "nested_columns.py",
     ),
 }
+
+# Derive ``CODE_GROUPS`` from the canonical ``STAGES`` so the manifest
+# keys stay exactly aligned with the pipeline stage list.
+_missing = [stage for stage in STAGES if stage not in _GROUP_FILES]
+_extra = [stage for stage in _GROUP_FILES if stage not in STAGES]
+if _missing or _extra:
+    msg = (
+        "CODE_GROUPS out of sync with STAGES: "
+        f"missing={_missing}, extra={_extra}"
+    )
+    raise ValueError(msg)
+CODE_GROUPS = {stage: _GROUP_FILES[stage] for stage in STAGES}

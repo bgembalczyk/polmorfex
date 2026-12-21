@@ -10,7 +10,6 @@ from polmorfex.core.io import (
     TsvSampling,
     manifest_sha256,
     sample_path_of,
-    table_info,
     write_summary_yaml,
     write_tsv_summary,
 )
@@ -101,7 +100,7 @@ def write_inflection_files(
             table.write(
                 values, sampled=in_canary_sample(pair[0], sampling.modulus)
             )
-    return table_info(data_path, table.rows), table.summary(root)
+    return TableInfo.from_file(data_path, table.rows), table.summary(root)
 
 
 def write_active_inflections_table(
@@ -184,7 +183,7 @@ def write_identity_forms_table(
                 ),
                 sampled=in_canary_sample(word, modulus),
             )
-    info = table_info(path, table.rows)
+    info = TableInfo.from_file(path, table.rows)
     related = len(forms.keys() & part.related_words())
     return info, {
         **table.summary(output_dir),
@@ -214,7 +213,7 @@ def write_derivations_table(
         rows,
         TsvSampling(public_sources, modulus),
     )
-    return table_info(path, len(rows)), summary
+    return TableInfo.from_file(path, len(rows)), summary
 
 
 def write_ambiguous_table(
@@ -250,7 +249,7 @@ def write_ambiguous_table(
         rows,
         TsvSampling(public_sources, modulus),
     )
-    return table_info(path, len(rows)), summary
+    return TableInfo.from_file(path, len(rows)), summary
 
 
 def write_conflict_file(
@@ -294,7 +293,7 @@ def write_conflict_file(
         sampling,
     )
     by_origin = Counter(row.origin for row in conflict_rows)
-    info = table_info(out_path, len(conflict_rows))
+    info = TableInfo.from_file(out_path, len(conflict_rows))
     count_key = "deferred_count" if subdir == "deferred" else "rows"
     return info, {
         "name": name,

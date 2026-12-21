@@ -13,6 +13,5 @@ BASE_COLUMNS = (
     "source_row",
     "source_field",
 )
-XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 KORBA_MORPHOLOGY = "ann_morphosyntax"
 KORBA_SEGMENTATION = "ann_segmentation"

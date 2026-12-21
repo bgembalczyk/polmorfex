@@ -75,8 +75,16 @@ SOURCES: tuple[SourceSpec, ...] = (
     SourceSpec.of("obserwatorium_uw", Capability.RELATIONS),
     SourceSpec.of("klauze_dog_names", Capability.RELATIONS),
     SourceSpec.of("it_english_borrowings", Capability.RELATIONS),
-    SourceSpec.of("wiktionary_prefixes", Capability.AFFIX_LISTS),
-    SourceSpec.of("wiktionary_suffixes", Capability.AFFIX_LISTS),
+    SourceSpec.of(
+        "wiktionary_prefixes",
+        Capability.AFFIX_LISTS,
+        affix_type="prefix",
+    ),
+    SourceSpec.of(
+        "wiktionary_suffixes",
+        Capability.AFFIX_LISTS,
+        affix_type="suffix",
+    ),
     SourceSpec.of("ojikm_slownik"),
     SourceSpec.of("zabawa_english_loans"),
     SourceSpec.of("ban_pl_vulgarisms"),
