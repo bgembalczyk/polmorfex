@@ -1,7 +1,7 @@
 """Constants of the ``relations`` stage."""
 
 from polmorfex.core.source_flags import Capability, sources_with
-from polmorfex.pipeline.bucket_spill import PART_SEPARATOR
+from polmorfex.pipeline.constants import PART_SEPARATOR
 
 RELATIONS_FILENAME = "relations.tsv"
 

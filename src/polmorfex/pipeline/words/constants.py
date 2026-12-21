@@ -2,7 +2,8 @@
 
 from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.source_flags import Capability, sources_with
-from polmorfex.pipeline.bucket_spill import BUCKETS, PART_SEPARATOR
+from polmorfex.pipeline.bucket_spill import BUCKETS
+from polmorfex.pipeline.constants import PART_SEPARATOR
 
 # The shared sample modulus: some hundreds of several million words.
 DEFAULT_WORD_LIST_MODULUS = SAMPLE_MODULUS

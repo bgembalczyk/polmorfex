@@ -2933,12 +2933,20 @@ wdrożeniu i zatwierdzić każde spójne zadanie osobnym commitem.
 
 ### REF-134 — wspólny `PART_SEPARATOR`
 
-- [ ] Przenieść `PART_SEPARATOR = "\x1e"` z `pipeline/words/constants.py`
+- [x] Przenieść `PART_SEPARATOR = "\x1e"` z `pipeline/words/constants.py`
   i `pipeline/relations/constants.py` do `pipeline/constants.py`.
 
 Oba etapy używają separatora między wierszem tabeli a informacją o jego
 publicznych źródłach w tymczasowych plikach. Przepiąć zapis i odczyt na
 wspólną stałą, zachowując format plików.
+
+Wykonano 2026-12-21: definicja (wcześniej w `pipeline/bucket_spill.py`,
+wydzielonym po powstaniu wpisu) przeniesiona do `pipeline/constants.py`;
+`bucket_spill.py`, `words/constants.py` i `relations/constants.py`
+importują ją ze wspólnego modułu, a `tests/test_bucket_spill.py` z
+`pipeline.constants`. Format plików tymczasowych bez zmian. Weryfikacja:
+`ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`
+(406 testów) — bez błędów.
 
 ### REF-135 — wspólna ścieżka archiwum Polish WFN
 
