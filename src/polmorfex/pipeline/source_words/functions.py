@@ -66,6 +66,7 @@ from polmorfex.pipeline.singleton_lists import (
     SPARSE_COLUMN_REASON,
     SPARSE_COLUMNS_KEY,
     UNIFORM_LISTS_KEY,
+    UNWRAPPED_LABELLED_KEY,
     UNWRAPPED_LIST_DEPTHS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
@@ -75,7 +76,9 @@ from polmorfex.pipeline.singleton_lists import (
     constant_columns_for,
     drop_columns,
     expand_columns,
+    expand_labelled_columns,
     filter_row_values,
+    filter_unwrapped_labelled,
     filter_unwrapped_objects,
     filtered_values_for,
     mapped_columns_for,
@@ -88,10 +91,12 @@ from polmorfex.pipeline.singleton_lists import (
     singleton_depths_for,
     sparse_columns_for,
     sparse_hits,
+    spread_unwrapped_labelled,
     spread_unwrapped_objects,
     table_split_for,
     uniform_list_columns_for,
     unwrap_row,
+    unwrapped_labelled_for,
     unwrapped_objects_for,
 )
 from polmorfex.pipeline.source_words.constants import TSV_SUFFIX
@@ -287,6 +292,7 @@ class TableWriters:
     unwrapped: tuple[str, ...]
     unwrapped_depths: dict[str, int]
     unwrapped_objs: dict[str, tuple[str, ...]]
+    unwrapped_labelled: dict[str, tuple[str, ...]]
     sparse: tuple[str, ...]
     required: tuple[str, ...]
     constants: dict[str, str]
@@ -327,6 +333,10 @@ class TableWriters:
         if self.unwrapped_objs:
             processed = spread_unwrapped_objects(
                 processed, self.unwrapped_objs
+            )
+        if self.unwrapped_labelled:
+            processed = spread_unwrapped_labelled(
+                processed, self.unwrapped_labelled
             )
         sparse_cols = sparse_hits(processed, self.sparse)
         if sparse_cols:
@@ -675,7 +685,10 @@ class TableWriters:
             if (part, spec.column) in self.dict_writers
         )
         active_json = drop_columns(
-            expand_columns(self.json_columns, self.unwrapped_objs),
+            expand_labelled_columns(
+                expand_columns(self.json_columns, self.unwrapped_objs),
+                self.unwrapped_labelled,
+            ),
             (
                 *omitted,
                 *self.constants,
@@ -689,10 +702,20 @@ class TableWriters:
             for name, keys in raw_objs.items()
             if name not in dead_objs
         }
+        active_unwrapped_labelled = filter_unwrapped_labelled(
+            self.unwrapped_labelled, omitted
+        )
+        labelled_triples = {
+            lifted_part(prefix, key)
+            for prefix in active_unwrapped_labelled
+            for key in ("label", "text", "html")
+        }
         part_unwrapped = [
             col
             for col in self.unwrapped
-            if col in part_cols_set or col in active_unwrapped_objs
+            if col in part_cols_set
+            or col in active_unwrapped_objs
+            or col in labelled_triples
         ]
         summary = self.active[part].summary(self.root)
         summary["columns"] = part_cols
@@ -710,6 +733,11 @@ class TableWriters:
             summary[UNWRAPPED_OBJECTS_KEY] = {
                 name: list(keys)
                 for name, keys in active_unwrapped_objs.items()
+            }
+        if active_unwrapped_labelled:
+            summary[UNWRAPPED_LABELLED_KEY] = {
+                name: list(labels)
+                for name, labels in active_unwrapped_labelled.items()
             }
         self._apply_column_metadata(summary, part, part_cols_set)
         summary.update(lifted_meta)
@@ -834,7 +862,10 @@ def export_table(
     unwrapped = singleton_columns_for(source, columns)
     unwrapped_depths = singleton_depths_for(source, unwrapped)
     unwrapped_objs = unwrapped_objects_for(source, unwrapped)
-    expanded_columns = expand_columns(columns, unwrapped_objs)
+    unwrapped_labelled = unwrapped_labelled_for(source, unwrapped)
+    expanded_columns = expand_labelled_columns(
+        expand_columns(columns, unwrapped_objs), unwrapped_labelled
+    )
     sparse = sparse_columns_for(source, expanded_columns)
     remaining = drop_columns(expanded_columns, sparse)
     constants = constant_columns_for(source, remaining)
@@ -861,6 +892,7 @@ def export_table(
         unwrapped=unwrapped,
         unwrapped_depths=unwrapped_depths,
         unwrapped_objs=unwrapped_objs,
+        unwrapped_labelled=unwrapped_labelled,
         sparse=sparse,
         required=required,
         constants=constants,

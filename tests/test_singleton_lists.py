@@ -34,6 +34,7 @@ from polmorfex.pipeline.singleton_lists import (
     SPARSE_COLUMN_REASON,
     SPARSE_COLUMNS_KEY,
     UNIFORM_LISTS_KEY,
+    UNWRAPPED_LABELLED_KEY,
     UNWRAPPED_LIST_DEPTHS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
@@ -595,9 +596,10 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
         "fields": [{"label": "Odsyłacze", "text": "x", "html": "<p>x</p>"}],
         "senses": [
             {
-                "fields": [{"label": "Definicja", "text": "d", "html": "d"}],
+                "fields": [
+                    {"label": "Definicja", "text": "d", "html": "<p>d</p>"}
+                ],
             },
-            {"fields": []},
         ],
         "tags": [{"label": "rzecz."}],
         "dataset": "obserwatorium_uw",
@@ -3232,3 +3234,132 @@ def test_stage00b_uw_deduplicates_rows_and_drops_constant_dataset(
         "szkiełkowiczka",
     ]
     assert all(r.cells["dataset"] == "obserwatorium_uw" for r in read_back)
+
+
+def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
+    tmp_path: Path,
+) -> None:
+    """Unwrap UW senses, spread labels, defer multi-sense and <10%."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "obserwatorium_uw")
+    std_field = [{"label": "Odsyłacze", "text": "x", "html": "<p>x</p>"}]
+    records: list[dict[str, Any]] = [
+        {
+            "headword": "uwu",
+            "fields": std_field,
+            "senses": [],
+            "tags": [{"label": "Wykrzyknik"}],
+            "dataset": "obserwatorium_uw",
+        },
+        {
+            "headword": "kot",
+            "fields": [
+                {
+                    "label": "Odsyłacze",
+                    "text": "zob. kotek",
+                    "html": "<a>k</a>",
+                }
+            ],
+            "senses": [
+                {
+                    "fields": [
+                        {
+                            "label": "Definicja",
+                            "text": "zwierzę\ndomowe",
+                            "html": "<p>zwierzę</p>",
+                        },
+                        {
+                            "label": "Przykłady użycia",
+                            "text": "Mam kota.",
+                            "html": "<p>Mam kota.</p>",
+                        },
+                    ]
+                }
+            ],
+            "tags": [{"label": "Rzeczownik"}],
+            "dataset": "obserwatorium_uw",
+        },
+        {
+            "headword": "dwuznaczne",
+            "fields": std_field,
+            "senses": [
+                {
+                    "fields": [
+                        {"label": "Definicja", "text": "a", "html": "<p>a</p>"}
+                    ]
+                },
+                {
+                    "fields": [
+                        {"label": "Definicja", "text": "b", "html": "<p>b</p>"}
+                    ]
+                },
+            ],
+            "tags": [{"label": "Rzeczownik"}],
+            "dataset": "obserwatorium_uw",
+        },
+        {
+            "headword": "rzadkie",
+            "fields": std_field,
+            "senses": [
+                {
+                    "fields": [
+                        {
+                            "label": "Definicja",
+                            "text": "x",
+                            "html": "<p>x</p>",
+                        },
+                        {"label": "Wymowa", "text": "w", "html": "<p>w</p>"},
+                    ]
+                }
+            ],
+            "tags": [{"label": "Rzeczownik"}],
+            "dataset": "obserwatorium_uw",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "obserwatorium_uw",
+        "uw.jsonl",
+        records,
+        json_columns=["headword", "fields", "senses", "tags"],
+    )
+    out = tmp_path / "00b"
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("obserwatorium_uw",),
+        )
+    )
+    assert (result.records, result.deferred) == (TWO, TWO)
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["obserwatorium_uw"]["uw.jsonl"]["records"]
+    assert table[UNWRAPPED_LABELLED_KEY] == {
+        "senses.fields": [
+            "Definicja",
+            "Przykłady użycia",
+            "Odsyłacze",
+            "Warianty",
+        ]
+    }
+    assert "senses.fields.label" not in table["columns"]
+    assert "senses.fields.Definicja.text" in table["columns"]
+    assert "senses.fields.Wymowa.text" not in table["columns"]
+    assert "senses.fields.Wymowa.text" in table[SPARSE_COLUMNS_KEY]
+    assert table["deferred_file"]["reasons"] == {
+        MULTI_ELEMENT_REASON: 1,
+        SPARSE_COLUMN_REASON: 1,
+    }
+
+    # Stage 00c restores 0-sense and 1-sense rows losslessly.
+    read_back = list(
+        RawSource(
+            out,
+            "obserwatorium_uw",
+            summary["tables"]["obserwatorium_uw"],
+        ).records("records")
+    )
+    assert len(read_back) == TWO
+    assert json.loads(read_back[0].cells["senses"]) == []
+    assert json.loads(read_back[1].cells["senses"]) == records[1]["senses"]

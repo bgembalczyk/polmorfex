@@ -19,6 +19,8 @@ from typing import TYPE_CHECKING, Any
 
 from polmorfex.pipeline.ccpl_table.constants import SEGMENT_COLUMNS
 from polmorfex.pipeline.lifted_tables.constants import (
+    LABEL_VALUES,
+    OBSERVATORIUM_SENSE_LABELS,
     PLWN_DC,
     SEPARATOR,
     UD_FEATURES,
@@ -46,6 +48,7 @@ DEFERRED_DIRNAME = "deferred"
 UNWRAPPED_LISTS_KEY = "unwrapped_lists"
 UNWRAPPED_LIST_DEPTHS_KEY = "unwrapped_list_depths"
 UNWRAPPED_OBJECTS_KEY = "unwrapped_objects"
+UNWRAPPED_LABELLED_KEY = "unwrapped_labelled"
 SPARSE_COLUMNS_KEY = "dropped_sparse_columns"
 REQUIRED_COLUMNS_KEY = "required_columns"
 CONSTANT_COLUMNS_KEY = "constant_columns"
@@ -97,6 +100,12 @@ SINGLETON_LISTS: dict[str, tuple[str, ...]] = {
         "senses.categories.kind",
         "senses.categories.source",
     ),
+    "obserwatorium_uw": (
+        "senses.fields.label",
+        "senses.fields.text",
+        "senses.fields.html",
+        "senses.tags.label",
+    ),
     "unisegments_metamorphosis": tuple(
         f"annotation_json.UD_feats.{feat}"
         for feat in UD_FEATURES
@@ -145,6 +154,12 @@ SPARSE_COLUMNS: dict[str, tuple[str, ...]] = {
         "fields.Informacja o wartości ekspresywnej jednostki.html",
         "fields.Kolokacje.html",
         "fields.Przykłady użycia.html",
+        "senses.fields.Informacja gramatyczna.text",
+        "senses.fields.Informacja gramatyczna.html",
+        "senses.fields.Wymowa.text",
+        "senses.fields.Wymowa.html",
+        "senses.fields.Kolokacje.text",
+        "senses.fields.Kolokacje.html",
         "senses.tags.label",
     ),
     "plwordnet": (
@@ -233,6 +248,14 @@ UNWRAPPED_OBJECTS: dict[str, dict[str, tuple[str, ...]]] = {
     "kaikki_enwiktionary": {
         "head_templates.args": KAIKKI_EN_HEAD_TEMPLATE_ARGS,
         "inflection_templates.args": KAIKKI_EN_INFLECTION_TEMPLATE_ARGS,
+    },
+}
+
+# Unwrapped singleton-list groups of ``{label, text, html}`` columns
+# spread into per-label ``<prefix>.<label>.{text,html}`` columns.
+UNWRAPPED_LABELLED: dict[str, dict[str, tuple[str, ...]]] = {
+    "obserwatorium_uw": {
+        "senses.fields": OBSERVATORIUM_SENSE_LABELS,
     },
 }
 
@@ -693,6 +716,143 @@ def filter_unwrapped_objects(
         name: tuple(key for key in keys if part(name, key) not in omitted)
         for name, keys in objects.items()
     }
+
+
+def unwrapped_labelled_for(
+    source: str, unwrapped: Sequence[str]
+) -> dict[str, tuple[str, ...]]:
+    """Return configured labelled-group lifts among ``unwrapped``."""
+    configured = UNWRAPPED_LABELLED.get(source, {})
+    if not configured or not unwrapped:
+        return {}
+    present = set(unwrapped)
+    return {
+        prefix: labels
+        for prefix, labels in configured.items()
+        if all(
+            part(prefix, key) in present for key in ("label", *LABEL_VALUES)
+        )
+    }
+
+
+def expand_labelled_columns(
+    columns: Sequence[str], labelled: Mapping[str, Sequence[str]]
+) -> list[str]:
+    """Replace ``prefix.{label,text,html}`` with per-label columns."""
+    if not labelled:
+        return list(columns)
+    label_starts = {part(prefix, "label"): prefix for prefix in labelled}
+    hidden = {part(prefix, key) for prefix in labelled for key in LABEL_VALUES}
+    expanded: list[str] = []
+    for name in columns:
+        if name in hidden:
+            continue
+        prefix = label_starts.get(name)
+        if prefix is None:
+            expanded.append(name)
+            continue
+        expanded.extend(
+            part(part(prefix, label), value)
+            for label in labelled[prefix]
+            for value in LABEL_VALUES
+        )
+    return expanded
+
+
+def filter_unwrapped_labelled(
+    labelled: Mapping[str, Sequence[str]], dropped: Sequence[str]
+) -> dict[str, tuple[str, ...]]:
+    """Keep labels that retain at least one non-dropped value column."""
+    if not labelled or not dropped:
+        return {name: tuple(labels) for name, labels in labelled.items()}
+    omitted = set(dropped)
+    return {
+        prefix: tuple(
+            label
+            for label in labels
+            if any(
+                part(part(prefix, label), value) not in omitted
+                for value in LABEL_VALUES
+            )
+        )
+        for prefix, labels in labelled.items()
+    }
+
+
+def _spread_labelled_group(
+    row: Mapping[str, str],
+    prefix: str,
+    labels: Sequence[str],
+    out: dict[str, str],
+) -> None:
+    """Spread one unwrapped labelled triple into ``out``."""
+    allowed = set(labels)
+    for label in labels:
+        for value in LABEL_VALUES:
+            out[part(part(prefix, label), value)] = ""
+    label_cell = row.get(part(prefix, "label"), "")
+    if label_cell in {"", "[]", "null"}:
+        return
+    lbs = json.loads(label_cell)
+    txts = json.loads(row.get(part(prefix, "text"), "[]"))
+    htms = json.loads(row.get(part(prefix, "html"), "[]"))
+    seen: set[str] = set()
+    for lb, tx, ht in zip(lbs, txts, htms, strict=True):
+        if not isinstance(lb, str) or lb not in allowed or lb in seen:
+            msg = f"Unexpected or duplicate sense label {lb!r} in {prefix!r}"
+            raise ValueError(msg)
+        seen.add(lb)
+        if tx is not None:
+            out[part(part(prefix, lb), "text")] = json_text(tx)
+        if ht is not None:
+            out[part(part(prefix, lb), "html")] = json_text(ht)
+
+
+def spread_unwrapped_labelled(
+    row: Mapping[str, str], labelled: Mapping[str, Sequence[str]]
+) -> dict[str, str]:
+    """Spread unwrapped ``{label, text, html}`` groups into columns."""
+    if not labelled:
+        return dict(row)
+    replaced = {
+        part(prefix, key)
+        for prefix in labelled
+        for key in ("label", *LABEL_VALUES)
+    }
+    out = {name: cell for name, cell in row.items() if name not in replaced}
+    for prefix, labels in labelled.items():
+        _spread_labelled_group(row, prefix, labels, out)
+    return out
+
+
+def join_unwrapped_labelled(
+    cells: Mapping[str, str], labelled: Mapping[str, Sequence[str]]
+) -> dict[str, str]:
+    """Rebuild unwrapped labelled triples from per-label columns."""
+    if not labelled:
+        return dict(cells)
+    updated = dict(cells)
+    for prefix, labels in labelled.items():
+        out_labels: list[str] = []
+        out_texts: list[object] = []
+        out_htmls: list[object] = []
+        for label in labels:
+            text_cell = updated.get(part(part(prefix, label), "text"), "")
+            html_cell = updated.get(part(part(prefix, label), "html"), "")
+            if not text_cell and not html_cell:
+                continue
+            out_labels.append(label)
+            out_texts.append(json.loads(text_cell) if text_cell else None)
+            out_htmls.append(json.loads(html_cell) if html_cell else None)
+        if out_labels:
+            updated[part(prefix, "label")] = json_text(out_labels)
+            updated[part(prefix, "text")] = json_text(out_texts)
+            updated[part(prefix, "html")] = json_text(out_htmls)
+        else:
+            updated[part(prefix, "label")] = "[]"
+            updated[part(prefix, "text")] = "[]"
+            updated[part(prefix, "html")] = "[]"
+    return updated
 
 
 def unwrap_cell(cell: str, depth: int = 1) -> tuple[str, bool]:

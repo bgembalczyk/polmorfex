@@ -69,6 +69,16 @@ OBSERVATORIUM_LABELS = (
     "Przykłady użycia",
 )
 
+OBSERVATORIUM_SENSE_LABELS = (
+    "Definicja",
+    "Przykłady użycia",
+    OBSERVATORIUM_SEE_ALSO_LABEL,
+    OBSERVATORIUM_VARIANT_LABEL,
+    "Informacja gramatyczna",
+    "Wymowa",
+    "Kolokacje",
+)
+
 # The columns ``label.value`` of the fields that are accepted but not
 # kept, as Stage 00c reads only the headword.
 OBSERVATORIUM_DROPPED_LABELS = (

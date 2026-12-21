@@ -19,12 +19,14 @@ from polmorfex.pipeline.singleton_lists import (
     MAPPED_COLUMNS_KEY,
     SHAPE_CONSTANT_COLUMNS_KEY,
     UNIFORM_LISTS_KEY,
+    UNWRAPPED_LABELLED_KEY,
     UNWRAPPED_LIST_DEPTHS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
     expand_mapped_cells,
     expand_shape_constants,
     expand_uniform_cells,
+    join_unwrapped_labelled,
     join_unwrapped_objects,
     rewrap_cells,
 )
@@ -63,33 +65,52 @@ def _read_jsonl_records(
             yield Record(file, table, number, cells)
 
 
+def _restore_cells(
+    cells: dict[str, str],
+    summary: dict[str, Any],
+    dictionaries: dict[str, dict[str, str]],
+) -> dict[str, str]:
+    """Apply Stage 00b metadata reversals to one row's cell mapping."""
+    if constants := summary.get(CONSTANT_COLUMNS_KEY):
+        cells.update(constants)
+    if mapped_cols := summary.get(MAPPED_COLUMNS_KEY):
+        cells = expand_mapped_cells(cells, mapped_cols)
+    if dictionaries:
+        cells = expand_dictionary_cells(cells, dictionaries)
+    list_cols = summary.get(LISTS_KEY, {})
+    if unwrapped_objs := summary.get(UNWRAPPED_OBJECTS_KEY):
+        cells = join_unwrapped_objects(cells, unwrapped_objs, list_cols)
+    if unwrapped_labelled := summary.get(UNWRAPPED_LABELLED_KEY):
+        cells = join_unwrapped_labelled(cells, unwrapped_labelled)
+    if unwrapped := summary.get(UNWRAPPED_LISTS_KEY):
+        cells = rewrap_cells(
+            cells,
+            unwrapped,
+            list_cols,
+            summary.get(UNWRAPPED_LIST_DEPTHS_KEY, {}),
+        )
+    if shape_constants := summary.get(SHAPE_CONSTANT_COLUMNS_KEY):
+        cells = expand_shape_constants(cells, shape_constants)
+    if uniform_lists := summary.get(UNIFORM_LISTS_KEY):
+        cells = expand_uniform_cells(cells, uniform_lists, list_cols)
+    return cells
+
+
 def _read_tsv_records(
     path: Path, file: str, table: str, summary: dict[str, Any]
 ) -> Iterator[Record]:
     """Read Stage 00b TSV rows via PyArrow streaming CSV."""
     header = read_tsv_header(path)
     names = native_columns(summary)
-    constants: dict[str, str] = summary.get(CONSTANT_COLUMNS_KEY, {})
-    mapped_cols: dict[str, dict[str, Any]] = summary.get(
-        MAPPED_COLUMNS_KEY, {}
-    )
-    shape_constants: dict[str, dict[str, str]] = summary.get(
-        SHAPE_CONSTANT_COLUMNS_KEY, {}
-    )
     dictionaries = load_column_dictionaries(path, summary)
-    uniform_lists = tuple(summary.get(UNIFORM_LISTS_KEY, ()))
     joined = (
-        bool(constants)
-        or bool(mapped_cols)
-        or bool(shape_constants)
+        bool(summary.get(CONSTANT_COLUMNS_KEY))
+        or bool(summary.get(MAPPED_COLUMNS_KEY))
+        or bool(summary.get(SHAPE_CONSTANT_COLUMNS_KEY))
         or bool(dictionaries)
-        or bool(uniform_lists)
+        or bool(summary.get(UNIFORM_LISTS_KEY))
         or names != header
     )
-    unwrapped = tuple(summary.get(UNWRAPPED_LISTS_KEY, ()))
-    unwrapped_depths = summary.get(UNWRAPPED_LIST_DEPTHS_KEY, {})
-    unwrapped_objs = summary.get(UNWRAPPED_OBJECTS_KEY, {})
-    list_cols = summary.get(LISTS_KEY, {})
     rows = TokenRows.from_summary(summary)
     numbered = rows is not None and rows.numbered
     position = 0
@@ -100,25 +121,9 @@ def _read_tsv_records(
         ]
         for values in zip(*columns, strict=True):
             position += 1
-            cells = dict(zip(header, values, strict=True))
-            if constants:
-                cells.update(constants)
-            if mapped_cols:
-                cells = expand_mapped_cells(cells, mapped_cols)
-            if dictionaries:
-                cells = expand_dictionary_cells(cells, dictionaries)
-            if unwrapped_objs:
-                cells = join_unwrapped_objects(
-                    cells, unwrapped_objs, list_cols
-                )
-            if unwrapped:
-                cells = rewrap_cells(
-                    cells, unwrapped, list_cols, unwrapped_depths
-                )
-            if shape_constants:
-                cells = expand_shape_constants(cells, shape_constants)
-            if uniform_lists:
-                cells = expand_uniform_cells(cells, uniform_lists, list_cols)
+            cells = _restore_cells(
+                dict(zip(header, values, strict=True)), summary, dictionaries
+            )
             yield Record(
                 file,
                 table,
