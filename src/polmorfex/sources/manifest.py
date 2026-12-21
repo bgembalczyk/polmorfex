@@ -1,9 +1,7 @@
 """Loading and validation of ``SOURCE.yaml`` manifests."""
 
 from pathlib import Path
-from typing import TYPE_CHECKING, cast
-
-import yaml
+from typing import TYPE_CHECKING
 
 from polmorfex.sources.constants import REFERENCE_STEMS, SHA256_RE
 from polmorfex.sources.dataclasses import SourceFile, SourceManifest
@@ -58,42 +56,7 @@ def parse_file_entry(raw: object, ctx: str) -> SourceFile:
 
 def load_manifest(manifest_path: Path) -> SourceManifest:
     """Load and validate a single ``SOURCE.yaml`` manifest."""
-    ctx = str(manifest_path)
-    try:
-        text = manifest_path.read_text(encoding="utf-8")
-        raw = (
-            yaml.load(text, Loader=yaml.CSafeLoader)
-            if hasattr(yaml, "CSafeLoader")
-            else yaml.safe_load(text)
-        )
-    except (OSError, UnicodeDecodeError, yaml.YAMLError) as exc:
-        msg = f"Cannot read manifest {ctx}: {exc}"
-        raise SourceError(msg) from exc
-    if not isinstance(raw, dict):
-        msg = f"Manifest {ctx} must contain a top-level mapping"
-        raise SourceError(msg)
-    data = cast("dict[object, object]", raw)
-
-    source_id = require_str(data, "id", ctx)
-    if source_id != manifest_path.parent.name:
-        msg = f"Manifest {ctx}: 'id' must equal its directory name"
-        raise SourceError(msg)
-    name = require_str(data, "name", ctx)
-    raw_files = data.get("files")
-    if not isinstance(raw_files, list) or not raw_files:
-        msg = f"Manifest {ctx} must declare a non-empty 'files' list"
-        raise SourceError(msg)
-
-    files = tuple(parse_file_entry(item, ctx) for item in raw_files)
-    license_info = data.get("license")
-    spdx = license_info.get("spdx") if isinstance(license_info, dict) else None
-    return SourceManifest(
-        source_id=source_id,
-        name=name,
-        directory=manifest_path.parent,
-        files=files,
-        license_spdx=spdx if isinstance(spdx, str) else None,
-    )
+    return SourceManifest.load(manifest_path)
 
 
 def discover_manifests(sources_dir: Path) -> list[SourceManifest]:
@@ -126,17 +89,7 @@ def resolve_file_path(
     downloads_dir: Path,
 ) -> Path:
     """Return the local filesystem path for a declared source file."""
-    base = (
-        downloads_dir / manifest.directory.parent.name / manifest.source_id
-        if item.storage != "git"
-        else manifest.directory
-    )
-    resolved_base = base.resolve()
-    candidate = (base / item.path).resolve()
-    if not candidate.is_relative_to(resolved_base):
-        msg = f"Path '{item.path}' escapes source directory '{base}'"
-        raise SourceError(msg)
-    return candidate
+    return manifest.resolve_file(item, downloads_dir)
 
 
 def raw_source_path(path: Path) -> Path:

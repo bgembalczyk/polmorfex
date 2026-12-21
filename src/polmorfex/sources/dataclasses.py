@@ -5,10 +5,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
+import yaml
+
+from polmorfex.sources.download import latest_sha1
+from polmorfex.sources.enums import SyncStatus
 from polmorfex.sources.source_error import SourceError
 
 if TYPE_CHECKING:
-    from polmorfex.sources.enums import SyncStatus
     from polmorfex.sources.types import StorageMode
 
 
@@ -138,6 +141,117 @@ class SourceManifest:
     directory: Path
     files: tuple[SourceFile, ...]
     license_spdx: str | None = None
+
+    @property
+    def manifest_path(self) -> Path:
+        """Path of this source's ``SOURCE.yaml`` file."""
+        return self.directory / "SOURCE.yaml"
+
+    @classmethod
+    def load(cls, manifest_path: Path) -> SourceManifest:
+        """Load and validate a single ``SOURCE.yaml`` manifest."""
+        # Local import: manifest imports this module at module level.
+        from polmorfex.sources.manifest import (  # noqa: PLC0415
+            parse_file_entry,
+            require_str,
+        )
+
+        ctx = str(manifest_path)
+        try:
+            text = manifest_path.read_text(encoding="utf-8")
+            raw = (
+                yaml.load(text, Loader=yaml.CSafeLoader)
+                if hasattr(yaml, "CSafeLoader")
+                else yaml.safe_load(text)
+            )
+        except (OSError, UnicodeDecodeError, yaml.YAMLError) as exc:
+            msg = f"Cannot read manifest {ctx}: {exc}"
+            raise SourceError(msg) from exc
+        if not isinstance(raw, dict):
+            msg = f"Manifest {ctx} must contain a top-level mapping"
+            raise SourceError(msg)
+        data = cast("dict[object, object]", raw)
+
+        source_id = require_str(data, "id", ctx)
+        if source_id != manifest_path.parent.name:
+            msg = f"Manifest {ctx}: 'id' must equal its directory name"
+            raise SourceError(msg)
+        name = require_str(data, "name", ctx)
+        raw_files = data.get("files")
+        if not isinstance(raw_files, list) or not raw_files:
+            msg = f"Manifest {ctx} must declare a non-empty 'files' list"
+            raise SourceError(msg)
+
+        files = tuple(parse_file_entry(item, ctx) for item in raw_files)
+        license_info = data.get("license")
+        spdx = (
+            license_info.get("spdx")
+            if isinstance(license_info, dict)
+            else None
+        )
+        return cls(
+            source_id=source_id,
+            name=name,
+            directory=manifest_path.parent,
+            files=files,
+            license_spdx=spdx if isinstance(spdx, str) else None,
+        )
+
+    def resolve_file(self, item: SourceFile, downloads_dir: Path) -> Path:
+        """Local filesystem path for one declared source file."""
+        base = (
+            downloads_dir / self.directory.parent.name / self.source_id
+            if item.storage != "git"
+            else self.directory
+        )
+        resolved_base = base.resolve()
+        candidate = (base / item.path).resolve()
+        if not candidate.is_relative_to(resolved_base):
+            msg = f"Path '{item.path}' escapes source directory '{base}'"
+            raise SourceError(msg)
+        return candidate
+
+    def declared_files(self, downloads_dir: Path, suffix: str) -> list[Path]:
+        """Manifest's files whose name ends with ``suffix``."""
+        paths = [
+            self.resolve_file(item, downloads_dir)
+            for item in self.files
+            if item.path.endswith(suffix)
+        ]
+        if not paths:
+            msg = f"Source '{self.source_id}' declares no {suffix} file"
+            raise ValueError(msg)
+        return paths
+
+    def sync_file(
+        self,
+        item: SourceFile,
+        downloads_dir: Path,
+        *,
+        verify_only: bool,
+    ) -> SyncStatus:
+        """Verify one file, downloading it first if allowed."""
+        target = self.resolve_file(item, downloads_dir)
+        if item.storage == "local" and not verify_only and not target.exists():
+            return SyncStatus.LOCAL_MISSING
+        algorithm = "sha256"
+        digest = item.sha256
+        if item.sha1sums_url is not None and item.url is not None:
+            algorithm = "sha1"
+            digest = latest_sha1(item.sha1sums_url, item.url)
+        if digest is None:
+            msg = f"Missing checksum for {self.source_id}/{item.path}"
+            raise SourceError(msg)
+        if item.storage != "external" or verify_only:
+            item.verify(target, algorithm, digest)
+            return SyncStatus.OK
+        if item.is_valid(target, algorithm, digest):
+            return SyncStatus.CACHED
+        if item.url is None:
+            msg = f"External file {self.source_id}/{item.path} has no URL"
+            raise SourceError(msg)
+        item.fetch_verified(item.url, target, algorithm, digest)
+        return SyncStatus.DOWNLOADED
 
 
 @dataclass(frozen=True, slots=True)

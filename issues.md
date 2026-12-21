@@ -2886,7 +2886,7 @@ Weryfikacja — `test_words.py`, `test_public_projection.py`, oba silniki agrega
 
 ### REF-90 — `SourceManifest`
 
-- [ ] Rozszerzyć klasę `SourceManifest` w
+- [x] Rozszerzyć klasę `SourceManifest` w
   `src/polmorfex/sources/dataclasses.py`.
 
 Zależności — REF-43.

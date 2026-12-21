@@ -4,7 +4,6 @@ import gzip
 from typing import TYPE_CHECKING
 
 from polmorfex.readers.base.constants import MIN_PARALLEL_BYTES
-from polmorfex.sources import resolve_file_path
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
@@ -95,12 +94,4 @@ def declared_files(
     suffix: str,
 ) -> list[Path]:
     """Resolve the manifest's files whose name ends with ``suffix``."""
-    paths = [
-        resolve_file_path(manifest, item, downloads_dir)
-        for item in manifest.files
-        if item.path.endswith(suffix)
-    ]
-    if not paths:
-        msg = f"Source '{manifest.source_id}' declares no {suffix} file"
-        raise ValueError(msg)
-    return paths
+    return manifest.declared_files(downloads_dir, suffix)

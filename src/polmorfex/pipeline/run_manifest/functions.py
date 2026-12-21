@@ -16,7 +16,6 @@ from polmorfex.sources import (
     compute_sha256,
     is_reference_file,
     raw_source_path,
-    resolve_file_path,
 )
 
 if TYPE_CHECKING:
@@ -83,7 +82,7 @@ def manifest_fingerprints(
 ) -> dict[str, str]:
     """Hash source manifests, including licenses and versions."""
     return {
-        manifest.source_id: compute_sha256(manifest.directory / "SOURCE.yaml")
+        manifest.source_id: compute_sha256(manifest.manifest_path)
         for manifest in manifests
     }
 
@@ -97,9 +96,7 @@ def source_fingerprints(
         for item in manifest.files:
             if is_reference_file(item.path):
                 continue
-            path = raw_source_path(
-                resolve_file_path(manifest, item, downloads_dir)
-            )
+            path = raw_source_path(manifest.resolve_file(item, downloads_dir))
             result[f"{manifest.source_id}/{item.path}"] = (
                 compute_sha256(path) if path.is_file() else None
             )
