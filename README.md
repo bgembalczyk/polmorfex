@@ -175,14 +175,19 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   `kaikki_plwiktionary` kolumny `categories.parents`,
   `senses.categories.parents`, `related.raw_tags`,
   `senses.categories.orig`, `forms.raw_tags`, `raw_tags`,
-  `senses.form_of.word` i `senses.raw_tags`.
+  `senses.form_of.word` i `senses.raw_tags`, a w `obserwatorium_uw`
+  także `fields.Warianty.{text,html}`,
+  `fields.Informacja o przyczynie umieszczenia jednostki w słowniku.{text,html}`,
+  `fields.Informacja gramatyczna.{text,html}`,
+  `fields.Informacja o wartościowaniu.html` oraz `senses.tags.label`.
   Dodatkowo wiersze bez wypełnionej choćby jednej z wymaganych kolumn
   (`required_columns` w `SUMMARY.yaml`; w `kaikki_enwiktionary`:
   `head_templates.name`, `head_templates.args.1`, `senses.glosses`,
   `senses.tags`, `senses.categories.name`, `senses.categories.kind`,
   `senses.categories.source`; w `kaikki_plwiktionary`: `pos_title`,
-  `categories.orig`) trafiają do `deferred/` (`missing_required_column`),
-  a same kolumny pozostają w tabeli aktywnej.
+  `categories.orig`; w `obserwatorium_uw`: `headword`, `tags.label`)
+  trafiają do `deferred/` (`missing_required_column`), a same kolumny
+  pozostają w tabeli aktywnej.
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
   (`normalize-sources`, alias `stage00c`): osobny `entries.parquet` dla
   każdego źródła, przed scalaniem i filtrowaniem słów. Zachowuje formę,

@@ -555,10 +555,9 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
         "fields": [{"label": "Odsyłacze", "text": "x", "html": "<p>x</p>"}],
         "senses": [
             {
-                "tags": [{"label": "pot."}],
                 "fields": [{"label": "Definicja", "text": "d", "html": "d"}],
             },
-            {"tags": [], "fields": []},
+            {"fields": []},
         ],
         "tags": [{"label": "rzecz."}],
         "dataset": "obserwatorium_uw",
@@ -1482,3 +1481,105 @@ def test_stage00b_kaikki_en_defers_missing_required_columns(
         ).records("records")
     )
     assert [json.loads(r.cells["word"]) for r in read_back] == ["kot"]
+
+
+def test_stage00b_uw_defers_sparse_and_missing_required(
+    tmp_path: Path,
+) -> None:
+    """Defer UW rows with sparse fields or missing required cols."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "obserwatorium_uw")
+    reason_label = "Informacja o przyczynie umieszczenia jednostki w słowniku"
+    records = [
+        {
+            "headword": "kot",
+            "fields": [{"label": "Odsyłacze", "text": "x", "html": "x"}],
+            "senses": [
+                {"fields": [{"label": "Definicja", "text": "d", "html": "d"}]}
+            ],
+            "tags": [{"label": "Derywat prosty"}],
+            "dataset": "obserwatorium_uw",
+        },
+        {
+            "headword": "pies",
+            "fields": [
+                {"label": "Warianty", "text": "p", "html": "<p>p</p>"},
+                {"label": reason_label, "text": "r", "html": "<p>r</p>"},
+                {
+                    "label": "Informacja gramatyczna",
+                    "text": "g",
+                    "html": "<p>g</p>",
+                },
+                {
+                    "label": "Informacja o wartościowaniu",
+                    "text": "v",
+                    "html": "<p>v</p>",
+                },
+            ],
+            "senses": [{"tags": [{"label": "pot."}]}],
+            "tags": [{"label": "Derywat prosty"}],
+            "dataset": "obserwatorium_uw",
+        },
+        {
+            "headword": "",
+            "fields": [{"label": "Odsyłacze", "text": "x", "html": "x"}],
+            "senses": [],
+            "tags": [],
+            "dataset": "obserwatorium_uw",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "obserwatorium_uw",
+        "uw.jsonl",
+        records,
+        json_columns=["headword", "fields", "senses", "tags"],
+    )
+    out = tmp_path / "00b"
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("obserwatorium_uw",),
+        )
+    )
+    assert (result.records, result.deferred) == (1, TWO)
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["obserwatorium_uw"]["uw.jsonl"]["records"]
+    for dropped in (
+        "fields.Warianty.text",
+        "fields.Warianty.html",
+        f"fields.{reason_label}.text",
+        f"fields.{reason_label}.html",
+        "fields.Informacja gramatyczna.text",
+        "fields.Informacja gramatyczna.html",
+        "fields.Informacja o wartościowaniu.html",
+        "senses.tags.label",
+    ):
+        assert dropped not in table["columns"]
+        assert dropped in table[SPARSE_COLUMNS_KEY]
+    assert "senses.tags" not in table["list_columns"]
+    assert "tags" not in table["list_columns"]["senses"]
+    assert table[REQUIRED_COLUMNS_KEY] == ["headword", "tags.label"]
+    assert {"headword", "tags.label"} <= set(table["columns"])
+    d_lines = (
+        (out / "deferred" / "obserwatorium_uw" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    d_hdr = d_lines[0].split("\t")
+    d_rows = [
+        dict(zip(d_hdr, ln.split("\t"), strict=True)) for ln in d_lines[1:]
+    ]
+    assert d_rows[0][DEFER_REASON_COLUMN] == SPARSE_COLUMN_REASON
+    assert d_rows[1][DEFER_REASON_COLUMN] == MISSING_REQUIRED_REASON
+    assert d_rows[1][DEFER_COLUMNS_COLUMN] == "headword,tags.label"
+    read_back = list(
+        RawSource(
+            out,
+            "obserwatorium_uw",
+            summary["tables"]["obserwatorium_uw"],
+        ).records("records")
+    )
+    assert [json.loads(r.cells["headword"]) for r in read_back] == ["kot"]

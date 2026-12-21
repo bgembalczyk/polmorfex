@@ -86,6 +86,19 @@ SPARSE_COLUMNS: dict[str, tuple[str, ...]] = {
     "kaikki_plwiktionary": KAIKKI_PL_SPARSE_COLUMNS,
     "obserwatorium_uw": (
         "fields.Wymowa.html",
+        "fields.Warianty.text",
+        "fields.Warianty.html",
+        (
+            "fields.Informacja o przyczynie umieszczenia jednostki "
+            "w słowniku.text"
+        ),
+        (
+            "fields.Informacja o przyczynie umieszczenia jednostki "
+            "w słowniku.html"
+        ),
+        "fields.Informacja gramatyczna.text",
+        "fields.Informacja gramatyczna.html",
+        "fields.Informacja o wartościowaniu.html",
         "fields.Informacja o typie kontaktu.html",
         "fields.Informacja frazeologiczna.text",
         "fields.Informacja frazeologiczna.html",
@@ -93,6 +106,7 @@ SPARSE_COLUMNS: dict[str, tuple[str, ...]] = {
         "fields.Informacja o wartości ekspresywnej jednostki.html",
         "fields.Kolokacje.html",
         "fields.Przykłady użycia.html",
+        "senses.tags.label",
     ),
     "plwordnet": (
         "record.children.children.attributes.note",
@@ -111,6 +125,7 @@ SPARSE_COLUMNS: dict[str, tuple[str, ...]] = {
 REQUIRED_COLUMNS: dict[str, tuple[str, ...]] = {
     "kaikki_enwiktionary": KAIKKI_EN_REQUIRED_COLUMNS,
     "kaikki_plwiktionary": KAIKKI_PL_REQUIRED_COLUMNS,
+    "obserwatorium_uw": ("headword", "tags.label"),
 }
 
 # Unwrapped singleton-list columns that become single JSON objects and

@@ -389,9 +389,13 @@ Kolumna `layer` jest w każdej tabeli stała (nazwa tabeli to warstwa bez
 
 ### obserwatorium_uw (`obserwatorium_uw/records.tsv`, 2 903 wiersze)
 
-Słownik neologizmów polskich Obserwatorium Językowego UW. Jedno hasło na
-wiersz; tabela ma 34 kolumny. Numer hasła (`id`), adres hasła (`url`) i
-adres pomocniczy (`lookup_url`) nie są zachowane.
+Słownik neologizmów polskich Obserwatorium Językowego UW. Aktywna tabela
+ma 18 kolumn i 2 121 wierszy; 782 wiersze trafiają do
+`deferred/obserwatorium_uw/records.tsv` (774 z powodu niepustych kolumn
+z `dropped_sparse_columns` oraz 8 z powodu braku wartości w wymaganych
+kolumnach `headword` lub `tags.label`, które pozostają w aktywnej
+tabeli). Numer hasła (`id`), adres hasła (`url`) i adres pomocniczy
+(`lookup_url`) nie są zachowane.
 
 Pola redakcyjne hasła (`fields`) są rozbite po etykietach: każdej z 22
 etykiet odpowiadają kolumny `fields.etykieta.text` i
@@ -423,28 +427,23 @@ element (`null`, gdy element nie ma klucza).
 | `fields.Informacja o rodzimości/obcości jednostki.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 203 z 394 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
 | `fields.Informacja słowotwórcza.text` | JSON, tekst | Informacja o budowie słowotwórczej jako zwykły tekst. Ma je 353 z 2 903 haseł. Przykład: `Wyraz utworzony od rzeczownika OP.`. |
 | `fields.Informacja słowotwórcza.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 329 z 353 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Wymowa.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 16 z 294 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Warianty.text` | JSON, tekst | Warianty jednostki jako zwykły tekst. Ma je 265 z 2 903 haseł. Przykład: `podcasterka`. |
-| `fields.Warianty.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 158 z 265 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Informacja o przyczynie umieszczenia jednostki w słowniku.text` | JSON, tekst | Powód umieszczenia jednostki w słowniku jako zwykły tekst. Ma je 161 z 2 903 haseł. Przykład: `Słowo istniało w polszczyźnie, lecz było używane głównie w środowisku lekarskim.`. |
-| `fields.Informacja o przyczynie umieszczenia jednostki w słowniku.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 136 z 161 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Informacja gramatyczna.text` | JSON, tekst | Informacja gramatyczna, np. odmiana jako zwykły tekst. Ma je 152 z 2 903 haseł. Przykład: `D. lp rarytasa`. |
-| `fields.Informacja gramatyczna.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 98 z 152 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Informacja o wartościowaniu.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 33 z 39 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Informacja o typie kontaktu.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 15 z 29 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Informacja frazeologiczna.text` | JSON, tekst | Informacja frazeologiczna jako zwykły tekst. Ma je 26 z 2 903 haseł. Przykład: `Jednostka powstała od frazy Jebać PiS!`. |
-| `fields.Informacja frazeologiczna.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 24 z 26 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Informacja o wartości ekspresywnej jednostki.text` | JSON, tekst | Wartość ekspresywna jednostki jako zwykły tekst. Ma je 11 z 2 903 haseł. Przykład: `Gdy słowo to jest odnoszone do autora pasków grozy, jest używane prześmiewczo.`. |
-| `fields.Informacja o wartości ekspresywnej jednostki.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 9 z 11 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `fields.Kolokacje.html` | JSON, tekst | To samo pole jako HTML. W każdym haśle `html` jest taki sam jak `text`. |
-| `fields.Przykłady użycia.html` | JSON, tekst | To samo pole jako HTML. Inny niż `text` w 1 z 1 haseł (tam ze znacznikami HTML), w pozostałych taki sam. |
-| `headword` | JSON, tekst | Hasło, np. `smartfonistka`. 14 haseł występuje dwukrotnie. |
-| `senses.tags.label` | JSON, lista list tekstów | Etykiety każdego znaczenia rozbite z obiektów `{"label": …}`. Wiersz bez znaczeń (552 hasła) ma `[]`. |
+| `headword` | JSON, tekst | Hasło, np. `smartfonistka`; wymagane w tabeli aktywnej. |
 | `senses.fields.label` | JSON, lista list tekstów | Nazwy pól każdego znaczenia (`Definicja`, `Przykłady użycia`, `Odsyłacze`, `Warianty`, `Informacja gramatyczna`, `Wymowa`). |
 | `senses.fields.text` | JSON, lista list (tekst lub `null`) | Tekstowe wartości pól każdego znaczenia w kolejności `senses.fields.label`. |
 | `senses.fields.html` | JSON, lista list (tekst lub `null`) | Wartości HTML pól każdego znaczenia w kolejności `senses.fields.label`. |
-| `tags.label` | JSON, lista tekstów | Etykiety hasła, np. `Jednostka ciągła`, `Derywat prosty`, `Pochodzenie angielskie`, `Zarejestrowane w 2021` (45 różnych). |
+| `tags.label` | JSON, lista tekstów | Etykiety hasła, np. `Jednostka ciągła`, `Derywat prosty`, `Pochodzenie angielskie`, `Zarejestrowane w 2021` (45 różnych); wymagane w tabeli aktywnej. |
 | `dataset` | tekst | `obserwatorium_uw`. |
+
+Wyłącznie w tabeli `deferred/obserwatorium_uw/records.tsv` występują
+dodatkowo: `fields.Wymowa.html`, `fields.Warianty.{text,html}`,
+`fields.Informacja o przyczynie umieszczenia jednostki w słowniku.{text,html}`,
+`fields.Informacja gramatyczna.{text,html}`,
+`fields.Informacja o wartościowaniu.html`,
+`fields.Informacja o typie kontaktu.html`,
+`fields.Informacja frazeologiczna.{text,html}`,
+`fields.Informacja o wartości ekspresywnej jednostki.{text,html}`,
+`fields.Kolokacje.html`, `fields.Przykłady użycia.html` oraz
+`senses.tags.label`.
 
 ### plwordnet, tabela lexical_entries (`plwordnet/lexical_entries.tsv`, 196 528 wierszy)
 

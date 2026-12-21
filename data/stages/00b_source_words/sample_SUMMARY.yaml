@@ -6,7 +6,7 @@ stats:
     kaikki_plwiktionary: 115104
     morphynet: 58711
     nkjp1m: 1215875
-    obserwatorium_uw: 2551
+    obserwatorium_uw: 2121
     plwordnet: 425515
     polimorf: 8505685
     polish_wfn: 262887
@@ -14,15 +14,15 @@ stats:
     unisegments_metamorphosis: 195
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 18897135
+  total_records: 18896705
   deferred_per_source:
     ccpl: 11262
     kaikki_enwiktionary: 132620
     kaikki_plwiktionary: 11711
-    obserwatorium_uw: 352
+    obserwatorium_uw: 782
     plwordnet: 2462
     unisegments_metamorphosis: 5
-  total_deferred: 158412
+  total_deferred: 158842
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -506,8 +506,8 @@ tables:
     path: obserwatorium_uw/sample_records.tsv
     storage: git
     rows: 0
-    bytes: 867
-    sha256: b1cf7b2dfae44bf5544b649b408bb20096e891d7c786ada41733e1229e7e929c
+    bytes: 554
+    sha256: 44d02ed3ee62bd1521a8cc0a96519e56c4503d81c5795d691eecec4a0e02a1e2
     columns:
     - fields.Odsyłacze.text
     - fields.Odsyłacze.html
@@ -521,15 +521,7 @@ tables:
     - fields.Informacja o rodzimości/obcości jednostki.html
     - fields.Informacja słowotwórcza.text
     - fields.Informacja słowotwórcza.html
-    - fields.Warianty.text
-    - fields.Warianty.html
-    - fields.Informacja o przyczynie umieszczenia jednostki w słowniku.text
-    - fields.Informacja o przyczynie umieszczenia jednostki w słowniku.html
-    - fields.Informacja gramatyczna.text
-    - fields.Informacja gramatyczna.html
-    - fields.Informacja o wartościowaniu.html
     - headword
-    - senses.tags.label
     - senses.fields.label
     - senses.fields.text
     - senses.fields.html

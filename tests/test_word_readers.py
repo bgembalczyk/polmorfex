@@ -385,10 +385,10 @@ def test_uw_links_cross_references_and_variants(tmp_path: Path) -> None:
     entries = read(
         "obserwatorium_uw",
         tmp_path,
-        '{"headword": "netoholizm", "tags": [], "fields": [{"label":'
-        ' "Odsyłacze", "text": "por. netoholik, netoholiczka (w zn. 1)"}]'
-        ', "senses": [{"fields": [{"label": "Warianty", "text":'
-        ' "net-oholizm, Net Oholizm"}]}]}\n',
+        '{"headword": "netoholizm", "tags": [{"label": "Jednostka ciągła"}],'
+        ' "fields": [{"label": "Odsyłacze", "text":'
+        ' "por. netoholik, netoholiczka (w zn. 1)"}], "senses": [{"fields":'
+        ' [{"label": "Warianty", "text": "net-oholizm, Net Oholizm"}]}]}\n',
     )
     assert entries == [
         Entry(
