@@ -18,6 +18,7 @@ SAMPLE_PREFIX = "sample_"
 # Constants for atomic publication of stage directories.
 AT_FDCWD = -100
 RENAME_EXCHANGE = 2
+RENAME_SWAP = 2
 RUN_MANIFEST_FILENAME = "RUN_MANIFEST.yaml"
 HELD_ROOTS: ContextVar[frozenset[Path]] = ContextVar(
     "held_stage_roots", default=frozenset()

@@ -4,6 +4,7 @@ import ctypes
 import fcntl
 import os
 import shutil
+import sys
 from contextlib import ExitStack, contextmanager
 from typing import TYPE_CHECKING
 
@@ -12,6 +13,7 @@ from polmorfex.core.io.constants import (
     FINALIZER,
     HELD_ROOTS,
     RENAME_EXCHANGE,
+    RENAME_SWAP,
     RUN_MANIFEST_FILENAME,
 )
 
@@ -54,22 +56,29 @@ def stage_finalizer(finalize: Callable[[Path], None]) -> Iterator[None]:
 def exchange(left: Path, right: Path) -> None:
     """Atomically exchange two existing directory entries."""
     libc = ctypes.CDLL(None, use_errno=True)
-    rename = libc.renameat2
-    rename.argtypes = [
-        ctypes.c_int,
-        ctypes.c_char_p,
-        ctypes.c_int,
-        ctypes.c_char_p,
-        ctypes.c_uint,
-    ]
-    rename.restype = ctypes.c_int
-    if rename(
-        AT_FDCWD,
-        os.fsencode(left),
-        AT_FDCWD,
-        os.fsencode(right),
-        RENAME_EXCHANGE,
-    ):
+    if sys.platform == "darwin":
+        rename = libc.renamex_np
+        rename.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint]
+        rename.restype = ctypes.c_int
+        failed = rename(os.fsencode(left), os.fsencode(right), RENAME_SWAP)
+    else:
+        rename = libc.renameat2
+        rename.argtypes = [
+            ctypes.c_int,
+            ctypes.c_char_p,
+            ctypes.c_int,
+            ctypes.c_char_p,
+            ctypes.c_uint,
+        ]
+        rename.restype = ctypes.c_int
+        failed = rename(
+            AT_FDCWD,
+            os.fsencode(left),
+            AT_FDCWD,
+            os.fsencode(right),
+            RENAME_EXCHANGE,
+        )
+    if failed:
         error = ctypes.get_errno()
         raise OSError(error, os.strerror(error), str(right))
 
