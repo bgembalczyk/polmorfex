@@ -11,6 +11,7 @@ from polmorfex.pipeline.lifted_tables import (
 )
 from polmorfex.pipeline.lifted_tables.constants import LISTS_KEY
 from polmorfex.pipeline.singleton_lists import (
+    CONSTANT_COLUMNS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
     join_unwrapped_objects,
@@ -57,7 +58,8 @@ def _read_tsv_records(
     """Read Stage 00b TSV rows via PyArrow streaming CSV."""
     header = read_tsv_header(path)
     names = native_columns(summary)
-    joined = names != header
+    constants: dict[str, str] = summary.get(CONSTANT_COLUMNS_KEY, {})
+    joined = bool(constants) or names != header
     unwrapped = tuple(summary.get(UNWRAPPED_LISTS_KEY, ()))
     unwrapped_objs = summary.get(UNWRAPPED_OBJECTS_KEY, {})
     list_cols = summary.get(LISTS_KEY, {})
@@ -72,6 +74,8 @@ def _read_tsv_records(
         for values in zip(*columns, strict=True):
             position += 1
             cells = dict(zip(header, values, strict=True))
+            if constants:
+                cells.update(constants)
             if unwrapped_objs:
                 cells = join_unwrapped_objects(
                     cells, unwrapped_objs, list_cols
@@ -103,7 +107,7 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
     of tokens keep their own columns, and are numbered by sentence if
     the table has the sentence number.
     """
-    columns = list(summary["columns"])
+    columns = [*summary["columns"], *summary.get(CONSTANT_COLUMNS_KEY, ())]
     if TokenRows.from_summary(summary):
         return columns
     return original_columns(columns, lifted_columns(summary))

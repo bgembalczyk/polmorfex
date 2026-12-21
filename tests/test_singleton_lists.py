@@ -8,11 +8,13 @@ import pytest
 from polmorfex.core.io import dump_yaml, load_yaml
 from polmorfex.pipeline.ccpl_table import SEGMENT_COLUMNS, build_token
 from polmorfex.pipeline.singleton_lists import (
+    CONSTANT_COLUMNS_KEY,
     DEFER_COLUMNS_COLUMN,
     DEFER_REASON_COLUMN,
     FILTERED_VALUES_KEY,
     MISSING_REQUIRED_REASON,
     MULTI_ELEMENT_REASON,
+    NON_CONSTANT_REASON,
     REQUIRED_COLUMNS_KEY,
     SPARSE_COLUMN_REASON,
     SPARSE_COLUMNS_KEY,
@@ -950,11 +952,18 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
 
 
 def test_stage00b_sparse_deferral_for_kaikki_pl(tmp_path: Path) -> None:
-    """Kaikki PL defers sparse and missing-required rows."""
+    """Defer sparse, missing-required and non-constant PL rows."""
     sources = tmp_path / "sources"
     write_manifest(sources, "kaikki_plwiktionary")
     pl_raw = tmp_path / "raw_pl"
     pl_out = tmp_path / "out_pl"
+    std_cat = {
+        "name": "Polski (indeks)",
+        "kind": "other",
+        "source": "w",
+        "orig": "polski (indeks)",
+        "parents": [],
+    }
     write_raw_jsonl(
         pl_raw,
         "kaikki_plwiktionary",
@@ -963,9 +972,7 @@ def test_stage00b_sparse_deferral_for_kaikki_pl(tmp_path: Path) -> None:
             {
                 "word": "kot",
                 "pos_title": "rzeczownik",
-                "categories": [
-                    {"name": "rzecz", "orig": "rzecz", "parents": []}
-                ],
+                "categories": [std_cat],
                 "forms": [{"form": "kota"}],
                 "senses": [{"glosses": ["zwierzę"]}],
                 "dataset": "kaikki_plwiktionary",
@@ -973,9 +980,7 @@ def test_stage00b_sparse_deferral_for_kaikki_pl(tmp_path: Path) -> None:
             {
                 "word": "pies",
                 "pos_title": "rzeczownik",
-                "categories": [
-                    {"name": "rzecz", "orig": "rzecz", "parents": []}
-                ],
+                "categories": [std_cat],
                 "forms": [{"form": "psa", "raw_tags": ["pot."]}],
                 "raw_tags": ["dokonana"],
                 "senses": [
@@ -989,8 +994,23 @@ def test_stage00b_sparse_deferral_for_kaikki_pl(tmp_path: Path) -> None:
             },
             {
                 "word": "lis",
-                "categories": [{"name": "rzecz", "parents": []}],
+                "categories": [std_cat],
                 "forms": [{"form": "lisa"}],
+                "senses": [{"glosses": ["zwierzę"]}],
+                "dataset": "kaikki_plwiktionary",
+            },
+            {
+                "word": "wilk",
+                "pos_title": "przysłowie polskie",
+                "categories": [
+                    {
+                        "name": "Polskie przysłowia",
+                        "kind": "other",
+                        "source": "w",
+                    },
+                    std_cat,
+                ],
+                "forms": [{"form": "wilka"}],
                 "senses": [{"glosses": ["zwierzę"]}],
                 "dataset": "kaikki_plwiktionary",
             },
@@ -1012,8 +1032,9 @@ def test_stage00b_sparse_deferral_for_kaikki_pl(tmp_path: Path) -> None:
             sources=("kaikki_plwiktionary",),
         )
     )
+    expected_deferred = 3
     assert pl_res.records == 1
-    assert pl_res.deferred == TWO
+    assert pl_res.deferred == expected_deferred
     pl_sum = load_yaml((pl_out / "SUMMARY.yaml").read_text("utf-8"))
     pl_tbl = pl_sum["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
     for dropped in (
@@ -1027,10 +1048,18 @@ def test_stage00b_sparse_deferral_for_kaikki_pl(tmp_path: Path) -> None:
     ):
         assert dropped not in pl_tbl["columns"]
         assert dropped in pl_tbl[SPARSE_COLUMNS_KEY]
+    for const_col in (
+        "categories.name",
+        "categories.kind",
+        "categories.source",
+        "categories.orig",
+    ):
+        assert const_col not in pl_tbl["columns"]
+        assert const_col in pl_tbl[CONSTANT_COLUMNS_KEY]
     assert "senses.form_of" not in pl_tbl["list_columns"]
     assert "form_of" not in pl_tbl["list_columns"]["senses"]
-    assert pl_tbl[REQUIRED_COLUMNS_KEY] == ["pos_title", "categories.orig"]
-    assert {"pos_title", "categories.orig"} <= set(pl_tbl["columns"])
+    assert pl_tbl[REQUIRED_COLUMNS_KEY] == ["pos_title"]
+    assert "pos_title" in pl_tbl["columns"]
     pl_def = (
         (pl_out / "deferred" / "kaikki_plwiktionary" / "records.tsv")
         .read_text("utf-8")
@@ -1040,13 +1069,17 @@ def test_stage00b_sparse_deferral_for_kaikki_pl(tmp_path: Path) -> None:
     pl_drows = [
         dict(zip(pl_dhdr, ln.split("\t"), strict=True)) for ln in pl_def[1:]
     ]
-    assert [row["word"] for row in pl_drows] == ['"pies"', '"lis"']
+    assert [row["word"] for row in pl_drows] == ['"pies"', '"lis"', '"wilk"']
     assert pl_drows[0][DEFER_REASON_COLUMN] == SPARSE_COLUMN_REASON
     assert pl_drows[0][DEFER_COLUMNS_COLUMN] == (
         "forms.raw_tags,raw_tags,senses.raw_tags,senses.form_of.word"
     )
     assert pl_drows[1][DEFER_REASON_COLUMN] == MISSING_REQUIRED_REASON
-    assert pl_drows[1][DEFER_COLUMNS_COLUMN] == "pos_title,categories.orig"
+    assert pl_drows[1][DEFER_COLUMNS_COLUMN] == "pos_title"
+    assert pl_drows[2][DEFER_REASON_COLUMN] == NON_CONSTANT_REASON
+    assert pl_drows[2][DEFER_COLUMNS_COLUMN] == (
+        "categories.name,categories.kind,categories.source,categories.orig"
+    )
     pl_back = list(
         RawSource(
             pl_out,
@@ -1056,6 +1089,14 @@ def test_stage00b_sparse_deferral_for_kaikki_pl(tmp_path: Path) -> None:
     )
     assert len(pl_back) == 1
     assert json.loads(pl_back[0].cells["word"]) == "kot"
+    assert json.loads(pl_back[0].cells["categories"]) == [
+        {
+            "name": "Polski (indeks)",
+            "kind": "other",
+            "source": "w",
+            "orig": "polski (indeks)",
+        }
+    ]
 
 
 def test_stage00b_sparse_deferral_for_uw_and_plwordnet(

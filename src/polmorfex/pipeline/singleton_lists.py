@@ -32,6 +32,7 @@ from polmorfex.pipeline.lifted_tables.kaikki_keys import (
     KAIKKI_EN_LEMMA_ONLY_COLUMNS,
     KAIKKI_EN_REQUIRED_COLUMNS,
     KAIKKI_EN_SPARSE_COLUMNS,
+    KAIKKI_PL_CONSTANT_COLUMNS,
     KAIKKI_PL_REQUIRED_COLUMNS,
     KAIKKI_PL_SPARSE_COLUMNS,
 )
@@ -45,6 +46,7 @@ UNWRAPPED_LISTS_KEY = "unwrapped_lists"
 UNWRAPPED_OBJECTS_KEY = "unwrapped_objects"
 SPARSE_COLUMNS_KEY = "dropped_sparse_columns"
 REQUIRED_COLUMNS_KEY = "required_columns"
+CONSTANT_COLUMNS_KEY = "constant_columns"
 FILTERED_VALUES_KEY = "filtered_values"
 DEFER_REASON_COLUMN = "defer_reason"
 DEFER_COLUMNS_COLUMN = "defer_columns"
@@ -52,6 +54,7 @@ DEFER_METADATA_COLUMNS = (DEFER_REASON_COLUMN, DEFER_COLUMNS_COLUMN)
 MULTI_ELEMENT_REASON = "multi_element_list"
 SPARSE_COLUMN_REASON = "sparse_column"
 MISSING_REQUIRED_REASON = "missing_required_column"
+NON_CONSTANT_REASON = "non_constant_column"
 SINGLETON_THRESHOLD = 0.01
 SPARSE_NULL_THRESHOLD = 0.99
 
@@ -134,6 +137,13 @@ REQUIRED_COLUMNS: dict[str, tuple[str, ...]] = {
     "kaikki_enwiktionary": KAIKKI_EN_REQUIRED_COLUMNS,
     "kaikki_plwiktionary": KAIKKI_PL_REQUIRED_COLUMNS,
     "obserwatorium_uw": ("headword", "tags.label"),
+}
+
+# Columns expected to hold a constant JSON cell in active tables; rows
+# with any other value move to ``deferred/`` and the columns are
+# omitted from active TSVs (reconstructed in Stage 00c from metadata).
+CONSTANT_COLUMNS: dict[str, dict[str, str]] = {
+    "kaikki_plwiktionary": KAIKKI_PL_CONSTANT_COLUMNS,
 }
 
 # Technical/maintenance values stripped from JSON list cells of active
@@ -245,6 +255,30 @@ def required_columns_for(
         return ()
     present = set(columns)
     return tuple(name for name in configured if name in present)
+
+
+def constant_columns_for(
+    source: str, columns: Sequence[str]
+) -> dict[str, str]:
+    """Return configured constant columns present in ``columns``."""
+    configured = CONSTANT_COLUMNS.get(source, {})
+    if not configured:
+        return {}
+    present = set(columns)
+    return {
+        name: value for name, value in configured.items() if name in present
+    }
+
+
+def non_constant_hits(
+    row: Mapping[str, str], constants: Mapping[str, str]
+) -> tuple[str, ...]:
+    """Return constant columns of ``row`` differing from expected."""
+    if not constants:
+        return ()
+    return tuple(
+        col for col, expected in constants.items() if row[col] != expected
+    )
 
 
 def filtered_values_for(

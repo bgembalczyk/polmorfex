@@ -611,7 +611,13 @@ KAIKKI_PL_SPARSE_COLUMNS: tuple[str, ...] = (
     "senses.categories.parents",
     "senses.categories.orig",
 )
-KAIKKI_PL_REQUIRED_COLUMNS: tuple[str, ...] = (
-    "pos_title",
-    "categories.orig",
-)
+KAIKKI_PL_REQUIRED_COLUMNS: tuple[str, ...] = ("pos_title",)
+# Columns expected to hold a constant value in active Kaikki PL rows;
+# non-matching rows move to ``deferred/`` and the columns are stored
+# once in ``SUMMARY.yaml`` (``constant_columns``).
+KAIKKI_PL_CONSTANT_COLUMNS: dict[str, str] = {
+    "categories.name": '["Polski (indeks)"]',
+    "categories.kind": '["other"]',
+    "categories.source": '["w"]',
+    "categories.orig": '["polski (indeks)"]',
+}

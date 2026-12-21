@@ -516,12 +516,16 @@ Odsetki pustych komórek są z próbki co n-tego wiersza.
 
 ### kaikki_plwiktionary (`kaikki_plwiktionary/records.tsv`, 126 815 wierszy)
 
-Aktywna tabela ma 25 kolumn i 115 104 wiersze; 11 711 wierszy trafia do
+Aktywna tabela ma 21 kolumn i 113 833 wiersze; 12 982 wiersze trafiają do
 `deferred/kaikki_plwiktionary/records.tsv` (1 232 z powodu wieloelementowego
 `etymology_texts`, 10 308 z powodu niepustych kolumn z
-`dropped_sparse_columns` oraz 171 z powodu braku wartości w wymaganych
-kolumnach `pos_title` lub `categories.orig`, które pozostają w aktywnej
-tabeli). Kolumny `lang` (zawsze `język polski`), `lang_code` (zawsze `pl`),
+`dropped_sparse_columns`, 40 z powodu braku wartości w wymaganej kolumnie
+`pos_title` oraz 1 402 z powodu wartości innej niż stała w kolumnach
+`categories.name` (`["Polski (indeks)"]`), `categories.kind` (`["other"]`),
+`categories.source` (`["w"]`) lub `categories.orig` (`["polski (indeks)"]`)).
+Te cztery stałe kolumny `categories.*` są pomijane w aktywnym TSV i
+zapisywane raz w `SUMMARY.yaml` (`constant_columns`), skąd etap 00c
+odtwarza je bezstratnie. Kolumny `lang` (zawsze `język polski`), `lang_code` (zawsze `pl`),
 `proverbs`, `translations`, `holonyms`, `meronyms`, `hyphenations`,
 `sounds`, `antonyms`, `hypernyms`, `hyponyms` i `synonyms` nie są
 zachowane. Dwie ostatnie grupy (cztery listy relacji) usunięto na wyraźną
@@ -529,8 +533,8 @@ prośbę, więc etap 00c nie dostaje już z nich słów ani powiązań. Z kluczy
 pozostałych list zostają te, które czyta etap 00c: z `related` wszystkie
 poza `translation` i `topics`, z `senses` wszystkie poza `examples`,
 `notes` i `attestations` (od 2026-12-20 są też `id` i `topics`), a
-`categories` ma `name`, `kind`, `source` i `orig` (`parents` tylko w
-`deferred/`). Pominięte klucze zapis przyjmuje, ale ich nie zapisuje.
+`categories` w aktywnych wierszach ma stałe `name`, `kind`, `source` i
+`orig` (zapisane w `constant_columns`; `parents` tylko w `deferred/`). Pominięte klucze zapis przyjmuje, ale ich nie zapisuje.
 Każda z kolumn z listą obiektów (`categories`, `forms`, `related`,
 `senses`) jest rozbita na kolumny `kolumna.klucz`, a komórka to lista JSON
 wartości danego klucza, po jednej na obiekt, w tej samej kolejności
@@ -540,7 +544,6 @@ kolumny; `[]` przy pustej liście). Zasady są takie same jak w
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `categories.name`, `kind`, `source`, `orig` | JSON, lista (tekst lub `null`) | Kategorie hasła (`categories.orig` jest wymagana w tabeli aktywnej; `categories.parents` tylko w `deferred/`). |
 | `etymology_links` | JSON, lista list tekstów | Odnośniki z etymologii: para tekst i cel, np. `["czytać","czytać#czytać (język polski)"]`. Puste w ok. 64% wierszy. |
 | `etymology_texts` | JSON, tekst | Rozpakowany pojedynczy fragment etymologii, np. `"prasł. *čitati < prasł. *čisti"` (wieloelementowe trafiają do `deferred/`). |
 | `forms.form` | JSON, lista tekstów | Forma odmieniona hasła (zapis wyrazu), np. `kontentym`; dla czasowników także złożone `będę trącić`. Ma je każdy z 2 233 092 obiektów. Komórka pusta (brak listy) w ok. 31% wierszy. Przykład elementu: `"czytam"`. |
@@ -561,7 +564,9 @@ kolumny; `[]` przy pustej liście). Zasady są takie same jak w
 | `dataset` | tekst | `kaikki_plwiktionary`. |
 
 Wyłącznie w tabeli `deferred/kaikki_plwiktionary/records.tsv` występują
-dodatkowo: `categories.parents`, `forms.raw_tags`, `raw_tags`,
+dodatkowo: `categories.name`, `categories.kind`, `categories.source`,
+`categories.orig` (w tabeli aktywnej stałe, zapisane w
+`constant_columns`), `categories.parents`, `forms.raw_tags`, `raw_tags`,
 `related.raw_tags`, `senses.raw_tags`, `senses.form_of.word`,
 `senses.categories.parents` i `senses.categories.orig`.
 

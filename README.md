@@ -187,9 +187,14 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   (`required_columns` w `SUMMARY.yaml`; w `kaikki_enwiktionary`:
   `head_templates.name`, `head_templates.args.1`, `senses.glosses`,
   `senses.tags`, `senses.categories.name`; w `kaikki_plwiktionary`:
-  `pos_title`, `categories.orig`; w `obserwatorium_uw`: `headword`,
-  `tags.label`) trafiają do `deferred/` (`missing_required_column`), a
-  same kolumny pozostają w tabeli aktywnej. W `kaikki_enwiktionary`
+  `pos_title`; w `obserwatorium_uw`: `headword`, `tags.label`) trafiają
+  do `deferred/` (`missing_required_column`), a same kolumny pozostają w
+  tabeli aktywnej. W `kaikki_plwiktionary` wiersze, w których kolumny
+  `categories.{name,kind,source,orig}` odbiegają od stałej kategorii
+  indeksowej (`["Polski (indeks)"]`, `["other"]`, `["w"]`,
+  `["polski (indeks)"]`), trafiają do `deferred/` (`non_constant_column`),
+  a same cztery stałe kolumny są usuwane z aktywnego TSV i zapisywane raz
+  w `SUMMARY.yaml` (`constant_columns`) z bezstratnym odtwarzaniem w 00c. W `kaikki_enwiktionary`
   pomijane są dodatkowo nieczytane przez 00c kolumny metadanych kategorii
   (`senses.categories.{kind,source,_dis}`), a trzy techniczne kategorie
   administracyjne Wikisłownika (`Pages with 1 entry`, `Pages with entries`,

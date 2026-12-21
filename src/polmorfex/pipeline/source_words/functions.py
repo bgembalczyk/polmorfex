@@ -35,23 +35,27 @@ from polmorfex.pipeline.sample_words import (
     sample_key,
 )
 from polmorfex.pipeline.singleton_lists import (
+    CONSTANT_COLUMNS_KEY,
     DEFER_METADATA_COLUMNS,
     DEFERRED_DIRNAME,
     FILTERED_VALUES_KEY,
     MISSING_REQUIRED_REASON,
     MULTI_ELEMENT_REASON,
+    NON_CONSTANT_REASON,
     REQUIRED_COLUMNS_KEY,
     SPARSE_COLUMN_REASON,
     SPARSE_COLUMNS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
     TableSplit,
+    constant_columns_for,
     drop_columns,
     expand_columns,
     filter_row_values,
     filter_unwrapped_objects,
     filtered_values_for,
     missing_required_hits,
+    non_constant_hits,
     required_columns_for,
     singleton_columns_for,
     sparse_columns_for,
@@ -225,6 +229,7 @@ class TableWriters:
     unwrapped_objs: dict[str, tuple[str, ...]]
     sparse: tuple[str, ...]
     required: tuple[str, ...]
+    constants: dict[str, str]
     filtered_values: dict[str, frozenset[str]]
     split: TableSplit | None
     public: bool
@@ -250,6 +255,9 @@ class TableWriters:
         missing_cols = missing_required_hits(processed, self.required)
         if missing_cols:
             return row, MISSING_REQUIRED_REASON, missing_cols
+        non_const_cols = non_constant_hits(processed, self.constants)
+        if non_const_cols:
+            return row, NON_CONSTANT_REASON, non_const_cols
         if self.filtered_values:
             processed = filter_row_values(processed, self.filtered_values)
         return processed, "", ()
@@ -368,7 +376,7 @@ class TableWriters:
         )
         active_json = drop_columns(
             expand_columns(self.json_columns, self.unwrapped_objs),
-            omitted,
+            (*omitted, *self.constants),
         )
         active_unwrapped_objs = {
             name: keys
@@ -395,6 +403,8 @@ class TableWriters:
         part_required = [c for c in self.required if c in part_cols_set]
         if part_required:
             summary[REQUIRED_COLUMNS_KEY] = part_required
+        if self.constants:
+            summary[CONSTANT_COLUMNS_KEY] = dict(self.constants)
         part_filtered = {
             col: sorted(vals)
             for col, vals in self.filtered_values.items()
@@ -442,7 +452,9 @@ def export_table(
     unwrapped_objs = unwrapped_objects_for(source, unwrapped)
     expanded_columns = expand_columns(columns, unwrapped_objs)
     sparse = sparse_columns_for(source, expanded_columns)
-    active_columns = drop_columns(expanded_columns, sparse)
+    remaining = drop_columns(expanded_columns, sparse)
+    constants = constant_columns_for(source, remaining)
+    active_columns = drop_columns(remaining, tuple(constants))
     required = required_columns_for(source, active_columns)
     filtered_values = filtered_values_for(source, active_columns)
     split = table_split_for(source, active_columns)
@@ -459,6 +471,7 @@ def export_table(
         unwrapped_objs=unwrapped_objs,
         sparse=sparse,
         required=required,
+        constants=constants,
         filtered_values={k: frozenset(v) for k, v in filtered_values.items()},
         split=split,
         public=public,
