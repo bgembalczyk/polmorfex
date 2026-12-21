@@ -12,7 +12,6 @@ from polmorfex.core.io import (
     atomic_stage,
     manifest_sha256,
     prepare_output_dir,
-    read_column_set,
     read_columns,
     read_tsv_header,
     require_order,
@@ -214,69 +213,6 @@ def read_split_map(
     return splits
 
 
-def load_cut_masks(
-    derivations_seg_dir: Path, compounds_dir: Path
-) -> dict[str, int]:
-    """Map the segmented words to the sources of their cut."""
-    masks: defaultdict[str, int] = defaultdict(int)
-    for path in (
-        derivations_seg_dir / PREFIX_SEGMENTATIONS_FILENAME,
-        derivations_seg_dir / SUFFIX_SEGMENTATIONS_FILENAME,
-        derivations_seg_dir / PREFIX_SUFFIX_SEGMENTATIONS_FILENAME,
-        derivations_seg_dir / NO_CUT_FILENAME,
-        compounds_dir / COMPOUNDS_O_FILENAME,
-    ):
-        if path.is_file():
-            for word, listed in read_columns(path, ("word", "sources")):
-                masks[word] |= mask_from_csv(listed)
-    return dict(masks)
-
-
-def load_derivations_and_compounds(
-    derivations_seg_dir: Path,
-    compounds_dir: Path,
-    audit: StreamAudit | None = None,
-) -> tuple[
-    DerivationalSplits,
-    set[str],
-    dict[str, tuple[str, str, str]],
-    dict[str, tuple[TypedSpan, ...]],
-]:
-    """Load the derivational splits, compounds and compound spans."""
-    audit = audit or StreamAudit()
-    prefix = read_split_map(
-        derivations_seg_dir / PREFIX_SEGMENTATIONS_FILENAME, audit
-    )
-    suffix = read_split_map(
-        derivations_seg_dir / SUFFIX_SEGMENTATIONS_FILENAME, audit
-    )
-    prefix_suffix = read_split_map(
-        derivations_seg_dir / PREFIX_SUFFIX_SEGMENTATIONS_FILENAME, audit
-    )
-    deriv_splits = DerivationalSplits(prefix, suffix, prefix_suffix)
-    nocut_path = derivations_seg_dir / NO_CUT_FILENAME
-    no_cut_words = (
-        read_column_set(nocut_path, "word") if nocut_path.is_file() else set()
-    )
-    comp_path = compounds_dir / COMPOUNDS_O_FILENAME
-    compounds: dict[str, tuple[str, str, str]] = {}
-    if comp_path.is_file():
-        for row in read_columns(
-            comp_path, ("word", "before", "chain", "after")
-        ):
-            put_once(
-                compounds, row[0], (row[1], row[2], row[3]), audit, "compounds"
-            )
-    segmented_words = (
-        set(prefix) | set(suffix) | set(prefix_suffix) | set(compounds)
-    )
-    lemma_spans = {
-        word: deriv_splits.build_lemma_spans(word, compounds)
-        for word in segmented_words
-    }
-    return deriv_splits, no_cut_words, compounds, lemma_spans
-
-
 def read_splits_and_masks(
     path: Path,
     cut_masks: defaultdict[str, int],
@@ -355,38 +291,6 @@ def load_derivations_compounds_and_masks(
         for word in segmented_words
     }
     return deriv_splits, no_cut_words, compounds, lemma_spans, dict(cut_masks)
-
-
-def load_upstream_context(opts: MorphInventoryOptions) -> UpstreamContext:
-    """Load what the inventory needs from the earlier stages."""
-    audit = StreamAudit()
-    base_lemma_masks = load_base_lemma_masks(opts.base_lemmas_dir, audit)
-    identity_meta = load_identity_meta(opts.word_relations_dir, audit)
-    deriv_sources, deriv_pos, word_target_pos = load_deriv_meta(
-        opts.word_relations_dir
-    )
-    (
-        deriv_splits,
-        no_cut_words,
-        compounds,
-        lemma_spans,
-        cut_masks,
-    ) = load_derivations_compounds_and_masks(
-        opts.derivations_seg_dir, opts.compounds_dir, audit
-    )
-    return UpstreamContext(
-        base_lemma_masks=base_lemma_masks,
-        identity_meta=identity_meta,
-        deriv_sources=deriv_sources,
-        deriv_pos=deriv_pos,
-        word_target_pos=word_target_pos,
-        deriv_splits=deriv_splits,
-        no_cut_words=no_cut_words,
-        compounds=compounds,
-        lemma_spans=lemma_spans,
-        cut_masks=cut_masks,
-        audit=audit,
-    )
 
 
 def find_seen_deriv_in_infl(
@@ -983,7 +887,7 @@ def build_morph_inventory(
     out = opts.output_dir
     summary_path = prepare_output_dir(out)
 
-    ctx = load_upstream_context(opts)
+    ctx = UpstreamContext.load(opts)
     deriv_compound_words = (
         set(ctx.deriv_splits.prefix)
         | set(ctx.deriv_splits.suffix)

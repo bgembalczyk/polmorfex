@@ -210,3 +210,44 @@ class UpstreamContext:
     # Sources of the cut (or the lack of one) of each segmented word.
     cut_masks: dict[str, int] = field(default_factory=dict)
     audit: StreamAudit = field(default_factory=StreamAudit)
+
+    @classmethod
+    def load(cls, opts: MorphInventoryOptions) -> UpstreamContext:
+        """Load what the inventory needs from the earlier stages."""
+        # Local import: the stage functions import this module at
+        # module level, so a top-level import would be circular.
+        from polmorfex.pipeline.morph_inventory.functions import (  # noqa: PLC0415
+            load_base_lemma_masks,
+            load_deriv_meta,
+            load_derivations_compounds_and_masks,
+            load_identity_meta,
+        )
+
+        audit = StreamAudit()
+        base_lemma_masks = load_base_lemma_masks(opts.base_lemmas_dir, audit)
+        identity_meta = load_identity_meta(opts.word_relations_dir, audit)
+        deriv_sources, deriv_pos, word_target_pos = load_deriv_meta(
+            opts.word_relations_dir
+        )
+        (
+            deriv_splits,
+            no_cut_words,
+            compounds,
+            lemma_spans,
+            cut_masks,
+        ) = load_derivations_compounds_and_masks(
+            opts.derivations_seg_dir, opts.compounds_dir, audit
+        )
+        return cls(
+            base_lemma_masks=base_lemma_masks,
+            identity_meta=identity_meta,
+            deriv_sources=deriv_sources,
+            deriv_pos=deriv_pos,
+            word_target_pos=word_target_pos,
+            deriv_splits=deriv_splits,
+            no_cut_words=no_cut_words,
+            compounds=compounds,
+            lemma_spans=lemma_spans,
+            cut_masks=cut_masks,
+            audit=audit,
+        )
