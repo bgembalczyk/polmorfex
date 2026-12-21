@@ -4,7 +4,6 @@ from collections import Counter
 from contextlib import ExitStack
 from typing import TYPE_CHECKING
 
-from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io import (
     SampledTsvWriter,
     TableInfo,
@@ -100,10 +99,7 @@ def write_inflection_files(
                 *format_flags(mask, INFLECTION_SOURCES).split("\t"),
             )
             if annotations is not None:
-                values += (
-                    str(annotations.nkjp_freq.get(pair, 0)),
-                    annotations.tags.get(pair, EMPTY_CELL),
-                )
+                values += annotations.cells_for(pair)
             table.write(
                 values, sampled=in_canary_sample(pair[0], sampling.modulus)
             )
@@ -186,8 +182,7 @@ def write_identity_forms_table(
                     word,
                     *format_flags(mask, INFLECTION_SOURCES).split("\t"),
                     part.identity_pos.get(word, ""),
-                    str(annotations.nkjp_freq.get((word, word), 0)),
-                    annotations.tags.get((word, word), EMPTY_CELL),
+                    *annotations.cells_for((word, word)),
                 ),
                 sampled=in_canary_sample(word, modulus),
             )

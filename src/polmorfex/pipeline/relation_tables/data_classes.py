@@ -3,6 +3,8 @@
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from polmorfex.core.constants import EMPTY_CELL
+
 if TYPE_CHECKING:
     from polmorfex.core.io import TableInfo
     from polmorfex.core.morphology import Pair
@@ -33,3 +35,10 @@ class PairAnnotations:
 
     nkjp_freq: dict[Pair, int]
     tags: dict[Pair, str]
+
+    def cells_for(self, pair: Pair) -> tuple[str, str]:
+        """Return the frequency and tag cells for ``pair``."""
+        return (
+            str(self.nkjp_freq.get(pair, 0)),
+            self.tags.get(pair, EMPTY_CELL),
+        )

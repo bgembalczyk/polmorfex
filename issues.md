@@ -2556,7 +2556,7 @@ Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relat
 
 ### REF-69 — `PairAnnotations`
 
-- [ ] Rozszerzyć klasę `PairAnnotations` w
+- [x] Rozszerzyć klasę `PairAnnotations` w
   `src/polmorfex/pipeline/relation_tables/data_classes.py`.
 
 - `relation_tables/functions.py:78,160`,
