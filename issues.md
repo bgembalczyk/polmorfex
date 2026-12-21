@@ -2432,8 +2432,11 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-83 — `TypedSpan`
 
-- [ ] Rozszerzyć klasę `TypedSpan` w
-  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+- [x] Rozszerzyć klasę `TypedSpan` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`
+  (metoda `clip_to(text, propagated=...)` oblicza pojedynczy
+  `MorphPiece`; `clip_spans` w `functions.py` pozostaje pętlą
+  korzystającą z metody).
 
 - W `functions.py:106`, `clip_spans` przycina zakresy
   i tworzy dla nich pojedyncze `MorphPiece`.
