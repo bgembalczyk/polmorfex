@@ -45,10 +45,12 @@ from polmorfex.pipeline.singleton_lists import (
     REQUIRED_COLUMNS_KEY,
     SPARSE_COLUMN_REASON,
     SPARSE_COLUMNS_KEY,
+    UNIFORM_LISTS_KEY,
     UNWRAPPED_LIST_DEPTHS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
     TableSplit,
+    collapse_uniform_row,
     constant_columns_for,
     drop_columns,
     expand_columns,
@@ -64,6 +66,7 @@ from polmorfex.pipeline.singleton_lists import (
     sparse_hits,
     spread_unwrapped_objects,
     table_split_for,
+    uniform_list_columns_for,
     unwrap_row,
     unwrapped_objects_for,
 )
@@ -235,6 +238,7 @@ class TableWriters:
     required: tuple[str, ...]
     constants: dict[str, str]
     filtered_values: dict[str, frozenset[str]]
+    uniform_lists: tuple[str, ...]
     split: TableSplit | None
     public: bool
     active: dict[str, SampledTsvWriter]
@@ -266,6 +270,8 @@ class TableWriters:
             return row, NON_CONSTANT_REASON, non_const_cols
         if self.filtered_values:
             processed = filter_row_values(processed, self.filtered_values)
+        if self.uniform_lists:
+            processed = collapse_uniform_row(processed, self.uniform_lists)
         return processed, "", ()
 
     def _columns_for(self, part: str) -> list[str]:
@@ -411,6 +417,25 @@ class TableWriters:
                 name: list(keys)
                 for name, keys in active_unwrapped_objs.items()
             }
+        self._apply_column_metadata(summary, part, part_cols_set)
+        summary.update(lifted_meta)
+        if part in self.deferred:
+            summary["deferred_file"] = deferred_summary(
+                self.root,
+                self.deferred[part],
+                (self.columns, self.json_columns),
+                self.deferred_by_reason[part],
+                self.deferred_by_cols[part],
+            )
+        return summary
+
+    def _apply_column_metadata(
+        self,
+        summary: dict[str, Any],
+        part: str,
+        part_cols_set: set[str],
+    ) -> None:
+        """Attach column-level filtering and collapse metadata."""
         if self.sparse and (not self.split or part != self.split.table_name):
             summary[SPARSE_COLUMNS_KEY] = list(self.sparse)
         part_required = [c for c in self.required if c in part_cols_set]
@@ -425,16 +450,9 @@ class TableWriters:
         }
         if part_filtered:
             summary[FILTERED_VALUES_KEY] = part_filtered
-        summary.update(lifted_meta)
-        if part in self.deferred:
-            summary["deferred_file"] = deferred_summary(
-                self.root,
-                self.deferred[part],
-                (self.columns, self.json_columns),
-                self.deferred_by_reason[part],
-                self.deferred_by_cols[part],
-            )
-        return summary
+        part_uniform = [c for c in self.uniform_lists if c in part_cols_set]
+        if part_uniform:
+            summary[UNIFORM_LISTS_KEY] = part_uniform
 
 
 def export_table(
@@ -471,6 +489,7 @@ def export_table(
     active_columns = drop_columns(remaining, tuple(constants))
     required = required_columns_for(source, active_columns)
     filtered_values = filtered_values_for(source, active_columns)
+    uniform_lists = uniform_list_columns_for(source, active_columns)
     split = table_split_for(source, active_columns)
     merged = len(files) > 1
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
@@ -488,6 +507,7 @@ def export_table(
         required=required,
         constants=constants,
         filtered_values={k: frozenset(v) for k, v in filtered_values.items()},
+        uniform_lists=uniform_lists,
         split=split,
         public=public,
         active={},

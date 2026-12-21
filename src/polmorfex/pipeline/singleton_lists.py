@@ -49,6 +49,7 @@ SPARSE_COLUMNS_KEY = "dropped_sparse_columns"
 REQUIRED_COLUMNS_KEY = "required_columns"
 CONSTANT_COLUMNS_KEY = "constant_columns"
 FILTERED_VALUES_KEY = "filtered_values"
+UNIFORM_LISTS_KEY = "collapsed_uniform_lists"
 DEFER_REASON_COLUMN = "defer_reason"
 DEFER_COLUMNS_COLUMN = "defer_columns"
 DEFER_METADATA_COLUMNS = (DEFER_REASON_COLUMN, DEFER_COLUMNS_COLUMN)
@@ -161,6 +162,12 @@ FILTERED_VALUES: dict[str, dict[str, tuple[str, ...]]] = {
     "kaikki_enwiktionary": {
         "senses.categories.name": KAIKKI_EN_ADMIN_CATEGORIES,
     },
+}
+
+# List columns whose uniform non-empty lists collapse to a single scalar
+# value and expand back in Stage 00c using a sibling list's length.
+UNIFORM_LISTS: dict[str, tuple[str, ...]] = {
+    "kaikki_enwiktionary": ("forms.source",),
 }
 
 # Unwrapped singleton-list columns that become single JSON objects and
@@ -316,6 +323,93 @@ def filtered_values_for(
     return {
         name: values for name, values in configured.items() if name in present
     }
+
+
+def uniform_list_columns_for(
+    source: str, columns: Sequence[str]
+) -> tuple[str, ...]:
+    """Return configured uniform-list columns present in ``columns``."""
+    configured = UNIFORM_LISTS.get(source, ())
+    if not configured:
+        return ()
+    present = set(columns)
+    return tuple(name for name in configured if name in present)
+
+
+def collapse_uniform_cell(cell: str) -> str:
+    """Collapse a non-empty uniform JSON list to its single value."""
+    if not cell:
+        return ""
+    value = json.loads(cell)
+    if not isinstance(value, list) or not value:
+        return cell
+    first = value[0]
+    first_type = type(first)
+    if all(item == first and type(item) is first_type for item in value[1:]):
+        return json_text(first)
+    return cell
+
+
+def collapse_uniform_row(
+    row: Mapping[str, str], columns: Sequence[str]
+) -> dict[str, str]:
+    """Collapse uniform lists in ``columns`` of ``row``."""
+    if not columns:
+        return dict(row)
+    updated = dict(row)
+    for col in columns:
+        if col in updated:
+            updated[col] = collapse_uniform_cell(updated[col])
+    return updated
+
+
+def _sibling_list_length(
+    cells: Mapping[str, str],
+    column: str,
+    list_columns: Mapping[str, Sequence[str]],
+) -> int | None:
+    """Return the length of a sibling JSON list of ``column``."""
+    parent, sep, child = column.rpartition(SEPARATOR)
+    if not sep:
+        return None
+    for key in list_columns.get(parent, ()):
+        if key == child:
+            continue
+        sibling = cells.get(part(parent, key), "")
+        if not sibling:
+            continue
+        parsed = json.loads(sibling)
+        if isinstance(parsed, list):
+            return len(parsed)
+    return None
+
+
+def expand_uniform_cells(
+    cells: Mapping[str, str],
+    columns: Sequence[str],
+    list_columns: Mapping[str, Sequence[str]] | None = None,
+) -> dict[str, str]:
+    """Expand collapsed uniform-list scalars back to full JSON lists."""
+    if not columns:
+        return dict(cells)
+    updated = dict(cells)
+    lists = list_columns or {}
+    for column in columns:
+        cell = updated.get(column, "")
+        if not cell:
+            continue
+        parsed = json.loads(cell)
+        if isinstance(parsed, list):
+            continue
+        length = _sibling_list_length(updated, column, lists)
+        if length is None:
+            msg = (
+                f"Cannot expand uniform list column {column!r}: "
+                "no sibling list found"
+            )
+            raise ValueError(msg)
+        updated[column] = json_text([parsed] * length)
+    return updated
 
 
 def table_split_for(

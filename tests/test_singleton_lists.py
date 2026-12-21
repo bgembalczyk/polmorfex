@@ -18,12 +18,15 @@ from polmorfex.pipeline.singleton_lists import (
     REQUIRED_COLUMNS_KEY,
     SPARSE_COLUMN_REASON,
     SPARSE_COLUMNS_KEY,
+    UNIFORM_LISTS_KEY,
     UNWRAPPED_LIST_DEPTHS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
     ListColumnStats,
     cell_has_non_null,
     cell_has_value,
+    collapse_uniform_cell,
+    expand_uniform_cells,
     missing_required_hits,
     rewrap_cell,
     sparse_hits,
@@ -2010,3 +2013,127 @@ def test_stage00b_kaikki_en_splits_inflected_forms(tmp_path: Path) -> None:
         if r["source_table"] == "inflected_forms"
     ]
     assert inf_words == [("kota", "word"), ("kot", "senses.form_of")]
+
+
+def test_collapse_and_expand_uniform_lists() -> None:
+    """Uniform lists collapse to a scalar and expand via a sibling."""
+    assert collapse_uniform_cell('["declension","declension"]') == (
+        '"declension"'
+    )
+    assert collapse_uniform_cell("[null,null]") == "null"
+    assert collapse_uniform_cell('["declension",null]') == (
+        '["declension",null]'
+    )
+    assert collapse_uniform_cell("[]") == "[]"
+    assert collapse_uniform_cell("") == ""
+    expanded = expand_uniform_cells(
+        {"forms.form": '["a","b"]', "forms.source": '"declension"'},
+        ("forms.source",),
+        {"forms": ("form", "source")},
+    )
+    assert expanded["forms.source"] == '["declension","declension"]'
+    mixed = expand_uniform_cells(
+        {"forms.form": '["a","b"]', "forms.source": '["declension",null]'},
+        ("forms.source",),
+        {"forms": ("form", "source")},
+    )
+    assert mixed["forms.source"] == '["declension",null]'
+
+
+def test_stage00b_kaikki_en_collapses_uniform_forms_source(
+    tmp_path: Path,
+) -> None:
+    """Collapse uniform ``forms.source`` lists and keep mixed ones."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+    sense = {
+        "glosses": ["word"],
+        "tags": ["masculine"],
+        "id": "en-w-1",
+        "categories": [{"name": "Polish nouns"}],
+    }
+    records: list[dict[str, Any]] = [
+        {
+            "word": "kot",
+            "pos": "noun",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-anml"}}],
+            "forms": [
+                {"form": "kota", "source": "declension", "tags": ["genitive"]},
+                {"form": "koty", "source": "declension", "tags": ["plural"]},
+            ],
+            "senses": [sense],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "live",
+            "pos": "adv",
+            "head_templates": [{"name": "pl-adv", "args": {"1": "-"}}],
+            "forms": [
+                {"form": "lajw", "tags": ["alternative"]},
+                {"form": "lajf", "tags": ["alternative"]},
+            ],
+            "senses": [sense],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "kosmos",
+            "pos": "noun",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-in"}}],
+            "forms": [
+                {
+                    "form": "kosmosu",
+                    "source": "declension",
+                    "tags": ["genitive"],
+                },
+                {"form": "Kosmos", "tags": ["alternative"]},
+            ],
+            "senses": [sense],
+            "dataset": "kaikki_enwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        records,
+        json_columns=[
+            "word",
+            "pos",
+            "head_templates",
+            "forms",
+            "senses",
+        ],
+    )
+    out = tmp_path / "00b"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
+    assert table[UNIFORM_LISTS_KEY] == ["forms.source"]
+    lines = (
+        (out / "kaikki_enwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    hdr = lines[0].split("\t")
+    rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
+    assert [r["forms.source"] for r in rows] == [
+        '"declension"',
+        "null",
+        '["declension",null]',
+    ]
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_enwiktionary",
+            summary["tables"]["kaikki_enwiktionary"],
+        ).records("records")
+    )
+    for rec, expected in zip(read_back, records, strict=True):
+        assert json.loads(rec.cells["forms"]) == expected["forms"]

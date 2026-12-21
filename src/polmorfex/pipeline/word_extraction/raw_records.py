@@ -12,9 +12,11 @@ from polmorfex.pipeline.lifted_tables import (
 from polmorfex.pipeline.lifted_tables.constants import LISTS_KEY
 from polmorfex.pipeline.singleton_lists import (
     CONSTANT_COLUMNS_KEY,
+    UNIFORM_LISTS_KEY,
     UNWRAPPED_LIST_DEPTHS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
+    expand_uniform_cells,
     join_unwrapped_objects,
     rewrap_cells,
 )
@@ -60,7 +62,8 @@ def _read_tsv_records(
     header = read_tsv_header(path)
     names = native_columns(summary)
     constants: dict[str, str] = summary.get(CONSTANT_COLUMNS_KEY, {})
-    joined = bool(constants) or names != header
+    uniform_lists = tuple(summary.get(UNIFORM_LISTS_KEY, ()))
+    joined = bool(constants) or bool(uniform_lists) or names != header
     unwrapped = tuple(summary.get(UNWRAPPED_LISTS_KEY, ()))
     unwrapped_depths = summary.get(UNWRAPPED_LIST_DEPTHS_KEY, {})
     unwrapped_objs = summary.get(UNWRAPPED_OBJECTS_KEY, {})
@@ -86,6 +89,8 @@ def _read_tsv_records(
                 cells = rewrap_cells(
                     cells, unwrapped, list_cols, unwrapped_depths
                 )
+            if uniform_lists:
+                cells = expand_uniform_cells(cells, uniform_lists, list_cols)
             yield Record(
                 file,
                 table,
