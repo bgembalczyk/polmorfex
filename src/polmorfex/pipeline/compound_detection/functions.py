@@ -9,7 +9,6 @@ from polmorfex.core.io import (
     atomic_stage,
     read_column_set,
     read_columns,
-    read_source_masks,
     write_summary_yaml,
     write_tsv_summary,
 )
@@ -17,9 +16,7 @@ from polmorfex.core.morphology import MORPH_SEPARATOR, O_INTERFIX
 from polmorfex.core.paths import (
     COMPOUNDS_DIRNAME,
     DERIV_RELATION_FILES,
-    NO_CUT_FILENAME,
     PREFIXES_FILENAME,
-    STEMS_FILENAME,
 )
 from polmorfex.core.source_flags import format_sources, public_source_mask
 
@@ -38,11 +35,6 @@ from polmorfex.pipeline.compound_detection.dataclasses import (
     CompoundRows,
     MorphologyData,
     WordIndex,
-)
-from polmorfex.pipeline.constants import (
-    PREFIX_SUFFIX_TABLE,
-    PREFIX_TABLE,
-    SUFFIX_TABLE,
 )
 
 
@@ -112,50 +104,6 @@ def format_compound_row(word: str, match: Chain) -> str:
     )
 
 
-def load_morphology_data(
-    opts: CompoundDetectionOptions,
-) -> MorphologyData:
-    """Load all morphology data needed for compound detection."""
-    seg_dir = opts.derivations_seg_dir
-    pref_splits, suf_splits, per_table = load_splits(opts)
-    words = set(pref_splits) | set(suf_splits)
-
-    masks: defaultdict[str, int] = defaultdict(int)
-    for name in (PREFIX_TABLE, SUFFIX_TABLE, PREFIX_SUFFIX_TABLE):
-        for (word,), mask in read_source_masks(
-            seg_dir / name, ("word",)
-        ).items():
-            masks[word] |= mask
-
-    known = frozenset(
-        words | read_column_set(seg_dir / NO_CUT_FILENAME, "word")
-    )
-    index = WordIndex(
-        pref_splits=pref_splits,
-        suf_splits=suf_splits,
-        known=known,
-        parents_02=load_relation_parents(opts.word_relations_dir),
-    )
-
-    all_stems = read_column_set(seg_dir / STEMS_FILENAME, "morph")
-    word_stems = frozenset(all_stems & known)
-    o_stems = word_stems | o_combining_stems(
-        seg_dir, all_stems, opts.min_stem_length
-    )
-
-    return MorphologyData(
-        pref_splits=pref_splits,
-        suf_splits=suf_splits,
-        per_table=per_table,
-        words=words,
-        known=known,
-        index=index,
-        o_stems=o_stems,
-        word_stems=word_stems,
-        masks=dict(masks),
-    )
-
-
 def build_chain_configs(
     word_stems: frozenset[str],
     o_stems: frozenset[str],
@@ -211,26 +159,6 @@ def o_combining_stems(
         and len(prefix) - 1 >= min_stem_length
         and prefix[:-1] in all_stems
     )
-
-
-def load_splits(
-    opts: CompoundDetectionOptions,
-) -> tuple[
-    dict[str, tuple[str, str]], dict[str, tuple[str, str]], dict[str, int]
-]:
-    """Read the prefix/suffix splits and count words per table."""
-    seg_dir = opts.derivations_seg_dir
-    pref_splits = read_splits(seg_dir / PREFIX_TABLE)
-    suf_splits = read_splits(seg_dir / SUFFIX_TABLE)
-    per_table = {
-        PREFIX_TABLE: len(pref_splits),
-        SUFFIX_TABLE: len(suf_splits),
-    }
-    both_path = seg_dir / PREFIX_SUFFIX_TABLE
-    both_count = read_prefix_suffix_splits(both_path, pref_splits, suf_splits)
-    if both_count or both_path.is_file():
-        per_table[PREFIX_SUFFIX_TABLE] = both_count
-    return pref_splits, suf_splits, per_table
 
 
 def scan_words(
@@ -338,7 +266,7 @@ def detect_compounds(
     opts = options if options is not None else CompoundDetectionOptions()
 
     paths = CompoundPaths.prepare(opts)
-    morph = load_morphology_data(opts)
+    morph = MorphologyData.load(opts)
     ordered = sorted(morph.words)
     configs = build_chain_configs(
         morph.word_stems,
