@@ -3,10 +3,18 @@
 from typing import TYPE_CHECKING
 
 import pytest
-import yaml
 
-from polmorfex.core.io import require_order
+from polmorfex.core.io import load_yaml, require_order
 from polmorfex.pipeline import build_morph_inventory
+from polmorfex.pipeline.runner import (
+    DEPENDENCIES,
+    STAGE_BY_NAME,
+    STAGE_DIRS,
+    STAGE_SPECS,
+    STAGES,
+    StageSpec,
+    validate_stage_specs,
+)
 from tests.test_morph_inventory import setup_fixture_stages
 
 if TYPE_CHECKING:
@@ -21,7 +29,7 @@ RELATIONS = "inflections.tsv"
 def integrity(opts: MorphInventoryOptions) -> dict[str, dict[str, object]]:
     """Build Stage 04 and return the integrity part of its summary."""
     result = build_morph_inventory(opts)
-    summary = yaml.safe_load(result.summary_path.read_text("utf-8"))
+    summary = load_yaml(result.summary_path.read_text("utf-8"))
     found: dict[str, dict[str, object]] = summary["integrity"]
     return found
 
@@ -128,3 +136,29 @@ def test_require_order_names_the_row() -> None:
     assert (
         list(require_order(twice, lambda row: row, "d", unique=False)) == twice
     )
+
+
+def test_stage_specs_derive_tables_and_reject_invalid_dag() -> None:
+    """``STAGE_SPECS`` is the single source of truth for stage DAG."""
+    validate_stage_specs()
+    assert len(STAGE_SPECS) == len(STAGES) == len(STAGE_DIRS)
+    assert len(DEPENDENCIES) == len(STAGE_SPECS)
+    assert STAGE_BY_NAME["04"].depends_on == (
+        "00c",
+        "02",
+        "03a",
+        "03b",
+        "03c",
+        "03d",
+    )
+    for idx, spec in enumerate(STAGE_SPECS):
+        assert tuple(STAGES[i] for i in DEPENDENCIES[idx]) == spec.depends_on
+
+    with pytest.raises(ValueError, match="Duplicate stage name"):
+        validate_stage_specs(
+            (StageSpec("00a", "a", ()), StageSpec("00a", "b", ()))
+        )
+    with pytest.raises(ValueError, match="unknown or later stage"):
+        validate_stage_specs(
+            (StageSpec("00a", "a", ("00b",)), StageSpec("00b", "b", ()))
+        )

@@ -19,8 +19,11 @@ from polmorfex.pipeline.relations.functions import (
     entry_details,
     entry_relations,
     merge,
+    merge_relation_buckets,
+    record_batch_relations,
     rows,
     spill,
+    spill_batches,
     write_outside_log,
 )
 from polmorfex.pipeline.relations.relations import (
@@ -40,7 +43,10 @@ __all__ = [
     "entry_details",
     "entry_relations",
     "merge",
+    "merge_relation_buckets",
+    "record_batch_relations",
     "rows",
     "spill",
+    "spill_batches",
     "write_outside_log",
 ]

@@ -5,8 +5,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-import yaml
 
+from polmorfex.core.io import load_yaml
 from polmorfex.core.paths import MORPH_INVENTORY_DIRNAME
 from polmorfex.core.source_flags import (
     Capability,
@@ -268,7 +268,7 @@ def test_pipeline_carries_the_manual_segmentation_to_the_result(
     assert rows["słowem"]["annotator"] == "-"
     assert rows["chciałabym"]["status"] == "deferred"
     assert rows["chciałabym"]["reason"] == "no_spans"
-    summary = yaml.safe_load(
+    summary = load_yaml(
         (directory / "SUMMARY.yaml").read_text(encoding="utf-8")
     )
     coverage = summary["manual_segmentations"]
@@ -282,7 +282,7 @@ def test_pipeline_carries_the_manual_segmentation_to_the_result(
 
 def test_registry_annotation_matches_the_source_manifest() -> None:
     """The registry says ``manual`` as the source manifest does."""
-    manifest = yaml.safe_load(
+    manifest = load_yaml(
         Path(
             "data/sources/lexical/unisegments_metamorphosis/SOURCE.yaml"
         ).read_text(encoding="utf-8")

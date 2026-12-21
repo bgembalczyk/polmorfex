@@ -1,5 +1,6 @@
 {
   "01/SUMMARY.yaml": "2f0934fa4f2ef13d392c0fb4b10a2efbcf29dc85ba3efaf5c2fc211919005bbe",
+  "01/lemma_index.parquet": "7782c6ef20ff2e131cd14825da1e81aaa8efc95141ff53379f57cca9b58e24bd",
   "01/removed/code_or_id.tsv": "5b95893f47837c851c5e2c505634f4f18016ad46bb6c9a03f801020eee280e2f",
   "01/removed/combining_form.tsv": "423e58c09d6dd98f2d22331794634d2eac82bccb93aa947f389ac4d9a5402d1b",
   "01/removed/contains_cyrillic.tsv": "4ccc9435812d9e4f2146fb861029eacd31a2f00fd74bd8ef216ac334355bccf9",
@@ -138,6 +139,7 @@
   "03d/sample_stems.tsv": "d149a983b0773b194aeb1f5be2d3baf38c1111bda3ad9cb4e0dba8514b9a9ac6",
   "03d/sample_uninflected_words.tsv": "b56c64804e39523868efbd86e6cad601337879a464f550d3ce0b544a7f027d81",
   "03d/stems.tsv": "e5822511fa66df64ad2b7d357c5f55f79e004eb03f7179f663b0510f25c5c931",
+  "03d/typed_segments.parquet": "dcf342d22a88db10326599805d3ffee7e995d24c2f34815862ba815ce839a3a9",
   "03d/uninflected_words.tsv": "a67eec9c6eed91a240f180dee96d09dd52520e4feb68489e63865819aa7dd0d2",
   "04/SUMMARY.yaml": "73f2078c9a2d9d976831aaafd6c0ae4e022763d4ea17eadfb803232ab6332371",
   "04/clitics.tsv": "cc0225ce721ff109b385c618992532759449ca7375388a880ec439f3b12bff45",

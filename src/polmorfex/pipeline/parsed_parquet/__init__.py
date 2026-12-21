@@ -28,9 +28,11 @@ from polmorfex.pipeline.parsed_parquet.functions import (
     grouped_values,
     has_values,
     keep_columns,
+    parquet_batch_readers,
     parquet_readers,
     parquet_row,
     read_parquet,
+    read_parquet_batches,
     write_parquet,
 )
 
@@ -60,8 +62,10 @@ __all__ = [
     "grouped_values",
     "has_values",
     "keep_columns",
+    "parquet_batch_readers",
     "parquet_readers",
     "parquet_row",
     "read_parquet",
+    "read_parquet_batches",
     "write_parquet",
 ]

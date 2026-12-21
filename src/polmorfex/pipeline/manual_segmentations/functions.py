@@ -3,12 +3,11 @@
 from collections import Counter, defaultdict
 from contextlib import ExitStack
 from functools import partial
-from typing import TYPE_CHECKING, Any
-
-import yaml
+from itertools import repeat
+from typing import TYPE_CHECKING, Any, NamedTuple, cast
 
 from polmorfex.core.constants import EMPTY_CELL
-from polmorfex.core.io import SampledTsvWriter, sample_path_of
+from polmorfex.core.io import SampledTsvWriter, load_yaml, sample_path_of
 from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.core.paths import SUMMARY_FILENAME
 from polmorfex.core.sampling import in_canary_sample
@@ -33,14 +32,32 @@ from polmorfex.pipeline.manual_segmentations.constants import (
     TEXT_DIFFERS,
     TRAIN,
 )
-from polmorfex.pipeline.parsed_sources import parsed_word_inputs
+from polmorfex.pipeline.parsed_parquet import (
+    HINTS,
+    decode_inflection,
+    decode_nested,
+)
+from polmorfex.pipeline.parsed_sources import parsed_word_batch_inputs
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Iterable, Iterator, Sequence
     from pathlib import Path
+
+    import pyarrow as pa
 
     from polmorfex.pipeline.types import Heuristic
     from polmorfex.readers import Entry
+    from polmorfex.readers.base.entry import Analysis, Morph
+
+
+class _AnnotationRow(NamedTuple):
+    """Lightweight projection of the fields ``annotation_of`` reads."""
+
+    form: str
+    segmentation: str
+    inflection: tuple[tuple[str, ...], int, str] | None
+    analyses: tuple[Analysis, ...]
+    morphs: tuple[Morph, ...]
 
 
 def intervals(indexes: Iterable[int]) -> tuple[tuple[int, int], ...]:
@@ -81,7 +98,9 @@ def partition(form: str, raw: object) -> list[dict[str, Any]] | None:
     return sorted(raw, key=lambda item: min(item["span"]))
 
 
-def annotation_of(source: str, rows: list[Entry]) -> Annotation:
+def annotation_of(
+    source: str, rows: Sequence[Entry | _AnnotationRow]
+) -> Annotation:
     """Turn the rows of a manual record of Stage 00c into an annotation.
 
     A form has a row for each of its lemmas; the first one has the
@@ -136,7 +155,7 @@ def boundary_tables(parsed_sources_dir: Path) -> dict[str, Path]:
     if not summary_path.is_file():
         msg = f"Stage 00c summary is missing: {summary_path}"
         raise ValueError(msg)
-    tables = yaml.safe_load(summary_path.read_text(encoding="utf-8"))["tables"]
+    tables = load_yaml(summary_path.read_text(encoding="utf-8"))["tables"]
     return {
         source: parsed_sources_dir / tables[source]["path"]
         for source in sorted(
@@ -145,15 +164,53 @@ def boundary_tables(parsed_sources_dir: Path) -> dict[str, Path]:
     }
 
 
+def _batch_annotation_rows(
+    batch: pa.RecordBatch,
+) -> Iterator[_AnnotationRow]:
+    """Yield annotation rows directly from an Arrow ``RecordBatch``."""
+    names = set(batch.schema.names)
+    n = batch.num_rows
+    forms = cast("list[str]", batch["form"].to_pylist())
+    segmentations: Iterable[str] = (
+        cast("list[str]", batch["segmentation"].to_pylist())
+        if "segmentation" in names
+        else repeat("", n)
+    )
+    inflections: Iterable[tuple[tuple[str, ...], int, str] | None] = (
+        decode_inflection(cast("pa.StructArray", batch["inflection"]))
+        if "inflection" in names
+        else repeat(None, n)
+    )
+    analyses: Iterable[tuple[Analysis, ...]] = (
+        cast(
+            "Iterable[tuple[Analysis, ...]]",
+            decode_nested(HINTS["analyses"], batch["analyses"]),
+        )
+        if "analyses" in names
+        else repeat((), n)
+    )
+    morphs: Iterable[tuple[Morph, ...]] = (
+        cast(
+            "Iterable[tuple[Morph, ...]]",
+            decode_nested(HINTS["morphs"], batch["morphs"]),
+        )
+        if "morphs" in names
+        else repeat((), n)
+    )
+    for row in zip(
+        forms, segmentations, inflections, analyses, morphs, strict=True
+    ):
+        yield _AnnotationRow(*row)
+
+
 def read_annotations(parsed_sources_dir: Path) -> list[Annotation]:
     """Read the manual annotations of the boundary sources."""
     annotations: list[Annotation] = []
-    inputs = parsed_word_inputs(
+    inputs = parsed_word_batch_inputs(
         parsed_sources_dir,
         1,
         columns=(
             "form",
-            "lemma",
             "segmentation",
             "inflection",
             "analyses",
@@ -162,13 +219,14 @@ def read_annotations(parsed_sources_dir: Path) -> list[Annotation]:
         source_ids=set(boundary_tables(parsed_sources_dir)),
     )
     for source, reader in inputs:
-        record: list[Entry] = []
-        for entry in reader():
-            # The first row of a record is the one with the lemmas.
-            if entry.inflection is not None and record:
-                annotations.append(annotation_of(source, record))
-                record = []
-            record.append(entry)
+        record: list[_AnnotationRow] = []
+        for batch in reader():
+            for row in _batch_annotation_rows(batch):
+                # The first row of a record is the one with the lemmas.
+                if row.inflection is not None and record:
+                    annotations.append(annotation_of(source, record))
+                    record = []
+                record.append(row)
         if record:
             annotations.append(annotation_of(source, record))
     return annotations

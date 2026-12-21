@@ -4,8 +4,8 @@ import json
 from typing import TYPE_CHECKING, Any
 
 import pytest
-import yaml
 
+from polmorfex.core.io import dump_yaml, load_yaml
 from polmorfex.pipeline.ccpl_table import (
     COLUMNS,
     build_token,
@@ -45,7 +45,7 @@ def write_raw(root: Path, rows: list[dict[str, Any]]) -> None:
         "".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8"
     )
     (root / "SUMMARY.yaml").write_text(
-        yaml.safe_dump(
+        dump_yaml(
             {
                 "tables": {
                     "8tags": {
@@ -93,7 +93,7 @@ def test_every_record_and_cell_is_kept(tmp_path: Path) -> None:
     header, *lines = table.read_text(encoding="utf-8").splitlines()
     assert header.split("\t") == ["label", "sentence", "dataset"]
     assert len(lines) == len(rows)
-    summary = yaml.safe_load((directory / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
     entry = summary["tables"]["8tags"]["train.jsonl"]["records"]
     assert entry["rows"] == len(rows)
     assert entry["columns"] == ["label", "sentence", "dataset"]
@@ -122,7 +122,7 @@ def test_words_are_found_from_the_copied_table(tmp_path: Path) -> None:
     directory = export(
         tmp_path, [{"label": 4, "sentence": SENTENCE, "dataset": "8tags"}]
     )
-    summary = yaml.safe_load((directory / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
     scratch = tmp_path / "scratch"
     scratch.mkdir()
     table = extract_words(
@@ -189,7 +189,7 @@ def write_files(root: Path, files: dict[str, list[str]]) -> None:
             }
         }
     (root / "SUMMARY.yaml").write_text(
-        yaml.safe_dump({"tables": {"8tags": tables}}), encoding="utf-8"
+        dump_yaml({"tables": {"8tags": tables}}), encoding="utf-8"
     )
 
 
@@ -224,7 +224,7 @@ def test_files_with_the_same_columns_share_one_table(tmp_path: Path) -> None:
         .splitlines()
     )
     assert header.split("\t") == columns
-    summary = yaml.safe_load((directory / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
     assert list(summary["tables"]["8tags"]) == ["8tags"]
     table = summary["tables"]["8tags"]["8tags"]["records"]
     assert table["rows"] == len(lines)
@@ -782,6 +782,7 @@ def test_plwordnet_entry_keys_become_columns_and_come_back() -> None:
         "record": json.dumps(ENTRY),
     }
     row = splitter("plwordnet", "plwordnet/lexical_entries.jsonl")(cells)
+    assert "lexicon" not in row
     assert not {"record", "record.tag", "record.attributes.id"} & row.keys()
     assert row["record.children.tag"] == '["Lemma","Sense","Sense"]'
     assert row["record.children.attributes.id"] == '[null,"s-1","s-3"]'
@@ -799,7 +800,7 @@ def test_plwordnet_entry_keys_become_columns_and_come_back() -> None:
     )
     summary = lift.describe(list(cells))
     names = original_columns(list(row), lifted_columns(summary))
-    assert names == ["lexicon", "id", "written_form", "record"]
+    assert names == ["id", "written_form", "record"]
     back = json.loads(join_cells(row, names, summary)["record"])
     # Neither the tag of the entry, its attributes, the whitespace, nor
     # the attributes of the lemma (already in ``written_form``) stay.
@@ -817,6 +818,7 @@ def test_plwordnet_synset_keys_become_columns_and_come_back() -> None:
     lift = lift_of("plwordnet", "plwordnet/synsets.jsonl")
     cells = {"lexicon": "plwn", "id": "y-1", "record": json.dumps(SYNSET)}
     row = splitter("plwordnet", "plwordnet/synsets.jsonl")(cells)
+    assert "lexicon" not in row
     assert row["record.attributes.ili"] == '"i1"'
     assert row["record.attributes.partOfSpeech"] == '"n"'
     assert row["record.children.tag"] == '["Definition","SynsetRelation"]'

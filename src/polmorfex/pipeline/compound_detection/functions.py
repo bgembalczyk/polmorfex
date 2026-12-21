@@ -237,7 +237,9 @@ def find_filtered_chain(
     config: ChainConfig,
 ) -> Chain | None:
     """Return the longest morphologically aligned interfix chain."""
-    if not config.interfixes:
+    if not config.interfixes or not any(
+        interfix in word for interfix in config.interfixes
+    ):
         return None
     best: Chain | None = None
 

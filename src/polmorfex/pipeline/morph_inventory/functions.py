@@ -10,6 +10,7 @@ from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io import (
     SampledTsvWriter,
     atomic_stage,
+    manifest_sha256,
     prepare_output_dir,
     read_column_set,
     read_columns,
@@ -40,6 +41,7 @@ from polmorfex.core.paths import (
     PROPER_INFLECTION_SEGMENTATIONS_FILENAME,
     PROPER_NAME_INFLECTIONS_FILENAME,
     SUFFIX_SEGMENTATIONS_FILENAME,
+    TYPED_SEGMENTS_FILENAME,
     UNINFLECTED_WORDS_FILENAME,
     WORD_MORPHS_FILENAME,
     WORD_RELATIONS_DIRNAME,
@@ -67,7 +69,7 @@ from polmorfex.pipeline.morph_stats import (
     build_lemma_spans,
     clip_spans,
 )
-from polmorfex.sources import compute_sha256
+from polmorfex.pipeline.typed_segments import iter_typed_segments
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
@@ -276,6 +278,86 @@ def load_derivations_and_compounds(
     return deriv_splits, no_cut_words, compounds, lemma_spans
 
 
+def read_splits_and_masks(
+    path: Path,
+    cut_masks: defaultdict[str, int],
+    audit: StreamAudit,
+) -> dict[str, str]:
+    """Read word->morphs and accumulate source masks in one pass."""
+    if not path.is_file():
+        return {}
+    splits: dict[str, str] = {}
+    has_sources = "sources" in read_tsv_header(path)
+    columns: tuple[str, ...] = (
+        ("word", "morphs", "sources") if has_sources else ("word", "morphs")
+    )
+    for row in read_columns(path, columns):
+        put_once(splits, row[0], row[1], audit, path.name)
+        if has_sources:
+            cut_masks[row[0]] |= mask_from_csv(row[2])
+    return splits
+
+
+def load_derivations_compounds_and_masks(
+    derivations_seg_dir: Path,
+    compounds_dir: Path,
+    audit: StreamAudit | None = None,
+) -> tuple[
+    DerivationalSplits,
+    set[str],
+    dict[str, tuple[str, str, str]],
+    dict[str, tuple[TypedSpan, ...]],
+    dict[str, int],
+]:
+    """Load derivational splits, compounds, spans, and masks once."""
+    audit = audit or StreamAudit()
+    cut_masks: defaultdict[str, int] = defaultdict(int)
+    prefix = read_splits_and_masks(
+        derivations_seg_dir / PREFIX_SEGMENTATIONS_FILENAME, cut_masks, audit
+    )
+    suffix = read_splits_and_masks(
+        derivations_seg_dir / SUFFIX_SEGMENTATIONS_FILENAME, cut_masks, audit
+    )
+    prefix_suffix = read_splits_and_masks(
+        derivations_seg_dir / PREFIX_SUFFIX_SEGMENTATIONS_FILENAME,
+        cut_masks,
+        audit,
+    )
+    deriv_splits = DerivationalSplits(prefix, suffix, prefix_suffix)
+    nocut_path = derivations_seg_dir / NO_CUT_FILENAME
+    no_cut_words: set[str] = set()
+    if nocut_path.is_file():
+        has_src = "sources" in read_tsv_header(nocut_path)
+        cols: tuple[str, ...] = ("word", "sources") if has_src else ("word",)
+        for row in read_columns(nocut_path, cols):
+            no_cut_words.add(row[0])
+            if has_src:
+                cut_masks[row[0]] |= mask_from_csv(row[1])
+    comp_path = compounds_dir / COMPOUNDS_O_FILENAME
+    compounds: dict[str, tuple[str, str, str]] = {}
+    if comp_path.is_file():
+        has_src = "sources" in read_tsv_header(comp_path)
+        cols = (
+            ("word", "before", "chain", "after", "sources")
+            if has_src
+            else ("word", "before", "chain", "after")
+        )
+        for row in read_columns(comp_path, cols):
+            put_once(
+                compounds, row[0], (row[1], row[2], row[3]), audit, "compounds"
+            )
+            if has_src:
+                cut_masks[row[0]] |= mask_from_csv(row[4])
+    segmented_words = (
+        set(prefix) | set(suffix) | set(prefix_suffix) | set(compounds)
+    )
+    lemma_spans = {
+        word: build_lemma_spans(word, deriv_splits, compounds)
+        for word in segmented_words
+    }
+    return deriv_splits, no_cut_words, compounds, lemma_spans, dict(cut_masks)
+
+
 def load_upstream_context(opts: MorphInventoryOptions) -> UpstreamContext:
     """Load what the inventory needs from the earlier stages."""
     audit = StreamAudit()
@@ -289,7 +371,8 @@ def load_upstream_context(opts: MorphInventoryOptions) -> UpstreamContext:
         no_cut_words,
         compounds,
         lemma_spans,
-    ) = load_derivations_and_compounds(
+        cut_masks,
+    ) = load_derivations_compounds_and_masks(
         opts.derivations_seg_dir, opts.compounds_dir, audit
     )
     return UpstreamContext(
@@ -302,7 +385,7 @@ def load_upstream_context(opts: MorphInventoryOptions) -> UpstreamContext:
         no_cut_words=no_cut_words,
         compounds=compounds,
         lemma_spans=lemma_spans,
-        cut_masks=load_cut_masks(opts.derivations_seg_dir, opts.compounds_dir),
+        cut_masks=cut_masks,
         audit=audit,
     )
 
@@ -738,7 +821,7 @@ def upstream_digests(
     return {
         label: {
             "bytes": path.stat().st_size,
-            "sha256": compute_sha256(path),
+            "sha256": manifest_sha256(path),
         }
         for label, path in inputs
         if path.is_file()
@@ -759,12 +842,127 @@ def merge_word_streams(
     )
 
 
+def iter_typed_segment_records(
+    typed_path: Path,
+    ctx: UpstreamContext,
+) -> Iterator[WordRecord]:
+    """Yield ``WordRecord`` items directly from Stage 03d Parquet."""
+    for row in iter_typed_segments(typed_path):
+        source = row.analysis_source
+        if source == "03d_uninflected":
+            mask = row.source_mask | ctx.base_lemma_masks.get(row.word, 0)
+            yield WordRecord(
+                word=row.word,
+                base_lemma=row.base_lemma,
+                pieces=row.segments,
+                analysis_source=source,
+                is_citation=True,
+                pos=row.pos,
+                source_mask=mask,
+                nkjp1m_freq=row.nkjp1m_freq,
+                tags=row.tags,
+            )
+            continue
+        if source in {"03d_adverb", "03d_adverb_propagated"}:
+            mask = row.source_mask | ctx.base_lemma_masks.get(row.word, 0)
+            adv_facts = (
+                *((row.source_mask,) if row.source_mask else ()),
+                *(
+                    (ctx.cut_masks.get(row.base_lemma, 0),)
+                    if row.base_lemma in ctx.lemma_spans
+                    else ()
+                ),
+            )
+            yield WordRecord(
+                word=row.word,
+                base_lemma=row.base_lemma,
+                pieces=row.segments,
+                analysis_source=source,
+                is_citation=False,
+                pos=row.pos,
+                source_mask=mask,
+                nkjp1m_freq=row.nkjp1m_freq,
+                tags=row.tags,
+                has_infl_prefix=row.has_infl_prefix,
+                facts=adv_facts,
+            )
+            continue
+        if not row.proper and row.base_lemma not in ctx.base_lemma_masks:
+            ctx.audit.note("lemma_not_in_base_lemmas", row.base_lemma)
+        if row.is_citation and row.word not in ctx.identity_meta:
+            ctx.audit.note("missing_identity_form", row.word)
+        facts: list[int] = [row.source_mask] if row.source_mask else []
+        if not row.proper and row.base_lemma in ctx.lemma_spans:
+            facts.append(ctx.cut_masks.get(row.base_lemma, 0))
+        mask = (
+            row.source_mask | ctx.deriv_sources.get(row.word, 0)
+            if row.is_citation and not row.proper
+            else row.source_mask
+        )
+        pos = (
+            row.pos
+            if row.pos or row.proper
+            else ctx.word_target_pos.get(row.base_lemma, "")
+        )
+        yield WordRecord(
+            word=row.word,
+            base_lemma=row.base_lemma,
+            pieces=row.segments,
+            analysis_source=source,
+            is_citation=row.is_citation,
+            pos=pos,
+            source_mask=mask,
+            nkjp1m_freq=row.nkjp1m_freq,
+            tags=row.tags,
+            zero_ending=row.zero_ending,
+            has_infl_prefix=row.has_infl_prefix,
+            facts=tuple(facts),
+        )
+
+
+def iter_with_deriv_fallback(
+    primary: Iterator[WordRecord],
+    deriv_compound_words: set[str],
+    ctx: UpstreamContext,
+) -> Iterator[WordRecord]:
+    """Merge ``primary`` with unseen deriv/compound words once."""
+    if not deriv_compound_words:
+        yield from primary
+        return
+    sorted_deriv = sorted(deriv_compound_words)
+    seen: set[str] = set()
+    idx = 0
+    total = len(sorted_deriv)
+    for rec in primary:
+        while idx < total and sorted_deriv[idx] < rec.word:
+            word = sorted_deriv[idx]
+            idx += 1
+            if word not in seen:
+                yield from iter_deriv_and_compound_only([word], ctx)
+        if rec.word in deriv_compound_words:
+            seen.add(rec.word)
+        yield rec
+    while idx < total:
+        word = sorted_deriv[idx]
+        idx += 1
+        if word not in seen:
+            yield from iter_deriv_and_compound_only([word], ctx)
+
+
 def iter_merged_word_records(
     opts: MorphInventoryOptions,
     ctx: UpstreamContext,
     deriv_compound_only: list[str],
 ) -> Iterator[WordRecord]:
     """Yield all Stage 04 ``WordRecord`` items in canonical order."""
+    typed_path = opts.inflections_seg_dir / TYPED_SEGMENTS_FILENAME
+    if typed_path.is_file():
+        primary = require_order(
+            iter_typed_segment_records(typed_path, ctx),
+            lambda rec: (rec.word, rec.base_lemma, rec.analysis_source),
+            TYPED_SEGMENTS_FILENAME,
+        )
+        return iter_with_deriv_fallback(primary, set(deriv_compound_only), ctx)
     streams = (
         iter_inflection_stream(
             opts.word_relations_dir,
@@ -780,9 +978,9 @@ def iter_merged_word_records(
         ),
         iter_adverbs(opts.inflections_seg_dir, ctx),
         iter_uninflected(opts.inflections_seg_dir, ctx),
-        iter_deriv_and_compound_only(deriv_compound_only, ctx),
     )
-    return merge_word_streams(streams)
+    primary = merge_word_streams(streams)
+    return iter_with_deriv_fallback(primary, set(deriv_compound_only), ctx)
 
 
 def stream_word_morphs(
@@ -808,23 +1006,27 @@ def stream_word_morphs(
             public_sources=collector.public_sources,
         )
         for rec in merged:
-            collector.record(rec)
-            shown = rec.shown_mask(public) != 0
-            if rec.morphs_str().replace(MORPH_SEPARATOR, "") != rec.word:
+            morphs = rec.morphs_str()
+            types = rec.types_str()
+            shown_mask = rec.shown_mask(public)
+            collector.record(
+                rec, morphs=morphs, types=types, shown_mask=shown_mask
+            )
+            shown = shown_mask != 0
+            if morphs.replace(MORPH_SEPARATOR, "") != rec.word:
                 ctx.audit.note(
                     "surface_differs_from_word",
-                    f"{rec.word}={rec.morphs_str()}",
+                    f"{rec.word}={morphs}",
                 )
             if rec.word in watched:
-                watched[rec.word].append(
-                    (rec.morphs_str(), rec.analysis_source, shown)
-                )
+                watched[rec.word].append((morphs, rec.analysis_source, shown))
             sampled = in_canary_sample(rec.word, opts.word_sample_modulus)
+            row = rec.as_tsv_tuple(morphs=morphs, types=types)
             if shown:
-                writer.write(rec.as_tsv_tuple(), sampled=sampled)
+                writer.write(row, sampled=sampled)
             else:
                 # A fact of a closed source stays out of the sample.
-                writer.write_public(rec.as_tsv_tuple(), None, sampled=sampled)
+                writer.write_public(row, None, sampled=sampled)
     return writer.summary(out)
 
 
@@ -846,10 +1048,7 @@ def build_morph_inventory(
         | ctx.no_cut_words
         | set(ctx.compounds)
     )
-    seen_in_infl = find_seen_deriv_in_infl(
-        opts.inflections_seg_dir, deriv_compound_words
-    )
-    deriv_compound_only = sorted(deriv_compound_words - seen_in_infl)
+    deriv_compound_only = sorted(deriv_compound_words)
 
     public_sources = public_source_mask(opts.sources_dir)
     collector = MorphCollector(

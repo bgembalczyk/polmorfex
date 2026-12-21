@@ -37,17 +37,24 @@ class MorphRecorder:
         self.coverage = coverage
         self.public_sources = public_sources
 
-    def _build_record_context(self, rec: WordRecord) -> RecordContext:
+    def _build_record_context(
+        self,
+        rec: WordRecord,
+        *,
+        morphs: str | None = None,
+        shown_mask: int | None = None,
+    ) -> RecordContext:
         in_nkjp = bool(rec.source_mask & SourceFlag.NKJP1M)
-        word_prefixes = [
-            intern(p.morph) for p in rec.pieces if p.role == "prefix"
-        ]
-        word_suffixes = [
-            intern(p.morph) for p in rec.pieces if p.role == "suffix"
-        ]
-        word_endings = [
-            intern(p.morph) for p in rec.pieces if p.role == "ending"
-        ]
+        word_prefixes: list[str] = []
+        word_suffixes: list[str] = []
+        word_endings: list[str] = []
+        for piece in rec.pieces:
+            if piece.role == "prefix":
+                word_prefixes.append(intern(piece.morph))
+            elif piece.role == "suffix":
+                word_suffixes.append(intern(piece.morph))
+            elif piece.role == "ending":
+                word_endings.append(intern(piece.morph))
         if rec.zero_ending:
             word_endings.append(ZERO_ENDING)
         return RecordContext(
@@ -56,8 +63,10 @@ class MorphRecorder:
                 0 if in_nkjp else 1,
                 -rec.nkjp1m_freq,
                 len(rec.word),
-                rec.morphs_str(),
-                rec.shown_mask(self.public_sources),
+                rec.morphs_str() if morphs is None else morphs,
+                rec.shown_mask(self.public_sources)
+                if shown_mask is None
+                else shown_mask,
             ),
             in_nkjp=in_nkjp,
             is_compound="compound" in rec.analysis_source,
@@ -70,10 +79,19 @@ class MorphRecorder:
             word_endings=word_endings,
         )
 
-    def record(self, rec: WordRecord) -> None:
+    def record(
+        self,
+        rec: WordRecord,
+        *,
+        morphs: str | None = None,
+        types: str | None = None,
+        shown_mask: int | None = None,
+    ) -> None:
         """Update global and per-morph stats from one ``WordRecord``."""
-        rctx = self._build_record_context(rec)
-        self.coverage.update(rec, in_nkjp=rctx.in_nkjp)
+        rctx = self._build_record_context(
+            rec, morphs=morphs, shown_mask=shown_mask
+        )
+        self.coverage.update(rec, in_nkjp=rctx.in_nkjp, types=types)
         if rec.zero_ending:
             stem = rec.pieces[-1].morph if rec.pieces else None
             self._record_ending_occurrence(ZERO_ENDING, stem, rctx)

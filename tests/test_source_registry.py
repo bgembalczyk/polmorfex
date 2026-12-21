@@ -1,13 +1,15 @@
 """Tests for the source registry and the shared source selection."""
 
 import argparse
+import ast
 import csv
+import gzip
 from pathlib import Path
 
 import pytest
-import yaml
 
 from polmorfex.cli import build_parser, chosen_sources, main
+from polmorfex.core.io import load_yaml
 from polmorfex.core.paths import WORD_RELATIONS_DIRNAME
 from polmorfex.core.source_flags import (
     DISABLED_BY_DEFAULT,
@@ -23,13 +25,25 @@ from polmorfex.core.source_flags import (
     sources_with,
     spec_of,
 )
-from polmorfex.pipeline.normalized_words import ADAPTERS
+from polmorfex.pipeline.normalized_words import ADAPTERS, normalize_words
 from polmorfex.pipeline.polish_wfn import AFFIX_LISTS, read_affixes
 from polmorfex.pipeline.run_manifest import AFFIX_SOURCES
 from polmorfex.pipeline.runner import PipelineOptions, run_pipeline
+from polmorfex.pipeline.source_registry import (
+    SOURCE_BINDINGS,
+    binding_for,
+    bindings_with,
+    validate_source_registry,
+)
 from polmorfex.pipeline.word_extraction import SOURCE_READERS
 from polmorfex.readers import READERS_BY_ID
-from polmorfex.sources import SourceError, discover_manifests
+from polmorfex.readers.lexical import SgjpReader, SourceInput
+from polmorfex.sources import (
+    SourceError,
+    SourceFile,
+    SourceManifest,
+    discover_manifests,
+)
 from tests.test_base_lemmas_and_relations import create_fixture_sources
 from tests.test_helpers import data_kinds
 
@@ -167,7 +181,7 @@ def run_to_relations(
         )
     )
     directory = stages / WORD_RELATIONS_DIRNAME
-    summary = yaml.safe_load(
+    summary = load_yaml(
         (directory / "SUMMARY.yaml").read_text(encoding="utf-8")
     )
     rows = {
@@ -250,3 +264,82 @@ def test_cli_chooses_sources_the_same_way_for_every_command(
     both = argparse.Namespace(config=config, sources=["morphynet"])
     with pytest.raises(ValueError, match="either --config or --source"):
         chosen_sources(both)
+
+
+def test_unified_source_bindings_and_completeness() -> None:
+    """``SOURCE_BINDINGS`` maps every spec to its pipeline adapters."""
+    validate_source_registry()
+    assert set(SOURCE_BINDINGS) == set(SPECS_BY_ID)
+    for spec in SOURCES:
+        binding = binding_for(spec.source_id)
+        assert binding.spec == spec
+        assert binding.reader is READERS_BY_ID[spec.source_id]
+        assert binding.extractor is SOURCE_READERS[spec.source_id]
+        assert binding.adapter is ADAPTERS[spec.source_id]
+    infl_ids = {b.source_id for b in bindings_with(Capability.INFLECTIONS)}
+    assert infl_ids == {flag.source_id for flag in INFLECTION_SOURCES}
+    with pytest.raises(KeyError, match="unknown_src"):
+        binding_for("unknown_src")
+
+
+def test_core_has_no_dependency_on_pipeline() -> None:
+    """DIP check: ``polmorfex.core`` never imports ``pipeline``."""
+    core_dir = REPO_ROOT / "src" / "polmorfex" / "core"
+    for path in sorted(core_dir.rglob("*.py")):
+        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    assert not alias.name.startswith("polmorfex.pipeline"), (
+                        f"{path} imports {alias.name}"
+                    )
+            elif isinstance(node, ast.ImportFrom) and node.module is not None:
+                assert not node.module.startswith("polmorfex.pipeline"), (
+                    f"{path} imports from {node.module}"
+                )
+
+
+def test_reader_compressed_uncompressed_lsp_equivalence(
+    tmp_path: Path,
+) -> None:
+    """LSP check: plain, gzipped, and 00b inputs yield equal entries."""
+    payload = "kota\tkot\tsubst:sg:gen:m2\npsy\tpies\tsubst:pl:nom:m2\n"
+    plain_dir = tmp_path / "plain" / "sgjp"
+    gz_dir = tmp_path / "gz" / "sgjp"
+    plain_dir.mkdir(parents=True)
+    gz_dir.mkdir(parents=True)
+    (plain_dir / "sgjp.tab").write_text(payload, encoding="utf-8")
+    with gzip.open(gz_dir / "sgjp.tab.gz", "wt", encoding="utf-8") as handle:
+        handle.write(payload)
+
+    gz_manifest = SourceManifest(
+        source_id="sgjp",
+        name="SGJP",
+        directory=gz_dir,
+        files=(SourceFile(path="sgjp.tab.gz", sha256="0" * 64),),
+    )
+    plain_entries = list(
+        SgjpReader(
+            SourceInput(
+                SourceFlag.SGJP,
+                SgjpReader.input_parser(),
+                plain_dir / "sgjp.tab",
+            )
+        ).read()
+    )
+    gz_entries = [
+        entry
+        for reader in SgjpReader.from_manifest(gz_manifest, tmp_path / "gz")
+        for entry in reader.read()
+    ]
+    tsv_path = tmp_path / "words.tsv"
+    tsv_path.write_text(
+        "word\tform\tlemma\ttag\tname_category\tqualifier\trecord_id\n"
+        "kota\tkota\tkot\tsubst:sg:gen:m2\t\t\t1\n"
+        "psy\tpsy\tpies\tsubst:pl:nom:m2\t\t\t2\n",
+        encoding="utf-8",
+    )
+    from_00b = [entry for entry, _ in normalize_words("sgjp", tsv_path)]
+    assert plain_entries == gz_entries
+    assert plain_entries == from_00b
+    assert [e.form for e in plain_entries] == ["kota", "psy"]

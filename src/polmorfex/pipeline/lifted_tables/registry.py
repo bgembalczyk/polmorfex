@@ -55,6 +55,7 @@ LIFTS = {
             # The lemma is in ``written_form`` and ``part_of_speech``,
             # and the senses and their relations are in the children.
             "lexical_entries": Lift(
+                drop=frozenset({"lexicon"}),
                 lists={
                     "record.children": ("tag", "attributes", "children"),
                     "record.children.attributes": PLWN_SENSE_ATTRIBUTES,
@@ -86,6 +87,7 @@ LIFTS = {
             ),
             # The definitions, examples and relations of a synset.
             "synsets": Lift(
+                drop=frozenset({"lexicon"}),
                 lists={
                     "record.children": ("tag", "attributes", "text"),
                     "record.children.attributes": PLWN_RELATION_ATTRIBUTES,

@@ -12,7 +12,7 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 from polmorfex.core.morphology import canonical_word
-from polmorfex.pipeline.nested_columns import from_arrow, to_arrow
+from polmorfex.pipeline.nested_columns import decoder_for, to_arrow
 from polmorfex.pipeline.parsed_parquet.constants import (
     EMPTY_ENTRY,
     HINTS,
@@ -28,7 +28,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
     from pathlib import Path
 
-    from polmorfex.pipeline.types import ArrowList, Normalized
+    from polmorfex.pipeline.types import ArrowList, BatchReader, Normalized
     from polmorfex.readers import EntryReader
 
 # ``pyarrow.compute`` has overloads that the stubs do not follow.
@@ -141,14 +141,7 @@ def encode_batches(
     batches: Iterable[Sequence[tuple[object, ...]]], pool: ThreadPoolExecutor
 ) -> Iterator[pa.Table]:
     """Overlap bounded Arrow encoding and ordered Parquet writes."""
-    pending = None
-    for rows in batches:
-        next_batch = pool.submit(arrow_table, rows)
-        if pending is not None:
-            yield pending.result()
-        pending = next_batch
-    if pending is not None:
-        yield pending.result()
+    yield from pool.map(arrow_table, batches, buffersize=2)
 
 
 def arrow_table(rows: Sequence[tuple[object, ...]]) -> pa.Table:
@@ -211,9 +204,16 @@ def decode_inflection(
 
 def decode_nested(
     kind: object, array: pa.Array[pa.Scalar[pa.DataType]]
-) -> list[object]:
+) -> Iterable[object]:
     """Rebuild the nested values of ``array`` of the type ``kind``."""
-    return [from_arrow(kind, value) for value in array.to_pylist()]
+    decode = decoder_for(kind)
+    if array.null_count == len(array):
+        return repeat(decode(None), len(array))
+    if pa.types.is_list(array.type) and not len(
+        cast("ArrowList", array).values
+    ):
+        return repeat((), len(array))
+    return [decode(value) for value in array.to_pylist()]
 
 
 def batch_entries(batch: pa.RecordBatch) -> Iterator[Entry]:
@@ -235,18 +235,25 @@ def batch_entries(batch: pa.RecordBatch) -> Iterator[Entry]:
     yield from map(Entry._make, zip(*columns, strict=True))
 
 
-def read_parquet(
+def read_parquet_batches(
     path: Path, groups: range, columns: tuple[str, ...]
-) -> Iterator[Entry]:
-    """Read only the fields needed by the consumer."""
+) -> Iterator[pa.RecordBatch]:
+    """Read selected columns of ``path`` as Arrow ``RecordBatch``es."""
     with pq.ParquetFile(path) as table:
-        for batch in table.iter_batches(
+        yield from table.iter_batches(
             READ_BATCH_SIZE,
             row_groups=list(groups),
             columns=list(columns),
             use_threads=False,
-        ):
-            yield from batch_entries(batch)
+        )
+
+
+def read_parquet(
+    path: Path, groups: range, columns: tuple[str, ...]
+) -> Iterator[Entry]:
+    """Read only the fields needed by the consumer."""
+    for batch in read_parquet_batches(path, groups, columns):
+        yield from batch_entries(batch)
 
 
 def check_schema(schema: pa.Schema, path: Path) -> None:
@@ -260,22 +267,36 @@ def check_schema(schema: pa.Schema, path: Path) -> None:
         raise ValueError(msg)
 
 
-def parquet_readers(
+def _parquet_ranges(
     path: Path, workers: int, columns: Sequence[str]
-) -> list[EntryReader]:
-    """Split Parquet row groups into ordered ranges for workers."""
+) -> tuple[tuple[str, ...], list[range]]:
+    """Validate ``path`` and partition its row groups across workers."""
     with pq.ParquetFile(path) as table:
         check_schema(table.schema_arrow, path)
         present = set(table.schema_arrow.names)
         groups = table.num_row_groups
-    columns = tuple(name for name in columns if name in present)
+    selected = tuple(name for name in columns if name in present)
     step = max(1, ceil(groups / max(1, workers // 2)))
-    return [
-        partial(
-            read_parquet,
-            path,
-            range(start, min(start + step, groups)),
-            tuple(columns),
-        )
+    ranges = [
+        range(start, min(start + step, groups))
         for start in range(0, max(1, groups), step)
+    ]
+    return selected, ranges
+
+
+def parquet_readers(
+    path: Path, workers: int, columns: Sequence[str]
+) -> list[EntryReader]:
+    """Split Parquet row groups into ordered ranges for workers."""
+    selected, ranges = _parquet_ranges(path, workers, columns)
+    return [partial(read_parquet, path, span, selected) for span in ranges]
+
+
+def parquet_batch_readers(
+    path: Path, workers: int, columns: Sequence[str]
+) -> list[BatchReader]:
+    """Split Parquet row groups into ordered ``RecordBatch`` readers."""
+    selected, ranges = _parquet_ranges(path, workers, columns)
+    return [
+        partial(read_parquet_batches, path, span, selected) for span in ranges
     ]

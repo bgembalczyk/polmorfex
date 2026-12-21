@@ -6,9 +6,13 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-import yaml
 
-from polmorfex.core.io import RUN_MANIFEST_FILENAME, locked_roots
+from polmorfex.core.io import (
+    RUN_MANIFEST_FILENAME,
+    dump_yaml,
+    load_yaml,
+    locked_roots,
+)
 from polmorfex.core.paths import (
     PARSED_SOURCES_DIRNAME,
     RAW_SOURCES_DIRNAME,
@@ -60,7 +64,7 @@ def manifest(opts: PipelineOptions, name: str) -> dict[str, Any]:
     """Read the execution manifest of a completed stage."""
     return cast(
         "dict[str, Any]",
-        yaml.safe_load(
+        load_yaml(
             (opts.stages_dir / name / RUN_MANIFEST_FILENAME).read_text(
                 encoding="utf-8"
             )
@@ -142,7 +146,7 @@ def test_corrupt_output_blocks_resume(tmp_path: Path, problem: str) -> None:
         record = manifest(opts, PARSED_SOURCES_DIRNAME)
         record["state"] = "running"
         (path / RUN_MANIFEST_FILENAME).write_text(
-            yaml.safe_dump(record), encoding="utf-8"
+            dump_yaml(record), encoding="utf-8"
         )
     with pytest.raises(ValueError, match="Stage 00c"):
         run_pipeline(replace(opts, from_stage="01"))

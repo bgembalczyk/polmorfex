@@ -4,29 +4,39 @@ import gzip
 import json
 import shutil
 import zipfile
+from collections import Counter, defaultdict
 from typing import TYPE_CHECKING
 
 import pyarrow as pa
 import pyarrow.parquet as pq
-import yaml
 
+from polmorfex.core.io import load_yaml
 from polmorfex.pipeline.normalized_words import normalize_words
+from polmorfex.pipeline.normalized_words.adapters import uw
+from polmorfex.pipeline.parsed_parquet import write_parquet
 from polmorfex.pipeline.raw_sources import (
     RawSourcesOptions,
     export_raw_sources,
+)
+from polmorfex.pipeline.relations.functions import (
+    entry_relations,
+    record_batch_relations,
 )
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
     export_source_words,
 )
 from polmorfex.pipeline.word_extraction import RawSource, extract_words
+from polmorfex.pipeline.words.functions import record_batch
 from polmorfex.readers import Entry, PolishWfnReader
+from polmorfex.readers.base.entry import Analysis, Feature
 from tests.test_base_lemmas_and_relations import write_manifest
 from tests.test_helpers import get_reader
 
 if TYPE_CHECKING:
     from pathlib import Path
 
+    from polmorfex.pipeline.types import Counts, Detail, Facts, Key
     from polmorfex.readers.base import Reader
 
 
@@ -56,7 +66,7 @@ def assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:
     export_source_words(
         SourceWordsOptions(sources_dir=sources, raw_dir=raw, output_dir=native)
     )
-    summary = yaml.safe_load((native / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml((native / "SUMMARY.yaml").read_text("utf-8"))
     extracted = tmp_path / "extracted"
     extracted.mkdir()
     words = extract_words(
@@ -354,7 +364,7 @@ def test_slangu_reads_headwords_only(tmp_path: Path) -> None:
 
 
 def test_uw_takes_the_origin_from_tags(tmp_path: Path) -> None:
-    """Phrases are left out."""
+    """Single-word entries retain their origin in the word list view."""
     entries = read(
         "obserwatorium_uw",
         tmp_path,
@@ -567,3 +577,84 @@ def test_plwordnet_reads_lemmas_qualifiers_and_relations(
         ("kot", "ssak", "hypernym"),
         ("kocur", "ssak", "hypernym"),
     ]
+
+
+def test_uw_phrase_entries() -> None:
+    """Phrase headwords retain lexical information without word keys."""
+    phrases = ("hip hopolo", "weganizować się", "elektroniczna taca")
+    rows = [
+        {"word": phrase, "tags": "[]", "senses": "[]"} for phrase in phrases
+    ]
+    entries = [entry for row in rows for entry in uw(row)]
+    assert len(entries) == len(phrases)
+    for entry, phrase in zip(entries, phrases, strict=True):
+        assert entry.form == entry.lemma == ""
+        assert entry.analyses == (Analysis(form=phrase),)
+        assert not entry.senses
+        assert not list(entry_relations(entry))
+
+
+def test_uw_phrase_rich_fields(tmp_path: Path) -> None:
+    """Derivational notes and sense links survive normalization."""
+    (entry,) = uw(
+        {
+            "word": "weganizować się",
+            "tags": json.dumps([{"label": "Derywat prosty"}]),
+            "fields": json.dumps(
+                [
+                    {
+                        "label": "Informacja słowotwórcza",
+                        "text": "od weganizm",
+                    },
+                    {
+                        "label": "Informacja o pochodzeniu jednostki",
+                        "text": "polski",
+                    },
+                ]
+            ),
+            "senses": json.dumps(
+                [
+                    {
+                        "fields": [
+                            {
+                                "label": "Definicja",
+                                "text": "przechodzić na weganizm",
+                            },
+                            {"label": "Odsyłacze", "text": "weganizm"},
+                            {"label": "Warianty", "text": "weganizować"},
+                        ]
+                    }
+                ]
+            ),
+        }
+    )
+    assert entry.fields == (Feature("Informacja słowotwórcza", "od weganizm"),)
+    assert entry.labels == ("Derywat prosty",)
+    assert entry.etymology is not None
+    assert entry.etymology.text == "polski"
+    assert entry.senses[0].glosses == ("przechodzić na weganizm",)
+    assert [(r.word, r.other, r.relation) for r in entry.relations] == [
+        ("weganizować się", "weganizm", "see_also"),
+        ("weganizować się", "weganizować", "variant"),
+    ]
+    assert not list(entry_relations(entry))
+    # Exercise the Arrow projections used by Stages 01 and 02.
+    path = tmp_path / "entries.parquet"
+    origin = {
+        "source_file": "records.tsv",
+        "source_table": "records",
+        "source_row": "1",
+        "source_field": "headword",
+    }
+    written = write_parquet(path, "obserwatorium_uw", [(entry, origin)])
+    assert written.rows == 1
+    facts: Facts = defaultdict(set)
+    counts: Counts = Counter()
+    keys: set[Key] = set()
+    details: set[Detail] = set()
+    for batch in pq.ParquetFile(path).iter_batches():
+        record_batch(batch, "obserwatorium_uw", facts, counts)
+        record_batch_relations(batch, keys, details)
+    assert not facts
+    assert not counts
+    assert not keys

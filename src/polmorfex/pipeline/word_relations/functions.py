@@ -1,10 +1,15 @@
 """Functions of the ``word_relations`` stage."""
 
+import tempfile
 import time
 from functools import partial
 from operator import itemgetter
+from pathlib import Path
 from sys import intern
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
+
+import pyarrow as pa
+from pyarrow import feather
 
 from polmorfex.core.filters import (
     STANDARD_FILTERS,
@@ -14,7 +19,7 @@ from polmorfex.core.filters import (
 from polmorfex.core.io import (
     TsvSampling,
     atomic_stage,
-    load_lemma_masks,
+    load_words_and_lemma_masks,
     prepare_output_dir,
     write_removed_logs,
 )
@@ -26,9 +31,19 @@ from polmorfex.core.paths import (
 from polmorfex.core.source_flags import (
     INFLECTION_SOURCES,
     SourceFlag,
+    public_source_ids,
     public_source_mask,
 )
-from polmorfex.pipeline.parsed_sources import parsed_word_inputs
+from polmorfex.pipeline.bucket_spill import gc_disabled, spill_name
+from polmorfex.pipeline.parsed_parquet import (
+    batch_entries,
+    decode_inflection,
+    decode_links,
+)
+from polmorfex.pipeline.parsed_sources import (
+    parsed_word_batch_inputs,
+    parsed_word_inputs,
+)
 from polmorfex.pipeline.polish_wfn import (
     AFFIX_LISTS,
     merge_polish_wfn,
@@ -45,23 +60,59 @@ from polmorfex.pipeline.relation_tables import (
     write_relation_tables,
     write_relations_summary,
 )
-from polmorfex.pipeline.relations import build_relations, write_outside_log
+from polmorfex.pipeline.relations import (
+    FLUSH_PAIRS,
+    RELATION_SOURCES,
+    merge_relation_buckets,
+    record_batch_relations,
+    write_outside_log,
+)
+from polmorfex.pipeline.relations import dump as dump_relations
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
 
     from polmorfex.pipeline.relation_partition import PartitionedRelations
     from polmorfex.pipeline.relation_tables import WrittenRelationTables
-    from polmorfex.pipeline.types import WorkerOutput
-    from polmorfex.readers import EntryReader, RichRecord
+    from polmorfex.pipeline.relations import Relations
+    from polmorfex.pipeline.types import (
+        ArrowList,
+        BatchReader,
+        Detail,
+        Key,
+        WorkerOutput,
+    )
+    from polmorfex.readers import Entry, EntryReader, RichRecord
 from polmorfex.pipeline.word_relations.constants import (
     WORKER_STATE,
 )
 from polmorfex.pipeline.word_relations.dataclasses import (
     PairAccumulator,
     RunSummary,
+    UnifiedWorkerChunk,
     WordRelationsOptions,
     WordRelationsResult,
+)
+
+INFLECTION_FLAGS = {source.source_id: source for source in INFLECTION_SOURCES}
+AFFIX_SOURCE_IDS = frozenset(source for source, _ in AFFIX_LISTS)
+STAGE02_SOURCES = frozenset(
+    (
+        *RELATION_SOURCES,
+        *INFLECTION_FLAGS,
+        "morphynet",
+        "polish_wfn",
+        *AFFIX_SOURCE_IDS,
+    )
+)
+RELATION_SCAN_COLUMNS = (
+    "form",
+    "lemma",
+    "pos",
+    "formation",
+    "links",
+    "analyses",
+    "relations",
 )
 
 
@@ -84,26 +135,11 @@ def collect_pairs(
     """Collect the inflection pairs of one source in a worker."""
     source, reader = item
     allowed = WORKER_STATE["allowed"]
-    acc = PairAccumulator(count_freq=source == SourceFlag.NKJP1M)
-    for form, raw_lemmas, meta, raw_tag in reader():
-        # A lemma that is not a word makes the pair unallowed, and the
-        # report of rejections still names it.
-        named = [lemma for lemma in raw_lemmas if lemma.strip()]
-        keys = [canonical_word(lemma) for lemma in named]
-        pairs = zip(keys, named, strict=True)
-        lemmas = [key or clean(lemma).lower() for key, lemma in pairs]
-        lemma_allowed = bool(keys) and all(key in allowed for key in keys)
-        acc.record(
-            form,
-            lemmas,
-            (meta, raw_tag),
-            lemma_allowed=lemma_allowed,
-        )
-    packed_tags = {
-        pair: intern("|".join(sorted(tag_set)))
-        for pair, tag_set in acc.tags.items()
-    }
-    return source, acc.kept, acc.freq, packed_tags, acc.rejected
+    return PairAccumulator.collect(
+        reader,
+        allowed,
+        count_freq=source == SourceFlag.NKJP1M,
+    ).worker_output(source)
 
 
 def parsed_morphynet_rows(
@@ -376,6 +412,324 @@ def word_relations_result(
     )
 
 
+def columns_for_source(source_id: str) -> tuple[str, ...]:
+    """Return the minimal Stage 00c columns needed for ``source_id``."""
+    cols: list[str] = []
+    if source_id in RELATION_SOURCES:
+        cols.extend((*RELATION_SCAN_COLUMNS, "form_key", "lemma_key"))
+    if source_id in INFLECTION_FLAGS:
+        cols.extend(("form", "inflection"))
+    if source_id == "morphynet":
+        cols.extend(("links", "affix", "base_pos", "pos"))
+    elif source_id == "polish_wfn":
+        cols.append("links")
+    elif source_id in AFFIX_SOURCE_IDS:
+        cols.extend(("affix", "affix_info"))
+    return tuple(dict.fromkeys(cols))
+
+
+def record_inflection_row(
+    form: str,
+    inflection: tuple[tuple[str, ...], int, str] | None,
+    acc: PairAccumulator,
+    allowed: frozenset[str],
+) -> None:
+    """Record one inflection struct into ``acc``."""
+    if inflection is None:
+        return
+    raw_lemmas, meta, raw_tag = inflection
+    named = [lemma for lemma in raw_lemmas if lemma.strip()]
+    keys = [canonical_word(lemma) for lemma in named]
+    lemmas = [
+        key or clean(lemma).lower()
+        for key, lemma in zip(keys, named, strict=True)
+    ]
+    lemma_allowed = bool(keys) and all(key in allowed for key in keys)
+    acc.record(
+        form,
+        lemmas,
+        (meta, raw_tag),
+        lemma_allowed=lemma_allowed,
+    )
+
+
+def record_batch_derivations(
+    source_id: str,
+    batch: pa.RecordBatch,
+    morphynet_rows: list[tuple[str, ...]],
+    wfn_links: list[Pair],
+    affix_entries: list[Entry],
+) -> None:
+    """Extract MorphyNet, WFN, or affix-list rows from a batch."""
+    names = set(batch.schema.names)
+    if source_id == "morphynet" and "links" in names:
+        links_iter = decode_links(cast("ArrowList", batch["links"]))
+        affixes = cast("list[str]", batch["affix"].to_pylist())
+        base_pos = cast("list[str]", batch["base_pos"].to_pylist())
+        pos_col = cast("list[str]", batch["pos"].to_pylist())
+        for links, affix, bpos, pos in zip(
+            links_iter, affixes, base_pos, pos_col, strict=True
+        ):
+            for word, base, _ in links:
+                morph, atype = affix.rsplit(":", 1)
+                morphynet_rows.append((base, word, bpos, pos, morph, atype))
+    elif source_id == "polish_wfn" and "links" in names:
+        for links in decode_links(cast("ArrowList", batch["links"])):
+            for word, base, _ in links:
+                wfn_links.append((canonical_word(word), canonical_word(base)))
+    elif source_id in AFFIX_SOURCE_IDS:
+        affix_entries.extend(batch_entries(batch))
+
+
+INFLECTION_SPILL_SCHEMA = pa.schema(
+    [
+        pa.field("word", pa.string(), nullable=False),
+        pa.field("lemma", pa.string(), nullable=False),
+        pa.field("meta", pa.int64(), nullable=False),
+        pa.field("freq", pa.int64(), nullable=False),
+        pa.field("tag", pa.string(), nullable=False),
+        pa.field("is_rejected", pa.bool_(), nullable=False),
+    ]
+)
+
+
+def write_inflection_spill(
+    tmp: Path,
+    number: int,
+    source_id: str,
+    infl_flag: SourceFlag,
+    acc: PairAccumulator,
+) -> Path:
+    """Write one worker's inflection accumulator as Arrow IPC (LZ4)."""
+    words: list[str] = []
+    lemmas: list[str] = []
+    metas: list[int] = []
+    freqs: list[int] = []
+    tags: list[str] = []
+    rejected_flags: list[bool] = []
+    for (word, lemma), meta in acc.kept.items():
+        words.append(word)
+        lemmas.append(lemma)
+        metas.append(meta)
+        freqs.append(acc.freq.get((word, lemma), 0))
+        tag_set = acc.tags.get((word, lemma))
+        tags.append("|".join(sorted(tag_set)) if tag_set else "")
+        rejected_flags.append(False)
+    for word, lemma in acc.rejected:
+        words.append(word)
+        lemmas.append(lemma)
+        metas.append(0)
+        freqs.append(0)
+        tags.append("")
+        rejected_flags.append(True)
+    schema = INFLECTION_SPILL_SCHEMA.with_metadata(
+        {b"infl_flag": str(int(infl_flag)).encode("ascii")}
+    )
+    table = pa.table(
+        {
+            "word": pa.array(words, type=pa.string()),
+            "lemma": pa.array(lemmas, type=pa.string()),
+            "meta": pa.array(metas, type=pa.int64()),
+            "freq": pa.array(freqs, type=pa.int64()),
+            "tag": pa.array(tags, type=pa.string()),
+            "is_rejected": pa.array(rejected_flags, type=pa.bool_()),
+        },
+        schema=schema,
+    )
+    infl_path = tmp / f"infl-{number:04d}-{source_id}.feather"
+    feather.write_feather(table, infl_path, compression="lz4")
+    return infl_path
+
+
+def scan_unified_chunk(
+    tmp: Path,
+    item: tuple[int, tuple[str, BatchReader]],
+) -> UnifiedWorkerChunk:
+    """Scan one Stage 00c Arrow chunk once for all Stage 02 outputs."""
+    number, (source_id, reader) = item
+    want_rel = source_id in RELATION_SOURCES
+    infl_flag = INFLECTION_FLAGS.get(source_id)
+    allowed = WORKER_STATE["allowed"] if infl_flag is not None else frozenset()
+    acc = (
+        PairAccumulator(count_freq=infl_flag == SourceFlag.NKJP1M)
+        if infl_flag is not None
+        else None
+    )
+    morphynet_rows: list[tuple[str, ...]] = []
+    wfn_links: list[Pair] = []
+    affix_entries: list[Entry] = []
+    with gc_disabled():
+        keys: set[Key] = set()
+        details: set[Detail] = set()
+        flushed = 0
+        for batch in reader():
+            if want_rel:
+                record_batch_relations(batch, keys, details)
+                if len(keys) >= FLUSH_PAIRS:
+                    dump_relations(
+                        tmp,
+                        spill_name(number, flushed, source_id),
+                        keys,
+                        details,
+                    )
+                    flushed += 1
+                    keys, details = set(), set()
+            if acc is not None and "inflection" in batch.schema.names:
+                forms = cast("list[str]", batch["form"].to_pylist())
+                infls = decode_inflection(
+                    cast("pa.StructArray", batch["inflection"])
+                )
+                for form, infl in zip(forms, infls, strict=True):
+                    record_inflection_row(form, infl, acc, allowed)
+            record_batch_derivations(
+                source_id, batch, morphynet_rows, wfn_links, affix_entries
+            )
+        if want_rel:
+            dump_relations(
+                tmp, spill_name(number, flushed, source_id), keys, details
+            )
+    infl_path = (
+        write_inflection_spill(tmp, number, source_id, infl_flag, acc)
+        if infl_flag is not None and acc is not None
+        else None
+    )
+    return UnifiedWorkerChunk(
+        source_id=source_id,
+        inflection_spill=infl_path,
+        morphynet_rows=morphynet_rows,
+        wfn_links=wfn_links,
+        affix_entries=affix_entries,
+    )
+
+
+def merge_inflection_chunks(
+    paths: Iterable[Path],
+) -> tuple[
+    dict[Pair, int],
+    dict[Pair, int],
+    PairAnnotations,
+    dict[Pair, int],
+]:
+    """Merge spilled per-worker inflection payloads and unlink each."""
+    kept_pairs: dict[Pair, int] = {}
+    kept_meta: dict[Pair, int] = {}
+    kept_freq: dict[Pair, int] = {}
+    kept_tags: dict[Pair, str] = {}
+    rejected_pairs: dict[Pair, int] = {}
+    for path in paths:
+        table = feather.read_table(path)
+        path.unlink()
+        bit = int((table.schema.metadata or {})[b"infl_flag"])
+        words = cast("list[str]", table["word"].to_pylist())
+        lemmas = cast("list[str]", table["lemma"].to_pylist())
+        metas = cast("list[int]", table["meta"].to_pylist())
+        freqs = cast("list[int]", table["freq"].to_pylist())
+        tags = cast("list[str]", table["tag"].to_pylist())
+        flags = cast("list[bool]", table["is_rejected"].to_pylist())
+        for word, lemma, meta, count, tag_str, is_rejected in zip(
+            words, lemmas, metas, freqs, tags, flags, strict=True
+        ):
+            pair: Pair = (word, lemma)
+            if is_rejected:
+                rejected_pairs[pair] = rejected_pairs.get(pair, 0) | bit
+                continue
+            kept_pairs[pair] = kept_pairs.get(pair, 0) | bit
+            kept_meta[pair] = kept_meta.get(pair, 0) | meta
+            if count:
+                kept_freq[pair] = kept_freq.get(pair, 0) + count
+            if tag_str:
+                prev = kept_tags.get(pair)
+                kept_tags[pair] = (
+                    intern(tag_str)
+                    if prev is None
+                    else merge_tag_strings(prev, tag_str)
+                )
+    return (
+        kept_pairs,
+        kept_meta,
+        PairAnnotations(kept_freq, kept_tags),
+        rejected_pairs,
+    )
+
+
+def unified_stage02_inputs(
+    opts: WordRelationsOptions,
+    workers: int,
+) -> list[tuple[str, BatchReader]]:
+    """Build per-source Stage 00c Arrow batch readers."""
+    inputs: list[tuple[str, BatchReader]] = []
+    for source_id in sorted(STAGE02_SOURCES):
+        inputs.extend(
+            parsed_word_batch_inputs(
+                opts.parsed_sources_dir,
+                workers,
+                columns=columns_for_source(source_id),
+                source_ids={source_id},
+            )
+        )
+    return inputs
+
+
+def run_unified_scan(
+    opts: WordRelationsOptions,
+    words: frozenset[str],
+    allowed: frozenset[str],
+    workers: int,
+) -> tuple[
+    Relations,
+    tuple[dict[Pair, int], dict[Pair, int], PairAnnotations, dict[Pair, int]],
+    tuple[
+        dict[Pair, tuple[int, set[DerivMeta]]],
+        dict[Pair, int],
+        list[tuple[Pair, str]],
+    ],
+]:
+    """Scan Stage 00c once for all Stage 02 relation tables."""
+    inputs = unified_stage02_inputs(opts, workers)
+    public = public_source_ids(opts.sources_dir)
+    with tempfile.TemporaryDirectory(dir=opts.output_dir) as name:
+        tmp = Path(name)
+        chunks = list(
+            parallel_map(
+                partial(scan_unified_chunk, tmp),
+                list(enumerate(inputs)),
+                workers,
+                setup=(init_allowed_lemmas, (allowed,)),
+            )
+        )
+        relations = merge_relation_buckets(
+            tmp,
+            opts,
+            words,
+            public,
+            workers,
+        )
+        infl_paths = [
+            chunk.inflection_spill
+            for chunk in chunks
+            if chunk.inflection_spill is not None
+        ]
+        inflections = merge_inflection_chunks(infl_paths)
+    source_ids = frozenset(chunk.source_id for chunk in chunks)
+    morphynet_rows = [row for chunk in chunks for row in chunk.morphynet_rows]
+    wfn_links = [link for chunk in chunks for link in chunk.wfn_links]
+    affix_entries = [
+        entry for chunk in chunks for entry in chunk.affix_entries
+    ]
+    affixes = parsed_affixes(affix_entries)
+    raw_deriv, rej_deriv = load_morphynet_derivations(morphynet_rows, allowed)
+    wfn_deferred = merge_polish_wfn(
+        raw_deriv,
+        opts.sources_dir,
+        opts.downloads_dir,
+        allowed,
+        links=wfn_links,
+        source_ids=source_ids,
+        affixes=affixes,
+    )
+    return relations, inflections, (raw_deriv, rej_deriv, wfn_deferred)
+
+
 @atomic_stage(WordRelationsOptions)
 def build_word_relations(
     options: WordRelationsOptions | None = None,
@@ -385,15 +739,14 @@ def build_word_relations(
     opts = options if options is not None else WordRelationsOptions()
     count = worker_count(opts.workers)
     words_path = opts.words_dir / WORDS_FILENAME
-    allowed = frozenset(load_lemma_masks(words_path))
+    words, lemma_masks = load_words_and_lemma_masks(words_path)
+    allowed = frozenset(lemma_masks)
     summary_path = prepare_output_dir(opts.output_dir)
-    # Run first: it frees its memory before the pair tables are built.
-    relations = build_relations(opts, words_path, count)
-
-    raw_infl, infl_meta, annotations, rej_infl = collect_inflections(
-        opts, allowed, count
+    relations, inflections, derivations = run_unified_scan(
+        opts, words, allowed, count
     )
-    raw_deriv, rej_deriv, wfn_deferred = load_derivations(opts, allowed, count)
+    raw_infl, infl_meta, annotations, rej_infl = inflections
+    raw_deriv, rej_deriv, wfn_deferred = derivations
     clean_infl, removed = filter_inflections(
         raw_infl, infl_meta, merge_rejected(rej_infl, rej_deriv)
     )

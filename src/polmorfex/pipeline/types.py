@@ -97,3 +97,4 @@ type Extractor = Callable[[RawSource, WordTable], None]
 
 # Columnar storage types
 type ArrowList = pa.ListArray[pa.Scalar[pa.DataType]]
+type BatchReader = Callable[[], Iterator[pa.RecordBatch]]

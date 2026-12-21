@@ -106,7 +106,12 @@ def load_manifest(manifest_path: Path) -> SourceManifest:
     """Load and validate a single ``SOURCE.yaml`` manifest."""
     ctx = str(manifest_path)
     try:
-        raw = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+        text = manifest_path.read_text(encoding="utf-8")
+        raw = (
+            yaml.load(text, Loader=yaml.CSafeLoader)
+            if hasattr(yaml, "CSafeLoader")
+            else yaml.safe_load(text)
+        )
     except (OSError, UnicodeDecodeError, yaml.YAMLError) as exc:
         msg = f"Cannot read manifest {ctx}: {exc}"
         raise SourceError(msg) from exc

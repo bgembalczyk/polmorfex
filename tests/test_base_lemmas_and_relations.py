@@ -6,8 +6,8 @@ import zipfile
 from typing import TYPE_CHECKING
 
 import pytest
-import yaml
 
+from polmorfex.core.io import dump_yaml, load_yaml
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.pipeline.base_lemmas import (
@@ -243,7 +243,7 @@ def write_manifest(directory: Path, names: list[str], storage: str) -> None:
         "files": files,
     }
     (directory / "SOURCE.yaml").write_text(
-        yaml.safe_dump(manifest), encoding="utf-8"
+        dump_yaml(manifest), encoding="utf-8"
     )
 
 
@@ -357,7 +357,7 @@ def test_stage03a_collects_only_base_lemmas_of_the_word_list(
     sample_rows = dict(line.split("\t") for line in sample_lines[1:])
     assert sample_rows.keys() == rows.keys()
 
-    summary = yaml.safe_load(res_seq.summary_path.read_text(encoding="utf-8"))
+    summary = load_yaml(res_seq.summary_path.read_text(encoding="utf-8"))
     assert summary["stage"] == "03a_base_lemmas"
     assert summary["stats"]["total_unique"] == len(rows)
 
@@ -442,7 +442,7 @@ def assert_stage02_summary(
     counts: dict[str, int],
 ) -> None:
     """Assert the counts in the Stage 02 summary."""
-    summary = yaml.safe_load(summary_path.read_text(encoding="utf-8"))
+    summary = load_yaml(summary_path.read_text(encoding="utf-8"))
     assert summary["stage"] == "02_word_relations"
     assert summary["upstream_stage"]["stage"] == "01_words"
     assert summary["tables"]["inflections"]["rows"] == counts["infl"]

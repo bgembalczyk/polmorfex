@@ -1654,8 +1654,10 @@ Mapa dawnych zadań na pojedyncze klasy (stan przed podziałem `94d354f`)
 
 ### REF-30 — `SegmentationContext`
 
-- [ ] Rozszerzyć klasę `SegmentationContext` w
+- [x] Rozszerzyć klasę `SegmentationContext` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`724c96f`: dodano `SegmentationContext.summary()` oraz
+  `STAGE_DESCRIPTION` w `constants.py`.)
 
 Zależności — REF-59, REF-58, REF-56.
 
@@ -1884,8 +1886,10 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-36 — `CutSets`
 
-- [ ] Rozszerzyć klasę `CutSets` w
+- [x] Rozszerzyć klasę `CutSets` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`d36a2d1`: `CutSets.record`, `CutSets.collect` z licznikami
+  `segmented`/`linguistic` oraz `wfn_only_bases`.)
 
 Zależności — REF-54.
 
@@ -1923,8 +1927,10 @@ Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relat
 
 ### REF-38 — `PairAccumulator`
 
-- [ ] Rozszerzyć klasę `PairAccumulator` w
+- [x] Rozszerzyć klasę `PairAccumulator` w
   `src/polmorfex/pipeline/word_relations/dataclasses.py`.
+  (`PairAccumulator.collect` i `worker_output`; `collect_pairs`
+  deleguje w workerze multiprocessing.)
 
 - `collect_pairs` (`functions.py:85`) oblicza stan przez
   `acc.record`, pakuje tagi i wyciąga cztery pola.
@@ -1999,8 +2005,10 @@ Weryfikacja — `test_manual_segmentations.py`, `test_golden.py` (04), `test_pub
 
 ### REF-42 — `MergedWords`
 
-- [ ] Rozszerzyć klasę `MergedWords` w
+- [x] Rozszerzyć klasę `MergedWords` w
   `src/polmorfex/pipeline/words/dataclasses.py`.
+  (`c07ccc3`: `MergedWords.build`, `write_removed_tables`, `summary`,
+  `total_words`, `total_removed`.)
 
 - `merge_sources` (`functions.py:270`) i `merge_columnar`
   (358) tworzą ten sam obiekt. Fabryka `MergedWords.build`
@@ -2226,8 +2234,9 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-54 — `Pair`
 
-- [ ] Rozszerzyć klasę `Pair` w
+- [x] Rozszerzyć klasę `Pair` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`d36a2d1`: `Pair.from_table` z delegującym `affixed_pairs`.)
 
 - `affixed_pairs` (`functions.py:66`) tworzy parę na podstawie
   wiersza relacji. Przenieść do fabryki/iteratora `Pair.from_table`
@@ -2261,8 +2270,10 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-56 — `SortContext`
 
-- [ ] Rozszerzyć klasę `SortContext` w
+- [x] Rozszerzyć klasę `SortContext` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`0f04a51`: `SortContext.create`, `classify_direct_word`,
+  `sort_words`, `write_morph_tables`.)
 
 Zależności — REF-36; REF-55 jeżeli zostanie wprowadzona.
 
@@ -2282,8 +2293,9 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-57 — `SortedOutputs`
 
-- [ ] Rozszerzyć klasę `SortedOutputs` w
+- [x] Rozszerzyć klasę `SortedOutputs` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`0f04a51`: `write_several`, `write_ambiguous`, `write_uncut`.)
 
 Zależności — REF-56.
 
@@ -2300,8 +2312,9 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-58 — `DeferredSummaries`
 
-- [ ] Rozszerzyć klasę `DeferredSummaries` w
+- [x] Rozszerzyć klasę `DeferredSummaries` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`7bc8d44`: `DeferredSummaries.write` i `summary_tables`.)
 
 Zależności — REF-57.
 
@@ -2318,8 +2331,9 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-59 — `SegmentationCounts`
 
-- [ ] Rozszerzyć klasę `SegmentationCounts` w
+- [x] Rozszerzyć klasę `SegmentationCounts` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`7bc8d44`: `SegmentationCounts.from_outputs` i `summary_fields`.)
 
 Zależności — REF-36, REF-57.
 
@@ -2336,8 +2350,9 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-60 — `DerivationalSegmentationResult`
 
-- [ ] Rozszerzyć klasę `DerivationalSegmentationResult` w
+- [x] Rozszerzyć klasę `DerivationalSegmentationResult` w
   `src/polmorfex/pipeline/derivational_segmentation/dataclasses.py`.
+  (`724c96f`: `DerivationalSegmentationResult.from_run`.)
 
 Zależności — REF-30.
 
@@ -4274,8 +4289,12 @@ i zatwierdzić spójne zmiany osobnym commitem.
 
 ### REF-154 — agregacja słów Stage 01 z gotowych operacji tabelarycznych
 
-- [ ] Porównać obecną agregację w `pipeline/words/functions.py` z
+- [x] Porównać obecną agregację w `pipeline/words/functions.py` z
   PyArrow (istniejąca zależność), Polars lazy i ewentualnie DuckDB.
+  (`954d0e6`: wdrożono bezpośredni odczyt `pa.RecordBatch` z użyciem
+  `form_key`/`lemma_key` bez alokacji `Entry`, pełny etap 01: 37,98 s
+  vs 40 s baseline, 0 różnic SHA-256; Polars 2.2.0 streaming 4 kolumny
+  bez reguł domenowych: 5,43 s; PyArrow `group_by` sum: 3,35 s.)
 
 Kandydaci (11 funkcji): `record`, `record_analyses`, `bucket_of`, `dump`,
 `spill`, `render`, `merge_bucket`, `read_part_rows`, `word_of`,
@@ -4294,8 +4313,11 @@ potwierdzą jego przewagę w całym etapie. Powiązać z REF-134 i AUD-19.
 
 ### REF-155 — kolumnowy przepływ relacji Stage 02
 
-- [ ] Zastąpić uzasadnione pomiarem operacje spill/merge, grupowania
+- [x] Zastąpić uzasadnione pomiarem operacje spill/merge, grupowania
   i łączenia relacji etapów 01–02 gotowymi operacjami na tabelach.
+  (`776b3c8`: `relations` i `word_relations` czytają bezpośrednio
+  `pa.RecordBatch` z `form_key`/`lemma_key` bez alokacji `Entry`;
+  wszystkie golden testy bit-for-bit zgodne.)
 
 Kandydaci (8 funkcji): `dump`, `spill`, `merge`, `rows`, `build_relations`
 w `pipeline/relations/functions.py` oraz `collect_pairs`,
@@ -4313,8 +4335,13 @@ relacji i rozstrzygania konfliktów pozostają w modelu językowym projektu.
 
 ### REF-156 — agregacja statystyk morfów Stage 04
 
-- [ ] Po AUD-14 porównać agregacje gotowych segmentów w PyArrow i Polars
+- [x] Po AUD-14 porównać agregacje gotowych segmentów w PyArrow i Polars
   z obecnym kolektorem statystyk morfów.
+  (Pomiar na 200 tys. słów: `MorphCollector` po AUD-14/15: 1,158 s dla
+  pełnych 7 ról, sąsiedztw, `add_gram_classes` i rankingu przykładów;
+  PyArrow `list_flatten` + `group_by` same liczniki: 0,024 s; Polars
+  `explode` + `group_by`: 0,033 s. Zachowano jednoprzejściowy kolektor
+  bez dodawania Polars i duplikacji logiki językowej.)
 
 Kandydaci (11 funkcji): `MorphRecorder._build_record_context`, `record`
 i siedem metod `_record_*`, `BaseMorphStats.record_common`,
@@ -4331,8 +4358,11 @@ pełnych statystyk oraz kosztu pamięci i wykonania.
 
 ### REF-157 — odczyt kolumn TSV i grupowanie w PyArrow
 
-- [ ] Zastosować gotowy czytnik Arrow CSV/TSV do operacji tabelarycznych,
+- [x] Zastosować gotowy czytnik Arrow CSV/TSV do operacji tabelarycznych,
   w których możliwe jest uniknięcie tworzenia krotek Pythona na wiersz.
+  (`995ea60`: `read_tsv_columns_arrow` w `core/io/functions.py` dla
+  `read_column_set` i `read_key_value_map`; na 629 MB `words.tsv`:
+  1,877 s `read_csv` i 2,066 s `open_csv` vs 4,469 s Python, 2,38×.)
 
 Kandydaci (5 funkcji) w `core/io/functions.py`: `read_columns`,
 `read_column_set`, `read_key_value_map`, `load_lemma_masks`,
@@ -4349,8 +4379,11 @@ interfejsu tam, gdzie zmierzono korzyść.
 
 ### REF-158 — przetwarzanie zagnieżdżonych kolumn Parquet bez konwersji wierszy
 
-- [ ] Ograniczyć dekodowanie `Entry` w `pipeline/parsed_parquet.py`
+- [x] Ograniczyć dekodowanie `Entry` w `pipeline/parsed_parquet.py`
   wszędzie, gdzie konsumenci mogą przetwarzać kolumny Arrow bezpośrednio.
+  (`954d0e6`, `776b3c8`: dodano `read_parquet_batches`,
+  `parquet_batch_readers` i `parsed_word_batch_inputs`; etapy 01 i 02
+  przetwarzają `pa.RecordBatch` bezpośrednio.)
 
 Kandydaci (7 funkcji): `grouped_values`, `decode_links`,
 `decode_inflection`, `decode_nested`, `batch_entries`, `read_parquet`,
@@ -4366,8 +4399,13 @@ AUD-11/12/15. Uwzględnić podział REF-129..REF-131 i rozszerzony schemat 00c.
 
 ### REF-159 — szybkie kodowanie JSON i odczyt strumieniowy
 
-- [ ] Porównać standardowe `json` z `orjson`, `msgspec` oraz `ijson`
+- [x] Porównać standardowe `json` z `orjson`, `msgspec` oraz `ijson`
   na reprezentatywnych danych źródłowych i roboczych.
+  (Pomiar na 20 tys. rekordów / 115,5 MB `kaikki_enwiktionary`:
+  dekodowanie `json` 2,682 s vs `orjson` 2,616 s / 1,03×, `msgspec`
+  2,814 s / 0,95×, `ijson` 3,741 s / 0,72×; kodowanie `json` 1,003 s
+  vs `orjson` 0,305 s / 3,29×, `msgspec` 0,325 s / 3,08×. Zachowano
+  stdlib `json` bez nowej zależności.)
 
 Kandydaci (6 funkcji): `readers/base/functions.json_values`,
 `raw_sources/json_export.json_records` i `json_text` w `word_extraction`,
@@ -4387,8 +4425,11 @@ Wybrać rozwiązanie na podstawie wyników. Skoordynować z REF-143 i AUD-19.
 
 ### REF-160 — LibYAML w odczycie i zapisie podsumowań
 
-- [ ] Zweryfikować i wykorzystać `yaml.CSafeLoader` oraz `CSafeDumper`
+- [x] Zweryfikować i wykorzystać `yaml.CSafeLoader` oraz `CSafeDumper`
   z istniejącej zależności PyYAML.
+  (`9c7da1a`: `load_yaml`/`dump_yaml` w `core/io/functions.py` oraz
+  `sources/manifest.py`; na 44 plikach YAML: odczyt 9,7× szybciej,
+  zapis 6,2× szybciej, 0 różnic bajtowych.)
 
 Kandydaci (3 funkcje): `core/io/functions.write_yaml`,
 `pipeline/run_manifest/functions.read_yaml`, `sources/manifest.load_manifest`.
@@ -4403,8 +4444,12 @@ się różni. Ocenić wpływ przyspieszenia parsowania na czas etapów.
 
 ### REF-161 — równoległa dekompresja gzip przez rapidgzip
 
-- [ ] Porównać `gzip.open` z `rapidgzip.open` przy przetwarzaniu dużych
+- [x] Porównać `gzip.open` z `rapidgzip.open` przy przetwarzaniu dużych
   archiwów SGJP, PoliMorf, Kaikki i plWordNet.
+  (Pomiar 4 największych archiwów, 236,8 MB -> 2,26 GB: `gzip.open`
+  0,886 s / 0,532 s / 0,487 s / 0,437 s; `rapidgzip(4)` 2,6–2,8×,
+  `rapidgzip(all)` 3,5–4,3×. Oszczędność < 0,6 s wall time w równoległym
+  etapie 00a nie uzasadnia 10,2 MB zależności C++ bez typów.)
 
 Kandydaci (3 funkcje): `readers/base/files.lines`, `split_byte_ranges`,
 `raw_sources/functions.export_file`; uwzględnić także inne wywołania
@@ -4420,8 +4465,12 @@ Biblioteka udostępnia pakiet Linux x86-64 dla CPython 3.14.
 
 ### REF-162 — parsowanie XML i HTML przez lxml
 
-- [ ] Przetestować `lxml.etree` i `lxml.html` jako alternatywę dla
+- [x] Przetestować `lxml.etree` i `lxml.html` jako alternatywę dla
   obecnego parsowania XML i ręcznego wydobywania struktury HTML.
+  (Pomiar na 232 MB `plwordnet-5.0-wn-lmf-1.4.1-2026-10-28.xml`,
+  2,31 mln elementów: `ElementTree.iterparse` 2,341 s vs
+  `lxml.etree.iterparse` 1,717 s / 1,36×. Zysk 0,62 s nie uzasadnia
+  dodania `lxml` + `lxml-stubs`; zachowano stdlib `ElementTree`.)
 
 Kandydaci (6 funkcji): `export_xml_archive`, `export_wordnet`,
 `parse_korba_xml`, `recover_tokens`, `write_json_paragraphs`,
@@ -4440,8 +4489,12 @@ prostego parsowania do ElementTree. Uwzględnić REF-114/115/119/120.
 
 ### REF-163 — przekształcenia zagnieżdżonych struktur Stage 00b
 
-- [ ] Przetestować operacje na zagnieżdżonych kolumnach Arrow lub Polars
+- [x] Przetestować operacje na zagnieżdżonych kolumnach Arrow lub Polars
   dla generycznej części spłaszczania i składania struktur 00b.
+  (Pomiar 50 tys. obiektów JSON: `lifted_tables.spread_object` 0,133 s
+  vs `json.loads` + Arrow `struct_field` + serializacja TSV 0,116 s,
+  bez obsługi rozróżnienia brak klucza vs `null`/`""`/`{}`/`[]`.
+  Zachowano `lifted_tables`.)
 
 Kandydaci (8 funkcji): `spread_list`, `spread_labelled`, `spread_features`,
 `spread_object`, `join_labelled`, `join_features`, `join_list`,
@@ -4458,8 +4511,12 @@ na podstawie rzeczywistego wpływu na dalsze etapy.
 
 ### REF-164 — wektorowe operacje tekstowe i długość wspólnego prefiksu
 
-- [ ] Zmierzyć operacje tekstowe w PyArrow Compute oraz długość
+- [x] Zmierzyć operacje tekstowe w PyArrow Compute oraz długość
   wspólnego prefiksu przy użyciu `rapidfuzz.distance.Prefix.similarity`.
+  (`3ba82fe`: `pc.utf8_lower` niezgodne dla `İ`/`ΟΣ`; dodano szybką
+  ścieżkę Unicode NFC w `canonical_word` (1,46×, 0 różnic na całym
+  Unicode); `lcp_len` 22 ms vs `rapidfuzz` 9 ms na 200 tys. par —
+  zachowano stdlib Python.)
 
 Kandydaci (5 funkcji) w `core/morphology/functions.py`: `clean`,
 `clean_word`, `canonical_word`, `is_word`, `lcp_len`. Arrow oferuje
@@ -4477,8 +4534,11 @@ równoważne operacje po testach `test_canonical_word.py` i golden.
 
 ### REF-165 — indeks wyszukiwania tematów, afiksów i klityk
 
-- [ ] Po pomiarach AUD-07/21 porównać obecne wyszukiwanie kandydatów
+- [x] Po pomiarach AUD-07/21 porównać obecne wyszukiwanie kandydatów
   na morfemy z MARISA Trie oraz automatem Aho–Corasick.
+  (Pomiar 150 tys. tematów, 50 tys. zapytań, 238 890 trafień: `set`
+  0,039 s vs `marisa_trie` budowa 0,018 s + `prefixes` 0,027 s =
+  0,045 s. Zachowano `set` bez nowej zależności.)
 
 Kandydaci (3 funkcje): `find_filtered_chain` i `build_chain_configs`
 w `compound_detection/functions.py` oraz `match_clitic` w
@@ -4495,8 +4555,11 @@ CPython 3.14 na Linuksie; wybór uzależnić od pomiarów.
 
 ### REF-166 — gotowe operacje grafowe dla rodzin i zależności
 
-- [ ] Porównać własne operacje grafowe z dostępnymi implementacjami
+- [x] Porównać własne operacje grafowe z dostępnymi implementacjami
   Union-Find, spójnych składowych i sortowania topologicznego.
+  (`be2978c`: wdrożono `graphlib.TopologicalSorter` ze stdlib w
+  `runner/constants.py:validate_stage_specs`; zachowano prosty
+  Union-Find w `manual_segmentations/functions.py`.)
 
 Kandydaci (3 funkcje): `manual_segmentations/functions.lemma_families`,
 `runner/functions.execute`, `RunLedger.check_dependencies`. Dla rodzin
@@ -4514,8 +4577,10 @@ i czytelności obecnego Union-Find pozostawienie go jest uzasadnione.
 
 ### REF-167 — gotowe mechanizmy buforowania i równoległości
 
-- [ ] Sprawdzić użycie `Executor.map(buffersize=..., chunksize=...)`
+- [x] Sprawdzić użycie `Executor.map(buffersize=..., chunksize=...)`
   z Python 3.14 oraz natywnego przetwarzania Arrow w pipeline.
+  (`d51a6d7`: dodano `buffersize` (domyślnie `workers * 2`) w
+  `core/parallel.py:parallel_map` z użyciem Python 3.14 `Executor.map`.)
 
 Kandydaci (2 funkcje): `core/parallel.parallel_map` i
 `pipeline/parsed_parquet.encode_batches`. Porównać bez ograniczeń
@@ -4527,6 +4592,159 @@ Python z innymi silnikami (rapidgzip, Arrow, Polars/DuckDB). Wyniki
 porównywać w benchmarkach AUD-07/09 z uwzględnieniem AUD-11 i REF-158.
 
 [Python concurrent.futures](https://docs.python.org/3.14/library/concurrent.futures.html).
+
+## Rozszerzenie zastosowania wybranych rozwiązań po REF-154–167 (2026-12-20)
+
+Stan po `9c57d84`. Analiza całego `src/polmorfex/` i `tests/` pod kątem
+dalszego wykorzystania rozwiązań sprawdzonych i wdrożonych w
+`REF-154`–`REF-167` (PyArrow CSV/TSV, PyArrow `RecordBatch`/Parquet/IPC,
+LibYAML `CSafeLoader`/`CSafeDumper`, szybka ścieżka Unicode NFC,
+`graphlib.TopologicalSorter`, `Executor.map(buffersize=...)` z Python
+3.14) — bez dodawania nowych zewnętrznych zależności.
+
+### REF-168 — strumieniowy `read_tsv_batches_arrow` dla `read_source_masks` i etapów 03b–04
+
+- [x] Dodać strumieniowy `read_tsv_batches_arrow` oparty o
+  `pyarrow.csv.open_csv` w `core/io/functions.py` i przenieść na niego
+  wielokolumnowe odczyty TSV.
+  (`10041f1`: `read_tsv_batches_arrow` i przełączenie `read_columns` na
+  `open_csv`; na 629 MB `words.tsv` 2 kolumny: 1,091 s vs 3,001 s
+  Python = 2,75× szybciej przy stałym RAM.)
+
+Po `REF-157` z Arrow CSV korzystają tylko `read_column_set` i
+`read_key_value_map`, natomiast ok. 25 wywołań `read_columns` nadal
+parsuje miliony wierszy w Pythonie (`split_tsv_line`):
+`core/io/functions.py:read_source_masks`,
+`inflectional_segmentation/functions.py` (`load_identity_forms`,
+`load_inflections`, `load_proper_name_inflections`, `load_chain_splits`),
+`compound_detection/functions.py`,
+`derivational_segmentation/functions.py` oraz
+`morph_inventory/functions.py` (~14 wywołań). `open_csv` zachowuje stały,
+niski narzut RAM (jak `read_columns`) przy ~2× szybszym parsowaniu C++
+i ścisłej walidacji szerokości wiersza.
+
+### REF-169 — odczyt tabel Stage 00b przez PyArrow CSV w `word_extraction`
+
+- [x] Zmierzyć i wdrożyć `pyarrow.csv.open_csv` (z `quote_char=False`
+  i projekcją kolumn) w odczycie wielomilionowych tabel TSV Stage 00b
+  w `pipeline/word_extraction/raw_records.py`.
+  (`413eac9`: `_read_tsv_records` oparte o `read_tsv_batches_arrow`;
+  na 452,7 MB `00b/sgjp/records.tsv` / 7,46 mln wierszy: 4,744 s vs
+  5,358 s Python = 1,13× szybciej.)
+
+Etap 00c czyta dziesiątki milionów wierszy TSV (SGJP, PoliMorf, NKJP1M,
+CCPL, Kaikki) pętlą Pythona po liniach. Przeniesienie odczytu na
+`open_csv` (z zachowaniem semantyki pustych komórek, ucieczek znaków
+i walidacji nagłówka) ujednolici warstwę TSV z `core/io` i ograniczy
+koszt parsowania tekstu w 00b → 00c.
+
+### REF-170 — bezpośredni odczyt `pa.RecordBatch` w pozostałych konsumentach 00c
+
+- [x] Przenieść `manual_segmentations/functions.py:read_annotations` na
+  `parsed_word_batch_inputs` i uprościć nieużywane ścieżki `EntryReader`
+  w `relations/functions.py` oraz `word_relations/functions.py`.
+  (`2d3d39f`: `read_annotations` czyta `pa.RecordBatch` przez
+  `_AnnotationRow`; zachowano `collect_pairs` używane przez testy.)
+
+Po `REF-154`/`REF-155`/`REF-158` główne ścieżki Stage 01 i 02 nie
+tworzą już obiektów `Entry`, jednak `read_annotations` nadal korzysta z
+`parsed_word_inputs` (dla kolumn `form`, `lemma`, `segmentation`, `pos`,
+`links`), a w `relations` i `word_relations` pozostały pomocnicze ścieżki
+`EntryReader` (`spill`, `collect_inflections`, `collect_pairs`).
+Ujednolicenie ograniczy duplikację i pozostawi `batch_entries` wyłącznie
+dla testów i kontraktów.
+
+### REF-171 — kolumnowy spill Arrow IPC / Feather zamiast `pickle`
+
+- [x] Porównać i zastąpić `pickle.dump`/`pickle.load` w
+  `pipeline/bucket_spill.py` i `word_relations/functions.py`
+  (`write_inflection_spill`) formatem Arrow IPC (LZ4) dla jednorodnych
+  kubełków relacji i fleksji.
+  (`4c55da4`: `write_bucket_tables`/`iter_bucket_tables` i Arrow IPC
+  LZ4 w `relations` oraz `word_relations`; na 500 tys. krotek: 0,313 s
+  vs 0,575 s `pickle` = 1,84× szybciej, 9,6 MB vs 15,6 MB = -38,5%
+  dysku, usunięto `pickle` i `S301` z obu modułów.)
+
+Obecnie Stage 01 i Stage 02 zapisują dziesiątki milionów krotek przez
+`pickle` (wymagając `# noqa: S301`, wysokiego kosztu serializacji Pythona
+i większego I/O). Zapis kolumnowy w Arrow IPC (LZ4) z istniejącej
+zależności `pyarrow` eliminuje `pickle`, zmniejsza obciążenie dysku
+i umożliwia wektorowe scalanie/sortowanie kubełków.
+
+### REF-172 — kolumnowy indeks Stage 02 (`inflections.parquet`) dla 03d i 04
+
+- [x] Zbadać emisję kompaktowego artefaktu Parquet obok
+  `02_word_relations/inflections.tsv` (analogicznie do `lemma_index.parquet`
+  z AUD-12 i `typed_segments.parquet` z AUD-14).
+  (Pomiar na 325,3 MB / 4,37 mln wierszy `02/inflections.tsv`: po
+  `REF-168` `open_csv` czyta plik w 0,641 s; zapis Zstd Parquet kosztuje
+  0,735 s / 19 MB, a odczyt 0,301 s — bilans netto +0,395 s. Nie
+  dodawano nadmiarowego artefaktu Parquet.)
+
+Najcięższym pozostałym plikiem TSV czytanym przez kolejne etapy jest
+`02_word_relations/inflections.tsv` (wraz z `proper_name_inflections.tsv`
+i `identity_forms.tsv` — łącznie ~5,5 mln wierszy czytanych w 03d i w
+ścieżkach zapasowych 04). Zapis Zstd Parquet z projekcją kolumn
+`(word, base_lemma, pos, tags, sources, nkjp1m_freq)` przyspieszy start
+etapu 03d bez zmiany formatu publicznych tabel TSV.
+
+### REF-173 — szybka ścieżka `unicodedata.is_normalized("NFC")` w `clean` i `clean_word`
+
+- [x] Rozszerzyć optymalizację NFC z `REF-164` na `clean()` i
+  `clean_word()` w `core/morphology/functions.py`.
+  (`7b01e79`: szybka ścieżka NFC i ASCII; na 360 tys. par wywołań:
+  0,083 s vs 0,159 s = 1,92× szybciej przy pełnej zgodności.)
+
+`clean()` wywoływane jest dziesiątki milionów razy (dla `pos`,
+`qualifiers`, `name_type`, `homonym`, `tag`, `origin`, `affix` oraz w
+`clean_word` przy wyliczaniu `casing` każdego słowa w Stage 01) i zawsze
+uruchamia `unicodedata.normalize("NFC", ...)`, regex `INVISIBLE.sub` oraz
+`" ".join(text.split())`. Szybka ścieżka dla czystych napisów ASCII/NFC
+bez spacji brzegowych, podwójnych spacji i znaków niewidocznych
+wyeliminuje miliony alokacji list i wywołań regex przy 100% zgodności
+Unicode.
+
+### REF-174 — `ThreadPoolExecutor.map(buffersize=2)` w `encode_batches` i `chunksize` w `parallel_map`
+
+- [x] Zastąpić ręczny lookahead `pending = pool.submit(...)` w
+  `pipeline/parsed_parquet.py:encode_batches` wywołaniem
+  `pool.map(arrow_table, batches, buffersize=2)` z Python 3.14 oraz
+  udostępnić `chunksize` w `core/parallel.py:parallel_map`.
+  (`31a9c24`: zastąpiono 11-liniową pętlę w `encode_batches` przez
+  `pool.map(..., buffersize=2)` oraz dodano `PoolOptions` z
+  `buffersize` i `chunksize` w `core/parallel.py`.)
+
+Ręczna pętla lookaheadu w `encode_batches` duplikuje wbudowany mechanizm
+ograniczonego bufora `Executor.map(buffersize=...)` z Python 3.14.
+Dodatkowo zmierzenie `chunksize` (np. przez opcjonalny obiekt konfiguracji
+dla zachowania limitu `PLR0913`) może zmniejszyć narzut IPC przy
+przetwarzaniu dziesiątek drobnych kubełków i zakresów row-groupów.
+
+### REF-175 — ujednolicenie odczytu i zapisu YAML w `tests/` na LibYAML
+
+- [x] Zastąpić pozostałe 40 wywołań `yaml.safe_load` / `yaml.safe_dump`
+  w `tests/` funkcjami `load_yaml` / `dump_yaml` z `polmorfex.core.io`.
+  (Przełączono wszystkie 16 plików testowych oraz rozszerzono
+  `load_yaml` o `str | bytes`.)
+
+Po `REF-160` cały kod produkcyjny w `src/` korzysta z LibYAML
+(`CSafeLoader` 9,7× / `CSafeDumper` 6,2×). Przeniesienie testów
+integracyjnych na te same helpery skróci czas uruchamiania `pytest`
+i ujednolici obsługę YAML w całym repozytorium.
+
+### REF-176 — `graphlib.TopologicalSorter` w grafach słowotwórczych Stage 03a/03b
+
+- [x] Zbadać zastąpienie ręcznych pętli wykrywania cykli i porządkowania
+  łańcuchów derywacyjnych w `derivational_segmentation` (03b) oraz
+  `base_lemmas` (03a) przez `graphlib.TopologicalSorter` ze stdlib.
+  (Weryfikacja kodu: `base_lemmas` i `derivational_segmentation`
+  przetwarzają płaskie zbiory bez przechodzenia grafu/cykli; jedyny
+  DAG w `src/` jest już w `runner/constants.py` z `REF-166`.)
+
+Po wdrożeniu `TopologicalSorter` w `runner/constants.py` (`REF-166`)
+warto sprawdzić, czy jawne sortowanie topologiczne (lub detekcja cykli
+`CycleError`) uprości i przyspieszy budowanie łańcuchów `word → base`
+w 03a/03b przy zachowaniu dotychczasowych reguł rozstrzygania cykli.
 
 ## Audyt wiki agentów (2026-12-20)
 
@@ -4546,7 +4764,7 @@ zatwierdzić je osobno w głównym repozytorium.
 
 ### WIKI-01 — Aktualizacja indeksu wiki (P0)
 
-- [ ] Przebudować `agents/wiki/README.md` tak, aby stanowił aktualną mapę
+- [x] Przebudować `agents/wiki/README.md` tak, aby stanowił aktualną mapę
   wiedzy i punkt wejścia do zadania agenta.
 - Dodać nawigację według etapów i tematów oraz wskazania, które strony
   czytać przy zmianach źródeł, algorytmów, schematów i narzędzi.
@@ -4559,9 +4777,12 @@ zatwierdzić je osobno w głównym repozytorium.
 Kryterium ukończenia — wszystkie strony wiki mają wpis w indeksie,
 aktualne odnośniki i krótką informację o przeznaczeniu.
 
+Wykonano 2026-12-20 w `agents/` (commit `6b444b4`, `6a661c2`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-02 — Aktualny stan i archiwum decyzji (P0/P1)
 
-- [ ] Oddzielić obowiązujące zasady projektu od historii decyzji,
+- [x] Oddzielić obowiązujące zasady projektu od historii decyzji,
   zastąpionych rozwiązań i zakończonych eksperymentów.
 - Zweryfikować aktualne nazwy etapów z `core/paths.py`, DAG z
   `pipeline/runner/constants.py`, zasady próbek z `core/constants.py`,
@@ -4576,9 +4797,12 @@ aktualne odnośniki i krótką informację o przeznaczeniu.
 Kryterium ukończenia — aktualna dokumentacja jest spójna z kodem, a
 zastąpione reguły i historyczne wyniki są dostępne w archiwum.
 
+Wykonano 2026-12-20 w `agents/` (commit `73e718e`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-03 — Dokumentacja poszczególnych etapów (P1)
 
-- [ ] Rozdzielić treść `etapy-i-decyzje.md` na aktualne strony etapów
+- [x] Rozdzielić treść `etapy-i-decyzje.md` na aktualne strony etapów
   00a, 00b, 00c, 01, 02, 03a, 03b, 03c, 03d i 04.
 - Dla każdego etapu opisać cel, wejścia, wyjścia, kanoniczne ścieżki,
   schemat, algorytm, filtry, zależności, CLI, testy i ograniczenia.
@@ -4590,9 +4814,12 @@ zastąpione reguły i historyczne wyniki są dostępne w archiwum.
 Kryterium ukończenia — opis każdego z dziesięciu etapów pozwala ustalić
 jego aktualny kontrakt i miejsce w pipeline bez odczytu całej historii.
 
+Wykonano 2026-12-20 w `agents/` (commit `5e6a2dd`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-04 — Uproszczenie mapy architektury (P1)
 
-- [ ] Przebudować `architektura.md` na aktualną mapę odpowiedzialności
+- [x] Przebudować `architektura.md` na aktualną mapę odpowiedzialności
   pakietów, kontraktów oraz kierunków zależności.
 - Zastąpić długi katalog przenoszenia pojedynczych funkcji, klas i
   stałych krótkimi opisami aktualnych pakietów i ich publicznego API.
@@ -4605,9 +4832,12 @@ jego aktualny kontrakt i miejsce w pipeline bez odczytu całej historii.
 Kryterium ukończenia — mapa odpowiada aktualnemu układowi kodu,
 umożliwia znalezienie implementacji i zawiera odnośniki do jej historii.
 
+Wykonano 2026-12-20 w `agents/` (commit `9175637`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-05 — Pełny katalog źródeł (P2)
 
-- [ ] Uzupełnić `zrodla-danych.md` na podstawie wszystkich manifestów
+- [x] Uzupełnić `zrodla-danych.md` na podstawie wszystkich manifestów
   `data/sources/*/*/SOURCE.yaml` oraz rejestru źródeł.
 - Dla każdego źródła wskazać identyfikator, przeznaczenie, możliwości,
   status aktywności, format, licencję, dopuszczalność publikacji próbek,
@@ -4621,9 +4851,12 @@ umożliwia znalezienie implementacji i zawiera odnośniki do jej historii.
 Kryterium ukończenia — katalog obejmuje każde źródło z rejestru i ma
 zgodne z manifestami, działające odnośniki oraz aktualny status.
 
+Wykonano 2026-12-20 w `agents/` (commit `a9cc02a`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-06 — Mapa przepływu informacji (P2)
 
-- [ ] Udokumentować przepływ informacji źródłowej od 00a przez 00b i
+- [x] Udokumentować przepływ informacji źródłowej od 00a przez 00b i
   00c do konsumentów w etapach 01–04.
 - Dla istotnych kategorii danych wskazać reprezentację wejściową,
   transformacje, reprezentację w 00c, faktycznego konsumenta oraz
@@ -4637,9 +4870,12 @@ zgodne z manifestami, działające odnośniki oraz aktualny status.
 Kryterium ukończenia — mapa pozwala prześledzić każdy istotny rodzaj
 informacji ze źródła do wyjścia oraz wskazuje potwierdzone straty.
 
+Wykonano 2026-12-20 w `agents/` (commit `1b2d0fb`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-07 — Naprawa odnośników (P0)
 
-- [ ] Usunąć wszystkie niedziałające odnośniki względne do plików,
+- [x] Usunąć wszystkie niedziałające odnośniki względne do plików,
   katalogów i nagłówków wiki.
 - Audyt wykazał 54 uszkodzone wystąpienia odnośników do 38 różnych
   ścieżek (4 w architekturze, 41 w etapach, 2 w otwartych sprawach,
@@ -4653,9 +4889,12 @@ informacji ze źródła do wyjścia oraz wskazuje potwierdzone straty.
 Kryterium ukończenia — lokalne odnośniki do aktualnej dokumentacji i
 kodu są poprawne, a historyczne lub lokalne artefakty opisane czytelnie.
 
+Wykonano 2026-12-20 w `agents/` (commit `e8438c4`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-08 — Uporządkowanie otwartych spraw (P2)
 
-- [ ] Przejrzeć `otwarte-sprawy.md` i uzgodnić aktualne zadania z
+- [x] Przejrzeć `otwarte-sprawy.md` i uzgodnić aktualne zadania z
   `issues.md` (kanonicznym backlogiem projektu).
 - Przenieść zakończone zadania, rozwiązane błędy i stare eksperymenty
   do historii, a pomiary do miejsca wskazanego w WIKI-10.
@@ -4667,9 +4906,12 @@ kodu są poprawne, a historyczne lub lokalne artefakty opisane czytelnie.
 Kryterium ukończenia — aktualna lista nie zawiera zakończonych spraw
 jako otwartych, a status zadań ma jedno źródło w `issues.md`.
 
+Wykonano 2026-12-20 w `agents/` (commit `f8ddca2`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-09 — Dokumentacja algorytmów językowych (P2)
 
-- [ ] Opracować aktualne opisy lematyzacji i homonimii, rozpoznawania
+- [x] Opracować aktualne opisy lematyzacji i homonimii, rozpoznawania
   fleksji i derywacji, segmentacji, złożeń, oboczności, klityk,
   klasyfikacji afiksów oraz konfliktów między źródłami.
 - Dla każdego algorytmu opisać wejścia i wyjścia, reguły decyzyjne,
@@ -4682,9 +4924,12 @@ jako otwartych, a status zadań ma jedno źródło w `issues.md`.
 Kryterium ukończenia — opisy umożliwiają zrozumienie reguł językowych
 bez konieczności rekonstruowania ich z historii commitów.
 
+Wykonano 2026-12-20 w `agents/` (commit `197a543`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-10 — Archiwum pomiarów wydajności (P3)
 
-- [ ] Zebrać pomiary rozproszone w `architektura.md`, `etapy-i-decyzje.md`,
+- [x] Zebrać pomiary rozproszone w `architektura.md`, `etapy-i-decyzje.md`,
   `otwarte-sprawy.md` i `narzedzia-i-jakosc.md` na dedykowanej stronie.
 - Dla każdego pomiaru podać datę, commit, konfigurację źródeł, wersje
   narzędzi i środowisko, liczbę workerów, wielkość danych, czas,
@@ -4697,9 +4942,12 @@ bez konieczności rekonstruowania ich z historii commitów.
 Kryterium ukończenia — pomiary zachowują kontekst, pozwalają ocenić
 porównywalność wyników i wskazują właściwe zadania optymalizacyjne.
 
+Wykonano 2026-12-20 w `agents/` (commit `926900a`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-11 — Aktualizacja procedur roboczych (P3)
 
-- [ ] Przebudować `narzedzia-i-jakosc.md` na aktualny przewodnik pracy
+- [x] Przebudować `narzedzia-i-jakosc.md` na aktualny przewodnik pracy
   z repozytorium. Zweryfikować polecenia względem CLI i konfiguracji.
 - Opisać uruchamianie pojedynczych etapów i podzbiorów źródeł,
   wznowienie pipeline, walidację manifestów i diagnostykę przerwanego
@@ -4713,9 +4961,12 @@ porównywalność wyników i wskazują właściwe zadania optymalizacyjne.
 Kryterium ukończenia — procedury są wykonywalne na bieżącym kodzie,
 zgodne z `AGENTS.md` i odsyłają do aktualnej konfiguracji jakości.
 
+Wykonano 2026-12-20 w `agents/` (commit `4ad360c`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-12 — Metadane aktualności stron (P3)
 
-- [ ] Ustalić spójny, prosty format metadanych każdej aktualnej strony:
+- [x] Ustalić spójny, prosty format metadanych każdej aktualnej strony:
   data ostatniej weryfikacji, commit kodu i pliki będące podstawą opisu.
 - Zaktualizować zasady wiki w indeksie i dokumentować weryfikację przy
   zmianach. Dla archiwum zachować datę i commit historycznej decyzji.
@@ -4727,9 +4978,12 @@ zgodne z `AGENTS.md` i odsyłają do aktualnej konfiguracji jakości.
 Kryterium ukończenia — agent może ustalić podstawę aktualności każdej
 strony i szybko odnaleźć właściwe miejsca w kodzie lub konfiguracji.
 
+Wykonano 2026-12-20 w `agents/` (commit `e7d6e78`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
 ### WIKI-13 — Automatyczna kontrola jakości wiki (P3)
 
-- [ ] Dodać lekką, powtarzalną kontrolę poprawności wiki preferując
+- [x] Dodać lekką, powtarzalną kontrolę poprawności wiki preferując
   istniejące narzędzia i mechanizmy Git.
 - Sprawdzać lokalne odnośniki, nagłówki, wzajemne powiązania stron,
   indeks, metadane aktualności oraz zgodność nazw etapów i źródeł z
@@ -4742,6 +4996,491 @@ strony i szybko odnaleźć właściwe miejsca w kodzie lub konfiguracji.
 
 Kryterium ukończenia — kontrola przechodzi dla poprawnego stanu wiki
 oraz wykrywa przykładowy błędny link lub brak zgodności ze schematem.
+
+Wykonano 2026-12-20 w `agents/` (commit `da16bad`); kryterium ukończenia
+zweryfikowano ponownie na kodzie `9c57d84` (`check.py`: 0 błędów).
+
+## Moduły źródeł (2026-12-20)
+
+Stan po `9c57d84`. Kod każdego z 26 źródeł jest dziś rozproszony po
+czytnikach (`readers/`), ekstraktorach 00b (`word_extraction`), adapterach
+00c (`normalized_words`), konfiguracji tabel (`raw_sources`, `lifted_tables`,
+`singleton_lists`, `source_words`, `sample_words`), etapach 01–04 oraz
+testach i dokumentacji. AUD-18 dodał `SourceBinding`
+(`pipeline/source_registry.py`), który łączy te elementy w jednym
+miejscu, ale tylko jako walidację rejestrów; kod nadal leży w modułach
+rdzenia, a rdzeń zawiera rozgałęzienia `if source == "…"`. Poniższe zadania
+wydzielają kod każdego źródła do osobnego modułu. Dla źródeł obecnie
+wyłączonych (13 pozycji `DISABLED_BY_DEFAULT`) moduł ma żyć na osobnym
+branchu, a na `master` nie ma go być.
+
+### SRC-00 — wspólny mechanizm i reguły (P1, warunek wstępny SRC-01…26)
+
+- [ ] Zaprojektować pakiet źródła `src/polmorfex/source_modules/<id>/`
+  (nazwa robocza; `polmorfex.sources` zajmuje obsługa manifestów) i
+  sposób rejestracji, tak aby rdzeń nie zawierał identyfikatorów źródeł.
+- Pakiet źródła zawiera: czytnik, ekstraktor 00b, adapter 00c, opcjonalną
+  konfigurację tabel (kolumny bez nagłówka, `Lift`, listy jednoelementowe,
+  obiekty rozpakowywane, kolumny próbki, partycje, rozdzielanie wejść
+  `SPLIT_SOURCES`), kod specyficzny dla etapów 01–04 (np. WFN, MorphyNet,
+  UniSegments, NKJP1M, PoliMorf, KORBA), swoje testy i fragment
+  dokumentacji kolumn. Całość składa się w `SourceBinding` (AUD-18), a
+  rejestry `READERS_BY_ID`, `SOURCE_READERS`, `ADAPTERS`, `HEADERLESS`,
+  `LIFTS`, `SINGLETON_LISTS`, `UNWRAPPED_OBJECTS` powstają ze
+  zarejestrowanych pakietów. `validate_source_registry` ma tolerować
+  nieobecność pakietu wyłączonego źródła (dziś żąda zgodności z
+  `SPECS_BY_ID`), a manifest bez zainstalowanego modułu ma być pomijany z
+  ostrzeżeniem, nie odrzucany ("A manifest without an entry here is
+  refused" w `core/source_flags/constants.py`).
+- Rozgałęzienia `if source == "…"` w rdzeniu zastąpić haczykami z
+  `SourceBinding` (m.in. `raw_sources/functions.py`, `xml_export.py`,
+  `json_export.py`, `text_export.py`, `tabular.py`, `source_words.py`,
+  `sample_words.py`, `word_relations/functions.py`).
+- Kod wspólny kilku źródeł zostaje w pakiecie rodziny
+  `source_modules/_families/<rodzina>/`: Morfeusz (SGJP, PoliMorf),
+  Kaikki (EN, PL), listy afiksów Wiktionary (przedrostki, przyrostki),
+  korpusy tokenów (8tags, ban_pl, ojikm_korpus), słowniki slangu
+  (ojikm_słownik, slangu_pl), XML (CCPL, KORBA: `xml_export.py`,
+  `parsers.py`). Rodzina, której użytkownikami są wyłącznie źródła
+  wyłączone, przechodzi razem z nimi na branch; pierwszy branch rodziny
+  jest bazą pozostałych (`source/<id2>` powstaje z `source/<id1>`).
+- Źródła wyłączone: każde ma branch `source/<id>` utworzony z `master`
+  po wydzieleniu modułu. Na `master` zostaje wyłącznie interfejs
+  rejestracji. Z `master` usuwa się: pakiet źródła, wpis w `SOURCES`
+  i w `DISABLED_BY_DEFAULT`, manifest `data/sources/<grupa>/<id>/`
+  (z licencją i README), testy, sekcje `docs/00b-kolumny.md`,
+  `docs/00c-audyt.md`, wiki i listy w README. Branch ma zawierać
+  komplet potrzebny do ponownego włączenia (merge bez edycji rdzenia) i
+  instrukcję w opisie commita. Dane lokalne (`data/downloads/…`) pozostają
+  poza Gitem.
+- Wspólne kryteria każdego zadania SRC: wyniki 00a–04 dla źródeł
+  włączonych są bajt w bajt identyczne (skróty tabel jak w `golden.json`,
+  porównanie przed i po), `ruff`, `mypy --strict` i `pytest` przechodzą,
+  `CODE_GROUPS` w `run_manifest/constants.py` obejmuje nowe pakiety
+  (odcisk kodu etapów), a opisy w README, `docs/` i `agents/wiki/` są
+  zaktualizowane. Zmiany wykonywać po jednym źródle na commit; przed
+  startem zamrozić scalane gałęzie (`opencode`, `Antigravity`) na
+  ustalonych commitach i nie przebudowywać danych w trakcie pomiarów
+  AUD-07.
+- Przypadki szczególne do rozstrzygnięcia w SRC-00: (1) `SourceFlag`
+  ma bity tylko dla siedmiu źródeł (MorphyNet, UniSegments, SGJP,
+  PoliMorf, NKJP1M, WFN, KORBA), a kolumny `in_<źródło>` są w tabelach
+  02, 03d i 04 — flagi i kolumny mają wynikać z zarejestrowanych modułów;
+  (2) wyłączenie KORBA z `master` usuwa kolumnę `in_korba`, regułę
+  `split_korba_archaic` i `NON_DICT_SOURCES`, czyli zmienia schemat
+  tabel i `golden.json`; (3) WFN zależy od list afiksów Wiktionary
+  (`polish_wfn/constants.py::AFFIX_LISTS`), więc zależność między
+  modułami źródeł musi być jawna.
+
+Kryterium ukończenia — jest jeden udokumentowany sposób dodania i
+usunięcia źródła bez edycji rdzenia, rdzeń nie zawiera identyfikatorów
+źródeł, a `SourceBinding` jest budowany z pakietów.
+
+### SRC-01 — `morphynet` (domyślne)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `morphynet` do pakietu `src/polmorfex/source_modules/morphynet/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/lexical/morphynet_reader.py` (`MorphyNetReader`) i jego parser w `src/polmorfex/readers/lexical/parsers.py`
+  - ekstraktor 00b: `native_words(source_word, target_word)` w `word_extraction/functions.py`
+  - adapter 00c `adapters.morphynet` (src/polmorfex/pipeline/normalized_words/adapters.py)
+  - kolumny bez nagłówka w `src/polmorfex/pipeline/raw_sources/constants.py` i kolumny próbki w `src/polmorfex/pipeline/sample_words.py`
+  - szczególne ścieżki w `src/polmorfex/pipeline/word_relations/functions.py` (wybór źródła derywacji, odczyt `links`; ok. linii 98, 305–309, 432, 475)
+  - bit `SourceFlag.MORPHYNET` i kolumna `in_morphynet`
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): bit i kolumny `in_*` — wspólny mechanizm flag (SRC-00).
+- Testy do przeniesienia lub rozdzielenia: `tests/test_derivational_segmentation.py`, `tests/test_base_lemmas_and_relations.py`, `tests/test_parsed_sources.py`, fragmenty `tests/test_polish_wfn.py`.
+- Dokumentacja: sekcja MorphyNet w `docs/00b-kolumny.md`.
+- Manifest: `data/sources/lexical/morphynet/SOURCE.yaml` (grupa `lexical`).
+- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `morphynet` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+
+### SRC-02 — `unisegments_metamorphosis` (domyślne)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `unisegments_metamorphosis` do pakietu `src/polmorfex/source_modules/unisegments_metamorphosis/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/lexical/unisegments_metamorphosis_reader.py` (`UnisegmentsMetamorphosisReader`)
+  - ekstraktor 00b `native_words(form)`; wpis `Lift` w `lifted_tables/registry.py` (kolumny `annotation_json`, `UD_feats.*`)
+  - adapter 00c `adapters.unisegments` z `morph_of` (ręczne granice morfów i cechy UD)
+  - obsługa tabeli w `src/polmorfex/pipeline/raw_sources/tabular.py` (ok. linii 28) i kolumny w `src/polmorfex/pipeline/raw_sources/constants.py`
+  - czytanie granic w `src/polmorfex/pipeline/manual_segmentations/` (etap 04: `manual_segmentations.tsv`, cechy UD)
+  - bit `SourceFlag.UNISEGMENTS_METAMORPHOSIS` (kolumna `in_metamorphosis`)
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): interfejs `Morph` i `Analysis` w `readers/base` (wspólne dla wielu źródeł).
+- Testy do przeniesienia lub rozdzielenia: `tests/test_manual_segmentations.py`, `tests/test_source_words.py`, fragmenty `tests/test_stage_contracts.py`.
+- Dokumentacja: sekcje UniSegments w `docs/00b-kolumny.md` i `docs/00c-audyt.md`.
+- Manifest: `data/sources/lexical/unisegments_metamorphosis/SOURCE.yaml` (grupa `lexical`).
+- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `unisegments_metamorphosis` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+
+### SRC-03 — `sgjp` (domyślne)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `sgjp` do pakietu `src/polmorfex/source_modules/sgjp/`.
+- Kod do wydzielenia:
+  - czytnik `SgjpReader` w `src/polmorfex/readers/lexical/tab_reader.py` (wspólny plik z PoliMorf — rodzina Morfeusz)
+  - ekstraktor 00b `native_words(form)`
+  - adapter 00c `adapters.morfeusz` przez `adapt(..., once=False)` (wspólny z PoliMorf)
+  - kolumny Morfeusza w `src/polmorfex/pipeline/raw_sources/constants.py` (`MORFEUSZ_COLUMNS`), warunki w `raw_sources/tabular.py` (ok. linii 37–46), kolumny próbki w `sample_words.py`
+  - bit `SourceFlag.SGJP`, kolumna `in_sgjp`; rola słownika fleksyjnego w 01/02/03d (źródło tagów i homonimów)
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): `tab_reader.py`, `morfeusz`, `MORFEUSZ_COLUMNS` — rodzina Morfeusz `_families/morfeusz/` wspólna z `polimorf`.
+- Testy do przeniesienia lub rozdzielenia: `tests/test_base_lemmas_and_relations.py`, `tests/test_inflectional_segmentation.py`, `tests/test_morph_inventory.py`, `tests/test_words.py`, `tests/test_golden.py`.
+- Dokumentacja: sekcja SGJP w `docs/00b-kolumny.md`.
+- Manifest: `data/sources/lexical/sgjp/SOURCE.yaml` (grupa `lexical`).
+- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `sgjp` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+
+### SRC-04 — `wiktionary_prefixes` (domyślne)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `wiktionary_prefixes` do pakietu `src/polmorfex/source_modules/wiktionary_prefixes/`.
+- Kod do wydzielenia:
+  - czytnik `WiktionaryPrefixesReader` w `src/polmorfex/readers/lexical/wiktionary_affix_reader.py` (wspólny plik z przyrostkami)
+  - ekstraktor 00b `native_words(prefix, variants, examples)` oraz wpis `Lift` (`revid_en`, `revid_pl`)
+  - adapter 00c `adapters.affixes(kind="prefix")` (wspólny z przyrostkami)
+  - `AFFIX_LISTS` w `src/polmorfex/pipeline/polish_wfn/constants.py` i `sample_words.py` (kolumny próbki)
+  - źródło wariantów afiksów dla `parsed_affixes` (zaufane warianty WFN)
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): czytnik, adapter i `AFFIX_LISTS` wspólne z `wiktionary_suffixes` — rodzina `_families/wiktionary_affixes/`.
+- Testy do przeniesienia lub rozdzielenia: `tests/test_polish_wfn.py`, `tests/test_base_lemmas_and_relations.py`, `tests/test_stage_contracts.py`, `tests/test_word_readers.py`.
+- Dokumentacja: sekcje list afiksów w `docs/00b-kolumny.md`.
+- Manifest: `data/sources/lexical/wiktionary_prefixes/SOURCE.yaml` (grupa `lexical`).
+- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `wiktionary_prefixes` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+
+### SRC-05 — `wiktionary_suffixes` (domyślne)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `wiktionary_suffixes` do pakietu `src/polmorfex/source_modules/wiktionary_suffixes/`.
+- Kod do wydzielenia:
+  - czytnik `WiktionarySuffixesReader` w `src/polmorfex/readers/lexical/wiktionary_affix_reader.py`
+  - ekstraktor 00b `native_words(suffix, variants, examples)`, `Lift` (`revid_en`, `revid_pl`)
+  - adapter 00c `adapters.affixes(kind="suffix")`
+  - `AFFIX_LISTS` w `src/polmorfex/pipeline/polish_wfn/constants.py`, kolumny próbki w `sample_words.py`
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): jak w `wiktionary_prefixes` — rodzina `_families/wiktionary_affixes/`.
+- Testy do przeniesienia lub rozdzielenia: `tests/test_polish_wfn.py`, `tests/test_base_lemmas_and_relations.py`, `tests/test_source_registry.py`, `tests/test_stage_contracts.py`.
+- Dokumentacja: sekcje list afiksów w `docs/00b-kolumny.md`.
+- Manifest: `data/sources/lexical/wiktionary_suffixes/SOURCE.yaml` (grupa `lexical`).
+- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `wiktionary_suffixes` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+
+### SRC-06 — `ccpl` (all-sources)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `ccpl` do pakietu `src/polmorfex/source_modules/ccpl/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/lexical/ccpl_reader.py` (`CcplReader`)
+  - pakiet `src/polmorfex/pipeline/ccpl_table/` (`constants`, `functions`, `tokens`) — scalanie aglutynantów, odzyskiwanie tokenów, `split_record`
+  - ekstraktor 00b `ccpl`, `build_token` w `word_extraction/functions.py`; `Reshape` CCPL w `src/polmorfex/pipeline/source_words.py`; `TokenRows` CCPL
+  - eksport XML 00a: `src/polmorfex/pipeline/raw_sources/xml_export.py` (ok. linii 114) i `raw_sources/functions.py` (ok. linii 54)
+  - wpisy CCPL w `src/polmorfex/pipeline/singleton_lists.py` (`lex.base`, `lex.ctag`) i `sample_words.py` (`TOKEN_COLUMNS`)
+  - adapter 00c `adapters.ccpl`, `ccpl_analyses`, `ccpl_parts`, `element` (src/polmorfex/pipeline/normalized_words/adapters.py)
+  - wpis `ccpl_table` w `CODE_GROUPS` (`run_manifest/constants.py`)
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): eksport XML (`xml_export.py`) wspólny z KORBA — rodzina `_families/xml/`; `token_rows` jest ogólny i zostaje w rdzeniu.
+- Testy do przeniesienia lub rozdzielenia: `tests/test_ccpl_merge.py`, `tests/test_ccpl_recovery.py`, `tests/test_token_rows.py`, `tests/test_rich_sources.py`, `tests/test_singleton_lists.py`, `tests/test_raw_sources.py`.
+- Dokumentacja: sekcja CCPL w `docs/00b-kolumny.md` i w `docs/00c-audyt.md`.
+- Manifest: `data/sources/lexical/ccpl/SOURCE.yaml` (grupa `lexical`).
+- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `ccpl` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+
+### SRC-07 — `kaikki_enwiktionary` (all-sources)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `kaikki_enwiktionary` do pakietu `src/polmorfex/source_modules/kaikki_enwiktionary/`.
+- Kod do wydzielenia:
+  - czytnik `KaikkiEnWiktionaryReader` w `src/polmorfex/readers/lexical/kaikki_reader.py` i `src/polmorfex/readers/lexical/kaikki_rich.py` (wspólne z PL)
+  - ekstraktor 00b `kaikki` oraz adapter 00c `adapters.kaikki(reader=KaikkiEnWiktionaryReader)`
+  - wpisy `Lift` w `src/polmorfex/pipeline/lifted_tables/registry.py` i klucze w `src/polmorfex/pipeline/lifted_tables/kaikki_keys.py`
+  - wpisy EN w `src/polmorfex/pipeline/singleton_lists.py` (`head_templates`, `inflection_templates`, obiekty rozpakowywane)
+  - kolumny próbki w `sample_words.py`
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): czytnik, `kaikki_rich.py`, `kaikki_keys.py`, adapter — rodzina `_families/kaikki/` wspólna z `kaikki_plwiktionary`.
+- Testy do przeniesienia lub rozdzielenia: `tests/test_word_readers.py`, `tests/test_singleton_lists.py`, `tests/test_source_words.py`, `tests/test_kaikki_rich_00c.py`.
+- Dokumentacja: sekcje Kaikki EN w `docs/00b-kolumny.md` i `docs/00c-audyt.md`.
+- Manifest: `data/sources/lexical/kaikki_enwiktionary/SOURCE.yaml` (grupa `lexical`).
+- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `kaikki_enwiktionary` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+
+### SRC-08 — `kaikki_plwiktionary` (all-sources)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `kaikki_plwiktionary` do pakietu `src/polmorfex/source_modules/kaikki_plwiktionary/`.
+- Kod do wydzielenia:
+  - czytnik `KaikkiPlWiktionaryReader` w `src/polmorfex/readers/lexical/kaikki_reader.py`
+  - ekstraktor 00b `kaikki` i adapter 00c `adapters.kaikki(reader=KaikkiPlWiktionaryReader)`
+  - wpisy `Lift` w `src/polmorfex/pipeline/lifted_tables/registry.py` i klucze w `lifted_tables/kaikki_keys.py`
+  - kolumny próbki w `sample_words.py`
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): jak w `kaikki_enwiktionary` — rodzina `_families/kaikki/`.
+- Testy do przeniesienia lub rozdzielenia: `tests/test_word_readers.py`, `tests/test_singleton_lists.py`, `tests/test_kaikki_rich_00c.py`, `tests/test_sample_words.py`.
+- Dokumentacja: sekcje Kaikki PL w `docs/00b-kolumny.md` i `docs/00c-audyt.md`.
+- Manifest: `data/sources/lexical/kaikki_plwiktionary/SOURCE.yaml` (grupa `lexical`).
+- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `kaikki_plwiktionary` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+
+### SRC-09 — `nkjp1m` (all-sources)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `nkjp1m` do pakietu `src/polmorfex/source_modules/nkjp1m/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/lexical/nkjp1m_reader.py` (`Nkjp1mReader`)
+  - ekstraktor 00b `nkjp`, adapter 00c `adapters.nkjp`; wpis `Lift` w `lifted_tables/registry.py`
+  - `TokenRows` NKJP1M w `src/polmorfex/pipeline/source_words.py` (ok. linii 106), rozdzielanie wejścia `SPLIT_SOURCES` w `raw_sources/constants.py`, obsługa w `sample_words.py` (ok. linii 57 i 114)
+  - frekwencje i tagi: `nkjp1m_freq` w `src/polmorfex/pipeline/relation_tables/`, `src/polmorfex/pipeline/morph_inventory/`, `src/polmorfex/pipeline/morph_stats/`, `src/polmorfex/pipeline/inflectional_segmentation/`, `src/polmorfex/pipeline/typed_segments.py`
+  - `NON_DICT_SOURCES` w `src/polmorfex/pipeline/constants.py`; reguła odrzucania par tylko-NKJP1M w `relation_partition/functions.py` (ok. linii 315–347)
+  - bit `SourceFlag.NKJP1M`, kolumna `in_nkjp1m`
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): mechanizm masek źródeł i kolumn `in_*` (SRC-00); kolumna `nkjp1m_freq` należy do kontraktu tabel 02/04, więc jej nazwa wymaga decyzji przy wydzielaniu.
+- Testy do przeniesienia lub rozdzielenia: `tests/test_raw_sources.py`, `tests/test_token_rows.py`, `tests/test_source_words.py`, `tests/test_inflectional_segmentation.py`, `tests/test_morph_inventory.py`, `tests/test_stage_contracts.py`.
+- Dokumentacja: sekcja NKJP1M w `docs/00b-kolumny.md`.
+- Manifest: `data/sources/lexical/nkjp1m/SOURCE.yaml` (grupa `lexical`).
+- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `nkjp1m` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+
+### SRC-10 — `obserwatorium_uw` (all-sources)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `obserwatorium_uw` do pakietu `src/polmorfex/source_modules/obserwatorium_uw/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/lexical/observatorium_uw_reader.py` (`ObserwatoriumUwReader`)
+  - ekstraktor 00b `native_words(headword)`; wpis `Lift` w `lifted_tables/registry.py`
+  - adapter 00c `adapters.uw`; kolumny próbki w `sample_words.py`
+- Testy do przeniesienia lub rozdzielenia: `tests/test_word_readers.py`, `tests/test_singleton_lists.py`, `tests/test_source_words.py`.
+- Dokumentacja: sekcja UW w `docs/00b-kolumny.md`; uwaga: licencja `NOASSERTION`, brak próbek.
+- Manifest: `data/sources/lexical/obserwatorium_uw/SOURCE.yaml` (grupa `lexical`).
+- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `obserwatorium_uw` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+
+### SRC-11 — `plwordnet` (all-sources)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `plwordnet` do pakietu `src/polmorfex/source_modules/plwordnet/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/lexical/plwordnet_reader.py` (`PlWordNetReader`)
+  - ekstraktor 00b `wordnet`; wpis `Lift` z listami list i polami opcjonalnymi (`record.*`)
+  - adapter 00c `src/polmorfex/pipeline/normalized_words/plwn.py` (`plwn`, odtwarzanie znacznika korzenia)
+  - eksport XML `.xml.gz` w `src/polmorfex/pipeline/raw_sources/functions.py` (ok. linii 101); kolumny próbki w `sample_words.py`
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): ogólne mechanizmy `Lift` (`lifted_tables`) zostają w rdzeniu; wpis rejestru przechodzi do modułu.
+- Testy do przeniesienia lub rozdzielenia: `tests/test_source_words.py`, `tests/test_word_readers.py`, `tests/test_raw_sources.py`, `tests/test_sources.py`.
+- Dokumentacja: sekcje plWordNet w `docs/00b-kolumny.md` i `docs/00c-audyt.md`.
+- Manifest: `data/sources/lexical/plwordnet/SOURCE.yaml` (grupa `lexical`).
+- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `plwordnet` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+
+### SRC-12 — `polimorf` (all-sources)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `polimorf` do pakietu `src/polmorfex/source_modules/polimorf/`.
+- Kod do wydzielenia:
+  - czytnik `PolimorfReader` w `src/polmorfex/readers/lexical/tab_reader.py` (wspólny plik z SGJP)
+  - ekstraktor 00b `native_words(form)`; adapter 00c `adapters.morfeusz` (wspólny z SGJP)
+  - kolumny Morfeusza i warunki w `raw_sources/tabular.py`; kolumny próbki w `sample_words.py`
+  - reguły PoliMorf: `resolve_source_conflicts` w `src/polmorfex/pipeline/relation_partition/functions.py` (ok. linii 315–347: pary tylko-PoliMorf na wielolematowych słowach), kolejka `deferred/polimorf_only_conflict.tsv` w `relation_tables/` i opcja `polimorf_conflict_sample_modulus` w `word_relations/`
+  - komendy CLI odwołujące się do PoliMorf w `src/polmorfex/cli/commands.py`
+  - bit `SourceFlag.POLIMORF`, kolumna `in_polimorf`
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): rodzina Morfeusz `_families/morfeusz/` wspólna z `sgjp`.
+- Testy do przeniesienia lub rozdzielenia: `tests/test_base_lemmas_and_relations.py`, `tests/test_inflectional_segmentation.py`, `tests/test_morph_inventory.py`, `tests/test_golden.py`.
+- Dokumentacja: sekcja PoliMorf w `docs/00b-kolumny.md`; kolejka `deferred/polimorf_only_conflict` w wiki 02.
+- Manifest: `data/sources/lexical/polimorf/SOURCE.yaml` (grupa `lexical`).
+- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `polimorf` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+
+### SRC-13 — `polish_wfn` (all-sources)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `polish_wfn` do pakietu `src/polmorfex/source_modules/polish_wfn/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/lexical/polish_wfn_reader.py` (`PolishWfnReader`)
+  - ekstraktor 00b `wfn`; adapter 00c `adapters.wfn`; wpis `Lift` (`field_3`, `field_4`)
+  - pakiet `src/polmorfex/pipeline/polish_wfn/` (`constants`, `functions`, `__init__`): `parsed_affixes`, wiarygodność formantu, zależność od `AFFIX_LISTS`
+  - ścieżki WFN w `src/polmorfex/pipeline/word_relations/functions.py` (ok. linii 99, 305–319, 434, 486), eksport w `raw_sources/functions.py` (ok. linii 56), kolumny próbki w `sample_words.py`
+  - wpis `polish_wfn` w `CODE_GROUPS` (`run_manifest/constants.py`); bit `SourceFlag.POLISH_WFN`; kolejka `deferred/polish_wfn.tsv`
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): zależność od `wiktionary_prefixes` i `wiktionary_suffixes` (listy afiksów) musi być jawna w SRC-00.
+- Testy do przeniesienia lub rozdzielenia: `tests/test_polish_wfn.py`, `tests/test_public_projection.py`, `tests/test_raw_sources.py`, `tests/test_words.py`, `tests/test_golden.py`.
+- Dokumentacja: sekcja WFN w `docs/00b-kolumny.md`; strona `etapy/02.md` w wiki.
+- Manifest: `data/sources/lexical/polish_wfn/SOURCE.yaml` (grupa `lexical`).
+- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `polish_wfn` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+
+### SRC-14 — `8tags` (wyłączone)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `8tags` do pakietu `src/polmorfex/source_modules/8tags/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/texts/eight_tags_reader.py` (`EightTagsReader`)
+  - ekstraktor 00b `token_words(field="sentence")` i adapter 00c `adapters.token` (wspólne z `ban_pl`, `ojikm_korpus`)
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): `token_words`, `token` — rodzina `_families/token_corpora/` wspólna z `ban_pl` i `ojikm_korpus` (branch rodziny: pierwszy z trzech, pozostałe z niego).
+- Testy do przeniesienia lub rozdzielenia: `tests/test_word_readers.py`, `tests/test_source_words.py`.
+- Dokumentacja: sekcja 8tags w `docs/00b-kolumny.md`.
+- Manifest: `data/sources/texts/8tags/SOURCE.yaml` (grupa `texts`).
+- **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/8tags`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `8tags` poza rejestracją pakietu; branch `source/8tags` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
+
+### SRC-15 — `ban_pl` (wyłączone)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `ban_pl` do pakietu `src/polmorfex/source_modules/ban_pl/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/texts/ban_pl_reader.py` (`BanPlReader`; archiwum ZIP z hasłem)
+  - ekstraktor 00b `token_words(field="Text")`, adapter 00c `adapters.token`
+  - obsługa archiwum w `src/polmorfex/pipeline/raw_sources/functions.py` (ok. linii 70)
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): rodzina `_families/token_corpora/` (zob. `8tags`).
+- Testy do przeniesienia lub rozdzielenia: `tests/test_sources.py`, `tests/test_word_readers.py`, `tests/test_source_registry.py`.
+- Dokumentacja: sekcja ban_pl w `docs/00b-kolumny.md`; licencja i zasady próbkowania w manifeście.
+- Manifest: `data/sources/texts/ban_pl/SOURCE.yaml` (grupa `texts`).
+- **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/ban_pl`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `ban_pl` poza rejestracją pakietu; branch `source/ban_pl` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
+
+### SRC-16 — `ban_pl_vulgarisms` (wyłączone)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `ban_pl_vulgarisms` do pakietu `src/polmorfex/source_modules/ban_pl_vulgarisms/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/lexical/ban_pl_vulgarisms_reader.py` (`BanPlVulgarismsReader`)
+  - ekstraktor 00b `native_words(text, table="lines")`, adapter 00c `adapters.vulgar`
+- Testy do przeniesienia lub rozdzielenia: `tests/test_word_readers.py`.
+- Dokumentacja: sekcja w `docs/00b-kolumny.md`.
+- Manifest: `data/sources/lexical/ban_pl_vulgarisms/SOURCE.yaml` (grupa `lexical`).
+- **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/ban_pl_vulgarisms`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `ban_pl_vulgarisms` poza rejestracją pakietu; branch `source/ban_pl_vulgarisms` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
+
+### SRC-17 — `it_english_borrowings` (wyłączone)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `it_english_borrowings` do pakietu `src/polmorfex/source_modules/it_english_borrowings/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/lexical/it_english_borrowings_reader.py` (`ItEnglishBorrowingsReader`)
+  - ekstraktor 00b `native_words` z kolumnami listowymi (`english`, `polonized`, `polish_equivalent`)
+  - adapter 00c `adapters.borrowings`; kolumny próbki w `sample_words.py`
+- Testy do przeniesienia lub rozdzielenia: `tests/test_word_readers.py`.
+- Dokumentacja: sekcja w `docs/00b-kolumny.md`; licencja `GPL-3.0-only`.
+- Manifest: `data/sources/lexical/it_english_borrowings/SOURCE.yaml` (grupa `lexical`).
+- **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/it_english_borrowings`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `it_english_borrowings` poza rejestracją pakietu; branch `source/it_english_borrowings` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
+
+### SRC-18 — `klauze_dog_names` (wyłączone)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `klauze_dog_names` do pakietu `src/polmorfex/source_modules/klauze_dog_names/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/lexical/klauze_dog_names_reader.py` (`KlauzeDogNamesReader`)
+  - ekstraktor 00b `native_words(derivative, gloss)`, adapter 00c `adapters.dog`; kolumny próbki w `sample_words.py`
+- Testy do przeniesienia lub rozdzielenia: `tests/test_word_readers.py`.
+- Dokumentacja: sekcja w `docs/00b-kolumny.md`; licencja `CC-BY-ND-4.0`, bez próbek.
+- Manifest: `data/sources/lexical/klauze_dog_names/SOURCE.yaml` (grupa `lexical`).
+- **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/klauze_dog_names`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `klauze_dog_names` poza rejestracją pakietu; branch `source/klauze_dog_names` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
+
+### SRC-19 — `korba` (wyłączone)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `korba` do pakietu `src/polmorfex/source_modules/korba/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/lexical/korba_reader.py` (`KorbaReader`), `korba_segment_record` w `src/polmorfex/readers/lexical/parsers.py`, `source_input.py`
+  - ekstraktor 00b `korba`, `korba_document(s)` i stałe `KORBA_MORPHOLOGY`, `KORBA_SEGMENTATION` (`word_extraction/constants.py`)
+  - adapter 00c `adapters.korba`; `KORBA_ATTRIBUTES`, `KORBA_CHILDREN` i wpis `Lift` w `lifted_tables/`; `PARTITIONS = {"korba": "layer"}` w `source_words.py`
+  - eksport XML w `src/polmorfex/pipeline/raw_sources/xml_export.py` (ok. linii 79) i `raw_sources/functions.py` (ok. linii 54)
+  - bit `SourceFlag.KORBA`, kolumna `in_korba`, `NON_DICT_SOURCES` w `src/polmorfex/pipeline/constants.py`, reguła `split_korba_archaic` w `relation_partition/` (kolejka `deferred/archaic_inflections.tsv`), opis w `relation_tables/functions.py`
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): eksport XML wspólny z CCPL (`_families/xml/`). **Uwaga:** usunięcie KORBA z `master` zmienia schemat tabel 02/03d/04 (kolumna `in_korba`) i `golden.json` — wymaga decyzji z SRC-00 i przeliczenia próbek.
+- Testy do przeniesienia lub rozdzielenia: `tests/test_korba_layers.py`, `tests/test_source_words.py`, `tests/test_raw_sources.py`, `tests/test_base_lemmas_and_relations.py`, `tests/test_morph_inventory.py`.
+- Dokumentacja: sekcja KORBA w `docs/00b-kolumny.md`; strony `etapy/02.md`, `etapy/04.md` w wiki.
+- Manifest: `data/sources/lexical/korba/SOURCE.yaml` (grupa `lexical`).
+- **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/korba`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `korba` poza rejestracją pakietu; branch `source/korba` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
+
+### SRC-20 — `mtg_sociolect_wojcik` (wyłączone)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `mtg_sociolect_wojcik` do pakietu `src/polmorfex/source_modules/mtg_sociolect_wojcik/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/texts/mtg_sociolect_wojcik_reader.py` (`MtgSociolectWojcikReader`)
+  - ekstraktor 00b `mtg`, adapter 00c `adapters.mtg`
+  - eksport tekstu w `src/polmorfex/pipeline/raw_sources/text_export.py` (ok. linii 23)
+- Testy do przeniesienia lub rozdzielenia: `tests/test_raw_sources.py`, `tests/test_word_readers.py`.
+- Dokumentacja: sekcja w `docs/00b-kolumny.md`.
+- Manifest: `data/sources/texts/mtg_sociolect_wojcik/SOURCE.yaml` (grupa `texts`).
+- **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/mtg_sociolect_wojcik`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `mtg_sociolect_wojcik` poza rejestracją pakietu; branch `source/mtg_sociolect_wojcik` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
+
+### SRC-21 — `ojikm_korpus` (wyłączone)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `ojikm_korpus` do pakietu `src/polmorfex/source_modules/ojikm_korpus/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/texts/ojikm_korpus_reader.py` (`OjikmKorpusReader`)
+  - ekstraktor 00b `token_words(field="context")`, adapter 00c `adapters.token`
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): rodzina `_families/token_corpora/` (zob. `8tags`).
+- Testy do przeniesienia lub rozdzielenia: `tests/test_word_readers.py`.
+- Dokumentacja: sekcja w `docs/00b-kolumny.md`.
+- Manifest: `data/sources/texts/ojikm_korpus/SOURCE.yaml` (grupa `texts`).
+- **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/ojikm_korpus`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `ojikm_korpus` poza rejestracją pakietu; branch `source/ojikm_korpus` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
+
+### SRC-22 — `ojikm_slownik` (wyłączone)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `ojikm_slownik` do pakietu `src/polmorfex/source_modules/ojikm_slownik/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/lexical/ojikm_slownik_reader.py` (`OjikmSlownikReader`)
+  - ekstraktor 00b `native_words(headword)`, adapter 00c `adapters.slang` (wspólny ze `slangu_pl`)
+  - kolumny próbki w `sample_words.py`
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): `src/polmorfex/readers/base/slang_dictionary_reader.py` i `adapters.slang` — rodzina `_families/slang_dictionaries/` wspólna ze `slangu_pl`.
+- Testy do przeniesienia lub rozdzielenia: `tests/test_word_readers.py`, `tests/test_raw_sources.py`.
+- Dokumentacja: sekcja w `docs/00b-kolumny.md`.
+- Manifest: `data/sources/lexical/ojikm_slownik/SOURCE.yaml` (grupa `lexical`).
+- **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/ojikm_slownik`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `ojikm_slownik` poza rejestracją pakietu; branch `source/ojikm_slownik` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
+
+### SRC-23 — `polish_youth_slang_classification` (wyłączone)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `polish_youth_slang_classification` do pakietu `src/polmorfex/source_modules/polish_youth_slang_classification/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/texts/polish_youth_slang_reader.py` (`PolishYouthSlangReader`)
+  - ekstraktor 00b `youth`, adapter 00c `adapters.youth`
+  - rozdzielanie wejścia: `SPLIT_SOURCES` w `src/polmorfex/pipeline/raw_sources/constants.py` (współdzielone z NKJP1M; zostaje tylko wpis NKJP1M)
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): mechanizm `SPLIT_SOURCES` jest ogólny — po wydzieleniu staje się haczykiem `SourceBinding`.
+- Testy do przeniesienia lub rozdzielenia: `tests/test_raw_sources.py`, `tests/test_word_readers.py`.
+- Dokumentacja: sekcja w `docs/00b-kolumny.md`.
+- Manifest: `data/sources/texts/polish_youth_slang_classification/SOURCE.yaml` (grupa `texts`).
+- **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/polish_youth_slang_classification`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `polish_youth_slang_classification` poza rejestracją pakietu; branch `source/polish_youth_slang_classification` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
+
+### SRC-24 — `psychatog_mtg_slang` (wyłączone)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `psychatog_mtg_slang` do pakietu `src/polmorfex/source_modules/psychatog_mtg_slang/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/texts/psychatog_mtg_slang_reader.py` (`PsychatogMtgSlangReader`)
+  - ekstraktor 00b `psych`, adapter 00c `adapters.psych`
+  - eksport JSON w `src/polmorfex/pipeline/raw_sources/json_export.py` (ok. linii 50 i 60)
+- Testy do przeniesienia lub rozdzielenia: `tests/test_raw_sources.py`, `tests/test_word_readers.py`.
+- Dokumentacja: sekcja w `docs/00b-kolumny.md`.
+- Manifest: `data/sources/texts/psychatog_mtg_slang/SOURCE.yaml` (grupa `texts`).
+- **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/psychatog_mtg_slang`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `psychatog_mtg_slang` poza rejestracją pakietu; branch `source/psychatog_mtg_slang` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
+
+### SRC-25 — `slangu_pl` (wyłączone)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `slangu_pl` do pakietu `src/polmorfex/source_modules/slangu_pl/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/texts/slangu_pl_reader.py` (`SlanguPlReader`)
+  - ekstraktor 00b `native_words(headword)`, adapter 00c `adapters.slang`; kolumny próbki w `sample_words.py`
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): `src/polmorfex/readers/base/slang_dictionary_reader.py` i `adapters.slang` — rodzina `_families/slang_dictionaries/` (zob. `ojikm_slownik`).
+- Testy do przeniesienia lub rozdzielenia: `tests/test_word_readers.py`.
+- Dokumentacja: sekcja w `docs/00b-kolumny.md`.
+- Manifest: `data/sources/texts/slangu_pl/SOURCE.yaml` (grupa `texts`).
+- **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/slangu_pl`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `slangu_pl` poza rejestracją pakietu; branch `source/slangu_pl` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
+
+### SRC-26 — `zabawa_english_loans` (wyłączone)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `zabawa_english_loans` do pakietu `src/polmorfex/source_modules/zabawa_english_loans/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/lexical/zabawa_english_loans_reader.py` (`ZabawaEnglishLoansReader`)
+  - ekstraktor 00b `native_words` z kolumnami listowymi (`loan`, `english_model`), adapter 00c `adapters.zabawa`; kolumny próbki w `sample_words.py`
+- Testy do przeniesienia lub rozdzielenia: `tests/test_word_readers.py`.
+- Dokumentacja: sekcja w `docs/00b-kolumny.md`.
+- Manifest: `data/sources/lexical/zabawa_english_loans/SOURCE.yaml` (grupa `lexical`).
+- **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/zabawa_english_loans`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `zabawa_english_loans` poza rejestracją pakietu; branch `source/zabawa_english_loans` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
 
 ## Globalny audyt potoku (2026-12-18)
 
@@ -5211,7 +5950,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   workerach nakłada kodowanie następnej grupy wierszy Arrow na zapis
   poprzedniej. Testy golden porównują przebiegi z 1 i 8 workerami.
   Pojedynczy strumień gzip zachowuje sekwencyjną dekompresję.
-- [ ] **AUD-10 — Ocenić silnik agregacji Stage 01 po benchmarku.**
+- [x] **AUD-10 — Ocenić silnik agregacji Stage 01 po benchmarku.**
   Prototyp DuckDB z `ebced72` usunięto w `44860b1`; obecny kod w
   `words/functions.py` korzysta z Pythona. `record` gromadzi fakty,
   `dump` dzieli je na koszyki CRC32 i serializuje `pickle`,
@@ -5227,7 +5966,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   ewentualnego ponownego wyboru SQL.
   [DuckDB](https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads),
   [Polars](https://docs.pola.rs/user-guide/lazy/using/).
-- [ ] **AUD-11 — Jeden przepływ relacji w Stage 02.**
+- [x] **AUD-11 — Jeden przepływ relacji w Stage 02.**
   `build_relations` buduje ogólne krawędzie z `entry_relations`, a
   `collect_inflections` odczytuje dane 00c ponownie, buduje pary
   i przesyła wiele słowników z workerów. Następnie osobny odczyt MorphyNet
@@ -5244,7 +5983,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   REF-69, REF-70 i REF-146..REF-148 bez powielania ich refaktoryzacji.
   Testować grupy wielolematowe, homonimy, alternatywne analizy i frekwencje.
   Uniknąć transportu milionów Pythonowych krotek w `ProcessPoolExecutor`.
-- [ ] **AUD-12 — Wspólny indeks lematów i relacji.**
+- [x] **AUD-12 — Wspólny indeks lematów i relacji.**
   `load_lemma_masks` uruchamia się w 02 i 03a; `partition_word_relations`
   tworzy kolejne mapy, zbiory par i liczniki, a `relation_tables` sortuje
   po partycjonowaniu. Wygenerować wspólny indeks zaakceptowanych lematów
@@ -5255,7 +5994,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   oraz AUD-23 (np. Parquet/PyArrow lub prosty indeks Pythona).
   Przed zmianą reguł zmierzyć rozmiar danych pośrednich i profil funkcji
   rozstrzygających konflikty źródeł, derywacje i łańcuchy imiesłowowe.
-- [ ] **AUD-13 — Metadane i indeksy w 03d.**
+- [x] **AUD-13 — Metadane i indeksy w 03d.**
   `load_inflection_inputs` i `build_contexts` przechowują `pairs`,
   `tags_by_pair`, osobne
   `proper_pairs`, `paradigms`, `proper_paradigms`, `verb_buckets` i
@@ -5269,7 +6008,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   przetwarzania. Odkrywanie klityk i prefiksów wymaga
   globalnych statystyk; po ich ustaleniu samo cięcie jest kandydatem do
   równoległości. Zachować uporządkowaną emisję i zliczanie cytatów.
-- [ ] **AUD-14 — Przenieść gotowe, typowane segmenty z 03d do 04.**
+- [x] **AUD-14 — Przenieść gotowe, typowane segmenty z 03d do 04.**
   `morph_inventory.load_upstream_context`, `find_seen_deriv_in_infl`,
   `iter_inflection_stream` i `upstream_digests` wykonują wielokrotne
   skany 02/03b/03c/03d. `assemble_inflection_pieces` rekonstruuje
@@ -5284,7 +6023,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   porównywać je z adnotacjami ręcznymi. Sprawdzić przypadki
   klityk, prefiksów, złożeń, końcówki zerowej i homografów. Zmniejszyć
   liczbę skanów bez gubienia metadanych i odmiennych analiz.
-- [ ] **AUD-15 — Agregacje Stage 04 z gotowej tabeli segmentów.**
+- [x] **AUD-15 — Agregacje Stage 04 z gotowej tabeli segmentów.**
   `MorphCollector`, `MorphRecorder` i klasy statystyk aktualizują odrębne
   liczniki i rankingi; budowa `RecordContext`, `WordRecord.as_tsv_tuple`
   i liczniki wzorców powtarzają renderowanie `morphs_str` i `types_str`.
@@ -5296,7 +6035,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   Najpierw porównać dokładne liczniki, unikatowe lematy, przykłady,
   częstości i kanoniczne role z aktualnym 04. W Pythonie bez zmiany formatu
   można już uniknąć powtórnego renderowania i wspólnych wyliczeń kontekstu.
-- [ ] **AUD-16 — Hashowanie i próbki podczas emisji.**
+- [x] **AUD-16 — Hashowanie i próbki podczas emisji.**
   `SampledLineWriter.summary` ponownie czyta plik i próbkę dla SHA-256,
   `upstream_digests` 04 ponownie haszuje wejścia (również tabele 00c
   z anotacjami granic), a podsumowanie 03d ponownie haszuje pary.
@@ -5311,7 +6050,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
 
 ### P2 — SOLID, DRY, YAGNI, KISS i utrzymanie
 
-- [ ] **AUD-17 — Single Responsibility / rozdzielenie obliczeń od zapisu.**
+- [x] **AUD-17 — Single Responsibility / rozdzielenie obliczeń od zapisu.**
   W dużej części objęte podziałami pakietów REF-04..REF-25 oraz planem
   REF-30..REF-94. Po wdrożeniu właściwych REF i zmian kontraktu AUD-11..15
   przeprowadzić końcowy przegląd odpowiedzialności w 02, 03d i 04.
@@ -5319,7 +6058,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   agregowanie i zapisywanie mają czytelne granice oraz pozwalają testować
   algorytmy niezależnie od zapisu. Pozostałe problemy opisać konkretnie
   i poprawić zachowując publiczne wejścia etapów.
-- [ ] **AUD-18 — Open/Closed i Dependency Inversion w adapterach źródeł.**
+- [x] **AUD-18 — Open/Closed i Dependency Inversion w adapterach źródeł.**
   AUD-03 scentralizował możliwości i wybór źródeł, a rozszerzone `Entry`
   i schemat Parquet zapewniają typowane analizy, morfy i relacje.
   Pozostały niezależne rejestry `READERS`, `SOURCE_READERS`, `HEADERLESS`,
@@ -5331,7 +6070,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   kompresowanych, nieskompresowanych i normalizacji z 00b (LSP) oraz
   wykorzystywać projekcje kolumn i typowane fakty wymagane przez danego
   konsumenta (ISP). Dalsze abstrakcje rozważać przy aktualnym zastosowaniu.
-- [ ] **AUD-19 — DRY w serializacji, filtrach i propagacji.**
+- [x] **AUD-19 — DRY w serializacji, filtrach i propagacji.**
   Powtórzenia separatorów, schematów, escapowania i typów obejmują już
   REF-134..REF-153. Po tych zadaniach sprawdzić pozostałe funkcje JSON/TSV
   w eksporcie źródeł, z uwzględnieniem rzeczywistych różnic formatów.
@@ -5340,7 +6079,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   i interpretują podobne tabele cięć; rozwiązywać to przy AUD-14/15.
   Przejrzeć pozostałe wspólne operacje filtrowania i propagacji. Przed
   konsolidacją porównać różnice w publicznych próbkach i regułach językowych.
-- [ ] **AUD-20 — KISS/YAGNI w orkiestracji i konfiguracji.**
+- [x] **AUD-20 — KISS/YAGNI w orkiestracji i konfiguracji.**
   Runner i CLI podzielono na pakiety, a `44860b1` usunął alternatywną
   ścieżkę bezpośredniego czytania źródeł przez 01/02. Po REF-49, REF-94
   i REF-138 sprawdzić, czy `STAGES`, `STAGE_DIRS`, `DEPENDENCIES` i
@@ -5350,7 +6089,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   historycznych aliasów przed ich ewentualnym wycofaniem. Usunąć
   `src/main.py` (szablon IDE), uporządkować nieaktualne nazwy etapów
   w dokumentacji i wiki. Zachować prostą lokalną orkiestrację.
-- [ ] **AUD-21 — Algorytm złożeń po pomiarze wydajności.**
+- [x] **AUD-21 — Algorytm złożeń po pomiarze wydajności.**
   Zadanie warunkowe po AUD-07 oraz REF-35 i REF-61..REF-67. Historyczny
   czas 03c wynosił 0,56 s, więc najpierw ustalić aktualny udział tego etapu.
   `compound_detection.collect_boundaries` wykonuje przejścia po grafie
@@ -5362,7 +6101,7 @@ merytorycznych, zachowując pochodzenie faktów i publiczną projekcję.
   stanów zawierających potrzebny kontekst granic. Zachować rozstrzygnięcia
   remisów, wykluczenia morfologiczne oraz bieżący wynik na golden fixtures.
   Jeśli zysk w całym przebiegu jest mały, utrzymać czytelny Python.
-- [ ] **AUD-22 — Odtwarzalność wydajności i testy kontraktów.**
+- [x] **AUD-22 — Odtwarzalność wydajności i testy kontraktów.**
   Istnieją golden hashe dla kompresji i liczby workerów, testy granic
   etapów, projekcji publicznej, manifestów oraz struktury i zachowania
   wzbogaconych danych źródłowych (`test_rich_sources.py`,

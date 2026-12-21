@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from sys import intern
 from typing import TYPE_CHECKING
 
-from polmorfex.core.morphology import Pair, canonical_word
+from polmorfex.core.morphology import Pair, canonical_word, clean
 from polmorfex.core.paths import (
     DEFAULT_DOWNLOADS_DIR,
     DEFAULT_PARSED_SOURCES_DIR,
@@ -27,9 +27,13 @@ from polmorfex.pipeline.word_relations.constants import (
 )
 
 if TYPE_CHECKING:
+    from collections.abc import Callable, Iterator
     from pathlib import Path
 
     from polmorfex.core.io import TableInfo
+    from polmorfex.core.source_flags import SourceFlag
+    from polmorfex.pipeline.types import WorkerOutput
+    from polmorfex.readers import Entry, RichRecord
 
 
 @dataclass(frozen=True, slots=True)
@@ -98,6 +102,40 @@ class PairAccumulator:
                 if lemma:
                     self.rejected.add((lower, lemma))
 
+    @classmethod
+    def collect(
+        cls,
+        reader: Callable[[], Iterator[RichRecord]],
+        allowed: frozenset[str],
+        *,
+        count_freq: bool = False,
+    ) -> PairAccumulator:
+        """Collect inflection pairs from ``reader``."""
+        acc = cls(count_freq=count_freq)
+        for form, raw_lemmas, meta, raw_tag in reader():
+            # A lemma that is not a word makes the pair unallowed, and
+            # the report of rejections still names it.
+            named = [lemma for lemma in raw_lemmas if lemma.strip()]
+            keys = [canonical_word(lemma) for lemma in named]
+            pairs = zip(keys, named, strict=True)
+            lemmas = [key or clean(lemma).lower() for key, lemma in pairs]
+            lemma_allowed = bool(keys) and all(key in allowed for key in keys)
+            acc.record(
+                form,
+                lemmas,
+                (meta, raw_tag),
+                lemma_allowed=lemma_allowed,
+            )
+        return acc
+
+    def worker_output(self, source: SourceFlag) -> WorkerOutput:
+        """Pack accumulated pairs and interned tags for ``source``."""
+        packed_tags = {
+            pair: intern("|".join(sorted(tag_set)))
+            for pair, tag_set in self.tags.items()
+        }
+        return source, self.kept, self.freq, packed_tags, self.rejected
+
 
 @dataclass(frozen=True, slots=True)
 class WordRelationsResult:
@@ -132,3 +170,14 @@ class RunSummary:
     relations: dict[str, object]
     elapsed_seconds: float
     workers: int
+
+
+@dataclass(frozen=True, slots=True)
+class UnifiedWorkerChunk:
+    """Outputs produced by one worker in the unified Stage 02 scan."""
+
+    source_id: str
+    inflection_spill: Path | None
+    morphynet_rows: list[tuple[str, ...]]
+    wfn_links: list[Pair]
+    affix_entries: list[Entry]
