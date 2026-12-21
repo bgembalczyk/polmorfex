@@ -52,6 +52,8 @@ from polmorfex.pipeline.sample_words import (
 from polmorfex.pipeline.singleton_lists import (
     AMBIGUOUS_MAPPED_REASON,
     CONSTANT_COLUMNS_KEY,
+    DEDUPLICATE_ROWS,
+    DEDUPLICATED_ROWS_KEY,
     DEFER_METADATA_COLUMNS,
     DEFERRED_DIRNAME,
     FILTERED_VALUES_KEY,
@@ -294,6 +296,7 @@ class TableWriters:
     uniform_lists: tuple[str, ...]
     form_deferral: FormDeferralRule | None
     dedup_groups: dict[str, tuple[str, ...]]
+    deduplicate_rows: bool
     dictionary_specs: tuple[DictionaryColumnSpec, ...]
     split: TableSplit | None
     public: bool
@@ -306,6 +309,8 @@ class TableWriters:
     deferred_forms_rows: dict[str, int]
     dedup_removed: dict[tuple[str, str], int]
     dedup_affected: dict[tuple[str, str], int]
+    seen_rows: dict[str, set[tuple[str, ...]]]
+    dropped_dup_rows: dict[str, int]
     dict_writers: dict[tuple[str, str], SampledTsvWriter]
     dict_ids: dict[tuple[str, str], dict[str, str]]
     mapped_values: dict[tuple[str, str], dict[str, str]]
@@ -360,6 +365,8 @@ class TableWriters:
         key: str,
     ) -> None:
         """Write one row to the active or deferred table."""
+        if self.deduplicate_rows and self._is_duplicate_row(part, row):
+            return
         words = row_words(self.source, row, self.json_columns)
         word = sample_key(words, row.get("id") or key)
         sampled = (
@@ -413,6 +420,18 @@ class TableWriters:
             sampled=sampled,
             key=word,
         )
+
+    def _is_duplicate_row(self, part: str, row: Row) -> bool:
+        """Return whether an identical row was seen for ``part``."""
+        sig = tuple(row[col] for col in self.columns)
+        seen = self.seen_rows.setdefault(part, set())
+        if sig in seen:
+            self.dropped_dup_rows[part] = (
+                self.dropped_dup_rows.get(part, 0) + 1
+            )
+            return True
+        seen.add(sig)
+        return False
 
     def _transform_active_row(
         self,
@@ -725,6 +744,17 @@ class TableWriters:
             summary[REQUIRED_COLUMNS_KEY] = part_required
         if self.constants:
             summary[CONSTANT_COLUMNS_KEY] = dict(self.constants)
+        self._apply_derived_metadata(summary, part, part_cols_set)
+
+    def _apply_derived_metadata(
+        self,
+        summary: dict[str, Any],
+        part: str,
+        part_cols_set: set[str],
+    ) -> None:
+        """Attach mapped, shape, dedup, uniform and dictionary meta."""
+        if dup_count := self.dropped_dup_rows.get(part, 0):
+            summary[DEDUPLICATED_ROWS_KEY] = dup_count
         part_mapped = {
             target: {
                 "source": src,
@@ -840,6 +870,7 @@ def export_table(
         uniform_lists=uniform_lists,
         form_deferral=form_deferral,
         dedup_groups=dedup_groups,
+        deduplicate_rows=source in DEDUPLICATE_ROWS,
         dictionary_specs=dictionary_specs,
         split=split,
         public=public,
@@ -852,6 +883,8 @@ def export_table(
         deferred_forms_rows={},
         dedup_removed={},
         dedup_affected={},
+        seen_rows={},
+        dropped_dup_rows={},
         dict_writers={},
         dict_ids={},
         mapped_values={},

@@ -21,6 +21,7 @@ from polmorfex.pipeline.form_cleanup import (
 from polmorfex.pipeline.singleton_lists import (
     AMBIGUOUS_MAPPED_REASON,
     CONSTANT_COLUMNS_KEY,
+    DEDUPLICATED_ROWS_KEY,
     DEFER_COLUMNS_COLUMN,
     DEFER_REASON_COLUMN,
     FILTERED_VALUES_KEY,
@@ -3157,3 +3158,77 @@ def test_stage00b_kaikki_pl_normalizes_forms_tags_dictionary(
         records[1]["forms"][0],
         records[1]["forms"][2],
     ]
+
+
+def test_stage00b_uw_deduplicates_rows_and_drops_constant_dataset(
+    tmp_path: Path,
+) -> None:
+    """Drop exact duplicate UW rows and constant dataset column."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "obserwatorium_uw")
+    dup_rec: dict[str, Any] = {
+        "headword": "uwu",
+        "fields": [{"label": "Odsyłacze", "text": "x", "html": "<p>x</p>"}],
+        "senses": [],
+        "tags": [{"label": "Wykrzyknik"}],
+        "dataset": "obserwatorium_uw",
+    }
+    records: list[dict[str, Any]] = [
+        dup_rec,
+        dict(dup_rec),
+        {
+            "headword": "szkiełkowiczka",
+            "fields": [
+                {"label": "Odsyłacze", "text": "a", "html": "<p>a</p>"}
+            ],
+            "senses": [],
+            "tags": [{"label": "Rzeczownik"}],
+            "dataset": "obserwatorium_uw",
+        },
+        {
+            "headword": "szkiełkowiczka",
+            "fields": [
+                {"label": "Odsyłacze", "text": "b", "html": "<p>b</p>"}
+            ],
+            "senses": [],
+            "tags": [{"label": "Rzeczownik"}],
+            "dataset": "obserwatorium_uw",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "obserwatorium_uw",
+        "uw.jsonl",
+        records,
+        json_columns=["headword", "fields", "senses", "tags"],
+    )
+    out = tmp_path / "00b"
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("obserwatorium_uw",),
+        )
+    )
+    expected_rows = 3
+    assert (result.records, result.deferred) == (expected_rows, 0)
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["obserwatorium_uw"]["uw.jsonl"]["records"]
+    assert table[DEDUPLICATED_ROWS_KEY] == 1
+    assert "dataset" not in table["columns"]
+    assert table[CONSTANT_COLUMNS_KEY] == {"dataset": "obserwatorium_uw"}
+
+    read_back = list(
+        RawSource(
+            out,
+            "obserwatorium_uw",
+            summary["tables"]["obserwatorium_uw"],
+        ).records("records")
+    )
+    assert [json.loads(r.cells["headword"]) for r in read_back] == [
+        "uwu",
+        "szkiełkowiczka",
+        "szkiełkowiczka",
+    ]
+    assert all(r.cells["dataset"] == "obserwatorium_uw" for r in read_back)

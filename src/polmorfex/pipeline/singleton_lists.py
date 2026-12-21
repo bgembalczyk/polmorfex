@@ -51,6 +51,7 @@ REQUIRED_COLUMNS_KEY = "required_columns"
 CONSTANT_COLUMNS_KEY = "constant_columns"
 MAPPED_COLUMNS_KEY = "mapped_columns"
 SHAPE_CONSTANT_COLUMNS_KEY = "shape_constant_columns"
+DEDUPLICATED_ROWS_KEY = "deduplicated_rows"
 FILTERED_VALUES_KEY = "filtered_values"
 UNIFORM_LISTS_KEY = "collapsed_uniform_lists"
 DEFER_REASON_COLUMN = "defer_reason"
@@ -171,7 +172,12 @@ REQUIRED_COLUMNS: dict[str, tuple[str, ...]] = {
 # omitted from active TSVs (reconstructed in Stage 00c from metadata).
 CONSTANT_COLUMNS: dict[str, dict[str, str]] = {
     "kaikki_plwiktionary": KAIKKI_PL_CONSTANT_COLUMNS,
+    "obserwatorium_uw": {"dataset": "obserwatorium_uw"},
 }
+
+# Sources whose exact duplicate lifted rows are skipped in Stage 00b,
+# keeping first occurrences in order.
+DEDUPLICATE_ROWS: frozenset[str] = frozenset({"obserwatorium_uw"})
 
 
 @dataclass(frozen=True, slots=True)
