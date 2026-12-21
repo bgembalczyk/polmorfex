@@ -2466,8 +2466,11 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-85 — `RoleStats`
 
-- [ ] Rozszerzyć klasę `RoleStats` w
-  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+- [x] Rozszerzyć klasę `RoleStats` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`
+  (metoda `inventory_summary(role_sets, base_lemmas)` liczy
+  podsumowanie inwentarza; `MorphTableWriter._build_inventory`
+  usunięty, writer przepięty na metodę).
 
 Zależności — REF-74, REF-75, REF-76, REF-77, REF-78, REF-79, REF-80.
 

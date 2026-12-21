@@ -13,6 +13,7 @@ from polmorfex.pipeline.morph_stats.constants import (
     DERIV_ONLY_SOURCES,
     INFL_SOURCES,
     INTERFIX_EXAMPLE_LIMIT,
+    ROLE_ORDER,
     TOP_PATTERNS,
 )
 from polmorfex.pipeline.morph_stats.counters import (
@@ -734,6 +735,74 @@ class RoleStats:
             "suffix": self.suffixes,
             "ending": self.endings,
             "clitic": self.clitics,
+        }
+
+    def inventory_summary(
+        self,
+        role_sets: dict[str, set[str]],
+        base_lemmas: set[str],
+    ) -> dict[str, object]:
+        """Summarize the counted stats for the inventory section.
+
+        ``role_sets`` comes from :meth:`role_sets` and ``base_lemmas``
+        is the set of base lemmas the inventory checks against.
+        """
+        prefix_kinds = Counter(
+            "both"
+            if st.kinds == {"derivational", "inflectional"}
+            else ",".join(sorted(st.kinds))
+            for st in self.prefixes.values()
+        )
+        suffix_kinds = Counter(
+            ",".join(sorted(st.kinds)) for st in self.suffixes.values()
+        )
+        all_morphs: set[str] = set()
+        for morphs in role_sets.values():
+            all_morphs.update(morphs)
+        role_counts = Counter(
+            sum(1 for role in ROLE_ORDER if morph in role_sets[role])
+            for morph in all_morphs
+        )
+        multi_role = {
+            str(count): total
+            for count, total in sorted(role_counts.items())
+            if count > 1
+        }
+        return {
+            "prefixes": {
+                "total": len(self.prefixes),
+                "by_kind": dict(sorted(prefix_kinds.items())),
+            },
+            "suffixes": {
+                "total": len(self.suffixes),
+                "by_kind": dict(sorted(suffix_kinds.items())),
+            },
+            "interfixes": {
+                "total": len(self.interfixes),
+                "morphs": sorted(self.interfixes),
+            },
+            "separators": {
+                "total": len(self.separators),
+                "morphs": sorted(self.separators),
+            },
+            "clitics": {
+                "total": len(self.clitics),
+                "morphs": sorted(self.clitics),
+            },
+            "endings": {
+                "total": len(self.endings),
+                "includes_zero_ending": ZERO_ENDING in self.endings,
+            },
+            "stems": {
+                "total": len(self.stems),
+                "stems_that_are_base_lemmas": sum(
+                    1 for morph in self.stems if morph in base_lemmas
+                ),
+            },
+            "multi_role_morphs": {
+                "total": sum(multi_role.values()),
+                "by_role_count": multi_role,
+            },
         }
 
 
