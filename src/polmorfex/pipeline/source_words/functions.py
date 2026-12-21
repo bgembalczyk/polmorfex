@@ -36,6 +36,7 @@ from polmorfex.pipeline.sample_words import (
 from polmorfex.pipeline.singleton_lists import (
     DEFER_METADATA_COLUMNS,
     DEFERRED_DIRNAME,
+    FILTERED_VALUES_KEY,
     MISSING_REQUIRED_REASON,
     MULTI_ELEMENT_REASON,
     REQUIRED_COLUMNS_KEY,
@@ -45,7 +46,9 @@ from polmorfex.pipeline.singleton_lists import (
     UNWRAPPED_OBJECTS_KEY,
     drop_columns,
     expand_columns,
+    filter_row_values,
     filter_unwrapped_objects,
+    filtered_values_for,
     missing_required_hits,
     required_columns_for,
     singleton_columns_for,
@@ -219,6 +222,7 @@ class TableWriters:
     unwrapped_objs: dict[str, tuple[str, ...]]
     sparse: tuple[str, ...]
     required: tuple[str, ...]
+    filtered_values: dict[str, frozenset[str]]
     public: bool
     active: dict[str, SampledTsvWriter]
     deferred: dict[str, SampledTsvWriter]
@@ -242,6 +246,8 @@ class TableWriters:
         missing_cols = missing_required_hits(processed, self.required)
         if missing_cols:
             return row, MISSING_REQUIRED_REASON, missing_cols
+        if self.filtered_values:
+            processed = filter_row_values(processed, self.filtered_values)
         return processed, "", ()
 
     def write(
@@ -312,6 +318,46 @@ class TableWriters:
             return [*values, self.source]
         return list(values)
 
+    def active_summary(
+        self, part: str, lifted_meta: dict[str, Any]
+    ) -> dict[str, Any]:
+        """Return the summary dictionary of one active table."""
+        active_json = drop_columns(
+            expand_columns(self.json_columns, self.unwrapped_objs),
+            self.sparse,
+        )
+        active_unwrapped_objs = filter_unwrapped_objects(
+            self.unwrapped_objs, self.sparse
+        )
+        summary = self.active[part].summary(self.root)
+        summary["columns"] = self.active_columns
+        summary["json_columns"] = active_json
+        if self.unwrapped:
+            summary[UNWRAPPED_LISTS_KEY] = list(self.unwrapped)
+        if active_unwrapped_objs:
+            summary[UNWRAPPED_OBJECTS_KEY] = {
+                name: list(keys)
+                for name, keys in active_unwrapped_objs.items()
+            }
+        if self.sparse:
+            summary[SPARSE_COLUMNS_KEY] = list(self.sparse)
+        if self.required:
+            summary[REQUIRED_COLUMNS_KEY] = list(self.required)
+        if self.filtered_values:
+            summary[FILTERED_VALUES_KEY] = {
+                col: sorted(vals) for col, vals in self.filtered_values.items()
+            }
+        summary.update(lifted_meta)
+        if part in self.deferred:
+            summary["deferred_file"] = deferred_summary(
+                self.root,
+                self.deferred[part],
+                (self.columns, self.json_columns),
+                self.deferred_by_reason[part],
+                self.deferred_by_cols[part],
+            )
+        return summary
+
 
 def export_table(
     root: Path,
@@ -343,10 +389,7 @@ def export_table(
     sparse = sparse_columns_for(source, expanded_columns)
     active_columns = drop_columns(expanded_columns, sparse)
     required = required_columns_for(source, active_columns)
-    active_json = drop_columns(
-        expand_columns(json_list, unwrapped_objs), sparse
-    )
-    active_unwrapped_objs = filter_unwrapped_objects(unwrapped_objs, sparse)
+    filtered_values = filtered_values_for(source, active_columns)
     merged = len(files) > 1
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
     path = root / (Path(source) / name.name if merged else name)
@@ -360,6 +403,7 @@ def export_table(
         unwrapped_objs=unwrapped_objs,
         sparse=sparse,
         required=required,
+        filtered_values={k: frozenset(v) for k, v in filtered_values.items()},
         public=public,
         active={},
         deferred={},
@@ -373,36 +417,15 @@ def export_table(
                 path.with_name(f"{part}{TSV_SUFFIX}") if partition else path
             )
             writers.write(stack, part, target, row, key)
-    summaries = {}
-    for part, writer in writers.active.items():
-        summary = writer.summary(root)
-        summary["columns"] = active_columns
-        summary["json_columns"] = active_json
-        if unwrapped:
-            summary[UNWRAPPED_LISTS_KEY] = list(unwrapped)
-        if active_unwrapped_objs:
-            summary[UNWRAPPED_OBJECTS_KEY] = {
-                name: list(keys)
-                for name, keys in active_unwrapped_objs.items()
-            }
-        if sparse:
-            summary[SPARSE_COLUMNS_KEY] = list(sparse)
-        if required:
-            summary[REQUIRED_COLUMNS_KEY] = list(required)
-        if reshaped:
-            summary.update(
-                filter_sparse_metadata(reshaped.describe(first), sparse)
-            )
-        if part in writers.deferred:
-            summary["deferred_file"] = deferred_summary(
-                root,
-                writers.deferred[part],
-                (columns, json_list),
-                writers.deferred_by_reason[part],
-                writers.deferred_by_cols[part],
-            )
-        summaries[part] = summary
-    return summaries
+    lifted_meta = (
+        filter_sparse_metadata(reshaped.describe(first), sparse)
+        if reshaped
+        else {}
+    )
+    return {
+        part: writers.active_summary(part, lifted_meta)
+        for part in writers.active
+    }
 
 
 def export_source(

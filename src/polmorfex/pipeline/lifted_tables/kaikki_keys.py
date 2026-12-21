@@ -342,6 +342,7 @@ KAIKKI_EN_SKIP: Keys = {
         "hypernyms",
         "hyponyms",
     ),
+    "senses.categories": ("kind", "source", "_dis"),
 }
 KAIKKI_PL_SKIP: Keys = {
     "related": ("translation", "topics"),
@@ -576,8 +577,13 @@ KAIKKI_EN_REQUIRED_COLUMNS: tuple[str, ...] = (
     "senses.glosses",
     "senses.tags",
     "senses.categories.name",
-    "senses.categories.kind",
-    "senses.categories.source",
+)
+# Technical Wiktionary maintenance categories stripped from active
+# ``senses.categories.name`` cells in Stage 00b.
+KAIKKI_EN_ADMIN_CATEGORIES: tuple[str, ...] = (
+    "Pages with 1 entry",
+    "Pages with entries",
+    "Polish entries with incorrect language header",
 )
 KAIKKI_PL_SPARSE_COLUMNS: tuple[str, ...] = (
     "categories.parents",

@@ -57,9 +57,9 @@ tables:
   deferred/kaikki_enwiktionary/sample_records.tsv:
     path: deferred/kaikki_enwiktionary/sample_records.tsv
     storage: git
-    rows: 80
-    bytes: 304487
-    sha256: 92b8a742554a7d0ebb9d7dd3e3496a200b8aee2af9a6b0b99616a376c86a68f0
+    rows: 84
+    bytes: 304330
+    sha256: 01f0eefafca9f56c0f6f3748d69481b73f63176f221b8678c78781bbcb8c6879
     columns:
     - categories.name
     - derived.tags
@@ -206,12 +206,9 @@ tables:
     - senses.derived.roman
     - senses.derived._dis1
     - senses.categories.name
-    - senses.categories.kind
     - senses.categories.parents
-    - senses.categories.source
     - senses.categories.orig
     - senses.categories.langcode
-    - senses.categories._dis
     - senses.topics
     - senses.qualifier
     - senses.related.word
@@ -408,8 +405,8 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 50866
-    sha256: 555c64e9c490ede54eed12d35d2f91162dbe4879fca8bad4b799cb288f8b9425
+    bytes: 33130
+    sha256: 7b36a3ea34bc47808b8afef23ca3db296b71fa396598a7d9e4538deff3fa2936
     columns:
     - etymology_links
     - etymology_templates.name
@@ -431,9 +428,6 @@ tables:
     - senses.tags
     - senses.id
     - senses.categories.name
-    - senses.categories.kind
-    - senses.categories.source
-    - senses.categories._dis
     - senses.form_of.word
     - word
     - dataset

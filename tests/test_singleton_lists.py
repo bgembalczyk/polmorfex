@@ -10,6 +10,7 @@ from polmorfex.pipeline.ccpl_table import SEGMENT_COLUMNS, build_token
 from polmorfex.pipeline.singleton_lists import (
     DEFER_COLUMNS_COLUMN,
     DEFER_REASON_COLUMN,
+    FILTERED_VALUES_KEY,
     MISSING_REQUIRED_REASON,
     MULTI_ELEMENT_REASON,
     REQUIRED_COLUMNS_KEY,
@@ -523,8 +524,6 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
                 "categories": [
                     {
                         "name": "Polish nouns",
-                        "kind": "other",
-                        "source": "w",
                     }
                 ],
                 "form_of": [{"word": "pies"}],
@@ -1457,8 +1456,6 @@ def test_stage00b_kaikki_en_defers_missing_required_columns(
         "senses.glosses",
         "senses.tags",
         "senses.categories.name",
-        "senses.categories.kind",
-        "senses.categories.source",
     ]
     assert table[REQUIRED_COLUMNS_KEY] == required
     assert set(required) <= set(table["columns"])
@@ -1481,8 +1478,7 @@ def test_stage00b_kaikki_en_defers_missing_required_columns(
     assert d_rows[0][DEFER_COLUMNS_COLUMN] == "head_templates.args.1"
     assert d_rows[1][DEFER_COLUMNS_COLUMN] == (
         "head_templates.name,head_templates.args.1,senses.tags,"
-        "senses.categories.name,senses.categories.kind,"
-        "senses.categories.source"
+        "senses.categories.name"
     )
 
     read_back = list(
@@ -1595,3 +1591,124 @@ def test_stage00b_uw_defers_sparse_and_missing_required(
         ).records("records")
     )
     assert [json.loads(r.cells["headword"]) for r in read_back] == ["kot"]
+
+
+def test_stage00b_kaikki_en_strips_admin_categories(tmp_path: Path) -> None:
+    """Drop category metadata and strip admin categories."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+    admin_cats = [
+        {"name": "Pages with 1 entry", "kind": "other", "source": "w"},
+        {"name": "Pages with entries", "kind": "other", "source": "w"},
+        {
+            "name": "Polish entries with incorrect language header",
+            "kind": "other",
+            "source": "w+disamb",
+            "_dis": "50 50",
+        },
+    ]
+    records: list[dict[str, Any]] = [
+        {
+            "word": "kota",
+            "head_templates": [{"name": "head", "args": {"1": "pl"}}],
+            "senses": [
+                {
+                    "glosses": ["genitive of kot"],
+                    "tags": ["form-of"],
+                    "categories": admin_cats,
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "kot",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-anml"}}],
+            "senses": [
+                {
+                    "glosses": ["cat"],
+                    "tags": ["masculine"],
+                    "categories": [
+                        *admin_cats,
+                        {"name": "Polish nouns", "kind": "other"},
+                    ],
+                },
+                {"glosses": ["alias"], "tags": ["colloquial"]},
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "pies",
+            "head_templates": [
+                {"name": "pl-noun", "args": {"1": "m-anml", "dim": "piesek"}}
+            ],
+            "senses": [
+                {
+                    "glosses": ["dog"],
+                    "tags": ["masculine"],
+                    "categories": admin_cats,
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        records,
+        json_columns=["word", "head_templates", "senses"],
+    )
+    out = tmp_path / "00b"
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    assert (result.records, result.deferred) == (TWO, 1)
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
+    for skipped in (
+        "senses.categories.kind",
+        "senses.categories.source",
+        "senses.categories._dis",
+    ):
+        assert skipped not in table["columns"]
+    assert table[FILTERED_VALUES_KEY] == {
+        "senses.categories.name": [
+            "Pages with 1 entry",
+            "Pages with entries",
+            "Polish entries with incorrect language header",
+        ]
+    }
+    lines = (
+        (out / "kaikki_enwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    hdr = lines[0].split("\t")
+    rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
+    assert rows[0]["senses.categories.name"] == "[[]]"
+    assert rows[1]["senses.categories.name"] == '[["Polish nouns"],null]'
+    d_lines = (
+        (out / "deferred" / "kaikki_enwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    d_row = dict(
+        zip(d_lines[0].split("\t"), d_lines[1].split("\t"), strict=True)
+    )
+    assert "Pages with 1 entry" in d_row["senses.categories.name"]
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_enwiktionary",
+            summary["tables"]["kaikki_enwiktionary"],
+        ).records("records")
+    )
+    assert json.loads(read_back[0].cells["senses"])[0]["categories"] == []
+    senses_kot = json.loads(read_back[1].cells["senses"])
+    assert senses_kot[0]["categories"] == [{"name": "Polish nouns"}]
+    assert "categories" not in senses_kot[1]

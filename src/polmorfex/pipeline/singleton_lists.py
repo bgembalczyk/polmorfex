@@ -26,6 +26,7 @@ from polmorfex.pipeline.lifted_tables.constants import (
 from polmorfex.pipeline.lifted_tables.functions import part
 from polmorfex.pipeline.lifted_tables.join import join_object
 from polmorfex.pipeline.lifted_tables.kaikki_keys import (
+    KAIKKI_EN_ADMIN_CATEGORIES,
     KAIKKI_EN_HEAD_TEMPLATE_ARGS,
     KAIKKI_EN_INFLECTION_TEMPLATE_ARGS,
     KAIKKI_EN_REQUIRED_COLUMNS,
@@ -43,6 +44,7 @@ UNWRAPPED_LISTS_KEY = "unwrapped_lists"
 UNWRAPPED_OBJECTS_KEY = "unwrapped_objects"
 SPARSE_COLUMNS_KEY = "dropped_sparse_columns"
 REQUIRED_COLUMNS_KEY = "required_columns"
+FILTERED_VALUES_KEY = "filtered_values"
 DEFER_REASON_COLUMN = "defer_reason"
 DEFER_COLUMNS_COLUMN = "defer_columns"
 DEFER_METADATA_COLUMNS = (DEFER_REASON_COLUMN, DEFER_COLUMNS_COLUMN)
@@ -128,6 +130,14 @@ REQUIRED_COLUMNS: dict[str, tuple[str, ...]] = {
     "obserwatorium_uw": ("headword", "tags.label"),
 }
 
+# Technical/maintenance values stripped from JSON list cells of active
+# rows (deferred rows keep original values).
+FILTERED_VALUES: dict[str, dict[str, tuple[str, ...]]] = {
+    "kaikki_enwiktionary": {
+        "senses.categories.name": KAIKKI_EN_ADMIN_CATEGORIES,
+    },
+}
+
 # Unwrapped singleton-list columns that become single JSON objects and
 # are lifted into per-key columns in active tables.
 UNWRAPPED_OBJECTS: dict[str, dict[str, tuple[str, ...]]] = {
@@ -203,6 +213,50 @@ def required_columns_for(
         return ()
     present = set(columns)
     return tuple(name for name in configured if name in present)
+
+
+def filtered_values_for(
+    source: str, columns: Sequence[str]
+) -> dict[str, tuple[str, ...]]:
+    """Return configured stripped values for present ``columns``."""
+    configured = FILTERED_VALUES.get(source, {})
+    if not configured:
+        return {}
+    present = set(columns)
+    return {
+        name: values for name, values in configured.items() if name in present
+    }
+
+
+def _strip_values(value: object, excluded: frozenset[str]) -> object:
+    """Recursively strip strings in ``excluded`` from nested lists."""
+    if isinstance(value, list):
+        return [
+            _strip_values(item, excluded)
+            for item in value
+            if not (isinstance(item, str) and item in excluded)
+        ]
+    return value
+
+
+def filter_cell_values(cell: str, excluded: frozenset[str]) -> str:
+    """Strip values in ``excluded`` from JSON list ``cell``."""
+    if not cell or not excluded:
+        return cell
+    return json_text(_strip_values(json.loads(cell), excluded))
+
+
+def filter_row_values(
+    row: Mapping[str, str], filtered: Mapping[str, frozenset[str]]
+) -> dict[str, str]:
+    """Strip configured values from matching cells of ``row``."""
+    if not filtered:
+        return dict(row)
+    updated = dict(row)
+    for col, excluded in filtered.items():
+        if col in updated:
+            updated[col] = filter_cell_values(updated[col], excluded)
+    return updated
 
 
 def _has_non_null(value: object) -> bool:

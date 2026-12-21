@@ -184,11 +184,16 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   Dodatkowo wiersze bez wypełnionej choćby jednej z wymaganych kolumn
   (`required_columns` w `SUMMARY.yaml`; w `kaikki_enwiktionary`:
   `head_templates.name`, `head_templates.args.1`, `senses.glosses`,
-  `senses.tags`, `senses.categories.name`, `senses.categories.kind`,
-  `senses.categories.source`; w `kaikki_plwiktionary`: `pos_title`,
-  `categories.orig`; w `obserwatorium_uw`: `headword`, `tags.label`)
-  trafiają do `deferred/` (`missing_required_column`), a same kolumny
-  pozostają w tabeli aktywnej.
+  `senses.tags`, `senses.categories.name`; w `kaikki_plwiktionary`:
+  `pos_title`, `categories.orig`; w `obserwatorium_uw`: `headword`,
+  `tags.label`) trafiają do `deferred/` (`missing_required_column`), a
+  same kolumny pozostają w tabeli aktywnej. W `kaikki_enwiktionary`
+  pomijane są dodatkowo nieczytane przez 00c kolumny metadanych kategorii
+  (`senses.categories.{kind,source,_dis}`), a trzy techniczne kategorie
+  administracyjne Wikisłownika (`Pages with 1 entry`, `Pages with entries`,
+  `Polish entries with incorrect language header`) są usuwane z aktywnej
+  kolumny `senses.categories.name` (`filtered_values` w `SUMMARY.yaml`;
+  wiersze w `deferred/` zachowują oryginał).
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
   (`normalize-sources`, alias `stage00c`): osobny `entries.parquet` dla
   każdego źródła, przed scalaniem i filtrowaniem słów. Zachowuje formę,

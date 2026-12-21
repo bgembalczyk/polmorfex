@@ -567,22 +567,27 @@ dodatkowo: `categories.parents`, `forms.raw_tags`, `raw_tags`,
 
 ### kaikki_enwiktionary (`kaikki_enwiktionary/records.tsv`, 200 176 wierszy)
 
-Polskie hasła angielskiego Wikisłownika. Aktywna tabela ma 26 kolumn i
+Polskie hasła angielskiego Wikisłownika. Aktywna tabela ma 23 kolumny i
 59 874 wiersze; 140 302 wiersze trafiają do
 `deferred/kaikki_enwiktionary/records.tsv` (537 z powodu list
 wieloelementowych `head_templates.*`/`inflection_templates.*`,
 138 062 z powodu niepustych kolumn z `dropped_sparse_columns` oraz
-1 703 z powodu braku wartości w co najmniej jednej z 7 wymaganych kolumn
+1 703 z powodu braku wartości w co najmniej jednej z 5 wymaganych kolumn
 z `required_columns`: `head_templates.name`, `head_templates.args.1`,
-`senses.glosses`, `senses.tags`, `senses.categories.name`,
-`senses.categories.kind`, `senses.categories.source`, które pozostają w
-tabeli aktywnej). Wiersze w `deferred/` zachowują oryginalne kolumny
-przed rozpakowaniem list i obiektów (w tym `categories.name`,
-`derived.*`, `related.*`, `head_templates.args`,
-`inflection_templates.args`, wszystkie klucze
-`etymology_templates.args.*` i odkładane kolumny `senses.*`). W
-aktywnej tabeli zostają m.in. `etymology_templates.args` (`1`–`3`,
-`text`, `tree`), `head_templates.args.1` i `head_templates.args.2`
+`senses.glosses`, `senses.tags`, `senses.categories.name`, które
+pozostają w tabeli aktywnej). Z aktywnych komórek `senses.categories.name`
+usuwane są dodatkowo trzy techniczne kategorie administracyjne
+Wikisłownika (`Pages with 1 entry`, `Pages with entries`, `Polish entries
+with incorrect language header`; wykaz w `filtered_values` w
+`SUMMARY.yaml`), a nieużywane przez 00c klucze `senses.categories.kind`,
+`source` i `_dis` są pomijane (`KAIKKI_EN_SKIP`). Wiersze w `deferred/`
+zachowują oryginalne kolumny przed rozpakowaniem list i obiektów oraz
+oryginalne nazwy kategorii (w tym `categories.name`, `derived.*`,
+`related.*`, `head_templates.args`, `inflection_templates.args`,
+wszystkie klucze `etymology_templates.args.*` i odkładane kolumny
+`senses.*`). W aktywnej tabeli zostają m.in. `etymology_templates.args`
+(`1`–`3`, `text`, `tree`), `head_templates.args.1` i
+`head_templates.args.2`
 (dla `inflection_templates.args` aktywna lista kluczy jest pusta, a
 wiersze z pustym `{}` odtwarzają obiekt bezstratnie), zaś pozostałe
 odkładane kolumny występują wyłącznie w `deferred/`. Aktywna tabela
@@ -636,7 +641,7 @@ gdyby obiekt miał klucz bez kolumny lub jawną wartość `null`.
 | `senses.glosses` | JSON, lista (lista tekstów lub `null`) | Definicje znaczenia po angielsku; jeden element to lista z definicją. Ma je 267 927 z 267 966 obiektów. Przykład elementu: `["perquisite, free gift"]`. |
 | `senses.tags` | JSON, lista (lista tekstów lub `null`) | Cechy znaczenia po angielsku, np. `feminine`, `masculine`, `person`, `inanimate`. Ma je 259 153 z 267 966 obiektów. Przykład elementu: `["inanimate", "masculine"]`. |
 | `senses.id` | JSON, lista (tekst lub `null`) | Identyfikatory znaczeń. |
-| `senses.categories.*` | JSON, lista (lista wartości lub `null`) | 4 aktywne kolumny kluczy kategorii znaczenia (`name`, `kind`, `source`, `_dis`; `parents`, `orig` i `langcode` tylko w `deferred/`). |
+| `senses.categories.name` | JSON, lista (lista tekstów lub `null`) | Nazwy merytorycznych kategorii znaczenia po usunięciu trzech technicznych kategorii administracyjnych Wikisłownika (`kind`, `source`, `_dis` są pomijane, a `parents`, `orig` i `langcode` tylko w `deferred/`). |
 | `senses.form_of.word` | JSON, lista (lista tekstów lub `null`) | Hasła bazowe w odesłaniach znaczenia (`senses.form_of.extra` tylko w `deferred/`). |
 | `word` | JSON, tekst | Hasło. |
 | `dataset` | tekst | `kaikki_enwiktionary`. |
