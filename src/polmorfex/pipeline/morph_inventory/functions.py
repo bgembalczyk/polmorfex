@@ -18,7 +18,7 @@ from polmorfex.core.io import (
     sample_path_of,
     write_summary_yaml,
 )
-from polmorfex.core.morphology import MORPH_SEPARATOR
+from polmorfex.core.morphology import MORPH_SEPARATOR, Pair
 from polmorfex.core.paths import (
     ADVERB_SEGMENTATIONS_FILENAME,
     AMBIGUOUS_FILENAME,
@@ -314,7 +314,7 @@ def find_seen_deriv_in_infl(
 
 def iter_relation_infl_meta(
     path: Path,
-) -> Iterator[tuple[tuple[str, str], InflMeta]]:
+) -> Iterator[tuple[Pair, InflMeta]]:
     """Yield the metadata of the ``(word, lemma)`` inflection pairs."""
     if not path.is_file():
         return

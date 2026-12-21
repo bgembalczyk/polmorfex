@@ -3276,7 +3276,7 @@ zostawiono bez zmian. Weryfikacja: `ruff check --fix`, `ruff format`,
 
 ### REF-152 — konsekwentne wykorzystanie `Pair`
 
-- [ ] Korzystać z `Pair` z `core/types.py` w adnotacjach rzeczywiście
+- [x] Korzystać z `Pair` z `core/types.py` w adnotacjach rzeczywiście
   opisujących parę formy i lematu albo słowa i podstawy słowotwórczej.
 
 Audyt znalazł 46 wystąpień `tuple[str, str]` w 13 modułach, także wewnątrz

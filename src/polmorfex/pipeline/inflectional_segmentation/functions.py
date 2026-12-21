@@ -22,6 +22,7 @@ from polmorfex.core.morphology import (
     ADVERB_SUFFIXES,
     ORTHO_SEPARATORS,
     POLISH_VOWELS,
+    Pair,
     cut_positions,
     join_morphs,
     render_cuts,
@@ -179,8 +180,8 @@ def load_tagged_pairs_with_meta(
     include_tags: bool = True,
 ) -> tuple[
     list[tuple[str, str, int]],
-    dict[tuple[str, str], str],
-    dict[tuple[str, str], tuple[int, str]],
+    dict[Pair, str],
+    dict[Pair, tuple[int, str]],
 ]:
     """Load inflection pairs with sources, tags, and frequency meta."""
     if not path.is_file():
@@ -200,8 +201,8 @@ def load_tagged_pairs_with_meta(
         extra.append("nkjp1m_freq")
     columns = ("word", "base_lemma", *extra, *flags)
     pairs: list[tuple[str, str, int]] = []
-    tags_by_pair: dict[tuple[str, str], str] = {}
-    pair_meta: dict[tuple[str, str], tuple[int, str]] = {}
+    tags_by_pair: dict[Pair, str] = {}
+    pair_meta: dict[Pair, tuple[int, str]] = {}
     flag_offset = len(extra)
     for word, lemma, *tail in read_columns(path, columns):
         mask = mask_from_flags(tail[flag_offset:], sources)
@@ -221,7 +222,7 @@ def load_tagged_pairs(
     path: Path,
     *,
     include_tags: bool = True,
-) -> tuple[list[tuple[str, str, int]], dict[tuple[str, str], str]]:
+) -> tuple[list[tuple[str, str, int]], dict[Pair, str]]:
     """Load inflection pairs with their sources and optional tags."""
     pairs, tags_by_pair, _ = load_tagged_pairs_with_meta(
         path, include_tags=include_tags
@@ -230,7 +231,7 @@ def load_tagged_pairs(
 
 
 def collect_verb_buckets(
-    tags_by_pair: dict[tuple[str, str], str],
+    tags_by_pair: dict[Pair, str],
 ) -> VerbBuckets:
     """Group ``praet`` and ``cond`` forms by person, number, gender."""
     buckets: defaultdict[str, defaultdict[SlotKey, set[str]]] = defaultdict(
@@ -557,7 +558,7 @@ def classify_propagated_source(
 
 
 def build_inflection_typed_row(
-    pair: tuple[str, str],
+    pair: Pair,
     all_parts: tuple[str, str, str, str, tuple[str, ...]],
     sources: int,
     ctx: ProcessingContext,
@@ -616,7 +617,7 @@ def build_inflection_typed_row(
 
 
 def classify_pair(
-    pair: tuple[str, str],
+    pair: Pair,
     rules: InflectionRules,
     *,
     min_stem_length: int,
@@ -765,7 +766,7 @@ def load_lemma_spans(
     return spans, set(compounds)
 
 
-def group_paradigms(pairs: Iterable[tuple[str, str]]) -> dict[str, set[str]]:
+def group_paradigms(pairs: Iterable[Pair]) -> dict[str, set[str]]:
     """Group the words of ``pairs`` by their lemma."""
     paradigms: defaultdict[str, set[str]] = defaultdict(set)
     for word, lemma in pairs:
