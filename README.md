@@ -144,12 +144,14 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   i oba słowniki afiksów Wikisłownika nie mają części kolumn 00a
   ([`lifted_tables/`](src/polmorfex/pipeline/lifted_tables/__init__.py)); opis
   w [`docs/00b-kolumny.md`](docs/00b-kolumny.md).
-  Kolumny z listami JSON, w których udział list wieloelementowych wśród
-  niepustych list jest ściśle mniejszy niż 1% (`ccpl`: `lex.base`,
-  `lex.ctag`; `kaikki_enwiktionary`: `head_templates.name`,
+  Kolumny z listami JSON, w których udział wierszy z listą wieloelementową
+  jest mniejszy niż 1% (`ccpl`: `lex.base`, `lex.ctag`;
+  `kaikki_enwiktionary`: `categories.name`, `head_templates.name`,
   `head_templates.args`, `inflection_templates.name`,
-  `inflection_templates.args`), są upraszczane przez usunięcie
-  zewnętrznej listy przy zachowaniu typu jedynego elementu
+  `inflection_templates.args`; `kaikki_plwiktionary`: `etymology_texts`,
+  `raw_tags`; `unisegments_metamorphosis`: aktywne kolumny
+  `annotation_json.UD_feats.*` — 2/200 wierszy klitykowych), są upraszczane
+  przez usunięcie zewnętrznej listy przy zachowaniu typu jedynego elementu
   ([`singleton_lists.py`](src/polmorfex/pipeline/singleton_lists.py),
   metadane `unwrapped_lists` w `SUMMARY.yaml`). Wiersze zawierające listę
   wieloelementową w przynajmniej jednej z tych kolumn trafiają raz do
