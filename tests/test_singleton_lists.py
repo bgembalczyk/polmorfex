@@ -516,10 +516,7 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
             {
                 "glosses": ["dog"],
                 "categories": [{"name": "Polish nouns", "kind": "other"}],
-                "derived": [{"word": "piesek", "tags": ["diminutive"]}],
-                "related": [{"word": "psi"}],
-                "form_of": [{"word": "pies", "extra": "note"}],
-                "alt_of": [{"word": "ps", "extra": "abbr"}],
+                "form_of": [{"word": "pies"}],
             },
             {
                 "glosses": ["hound"],
@@ -784,14 +781,38 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
                 "related": [{"word": "wilczy", "sense": "of a wolf"}],
                 "dataset": "kaikki_enwiktionary",
             },
+            {
+                "word": "kuna",
+                "etymology_templates": [
+                    {"name": "af", "args": {"1": "pl", "5": "extra"}}
+                ],
+                "senses": [
+                    {
+                        "glosses": ["marten"],
+                        "categories": [
+                            {"name": "Polish nouns", "parents": ["Polish"]}
+                        ],
+                        "derived": [{"word": "kunka"}],
+                        "related": [{"word": "kuni"}],
+                        "form_of": [{"word": "kuna", "extra": "note"}],
+                        "alt_of": [{"word": "kun"}],
+                        "topics": ["zoology"],
+                        "qualifier": "rare",
+                        "raw_tags": ["archaic"],
+                    }
+                ],
+                "dataset": "kaikki_enwiktionary",
+            },
         ],
         json_columns=[
             "word",
             "categories",
             "derived",
+            "etymology_templates",
             "related",
             "head_templates",
             "inflection_templates",
+            "senses",
         ],
     )
     en_res = export_source_words(
@@ -802,7 +823,7 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
             sources=("kaikki_enwiktionary",),
         )
     )
-    expected_en_deferred = 3
+    expected_en_deferred = 4
     assert en_res.records == 1
     assert en_res.deferred == expected_en_deferred
     en_sum = load_yaml((en_out / "SUMMARY.yaml").read_text("utf-8"))
@@ -812,6 +833,7 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
         "derived.tags",
         "derived.word",
         "derived.sense",
+        "etymology_templates.args.5",
         "head_templates.args.dim",
         "head_templates.args.aug",
         "inflection_templates.args.1",
@@ -819,9 +841,24 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
         "related.tags",
         "related.word",
         "related.sense",
+        "senses.derived.word",
+        "senses.categories.parents",
+        "senses.topics",
+        "senses.qualifier",
+        "senses.related.word",
+        "senses.form_of.extra",
+        "senses.alt_of.word",
+        "senses.raw_tags",
     ):
         assert dropped not in en_tbl["columns"]
         assert dropped in en_tbl[SPARSE_COLUMNS_KEY]
+    for pruned in ("senses.derived", "senses.related", "senses.alt_of"):
+        assert pruned not in en_tbl["list_columns"]
+        assert pruned not in en_tbl["list_depths"]
+    assert not (
+        {"derived", "related", "alt_of"}
+        & set(en_tbl["list_columns"]["senses"])
+    )
     assert en_tbl[UNWRAPPED_OBJECTS_KEY]["head_templates.args"] == ["1", "2"]
     assert en_tbl[UNWRAPPED_OBJECTS_KEY]["inflection_templates.args"] == []
     en_back = list(
@@ -848,7 +885,12 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
     en_drows = [
         dict(zip(en_dhdr, ln.split("\t"), strict=True)) for ln in en_def[1:]
     ]
-    assert [row["word"] for row in en_drows] == ['"pies"', '"lis"', '"wilk"']
+    assert [row["word"] for row in en_drows] == [
+        '"pies"',
+        '"lis"',
+        '"wilk"',
+        '"kuna"',
+    ]
     assert all(
         row[DEFER_REASON_COLUMN] == SPARSE_COLUMN_REASON for row in en_drows
     )
@@ -860,6 +902,12 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
     assert en_drows[2]["categories.name"] == '["Polish nouns"]'
     assert en_drows[2]["derived.word"] == '["wilczek"]'
     assert en_drows[2]["related.sense"] == '["of a wolf"]'
+    assert en_drows[3][DEFER_COLUMNS_COLUMN] == (
+        "etymology_templates.args.5,senses.derived.word,"
+        "senses.categories.parents,senses.topics,senses.qualifier,"
+        "senses.related.word,senses.form_of.extra,senses.alt_of.word,"
+        "senses.raw_tags"
+    )
 
     # 2. Kaikki PL: empty parents=[[]] stays active; raw_tags defers.
     pl_raw = tmp_path / "raw_pl"

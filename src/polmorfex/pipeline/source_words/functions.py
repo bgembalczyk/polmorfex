@@ -20,8 +20,11 @@ from polmorfex.core.paths import SOURCE_WORDS_DIRNAME, SUMMARY_FILENAME
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids, require_supported
 from polmorfex.pipeline.lifted_tables.constants import (
+    DEPTHS_KEY,
+    ESCAPED_KEY,
     FEATURES_KEY,
     LISTS_KEY,
+    NULLABLE_KEY,
     OBJECTS_KEY,
 )
 from polmorfex.pipeline.lifted_tables.functions import part as lifted_part
@@ -117,6 +120,35 @@ def open_writer(
     )
 
 
+def _prune_lifted_mappings(
+    filtered: dict[str, Any], omitted: set[str]
+) -> None:
+    """Drop omitted leaves and emptied parent mappings iteratively."""
+    changed = True
+    while changed:
+        changed = False
+        for key in (LISTS_KEY, OBJECTS_KEY, FEATURES_KEY):
+            mapping = filtered.get(key)
+            if not mapping:
+                continue
+            non_empty: dict[str, tuple[str, ...]] = {}
+            for parent, children in mapping.items():
+                kept = tuple(
+                    child
+                    for child in children
+                    if lifted_part(parent, child) not in omitted
+                )
+                if kept:
+                    non_empty[parent] = kept
+                elif parent not in omitted:
+                    omitted.add(parent)
+                    changed = True
+            if non_empty:
+                filtered[key] = non_empty
+            else:
+                filtered.pop(key, None)
+
+
 def filter_sparse_metadata(
     described: dict[str, Any], sparse: tuple[str, ...]
 ) -> dict[str, Any]:
@@ -132,23 +164,24 @@ def filter_sparse_metadata(
             "columns": drop_columns(tokens["columns"], sparse),
             "positions": drop_columns(tokens["positions"], sparse),
         }
-    for key in (LISTS_KEY, OBJECTS_KEY, FEATURES_KEY):
-        mapping = filtered.get(key)
-        if not mapping:
-            continue
-        updated = {
-            parent: tuple(
-                child
-                for child in children
-                if lifted_part(parent, child) not in omitted
-            )
-            for parent, children in mapping.items()
+    _prune_lifted_mappings(filtered, omitted)
+    if DEPTHS_KEY in filtered:
+        depths = {
+            name: depth
+            for name, depth in filtered[DEPTHS_KEY].items()
+            if name not in omitted
         }
-        non_empty = {k: v for k, v in updated.items() if v}
-        if non_empty:
-            filtered[key] = non_empty
+        if depths:
+            filtered[DEPTHS_KEY] = depths
         else:
-            filtered.pop(key, None)
+            filtered.pop(DEPTHS_KEY, None)
+    for key in (NULLABLE_KEY, ESCAPED_KEY):
+        if key in filtered:
+            kept_list = [name for name in filtered[key] if name not in omitted]
+            if kept_list:
+                filtered[key] = kept_list
+            else:
+                filtered.pop(key, None)
     return filtered
 
 

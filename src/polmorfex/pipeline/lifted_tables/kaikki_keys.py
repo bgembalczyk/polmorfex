@@ -526,28 +526,15 @@ KAIKKI_PL_DROP = frozenset(
         "synonyms",
     }
 )
-# Template-argument keys populated in >= 1% of full Kaikki EN rows.
-KAIKKI_EN_KEPT_ETYMOLOGY_ARGS = frozenset(
-    {
-        "1",
-        "2",
-        "3",
-        "4",
-        "5",
-        "6",
-        "etydate",
-        "id",
-        "nl",
-        "rfe",
-        "text",
-        "tree",
-    }
-)
+# Template-argument keys kept in active Kaikki EN Stage 00b tables.
+KAIKKI_EN_KEPT_ETYMOLOGY_ARGS = frozenset({"1", "2", "3", "4", "text", "tree"})
 KAIKKI_EN_KEPT_HEAD_ARGS = frozenset({"1", "2"})
 # Columns deferred to ``deferred/`` and omitted from active Stage 00b
 # tables: >99%-null columns plus explicitly deferred Kaikki EN fields
-# (categories, top-level derived/related, head_templates.args beyond
-# ``1``/``2``, and all inflection_templates.args).
+# (categories, top-level and sense-level derived/related, alt_of,
+# etymology_templates.args outside ``1``-``4``/``text``/``tree``,
+# head_templates.args beyond ``1``/``2``, all inflection_templates.args,
+# and selected sense metadata columns).
 KAIKKI_EN_SPARSE_COLUMNS: tuple[str, ...] = (
     "categories.name",
     "derived.tags",
@@ -571,16 +558,14 @@ KAIKKI_EN_SPARSE_COLUMNS: tuple[str, ...] = (
     "related.tags",
     "related.word",
     "related.sense",
-    "senses.derived._dis1",
-    "senses.derived.roman",
-    "senses.derived.sense",
-    "senses.related._dis1",
-    "senses.related.english",
-    "senses.related.roman",
-    "senses.related.sense",
-    "senses.related.source",
-    "senses.related.topics",
-    "senses.related.translation",
+    *(f"senses.derived.{key}" for key in KAIKKI_EN_LISTS["senses.derived"]),
+    "senses.categories.parents",
+    "senses.topics",
+    "senses.qualifier",
+    *(f"senses.related.{key}" for key in KAIKKI_EN_LISTS["senses.related"]),
+    "senses.form_of.extra",
+    *(f"senses.alt_of.{key}" for key in KAIKKI_EN_LISTS["senses.alt_of"]),
+    "senses.raw_tags",
     "senses.senseid",
 )
 KAIKKI_PL_SPARSE_COLUMNS: tuple[str, ...] = (

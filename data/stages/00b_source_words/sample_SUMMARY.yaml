@@ -2,7 +2,7 @@ stage: 00b_source_words
 stats:
   per_source:
     ccpl: 780715
-    kaikki_enwiktionary: 93385
+    kaikki_enwiktionary: 70517
     kaikki_plwiktionary: 124801
     morphynet: 58711
     nkjp1m: 1215875
@@ -14,15 +14,15 @@ stats:
     unisegments_metamorphosis: 195
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 18932661
+  total_records: 18909793
   deferred_per_source:
     ccpl: 11262
-    kaikki_enwiktionary: 106791
+    kaikki_enwiktionary: 129659
     kaikki_plwiktionary: 2014
     obserwatorium_uw: 352
     plwordnet: 2462
     unisegments_metamorphosis: 5
-  total_deferred: 122886
+  total_deferred: 145754
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -57,9 +57,9 @@ tables:
   deferred/kaikki_enwiktionary/sample_records.tsv:
     path: deferred/kaikki_enwiktionary/sample_records.tsv
     storage: git
-    rows: 77
-    bytes: 304246
-    sha256: 2ed259ea3b5a58356a9e8371657b12890b74937c27fe20eac8a0be0f76228323
+    rows: 74
+    bytes: 304053
+    sha256: d2f66a9e339dd540c737b5268d14a77d4c809dd7aa0e12759afe49373f52d3a8
     columns:
     - categories.name
     - derived.tags
@@ -408,8 +408,8 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 133860
-    sha256: c82963311b85f383f7372ea65c40884809f0c9de0e5ce2c20818c316c52afb3c
+    bytes: 66437
+    sha256: 85f4a315f9708fc83193715b91edfc5f3a1627caf7ba40c638536640fc4aa455
     columns:
     - etymology_links
     - etymology_templates.name
@@ -417,12 +417,6 @@ tables:
     - etymology_templates.args.2
     - etymology_templates.args.3
     - etymology_templates.args.4
-    - etymology_templates.args.5
-    - etymology_templates.args.6
-    - etymology_templates.args.etydate
-    - etymology_templates.args.id
-    - etymology_templates.args.nl
-    - etymology_templates.args.rfe
     - etymology_templates.args.text
     - etymology_templates.args.tree
     - etymology_text
@@ -437,24 +431,13 @@ tables:
     - senses.glosses
     - senses.tags
     - senses.id
-    - senses.derived.word
-    - senses.derived.tags
     - senses.categories.name
     - senses.categories.kind
-    - senses.categories.parents
     - senses.categories.source
     - senses.categories.orig
     - senses.categories.langcode
     - senses.categories._dis
-    - senses.topics
-    - senses.qualifier
-    - senses.related.word
-    - senses.related.tags
     - senses.form_of.word
-    - senses.form_of.extra
-    - senses.alt_of.word
-    - senses.alt_of.extra
-    - senses.raw_tags
     - word
     - dataset
   kaikki_plwiktionary/sample_records.tsv:

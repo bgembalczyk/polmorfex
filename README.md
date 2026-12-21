@@ -165,9 +165,13 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   usuwane z tabeli aktywnej (`dropped_sparse_columns` w `SUMMARY.yaml`).
   W CCPL ta sama reguła obejmuje wszystkie cztery kolumny `segments.*`,
   aby tymczasowo odłożyć scalone formy czasowników wraz z ich segmentami,
-  a w `kaikki_enwiktionary` także `categories.name`, górnopoziomowe
-  `derived.*` i `related.*`, wszystkie `head_templates.args.*` poza `1`
-  i `2` oraz wszystkie `inflection_templates.args.*`.
+  a w `kaikki_enwiktionary` także `categories.name`, górnopoziomowe i
+  znaczeniowe `derived.*`/`related.*`, `senses.alt_of.*`,
+  `etymology_templates.args.*` poza `1`–`4`/`text`/`tree`,
+  `head_templates.args.*` poza `1` i `2`, wszystkie
+  `inflection_templates.args.*`, `forms.raw_tags` oraz
+  `senses.categories.parents`, `senses.topics`, `senses.qualifier`,
+  `senses.form_of.extra`, `senses.raw_tags` i `senses.senseid`.
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
   (`normalize-sources`, alias `stage00c`): osobny `entries.parquet` dla
   każdego źródła, przed scalaniem i filtrowaniem słów. Zachowuje formę,

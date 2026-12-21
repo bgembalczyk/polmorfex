@@ -232,35 +232,35 @@ def test_english_kaikki_keeps_derivatives_apart(tmp_path: Path) -> None:
 def test_english_kaikki_links_derivatives_and_variants(
     tmp_path: Path,
 ) -> None:
-    """Word lists of entry senses name derivation and variant relations.
+    """Word lists of entry and senses name derivation and variants.
 
-    Top-level ``derived``/``related`` rows are deferred in Stage 00b,
-    and synonymy, antonymy, hypernymy and hyponymy are omitted.
+    Rows with ``derived``, ``related`` or ``senses.alt_of`` are
+    deferred in Stage 00b, so this tests the direct reader.
     """
     entry = {
         "word": "kot",
         "pos": "noun",
-        "senses": [
-            {
-                "alt_of": [{"word": "kotek"}],
-                "derived": [{"word": "kotka"}],
-            }
-        ],
+        "senses": [{"alt_of": [{"word": "kotek"}]}],
+        "derived": [{"word": "kotka"}],
     }
     path = tmp_path / "k.jsonl.gz"
     with gzip.open(path, "wt", encoding="utf-8") as handle:
         handle.write(f"{json.dumps(entry)}\n")
     reader = get_reader("kaikki_enwiktionary")
-    assert assert_staged(reader((path,)), tmp_path) == [
-        Entry(
+    entries = list(reader((path,)).read())
+    assert [
+        (entry.form, entry.lemma, entry.pos, entry.links) for entry in entries
+    ] == [
+        (
             "kot",
             "kot",
             "N",
-            links=(
+            (
                 ("kotka", "kot", "derivation"),
                 ("kot", "kotek", "variant"),
             ),
         ),
+        ("kotka", "", "", ()),
     ]
 
 

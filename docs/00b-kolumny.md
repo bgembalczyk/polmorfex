@@ -563,21 +563,21 @@ jak w `kaikki_enwiktionary`.
 
 ### kaikki_enwiktionary (`kaikki_enwiktionary/records.tsv`, 200 176 wierszy)
 
-Polskie hasła angielskiego Wikisłownika. Aktywna tabela ma 46 kolumn i
-93 385 wierszy; 106 791 wierszy trafia do
+Polskie hasła angielskiego Wikisłownika. Aktywna tabela ma 29 kolumn i
+70 517 wierszy; 129 659 wierszy trafia do
 `deferred/kaikki_enwiktionary/records.tsv` (537 z powodu list
 wieloelementowych `head_templates.*`/`inflection_templates.*` oraz
-106 254 z powodu niepustych kolumn z `dropped_sparse_columns`). Wiersze
+129 122 z powodu niepustych kolumn z `dropped_sparse_columns`). Wiersze
 w `deferred/` zachowują oryginalne kolumny przed rozpakowaniem list i
 obiektów (w tym `categories.name`, `derived.*`, `related.*`,
-`head_templates.args` i `inflection_templates.args`). W aktywnej tabeli
-zostają tylko `head_templates.args.1` i `head_templates.args.2` (dla
-`inflection_templates.args` aktywna lista kluczy jest pusta, a wiersze
-z pustym `{}` odtwarzają obiekt bezstratnie), zaś `categories.name`,
-górnopoziomowe `derived.*` i `related.*`, pozostałe 53 klucze
-`head_templates.args.*`, wszystkie 70 kluczy `inflection_templates.args.*`
-oraz kolumny o >99% wynullowaniu występują wyłącznie w `deferred/`.
-Aktywna tabela nie zawiera żadnej kolumny z obiektami JSON.
+`head_templates.args`, `inflection_templates.args`, wszystkie klucze
+`etymology_templates.args.*` i odkładane kolumny `senses.*`). W
+aktywnej tabeli zostają m.in. `etymology_templates.args` (`1`–`4`,
+`text`, `tree`), `head_templates.args.1` i `head_templates.args.2`
+(dla `inflection_templates.args` aktywna lista kluczy jest pusta, a
+wiersze z pustym `{}` odtwarzają obiekt bezstratnie), zaś pozostałe
+odkładane kolumny występują wyłącznie w `deferred/`. Aktywna tabela
+nie zawiera żadnej kolumny z obiektami JSON.
 
 Nie są zachowane: `lang` (zawsze `Polish`), `lang_code` (zawsze `pl`),
 `wikipedia`, `meronyms`, `coordinate_terms`, `descendants`,
@@ -615,7 +615,7 @@ gdyby obiekt miał klucz bez kolumny lub jawną wartość `null`.
 | --- | --- | --- |
 | `etymology_links` | JSON, lista list tekstów | Odnośniki z etymologii (pary tekst i cel). |
 | `etymology_templates.name` | JSON, lista tekstów | Nazwa szablonu etymologii, np. `ety`, `yesno`, `m-g`. Ma je każdy z 202 890 obiektów. Komórka pusta (brak listy) w ok. 55% wierszy. Przykład elementu: `"ety"`. |
-| `etymology_templates.args.*` | JSON, lista (tekst lub `null`) | 12 aktywnych kluczy argumentów szablonów etymologii (`1`…`6`, `etydate`, `id`, `nl`, `rfe`, `text`, `tree`); pozostałe 105 kluczy (>99% pustych) tylko w `deferred/`. |
+| `etymology_templates.args.*` | JSON, lista (tekst lub `null`) | 6 aktywnych kluczy argumentów szablonów etymologii (`1`–`4`, `text`, `tree`); pozostałe 111 kluczy tylko w `deferred/`. |
 | `etymology_text` | JSON, tekst | Etymologia jako tekst. Puste w ok. 52%. |
 | `forms.form` | JSON, lista tekstów | Forma hasła; wiersze techniczne mają w tym miejscu `no-table-tags` lub nazwę szablonu odmiany (np. `pl-decl-noun-f`). Ma je każdy z 2 684 405 obiektów. Komórka pusta (brak listy) w ok. 51% wierszy. Przykład elementu: `"no-table-tags"`. |
 | `forms.source` | JSON, lista (tekst lub `null`) | Skąd pochodzi forma: `declension` (odmiana rzeczownika), `conjugation` (koniugacja) lub `inflection`. Ma je 2 618 374 z 2 684 405 obiektów. Komórka pusta (brak listy) w ok. 51% wierszy. Przykład elementu: `"declension"`. |
@@ -626,21 +626,18 @@ gdyby obiekt miał klucz bez kolumny lub jawną wartość `null`.
 | `pos` | JSON, tekst | Część mowy: `noun`, `verb`, `name`, `adj` i inne (ok. 20 wartości). |
 | `senses.glosses` | JSON, lista (lista tekstów lub `null`) | Definicje znaczenia po angielsku; jeden element to lista z definicją. Ma je 267 927 z 267 966 obiektów. Przykład elementu: `["perquisite, free gift"]`. |
 | `senses.tags` | JSON, lista (lista tekstów lub `null`) | Cechy znaczenia po angielsku, np. `feminine`, `masculine`, `person`, `inanimate`. Ma je 259 153 z 267 966 obiektów. Przykład elementu: `["inanimate", "masculine"]`. |
-| `senses.id`, `senses.topics`, `senses.qualifier` | JSON, lista | Identyfikatory, tematy i kwalifikatory znaczeń. |
-| `senses.derived.*` | JSON, lista (lista wartości lub `null`) | 2 aktywne kolumny kluczy wyrazów pochodnych znaczenia (`word`, `tags`); pozostałe (`sense`, `roman`, `_dis1`) tylko w `deferred/`. |
-| `senses.categories.*` | JSON, lista (lista wartości lub `null`) | 7 kolumn kluczy kategorii znaczenia (`name`, `kind`, `parents`, `source`, `orig`, `langcode`, `_dis`; zachowują rozróżnienie `null` vs `[]`). |
-| `senses.related.*` | JSON, lista (lista wartości lub `null`) | 2 aktywne kolumny kluczy wyrazów pokrewnych znaczenia (`word`, `tags`); pozostałe (`sense`, `topics`, `source`, `english`, `translation`, `roman`, `_dis1`) tylko w `deferred/`. |
-| `senses.form_of.*` | JSON, lista (lista wartości lub `null`) | 2 kolumny kluczy (`word`, `extra`) odesłań do hasła bazowego w znaczeniu. |
-| `senses.alt_of.*` | JSON, lista (lista wartości lub `null`) | 2 kolumny kluczy (`word`, `extra`) odesłań do wariantu w znaczeniu. |
-| `senses.raw_tags` | JSON, lista (lista tekstów lub `null`) | Kwalifikatory znaczenia w brzmieniu ze strony, np. `with się`, `of people`. Ma je 12 973 z 267 966 obiektów. Przykład elementu: `["used in descriptions"]`. |
+| `senses.id` | JSON, lista (tekst lub `null`) | Identyfikatory znaczeń. |
+| `senses.categories.*` | JSON, lista (lista wartości lub `null`) | 6 aktywnych kolumn kluczy kategorii znaczenia (`name`, `kind`, `source`, `orig`, `langcode`, `_dis`; `parents` tylko w `deferred/`). |
+| `senses.form_of.word` | JSON, lista (lista tekstów lub `null`) | Hasła bazowe w odesłaniach znaczenia (`senses.form_of.extra` tylko w `deferred/`). |
 | `word` | JSON, tekst | Hasło. |
 | `dataset` | tekst | `kaikki_enwiktionary`. |
 
 Wyłącznie w tabeli `deferred/kaikki_enwiktionary/records.tsv` występują
-dodatkowo: `categories.name`, `derived.tags`, `derived.word`,
-`derived.sense`, `related.tags`, `related.word`, `related.sense`,
-oryginalne `head_templates.args` (w tym wszystkie 53 odkładane klucze
-poza `1` i `2`), oryginalne `inflection_templates.args` (wszystkie 70
-kluczy), `forms.raw_tags`, `senses.senseid` oraz pozostałe rzadkie
-kolumny `etymology_templates.args.*`, `senses.derived.*` i
-`senses.related.*`.
+dodatkowo: `categories.name`, `derived.*`, `related.*`, 111 kluczy
+`etymology_templates.args.*` (poza `1`–`4`, `text`, `tree`),
+`forms.raw_tags`, oryginalne `head_templates.args` (w tym 53 odkładane
+klucze poza `1` i `2`), oryginalne `inflection_templates.args`
+(wszystkie 70 kluczy) oraz `senses.derived.*`,
+`senses.categories.parents`, `senses.topics`, `senses.qualifier`,
+`senses.related.*`, `senses.form_of.extra`, `senses.alt_of.*`,
+`senses.raw_tags` i `senses.senseid`.
