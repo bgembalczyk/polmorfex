@@ -370,33 +370,6 @@ def merge_rejected(
     return rejected
 
 
-def word_relations_result(
-    written: WrittenRelationTables,
-    run: RunSummary,
-) -> WordRelationsResult:
-    """Collect the table handles and the run summary into a result."""
-    return WordRelationsResult(
-        inflections=written.inflections[0],
-        proper_name_inflections=written.proper_name_inflections[0],
-        identity_forms=written.identity_forms[0],
-        derivations=written.derivations[0],
-        ambiguous=written.ambiguous[0],
-        linguistic_morphemes=written.linguistic_morphemes[0],
-        linguistic_pos=written.linguistic_pos[0],
-        linguistic_multi_lemma=written.linguistic_multi_lemma[0],
-        deferred_proper_names=written.deferred_proper_names[0],
-        deferred_archaic=written.deferred_archaic[0],
-        deferred_dialect=written.deferred_dialect[0],
-        deferred_rare=written.deferred_rare[0],
-        deferred_polimorf_conflicts=written.deferred_polimorf_conflicts[0],
-        summary_path=run.summary_path,
-        removed_by_rule=run.removed_by_rule,
-        relations=run.relations,
-        elapsed_seconds=run.elapsed_seconds,
-        workers=run.workers,
-    )
-
-
 def columns_for_source(source_id: str) -> tuple[str, ...]:
     """Return the minimal Stage 00c columns needed for ``source_id``."""
     cols: list[str] = []
@@ -762,7 +735,7 @@ def build_word_relations(
         rule_summaries,
         (wfn_summary, relations),
     )
-    return word_relations_result(
+    return WordRelationsResult.from_run(
         written,
         RunSummary.from_run(
             summary_path,

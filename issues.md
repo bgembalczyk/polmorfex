@@ -2629,8 +2629,10 @@ Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relat
 
 ### REF-73 — `WordRelationsResult`
 
-- [ ] Rozszerzyć klasę `WordRelationsResult` w
-  `src/polmorfex/pipeline/word_relations/dataclasses.py`.
+- [x] Rozszerzyć klasę `WordRelationsResult` w
+  `src/polmorfex/pipeline/word_relations/dataclasses.py`
+  (`from_run`; `build_word_relations` przepięte na fabrykę,
+  funkcja `word_relations_result` usunięta).
 
 Zależności — REF-72, REF-71.
 
