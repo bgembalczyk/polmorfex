@@ -15,7 +15,6 @@ from polmorfex.pipeline.morph_inventory.dataclasses import (
 )
 from polmorfex.pipeline.morph_inventory.functions import (
     build_morph_inventory,
-    classify_propagated,
     clean_tags,
     find_seen_deriv_in_infl,
     iter_adverbs,
@@ -27,7 +26,6 @@ from polmorfex.pipeline.morph_inventory.functions import (
     load_base_lemma_masks,
     load_deriv_meta,
     load_identity_meta,
-    lookup_pos,
     merge_word_streams,
     read_split_map,
     stream_word_morphs,
@@ -45,7 +43,6 @@ __all__ = [
     "MorphInventoryResult",
     "UpstreamContext",
     "build_morph_inventory",
-    "classify_propagated",
     "clean_tags",
     "find_seen_deriv_in_infl",
     "iter_adverbs",
@@ -57,7 +54,6 @@ __all__ = [
     "load_base_lemma_masks",
     "load_deriv_meta",
     "load_identity_meta",
-    "lookup_pos",
     "merge_word_streams",
     "read_split_map",
     "stream_word_morphs",

@@ -338,48 +338,6 @@ def iter_relation_infl_meta(
         yield (row[0], row[1]), (mask, freq, tags)
 
 
-def lookup_pos(
-    word: str,
-    base_lemma: str,
-    ctx: UpstreamContext,
-) -> str:
-    """Return the part of speech of ``base_lemma`` from the context."""
-    target = word if word == base_lemma else base_lemma
-    id_pos = ctx.identity_meta.get(target, EMPTY_ID)[1]
-    return id_pos or ctx.word_target_pos.get(target, "")
-
-
-def classify_propagated(
-    clipped: list[MorphPiece],
-    lemma: str,
-    ctx: UpstreamContext,
-) -> str:
-    """Return the analysis source of a propagated inflection."""
-    if len(clipped) <= 1:
-        return "03d_inflection"
-    if lemma in ctx.compounds and any(
-        piece.role == "interfix" for piece in clipped
-    ):
-        return "03d_propagated_compound"
-    has_prefix = any(piece.role == "prefix" for piece in clipped)
-    has_suffix = any(piece.role == "suffix" for piece in clipped)
-    if has_prefix and has_suffix:
-        return "03d_propagated_prefix_suffix"
-    if has_prefix:
-        return "03d_propagated_prefix"
-    return "03d_propagated_suffix"
-
-
-def check_lemma(
-    row: InflSegRow, ctx: UpstreamContext, *, proper: bool
-) -> None:
-    """Count the rows of lemmas that Stage 03a does not list."""
-    if not proper and row.lemma not in ctx.base_lemma_masks:
-        ctx.audit.note("lemma_not_in_base_lemmas", row.lemma)
-    if row.word == row.lemma and row.word not in ctx.identity_meta:
-        ctx.audit.note("missing_identity_form", row.word)
-
-
 def iter_inflection_stream(
     word_relations_dir: Path,
     inflections_seg_dir: Path,
@@ -419,7 +377,7 @@ def iter_inflection_stream(
     for row in rows:
         is_citation = row.word == row.lemma
         facts: list[int] = []
-        check_lemma(row, ctx, proper=proper)
+        ctx.check_lemma(row, proper=proper)
         if is_citation:
             id_mask, _, freq, tags = ctx.identity_meta.get(row.word, EMPTY_ID)
             if id_mask:
@@ -453,7 +411,7 @@ def iter_inflection_stream(
             pieces=pieces,
             analysis_source=analysis_source,
             is_citation=is_citation,
-            pos="proper" if proper else lookup_pos(row.word, row.lemma, ctx),
+            pos="proper" if proper else ctx.lookup_pos(row.word, row.lemma),
             source_mask=mask,
             nkjp1m_freq=freq,
             tags=tags,
@@ -580,7 +538,7 @@ def iter_deriv_and_compound_only(
             pieces=pieces,
             analysis_source=analysis_source,
             is_citation=True,
-            pos=lookup_pos(word, word, ctx),
+            pos=ctx.lookup_pos(word, word),
             source_mask=mask,
             nkjp1m_freq=freq,
             tags=tags,

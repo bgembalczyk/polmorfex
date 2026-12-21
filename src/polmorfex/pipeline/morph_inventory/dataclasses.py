@@ -18,6 +18,7 @@ from polmorfex.core.paths import (
 from polmorfex.pipeline.morph_inventory.constants import (
     DEFAULT_STEM_SAMPLE_MODULUS,
     DEFAULT_WORD_SAMPLE_MODULUS,
+    EMPTY_ID,
     EXAMPLE_LIMIT,
 )
 from polmorfex.pipeline.morph_stats import MorphPiece, clip_spans
@@ -84,17 +85,10 @@ class InflSegRow:
     ) -> tuple[tuple[MorphPiece, ...], str]:
         """Build this row's morph pieces and the analysis source.
 
-        Uses the current context helpers (``clip_spans`` and
-        ``classify_propagated``); migrating those is a separate
-        issue. Keeps proper-name pieces and the propagated,
-        clipped ranges.
+        Uses the ``clip_spans`` helper and the context's
+        ``classify_propagated`` method. Keeps proper-name pieces
+        and the propagated, clipped ranges.
         """
-        # Local import: the stage functions import this module at
-        # module level, so a top-level import would be circular.
-        from polmorfex.pipeline.morph_inventory.functions import (  # noqa: PLC0415
-            classify_propagated,
-        )
-
         pieces: list[MorphPiece] = []
         if self.prefix:
             pieces.append(
@@ -109,7 +103,7 @@ class InflSegRow:
             spans = ctx.lemma_spans.get(self.lemma)
             if spans is not None:
                 clipped = clip_spans(self.stem, spans, propagated=True)
-                analysis_source = classify_propagated(clipped, self.lemma, ctx)
+                analysis_source = ctx.classify_propagated(clipped, self.lemma)
                 pieces.extend(clipped)
             else:
                 pieces.append(MorphPiece(morph=self.stem, role="stem"))
@@ -251,3 +245,34 @@ class UpstreamContext:
             cut_masks=cut_masks,
             audit=audit,
         )
+
+    def lookup_pos(self, word: str, base_lemma: str) -> str:
+        """Return the part of speech of ``base_lemma``."""
+        target = word if word == base_lemma else base_lemma
+        id_pos = self.identity_meta.get(target, EMPTY_ID)[1]
+        return id_pos or self.word_target_pos.get(target, "")
+
+    def classify_propagated(
+        self, clipped: list[MorphPiece], lemma: str
+    ) -> str:
+        """Return the analysis source of a propagated inflection."""
+        if len(clipped) <= 1:
+            return "03d_inflection"
+        if lemma in self.compounds and any(
+            piece.role == "interfix" for piece in clipped
+        ):
+            return "03d_propagated_compound"
+        has_prefix = any(piece.role == "prefix" for piece in clipped)
+        has_suffix = any(piece.role == "suffix" for piece in clipped)
+        if has_prefix and has_suffix:
+            return "03d_propagated_prefix_suffix"
+        if has_prefix:
+            return "03d_propagated_prefix"
+        return "03d_propagated_suffix"
+
+    def check_lemma(self, row: InflSegRow, *, proper: bool) -> None:
+        """Count the rows of lemmas that Stage 03a does not list."""
+        if not proper and row.lemma not in self.base_lemma_masks:
+            self.audit.note("lemma_not_in_base_lemmas", row.lemma)
+        if row.word == row.lemma and row.word not in self.identity_meta:
+            self.audit.note("missing_identity_form", row.word)
