@@ -2971,8 +2971,17 @@ Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
 
 ### REF-136 — wspólne stałe przestrzeni nazw XML
 
-- [ ] Przenieść `XML_NS` oraz identyfikator `XML_ID` do
+- [x] Przenieść `XML_NS` oraz identyfikator `XML_ID` do
   `core/constants.py` i używać `XML_ID = f"{XML_NS}id"`.
+
+  Wykonane 2026-12-21: `XML_NS` i `XML_ID = f"{XML_NS}id"` przeniesione do
+  `core/constants.py`. Usunięto definicje z `raw_sources/constants.py`,
+  `lifted_tables/constants.py` (`KORBA_ATTRIBUTES` używa teraz `XML_ID`),
+  `word_extraction/constants.py` oraz `readers/lexical/constants.py`
+  (`XML_ID_ATTR` usunięty, `parsers.py` używa `XML_ID`). Pakiety
+  re-eksportują stałe z `core` przez `__init__.py`. Bramki:
+  `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest` —
+  bez błędów (406 testów).
 
 Obecne definicje są w `pipeline/raw_sources/constants.py`,
 `pipeline/lifted_tables/constants.py`, `pipeline/word_extraction.py`

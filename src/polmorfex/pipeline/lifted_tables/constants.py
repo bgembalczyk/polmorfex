@@ -1,5 +1,7 @@
 """Constants of the ``lifted_tables`` stage."""
 
+from polmorfex.core.constants import XML_ID
+
 SEPARATOR = "."
 GROUP_SEPARATOR = "||"
 FEATURE_SEPARATOR = "|"
@@ -12,10 +14,9 @@ LABELLED_KEY = "labelled_columns"
 LABEL_VALUES = ("text", "html")
 ESCAPED_KEY = "escaped_columns"
 
-XML_NS = "{http://www.w3.org/XML/1998/namespace}"
 NKJP_NS = "{http://www.nkjp.pl/ns/1.0}"
 KORBA_ATTRIBUTES = (
-    f"{XML_NS}id",
+    XML_ID,
     "corresp",
     f"{NKJP_NS}nps",
     f"{NKJP_NS}rejected",

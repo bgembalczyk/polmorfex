@@ -23,7 +23,6 @@ HEADERLESS = {
     "sgjp": MORFEUSZ_COLUMNS,
     "polimorf": MORFEUSZ_COLUMNS,
 }
-XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 # Sources whose files are the splits of one dataset: they are exported
 # as a single table with a ``split`` column.
 SPLIT_SOURCES = frozenset({"nkjp1m", "polish_youth_slang_classification"})

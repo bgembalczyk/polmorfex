@@ -32,7 +32,6 @@ from polmorfex.readers.lexical.constants import (
     UW_ORIGINS,
     WFN_MEMBER,
     WFN_PARENT,
-    XML_ID_ATTR,
 )
 from polmorfex.readers.lexical.functions import (
     affix_kind,
@@ -142,7 +141,6 @@ __all__ = [
     "UW_ORIGINS",
     "WFN_MEMBER",
     "WFN_PARENT",
-    "XML_ID_ATTR",
     "BanPlVulgarismsReader",
     "CcplReader",
     "ItEnglishBorrowingsReader",

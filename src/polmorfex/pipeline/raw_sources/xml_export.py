@@ -5,10 +5,10 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from polmorfex.core.constants import XML_ID
 from polmorfex.pipeline.raw_sources.constants import (
     LEXICON_DEPTH,
     LEXICON_RECORD_DEPTH,
-    XML_ID,
 )
 
 if TYPE_CHECKING:

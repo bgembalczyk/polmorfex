@@ -155,5 +155,4 @@ UPOS = {
 }
 COMMON_NAME = "nazwa_pospolita"
 TEI_NS = "{http://www.tei-c.org/ns/1.0}"
-XML_ID_ATTR = "{http://www.w3.org/XML/1998/namespace}id"
 KORBA_MORPH_SUFFIX = "ann_morphosyntax.xml"

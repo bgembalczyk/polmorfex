@@ -35,6 +35,7 @@ refused. ``describe`` gives what Stage 00c needs to
 join the columns back, innermost first.
 """
 
+from polmorfex.core.constants import XML_NS
 from polmorfex.pipeline.lifted_tables.constants import (
     ESCAPED_KEY,
     FEATURE_SEPARATOR,
@@ -50,7 +51,6 @@ from polmorfex.pipeline.lifted_tables.constants import (
     OBSERVATORIUM_SKIP,
     SEPARATOR,
     UD_FEATURES,
-    XML_NS,
 )
 from polmorfex.pipeline.lifted_tables.functions import (
     escape,

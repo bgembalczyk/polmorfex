@@ -1,4 +1,4 @@
-"""Constants shared by several ``polmorfex.core`` packages."""
+"""Constants shared by several ``polmorfex`` packages."""
 
 # Placeholder of a table cell that has no value.
 EMPTY_CELL = "-"
@@ -15,3 +15,8 @@ MAX_SAMPLE_BYTES = 300_000
 # in ``MAX_SAMPLE_ROWS`` rows without thinning.
 SAMPLE_MODULUS = 16384
 DEFAULT_SAMPLE_MODULUS = SAMPLE_MODULUS
+
+# Namespace of the XML attribute names and the identifier attribute in
+# it, as ``ElementTree`` spells them in attribute keys.
+XML_NS = "{http://www.w3.org/XML/1998/namespace}"
+XML_ID = f"{XML_NS}id"
