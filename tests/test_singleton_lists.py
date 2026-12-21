@@ -9,6 +9,7 @@ from polmorfex.core.io import dump_yaml, load_yaml
 from polmorfex.pipeline.ccpl_table import SEGMENT_COLUMNS, build_token
 from polmorfex.pipeline.form_cleanup import (
     DEFERRED_FORMS_KEY,
+    DICTIONARY_COLUMNS_KEY,
     ERROR_FORM_REASON,
     FORM_DEFERRAL_RULES,
     ORPHANED_HEADER_REASON,
@@ -2387,3 +2388,114 @@ def test_stage00b_kaikki_en_defers_error_forms_to_separate_table(
         {"form": fm, "source": src, "tags": tgs}
         for fm, src, tgs in zip(rebuilt_f, rebuilt_s, rebuilt_t, strict=True)
     ] == records[0]["forms"]
+
+
+def test_stage00b_kaikki_en_normalizes_forms_tags_dictionary(
+    tmp_path: Path,
+) -> None:
+    """Replace repeated ``forms.tags`` with schema IDs and restore."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+    sense = {
+        "glosses": ["word"],
+        "tags": ["masculine"],
+        "id": "en-w-1",
+        "categories": [{"name": "Polish nouns"}],
+    }
+    records: list[dict[str, Any]] = [
+        {
+            "word": "kot",
+            "pos": "noun",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-anml"}}],
+            "forms": [
+                {"form": "kota", "source": "declension", "tags": ["genitive"]},
+                {"form": "koty", "source": "declension", "tags": ["plural"]},
+            ],
+            "senses": [sense],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "pies",
+            "pos": "noun",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-anml"}}],
+            "forms": [
+                {"form": "psa", "source": "declension", "tags": ["genitive"]},
+                {"form": "psy", "source": "declension", "tags": ["plural"]},
+            ],
+            "senses": [sense],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "live",
+            "pos": "adv",
+            "head_templates": [{"name": "pl-adv", "args": {"1": "-"}}],
+            "forms": [
+                {"form": "lajw", "tags": ["alternative"]},
+            ],
+            "senses": [sense],
+            "dataset": "kaikki_enwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        records,
+        json_columns=["word", "pos", "head_templates", "forms", "senses"],
+    )
+    out = tmp_path / "00b"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
+    dict_meta = table[DICTIONARY_COLUMNS_KEY]["forms.tags"]
+    assert dict_meta["path"] == "kaikki_enwiktionary/forms_tags_schemas.tsv"
+    assert dict_meta["rows"] == TWO
+    assert dict_meta["key_column"] == "schema_id"
+    assert dict_meta["value_column"] == "forms.tags"
+    assert "forms.tags" not in table["json_columns"]
+
+    sample_summary = load_yaml(
+        (out / "sample_SUMMARY.yaml").read_text("utf-8")
+    )
+    assert (
+        "kaikki_enwiktionary/sample_forms_tags_schemas.tsv"
+        in sample_summary["tables"]
+    )
+
+    lines = (
+        (out / "kaikki_enwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    hdr = lines[0].split("\t")
+    rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
+    assert [r["forms.tags"] for r in rows] == ["1", "1", "2"]
+
+    schema_lines = (
+        (out / "kaikki_enwiktionary" / "forms_tags_schemas.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    assert schema_lines == [
+        "schema_id\tforms.tags",
+        '1\t[["genitive"],["plural"]]',
+        '2\t[["alternative"]]',
+    ]
+
+    # Stage 00c reconstructs original forms losslessly from dictionary.
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_enwiktionary",
+            summary["tables"]["kaikki_enwiktionary"],
+        ).records("records")
+    )
+    for rec, expected in zip(read_back, records, strict=True):
+        assert json.loads(rec.cells["forms"]) == expected["forms"]

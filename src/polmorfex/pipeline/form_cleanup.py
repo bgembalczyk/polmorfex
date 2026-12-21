@@ -8,14 +8,17 @@ lists and preserving inflection-table header context.
 
 import json
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
+from pathlib import Path
+from typing import TYPE_CHECKING, Any, cast
 
+from polmorfex.core.io import read_tsv_batches_arrow
 from polmorfex.pipeline.singleton_lists import json_text
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
 DEFERRED_FORMS_KEY = "deferred_forms_file"
+DICTIONARY_COLUMNS_KEY = "dictionary_columns"
 ERROR_FORM_REASON = "error_unrecognized_form"
 ORPHANED_HEADER_REASON = "orphaned_table_header"
 TABLE_HEADER_TAGS = frozenset({"table-tags", "inflection-template", "class"})
@@ -67,6 +70,90 @@ FORM_DEFERRAL_RULES: dict[str, FormDeferralRule] = {
         defer_tag="error-unrecognized-form",
     ),
 }
+
+
+@dataclass(frozen=True, slots=True)
+class DictionaryColumnSpec:
+    """Rule replacing repeated JSON cell values with dictionary IDs."""
+
+    column: str
+    table_name: str
+    key_column: str = "schema_id"
+
+
+DICTIONARY_COLUMNS: dict[str, tuple[DictionaryColumnSpec, ...]] = {
+    "kaikki_enwiktionary": (
+        DictionaryColumnSpec(
+            column="forms.tags",
+            table_name="forms_tags_schemas",
+        ),
+    ),
+}
+
+
+def dictionary_columns_for(
+    source: str, columns: Sequence[str]
+) -> tuple[DictionaryColumnSpec, ...]:
+    """Return dictionary-encoded column specs present in ``columns``."""
+    configured = DICTIONARY_COLUMNS.get(source, ())
+    if not configured:
+        return ()
+    present = set(columns)
+    return tuple(spec for spec in configured if spec.column in present)
+
+
+def resolve_dictionary_path(
+    table_path: Path, table_rel_path: str, dict_rel_path: str
+) -> Path:
+    """Resolve a dictionary TSV path relative to the Stage 00b root."""
+    depth = len(Path(table_rel_path).parts)
+    stage_root = table_path.parents[depth - 1]
+    return stage_root / dict_rel_path
+
+
+def load_column_dictionaries(
+    table_path: Path, summary: Mapping[str, Any]
+) -> dict[str, dict[str, str]]:
+    """Load all dictionary lookup tables referenced by ``summary``."""
+    raw_dicts: Mapping[str, Mapping[str, Any]] = summary.get(
+        DICTIONARY_COLUMNS_KEY, {}
+    )
+    if not raw_dicts:
+        return {}
+    table_rel = str(summary["path"])
+    loaded: dict[str, dict[str, str]] = {}
+    for column, meta in raw_dicts.items():
+        dict_path = resolve_dictionary_path(
+            table_path, table_rel, str(meta["path"])
+        )
+        key_col = str(meta["key_column"])
+        val_col = str(meta["value_column"])
+        lookup: dict[str, str] = {}
+        for batch in read_tsv_batches_arrow(dict_path, [key_col, val_col]):
+            keys = cast("list[str]", batch.column(key_col).to_pylist())
+            vals = cast("list[str]", batch.column(val_col).to_pylist())
+            lookup.update(zip(keys, vals, strict=True))
+        loaded[column] = lookup
+    return loaded
+
+
+def expand_dictionary_cells(
+    cells: Mapping[str, str],
+    dictionaries: Mapping[str, Mapping[str, str]],
+) -> dict[str, str]:
+    """Replace dictionary schema IDs in ``cells`` with full values."""
+    if not dictionaries:
+        return dict(cells)
+    updated = dict(cells)
+    for column, lookup in dictionaries.items():
+        schema_id = updated.get(column, "")
+        if not schema_id:
+            continue
+        if schema_id not in lookup:
+            msg = f"Unknown dictionary id {schema_id!r} for {column!r}"
+            raise KeyError(msg)
+        updated[column] = lookup[schema_id]
+    return updated
 
 
 @dataclass(frozen=True, slots=True)

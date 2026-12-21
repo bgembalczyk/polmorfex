@@ -23,8 +23,11 @@ from polmorfex.pipeline.form_cleanup import (
     DEFERRED_FORM_COLUMNS,
     DEFERRED_FORM_JSON_COLUMNS,
     DEFERRED_FORMS_KEY,
+    DICTIONARY_COLUMNS_KEY,
     DeferredFormRow,
+    DictionaryColumnSpec,
     FormDeferralRule,
+    dictionary_columns_for,
     form_deferral_rule_for,
     split_deferred_forms,
 )
@@ -246,6 +249,20 @@ def deferred_forms_summary(
     return entry
 
 
+def dictionary_summary(
+    root: Path,
+    writer: SampledTsvWriter,
+    spec: DictionaryColumnSpec,
+) -> dict[str, Any]:
+    """Return the summary dictionary of a lookup-dictionary table."""
+    entry = writer.summary(root)
+    entry["columns"] = [spec.key_column, spec.column]
+    entry["json_columns"] = [spec.column]
+    entry["key_column"] = spec.key_column
+    entry["value_column"] = spec.column
+    return entry
+
+
 @dataclass(slots=True)
 class TableWriters:
     """Active and deferred TSV writers for one Stage 00b table."""
@@ -264,6 +281,7 @@ class TableWriters:
     filtered_values: dict[str, frozenset[str]]
     uniform_lists: tuple[str, ...]
     form_deferral: FormDeferralRule | None
+    dictionary_specs: tuple[DictionaryColumnSpec, ...]
     split: TableSplit | None
     public: bool
     active: dict[str, SampledTsvWriter]
@@ -273,6 +291,8 @@ class TableWriters:
     deferred_forms: dict[str, SampledTsvWriter]
     deferred_forms_reasons: dict[str, dict[str, int]]
     deferred_forms_rows: dict[str, int]
+    dict_writers: dict[tuple[str, str], SampledTsvWriter]
+    dict_ids: dict[tuple[str, str], dict[str, str]]
 
     def _prepare_row(
         self, row: dict[str, str]
@@ -390,6 +410,10 @@ class TableWriters:
                 )
         if self.uniform_lists:
             processed = collapse_uniform_row(processed, self.uniform_lists)
+        if self.dictionary_specs:
+            processed = self._encode_dictionaries(
+                stack, active_part, active_target, processed, set(part_cols)
+            )
         values = tuple(processed[column] for column in part_cols)
         writer.write_public(
             values,
@@ -397,6 +421,46 @@ class TableWriters:
             sampled=sampled,
             key=word,
         )
+
+    def _encode_dictionaries(
+        self,
+        stack: ExitStack,
+        part: str,
+        active_target: Path,
+        row: dict[str, str],
+        part_cols: set[str],
+    ) -> dict[str, str]:
+        """Replace dictionary-encoded cells with stable schema IDs."""
+        updated = dict(row)
+        for spec in self.dictionary_specs:
+            if spec.column not in part_cols:
+                continue
+            val = updated.get(spec.column, "")
+            if not val:
+                continue
+            key = (part, spec.column)
+            mapping = self.dict_ids.setdefault(key, {})
+            schema_id = mapping.get(val)
+            if schema_id is None:
+                schema_id = str(len(mapping) + 1)
+                mapping[val] = schema_id
+                if key not in self.dict_writers:
+                    dict_target = active_target.with_name(
+                        f"{spec.table_name}{TSV_SUFFIX}"
+                    )
+                    self.dict_writers[key] = open_writer(
+                        stack, dict_target, [spec.key_column, spec.column]
+                    )
+                dict_writer = self.dict_writers[key]
+                pair = (schema_id, val)
+                dict_writer.write_public(
+                    pair,
+                    self._public_row(dict_writer, pair),
+                    sampled=True,
+                    key=schema_id,
+                )
+            updated[spec.column] = schema_id
+        return updated
 
     def _deferred_forms_writer(
         self,
@@ -473,9 +537,14 @@ class TableWriters:
         lifted_meta = filter_sparse_metadata(
             base_lifted, (*omitted, *dead_objs)
         )
+        part_dict_cols = tuple(
+            spec.column
+            for spec in self.dictionary_specs
+            if (part, spec.column) in self.dict_writers
+        )
         active_json = drop_columns(
             expand_columns(self.json_columns, self.unwrapped_objs),
-            (*omitted, *self.constants),
+            (*omitted, *self.constants, *part_dict_cols),
         )
         active_unwrapped_objs = {
             name: keys
@@ -547,6 +616,15 @@ class TableWriters:
         part_uniform = [c for c in self.uniform_lists if c in part_cols_set]
         if part_uniform:
             summary[UNIFORM_LISTS_KEY] = part_uniform
+        part_dicts = {
+            spec.column: dictionary_summary(
+                self.root, self.dict_writers[(part, spec.column)], spec
+            )
+            for spec in self.dictionary_specs
+            if (part, spec.column) in self.dict_writers
+        }
+        if part_dicts:
+            summary[DICTIONARY_COLUMNS_KEY] = part_dicts
 
 
 def export_table(
@@ -585,6 +663,7 @@ def export_table(
     filtered_values = filtered_values_for(source, active_columns)
     uniform_lists = uniform_list_columns_for(source, active_columns)
     form_deferral = form_deferral_rule_for(source, active_columns)
+    dictionary_specs = dictionary_columns_for(source, active_columns)
     split = table_split_for(source, active_columns)
     merged = len(files) > 1
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
@@ -604,6 +683,7 @@ def export_table(
         filtered_values={k: frozenset(v) for k, v in filtered_values.items()},
         uniform_lists=uniform_lists,
         form_deferral=form_deferral,
+        dictionary_specs=dictionary_specs,
         split=split,
         public=public,
         active={},
@@ -613,6 +693,8 @@ def export_table(
         deferred_forms={},
         deferred_forms_reasons={},
         deferred_forms_rows={},
+        dict_writers={},
+        dict_ids={},
     )
     with ExitStack() as stack:
         for key, row in table_rows(raw, table, files, reshaped):

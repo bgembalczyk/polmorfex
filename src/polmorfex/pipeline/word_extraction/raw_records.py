@@ -4,6 +4,10 @@ import json
 from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import escape, read_tsv_batches_arrow, read_tsv_header
+from polmorfex.pipeline.form_cleanup import (
+    expand_dictionary_cells,
+    load_column_dictionaries,
+)
 from polmorfex.pipeline.lifted_tables import (
     join_cells,
     lifted_columns,
@@ -62,8 +66,14 @@ def _read_tsv_records(
     header = read_tsv_header(path)
     names = native_columns(summary)
     constants: dict[str, str] = summary.get(CONSTANT_COLUMNS_KEY, {})
+    dictionaries = load_column_dictionaries(path, summary)
     uniform_lists = tuple(summary.get(UNIFORM_LISTS_KEY, ()))
-    joined = bool(constants) or bool(uniform_lists) or names != header
+    joined = (
+        bool(constants)
+        or bool(dictionaries)
+        or bool(uniform_lists)
+        or names != header
+    )
     unwrapped = tuple(summary.get(UNWRAPPED_LISTS_KEY, ()))
     unwrapped_depths = summary.get(UNWRAPPED_LIST_DEPTHS_KEY, {})
     unwrapped_objs = summary.get(UNWRAPPED_OBJECTS_KEY, {})
@@ -81,6 +91,8 @@ def _read_tsv_records(
             cells = dict(zip(header, values, strict=True))
             if constants:
                 cells.update(constants)
+            if dictionaries:
+                cells = expand_dictionary_cells(cells, dictionaries)
             if unwrapped_objs:
                 cells = join_unwrapped_objects(
                     cells, unwrapped_objs, list_cols
