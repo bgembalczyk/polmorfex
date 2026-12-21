@@ -341,12 +341,14 @@ Pobieranie (`fetch`) jest osobną komendą. Granice zakresu są włączne;
 `00` oznacza grupę 00a–00c, a `03` grupę 03a–03d. Wznowienie korzysta
 z zapisanych wyników wymaganych etapów i sprawdza zgodność listy źródeł.
 
-Plik [pipeline.yaml](pipeline.yaml) określa domyślny wybór źródeł
-morfologicznych. `--config` pozwala wskazać inny plik z listą `sources`,
-a `--all-sources` włącza wszystkie manifesty. Ten sam wybór działa w `run`
-oraz w samodzielnych `raw-sources` i `normalize-sources` (domyślnie
-`pipeline.yaml`); `fetch` i `verify` biorą wszystkie źródła, dopóki nie
-podamy `--config` albo `--source`. Każde źródło ma wpis w rejestrze
+Domyślnie `run`, `raw-sources` i `normalize-sources` korzystają ze wszystkich
+zadeklarowanych źródeł poza wyłączonymi w `DISABLED_BY_DEFAULT`
+([`core/source_flags/`](src/polmorfex/core/source_flags/constants.py)); ten
+sam wybór oznacza jawna flaga `--all-sources`. Opcja `--config` pozwala
+wskazać plik z listą `sources` (np. [pipeline.yaml](pipeline.yaml) dla
+minimalnego podzbioru morfologicznego). Polecenia `fetch` i `verify` biorą
+wszystkie zadeklarowane źródła, dopóki nie podamy `--config` albo `--source`.
+Każde źródło ma wpis w rejestrze
 ([`core/source_flags/`](src/polmorfex/core/source_flags/constants.py)):
 jego możliwości (słowa, słowniki, lematy, fleksja, derywacja, relacje,
 granice morfów, frekwencje, listy afiksów), bit w maskach i zgodę na

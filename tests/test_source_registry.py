@@ -250,11 +250,13 @@ def test_cli_chooses_sources_the_same_way_for_every_command(
     config.write_text("sources:\n  - sgjp\n", encoding="utf-8")
     parser = build_parser()
     for command in ("raw-sources", "normalize-sources", "run"):
+        args = parser.parse_args([command])
+        assert args.config is None
+        assert chosen_sources(args) is None
         args = parser.parse_args([command, "--config", str(config)])
         assert chosen_sources(args) == frozenset({"sgjp"})
         args = parser.parse_args([command, "--all-sources"])
         assert chosen_sources(args) is None
-        assert parser.parse_args([command]).config == Path("pipeline.yaml")
     for command in ("fetch", "verify"):
         assert chosen_sources(parser.parse_args([command])) is None
         args = parser.parse_args([command, "--config", str(config)])

@@ -38,29 +38,25 @@ def data_dirs_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def selection_parser(default_config: Path | None) -> argparse.ArgumentParser:
+def selection_parser() -> argparse.ArgumentParser:
     """Return a parent parser that chooses the sources to use."""
     parser = argparse.ArgumentParser(add_help=False)
     group = parser.add_mutually_exclusive_group()
     group.add_argument(
         "--config",
         type=Path,
-        default=default_config,
-        help=(
-            "YAML source allowlist"
-            + (
-                f" (default: {default_config})."
-                if default_config is not None
-                else "."
-            )
-        ),
+        default=None,
+        help="YAML source allowlist overriding the default enabled sources.",
     )
     group.add_argument(
         "--all-sources",
         dest="config",
         action="store_const",
         const=None,
-        help=("Use every declared source except those disabled by default."),
+        help=(
+            "Use every declared source except those disabled by default "
+            "(default)."
+        ),
     )
     return parser
 

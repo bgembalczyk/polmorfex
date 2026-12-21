@@ -28,7 +28,7 @@ from polmorfex.cli.commands import (
     cmd_word_relations,
     cmd_words,
 )
-from polmorfex.cli.constants import DEFAULT_CONFIG, PATHS_NOTE
+from polmorfex.cli.constants import PATHS_NOTE
 from polmorfex.cli.types import positive_int
 from polmorfex.core.paths import (
     DEFAULT_BASE_LEMMAS_DIR,
@@ -55,7 +55,7 @@ def add_sync_commands(add_parser: AddParser) -> None:
         sync = add_parser(
             command,
             help=help_text,
-            parents=[data_dirs_parser(), selection_parser(None)],
+            parents=[data_dirs_parser(), selection_parser()],
             epilog=PATHS_NOTE,
         )
         sync.set_defaults(handler=cmd_sync)
@@ -84,7 +84,7 @@ def add_raw_sources_command(add_parser: AddParser) -> None:
         help="Export source-native records with all available fields.",
         parents=[
             parallel_stage_parser(DEFAULT_RAW_SOURCES_DIR),
-            selection_parser(DEFAULT_CONFIG),
+            selection_parser(),
         ],
         epilog=PATHS_NOTE,
     )
@@ -127,7 +127,7 @@ def add_normalize_sources_command(add_parser: AddParser) -> None:
             parallel_stage_parser(
                 DEFAULT_PARSED_SOURCES_DIR, with_downloads=False
             ),
-            selection_parser(DEFAULT_CONFIG),
+            selection_parser(),
         ],
         epilog=PATHS_NOTE,
     )
@@ -398,7 +398,7 @@ def add_run_command(add_parser: AddParser) -> None:
     run_cmd = add_parser(
         "run",
         help="Run an inclusive range of pipeline stages.",
-        parents=[data_dirs_parser(), selection_parser(DEFAULT_CONFIG)],
+        parents=[data_dirs_parser(), selection_parser()],
         epilog=PATHS_NOTE,
     )
     run_cmd.set_defaults(handler=cmd_run)
