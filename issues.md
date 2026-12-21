@@ -2534,8 +2534,11 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-68 — `QualifiedSplit`
 
-- [ ] Rozszerzyć klasę `QualifiedSplit` w
-  `src/polmorfex/pipeline/relation_partition/dataclasses.py`.
+- [x] Rozszerzyć klasę `QualifiedSplit` w
+  `src/polmorfex/pipeline/relation_partition/dataclasses.py`
+  (`resolve`; `resolve_qualified_multi_lemma` pozostaje
+  delegujący, `qualifier_bucket` przeniesiony do
+  `dataclasses.py`).
 
 - `resolve_qualified_multi_lemma` (`functions.py:268`)
   tworzy pięć kolekcji. Przenieść do fabryki

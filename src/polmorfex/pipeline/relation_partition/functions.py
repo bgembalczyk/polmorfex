@@ -244,19 +244,6 @@ def is_base_participle_gerund(meta: int) -> bool:
     return bool(meta & InflectionMeta.HAS_BASE_PARTICIPLE_GERUND)
 
 
-def qualifier_bucket(meta: int) -> str | None:
-    """Return the qualifier bucket of ``meta``, if any."""
-    if meta & InflectionMeta.HAS_UNQUALIFIED:
-        return None
-    if meta & InflectionMeta.HAS_QUAL_ARCHAIC:
-        return "archaic"
-    if meta & InflectionMeta.HAS_QUAL_DIALECT:
-        return "dialect"
-    if meta & InflectionMeta.HAS_QUAL_RARE:
-        return "rare"
-    return None
-
-
 def format_identity_pos(meta: int) -> str:
     """Format coarse SGJP/PoliMorf POS (or proper) for identity form."""
     if is_proper_name_only(meta):
@@ -270,43 +257,7 @@ def resolve_qualified_multi_lemma(
     meta_by_pair: dict[Pair, int],
 ) -> QualifiedSplit:
     """Defer archaic/dialect/rare pairs conflicting with modern ones."""
-    by_word = group_pairs_by_word(multi_lemma_infl)
-
-    promoted: dict[Pair, int] = {}
-    remaining: dict[Pair, int] = {}
-    buckets: dict[str, dict[Pair, int]] = {
-        "archaic": {},
-        "dialect": {},
-        "rare": {},
-    }
-
-    for entries in by_word.values():
-        unqualified: list[tuple[Pair, int]] = []
-        qualified: list[tuple[Pair, int, str]] = []
-        for pair, mask in entries:
-            bucket = qualifier_bucket(meta_by_pair.get(pair, 0))
-            if bucket is None:
-                unqualified.append((pair, mask))
-            else:
-                qualified.append((pair, mask, bucket))
-        if not unqualified or not qualified:
-            remaining.update(entries)
-            continue
-        for pair, mask, bucket in qualified:
-            buckets[bucket][pair] = mask
-        if len(unqualified) == 1:
-            pair, mask = unqualified[0]
-            promoted[pair] = mask
-        else:
-            remaining.update(unqualified)
-
-    return QualifiedSplit(
-        promoted=promoted,
-        remaining=remaining,
-        archaic=buckets["archaic"],
-        dialect=buckets["dialect"],
-        rare=buckets["rare"],
-    )
+    return QualifiedSplit.resolve(multi_lemma_infl, meta_by_pair)
 
 
 def resolve_source_conflicts(
@@ -534,7 +485,7 @@ def promote_multi_lemma_infl(
     )
     only_infl.update(promoted_infl)
 
-    qual = resolve_qualified_multi_lemma(multi_lemma_infl, meta_by_pair)
+    qual = QualifiedSplit.resolve(multi_lemma_infl, meta_by_pair)
     only_infl.update(qual.promoted)
     multi_lemma_infl = qual.remaining
 
