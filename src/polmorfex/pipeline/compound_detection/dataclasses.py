@@ -36,6 +36,7 @@ from polmorfex.pipeline.constants import (
 )
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
     from pathlib import Path
 
 # Local type aliases to avoid circular imports
@@ -246,6 +247,21 @@ class ChainConfig:
         )
 
 
+def build_chain_configs(
+    word_stems: frozenset[str],
+    o_stems: frozenset[str],
+    min_stem_length: int,
+    zero_interfix: Literal[True, False],
+) -> tuple[ChainConfig, ChainConfig]:
+    """Prepare the -o- config and the remaining-interfix config."""
+    return (
+        ChainConfig.for_o(word_stems, o_stems, min_stem_length),
+        ChainConfig.for_other_interfixes(
+            word_stems, min_stem_length, zero_interfix
+        ),
+    )
+
+
 @dataclass(frozen=True, slots=True)
 class CompoundDetectionOptions:
     """Paths and parameters for compound detection."""
@@ -442,6 +458,37 @@ class MorphologyData:
         if both_count or both_path.is_file():
             per_table[PREFIX_SUFFIX_TABLE] = both_count
         return pref_splits, suf_splits, per_table
+
+    def scan_words(
+        self,
+        ordered: Sequence[str],
+        configs: tuple[ChainConfig, ChainConfig],
+    ) -> CompoundRows:
+        """Find compound rows for every word, for both configs."""
+        # Local import: the stage functions import this module at
+        # module level, so a top-level import would be circular.
+        from polmorfex.pipeline.compound_detection.functions import (  # noqa: PLC0415
+            process_word_for_compounds,
+        )
+
+        compounds_o: list[str] = []
+        compounds_other: list[str] = []
+        for word in ordered:
+            boundaries = self.index.boundaries_for(word)
+            row_o, row_other = process_word_for_compounds(
+                word,
+                self.masks.get(word, 0),
+                boundaries,
+                configs,
+                self.suf_splits,
+            )
+            if row_o is not None:
+                compounds_o.append(row_o)
+            if row_other is not None:
+                compounds_other.append(row_other)
+        return CompoundRows(
+            compounds_o=compounds_o, compounds_other=compounds_other
+        )
 
 
 @dataclass(frozen=True, slots=True)

@@ -2,7 +2,7 @@
 
 import time
 from collections import defaultdict
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING
 
 from polmorfex.core.io import (
     TsvSampling,
@@ -35,6 +35,7 @@ from polmorfex.pipeline.compound_detection.dataclasses import (
     CompoundRows,
     MorphologyData,
     WordIndex,
+    build_chain_configs,
 )
 
 
@@ -104,21 +105,6 @@ def format_compound_row(word: str, match: Chain) -> str:
     )
 
 
-def build_chain_configs(
-    word_stems: frozenset[str],
-    o_stems: frozenset[str],
-    min_stem_length: int,
-    zero_interfix: Literal[True, False],
-) -> tuple[ChainConfig, ChainConfig]:
-    """Prepare the -o- config and the remaining-interfix config."""
-    return (
-        ChainConfig.for_o(word_stems, o_stems, min_stem_length),
-        ChainConfig.for_other_interfixes(
-            word_stems, min_stem_length, zero_interfix
-        ),
-    )
-
-
 def process_word_for_compounds(
     word: str,
     mask: int,
@@ -158,34 +144,6 @@ def o_combining_stems(
         if prefix.endswith(O_INTERFIX)
         and len(prefix) - 1 >= min_stem_length
         and prefix[:-1] in all_stems
-    )
-
-
-def scan_words(
-    ordered: Sequence[str],
-    masks: dict[str, int],
-    index: WordIndex,
-    configs: tuple[ChainConfig, ChainConfig],
-    suf_splits: dict[str, tuple[str, str]],
-) -> CompoundRows:
-    """Find compound rows for every word, for both configs."""
-    compounds_o: list[str] = []
-    compounds_other: list[str] = []
-    for word in ordered:
-        boundaries = index.boundaries_for(word)
-        row_o, row_other = process_word_for_compounds(
-            word,
-            masks.get(word, 0),
-            boundaries,
-            configs,
-            suf_splits,
-        )
-        if row_o is not None:
-            compounds_o.append(row_o)
-        if row_other is not None:
-            compounds_other.append(row_other)
-    return CompoundRows(
-        compounds_o=compounds_o, compounds_other=compounds_other
     )
 
 
@@ -274,9 +232,7 @@ def detect_compounds(
         opts.min_stem_length,
         opts.zero_interfix,
     )
-    rows = scan_words(
-        ordered, morph.masks, morph.index, configs, morph.suf_splits
-    )
+    rows = morph.scan_words(ordered, configs)
     tables = write_compound_tables(paths, opts, ordered, morph.masks, rows)
     summary = compound_summary(opts, morph, ordered, rows, tables)
     write_summary_yaml(paths.summary_path, summary)

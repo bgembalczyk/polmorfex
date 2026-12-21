@@ -37,7 +37,6 @@ from polmorfex.pipeline.compound_detection.functions import (
     o_combining_stems,
     read_prefix_suffix_splits,
     read_splits,
-    scan_words,
     write_compound_tables,
 )
 
@@ -61,6 +60,5 @@ __all__ = [
     "pick_longer",
     "read_prefix_suffix_splits",
     "read_splits",
-    "scan_words",
     "write_compound_tables",
 ]
