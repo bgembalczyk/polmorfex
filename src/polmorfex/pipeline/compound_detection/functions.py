@@ -14,14 +14,7 @@ from polmorfex.core.io import (
     write_summary_yaml,
     write_tsv_summary,
 )
-from polmorfex.core.morphology import (
-    INTERFIXES,
-    MORPH_SEPARATOR,
-    O_INTERFIX,
-    SplitReason,
-    split_prefix,
-    split_suffix,
-)
+from polmorfex.core.morphology import INTERFIXES, MORPH_SEPARATOR, O_INTERFIX
 from polmorfex.core.paths import (
     COMPOUNDS_DIRNAME,
     COMPOUNDS_O_FILENAME,
@@ -88,37 +81,7 @@ def expand_boundary_state(
     acc: BoundaryAcc,
 ) -> list[tuple[str, int, int]]:
     """Follow the known splits one step from ``state``."""
-    cur, off, end = state
-    next_states: list[tuple[str, int, int]] = []
-    if cur in index.pref_splits:
-        head, tail = index.pref_splits[cur]
-        new_off = off + len(head)
-        acc.pref_ends.add(new_off)
-        acc.pref_cuts.add(new_off)
-        next_states.append((tail, new_off, end))
-    if cur in index.suf_splits:
-        head, tail = index.suf_splits[cur]
-        cut_pos = off + len(head)
-        acc.suf_starts.add(cut_pos)
-        acc.suf_at[cut_pos].add(tail)
-        if head in index.known:
-            next_states.append((head, off, cut_pos))
-    for base, morph, atype in index.parents_02.get(cur, ()):
-        if atype == "prefix":
-            split = split_prefix(cur, base, morph)
-            if not isinstance(split, SplitReason):
-                new_off = off + split[0]
-                acc.pref_ends.add(new_off)
-                acc.pref_cuts.add(new_off)
-                next_states.append((base, new_off, end))
-        elif atype == "suffix":
-            split = split_suffix(cur, base, morph)
-            if not isinstance(split, SplitReason):
-                cut_pos = off + split[0]
-                acc.suf_starts.add(cut_pos)
-                acc.suf_at[cut_pos].add(morph)
-                next_states.append((base, off, off + len(base)))
-    return next_states
+    return acc.expand(state, index)
 
 
 def read_prefix_suffix_splits(
@@ -158,7 +121,7 @@ def collect_boundaries(word: str, index: WordIndex) -> Boundaries:
     queue: list[tuple[str, int, int]] = [initial]
     while queue:
         state = queue.pop()
-        for nxt in expand_boundary_state(state, index, acc):
+        for nxt in acc.expand(state, index):
             if nxt not in visited:
                 visited.add(nxt)
                 queue.append(nxt)

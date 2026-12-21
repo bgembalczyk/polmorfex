@@ -1878,8 +1878,9 @@ Analiza (stan `HEAD` po `1522e9d`):
 
 ### REF-35 — `BoundaryAcc`
 
-- [ ] Rozszerzyć klasę `BoundaryAcc` w
+- [x] Rozszerzyć klasę `BoundaryAcc` w
   `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
+  (`BoundaryAcc.expand`; `expand_boundary_state` deleguje do metody.)
 
 - `expand_boundary_state` (`functions.py:114`) dopisuje
   granice do czterech kolekcji akumulatora, odczytując indeks.
