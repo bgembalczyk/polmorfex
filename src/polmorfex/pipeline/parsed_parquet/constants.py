@@ -10,6 +10,14 @@ from polmorfex.readers import Entry
 PARQUET_FILENAME = "entries.parquet"
 KEY_COLUMNS = ("form_key", "lemma_key")
 PROVENANCE = ("source_table", "source_field")
+# The columns every table has; the others are there if a value is.
+REQUIRED = (
+    "form",
+    "token",
+    "form_key",
+    "sources",
+    *PROVENANCE,
+)
 ROW_GROUP_SIZE = 65_536
 READ_BATCH_SIZE = 16_384
 LINK = pa.struct(

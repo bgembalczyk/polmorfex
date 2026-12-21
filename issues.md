@@ -3918,7 +3918,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-131 — `parsed_parquet/reading.py`
 
-- [ ] Wydzielić czytanie (`parsed_parquet.py:125-223`) do
+- [x] Wydzielić czytanie (`parsed_parquet.py:125-223`) do
   `src/polmorfex/pipeline/parsed_parquet/reading.py`.
 
 Zależności — REF-130.
