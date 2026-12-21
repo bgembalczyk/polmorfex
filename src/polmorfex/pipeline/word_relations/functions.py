@@ -72,6 +72,7 @@ from polmorfex.pipeline.relations import dump as dump_relations
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
 
+    from polmorfex.core.types import Inflection
     from polmorfex.pipeline.relations import Relations
     from polmorfex.pipeline.types import (
         ArrowList,
@@ -389,7 +390,7 @@ def columns_for_source(source_id: str) -> tuple[str, ...]:
 
 def record_inflection_row(
     form: str,
-    inflection: tuple[tuple[str, ...], int, str] | None,
+    inflection: Inflection | None,
     acc: PairAccumulator,
     allowed: frozenset[str],
 ) -> None:

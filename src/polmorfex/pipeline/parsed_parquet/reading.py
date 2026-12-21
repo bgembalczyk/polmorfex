@@ -23,7 +23,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
     from pathlib import Path
 
-    from polmorfex.core.types import RelationKey
+    from polmorfex.core.types import Inflection, RelationKey
     from polmorfex.pipeline.types import ArrowList, BatchReader
     from polmorfex.readers import EntryReader
 
@@ -56,7 +56,7 @@ def decode_links(
 
 def decode_inflection(
     array: pa.StructArray,
-) -> Iterator[tuple[tuple[str, ...], int, str] | None]:
+) -> Iterator[Inflection | None]:
     """Read groups of lemmas, flags and tags from primitive arrays."""
     if array.null_count == len(array):
         yield from repeat(None, len(array))
@@ -70,11 +70,7 @@ def decode_inflection(
         array.field("tag").to_pylist(),
         strict=True,
     ):
-        yield (
-            cast("tuple[tuple[str, ...], int, str]", (group, meta, tag))
-            if valid
-            else None
-        )
+        yield (cast("Inflection", (group, meta, tag)) if valid else None)
 
 
 def decode_nested(

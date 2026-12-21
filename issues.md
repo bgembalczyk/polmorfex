@@ -3197,7 +3197,7 @@ tests`, `pytest` (407 testów) — bez błędów.
 
 ### REF-148 — wspólny typ metadanych fleksyjnych rekordu
 
-- [ ] Wydzielić alias `Inflection` dla typu
+- [x] Wydzielić alias `Inflection` dla typu
   `tuple[tuple[str, ...], int, str]` w `core/types.py`.
 
 Obecne powtórzenia to `Entry.inflection` w `readers/base/entry.py` oraz

@@ -33,6 +33,7 @@ if TYPE_CHECKING:
 
     import pyarrow as pa
 
+    from polmorfex.core.types import Inflection
     from polmorfex.pipeline.types import Heuristic
     from polmorfex.readers import Entry
     from polmorfex.readers.base.entry import Analysis, Morph
@@ -43,7 +44,7 @@ class _AnnotationRow(NamedTuple):
 
     form: str
     segmentation: str
-    inflection: tuple[tuple[str, ...], int, str] | None
+    inflection: Inflection | None
     analyses: tuple[Analysis, ...]
     morphs: tuple[Morph, ...]
 
@@ -120,7 +121,7 @@ def _batch_annotation_rows(
         if "segmentation" in names
         else repeat("", n)
     )
-    inflections: Iterable[tuple[tuple[str, ...], int, str] | None] = (
+    inflections: Iterable[Inflection | None] = (
         decode_inflection(cast("pa.StructArray", batch["inflection"]))
         if "inflection" in names
         else repeat(None, n)
