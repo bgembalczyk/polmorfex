@@ -2,8 +2,8 @@ stage: 00c_normalized_sources
 stats:
   per_source:
     ccpl: 789873
-    kaikki_enwiktionary: 1899699
-    kaikki_plwiktionary: 2098530
+    kaikki_enwiktionary: 1893908
+    kaikki_plwiktionary: 2066471
     morphynet: 117422
     nkjp1m: 1215875
     obserwatorium_uw: 2835
@@ -11,10 +11,10 @@ stats:
     polimorf: 8505685
     polish_wfn: 262887
     sgjp: 7458563
-    unisegments_metamorphosis: 200
+    unisegments_metamorphosis: 195
     wiktionary_prefixes: 976
     wiktionary_suffixes: 4540
-  total_records: 23164399
+  total_records: 23126544
 tables:
   ccpl/sample_entries.tsv:
     path: ccpl/sample_entries.tsv
@@ -38,9 +38,9 @@ tables:
   kaikki_enwiktionary/sample_entries.tsv:
     path: kaikki_enwiktionary/sample_entries.tsv
     storage: git
-    rows: 147
-    bytes: 168519
-    sha256: 8fb6d2f2c9cfab03f5ac906336875db65c258410efa2448469de5b0155f017ec
+    rows: 145
+    bytes: 167255
+    sha256: 2d7b244369a0a034667c7a8bbf427528a06135448ac087f17d7c8de7fb179192
     columns:
     - form
     - lemma
@@ -66,9 +66,9 @@ tables:
   kaikki_plwiktionary/sample_entries.tsv:
     path: kaikki_plwiktionary/sample_entries.tsv
     storage: git
-    rows: 141
-    bytes: 130338
-    sha256: 31e69d707f9177a00b4f90e2735ec080a5bcd799890420e7fbb2fb695a5fca29
+    rows: 138
+    bytes: 128996
+    sha256: 17ce2ed1b6e48b9fdbea070d1d5a3ce81160e138727cd065c459a181d40b35be
     columns:
     - form
     - lemma
@@ -234,9 +234,9 @@ tables:
   unisegments_metamorphosis/sample_entries.tsv:
     path: unisegments_metamorphosis/sample_entries.tsv
     storage: git
-    rows: 200
-    bytes: 81526
-    sha256: 592961b2c1a9bb66e95cd52799a885dbf891d7c7c1e7de272445d8450a00613b
+    rows: 195
+    bytes: 78874
+    sha256: 8b239e0719c1025663ca735773c207ce7efc647983615635bbf6a568225ad397
     columns:
     - form
     - lemma

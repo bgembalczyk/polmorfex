@@ -191,7 +191,7 @@ obumarłoby	kaikki_enwiktionary,polimorf,sgjp	-	obumrzeć	cond:sg:n:ter:perf	-	-
 odpiłoś	polimorf,sgjp	-	odpić	praet:sg:n:sec:perf	-	-	-	-	-	-	-	-	lower	-
 okandyzujecie	polimorf,sgjp	-	okandyzować	fin:pl:sec:perf	-	-	-	-	-	-	-	-	lower	-
 oktostychom	polimorf,sgjp	-	oktostych	subst:pl:dat:m3	-	-	-	-	-	-	-	-	lower	-
-omsku	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	omsk|omski	adjp:dat|subst:sg:loc:m3|subst:sg:voc:m3	nazwa_geograficzna	-	-	-	-	-	-	name	lower|title	-
+omsku	kaikki_enwiktionary,polimorf,sgjp	-	omsk|omski	adjp:dat|subst:sg:loc:m3|subst:sg:voc:m3	nazwa_geograficzna	-	-	-	-	-	-	name	lower|title	-
 omurowującą	polimorf,sgjp	-	omurowywać	pact:sg:acc.inst:f:imperf:aff	-	-	-	-	-	-	-	-	lower	-
 opalikowało	polimorf,sgjp	-	opalikować	praet:sg:n:perf|praet:sg:n:ter:perf	-	-	-	-	-	-	-	-	lower	-
 opydy	polimorf,sgjp	-	opyd|opydo	depr:pl:nom.acc.voc:m2|subst:sg:gen:m1	nazwisko	-	-	-	-	-	-	-	title	-
@@ -344,6 +344,6 @@ zwilżmy	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	zwilżyć	impt:
 łobaczewskie	kaikki_enwiktionary,polimorf,sgjp	-	łobaczewska|łobaczewski	depr:pl:nom.acc.voc:m2|subst:pl:nom.acc.voc:f	nazwisko	-	-	-	-	-	-	name	title	-
 świechocinami	polimorf,sgjp	-	świechocin	subst:pl:inst:m3	nazwa_geograficzna	-	-	-	-	-	-	-	title	-
 świetlikowe	polimorf,sgjp	-	świetlikowy	adj:pl:acc:m2.m3.f.n:pos|adj:pl:nom.voc:m2.m3.f.n:pos|adj:sg:acc:n:pos|adj:sg:nom.voc:n:pos	-	-	-	-	-	-	-	-	lower	-
-żgaj	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	żgać	impt:sg:sec:imperf	-	-	-	-	-	-	-	verb	lower	-
+żgaj	kaikki_enwiktionary,polimorf,sgjp	-	żgać	impt:sg:sec:imperf	-	-	-	-	-	-	-	verb	lower	-
 żonobójco	kaikki_enwiktionary,kaikki_plwiktionary,polimorf,sgjp	-	żonobójca	subst:sg:voc:m1	-	-	-	-	-	-	-	noun	lower	-
 żychlewicz	polimorf,sgjp	polimorf,sgjp	żychlewicz	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f|subst:sg:nom:m1	nazwisko	-	-	-	-	-	Sf|Sm1	-	title	-

@@ -1,31 +1,31 @@
 stage: 01_words
 stats:
-  total_words: 5591526
-  words_listed_as_lemma: 463699
-  total_removed_unique: 2003
+  total_words: 5590276
+  words_listed_as_lemma: 463504
+  total_removed_unique: 1996
   per_source:
-    ccpl: 45036
-    kaikki_enwiktionary: 1110302
-    kaikki_plwiktionary: 991667
+    ccpl: 45034
+    kaikki_enwiktionary: 1108703
+    kaikki_plwiktionary: 980064
     morphynet: 74455
-    nkjp1m: 143342
+    nkjp1m: 143341
     obserwatorium_uw: 2113
     plwordnet: 131724
     polimorf: 5353697
     polish_wfn: 261084
     sgjp: 4935013
-    unisegments_metamorphosis: 291
+    unisegments_metamorphosis: 288
     wiktionary_prefixes: 659
     wiktionary_suffixes: 1069
   only_in_source:
-    ccpl: 3863
-    kaikki_enwiktionary: 60930
-    kaikki_plwiktionary: 126621
-    morphynet: 869
-    nkjp1m: 9500
+    ccpl: 3868
+    kaikki_enwiktionary: 61007
+    kaikki_plwiktionary: 125448
+    morphynet: 946
+    nkjp1m: 9512
     obserwatorium_uw: 1246
-    plwordnet: 11825
-    polimorf: 360306
+    plwordnet: 11845
+    polimorf: 360571
     polish_wfn: 437
     sgjp: 1381
     unisegments_metamorphosis: 5
@@ -44,9 +44,9 @@ tables:
   removed/sample_combining_form.tsv:
     path: removed/sample_combining_form.tsv
     storage: git
-    rows: 709
-    bytes: 19783
-    sha256: 40717a8401f84bbd54387c7fe8e690b6b64587de7351b40c715eaa8de6d313fa
+    rows: 702
+    bytes: 19554
+    sha256: 6126216a99994ca5381d236afb1a18c843a3825496befaba90ded074ec9be1d8
     columns:
     - word
     - sources
@@ -107,9 +107,9 @@ tables:
   removed/sample_starts_with_punctuation.tsv:
     path: removed/sample_starts_with_punctuation.tsv
     storage: git
-    rows: 462
-    bytes: 12566
-    sha256: c2c989da3c0aa4c3d4eb544687791ee11d59b799679836d0f5473c7ae886915b
+    rows: 458
+    bytes: 12429
+    sha256: 9bcd47ad5947482c022617cf24242a239dfe5384243b837a7d136ab716fac7cd
     columns:
     - word
     - sources
@@ -135,8 +135,8 @@ tables:
     path: sample_words.tsv
     storage: git
     rows: 348
-    bytes: 38599
-    sha256: b43d4cde07c276e6732a030da6bb6f7057f7e5101a451d8ddb2509c48fea29d3
+    bytes: 38559
+    sha256: ee9d1d5cf6198a0835c2e1108c9137ce874250095dcd7b9cd45f299a5789360f
     columns:
     - word
     - sources

@@ -46,7 +46,7 @@ aż	2	stem,suffix	171	0	16	0	155	0	0	1	morphynet,nkjp1m,polimorf,sgjp
 b	2	stem,suffix	2109	0	2030	0	79	0	0	1	morphynet,nkjp1m,polimorf,sgjp
 bez	2	prefix,stem	2697	2652	45	0	0	0	0	1	morphynet,nkjp1m,polimorf,sgjp
 bi	2	prefix,stem	163	155	8	0	0	0	0	0	morphynet,nkjp1m,polimorf,sgjp
-by	3	stem,suffix,clitic	432259	0	127	0	7	0	432125	1	morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
+by	3	stem,suffix,clitic	432260	0	127	0	7	0	432126	1	morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
 c	2	stem,suffix	2809	0	884	0	1925	0	0	1	morphynet,nkjp1m,polimorf,sgjp,unisegments_metamorphosis
 ch	3	stem,suffix,ending	432	0	6	0	425	1	0	1	morphynet,nkjp1m,polimorf,sgjp
 chn	2	stem,suffix	18	0	9	0	9	0	0	0	morphynet,polimorf,sgjp
@@ -147,7 +147,7 @@ li	2	stem,ending	502	0	1	0	0	501	0	1	nkjp1m,polimorf,sgjp
 liw	2	stem,suffix	2579	0	21	0	2558	0	0	1	morphynet,nkjp1m,polimorf,sgjp
 ln	2	stem,suffix	27	0	10	0	17	0	0	1	polimorf,sgjp
 lubn	2	stem,suffix	38	0	26	0	12	0	0	0	polimorf,sgjp
-m	4	stem,suffix,ending,clitic	145059	0	1546	0	55	11	143447	1	morphynet,nkjp1m,polimorf,sgjp
+m	4	stem,suffix,ending,clitic	145060	0	1546	0	55	11	143448	1	morphynet,nkjp1m,polimorf,sgjp
 mało	2	prefix,stem	52	40	12	0	0	0	0	1	morphynet,nkjp1m,polimorf,sgjp
 mega	2	prefix,stem	145	144	1	0	0	0	0	1	morphynet,nkjp1m,polimorf,sgjp
 metr	2	stem,suffix	612	0	601	0	11	0	0	1	morphynet,nkjp1m,polimorf,sgjp

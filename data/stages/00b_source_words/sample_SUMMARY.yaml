@@ -2,8 +2,8 @@ stage: 00b_source_words
 stats:
   per_source:
     ccpl: 789873
-    kaikki_enwiktionary: 188372
-    kaikki_plwiktionary: 126398
+    kaikki_enwiktionary: 187943
+    kaikki_plwiktionary: 124801
     morphynet: 58711
     nkjp1m: 1215875
     obserwatorium_uw: 2835
@@ -11,18 +11,18 @@ stats:
     polimorf: 8505685
     polish_wfn: 262887
     sgjp: 7458563
-    unisegments_metamorphosis: 197
+    unisegments_metamorphosis: 195
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 19038689
+  total_records: 19036661
   deferred_per_source:
     ccpl: 2104
-    kaikki_enwiktionary: 11804
-    kaikki_plwiktionary: 417
+    kaikki_enwiktionary: 12233
+    kaikki_plwiktionary: 2014
     obserwatorium_uw: 68
     plwordnet: 2462
-    unisegments_metamorphosis: 3
-  total_deferred: 16858
+    unisegments_metamorphosis: 5
+  total_deferred: 18886
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -61,9 +61,9 @@ tables:
   deferred/kaikki_enwiktionary/sample_records.tsv:
     path: deferred/kaikki_enwiktionary/sample_records.tsv
     storage: git
-    rows: 55
-    bytes: 302907
-    sha256: 5f30c9196aa42a4b3f978abd2cf13a007e3f977979ce92a85428c720fea28999
+    rows: 56
+    bytes: 304301
+    sha256: 26f67e7c0a8f3ee7768f17a2545da2de8a78390f41a906eed3e30cf9581bf191
     columns:
     - categories.name
     - derived.tags
@@ -240,9 +240,9 @@ tables:
   deferred/kaikki_plwiktionary/sample_records.tsv:
     path: deferred/kaikki_plwiktionary/sample_records.tsv
     storage: git
-    rows: 0
-    bytes: 529
-    sha256: efcd17e169f676e85bebaa920bc7ce34a7e3d143ec74540a85f20de07b8137df
+    rows: 100
+    bytes: 228676
+    sha256: 1b3372b19e473b2c503b2e21bd33b170c84b5e82c0727e118153286c4d208856
     columns:
     - categories.name
     - categories.kind
@@ -374,9 +374,9 @@ tables:
   deferred/unisegments_metamorphosis/sample_records.tsv:
     path: deferred/unisegments_metamorphosis/sample_records.tsv
     storage: git
-    rows: 3
-    bytes: 1687
-    sha256: fdb34f266228ad100a840f88e3deaea3984937afa4a61152d5c92be9f735e7ef
+    rows: 5
+    bytes: 3776
+    sha256: 7ce046538f4b858afee174921c7c72c34456e6d9bb064e5d7ad2e9836ac00d03
     columns:
     - form
     - lemma
@@ -412,8 +412,8 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 206284
-    sha256: ab009358677b176e7e5eeb2b4b2cb18080d0081395b94ef4a83f943990d4ba70
+    bytes: 206276
+    sha256: 85ecfd2f5bca5893a25a12d6889b46024b36168c9514327e0321a0bd465d6954
     columns:
     - categories.name
     - derived.tags
@@ -494,8 +494,8 @@ tables:
     path: kaikki_plwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 188283
-    sha256: 060e5d3f5629b288c57f9ce36356cf58920b099a2e69e05b10ff869e46c744f7
+    bytes: 188207
+    sha256: e53ca25056e0521def54df336e4d8d4e195d0dcfa6df7cf8ba772553e3e2792f
     columns:
     - categories.name
     - categories.kind
@@ -667,9 +667,9 @@ tables:
   unisegments_metamorphosis/sample_records.tsv:
     path: unisegments_metamorphosis/sample_records.tsv
     storage: git
-    rows: 197
-    bytes: 42267
-    sha256: 44595b3198afe206656cf5c16f4bc59833b8fb8033b22edef3b97a40687673ec
+    rows: 195
+    bytes: 34474
+    sha256: d63e889871b3182f27162f25a3bd8021c4a4029a26d00b7be18f877493b46a22
     columns:
     - form
     - lemma

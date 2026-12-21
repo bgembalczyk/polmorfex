@@ -8,9 +8,8 @@ bowiem	bowiem	SCONJ	-	bo+wie+m	0:2+2:5+5:6	-	3	unisegments_metamorphosis	manual	
 brakuje	brakować	VERB	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	brak+uje	0:4+4:7	-	2	unisegments_metamorphosis	manual	-	-	-	eval	no_heuristic	word_not_in_stage_04	-
 broń	broń	NOUN	Case=Nom|Gender=Fem|Number=Sing	broń	0:4	-	1	unisegments_metamorphosis	manual	-	-	-	train	agrees	-	broń@03d_inflection
 byle	byle	AUX	-	byle	0:4	-	1	unisegments_metamorphosis	manual	-	-	-	train	agrees	-	byle@03d_uninflected
-były	być	AUX	Animacy=Inan|Aspect=Imp|Gender=Masc|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	by+ł+y	0:2+2:3+3:4	-	3	unisegments_metamorphosis	manual	-	-	-	eval	differs	heuristic_differs	był+y@03d_inflection
-chce	chcieć	VERB	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	chc+e	0:3+3:4	-	2	unisegments_metamorphosis	manual	-	-	-	eval	agrees	-	chc+e@03d_inflection
-chciałabym	chcieć|by|być	VERB|AUX|AUX	Aspect=Imp|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act||||Aspect=Imp|Clitic=Yes|Number=Sing|Person=1|Variant=Short	chci+a+ł+a+by+m	0:4+4:5+5:6+6:7+7:9+9:10	-	6	unisegments_metamorphosis	manual	-	-	-	eval	no_heuristic	word_not_in_stage_04	-
+były	być	AUX	Animacy=Inan|Aspect=Imp|Gender=Masc|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	by+ł+y	0:2+2:3+3:4	-	3	unisegments_metamorphosis	manual	-	-	-	train	differs	heuristic_differs	był+y@03d_inflection
+chce	chcieć	VERB	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	chc+e	0:3+3:4	-	2	unisegments_metamorphosis	manual	-	-	-	train	agrees	-	chc+e@03d_inflection
 chodzi	chodzić	VERB	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	chodz+i	0:5+5:6	-	2	unisegments_metamorphosis	manual	-	-	-	eval	agrees	-	chodz+i@03d_inflection
 christian	christian	PROPN	Animacy=Hum|Case=Nom|Gender=Masc|Number=Sing	christian	0:9	-	1	unisegments_metamorphosis	manual	-	-	-	eval	agrees	-	christian@03d_proper_inflection
 chyba	chyba	PART	-	chyb+a	0:4+4:5	-	2	unisegments_metamorphosis	manual	-	-	-	train	agrees	-	chyb+a@03d_inflection
@@ -50,8 +49,8 @@ je	on	PRON	Case=Acc|Gender=Fem|Number=Plur|Person=3|PrepCase=Npr|PronType=Prs|Va
 jednak	jednak	PART	-	jedn+ak	0:4+4:6	-	2	unisegments_metamorphosis	manual	-	-	-	train	differs	heuristic_differs	jednak@03d_uninflected
 jednej	jeden	ADJ	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	jedn+ej	0:4+4:6	-	2	unisegments_metamorphosis	manual	-	-	-	train	no_heuristic	word_not_in_stage_04	-
 jednym	jeden	ADJ	Animacy=Inan|Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	jedn+ym	0:4+4:6	-	2	unisegments_metamorphosis	manual	-	-	-	train	no_heuristic	word_not_in_stage_04	-
-jesteś	być	AUX	Aspect=Imp|Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	jest+e+ś	0:4+4:5+5:6	-	3	unisegments_metamorphosis	manual	-	-	-	eval	no_heuristic	word_not_in_stage_04	-
-jesteśmy	być	VERB	Aspect=Imp|Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	jest+e+śmy	0:4+4:5+5:8	-	3	unisegments_metamorphosis	manual	-	-	-	eval	no_heuristic	word_not_in_stage_04	-
+jesteś	być	AUX	Aspect=Imp|Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	jest+e+ś	0:4+4:5+5:6	-	3	unisegments_metamorphosis	manual	-	-	-	train	no_heuristic	word_not_in_stage_04	-
+jesteśmy	być	VERB	Aspect=Imp|Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	jest+e+śmy	0:4+4:5+5:8	-	3	unisegments_metamorphosis	manual	-	-	-	train	no_heuristic	word_not_in_stage_04	-
 karmić	karmić	VERB	Aspect=Imp|VerbForm=Inf|Voice=Act	karm+i+ć	0:4+4:5+5:6	-	3	unisegments_metamorphosis	manual	-	-	-	train	differs	heuristic_differs	karm+ić@03d_inflection
 kieszeni	kieszeń	NOUN	Case=Loc|Gender=Fem|Number=Sing	kieszen+i	0:7+7:8	-	2	unisegments_metamorphosis	manual	-	-	-	train	no_heuristic	word_not_in_stage_04	-
 kilka	kilka	DET	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur|NumType=Card|PronType=Ind	kilk+a	0:4+4:5	-	2	unisegments_metamorphosis	manual	-	-	-	eval	no_heuristic	word_not_in_stage_04	-
@@ -67,8 +66,7 @@ którą	który	DET	Case=Acc|Gender=Fem|Number=Sing|PronType=Rel	k+tór+ą	0:1+1:
 lat	rok	NOUN	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	lat	0:3	-	1	unisegments_metamorphosis	manual	-	-	-	eval	agrees	-	lat@03d_proper_inflection
 lekką	lekki	ADJ	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	lek+k+ą	0:3+3:4+4:5	-	3	unisegments_metamorphosis	manual	-	-	-	train	no_heuristic	word_not_in_stage_04	-
 ludzie	człowiek	NOUN	Animacy=Hum|Case=Nom|Gender=Masc|Number=Plur	ludz+ie	0:4+4:6	-	2	unisegments_metamorphosis	manual	-	-	-	train	differs	heuristic_differs	lud+zie@03d_proper_inflection
-masz	mieć	VERB	Aspect=Imp|Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	m+a+sz	0:1+1:2+2:4	-	3	unisegments_metamorphosis	manual	-	-	-	eval	no_heuristic	word_not_in_stage_04	-
-miałam	mieć|być	VERB|AUX	Aspect=Imp|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act||Aspect=Imp|Clitic=Yes|Number=Sing|Person=1|Variant=Short	mia+ł+a+m	0:3+3:4+4:5+5:6	-	4	unisegments_metamorphosis	manual	-	-	-	eval	differs	heuristic_differs	miałam@03b_no_cut
+masz	mieć	VERB	Aspect=Imp|Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	m+a+sz	0:1+1:2+2:4	-	3	unisegments_metamorphosis	manual	-	-	-	train	no_heuristic	word_not_in_stage_04	-
 miejsce	miejsce	NOUN	Case=Acc|Gender=Neut|Number=Sing	miejsc+e	0:6+6:7	-	2	unisegments_metamorphosis	manual	-	-	-	eval	agrees	-	miejsc+e@03d_inflection
 między	między	ADP	AdpType=Prep	międz+y	0:5+5:6	-	2	unisegments_metamorphosis	manual	-	-	-	train	no_heuristic	word_not_in_stage_04	-
 mocno	mocno	ADV	Degree=Pos	moc+n+o	0:3+3:4+4:5	-	3	unisegments_metamorphosis	manual	-	-	-	eval	differs	heuristic_differs	mocn+o@03d_inflection

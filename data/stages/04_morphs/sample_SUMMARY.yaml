@@ -5,7 +5,7 @@ tables:
     storage: git
     rows: 7
     bytes: 1247
-    sha256: 67d60dded85f5b20d1dd3598cc9b2d3e700cd54ad15a75ed4694e741bc687047
+    sha256: d4c63a3f53a514c3ba39b0df699079799c2ce945f4e225fd28c442a6bebf7459
     columns:
     - morph
     - total_words
@@ -26,7 +26,7 @@ tables:
     storage: git
     rows: 100
     bytes: 12432
-    sha256: 91ca3de9399f5aedebecac85d43c3fd3353c44a9fd5d2ec11c3943fc1b104466
+    sha256: 4dd51efa3a43fd15ead87f5deae308ba0fd58c8b5025d26a753646985c11eee7
     columns:
     - morph
     - total_words
@@ -69,9 +69,9 @@ tables:
   sample_manual_segmentations.tsv:
     path: sample_manual_segmentations.tsv
     storage: git
-    rows: 197
-    bytes: 35043
-    sha256: 800678d7ad36f898a3a671a054c6f82ace5115ac7cc5f03e0f0696aa9c33920b
+    rows: 195
+    bytes: 34461
+    sha256: 97e72784832d448f5cdb68d8db49e27f587ef48f3a7e56ff68364e00dd4bdd38
     columns:
     - word
     - lemmas
@@ -95,7 +95,7 @@ tables:
     storage: git
     rows: 307
     bytes: 22394
-    sha256: 623b4b147eb61ae04b276118dfb83457cd327d73658d7f42e4bdbb5e76e01d9e
+    sha256: 7f4c0cb0c5ce441c1877d8e014b1981e3294ab11378cc3f3ee6c5e7b51fd28a5
     columns:
     - morph
     - role_count

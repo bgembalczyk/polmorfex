@@ -32,7 +32,6 @@ word	sources
 -daniowy	kaikki_plwiktionary
 -dawkowy	kaikki_plwiktionary
 -dont	kaikki_plwiktionary
--dołkowy	kaikki_plwiktionary
 -dram	kaikki_plwiktionary
 -drom	kaikki_plwiktionary
 -dromach	kaikki_plwiktionary
@@ -187,7 +186,6 @@ word	sources
 -logowie	kaikki_plwiktionary
 -logu	kaikki_plwiktionary
 -logów	kaikki_plwiktionary
--lubny	kaikki_plwiktionary
 -m	kaikki_plwiktionary
 -machać	kaikki_enwiktionary
 -macie	kaikki_plwiktionary
@@ -446,7 +444,6 @@ błękitno-	kaikki_plwiktionary
 cało-	kaikki_plwiktionary
 ceglasto-	kaikki_plwiktionary
 centro-	kaikki_plwiktionary
-chem-	kaikki_plwiktionary
 chemi-	kaikki_plwiktionary
 chemio-	kaikki_plwiktionary
 chloro-	kaikki_plwiktionary
@@ -483,7 +480,6 @@ eks-	kaikki_plwiktionary
 elektro-	kaikki_plwiktionary
 ento-	kaikki_plwiktionary
 entomo-	kaikki_plwiktionary
-eo-	kaikki_plwiktionary
 etno-	kaikki_plwiktionary
 eur-	kaikki_plwiktionary
 euro-	kaikki_plwiktionary
@@ -573,14 +569,13 @@ mikro-	kaikki_enwiktionary,kaikki_plwiktionary
 mili-	kaikki_plwiktionary
 miodo-	kaikki_plwiktionary
 między-	kaikki_plwiktionary
-mnemo-	kaikki_plwiktionary
 mono-	kaikki_plwiktionary
 morfo-	kaikki_plwiktionary
 moto-	kaikki_plwiktionary
 multi-	kaikki_plwiktionary
 myko-	kaikki_plwiktionary
 myrmeko-	kaikki_plwiktionary
-nad-	kaikki_enwiktionary,kaikki_plwiktionary
+nad-	kaikki_enwiktionary
 naj-	kaikki_enwiktionary
 najadv-	kaikki_enwiktionary
 narko-	kaikki_plwiktionary
@@ -617,7 +612,7 @@ piramidowo-	kaikki_plwiktionary
 piro-	kaikki_plwiktionary
 pięcio-	kaikki_plwiktionary,nkjp1m
 piętnasto-	kaikki_plwiktionary
-po-	kaikki_plwiktionary,morphynet
+po-	morphynet
 pod-	kaikki_plwiktionary
 poli-	kaikki_plwiktionary
 policyjno-	kaikki_plwiktionary
@@ -683,8 +678,6 @@ trzynasto-	kaikki_plwiktionary
 trój-	kaikki_plwiktionary
 turbo-	kaikki_plwiktionary
 usto-	kaikki_plwiktionary
-warzy-	kaikki_plwiktionary
-warzyw-	kaikki_plwiktionary
 wczesno-	kaikki_plwiktionary
 wibro-	kaikki_plwiktionary
 wice-	kaikki_plwiktionary
