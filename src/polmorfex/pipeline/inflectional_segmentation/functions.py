@@ -15,7 +15,6 @@ from polmorfex.core.io import (
     read_key_value_map,
     read_tsv_header,
     source_columns,
-    write_count_table,
     write_summary_yaml,
     write_tsv_summary,
 )
@@ -36,8 +35,6 @@ from polmorfex.core.paths import (
     INFLECTIONS_FILENAME,
     PREFIX_SEGMENTATIONS_FILENAME,
     PREFIX_SUFFIX_SEGMENTATIONS_FILENAME,
-    PREFIXES_FILENAME,
-    STEMS_FILENAME,
     SUFFIX_SEGMENTATIONS_FILENAME,
 )
 from polmorfex.core.sampling import in_canary_sample
@@ -564,33 +561,6 @@ def write_propagated(
     )
 
 
-def record_clean_counters(
-    pair: tuple[str, str],
-    parts: tuple[str, str, str, str, tuple[str, ...]],
-    counters: BuildCounters,
-    sources: int,
-) -> None:
-    """Count the parts of a cleanly segmented pair."""
-    word, lemma = pair
-    prefix, stem, separator, ending, clitics = parts
-    if word == lemma:
-        counters.citation += 1
-    if prefix:
-        counters.prefixed += 1
-        counters.record_morph("prefixes", prefix, sources)
-    if separator:
-        counters.separated += 1
-        counters.separators[separator] += 1
-    if clitics:
-        counters.clitic_rows += 1
-        for clitic in clitics:
-            counters.record_morph("clitics", clitic, sources)
-    if not ending:
-        counters.zero_ending += 1
-    counters.record_morph("stems", stem, sources)
-    counters.record_morph("endings", ending, sources)
-
-
 def classify_propagated_source(
     clipped: list[MorphPiece],
     lemma: str,
@@ -706,7 +676,7 @@ def record_segmentation(
         sampled=in_canary_sample(word, modulus),
         sources=sources,
     )
-    record_clean_counters(pair, all_parts, ctx.counters, sources)
+    ctx.counters.record_clean_counters(pair, all_parts, sources)
     if not is_proper:
         write_propagated(pair, all_parts, sources, ctx)
     if ctx.tables.typed_segments is not None:
@@ -1184,48 +1154,6 @@ def process_all(
     )
 
 
-def write_count_tables(
-    out: Path,
-    counters: BuildCounters,
-    public_sources: int,
-    opts: InflectionalSegmentationOptions,
-) -> dict[str, dict[str, object]]:
-    """Write the prefix, clitic, ending, and stem count tables."""
-    sampling = TsvSampling(public_sources, opts.uninflected_sample_modulus)
-    tables = (
-        (
-            PREFIXES_FILENAME,
-            "prefixes",
-            counters.prefixes,
-            counters.morph_sources["prefixes"],
-        ),
-        (
-            "clitics.tsv",
-            "clitics",
-            counters.clitics,
-            counters.morph_sources["clitics"],
-        ),
-        (
-            "endings.tsv",
-            "endings",
-            counters.endings,
-            counters.morph_sources["endings"],
-        ),
-        (
-            STEMS_FILENAME,
-            "stems",
-            counters.stems,
-            counters.morph_sources["stems"],
-        ),
-    )
-    summaries: dict[str, dict[str, object]] = {}
-    for filename, key, counts, sources in tables:
-        summaries[key] = write_count_table(
-            out, out / filename, counts, sources, sampling
-        )
-    return summaries
-
-
 def inflection_summary(  # noqa: PLR0913
     *,
     out: Path,
@@ -1249,22 +1177,7 @@ def inflection_summary(  # noqa: PLR0913
             "conditional": list(cond_clitics),
             "personal": list(person_clitics),
         },
-        "stats": {
-            "clean_rows": tables.segmentations.rows,
-            "proper_clean_rows": tables.proper_segmentations.rows,
-            "citation_rows": counters.citation,
-            "prefixed_rows": counters.prefixed,
-            "separated_rows": counters.separated,
-            "separators": dict(sorted(counters.separators.items())),
-            "clitic_rows": counters.clitic_rows,
-            "clitics": dict(sorted(counters.clitics.items())),
-            "zero_ending_rows": counters.zero_ending,
-            "propagated_rows": tables.propagated.rows,
-            "adverb_rows": tables.adverbs.rows,
-            "uninflected_rows": tables.uninflected.rows,
-            "unique_stems": len(counters.stems),
-            "unique_endings": len(counters.endings),
-        },
+        "stats": counters.stats_summary(tables),
         "tables": {
             **tables.summary_tables(out),
             "prefixes": count_summaries["prefixes"],
@@ -1274,7 +1187,7 @@ def inflection_summary(  # noqa: PLR0913
         },
         "deferred": tables.summary_deferred(out),
         "linguistic": {
-            "reasons": dict(sorted(counters.linguistic.items())),
+            "reasons": counters.linguistic_reasons(),
             **tables.summary_linguistic(out),
         },
         "removed": {
@@ -1348,7 +1261,7 @@ def segment_inflections(
         )
         process_all(inputs, ctx, proper_ctx)
 
-    count_summaries = write_count_tables(out, counters, public_sources, opts)
+    count_summaries = counters.write_count_tables(out, public_sources, opts)
     removed_urls_path = out / "removed" / "urls.tsv"
     removed_urls_summary = write_tsv_summary(
         out,

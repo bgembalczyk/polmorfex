@@ -2183,10 +2183,23 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-51 — `BuildCounters`
 
-- [ ] Rozszerzyć klasę `BuildCounters` w
+- [x] Rozszerzyć klasę `BuildCounters` w
   `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py`.
 
 Zależności — REF-50.
+
+Wykonano 2026-12-21. `record_clean_counters` i `write_count_tables`
+przeniesione jako metody `BuildCounters` obok `record_morph`
+(z zachowaniem masek źródeł, liczników i próbek wszystkich czterech
+tabel zliczeń); sekcja `stats` z `inflection_summary` wydzielona do
+`BuildCounters.stats_summary(tables)` (14 pozycji w dotychczasowej
+kolejności, w tym zagnieżdżone posortowane liczniki; liczby wierszy
+z obiektu tabel), a posortowane powody lingwistyczne do
+`BuildCounters.linguistic_reasons()`. Wywołania w `record_segmentation`,
+`segment_inflections` i `inflection_summary` podpięte do metod
+(także dla nazw własnych), eksporty starych funkcji usunięte.
+Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+`pytest` (396 passed) — bez błędów.
 
 - `record_clean_counters` (`functions.py:485`) i
   `write_count_tables` (838) → metody obok `record_morph`.

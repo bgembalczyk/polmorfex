@@ -93,12 +93,10 @@ from polmorfex.pipeline.inflectional_segmentation.functions import (
     process_all,
     process_pair,
     process_uninflected_identities,
-    record_clean_counters,
     render_propagated,
     segment_inflections,
     split_inflection,
     split_separated_inflection,
-    write_count_tables,
     write_propagated,
 )
 
@@ -149,11 +147,9 @@ __all__ = [
     "process_all",
     "process_pair",
     "process_uninflected_identities",
-    "record_clean_counters",
     "render_propagated",
     "segment_inflections",
     "split_inflection",
     "split_separated_inflection",
-    "write_count_tables",
     "write_propagated",
 ]

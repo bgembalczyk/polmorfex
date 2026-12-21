@@ -6,8 +6,10 @@ from typing import TYPE_CHECKING, Literal
 
 from polmorfex.core.io import (
     SampledTsvWriter,
+    TsvSampling,
     manifest_sha256,
     sample_path_of,
+    write_count_table,
 )
 from polmorfex.core.paths import (
     ADVERB_SEGMENTATIONS_FILENAME,
@@ -18,9 +20,11 @@ from polmorfex.core.paths import (
     DEFAULT_WORD_RELATIONS_DIR,
     INFLECTION_SEGMENTATIONS_FILENAME,
     INFLECTIONS_FILENAME,
+    PREFIXES_FILENAME,
     PROPAGATED_SEGMENTATIONS_FILENAME,
     PROPER_INFLECTION_SEGMENTATIONS_FILENAME,
     PROPER_NAME_INFLECTIONS_FILENAME,
+    STEMS_FILENAME,
     TYPED_SEGMENTS_FILENAME,
     UNINFLECTED_WORDS_FILENAME,
 )
@@ -77,6 +81,96 @@ class BuildCounters:
         counts[morph] += 1
         masks = self.morph_sources[name]
         masks[morph] = masks.get(morph, 0) | sources
+
+    def record_clean_counters(
+        self,
+        pair: tuple[str, str],
+        parts: tuple[str, str, str, str, tuple[str, ...]],
+        sources: int,
+    ) -> None:
+        """Count the parts of a cleanly segmented pair."""
+        word, lemma = pair
+        prefix, stem, separator, ending, clitics = parts
+        if word == lemma:
+            self.citation += 1
+        if prefix:
+            self.prefixed += 1
+            self.record_morph("prefixes", prefix, sources)
+        if separator:
+            self.separated += 1
+            self.separators[separator] += 1
+        if clitics:
+            self.clitic_rows += 1
+            for clitic in clitics:
+                self.record_morph("clitics", clitic, sources)
+        if not ending:
+            self.zero_ending += 1
+        self.record_morph("stems", stem, sources)
+        self.record_morph("endings", ending, sources)
+
+    def write_count_tables(
+        self,
+        out: Path,
+        public_sources: int,
+        opts: InflectionalSegmentationOptions,
+    ) -> dict[str, dict[str, object]]:
+        """Write the prefix, clitic, ending, and stem count tables."""
+        sampling = TsvSampling(public_sources, opts.uninflected_sample_modulus)
+        tables = (
+            (
+                PREFIXES_FILENAME,
+                "prefixes",
+                self.prefixes,
+                self.morph_sources["prefixes"],
+            ),
+            (
+                "clitics.tsv",
+                "clitics",
+                self.clitics,
+                self.morph_sources["clitics"],
+            ),
+            (
+                "endings.tsv",
+                "endings",
+                self.endings,
+                self.morph_sources["endings"],
+            ),
+            (
+                STEMS_FILENAME,
+                "stems",
+                self.stems,
+                self.morph_sources["stems"],
+            ),
+        )
+        summaries: dict[str, dict[str, object]] = {}
+        for filename, key, counts, sources in tables:
+            summaries[key] = write_count_table(
+                out, out / filename, counts, sources, sampling
+            )
+        return summaries
+
+    def stats_summary(self, tables: OutputTables) -> dict[str, object]:
+        """Return the 14-entry ``stats`` section of the summary."""
+        return {
+            "clean_rows": tables.segmentations.rows,
+            "proper_clean_rows": tables.proper_segmentations.rows,
+            "citation_rows": self.citation,
+            "prefixed_rows": self.prefixed,
+            "separated_rows": self.separated,
+            "separators": dict(sorted(self.separators.items())),
+            "clitic_rows": self.clitic_rows,
+            "clitics": dict(sorted(self.clitics.items())),
+            "zero_ending_rows": self.zero_ending,
+            "propagated_rows": tables.propagated.rows,
+            "adverb_rows": tables.adverbs.rows,
+            "uninflected_rows": tables.uninflected.rows,
+            "unique_stems": len(self.stems),
+            "unique_endings": len(self.endings),
+        }
+
+    def linguistic_reasons(self) -> dict[str, int]:
+        """Return the sorted linguistic reason counts."""
+        return dict(sorted(self.linguistic.items()))
 
 
 @dataclass(slots=True)
