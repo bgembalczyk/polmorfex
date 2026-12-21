@@ -2749,7 +2749,7 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-78 — `CliticStats`
 
-- [ ] Rozszerzyć klasę `CliticStats` w
+- [x] Rozszerzyć klasę `CliticStats` w
   `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
 
 Zależności — REF-40.

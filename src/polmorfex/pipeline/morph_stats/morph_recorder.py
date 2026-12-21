@@ -127,15 +127,7 @@ class MorphRecorder:
         piece: MorphPiece,
         rctx: RecordContext,
     ) -> None:
-        rec = rctx.rec
-        st = self.stats.clitics[intern(piece.morph)]
-        st.record_common(rctx)
-        for p in rec.pieces:
-            if p.role == "stem":
-                st.stems.add(p.morph)
-            elif p.role == "ending":
-                st.endings.add(p.morph)
-        add_gram_classes(st.gram_classes, rec.tags)
+        self.stats.clitics[intern(piece.morph)].record_occurrence(rctx)
 
     def _record_ending_occurrence(
         self,

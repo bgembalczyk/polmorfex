@@ -247,11 +247,7 @@ class MorphTableWriter:
             "\t".join(
                 (
                     morph,
-                    str(st.total_words),
-                    str(len(st.lemmas)),
-                    str(len(st.stems)),
-                    str(len(st.endings)),
-                    format_counter(st.gram_classes),
+                    *st.count_columns(),
                     *st.usage_columns(),
                     "1" if morph in self.base_lemmas else "0",
                     other_roles(morph, "clitic", role_sets),

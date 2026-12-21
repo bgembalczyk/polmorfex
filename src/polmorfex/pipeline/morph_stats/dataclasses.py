@@ -17,6 +17,7 @@ from polmorfex.pipeline.morph_stats.constants import (
 )
 from polmorfex.pipeline.morph_stats.counters import (
     add_example,
+    add_gram_classes,
     add_pos,
     format_counter,
 )
@@ -76,6 +77,27 @@ class CliticStats(BaseMorphStats):
     stems: set[str] = field(default_factory=set)
     endings: set[str] = field(default_factory=set)
     gram_classes: Counter[str] = field(default_factory=Counter)
+
+    def record_occurrence(self, rctx: RecordContext) -> None:
+        """Accumulate one clitic with the word's stems and endings."""
+        rec = rctx.rec
+        self.record_common(rctx)
+        for piece in rec.pieces:
+            if piece.role == "stem":
+                self.stems.add(piece.morph)
+            elif piece.role == "ending":
+                self.endings.add(piece.morph)
+        add_gram_classes(self.gram_classes, rec.tags)
+
+    def count_columns(self) -> tuple[str, ...]:
+        """Format the clitic counting columns for TSV output."""
+        return (
+            str(self.total_words),
+            str(len(self.lemmas)),
+            str(len(self.stems)),
+            str(len(self.endings)),
+            format_counter(self.gram_classes),
+        )
 
 
 @dataclass(frozen=True, slots=True)
