@@ -44,7 +44,7 @@ from polmorfex.pipeline.source_words.dataclasses import (
 from polmorfex.pipeline.source_words.registry import RESHAPED
 from polmorfex.pipeline.word_extraction import (
     RawSource,
-    read_raw_records,
+    Record,
 )
 
 if TYPE_CHECKING:
@@ -91,7 +91,7 @@ def table_rows(
     number = 0
     for file in files:
         raw_table = raw.files[file][table]
-        for record in read_raw_records(
+        for record in Record.read(
             raw.root / raw_table["path"], file, table, raw_table
         ):
             number += 1

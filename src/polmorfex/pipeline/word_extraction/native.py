@@ -16,7 +16,6 @@ from polmorfex.pipeline.word_extraction.constants import BASE_COLUMNS, TOKEN
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from polmorfex.pipeline.word_extraction.dataclasses import Record
     from polmorfex.pipeline.word_extraction.raw_source import RawSource
     from polmorfex.pipeline.word_extraction.word_table import WordTable
 
@@ -27,11 +26,6 @@ def native_names(columns: Sequence[str]) -> tuple[str, ...]:
         f"raw_{name}" if name in BASE_COLUMNS else name or "raw_unnamed_column"
         for name in columns
     )
-
-
-def cells(record: Record, columns: Sequence[str]) -> tuple[str, ...]:
-    """Return the cells of ``record`` for ``columns``."""
-    return tuple(record.cells.get(name, "") for name in columns)
 
 
 def native_words(
@@ -46,7 +40,7 @@ def native_words(
     columns = source.columns(table)
     out.start(native_names(columns))
     for record in source.records(table):
-        values = cells(record, columns)
+        values = record.values_for(columns)
         json_cells = record.file.endswith(
             (".json", ".jsonl", ".jsonl.gz", ".parquet")
         )
@@ -76,7 +70,7 @@ def token_words(
     out.start(("token_index", "start", "end", *native_names(columns)))
     for record in source.records("records"):
         text = cell_value(record.cells.get(field, ""), json_cell=json_cells)
-        metadata = cells(record, columns)
+        metadata = record.values_for(columns)
         for index, match in enumerate(TOKEN.finditer(text), start=1):
             out.write(
                 match.group(),
@@ -100,5 +94,5 @@ def nkjp(source: RawSource, out: WordTable) -> None:
                 json.loads(record.cells["tokens"]),
                 record,
                 "tokens",
-                (record.cells[INDEX], *cells(record, columns)),
+                (record.cells[INDEX], *record.values_for(columns)),
             )

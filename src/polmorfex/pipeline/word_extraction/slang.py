@@ -11,7 +11,7 @@ from polmorfex.pipeline.word_extraction.cells import (
     unescape,
 )
 from polmorfex.pipeline.word_extraction.constants import TOKEN
-from polmorfex.pipeline.word_extraction.native import cells, native_names
+from polmorfex.pipeline.word_extraction.native import native_names
 from polmorfex.readers.texts import wordpress_tokens
 
 if TYPE_CHECKING:
@@ -101,7 +101,7 @@ def youth(source: RawSource, out: WordTable) -> None:
                 headword,
                 record,
                 "słowo slangowe",
-                ("", "", "", *cells(record, columns)),
+                ("", "", "", *record.values_for(columns)),
             )
         metadata = tuple(
             record.cells.get(name, "")

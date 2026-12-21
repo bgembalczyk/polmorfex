@@ -3,17 +3,13 @@
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from polmorfex.pipeline.word_extraction.raw_records import (
-    native_columns,
-    read_raw_records,
-)
+from polmorfex.pipeline.word_extraction.dataclasses import Record
+from polmorfex.pipeline.word_extraction.raw_records import native_columns
 from polmorfex.readers import READERS_BY_ID
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
     from pathlib import Path
-
-    from polmorfex.pipeline.word_extraction.dataclasses import Record
 
 
 @dataclass(frozen=True, slots=True)
@@ -53,4 +49,4 @@ class RawSource:
             if table not in tables:
                 continue
             path = self.root / tables[table]["path"]
-            yield from read_raw_records(path, file, table, tables[table])
+            yield from Record.read(path, file, table, tables[table])

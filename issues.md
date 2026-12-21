@@ -2909,7 +2909,7 @@ Weryfikacja — `test_sources.py`, `test_source_registry.py`, `test_word_readers
 
 ### REF-91 — `Record`
 
-- [ ] Rozszerzyć klasę `Record` w
+- [x] Rozszerzyć klasę `Record` w
   `src/polmorfex/pipeline/word_extraction/dataclasses.py`.
 
 - `cells` (249) → `Record.values_for(columns)`
@@ -2919,6 +2919,13 @@ Weryfikacja — `test_sources.py`, `test_source_registry.py`, `test_word_readers
   i TSV, rekonstrukcję kolumn i tablic oraz numer rekordu.
   Specyficzne dla źródeł funkcje CCPL/KORBA pozostają
   w adapterach.
+
+(Wykonano 2026-12-21: `Record.values_for(columns)` oraz
+fabryka `Record.read(path, file, table, summary)` delegująca
+do `read_raw_records`; `RawSource.records` i
+`source_words.table_rows` korzystają z fabryki, funkcja
+`cells` z `native.py` usunięta, a jej wywołania przepięte
+na metodę.)
 
 Numery linii w tym wpisie pochodzą sprzed podziału REF-95..REF-133; po nim szukać funkcji po nazwie.
 

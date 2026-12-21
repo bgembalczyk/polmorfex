@@ -8,7 +8,7 @@ from polmorfex.pipeline.word_extraction.cells import (
     escape,
     json_text,
 )
-from polmorfex.pipeline.word_extraction.native import cells, native_names
+from polmorfex.pipeline.word_extraction.native import native_names
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.word_extraction.raw_source import RawSource
@@ -43,7 +43,7 @@ def kaikki(source: RawSource, out: WordTable) -> None:
             headword,
             record,
             "word",
-            (escape(headword), "", "", *cells(record, columns)),
+            (escape(headword), "", "", *record.values_for(columns)),
         )
         minimal = tuple(
             record.cells.get(k, "") if k in keep else "" for k in columns
