@@ -2517,8 +2517,9 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-67 — `CompoundDetectionResult`
 
-- [ ] Rozszerzyć klasę `CompoundDetectionResult` w
-  `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
+- [x] Rozszerzyć klasę `CompoundDetectionResult` w
+  `src/polmorfex/pipeline/compound_detection/dataclasses.py`
+  (`from_run`; `compound_detection_result` pozostaje delegujący).
 
 Zależności — REF-66, REF-64.
 

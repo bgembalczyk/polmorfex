@@ -177,13 +177,11 @@ def compound_detection_result(
     t0: float,
 ) -> CompoundDetectionResult:
     """Assemble the result of the compound detection stage."""
-    return CompoundDetectionResult(
-        words_path=paths.words_path,
-        compounds_o_path=paths.compounds_o_path,
-        compounds_other_path=paths.compounds_other_path,
-        summary_path=paths.summary_path,
-        words=morph.per_table | {"total": len(ordered)},
-        compounds=rows.counts(),
+    return CompoundDetectionResult.from_run(
+        paths=paths,
+        morph=morph,
+        ordered=ordered,
+        rows=rows,
         elapsed_seconds=round(time.perf_counter() - t0, 2),
     )
 
@@ -215,4 +213,10 @@ def detect_compounds(
     }
     summary = compound_summary(opts, morph, ordered, rows, tables)
     write_summary_yaml(paths.summary_path, summary)
-    return compound_detection_result(paths, morph, ordered, rows, t0)
+    return CompoundDetectionResult.from_run(
+        paths=paths,
+        morph=morph,
+        ordered=ordered,
+        rows=rows,
+        elapsed_seconds=round(time.perf_counter() - t0, 2),
+    )
