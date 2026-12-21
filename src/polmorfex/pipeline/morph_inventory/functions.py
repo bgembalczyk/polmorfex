@@ -466,62 +466,6 @@ def classify_propagated(
     return "03d_propagated_suffix"
 
 
-def iter_infl_rows(path: Path) -> Iterator[InflSegRow]:
-    """Yield the rows of an inflectional segmentation table."""
-    has_clitics = "clitics" in read_tsv_header(path)
-    base_cols = ("word", "base_lemma", "prefix", "stem", "separator", "ending")
-    columns: tuple[str, ...] = (
-        (*base_cols, "clitics") if has_clitics else base_cols
-    )
-    for row in read_columns(path, columns):
-        yield InflSegRow(
-            word=row[0],
-            lemma=row[1],
-            prefix=row[2],
-            stem=row[3],
-            separator=row[4],
-            ending=row[5],
-            clitics_col=row[6] if has_clitics else "",
-        )
-
-
-def assemble_inflection_pieces(
-    row: InflSegRow,
-    ctx: UpstreamContext,
-    *,
-    proper: bool,
-) -> tuple[tuple[MorphPiece, ...], str]:
-    """Build the morph pieces of an inflection row."""
-    pieces: list[MorphPiece] = []
-    if row.prefix:
-        pieces.append(
-            MorphPiece(morph=row.prefix, role="prefix", origin="inflectional")
-        )
-    if proper:
-        pieces.append(MorphPiece(morph=row.stem, role="stem"))
-        analysis_source = "03d_proper_inflection"
-    else:
-        spans = ctx.lemma_spans.get(row.lemma)
-        if spans is not None:
-            clipped = clip_spans(row.stem, spans, propagated=True)
-            analysis_source = classify_propagated(clipped, row.lemma, ctx)
-            pieces.extend(clipped)
-        else:
-            pieces.append(MorphPiece(morph=row.stem, role="stem"))
-            analysis_source = "03d_inflection"
-    if row.separator:
-        pieces.append(MorphPiece(morph=row.separator, role="separator"))
-    if row.ending:
-        pieces.append(MorphPiece(morph=row.ending, role="ending"))
-    if row.clitics_col:
-        pieces.extend(
-            MorphPiece(morph=clitic, role="clitic")
-            for clitic in row.clitics_col.split(MORPH_SEPARATOR)
-            if clitic
-        )
-    return tuple(pieces), analysis_source
-
-
 def check_lemma(
     row: InflSegRow, ctx: UpstreamContext, *, proper: bool
 ) -> None:
@@ -564,7 +508,9 @@ def iter_inflection_stream(
     )
 
     rows = require_order(
-        iter_infl_rows(path), lambda row: (row.word, row.lemma), seg_name
+        InflSegRow.from_table(path),
+        lambda row: (row.word, row.lemma),
+        seg_name,
     )
     for row in rows:
         is_citation = row.word == row.lemma
@@ -596,9 +542,7 @@ def iter_inflection_stream(
         if not proper and row.lemma in ctx.lemma_spans:
             facts.append(ctx.cut_masks.get(row.lemma, 0))
 
-        pieces, analysis_source = assemble_inflection_pieces(
-            row, ctx, proper=proper
-        )
+        pieces, analysis_source = row.assemble_pieces(ctx, proper=proper)
         yield WordRecord(
             word=row.word,
             base_lemma=row.lemma,

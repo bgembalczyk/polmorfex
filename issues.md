@@ -2487,8 +2487,12 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-86 — `InflSegRow`
 
-- [ ] Rozszerzyć klasę `InflSegRow` w
-  `src/polmorfex/pipeline/morph_inventory/dataclasses.py`.
+- [x] Rozszerzyć klasę `InflSegRow` w
+  `src/polmorfex/pipeline/morph_inventory/dataclasses.py`
+  (fabryka-iterator `from_table` tworzy rekordy z tabel, także
+  starszych bez kolumny `clitics`; metoda `assemble_pieces`
+  składa morfy i pochodzenie z pomocą obecnych funkcji
+  kontekstu — `clip_spans` i `classify_propagated`).
 
 Zależności — REF-34, REF-83.
 
