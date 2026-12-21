@@ -2815,8 +2815,11 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-81 — `DerivPosIndex`
 
-- [ ] Rozszerzyć klasę `DerivPosIndex` w
-  `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
+- [x] Rozszerzyć klasę `DerivPosIndex` w
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py`
+  (`counts_for(lemmas)` przeniesiona z `MorphTableWriter._deriv_pos_counts`;
+  `load_deriv_meta` bez zmian — mapy źródłowe i docelowe współdzielone
+  z kontekstem).
 
 - `MorphTableWriter._deriv_pos_counts`
   (`morph_table_writer.py:63`) agreguje znaczniki POS

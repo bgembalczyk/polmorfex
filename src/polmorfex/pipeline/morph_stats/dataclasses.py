@@ -23,7 +23,7 @@ from polmorfex.pipeline.morph_stats.counters import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Iterable, Mapping
 
     from polmorfex.pipeline.types import ExampleKey
 
@@ -106,6 +106,17 @@ class DerivPosIndex:
 
     source_pos: dict[str, set[str]]
     target_pos: dict[str, set[str]]
+
+    def counts_for(self, lemmas: Iterable[str]) -> tuple[str, str]:
+        """Format POS tag counters aggregated over the given lemmas."""
+        src: Counter[str] = Counter()
+        tgt: Counter[str] = Counter()
+        for lemma in lemmas:
+            for tag in self.source_pos.get(lemma, ()):
+                src[tag] += 1
+            for tag in self.target_pos.get(lemma, ()):
+                tgt[tag] += 1
+        return format_counter(src), format_counter(tgt)
 
 
 @dataclass(frozen=True, slots=True)

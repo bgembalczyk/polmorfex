@@ -26,10 +26,7 @@ from polmorfex.pipeline.morph_stats.constants import (
     STEM_COLUMNS,
     SUFFIX_COLUMNS,
 )
-from polmorfex.pipeline.morph_stats.counters import (
-    format_counter,
-    format_examples,
-)
+from polmorfex.pipeline.morph_stats.counters import format_examples
 from polmorfex.pipeline.morph_stats.dataclasses import WrittenMorphTables
 from polmorfex.pipeline.morph_stats.functions import other_roles
 
@@ -59,19 +56,6 @@ class MorphTableWriter:
         self.base_lemmas = base_lemmas
         self.deriv_pos = deriv_pos
         self.public_sources = public_sources
-
-    def _deriv_pos_counts(
-        self,
-        lemmas: Iterable[str],
-    ) -> tuple[str, str]:
-        src: Counter[str] = Counter()
-        tgt: Counter[str] = Counter()
-        for lemma in lemmas:
-            for tag in self.deriv_pos.source_pos.get(lemma, ()):
-                src[tag] += 1
-            for tag in self.deriv_pos.target_pos.get(lemma, ()):
-                tgt[tag] += 1
-        return format_counter(src), format_counter(tgt)
 
     def write_morph_tables(
         self,
@@ -142,7 +126,7 @@ class MorphTableWriter:
     ) -> dict[str, object]:
         rows = []
         for morph, st in sorted(self.stats.prefixes.items()):
-            src_pos, tgt_pos = self._deriv_pos_counts(st.deriv_lemmas)
+            src_pos, tgt_pos = self.deriv_pos.counts_for(st.deriv_lemmas)
             rows.append(
                 "\t".join(
                     (
@@ -171,7 +155,7 @@ class MorphTableWriter:
     ) -> dict[str, object]:
         rows = []
         for morph, st in sorted(self.stats.suffixes.items()):
-            src_pos, tgt_pos = self._deriv_pos_counts(st.deriv_lemmas)
+            src_pos, tgt_pos = self.deriv_pos.counts_for(st.deriv_lemmas)
             rows.append(
                 "\t".join(
                     (
