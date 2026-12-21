@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
     from pathlib import Path
 
+    from polmorfex.core.types import RelationKey
     from polmorfex.pipeline.types import ArrowList, BatchReader
     from polmorfex.readers import EntryReader
 
@@ -37,7 +38,7 @@ def grouped_values[T](
 
 def decode_links(
     array: ArrowList,
-) -> Iterator[tuple[tuple[str, str, str], ...]]:
+) -> Iterator[tuple[RelationKey, ...]]:
     """Read the three primitive link fields together."""
     values = cast("pa.StructArray", array.values)
     if not len(values):
@@ -50,7 +51,7 @@ def decode_links(
             strict=True,
         )
     )
-    return grouped_values(array, cast("list[tuple[str, str, str]]", links))
+    return grouped_values(array, cast("list[RelationKey]", links))
 
 
 def decode_inflection(

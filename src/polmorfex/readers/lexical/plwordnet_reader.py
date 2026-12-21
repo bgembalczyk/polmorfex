@@ -54,6 +54,10 @@ class PlWordNetReader(Reader):
                                 if rel.attrib.get("relType") == "diminutive":
                                     diminutive = True
                                 if kind := plwn_sense_relation(rel):
+                                    # ``(word, sense ID, relation)``:
+                                    # the target stays a plWordNet
+                                    # sense identifier until
+                                    # ``plwn_links`` resolves it.
                                     sense_rels.append(
                                         (word, rel.attrib["target"], kind)
                                     )

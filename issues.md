@@ -3169,7 +3169,7 @@ pliki, także zagnieżdżone adnotacje typów zwracanych) użyto aliasu
 
 ### REF-147 — wspólny typ znormalizowanej relacji leksykalnej
 
-- [ ] Wydzielić `RelationKey = tuple[str, str, str]` jako alias `type`
+- [x] Wydzielić `RelationKey = tuple[str, str, str]` jako alias `type`
   w `core/types.py` i korzystać z niego w czytnikach oraz pipeline.
 
 Reprezentuje trójkę `word`, `other`, `relation`, m.in. w `Entry.links`,
@@ -3178,6 +3178,22 @@ Reprezentuje trójkę `word`, `other`, `relation`, m.in. w `Entry.links`,
 kompatybilność aliasu `Key`, jeśli jest nadal importowany. Oddzielnie
 typować relacje do identyfikatorów znaczeń plWordNet i rozszerzony
 `Relation` z `readers/base/entry.py`, zgodnie z ich własną strukturą.
+
+Wykonano 2026-12-21: dodano alias `RelationKey` w `core/types.py`
+(obok `Pair` i `Split`); użyto go w `Entry.links` (import czasu
+wykonania, bo `get_type_hints(Entry)` go rozwiązuje), w
+`readers/lexical/functions.py` (`kaikki_links`, `uw_links`) oraz w
+`pipeline/parsed_parquet/reading.py` (`decode_links`). Alias `Key`
+w `pipeline/types.py` zachowano jako zgodny alias `RelationKey`
+(nadal importowany przez `relations/`, `word_relations/` i testy).
+Relacje plWordNet do identyfikatorów znaczeń
+(`sense_rels`, `plwn_links`, `plwn_sense_relation`) oraz rozszerzony
+`Relation` z `readers/base/entry.py` pozostają oddzielnymi typami
+zgodnie z ich strukturą; komentarze wyjaśniają tę różnicę. Inne
+struktury trójek stringów o odmiennej semantyce (`ParentRel`, MSD KORBA,
+`classify_form_relation`, pola morfologiczne) nie zostały ruszone.
+Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src
+tests`, `pytest` (407 testów) — bez błędów.
 
 ### REF-148 — wspólny typ metadanych fleksyjnych rekordu
 
