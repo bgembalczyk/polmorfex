@@ -157,8 +157,8 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   `deferred/<źródło>/sample_<tabela>.tsv`) z oryginalnymi kolumnami oraz
   `defer_reason` i `defer_columns`, a etap 00c je pomija i bezstratnie
   odtwarza listy z kolumn aktywnych. Analogicznie dla kolumn o ponad 99%
-  wynullowaniu (`unisegments_metamorphosis`: `UD_feats.ConjType`,
-  `UD_feats.Number[psor]`, `UD_feats.Poss`, `UD_feats.VerbType`) wiersze z
+  wynullowaniu (`kaikki_enwiktionary`, `kaikki_plwiktionary`,
+  `obserwatorium_uw`, `plwordnet`, `unisegments_metamorphosis`) wiersze z
   wartością trafiają do `deferred/<źródło>/<tabela>.tsv`, a same kolumny są
   usuwane z tabeli aktywnej (`dropped_sparse_columns` w `SUMMARY.yaml`).
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**

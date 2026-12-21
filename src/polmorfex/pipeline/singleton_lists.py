@@ -17,12 +17,14 @@ import json
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.lifted_tables.constants import SEPARATOR
+from polmorfex.pipeline.lifted_tables.constants import PLWN_DC, SEPARATOR
 from polmorfex.pipeline.lifted_tables.functions import part
 from polmorfex.pipeline.lifted_tables.join import join_object
 from polmorfex.pipeline.lifted_tables.kaikki_keys import (
     KAIKKI_EN_HEAD_TEMPLATE_ARGS,
     KAIKKI_EN_INFLECTION_TEMPLATE_ARGS,
+    KAIKKI_EN_SPARSE_COLUMNS,
+    KAIKKI_PL_SPARSE_COLUMNS,
 )
 from polmorfex.pipeline.lifted_tables.spread import spread_object
 
@@ -57,6 +59,26 @@ SINGLETON_LISTS: dict[str, tuple[str, ...]] = {
 # empty rows; non-null rows move to ``deferred/`` and the columns are
 # omitted from active tables.
 SPARSE_COLUMNS: dict[str, tuple[str, ...]] = {
+    "kaikki_enwiktionary": KAIKKI_EN_SPARSE_COLUMNS,
+    "kaikki_plwiktionary": KAIKKI_PL_SPARSE_COLUMNS,
+    "obserwatorium_uw": (
+        "fields.Wymowa.html",
+        "fields.Informacja o typie kontaktu.html",
+        "fields.Informacja frazeologiczna.text",
+        "fields.Informacja frazeologiczna.html",
+        "fields.Informacja o wartości ekspresywnej jednostki.text",
+        "fields.Informacja o wartości ekspresywnej jednostki.html",
+        "fields.Kolokacje.html",
+        "fields.Przykłady użycia.html",
+    ),
+    "plwordnet": (
+        "record.children.children.attributes.note",
+        f"record.children.children.attributes.{PLWN_DC}identifier",
+        f"record.children.children.attributes.{PLWN_DC}relation",
+        "record.children.attributes.note",
+        f"record.children.attributes.{PLWN_DC}identifier",
+        f"record.children.attributes.{PLWN_DC}relation",
+    ),
     "unisegments_metamorphosis": (
         "annotation_json.UD_feats.ConjType",
         "annotation_json.UD_feats.Number[psor]",
@@ -131,17 +153,26 @@ def sparse_columns_for(source: str, columns: Sequence[str]) -> tuple[str, ...]:
     return tuple(name for name in configured if name in present)
 
 
+def _has_non_null(value: object) -> bool:
+    """Return whether nested JSON ``value`` has any non-null scalar."""
+    if value is None:
+        return False
+    if isinstance(value, list):
+        return any(_has_non_null(item) for item in value)
+    if isinstance(value, dict):
+        return any(_has_non_null(item) for item in value.values())
+    return True
+
+
 def cell_has_non_null(cell: str) -> bool:
     """Return whether ``cell`` holds any non-empty, non-null value."""
-    if not cell:
+    if not cell or cell in {"null", "[]", "[null]", "{}", "[[]]"}:
         return False
     try:
         value = json.loads(cell)
     except json.JSONDecodeError:
         return True
-    if isinstance(value, list):
-        return any(item is not None for item in value)
-    return value is not None
+    return _has_non_null(value)
 
 
 def sparse_hits(
@@ -159,6 +190,19 @@ def drop_columns(columns: Sequence[str], dropped: Sequence[str]) -> list[str]:
         return list(columns)
     omitted = set(dropped)
     return [name for name in columns if name not in omitted]
+
+
+def filter_unwrapped_objects(
+    objects: Mapping[str, Sequence[str]], dropped: Sequence[str]
+) -> dict[str, tuple[str, ...]]:
+    """Remove dropped sparse keys from unwrapped single-object maps."""
+    if not objects or not dropped:
+        return {name: tuple(keys) for name, keys in objects.items()}
+    omitted = set(dropped)
+    return {
+        name: tuple(key for key in keys if part(name, key) not in omitted)
+        for name, keys in objects.items()
+    }
 
 
 def unwrap_cell(cell: str) -> tuple[str, bool]:
