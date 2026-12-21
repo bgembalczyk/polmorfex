@@ -4,7 +4,7 @@ import heapq
 import time
 from collections import Counter, defaultdict
 from contextlib import ExitStack
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING
 
 from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io import (
@@ -37,10 +37,8 @@ from polmorfex.core.paths import (
     PREFIX_SUFFIX_SEGMENTATIONS_FILENAME,
     SUFFIX_SEGMENTATIONS_FILENAME,
 )
-from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import (
     INFLECTION_SOURCES,
-    format_sources,
     mask_from_csv,
     mask_from_flags,
     public_source_mask,
@@ -538,29 +536,6 @@ def render_propagated(
     return render_cuts(word, combined_cuts)
 
 
-def write_propagated(
-    pair: tuple[str, str],
-    parts: tuple[str, str, str, str, tuple[str, ...]],
-    sources: int,
-    ctx: ProcessingContext,
-) -> None:
-    """Write the row of ``pair`` with the cuts of its lemma."""
-    word, lemma = pair
-    lemma_cuts = ctx.base_cuts.get(lemma)
-    if not lemma_cuts:
-        return
-    ctx.tables.propagated.write(
-        (
-            word,
-            lemma,
-            render_cuts(lemma, lemma_cuts),
-            render_propagated(word, parts, lemma_cuts),
-        ),
-        sources=sources,
-        sampled=in_canary_sample(word, ctx.opts.propagated_sample_modulus),
-    )
-
-
 def classify_propagated_source(
     clipped: list[MorphPiece],
     lemma: str,
@@ -639,52 +614,6 @@ def build_inflection_typed_row(
         has_infl_prefix=bool(prefix),
         segments=tuple(pieces),
     )
-
-
-def record_segmentation(
-    pair: tuple[str, str],
-    all_parts: tuple[str, str, str, str, tuple[str, ...]],
-    sources: int,
-    ctx: ProcessingContext,
-    is_proper: Literal[True, False],
-) -> None:
-    """Record a segmented pair to the appropriate table and counters."""
-    word, lemma = pair
-    prefix, stem, separator, ending, clitics = all_parts
-    morphs = join_morphs((prefix, stem, separator, ending, *clitics))
-    target_table = (
-        ctx.tables.proper_segmentations
-        if is_proper
-        else ctx.tables.segmentations
-    )
-    modulus = (
-        ctx.opts.proper_sample_modulus
-        if is_proper
-        else ctx.opts.segmentation_sample_modulus
-    )
-    target_table.write(
-        (
-            word,
-            lemma,
-            prefix,
-            stem,
-            separator,
-            ending,
-            join_morphs(clitics),
-            morphs,
-        ),
-        sampled=in_canary_sample(word, modulus),
-        sources=sources,
-    )
-    ctx.counters.record_clean_counters(pair, all_parts, sources)
-    if not is_proper:
-        write_propagated(pair, all_parts, sources, ctx)
-    if ctx.tables.typed_segments is not None:
-        ctx.tables.typed_segments.write(
-            build_inflection_typed_row(
-                pair, all_parts, sources, ctx, is_proper=bool(is_proper)
-            )
-        )
 
 
 def classify_pair(
@@ -786,167 +715,6 @@ def rules_from_context(ctx: ProcessingContext) -> InflectionRules:
         verb_buckets=ctx.verb_buckets,
         base_cuts=ctx.base_cuts,
     )
-
-
-def process_pair(
-    pair: tuple[str, str],
-    sources: int,
-    ctx: ProcessingContext,
-    *,
-    is_proper: bool = False,
-    rules: InflectionRules | None = None,
-) -> None:
-    """Segment one word-lemma pair and write its rows."""
-    word, lemma = pair
-    opts = ctx.opts
-    decision = classify_pair(
-        pair,
-        rules_from_context(ctx) if rules is None else rules,
-        min_stem_length=opts.min_stem_length,
-        is_proper=is_proper,
-    )
-    if decision.kind in {"short_stem", "stem_alternation"}:
-        ctx.counters.linguistic[decision.kind] += 1
-        ctx.tables.alternations.write(
-            (word, lemma, decision.stem, decision.kind),
-            sources=sources,
-            sampled=in_canary_sample(word, opts.alternation_sample_modulus),
-        )
-        return
-    if decision.kind == "url":
-        ctx.counters.removed_urls.append(
-            f"{word}\t{lemma}\t{format_sources(sources)}"
-        )
-        return
-    if decision.kind == "non_alpha":
-        ctx.tables.non_alpha.write(
-            (word, lemma, decision.prefix, decision.stem, decision.ending),
-            sources=sources,
-            sampled=in_canary_sample(word, opts.non_alpha_sample_modulus),
-        )
-        return
-
-    all_parts = (
-        decision.prefix,
-        decision.stem,
-        decision.separator,
-        decision.ending,
-        decision.clitics,
-    )
-    record_segmentation(pair, all_parts, sources, ctx, is_proper)
-
-
-def process_uninflected_identities(
-    identities: dict[str, str],
-    identity_sources: dict[tuple[str, ...], int],
-    active_words: set[str],
-    adj_by_stem: dict[str, str],
-    ctx: ProcessingContext,
-) -> None:
-    """Write the identity forms that never inflect."""
-    opts = ctx.opts
-    rules = rules_from_context(ctx)
-    for word, pos in sorted(identities.items()):
-        if word in active_words or pos == "proper":
-            continue
-        sources = identity_sources.get((word,), 0)
-        decision = classify_identity(
-            word,
-            pos,
-            adj_by_stem,
-            rules,
-            min_adverb_stem_length=opts.min_adverb_stem_length,
-        )
-        if decision.kind == "adverb":
-            morphs = join_morphs(
-                (decision.prefix, decision.stem, decision.suffix)
-            )
-            ctx.tables.adverbs.write(
-                (
-                    word,
-                    decision.base_adj,
-                    decision.prefix,
-                    decision.stem,
-                    decision.suffix,
-                    morphs,
-                    decision.propagated,
-                ),
-                sources=sources,
-                sampled=in_canary_sample(word, opts.adverb_sample_modulus),
-            )
-            if ctx.tables.typed_segments is not None:
-                adv_pieces: list[MorphPiece] = []
-                if decision.prefix:
-                    adv_pieces.append(
-                        MorphPiece(
-                            morph=decision.prefix,
-                            role="prefix",
-                            origin="inflectional",
-                        )
-                    )
-                spans = ctx.lemma_spans.get(decision.base_adj)
-                if spans is not None:
-                    clipped = clip_spans(decision.stem, spans, propagated=True)
-                    adv_source = (
-                        "03d_adverb_propagated"
-                        if len(clipped) > 1
-                        else "03d_adverb"
-                    )
-                    adv_pieces.extend(clipped)
-                else:
-                    adv_pieces.append(
-                        MorphPiece(morph=decision.stem, role="stem")
-                    )
-                    adv_source = "03d_adverb"
-                adv_pieces.append(
-                    MorphPiece(
-                        morph=decision.suffix,
-                        role="suffix",
-                        origin="adverbial",
-                        canonical=decision.suffix,
-                    )
-                )
-                freq, tags = ctx.identity_rich.get(word, (0, ""))
-                ctx.tables.typed_segments.write(
-                    TypedSegmentRow(
-                        word=word,
-                        base_lemma=decision.base_adj,
-                        analysis_source=adv_source,
-                        is_citation=False,
-                        proper=False,
-                        pos=pos or "R",
-                        source_mask=sources,
-                        nkjp1m_freq=freq,
-                        tags=tags,
-                        zero_ending=False,
-                        has_infl_prefix=bool(decision.prefix),
-                        segments=tuple(adv_pieces),
-                    )
-                )
-            continue
-        ctx.tables.uninflected.write(
-            (word, decision.pos),
-            sources=sources,
-            sampled=in_canary_sample(word, opts.uninflected_sample_modulus),
-        )
-        if ctx.tables.typed_segments is not None:
-            freq, tags = ctx.identity_rich.get(word, (0, ""))
-            ctx.tables.typed_segments.write(
-                TypedSegmentRow(
-                    word=word,
-                    base_lemma=word,
-                    analysis_source="03d_uninflected",
-                    is_citation=True,
-                    proper=False,
-                    pos="" if decision.pos == EMPTY_CELL else decision.pos,
-                    source_mask=sources,
-                    nkjp1m_freq=freq,
-                    tags=tags,
-                    zero_ending=False,
-                    has_infl_prefix=False,
-                    segments=(MorphPiece(morph=word, role="stem"),),
-                )
-            )
 
 
 def load_lemma_spans(
@@ -1128,29 +896,27 @@ def process_all(
     for word, lemma, mask in iter_sorted_pairs(
         inputs.pairs, inputs.citation_pairs
     ):
-        process_pair((word, lemma), mask, ctx, is_proper=False, rules=rules)
+        ctx.process_pair((word, lemma), mask, is_proper=False, rules=rules)
     if ctx.tables.typed_segments is not None:
         ctx.tables.typed_segments.mark_stream_boundary()
     proper_rules = rules_from_context(proper_ctx)
     for word, lemma, mask in iter_sorted_pairs(
         inputs.proper_pairs, inputs.proper_citation_pairs
     ):
-        process_pair(
+        proper_ctx.process_pair(
             (word, lemma),
             mask,
-            proper_ctx,
             is_proper=True,
             rules=proper_rules,
         )
     if ctx.tables.typed_segments is not None:
         ctx.tables.typed_segments.mark_stream_boundary()
     adj_by_stem = build_adj_stem_map(ctx.stems_by_lemma, inputs.identity_pos)
-    process_uninflected_identities(
+    ctx.process_uninflected_identities(
         inputs.identity_pos,
         inputs.identity_sources,
         inputs.active_words,
         adj_by_stem,
-        ctx,
     )
 
 

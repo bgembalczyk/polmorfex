@@ -91,13 +91,10 @@ from polmorfex.pipeline.inflectional_segmentation.functions import (
     match_deadjectival_adverb,
     peel_clitics,
     process_all,
-    process_pair,
-    process_uninflected_identities,
     render_propagated,
     segment_inflections,
     split_inflection,
     split_separated_inflection,
-    write_propagated,
 )
 
 __all__ = [
@@ -145,11 +142,8 @@ __all__ = [
     "match_deadjectival_adverb",
     "peel_clitics",
     "process_all",
-    "process_pair",
-    "process_uninflected_identities",
     "render_propagated",
     "segment_inflections",
     "split_inflection",
     "split_separated_inflection",
-    "write_propagated",
 ]
