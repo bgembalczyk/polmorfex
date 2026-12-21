@@ -20,6 +20,7 @@ if TYPE_CHECKING:
 DEFERRED_FORMS_KEY = "deferred_forms_file"
 DICTIONARY_COLUMNS_KEY = "dictionary_columns"
 DEDUPLICATED_LISTS_KEY = "deduplicated_lists"
+FILTERED_TEMPLATES_KEY = "filtered_templates"
 COMPANION_TABLES_KEY = "companion_tables"
 ERROR_FORM_REASON = "error_unrecognized_form"
 ORPHANED_HEADER_REASON = "orphaned_table_header"
@@ -117,6 +118,15 @@ DICTIONARY_COLUMNS: dict[str, tuple[DictionaryColumnSpec, ...]] = {
 # Lifted list groups whose exact duplicate items (across all active
 # columns in the group) are deduplicated, keeping first occurrences.
 DEDUPLICATED_LISTS: dict[str, dict[str, tuple[str, ...]]] = {
+    "kaikki_enwiktionary": {
+        "etymology_templates": (
+            "etymology_templates.name",
+            "etymology_templates.args.1",
+            "etymology_templates.args.2",
+            "etymology_templates.args.3",
+        ),
+        "etymology_links": ("etymology_links",),
+    },
     "kaikki_plwiktionary": {
         "forms": ("forms.form", "forms.tags", "forms.sense_index"),
         "related": (
@@ -126,6 +136,94 @@ DEDUPLICATED_LISTS: dict[str, dict[str, tuple[str, ...]]] = {
         ),
     },
 }
+
+
+@dataclass(frozen=True, slots=True)
+class TemplateFilterRule:
+    """Rule dropping auxiliary templates from synchronized columns."""
+
+    group: str
+    name_column: str
+    columns: tuple[str, ...]
+    excluded_names: frozenset[str]
+
+
+HELPER_ETYMOLOGY_TEMPLATES = frozenset(
+    {"etydate", "lit", "m-g", "mdash", "ref", "yesno"}
+)
+TEMPLATE_FILTERS: dict[str, tuple[TemplateFilterRule, ...]] = {
+    "kaikki_enwiktionary": (
+        TemplateFilterRule(
+            group="etymology_templates",
+            name_column="etymology_templates.name",
+            columns=(
+                "etymology_templates.name",
+                "etymology_templates.args.1",
+                "etymology_templates.args.2",
+                "etymology_templates.args.3",
+            ),
+            excluded_names=HELPER_ETYMOLOGY_TEMPLATES,
+        ),
+    ),
+}
+
+
+def template_filters_for(
+    source: str, columns: Sequence[str]
+) -> tuple[TemplateFilterRule, ...]:
+    """Return configured template filters whose columns exist."""
+    configured = TEMPLATE_FILTERS.get(source, ())
+    if not configured:
+        return ()
+    present = set(columns)
+    result: list[TemplateFilterRule] = []
+    for rule in configured:
+        if rule.name_column not in present:
+            continue
+        active_cols = tuple(c for c in rule.columns if c in present)
+        if active_cols:
+            result.append(
+                TemplateFilterRule(
+                    rule.group,
+                    rule.name_column,
+                    active_cols,
+                    rule.excluded_names,
+                )
+            )
+    return tuple(result)
+
+
+def filter_template_group(
+    row: Mapping[str, str], rule: TemplateFilterRule
+) -> tuple[dict[str, str], int]:
+    """Drop excluded template entries across synchronized columns."""
+    name_cell = row.get(rule.name_column, "")
+    if not name_cell:
+        return dict(row), 0
+    names = json.loads(name_cell)
+    if not isinstance(names, list):
+        msg = f"Expected JSON list in {rule.name_column!r}"
+        raise TypeError(msg)
+    kept = [
+        idx
+        for idx, name in enumerate(names)
+        if not (isinstance(name, str) and name in rule.excluded_names)
+    ]
+    removed = len(names) - len(kept)
+    if not removed:
+        return dict(row), 0
+    updated = dict(row)
+    if not kept:
+        for col in rule.columns:
+            updated[col] = ""
+        return updated, removed
+    for col in rule.columns:
+        cell = row.get(col, "")
+        if not cell:
+            continue
+        items = json.loads(cell)
+        updated[col] = json_text([items[i] for i in kept])
+    return updated, removed
 
 
 @dataclass(frozen=True, slots=True)

@@ -27,16 +27,20 @@ from polmorfex.pipeline.form_cleanup import (
     DEFERRED_FORM_JSON_COLUMNS,
     DEFERRED_FORMS_KEY,
     DICTIONARY_COLUMNS_KEY,
+    FILTERED_TEMPLATES_KEY,
     CompanionTableSpec,
     DeferredFormRow,
     DictionaryColumnSpec,
     FormDeferralRule,
+    TemplateFilterRule,
     companion_tables_for,
     deduplicate_row_lists,
     deduplicated_lists_for,
     dictionary_columns_for,
+    filter_template_group,
     form_deferral_rule_for,
     split_deferred_forms,
+    template_filters_for,
 )
 from polmorfex.pipeline.lifted_tables.constants import (
     DEPTHS_KEY,
@@ -324,6 +328,7 @@ class TableWriters:
     filtered_values: dict[str, frozenset[str]]
     uniform_lists: tuple[str, ...]
     form_deferral: FormDeferralRule | None
+    template_filters: tuple[TemplateFilterRule, ...]
     dedup_groups: dict[str, tuple[str, ...]]
     deduplicate_rows: bool
     companions: tuple[tuple[CompanionTableSpec, tuple[str, ...]], ...]
@@ -339,6 +344,8 @@ class TableWriters:
     deferred_forms_rows: dict[str, int]
     dedup_removed: dict[tuple[str, str], int]
     dedup_affected: dict[tuple[str, str], int]
+    tmpl_filtered_removed: dict[tuple[str, str], int]
+    tmpl_filtered_affected: dict[tuple[str, str], int]
     seen_rows: dict[str, set[tuple[str, ...]]]
     dropped_dup_rows: dict[str, int]
     companion_writers: dict[tuple[str, str], SampledTsvWriter]
@@ -493,6 +500,10 @@ class TableWriters:
                     sampling,
                 )
         part_cols_set = set(part_cols)
+        if self.template_filters:
+            processed = self._filter_templates(
+                active_part, processed, part_cols_set
+            )
         if self.dedup_groups:
             processed = self._deduplicate_lists(
                 active_part, processed, part_cols_set
@@ -614,6 +625,25 @@ class TableWriters:
         for key, src_val, tgt_val in pending:
             self.mapped_values.setdefault(key, {})[src_val] = tgt_val
         return ()
+
+    def _filter_templates(
+        self, part: str, row: dict[str, str], part_cols: set[str]
+    ) -> dict[str, str]:
+        """Remove auxiliary templates across synchronized columns."""
+        updated = row
+        for rule in self.template_filters:
+            if not set(rule.columns) <= part_cols:
+                continue
+            updated, removed = filter_template_group(updated, rule)
+            if removed:
+                key = (part, rule.group)
+                self.tmpl_filtered_removed[key] = (
+                    self.tmpl_filtered_removed.get(key, 0) + removed
+                )
+                self.tmpl_filtered_affected[key] = (
+                    self.tmpl_filtered_affected.get(key, 0) + 1
+                )
+        return updated
 
     def _deduplicate_lists(
         self, part: str, row: dict[str, str], part_cols: set[str]
@@ -914,6 +944,21 @@ class TableWriters:
         part_uniform = [c for c in self.uniform_lists if c in part_cols_set]
         if part_uniform:
             summary[UNIFORM_LISTS_KEY] = part_uniform
+        part_tmpl_filt = {
+            rule.group: {
+                "excluded_names": sorted(rule.excluded_names),
+                "affected_rows": self.tmpl_filtered_affected.get(
+                    (part, rule.group), 0
+                ),
+                "removed_items": self.tmpl_filtered_removed.get(
+                    (part, rule.group), 0
+                ),
+            }
+            for rule in self.template_filters
+            if set(rule.columns) <= part_cols_set
+        }
+        if part_tmpl_filt:
+            summary[FILTERED_TEMPLATES_KEY] = part_tmpl_filt
         part_dedup = {
             group: {
                 "columns": list(cols),
@@ -993,6 +1038,7 @@ def export_table(
     filtered_values = filtered_values_for(source, active_columns)
     uniform_lists = uniform_list_columns_for(source, active_columns)
     form_deferral = form_deferral_rule_for(source, active_columns)
+    template_filters = template_filters_for(source, active_columns)
     dedup_groups = deduplicated_lists_for(source, active_columns)
     dictionary_specs = dictionary_columns_for(source, active_columns)
     split = table_split_for(source, active_columns)
@@ -1017,6 +1063,7 @@ def export_table(
         filtered_values={k: frozenset(v) for k, v in filtered_values.items()},
         uniform_lists=uniform_lists,
         form_deferral=form_deferral,
+        template_filters=template_filters,
         dedup_groups=dedup_groups,
         deduplicate_rows=source in DEDUPLICATE_ROWS,
         companions=companions,
@@ -1032,6 +1079,8 @@ def export_table(
         deferred_forms_rows={},
         dedup_removed={},
         dedup_affected={},
+        tmpl_filtered_removed={},
+        tmpl_filtered_affected={},
         seen_rows={},
         dropped_dup_rows={},
         companion_writers={},

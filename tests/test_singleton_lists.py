@@ -13,6 +13,7 @@ from polmorfex.pipeline.form_cleanup import (
     DEFERRED_FORMS_KEY,
     DICTIONARY_COLUMNS_KEY,
     ERROR_FORM_REASON,
+    FILTERED_TEMPLATES_KEY,
     FORM_DEFERRAL_RULES,
     ORPHANED_HEADER_REASON,
     DeferredFormRow,
@@ -3565,3 +3566,104 @@ def test_stage00b_uw_normalizes_tags_label_dictionary(
     )
     for rec, expected in zip(read_back, records, strict=True):
         assert json.loads(rec.cells["tags"]) == expected["tags"]
+
+
+def test_stage00b_kaikki_en_filters_and_deduplicates_etymology(
+    tmp_path: Path,
+) -> None:
+    """Drop helper etymology templates and deduplicate entries."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+    sense = {
+        "tags": ["masculine"],
+        "id": "en-w-1",
+        "categories": [{"name": "Polish nouns"}],
+    }
+    records: list[dict[str, Any]] = [
+        {
+            "word": "remonta",
+            "pos": "noun",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "f"}}],
+            "etymology_templates": [
+                {"name": "m-g", "args": {"1": "x"}},
+                {"name": "ety", "args": {"1": "pl", "2": ":bor", "3": "fr:r"}},
+                {"name": "yesno", "args": {"1": "1"}},
+                {"name": "ety", "args": {"1": "pl", "2": ":bor", "3": "fr:r"}},
+                {"name": "lit", "args": {"1": "y"}},
+                {"name": "bor", "args": {"1": "pl", "2": "fr", "3": "r"}},
+            ],
+            "etymology_links": [
+                ["remonter", "remonter#French"],
+                ["remonter", "remonter#French"],
+                ["French", "French#English"],
+            ],
+            "senses": [sense],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "only_helper",
+            "pos": "noun",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-in"}}],
+            "etymology_templates": [
+                {"name": "etydate", "args": {"1": "1900"}},
+                {"name": "mdash", "args": {}},
+                {"name": "ref", "args": {"1": "a"}},
+            ],
+            "senses": [sense],
+            "dataset": "kaikki_enwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        records,
+        json_columns=[
+            "word",
+            "pos",
+            "head_templates",
+            "etymology_templates",
+            "etymology_links",
+            "senses",
+        ],
+    )
+    out = tmp_path / "00b"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
+    removed_helpers = 6
+    assert (
+        table[FILTERED_TEMPLATES_KEY]["etymology_templates"]["removed_items"]
+        == removed_helpers
+    )
+    assert (
+        table[DEDUPLICATED_LISTS_KEY]["etymology_templates"]["removed_items"]
+        == 1
+    )
+    assert (
+        table[DEDUPLICATED_LISTS_KEY]["etymology_links"]["removed_items"] == 1
+    )
+
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_enwiktionary",
+            summary["tables"]["kaikki_enwiktionary"],
+        ).records("records")
+    )
+    assert json.loads(read_back[0].cells["etymology_templates"]) == [
+        {"name": "ety", "args": {"1": "pl", "2": ":bor", "3": "fr:r"}},
+        {"name": "bor", "args": {"1": "pl", "2": "fr", "3": "r"}},
+    ]
+    assert json.loads(read_back[0].cells["etymology_links"]) == [
+        ["remonter", "remonter#French"],
+        ["French", "French#English"],
+    ]
+    assert read_back[1].cells["etymology_templates"] == ""
