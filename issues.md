@@ -1,5 +1,1523 @@
 # Otwarte sprawy
 
+## Zadania refaktoryzacyjne (2026-12-21)
+
+### REF-177 — `core/morphology/__init__.py` bez importów spoza pakietu
+
+- [ ] Usunąć z `src/polmorfex/core/morphology/__init__.py` importy
+  (i odpowiadające im wpisy w `__all__`) pochodzące spoza
+  `src/polmorfex/core/morphology/`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Jedyny import spoza pakietu to `from polmorfex.core.types import Pair, Split`
+  (wraz z wpisami `"Pair"` i `"Split"` w `__all__`, zostawiony wcześniej przy
+  `REF-02`). Importy z `constants`, `functions` i `split_reason` pakietu
+  zostają.
+- Zewnętrzni użytkownicy tych re-eksportów (11 plików w
+  `src/polmorfex/pipeline/`, brak użyć w `tests/`):
+  - `Pair`: `pipeline/polish_wfn/functions.py`,
+    `pipeline/relation_partition/dataclasses.py`,
+    `pipeline/relation_partition/functions.py`,
+    `pipeline/relation_partition/named_tuples.py`,
+    `pipeline/relation_tables/data_classes.py`,
+    `pipeline/relation_tables/functions.py`, `pipeline/types.py`,
+    `pipeline/word_relations/dataclasses.py`,
+    `pipeline/word_relations/functions.py`;
+  - `Split`: `pipeline/derivational_segmentation/dataclasses.py`,
+    `pipeline/derivational_segmentation/functions.py`.
+- Kolejność: najpierw przepiąć wszystkie 11 importów na
+  `polmorfex.core.types` (część pod `TYPE_CHECKING`, zgodnie z regułami `TC`
+  ruffa), potem usunąć import i dwa wpisy z `__all__` w
+  `core/morphology/__init__.py`.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest`, oraz `uv run python -c "import polmorfex.pipeline"`. Zmiana nie
+  dotyka zachowania potoku, więc przebieg nie jest potrzebny.
+
+### REF-178 — `NamedTuple` i klasy z `ccpl_table/functions.py` do osobnych plików
+
+- [ ] Wydzielić klasy `NamedTuple` z
+  `src/polmorfex/pipeline/ccpl_table/functions.py` do nowego modułu
+  `src/polmorfex/pipeline/ccpl_table/named_tuples.py` (konwencja analogiczna
+  do `src/polmorfex/pipeline/relation_partition/named_tuples.py`), a każdą ze
+  zwykłych klas do własnego pliku (`span.py`, `scan.py`).
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- W `ccpl_table/functions.py` znajdują się:
+  - trzy klasy `NamedTuple` do `named_tuples.py`: `Analysis` (`orth`,
+    `base`, `ctag`), `Past` (`number`, `gender`, `aspect`, `base`) i `Found`
+    (`sentence`, `token`, `ns`, `analysed`);
+  - dwie zwykłe klasy do osobnych plików: `Span` →
+    `src/polmorfex/pipeline/ccpl_table/span.py` oraz `Scan` →
+    `src/polmorfex/pipeline/ccpl_table/scan.py`.
+- Brak ryzyka cyklu importów:
+  - `named_tuples.py` importuje wyłącznie `from typing import Any,
+    NamedTuple`;
+  - `span.py` nie ma żadnych importów;
+  - `scan.py` importuje `MARKS` z `ccpl_table.constants`, `Span` z
+    `ccpl_table.span` oraz `re` pod `TYPE_CHECKING`.
+- Zmiany w pakiecie:
+  1. Utworzyć `named_tuples.py` (`Analysis`, `Past`, `Found`), `span.py`
+     (`Span`) i `scan.py` (`Scan`).
+  2. W `ccpl_table/functions.py` usunąć definicje tych pięciu klas,
+     `NamedTuple` z importu `typing` oraz blok `if TYPE_CHECKING: import re`
+     (używany wyłącznie przez `Scan.read`); zaimportować `Analysis`, `Found`,
+     `Past` z `.named_tuples` oraz `Scan` z `.scan`.
+  3. W `ccpl_table/__init__.py` przepiąć import `Found` z `.functions` na
+     `.named_tuples` (publiczne `__all__` bez zmian; `Span` i `Scan` nie są
+     re-eksportowane i żaden plik poza pakietem nie importuje bezpośrednio z
+     `ccpl_table.functions`).
+- Związek z innymi zadaniami: `SRC-06` planuje później przeniesienie całego
+  pakietu `ccpl_table/` do `source_modules/ccpl/`.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (w szczególności `tests/test_ccpl_merge.py`,
+  `tests/test_ccpl_recovery.py`, `tests/test_source_words.py`,
+  `tests/test_token_rows.py`). Zmiana nie dotyka zachowania potoku.
+
+### REF-179 — schemat zależności i kierunki importów dla modułów i submodułów `polmorfex`
+
+- [ ] Zbudować kompletny schemat zależności między pakietami, modułami i
+  submodułami całego `src/polmorfex/`, ustalić dozwolone i zakazane
+  kierunki importów oraz zweryfikować istniejące naruszenia (w tym
+  `ccpl_table/constants.py` importujący `TokenRows` z `token_rows`).
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Bezpośredni impuls: `src/polmorfex/pipeline/ccpl_table/constants.py`
+  importuje klasę `TokenRows` z `polmorfex.pipeline.token_rows` i tworzy
+  jej instancję (`TOKEN_ROWS = TokenRows(...)`) w module stałych. Dziś brak
+  jawnej, weryfikowalnej specyfikacji:
+  1. zależności między pakietami najwyższego poziomu (`core`, `sources`,
+     `readers`, `pipeline`, `cli`, a docelowo `source_modules` z `SRC-00`),
+  2. zależności między pakietami wewnątrz `pipeline/` (etapy 00a–04 i
+     moduły współdzielone — kierunek zgodny z DAG-iem potoku, bez importów
+     wstecznych),
+  3. warstw wewnątrz pojedynczego pakietu (`types`, `enums`, `constants`,
+     `named_tuples`, `dataclasses`, klasy z logiką, `functions`, `registry`,
+     `__init__` — np. czy `constants.py` wolno importować klasy z innego
+     pakietu, czy takie obiekty należą do `registry.py` lub osobnego modułu).
+- Zakres prac:
+  1. Wygenerować aktualny graf importów (z rozróżnieniem importów
+     uruchomieniowych i `TYPE_CHECKING` oraz lokalnych `# noqa: PLC0415`)
+     dla całego `src/polmorfex/`.
+  2. Zdefiniować docelowy schemat warstw i dozwolonych kierunków importów
+     (zarówno między pakietami, jak i między submodułami wewnątrz pakietu)
+     oraz udokumentować go w `agents/wiki/architektura.md`.
+  3. Wskazać wszystkie obecne odchylenia (w tym przypadek
+     `ccpl_table/constants.py` → `token_rows`, lokalne importy łamiące
+     cykle jak `ccpl_table/functions.py` ↔ `tokens.py` czy importy wsteczne
+     między etapami) i rozstrzygnąć, które wymagają refaktoryzacji.
+  4. Rozważyć automatyczną bramkę weryfikującą kierunki importów (np.
+     `import-linter`, `tach` albo lekki test AST w `tests/`), zgodnie z
+     zasadą preferowania gotowych rozwiązań z `AGENTS.md`.
+- Związek z innymi zadaniami: spójność z `REF-134`–`REF-153` (wspólne stałe
+  i typy w `core/`/`pipeline/`) oraz `SRC-00` (docelowa warstwa
+  `source_modules/`).
+
+### REF-180 — wydzielić `pick_longer` z `compound_detection/dataclasses.py`
+
+- [ ] Przenieść funkcję `pick_longer` z
+  `src/polmorfex/pipeline/compound_detection/dataclasses.py` do osobnego
+  modułu w pakiecie `compound_detection/` (poza `dataclasses.py`).
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- `pick_longer(best: Chain | None, candidate: Chain) -> Chain` jest luźną
+  funkcją pomocniczą w `dataclasses.py`, używaną przez
+  `ChainConfig.find_chain` (przeniesioną tam w `REF-63`) oraz testowaną w
+  `tests/test_compound_detection.py` (import przez
+  `polmorfex.pipeline.compound_detection`).
+- Nie można jej przenieść bezpośrednio do `compound_detection/functions.py`,
+  bo `functions.py` importuje klasy z `dataclasses.py` (powstałby cykl
+  `dataclasses.py` ↔ `functions.py`).
+- Docelowo umieścić ją w bezcyklicznym module liściowym pakietu (np.
+  `src/polmorfex/pipeline/compound_detection/helpers.py` lub `chains.py`),
+  importującym `Chain` z `polmorfex.pipeline.types` w bloku `TYPE_CHECKING`:
+  1. Utworzyć moduł z `pick_longer`.
+  2. W `compound_detection/dataclasses.py` usunąć definicję `pick_longer` i
+     zaimportować ją z nowego modułu.
+  3. W `compound_detection/__init__.py` przepiąć import `pick_longer` z
+     `.dataclasses` na nowy moduł (publiczne `__all__` i import w
+     `tests/test_compound_detection.py` bez zmian).
+- Uwaga: jeśli w przyszłości klasy z metodami (`Boundaries`, `ChainConfig`
+  itd.) zostaną wydzielone z `dataclasses.py` do osobnych plików, ten sam
+  moduł może naturalnie współistnieć bez cyklu (zob. też `REF-144` dla
+  lokalnych aliasów `ParentRel`/`Chain` w `dataclasses.py` oraz `REF-179`).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_compound_detection.py`). Zmiana nie dotyka zachowania
+  potoku.
+
+### REF-181 — nazwane typy wyników dla `load_identity_forms`, `load_tagged_pairs_with_meta` i `load_tagged_pairs`
+
+- [ ] Zastąpić złożone, nienazwane krotki zwracane przez `load_identity_forms`,
+  `load_tagged_pairs_with_meta` i `load_tagged_pairs` w
+  `src/polmorfex/pipeline/inflectional_segmentation/functions.py` czytelnymi
+  nazwanymi typami (`NamedTuple` lub `@dataclass` oraz aliasami dla elementów).
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Obecne sygnatury w `inflectional_segmentation/functions.py`:
+  - `load_identity_forms` →
+    `tuple[dict[str, str], dict[tuple[str, ...], int], dict[str, tuple[int, str]]]`
+    (`identity_pos`, `identity_sources`, `identity_rich` z parą `(freq, tags)`);
+  - `load_tagged_pairs_with_meta` →
+    `tuple[list[tuple[str, str, int]], dict[tuple[str, str], str], dict[tuple[str, str], tuple[int, str]]]`
+    (`pairs`, `tags_by_pair`, `pair_meta` z `(word, lemma, mask)` i `(freq, tags)`);
+  - `load_tagged_pairs` →
+    `tuple[list[tuple[str, str, int]], dict[tuple[str, str], str]]`
+    (`pairs`, `tags_by_pair`).
+- Wywołujący:
+  - `load_identity_forms` i `load_tagged_pairs_with_meta` są wywoływane
+    wyłącznie przez `InflectionInputs.load` w
+    `inflectional_segmentation/dataclasses.py`;
+  - `load_tagged_pairs` jest re-eksportowana w
+    `inflectional_segmentation/__init__.py` (brak bezpośrednich wywołań w
+    `src/` i `tests/`; użycie `NamedTuple` pozwala zachować kompatybilność z
+    rozpakowywaniem krotki, jeśli publiczne API ma pozostać niezmienione).
+- Proponowane uproszczenie:
+  1. Zdefiniować nazwane typy wyników (np. `IdentityForms`,
+     `TaggedPairsWithMeta`, `TaggedPairs` jako `NamedTuple` lub
+     `@dataclass(frozen=True, slots=True)` w `dataclasses.py` albo
+     `named_tuples.py` pakietu) oraz nazwane typy/aliasy elementów (np.
+     `Pair` z `core/types.py`, `MaskedPair` dla `(word, lemma, mask)`,
+     `RichMeta` / `InflMeta` dla `(freq, tags)`).
+  2. Zaktualizować adnotacje w `load_identity_forms`,
+     `load_tagged_pairs_with_meta`, `load_tagged_pairs` oraz wywołania w
+     `InflectionInputs.load` (i ewentualnie pola `InflectionInputs`, jeśli
+     upraszcza to kod).
+- Związek z innymi zadaniami: spójne z `REF-152` (konsekwentne użycie
+  `Pair`) oraz `REF-144`–`REF-153` (wspólne aliasy typów w `pipeline/types.py`).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_inflectional_segmentation.py`, `tests/test_golden.py`).
+  Zmiana nie dotyka zachowania potoku.
+
+### REF-182 — podział `ProcessingContext.process_uninflected_identities`
+
+- [ ] Podzielić metodę `ProcessingContext.process_uninflected_identities` w
+  `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py` na
+  mniejsze, prostsze metody pomocnicze.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Metoda `process_uninflected_identities` (`dataclasses.py:670-790`, ok.
+  120 linii, zagnieżdżenie do 5 poziomów) łączy w jednej pętli:
+  1. filtrowanie form tożsamościowych i klasyfikację (`classify_identity`),
+  2. obsługę gałęzi przysłówków (`decision.kind == "adverb"`): zapis do
+     `tables.adverbs`, składanie listy `MorphPiece` (prefiks, przycięcie
+     `lemma_spans` przez `clip_spans` lub goły temat, sufiks przysłówkowy),
+     wyznaczenie `analysis_source` (`03d_adverb` / `03d_adverb_propagated`)
+     oraz zapis `TypedSegmentRow` do `tables.typed_segments`,
+  3. obsługę gałęzi nieodmiennych: zapis do `tables.uninflected` oraz
+     zapis `TypedSegmentRow` (`03d_uninflected`).
+- Proponowany podział bez zmiany kolejności zapisów ani logiki:
+  1. `_record_adverb(word, pos, decision, sources)` — zapis wiersza do
+     `tables.adverbs` i (jeśli włączone) wywołanie zapisu segmentów;
+  2. `_adverb_segments(decision)` — budowa `(adv_pieces, adv_source)` z
+     `lemma_spans` / `clip_spans`;
+  3. `_record_uninflected(word, decision, sources)` — zapis wiersza do
+     `tables.uninflected` i `TypedSegmentRow`.
+  `process_uninflected_identities` zostaje krótką pętlą po
+  `sorted(identities.items())` z wywołaniem `classify_identity` i wyborem
+  jednej z dwóch metod.
+- Jedynym wywołującym jest `ProcessingContext.process_all` w tym samym
+  pliku (`dataclasses.py:532`); brak zewnętrznych wywołań.
+- Do zachowania: kolejność wierszy (`sorted(identities.items())`), próbki
+  (`adverb_sample_modulus`, `uninflected_sample_modulus`), wartości
+  `pos`/`EMPTY_CELL` oraz dokładna zawartość `TypedSegmentRow`.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_inflectional_segmentation.py`, `tests/test_golden.py`,
+  `tests/test_public_projection.py`). Zmiana nie dotyka zachowania potoku.
+
+### REF-183 — ocena i grupowanie pól `InflectionalSegmentationOptions` i `InflectionalSegmentationResult`
+
+- [ ] Ocenić liczbę pól w `InflectionalSegmentationOptions` (16 pól) oraz
+  `InflectionalSegmentationResult` (28 pól) w
+  `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py` i
+  rozważyć ich pogrupowanie w spójne podobiekty.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- `InflectionalSegmentationOptions` (`dataclasses.py:839-857`, 16 pól)
+  łączy trzy wyraźne grupy konfiguracji:
+  1. ścieżki (5): `word_relations_dir`, `derivations_seg_dir`,
+     `compounds_dir`, `output_dir`, `sources_dir`;
+  2. progi lingwistyczne (4): `min_prefix_lemmas`, `min_clitic_lemmas`,
+     `min_stem_length`, `min_adverb_stem_length`;
+  3. moduły próbek (7): `segmentation_sample_modulus`,
+     `proper_sample_modulus`, `propagated_sample_modulus`,
+     `adverb_sample_modulus`, `uninflected_sample_modulus`,
+     `alternation_sample_modulus`, `non_alpha_sample_modulus`.
+- `InflectionalSegmentationResult` (`dataclasses.py:861-891`, 28 pól)
+  łączy cztery grupy danych wynikowych:
+  1. ścieżki wyjściowe (9): `segmentations_path` … `summary_path`;
+  2. liczniki wierszy (12): `clean_rows` … `removed_url_rows`;
+  3. rozkłady i liczby unikatów (6): `linguistic`, `prefixes`, `separators`,
+     `clitics`, `unique_stems`, `unique_endings`;
+  4. czas wykonania (1): `elapsed_seconds`.
+- Zakres oceny i ewentualnej refaktoryzacji:
+  1. Sprawdzić wszystkich konsumentów obu klas (`cli/`, `pipeline/runner/`,
+     `pipeline/run_manifest/` — serializacja `stage_parameters`, oraz
+     `tests/test_inflectional_segmentation.py` i pozostałe testy), które
+     pola są faktycznie czytane poza etapem 03d.
+  2. Rozstrzygnąć, czy pogrupować pola w małe zamrożone klasy danych (np.
+     `Thresholds` / `SampleModuli` w opcjach oraz `OutputPaths` /
+     `SegmentationCounts` lub `TableInfo` w wyniku), czy ograniczyć zmianę
+     do uproszczenia konstruktora / usunięcia zbędnych pól wyniku.
+  3. Uwaga na zgodność `RUN_MANIFEST.yaml`: zmiana struktury pól
+     `InflectionalSegmentationOptions` wpływa na serializację parametrów
+     etapu w `run_manifest` (`stage_parameters`); upewnić się, że format
+     manifestu pozostaje czytelny i deterministyczny.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_inflectional_segmentation.py`, `tests/test_cli.py`,
+  `tests/test_run_manifest.py`, `tests/test_golden.py`).
+
+### REF-184 — usunięcie zbędnych aliasów `DEFAULT_*_MODULUS = SAMPLE_MODULUS`
+
+- [ ] Usunąć zbędne stałe-aliasy równe `SAMPLE_MODULUS` (m.in.
+  `DEFAULT_SEGMENTATION_MODULUS`, `DEFAULT_PROPAGATED_MODULUS`,
+  `DEFAULT_ADVERB_MODULUS`, `DEFAULT_UNINFLECTED_MODULUS`,
+  `DEFAULT_ALTERNATION_MODULUS`, `DEFAULT_NON_ALPHA_MODULUS` oraz analogiczne
+  w pozostałych pakietach) i używać bezpośrednio `SAMPLE_MODULUS` z
+  `polmorfex.core.constants`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- W kodzie istnieje obecnie 21 pustych aliasów o wartości `SAMPLE_MODULUS`
+  (`16384`) w pięciu plikach `constants.py`:
+  - `src/polmorfex/core/constants.py` (1): `DEFAULT_SAMPLE_MODULUS`;
+  - `src/polmorfex/pipeline/words/constants.py` (1):
+    `DEFAULT_WORD_LIST_MODULUS`;
+  - `src/polmorfex/pipeline/word_relations/constants.py` (11):
+    `DEFAULT_INFLECTION_MODULUS`, `DEFAULT_IDENTITY_MODULUS`,
+    `DEFAULT_PROPER_NAME_MODULUS`, `DEFAULT_ARCHAIC_MODULUS`,
+    `DEFAULT_DIALECT_MODULUS`, `DEFAULT_RARE_MODULUS`,
+    `DEFAULT_POLIMORF_CONFLICT_MODULUS`, `DEFAULT_MULTI_LEMMA_MODULUS`,
+    `DEFAULT_DERIVATION_MODULUS`, `DEFAULT_AMBIGUOUS_MODULUS`,
+    `DEFAULT_RELATION_MODULUS`;
+  - `src/polmorfex/pipeline/inflectional_segmentation/constants.py` (6):
+    `DEFAULT_SEGMENTATION_MODULUS`, `DEFAULT_PROPAGATED_MODULUS`,
+    `DEFAULT_ADVERB_MODULUS`, `DEFAULT_UNINFLECTED_MODULUS`,
+    `DEFAULT_ALTERNATION_MODULUS`, `DEFAULT_NON_ALPHA_MODULUS`;
+  - `src/polmorfex/pipeline/morph_inventory/constants.py` (2):
+    `DEFAULT_WORD_SAMPLE_MODULUS`, `DEFAULT_STEM_SAMPLE_MODULUS`.
+- Część etapów (`compound_detection`, `derivational_segmentation`,
+  `source_words`, `parsed_sources`, `raw_sources`, `polish_wfn`) już
+  korzysta bezpośrednio z `SAMPLE_MODULUS`.
+- Kroki:
+  1. Zastąpić wszystkie użycia powyższych aliasów bezpośrednim importem
+     `from polmorfex.core.constants import SAMPLE_MODULUS` (w `dataclasses.py`,
+     `core/io/tsv_sampling.py`, `pipeline/base_lemmas/dataclasses.py`,
+     `pipeline/morph_stats/morph_table_writer.py`, `tests/`).
+  2. Usunąć definicje aliasów z plików `constants.py` oraz ich re-eksporty
+     z `__init__.py` i `__all__` poszczególnych pakietów (m.in.
+     `morph_inventory/__init__.py`, `inflectional_segmentation/__init__.py`,
+     `word_relations/__init__.py`, `words/__init__.py`, `core/__init__.py`).
+- Uwaga: nie zmieniać samej wartości `SAMPLE_MODULUS = 16384` ani domyślnych
+  wartości pól w klasach opcji, więc zawartość próbek i `SUMMARY.yaml`
+  pozostają identyczne.
+- Związek z innymi zadaniami: spójne z `REF-183` (uproszczenie opcji
+  `InflectionalSegmentationOptions`) oraz `REF-134`–`REF-143`.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest`, oraz `uv run python -c "import polmorfex.pipeline"`. Zmiana nie
+  dotyka zachowania potoku.
+
+### REF-185 — wydzielić `present` z `Lift.describe`
+
+- [ ] Wydzielić zagnieżdżoną funkcję `present` z `Lift.describe` w
+  `src/polmorfex/pipeline/lifted_tables/lift.py` jako pełnoprawną metodę
+  pomocniczą (`@staticmethod` w `Lift`) lub funkcję pomocniczą w
+  `src/polmorfex/pipeline/lifted_tables/functions.py`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- W `Lift.describe` (`lift.py:110-131`) zagnieżdżona funkcja
+  `present(name: str) -> bool` sprawdza wyłącznie
+  `name.partition(SEPARATOR)[0] in original` i nie korzysta z `self`.
+- Dwie równoważne, bezcykliczne opcje:
+  1. funkcja pomocnicza w `lifted_tables/functions.py` (np.
+     `is_present(name: str, original: Collection[str]) -> bool`) — `lift.py`
+     już importuje `json_text`, `part` i `unescape` z `functions.py`, więc
+     nie ma ryzyka cyklu;
+  2. `@staticmethod` w klasie `Lift` (jeśli ma pozostać lokalnym szczegółem
+     implementacji klasy).
+- Przy okazji w `describe` można zbudować raz `original_set = set(original)`
+  (i tak liczone w linii 129 dla `ESCAPED_KEY`) i przekazywać go do
+  helpera, zachowując identyczny wynik.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_lifted_tables.py`, `tests/test_source_words.py`,
+  `tests/test_golden.py`). Zmiana nie dotyka zachowania potoku.
+
+### REF-186 — porządek w `manual_segmentations/functions.py`: publiczne nazwy, `AnnotationRow` i wydzielenie `find`/`pick`
+
+- [ ] W `src/polmorfex/pipeline/manual_segmentations/functions.py`:
+  1. zamienić prywatną klasę `_AnnotationRow` i prywatną funkcję
+     `_batch_annotation_rows` na publiczne (`AnnotationRow`,
+     `batch_annotation_rows`);
+  2. wydzielić `AnnotationRow` do osobnego pliku w pakiecie
+     `manual_segmentations/` (np. `named_tuples.py` albo `annotation_row.py`);
+  3. wydzielić zagnieżdżone funkcje `find` (z `lemma_families`) oraz `pick`
+     (z `coverage_of`) jako pełnoprawne funkcje modułowe.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Prywatne symbole w `manual_segmentations/functions.py` są dwa i oba są
+  używane wyłącznie wewnątrz tego pliku:
+  - `_AnnotationRow(NamedTuple)` (`functions.py:53-60`) → `AnnotationRow` w
+    osobnym pliku (`named_tuples.py`, spójnie z `relation_partition` i
+    `REF-178`, albo `annotation_row.py`); importuje tylko `NamedTuple` oraz
+    `Analysis`, `Morph` pod `TYPE_CHECKING`, więc brak ryzyka cyklu;
+  - `_batch_annotation_rows` (`functions.py:167-203`) →
+    `batch_annotation_rows`, wywoływane w `read_annotations`.
+- Zagnieżdżone funkcje do wydzielenia jako funkcje modułowe:
+  - `find` w `lemma_families` (`functions.py:243-248`) → np.
+    `find(parent: dict[str, str], item: str) -> str` (z zachowaniem
+    kompresji ścieżki);
+  - `pick` w `coverage_of` (`functions.py:402-407`) → np.
+    `pick(counts: Counter[str], prefix: str) -> dict[str, int]`.
+- Zaktualizować re-eksporty i `__all__` w
+  `manual_segmentations/__init__.py` zgodnie z konwencją pakietu (usunięcie
+  `NamedTuple` z importów `functions.py`).
+- Związek z innymi zadaniami: `REF-41` dotyczy klasy `Annotation`
+  (`classify`, `keys_of`, `row_of`) w tym samym pakiecie — zakresy są
+  rozłączne, ale warto skoordynować kolejność zmian w `functions.py`.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_manual_segmentations.py`,
+  `tests/test_public_projection.py`, `tests/test_golden.py`). Zmiana nie
+  dotyka zachowania potoku.
+
+### REF-187 — podział `morph_inventory/functions.py` na mniejsze pliki
+
+- [ ] Podzielić `src/polmorfex/pipeline/morph_inventory/functions.py` (1120
+  linii, 29 funkcji) na mniejsze, spójne tematycznie moduły w pakiecie
+  `src/polmorfex/pipeline/morph_inventory/`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- `morph_inventory/functions.py` jest obecnie jednym z największych plików
+  w `pipeline/` i łączy trzy wyraźne odpowiedzialności:
+  1. wczytywanie danych upstream (etapy 02, 03a, 03b, 03c): `put_once`,
+     `load_base_lemma_masks`, `clean_tags`, `load_identity_meta`,
+     `load_deriv_meta`, `read_split_map`, `load_cut_masks`,
+     `load_derivations_and_compounds`, `read_splits_and_masks`,
+     `load_derivations_compounds_and_masks`, `load_upstream_context`,
+     `find_seen_deriv_in_infl` (np. `loading.py`);
+  2. strumieniowanie, składanie segmentów i scalanie rekordów:
+     `iter_relation_infl_meta`, `lookup_pos`, `classify_propagated`,
+     `iter_infl_rows`, `assemble_inflection_pieces`, `check_lemma`,
+     `iter_inflection_stream`, `iter_adverbs`, `iter_uninflected`,
+     `iter_deriv_and_compound_only`, `merge_word_streams`,
+     `iter_typed_segment_records`, `iter_with_deriv_fallback`,
+     `iter_merged_word_records`, `stream_word_morphs` (np. `streaming.py`);
+  3. skróty wejść i orkiestracja etapu 04: `upstream_digests`,
+     `build_morph_inventory` (`functions.py` albo osobne `digests.py`).
+- Publiczne API w `morph_inventory/__init__.py` zachować bez zmian; zadbać o
+  jednokierunkowe importy między nowymi modułami (bez cykli) oraz sprawdzić
+  `CODE_GROUPS` w `pipeline/run_manifest/constants.py` (jeśli wskazuje cały
+  pakiet `morph_inventory`, nowe pliki zostaną objęte automatycznie).
+- Związek z innymi zadaniami: otwarte `REF-39` (`UpstreamContext`),
+  `REF-86` (`InflSegRow`), `REF-87` (`WrittenMorphTables`) i `REF-88`
+  (`MorphInventoryResult`) przenoszą część powyższych funkcji na metody klas
+  danych — warto skoordynować kolejność (wykonać najpierw REF-39/86–88 albo
+  zaktualizować w nich ścieżki plików po podziale); zob. też `REF-142`
+  (`analysis_source`).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_morph_inventory.py`,
+  `tests/test_public_projection.py`, `tests/test_manual_segmentations.py`,
+  `tests/test_golden.py`). Zmiana nie dotyka zachowania potoku.
+
+### REF-188 — ocena i grupowanie pól `MorphInventoryResult`
+
+- [ ] Ocenić liczbę pól w `MorphInventoryResult` (22 pola) w
+  `src/polmorfex/pipeline/morph_inventory/dataclasses.py` i rozważyć ich
+  pogrupowanie w spójne podobiekty (analogicznie do `REF-183`).
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Istniejące `REF-88` dotyczy wyłącznie dodania fabryki
+  `MorphInventoryResult.from_run` z zachowaniem wszystkich 22 płaskich pól;
+  nie obejmuje uproszczenia samej struktury klasy.
+- `MorphInventoryResult` (`dataclasses.py:64-88`, 22 pola) łączy cztery
+  wyraźne grupy danych:
+  1. ścieżki wyjściowe (10): `word_morphs_path`, `prefixes_path`,
+     `suffixes_path`, `interfixes_path`, `separators_path`, `clitics_path`,
+     `endings_path`, `stems_path`, `morph_roles_path`, `summary_path`;
+  2. liczniki słów (3): `word_rows`, `unique_words`, `dual_analysis_words`;
+  3. liczniki morfów (8): `prefixes`, `suffixes`, `interfixes`,
+     `separators`, `clitics`, `endings`, `stems`, `multi_role_morphs`;
+  4. czas wykonania (1): `elapsed_seconds`.
+- Zakres:
+  1. Sprawdzić konsumentów (`cli/`, `pipeline/runner/`,
+     `tests/test_morph_inventory.py`, `tests/test_public_projection.py`,
+     `tests/test_manual_segmentations.py`), które pola są faktycznie czytane.
+  2. Rozstrzygnąć pogrupowanie w zamrożone podobiekty (np. `OutputPaths` /
+     `MorphCounts` / `WordCounts`) albo użycie istniejącego `TableInfo`,
+     spójnie z decyzją dla `REF-183` (`InflectionalSegmentationResult`).
+  3. Skoordynować kolejność z `REF-88` (`from_run`).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_morph_inventory.py`, `tests/test_cli.py`,
+  `tests/test_golden.py`).
+
+### REF-189 — podział `normalized_words/plwn.py` na pakiet i uproszczenie funkcji `plwn`
+
+- [ ] Zamienić `src/polmorfex/pipeline/normalized_words/plwn.py` (233
+  linie) w podpakiet `plwn/` z podziałem na `types.py`, `named_tuples.py` i
+  `functions.py` (oraz `__init__.py` re-eksportujący `plwn`), a funkcję
+  `plwn` podzielić na mniejsze, prostsze elementy.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Zawartość `normalized_words/plwn.py`:
+  - `types.py`: alias `SenseRelation = tuple[str, str, ET.Element, str, Row]`
+    (uwaga: `REF-153` planuje przenieść `SenseRelation` do
+    `pipeline/types.py` — skoordynować, żeby nie robić podwójnej migracji);
+  - `named_tuples.py`: `class Collected(NamedTuple)` (`sense_word`,
+    `sense_text`, `sense_rels`, `synset_words`, `synsets`, `synset_origins`);
+  - `functions.py`: `relation_of`, `plwn`, `plwn_relations` oraz wydzielone
+    funkcje pomocnicze z `plwn`.
+- Podział funkcji `plwn` (`plwn.py:65-166`, ok. 100 linii, 6 struktur
+  zbierających i trzy zagnieżdżone pętle):
+  1. pomocnicza funkcja zbierająca znaczenia i relacje z `LexicalEntry`
+     (`Sense` i `SenseRelation`, zwracająca `(senses, diminutive)`);
+  2. pomocnicza funkcja rejestrująca synsety z wierszy grupy `(first,
+     *group)`;
+  3. pomocnicza funkcja składająca `Entry` dla pojedynczego hasła;
+  4. `plwn(rows)` zostaje krótką sekwencją po `groupby` przekazującą
+     zebrane dane do `plwn_relations(collected)`.
+- Jedyny zewnętrzny import: `normalized_words/registry.py:29`
+  (`from polmorfex.pipeline.normalized_words.plwn import plwn`) — przy
+  re-eksportowaniu `plwn` w `plwn/__init__.py` nie wymaga zmian. Sprawdzić
+  `CODE_GROUPS` w `pipeline/run_manifest/constants.py` (obejmuje cały pakiet
+  `normalized_words`).
+- Związek z innymi zadaniami: `REF-153` (`SenseRelation` do
+  `pipeline/types.py`) oraz `SRC-11` (docelowe przeniesienie kodu
+  plWordNet do `source_modules/plwordnet/`).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_normalized_words.py`, `tests/test_rich_sources.py`,
+  `tests/test_golden.py`). Zmiana nie dotyka zachowania potoku.
+
+### REF-190 — upublicznić `_parquet_ranges` w `parsed_parquet/reading.py`
+
+- [ ] Zamienić prywatną funkcję `_parquet_ranges` w
+  `src/polmorfex/pipeline/parsed_parquet/reading.py` na publiczną
+  `parquet_ranges` i dopisać ją do re-eksportów pakietu.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- W `parsed_parquet/reading.py` jest jedna prywatna funkcja:
+  `_parquet_ranges(path, workers, columns)` (`reading.py:144-158`),
+  wywoływana wyłącznie lokalnie przez `parquet_readers` (`:165`) i
+  `parquet_batch_readers` (`:173`).
+- Kroki:
+  1. Zmienić nazwę `_parquet_ranges` → `parquet_ranges` w `reading.py`
+     (definicja i oba wywołania).
+  2. Dopisać `parquet_ranges` do importu i `__all__` w
+     `src/polmorfex/pipeline/parsed_parquet/__init__.py` (spójnie z
+     pozostałymi funkcjami `reading.py`).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_parsed_sources.py`, `tests/test_golden.py`). Zmiana
+  nie dotyka zachowania potoku.
+
+### REF-191 — wydzielić `Written` (`NamedTuple`) z `parsed_parquet/functions.py`
+
+- [ ] Wydzielić `Written(NamedTuple)` z
+  `src/polmorfex/pipeline/parsed_parquet/functions.py` do nowego modułu
+  `src/polmorfex/pipeline/parsed_parquet/named_tuples.py` (i sprawdzić
+  ewentualne stałe/typy w tym pliku).
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- W `parsed_parquet/functions.py` znajduje się jedna klasa `NamedTuple`:
+  `Written(rows: int, columns: tuple[str, ...])` (`functions.py:49-53`).
+  Nie ma w tym pliku żadnych lokalnych aliasów `type` (jest jedynie stała
+  `COMPUTE: Any = pc` w linii 30, którą przy okazji można przenieść do
+  `parsed_parquet/constants.py`).
+- Nowy moduł `named_tuples.py` importuje wyłącznie `from typing import
+  NamedTuple` — brak ryzyka cyklu.
+- Kroki:
+  1. Utworzyć `src/polmorfex/pipeline/parsed_parquet/named_tuples.py` z
+     `Written`.
+  2. W `parsed_parquet/functions.py` usunąć `Written` oraz `NamedTuple` z
+     importu `typing`, zaimportować `Written` z `.named_tuples`.
+  3. W `parsed_parquet/__init__.py` przepiąć import `Written` z `.functions`
+     na `.named_tuples` (`__all__` bez zmian).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_parsed_sources.py`, `tests/test_golden.py`). Zmiana
+  nie dotyka zachowania potoku.
+
+### REF-192 — upublicznić `_parsed_table_paths` w `parsed_sources/functions.py`
+
+- [ ] Zamienić prywatną funkcję `_parsed_table_paths` w
+  `src/polmorfex/pipeline/parsed_sources/functions.py` na publiczną
+  `parsed_table_paths` i dopisać ją do re-eksportów pakietu.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- W `parsed_sources/functions.py` jest jedna prywatna funkcja:
+  `_parsed_table_paths` (`functions.py:260-275`), wywoływana wyłącznie
+  lokalnie przez `parsed_word_inputs` (`:287`) i `parsed_word_batch_inputs`
+  (`:302`).
+- Kroki:
+  1. Zmienić nazwę `_parsed_table_paths` → `parsed_table_paths` w
+     `parsed_sources/functions.py` (definicja i oba wywołania).
+  2. Dopisać `parsed_table_paths` do importu i `__all__` w
+     `src/polmorfex/pipeline/parsed_sources/__init__.py` (spójnie z
+     pozostałymi funkcjami modułu).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_parsed_sources.py`, `tests/test_golden.py`). Zmiana
+  nie dotyka zachowania potoku.
+
+### REF-193 — `polish_wfn/__init__.py` bez importów spoza pakietu
+
+- [ ] Usunąć z `src/polmorfex/pipeline/polish_wfn/__init__.py` import
+  (i odpowiadający mu wpis w `__all__`) pochodzący spoza
+  `src/polmorfex/pipeline/polish_wfn/`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Jedyny import spoza pakietu to
+  `from polmorfex.pipeline.types import Derivations` (`__init__.py:27`) oraz
+  wpis `"Derivations"` w `__all__`. Importy z `constants` i `functions`
+  pakietu zostają.
+- Nikt nie importuje `Derivations` z `polmorfex.pipeline.polish_wfn`
+  (`word_relations/functions.py`, `tests/test_polish_wfn.py` i
+  `tests/test_source_registry.py` biorą wyłącznie nazwy własne pakietu),
+  więc nie trzeba niczego przepinać.
+- Kroki: usunąć import `Derivations` i wpis w `__all__`, uruchomić
+  `ruff check --fix` i `ruff format`.
+- Związek z innymi zadaniami: ten sam wzorzec co `REF-177` (i wcześniejsze
+  `REF-05`, `REF-08`–`13`, `REF-33`); `SRC-13` planuje później wydzielenie
+  `polish_wfn` do `source_modules/polish_wfn/`.
+- Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_polish_wfn.py`, `tests/test_source_registry.py`),
+  oraz `uv run python -c "import polmorfex.pipeline"`. Zmiana nie dotyka
+  zachowania potoku.
+
+### REF-194 — nazwany typ wyniku dla `export` w `raw_sources/functions.py`
+
+- [ ] Zastąpić złożoną, nienazwaną 5-elementową krotkę zwracaną przez
+  `export` w `src/polmorfex/pipeline/raw_sources/functions.py` czytelnym
+  nazwanym typem (`@dataclass(frozen=True, slots=True)` lub `NamedTuple`).
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Obecna sygnatura `export` (`raw_sources/functions.py:116-163`):
+  `tuple[str, str, dict[str, dict[str, object]], int, dict[str, Any]]`
+  zwraca kolejno: `source`, etykietę zadania (`source` dla źródeł
+  podzielonych albo `declared_path`), podsumowania tabel (`table.summary`),
+  łączną liczbę wierszy oraz słownik metadanych wejść (`inputs`).
+- Funkcja `export` jest wywoływana przez `parallel_map` w
+  `export_raw_sources` (`raw_sources/functions.py`), więc docelowy typ musi
+  być zdefiniowany na poziomie modułu (serializowalny przez `pickle` między
+  procesami), np. `ExportedJob` w `raw_sources/dataclasses.py` lub
+  `named_tuples.py` (ewentualnie z osobnym małym typem dla wpisu `inputs`
+  zamiast `dict[str, Any]`).
+- Spójne z `REF-181` (nazwane typy wyników zamiast złożonych krotek).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_raw_sources.py`, `tests/test_golden.py`). Zmiana nie
+  dotyka zachowania potoku ani formatu `SUMMARY.yaml`.
+
+### REF-195 — nazwane typy wyników dla 8 funkcji partycjonujących w `relation_partition/functions.py`
+
+- [ ] Uprościć złożone, nienazwane krotki zwracane przez osiem funkcji w
+  `src/polmorfex/pipeline/relation_partition/functions.py` przez wprowadzenie
+  nazwanych klas wynikowych (`@dataclass(frozen=True, slots=True)` lub
+  `NamedTuple`) oraz czytelnych aliasów typów pomocniczych.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Obecne sygnatury zwracane w `relation_partition/functions.py`:
+  - `resolve_source_conflicts` (`:312`) →
+    `tuple[dict[Pair, int], dict[Pair, int], dict[Pair, int]]`;
+  - `partition_derivations` (`:350`) →
+    `tuple[dict[Pair, tuple[int, set[DerivMeta]]], dict[Pair, tuple[int, int, set[DerivMeta]]], list[DeferredRow], list[DeferredRow]]`;
+  - `resolve_participle_gerund_chains` (`:433`) →
+    `tuple[dict[Pair, int], dict[Pair, int], dict[Pair, int]]`;
+  - `split_korba_archaic` (`:464`) →
+    `tuple[dict[Pair, int], dict[Pair, int]]`;
+  - `split_contemporary_infl` (`:478`) →
+    `tuple[dict[Pair, int], dict[Pair, int], dict[str, int], dict[str, str]]`;
+  - `split_by_lemma_count` (`:502`) →
+    `tuple[dict[Pair, int], dict[Pair, int]]`;
+  - `promote_multi_lemma_infl` (`:519`) →
+    `tuple[QualifiedSplit, dict[Pair, int], dict[Pair, int]]`;
+  - `split_proper_names` (`:554`) →
+    `tuple[dict[Pair, int], dict[Pair, int]]`.
+- Proponowane uproszczenie:
+  1. Wprowadzić nazwane klasy wyników (np. w
+     `relation_partition/dataclasses.py` lub `named_tuples.py` — użycie
+     `NamedTuple` zachowuje kompatybilność z rozpakowywaniem w ewentualnych
+     testach jednostkowych) z czytelnymi nazwami pól dla poszczególnych
+     koszyków relacji zamiast 2–4-elementowych anonimowych krotek.
+  2. Zastosować alias `PairMasks = dict[Pair, int]` (powtarza się w
+     każdej z funkcji) oraz `Derivations` z `pipeline/types.py` (zob.
+     `REF-146`).
+- Związek z innymi zadaniami: skoordynować z `REF-37`
+  (`PartitionedRelations.build` — główny wywołujący tych ośmiu funkcji),
+  `REF-68` (`QualifiedSplit.resolve`) oraz `REF-146` (`Derivations`);
+  spójne z `REF-181` i `REF-194`.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_base_lemmas_and_relations.py`, `tests/test_relations.py`,
+  `tests/test_public_projection.py`, `tests/test_golden.py`). Zmiana nie
+  dotyka zachowania potoku.
+
+### REF-196 — ocena i grupowanie pól `PartitionedRelations`
+
+- [ ] Ocenić liczbę pól w `PartitionedRelations` (16 pól) w
+  `src/polmorfex/pipeline/relation_partition/dataclasses.py` i rozważyć ich
+  pogrupowanie w spójne podobiekty (analogicznie do `REF-183` i `REF-188`).
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Istniejące `REF-37` przenosi budowanie i pomocnicze metody na
+  `PartitionedRelations`, nie zmieniając jego 16 płaskich pól.
+- `PartitionedRelations` (`dataclasses.py:15-33`, 16 pól) łączy cztery
+  wyraźne grupy tabel:
+  1. aktywna fleksja i formy tożsamościowe (4): `inflections`,
+     `proper_name_inflections`, `identity_forms`, `identity_pos`;
+  2. derywacja i niejednoznaczne (2): `derivations`, `ambiguous`;
+  3. kolejki odłożone `deferred` (8): `deferred_morph`, `deferred_pos`,
+     `deferred_proper_name_infl`, `deferred_archaic_infl`,
+     `deferred_dialect_infl`, `deferred_rare_infl`,
+     `deferred_polimorf_conflicts`, `deferred_multi_lemma_infl`;
+  4. usunięte konflikty i skróty `removed` (2): `removed_nkjp_conflicts`,
+     `removed_participle_gerund_shortcuts`.
+- Zakres:
+  1. Sprawdzić konsumentów (`relation_tables/`, `word_relations/`, testy
+     `tests/test_base_lemmas_and_relations.py`, `tests/test_relations.py`) i
+     zaprojektować grupowanie w spójne podobiekty (np. `DeferredRelations`,
+     `RemovedRelations`, `ActiveRelations`).
+  2. Skoordynować z `REF-37` (`PartitionedRelations.build`), `REF-195`
+     (nazwane wyniki funkcji partycjonujących) oraz `REF-146` (`Derivations`).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_base_lemmas_and_relations.py`, `tests/test_relations.py`,
+  `tests/test_public_projection.py`, `tests/test_golden.py`).
+
+### REF-197 — `relation_partition/__init__.py` bez importów spoza pakietu
+
+- [ ] Usunąć z `src/polmorfex/pipeline/relation_partition/__init__.py`
+  importy (i odpowiadające im wpisy w `__all__`) pochodzące spoza
+  `src/polmorfex/pipeline/relation_partition/`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Jedyny import spoza pakietu to `from polmorfex.pipeline.constants import
+  LEMMA_POS_FLAGS, NON_DICT_SOURCES` (`__init__.py:3-6`) oraz odpowiadające
+  im wpisy w `__all__`. Importy z `dataclasses`, `functions` i
+  `named_tuples` pakietu zostają.
+- Nikt nie importuje `LEMMA_POS_FLAGS` ani `NON_DICT_SOURCES` z
+  `polmorfex.pipeline.relation_partition` (`relation_partition/functions.py`
+  importuje je bezpośrednio z `polmorfex.pipeline.constants`), więc nie
+  trzeba niczego przepinać.
+- Kroki: usunąć blok importu i dwa wpisy w `__all__`, uruchomić
+  `ruff check --fix` i `ruff format`.
+- Związek z innymi zadaniami: ten sam wzorzec co `REF-177` i `REF-193`.
+- Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_base_lemmas_and_relations.py`, `tests/test_core.py`,
+  `tests/test_polish_wfn.py`), oraz
+  `uv run python -c "import polmorfex.pipeline"`. Zmiana nie dotyka
+  zachowania potoku.
+
+### REF-198 — obiektowy writer tabel relacji w `relation_tables` zamiast przekazywania stanu i słowników `WrittenTable`
+
+- [ ] Przepisać zestaw funkcji zapisu w
+  `src/polmorfex/pipeline/relation_tables/functions.py`
+  (`write_active_inflections_table`, `write_queued_inflections_file`,
+  `write_identity_forms_table`, `write_conflict_file`,
+  `write_linguistic_queues`, `write_deferred_queues`, `write_active_tables`,
+  `write_relation_tables`) na spójną klasę obiektową (np.
+  `RelationTablesWriter`), która utrzymuje wspólny kontekst zapisu i gromadzi
+  wyniki bez zwracania pośrednich `tuple[TableInfo, dict[str, object]]` i
+  `dict[str, WrittenTable]`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Obecne sygnatury w `relation_tables/functions.py` powielają ten sam
+  kontekst (`out_dir`, `opts`, `annotations`, `public_sources`) w
+  argumentach i przekazują pośrednie słowniki/krotki wyników między
+  kolejnymi krokami:
+  - `write_active_inflections_table`, `write_queued_inflections_file`,
+    `write_identity_forms_table`, `write_conflict_file` (po 5 argumentów) →
+    `tuple[TableInfo, dict[str, object]]`;
+  - `write_linguistic_queues`, `write_deferred_queues`,
+    `write_active_tables` (3–4 argumenty) → `dict[str, WrittenTable]`;
+  - `write_relation_tables` (4 argumenty) → `WrittenRelationTables` (13 pól).
+- Zakres:
+  1. Wprowadzić klasę (w osobnym pliku pakietu, np.
+     `relation_tables/writer.py`) przechowującą kontekst zapisu
+     (`out_dir`, `opts`, `annotations`, `public_sources`) oraz gromadzącą
+     zapisane tabele/podsumowania jako własny stan, z metodami dla
+     poszczególnych grup (aktywne tabele, kolejki odłożone, kolejki
+     lingwistyczne) i metodą finalizującą `WrittenRelationTables`.
+  2. Zachować dotychczasową kolejność zapisu plików, nazwy kolumn,
+     projekcję publiczną i delegujące `write_relation_tables` w publicznym
+     API pakietu.
+- Związek z innymi zadaniami: rozszerza i w dużej części konsumuje
+  `REF-71` (`WrittenRelationTables.write`) oraz `REF-145` (alias
+  `WrittenTable`) — warto je skoordynować lub zrealizować łącznie; zob. też
+  `REF-72` (`RunSummary`) i `REF-196` (`PartitionedRelations`).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_base_lemmas_and_relations.py`, `tests/test_core.py`,
+  `tests/test_relations.py`, `tests/test_public_projection.py`,
+  `tests/test_golden.py`). Zmiana nie dotyka zachowania potoku.
+
+### REF-199 — ocena i grupowanie pól `WrittenRelationTables`
+
+- [ ] Ocenić liczbę pól w `WrittenRelationTables` (13 pól) w
+  `src/polmorfex/pipeline/relation_tables/data_classes.py` i rozważyć ich
+  pogrupowanie w spójne podobiekty (analogicznie do `REF-183`, `REF-188` i
+  `REF-196`).
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- `WrittenRelationTables` (`data_classes.py:12-27`, 13 pól typu
+  `tuple[TableInfo, dict[str, object]]`, docelowo `WrittenTable` z
+  `REF-145`) dzieli się naturalnie na trzy grupy:
+  1. tabele aktywne (5): `inflections`, `proper_name_inflections`,
+     `identity_forms`, `derivations`, `ambiguous`;
+  2. kolejki lingwistyczne (3): `linguistic_morphemes`, `linguistic_pos`,
+     `linguistic_multi_lemma`;
+  3. kolejki odłożone `deferred` (5): `deferred_proper_names`,
+     `deferred_archaic`, `deferred_dialect`, `deferred_rare`,
+     `deferred_polimorf_conflicts`.
+- Zakres:
+  1. Sprawdzić konsumentów (`relation_tables/functions.py`,
+     `word_relations/functions.py`, `word_relations/dataclasses.py` —
+     `RunSummary` / `WordRelationsResult`) i rozstrzygnąć pogrupowanie w
+     trzy podobiekty (lub jedną kolekcję tabel według grup).
+  2. Skoordynować z `REF-71`, `REF-72`, `REF-145` oraz `REF-198` (obiektowy
+     writer tabel relacji).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_base_lemmas_and_relations.py`, `tests/test_core.py`,
+  `tests/test_relations.py`, `tests/test_golden.py`).
+
+### REF-200 — upublicznić funkcje i przenieść stałą w `relations/functions.py`
+
+- [ ] W `src/polmorfex/pipeline/relations/functions.py`:
+  1. zamienić prywatne funkcje (`_record_batch_formations`,
+     `_record_batch_links`, `_record_batch_analyses`,
+     `_record_batch_details`) na publiczne;
+  2. wydzielić stałą `RELATION_SPILL_SCHEMA` do
+     `src/polmorfex/pipeline/relations/constants.py`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Cztery prywatne funkcje w `relations/functions.py`:
+  - `_record_batch_formations` (`:107-121`),
+  - `_record_batch_links` (`:124-138`),
+  - `_record_batch_analyses` (`:141-159`),
+  - `_record_batch_details` (`:162-175`).
+  Wszystkie cztery są wywoływane lokalnie w `record_batch_relations`; po
+  upublicznieniu dopisać je do importu i `__all__` w `relations/__init__.py`.
+- Stała `RELATION_SPILL_SCHEMA = pa.schema(...)` (`:233-241`): przenieść do
+  `src/polmorfex/pipeline/relations/constants.py` (dodać tam `import pyarrow
+  as pa`, dopisać do `__all__` w `relations/__init__.py`),
+  a w `functions.py` zaimportować ją z `.constants`. Brak ryzyka cyklu.
+  (Alias funkcji `rows = read_part_rows` w linii 337 zostaje w `functions.py`.)
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_relations.py`, `tests/test_canonical_word.py`,
+  `tests/test_golden.py`). Zmiana nie dotyka zachowania potoku.
+
+### REF-201 — usunąć `__all__` z `relations/constants.py` i `words/constants.py`
+
+- [ ] Usunąć `__all__` z `src/polmorfex/pipeline/relations/constants.py`
+  oraz `src/polmorfex/pipeline/words/constants.py`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- `relations/constants.py` i `words/constants.py` to jedyne dwa moduły poza
+  `__init__.py` w całym `src/polmorfex/`, które definiują `__all__`.
+- W obu przypadkach `__all__` zostało dodane wyłącznie po to, by `ruff` nie
+  zgłaszał nieużywanych re-eksportów z `polmorfex.pipeline.bucket_spill`:
+  `PART_SEPARATOR` w `relations/constants.py:4` oraz `BUCKETS` i
+  `PART_SEPARATOR` w `words/constants.py:5`.
+- Kroki po usunięciu `__all__` z obu plików:
+  1. przepiąć importy `PART_SEPARATOR` i `BUCKETS` w `relations/` i `words/`
+     bezpośrednio na `polmorfex.pipeline.bucket_spill` (docelowo
+     `polmorfex.pipeline.constants` w `REF-134`);
+  2. usunąć te re-eksporty z `relations/constants.py` i `words/constants.py`
+     (oraz ewentualnie z `relations/__init__.py` i `words/__init__.py`,
+     zgodnie z zasadą braku re-eksportów spoza pakietu z
+     `REF-177`/`REF-193`/`REF-197`, sprawdzając najpierw wywołania
+     `words.BUCKETS` w `relations/functions.py` i testach).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_relations.py`, `tests/test_words.py`,
+  `tests/test_golden.py`). Zmiana nie dotyka zachowania potoku.
+
+### REF-202 — uproszczenie i rozbicie `stage_tasks` w `runner/stage_tasks.py`
+
+- [ ] Rozbić rozbudowaną funkcję `stage_tasks` w
+  `src/polmorfex/pipeline/runner/stage_tasks.py` (115 linii zwracających
+  10-elementową pozycyjną krotkę `partial(...)` ze wszystkimi opcjami
+  etapów naraz) na prostsze, powiązane po nazwie etapu budowanie zadań.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- `stage_tasks(opts: PipelineOptions) -> tuple[StageTask, ...]`
+  (`stage_tasks.py:64-178`) składa w jednym wywołaniu wszystkie 10 obiektów
+  `*Options` i 10 wywołań `partial(...)`, polegając na ukrytym dopasowaniu
+  pozycyjnym do kolejności `STAGES` w `runner/constants.py`.
+- Wywoływana jest wyłącznie z `runner/functions.py:80` (plus re-eksport w
+  `runner/__init__.py`).
+- Proponowane uproszczenie:
+  1. Wydzielić małe, czytelne fabryki zadań dla poszczególnych etapów (albo
+     rejestrować budowniczych w mapie `stage_id -> builder` / przy
+     `StageSpec`), zamiast jednej 100-liniowej krotki pozycyjnej.
+  2. Rozważyć mapowanie po identyfikatorze etapu (`dict[str, StageTask]`
+     lub leniwe budowanie tylko wybranych etapów z zakresu `--from-stage` /
+     `--to-stage`), z zachowaniem dotychczasowego `stage_tasks` jeśli
+     wymagają tego testy/API.
+- Związek z innymi zadaniami: skoordynować z `REF-49` (`PipelineOptions`),
+  `REF-94` (`StageSpec`) oraz `REF-138` (wspólne `STAGES`).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_runner.py`, `tests/test_run_manifest.py`,
+  `tests/test_golden.py`). Zmiana nie dotyka zachowania potoku.
+
+### REF-203 — oczyszczenie `runner/constants.py` z dataclass, funkcji, prywatnych stałych i wywołań przy imporcie
+
+- [ ] Usunąć z `src/polmorfex/pipeline/runner/constants.py` definicję
+  dataclass (`StageSpec`), funkcję (`validate_stage_specs`), prywatną stałą
+  (`_STAGE_INDEX`) oraz wywołanie funkcji przy imporcie
+  (`validate_stage_specs()`), przenosząc je do właściwych modułów pakietu
+  `runner/`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- `runner/constants.py` (81 linii) miesza dziś cztery niepasujące elementy:
+  1. `@dataclass(frozen=True, slots=True) class StageSpec` (`:20-26`) →
+     przenieść do `runner/dataclasses.py` i rozróżnić nazwę względem
+     `StageSpec` z `run_manifest/dataclasses.py` (zob. `REF-94`), bo klasy
+     pełnią dwie różne role: statyczna definicja etapu w DAG-u (`name`,
+     `dirname`, `depends_on` — np. `StageDefinition` w `runner/`) vs
+     oczekiwany stan uruchomienia etapu do manifestu (`stage`, `path`,
+     `parameters`, `workers`, `code` — np. `StageRunSpec` w `run_manifest/`);
+  2. `def validate_stage_specs(...)` (`:47-68`) → przenieść do
+     `runner/functions.py`;
+  3. wywołanie przy imporcie `validate_stage_specs()` (`:71`) → usunąć z
+     czasu importu (walidację DAG wywoływać w testach i/lub przy starcie
+     runnera);
+  4. prywatna stała `_STAGE_INDEX` (`:76-78`) → usunąć (albo wyliczać
+     lokalnie / w `registry.py`); definicje `STAGE_SPECS`, `STAGE_BY_NAME`
+     i wyliczane `DEPENDENCIES` przenieść do `runner/registry.py` (w
+     `constants.py` zostawić wyłącznie czyste stałe bez instancjonowania
+     klas i wywołań funkcji).
+- Zaktualizować importy w `runner/__init__.py`, `runner/functions.py` oraz
+  testach (`tests/test_runner.py` itp.), zachowując publiczne API pakietu.
+- Związek z innymi zadaniami: spójne z `REF-138` (wspólne `STAGES` w
+  `pipeline/constants.py`), `REF-179` (reguły warstw i `constants.py`) oraz
+  `REF-202` (`stage_tasks`).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_runner.py`, `tests/test_run_manifest.py`,
+  `tests/test_golden.py`). Zmiana nie dotyka zachowania potoku.
+
+### REF-204 — przenieść `TableWriters` z `source_words/functions.py` do `source_words/dataclasses.py`
+
+- [ ] Przenieść `@dataclass(slots=True) class TableWriters` z
+  `src/polmorfex/pipeline/source_words/functions.py` do
+  `src/polmorfex/pipeline/source_words/dataclasses.py`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- `TableWriters` (`source_words/functions.py:121-193`) jest klasą danych z
+  metodą `write`, używaną w `export_table` (`functions.py:227`) i
+  re-eksportowaną w `source_words/__init__.py`.
+- Uwaga na potencjalny cykl importów: `TableWriters.write` wywołuje
+  `open_writer` z `source_words/functions.py`, podczas gdy `functions.py`
+  importuje z `dataclasses.py`. Aby uniknąć cyklu, należy wnieść
+  `open_writer` do `TableWriters` (np. jako `@staticmethod` albo pomocnik w
+  `dataclasses.py` / osobnym `table_writers.py`, jeśli `dataclasses.py` ma
+  pozostać lekkie).
+- Kroki:
+  1. Przenieść `TableWriters` (i rozwiązać zależność od `open_writer`) do
+     `source_words/dataclasses.py`.
+  2. W `source_words/functions.py` usunąć definicję `TableWriters` (oraz
+     zbędny import `dataclass`) i dodać `TableWriters` do istniejącego
+     importu z `source_words.dataclasses`.
+  3. W `source_words/__init__.py` przepiąć import `TableWriters` z
+     `.functions` na `.dataclasses` (`__all__` bez zmian).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_source_words.py`, `tests/test_singleton_lists.py`,
+  `tests/test_golden.py`). Zmiana nie dotyka zachowania potoku.
+
+### REF-205 — przenieść `source_words/constants.py` i `token_rows/constants.py` do `pipeline/constants.py`
+
+- [ ] Przenieść zawartość `src/polmorfex/pipeline/source_words/constants.py`
+  (`TSV_SUFFIX`, `PARTITIONS`) oraz
+  `src/polmorfex/pipeline/token_rows/constants.py` (`SUMMARY_KEY`,
+  `RECORD`, `INDEX`) do `src/polmorfex/pipeline/constants.py` i usunąć oba
+  pliki `constants.py`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- `source_words/constants.py` (7 linii): `TSV_SUFFIX = ".tsv"`,
+  `PARTITIONS = {"korba": "layer"}`. Importy: `source_words/functions.py:39`,
+  `source_words/registry.py:4`, `source_words/__init__.py:13`.
+- `token_rows/constants.py` (9 linii): `SUMMARY_KEY = "token_rows"`,
+  `RECORD = "sentence"`, `INDEX = "token_index"`. Importy:
+  `token_rows/token_rows.py:8`, `token_rows/__init__.py:15`.
+- Kroki:
+  1. Dodać stałe z obu plików do `src/polmorfex/pipeline/constants.py`
+     (brak ryzyka cyklu — czyste literały; dla ogólnych nazw
+     `SUMMARY_KEY`/`RECORD`/`INDEX` rozważyć bardziej opisowe nazwy w
+     wspólnym `pipeline/constants.py`, np. `TOKEN_ROWS_SUMMARY_KEY`,
+     `TOKEN_RECORD_COLUMN`, `TOKEN_INDEX_COLUMN`).
+  2. Przepiąć importy w `source_words/functions.py`,
+     `source_words/registry.py` i `token_rows/token_rows.py` na
+     `polmorfex.pipeline.constants`.
+  3. Usunąć `source_words/constants.py` i `token_rows/constants.py` oraz
+     usunąć re-eksporty tych stałych z `source_words/__init__.py` i
+     `token_rows/__init__.py` (sprawdziwszy wcześniej, czy żaden test ani
+     inny moduł nie importuje ich przez pakiet).
+- Związek z innymi zadaniami: `SRC-19` docelowo wydziela konfigurację
+  `korba` (w tym partycjonowanie po `layer`) do `source_modules/korba/`.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_source_words.py`, `tests/test_token_rows.py`,
+  `tests/test_golden.py`). Zmiana nie dotyka zachowania potoku.
+
+### REF-206 — upublicznić funkcje w `word_extraction/raw_records.py`
+
+- [ ] Zamienić prywatne funkcje `_read_jsonl_records` i `_read_tsv_records`
+  w `src/polmorfex/pipeline/word_extraction/raw_records.py` na publiczne
+  (`read_jsonl_records`, `read_tsv_records`) i dopisać je do re-eksportów
+  pakietu.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- W `word_extraction/raw_records.py` są dwie prywatne funkcje:
+  - `_read_jsonl_records` (`:28-51`),
+  - `_read_tsv_records` (`:54-86`).
+  Obie są wywoływane wyłącznie lokalnie w `read_raw_records`.
+- Kroki:
+  1. Zmienić nazwy na `read_jsonl_records` i `read_tsv_records` w
+     `raw_records.py`.
+  2. Dopisać obie funkcje do importu i `__all__` w
+     `src/polmorfex/pipeline/word_extraction/__init__.py` (spójnie z
+     `native_columns` i `read_raw_records`).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_source_words.py`, `tests/test_golden.py`). Zmiana
+  nie dotyka zachowania potoku.
+
+### REF-207 — spłaszczenie zagnieżdżonych pętli i uproszczenie `kaikki` w `word_extraction/kaikki.py`
+
+- [ ] Uprościć i spłaszczyć funkcję `kaikki` w
+  `src/polmorfex/pipeline/word_extraction/kaikki.py` (4 zagnieżdżone pętle
+  `for`) przez wydzielenie generatora pomocniczego i przeniesienie stałych
+  poza funkcję (czysty Python, bez nowych zależności).
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Ocena narzędzi zewnętrznych: heterogeniczny JSON w kolumnach `senses` i
+  listach linków oraz wymaganie zachowania `json_text(item)`,
+  `sense_position` i dokładnej kolejności wykluczają zysk z Arrow/Polars
+  (`REF-163`), a dekodowanie JSON przez `orjson`/`msgspec` na danych Kaikki
+  zmierzono w `REF-159` jako ~0,95–1,03× względem stdlib `json`.
+- Proponowany refaktor w czystym Pythonie:
+  1. Wyniesienie stałych `LINKS`, `KEEP` i mapy nazw pól
+     `SENSE_FIELDS = {key: f"senses.{key}" for key in LINKS}` na poziom
+     modułu (lub `word_extraction/constants.py`).
+  2. Wydzielenie generatora pomocniczego `iter_kaikki_links(record,
+     link_columns)` (z pomocnikiem dla pojedynczego `holder`), który
+     eliminuje budowanie pośredniego słownika `top` i ogranicza iterację
+     top-level do `link_columns = tuple(k for k in LINKS if k in columns)`.
+  3. Wyliczanie `escaped_headword = escape(headword)` raz na rekord (zamiast
+     w każdym wywołaniu `out.write`) oraz leniwe budowanie `minimal` dopiero
+     gdy rekord posiada co najmniej jeden link.
+  4. W `kaikki(source, out)` zostają maksymalnie dwa poziomy zagnieżdżenia.
+- Związek z innymi zadaniami: `SRC-07` i `SRC-08` planują docelowo
+  wydzielenie kodu Kaikki do `source_modules/kaikki_*`.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_source_words.py`, `tests/test_rich_sources.py`,
+  `tests/test_golden.py`). Zmiana nie dotyka zachowania ani kolejności
+  wierszy Stage 00b.
+
+### REF-208 — `word_extraction/__init__.py` bez importów spoza pakietu
+
+- [ ] Usunąć z `src/polmorfex/pipeline/word_extraction/__init__.py` import
+  (i odpowiadający mu wpis w `__all__`) pochodzący spoza
+  `src/polmorfex/pipeline/word_extraction/`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Jedyny import spoza pakietu to `from polmorfex.pipeline.types import
+  Extractor` (`__init__.py:3`) oraz wpis `"Extractor"` w `__all__`.
+- Jedyny zewnętrzny użytkownik tego re-eksportu:
+  `src/polmorfex/pipeline/source_registry.py:25`
+  (`from polmorfex.pipeline.word_extraction import SOURCE_READERS,
+  Extractor`).
+- Kolejność kroków:
+  1. W `src/polmorfex/pipeline/source_registry.py` przepiąć import
+     `Extractor` na `polmorfex.pipeline.types` (prawdopodobnie do bloku
+     `TYPE_CHECKING` zgodnie z regułami `TC` ruffa).
+  2. Usunąć import `Extractor` oraz wpis `"Extractor"` z `__all__` w
+     `word_extraction/__init__.py`.
+- Związek z innymi zadaniami: ten sam wzorzec co `REF-177`, `REF-193` i
+  `REF-197`.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_source_registry.py`, `tests/test_source_words.py`),
+  oraz `uv run python -c "import polmorfex.pipeline"`. Zmiana nie dotyka
+  zachowania potoku.
+
+### REF-209 — przenieść stałe i uprościć typy wyników 7 funkcji w `word_relations/functions.py`
+
+- [ ] W `src/polmorfex/pipeline/word_relations/functions.py`:
+  1. przenieść pięć stałych modułowych (`INFLECTION_FLAGS`,
+     `AFFIX_SOURCE_IDS`, `STAGE02_SOURCES`, `RELATION_SCAN_COLUMNS`,
+     `INFLECTION_SPILL_SCHEMA`) do
+     `src/polmorfex/pipeline/word_relations/constants.py`;
+  2. zastąpić złożone, nienazwane krotki zwracane przez siedem funkcji
+     (`load_morphynet_derivations`, `collect_inflections`,
+     `split_abbreviations`, `load_derivations`, `filter_inflections`,
+     `merge_inflection_chunks`, `run_unified_scan`) nazwanymi typami
+     wyników (`@dataclass(frozen=True, slots=True)` lub `NamedTuple`).
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Stałe w `word_relations/functions.py` do przeniesienia do
+  `word_relations/constants.py`:
+  - `INFLECTION_FLAGS` (`:97`), `AFFIX_SOURCE_IDS` (`:98`),
+    `STAGE02_SOURCES` (`:99-107`), `RELATION_SCAN_COLUMNS` (`:108-116`),
+    `INFLECTION_SPILL_SCHEMA` (`:484-493`).
+- Obecne sygnatury zwracane 7 funkcji:
+  - `load_morphynet_derivations` (`:164`) →
+    `tuple[dict[Pair, tuple[int, set[DerivMeta]]], dict[Pair, int]]`;
+  - `collect_inflections` (`:204`) i `merge_inflection_chunks` (`:605`) →
+    `tuple[dict[Pair, int], dict[Pair, int], PairAnnotations, dict[Pair, int]]`;
+  - `split_abbreviations` (`:261`) →
+    `tuple[dict[Pair, int], list[tuple[Pair, int]]]`;
+  - `load_derivations` (`:277`) →
+    `tuple[dict[Pair, tuple[int, set[DerivMeta]]], dict[Pair, int], list[tuple[Pair, str]]]`;
+  - `filter_inflections` (`:324`) →
+    `tuple[dict[Pair, int], list[RemovedRule[Pair]]]`;
+  - `run_unified_scan` (`:673`) → zagnieżdżona 3-krotka łącząca `Relations`,
+    wynik `merge_inflection_chunks` i wynik `load_derivations`.
+- Proponowane nazwane typy (w `word_relations/dataclasses.py` lub
+  `named_tuples.py`):
+  - `CollectedInflections` (wspólny dla `collect_inflections` i
+    `merge_inflection_chunks`, zob. też warunkowe `REF-70`);
+  - `LoadedDerivations` / `MorphyNetDerivations` (z aliasem `Derivations` z
+    `REF-146`);
+  - `UnifiedScanResult` (z polami `relations`, `inflections`,
+    `derivations`) dla `run_unified_scan`;
+  - małe typy dla `split_abbreviations` i `filter_inflections`.
+- Związek z innymi zadaniami: spójne z `REF-70` (`CollectedInflections`),
+  `REF-146` (`Derivations`), `REF-181`, `REF-194`, `REF-195` oraz `REF-184`
+  (porządek w `word_relations/constants.py`).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_base_lemmas_and_relations.py`, `tests/test_relations.py`,
+  `tests/test_public_projection.py`, `tests/test_golden.py`). Zmiana nie
+  dotyka zachowania potoku.
+
+### REF-210 — ocena i grupowanie pól `WordRelationsOptions` i `WordRelationsResult`
+
+- [ ] Ocenić liczbę pól w `WordRelationsOptions` (17 pól) oraz
+  `WordRelationsResult` (18 pól) w
+  `src/polmorfex/pipeline/word_relations/dataclasses.py` i rozważyć ich
+  pogrupowanie w spójne podobiekty (analogicznie do `REF-183`, `REF-188`,
+  `REF-196` i `REF-199`).
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- `WordRelationsOptions` (`dataclasses.py:40-59`, 17 pól) zawiera:
+  1. 5 ścieżek (`words_dir`, `sources_dir`, `downloads_dir`, `output_dir`,
+     `parsed_sources_dir`),
+  2. aż 11 modułów próbkowania (`inflection_sample_modulus` …
+     `relation_sample_modulus`, wszystkie o domyślnej wartości
+     `SAMPLE_MODULUS`),
+  3. 1 parametr uruchomienia (`workers`).
+- `WordRelationsResult` (`dataclasses.py:141-161`, 18 pól) zawiera:
+  1. 13 pól `TableInfo` w tych samych trzech grupach co
+     `WrittenRelationTables` (5 aktywnych, 3 lingwistyczne, 5 `deferred`),
+  2. 5 pól podsumowania przebiegu identycznych z `RunSummary` tuż niżej
+     (`summary_path`, `removed_by_rule`, `relations`, `elapsed_seconds`,
+     `workers`).
+- Zakres:
+  1. Sprawdzić konsumentów (`cli/`, `runner/`, `run_manifest/` —
+     serializacja `stage_parameters`, oraz testy) i rozstrzygnąć grupowanie
+     11 modułów próbkowania w osobny obiekt (lub sprawdzenie, czy wszystkie
+     11 muszą być niezależnymi polami opcji) oraz zagnieżdżenie grup tabel /
+     `RunSummary` w `WordRelationsResult`.
+  2. Skoordynować z `REF-72`, `REF-73`, `REF-183`, `REF-184` i `REF-199`.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_base_lemmas_and_relations.py`, `tests/test_relations.py`,
+  `tests/test_cli.py`, `tests/test_run_manifest.py`, `tests/test_golden.py`).
+
+### REF-211 — porządek w `words/functions.py`: stałe, publiczne nazwy i spłaszczenie zagnieżdżonych pętli
+
+- [ ] W `src/polmorfex/pipeline/words/functions.py`:
+  1. przenieść cztery stałe modułowe (`LEMMA_IN_COL`, `HOMONYMS_COL`,
+     `ACCEPTED_LEMMA_MASK`, `BATCH_EXTRA_COLUMNS`) do
+     `src/polmorfex/pipeline/words/constants.py`;
+  2. zamienić prywatne funkcje `_record_batch_extras` i
+     `_merge_buckets_and_write` na publiczne (`record_batch_extras`,
+     `merge_buckets_and_write`);
+  3. spłaszczyć i w miarę możliwości zoptymalizować zagnieżdżone pętle w
+     `record_batch_extras` i `merge_buckets_and_write`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Stałe do przeniesienia do `words/constants.py`:
+  - `LEMMA_IN_COL` (`:71`), `HOMONYMS_COL` (`:72`),
+    `ACCEPTED_LEMMA_MASK` (`:73`, wymaga importu `LEMMA_SOURCES` z
+    `core.source_flags`), `BATCH_EXTRA_COLUMNS` (`:74-82`).
+  Brak ryzyka cyklu; po przeniesieniu dopisać do `words/__init__.py`
+  (uwaga: `REF-201` usuwa `__all__` z `words/constants.py`).
+- Prywatne funkcje do upublicznienia (wywoływane lokalnie w
+  `words/functions.py`, dopisać do `words/__init__.py`):
+  - `_record_batch_extras` (`:175-192`) → `record_batch_extras`;
+  - `_merge_buckets_and_write` (`:452-489`) → `merge_buckets_and_write`.
+- Spłaszczenie i optymalizacja zagnieżdżeń:
+  - `record_batch_extras` (3 poziomy `for`: `BATCH_EXTRA_COLUMNS` →
+    `zip(row_words, values)` → `clean(value).split("|")`): wydzielić
+    pomocnik dla pojedynczej kolumny `record_batch_column(target_col,
+    values, row_words, facts)`; dodatkowo szybka ścieżka dla najczęstszego
+    przypadku bez `"|"` (uniknięcie alokacji listy z `.split("|")`) oraz
+    ewentualne odfiltrowanie pustych wartości w Arrow, jeśli pomiar
+    potwierdzi zysk;
+  - `merge_buckets_and_write`: wydzielić mały generator
+    `iter_part_keyed_rows(part)` dla podwójnie zagnieżdżonego generatora w
+    `heapq.merge(...)` oraz pomocnik scalający wyniki `parallel_map`.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_words.py`, `tests/test_public_projection.py`,
+  `tests/test_golden.py`). Zmiana nie dotyka zachowania potoku.
+
+### REF-212 — `words/__init__.py` bez importów spoza pakietu
+
+- [ ] Usunąć z `src/polmorfex/pipeline/words/__init__.py` importy
+  (i odpowiadające im wpisy w `__all__`) pochodzące spoza
+  `src/polmorfex/pipeline/words/`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Bezpośredni import spoza pakietu:
+  `from polmorfex.pipeline.bucket_spill import bucket_of, read_part_rows`
+  (`__init__.py:9`, wpisy `"bucket_of"`, `"read_part_rows"` w `__all__`).
+- Pośrednie re-eksporty spoza pakietu (przez `words/constants.py`, zob.
+  `REF-201`): `BUCKETS` i `PART_SEPARATOR` (również pochodzą z
+  `polmorfex.pipeline.bucket_spill`).
+- Żaden zewnętrzny moduł ani test nie importuje `bucket_of`,
+  `read_part_rows`, `BUCKETS` ani `PART_SEPARATOR` z
+  `polmorfex.pipeline.words` (zewnętrzni użytkownicy biorą `WordsOptions`,
+  `WordsResult`, `collect_words`, `record`), więc wystarczy usunąć importy
+  oraz odpowiadające im wpisy w `__all__`.
+- Związek z innymi zadaniami: ten sam wzorzec co `REF-177`, `REF-193`,
+  `REF-197` i `REF-208`; skoordynować z `REF-201` (`__all__` i `BUCKETS` /
+  `PART_SEPARATOR` w `words/constants.py`).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_words.py`, `tests/test_relations.py`,
+  `tests/test_canonical_word.py`), oraz
+  `uv run python -c "import polmorfex.pipeline"`. Zmiana nie dotyka
+  zachowania potoku.
+
+### REF-213 — podział `typed_segments.py` na pakiet i upublicznienie `_iter_row_groups`
+
+- [ ] Zamienić `src/polmorfex/pipeline/typed_segments.py` (224 linie) w
+  pakiet `src/polmorfex/pipeline/typed_segments/` z podziałem na stałe,
+  `NamedTuple`, główną klasę i funkcje pomocnicze, jednocześnie zamieniając
+  `_iter_row_groups` na publiczną `iter_row_groups`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Proponowany układ pakietu `src/polmorfex/pipeline/typed_segments/`:
+  - `constants.py`: `BATCH_SIZE`, `STREAM_RANGES_KEY`, `PIECE_TYPE`,
+    `TYPED_SEGMENTS_SCHEMA` (`:17-44`);
+  - `named_tuples.py`: `TypedSegmentRow(NamedTuple)` (`:47-61`, importuje
+    `MorphPiece` pod `TYPE_CHECKING`);
+  - `typed_segments_writer.py` (lub `writer.py`): `TypedSegmentsWriter`
+    (`:64-139`);
+  - `functions.py`: `iter_row_groups` (dawniej `_iter_row_groups`,
+    `:142-200`) oraz `iter_typed_segments` (`:203-224`);
+  - `__init__.py`: re-eksport publicznego API (włącznie z
+    `iter_row_groups`) i `__all__`, bez importów spoza pakietu.
+- Brak ryzyka cyklu importów (`constants` i `named_tuples` są liśćmi,
+  `typed_segments_writer` i `functions` importują z nich).
+- Zewnętrzni użytkownicy (`inflectional_segmentation/`, `morph_inventory/`,
+  `tests/test_morph_inventory.py`) importują z
+  `polmorfex.pipeline.typed_segments`, więc nie wymagają zmian. Sprawdzić
+  `CODE_GROUPS` w `pipeline/run_manifest/constants.py` pod kątem wpisu
+  `typed_segments.py` → `typed_segments`.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_morph_inventory.py`,
+  `tests/test_inflectional_segmentation.py`, `tests/test_golden.py`).
+  Zmiana nie dotyka zachowania potoku ani bajtów `typed_segments.parquet`.
+
+### REF-214 — podział `source_registry.py` na pakiet `source_registry/`
+
+- [ ] Zamienić `src/polmorfex/pipeline/source_registry.py` (125 linii) w
+  pakiet `src/polmorfex/pipeline/source_registry/` z podziałem na
+  `dataclasses.py`, `functions.py`, `registry.py` i `__init__.py`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Proponowany układ pakietu:
+  - `dataclasses.py`: `SourceBinding` (`:34-53`);
+  - `functions.py`: `validate_source_registry`, `build_source_bindings`,
+    `binding_for`, `bindings_with`;
+  - `registry.py`: `SOURCE_BINDINGS: dict[str, SourceBinding] =
+    build_source_bindings()` (albo wywołanie w `registry.py` zamiast w
+    `functions.py`, żeby rozdzielić definicje od rejestru);
+  - `__init__.py`: re-eksport publicznego API i `__all__` (bez importów
+    spoza pakietu).
+- Związek z innymi zadaniami: `REF-208` przepina import `Extractor` w
+  `source_registry`; `SRC-00` docelowo rozwija `SourceBinding`.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_source_registry.py`, `tests/test_golden.py`). Zmiana
+  nie dotyka zachowania potoku.
+
+### REF-215 — podział `singleton_lists.py` na pakiet `singleton_lists/`
+
+- [ ] Zamienić `src/polmorfex/pipeline/singleton_lists.py` (250 linii) w
+  pakiet `src/polmorfex/pipeline/singleton_lists/` z podziałem na
+  `constants.py`, `dataclasses.py`, `functions.py` i `__init__.py`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Proponowany układ pakietu:
+  - `constants.py`: `DEFERRED_DIRNAME`, `UNWRAPPED_LISTS_KEY`,
+    `UNWRAPPED_OBJECTS_KEY`, `DEFER_REASON_COLUMN`, `DEFER_COLUMNS_COLUMN`,
+    `DEFER_METADATA_COLUMNS`, `MULTI_ELEMENT_REASON`, `SINGLETON_THRESHOLD`,
+    `SINGLETON_LISTS`, `UNWRAPPED_OBJECTS` (`:32-60`);
+  - `dataclasses.py`: `ListColumnStats` (`:64-91`);
+  - `functions.py`: `json_text`, `singleton_columns_for`, `unwrap_cell`,
+    `unwrap_row`, `rewrap_cell`, `rewrap_cells`, `unwrapped_objects_for`,
+    `expand_columns`, `spread_unwrapped_objects`, `join_unwrapped_objects`
+    (`:94-250`);
+  - `__init__.py`: re-eksport publicznego API i `__all__` (bez importów
+    spoza pakietu).
+- **Ważne (`CODE_GROUPS`)**: `src/polmorfex/pipeline/run_manifest/constants.py`
+  (`:25`, `:36`) wymienia `"singleton_lists.py"` — w tym samym commicie
+  zaktualizować oba wpisy na `"singleton_lists"`, inaczej `compute_sha256`
+  zakończy się błędem brakującego pliku.
+- Związek z innymi zadaniami: `SRC-06`–`SRC-08` docelowo przeniosą wpisy
+  źródłowe z `SINGLETON_LISTS`/`UNWRAPPED_OBJECTS` do `source_modules/`.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_singleton_lists.py`, `tests/test_source_words.py`,
+  `tests/test_run_manifest.py`, `tests/test_golden.py`).
+
+### REF-216 — podział `benchmark.py` na pakiet `benchmark/`
+
+- [ ] Zamienić `src/polmorfex/pipeline/benchmark.py` (225 linii) w pakiet
+  `src/polmorfex/pipeline/benchmark/` z podziałem na `dataclasses.py`,
+  `functions.py`, `__main__.py` (dla uruchamiania przez `-m`) i `__init__.py`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Proponowany układ pakietu:
+  - `dataclasses.py`: `BenchmarkOptions`, `StageMeasurement`,
+    `BenchmarkReport` (`:32-70`);
+  - `functions.py`: `current_git_rev`, `directory_stats`, `peak_rss_mb`,
+    `process_cpu_seconds`, `run_benchmark`, `write_benchmark_report`, `main`
+    (`:73-221`);
+  - `__main__.py`: punkt wejścia wywołujący `main()` (zachowanie
+    `python -m polmorfex.pipeline.benchmark`);
+  - `__init__.py`: re-eksport publicznego API i `__all__` (bez importów
+    spoza pakietu).
+- Brak ryzyka cyklu importów (`dataclasses.py` jest liściem).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` oraz `uv run python -m polmorfex.pipeline.benchmark --help`.
+
+### REF-217 — przenieść stałe z `sample_words.py` i `bucket_spill.py` do `pipeline/constants.py`
+
+- [ ] Przenieść stałe modułowe z `src/polmorfex/pipeline/sample_words.py`
+  (`FIELDS`, `LISTED`, `TOKEN_COLUMNS`, `SEPARATORS`) oraz
+  `src/polmorfex/pipeline/bucket_spill.py` (`BUCKETS`, `PART_SEPARATOR`) do
+  `src/polmorfex/pipeline/constants.py`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- `sample_words.py`: 4 stałe (`FIELDS`, `LISTED`, `TOKEN_COLUMNS`,
+  `SEPARATORS = re.compile(r"[/,;]")`, `:26-58`). W wspólnym
+  `pipeline/constants.py` rozważyć bardziej opisowe nazwy (np.
+  `SAMPLE_FIELDS`, `SAMPLE_LISTED_FIELDS`, `SAMPLE_TOKEN_COLUMNS`,
+  `SAMPLE_SEPARATORS`), żeby uniknąć kolizji ogólnych nazw między etapami.
+- `bucket_spill.py`: 2 stałe (`BUCKETS = 64`, `PART_SEPARATOR = "\x1e"`,
+  `:17-18`). Przeniesienie `PART_SEPARATOR` realizuje i aktualizuje zakres
+  `REF-134` (który powstawał przed wydzieleniem `bucket_spill.py`), a
+  przeniesienie obu stałych upraszcza `REF-201` i `REF-212`.
+- Sprawdzić importy w `sample_words.py`, `bucket_spill.py`,
+  `words/constants.py`, `relations/constants.py` i testach
+  (`tests/test_sample_words.py` itd.). Brak ryzyka cyklu — czyste literały
+  i wyrażenie regularne.
+- Związek z innymi zadaniami: `REF-134`, `REF-201`, `REF-212`; docelowo
+  wpisy źródłowe z `FIELDS`/`TOKEN_COLUMNS` przejdą do `source_modules/`
+  (`SRC-00`–`SRC-26`).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_sample_words.py`, `tests/test_words.py`,
+  `tests/test_relations.py`, `tests/test_golden.py`). Zmiana nie dotyka
+  zachowania potoku.
+
+### REF-218 — przenieść `SCALARS` z `nested_columns.py` do `pipeline/types.py`
+
+- [ ] Przenieść mapę typów skalarnych `SCALARS: dict[type, pa.DataType]` z
+  `src/polmorfex/pipeline/nested_columns.py` (`:20-24`) do
+  `src/polmorfex/pipeline/types.py` (albo ocenić `pipeline/constants.py`,
+  jeśli `pipeline/types.py` ma pozostać bez importu uruchomieniowego
+  `pyarrow`).
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- `SCALARS` (`{str: pa.string(), int: pa.int64(), bool: pa.bool_()}`) jest
+  używane wyłącznie w `nested_columns.py:54` (`arrow_type`).
+- Uwaga praktyczna: `SCALARS` jest słownikiem uruchomieniowym (wymaga
+  `import pyarrow as pa` w czasie wykonania), podczas gdy `pipeline/types.py`
+  zawiera dziś same aliasy `type` z `pyarrow` pod `TYPE_CHECKING`. Przed
+  przeniesieniem sprawdzić, czy uruchomieniowy import `pyarrow` w
+  `pipeline/types.py` nie obciąża lekkich importów (np. CLI) i czy
+  właściwszym miejscem nie jest `pipeline/constants.py` (zob. `REF-179`).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_nested_columns.py`, `tests/test_parsed_sources.py`,
+  `tests/test_golden.py`).
+
+### REF-219 — ocena i uproszczenie struktury 28-polowej klasy `Entry` w `readers/base/entry.py`
+
+- [ ] Ocenić liczbę pól w `Entry(NamedTuple)` (28 pól) w
+  `src/polmorfex/readers/base/entry.py` i rozważyć jej uproszczenie
+  (pogrupowanie w spójne podobiekty i/lub wycofanie płaskich pól
+  duplikujących bogate struktury).
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- `Entry` (`readers/base/entry.py:123-159`) ma obecnie 28 pól w dwóch
+  wyraźnych warstwach:
+  1. 14 płaskich pól starszego modelu (`form`, `lemma`, `pos`, `name_type`,
+     `qualifiers`, `segmentation`, `affix`, `token`, `formation`, `origin`,
+     `links`, `inflection`, `base_pos`, `homonym`);
+  2. 14 bogatych pól strukturalnych (`analyses`, `parts`, `context`,
+     `morphs`, `senses`, `templates`, `etymology`, `relations`, `node`,
+     `affix_info`, `fields`, `labels`, `source_category`,
+     `source_qualifiers`).
+- **Ważne ograniczenie architektoniczne**: schemat kolumn Stage 00c
+  (Parquet i TSV) jest dziś wyprowadzany bezpośrednio przez introspekcję
+  `Entry._fields` i `Entry._make` w:
+  - `pipeline/parsed_parquet/constants.py` (`NESTED`, `SCHEMA`),
+    `functions.py`, `reading.py`,
+  - `pipeline/parsed_sources/constants.py` (`COLUMNS`), `functions.py`,
+  - testach (`test_parsed_sources.py`, `test_nested_columns.py`,
+    `test_kaikki_rich_00c.py`, `test_word_readers.py`).
+- Zakres prac:
+  1. Zbadać, które z 14 płaskich pól są jeszcze potrzebne po przejściu
+     etapów 01/02/04 na bezpośredni odczyt `pa.RecordBatch`, a które można
+     wyprowadzać z bogatych struktur (`analyses`, `relations`, `morphs`
+     itd.) albo pogrupować (np. `RichMetadata` / `LexicalInfo`).
+  2. Oddzielić ewentualną refaktoryzację modelu `Entry` od bezpośredniego
+     sprzężenia ze schematem `00c/entries.parquet` (albo świadomie
+     zaplanować zmianę schematu 00c z aktualizacją golden testów i
+     przebudową 00c).
+- Związek z innymi zadaniami: spójne z `REF-147`–`REF-148`, `REF-183`,
+  `REF-188`, `REF-196`, `REF-199`, `REF-210`.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_nested_columns.py`, `tests/test_parsed_sources.py`,
+  `tests/test_rich_sources.py`, `tests/test_kaikki_rich_00c.py`,
+  `tests/test_word_readers.py`, `tests/test_golden.py`).
+
+### REF-220 — podział `readers/lexical/kaikki_rich.py` na pakiet `kaikki_rich/`
+
+- [ ] Zamienić `src/polmorfex/readers/lexical/kaikki_rich.py` (487 linii) w
+  podpakiet `src/polmorfex/readers/lexical/kaikki_rich/` z podziałem na
+  klasy, klasy danych i funkcje pomocnicze.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Zawartość `kaikki_rich.py`:
+  - `InflectionTableState` (`@dataclass(slots=True)` z logiką stanową,
+    `:252-342`, 91 linii) → osobny plik `inflection_table_state.py`;
+  - `ParsedForms` (`@dataclass(frozen=True, slots=True)`, `:368-374`) →
+    `dataclasses.py`;
+  - 13 funkcji (`texts`, `words_of`, `extra_fields`, `kaikki_senses`,
+    `kaikki_categories`, `kaikki_templates`, `kaikki_etymology`,
+    `kaikki_relations`, `classify_form_relation`, `kaikki_form_relation`,
+    `kaikki_form_analysis`, `parse_kaikki_forms`, `kaikki_affix_info`) →
+    `functions.py` (ewentualnie rozdzielone tematycznie na `functions.py` i
+    `forms.py` / `relations.py`, jeśli poprawia czytelność);
+  - `__init__.py`: re-eksport publicznego API i `__all__` (bez importów
+    spoza pakietu).
+- Jedyny zewnętrzny importer: `src/polmorfex/readers/lexical/functions.py:38`
+  — przy re-eksportach w `kaikki_rich/__init__.py` nie wymaga zmian.
+  Sprawdzić `CODE_GROUPS` w `pipeline/run_manifest/constants.py` (obejmuje
+  cały pakiet `readers/lexical`).
+- Związek z innymi zadaniami: `SRC-07` i `SRC-08` planują wspólny pakiet
+  rodziny `_families/kaikki/` z `kaikki_rich`.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_kaikki_rich_00c.py`, `tests/test_rich_sources.py`,
+  `tests/test_word_readers.py`, `tests/test_golden.py`). Zmiana nie dotyka
+  zachowania czytników.
+
+### REF-221 — spłaszczenie pętli i uproszczenie typów wyników w `readers/lexical/functions.py`
+
+- [ ] W `src/polmorfex/readers/lexical/functions.py`:
+  1. spłaszczyć zagnieżdżenia (do maksymalnie dwóch poziomów `for`) w
+     `kaikki_links`, `uw_links` i `uw_relations`;
+  2. uprościć zwracane typy `kaikki_links` (`tuple[tuple[str, str, str],
+     ...]`) oraz `uw_links` (`Iterator[tuple[str, str, str]]`) przez
+     nazwany alias lub `NamedTuple`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Zagnieżdżone pętle (3 poziomy `for`):
+  - `kaikki_links` (`:99-114`): `holder` → `name in lists` → `item in
+    holder.get(name, [])`; można wydzielić mały generator pomocniczy dla
+    pojedynczego `holder` (albo pary `(holder, name)`).
+  - `uw_links` (`:338-348`) i `uw_relations` (`:351-365`): obie funkcje
+    powielają tę samą 3-poziomową pętlę (`holder` → `field` → `other in
+    variants(...)`); wydzielenie jednego wspólnego generatora
+    `uw_link_fields(entry)` (zwracającego `(sense_number, label, relation,
+    text)` lub gotowe `(sense_number, label, relation, other)`) usuwa
+    zarówno 3. poziom zagnieżdżenia, jak i duplikację między obiema
+    funkcjami.
+- Zwracane typy `kaikki_links` i `uw_links`:
+  - zastąpić surowe `tuple[str, str, str]` wspólnym aliasem `RelationKey`
+    z `core/types.py` (zob. `REF-147`) albo `NamedTuple` (kompatybilnym z
+    krotką 3-elementową w `Entry.links`).
+- Związek z innymi zadaniami: spójne z `REF-147` (`RelationKey`),
+  `REF-207` (`kaikki`), `SRC-07`/`SRC-08` i `SRC-10` (`obserwatorium_uw`).
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_word_readers.py`, `tests/test_kaikki_rich_00c.py`,
+  `tests/test_rich_sources.py`, `tests/test_golden.py`). Zmiana nie dotyka
+  zachowania czytników.
+
+### REF-222 — wydzielić pomocniki (stałe, klasy, funkcje niebędące testami) z 27 plików `tests/` do `tests/helpers.py`
+
+- [ ] Wydzielić wszystkie pomocniki (stałe, klasy i funkcje niebędące
+  testami `test_*`) z poniższych 27 plików testowych do `tests/helpers.py`
+  (ewentualnie pakietu `tests/helpers/`, jeśli jeden plik okaże się zbyt
+  duży):
+  - `tests/test_token_rows.py`, `tests/test_stage_contracts.py`,
+    `tests/test_stage_boundaries.py`, `tests/test_sources.py`,
+    `tests/test_source_words.py`, `tests/test_source_registry.py`,
+    `tests/test_singleton_lists.py`, `tests/test_sample_words.py`,
+    `tests/test_run_manifest.py`, `tests/test_readers_package.py`,
+    `tests/test_raw_sources.py`, `tests/test_public_projection.py`,
+    `tests/test_polish_wfn.py`, `tests/test_nested_columns.py`,
+    `tests/test_morph_inventory.py`, `tests/test_manual_segmentations.py`,
+    `tests/test_korba_layers.py`, `tests/test_kaikki_rich_00c.py`,
+    `tests/test_inflectional_segmentation.py`, `tests/test_helpers.py`,
+    `tests/test_golden.py`, `tests/test_core.py`, `tests/test_cli.py`,
+    `tests/test_ccpl_recovery.py`, `tests/test_ccpl_merge.py`,
+    `tests/test_canonical_word.py`,
+    `tests/test_base_lemmas_and_relations.py`.
+
+Analiza (stan `HEAD` po `cb726d8`):
+
+- Skala: w 27 wskazanych plikach znajduje się łącznie **39 stałych** i
+  **77 funkcji pomocniczych** (0 klas pomocniczych), w tym
+  `tests/test_helpers.py` zawierający 6 funkcji pomocniczych i 0 testów
+  (można go w całości wchłonąć i usunąć).
+- Uwagi przy realizacji:
+  1. **Hook `name-tests-test` (`python tests naming`)** w
+     `.pre-commit-config.yaml` wymaga nazewnictwa `test_*.py` dla plików w
+     `tests/` — przed utworzeniem `tests/helpers.py` (lub pakietu
+     `tests/helpers/`) sprawdzić jego konfigurację `exclude` w
+     `.pre-commit-config.yaml`.
+  2. Sprawdzić kolizje nazw między 27 plikami (np. powtarzające się
+     helpery zapisu TSV, budowy fixture lub wpisów) — zduplikowane
+     pomocniki ujednolicić, a różne rozróżnić nazwą lub podziałem na
+     moduły w pakiecie `tests/helpers/`.
+  3. `pytest.fixture` zostawić w `conftest.py` lub przy testach, jeśli
+     nie są zwykłymi helperami; zachować importowalność w `mypy --strict
+     src tests`.
+- Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` oraz pełny `pre-commit run --all-files` (w tym kontrola
+  `python tests naming`).
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
