@@ -2,11 +2,9 @@
 
 from collections import Counter, defaultdict
 from contextlib import ExitStack
-from functools import partial
 from itertools import repeat
 from typing import TYPE_CHECKING, Any, NamedTuple, cast
 
-from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io import SampledTsvWriter, load_yaml, sample_path_of
 from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.core.paths import SUMMARY_FILENAME
@@ -14,22 +12,12 @@ from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import Capability, sources_with, spec_of
 from polmorfex.pipeline.manual_segmentations.annotation import Annotation
 from polmorfex.pipeline.manual_segmentations.constants import (
-    AGREES,
-    ALTERNATIVE_SEPARATOR,
     DEFERRED,
-    DIFFERS,
     EVAL,
     EVAL_MODULUS,
-    HEURISTIC_DIFFERS,
-    LEMMA_SEPARATOR,
     MANUAL_COLUMNS,
     MANUAL_SEGMENTATIONS_FILENAME,
-    NO_HEURISTIC,
-    NO_SPANS,
-    NOT_A_PARTITION,
-    NOT_IN_STAGE_04,
     STATUSES,
-    TEXT_DIFFERS,
     TRAIN,
 )
 from polmorfex.pipeline.parsed_parquet import (
@@ -51,7 +39,7 @@ if TYPE_CHECKING:
 
 
 class _AnnotationRow(NamedTuple):
-    """Lightweight projection of the fields ``annotation_of`` reads."""
+    """Lightweight projection of the fields ``Annotation.from_row``."""
 
     form: str
     segmentation: str
@@ -101,52 +89,8 @@ def partition(form: str, raw: object) -> list[dict[str, Any]] | None:
 def annotation_of(
     source: str, rows: Sequence[Entry | _AnnotationRow]
 ) -> Annotation:
-    """Turn the rows of a manual record of Stage 00c into an annotation.
-
-    A form has a row for each of its lemmas; the first one has the
-    lemmas of the form together, and every one has the part of speech
-    and the grammatical features of its own lemma.
-    """
-    first = rows[0]
-    word = first.form
-    lemmas = tuple(
-        part.lower()
-        for part in (first.inflection[0] if first.inflection else ())
-        if part
-    )
-    analyses = [row.analyses[0] for row in rows if row.analyses]
-    features = "||".join(
-        "|".join(f"{f.name}={f.value}" for f in a.features) for a in analyses
-    )
-    if not features.strip("|"):
-        features = ""
-    make = partial(
-        Annotation,
-        source,
-        word,
-        lemmas,
-        "|".join(a.pos for a in analyses) or EMPTY_CELL,
-        spec_of(source).annotation,
-        EMPTY_CELL,
-        EMPTY_CELL,
-        features=features,
-    )
-    raw = [{"span": list(morph.span)} for morph in first.morphs]
-    if not raw:
-        return make(reason=NO_SPANS)
-    segments = partition(word, raw)
-    if segments is None:
-        return make(reason=NOT_A_PARTITION)
-    morphs = tuple(
-        "".join(word[i] for i in sorted(item["span"])) for item in segments
-    )
-    written = tuple(part.strip() for part in first.segmentation.split("+"))
-    if [m.casefold() for m in morphs] != [w.casefold() for w in written]:
-        return make(reason=TEXT_DIFFERS)
-    return make(
-        segments=morphs,
-        spans=tuple(intervals(item["span"]) for item in segments),
-    )
+    """Turn the Stage 00c record rows into one annotation."""
+    return Annotation.from_row(source, rows)
 
 
 def boundary_tables(parsed_sources_dir: Path) -> dict[str, Path]:
@@ -224,11 +168,11 @@ def read_annotations(parsed_sources_dir: Path) -> list[Annotation]:
             for row in _batch_annotation_rows(batch):
                 # The first row of a record is the one with the lemmas.
                 if row.inflection is not None and record:
-                    annotations.append(annotation_of(source, record))
+                    annotations.append(Annotation.from_row(source, record))
                     record = []
                 record.append(row)
         if record:
-            annotations.append(annotation_of(source, record))
+            annotations.append(Annotation.from_row(source, record))
     return annotations
 
 
@@ -259,61 +203,6 @@ def split_of(family: str) -> str:
     return EVAL if in_canary_sample(family, EVAL_MODULUS) else TRAIN
 
 
-def classify(
-    annotation: Annotation, found: list[tuple[str, str]]
-) -> tuple[str, str]:
-    """Return the status of ``annotation`` and the reason for it."""
-    if annotation.reason:
-        return DEFERRED, annotation.reason
-    if not found:
-        return NO_HEURISTIC, NOT_IN_STAGE_04
-    morphs = MORPH_SEPARATOR.join(annotation.segments).casefold()
-    if any(candidate.casefold() == morphs for candidate, _ in found):
-        return AGREES, EMPTY_CELL
-    return DIFFERS, HEURISTIC_DIFFERS
-
-
-def keys_of(annotation: Annotation) -> tuple[str, ...]:
-    """Return the lemmas that decide the family of ``annotation``."""
-    return annotation.lemmas or (annotation.word.lower(),)
-
-
-def row_of(
-    annotation: Annotation,
-    split: str,
-    alternatives: list[str],
-    found: list[tuple[str, str]],
-) -> tuple[str, str]:
-    """Render ``annotation`` as a table row and its status."""
-    status, reason = classify(annotation, found)
-    usable = not annotation.reason
-    cells = (
-        annotation.word,
-        LEMMA_SEPARATOR.join(annotation.lemmas) or EMPTY_CELL,
-        annotation.pos,
-        annotation.features or EMPTY_CELL,
-        MORPH_SEPARATOR.join(annotation.segments) if usable else EMPTY_CELL,
-        format_spans(annotation.spans) if usable else EMPTY_CELL,
-        MORPH_SEPARATOR.join(annotation.labels)
-        if any(annotation.labels)
-        else EMPTY_CELL,
-        str(len(annotation.segments)),
-        annotation.source,
-        annotation.annotation or EMPTY_CELL,
-        annotation.annotator,
-        annotation.confidence,
-        ALTERNATIVE_SEPARATOR.join(alternatives) or EMPTY_CELL,
-        split,
-        status,
-        reason,
-        ALTERNATIVE_SEPARATOR.join(
-            f"{morphs}@{origin}" for morphs, origin in found
-        )
-        or EMPTY_CELL,
-    )
-    return "\t".join(cells), status
-
-
 def write_manual_segmentations(
     out_dir: Path,
     annotations: list[Annotation],
@@ -321,7 +210,7 @@ def write_manual_segmentations(
     public_sources: int,
 ) -> tuple[dict[str, object], dict[str, object]]:
     """Write the manual table; return its summary and the coverage."""
-    families = lemma_families(keys_of(item) for item in annotations)
+    families = lemma_families(item.family_keys() for item in annotations)
     splits = {lemma: split_of(family) for lemma, family in families.items()}
     group: defaultdict[tuple[str, str], list[Annotation]] = defaultdict(list)
     for item in annotations:
@@ -337,7 +226,7 @@ def write_manual_segmentations(
         public_sources=public_sources,
     )
     for item in sorted(annotations, key=lambda a: (a.source, a.word)):
-        split = splits[keys_of(item)[0]]
+        split = splits[item.family_keys()[0]]
         others = sorted(
             {
                 MORPH_SEPARATOR.join(other.segments)
@@ -348,12 +237,12 @@ def write_manual_segmentations(
             }
         )
         known = heuristic.get(item.word.lower(), [])
-        text, status = row_of(
-            item, split, others, [(m, o) for m, o, _ in known]
+        text, status = item.as_row(
+            split, others, [(m, o) for m, o, _ in known]
         )
         # A cut resting on a closed source stays out of the sample.
-        shown, _ = row_of(
-            item, split, others, [(m, o) for m, o, public in known if public]
+        shown, _ = item.as_row(
+            split, others, [(m, o) for m, o, public in known if public]
         )
         flag = spec_of(item.source).flag
         table_writer.write(
@@ -374,7 +263,7 @@ def write_manual_segmentations(
     table = table_writer.summary(out_dir)
     seen: defaultdict[str, set[str]] = defaultdict(set)
     for item in annotations:
-        for lemma in keys_of(item):
+        for lemma in item.family_keys():
             seen[lemma].add(splits[lemma])
     both = [lemma for lemma, found in seen.items() if len(found) > 1]
     return table, {

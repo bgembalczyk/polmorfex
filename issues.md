@@ -1984,8 +1984,10 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-41 — `Annotation`
 
-- [ ] Rozszerzyć klasę `Annotation` w
+- [x] Rozszerzyć klasę `Annotation` w
   `src/polmorfex/pipeline/manual_segmentations/annotation.py`.
+  (`Annotation.from_row`, `family_keys`, `classify`, `as_row`;
+  `annotation_of` zostaje delegatem dla testów.)
 
 Zależności — REF-33.
 
