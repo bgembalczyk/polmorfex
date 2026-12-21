@@ -2401,8 +2401,10 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-61 — `Boundaries`
 
-- [ ] Rozszerzyć klasę `Boundaries` w
+- [x] Rozszerzyć klasę `Boundaries` w
   `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
+  (`Boundaries.valid_chain_end`, `Boundaries.interfix_allowed`;
+  wyszukiwanie łańcucha korzysta z metod.)
 
 Zależności — REF-35.
 

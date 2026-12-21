@@ -135,57 +135,6 @@ def collect_boundaries(word: str, index: WordIndex) -> Boundaries:
     )
 
 
-def valid_chain_end(
-    start: int,
-    end: int,
-    parts: tuple[str, ...],
-    boundaries: Boundaries,
-    suf_splits: dict[str, tuple[str, str]],
-) -> bool:
-    """Check Stage 03b/02 boundary and cut alignment for a candidate."""
-    if end not in boundaries.suf_starts:
-        return False
-
-    pos = start
-    chain_bounds = {start, end}
-    for part in parts:
-        pos += len(part)
-        chain_bounds.add(pos)
-
-    last_stem = parts[-1]
-    last_start = end - len(last_stem)
-    for direct_kind, direct_cut in boundaries.direct_cuts:
-        if not (start < direct_cut < end) or direct_cut in chain_bounds:
-            continue
-        if direct_kind != "suffix" or not (last_start < direct_cut < end):
-            return False
-        split = suf_splits.get(last_stem)
-        if split is None or len(split[0]) != direct_cut - last_start:
-            return False
-    return True
-
-
-def interfix_allowed(
-    word: str,
-    interfix: str,
-    start: int,
-    end: int,
-    boundaries: Boundaries,
-) -> bool:
-    """Return True if ``interfix`` fits at ``end`` of a chain part."""
-    if not word.startswith(interfix, end):
-        return False
-    if end in boundaries.pref_cuts and end > start:
-        return False
-    return not (
-        interfix
-        and any(
-            morph.startswith(interfix)
-            for morph in boundaries.suf_at.get(end, ())
-        )
-    )
-
-
 def pick_longer(best: Chain | None, candidate: Chain) -> Chain:
     """Return the longer chain; ``best`` wins a tie."""
     if best is None or candidate[1] - candidate[0] > best[1] - best[0]:
@@ -213,8 +162,8 @@ def find_filtered_chain(
             if (
                 parts
                 and seg in config.last_stems
-                and valid_chain_end(
-                    start, end, (*parts, seg), boundaries, suf_splits
+                and boundaries.valid_chain_end(
+                    start, end, (*parts, seg), suf_splits
                 )
             ):
                 best = pick_longer(best, (start, end, (*parts, seg)))
@@ -224,7 +173,7 @@ def find_filtered_chain(
             if seg not in allowed:
                 continue
             for interfix in config.interfixes:
-                if interfix_allowed(word, interfix, start, end, boundaries):
+                if boundaries.interfix_allowed(word, interfix, start, end):
                     walk(start, end + len(interfix), (*parts, seg, interfix))
 
     for start in sorted(boundaries.pref_ends):

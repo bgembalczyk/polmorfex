@@ -34,7 +34,6 @@ from polmorfex.pipeline.compound_detection.functions import (
     expand_boundary_state,
     find_filtered_chain,
     format_compound_row,
-    interfix_allowed,
     load_morphology_data,
     load_relation_parents,
     load_splits,
@@ -44,7 +43,6 @@ from polmorfex.pipeline.compound_detection.functions import (
     read_prefix_suffix_splits,
     read_splits,
     scan_words,
-    valid_chain_end,
     write_compound_tables,
 )
 
@@ -65,7 +63,6 @@ __all__ = [
     "expand_boundary_state",
     "find_filtered_chain",
     "format_compound_row",
-    "interfix_allowed",
     "load_morphology_data",
     "load_relation_parents",
     "load_splits",
@@ -75,6 +72,5 @@ __all__ = [
     "read_prefix_suffix_splits",
     "read_splits",
     "scan_words",
-    "valid_chain_end",
     "write_compound_tables",
 ]
