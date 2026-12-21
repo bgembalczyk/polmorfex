@@ -91,6 +91,7 @@ from polmorfex.pipeline.singleton_lists import (
     MULTI_ELEMENT_REASON,
     NON_CONSTANT_REASON,
     REQUIRED_COLUMNS_KEY,
+    SELF_FORM_OF_REASON,
     SHAPE_CONSTANT_COLUMNS_KEY,
     SPARSE_COLUMN_REASON,
     SPARSE_COLUMNS_KEY,
@@ -116,6 +117,8 @@ from polmorfex.pipeline.singleton_lists import (
     missing_required_hits,
     non_constant_hits,
     required_columns_for,
+    self_form_of_check_for,
+    self_form_of_hits,
     shape_constant_columns_for,
     shape_constant_hits,
     singleton_columns_for,
@@ -316,16 +319,29 @@ def dictionary_summary(
 
 def companion_summary(
     root: Path,
-    writer: SampledTsvWriter,
+    writer: SampledTsvWriter | None,
     spec: CompanionTableSpec,
     value_columns: tuple[str, ...],
 ) -> dict[str, Any]:
     """Return the summary dictionary of a companion TSV table."""
-    entry = writer.summary(root)
-    entry["columns"] = [spec.key_column, *spec.context_columns, *value_columns]
+    entry: dict[str, Any] = {}
+    if writer is not None:
+        entry = writer.summary(root)
+        entry["columns"] = [
+            spec.key_column,
+            *spec.context_columns,
+            *value_columns,
+        ]
+        json_cols = [
+            *([spec.key_column] if spec.key_column != "record_row" else []),
+            *spec.context_columns,
+            *value_columns,
+        ]
+        entry["json_columns"] = json_cols
     entry["key_column"] = spec.key_column
     entry["value_columns"] = list(value_columns)
-    entry["json_columns"] = [*spec.context_columns, *value_columns]
+    if spec.default_value:
+        entry["default_value"] = spec.default_value
     return entry
 
 
@@ -376,6 +392,7 @@ class TableWriters:
     unwrapped_labelled: dict[str, tuple[str, ...]]
     sparse: tuple[str, ...]
     required: tuple[str, ...]
+    self_form_of: tuple[str, str] | None
     constants: dict[str, str]
     mapped: dict[str, str]
     shape_constants: dict[str, ShapeConstantSpec]
@@ -415,6 +432,34 @@ class TableWriters:
     dict_ids: dict[tuple[str, str], dict[str, str]]
     mapped_values: dict[tuple[str, str], dict[str, str]]
 
+    def _deferral_trigger(
+        self, processed: dict[str, str]
+    ) -> tuple[str, tuple[str, ...]]:
+        """Return ``(reason, columns)`` if ``processed`` must defer."""
+        checks = (
+            (SPARSE_COLUMN_REASON, sparse_hits(processed, self.sparse)),
+            (
+                MISSING_REQUIRED_REASON,
+                missing_required_hits(processed, self.required),
+            ),
+            (
+                NON_CONSTANT_REASON,
+                non_constant_hits(processed, self.constants),
+            ),
+            (
+                NON_CONSTANT_REASON,
+                shape_constant_hits(processed, self.shape_constants),
+            ),
+            (
+                SELF_FORM_OF_REASON,
+                self_form_of_hits(processed, self.self_form_of),
+            ),
+        )
+        for reason, hits in checks:
+            if hits:
+                return reason, hits
+        return "", ()
+
     def _prepare_row(
         self, row: dict[str, str]
     ) -> tuple[dict[str, str], str, tuple[str, ...]]:
@@ -432,28 +477,37 @@ class TableWriters:
             processed = spread_unwrapped_labelled(
                 processed, self.unwrapped_labelled
             )
-        sparse_cols = sparse_hits(processed, self.sparse)
-        if sparse_cols:
-            return row, SPARSE_COLUMN_REASON, sparse_cols
-        missing_cols = missing_required_hits(processed, self.required)
-        if missing_cols:
-            return row, MISSING_REQUIRED_REASON, missing_cols
-        non_const_cols = non_constant_hits(processed, self.constants)
-        if non_const_cols:
-            return row, NON_CONSTANT_REASON, non_const_cols
-        shape_cols = shape_constant_hits(processed, self.shape_constants)
-        if shape_cols:
-            return row, NON_CONSTANT_REASON, shape_cols
+        reason, defer_cols = self._deferral_trigger(processed)
+        if defer_cols:
+            return row, reason, defer_cols
         if self.filtered_values or self.filtered_patterns:
             processed = filter_row_values(
                 processed, self.filtered_values, self.filtered_patterns
             )
         return processed, "", ()
 
+    def _companions_for(
+        self, part: str
+    ) -> tuple[tuple[CompanionTableSpec, tuple[str, ...]], ...]:
+        """Return companion table specs applicable to ``part``."""
+        is_split = bool(self.split and part == self.split.table_name)
+        if is_split:
+            return tuple(
+                item for item in self.companions if item[0].table_part == part
+            )
+        return tuple(
+            item for item in self.companions if not item[0].table_part
+        )
+
     def _columns_for(self, part: str) -> list[str]:
         """Return active TSV columns for ``part``."""
         if self.split and part == self.split.table_name:
-            return drop_columns(self.active_columns, self.split.empty_columns)
+            comp_cols = tuple(
+                col for _, cols in self._companions_for(part) for col in cols
+            )
+            return drop_columns(
+                self.active_columns, (*self.split.empty_columns, *comp_cols)
+            )
         return self.active_columns
 
     def _omitted_for(self, part: str) -> tuple[str, ...]:
@@ -606,7 +660,7 @@ class TableWriters:
             processed = self._encode_dictionaries(
                 stack, active_part, active_target, processed, part_cols_set
             )
-        if self.companions and active_part == part:
+        if self.companions:
             self._write_companions(
                 stack,
                 (active_part, active_target),
@@ -639,12 +693,15 @@ class TableWriters:
         record: tuple[int, dict[str, str]],
         sampling: tuple[bool, str],
     ) -> None:
-        """Write split companion columns (e.g. HTML) linked by row."""
+        """Write split companion columns linked by row or key."""
         part, active_target = location
         record_row, processed = record
         sampled, key = sampling
-        for spec, val_cols in self.companions:
-            if not any(processed.get(col, "") for col in val_cols):
+        for spec, val_cols in self._companions_for(part):
+            empty_vals = {"", spec.default_value}
+            if not any(
+                processed.get(col, "") not in empty_vals for col in val_cols
+            ):
                 continue
             wkey = (part, spec.table_name)
             if wkey not in self.companion_writers:
@@ -657,8 +714,13 @@ class TableWriters:
                     [spec.key_column, *spec.context_columns, *val_cols],
                 )
             writer = self.companion_writers[wkey]
+            row_key = (
+                str(record_row)
+                if spec.key_column == "record_row"
+                else processed.get(spec.key_column, "")
+            )
             values = (
-                str(record_row),
+                row_key,
                 *(processed.get(c, "") for c in spec.context_columns),
                 *(processed.get(c, "") for c in val_cols),
             )
@@ -1019,8 +1081,9 @@ class TableWriters:
             and (part, spec.column) in self.dict_writers
         )
         companion_cols = tuple(
-            col for _, cols in self.companions for col in cols
+            col for _, cols in self._companions_for(part) for col in cols
         )
+        companion_cols_set = set(companion_cols)
         active_json = drop_columns(
             expand_labelled_columns(
                 expand_columns(self.json_columns, self.unwrapped_objs),
@@ -1052,6 +1115,7 @@ class TableWriters:
             col
             for col in self.unwrapped
             if col in part_cols_set
+            or col in companion_cols_set
             or col in active_unwrapped_objs
             or col in labelled_triples
         ]
@@ -1160,17 +1224,21 @@ class TableWriters:
                 }
                 for col, spec in self.shape_constants.items()
             }
+        part_comp_cols = {
+            col for _, cols in self._companions_for(part) for col in cols
+        }
+        part_all_cols = part_cols_set | part_comp_cols
         part_filtered = {
             col: sorted(vals)
             for col, vals in self.filtered_values.items()
-            if col in part_cols_set
+            if col in part_all_cols
         }
         if part_filtered:
             summary[FILTERED_VALUES_KEY] = part_filtered
         part_patterns = {
             col: [pat.pattern for pat in pats]
             for col, pats in self.filtered_patterns.items()
-            if col in part_cols_set
+            if col in part_all_cols
         }
         if part_patterns:
             summary[FILTERED_VALUE_PATTERNS_KEY] = part_patterns
@@ -1224,12 +1292,13 @@ class TableWriters:
         part_companions = {
             spec.table_name: companion_summary(
                 self.root,
-                self.companion_writers[(part, spec.table_name)],
+                self.companion_writers.get((part, spec.table_name)),
                 spec,
                 val_cols,
             )
-            for spec, val_cols in self.companions
+            for spec, val_cols in self._companions_for(part)
             if (part, spec.table_name) in self.companion_writers
+            or spec.always_record
         }
         if part_companions:
             summary[COMPANION_TABLES_KEY] = part_companions
@@ -1274,9 +1343,12 @@ def export_table(
     shape_constants = shape_constant_columns_for(source, after_const)
     kept_columns = drop_columns(after_const, (*mapped, *shape_constants))
     companions = companion_tables_for(source, kept_columns)
-    companion_cols = tuple(col for _, cols in companions for col in cols)
-    active_columns = drop_columns(kept_columns, companion_cols)
+    main_companion_cols = tuple(
+        col for spec, cols in companions if not spec.table_part for col in cols
+    )
+    active_columns = drop_columns(kept_columns, main_companion_cols)
     required = required_columns_for(source, active_columns)
+    self_form_of = self_form_of_check_for(source, active_columns)
     filtered_values = filtered_values_for(source, active_columns)
     filtered_patterns = filtered_value_patterns_for(source, active_columns)
     uniform_lists = uniform_list_columns_for(source, active_columns)
@@ -1301,6 +1373,7 @@ def export_table(
         unwrapped_labelled=unwrapped_labelled,
         sparse=sparse,
         required=required,
+        self_form_of=self_form_of,
         constants=constants,
         mapped=mapped,
         shape_constants=shape_constants,

@@ -228,15 +228,29 @@ def filter_template_group(
 
 @dataclass(frozen=True, slots=True)
 class CompanionTableSpec:
-    """Rule splitting selected columns into a companion TSV by row."""
+    """Rule splitting selected columns into a companion TSV."""
 
     table_name: str
-    column_suffix: str
+    column_suffix: str = ""
+    columns: tuple[str, ...] = ()
+    table_part: str = ""
     key_column: str = "record_row"
     context_columns: tuple[str, ...] = ()
+    default_value: str = ""
+    always_record: bool = False
 
 
 COMPANION_TABLES: dict[str, tuple[CompanionTableSpec, ...]] = {
+    "kaikki_enwiktionary": (
+        CompanionTableSpec(
+            table_name="inflected_forms_categories",
+            columns=("senses.categories.name",),
+            table_part="inflected_forms",
+            key_column="senses.id",
+            default_value="[]",
+            always_record=True,
+        ),
+    ),
     "obserwatorium_uw": (
         CompanionTableSpec(
             table_name="html_fields",
@@ -254,10 +268,20 @@ def companion_tables_for(
     configured = COMPANION_TABLES.get(source, ())
     if not configured:
         return ()
+    present = set(columns)
     result: list[tuple[CompanionTableSpec, tuple[str, ...]]] = []
     for spec in configured:
-        matched = tuple(c for c in columns if c.endswith(spec.column_suffix))
-        if matched:
+        if spec.columns:
+            matched = tuple(c for c in spec.columns if c in present)
+        elif spec.column_suffix:
+            matched = tuple(
+                c for c in columns if c.endswith(spec.column_suffix)
+            )
+        else:
+            matched = ()
+        if matched and (
+            spec.key_column == "record_row" or spec.key_column in present
+        ):
             result.append((spec, matched))
     return tuple(result)
 
@@ -280,17 +304,40 @@ def _iter_companion_file(
             )
 
 
+def _load_keyed_companion(
+    path: Path, key_col: str, val_cols: tuple[str, ...]
+) -> dict[str, dict[str, str]]:
+    """Load a sparse key-indexed companion TSV into a lookup dict."""
+    names = [key_col, *val_cols]
+    lookup: dict[str, dict[str, str]] = {}
+    for batch in read_tsv_batches_arrow(path, names):
+        keys = cast("list[str]", batch.column(key_col).to_pylist())
+        cols = [
+            cast("list[str]", batch.column(col).to_pylist())
+            for col in val_cols
+        ]
+        for idx, key in enumerate(keys):
+            lookup[key] = {
+                col: cols[c_i][idx] for c_i, col in enumerate(val_cols)
+            }
+    return lookup
+
+
 class CompanionMerger:
-    """Stream-join companion TSV tables onto main rows by row number."""
+    """Join row-streamed or key-indexed companion TSVs onto rows."""
 
     def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
-        """Open streaming iterators for every companion table."""
+        """Open streaming iterators and load keyed companion tables."""
         self._streams: list[
             tuple[
                 tuple[str, ...],
+                str,
                 Iterator[tuple[int, dict[str, str]]],
                 tuple[int, dict[str, str]] | None,
             ]
+        ] = []
+        self._keyed: list[
+            tuple[str, tuple[str, ...], str, dict[str, dict[str, str]]]
         ] = []
         raw_tables: Mapping[str, Mapping[str, Any]] = summary.get(
             COMPANION_TABLES_KEY, {}
@@ -299,29 +346,59 @@ class CompanionMerger:
             return
         table_rel = str(summary["path"])
         for meta in raw_tables.values():
-            comp_path = resolve_dictionary_path(
-                table_path, table_rel, str(meta["path"])
-            )
             key_col = str(meta["key_column"])
             val_cols = tuple(str(c) for c in meta["value_columns"])
-            stream = _iter_companion_file(comp_path, key_col, val_cols)
-            head = next(stream, None)
-            self._streams.append((val_cols, stream, head))
+            default_val = str(meta.get("default_value", ""))
+            rel_path = meta.get("path")
+            if key_col == "record_row":
+                if not rel_path:
+                    continue
+                comp_path = resolve_dictionary_path(
+                    table_path, table_rel, str(rel_path)
+                )
+                stream = _iter_companion_file(comp_path, key_col, val_cols)
+                head = next(stream, None)
+                self._streams.append((val_cols, default_val, stream, head))
+            else:
+                lookup: dict[str, dict[str, str]] = {}
+                if rel_path:
+                    comp_path = resolve_dictionary_path(
+                        table_path, table_rel, str(rel_path)
+                    )
+                    lookup = _load_keyed_companion(
+                        comp_path, key_col, val_cols
+                    )
+                self._keyed.append((key_col, val_cols, default_val, lookup))
 
     @property
     def active(self) -> bool:
         """Return whether at least one companion table is attached."""
-        return bool(self._streams)
+        return bool(self._streams or self._keyed)
 
     def merge_into(self, row_num: int, cells: dict[str, str]) -> None:
         """Inject companion column values for 1-based ``row_num``."""
-        for idx, (val_cols, stream, head) in enumerate(self._streams):
+        for idx, (val_cols, default_val, stream, head) in enumerate(
+            self._streams
+        ):
             if head is not None and head[0] == row_num:
                 cells.update(head[1])
-                self._streams[idx] = (val_cols, stream, next(stream, None))
+                self._streams[idx] = (
+                    val_cols,
+                    default_val,
+                    stream,
+                    next(stream, None),
+                )
             else:
                 for col in val_cols:
-                    cells.setdefault(col, "")
+                    cells.setdefault(col, default_val)
+        for key_col, val_cols, default_val, lookup in self._keyed:
+            key = cells.get(key_col, "")
+            matched = lookup.get(key)
+            if matched is not None:
+                cells.update(matched)
+            else:
+                for col in val_cols:
+                    cells.setdefault(col, default_val)
 
 
 def deduplicated_lists_for(

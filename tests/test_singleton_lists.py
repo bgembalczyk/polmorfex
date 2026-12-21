@@ -42,6 +42,7 @@ from polmorfex.pipeline.singleton_lists import (
     MULTI_ELEMENT_REASON,
     NON_CONSTANT_REASON,
     REQUIRED_COLUMNS_KEY,
+    SELF_FORM_OF_REASON,
     SHAPE_CONSTANT_COLUMNS_KEY,
     SPARSE_COLUMN_REASON,
     SPARSE_COLUMNS_KEY,
@@ -585,7 +586,7 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
                         "name": "Polish nouns",
                     }
                 ],
-                "form_of": [{"word": "pies"}],
+                "form_of": [{"word": "piesek"}],
             },
         ],
         "dataset": "kaikki_enwiktionary",
@@ -4024,3 +4025,122 @@ def test_stage00b_kaikki_en_extracts_form_table_headers(
     assert json.loads(read_back[0].cells["forms"]) == std_forms
     assert json.loads(read_back[1].cells["forms"]) == nonstd_forms
     assert json.loads(read_back[2].cells["forms"]) == no_hdr_forms
+
+
+def test_stage00b_kaikki_en_self_links_and_inflected_categories(
+    tmp_path: Path,
+) -> None:
+    """Defer self-referential forms and split sparse inflected cats."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+    records: list[dict[str, Any]] = [
+        {
+            "word": "bąk",
+            "pos": "noun",
+            "head_templates": [
+                {"name": "head", "args": {"1": "pl", "2": "noun form"}}
+            ],
+            "senses": [
+                {
+                    "tags": ["form-of", "genitive", "plural"],
+                    "id": "en-bak-self",
+                    "categories": [
+                        {"name": "Forms linking to themselves"},
+                        {"name": "Pages with 1 entry"},
+                    ],
+                    "form_of": [{"word": "bąk"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "kota",
+            "pos": "noun",
+            "head_templates": [
+                {"name": "head", "args": {"1": "pl", "2": "noun form"}}
+            ],
+            "senses": [
+                {
+                    "tags": ["form-of", "genitive", "singular"],
+                    "id": "en-kota-1",
+                    "categories": [{"name": "Pages with 1 entry"}],
+                    "form_of": [{"word": "kot"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "kocie",
+            "pos": "noun",
+            "head_templates": [
+                {"name": "head", "args": {"1": "pl", "2": "noun form"}}
+            ],
+            "senses": [
+                {
+                    "tags": ["form-of", "singular", "vocative"],
+                    "id": "en-kocie-1",
+                    "categories": [
+                        {"name": "Pages with 2 entries"},
+                        {"name": "Greater Poland Polish"},
+                    ],
+                    "form_of": [{"word": "kot"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        records,
+        json_columns=["word", "pos", "head_templates", "senses"],
+    )
+    out = tmp_path / "00b"
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    assert (result.records, result.deferred) == (TWO, 1)
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    file_tables = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]
+    # Self-referential row deferred with original categories intact.
+    rec_tbl = file_tables["records"]
+    assert rec_tbl["deferred_file"]["reasons"] == {SELF_FORM_OF_REASON: 1}
+    d_lines = (
+        (out / "deferred" / "kaikki_enwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    d_row = dict(
+        zip(d_lines[0].split("\t"), d_lines[1].split("\t"), strict=True)
+    )
+    assert d_row[DEFER_REASON_COLUMN] == SELF_FORM_OF_REASON
+    assert d_row[DEFER_COLUMNS_COLUMN] == "word,senses.form_of.word"
+    assert "Forms linking to themselves" in d_row["senses.categories.name"]
+
+    # Inflected forms omit senses.categories.name; 1 row in sidecar.
+    inf_tbl = file_tables["inflected_forms"]
+    assert "senses.categories.name" not in inf_tbl["columns"]
+    cat_meta = inf_tbl[COMPANION_TABLES_KEY]["inflected_forms_categories"]
+    expected_cat_path = "kaikki_enwiktionary/inflected_forms_categories.tsv"
+    assert cat_meta["path"] == expected_cat_path
+    assert cat_meta["rows"] == 1
+    assert cat_meta["key_column"] == "senses.id"
+
+    # Stage 00c restores categories for both rows seamlessly.
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_enwiktionary",
+            summary["tables"]["kaikki_enwiktionary"],
+        ).records("inflected_forms")
+    )
+    assert json.loads(read_back[0].cells["senses"])[0]["categories"] == []
+    assert json.loads(read_back[1].cells["senses"])[0]["categories"] == [
+        {"name": "Greater Poland Polish"}
+    ]

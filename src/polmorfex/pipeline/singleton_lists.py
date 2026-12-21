@@ -68,6 +68,7 @@ SPARSE_COLUMN_REASON = "sparse_column"
 MISSING_REQUIRED_REASON = "missing_required_column"
 NON_CONSTANT_REASON = "non_constant_column"
 AMBIGUOUS_MAPPED_REASON = "ambiguous_mapped_column"
+SELF_FORM_OF_REASON = "self_referential_form_of"
 SINGLETON_THRESHOLD = 0.01
 SPARSE_NULL_THRESHOLD = 0.99
 
@@ -194,6 +195,12 @@ CONSTANT_COLUMNS: dict[str, dict[str, str]] = {
 # Sources whose exact duplicate lifted rows are skipped in Stage 00b,
 # keeping first occurrences in order.
 DEDUPLICATE_ROWS: frozenset[str] = frozenset({"obserwatorium_uw"})
+
+# ``(word_col, form_of_col)`` pairs whose identical non-empty values
+# indicate self-referential inflected-form errors deferred in 00b.
+SELF_FORM_OF_CHECKS: dict[str, tuple[str, str]] = {
+    "kaikki_enwiktionary": ("word", "senses.form_of.word"),
+}
 
 
 @dataclass(frozen=True, slots=True)
@@ -375,6 +382,37 @@ def required_columns_for(
         return ()
     present = set(columns)
     return tuple(name for name in configured if name in present)
+
+
+def self_form_of_check_for(
+    source: str, columns: Sequence[str]
+) -> tuple[str, str] | None:
+    """Return ``(word, form_of)`` pair to check if both exist."""
+    pair = SELF_FORM_OF_CHECKS.get(source)
+    if pair is None:
+        return None
+    present = set(columns)
+    if pair[0] in present and pair[1] in present:
+        return pair
+    return None
+
+
+def self_form_of_hits(
+    row: Mapping[str, str], check: tuple[str, str] | None
+) -> tuple[str, ...]:
+    """Return self-referential column pair when word equals form_of."""
+    if check is None:
+        return ()
+    word_col, form_of_col = check
+    word_cell = row.get(word_col, "")
+    form_of_cell = row.get(form_of_col, "")
+    if (
+        cell_has_value(word_cell)
+        and cell_has_value(form_of_cell)
+        and word_cell == form_of_cell
+    ):
+        return check
+    return ()
 
 
 def constant_columns_for(
