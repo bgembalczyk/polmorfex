@@ -6,9 +6,9 @@ from typing import TYPE_CHECKING
 from polmorfex.core.constants import EMPTY_CELL
 
 if TYPE_CHECKING:
-    from polmorfex.core.io import TableInfo
     from polmorfex.core.morphology import Pair
     from polmorfex.pipeline.relation_partition import PartitionedRelations
+    from polmorfex.pipeline.types import WrittenTable
     from polmorfex.pipeline.word_relations import WordRelationsOptions
 
 
@@ -16,19 +16,19 @@ if TYPE_CHECKING:
 class WrittenRelationTables:
     """Table handles and their ``SUMMARY.yaml`` sections."""
 
-    inflections: tuple[TableInfo, dict[str, object]]
-    proper_name_inflections: tuple[TableInfo, dict[str, object]]
-    identity_forms: tuple[TableInfo, dict[str, object]]
-    derivations: tuple[TableInfo, dict[str, object]]
-    ambiguous: tuple[TableInfo, dict[str, object]]
-    linguistic_morphemes: tuple[TableInfo, dict[str, object]]
-    linguistic_pos: tuple[TableInfo, dict[str, object]]
-    linguistic_multi_lemma: tuple[TableInfo, dict[str, object]]
-    deferred_proper_names: tuple[TableInfo, dict[str, object]]
-    deferred_archaic: tuple[TableInfo, dict[str, object]]
-    deferred_dialect: tuple[TableInfo, dict[str, object]]
-    deferred_rare: tuple[TableInfo, dict[str, object]]
-    deferred_polimorf_conflicts: tuple[TableInfo, dict[str, object]]
+    inflections: WrittenTable
+    proper_name_inflections: WrittenTable
+    identity_forms: WrittenTable
+    derivations: WrittenTable
+    ambiguous: WrittenTable
+    linguistic_morphemes: WrittenTable
+    linguistic_pos: WrittenTable
+    linguistic_multi_lemma: WrittenTable
+    deferred_proper_names: WrittenTable
+    deferred_archaic: WrittenTable
+    deferred_dialect: WrittenTable
+    deferred_rare: WrittenTable
+    deferred_polimorf_conflicts: WrittenTable
 
     @classmethod
     def write(

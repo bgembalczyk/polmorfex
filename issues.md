@@ -3142,7 +3142,7 @@ bez zmian). Weryfikacja: `ruff check --fix`, `ruff format`,
 
 ### REF-145 — konsekwentne wykorzystanie `WrittenTable`
 
-- [ ] Zastąpić powtórzoną adnotację `tuple[TableInfo, dict[str, object]]`
+- [x] Zastąpić powtórzoną adnotację `tuple[TableInfo, dict[str, object]]`
   aliasem `WrittenTable` z `pipeline/types.py` w całym
   `pipeline/relation_tables`.
 
