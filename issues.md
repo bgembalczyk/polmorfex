@@ -2077,8 +2077,9 @@ Weryfikacja — `test_words.py` (oba silniki), `test_core.py`, `test_public_proj
 
 ### REF-49 — `PipelineOptions`
 
-- [ ] Rozszerzyć klasę `PipelineOptions` w
+- [x] Rozszerzyć klasę `PipelineOptions` w
   `src/polmorfex/pipeline/runner/dataclasses.py`.
+  (`PipelineOptions.stage_range`; `stage_range` pozostaje delegacją.)
 
 - `stage_range` (`runner/functions.py:59`) czyta
   `from_stage` i `to_stage`; przenieść do metody

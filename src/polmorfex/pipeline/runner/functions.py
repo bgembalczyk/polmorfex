@@ -58,16 +58,7 @@ def load_source_config(path: Path) -> frozenset[str]:
 
 def stage_range(opts: PipelineOptions) -> range:
     """Return the indexes of the stages selected by ``opts``."""
-    start = {"00": "00a", "03": "03a"}.get(opts.from_stage, opts.from_stage)
-    end = {"00": "00c", "03": "03d"}.get(opts.to_stage, opts.to_stage)
-    if start not in STAGES or end not in STAGES:
-        msg = f"Unknown stage range: {start}..{end}"
-        raise ValueError(msg)
-    first, last = STAGES.index(start), STAGES.index(end)
-    if first > last:
-        msg = f"Reversed stage range: {start}..{end}"
-        raise ValueError(msg)
-    return range(first, last + 1)
+    return opts.stage_range()
 
 
 def execute(
