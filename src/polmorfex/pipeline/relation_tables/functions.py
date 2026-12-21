@@ -42,7 +42,7 @@ if TYPE_CHECKING:
         WrittenRelationTables,
     )
     from polmorfex.pipeline.relations import Relations
-    from polmorfex.pipeline.types import WrittenTable
+    from polmorfex.pipeline.types import Derivations, WrittenTable
     from polmorfex.pipeline.word_relations import WordRelationsOptions
 from polmorfex.pipeline.relation_tables.constants import (
     ACTIVE_INFLECTION_COLUMNS,
@@ -195,7 +195,7 @@ def write_identity_forms_table(
 
 def write_derivations_table(
     output_dir: Path,
-    pairs: dict[Pair, tuple[int, set[DerivMeta]]],
+    pairs: Derivations,
     modulus: int,
     public_sources: int,
 ) -> WrittenTable:

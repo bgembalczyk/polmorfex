@@ -3153,13 +3153,19 @@ używany do typowania słowników wynikowych tabel. Usunąć zbędne importy
 
 ### REF-146 — konsekwentne wykorzystanie `Derivations`
 
-- [ ] Zastąpić powtórzone adnotacje `dict[Pair, tuple[int, set[DerivMeta]]]`
+- [x] Zastąpić powtórzone adnotacje `dict[Pair, tuple[int, set[DerivMeta]]]`
   istniejącym aliasem `Derivations` z `pipeline/types.py`.
 
 Dziewięć wystąpień jest w `relation_partition/dataclasses.py`,
 `relation_partition/functions.py`, `word_relations/functions.py`
 i `relation_tables/functions.py`. Uwzględnić także zagnieżdżone adnotacje
 typów zwracanych. Zachować strukturę masek źródeł i zbiorów metadanych.
+
+Wykonano 2026-12-21: we wszystkich dziewięciu wystąpieniach (cztery
+pliki, także zagnieżdżone adnotacje typów zwracanych) użyto aliasu
+`Derivations` z `pipeline/types.py`, importowanego w blokach
+`TYPE_CHECKING`. Weryfikacja: `ruff check --fix`, `ruff format`,
+`mypy --strict src tests`, `pytest` (407 testów) — bez błędów.
 
 ### REF-147 — wspólny typ znormalizowanej relacji leksykalnej
 

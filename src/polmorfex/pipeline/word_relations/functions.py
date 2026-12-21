@@ -76,6 +76,7 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.types import (
         ArrowList,
         BatchReader,
+        Derivations,
         Detail,
         Key,
         WorkerOutput,
@@ -162,9 +163,9 @@ def parsed_wfn_links(readers: Iterable[EntryReader]) -> Iterator[Pair]:
 def load_morphynet_derivations(
     rows: Iterable[tuple[str, ...]],
     allowed: frozenset[str],
-) -> tuple[dict[Pair, tuple[int, set[DerivMeta]]], dict[Pair, int]]:
+) -> tuple[Derivations, dict[Pair, int]]:
     """Split MorphyNet rows into kept and rejected pairs."""
-    kept: dict[Pair, tuple[int, set[DerivMeta]]] = {}
+    kept: Derivations = {}
     rejected: dict[Pair, int] = {}
     for sw, tw, sp, tp, morph, atype in rows:
         source_lemma = canonical_word(sw)
@@ -277,7 +278,7 @@ def load_derivations(
     allowed: frozenset[str],
     workers: int,
 ) -> tuple[
-    dict[Pair, tuple[int, set[DerivMeta]]],
+    Derivations,
     dict[Pair, int],
     list[tuple[Pair, str]],
 ]:
@@ -637,7 +638,7 @@ def run_unified_scan(
     Relations,
     tuple[dict[Pair, int], dict[Pair, int], PairAnnotations, dict[Pair, int]],
     tuple[
-        dict[Pair, tuple[int, set[DerivMeta]]],
+        Derivations,
         dict[Pair, int],
         list[tuple[Pair, str]],
     ],
