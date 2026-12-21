@@ -60,6 +60,7 @@ if TYPE_CHECKING:
     from contextlib import ExitStack
     from pathlib import Path
 
+    from polmorfex.core.morphology import Pair
     from polmorfex.pipeline.morph_stats import TypedSpan
     from polmorfex.pipeline.types import VerbBuckets
 
@@ -93,7 +94,7 @@ class BuildCounters:
 
     def record_clean_counters(
         self,
-        pair: tuple[str, str],
+        pair: Pair,
         parts: tuple[str, str, str, str, tuple[str, ...]],
         sources: int,
     ) -> None:
@@ -187,7 +188,7 @@ class InflectionInputs:
     """Inputs loaded from Stage 02 for the segmentation."""
 
     pairs: list[tuple[str, str, int]]
-    tags_by_pair: dict[tuple[str, str], str]
+    tags_by_pair: dict[Pair, str]
     proper_pairs: list[tuple[str, str, int]]
     paradigms: dict[str, set[str]]
     proper_paradigms: dict[str, set[str]]
@@ -196,12 +197,8 @@ class InflectionInputs:
     identity_sources: dict[tuple[str, ...], int]
     citation_pairs: list[tuple[str, str, int]]
     proper_citation_pairs: list[tuple[str, str, int]]
-    pair_meta: dict[tuple[str, str], tuple[int, str]] = field(
-        default_factory=dict
-    )
-    proper_pair_meta: dict[tuple[str, str], tuple[int, str]] = field(
-        default_factory=dict
-    )
+    pair_meta: dict[Pair, tuple[int, str]] = field(default_factory=dict)
+    proper_pair_meta: dict[Pair, tuple[int, str]] = field(default_factory=dict)
     identity_rich: dict[str, tuple[int, str]] = field(default_factory=dict)
 
     @classmethod
@@ -413,9 +410,7 @@ class ProcessingContext:
     opts: InflectionalSegmentationOptions
     lemma_spans: dict[str, tuple[TypedSpan, ...]] = field(default_factory=dict)
     compounds: set[str] = field(default_factory=set)
-    pair_meta: dict[tuple[str, str], tuple[int, str]] = field(
-        default_factory=dict
-    )
+    pair_meta: dict[Pair, tuple[int, str]] = field(default_factory=dict)
     identity_rich: dict[str, tuple[int, str]] = field(default_factory=dict)
     identity_pos: dict[str, str] = field(default_factory=dict)
 
@@ -538,7 +533,7 @@ class ProcessingContext:
 
     def write_propagated(
         self,
-        pair: tuple[str, str],
+        pair: Pair,
         parts: tuple[str, str, str, str, tuple[str, ...]],
         sources: int,
     ) -> None:
@@ -566,7 +561,7 @@ class ProcessingContext:
 
     def record_segmentation(
         self,
-        pair: tuple[str, str],
+        pair: Pair,
         all_parts: tuple[str, str, str, str, tuple[str, ...]],
         sources: int,
         is_proper: Literal[True, False],
@@ -615,7 +610,7 @@ class ProcessingContext:
 
     def process_pair(
         self,
-        pair: tuple[str, str],
+        pair: Pair,
         sources: int,
         *,
         is_proper: bool = False,

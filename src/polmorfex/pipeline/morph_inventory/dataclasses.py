@@ -64,7 +64,7 @@ if TYPE_CHECKING:
         TypedSpan,
         WrittenMorphTables,
     )
-    from polmorfex.pipeline.types import IdentityMeta
+    from polmorfex.pipeline.types import CompoundSplit, IdentityMeta
 
 
 @dataclass(frozen=True, slots=True)
@@ -270,7 +270,7 @@ class UpstreamContext:
     word_target_pos: dict[str, str]
     deriv_splits: DerivationalSplits
     no_cut_words: set[str]
-    compounds: dict[str, tuple[str, str, str]]
+    compounds: dict[str, CompoundSplit]
     lemma_spans: dict[str, tuple[TypedSpan, ...]]
     # Sources of the cut (or the lack of one) of each segmented word.
     cut_masks: dict[str, int] = field(default_factory=dict)

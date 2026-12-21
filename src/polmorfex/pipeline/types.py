@@ -47,6 +47,16 @@ type InflMeta = tuple[int, int, str]
 type ExampleKey = tuple[int, int, int, str, int]
 
 
+# Compound split types
+# A compound as the part before the chain, the stem/interfix chain,
+# and the part after it, read from the compounds table.
+type CompoundSplit = tuple[str, str, str]  # before, chain, after
+
+# A word mapped to its two-part derivational split (head, tail), as
+# kept in the Stage 03b prefix and suffix segmentation tables.
+type MorphSplits = dict[str, tuple[str, str]]
+
+
 # Polish WFN types
 type Derivations = dict[Pair, tuple[int, set[DerivMeta]]]
 

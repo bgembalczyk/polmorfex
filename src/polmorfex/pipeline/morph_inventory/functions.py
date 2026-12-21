@@ -18,7 +18,7 @@ from polmorfex.core.io import (
     sample_path_of,
     write_summary_yaml,
 )
-from polmorfex.core.morphology import MORPH_SEPARATOR
+from polmorfex.core.morphology import MORPH_SEPARATOR, Pair
 from polmorfex.core.paths import (
     ADVERB_SEGMENTATIONS_FILENAME,
     AMBIGUOUS_FILENAME,
@@ -72,6 +72,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.pipeline.types import (
+        CompoundSplit,
         Heuristic,
         IdentityMeta,
         InflMeta,
@@ -235,7 +236,7 @@ def load_derivations_compounds_and_masks(
 ) -> tuple[
     DerivationalSplits,
     set[str],
-    dict[str, tuple[str, str, str]],
+    dict[str, CompoundSplit],
     dict[str, tuple[TypedSpan, ...]],
     dict[str, int],
 ]:
@@ -264,7 +265,7 @@ def load_derivations_compounds_and_masks(
             if has_src:
                 cut_masks[row[0]] |= mask_from_csv(row[1])
     comp_path = compounds_dir / COMPOUNDS_O_FILENAME
-    compounds: dict[str, tuple[str, str, str]] = {}
+    compounds: dict[str, CompoundSplit] = {}
     if comp_path.is_file():
         has_src = "sources" in read_tsv_header(comp_path)
         cols = (
@@ -313,7 +314,7 @@ def find_seen_deriv_in_infl(
 
 def iter_relation_infl_meta(
     path: Path,
-) -> Iterator[tuple[tuple[str, str], InflMeta]]:
+) -> Iterator[tuple[Pair, InflMeta]]:
     """Yield the metadata of the ``(word, lemma)`` inflection pairs."""
     if not path.is_file():
         return
