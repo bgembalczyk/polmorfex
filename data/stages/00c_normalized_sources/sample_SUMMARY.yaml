@@ -6,15 +6,15 @@ stats:
     kaikki_plwiktionary: 2107227
     morphynet: 117422
     nkjp1m: 1215875
-    obserwatorium_uw: 2184
+    obserwatorium_uw: 2903
     plwordnet: 815964
     polimorf: 8505685
     polish_wfn: 262887
     sgjp: 7458563
-    unisegments_metamorphosis: 203
+    unisegments_metamorphosis: 200
     wiktionary_prefixes: 976
     wiktionary_suffixes: 4540
-  total_records: 23372205
+  total_records: 23372921
 tables:
   ccpl/sample_entries.tsv:
     path: ccpl/sample_entries.tsv
@@ -132,8 +132,8 @@ tables:
     path: obserwatorium_uw/sample_entries.tsv
     storage: git
     rows: 0
-    bytes: 135
-    sha256: ef54bbd36de02665e874717ce382a49c76d9cb58759e8a9905ecae3c2fbf074b
+    bytes: 144
+    sha256: 97536239830653275da8c166d5fcb175111e5ec0f95affe4e4ba0de8f9846a5b
     columns:
     - form
     - lemma
@@ -141,6 +141,7 @@ tables:
     - token
     - origin
     - links
+    - analyses
     - senses
     - etymology
     - relations
@@ -233,9 +234,9 @@ tables:
   unisegments_metamorphosis/sample_entries.tsv:
     path: unisegments_metamorphosis/sample_entries.tsv
     storage: git
-    rows: 203
-    bytes: 82735
-    sha256: ad18644aa0bbbbd18d9a0816c84b61c4e52b7dee0994e51c2b0872cd85264f52
+    rows: 200
+    bytes: 81526
+    sha256: 592961b2c1a9bb66e95cd52799a885dbf891d7c7c1e7de272445d8450a00613b
     columns:
     - form
     - lemma

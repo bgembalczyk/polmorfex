@@ -1,101 +1,101 @@
-sentence	token_index	cposes	lemmas	nps	poses	tags	tokens	dataset	sources
-468	49	"V"	"powątpiewać"	false	"inf"	"inf:imperf"	"powątpiewać"	nkjp1m	nkjp1m
-971	6	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
-1374	31	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
-1374	34	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
-1527	23	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
-2395	13	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m	nkjp1m
-3422	1	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"Podstawowym"	nkjp1m	nkjp1m
-4039	4	"V"	"kontrolować"	false	"ppas"	"ppas:sg:gen:n:imperf:aff"	"kontrolowanego"	nkjp1m	nkjp1m
-4057	17	"V"	"zniszczyć"	false	"fin"	"fin:sg:ter:perf"	"zniszczy"	nkjp1m	nkjp1m
-4651	6	"A"	"refleksyjny"	false	"adj"	"adj:sg:inst:f:pos"	"refleksyjną"	nkjp1m	nkjp1m
-6011	1	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"Podstawowym"	nkjp1m	nkjp1m
-6731	24	"N"	"Reytan"	false	"subst"	"subst:sg:inst:m1"	"Reytanem"	nkjp1m	nkjp1m
-6980	2	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
-8371	3	"A"	"podstawowy"	false	"adj"	"adj:sg:loc:n:pos"	"podstawowym"	nkjp1m	nkjp1m
-8473	1	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"Podstawowym"	nkjp1m	nkjp1m
-9220	5	"N"	"obcy"	false	"subst"	"subst:pl:inst:m1"	"obcymi"	nkjp1m	nkjp1m
-10212	3	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m	nkjp1m
-10635	13	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m	nkjp1m
-10989	4	"V"	"znajdować"	false	"pact"	"pact:sg:gen:m3:imperf:aff"	"znajdującego"	nkjp1m	nkjp1m
-11210	7	"V"	"znajdować"	false	"pact"	"pact:sg:gen:n:imperf:aff"	"znajdującego"	nkjp1m	nkjp1m
-12127	15	"V"	"zakupić"	false	"praet"	"praet:sg:m1:perf"	"zakupił"	nkjp1m	nkjp1m
-12635	7	"V"	"odsiedzieć"	false	"ger"	"ger:sg:gen:n:perf:aff"	"odsiedzenia"	nkjp1m	nkjp1m
-13224	11	"V"	"znajdować"	false	"pact"	"pact:sg:gen:m3:imperf:aff"	"znajdującego"	nkjp1m	nkjp1m
-14005	1	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:n:pos"	"Podstawowym"	nkjp1m	nkjp1m
-14038	2	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
-15070	6	"V"	"zniszczyć"	false	"fin"	"fin:sg:ter:perf"	"zniszczy"	nkjp1m	nkjp1m
-15413	11	"V"	"zniszczyć"	false	"fin"	"fin:sg:ter:perf"	"zniszczy"	nkjp1m	nkjp1m
-15959	23	"V"	"zniszczyć"	false	"fin"	"fin:sg:ter:perf"	"zniszczy"	nkjp1m	nkjp1m
-17004	6	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
-17180	12	"A"	"obcy"	false	"adj"	"adj:pl:inst:n:pos"	"obcymi"	nkjp1m	nkjp1m
-17652	2	"N"	"torba"	false	"subst"	"subst:pl:gen:f"	"toreb"	nkjp1m	nkjp1m
-20022	8	"N"	"torba"	false	"subst"	"subst:pl:gen:f"	"toreb"	nkjp1m	nkjp1m
-20370	8	"N"	"Żyhaluk"	false	"subst"	"subst:sg:gen:m1"	"Żyhaluka"	nkjp1m	nkjp1m
-20641	13	"A"	"podstawowy"	true	"adj"	"adj:sg:loc:m3:pos"	"podstawowym"	nkjp1m	nkjp1m
-20722	23	"A"	"podstawowy"	false	"adj"	"adj:sg:loc:m3:pos"	"podstawowym"	nkjp1m	nkjp1m
-21474	11	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m	nkjp1m
-21691	9	"A"	"podstawowy"	false	"adj"	"adj:sg:loc:m3:pos"	"podstawowym"	nkjp1m	nkjp1m
-22709	2	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"Ludzka"	nkjp1m	nkjp1m
-23204	8	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m	nkjp1m
-23206	13	"V"	"utrwalać"	false	"inf"	"inf:imperf"	"utrwalać"	nkjp1m	nkjp1m
-24956	9	"N"	"Tare"	false	"subst"	"subst:sg:gen:m1"	"Tarego"	nkjp1m	nkjp1m
-24969	12	"N"	"Tare"	false	"subst"	"subst:sg:gen:m1"	"Tarego"	nkjp1m	nkjp1m
-24992	17	"N"	"Tare"	false	"subst"	"subst:sg:gen:m1"	"Tarego"	nkjp1m	nkjp1m
-28095	4	"V"	"przyprawiać"	false	"pact"	"pact:sg:gen:n:imperf:aff"	"przyprawiającego"	nkjp1m	nkjp1m
-30893	11	"N"	"torba"	false	"subst"	"subst:pl:gen:f"	"toreb"	nkjp1m	nkjp1m
-31895	1	"V"	"wyglądać"	false	"praet"	"praet:pl:m1:imperf"	"Wyglądali"	nkjp1m	nkjp1m
-32592	3	"N"	"Jendruszko"	false	"subst"	"subst:sg:nom:m1"	"Jendruszko"	nkjp1m	nkjp1m
-35495	20	"Dig"	"1709"	false	"dig"	"dig"	"1709"	nkjp1m	nkjp1m
-35502	5	"V"	"zakupić"	false	"praet"	"praet:sg:m3:perf"	"zakupił"	nkjp1m	nkjp1m
-35658	10	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
-35864	34	"Dig"	"1709"	false	"dig"	"dig"	"1709"	nkjp1m	nkjp1m
-36110	4	"V"	"wyglądać"	false	"praet"	"praet:pl:m1:imperf"	"wyglądali"	nkjp1m	nkjp1m
-37924	1	"X"	"Nota"	false	"xxx"	"xxx"	"NOTA"	nkjp1m	nkjp1m
-37947	1	"N"	"nota"	false	"subst"	"subst:sg:nom:f"	"NOTA"	nkjp1m	nkjp1m
-38426	5	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m	nkjp1m
-38748	30	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:n:pos"	"podstawowym"	nkjp1m	nkjp1m
-39065	6	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
-40320	14	"A"	"niegodny"	false	"adj"	"adj:pl:loc:n:pos"	"niegodnych"	nkjp1m	nkjp1m
-41726	4	"V"	"znajdować"	false	"pact"	"pact:sg:acc:m1:imperf:aff"	"znajdującego"	nkjp1m	nkjp1m
-42332	35	"A"	"obcy"	false	"adj"	"adj:pl:inst:m1:pos"	"obcymi"	nkjp1m	nkjp1m
-42614	14	"A"	"niegodny"	false	"adj"	"adj:pl:acc:m1:pos"	"niegodnych"	nkjp1m	nkjp1m
-43121	44	"N"	"dyżurna"	false	"subst"	"subst:sg:nom:f"	"DYŻURNA"	nkjp1m	nkjp1m
-44679	5	"V"	"utopić"	false	"ppas"	"ppas:sg:nom:f:perf:aff"	"utopiona"	nkjp1m	nkjp1m
-45050	3	"X"	"nota"	false	"xxx"	"xxx"	"nota"	nkjp1m	nkjp1m
-45322	15	"N"	"zastępnik"	false	"subst"	"subst:sg:inst:m3"	"zastępnikiem"	nkjp1m	nkjp1m
-46346	7	"Adv"	"smakowicie"	false	"adv"	"adv:pos"	"smakowicie"	nkjp1m	nkjp1m
-49948	12	"N"	"przekształcenie"	false	"subst"	"subst:pl:loc:n:ncol"	"przekształceniach"	nkjp1m	nkjp1m
-55281	6	"V"	"utrwalać"	false	"inf"	"inf:imperf"	"utrwalać"	nkjp1m	nkjp1m
-55531	5	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
-55703	4	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
-58334	4	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
-60116	1	"V"	"wycisnąć"	false	"fin"	"fin:sg:pri:perf"	"Wycisnę"	nkjp1m	nkjp1m
-61096	2	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m	nkjp1m
-61998	7	"V"	"zakupić"	false	"praet"	"praet:sg:m1:perf"	"zakupił"	nkjp1m	nkjp1m
-62828	9	"A"	"niegodny"	false	"adj"	"adj:pl:gen:f:pos"	"niegodnych"	nkjp1m	nkjp1m
-63137	12	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
-64414	12	"V"	"zakupić"	false	"praet"	"praet:sg:m1:perf"	"zakupił"	nkjp1m	nkjp1m
-67768	5	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
-69034	15	"V"	"wydymać"	false	"fin"	"fin:sg:ter:imperf"	"wydyma"	nkjp1m	nkjp1m
-69852	1	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"Podstawowym"	nkjp1m	nkjp1m
-69992	8	"V"	"znajdować"	false	"pact"	"pact:sg:gen:m3:imperf:aff"	"znajdującego"	nkjp1m	nkjp1m
-72069	2	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"Ludzka"	nkjp1m	nkjp1m
-72137	1	"N"	"dyżurna"	false	"subst"	"subst:sg:nom:f"	"Dyżurna"	nkjp1m	nkjp1m
-73242	2	"V"	"wyglądać"	false	"praet"	"praet:pl:m1:imperf"	"wyglądali"	nkjp1m	nkjp1m
-74238	6	"A"	"calowy"	false	"adj"	"adj:sg:acc:m3:pos"	"calowy"	nkjp1m	nkjp1m
-74522	8	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m	nkjp1m
-76786	16	"N"	"scenograf"	false	"subst"	"subst:pl:dat:m1"	"scenografom"	nkjp1m	nkjp1m
-76787	28	"V"	"powątpiewać"	false	"inf"	"inf:imperf"	"powątpiewać"	nkjp1m	nkjp1m
-77757	12	"V"	"przywiązywać"	false	"fin"	"fin:pl:ter:imperf"	"przywiązują"	nkjp1m	nkjp1m
-77788	2	"A"	"dyżurny"	false	"adj"	"adj:sg:nom:f:pos"	"dyżurna"	nkjp1m	nkjp1m
-77835	29	"V"	"przywiązywać"	false	"fin"	"fin:pl:ter:imperf"	"przywiązują"	nkjp1m	nkjp1m
-78174	1	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:n:pos"	"Podstawowym"	nkjp1m	nkjp1m
-78421	8	"V"	"kontrolować"	false	"ppas"	"ppas:sg:gen:m3:imperf:aff"	"kontrolowanego"	nkjp1m	nkjp1m
-80173	10	"X"	"nota"	false	"xxx"	"xxx"	"nota"	nkjp1m	nkjp1m
-82202	2	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
-82204	9	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	nkjp1m
-82890	5	"V"	"przywiązywać"	false	"fin"	"fin:pl:ter:imperf"	"przywiązują"	nkjp1m	nkjp1m
-82890	11	"V"	"przywiązywać"	false	"fin"	"fin:pl:ter:imperf"	"przywiązują"	nkjp1m	nkjp1m
-82990	1	"V"	"zwiększać"	false	"impt"	"impt:pl:pri:imperf"	"zwiększajmy"	nkjp1m	nkjp1m
-82990	2	"V"	"zwiększać"	false	"impt"	"impt:pl:pri:imperf"	"zwiększajmy"	nkjp1m	nkjp1m
+sentence	token_index	cposes	lemmas	nps	poses	tags	tokens	dataset
+468	49	"V"	"powątpiewać"	false	"inf"	"inf:imperf"	"powątpiewać"	nkjp1m
+971	6	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m
+1374	31	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m
+1374	34	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m
+1527	23	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m
+2395	13	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m
+3422	1	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"Podstawowym"	nkjp1m
+4039	4	"V"	"kontrolować"	false	"ppas"	"ppas:sg:gen:n:imperf:aff"	"kontrolowanego"	nkjp1m
+4057	17	"V"	"zniszczyć"	false	"fin"	"fin:sg:ter:perf"	"zniszczy"	nkjp1m
+4651	6	"A"	"refleksyjny"	false	"adj"	"adj:sg:inst:f:pos"	"refleksyjną"	nkjp1m
+6011	1	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"Podstawowym"	nkjp1m
+6731	24	"N"	"Reytan"	false	"subst"	"subst:sg:inst:m1"	"Reytanem"	nkjp1m
+6980	2	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m
+8371	3	"A"	"podstawowy"	false	"adj"	"adj:sg:loc:n:pos"	"podstawowym"	nkjp1m
+8473	1	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"Podstawowym"	nkjp1m
+9220	5	"N"	"obcy"	false	"subst"	"subst:pl:inst:m1"	"obcymi"	nkjp1m
+10212	3	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m
+10635	13	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m
+10989	4	"V"	"znajdować"	false	"pact"	"pact:sg:gen:m3:imperf:aff"	"znajdującego"	nkjp1m
+11210	7	"V"	"znajdować"	false	"pact"	"pact:sg:gen:n:imperf:aff"	"znajdującego"	nkjp1m
+12127	15	"V"	"zakupić"	false	"praet"	"praet:sg:m1:perf"	"zakupił"	nkjp1m
+12635	7	"V"	"odsiedzieć"	false	"ger"	"ger:sg:gen:n:perf:aff"	"odsiedzenia"	nkjp1m
+13224	11	"V"	"znajdować"	false	"pact"	"pact:sg:gen:m3:imperf:aff"	"znajdującego"	nkjp1m
+14005	1	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:n:pos"	"Podstawowym"	nkjp1m
+14038	2	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m
+15070	6	"V"	"zniszczyć"	false	"fin"	"fin:sg:ter:perf"	"zniszczy"	nkjp1m
+15413	11	"V"	"zniszczyć"	false	"fin"	"fin:sg:ter:perf"	"zniszczy"	nkjp1m
+15959	23	"V"	"zniszczyć"	false	"fin"	"fin:sg:ter:perf"	"zniszczy"	nkjp1m
+17004	6	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m
+17180	12	"A"	"obcy"	false	"adj"	"adj:pl:inst:n:pos"	"obcymi"	nkjp1m
+17652	2	"N"	"torba"	false	"subst"	"subst:pl:gen:f"	"toreb"	nkjp1m
+20022	8	"N"	"torba"	false	"subst"	"subst:pl:gen:f"	"toreb"	nkjp1m
+20370	8	"N"	"Żyhaluk"	false	"subst"	"subst:sg:gen:m1"	"Żyhaluka"	nkjp1m
+20641	13	"A"	"podstawowy"	true	"adj"	"adj:sg:loc:m3:pos"	"podstawowym"	nkjp1m
+20722	23	"A"	"podstawowy"	false	"adj"	"adj:sg:loc:m3:pos"	"podstawowym"	nkjp1m
+21474	11	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m
+21691	9	"A"	"podstawowy"	false	"adj"	"adj:sg:loc:m3:pos"	"podstawowym"	nkjp1m
+22709	2	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"Ludzka"	nkjp1m
+23204	8	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m
+23206	13	"V"	"utrwalać"	false	"inf"	"inf:imperf"	"utrwalać"	nkjp1m
+24956	9	"N"	"Tare"	false	"subst"	"subst:sg:gen:m1"	"Tarego"	nkjp1m
+24969	12	"N"	"Tare"	false	"subst"	"subst:sg:gen:m1"	"Tarego"	nkjp1m
+24992	17	"N"	"Tare"	false	"subst"	"subst:sg:gen:m1"	"Tarego"	nkjp1m
+28095	4	"V"	"przyprawiać"	false	"pact"	"pact:sg:gen:n:imperf:aff"	"przyprawiającego"	nkjp1m
+30893	11	"N"	"torba"	false	"subst"	"subst:pl:gen:f"	"toreb"	nkjp1m
+31895	1	"V"	"wyglądać"	false	"praet"	"praet:pl:m1:imperf"	"Wyglądali"	nkjp1m
+32592	3	"N"	"Jendruszko"	false	"subst"	"subst:sg:nom:m1"	"Jendruszko"	nkjp1m
+35495	20	"Dig"	"1709"	false	"dig"	"dig"	"1709"	nkjp1m
+35502	5	"V"	"zakupić"	false	"praet"	"praet:sg:m3:perf"	"zakupił"	nkjp1m
+35658	10	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m
+35864	34	"Dig"	"1709"	false	"dig"	"dig"	"1709"	nkjp1m
+36110	4	"V"	"wyglądać"	false	"praet"	"praet:pl:m1:imperf"	"wyglądali"	nkjp1m
+37924	1	"X"	"Nota"	false	"xxx"	"xxx"	"NOTA"	nkjp1m
+37947	1	"N"	"nota"	false	"subst"	"subst:sg:nom:f"	"NOTA"	nkjp1m
+38426	5	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m
+38748	30	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:n:pos"	"podstawowym"	nkjp1m
+39065	6	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m
+40320	14	"A"	"niegodny"	false	"adj"	"adj:pl:loc:n:pos"	"niegodnych"	nkjp1m
+41726	4	"V"	"znajdować"	false	"pact"	"pact:sg:acc:m1:imperf:aff"	"znajdującego"	nkjp1m
+42332	35	"A"	"obcy"	false	"adj"	"adj:pl:inst:m1:pos"	"obcymi"	nkjp1m
+42614	14	"A"	"niegodny"	false	"adj"	"adj:pl:acc:m1:pos"	"niegodnych"	nkjp1m
+43121	44	"N"	"dyżurna"	false	"subst"	"subst:sg:nom:f"	"DYŻURNA"	nkjp1m
+44679	5	"V"	"utopić"	false	"ppas"	"ppas:sg:nom:f:perf:aff"	"utopiona"	nkjp1m
+45050	3	"X"	"nota"	false	"xxx"	"xxx"	"nota"	nkjp1m
+45322	15	"N"	"zastępnik"	false	"subst"	"subst:sg:inst:m3"	"zastępnikiem"	nkjp1m
+46346	7	"Adv"	"smakowicie"	false	"adv"	"adv:pos"	"smakowicie"	nkjp1m
+49948	12	"N"	"przekształcenie"	false	"subst"	"subst:pl:loc:n:ncol"	"przekształceniach"	nkjp1m
+55281	6	"V"	"utrwalać"	false	"inf"	"inf:imperf"	"utrwalać"	nkjp1m
+55531	5	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m
+55703	4	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m
+58334	4	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m
+60116	1	"V"	"wycisnąć"	false	"fin"	"fin:sg:pri:perf"	"Wycisnę"	nkjp1m
+61096	2	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m
+61998	7	"V"	"zakupić"	false	"praet"	"praet:sg:m1:perf"	"zakupił"	nkjp1m
+62828	9	"A"	"niegodny"	false	"adj"	"adj:pl:gen:f:pos"	"niegodnych"	nkjp1m
+63137	12	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m
+64414	12	"V"	"zakupić"	false	"praet"	"praet:sg:m1:perf"	"zakupił"	nkjp1m
+67768	5	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m
+69034	15	"V"	"wydymać"	false	"fin"	"fin:sg:ter:imperf"	"wydyma"	nkjp1m
+69852	1	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"Podstawowym"	nkjp1m
+69992	8	"V"	"znajdować"	false	"pact"	"pact:sg:gen:m3:imperf:aff"	"znajdującego"	nkjp1m
+72069	2	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"Ludzka"	nkjp1m
+72137	1	"N"	"dyżurna"	false	"subst"	"subst:sg:nom:f"	"Dyżurna"	nkjp1m
+73242	2	"V"	"wyglądać"	false	"praet"	"praet:pl:m1:imperf"	"wyglądali"	nkjp1m
+74238	6	"A"	"calowy"	false	"adj"	"adj:sg:acc:m3:pos"	"calowy"	nkjp1m
+74522	8	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m
+76786	16	"N"	"scenograf"	false	"subst"	"subst:pl:dat:m1"	"scenografom"	nkjp1m
+76787	28	"V"	"powątpiewać"	false	"inf"	"inf:imperf"	"powątpiewać"	nkjp1m
+77757	12	"V"	"przywiązywać"	false	"fin"	"fin:pl:ter:imperf"	"przywiązują"	nkjp1m
+77788	2	"A"	"dyżurny"	false	"adj"	"adj:sg:nom:f:pos"	"dyżurna"	nkjp1m
+77835	29	"V"	"przywiązywać"	false	"fin"	"fin:pl:ter:imperf"	"przywiązują"	nkjp1m
+78174	1	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:n:pos"	"Podstawowym"	nkjp1m
+78421	8	"V"	"kontrolować"	false	"ppas"	"ppas:sg:gen:m3:imperf:aff"	"kontrolowanego"	nkjp1m
+80173	10	"X"	"nota"	false	"xxx"	"xxx"	"nota"	nkjp1m
+82202	2	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m
+82204	9	"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m
+82890	5	"V"	"przywiązywać"	false	"fin"	"fin:pl:ter:imperf"	"przywiązują"	nkjp1m
+82890	11	"V"	"przywiązywać"	false	"fin"	"fin:pl:ter:imperf"	"przywiązują"	nkjp1m
+82990	1	"V"	"zwiększać"	false	"impt"	"impt:pl:pri:imperf"	"zwiększajmy"	nkjp1m
+82990	2	"V"	"zwiększać"	false	"impt"	"impt:pl:pri:imperf"	"zwiększajmy"	nkjp1m

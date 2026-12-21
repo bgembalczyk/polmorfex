@@ -69,9 +69,9 @@ tables:
   sample_manual_segmentations.tsv:
     path: sample_manual_segmentations.tsv
     storage: git
-    rows: 200
-    bytes: 35575
-    sha256: 99808df8b2a4cc9aa9e28dd4f94ee37cb36858a3b68a101227fa0b8612317a6d
+    rows: 197
+    bytes: 35043
+    sha256: 800678d7ad36f898a3a671a054c6f82ace5115ac7cc5f03e0f0696aa9c33920b
     columns:
     - word
     - lemmas

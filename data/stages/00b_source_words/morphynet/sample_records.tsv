@@ -1,101 +1,101 @@
-source_word	target_word	source_pos	target_pos	morpheme	affix_type	dataset	sources
-różowy	różowawy	J	J	awy	suffix	morphynet	morphynet
-uważny	nieuważny	J	J	nie	prefix	morphynet	morphynet
-dziadek	pradziadek	N	N	pra	prefix	morphynet	morphynet
-mięsień	mięśniowy	N	J	owy	suffix	morphynet	morphynet
-dziadek	Dziadkowiec	N	N	owiec	suffix	morphynet	morphynet
-ćpać	ćpun	V	N	un	suffix	morphynet	morphynet
-różowy	jasnoróżowy	J	J	jasno	prefix	morphynet	morphynet
-mięsień	mięśniak	N	N	ak	suffix	morphynet	morphynet
-ćpać	ćpanie	V	N	anie	suffix	morphynet	morphynet
-jankes	jankeski	N	J	ski	suffix	morphynet	morphynet
-sowietologia	sowietologiczny	N	J	iczny	suffix	morphynet	morphynet
-dotyk	dotykowy	N	J	owy	suffix	morphynet	morphynet
-jankes	jankeska	N	N	ka	suffix	morphynet	morphynet
-Jankes	Jankeska	N	N	ka	suffix	morphynet	morphynet
-łono	łonowy	N	J	owy	suffix	morphynet	morphynet
-powolny	powolność	J	N	ość	suffix	morphynet	morphynet
-prawica	prawicowy	N	J	owy	suffix	morphynet	morphynet
-różowy	różowo	J	R	o	suffix	morphynet	morphynet
-powolny	powolnie	J	R	ie	suffix	morphynet	morphynet
-dewastować	zdewastować	V	V	z	prefix	morphynet	morphynet
-marzyciel	marzycielski	N	J	ski	suffix	morphynet	morphynet
-marzyciel	marzycielka	N	N	ka	suffix	morphynet	morphynet
-uważny	uważność	J	N	ość	suffix	morphynet	morphynet
-uważny	uważnie	J	R	ie	suffix	morphynet	morphynet
-korelacja	korelować	N	V	ować	suffix	morphynet	morphynet
-bezstronny	bezstronność	J	N	ość	suffix	morphynet	morphynet
-snuć	osnowa	V	N	owy	suffix	morphynet	morphynet
-marzyciel	marzycielstwo	N	N	stwo	suffix	morphynet	morphynet
-mililitr	mililitrowy	N	J	owy	suffix	morphynet	morphynet
-snuć	nasnuć	V	V	na	prefix	morphynet	morphynet
-snuć	osnuć	V	V	o	prefix	morphynet	morphynet
-snuć	posnuć	V	V	po	prefix	morphynet	morphynet
-snuć	rozsnuć	V	V	roz	prefix	morphynet	morphynet
-snuć	usnuć	V	V	u	prefix	morphynet	morphynet
-snuć	wsnuć	V	V	w	prefix	morphynet	morphynet
-snuć	wysnuć	V	V	wy	prefix	morphynet	morphynet
-snuć	zasnuć	V	V	za	prefix	morphynet	morphynet
-różowy	różowiutki	J	J	utki	suffix	morphynet	morphynet
-nota	notka	N	N	ka	suffix	morphynet	morphynet
-androginia	androginiczny	N	J	iczny	suffix	morphynet	morphynet
-asymetria	asymetryczny	N	J	ny	suffix	morphynet	morphynet
-asymetria	asymetryczny	N	J	yczny	suffix	morphynet	morphynet
-bezstronny	bezstronnie	J	R	ie	suffix	morphynet	morphynet
-dziadek	dziadeczek	N	N	ek	suffix	morphynet	morphynet
-dziadek	dziadkowy	N	J	owy	suffix	morphynet	morphynet
-nota	notować	N	V	ować	suffix	morphynet	morphynet
-różowy	różowość	J	N	ość	suffix	morphynet	morphynet
-różowy	różowić	J	V	ić	suffix	morphynet	morphynet
-różowy	różowiuchny	J	J	uchny	suffix	morphynet	morphynet
-dotyk	dotykać	N	V	ać	suffix	morphynet	morphynet
-dotyk	dotykalny	N	J	alny	suffix	morphynet	morphynet
-Saudyjczyk	Saudyjka	N	N	ka	suffix	morphynet	morphynet
-wyczesywać	wyczesywanie	V	N	anie	suffix	morphynet	morphynet
-podciśnienie	podciśnieniowy	N	J	owy	suffix	morphynet	morphynet
-echolalia	echolaliczny	N	J	iczny	suffix	morphynet	morphynet
-niekonsekwentny	niekonsekwentność	J	N	ość	suffix	morphynet	morphynet
-niekonsekwentny	niekonsekwentnie	J	R	ie	suffix	morphynet	morphynet
-powolny	powolniak	J	N	ak	suffix	morphynet	morphynet
-korelacja	autokorelacja	N	N	auto	prefix	morphynet	morphynet
-korelacja	korelacyjny	N	J	ny	suffix	morphynet	morphynet
-dębiczanin	dębiczanka	N	N	ka	suffix	morphynet	morphynet
-ćpać	ćpacz	V	N	acz	suffix	morphynet	morphynet
-ćpać	ćpnąć	V	V	nąć	suffix	morphynet	morphynet
-ćpać	zaćpać	V	V	za	prefix	morphynet	morphynet
-ceklarz	ceklarstwo	N	N	stwo	suffix	morphynet	morphynet
-ceklarz	ceklarka	N	N	ka	suffix	morphynet	morphynet
-ceklarz	ceklarski	N	J	ski	suffix	morphynet	morphynet
-kapsel	kapslowy	N	J	owy	suffix	morphynet	morphynet
-powątpiewać	powątpiewanie	V	N	anie	suffix	morphynet	morphynet
-przyznawać	przyznawanie	V	N	anie	suffix	morphynet	morphynet
-szarawy	szarawo	J	R	o	suffix	morphynet	morphynet
-prawica	prawicowiec	N	N	owiec	suffix	morphynet	morphynet
-prawica	prawiczek	N	N	ek	suffix	morphynet	morphynet
-prawica	prawicówka	N	N	ówka	suffix	morphynet	morphynet
-dyżurny	dyżurna	J	N	a	suffix	morphynet	morphynet
-timokracja	timokratyczny	N	J	yczny	suffix	morphynet	morphynet
-łono	łoniak	N	N	ak	suffix	morphynet	morphynet
-proklamować	proklamacja	V	N	cja	suffix	morphynet	morphynet
-proklamować	proklamowanie	V	N	anie	suffix	morphynet	morphynet
-dewastować	dewastacja	V	N	cja	suffix	morphynet	morphynet
-dewastować	dewastator	V	N	ator	suffix	morphynet	morphynet
-dewastować	dewastowanie	V	N	anie	suffix	morphynet	morphynet
-makulatura	makulaturowy	N	J	owy	suffix	morphynet	morphynet
-gastroenterolog	gastroenterologia	N	N	ia	suffix	morphynet	morphynet
-gastroenterolog	gastroenterologiczny	N	J	iczny	suffix	morphynet	morphynet
-falset	falsetowy	N	J	owy	suffix	morphynet	morphynet
-falset	falsecista	N	N	ista	suffix	morphynet	morphynet
-falset	falsetysta	N	N	ysta	suffix	morphynet	morphynet
-falset	falsecik	N	N	ik	suffix	morphynet	morphynet
-kontrastowanie	skontrastowanie	N	N	s	prefix	morphynet	morphynet
-snuć	snucie	V	N	ie	suffix	morphynet	morphynet
-utrwalać	utrwalacz	V	N	acz	suffix	morphynet	morphynet
-utrwalać	utrwalanie	V	N	anie	suffix	morphynet	morphynet
-regulaminowy	regulaminowo	J	R	o	suffix	morphynet	morphynet
-hetytologia	hetytologiczny	N	J	iczny	suffix	morphynet	morphynet
-tczewianin	tczewianka	N	N	ka	suffix	morphynet	morphynet
-władysławianin	władysławianka	N	N	ka	suffix	morphynet	morphynet
-poganizowanie	spoganizowanie	N	N	s	prefix	morphynet	morphynet
-letarg	letargiczny	N	J	iczny	suffix	morphynet	morphynet
-dotyk	dotyczyć	N	V	yć	suffix	morphynet	morphynet
+source_word	target_word	source_pos	target_pos	morpheme	affix_type	dataset
+różowy	różowawy	J	J	awy	suffix	morphynet
+uważny	nieuważny	J	J	nie	prefix	morphynet
+dziadek	pradziadek	N	N	pra	prefix	morphynet
+mięsień	mięśniowy	N	J	owy	suffix	morphynet
+dziadek	Dziadkowiec	N	N	owiec	suffix	morphynet
+ćpać	ćpun	V	N	un	suffix	morphynet
+różowy	jasnoróżowy	J	J	jasno	prefix	morphynet
+mięsień	mięśniak	N	N	ak	suffix	morphynet
+ćpać	ćpanie	V	N	anie	suffix	morphynet
+jankes	jankeski	N	J	ski	suffix	morphynet
+sowietologia	sowietologiczny	N	J	iczny	suffix	morphynet
+dotyk	dotykowy	N	J	owy	suffix	morphynet
+jankes	jankeska	N	N	ka	suffix	morphynet
+Jankes	Jankeska	N	N	ka	suffix	morphynet
+łono	łonowy	N	J	owy	suffix	morphynet
+powolny	powolność	J	N	ość	suffix	morphynet
+prawica	prawicowy	N	J	owy	suffix	morphynet
+różowy	różowo	J	R	o	suffix	morphynet
+powolny	powolnie	J	R	ie	suffix	morphynet
+dewastować	zdewastować	V	V	z	prefix	morphynet
+marzyciel	marzycielski	N	J	ski	suffix	morphynet
+marzyciel	marzycielka	N	N	ka	suffix	morphynet
+uważny	uważność	J	N	ość	suffix	morphynet
+uważny	uważnie	J	R	ie	suffix	morphynet
+korelacja	korelować	N	V	ować	suffix	morphynet
+bezstronny	bezstronność	J	N	ość	suffix	morphynet
+snuć	osnowa	V	N	owy	suffix	morphynet
+marzyciel	marzycielstwo	N	N	stwo	suffix	morphynet
+mililitr	mililitrowy	N	J	owy	suffix	morphynet
+snuć	nasnuć	V	V	na	prefix	morphynet
+snuć	osnuć	V	V	o	prefix	morphynet
+snuć	posnuć	V	V	po	prefix	morphynet
+snuć	rozsnuć	V	V	roz	prefix	morphynet
+snuć	usnuć	V	V	u	prefix	morphynet
+snuć	wsnuć	V	V	w	prefix	morphynet
+snuć	wysnuć	V	V	wy	prefix	morphynet
+snuć	zasnuć	V	V	za	prefix	morphynet
+różowy	różowiutki	J	J	utki	suffix	morphynet
+nota	notka	N	N	ka	suffix	morphynet
+androginia	androginiczny	N	J	iczny	suffix	morphynet
+asymetria	asymetryczny	N	J	ny	suffix	morphynet
+asymetria	asymetryczny	N	J	yczny	suffix	morphynet
+bezstronny	bezstronnie	J	R	ie	suffix	morphynet
+dziadek	dziadeczek	N	N	ek	suffix	morphynet
+dziadek	dziadkowy	N	J	owy	suffix	morphynet
+nota	notować	N	V	ować	suffix	morphynet
+różowy	różowość	J	N	ość	suffix	morphynet
+różowy	różowić	J	V	ić	suffix	morphynet
+różowy	różowiuchny	J	J	uchny	suffix	morphynet
+dotyk	dotykać	N	V	ać	suffix	morphynet
+dotyk	dotykalny	N	J	alny	suffix	morphynet
+Saudyjczyk	Saudyjka	N	N	ka	suffix	morphynet
+wyczesywać	wyczesywanie	V	N	anie	suffix	morphynet
+podciśnienie	podciśnieniowy	N	J	owy	suffix	morphynet
+echolalia	echolaliczny	N	J	iczny	suffix	morphynet
+niekonsekwentny	niekonsekwentność	J	N	ość	suffix	morphynet
+niekonsekwentny	niekonsekwentnie	J	R	ie	suffix	morphynet
+powolny	powolniak	J	N	ak	suffix	morphynet
+korelacja	autokorelacja	N	N	auto	prefix	morphynet
+korelacja	korelacyjny	N	J	ny	suffix	morphynet
+dębiczanin	dębiczanka	N	N	ka	suffix	morphynet
+ćpać	ćpacz	V	N	acz	suffix	morphynet
+ćpać	ćpnąć	V	V	nąć	suffix	morphynet
+ćpać	zaćpać	V	V	za	prefix	morphynet
+ceklarz	ceklarstwo	N	N	stwo	suffix	morphynet
+ceklarz	ceklarka	N	N	ka	suffix	morphynet
+ceklarz	ceklarski	N	J	ski	suffix	morphynet
+kapsel	kapslowy	N	J	owy	suffix	morphynet
+powątpiewać	powątpiewanie	V	N	anie	suffix	morphynet
+przyznawać	przyznawanie	V	N	anie	suffix	morphynet
+szarawy	szarawo	J	R	o	suffix	morphynet
+prawica	prawicowiec	N	N	owiec	suffix	morphynet
+prawica	prawiczek	N	N	ek	suffix	morphynet
+prawica	prawicówka	N	N	ówka	suffix	morphynet
+dyżurny	dyżurna	J	N	a	suffix	morphynet
+timokracja	timokratyczny	N	J	yczny	suffix	morphynet
+łono	łoniak	N	N	ak	suffix	morphynet
+proklamować	proklamacja	V	N	cja	suffix	morphynet
+proklamować	proklamowanie	V	N	anie	suffix	morphynet
+dewastować	dewastacja	V	N	cja	suffix	morphynet
+dewastować	dewastator	V	N	ator	suffix	morphynet
+dewastować	dewastowanie	V	N	anie	suffix	morphynet
+makulatura	makulaturowy	N	J	owy	suffix	morphynet
+gastroenterolog	gastroenterologia	N	N	ia	suffix	morphynet
+gastroenterolog	gastroenterologiczny	N	J	iczny	suffix	morphynet
+falset	falsetowy	N	J	owy	suffix	morphynet
+falset	falsecista	N	N	ista	suffix	morphynet
+falset	falsetysta	N	N	ysta	suffix	morphynet
+falset	falsecik	N	N	ik	suffix	morphynet
+kontrastowanie	skontrastowanie	N	N	s	prefix	morphynet
+snuć	snucie	V	N	ie	suffix	morphynet
+utrwalać	utrwalacz	V	N	acz	suffix	morphynet
+utrwalać	utrwalanie	V	N	anie	suffix	morphynet
+regulaminowy	regulaminowo	J	R	o	suffix	morphynet
+hetytologia	hetytologiczny	N	J	iczny	suffix	morphynet
+tczewianin	tczewianka	N	N	ka	suffix	morphynet
+władysławianin	władysławianka	N	N	ka	suffix	morphynet
+poganizowanie	spoganizowanie	N	N	s	prefix	morphynet
+letarg	letargiczny	N	J	iczny	suffix	morphynet
+dotyk	dotyczyć	N	V	yć	suffix	morphynet

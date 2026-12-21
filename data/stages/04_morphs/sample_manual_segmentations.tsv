@@ -45,7 +45,6 @@ inni	inny	ADJ	Animacy=Hum|Case=Nom|Degree=Pos|Gender=Masc|Number=Plur	in+n+i	0:2
 innych	inny	ADJ	Animacy=Inan|Case=Loc|Degree=Pos|Gender=Masc|Number=Plur	in+n+ych	0:2+2:3+3:6	-	3	unisegments_metamorphosis	manual	-	-	-	train	differs	heuristic_differs	inn+ych@03d_inflection
 istnieją	istnieć	VERB	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	ist+ni+e+ją	0:3+3:5+5:6+6:8	-	4	unisegments_metamorphosis	manual	-	-	-	eval	differs	heuristic_differs	istn+ieją@03d_inflection
 jakimś	jakiś	DET	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing|PronType=Ind	j+ak+im+ś	0:1+1:3+3:5+5:6	-	4	unisegments_metamorphosis	manual	-	-	-	train	no_heuristic	word_not_in_stage_04	-
-jako	jako	SCONJ	ConjType=Pred	j+ak+o	0:1+1:3+3:4	-	3	unisegments_metamorphosis	manual	-	-	-	train	no_heuristic	word_not_in_stage_04	-
 jazdy	jazda	NOUN	Case=Gen|Gender=Fem|Number=Sing	jazd+y	0:4+4:5	-	2	unisegments_metamorphosis	manual	-	-	-	train	agrees	-	jazd+y@03d_inflection
 je	on	PRON	Case=Acc|Gender=Fem|Number=Plur|Person=3|PrepCase=Npr|PronType=Prs|Variant=Long	je	0:2	-	1	unisegments_metamorphosis	manual	-	-	-	eval	agrees	-	je@03d_uninflected
 jednak	jednak	PART	-	jedn+ak	0:4+4:6	-	2	unisegments_metamorphosis	manual	-	-	-	train	differs	heuristic_differs	jednak@03d_uninflected
@@ -162,12 +161,10 @@ umowy	umowa	NOUN	Case=Gen|Gender=Fem|Number=Sing	u+mow+y	0:1+1:4+4:5	-	3	unisegm
 ułożył	ułożyć	VERB	Animacy=Hum|Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	u+łoż+y+ł	0:1+1:4+4:5+5:6	-	4	unisegments_metamorphosis	manual	-	-	-	eval	differs	heuristic_differs	u+łoż+ył@03d_propagated_prefix
 uśmiechnął	uśmiechnąć	VERB	Animacy=Hum|Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	u+śmiech+ną+ł	0:1+1:7+7:9+9:10	-	4	unisegments_metamorphosis	manual	-	-	-	train	no_heuristic	word_not_in_stage_04	-
 wami	wy	PRON	Animacy=Hum|Case=Ins|Gender=Masc|Number=Plur|Person=1|PronType=Prs	w+ami	0:1+1:4	-	2	unisegments_metamorphosis	manual	-	-	-	eval	no_heuristic	word_not_in_stage_04	-
-wasze	wasz	DET	Case=Acc|Gender=Fem|Number=Plur|Number[psor]=Plur|Person=1|Poss=Yes|PronType=Prs	w+asz+e	0:1+1:4+4:5	-	3	unisegments_metamorphosis	manual	-	-	-	eval	differs	heuristic_differs	wasze@03d_uninflected
 ważniejsze	ważny	ADJ	Case=Nom|Degree=Cmp|Gender=Neut|Number=Sing	waż+ni+ej+sz+e	0:3+3:5+5:7+7:9+9:10	-	5	unisegments_metamorphosis	manual	-	-	-	train	differs	heuristic_differs	ważn+iejsze@03d_inflection
 wcześniej	wcześnie	ADV	Degree=Cmp	w+cześ+n+iej	0:1+1:5+5:6+6:9	-	4	unisegments_metamorphosis	manual	-	-	-	eval	differs	heuristic_differs	wcześn+iej@03d_inflection
 we	w	ADP	AdpType=Prep|Variant=Long	we	0:2	-	1	unisegments_metamorphosis	manual	-	-	-	eval	no_heuristic	word_not_in_stage_04	-
 wesoło	wesoło	ADV	Degree=Pos	wesoł+o	0:5+5:6	-	2	unisegments_metamorphosis	manual	-	-	-	train	agrees	-	wesoł+o@03d_inflection
-widać	widać	VERB	Mood=Ind|Tense=Pres|VerbForm=Fin|VerbType=Quasi	wid+a+ć	0:3+3:4+4:5	-	3	unisegments_metamorphosis	manual	-	-	-	train	differs	heuristic_differs	widać@03d_uninflected
 widzi	widzieć	VERB	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	widz+i	0:4+4:5	-	2	unisegments_metamorphosis	manual	-	-	-	train	agrees	-	widz+i@03d_inflection
 wizyt	wizyta	NOUN	Case=Gen|Gender=Fem|Number=Plur	wizyt	0:5	-	1	unisegments_metamorphosis	manual	-	-	-	eval	agrees	-	wizyt@03d_inflection
 wodą	woda	NOUN	Case=Ins|Gender=Fem|Number=Sing	wod+ą	0:3+3:4	-	2	unisegments_metamorphosis	manual	-	-	-	train	differs	heuristic_differs	w+od+ą@03d_propagated_prefix

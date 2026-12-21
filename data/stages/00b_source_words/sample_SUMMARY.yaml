@@ -11,21 +11,22 @@ stats:
     polimorf: 8505685
     polish_wfn: 262887
     sgjp: 7458563
-    unisegments_metamorphosis: 200
+    unisegments_metamorphosis: 197
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 19052906
+  total_records: 19052903
   deferred_per_source:
     ccpl: 2104
     kaikki_enwiktionary: 537
-  total_deferred: 2641
+    unisegments_metamorphosis: 3
+  total_deferred: 2644
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 7157
-    sha256: 7029c5fc374b01e8fd31706a5311240a59467455a1b802435175032fd891f48b
+    bytes: 6649
+    sha256: a1578b7dd75585fe9daf7a0a7e851781688b9c11e85cc642bd18655a980cce3f
     columns:
     - orth
     - lex.base
@@ -36,13 +37,12 @@ tables:
     - segments.ns
     - ns
     - dataset
-    - sources
   deferred/ccpl/sample_records.tsv:
     path: deferred/ccpl/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 13723
-    sha256: c3e6ee46f98986dc4644eb17b6cd9687f6023e45b396d4da692cedb8309f758f
+    bytes: 13215
+    sha256: 587c4647379ccb3ab5df423a59e172072afd05f9d6f520b568900df6daea4840
     columns:
     - orth
     - lex.base
@@ -55,13 +55,12 @@ tables:
     - dataset
     - defer_reason
     - defer_columns
-    - sources
   deferred/kaikki_enwiktionary/sample_records.tsv:
     path: deferred/kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 1
-    bytes: 13434
-    sha256: 53b6cbd2f1ae69124c7ff3b2bbb88757218df8b87c4146a9fb5b5981b709dd05
+    bytes: 13406
+    sha256: 419a25ca998ad8027d45c0df84b495b2d08eb5f0a92b11aeb10bed1fe94d8fad
     columns:
     - categories.name
     - derived.tags
@@ -235,13 +234,49 @@ tables:
     - dataset
     - defer_reason
     - defer_columns
-    - sources
+  deferred/unisegments_metamorphosis/sample_records.tsv:
+    path: deferred/unisegments_metamorphosis/sample_records.tsv
+    storage: git
+    rows: 3
+    bytes: 1687
+    sha256: fdb34f266228ad100a840f88e3deaea3984937afa4a61152d5c92be9f735e7ef
+    columns:
+    - form
+    - lemma
+    - upos
+    - segmentation
+    - annotation_json.UD_feats.AdpType
+    - annotation_json.UD_feats.Animacy
+    - annotation_json.UD_feats.Aspect
+    - annotation_json.UD_feats.Case
+    - annotation_json.UD_feats.Clitic
+    - annotation_json.UD_feats.ConjType
+    - annotation_json.UD_feats.Degree
+    - annotation_json.UD_feats.Gender
+    - annotation_json.UD_feats.Mood
+    - annotation_json.UD_feats.Number
+    - annotation_json.UD_feats.Number[psor]
+    - annotation_json.UD_feats.NumForm
+    - annotation_json.UD_feats.NumType
+    - annotation_json.UD_feats.Person
+    - annotation_json.UD_feats.Poss
+    - annotation_json.UD_feats.PrepCase
+    - annotation_json.UD_feats.PronType
+    - annotation_json.UD_feats.Tense
+    - annotation_json.UD_feats.Variant
+    - annotation_json.UD_feats.VerbForm
+    - annotation_json.UD_feats.VerbType
+    - annotation_json.UD_feats.Voice
+    - annotation_json.segmentation.span
+    - dataset
+    - defer_reason
+    - defer_columns
   kaikki_enwiktionary/sample_records.tsv:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 297600
-    sha256: 6fd5e72c2ad34fd5689e127578bc7010c957379d32dd6755ca77f4e13e3a4836
+    bytes: 295592
+    sha256: 1158682b5cae0ff19f8f4cb9ffad2c960dede1b2a0471a01de3b0aa38fc21ecc
     columns:
     - categories.name
     - derived.tags
@@ -536,13 +571,12 @@ tables:
     - senses.senseid
     - word
     - dataset
-    - sources
   kaikki_plwiktionary/sample_records.tsv:
     path: kaikki_plwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 199285
-    sha256: 8577ef665693e4c0044b1b29f226b37298f6496e841794711deb49b88dc34380
+    bytes: 197277
+    sha256: f6d0c3b5471e66a56dabaa2a7e5a3331f9311ea581b22637f058f38a3dbdc342
     columns:
     - categories.name
     - categories.kind
@@ -577,13 +611,12 @@ tables:
     - tags
     - word
     - dataset
-    - sources
   morphynet/sample_records.tsv:
     path: morphynet/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 5638
-    sha256: e1eb0bf5316f71c3523702b2e17e267cd1a9c9e8c15e9a187e6eef33c0d1712e
+    bytes: 4630
+    sha256: f996b1973510e0ab42a83e8f926fe4535174243ee536a4089718fccac9f64fc8
     columns:
     - source_word
     - target_word
@@ -592,13 +625,12 @@ tables:
     - morpheme
     - affix_type
     - dataset
-    - sources
   nkjp1m/sample_records.tsv:
     path: nkjp1m/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 8210
-    sha256: 510973d2972c12f1babd5f1a4f8eafe617550b46366b06250f9f3e298944b494
+    bytes: 7502
+    sha256: 69d695fa4906726c01be0e81ec7557d3eeaa4ec7807b18725c3b33840079f54a
     columns:
     - sentence
     - token_index
@@ -609,13 +641,12 @@ tables:
     - tags
     - tokens
     - dataset
-    - sources
   obserwatorium_uw/sample_records.tsv:
     path: obserwatorium_uw/sample_records.tsv
     storage: git
     rows: 0
-    bytes: 1179
-    sha256: dcdbc57819b6925be2ae93b55df13e726c131af73c9b8b55374dbb59322bc76e
+    bytes: 1171
+    sha256: 63165b712f36798432eb0ccefc995f0e353d055434bfdecc09b3745c443bd293
     columns:
     - fields.Odsyłacze.text
     - fields.Odsyłacze.html
@@ -651,15 +682,13 @@ tables:
     - senses.fields.html
     - tags.label
     - dataset
-    - sources
   plwordnet/sample_lexical_entries.tsv:
     path: plwordnet/sample_lexical_entries.tsv
     storage: git
     rows: 100
-    bytes: 65816
-    sha256: ecc202f3139d122990b686e750aa831840d492d11e71910b8c4b0d86e4ce3028
+    bytes: 64300
+    sha256: 868e97347f2b1cdf8981b6c167d12d59e2962c5660794e8f93831130fad04a4d
     columns:
-    - lexicon
     - position
     - id
     - written_form
@@ -677,15 +706,13 @@ tables:
     - record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}type
     - record.children.children.text
     - dataset
-    - sources
   plwordnet/sample_synsets.tsv:
     path: plwordnet/sample_synsets.tsv
     storage: git
     rows: 100
-    bytes: 57243
-    sha256: 8829de9a2a9a6ff0acc71508426a046abb05030f7bf000fe497cd750bf5924c8
+    bytes: 55727
+    sha256: 7d91da95a14eb010fb092292a05af4c2dc0869d3684ee3fc4650af446b3ba0c5
     columns:
-    - lexicon
     - position
     - id
     - record.attributes.ili
@@ -700,13 +727,12 @@ tables:
     - record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}type
     - record.children.text
     - dataset
-    - sources
   polimorf/sample_records.tsv:
     path: polimorf/sample_records.tsv
     storage: git
     rows: 514
-    bytes: 37655
-    sha256: fdedc02ebcb8307751f067f071a5b63cd416d0a2d654c154ba6a3b2d389b06fc
+    bytes: 33021
+    sha256: d664bdf89ce1aeedd3c0d5c2c4d2275ec288420f8fef5b3c1477188ce630ca90
     columns:
     - form
     - lemma
@@ -714,25 +740,23 @@ tables:
     - name_category
     - qualifier
     - dataset
-    - sources
   polish_wfn/sample_records.tsv:
     path: polish_wfn/sample_records.tsv
     storage: git
     rows: 0
-    bytes: 39
-    sha256: c6cd974881505362bcb269f340028b568f07d281d57ade4923f05fca0a4be0db
+    bytes: 31
+    sha256: 21fe53028e6adc61d8c548cdc09a9405e83dad10fa48be0563cc03bfcf7b7e3d
     columns:
     - node_id
     - word
     - parent_id
     - dataset
-    - sources
   sgjp/sample_records.tsv:
     path: sgjp/sample_records.tsv
     storage: git
     rows: 456
-    bytes: 29905
-    sha256: 7b28bf37df59d111f6dfdeba61106f7a358439eaa7319ff82cba37458ff0f1ca
+    bytes: 27617
+    sha256: e1e452679c0d3f9cca74c01337de89075235850633975b314462f81308b2f831
     columns:
     - form
     - lemma
@@ -740,13 +764,12 @@ tables:
     - name_category
     - qualifier
     - dataset
-    - sources
   unisegments_metamorphosis/sample_records.tsv:
     path: unisegments_metamorphosis/sample_records.tsv
     storage: git
-    rows: 200
-    bytes: 53881
-    sha256: d886b1357eb6864d3739c16e3aebd366b84e4a761e9f5038d4ed79db79de0971
+    rows: 197
+    bytes: 42267
+    sha256: 44595b3198afe206656cf5c16f4bc59833b8fb8033b22edef3b97a40687673ec
     columns:
     - form
     - lemma
@@ -757,32 +780,27 @@ tables:
     - annotation_json.UD_feats.Aspect
     - annotation_json.UD_feats.Case
     - annotation_json.UD_feats.Clitic
-    - annotation_json.UD_feats.ConjType
     - annotation_json.UD_feats.Degree
     - annotation_json.UD_feats.Gender
     - annotation_json.UD_feats.Mood
     - annotation_json.UD_feats.Number
-    - annotation_json.UD_feats.Number[psor]
     - annotation_json.UD_feats.NumForm
     - annotation_json.UD_feats.NumType
     - annotation_json.UD_feats.Person
-    - annotation_json.UD_feats.Poss
     - annotation_json.UD_feats.PrepCase
     - annotation_json.UD_feats.PronType
     - annotation_json.UD_feats.Tense
     - annotation_json.UD_feats.Variant
     - annotation_json.UD_feats.VerbForm
-    - annotation_json.UD_feats.VerbType
     - annotation_json.UD_feats.Voice
     - annotation_json.segmentation.span
     - dataset
-    - sources
   wiktionary_prefixes/sample_records.tsv:
     path: wiktionary_prefixes/sample_records.tsv
     storage: git
     rows: 317
-    bytes: 57899
-    sha256: 8761e093e7d7e8aa9408a349a32236c3dd7759241f164bb55d70495dd3310864
+    bytes: 51559
+    sha256: ebfe36be16f98a0c1f4e09d5fb584430740fa884d6edac45b1f71650236e98ac
     columns:
     - prefix
     - variants
@@ -797,8 +815,8 @@ tables:
     path: wiktionary_suffixes/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 11326
-    sha256: 434d2125875f7491418608cfddfa465341aa3cd8aecff464019a3a5ec2d32801
+    bytes: 9326
+    sha256: 1ba3ad22c23645a6db65cd0762600a2c200f2d93a2c105c9a0802e315c529d35
     columns:
     - suffix
     - kind

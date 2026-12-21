@@ -22,7 +22,7 @@ stats:
     polimorf: 5233758
     polish_wfn: 189106
     sgjp: 4838969
-    unisegments_metamorphosis: 129
+    unisegments_metamorphosis: 128
 tables:
   deferred/sample_archaic_inflections.tsv:
     path: deferred/sample_archaic_inflections.tsv
