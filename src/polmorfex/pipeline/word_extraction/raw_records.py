@@ -5,6 +5,8 @@ from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import escape, read_tsv_batches_arrow, read_tsv_header
 from polmorfex.pipeline.form_cleanup import (
+    COMPANION_TABLES_KEY,
+    CompanionMerger,
     expand_dictionary_cells,
     load_column_dictionaries,
 )
@@ -103,11 +105,13 @@ def _read_tsv_records(
     header = read_tsv_header(path)
     names = native_columns(summary)
     dictionaries = load_column_dictionaries(path, summary)
+    companions = CompanionMerger(path, summary)
     joined = (
         bool(summary.get(CONSTANT_COLUMNS_KEY))
         or bool(summary.get(MAPPED_COLUMNS_KEY))
         or bool(summary.get(SHAPE_CONSTANT_COLUMNS_KEY))
         or bool(dictionaries)
+        or companions.active
         or bool(summary.get(UNIFORM_LISTS_KEY))
         or names != header
     )
@@ -121,9 +125,10 @@ def _read_tsv_records(
         ]
         for values in zip(*columns, strict=True):
             position += 1
-            cells = _restore_cells(
-                dict(zip(header, values, strict=True)), summary, dictionaries
-            )
+            raw_cells = dict(zip(header, values, strict=True))
+            if companions.active:
+                companions.merge_into(position, raw_cells)
+            cells = _restore_cells(raw_cells, summary, dictionaries)
             yield Record(
                 file,
                 table,
@@ -149,11 +154,17 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
     of tokens keep their own columns, and are numbered by sentence if
     the table has the sentence number.
     """
+    companion_cols = [
+        col
+        for meta in summary.get(COMPANION_TABLES_KEY, {}).values()
+        for col in meta.get("value_columns", ())
+    ]
     columns = [
         *summary["columns"],
         *summary.get(CONSTANT_COLUMNS_KEY, ()),
         *summary.get(MAPPED_COLUMNS_KEY, ()),
         *summary.get(SHAPE_CONSTANT_COLUMNS_KEY, ()),
+        *companion_cols,
     ]
     if TokenRows.from_summary(summary):
         return columns

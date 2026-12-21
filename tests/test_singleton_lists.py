@@ -8,6 +8,7 @@ import pytest
 from polmorfex.core.io import dump_yaml, load_yaml
 from polmorfex.pipeline.ccpl_table import SEGMENT_COLUMNS, build_token
 from polmorfex.pipeline.form_cleanup import (
+    COMPANION_TABLES_KEY,
     DEDUPLICATED_LISTS_KEY,
     DEFERRED_FORMS_KEY,
     DICTIONARY_COLUMNS_KEY,
@@ -3363,3 +3364,106 @@ def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
     assert len(read_back) == TWO
     assert json.loads(read_back[0].cells["senses"]) == []
     assert json.loads(read_back[1].cells["senses"]) == records[1]["senses"]
+
+
+def test_stage00b_uw_splits_html_into_companion_table(
+    tmp_path: Path,
+) -> None:
+    """Move UW ``.html`` columns into ``html_fields.tsv`` losslessly."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "obserwatorium_uw")
+    records: list[dict[str, Any]] = [
+        {
+            "headword": "szkiełkowiczka",
+            "fields": [
+                {
+                    "label": "Odsyłacze",
+                    "text": "zob. szkło",
+                    "html": '<p>zob. <a href="/h/szklo">szkło</a></p>',
+                }
+            ],
+            "senses": [
+                {
+                    "fields": [
+                        {
+                            "label": "Definicja",
+                            "text": "pierwsze znaczenie",
+                            "html": "<p><em>pierwsze</em> znaczenie</p>",
+                        }
+                    ]
+                }
+            ],
+            "tags": [{"label": "Rzeczownik"}],
+            "dataset": "obserwatorium_uw",
+        },
+        {
+            "headword": "szkiełkowiczka",
+            "fields": [
+                {
+                    "label": "Odsyłacze",
+                    "text": "zob. ekran",
+                    "html": '<p>zob. <a href="/h/ekran">ekran</a></p>',
+                }
+            ],
+            "senses": [],
+            "tags": [{"label": "Rzeczownik"}],
+            "dataset": "obserwatorium_uw",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "obserwatorium_uw",
+        "uw.jsonl",
+        records,
+        json_columns=["headword", "fields", "senses", "tags"],
+    )
+    out = tmp_path / "00b"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("obserwatorium_uw",),
+        )
+    )
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["obserwatorium_uw"]["uw.jsonl"]["records"]
+    assert not any(c.endswith(".html") for c in table["columns"])
+    assert "fields.Odsyłacze.text" in table["columns"]
+    assert "senses.fields.Definicja.text" in table["columns"]
+
+    html_meta = table[COMPANION_TABLES_KEY]["html_fields"]
+    assert html_meta["path"] == "obserwatorium_uw/html_fields.tsv"
+    assert html_meta["rows"] == TWO
+    assert html_meta["key_column"] == "record_row"
+    assert "fields.Odsyłacze.html" in html_meta["value_columns"]
+    assert "senses.fields.Definicja.html" in html_meta["value_columns"]
+
+    html_lines = (
+        (out / "obserwatorium_uw" / "html_fields.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    html_hdr = html_lines[0].split("\t")
+    html_rows = [
+        dict(zip(html_hdr, ln.split("\t"), strict=True))
+        for ln in html_lines[1:]
+    ]
+    assert [r["record_row"] for r in html_rows] == ["1", "2"]
+    assert "/h/szklo" in html_rows[0]["fields.Odsyłacze.html"]
+    assert "<em>pierwsze</em>" in html_rows[0]["senses.fields.Definicja.html"]
+    assert "/h/ekran" in html_rows[1]["fields.Odsyłacze.html"]
+    assert html_rows[1]["senses.fields.Definicja.html"] == ""
+
+    # Stage 00c stream-joins HTML back onto both homograph records.
+    read_back = list(
+        RawSource(
+            out,
+            "obserwatorium_uw",
+            summary["tables"]["obserwatorium_uw"],
+        ).records("records")
+    )
+    assert len(read_back) == TWO
+    for rec, expected in zip(read_back, records, strict=True):
+        assert json.loads(rec.cells["fields"]) == expected["fields"]
+        assert json.loads(rec.cells["senses"]) == expected["senses"]

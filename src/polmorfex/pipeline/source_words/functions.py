@@ -20,14 +20,17 @@ from polmorfex.core.paths import SOURCE_WORDS_DIRNAME, SUMMARY_FILENAME
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids, require_supported
 from polmorfex.pipeline.form_cleanup import (
+    COMPANION_TABLES_KEY,
     DEDUPLICATED_LISTS_KEY,
     DEFERRED_FORM_COLUMNS,
     DEFERRED_FORM_JSON_COLUMNS,
     DEFERRED_FORMS_KEY,
     DICTIONARY_COLUMNS_KEY,
+    CompanionTableSpec,
     DeferredFormRow,
     DictionaryColumnSpec,
     FormDeferralRule,
+    companion_tables_for,
     deduplicate_row_lists,
     deduplicated_lists_for,
     dictionary_columns_for,
@@ -280,6 +283,21 @@ def dictionary_summary(
     return entry
 
 
+def companion_summary(
+    root: Path,
+    writer: SampledTsvWriter,
+    spec: CompanionTableSpec,
+    value_columns: tuple[str, ...],
+) -> dict[str, Any]:
+    """Return the summary dictionary of a companion TSV table."""
+    entry = writer.summary(root)
+    entry["columns"] = [spec.key_column, *spec.context_columns, *value_columns]
+    entry["key_column"] = spec.key_column
+    entry["value_columns"] = list(value_columns)
+    entry["json_columns"] = [*spec.context_columns, *value_columns]
+    return entry
+
+
 @dataclass(slots=True)
 class TableWriters:
     """Active and deferred TSV writers for one Stage 00b table."""
@@ -303,6 +321,7 @@ class TableWriters:
     form_deferral: FormDeferralRule | None
     dedup_groups: dict[str, tuple[str, ...]]
     deduplicate_rows: bool
+    companions: tuple[tuple[CompanionTableSpec, tuple[str, ...]], ...]
     dictionary_specs: tuple[DictionaryColumnSpec, ...]
     split: TableSplit | None
     public: bool
@@ -317,6 +336,7 @@ class TableWriters:
     dedup_affected: dict[tuple[str, str], int]
     seen_rows: dict[str, set[tuple[str, ...]]]
     dropped_dup_rows: dict[str, int]
+    companion_writers: dict[tuple[str, str], SampledTsvWriter]
     dict_writers: dict[tuple[str, str], SampledTsvWriter]
     dict_ids: dict[tuple[str, str], dict[str, str]]
     mapped_values: dict[tuple[str, str], dict[str, str]]
@@ -478,7 +498,51 @@ class TableWriters:
             processed = self._encode_dictionaries(
                 stack, active_part, active_target, processed, part_cols_set
             )
+        if self.companions and active_part == part:
+            self._write_companions(
+                stack,
+                (active_part, active_target),
+                (record_row, processed),
+                sampling,
+            )
         return processed
+
+    def _write_companions(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        record: tuple[int, dict[str, str]],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Write split companion columns (e.g. HTML) linked by row."""
+        part, active_target = location
+        record_row, processed = record
+        sampled, key = sampling
+        for spec, val_cols in self.companions:
+            if not any(processed.get(col, "") for col in val_cols):
+                continue
+            wkey = (part, spec.table_name)
+            if wkey not in self.companion_writers:
+                target = active_target.with_name(
+                    f"{spec.table_name}{TSV_SUFFIX}"
+                )
+                self.companion_writers[wkey] = open_writer(
+                    stack,
+                    target,
+                    [spec.key_column, *spec.context_columns, *val_cols],
+                )
+            writer = self.companion_writers[wkey]
+            values = (
+                str(record_row),
+                *(processed.get(c, "") for c in spec.context_columns),
+                *(processed.get(c, "") for c in val_cols),
+            )
+            writer.write_public(
+                values,
+                self._public_row(writer, values),
+                sampled=sampled,
+                key=key,
+            )
 
     def _write_deferred(
         self,
@@ -684,6 +748,9 @@ class TableWriters:
             for spec in self.dictionary_specs
             if (part, spec.column) in self.dict_writers
         )
+        companion_cols = tuple(
+            col for _, cols in self.companions for col in cols
+        )
         active_json = drop_columns(
             expand_labelled_columns(
                 expand_columns(self.json_columns, self.unwrapped_objs),
@@ -694,6 +761,7 @@ class TableWriters:
                 *self.constants,
                 *self.mapped,
                 *self.shape_constants,
+                *companion_cols,
                 *part_dict_cols,
             ),
         )
@@ -833,6 +901,18 @@ class TableWriters:
         }
         if part_dicts:
             summary[DICTIONARY_COLUMNS_KEY] = part_dicts
+        part_companions = {
+            spec.table_name: companion_summary(
+                self.root,
+                self.companion_writers[(part, spec.table_name)],
+                spec,
+                val_cols,
+            )
+            for spec, val_cols in self.companions
+            if (part, spec.table_name) in self.companion_writers
+        }
+        if part_companions:
+            summary[COMPANION_TABLES_KEY] = part_companions
 
 
 def export_table(
@@ -872,7 +952,10 @@ def export_table(
     after_const = drop_columns(remaining, tuple(constants))
     mapped = mapped_columns_for(source, after_const)
     shape_constants = shape_constant_columns_for(source, after_const)
-    active_columns = drop_columns(after_const, (*mapped, *shape_constants))
+    kept_columns = drop_columns(after_const, (*mapped, *shape_constants))
+    companions = companion_tables_for(source, kept_columns)
+    companion_cols = tuple(col for _, cols in companions for col in cols)
+    active_columns = drop_columns(kept_columns, companion_cols)
     required = required_columns_for(source, active_columns)
     filtered_values = filtered_values_for(source, active_columns)
     uniform_lists = uniform_list_columns_for(source, active_columns)
@@ -903,6 +986,7 @@ def export_table(
         form_deferral=form_deferral,
         dedup_groups=dedup_groups,
         deduplicate_rows=source in DEDUPLICATE_ROWS,
+        companions=companions,
         dictionary_specs=dictionary_specs,
         split=split,
         public=public,
@@ -917,6 +1001,7 @@ def export_table(
         dedup_affected={},
         seen_rows={},
         dropped_dup_rows={},
+        companion_writers={},
         dict_writers={},
         dict_ids={},
         mapped_values={},

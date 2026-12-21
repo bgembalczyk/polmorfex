@@ -15,11 +15,12 @@ from polmorfex.core.io import read_tsv_batches_arrow
 from polmorfex.pipeline.singleton_lists import json_text
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping, Sequence
+    from collections.abc import Iterator, Mapping, Sequence
 
 DEFERRED_FORMS_KEY = "deferred_forms_file"
 DICTIONARY_COLUMNS_KEY = "dictionary_columns"
 DEDUPLICATED_LISTS_KEY = "deduplicated_lists"
+COMPANION_TABLES_KEY = "companion_tables"
 ERROR_FORM_REASON = "error_unrecognized_form"
 ORPHANED_HEADER_REASON = "orphaned_table_header"
 TABLE_HEADER_TAGS = frozenset({"table-tags", "inflection-template", "class"})
@@ -109,6 +110,104 @@ DEDUPLICATED_LISTS: dict[str, dict[str, tuple[str, ...]]] = {
         ),
     },
 }
+
+
+@dataclass(frozen=True, slots=True)
+class CompanionTableSpec:
+    """Rule splitting selected columns into a companion TSV by row."""
+
+    table_name: str
+    column_suffix: str
+    key_column: str = "record_row"
+    context_columns: tuple[str, ...] = ()
+
+
+COMPANION_TABLES: dict[str, tuple[CompanionTableSpec, ...]] = {
+    "obserwatorium_uw": (
+        CompanionTableSpec(
+            table_name="html_fields",
+            column_suffix=".html",
+            context_columns=("headword",),
+        ),
+    ),
+}
+
+
+def companion_tables_for(
+    source: str, columns: Sequence[str]
+) -> tuple[tuple[CompanionTableSpec, tuple[str, ...]], ...]:
+    """Return companion-table specs and their matched ``columns``."""
+    configured = COMPANION_TABLES.get(source, ())
+    if not configured:
+        return ()
+    result: list[tuple[CompanionTableSpec, tuple[str, ...]]] = []
+    for spec in configured:
+        matched = tuple(c for c in columns if c.endswith(spec.column_suffix))
+        if matched:
+            result.append((spec, matched))
+    return tuple(result)
+
+
+def _iter_companion_file(
+    path: Path, key_col: str, val_cols: tuple[str, ...]
+) -> Iterator[tuple[int, dict[str, str]]]:
+    """Stream ``(record_row, values)`` pairs from a companion TSV."""
+    names = [key_col, *val_cols]
+    for batch in read_tsv_batches_arrow(path, names):
+        keys = cast("list[str]", batch.column(key_col).to_pylist())
+        cols = [
+            cast("list[str]", batch.column(col).to_pylist())
+            for col in val_cols
+        ]
+        for idx, key in enumerate(keys):
+            yield (
+                int(key),
+                {col: cols[c_i][idx] for c_i, col in enumerate(val_cols)},
+            )
+
+
+class CompanionMerger:
+    """Stream-join companion TSV tables onto main rows by row number."""
+
+    def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
+        """Open streaming iterators for every companion table."""
+        self._streams: list[
+            tuple[
+                tuple[str, ...],
+                Iterator[tuple[int, dict[str, str]]],
+                tuple[int, dict[str, str]] | None,
+            ]
+        ] = []
+        raw_tables: Mapping[str, Mapping[str, Any]] = summary.get(
+            COMPANION_TABLES_KEY, {}
+        )
+        if not raw_tables:
+            return
+        table_rel = str(summary["path"])
+        for meta in raw_tables.values():
+            comp_path = resolve_dictionary_path(
+                table_path, table_rel, str(meta["path"])
+            )
+            key_col = str(meta["key_column"])
+            val_cols = tuple(str(c) for c in meta["value_columns"])
+            stream = _iter_companion_file(comp_path, key_col, val_cols)
+            head = next(stream, None)
+            self._streams.append((val_cols, stream, head))
+
+    @property
+    def active(self) -> bool:
+        """Return whether at least one companion table is attached."""
+        return bool(self._streams)
+
+    def merge_into(self, row_num: int, cells: dict[str, str]) -> None:
+        """Inject companion column values for 1-based ``row_num``."""
+        for idx, (val_cols, stream, head) in enumerate(self._streams):
+            if head is not None and head[0] == row_num:
+                cells.update(head[1])
+                self._streams[idx] = (val_cols, stream, next(stream, None))
+            else:
+                for col in val_cols:
+                    cells.setdefault(col, "")
 
 
 def deduplicated_lists_for(
