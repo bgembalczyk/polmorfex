@@ -10,6 +10,7 @@ from polmorfex.readers.base import (
     InflectionMeta,
     Parser,
     Record,
+    RichParser,
     RichRecord,
     iter_tab_rows,
     tab_meta,
@@ -18,7 +19,7 @@ from polmorfex.readers.base import (
 from polmorfex.readers.lexical.constants import TEI_NS, UPOS
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable, Iterator
+    from collections.abc import Iterable, Iterator
 
 
 def parse_morphynet(lines_iter: Iterable[str]) -> Iterator[Record]:
@@ -215,7 +216,7 @@ def parse_korba_rich(lines_iter: Iterable[str]) -> Iterator[RichRecord]:
     yield from parse_korba_xml(payload)
 
 
-RICH_PARSERS: dict[Parser, Callable[[Iterable[str]], Iterator[RichRecord]]] = {
+RICH_PARSERS: dict[Parser, RichParser] = {
     parse_tab: parse_tab_rich,
     parse_nkjp: parse_nkjp_rich,
     parse_metamorphosis: parse_metamorphosis_rich,

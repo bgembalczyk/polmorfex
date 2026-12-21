@@ -3232,7 +3232,7 @@ wiersze (lematy, hasze, identyfikatory, cechy, zakresy). Weryfikacja:
 
 ### REF-150 — wspólny alias `RichParser`
 
-- [ ] Dodać `type RichParser = Callable[[Iterable[str]], Iterator[RichRecord]]`
+- [x] Dodać `type RichParser = Callable[[Iterable[str]], Iterator[RichRecord]]`
   do `readers/base/types.py` obok `Parser` i `RichRecord`.
 
 Przepiąć adnotację zwracaną przez `plain_as_rich` w
@@ -3240,6 +3240,15 @@ Przepiąć adnotację zwracaną przez `plain_as_rich` w
 `readers/lexical/parsers.py`. Używać aliasu w pozostałych miejscach,
 które przyjmują parser o tej samej sygnaturze. Zachować re-eksporty
 publicznych typów czytników.
+
+Wykonano 2026-12-21: dodano alias `RichParser` w `readers/base/types.py`
+i przepięto nim adnotację zwrotną `plain_as_rich` oraz typ wartości
+`RICH_PARSERS`; alias dodano do re-eksportów `readers/base` i
+`readers`. Inne adnotacje parserów (`Callable[[Iterable[str]], Iterator[T]]`
+w `source_input.py`, `Iterator[Entry]` w `normalized_words`) mają inną
+sygnaturę lub znaczenie i zostały bez zmian. Weryfikacja: `ruff check
+--fix`, `ruff format`, `mypy --strict src tests`, `pytest` (407 testów)
+— bez błędów.
 
 ### REF-151 — wspólne typy segmentacji i map podziałów
 

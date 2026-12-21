@@ -10,15 +10,15 @@ from polmorfex.readers.base.entry import Entry
 from polmorfex.readers.base.inflection_meta import InflectionMeta
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable, Iterator
+    from collections.abc import Iterable, Iterator
     from pathlib import Path
 
-    from polmorfex.readers.base.types import Parser, RichRecord
+    from polmorfex.readers.base.types import Parser, RichParser, RichRecord
 
 
 def plain_as_rich(
     parser: Parser,
-) -> Callable[[Iterable[str]], Iterator[RichRecord]]:
+) -> RichParser:
     """Wrap a plain ``Parser`` to emit empty metadata and tag fields."""
 
     def parse(lines_iter: Iterable[str]) -> Iterator[RichRecord]:
