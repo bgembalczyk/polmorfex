@@ -32,11 +32,14 @@ if TYPE_CHECKING:
 DEFERRED_DIRNAME = "deferred"
 UNWRAPPED_LISTS_KEY = "unwrapped_lists"
 UNWRAPPED_OBJECTS_KEY = "unwrapped_objects"
+SPARSE_COLUMNS_KEY = "dropped_sparse_columns"
 DEFER_REASON_COLUMN = "defer_reason"
 DEFER_COLUMNS_COLUMN = "defer_columns"
 DEFER_METADATA_COLUMNS = (DEFER_REASON_COLUMN, DEFER_COLUMNS_COLUMN)
 MULTI_ELEMENT_REASON = "multi_element_list"
+SPARSE_COLUMN_REASON = "sparse_column"
 SINGLETON_THRESHOLD = 0.01
+SPARSE_NULL_THRESHOLD = 0.99
 
 # Columns verified on full Stage 00b data to have < 1% multi-element
 # lists among non-empty lists.
@@ -47,6 +50,18 @@ SINGLETON_LISTS: dict[str, tuple[str, ...]] = {
         "head_templates.args",
         "inflection_templates.name",
         "inflection_templates.args",
+    ),
+}
+
+# Columns verified on full Stage 00b data to have strictly > 99% null or
+# empty rows; non-null rows move to ``deferred/`` and the columns are
+# omitted from active tables.
+SPARSE_COLUMNS: dict[str, tuple[str, ...]] = {
+    "unisegments_metamorphosis": (
+        "annotation_json.UD_feats.ConjType",
+        "annotation_json.UD_feats.Number[psor]",
+        "annotation_json.UD_feats.Poss",
+        "annotation_json.UD_feats.VerbType",
     ),
 }
 
@@ -105,6 +120,45 @@ def singleton_columns_for(
         return ()
     present = set(columns)
     return tuple(name for name in configured if name in present)
+
+
+def sparse_columns_for(source: str, columns: Sequence[str]) -> tuple[str, ...]:
+    """Return configured >99%-null columns present in ``columns``."""
+    configured = SPARSE_COLUMNS.get(source, ())
+    if not configured:
+        return ()
+    present = set(columns)
+    return tuple(name for name in configured if name in present)
+
+
+def cell_has_non_null(cell: str) -> bool:
+    """Return whether ``cell`` holds any non-empty, non-null value."""
+    if not cell:
+        return False
+    try:
+        value = json.loads(cell)
+    except json.JSONDecodeError:
+        return True
+    if isinstance(value, list):
+        return any(item is not None for item in value)
+    return value is not None
+
+
+def sparse_hits(
+    row: Mapping[str, str], columns: Sequence[str]
+) -> tuple[str, ...]:
+    """Return sparse ``columns`` of ``row`` with non-null values."""
+    if not columns:
+        return ()
+    return tuple(col for col in columns if cell_has_non_null(row[col]))
+
+
+def drop_columns(columns: Sequence[str], dropped: Sequence[str]) -> list[str]:
+    """Return ``columns`` without any name in ``dropped``."""
+    if not dropped:
+        return list(columns)
+    omitted = set(dropped)
+    return [name for name in columns if name not in omitted]
 
 
 def unwrap_cell(cell: str) -> tuple[str, bool]:

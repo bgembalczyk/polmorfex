@@ -19,6 +19,12 @@ from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import SOURCE_WORDS_DIRNAME, SUMMARY_FILENAME
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids, require_supported
+from polmorfex.pipeline.lifted_tables.constants import (
+    FEATURES_KEY,
+    LISTS_KEY,
+    OBJECTS_KEY,
+)
+from polmorfex.pipeline.lifted_tables.functions import part as lifted_part
 from polmorfex.pipeline.sample_words import (
     in_sample,
     row_words,
@@ -28,10 +34,15 @@ from polmorfex.pipeline.singleton_lists import (
     DEFER_METADATA_COLUMNS,
     DEFERRED_DIRNAME,
     MULTI_ELEMENT_REASON,
+    SPARSE_COLUMN_REASON,
+    SPARSE_COLUMNS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
+    drop_columns,
     expand_columns,
     singleton_columns_for,
+    sparse_columns_for,
+    sparse_hits,
     spread_unwrapped_objects,
     unwrap_row,
     unwrapped_objects_for,
@@ -102,18 +113,47 @@ def open_writer(
     )
 
 
+def filter_sparse_metadata(
+    described: dict[str, Any], sparse: tuple[str, ...]
+) -> dict[str, Any]:
+    """Remove dropped sparse columns from lifted-table metadata."""
+    if not sparse:
+        return described
+    omitted = set(sparse)
+    filtered = dict(described)
+    for key in (LISTS_KEY, OBJECTS_KEY, FEATURES_KEY):
+        mapping = filtered.get(key)
+        if not mapping:
+            continue
+        updated = {
+            parent: tuple(
+                child
+                for child in children
+                if lifted_part(parent, child) not in omitted
+            )
+            for parent, children in mapping.items()
+        }
+        non_empty = {k: v for k, v in updated.items() if v}
+        if non_empty:
+            filtered[key] = non_empty
+        else:
+            filtered.pop(key, None)
+    return filtered
+
+
 def deferred_summary(
     root: Path,
     writer: SampledTsvWriter,
-    columns: list[str],
-    json_columns: list[str],
+    columns: tuple[list[str], list[str]],
+    reasons: dict[str, int],
     by_columns: dict[str, int],
 ) -> dict[str, Any]:
     """Return the summary dictionary of one deferred table."""
+    all_columns, json_columns = columns
     entry = writer.summary(root)
-    entry["columns"] = [*columns, *DEFER_METADATA_COLUMNS]
+    entry["columns"] = [*all_columns, *DEFER_METADATA_COLUMNS]
     entry["json_columns"] = list(json_columns)
-    entry["reasons"] = {MULTI_ELEMENT_REASON: sum(by_columns.values())}
+    entry["reasons"] = dict(sorted(reasons.items()))
     entry["by_columns"] = dict(sorted(by_columns.items()))
     return entry
 
@@ -129,10 +169,28 @@ class TableWriters:
     json_columns: list[str]
     unwrapped: tuple[str, ...]
     unwrapped_objs: dict[str, tuple[str, ...]]
+    sparse: tuple[str, ...]
     public: bool
     active: dict[str, SampledTsvWriter]
     deferred: dict[str, SampledTsvWriter]
+    deferred_by_reason: dict[str, dict[str, int]]
     deferred_by_cols: dict[str, dict[str, int]]
+
+    def _defer_details(
+        self, row: dict[str, str]
+    ) -> tuple[dict[str, str], str, tuple[str, ...]]:
+        """Evaluate singleton unwrapping and sparse-column deferral."""
+        sparse_cols = sparse_hits(row, self.sparse)
+        processed, multi_cols = unwrap_row(row, self.unwrapped)
+        if not multi_cols and not sparse_cols:
+            return processed, "", ()
+        reasons: list[str] = []
+        if multi_cols:
+            reasons.append(MULTI_ELEMENT_REASON)
+        if sparse_cols:
+            reasons.append(SPARSE_COLUMN_REASON)
+        cols = tuple(dict.fromkeys((*multi_cols, *sparse_cols)))
+        return row, ",".join(reasons), cols
 
     def write(
         self,
@@ -152,8 +210,8 @@ class TableWriters:
             if words
             else in_canary_sample(word, SAMPLE_MODULUS)
         )
-        processed, multi_cols = unwrap_row(row, self.unwrapped)
-        if multi_cols:
+        processed, reason, defer_cols = self._defer_details(row)
+        if defer_cols:
             if part not in self.deferred:
                 deferred_target = (
                     self.root
@@ -165,10 +223,10 @@ class TableWriters:
                     deferred_target,
                     [*self.columns, *DEFER_METADATA_COLUMNS],
                 )
-            cols_text = ",".join(multi_cols)
+            cols_text = ",".join(defer_cols)
             values = (
                 *(processed[column] for column in self.columns),
-                MULTI_ELEMENT_REASON,
+                reason,
                 cols_text,
             )
             writer = self.deferred[part]
@@ -178,8 +236,10 @@ class TableWriters:
                 sampled=sampled,
                 key=word,
             )
-            counts = self.deferred_by_cols.setdefault(part, {})
-            counts[cols_text] = counts.get(cols_text, 0) + 1
+            reason_counts = self.deferred_by_reason.setdefault(part, {})
+            reason_counts[reason] = reason_counts.get(reason, 0) + 1
+            col_counts = self.deferred_by_cols.setdefault(part, {})
+            col_counts[cols_text] = col_counts.get(cols_text, 0) + 1
             return
         if self.unwrapped_objs:
             processed = spread_unwrapped_objects(
@@ -231,8 +291,13 @@ def export_table(
         partition = reshaped.partition
     unwrapped = singleton_columns_for(source, columns)
     unwrapped_objs = unwrapped_objects_for(source, unwrapped)
-    active_columns = expand_columns(columns, unwrapped_objs)
-    active_json = expand_columns(json_list, unwrapped_objs)
+    sparse = sparse_columns_for(source, columns)
+    active_columns = drop_columns(
+        expand_columns(columns, unwrapped_objs), sparse
+    )
+    active_json = drop_columns(
+        expand_columns(json_list, unwrapped_objs), sparse
+    )
     merged = len(files) > 1
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
     path = root / (Path(source) / name.name if merged else name)
@@ -244,9 +309,11 @@ def export_table(
         json_columns=json_list,
         unwrapped=unwrapped,
         unwrapped_objs=unwrapped_objs,
+        sparse=sparse,
         public=public,
         active={},
         deferred={},
+        deferred_by_reason={},
         deferred_by_cols={},
     )
     with ExitStack() as stack:
@@ -267,14 +334,18 @@ def export_table(
             summary[UNWRAPPED_OBJECTS_KEY] = {
                 name: list(keys) for name, keys in unwrapped_objs.items()
             }
+        if sparse:
+            summary[SPARSE_COLUMNS_KEY] = list(sparse)
         if reshaped:
-            summary.update(reshaped.describe(first))
+            summary.update(
+                filter_sparse_metadata(reshaped.describe(first), sparse)
+            )
         if part in writers.deferred:
             summary["deferred_file"] = deferred_summary(
                 root,
                 writers.deferred[part],
-                columns,
-                json_list,
+                (columns, json_list),
+                writers.deferred_by_reason[part],
                 writers.deferred_by_cols[part],
             )
         summaries[part] = summary

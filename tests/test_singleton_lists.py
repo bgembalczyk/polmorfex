@@ -11,10 +11,14 @@ from polmorfex.pipeline.singleton_lists import (
     DEFER_COLUMNS_COLUMN,
     DEFER_REASON_COLUMN,
     MULTI_ELEMENT_REASON,
+    SPARSE_COLUMN_REASON,
+    SPARSE_COLUMNS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
     ListColumnStats,
+    cell_has_non_null,
     rewrap_cell,
+    sparse_hits,
     unwrap_cell,
     unwrap_row,
 )
@@ -515,3 +519,140 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
         assert len(read_back) == 1
         for col in jcols:
             assert json.loads(read_back[0].cells[col]) == rec[col]
+
+
+def test_cell_has_non_null_and_sparse_hits() -> None:
+    """Trigger only on cells with at least one non-null element."""
+    assert not cell_has_non_null("")
+    assert not cell_has_non_null("null")
+    assert not cell_has_non_null("[]")
+    assert not cell_has_non_null("[null]")
+    assert not cell_has_non_null("[null,null,null]")
+    assert cell_has_non_null('["Pred"]')
+    assert cell_has_non_null('[null,"Yes"]')
+    assert cell_has_non_null("plain")
+    row = {
+        "a": "[null]",
+        "b": '["Plur"]',
+        "c": '["Yes"]',
+    }
+    assert sparse_hits(row, ("a", "b", "c")) == ("b", "c")
+
+
+def test_stage00b_unisegments_defers_and_drops_sparse_ud_feats(
+    tmp_path: Path,
+) -> None:
+    """UniSegments defers >99%-null UD_feats rows and drops them."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "unisegments_metamorphosis")
+
+    def make_rec(form: str, lemma: str, feats: str) -> dict[str, Any]:
+        payload = json.dumps(
+            {
+                "UD_feats": feats,
+                "segmentation": [{"span": [0, len(form)]}],
+            }
+        )
+        return {
+            "form": form,
+            "lemma": lemma,
+            "upos": "NOUN",
+            "segmentation": form,
+            "annotation_json": payload,
+            "dataset": "unisegments_metamorphosis",
+        }
+
+    records = [
+        make_rec("między", "między", "AdpType=Prep"),
+        make_rec("jako", "jako", "ConjType=Pred"),
+        make_rec("wasze", "wasz", "Number[psor]=Plur|Poss=Yes"),
+        make_rec("widać", "widać", "VerbType=Quasi"),
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "unisegments_metamorphosis",
+        "pol-Metamorphosis.useg",
+        records,
+        json_columns=[],
+    )
+    out = tmp_path / "00b"
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("unisegments_metamorphosis",),
+        )
+    )
+    expected_deferred = 3
+    assert result.records == 1
+    assert result.deferred == expected_deferred
+
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    table = summary["tables"]["unisegments_metamorphosis"][
+        "pol-Metamorphosis.useg"
+    ]["records"]
+    dropped = [
+        "annotation_json.UD_feats.ConjType",
+        "annotation_json.UD_feats.Number[psor]",
+        "annotation_json.UD_feats.Poss",
+        "annotation_json.UD_feats.VerbType",
+    ]
+    assert table[SPARSE_COLUMNS_KEY] == dropped
+    assert not set(dropped) & set(table["columns"])
+    assert not set(dropped) & set(table["json_columns"])
+    assert "annotation_json.UD_feats.AdpType" in table["columns"]
+
+    deferred_info = table["deferred_file"]
+    assert deferred_info["path"] == (
+        "deferred/unisegments_metamorphosis/records.tsv"
+    )
+    assert deferred_info["rows"] == expected_deferred
+    assert deferred_info["reasons"] == {
+        SPARSE_COLUMN_REASON: expected_deferred
+    }
+    both_cols = (
+        "annotation_json.UD_feats.Number[psor],annotation_json.UD_feats.Poss"
+    )
+    assert deferred_info["by_columns"] == {
+        "annotation_json.UD_feats.ConjType": 1,
+        both_cols: 1,
+        "annotation_json.UD_feats.VerbType": 1,
+    }
+
+    active_lines = (
+        (out / "unisegments_metamorphosis" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    active_header = active_lines[0].split("\t")
+    assert not set(dropped) & set(active_header)
+    assert len(active_lines) == TWO
+
+    d_lines = (
+        (out / "deferred" / "unisegments_metamorphosis" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    d_header = d_lines[0].split("\t")
+    assert set(dropped) <= set(d_header)
+    d_rows = [
+        dict(zip(d_header, ln.split("\t"), strict=True)) for ln in d_lines[1:]
+    ]
+    assert [r["form"] for r in d_rows] == ["jako", "wasze", "widać"]
+    assert all(r[DEFER_REASON_COLUMN] == SPARSE_COLUMN_REASON for r in d_rows)
+    assert d_rows[1][DEFER_COLUMNS_COLUMN] == both_cols
+
+    # Stage 00c reads the active table without the dropped columns.
+    raw_00b = RawSource(
+        out,
+        "unisegments_metamorphosis",
+        summary["tables"]["unisegments_metamorphosis"],
+    )
+    read_back = list(raw_00b.records("records"))
+    assert len(read_back) == 1
+    assert read_back[0].cells["form"] == "między"
+    restored = json.loads(
+        read_back[0].cells["annotation_json"].replace('\\"', '"')
+    )
+    assert restored["UD_feats"] == "AdpType=Prep"
