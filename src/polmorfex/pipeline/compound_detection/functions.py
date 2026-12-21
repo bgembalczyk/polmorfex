@@ -7,7 +7,6 @@ from typing import TYPE_CHECKING, Literal
 from polmorfex.core.io import (
     TsvSampling,
     atomic_stage,
-    prepare_output_dir,
     read_column_set,
     read_columns,
     read_source_masks,
@@ -17,7 +16,6 @@ from polmorfex.core.io import (
 from polmorfex.core.morphology import MORPH_SEPARATOR, O_INTERFIX
 from polmorfex.core.paths import (
     COMPOUNDS_DIRNAME,
-    COMPOUNDS_O_FILENAME,
     DERIV_RELATION_FILES,
     NO_CUT_FILENAME,
     PREFIXES_FILENAME,
@@ -113,25 +111,6 @@ def format_compound_row(word: str, match: Chain) -> str:
             str((len(parts) + 1) // 2),
         )
     )
-
-
-def prepare_compound_detection(
-    opts: CompoundDetectionOptions,
-) -> CompoundPaths:
-    """Prepare output directories and return paths."""
-    out = opts.output_dir
-    summary_path = prepare_output_dir(out)
-    paths = CompoundPaths(
-        out=out,
-        words_path=out / "words.tsv",
-        summary_path=summary_path,
-        compounds_o_path=out / COMPOUNDS_O_FILENAME,
-        compounds_other_path=out / "deferred" / "compounds_other.tsv",
-    )
-    # Clean up existing files
-    (out / "compounds.tsv").unlink(missing_ok=True)
-    (out / "compounds_other.tsv").unlink(missing_ok=True)
-    return paths
 
 
 def load_morphology_data(
@@ -379,7 +358,7 @@ def detect_compounds(
     t0 = time.perf_counter()
     opts = options if options is not None else CompoundDetectionOptions()
 
-    paths = prepare_compound_detection(opts)
+    paths = CompoundPaths.prepare(opts)
     morph = load_morphology_data(opts)
     ordered = sorted(morph.words)
     configs = build_chain_configs(

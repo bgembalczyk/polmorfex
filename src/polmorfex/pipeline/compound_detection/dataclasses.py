@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Literal
 
 from polmorfex.core.constants import SAMPLE_MODULUS
+from polmorfex.core.io import prepare_output_dir
 from polmorfex.core.morphology import (
     INTERFIXES,
     O_INTERFIX,
@@ -13,6 +14,7 @@ from polmorfex.core.morphology import (
     split_suffix,
 )
 from polmorfex.core.paths import (
+    COMPOUNDS_O_FILENAME,
     DEFAULT_COMPOUNDS_DIR,
     DEFAULT_DERIVATIONAL_SEG_DIR,
     DEFAULT_SOURCES_DIR,
@@ -310,6 +312,23 @@ class CompoundPaths:
     summary_path: Path
     compounds_o_path: Path
     compounds_other_path: Path
+
+    @classmethod
+    def prepare(cls, opts: CompoundDetectionOptions) -> CompoundPaths:
+        """Prepare output directories and return paths."""
+        out = opts.output_dir
+        summary_path = prepare_output_dir(out)
+        paths = cls(
+            out=out,
+            words_path=out / "words.tsv",
+            summary_path=summary_path,
+            compounds_o_path=out / COMPOUNDS_O_FILENAME,
+            compounds_other_path=out / "deferred" / "compounds_other.tsv",
+        )
+        # Clean up existing files
+        (out / "compounds.tsv").unlink(missing_ok=True)
+        (out / "compounds_other.tsv").unlink(missing_ok=True)
+        return paths
 
 
 @dataclass(frozen=True, slots=True)

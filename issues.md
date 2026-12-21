@@ -2457,7 +2457,7 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-64 — `CompoundPaths`
 
-- [ ] Rozszerzyć klasę `CompoundPaths` w
+- [x] Rozszerzyć klasę `CompoundPaths` w
   `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
 
 - `prepare_compound_detection` (`functions.py:314`) tworzy
