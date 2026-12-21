@@ -581,9 +581,14 @@ KAIKKI_EN_REQUIRED_COLUMNS: tuple[str, ...] = (
 # Technical Wiktionary maintenance categories stripped from active
 # ``senses.categories.name`` cells in Stage 00b.
 KAIKKI_EN_ADMIN_CATEGORIES: tuple[str, ...] = (
+    "Pages using etymon with no ID",
     "Pages with 1 entry",
     "Pages with entries",
+    "Polish entries referencing missing etymons",
     "Polish entries with incorrect language header",
+    "Polish links with manual fragments",
+    "Polish links with redundant alt parameters",
+    "Polish links with redundant wikilinks",
 )
 # Columns that are always empty in Kaikki EN inflected-form entries
 # and omitted from the split ``inflected_forms`` table.

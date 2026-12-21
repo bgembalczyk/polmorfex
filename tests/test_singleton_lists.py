@@ -1661,14 +1661,25 @@ def test_stage00b_kaikki_en_strips_admin_categories(tmp_path: Path) -> None:
     sources = tmp_path / "sources"
     write_manifest(sources, "kaikki_enwiktionary")
     admin_cats = [
+        {"name": "Pages using etymon with no ID", "kind": "other"},
         {"name": "Pages with 1 entry", "kind": "other", "source": "w"},
         {"name": "Pages with entries", "kind": "other", "source": "w"},
+        {
+            "name": "Polish entries referencing missing etymons",
+            "kind": "other",
+        },
         {
             "name": "Polish entries with incorrect language header",
             "kind": "other",
             "source": "w+disamb",
             "_dis": "50 50",
         },
+        {"name": "Polish links with manual fragments", "kind": "other"},
+        {
+            "name": "Polish links with redundant alt parameters",
+            "kind": "other",
+        },
+        {"name": "Polish links with redundant wikilinks", "kind": "other"},
     ]
     records: list[dict[str, Any]] = [
         {
@@ -1740,9 +1751,14 @@ def test_stage00b_kaikki_en_strips_admin_categories(tmp_path: Path) -> None:
         assert skipped not in table["columns"]
     assert table[FILTERED_VALUES_KEY] == {
         "senses.categories.name": [
+            "Pages using etymon with no ID",
             "Pages with 1 entry",
             "Pages with entries",
+            "Polish entries referencing missing etymons",
             "Polish entries with incorrect language header",
+            "Polish links with manual fragments",
+            "Polish links with redundant alt parameters",
+            "Polish links with redundant wikilinks",
         ]
     }
     lines = (
