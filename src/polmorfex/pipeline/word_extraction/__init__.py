@@ -25,7 +25,6 @@ from polmorfex.pipeline.word_extraction.korba import (
     korba_documents,
 )
 from polmorfex.pipeline.word_extraction.native import (
-    cells,
     native_names,
     native_words,
     nkjp,
@@ -62,7 +61,6 @@ __all__ = [
     "WordTable",
     "ccpl",
     "cell_value",
-    "cells",
     "child_text",
     "children",
     "escape",

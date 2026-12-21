@@ -72,11 +72,16 @@ from polmorfex.pipeline.relations import dump as dump_relations
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
 
-    from polmorfex.pipeline.parsed_parquet import ArrowList, BatchReader
     from polmorfex.pipeline.relation_partition import PartitionedRelations
     from polmorfex.pipeline.relation_tables import WrittenRelationTables
     from polmorfex.pipeline.relations import Relations
-    from polmorfex.pipeline.types import Detail, Key, WorkerOutput
+    from polmorfex.pipeline.types import (
+        ArrowList,
+        BatchReader,
+        Detail,
+        Key,
+        WorkerOutput,
+    )
     from polmorfex.readers import Entry, EntryReader, RichRecord
 from polmorfex.pipeline.word_relations.constants import (
     WORKER_STATE,

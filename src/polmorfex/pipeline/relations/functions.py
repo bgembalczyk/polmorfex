@@ -36,8 +36,13 @@ from polmorfex.pipeline.parsed_sources import parsed_word_batch_inputs
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
-    from polmorfex.pipeline.parsed_parquet import ArrowList, BatchReader
-    from polmorfex.pipeline.types import Detail, Key, Outside
+    from polmorfex.pipeline.types import (
+        ArrowList,
+        BatchReader,
+        Detail,
+        Key,
+        Outside,
+    )
     from polmorfex.pipeline.word_relations import WordRelationsOptions
     from polmorfex.readers import Entry, EntryReader
     from polmorfex.readers.base.entry import Analysis, Relation

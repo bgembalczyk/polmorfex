@@ -2,7 +2,7 @@
 
 from polmorfex.pipeline import ccpl_table, lifted_tables
 from polmorfex.pipeline.source_words.constants import PARTITIONS
-from polmorfex.pipeline.source_words.reshape import Reshape, lifted
+from polmorfex.pipeline.source_words.reshape import Reshape
 from polmorfex.pipeline.token_rows import TokenRows
 
 TOKEN_ROWS = {
@@ -20,7 +20,9 @@ RESHAPED = {
         ccpl_table.TOKEN_ROWS,
     ),
     **{
-        source: lifted(source, TOKEN_ROWS.get(source), PARTITIONS.get(source))
+        source: Reshape.lifted(
+            source, TOKEN_ROWS.get(source), PARTITIONS.get(source)
+        )
         for source in lifted_tables.LIFTS
     },
 }

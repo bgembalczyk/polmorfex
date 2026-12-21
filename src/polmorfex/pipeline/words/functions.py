@@ -64,8 +64,7 @@ if TYPE_CHECKING:
 
     import pyarrow as pa
 
-    from polmorfex.pipeline.parsed_parquet import BatchReader
-    from polmorfex.pipeline.types import Counts, Facts, Removed
+    from polmorfex.pipeline.types import BatchReader, Counts, Facts, Removed
     from polmorfex.readers import Entry, EntryReader
     from polmorfex.readers.base.entry import Analysis
 

@@ -1678,10 +1678,17 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-31 — `OutputTables`
 
-- [ ] Rozszerzyć klasę `OutputTables` w
+- [x] Rozszerzyć klasę `OutputTables` w
   `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py`.
 
 Zależności — REF-32.
+
+Wykonano 2026-12-21. Fabryka `open_tables` przeniesiona jako
+`OutputTables.open` (classmethod), wywoływana w `segment_inflections`;
+z `inflection_summary` wydzielono metody `summary_tables`,
+`summary_deferred` i `summary_linguistic`, zachowując kolejność tabel
+i kluczy. Weryfikacja: `ruff check`, `ruff format`,
+`mypy --strict src tests`, `pytest` (396 passed) — bez błędów.
 
 - `functions.py:665` (`open_tables`) otwiera siedem writerów w
   `ExitStack`. Przenieść fabrykę jako `OutputTables.open`.
@@ -1871,8 +1878,9 @@ Analiza (stan `HEAD` po `1522e9d`):
 
 ### REF-35 — `BoundaryAcc`
 
-- [ ] Rozszerzyć klasę `BoundaryAcc` w
+- [x] Rozszerzyć klasę `BoundaryAcc` w
   `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
+  (`BoundaryAcc.expand`; `expand_boundary_state` deleguje do metody.)
 
 - `expand_boundary_state` (`functions.py:114`) dopisuje
   granice do czterech kolekcji akumulatora, odczytując indeks.
@@ -2026,7 +2034,7 @@ Weryfikacja — `test_words.py`, `test_public_projection.py`, oba silniki agrega
 
 ### REF-43 — `SourceFile`
 
-- [ ] Rozszerzyć klasę `SourceFile` w
+- [x] Rozszerzyć klasę `SourceFile` w
   `src/polmorfex/sources/dataclasses.py`.
 
 - `manifest.py:54`, `parse_file_entry` → fabryka
@@ -2043,7 +2051,7 @@ Weryfikacja — `test_sources.py`, `test_source_registry.py`, `test_word_readers
 
 ### REF-44 — `SourceInput`
 
-- [ ] Rozszerzyć klasę `SourceInput` w
+- [x] Rozszerzyć klasę `SourceInput` w
   `src/polmorfex/readers/lexical/source_input/source_input.py`.
 
 Zależności — REF-90.
@@ -2062,7 +2070,7 @@ Weryfikacja — `test_word_readers.py`, `test_korba_layers.py`.
 
 ### REF-45 — `RawSource`
 
-- [ ] Rozszerzyć klasę `RawSource` w
+- [x] Rozszerzyć klasę `RawSource` w
   `src/polmorfex/pipeline/word_extraction/raw_source.py`.
 
 Zależności — REF-91.
@@ -2148,10 +2156,20 @@ Weryfikacja — `test_cli.py`, `test_run_manifest.py`, `test_stage_boundaries.py
 
 ### REF-50 — `InflectionInputs`
 
-- [ ] Rozszerzyć klasę `InflectionInputs` w
+- [x] Rozszerzyć klasę `InflectionInputs` w
   `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py`.
 
 Zależności — REF-31.
+
+Wykonano 2026-12-21. `load_inflection_inputs` przeniesiona jako
+`InflectionInputs.load` (classmethod z lokalnym importem funkcji
+etapu); sekcja `upstream_stage` z `inflection_summary` wydzielona
+do `InflectionInputs.upstream_summary(infl_path)` razem z odciskiem
+SHA-256 i licznikami par (w tym osobne pary cytowania nazw własnych).
+Wywołania w `segment_inflections` i podsumowaniu zaktualizowane,
+eksport `load_inflection_inputs` usunięty. Weryfikacja: `ruff check`,
+`ruff format`, `mypy --strict src tests`, `pytest` (396 passed) —
+bez błędów.
 
 - `load_inflection_inputs` (`functions.py:719`) ładuje Stage 02,
   paradygmaty, aktywne słowa i pary cytowania do 10 pól.
@@ -2166,10 +2184,23 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-51 — `BuildCounters`
 
-- [ ] Rozszerzyć klasę `BuildCounters` w
+- [x] Rozszerzyć klasę `BuildCounters` w
   `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py`.
 
 Zależności — REF-50.
+
+Wykonano 2026-12-21. `record_clean_counters` i `write_count_tables`
+przeniesione jako metody `BuildCounters` obok `record_morph`
+(z zachowaniem masek źródeł, liczników i próbek wszystkich czterech
+tabel zliczeń); sekcja `stats` z `inflection_summary` wydzielona do
+`BuildCounters.stats_summary(tables)` (14 pozycji w dotychczasowej
+kolejności, w tym zagnieżdżone posortowane liczniki; liczby wierszy
+z obiektu tabel), a posortowane powody lingwistyczne do
+`BuildCounters.linguistic_reasons()`. Wywołania w `record_segmentation`,
+`segment_inflections` i `inflection_summary` podpięte do metod
+(także dla nazw własnych), eksporty starych funkcji usunięte.
+Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+`pytest` (396 passed) — bez błędów.
 
 - `record_clean_counters` (`functions.py:485`) i
   `write_count_tables` (838) → metody obok `record_morph`.
@@ -2187,7 +2218,7 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-52 — `ProcessingContext`
 
-- [ ] Rozszerzyć klasę `ProcessingContext` w
+- [x] Rozszerzyć klasę `ProcessingContext` w
   `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py`.
 
 Zależności — REF-51, REF-50, REF-31.
@@ -2217,8 +2248,9 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-53 — `InflectionalSegmentationResult`
 
-- [ ] Rozszerzyć klasę `InflectionalSegmentationResult` w
-  `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py`.
+- [x] Rozszerzyć klasę `InflectionalSegmentationResult` w
+  `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py`
+  (`from_run`; `inflection_result` pozostaje delegujący).
 
 Zależności — REF-52.
 
@@ -2369,8 +2401,10 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-61 — `Boundaries`
 
-- [ ] Rozszerzyć klasę `Boundaries` w
+- [x] Rozszerzyć klasę `Boundaries` w
   `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
+  (`Boundaries.valid_chain_end`, `Boundaries.interfix_allowed`;
+  wyszukiwanie łańcucha korzysta z metod.)
 
 Zależności — REF-35.
 
@@ -2386,8 +2420,9 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-62 — `WordIndex`
 
-- [ ] Rozszerzyć klasę `WordIndex` w
+- [x] Rozszerzyć klasę `WordIndex` w
   `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
+  (`WordIndex.boundaries_for`; skanowanie słów korzysta z metody.)
 
 Zależności — REF-35, REF-61.
 
@@ -2403,7 +2438,7 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-63 — `ChainConfig`
 
-- [ ] Rozszerzyć klasę `ChainConfig` w
+- [x] Rozszerzyć klasę `ChainConfig` w
   `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
 
 Zależności — REF-61.
@@ -2422,7 +2457,7 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-64 — `CompoundPaths`
 
-- [ ] Rozszerzyć klasę `CompoundPaths` w
+- [x] Rozszerzyć klasę `CompoundPaths` w
   `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
 
 - `prepare_compound_detection` (`functions.py:314`) tworzy
@@ -2436,8 +2471,10 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-65 — `CompoundRows`
 
-- [ ] Rozszerzyć klasę `CompoundRows` w
+- [x] Rozszerzyć klasę `CompoundRows` w
   `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
+  (`CompoundRows.counts` i `CompoundRows.write_tables`; zapis
+  dwóch tabel i zliczanie korzystają z metod.)
 
 Zależności — REF-64.
 
@@ -2886,7 +2923,7 @@ Weryfikacja — `test_words.py`, `test_public_projection.py`, oba silniki agrega
 
 ### REF-90 — `SourceManifest`
 
-- [ ] Rozszerzyć klasę `SourceManifest` w
+- [x] Rozszerzyć klasę `SourceManifest` w
   `src/polmorfex/sources/dataclasses.py`.
 
 Zależności — REF-43.
@@ -2909,7 +2946,7 @@ Weryfikacja — `test_sources.py`, `test_source_registry.py`, `test_word_readers
 
 ### REF-91 — `Record`
 
-- [ ] Rozszerzyć klasę `Record` w
+- [x] Rozszerzyć klasę `Record` w
   `src/polmorfex/pipeline/word_extraction/dataclasses.py`.
 
 - `cells` (249) → `Record.values_for(columns)`
@@ -2920,14 +2957,27 @@ Weryfikacja — `test_sources.py`, `test_source_registry.py`, `test_word_readers
   Specyficzne dla źródeł funkcje CCPL/KORBA pozostają
   w adapterach.
 
+(Wykonano 2026-12-21: `Record.values_for(columns)` oraz
+fabryka `Record.read(path, file, table, summary)` delegująca
+do `read_raw_records`; `RawSource.records` i
+`source_words.table_rows` korzystają z fabryki, funkcja
+`cells` z `native.py` usunięta, a jej wywołania przepięte
+na metodę.)
+
 Numery linii w tym wpisie pochodzą sprzed podziału REF-95..REF-133; po nim szukać funkcji po nazwie.
 
 Weryfikacja — `test_source_words.py`, `test_token_rows.py`, `test_korba_layers.py`, `test_parsed_sources.py`; identyczne 00b i 00c.
 
 ### REF-92 — `Reshape`
 
-- [ ] Rozszerzyć klasę `Reshape` w
+- [x] Rozszerzyć klasę `Reshape` w
   `src/polmorfex/pipeline/source_words/reshape.py`.
+  (Wykonano 2026-12-21: `lifted` stało się fabryką
+  `Reshape.lifted`; obliczanie kolumn/opisu (`export_columns`,
+  `describe`) i przekształcanie rekordów (`rows_for`) przeniesione
+  do metod klasy; splitter tworzy się raz na tabelę w `table_rows`,
+  stan splittera i klucz próbki bez zmian; `export_table` i
+  `export_source` nadal zarządzają zapisem.)
 
 Zależności — REF-45.
 
@@ -3857,8 +3907,16 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-129 — `parsed_parquet.py` → pakiet `parsed_parquet/`
 
-- [ ] Zamienić `src/polmorfex/pipeline/parsed_parquet.py` w pakiet `src/polmorfex/pipeline/parsed_parquet/` bez
+- [x] Zamienić `src/polmorfex/pipeline/parsed_parquet.py` w pakiet `src/polmorfex/pipeline/parsed_parquet/` bez
   dzielenia treści (jak REF-14a).
+  (Wykonano 2026-12-21: `git mv` do `parsed_parquet/functions.py` bez zmian
+  kodu, konwencjonalny docstring modułu; `__init__.py` z przeniesionym
+  docstringiem i re-eksportem wszystkich 30 publicznych nazw z `__all__`
+  (tylko nazwy własne pakietu); `CODE_GROUPS`: `"parsed_parquet.py"` →
+  `"parsed_parquet"` w grupach 00c, 01, 02 oraz 04 (wpis był też w 04);
+  `test_parsed_sources.py` łata teraz `ROW_GROUP_SIZE` na module
+  `parsed_parquet.functions`, gdzie `write_parquet` go czyta; importery
+  bez zmian; ruff, mypy --strict (263 plików) i 379 testów czyste.)
 
 - Utworzyć `parsed_parquet/functions.py` z całą dotychczasową treścią pliku
   (bez zmian kodu) oraz `parsed_parquet/__init__.py`, który re-eksportuje
@@ -3878,8 +3936,18 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-130 — `parsed_parquet/constants.py`
 
-- [ ] Wydzielić stałe i schemat Arrow (`parsed_parquet.py:23-56`) do
+- [x] Wydzielić stałe i schemat Arrow (`parsed_parquet.py:23-56`) do
   `src/polmorfex/pipeline/parsed_parquet/constants.py`.
+  (Wykonano 2026-12-21: przeniesione `PARQUET_FILENAME`, `KEY_COLUMNS`,
+  `PROVENANCE`, `ROW_GROUP_SIZE`, `READ_BATCH_SIZE`, `LINK`, `INFLECTION`,
+  `FIELD_TYPES`, `SCHEMA`, `EMPTY_ENTRY` oraz `HINTS`/`NESTED` wymagane do
+  zbudowania `SCHEMA`; schemat bajt w bajt. `ArrowList` do
+  `pipeline/types.py` (z runtime `import pyarrow`), z re-eksportu pakietu
+  usunięty. `functions.py` importuje stałe z `constants`, więc test
+  nadal łata `functions.ROW_GROUP_SIZE` i `write_parquet` czyta binding z
+  tego modułu; `parsed_sources/constants.py` bez zmian. `__init__.py`
+  re-eksportuje stałe z `constants`. Ruff, mypy --strict (264 plików) i
+  379 testów czyste; `polmorfex --help` działa.)
 
 Zależności — REF-129.
 
@@ -3900,7 +3968,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-131 — `parsed_parquet/reading.py`
 
-- [ ] Wydzielić czytanie (`parsed_parquet.py:125-223`) do
+- [x] Wydzielić czytanie (`parsed_parquet.py:125-223`) do
   `src/polmorfex/pipeline/parsed_parquet/reading.py`.
 
 Zależności — REF-130.
@@ -3919,7 +3987,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-132 — `readers/lexical/source_input.py` → pakiet `source_input/`
 
-- [ ] Zamienić `src/polmorfex/readers/lexical/source_input.py` w pakiet `src/polmorfex/readers/lexical/source_input/` bez
+- [x] Zamienić `src/polmorfex/readers/lexical/source_input.py` w pakiet `src/polmorfex/readers/lexical/source_input/` bez
   dzielenia treści (jak REF-14a).
 
 - Utworzyć `source_input/functions.py` z całą dotychczasową treścią pliku
@@ -3940,7 +4008,7 @@ Weryfikacja — `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `p
 
 ### REF-133 — `source_input/source_input.py` (`SourceInput`)
 
-- [ ] Wydzielić klasę `SourceInput` (`source_input.py:38-87`) do
+- [x] Wydzielić klasę `SourceInput` (`source_input.py:38-87`) do
   `src/polmorfex/readers/lexical/source_input/source_input.py`.
 
 Zależności — REF-132.

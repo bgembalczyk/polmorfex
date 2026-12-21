@@ -4,21 +4,17 @@ import heapq
 import time
 from collections import Counter, defaultdict
 from contextlib import ExitStack
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING
 
 from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io import (
-    SampledTsvWriter,
     TsvSampling,
     atomic_stage,
-    manifest_sha256,
     prepare_output_dir,
     read_columns,
     read_key_value_map,
     read_tsv_header,
-    sample_path_of,
     source_columns,
-    write_count_table,
     write_summary_yaml,
     write_tsv_summary,
 )
@@ -31,29 +27,17 @@ from polmorfex.core.morphology import (
     render_cuts,
 )
 from polmorfex.core.paths import (
-    ADVERB_SEGMENTATIONS_FILENAME,
     COMPOUNDS_O_FILENAME,
     DERIV_RELATION_FILES,
     DERIV_SEGMENTATION_FILES,
     IDENTITY_FORMS_FILENAME,
-    INFLECTION_SEGMENTATIONS_FILENAME,
-    INFLECTIONAL_SEG_DIRNAME,
     INFLECTIONS_FILENAME,
     PREFIX_SEGMENTATIONS_FILENAME,
     PREFIX_SUFFIX_SEGMENTATIONS_FILENAME,
-    PREFIXES_FILENAME,
-    PROPAGATED_SEGMENTATIONS_FILENAME,
-    PROPER_INFLECTION_SEGMENTATIONS_FILENAME,
-    PROPER_NAME_INFLECTIONS_FILENAME,
-    STEMS_FILENAME,
     SUFFIX_SEGMENTATIONS_FILENAME,
-    TYPED_SEGMENTS_FILENAME,
-    UNINFLECTED_WORDS_FILENAME,
 )
-from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import (
     INFLECTION_SOURCES,
-    format_sources,
     mask_from_csv,
     mask_from_flags,
     public_source_mask,
@@ -65,10 +49,7 @@ from polmorfex.pipeline.morph_stats import (
     build_lemma_spans,
     clip_spans,
 )
-from polmorfex.pipeline.typed_segments import (
-    TypedSegmentRow,
-    TypedSegmentsWriter,
-)
+from polmorfex.pipeline.typed_segments import TypedSegmentRow
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
@@ -79,16 +60,10 @@ if TYPE_CHECKING:
         VerbBuckets,
     )
 from polmorfex.pipeline.inflectional_segmentation.constants import (
-    ADV_COLUMNS,
-    ALT_COLUMNS,
-    INFL_COLUMNS,
     MAX_CLITIC_LEN,
     MAX_PREFIX_LEN,
     MIN_INFINITIVE_LEN,
     MIN_TAG_PARTS,
-    NON_ALPHA_COLUMNS,
-    PROP_COLUMNS,
-    UNINFLECTED_COLUMNS,
     URL_COLUMNS,
 )
 from polmorfex.pipeline.inflectional_segmentation.dataclasses import (
@@ -560,56 +535,6 @@ def render_propagated(
     return render_cuts(word, combined_cuts)
 
 
-def write_propagated(
-    pair: tuple[str, str],
-    parts: tuple[str, str, str, str, tuple[str, ...]],
-    sources: int,
-    ctx: ProcessingContext,
-) -> None:
-    """Write the row of ``pair`` with the cuts of its lemma."""
-    word, lemma = pair
-    lemma_cuts = ctx.base_cuts.get(lemma)
-    if not lemma_cuts:
-        return
-    ctx.tables.propagated.write(
-        (
-            word,
-            lemma,
-            render_cuts(lemma, lemma_cuts),
-            render_propagated(word, parts, lemma_cuts),
-        ),
-        sources=sources,
-        sampled=in_canary_sample(word, ctx.opts.propagated_sample_modulus),
-    )
-
-
-def record_clean_counters(
-    pair: tuple[str, str],
-    parts: tuple[str, str, str, str, tuple[str, ...]],
-    counters: BuildCounters,
-    sources: int,
-) -> None:
-    """Count the parts of a cleanly segmented pair."""
-    word, lemma = pair
-    prefix, stem, separator, ending, clitics = parts
-    if word == lemma:
-        counters.citation += 1
-    if prefix:
-        counters.prefixed += 1
-        counters.record_morph("prefixes", prefix, sources)
-    if separator:
-        counters.separated += 1
-        counters.separators[separator] += 1
-    if clitics:
-        counters.clitic_rows += 1
-        for clitic in clitics:
-            counters.record_morph("clitics", clitic, sources)
-    if not ending:
-        counters.zero_ending += 1
-    counters.record_morph("stems", stem, sources)
-    counters.record_morph("endings", ending, sources)
-
-
 def classify_propagated_source(
     clipped: list[MorphPiece],
     lemma: str,
@@ -688,52 +613,6 @@ def build_inflection_typed_row(
         has_infl_prefix=bool(prefix),
         segments=tuple(pieces),
     )
-
-
-def record_segmentation(
-    pair: tuple[str, str],
-    all_parts: tuple[str, str, str, str, tuple[str, ...]],
-    sources: int,
-    ctx: ProcessingContext,
-    is_proper: Literal[True, False],
-) -> None:
-    """Record a segmented pair to the appropriate table and counters."""
-    word, lemma = pair
-    prefix, stem, separator, ending, clitics = all_parts
-    morphs = join_morphs((prefix, stem, separator, ending, *clitics))
-    target_table = (
-        ctx.tables.proper_segmentations
-        if is_proper
-        else ctx.tables.segmentations
-    )
-    modulus = (
-        ctx.opts.proper_sample_modulus
-        if is_proper
-        else ctx.opts.segmentation_sample_modulus
-    )
-    target_table.write(
-        (
-            word,
-            lemma,
-            prefix,
-            stem,
-            separator,
-            ending,
-            join_morphs(clitics),
-            morphs,
-        ),
-        sampled=in_canary_sample(word, modulus),
-        sources=sources,
-    )
-    record_clean_counters(pair, all_parts, ctx.counters, sources)
-    if not is_proper:
-        write_propagated(pair, all_parts, sources, ctx)
-    if ctx.tables.typed_segments is not None:
-        ctx.tables.typed_segments.write(
-            build_inflection_typed_row(
-                pair, all_parts, sources, ctx, is_proper=bool(is_proper)
-            )
-        )
 
 
 def classify_pair(
@@ -837,167 +716,6 @@ def rules_from_context(ctx: ProcessingContext) -> InflectionRules:
     )
 
 
-def process_pair(
-    pair: tuple[str, str],
-    sources: int,
-    ctx: ProcessingContext,
-    *,
-    is_proper: bool = False,
-    rules: InflectionRules | None = None,
-) -> None:
-    """Segment one word-lemma pair and write its rows."""
-    word, lemma = pair
-    opts = ctx.opts
-    decision = classify_pair(
-        pair,
-        rules_from_context(ctx) if rules is None else rules,
-        min_stem_length=opts.min_stem_length,
-        is_proper=is_proper,
-    )
-    if decision.kind in {"short_stem", "stem_alternation"}:
-        ctx.counters.linguistic[decision.kind] += 1
-        ctx.tables.alternations.write(
-            (word, lemma, decision.stem, decision.kind),
-            sources=sources,
-            sampled=in_canary_sample(word, opts.alternation_sample_modulus),
-        )
-        return
-    if decision.kind == "url":
-        ctx.counters.removed_urls.append(
-            f"{word}\t{lemma}\t{format_sources(sources)}"
-        )
-        return
-    if decision.kind == "non_alpha":
-        ctx.tables.non_alpha.write(
-            (word, lemma, decision.prefix, decision.stem, decision.ending),
-            sources=sources,
-            sampled=in_canary_sample(word, opts.non_alpha_sample_modulus),
-        )
-        return
-
-    all_parts = (
-        decision.prefix,
-        decision.stem,
-        decision.separator,
-        decision.ending,
-        decision.clitics,
-    )
-    record_segmentation(pair, all_parts, sources, ctx, is_proper)
-
-
-def process_uninflected_identities(
-    identities: dict[str, str],
-    identity_sources: dict[tuple[str, ...], int],
-    active_words: set[str],
-    adj_by_stem: dict[str, str],
-    ctx: ProcessingContext,
-) -> None:
-    """Write the identity forms that never inflect."""
-    opts = ctx.opts
-    rules = rules_from_context(ctx)
-    for word, pos in sorted(identities.items()):
-        if word in active_words or pos == "proper":
-            continue
-        sources = identity_sources.get((word,), 0)
-        decision = classify_identity(
-            word,
-            pos,
-            adj_by_stem,
-            rules,
-            min_adverb_stem_length=opts.min_adverb_stem_length,
-        )
-        if decision.kind == "adverb":
-            morphs = join_morphs(
-                (decision.prefix, decision.stem, decision.suffix)
-            )
-            ctx.tables.adverbs.write(
-                (
-                    word,
-                    decision.base_adj,
-                    decision.prefix,
-                    decision.stem,
-                    decision.suffix,
-                    morphs,
-                    decision.propagated,
-                ),
-                sources=sources,
-                sampled=in_canary_sample(word, opts.adverb_sample_modulus),
-            )
-            if ctx.tables.typed_segments is not None:
-                adv_pieces: list[MorphPiece] = []
-                if decision.prefix:
-                    adv_pieces.append(
-                        MorphPiece(
-                            morph=decision.prefix,
-                            role="prefix",
-                            origin="inflectional",
-                        )
-                    )
-                spans = ctx.lemma_spans.get(decision.base_adj)
-                if spans is not None:
-                    clipped = clip_spans(decision.stem, spans, propagated=True)
-                    adv_source = (
-                        "03d_adverb_propagated"
-                        if len(clipped) > 1
-                        else "03d_adverb"
-                    )
-                    adv_pieces.extend(clipped)
-                else:
-                    adv_pieces.append(
-                        MorphPiece(morph=decision.stem, role="stem")
-                    )
-                    adv_source = "03d_adverb"
-                adv_pieces.append(
-                    MorphPiece(
-                        morph=decision.suffix,
-                        role="suffix",
-                        origin="adverbial",
-                        canonical=decision.suffix,
-                    )
-                )
-                freq, tags = ctx.identity_rich.get(word, (0, ""))
-                ctx.tables.typed_segments.write(
-                    TypedSegmentRow(
-                        word=word,
-                        base_lemma=decision.base_adj,
-                        analysis_source=adv_source,
-                        is_citation=False,
-                        proper=False,
-                        pos=pos or "R",
-                        source_mask=sources,
-                        nkjp1m_freq=freq,
-                        tags=tags,
-                        zero_ending=False,
-                        has_infl_prefix=bool(decision.prefix),
-                        segments=tuple(adv_pieces),
-                    )
-                )
-            continue
-        ctx.tables.uninflected.write(
-            (word, decision.pos),
-            sources=sources,
-            sampled=in_canary_sample(word, opts.uninflected_sample_modulus),
-        )
-        if ctx.tables.typed_segments is not None:
-            freq, tags = ctx.identity_rich.get(word, (0, ""))
-            ctx.tables.typed_segments.write(
-                TypedSegmentRow(
-                    word=word,
-                    base_lemma=word,
-                    analysis_source="03d_uninflected",
-                    is_citation=True,
-                    proper=False,
-                    pos="" if decision.pos == EMPTY_CELL else decision.pos,
-                    source_mask=sources,
-                    nkjp1m_freq=freq,
-                    tags=tags,
-                    zero_ending=False,
-                    has_infl_prefix=False,
-                    segments=(MorphPiece(morph=word, role="stem"),),
-                )
-            )
-
-
 def load_lemma_spans(
     derivations_seg_dir: Path,
     compounds_dir: Path,
@@ -1047,42 +765,6 @@ def load_lemma_spans(
     return spans, set(compounds)
 
 
-def open_tables(
-    stack: ExitStack,
-    out: Path,
-    public_sources: int,
-) -> OutputTables:
-    """Open the output tables of the stage in ``stack``."""
-
-    def table(
-        name: str, columns: list[str], subdir: str = ""
-    ) -> SampledTsvWriter:
-        directory = out / subdir
-        return SampledTsvWriter(
-            stack,
-            (directory / name, sample_path_of(directory / name)),
-            columns,
-            public_sources=public_sources,
-        )
-
-    typed_writer = TypedSegmentsWriter(out / TYPED_SEGMENTS_FILENAME)
-    stack.callback(typed_writer.close)
-    return OutputTables(
-        segmentations=table(INFLECTION_SEGMENTATIONS_FILENAME, INFL_COLUMNS),
-        proper_segmentations=table(
-            PROPER_INFLECTION_SEGMENTATIONS_FILENAME, INFL_COLUMNS
-        ),
-        propagated=table(PROPAGATED_SEGMENTATIONS_FILENAME, PROP_COLUMNS),
-        adverbs=table(ADVERB_SEGMENTATIONS_FILENAME, ADV_COLUMNS),
-        uninflected=table(UNINFLECTED_WORDS_FILENAME, UNINFLECTED_COLUMNS),
-        non_alpha=table(
-            "non_alphabetic_endings.tsv", NON_ALPHA_COLUMNS, "deferred"
-        ),
-        alternations=table("alternations.tsv", ALT_COLUMNS, "linguistic"),
-        typed_segments=typed_writer,
-    )
-
-
 def group_paradigms(pairs: Iterable[tuple[str, str]]) -> dict[str, set[str]]:
     """Group the words of ``pairs`` by their lemma."""
     paradigms: defaultdict[str, set[str]] = defaultdict(set)
@@ -1101,61 +783,6 @@ def description() -> str:
         "peeling (+by, +m, +ś, +em, +eś, +śmy, +ście), orthographic "
         "separator handling (hyphen/apostrophe), propagation of Stage "
         "03b/03c cuts, and deadjectival adverb segmentation."
-    )
-
-
-def load_inflection_inputs(
-    opts: InflectionalSegmentationOptions,
-) -> InflectionInputs:
-    """Load the Stage 02 inputs and build the citation pairs."""
-    relations = opts.word_relations_dir
-    pairs, tags_by_pair, pair_meta = load_tagged_pairs_with_meta(
-        relations / INFLECTIONS_FILENAME
-    )
-    proper_pairs, _, proper_pair_meta = load_tagged_pairs_with_meta(
-        relations / PROPER_NAME_INFLECTIONS_FILENAME,
-        include_tags=False,
-    )
-
-    paradigms: defaultdict[str, set[str]] = defaultdict(set)
-    active_words = load_active_deriv_words(relations)
-    for word, lemma, _ in pairs:
-        paradigms[lemma].add(word)
-        active_words.add(word)
-        active_words.add(lemma)
-    proper_paradigms = group_paradigms(
-        (w, lemma) for w, lemma, _ in proper_pairs
-    )
-
-    identity_pos, identity_sources, identity_rich = load_identity_forms(
-        relations
-    )
-    citation_pairs = [
-        (word, word, identity_sources.get((word,), 0))
-        for word in sorted(identity_pos)
-        if word in paradigms
-    ]
-    proper_citation_pairs = [
-        (word, word, identity_sources.get((word,), 0))
-        for word, pos in sorted(identity_pos.items())
-        if pos == "proper"
-        and word in proper_paradigms
-        and word not in paradigms
-    ]
-    return InflectionInputs(
-        pairs=pairs,
-        tags_by_pair=tags_by_pair,
-        proper_pairs=proper_pairs,
-        paradigms=paradigms,
-        proper_paradigms=proper_paradigms,
-        active_words=active_words,
-        identity_pos=identity_pos,
-        identity_sources=identity_sources,
-        citation_pairs=citation_pairs,
-        proper_citation_pairs=proper_citation_pairs,
-        pair_meta=pair_meta,
-        proper_pair_meta=proper_pair_meta,
-        identity_rich=identity_rich,
     )
 
 
@@ -1192,60 +819,6 @@ def discover_inflection_rules(
     return rules, proper_rules
 
 
-def build_contexts(
-    inputs: InflectionInputs,
-    opts: InflectionalSegmentationOptions,
-    tables: OutputTables,
-    counters: BuildCounters,
-) -> tuple[
-    ProcessingContext,
-    ProcessingContext,
-    tuple[str, ...],
-    tuple[str, ...],
-    tuple[str, ...],
-]:
-    """Build both contexts and the data used by the summary."""
-    base_cuts = load_base_cuts(opts.derivations_seg_dir, opts.compounds_dir)
-    lemma_spans, compounds = load_lemma_spans(
-        opts.derivations_seg_dir, opts.compounds_dir
-    )
-    rules, proper_rules = discover_inflection_rules(inputs, opts, base_cuts)
-    inputs.tags_by_pair.clear()
-    inputs.paradigms.clear()
-    inputs.proper_paradigms.clear()
-    ctx = ProcessingContext(
-        stems_by_lemma=rules.stems_by_lemma,
-        prefixes=rules.prefixes,
-        cond_clitics=rules.cond_clitics,
-        person_clitics=rules.person_clitics,
-        verb_buckets=rules.verb_buckets,
-        base_cuts=rules.base_cuts,
-        tables=tables,
-        counters=counters,
-        opts=opts,
-        lemma_spans=lemma_spans,
-        compounds=compounds,
-        pair_meta=inputs.pair_meta,
-        identity_rich=inputs.identity_rich,
-        identity_pos=inputs.identity_pos,
-    )
-    proper_ctx = ProcessingContext.for_proper_names(
-        stems_by_lemma=proper_rules.stems_by_lemma,
-        tables=tables,
-        counters=counters,
-        opts=opts,
-    )
-    proper_ctx.pair_meta = inputs.proper_pair_meta
-    proper_ctx.identity_rich = inputs.identity_rich
-    return (
-        ctx,
-        proper_ctx,
-        rules.prefixes,
-        rules.cond_clitics,
-        rules.person_clitics,
-    )
-
-
 def iter_sorted_pairs(
     pairs: Sequence[tuple[str, str, int]],
     citations: Sequence[tuple[str, str, int]],
@@ -1258,157 +831,6 @@ def iter_sorted_pairs(
         yield from sorted((*pairs, *citations))
 
 
-def process_all(
-    inputs: InflectionInputs,
-    ctx: ProcessingContext,
-    proper_ctx: ProcessingContext,
-) -> None:
-    """Run the three processing loops of the stage."""
-    rules = rules_from_context(ctx)
-    for word, lemma, mask in iter_sorted_pairs(
-        inputs.pairs, inputs.citation_pairs
-    ):
-        process_pair((word, lemma), mask, ctx, is_proper=False, rules=rules)
-    if ctx.tables.typed_segments is not None:
-        ctx.tables.typed_segments.mark_stream_boundary()
-    proper_rules = rules_from_context(proper_ctx)
-    for word, lemma, mask in iter_sorted_pairs(
-        inputs.proper_pairs, inputs.proper_citation_pairs
-    ):
-        process_pair(
-            (word, lemma),
-            mask,
-            proper_ctx,
-            is_proper=True,
-            rules=proper_rules,
-        )
-    if ctx.tables.typed_segments is not None:
-        ctx.tables.typed_segments.mark_stream_boundary()
-    adj_by_stem = build_adj_stem_map(ctx.stems_by_lemma, inputs.identity_pos)
-    process_uninflected_identities(
-        inputs.identity_pos,
-        inputs.identity_sources,
-        inputs.active_words,
-        adj_by_stem,
-        ctx,
-    )
-
-
-def write_count_tables(
-    out: Path,
-    counters: BuildCounters,
-    public_sources: int,
-    opts: InflectionalSegmentationOptions,
-) -> dict[str, dict[str, object]]:
-    """Write the prefix, clitic, ending, and stem count tables."""
-    sampling = TsvSampling(public_sources, opts.uninflected_sample_modulus)
-    tables = (
-        (
-            PREFIXES_FILENAME,
-            "prefixes",
-            counters.prefixes,
-            counters.morph_sources["prefixes"],
-        ),
-        (
-            "clitics.tsv",
-            "clitics",
-            counters.clitics,
-            counters.morph_sources["clitics"],
-        ),
-        (
-            "endings.tsv",
-            "endings",
-            counters.endings,
-            counters.morph_sources["endings"],
-        ),
-        (
-            STEMS_FILENAME,
-            "stems",
-            counters.stems,
-            counters.morph_sources["stems"],
-        ),
-    )
-    summaries: dict[str, dict[str, object]] = {}
-    for filename, key, counts, sources in tables:
-        summaries[key] = write_count_table(
-            out, out / filename, counts, sources, sampling
-        )
-    return summaries
-
-
-def inflection_summary(  # noqa: PLR0913
-    *,
-    out: Path,
-    infl_path: Path,
-    inputs: InflectionInputs,
-    prefixes: tuple[str, ...],
-    cond_clitics: tuple[str, ...],
-    person_clitics: tuple[str, ...],
-    tables: OutputTables,
-    counters: BuildCounters,
-    count_summaries: dict[str, dict[str, object]],
-    removed_urls_summary: dict[str, object],
-) -> dict[str, object]:
-    """Build the ``SUMMARY.yaml`` mapping of the stage."""
-    return {
-        "stage": INFLECTIONAL_SEG_DIRNAME,
-        "description": description(),
-        "upstream_stage": {
-            "stage": "02_word_relations",
-            "file": str(infl_path),
-            "inflection_rows": len(inputs.pairs),
-            "proper_inflection_rows": len(inputs.proper_pairs),
-            "citation_rows": len(inputs.citation_pairs),
-            "proper_citation_rows": len(inputs.proper_citation_pairs),
-            "sha256": manifest_sha256(infl_path),
-        },
-        "discovered_prefixes": list(prefixes),
-        "discovered_clitics": {
-            "conditional": list(cond_clitics),
-            "personal": list(person_clitics),
-        },
-        "stats": {
-            "clean_rows": tables.segmentations.rows,
-            "proper_clean_rows": tables.proper_segmentations.rows,
-            "citation_rows": counters.citation,
-            "prefixed_rows": counters.prefixed,
-            "separated_rows": counters.separated,
-            "separators": dict(sorted(counters.separators.items())),
-            "clitic_rows": counters.clitic_rows,
-            "clitics": dict(sorted(counters.clitics.items())),
-            "zero_ending_rows": counters.zero_ending,
-            "propagated_rows": tables.propagated.rows,
-            "adverb_rows": tables.adverbs.rows,
-            "uninflected_rows": tables.uninflected.rows,
-            "unique_stems": len(counters.stems),
-            "unique_endings": len(counters.endings),
-        },
-        "tables": {
-            "inflection_segmentations": tables.segmentations.summary(out),
-            "proper_inflection_segmentations": (
-                tables.proper_segmentations.summary(out)
-            ),
-            "propagated_segmentations": tables.propagated.summary(out),
-            "adverb_segmentations": tables.adverbs.summary(out),
-            "uninflected_words": tables.uninflected.summary(out),
-            "prefixes": count_summaries["prefixes"],
-            "clitics": count_summaries["clitics"],
-            "endings": count_summaries["endings"],
-            "stems": count_summaries["stems"],
-        },
-        "deferred": {
-            "non_alphabetic_endings": tables.non_alpha.summary(out),
-        },
-        "linguistic": {
-            "reasons": dict(sorted(counters.linguistic.items())),
-            "alternations": tables.alternations.summary(out),
-        },
-        "removed": {
-            "urls": removed_urls_summary,
-        },
-    }
-
-
 def inflection_result(
     *,
     tables: OutputTables,
@@ -1418,34 +840,11 @@ def inflection_result(
     elapsed_seconds: float,
 ) -> InflectionalSegmentationResult:
     """Assemble the result of a completed segmentation."""
-    return InflectionalSegmentationResult(
-        segmentations_path=tables.segmentations.path,
-        proper_segmentations_path=tables.proper_segmentations.path,
-        propagated_path=tables.propagated.path,
-        adverbs_path=tables.adverbs.path,
-        uninflected_path=tables.uninflected.path,
-        alternations_path=tables.alternations.path,
-        non_alpha_path=tables.non_alpha.path,
+    return InflectionalSegmentationResult.from_run(
+        tables=tables,
+        counters=counters,
         removed_urls_path=removed_urls_path,
         summary_path=summary_path,
-        clean_rows=tables.segmentations.rows,
-        proper_clean_rows=tables.proper_segmentations.rows,
-        citation_rows=counters.citation,
-        prefixed_rows=counters.prefixed,
-        separated_rows=counters.separated,
-        clitic_rows=counters.clitic_rows,
-        zero_ending_rows=counters.zero_ending,
-        propagated_rows=tables.propagated.rows,
-        adverb_rows=tables.adverbs.rows,
-        uninflected_rows=tables.uninflected.rows,
-        non_alpha_rows=tables.non_alpha.rows,
-        removed_url_rows=len(counters.removed_urls),
-        linguistic=dict(sorted(counters.linguistic.items())),
-        prefixes=dict(sorted(counters.prefixes.items())),
-        separators=dict(sorted(counters.separators.items())),
-        clitics=dict(sorted(counters.clitics.items())),
-        unique_stems=len(counters.stems),
-        unique_endings=len(counters.endings),
         elapsed_seconds=elapsed_seconds,
     )
 
@@ -1463,18 +862,18 @@ def segment_inflections(
     summary_path = prepare_output_dir(out)
     public_sources = public_source_mask(opts.sources_dir)
 
-    inputs = load_inflection_inputs(opts)
+    inputs = InflectionInputs.load(opts)
     infl_path = opts.word_relations_dir / INFLECTIONS_FILENAME
     counters = BuildCounters()
 
     with ExitStack() as stack:
-        tables = open_tables(stack, out, public_sources)
-        ctx, proper_ctx, prefixes, cond_clitics, person_clitics = (
-            build_contexts(inputs, opts, tables, counters)
+        tables = OutputTables.open(stack, out, public_sources)
+        ctx, proper_ctx = ProcessingContext.build(
+            inputs, opts, tables, counters
         )
-        process_all(inputs, ctx, proper_ctx)
+        ctx.process_all(inputs, proper_ctx)
 
-    count_summaries = write_count_tables(out, counters, public_sources, opts)
+    count_summaries = counters.write_count_tables(out, public_sources, opts)
     removed_urls_path = out / "removed" / "urls.tsv"
     removed_urls_summary = write_tsv_summary(
         out,
@@ -1484,20 +883,11 @@ def segment_inflections(
         TsvSampling(public_sources, opts.non_alpha_sample_modulus),
     )
 
-    summary = inflection_summary(
-        out=out,
-        infl_path=infl_path,
-        inputs=inputs,
-        prefixes=prefixes,
-        cond_clitics=cond_clitics,
-        person_clitics=person_clitics,
-        tables=tables,
-        counters=counters,
-        count_summaries=count_summaries,
-        removed_urls_summary=removed_urls_summary,
+    summary = ctx.build_summary(
+        inputs, infl_path, count_summaries, removed_urls_summary
     )
     write_summary_yaml(summary_path, summary)
-    return inflection_result(
+    return InflectionalSegmentationResult.from_run(
         tables=tables,
         counters=counters,
         removed_urls_path=removed_urls_path,

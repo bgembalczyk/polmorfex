@@ -1,23 +1,38 @@
 """Dataclasses of the ``compound_detection`` stage."""
 
+from collections import defaultdict
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 
 from polmorfex.core.constants import SAMPLE_MODULUS
+from polmorfex.core.io import (
+    TsvSampling,
+    prepare_output_dir,
+    write_tsv_summary,
+)
+from polmorfex.core.morphology import (
+    INTERFIXES,
+    O_INTERFIX,
+    SplitReason,
+    split_prefix,
+    split_suffix,
+)
 from polmorfex.core.paths import (
+    COMPOUNDS_O_FILENAME,
     DEFAULT_COMPOUNDS_DIR,
     DEFAULT_DERIVATIONAL_SEG_DIR,
     DEFAULT_SOURCES_DIR,
     DEFAULT_WORD_RELATIONS_DIR,
 )
+from polmorfex.pipeline.constants import COMPOUND_COLUMNS
 
 if TYPE_CHECKING:
-    from collections import defaultdict
     from pathlib import Path
 
 # Local type aliases to avoid circular imports
 if TYPE_CHECKING:
     ParentRel = tuple[str, str, str]  # base_lemma, morpheme, affix_type
+    Chain = tuple[int, int, tuple[str, ...]]  # start, end, chain parts
 
 
 @dataclass(frozen=True, slots=True)
@@ -30,6 +45,55 @@ class Boundaries:
     suf_at: dict[int, frozenset[str]]
     direct_cuts: tuple[tuple[str, int], ...]
 
+    def valid_chain_end(
+        self,
+        start: int,
+        end: int,
+        parts: tuple[str, ...],
+        suf_splits: dict[str, tuple[str, str]],
+    ) -> bool:
+        """Check 03b/02 boundary and cut alignment for a candidate."""
+        if end not in self.suf_starts:
+            return False
+
+        pos = start
+        chain_bounds = {start, end}
+        for part in parts:
+            pos += len(part)
+            chain_bounds.add(pos)
+
+        last_stem = parts[-1]
+        last_start = end - len(last_stem)
+        for direct_kind, direct_cut in self.direct_cuts:
+            if not (start < direct_cut < end) or direct_cut in chain_bounds:
+                continue
+            if direct_kind != "suffix" or not (last_start < direct_cut < end):
+                return False
+            split = suf_splits.get(last_stem)
+            if split is None or len(split[0]) != direct_cut - last_start:
+                return False
+        return True
+
+    def interfix_allowed(
+        self,
+        word: str,
+        interfix: str,
+        start: int,
+        end: int,
+    ) -> bool:
+        """Return True if ``interfix`` fits at ``end`` of a part."""
+        if not word.startswith(interfix, end):
+            return False
+        if end in self.pref_cuts and end > start:
+            return False
+        return not (
+            interfix
+            and any(
+                morph.startswith(interfix)
+                for morph in self.suf_at.get(end, ())
+            )
+        )
+
 
 @dataclass(slots=True)
 class BoundaryAcc:
@@ -39,6 +103,49 @@ class BoundaryAcc:
     suf_starts: set[int]
     pref_cuts: set[int]
     suf_at: defaultdict[int, set[str]]
+
+    def expand(
+        self, state: tuple[str, int, int], index: WordIndex
+    ) -> list[tuple[str, int, int]]:
+        """Follow the known splits one step from ``state``."""
+        cur, off, end = state
+        next_states: list[tuple[str, int, int]] = []
+        if cur in index.pref_splits:
+            head, tail = index.pref_splits[cur]
+            new_off = off + len(head)
+            self.pref_ends.add(new_off)
+            self.pref_cuts.add(new_off)
+            next_states.append((tail, new_off, end))
+        if cur in index.suf_splits:
+            head, tail = index.suf_splits[cur]
+            cut_pos = off + len(head)
+            self.suf_starts.add(cut_pos)
+            self.suf_at[cut_pos].add(tail)
+            if head in index.known:
+                next_states.append((head, off, cut_pos))
+        for base, morph, atype in index.parents_02.get(cur, ()):
+            if atype == "prefix":
+                split = split_prefix(cur, base, morph)
+                if not isinstance(split, SplitReason):
+                    new_off = off + split[0]
+                    self.pref_ends.add(new_off)
+                    self.pref_cuts.add(new_off)
+                    next_states.append((base, new_off, end))
+            elif atype == "suffix":
+                split = split_suffix(cur, base, morph)
+                if not isinstance(split, SplitReason):
+                    cut_pos = off + split[0]
+                    self.suf_starts.add(cut_pos)
+                    self.suf_at[cut_pos].add(morph)
+                    next_states.append((base, off, off + len(base)))
+        return next_states
+
+
+def pick_longer(best: Chain | None, candidate: Chain) -> Chain:
+    """Return the longer chain; ``best`` wins a tie."""
+    if best is None or candidate[1] - candidate[0] > best[1] - best[0]:
+        return candidate
+    return best
 
 
 @dataclass(frozen=True, slots=True)
@@ -50,6 +157,84 @@ class ChainConfig:
     continue_stems: frozenset[str]
     interfixes: tuple[str, ...]
     min_stem_length: int
+
+    def find_chain(
+        self,
+        word: str,
+        boundaries: Boundaries,
+        suf_splits: dict[str, tuple[str, str]],
+    ) -> Chain | None:
+        """Return the longest morphologically aligned interfix chain."""
+        if not self.interfixes or not any(
+            interfix in word for interfix in self.interfixes
+        ):
+            return None
+        best: Chain | None = None
+
+        def walk(start: int, at: int, parts: tuple[str, ...]) -> None:
+            nonlocal best
+            for end in range(at + self.min_stem_length, len(word) + 1):
+                seg = word[at:end]
+                if (
+                    parts
+                    and seg in self.last_stems
+                    and boundaries.valid_chain_end(
+                        start, end, (*parts, seg), suf_splits
+                    )
+                ):
+                    best = pick_longer(best, (start, end, (*parts, seg)))
+                allowed = (
+                    self.first_stems if not parts else self.continue_stems
+                )
+                if seg not in allowed:
+                    continue
+                for interfix in self.interfixes:
+                    if boundaries.interfix_allowed(word, interfix, start, end):
+                        walk(
+                            start, end + len(interfix), (*parts, seg, interfix)
+                        )
+
+        for start in sorted(boundaries.pref_ends):
+            if start < len(word):
+                walk(start, start, ())
+        return best
+
+    @classmethod
+    def for_o(
+        cls,
+        word_stems: frozenset[str],
+        o_stems: frozenset[str],
+        min_stem_length: int,
+    ) -> ChainConfig:
+        """Config for chains through the -o- interfix."""
+        return cls(
+            first_stems=o_stems,
+            last_stems=word_stems,
+            continue_stems=o_stems | word_stems,
+            interfixes=(O_INTERFIX,),
+            min_stem_length=min_stem_length,
+        )
+
+    @classmethod
+    def for_other_interfixes(
+        cls,
+        word_stems: frozenset[str],
+        min_stem_length: int,
+        zero_interfix: Literal[True, False],
+    ) -> ChainConfig:
+        """Config for chains through interfixes other than -o-."""
+        other_interfixes = tuple(
+            "" if interfix == "0" else interfix
+            for interfix in INTERFIXES
+            if interfix != O_INTERFIX and (interfix != "0" or zero_interfix)
+        )
+        return cls(
+            first_stems=word_stems,
+            last_stems=word_stems,
+            continue_stems=word_stems,
+            interfixes=other_interfixes,
+            min_stem_length=min_stem_length,
+        )
 
 
 @dataclass(frozen=True, slots=True)
@@ -87,6 +272,41 @@ class WordIndex:
     known: frozenset[str]
     parents_02: dict[str, tuple[ParentRel, ...]]
 
+    def boundaries_for(self, word: str) -> Boundaries:
+        """Gather valid boundaries of ``word`` from Stage 03b and 02."""
+        acc = BoundaryAcc(
+            pref_ends={0},
+            suf_starts={len(word)},
+            pref_cuts=set(),
+            suf_at=defaultdict(set),
+        )
+
+        direct_cuts: list[tuple[str, int]] = []
+        if word in self.pref_splits:
+            direct_cuts.append(("prefix", len(self.pref_splits[word][0])))
+        if word in self.suf_splits:
+            direct_cuts.append(("suffix", len(self.suf_splits[word][0])))
+
+        initial = (word, 0, len(word))
+        visited: set[tuple[str, int, int]] = {initial}
+        queue: list[tuple[str, int, int]] = [initial]
+        while queue:
+            state = queue.pop()
+            for nxt in acc.expand(state, self):
+                if nxt not in visited:
+                    visited.add(nxt)
+                    queue.append(nxt)
+
+        return Boundaries(
+            pref_ends=frozenset(acc.pref_ends),
+            suf_starts=frozenset(acc.suf_starts),
+            pref_cuts=frozenset(acc.pref_cuts),
+            suf_at={
+                pos: frozenset(morphs) for pos, morphs in acc.suf_at.items()
+            },
+            direct_cuts=tuple(direct_cuts),
+        )
+
 
 @dataclass(frozen=True, slots=True)
 class CompoundPaths:
@@ -97,6 +317,23 @@ class CompoundPaths:
     summary_path: Path
     compounds_o_path: Path
     compounds_other_path: Path
+
+    @classmethod
+    def prepare(cls, opts: CompoundDetectionOptions) -> CompoundPaths:
+        """Prepare output directories and return paths."""
+        out = opts.output_dir
+        summary_path = prepare_output_dir(out)
+        paths = cls(
+            out=out,
+            words_path=out / "words.tsv",
+            summary_path=summary_path,
+            compounds_o_path=out / COMPOUNDS_O_FILENAME,
+            compounds_other_path=out / "deferred" / "compounds_other.tsv",
+        )
+        # Clean up existing files
+        (out / "compounds.tsv").unlink(missing_ok=True)
+        (out / "compounds_other.tsv").unlink(missing_ok=True)
+        return paths
 
 
 @dataclass(frozen=True, slots=True)
@@ -120,3 +357,34 @@ class CompoundRows:
 
     compounds_o: list[str]
     compounds_other: list[str]
+
+    def counts(self) -> dict[str, int]:
+        """Count rows per group, keeping the table key order."""
+        return {
+            "o": len(self.compounds_o),
+            "other": len(self.compounds_other),
+        }
+
+    def write_tables(
+        self,
+        paths: CompoundPaths,
+        sampling: TsvSampling,
+    ) -> dict[str, dict[str, object]]:
+        """Write both compound tables; return their summaries."""
+        columns = [*COMPOUND_COLUMNS, "sources"]
+        return {
+            "compounds_o": write_tsv_summary(
+                paths.out,
+                paths.compounds_o_path,
+                columns,
+                self.compounds_o,
+                sampling,
+            ),
+            "compounds_other": write_tsv_summary(
+                paths.out,
+                paths.compounds_other_path,
+                columns,
+                self.compounds_other,
+                sampling,
+            ),
+        }

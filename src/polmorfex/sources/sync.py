@@ -7,19 +7,14 @@ from polmorfex.sources.dataclasses import (
     SourceManifest,
     SyncResult,
 )
-from polmorfex.sources.download import (
-    fetch_verified,
-    is_valid,
-    latest_sha1,
-    verify_file,
-)
-from polmorfex.sources.enums import SyncStatus
-from polmorfex.sources.manifest import discover_manifests, resolve_file_path
+from polmorfex.sources.manifest import discover_manifests
 from polmorfex.sources.source_error import SourceError
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
     from pathlib import Path
+
+    from polmorfex.sources.enums import SyncStatus
 
 
 def select_manifests(
@@ -44,27 +39,7 @@ def sync_file(
     verify_only: bool,
 ) -> SyncStatus:
     """Verify one file, downloading it first when allowed and needed."""
-    target = resolve_file_path(manifest, item, downloads_dir)
-    if item.storage == "local" and not verify_only and not target.exists():
-        return SyncStatus.LOCAL_MISSING
-    algorithm = "sha256"
-    digest = item.sha256
-    if item.sha1sums_url is not None and item.url is not None:
-        algorithm = "sha1"
-        digest = latest_sha1(item.sha1sums_url, item.url)
-    if digest is None:
-        msg = f"Missing checksum for {manifest.source_id}/{item.path}"
-        raise SourceError(msg)
-    if item.storage != "external" or verify_only:
-        verify_file(target, item, algorithm, digest)
-        return SyncStatus.OK
-    if is_valid(target, item, algorithm, digest):
-        return SyncStatus.CACHED
-    if item.url is None:
-        msg = f"External file {manifest.source_id}/{item.path} has no URL"
-        raise SourceError(msg)
-    fetch_verified(item.url, target, item, algorithm, digest)
-    return SyncStatus.DOWNLOADED
+    return manifest.sync_file(item, downloads_dir, verify_only=verify_only)
 
 
 def sync_sources(

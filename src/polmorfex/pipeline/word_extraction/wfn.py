@@ -3,7 +3,7 @@
 from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.word_extraction.cells import unescape
-from polmorfex.pipeline.word_extraction.native import cells, native_names
+from polmorfex.pipeline.word_extraction.native import native_names
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.word_extraction.raw_source import RawSource
@@ -25,7 +25,7 @@ def wfn(source: RawSource, out: WordTable) -> None:
             record,
             "word",
             (
-                *cells(record, columns),
+                *record.values_for(columns),
                 nodes.get(record.cells["parent_id"], ""),
             ),
         )

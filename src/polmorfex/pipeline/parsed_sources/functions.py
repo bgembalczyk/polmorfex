@@ -58,8 +58,7 @@ from polmorfex.sources import compute_sha256
 if TYPE_CHECKING:
     from collections.abc import Collection, Iterator, Sequence
 
-    from polmorfex.pipeline.parsed_parquet import BatchReader
-    from polmorfex.pipeline.types import Normalized
+    from polmorfex.pipeline.types import BatchReader, Normalized
 
 
 def escape(value: str) -> str:
