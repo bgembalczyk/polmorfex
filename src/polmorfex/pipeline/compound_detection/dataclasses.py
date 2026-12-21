@@ -41,7 +41,8 @@ if TYPE_CHECKING:
 
 # Local type aliases to avoid circular imports
 if TYPE_CHECKING:
-    ParentRel = tuple[str, str, str]  # base_lemma, morpheme, affix_type
+    from polmorfex.pipeline.types import ParentRel
+
     Chain = tuple[int, int, tuple[str, ...]]  # start, end, chain parts
 
 

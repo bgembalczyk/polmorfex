@@ -3126,13 +3126,19 @@ wiki i zatwierdzić spójne zmiany osobnym commitem.
 
 ### REF-144 — usunięcie podwójnego `ParentRel`
 
-- [ ] Usunąć lokalny alias `ParentRel` z
+- [x] Usunąć lokalny alias `ParentRel` z
   `pipeline/compound_detection/dataclasses.py` i importować alias
   z `pipeline/types.py` pod `TYPE_CHECKING`.
 
 Obie definicje to `tuple[str, str, str]` w kolejności `base_lemma`,
 `morpheme`, `affix_type`. Funkcje detekcji złożeń już korzystają z aliasu
 wspólnego. Zachować adnotację `WordIndex.parents_02` i kolejność pól.
+
+Wykonano 2026-12-21: lokalny alias `ParentRel` usunięty z
+`compound_detection/dataclasses.py`, alias importowany z
+`pipeline.types` pod `TYPE_CHECKING` (adnotacja `WordIndex.parents_02`
+bez zmian). Weryfikacja: `ruff check --fix`, `ruff format`,
+`mypy --strict src tests`, `pytest` (407 testów) — bez błędów.
 
 ### REF-145 — konsekwentne wykorzystanie `WrittenTable`
 
