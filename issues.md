@@ -2059,8 +2059,10 @@ Weryfikacja — `test_core.py`, `test_public_projection.py`, `test_base_lemmas_a
 
 ### REF-48 — `FilterRule`
 
-- [ ] Rozszerzyć klasę `FilterRule` w
+- [x] Rozszerzyć klasę `FilterRule` w
   `src/polmorfex/core/filters/rules.py`.
+  (`FilterRule.excludes`; `apply_filters` i `merge_bucket`
+  korzystają z metody.)
 
 - Dodać `excludes(word, *, listed=False)` z obecnym
   warunkiem `not (listed and rule.spares_listed) and rule.matches(word)`.

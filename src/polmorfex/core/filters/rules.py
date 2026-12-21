@@ -19,6 +19,13 @@ class FilterRule:
     spares_listed: bool = False
     local_only: bool = False
 
+    def excludes(self, word: str, *, listed: bool = False) -> bool:
+        """Return True when the rule drops ``word``.
+
+        A ``spares_listed`` rule keeps a word a dictionary lists.
+        """
+        return not (listed and self.spares_listed) and self.matches(word)
+
 
 class RemovedRule[K](NamedTuple):
     """Items removed by one rule."""
