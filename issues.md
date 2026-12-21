@@ -2044,8 +2044,9 @@ Weryfikacja — `test_raw_sources.py`, bajtowe porównanie 00a.
 
 ### REF-47 — `TableInfo`
 
-- [ ] Rozszerzyć klasę `TableInfo` w
+- [x] Rozszerzyć klasę `TableInfo` w
   `src/polmorfex/core/io/table_info.py`.
+  (`TableInfo.from_file`; `table_info` pozostaje delegacją.)
 
 - `core/io/functions.py:47`, `table_info(path, rows)`
   oblicza hash i tworzy obiekt trzech pól. Przenieść
