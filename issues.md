@@ -2681,7 +2681,7 @@ Weryfikacja — `test_morph_inventory.py`, `test_public_projection.py`, `test_go
 
 ### REF-75 — `SuffixStats`
 
-- [ ] Rozszerzyć klasę `SuffixStats` w
+- [x] Rozszerzyć klasę `SuffixStats` w
   `src/polmorfex/pipeline/morph_stats/dataclasses.py`.
 
 Zależności — REF-40.

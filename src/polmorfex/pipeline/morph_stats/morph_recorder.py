@@ -85,31 +85,13 @@ class MorphRecorder:
         rctx: RecordContext,
     ) -> None:
         rec = rctx.rec
-        st = self.stats.suffixes[intern(piece.morph)]
-        st.record_common(rctx)
-        if piece.origin == "adverbial":
-            st.kinds.add("adverbial")
-            st.adverb_words += 1
-        elif piece.origin == "derivational_clipped":
-            st.kinds.add("derivational_clipped")
-            st.deriv_lemmas.add(rec.base_lemma)
-            if rctx.is_adverb:
-                st.adverb_words += 1
-            else:
-                st.propagated_words += 1
-        else:
-            st.kinds.add("derivational")
-            st.deriv_lemmas.add(rec.base_lemma)
-            if piece.origin == "propagated":
-                st.propagated_words += 1
-            if rctx.is_adverb:
-                st.adverb_words += 1
-        if piece.canonical:
-            st.canonical_forms.add(intern(piece.canonical))
-        if rctx.is_compound:
-            st.compound_words += 1
-        if idx > 0:
-            st.prev_morphs.add(rec.pieces[idx - 1].morph)
+        prev_morph = rec.pieces[idx - 1].morph if idx > 0 else None
+        self.stats.suffixes[intern(piece.morph)].record_occurrence(
+            rctx,
+            origin=piece.origin,
+            canonical=piece.canonical,
+            prev_morph=prev_morph,
+        )
 
     def _record_interfix(
         self,
