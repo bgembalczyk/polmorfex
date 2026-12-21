@@ -3035,9 +3035,21 @@ opcjonalnych pól.
 
 ### REF-140 — wspólny rejestr źródeł afiksów
 
-- [ ] Powiązać `AFFIX_LISTS` z `pipeline/polish_wfn/constants.py` z
+- [x] Powiązać `AFFIX_LISTS` z `pipeline/polish_wfn/constants.py` z
   rejestrem `core/source_flags` i `AFFIX_SOURCES` z
   `pipeline/run_manifest/constants.py`.
+
+  Wykonane 2026-12-21: `SourceSpec` dostał pole `affix_type`, a wpisety
+  `wiktionary_prefixes`/`wiktionary_suffixes` w rejestrze
+  `core/source_flags/constants.py` deklarują obok możliwości
+  `AFFIX_LISTS` swój typ afiksu (`prefix`/`suffix`). `AFFIX_LISTS` w
+  `pipeline/polish_wfn/constants.py` jest teraz wyprowadzone z rejestru
+  (kolejność: prefiksy, potem sufiksy, zgodna z dotychczasową
+  definicją); `AFFIX_SOURCES` w `pipeline/run_manifest/constants.py`
+  wyprowadzał się już z rejestru (`sources_with(Capability.AFFIX_LISTS)`)
+  i bez zmian. Reguły zaufania afiksom w etapie 02 nietknięte. Bramki:
+  `ruff check --fix`, `ruff format`, `mypy --strict src tests`, `pytest`
+  — bez błędów (407 testów).
 
 Oba miejsca wymieniają źródła `wiktionary_prefixes` i
 `wiktionary_suffixes`. Deklarować tożsamość źródła oraz jego typ afiksu
