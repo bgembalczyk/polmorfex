@@ -27,7 +27,6 @@ from polmorfex.pipeline.compound_detection.dataclasses import (
     WordIndex,
 )
 from polmorfex.pipeline.compound_detection.functions import (
-    collect_boundaries,
     compound_detection_result,
     compound_summary,
     detect_compounds,
@@ -56,7 +55,6 @@ __all__ = [
     "CompoundRows",
     "MorphologyData",
     "WordIndex",
-    "collect_boundaries",
     "compound_detection_result",
     "compound_summary",
     "detect_compounds",

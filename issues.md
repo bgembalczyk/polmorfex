@@ -2420,8 +2420,9 @@ identyczne TSV, `SUMMARY.yaml` i CLI.
 
 ### REF-62 — `WordIndex`
 
-- [ ] Rozszerzyć klasę `WordIndex` w
+- [x] Rozszerzyć klasę `WordIndex` w
   `src/polmorfex/pipeline/compound_detection/dataclasses.py`.
+  (`WordIndex.boundaries_for`; skanowanie słów korzysta z metody.)
 
 Zależności — REF-35, REF-61.
 

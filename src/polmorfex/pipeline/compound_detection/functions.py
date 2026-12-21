@@ -101,40 +101,6 @@ def read_prefix_suffix_splits(
     return count
 
 
-def collect_boundaries(word: str, index: WordIndex) -> Boundaries:
-    """Gather valid prefix/suffix boundaries from Stage 03b and 02."""
-    acc = BoundaryAcc(
-        pref_ends={0},
-        suf_starts={len(word)},
-        pref_cuts=set(),
-        suf_at=defaultdict(set),
-    )
-
-    direct_cuts: list[tuple[str, int]] = []
-    if word in index.pref_splits:
-        direct_cuts.append(("prefix", len(index.pref_splits[word][0])))
-    if word in index.suf_splits:
-        direct_cuts.append(("suffix", len(index.suf_splits[word][0])))
-
-    initial = (word, 0, len(word))
-    visited: set[tuple[str, int, int]] = {initial}
-    queue: list[tuple[str, int, int]] = [initial]
-    while queue:
-        state = queue.pop()
-        for nxt in acc.expand(state, index):
-            if nxt not in visited:
-                visited.add(nxt)
-                queue.append(nxt)
-
-    return Boundaries(
-        pref_ends=frozenset(acc.pref_ends),
-        suf_starts=frozenset(acc.suf_starts),
-        pref_cuts=frozenset(acc.pref_cuts),
-        suf_at={pos: frozenset(morphs) for pos, morphs in acc.suf_at.items()},
-        direct_cuts=tuple(direct_cuts),
-    )
-
-
 def pick_longer(best: Chain | None, candidate: Chain) -> Chain:
     """Return the longer chain; ``best`` wins a tie."""
     if best is None or candidate[1] - candidate[0] > best[1] - best[0]:
@@ -361,7 +327,7 @@ def scan_words(
     compounds_o: list[str] = []
     compounds_other: list[str] = []
     for word in ordered:
-        boundaries = collect_boundaries(word, index)
+        boundaries = index.boundaries_for(word)
         row_o, row_other = process_word_for_compounds(
             word,
             masks.get(word, 0),
