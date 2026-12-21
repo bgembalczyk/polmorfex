@@ -57,7 +57,7 @@ from polmorfex.pipeline.relation_partition import (
 )
 from polmorfex.pipeline.relation_tables import (
     PairAnnotations,
-    write_relation_tables,
+    WrittenRelationTables,
     write_relations_summary,
 )
 from polmorfex.pipeline.relations import (
@@ -72,7 +72,6 @@ from polmorfex.pipeline.relations import dump as dump_relations
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
 
-    from polmorfex.pipeline.relation_tables import WrittenRelationTables
     from polmorfex.pipeline.relations import Relations
     from polmorfex.pipeline.types import (
         ArrowList,
@@ -750,7 +749,9 @@ def build_word_relations(
     rule_summaries.append(
         write_outside_log(opts.output_dir, relations.outside)
     )
-    written = write_relation_tables(opts, part, annotations, public_sources)
+    written = WrittenRelationTables.write(
+        opts, part, annotations, public_sources
+    )
     wfn_summary = write_wfn_deferred(
         opts.output_dir, wfn_deferred, public_sources
     )

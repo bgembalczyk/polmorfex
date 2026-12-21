@@ -2590,7 +2590,7 @@ Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relat
 
 ### REF-71 — `WrittenRelationTables`
 
-- [ ] Rozszerzyć klasę `WrittenRelationTables` w
+- [x] Rozszerzyć klasę `WrittenRelationTables` w
   `src/polmorfex/pipeline/relation_tables/data_classes.py`.
 
 Zależności — REF-37, REF-69.
