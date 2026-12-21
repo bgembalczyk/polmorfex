@@ -3020,7 +3020,7 @@ zależności oraz sprawdzić, czy wpisy odcisków kodu istnieją.
 
 ### REF-139 — wspólne natywne schematy UniSegments i Morfeusza
 
-- [ ] Wydzielić wspólne schematy tabel do `core/constants.py` i używać
+- [x] Wydzielić wspólne schematy tabel do `core/constants.py` i używać
   ich w eksporcie, normalizacji i czytnikach.
 
 UniSegments — `HEADERLESS["unisegments_metamorphosis"]` w

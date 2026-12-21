@@ -4,6 +4,7 @@ import json
 from typing import TYPE_CHECKING, Any
 from xml.etree import ElementTree as ET
 
+from polmorfex.core.constants import MORFEUSZ_COLUMNS, UNISEGMENTS_COLUMNS
 from polmorfex.pipeline.normalized_words.functions import (
     json_fields,
     records,
@@ -49,9 +50,6 @@ if TYPE_CHECKING:
     )
 
 
-UNISEGMENTS_COLUMNS = ("form", "lemma", "upos", "segmentation")
-
-
 def morphynet(rows: Iterable[Row]) -> Iterator[Normalized]:
     """Normalize the rows of the MorphyNet derivations."""
     for row in records(rows):
@@ -75,12 +73,7 @@ def morphynet(rows: Iterable[Row]) -> Iterator[Normalized]:
 
 def morfeusz(row: Row) -> Iterator[Entry]:
     """Parse a Morfeusz row into an entry."""
-    yield TabReader.parse_entry(
-        [
-            text(row, key)
-            for key in ("form", "lemma", "tag", "name_category", "qualifier")
-        ]
-    )
+    yield TabReader.parse_entry([text(row, key) for key in MORFEUSZ_COLUMNS])
 
 
 def nkjp(row: Row) -> Iterator[Entry]:
@@ -348,8 +341,10 @@ def unisegments(row: Row) -> Iterator[Entry]:
     groups = annotation.get("UD_feats", "").split("||")
     upos = text(row, "upos").split("|")
     entries = list(
-        UnisegmentsMetamorphosisReader.parse_entries(
-            ("\t".join(text(row, key) for key in UNISEGMENTS_COLUMNS),)
+        tabular(
+            row,
+            UNISEGMENTS_COLUMNS,
+            UnisegmentsMetamorphosisReader.parse_entries,
         )
     )
     morphs = tuple(

@@ -1,9 +1,10 @@
 """Constants of the ``raw_sources`` stage."""
 
+from polmorfex.core.constants import MORFEUSZ_COLUMNS, UNISEGMENTS_COLUMNS
+
 LEXICON_DEPTH = 2
 LEXICON_RECORD_DEPTH = 3
 MORFEUSZ_REQUIRED_COLUMNS = 2
-MORFEUSZ_COLUMNS = ("form", "lemma", "tag", "name_category", "qualifier")
 HEADERLESS = {
     "morphynet": (
         "source_word",
@@ -13,13 +14,7 @@ HEADERLESS = {
         "morpheme",
         "affix_type",
     ),
-    "unisegments_metamorphosis": (
-        "form",
-        "lemma",
-        "upos",
-        "segmentation",
-        "annotation_json",
-    ),
+    "unisegments_metamorphosis": UNISEGMENTS_COLUMNS,
     "sgjp": MORFEUSZ_COLUMNS,
     "polimorf": MORFEUSZ_COLUMNS,
 }

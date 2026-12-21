@@ -3,6 +3,18 @@
 # Placeholder of a table cell that has no value.
 EMPTY_CELL = "-"
 
+# Native table schemas shared by the raw_sources export, the Stage
+# 00c word adapters and the lexical readers. The UniSegments schema
+# includes ``annotation_json`` so one tuple describes the whole row.
+UNISEGMENTS_COLUMNS = (
+    "form",
+    "lemma",
+    "upos",
+    "segmentation",
+    "annotation_json",
+)
+MORFEUSZ_COLUMNS = ("form", "lemma", "tag", "name_category", "qualifier")
+
 # Sizes and defaults of the stable canary samples.
 FULL_SAMPLE_LIMIT = 1000
 MAX_SAMPLE_ROWS = 1000
