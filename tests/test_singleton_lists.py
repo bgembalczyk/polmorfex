@@ -3915,14 +3915,12 @@ def test_stage00b_plwordnet_stage4_constants_id_and_strip(
     syn_meta = wn_tbls["synsets"]
     assert "dataset" not in le_meta["columns"]
     assert "id" not in le_meta["columns"]
+    assert le_meta["columns"] == ["position", "written_form", "part_of_speech"]
     assert le_meta["constant_columns"] == {"dataset": "plwordnet"}
     assert le_meta["derived_template_columns"] == {
         "id": {"source": "position", "prefix": "plwn-ent-"}
     }
-    assert le_meta["text_cleanup"]["stripped_values"] == {
-        "record.children.children.text": 1,
-        "written_form": 1,
-    }
+    assert le_meta["plwordnet_entries"]["unit_id_prefix"] == "plwn-unt-"
     assert "dataset" not in syn_meta["columns"]
     assert syn_meta["columns"] == [
         "position",
@@ -3938,9 +3936,19 @@ def test_stage00b_plwordnet_stage4_constants_id_and_strip(
     assert le_back.cells["id"] == "plwn-ent-42"
     assert le_back.cells["dataset"] == "plwordnet"
     assert le_back.cells["written_form"] == "budynkowy"
-    assert json.loads(le_back.cells["record"])["children"][1]["children"] == [
-        {"tag": "Example", "text": "przykład"}
-    ]
+    assert json.loads(le_back.cells["record"]) == {
+        "children": [
+            {"tag": "Lemma"},
+            {
+                "tag": "Sense",
+                "attributes": {
+                    "id": "plwn-unt-7",
+                    "synset": "plwn-syn-9",
+                },
+                "children": [{"tag": "Example", "text": "przykład"}],
+            },
+        ]
+    }
     assert syn_back.cells["id"] == "plwn-syn-9"
     assert json.loads(syn_back.cells["record"]) == {
         "attributes": {"ili": "i1", "partOfSpeech": "a"},

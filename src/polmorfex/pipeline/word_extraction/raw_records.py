@@ -38,7 +38,9 @@ from polmorfex.pipeline.lifted_tables import (
 from polmorfex.pipeline.lifted_tables.constants import LISTS_KEY
 from polmorfex.pipeline.pl_cleanup import PL_ETYMOLOGY_KEY, PlEtymologyMerger
 from polmorfex.pipeline.plwordnet_cleanup import (
+    PLWN_ENTRIES_KEY,
     PLWN_SYNSETS_KEY,
+    PlWordNetEntryMerger,
     PlWordNetSynsetMerger,
 )
 from polmorfex.pipeline.related_cleanup import (
@@ -204,6 +206,7 @@ def _read_tsv_records(
     etymology_links = EtymologyLinkMerger(path, summary)
     pl_etymology = PlEtymologyMerger(path, summary)
     plwn_synsets = PlWordNetSynsetMerger(path, summary)
+    plwn_entries = PlWordNetEntryMerger(path, summary)
     related = RelatedMerger(path, summary)
     head_restorer = HeadTemplateRestorer(path, summary)
     joined = (
@@ -265,10 +268,11 @@ def _read_tsv_records(
                 etymology_links.merge_into(position, cells)
             pl_etymology.merge_links_into(position, cells)
             plwn_synsets.merge_into(position, cells)
+            plwn_entries.merge_into(position, cells)
             related.merge_into(position, cells)
             out_cells = (
                 cells
-                if plwn_synsets.active
+                if plwn_synsets.active or plwn_entries.active
                 else (join_cells(cells, names, summary) if joined else cells)
             )
             yield Record(
@@ -317,6 +321,15 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
         return [
             "position",
             "id",
+            "record",
+            *summary.get(CONSTANT_COLUMNS_KEY, ()),
+        ]
+    if PLWN_ENTRIES_KEY in summary:
+        return [
+            "position",
+            "written_form",
+            "part_of_speech",
+            *summary.get(DERIVED_TEMPLATE_COLUMNS_KEY, ()),
             "record",
             *summary.get(CONSTANT_COLUMNS_KEY, ()),
         ]

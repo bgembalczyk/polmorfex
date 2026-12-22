@@ -116,10 +116,14 @@ from polmorfex.pipeline.pl_cleanup import (
     encode_pl_etymology_links,
 )
 from polmorfex.pipeline.plwordnet_cleanup import (
+    PLWN_ENTRIES_KEY,
+    PLWN_ENTRY_COLUMNS,
+    PLWN_ENTRY_SOURCE_COLUMNS,
     PLWN_SOURCE,
     PLWN_SYNSET_COLUMNS,
     PLWN_SYNSET_SOURCE_COLUMNS,
     PLWN_SYNSETS_KEY,
+    PlWordNetEntryWriter,
     PlWordNetSynsetWriter,
     write_plwn_relation_types,
 )
@@ -570,7 +574,7 @@ class TableWriters:
     clean_related: bool
     clean_pl_forms: bool
     clean_pl_etymology: bool
-    plwn_synsets: PlWordNetSynsetWriter | None
+    plwn_writer: PlWordNetSynsetWriter | PlWordNetEntryWriter | None
     text_cleanup: TextCleanupSpec | None
     dedup_groups: dict[str, tuple[str, ...]]
     deduplicate_rows: bool
@@ -808,6 +812,12 @@ class TableWriters:
             return (*self.sparse, *split.empty_columns)
         return self.sparse
 
+    def _plwn_columns(self) -> list[str]:
+        """Return physical header columns when normalizing plWordNet."""
+        if isinstance(self.plwn_writer, PlWordNetSynsetWriter):
+            return list(PLWN_SYNSET_COLUMNS)
+        return list(PLWN_ENTRY_COLUMNS)
+
     def write(
         self,
         stack: ExitStack,
@@ -860,8 +870,8 @@ class TableWriters:
         part_cols = self._columns_for(active_part)
         if active_part not in self.active:
             cols_hdr = (
-                list(PLWN_SYNSET_COLUMNS)
-                if self.plwn_synsets is not None
+                self._plwn_columns()
+                if self.plwn_writer is not None
                 else expand_column_names(part_cols, self.split_ids)
             )
             self.active[active_part] = open_writer(
@@ -886,15 +896,15 @@ class TableWriters:
                 (writer.rows + 1, ety_nodes),
                 (sampled, word),
             )
-        values = (
-            self.plwn_synsets.write_row(
+        values: tuple[str, ...] = (
+            self.plwn_writer.write_row(
                 stack,
                 writer.rows + 1,
                 processed,
                 sampled=sampled,
                 key=word,
             )
-            if self.plwn_synsets is not None
+            if self.plwn_writer is not None
             else expand_row_values(part_cols, processed, self.split_ids)
         )
         writer.write_public(
@@ -1260,8 +1270,8 @@ class TableWriters:
         sampled, word = sampling
         if part not in self.active:
             cols_hdr = (
-                list(PLWN_SYNSET_COLUMNS)
-                if self.plwn_synsets is not None
+                self._plwn_columns()
+                if self.plwn_writer is not None
                 else expand_column_names(
                     self._columns_for(part), self.split_ids
                 )
@@ -1998,11 +2008,11 @@ class TableWriters:
             return [*values, self.source]
         return list(values)
 
-    def _plwn_synset_summary(
+    def _plwn_summary(
         self, summary: dict[str, Any], part: str, part_cols_set: set[str]
     ) -> dict[str, Any]:
-        """Build simplified summary for normalized plWordNet synsets."""
-        summary["columns"] = list(PLWN_SYNSET_COLUMNS)
+        """Build simplified summary for normalized plWordNet tables."""
+        summary["columns"] = self._plwn_columns()
         summary["json_columns"] = []
         self._apply_column_metadata(summary, part, part_cols_set)
         if part in self.deferred:
@@ -2178,8 +2188,8 @@ class TableWriters:
             or (self.clean_pl_etymology and col == "etymology_texts")
         ]
         summary = self.active[part].summary(self.root)
-        if self.plwn_synsets is not None:
-            return self._plwn_synset_summary(summary, part, part_cols_set)
+        if self.plwn_writer is not None:
+            return self._plwn_summary(summary, part, part_cols_set)
         summary["columns"] = expand_column_names(part_cols, self.split_ids)
         summary["json_columns"] = expand_column_names(
             active_json, self.split_ids
@@ -2563,27 +2573,28 @@ class TableWriters:
             summary[COMPANION_TABLES_KEY] = part_companions
 
 
-def _make_plwn_synset_writer(
+def _make_plwn_writer(
     location: tuple[Path, Path],
     identity: tuple[str, str],
     active_columns: list[str],
     *,
     options: tuple[bool, dict[str, str] | None],
-) -> PlWordNetSynsetWriter | None:
-    """Create a plWordNet synset writer when applicable."""
+) -> PlWordNetSynsetWriter | PlWordNetEntryWriter | None:
+    """Create a plWordNet synset or entry writer when applicable."""
     root, directory = location
     source, table = identity
     public, plwn_rel_types = options
-    if (
-        source == PLWN_SOURCE
-        and table == "synsets"
-        and set(active_columns) >= PLWN_SYNSET_SOURCE_COLUMNS
-    ):
+    if source != PLWN_SOURCE:
+        return None
+    rel_map = plwn_rel_types if plwn_rel_types is not None else {}
+    col_set = set(active_columns)
+    if table == "synsets" and col_set >= PLWN_SYNSET_SOURCE_COLUMNS:
         return PlWordNetSynsetWriter(
-            root=root,
-            directory=directory,
-            rel_types=plwn_rel_types if plwn_rel_types is not None else {},
-            public=public,
+            root=root, directory=directory, rel_types=rel_map, public=public
+        )
+    if table == "lexical_entries" and col_set >= PLWN_ENTRY_SOURCE_COLUMNS:
+        return PlWordNetEntryWriter(
+            root=root, directory=directory, rel_types=rel_map, public=public
         )
     return None
 
@@ -2606,8 +2617,9 @@ def _attach_plwn_relation_types(
         return
     for file_tables in tables.values():
         for tbl_meta in file_tables.values():
-            if PLWN_SYNSETS_KEY in tbl_meta:
-                tbl_meta[PLWN_SYNSETS_KEY]["relation_types_file"] = rt_meta
+            for key in (PLWN_SYNSETS_KEY, PLWN_ENTRIES_KEY):
+                if key in tbl_meta:
+                    tbl_meta[key]["relation_types_file"] = rt_meta
 
 
 def export_table(
@@ -2695,7 +2707,7 @@ def export_table(
     }
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
     path = root / (Path(source) / name.name if len(files) > 1 else name)
-    plwn_synsets = _make_plwn_synset_writer(
+    plwn_writer = _make_plwn_writer(
         (root, path.parent),
         (source, table),
         active_columns,
@@ -2761,7 +2773,7 @@ def export_table(
             source in PL_CLEANUP_SOURCES
             and {"etymology_texts", "etymology_links"} <= set(active_columns)
         ),
-        plwn_synsets=plwn_synsets,
+        plwn_writer=plwn_writer,
         text_cleanup=TEXT_CLEANUP_SPECS.get(source),
         dedup_groups=dedup_groups,
         deduplicate_rows=source in DEDUPLICATE_ROWS,
@@ -2830,7 +2842,7 @@ def export_table(
         writers,
         base_lifted,
         (root, path.parent),
-        (plwn_synsets, plwn_rel_types),
+        (plwn_writer, plwn_rel_types),
         public=public,
     )
 
@@ -2839,25 +2851,33 @@ def _collect_table_summaries(
     writers: TableWriters,
     base_lifted: dict[str, Any],
     location: tuple[Path, Path],
-    plwn: tuple[PlWordNetSynsetWriter | None, dict[str, str] | None],
+    plwn: tuple[
+        PlWordNetSynsetWriter | PlWordNetEntryWriter | None,
+        dict[str, str] | None,
+    ],
     *,
     public: bool,
 ) -> dict[str, dict[str, Any]]:
     """Build per-part summary dicts after table export finishes."""
     root, directory = location
-    plwn_synsets, plwn_rel_types = plwn
+    plwn_writer, plwn_rel_types = plwn
     out: dict[str, dict[str, Any]] = {}
     for part in writers.active:
         summary = writers.active_summary(part, base_lifted)
-        if plwn_synsets is not None:
+        if plwn_writer is not None:
             rt_meta = (
                 write_plwn_relation_types(
-                    root, directory, plwn_synsets.rel_types, public=public
+                    root, directory, plwn_writer.rel_types, public=public
                 )
                 if plwn_rel_types is None
                 else None
             )
-            summary[PLWN_SYNSETS_KEY] = plwn_synsets.summary(rt_meta)
+            key = (
+                PLWN_SYNSETS_KEY
+                if isinstance(plwn_writer, PlWordNetSynsetWriter)
+                else PLWN_ENTRIES_KEY
+            )
+            summary[key] = plwn_writer.summary(rt_meta)
         out[part] = summary
     return out
 
