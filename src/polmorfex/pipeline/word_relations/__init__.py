@@ -1,12 +1,7 @@
 """Build inflection, derivation, and ambiguous word-relation tables."""
 
 from polmorfex.pipeline.word_relations.constants import WORKER_STATE
-from polmorfex.pipeline.word_relations.dataclasses import (
-    PairAccumulator,
-    RunSummary,
-    WordRelationsOptions,
-    WordRelationsResult,
-)
+from polmorfex.pipeline.word_relations.dataclasses import WordRelationsOptions
 from polmorfex.pipeline.word_relations.functions import (
     build_word_relations,
     collect_inflections,
@@ -30,6 +25,11 @@ from polmorfex.pipeline.word_relations.named_tuples import (
     MorphyNetDerivations,
     SplitAbbreviations,
     UnifiedScanResult,
+)
+from polmorfex.pipeline.word_relations.pair_accumulator import PairAccumulator
+from polmorfex.pipeline.word_relations.run_summary import RunSummary
+from polmorfex.pipeline.word_relations.word_relations_result import (
+    WordRelationsResult,
 )
 
 __all__ = [
