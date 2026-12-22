@@ -81,12 +81,19 @@ SELF_FORM_OF_REASON = "self_referential_form_of"
 SINGLETON_THRESHOLD = 0.01
 SPARSE_NULL_THRESHOLD = 0.99
 
-# Columns verified on full Stage 00b data to have < 1% multi-element
-# list rows (<= 1% for UniSegments' 2/200 clitic rows).
+# Sparse UniSegments UD_feats deferred to ``deferred/`` and omitted
+# from active tables (including the 6 features removed after Stage 00b
+# cleanup: AdpType, Clitic, NumForm, NumType, PrepCase, Variant).
 UNISEGMENTS_SPARSE: tuple[str, ...] = (
+    "annotation_json.UD_feats.AdpType",
+    "annotation_json.UD_feats.Clitic",
     "annotation_json.UD_feats.ConjType",
     "annotation_json.UD_feats.Number[psor]",
+    "annotation_json.UD_feats.NumForm",
+    "annotation_json.UD_feats.NumType",
     "annotation_json.UD_feats.Poss",
+    "annotation_json.UD_feats.PrepCase",
+    "annotation_json.UD_feats.Variant",
     "annotation_json.UD_feats.VerbType",
 )
 SINGLETON_LISTS: dict[str, tuple[str, ...]] = {
@@ -135,10 +142,10 @@ SINGLETON_LIST_DEPTHS: dict[str, dict[str, int]] = {
     },
 }
 
-# Columns with > 99% null or empty rows, plus explicitly deferred fields
-# (CCPL merged-token segments and selected Kaikki EN fields). Non-null
-# rows move to ``deferred/`` and the columns are omitted from active
-# tables.
+# Sparse or explicitly deferred columns (CCPL merged-token segments,
+# selected Kaikki EN fields, and sparse UniSegments UD_feats).
+# Non-null rows move to ``deferred/`` and the columns are omitted from
+# active tables.
 SPARSE_COLUMNS: dict[str, tuple[str, ...]] = {
     "ccpl": SEGMENT_COLUMNS,
     "kaikki_enwiktionary": KAIKKI_EN_SPARSE_COLUMNS,

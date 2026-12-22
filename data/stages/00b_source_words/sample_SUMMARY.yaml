@@ -11,18 +11,18 @@ stats:
     polimorf: 8505685
     polish_wfn: 262887
     sgjp: 7458563
-    unisegments_metamorphosis: 195
+    unisegments_metamorphosis: 181
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 18615483
+  total_records: 18615469
   deferred_per_source:
     ccpl: 249641
     kaikki_enwiktionary: 149115
     kaikki_plwiktionary: 37826
     obserwatorium_uw: 1002
     plwordnet: 2462
-    unisegments_metamorphosis: 5
-  total_deferred: 440051
+    unisegments_metamorphosis: 19
+  total_deferred: 440065
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -397,9 +397,9 @@ tables:
   deferred/unisegments_metamorphosis/sample_records.tsv:
     path: deferred/unisegments_metamorphosis/sample_records.tsv
     storage: git
-    rows: 5
-    bytes: 3776
-    sha256: 7ce046538f4b858afee174921c7c72c34456e6d9bb064e5d7ad2e9836ac00d03
+    rows: 19
+    bytes: 7382
+    sha256: 2e9a0cd611f33b2e552a024bac366244a2ca014e44bb7b3921404dbca2462c95
     columns:
     - form
     - lemma
@@ -1001,30 +1001,24 @@ tables:
   unisegments_metamorphosis/sample_records.tsv:
     path: unisegments_metamorphosis/sample_records.tsv
     storage: git
-    rows: 195
-    bytes: 34474
-    sha256: d63e889871b3182f27162f25a3bd8021c4a4029a26d00b7be18f877493b46a22
+    rows: 181
+    bytes: 26635
+    sha256: 72ed475183e3cbdbb2df5fbb64e1455a69059b7aac141feb3bce6333fd933768
     columns:
     - form
     - lemma
     - upos
     - segmentation
-    - annotation_json.UD_feats.AdpType
     - annotation_json.UD_feats.Animacy
     - annotation_json.UD_feats.Aspect
     - annotation_json.UD_feats.Case
-    - annotation_json.UD_feats.Clitic
     - annotation_json.UD_feats.Degree
     - annotation_json.UD_feats.Gender
     - annotation_json.UD_feats.Mood
     - annotation_json.UD_feats.Number
-    - annotation_json.UD_feats.NumForm
-    - annotation_json.UD_feats.NumType
     - annotation_json.UD_feats.Person
-    - annotation_json.UD_feats.PrepCase
     - annotation_json.UD_feats.PronType
     - annotation_json.UD_feats.Tense
-    - annotation_json.UD_feats.Variant
     - annotation_json.UD_feats.VerbForm
     - annotation_json.UD_feats.Voice
     - annotation_json.segmentation.span

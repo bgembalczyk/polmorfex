@@ -737,10 +737,15 @@ def test_stage00b_unisegments_defers_and_drops_sparse_ud_feats(
         }
 
     records = [
+        make_rec("kot", "kot", "Case=Nom|Number=Sing"),
         make_rec("między", "między", "AdpType=Prep"),
         make_rec("jako", "jako", "ConjType=Pred"),
         make_rec("wasze", "wasz", "Number[psor]=Plur|Poss=Yes"),
         make_rec("widać", "widać", "VerbType=Quasi"),
+        make_rec("obaj", "oba", "NumForm=Word"),
+        make_rec("kilka", "kilka", "NumType=Card"),
+        make_rec("nich", "on", "PrepCase=Pre|Variant=Long"),
+        make_rec("byś", "być", "Clitic=Yes"),
     ]
     write_raw_jsonl(
         tmp_path / "raw",
@@ -758,7 +763,7 @@ def test_stage00b_unisegments_defers_and_drops_sparse_ud_feats(
             sources=("unisegments_metamorphosis",),
         )
     )
-    expected_deferred = 3
+    expected_deferred = 8
     assert result.records == 1
     assert result.deferred == expected_deferred
 
@@ -767,15 +772,21 @@ def test_stage00b_unisegments_defers_and_drops_sparse_ud_feats(
         "pol-Metamorphosis.useg"
     ]["records"]
     dropped = [
+        "annotation_json.UD_feats.AdpType",
+        "annotation_json.UD_feats.Clitic",
         "annotation_json.UD_feats.ConjType",
         "annotation_json.UD_feats.Number[psor]",
+        "annotation_json.UD_feats.NumForm",
+        "annotation_json.UD_feats.NumType",
         "annotation_json.UD_feats.Poss",
+        "annotation_json.UD_feats.PrepCase",
+        "annotation_json.UD_feats.Variant",
         "annotation_json.UD_feats.VerbType",
     ]
     assert table[SPARSE_COLUMNS_KEY] == dropped
     assert not set(dropped) & set(table["columns"])
     assert not set(dropped) & set(table["json_columns"])
-    assert "annotation_json.UD_feats.AdpType" in table["columns"]
+    assert "annotation_json.UD_feats.Case" in table["columns"]
 
     deferred_info = table["deferred_file"]
     assert deferred_info["path"] == (
@@ -788,9 +799,17 @@ def test_stage00b_unisegments_defers_and_drops_sparse_ud_feats(
     both_cols = (
         "annotation_json.UD_feats.Number[psor],annotation_json.UD_feats.Poss"
     )
+    prep_variant = (
+        "annotation_json.UD_feats.PrepCase,annotation_json.UD_feats.Variant"
+    )
     assert deferred_info["by_columns"] == {
+        "annotation_json.UD_feats.AdpType": 1,
+        "annotation_json.UD_feats.Clitic": 1,
         "annotation_json.UD_feats.ConjType": 1,
         both_cols: 1,
+        "annotation_json.UD_feats.NumForm": 1,
+        "annotation_json.UD_feats.NumType": 1,
+        prep_variant: 1,
         "annotation_json.UD_feats.VerbType": 1,
     }
 
@@ -813,9 +832,19 @@ def test_stage00b_unisegments_defers_and_drops_sparse_ud_feats(
     d_rows = [
         dict(zip(d_header, ln.split("\t"), strict=True)) for ln in d_lines[1:]
     ]
-    assert [r["form"] for r in d_rows] == ["jako", "wasze", "widać"]
+    assert [r["form"] for r in d_rows] == [
+        "między",
+        "jako",
+        "wasze",
+        "widać",
+        "obaj",
+        "kilka",
+        "nich",
+        "byś",
+    ]
     assert all(r[DEFER_REASON_COLUMN] == SPARSE_COLUMN_REASON for r in d_rows)
-    assert d_rows[1][DEFER_COLUMNS_COLUMN] == both_cols
+    assert d_rows[2][DEFER_COLUMNS_COLUMN] == both_cols
+    assert d_rows[6][DEFER_COLUMNS_COLUMN] == prep_variant
 
     # Stage 00c reads the active table without the dropped columns.
     raw_00b = RawSource(
@@ -825,11 +854,11 @@ def test_stage00b_unisegments_defers_and_drops_sparse_ud_feats(
     )
     read_back = list(raw_00b.records("records"))
     assert len(read_back) == 1
-    assert read_back[0].cells["form"] == "między"
+    assert read_back[0].cells["form"] == "kot"
     restored = json.loads(
         read_back[0].cells["annotation_json"].replace('\\"', '"')
     )
-    assert restored["UD_feats"] == "AdpType=Prep"
+    assert restored["UD_feats"] == "Case=Nom|Number=Sing"
 
 
 def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
