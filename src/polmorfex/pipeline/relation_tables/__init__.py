@@ -6,10 +6,6 @@ from polmorfex.pipeline.relation_tables.constants import (
     INFLECTION_COLUMNS,
     INFLECTION_FLAG_COLUMNS,
 )
-from polmorfex.pipeline.relation_tables.data_classes import (
-    PairAnnotations,
-    WrittenRelationTables,
-)
 from polmorfex.pipeline.relation_tables.functions import (
     format_deriv_meta,
     pair_sampling,
@@ -21,6 +17,12 @@ from polmorfex.pipeline.relation_tables.functions import (
     write_inflection_files,
     write_linguistic_queues,
     write_relations_summary,
+)
+from polmorfex.pipeline.relation_tables.pair_annotations import (
+    PairAnnotations,
+)
+from polmorfex.pipeline.relation_tables.written_relation_tables import (
+    WrittenRelationTables,
 )
 
 __all__ = [

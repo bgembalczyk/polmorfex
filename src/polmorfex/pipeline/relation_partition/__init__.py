@@ -1,10 +1,5 @@
 """Split Stage 02 pairs into disjoint tables and queues."""
 
-from polmorfex.pipeline.relation_partition.dataclasses import (
-    PartitionedRelations,
-    QualifiedSplit,
-    qualifier_bucket,
-)
 from polmorfex.pipeline.relation_partition.functions import (
     collect_common_lemma_pos,
     collect_related_words,
@@ -46,6 +41,13 @@ from polmorfex.pipeline.relation_partition.named_tuples import (
     ParticipleChainResolution,
     ProperNameSplit,
     SourceConflictResolution,
+)
+from polmorfex.pipeline.relation_partition.partitioned_relations import (
+    PartitionedRelations,
+)
+from polmorfex.pipeline.relation_partition.qualified_split import (
+    QualifiedSplit,
+    qualifier_bucket,
 )
 
 __all__ = [

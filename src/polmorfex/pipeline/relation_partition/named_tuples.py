@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, NamedTuple
 
 if TYPE_CHECKING:
     from polmorfex.core.types import Pair
-    from polmorfex.pipeline.relation_partition.dataclasses import (
+    from polmorfex.pipeline.relation_partition.qualified_split import (
         QualifiedSplit,
     )
     from polmorfex.pipeline.types import Derivations, PairMasks

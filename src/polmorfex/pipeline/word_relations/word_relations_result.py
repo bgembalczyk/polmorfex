@@ -7,7 +7,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.core.io import TableInfo
-    from polmorfex.pipeline.relation_tables.data_classes import (
+    from polmorfex.pipeline.relation_tables.written_relation_tables import (
         WrittenRelationTables,
     )
     from polmorfex.pipeline.word_relations.run_summary import RunSummary
