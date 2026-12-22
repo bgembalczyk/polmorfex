@@ -84,6 +84,9 @@ class DictionaryColumnSpec:
     key_column: str = "schema_id"
     value_column: str = ""
     element_wise: bool = False
+    table_part: str = ""
+    implicit_tag: str = ""
+    sorted_list: bool = False
 
     @property
     def dict_value_column(self) -> str:
@@ -96,6 +99,13 @@ DICTIONARY_COLUMNS: dict[str, tuple[DictionaryColumnSpec, ...]] = {
         DictionaryColumnSpec(
             column="forms.tags",
             table_name="forms_tags_schemas",
+        ),
+        DictionaryColumnSpec(
+            column="senses.tags",
+            table_name="inflected_forms_tags_schemas",
+            table_part="inflected_forms",
+            implicit_tag="form-of",
+            sorted_list=True,
         ),
     ),
     "kaikki_plwiktionary": (
@@ -483,9 +493,36 @@ def resolve_dictionary_path(
     return stage_root / dict_rel_path
 
 
+@dataclass(frozen=True, slots=True)
+class LoadedDictionary:
+    """Loaded lookup dictionary and reconstruction options."""
+
+    lookup: dict[str, str]
+    element_wise: bool = False
+    implicit_tag: str = ""
+    sorted_list: bool = False
+
+
+def strip_implicit_tag(
+    cell: str, implicit_tag: str, *, sorted_list: bool
+) -> str:
+    """Strip ``implicit_tag`` from JSON list ``cell`` after checks."""
+    items = json.loads(cell)
+    if not isinstance(items, list):
+        msg = f"Expected JSON list for implicit_tag={implicit_tag!r}"
+        raise TypeError(msg)
+    if items.count(implicit_tag) != 1:
+        msg = f"Expected exactly one {implicit_tag!r} in {items!r}"
+        raise ValueError(msg)
+    if sorted_list and items != sorted(items):
+        msg = f"Expected sorted tag list for implicit_tag: {items!r}"
+        raise ValueError(msg)
+    return json_text([tag for tag in items if tag != implicit_tag])
+
+
 def load_column_dictionaries(
     table_path: Path, summary: Mapping[str, Any]
-) -> dict[str, tuple[dict[str, str], bool]]:
+) -> dict[str, LoadedDictionary]:
     """Load all dictionary lookup tables referenced by ``summary``."""
     raw_dicts: Mapping[str, Mapping[str, Any]] = summary.get(
         DICTIONARY_COLUMNS_KEY, {}
@@ -493,50 +530,61 @@ def load_column_dictionaries(
     if not raw_dicts:
         return {}
     table_rel = str(summary["path"])
-    loaded: dict[str, tuple[dict[str, str], bool]] = {}
+    loaded: dict[str, LoadedDictionary] = {}
     for column, meta in raw_dicts.items():
         dict_path = resolve_dictionary_path(
             table_path, table_rel, str(meta["path"])
         )
         key_col = str(meta["key_column"])
         val_col = str(meta["value_column"])
-        element_wise = bool(meta.get("element_wise", False))
         lookup: dict[str, str] = {}
         for batch in read_tsv_batches_arrow(dict_path, [key_col, val_col]):
             keys = cast("list[str]", batch.column(key_col).to_pylist())
             vals = cast("list[str]", batch.column(val_col).to_pylist())
             lookup.update(zip(keys, vals, strict=True))
-        loaded[column] = (lookup, element_wise)
+        loaded[column] = LoadedDictionary(
+            lookup=lookup,
+            element_wise=bool(meta.get("element_wise", False)),
+            implicit_tag=str(meta.get("implicit_tag", "")),
+            sorted_list=bool(meta.get("sorted", False)),
+        )
     return loaded
 
 
 def expand_dictionary_cells(
     cells: Mapping[str, str],
-    dictionaries: Mapping[str, tuple[Mapping[str, str], bool]],
+    dictionaries: Mapping[str, LoadedDictionary],
 ) -> dict[str, str]:
     """Replace dictionary IDs in ``cells`` with full JSON values."""
     if not dictionaries:
         return dict(cells)
     updated = dict(cells)
-    for column, (lookup, element_wise) in dictionaries.items():
+    for column, loaded in dictionaries.items():
         raw_val = updated.get(column, "")
         if not raw_val:
             continue
-        if element_wise:
+        if loaded.element_wise:
             ids = json.loads(raw_val)
             restored: list[object] = []
             for item_id in ids:
                 key = str(item_id)
-                if key not in lookup:
+                if key not in loaded.lookup:
                     msg = f"Unknown dictionary id {key!r} for {column!r}"
                     raise KeyError(msg)
-                restored.append(json.loads(lookup[key]))
+                restored.append(json.loads(loaded.lookup[key]))
             updated[column] = json_text(restored)
             continue
-        if raw_val not in lookup:
+        if raw_val not in loaded.lookup:
             msg = f"Unknown dictionary id {raw_val!r} for {column!r}"
             raise KeyError(msg)
-        updated[column] = lookup[raw_val]
+        val = loaded.lookup[raw_val]
+        if loaded.implicit_tag:
+            items = cast("list[str]", json.loads(val))
+            items.append(loaded.implicit_tag)
+            if loaded.sorted_list:
+                items.sort()
+            val = json_text(items)
+        updated[column] = val
     return updated
 
 

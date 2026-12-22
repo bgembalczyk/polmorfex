@@ -4,13 +4,19 @@ import json
 from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import escape, read_tsv_batches_arrow, read_tsv_header
+from polmorfex.pipeline.etymology_cleanup import EtymologyNodeMerger
 from polmorfex.pipeline.form_cleanup import (
     COMPANION_TABLES_KEY,
     CompanionMerger,
+    LoadedDictionary,
     expand_dictionary_cells,
     load_column_dictionaries,
 )
 from polmorfex.pipeline.form_headers import FormHeaderMerger
+from polmorfex.pipeline.inflected_cleanup import (
+    DERIVED_HEAD_TEMPLATES_KEY,
+    HeadTemplateRestorer,
+)
 from polmorfex.pipeline.lifted_tables import (
     join_cells,
     lifted_columns,
@@ -71,7 +77,8 @@ def _read_jsonl_records(
 def _restore_cells(
     cells: dict[str, str],
     summary: dict[str, Any],
-    dictionaries: dict[str, tuple[dict[str, str], bool]],
+    dictionaries: dict[str, LoadedDictionary],
+    head_restorer: HeadTemplateRestorer,
 ) -> dict[str, str]:
     """Apply Stage 00b metadata reversals to one row's cell mapping."""
     if constants := summary.get(CONSTANT_COLUMNS_KEY):
@@ -80,6 +87,8 @@ def _restore_cells(
         cells = expand_mapped_cells(cells, mapped_cols)
     if dictionaries:
         cells = expand_dictionary_cells(cells, dictionaries)
+    if head_restorer.active:
+        head_restorer.restore_into(cells)
     list_cols = summary.get(LISTS_KEY, {})
     if unwrapped_objs := summary.get(UNWRAPPED_OBJECTS_KEY):
         cells = join_unwrapped_objects(cells, unwrapped_objs, list_cols)
@@ -108,6 +117,8 @@ def _read_tsv_records(
     dictionaries = load_column_dictionaries(path, summary)
     companions = CompanionMerger(path, summary)
     form_headers = FormHeaderMerger(path, summary)
+    etymology_nodes = EtymologyNodeMerger(path, summary)
+    head_restorer = HeadTemplateRestorer(path, summary)
     joined = (
         bool(summary.get(CONSTANT_COLUMNS_KEY))
         or bool(summary.get(MAPPED_COLUMNS_KEY))
@@ -115,6 +126,8 @@ def _read_tsv_records(
         or bool(dictionaries)
         or companions.active
         or form_headers.active
+        or etymology_nodes.active
+        or head_restorer.active
         or bool(summary.get(UNIFORM_LISTS_KEY))
         or names != header
     )
@@ -131,9 +144,13 @@ def _read_tsv_records(
             raw_cells = dict(zip(header, values, strict=True))
             if companions.active:
                 companions.merge_into(position, raw_cells)
-            cells = _restore_cells(raw_cells, summary, dictionaries)
+            cells = _restore_cells(
+                raw_cells, summary, dictionaries, head_restorer
+            )
             if form_headers.active:
                 form_headers.merge_into(position, cells)
+            if etymology_nodes.active:
+                etymology_nodes.merge_into(position, cells)
             yield Record(
                 file,
                 table,
@@ -164,12 +181,16 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
         for meta in summary.get(COMPANION_TABLES_KEY, {}).values()
         for col in meta.get("value_columns", ())
     ]
+    derived_head_cols = summary.get(DERIVED_HEAD_TEMPLATES_KEY, {}).get(
+        "columns", ()
+    )
     columns = [
         *summary["columns"],
         *summary.get(CONSTANT_COLUMNS_KEY, ()),
         *summary.get(MAPPED_COLUMNS_KEY, ()),
         *summary.get(SHAPE_CONSTANT_COLUMNS_KEY, ()),
         *companion_cols,
+        *derived_head_cols,
     ]
     if TokenRows.from_summary(summary):
         return columns

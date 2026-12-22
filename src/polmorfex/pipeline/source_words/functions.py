@@ -50,6 +50,7 @@ from polmorfex.pipeline.form_cleanup import (
     filter_template_group,
     form_deferral_rule_for,
     split_deferred_forms,
+    strip_implicit_tag,
     template_filters_for,
 )
 from polmorfex.pipeline.form_headers import (
@@ -61,6 +62,14 @@ from polmorfex.pipeline.form_headers import (
     default_rule_summary,
     extract_form_headers,
     form_header_rule_for,
+)
+from polmorfex.pipeline.inflected_cleanup import (
+    DERIVED_HEAD_TEMPLATES_KEY,
+    HEAD_ARGS2_EXCEPTION_COLUMNS,
+    DerivedHeadRule,
+    derived_head_rule_for,
+    derived_head_summary,
+    extract_inflected_head_templates,
 )
 from polmorfex.pipeline.lifted_tables.constants import (
     DEPTHS_KEY,
@@ -314,6 +323,10 @@ def dictionary_summary(
     entry["value_column"] = val_col
     if spec.element_wise:
         entry["element_wise"] = True
+    if spec.implicit_tag:
+        entry["implicit_tag"] = spec.implicit_tag
+    if spec.sorted_list:
+        entry["sorted"] = True
     return entry
 
 
@@ -401,6 +414,7 @@ class TableWriters:
     uniform_lists: tuple[str, ...]
     form_deferral: FormDeferralRule | None
     form_header_rule: FormHeaderRule | None
+    derived_head_rule: DerivedHeadRule | None
     template_filters: tuple[TemplateFilterRule, ...]
     clean_etymology: bool
     dedup_groups: dict[str, tuple[str, ...]]
@@ -419,6 +433,8 @@ class TableWriters:
     form_headers: dict[str, SampledTsvWriter]
     form_headers_rows: dict[str, int]
     form_headers_standard: dict[str, int]
+    head_exc_writers: dict[str, SampledTsvWriter]
+    head_matched: dict[str, int]
     dedup_removed: dict[tuple[str, str], int]
     dedup_affected: dict[tuple[str, str], int]
     tmpl_filtered_removed: dict[tuple[str, str], int]
@@ -478,6 +494,15 @@ class TableWriters:
                 processed, self.unwrapped_labelled
             )
         reason, defer_cols = self._deferral_trigger(processed)
+        if not defer_cols and self.split and self.split.matches(processed):
+            split_consts = dict(self.split.constant_columns)
+            bad_const = non_constant_hits(processed, split_consts)
+            if bad_const:
+                processed, reason, defer_cols = (
+                    row,
+                    NON_CONSTANT_REASON,
+                    bad_const,
+                )
         if defer_cols:
             return row, reason, defer_cols
         if self.filtered_values or self.filtered_patterns:
@@ -499,15 +524,55 @@ class TableWriters:
             item for item in self.companions if not item[0].table_part
         )
 
+    def _constants_for(self, part: str) -> dict[str, str]:
+        """Return constant columns applicable to ``part``."""
+        merged = dict(self.constants)
+        if self.split and part == self.split.table_name:
+            merged.update(self.split.constant_columns)
+        return merged
+
+    def _dict_specs_for(self, part: str) -> tuple[DictionaryColumnSpec, ...]:
+        """Return dictionary specs applicable to ``part``."""
+        is_split = bool(self.split and part == self.split.table_name)
+        if is_split:
+            return tuple(
+                s for s in self.dictionary_specs if s.table_part == part
+            )
+        return tuple(s for s in self.dictionary_specs if not s.table_part)
+
+    def _derived_head_cols_for(self, part: str) -> tuple[str, ...]:
+        """Return omitted derived head-template columns."""
+        if (
+            self.derived_head_rule
+            and part == self.derived_head_rule.table_part
+        ):
+            return self.derived_head_rule.columns
+        return ()
+
     def _columns_for(self, part: str) -> list[str]:
         """Return active TSV columns for ``part``."""
         if self.split and part == self.split.table_name:
             comp_cols = tuple(
                 col for _, cols in self._companions_for(part) for col in cols
             )
-            return drop_columns(
-                self.active_columns, (*self.split.empty_columns, *comp_cols)
+            const_cols = tuple(col for col, _ in self.split.constant_columns)
+            derived_cols = self._derived_head_cols_for(part)
+            cols = drop_columns(
+                self.active_columns,
+                (
+                    *self.split.empty_columns,
+                    *comp_cols,
+                    *const_cols,
+                    *derived_cols,
+                ),
             )
+            if self.split.column_order:
+                present = set(cols)
+                ordered = [c for c in self.split.column_order if c in present]
+                ordered_set = set(ordered)
+                ordered.extend(c for c in cols if c not in ordered_set)
+                return ordered
+            return cols
         return self.active_columns
 
     def _omitted_for(self, part: str) -> tuple[str, ...]:
@@ -656,6 +721,9 @@ class TableWriters:
             )
         if self.uniform_lists:
             processed = collapse_uniform_row(processed, self.uniform_lists)
+        self._extract_derived_heads(
+            stack, (active_part, active_target), processed, sampling
+        )
         if self.dictionary_specs:
             processed = self._encode_dictionaries(
                 stack, active_part, active_target, processed, part_cols_set
@@ -865,6 +933,7 @@ class TableWriters:
             group: cols
             for group, cols in self.dedup_groups.items()
             if set(cols) <= part_cols
+            and not (self.clean_etymology and group == "etymology_templates")
         }
         if not active_groups:
             return row
@@ -919,7 +988,7 @@ class TableWriters:
         """Replace dictionary-encoded cells with stable IDs."""
         updated = dict(row)
         location = (part, active_target)
-        for spec in self.dictionary_specs:
+        for spec in self._dict_specs_for(part):
             if spec.column not in part_cols:
                 continue
             val = updated.get(spec.column, "")
@@ -937,10 +1006,53 @@ class TableWriters:
                 ]
                 updated[spec.column] = json_text(ids)
             else:
+                encoded = (
+                    strip_implicit_tag(
+                        val, spec.implicit_tag, sorted_list=spec.sorted_list
+                    )
+                    if spec.implicit_tag
+                    else val
+                )
                 updated[spec.column] = self._intern_dict_value(
-                    stack, location, spec, val
+                    stack, location, spec, encoded
                 )
         return updated
+
+    def _extract_derived_heads(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        row: dict[str, str],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Validate head templates and record args.2 exceptions."""
+        rule = self.derived_head_rule
+        part, active_target = location
+        if rule is None or part != rule.table_part:
+            return
+        exc_cell, matched = extract_inflected_head_templates(row)
+        if matched:
+            self.head_matched[part] = self.head_matched.get(part, 0) + 1
+            return
+        if exc_cell is None:
+            msg = "Missing args.2 value for head-template exception"
+            raise ValueError(msg)
+        if part not in self.head_exc_writers:
+            target = active_target.with_name(
+                f"{rule.exceptions_table}{TSV_SUFFIX}"
+            )
+            self.head_exc_writers[part] = open_writer(
+                stack, target, list(HEAD_ARGS2_EXCEPTION_COLUMNS)
+            )
+        writer = self.head_exc_writers[part]
+        sampled, key = sampling
+        values = (row.get(rule.key_column, ""), exc_cell)
+        writer.write_public(
+            values,
+            self._public_row(writer, values),
+            sampled=sampled,
+            key=key,
+        )
 
     def _deferred_forms_writer(
         self,
@@ -1076,7 +1188,7 @@ class TableWriters:
         )
         part_dict_cols = tuple(
             spec.column
-            for spec in self.dictionary_specs
+            for spec in self._dict_specs_for(part)
             if not spec.element_wise
             and (part, spec.column) in self.dict_writers
         )
@@ -1084,6 +1196,9 @@ class TableWriters:
             col for _, cols in self._companions_for(part) for col in cols
         )
         companion_cols_set = set(companion_cols)
+        part_consts = self._constants_for(part)
+        part_derived_head = self._derived_head_cols_for(part)
+        part_derived_set = set(part_derived_head)
         active_json = drop_columns(
             expand_labelled_columns(
                 expand_columns(self.json_columns, self.unwrapped_objs),
@@ -1091,10 +1206,11 @@ class TableWriters:
             ),
             (
                 *omitted,
-                *self.constants,
+                *part_consts,
                 *self.mapped,
                 *self.shape_constants,
                 *companion_cols,
+                *part_derived_head,
                 *part_dict_cols,
             ),
         )
@@ -1116,6 +1232,7 @@ class TableWriters:
             for col in self.unwrapped
             if col in part_cols_set
             or col in companion_cols_set
+            or col in part_derived_set
             or col in active_unwrapped_objs
             or col in labelled_triples
         ]
@@ -1177,7 +1294,25 @@ class TableWriters:
                     self.form_headers_standard.get(part, 0),
                 ),
             )
+        self._apply_head_metadata(summary, part)
         return summary
+
+    def _apply_head_metadata(self, summary: dict[str, Any], part: str) -> None:
+        """Attach head-template reconstruction metadata."""
+        if (
+            self.derived_head_rule
+            and part == self.derived_head_rule.table_part
+        ):
+            exc_entry: dict[str, Any] | None = None
+            if exc_writer := self.head_exc_writers.get(part):
+                exc_entry = exc_writer.summary(self.root)
+                exc_entry["columns"] = list(HEAD_ARGS2_EXCEPTION_COLUMNS)
+                exc_entry["json_columns"] = list(HEAD_ARGS2_EXCEPTION_COLUMNS)
+            summary[DERIVED_HEAD_TEMPLATES_KEY] = derived_head_summary(
+                self.derived_head_rule,
+                self.head_matched.get(part, 0),
+                exc_entry,
+            )
 
     def _apply_column_metadata(
         self,
@@ -1191,8 +1326,8 @@ class TableWriters:
         part_required = [c for c in self.required if c in part_cols_set]
         if part_required:
             summary[REQUIRED_COLUMNS_KEY] = part_required
-        if self.constants:
-            summary[CONSTANT_COLUMNS_KEY] = dict(self.constants)
+        if part_consts := self._constants_for(part):
+            summary[CONSTANT_COLUMNS_KEY] = part_consts
         self._apply_derived_metadata(summary, part, part_cols_set)
 
     def _apply_derived_metadata(
@@ -1284,7 +1419,7 @@ class TableWriters:
             spec.column: dictionary_summary(
                 self.root, self.dict_writers[(part, spec.column)], spec
             )
-            for spec in self.dictionary_specs
+            for spec in self._dict_specs_for(part)
             if (part, spec.column) in self.dict_writers
         }
         if part_dicts:
@@ -1354,6 +1489,7 @@ def export_table(
     uniform_lists = uniform_list_columns_for(source, active_columns)
     form_deferral = form_deferral_rule_for(source, active_columns)
     form_header_rule = form_header_rule_for(source, active_columns)
+    derived_head_rule = derived_head_rule_for(source, active_columns)
     template_filters = template_filters_for(source, active_columns)
     dedup_groups = deduplicated_lists_for(source, active_columns)
     dictionary_specs = dictionary_columns_for(source, active_columns)
@@ -1385,6 +1521,7 @@ def export_table(
         uniform_lists=uniform_lists,
         form_deferral=form_deferral,
         form_header_rule=form_header_rule,
+        derived_head_rule=derived_head_rule,
         template_filters=template_filters,
         clean_etymology=source in ETYMOLOGY_CLEANUP_SOURCES,
         dedup_groups=dedup_groups,
@@ -1403,6 +1540,8 @@ def export_table(
         form_headers={},
         form_headers_rows={},
         form_headers_standard={},
+        head_exc_writers={},
+        head_matched={},
         dedup_removed={},
         dedup_affected={},
         tmpl_filtered_removed={},

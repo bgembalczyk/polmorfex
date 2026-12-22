@@ -25,6 +25,7 @@ from polmorfex.pipeline.form_cleanup import (
     split_deferred_forms,
 )
 from polmorfex.pipeline.form_headers import FORM_HEADERS_KEY
+from polmorfex.pipeline.inflected_cleanup import DERIVED_HEAD_TEMPLATES_KEY
 from polmorfex.pipeline.lifted_tables.kaikki_keys import (
     KAIKKI_EN_ADMIN_CATEGORIES,
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
@@ -3719,6 +3720,14 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
                         "3": "en:live<id:alive>",
                     },
                 },
+                {
+                    "name": "ety",
+                    "args": {
+                        "1": "pl",
+                        "2": ":ubor",
+                        "3": "en:live<id:broadcast>",
+                    },
+                },
             ],
             "senses": [sense],
             "dataset": "kaikki_enwiktionary",
@@ -3827,11 +3836,25 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
         ).records("records")
     )
     assert json.loads(read_back[0].cells["etymology_templates"]) == [
-        {"name": "ety", "args": {"1": "pl", "2": ":ubor", "3": "en:live"}}
+        {
+            "name": "ety",
+            "args": {"1": "pl", "2": ":ubor", "3": "en:live<id:alive>"},
+        },
+        {
+            "name": "ety",
+            "args": {"1": "pl", "2": ":ubor", "3": "en:live<id:broadcast>"},
+        },
     ]
     # Duplicate wolej template collapsed after stripping ref markup.
     assert json.loads(read_back[1].cells["etymology_templates"]) == [
-        {"name": "ety", "args": {"1": "pl", "2": ":bor", "3": "en:volley"}}
+        {
+            "name": "ety",
+            "args": {
+                "1": "pl",
+                "2": ":bor<unc>",
+                "3": "en:volley<ety:uder<frm:volée>>",
+            },
+        }
     ]
     assert json.loads(read_back[2].cells["etymology_templates"]) == [
         {"name": "af", "args": {"1": "pl", "2": "na", "3": "English full"}}
@@ -3850,12 +3873,15 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
     live_arg3 = [
         r for r in n_rows if r["word"] == '"live"' and r["arg_index"] == "3"
     ]
-    assert len(live_arg3) == 1
+    assert len(live_arg3) == TWO
     assert (
         live_arg3[0]["lang"],
         live_arg3[0]["term"],
         live_arg3[0]["sense_id"],
     ) == ('"en"', '"live"', '"alive"')
+
+    assert live_arg3[1]["sense_id"] == '"broadcast"'
+    assert live_arg3[1]["template_index"] == "1"
 
     wolej_arg3 = [
         r for r in n_rows if r["word"] == '"wolej"' and r["arg_index"] == "3"
@@ -4144,3 +4170,211 @@ def test_stage00b_kaikki_en_self_links_and_inflected_categories(
     assert json.loads(read_back[1].cells["senses"])[0]["categories"] == [
         {"name": "Greater Poland Polish"}
     ]
+
+
+def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
+    tmp_path: Path,
+) -> None:
+    """Reduce inflected_forms.tsv to 5 columns with lossless 00c."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+    records: list[dict[str, Any]] = [
+        {
+            "word": "kocie",
+            "pos": "noun",
+            "head_templates": [
+                {"name": "head", "args": {"1": "pl", "2": "noun form"}}
+            ],
+            "senses": [
+                {
+                    "tags": ["form-of", "locative", "singular"],
+                    "id": "en-kocie-1",
+                    "categories": [{"name": "Pages with 1 entry"}],
+                    "form_of": [{"word": "kot"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "lepszą",
+            "pos": "adj",
+            "head_templates": [
+                {
+                    "name": "head",
+                    "args": {"1": "pl", "2": "comparative adjective form"},
+                }
+            ],
+            "senses": [
+                {
+                    "tags": ["accusative", "feminine", "form-of", "singular"],
+                    "id": "en-lepsza-1",
+                    "categories": [{"name": "Pages with 1 entry"}],
+                    "form_of": [{"word": "lepszy"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "pisząc",
+            "pos": "verb",
+            "head_templates": [
+                {"name": "pl-participle", "args": {"1": "cont-adv"}}
+            ],
+            "senses": [
+                {
+                    "tags": [
+                        "adverbial",
+                        "contemporary",
+                        "form-of",
+                        "participle",
+                    ],
+                    "id": "en-piszac-1",
+                    "categories": [{"name": "Pages with 1 entry"}],
+                    "form_of": [{"word": "pisać"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "napisawszy",
+            "pos": "verb",
+            "head_templates": [
+                {"name": "pl-participle", "args": {"1": "ant-adv"}}
+            ],
+            "senses": [
+                {
+                    "tags": [
+                        "adverbial",
+                        "anterior",
+                        "form-of",
+                        "participle",
+                    ],
+                    "id": "en-napisawszy-1",
+                    "categories": [{"name": "Pages with 1 entry"}],
+                    "form_of": [{"word": "napisać"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "piszący",
+            "pos": "verb",
+            "head_templates": [
+                {"name": "pl-participle", "args": {"1": "act"}}
+            ],
+            "senses": [
+                {
+                    "tags": ["active", "adjectival", "form-of", "participle"],
+                    "id": "en-piszacy-1",
+                    "categories": [{"name": "Pages with 1 entry"}],
+                    "form_of": [{"word": "pisać"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "pisany",
+            "pos": "verb",
+            "head_templates": [
+                {"name": "pl-participle", "args": {"1": "pass"}}
+            ],
+            "senses": [
+                {
+                    "tags": ["adjectival", "form-of", "participle", "passive"],
+                    "id": "en-pisany-1",
+                    "categories": [{"name": "Pages with 1 entry"}],
+                    "form_of": [{"word": "pisać"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "czytając",
+            "pos": "verb",
+            "head_templates": [
+                {"name": "head", "args": {"1": "pl", "2": "verb form"}}
+            ],
+            "senses": [
+                {
+                    "tags": [
+                        "adverbial",
+                        "contemporary",
+                        "form-of",
+                        "participle",
+                    ],
+                    "id": "en-czytajac-1",
+                    "categories": [{"name": "Pages with 1 entry"}],
+                    "form_of": [{"word": "czytać"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        records,
+        json_columns=["word", "pos", "head_templates", "senses"],
+    )
+    out = tmp_path / "00b"
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    assert (result.records, result.deferred) == (len(records), 0)
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    inf_tbl = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"][
+        "inflected_forms"
+    ]
+    assert inf_tbl["columns"] == [
+        "word",
+        "pos",
+        "senses.form_of.word",
+        "senses.tags",
+        "senses.id",
+    ]
+    assert inf_tbl[CONSTANT_COLUMNS_KEY] == {"dataset": "kaikki_enwiktionary"}
+    tags_meta = inf_tbl[DICTIONARY_COLUMNS_KEY]["senses.tags"]
+    assert (
+        tags_meta["path"]
+        == "kaikki_enwiktionary/inflected_forms_tags_schemas.tsv"
+    )
+    assert tags_meta["implicit_tag"] == "form-of"
+    assert tags_meta["sorted"] is True
+    # Shared tag schema for pisząc and czytając -> 6 unique schemas.
+    expected_schemas = 6
+    assert tags_meta["rows"] == expected_schemas
+    schemas_text = (
+        out / "kaikki_enwiktionary" / "inflected_forms_tags_schemas.tsv"
+    ).read_text("utf-8")
+    assert "form-of" not in schemas_text
+
+    head_meta = inf_tbl[DERIVED_HEAD_TEMPLATES_KEY]
+    expected_matched = 5
+    assert head_meta["matched_rows"] == expected_matched
+    assert head_meta["exceptions_file"]["rows"] == TWO
+
+    # Stage 00c restores head_templates, senses.tags order, dataset.
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_enwiktionary",
+            summary["tables"]["kaikki_enwiktionary"],
+        ).records("inflected_forms")
+    )
+    assert len(read_back) == len(records)
+    for rec, orig in zip(read_back, records, strict=True):
+        assert rec.cells["dataset"] == "kaikki_enwiktionary"
+        assert (
+            json.loads(rec.cells["head_templates"]) == orig["head_templates"]
+        )
+        got_sense = json.loads(rec.cells["senses"])[0]
+        assert got_sense["tags"] == orig["senses"][0]["tags"]
+        assert got_sense["form_of"] == orig["senses"][0]["form_of"]
+        assert got_sense["id"] == orig["senses"][0]["id"]
+        assert got_sense["categories"] == []

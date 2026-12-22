@@ -1,101 +1,101 @@
-head_templates.name	head_templates.args.1	head_templates.args.2	pos	senses.tags	senses.id	senses.categories.name	senses.form_of.word	word	dataset
-"head"	"pl"	"verb form"	"verb"	["form-of","masculine","past","personal","plural","third-person"]	"en-wyglądali-pl-verb-ChIF48WF"	[]	"wyglądać"	"wyglądali"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["first-person","form-of","nonvirile","past"]	"en-znajdowałyśmy-pl-verb-apzbd6mx"	[]	"znajdować"	"znajdowałyśmy"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","masculine","past","personal","plural","second-person"]	"en-maszerowaliście-pl-verb-15cA6kTy"	[]	"maszerować"	"maszerowaliście"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["conditional","form-of","masculine","singular","third-person"]	"en-drukowałby-pl-verb-DmPXl5l5"	[]	"drukować"	"drukowałby"	kaikki_enwiktionary
-"head"	"pl"	"participle form"	"verb"	["feminine","form-of","nominative","participle","singular"]	"en-zmieniająca-pl-verb-cXKTlrdZ"	[]	"zmieniający"	"zmieniająca"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","masculine","past","personal","plural","third-person"]	"en-napowietrzali-pl-verb-IziYC0VJ"	[]	"napowietrzać"	"napowietrzali"	kaikki_enwiktionary
-"head"	"pl"	"participle form"	"verb"	["feminine","form-of","nominative","participle","singular"]	"en-rozpaczająca-pl-verb-6rY4qzEY"	[]	"rozpaczający"	"rozpaczająca"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","masculine","past","singular","third-person"]	"en-zabraniał-pl-verb-jLu6vJzX"	[]	"zabraniać"	"zabraniał"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","imperative","second-person","singular"]	"en-rysuj-pl-verb-c~C1XN3L"	[]	"rysować"	"rysuj"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["conditional","feminine","form-of","second-person","singular"]	"en-tatuowałabyś-pl-verb-cVLUrYjS"	[]	"tatuować"	"tatuowałabyś"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["conditional","first-person","form-of","nonvirile","plural"]	"en-symulowałybyśmy-pl-verb-6N7R-8oW"	[]	"symulować"	"symulowałybyśmy"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["first-person","form-of","plural","present"]	"en-komentujemy-pl-verb-Pxlxvbmn"	[]	"komentować"	"komentujemy"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","nonvirile","past","plural","second-person"]	"en-kolekcjonowałyście-pl-verb-kyutHo~Q"	[]	"kolekcjonować"	"kolekcjonowałyście"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","plural","present","third-person"]	"en-atakują-pl-verb-5KLYaBn8"	[]	"atakować"	"atakują"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","masculine","past","personal","plural","second-person"]	"en-grawerowaliście-pl-verb-QfGX7GaN"	[]	"grawerować"	"grawerowaliście"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","imperative","second-person","singular"]	"en-rozsadzaj-pl-verb-gWYy3307"	[]	"rozsadzać"	"rozsadzaj"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","plural","present","third-person"]	"en-uciekają-pl-verb-6gf6Aw4M"	[]	"uciekać"	"uciekają"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["conditional","form-of","nonvirile","plural","second-person"]	"en-znikałybyście-pl-verb-wUzFvwoe"	[]	"znikać"	"znikałybyście"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["conditional","form-of","masculine","personal","plural","second-person"]	"en-ziewalibyście-pl-verb-lknMFX6C"	[]	"ziewać"	"ziewalibyście"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","masculine","past","second-person","singular"]	"en-klikałeś-pl-verb-jKBjHSmg"	[]	"klikać"	"klikałeś"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["first-person","form-of","present","singular"]	"en-unikam-pl-verb-3bFxfG~A"	[]	"unikać"	"unikam"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["first-person","form-of","masculine","past","personal","plural"]	"en-oprowadzaliśmy-pl-verb-r2viWOF3"	[]	"oprowadzać"	"oprowadzaliśmy"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["conditional","form-of","masculine","singular","third-person"]	"en-nalewałby-pl-verb-8eyfWbb6"	[]	"nalewać"	"nalewałby"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","plural","present","third-person"]	"en-opowiadają-pl-verb-6lGeOSMv"	[]	"opowiadać"	"opowiadają"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["conditional","form-of","neuter","singular","third-person"]	"en-wyłączałoby-pl-verb-RNyPHc7b"	[]	"wyłączać"	"wyłączałoby"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["conditional","first-person","form-of","masculine","singular"]	"en-rozmawiałbym-pl-verb-vVwprorW"	[]	"rozmawiać"	"rozmawiałbym"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","masculine","past","personal","plural","second-person"]	"en-zabieraliście-pl-verb-GAWDhpf3"	[]	"zabierać"	"zabieraliście"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","singular","vocative"]	"en-pistacjo-pl-noun-O0jOSuEI"	[]	"pistacja"	"pistacjo"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","instrumental","plural"]	"en-cywilizacjami-pl-noun-aiAgyMeE"	[]	"cywilizacja"	"cywilizacjami"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","genitive","plural"]	"en-marchewek-pl-noun-7zBYWTyf"	[]	"marchewka"	"marchewek"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","masculine","past","second-person","singular"]	"en-zdiagnozowałeś-pl-verb-DNYTs5Hn"	[]	"zdiagnozować"	"zdiagnozowałeś"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["dative","form-of","singular"]	"en-pralce-pl-noun-6s3fMd15"	[]	"pralka"	"pralce"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","instrumental","plural"]	"en-naczyniówkami-pl-noun-yH3XBp43"	[]	"naczyniówka"	"naczyniówkami"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","genitive","plural"]	"en-bułek-pl-noun-5EM7nkLs"	[]	"bułka"	"bułek"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","genitive","plural"]	"en-Holenderek-pl-noun-WsBZgcYw"	[]	"Holenderka"	"Holenderek"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","locative","plural"]	"en-pisarkach-pl-noun-eyR44Es9"	[]	"pisarka"	"pisarkach"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","instrumental","singular"]	"en-katarynką-pl-noun-cW2SOKFy"	[]	"katarynka"	"katarynką"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["dative","form-of","singular"]	"en-prosięciu-pl-noun-X5jYCJpl"	[]	"prosię"	"prosięciu"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","masculine","past","second-person","singular"]	"en-wolałeś-pl-verb-lVFa5dFw"	[]	"woleć"	"wolałeś"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["feminine","form-of","past","second-person","singular"]	"en-wolałaś-pl-verb-XnH8go3O"	[]	"woleć"	"wolałaś"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["feminine","first-person","form-of","past","singular"]	"en-zobaczyłam-pl-verb-myhrjMBE"	[]	"zobaczyć"	"zobaczyłam"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","present","singular","third-person"]	"en-zachowuje-pl-verb-t~iMULJw"	[]	"zachowywać"	"zachowuje"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","imperative","second-person","singular"]	"en-zaprogramuj-pl-verb-Bv3NtUUg"	[]	"zaprogramować"	"zaprogramuj"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","imperative","second-person","singular"]	"en-nawiń-pl-verb-VG9CVdvo"	[]	"nawinąć"	"nawiń"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","imperative","second-person","singular"]	"en-dopomóż-pl-verb-~p~-8SEh"	[]	"dopomóc"	"dopomóż"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","imperative","second-person","singular"]	"en-podupadnij-pl-verb-w4FWUdU3"	[]	"podupaść"	"podupadnij"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["first-person","form-of","indicative","present","singular"]	"en-pasę-pl-verb-ayGyzaig"	[]	"paść"	"pasę"	kaikki_enwiktionary
-"head"	"pl"	"adjective form"	"adj"	["form-of","masculine","nominative","personal","plural","vocative"]	"en-szałowi-pl-adj-Joh8qLGO"	[]	"szałowy"	"szałowi"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["dative","form-of","singular"]	"en-szałowi-pl-noun-U60fUphA"	[]	"szał"	"szałowi"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","future","plural","second-person"]	"en-odetchniecie-pl-verb-5d0xpS~1"	[]	"odetchnąć"	"odetchniecie"	kaikki_enwiktionary
-"head"	"pl"	"adjective form"	"adj"	["form-of","nominative","plural","virile","vocative"]	"en-durni-pl-adj-LZQtjxhR"	[]	"durny"	"durni"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["accusative","form-of","genitive","plural"]	"en-durni-pl-noun-7YbjqoEv"	[]	"dureń"	"durni"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["dative","form-of","locative","singular"]	"en-abonowaniu-pl-noun-3TcILFON"	[]	"abonowanie"	"abonowaniu"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","singular","vocative"]	"en-ciapo-pl-noun-plgSw2Oi"	[]	"ciapa"	"ciapo"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","imperative","second-person","singular"]	"en-namów-pl-verb-RwJlD65T"	[]	"namówić"	"namów"	kaikki_enwiktionary
-"head"	"pl"	"adjective form"	"adj"	["form-of","nominative","plural","virile","vocative"]	"en-orzechowi-pl-adj-i4lDiYTR"	[]	"orzechowy"	"orzechowi"	kaikki_enwiktionary
-"head"	"pl"	"adjective form"	"adj"	["dative","feminine","form-of","genitive","locative","singular"]	"en-właściwej-pl-adj-oQx8lBd2"	[]	"właściwy"	"właściwej"	kaikki_enwiktionary
-"head"	"pl"	"adjective form"	"adj"	["form-of","instrumental","plural"]	"en-obcymi-pl-adj-Qmc0n-fD"	[]	"obcy"	"obcymi"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","genitive","plural"]	"en-ranków-pl-noun-MGet21UN"	[]	"ranek"	"ranków"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","impersonal","past"]	"en-wiedziano-pl-verb-r1t0yTqI"	[]	"wiedzieć"	"wiedziano"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["dative","form-of","plural"]	"en-lodom-pl-noun-6cZ8PN~P"	[]	"lody"	"lodom"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","past","plural","third-person","virile"]	"en-wyparli-pl-verb-ONQO61b~"	[]	"wyprzeć"	"wyparli"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["first-person","form-of","future","singular"]	"en-opielę-pl-verb-hFfBp28w"	[]	"opielić"	"opielę"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","masculine","past","second-person","singular"]	"en-śmiałeś-pl-verb-VwPBVOKc"	[]	"śmiać"	"śmiałeś"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","masculine","past","second-person","singular"]	"en-śmiałeś-pl-verb-U-TgAv8u"	[]	"śmieć"	"śmiałeś"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["feminine","form-of","past","second-person","singular"]	"en-wiozłaś-pl-verb-UxHksm8K"	[]	"wieźć"	"wiozłaś"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","nonvirile","past","plural","third-person"]	"en-gęgały-pl-verb-9tAcPktq"	[]	"gęgać"	"gęgały"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","instrumental","plural"]	"en-cytrynami-pl-noun-9zaWAU48"	[]	"cytryna"	"cytrynami"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","imperative","second-person","singular"]	"en-złaj-pl-verb-SWGmI7Li"	[]	"złajać"	"złaj"	kaikki_enwiktionary
-"head"	"pl"	"adjective form"	"adj"	["accusative","feminine","form-of","instrumental","singular"]	"en-wartą-pl-adj-vVRqb7Wd"	[]	"wart"	"wartą"	kaikki_enwiktionary
-"head"	"pl"	"participle form"	"verb"	["form-of","nominative","participle","plural","virile","vocative"]	"en-żegnani-pl-verb-3KMqH363"	[]	"żegnany"	"żegnani"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","imperative","second-person","singular"]	"en-zmarszcz-pl-verb-kmWXpAAT"	[]	"zmarszczyć"	"zmarszcz"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["first-person","form-of","present","singular"]	"en-korzystam-pl-verb-EC9NoVyj"	[]	"korzystać"	"korzystam"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","instrumental","plural"]	"en-rodzicielami-pl-noun-g-Si3Cn3"	[]	"rodziciel"	"rodzicielami"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","instrumental","plural"]	"en-głupolami-pl-noun-On0bt9Sk"	[]	"głupol"	"głupolami"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","genitive","plural"]	"en-kobz-pl-noun-730Fp9Y0"	[]	"kobza"	"kobz"	kaikki_enwiktionary
-"head"	"pl"	"adjective form"	"adj"	["form-of","instrumental","plural"]	"en-węglowymi-pl-adj-tvFJXJ-J"	[]	"węglowy"	"węglowymi"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","imperative","second-person","singular"]	"en-żgaj-pl-verb-IA7rjnCo"	[]	"żgać"	"żgaj"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","imperative","second-person","singular"]	"en-prześlij-pl-verb-ZYHvIFKc"	[]	"przesłać"	"prześlij"	kaikki_enwiktionary
-"head"	"pl"	"adjective form"	"adj"	["accusative","feminine","form-of","instrumental","singular"]	"en-abderycką-pl-adj-iXs6b35M"	[]	"abderycki"	"abderycką"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["dative","form-of","plural"]	"en-Afrykanom-pl-noun-p9VZmg~Y"	[]	"Afrykanin"	"Afrykanom"	kaikki_enwiktionary
-"head"	"pl"	"verb forms"	"verb"	["first-person","form-of","indicative","present","singular"]	"en-podszywam-pl-verb-JT~j-s5Y"	[]	"podszywać"	"podszywam"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["form-of","imperative","second-person","singular"]	"en-przystaw-pl-verb-RdOBMy1R"	[]	"przystawić"	"przystaw"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","instrumental","singular"]	"en-koloraturą-pl-noun-1O1mHrvv"	[]	"koloratura"	"koloraturą"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","instrumental","singular"]	"en-naprawą-pl-noun-MKmP2Rzj"	[]	"naprawa"	"naprawą"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["dative","form-of","plural"]	"en-cygarom-pl-noun-kkd1xvLO"	[]	"cygaro"	"cygarom"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["accusative","form-of","singular"]	"en-kwerendę-pl-noun-mkwWUX8w"	[]	"kwerenda"	"kwerendę"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","instrumental","singular"]	"en-cholewą-pl-noun-rJTlWi2r"	[]	"cholewa"	"cholewą"	kaikki_enwiktionary
-"head"	"pl"	"proper noun form"	"name"	["form-of","instrumental","singular"]	"en-Cholewą-pl-name-S93nANL2"	[]	"Cholewa"	"Cholewą"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["dative","form-of","plural"]	"en-kalkom-pl-noun-d5GnEYci"	[]	"kalka"	"kalkom"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","instrumental","singular"]	"en-kaskadą-pl-noun-Hn4sHwes"	[]	"kaskada"	"kaskadą"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["accusative","form-of","singular"]	"en-cząstkę-pl-noun-9y53h5nE"	[]	"cząstka"	"cząstkę"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","instrumental","plural"]	"en-przewodami-pl-noun-UWMi8hvG"	[]	"przewód"	"przewodami"	kaikki_enwiktionary
-"head"	"pl"	"verb form"	"verb"	["conditional","first-person","form-of","neuter","singular"]	"en-przyprawiałobym-pl-verb-j2QHqt-Z"	[]	"przyprawiać"	"przyprawiałobym"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","instrumental","singular"]	"en-zamianą-pl-noun-Pywd4H8J"	[]	"zamiana"	"zamianą"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","genitive","singular"]	"en-funktora-pl-noun-mOoqDYX6"	[]	"funktor"	"funktora"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["form-of","instrumental","singular"]	"en-kuczmą-pl-noun-BlVTPFmk"	[]	"kuczma"	"kuczmą"	kaikki_enwiktionary
-"head"	"pl"	"proper noun form"	"name"	["accusative","form-of","singular"]	"en-Wojwodinę-pl-name-2FDDOJ-J"	[]	"Wojwodina"	"Wojwodinę"	kaikki_enwiktionary
-"head"	"pl"	"proper noun form"	"name"	["form-of","instrumental","singular"]	"en-Niemczą-pl-name-yk1z97~l"	[]	"Niemcza"	"Niemczą"	kaikki_enwiktionary
-"head"	"pl"	"noun form"	"noun"	["accusative","form-of","singular"]	"en-amfę-pl-noun-0J~DasmW"	[]	"amfa"	"amfę"	kaikki_enwiktionary
+word	pos	senses.form_of.word	senses.tags	senses.id	sources
+"wyglądali"	"verb"	"wyglądać"	20	"en-wyglądali-pl-verb-ChIF48WF"	kaikki_enwiktionary
+"znajdowałyśmy"	"verb"	"znajdować"	127	"en-znajdowałyśmy-pl-verb-apzbd6mx"	kaikki_enwiktionary
+"maszerowaliście"	"verb"	"maszerować"	117	"en-maszerowaliście-pl-verb-15cA6kTy"	kaikki_enwiktionary
+"drukowałby"	"verb"	"drukować"	105	"en-drukowałby-pl-verb-DmPXl5l5"	kaikki_enwiktionary
+"zmieniająca"	"verb"	"zmieniający"	62	"en-zmieniająca-pl-verb-cXKTlrdZ"	kaikki_enwiktionary
+"napowietrzali"	"verb"	"napowietrzać"	20	"en-napowietrzali-pl-verb-IziYC0VJ"	kaikki_enwiktionary
+"rozpaczająca"	"verb"	"rozpaczający"	62	"en-rozpaczająca-pl-verb-6rY4qzEY"	kaikki_enwiktionary
+"zabraniał"	"verb"	"zabraniać"	35	"en-zabraniał-pl-verb-jLu6vJzX"	kaikki_enwiktionary
+"rysuj"	"verb"	"rysować"	11	"en-rysuj-pl-verb-c~C1XN3L"	kaikki_enwiktionary
+"tatuowałabyś"	"verb"	"tatuować"	104	"en-tatuowałabyś-pl-verb-cVLUrYjS"	kaikki_enwiktionary
+"symulowałybyśmy"	"verb"	"symulować"	111	"en-symulowałybyśmy-pl-verb-6N7R-8oW"	kaikki_enwiktionary
+"komentujemy"	"verb"	"komentować"	93	"en-komentujemy-pl-verb-Pxlxvbmn"	kaikki_enwiktionary
+"kolekcjonowałyście"	"verb"	"kolekcjonować"	99	"en-kolekcjonowałyście-pl-verb-kyutHo~Q"	kaikki_enwiktionary
+"atakują"	"verb"	"atakować"	94	"en-atakują-pl-verb-5KLYaBn8"	kaikki_enwiktionary
+"grawerowaliście"	"verb"	"grawerować"	117	"en-grawerowaliście-pl-verb-QfGX7GaN"	kaikki_enwiktionary
+"rozsadzaj"	"verb"	"rozsadzać"	11	"en-rozsadzaj-pl-verb-gWYy3307"	kaikki_enwiktionary
+"uciekają"	"verb"	"uciekać"	94	"en-uciekają-pl-verb-6gf6Aw4M"	kaikki_enwiktionary
+"znikałybyście"	"verb"	"znikać"	112	"en-znikałybyście-pl-verb-wUzFvwoe"	kaikki_enwiktionary
+"ziewalibyście"	"verb"	"ziewać"	119	"en-ziewalibyście-pl-verb-lknMFX6C"	kaikki_enwiktionary
+"klikałeś"	"verb"	"klikać"	95	"en-klikałeś-pl-verb-jKBjHSmg"	kaikki_enwiktionary
+"unikam"	"verb"	"unikać"	29	"en-unikam-pl-verb-3bFxfG~A"	kaikki_enwiktionary
+"oprowadzaliśmy"	"verb"	"oprowadzać"	116	"en-oprowadzaliśmy-pl-verb-r2viWOF3"	kaikki_enwiktionary
+"nalewałby"	"verb"	"nalewać"	105	"en-nalewałby-pl-verb-8eyfWbb6"	kaikki_enwiktionary
+"opowiadają"	"verb"	"opowiadać"	94	"en-opowiadają-pl-verb-6lGeOSMv"	kaikki_enwiktionary
+"wyłączałoby"	"verb"	"wyłączać"	107	"en-wyłączałoby-pl-verb-RNyPHc7b"	kaikki_enwiktionary
+"rozmawiałbym"	"verb"	"rozmawiać"	101	"en-rozmawiałbym-pl-verb-vVwprorW"	kaikki_enwiktionary
+"zabieraliście"	"verb"	"zabierać"	117	"en-zabieraliście-pl-verb-GAWDhpf3"	kaikki_enwiktionary
+"pistacjo"	"noun"	"pistacja"	9	"en-pistacjo-pl-noun-O0jOSuEI"	kaikki_enwiktionary
+"cywilizacjami"	"noun"	"cywilizacja"	51	"en-cywilizacjami-pl-noun-aiAgyMeE"	kaikki_enwiktionary
+"marchewek"	"noun"	"marchewka"	2	"en-marchewek-pl-noun-7zBYWTyf"	kaikki_enwiktionary
+"zdiagnozowałeś"	"verb"	"zdiagnozować"	95	"en-zdiagnozowałeś-pl-verb-DNYTs5Hn"	kaikki_enwiktionary
+"pralce"	"noun"	"pralka"	31	"en-pralce-pl-noun-6s3fMd15"	kaikki_enwiktionary
+"naczyniówkami"	"noun"	"naczyniówka"	51	"en-naczyniówkami-pl-noun-yH3XBp43"	kaikki_enwiktionary
+"bułek"	"noun"	"bułka"	2	"en-bułek-pl-noun-5EM7nkLs"	kaikki_enwiktionary
+"Holenderek"	"noun"	"Holenderka"	2	"en-Holenderek-pl-noun-WsBZgcYw"	kaikki_enwiktionary
+"pisarkach"	"noun"	"pisarka"	28	"en-pisarkach-pl-noun-eyR44Es9"	kaikki_enwiktionary
+"katarynką"	"noun"	"katarynka"	32	"en-katarynką-pl-noun-cW2SOKFy"	kaikki_enwiktionary
+"prosięciu"	"noun"	"prosię"	31	"en-prosięciu-pl-noun-X5jYCJpl"	kaikki_enwiktionary
+"wolałeś"	"verb"	"woleć"	95	"en-wolałeś-pl-verb-lVFa5dFw"	kaikki_enwiktionary
+"wolałaś"	"verb"	"woleć"	96	"en-wolałaś-pl-verb-XnH8go3O"	kaikki_enwiktionary
+"zobaczyłam"	"verb"	"zobaczyć"	65	"en-zobaczyłam-pl-verb-myhrjMBE"	kaikki_enwiktionary
+"zachowuje"	"verb"	"zachowywać"	8	"en-zachowuje-pl-verb-t~iMULJw"	kaikki_enwiktionary
+"zaprogramuj"	"verb"	"zaprogramować"	11	"en-zaprogramuj-pl-verb-Bv3NtUUg"	kaikki_enwiktionary
+"nawiń"	"verb"	"nawinąć"	11	"en-nawiń-pl-verb-VG9CVdvo"	kaikki_enwiktionary
+"dopomóż"	"verb"	"dopomóc"	11	"en-dopomóż-pl-verb-~p~-8SEh"	kaikki_enwiktionary
+"podupadnij"	"verb"	"podupaść"	11	"en-podupadnij-pl-verb-w4FWUdU3"	kaikki_enwiktionary
+"pasę"	"verb"	"paść"	42	"en-pasę-pl-verb-ayGyzaig"	kaikki_enwiktionary
+"szałowi"	"adj"	"szałowy"	70	"en-szałowi-pl-adj-Joh8qLGO"	kaikki_enwiktionary
+"szałowi"	"noun"	"szał"	31	"en-szałowi-pl-noun-U60fUphA"	kaikki_enwiktionary
+"odetchniecie"	"verb"	"odetchnąć"	68	"en-odetchniecie-pl-verb-5d0xpS~1"	kaikki_enwiktionary
+"durni"	"adj"	"durny"	16	"en-durni-pl-adj-LZQtjxhR"	kaikki_enwiktionary
+"durni"	"noun"	"dureń"	59	"en-durni-pl-noun-7YbjqoEv"	kaikki_enwiktionary
+"abonowaniu"	"noun"	"abonowanie"	14	"en-abonowaniu-pl-noun-3TcILFON"	kaikki_enwiktionary
+"ciapo"	"noun"	"ciapa"	9	"en-ciapo-pl-noun-plgSw2Oi"	kaikki_enwiktionary
+"namów"	"verb"	"namówić"	11	"en-namów-pl-verb-RwJlD65T"	kaikki_enwiktionary
+"orzechowi"	"adj"	"orzechowy"	16	"en-orzechowi-pl-adj-i4lDiYTR"	kaikki_enwiktionary
+"właściwej"	"adj"	"właściwy"	80	"en-właściwej-pl-adj-oQx8lBd2"	kaikki_enwiktionary
+"obcymi"	"adj"	"obcy"	51	"en-obcymi-pl-adj-Qmc0n-fD"	kaikki_enwiktionary
+"ranków"	"noun"	"ranek"	2	"en-ranków-pl-noun-MGet21UN"	kaikki_enwiktionary
+"wiedziano"	"verb"	"wiedzieć"	24	"en-wiedziano-pl-verb-r1t0yTqI"	kaikki_enwiktionary
+"lodom"	"noun"	"lody"	40	"en-lodom-pl-noun-6cZ8PN~P"	kaikki_enwiktionary
+"wyparli"	"verb"	"wyprzeć"	30	"en-wyparli-pl-verb-ONQO61b~"	kaikki_enwiktionary
+"opielę"	"verb"	"opielić"	13	"en-opielę-pl-verb-hFfBp28w"	kaikki_enwiktionary
+"śmiałeś"	"verb"	"śmiać"	95	"en-śmiałeś-pl-verb-VwPBVOKc"	kaikki_enwiktionary
+"śmiałeś"	"verb"	"śmieć"	95	"en-śmiałeś-pl-verb-U-TgAv8u"	kaikki_enwiktionary
+"wiozłaś"	"verb"	"wieźć"	96	"en-wiozłaś-pl-verb-UxHksm8K"	kaikki_enwiktionary
+"gęgały"	"verb"	"gęgać"	83	"en-gęgały-pl-verb-9tAcPktq"	kaikki_enwiktionary
+"cytrynami"	"noun"	"cytryna"	51	"en-cytrynami-pl-noun-9zaWAU48"	kaikki_enwiktionary
+"złaj"	"verb"	"złajać"	11	"en-złaj-pl-verb-SWGmI7Li"	kaikki_enwiktionary
+"wartą"	"adj"	"wart"	34	"en-wartą-pl-adj-vVRqb7Wd"	kaikki_enwiktionary
+"żegnani"	"verb"	"żegnany"	12	"en-żegnani-pl-verb-3KMqH363"	kaikki_enwiktionary
+"zmarszcz"	"verb"	"zmarszczyć"	11	"en-zmarszcz-pl-verb-kmWXpAAT"	kaikki_enwiktionary
+"korzystam"	"verb"	"korzystać"	29	"en-korzystam-pl-verb-EC9NoVyj"	kaikki_enwiktionary
+"rodzicielami"	"noun"	"rodziciel"	51	"en-rodzicielami-pl-noun-g-Si3Cn3"	kaikki_enwiktionary
+"głupolami"	"noun"	"głupol"	51	"en-głupolami-pl-noun-On0bt9Sk"	kaikki_enwiktionary
+"kobz"	"noun"	"kobza"	2	"en-kobz-pl-noun-730Fp9Y0"	kaikki_enwiktionary
+"węglowymi"	"adj"	"węglowy"	51	"en-węglowymi-pl-adj-tvFJXJ-J"	kaikki_enwiktionary
+"żgaj"	"verb"	"żgać"	11	"en-żgaj-pl-verb-IA7rjnCo"	kaikki_enwiktionary
+"prześlij"	"verb"	"przesłać"	11	"en-prześlij-pl-verb-ZYHvIFKc"	kaikki_enwiktionary
+"abderycką"	"adj"	"abderycki"	34	"en-abderycką-pl-adj-iXs6b35M"	kaikki_enwiktionary
+"Afrykanom"	"noun"	"Afrykanin"	40	"en-Afrykanom-pl-noun-p9VZmg~Y"	kaikki_enwiktionary
+"podszywam"	"verb"	"podszywać"	42	"en-podszywam-pl-verb-JT~j-s5Y"	kaikki_enwiktionary
+"przystaw"	"verb"	"przystawić"	11	"en-przystaw-pl-verb-RdOBMy1R"	kaikki_enwiktionary
+"koloraturą"	"noun"	"koloratura"	32	"en-koloraturą-pl-noun-1O1mHrvv"	kaikki_enwiktionary
+"naprawą"	"noun"	"naprawa"	32	"en-naprawą-pl-noun-MKmP2Rzj"	kaikki_enwiktionary
+"cygarom"	"noun"	"cygaro"	40	"en-cygarom-pl-noun-kkd1xvLO"	kaikki_enwiktionary
+"kwerendę"	"noun"	"kwerenda"	60	"en-kwerendę-pl-noun-mkwWUX8w"	kaikki_enwiktionary
+"cholewą"	"noun"	"cholewa"	32	"en-cholewą-pl-noun-rJTlWi2r"	kaikki_enwiktionary
+"Cholewą"	"name"	"Cholewa"	32	"en-Cholewą-pl-name-S93nANL2"	kaikki_enwiktionary
+"kalkom"	"noun"	"kalka"	40	"en-kalkom-pl-noun-d5GnEYci"	kaikki_enwiktionary
+"kaskadą"	"noun"	"kaskada"	32	"en-kaskadą-pl-noun-Hn4sHwes"	kaikki_enwiktionary
+"cząstkę"	"noun"	"cząstka"	60	"en-cząstkę-pl-noun-9y53h5nE"	kaikki_enwiktionary
+"przewodami"	"noun"	"przewód"	51	"en-przewodami-pl-noun-UWMi8hvG"	kaikki_enwiktionary
+"przyprawiałobym"	"verb"	"przyprawiać"	233	"en-przyprawiałobym-pl-verb-j2QHqt-Z"	kaikki_enwiktionary
+"zamianą"	"noun"	"zamiana"	32	"en-zamianą-pl-noun-Pywd4H8J"	kaikki_enwiktionary
+"funktora"	"noun"	"funktor"	7	"en-funktora-pl-noun-mOoqDYX6"	kaikki_enwiktionary
+"kuczmą"	"noun"	"kuczma"	32	"en-kuczmą-pl-noun-BlVTPFmk"	kaikki_enwiktionary
+"Wojwodinę"	"name"	"Wojwodina"	60	"en-Wojwodinę-pl-name-2FDDOJ-J"	kaikki_enwiktionary
+"Niemczą"	"name"	"Niemcza"	32	"en-Niemczą-pl-name-yk1z97~l"	kaikki_enwiktionary
+"amfę"	"noun"	"amfa"	60	"en-amfę-pl-noun-0J~DasmW"	kaikki_enwiktionary

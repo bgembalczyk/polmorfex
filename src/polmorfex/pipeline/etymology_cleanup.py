@@ -18,12 +18,16 @@ import json
 import re
 from dataclasses import dataclass, replace
 from html.parser import HTMLParser
-from typing import TYPE_CHECKING, override
+from itertools import groupby
+from typing import TYPE_CHECKING, Any, cast, override
 
+from polmorfex.core.io import read_tsv_batches_arrow
+from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 from polmorfex.pipeline.singleton_lists import json_text
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
+    from pathlib import Path
 
 ETYMOLOGY_NODES_KEY = "etymology_nodes_file"
 UNPARSABLE_ETYMOLOGY_REASON = "unparsable_etymology_arg"
@@ -408,11 +412,16 @@ def _dedup_cleaned_templates(
     nodes_by_tmpl: list[list[EtymologyNode]],
 ) -> tuple[dict[str, str], tuple[EtymologyNode, ...]]:
     """Deduplicate identical cleaned templates and reindex nodes."""
-    seen: set[str] = set()
+    seen: set[tuple[str, tuple[EtymologyNode, ...]]] = set()
     kept_indices: list[int] = []
     for idx in range(len(names)):
-        sig = json_text(
-            [names[idx], *(cleaned_cols[c][idx] for c in present_cols)]
+        sig = (
+            json_text(
+                [names[idx], *(cleaned_cols[c][idx] for c in present_cols)]
+            ),
+            tuple(
+                replace(node, template_index=0) for node in nodes_by_tmpl[idx]
+            ),
         )
         if sig not in seen:
             seen.add(sig)
@@ -446,7 +455,8 @@ def _clean_single_template(
     cleaned_vals: dict[str, object] = {}
     tmpl_nodes: list[EtymologyNode] = []
     bad_cols: list[str] = []
-    for arg_idx, col in enumerate(present_cols, start=1):
+    for col in present_cols:
+        arg_idx = int(col.rsplit(".", 1)[1])
         val = decoded_cols[col][tmpl_idx]
         if not isinstance(val, str) or not val:
             cleaned_vals[col] = val
@@ -510,3 +520,77 @@ def clean_etymology_row(
         row, names, present_cols, cleaned_cols, nodes_by_tmpl
     )
     return updated, reindexed, ()
+
+
+def _render_etymology_node(
+    node: dict[str, str], children: list[dict[str, str]]
+) -> str:
+    """Render a node with its lexical modifiers and descendants."""
+    lang, term = node["lang"], node["term"]
+    head = f"{lang}:{term}" if lang else term
+    if not head and node["relation"]:
+        head = f":{node['relation']}"
+    modifiers = [
+        f"<{label}:{node[key]}>"
+        for label, key in (("id", "sense_id"), ("alt", "alt"), ("t", "gloss"))
+        if node[key]
+    ]
+    if node["uncertain"] == "true":
+        modifiers.append("<unc>")
+    for relation, group in groupby(
+        children, key=lambda child: child["relation"]
+    ):
+        terms = "".join(f"<{child['rendered']}>" for child in group)
+        modifiers.append(f"<ety:{relation}{terms}>")
+    return head + "".join(modifiers)
+
+
+class EtymologyNodeMerger:
+    """Restore structured etymology modifiers for downstream readers."""
+
+    def __init__(self, path: Path, summary: Mapping[str, Any]) -> None:
+        """Load the node table referenced by the record summary."""
+        self._rows: dict[int, list[dict[str, str]]] = {}
+        if not (meta := summary.get(ETYMOLOGY_NODES_KEY)):
+            return
+        node_path = resolve_dictionary_path(
+            path, str(summary["path"]), str(meta["path"])
+        )
+        for batch in read_tsv_batches_arrow(
+            node_path, list(ETYMOLOGY_NODE_COLUMNS)
+        ):
+            for raw in cast("list[dict[str, str]]", batch.to_pylist()):
+                row = {
+                    key: json.loads(value)
+                    if key in ETYMOLOGY_NODE_JSON_COLUMNS and value
+                    else value
+                    for key, value in raw.items()
+                }
+                self._rows.setdefault(int(row["record_row"]), []).append(row)
+
+    @property
+    def active(self) -> bool:
+        """Return whether the record table has structured etymology."""
+        return bool(self._rows)
+
+    def merge_into(self, position: int, cells: dict[str, str]) -> None:
+        """Rebuild cleaned argument syntax from trees at this row."""
+        nodes = self._rows.get(position, ())
+        for (template, arg), group in groupby(
+            nodes, key=lambda node: (node["template_index"], node["arg_index"])
+        ):
+            parents: dict[str, list[dict[str, str]]] = {}
+            root = ""
+            for node in reversed(list(group)):
+                children = list(reversed(parents.get(node["node_id"], [])))
+                rendered = _render_etymology_node(node, children)
+                if parent := node["parent_node_id"]:
+                    parents.setdefault(parent, []).append(
+                        {**node, "rendered": rendered}
+                    )
+                else:
+                    root = rendered
+            column = f"etymology_templates.args.{arg}"
+            values = json.loads(cells[column])
+            values[int(template)] = root
+            cells[column] = json_text(values)

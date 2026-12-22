@@ -1,0 +1,252 @@
+"""Stage 00b normalization for Kaikki EN ``inflected_forms.tsv``.
+
+Removes the redundant ``head_templates.{name,args.1,args.2}`` columns
+from ``inflected_forms.tsv``:
+- ``head_templates.args.2`` is predicted from ``(pos, senses.tags)``
+  for >99.4% of rows; exceptions are stored keyed by ``senses.id`` in
+  ``inflected_forms_head_args2_exceptions.tsv``.
+- ``head_templates.name`` and ``head_templates.args.1`` are
+  deterministically derived from ``head_templates.args.2`` and
+  ``senses.tags`` (``head`` + ``pl`` when ``args.2`` is non-empty,
+  otherwise ``pl-participle`` with participle type mapped from tags).
+"""
+
+import json
+from dataclasses import dataclass
+from typing import TYPE_CHECKING, Any, cast
+
+from polmorfex.core.io import read_tsv_batches_arrow
+from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
+from polmorfex.pipeline.singleton_lists import json_text
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping, Sequence
+    from pathlib import Path
+
+DERIVED_HEAD_TEMPLATES_KEY = "derived_head_templates"
+HEAD_ARGS2_EXCEPTION_TABLE = "inflected_forms_head_args2_exceptions"
+HEAD_ARGS2_EXCEPTION_COLUMNS: tuple[str, str] = (
+    "senses.id",
+    "head_templates.args.2",
+)
+DERIVED_HEAD_COLUMNS: tuple[str, str, str] = (
+    "head_templates.name",
+    "head_templates.args.1",
+    "head_templates.args.2",
+)
+PARTICIPLE_ARG1_MAP: dict[str, str] = {
+    "active": "act",
+    "anterior": "ant-adv",
+    "contemporary": "cont-adv",
+    "passive": "pass",
+}
+POS_HEAD_ARGS2_DEFAULTS: dict[str, str] = {
+    "adj": "adjective form",
+    "adv": "comparative adverb",
+    "det": "determiner form",
+    "name": "proper noun form",
+    "noun": "noun form",
+    "num": "numeral form",
+    "pron": "pronoun form",
+    "suffix": "suffix form",
+    "verb": "verb form",
+}
+# Ordered overrides take precedence over the part-of-speech defaults.
+HEAD_ARGS2_OVERRIDES: dict[str, tuple[tuple[tuple[str, ...], str], ...]] = {
+    "adj": (
+        (("comparative",), "comparative adjective"),
+        (("superlative",), "superlative adjective"),
+    ),
+    "adv": ((("superlative",), "superlative adverb"),),
+    "pron": ((("masculine", "personal", "plural"), "pronoun"),),
+    "verb": (
+        *((("participle", tag), "") for tag in PARTICIPLE_ARG1_MAP),
+        (("participle", "adverbial"), "verb form"),
+        (("participle",), "participle form"),
+    ),
+}
+
+
+@dataclass(frozen=True, slots=True)
+class DerivedHeadRule:
+    """Rule omitting derivable ``head_templates.*`` on a split part."""
+
+    table_part: str = "inflected_forms"
+    exceptions_table: str = HEAD_ARGS2_EXCEPTION_TABLE
+    key_column: str = "senses.id"
+    columns: tuple[str, str, str] = DERIVED_HEAD_COLUMNS
+
+
+DERIVED_HEAD_RULES: dict[str, DerivedHeadRule] = {
+    "kaikki_enwiktionary": DerivedHeadRule(),
+}
+
+
+def derived_head_rule_for(
+    source: str, columns: Sequence[str]
+) -> DerivedHeadRule | None:
+    """Return the derived-head rule for ``source`` if columns exist."""
+    rule = DERIVED_HEAD_RULES.get(source)
+    if rule is None:
+        return None
+    required = {*rule.columns, rule.key_column, "pos", "senses.tags"}
+    if not required <= set(columns):
+        return None
+    return rule
+
+
+def predict_head_args2(
+    pos: str,
+    tags: Sequence[str],
+    defaults: Mapping[str, str] = POS_HEAD_ARGS2_DEFAULTS,
+    overrides: Mapping[
+        str, Sequence[tuple[Sequence[str], str]]
+    ] = HEAD_ARGS2_OVERRIDES,
+) -> str:
+    """Predict ``head_templates.args.2`` from ``(pos, senses.tags)``."""
+    for required, value in overrides.get(pos, ()):
+        if set(required).issubset(tags):
+            return value
+    return defaults.get(pos, "")
+
+
+def derive_head_name_and_arg1(
+    args2: str,
+    tags: Sequence[str],
+    participles: Mapping[str, str] = PARTICIPLE_ARG1_MAP,
+) -> tuple[str, str]:
+    """Derive ``(head_templates.name, head_templates.args.1)``."""
+    if args2:
+        return "head", "pl"
+    matches = [participles[tag] for tag in tags if tag in participles]
+    if len(matches) != 1:
+        msg = (
+            f"Cannot derive pl-participle arg1 from senses.tags={list(tags)!r}"
+        )
+        raise ValueError(msg)
+    return "pl-participle", matches[0]
+
+
+def extract_inflected_head_templates(
+    row: Mapping[str, str],
+) -> tuple[str | None, bool]:
+    """Validate B2 derivation and check if ``args.2`` is an exception.
+
+    Returns ``(exception_cell, matched_prediction)``. When ``args.2``
+    matches ``predict_head_args2``, returns ``(None, True)``;
+    otherwise returns ``(raw_args2_cell, False)`` for the exceptions
+    table.
+    """
+    pos = str(json.loads(row["pos"]))
+    tags = cast("list[str]", json.loads(row["senses.tags"]))
+    raw_args2 = row.get("head_templates.args.2", "")
+    args2 = str(json.loads(raw_args2)) if raw_args2 else ""
+    actual_name = str(json.loads(row["head_templates.name"]))
+    actual_arg1 = str(json.loads(row["head_templates.args.1"]))
+    expected_name, expected_arg1 = derive_head_name_and_arg1(args2, tags)
+    if (actual_name, actual_arg1) != (expected_name, expected_arg1):
+        msg = (
+            "Unexpected inflected head_templates: "
+            f"got ({actual_name!r}, {actual_arg1!r}), "
+            f"expected ({expected_name!r}, {expected_arg1!r})"
+        )
+        raise ValueError(msg)
+    predicted = predict_head_args2(pos, tags)
+    if raw_args2 == (json_text(predicted) if predicted else ""):
+        return None, True
+    return raw_args2, False
+
+
+def derived_head_summary(
+    rule: DerivedHeadRule,
+    matched_rows: int,
+    exceptions_entry: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Build the ``derived_head_templates`` metadata dictionary."""
+    entry: dict[str, Any] = {
+        "columns": list(rule.columns),
+        "key_column": rule.key_column,
+        "matched_rows": matched_rows,
+        "participle_arg1": dict(PARTICIPLE_ARG1_MAP),
+        "pos_defaults": dict(POS_HEAD_ARGS2_DEFAULTS),
+        "pos_tag_overrides": {
+            pos: [
+                {"tags": list(tags), "args2": value}
+                for tags, value in overrides
+            ]
+            for pos, overrides in HEAD_ARGS2_OVERRIDES.items()
+        },
+    }
+    if exceptions_entry is not None:
+        entry["exceptions_file"] = exceptions_entry
+    return entry
+
+
+class HeadTemplateRestorer:
+    """Restore ``head_templates.{name,args.1,args.2}`` in Stage 00c."""
+
+    def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
+        """Load optional ``head_templates.args.2`` exceptions table."""
+        meta: Mapping[str, Any] | None = summary.get(
+            DERIVED_HEAD_TEMPLATES_KEY
+        )
+        self._active = meta is not None
+        self._key_column = "senses.id"
+        self._exceptions: dict[str, str] = {}
+        self._defaults: Mapping[str, str] = POS_HEAD_ARGS2_DEFAULTS
+        self._overrides: Mapping[str, Sequence[tuple[Sequence[str], str]]] = (
+            HEAD_ARGS2_OVERRIDES
+        )
+        self._participles: Mapping[str, str] = PARTICIPLE_ARG1_MAP
+        if meta is None:
+            return
+        self._key_column = str(meta.get("key_column", "senses.id"))
+        self._defaults = meta.get("pos_defaults", POS_HEAD_ARGS2_DEFAULTS)
+        self._participles = meta.get("participle_arg1", PARTICIPLE_ARG1_MAP)
+        if "pos_tag_overrides" in meta:
+            self._overrides = {
+                pos: [(item["tags"], item["args2"]) for item in overrides]
+                for pos, overrides in meta["pos_tag_overrides"].items()
+            }
+        exc_meta: Mapping[str, Any] | None = meta.get("exceptions_file")
+        if exc_meta and exc_meta.get("path"):
+            exc_path = resolve_dictionary_path(
+                table_path, str(summary["path"]), str(exc_meta["path"])
+            )
+            cols = [self._key_column, "head_templates.args.2"]
+            for batch in read_tsv_batches_arrow(exc_path, cols):
+                keys = cast(
+                    "list[str]", batch.column(self._key_column).to_pylist()
+                )
+                vals = cast(
+                    "list[str]",
+                    batch.column("head_templates.args.2").to_pylist(),
+                )
+                self._exceptions.update(zip(keys, vals, strict=True))
+
+    @property
+    def active(self) -> bool:
+        """Return whether derived head-template restoration applies."""
+        return self._active
+
+    def restore_into(self, cells: dict[str, str]) -> None:
+        """Reconstruct ``head_templates.{args.2,name,args.1}``."""
+        if not self._active:
+            return
+        pos = str(json.loads(cells["pos"]))
+        tags = cast("list[str]", json.loads(cells["senses.tags"]))
+        sense_id = cells.get(self._key_column, "")
+        if sense_id in self._exceptions:
+            args2_cell = self._exceptions[sense_id]
+            args2_val = str(json.loads(args2_cell)) if args2_cell else ""
+        else:
+            args2_val = predict_head_args2(
+                pos, tags, self._defaults, self._overrides
+            )
+            args2_cell = json_text(args2_val) if args2_val else ""
+        head_name, arg1 = derive_head_name_and_arg1(
+            args2_val, tags, self._participles
+        )
+        cells["head_templates.args.2"] = args2_cell
+        cells["head_templates.name"] = json_text(head_name)
+        cells["head_templates.args.1"] = json_text(arg1)

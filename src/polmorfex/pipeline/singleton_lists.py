@@ -283,6 +283,8 @@ class TableSplit:
     table_name: str
     required_column: str
     empty_columns: tuple[str, ...]
+    constant_columns: tuple[tuple[str, str], ...] = ()
+    column_order: tuple[str, ...] = ()
 
     def matches(self, row: Mapping[str, str]) -> bool:
         """Return whether ``row`` belongs to this sub-table."""
@@ -298,6 +300,14 @@ TABLE_SPLITS: dict[str, TableSplit] = {
         table_name="inflected_forms",
         required_column="senses.form_of.word",
         empty_columns=KAIKKI_EN_LEMMA_ONLY_COLUMNS,
+        constant_columns=(("dataset", "kaikki_enwiktionary"),),
+        column_order=(
+            "word",
+            "pos",
+            "senses.form_of.word",
+            "senses.tags",
+            "senses.id",
+        ),
     ),
 }
 
@@ -659,8 +669,17 @@ def table_split_for(
     if configured.required_column not in present:
         return None
     empty_cols = tuple(c for c in configured.empty_columns if c in present)
+    const_cols = tuple(
+        (col, val)
+        for col, val in configured.constant_columns
+        if col in present
+    )
     return TableSplit(
-        configured.table_name, configured.required_column, empty_cols
+        configured.table_name,
+        configured.required_column,
+        empty_cols,
+        const_cols,
+        configured.column_order,
     )
 
 
