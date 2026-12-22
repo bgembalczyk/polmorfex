@@ -191,3 +191,102 @@ Na poziomie pakietów najwyższego poziomu cykle importów: brak
 (porządek: `cli`/`core`/`readers` -> `sources`/`pipeline` ->
 `core` -> `sources`; `pipeline` nie tworzy cyklu z `core` ani
 `readers`). Również wewnątrz `pipeline/` nie ma cykli.
+
+## Docelowy schemat warstw i kierunków importów
+
+**PROPOZYCJA** — nieobowiązująca, do akceptacji użytkownika. Sekcja
+wyprowadza docelowe kierunki importów z sekcji „Aktualny graf importów"
+powyżej oraz z krotki `STAGES` w
+`src/polmorfex/pipeline/constants.py`. Odchyłki opisują stan obecny;
+ich usunięcie to kolejne kroki zadania REF-179. Obowiązujące reguły
+powstaną po akceptacji tej propozycji.
+
+### Pakiety najwyższego poziomu
+
+Kolejność warstw od najwyższej do najniższej; moduł może importować
+wyłącznie pakiety z warstw niższych:
+
+1. `cli` — może importować: `core`, `pipeline`, `readers`, `sources`
+   (docelowo także `source_modules`).
+2. `pipeline` — może importować: `core`, `readers`, `sources` (docelowo
+   także `source_modules`); nie importuje `cli`.
+3. `readers` — może importować: `core`, `sources`.
+4. `core` — nie importuje niczego z `pipeline`, `readers`, `sources`,
+   `cli`.
+5. `sources` — warstwa najniższa; nie importuje innych pakietów
+   najwyższego poziomu.
+
+Odchyłka obecna (poziom 1): `core` importuje `sources` (runtime: 7 —
+patrz graf powyżej). Kierunek ten wymaga rozstrzygnięcia w jednym z
+dalszych kroków REF-179.
+
+Miejsce na przyszły pakiet `source_modules` (zadanie SRC-00, tu tylko z
+nazwy): rezerwacja w warstwie dolnej, obok `sources`; dokładne kierunki
+importów potwierdzi SRC-00. Dziś żaden pakiet go nie importuje.
+
+### Pakiety wewnątrz `pipeline/`
+
+Kierunek importów jest zgodny z kolejnością etapów z krotki `STAGES`
+(`00a`, `00b`, `00c`, `01`, `02`, `03a`, `03b`, `03c`, `03d`, `04`):
+moduły późniejszego etapu mogą importować moduły wcześniejszych etapów;
+import z etapu wcześniejszego do późniejszego jest wzbroniony.
+
+Mapowanie etapów na pakiety (zgodne z `STAGE_SPECS` w
+`src/polmorfex/pipeline/runner/constants.py`): `00a` -> `raw_sources`,
+`00b` -> `source_words`, `00c` -> `parsed_sources`, `01` -> `words`,
+`02` -> `word_relations`, `03a` -> `base_lemmas`,
+`03b` -> `derivational_segmentation`, `03c` -> `compound_detection`,
+`03d` -> `inflectional_segmentation`, `04` -> `morph_inventory`.
+
+Moduły współdzielone (`types`, `constants`, `token_rows`, `ccpl_table`,
+`lifted_tables`, `singleton_lists`, `bucket_spill`, `nested_columns`,
+`typed_segments`, `morph_stats`, `form_cleanup`, `form_headers`,
+`inflected_cleanup`, `etymology_cleanup`, `sample_words`,
+`normalized_words`, `word_extraction`, `manual_segmentations`,
+`parsed_parquet`, `relation_partition`, `relation_tables`, `polish_wfn`,
+`run_manifest`, `relations`, `source_registry`) stanowią warstwę niższą
+niż etapy: moduły etapów mogą je importować swobodnie; moduły
+współdzielone nie importują modułów etapów. Importy między modułami
+współdzielonymi są dozwolone, dopóki nie tworzą cykli (dziś cykli
+brak).
+
+Warstwa orkiestracji: `runner` może importować dowolny moduł
+`pipeline/`; poza nim (i poza `cli` na poziomie 1) nic go nie
+importuje. `benchmark` należy do warstwy orkiestracji i może
+importować `runner`.
+
+Odchyłki obecne (wewnątrz `pipeline/`):
+
+- `source_registry` (współdzielony) importuje `raw_sources` (etap
+  `00a`) — warstwa współdzielona importuje etap.
+- `manual_segmentations` (współdzielony) importuje `parsed_sources`
+  (etap `00c`) — warstwa współdzielona importuje etap.
+
+### Warstwy wewnątrz pakietu
+
+Kolejność warstw wewnątrz pojedynczego pakietu od najwyższej do
+najniższej; moduł może importować wyłącznie warstwy niższe:
+
+1. `types` / `enums` — czyste typy i wyliczenia.
+2. `constants` — stałe.
+3. `named_tuples` — nazwane krotki.
+4. `dataclasses` — klasy danych.
+5. pliki klas z logiką (np. `scan.py`, `span.py`, `reshape.py`,
+   parsery typu `ccpl.py`, `wfn.py`).
+6. `functions` — funkcje.
+7. `registry` — rejestracje i instancje.
+8. `__init__` — publiczne API pakietu (importuje dowolne moduły
+   pakietu).
+
+Rozstrzygnięcie dla `constants.py` (propozycja):
+
+- `constants.py` wolno importować klasy z innego pakietu tylko z
+  warstw niższych (sekcja wyżej) i tylko z warstw danych pakietu
+  docelowego: `types`/`enums`, `constants`, `named_tuples`,
+  `dataclasses`.
+- Instancje klas z logiką (takie, których metody wykonują obliczenia)
+  nie należą do `constants.py`, tylko do `registry.py` (albo osobnego
+  modułu rejestracji).
+- Odchyłka: `ccpl_table/constants.py` tworzy instancję
+  `TOKEN_ROWS = TokenRows(...)` klasy z `pipeline/token_rows` (dataclass
+  z metodami); docelowo instancja przenosi się do `registry.py`.
