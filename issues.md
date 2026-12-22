@@ -585,6 +585,23 @@ Analiza (stan `HEAD` `4e2140d`):
 - Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
   `pytest`.
 
+### REF-225 — przenieść `PATHS_NOTE` z `cli/constants.py` do `polmorfex/constants.py`
+
+- [ ] Przenieść stałą `PATHS_NOTE` z
+  `src/polmorfex/cli/constants.py` do `src/polmorfex/constants.py`
+  i zaktualizować importy.
+
+Analiza (stan `HEAD` `4d91466`):
+
+- Docelowy moduł `src/polmorfex/constants.py` jeszcze nie istnieje.
+- Jedyną definicją w `cli/constants.py` jest `PATHS_NOTE`, więc po
+  przeniesieniu stałej należy usunąć pusty moduł.
+- Import z `polmorfex.constants` należy zastosować w
+  `cli/functions.py` i `cli/subcommands.py`. Zachować dotychczasową
+  wartość stałej i treść komunikatów pomocy CLI.
+- Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_cli.py`) oraz `uv run polmorfex --help`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
