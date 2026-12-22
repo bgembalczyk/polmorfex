@@ -547,7 +547,7 @@ Analiza (stan `HEAD` `4e2140d`):
 | `pipeline/runner/dataclasses.py` | `PipelineResult` | `PipelineOptions` | Powiązane z `REF-203` (przeniesienie `StageSpec`). |
 | `pipeline/relation_tables/data_classes.py` | `WrittenRelationTables`, `PairAnnotations` | *(pusty)* | Po wydzieleniu usunąć `data_classes.py`. Powiązane z `REF-198` i `REF-199`. |
 | `pipeline/relation_partition/dataclasses.py` | `PartitionedRelations`, `QualifiedSplit` | *(pusty)* | Przenieść też pomocniczą `qualifier_bucket` (do `qualified_split.py` lub `functions.py`) i usunąć `dataclasses.py`. Powiązane z `REF-196`. |
-| `pipeline/morph_stats/dataclasses.py` | 12 klas (`BaseMorphStats`, `CliticStats`, `EndingStats`, `InterfixStats`, `PrefixStats`, `RecordContext`, `SeparatorStats`, `StemStats`, `SuffixStats`, `WordRecord`, `RoleStats`, `CoverageCounters`) | `DerivPosIndex`, `DerivationalSplits`, `MorphPiece`, `TypedSpan`, `WrittenMorphTables` | 7 klas `*_stats.py` dziedziczy z `BaseMorphStats` (brak cykli po wydzieleniu `base_morph_stats.py`). |
+| `pipeline/morph_stats/dataclasses.py` | 12 klas (`BaseMorphStats`, `CliticStats`, `EndingStats`, `InterfixStats`, `PrefixStats`, `RecordContext`, `SeparatorStats`, `StemStats`, `SuffixStats`, `WordRecord`, `RoleStats`, `CoverageCounters`) | `MorphPiece`, `WrittenMorphTables` (`DerivPosIndex`, `DerivationalSplits` i `TypedSpan` wydziela `REF-233`) | 7 klas `*_stats.py` dziedziczy z `BaseMorphStats` (brak cykli po wydzieleniu `base_morph_stats.py`). |
 | `pipeline/morph_inventory/dataclasses.py` | `StreamAudit` | `MorphInventoryOptions` (pozostałe trzy klasy wydziela `REF-232`) | Powiązane z `REF-188` i `REF-33` (`EXAMPLE_LIMIT`). |
 | `pipeline/inflectional_segmentation/dataclasses.py` | `BuildCounters`, `InflectionInputs`, `OutputTables`, `ProcessingContext`, `InflectionalSegmentationResult` | `InflectionRules`, `PairClassification`, `IdentityClassification`, `InflectionalSegmentationOptions` | Powiązane z `REF-182` i `REF-183`. |
 | `pipeline/derivational_segmentation/dataclasses.py` | `Pair`, `CutSets`, `SortedOutputs`, `SortContext`, `DeferredSummaries`, `SegmentationCounts`, `SegmentationContext`, `DerivationalSegmentationResult` | `DerivationalSegmentationOptions` | — |
@@ -753,6 +753,36 @@ Analiza (stan `HEAD` `957997b`):
 - Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
   `pytest` (`tests/test_morph_inventory.py`, `tests/test_golden.py`) oraz
   sprawdzenie braku importów cyklicznych.
+
+### REF-233 — wydzielić `TypedSpan`, `DerivationalSplits` i `DerivPosIndex` z `morph_stats/dataclasses.py`
+
+- [ ] Przenieść każdą z klas z
+  `src/polmorfex/pipeline/morph_stats/dataclasses.py` do osobnego modułu
+  w tym samym pakiecie: `typed_span.py`, `derivational_splits.py`
+  i `deriv_pos_index.py`. Pozostałe 12 klas z tego pliku
+  (`BaseMorphStats`, `CliticStats`, `EndingStats`, `InterfixStats`,
+  `PrefixStats`, `RecordContext`, `SeparatorStats`, `StemStats`,
+  `SuffixStats`, `WordRecord`, `RoleStats`, `CoverageCounters`) obejmuje
+  już `REF-223`.
+
+Analiza (stan `HEAD` `d7e5d3f`):
+
+- Po wykonaniu razem z `REF-223` w `dataclasses.py` pozostają tylko
+  `MorphPiece` i `WrittenMorphTables`.
+- `DerivationalSplits` tworzy instancje `TypedSpan`, więc potrzebuje go
+  w czasie wykonania. `TypedSpan.clip_to` tworzy `MorphPiece`, więc
+  `typed_span.py` importuje go z `dataclasses.py`. Żadna klasa
+  pozostająca w `dataclasses.py` nie używa trzech przenoszonych, więc
+  cykl nie powstaje.
+- Zachować re-eksporty w `morph_stats/__init__.py` i przepiąć importy
+  wewnątrz pakietu. Importy z `morph_inventory` i
+  `inflectional_segmentation` korzystają z pakietu, więc nie wymagają
+  zmian.
+- Skoordynować z `REF-231` (typy wyników w `morph_inventory/loading.py`).
+- Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_morph_inventory.py`,
+  `tests/test_inflectional_segmentation.py`, `tests/test_golden.py`)
+  oraz sprawdzenie braku importów cyklicznych.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
