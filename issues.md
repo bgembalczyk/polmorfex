@@ -536,8 +536,9 @@ Analiza (stan `HEAD` `4e2140d`):
 
 - Wspólna reguła: w każdym z 11 plików wskazano dokładnie wszystkie klasy
   posiadające metody (`>= 1` metody), pozostawiając w `dataclasses.py`
-  wyłącznie czyste rekordy danych (DTO bez metod). Łącznie **43 klasy** do
-  wydzielenia:
+  wyłącznie czyste rekordy danych (DTO bez metod) oraz, w przypadku
+  `compound_detection`, funkcję `build_chain_configs` zgodnie z
+  aktualizacją z 2026-12-22. Łącznie **43 klasy** do wydzielenia:
 
 | Plik źródłowy | Wydzielane klasy | Pozostaje w `dataclasses.py` | Uwagi |
 | --- | --- | --- | --- |
@@ -550,7 +551,7 @@ Analiza (stan `HEAD` `4e2140d`):
 | `pipeline/morph_inventory/dataclasses.py` | `StreamAudit` | `InflSegRow`, `MorphInventoryOptions`, `MorphInventoryResult`, `UpstreamContext` | Powiązane z `REF-188` i `REF-33` (`EXAMPLE_LIMIT`). |
 | `pipeline/inflectional_segmentation/dataclasses.py` | `BuildCounters`, `InflectionInputs`, `OutputTables`, `ProcessingContext`, `InflectionalSegmentationResult` | `InflectionRules`, `PairClassification`, `IdentityClassification`, `InflectionalSegmentationOptions` | Powiązane z `REF-182` i `REF-183`. |
 | `pipeline/derivational_segmentation/dataclasses.py` | `Pair`, `CutSets`, `SortedOutputs`, `SortContext`, `DeferredSummaries`, `SegmentationCounts`, `SegmentationContext`, `DerivationalSegmentationResult` | `DerivationalSegmentationOptions` | — |
-| `pipeline/compound_detection/dataclasses.py` | `Boundaries`, `BoundaryAcc`, `ChainConfig`, `CompoundDetectionResult`, `WordIndex`, `CompoundPaths`, `MorphologyData`, `CompoundRows` | `CompoundDetectionOptions` | Przenieść `build_chain_configs` (obok `ChainConfig` lub do `functions.py`); `pick_longer` osobno w `REF-180`. |
+| `pipeline/compound_detection/dataclasses.py` | `Boundaries`, `BoundaryAcc`, `ChainConfig`, `CompoundDetectionResult`, `WordIndex`, `CompoundPaths`, `MorphologyData`, `CompoundRows` | `CompoundDetectionOptions`, `build_chain_configs` | Zgodnie z aktualizacją z 2026-12-22 pozostawić `build_chain_configs` w `dataclasses.py`, importując `ChainConfig` z nowego modułu. `pick_longer` osobno w `REF-180`, alias `Chain` w `REF-229`. |
 | `sources/dataclasses.py` | `SourceFile`, `SourceManifest` | `SyncResult` | Przenieść `_parse_optional_metadata` do `source_file.py`; zachować brak cykli z `sources/manifest.py` i `sources/download.py`. |
 
 - Związek z innymi zadaniami:
@@ -656,6 +657,26 @@ Analiza (stan `HEAD` `8ca887e`):
 - Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
   `pytest`, w szczególności `tests/test_stage_boundaries.py`
   i `tests/test_run_manifest.py`.
+
+### REF-229 — przenieść `Chain` do `compound_detection/types.py`
+
+- [ ] Przenieść alias typu `Chain` z
+  `src/polmorfex/pipeline/compound_detection/dataclasses.py`
+  do nowego modułu `src/polmorfex/pipeline/compound_detection/types.py`.
+
+Analiza (stan `HEAD` `ddb7efc`):
+
+- Lokalny alias jest zdefiniowany pod `TYPE_CHECKING`. Identyczna
+  definicja `type Chain = tuple[int, int, tuple[str, ...]]` występuje
+  w `pipeline/types.py`. Zachować jedną definicję w docelowym module.
+- Przepiąć importy i adnotacje w `compound_detection/dataclasses.py`,
+  `compound_detection/chains.py` i `compound_detection/functions.py`.
+  Po wydzieleniu `ChainConfig` w REF-223 import trafi do jej modułu.
+  Zachować publiczny re-eksport `Chain` z `pipeline/__init__.py`.
+- Wydzielenie ośmiu klas z `compound_detection/dataclasses.py` oraz
+  pozostawienie tam `build_chain_configs` obejmuje REF-223.
+- Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_compound_detection.py`, `tests/test_golden.py`).
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
