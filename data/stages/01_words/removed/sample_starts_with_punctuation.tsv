@@ -1,8 +1,5 @@
 word	sources
-"b	ccpl
 #serbia	nkjp1m
-'d	ccpl
-( ͡° ͜ʖ ͡°	ccpl
 (c)maciek	nkjp1m
 (c)maćka	nkjp1m
 *cupnǫti	morphynet
@@ -288,13 +285,10 @@ word	sources
 -żerca	kaikki_plwiktionary
 -żerny	kaikki_plwiktionary
 ...ewski	nkjp1m
-:-d	ccpl,nkjp1m
-:c	ccpl
-:d	ccpl,nkjp1m
-:d 	ccpl
-:dddddd	ccpl
+:-d	nkjp1m
+:d	nkjp1m
 :o	nkjp1m
-:p	ccpl,nkjp1m
+:p	nkjp1m
 ;d	nkjp1m
 ;ddd	nkjp1m
 ;p	nkjp1m

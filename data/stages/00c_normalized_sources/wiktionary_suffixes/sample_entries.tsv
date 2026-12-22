@@ -1,101 +1,101 @@
 form	affix	token	relations	affix_info	form_key	sources	source_table	source_field
-	achną:suffix	0		{"name":"achną","kind":"suffix_form","meaning_en":"adjective form of -achny","editions":["en"]}		wiktionary_suffixes	records	suffix
-	acza:suffix	0		{"name":"acza","kind":"suffix_form","meaning_en":"noun form of -acz","editions":["en"]}		wiktionary_suffixes	records	suffix
-	aczkami:suffix	0		{"name":"aczkami","kind":"suffix_form","meaning_en":"noun form of -aczka","editions":["en"]}		wiktionary_suffixes	records	suffix
 jadalny	alny:suffix	0	[{"word":"jadalny","other":"alny","relation":"affix","source":"examples","direction":"forward"}]		jadalny	wiktionary_suffixes	records	examples
-	anci:suffix	0		{"name":"anci","kind":"suffix_form","meaning_en":"noun form of -ant","editions":["en"]}		wiktionary_suffixes	records	suffix
 łebianin	anin:suffix	0	[{"word":"łebianin","other":"anin","relation":"affix","source":"examples","direction":"forward"}]		łebianin	wiktionary_suffixes	records	examples
-	aria:suffix	0		{"name":"aria","kind":"suffix_form","meaning_en":"noun form of -arium","editions":["en"]}		wiktionary_suffixes	records	suffix
 bestiarium	arium:suffix	0	[{"word":"bestiarium","other":"arium","relation":"affix","source":"examples","direction":"forward"}]		bestiarium	wiktionary_suffixes	records	examples
-	arom:suffix	0		{"name":"arom","kind":"suffix_form","meaning_en":"noun form of -ar; noun form of -ara","editions":["en"]}		wiktionary_suffixes	records	suffix
-	aste:suffix	0		{"name":"aste","kind":"suffix_form","meaning_en":"adjective form of -asty","editions":["en"]}		wiktionary_suffixes	records	suffix
-	atce:suffix	0		{"name":"atce","kind":"suffix_form","meaning_en":"noun form of -atka","editions":["en"]}		wiktionary_suffixes	records	suffix
-	atem:suffix	0		{"name":"atem","kind":"suffix_form","meaning_en":"noun form of -at","editions":["en"]}		wiktionary_suffixes	records	suffix
 kolczatka	atka:suffix	0	[{"word":"kolczatka","other":"atka","relation":"affix","source":"examples","direction":"forward"}]		kolczatka	wiktionary_suffixes	records	examples
-	atorów:suffix	0		{"name":"atorów","kind":"suffix_form","meaning_en":"noun form of -ator","editions":["en"]}		wiktionary_suffixes	records	suffix
 dzieciaty	aty:suffix	0	[{"word":"dzieciaty","other":"aty","relation":"affix","source":"examples","direction":"forward"}]		dzieciaty	wiktionary_suffixes	records	examples
-	awicą:suffix	0		{"name":"awicą","kind":"suffix_form","meaning_en":"noun form of -awica","editions":["en"]}		wiktionary_suffixes	records	suffix
 głupawy	awy:suffix	0	[{"word":"głupawy","other":"awy","relation":"affix","source":"examples","direction":"forward"}]		głupawy	wiktionary_suffixes	records	examples
 zabrać	ać:suffix	0	[{"word":"zabrać","other":"ać","relation":"affix","source":"examples","direction":"forward"}]		zabrać	wiktionary_suffixes	records	examples
-	ałobyś:suffix	0		{"name":"ałobyś","kind":"suffix_form","meaning_en":"verb form of -ać; verb form of -eć","editions":["en"]}		wiktionary_suffixes	records	suffix
-	ałyby:suffix	0		{"name":"ałyby","kind":"suffix_form","meaning_en":"verb form of -ać; verb form of -eć","editions":["en"]}		wiktionary_suffixes	records	suffix
-	bie:suffix	0		{"name":"bie","kind":"suffix_form","meaning_en":"noun form of -ba","editions":["en"]}		wiktionary_suffixes	records	suffix
 znalazłby	by:suffix	0	[{"word":"znalazłby","other":"by","relation":"affix","source":"examples","direction":"forward"}]		znalazłby	wiktionary_suffixes	records	examples
 mógłby	by:suffix	0	[{"word":"mógłby","other":"by","relation":"affix","source":"examples","direction":"forward"}]		mógłby	wiktionary_suffixes	records	examples
-	ckiemu:suffix	0		{"name":"ckiemu","kind":"suffix_form","meaning_en":"adjective form of -cki","editions":["en"]}		wiktionary_suffixes	records	suffix
-	ckimi:suffix	0		{"name":"ckimi","kind":"suffix_form","meaning_en":"adjective form of -cki","editions":["en"]}		wiktionary_suffixes	records	suffix
 strzelec	ec:suffix	0	[{"word":"strzelec","other":"ec","relation":"affix","source":"examples","direction":"forward"}]		strzelec	wiktionary_suffixes	records	examples
-	elecem:suffix	0		{"name":"elecem","kind":"suffix_form","meaning_en":"noun form of -elec","editions":["en"]}		wiktionary_suffixes	records	suffix
-	elom:suffix	0		{"name":"elom","kind":"suffix_form","meaning_en":"noun form of -el","editions":["en"]}		wiktionary_suffixes	records	suffix
-	enowi:suffix	0		{"name":"enowi","kind":"suffix_form","meaning_en":"noun form of -en","editions":["en"]}		wiktionary_suffixes	records	suffix
 	eć:suffix	0		{"name":"eć","kind":"suffix","meaning_en":"forms verbs, with various sound shifts in stem","languages":["sla-pro"],"examples":["bieleć","bordowieć","drożeć","jaśnieć"],"editions":["en"]}		wiktionary_suffixes	records	suffix
 mięsień	eń:suffix	0	[{"word":"mięsień","other":"eń","relation":"affix","source":"examples","direction":"forward"}]		mięsień	wiktionary_suffixes	records	examples
-	eńskiemu:suffix	0		{"name":"eńskiemu","kind":"suffix_form","meaning_en":"adjective form of -eński","editions":["en"]}		wiktionary_suffixes	records	suffix
 konfliktogenny	genny:suffix	0	[{"word":"konfliktogenny","other":"genny","relation":"affix","source":"examples","direction":"forward"}]		konfliktogenny	wiktionary_suffixes	records	examples
-	grafów:suffix	0		{"name":"grafów","kind":"suffix_form","meaning_en":"noun form of -graf","editions":["en"]}		wiktionary_suffixes	records	suffix
 niespokojnicki	icki:suffix	0	[{"word":"niespokojnicki","other":"icki","relation":"affix","source":"examples","direction":"forward"}]		niespokojnicki	wiktionary_suffixes	records	examples
-	ingi:suffix	0		{"name":"ingi","kind":"suffix_form","meaning_en":"noun form of -ing","editions":["en"]}		wiktionary_suffixes	records	suffix
 bogini	ini:suffix	0	[{"word":"bogini","other":"ini","relation":"affix","source":"examples","direction":"forward"}]		bogini	wiktionary_suffixes	records	examples
-	inierem:suffix	0		{"name":"inierem","kind":"suffix_form","meaning_en":"noun form of -inier","editions":["en"]}		wiktionary_suffixes	records	suffix
-	ino:suffix	0		{"name":"ino","kind":"suffix_form","meaning_en":"noun form of -ina","editions":["en"]}		wiktionary_suffixes	records	suffix
 stoisko	isko:suffix	0	[{"word":"stoisko","other":"isko","relation":"affix","source":"examples","direction":"forward"}]		stoisko	wiktionary_suffixes	records	examples
-	isty:suffix	0		{"name":"isty","kind":"suffix,suffix_form","variants":["ysty"],"meaning_en":"forms masculine adjectives meaning \"similar to\"; forms masculine adjectives meaning \"possessing\"; noun form of -ista","meaning_pl":"…tworzący przymiotniki w znaczeniu „podobny do”; …tworzący przymiotniki w znaczeniu „posiadający”","languages":["sla-pro"],"etymology":"prasł *-istъ","examples":["kolisty","ciernisty"],"editions":["en","pl"]}		wiktionary_suffixes	records	suffix
+	isty:suffix	0		{"name":"isty","kind":"suffix,suffix_form","variants":["ysty"],"meaning_en":"forms masculine adjectives meaning \"similar to\"; forms masculine adjectives meaning \"possessing\"; noun form of -ista","meaning_pl":"tworzący przymiotniki w znaczeniu „podobny do”; …tworzący przymiotniki w znaczeniu „posiadający”","languages":["sla-pro"],"etymology":"prasł *-istъ","examples":["kolisty","ciernisty"],"editions":["en","pl"]}		wiktionary_suffixes	records	suffix
 spokojniusieńki	iusieńki:suffix	0	[{"word":"spokojniusieńki","other":"iusieńki","relation":"affix","source":"examples","direction":"forward"}]		spokojniusieńki	wiktionary_suffixes	records	examples
-	iwaliby:suffix	0		{"name":"iwaliby","kind":"suffix_form","meaning_en":"verb form of -iwać","editions":["en"]}		wiktionary_suffixes	records	suffix
-	kam:suffix	0		{"name":"kam","kind":"suffix_form","meaning_en":"verb form of -kać","editions":["en"]}		wiktionary_suffixes	records	suffix
 endecki	ki:suffix	0	[{"word":"endecki","other":"ki","relation":"affix","source":"examples","direction":"forward"}]		endecki	wiktionary_suffixes	records	examples
-	kich:suffix	0		{"name":"kich","kind":"suffix_form","meaning_en":"adjective form of -ki","editions":["en"]}		wiktionary_suffixes	records	suffix
-	krotne:suffix	0		{"name":"krotne","kind":"suffix_form","meaning_en":"adjective form of -krotny","editions":["en"]}		wiktionary_suffixes	records	suffix
 łamliwy	liwy:suffix	0	[{"word":"łamliwy","other":"liwy","relation":"affix","source":"examples","direction":"forward"}]		łamliwy	wiktionary_suffixes	records	examples
-	liwym:suffix	0		{"name":"liwym","kind":"suffix_form","meaning_en":"adjective form of -liwy","editions":["en"]}		wiktionary_suffixes	records	suffix
 atmoliza	liza:suffix	0	[{"word":"atmoliza","other":"liza","relation":"affix","source":"examples","direction":"forward"}]		atmoliza	wiktionary_suffixes	records	examples
-	merowi:suffix	0		{"name":"merowi","kind":"suffix_form","meaning_en":"noun form of -mer","editions":["en"]}		wiktionary_suffixes	records	suffix
-	morfu:suffix	0		{"name":"morfu","kind":"suffix_form","meaning_en":"noun form of -morf","editions":["en"]}		wiktionary_suffixes	records	suffix
 	na:suffix	0		{"name":"na","kind":"suffix,suffix_form","meaning_en":"forms feminine adjective-like nouns -ess; forms feminine adjective-like nouns meaning \"wife of\"; noun form of -no; adjective form of -ny","languages":["zlw-opl"],"examples":["arcyksiężna"],"editions":["en"]}		wiktionary_suffixes	records	suffix
 jedwabnica	nica:suffix	0	[{"word":"jedwabnica","other":"nica","relation":"affix","source":"examples","direction":"forward"}]		jedwabnica	wiktionary_suffixes	records	examples
-	niecie:suffix	0		{"name":"niecie","kind":"suffix_form","meaning_en":"verb form of -nąć","editions":["en"]}		wiktionary_suffixes	records	suffix
 mało	o:suffix	0	[{"word":"mało","other":"o","relation":"affix","source":"examples","direction":"forward"}]		mało	wiktionary_suffixes	records	examples
-	ochną:suffix	0		{"name":"ochną","kind":"suffix_form","meaning_en":"adjective form of -ochny","editions":["en"]}		wiktionary_suffixes	records	suffix
-	oczą:suffix	0		{"name":"oczą","kind":"suffix_form","meaning_en":"verb form of -otać","editions":["en"]}		wiktionary_suffixes	records	suffix
-	oliłem:suffix	0		{"name":"oliłem","kind":"suffix_form","meaning_en":"verb form of -olić","editions":["en"]}		wiktionary_suffixes	records	suffix
-	onimowi:suffix	0		{"name":"onimowi","kind":"suffix_form","meaning_en":"noun form of -onim","editions":["en"]}		wiktionary_suffixes	records	suffix
-	otem:suffix	0		{"name":"otem","kind":"suffix_form","meaning_en":"noun form of -ot","editions":["en"]}		wiktionary_suffixes	records	suffix
 	owa:suffix	0		{"name":"owa","kind":"suffix,suffix_form","meaning_en":"(now, uncommon, colloquial) feminization suffix used to form a female surname from the corresponding male surname, used for wives; feminine of -owy; noun form of -ów; noun form of -owo; adjective form of -owy","meaning_pl":"przest …dodawany do rzeczownika rodzaju męskiego oznaczającego zawód, funkcję, tworzący wyrazy rodzaju żeńskiego oznaczające żonę wyrazu głównego; …używany do tworzenia żeńskich nazwisk odmężowskich od nazwisk męskich; tworzący nazwy miejscowe od innych wyrazów; ż od: -owy","languages":["zlw-opl"],"examples":["królowa","mecenasowa","profesorowa","nowakowa","kolbuszowa","krzyżowa","lipowa"],"editions":["en","pl"]}		wiktionary_suffixes	records	suffix
-	owaliby:suffix	0		{"name":"owaliby","kind":"suffix_form","meaning_en":"verb form of -ować","editions":["en"]}		wiktionary_suffixes	records	suffix
-	owatemu:suffix	0		{"name":"owatemu","kind":"suffix_form","meaning_en":"adjective form of -owaty","editions":["en"]}		wiktionary_suffixes	records	suffix
-	owały:suffix	0		{"name":"owały","kind":"suffix_form","meaning_en":"verb form of -ować","editions":["en"]}		wiktionary_suffixes	records	suffix
-	owiczowi:suffix	0		{"name":"owiczowi","kind":"suffix_form","meaning_en":"noun form of -owicz","editions":["en"]}		wiktionary_suffixes	records	suffix
-	owiną:suffix	0		{"name":"owiną","kind":"suffix_form","meaning_en":"noun form of -owina","editions":["en"]}		wiktionary_suffixes	records	suffix
 	owisko:suffix	0		{"name":"owisko","kind":"suffix","meaning_en":"forms neuter nouns usually related to places","languages":["zlw-opl"],"examples":["kretowisko"],"editions":["en"]}		wiktionary_suffixes	records	suffix
-	owscy:suffix	0		{"name":"owscy","kind":"suffix_form","meaning_en":"adjective form of -owski","editions":["en"]}		wiktionary_suffixes	records	suffix
-	owski:suffix	0		{"name":"owski","kind":"suffix","meaning_en":"forms relative adjectives from nouns; forms possessive surnames from given names","meaning_pl":"…dodawany do rzeczownika tworzy przymiotnik relacyjny; …dodawany do rzeczownika tworzy przymiotnik dzierżawczy; …dodawany do rzeczowników – nazw własnych – tworzy polskie nazwiska","languages":["sla-pro"],"examples":["merowski","synowski","szpiegowski","sienkiewiczowski","szopenowski","tuwimowski","janowski","michałowski","piotrowski"],"editions":["en","pl"]}		wiktionary_suffixes	records	suffix
-	owskich:suffix	0		{"name":"owskich","kind":"suffix_form","meaning_en":"adjective form of -owski","editions":["en"]}		wiktionary_suffixes	records	suffix
-	planami:suffix	0		{"name":"planami","kind":"suffix_form","meaning_en":"noun form of -plan","editions":["en"]}		wiktionary_suffixes	records	suffix
-	plastom:suffix	0		{"name":"plastom","kind":"suffix_form","meaning_en":"noun form of -plast","editions":["en"]}		wiktionary_suffixes	records	suffix
-	ploidowi:suffix	0		{"name":"ploidowi","kind":"suffix_form","meaning_en":"noun form of -ploid","editions":["en"]}		wiktionary_suffixes	records	suffix
-	si:suffix	0		{"name":"si","kind":"suffix_form","meaning_en":"noun form of -sia; adjective form of -szy","editions":["en"]}		wiktionary_suffixes	records	suffix
-	statowi:suffix	0		{"name":"statowi","kind":"suffix_form","meaning_en":"noun form of -stat","editions":["en"]}		wiktionary_suffixes	records	suffix
-	stazo:suffix	0		{"name":"stazo","kind":"suffix_form","meaning_en":"noun form of -staza","editions":["en"]}		wiktionary_suffixes	records	suffix
-	taliśmy:suffix	0		{"name":"taliśmy","kind":"suffix_form","meaning_en":"verb form of -tać","editions":["en"]}		wiktionary_suffixes	records	suffix
-	termie:suffix	0		{"name":"termie","kind":"suffix_form","meaning_en":"noun form of -termia; noun form of -terma","editions":["en"]}		wiktionary_suffixes	records	suffix
-	termij:suffix	0		{"name":"termij","kind":"suffix_form","meaning_en":"noun form of -termia","editions":["en"]}		wiktionary_suffixes	records	suffix
-	trofiach:suffix	0		{"name":"trofiach","kind":"suffix_form","meaning_en":"noun form of -trofia","editions":["en"]}		wiktionary_suffixes	records	suffix
-	tymio:suffix	0		{"name":"tymio","kind":"suffix_form","meaning_en":"noun form of -tymia","editions":["en"]}		wiktionary_suffixes	records	suffix
-	uki:suffix	0		{"name":"uki","kind":"suffix_form","meaning_en":"noun form of -uk","editions":["en"]}		wiktionary_suffixes	records	suffix
-	ukowi:suffix	0		{"name":"ukowi","kind":"suffix_form","meaning_en":"noun form of -uk","editions":["en"]}		wiktionary_suffixes	records	suffix
-	uszami:suffix	0		{"name":"uszami","kind":"suffix_form","meaning_en":"noun form of -usz","editions":["en"]}		wiktionary_suffixes	records	suffix
+	owski:suffix	0		{"name":"owski","kind":"suffix","meaning_en":"forms relative adjectives from nouns; forms possessive surnames from given names","meaning_pl":"dodawany do rzeczownika tworzy przymiotnik relacyjny; …dodawany do rzeczownika tworzy przymiotnik dzierżawczy; …dodawany do rzeczowników – nazw własnych – tworzy polskie nazwiska","languages":["sla-pro"],"examples":["merowski","synowski","szpiegowski","sienkiewiczowski","szopenowski","tuwimowski","janowski","michałowski","piotrowski"],"editions":["en","pl"]}		wiktionary_suffixes	records	suffix
 malutko	utko:suffix	0	[{"word":"malutko","other":"utko","relation":"affix","source":"examples","direction":"forward"}]		malutko	wiktionary_suffixes	records	examples
-	wom:suffix	0		{"name":"wom","kind":"suffix_form","meaning_en":"noun form of -wa","editions":["en"]}		wiktionary_suffixes	records	suffix
 kangurzyca	yca:suffix	0	[{"word":"kangurzyca","other":"yca","relation":"affix","source":"examples","direction":"forward"}]		kangurzyca	wiktionary_suffixes	records	examples
-	ycu:suffix	0		{"name":"ycu","kind":"suffix_form","meaning_en":"noun form of -yc","editions":["en"]}		wiktionary_suffixes	records	suffix
-	yczkami:suffix	0		{"name":"yczkami","kind":"suffix_form","meaning_en":"noun form of -yczka","editions":["en"]}		wiktionary_suffixes	records	suffix
 	yl:suffix	0		{"name":"yl","kind":"suffix","meaning_en":"forms nouns; -yl","languages":["sla-pro","en"],"examples":["szczyl"],"editions":["en"]}		wiktionary_suffixes	records	suffix
-	ynek:suffix	0		{"name":"ynek","kind":"suffix_form","meaning_en":"noun form of -ynka","editions":["en"]}		wiktionary_suffixes	records	suffix
-	ynierze:suffix	0		{"name":"ynierze","kind":"suffix_form","meaning_en":"noun form of -ynier","editions":["en"]}		wiktionary_suffixes	records	suffix
-	ytów:suffix	0		{"name":"ytów","kind":"suffix_form","meaning_en":"noun form of -yt","editions":["en"]}		wiktionary_suffixes	records	suffix
-	ywego:suffix	0		{"name":"ywego","kind":"suffix_form","meaning_en":"adjective form of -ywy","editions":["en"]}		wiktionary_suffixes	records	suffix
-	yzowałem:suffix	0		{"name":"yzowałem","kind":"suffix_form","meaning_en":"verb form of -yzować","editions":["en"]}		wiktionary_suffixes	records	suffix
 kilarówna	ówna:suffix	0	[{"word":"kilarówna","other":"ówna","relation":"affix","source":"examples","direction":"forward"}]		kilarówna	wiktionary_suffixes	records	examples
 miecznikówna	ówna:suffix	0	[{"word":"miecznikówna","other":"ówna","relation":"affix","source":"examples","direction":"forward"}]		miecznikówna	wiktionary_suffixes	records	examples
 plótłszy	łszy:suffix	0	[{"word":"plótłszy","other":"łszy","relation":"affix","source":"examples","direction":"forward"}]		plótłszy	wiktionary_suffixes	records	examples
 germanożerca	żerca:suffix	0	[{"word":"germanożerca","other":"żerca","relation":"affix","source":"examples","direction":"forward"}]		germanożerca	wiktionary_suffixes	records	examples
+	achną:suffix	0		{"name":"achną","kind":"suffix_form","meaning_en":"adjective form of -achny","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	acza:suffix	0		{"name":"acza","kind":"suffix_form","meaning_en":"noun form of -acz","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	aczkami:suffix	0		{"name":"aczkami","kind":"suffix_form","meaning_en":"noun form of -aczka","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	anci:suffix	0		{"name":"anci","kind":"suffix_form","meaning_en":"noun form of -ant","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	aria:suffix	0		{"name":"aria","kind":"suffix_form","meaning_en":"noun form of -arium","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	arom:suffix	0		{"name":"arom","kind":"suffix_form","meaning_en":"noun form of -ar; noun form of -ara","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	aste:suffix	0		{"name":"aste","kind":"suffix_form","meaning_en":"adjective form of -asty","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	atce:suffix	0		{"name":"atce","kind":"suffix_form","meaning_en":"noun form of -atka","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	atem:suffix	0		{"name":"atem","kind":"suffix_form","meaning_en":"noun form of -at","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	atorów:suffix	0		{"name":"atorów","kind":"suffix_form","meaning_en":"noun form of -ator","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	awicą:suffix	0		{"name":"awicą","kind":"suffix_form","meaning_en":"noun form of -awica","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	ałobyś:suffix	0		{"name":"ałobyś","kind":"suffix_form","meaning_en":"verb form of -ać; verb form of -eć","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	ałyby:suffix	0		{"name":"ałyby","kind":"suffix_form","meaning_en":"verb form of -ać; verb form of -eć","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	bie:suffix	0		{"name":"bie","kind":"suffix_form","meaning_en":"noun form of -ba","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	ckiemu:suffix	0		{"name":"ckiemu","kind":"suffix_form","meaning_en":"adjective form of -cki","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	ckimi:suffix	0		{"name":"ckimi","kind":"suffix_form","meaning_en":"adjective form of -cki","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	elecem:suffix	0		{"name":"elecem","kind":"suffix_form","meaning_en":"noun form of -elec","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	elom:suffix	0		{"name":"elom","kind":"suffix_form","meaning_en":"noun form of -el","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	enowi:suffix	0		{"name":"enowi","kind":"suffix_form","meaning_en":"noun form of -en","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	eńskiemu:suffix	0		{"name":"eńskiemu","kind":"suffix_form","meaning_en":"adjective form of -eński","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	grafów:suffix	0		{"name":"grafów","kind":"suffix_form","meaning_en":"noun form of -graf","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	ingi:suffix	0		{"name":"ingi","kind":"suffix_form","meaning_en":"noun form of -ing","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	inierem:suffix	0		{"name":"inierem","kind":"suffix_form","meaning_en":"noun form of -inier","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	ino:suffix	0		{"name":"ino","kind":"suffix_form","meaning_en":"noun form of -ina","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	iwaliby:suffix	0		{"name":"iwaliby","kind":"suffix_form","meaning_en":"verb form of -iwać","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	kam:suffix	0		{"name":"kam","kind":"suffix_form","meaning_en":"verb form of -kać","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	kich:suffix	0		{"name":"kich","kind":"suffix_form","meaning_en":"adjective form of -ki","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	krotne:suffix	0		{"name":"krotne","kind":"suffix_form","meaning_en":"adjective form of -krotny","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	liwym:suffix	0		{"name":"liwym","kind":"suffix_form","meaning_en":"adjective form of -liwy","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	merowi:suffix	0		{"name":"merowi","kind":"suffix_form","meaning_en":"noun form of -mer","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	morfu:suffix	0		{"name":"morfu","kind":"suffix_form","meaning_en":"noun form of -morf","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	niecie:suffix	0		{"name":"niecie","kind":"suffix_form","meaning_en":"verb form of -nąć","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	ochną:suffix	0		{"name":"ochną","kind":"suffix_form","meaning_en":"adjective form of -ochny","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	oczą:suffix	0		{"name":"oczą","kind":"suffix_form","meaning_en":"verb form of -otać","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	oliłem:suffix	0		{"name":"oliłem","kind":"suffix_form","meaning_en":"verb form of -olić","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	onimowi:suffix	0		{"name":"onimowi","kind":"suffix_form","meaning_en":"noun form of -onim","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	otem:suffix	0		{"name":"otem","kind":"suffix_form","meaning_en":"noun form of -ot","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	owaliby:suffix	0		{"name":"owaliby","kind":"suffix_form","meaning_en":"verb form of -ować","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	owatemu:suffix	0		{"name":"owatemu","kind":"suffix_form","meaning_en":"adjective form of -owaty","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	owały:suffix	0		{"name":"owały","kind":"suffix_form","meaning_en":"verb form of -ować","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	owiczowi:suffix	0		{"name":"owiczowi","kind":"suffix_form","meaning_en":"noun form of -owicz","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	owiną:suffix	0		{"name":"owiną","kind":"suffix_form","meaning_en":"noun form of -owina","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	owscy:suffix	0		{"name":"owscy","kind":"suffix_form","meaning_en":"adjective form of -owski","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	owskich:suffix	0		{"name":"owskich","kind":"suffix_form","meaning_en":"adjective form of -owski","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	planami:suffix	0		{"name":"planami","kind":"suffix_form","meaning_en":"noun form of -plan","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	plastom:suffix	0		{"name":"plastom","kind":"suffix_form","meaning_en":"noun form of -plast","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	ploidowi:suffix	0		{"name":"ploidowi","kind":"suffix_form","meaning_en":"noun form of -ploid","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	si:suffix	0		{"name":"si","kind":"suffix_form","meaning_en":"noun form of -sia; adjective form of -szy","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	statowi:suffix	0		{"name":"statowi","kind":"suffix_form","meaning_en":"noun form of -stat","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	stazo:suffix	0		{"name":"stazo","kind":"suffix_form","meaning_en":"noun form of -staza","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	taliśmy:suffix	0		{"name":"taliśmy","kind":"suffix_form","meaning_en":"verb form of -tać","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	termie:suffix	0		{"name":"termie","kind":"suffix_form","meaning_en":"noun form of -termia; noun form of -terma","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	termij:suffix	0		{"name":"termij","kind":"suffix_form","meaning_en":"noun form of -termia","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	trofiach:suffix	0		{"name":"trofiach","kind":"suffix_form","meaning_en":"noun form of -trofia","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	tymio:suffix	0		{"name":"tymio","kind":"suffix_form","meaning_en":"noun form of -tymia","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	uki:suffix	0		{"name":"uki","kind":"suffix_form","meaning_en":"noun form of -uk","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	ukowi:suffix	0		{"name":"ukowi","kind":"suffix_form","meaning_en":"noun form of -uk","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	uszami:suffix	0		{"name":"uszami","kind":"suffix_form","meaning_en":"noun form of -usz","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	wom:suffix	0		{"name":"wom","kind":"suffix_form","meaning_en":"noun form of -wa","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	ycu:suffix	0		{"name":"ycu","kind":"suffix_form","meaning_en":"noun form of -yc","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	yczkami:suffix	0		{"name":"yczkami","kind":"suffix_form","meaning_en":"noun form of -yczka","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	ynek:suffix	0		{"name":"ynek","kind":"suffix_form","meaning_en":"noun form of -ynka","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	ynierze:suffix	0		{"name":"ynierze","kind":"suffix_form","meaning_en":"noun form of -ynier","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	ytów:suffix	0		{"name":"ytów","kind":"suffix_form","meaning_en":"noun form of -yt","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	ywego:suffix	0		{"name":"ywego","kind":"suffix_form","meaning_en":"adjective form of -ywy","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix
+	yzowałem:suffix	0		{"name":"yzowałem","kind":"suffix_form","meaning_en":"verb form of -yzować","editions":["en"]}		wiktionary_suffixes	suffix_forms	suffix

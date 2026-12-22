@@ -1,9 +1,9 @@
 stage: 00c_normalized_sources
 stats:
   per_source:
-    ccpl: 780715
-    kaikki_enwiktionary: 99348
-    kaikki_plwiktionary: 1372341
+    ccpl: 542336
+    kaikki_enwiktionary: 98887
+    kaikki_plwiktionary: 1373843
     morphynet: 117422
     nkjp1m: 1215875
     obserwatorium_uw: 1888
@@ -11,17 +11,17 @@ stats:
     polimorf: 8505685
     polish_wfn: 262887
     sgjp: 7458563
-    unisegments_metamorphosis: 195
+    unisegments_metamorphosis: 181
     wiktionary_prefixes: 976
     wiktionary_suffixes: 4540
-  total_records: 20627749
+  total_records: 20390397
 tables:
   ccpl/sample_entries.tsv:
     path: ccpl/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 16688
-    sha256: 5428ac0cfbb597f67ae0156c1e159b3032996a912145ac8b2ac66be781030f6b
+    bytes: 16738
+    sha256: d9448718ad8dcb0c4d70d1cdf26c41e672fc46980b6e1531a943a8329f009550
     columns:
     - form
     - lemma
@@ -38,8 +38,8 @@ tables:
     path: kaikki_enwiktionary/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 52092
-    sha256: 53eb12c1e0a15a9e62ca0eac6dc0a9e2e5e7b409fcc7b2512222e8f13b516cb0
+    bytes: 52533
+    sha256: bdbbdfb0a62141a4298ac2c27cdccab4a3286ac91b192643441069314838e495
     columns:
     - form
     - lemma
@@ -153,8 +153,8 @@ tables:
     path: plwordnet/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 52686
-    sha256: f28d0183da47d02379db043d030e592c452743e7903b78c198c86079889e561e
+    bytes: 52668
+    sha256: f705f8ce04b4a09eef7a68dfd4065f656390855965e6253f5632a9b461c58637
     columns:
     - form
     - lemma
@@ -231,9 +231,9 @@ tables:
   unisegments_metamorphosis/sample_entries.tsv:
     path: unisegments_metamorphosis/sample_entries.tsv
     storage: git
-    rows: 195
-    bytes: 78874
-    sha256: 8b239e0719c1025663ca735773c207ce7efc647983615635bbf6a568225ad397
+    rows: 181
+    bytes: 73274
+    sha256: b3f340fddcb197451448f3a2b1e66b543e6289bb5067c6b62f1d87abedc605ba
     columns:
     - form
     - lemma
@@ -252,8 +252,8 @@ tables:
     path: wiktionary_prefixes/sample_entries.tsv
     storage: git
     rows: 976
-    bytes: 204964
-    sha256: 7fe12a5642243ac1bc8d4d221e523f5898eca60e739042fd8a13706fe539c993
+    bytes: 204880
+    sha256: c1d7f3f55e7b0904a5c01ae68302173c370f302e8f2e0d64bd24f5e9301fbc58
     columns:
     - form
     - affix
@@ -268,8 +268,8 @@ tables:
     path: wiktionary_suffixes/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 17197
-    sha256: cb852b0828b38ebdcf7eeb038a9ffe816ce9fb3847ec84c22915b76b260174b6
+    bytes: 17521
+    sha256: bf80141e16a13dfcfce1a2f2dc90050a81a19f569aafbd663dab61c5b6ca7b76
     columns:
     - form
     - affix
