@@ -1604,7 +1604,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-220 — podział `readers/lexical/kaikki_rich.py` na pakiet `kaikki_rich/`
 
-- [ ] Zamienić `src/polmorfex/readers/lexical/kaikki_rich.py` (487 linii) w
+- [x] Zamienić `src/polmorfex/readers/lexical/kaikki_rich.py` (487 linii) w
   podpakiet `src/polmorfex/readers/lexical/kaikki_rich/` z podziałem na
   klasy, klasy danych i funkcje pomocnicze.
 
