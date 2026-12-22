@@ -1166,7 +1166,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-208 — `word_extraction/__init__.py` bez importów spoza pakietu
 
-- [ ] Usunąć z `src/polmorfex/pipeline/word_extraction/__init__.py` import
+- [x] Usunąć z `src/polmorfex/pipeline/word_extraction/__init__.py` import
   (i odpowiadający mu wpis w `__all__`) pochodzący spoza
   `src/polmorfex/pipeline/word_extraction/`.
 
