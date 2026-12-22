@@ -55,6 +55,7 @@ from polmorfex.pipeline.form_cleanup import (
     TemplateFilterRule,
     companion_tables_for,
     deduplicate_row_lists,
+    deduplicate_slot_tags,
     deduplicated_lists_for,
     derived_forms_source_summary,
     dictionary_columns_for,
@@ -113,7 +114,10 @@ from polmorfex.pipeline.singleton_lists import (
     DEDUPLICATED_ROWS_KEY,
     DEFER_METADATA_COLUMNS,
     DEFERRED_DIRNAME,
+    EMPTY_LIST_COLUMNS,
+    EMPTY_LIST_COLUMNS_KEY,
     EMPTY_NULL_COLUMNS,
+    EMPTY_NULL_COLUMNS_KEY,
     FILTERED_VALUE_PATTERNS_KEY,
     FILTERED_VALUES_KEY,
     MAPPED_COLUMNS_KEY,
@@ -348,6 +352,8 @@ def dictionary_summary(
         entry["implicit_tag"] = spec.implicit_tag
     if spec.sorted_list:
         entry["sorted"] = True
+    if spec.dedup_slot_tags:
+        entry["dedup_slot_tags"] = True
     return entry
 
 
@@ -842,11 +848,11 @@ class TableWriters:
             (record_row, processed),
             sampling,
         )
+        self._clear_null_cells(processed, part_cols_set)
         if self.dictionary_specs:
             processed = self._encode_dictionaries(
                 stack, active_part, active_target, processed, part_cols_set
             )
-        self._clear_null_cells(processed, part_cols_set)
         self._write_etymology_links(
             stack,
             (part, active_part, active_target),
@@ -864,9 +870,12 @@ class TableWriters:
     def _clear_null_cells(
         self, row: dict[str, str], part_cols: set[str]
     ) -> None:
-        """Replace JSON ``"null"`` with ``""`` in configured columns."""
+        """Replace JSON ``"null"``/``"[]"`` with ``""`` per config."""
         for col in EMPTY_NULL_COLUMNS.get(self.source, ()):
             if col in part_cols and row.get(col) == "null":
+                row[col] = ""
+        for col in EMPTY_LIST_COLUMNS.get(self.source, ()):
+            if col in part_cols and row.get(col) == "[]":
                 row[col] = ""
 
     def _clean_etymology_active(
@@ -1223,13 +1232,15 @@ class TableWriters:
                 ]
                 updated[spec.column] = json_text(ids)
             else:
-                encoded = (
-                    strip_implicit_tag(
-                        val, spec.implicit_tag, sorted_list=spec.sorted_list
+                encoded = val
+                if spec.dedup_slot_tags:
+                    encoded, _ = deduplicate_slot_tags(encoded)
+                if spec.implicit_tag:
+                    encoded = strip_implicit_tag(
+                        encoded,
+                        spec.implicit_tag,
+                        sorted_list=spec.sorted_list,
                     )
-                    if spec.implicit_tag
-                    else val
-                )
                 updated[spec.column] = self._intern_dict_value(
                     stack, location, spec, encoded
                 )
@@ -1732,6 +1743,20 @@ class TableWriters:
         part_uniform = [c for c in self.uniform_lists if c in part_cols_set]
         if part_uniform:
             summary[UNIFORM_LISTS_KEY] = part_uniform
+        part_empty_null = [
+            c
+            for c in EMPTY_NULL_COLUMNS.get(self.source, ())
+            if c in part_cols_set
+        ]
+        if part_empty_null:
+            summary[EMPTY_NULL_COLUMNS_KEY] = part_empty_null
+        part_empty_list = [
+            c
+            for c in EMPTY_LIST_COLUMNS.get(self.source, ())
+            if c in part_cols_set
+        ]
+        if part_empty_list:
+            summary[EMPTY_LIST_COLUMNS_KEY] = part_empty_list
         part_tmpl_filt = {
             rule.group: {
                 "excluded_names": sorted(rule.excluded_names),
@@ -1844,7 +1869,7 @@ def export_table(
     template_filters = template_filters_for(source, active_columns)
     dedup_groups = deduplicated_lists_for(source, kept_columns)
     dictionary_specs = dictionary_columns_for(source, active_columns)
-    split_ids = split_id_columns_for(source, active_columns)
+    split_ids = split_id_columns_for(source, active_columns, mapped=mapped)
     splits = {
         s.table_name: s for s in table_splits_for(source, active_columns)
     }

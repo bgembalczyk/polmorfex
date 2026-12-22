@@ -2747,7 +2747,7 @@ def test_stage00b_kaikki_pl_unwraps_senses_and_glosses(
                 {
                     "glosses": ["zwierzę domowe"],
                     "sense_index": "1.1",
-                    "id": "pl-kot-1",
+                    "id": "pl-kot-pl-noun-AbCdEf12",
                     "topics": ["zoology"],
                     "tags": ["animate"],
                     "categories": [
@@ -2765,7 +2765,7 @@ def test_stage00b_kaikki_pl_unwraps_senses_and_glosses(
                 {
                     "glosses": ["zwierzę"],
                     "sense_index": "1.1",
-                    "id": "pl-pies-1",
+                    "id": "pl-pies-pl-noun-ZyXwVu98",
                 }
             ],
             "dataset": "kaikki_plwiktionary",
@@ -2822,9 +2822,11 @@ def test_stage00b_kaikki_pl_unwraps_senses_and_glosses(
     assert rows[0]["senses.glosses"] == '"zwierzę domowe"'
     assert rows[0]["senses.sense_index"] == '"1.1"'
     assert rows[0]["senses.categories.name"] == '["Ssaki"]'
+    assert rows[0]["senses.id.hash"] == '"AbCdEf12"'
+    assert rows[1]["senses.id.hash"] == '"ZyXwVu98"'
     assert rows[1]["senses.glosses"] == '"zwierzę"'
-    assert rows[1]["senses.topics"] == "null"
-    assert rows[1]["senses.categories.name"] == "null"
+    assert rows[1]["senses.topics"] == ""
+    assert rows[1]["senses.categories.name"] == ""
 
     d_lines = (
         (out / "deferred" / "kaikki_plwiktionary" / "records.tsv")
@@ -2920,7 +2922,7 @@ def test_stage00b_kaikki_pl_collapses_uniform_forms_sense_index(
     rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
     assert [r["forms.sense_index"] for r in rows] == [
         '"1.1"',
-        "null",
+        "",
         '["1.1","1.2"]',
     ]
 
@@ -3052,6 +3054,16 @@ def test_stage00b_kaikki_pl_strips_technical_categories(
             "source": "w",
         },
         {
+            "name": "Hasła wymagające uzupełnienia źródeł",
+            "kind": "other",
+            "source": "w",
+        },
+        {
+            "name": "Nieznany region",
+            "kind": "other",
+            "source": "w",
+        },
+        {
             "name": "Zerwane miękkie przekierowania",
             "kind": "other",
             "source": "w",
@@ -3124,6 +3136,8 @@ def test_stage00b_kaikki_pl_strips_technical_categories(
     assert table[FILTERED_VALUES_KEY] == {
         "senses.categories.name": [
             "Cudzysłowy w parametrze „hasło”",
+            "Hasła wymagające uzupełnienia źródeł",
+            "Nieznany region",
             "Zerwane miękkie przekierowania",
         ]
     }
@@ -3135,7 +3149,7 @@ def test_stage00b_kaikki_pl_strips_technical_categories(
     hdr = lines[0].split("\t")
     rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
     assert rows[0]["senses.categories.name"] == '["Ssaki"]'
-    assert rows[1]["senses.categories.name"] == "[]"
+    assert rows[1]["senses.categories.name"] == ""
 
     d_lines = (
         (out / "deferred" / "kaikki_plwiktionary" / "records.tsv")
@@ -3158,7 +3172,7 @@ def test_stage00b_kaikki_pl_strips_technical_categories(
     assert json.loads(read_back[0].cells["senses"])[0]["categories"] == [
         {"name": "Ssaki", "kind": "other", "source": "w"}
     ]
-    assert json.loads(read_back[1].cells["senses"])[0]["categories"] == []
+    assert "categories" not in json.loads(read_back[1].cells["senses"])[0]
 
 
 def test_stage00b_kaikki_pl_normalizes_forms_tags_dictionary(
@@ -5001,3 +5015,101 @@ def test_stage00b_kaikki_en_stage5_declinable_forms_split(
         assert json.loads(got.cells["senses"]) == orig["senses"]
     rec_back = list(raw.records("records"))
     assert [json.loads(r.cells["word"]) for r in rec_back] == ["dom"]
+
+
+def test_stage00b_kaikki_pl_stage1_round_trip(tmp_path: Path) -> None:
+    """Verify PL sense ID hash, link dedup, and slot tag dedup."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_plwiktionary")
+    records: list[dict[str, Any]] = [
+        {
+            "word": "bez końca",
+            "pos": "adv_phrase",
+            "pos_title": "przysłówkowa",
+            "etymology_links": [
+                ["bez", "bez#bez (język polski)"],
+                ["bez", "bez#bez (język polski)"],
+                ["koniec", "koniec"],
+            ],
+            "forms": [
+                {
+                    "form": "bez końca",
+                    "tags": [
+                        "potential",
+                        "rare",
+                        "potential",
+                        "rare",
+                        "nominative",
+                    ],
+                    "sense_index": "1.1",
+                }
+            ],
+            "senses": [
+                {
+                    "glosses": ["stale"],
+                    "sense_index": "1.1",
+                    "id": "pl-bez_końca-pl-adv_phrase-~TxGyYXK1",
+                }
+            ],
+            "dataset": "kaikki_plwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_plwiktionary",
+        "pl.jsonl.gz",
+        records,
+        json_columns=[
+            "word",
+            "pos",
+            "pos_title",
+            "etymology_links",
+            "forms",
+            "senses",
+        ],
+    )
+    out = tmp_path / "00b"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_plwiktionary",),
+        )
+    )
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    pl_tbl = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
+    assert "senses.id.hash" in pl_tbl["columns"]
+    assert pl_tbl[DEDUPLICATED_LISTS_KEY]["etymology_links"] == {
+        "columns": ["etymology_links"],
+        "affected_rows": 1,
+        "removed_items": 1,
+    }
+    schema_lines = (
+        (out / "kaikki_plwiktionary" / "forms_tags_schemas.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    assert json.loads(schema_lines[1].split("\t")[1]) == [
+        ["potential", "rare", "nominative"]
+    ]
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_plwiktionary",
+            summary["tables"]["kaikki_plwiktionary"],
+        ).records("records")
+    )
+    assert json.loads(read_back[0].cells["pos"]) == "adv_phrase"
+    assert json.loads(read_back[0].cells["senses"])[0]["id"] == (
+        "pl-bez_końca-pl-adv_phrase-~TxGyYXK1"
+    )
+    assert json.loads(read_back[0].cells["etymology_links"]) == [
+        ["bez", "bez#bez (język polski)"],
+        ["koniec", "koniec"],
+    ]
+    assert json.loads(read_back[0].cells["forms"])[0]["tags"] == [
+        "potential",
+        "rare",
+        "nominative",
+    ]

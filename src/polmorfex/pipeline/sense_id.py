@@ -23,16 +23,23 @@ SENSE_ID_COLUMNS: tuple[str, ...] = (
     "senses.id.pos",
     SENSE_ID_HASH_COLUMN,
 )
-SENSE_ID_CONSTANTS: dict[str, str] = {
-    "senses.id.edition": "en",
-    "senses.id.lang": "pl",
+SENSE_ID_CONSTANTS: dict[str, dict[str, str]] = {
+    "kaikki_enwiktionary": {
+        "senses.id.edition": "en",
+        "senses.id.lang": "pl",
+    },
+    "kaikki_plwiktionary": {
+        "senses.id.edition": "pl",
+        "senses.id.lang": "pl",
+    },
 }
-SPLIT_ID_SOURCES = frozenset({"kaikki_enwiktionary"})
+SPLIT_ID_SOURCES = frozenset(SENSE_ID_CONSTANTS)
 
-# Wiktextract sense IDs join 5 fields with "-"; both the word and the
-# 8-character base64-like hash may contain literal hyphens.
+# Wiktextract sense IDs join 5 fields with "-"; the word and hash may
+# contain hyphens, POS may contain underscores (e.g. adv_phrase), and
+# collision hashes exceed 8 characters (e.g. ~TxGyYXK1).
 _SENSE_ID_RE = re.compile(
-    r"^([a-z]+)-(.+)-([a-z]+)-([a-z]+)-([A-Za-z0-9~-]{8})$"
+    r"^([a-z]+)-(.+)-([a-z]+)-([a-z_]+)-([A-Za-z0-9~-]{8,})$"
 )
 
 
@@ -87,24 +94,31 @@ class SplitIdSpec:
 
 
 def split_id_columns_for(
-    source: str, columns: Sequence[str]
+    source: str,
+    columns: Sequence[str],
+    *,
+    mapped: Mapping[str, str] | None = None,
 ) -> dict[str, SplitIdSpec]:
     """Return ``{source_col: spec}`` rules for ``source``."""
     if source not in SPLIT_ID_SOURCES or SENSE_ID_COLUMN not in columns:
         return {}
+    constants = SENSE_ID_CONSTANTS[source]
     present = set(columns)
+    mapped_cols = mapped or {}
     derived: dict[str, DerivedIdPart] = {}
     if "word" in present:
         derived["senses.id.word"] = DerivedIdPart("word", (" ", "_"))
-    if "pos" in present:
+    if "pos" in present or (
+        "pos" in mapped_cols and mapped_cols["pos"] in present
+    ):
         derived["senses.id.pos"] = DerivedIdPart("pos")
-    omitted = set(SENSE_ID_CONSTANTS) | set(derived)
+    omitted = set(constants) | set(derived)
     stored = tuple(col for col in SENSE_ID_COLUMNS if col not in omitted)
     return {
         SENSE_ID_COLUMN: SplitIdSpec(
             all_parts=SENSE_ID_COLUMNS,
             stored_parts=stored,
-            constants=dict(SENSE_ID_CONSTANTS),
+            constants=dict(constants),
             derived=derived,
         )
     }

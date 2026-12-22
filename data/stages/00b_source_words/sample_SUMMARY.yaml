@@ -666,9 +666,9 @@ tables:
   kaikki_plwiktionary/sample_forms_tags_schemas.tsv:
     path: kaikki_plwiktionary/sample_forms_tags_schemas.tsv
     storage: git
-    rows: 108
-    bytes: 162496
-    sha256: fe3e15604e518969efaced2cd7c87cf9235de044580a7744669e2f12ac6d41a2
+    rows: 106
+    bytes: 148300
+    sha256: 83ac235ab9175a37a746137d62af2fe946e764feb3663c0087cac58b8215d01a
     columns:
     - schema_id
     - forms.tags
@@ -677,8 +677,8 @@ tables:
     path: kaikki_plwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 71021
-    sha256: 484910ae300ebf5380a8124614e9b3a52a0b2e694dabd896e075076b0cd6b0ce
+    bytes: 67819
+    sha256: ac33fc957e7b3c18fde597c8d7ed9188f4ede321ad643ce8b30654016c87fe7b
     columns:
     - etymology_links
     - etymology_texts
@@ -691,7 +691,7 @@ tables:
     - related.tags
     - senses.glosses
     - senses.sense_index
-    - senses.id
+    - senses.id.hash
     - senses.topics
     - senses.tags
     - senses.categories.name

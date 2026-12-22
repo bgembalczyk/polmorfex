@@ -60,6 +60,8 @@ DEDUPLICATED_ROWS_KEY = "deduplicated_rows"
 FILTERED_VALUES_KEY = "filtered_values"
 FILTERED_VALUE_PATTERNS_KEY = "filtered_value_patterns"
 UNIFORM_LISTS_KEY = "collapsed_uniform_lists"
+EMPTY_NULL_COLUMNS_KEY = "empty_null_columns"
+EMPTY_LIST_COLUMNS_KEY = "empty_list_columns"
 DEFER_REASON_COLUMN = "defer_reason"
 DEFER_COLUMNS_COLUMN = "defer_columns"
 DEFER_METADATA_COLUMNS = (DEFER_REASON_COLUMN, DEFER_COLUMNS_COLUMN)
@@ -259,10 +261,21 @@ UNIFORM_LISTS: dict[str, tuple[str, ...]] = {
     "kaikki_plwiktionary": ("forms.sense_index",),
 }
 
-# Active columns where JSON ``"null"`` is stored as an empty cell ``""``
-# when Stage 00c reconstruction is identical.
+# Active columns where JSON ``"null"`` is stored as ``""``.
 EMPTY_NULL_COLUMNS: dict[str, tuple[str, ...]] = {
     "kaikki_enwiktionary": ("senses.form_of.word",),
+    "kaikki_plwiktionary": (
+        "senses.topics",
+        "senses.tags",
+        "senses.categories.name",
+        "forms.sense_index",
+    ),
+}
+
+# Active columns where JSON ``"[]"`` is stored as an empty cell ``""``
+# (explicitly recorded in SUMMARY.yaml metadata).
+EMPTY_LIST_COLUMNS: dict[str, tuple[str, ...]] = {
+    "kaikki_plwiktionary": ("senses.categories.name",),
 }
 
 # Unwrapped singleton-list columns that become single JSON objects and

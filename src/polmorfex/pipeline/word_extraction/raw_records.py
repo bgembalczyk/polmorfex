@@ -95,8 +95,6 @@ def _restore_cells(
     """Apply Stage 00b metadata reversals to one row's cell mapping."""
     if constants := summary.get(CONSTANT_COLUMNS_KEY):
         cells.update(constants)
-    if mapped_cols := summary.get(MAPPED_COLUMNS_KEY):
-        cells = expand_mapped_cells(cells, mapped_cols)
     if dictionaries:
         cells = expand_dictionary_cells(cells, dictionaries)
     if head_restorer.active:
@@ -151,6 +149,7 @@ def _read_tsv_records(
     )
     rows = TokenRows.from_summary(summary)
     numbered = rows is not None and rows.numbered
+    mapped_cols = summary.get(MAPPED_COLUMNS_KEY)
     position = 0
     for batch in read_tsv_batches_arrow(path, header):
         columns = [
@@ -160,6 +159,8 @@ def _read_tsv_records(
         for values in zip(*columns, strict=True):
             position += 1
             raw_cells = dict(zip(header, values, strict=True))
+            if mapped_cols:
+                raw_cells = expand_mapped_cells(raw_cells, mapped_cols)
             if split_ids:
                 restore_split_id_cells(raw_cells, split_ids)
             if companions.active:

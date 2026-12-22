@@ -103,6 +103,7 @@ class DictionaryColumnSpec:
     table_part: str = ""
     implicit_tag: str = ""
     sorted_list: bool = False
+    dedup_slot_tags: bool = False
 
     @property
     def dict_value_column(self) -> str:
@@ -144,6 +145,7 @@ DICTIONARY_COLUMNS: dict[str, tuple[DictionaryColumnSpec, ...]] = {
         DictionaryColumnSpec(
             column="forms.tags",
             table_name="forms_tags_schemas",
+            dedup_slot_tags=True,
         ),
     ),
     "obserwatorium_uw": (
@@ -171,6 +173,7 @@ DEDUPLICATED_LISTS: dict[str, dict[str, tuple[str, ...]]] = {
         "senses.categories": ("senses.categories.name",),
     },
     "kaikki_plwiktionary": {
+        "etymology_links": ("etymology_links",),
         "forms": ("forms.form", "forms.tags", "forms.sense_index"),
         "related": (
             "related.word",
@@ -600,6 +603,25 @@ class LoadedDictionary:
     element_wise: bool = False
     implicit_tag: str = ""
     sorted_list: bool = False
+
+
+def deduplicate_slot_tags(cell: str) -> tuple[str, int]:
+    """Deduplicate tags inside each JSON list slot keeping order."""
+    items = json.loads(cell)
+    if not isinstance(items, list):
+        return cell, 0
+    removed = 0
+    cleaned: list[object] = []
+    for slot in items:
+        if isinstance(slot, list):
+            deduped = list(dict.fromkeys(slot))
+            removed += len(slot) - len(deduped)
+            cleaned.append(deduped)
+        else:
+            cleaned.append(slot)
+    if not removed:
+        return cell, 0
+    return json_text(cleaned), removed
 
 
 def strip_implicit_tag(

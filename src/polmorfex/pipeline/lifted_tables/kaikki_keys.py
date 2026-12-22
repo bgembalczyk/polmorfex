@@ -650,5 +650,7 @@ KAIKKI_PL_CONSTANT_COLUMNS: dict[str, str] = {
 # ``senses.categories.name`` cells in Stage 00b.
 KAIKKI_PL_ADMIN_CATEGORIES: tuple[str, ...] = (
     "Cudzysłowy w parametrze „hasło”",
+    "Hasła wymagające uzupełnienia źródeł",
+    "Nieznany region",
     "Zerwane miękkie przekierowania",
 )
