@@ -988,11 +988,12 @@ tables:
     path: sgjp/sample_records.tsv
     storage: git
     rows: 456
-    bytes: 27617
-    sha256: e1e452679c0d3f9cca74c01337de89075235850633975b314462f81308b2f831
+    bytes: 28045
+    sha256: 68848591ca0f025daf0b8f0451136a18dd8c8102130797ccb9e796b85045b4cf
     columns:
     - form
     - lemma
+    - homonym
     - tag
     - name_category
     - qualifier

@@ -52,7 +52,7 @@ from polmorfex.pipeline.related_cleanup import (
 from polmorfex.pipeline.sense_id import (
     SPLIT_ID_COLUMNS_KEY,
     collapse_column_names,
-    restore_split_id_cells,
+    compile_split_id_restorer,
 )
 from polmorfex.pipeline.singleton_lists import (
     COMPACT_BOOL_COLUMNS_KEY,
@@ -191,12 +191,42 @@ def _restore_cells(
     return cells
 
 
+_RESTORE_CELL_KEYS = (
+    CONSTANT_COLUMNS_KEY,
+    COMPACT_BOOL_COLUMNS_KEY,
+    UNQUOTED_JSON_COLUMNS_KEY,
+    DERIVED_TEMPLATE_COLUMNS_KEY,
+    DERIVED_PREFIX_COLUMNS_KEY,
+    UNWRAPPED_OBJECTS_KEY,
+    UNWRAPPED_LABELLED_KEY,
+    COMPACT_SENSE_INDEX_KEY,
+    UNWRAPPED_LISTS_KEY,
+    SHAPE_CONSTANT_COLUMNS_KEY,
+    UNIFORM_LISTS_KEY,
+)
+
+
+def _needs_restore_cells(
+    summary: dict[str, Any],
+    dictionaries: dict[str, LoadedDictionary],
+    head_restorer: HeadTemplateRestorer,
+) -> bool:
+    """Return whether ``_restore_cells`` needs to run."""
+    return (
+        bool(dictionaries)
+        or head_restorer.active
+        or any(summary.get(key) for key in _RESTORE_CELL_KEYS)
+    )
+
+
 def read_tsv_records(
     path: Path, file: str, table: str, summary: dict[str, Any]
 ) -> Iterator[Record]:
     """Read Stage 00b TSV rows via PyArrow streaming CSV."""
     header = read_tsv_header(path)
     split_ids = cast("dict[str, Any]", summary.get(SPLIT_ID_COLUMNS_KEY, {}))
+    restore_ids = compile_split_id_restorer(split_ids) if split_ids else None
+    has_lifted = bool(lifted_columns(summary))
     names = native_columns(summary)
     dictionaries = load_column_dictionaries(path, summary)
     companions = CompanionMerger(path, summary)
@@ -210,15 +240,12 @@ def read_tsv_records(
     plwn_entries = PlWordNetEntryMerger(path, summary)
     related = RelatedMerger(path, summary)
     head_restorer = HeadTemplateRestorer(path, summary)
-    joined = (
-        bool(summary.get(CONSTANT_COLUMNS_KEY))
+    needs_restore_cells = _needs_restore_cells(
+        summary, dictionaries, head_restorer
+    )
+    need_join = has_lifted and (
+        needs_restore_cells
         or bool(summary.get(MAPPED_COLUMNS_KEY))
-        or bool(summary.get(DERIVED_PREFIX_COLUMNS_KEY))
-        or bool(summary.get(DERIVED_TEMPLATE_COLUMNS_KEY))
-        or bool(summary.get(COMPACT_BOOL_COLUMNS_KEY))
-        or bool(summary.get(UNQUOTED_JSON_COLUMNS_KEY))
-        or bool(summary.get(SHAPE_CONSTANT_COLUMNS_KEY))
-        or bool(dictionaries)
         or companions.active
         or forms_source.active
         or forms_sense_index.active
@@ -227,9 +254,7 @@ def read_tsv_records(
         or etymology_links.active
         or pl_etymology.active
         or related.active
-        or head_restorer.active
         or bool(split_ids)
-        or bool(summary.get(UNIFORM_LISTS_KEY))
         or names != header
     )
     rows = TokenRows.from_summary(summary)
@@ -246,17 +271,21 @@ def read_tsv_records(
             raw_cells = dict(zip(header, values, strict=True))
             if mapped_cols and not summary.get(DERIVED_PREFIX_COLUMNS_KEY):
                 raw_cells = expand_mapped_cells(raw_cells, mapped_cols)
-            if split_ids:
-                restore_split_id_cells(raw_cells, split_ids)
+            if restore_ids is not None:
+                restore_ids(raw_cells)
             if companions.active:
                 companions.merge_into(position, raw_cells)
             pl_etymology.merge_texts_into(position, raw_cells)
-            cells = _restore_cells(
-                raw_cells,
-                summary,
-                dictionaries,
-                head_restorer,
-                row_num=position,
+            cells = (
+                _restore_cells(
+                    raw_cells,
+                    summary,
+                    dictionaries,
+                    head_restorer,
+                    row_num=position,
+                )
+                if needs_restore_cells
+                else raw_cells
             )
             if forms_source.active:
                 forms_source.restore_into(position, cells)
@@ -273,8 +302,8 @@ def read_tsv_records(
             related.merge_into(position, cells)
             out_cells = (
                 cells
-                if plwn_synsets.active or plwn_entries.active
-                else (join_cells(cells, names, summary) if joined else cells)
+                if plwn_synsets.active or plwn_entries.active or not need_join
+                else join_cells(cells, names, summary)
             )
             yield Record(
                 file,

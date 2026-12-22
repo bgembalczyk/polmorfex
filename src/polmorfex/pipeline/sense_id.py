@@ -8,14 +8,19 @@ from typing import TYPE_CHECKING, Any, cast
 from polmorfex.pipeline.singleton_lists import json_text
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping, Sequence
+    from collections.abc import Callable, Mapping, Sequence
 
     import pyarrow as pa
 
 SENSE_ID_COLUMN = "senses.id"
 INFLECTION_TEMPLATE_NAME_COLUMN = "inflection_templates.name"
+SGJP_LEMMA_COLUMN = "lemma"
+SGJP_LEMMA_SEPARATOR = ":"
+SGJP_LEMMA_PARTS: tuple[str, ...] = ("lemma", "homonym")
+SGJP_LEMMA_OPTIONAL: tuple[str, ...] = ("homonym",)
 SPLIT_ID_COLUMNS_KEY = "split_id_columns"
 SENSE_ID_SEPARATOR = "-"
+_TWO_PARTS = 2
 SENSE_ID_HASH_COLUMN = "senses.id.hash"
 SENSE_ID_COLUMNS: tuple[str, ...] = (
     "senses.id.edition",
@@ -65,6 +70,8 @@ _SENSE_ID_RE = re.compile(
 _INFLECTION_TEMPLATE_NAME_RE = re.compile(
     r"^([a-z]+)-([a-z]+)-([a-z]+)-([a-z]+)(?:-([a-z]+))?$"
 )
+# SGJP lemmas have an optional single-colon homonym suffix.
+_SGJP_LEMMA_RE = re.compile(r"^([^:]+)(?::([^:]+))?$")
 
 
 @dataclass(frozen=True, slots=True)
@@ -97,6 +104,7 @@ class SplitIdSpec:
     separator: str = SENSE_ID_SEPARATOR
     pattern: re.Pattern[str] = _SENSE_ID_RE
     optional_parts: tuple[str, ...] = ()
+    json_encoded: bool = True
 
     def metadata(self) -> dict[str, Any]:
         """Build ``split_id_columns`` SUMMARY metadata."""
@@ -118,6 +126,8 @@ class SplitIdSpec:
             meta["derived"] = derived_meta
         if self.optional_parts:
             meta["optional_parts"] = list(self.optional_parts)
+        if not self.json_encoded:
+            meta["json_encoded"] = False
         return meta
 
 
@@ -160,6 +170,17 @@ def split_id_columns_for(
             pattern=_INFLECTION_TEMPLATE_NAME_RE,
             optional_parts=INFLECTION_TEMPLATE_NAME_OPTIONAL,
         )
+    if source == "sgjp" and SGJP_LEMMA_COLUMN in present:
+        specs[SGJP_LEMMA_COLUMN] = SplitIdSpec(
+            all_parts=SGJP_LEMMA_PARTS,
+            stored_parts=SGJP_LEMMA_PARTS,
+            constants={},
+            derived={},
+            separator=SGJP_LEMMA_SEPARATOR,
+            pattern=_SGJP_LEMMA_RE,
+            optional_parts=SGJP_LEMMA_OPTIONAL,
+            json_encoded=False,
+        )
     return specs
 
 
@@ -190,14 +211,46 @@ def split_sense_id_cell(cell: str) -> tuple[str, ...]:
     return tuple(json_text(part) for part in parts)
 
 
-def _extract_stored_id_parts(
-    cell: str, row: Mapping[str, str], spec: SplitIdSpec, column: str
-) -> tuple[str, ...]:
-    """Validate invariants and return stored JSON cells for ``spec``."""
-    parts = _split_id_parts(cell, column, spec.pattern)
-    if parts is None:
-        return ("",) * len(spec.stored_parts)
-    by_name = dict(zip(spec.all_parts, parts, strict=True))
+def _split_plain_parts(
+    cell: str, spec: SplitIdSpec, column: str
+) -> tuple[str, ...] | None:
+    """Split a non-JSON cell using fast partition when applicable."""
+    if not cell:
+        return None
+    if (
+        len(spec.all_parts) == _TWO_PARTS
+        and spec.stored_parts == spec.all_parts
+        and spec.optional_parts == (spec.all_parts[1],)
+    ):
+        head, sep, tail = cell.partition(spec.separator)
+        if not head:
+            msg = f"Empty prefix in {column}: {cell!r}"
+            raise ValueError(msg)
+        if sep:
+            if not tail:
+                msg = f"Empty suffix in {column}: {cell!r}"
+                raise ValueError(msg)
+            if spec.separator in tail:
+                msg = (
+                    f"Multiple {spec.separator!r} separators in "
+                    f"{column}: {cell!r}"
+                )
+                raise ValueError(msg)
+        return (head, tail)
+    match = spec.pattern.match(cell)
+    if match is None:
+        msg = f"Unexpected {column} format: {cell!r}"
+        raise ValueError(msg)
+    return tuple("" if part is None else str(part) for part in match.groups())
+
+
+def _validate_id_invariants(
+    by_name: Mapping[str, str],
+    cell: str,
+    row: Mapping[str, str],
+    spec: SplitIdSpec,
+) -> None:
+    """Validate constant and derived invariants for a split ID cell."""
     for part_col, expected in spec.constants.items():
         actual = by_name[part_col]
         if actual != expected:
@@ -216,6 +269,28 @@ def _extract_stored_id_parts(
                 f"(from {rule.from_column}) in {cell!r}"
             )
             raise ValueError(msg)
+
+
+def _extract_stored_id_parts(
+    cell: str, row: Mapping[str, str], spec: SplitIdSpec, column: str
+) -> tuple[str, ...]:
+    """Validate invariants and return stored cells for ``spec``."""
+    parts = (
+        _split_plain_parts(cell, spec, column)
+        if not spec.json_encoded
+        else _split_id_parts(cell, column, spec.pattern)
+    )
+    if parts is None:
+        return ("",) * len(spec.stored_parts)
+    if not spec.json_encoded and not spec.constants and not spec.derived:
+        if spec.stored_parts == spec.all_parts:
+            return parts
+        by_plain = dict(zip(spec.all_parts, parts, strict=True))
+        return tuple(by_plain[col] for col in spec.stored_parts)
+    by_name = dict(zip(spec.all_parts, parts, strict=True))
+    _validate_id_invariants(by_name, cell, row, spec)
+    if not spec.json_encoded:
+        return tuple(by_name[col] for col in spec.stored_parts)
     optional = frozenset(spec.optional_parts)
     return tuple(
         "" if col in optional and not by_name[col] else json_text(by_name[col])
@@ -290,45 +365,104 @@ def _derive_part_value(
     return text
 
 
+def _restore_one_split_id(
+    cells: dict[str, str], target: str, spec: Mapping[str, Any]
+) -> None:
+    """Recombine one split ID column into ``cells[target]``."""
+    stored_cols = tuple(str(col) for col in spec["columns"])
+    separator = str(spec.get("separator", SENSE_ID_SEPARATOR))
+    json_encoded = bool(spec.get("json_encoded", True))
+    all_parts = tuple(str(col) for col in spec.get("parts", stored_cols))
+    constants: Mapping[str, str] = spec.get("constants", {})
+    derived: Mapping[str, Mapping[str, Any]] = spec.get("derived", {})
+    optional_raw = tuple(str(col) for col in spec.get("optional_parts", ()))
+    if (
+        not json_encoded
+        and not constants
+        and not derived
+        and len(all_parts) == _TWO_PARTS
+        and len(stored_cols) == _TWO_PARTS
+        and optional_raw == (all_parts[1],)
+    ):
+        first = cells.pop(stored_cols[0], "")
+        second = cells.pop(stored_cols[1], "")
+        cells[target] = f"{first}{separator}{second}" if second else first
+        return
+    stored_values = {col: cells.pop(col, "") for col in stored_cols}
+    if not any(stored_values.values()):
+        cells[target] = ""
+        return
+    optional = frozenset(optional_raw)
+    decoded: list[str] = []
+    for part_col in all_parts:
+        if part_col in stored_values:
+            raw_part = stored_values[part_col]
+            if not raw_part and part_col in optional:
+                continue
+            decoded.append(
+                str(json.loads(raw_part)) if json_encoded else raw_part
+            )
+        elif part_col in constants:
+            decoded.append(str(constants[part_col]))
+        elif part_col in derived:
+            decoded.append(_derive_part_value(cells, derived[part_col]))
+        else:
+            msg = f"Missing reconstruction rule for {part_col!r} in {target!r}"
+            raise KeyError(msg)
+    joined = separator.join(decoded)
+    cells[target] = json_text(joined) if json_encoded else joined
+
+
 def restore_split_id_cells(
     cells: dict[str, str], meta: Mapping[str, Any]
 ) -> None:
     """Recombine split ID columns in ``cells`` in place.
 
-    Supports both reduced metadata (``parts``, ``constants``,
-    ``derived``) and legacy multi-column metadata (``columns`` only).
+    Supports reduced metadata (``parts``, ``constants``, ``derived``),
+    non-JSON splits (``json_encoded: false``), and legacy metadata.
     """
     for target, spec in meta.items():
+        _restore_one_split_id(cells, target, spec)
+
+
+def compile_split_id_restorer(
+    meta: Mapping[str, Any],
+) -> Callable[[dict[str, str]], None]:
+    """Precompile a fast per-row restorer for ``split_id_columns``."""
+    if len(meta) == 1:
+        target, spec = next(iter(meta.items()))
         stored_cols = tuple(str(col) for col in spec["columns"])
         separator = str(spec.get("separator", SENSE_ID_SEPARATOR))
-        stored_values = {col: cells.pop(col, "") for col in stored_cols}
-        if not any(stored_values.values()):
-            cells[target] = ""
-            continue
+        json_encoded = bool(spec.get("json_encoded", True))
         all_parts = tuple(str(col) for col in spec.get("parts", stored_cols))
-        constants: Mapping[str, str] = spec.get("constants", {})
-        derived: Mapping[str, Mapping[str, Any]] = spec.get("derived", {})
-        optional = frozenset(
+        constants = spec.get("constants", {})
+        derived = spec.get("derived", {})
+        optional_raw = tuple(
             str(col) for col in spec.get("optional_parts", ())
         )
-        decoded: list[str] = []
-        for part_col in all_parts:
-            if part_col in stored_values:
-                raw_part = stored_values[part_col]
-                if not raw_part and part_col in optional:
-                    continue
-                decoded.append(str(json.loads(raw_part)))
-            elif part_col in constants:
-                decoded.append(str(constants[part_col]))
-            elif part_col in derived:
-                decoded.append(_derive_part_value(cells, derived[part_col]))
-            else:
-                msg = (
-                    f"Missing reconstruction rule for {part_col!r} "
-                    f"in {target!r}"
+        if (
+            not json_encoded
+            and not constants
+            and not derived
+            and len(all_parts) == _TWO_PARTS
+            and len(stored_cols) == _TWO_PARTS
+            and optional_raw == (all_parts[1],)
+        ):
+            first_col, second_col = stored_cols
+
+            def _restore_plain_pair(cells: dict[str, str]) -> None:
+                first = cells.pop(first_col, "")
+                second = cells.pop(second_col, "")
+                cells[target] = (
+                    f"{first}{separator}{second}" if second else first
                 )
-                raise KeyError(msg)
-        cells[target] = json_text(separator.join(decoded))
+
+            return _restore_plain_pair
+
+    def _restore_all(cells: dict[str, str]) -> None:
+        restore_split_id_cells(cells, meta)
+
+    return _restore_all
 
 
 def collapse_column_names(
