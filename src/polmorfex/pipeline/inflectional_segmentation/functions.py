@@ -62,6 +62,9 @@ if TYPE_CHECKING:
         SlotKey,
         VerbBuckets,
     )
+from polmorfex.pipeline.inflectional_segmentation.build_counters import (
+    BuildCounters,
+)
 from polmorfex.pipeline.inflectional_segmentation.constants import (
     MAX_CLITIC_LEN,
     MAX_PREFIX_LEN,
@@ -70,20 +73,28 @@ from polmorfex.pipeline.inflectional_segmentation.constants import (
     URL_COLUMNS,
 )
 from polmorfex.pipeline.inflectional_segmentation.dataclasses import (
-    BuildCounters,
     IdentityClassification,
     InflectionalSegmentationOptions,
-    InflectionalSegmentationResult,
-    InflectionInputs,
     InflectionRules,
-    OutputTables,
     PairClassification,
-    ProcessingContext,
+)
+from polmorfex.pipeline.inflectional_segmentation.inflection_inputs import (
+    InflectionInputs,
 )
 from polmorfex.pipeline.inflectional_segmentation.named_tuples import (
     IdentityForms,
     TaggedPairs,
     TaggedPairsWithMeta,
+)
+from polmorfex.pipeline.inflectional_segmentation.output_tables import (
+    OutputTables,
+)
+from polmorfex.pipeline.inflectional_segmentation.processing_context import (
+    ProcessingContext,
+)
+
+from .inflectional_segmentation_result import (
+    InflectionalSegmentationResult,
 )
 
 

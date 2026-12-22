@@ -42,6 +42,9 @@ For each ``base_lemma`` paradigm in ``inflections.tsv``:
   go to ``linguistic/alternations.tsv``.
 """
 
+from polmorfex.pipeline.inflectional_segmentation.build_counters import (
+    BuildCounters,
+)
 from polmorfex.pipeline.inflectional_segmentation.constants import (
     ADV_COLUMNS,
     ALT_COLUMNS,
@@ -56,15 +59,10 @@ from polmorfex.pipeline.inflectional_segmentation.constants import (
     URL_COLUMNS,
 )
 from polmorfex.pipeline.inflectional_segmentation.dataclasses import (
-    BuildCounters,
     IdentityClassification,
     InflectionalSegmentationOptions,
-    InflectionalSegmentationResult,
-    InflectionInputs,
     InflectionRules,
-    OutputTables,
     PairClassification,
-    ProcessingContext,
 )
 from polmorfex.pipeline.inflectional_segmentation.functions import (
     base_stem,
@@ -92,6 +90,19 @@ from polmorfex.pipeline.inflectional_segmentation.functions import (
     segment_inflections,
     split_inflection,
     split_separated_inflection,
+)
+from polmorfex.pipeline.inflectional_segmentation.inflection_inputs import (
+    InflectionInputs,
+)
+from polmorfex.pipeline.inflectional_segmentation.output_tables import (
+    OutputTables,
+)
+from polmorfex.pipeline.inflectional_segmentation.processing_context import (
+    ProcessingContext,
+)
+
+from .inflectional_segmentation_result import (
+    InflectionalSegmentationResult,
 )
 
 __all__ = [
