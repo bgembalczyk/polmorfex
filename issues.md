@@ -342,7 +342,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-185 — wydzielić `present` z `Lift.describe`
 
-- [ ] Wydzielić zagnieżdżoną funkcję `present` z `Lift.describe` w
+- [x] Wydzielić zagnieżdżoną funkcję `present` z `Lift.describe` w
   `src/polmorfex/pipeline/lifted_tables/lift.py` jako pełnoprawną metodę
   pomocniczą (`@staticmethod` w `Lift`) lub funkcję pomocniczą w
   `src/polmorfex/pipeline/lifted_tables/functions.py`.

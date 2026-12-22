@@ -16,6 +16,7 @@ from polmorfex.pipeline.lifted_tables.constants import (
     SEPARATOR,
 )
 from polmorfex.pipeline.lifted_tables.functions import (
+    is_present,
     json_text,
     part,
     unescape,
@@ -109,24 +110,39 @@ class Lift:
 
     def describe(self, original: Sequence[str]) -> dict[str, Any]:
         """Return the lifted columns of a table, for Stage 00c."""
-
-        def present(name: str) -> bool:
-            return name.partition(SEPARATOR)[0] in original
-
+        original_set = set(original)
         found: dict[str, Any] = {
-            LISTS_KEY: {k: v for k, v in self.lists.items() if present(k)},
-            DEPTHS_KEY: {k: v for k, v in self.depths.items() if present(k)},
+            LISTS_KEY: {
+                k: v
+                for k, v in self.lists.items()
+                if is_present(k, original_set)
+            },
+            DEPTHS_KEY: {
+                k: v
+                for k, v in self.depths.items()
+                if is_present(k, original_set)
+            },
             NULLABLE_KEY: sorted(
-                name for name in self.nullable if present(name)
+                name
+                for name in self.nullable
+                if is_present(name, original_set)
             ),
-            OBJECTS_KEY: {k: v for k, v in self.objects.items() if present(k)},
+            OBJECTS_KEY: {
+                k: v
+                for k, v in self.objects.items()
+                if is_present(k, original_set)
+            },
             FEATURES_KEY: {
-                k: v for k, v in self.features.items() if present(k)
+                k: v
+                for k, v in self.features.items()
+                if is_present(k, original_set)
             },
             LABELLED_KEY: {
-                k: v for k, v in self.labelled.items() if present(k)
+                k: v
+                for k, v in self.labelled.items()
+                if is_present(k, original_set)
             },
-            ESCAPED_KEY: sorted(self.escaped & set(original)),
+            ESCAPED_KEY: sorted(self.escaped & original_set),
         }
         return {key: value for key, value in found.items() if value}
 
