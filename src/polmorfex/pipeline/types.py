@@ -5,8 +5,7 @@ from typing import TYPE_CHECKING
 
 import pyarrow as pa
 
-from polmorfex.core.morphology import Pair
-from polmorfex.core.types import RelationKey
+from polmorfex.core.types import Pair, RelationKey
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
@@ -29,6 +28,15 @@ type SlotKey = tuple[str, str, str, str]
 
 
 type VerbBuckets = dict[str, dict[SlotKey, set[str]]]
+
+# An inflection pair: word, lemma, and source mask.
+type MaskedPair = tuple[str, str, int]
+
+# Inflection pairs mapped to their source masks.
+type PairMasks = dict[Pair, int]
+
+# Corpus evidence for a form or pair: frequency and tags.
+type RichMeta = tuple[int, str]
 
 
 # Manual segmentation types

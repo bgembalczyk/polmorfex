@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Literal
 
-from polmorfex.core.constants import EMPTY_CELL
+from polmorfex.core.constants import EMPTY_CELL, SAMPLE_MODULUS
 from polmorfex.core.io import (
     SampledTsvWriter,
     TsvSampling,
@@ -36,15 +36,9 @@ from polmorfex.core.source_flags import format_sources
 from polmorfex.pipeline.inflectional_segmentation.constants import (
     ADV_COLUMNS,
     ALT_COLUMNS,
-    DEFAULT_ADVERB_MODULUS,
-    DEFAULT_ALTERNATION_MODULUS,
     DEFAULT_MIN_ADVERB_STEM_LENGTH,
     DEFAULT_MIN_PREFIX_LEMMAS,
     DEFAULT_MIN_STEM_LENGTH,
-    DEFAULT_NON_ALPHA_MODULUS,
-    DEFAULT_PROPAGATED_MODULUS,
-    DEFAULT_SEGMENTATION_MODULUS,
-    DEFAULT_UNINFLECTED_MODULUS,
     INFL_COLUMNS,
     NON_ALPHA_COLUMNS,
     PROP_COLUMNS,
@@ -60,9 +54,9 @@ if TYPE_CHECKING:
     from contextlib import ExitStack
     from pathlib import Path
 
-    from polmorfex.core.morphology import Pair
+    from polmorfex.core.types import Pair
     from polmorfex.pipeline.morph_stats import TypedSpan
-    from polmorfex.pipeline.types import VerbBuckets
+    from polmorfex.pipeline.types import MaskedPair, RichMeta, VerbBuckets
 
 
 @dataclass(slots=True)
@@ -187,19 +181,19 @@ class BuildCounters:
 class InflectionInputs:
     """Inputs loaded from Stage 02 for the segmentation."""
 
-    pairs: list[tuple[str, str, int]]
+    pairs: list[MaskedPair]
     tags_by_pair: dict[Pair, str]
-    proper_pairs: list[tuple[str, str, int]]
+    proper_pairs: list[MaskedPair]
     paradigms: dict[str, set[str]]
     proper_paradigms: dict[str, set[str]]
     active_words: set[str]
     identity_pos: dict[str, str]
     identity_sources: dict[tuple[str, ...], int]
-    citation_pairs: list[tuple[str, str, int]]
-    proper_citation_pairs: list[tuple[str, str, int]]
-    pair_meta: dict[Pair, tuple[int, str]] = field(default_factory=dict)
-    proper_pair_meta: dict[Pair, tuple[int, str]] = field(default_factory=dict)
-    identity_rich: dict[str, tuple[int, str]] = field(default_factory=dict)
+    citation_pairs: list[MaskedPair]
+    proper_citation_pairs: list[MaskedPair]
+    pair_meta: dict[Pair, RichMeta] = field(default_factory=dict)
+    proper_pair_meta: dict[Pair, RichMeta] = field(default_factory=dict)
+    identity_rich: dict[str, RichMeta] = field(default_factory=dict)
 
     @classmethod
     def load(
@@ -217,13 +211,16 @@ class InflectionInputs:
         )
 
         relations = opts.word_relations_dir
-        pairs, tags_by_pair, pair_meta = load_tagged_pairs_with_meta(
-            relations / INFLECTIONS_FILENAME
-        )
-        proper_pairs, _, proper_pair_meta = load_tagged_pairs_with_meta(
+        loaded = load_tagged_pairs_with_meta(relations / INFLECTIONS_FILENAME)
+        pairs = loaded.pairs
+        tags_by_pair = loaded.tags
+        pair_meta = loaded.meta
+        proper = load_tagged_pairs_with_meta(
             relations / PROPER_NAME_INFLECTIONS_FILENAME,
             include_tags=False,
         )
+        proper_pairs = proper.pairs
+        proper_pair_meta = proper.meta
 
         paradigms: defaultdict[str, set[str]] = defaultdict(set)
         active_words = load_active_deriv_words(relations)
@@ -235,17 +232,15 @@ class InflectionInputs:
             (w, lemma) for w, lemma, _ in proper_pairs
         )
 
-        identity_pos, identity_sources, identity_rich = load_identity_forms(
-            relations
-        )
+        identity = load_identity_forms(relations)
         citation_pairs = [
-            (word, word, identity_sources.get((word,), 0))
-            for word in sorted(identity_pos)
+            (word, word, identity.sources.get((word,), 0))
+            for word in sorted(identity.pos)
             if word in paradigms
         ]
         proper_citation_pairs = [
-            (word, word, identity_sources.get((word,), 0))
-            for word, pos in sorted(identity_pos.items())
+            (word, word, identity.sources.get((word,), 0))
+            for word, pos in sorted(identity.pos.items())
             if pos == "proper"
             and word in proper_paradigms
             and word not in paradigms
@@ -257,13 +252,13 @@ class InflectionInputs:
             paradigms=paradigms,
             proper_paradigms=proper_paradigms,
             active_words=active_words,
-            identity_pos=identity_pos,
-            identity_sources=identity_sources,
+            identity_pos=identity.pos,
+            identity_sources=identity.sources,
             citation_pairs=citation_pairs,
             proper_citation_pairs=proper_citation_pairs,
             pair_meta=pair_meta,
             proper_pair_meta=proper_pair_meta,
-            identity_rich=identity_rich,
+            identity_rich=identity.rich,
         )
 
     def upstream_summary(self, infl_path: Path) -> dict[str, object]:
@@ -410,8 +405,8 @@ class ProcessingContext:
     opts: InflectionalSegmentationOptions
     lemma_spans: dict[str, tuple[TypedSpan, ...]] = field(default_factory=dict)
     compounds: set[str] = field(default_factory=set)
-    pair_meta: dict[Pair, tuple[int, str]] = field(default_factory=dict)
-    identity_rich: dict[str, tuple[int, str]] = field(default_factory=dict)
+    pair_meta: dict[Pair, RichMeta] = field(default_factory=dict)
+    identity_rich: dict[str, RichMeta] = field(default_factory=dict)
     identity_pos: dict[str, str] = field(default_factory=dict)
 
     @classmethod
@@ -689,99 +684,117 @@ class ProcessingContext:
                 min_adverb_stem_length=opts.min_adverb_stem_length,
             )
             if decision.kind == "adverb":
-                morphs = join_morphs(
-                    (decision.prefix, decision.stem, decision.suffix)
+                self._record_adverb(word, pos, decision, sources)
+            else:
+                self._record_uninflected(word, decision, sources)
+
+    def _record_adverb(
+        self,
+        word: str,
+        pos: str,
+        decision: IdentityClassification,
+        sources: int,
+    ) -> None:
+        """Write the adverb row and its typed segment row."""
+        morphs = join_morphs((decision.prefix, decision.stem, decision.suffix))
+        self.tables.adverbs.write(
+            (
+                word,
+                decision.base_adj,
+                decision.prefix,
+                decision.stem,
+                decision.suffix,
+                morphs,
+                decision.propagated,
+            ),
+            sources=sources,
+            sampled=in_canary_sample(word, self.opts.adverb_sample_modulus),
+        )
+        if self.tables.typed_segments is not None:
+            segments, analysis_source = self._adverb_segments(decision)
+            freq, tags = self.identity_rich.get(word, (0, ""))
+            self.tables.typed_segments.write(
+                TypedSegmentRow(
+                    word=word,
+                    base_lemma=decision.base_adj,
+                    analysis_source=analysis_source,
+                    is_citation=False,
+                    proper=False,
+                    pos=pos or "R",
+                    source_mask=sources,
+                    nkjp1m_freq=freq,
+                    tags=tags,
+                    zero_ending=False,
+                    has_infl_prefix=bool(decision.prefix),
+                    segments=segments,
                 )
-                self.tables.adverbs.write(
-                    (
-                        word,
-                        decision.base_adj,
-                        decision.prefix,
-                        decision.stem,
-                        decision.suffix,
-                        morphs,
-                        decision.propagated,
-                    ),
-                    sources=sources,
-                    sampled=in_canary_sample(word, opts.adverb_sample_modulus),
-                )
-                if self.tables.typed_segments is not None:
-                    adv_pieces: list[MorphPiece] = []
-                    if decision.prefix:
-                        adv_pieces.append(
-                            MorphPiece(
-                                morph=decision.prefix,
-                                role="prefix",
-                                origin="inflectional",
-                            )
-                        )
-                    spans = self.lemma_spans.get(decision.base_adj)
-                    if spans is not None:
-                        clipped = clip_spans(
-                            decision.stem, spans, propagated=True
-                        )
-                        adv_source = (
-                            "03d_adverb_propagated"
-                            if len(clipped) > 1
-                            else "03d_adverb"
-                        )
-                        adv_pieces.extend(clipped)
-                    else:
-                        adv_pieces.append(
-                            MorphPiece(morph=decision.stem, role="stem")
-                        )
-                        adv_source = "03d_adverb"
-                    adv_pieces.append(
-                        MorphPiece(
-                            morph=decision.suffix,
-                            role="suffix",
-                            origin="adverbial",
-                            canonical=decision.suffix,
-                        )
-                    )
-                    freq, tags = self.identity_rich.get(word, (0, ""))
-                    self.tables.typed_segments.write(
-                        TypedSegmentRow(
-                            word=word,
-                            base_lemma=decision.base_adj,
-                            analysis_source=adv_source,
-                            is_citation=False,
-                            proper=False,
-                            pos=pos or "R",
-                            source_mask=sources,
-                            nkjp1m_freq=freq,
-                            tags=tags,
-                            zero_ending=False,
-                            has_infl_prefix=bool(decision.prefix),
-                            segments=tuple(adv_pieces),
-                        )
-                    )
-                continue
-            self.tables.uninflected.write(
-                (word, decision.pos),
-                sources=sources,
-                sampled=in_canary_sample(
-                    word, opts.uninflected_sample_modulus
-                ),
             )
-            if self.tables.typed_segments is not None:
-                freq, tags = self.identity_rich.get(word, (0, ""))
-                self.tables.typed_segments.write(
-                    TypedSegmentRow(
-                        word=word,
-                        base_lemma=word,
-                        analysis_source="03d_uninflected",
-                        is_citation=True,
-                        proper=False,
-                        pos="" if decision.pos == EMPTY_CELL else decision.pos,
-                        source_mask=sources,
-                        nkjp1m_freq=freq,
-                        tags=tags,
-                        zero_ending=False,
-                        has_infl_prefix=False,
-                        segments=(MorphPiece(morph=word, role="stem"),),
-                    )
+
+    def _adverb_segments(
+        self, decision: IdentityClassification
+    ) -> tuple[tuple[MorphPiece, ...], str]:
+        """Build the morph pieces and analysis source of an adverb."""
+        pieces: list[MorphPiece] = []
+        if decision.prefix:
+            pieces.append(
+                MorphPiece(
+                    morph=decision.prefix,
+                    role="prefix",
+                    origin="inflectional",
                 )
+            )
+        spans = self.lemma_spans.get(decision.base_adj)
+        if spans is not None:
+            clipped = clip_spans(decision.stem, spans, propagated=True)
+            analysis_source = (
+                "03d_adverb_propagated" if len(clipped) > 1 else "03d_adverb"
+            )
+            pieces.extend(clipped)
+        else:
+            pieces.append(MorphPiece(morph=decision.stem, role="stem"))
+            analysis_source = "03d_adverb"
+        pieces.append(
+            MorphPiece(
+                morph=decision.suffix,
+                role="suffix",
+                origin="adverbial",
+                canonical=decision.suffix,
+            )
+        )
+        return tuple(pieces), analysis_source
+
+    def _record_uninflected(
+        self,
+        word: str,
+        decision: IdentityClassification,
+        sources: int,
+    ) -> None:
+        """Write the uninflected row and its typed segment row."""
+        self.tables.uninflected.write(
+            (word, decision.pos),
+            sources=sources,
+            sampled=in_canary_sample(
+                word, self.opts.uninflected_sample_modulus
+            ),
+        )
+        if self.tables.typed_segments is not None:
+            freq, tags = self.identity_rich.get(word, (0, ""))
+            self.tables.typed_segments.write(
+                TypedSegmentRow(
+                    word=word,
+                    base_lemma=word,
+                    analysis_source="03d_uninflected",
+                    is_citation=True,
+                    proper=False,
+                    pos="" if decision.pos == EMPTY_CELL else decision.pos,
+                    source_mask=sources,
+                    nkjp1m_freq=freq,
+                    tags=tags,
+                    zero_ending=False,
+                    has_infl_prefix=False,
+                    segments=(MorphPiece(morph=word, role="stem"),),
+                )
+            )
 
     def discovered_sections(self) -> dict[str, object]:
         """Return the discovered prefix and clitic sections."""
@@ -843,13 +856,13 @@ class InflectionalSegmentationOptions:
     min_clitic_lemmas: int = DEFAULT_MIN_PREFIX_LEMMAS
     min_stem_length: int = DEFAULT_MIN_STEM_LENGTH
     min_adverb_stem_length: int = DEFAULT_MIN_ADVERB_STEM_LENGTH
-    segmentation_sample_modulus: int = DEFAULT_SEGMENTATION_MODULUS
-    proper_sample_modulus: int = DEFAULT_SEGMENTATION_MODULUS
-    propagated_sample_modulus: int = DEFAULT_PROPAGATED_MODULUS
-    adverb_sample_modulus: int = DEFAULT_ADVERB_MODULUS
-    uninflected_sample_modulus: int = DEFAULT_UNINFLECTED_MODULUS
-    alternation_sample_modulus: int = DEFAULT_ALTERNATION_MODULUS
-    non_alpha_sample_modulus: int = DEFAULT_NON_ALPHA_MODULUS
+    segmentation_sample_modulus: int = SAMPLE_MODULUS
+    proper_sample_modulus: int = SAMPLE_MODULUS
+    propagated_sample_modulus: int = SAMPLE_MODULUS
+    adverb_sample_modulus: int = SAMPLE_MODULUS
+    uninflected_sample_modulus: int = SAMPLE_MODULUS
+    alternation_sample_modulus: int = SAMPLE_MODULUS
+    non_alpha_sample_modulus: int = SAMPLE_MODULUS
 
 
 @dataclass(frozen=True, slots=True)

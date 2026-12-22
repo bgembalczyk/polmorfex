@@ -4,26 +4,14 @@ from dataclasses import dataclass, field
 from sys import intern
 from typing import TYPE_CHECKING
 
-from polmorfex.core.morphology import Pair, canonical_word, clean
+from polmorfex.core.constants import SAMPLE_MODULUS
+from polmorfex.core.morphology import canonical_word, clean
 from polmorfex.core.paths import (
     DEFAULT_DOWNLOADS_DIR,
     DEFAULT_PARSED_SOURCES_DIR,
     DEFAULT_SOURCES_DIR,
     DEFAULT_WORD_RELATIONS_DIR,
     DEFAULT_WORDS_DIR,
-)
-from polmorfex.pipeline.word_relations.constants import (
-    DEFAULT_AMBIGUOUS_MODULUS,
-    DEFAULT_ARCHAIC_MODULUS,
-    DEFAULT_DERIVATION_MODULUS,
-    DEFAULT_DIALECT_MODULUS,
-    DEFAULT_IDENTITY_MODULUS,
-    DEFAULT_INFLECTION_MODULUS,
-    DEFAULT_MULTI_LEMMA_MODULUS,
-    DEFAULT_POLIMORF_CONFLICT_MODULUS,
-    DEFAULT_PROPER_NAME_MODULUS,
-    DEFAULT_RARE_MODULUS,
-    DEFAULT_RELATION_MODULUS,
 )
 
 if TYPE_CHECKING:
@@ -32,6 +20,7 @@ if TYPE_CHECKING:
 
     from polmorfex.core.io import TableInfo
     from polmorfex.core.source_flags import SourceFlag
+    from polmorfex.core.types import Pair
     from polmorfex.pipeline.relation_tables.data_classes import (
         WrittenRelationTables,
     )
@@ -48,17 +37,17 @@ class WordRelationsOptions:
     sources_dir: Path = DEFAULT_SOURCES_DIR
     downloads_dir: Path = DEFAULT_DOWNLOADS_DIR
     output_dir: Path = DEFAULT_WORD_RELATIONS_DIR
-    inflection_sample_modulus: int = DEFAULT_INFLECTION_MODULUS
-    identity_sample_modulus: int = DEFAULT_IDENTITY_MODULUS
-    proper_name_sample_modulus: int = DEFAULT_PROPER_NAME_MODULUS
-    archaic_sample_modulus: int = DEFAULT_ARCHAIC_MODULUS
-    dialect_sample_modulus: int = DEFAULT_DIALECT_MODULUS
-    rare_sample_modulus: int = DEFAULT_RARE_MODULUS
-    polimorf_conflict_sample_modulus: int = DEFAULT_POLIMORF_CONFLICT_MODULUS
-    multi_lemma_sample_modulus: int = DEFAULT_MULTI_LEMMA_MODULUS
-    derivation_sample_modulus: int = DEFAULT_DERIVATION_MODULUS
-    ambiguous_sample_modulus: int = DEFAULT_AMBIGUOUS_MODULUS
-    relation_sample_modulus: int = DEFAULT_RELATION_MODULUS
+    inflection_sample_modulus: int = SAMPLE_MODULUS
+    identity_sample_modulus: int = SAMPLE_MODULUS
+    proper_name_sample_modulus: int = SAMPLE_MODULUS
+    archaic_sample_modulus: int = SAMPLE_MODULUS
+    dialect_sample_modulus: int = SAMPLE_MODULUS
+    rare_sample_modulus: int = SAMPLE_MODULUS
+    polimorf_conflict_sample_modulus: int = SAMPLE_MODULUS
+    multi_lemma_sample_modulus: int = SAMPLE_MODULUS
+    derivation_sample_modulus: int = SAMPLE_MODULUS
+    ambiguous_sample_modulus: int = SAMPLE_MODULUS
+    relation_sample_modulus: int = SAMPLE_MODULUS
     workers: int | None = None
     parsed_sources_dir: Path = DEFAULT_PARSED_SOURCES_DIR
 

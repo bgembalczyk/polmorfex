@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from contextlib import ExitStack
 from itertools import repeat
-from typing import TYPE_CHECKING, Any, NamedTuple, cast
+from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import SampledTsvWriter, load_yaml, sample_path_of
 from polmorfex.core.morphology import MORPH_SEPARATOR
@@ -20,6 +20,7 @@ from polmorfex.pipeline.manual_segmentations.constants import (
     STATUSES,
     TRAIN,
 )
+from polmorfex.pipeline.manual_segmentations.named_tuples import AnnotationRow
 from polmorfex.pipeline.parsed_parquet import (
     HINTS,
     decode_inflection,
@@ -37,16 +38,6 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.types import Heuristic
     from polmorfex.readers import Entry
     from polmorfex.readers.base.entry import Analysis, Morph
-
-
-class _AnnotationRow(NamedTuple):
-    """Lightweight projection of the fields ``Annotation.from_row``."""
-
-    form: str
-    segmentation: str
-    inflection: Inflection | None
-    analyses: tuple[Analysis, ...]
-    morphs: tuple[Morph, ...]
 
 
 def intervals(indexes: Iterable[int]) -> tuple[tuple[int, int], ...]:
@@ -88,7 +79,7 @@ def partition(form: str, raw: object) -> list[dict[str, Any]] | None:
 
 
 def annotation_of(
-    source: str, rows: Sequence[Entry | _AnnotationRow]
+    source: str, rows: Sequence[Entry | AnnotationRow]
 ) -> Annotation:
     """Turn the Stage 00c record rows into one annotation."""
     return Annotation.from_row(source, rows)
@@ -109,9 +100,9 @@ def boundary_tables(parsed_sources_dir: Path) -> dict[str, Path]:
     }
 
 
-def _batch_annotation_rows(
+def batch_annotation_rows(
     batch: pa.RecordBatch,
-) -> Iterator[_AnnotationRow]:
+) -> Iterator[AnnotationRow]:
     """Yield annotation rows directly from an Arrow ``RecordBatch``."""
     names = set(batch.schema.names)
     n = batch.num_rows
@@ -145,7 +136,7 @@ def _batch_annotation_rows(
     for row in zip(
         forms, segmentations, inflections, analyses, morphs, strict=True
     ):
-        yield _AnnotationRow(*row)
+        yield AnnotationRow(*row)
 
 
 def read_annotations(parsed_sources_dir: Path) -> list[Annotation]:
@@ -164,9 +155,9 @@ def read_annotations(parsed_sources_dir: Path) -> list[Annotation]:
         source_ids=set(boundary_tables(parsed_sources_dir)),
     )
     for source, reader in inputs:
-        record: list[_AnnotationRow] = []
+        record: list[AnnotationRow] = []
         for batch in reader():
-            for row in _batch_annotation_rows(batch):
+            for row in batch_annotation_rows(batch):
                 # The first row of a record is the one with the lemmas.
                 if row.inflection is not None and record:
                     annotations.append(Annotation.from_row(source, record))
@@ -177,6 +168,15 @@ def read_annotations(parsed_sources_dir: Path) -> list[Annotation]:
     return annotations
 
 
+def find(parent: dict[str, str], item: str) -> str:
+    """Return the root of ``item``, compressing the path."""
+    parent.setdefault(item, item)
+    while parent[item] != item:
+        parent[item] = parent[parent[item]]
+        item = parent[item]
+    return item
+
+
 def lemma_families(groups: Iterable[tuple[str, ...]]) -> dict[str, str]:
     """Map each lemma to the smallest lemma of its family.
 
@@ -184,19 +184,11 @@ def lemma_families(groups: Iterable[tuple[str, ...]]) -> dict[str, str]:
     the families that share a lemma.
     """
     parent: dict[str, str] = {}
-
-    def find(item: str) -> str:
-        parent.setdefault(item, item)
-        while parent[item] != item:
-            parent[item] = parent[parent[item]]
-            item = parent[item]
-        return item
-
     for group in groups:
         for lemma in group:
-            first, other = find(group[0]), find(lemma)
+            first, other = find(parent, group[0]), find(parent, lemma)
             parent[max(first, other)] = min(first, other)
-    return {lemma: find(lemma) for lemma in list(parent)}
+    return {lemma: find(parent, lemma) for lemma in list(parent)}
 
 
 def split_of(family: str) -> str:
@@ -286,20 +278,21 @@ def write_manual_segmentations(
     }
 
 
+def pick(counts: Counter[str], prefix: str) -> dict[str, int]:
+    """Return the counts starting with ``prefix``, names stripped."""
+    return {
+        key.removeprefix(prefix): value
+        for key, value in sorted(counts.items())
+        if key.startswith(prefix)
+    }
+
+
 def coverage_of(counts: Counter[str]) -> dict[str, object]:
     """Group the counters of one source by what they count."""
-
-    def pick(prefix: str) -> dict[str, int]:
-        return {
-            key.removeprefix(prefix): value
-            for key, value in sorted(counts.items())
-            if key.startswith(prefix)
-        }
-
     return {
         "annotations": counts["annotations"],
         "carried": counts["annotations"] - counts[f"status:{DEFERRED}"],
-        "status": pick("status:"),
-        "deferred_reasons": pick("reason:"),
-        "split": pick("split:"),
+        "status": pick(counts, "status:"),
+        "deferred_reasons": pick(counts, "reason:"),
+        "split": pick(counts, "split:"),
     }

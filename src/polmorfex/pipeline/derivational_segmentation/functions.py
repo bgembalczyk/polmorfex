@@ -25,7 +25,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
     from pathlib import Path
 
-    from polmorfex.core.morphology import Split
+    from polmorfex.core.types import Split
 from polmorfex.pipeline.derivational_segmentation.constants import (
     COLUMNS,
     DEFERRED_COLUMNS,

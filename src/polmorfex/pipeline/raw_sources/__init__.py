@@ -25,6 +25,7 @@ from polmorfex.pipeline.raw_sources.json_export import (
     json_table,
     write_json_paragraphs,
 )
+from polmorfex.pipeline.raw_sources.named_tuples import ExportedJob
 from polmorfex.pipeline.raw_sources.parquet_export import export_parquet
 from polmorfex.pipeline.raw_sources.tables import Tables
 from polmorfex.pipeline.raw_sources.tabular import tabular
@@ -48,6 +49,7 @@ __all__ = [
     "MORFEUSZ_REQUIRED_COLUMNS",
     "SPLIT_SOURCES",
     "XML_ID",
+    "ExportedJob",
     "Input",
     "RawSourcesOptions",
     "RawSourcesResult",

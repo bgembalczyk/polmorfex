@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
 from functools import partial
 from itertools import batched
-from typing import TYPE_CHECKING, Any, NamedTuple
+from typing import TYPE_CHECKING, Any
 
 import pyarrow as pa
 import pyarrow.compute as pc
@@ -18,6 +18,7 @@ from polmorfex.pipeline.parsed_parquet.constants import (
     ROW_GROUP_SIZE,
     SCHEMA,
 )
+from polmorfex.pipeline.parsed_parquet.named_tuples import Written
 from polmorfex.readers import Entry
 
 if TYPE_CHECKING:
@@ -44,13 +45,6 @@ def parquet_row(item: Normalized, source: str) -> tuple[object, ...]:
         origin["source_table"],
         origin["source_field"],
     )
-
-
-class Written(NamedTuple):
-    """The rows of a written table, and the columns it kept."""
-
-    rows: int
-    columns: tuple[str, ...]
 
 
 def has_values(column: pa.ChunkedArray[pa.Scalar[pa.DataType]]) -> bool:

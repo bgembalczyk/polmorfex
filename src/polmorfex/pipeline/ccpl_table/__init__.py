@@ -50,13 +50,13 @@ from polmorfex.pipeline.ccpl_table.constants import (
     TOKEN_ROWS,
 )
 from polmorfex.pipeline.ccpl_table.functions import (
-    Found,
     check,
     json_text,
     merge_verbs,
     recover_tokens,
     split_record,
 )
+from polmorfex.pipeline.ccpl_table.named_tuples import Found
 from polmorfex.pipeline.ccpl_table.tokens import (
     blank,
     build_token,

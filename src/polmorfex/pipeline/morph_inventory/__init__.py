@@ -1,8 +1,6 @@
 """Unified word-to-morph decompositions and morph inventories."""
 
 from polmorfex.pipeline.morph_inventory.constants import (
-    DEFAULT_STEM_SAMPLE_MODULUS,
-    DEFAULT_WORD_SAMPLE_MODULUS,
     EMPTY_ID,
     EMPTY_INFL,
     WORD_MORPHS_COLUMNS,
@@ -13,24 +11,28 @@ from polmorfex.pipeline.morph_inventory.dataclasses import (
     MorphInventoryResult,
     UpstreamContext,
 )
+from polmorfex.pipeline.morph_inventory.digests import (
+    upstream_digests,
+)
 from polmorfex.pipeline.morph_inventory.functions import (
     build_morph_inventory,
+)
+from polmorfex.pipeline.morph_inventory.loading import (
     clean_tags,
     find_seen_deriv_in_infl,
-    iter_merged_word_records,
     iter_relation_infl_meta,
     load_base_lemma_masks,
     load_deriv_meta,
     load_identity_meta,
-    merge_word_streams,
     read_split_map,
+)
+from polmorfex.pipeline.morph_inventory.streaming import (
+    iter_merged_word_records,
+    merge_word_streams,
     stream_word_morphs,
-    upstream_digests,
 )
 
 __all__ = [
-    "DEFAULT_STEM_SAMPLE_MODULUS",
-    "DEFAULT_WORD_SAMPLE_MODULUS",
     "EMPTY_ID",
     "EMPTY_INFL",
     "WORD_MORPHS_COLUMNS",

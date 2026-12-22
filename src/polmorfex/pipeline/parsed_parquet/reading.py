@@ -138,7 +138,7 @@ def check_schema(schema: pa.Schema, path: Path) -> None:
         raise ValueError(msg)
 
 
-def _parquet_ranges(
+def parquet_ranges(
     path: Path, workers: int, columns: Sequence[str]
 ) -> tuple[tuple[str, ...], list[range]]:
     """Validate ``path`` and partition its row groups across workers."""
@@ -159,7 +159,7 @@ def parquet_readers(
     path: Path, workers: int, columns: Sequence[str]
 ) -> list[EntryReader]:
     """Split Parquet row groups into ordered ranges for workers."""
-    selected, ranges = _parquet_ranges(path, workers, columns)
+    selected, ranges = parquet_ranges(path, workers, columns)
     return [partial(read_parquet, path, span, selected) for span in ranges]
 
 
@@ -167,7 +167,7 @@ def parquet_batch_readers(
     path: Path, workers: int, columns: Sequence[str]
 ) -> list[BatchReader]:
     """Split Parquet row groups into ordered ``RecordBatch`` readers."""
-    selected, ranges = _parquet_ranges(path, workers, columns)
+    selected, ranges = parquet_ranges(path, workers, columns)
     return [
         partial(read_parquet_batches, path, span, selected) for span in ranges
     ]

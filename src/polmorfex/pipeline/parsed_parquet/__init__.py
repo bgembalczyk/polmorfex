@@ -17,7 +17,6 @@ from polmorfex.pipeline.parsed_parquet.constants import (
 )
 from polmorfex.pipeline.parsed_parquet.functions import (
     COMPUTE,
-    Written,
     arrow_table,
     encode_batches,
     has_values,
@@ -25,6 +24,7 @@ from polmorfex.pipeline.parsed_parquet.functions import (
     parquet_row,
     write_parquet,
 )
+from polmorfex.pipeline.parsed_parquet.named_tuples import Written
 from polmorfex.pipeline.parsed_parquet.reading import (
     batch_entries,
     check_schema,
@@ -33,6 +33,7 @@ from polmorfex.pipeline.parsed_parquet.reading import (
     decode_nested,
     grouped_values,
     parquet_batch_readers,
+    parquet_ranges,
     parquet_readers,
     read_parquet,
     read_parquet_batches,
@@ -65,6 +66,7 @@ __all__ = [
     "has_values",
     "keep_columns",
     "parquet_batch_readers",
+    "parquet_ranges",
     "parquet_readers",
     "parquet_row",
     "read_parquet",

@@ -2,10 +2,11 @@
 
 import json
 from itertools import groupby
-from typing import TYPE_CHECKING, NamedTuple
+from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.normalized_words.adapters import element
 from polmorfex.pipeline.normalized_words.functions import text
+from polmorfex.pipeline.normalized_words.plwn.named_tuples import Collected
 from polmorfex.readers import Entry
 from polmorfex.readers.base import single_word
 from polmorfex.readers.base.entry import (
@@ -60,6 +61,108 @@ def relation_of(
     )
 
 
+def collect_senses(  # noqa: PLR0913,PLR0917
+    elem: ET.Element,
+    word: str,
+    written: str,
+    origin: Row,
+    sense_word: dict[str, str],
+    sense_text: dict[str, str],
+    sense_rels: list[SenseRelation],
+    synset_words: dict[str, list[str]],
+    synset_origins: dict[str, Row],
+) -> tuple[list[Sense], bool]:
+    """Collect the senses and relations of one ``LexicalEntry``.
+
+    Fill the sense collectors given and return the senses of the
+    entry together with whether any relation is diminutive.
+    """
+    diminutive = False
+    senses: list[Sense] = []
+    for number, sense in enumerate(elem.findall("Sense"), start=1):
+        sid = sense.attrib["id"]
+        synset = sense.attrib["synset"]
+        sense_text[sid] = written
+        if word:
+            sense_word[sid] = word
+            synset_words.setdefault(synset, []).append(word)
+        synset_origins.setdefault(
+            synset, {**origin, "source_field": "Sense.synset"}
+        )
+        senses.append(
+            Sense(
+                id=sid,
+                number=str(number),
+                examples=tuple(
+                    item.text or "" for item in sense.findall("Example")
+                ),
+                synset=synset,
+            )
+        )
+        for rel in sense.findall("SenseRelation"):
+            diminutive |= rel.attrib.get("relType") == "diminutive"
+            sense_rels.append(
+                (
+                    sid,
+                    rel.attrib["target"],
+                    rel,
+                    plwn_sense_relation(rel),
+                    {**origin, "source_field": "Sense.SenseRelation"},
+                )
+            )
+    return senses, diminutive
+
+
+def register_synsets(
+    rows: tuple[Row, ...],
+    synsets: dict[str, tuple[int, str, Row]],
+) -> None:
+    """Register the synsets carried by the rows of one group."""
+    for row in rows:
+        if row["synset"]:
+            synsets.setdefault(
+                text(row, "synset_id"),
+                (
+                    int(row["synset_position"]),
+                    row["synset"],
+                    {
+                        "source_file": row["source_file"],
+                        "source_table": "synsets",
+                        "source_row": row["synset_row"],
+                        "source_field": "record",
+                    },
+                ),
+            )
+
+
+def entry_of(
+    first: Row,
+    word: str,
+    written: str,
+    senses: list[Sense],
+    *,
+    diminutive: bool,
+) -> Normalized:
+    """Build the normalized entry yielded for one lexical word."""
+    pos = text(first, "part_of_speech")
+    return (
+        Entry(
+            word,
+            word,
+            PLWN_POS.get(pos, ""),
+            qualifiers="zdrobn." if diminutive else "",
+            analyses=(
+                Analysis(
+                    word or written, pos=pos, form="" if word else written
+                ),
+            ),
+            senses=tuple(senses),
+            node=Node(text(first, "entry_id")),
+        ),
+        first,
+    )
+
+
 def plwn(rows: Iterable[Row]) -> Iterator[Normalized]:
     """Normalize the rows of plWordNet into relation entries."""
     sense_word: dict[str, str] = {}
@@ -71,7 +174,8 @@ def plwn(rows: Iterable[Row]) -> Iterator[Normalized]:
     for _, group in groupby(
         rows, key=lambda row: (row["source_file"], row["source_row"])
     ):
-        first = next(group)
+        group_rows = tuple(group)
+        first = group_rows[0]
         written = text(first, "written_form").strip()
         word = single_word(written)
         if not written or word in PLWN_SKIP:
@@ -87,71 +191,19 @@ def plwn(rows: Iterable[Row]) -> Iterator[Normalized]:
         }
         # Stage 00b does not keep the tag of the root element.
         elem = element({"tag": "LexicalEntry", **json.loads(first["entry"])})
-        diminutive = False
-        senses = []
-        for number, sense in enumerate(elem.findall("Sense"), start=1):
-            sid = sense.attrib["id"]
-            synset = sense.attrib["synset"]
-            sense_text[sid] = written
-            if word:
-                sense_word[sid] = word
-                synset_words.setdefault(synset, []).append(word)
-            synset_origins.setdefault(
-                synset, {**origin, "source_field": "Sense.synset"}
-            )
-            senses.append(
-                Sense(
-                    id=sid,
-                    number=str(number),
-                    examples=tuple(
-                        item.text or "" for item in sense.findall("Example")
-                    ),
-                    synset=synset,
-                )
-            )
-            for rel in sense.findall("SenseRelation"):
-                diminutive |= rel.attrib.get("relType") == "diminutive"
-                sense_rels.append(
-                    (
-                        sid,
-                        rel.attrib["target"],
-                        rel,
-                        plwn_sense_relation(rel),
-                        {**origin, "source_field": "Sense.SenseRelation"},
-                    )
-                )
-        for row in (first, *group):
-            if row["synset"]:
-                synsets.setdefault(
-                    text(row, "synset_id"),
-                    (
-                        int(row["synset_position"]),
-                        row["synset"],
-                        {
-                            "source_file": row["source_file"],
-                            "source_table": "synsets",
-                            "source_row": row["synset_row"],
-                            "source_field": "record",
-                        },
-                    ),
-                )
-        pos = text(first, "part_of_speech")
-        yield (
-            Entry(
-                word,
-                word,
-                PLWN_POS.get(pos, ""),
-                qualifiers="zdrobn." if diminutive else "",
-                analyses=(
-                    Analysis(
-                        word or written, pos=pos, form="" if word else written
-                    ),
-                ),
-                senses=tuple(senses),
-                node=Node(text(first, "entry_id")),
-            ),
-            first,
+        senses, diminutive = collect_senses(
+            elem,
+            word,
+            written,
+            origin,
+            sense_word,
+            sense_text,
+            sense_rels,
+            synset_words,
+            synset_origins,
         )
+        register_synsets(group_rows, synsets)
+        yield entry_of(first, word, written, senses, diminutive=diminutive)
     yield from plwn_relations(
         Collected(
             sense_word,
@@ -162,17 +214,6 @@ def plwn(rows: Iterable[Row]) -> Iterator[Normalized]:
             synset_origins,
         )
     )
-
-
-class Collected(NamedTuple):
-    """What the entries of plWordNet say of senses and synsets."""
-
-    sense_word: dict[str, str]
-    sense_text: dict[str, str]
-    sense_rels: list[SenseRelation]
-    synset_words: dict[str, list[str]]
-    synsets: dict[str, tuple[int, str, Row]]
-    synset_origins: dict[str, Row]
 
 
 def plwn_relations(found: Collected) -> Iterator[Normalized]:

@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 from polmorfex.core.constants import EMPTY_CELL
 
 if TYPE_CHECKING:
-    from polmorfex.core.morphology import Pair
+    from polmorfex.core.types import Pair
     from polmorfex.pipeline.relation_partition import PartitionedRelations
     from polmorfex.pipeline.types import WrittenTable
     from polmorfex.pipeline.word_relations import WordRelationsOptions

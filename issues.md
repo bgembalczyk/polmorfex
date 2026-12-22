@@ -4,7 +4,7 @@
 
 ### REF-177 — `core/morphology/__init__.py` bez importów spoza pakietu
 
-- [ ] Usunąć z `src/polmorfex/core/morphology/__init__.py` importy
+- [x] Usunąć z `src/polmorfex/core/morphology/__init__.py` importy
   (i odpowiadające im wpisy w `__all__`) pochodzące spoza
   `src/polmorfex/core/morphology/`.
 
@@ -36,7 +36,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-178 — `NamedTuple` i klasy z `ccpl_table/functions.py` do osobnych plików
 
-- [ ] Wydzielić klasy `NamedTuple` z
+- [x] Wydzielić klasy `NamedTuple` z
   `src/polmorfex/pipeline/ccpl_table/functions.py` do nowego modułu
   `src/polmorfex/pipeline/ccpl_table/named_tuples.py` (konwencja analogiczna
   do `src/polmorfex/pipeline/relation_partition/named_tuples.py`), a każdą ze
@@ -77,7 +77,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-179 — schemat zależności i kierunki importów dla modułów i submodułów `polmorfex`
 
-- [ ] Zbudować kompletny schemat zależności między pakietami, modułami i
+- [x] Zbudować kompletny schemat zależności między pakietami, modułami i
   submodułami całego `src/polmorfex/`, ustalić dozwolone i zakazane
   kierunki importów oraz zweryfikować istniejące naruszenia (w tym
   `ccpl_table/constants.py` importujący `TokenRows` z `token_rows`).
@@ -117,7 +117,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-180 — wydzielić `pick_longer` z `compound_detection/dataclasses.py`
 
-- [ ] Przenieść funkcję `pick_longer` z
+- [x] Przenieść funkcję `pick_longer` z
   `src/polmorfex/pipeline/compound_detection/dataclasses.py` do osobnego
   modułu w pakiecie `compound_detection/` (poza `dataclasses.py`).
 
@@ -150,7 +150,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-181 — nazwane typy wyników dla `load_identity_forms`, `load_tagged_pairs_with_meta` i `load_tagged_pairs`
 
-- [ ] Zastąpić złożone, nienazwane krotki zwracane przez `load_identity_forms`,
+- [x] Zastąpić złożone, nienazwane krotki zwracane przez `load_identity_forms`,
   `load_tagged_pairs_with_meta` i `load_tagged_pairs` w
   `src/polmorfex/pipeline/inflectional_segmentation/functions.py` czytelnymi
   nazwanymi typami (`NamedTuple` lub `@dataclass` oraz aliasami dla elementów).
@@ -194,7 +194,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-182 — podział `ProcessingContext.process_uninflected_identities`
 
-- [ ] Podzielić metodę `ProcessingContext.process_uninflected_identities` w
+- [x] Podzielić metodę `ProcessingContext.process_uninflected_identities` w
   `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py` na
   mniejsze, prostsze metody pomocnicze.
 
@@ -231,10 +231,28 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-183 — ocena i grupowanie pól `InflectionalSegmentationOptions` i `InflectionalSegmentationResult`
 
-- [ ] Ocenić liczbę pól w `InflectionalSegmentationOptions` (16 pól) oraz
+- [x] Ocenić liczbę pól w `InflectionalSegmentationOptions` (16 pól) oraz
   `InflectionalSegmentationResult` (28 pól) w
   `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py` i
   rozważyć ich pogrupowanie w spójne podobiekty.
+
+  Wykonano 2026-12-22: ocena wykonana — zdecydowano zachować płaską
+  strukturę obu klas (bez pogrupowania w podobiekty i bez usuwania pól).
+  Uzasadnienie: (1) wszystkie 16 pól opcji jest faktycznie czytanych —
+  5 ścieżek ustawiają obaj konstruenci (CLI `cmd_segment_inflections`,
+  runner `stage_tasks.py`), a 4 progi i 7 modułów czyta wnętrze etapu
+  03d (`functions.py`, `dataclasses.py`), więc nie ma zbędnych pól;
+  (2) pogrupowanie pól opcji w podobiekty złamałoby generyczną
+  serializację `stage_parameters` (`pipeline/run_manifest/functions.py`),
+  która zapisuje do `RUN_MANIFEST.yaml` płaskie pola-skalary —
+  pogrupowanie wymagałoby zmian w generycznym kodzie manifestu i zmieniło
+  format etapu 03d, tracąc porównywalność z ranami historycznymi;
+  (3) wszystkie 28 pól wyniku jest czytanych przez CLI i testy, a wynik
+  nie jest serializowany do manifestu — pogrupowanie dałoby wyłącznie
+  pośredni dostęp bez korzyści, a klasę i tak przenosi `REF-223`.
+  Decyzja jest wiążąca dla `REF-188` i innych zadań odwołujących się do
+  `REF-183`. Bramki: `ruff check --fix`, `ruff format`,
+  `mypy --strict src tests`, `pytest` — bez błędów (brak zmian w kodzie).
 
 Analiza (stan `HEAD` po `cb726d8`):
 
@@ -274,7 +292,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-184 — usunięcie zbędnych aliasów `DEFAULT_*_MODULUS = SAMPLE_MODULUS`
 
-- [ ] Usunąć zbędne stałe-aliasy równe `SAMPLE_MODULUS` (m.in.
+- [x] Usunąć zbędne stałe-aliasy równe `SAMPLE_MODULUS` (m.in.
   `DEFAULT_SEGMENTATION_MODULUS`, `DEFAULT_PROPAGATED_MODULUS`,
   `DEFAULT_ADVERB_MODULUS`, `DEFAULT_UNINFLECTED_MODULUS`,
   `DEFAULT_ALTERNATION_MODULUS`, `DEFAULT_NON_ALPHA_MODULUS` oraz analogiczne
@@ -324,7 +342,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-185 — wydzielić `present` z `Lift.describe`
 
-- [ ] Wydzielić zagnieżdżoną funkcję `present` z `Lift.describe` w
+- [x] Wydzielić zagnieżdżoną funkcję `present` z `Lift.describe` w
   `src/polmorfex/pipeline/lifted_tables/lift.py` jako pełnoprawną metodę
   pomocniczą (`@staticmethod` w `Lift`) lub funkcję pomocniczą w
   `src/polmorfex/pipeline/lifted_tables/functions.py`.
@@ -350,7 +368,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-186 — porządek w `manual_segmentations/functions.py`: publiczne nazwy, `AnnotationRow` i wydzielenie `find`/`pick`
 
-- [ ] W `src/polmorfex/pipeline/manual_segmentations/functions.py`:
+- [x] W `src/polmorfex/pipeline/manual_segmentations/functions.py`:
   1. zamienić prywatną klasę `_AnnotationRow` i prywatną funkcję
      `_batch_annotation_rows` na publiczne (`AnnotationRow`,
      `batch_annotation_rows`);
@@ -388,7 +406,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-187 — podział `morph_inventory/functions.py` na mniejsze pliki
 
-- [ ] Podzielić `src/polmorfex/pipeline/morph_inventory/functions.py` (1120
+- [x] Podzielić `src/polmorfex/pipeline/morph_inventory/functions.py` (1120
   linii, 29 funkcji) na mniejsze, spójne tematycznie moduły w pakiecie
   `src/polmorfex/pipeline/morph_inventory/`.
 
@@ -428,9 +446,27 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-188 — ocena i grupowanie pól `MorphInventoryResult`
 
-- [ ] Ocenić liczbę pól w `MorphInventoryResult` (22 pola) w
+- [x] Ocenić liczbę pól w `MorphInventoryResult` (22 pola) w
   `src/polmorfex/pipeline/morph_inventory/dataclasses.py` i rozważyć ich
   pogrupowanie w spójne podobiekty (analogicznie do `REF-183`).
+
+Wykonano 2026-12-22: ocena wykonana — zdecydowano zachować płaską
+strukturę klasy (bez pogrupowania w podobiekty i bez `TableInfo`).
+Uzasadnienie: (1) wszystkie 22 pola są faktycznie czytane — CLI
+(`cmd_morph_inventory` drukuje 14 pól, `cmd_run` czyta `elapsed_seconds`
+i `summary_path` każdego etapu) oraz `tests/test_morph_inventory.py`
+(9 ścieżek, `summary_path`, 3 liczniki słów), więc nie ma zbędnych pól;
+(2) wynik nie jest serializowany — SUMMARY.yaml powstaje z `collector`
+i `ctx.audit` (`functions.py`), a `asdict` obsługuje wyłącznie
+`BenchmarkReport` — pogrupowanie dałoby wyłącznie pośredni dostęp bez
+korzyści; (3) `TableInfo` nie pasuje: wynik nie niesie liczników
+wierszy ani skrótów sha256 per tabela, a ich doliczenie oznaczałoby
+hashowanie 9 tabel bez konsumenta; (4) `REF-88` jest wykonane —
+fabryka `from_run` składa wszystkie 22 płaskie pola, a pogrupowanie
+wymagałoby przepisać fabrykę i wszystkich konsumentów. Zgodnie z
+wiążącą decyzją `REF-183` zachowano płaską strukturę; brak zmian w
+kodzie. Bramki: `ruff check --fix`, `ruff format`,
+`mypy --strict src tests`, `pytest` (449 passed) — bez błędów.
 
 Analiza (stan `HEAD` po `cb726d8`):
 
@@ -460,7 +496,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-189 — podział `normalized_words/plwn.py` na pakiet i uproszczenie funkcji `plwn`
 
-- [ ] Zamienić `src/polmorfex/pipeline/normalized_words/plwn.py` (233
+- [x] Zamienić `src/polmorfex/pipeline/normalized_words/plwn.py` (233
   linie) w podpakiet `plwn/` z podziałem na `types.py`, `named_tuples.py` i
   `functions.py` (oraz `__init__.py` re-eksportujący `plwn`), a funkcję
   `plwn` podzielić na mniejsze, prostsze elementy.
@@ -498,9 +534,13 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-190 — upublicznić `_parquet_ranges` w `parsed_parquet/reading.py`
 
-- [ ] Zamienić prywatną funkcję `_parquet_ranges` w
+- [x] Zamienić prywatną funkcję `_parquet_ranges` w
   `src/polmorfex/pipeline/parsed_parquet/reading.py` na publiczną
   `parquet_ranges` i dopisać ją do re-eksportów pakietu.
+  (Wykonano 2026-12-22: przemianowana definicja i oba wywołania
+  (`parquet_readers`, `parquet_batch_readers`); `parquet_ranges` dopisana
+  do importu i `__all__` w `parsed_parquet/__init__.py`. Ruff, mypy
+  --strict (300 plików) i 449 testów czyste; zachowanie bez zmian.)
 
 Analiza (stan `HEAD` po `cb726d8`):
 
@@ -520,7 +560,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-191 — wydzielić `Written` (`NamedTuple`) z `parsed_parquet/functions.py`
 
-- [ ] Wydzielić `Written(NamedTuple)` z
+- [x] Wydzielić `Written(NamedTuple)` z
   `src/polmorfex/pipeline/parsed_parquet/functions.py` do nowego modułu
   `src/polmorfex/pipeline/parsed_parquet/named_tuples.py` (i sprawdzić
   ewentualne stałe/typy w tym pliku).
@@ -547,7 +587,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-192 — upublicznić `_parsed_table_paths` w `parsed_sources/functions.py`
 
-- [ ] Zamienić prywatną funkcję `_parsed_table_paths` w
+- [x] Zamienić prywatną funkcję `_parsed_table_paths` w
   `src/polmorfex/pipeline/parsed_sources/functions.py` na publiczną
   `parsed_table_paths` i dopisać ją do re-eksportów pakietu.
 
@@ -569,7 +609,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-193 — `polish_wfn/__init__.py` bez importów spoza pakietu
 
-- [ ] Usunąć z `src/polmorfex/pipeline/polish_wfn/__init__.py` import
+- [x] Usunąć z `src/polmorfex/pipeline/polish_wfn/__init__.py` import
   (i odpowiadający mu wpis w `__all__`) pochodzący spoza
   `src/polmorfex/pipeline/polish_wfn/`.
 
@@ -595,7 +635,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-194 — nazwany typ wyniku dla `export` w `raw_sources/functions.py`
 
-- [ ] Zastąpić złożoną, nienazwaną 5-elementową krotkę zwracaną przez
+- [x] Zastąpić złożoną, nienazwaną 5-elementową krotkę zwracaną przez
   `export` w `src/polmorfex/pipeline/raw_sources/functions.py` czytelnym
   nazwanym typem (`@dataclass(frozen=True, slots=True)` lub `NamedTuple`).
 
@@ -619,7 +659,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-195 — nazwane typy wyników dla 8 funkcji partycjonujących w `relation_partition/functions.py`
 
-- [ ] Uprościć złożone, nienazwane krotki zwracane przez osiem funkcji w
+- [x] Uprościć złożone, nienazwane krotki zwracane przez osiem funkcji w
   `src/polmorfex/pipeline/relation_partition/functions.py` przez wprowadzenie
   nazwanych klas wynikowych (`@dataclass(frozen=True, slots=True)` lub
   `NamedTuple`) oraz czytelnych aliasów typów pomocniczych.
@@ -663,9 +703,32 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-196 — ocena i grupowanie pól `PartitionedRelations`
 
-- [ ] Ocenić liczbę pól w `PartitionedRelations` (16 pól) w
+- [x] Ocenić liczbę pól w `PartitionedRelations` (16 pól) w
   `src/polmorfex/pipeline/relation_partition/dataclasses.py` i rozważyć ich
   pogrupowanie w spójne podobiekty (analogicznie do `REF-183` i `REF-188`).
+
+  Wykonano 2026-12-22: ocena wykonana — zdecydowano zachować płaską
+  strukturę klasy (bez pogrupowania w podobiekty i bez usuwania pól).
+  Uzasadnienie: (1) wszystkie 16 pól jest faktycznie czytanych —
+  `relation_tables/functions.py` czyta 14 pól bezpośrednio
+  (`identity_forms`/`identity_pos`, 8 kolejek `deferred_*`, `inflections`,
+  `proper_name_inflections`, `derivations`, `ambiguous`), a 2 pola
+  `removed_*` przez metodę `removed_rules()` w `word_relations/functions.py`;
+  testy (`tests/test_core.py`, `tests/test_base_lemmas_and_relations.py`)
+  czytają pola bezpośrednio w kilkunastu miejscach; (2) klasa ma dwie
+  spójne metody przekraczające grupy pól (`related_words()` łączy 12 pól,
+  `removed_rules()` buduje reguły usunięć), a jedynym miejscem budowy jest
+  `build` (`REF-37`) — pogrupowanie wymagałoby podziału tych metod i
+  przepisania ~20 miejsc dostępu bez zmiany zachowania; (3) obiekt nie jest
+  serializowany do `RUN_MANIFEST.yaml` (brak `asdict`), więc pogrupowanie
+  dałoby wyłącznie pośredni dostęp; zgodnie z wiążącą decyzją `REF-183`
+  (stosowaną w `REF-188`) zachowano płaską strukturę. Skoordynowano z
+  `REF-195` (nazwane wyniki funkcji partycjonujących — niezależne typy
+  używane wewnątrz `build`) i `REF-146` (`Derivations` jako typ pola
+  `derivations`); planowane usunięcie `dataclasses.py` (przeniesienie
+  `qualifier_bucket`) to reorganizacja plików, nie grupowanie pól. Bramki:
+  `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (449 passed) — bez błędów (brak zmian w kodzie).
 
 Analiza (stan `HEAD` po `cb726d8`):
 
@@ -695,9 +758,11 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-197 — `relation_partition/__init__.py` bez importów spoza pakietu
 
-- [ ] Usunąć z `src/polmorfex/pipeline/relation_partition/__init__.py`
+- [x] Usunąć z `src/polmorfex/pipeline/relation_partition/__init__.py`
   importy (i odpowiadające im wpisy w `__all__`) pochodzące spoza
-  `src/polmorfex/pipeline/relation_partition/`.
+  `src/polmorfex/pipeline/relation_partition/`. (2026-12-21: usunięto
+  import `LEMMA_POS_FLAGS`, `NON_DICT_SOURCES` i wpisy w `__all__`;
+  ruff, mypy --strict i pytest przeszły.)
 
 Analiza (stan `HEAD` po `cb726d8`):
 

@@ -3,7 +3,7 @@
 import html
 import json
 import xml.etree.ElementTree as ET
-from typing import TYPE_CHECKING, Any, NamedTuple
+from typing import TYPE_CHECKING, Any
 
 from polmorfex.pipeline.ccpl_table.constants import (
     AGLT_FIELDS,
@@ -15,7 +15,6 @@ from polmorfex.pipeline.ccpl_table.constants import (
     CONTENT_COLUMNS,
     ERROR_KEYS,
     LISTED,
-    MARKS,
     NS,
     NS_MARK,
     NUMBERS,
@@ -29,10 +28,10 @@ from polmorfex.pipeline.ccpl_table.constants import (
     SENTENCE_COLUMNS,
     TOKEN_COLUMNS,
 )
+from polmorfex.pipeline.ccpl_table.named_tuples import Analysis, Found, Past
+from polmorfex.pipeline.ccpl_table.scan import Scan
 
 if TYPE_CHECKING:
-    import re
-
     from polmorfex.pipeline.types import Row
 
 
@@ -46,23 +45,6 @@ def check(*, valid: bool, record: dict[str, Any]) -> None:
     if not valid:
         msg = f"CCPL record has content outside the columns: {record}"
         raise ValueError(msg)
-
-
-class Analysis(NamedTuple):
-    """The one analysis of a token: its form, lemma and tag."""
-
-    orth: str
-    base: str
-    ctag: str
-
-
-class Past(NamedTuple):
-    """The grammar of a past form of a verb, and its lemma."""
-
-    number: str
-    gender: str
-    aspect: str
-    base: str
 
 
 def analysis_of(token: dict[str, Any]) -> Analysis | None:
@@ -224,26 +206,6 @@ def merge_verbs(
     ]
 
 
-class Found(NamedTuple):
-    """A token of a broken document: its place and what it says."""
-
-    sentence: int | None
-    token: dict[str, Any]
-    ns: bool
-    analysed: bool
-
-
-class Span:
-    """The text of one ``tok`` of a broken document, and its place."""
-
-    def __init__(self, start: int, sentence: int | None) -> None:
-        """Start a ``tok`` at ``start`` in a sentence (or none)."""
-        self.start = start
-        self.end: int | None = None
-        self.sentence = sentence
-        self.ns = False
-
-
 def tree_of(element: ET.Element) -> dict[str, Any]:
     """Return ``element`` as the 00a record of an XML node."""
     node: dict[str, Any] = {"tag": element.tag}
@@ -256,53 +218,6 @@ def tree_of(element: ET.Element) -> dict[str, Any]:
     if len(element):
         node["children"] = [tree_of(child) for child in element]
     return node
-
-
-class Scan:
-    """The ``tok`` elements of a document that is not XML.
-
-    A ``tok`` ends at its ``</tok>``, or where the next ``tok`` or the
-    end of the sentence begins. ``closed`` has the sentences that were
-    closed by their own tag.
-    """
-
-    def __init__(self, raw_xml: str) -> None:
-        """Cut the ``tok`` elements out of ``raw_xml``."""
-        self.spans: list[Span] = []
-        self.closed: set[int] = set()
-        self.sentence: int | None = None
-        self.count = 0
-        self.opened: Span | None = None
-        for mark in MARKS.finditer(raw_xml):
-            self.read(mark)
-        self.finish(len(raw_xml))
-
-    def read(self, mark: re.Match[str]) -> None:
-        """Take a mark of the document into account."""
-        name = mark.group()
-        if name == "</tok>":
-            self.finish(mark.end())
-        elif name.startswith("<ns"):
-            if self.spans and self.spans[-1].sentence == self.sentence:
-                self.spans[-1].ns = True
-        else:
-            self.finish(mark.start())
-            if name == "<tok>":
-                self.opened = Span(mark.start(), self.sentence)
-                self.spans.append(self.opened)
-            elif name == "</sentence>":
-                if self.sentence is not None:
-                    self.closed.add(self.sentence)
-                self.sentence = None
-            else:
-                self.count += 1
-                self.sentence = self.count
-
-    def finish(self, end: int) -> None:
-        """End the ``tok`` that is open at ``end``."""
-        if self.opened is not None:
-            self.opened.end = end
-            self.opened = None
 
 
 def recover_token(body: str) -> tuple[dict[str, Any], bool] | None:

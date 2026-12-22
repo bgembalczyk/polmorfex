@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from polmorfex.core.constants import DEFAULT_SAMPLE_MODULUS
+from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.sampling import in_canary_sample
 
 if TYPE_CHECKING:
@@ -15,7 +15,7 @@ class TsvSampling:
     """Open-source mask and stable selection parameters for a table."""
 
     public_sources: int
-    modulus: int = DEFAULT_SAMPLE_MODULUS
+    modulus: int = SAMPLE_MODULUS
     key_columns: int = 1
     constants: bool = False
 

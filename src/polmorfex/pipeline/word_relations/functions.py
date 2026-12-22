@@ -23,7 +23,7 @@ from polmorfex.core.io import (
     prepare_output_dir,
     write_removed_logs,
 )
-from polmorfex.core.morphology import Pair, canonical_word, clean
+from polmorfex.core.morphology import canonical_word, clean
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import (
     WORDS_FILENAME,
@@ -72,7 +72,7 @@ from polmorfex.pipeline.relations import dump as dump_relations
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
 
-    from polmorfex.core.types import Inflection
+    from polmorfex.core.types import Inflection, Pair
     from polmorfex.pipeline.relations import Relations
     from polmorfex.pipeline.types import (
         ArrowList,

@@ -31,7 +31,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
     from pathlib import Path
 
-    from polmorfex.core.morphology import Pair
+    from polmorfex.core.types import Pair
     from polmorfex.pipeline.relation_partition import (
         DeferredRow,
         DerivMeta,
