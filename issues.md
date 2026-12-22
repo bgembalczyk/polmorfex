@@ -828,10 +828,37 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-199 — ocena i grupowanie pól `WrittenRelationTables`
 
-- [ ] Ocenić liczbę pól w `WrittenRelationTables` (13 pól) w
+- [x] Ocenić liczbę pól w `WrittenRelationTables` (13 pól) w
   `src/polmorfex/pipeline/relation_tables/data_classes.py` i rozważyć ich
   pogrupowanie w spójne podobiekty (analogicznie do `REF-183`, `REF-188` i
   `REF-196`).
+
+  Wykonano 2026-12-22: ocena wykonana — zdecydowano zachować płaską
+  strukturę klasy (bez pogrupowania w podobiekty i bez usuwania pól).
+  Uzasadnienie: (1) wszystkie 13 pól jest faktycznie czytanych —
+  `WordRelationsResult.from_run` czyta wszystkie 13 pól `[0]`
+  (`word_relations/dataclasses.py`), a trzy metody sekcji z `REF-71`
+  (`active_tables_section`, `deferred_queues_section`,
+  `linguistic_queues_section`) czytają w
+  `relation_tables/functions.py` wszystkie 13 pól `[1]`, więc nie ma
+  zbędnych pól; (2) obiekt nie jest serializowany — SUMMARY.yaml
+  powstaje ze słowników zwracanych przez metody sekcji (brak
+  `asdict`), a trzy grupy pól są już publicznym API klasy, więc
+  pogrupowanie dałoby wyłącznie pośredni dostęp (np.
+  `written.active.inflections[0]`) bez korzyści, przy płaskim
+  `WordRelationsResult` z `REF-73`; (3) jedynym miejscem budowy jest
+  `RelationTablesWriter.finish` z `REF-198` składające płaski słownik
+  `self.written` (13 kluczy wypełnianych przez trzy metody zapisu) do
+  dataclassy — pogrupowanie wymagałoby podziału słownika na trzy
+  podobiekty bez zmiany zachowania. Zgodnie z wiążącą decyzją
+  `REF-183` (stosowaną w `REF-188` i `REF-196`) zachowano płaską
+  strukturę. Skoordynowano z `REF-71`, `REF-72` i `REF-73` (fabryki
+  `write` i `from_run` — bez zmian), `REF-145` (pola jednolicie
+  `WrittenTable`) oraz `REF-198` (obiektowy writer — bez zmian);
+  planowane usunięcie `data_classes.py` to reorganizacja plików, nie
+  grupowanie pól. Bramki: `ruff check --fix`, `ruff format`,
+  `mypy --strict src tests`, `pytest` (449 passed) — bez błędów (brak
+  zmian w kodzie).
 
 Analiza (stan `HEAD` po `cb726d8`):
 
