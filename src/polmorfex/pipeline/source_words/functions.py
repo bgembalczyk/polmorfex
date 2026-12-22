@@ -16,6 +16,11 @@ from polmorfex.core.io import (
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import SOURCE_WORDS_DIRNAME, SUMMARY_FILENAME
 from polmorfex.core.source_flags import public_source_ids, require_supported
+from polmorfex.pipeline.ccpl_cleanup import (
+    CCPL_SOURCE,
+    CcplTokenContext,
+    ccpl_sentence_contexts,
+)
 from polmorfex.pipeline.constants import TSV_SUFFIX
 from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_CLEANUP_SOURCES,
@@ -25,17 +30,44 @@ from polmorfex.pipeline.form_cleanup import (
     deduplicated_lists_for,
     dictionary_columns_for,
     form_deferral_rule_for,
+    forms_sense_index_rule_for,
+    forms_source_rule_for,
     template_filters_for,
 )
 from polmorfex.pipeline.form_headers import (
     form_header_rule_for,
 )
 from polmorfex.pipeline.inflected_cleanup import (
-    derived_head_rule_for,
+    derived_head_rules_for,
+)
+from polmorfex.pipeline.pl_cleanup import (
+    PL_CLEANUP_SOURCES,
+)
+from polmorfex.pipeline.plwordnet_cleanup import (
+    PLWN_ENTRIES_KEY,
+    PLWN_ENTRY_SOURCE_COLUMNS,
+    PLWN_SOURCE,
+    PLWN_SYNSET_SOURCE_COLUMNS,
+    PLWN_SYNSETS_KEY,
+    PlWordNetEntryWriter,
+    PlWordNetSynsetWriter,
+    write_plwn_relation_types,
+)
+from polmorfex.pipeline.related_cleanup import (
+    RELATED_CLEANUP_SOURCES,
+    RELATED_SOURCE_COLUMNS,
+)
+from polmorfex.pipeline.sense_id import (
+    split_id_columns_for,
 )
 from polmorfex.pipeline.singleton_lists import (
+    COMPACT_BOOL_COLUMNS,
+    COMPACT_SENSE_INDEX,
     DEDUPLICATE_ROWS,
     DEFERRED_DIRNAME,
+    DERIVED_PREFIX_COLUMNS,
+    DERIVED_TEMPLATE_COLUMNS,
+    UNQUOTED_JSON_COLUMNS,
     constant_columns_for,
     drop_columns,
     expand_columns,
@@ -49,7 +81,7 @@ from polmorfex.pipeline.singleton_lists import (
     singleton_columns_for,
     singleton_depths_for,
     sparse_columns_for,
-    table_split_for,
+    table_splits_for,
     uniform_list_columns_for,
     unwrapped_labelled_for,
     unwrapped_objects_for,
@@ -60,6 +92,9 @@ from polmorfex.pipeline.source_words.dataclasses import (
 )
 from polmorfex.pipeline.source_words.registry import RESHAPED
 from polmorfex.pipeline.source_words.table_writers import TableWriters
+from polmorfex.pipeline.text_cleanup import (
+    TEXT_CLEANUP_SPECS,
+)
 from polmorfex.pipeline.word_extraction import RawSource
 
 if TYPE_CHECKING:
@@ -109,30 +144,127 @@ def partition_name(value: str) -> str:
     return name
 
 
+def _make_plwn_writer(
+    location: tuple[Path, Path],
+    identity: tuple[str, str],
+    active_columns: list[str],
+    *,
+    options: tuple[bool, dict[str, str] | None],
+) -> PlWordNetSynsetWriter | PlWordNetEntryWriter | None:
+    """Create a plWordNet synset or entry writer when applicable."""
+    root, directory = location
+    source, table = identity
+    public, plwn_rel_types = options
+    if source != PLWN_SOURCE:
+        return None
+    rel_map = plwn_rel_types if plwn_rel_types is not None else {}
+    col_set = set(active_columns)
+    if table == "synsets" and col_set >= PLWN_SYNSET_SOURCE_COLUMNS:
+        return PlWordNetSynsetWriter(
+            root=root, directory=directory, rel_types=rel_map, public=public
+        )
+    if table == "lexical_entries" and col_set >= PLWN_ENTRY_SOURCE_COLUMNS:
+        return PlWordNetEntryWriter(
+            root=root, directory=directory, rel_types=rel_map, public=public
+        )
+    return None
+
+
+def _attach_plwn_relation_types(
+    root: Path,
+    source: str,
+    tables: dict[str, dict[str, dict[str, Any]]],
+    rel_types: dict[str, str] | None,
+    *,
+    public: bool,
+) -> None:
+    """Write shared plWordNet ``relation_types.tsv`` and link it."""
+    if not rel_types:
+        return
+    rt_meta = write_plwn_relation_types(
+        root, root / source, rel_types, public=public
+    )
+    if rt_meta is None:
+        return
+    for file_tables in tables.values():
+        for tbl_meta in file_tables.values():
+            for key in (PLWN_SYNSETS_KEY, PLWN_ENTRIES_KEY):
+                if key in tbl_meta:
+                    tbl_meta[key]["relation_types_file"] = rt_meta
+
+
+def _iter_ccpl_rows(
+    raw: RawSource,
+    table: str,
+    files: list[str],
+    reshaped: Reshape,
+) -> Iterator[tuple[str, Row, CcplTokenContext]]:
+    """Yield CCPL rows paired with sentence-level sequence context."""
+    first = raw.files[files[0]][table]
+    split = reshaped.splitter(first["path"])
+    columns = reshaped.columns(first)
+    for number, record in enumerate(raw.records_in(table, files), start=1):
+        key = f"{record.file}\t{record.number}"
+        sent_rows = list(reshaped.rows_for(record, number, split, columns))
+        contexts = ccpl_sentence_contexts(sent_rows)
+        for row, ctx in zip(sent_rows, contexts, strict=True):
+            yield key, row, ctx
+
+
+def _write_table_rows(
+    stack: ExitStack,
+    writers: TableWriters,
+    raw: RawSource,
+    location: tuple[str, list[str], Path],
+    layout: tuple[Reshape | None, str | None],
+) -> None:
+    """Stream rows of one table into ``writers``."""
+    table, files, path = location
+    reshaped, partition = layout
+    if raw.source == CCPL_SOURCE and reshaped is not None:
+        for key, row, ctx in _iter_ccpl_rows(raw, table, files, reshaped):
+            part = partition_name(row[partition]) if partition else table
+            target = (
+                path.with_name(f"{part}{TSV_SUFFIX}") if partition else path
+            )
+            writers.ccpl_context = ctx
+            writers.write(stack, part, target, row, key)
+        return
+    for key, row in table_rows(raw, table, files, reshaped):
+        part = partition_name(row[partition]) if partition else table
+        target = path.with_name(f"{part}{TSV_SUFFIX}") if partition else path
+        writers.write(stack, part, target, row, key)
+
+
 def export_table(
     root: Path,
     raw: RawSource,
     table: str,
     files: list[str],
     *,
-    public: bool,
+    options: tuple[bool, dict[str, str] | None] = (False, None),
 ) -> dict[str, dict[str, Any]]:
     """Copy the ``table`` of ``files`` to TSVs and summarize them.
 
     The result has the table, or a table for each value of its
     partition column, in the order of their first rows.
     """
+    public, plwn_rel_types = options
     source = raw.source
     first = raw.files[files[0]][table]
     reshaped = RESHAPED.get(source)
     if reshaped is None:
-        columns = list(first["columns"])
-        json_list = list(first["json_columns"])
-        partition = None
+        columns, json_list, partition = (
+            list(first["columns"]),
+            list(first["json_columns"]),
+            None,
+        )
     else:
-        columns = reshaped.export_columns(first)
-        json_list = reshaped.json_columns(first)
-        partition = reshaped.partition
+        columns, json_list, partition = (
+            reshaped.export_columns(first),
+            reshaped.json_columns(first),
+            reshaped.partition,
+        )
     unwrapped = singleton_columns_for(source, columns)
     unwrapped_depths = singleton_depths_for(source, unwrapped)
     unwrapped_objs = unwrapped_objects_for(source, unwrapped)
@@ -145,28 +277,56 @@ def export_table(
     constants = constant_columns_for(source, remaining)
     after_const = drop_columns(remaining, tuple(constants))
     mapped = mapped_columns_for(source, after_const)
+    derived_prefixes = {
+        target: spec
+        for target, spec in DERIVED_PREFIX_COLUMNS.get(source, {}).items()
+        if target in after_const and spec.source in after_const
+    }
+    derived_templates = (
+        {
+            target: spec
+            for target, spec in DERIVED_TEMPLATE_COLUMNS.get(
+                source, {}
+            ).items()
+            if target in after_const and spec.source in after_const
+        }
+        if table == "lexical_entries"
+        else {}
+    )
     shape_constants = shape_constant_columns_for(source, after_const)
-    kept_columns = drop_columns(after_const, (*mapped, *shape_constants))
+    kept_columns = drop_columns(
+        after_const,
+        (*mapped, *derived_prefixes, *derived_templates, *shape_constants),
+    )
     companions = companion_tables_for(source, kept_columns)
     main_companion_cols = tuple(
         col for spec, cols in companions if not spec.table_part for col in cols
     )
     active_columns = drop_columns(kept_columns, main_companion_cols)
-    required = required_columns_for(source, active_columns)
-    self_form_of = self_form_of_check_for(source, active_columns)
-    filtered_values = filtered_values_for(source, active_columns)
-    filtered_patterns = filtered_value_patterns_for(source, active_columns)
+    required = required_columns_for(source, kept_columns)
+    self_form_of = self_form_of_check_for(source, kept_columns)
+    filtered_values = filtered_values_for(source, kept_columns)
+    filtered_patterns = filtered_value_patterns_for(source, kept_columns)
     uniform_lists = uniform_list_columns_for(source, active_columns)
     form_deferral = form_deferral_rule_for(source, active_columns)
     form_header_rule = form_header_rule_for(source, active_columns)
-    derived_head_rule = derived_head_rule_for(source, active_columns)
+    forms_source_rule = forms_source_rule_for(source, active_columns)
+    derived_head_rules = derived_head_rules_for(source, active_columns)
     template_filters = template_filters_for(source, active_columns)
-    dedup_groups = deduplicated_lists_for(source, active_columns)
+    dedup_groups = deduplicated_lists_for(source, kept_columns)
     dictionary_specs = dictionary_columns_for(source, active_columns)
-    split = table_split_for(source, active_columns)
-    merged = len(files) > 1
+    split_ids = split_id_columns_for(source, active_columns, mapped=mapped)
+    splits = {
+        s.table_name: s for s in table_splits_for(source, active_columns)
+    }
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
-    path = root / (Path(source) / name.name if merged else name)
+    path = root / (Path(source) / name.name if len(files) > 1 else name)
+    plwn_writer = _make_plwn_writer(
+        (root, path.parent),
+        (source, table),
+        active_columns,
+        options=options,
+    )
     writers = TableWriters(
         root=root,
         source=source,
@@ -182,6 +342,18 @@ def export_table(
         self_form_of=self_form_of,
         constants=constants,
         mapped=mapped,
+        derived_prefixes=derived_prefixes,
+        derived_templates=derived_templates,
+        compact_bools=tuple(
+            c
+            for c in COMPACT_BOOL_COLUMNS.get(source, ())
+            if c in kept_columns
+        ),
+        unquoted_json=tuple(
+            c
+            for c in UNQUOTED_JSON_COLUMNS.get(source, ())
+            if c in kept_columns
+        ),
         shape_constants=shape_constants,
         filtered_values={k: frozenset(v) for k, v in filtered_values.items()},
         filtered_patterns={
@@ -191,14 +363,38 @@ def export_table(
         uniform_lists=uniform_lists,
         form_deferral=form_deferral,
         form_header_rule=form_header_rule,
-        derived_head_rule=derived_head_rule,
+        forms_source_rule=forms_source_rule,
+        forms_sense_index_rule=forms_sense_index_rule_for(
+            source, active_columns
+        ),
+        compact_sense_index=(
+            s
+            if (s := COMPACT_SENSE_INDEX.get(source))
+            and s.column in active_columns
+            else None
+        ),
+        derived_head_rules=derived_head_rules,
         template_filters=template_filters,
         clean_etymology=source in ETYMOLOGY_CLEANUP_SOURCES,
+        clean_related=(
+            source in RELATED_CLEANUP_SOURCES
+            and set(RELATED_SOURCE_COLUMNS) <= set(active_columns)
+        ),
+        clean_pl_forms=(
+            source in PL_CLEANUP_SOURCES and "forms.form" in active_columns
+        ),
+        clean_pl_etymology=(
+            source in PL_CLEANUP_SOURCES
+            and {"etymology_texts", "etymology_links"} <= set(active_columns)
+        ),
+        plwn_writer=plwn_writer,
+        text_cleanup=TEXT_CLEANUP_SPECS.get(source),
         dedup_groups=dedup_groups,
         deduplicate_rows=source in DEDUPLICATE_ROWS,
         companions=companions,
         dictionary_specs=dictionary_specs,
-        split=split,
+        split_ids=split_ids,
+        splits=splits,
         public=public,
         active={},
         deferred={},
@@ -210,6 +406,10 @@ def export_table(
         form_headers={},
         form_headers_rows={},
         form_headers_standard={},
+        forms_source_exc_writers={},
+        forms_source_matched={},
+        forms_si_exc_writers={},
+        forms_si_matched={},
         head_exc_writers={},
         head_matched={},
         dedup_removed={},
@@ -218,6 +418,27 @@ def export_table(
         tmpl_filtered_affected={},
         etymology_nodes={},
         etymology_nodes_rows={},
+        etymology_nodes_paths={},
+        etymology_nodes_multi_tmpl={},
+        etymology_links={},
+        etymology_links_rows={},
+        related_writers={},
+        related_rows_count={},
+        related_tags_writers={},
+        related_tags_ids={},
+        related_colloc_writers={},
+        related_colloc_affected={},
+        related_colloc_items={},
+        related_colloc_deferred_writers={},
+        related_colloc_deferred_reasons={},
+        related_colloc_deferred_by_cols={},
+        related_notes={},
+        pl_form_stats={},
+        pl_ety_writers={},
+        pl_ety_rows={},
+        pl_ety_link_writers={},
+        pl_ety_link_rows={},
+        text_cleanup_stats={},
         seen_rows={},
         dropped_dup_rows={},
         companion_writers={},
@@ -226,17 +447,53 @@ def export_table(
         mapped_values={},
     )
     with ExitStack() as stack:
-        for key, row in table_rows(raw, table, files, reshaped):
-            part = partition_name(row[partition]) if partition else table
-            target = (
-                path.with_name(f"{part}{TSV_SUFFIX}") if partition else path
-            )
-            writers.write(stack, part, target, row, key)
+        _write_table_rows(
+            stack, writers, raw, (table, files, path), (reshaped, partition)
+        )
+    writers.finalize_etymology_nodes()
     base_lifted = reshaped.describe(first) if reshaped else {}
-    return {
-        part: writers.active_summary(part, base_lifted)
-        for part in writers.active
-    }
+    return _collect_table_summaries(
+        writers,
+        base_lifted,
+        (root, path.parent),
+        (plwn_writer, plwn_rel_types),
+        public=public,
+    )
+
+
+def _collect_table_summaries(
+    writers: TableWriters,
+    base_lifted: dict[str, Any],
+    location: tuple[Path, Path],
+    plwn: tuple[
+        PlWordNetSynsetWriter | PlWordNetEntryWriter | None,
+        dict[str, str] | None,
+    ],
+    *,
+    public: bool,
+) -> dict[str, dict[str, Any]]:
+    """Build per-part summary dicts after table export finishes."""
+    root, directory = location
+    plwn_writer, plwn_rel_types = plwn
+    out: dict[str, dict[str, Any]] = {}
+    for part in writers.active:
+        summary = writers.active_summary(part, base_lifted)
+        if plwn_writer is not None:
+            rt_meta = (
+                write_plwn_relation_types(
+                    root, directory, plwn_writer.rel_types, public=public
+                )
+                if plwn_rel_types is None
+                else None
+            )
+            key = (
+                PLWN_SYNSETS_KEY
+                if isinstance(plwn_writer, PlWordNetSynsetWriter)
+                else PLWN_ENTRIES_KEY
+            )
+            summary[key] = plwn_writer.summary(rt_meta)
+        out[part] = summary
+    return out
 
 
 def export_source(
@@ -253,16 +510,27 @@ def export_source(
         groups = {raw.source: files}
     else:
         groups = {file: [file] for file in files}
+    is_public = raw.source in public
+    plwn_rel_types: dict[str, str] | None = (
+        {} if raw.source == PLWN_SOURCE else None
+    )
     for key, members in groups.items():
         for table in raw.files[members[0]]:
             summaries = export_table(
-                root, raw, table, members, public=raw.source in public
+                root,
+                raw,
+                table,
+                members,
+                options=(is_public, plwn_rel_types),
             )
             for name, summary in summaries.items():
                 tables.setdefault(key, {})[name] = summary
                 rows += int(summary["rows"])
                 if "deferred_file" in summary:
                     deferred += int(summary["deferred_file"]["rows"])
+    _attach_plwn_relation_types(
+        root, raw.source, tables, plwn_rel_types, public=is_public
+    )
     return raw.source, tables, rows, deferred
 
 

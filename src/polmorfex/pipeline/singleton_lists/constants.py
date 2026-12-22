@@ -28,11 +28,18 @@ SPARSE_COLUMNS_KEY = "dropped_sparse_columns"
 REQUIRED_COLUMNS_KEY = "required_columns"
 CONSTANT_COLUMNS_KEY = "constant_columns"
 MAPPED_COLUMNS_KEY = "mapped_columns"
+DERIVED_PREFIX_COLUMNS_KEY = "derived_prefix_columns"
+DERIVED_TEMPLATE_COLUMNS_KEY = "derived_template_columns"
+COMPACT_BOOL_COLUMNS_KEY = "compact_bool_columns"
+UNQUOTED_JSON_COLUMNS_KEY = "unquoted_json_columns"
 SHAPE_CONSTANT_COLUMNS_KEY = "shape_constant_columns"
 DEDUPLICATED_ROWS_KEY = "deduplicated_rows"
 FILTERED_VALUES_KEY = "filtered_values"
 FILTERED_VALUE_PATTERNS_KEY = "filtered_value_patterns"
 UNIFORM_LISTS_KEY = "collapsed_uniform_lists"
+EMPTY_NULL_COLUMNS_KEY = "empty_null_columns"
+EMPTY_LIST_COLUMNS_KEY = "empty_list_columns"
+COMPACT_SENSE_INDEX_KEY = "compact_sense_index"
 DEFER_REASON_COLUMN = "defer_reason"
 DEFER_COLUMNS_COLUMN = "defer_columns"
 DEFER_METADATA_COLUMNS = (DEFER_REASON_COLUMN, DEFER_COLUMNS_COLUMN)
@@ -40,17 +47,26 @@ MULTI_ELEMENT_REASON = "multi_element_list"
 SPARSE_COLUMN_REASON = "sparse_column"
 MISSING_REQUIRED_REASON = "missing_required_column"
 NON_CONSTANT_REASON = "non_constant_column"
+DEFERRED_SPLIT_VALUE_REASON = "deferred_split_value"
+DEFERRED_SPLIT_COLUMN_REASON = "deferred_split_column"
 AMBIGUOUS_MAPPED_REASON = "ambiguous_mapped_column"
 SELF_FORM_OF_REASON = "self_referential_form_of"
 SINGLETON_THRESHOLD = 0.01
 SPARSE_NULL_THRESHOLD = 0.99
 
-# Columns verified on full Stage 00b data to have < 1% multi-element
-# list rows (<= 1% for UniSegments' 2/200 clitic rows).
+# Sparse UniSegments UD_feats deferred to ``deferred/`` and omitted
+# from active tables (including the 6 features removed after Stage 00b
+# cleanup: AdpType, Clitic, NumForm, NumType, PrepCase, Variant).
 UNISEGMENTS_SPARSE: tuple[str, ...] = (
+    "annotation_json.UD_feats.AdpType",
+    "annotation_json.UD_feats.Clitic",
     "annotation_json.UD_feats.ConjType",
     "annotation_json.UD_feats.Number[psor]",
+    "annotation_json.UD_feats.NumForm",
+    "annotation_json.UD_feats.NumType",
     "annotation_json.UD_feats.Poss",
+    "annotation_json.UD_feats.PrepCase",
+    "annotation_json.UD_feats.Variant",
     "annotation_json.UD_feats.VerbType",
 )
 
@@ -101,10 +117,10 @@ SINGLETON_LIST_DEPTHS: dict[str, dict[str, int]] = {
     },
 }
 
-# Columns with > 99% null or empty rows, plus explicitly deferred fields
-# (CCPL merged-token segments and selected Kaikki EN fields). Non-null
-# rows move to ``deferred/`` and the columns are omitted from active
-# tables.
+# Sparse or explicitly deferred columns (CCPL merged-token segments,
+# selected Kaikki EN fields, and sparse UniSegments UD_feats).
+# Non-null rows move to ``deferred/`` and the columns are omitted from
+# active tables.
 SPARSE_COLUMNS: dict[str, tuple[str, ...]] = {
     "ccpl": SEGMENT_COLUMNS,
     "kaikki_enwiktionary": KAIKKI_EN_SPARSE_COLUMNS,
@@ -163,8 +179,13 @@ REQUIRED_COLUMNS: dict[str, tuple[str, ...]] = {
 # with any other value move to ``deferred/`` and the columns are
 # omitted from active TSVs (reconstructed in Stage 00c from metadata).
 CONSTANT_COLUMNS: dict[str, dict[str, str]] = {
+    "kaikki_enwiktionary": {"dataset": "kaikki_enwiktionary"},
     "kaikki_plwiktionary": KAIKKI_PL_CONSTANT_COLUMNS,
+    "nkjp1m": {"dataset": "nkjp1m"},
     "obserwatorium_uw": {"dataset": "obserwatorium_uw"},
+    "plwordnet": {"dataset": "plwordnet"},
+    "wiktionary_prefixes": {"dataset": "wiktionary_prefixes"},
+    "wiktionary_suffixes": {"dataset": "wiktionary_suffixes"},
 }
 
 # Sources whose exact duplicate lifted rows are skipped in Stage 00b,
@@ -181,6 +202,17 @@ SELF_FORM_OF_CHECKS: dict[str, tuple[str, str]] = {
 # omitted from active TSV and reconstructed in Stage 00c from metadata.
 MAPPED_COLUMNS: dict[str, dict[str, str]] = {
     "kaikki_plwiktionary": {"pos": "pos_title"},
+    "nkjp1m": {"cposes": "poses"},
+}
+
+# JSON booleans stored compactly as ``""`` (false) / ``"1"`` (true).
+COMPACT_BOOL_COLUMNS: dict[str, tuple[str, ...]] = {
+    "nkjp1m": ("nps",),
+}
+
+# JSON string scalar columns stored unquoted via TSV escaping.
+UNQUOTED_JSON_COLUMNS: dict[str, tuple[str, ...]] = {
+    "nkjp1m": ("tokens", "lemmas"),
 }
 
 # Technical/maintenance values stripped from JSON list cells of active
@@ -207,6 +239,23 @@ FILTERED_VALUE_PATTERNS: dict[str, dict[str, tuple[str, ...]]] = {
 UNIFORM_LISTS: dict[str, tuple[str, ...]] = {
     "kaikki_enwiktionary": ("forms.source",),
     "kaikki_plwiktionary": ("forms.sense_index",),
+}
+
+# Active columns where JSON ``"null"`` is stored as ``""``.
+EMPTY_NULL_COLUMNS: dict[str, tuple[str, ...]] = {
+    "kaikki_enwiktionary": ("senses.form_of.word",),
+    "kaikki_plwiktionary": (
+        "senses.topics",
+        "senses.tags",
+        "senses.categories.name",
+        "forms.sense_index",
+    ),
+}
+
+# Active columns where JSON ``"[]"`` is stored as an empty cell ``""``
+# (explicitly recorded in SUMMARY.yaml metadata).
+EMPTY_LIST_COLUMNS: dict[str, tuple[str, ...]] = {
+    "kaikki_plwiktionary": ("senses.categories.name",),
 }
 
 # Unwrapped singleton-list columns that become single JSON objects and

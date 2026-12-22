@@ -598,6 +598,7 @@ KAIKKI_EN_ADMIN_CATEGORIES: tuple[str, ...] = (
     "Polish entries with etymology texts",
     "Polish entries with etymology trees",
     "Polish entries with etymon",
+    "Polish terms with collocations",
     "Quotations using quoted-in parameter",
 )
 # Regex patterns matching technical Wiktionary maintenance categories
@@ -649,5 +650,7 @@ KAIKKI_PL_CONSTANT_COLUMNS: dict[str, str] = {
 # ``senses.categories.name`` cells in Stage 00b.
 KAIKKI_PL_ADMIN_CATEGORIES: tuple[str, ...] = (
     "Cudzysłowy w parametrze „hasło”",
+    "Hasła wymagające uzupełnienia źródeł",
+    "Nieznany region",
     "Zerwane miękkie przekierowania",
 )

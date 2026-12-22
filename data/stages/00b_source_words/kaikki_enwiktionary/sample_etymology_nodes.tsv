@@ -1,101 +1,541 @@
-record_row	word	template_index	template_name	arg_index	node_id	parent_node_id	relation	lang	term	sense_id	alt	gloss	uncertain	sources
-1	"pseudo-"	0	"ety"	2	1		"der"						false	kaikki_enwiktionary
-1	"pseudo-"	0	"ety"	3	1			"grc"	"ψευδής"				false	kaikki_enwiktionary
-12	"psycho-"	0	"ety"	2	1		"lbor"						false	kaikki_enwiktionary
-12	"psycho-"	0	"ety"	3	1			"grc"	"ψυχή"				false	kaikki_enwiktionary
-15	"im-"	0	"ety"	2	1		"lbor"						false	kaikki_enwiktionary
-15	"im-"	0	"ety"	3	1			"la"	"im-"				false	kaikki_enwiktionary
-28	"AFC"	0	"ety"	2	1		"bor"						false	kaikki_enwiktionary
-28	"AFC"	0	"ety"	3	1			"en"	"AFC"				false	kaikki_enwiktionary
-62	"knag"	0	"ety"	2	1		"bor"						false	kaikki_enwiktionary
-62	"knag"	0	"ety"	3	1			"nds-de"	"Knagge"				false	kaikki_enwiktionary
-96	"gira"	0	"ety"	2	1		"bor"						false	kaikki_enwiktionary
-96	"gira"	0	"ety"	3	1			"ru"	"ги́ря"				false	kaikki_enwiktionary
-96	"gira"	0	"ety"	3	2	1	"uder"	"orv"	"гыря"				false	kaikki_enwiktionary
-112	"kapa"	0	"ety"	2	1		"deverbal"						false	kaikki_enwiktionary
-112	"kapa"	0	"ety"	3	1				"kapować"				false	kaikki_enwiktionary
-113	"kapa"	0	"ety"	2	1		"clipping"						false	kaikki_enwiktionary
-113	"kapa"	0	"ety"	3	1				"klapa"				false	kaikki_enwiktionary
-132	"explicite"	0	"ety"	2	1		"ubor"						false	kaikki_enwiktionary
-132	"explicite"	0	"ety"	3	1			"la"	"explicite"				false	kaikki_enwiktionary
-134	"Renata"	0	"ety"	2	1		"lbor"						false	kaikki_enwiktionary
-134	"Renata"	0	"ety"	3	1			"la"	"Renāta"				false	kaikki_enwiktionary
-191	"makia"	0	"ety"	2	1		"bor"						false	kaikki_enwiktionary
-191	"makia"	0	"ety"	3	1			"it"	"macchia"				false	kaikki_enwiktionary
-202	"efekt"	0	"ety"	2	1		"lbor"						false	kaikki_enwiktionary
-202	"efekt"	0	"ety"	3	1			"la"	"effectus"	"noun"			false	kaikki_enwiktionary
-226	"rozkaz"	0	"ety"	2	1		"deverbal"						false	kaikki_enwiktionary
-226	"rozkaz"	0	"ety"	3	1				"rozkazać"				false	kaikki_enwiktionary
-238	"logo-"	0	"ety"	2	1		"der"						false	kaikki_enwiktionary
-238	"logo-"	0	"ety"	3	1			"grc"	"λόγος"				false	kaikki_enwiktionary
-268	"geronto-"	0	"ety"	2	1		"der"						false	kaikki_enwiktionary
-268	"geronto-"	0	"ety"	3	1			"grc"	"γέρων"		"γέροντος"		false	kaikki_enwiktionary
-285	"homeo-"	0	"ety"	2	1		"der"						false	kaikki_enwiktionary
-285	"homeo-"	0	"ety"	3	1			"grc"	"ὅμοιος"				false	kaikki_enwiktionary
-351	"mogący"	0	"ety"	2	1		"inh"						false	kaikki_enwiktionary
-351	"mogący"	0	"ety"	3	1			"sla-pro"	"*mogǫťь"				false	kaikki_enwiktionary
-731	"patronat"	0	"ety"	2	1		"der"						false	kaikki_enwiktionary
-731	"patronat"	0	"ety"	3	1			"la"	"patrōnātus"				false	kaikki_enwiktionary
-769	"farfocel"	0	"ety"	2	1		"bor"						false	kaikki_enwiktionary
-769	"farfocel"	0	"ety"	3	1			"de"	"Vorfotzel"				false	kaikki_enwiktionary
-786	"dyszeć"	0	"ety"	2	1		"inh"						false	kaikki_enwiktionary
-786	"dyszeć"	0	"ety"	3	1			"sla-pro"	"*dyšati"	"respire"			false	kaikki_enwiktionary
-787	"jawa"	0	"ety"	2	1		"inh"						false	kaikki_enwiktionary
-787	"jawa"	0	"ety"	3	1			"sla-pro"	"*avь"				false	kaikki_enwiktionary
-814	"roleta"	0	"ety"	2	1		"bor"						false	kaikki_enwiktionary
-814	"roleta"	0	"ety"	3	1			"fr"	"roulette"				false	kaikki_enwiktionary
-940	"nowszy"	0	"ety"	2	1		"inh"						false	kaikki_enwiktionary
-940	"nowszy"	0	"ety"	3	1			"sla-pro"	"*novějь"				false	kaikki_enwiktionary
-1144	"-c"	0	"ety"	2	1		"inh"						false	kaikki_enwiktionary
-1144	"-c"	0	"ety"	3	1			"sla-pro"	"*-ťi"				false	kaikki_enwiktionary
-1287	"Brychczy"	0	"ety"	2	1		"inh"						false	kaikki_enwiktionary
-1287	"Brychczy"	0	"ety"	3	1			"zlw-opl"	"Brzykczy"				false	kaikki_enwiktionary
-1287	"Brychczy"	0	"ety"	3	2	1	"bor"	"la"	"Brictius"				false	kaikki_enwiktionary
-1833	"bryzg"	0	"ety"	2	1		"deverbal"						false	kaikki_enwiktionary
-1833	"bryzg"	0	"ety"	3	1				"bryzgać"				false	kaikki_enwiktionary
-1960	"wolej"	0	"ety"	2	1		"bor"						false	kaikki_enwiktionary
-1960	"wolej"	0	"ety"	3	1			"en"	"volley"				false	kaikki_enwiktionary
-1960	"wolej"	0	"ety"	3	2	1	"uder"	"frm"	"volée"				false	kaikki_enwiktionary
-1960	"wolej"	0	"ety"	3	3	2	"uder"	"la-vul"	"volta"				false	kaikki_enwiktionary
-1960	"wolej"	0	"ety"	3	4	3	"uder"	"la-lat"	"volātus"				false	kaikki_enwiktionary
-2168	"obiór"	0	"ety"	2	1		"deverbal"						false	kaikki_enwiktionary
-2168	"obiór"	0	"ety"	3	1				"obrać"				false	kaikki_enwiktionary
-2390	"cyfryzacja"	0	"ety"	2	1		"calque"						false	kaikki_enwiktionary
-2390	"cyfryzacja"	0	"ety"	3	1			"en"	"digitalization"				false	kaikki_enwiktionary
-2394	"czarter"	0	"ety"	2	1		"bor"						false	kaikki_enwiktionary
-2394	"czarter"	0	"ety"	3	1			"en"	"charter"				false	kaikki_enwiktionary
-2408	"konsystencja"	0	"ety"	2	1		"bor"						false	kaikki_enwiktionary
-2408	"konsystencja"	0	"ety"	3	1			"de"	"Konsistenz"				false	kaikki_enwiktionary
-2413	"dekadencja"	0	"ety"	2	1		"bor"						false	kaikki_enwiktionary
-2413	"dekadencja"	0	"ety"	3	1			"fr"	"décadence"				false	kaikki_enwiktionary
-2413	"dekadencja"	0	"ety"	3	2	1	"uder"	"la-med"	"decadentia"				false	kaikki_enwiktionary
-2419	"podmiana"	0	"ety"	2	1		"deverbal"						false	kaikki_enwiktionary
-2419	"podmiana"	0	"ety"	3	1				"podmienić"				false	kaikki_enwiktionary
-2549	"przestój"	0	"ety"	2	1		"deverbal"						false	kaikki_enwiktionary
-2549	"przestój"	0	"ety"	3	1				"przestać"	"stop"			false	kaikki_enwiktionary
-2717	"Dżesika"	0	"ety"	2	1		"bor"						false	kaikki_enwiktionary
-2717	"Dżesika"	0	"ety"	3	1			"en"	"Jessica"				false	kaikki_enwiktionary
-2781	"higro-"	0	"ety"	2	1		"der"						false	kaikki_enwiktionary
-2781	"higro-"	0	"ety"	3	1			"grc"	"ὑγρός"				false	kaikki_enwiktionary
-2813	"wychwyt"	0	"ety"	2	1		"deverbal"						false	kaikki_enwiktionary
-2813	"wychwyt"	0	"ety"	3	1				"wychwycić"				false	kaikki_enwiktionary
-2905	"awania"	0	"ety"	2	1		"bor"						false	kaikki_enwiktionary
-2905	"awania"	0	"ety"	3	1			"fr"	"avanie"				false	kaikki_enwiktionary
-3058	"sklepić"	0	"ety"	2	1		"inh"						false	kaikki_enwiktionary
-3058	"sklepić"	0	"ety"	3	1			"sla-pro"	"*sъklepiti"				false	kaikki_enwiktionary
-3067	"bezglut"	0	"ety"	2	1		"clipping"						false	kaikki_enwiktionary
-3067	"bezglut"	0	"ety"	3	1				"bezgluten"				false	kaikki_enwiktionary
-3293	"pierepałka"	0	"ety"	2	1		"bor"						false	kaikki_enwiktionary
-3293	"pierepałka"	0	"ety"	3	1			"ru"	"перепа́лка"				false	kaikki_enwiktionary
-3453	"anksel"	0	"ety"	2	1		"bor"						false	kaikki_enwiktionary
-3453	"anksel"	0	"ety"	3	1			"de"	"Hangsel"				false	kaikki_enwiktionary
-3657	"judeo-"	0	"ety"	2	1		"der"						false	kaikki_enwiktionary
-3657	"judeo-"	0	"ety"	3	1			"la"	"iūdaeus"			"Jewish"	false	kaikki_enwiktionary
-3668	"gawrosz"	0	"etymon"	2	1		"bor"						false	kaikki_enwiktionary
-3668	"gawrosz"	0	"etymon"	3	1			"fr"	"gavroche"				false	kaikki_enwiktionary
-3698	"ûpęd"	0	"ety"	2	1		"deverbal"						false	kaikki_enwiktionary
-3698	"ûpęd"	0	"ety"	3	1				"upędzić"				false	kaikki_enwiktionary
-3705	"Koleta"	0	"ety"	2	1		"lbor"						false	kaikki_enwiktionary
-3705	"Koleta"	0	"ety"	3	1			"la"	"Coleta"				false	kaikki_enwiktionary
-3717	"subskrypcja"	0	"ety"	2	1		"lbor"						false	kaikki_enwiktionary
-3717	"subskrypcja"	0	"ety"	3	1			"la"	"subscrīptiō"				false	kaikki_enwiktionary
+record_row	template_name	arg_index	node_id	parent_node_id	relation	lang	term	uncertain	sources
+1	"ety"	3	1		"der"	"grc"	"ψευδής"	false	kaikki_enwiktionary
+2	"ety"	3	1		"inh"	"sla-pro"	"*ti"	false	kaikki_enwiktionary
+3	"ety"	3	1		"inh"	"zlw-opl"	"zima"	false	kaikki_enwiktionary
+3	"ety"	3	2	1	"inh"	"sla-pro"	"*zima"	false	kaikki_enwiktionary
+4	"ety"	3	1		"bor"	"fr"	"remonter"	false	kaikki_enwiktionary
+5	"ety"	3	1		"ubor"	"en"	"wow"	false	kaikki_enwiktionary
+6	"ety"	3	1		"ubor"	"en"	"sorry"	false	kaikki_enwiktionary
+7	"ety"	3	1		"lbor"	"la"	"Laura"	false	kaikki_enwiktionary
+9	"ety"	3	1		"bor"	"de"	"Zopf"	false	kaikki_enwiktionary
+10	"ety"	3	1		"clipping"		"sobie"	false	kaikki_enwiktionary
+11	"ety"	3	1		"lbor"	"grc"	"ψυχή"	false	kaikki_enwiktionary
+12	"ety"	3	1		"lbor"	"la"	"minimum"	false	kaikki_enwiktionary
+14	"ety"	3	1		"lbor"	"la"	"im-"	false	kaikki_enwiktionary
+16	"ety"	3	1		"bor"	"fr"	"propagande"	false	kaikki_enwiktionary
+17	"ety"	3	1		"ubor"	"la"	"appendix"	false	kaikki_enwiktionary
+19	"ety"	3	1		"inh"	"sla-pro"	"*eno"	false	kaikki_enwiktionary
+21	"ety"	3	1		"der"	"grc"	"ζῷον"	false	kaikki_enwiktionary
+22	"ety"	3	1		"bor"	"fr"	"trappe"	false	kaikki_enwiktionary
+23	"etymon"	3	1		"bor"	"fr"	"bon"	false	kaikki_enwiktionary
+25	"ety"	3	1		"bor"	"en"	"AFC"	false	kaikki_enwiktionary
+26	"ety"	3	1		"bor"	"fr"	"kilo-"	false	kaikki_enwiktionary
+27	"ety"	3	1		"lbor"	"grc"	"μέγα-"	false	kaikki_enwiktionary
+28	"ety"	3	1		"der"	"grc"	"ἡμι-"	false	kaikki_enwiktionary
+29	"ety"	3	1		"der"	"grc"	"τετρα-"	false	kaikki_enwiktionary
+30	"ety"	3	1		"der"	"grc"	"ἑπτά"	false	kaikki_enwiktionary
+31	"ety"	3	1		"der"	"grc"	"ἕτερος"	false	kaikki_enwiktionary
+32	"ety"	3	1		"der"	"grc"	"παλίμψηστος"	false	kaikki_enwiktionary
+33	"ety"	3	1		"lbor"	"grc"	"γεω-"	false	kaikki_enwiktionary
+34	"ety"	3	1		"der"	"grc"	"παλίνδρομος"	false	kaikki_enwiktionary
+36	"ety"	3	1		"lbor"	"la"	"ergō"	false	kaikki_enwiktionary
+37	"ety"	3	1		"bor"	"fr"	"pardon"	false	kaikki_enwiktionary
+38	"ety"	3	1		"ubor"	"la"	"avē̆"	false	kaikki_enwiktionary
+39	"etymon"	3	1		"lbor"	"la"	"prae-"	false	kaikki_enwiktionary
+40	"ety"	3	1		"der"	"la"	"inter"	false	kaikki_enwiktionary
+43	"ety"	3	1		"ubor"	"la"	"dictum"	false	kaikki_enwiktionary
+44	"ety"	3	1		"bor"	"de"	"fest"	false	kaikki_enwiktionary
+46	"ety"	3	1		"der"	"la"	"minium"	false	kaikki_enwiktionary
+47	"ety"	3	1		"bor"	"en"	"logo"	false	kaikki_enwiktionary
+48	"ety"	3	1		"bor"	"it"	"finito"	false	kaikki_enwiktionary
+50	"ety"	3	1		"der"	"grc"	"συν-"	false	kaikki_enwiktionary
+51	"ety"	3	1		"der"	"grc"	"λῐ́πος"	false	kaikki_enwiktionary
+53	"ety"	3	1		"der"	"grc"	"ἱστός"	false	kaikki_enwiktionary
+54	"ety"	3	1		"der"	"grc"	"ἥλιος"	false	kaikki_enwiktionary
+55	"ety"	3	1		"der"	"grc"	"αἷμα"	false	kaikki_enwiktionary
+56	"ety"	3	1		"ubor"	"la"	"quasi-"	false	kaikki_enwiktionary
+57	"ety"	3	1		"bor"	"nds-de"	"Knagge"	false	kaikki_enwiktionary
+58	"ety"	3	1		"der"	"grc"	"μετα-"	false	kaikki_enwiktionary
+60	"ety"	3	1		"bor"	"en"	"Alfred"	false	kaikki_enwiktionary
+60	"ety"	3	2	1	"uder"	"ang"	"Ælfræd"	false	kaikki_enwiktionary
+61	"ety"	3	1		"lbor"	"la"	"memorandum"	false	kaikki_enwiktionary
+63	"ety"	3	1		"ubor"	"en"	"asap"	false	kaikki_enwiktionary
+64	"ety"	3	1		"ubor"	"en"	"comeback"	false	kaikki_enwiktionary
+65	"ety"	3	1		"lbor"	"la"	"Amanda"	false	kaikki_enwiktionary
+67	"ety"	3	1		"ubor"	"en"	"blurb"	false	kaikki_enwiktionary
+69	"ety"	3	1		"ubor"	"fr"	"tête-à-tête"	false	kaikki_enwiktionary
+70	"ety"	3	1		"lbor"	"la-lat"	"Diāna"	false	kaikki_enwiktionary
+71	"ety"	3	1		"lbor"	"grc"	"παρα-"	false	kaikki_enwiktionary
+72	"ety"	3	1		"clipping"		"Adrianna"	false	kaikki_enwiktionary
+74	"ety"	3	1		"bor"	"es"	"Blanca"	false	kaikki_enwiktionary
+75	"ety"	3	1		"ubor"	"en"	"Hamlet"	false	kaikki_enwiktionary
+76	"ety"	3	1		"bf"		"tatarak"	false	kaikki_enwiktionary
+79	"ety"	3	1		"inh"	"sla-pro"	"*mъnojǫ"	false	kaikki_enwiktionary
+81	"ety"	3	1		"inh"	"sla-pro"	"*namъ"	false	kaikki_enwiktionary
+82	"ety"	3	1		"bor"	"en"	"props"	false	kaikki_enwiktionary
+83	"ety"	3	1		"inh"	"sla-pro"	"*Litъva"	false	kaikki_enwiktionary
+84	"ety"	3	1		"inh"	"sla-pro"	"*plěskъ"	false	kaikki_enwiktionary
+86	"ety"	3	1		"bor"	"fr"	"passe"	false	kaikki_enwiktionary
+88	"ety"	3	1		"lbor"	"la"	"prō-"	false	kaikki_enwiktionary
+89	"ety"	3	1		"bor"	"ru"	"ги́ря"	false	kaikki_enwiktionary
+89	"ety"	3	2	1	"uder"	"orv"	"гыря"	false	kaikki_enwiktionary
+90	"ety"	3	1		"bor"	"en"	"linoleum"	false	kaikki_enwiktionary
+91	"ety"	3	1		"bor"	"fr"	"galimatias"	false	kaikki_enwiktionary
+92	"ety"	3	1		"bor"	"de"	"Offerte"	false	kaikki_enwiktionary
+94	"ety"	3	1		"lbor"	"grc"	"ὑδρο-"	false	kaikki_enwiktionary
+95	"ety"	3	1		"der"	"la"	"post"	false	kaikki_enwiktionary
+96	"ety"	3	1		"der"	"grc"	"μαγνῆτις"	false	kaikki_enwiktionary
+98	"ety"	3	1		"lbor"	"la"	"Martha"	false	kaikki_enwiktionary
+99	"ety"	3	1		"clipping"		"bardzo"	false	kaikki_enwiktionary
+100	"ety"	3	1		"clipping"		"Mirosława"	false	kaikki_enwiktionary
+101	"ety"	3	1		"inh"	"zlw-opl"	"jako"	false	kaikki_enwiktionary
+102	"ety"	3	1		"clipping"		"na razie"	false	kaikki_enwiktionary
+103	"ety"	3	1		"bf"		"burka"	false	kaikki_enwiktionary
+104	"ety"	3	1		"deverbal"		"kapować"	false	kaikki_enwiktionary
+105	"ety"	3	1		"clipping"		"klapa"	false	kaikki_enwiktionary
+106	"ety"	3	1		"clipping"		"maksimum"	false	kaikki_enwiktionary
+109	"ety"	3	1		"lbor"	"la"	"fātum"	false	kaikki_enwiktionary
+111	"ety"	3	1		"inh"	"sla-pro"	"*nami"	false	kaikki_enwiktionary
+114	"ety"	3	1		"der"	"grc"	"πᾰν-"	false	kaikki_enwiktionary
+115	"ety"	3	1		"bf"		"liszka"	false	kaikki_enwiktionary
+116	"ety"	3	1		"inh"	"sla-pro"	"*vami"	false	kaikki_enwiktionary
+117	"ety"	3	1		"bor"	"la-lat"	"syntagma"	false	kaikki_enwiktionary
+117	"ety"	3	2	1	"bor"	"grc"	"σύνταγμα"	false	kaikki_enwiktionary
+118	"ety"	3	1		"bor"	"de"	"Fahne"	false	kaikki_enwiktionary
+120	"ety"	3	1		"bor"	"en"	"Pamela"	false	kaikki_enwiktionary
+122	"ety"	3	1		"inh"	"sla-pro"	"*doma"	false	kaikki_enwiktionary
+123	"ety"	3	1		"ubor"	"la"	"explicite"	false	kaikki_enwiktionary
+124	"ety"	3	1		"deverbal"		"ratować"	false	kaikki_enwiktionary
+125	"ety"	3	1		"lbor"	"la"	"Renāta"	false	kaikki_enwiktionary
+127	"ety"	3	1		"der"	"grc"	"ἅλς"	false	kaikki_enwiktionary
+128	"ety"	3	1		"lbor"	"la-lat"	"defloratio"	false	kaikki_enwiktionary
+133	"ety"	3	1		"lbor"	"grc"	"ὡροσκόπος"	false	kaikki_enwiktionary
+134	"ety"	3	1		"inh"	"zlw-opl"	"skot"	false	kaikki_enwiktionary
+135	"ety"	3	1		"ubor"	"en"	"fifty-fifty"	false	kaikki_enwiktionary
+138	"ety"	3	1		"der"	"grc"	"ὅλος"	false	kaikki_enwiktionary
+139	"ety"	3	1		"bor"	"de"	"Ida"	false	kaikki_enwiktionary
+143	"ety"	3	1		"lbor"	"grc"	"παράγραμμα"	false	kaikki_enwiktionary
+144	"ety"	3	1		"bor"	"it"	"zecchino"	false	kaikki_enwiktionary
+145	"ety"	3	1		"ubor"	"la"	"implicite"	false	kaikki_enwiktionary
+153	"ety"	3	1		"lbor"	"la"	"lū̆xus"	false	kaikki_enwiktionary
+154	"ety"	3	1		"bor"	"it"	"replica"	false	kaikki_enwiktionary
+154	"ety"	3	2	1	"uder"	"la-med"	"replica"	false	kaikki_enwiktionary
+155	"ety"	3	1		"der"	"grc"	"ὤν"	false	kaikki_enwiktionary
+157	"ety"	3	1		"bor"	"en"	"tiptop"	false	kaikki_enwiktionary
+158	"ety"	3	1		"der"	"grc"	"τοπογραφία"	false	kaikki_enwiktionary
+159	"ety"	3	1		"der"	"grc"	"ἁπλόος"	false	kaikki_enwiktionary
+161	"ety"	3	1		"bor"	"fr"	"Nicole"	false	kaikki_enwiktionary
+163	"ety"	3	1		"bor"	"de"	"Brecheisen"	false	kaikki_enwiktionary
+166	"ety"	3	1		"bor"	"fr"	"époque"	false	kaikki_enwiktionary
+166	"ety"	3	2	1	"uder"	"la-med"	"epocha"	false	kaikki_enwiktionary
+168	"ety"	3	1		"bf"		"spokojnie"	false	kaikki_enwiktionary
+169	"ety"	3	1		"bor"	"en"	"fuck"	false	kaikki_enwiktionary
+171	"ety"	3	1		"der"	"la"	"angelica"	false	kaikki_enwiktionary
+172	"ety"	3	1		"inh"	"sla-pro"	"*Bogъdanъ"	false	kaikki_enwiktionary
+176	"ety"	3	1		"bor"	"fr"	"Céline"	false	kaikki_enwiktionary
+176	"ety"	3	2	1	"uder"	"la"	"Caelīna, Coelīna"	false	kaikki_enwiktionary
+177	"ety"	3	1		"lbor"	"la"	"ērudītiō"	false	kaikki_enwiktionary
+178	"ety"	3	1		"ubor"	"la"	"stricte"	false	kaikki_enwiktionary
+179	"ety"	3	1		"bor"	"it"	"macchia"	false	kaikki_enwiktionary
+181	"ety"	3	1		"inh"	"zlw-opl"	"byście"	false	kaikki_enwiktionary
+182	"ety"	3	1		"inh"	"zlw-opl"	"trocha"	false	kaikki_enwiktionary
+190	"ety"	3	1		"inh"	"sla-pro"	"*dělo"	false	kaikki_enwiktionary
+191	"ety"	3	1		"lbor"	"la"	"Marcellina"	false	kaikki_enwiktionary
+195	"ety"	3	1		"clipping"		"Klemens"	false	kaikki_enwiktionary
+196	"ety"	3	1		"bor"	"de"	"Kiepe"	false	kaikki_enwiktionary
+200	"ety"	3	1		"deverbal"		"dbać"	false	kaikki_enwiktionary
+204	"ety"	3	1		"bor"	"it"	"fumarola"	false	kaikki_enwiktionary
+205	"ety"	3	1		"bf"		"ściemniać"	false	kaikki_enwiktionary
+208	"ety"	3	1		"der"	"la"	"edictum"	false	kaikki_enwiktionary
+210	"ety"	3	1		"inh"	"zlw-opl"	"rozmiar"	false	kaikki_enwiktionary
+210	"ety"	3	2	1	"der"	"sla-pro"	"*orzměrъ"	false	kaikki_enwiktionary
+211	"ety"	3	1		"deverbal"		"rozkazać"	false	kaikki_enwiktionary
+212	"ety"	3	1		"inh"	"sla-pro"	"*klęčati"	false	kaikki_enwiktionary
+213	"ety"	3	1		"inh"	"zlw-opl"	"trochę"	false	kaikki_enwiktionary
+214	"ety"	3	1		"bor"	"ru"	"тайга́"	false	kaikki_enwiktionary
+219	"ety"	3	1		"lbor"	"la"	"notā bene"	false	kaikki_enwiktionary
+222	"ety"	3	1		"der"	"grc"	"λόγος"	false	kaikki_enwiktionary
+224	"ety"	3	1		"lbor"	"la"	"Eulalia"	false	kaikki_enwiktionary
+224	"ety"	3	2	1	"uder"	"grc"	"Εὐλαλία"	false	kaikki_enwiktionary
+227	"ety"	3	1		"lbor"	"la"	"continuum"	false	kaikki_enwiktionary
+228	"ety"	3	1		"inh"	"sla-pro"	"*opakъ"	false	kaikki_enwiktionary
+229	"ety"	3	1		"bor"	"de"	"Samum"	false	kaikki_enwiktionary
+229	"ety"	3	2	1	"uder"	"ar"	"سَمُوم"	false	kaikki_enwiktionary
+234	"ety"	3	1		"bor"	"fr"	"Yvonne"	false	kaikki_enwiktionary
+235	"ety"	3	1		"deverbal"		"zaradzić"	false	kaikki_enwiktionary
+236	"ety"	3	1		"bor"	"fr"	"contexte"	false	kaikki_enwiktionary
+241	"ety"	3	1		"lbor"	"la"	"Rāphāēl"	false	kaikki_enwiktionary
+242	"ety"	3	1		"der"	"grc"	"αἷμα"	false	kaikki_enwiktionary
+243	"ety"	3	1		"lbor"	"grc"	"Θεοκλεία"	false	kaikki_enwiktionary
+250	"ety"	3	1		"ubor"	"fr"	"gyro-"	false	kaikki_enwiktionary
+251	"ety"	3	1		"der"	"grc"	"γλῶττα"	false	kaikki_enwiktionary
+256	"ety"	3	1		"deverbal"		"donosić"	false	kaikki_enwiktionary
+257	"ety"	3	1		"der"	"grc"	"ὄρνις"	false	kaikki_enwiktionary
+258	"ety"	3	1		"der"	"grc"	"ὄρος"	false	kaikki_enwiktionary
+259	"ety"	3	1		"lbor"	"la"	"impulsus"	false	kaikki_enwiktionary
+261	"ety"	3	1		"bor"	"ga"	"Brighid"	false	kaikki_enwiktionary
+262	"ety"	3	1		"der"	"grc"	"στενός"	false	kaikki_enwiktionary
+264	"ety"	3	1		"der"	"grc"	"καρδία"	false	kaikki_enwiktionary
+265	"ety"	3	1		"bor"	"fr"	"refrain"	false	kaikki_enwiktionary
+266	"ety"	3	1		"der"	"grc"	"ὅμοιος"	false	kaikki_enwiktionary
+270	"ety"	3	1		"lbor"	"la"	"excessus"	false	kaikki_enwiktionary
+271	"ety"	3	1		"lbor"	"la"	"multum"	false	kaikki_enwiktionary
+274	"ety"	3	1		"lbor"	"la"	"maximum"	false	kaikki_enwiktionary
+276	"ety"	3	1		"lbor"	"la"	"petītiō"	false	kaikki_enwiktionary
+277	"ety"	3	1		"lbor"	"la-lat"	"innovātiō"	false	kaikki_enwiktionary
+281	"ety"	3	1		"inh"	"sla-pro"	"*vъz dľ̥žь"	false	kaikki_enwiktionary
+282	"ety"	3	1		"lbor"	"la"	"hierarchia"	false	kaikki_enwiktionary
+283	"ety"	3	1		"deverbal"		"drygać"	false	kaikki_enwiktionary
+284	"ety"	3	1		"der"	"la"	"lapidarius"	false	kaikki_enwiktionary
+285	"ety"	3	1		"der"	"grc"	"ὕλη"	false	kaikki_enwiktionary
+288	"ety"	3	1		"der"	"grc"	"μύκης"	false	kaikki_enwiktionary
+296	"ety"	3	1		"bor"	"fr"	"longe"	false	kaikki_enwiktionary
+298	"ety"	3	1		"deverbal"		"fukać"	false	kaikki_enwiktionary
+299	"ety"	3	1		"lbor"	"la"	"portiō"	false	kaikki_enwiktionary
+317	"ety"	3	1		"inh"	"sla-pro"	"*sobojǫ"	false	kaikki_enwiktionary
+321	"ety"	3	1		"inh"	"zlw-opl"	"starzy"	false	kaikki_enwiktionary
+321	"ety"	3	2	1	"inh"	"sla-pro"	"*stari"	false	kaikki_enwiktionary
+325	"ety"	3	1		"deverbal"		"sprzedać"	false	kaikki_enwiktionary
+409	"ety"	3	1		"bf"		"semantyka"	false	kaikki_enwiktionary
+434	"ety"	3	1		"der"	"la"	"patrōnātus"	false	kaikki_enwiktionary
+435	"ety"	3	1		"inh"	"sla-pro"	"*tobojǫ"	false	kaikki_enwiktionary
+436	"ety"	3	1		"bor"	"fr"	"classification"	false	kaikki_enwiktionary
+440	"ety"	3	1		"bor"	"fr"	"gaffe"	false	kaikki_enwiktionary
+444	"ety"	3	1		"bor"	"en"	"nonillion"	false	kaikki_enwiktionary
+449	"ety"	3	1		"bor"	"fr"	"réception"	false	kaikki_enwiktionary
+450	"ety"	3	1		"bor"	"fr"	"Charlotte"	false	kaikki_enwiktionary
+453	"ety"	3	1		"deverbal"		"smarkać"	false	kaikki_enwiktionary
+455	"ety"	3	1		"bor"	"de"	"Vorfotzel"	false	kaikki_enwiktionary
+456	"ety"	3	1		"bor"	"de"	"Verschalung"	false	kaikki_enwiktionary
+460	"ety"	3	1		"calque"	"fr"	"fait accompli"	false	kaikki_enwiktionary
+467	"ety"	3	1		"inh"	"sla-pro"	"*avь"	false	kaikki_enwiktionary
+468	"ety"	3	1		"inh"	"zlw-opl"	"świrbieć"	false	kaikki_enwiktionary
+470	"ety"	3	1		"inh"	"sla-pro"	"*vila"	false	kaikki_enwiktionary
+471	"ety"	2	1				"galop"	false	kaikki_enwiktionary
+472	"ety"	2	1				"galop"	false	kaikki_enwiktionary
+473	"ety"	3	1		"calque"	"de"	"Konzentrationslager"	false	kaikki_enwiktionary
+474	"ety"	3	1		"lbor"	"la"	"scopulus"	false	kaikki_enwiktionary
+474	"ety"	3	2	1	"uder"	"grc"	"σκόπελος"	false	kaikki_enwiktionary
+475	"ety"	3	1		"deverbal"		"zjebać"	false	kaikki_enwiktionary
+477	"ety"	3	1		"bor"	"ru"	"хлам"	false	kaikki_enwiktionary
+478	"ety"	3	1		"deverbal"		"rypać"	false	kaikki_enwiktionary
+481	"ety"	3	1		"bor"	"fr"	"roulette"	false	kaikki_enwiktionary
+484	"ety"	3	1		"calque"	"de"	"da liegt der Hund begraben"	false	kaikki_enwiktionary
+486	"ety"	3	1		"deverbal"		"podstąpić"	false	kaikki_enwiktionary
+487	"ety"	3	1		"deverbal"		"udręczyć"	false	kaikki_enwiktionary
+492	"ety"	3	1		"inh"	"zlw-opl"	"postradać"	false	kaikki_enwiktionary
+492	"ety"	3	2	1	"af"	"zlw-opl"	"po-"	false	kaikki_enwiktionary
+492	"ety"	3	3	1	"af"		"stradać"	false	kaikki_enwiktionary
+496	"ety"	2	1				"dół"	false	kaikki_enwiktionary
+498	"ety"	3	1		"lbor"	"la"	"co-"	false	kaikki_enwiktionary
+507	"ety"	3	1		"lbor"	"la"	"victōria"	false	kaikki_enwiktionary
+511	"ety"	3	1		"lbor"	"la"	"Balbina"	false	kaikki_enwiktionary
+512	"ety"	3	1		"clipping"		"Izabela"	false	kaikki_enwiktionary
+515	"ety"	3	1		"inh"	"sla-pro"	"*-ťi"	false	kaikki_enwiktionary
+518	"etymon"	3	1		"inh"	"zlw-opl"	"tajać"	false	kaikki_enwiktionary
+518	"etymon"	3	2	1	"inh"	"sla-pro"	"*tajati"	false	kaikki_enwiktionary
+519	"ety"	3	1		"der"	"grc"	"μέλος"	false	kaikki_enwiktionary
+521	"ety"	3	1		"bor"	"fr"	"hélice"	false	kaikki_enwiktionary
+522	"ety"	2	1				"ciężarny"	false	kaikki_enwiktionary
+523	"ety"	3	1		"inh"	"zlw-opl"	"facylet"	false	kaikki_enwiktionary
+526	"ety"	3	1		"inh"	"sla-pro"	"*drevľe"	false	kaikki_enwiktionary
+531	"ety"	3	1		"inh"	"sla-pro"	"*slęčati"	false	kaikki_enwiktionary
+534	"ety"	3	1		"inh"	"sla-pro"	"*lъkati"	false	kaikki_enwiktionary
+547	"ety"	3	1		"deverbal"		"wtopić"	false	kaikki_enwiktionary
+624	"ety"	3	1		"inh"	"zlw-opl"	"Brzykczy"	false	kaikki_enwiktionary
+624	"ety"	3	2	1	"bor"	"la"	"Brictius"	false	kaikki_enwiktionary
+679	"etymon"	3	1		"bor"	"ru"	"устро́йство"	false	kaikki_enwiktionary
+682	"ety"	3	1		"clipping"		"Jeremiasz"	false	kaikki_enwiktionary
+705	"ety"	3	1		"der"	"zlw-opl"	"staciwa"	false	kaikki_enwiktionary
+811	"ety"	3	1		"der"	"grc"	"ἑξα-"	false	kaikki_enwiktionary
+812	"ety"	3	1		"lbor"	"la"	"Mātrōna"	false	kaikki_enwiktionary
+858	"ety"	2	1				"gość"	false	kaikki_enwiktionary
+859	"ety"	2	1				"gość"	false	kaikki_enwiktionary
+941	"ety"	3	1		"deverbal"		"jadać"	false	kaikki_enwiktionary
+960	"ety"	3	1		"deverbal"		"utracić"	false	kaikki_enwiktionary
+961	"etymon"	3	1		"inh"	"zlw-opl"	"postaw"	false	kaikki_enwiktionary
+961	"etymon"	3	2	1	"bor"	"zlw-ocs"	"postav"	false	kaikki_enwiktionary
+962	"ety"	3	1		"inh"	"sla-pro"	"*telъkъ"	false	kaikki_enwiktionary
+979	"ety"	3	1		"deverbal"		"połyskać"	false	kaikki_enwiktionary
+988	"ety"	3	1		"inh"	"sla-pro"	"*lęgъ"	false	kaikki_enwiktionary
+1065	"ety"	3	1		"lbor"	"la"	"Lucīna"	false	kaikki_enwiktionary
+1070	"ety"	3	1		"deverbal"		"użalić"	false	kaikki_enwiktionary
+1073	"ety"	3	1		"bor"	"de"	"Hildegard"	false	kaikki_enwiktionary
+1074	"etymon"	3	1		"bor"	"de"	"Kunigunde"	false	kaikki_enwiktionary
+1076	"ety"	3	1		"lbor"	"la"	"Rēmigius"	false	kaikki_enwiktionary
+1077	"ety"	3	1		"lbor"	"la"	"Claudius"	false	kaikki_enwiktionary
+1087	"ety"	3	1		"inh"	"sla-pro"	"*praščurъ"	false	kaikki_enwiktionary
+1091	"ety"	3	1		"lbor"	"la"	"servus"	false	kaikki_enwiktionary
+1095	"ety"	3	1		"bor"	"fr"	"réprimande"	false	kaikki_enwiktionary
+1101	"ety"	3	1		"deverbal"		"roztoczyć"	false	kaikki_enwiktionary
+1104	"ety"	3	1		"deverbal"		"zbijać"	false	kaikki_enwiktionary
+1106	"ety"	3	1		"bor"	"it"	"mancamento"	false	kaikki_enwiktionary
+1116	"ety"	3	1		"deverbal"		"przyczepić"	false	kaikki_enwiktionary
+1117	"ety"	3	1		"deverbal"		"przyczepić"	false	kaikki_enwiktionary
+1119	"ety"	3	1		"deverbal"		"bryzgać"	false	kaikki_enwiktionary
+1121	"ety"	3	1		"deverbal"		"wyzłocić"	false	kaikki_enwiktionary
+1126	"ety"	3	1		"deverbal"		"wybrykać"	false	kaikki_enwiktionary
+1137	"ety"	3	1		"bor"	"hu"	"Jáki"	false	kaikki_enwiktionary
+1140	"ety"	3	1		"lbor"	"la"	"assūmptus"	false	kaikki_enwiktionary
+1141	"ety"	3	1		"bor"	"en"	"volley"	false	kaikki_enwiktionary
+1141	"ety"	3	2	1	"uder"	"frm"	"volée"	false	kaikki_enwiktionary
+1141	"ety"	3	3	2	"uder"	"la-vul"	"volta"	false	kaikki_enwiktionary
+1141	"ety"	3	4	3	"uder"	"la-lat"	"volātus"	false	kaikki_enwiktionary
+1171	"ety"	3	1		"bor"	"fr"	"facette"	false	kaikki_enwiktionary
+1172	"ety"	3	1		"deverbal"		"gruchać"	false	kaikki_enwiktionary
+1174	"ety"	3	1		"clipping"		"kedyz"	false	kaikki_enwiktionary
+1180	"ety"	3	1		"lbor"	"la"	"imperātīvus"	false	kaikki_enwiktionary
+1182	"ety"	3	1		"inh"	"sla-pro"	"*ovъ"	false	kaikki_enwiktionary
+1213	"ety"	3	1		"inh"	"zlw-opl"	"świtanie"	false	kaikki_enwiktionary
+1213	"ety"	3	2	1	"inh"	"sla-pro"	"*svitanьje"	false	kaikki_enwiktionary
+1215	"ety"	2	1				"swat"	false	kaikki_enwiktionary
+1216	"ety"	3	1		"der"	"fr"	"escapade"	false	kaikki_enwiktionary
+1216	"ety"	3	2	1	"uder"	"es"	"escapada"	false	kaikki_enwiktionary
+1221	"ety"	3	1		"deverbal"		"chybotać"	false	kaikki_enwiktionary
+1231	"ety"	3	1		"der"	"grc"	"μανός"	false	kaikki_enwiktionary
+1237	"ety"	2	1				"piechota"	false	kaikki_enwiktionary
+1255	"ety"	2	1				"hulać"	false	kaikki_enwiktionary
+1258	"ety"	3	1		"bor"	"fr"	"événement"	false	kaikki_enwiktionary
+1261	"ety"	3	1		"deverbal"		"obrać"	false	kaikki_enwiktionary
+1263	"ety"	3	1		"clipping"		"Iwona"	false	kaikki_enwiktionary
+1265	"ety"	3	1		"bor"	"en"	"gadget"	false	kaikki_enwiktionary
+1267	"ety"	3	1		"bor"	"fr"	"dégringolade"	false	kaikki_enwiktionary
+1278	"ety"	3	1		"bor"	"de"	"sprechen"	false	kaikki_enwiktionary
+1287	"ety"	3	1		"bor"	"en"	"Malvina"	false	kaikki_enwiktionary
+1287	"ety"	3	2	1	"uder"	"gd"	"Mala-mhìn"	false	kaikki_enwiktionary
+1289	"ety"	3	1		"lbor"	"la"	"commūnālis"	false	kaikki_enwiktionary
+1290	"ety"	3	1		"deverbal"		"odznaczyć"	false	kaikki_enwiktionary
+1291	"ety"	3	1		"bf"		"harówka"	false	kaikki_enwiktionary
+1295	"ety"	3	1		"der"	"grc"	"ἀμφί"	false	kaikki_enwiktionary
+1299	"ety"	3	1		"der"	"grc"	"μυελός"	false	kaikki_enwiktionary
+1301	"ety"	3	1		"bor"	"fr"	"maxime"	false	kaikki_enwiktionary
+1305	"ety"	3	1		"deverbal"		"przydzielić"	false	kaikki_enwiktionary
+1310	"ety"	3	1		"inh"	"sla-pro"	"*dybati"	false	kaikki_enwiktionary
+1311	"ety"	3	1		"lbor"	"la"	"repercussiō"	false	kaikki_enwiktionary
+1316	"ety"	3	1		"bor"	"de"	"Desiderat"	false	kaikki_enwiktionary
+1319	"ety"	3	1		"bor"	"en"	"intensification"	false	kaikki_enwiktionary
+1325	"ety"	3	1		"lbor"	"la"	"impetus"	false	kaikki_enwiktionary
+1329	"ety"	3	1		"inh"	"zlw-opl"	"znienacka"	false	kaikki_enwiktionary
+1333	"ety"	3	1		"deverbal"		"zaczepić"	false	kaikki_enwiktionary
+1334	"ety"	3	1		"deverbal"		"zaczepić"	false	kaikki_enwiktionary
+1338	"ety"	3	1		"calque"	"en"	"digitalization"	false	kaikki_enwiktionary
+1339	"ety"	3	1		"lbor"	"la"	"vice-"	false	kaikki_enwiktionary
+1341	"ety"	3	1		"bor"	"fr"	"volontariat"	false	kaikki_enwiktionary
+1342	"ety"	3	1		"bor"	"en"	"charter"	false	kaikki_enwiktionary
+1345	"ety"	3	1		"bor"	"en"	"reservation"	false	kaikki_enwiktionary
+1345	"ety"	3	2	1	"uder"	"frm"	"reservation"	false	kaikki_enwiktionary
+1345	"ety"	3	3	2	"uder"	"la"	"reservātiō"	false	kaikki_enwiktionary
+1346	"ety"	3	1		"bor"	"ru"	"загво́здка"	false	kaikki_enwiktionary
+1348	"ety"	3	1		"deverbal"		"ogładzić"	false	kaikki_enwiktionary
+1350	"ety"	3	1		"bor"	"de"	"Bruderschaft"	false	kaikki_enwiktionary
+1351	"ety"	3	1		"bor"	"fr"	"candidature"	false	kaikki_enwiktionary
+1352	"ety"	3	1		"lbor"	"la"	"ventilātiō"	false	kaikki_enwiktionary
+1353	"ety"	3	1		"bor"	"de"	"Konsistenz"	false	kaikki_enwiktionary
+1354	"ety"	3	1		"deverbal"		"wypływać"	false	kaikki_enwiktionary
+1355	"ety"	3	1		"lbor"	"la"	"formulārius"	false	kaikki_enwiktionary
+1356	"ety"	3	1		"bor"	"fr"	"initiation"	false	kaikki_enwiktionary
+1356	"ety"	3	2	1	"uder"	"frm"	"initiation"	false	kaikki_enwiktionary
+1356	"ety"	3	3	2	"uder"	"la"	"initiātiō"	false	kaikki_enwiktionary
+1357	"ety"	3	1		"bor"	"fr"	"contemplation"	false	kaikki_enwiktionary
+1357	"ety"	3	2	1	"uder"	"fro"	"contemplation"	false	kaikki_enwiktionary
+1357	"ety"	3	3	2	"uder"	"la"	"contemplātiō"	false	kaikki_enwiktionary
+1358	"ety"	3	1		"bor"	"fr"	"décadence"	false	kaikki_enwiktionary
+1358	"ety"	3	2	1	"uder"	"la-med"	"decadentia"	false	kaikki_enwiktionary
+1360	"ety"	3	1		"lbor"	"la"	"ūsūrpātiō"	false	kaikki_enwiktionary
+1362	"ety"	3	1		"lbor"	"la"	"authenticus"	false	kaikki_enwiktionary
+1363	"ety"	3	1		"deverbal"		"podmienić"	false	kaikki_enwiktionary
+1365	"ety"	3	1		"deverbal"		"zwidzieć"	false	kaikki_enwiktionary
+1366	"ety"	3	1		"bor"	"fr"	"hallucination"	false	kaikki_enwiktionary
+1368	"ety"	3	1		"deverbal"		"oddalić"	false	kaikki_enwiktionary
+1369	"ety"	3	1		"deverbal"		"oddalić"	false	kaikki_enwiktionary
+1370	"ety"	3	1		"deverbal"		"rozstawić"	false	kaikki_enwiktionary
+1371	"ety"	3	1		"bor"	"fr"	"localisation"	false	kaikki_enwiktionary
+1372	"ety"	3	1		"bor"	"fr"	"confédération"	false	kaikki_enwiktionary
+1372	"ety"	3	2	1	"uder"	"la-lat"	"confoederātiō"	false	kaikki_enwiktionary
+1375	"ety"	3	1		"deverbal"		"przewinić"	false	kaikki_enwiktionary
+1376	"ety"	3	1		"bor"	"de"	"Ersatz"	false	kaikki_enwiktionary
+1377	"ety"	3	1		"ellipsis"		"gitara akustyczna"	false	kaikki_enwiktionary
+1378	"ety"	3	1		"deverbal"		"wytyczyć"	false	kaikki_enwiktionary
+1379	"ety"	3	1		"bor"	"fr"	"disproportion"	false	kaikki_enwiktionary
+1380	"ety"	3	1		"lbor"	"la"	"obiectiō"	false	kaikki_enwiktionary
+1381	"ety"	3	1		"bor"	"fr"	"pathéphone"	false	kaikki_enwiktionary
+1382	"ety"	3	1		"deverbal"		"osiągać"	false	kaikki_enwiktionary
+1384	"ety"	3	1		"bor"	"de"	"Wucht"	false	kaikki_enwiktionary
+1401	"ety"	3	1		"deverbal"		"wyłożyć"	false	kaikki_enwiktionary
+1409	"ety"	3	1		"lbor"	"la"	"regulamen"	false	kaikki_enwiktionary
+1433	"ety"	3	1		"deverbal"		"zamienić"	false	kaikki_enwiktionary
+1434	"ety"	3	1		"inh"	"sla-pro"	"*xytati"	false	kaikki_enwiktionary
+1437	"ety"	3	1		"deverbal"		"rozpierdolić"	false	kaikki_enwiktionary
+1445	"ety"	3	1		"deverbal"		"paćkać"	false	kaikki_enwiktionary
+1449	"ety"	3	1		"deverbal"		"ostrzelać"	false	kaikki_enwiktionary
+1453	"ety"	3	1		"bor"	"de"	"Schluss"	false	kaikki_enwiktionary
+1454	"ety"	3	1		"calque"	"ru"	"пока́ что"	false	kaikki_enwiktionary
+1455	"ety"	3	1		"inh"	"sla-pro"	"*starějь"	false	kaikki_enwiktionary
+1483	"ety"	3	1		"bor"	"fr"	"douceur"	false	kaikki_enwiktionary
+1490	"ety"	3	1		"bf"		"wtyczka"	false	kaikki_enwiktionary
+1501	"ety"	3	1		"deverbal"		"odpryskać"	false	kaikki_enwiktionary
+1502	"ety"	3	1		"deverbal"		"rozpryskać"	false	kaikki_enwiktionary
+1505	"ety"	3	1		"deverbal"		"rozbryzgać"	false	kaikki_enwiktionary
+1510	"ety"	3	1		"lbor"	"la"	"māchinātiō"	false	kaikki_enwiktionary
+1519	"ety"	3	1		"inh"	"sla-pro"	"*ovъde"	false	kaikki_enwiktionary
+1532	"ety"	3	1		"bor"	"uk"	"на поги́бель"	false	kaikki_enwiktionary
+1534	"ety"	3	1		"lbor"	"la"	"ūniversālis"	false	kaikki_enwiktionary
+1537	"ety"	3	1		"deverbal"		"nasłuchać"	false	kaikki_enwiktionary
+1541	"ety"	3	1		"inh"	"sla-pro"	"*pьlgati"	false	kaikki_enwiktionary
+1543	"etymon"	3	1		"bor"	"fr"	"coïncidence"	false	kaikki_enwiktionary
+1544	"ety"	3	1		"inh"	"zlw-opl"	"mudzić"	false	kaikki_enwiktionary
+1545	"ety"	3	1		"lbor"	"la"	"Lucilla"	false	kaikki_enwiktionary
+1546	"ety"	3	1		"deverbal"		"podkopać"	false	kaikki_enwiktionary
+1547	"ety"	3	1		"bor"	"en"	"Jessica"	false	kaikki_enwiktionary
+1548	"ety"	3	1		"lbor"	"la"	"Rosalia"	false	kaikki_enwiktionary
+1550	"ety"	3	1		"deverbal"		"odbić"	false	kaikki_enwiktionary
+1552	"ety"	3	1		"bor"	"de"	"Kausche"	false	kaikki_enwiktionary
+1555	"ety"	3	1		"lbor"	"la"	"connexiō"	false	kaikki_enwiktionary
+1558	"ety"	3	1		"inh"	"sla-pro"	"*zèmь"	false	kaikki_enwiktionary
+1560	"etymon"	3	1		"inh"	"zlw-opl"	"alboż"	false	kaikki_enwiktionary
+1561	"etymon"	3	1		"inh"	"zlw-opl"	"alboż"	false	kaikki_enwiktionary
+1566	"ety"	3	1		"bor"	"de"	"Lineal"	false	kaikki_enwiktionary
+1568	"ety"	3	1		"der"	"grc"	"ξένος"	false	kaikki_enwiktionary
+1569	"ety"	3	1		"bor"	"grc"	"ὀξύς"	false	kaikki_enwiktionary
+1570	"ety"	3	1		"der"	"la"	"cortex"	false	kaikki_enwiktionary
+1572	"ety"	3	1		"der"	"grc"	"ἴσος"	false	kaikki_enwiktionary
+1575	"ety"	3	1		"der"	"grc"	"γάλα"	false	kaikki_enwiktionary
+1576	"ety"	3	1		"der"	"grc"	"γυναικός"	false	kaikki_enwiktionary
+1577	"ety"	3	1		"bor"	"fr"	"gyro-"	false	kaikki_enwiktionary
+1578	"ety"	3	1		"der"	"grc"	"γλυκύς"	false	kaikki_enwiktionary
+1579	"ety"	3	1		"der"	"grc"	"γλῶσσᾰ"	false	kaikki_enwiktionary
+1580	"ety"	3	1		"der"	"la"	"granulum"	false	kaikki_enwiktionary
+1581	"ety"	3	1		"der"	"grc"	"ἅλς"	false	kaikki_enwiktionary
+1582	"ety"	3	1		"der"	"grc"	"ἑξα-"	false	kaikki_enwiktionary
+1583	"ety"	3	1		"der"	"grc"	"ὑγρός"	false	kaikki_enwiktionary
+1584	"ety"	3	1		"der"	"grc"	"ὕλη"	false	kaikki_enwiktionary
+1585	"ety"	3	1		"der"	"grc"	"ὕψος"	false	kaikki_enwiktionary
+1586	"ety"	3	1		"bor"	"fr"	"gravure"	false	kaikki_enwiktionary
+1588	"ety"	3	1		"lbor"	"la"	"appendix"	false	kaikki_enwiktionary
+1590	"ety"	3	1		"bor"	"ru"	"опя́ть"	false	kaikki_enwiktionary
+1591	"ety"	3	1		"bor"	"ru"	"вы́говор"	false	kaikki_enwiktionary
+1592	"ety"	3	1		"bor"	"fr"	"connétable"	false	kaikki_enwiktionary
+1597	"ety"	3	1		"bor"	"fr"	"ordonnance"	false	kaikki_enwiktionary
+1598	"ety"	3	1		"der"	"grc"	"σκληρός"	false	kaikki_enwiktionary
+1600	"ety"	3	1		"deverbal"		"wychwycić"	false	kaikki_enwiktionary
+1603	"ety"	3	1		"deverbal"		"przestrzelić"	false	kaikki_enwiktionary
+1604	"ety"	3	1		"bor"	"ru"	"наоборо́т"	false	kaikki_enwiktionary
+1605	"ety"	3	1		"deverbal"		"prześwitywać"	false	kaikki_enwiktionary
+1606	"ety"	3	1		"bor"	"fr"	"avanie"	false	kaikki_enwiktionary
+1622	"ety"	3	1		"bor"	"ru"	"башка́"	false	kaikki_enwiktionary
+1631	"ety"	3	1		"ubor"	"de"	"Zwischenruf"	false	kaikki_enwiktionary
+1632	"ety"	3	1		"inh"	"sla-pro"	"*po ty"	false	kaikki_enwiktionary
+1637	"ety"	3	1		"bor"	"de"	"Bügel"	false	kaikki_enwiktionary
+1637	"ety"	3	2	1	"uder"	"gmh"	"bügele"	false	kaikki_enwiktionary
+1641	"ety"	3	1		"der"	"grc"	"μύκης"	false	kaikki_enwiktionary
+1643	"ety"	3	1		"lbor"	"la"	"Sibylla"	false	kaikki_enwiktionary
+1657	"etymon"	3	1		"inh"	"zlw-opl"	"aboć"	false	kaikki_enwiktionary
+1658	"etymon"	3	1		"inh"	"zlw-opl"	"aliż"	false	kaikki_enwiktionary
+1660	"ety"	3	1		"lbor"	"la"	"haesitātiō"	false	kaikki_enwiktionary
+1661	"ety"	3	1		"lbor"	"la"	"Praxedis"	false	kaikki_enwiktionary
+1661	"ety"	3	2	1	"uder"	"grc"	"πρᾶξις"	false	kaikki_enwiktionary
+1662	"ety"	3	1		"lbor"	"grc"	"Παρασκευή"	false	kaikki_enwiktionary
+1664	"ety"	3	1		"inh"	"sla-pro"	"*sъklepiti"	false	kaikki_enwiktionary
+1666	"ety"	3	1		"bor"	"ro"	"furda"	false	kaikki_enwiktionary
+1669	"ety"	3	1		"clipping"		"bezgluten"	false	kaikki_enwiktionary
+1670	"ety"	3	1		"lbor"	"la"	"discrepantia"	false	kaikki_enwiktionary
+1672	"ety"	3	1		"inh"	"zlw-opl"	"snadź"	false	kaikki_enwiktionary
+1672	"ety"	3	2	1	"inh"	"sla-pro"	"*snadь"	false	kaikki_enwiktionary
+1707	"ety"	3	1		"bor"	"ota"	"یرلیغ"	false	kaikki_enwiktionary
+1707	"ety"	3	2	1	"uder"	"xng"	"-"	false	kaikki_enwiktionary
+1716	"ety"	3	1		"bor"	"en"	"simulacrum"	false	kaikki_enwiktionary
+1724	"ety"	3	1		"bor"	"it"	"Zita"	false	kaikki_enwiktionary
+1736	"ety"	3	1		"deverbal"		"wynosić"	false	kaikki_enwiktionary
+1773	"ety"	3	1		"lbor"	"la"	"Eurydicē"	false	kaikki_enwiktionary
+1776	"ety"	3	1		"inh"	"zlw-opl"	"wżdy"	false	kaikki_enwiktionary
+1777	"ety"	3	1		"bor"	"uk"	"Януко́вич"	false	kaikki_enwiktionary
+1778	"ety"	3	1		"bor"	"uk"	"Кравчу́к"	false	kaikki_enwiktionary
+1795	"ety"	3	1		"bor"	"gml"	"mink"	false	kaikki_enwiktionary
+1795	"ety"	3	2	1	"uder"	"osx"	"mink//menk"	false	kaikki_enwiktionary
+1804	"ety"	3	1		"bor"	"ru"	"перепа́лка"	false	kaikki_enwiktionary
+1826	"ety"	3	1		"bor"	"ru"	"панталы́к"	false	kaikki_enwiktionary
+1827	"ety"	3	1		"lbor"	"la"	"Theodosia"	false	kaikki_enwiktionary
+1828	"ety"	3	1		"deverbal"		"szydzić"	false	kaikki_enwiktionary
+1848	"ety"	3	1		"lbor"	"la-med"	"Clarissa"	false	kaikki_enwiktionary
+1869	"ety"	3	1		"bor"	"uk"	"ди́ба"	false	kaikki_enwiktionary
+1870	"ety"	3	1		"bor"	"de"	"Glocke"	false	kaikki_enwiktionary
+1871	"ety"	3	1		"bor"	"fr"	"bombage"	false	kaikki_enwiktionary
+1875	"ety"	3	1		"bor"	"uk"	"лева́да"	false	kaikki_enwiktionary
+1877	"ety"	3	1		"lbor"	"la"	"īnsultātiō"	false	kaikki_enwiktionary
+1878	"ety"	3	1		"inh"	"zlw-opl"	"bezlisz"	false	kaikki_enwiktionary
+1886	"ety"	3	1		"clipping"		"Franciszek"	false	kaikki_enwiktionary
+1887	"ety"	3	1		"clipping"		"Łukasz"	false	kaikki_enwiktionary
+1888	"ety"	3	1		"ellipsis"		"w obrosę"	false	kaikki_enwiktionary
+1892	"ety"	3	1		"lbor"	"la"	"Nepomucenus"	false	kaikki_enwiktionary
+1894	"ety"	3	1		"clipping"		"Julianna"	false	kaikki_enwiktionary
+1896	"ety"	3	1		"clipping"		"Wichtora"	false	kaikki_enwiktionary
+1902	"ety"	3	1		"bor"	"de"	"stramm"	false	kaikki_enwiktionary
+1903	"ety"	3	1		"bor"	"de"	"stramm"	false	kaikki_enwiktionary
+1906	"ety"	3	1		"clipping"		"znowyk//znowuk"	false	kaikki_enwiktionary
+1909	"ety"	3	1		"bor"	"de"	"Hangsel"	false	kaikki_enwiktionary
+1910	"ety"	3	1		"bor"	"de"	"Bolzen"	false	kaikki_enwiktionary
+1912	"ety"	3	1		"inh"	"zlw-opl"	"cetno"	false	kaikki_enwiktionary
+1916	"ety"	3	1		"deverbal"		"omanić"	false	kaikki_enwiktionary
+1917	"ety"	3	1		"deverbal"		"przepuścić"	false	kaikki_enwiktionary
+1924	"ety"	3	1		"deverbal"		"chachmęcić"	false	kaikki_enwiktionary
+1925	"ety"	3	1		"lbor"	"la"	"socius"	false	kaikki_enwiktionary
+1929	"ety"	3	1		"deverbal"		"pokraczać"	false	kaikki_enwiktionary
+1931	"ety"	3	1		"bor"	"de"	"Speil"	false	kaikki_enwiktionary
+1935	"ety"	3	1		"clipping"		"jakkolwiek"	false	kaikki_enwiktionary
+1936	"ety"	3	1		"deverbal"		"naprószyć"	false	kaikki_enwiktionary
+1938	"ety"	3	1		"clipping"		"jednoraz"	false	kaikki_enwiktionary
+1943	"ety"	3	1		"deverbal"		"zważyć"	false	kaikki_enwiktionary
+1945	"ety"	3	1		"bf"		"kołowrotek"	false	kaikki_enwiktionary
+1946	"ety"	3	1		"deverbal"		"jęknąć"	false	kaikki_enwiktionary
+1947	"ety"	3	1		"bor"	"de"	"Mostrich"	false	kaikki_enwiktionary
+1948	"ety"	3	1		"bor"	"de"	"Ordnung"	false	kaikki_enwiktionary
+1951	"ety"	3	1		"deverbal"		"podklepać"	false	kaikki_enwiktionary
+1952	"ety"	3	1		"inh"	"zlw-opl"	"pośrodek"	false	kaikki_enwiktionary
+1954	"ety"	3	1		"deverbal"		"dziakać"	false	kaikki_enwiktionary
+1961	"ety"	3	1		"deverbal"		"zgłębić"	false	kaikki_enwiktionary
+1963	"ety"	3	1		"bor"	"cs"	"honem"	false	kaikki_enwiktionary
+1964	"etymon"	3	1		"bor"	"cs"	"hledat"	false	kaikki_enwiktionary
+1970	"ety"	3	1		"deverbal"		"przerąbać"	false	kaikki_enwiktionary
+1976	"ety"	3	1		"deverbal"		"ględać"	false	kaikki_enwiktionary
+1977	"ety"	3	1		"inh"	"sla-pro"	"*mořema"	false	kaikki_enwiktionary
+1981	"ety"	3	1		"deverbal"		"nasadzić"	false	kaikki_enwiktionary
+1986	"ety"	3	1		"deverbal"		"poskutać"	false	kaikki_enwiktionary
+1987	"ety"	3	1		"deverbal"		"spławić"	false	kaikki_enwiktionary
+1992	"ety"	3	1		"clipping"		"niebezpieczeństwo"	false	kaikki_enwiktionary
+1993	"ety"	3	1		"clipping"		"niebezpieczeństwo"	false	kaikki_enwiktionary
+1994	"ety"	3	1		"deverbal"		"przekomarzać"	false	kaikki_enwiktionary
+1995	"ety"	3	1		"deverbal"		"wyćwiczyć"	false	kaikki_enwiktionary
+1998	"ety"	3	1		"clipping"		"powiadać"	false	kaikki_enwiktionary
+2000	"ety"	3	1		"deverbal"		"namleć"	false	kaikki_enwiktionary
+2002	"ety"	3	1		"deverbal"		"odmachnąć"	false	kaikki_enwiktionary
+2004	"ety"	3	1		"deverbal"		"zachcieć"	false	kaikki_enwiktionary
+2007	"ety"	3	1		"deverbal"		"palić"	false	kaikki_enwiktionary
+2008	"ety"	3	1		"clipping"		"wszędzie"	false	kaikki_enwiktionary
+2010	"ety"	3	1		"deverbal"		"przełazić"	false	kaikki_enwiktionary
+2011	"ety"	3	1		"deverbal"		"upodobać"	false	kaikki_enwiktionary
+2014	"ety"	3	1		"inh"	"zlw-opl"	"wszegdy"	false	kaikki_enwiktionary
+2028	"ety"	3	1		"inh"	"sla-pro"	"*ščupati"	false	kaikki_enwiktionary
+2032	"ety"	3	1		"bor"	"en"	"duodecillion"	false	kaikki_enwiktionary
+2033	"ety"	3	1		"bor"	"en"	"centillion"	false	kaikki_enwiktionary
+2035	"ety"	3	1		"deverbal"		"dygać"	false	kaikki_enwiktionary
+2037	"ety"	3	1		"deverbal"		"wyśmiać"	false	kaikki_enwiktionary
+2039	"ety"	3	1		"deverbal"		"odrzynać"	false	kaikki_enwiktionary
+2044	"ety"	3	1		"bor"	"de"	"Stellwage"	false	kaikki_enwiktionary
+2050	"ety"	3	1		"bor"	"de"	"Treder"	false	kaikki_enwiktionary
+2057	"etymon"	3	1		"bor"	"it"	"stuccatura"	false	kaikki_enwiktionary
+2058	"ety"	3	1		"deverbal"		"wybłyskać"	false	kaikki_enwiktionary
+2063	"etymon"	3	1		"bor"	"fr"	"gavroche"	false	kaikki_enwiktionary
+2064	"ety"	3	1		"deverbal"		"obstać"	false	kaikki_enwiktionary
+2066	"ety"	3	1		"bor"	"ru"	"уничто́жить"	false	kaikki_enwiktionary
+2079	"ety"	3	1		"deverbal"		"upędzić"	false	kaikki_enwiktionary
+2080	"ety"	3	1		"deverbal"		"zdzierać"	false	kaikki_enwiktionary
+2084	"ety"	3	1		"lbor"	"la"	"Coleta"	false	kaikki_enwiktionary
+2085	"ety"	2	1		"bor"			true	kaikki_enwiktionary
+2085	"ety"	3	1			"cs"	"Janča"	false	kaikki_enwiktionary
+2092	"ety"	3	1		"lbor"	"la"	"subscrīptiō"	false	kaikki_enwiktionary
+2098	"ety"	3	1		"univ"		"cicho, sza"	false	kaikki_enwiktionary
+2098	"ety"	3	2	1	"af"		"cicho"	false	kaikki_enwiktionary
+2098	"ety"	3	3	1	"af"		"sza"	false	kaikki_enwiktionary
+2101	"ety"	2	1				"gałka"	false	kaikki_enwiktionary
+2103	"ety"	2	1				"konkurent"	false	kaikki_enwiktionary
+2104	"ety"	3	1		"clipping"		"kędy"	false	kaikki_enwiktionary
+2107	"ety"	3	1		"deverbal"		"skręcić"	false	kaikki_enwiktionary
+2108	"ety"	3	1		"deverbal"		"sporządzić"	false	kaikki_enwiktionary
+2109	"ety"	3	1		"lbor"	"la"	"subiectiō"	false	kaikki_enwiktionary
+2110	"ety"	3	1		"deverbal"		"wydzierżawić"	false	kaikki_enwiktionary
+2111	"ety"	3	1		"bor"	"de"	"Ausschuss"	false	kaikki_enwiktionary
+2116	"ety"	2	1				"kołek"	false	kaikki_enwiktionary
+2119	"ety"	3	1		"bor"	"de"	"Füllung"	false	kaikki_enwiktionary
+2120	"ety"	2	1				"sposób"	false	kaikki_enwiktionary
+2123	"ety"	2	1				"hurma"	false	kaikki_enwiktionary
+2131	"ety"	3	1		"bor"	"ota"	"ولایت"	false	kaikki_enwiktionary

@@ -1,101 +1,446 @@
-suffix	kind	variants	meaning_en	meaning_pl	source_languages	etymology_pl	examples	sources	dataset
-achną	suffix_form	-	adjective form of -achny	-	-	-	-	en	wiktionary_suffixes
-acza	suffix_form	-	noun form of -acz	-	-	-	-	en	wiktionary_suffixes
-aczkami	suffix_form	-	noun form of -aczka	-	-	-	-	en	wiktionary_suffixes
-anci	suffix_form	-	noun form of -ant	-	-	-	-	en	wiktionary_suffixes
-ania	suffix_form	-	noun form of -anie	-	-	-	-	en	wiktionary_suffixes
-anin	suffix	-	forms nouns denoting an inhabitant	tworzy rzeczowniki rodzaju męskoosobowego	sla-pro	prasł *-janinъ	rosjanin,marsjanin,cieszynianin,franciszkanin,łebianin,powodzianin,ziemianin	en,pl	wiktionary_suffixes
-ant	suffix	-	-ant (agent noun derived from verb)	… tworzący rzeczowniki rodzaju męskiego, oznaczające wykonawcę czynności	fr	łac	kursant,kolaborant,prymicjant	en,pl	wiktionary_suffixes
-aria	suffix_form	-	noun form of -arium	-	-	-	-	en	wiktionary_suffixes
-arom	suffix_form	-	noun form of -ar; noun form of -ara	-	-	-	-	en	wiktionary_suffixes
-asiach	suffix_form	-	noun form of -aś	-	-	-	-	en	wiktionary_suffixes
-asom	suffix_form	-	noun form of -as	-	-	-	-	en	wiktionary_suffixes
-aste	suffix_form	-	adjective form of -asty	-	-	-	-	en	wiktionary_suffixes
-atce	suffix_form	-	noun form of -atka	-	-	-	-	en	wiktionary_suffixes
-atem	suffix_form	-	noun form of -at	-	-	-	-	en	wiktionary_suffixes
-atorów	suffix_form	-	noun form of -ator	-	-	-	-	en	wiktionary_suffixes
-awicą	suffix_form	-	noun form of -awica	-	-	-	-	en	wiktionary_suffixes
-ałobyś	suffix_form	-	verb form of -ać; verb form of -eć	-	-	-	-	en	wiktionary_suffixes
-ałyby	suffix_form	-	verb form of -ać; verb form of -eć	-	-	-	-	en	wiktionary_suffixes
-bie	suffix_form	-	noun form of -ba	-	-	-	-	en	wiktionary_suffixes
-cami	suffix_form	-	noun form of -ca; noun form of -ce; noun form of -ec; noun form of -iec	-	-	-	-	en	wiktionary_suffixes
-ckiemu	suffix_form	-	adjective form of -cki	-	-	-	-	en	wiktionary_suffixes
-ckimi	suffix_form	-	adjective form of -cki	-	-	-	-	en	wiktionary_suffixes
-dłach	suffix_form	-	noun form of -dło	-	-	-	-	en	wiktionary_suffixes
-elecem	suffix_form	-	noun form of -elec	-	-	-	-	en	wiktionary_suffixes
-elom	suffix_form	-	noun form of -el	-	-	-	-	en	wiktionary_suffixes
-enowi	suffix_form	-	noun form of -en	-	-	-	-	en	wiktionary_suffixes
-erem	suffix_form	-	noun form of -er	-	-	-	-	en	wiktionary_suffixes
-eć	suffix	-	forms verbs, with various sound shifts in stem	-	sla-pro	-	bieleć,bordowieć,drożeć,jaśnieć	en	wiktionary_suffixes
-eńskiemu	suffix_form	-	adjective form of -eński	-	-	-	-	en	wiktionary_suffixes
-fagię	suffix_form	-	noun form of -fagia	-	-	-	-	en	wiktionary_suffixes
-grafów	suffix_form	-	noun form of -graf	-	-	-	-	en	wiktionary_suffixes
-inem	suffix_form	-	noun form of -in	-	-	-	-	en	wiktionary_suffixes
-ingi	suffix_form	-	noun form of -ing	-	-	-	-	en	wiktionary_suffixes
-inierem	suffix_form	-	noun form of -inier	-	-	-	-	en	wiktionary_suffixes
-ino	suffix_form	-	noun form of -ina	-	-	-	-	en	wiktionary_suffixes
-isty	suffix,suffix_form	ysty	forms masculine adjectives meaning \"similar to\"; forms masculine adjectives meaning \"possessing\"; noun form of -ista	…tworzący przymiotniki w znaczeniu „podobny do”; …tworzący przymiotniki w znaczeniu „posiadający”	sla-pro	prasł *-istъ	kolisty,ciernisty	en,pl	wiktionary_suffixes
-iwaliby	suffix_form	-	verb form of -iwać	-	-	-	-	en	wiktionary_suffixes
-izacjom	suffix_form	-	noun form of -izacja	-	-	-	-	en	wiktionary_suffixes
-kam	suffix_form	-	verb form of -kać	-	-	-	-	en	wiktionary_suffixes
-kich	suffix_form	-	adjective form of -ki	-	-	-	-	en	wiktionary_suffixes
-krotne	suffix_form	-	adjective form of -krotny	-	-	-	-	en	wiktionary_suffixes
-liwym	suffix_form	-	adjective form of -liwy	-	-	-	-	en	wiktionary_suffixes
-merowi	suffix_form	-	noun form of -mer	-	-	-	-	en	wiktionary_suffixes
-morfu	suffix_form	-	noun form of -morf	-	-	-	-	en	wiktionary_suffixes
-na	suffix,suffix_form	-	forms feminine adjective-like nouns -ess; forms feminine adjective-like nouns meaning \"wife of\"; noun form of -no; adjective form of -ny	-	zlw-opl	-	arcyksiężna	en	wiktionary_suffixes
-nica	suffix	-	female equivalent of -nik; female equivalent of -eń; forms feminine nouns	…dodawany do rzeczowników, używany do tworzenia pochodnych rzeczowników rodzaju żeńskiego	zlw-opl	-	pracownica,uczennica,mydlnica,cukiernica,jedwabnica,łagiernica	en,pl	wiktionary_suffixes
-niecie	suffix_form	-	verb form of -nąć	-	-	-	-	en	wiktionary_suffixes
-ochną	suffix_form	-	adjective form of -ochny	-	-	-	-	en	wiktionary_suffixes
-oczą	suffix_form	-	verb form of -otać	-	-	-	-	en	wiktionary_suffixes
-oliłem	suffix_form	-	verb form of -olić	-	-	-	-	en	wiktionary_suffixes
-onim	suffix	-	-onym	-	grc	-	-	en	wiktionary_suffixes
-onimowi	suffix_form	-	noun form of -onim	-	-	-	-	en	wiktionary_suffixes
-opsją	suffix_form	-	noun form of -opsja	-	-	-	-	en	wiktionary_suffixes
-osi	suffix_form	-	noun form of -os	-	-	-	-	en	wiktionary_suffixes
-otałyby	suffix_form	-	verb form of -otać	-	-	-	-	en	wiktionary_suffixes
-otem	suffix_form	-	noun form of -ot	-	-	-	-	en	wiktionary_suffixes
-owa	suffix,suffix_form	-	(now, uncommon, colloquial) feminization suffix used to form a female surname from the corresponding male surname, used for wives; feminine of -owy; noun form of -ów; noun form of -owo; adjective form of -owy	przest …dodawany do rzeczownika rodzaju męskiego oznaczającego zawód, funkcję, tworzący wyrazy rodzaju żeńskiego oznaczające żonę wyrazu głównego; …używany do tworzenia żeńskich nazwisk odmężowskich od nazwisk męskich; tworzący nazwy miejscowe od innych wyrazów; ż od: -owy	zlw-opl	-	królowa,mecenasowa,profesorowa,nowakowa,kolbuszowa,krzyżowa,lipowa	en,pl	wiktionary_suffixes
-owaliby	suffix_form	-	verb form of -ować	-	-	-	-	en	wiktionary_suffixes
-owatemu	suffix_form	-	adjective form of -owaty	-	-	-	-	en	wiktionary_suffixes
-owałoby	suffix_form	-	verb form of -ować	-	-	-	-	en	wiktionary_suffixes
-owały	suffix_form	-	verb form of -ować	-	-	-	-	en	wiktionary_suffixes
-owiczowi	suffix_form	-	noun form of -owicz	-	-	-	-	en	wiktionary_suffixes
-owiną	suffix_form	-	noun form of -owina	-	-	-	-	en	wiktionary_suffixes
-owisko	suffix	-	forms neuter nouns usually related to places	-	zlw-opl	-	kretowisko	en	wiktionary_suffixes
-owscy	suffix_form	-	adjective form of -owski	-	-	-	-	en	wiktionary_suffixes
-owski	suffix	-	forms relative adjectives from nouns; forms possessive surnames from given names	…dodawany do rzeczownika tworzy przymiotnik relacyjny; …dodawany do rzeczownika tworzy przymiotnik dzierżawczy; …dodawany do rzeczowników – nazw własnych – tworzy polskie nazwiska	sla-pro	-	merowski,synowski,szpiegowski,sienkiewiczowski,szopenowski,tuwimowski,janowski,michałowski,piotrowski	en,pl	wiktionary_suffixes
-owskich	suffix_form	-	adjective form of -owski	-	-	-	-	en	wiktionary_suffixes
-ołakowi	suffix_form	-	noun form of -ołak	-	-	-	-	en	wiktionary_suffixes
-planami	suffix_form	-	noun form of -plan	-	-	-	-	en	wiktionary_suffixes
-plastom	suffix_form	-	noun form of -plast	-	-	-	-	en	wiktionary_suffixes
-plastowi	suffix_form	-	noun form of -plast	-	-	-	-	en	wiktionary_suffixes
-ploidowi	suffix_form	-	noun form of -ploid	-	-	-	-	en	wiktionary_suffixes
-si	suffix_form	-	noun form of -sia; adjective form of -szy	-	-	-	-	en	wiktionary_suffixes
-statowi	suffix_form	-	noun form of -stat	-	-	-	-	en	wiktionary_suffixes
-stazo	suffix_form	-	noun form of -staza	-	-	-	-	en	wiktionary_suffixes
-steronu	suffix_form	-	noun form of -steron	-	-	-	-	en	wiktionary_suffixes
-taliśmy	suffix_form	-	verb form of -tać	-	-	-	-	en	wiktionary_suffixes
-termie	suffix_form	-	noun form of -termia; noun form of -terma	-	-	-	-	en	wiktionary_suffixes
-termij	suffix_form	-	noun form of -termia	-	-	-	-	en	wiktionary_suffixes
-trofiach	suffix_form	-	noun form of -trofia	-	-	-	-	en	wiktionary_suffixes
-tw	suffix_form	-	noun form of -twa	-	-	-	-	en	wiktionary_suffixes
-tymio	suffix_form	-	noun form of -tymia	-	-	-	-	en	wiktionary_suffixes
-uki	suffix_form	-	noun form of -uk	-	-	-	-	en	wiktionary_suffixes
-ukowi	suffix_form	-	noun form of -uk	-	-	-	-	en	wiktionary_suffixes
-ulem	suffix_form	-	noun form of -ul	-	-	-	-	en	wiktionary_suffixes
-uszami	suffix_form	-	noun form of -usz	-	-	-	-	en	wiktionary_suffixes
-uszką	suffix_form	-	noun form of -uszka	-	-	-	-	en	wiktionary_suffixes
-wom	suffix_form	-	noun form of -wa	-	-	-	-	en	wiktionary_suffixes
-ycu	suffix_form	-	noun form of -yc	-	-	-	-	en	wiktionary_suffixes
-yczkami	suffix_form	-	noun form of -yczka	-	-	-	-	en	wiktionary_suffixes
-yjski	suffix	ijski	forms adjectives; extended form of -ski	-	zlw-mpl	-	kanadyjski	en	wiktionary_suffixes
-yl	suffix	-	forms nouns; -yl	-	sla-pro,en	-	szczyl	en	wiktionary_suffixes
-yliście	suffix_form	-	verb form of -yć	-	-	-	-	en	wiktionary_suffixes
-ynek	suffix_form	-	noun form of -ynka	-	-	-	-	en	wiktionary_suffixes
-ynierze	suffix_form	-	noun form of -ynier	-	-	-	-	en	wiktionary_suffixes
-ytów	suffix_form	-	noun form of -yt	-	-	-	-	en	wiktionary_suffixes
-ywego	suffix_form	-	adjective form of -ywy	-	-	-	-	en	wiktionary_suffixes
-yzowalibyśmy	suffix_form	-	verb form of -yzować	-	-	-	-	en	wiktionary_suffixes
-yzowałem	suffix_form	-	verb form of -yzować	-	-	-	-	en	wiktionary_suffixes
-zkiemu	suffix_form	-	adjective form of -zki	-	-	-	-	en	wiktionary_suffixes
+suffix	kind	variants	meaning_en	meaning_pl	source_languages	etymology_pl	examples	sources
+a	suffix,suffix_form		forms nominative feminine nouns; forms feminine names from masculine names; forms feminine nominative and vocative forms of short forms of adjectives; forms masculine personal agent nouns; forms feminine nominative and vocative forms of adjectives; forms collective nouns, causes palatalization; forms some plural forms, causes palatalization; used to create the masculine genitive singular, usually of animate nouns, but also of some inanimate nouns; forms genitive singular of neuter nouns; used in some adverbial constructions; forms the nominative plural of neuter nouns; noun form of -um; adjective form of -i; verb form of -ać	dodawany do imienia męskiego, tworzy jego żeńską formę; …używany do tworzenia żeńskich form przymiotnika; …wskazująca na gramatyczny rodzaj żeński mianownikowej formy rzeczownika	zlw-opl,sla-pro		zdzisława,rada,główna,bracia,buta,zdania,faustyna,krzysztofa,wacława,ciekawa,szybka,żółta,dziewczyna,trawa	en,pl
+achny	suffix		forms augmentative masculine adjectives		pl		grubachny	en
+acz	suffix		forms masculine nouns, usually personal, from verbs, usually from imperfect verbs. Corresponding to English -er	w połączeniu z tematem niektórych czasowników tworzy nazwę wykonawcy czynności w rodzaju męskim; w połączeniu z tematem niektórych rzeczowników tworzy nazwę znamionującą; w połączeniu z tematem niektórych czasowników tworzy nazwę narzędzia (przez zamianę działacza osobowego na nieżywotnego)	zlw-opl	(1.1-3) prasł *-ačь	badacz,kopacz,brodacz,kudłacz,ogrzewacz,pogrzebacz,lodołamacz,oczyszczacz	en,pl
+aczka	suffix		forms feminine nouns, usually the performer of an action, a machine, or a tool; forms feminine nouns describing medical conditions				pływaczka,obieraczka,białaczka,żółtaczka,padaczka	en
+ada	suffix		-ade, used to form nouns denoting action, or a person performing said action		fr		błazenada	en
+aj	suffix,suffix_form		forms nouns; verb form of -ać		sla-pro		mazgaj	en
+ak	suffix		used to form demonyms; used to form various nouns, many of them colloquial; used to form names of dances and sports; used to form diminutives of animals	tworzy nazwy istot niedorosłych; …tworzy spieszczenia; …tworzy rzeczowniki osobowe od rzeczowników; …tworzy rzeczowniki osobowe od przymiotników i imiesłowów przymiotnikowych; …tworzy rzeczowniki materialne; …tworzy nazwy narzędzi związanych z wykonywaniem określonych czynności; pot …tworzy nazwy osób od skrótowców; gw-pl Warszawa …tworzy rzeczowniki od innych części mowy; gwara …tworzy nazwy miejsc	zlw-opl	regionalizm mazowiecki (1.3-6) prasł *-akъ oraz prasł *-jakъ	chłopak,źrebak,kociak,psiak,biedak,ponurak,trzeciak,zdechlak,maliniak,miedziak,czerpak,ujociak,schaboszczak,warszawiak	en,pl
+al	suffix		forms masculine nouns, usually augmentative in nature		sla-pro		nochal	en
+alia	suffix		forms collective nouns		la		generalia	en
+alka	suffix		forms feminine nouns, most often tools related to an action				umywalka	en
+alnia	suffix		forms names of designated rooms or shops				pływalnia	en
+alność	suffix		-ability				umieralność	en
+alny	suffix		forms masculine adjectives meaning -able, attached to imperfect verbs; forms masculine adjectives	dodawany do czas ndk, tworzący przymiotnik w znaczeniu „możliwy”; …dodawany do rzeczownika, tworzący przymiotnik relacyjny	la	pol -al -ny etym2n łac -alis -ālis, ~e + pol -ny	jadalny,absurdalny	en,pl
+an	suffix,suffix_form		(chemistry) -ate, used to form names of derivates of oxyacids whose name ends with -owy (-ic); forms people; noun form of -anin		la		chloran,młodzian	en
+anie	suffix,suffix_form		forms verbal nouns (gerunds) from verbs in conjugations: I, IX, Xb; noun form of -an; noun form of -anin	tworzący rzeczowniki od czasowników	zlw-opl		czytanie,mazanie,latanie	en,pl
+aniec	suffix		forms people; forms nouns	dodawany do czasowników, używany do tworzenia rzeczowników rodzaju męskoosobowego lub męskorzeczowego	pl		zaprzaniec,łamaniec,wylęganiec,zesłaniec,przekładaniec	en,pl
+anin	suffix		forms nouns denoting an inhabitant	tworzy rzeczowniki rodzaju męskoosobowego	sla-pro	prasł *-janinъ	rosjanin,marsjanin,cieszynianin,franciszkanin,łebianin,powodzianin,ziemianin	en,pl
+anka	suffix		attached to countries to mean \"women coming from\"; attached to surnames ending with -a and -g, -ge, -go, sometimes to other nouns, to form feminine proper nouns meaning “daughter of”; purely structural suffix, forms feminine nouns of various kind	tworzący rzeczownik od czasownika, oznaczający rzecz, obiekt, sytuację związaną z działaniem określanym przez dany czasownik; … tworzący rzeczownik oznaczający kobietę, która urodziła się lub sporo przebywa w miejscu wskazanym przez temat słowotwórczy; … tworzący rzeczownik oznaczający rzecz, powiązaną z miejscem określonym przez temat słowotwórczy; rzad …tworzący rzeczownik – nazwę córki od nazwiska lub tytułu ojca		pol -an -ka	rosjanka,zarębianka,pończoszanka,zapiekanka,rąbanka,kolorowanka,pisanka,strzelanka,mijanka,albanka,mieszkanka,rzymianka,niebianka,galerianka,zakopianka,pakulanka,sapieżanka,starościanka	en,pl
+ant	suffix		-ant (agent noun derived from verb)	tworzący rzeczowniki rodzaju męskiego, oznaczające wykonawcę czynności	fr	łac	kursant,kolaborant,prymicjant	en,pl
+any	suffix,suffix_form		forms masculine adjectives or adjectival participles; noun form of -an		zlw-opl		dobrany	en
+ar	suffix,suffix_form		forms nouns; noun form of -ara		sla-pro		ciężar	en
+ara	suffix		appended to form feminine nouns, often used in slang				typiara,gówniara,jesieniara	en
+arium	suffix		-arium (a place associated with a specified thing); -arium (a device associated with a specified function)	tworzący nazwę miejsca związanego z daną rzeczą; …tworzący nazwę urządzenia związanego z daną funkcją	la	łac -ārius -āri!um, ~ī	fokarium,bestiarium	en,pl
+ariusz	suffix		forms masculine agent nouns: compare		la			en
+arka	suffix		forms feminine nouns referring to devices and machines; -er	dodawany do tematu czasownika, tworzący rzeczownik rodzaju żeńskiego, będący narzędziem przeznaczonym do tej czynności (o przedmiotach); …dodawany do tematu czasownika lub rzeczownika, tworzący rzeczownik rodzaju żeńskiego, będący wykonawcą (wykonawczynią) tej czynności (o osobach); …dodawany do rzeczownika, tworzący inny rzeczownik rodzaju żeńskiego oznaczający pojazd do przewozu materiału wyrażonego przez pierwotny rzeczownik; …dodawany do tematu czasownika lub rzeczownika, tworzący rzeczownik rodzaju żeńskiego, będący nazwą na daną czynność czy ogół danej czynności			więźniarka,koparka,ładowarka,nagrywarka,malarka,pisarka,kucharka,betoniarka,śmieciarka,gospodarka,stolarka,dyscyplinarka	en,pl
+arnia	suffix		forms names of designated rooms or shops	tworzący nazwy pomieszczeń		pol -arz -nia; źródłosłów dla jid ־אַרניע (-arnye)	kawiarnia,naleśnikarnia,psiarnia	en,pl
+arny	suffix		forms adjectives		la		armilarny	en
+arz	suffix		appended to verbs or nouns to form names of professions or agents; -er	dodawany do tematu czasownika (rzadziej rzeczownika) tworzy rzeczownik rodzaju męskiego oznaczający wykonawcę czynności lub zawodu	zlw-opl	prasł *-arь < prasł *-ari̯o (temat spółgłoskowy -ar- został rozszerzony przez przyrostek tematyczny -i̯o) < prawdop w okresie późnosłowiańskim z goc *-areis por łac -arius , czes -ář, czes -ař, bułg -ap, serbochorw. -ar, dłuż -aŕ	żeglarz,murarz,stolarz,piekarz	en,pl
+as	suffix		masculine noun suffix		ine-pro			en
+asty	suffix		forms masculine adjectives meaning similar to; forms masculine adjectives meaning possessing	tworzący przymiotniki	pl		dłoniasty,kanciasty,liściasty,graniasty	en,pl
+aszek	suffix		forms masculine diminutives	tworzący rzeczowniki zdrobniałe i pieszczotliwe			młodzieniaszek,wujaszek	en,pl
+at	suffix		forms masculine nouns; -ate, -age	tworzący nazwy urzędów, instytucji lub godności	la		anonimat,rabinat,konsulat	en,pl
+atka	suffix		forms feminine nouns denoting a specific feature; often used for taxonomic names				kolczatka,lwiatka,małpiatka,palczatka	en
+ator	suffix		forms masculine agentitive nouns, usually professions	tworzy rzeczowniki rodzaju męskiego, nazwy osób i rzeczy wykonujących czynność	la		adiustator,edukator,koordynator,organizator,tatuator	en,pl
+aty	suffix,suffix_form		forms adjectives meaning: made of, equipped with; -ed; forms adjectives meaning: similar to; noun form of -at	przyrostek tworzący przymiotnik od rzeczownika lub czasownika, oznaczający posiadanie cechy związanej z określeniem wyjściowym	sla-pro	prasł *-atъ	brodaty,popielaty,żonaty,dzieciaty,wąsaty,brzuchaty,kumaty	en,pl
+awa	suffix,suffix_form		forms feminine nouns; adjective form of -awy		sla-pro		wrzawa	en
+awczy	suffix		forms adjectives		pl		opowiadawczy	en
+awica	suffix		forms feminine deverbals		pl		pląsawica	en
+awiec	suffix		forms masculine nouns				dmuchawiec	en
+awka	suffix		forms feminine nouns of various kinds				pijawka	en
+awo	suffix,suffix_form		noun form of -awa	tworzący przysłówki			białawo,szarawo	en,pl
+awy	suffix,suffix_form		weakens an adjective to which it is appended; -ish; (dated, chemistry) -ous; noun form of -awa	modyfikujący znaczenie przymiotnika, wskazujący na istnienie słabszej relacji znaczeniowej (nieco, trochę, podobny do); chem …tworzący nazwy kwasów o stopniu utlenienia atomu centralnego niższym od kwasów, których nazwa kończy się przyrostkiem -owy; chem przest …tworzący nazwy kationów metali o stopniu utlenienia niższym od kationów, których nazwa kończy się przyrostkiem -owy	zlw-opl	prasł *-avь	słonawy,arsenawy,czerwonawy,głupawy,azotawy,siarkawy,żelazawy	en,pl
+aza	suffix		-ase				amylaza	en
+ać	suffix		forms imperfect and frequentative verb forms, causes both consonantal and vocalic sound changes within the stem; forms verbs from nouns	tworzący iteratiwa od czasowników niedokonanych; …tworzący czasowniki niedokonane od czasowników dokonanych; …tworzący czasowniki odrzeczownikowe	zlw-opl	prasł *-ati	zabraniać,zapraszać,latać,zaplatać,wycinać,zginać,zabrać,zabierać,zawierać,sypiać,nazwać,nazywać,spadać,zagrażać,wkręcać,ogradzać,otwierać,wypiekać,wymagać,zyskać,chadzać,jadać,nadymać,padać,stąpać,karać,bratać	en,pl
+ała	suffix,suffix_form		forms persons of either gender; verb form of -ać; verb form of -eć				jąkała	en
+ałka	suffix		forms feminine nouns				gorzałka	en
+ański	suffix		forms adjectives	tworzący przymiotniki			elżbietański	en,pl
+aś	suffix		forms nouns, usually diminutive in nature				chłopaś	en
+aż	suffix		-age		fr		sprzedaż	en
+ba	suffix		(chiefly, unproductive suffix, dialectal) forms feminine nouns meaning the action of a verb	przyrostek tworzący rzeczownik od czasownika, określający czynność opisywaną przez ten czasownik; przyrostek tworzący rzeczownik od czasownika, będący nazwą przedmiotu związanego z działaniem opisywanym przez dany czasownik	sla-pro	prasł *-ьba	służba,prośba,palba,rzeźba,strzelba	en,pl
+biont	suffix		-biont					en
+bioza	suffix		-biosis		grc			en
+blast	suffix		-blast		grc		cytoblast	en
+by	suffix,suffix_form		conditional mood marker; noun form of -ba	używany do tworzenia trybu przypuszczającego	zlw-opl	pol być, 3. os. lp aorystu słowa posiłkowego być (bych, by, by, bychom, byste, byszę)	znalazłby,mógłby	en,pl
+ca	suffix,suffix_form		forms agent nouns; forms feminine nouns; noun form of -ce; noun form of -ec; noun form of -iec	tworzący nazwę wykonawcy czynności	zlw-opl	prasł *-ьca < prasł *-ьka	dawca,doradca,dowódca,przywódca	en,pl
+ce	suffix,suffix_form		forms neuter nouns; infl of -ca deprecative nom p; infl of -ca nom//acc//voc p; infl of -ec nom//acc//voc p an//inan; infl of -iec nom//acc//voc p an//inan; infl of -ka dat//loc s; verb form of -tać		zlw-opl		miejsce,serce	en
+cefalia	suffix		-cephaly		grc			en
+cen	suffix		-cene		grc			en
+centryczny	suffix		-centric		grc			en
+centryzm	suffix		-centrism	przyrostek tworzący wyrazy wskazujące, że to, co nazywa pierwszy człon złożenia, jest centrum jakiegoś systemu poglądów			egocentryzm,antropocentryzm,etnocentryzm	en,pl
+cept	suffix			służący do tworzenia nazw leków, które są białkami fuzyjnymi i chimerycznymi			abatacept	pl
+ch	suffix,suffix_form	ich	attached to truncated stems of common nouns to form masculine, often augmentative or derogatory, nouns; attached to truncated stems of masculine given names to form nicknames; noun form of -cha		zlw-opl		brach,kmoch,piach,strych,stach,zdzich,zbych	en
+cha	suffix,suffix_form		attached to truncated stems of common nouns to form feminine or masculine nouns, often augmentative or derogatory; attached to truncated stems of given names to form nicknames; noun form of -cho	tworzący rzeczowniki rodzaju żeńskiego (czasami też męskiego), zgrubione i często pejoratywne	sla-pro		gospocha,klecha,kmocha,krecha,pietrucha,plecha,wiącha,wiocha,zagrycha,krzycha	en,pl
+cho	suffix,suffix_form		forms augmentative nouns; noun form of -cha	tworzący zgrubione rzeczowniki rodzaju nijakiego	sla-pro		ciacho,mięcho,towarzycho	en,pl
+chromia	suffix		-chrome		grc		autochromia	en
+ci	suffix,suffix_form		(Middle Polish, dialectal); noun form of -cia; adjective form of -ty					en
+cia	suffix,suffix_form		forms feminine nouns of various meaning, often childish; noun form of -cie; noun form of -cio				babcia	en
+cie	suffix,suffix_form		forms verbal nouns (gerunds) from verbs in conjugations: Xa; forms the indicative present tense second person plural marker for verbs; noun form of -cia; noun form of -cio; verb form of -yć		zlw-opl,sla-pro		śpiewacie	en
+ciel	suffix		forms masculine agent nouns		sla-pro		przedstawiciel	en
+cio	suffix,suffix_form		syn of -io; noun form of -cia					en
+cja	suffix		-tion		la		rekrutacja	en
+cki	suffix			tworzący przymiotnik od rzeczownika wyrażający cechę przynależności do kategorii		staropolski	katowicki	en,pl
+ctwo	suffix			tworzy rzeczowniki rodzaju nijakiego, oznaczające: relację, status społeczny, dyscyplinę naukową, jakość, stan; od wyrazów, których temat kończy spółgłoska: c, ć, cz, k, t	pl		wariactwo,kupiectwo,bractwo,biedactwo,ciułactwo	en,pl
+cyd	suffix		-cide		la		biocyd	en
+cyt	suffix		-cyte		grc		amebocyt	en
+cz	suffix,suffix_form		creates masculine nouns from attributes; verb form of -tać		sla-pro		zdobycz	en
+czak	suffix		forms nouns				truposzczak	en
+czy	suffix,suffix_form		forms adjectives; noun form of -cz	tworzący przymiotnik oznaczający pochodzenie lub przynależność			ślimaczy	en,pl
+czyk	suffix		(dated) forms patronymics; son of, -son; forms male demonyms for various places	tworzy nazwy osób rodzaju męskiego od nazw miejsc; …tworzy rzeczowniki osobowe rodzaju męskiego od innych rzeczowników		pol -ec -ik, pol -ec -yk	adamczyk,japończyk,andorczyk,poznańczyk,towiańczyk,kominiarczyk	en,pl
+czyńca	suffix			dodawany do rzeczowników, używany do tworzenia rzeczowników rodzaju męskoosobowego oznaczających wykonawcę, twórcę, sprawcę czegoś		pol czynić -ca	darczyńca,złoczyńca,dobroczyńca	pl
+da	suffix		(obsolete) forms feminine nouns meaning the action of a verb		sla-pro		prawda,krzywda	en
+drom	suffix		-drome		grc		aerodrom	en
+dzki	suffix			tworzący przymiotnik od rzeczownika wyrażający cechę przynależności do kategorii				pl
+dło	suffix		appended to verbs to form nomina instrumenti; appended to verbs to form nouns with a derogatory meaning	tworzy rzeczowniki osobowe od czasowników; …tworzy nazwy narzędzi i środków związanych z wykonywaniem określonych czynności	zlw-opl	prasł *-dlo	bawidło,romansidło,czupiradło,mamidło,straszydło,gasidło,kadzidło,mazidło	en,pl
+e	suffix	ie	forms neuter nouns denoting a place, typically from a prepositional phrase; forms some plural forms; forms adverbs from adjectives, causes softening	rzecz tworzy nazwy taksonów w biologii, będących rzeczownikami rodzaju niemęskoosobowego w liczbie mnogiej; przysł tworzy przysłówki odnoszące się do właściwości; rzecz …wskazuje na gramatyczny rodzaj nijaki mianownikowej formy rzeczownika	zlw-opl		pobocze,liście,zwykle,baldaszkowate,psowate,biblijnie,dobitnie,słońce	en,pl
+ec	suffix	iec	forms masculine nouns	tworzący męskie rzeczowniki	zlw-opl	prasł *-ьcь	strzelec	en,pl
+eczek	suffix,suffix_form		noun form of -eczka; noun form of -eczko	tworzy zdrobnienia II stopnia rzeczowników rodzaju męskiego		pol -ek -ek	aniołeczek,dzwoneczek	en,pl
+eczka	suffix,suffix_form		forms feminine diminutives of diminutives; infl of -eczek gen//acc s; infl of -eczek gen s; noun form of -eczko; adjective form of -eczki	tworzy zdrobnienia II stopnia rzeczowników rodzaju żeńskiego			babeczka,rybeczka	en,pl
+eczki	suffix,suffix_form		forms diminutive adjectives; noun form of -eczka				cieniuteczki	en
+eczko	suffix,suffix_form		forms neuter diminutives of diminutives; noun form of -eczka	tworzy zdrobnienia II stopnia rzeczowników rodzaju nijakiego			jajeczko,biureczko,ciasteczko	en,pl
+eczny	suffix		(Masovia) forms diminutive adjectives				straszeczny	en
+ej	suffix,suffix_form		forms masculine nouns; forms comparative adverbs; verb form of -eć		zlw-opl		szalej,bierniej,bardziej	en
+ejszy	suffix		forms relational adjectives from temporal adverbs		zlw-opl		dzisiejszy	en
+ek	suffix,suffix_form		masculine diminutive noun suffix; noun form of -ka; noun form of -ko	tworzy zdrobnienia rzeczowników rodzaju męskiego; tworzy rzeczowniki rodzaju męskiego od przymiotników; chem tworzy nazwy jednoatomowych anionów; chem tworzy nazwy bardziej elektroujemnych składników w związkach typu binarnego; chem tworzy nazwy homopoliatomowych oraz heteropoliatomowych anionów	zlw-opl	prasł *-ъkъ	dołek,jarek,domek,piesek,piotrek,głupek,śmiałek,wodorek,chlorek,dichlorek,trijodek,cyjanek	en,pl
+el	suffix		forms masculine agent nouns	tworzy nazwę wykonawcy czynności w rodzaju męskim	sla-pro		śmierdziel,tropiciel,założyciel,zbawiciel	en,pl
+elec	suffix		forms masculine nouns				wisielec	en
+elnia	suffix		forms names of designated rooms, shops or factories				czytelnia	en
+elny	suffix		forms masculine adjectives meaning -able	dodawany do czas ndk, tworzący przymiotnik w znaczeniu „możliwy”		pol -el -ny	czytelny	en,pl
+em	suffix,suffix_form		forms the of nouns of declension types: masculine I, II, III, IV, V; neuter I, II, III, IV, V; noun form of -mo		zlw-opl,sla-pro			en
+emia	suffix		-emia, -aemia		grc			en
+en	suffix		(organic chemistry) -ene (alkene); infl of -ny short form		grc		acetylen	en
+enie	suffix,suffix_form		forms gerunds, usually from verbs ending with -ić; noun form of -en	tworzący rzeczowniki od czasowników	zlw-opl		wybawienie,uderzenie,obwinienie,golenie	en,pl
+eniec	suffix		Forms masculine nouns.				modrzeniec	en
+eniek	suffix,suffix_form		(dialectal) forms diminutive nouns, chiefly of people; noun form of -eńka				chłopeniek,listeniek	en
+enka	suffix		forms feminine nouns, often diminutive				jutrzenka	en
+ent	suffix		forms nouns denoting people		la		decydent	en
+er	suffix		-er, creates an agent noun		en		aporter	en
+eria	suffix		-ery, Added to nouns to form other nouns meaning \"a class, group, or collection of.\"; -ery, added to nouns to form other nouns meaning \"behavior characteristic of.\"		fro		magnateria,wirtuozeria	en
+ew	suffix		forms masculine nouns; forms feminine nouns		sla-pro			en
+ewicz	suffix		alternative form of -owicz, forms surnames, used typically on soft stems		zlw-opl,zle		antoszkiewicz	en
+ewo	suffix		forms place names, originally used after soft consonants		zlw-opl		andrzejewo	en
+ex	suffix	eks	Forms names of businesses.		en			en
+eć	suffix		forms verbs, with various sound shifts in stem		sla-pro		bieleć,bordowieć,drożeć,jaśnieć	en
+eł	suffix,suffix_form		(often, humorous, dialectal) used to form nouns; noun form of -ło		sla-pro		koteł,guzieł,pieseł,liseł	en
+eń	suffix,suffix_form		forms masculine nouns, predominantly agents; noun form of -enie	tworzący nazwy wykonawców czynności; …tworzący rzeczowniki rodzaju męskiego	zlw-opl	prasł *-enь lub prasł *-ьnь	uczeń,mięsień	en,pl
+eńka	suffix,suffix_form		forms feminine diminutives, usually endearing; noun form of -eńko; adjective form of -eńki	tworzy zdrobnienia rzeczowników rodzaju żeńskiego			babuleńka,główeńka,mateńka,basieńka,rybeńka	en,pl
+eńki	suffix,suffix_form		forms diminutive masculine adjectives; noun form of -eńka				cieniusieńki,cieniuteńki	en
+eńko	suffix,suffix_form		(often, in the plural, often, dialectal) forms nouns, usually diminutive; noun form of -eńka				brateńko	en
+eński	suffix		forms adjectives				koleżeński	en
+eż	suffix		forms feminine nouns		zlw-opl		młodzież	en
+fag	suffix		-phage		grc		bakteriofag	en
+fagia	suffix		-phagy		grc		antropofagia	en
+fan	suffix		forms masculine nouns referring to transparent materials		en		alofan	en
+fazja	suffix		-phasia		grc			en
+fikacja	suffix		-ification		la		amonifikacja	en
+fil	suffix		-phile		grc		alkalifil	en
+filia	suffix		-philia	ostatni człon wyrazów złożonych oznaczających upodobania, zamiłowania, skłonności do czegoś	grc	łac phileo 'lubię, mam skłonność' < gr φιλία → miłość, przyjaźń	ksenofilia	en,pl
+fit	suffix		-phyte (relating to plants)		grc		geofit	en
+fob	suffix		-phobe		grc		homofob,hydrofob	en
+fobia	suffix		-phobia	ostatni człon wyrazów złożonych oznaczających nieuzasadniony lęk przed czymś lub przed kimś albo wstręt do czegoś lub kogoś	grc	zob fobia	androfobia	en,pl
+fon	suffix		-phone		grc		telefon	en
+fonia	suffix		-phony		grc			en
+for	suffix		-phore		grc		hydrofor	en
+foreza	suffix		-phoresis		grc		elektroforeza	en
+frenia	suffix		-phrenia		grc		cyklofrenia	en
+gamia	suffix		-gamy	ostatni człon wyrazów złożonych wskazujący na ich związek z małżeństwem lub określonym systemem rozmnażania się	grc	gr γάμος (gámos) < gr γαμέω (gaméô)	anemogamia	en,pl
+gen	suffix		-gen		grc		alergen	en
+genia	suffix		-geny		grc		antropogenia	en
+genny	suffix		-genic, -genous				konfliktogenny	en
+gnozja	suffix		gnosis, as relating to the ability to recognize things	oznaczający poznawanie	grc	gr		en,pl
+gonia	suffix		-gony		grc		amfigonia	en
+got	suffix			daw służący do tworzenia wyrazów oznaczających zgiełk, hałas, harmider itd.			bulgot,świergot	pl
+graf	suffix		-graph; -grapher		grc		aktynograf,bibliograf	en
+grafia	suffix		-graphy	ostatni człon wyrazów złożonych wskazujący na ich związek znaczeniowy z pisaniem, zapisem, ilustracją	grc	gr γράφω (gráphō) → pisać, rysować	dysgrafia,ortografia	en,pl
+gram	suffix		-gram		grc		ideogram	en
+holizm	suffix			oznaczający uzależnienie		Końcówka zapożyczona ze słowa „alkoholizm”; większość uzależnień nazwano kalką na wzór alkoholizmu.	alkoholizm,netoholizm,pracoholizm,zakupoholizm	pl
+i	suffix		forms masculine adjectives meaning \"belonging to\", especially for animals; forms masculine adjectives derived from prepositional phrases	tworzy przymiotniki od rzeczowników; wskazuje na gramatyczny rodzaj żeński mianownikowej formy rzeczownika	zlw-opl	prasł *-ьjь	kozi,koci,beznogi,arcybiskupi,szakali,sprawczyni,wychowawczyni	en,pl
+ia	suffix,suffix_form	ija,yja	-ia; noun form of -io		grc,la		akuszeria	en
+iatra	suffix		-iatrician					en
+iatria	suffix		-iatry		grc			en
+ica	suffix	yca	forms feminine nouns, especially pejoratives and augmentatives	dodawany do rzeczownika rodzaju męskiego tworzy rodzaj żeński; …dodawany do rzeczownika rodzaju żeńskiego tworzy zgrubienie; …dodawany do rzeczownika rodzaju męskiego tworzy nazwę zawodu	zlw-opl	prasł *-ica	lewica,grzesznica,małpica,woźnica	en,pl
+ich	suffix,suffix_form		syn of -ch; noun form of -icha; adjective form of -i				żenich,budzich	en
+icha	suffix,suffix_form		forms nouns; noun form of -ich				kowalicha	en
+icki	suffix			dodany do przymiotnika tworzy rzeczownik rodzaju męskiego; …tworzący zgrubienia przymiotników; …dodany do rzeczownika tworzy przymiotnik; …tworzący przymiotniki od nazw miejscowości			niespokojnicki,powolnicki,ewangelicki,gliwicki	pl
+icz	suffix		forms nouns		sla-pro		hrabicz	en
+iczek	suffix,suffix_form		forms masculine diminutives; noun form of -iczka	tworzący zdrobnienia rzeczowników rodzaju męskiego zakończonych na „-ik”; …tworzący zdrobnienia rzeczowników imion męskich; tworzy D od rzeczowników rodzaju żeńskiego zakończonych na „-iczka”			stoliczek,dominiczek,tabliczek	en,pl
+iczka	suffix,suffix_form	yczka	forms feminine nouns of various meaning; forms feminine diminutives; noun form of -iczek	tworzący zdrobnienia rzeczowników rodzaju żeńskiego zakończonych na „-ica”; …dodany do czasownika tworzy rzeczowniki rodzaju żeńskiego; …tworzący damskie formy profesji; tworzy D i B od rzeczowników rodzaju męskiego zakończonych na „-iczek”			popleczniczka,słoniczka,zaliczka,chemiczka,dominiczka	en,pl
+iczny	suffix	yczny	forms adjectives from Greek or Latinate nouns; -ic, -ical		grc,pl		chemiczny,orogeniczny	en
+id	suffix,suffix_form	ida	-ide; noun form of -ida	podobny do czegoś, posiadający określone cechy	grc		rymoid	en,pl
+ida	suffix						geoida	en
+ie	suffix,suffix_form	e	forms adverbs from adjectives; noun form of -io; noun form of -a; noun form of -ia; adjective form of -i	tworzący przysłówki od przymiotników	zlw-opl		wybitnie	en,pl
+iec	suffix						chudziec	en
+iem	suffix,suffix_form		alt form of -em; used after k and g in declension types: masculine III; neuter II; noun form of -io					en
+ija	suffix		alt of -ia		grc,la			en
+ijski	suffix	yjski	forms adjectives; extended form of -ski		zlw-mpl		kongijski	en
+ik	suffix	yk	forms nouns, often diminutive; forms nouns; -ic	tworzący zdrobnienia rzeczowników rodzaju męskiego; …tworzący nazwę osoby o jakichś cechach lub przypadłości	zlw-opl,grc,la	prasł *-ikъ	słodzik,alergik,balkonik,cmentarzyk,koszyk,palik,samochodzik,sangwinik,paralityk,gruźlik	en,pl
+ika	suffix,suffix_form	yka	-ics, typically causing antepenultimate stress, or penultimate stress colloquially; noun form of -ik	tworzący nazwy dziedzin wiedzy lub praktyki	grc	gr -ικός -ῐκή (-ĭkḗ)	rytmika	en,pl
+in	suffix,suffix_form	yn	forms nouns; infl of -iny short form; (chemistry) -ite; noun form of -ina	w połączeniu z nazwami osobowymi tworzy nazwy patronimiczne; …tworzy przymiotniki dzierżawcze	la,zlw-opl	prasł *-inъ Przyrostek ten posłużył do utworzenia pierwotnych form nazw źródło dla pl Będzin , źródło dla pl Połczyn .	arsenin,mamin	en,pl
+ina	suffix	yna	appended to nouns or proper nouns, often surnames (ending with -a and -g, -ge, -go) to form nouns meaning: wife of; appended to animals to mean meat of; (obsolete) appended to trees to form nouns meaning: forest of; forms feminine nouns of various meanings	tworzący od rzeczownika lub przymiotnika rzeczowniki materialne, np. gatunki mięsa lub materiału drzewnego; …tworzący rzeczowniki od czasowników; …tworzący rzeczowniki zdrobniałe lub nadające odcień politowania; rzad …tworzący rzeczowniki będące nazwami żon, urobione od nazwisk lub tytułów mężów	zlw-opl	prasł *-ina	wołowina,cielęcina,sośnina,gościna,babina,sędzina,pakulina	en,pl
+ing	suffix		Forms colloquial or humorous nouns.		en		grzybing	en
+ini	suffix	yni	forms feminine nouns from masculine words, used after ch, k, and g		sla-pro		bogini	en
+inier	suffix	ynier	(rare) forms masculine people		la		uciekinier	en
+inka	suffix	ynka	forms noun, often diminutive in nature				buławinka	en
+iny	suffix,suffix_form	yny	forms tantum plurale nouns usually associated with a day of celebration; forms adjectives; noun form of -in; noun form of -ina	przyrostek tworzący rzeczowniki w liczbie mnogiej, oznaczające czynność, wydarzenie, uroczystość lub przyjęcie	pl,zlw-opl	prasł *-iny	imieniny,oględziny,poprawiny	en,pl
+io	suffix,suffix_form		forms diminutive, sometimes derogatory nouns; noun form of -ia				józio	en
+isia	suffix,suffix_form		forms diminutive nouns; noun form of -iś	tworzący rzeczowniki rodzaju żeńskiego od przymiotników zakończonych na -ny; rzad …tworzący zdrobnienia rzeczowników rodzaju żeńskiego			skromnisia,modnisia,dominisia,jadwisia,ludwisia,głowisia	en,pl
+isko	suffix	ysko	forms augmentatives; forms nouns	dodawany do niektórych rzeczowników rodzaju męskiego tworzący ich zgrubienia w postaci rzeczownika rodzaju nijakiego; … dodawany do tematów niektórych czasowników tworzący rzeczowniki rodzaju nijakiego oznaczające miejsca, gdzie odbywa się dana czynność; … dodawany do niektórych rzeczowników oznaczających rośliny, tworzący rzeczownik rodzaju nijakiego oznaczający pole, na którym rosła dana roślina (także: -owisko)	zlw-opl	prasł *-isko	ognisko,chłopisko,cmentarzysko,schronisko,stoisko,targowisko,złomowisko,grochowisko,jęczmienisko,ryżowisko	en,pl
+ista	suffix,suffix_form	ysta	added to words to form names of activity's performers or professions; -ist; adjective form of -isty	tworzy rzeczownik rodzaju męskiego oznaczający wykonawcę czynności lub zawodu	la		czołgista,kontrabasista,napoleonista,sztangista	en,pl
+isty	suffix,suffix_form	ysty	forms masculine adjectives meaning \"similar to\"; forms masculine adjectives meaning \"possessing\"; noun form of -ista	tworzący przymiotniki w znaczeniu „podobny do”; …tworzący przymiotniki w znaczeniu „posiadający”	sla-pro	prasł *-istъ	kolisty,ciernisty	en,pl
+isz	suffix		forms masculine nouns				złocisz	en
+iszcze	suffix	owiszcze,yszcze	forms augmentatives; forms places		sla-pro		tomiszcze	en
+iszek	suffix		forms masculine diminutives	tworzący rzeczowniki zdrobniałe i pieszczotliwe			braciszek	en,pl
+it	suffix	yt	-ite, used to form nouns denoting rocks or minerals; (inorganic chemistry) -ite, used to form names of certain chemical compounds		grc		antymonit	en
+ita	suffix,suffix_form		used to form nouns denoting followers or adherents of a specified person, idea, doctrine, movement, etc.; -ite; -ite used to form demonyms; -ite; adjective form of -ity		la		abrahamita,lechita	en
+ity	suffix,suffix_form		forms adjectives; noun form of -ita; noun form of -it		zlw-opl		pracowity	en
+iusieńki	suffix			tworzący zdrobnienia przymiotników			spokojniusieńki	pl
+iutki	suffix			tworzący zdrobnienia przymiotników			spokojniutki	pl
+iwać	suffix				pl		doszukiwać	en
+iwo	suffix	ywo	forms neuter nouns	przyrostek tworzący rzeczownik od czasownika, oznaczający materiał, substancję związaną z działaniem określanym przez dany czasownik	sla-pro		robiwo,paliwo,chłodziwo	en,pl
+iwy	suffix		forms masculine adjectives meaning tending to	tworzący przymiotniki w znaczeniu „skłonny do…”	zlw-opl		chciwy	en,pl
+izacja	suffix	yzacja	-ization	tworzący rzeczowniki nazywające procesy			generalizacja,ateizacja,dekomunizacja,kolektywizacja,modernizacja	en,pl
+izm	suffix	yzm	-ism	tworzący rzeczowniki abstrakcyjne, zwykle blm, oznaczające doktryny polityczne lub społeczne, kierunki artystyczne, pojęcia naukowe, a także niektóre inne wyrazy mające sugerować związek z takimi rzeczownikami	grc	gr, łac	rasizm,egoizm,kapitalizm,komunizm,neologizm,pozytywizm,romantyzm,socjalizm,tropizm,wandalizm,syjonizm,interwencjonizm	en,pl
+izna	suffix	yzna	appended to a noun, verb, or adjective to form a noun indicating a possession, state of being, or abstract quality; -hood, -ship, -ness	dodawany do rzeczownika, czasownika, przymiotnika; tworzący rzeczownik wskazującego na posiadanie, stan bycia, cechę abstrakcyjną	zlw-opl	por pol -ina (pol -yna)	płycizna,bielizna,darowizna	en,pl
+izować	suffix	yzować	-ize, -ise		la-lat		archiwizować	en
+ić	suffix		forms causative verbs		zlw-opl		spowolnić	en
+iś	suffix						żartowniś	en
+jad	suffix			oznaczający osobnika żywiącego się czymś; … oznaczający osobę intensywnie z czegoś korzystającą			miodojad,żabojad,mrówkojad,ludojad,bielojad,książkojad	pl
+k	suffix,suffix_form		(dialectal, chiefly, Greater Poland, Lesser Poland) extends adverbs; noun form of -ko				bardzok	en
+ka	suffix,suffix_form		feminine noun suffix; diminutive noun suffix; noun form of -ko; noun form of -ek; noun form of -aszek; noun form of -iszek; noun form of -uszek; adjective form of -ki; verb form of -kać	tworzy zdrobnienia rzeczowników rodzaju żeńskiego; tworzy rzeczowniki rodzaju żeńskiego	zlw-opl	prasł *-ъka	azjatka,cząstka,babka,trawka,rumunka,astronomka	en,pl
+kać	suffix		(rare, unproductive suffix) forms verbs associated with sounds. Most commonly reanalyzed as -ać		sla-pro			en
+ki	suffix,suffix_form		forms masculine adjectives; noun form of -ka; noun form of -ek; noun form of -aszek; noun form of -iszek; noun form of -uszek	tworzący przymiotniki	sla-pro	prasł *-ъkъ	jednaki,całki,chłódki,chwatki,endecki,esdecki,gromki,krewki,lepki,owaki,partyzancki,pieski,rzutki,słodki,strzelecki,szybki,ważki,wdzięczki,żarki,żmudzki	en,pl
+klectwo	suffix			kiepskie tworzenie czegoś			wierszoklectwo,rymoklectwo	pl
+ko	suffix,suffix_form		diminutive suffix for neuter nouns. May cause various vowel shifts; noun form of -ka	tworzy zdrobnienia rzeczowników rodzaju nijakiego	zlw-opl	prasł *-ъko	słówko,uszko	en,pl
+kolwiek	suffix		forms indefinite pronouns; -ever, -soever, any-		zlw-opl			en
+kot	suffix			daw służący do tworzenia wyrazów oznaczających zgiełk, hałas, harmider itd.			brzękot,trajkot,warkot	pl
+krotny	suffix		-fold, -time	powtarzający się ileś razy; taki, który zdobył coś ileś razy; ileś razy większy od czegoś		pol -kroć -ny	trzykrotny	en,pl
+kroć	suffix		times, -fold (repeated)	liczba powtórzeń	sla-pro	prasł *kõrtъ	trzykroć	en,pl
+lalia	suffix		-lalia		grc			en
+letni	suffix			przyrostek tworzący przymiotniki dotyczące wieku (czasu od narodzin lub powstania)			trzyletni,wieloletni,stuletni,małoletni,nieletni	pl
+lit	suffix		-lite, -lith	związany z kamieniem	grc	gr λίθος (lithos) – kamień	aktynolit,paleolit,neolit	en,pl
+liwy	suffix		forms adjectives from verbs meaning tending to; forms adjectives	tworzący przymiotnik od rzeczownika lub czasownika wyrażający skłonność, tendencję do czegoś	zlw-opl	prasł *-ьlivъ	kłótliwy,burzliwy,łamliwy,zdradliwy	en,pl
+liza	suffix		-lysis		grc		atmoliza	en
+lnia	suffix			przyrostek tworzący wyrazy rodzaju żeńskiego oznaczające pomieszczenie, w którym wykonuje się jakąś czynność			czytelnia,pralnia,szwalnia	pl
+log	suffix		-logist		grc		biolog	en
+logia	suffix		-logy	ostatni człon wyrazów złożonych wskazujący na ich związek znaczeniowy z nauką	grc	gr -λογία < gr λόγος → mowa, rozprawa, traktat	radiologia,antropologia,zoologia	en,pl
+lubny	suffix			oznaczający preferowanie tego, co określone jest w temacie słowa		pol lubić -ny	cieniolubny,ciepłolubny,kwasolubny,prądolubny,światłolubny,wapieniolubny	pl
+m	suffix	em	past-tense first-person singular suffix; first-person singular suffix		zlw-opl,sla-pro,ine-pro		robiłem,oglądałem,oglądam	en
+mab	suffix			służący do tworzenia nazw leków, które są przeciwciałami monoklonalnymi			abcyksymab	pl
+mancja	suffix		-mancy		grc		aeromancja	en
+mania	suffix		-mania		grc		automania	en
+mat	suffix		denotes a machine related to a specific noun		pl		mlekomat,paczkomat	en
+mer	suffix		-mere; -mer		grc		blastomer,polimer	en
+metr	suffix		-meter		grc		aktynometr	en
+metria	suffix		-metry	ostatni człon wyrazów złożonych wskazujący na ich związek znaczeniowy z mierzeniem	la	gr -μετρία < gr μέτρον (metron) → miara	aktynometria	en,pl
+mierz	suffix		-meter		pl		deszczomierz	en
+mo	suffix		(obsolete) forms neuter nouns		sla-pro		pismo	en
+morf	suffix,suffix_form	morfa	-morph; noun form of -morfa		grc		allelomorf	en
+morfa	suffix				grc		izomorfa	en
+morfoza	suffix		morphosis		grc		metamorfoza	en
+mycyna	suffix		-mycin				aktynomycyna	en
+na	suffix,suffix_form		forms feminine adjective-like nouns -ess; forms feminine adjective-like nouns meaning \"wife of\"; noun form of -no; adjective form of -ny		zlw-opl		arcyksiężna	en
+nauta	suffix		-naut	oznaczający podróżnika przemierzającego jakąś przestrzeń	grc	gr ναύτης (naútēs) → żeglarz	akwanauta,kosmonauta,cybernauta,aeronauta,chrononauta,selenonauta	en,pl
+naście	suffix	nadzieście,naćcie,nacie	forms numerals from 11 to 19 -teen (+10)	tworzący liczebniki główne od 11 do 19 włącznie	sla-pro		dwanaście,jedenaście	en,pl
+ni	suffix,suffix_form		forms adjectives; forms masculine adjectives relating to place; noun form of -eń; adjective form of -ny		zlw-opl		żytni,wschodni	en
+nia	suffix,suffix_form		forms feminine nouns, often but not always denoting places; noun form of -eń; adjective form of -ni	tworzący wyrazy rodzaju żeńskiego oznaczające pomieszczenie, w którym wykonuje się jakąś czynność; …tworzący wyrazy rodzaju żeńskiego oznaczające nazwy ogólnikowo pochodne	zlw-opl	prasł *-ьnja	głośnia,kuchnia,kwiaciarnia,rzeźnia,szatnia,pralnia,pochodnia,męczarnia,grzybnia,dzieciarnia	en,pl
+niak	suffix		forms masculine nouns				azotniak	en
+nica	suffix		female equivalent of -nik; female equivalent of -eń; forms feminine nouns	dodawany do rzeczowników, używany do tworzenia pochodnych rzeczowników rodzaju żeńskiego	zlw-opl		pracownica,uczennica,mydlnica,cukiernica,jedwabnica,łagiernica	en,pl
+niczka	suffix		forms feminine nouns usually associated with a small device associated with a substance; may cause sound shifts				solniczka	en
+nik	suffix		forms masculine nouns referring to a performer of some action, sometimes a device; -er	tworzący nazwę osoby o jakichś cechach lub przypadłości; …tworzący męską formę nazwy zawodu, profesji	zlw-opl	prasł *-nikъ	rolnik,awanturnik,drapieżnik,okularnik,zakonnik	en,pl
+no	suffix,suffix_form		forms place names; noun form of -na	wzmacniający rozkaz	sla-pro		chełmno,dajno	en,pl
+nomia	suffix		-nomy		grc		ergonomia	en
+ny	suffix,suffix_form		forms adjectives, usually relational; used to adapt foreign adjectives; noun form of -na	dodawany do rzeczownika tworzy przymiotnik jakościowy; …dodawany do rzeczownika tworzy przymiotnik relacyjny; …dodawany do czasownika przechodniego tworzy imiesłów przymiotnikowy bierny; …dodawany do czasownika tworzy rzeczownik rodzaju niemęskoosobowego	zlw-opl	pochodzenie wielkopolskie	dzienny,racjonalny,chemiczny,brutalny,hektyczny,błękitny,chrzestny,jedwabny,postny,szpitalny,ślubny,oglądany,gotowany,kupowany,urodziny,postrzyżyny	en,pl
+nąć	suffix		forms verbs, usually perfective		zlw-opl		siorbnąć	en
+o	suffix,suffix_form		forms adverbs from adjectives; forms diminutives, softening the previous consonant; (nonstandard, grammatically incorrect, dialectal, humorous) forms third person plural of verbs; -ą; noun form of -a; noun form of -oro	tworzący przysłówki; …tworzący zdrobnienia męskich imion; …wskazuje na gramatyczny rodzaj nijaki mianownikowej formy rzeczownika	zlw-opl		beztrosko,dziadzio,znajo,chco,biało,głucho,licho,mało,wesoło,józio,stasio,dziecko,koło	en,pl
+oba	suffix		forms abstract feminine nouns		sla-pro			en
+och	suffix		used with a verb to form a masculine noun that is derogatory or augmentative; used with an adjective to form a masculine noun that is derogatory or augmentative				kręcioch,pieszczoch,śpioch,wiercioch,chudzioch,tłuścioch	en
+ocha	suffix		forms nouns, usually augmentative in nature; may be of either gender, though typically feminine				taniocha	en
+ochny	suffix		forms augmentative masculine adjectives				głębochny	en
+oid	suffix		-oid		grc		bakteroid	en
+ok	suffix		forms masculine nouns, sometimes with a derogatory connotation		pl		jabcok	en
+ol	suffix,suffix_form		forms derogatory masculine nouns referring to people; -ard; (organic chemistry) forms names of alcohols; verb form of -olić		sla-pro,pl			en
+olić	suffix		(chiefly, colloquial, dialectal) forms verbs				świergolić	en
+omy	suffix		(obsolete) forms adjectives, originally used for participles, now remains as an artifact in some adjectives	daw …tworzący przymiotniki	sla-pro		wiadomy,ruchomy,rzekomy	en,pl
+on	suffix		forms masculine nouns				kujon	en
+onim	suffix		-onym		grc			en
+onka	suffix		forms feminine nouns	tworzący żeńskie rzeczowniki			szczepionka	en,pl
+ony	suffix,suffix_form		forms masculine adjectives or adjectival participles; noun form of -on		zlw-opl		zaginiony	en
+opia	suffix		-opia		grc		ametropia	en
+opsja	suffix		-opsia		grc		chromatopsja	en
+or	suffix,suffix_form		forms; noun form of -ora		sla-pro			en
+ora	suffix,suffix_form		forms nouns; noun form of -or				kasiora	en
+oro	suffix,suffix_form		forms collective numerals above three; noun form of -ora				czworo	en
+os	suffix		forms nouns				papieros	en
+osmia	suffix				grc		hiperosmia	en
+osz	suffix		forms either masculine or feminine nouns, usually from adjectives		sla-pro		jarosz	en
+ot	suffix,suffix_form		forms masculine nouns, typically sounds; noun form of -ota		sla-pro		stukot	en
+ota	suffix		noun suffix, typically abstract concepts	przyrostek tworzący rzeczownik od przymiotnika, oznaczający cechę opisywaną przez ten przymiotnik; przyrostek tworzący rzeczownik od przymiotnika, będący określeniem osoby bądź rzeczy, do której odnosi się wyjściowy przymiotnik	sla-pro	prasł *-ota	ciemnota,głupota,miernota	en,pl
+otać	suffix		(no longer productive suffix) forms verbs, often onomatopoeic in nature				rechotać	en
+owa	suffix,suffix_form		(now, uncommon, colloquial) feminization suffix used to form a female surname from the corresponding male surname, used for wives; feminine of -owy; noun form of -ów; noun form of -owo; adjective form of -owy	przest …dodawany do rzeczownika rodzaju męskiego oznaczającego zawód, funkcję, tworzący wyrazy rodzaju żeńskiego oznaczające żonę wyrazu głównego; …używany do tworzenia żeńskich nazwisk odmężowskich od nazwisk męskich; tworzący nazwy miejscowe od innych wyrazów; ż od: -owy	zlw-opl		królowa,mecenasowa,profesorowa,nowakowa,kolbuszowa,krzyżowa,lipowa	en,pl
+owanie	suffix		-ing, used in making countable pseudo-gerunds		pl		soczewkowanie	en
+owate	suffix,suffix_form		adjective form of -owaty	tworzący nazwy taksonów o randze rodziny			człowiekowate,legwanowate,tukanowate	en,pl
+owaty	suffix		forms masculine adjectives meaning having a trait; forms masculine adjectives meaning \"-ish\", \"to a degree\"	tworzy przymiotniki rodzaju męskiego od rzeczowników oznaczające posiadanie cechy; tworzy przymiotniki rodzaju męskiego oznaczające posiadanie cechy, umniejszając jej natężenie	pl		zezowaty,głupowaty	en,pl
+ować	suffix		forms imperfective verbs from nouns and adjectives, as well as loanwords		zlw-opl		pracować	en
+owce	suffix,suffix_form		noun form of -owiec	tworzący nazwy taksonów o randze rzędu lub nadrodziny			bukszpanowce,grzybieniowce,jaskrowce,jasnotowce	en,pl
+owczyni	suffix			dodawany do rzeczowników, używany do tworzenia rzeczowników rodzaju żeńskiego oznaczających wykonawcę czynności związanej z rzeczownikiem lub posiadacza jakiejś cechy			wykładowczyni	pl
+owica	suffix		forms feminine nouns, usually diseases		zlw-opl		ropowica	en
+owicz	suffix	ewicz	forms masculine nouns, usually agentitive in nature	dodawany do rzeczowników pospolitych (rzadziej od przymiotników ), używany do tworzenia rzeczowników rodzaju męskiego oznaczających wykonawcę czynności związanej z rzeczownikiem, posiadacza jakiejś cechy lub wykazującego zamiłowanie do czegoś; daw …tworzył odojcowskie nazwy osób	zlw-opl,zle	< (1.2) od XVIII wieku starop -owic, zmiana pod wpływem ruskim	randkowicz,autostopowicz,klubowicz,janowicz	en,pl
+owiczka	suffix			dodawany do rzeczowników, używany do tworzenia rzeczowników rodzaju żeńskiego oznaczających wykonawcę czynności związanej z rzeczownikiem lub posiadacza jakiejś cechy		pol -owicz -ka	autostopowiczka,klubowiczka	pl
+owie	suffix,suffix_form		forms neuter nouns; noun form of -ów; noun form of -a; noun form of -owo				pustkowie	en
+owiec	suffix		(informal) appended to a name of a concept, person or organisation to form a name of a supporter or affiliate; -er; appended to some fruit or seed names to form a tree name; forms names of ship types; forms nouns related to technology	dodawany do rzeczowników, używany do tworzenia rzeczowników rodzaju męskoosobowego oznaczających wykonawcę czynności związanej z rzeczownikiem lub posiadacza jakiejś cechy; …dodawany do rzeczowników, używany do tworzenia rzeczowników rodzaju męskozwierzęcego oznaczających wykonawcę czynności związanej z rzeczownikiem lub posiadacza jakiejś cechy; …dodawany do rzeczowników, używany do tworzenia rzeczowników rodzaju męskorzeczowego oznaczających wykonawcę czynności związanej z rzeczownikiem lub posiadacza jakiejś cechy			sportowiec,figowiec,lotniskowiec,tankowiec,bombowiec,dźwiękowiec,dachowiec,brukowiec	en,pl
+owina	suffix		forms feminine nouns				wieprzowina	en
+owisko	suffix		forms neuter nouns usually related to places		zlw-opl		kretowisko	en
+owiszcze	suffix							en
+owity	suffix		forms adjectives				jabłkowity	en
+ownia	suffix		forms feminine nouns denoting location		pl		siłownia	en
+ownica	suffix		forms feminine nouns usually related to place				gofrownica	en
+ownik	suffix		Forms masculine nouns.		zlw-opl		grobownik	en
+owny	suffix		forms masculine adjectives derived from prepositional phrases	tworzący przymiotniki pochodzące od wyrażeń przyimkowych		pol -owy -ny	bezsensowny,sensowny	en,pl
+owo	suffix		forms toponyms or nouns denoting places	tworzący nazwy miejscowe od innych wyrazów	zlw-opl		wejherowo	en,pl
+owski	suffix		forms relative adjectives from nouns; forms possessive surnames from given names	dodawany do rzeczownika tworzy przymiotnik relacyjny; …dodawany do rzeczownika tworzy przymiotnik dzierżawczy; …dodawany do rzeczowników – nazw własnych – tworzy polskie nazwiska	sla-pro		merowski,synowski,szpiegowski,sienkiewiczowski,szopenowski,tuwimowski,janowski,michałowski,piotrowski	en,pl
+owy	suffix		appended to nouns to form adjectives; -y	dodawany do rzeczownika tworzy przymiotnik relacyjny; …dodawany do rzeczownika tworzy przymiotnik dzierżawczy; …dodawany do rzeczownika tworzy rzeczownik oznaczający osobę wykonującą pracę związaną z podstawą słowotwórczą	zlw-opl	prasł *-ovъ	blogowy,skokowy,brązowy,adamowy,mickiewiczowy,chrystusowy,bagażowy,działowy,dźwigowy,parkingowy	en,pl
+oza	suffix		forms feminine noun meaning -osis, diseasing suffix; forms feminine noun meaning -ose, sugar suffix	med …tworzący nazwy chorób; chem …tworzący nazwy cukrów	grc,la	starogr -ωσις (-ōsis) → stan nieprawidłowy, choroba	agranulocytoza,glukoza	en,pl
+oć	suffix		(not productive) forms abstract nouns; -ness		zlw-opl		dobroć	en
+oł	suffix,suffix_form		forms nouns; noun form of -oła		sla-pro		kwiczoł	en
+oła	suffix		(often, in the plural, often, dialectal) forms nouns		sla-pro		pierdoła	en
+ołak	suffix		were-					en
+oń	suffix		forms masculine nouns		sla-pro		gryzoń	en
+ość	suffix		appended to adjectives to form names of abstract concepts, especially feelings; -ness, -hood	tworzący rzeczownik od przymiotnika, oznaczający cechę opisywaną przez ten przymiotnik bądź z nim związaną	zlw-opl	prasł *-ostь por białor -асць, czes -ost, ros -ость, scs -ость, słc -osť, słń -ost i etym2n ukr -ість -ість	dostępność,wielkość,marność,słabość	en,pl
+pata	suffix		-path, denoting a specialist; -path, denoting someone suffering from something		grc		alopata,meteoropata	en
+patia	suffix		-pathy		grc		allelopatia	en
+pedia	suffix		-pedia		grc		hipnopedia	en
+plan	suffix		plane, relating to airplanes		pl		akwaplan	en
+plast	suffix		-plast		grc		termoplast	en
+ploid	suffix		(biology, genetics) -ploid		grc			en
+pol	suffix			występujący w końcówkach nazw miejscowości; …występujący w końcówkach nazw własnych przedsiębiorstw wskazujących na Polskę		Przyrostek w nazwach własnych miejscowości (głównie na Kresach Wschodnich) pochodzący z gr πόλις (miasto), ale kojarzony również ze słowem „pole”. Miejscowości te to: Adampol , Annopol , Frampol , Fredropol , Terespol . Nawiązanie do tej końcówki występuje też w spolszczeniu końcówki niem -pil jak w Sępopol.	adampol,artpol	pl
+sia	suffix		: forms feminine diminutives, especially from clipped names	żeński odpowiednik -ś; tworzący żeńskie zdrobnienia, szczególnie od skróconych imion		pol -ś -a		en,pl
+sk	suffix,suffix_form		noun form of -sko	tworzący rzeczowniki rodzaju męskiego; … tworzący nazwę miejscowości		prasł *-ьskъ	pocisk,połysk,mińsk,gdańsk,podolsk	en,pl
+ski	suffix	cki,zki	forms surnames; forms adjectives	tworzący przymiotnik od rzeczownika wyrażający cechę przynależności do kategorii	zlw-opl	prasł *-ьskъ	kowalski,damski,luksorski	en,pl
+sko	suffix		forms augmentatives	tworzy rzeczowniki rodzaju nijakiego, będące zgrubieniami		prasł *-ьsko	babsko,kawsko,piwsko,rybsko	en,pl
+skop	suffix		-scope		grc		mikroskop	en
+skopia	suffix		-scopy		grc		geoskopia	en
+som	suffix		-some, as relating to cells		grc		alosom	en
+somia	suffix		-somy, as relating to bodies		grc		nanosomia	en
+stat	suffix		-stat				aerostat	en
+staza	suffix		-stasis		grc		homeostaza	en
+steron	suffix		-sterone		en		androsteron	en
+stwo	suffix	ctwo,dztwo	forms neuter, usually abstract nouns denoting a relation, social status, scientific discipline, quality or a state; -hood, -ness, -dom; (literary) suffix appended to words to create a title or position and their wife	tworzy rzeczowniki rodzaju nijakiego, oznaczające ogół czynności, relację, status społeczny, dyscyplinę naukową, jakość lub stan	zlw-opl	prasł *-ьstvo	braterstwo,ambasadorstwo,kabotyństwo,lenistwo,macierzyństwo	en,pl
+szy	suffix		forms comparative adjectives; -er; forms masculine adjectives from adverbs	używany do tworzenia stopnia wyższego niektórych przymiotników	zlw-opl		głodniejszy,dzisiejszy,ciekawszy,brzydszy	en,pl
+sław	suffix			tworzący imiona męskie, oznaczający w założeniu osoby, które coś sławią, wychwalają			mirosław,bogusław,światosław	pl
+sława	suffix			tworzący imiona żeńskie, oznaczający w założeniu osoby, które coś sławią, wychwalają		pl -sław -a	mirosława,bogusława,światosława	pl
+tać	suffix		(now, dialectal) forms verbs, usually onomatopeic		sla-pro			en
+teka	suffix		collection of, group of		grc		filmoteka	en
+terapia	suffix			med ostatni człon wyrazów złożonych wskazujący na ich związek znaczeniowy ze sposobem leczenia		zob terapia	hipoterapia	pl
+terma	suffix		-therm		grc		izoterma	en
+termia	suffix		-thermy		grc		aluminotermia	en
+tomia	suffix		-tomy		grc			en
+trof	suffix		-troph		grc		autotrof	en
+trofia	suffix		-trophy		grc			en
+tropia	suffix		-tropy, as relating to turning, affecting, change, response, movement		grc,pl		alotropia	en
+tropina	suffix		-tropin		grc		kortykotropina	en
+twa	suffix		(unproductive suffix) forms abstract nouns or nouns of place		sla-pro		pastwa,modlitwa	en
+twórczy	suffix			oznaczający obiekt tworzący to, co określa temat słowa			chorobotwórczy,prądotwórczy,słowotwórczy	pl
+ty	suffix		forms passive participles of simple -i, -y, -u or -ą stems (or verbs with the suffix -nąć) and causes apophony of ą→ę		zlw-opl		szyty,czuty,zgięty,zamknięty	en
+tymia	suffix		-thymia		grc		dystymia	en
+typia	suffix		-type; -typia		grc		fototypia	en
+u	suffix		(sometimes, archaic) forms the masculine dative singular, now used to create adverbs, always used in conjunction with po; forms the inanimate masculine genitive singular after soft or historically soft stems; (rare) forms the masculine dative singular in certain words; forms the masculine locative singular; forms the masculine vocative singular; forms the feminine vocative singular after -ś and -ź; forms the neuter dative singular in soft and velar stems; forms the neuter locative singular in soft and velar stems	daw …dodawany do przym, tworzący formę m/n C lp; współcz występuje w przym kończących się na -ski/-dzki/-cki poprzedzonych przyim „po”, tworzący przysł w znaczeniu „posługując się językiem…” i/lub „w sposób właściwy…”; …dodawany do rzecz mrz, tworzący formę D lp po miękkich lub historycznie miękkich tematach; rzad …dodawany do rzecz m, tworzący formę C lp w niektórych słowach; …dodawany do rzecz m, tworzący formę Ms lp; …dodawany do rzecz m, tworzący formę W lp; …dodawany do rzecz ż, tworzący formę W lp po tematach ~ci, ~si, ~zi; …dodawany do rzecz n, tworzący formę C lp po miękkich i welarnych tematach; …dodawany do rzecz n, tworzący formę Ms lp po miękkich i welarnych tematach			polsku,kowalu,chłopcu,mamusiu,polu,stoisku,ratunku,elciu,gosiu,zuziu	en,pl
+uch	suffix		used with a verb to form a masculine noun that is derogatory or augmentative; used with an adjective to form a masculine noun that is derogatory or augmentative; used with a noun to form a masculine noun that is derogatory or augmentative; used with a participle to form a masculine noun that is derogatory or augmentative		zlw-opl		lizuch,pieściuch,pleciuch,śmierdziuch,młodziuch,prościuch,staruch,kłamczuch,kopciuch,leniuch,łakomczuch,niewieściuch,smoluch,niedbaluch,ospaluch,uparciuch,zmarzluch	en
+ucha	suffix		forms nouns, usually augmentative in nature; may be of either gender, though typically feminine		zlw-opl		polatucha	en
+uchna	suffix,suffix_form		forms feminine diminutives; adjective form of -uchny	tworzący rzeczowniki zdrobniałe i pieszczotliwe	pl		córuchna,rączuchna,matuchna	en,pl
+uchno	suffix,suffix_form		noun form of -uchna	nadaje bezwzględne stopniowanie przysłówków w stopniu równym; reg tworzy zdrobnienia przysłówków			spokojniuchno,prędziuchno,króciuchno	en,pl
+uchny	suffix,suffix_form		forms masculine adjectives, either augmentative or diminutive in nature; noun form of -uchna	tworzący zdrobnienia przymiotników; … tworzący zgrubienia przymiotników			maluchny,spokojniuchny,śliczniuchny	en,pl
+uga	suffix		forms nouns of both genders associated with a verb		sla-pro		pleciuga	en
+uk	suffix		(now, Suwałki, Eastern Lublin, Northern Borderlands, Southern Borderlands) Forms nouns, especially surnames		sla-pro		andrzejczuk,wilniuk	en
+ul	suffix,suffix_form		forms nouns, often diminutive or derogatory in nature; noun form of -ula		sla-pro		chłopul,smarkul	en
+ula	suffix,suffix_form		forms feminine nouns, usually endearing; noun form of -ul		sla-pro		babula	en
+ulek	suffix,suffix_form		forms diminutive nouns, chiefly of people; noun form of -ulka				ojczulek	en
+ulka	suffix,suffix_form		forms diminutive nouns; noun form of -ulek				buziulka	en
+um	suffix		suffix used in singular forms of Latin neuter borrowings	rzad …dodawany do rzeczowników, zwłaszcza pochodzenia łacińskiego, tworzący rzeczowniki rodzaju nijakiego	la	łac -us -um	organellum	en,pl
+un	suffix		forms masculine nouns		sla-pro		biegun	en
+unek	suffix		nativizes German words ending in -ung into Polish, or forms nouns		de			en
+unia	suffix,suffix_form		feminine diminutive noun suffix; noun form of -uń	tworzy zdrobnienia rzeczowników rodzaju żeńskiego			babunia,martunia,basiunia	en,pl
+unio	suffix,suffix_form		noun form of -unia	tworzący potoczne formy pieszczotliwe od rzeczowników rodzaju męskiego; …tworzący potoczne formy pieszczotliwe od rzeczowników rodzaju nijakiego			dziadunio,mężunio,stasiunio,serdunio	en,pl
+ur	suffix,suffix_form		Forms masculine nouns; noun form of -ura		sla-pro		wilczur	en
+ura	suffix,suffix_form		forms feminine nouns, often related to offices; noun form of -ur		sla-pro		bzdura,administratura	en
+uria	suffix		-uria		grc			en
+us	suffix		derogatory suffix; demonym suffix	tworzy rzeczowniki pochodne rodzaju męskiego o konotacji pejoratywnej; tworzy rzeczowniki pochodne rodzaju męskiego będące nazwami mieszkańców			sługus,krakus,garbus,nerwus,piegus	en,pl
+usi	suffix,suffix_form		forms diminutive masculine adjectives; noun form of -usia		pl		cieniusi	en
+usia	suffix,suffix_form		feminine diminutive noun suffix; noun form of -uś; noun form of -usio; adjective form of -usi	tworzy zdrobnienia rzeczowników rodzaju żeńskiego			córusia,martusia,mamusia,nianiusia	en,pl
+usieńko	suffix			nadaje bezwzględne stopniowanie przysłówków w stopniu wyższym			spokojniusieńko	pl
+usio	suffix		forms diminutive adverbs; forms diminutive nouns				milusio	en
+usz	suffix		forms masculine people				słabeusz	en
+uszek	suffix,suffix_form		forms masculine diminutives; noun form of -uszka; noun form of -uszko	tworzący rzeczowniki zdrobniałe i pieszczotliwe			kwiatuszek,staruszek,dzbanuszek	en,pl
+uszka	suffix,suffix_form		Forms feminine nouns diminutive in nature.; noun form of -uszek; noun form of -uszko		zlw-opl		dziewuszka	en
+uszko	suffix,suffix_form		(chiefly, dialectal) forms diminutive nouns; noun form of -uszka	tworzący rzeczowniki zdrobniałe i pieszczotliwe			serduszko	en,pl
+uteńki	suffix			tworzący zdrobnienia przymiotników			słabiuteńki	pl
+uteńko	suffix			nadaje bezwzględne stopniowanie przysłówków w stopniu wyższym			bliziuteńko,spokojniuteńko	pl
+utki	suffix		diminutive adjective suffix				cieniutki	en
+utko	suffix			nadaje bezwzględne stopniowanie przysłówków w stopniu równym			malutko	pl
+uła	suffix		forms nouns				gaduła	en
+uń	suffix		forms nouns		sla-pro		rzezuń	en
+uś	suffix,suffix_form		masculine or feminine short form of the diminutive noun suffix; noun form of -usia	tworzący zdrobnienia dla niektórych rzeczowników rodzaju męskiego; …tworzący rzeczowniki rodzaju męskiego o znaczeniu żartobliwym lub lekceważącym		pol -u- -ś	kubuś,synuś,piotruś,tuptuś,kapuś	en,pl
+uśki	suffix		forms diminutive masculine adjectives, often attached to the root				cieniuśki	en
+wa	suffix,suffix_form		forms feminine nouns; verb form of -wać		sla-pro		prukwa	en
+wać	suffix		forms verbs, usually of a frequentative or imperfective meaning, sometimes causes a vowel change, most often a or o → e	tworzący czasowniki, zwykle o znaczeniu częstotliwym lub niedokonanym, czasami powoduje zmianę samogłoski, najczęściej „a” lub „o” na „e”	zlw-opl	prasł *-vàti	zagrzewać,nalewać	en,pl
+wieczny	suffix			tworzący przymiotniki dotyczące stuleci (wieków); …tworzący przymiotniki dotyczące wieku, czasu istnienia czegoś			piętnastowieczny,dwudziestowieczny,długowieczny	pl
+wszy	suffix	łszy	forms past anterior participle of vowel stems; having -ed				oprawszy,otępiawszy,rozbiwszy,wykuwszy,pogaworzywszy,wyjąwszy	en
+wóz	suffix			oznaczający pojazd pełniący specjalistyczną funkcję; … oznaczający pojazd napędzany w charakterystyczny sposób			bankowóz,barakowóz,koniowóz,szambowóz,tankowóz,radiowóz,parowóz,spalinowóz,elektrowóz	pl
+y	suffix,suffix_form		forms adjectives; noun form of -a; adjective form of -i; verb form of -yć		zlw-opl			en
+yc	suffix,suffix_form		forms masculine nouns, usually meaning \"son of\"; noun form of -yca		zlw-opl		koniuszyc	en
+yca	suffix,suffix_form		noun form of -yc	dodawany do rzeczownika rodzaju męskiego tworzy rodzaj żeński, także o znaczeniu pejoratywnym lub zgrubieniowym	pl	prasł *-ica	pieprzyca,kangurzyca	en,pl
+ych	suffix				pl		jędrych	en
+yczka	suffix				pl		twarzyczka	en
+yczny	suffix						historyczny	en
+yja	suffix		alt of -ia		grc,la			en
+yjski	suffix	ijski	forms adjectives; extended form of -ski		zlw-mpl		kanadyjski	en
+yk	suffix		forms nouns, often diminutive; -ic; forms masculine diminutives from words ending in -eń.	zob -ik	pl	prasł *-ykъ	rycerzyk,nurzyk,artretyk,kamyk,grzebyk	en,pl
+yka	suffix			tworzący nazwy dziedzin wiedzy lub praktyki	pl	gr -ικός -ῐκή (-ĭkḗ)	akordyka	en,pl
+yl	suffix		forms nouns; -yl		sla-pro,en		szczyl	en
+yn	suffix,suffix_form		(chemistry); noun form of -yna; noun form of -yny		pl		chloryn	en
+yna	suffix			tworzący rzeczowniki rodzaju żeńskiego; zob -ina#pl -ina	pl	zob -ina#pl -ina	buczyna	en,pl
+yni	suffix			tworzy rzeczowniki rodzaju żeńskiego od formy męskiej	pl	prasł *-ynji	gospodyni,pracodawczyni,bałwochwalczyni,władczyni,wychowawczyni	en,pl
+ynier	suffix		(rare)		pl		kosynier	en
+ynka	suffix				pl			en
+yny	suffix,suffix_form		noun form of -yn; noun form of -yna		pl		postrzyżyny	en
+ysko	suffix			zob -isko	pl		oczysko,smoczysko,zamczysko,uroczysko	en,pl
+ysta	suffix,suffix_form		adjective form of -ysty	tworzy rzeczownik rodzaju męskiego oznaczający wykonawcę czynności lub zawodu	pl		stażysta,arbitrażysta,masażysta,reportażysta	en,pl
+ysty	suffix,suffix_form		noun form of -ysta	tworzący przymiotniki	pl	prasł *-istъ	siarczysty,piaszczysty,macierzysty,paździerzysty	en,pl
+ystyczny	suffix			tworzący przymiotniki			humorystyczny,kolorystyczny,terrorystyczny	pl
+ysz	suffix,suffix_form		forms nouns; verb form of -yć		sla-pro		gorysz	en
+yszcze	suffix				pl		dworzyszcze	en
+yszek	suffix		(Greater Poland, Łowicz) forms diminutives				chłopyszek	en
+yt	suffix		(mineralogy, inorganic chemistry)		pl			en
+yty	suffix,suffix_form		noun form of -yt		pl		należyty	en
+ywać	suffix	iwać	forms imperfective verbs from perfective verbs, especially those created by prefixing; replaces -ać, causes hardening of previous consonant; forms frequentative verbs from imperfective verbs; replaces -ać, causes hardening of previous consonant		pl		rozgotowywać,czytywać,widywać	en
+ywny	suffix		forms adjectives	tworzący przymiotniki		pol -ywy -ny	afektywny	en,pl
+ywo	suffix				pl		tworzywo	en
+ywy	suffix		forms masculine adjectives	tworzący przymiotniki	sla-pro		robaczywy	en,pl
+yzacja	suffix		used after certain consonants to maintain hardness		pl		dialektyzacja	en
+yzm	suffix			zob -izm	pl			en,pl
+yzna	suffix			tworzy nazwy krain rodzaju żeńskiego	pl		opolszczyzna,żywiecczyzna	en,pl
+yzować	suffix				pl		doktoryzować	en
+yć	suffix				pl		tańczyć	en
+zaur	suffix		-saur		grc			en
+zki	suffix	cki,ski	forms surnames; forms adjectives		sla-pro			en
+zofia	suffix		-sophy		grc		antropozofia	en
+zoik	suffix		-zoic, as relating to geological periods		grc		paleozoik	en
+ztwo	suffix				zlw-opl			en
+złotowy	suffix			dodawany do liczebnika tworzy przymiotnik określający nominał		pol złoty -owy	dwuzłotowy,pięciozłotowy,tysiączłotowy	pl
+óg	suffix	og	(no longer productive) denominal, forming attributive nouns; (no longer productive) deadjectival, forming attributive nouns		zlw-opl			en
+ów	suffix,suffix_form		used to create village and town names, especially in south Poland; alt form of -owy; noun form of -um; noun form of -a	tworzy nazwy miejscowości – rzeczowniki rodzaju męskiego; daw …tworzył przymiotniki dzierżawcze od imion męskich	zlw-opl		chrzanów,kraków,mojżeszów	en,pl
+ówa	suffix			pot będący zgrubiałym odpowiednikiem neutralnego przyrostka -ówka; pot rzad tworzący rzeczowniki od innych rzeczowników; pot rzad tworzący nazwy kobiet od nazw mężczyzn			grochówa,łapówa,parapetówa,wałówa,złotówa,balonówa,kocówa,pościelówa,punkówa	pl
+ówka	suffix		forms feminine nouns; often shortenings of feminine noun phrases	dodawany do rzeczowników, używany do tworzenia pochodnych rzeczowników rodzaju żeńskiego	pl		pocztówka,żarówka,śmieciówka,cytrynówka,malinówka,pigwówka,grochówka,kapiszonówka,karkówka	en,pl
+ówna	suffix		attached to surnames, sometimes to other nouns, to form feminine proper nouns meaning “daughter of”	dodawany do męskiej formy nazwiska tworzy formę nazwiska córki; …dodawany do nazwy zawodu, tytułu lub urzędu tworzy formę rzeczownika określającego córkę		pol -ów -na	pawlakówna,blajerówna,kilarówna,szersznikówna,pułkownikówna,burmistrzówna,miecznikówna	en,pl
+ą	suffix,suffix_form		forms third person plural of verbs; forms the instrumental singular of feminine nouns; forms the feminine accusative singular long form of adjectives; forms the feminine instrumental singular long form of adjectives; noun form of -a; adjective form of -i; verb form of -yć		zlw-opl		chcą,lubią,mogą,matką,białą	en
+ąc	suffix		forms contemporary adverbial participles; while -ing		zlw-opl		mówiąc	en
+ący	suffix		appended to verbs to form the active adjectival participle; -ing	tworzący imiesłowy przymiotnikowe czynne	zlw-opl		interesujący,cierpiący	en,pl
+ątko	suffix			będący zestawieniem przyrostka -ę i przyrostka -ko		pol -ę -ko	lwiątko,kociątko,łabędziątko	pl
+ć	suffix,suffix_form		forms generic infinitives of stems ending in vowels; appended to create an emphatic form; noun form of -cie		zlw-opl			en
+ę	suffix,suffix_form		forms neuter nouns, especially referring to young animals or, more rarely, young people; -ling; forms first person singular of verbs in Class I or Class II; forms accusative singular of nouns ending in -a; noun form of -a; verb form of -yć	tworzący nazwy istot niedorosłych; daw reg-pl Górny Śląsk …tworzący nazwy dziewcząt od nazwiska rodzica; …tworząca pierwszą osobę liczby pojedynczej czasu teraźniejszego i przyszłego prostego czasowników; …tworząca biernik liczby pojedynczej rzeczowników zakończonych na -a; …wskazująca na gramatyczny rodzaj nijaki mianownikowej formy rzeczownika	sla-pro,zlw-opl	z dawnej deklinacji *-ęt- praindoeur *-omi	bocianię,chłopię,widzę,piszę,mogę,książkę,buzię,podłogę,foczę,kocię,dziewczę,lipię,toczę,koszę,myślę,kotkę,mamę,wojnę,poetę,strzemię	en,pl
+ęcie	suffix			tworzy rzeczowniki od czasowników zakończonych na -ąć			kichnięcie,zadęcie	pl
+ęga	suffix		forms nouns from verbs				mordęga	en
+ł	suffix		forms masculine past tense		sla-pro			en
+ło	suffix		forms neuter nouns		sla-pro		pokrętło	en
+łszy	suffix	wszy	forms past anterior participle of -d, -t, -z, -s, -g, and -k stems				bódłszy,plótłszy,ugryzłszy,przepasłszy,wymógłszy,upiekłszy	en
+ły	suffix,suffix_form		forms adjectives from intransitive verbs; noun form of -eł	dawfakt …tworzący przymiotniki	zlw-opl		podupadły,zmarły,zgniły	en,pl
+ń	suffix		attached to a preposition, forms contractions of the preposition with niego or niej	będący skróconą formą zaimka osobowego „niego” („on” w B lp)				en,pl
+ś	suffix,suffix_form		appended to relative/interrogative pronouns to form indefinite pronouns; some-; forms diminutives, particularly of names; second-person singular verb suffix; noun form of -sia	ruchoma końcówka -(e)m, -(e)ś, -(a)ś, -(e)śmy, -(e)ście czasowników dołączana wariantowo do przymiotnika, rzeczownika, partykuły, spójnika lub zaimka	zlw-opl		krzyś,adaś,zamknęłaś,drzwiś,jesteś,aleś,głupiś,zdrowaś,łaskiś,byłeś,gdzieś	en,pl
+ście	suffix		second-person plural suffix		zlw-opl			en
+śmy	suffix		first-person plural suffix		zlw-opl			en
+źń	suffix		(unproductive suffix) forms feminine nouns		sla-pro			en
+ż	suffix	że	appended to create an emphatic form	partykuła, wzmacniająca konstrukcje z czasownikami w trybie rozkazującym lub w zdaniach pytających	zlw-opl		któż,czyż,zzujże,zróbże,niechże,pomoże,czemuż	en,pl
+że	suffix	ż	intensifying or emphatic suffix, often appended to imperative verbs	forma partykuły -ż	zlw-opl		niechże,pomoże,zzujże,zamknijże	en,pl
+żer	suffix			oznaczający osobnika żywiącego się czymś			miodożer,mrówkożer	pl
+żerca	suffix			oznaczający osobnika żywiącego się czymś; …oznaczający osobnika zużywającego coś w dużej ilości; …oznaczający osobnika znęcającego się, gnębiącego			czekoladożerca,ludożerca,skrytożerca,prądożerca,germanożerca	pl
+żerny	suffix			zjadający, żywiący się; … intensywnie wykorzystujący			mięsożerny,miodożerny,owadożerny,owocożerny,trawożerny,paliwożerny	pl

@@ -16,7 +16,15 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import read_tsv_batches_arrow
-from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
+from polmorfex.pipeline.form_cleanup import (
+    ROW_KEY_COLUMNS,
+    resolve_dictionary_path,
+)
+from polmorfex.pipeline.sense_id import (
+    SPLIT_ID_COLUMNS_KEY,
+    key_read_columns,
+    key_values_from_batch,
+)
 from polmorfex.pipeline.singleton_lists import json_text
 
 if TYPE_CHECKING:
@@ -26,7 +34,7 @@ if TYPE_CHECKING:
 DERIVED_HEAD_TEMPLATES_KEY = "derived_head_templates"
 HEAD_ARGS2_EXCEPTION_TABLE = "inflected_forms_head_args2_exceptions"
 HEAD_ARGS2_EXCEPTION_COLUMNS: tuple[str, str] = (
-    "senses.id",
+    "inflected_row",
     "head_templates.args.2",
 )
 DERIVED_HEAD_COLUMNS: tuple[str, str, str] = (
@@ -73,26 +81,50 @@ class DerivedHeadRule:
 
     table_part: str = "inflected_forms"
     exceptions_table: str = HEAD_ARGS2_EXCEPTION_TABLE
-    key_column: str = "senses.id"
+    key_column: str = "inflected_row"
     columns: tuple[str, str, str] = DERIVED_HEAD_COLUMNS
 
 
-DERIVED_HEAD_RULES: dict[str, DerivedHeadRule] = {
-    "kaikki_enwiktionary": DerivedHeadRule(),
+DERIVED_HEAD_RULES: dict[str, tuple[DerivedHeadRule, ...]] = {
+    "kaikki_enwiktionary": (
+        DerivedHeadRule(
+            table_part="inflected_forms",
+            exceptions_table=HEAD_ARGS2_EXCEPTION_TABLE,
+            key_column="inflected_row",
+        ),
+        DerivedHeadRule(
+            table_part="declinable_forms",
+            exceptions_table="declinable_forms_head_args2_exceptions",
+            key_column="record_row",
+        ),
+    ),
 }
+
+
+def derived_head_rules_for(
+    source: str, columns: Sequence[str]
+) -> dict[str, DerivedHeadRule]:
+    """Return ``{table_part: rule}`` derived-head rules for columns."""
+    configured = DERIVED_HEAD_RULES.get(source, ())
+    if not configured:
+        return {}
+    present = set(columns)
+    result: dict[str, DerivedHeadRule] = {}
+    for rule in configured:
+        required = {*rule.columns, "pos", "senses.tags"}
+        if rule.key_column not in ROW_KEY_COLUMNS:
+            required.add(rule.key_column)
+        if required <= present:
+            result[rule.table_part] = rule
+    return result
 
 
 def derived_head_rule_for(
     source: str, columns: Sequence[str]
 ) -> DerivedHeadRule | None:
-    """Return the derived-head rule for ``source`` if columns exist."""
-    rule = DERIVED_HEAD_RULES.get(source)
-    if rule is None:
-        return None
-    required = {*rule.columns, rule.key_column, "pos", "senses.tags"}
-    if not required <= set(columns):
-        return None
-    return rule
+    """Return the first derived-head rule for ``source``, if any."""
+    rules = derived_head_rules_for(source, columns)
+    return next(iter(rules.values()), None)
 
 
 def predict_head_args2(
@@ -200,7 +232,7 @@ class HeadTemplateRestorer:
         self._participles: Mapping[str, str] = PARTICIPLE_ARG1_MAP
         if meta is None:
             return
-        self._key_column = str(meta.get("key_column", "senses.id"))
+        self._key_column = str(meta.get("key_column", "inflected_row"))
         self._defaults = meta.get("pos_defaults", POS_HEAD_ARGS2_DEFAULTS)
         self._participles = meta.get("participle_arg1", PARTICIPLE_ARG1_MAP)
         if "pos_tag_overrides" in meta:
@@ -213,11 +245,16 @@ class HeadTemplateRestorer:
             exc_path = resolve_dictionary_path(
                 table_path, str(summary["path"]), str(exc_meta["path"])
             )
-            cols = [self._key_column, "head_templates.args.2"]
+            key_meta = cast(
+                "Mapping[str, Any] | None",
+                exc_meta.get(SPLIT_ID_COLUMNS_KEY, {}).get(self._key_column),
+            )
+            cols = [
+                *key_read_columns(self._key_column, key_meta),
+                "head_templates.args.2",
+            ]
             for batch in read_tsv_batches_arrow(exc_path, cols):
-                keys = cast(
-                    "list[str]", batch.column(self._key_column).to_pylist()
-                )
+                keys = key_values_from_batch(batch, self._key_column, key_meta)
                 vals = cast(
                     "list[str]",
                     batch.column("head_templates.args.2").to_pylist(),
@@ -229,15 +266,21 @@ class HeadTemplateRestorer:
         """Return whether derived head-template restoration applies."""
         return self._active
 
-    def restore_into(self, cells: dict[str, str]) -> None:
+    def restore_into(
+        self, cells: dict[str, str], row_num: int | None = None
+    ) -> None:
         """Reconstruct ``head_templates.{args.2,name,args.1}``."""
         if not self._active:
             return
         pos = str(json.loads(cells["pos"]))
         tags = cast("list[str]", json.loads(cells["senses.tags"]))
-        sense_id = cells.get(self._key_column, "")
-        if sense_id in self._exceptions:
-            args2_cell = self._exceptions[sense_id]
+        key = (
+            str(row_num)
+            if self._key_column in ROW_KEY_COLUMNS and row_num is not None
+            else cells.get(self._key_column, "")
+        )
+        if key in self._exceptions:
+            args2_cell = self._exceptions[key]
             args2_val = str(json.loads(args2_cell)) if args2_cell else ""
         else:
             args2_val = predict_head_args2(

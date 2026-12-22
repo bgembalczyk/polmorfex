@@ -1,0 +1,49 @@
+dc_type	dc_description	sources
+plwn:183	Domain_of_synset_-_TOPIC	plwordnet
+plwn:19	fuzzynimia	plwordnet
+plwn:195	Pertainym (pertains to noun)	plwordnet
+plwn:210	Hipo_plWN-PWN	plwordnet
+plwn:213	Hiper_PWN-plWN	plwordnet
+plwn:230	sumo_instance	plwordnet
+plwn:3419	presupozycja_z_tożsamością_podmiotu	plwordnet
+plwn:3421	presupozycja_bez_tożsamości_podmiotów	plwordnet
+plwn:3422	uprzedniość	plwordnet
+plwn:3423	uprzedniość_z_tożsamością_podmiotu	plwordnet
+plwn:3431	uprzedniość_bez_tożsamości_podmiotu	plwordnet
+plwn:3447	kolokacyjność	plwordnet
+plwn:3450	międzyjęzykowa_procesualność_międzyparadygmatyczna_plWN-PWN_V-Adj	plwordnet
+plwn:3462	międzyjęzykowa_antykauzatywność_plWN-PWN	plwordnet
+plwn:3475	Theme	plwordnet
+plwn:3476	Condition	plwordnet
+plwn:3477	Path	plwordnet
+plwn:3478	Manner	plwordnet
+plwn:3479	msc	plwordnet
+plwn:3480	cel	plwordnet
+plwn:3481	Initiator	plwordnet
+plwn:3482	Recipient	plwordnet
+plwn:3483	Attribute	plwordnet
+plwn:3484	Stimulus	plwordnet
+plwn:3485	Instrument	plwordnet
+plwn:3486	Result	plwordnet
+plwn:3487	Measure	plwordnet
+plwn:3488	czas	plwordnet
+plwn:3489	Experiencer	plwordnet
+plwn:3490	Factor	plwordnet
+plwn:3492	strong equivalence	plwordnet
+plwn:3493	regular equivalence	plwordnet
+plwn:3494	weak equivalence	plwordnet
+plwn:3514	Initiator_Background	plwordnet
+plwn:3515	Initiator_Foreground	plwordnet
+plwn:3524	Location_Goal	plwordnet
+plwn:3525	Location_Source	plwordnet
+plwn:3532	Measure_Goal	plwordnet
+plwn:3548	Stimulus_Background	plwordnet
+plwn:3549	Stimulus_Foreground	plwordnet
+plwn:3552	Theme_Background	plwordnet
+plwn:3553	Theme_Foreground	plwordnet
+plwn:3554	Theme_Goal	plwordnet
+plwn:3555	Theme_Source	plwordnet
+plwn:3587	męskość	plwordnet
+plwn:56	deminutywność	plwordnet
+plwn:57	ekspresywność | augmentatywność	plwordnet
+plwn:80	kauzacja	plwordnet

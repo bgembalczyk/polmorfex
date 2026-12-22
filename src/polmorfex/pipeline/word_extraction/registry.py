@@ -23,7 +23,7 @@ SOURCE_READERS: dict[str, Extractor] = {
     "8tags": partial(token_words, field="sentence", json_cells=True),
     "ban_pl": partial(token_words, field="Text", json_cells=False),
     "ban_pl_vulgarisms": partial(
-        native_words, fields=("text",), table="lines"
+        native_words, fields=("text",), tables=("lines",)
     ),
     "ccpl": ccpl,
     "it_english_borrowings": partial(
@@ -38,7 +38,11 @@ SOURCE_READERS: dict[str, Extractor] = {
     "morphynet": partial(native_words, fields=("source_word", "target_word")),
     "mtg_sociolect_wojcik": mtg,
     "nkjp1m": nkjp,
-    "obserwatorium_uw": partial(native_words, fields=("headword",)),
+    "obserwatorium_uw": partial(
+        native_words,
+        fields=("headword",),
+        tables=("records", "redirects"),
+    ),
     "ojikm_korpus": partial(token_words, field="context", json_cells=True),
     "ojikm_slownik": partial(native_words, fields=("headword",)),
     "plwordnet": wordnet,
@@ -57,6 +61,7 @@ SOURCE_READERS: dict[str, Extractor] = {
     "wiktionary_suffixes": partial(
         native_words,
         fields=("suffix", "variants", "examples"),
+        tables=("records", "suffix_forms"),
         lists=("variants", "examples"),
     ),
     "zabawa_english_loans": partial(

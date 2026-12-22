@@ -174,7 +174,7 @@ def export_nkjp(tmp_path: Path) -> tuple[Path, dict[str, Any]]:
             "lemmas": ["kot", "spać"],
             "nps": [False, True],
             "poses": ["subst", "fin"],
-            "tags": ["a", "b"],
+            "tags": ["subst:sg:nom:m1", "fin:sg:ter:imperf"],
             "tokens": ["Kot", "śpi"],
             "split": "train",
             "dataset": "nkjp1m",
@@ -184,7 +184,7 @@ def export_nkjp(tmp_path: Path) -> tuple[Path, dict[str, Any]]:
             "lemmas": ["pies"],
             "nps": [False],
             "poses": ["subst"],
-            "tags": ["a"],
+            "tags": ["subst:sg:nom:m1"],
             "tokens": ["Pies"],
             "split": "test",
             "dataset": "nkjp1m",
@@ -214,8 +214,10 @@ def test_export_writes_a_row_for_each_nkjp1m_token(tmp_path: Path) -> None:
     assert lines[0].split("\t") == [
         TOKEN_RECORD_COLUMN,
         TOKEN_INDEX_COLUMN,
-        *NKJP_COLUMNS,
-        "dataset",
+        "lemmas",
+        "nps",
+        "tags",
+        "tokens",
     ]
     assert [line.split("\t")[:2] for line in lines[1:]] == [
         ["1", "1"],
@@ -271,6 +273,41 @@ def test_words_of_nkjp1m_are_found_from_the_rows_of_tokens(
     assert [r["nps"] for r in rows] == ["false", "true", "false"]
 
 
+def test_nkjp1m_unquoted_escaping_round_trip(tmp_path: Path) -> None:
+    """Quotes and backslashes round-trip cleanly in NKJP1M."""
+    sentences = [
+        {
+            "cposes": ["Punct", "X", "N"],
+            "lemmas": ['"', "\\", 'a"b\\c'],
+            "nps": [False, True, False],
+            "poses": ["interp", "xxx", "subst"],
+            "tags": ["interp", "xxx", "subst:sg:nom:m1"],
+            "tokens": ['"', "\\", 'a"b\\c'],
+            "split": "train",
+            "dataset": "nkjp1m",
+        }
+    ]
+    sources = tmp_path / "sources"
+    write_manifest(sources / "lexical" / "nkjp1m", ["a.jsonl"], "git")
+    write_nkjp(tmp_path / "raw", sentences)
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=tmp_path / "words",
+            sources=("nkjp1m",),
+        )
+    )
+    directory = result.summary_path.parent
+    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
+    rows = extract(directory, summary["tables"]["nkjp1m"], tmp_path)
+    assert [r["word"] for r in rows] == ['\\"', "\\\\", 'a\\"b\\\\c']
+    assert [r["lemmas"] for r in rows] == ['"\\""', '"\\\\"', '"a\\"b\\\\c"']
+    assert [r["poses"] for r in rows] == ['"interp"', '"xxx"', '"subst"']
+    assert [r["cposes"] for r in rows] == ['"Punct"', '"X"', '"N"']
+    assert [r["nps"] for r in rows] == ["false", "true", "false"]
+
+
 def write_ccpl(root: Path, records: list[dict[str, Any]]) -> None:
     """Write a Stage 00a export of CCPL, one file."""
     name = "ccpl.zip"
@@ -302,10 +339,35 @@ def write_ccpl(root: Path, records: list[dict[str, Any]]) -> None:
 def test_ccpl_words_are_found_from_the_rows_of_tokens(
     tmp_path: Path,
 ) -> None:
-    """The tokens of a broken document follow its tokens' order."""
+    """Valid CCPL tokens stay active; broken XML tokens defer."""
+
+    def analysed(text: str, base: str, ctag: str) -> dict[str, Any]:
+        return {
+            "tag": "tok",
+            "children": [
+                {"tag": "orth", "text": text},
+                {
+                    "tag": "lex",
+                    "attributes": {"disamb": "1"},
+                    "children": [
+                        {"tag": "base", "text": base},
+                        {"tag": "ctag", "text": ctag},
+                    ],
+                },
+            ],
+        }
+
     records = [
-        {**ccpl_record([token("a"), {"tag": "ns"}, token("b")])},
-        {**ccpl_record([token("e")]), "id": "s2"},
+        {
+            **ccpl_record(
+                [
+                    analysed("a", "a", "conj"),
+                    {"tag": "ns"},
+                    analysed("kot", "kot", "subst:sg:nom:m2"),
+                ]
+            )
+        },
+        {**ccpl_record([analysed("i", "i", "conj")]), "id": "s2"},
         {
             "id": "s3",
             "record": json.dumps(
@@ -351,8 +413,10 @@ def test_ccpl_words_are_found_from_the_rows_of_tokens(
         dict(zip(header.split("\t"), line.split("\t"), strict=True))
         for line in lines
     ]
-    assert [r["word"] for r in found] == ["a", "b", "e", "c", "d"]
+    assert [r["word"] for r in found] == ["a", "kot", "i"]
     assert "parse_error" not in found[-1]
+    expected_deferred = 2
+    assert result.deferred == expected_deferred
 
 
 def test_a_lex_under_the_sentence_is_accepted_and_not_kept() -> None:

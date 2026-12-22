@@ -3,12 +3,25 @@
 import json
 from typing import TYPE_CHECKING, Any, cast
 
-from polmorfex.core.io import escape, read_tsv_batches_arrow, read_tsv_header
+from polmorfex.core.io import (
+    escape,
+    read_tsv_batches_arrow,
+    read_tsv_header,
+    unescape,
+)
 from polmorfex.pipeline.constants import TOKEN_RECORD_COLUMN
-from polmorfex.pipeline.etymology_cleanup import EtymologyNodeMerger
+from polmorfex.pipeline.etymology_cleanup import (
+    ETYMOLOGY_LINKS_KEY,
+    EtymologyLinkMerger,
+    EtymologyNodeMerger,
+)
 from polmorfex.pipeline.form_cleanup import (
     COMPANION_TABLES_KEY,
+    DERIVED_FORMS_SENSE_INDEX_KEY,
+    DERIVED_FORMS_SOURCE_KEY,
     CompanionMerger,
+    FormsSenseIndexRestorer,
+    FormsSourceRestorer,
     LoadedDictionary,
     expand_dictionary_cells,
     load_column_dictionaries,
@@ -24,16 +37,39 @@ from polmorfex.pipeline.lifted_tables import (
     original_columns,
 )
 from polmorfex.pipeline.lifted_tables.constants import LISTS_KEY
+from polmorfex.pipeline.pl_cleanup import PL_ETYMOLOGY_KEY, PlEtymologyMerger
+from polmorfex.pipeline.plwordnet_cleanup import (
+    PLWN_ENTRIES_KEY,
+    PLWN_SYNSETS_KEY,
+    PlWordNetEntryMerger,
+    PlWordNetSynsetMerger,
+)
+from polmorfex.pipeline.related_cleanup import (
+    RELATED_KEY,
+    RELATED_SOURCE_COLUMNS,
+    RelatedMerger,
+)
+from polmorfex.pipeline.sense_id import (
+    SPLIT_ID_COLUMNS_KEY,
+    collapse_column_names,
+    compile_split_id_restorer,
+)
 from polmorfex.pipeline.singleton_lists import (
+    COMPACT_BOOL_COLUMNS_KEY,
+    COMPACT_SENSE_INDEX_KEY,
     CONSTANT_COLUMNS_KEY,
+    DERIVED_PREFIX_COLUMNS_KEY,
+    DERIVED_TEMPLATE_COLUMNS_KEY,
     MAPPED_COLUMNS_KEY,
     SHAPE_CONSTANT_COLUMNS_KEY,
     UNIFORM_LISTS_KEY,
+    UNQUOTED_JSON_COLUMNS_KEY,
     UNWRAPPED_LABELLED_KEY,
     UNWRAPPED_LIST_DEPTHS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
     expand_mapped_cells,
+    expand_sense_index_cell,
     expand_shape_constants,
     expand_uniform_cells,
     join_unwrapped_labelled,
@@ -75,26 +111,72 @@ def read_jsonl_records(
             yield Record(file, table, number, cells)
 
 
+def _restore_derived_prefixes(
+    cells: dict[str, str], summary: dict[str, Any]
+) -> dict[str, str]:
+    """Restore prefix-derived, template-derived, and mapped columns."""
+    if derived_templates := summary.get(DERIVED_TEMPLATE_COLUMNS_KEY):
+        for target, spec in derived_templates.items():
+            src_val = cells.get(str(spec["source"]), "")
+            cells[target] = f"{spec['prefix']}{src_val}" if src_val else ""
+    derived_prefixes = summary.get(DERIVED_PREFIX_COLUMNS_KEY)
+    if not derived_prefixes:
+        return cells
+    for target, spec in derived_prefixes.items():
+        src_val = cells.get(str(spec["source"]), "")
+        sep = str(spec.get("separator", ":"))
+        cells[target] = (
+            json_text(str(json.loads(src_val)).split(sep, 1)[0])
+            if src_val
+            else ""
+        )
+    if mapped_cols := summary.get(MAPPED_COLUMNS_KEY):
+        return expand_mapped_cells(cells, mapped_cols)
+    return cells
+
+
+def _restore_scalar_cells(
+    cells: dict[str, str],
+    summary: dict[str, Any],
+    dictionaries: dict[str, LoadedDictionary],
+) -> dict[str, str]:
+    """Restore constants, compact scalars, dicts, and prefix cols."""
+    if constants := summary.get(CONSTANT_COLUMNS_KEY):
+        cells.update(constants)
+    if compact_bools := summary.get(COMPACT_BOOL_COLUMNS_KEY):
+        for col in compact_bools:
+            cells[col] = "true" if cells.get(col, "") == "1" else "false"
+    if unquoted := summary.get(UNQUOTED_JSON_COLUMNS_KEY):
+        for col in unquoted:
+            if raw := cells.get(col, ""):
+                cells[col] = json_text(unescape(raw))
+    if dictionaries:
+        cells = expand_dictionary_cells(cells, dictionaries)
+    return _restore_derived_prefixes(cells, summary)
+
+
 def _restore_cells(
     cells: dict[str, str],
     summary: dict[str, Any],
     dictionaries: dict[str, LoadedDictionary],
     head_restorer: HeadTemplateRestorer,
+    row_num: int | None = None,
 ) -> dict[str, str]:
     """Apply Stage 00b metadata reversals to one row's cell mapping."""
-    if constants := summary.get(CONSTANT_COLUMNS_KEY):
-        cells.update(constants)
-    if mapped_cols := summary.get(MAPPED_COLUMNS_KEY):
-        cells = expand_mapped_cells(cells, mapped_cols)
-    if dictionaries:
-        cells = expand_dictionary_cells(cells, dictionaries)
+    cells = _restore_scalar_cells(cells, summary, dictionaries)
     if head_restorer.active:
-        head_restorer.restore_into(cells)
+        head_restorer.restore_into(cells, row_num=row_num)
     list_cols = summary.get(LISTS_KEY, {})
     if unwrapped_objs := summary.get(UNWRAPPED_OBJECTS_KEY):
         cells = join_unwrapped_objects(cells, unwrapped_objs, list_cols)
     if unwrapped_labelled := summary.get(UNWRAPPED_LABELLED_KEY):
         cells = join_unwrapped_labelled(cells, unwrapped_labelled)
+    if compact_si := summary.get(COMPACT_SENSE_INDEX_KEY):
+        si_col = str(compact_si["column"])
+        cells = dict(cells)
+        cells[si_col] = expand_sense_index_cell(
+            cells.get(si_col, ""), compact_si
+        )
     if unwrapped := summary.get(UNWRAPPED_LISTS_KEY):
         cells = rewrap_cells(
             cells,
@@ -109,31 +191,75 @@ def _restore_cells(
     return cells
 
 
+_RESTORE_CELL_KEYS = (
+    CONSTANT_COLUMNS_KEY,
+    COMPACT_BOOL_COLUMNS_KEY,
+    UNQUOTED_JSON_COLUMNS_KEY,
+    DERIVED_TEMPLATE_COLUMNS_KEY,
+    DERIVED_PREFIX_COLUMNS_KEY,
+    UNWRAPPED_OBJECTS_KEY,
+    UNWRAPPED_LABELLED_KEY,
+    COMPACT_SENSE_INDEX_KEY,
+    UNWRAPPED_LISTS_KEY,
+    SHAPE_CONSTANT_COLUMNS_KEY,
+    UNIFORM_LISTS_KEY,
+)
+
+
+def _needs_restore_cells(
+    summary: dict[str, Any],
+    dictionaries: dict[str, LoadedDictionary],
+    head_restorer: HeadTemplateRestorer,
+) -> bool:
+    """Return whether ``_restore_cells`` needs to run."""
+    return (
+        bool(dictionaries)
+        or head_restorer.active
+        or any(summary.get(key) for key in _RESTORE_CELL_KEYS)
+    )
+
+
 def read_tsv_records(
     path: Path, file: str, table: str, summary: dict[str, Any]
 ) -> Iterator[Record]:
     """Read Stage 00b TSV rows via PyArrow streaming CSV."""
     header = read_tsv_header(path)
+    split_ids = cast("dict[str, Any]", summary.get(SPLIT_ID_COLUMNS_KEY, {}))
+    restore_ids = compile_split_id_restorer(split_ids) if split_ids else None
+    has_lifted = bool(lifted_columns(summary))
     names = native_columns(summary)
     dictionaries = load_column_dictionaries(path, summary)
     companions = CompanionMerger(path, summary)
+    forms_source = FormsSourceRestorer(path, summary)
+    forms_sense_index = FormsSenseIndexRestorer(path, summary)
     form_headers = FormHeaderMerger(path, summary)
     etymology_nodes = EtymologyNodeMerger(path, summary)
+    etymology_links = EtymologyLinkMerger(path, summary)
+    pl_etymology = PlEtymologyMerger(path, summary)
+    plwn_synsets = PlWordNetSynsetMerger(path, summary)
+    plwn_entries = PlWordNetEntryMerger(path, summary)
+    related = RelatedMerger(path, summary)
     head_restorer = HeadTemplateRestorer(path, summary)
-    joined = (
-        bool(summary.get(CONSTANT_COLUMNS_KEY))
+    needs_restore_cells = _needs_restore_cells(
+        summary, dictionaries, head_restorer
+    )
+    need_join = has_lifted and (
+        needs_restore_cells
         or bool(summary.get(MAPPED_COLUMNS_KEY))
-        or bool(summary.get(SHAPE_CONSTANT_COLUMNS_KEY))
-        or bool(dictionaries)
         or companions.active
+        or forms_source.active
+        or forms_sense_index.active
         or form_headers.active
         or etymology_nodes.active
-        or head_restorer.active
-        or bool(summary.get(UNIFORM_LISTS_KEY))
+        or etymology_links.active
+        or pl_etymology.active
+        or related.active
+        or bool(split_ids)
         or names != header
     )
     rows = TokenRows.from_summary(summary)
     numbered = rows is not None and rows.numbered
+    mapped_cols = summary.get(MAPPED_COLUMNS_KEY)
     position = 0
     for batch in read_tsv_batches_arrow(path, header):
         columns = [
@@ -143,20 +269,47 @@ def read_tsv_records(
         for values in zip(*columns, strict=True):
             position += 1
             raw_cells = dict(zip(header, values, strict=True))
+            if mapped_cols and not summary.get(DERIVED_PREFIX_COLUMNS_KEY):
+                raw_cells = expand_mapped_cells(raw_cells, mapped_cols)
+            if restore_ids is not None:
+                restore_ids(raw_cells)
             if companions.active:
                 companions.merge_into(position, raw_cells)
-            cells = _restore_cells(
-                raw_cells, summary, dictionaries, head_restorer
+            pl_etymology.merge_texts_into(position, raw_cells)
+            cells = (
+                _restore_cells(
+                    raw_cells,
+                    summary,
+                    dictionaries,
+                    head_restorer,
+                    row_num=position,
+                )
+                if needs_restore_cells
+                else raw_cells
             )
+            if forms_source.active:
+                forms_source.restore_into(position, cells)
+            forms_sense_index.restore_into(position, cells)
             if form_headers.active:
                 form_headers.merge_into(position, cells)
             if etymology_nodes.active:
                 etymology_nodes.merge_into(position, cells)
+            if etymology_links.active or ETYMOLOGY_LINKS_KEY in summary:
+                etymology_links.merge_into(position, cells)
+            pl_etymology.merge_links_into(position, cells)
+            plwn_synsets.merge_into(position, cells)
+            plwn_entries.merge_into(position, cells)
+            related.merge_into(position, cells)
+            out_cells = (
+                cells
+                if plwn_synsets.active or plwn_entries.active or not need_join
+                else join_cells(cells, names, summary)
+            )
             yield Record(
                 file,
                 table,
                 int(cells[TOKEN_RECORD_COLUMN]) if numbered else position,
-                join_cells(cells, names, summary) if joined else cells,
+                out_cells,
             )
 
 
@@ -185,13 +338,47 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
     derived_head_cols = summary.get(DERIVED_HEAD_TEMPLATES_KEY, {}).get(
         "columns", ()
     )
+    derived_source_col = summary.get(DERIVED_FORMS_SOURCE_KEY, {}).get(
+        "column", ""
+    )
+    derived_si_col = summary.get(DERIVED_FORMS_SENSE_INDEX_KEY, {}).get(
+        "column", ""
+    )
+    has_ety_links = ETYMOLOGY_LINKS_KEY in summary
+    has_pl_ety = PL_ETYMOLOGY_KEY in summary
+    has_related = RELATED_KEY in summary
+    if PLWN_SYNSETS_KEY in summary:
+        return [
+            "position",
+            "id",
+            "record",
+            *summary.get(CONSTANT_COLUMNS_KEY, ()),
+        ]
+    if PLWN_ENTRIES_KEY in summary:
+        return [
+            "position",
+            "written_form",
+            "part_of_speech",
+            *summary.get(DERIVED_TEMPLATE_COLUMNS_KEY, ()),
+            "record",
+            *summary.get(CONSTANT_COLUMNS_KEY, ()),
+        ]
     columns = [
-        *summary["columns"],
+        *collapse_column_names(
+            summary["columns"], summary.get(SPLIT_ID_COLUMNS_KEY, {})
+        ),
         *summary.get(CONSTANT_COLUMNS_KEY, ()),
         *summary.get(MAPPED_COLUMNS_KEY, ()),
+        *summary.get(DERIVED_PREFIX_COLUMNS_KEY, ()),
+        *summary.get(DERIVED_TEMPLATE_COLUMNS_KEY, ()),
         *summary.get(SHAPE_CONSTANT_COLUMNS_KEY, ()),
         *companion_cols,
         *derived_head_cols,
+        *([derived_source_col] if derived_source_col else []),
+        *([derived_si_col] if derived_si_col else []),
+        *(["etymology_links"] if has_ety_links else []),
+        *(("etymology_texts", "etymology_links") if has_pl_ety else ()),
+        *(RELATED_SOURCE_COLUMNS if has_related else ()),
     ]
     if TokenRows.from_summary(summary):
         return columns

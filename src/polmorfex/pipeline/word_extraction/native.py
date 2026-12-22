@@ -36,31 +36,41 @@ def native_words(
     out: WordTable,
     *,
     fields: tuple[str, ...],
-    table: str = "records",
+    tables: tuple[str, ...] = ("records",),
     lists: tuple[str, ...] = (),
 ) -> None:
-    """Export the words of the ``fields`` and ``lists`` of a table."""
-    columns = source.columns(table)
-    out.start(native_names(columns))
-    for record in source.records(table):
-        values = record.values_for(columns)
-        json_cells = record.file.endswith(
-            (".json", ".jsonl", ".jsonl.gz", ".parquet")
+    """Export the words of the ``fields`` and ``lists`` of table(s)."""
+    active_tables = tuple(
+        name
+        for name in tables
+        if any(name in ft for ft in source.files.values())
+    )
+    columns = tuple(
+        dict.fromkeys(
+            name for name in active_tables for name in source.columns(name)
         )
-        emitted = False
-        for field in fields:
-            word = cell_value(
-                record.cells.get(field, ""), json_cell=json_cells
+    )
+    out.start(native_names(columns))
+    for current in active_tables:
+        for record in source.records(current):
+            values = record.values_for(columns)
+            json_cells = record.file.endswith(
+                (".json", ".jsonl", ".jsonl.gz", ".parquet")
             )
-            words = re.split(r"[/,;]", word) if field in lists else [word]
-            for value in words:
-                # Separators belong to the source's list syntax.
-                item = value.strip() if field in lists else value
-                if item and (field not in lists or item != "-"):
-                    out.write(item, record, field, values)
-                    emitted = True
-        if not emitted:
-            out.write("", record, fields[0], values)
+            emitted = False
+            for field in fields:
+                word = cell_value(
+                    record.cells.get(field, ""), json_cell=json_cells
+                )
+                words = re.split(r"[/,;]", word) if field in lists else [word]
+                for value in words:
+                    # Separators belong to the source's list syntax.
+                    item = value.strip() if field in lists else value
+                    if item and (field not in lists or item != "-"):
+                        out.write(item, record, field, values)
+                        emitted = True
+            if not emitted:
+                out.write("", record, fields[0], values)
 
 
 def token_words(

@@ -1,12 +1,12 @@
 stage: 00c_normalized_sources
 stats:
   per_source:
-    ccpl: 789873
-    kaikki_enwiktionary: 1893908
-    kaikki_plwiktionary: 2066471
+    ccpl: 780715
+    kaikki_enwiktionary: 99348
+    kaikki_plwiktionary: 1372341
     morphynet: 117422
     nkjp1m: 1215875
-    obserwatorium_uw: 2835
+    obserwatorium_uw: 1888
     plwordnet: 807314
     polimorf: 8505685
     polish_wfn: 262887
@@ -14,21 +14,20 @@ stats:
     unisegments_metamorphosis: 195
     wiktionary_prefixes: 976
     wiktionary_suffixes: 4540
-  total_records: 23126544
+  total_records: 20627749
 tables:
   ccpl/sample_entries.tsv:
     path: ccpl/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 16794
-    sha256: a892f04649bcadd9f98c821d4b0dc4101527a617c4088b0eb39b908c72f9b5b8
+    bytes: 16688
+    sha256: 5428ac0cfbb597f67ae0156c1e159b3032996a912145ac8b2ac66be781030f6b
     columns:
     - form
     - lemma
     - pos
     - token
     - analyses
-    - parts
     - context
     - form_key
     - lemma_key
@@ -38,9 +37,9 @@ tables:
   kaikki_enwiktionary/sample_entries.tsv:
     path: kaikki_enwiktionary/sample_entries.tsv
     storage: git
-    rows: 145
-    bytes: 167255
-    sha256: 2d7b244369a0a034667c7a8bbf427528a06135448ac087f17d7c8de7fb179192
+    rows: 100
+    bytes: 52092
+    sha256: 53eb12c1e0a15a9e62ca0eac6dc0a9e2e5e7b409fcc7b2512222e8f13b516cb0
     columns:
     - form
     - lemma
@@ -50,14 +49,12 @@ tables:
     - token
     - formation
     - origin
-    - links
     - analyses
     - senses
     - templates
     - etymology
     - relations
     - affix_info
-    - labels
     - form_key
     - lemma_key
     - sources
@@ -66,9 +63,9 @@ tables:
   kaikki_plwiktionary/sample_entries.tsv:
     path: kaikki_plwiktionary/sample_entries.tsv
     storage: git
-    rows: 138
-    bytes: 128996
-    sha256: 17ce2ed1b6e48b9fdbea070d1d5a3ce81160e138727cd065c459a181d40b35be
+    rows: 100
+    bytes: 99871
+    sha256: b804eec1481ff9136179ea85e0f506cf6d880ca74fddef13376040ecb93382bb
     columns:
     - form
     - lemma

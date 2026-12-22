@@ -38,6 +38,7 @@ from polmorfex.pipeline.singleton_lists.constants import (
     UNWRAPPED_OBJECTS,
 )
 from polmorfex.pipeline.singleton_lists.dataclasses import (
+    CompactSenseIndexSpec,
     ShapeConstantSpec,
     TableSplit,
 )
@@ -49,6 +50,36 @@ from polmorfex.pipeline.singleton_lists.registry import (
 if TYPE_CHECKING:
     import re
     from collections.abc import Mapping, Sequence
+
+
+def compact_sense_index_cell(cell: str, spec: CompactSenseIndexSpec) -> str:
+    """Encode ``"1.1"`` as ``""`` and ``"<N>.1"`` as bare ``"<N>"``."""
+    if not cell:
+        return "-"
+    if cell == "null":
+        return cell
+    value = json.loads(cell)
+    if not isinstance(value, str) or not value.endswith(spec.suffix):
+        msg = f"Unexpected {spec.column} value: {value!r}"
+        raise ValueError(msg)
+    if value == spec.default:
+        return ""
+    stem = value.removesuffix(spec.suffix)
+    if not stem.isdigit():
+        msg = f"Expected numeric prefix in {spec.column}: {value!r}"
+        raise ValueError(msg)
+    return stem
+
+
+def expand_sense_index_cell(cell: str, spec: Mapping[str, Any]) -> str:
+    """Restore a compact sense index cell to its JSON string form."""
+    if not cell:
+        return json_text(str(spec["default"]))
+    if cell == "-":
+        return ""
+    if cell == "null":
+        return cell
+    return json_text(f"{cell}{spec['suffix']}")
 
 
 def json_text(value: object) -> str:
@@ -366,29 +397,51 @@ def expand_uniform_cells(
     return updated
 
 
+def table_splits_for(
+    source: str, active_columns: Sequence[str]
+) -> tuple[TableSplit, ...]:
+    """Return active sub-table split rules for ``source``."""
+    configured = TABLE_SPLITS.get(source, ())
+    if not configured:
+        return ()
+    present = set(active_columns)
+    result: list[TableSplit] = []
+    for spec in configured:
+        if spec.required_column not in present:
+            continue
+        if any(col not in present for col, _ in spec.exact_values):
+            continue
+        empty_cols = tuple(c for c in spec.empty_columns if c in present)
+        const_cols = tuple(
+            (col, val) for col, val in spec.constant_columns if col in present
+        )
+        defer_vals = tuple(
+            (col, val) for col, val in spec.defer_values if col in present
+        )
+        defer_cols = tuple(
+            c for c in spec.defer_non_null_columns if c in present
+        )
+        result.append(
+            TableSplit(
+                spec.table_name,
+                spec.required_column,
+                empty_cols,
+                spec.exact_values,
+                const_cols,
+                spec.column_order,
+                defer_vals,
+                defer_cols,
+            )
+        )
+    return tuple(result)
+
+
 def table_split_for(
     source: str, active_columns: Sequence[str]
 ) -> TableSplit | None:
-    """Return the active sub-table split rule for ``source``, if any."""
-    configured = TABLE_SPLITS.get(source)
-    if configured is None:
-        return None
-    present = set(active_columns)
-    if configured.required_column not in present:
-        return None
-    empty_cols = tuple(c for c in configured.empty_columns if c in present)
-    const_cols = tuple(
-        (col, val)
-        for col, val in configured.constant_columns
-        if col in present
-    )
-    return TableSplit(
-        configured.table_name,
-        configured.required_column,
-        empty_cols,
-        const_cols,
-        configured.column_order,
-    )
+    """Return the first active sub-table split rule for ``source``."""
+    splits = table_splits_for(source, active_columns)
+    return splits[0] if splits else None
 
 
 def _is_excluded(

@@ -18,14 +18,42 @@ class ShapeConstantSpec:
 
 
 @dataclass(frozen=True, slots=True)
+class DerivedPrefixSpec:
+    """Column derived from ``source.split(separator)[0]``."""
+
+    source: str
+    separator: str = ":"
+
+
+@dataclass(frozen=True, slots=True)
+class DerivedTemplateSpec:
+    """Column equal to ``f"{prefix}{row[source]}"``."""
+
+    source: str
+    prefix: str
+
+
+@dataclass(frozen=True, slots=True)
+class CompactSenseIndexSpec:
+    """Rule storing ``<N><suffix>`` sense indices as bare integers."""
+
+    column: str = "senses.sense_index"
+    default: str = "1.1"
+    suffix: str = ".1"
+
+
+@dataclass(frozen=True, slots=True)
 class TableSplit:
     """Rule routing matching active rows to a narrower sub-table."""
 
     table_name: str
     required_column: str
-    empty_columns: tuple[str, ...]
+    empty_columns: tuple[str, ...] = ()
+    exact_values: tuple[tuple[str, str], ...] = ()
     constant_columns: tuple[tuple[str, str], ...] = ()
     column_order: tuple[str, ...] = ()
+    defer_values: tuple[tuple[str, str], ...] = ()
+    defer_non_null_columns: tuple[str, ...] = ()
 
     def matches(self, row: Mapping[str, str]) -> bool:
         """Return whether ``row`` belongs to this sub-table."""
@@ -37,7 +65,9 @@ class TableSplit:
 
         if not cell_has_value(row.get(self.required_column, "")):
             return False
-        return not any(row.get(col, "") for col in self.empty_columns)
+        if any(row.get(col, "") for col in self.empty_columns):
+            return False
+        return all(row.get(col, "") == val for col, val in self.exact_values)
 
 
 @dataclass(frozen=True, slots=True)

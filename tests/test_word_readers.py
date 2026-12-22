@@ -136,20 +136,22 @@ def test_ccpl_empty_document_gives_no_words(tmp_path: Path) -> None:
     with zipfile.ZipFile(paths[1], "w") as archive:
         archive.writestr(
             "old/1.ann.xml",
-            "<chunkList><tok><orth>kot</orth></tok></chunkList>",
+            "<chunkList><tok><orth>kot</orth>"
+            '<lex disamb="1"><base>kot</base>'
+            "<ctag>subst:sg:nom:m2</ctag></lex></tok></chunkList>",
         )
-    assert assert_staged(reader(paths), tmp_path) == [Entry("kot", token=True)]
+    assert assert_staged(reader(paths), tmp_path) == [
+        Entry("kot", "kot", "subst:sg:nom:m2", token=True)
+    ]
 
 
 def test_ccpl_keeps_the_words_of_a_broken_document(tmp_path: Path) -> None:
-    """Some documents are not well-formed XML."""
+    """Broken XML without ``<lex>`` defers in 00b."""
     reader = get_reader("ccpl")
     path = tmp_path / "a.zip"
     with zipfile.ZipFile(path, "w") as archive:
         archive.writestr("a/1.ann.xml", "<tok><orth>jest</orth><base>M/base>")
-    assert assert_staged(reader((path,)), tmp_path) == [
-        Entry("jest", token=True)
-    ]
+    assert list(reader((path,)).read()) == [Entry("jest", token=True)]
 
 
 def test_kaikki_skips_what_is_not_a_word(tmp_path: Path) -> None:
@@ -522,47 +524,47 @@ def test_plwordnet_reads_lemmas_qualifiers_and_relations(
         '<?xml version="1.0" encoding="UTF-8"?>'
         '<LexicalResource xmlns:dc="https://globalwordnet.github.io/schemas/dc/">'
         '<Lexicon id="plwn" language="pl" version="5.0">'
-        '<LexicalEntry id="e1">'
+        '<LexicalEntry id="plwn-ent-1">'
         '<Lemma writtenForm="kot" partOfSpeech="n"/>'
-        '<Sense id="s1" synset="syn1">'
-        '<SenseRelation target="s4" relType="derivation"/>'
-        '<SenseRelation target="s5" relType="anto_gradable"/>'
+        '<Sense id="plwn-unt-1" synset="plwn-syn-1">'
+        '<SenseRelation target="plwn-unt-4" relType="derivation"/>'
+        '<SenseRelation target="plwn-unt-5" relType="anto_gradable"/>'
         "</Sense>"
         "</LexicalEntry>"
-        '<LexicalEntry id="e2">'
+        '<LexicalEntry id="plwn-ent-2">'
         '<Lemma writtenForm="kocur" partOfSpeech="n"/>'
-        '<Sense id="s2" synset="syn1"/>'
+        '<Sense id="plwn-unt-2" synset="plwn-syn-1"/>'
         "</LexicalEntry>"
-        '<LexicalEntry id="e3">'
+        '<LexicalEntry id="plwn-ent-3">'
         '<Lemma writtenForm="kotek" partOfSpeech="n"/>'
-        '<Sense id="s3" synset="syn2">'
-        '<SenseRelation target="s1" relType="diminutive"/>'
+        '<Sense id="plwn-unt-3" synset="plwn-syn-2">'
+        '<SenseRelation target="plwn-unt-1" relType="diminutive"/>'
         "</Sense>"
         "</LexicalEntry>"
-        '<LexicalEntry id="e4">'
+        '<LexicalEntry id="plwn-ent-4">'
         '<Lemma writtenForm="koci" partOfSpeech="a"/>'
-        '<Sense id="s4" synset="syn3"/>'
+        '<Sense id="plwn-unt-4" synset="plwn-syn-3"/>'
         "</LexicalEntry>"
-        '<LexicalEntry id="e5">'
+        '<LexicalEntry id="plwn-ent-5">'
         '<Lemma writtenForm="pies" partOfSpeech="n"/>'
-        '<Sense id="s5" synset="syn4"/>'
+        '<Sense id="plwn-unt-5" synset="plwn-syn-4"/>'
         "</LexicalEntry>"
-        '<LexicalEntry id="e6">'
+        '<LexicalEntry id="plwn-ent-6">'
         '<Lemma writtenForm="ssak" partOfSpeech="n"/>'
-        '<Sense id="s6" synset="syn5"/>'
+        '<Sense id="plwn-unt-6" synset="plwn-syn-5"/>'
         "</LexicalEntry>"
-        '<LexicalEntry id="e7">'
+        '<LexicalEntry id="plwn-ent-7">'
         '<Lemma writtenForm="CZASOWNIK" partOfSpeech="v"/>'
-        '<Sense id="s7" synset="syn6"/>'
+        '<Sense id="plwn-unt-7" synset="plwn-syn-6"/>'
         "</LexicalEntry>"
-        '<LexicalEntry id="e8">'
+        '<LexicalEntry id="plwn-ent-8">'
         '<Lemma writtenForm="kot\u00a0domowy" partOfSpeech="n"/>'
-        '<Sense id="s8" synset="syn1"/>'
+        '<Sense id="plwn-unt-8" synset="plwn-syn-1"/>'
         "</LexicalEntry>"
-        '<Synset id="syn1" ili="" partOfSpeech="n">'
-        '<SynsetRelation target="syn5" relType="hypernym"/>'
+        '<Synset id="plwn-syn-1" ili="" partOfSpeech="n">'
+        '<SynsetRelation target="plwn-syn-5" relType="hypernym"/>'
         "</Synset>"
-        '<Synset id="syn5" ili="" partOfSpeech="n"/>'
+        '<Synset id="plwn-syn-5" ili="" partOfSpeech="n"/>'
         "</Lexicon></LexicalResource>"
     )
     path = tmp_path / "plwordnet.xml.gz"
