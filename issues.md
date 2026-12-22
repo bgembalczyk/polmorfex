@@ -548,7 +548,7 @@ Analiza (stan `HEAD` `4e2140d`):
 | `pipeline/relation_tables/data_classes.py` | `WrittenRelationTables`, `PairAnnotations` | *(pusty)* | Po wydzieleniu usunąć `data_classes.py`. Powiązane z `REF-198` i `REF-199`. |
 | `pipeline/relation_partition/dataclasses.py` | `PartitionedRelations`, `QualifiedSplit` | *(pusty)* | Przenieść też pomocniczą `qualifier_bucket` (do `qualified_split.py` lub `functions.py`) i usunąć `dataclasses.py`. Powiązane z `REF-196`. |
 | `pipeline/morph_stats/dataclasses.py` | 12 klas (`BaseMorphStats`, `CliticStats`, `EndingStats`, `InterfixStats`, `PrefixStats`, `RecordContext`, `SeparatorStats`, `StemStats`, `SuffixStats`, `WordRecord`, `RoleStats`, `CoverageCounters`) | `DerivPosIndex`, `DerivationalSplits`, `MorphPiece`, `TypedSpan`, `WrittenMorphTables` | 7 klas `*_stats.py` dziedziczy z `BaseMorphStats` (brak cykli po wydzieleniu `base_morph_stats.py`). |
-| `pipeline/morph_inventory/dataclasses.py` | `StreamAudit` | `InflSegRow`, `MorphInventoryOptions`, `MorphInventoryResult`, `UpstreamContext` | Powiązane z `REF-188` i `REF-33` (`EXAMPLE_LIMIT`). |
+| `pipeline/morph_inventory/dataclasses.py` | `StreamAudit` | `MorphInventoryOptions` (pozostałe trzy klasy wydziela `REF-232`) | Powiązane z `REF-188` i `REF-33` (`EXAMPLE_LIMIT`). |
 | `pipeline/inflectional_segmentation/dataclasses.py` | `BuildCounters`, `InflectionInputs`, `OutputTables`, `ProcessingContext`, `InflectionalSegmentationResult` | `InflectionRules`, `PairClassification`, `IdentityClassification`, `InflectionalSegmentationOptions` | Powiązane z `REF-182` i `REF-183`. |
 | `pipeline/derivational_segmentation/dataclasses.py` | `Pair`, `CutSets`, `SortedOutputs`, `SortContext`, `DeferredSummaries`, `SegmentationCounts`, `SegmentationContext`, `DerivationalSegmentationResult` | `DerivationalSegmentationOptions` | — |
 | `pipeline/compound_detection/dataclasses.py` | `Boundaries`, `BoundaryAcc`, `ChainConfig`, `CompoundDetectionResult`, `WordIndex`, `CompoundPaths`, `MorphologyData`, `CompoundRows` | `CompoundDetectionOptions`, `build_chain_configs` | Zgodnie z aktualizacją z 2026-12-22 pozostawić `build_chain_configs` w `dataclasses.py`, importując `ChainConfig` z nowego modułu. `pick_longer` osobno w `REF-180`, alias `Chain` w `REF-229`. |
@@ -726,6 +726,33 @@ Analiza (stan `HEAD` `92b05e0`):
   w REF-223.
 - Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
   `pytest` (`tests/test_morph_inventory.py`, `tests/test_golden.py`).
+
+### REF-232 — wydzielić `InflSegRow`, `MorphInventoryResult` i `UpstreamContext` z `morph_inventory/dataclasses.py`
+
+- [ ] Przenieść każdą z klas z
+  `src/polmorfex/pipeline/morph_inventory/dataclasses.py` do osobnego
+  modułu w tym samym pakiecie: `infl_seg_row.py`,
+  `morph_inventory_result.py` i `upstream_context.py`. Czwartą klasę,
+  `StreamAudit` (`stream_audit.py`), obejmuje już `REF-223`.
+
+Analiza (stan `HEAD` `957997b`):
+
+- W `dataclasses.py` pozostaje tylko `MorphInventoryOptions`.
+- `UpstreamContext` potrzebuje `InflSegRow` i `StreamAudit` w czasie
+  wykonania. `InflSegRow` używa `UpstreamContext` wyłącznie w adnotacji,
+  więc ten import umieścić pod `TYPE_CHECKING`.
+- `loading.py` importuje z `dataclasses.py` tylko `StreamAudit`. Po jego
+  wydzieleniu sprawdzić, czy lokalne importy z `loading.py` w
+  `UpstreamContext.load` i `iter_inflection_stream` (`noqa: PLC0415`)
+  można przenieść na poziom modułu.
+- Przepiąć importy w `__init__.py` (zachować re-eksporty), `functions.py`,
+  `loading.py` i `streaming.py`. `pipeline/__init__.py` i
+  `runner/dataclasses.py` importują z pakietu, więc nie wymagają zmian.
+- Wykonać razem z częścią `REF-223` dotyczącą `StreamAudit`;
+  skoordynować z `REF-231` (rozpakowywanie w `UpstreamContext.load`).
+- Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_morph_inventory.py`, `tests/test_golden.py`) oraz
+  sprawdzenie braku importów cyklicznych.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
