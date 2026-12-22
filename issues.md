@@ -758,9 +758,11 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-197 — `relation_partition/__init__.py` bez importów spoza pakietu
 
-- [ ] Usunąć z `src/polmorfex/pipeline/relation_partition/__init__.py`
+- [x] Usunąć z `src/polmorfex/pipeline/relation_partition/__init__.py`
   importy (i odpowiadające im wpisy w `__all__`) pochodzące spoza
-  `src/polmorfex/pipeline/relation_partition/`.
+  `src/polmorfex/pipeline/relation_partition/`. (2026-12-21: usunięto
+  import `LEMMA_POS_FLAGS`, `NON_DICT_SOURCES` i wpisy w `__all__`;
+  ruff, mypy --strict i pytest przeszły.)
 
 Analiza (stan `HEAD` po `cb726d8`):
 
