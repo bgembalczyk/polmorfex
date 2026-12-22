@@ -115,6 +115,14 @@ from polmorfex.pipeline.pl_cleanup import (
     clean_pl_forms_row,
     encode_pl_etymology_links,
 )
+from polmorfex.pipeline.plwordnet_cleanup import (
+    PLWN_SOURCE,
+    PLWN_SYNSET_COLUMNS,
+    PLWN_SYNSET_SOURCE_COLUMNS,
+    PLWN_SYNSETS_KEY,
+    PlWordNetSynsetWriter,
+    write_plwn_relation_types,
+)
 from polmorfex.pipeline.related_cleanup import (
     RELATED_CLEANUP_SOURCES,
     RELATED_COLLOCATIONS_COLUMNS,
@@ -562,6 +570,7 @@ class TableWriters:
     clean_related: bool
     clean_pl_forms: bool
     clean_pl_etymology: bool
+    plwn_synsets: PlWordNetSynsetWriter | None
     text_cleanup: TextCleanupSpec | None
     dedup_groups: dict[str, tuple[str, ...]]
     deduplicate_rows: bool
@@ -850,10 +859,15 @@ class TableWriters:
             active_target = target.with_name(f"{active_part}{TSV_SUFFIX}")
         part_cols = self._columns_for(active_part)
         if active_part not in self.active:
+            cols_hdr = (
+                list(PLWN_SYNSET_COLUMNS)
+                if self.plwn_synsets is not None
+                else expand_column_names(part_cols, self.split_ids)
+            )
             self.active[active_part] = open_writer(
                 stack,
                 active_target,
-                expand_column_names(part_cols, self.split_ids),
+                cols_hdr,
             )
         writer = self.active[active_part]
         self._count_placeholders(active_part, row, part_cols)
@@ -872,7 +886,17 @@ class TableWriters:
                 (writer.rows + 1, ety_nodes),
                 (sampled, word),
             )
-        values = expand_row_values(part_cols, processed, self.split_ids)
+        values = (
+            self.plwn_synsets.write_row(
+                stack,
+                writer.rows + 1,
+                processed,
+                sampled=sampled,
+                key=word,
+            )
+            if self.plwn_synsets is not None
+            else expand_row_values(part_cols, processed, self.split_ids)
+        )
         writer.write_public(
             values,
             self._public_row(writer, values),
@@ -1235,11 +1259,14 @@ class TableWriters:
         processed, reason, defer_cols = payload
         sampled, word = sampling
         if part not in self.active:
-            self.active[part] = open_writer(
-                stack,
-                target,
-                expand_column_names(self._columns_for(part), self.split_ids),
+            cols_hdr = (
+                list(PLWN_SYNSET_COLUMNS)
+                if self.plwn_synsets is not None
+                else expand_column_names(
+                    self._columns_for(part), self.split_ids
+                )
             )
+            self.active[part] = open_writer(stack, target, cols_hdr)
         if part not in self.deferred:
             deferred_target = (
                 self.root / DEFERRED_DIRNAME / target.relative_to(self.root)
@@ -1971,6 +1998,74 @@ class TableWriters:
             return [*values, self.source]
         return list(values)
 
+    def _plwn_synset_summary(
+        self, summary: dict[str, Any], part: str, part_cols_set: set[str]
+    ) -> dict[str, Any]:
+        """Build simplified summary for normalized plWordNet synsets."""
+        summary["columns"] = list(PLWN_SYNSET_COLUMNS)
+        summary["json_columns"] = []
+        self._apply_column_metadata(summary, part, part_cols_set)
+        if part in self.deferred:
+            summary["deferred_file"] = deferred_summary(
+                self.root,
+                self.deferred[part],
+                (self.columns, self.json_columns),
+                self.deferred_by_reason[part],
+                self.deferred_by_cols[part],
+            )
+        return summary
+
+    def _finish_active_summary(
+        self,
+        summary: dict[str, Any],
+        part: str,
+        part_cols_set: set[str],
+    ) -> dict[str, Any]:
+        """Attach sidecar summaries to an active table summary."""
+        if part in self.deferred:
+            summary["deferred_file"] = deferred_summary(
+                self.root,
+                self.deferred[part],
+                (self.columns, self.json_columns),
+                self.deferred_by_reason[part],
+                self.deferred_by_cols[part],
+            )
+        if part in self.deferred_forms:
+            summary[DEFERRED_FORMS_KEY] = deferred_forms_summary(
+                self.root,
+                self.deferred_forms[part],
+                self.deferred_forms_reasons[part],
+                self.deferred_forms_rows[part],
+            )
+        if part in self.etymology_nodes:
+            summary[ETYMOLOGY_NODES_KEY] = etymology_nodes_summary(
+                self.root,
+                self.etymology_nodes[part],
+                self.etymology_nodes_rows[part],
+                drop_template_index=not self.etymology_nodes_multi_tmpl.get(
+                    part, False
+                ),
+            )
+        self._apply_etymology_links_metadata(summary, part)
+        self._apply_related_metadata(summary, part)
+        self._apply_pl_etymology_metadata(summary, part)
+        if self.form_header_rule and (
+            part in self.form_headers
+            or self.form_headers_standard.get(part, 0) > 0
+        ):
+            summary[FORM_HEADERS_KEY] = form_headers_summary(
+                self.root,
+                self.form_headers.get(part),
+                self.form_header_rule,
+                (
+                    self.form_headers_rows.get(part, 0),
+                    self.form_headers_standard.get(part, 0),
+                ),
+            )
+        self._apply_derived_row_metadata(summary, part)
+        _ = part_cols_set
+        return summary
+
     def active_summary(
         self, part: str, base_lifted: dict[str, Any]
     ) -> dict[str, Any]:
@@ -2083,6 +2178,8 @@ class TableWriters:
             or (self.clean_pl_etymology and col == "etymology_texts")
         ]
         summary = self.active[part].summary(self.root)
+        if self.plwn_synsets is not None:
+            return self._plwn_synset_summary(summary, part, part_cols_set)
         summary["columns"] = expand_column_names(part_cols, self.split_ids)
         summary["json_columns"] = expand_column_names(
             active_json, self.split_ids
@@ -2110,48 +2207,7 @@ class TableWriters:
             }
         self._apply_column_metadata(summary, part, part_cols_set)
         summary.update(lifted_meta)
-        if part in self.deferred:
-            summary["deferred_file"] = deferred_summary(
-                self.root,
-                self.deferred[part],
-                (self.columns, self.json_columns),
-                self.deferred_by_reason[part],
-                self.deferred_by_cols[part],
-            )
-        if part in self.deferred_forms:
-            summary[DEFERRED_FORMS_KEY] = deferred_forms_summary(
-                self.root,
-                self.deferred_forms[part],
-                self.deferred_forms_reasons[part],
-                self.deferred_forms_rows[part],
-            )
-        if part in self.etymology_nodes:
-            summary[ETYMOLOGY_NODES_KEY] = etymology_nodes_summary(
-                self.root,
-                self.etymology_nodes[part],
-                self.etymology_nodes_rows[part],
-                drop_template_index=not self.etymology_nodes_multi_tmpl.get(
-                    part, False
-                ),
-            )
-        self._apply_etymology_links_metadata(summary, part)
-        self._apply_related_metadata(summary, part)
-        self._apply_pl_etymology_metadata(summary, part)
-        if self.form_header_rule and (
-            part in self.form_headers
-            or self.form_headers_standard.get(part, 0) > 0
-        ):
-            summary[FORM_HEADERS_KEY] = form_headers_summary(
-                self.root,
-                self.form_headers.get(part),
-                self.form_header_rule,
-                (
-                    self.form_headers_rows.get(part, 0),
-                    self.form_headers_standard.get(part, 0),
-                ),
-            )
-        self._apply_derived_row_metadata(summary, part)
-        return summary
+        return self._finish_active_summary(summary, part, part_cols_set)
 
     def _apply_derived_row_metadata(
         self, summary: dict[str, Any], part: str
@@ -2507,19 +2563,67 @@ class TableWriters:
             summary[COMPANION_TABLES_KEY] = part_companions
 
 
+def _make_plwn_synset_writer(
+    location: tuple[Path, Path],
+    identity: tuple[str, str],
+    active_columns: list[str],
+    *,
+    options: tuple[bool, dict[str, str] | None],
+) -> PlWordNetSynsetWriter | None:
+    """Create a plWordNet synset writer when applicable."""
+    root, directory = location
+    source, table = identity
+    public, plwn_rel_types = options
+    if (
+        source == PLWN_SOURCE
+        and table == "synsets"
+        and set(active_columns) >= PLWN_SYNSET_SOURCE_COLUMNS
+    ):
+        return PlWordNetSynsetWriter(
+            root=root,
+            directory=directory,
+            rel_types=plwn_rel_types if plwn_rel_types is not None else {},
+            public=public,
+        )
+    return None
+
+
+def _attach_plwn_relation_types(
+    root: Path,
+    source: str,
+    tables: dict[str, dict[str, dict[str, Any]]],
+    rel_types: dict[str, str] | None,
+    *,
+    public: bool,
+) -> None:
+    """Write shared plWordNet ``relation_types.tsv`` and link it."""
+    if not rel_types:
+        return
+    rt_meta = write_plwn_relation_types(
+        root, root / source, rel_types, public=public
+    )
+    if rt_meta is None:
+        return
+    for file_tables in tables.values():
+        for tbl_meta in file_tables.values():
+            if PLWN_SYNSETS_KEY in tbl_meta:
+                tbl_meta[PLWN_SYNSETS_KEY]["relation_types_file"] = rt_meta
+
+
 def export_table(
     root: Path,
     raw: RawSource,
     table: str,
     files: list[str],
     *,
-    public: bool,
+    options: tuple[bool, dict[str, str] | None] = (False, None),
 ) -> dict[str, dict[str, Any]]:
     """Copy the ``table`` of ``files`` to TSVs and summarize them.
 
     The result has the table, or a table for each value of its
     partition column, in the order of their first rows.
     """
+    public, plwn_rel_types = options
     source = raw.source
     first = raw.files[files[0]][table]
     reshaped = RESHAPED.get(source)
@@ -2591,6 +2695,12 @@ def export_table(
     }
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
     path = root / (Path(source) / name.name if len(files) > 1 else name)
+    plwn_synsets = _make_plwn_synset_writer(
+        (root, path.parent),
+        (source, table),
+        active_columns,
+        options=options,
+    )
     writers = TableWriters(
         root=root,
         source=source,
@@ -2651,6 +2761,7 @@ def export_table(
             source in PL_CLEANUP_SOURCES
             and {"etymology_texts", "etymology_links"} <= set(active_columns)
         ),
+        plwn_synsets=plwn_synsets,
         text_cleanup=TEXT_CLEANUP_SPECS.get(source),
         dedup_groups=dedup_groups,
         deduplicate_rows=source in DEDUPLICATE_ROWS,
@@ -2715,10 +2826,40 @@ def export_table(
             writers.write(stack, part, target, row, key)
     writers.finalize_etymology_nodes()
     base_lifted = reshaped.describe(first) if reshaped else {}
-    return {
-        part: writers.active_summary(part, base_lifted)
-        for part in writers.active
-    }
+    return _collect_table_summaries(
+        writers,
+        base_lifted,
+        (root, path.parent),
+        (plwn_synsets, plwn_rel_types),
+        public=public,
+    )
+
+
+def _collect_table_summaries(
+    writers: TableWriters,
+    base_lifted: dict[str, Any],
+    location: tuple[Path, Path],
+    plwn: tuple[PlWordNetSynsetWriter | None, dict[str, str] | None],
+    *,
+    public: bool,
+) -> dict[str, dict[str, Any]]:
+    """Build per-part summary dicts after table export finishes."""
+    root, directory = location
+    plwn_synsets, plwn_rel_types = plwn
+    out: dict[str, dict[str, Any]] = {}
+    for part in writers.active:
+        summary = writers.active_summary(part, base_lifted)
+        if plwn_synsets is not None:
+            rt_meta = (
+                write_plwn_relation_types(
+                    root, directory, plwn_synsets.rel_types, public=public
+                )
+                if plwn_rel_types is None
+                else None
+            )
+            summary[PLWN_SYNSETS_KEY] = plwn_synsets.summary(rt_meta)
+        out[part] = summary
+    return out
 
 
 def export_source(
@@ -2735,16 +2876,27 @@ def export_source(
         groups = {raw.source: files}
     else:
         groups = {file: [file] for file in files}
+    is_public = raw.source in public
+    plwn_rel_types: dict[str, str] | None = (
+        {} if raw.source == PLWN_SOURCE else None
+    )
     for key, members in groups.items():
         for table in raw.files[members[0]]:
             summaries = export_table(
-                root, raw, table, members, public=raw.source in public
+                root,
+                raw,
+                table,
+                members,
+                options=(is_public, plwn_rel_types),
             )
             for name, summary in summaries.items():
                 tables.setdefault(key, {})[name] = summary
                 rows += int(summary["rows"])
                 if "deferred_file" in summary:
                     deferred += int(summary["deferred_file"]["rows"])
+    _attach_plwn_relation_types(
+        root, raw.source, tables, plwn_rel_types, public=is_public
+    )
     return raw.source, tables, rows, deferred
 
 

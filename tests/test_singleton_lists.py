@@ -1228,29 +1228,42 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
     syn_path.parent.mkdir(parents=True, exist_ok=True)
     syn_records = [
         {
-            "id": "s1",
+            "position": 1,
+            "id": "plwn-syn-1",
             "record": {
                 "tag": "Synset",
-                "attributes": {"id": "s1", "ili": "i1", "partOfSpeech": "n"},
+                "attributes": {
+                    "id": "plwn-syn-1",
+                    "ili": "i1",
+                    "partOfSpeech": "n",
+                },
                 "children": [
                     {
                         "tag": "SynsetRelation",
-                        "attributes": {"target": "s2", "relType": "hypernym"},
+                        "attributes": {
+                            "target": "plwn-syn-2",
+                            "relType": "hypernym",
+                        },
                     }
                 ],
             },
             "dataset": "plwordnet",
         },
         {
-            "id": "s2",
+            "position": 2,
+            "id": "plwn-syn-2",
             "record": {
                 "tag": "Synset",
-                "attributes": {"id": "s2", "ili": "i2", "partOfSpeech": "n"},
+                "attributes": {
+                    "id": "plwn-syn-2",
+                    "ili": "i2",
+                    "partOfSpeech": "n",
+                },
                 "children": [
                     {
                         "tag": "SynsetRelation",
                         "attributes": {
-                            "target": "s1",
+                            "target": "plwn-syn-1",
                             "relType": "hypernym",
                             "note": "rare",
                         },
@@ -1276,7 +1289,12 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
                             "synsets": {
                                 "path": "plwordnet/synsets.jsonl",
                                 "rows": TWO,
-                                "columns": ["id", "record", "dataset"],
+                                "columns": [
+                                    "position",
+                                    "id",
+                                    "record",
+                                    "dataset",
+                                ],
                                 "json_columns": ["record"],
                             }
                         }
@@ -1305,7 +1323,7 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
         )
     )
     assert len(wn_back) == 1
-    assert wn_back[0].cells["id"] == "s1"
+    assert wn_back[0].cells["id"] == "plwn-syn-1"
 
 
 def test_stage00b_unwraps_new_singleton_lists_and_defers_multi(
@@ -3906,9 +3924,14 @@ def test_stage00b_plwordnet_stage4_constants_id_and_strip(
         "written_form": 1,
     }
     assert "dataset" not in syn_meta["columns"]
-    assert syn_meta["text_cleanup"]["stripped_values"] == {
-        "record.children.text": 1
-    }
+    assert syn_meta["columns"] == [
+        "position",
+        "id",
+        "ili",
+        "part_of_speech",
+        "definition",
+    ]
+    assert syn_meta["plwordnet_synsets"]["synset_id_prefix"] == "plwn-syn-"
     raw = RawSource(wn_out, "plwordnet", summary["tables"]["plwordnet"])
     le_back = next(iter(raw.records("lexical_entries")))
     syn_back = next(iter(raw.records("synsets")))
@@ -3918,9 +3941,11 @@ def test_stage00b_plwordnet_stage4_constants_id_and_strip(
     assert json.loads(le_back.cells["record"])["children"][1]["children"] == [
         {"tag": "Example", "text": "przykład"}
     ]
-    assert json.loads(syn_back.cells["record"])["children"] == [
-        {"tag": "Definition", "text": "opis synsetu"}
-    ]
+    assert syn_back.cells["id"] == "plwn-syn-9"
+    assert json.loads(syn_back.cells["record"]) == {
+        "attributes": {"ili": "i1", "partOfSpeech": "a"},
+        "children": [{"tag": "Definition", "text": "opis synsetu"}],
+    }
 
 
 def test_stage00b_wiktionary_affixes_cleanup_and_split(

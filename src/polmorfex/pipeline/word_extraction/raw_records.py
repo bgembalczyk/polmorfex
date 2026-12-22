@@ -37,6 +37,10 @@ from polmorfex.pipeline.lifted_tables import (
 )
 from polmorfex.pipeline.lifted_tables.constants import LISTS_KEY
 from polmorfex.pipeline.pl_cleanup import PL_ETYMOLOGY_KEY, PlEtymologyMerger
+from polmorfex.pipeline.plwordnet_cleanup import (
+    PLWN_SYNSETS_KEY,
+    PlWordNetSynsetMerger,
+)
 from polmorfex.pipeline.related_cleanup import (
     RELATED_KEY,
     RELATED_SOURCE_COLUMNS,
@@ -199,6 +203,7 @@ def _read_tsv_records(
     etymology_nodes = EtymologyNodeMerger(path, summary)
     etymology_links = EtymologyLinkMerger(path, summary)
     pl_etymology = PlEtymologyMerger(path, summary)
+    plwn_synsets = PlWordNetSynsetMerger(path, summary)
     related = RelatedMerger(path, summary)
     head_restorer = HeadTemplateRestorer(path, summary)
     joined = (
@@ -259,12 +264,18 @@ def _read_tsv_records(
             if etymology_links.active or ETYMOLOGY_LINKS_KEY in summary:
                 etymology_links.merge_into(position, cells)
             pl_etymology.merge_links_into(position, cells)
+            plwn_synsets.merge_into(position, cells)
             related.merge_into(position, cells)
+            out_cells = (
+                cells
+                if plwn_synsets.active
+                else (join_cells(cells, names, summary) if joined else cells)
+            )
             yield Record(
                 file,
                 table,
                 int(cells[RECORD]) if numbered else position,
-                join_cells(cells, names, summary) if joined else cells,
+                out_cells,
             )
 
 
@@ -302,6 +313,13 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
     has_ety_links = ETYMOLOGY_LINKS_KEY in summary
     has_pl_ety = PL_ETYMOLOGY_KEY in summary
     has_related = RELATED_KEY in summary
+    if PLWN_SYNSETS_KEY in summary:
+        return [
+            "position",
+            "id",
+            "record",
+            *summary.get(CONSTANT_COLUMNS_KEY, ()),
+        ]
     columns = [
         *collapse_column_names(
             summary["columns"], summary.get(SPLIT_ID_COLUMNS_KEY, {})
