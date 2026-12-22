@@ -41,8 +41,12 @@ from polmorfex.readers import SourceInput, parse_nkjp, parse_tab
 if TYPE_CHECKING:
     from pathlib import Path
 
-EXPECTED_LCP = 3
-EXPECTED_SAMPLE_ROWS = 1
+from tests.test_helpers import (
+    EXPECTED_LCP,
+    EXPECTED_SAMPLE_ROWS,
+    sample_after,
+    sample_words,
+)
 
 
 def test_plain_jsonl_keeps_unicode_line_separator(tmp_path: Path) -> None:
@@ -185,22 +189,6 @@ def test_sample_keeps_every_row_up_to_the_limit(
     assert writer.sample_rows == expected
 
 
-def sample_words(path: Path, order: list[int]) -> list[str]:
-    """Write ``order`` as sampled rows and return the sampled words."""
-    with ExitStack() as stack:
-        writer = SampledTsvWriter(
-            stack,
-            (path / "t.tsv", path / "sample_t.tsv"),
-            ["word"],
-            public_sources=SourceFlag.SGJP,
-        )
-        for i in order:
-            writer.write((f"w{i}",), sampled=True, sources=SourceFlag.SGJP)
-    assert writer.sample_rows <= MAX_SAMPLE_ROWS
-    lines = (path / "sample_t.tsv").read_text(encoding="utf-8").splitlines()
-    return [line.split("\t")[0] for line in lines[1:]]
-
-
 def test_sample_is_capped_and_independent_of_row_order(
     tmp_path: Path,
 ) -> None:
@@ -257,21 +245,6 @@ def test_jsonl_sample_is_indented_and_capped_in_bytes(
     full = (tmp_path / "t.jsonl").read_text(encoding="utf-8").splitlines()
     assert len(full) == count
     assert json.loads(full[0])["word"] == "w0"
-
-
-def sample_after(path: Path, order: list[int]) -> tuple[int, set[str]]:
-    """Write unsampled rows and return the topped-up sample."""
-    with ExitStack() as stack:
-        writer = SampledTsvWriter(
-            stack,
-            (path / "t.tsv", path / "sample_t.tsv"),
-            ["word"],
-            public_sources=SourceFlag.SGJP,
-        )
-        for i in order:
-            writer.write((f"w{i}",), sampled=False, sources=SourceFlag.SGJP)
-    lines = (path / "sample_t.tsv").read_text(encoding="utf-8").splitlines()
-    return writer.sample_rows, {line.split("\t")[0] for line in lines[1:]}
 
 
 def test_short_sample_of_a_large_table_is_topped_up(tmp_path: Path) -> None:

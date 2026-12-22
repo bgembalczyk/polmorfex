@@ -11,7 +11,7 @@ from polmorfex.cli import build_parser, main
 if TYPE_CHECKING:
     from pathlib import Path
 
-USAGE_ERROR = 2
+from tests.test_helpers import USAGE_ERROR
 
 
 @pytest.mark.parametrize(
