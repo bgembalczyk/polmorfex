@@ -23,8 +23,9 @@ from polmorfex.core.source_flags import (
     public_source_ids,
     spec_of,
 )
-from polmorfex.pipeline import build_morph_inventory
+from polmorfex.pipeline import MorphInventoryOptions, build_morph_inventory
 from polmorfex.pipeline.ccpl_table import split_record
+from polmorfex.pipeline.manual_segmentations import Annotation
 from polmorfex.pipeline.parsed_sources import (
     ParsedSourcesOptions,
     parse_sources,
@@ -60,7 +61,6 @@ from polmorfex.sources import find_manifest
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
 
-    from polmorfex.pipeline import MorphInventoryOptions
     from polmorfex.readers import Reader
 
 
@@ -958,3 +958,307 @@ def full_entry() -> Entry:
         relations=(Relation("a", "b", "synonym", sense="1.1"),),
         source_qualifiers="a,b|c",
     )
+
+
+def write_test_tsv(path: Path, header: str, rows: list[str]) -> None:
+    """Write a TSV with a tab-separated ``header``."""
+    write_tsv(path, header.split("\t"), rows)
+
+
+def read_by_key(
+    path: Path,
+    key_cols: int = 1,
+) -> dict[tuple[str, ...], dict[str, str]]:
+    """Read a table as rows keyed by its first ``key_cols`` columns."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    header = lines[0].split("\t")
+    result: dict[tuple[str, ...], dict[str, str]] = {}
+    for line in lines[1:]:
+        cols = line.split("\t")
+        key = tuple(cols[:key_cols])
+        result[key] = dict(zip(header, cols, strict=True))
+    return result
+
+
+def setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
+    """Write the fixture stage outputs; return the options."""
+    s1 = tmp_path / "01"
+    s2 = tmp_path / "02"
+    s3a = tmp_path / "03b"
+    s3b = tmp_path / "03c"
+    s3c = tmp_path / "03d"
+    out = tmp_path / "04"
+
+    write_test_tsv(
+        s1 / "lemmas.tsv",
+        "lemma\tin_morphynet\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
+        "in_nkjp1m\tin_korba\tsource_count",
+        [
+            "abak\t0\t0\t1\t1\t0\t0\t2",
+            "abaka\t0\t0\t1\t1\t0\t0\t2",
+            "aczkolwiek\t0\t0\t1\t1\t1\t0\t3",
+            "anarchokapitalizm\t1\t0\t1\t1\t0\t0\t3",
+            "antybiga\t1\t0\t0\t0\t0\t0\t1",
+            "bez\t0\t0\t1\t1\t1\t0\t3",
+            "bezdomny\t1\t0\t1\t1\t1\t0\t4",
+            "bezczynność\t1\t0\t1\t1\t1\t0\t4",
+            "domowy\t1\t0\t1\t1\t1\t0\t4",
+            "nie\t0\t0\t1\t1\t1\t0\t3",
+            "o\t0\t0\t1\t1\t1\t0\t3",
+            "słownik\t1\t0\t1\t1\t1\t0\t4",
+            "szybki\t0\t0\t1\t1\t1\t0\t3",
+            "szybko\t0\t0\t1\t1\t1\t0\t3",
+        ],
+    )
+    write_test_tsv(
+        s2 / "inflections.tsv",
+        "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
+        "in_nkjp1m\tin_korba\tsource_count\tnkjp1m_freq\ttags",
+        [
+            "abak\tabaka\t0\t1\t1\t0\t0\t2\t0\tsubst:pl:gen:f",
+            "abs-em\tabs\t0\t1\t1\t1\t0\t3\t3\tsubst:sg:inst:m3",
+            (
+                "anarchokapitalizmu\tanarchokapitalizm\t0\t1\t1\t0\t0\t2\t0\t"
+                "subst:sg:gen:m3"
+            ),
+            "bezczynności\tbezczynność\t0\t1\t1\t1\t0\t3\t7\tsubst:sg:gen:f",
+            "czytałabym\tczytać\t0\t1\t1\t1\t0\t3\t42\tcond:sg:f:imperf:pri",
+            "domowego\tdomowy\t0\t1\t1\t1\t0\t3\t12\tadj:sg:gen:m1:pos",
+            "niebezdomnego\tbezdomny\t0\t1\t1\t1\t0\t3\t2\tadj:sg:gen:m1:pos",
+            "słownikami\tsłownik\t0\t1\t1\t1\t0\t3\t5\tsubst:pl:inst:m3",
+        ],
+    )
+    write_test_tsv(
+        s2 / "proper_name_inflections.tsv",
+        "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
+        "in_nkjp1m\tin_korba\tsource_count\tnkjp1m_freq\ttags",
+        [
+            "warszawy\twarszawa\t0\t1\t1\t1\t0\t3\t19\tsubst:sg:gen:f",
+        ],
+    )
+    write_test_tsv(
+        s2 / "identity_forms.tsv",
+        "word\tin_metamorphosis\tin_sgjp\tin_polimorf\tin_nkjp1m\tin_korba\t"
+        "source_count\tpos\tnkjp1m_freq\ttags",
+        [
+            "abak\t0\t1\t1\t0\t0\t2\tN\t0\tsubst:sg:nom:m3",
+            "abaka\t0\t1\t1\t0\t0\t2\tN\t0\tsubst:sg:nom:f",
+            "abs\t0\t1\t1\t1\t0\t3\tN\t1\tsubst:sg:nom:m3",
+            "aczkolwiek\t0\t1\t1\t1\t0\t3\t\t9\tconj",
+            "anarchokapitalizm\t0\t1\t1\t0\t0\t2\tN\t0\tsubst:sg:nom:m3",
+            "bezczynność\t0\t1\t1\t1\t0\t3\tN\t4\tsubst:sg:nom:f",
+            "bezdomny\t0\t1\t1\t1\t0\t3\tJ\t6\tadj:sg:nom:m1:pos",
+            "czytać\t0\t1\t1\t1\t0\t3\tV\t11\tinf:imperf",
+            "domowy\t0\t1\t1\t1\t0\t3\tJ\t8\tadj:sg:nom:m1:pos",
+            "niebezdomnie\t0\t1\t1\t0\t0\t2\tR\t0\tadv:pos",
+            "słownik\t0\t1\t1\t1\t0\t3\tN\t10\tsubst:sg:nom:m3",
+            "szybko\t0\t1\t1\t1\t0\t3\tR\t25\tadv:pos",
+            "warszawa\t0\t1\t1\t1\t0\t3\tproper\t30\tsubst:sg:nom:f",
+        ],
+    )
+    write_test_tsv(
+        s2 / "derivations.tsv",
+        "word\tbase_lemma\tmorpheme\taffix_type\tsource_pos\t"
+        "target_pos\tsources",
+        [
+            "anarchokapitalizm\tanarchokapital\tizm\tsuffix\tN\tN\tmorphynet",
+            "antybiga\tbiga\tanty\tprefix\tN\tN\tmorphynet",
+            "bezczynność\tczynność\tbez\tprefix\tN\tN\tmorphynet",
+            "bezczynność\tbezczynny\tość\tsuffix\tJ\tN\tmorphynet",
+            "bezdomny\tdomny\tbez\tprefix\tJ\tJ\tmorphynet",
+            "domowy\tdom\towy\tsuffix\tN\tJ\tmorphynet",
+            "słownik\tsłowo\tnik\tsuffix\tN\tN\tmorphynet",
+        ],
+    )
+    write_test_tsv(
+        s2 / "ambiguous.tsv",
+        "word\tbase_lemma\tmorpheme\taffix_type\tsource_pos\t"
+        "target_pos\tinflection_sources\tderivation_sources",
+        [
+            "kociak\tkot\tak\tsuffix\tN\tN\tsgjp\tmorphynet",
+        ],
+    )
+    write_test_tsv(
+        s3a / "prefix_segmentations.tsv",
+        "word\tmorphs\tsources",
+        [
+            "antybiga\tanty+biga\tsgjp",
+            "bezdomny\tbez+domny\tsgjp",
+        ],
+    )
+    write_test_tsv(
+        s3a / "suffix_segmentations.tsv",
+        "word\tmorphs\tsources",
+        [
+            "anarchokapitalizm\tanarchokapital+izm\tsgjp",
+            "domowy\tdom+owy\tsgjp",
+            "kociak\tkoci+ak\tsgjp",
+            "słownik\tsłow+nik\tsgjp",
+        ],
+    )
+    write_test_tsv(
+        s3a / "prefix_suffix_segmentations.tsv",
+        "word\tmorphs\tsources",
+        [
+            "bezczynność\tbez+czynn+ość\tsgjp",
+        ],
+    )
+    write_test_tsv(
+        s3a / "no_cut.tsv",
+        "word\tsources",
+        ["abdruk\tsgjp"],
+    )
+    write_test_tsv(
+        s3b / "compounds_o.tsv",
+        "word\tbefore\tchain\tafter\tstems\tsources",
+        [
+            "anarchokapitalizm\t\tanarch+o+kapitalizm\t\t2\tsgjp",
+            "autostop\t\taut+o+stop\t\t2\tsgjp",
+        ],
+    )
+    write_test_tsv(
+        s3c / "inflection_segmentations.tsv",
+        "word\tbase_lemma\tprefix\tstem\tseparator\tending\tclitics\tmorphs",
+        [
+            "abak\tabak\t\tabak\t\t\t\tabak",
+            "abak\tabaka\t\tabak\t\t\t\tabak",
+            "abs-em\tabs\t\tabs\t-\tem\t\tabs+-+em",
+            (
+                "anarchokapitalizmu\tanarchokapitalizm\t\t"
+                "anarchokapitalizm\t\tu\t\tanarchokapitalizm+u"
+            ),
+            "bezczynności\tbezczynność\t\tbezczynnośc\t\ti\t\tbezczynnośc+i",
+            "czytałabym\tczytać\t\tczyt\t\tała\tby+m\tczyt+ała+by+m",
+            "domowego\tdomowy\t\tdomow\t\tego\t\tdomow+ego",
+            (
+                "niebezdomnego\tbezdomny\tnie\tbezdomn\t\tego\t\tnie+bezdomn+ego"
+            ),
+            "słownikami\tsłownik\t\tsłownik\t\tami\t\tsłownik+ami",
+        ],
+    )
+    write_test_tsv(
+        s3c / "proper_inflection_segmentations.tsv",
+        "word\tbase_lemma\tprefix\tstem\tseparator\tending\tclitics\tmorphs",
+        [
+            "warszawa\twarszawa\t\twarszaw\t\ta\t\twarszaw+a",
+            "warszawy\twarszawa\t\twarszaw\t\ty\t\twarszaw+y",
+        ],
+    )
+    write_test_tsv(
+        s3c / "adverb_segmentations.tsv",
+        "word\tbase_adj\tprefix\tstem\tsuffix\tmorphs\tpropagated_morphs",
+        [
+            (
+                "niebezdomnie\tbezdomny\tnie\tbezdomn\tie\t"
+                "nie+bezdomn+ie\tnie+bez+domn+ie"
+            ),
+            "szybko\tszybki\t\tszybk\to\tszybk+o\tszybk+o",
+        ],
+    )
+    write_test_tsv(
+        s3c / "uninflected_words.tsv",
+        "word\tpos",
+        ["aczkolwiek\t-"],
+    )
+    return MorphInventoryOptions(
+        base_lemmas_dir=s1,
+        word_relations_dir=s2,
+        derivations_seg_dir=s3a,
+        compounds_dir=s3b,
+        inflections_seg_dir=s3c,
+        output_dir=out,
+        word_sample_modulus=1,
+        stem_sample_modulus=1,
+    )
+
+
+SOURCE = "unisegments_metamorphosis"
+TOLERANCE = 100
+
+
+def record(
+    form: str,
+    lemma: str,
+    text: str,
+    groups: list[list[int]] | None,
+) -> list[Entry]:
+    """Build the Stage 00c rows of a manual record, one for a lemma."""
+    morphs = tuple(
+        Morph(
+            "".join(form[i] for i in group), group[0], group[-1] + 1
+        )._replace(span=tuple(group))
+        for group in groups or []
+    )
+    return [
+        Entry(
+            form,
+            lemma,
+            segmentation=text.replace(" ", ""),
+            inflection=((lemma,), 2, ""),
+            analyses=(
+                Analysis(
+                    lemma, pos="NOUN", features=(Feature("Case", "Nom"),)
+                ),
+            ),
+            morphs=morphs,
+        )
+    ]
+
+
+def annotation(
+    word: str,
+    lemma: str,
+    segments: tuple[str, ...],
+    reason: str = "",
+) -> Annotation:
+    """Build an ``Annotation`` of the fixture source."""
+    start = 0
+    found = []
+    for morph in segments:
+        found.append(((start, start + len(morph)),))
+        start += len(morph)
+    return Annotation(
+        SOURCE,
+        word,
+        (lemma,),
+        "NOUN",
+        "manual",
+        "tester",
+        "-",
+        segments,
+        tuple(found),
+        (),
+        reason,
+    )
+
+
+def read_rows(path: Path) -> list[dict[str, str]]:
+    """Read a TSV table as rows keyed by column name."""
+    with path.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle, delimiter="\t"))
+
+
+FILE = "korba_xml.zip"
+LAYERS = ("ann_morphosyntax", "ann_segmentation", "text")
+
+
+def row(document: str, layer: str, number: int) -> dict[str, Any]:
+    """Return a Stage 00a KORBA row of a ``document``."""
+    return {
+        "member": f"TEI/{document}/{layer}.xml",
+        "layer": f"{layer}.xml",
+        "node_path": "0/1",
+        "tag": "seg",
+        "id": f"{layer}-{number}",
+        "record": {"tag": "seg", "attributes": {}},
+        "dataset": "korba",
+    }
+
+
+ROWS = [
+    row("a", "ann_morphosyntax", 1),
+    row("a", "ann_morphosyntax", 2),
+    row("a", "ann_segmentation", 1),
+    row("a", "text", 1),
+    row("b", "ann_morphosyntax", 3),
+]

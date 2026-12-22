@@ -20,8 +20,8 @@ from tests.test_helpers import (
     RELATIONS,
     edit,
     integrity,
+    setup_fixture_stages,
 )
-from tests.test_morph_inventory import setup_fixture_stages
 
 if TYPE_CHECKING:
     from pathlib import Path

@@ -12,25 +12,10 @@ from polmorfex.pipeline.source_words import (
 )
 from polmorfex.pipeline.word_extraction import RawSource, korba_documents
 from tests.test_base_lemmas_and_relations import write_manifest
+from tests.test_helpers import FILE, LAYERS, ROWS, row
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-FILE = "korba_xml.zip"
-LAYERS = ("ann_morphosyntax", "ann_segmentation", "text")
-
-
-def row(document: str, layer: str, number: int) -> dict[str, Any]:
-    """Return a Stage 00a KORBA row of a ``document``."""
-    return {
-        "member": f"TEI/{document}/{layer}.xml",
-        "layer": f"{layer}.xml",
-        "node_path": "0/1",
-        "tag": "seg",
-        "id": f"{layer}-{number}",
-        "record": {"tag": "seg", "attributes": {}},
-        "dataset": "korba",
-    }
 
 
 def export(tmp_path: Path, rows: list[dict[str, Any]]) -> tuple[Path, Any]:
@@ -63,15 +48,6 @@ def export(tmp_path: Path, rows: list[dict[str, Any]]) -> tuple[Path, Any]:
     directory = result.summary_path.parent
     summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
     return directory, summary["tables"]["korba"]
-
-
-ROWS = [
-    row("a", "ann_morphosyntax", 1),
-    row("a", "ann_morphosyntax", 2),
-    row("a", "ann_segmentation", 1),
-    row("a", "text", 1),
-    row("b", "ann_morphosyntax", 3),
-]
 
 
 def test_each_layer_has_a_table_with_the_member(tmp_path: Path) -> None:

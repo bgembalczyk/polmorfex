@@ -1,6 +1,5 @@
 """Tests for the manual morph boundaries carried by Stage 04."""
 
-import csv
 from pathlib import Path
 from typing import Any
 
@@ -19,7 +18,6 @@ from polmorfex.pipeline.manual_segmentations import (
     EVAL_MODULUS,
     MANUAL_SEGMENTATIONS_FILENAME,
     TRAIN,
-    Annotation,
     annotation_of,
     lemma_families,
     split_of,
@@ -35,40 +33,15 @@ from polmorfex.pipeline.runner import (
     PipelineOptions,
     run_pipeline,
 )
-from polmorfex.readers.base.entry import Analysis, Entry, Feature, Morph
+from polmorfex.readers.base.entry import Analysis, Feature
 from tests.test_base_lemmas_and_relations import create_fixture_sources
-
-SOURCE = "unisegments_metamorphosis"
-TOLERANCE = 100
-
-
-def record(
-    form: str,
-    lemma: str,
-    text: str,
-    groups: list[list[int]] | None,
-) -> list[Entry]:
-    """Build the Stage 00c rows of a manual record, one for a lemma."""
-    morphs = tuple(
-        Morph(
-            "".join(form[i] for i in group), group[0], group[-1] + 1
-        )._replace(span=tuple(group))
-        for group in groups or []
-    )
-    return [
-        Entry(
-            form,
-            lemma,
-            segmentation=text.replace(" ", ""),
-            inflection=((lemma,), 2, ""),
-            analyses=(
-                Analysis(
-                    lemma, pos="NOUN", features=(Feature("Case", "Nom"),)
-                ),
-            ),
-            morphs=morphs,
-        )
-    ]
+from tests.test_helpers import (
+    SOURCE,
+    TOLERANCE,
+    annotation,
+    read_rows,
+    record,
+)
 
 
 def test_spans_become_segments_and_unicode_intervals() -> None:
@@ -153,39 +126,6 @@ def test_lemma_families_stay_on_one_side_of_the_split() -> None:
     assert {split_of(f"lemma{i}") for i in range(50)} == {EVAL, TRAIN}
     held_out = sum(split_of(f"lemma{i}") == EVAL for i in range(1000))
     assert abs(held_out - 1000 / EVAL_MODULUS) < TOLERANCE
-
-
-def annotation(
-    word: str,
-    lemma: str,
-    segments: tuple[str, ...],
-    reason: str = "",
-) -> Annotation:
-    """Build an ``Annotation`` of the fixture source."""
-    start = 0
-    found = []
-    for morph in segments:
-        found.append(((start, start + len(morph)),))
-        start += len(morph)
-    return Annotation(
-        SOURCE,
-        word,
-        (lemma,),
-        "NOUN",
-        "manual",
-        "tester",
-        "-",
-        segments,
-        tuple(found),
-        (),
-        reason,
-    )
-
-
-def read_rows(path: Path) -> list[dict[str, str]]:
-    """Read a TSV table as rows keyed by column name."""
-    with path.open(encoding="utf-8", newline="") as handle:
-        return list(csv.DictReader(handle, delimiter="\t"))
 
 
 def test_the_table_compares_manual_and_heuristic_segmentations(
