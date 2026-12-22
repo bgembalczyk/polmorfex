@@ -16,7 +16,7 @@ def kaikki(source: RawSource, out: WordTable) -> None:
     """Export the headwords and linked words of a Kaikki dump."""
     tables = tuple(
         name
-        for name in ("records", "inflected_forms")
+        for name in ("records", "inflected_forms", "declinable_forms")
         if any(name in file_tables for file_tables in source.files.values())
     )
     columns = tuple(

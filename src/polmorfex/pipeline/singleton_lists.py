@@ -289,7 +289,8 @@ class TableSplit:
 
     table_name: str
     required_column: str
-    empty_columns: tuple[str, ...]
+    empty_columns: tuple[str, ...] = ()
+    exact_values: tuple[tuple[str, str], ...] = ()
     constant_columns: tuple[tuple[str, str], ...] = ()
     column_order: tuple[str, ...] = ()
 
@@ -297,23 +298,45 @@ class TableSplit:
         """Return whether ``row`` belongs to this sub-table."""
         if not cell_has_value(row.get(self.required_column, "")):
             return False
-        return not any(row.get(col, "") for col in self.empty_columns)
+        if any(row.get(col, "") for col in self.empty_columns):
+            return False
+        return all(row.get(col, "") == val for col, val in self.exact_values)
 
 
-# Per-source active table split rules (e.g., inflected forms without
-# etymology or form paradigms routed to ``inflected_forms.tsv``).
-TABLE_SPLITS: dict[str, TableSplit] = {
-    "kaikki_enwiktionary": TableSplit(
-        table_name="inflected_forms",
-        required_column="senses.form_of.word",
-        empty_columns=KAIKKI_EN_LEMMA_ONLY_COLUMNS,
-        constant_columns=(("dataset", "kaikki_enwiktionary"),),
-        column_order=(
-            "word",
-            "pos",
-            "senses.form_of.word",
-            "senses.tags",
-            "senses.id",
+# Per-source active table split rules evaluated in order.
+TABLE_SPLITS: dict[str, tuple[TableSplit, ...]] = {
+    "kaikki_enwiktionary": (
+        TableSplit(
+            table_name="inflected_forms",
+            required_column="senses.form_of.word",
+            empty_columns=KAIKKI_EN_LEMMA_ONLY_COLUMNS,
+            constant_columns=(("dataset", "kaikki_enwiktionary"),),
+            column_order=(
+                "word",
+                "pos",
+                "senses.form_of.word",
+                "senses.tags",
+                "senses.id",
+            ),
+        ),
+        TableSplit(
+            table_name="declinable_forms",
+            required_column="senses.form_of.word",
+            exact_values=(("inflection_templates.name", '"pl-adecl"'),),
+            constant_columns=(("inflection_templates.name", '"pl-adecl"'),),
+            column_order=(
+                "word",
+                "pos",
+                "senses.form_of.word",
+                "senses.tags",
+                "senses.id",
+                "forms.form",
+                "forms.tags",
+                "etymology_templates.name",
+                "etymology_templates.args.1",
+                "etymology_templates.args.2",
+                "etymology_templates.args.3",
+            ),
         ),
     ),
 }
@@ -665,29 +688,43 @@ def expand_uniform_cells(
     return updated
 
 
+def table_splits_for(
+    source: str, active_columns: Sequence[str]
+) -> tuple[TableSplit, ...]:
+    """Return active sub-table split rules for ``source``."""
+    configured = TABLE_SPLITS.get(source, ())
+    if not configured:
+        return ()
+    present = set(active_columns)
+    result: list[TableSplit] = []
+    for spec in configured:
+        if spec.required_column not in present:
+            continue
+        if any(col not in present for col, _ in spec.exact_values):
+            continue
+        empty_cols = tuple(c for c in spec.empty_columns if c in present)
+        const_cols = tuple(
+            (col, val) for col, val in spec.constant_columns if col in present
+        )
+        result.append(
+            TableSplit(
+                spec.table_name,
+                spec.required_column,
+                empty_cols,
+                spec.exact_values,
+                const_cols,
+                spec.column_order,
+            )
+        )
+    return tuple(result)
+
+
 def table_split_for(
     source: str, active_columns: Sequence[str]
 ) -> TableSplit | None:
-    """Return the active sub-table split rule for ``source``, if any."""
-    configured = TABLE_SPLITS.get(source)
-    if configured is None:
-        return None
-    present = set(active_columns)
-    if configured.required_column not in present:
-        return None
-    empty_cols = tuple(c for c in configured.empty_columns if c in present)
-    const_cols = tuple(
-        (col, val)
-        for col, val in configured.constant_columns
-        if col in present
-    )
-    return TableSplit(
-        configured.table_name,
-        configured.required_column,
-        empty_cols,
-        const_cols,
-        configured.column_order,
-    )
+    """Return the first active sub-table split rule for ``source``."""
+    splits = table_splits_for(source, active_columns)
+    return splits[0] if splits else None
 
 
 def _is_excluded(

@@ -85,24 +85,46 @@ class DerivedHeadRule:
     columns: tuple[str, str, str] = DERIVED_HEAD_COLUMNS
 
 
-DERIVED_HEAD_RULES: dict[str, DerivedHeadRule] = {
-    "kaikki_enwiktionary": DerivedHeadRule(),
+DERIVED_HEAD_RULES: dict[str, tuple[DerivedHeadRule, ...]] = {
+    "kaikki_enwiktionary": (
+        DerivedHeadRule(
+            table_part="inflected_forms",
+            exceptions_table=HEAD_ARGS2_EXCEPTION_TABLE,
+            key_column="inflected_row",
+        ),
+        DerivedHeadRule(
+            table_part="declinable_forms",
+            exceptions_table="declinable_forms_head_args2_exceptions",
+            key_column="record_row",
+        ),
+    ),
 }
+
+
+def derived_head_rules_for(
+    source: str, columns: Sequence[str]
+) -> dict[str, DerivedHeadRule]:
+    """Return ``{table_part: rule}`` derived-head rules for columns."""
+    configured = DERIVED_HEAD_RULES.get(source, ())
+    if not configured:
+        return {}
+    present = set(columns)
+    result: dict[str, DerivedHeadRule] = {}
+    for rule in configured:
+        required = {*rule.columns, "pos", "senses.tags"}
+        if rule.key_column not in ROW_KEY_COLUMNS:
+            required.add(rule.key_column)
+        if required <= present:
+            result[rule.table_part] = rule
+    return result
 
 
 def derived_head_rule_for(
     source: str, columns: Sequence[str]
 ) -> DerivedHeadRule | None:
-    """Return the derived-head rule for ``source`` if columns exist."""
-    rule = DERIVED_HEAD_RULES.get(source)
-    if rule is None:
-        return None
-    required = {*rule.columns, "pos", "senses.tags"}
-    if rule.key_column not in ROW_KEY_COLUMNS:
-        required.add(rule.key_column)
-    if not required <= set(columns):
-        return None
-    return rule
+    """Return the first derived-head rule for ``source``, if any."""
+    rules = derived_head_rules_for(source, columns)
+    return next(iter(rules.values()), None)
 
 
 def predict_head_args2(

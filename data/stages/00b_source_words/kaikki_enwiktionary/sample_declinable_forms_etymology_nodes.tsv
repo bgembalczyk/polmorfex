@@ -1,0 +1,7 @@
+record_row	template_name	arg_index	node_id	parent_node_id	relation	lang	term	sense_id	alt	gloss	uncertain	sources
+10	"ety"	3	1		"inh"	"sla-pro"	"*solďьjь"				false	kaikki_enwiktionary
+30	"ety"	3	1		"inh"	"sla-pro"	"*nižьjь"				false	kaikki_enwiktionary
+33	"ety"	3	1		"inh"	"sla-pro"	"*mogǫťь"				false	kaikki_enwiktionary
+377	"ety"	3	1		"inh"	"sla-pro"	"*čęsťьjь"				false	kaikki_enwiktionary
+408	"ety"	3	1		"inh"	"sla-pro"	"*novějь"				false	kaikki_enwiktionary
+1017	"ety"	3	1		"inh"	"sla-pro"	"*vьrǫťь"				false	kaikki_enwiktionary

@@ -127,6 +127,18 @@ DICTIONARY_COLUMNS: dict[str, tuple[DictionaryColumnSpec, ...]] = {
             implicit_tag="form-of",
             sorted_list=True,
         ),
+        DictionaryColumnSpec(
+            column="forms.tags",
+            table_name="declinable_forms_forms_tags_schemas",
+            table_part="declinable_forms",
+        ),
+        DictionaryColumnSpec(
+            column="senses.tags",
+            table_name="declinable_forms_tags_schemas",
+            table_part="declinable_forms",
+            implicit_tag="form-of",
+            sorted_list=True,
+        ),
     ),
     "kaikki_plwiktionary": (
         DictionaryColumnSpec(
@@ -297,6 +309,15 @@ COMPANION_TABLES: dict[str, tuple[CompanionTableSpec, ...]] = {
             columns=("senses.categories.name",),
             table_part="inflected_forms",
             key_column="inflected_row",
+            default_value="[]",
+            always_record=True,
+            long_format_column="category",
+        ),
+        CompanionTableSpec(
+            table_name="declinable_forms_categories",
+            columns=("senses.categories.name",),
+            table_part="declinable_forms",
+            key_column="record_row",
             default_value="[]",
             always_record=True,
             long_format_column="category",

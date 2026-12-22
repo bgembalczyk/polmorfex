@@ -4869,3 +4869,135 @@ def test_stage00b_kaikki_en_stage4_etymology_nodes_and_links(
         == records[0]["etymology_links"]
     )
     assert read_back[1].cells["etymology_links"] == ""
+
+
+def test_stage00b_kaikki_en_stage5_declinable_forms_split(
+    tmp_path: Path,
+) -> None:
+    """Split form-of pl-adecl rows into declinable_forms.tsv."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+    adecl_forms = [
+        {
+            "form": "no-table-tags",
+            "source": "declension",
+            "tags": ["table-tags"],
+        },
+        {
+            "form": "pl-adecl",
+            "source": "declension",
+            "tags": ["inflection-template"],
+        },
+        {
+            "form": "pisany",
+            "source": "declension",
+            "tags": ["masculine", "nominative", "singular"],
+        },
+    ]
+    records: list[dict[str, Any]] = [
+        {
+            "word": "pisany",
+            "pos": "verb",
+            "head_templates": [
+                {"name": "pl-participle", "args": {"1": "pass"}}
+            ],
+            "inflection_templates": [{"name": "pl-adecl", "args": {}}],
+            "forms": adecl_forms,
+            "senses": [
+                {
+                    "tags": ["adjectival", "form-of", "participle", "passive"],
+                    "id": "en-pisany-pl-verb-AbCdEf61",
+                    "categories": [{"name": "Polish participles"}],
+                    "form_of": [{"word": "pisać"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "najszybszy",
+            "pos": "adj",
+            "head_templates": [
+                {"name": "head", "args": {"1": "pl", "2": "adjective form"}}
+            ],
+            "inflection_templates": [{"name": "pl-adecl", "args": {}}],
+            "forms": adecl_forms,
+            "senses": [
+                {
+                    "tags": ["form-of", "superlative"],
+                    "id": "en-najszybszy-pl-adj-AbCdEf62",
+                    "categories": [{"name": "Polish adjectives"}],
+                    "form_of": [{"word": "szybki"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "dom",
+            "pos": "noun",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-in"}}],
+            "inflection_templates": [
+                {"name": "pl-decl-noun-m-in", "args": {}}
+            ],
+            "senses": [
+                {
+                    "tags": ["inanimate"],
+                    "id": "en-dom-pl-noun-AbCdEf63",
+                    "categories": [{"name": "Polish nouns"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        records,
+        json_columns=[
+            "word",
+            "pos",
+            "head_templates",
+            "inflection_templates",
+            "forms",
+            "senses",
+        ],
+    )
+    out = tmp_path / "00b"
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    assert (result.records, result.deferred) == (len(records), 0)
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    ftables = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]
+    assert set(ftables) == {"records", "declinable_forms"}
+    dec_tbl = ftables["declinable_forms"]
+    assert dec_tbl["rows"] == TWO
+    assert "inflection_templates.name" not in dec_tbl["columns"]
+    assert "head_templates.name" not in dec_tbl["columns"]
+    assert "forms.source" not in dec_tbl["columns"]
+    assert "senses.categories.name" not in dec_tbl["columns"]
+    assert dec_tbl[DERIVED_HEAD_TEMPLATES_KEY]["matched_rows"] == 1
+    assert dec_tbl[DERIVED_HEAD_TEMPLATES_KEY]["exceptions_file"]["rows"] == 1
+    raw = RawSource(
+        out, "kaikki_enwiktionary", summary["tables"]["kaikki_enwiktionary"]
+    )
+    dec_back = list(raw.records("declinable_forms"))
+    assert len(dec_back) == TWO
+    for got, orig in zip(dec_back, records[:2], strict=True):
+        assert json.loads(got.cells["word"]) == orig["word"]
+        assert (
+            json.loads(got.cells["head_templates"]) == orig["head_templates"]
+        )
+        assert (
+            json.loads(got.cells["inflection_templates"])
+            == orig["inflection_templates"]
+        )
+        assert json.loads(got.cells["forms"]) == orig["forms"]
+        assert json.loads(got.cells["senses"]) == orig["senses"]
+    rec_back = list(raw.records("records"))
+    assert [json.loads(r.cells["word"]) for r in rec_back] == ["dom"]
