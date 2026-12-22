@@ -72,48 +72,54 @@ class PartitionedRelations:
         )
 
         meta_by_pair = infl_meta if infl_meta is not None else {}
-        contemporary_infl, korba_archaic = split_korba_archaic(clean_infl)
+        korba_split = split_korba_archaic(clean_infl)
 
-        overlap = set(contemporary_infl) & set(raw_deriv)
-        common_infl, proper_name_infl, identity_forms, identity_pos = (
-            split_contemporary_infl(contemporary_infl, overlap, meta_by_pair)
+        overlap = set(korba_split.contemporary) & set(raw_deriv)
+        infl_split = split_contemporary_infl(
+            korba_split.contemporary, overlap, meta_by_pair
         )
-        resolved_infl, removed_nkjp, removed_polimorf = (
-            resolve_source_conflicts(common_infl)
-        )
-        only_infl, multi_lemma_infl = split_by_lemma_count(resolved_infl)
+        conflicts = resolve_source_conflicts(infl_split.common)
+        lemma_split = split_by_lemma_count(conflicts.remaining)
 
-        only_deriv, ambiguous, deferred_morph, deferred_pos = (
-            partition_derivations(
-                contemporary_infl, raw_deriv, overlap, meta_by_pair
-            )
+        derivation_split = partition_derivations(
+            korba_split.contemporary, raw_deriv, overlap, meta_by_pair
         )
 
-        active_links = set(only_infl) | set(only_deriv) | set(ambiguous)
-        qual, multi_lemma_infl, removed_shortcuts = promote_multi_lemma_infl(
-            only_infl, multi_lemma_infl, active_links, meta_by_pair
+        active_links = (
+            set(lemma_split.single_lemma)
+            | set(derivation_split.only_derivations)
+            | set(derivation_split.ambiguous)
         )
-        active_proper_infl, deferred_proper_infl = split_proper_names(
-            proper_name_infl, only_infl
+        promotion = promote_multi_lemma_infl(
+            lemma_split.single_lemma,
+            lemma_split.multi_lemma,
+            active_links,
+            meta_by_pair,
+        )
+        proper_split = split_proper_names(
+            infl_split.proper_name, lemma_split.single_lemma
         )
 
         return cls(
-            inflections=only_infl,
-            proper_name_inflections=active_proper_infl,
-            identity_forms=identity_forms,
-            identity_pos=identity_pos,
-            derivations=only_deriv,
-            ambiguous=ambiguous,
-            deferred_morph=deferred_morph,
-            deferred_pos=deferred_pos,
-            deferred_proper_name_infl=deferred_proper_infl,
-            deferred_archaic_infl={**qual.archaic, **korba_archaic},
-            deferred_dialect_infl=qual.dialect,
-            deferred_rare_infl=qual.rare,
-            deferred_polimorf_conflicts=removed_polimorf,
-            deferred_multi_lemma_infl=multi_lemma_infl,
-            removed_nkjp_conflicts=removed_nkjp,
-            removed_participle_gerund_shortcuts=removed_shortcuts,
+            inflections=lemma_split.single_lemma,
+            proper_name_inflections=proper_split.active,
+            identity_forms=infl_split.identity_forms,
+            identity_pos=infl_split.identity_pos,
+            derivations=derivation_split.only_derivations,
+            ambiguous=derivation_split.ambiguous,
+            deferred_morph=derivation_split.deferred_morph,
+            deferred_pos=derivation_split.deferred_pos,
+            deferred_proper_name_infl=proper_split.deferred,
+            deferred_archaic_infl={
+                **promotion.qualifier.archaic,
+                **korba_split.korba_only,
+            },
+            deferred_dialect_infl=promotion.qualifier.dialect,
+            deferred_rare_infl=promotion.qualifier.rare,
+            deferred_polimorf_conflicts=conflicts.removed_polimorf,
+            deferred_multi_lemma_infl=promotion.multi_lemma,
+            removed_nkjp_conflicts=conflicts.removed_nkjp,
+            removed_participle_gerund_shortcuts=(promotion.removed_shortcuts),
         )
 
     def related_words(self) -> set[str]:

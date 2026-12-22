@@ -18,14 +18,22 @@ from polmorfex.pipeline.relation_partition.dataclasses import (
     QualifiedSplit,
 )
 from polmorfex.pipeline.relation_partition.named_tuples import (
+    ContemporaryInflSplit,
     DeferredRow,
+    DerivationPartition,
     DerivMeta,
+    KorbaArchaicSplit,
+    LemmaCountSplit,
+    MultiLemmaPromotion,
+    ParticipleChainResolution,
+    ProperNameSplit,
+    SourceConflictResolution,
 )
 from polmorfex.readers import InflectionMeta
 
 if TYPE_CHECKING:
     from polmorfex.core.types import Pair
-    from polmorfex.pipeline.types import Derivations
+    from polmorfex.pipeline.types import Derivations, PairMasks
 
 
 def has_conflicting_morpheme(metas: set[DerivMeta]) -> bool:
@@ -264,14 +272,14 @@ def resolve_qualified_multi_lemma(
 
 
 def resolve_source_conflicts(
-    common_infl: dict[Pair, int],
-) -> tuple[dict[Pair, int], dict[Pair, int], dict[Pair, int]]:
+    common_infl: PairMasks,
+) -> SourceConflictResolution:
     """Drop NKJP1M-only and PoliMorf-only pairs on multi-lemma words."""
     by_word = group_pairs_by_word(common_infl)
 
-    remaining: dict[Pair, int] = {}
-    removed_nkjp: dict[Pair, int] = {}
-    removed_polimorf: dict[Pair, int] = {}
+    remaining: PairMasks = {}
+    removed_nkjp: PairMasks = {}
+    removed_polimorf: PairMasks = {}
 
     for entries in by_word.values():
         if len(entries) == 1:
@@ -298,20 +306,19 @@ def resolve_source_conflicts(
         else:
             remaining.update(after_nkjp)
 
-    return remaining, removed_nkjp, removed_polimorf
+    return SourceConflictResolution(
+        remaining=remaining,
+        removed_nkjp=removed_nkjp,
+        removed_polimorf=removed_polimorf,
+    )
 
 
 def partition_derivations(
-    clean_infl: dict[Pair, int],
+    clean_infl: PairMasks,
     raw_deriv: Derivations,
     overlap: set[Pair],
-    meta_by_pair: dict[Pair, int],
-) -> tuple[
-    Derivations,
-    dict[Pair, tuple[int, int, set[DerivMeta]]],
-    list[DeferredRow],
-    list[DeferredRow],
-]:
+    meta_by_pair: PairMasks,
+) -> DerivationPartition:
     """Split the derivations into kept, ambiguous and deferred rows."""
     only_deriv: Derivations = {}
     ambiguous: dict[Pair, tuple[int, int, set[DerivMeta]]] = {}
@@ -352,7 +359,12 @@ def partition_derivations(
             ambiguous[pair] = (infl_mask, deriv_mask, metas)
         else:
             only_deriv[pair] = (deriv_mask, metas)
-    return only_deriv, ambiguous, deferred_morph, deferred_pos
+    return DerivationPartition(
+        only_derivations=only_deriv,
+        ambiguous=ambiguous,
+        deferred_morph=deferred_morph,
+        deferred_pos=deferred_pos,
+    )
 
 
 def participle_shortcuts_for_word(
@@ -385,16 +397,16 @@ def participle_shortcuts_for_word(
 
 
 def resolve_participle_gerund_chains(
-    multi_lemma_infl: dict[Pair, int],
+    multi_lemma_infl: PairMasks,
     active_links: set[Pair],
-    meta_by_pair: dict[Pair, int],
-) -> tuple[dict[Pair, int], dict[Pair, int], dict[Pair, int]]:
+    meta_by_pair: PairMasks,
+) -> ParticipleChainResolution:
     """Promote unambiguous verb -> participle/gerund -> word chains."""
     by_word = group_pairs_by_word(multi_lemma_infl)
 
-    promoted: dict[Pair, int] = {}
-    remaining: dict[Pair, int] = {}
-    removed_shortcuts: dict[Pair, int] = {}
+    promoted: PairMasks = {}
+    remaining: PairMasks = {}
+    removed_shortcuts: PairMasks = {}
 
     for entries in by_word.values():
         shortcuts = participle_shortcuts_for_word(
@@ -412,31 +424,35 @@ def resolve_participle_gerund_chains(
         else:
             remaining.update(entries)
 
-    return promoted, remaining, removed_shortcuts
+    return ParticipleChainResolution(
+        promoted=promoted,
+        remaining=remaining,
+        removed_shortcuts=removed_shortcuts,
+    )
 
 
 def split_korba_archaic(
-    clean_infl: dict[Pair, int],
-) -> tuple[dict[Pair, int], dict[Pair, int]]:
+    clean_infl: PairMasks,
+) -> KorbaArchaicSplit:
     """Split off the pairs that only KORBA lists, as archaic."""
-    contemporary: dict[Pair, int] = {}
-    korba_only: dict[Pair, int] = {}
+    contemporary: PairMasks = {}
+    korba_only: PairMasks = {}
     for pair, mask in clean_infl.items():
         if mask == SourceFlag.KORBA:
             korba_only[pair] = mask
         else:
             contemporary[pair] = mask
-    return contemporary, korba_only
+    return KorbaArchaicSplit(contemporary=contemporary, korba_only=korba_only)
 
 
 def split_contemporary_infl(
-    contemporary_infl: dict[Pair, int],
+    contemporary_infl: PairMasks,
     overlap: set[Pair],
-    meta_by_pair: dict[Pair, int],
-) -> tuple[dict[Pair, int], dict[Pair, int], dict[str, int], dict[str, str]]:
+    meta_by_pair: PairMasks,
+) -> ContemporaryInflSplit:
     """Split pairs into common, proper-name and identity relations."""
-    common_infl: dict[Pair, int] = {}
-    proper_name_infl: dict[Pair, int] = {}
+    common_infl: PairMasks = {}
+    proper_name_infl: PairMasks = {}
     identity_forms: dict[str, int] = {}
     identity_pos: dict[str, str] = {}
     for pair, mask in contemporary_infl.items():
@@ -450,70 +466,80 @@ def split_contemporary_infl(
             proper_name_infl[pair] = mask
         else:
             common_infl[pair] = mask
-    return common_infl, proper_name_infl, identity_forms, identity_pos
+    return ContemporaryInflSplit(
+        common=common_infl,
+        proper_name=proper_name_infl,
+        identity_forms=identity_forms,
+        identity_pos=identity_pos,
+    )
 
 
 def split_by_lemma_count(
-    resolved_infl: dict[Pair, int],
-) -> tuple[dict[Pair, int], dict[Pair, int]]:
+    resolved_infl: PairMasks,
+) -> LemmaCountSplit:
     """Split pairs into those of one lemma and of several."""
     # Identity pairs deliberately do not count as a second lemma:
     # "rad" -> "rada" stays unambiguous next to "rad" -> "rad".
     word_counts = Counter(word for word, _ in resolved_infl)
-    only_infl: dict[Pair, int] = {}
-    multi_lemma_infl: dict[Pair, int] = {}
+    only_infl: PairMasks = {}
+    multi_lemma_infl: PairMasks = {}
     for pair, mask in resolved_infl.items():
         if word_counts[pair[0]] > 1:
             multi_lemma_infl[pair] = mask
         else:
             only_infl[pair] = mask
-    return only_infl, multi_lemma_infl
+    return LemmaCountSplit(
+        single_lemma=only_infl, multi_lemma=multi_lemma_infl
+    )
 
 
 def promote_multi_lemma_infl(
-    only_infl: dict[Pair, int],
-    multi_lemma_infl: dict[Pair, int],
+    only_infl: PairMasks,
+    multi_lemma_infl: PairMasks,
     active_links: set[Pair],
-    meta_by_pair: dict[Pair, int],
-) -> tuple[QualifiedSplit, dict[Pair, int], dict[Pair, int]]:
+    meta_by_pair: PairMasks,
+) -> MultiLemmaPromotion:
     """Move the pairs of several lemmas that resolve to ``only_infl``.
 
     Return the qualifier split, the pairs that stay of several lemmas
     and the participle and gerund shortcuts that were removed.
     """
-    promoted_infl, multi_lemma_infl, removed_shortcuts = (
-        resolve_participle_gerund_chains(
-            multi_lemma_infl, active_links, meta_by_pair
-        )
+    chains = resolve_participle_gerund_chains(
+        multi_lemma_infl, active_links, meta_by_pair
     )
-    only_infl.update(promoted_infl)
+    only_infl.update(chains.promoted)
+    multi_lemma_infl = chains.remaining
+    removed_shortcuts = chains.removed_shortcuts
 
     qual = QualifiedSplit.resolve(multi_lemma_infl, meta_by_pair)
     only_infl.update(qual.promoted)
     multi_lemma_infl = qual.remaining
 
     if qual.promoted:
-        active_links.update(promoted_infl)
+        active_links.update(chains.promoted)
         active_links.update(qual.promoted)
-        cascaded_infl, multi_lemma_infl, cascaded_shortcuts = (
-            resolve_participle_gerund_chains(
-                multi_lemma_infl, active_links, meta_by_pair
-            )
+        cascaded = resolve_participle_gerund_chains(
+            multi_lemma_infl, active_links, meta_by_pair
         )
-        only_infl.update(cascaded_infl)
-        removed_shortcuts.update(cascaded_shortcuts)
-    return qual, multi_lemma_infl, removed_shortcuts
+        only_infl.update(cascaded.promoted)
+        multi_lemma_infl = cascaded.remaining
+        removed_shortcuts.update(cascaded.removed_shortcuts)
+    return MultiLemmaPromotion(
+        qualifier=qual,
+        multi_lemma=multi_lemma_infl,
+        removed_shortcuts=removed_shortcuts,
+    )
 
 
 def split_proper_names(
-    proper_name_infl: dict[Pair, int],
-    only_infl: dict[Pair, int],
-) -> tuple[dict[Pair, int], dict[Pair, int]]:
+    proper_name_infl: PairMasks,
+    only_infl: PairMasks,
+) -> ProperNameSplit:
     """Split proper-name pairs into the active and the deferred."""
     proper_word_counts = Counter(word for word, _ in proper_name_infl)
     active_common_words = {word for word, _ in only_infl}
-    active_proper_infl: dict[Pair, int] = {}
-    deferred_proper_infl: dict[Pair, int] = {}
+    active_proper_infl: PairMasks = {}
+    deferred_proper_infl: PairMasks = {}
     for pair, mask in proper_name_infl.items():
         if (
             proper_word_counts[pair[0]] == 1
@@ -522,7 +548,10 @@ def split_proper_names(
             active_proper_infl[pair] = mask
         else:
             deferred_proper_infl[pair] = mask
-    return active_proper_infl, deferred_proper_infl
+    return ProperNameSplit(
+        active=active_proper_infl,
+        deferred=deferred_proper_infl,
+    )
 
 
 def partition_word_relations(

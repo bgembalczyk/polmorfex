@@ -659,7 +659,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-195 — nazwane typy wyników dla 8 funkcji partycjonujących w `relation_partition/functions.py`
 
-- [ ] Uprościć złożone, nienazwane krotki zwracane przez osiem funkcji w
+- [x] Uprościć złożone, nienazwane krotki zwracane przez osiem funkcji w
   `src/polmorfex/pipeline/relation_partition/functions.py` przez wprowadzenie
   nazwanych klas wynikowych (`@dataclass(frozen=True, slots=True)` lub
   `NamedTuple`) oraz czytelnych aliasów typów pomocniczych.
