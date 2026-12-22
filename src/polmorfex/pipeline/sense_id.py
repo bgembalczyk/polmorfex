@@ -1,4 +1,4 @@
-"""Split and restore hyphen-delimited Kaikki ``senses.id`` columns."""
+"""Split and restore hyphen-delimited Kaikki identifier columns."""
 
 import json
 import re
@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     import pyarrow as pa
 
 SENSE_ID_COLUMN = "senses.id"
+INFLECTION_TEMPLATE_NAME_COLUMN = "inflection_templates.name"
 SPLIT_ID_COLUMNS_KEY = "split_id_columns"
 SENSE_ID_SEPARATOR = "-"
 SENSE_ID_HASH_COLUMN = "senses.id.hash"
@@ -34,12 +35,35 @@ SENSE_ID_CONSTANTS: dict[str, dict[str, str]] = {
     },
 }
 SPLIT_ID_SOURCES = frozenset(SENSE_ID_CONSTANTS)
+INFLECTION_TEMPLATE_NAME_PARTS: tuple[str, ...] = (
+    "inflection_templates.name.lang",
+    "inflection_templates.name.kind",
+    "inflection_templates.name.pos",
+    "inflection_templates.name.gender",
+    "inflection_templates.name.subtype",
+)
+INFLECTION_TEMPLATE_NAME_CONSTANTS: dict[str, str] = {
+    "inflection_templates.name.lang": "pl",
+    "inflection_templates.name.kind": "decl",
+    "inflection_templates.name.pos": "noun",
+}
+INFLECTION_TEMPLATE_NAME_STORED: tuple[str, ...] = (
+    "inflection_templates.name.gender",
+    "inflection_templates.name.subtype",
+)
+INFLECTION_TEMPLATE_NAME_OPTIONAL: tuple[str, ...] = (
+    "inflection_templates.name.subtype",
+)
 
 # Wiktextract sense IDs join 5 fields with "-"; the word and hash may
 # contain hyphens, POS may contain underscores (e.g. adv_phrase), and
 # collision hashes exceed 8 characters (e.g. ~TxGyYXK1).
 _SENSE_ID_RE = re.compile(
     r"^([a-z]+)-(.+)-([a-z]+)-([a-z_]+)-([A-Za-z0-9~-]{8,})$"
+)
+# Kaikki EN noun inflection template names have 4 or 5 hyphen parts.
+_INFLECTION_TEMPLATE_NAME_RE = re.compile(
+    r"^([a-z]+)-([a-z]+)-([a-z]+)-([a-z]+)(?:-([a-z]+))?$"
 )
 
 
@@ -64,13 +88,15 @@ class DerivedIdPart:
 
 @dataclass(frozen=True, slots=True)
 class SplitIdSpec:
-    """Physical storage and invariants for a split sense-ID column."""
+    """Physical storage and invariants for a hyphen-split column."""
 
     all_parts: tuple[str, ...]
     stored_parts: tuple[str, ...]
     constants: dict[str, str]
     derived: dict[str, DerivedIdPart]
     separator: str = SENSE_ID_SEPARATOR
+    pattern: re.Pattern[str] = _SENSE_ID_RE
+    optional_parts: tuple[str, ...] = ()
 
     def metadata(self) -> dict[str, Any]:
         """Build ``split_id_columns`` SUMMARY metadata."""
@@ -90,6 +116,8 @@ class SplitIdSpec:
                     entry["replace"] = list(rule.replace)
                 derived_meta[part_col] = entry
             meta["derived"] = derived_meta
+        if self.optional_parts:
+            meta["optional_parts"] = list(self.optional_parts)
         return meta
 
 
@@ -100,60 +128,73 @@ def split_id_columns_for(
     mapped: Mapping[str, str] | None = None,
 ) -> dict[str, SplitIdSpec]:
     """Return ``{source_col: spec}`` rules for ``source``."""
-    if source not in SPLIT_ID_SOURCES or SENSE_ID_COLUMN not in columns:
-        return {}
-    constants = SENSE_ID_CONSTANTS[source]
     present = set(columns)
-    mapped_cols = mapped or {}
-    derived: dict[str, DerivedIdPart] = {}
-    if "word" in present:
-        derived["senses.id.word"] = DerivedIdPart("word", (" ", "_"))
-    if "pos" in present or (
-        "pos" in mapped_cols and mapped_cols["pos"] in present
-    ):
-        derived["senses.id.pos"] = DerivedIdPart("pos")
-    omitted = set(constants) | set(derived)
-    stored = tuple(col for col in SENSE_ID_COLUMNS if col not in omitted)
-    return {
-        SENSE_ID_COLUMN: SplitIdSpec(
+    specs: dict[str, SplitIdSpec] = {}
+    if source in SPLIT_ID_SOURCES and SENSE_ID_COLUMN in present:
+        constants = SENSE_ID_CONSTANTS[source]
+        mapped_cols = mapped or {}
+        derived: dict[str, DerivedIdPart] = {}
+        if "word" in present:
+            derived["senses.id.word"] = DerivedIdPart("word", (" ", "_"))
+        if "pos" in present or (
+            "pos" in mapped_cols and mapped_cols["pos"] in present
+        ):
+            derived["senses.id.pos"] = DerivedIdPart("pos")
+        omitted = set(constants) | set(derived)
+        stored = tuple(col for col in SENSE_ID_COLUMNS if col not in omitted)
+        specs[SENSE_ID_COLUMN] = SplitIdSpec(
             all_parts=SENSE_ID_COLUMNS,
             stored_parts=stored,
             constants=dict(constants),
             derived=derived,
         )
-    }
+    if (
+        source == "kaikki_enwiktionary"
+        and INFLECTION_TEMPLATE_NAME_COLUMN in present
+    ):
+        specs[INFLECTION_TEMPLATE_NAME_COLUMN] = SplitIdSpec(
+            all_parts=INFLECTION_TEMPLATE_NAME_PARTS,
+            stored_parts=INFLECTION_TEMPLATE_NAME_STORED,
+            constants=dict(INFLECTION_TEMPLATE_NAME_CONSTANTS),
+            derived={},
+            pattern=_INFLECTION_TEMPLATE_NAME_RE,
+            optional_parts=INFLECTION_TEMPLATE_NAME_OPTIONAL,
+        )
+    return specs
 
 
-def _split_sense_id_parts(cell: str) -> tuple[str, ...] | None:
-    """Decode ``senses.id`` cell into five raw strings, or None."""
+def _split_id_parts(
+    cell: str, column: str, pattern: re.Pattern[str]
+) -> tuple[str, ...] | None:
+    """Decode a JSON string cell via ``pattern`` into raw parts."""
     if not cell:
         return None
     value = json.loads(cell)
     if value is None:
         return None
     if not isinstance(value, str):
-        msg = f"Expected string for {SENSE_ID_COLUMN}, got {value!r}"
+        msg = f"Expected string for {column}, got {value!r}"
         raise TypeError(msg)
-    match = _SENSE_ID_RE.match(value)
+    match = pattern.match(value)
     if match is None:
-        msg = f"Unexpected {SENSE_ID_COLUMN} format: {value!r}"
+        msg = f"Unexpected {column} format: {value!r}"
         raise ValueError(msg)
-    return tuple(str(part) for part in match.groups())
+    return tuple("" if part is None else str(part) for part in match.groups())
 
 
 def split_sense_id_cell(cell: str) -> tuple[str, ...]:
     """Split a JSON-encoded ``senses.id`` cell into five JSON cells."""
-    parts = _split_sense_id_parts(cell)
+    parts = _split_id_parts(cell, SENSE_ID_COLUMN, _SENSE_ID_RE)
     if parts is None:
         return ("",) * len(SENSE_ID_COLUMNS)
     return tuple(json_text(part) for part in parts)
 
 
 def _extract_stored_id_parts(
-    cell: str, row: Mapping[str, str], spec: SplitIdSpec
+    cell: str, row: Mapping[str, str], spec: SplitIdSpec, column: str
 ) -> tuple[str, ...]:
     """Validate invariants and return stored JSON cells for ``spec``."""
-    parts = _split_sense_id_parts(cell)
+    parts = _split_id_parts(cell, column, spec.pattern)
     if parts is None:
         return ("",) * len(spec.stored_parts)
     by_name = dict(zip(spec.all_parts, parts, strict=True))
@@ -175,7 +216,11 @@ def _extract_stored_id_parts(
                 f"(from {rule.from_column}) in {cell!r}"
             )
             raise ValueError(msg)
-    return tuple(json_text(by_name[col]) for col in spec.stored_parts)
+    optional = frozenset(spec.optional_parts)
+    return tuple(
+        "" if col in optional and not by_name[col] else json_text(by_name[col])
+        for col in spec.stored_parts
+    )
 
 
 def expand_column_names(
@@ -207,7 +252,7 @@ def expand_row_values(
         spec = splits.get(col)
         if spec is not None:
             values.extend(
-                _extract_stored_id_parts(row.get(col, ""), row, spec)
+                _extract_stored_id_parts(row.get(col, ""), row, spec, col)
             )
         else:
             values.append(row[col])
@@ -263,10 +308,16 @@ def restore_split_id_cells(
         all_parts = tuple(str(col) for col in spec.get("parts", stored_cols))
         constants: Mapping[str, str] = spec.get("constants", {})
         derived: Mapping[str, Mapping[str, Any]] = spec.get("derived", {})
+        optional = frozenset(
+            str(col) for col in spec.get("optional_parts", ())
+        )
         decoded: list[str] = []
         for part_col in all_parts:
             if part_col in stored_values:
-                decoded.append(str(json.loads(stored_values[part_col])))
+                raw_part = stored_values[part_col]
+                if not raw_part and part_col in optional:
+                    continue
+                decoded.append(str(json.loads(raw_part)))
             elif part_col in constants:
                 decoded.append(str(constants[part_col]))
             elif part_col in derived:

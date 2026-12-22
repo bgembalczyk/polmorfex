@@ -583,8 +583,8 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 19590
-    sha256: 3a9d394dd11b6397ed3d84bfd345bad5b1acba395fbc27448dbb2a33e4157315
+    bytes: 19161
+    sha256: e73ca70ef5c5cd6f432f80f0d2befa78ed52195c8772f3ccd50439b6e0d94a4f
     columns:
     - etymology_templates.name
     - etymology_templates.args.1
@@ -595,7 +595,8 @@ tables:
     - head_templates.name
     - head_templates.args.1
     - head_templates.args.2
-    - inflection_templates.name
+    - inflection_templates.name.gender
+    - inflection_templates.name.subtype
     - pos
     - senses.tags
     - senses.id.hash

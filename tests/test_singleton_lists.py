@@ -437,7 +437,9 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
         {
             "word": "kot",
             "head_templates": [{"name": "pl-noun", "args": {"1": "m-anml"}}],
-            "inflection_templates": [{"name": "pl-decl-noun", "args": {}}],
+            "inflection_templates": [
+                {"name": "pl-decl-noun-m-anml", "args": {}}
+            ],
             "dataset": "kaikki_enwiktionary",
         },
         {
@@ -524,10 +526,12 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
     assert active[0]["head_templates.name"] == '"pl-noun"'
     assert active[0]["head_templates.args.1"] == '"m-anml"'
     assert active[0]["head_templates.args.2"] == ""
-    assert active[0]["inflection_templates.name"] == '"pl-decl-noun"'
+    assert active[0]["inflection_templates.name.gender"] == '"m"'
+    assert active[0]["inflection_templates.name.subtype"] == '"anml"'
     assert active[1]["head_templates.name"] == '"pl-prep"'
     assert active[1]["head_templates.args.1"] == '"gen"'
-    assert active[1]["inflection_templates.name"] == ""
+    assert active[1]["inflection_templates.name.gender"] == ""
+    assert active[1]["inflection_templates.name.subtype"] == ""
 
     # Check deferred rows: written once each, original lists intact.
     d_lines = (
@@ -563,7 +567,7 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
         {"name": "pl-noun", "args": {"1": "m-anml"}}
     ]
     assert json.loads(read_back[0].cells["inflection_templates"]) == [
-        {"name": "pl-decl-noun", "args": {}}
+        {"name": "pl-decl-noun-m-anml", "args": {}}
     ]
     assert read_back[1].cells["inflection_templates"] == ""
 
@@ -867,7 +871,7 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
             {
                 "word": "lis",
                 "inflection_templates": [
-                    {"name": "pl-decl-noun", "args": {"1": "lisa"}}
+                    {"name": "pl-decl-noun-m-anml", "args": {"1": "lisa"}}
                 ],
                 "dataset": "kaikki_enwiktionary",
             },
@@ -2050,7 +2054,9 @@ def test_stage00b_kaikki_en_splits_inflected_forms(tmp_path: Path) -> None:
             "word": "kot",
             "pos": "noun",
             "head_templates": [{"name": "pl-noun", "args": {"1": "m-anml"}}],
-            "inflection_templates": [{"name": "pl-decl-noun", "args": {}}],
+            "inflection_templates": [
+                {"name": "pl-decl-noun-m-anml", "args": {}}
+            ],
             "forms": [{"form": "kota", "source": "declension"}],
             "senses": [
                 {
@@ -2345,7 +2351,9 @@ def test_stage00b_kaikki_en_defers_error_forms_to_separate_table(
             "word": "pity",
             "pos": "verb",
             "head_templates": [{"name": "pl-part", "args": {"1": "p"}}],
-            "inflection_templates": [{"name": "pl-adecl", "args": {}}],
+            "inflection_templates": [
+                {"name": "pl-decl-noun-m-pr", "args": {}}
+            ],
             "forms": [
                 {
                     "form": "no-table-tags",
@@ -2353,7 +2361,7 @@ def test_stage00b_kaikki_en_defers_error_forms_to_separate_table(
                     "tags": ["table-tags"],
                 },
                 {
-                    "form": "pl-adecl",
+                    "form": "pl-decl-noun-m-pr",
                     "source": "declension",
                     "tags": ["inflection-template"],
                 },
@@ -2446,8 +2454,8 @@ def test_stage00b_kaikki_en_defers_error_forms_to_separate_table(
         "no-table-tags",
     ]
     assert [json.loads(r["inflection_template"]) for r in df_rows] == [
-        "pl-adecl",
-        "pl-adecl",
+        "pl-decl-noun-m-pr",
+        "pl-decl-noun-m-pr",
     ]
     assert all(r["defer_reason"] == ERROR_FORM_REASON for r in df_rows)
 
@@ -2462,7 +2470,7 @@ def test_stage00b_kaikki_en_defers_error_forms_to_separate_table(
     active_forms = json.loads(read_back[0].cells["forms"])
     assert [f["form"] for f in active_forms] == [
         "no-table-tags",
-        "pl-adecl",
+        "pl-decl-noun-m-pr",
         "pitego",
     ]
     # Combining active forms with deferred_forms restores all 5 items.
@@ -5760,6 +5768,219 @@ def test_stage00b_kaikki_en_declinable_forms_deferral(
     assert [json.loads(r.cells["word"]) for r in raw.records("records")] == [
         "wolej"
     ]
+
+
+def test_stage00b_kaikki_en_splits_inflection_template_name(
+    tmp_path: Path,
+) -> None:
+    """Split inflection_templates.name into gender and subtype."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+    records: list[dict[str, Any]] = [
+        {
+            "word": "kawa",
+            "pos": "noun",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "f"}}],
+            "inflection_templates": [{"name": "pl-decl-noun-f", "args": {}}],
+            "forms": [
+                {
+                    "form": "no-table-tags",
+                    "source": "declension",
+                    "tags": ["table-tags"],
+                },
+                {
+                    "form": "pl-decl-noun-f",
+                    "source": "declension",
+                    "tags": ["inflection-template"],
+                },
+                {
+                    "form": "kawy",
+                    "source": "declension",
+                    "tags": ["genitive", "singular"],
+                },
+            ],
+            "senses": [
+                {
+                    "tags": ["uncountable"],
+                    "id": "en-kawa-pl-noun-AbCdEf91",
+                    "categories": [{"name": "Polish nouns"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "dom",
+            "pos": "noun",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-in"}}],
+            "inflection_templates": [
+                {"name": "pl-decl-noun-m-in", "args": {}}
+            ],
+            "forms": [
+                {
+                    "form": "domu",
+                    "source": "declension",
+                    "tags": ["genitive", "singular"],
+                }
+            ],
+            "senses": [
+                {
+                    "tags": ["inanimate"],
+                    "id": "en-dom-pl-noun-AbCdEf92",
+                    "categories": [{"name": "Polish nouns"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "pisać",
+            "pos": "verb",
+            "head_templates": [{"name": "pl-verb", "args": {"1": "impf"}}],
+            "forms": [
+                {
+                    "form": "piszę",
+                    "source": "conjugation",
+                    "tags": ["first-person", "present", "singular"],
+                }
+            ],
+            "senses": [
+                {
+                    "tags": ["imperfective"],
+                    "id": "en-pisać-pl-verb-AbCdEf93",
+                    "categories": [{"name": "Polish verbs"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "pisany",
+            "pos": "verb",
+            "head_templates": [
+                {"name": "pl-participle", "args": {"1": "pass"}}
+            ],
+            "inflection_templates": [{"name": "pl-adecl", "args": {}}],
+            "forms": [
+                {
+                    "form": "pisany",
+                    "source": "declension",
+                    "tags": ["masculine", "nominative", "singular"],
+                }
+            ],
+            "senses": [
+                {
+                    "tags": ["adjectival", "form-of", "participle", "passive"],
+                    "id": "en-pisany-pl-verb-AbCdEf94",
+                    "categories": [{"name": "Polish participles"}],
+                    "form_of": [{"word": "pisać"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        records,
+        json_columns=[
+            "word",
+            "pos",
+            "head_templates",
+            "inflection_templates",
+            "forms",
+            "senses",
+        ],
+    )
+    out = tmp_path / "00b"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    ftables = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]
+    rec_tbl = ftables["records"]
+    dec_tbl = ftables["declinable_forms"]
+    assert "inflection_templates.name" not in rec_tbl["columns"]
+    assert "inflection_templates.name.gender" in rec_tbl["columns"]
+    assert "inflection_templates.name.subtype" in rec_tbl["columns"]
+    assert "inflection_templates.name.gender" in rec_tbl["json_columns"]
+    assert "inflection_templates.name.subtype" in rec_tbl["json_columns"]
+    split_meta = rec_tbl["split_id_columns"]["inflection_templates.name"]
+    assert split_meta["optional_parts"] == [
+        "inflection_templates.name.subtype"
+    ]
+    assert "inflection_templates.name" not in dec_tbl.get(
+        "split_id_columns", {}
+    )
+    rec_lines = (
+        (out / "kaikki_enwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    rhdr = rec_lines[0].split("\t")
+    rrows = [
+        dict(zip(rhdr, ln.split("\t"), strict=True)) for ln in rec_lines[1:]
+    ]
+    assert [
+        (
+            r["inflection_templates.name.gender"],
+            r["inflection_templates.name.subtype"],
+        )
+        for r in rrows
+    ] == [('"f"', ""), ('"m"', '"in"'), ("", "")]
+
+    raw = RawSource(
+        out, "kaikki_enwiktionary", summary["tables"]["kaikki_enwiktionary"]
+    )
+    rec_back = list(raw.records("records"))
+    assert json.loads(rec_back[0].cells["inflection_templates"]) == [
+        {"name": "pl-decl-noun-f", "args": {}}
+    ]
+    assert json.loads(rec_back[0].cells["forms"]) == records[0]["forms"]
+    assert json.loads(rec_back[1].cells["inflection_templates"]) == [
+        {"name": "pl-decl-noun-m-in", "args": {}}
+    ]
+    assert json.loads(rec_back[1].cells["forms"]) == records[1]["forms"]
+    assert rec_back[2].cells["inflection_templates"] == ""
+    assert json.loads(rec_back[2].cells["forms"]) == records[2]["forms"]
+
+    # Unexpected format raises ValueError on export.
+    bad_raw = tmp_path / "bad_raw"
+    write_raw_jsonl(
+        bad_raw,
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        [
+            {
+                "word": "x",
+                "pos": "noun",
+                "inflection_templates": [{"name": "pl-decl-noun", "args": {}}],
+                "senses": [
+                    {
+                        "tags": ["inanimate"],
+                        "id": "en-x-pl-noun-AbCdEf95",
+                        "categories": [{"name": "Polish nouns"}],
+                    }
+                ],
+                "dataset": "kaikki_enwiktionary",
+            }
+        ],
+        json_columns=["word", "pos", "inflection_templates", "senses"],
+    )
+    with pytest.raises(
+        ValueError, match=r"Unexpected inflection_templates\.name format"
+    ):
+        export_source_words(
+            SourceWordsOptions(
+                raw_dir=bad_raw,
+                sources_dir=sources,
+                output_dir=tmp_path / "bad_out",
+                sources=("kaikki_enwiktionary",),
+            )
+        )
 
 
 def test_stage00b_kaikki_pl_stage1_round_trip(tmp_path: Path) -> None:
