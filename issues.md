@@ -459,7 +459,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-222 — wydzielić pomocniki (stałe, klasy, funkcje niebędące testami) z 27 plików `tests/` do `tests/helpers.py`
 
-- [ ] Wydzielić wszystkie pomocniki (stałe, klasy i funkcje niebędące
+- [x] Wydzielić wszystkie pomocniki (stałe, klasy i funkcje niebędące
   testami `test_*`) z poniższych 27 plików testowych do `tests/helpers.py`
   (ewentualnie pakietu `tests/helpers/`, jeśli jeden plik okaże się zbyt
   duży):
@@ -500,6 +500,8 @@ Analiza (stan `HEAD` po `cb726d8`):
 - Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
   `pytest` oraz pełny `pre-commit run --all-files` (w tym kontrola
   `python tests naming`).
+
+Uwaga (wykonanie): moduł pomocniczy to tests/test_helpers.py zamiast tests/helpers.py, bo hook name-tests-test wymaga nazw test_*.py w tests/ (konfiguracji nie zmieniano).
 
 ### REF-223 — wydzielić klasy z metodami z 11 plików `dataclasses.py` / `data_classes.py` do osobnych modułów
 

@@ -1876,3 +1876,94 @@ def pairs_of(
 
     _, kept, _, _, rejected = collect_pairs((SourceFlag.SGJP, reader))
     return kept, rejected
+
+
+def _build_full_fixture(tmp_path: Path) -> tuple[Path, Path]:
+    sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
+    stages_dir = tmp_path / "stages"
+    run_pipeline(
+        PipelineOptions(
+            sources_dir=sources_dir,
+            downloads_dir=downloads_dir,
+            stages_dir=stages_dir,
+            from_stage="00a",
+            to_stage="04",
+            workers=1,
+            source_ids=None,
+        )
+    )
+    return sources_dir, stages_dir
+
+
+def export_nkjp(tmp_path: Path) -> tuple[Path, dict[str, Any]]:
+    """Run Stage 00b over two NKJP1M sentences."""
+    sentences = [
+        {
+            "cposes": ["N", "V"],
+            "lemmas": ["kot", "spać"],
+            "nps": [False, True],
+            "poses": ["subst", "fin"],
+            "tags": ["subst:sg:nom:m1", "fin:sg:ter:imperf"],
+            "tokens": ["Kot", "śpi"],
+            "split": "train",
+            "dataset": "nkjp1m",
+        },
+        {
+            "cposes": ["N"],
+            "lemmas": ["pies"],
+            "nps": [False],
+            "poses": ["subst"],
+            "tags": ["subst:sg:nom:m1"],
+            "tokens": ["Pies"],
+            "split": "test",
+            "dataset": "nkjp1m",
+        },
+    ]
+    sources = tmp_path / "sources"
+    write_manifest(sources / "lexical" / "nkjp1m", ["a.jsonl"], "git")
+    write_nkjp(tmp_path / "raw", sentences)
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=tmp_path / "words",
+            sources=("nkjp1m",),
+        )
+    )
+    directory = result.summary_path.parent
+    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
+    return directory, summary["tables"]["nkjp1m"]
+
+
+def korba_export(
+    tmp_path: Path, rows: list[dict[str, Any]]
+) -> tuple[Path, Any]:
+    """Run Stage 00b over KORBA ``rows``."""
+    raw = tmp_path / "raw"
+    path = raw / "korba" / "records.jsonl"
+    path.parent.mkdir(parents=True)
+    path.write_text(
+        "".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8"
+    )
+    table = {
+        "path": path.relative_to(raw).as_posix(),
+        "columns": list(rows[0]),
+        "json_columns": ["record"],
+    }
+    (raw / "SUMMARY.yaml").write_text(
+        dump_yaml({"tables": {"korba": {FILE: {"records": table}}}}),
+        encoding="utf-8",
+    )
+    sources = tmp_path / "sources"
+    write_manifest(sources / "lexical" / "korba", [FILE], "git")
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=raw,
+            sources_dir=sources,
+            output_dir=tmp_path / "words",
+            sources=("korba",),
+        )
+    )
+    directory = result.summary_path.parent
+    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
+    return directory, summary["tables"]["korba"]
