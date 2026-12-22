@@ -693,6 +693,40 @@ Analiza (stan `HEAD` `169bccc`):
 - Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
   `pytest` (`tests/test_source_words.py`) i sprawdzenie importu pakietu.
 
+### REF-231 — uprościć typy wyników `load_deriv_meta` i `load_derivations_compounds_and_masks`
+
+- [ ] Zastąpić złożone, nienazwane krotki zwracane przez
+  `load_deriv_meta` i `load_derivations_compounds_and_masks` w
+  `src/polmorfex/pipeline/morph_inventory/loading.py` czytelnymi
+  nazwanymi typami wyników.
+
+Analiza (stan `HEAD` `92b05e0`):
+
+- `load_deriv_meta` zwraca krotkę trzech elementów:
+  `dict[str, int]` (`deriv_sources`), `DerivPosIndex` (`deriv_pos`)
+  i `dict[str, str]` (`word_target_pos`).
+- `load_derivations_compounds_and_masks` zwraca krotkę pięciu elementów:
+  `DerivationalSplits`, `set[str]` (`no_cut_words`),
+  `dict[str, CompoundSplit]` (`compounds`),
+  `dict[str, tuple[TypedSpan, ...]]` (`lemma_spans`) oraz
+  `dict[str, int]` (`cut_masks`).
+- Rozważyć nazwane typy wyników (np. `DerivationMetadata` i
+  `LoadedSegmentations` jako `NamedTuple` w `named_tuples.py` lub
+  małe klasy danych). Wykorzystać istniejące `DerivPosIndex`,
+  `DerivationalSplits`, `CompoundSplit` i `TypedSpan` zamiast powtarzać
+  ich reprezentacje.
+- Jedynym wewnętrznym użytkownikiem obu funkcji jest
+  `UpstreamContext.load` w `morph_inventory/dataclasses.py`.
+  Uprościć rozpakowywanie wyników, stosując nazwane pola. Ponieważ
+  `load_deriv_meta` jest re-eksportowana przez `__init__.py`, zachować
+  zgodność dotychczasowego rozpakowywania krotki (np. `NamedTuple`).
+- Zachować jednokrotne odczyty tabel, łączenie masek źródeł, porządek
+  tagów, audyt powtórzonych kluczy oraz zachowanie dla brakujących plików.
+  Unikać cykli importów; skoordynować z wydzieleniem `StreamAudit`
+  w REF-223.
+- Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_morph_inventory.py`, `tests/test_golden.py`).
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
