@@ -12,50 +12,20 @@ has its headword only, not the words of its lists.
 """
 
 import json
-import re
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.pipeline.ccpl_table import split_record
+from polmorfex.pipeline.constants import (
+    SAMPLE_FIELDS,
+    SAMPLE_LISTED_FIELDS,
+    SAMPLE_SEPARATORS,
+    SAMPLE_TOKEN_COLUMNS,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Collection, Iterable, Mapping
-
-# The columns that name the words of a record, by source.
-FIELDS: dict[str, tuple[str, ...]] = {
-    "it_english_borrowings": ("english", "polonized", "polish_equivalent"),
-    "kaikki_enwiktionary": ("word",),
-    "kaikki_plwiktionary": ("word",),
-    "klauze_dog_names": ("derivative", "gloss"),
-    "morphynet": ("source_word", "target_word"),
-    "obserwatorium_uw": ("headword",),
-    "ojikm_slownik": ("headword",),
-    "plwordnet": ("written_form",),
-    "polimorf": ("form",),
-    "polish_wfn": ("word",),
-    "sgjp": ("form",),
-    "slangu_pl": ("headword",),
-    "unisegments_metamorphosis": ("form",),
-    "wiktionary_prefixes": ("prefix", "variants", "examples"),
-    "wiktionary_suffixes": ("suffix", "variants", "examples"),
-    "zabawa_english_loans": ("loan", "english_model"),
-}
-# The columns with several words, which are separated by ``/,;``.
-LISTED = frozenset(
-    {
-        "english",
-        "english_model",
-        "examples",
-        "loan",
-        "polish_equivalent",
-        "polonized",
-        "variants",
-    }
-)
-# Sources whose rows of Stage 00b are tokens, and the column of a token.
-TOKEN_COLUMNS = {"ccpl": "orth", "nkjp1m": "tokens"}
-SEPARATORS = re.compile(r"[/,;]")
 
 
 def listed_words(value: object, *, listed: bool) -> list[str]:
@@ -66,7 +36,7 @@ def listed_words(value: object, *, listed: bool) -> list[str]:
     """
     if not isinstance(value, str):
         return []
-    parts = SEPARATORS.split(value) if listed else [value]
+    parts = SAMPLE_SEPARATORS.split(value) if listed else [value]
     return [
         word
         for part in parts
@@ -115,8 +85,10 @@ def record_words(source: str, record: Mapping[str, Any]) -> list[str]:
         tokens = record.get("tokens")
         return [t for t in tokens if t] if isinstance(tokens, list) else []
     words: list[str] = []
-    for field in FIELDS.get(source, ()):
-        words += listed_words(record.get(field), listed=field in LISTED)
+    for field in SAMPLE_FIELDS.get(source, ()):
+        words += listed_words(
+            record.get(field), listed=field in SAMPLE_LISTED_FIELDS
+        )
     return words
 
 
@@ -127,15 +99,17 @@ def row_words(
 
     A row of tokens has the word of its token only.
     """
-    column = TOKEN_COLUMNS.get(source)
-    fields = (column,) if column else FIELDS.get(source, ())
+    column = SAMPLE_TOKEN_COLUMNS.get(source)
+    fields = (column,) if column else SAMPLE_FIELDS.get(source, ())
     words: list[str] = []
     for field in fields:
         cell = cells.get(field, "")
         value: object = cell
         if field in json_columns and cell:
             value = json.loads(cell)
-        words += listed_words(value, listed=field in LISTED and not column)
+        words += listed_words(
+            value, listed=field in SAMPLE_LISTED_FIELDS and not column
+        )
     return words
 
 

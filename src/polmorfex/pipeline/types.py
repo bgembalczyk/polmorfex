@@ -123,3 +123,10 @@ type Extractor = Callable[[RawSource, WordTable], None]
 # Columnar storage types
 type ArrowList = pa.ListArray[pa.Scalar[pa.DataType]]
 type BatchReader = Callable[[], Iterator[pa.RecordBatch]]
+
+# Arrow types of the scalar Python types, keyed by the Python type.
+SCALARS: dict[type, pa.DataType] = {
+    str: pa.string(),
+    int: pa.int64(),
+    bool: pa.bool_(),
+}

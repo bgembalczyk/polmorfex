@@ -1193,7 +1193,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-209 — przenieść stałe i uprościć typy wyników 7 funkcji w `word_relations/functions.py`
 
-- [ ] W `src/polmorfex/pipeline/word_relations/functions.py`:
+- [x] W `src/polmorfex/pipeline/word_relations/functions.py`:
   1. przenieść pięć stałych modułowych (`INFLECTION_FLAGS`,
      `AFFIX_SOURCE_IDS`, `STAGE02_SOURCES`, `RELATION_SCAN_COLUMNS`,
      `INFLECTION_SPILL_SCHEMA`) do
@@ -1243,7 +1243,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-210 — ocena i grupowanie pól `WordRelationsOptions` i `WordRelationsResult`
 
-- [ ] Ocenić liczbę pól w `WordRelationsOptions` (17 pól) oraz
+- [x] Ocenić liczbę pól w `WordRelationsOptions` (17 pól) oraz
   `WordRelationsResult` (18 pól) w
   `src/polmorfex/pipeline/word_relations/dataclasses.py` i rozważyć ich
   pogrupowanie w spójne podobiekty (analogicznie do `REF-183`, `REF-188`,
@@ -1277,7 +1277,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-211 — porządek w `words/functions.py`: stałe, publiczne nazwy i spłaszczenie zagnieżdżonych pętli
 
-- [ ] W `src/polmorfex/pipeline/words/functions.py`:
+- [x] W `src/polmorfex/pipeline/words/functions.py`:
   1. przenieść cztery stałe modułowe (`LEMMA_IN_COL`, `HOMONYMS_COL`,
      `ACCEPTED_LEMMA_MASK`, `BATCH_EXTRA_COLUMNS`) do
      `src/polmorfex/pipeline/words/constants.py`;
@@ -1316,9 +1316,15 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-212 — `words/__init__.py` bez importów spoza pakietu
 
-- [ ] Usunąć z `src/polmorfex/pipeline/words/__init__.py` importy
+- [x] Usunąć z `src/polmorfex/pipeline/words/__init__.py` importy
   (i odpowiadające im wpisy w `__all__`) pochodzące spoza
   `src/polmorfex/pipeline/words/`.
+
+Wykonano 2026-12-22: usunięto z `words/__init__.py` import
+`bucket_of`, `read_part_rows` z `polmorfex.pipeline.bucket_spill` oraz
+odpowiadające im wpisy w `__all__`; pośrednie re-eksporty
+`BUCKETS`/`PART_SEPARATOR` zniknęły już wraz z `REF-201`. Bramki (ruff,
+mypy --strict, pytest: 449 passed) bez błędów.
 
 Analiza (stan `HEAD` po `cb726d8`):
 
@@ -1344,7 +1350,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-213 — podział `typed_segments.py` na pakiet i upublicznienie `_iter_row_groups`
 
-- [ ] Zamienić `src/polmorfex/pipeline/typed_segments.py` (224 linie) w
+- [x] Zamienić `src/polmorfex/pipeline/typed_segments.py` (224 linie) w
   pakiet `src/polmorfex/pipeline/typed_segments/` z podziałem na stałe,
   `NamedTuple`, główną klasę i funkcje pomocnicze, jednocześnie zamieniając
   `_iter_row_groups` na publiczną `iter_row_groups`.
@@ -1373,10 +1379,16 @@ Analiza (stan `HEAD` po `cb726d8`):
   `pytest` (`tests/test_morph_inventory.py`,
   `tests/test_inflectional_segmentation.py`, `tests/test_golden.py`).
   Zmiana nie dotyka zachowania potoku ani bajtów `typed_segments.parquet`.
+  Wykonano 2026-12-21 (commit w main repo): pakiet `typed_segments/` z
+  modułami `constants.py`, `named_tuples.py`, `typed_segments_writer.py`,
+  `functions.py` i `__init__.py` re-eksportującym API; `_iter_row_groups`
+  stało się publicznym `iter_row_groups` w `functions.py`. `CODE_GROUPS`
+  nie zawierało wpisu `typed_segments.py`, więc nie wymagało zmian.
+  Bramki: ruff, mypy --strict, pytest (449 passed).
 
 ### REF-214 — podział `source_registry.py` na pakiet `source_registry/`
 
-- [ ] Zamienić `src/polmorfex/pipeline/source_registry.py` (125 linii) w
+- [x] Zamienić `src/polmorfex/pipeline/source_registry.py` (125 linii) w
   pakiet `src/polmorfex/pipeline/source_registry/` z podziałem na
   `dataclasses.py`, `functions.py`, `registry.py` i `__init__.py`.
 
@@ -1399,7 +1411,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-215 — podział `singleton_lists.py` na pakiet `singleton_lists/`
 
-- [ ] Zamienić `src/polmorfex/pipeline/singleton_lists.py` (250 linii) w
+- [x] Zamienić `src/polmorfex/pipeline/singleton_lists.py` (250 linii) w
   pakiet `src/polmorfex/pipeline/singleton_lists/` z podziałem na
   `constants.py`, `dataclasses.py`, `functions.py` i `__init__.py`.
 
@@ -1429,9 +1441,17 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-216 — podział `benchmark.py` na pakiet `benchmark/`
 
-- [ ] Zamienić `src/polmorfex/pipeline/benchmark.py` (225 linii) w pakiet
+- [x] Zamienić `src/polmorfex/pipeline/benchmark.py` (225 linii) w pakiet
   `src/polmorfex/pipeline/benchmark/` z podziałem na `dataclasses.py`,
   `functions.py`, `__main__.py` (dla uruchamiania przez `-m`) i `__init__.py`.
+
+Wykonano 2026-12-22: pakiet `benchmark/` z `dataclasses.py`
+(`BenchmarkOptions`, `StageMeasurement`, `BenchmarkReport`), `functions.py`
+(7 funkcji, bez zmian logicznych), `__main__.py` (`raise SystemExit(main())`)
+i `__init__.py` z re-eksportem i `__all__`. Import `Path` w `dataclasses.py`
+pod `TYPE_CHECKING` (tylko adnotacje, wzór jak inne `dataclasses.py`).
+Bramki (ruff, mypy --strict, pytest: 449 passed) bez błędów;
+`python -m polmorfex.pipeline.benchmark --help` działa.
 
 Analiza (stan `HEAD` po `cb726d8`):
 
@@ -1451,10 +1471,20 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-217 — przenieść stałe z `sample_words.py` i `bucket_spill.py` do `pipeline/constants.py`
 
-- [ ] Przenieść stałe modułowe z `src/polmorfex/pipeline/sample_words.py`
+- [x] Przenieść stałe modułowe z `src/polmorfex/pipeline/sample_words.py`
   (`FIELDS`, `LISTED`, `TOKEN_COLUMNS`, `SEPARATORS`) oraz
   `src/polmorfex/pipeline/bucket_spill.py` (`BUCKETS`, `PART_SEPARATOR`) do
   `src/polmorfex/pipeline/constants.py`.
+
+Wykonano 2026-12-22: stałe przeniesione do `pipeline/constants.py`;
+`PART_SEPARATOR` już tam był (zakres `REF-134`), przeniesiono `BUCKETS`
+oraz cztery stałe z `sample_words.py` pod nazwami z analizy
+(`SAMPLE_FIELDS`, `SAMPLE_LISTED_FIELDS`, `SAMPLE_TOKEN_COLUMNS`,
+`SAMPLE_SEPARATORS`), żeby uniknąć kolizji z `LISTED`/`TOKEN_COLUMNS`
+pakiety `ccpl_table`. Zaktualizowano importy w `sample_words.py`,
+`bucket_spill.py`, `words/functions.py`, `relations/functions.py` i
+`tests/test_bucket_spill.py`. Bramki (ruff, mypy --strict, pytest:
+449 passed) bez błędów; zachowanie potoku bez zmian.
 
 Analiza (stan `HEAD` po `cb726d8`):
 
@@ -1481,11 +1511,19 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-218 — przenieść `SCALARS` z `nested_columns.py` do `pipeline/types.py`
 
-- [ ] Przenieść mapę typów skalarnych `SCALARS: dict[type, pa.DataType]` z
+- [x] Przenieść mapę typów skalarnych `SCALARS: dict[type, pa.DataType]` z
   `src/polmorfex/pipeline/nested_columns.py` (`:20-24`) do
   `src/polmorfex/pipeline/types.py` (albo ocenić `pipeline/constants.py`,
   jeśli `pipeline/types.py` ma pozostać bez importu uruchomieniowego
   `pyarrow`).
+
+  Wykonano 2026-12-22: przeniesiono `SCALARS` do `pipeline/types.py`
+  (przy typach storage kolumnarnego) i zaimportowano ją w
+  `nested_columns.py`; wariantu z `pipeline/constants.py` nie wybrano,
+  bo `pipeline/types.py` ma już uruchomieniowy `import pyarrow as pa`,
+  więc przeniesienie nie dokłada kosztu importu. Bramki: ruff
+  check/format czysto, mypy --strict bez uwag (318 plików), pytest
+  449 passed.
 
 Analiza (stan `HEAD` po `cb726d8`):
 
