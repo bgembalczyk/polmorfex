@@ -1110,7 +1110,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-206 — upublicznić funkcje w `word_extraction/raw_records.py`
 
-- [ ] Zamienić prywatne funkcje `_read_jsonl_records` i `_read_tsv_records`
+- [x] Zamienić prywatne funkcje `_read_jsonl_records` i `_read_tsv_records`
   w `src/polmorfex/pipeline/word_extraction/raw_records.py` na publiczne
   (`read_jsonl_records`, `read_tsv_records`) i dopisać je do re-eksportów
   pakietu.

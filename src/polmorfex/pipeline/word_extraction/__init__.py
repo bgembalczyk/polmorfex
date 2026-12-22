@@ -29,7 +29,9 @@ from polmorfex.pipeline.word_extraction.native import (
 )
 from polmorfex.pipeline.word_extraction.raw_records import (
     native_columns,
+    read_jsonl_records,
     read_raw_records,
+    read_tsv_records,
 )
 from polmorfex.pipeline.word_extraction.raw_source import RawSource
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
@@ -71,7 +73,9 @@ __all__ = [
     "native_words",
     "nkjp",
     "psych",
+    "read_jsonl_records",
     "read_raw_records",
+    "read_tsv_records",
     "tag_name",
     "text",
     "token_words",
