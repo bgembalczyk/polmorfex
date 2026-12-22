@@ -77,7 +77,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-179 — schemat zależności i kierunki importów dla modułów i submodułów `polmorfex`
 
-- [ ] Zbudować kompletny schemat zależności między pakietami, modułami i
+- [x] Zbudować kompletny schemat zależności między pakietami, modułami i
   submodułami całego `src/polmorfex/`, ustalić dozwolone i zakazane
   kierunki importów oraz zweryfikować istniejące naruszenia (w tym
   `ccpl_table/constants.py` importujący `TokenRows` z `token_rows`).

@@ -290,3 +290,74 @@ Rozstrzygnięcie dla `constants.py` (propozycja):
 - Odchyłka: `ccpl_table/constants.py` tworzy instancję
   `TOKEN_ROWS = TokenRows(...)` klasy z `pipeline/token_rows` (dataclass
   z metodami); docelowo instancja przenosi się do `registry.py`.
+
+## Odchylenia od schematu
+
+Stan na `HEAD` po REF-179c; krawędzie wyliczone `build_edges` z
+`tests/test_import_graph.py`. Każde odchylenie ma decyzję: wymaga
+refaktoryzacji (propozycja nowego zadania REF) albo jest akceptowalne.
+
+### Odchylenia wymagające refaktoryzacji
+
+- `core.io` (`functions`, `sampled_line_writer`, `table_info`) i
+  `core.source_flags.functions` importują `polmorfex.sources` (runtime,
+  razem 7 krawędzi): `core` stoi nad `sources`, więc kierunek jest
+  odwrócony względem propozycji. Decyzja: wymaga refaktoryzacji
+  (proponowane nowe REF: przenieść importowane typy źródeł do `core`
+  albo przesunąć `core.io`/`core.source_flags` ponad `sources`).
+- `source_registry` importuje `raw_sources` (etap `00a`), a
+  `manual_segmentations` i `relations` importują `parsed_sources`
+  (etap `00c`): moduł współdzielony importuje etap (po 1 krawędzi
+  runtime). Decyzja: wymaga refaktoryzacji (proponowane nowe REF:
+  wynieść wspólne typy/stałe do modułu współdzielonego poniżej etapów).
+- `ccpl_table/constants.py` tworzy instancję `TOKEN_ROWS = TokenRows(...)`
+  klasy z `pipeline/token_rows`. Decyzja: wymaga refaktoryzacji
+  (proponowane nowe REF: przenieść instancję do `registry.py` pakietu
+  `ccpl_table`).
+
+### Importy wzajemne modułów w obrębie pakietu
+
+Pary modułów z importami w obu kierunkach (jeden kierunek jest zwykle
+lokalnym importem w funkcji, `# noqa: PLC0415`):
+
+- `ccpl_table`: `functions` <-> `tokens`;
+- `compound_detection`, `inflectional_segmentation`, `morph_inventory`,
+  `relation_partition`: `dataclasses` <-> `functions`;
+- `manual_segmentations`: `annotation` <-> `functions`;
+- `word_extraction`: `dataclasses` <-> `raw_records`;
+- `sources`: `dataclasses` <-> `manifest` (oraz lokalne importy
+  `dataclasses` -> `download`).
+
+Decyzja: akceptowalne do czasu zadań wydzielających klasy z
+`dataclasses.py` (REF-223), które usuwają większość tych par;
+pozostałe (`ccpl_table`, `manual_segmentations`) do ponownego
+sprawdzenia po REF-223 i ewentualnego osobnego REF.
+
+### Brak odchyleń
+
+- Cykle na poziomie pakietów najwyższego poziomu: brak.
+- Importy wsteczne między etapami względem `STAGES`: brak.
+- Import `runner`/`benchmark` spoza warstwy orkiestracji: tylko
+  `pipeline/__init__.py` re-eksportuje `runner` (akceptowalne).
+
+## Bramka importów
+
+Rekomendacja (tylko rekomendacja, bez zmian w `pyproject.toml` i bez
+testu egzekwującego reguły):
+
+- `import-linter` ma gotowe kontrakty `layers` i `forbidden`, konfigurację
+  w `pyproject.toml` i jest utrzymywany; trzeba zweryfikować zgodność z
+  Pythonem 3.14 i `uv` przed przyjęciem. Nie rozróżnia wygodnie importów
+  `TYPE_CHECKING` od runtime (wymaga opcji) i dodaje zależność deweloperską.
+- `tach` wymusza granice modułów z `tach.toml`; to nowe narzędzie
+  spoza obecnego zestawu hooków, z własnym formatem konfiguracji, więc
+  koszt utrzymania jest wyższy przy tej wielkości repozytorium.
+- Lekki test AST w `tests/` na bazie `tests/test_import_graph.py` nie
+  dodaje zależności, rozróżnia `runtime`/`type_checking`/`local` i
+  pozwala wyrazić regułę kolejności etapów z `STAGES` jednym kodem;
+  koszt to utrzymanie ok. kilkudziesięciu linii własnego kodu.
+- Rekomendacja: zacząć od testu AST (reguły: `core` nie importuje
+  wyższych warstw, moduł współdzielony nie importuje etapu, brak cykli
+  pakietów), z listą znanych wyjątków z sekcji „Odchylenia”, a do
+  `import-linter` wrócić, jeśli reguł przybędzie. Po akceptacji
+  schematu przez użytkownika.
