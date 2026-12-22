@@ -16,6 +16,7 @@ from polmorfex.core.io import (
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import SOURCE_WORDS_DIRNAME, SUMMARY_FILENAME
 from polmorfex.core.source_flags import public_source_ids, require_supported
+from polmorfex.pipeline.constants import TSV_SUFFIX
 from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_CLEANUP_SOURCES,
 )
@@ -53,7 +54,6 @@ from polmorfex.pipeline.singleton_lists import (
     unwrapped_labelled_for,
     unwrapped_objects_for,
 )
-from polmorfex.pipeline.source_words.constants import TSV_SUFFIX
 from polmorfex.pipeline.source_words.dataclasses import (
     SourceWordsOptions,
     SourceWordsResult,

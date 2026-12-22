@@ -1066,11 +1066,20 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-205 — przenieść `source_words/constants.py` i `token_rows/constants.py` do `pipeline/constants.py`
 
-- [ ] Przenieść zawartość `src/polmorfex/pipeline/source_words/constants.py`
+- [x] Przenieść zawartość `src/polmorfex/pipeline/source_words/constants.py`
   (`TSV_SUFFIX`, `PARTITIONS`) oraz
   `src/polmorfex/pipeline/token_rows/constants.py` (`SUMMARY_KEY`,
   `RECORD`, `INDEX`) do `src/polmorfex/pipeline/constants.py` i usunąć oba
   pliki `constants.py`.
+
+Wykonano 2026-12-22: stałe przeniesione do `pipeline/constants.py`; dla
+ogólnych nazw z `token_rows` przyjęto opisowe nazwy z analizy
+(`TOKEN_ROWS_SUMMARY_KEY`, `TOKEN_RECORD_COLUMN`, `TOKEN_INDEX_COLUMN`).
+Importy przepięto nie tylko wg kroków, ale też w `table_writers.py`,
+`word_extraction/native.py`, `word_extraction/raw_records.py` i
+`tests/test_token_rows.py` (importowały stałe przez pakiet). Bramki:
+`ruff check`, `ruff format`, `mypy --strict` i `pytest` (449 passed) —
+bez błędów.
 
 Analiza (stan `HEAD` po `cb726d8`):
 

@@ -4,6 +4,7 @@ import json
 from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import escape, read_tsv_batches_arrow, read_tsv_header
+from polmorfex.pipeline.constants import TOKEN_RECORD_COLUMN
 from polmorfex.pipeline.etymology_cleanup import EtymologyNodeMerger
 from polmorfex.pipeline.form_cleanup import (
     COMPANION_TABLES_KEY,
@@ -39,7 +40,7 @@ from polmorfex.pipeline.singleton_lists import (
     join_unwrapped_objects,
     rewrap_cells,
 )
-from polmorfex.pipeline.token_rows import RECORD, TokenRows
+from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.pipeline.word_extraction.cells import json_text
 from polmorfex.pipeline.word_extraction.dataclasses import Record
 
@@ -154,7 +155,7 @@ def _read_tsv_records(
             yield Record(
                 file,
                 table,
-                int(cells[RECORD]) if numbered else position,
+                int(cells[TOKEN_RECORD_COLUMN]) if numbered else position,
                 join_cells(cells, names, summary) if joined else cells,
             )
 

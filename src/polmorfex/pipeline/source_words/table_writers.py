@@ -9,6 +9,7 @@ from polmorfex.core.io import (
     SampledTsvWriter,
 )
 from polmorfex.core.sampling import in_canary_sample
+from polmorfex.pipeline.constants import TOKEN_ROWS_SUMMARY_KEY, TSV_SUFFIX
 from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_NODE_COLUMNS,
     ETYMOLOGY_NODE_JSON_COLUMNS,
@@ -107,10 +108,6 @@ from polmorfex.pipeline.singleton_lists import (
     spread_unwrapped_objects,
     unwrap_row,
 )
-from polmorfex.pipeline.source_words.constants import TSV_SUFFIX
-from polmorfex.pipeline.token_rows.constants import (
-    SUMMARY_KEY as TOKEN_ROWS_KEY,
-)
 
 if TYPE_CHECKING:
     import re
@@ -169,9 +166,9 @@ def filter_sparse_metadata(
         return described
     omitted = set(sparse)
     filtered = dict(described)
-    if TOKEN_ROWS_KEY in filtered:
-        tokens = filtered[TOKEN_ROWS_KEY]
-        filtered[TOKEN_ROWS_KEY] = {
+    if TOKEN_ROWS_SUMMARY_KEY in filtered:
+        tokens = filtered[TOKEN_ROWS_SUMMARY_KEY]
+        filtered[TOKEN_ROWS_SUMMARY_KEY] = {
             **tokens,
             "columns": drop_columns(tokens["columns"], sparse),
             "positions": drop_columns(tokens["positions"], sparse),
