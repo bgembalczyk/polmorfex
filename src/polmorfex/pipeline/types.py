@@ -10,6 +10,7 @@ from polmorfex.core.types import RelationKey
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
+    from xml.etree import ElementTree as ET
 
     from polmorfex.core.io import TableInfo
     from polmorfex.pipeline.relation_partition import DerivMeta
@@ -97,6 +98,9 @@ type Row = dict[str, str]
 type Normalized = tuple[Entry, Row]
 type Adapter = Callable[[Iterable[Row]], Iterator[Normalized]]
 type RowAdapter = Callable[[Row], Iterator[Entry]]
+# A plWordNet sense relation: source id, target id, the
+# <SenseRelation> element, the relation kind, and the origin row.
+type SenseRelation = tuple[str, str, ET.Element, str, Row]
 
 
 # Lifted tables types

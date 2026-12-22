@@ -30,9 +30,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
     from xml.etree import ElementTree as ET
 
-    from polmorfex.pipeline.types import Normalized, Row
-
-type SenseRelation = tuple[str, str, ET.Element, str, Row]
+    from polmorfex.pipeline.types import Normalized, Row, SenseRelation
 
 
 def relation_of(

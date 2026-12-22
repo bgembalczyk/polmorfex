@@ -3288,9 +3288,9 @@ danych o odrębnej strukturze.
 
 ### REF-153 — pozostałe aliasy w `pipeline/types.py`
 
-- [ ] Przenieść `SenseRelation` z `pipeline/normalized_words/plwn.py`
+- [x] Przenieść `SenseRelation` z `pipeline/normalized_words/plwn.py`
   do `pipeline/types.py`, zachowując typ `ET.Element` i `Row`.
-- [ ] Zweryfikować przeniesienie `Extractor` oraz `ArrowList` przewidziane
+- [x] Zweryfikować przeniesienie `Extractor` oraz `ArrowList` przewidziane
   odpowiednio w REF-123 i REF-130. Jeżeli nadal są zdefiniowane lokalnie,
   dokończyć zakres tych issue w porozumieniu z ich wykonawcą.
 
