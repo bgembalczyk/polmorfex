@@ -12,7 +12,7 @@ from polmorfex.pipeline.morph_stats.counters import (
 )
 
 if TYPE_CHECKING:
-    from polmorfex.pipeline.morph_stats.dataclasses import RecordContext
+    from polmorfex.pipeline.morph_stats.record_context import RecordContext
     from polmorfex.pipeline.types import ExampleKey
 
 

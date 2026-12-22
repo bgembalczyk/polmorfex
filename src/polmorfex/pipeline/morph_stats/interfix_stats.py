@@ -7,7 +7,7 @@ from polmorfex.pipeline.morph_stats.base_morph_stats import BaseMorphStats
 from polmorfex.pipeline.morph_stats.constants import INTERFIX_EXAMPLE_LIMIT
 
 if TYPE_CHECKING:
-    from polmorfex.pipeline.morph_stats.dataclasses import RecordContext
+    from polmorfex.pipeline.morph_stats.record_context import RecordContext
 
 
 @dataclass(slots=True)

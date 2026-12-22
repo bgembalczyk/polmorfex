@@ -1,6 +1,6 @@
 """Dataclasses of the ``morph_inventory`` stage."""
 
-from collections import Counter, deque
+from collections import deque
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
@@ -43,8 +43,8 @@ from polmorfex.pipeline.constants import (
 from polmorfex.pipeline.morph_inventory.constants import (
     EMPTY_ID,
     EMPTY_INFL,
-    EXAMPLE_LIMIT,
 )
+from polmorfex.pipeline.morph_inventory.stream_audit import StreamAudit
 from polmorfex.pipeline.morph_stats import (
     MorphCollector,
     MorphPiece,
@@ -233,28 +233,6 @@ class MorphInventoryResult:
             multi_role_morphs=written.multi_role_morphs,
             elapsed_seconds=elapsed_seconds,
         )
-
-
-@dataclass(slots=True)
-class StreamAudit:
-    """Count the inputs of Stage 04 that do not fit together."""
-
-    counts: Counter[str] = field(default_factory=Counter)
-    examples: dict[str, list[str]] = field(default_factory=dict)
-
-    def note(self, kind: str, example: str) -> None:
-        """Count a case of ``kind``; keep the first few examples."""
-        self.counts[kind] += 1
-        found = self.examples.setdefault(kind, [])
-        if len(found) < EXAMPLE_LIMIT:
-            found.append(example)
-
-    def summary(self) -> dict[str, object]:
-        """Describe what was counted, for the stage summary."""
-        return {
-            kind: {"count": count, "examples": self.examples[kind]}
-            for kind, count in sorted(self.counts.items())
-        }
 
 
 @dataclass(slots=True)

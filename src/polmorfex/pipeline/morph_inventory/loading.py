@@ -26,7 +26,7 @@ from polmorfex.core.source_flags import (
     mask_from_csv,
     mask_from_flags,
 )
-from polmorfex.pipeline.morph_inventory.dataclasses import StreamAudit
+from polmorfex.pipeline.morph_inventory.stream_audit import StreamAudit
 from polmorfex.pipeline.morph_stats import (
     DerivationalSplits,
     DerivPosIndex,

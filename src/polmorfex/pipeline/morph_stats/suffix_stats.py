@@ -8,7 +8,7 @@ from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.pipeline.morph_stats.base_morph_stats import BaseMorphStats
 
 if TYPE_CHECKING:
-    from polmorfex.pipeline.morph_stats.dataclasses import RecordContext
+    from polmorfex.pipeline.morph_stats.record_context import RecordContext
 
 
 @dataclass(slots=True)

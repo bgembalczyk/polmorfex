@@ -26,15 +26,12 @@ from polmorfex.pipeline.morph_stats.counters import (
     format_counter,
     format_examples,
 )
+from polmorfex.pipeline.morph_stats.coverage_counters import CoverageCounters
 from polmorfex.pipeline.morph_stats.dataclasses import (
-    CoverageCounters,
     DerivationalSplits,
     DerivPosIndex,
     MorphPiece,
-    RecordContext,
-    RoleStats,
     TypedSpan,
-    WordRecord,
     WrittenMorphTables,
 )
 from polmorfex.pipeline.morph_stats.ending_stats import EndingStats
@@ -53,9 +50,12 @@ from polmorfex.pipeline.morph_stats.morph_table_writer import (
     MorphTableWriter,
 )
 from polmorfex.pipeline.morph_stats.prefix_stats import PrefixStats
+from polmorfex.pipeline.morph_stats.record_context import RecordContext
+from polmorfex.pipeline.morph_stats.role_stats import RoleStats
 from polmorfex.pipeline.morph_stats.separator_stats import SeparatorStats
 from polmorfex.pipeline.morph_stats.stem_stats import StemStats
 from polmorfex.pipeline.morph_stats.suffix_stats import SuffixStats
+from polmorfex.pipeline.morph_stats.word_record import WordRecord
 
 __all__ = [
     "CLITIC_COLUMNS",

@@ -4,15 +4,15 @@ from sys import intern
 from typing import TYPE_CHECKING
 
 from polmorfex.core.morphology import ZERO_ENDING
-from polmorfex.pipeline.morph_stats.dataclasses import RecordContext
+from polmorfex.pipeline.morph_stats.record_context import RecordContext
 
 if TYPE_CHECKING:
-    from polmorfex.pipeline.morph_stats.dataclasses import (
+    from polmorfex.pipeline.morph_stats.coverage_counters import (
         CoverageCounters,
-        MorphPiece,
-        RoleStats,
-        WordRecord,
     )
+    from polmorfex.pipeline.morph_stats.dataclasses import MorphPiece
+    from polmorfex.pipeline.morph_stats.role_stats import RoleStats
+    from polmorfex.pipeline.morph_stats.word_record import WordRecord
 
 
 class MorphRecorder:
