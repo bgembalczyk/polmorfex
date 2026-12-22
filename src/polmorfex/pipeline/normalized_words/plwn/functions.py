@@ -2,10 +2,11 @@
 
 import json
 from itertools import groupby
-from typing import TYPE_CHECKING, NamedTuple
+from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.normalized_words.adapters import element
 from polmorfex.pipeline.normalized_words.functions import text
+from polmorfex.pipeline.normalized_words.plwn.named_tuples import Collected
 from polmorfex.readers import Entry
 from polmorfex.readers.base import single_word
 from polmorfex.readers.base.entry import (
@@ -162,17 +163,6 @@ def plwn(rows: Iterable[Row]) -> Iterator[Normalized]:
             synset_origins,
         )
     )
-
-
-class Collected(NamedTuple):
-    """What the entries of plWordNet say of senses and synsets."""
-
-    sense_word: dict[str, str]
-    sense_text: dict[str, str]
-    sense_rels: list[SenseRelation]
-    synset_words: dict[str, list[str]]
-    synsets: dict[str, tuple[int, str, Row]]
-    synset_origins: dict[str, Row]
 
 
 def plwn_relations(found: Collected) -> Iterator[Normalized]:
