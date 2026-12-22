@@ -663,6 +663,27 @@ tables:
     - schema_id
     - senses.tags
     - sources
+  kaikki_plwiktionary/sample_etymology.tsv:
+    path: kaikki_plwiktionary/sample_etymology.tsv
+    storage: git
+    rows: 100
+    bytes: 5911
+    sha256: 9b380296cfd955e44f3f5afeb1240623e2f282d656b29afb46017b2e9d0bd5ab
+    columns:
+    - record_row
+    - text
+    - sources
+  kaikki_plwiktionary/sample_etymology_links.tsv:
+    path: kaikki_plwiktionary/sample_etymology_links.tsv
+    storage: git
+    rows: 100
+    bytes: 5063
+    sha256: 28c5f1575bb76e471a87f71889f637b916c19179bd32643f89f9f56e6b2a3f01
+    columns:
+    - record_row
+    - display
+    - target
+    - sources
   kaikki_plwiktionary/sample_forms_sense_index_exceptions.tsv:
     path: kaikki_plwiktionary/sample_forms_sense_index_exceptions.tsv
     storage: git
@@ -676,9 +697,9 @@ tables:
   kaikki_plwiktionary/sample_forms_tags_schemas.tsv:
     path: kaikki_plwiktionary/sample_forms_tags_schemas.tsv
     storage: git
-    rows: 106
-    bytes: 148300
-    sha256: 83ac235ab9175a37a746137d62af2fe946e764feb3663c0087cac58b8215d01a
+    rows: 118
+    bytes: 169680
+    sha256: b7866041dde31b0b76768f50888e8365912e5ade36a193009f7ba3b3ecd8d5ea
     columns:
     - schema_id
     - forms.tags
@@ -687,11 +708,9 @@ tables:
     path: kaikki_plwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 52446
-    sha256: 4bbb79debfe808f545a7975923763462fa7d4a3b6de60a5eabb7b5bbf4095a3c
+    bytes: 48428
+    sha256: 06900fab0137b8121fc4a3622cab3a7b73a7a442a9c0bd8bc579903145ea37fc
     columns:
-    - etymology_links
-    - etymology_texts
     - forms.form
     - forms.tags
     - pos_title

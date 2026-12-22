@@ -100,6 +100,20 @@ from polmorfex.pipeline.lifted_tables.constants import (
     SEPARATOR,
 )
 from polmorfex.pipeline.lifted_tables.functions import part as lifted_part
+from polmorfex.pipeline.pl_cleanup import (
+    PL_CLEANUP_SOURCES,
+    PL_ETYMOLOGY_COLUMNS,
+    PL_ETYMOLOGY_JSON_COLUMNS,
+    PL_ETYMOLOGY_KEY,
+    PL_ETYMOLOGY_LINK_COLUMNS,
+    PL_ETYMOLOGY_LINK_DEFAULT_SUFFIX,
+    PL_ETYMOLOGY_LINK_EQUAL_MARKER,
+    PL_ETYMOLOGY_LINK_JSON_COLUMNS,
+    PL_FORMS_CLEANUP_KEY,
+    PlFormCleanupStats,
+    clean_pl_forms_row,
+    encode_pl_etymology_links,
+)
 from polmorfex.pipeline.related_cleanup import (
     RELATED_CLEANUP_SOURCES,
     RELATED_COLLOCATIONS_COLUMNS,
@@ -513,6 +527,8 @@ class TableWriters:
     template_filters: tuple[TemplateFilterRule, ...]
     clean_etymology: bool
     clean_related: bool
+    clean_pl_forms: bool
+    clean_pl_etymology: bool
     dedup_groups: dict[str, tuple[str, ...]]
     deduplicate_rows: bool
     companions: tuple[tuple[CompanionTableSpec, tuple[str, ...]], ...]
@@ -554,6 +570,11 @@ class TableWriters:
     related_colloc_affected: dict[str, int]
     related_colloc_items: dict[str, int]
     related_notes: dict[str, RelatedNotes]
+    pl_form_stats: dict[str, PlFormCleanupStats]
+    pl_ety_writers: dict[str, SampledTsvWriter]
+    pl_ety_rows: dict[str, int]
+    pl_ety_link_writers: dict[str, SampledTsvWriter]
+    pl_ety_link_rows: dict[str, int]
     seen_rows: dict[str, set[tuple[str, ...]]]
     dropped_dup_rows: dict[str, int]
     companion_writers: dict[tuple[str, str], SampledTsvWriter]
@@ -698,6 +719,12 @@ class TableWriters:
             dropped.extend(
                 col
                 for col in RELATED_SOURCE_COLUMNS
+                if self._part_has_col(part, col)
+            )
+        if self.clean_pl_etymology:
+            dropped.extend(
+                col
+                for col in ("etymology_texts", "etymology_links")
                 if self._part_has_col(part, col)
             )
         if split := self.splits.get(part):
@@ -874,6 +901,7 @@ class TableWriters:
             and "etymology_templates.name" in part_cols_set
         ):
             processed = self._clean_etymology_active(active_part, processed)
+        processed = self._clean_pl_forms(active_part, processed)
         if self.dedup_groups:
             processed = self._deduplicate_lists(
                 active_part, processed, part_cols_set
@@ -896,6 +924,12 @@ class TableWriters:
             sampling,
         )
         self._write_related(
+            stack,
+            (active_part, active_target),
+            (record_row, processed),
+            sampling,
+        )
+        self._write_pl_etymology(
             stack,
             (active_part, active_target),
             (record_row, processed),
@@ -1221,6 +1255,8 @@ class TableWriters:
             available.add(self.forms_sense_index_rule.target_column)
         if self.clean_related:
             available.update(RELATED_SOURCE_COLUMNS)
+        if self.clean_pl_etymology:
+            available.add("etymology_links")
         active_groups = {
             group: cols
             for group, cols in self.dedup_groups.items()
@@ -1454,6 +1490,69 @@ class TableWriters:
             key=item_id,
         )
         return item_id
+
+    def _clean_pl_forms(
+        self, part: str, row: dict[str, str]
+    ) -> dict[str, str]:
+        """Clean citation tags and split unambiguous form variants."""
+        if not self.clean_pl_forms:
+            return row
+        updated, stats = clean_pl_forms_row(row)
+        self.pl_form_stats.setdefault(part, PlFormCleanupStats()).merge(stats)
+        return updated
+
+    def _write_pl_etymology(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        record: tuple[int, dict[str, str]],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Split Kaikki PL ``etymology_*`` columns into sparse TSVs."""
+        if not self.clean_pl_etymology:
+            return
+        part, active_target = location
+        record_row, row = record
+        sampled, key = sampling
+        text_cell = row.get("etymology_texts", "")
+        if text_cell:
+            if part not in self.pl_ety_writers:
+                target = active_target.with_name(
+                    self._sidecar_name(part, f"etymology{TSV_SUFFIX}")
+                )
+                self.pl_ety_writers[part] = open_writer(
+                    stack, target, list(PL_ETYMOLOGY_COLUMNS)
+                )
+            writer = self.pl_ety_writers[part]
+            self.pl_ety_rows[part] = self.pl_ety_rows.get(part, 0) + 1
+            values = (str(record_row), text_cell)
+            writer.write_public(
+                values,
+                self._public_row(writer, values),
+                sampled=sampled,
+                key=key,
+            )
+        link_rows = encode_pl_etymology_links(row.get("etymology_links", ""))
+        if link_rows:
+            if part not in self.pl_ety_link_writers:
+                target = active_target.with_name(
+                    self._sidecar_name(part, f"etymology_links{TSV_SUFFIX}")
+                )
+                self.pl_ety_link_writers[part] = open_writer(
+                    stack, target, list(PL_ETYMOLOGY_LINK_COLUMNS)
+                )
+            lwriter = self.pl_ety_link_writers[part]
+            self.pl_ety_link_rows[part] = (
+                self.pl_ety_link_rows.get(part, 0) + 1
+            )
+            for display, target_enc in link_rows:
+                lvals = (str(record_row), display, target_enc)
+                lwriter.write_public(
+                    lvals,
+                    self._public_row(lwriter, lvals),
+                    sampled=sampled,
+                    key=key,
+                )
 
     def _compact_sense_index_cell(
         self, row: dict[str, str], part_cols: set[str]
@@ -1742,6 +1841,11 @@ class TableWriters:
                 *part_compact_si,
                 *part_extracted_links,
                 *(RELATED_SOURCE_COLUMNS if self.clean_related else ()),
+                *(
+                    ("etymology_texts", "etymology_links")
+                    if self.clean_pl_etymology
+                    else ()
+                ),
                 *part_dict_cols,
             ),
         )
@@ -1767,6 +1871,7 @@ class TableWriters:
             or col in part_derived_set
             or col in active_unwrapped_objs
             or col in labelled_triples
+            or (self.clean_pl_etymology and col == "etymology_texts")
         ]
         summary = self.active[part].summary(self.root)
         summary["columns"] = expand_column_names(part_cols, self.split_ids)
@@ -1822,6 +1927,7 @@ class TableWriters:
             )
         self._apply_etymology_links_metadata(summary, part)
         self._apply_related_metadata(summary, part)
+        self._apply_pl_etymology_metadata(summary, part)
         if self.form_header_rule and (
             part in self.form_headers
             or self.form_headers_standard.get(part, 0) > 0
@@ -1845,6 +1951,32 @@ class TableWriters:
         self._apply_forms_source_metadata(summary, part)
         self._apply_forms_sense_index_metadata(summary, part)
         self._apply_head_metadata(summary, part)
+
+    def _apply_pl_etymology_metadata(
+        self, summary: dict[str, Any], part: str
+    ) -> None:
+        """Attach Kaikki PL form cleanup and etymology metadata."""
+        if stats := self.pl_form_stats.get(part):
+            summary[PL_FORMS_CLEANUP_KEY] = stats.to_summary()
+        if not self.clean_pl_etymology:
+            return
+        entry: dict[str, Any] = {
+            "equal_target_marker": PL_ETYMOLOGY_LINK_EQUAL_MARKER,
+            "default_target_suffix": PL_ETYMOLOGY_LINK_DEFAULT_SUFFIX,
+        }
+        if t_writer := self.pl_ety_writers.get(part):
+            t_entry = t_writer.summary(self.root)
+            t_entry["columns"] = list(PL_ETYMOLOGY_COLUMNS)
+            t_entry["json_columns"] = list(PL_ETYMOLOGY_JSON_COLUMNS)
+            t_entry["affected_rows"] = self.pl_ety_rows.get(part, 0)
+            entry["texts_file"] = t_entry
+        if l_writer := self.pl_ety_link_writers.get(part):
+            l_entry = l_writer.summary(self.root)
+            l_entry["columns"] = list(PL_ETYMOLOGY_LINK_COLUMNS)
+            l_entry["json_columns"] = list(PL_ETYMOLOGY_LINK_JSON_COLUMNS)
+            l_entry["affected_rows"] = self.pl_ety_link_rows.get(part, 0)
+            entry["links_file"] = l_entry
+        summary[PL_ETYMOLOGY_KEY] = entry
 
     def _apply_related_metadata(
         self, summary: dict[str, Any], part: str
@@ -2104,6 +2236,8 @@ class TableWriters:
             part_all_cols.add(self.forms_sense_index_rule.target_column)
         if self.clean_related:
             part_all_cols.update(RELATED_SOURCE_COLUMNS)
+        if self.clean_pl_etymology:
+            part_all_cols.add("etymology_links")
         part_dedup = {
             group: {
                 "columns": list(cols),
@@ -2242,6 +2376,13 @@ def export_table(
             source in RELATED_CLEANUP_SOURCES
             and set(RELATED_SOURCE_COLUMNS) <= set(active_columns)
         ),
+        clean_pl_forms=(
+            source in PL_CLEANUP_SOURCES and "forms.form" in active_columns
+        ),
+        clean_pl_etymology=(
+            source in PL_CLEANUP_SOURCES
+            and {"etymology_texts", "etymology_links"} <= set(active_columns)
+        ),
         dedup_groups=dedup_groups,
         deduplicate_rows=source in DEDUPLICATE_ROWS,
         companions=companions,
@@ -2283,6 +2424,11 @@ def export_table(
         related_colloc_affected={},
         related_colloc_items={},
         related_notes={},
+        pl_form_stats={},
+        pl_ety_writers={},
+        pl_ety_rows={},
+        pl_ety_link_writers={},
+        pl_ety_link_rows={},
         seen_rows={},
         dropped_dup_rows={},
         companion_writers={},

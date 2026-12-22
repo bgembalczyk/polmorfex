@@ -31,6 +31,7 @@ from polmorfex.pipeline.lifted_tables import (
     original_columns,
 )
 from polmorfex.pipeline.lifted_tables.constants import LISTS_KEY
+from polmorfex.pipeline.pl_cleanup import PL_ETYMOLOGY_KEY, PlEtymologyMerger
 from polmorfex.pipeline.related_cleanup import (
     RELATED_KEY,
     RELATED_SOURCE_COLUMNS,
@@ -147,6 +148,7 @@ def _read_tsv_records(
     form_headers = FormHeaderMerger(path, summary)
     etymology_nodes = EtymologyNodeMerger(path, summary)
     etymology_links = EtymologyLinkMerger(path, summary)
+    pl_etymology = PlEtymologyMerger(path, summary)
     related = RelatedMerger(path, summary)
     head_restorer = HeadTemplateRestorer(path, summary)
     joined = (
@@ -160,6 +162,7 @@ def _read_tsv_records(
         or form_headers.active
         or etymology_nodes.active
         or etymology_links.active
+        or pl_etymology.active
         or related.active
         or head_restorer.active
         or bool(split_ids)
@@ -184,6 +187,7 @@ def _read_tsv_records(
                 restore_split_id_cells(raw_cells, split_ids)
             if companions.active:
                 companions.merge_into(position, raw_cells)
+            pl_etymology.merge_texts_into(position, raw_cells)
             cells = _restore_cells(
                 raw_cells,
                 summary,
@@ -200,6 +204,7 @@ def _read_tsv_records(
                 etymology_nodes.merge_into(position, cells)
             if etymology_links.active or ETYMOLOGY_LINKS_KEY in summary:
                 etymology_links.merge_into(position, cells)
+            pl_etymology.merge_links_into(position, cells)
             related.merge_into(position, cells)
             yield Record(
                 file,
@@ -241,6 +246,7 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
         "column", ""
     )
     has_ety_links = ETYMOLOGY_LINKS_KEY in summary
+    has_pl_ety = PL_ETYMOLOGY_KEY in summary
     has_related = RELATED_KEY in summary
     columns = [
         *collapse_column_names(
@@ -254,6 +260,7 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
         *([derived_source_col] if derived_source_col else []),
         *([derived_si_col] if derived_si_col else []),
         *(["etymology_links"] if has_ety_links else []),
+        *(("etymology_texts", "etymology_links") if has_pl_ety else ()),
         *(RELATED_SOURCE_COLUMNS if has_related else ()),
     ]
     if TokenRows.from_summary(summary):

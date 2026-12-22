@@ -31,6 +31,10 @@ from polmorfex.pipeline.lifted_tables.kaikki_keys import (
     KAIKKI_EN_ADMIN_CATEGORIES,
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
 )
+from polmorfex.pipeline.pl_cleanup import (
+    PL_ETYMOLOGY_KEY,
+    PL_FORMS_CLEANUP_KEY,
+)
 from polmorfex.pipeline.related_cleanup import RELATED_KEY
 from polmorfex.pipeline.singleton_lists import (
     AMBIGUOUS_MAPPED_REASON,
@@ -5284,3 +5288,125 @@ def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
         {"word": "Piotr"},
     ]
     assert read_back[1].cells["related"] == ""
+
+
+def test_stage00b_kaikki_pl_stage4_round_trip(tmp_path: Path) -> None:
+    """Verify PL form cleanup and etymology table extraction."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_plwiktionary")
+    records: list[dict[str, Any]] = [
+        {
+            "word": "Algieria",
+            "pos": "name",
+            "pos_title": "nazwa własna",
+            "etymology_texts": ["z fr. Algérie"],
+            "etymology_links": [
+                ["Algiers", "Algiers#Algiers (język polski)"],
+                ["Algérie", "Algérie"],
+                ["fr.", "Słownik języka francuskiego"],
+            ],
+            "forms": [
+                {
+                    "form": "hamburgery^([potrzebne źródło])",
+                    "tags": ["nominative"],
+                    "sense_index": "1.1",
+                },
+                {
+                    "form": "Algierii\nprzest. Algieryj",
+                    "tags": ["genitive"],
+                    "sense_index": "1.1",
+                },
+                {
+                    "form": "Danii / przest. Danij",
+                    "tags": ["genitive"],
+                    "sense_index": "1.1",
+                },
+                {
+                    "form": "Bycy / Byki mzw",
+                    "tags": ["nominative"],
+                    "sense_index": "1.1",
+                },
+                {
+                    "form": "(tylko po „ku”) Krzeszowu",
+                    "tags": ["dative"],
+                    "sense_index": "1.1",
+                },
+            ],
+            "senses": [{"glosses": ["państwo"], "sense_index": "1.1"}],
+            "dataset": "kaikki_plwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_plwiktionary",
+        "pl.jsonl.gz",
+        records,
+        json_columns=[
+            "word",
+            "pos",
+            "pos_title",
+            "etymology_texts",
+            "etymology_links",
+            "forms",
+            "senses",
+        ],
+    )
+    out = tmp_path / "00b"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_plwiktionary",),
+        )
+    )
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    pl_tbl = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
+    assert "etymology_texts" not in pl_tbl["columns"]
+    assert "etymology_links" not in pl_tbl["columns"]
+    assert pl_tbl[PL_ETYMOLOGY_KEY]["texts_file"]["rows"] == 1
+    expected_links = 3
+    assert pl_tbl[PL_ETYMOLOGY_KEY]["links_file"]["rows"] == expected_links
+    assert pl_tbl[PL_FORMS_CLEANUP_KEY]["citation_stripped"] == 1
+    assert pl_tbl[PL_FORMS_CLEANUP_KEY]["newline_split"] == 1
+    assert pl_tbl[PL_FORMS_CLEANUP_KEY]["slash_split"] == 1
+    assert pl_tbl[PL_FORMS_CLEANUP_KEY]["kept_notes"] == {
+        "slash_complex": 1,
+        "slash_nospace": 0,
+        "parens": 1,
+    }
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_plwiktionary",
+            summary["tables"]["kaikki_plwiktionary"],
+        ).records("records")
+    )
+    assert json.loads(read_back[0].cells["etymology_texts"]) == [
+        "z fr. Algérie"
+    ]
+    assert (
+        json.loads(read_back[0].cells["etymology_links"])
+        == records[0]["etymology_links"]
+    )
+    assert json.loads(read_back[0].cells["forms"]) == [
+        {"form": "hamburgery", "tags": ["nominative"], "sense_index": "1.1"},
+        {"form": "Algierii", "tags": ["genitive"], "sense_index": "1.1"},
+        {
+            "form": "Algieryj",
+            "tags": ["genitive", "dated"],
+            "sense_index": "1.1",
+        },
+        {"form": "Danii", "tags": ["genitive"], "sense_index": "1.1"},
+        {"form": "Danij", "tags": ["genitive", "dated"], "sense_index": "1.1"},
+        {
+            "form": "Bycy / Byki mzw",
+            "tags": ["nominative"],
+            "sense_index": "1.1",
+        },
+        {
+            "form": "(tylko po „ku”) Krzeszowu",
+            "tags": ["dative"],
+            "sense_index": "1.1",
+        },
+    ]
