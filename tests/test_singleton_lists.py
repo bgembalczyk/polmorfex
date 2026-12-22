@@ -8,8 +8,10 @@ import pytest
 from polmorfex.core.io import dump_yaml, load_yaml
 from polmorfex.pipeline.ccpl_table import SEGMENT_COLUMNS, build_token
 from polmorfex.pipeline.etymology_cleanup import (
+    ETYMOLOGY_NODE_MODIFIER_REASON,
     ETYMOLOGY_NODES_KEY,
     UNPARSABLE_ETYMOLOGY_REASON,
+    EtymologyNodeMerger,
 )
 from polmorfex.pipeline.form_cleanup import (
     COMPANION_TABLES_KEY,
@@ -4315,16 +4317,17 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
             sources=("kaikki_enwiktionary",),
         )
     )
-    expected_active = 3
-    assert (result.records, result.deferred) == (expected_active, 1)
+    expected_active = 2
+    assert (result.records, result.deferred) == (expected_active, 2)
     summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
     assert table["deferred_file"]["reasons"] == {
-        UNPARSABLE_ETYMOLOGY_REASON: 1
+        ETYMOLOGY_NODE_MODIFIER_REASON: 1,
+        UNPARSABLE_ETYMOLOGY_REASON: 1,
     }
     nodes_meta = table[ETYMOLOGY_NODES_KEY]
     assert nodes_meta["path"] == "kaikki_enwiktionary/etymology_nodes.tsv"
-    assert nodes_meta["affected_rows"] == TWO
+    assert nodes_meta["affected_rows"] == 1
 
     # Check cleaned args in records.tsv.
     read_back = list(
@@ -4334,18 +4337,8 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
             summary["tables"]["kaikki_enwiktionary"],
         ).records("records")
     )
-    assert json.loads(read_back[0].cells["etymology_templates"]) == [
-        {
-            "name": "ety",
-            "args": {"1": "pl", "2": ":ubor", "3": "en:live<id:alive>"},
-        },
-        {
-            "name": "ety",
-            "args": {"1": "pl", "2": ":ubor", "3": "en:live<id:broadcast>"},
-        },
-    ]
     # Duplicate wolej template collapsed after stripping ref markup.
-    assert json.loads(read_back[1].cells["etymology_templates"]) == [
+    assert json.loads(read_back[0].cells["etymology_templates"]) == [
         {
             "name": "ety",
             "args": {
@@ -4355,7 +4348,7 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
             },
         }
     ]
-    assert json.loads(read_back[2].cells["etymology_templates"]) == [
+    assert json.loads(read_back[1].cells["etymology_templates"]) == [
         {"name": "af", "args": {"1": "pl", "2": "na", "3": "English full"}}
     ]
 
@@ -4370,21 +4363,11 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
         dict(zip(n_hdr, ln.split("\t"), strict=True)) for ln in n_lines[1:]
     ]
     assert "word" not in n_hdr
-    live_arg3 = [
-        r for r in n_rows if r["record_row"] == "1" and r["arg_index"] == "3"
-    ]
-    assert len(live_arg3) == TWO
-    assert (
-        live_arg3[0]["lang"],
-        live_arg3[0]["term"],
-        live_arg3[0]["sense_id"],
-    ) == ('"en"', '"live"', '"alive"')
-
-    assert live_arg3[1]["sense_id"] == '"broadcast"'
-    assert live_arg3[1]["template_index"] == "1"
+    for col in ("sense_id", "alt", "gloss"):
+        assert col not in n_hdr
 
     wolej_arg3 = [
-        r for r in n_rows if r["record_row"] == "2" and r["arg_index"] == "3"
+        r for r in n_rows if r["record_row"] == "1" and r["arg_index"] == "3"
     ]
     assert len(wolej_arg3) == TWO
     assert wolej_arg3[0]["term"] == '"volley"'
@@ -5253,29 +5236,36 @@ def test_stage00b_kaikki_en_stage4_etymology_nodes_and_links(
     assert "etymology_links" not in rec_tbl["columns"]
     assert rec_tbl[ETYMOLOGY_NODES_KEY]["default_template_index"] == 0
     assert "template_index" not in rec_tbl[ETYMOLOGY_NODES_KEY]["columns"]
+    assert rec_tbl["deferred_file"]["reasons"] == {
+        ETYMOLOGY_NODE_MODIFIER_REASON: 1
+    }
     node_lines = (
         (out / "kaikki_enwiktionary" / "etymology_nodes.tsv")
         .read_text("utf-8")
         .splitlines()
     )
     nhdr = node_lines[0].split("\t")
-    assert "template_index" not in nhdr
+    assert nhdr == [
+        "record_row",
+        "template_name",
+        "arg_index",
+        "node_id",
+        "parent_node_id",
+        "relation",
+        "lang",
+        "term",
+        "uncertain",
+    ]
     nrows = [
         dict(zip(nhdr, ln.split("\t"), strict=True)) for ln in node_lines[1:]
     ]
-    assert len(nrows) == TWO
+    assert len(nrows) == 1
     assert (
         nrows[0]["arg_index"],
         nrows[0]["relation"],
         nrows[0]["lang"],
         nrows[0]["term"],
     ) == ("3", '"bor"', '"en"', '"volley"')
-    assert (
-        nrows[1]["arg_index"],
-        nrows[1]["relation"],
-        nrows[1]["term"],
-        nrows[1]["sense_id"],
-    ) == ("2", "", '"para"', '"pair"')
 
     # records.tsv does not duplicate ety args.2/3.
     rec_lines = (
@@ -5287,9 +5277,9 @@ def test_stage00b_kaikki_en_stage4_etymology_nodes_and_links(
     rrows = [
         dict(zip(rhdr, ln.split("\t"), strict=True)) for ln in rec_lines[1:]
     ]
+    assert len(rrows) == 1
     assert rrows[0]["etymology_templates.args.2"] == ""
     assert rrows[0]["etymology_templates.args.3"] == ""
-    assert rrows[1]["etymology_templates.args.2"] == ""
 
     link_lines = (
         (out / "kaikki_enwiktionary" / "etymology_links.tsv")
@@ -5309,19 +5299,158 @@ def test_stage00b_kaikki_en_stage4_etymology_nodes_and_links(
             summary["tables"]["kaikki_enwiktionary"],
         ).records("records")
     )
+    assert len(read_back) == 1
     assert (
         json.loads(read_back[0].cells["etymology_templates"])
         == records[0]["etymology_templates"]
     )
     assert (
-        json.loads(read_back[1].cells["etymology_templates"])
-        == records[1]["etymology_templates"]
-    )
-    assert (
         json.loads(read_back[0].cells["etymology_links"])
         == records[0]["etymology_links"]
     )
-    assert read_back[1].cells["etymology_links"] == ""
+
+
+def test_stage00b_kaikki_en_defers_etymology_node_modifiers(
+    tmp_path: Path,
+) -> None:
+    """Defer whole records when any node has sense_id, alt, or gloss."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+    records: list[dict[str, Any]] = [
+        {
+            "word": "dziyrgój",
+            "pos": "noun",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-anml"}}],
+            "etymology_templates": [
+                {
+                    "name": "ety",
+                    "args": {
+                        "1": "pl",
+                        "2": "dziergać<alt:dziyrgać>",
+                        "3": "-oń",
+                    },
+                }
+            ],
+            "senses": [
+                {
+                    "tags": ["animate"],
+                    "id": "en-dziyrgój-pl-noun-AbCdEf71",
+                    "categories": [{"name": "Polish nouns"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "flōs",
+            "pos": "noun",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-in"}}],
+            "etymology_templates": [
+                {
+                    "name": "ety",
+                    "args": {
+                        "1": "pl",
+                        "2": ":bor",
+                        "3": "la:flos<alt:flōs><t:flower>",
+                    },
+                }
+            ],
+            "senses": [
+                {
+                    "tags": ["inanimate"],
+                    "id": "en-flōs-pl-noun-AbCdEf72",
+                    "categories": [{"name": "Polish nouns"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "wolej",
+            "pos": "noun",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-in"}}],
+            "etymology_templates": [
+                {
+                    "name": "ety",
+                    "args": {"1": "pl", "2": ":bor", "3": "en:volley"},
+                }
+            ],
+            "senses": [
+                {
+                    "tags": ["inanimate"],
+                    "id": "en-wolej-pl-noun-AbCdEf73",
+                    "categories": [{"name": "Polish nouns"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        records,
+        json_columns=[
+            "word",
+            "pos",
+            "head_templates",
+            "etymology_templates",
+            "senses",
+        ],
+    )
+    out = tmp_path / "00b"
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    assert (result.records, result.deferred) == (1, 2)
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    rec_tbl = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"][
+        "records"
+    ]
+    assert rec_tbl["deferred_file"]["reasons"] == {
+        ETYMOLOGY_NODE_MODIFIER_REASON: 2
+    }
+    assert rec_tbl["deferred_file"]["by_columns"] == {
+        "etymology_nodes.alt": 1,
+        "etymology_nodes.alt,etymology_nodes.gloss": 1,
+    }
+    node_lines = (
+        (out / "kaikki_enwiktionary" / "etymology_nodes.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    assert len(node_lines) == TWO
+
+    # Legacy 12-column TSV with sense_id/alt/gloss still merges cleanly.
+    legacy_dir = tmp_path / "legacy" / "kaikki_enwiktionary"
+    legacy_dir.mkdir(parents=True)
+    legacy_nodes = legacy_dir / "etymology_nodes.tsv"
+    legacy_nodes.write_text(
+        "record_row\ttemplate_name\targ_index\tnode_id\tparent_node_id\t"
+        "relation\tlang\tterm\tsense_id\talt\tgloss\tuncertain\n"
+        '1\t"ety"\t3\t1\t\t"bor"\t"la"\t"flos"\t"blossom"\t"flōs"\t'
+        '"flower"\tfalse\n',
+        encoding="utf-8",
+    )
+    merger = EtymologyNodeMerger(
+        tmp_path / "legacy" / "kaikki_enwiktionary" / "records.tsv",
+        {
+            "path": "kaikki_enwiktionary/records.tsv",
+            ETYMOLOGY_NODES_KEY: {
+                "path": "kaikki_enwiktionary/etymology_nodes.tsv",
+                "default_template_index": 0,
+            },
+        },
+    )
+    cells = {"etymology_templates.name": '["ety"]'}
+    merger.merge_into(1, cells)
+    assert cells["etymology_templates.args.2"] == '[":bor"]'
+    assert cells["etymology_templates.args.3"] == (
+        '["la:flos<id:blossom><alt:flōs><t:flower>"]'
+    )
 
 
 def test_stage00b_kaikki_en_stage5_declinable_forms_split(

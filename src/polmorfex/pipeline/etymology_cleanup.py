@@ -26,12 +26,18 @@ from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 from polmorfex.pipeline.singleton_lists import json_text
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Mapping, Sequence
     from pathlib import Path
 
 ETYMOLOGY_NODES_KEY = "etymology_nodes_file"
 ETYMOLOGY_LINKS_KEY = "etymology_links_file"
 UNPARSABLE_ETYMOLOGY_REASON = "unparsable_etymology_arg"
+ETYMOLOGY_NODE_MODIFIER_REASON = "etymology_node_modifier"
+ETYMOLOGY_NODE_MODIFIER_COLUMNS: tuple[str, ...] = (
+    "sense_id",
+    "alt",
+    "gloss",
+)
 ETYMOLOGY_CLEANUP_SOURCES = frozenset({"kaikki_enwiktionary"})
 ETYMON_TEMPLATES = frozenset({"ety", "etymon"})
 ETYMOLOGY_ARG_COLUMNS: tuple[str, ...] = (
@@ -49,9 +55,6 @@ ETYMOLOGY_NODE_COLUMNS: tuple[str, ...] = (
     "relation",
     "lang",
     "term",
-    "sense_id",
-    "alt",
-    "gloss",
     "uncertain",
 )
 ETYMOLOGY_NODE_JSON_COLUMNS: tuple[str, ...] = (
@@ -59,9 +62,6 @@ ETYMOLOGY_NODE_JSON_COLUMNS: tuple[str, ...] = (
     "relation",
     "lang",
     "term",
-    "sense_id",
-    "alt",
-    "gloss",
 )
 ETYMOLOGY_LINK_COLUMNS: tuple[str, ...] = (
     "record_row",
@@ -136,11 +136,19 @@ class EtymologyNode:
             json_text(self.relation) if self.relation else "",
             json_text(self.lang) if self.lang else "",
             json_text(self.term) if self.term else "",
-            json_text(self.sense_id) if self.sense_id else "",
-            json_text(self.alt) if self.alt else "",
-            json_text(self.gloss) if self.gloss else "",
             "true" if self.uncertain else "false",
         )
+
+
+def deferred_etymology_modifier_columns(
+    nodes: Sequence[EtymologyNode],
+) -> tuple[str, ...]:
+    """Return populated ``sense_id``/``alt``/``gloss`` modifier cols."""
+    return tuple(
+        f"etymology_nodes.{col}"
+        for col in ETYMOLOGY_NODE_MODIFIER_COLUMNS
+        if any(getattr(node, col) for node in nodes)
+    )
 
 
 def _strip_html(text: str) -> str:
@@ -640,9 +648,9 @@ def _render_etymology_node(
     if not head and node["relation"]:
         head = f":{node['relation']}"
     modifiers = [
-        f"<{label}:{node[key]}>"
+        f"<{label}:{node.get(key, '')}>"
         for label, key in (("id", "sense_id"), ("alt", "alt"), ("t", "gloss"))
-        if node[key]
+        if node.get(key, "")
     ]
     if node["uncertain"] == "true":
         modifiers.append("<unc>")
@@ -686,12 +694,16 @@ class EtymologyNodeMerger:
             path, str(summary["path"]), str(meta["path"])
         )
         default_tmpl_idx = str(meta.get("default_template_index", 0))
+        json_cols = (
+            *ETYMOLOGY_NODE_JSON_COLUMNS,
+            *ETYMOLOGY_NODE_MODIFIER_COLUMNS,
+        )
         header = read_tsv_header(node_path)
         for batch in read_tsv_batches_arrow(node_path, header):
             for raw in cast("list[dict[str, str]]", batch.to_pylist()):
                 row = {
                     key: json.loads(value)
-                    if key in ETYMOLOGY_NODE_JSON_COLUMNS and value
+                    if key in json_cols and value
                     else value
                     for key, value in raw.items()
                 }

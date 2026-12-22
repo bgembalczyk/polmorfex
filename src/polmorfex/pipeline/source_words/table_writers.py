@@ -22,10 +22,12 @@ from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_LINKS_KEY,
     ETYMOLOGY_NODE_COLUMNS,
     ETYMOLOGY_NODE_JSON_COLUMNS,
+    ETYMOLOGY_NODE_MODIFIER_REASON,
     ETYMOLOGY_NODES_KEY,
     UNPARSABLE_ETYMOLOGY_REASON,
     EtymologyNode,
     clean_etymology_row,
+    deferred_etymology_modifier_columns,
     extract_etymology_links,
     strip_ety_template_args,
     strip_tsv_column,
@@ -730,6 +732,20 @@ class TableWriters:
             return list(PLWN_SYNSET_COLUMNS)
         return list(PLWN_ENTRY_COLUMNS)
 
+    def _check_post_prepare_deferral(
+        self, part: str, processed: dict[str, str]
+    ) -> tuple[tuple[EtymologyNode, ...], str, tuple[str, ...]]:
+        """Run etymology, derived-prefix, and mapped-column checks."""
+        ety_nodes, bad_ety = self._check_etymology(processed)
+        if bad_ety:
+            return (), UNPARSABLE_ETYMOLOGY_REASON, bad_ety
+        if mod_cols := deferred_etymology_modifier_columns(ety_nodes):
+            return (), ETYMOLOGY_NODE_MODIFIER_REASON, mod_cols
+        self._validate_derived_prefixes(processed)
+        if bad_mapped := self._check_mapped_for_row(part, processed):
+            return (), AMBIGUOUS_MAPPED_REASON, bad_mapped
+        return ety_nodes, "", ()
+
     def write(
         self,
         stack: ExitStack,
@@ -753,21 +769,11 @@ class TableWriters:
         )
         ety_nodes: tuple[EtymologyNode, ...] = ()
         if not defer_cols:
-            ety_nodes, bad_ety = self._check_etymology(processed)
-            if bad_ety:
-                processed, reason, defer_cols = (
-                    row,
-                    UNPARSABLE_ETYMOLOGY_REASON,
-                    bad_ety,
-                )
-        if not defer_cols:
-            self._validate_derived_prefixes(processed)
-            if bad_mapped := self._check_mapped_for_row(part, processed):
-                processed, reason, defer_cols = (
-                    row,
-                    AMBIGUOUS_MAPPED_REASON,
-                    bad_mapped,
-                )
+            ety_nodes, reason, defer_cols = self._check_post_prepare_deferral(
+                part, processed
+            )
+            if defer_cols:
+                processed = row
         if defer_cols:
             self._write_deferred(
                 stack,
