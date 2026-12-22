@@ -1277,7 +1277,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-211 — porządek w `words/functions.py`: stałe, publiczne nazwy i spłaszczenie zagnieżdżonych pętli
 
-- [ ] W `src/polmorfex/pipeline/words/functions.py`:
+- [x] W `src/polmorfex/pipeline/words/functions.py`:
   1. przenieść cztery stałe modułowe (`LEMMA_IN_COL`, `HOMONYMS_COL`,
      `ACCEPTED_LEMMA_MASK`, `BATCH_EXTRA_COLUMNS`) do
      `src/polmorfex/pipeline/words/constants.py`;

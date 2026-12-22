@@ -28,11 +28,7 @@ from polmorfex.core.paths import (
     WORDS_FILENAME,
 )
 from polmorfex.core.sampling import in_canary_sample
-from polmorfex.core.source_flags import (
-    LEMMA_SOURCES,
-    mask_from_csv,
-    public_source_ids,
-)
+from polmorfex.core.source_flags import mask_from_csv, public_source_ids
 from polmorfex.pipeline.bucket_spill import (
     BUCKETS,
     bucket_of,
@@ -46,8 +42,12 @@ from polmorfex.pipeline.constants import PART_SEPARATOR
 from polmorfex.pipeline.parsed_parquet import HINTS, decode_nested
 from polmorfex.pipeline.parsed_sources import parsed_word_batch_inputs
 from polmorfex.pipeline.words.constants import (
+    ACCEPTED_LEMMA_MASK,
+    BATCH_EXTRA_COLUMNS,
     DICTIONARIES,
     FLUSH_WORDS,
+    HOMONYMS_COL,
+    LEMMA_IN_COL,
     SET_COLUMNS,
     SOURCE_COLUMNS,
     WORD_COLUMNS,
@@ -67,19 +67,6 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.types import BatchReader, Counts, Facts, Removed
     from polmorfex.readers import Entry, EntryReader
     from polmorfex.readers.base.entry import Analysis
-
-LEMMA_IN_COL = WORD_COLUMNS.index("lemma_in")
-HOMONYMS_COL = WORD_COLUMNS.index("homonyms")
-ACCEPTED_LEMMA_MASK = sum(LEMMA_SOURCES)
-BATCH_EXTRA_COLUMNS = (
-    ("pos", "pos"),
-    ("name_types", "name_type"),
-    ("qualifiers", "qualifiers"),
-    ("segmentations", "segmentation"),
-    ("affixes", "affix"),
-    ("formations", "formation"),
-    ("origin", "origin"),
-)
 
 
 def casing(token: str) -> str:
@@ -172,7 +159,29 @@ def record_analyses(
         )
 
 
-def _record_batch_extras(
+def record_batch_column(
+    target_col: str,
+    values: list[str],
+    row_words: list[str | None],
+    facts: Facts,
+) -> None:
+    """Add one present text column of a batch to ``facts``."""
+    for word, value in zip(row_words, values, strict=True):
+        if not word or not value:
+            continue
+        found = facts[word]
+        # Most values hold a single item; skip the split allocation.
+        if "|" not in value:
+            item = clean(value)
+            if item:
+                found.add((target_col, intern(item)))
+            continue
+        for item in clean(value).split("|"):
+            if item:
+                found.add((target_col, intern(item)))
+
+
+def record_batch_extras(
     batch: pa.RecordBatch,
     names: set[str],
     row_words: list[str | None],
@@ -180,16 +189,13 @@ def _record_batch_extras(
 ) -> None:
     """Add present optional text columns of ``batch`` to ``facts``."""
     for target_col, src_col in BATCH_EXTRA_COLUMNS:
-        if src_col not in names:
-            continue
-        values = cast("list[str]", batch[src_col].to_pylist())
-        for word, value in zip(row_words, values, strict=True):
-            if not word or not value:
-                continue
-            found = facts[word]
-            for item in clean(value).split("|"):
-                if item:
-                    found.add((target_col, intern(item)))
+        if src_col in names:
+            record_batch_column(
+                target_col,
+                cast("list[str]", batch[src_col].to_pylist()),
+                row_words,
+                facts,
+            )
 
 
 def record_batch(
@@ -234,7 +240,7 @@ def record_batch(
                 facts[lemma].add(("homonyms", intern(clean(homonyms[idx]))))
         if tokens[idx]:
             counts[word, source_id] += 1
-    _record_batch_extras(batch, names, row_words, facts)
+    record_batch_extras(batch, names, row_words, facts)
     if "analyses" in names:
         analyses_iter = cast(
             "Iterable[tuple[Analysis, ...]]",
@@ -448,7 +454,28 @@ def iter_with_lemma_index(
         yield row, shown
 
 
-def _merge_buckets_and_write(
+def iter_part_keyed_rows(part: Path) -> Iterator[tuple[str, str, str]]:
+    """Yield ``(word, row, shown)`` of one spilled part file."""
+    for row, shown in read_part_rows(part):
+        yield row.partition("\t")[0], row, shown
+
+
+def merge_bucket_results(
+    results: Iterable[tuple[Path, Removed, Counter[str]]],
+) -> tuple[list[Path], Removed, Counter[str]]:
+    """Gather the part paths, removals and stats of merged buckets."""
+    parts: list[Path] = []
+    removed: Removed = {rule.name: [] for rule in WORD_LIST_FILTERS}
+    stats: Counter[str] = Counter()
+    for part, found, counted in results:
+        parts.append(part)
+        stats.update(counted)
+        for name_of_rule, rows in found.items():
+            removed[name_of_rule].extend(rows)
+    return parts, removed, stats
+
+
+def merge_buckets_and_write(
     opts: WordsOptions,
     tmp: Path,
     workers: int,
@@ -456,25 +483,14 @@ def _merge_buckets_and_write(
 ) -> MergedWords:
     """Merge spilled buckets in ``tmp`` and write Stage 01 tables."""
     out = opts.output_dir
-    removed: Removed = {rule.name: [] for rule in WORD_LIST_FILTERS}
-    stats: Counter[str] = Counter()
-    parts: list[Path] = []
+    parts, removed, stats = merge_bucket_results(
+        parallel_map(
+            partial(merge_bucket, tmp, public), list(range(BUCKETS)), workers
+        )
+    )
     lemma_rows: list[tuple[str, int, str]] = []
-    for part, found, counted in parallel_map(
-        partial(merge_bucket, tmp, public), list(range(BUCKETS)), workers
-    ):
-        parts.append(part)
-        stats.update(counted)
-        for name_of_rule, rows in found.items():
-            removed[name_of_rule].extend(rows)
     merged = heapq.merge(
-        *(
-            (
-                (row.partition("\t")[0], row, shown)
-                for row, shown in read_part_rows(part)
-            )
-            for part in parts
-        ),
+        *(iter_part_keyed_rows(part) for part in parts),
         key=itemgetter(0),
     )
     table, sample_rows = write_table(
@@ -501,7 +517,7 @@ def merge_sources(
             partial(spill, tmp), list(enumerate(inputs)), workers
         ):
             pass
-        return _merge_buckets_and_write(opts, tmp, workers, public)
+        return merge_buckets_and_write(opts, tmp, workers, public)
 
 
 def merge_source_batches(
@@ -517,7 +533,7 @@ def merge_source_batches(
             partial(spill_batches, tmp), list(enumerate(inputs)), workers
         ):
             pass
-        return _merge_buckets_and_write(opts, tmp, workers, public)
+        return merge_buckets_and_write(opts, tmp, workers, public)
 
 
 def write_removed_tables(
