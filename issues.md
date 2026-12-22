@@ -636,6 +636,27 @@ Analiza (stan `HEAD` `ed5d9d0`):
 - Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
   `pytest` (w tym `tests/test_golden.py`).
 
+### REF-228 — przenieść `HELD_ROOTS` i `FINALIZER` z `core/io/constants.py` do `core/io/types.py`
+
+- [ ] Przenieść zmienne kontekstowe `HELD_ROOTS` i `FINALIZER` z
+  `src/polmorfex/core/io/constants.py` do
+  `src/polmorfex/core/io/types.py` (moduł przewidziany w REF-226).
+
+Analiza (stan `HEAD` `8ca887e`):
+
+- Obie zmienne to instancje `ContextVar`. Zachować adnotacje typów,
+  nazwy kontekstowe (`held_stage_roots`, `stage_finalizer`) i wartości
+  domyślne (`frozenset()` i `None`).
+- Przepiąć importy w `core/io/context_managers.py` (obie zmienne)
+  oraz `core/io/decorators.py` (`FINALIZER`). Przenieść związane
+  z definicjami importy do `types.py`, usuwając nieużywane importy
+  z `constants.py`.
+- Zachować współdzielone instancje i działanie blokad oraz atomowej
+  publikacji etapów, w tym ustawianie i przywracanie kontekstu.
+- Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `pytest`, w szczególności `tests/test_stage_boundaries.py`
+  i `tests/test_run_manifest.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
