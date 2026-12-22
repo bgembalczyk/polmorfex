@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io import SampledTsvWriter, read_columns
-from polmorfex.core.morphology import Pair, canonical_word, is_word
+from polmorfex.core.morphology import canonical_word, is_word
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.pipeline.relation_partition import DerivMeta
@@ -21,6 +21,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
     from pathlib import Path
 
+    from polmorfex.core.types import Pair
     from polmorfex.pipeline.types import Derivations
     from polmorfex.readers import Entry
 from polmorfex.pipeline.polish_wfn.constants import (

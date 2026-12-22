@@ -45,7 +45,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.core.io import SampledTsvWriter
-    from polmorfex.core.morphology import Split
+    from polmorfex.core.types import Split
 
 
 @dataclass(frozen=True, slots=True)

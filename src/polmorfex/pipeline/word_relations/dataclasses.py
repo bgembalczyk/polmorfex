@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from sys import intern
 from typing import TYPE_CHECKING
 
-from polmorfex.core.morphology import Pair, canonical_word, clean
+from polmorfex.core.morphology import canonical_word, clean
 from polmorfex.core.paths import (
     DEFAULT_DOWNLOADS_DIR,
     DEFAULT_PARSED_SOURCES_DIR,
@@ -32,6 +32,7 @@ if TYPE_CHECKING:
 
     from polmorfex.core.io import TableInfo
     from polmorfex.core.source_flags import SourceFlag
+    from polmorfex.core.types import Pair
     from polmorfex.pipeline.relation_tables.data_classes import (
         WrittenRelationTables,
     )

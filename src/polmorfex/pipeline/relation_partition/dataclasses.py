@@ -9,7 +9,7 @@ from polmorfex.core.morphology import group_pairs_by_word
 from polmorfex.readers import InflectionMeta
 
 if TYPE_CHECKING:
-    from polmorfex.core.morphology import Pair
+    from polmorfex.core.types import Pair
     from polmorfex.pipeline.relation_partition.named_tuples import (
         DeferredRow,
         DerivMeta,

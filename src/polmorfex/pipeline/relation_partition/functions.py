@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 
 from polmorfex.core.morphology import (
     POLISH_VOWELS,
-    Pair,
     group_pairs_by_word,
     lcp_len,
 )
@@ -25,6 +24,7 @@ from polmorfex.pipeline.relation_partition.named_tuples import (
 from polmorfex.readers import InflectionMeta
 
 if TYPE_CHECKING:
+    from polmorfex.core.types import Pair
     from polmorfex.pipeline.types import Derivations
 
 

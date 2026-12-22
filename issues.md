@@ -4,7 +4,7 @@
 
 ### REF-177 — `core/morphology/__init__.py` bez importów spoza pakietu
 
-- [ ] Usunąć z `src/polmorfex/core/morphology/__init__.py` importy
+- [x] Usunąć z `src/polmorfex/core/morphology/__init__.py` importy
   (i odpowiadające im wpisy w `__all__`) pochodzące spoza
   `src/polmorfex/core/morphology/`.
 

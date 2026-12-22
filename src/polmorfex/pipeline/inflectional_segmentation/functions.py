@@ -22,7 +22,6 @@ from polmorfex.core.morphology import (
     ADVERB_SUFFIXES,
     ORTHO_SEPARATORS,
     POLISH_VOWELS,
-    Pair,
     cut_positions,
     join_morphs,
     render_cuts,
@@ -55,6 +54,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
     from pathlib import Path
 
+    from polmorfex.core.types import Pair
     from polmorfex.pipeline.types import (
         CompoundSplit,
         SlotKey,

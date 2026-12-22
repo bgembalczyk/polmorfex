@@ -3,7 +3,7 @@
 from typing import TYPE_CHECKING, NamedTuple
 
 if TYPE_CHECKING:
-    from polmorfex.core.morphology import Pair
+    from polmorfex.core.types import Pair
 
 
 class DeferredRow(NamedTuple):

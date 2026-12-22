@@ -5,8 +5,7 @@ from typing import TYPE_CHECKING
 
 import pyarrow as pa
 
-from polmorfex.core.morphology import Pair
-from polmorfex.core.types import RelationKey
+from polmorfex.core.types import Pair, RelationKey
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator

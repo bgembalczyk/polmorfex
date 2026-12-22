@@ -60,7 +60,7 @@ if TYPE_CHECKING:
     from contextlib import ExitStack
     from pathlib import Path
 
-    from polmorfex.core.morphology import Pair
+    from polmorfex.core.types import Pair
     from polmorfex.pipeline.morph_stats import TypedSpan
     from polmorfex.pipeline.types import VerbBuckets
 

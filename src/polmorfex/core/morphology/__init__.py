@@ -27,7 +27,6 @@ from polmorfex.core.morphology.functions import (
     split_suffix,
 )
 from polmorfex.core.morphology.split_reason import SplitReason
-from polmorfex.core.types import Pair, Split
 
 __all__ = [
     "ADVERB_SUFFIXES",
@@ -41,8 +40,6 @@ __all__ = [
     "RESERVED",
     "TEMPLATE",
     "ZERO_ENDING",
-    "Pair",
-    "Split",
     "SplitReason",
     "canonical_word",
     "clean",

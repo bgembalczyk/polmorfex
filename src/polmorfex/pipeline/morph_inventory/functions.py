@@ -18,7 +18,7 @@ from polmorfex.core.io import (
     sample_path_of,
     write_summary_yaml,
 )
-from polmorfex.core.morphology import MORPH_SEPARATOR, Pair
+from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.core.paths import (
     ADVERB_SEGMENTATIONS_FILENAME,
     AMBIGUOUS_FILENAME,
@@ -71,6 +71,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
     from pathlib import Path
 
+    from polmorfex.core.types import Pair
     from polmorfex.pipeline.types import (
         CompoundSplit,
         Heuristic,
