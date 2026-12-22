@@ -1193,7 +1193,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-209 — przenieść stałe i uprościć typy wyników 7 funkcji w `word_relations/functions.py`
 
-- [ ] W `src/polmorfex/pipeline/word_relations/functions.py`:
+- [x] W `src/polmorfex/pipeline/word_relations/functions.py`:
   1. przenieść pięć stałych modułowych (`INFLECTION_FLAGS`,
      `AFFIX_SOURCE_IDS`, `STAGE02_SOURCES`, `RELATION_SCAN_COLUMNS`,
      `INFLECTION_SPILL_SCHEMA`) do
