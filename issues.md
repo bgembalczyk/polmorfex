@@ -1243,7 +1243,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-210 — ocena i grupowanie pól `WordRelationsOptions` i `WordRelationsResult`
 
-- [ ] Ocenić liczbę pól w `WordRelationsOptions` (17 pól) oraz
+- [x] Ocenić liczbę pól w `WordRelationsOptions` (17 pól) oraz
   `WordRelationsResult` (18 pól) w
   `src/polmorfex/pipeline/word_relations/dataclasses.py` i rozważyć ich
   pogrupowanie w spójne podobiekty (analogicznie do `REF-183`, `REF-188`,
