@@ -979,11 +979,19 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-203 — oczyszczenie `runner/constants.py` z dataclass, funkcji, prywatnych stałych i wywołań przy imporcie
 
-- [ ] Usunąć z `src/polmorfex/pipeline/runner/constants.py` definicję
+- [x] Usunąć z `src/polmorfex/pipeline/runner/constants.py` definicję
   dataclass (`StageSpec`), funkcję (`validate_stage_specs`), prywatną stałą
   (`_STAGE_INDEX`) oraz wywołanie funkcji przy imporcie
   (`validate_stage_specs()`), przenosząc je do właściwych modułów pakietu
   `runner/`.
+  - Wykonane (2026-12-22): `StageSpec` → `StageDefinition` w
+    `runner/dataclasses.py` (rozróżnienie względem `StageSpec` z
+    `run_manifest/`), `validate_stage_specs` → `runner/functions.py`
+    (wywoływana przy starcie `run_pipeline`, nie przy imporcie),
+    `STAGE_SPECS`/`STAGE_BY_NAME`/`STAGE_DIRS`/`DEPENDENCIES` → nowy
+    `runner/registry.py` (`_STAGE_INDEX` usunięty — `DEPENDENCIES` wyliczane
+    przez `STAGES.index`); `constants.py` zawiera wyłącznie re-eksport
+    `STAGES`. Bramki: ruff, mypy --strict, pytest (449 passed).
 
 Analiza (stan `HEAD` po `cb726d8`):
 
