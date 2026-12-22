@@ -23,7 +23,6 @@ from polmorfex.pipeline.polish_wfn.functions import (
     read_links,
     write_wfn_deferred,
 )
-from polmorfex.pipeline.types import Derivations
 
 __all__ = [
     "AFFIX_LISTS",
@@ -31,7 +30,6 @@ __all__ = [
     "MIN_PL_ONLY_LENGTH",
     "NEGATION",
     "UNKNOWN_POS",
-    "Derivations",
     "affix_of",
     "merge_polish_wfn",
     "parsed_affixes",
