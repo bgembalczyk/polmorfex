@@ -496,7 +496,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-189 — podział `normalized_words/plwn.py` na pakiet i uproszczenie funkcji `plwn`
 
-- [ ] Zamienić `src/polmorfex/pipeline/normalized_words/plwn.py` (233
+- [x] Zamienić `src/polmorfex/pipeline/normalized_words/plwn.py` (233
   linie) w podpakiet `plwn/` z podziałem na `types.py`, `named_tuples.py` i
   `functions.py` (oraz `__init__.py` re-eksportujący `plwn`), a funkcję
   `plwn` podzielić na mniejsze, prostsze elementy.
