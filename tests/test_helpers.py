@@ -33,6 +33,7 @@ from polmorfex.pipeline.raw_sources import (
     export_raw_sources,
 )
 from polmorfex.pipeline.relations import SYMMETRIC
+from polmorfex.pipeline.runner import PipelineOptions, run_pipeline
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
     export_source_words,
@@ -326,3 +327,317 @@ def edit(path: Path, change: object) -> None:
     lines = path.read_text("utf-8").splitlines()
     body = change(lines[1:])  # type: ignore[operator]
     path.write_text("\n".join([lines[0], *body]) + "\n", encoding="utf-8")
+
+
+def write_external_manifest(sources_dir: Path, url: str) -> None:
+    """Write a manifest with one external file at ``url``."""
+    directory = sources_dir / "lexical" / "demo"
+    directory.mkdir(parents=True)
+    (directory / "SOURCE.yaml").write_text(
+        "id: demo\nname: X\nfiles:\n"
+        f"  - path: demo.tab\n    storage: external\n    url: {url}\n"
+        f"    sha256: '{'a' * 64}'\n",
+        encoding="utf-8",
+    )
+
+
+def sources_write_manifest(
+    directory: Path,
+    source_id: str,
+    sha256: str = "a" * 64,
+) -> Path:
+    """Write a ``SOURCE.yaml`` with one file and return its path."""
+    directory.mkdir(parents=True, exist_ok=True)
+    manifest_path = directory / "SOURCE.yaml"
+    manifest_path.write_text(
+        f"id: {source_id}\nname: X\nfiles:\n"
+        f"  - path: data.tsv\n    sha256: '{sha256}'\n",
+        encoding="utf-8",
+    )
+    return manifest_path
+
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SOURCES_DIR = REPO_ROOT / "data" / "sources"
+
+
+DC = "{https://globalwordnet.github.io/schemas/dc/}"
+ENTRY: dict[str, Any] = {
+    "tag": "LexicalEntry",
+    "attributes": {"id": "e-1"},
+    "text": "\n",
+    "children": [
+        {"tag": "Lemma", "attributes": {"writtenForm": "kot"}, "tail": "\n"},
+        {
+            "tag": "Sense",
+            "attributes": {"id": "s-1", "synset": "y-1"},
+            "children": [
+                {
+                    "tag": "SenseRelation",
+                    "attributes": {
+                        "target": "s-2",
+                        "relType": "diminutive",
+                        f"{DC}type": "derivation",
+                    },
+                },
+                {"tag": "Example", "text": "Kot śpi."},
+            ],
+        },
+        {"tag": "Sense", "attributes": {"id": "s-3", "synset": "y-2"}},
+    ],
+}
+SYNSET: dict[str, Any] = {
+    "tag": "Synset",
+    "attributes": {"id": "y-1", "ili": "i1", "partOfSpeech": "n"},
+    "children": [
+        {"tag": "Definition", "text": "zwierzę. "},
+        {
+            "tag": "SynsetRelation",
+            "attributes": {"target": "y-2", "relType": "hypernym"},
+        },
+    ],
+}
+
+
+def uw_cells(fields: str) -> dict[str, str]:
+    """Return the cells of a Stage 00a Observatory row."""
+    return {
+        "fields": fields,
+        "headword": '"a"',
+        "senses": "[]",
+        "tags": "[]",
+        "dataset": "obserwatorium_uw",
+    }
+
+
+def unisegments_cells(feats: str) -> dict[str, str]:
+    """Return the cells of a Stage 00a UniSegments row."""
+    payload = json.dumps(
+        {
+            "PPM": "7.1",
+            "UD_feats": feats,
+            "annot_name": "x",
+            "segmentation": [{"span": [0, 1]}],
+        }
+    )
+    return {
+        "form": "ab",
+        "annotation_json": payload.replace('"', '\\"'),
+        "dataset": "unisegments_metamorphosis",
+    }
+
+
+KORBA_RECORD = (
+    '{"tag":"seg","attributes":{"{http://www.w3.org/XML/1998/namespace}id"'
+    ':"x","corresp":"t#a"},"text":"\\n","tail":"\\n","children":'
+    '[{"tag":"w","text":"kot","tail":"\\n"},{"tag":"w","attributes":'
+    '{"a":"b"}}]}'
+)
+
+
+def korba_cells(
+    member: str, layer: str, record: str = KORBA_RECORD
+) -> dict[str, str]:
+    """Return the cells of a Stage 00a KORBA row."""
+    return {
+        "member": member,
+        "layer": layer,
+        "node_path": "0/1",
+        "tag": "seg",
+        "id": "x",
+        "record": record,
+        "dataset": "korba",
+    }
+
+
+def kaikki_cells() -> dict[str, str]:
+    """Return the cells of a Stage 00a row of the English Wiktionary."""
+    forms = [
+        {"form": "kota", "tags": ["genitive"], "source": "declension"},
+        {"form": "kot"},
+    ]
+    return {
+        "forms": json.dumps(forms, separators=(",", ":")),
+        "lang": '"Polish"',
+        "lang_code": '"pl"',
+        "senses": "",
+        "sounds": "[]",
+        "word": '"kot"',
+        "wikipedia": '["Kot"]',
+        "dataset": "kaikki_enwiktionary",
+    }
+
+
+FULL_TOKEN = {
+    "tag": "tok",
+    "text": "\n ",
+    "tail": "\n",
+    "children": [
+        {"tag": "orth", "text": "Ala", "tail": "\n "},
+        {
+            "tag": "lex",
+            "attributes": {"disamb": "1"},
+            "tail": "\n",
+            "children": [
+                {"tag": "base", "text": "Ala"},
+                {"tag": "ctag", "text": "subst:sg:nom:f"},
+            ],
+        },
+        {
+            "tag": "lex",
+            "attributes": {"disamb": "1"},
+            "children": [
+                {"tag": "base", "text": "ala"},
+                {"tag": "ctag", "text": "xxx"},
+            ],
+        },
+        {"tag": "ann", "attributes": {"chan": "chan_one"}, "text": "1"},
+        {
+            "tag": "ann",
+            "attributes": {"chan": "chan_two", "head": "1"},
+            "text": "2",
+            "tail": "\n",
+        },
+    ],
+}
+
+
+def export_files(tmp_path: Path, files: dict[str, list[str]]) -> Path:
+    """Run Stage 00b over several files of 8tags."""
+    from tests.test_base_lemmas_and_relations import (  # noqa: PLC0415
+        write_manifest,
+    )
+
+    sources = tmp_path / "sources"
+    write_manifest(sources / "texts" / "8tags", list(files), "git")
+    write_files(tmp_path / "raw", files)
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=tmp_path / "words",
+        )
+    )
+    return result.summary_path.parent
+
+
+def write_files(root: Path, files: dict[str, list[str]]) -> None:
+    """Write a Stage 00a export of 8tags with several files."""
+    tables = {}
+    for name, columns in files.items():
+        path = root / "8tags" / name / "records.jsonl"
+        path.parent.mkdir(parents=True)
+        row = {column: f"{name}-{column}" for column in columns}
+        path.write_text(json.dumps(row) + "\n", encoding="utf-8")
+        tables[name] = {
+            "records": {
+                "path": path.relative_to(root).as_posix(),
+                "columns": columns,
+                "json_columns": [],
+            }
+        }
+    (root / "SUMMARY.yaml").write_text(
+        dump_yaml({"tables": {"8tags": tables}}), encoding="utf-8"
+    )
+
+
+def export(tmp_path: Path, rows: list[dict[str, Any]]) -> Path:
+    """Run Stage 00b over ``rows`` and return its output directory."""
+    from tests.test_base_lemmas_and_relations import (  # noqa: PLC0415
+        write_manifest,
+    )
+
+    sources = tmp_path / "sources"
+    write_manifest(sources / "texts" / "8tags", ["train.jsonl"], "git")
+    raw = tmp_path / "raw"
+    write_raw(raw, rows)
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=raw,
+            sources_dir=sources,
+            output_dir=tmp_path / "words",
+            sources=("8tags",),
+        )
+    )
+    return result.summary_path.parent
+
+
+def write_raw(root: Path, rows: list[dict[str, Any]]) -> None:
+    """Write a Stage 00a export of the 8tags source."""
+    path = root / "8tags" / "records.jsonl"
+    path.parent.mkdir(parents=True)
+    path.write_text(
+        "".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8"
+    )
+    (root / "SUMMARY.yaml").write_text(
+        dump_yaml(
+            {
+                "tables": {
+                    "8tags": {
+                        "train.jsonl": {
+                            "records": {
+                                "path": path.relative_to(root).as_posix(),
+                                "columns": ["label", "sentence", "dataset"],
+                                "json_columns": ["label", "sentence"],
+                            }
+                        }
+                    }
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+
+
+SENTENCE = "Kot, @Konto Foo-bar."
+
+
+def run_to_relations(
+    tmp_path: Path, source_ids: frozenset[str]
+) -> tuple[Path, dict[str, int]]:
+    """Run the fixture pipeline up to Stage 02 for ``source_ids``."""
+    from tests.test_base_lemmas_and_relations import (  # noqa: PLC0415
+        create_fixture_sources,
+    )
+
+    sources, downloads = create_fixture_sources(tmp_path / "data")
+    stages = tmp_path / "stages"
+    run_pipeline(
+        PipelineOptions(
+            sources_dir=sources,
+            downloads_dir=downloads,
+            stages_dir=stages,
+            workers=1,
+            source_ids=source_ids,
+            to_stage="02",
+        )
+    )
+    directory = stages / WORD_RELATIONS_DIRNAME
+    summary = load_yaml(
+        (directory / "SUMMARY.yaml").read_text(encoding="utf-8")
+    )
+    rows = {
+        name: int(info["rows"]) for name, info in summary["tables"].items()
+    }
+    return directory, rows
+
+
+def read_table(path: Path) -> list[dict[str, str]]:
+    """Read a TSV table as rows keyed by column name."""
+    with path.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle, delimiter="\t"))
+
+
+def write_unsupported_source(sources_dir: Path) -> None:
+    """Declare a source the registry has never heard of."""
+    directory = sources_dir / "lexical" / "mystery"
+    directory.mkdir()
+    (directory / "SOURCE.yaml").write_text(
+        f"id: mystery\nname: X\nfiles:\n  - path: m.tsv\n"
+        f"    sha256: '{'0' * 64}'\n",
+        encoding="utf-8",
+    )
+
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SOURCES_DIR = REPO_ROOT / "data" / "sources"

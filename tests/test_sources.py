@@ -20,12 +20,15 @@ from polmorfex.sources import (
     load_manifest,
     sync_sources,
 )
+from tests.test_helpers import (
+    REPO_ROOT,
+    SOURCES_DIR,
+    sources_write_manifest,
+    write_external_manifest,
+)
 
 if TYPE_CHECKING:
     from urllib.request import Request
-
-REPO_ROOT = Path(__file__).resolve().parent.parent
-SOURCES_DIR = REPO_ROOT / "data" / "sources"
 
 
 def test_repo_manifests_parse_and_git_files_match_sha256() -> None:
@@ -262,25 +265,9 @@ def test_load_manifest_rejects_external_without_url(tmp_path: Path) -> None:
         load_manifest(manifest_path)
 
 
-def write_manifest(
-    directory: Path,
-    source_id: str,
-    sha256: str = "a" * 64,
-) -> Path:
-    """Write a ``SOURCE.yaml`` with one file and return its path."""
-    directory.mkdir(parents=True, exist_ok=True)
-    manifest_path = directory / "SOURCE.yaml"
-    manifest_path.write_text(
-        f"id: {source_id}\nname: X\nfiles:\n"
-        f"  - path: data.tsv\n    sha256: '{sha256}'\n",
-        encoding="utf-8",
-    )
-    return manifest_path
-
-
 def test_load_manifest_rejects_malformed_sha256(tmp_path: Path) -> None:
     """A digest that is not 64 hex chars fails at parse time."""
-    manifest_path = write_manifest(tmp_path / "demo", "demo", "zz")
+    manifest_path = sources_write_manifest(tmp_path / "demo", "demo", "zz")
 
     with pytest.raises(SourceError, match="Invalid 'sha256'"):
         load_manifest(manifest_path)
@@ -290,7 +277,7 @@ def test_load_manifest_rejects_id_that_escapes_directory(
     tmp_path: Path,
 ) -> None:
     """The id names the download folder, so it cannot contain a path."""
-    manifest_path = write_manifest(tmp_path / "demo", "../../esc")
+    manifest_path = sources_write_manifest(tmp_path / "demo", "../../esc")
 
     with pytest.raises(SourceError, match="must equal its directory"):
         load_manifest(manifest_path)
@@ -311,18 +298,6 @@ def test_discover_manifests_rejects_missing_directory(
     """Verifying nothing must not look like success."""
     with pytest.raises(SourceError, match=r"No SOURCE\.yaml"):
         discover_manifests(tmp_path / "nope")
-
-
-def write_external_manifest(sources_dir: Path, url: str) -> None:
-    """Write a manifest with one external file at ``url``."""
-    directory = sources_dir / "lexical" / "demo"
-    directory.mkdir(parents=True)
-    (directory / "SOURCE.yaml").write_text(
-        "id: demo\nname: X\nfiles:\n"
-        f"  - path: demo.tab\n    storage: external\n    url: {url}\n"
-        f"    sha256: '{'a' * 64}'\n",
-        encoding="utf-8",
-    )
 
 
 @pytest.mark.parametrize("error", [None, KeyboardInterrupt])
