@@ -1636,7 +1636,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-221 — spłaszczenie pętli i uproszczenie typów wyników w `readers/lexical/functions.py`
 
-- [ ] W `src/polmorfex/readers/lexical/functions.py`:
+- [x] W `src/polmorfex/readers/lexical/functions.py`:
   1. spłaszczyć zagnieżdżenia (do maksymalnie dwóch poziomów `for`) w
      `kaikki_links`, `uw_links` i `uw_relations`;
   2. uprościć zwracane typy `kaikki_links` (`tuple[tuple[str, str, str],
