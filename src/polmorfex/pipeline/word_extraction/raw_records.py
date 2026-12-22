@@ -3,7 +3,12 @@
 import json
 from typing import TYPE_CHECKING, Any, cast
 
-from polmorfex.core.io import escape, read_tsv_batches_arrow, read_tsv_header
+from polmorfex.core.io import (
+    escape,
+    read_tsv_batches_arrow,
+    read_tsv_header,
+    unescape,
+)
 from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_LINKS_KEY,
     EtymologyLinkMerger,
@@ -43,11 +48,14 @@ from polmorfex.pipeline.sense_id import (
     restore_split_id_cells,
 )
 from polmorfex.pipeline.singleton_lists import (
+    COMPACT_BOOL_COLUMNS_KEY,
     COMPACT_SENSE_INDEX_KEY,
     CONSTANT_COLUMNS_KEY,
+    DERIVED_PREFIX_COLUMNS_KEY,
     MAPPED_COLUMNS_KEY,
     SHAPE_CONSTANT_COLUMNS_KEY,
     UNIFORM_LISTS_KEY,
+    UNQUOTED_JSON_COLUMNS_KEY,
     UNWRAPPED_LABELLED_KEY,
     UNWRAPPED_LIST_DEPTHS_KEY,
     UNWRAPPED_LISTS_KEY,
@@ -95,6 +103,46 @@ def _read_jsonl_records(
             yield Record(file, table, number, cells)
 
 
+def _restore_derived_prefixes(
+    cells: dict[str, str], summary: dict[str, Any]
+) -> dict[str, str]:
+    """Restore prefix-derived and dependent mapped columns."""
+    derived_prefixes = summary.get(DERIVED_PREFIX_COLUMNS_KEY)
+    if not derived_prefixes:
+        return cells
+    for target, spec in derived_prefixes.items():
+        src_val = cells.get(str(spec["source"]), "")
+        sep = str(spec.get("separator", ":"))
+        cells[target] = (
+            json_text(str(json.loads(src_val)).split(sep, 1)[0])
+            if src_val
+            else ""
+        )
+    if mapped_cols := summary.get(MAPPED_COLUMNS_KEY):
+        return expand_mapped_cells(cells, mapped_cols)
+    return cells
+
+
+def _restore_scalar_cells(
+    cells: dict[str, str],
+    summary: dict[str, Any],
+    dictionaries: dict[str, LoadedDictionary],
+) -> dict[str, str]:
+    """Restore constants, compact scalars, dicts, and prefix cols."""
+    if constants := summary.get(CONSTANT_COLUMNS_KEY):
+        cells.update(constants)
+    if compact_bools := summary.get(COMPACT_BOOL_COLUMNS_KEY):
+        for col in compact_bools:
+            cells[col] = "true" if cells.get(col, "") == "1" else "false"
+    if unquoted := summary.get(UNQUOTED_JSON_COLUMNS_KEY):
+        for col in unquoted:
+            if raw := cells.get(col, ""):
+                cells[col] = json_text(unescape(raw))
+    if dictionaries:
+        cells = expand_dictionary_cells(cells, dictionaries)
+    return _restore_derived_prefixes(cells, summary)
+
+
 def _restore_cells(
     cells: dict[str, str],
     summary: dict[str, Any],
@@ -103,10 +151,7 @@ def _restore_cells(
     row_num: int | None = None,
 ) -> dict[str, str]:
     """Apply Stage 00b metadata reversals to one row's cell mapping."""
-    if constants := summary.get(CONSTANT_COLUMNS_KEY):
-        cells.update(constants)
-    if dictionaries:
-        cells = expand_dictionary_cells(cells, dictionaries)
+    cells = _restore_scalar_cells(cells, summary, dictionaries)
     if head_restorer.active:
         head_restorer.restore_into(cells, row_num=row_num)
     list_cols = summary.get(LISTS_KEY, {})
@@ -154,6 +199,9 @@ def _read_tsv_records(
     joined = (
         bool(summary.get(CONSTANT_COLUMNS_KEY))
         or bool(summary.get(MAPPED_COLUMNS_KEY))
+        or bool(summary.get(DERIVED_PREFIX_COLUMNS_KEY))
+        or bool(summary.get(COMPACT_BOOL_COLUMNS_KEY))
+        or bool(summary.get(UNQUOTED_JSON_COLUMNS_KEY))
         or bool(summary.get(SHAPE_CONSTANT_COLUMNS_KEY))
         or bool(dictionaries)
         or companions.active
@@ -181,7 +229,7 @@ def _read_tsv_records(
         for values in zip(*columns, strict=True):
             position += 1
             raw_cells = dict(zip(header, values, strict=True))
-            if mapped_cols:
+            if mapped_cols and not summary.get(DERIVED_PREFIX_COLUMNS_KEY):
                 raw_cells = expand_mapped_cells(raw_cells, mapped_cols)
             if split_ids:
                 restore_split_id_cells(raw_cells, split_ids)
@@ -254,6 +302,7 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
         ),
         *summary.get(CONSTANT_COLUMNS_KEY, ()),
         *summary.get(MAPPED_COLUMNS_KEY, ()),
+        *summary.get(DERIVED_PREFIX_COLUMNS_KEY, ()),
         *summary.get(SHAPE_CONSTANT_COLUMNS_KEY, ()),
         *companion_cols,
         *derived_head_cols,

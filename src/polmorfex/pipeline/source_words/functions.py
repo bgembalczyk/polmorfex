@@ -14,6 +14,7 @@ from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.io import (
     SampledTsvWriter,
     atomic_stage,
+    escape,
     load_yaml,
     write_summary_yaml,
 )
@@ -143,6 +144,8 @@ from polmorfex.pipeline.sense_id import (
 )
 from polmorfex.pipeline.singleton_lists import (
     AMBIGUOUS_MAPPED_REASON,
+    COMPACT_BOOL_COLUMNS,
+    COMPACT_BOOL_COLUMNS_KEY,
     COMPACT_SENSE_INDEX,
     COMPACT_SENSE_INDEX_KEY,
     CONSTANT_COLUMNS_KEY,
@@ -150,6 +153,8 @@ from polmorfex.pipeline.singleton_lists import (
     DEDUPLICATED_ROWS_KEY,
     DEFER_METADATA_COLUMNS,
     DEFERRED_DIRNAME,
+    DERIVED_PREFIX_COLUMNS,
+    DERIVED_PREFIX_COLUMNS_KEY,
     EMPTY_LIST_COLUMNS,
     EMPTY_LIST_COLUMNS_KEY,
     EMPTY_NULL_COLUMNS,
@@ -166,11 +171,14 @@ from polmorfex.pipeline.singleton_lists import (
     SPARSE_COLUMN_REASON,
     SPARSE_COLUMNS_KEY,
     UNIFORM_LISTS_KEY,
+    UNQUOTED_JSON_COLUMNS,
+    UNQUOTED_JSON_COLUMNS_KEY,
     UNWRAPPED_LABELLED_KEY,
     UNWRAPPED_LIST_DEPTHS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
     CompactSenseIndexSpec,
+    DerivedPrefixSpec,
     ShapeConstantSpec,
     TableSplit,
     collapse_uniform_row,
@@ -532,6 +540,9 @@ class TableWriters:
     self_form_of: tuple[str, str] | None
     constants: dict[str, str]
     mapped: dict[str, str]
+    derived_prefixes: dict[str, DerivedPrefixSpec]
+    compact_bools: tuple[str, ...]
+    unquoted_json: tuple[str, ...]
     shape_constants: dict[str, ShapeConstantSpec]
     filtered_values: dict[str, frozenset[str]]
     filtered_patterns: dict[str, tuple[re.Pattern[str], ...]]
@@ -812,13 +823,9 @@ class TableWriters:
                     UNPARSABLE_ETYMOLOGY_REASON,
                     bad_ety,
                 )
-        if not defer_cols and self.mapped:
-            matched_split = self._matching_split(processed)
-            active_part_hint = (
-                matched_split.table_name if matched_split else part
-            )
-            bad_mapped = self._record_mapped(active_part_hint, processed)
-            if bad_mapped:
+        if not defer_cols:
+            self._validate_derived_prefixes(processed)
+            if bad_mapped := self._check_mapped_for_row(part, processed):
                 processed, reason, defer_cols = (
                     row,
                     AMBIGUOUS_MAPPED_REASON,
@@ -968,6 +975,7 @@ class TableWriters:
             sampling,
         )
         self._clear_null_cells(processed, part_cols_set)
+        self._compact_scalars(processed, part_cols_set)
         processed = self._apply_text_cleanup(
             active_part, processed, part_cols_set
         )
@@ -1026,6 +1034,33 @@ class TableWriters:
             active_part, TextCleanupStats()
         ).merge(text_stats)
         return updated
+
+    def _compact_scalars(
+        self, row: dict[str, str], part_cols: set[str]
+    ) -> None:
+        """Compact boolean flags and unquote scalar JSON strings."""
+        for col in self.compact_bools:
+            if col not in part_cols:
+                continue
+            val = row.get(col, "")
+            if val == "false":
+                row[col] = ""
+            elif val == "true":
+                row[col] = "1"
+            elif val:
+                msg = f"Expected boolean JSON cell in {col!r}, got {val!r}"
+                raise ValueError(msg)
+        for col in self.unquoted_json:
+            if col not in part_cols:
+                continue
+            val = row.get(col, "")
+            if not val:
+                continue
+            parsed = json.loads(val)
+            if not isinstance(parsed, str):
+                msg = f"Expected string JSON cell in {col!r}, got {parsed!r}"
+                raise TypeError(msg)
+            row[col] = escape(parsed)
 
     def _clear_null_cells(
         self, row: dict[str, str], part_cols: set[str]
@@ -1227,6 +1262,36 @@ class TableWriters:
         reason_counts[reason] = reason_counts.get(reason, 0) + 1
         col_counts = self.deferred_by_cols.setdefault(part, {})
         col_counts[cols_text] = col_counts.get(cols_text, 0) + 1
+
+    def _validate_derived_prefixes(self, processed: dict[str, str]) -> None:
+        """Raise if a derived-prefix column violates its rule."""
+        for target_col, spec in self.derived_prefixes.items():
+            src_val = processed.get(spec.source, "")
+            tgt_val = processed.get(target_col, "")
+            if not src_val:
+                if tgt_val:
+                    msg = f"Unexpected {target_col!r}={tgt_val!r}"
+                    raise ValueError(msg)
+                continue
+            expected = json_text(
+                str(json.loads(src_val)).split(spec.separator, 1)[0]
+            )
+            if tgt_val != expected:
+                msg = (
+                    f"Derived prefix invariant failed for {target_col!r}: "
+                    f"got {tgt_val!r}, expected {expected!r}"
+                )
+                raise ValueError(msg)
+
+    def _check_mapped_for_row(
+        self, part: str, processed: dict[str, str]
+    ) -> tuple[str, ...]:
+        """Record mapped values for the row's target table part."""
+        if not self.mapped:
+            return ()
+        matched_split = self._matching_split(processed)
+        hint = matched_split.table_name if matched_split else part
+        return self._record_mapped(hint, processed)
 
     def _record_mapped(
         self, part: str, row: dict[str, str]
@@ -1960,6 +2025,9 @@ class TableWriters:
                 *omitted,
                 *part_consts,
                 *self.mapped,
+                *self.derived_prefixes,
+                *self.compact_bools,
+                *self.unquoted_json,
                 *self.shape_constants,
                 *companion_cols,
                 *part_derived_head,
@@ -2269,6 +2337,19 @@ class TableWriters:
         }
         if part_mapped:
             summary[MAPPED_COLUMNS_KEY] = part_mapped
+        if self.derived_prefixes:
+            summary[DERIVED_PREFIX_COLUMNS_KEY] = {
+                target: {"source": spec.source, "separator": spec.separator}
+                for target, spec in self.derived_prefixes.items()
+            }
+        part_compact_bools = [
+            c for c in self.compact_bools if c in part_cols_set
+        ]
+        if part_compact_bools:
+            summary[COMPACT_BOOL_COLUMNS_KEY] = part_compact_bools
+        part_unquoted = [c for c in self.unquoted_json if c in part_cols_set]
+        if part_unquoted:
+            summary[UNQUOTED_JSON_COLUMNS_KEY] = part_unquoted
         if self.shape_constants:
             summary[SHAPE_CONSTANT_COLUMNS_KEY] = {
                 col: {
@@ -2424,13 +2505,17 @@ def export_table(
     first = raw.files[files[0]][table]
     reshaped = RESHAPED.get(source)
     if reshaped is None:
-        columns = list(first["columns"])
-        json_list = list(first["json_columns"])
-        partition = None
+        columns, json_list, partition = (
+            list(first["columns"]),
+            list(first["json_columns"]),
+            None,
+        )
     else:
-        columns = reshaped.export_columns(first)
-        json_list = reshaped.json_columns(first)
-        partition = reshaped.partition
+        columns, json_list, partition = (
+            reshaped.export_columns(first),
+            reshaped.json_columns(first),
+            reshaped.partition,
+        )
     unwrapped = singleton_columns_for(source, columns)
     unwrapped_depths = singleton_depths_for(source, unwrapped)
     unwrapped_objs = unwrapped_objects_for(source, unwrapped)
@@ -2443,8 +2528,15 @@ def export_table(
     constants = constant_columns_for(source, remaining)
     after_const = drop_columns(remaining, tuple(constants))
     mapped = mapped_columns_for(source, after_const)
+    derived_prefixes = {
+        target: spec
+        for target, spec in DERIVED_PREFIX_COLUMNS.get(source, {}).items()
+        if target in after_const and spec.source in after_const
+    }
     shape_constants = shape_constant_columns_for(source, after_const)
-    kept_columns = drop_columns(after_const, (*mapped, *shape_constants))
+    kept_columns = drop_columns(
+        after_const, (*mapped, *derived_prefixes, *shape_constants)
+    )
     companions = companion_tables_for(source, kept_columns)
     main_companion_cols = tuple(
         col for spec, cols in companions if not spec.table_part for col in cols
@@ -2483,6 +2575,17 @@ def export_table(
         self_form_of=self_form_of,
         constants=constants,
         mapped=mapped,
+        derived_prefixes=derived_prefixes,
+        compact_bools=tuple(
+            c
+            for c in COMPACT_BOOL_COLUMNS.get(source, ())
+            if c in kept_columns
+        ),
+        unquoted_json=tuple(
+            c
+            for c in UNQUOTED_JSON_COLUMNS.get(source, ())
+            if c in kept_columns
+        ),
         shape_constants=shape_constants,
         filtered_values={k: frozenset(v) for k, v in filtered_values.items()},
         filtered_patterns={

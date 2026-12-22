@@ -55,6 +55,9 @@ SPARSE_COLUMNS_KEY = "dropped_sparse_columns"
 REQUIRED_COLUMNS_KEY = "required_columns"
 CONSTANT_COLUMNS_KEY = "constant_columns"
 MAPPED_COLUMNS_KEY = "mapped_columns"
+DERIVED_PREFIX_COLUMNS_KEY = "derived_prefix_columns"
+COMPACT_BOOL_COLUMNS_KEY = "compact_bool_columns"
+UNQUOTED_JSON_COLUMNS_KEY = "unquoted_json_columns"
 SHAPE_CONSTANT_COLUMNS_KEY = "shape_constant_columns"
 DEDUPLICATED_ROWS_KEY = "deduplicated_rows"
 FILTERED_VALUES_KEY = "filtered_values"
@@ -193,6 +196,7 @@ REQUIRED_COLUMNS: dict[str, tuple[str, ...]] = {
 CONSTANT_COLUMNS: dict[str, dict[str, str]] = {
     "kaikki_enwiktionary": {"dataset": "kaikki_enwiktionary"},
     "kaikki_plwiktionary": KAIKKI_PL_CONSTANT_COLUMNS,
+    "nkjp1m": {"dataset": "nkjp1m"},
     "obserwatorium_uw": {"dataset": "obserwatorium_uw"},
     "wiktionary_prefixes": {"dataset": "wiktionary_prefixes"},
     "wiktionary_suffixes": {"dataset": "wiktionary_suffixes"},
@@ -221,6 +225,31 @@ class ShapeConstantSpec:
 # omitted from active TSV and reconstructed in Stage 00c from metadata.
 MAPPED_COLUMNS: dict[str, dict[str, str]] = {
     "kaikki_plwiktionary": {"pos": "pos_title"},
+    "nkjp1m": {"cposes": "poses"},
+}
+
+
+@dataclass(frozen=True, slots=True)
+class DerivedPrefixSpec:
+    """Column derived from ``source.split(separator)[0]``."""
+
+    source: str
+    separator: str = ":"
+
+
+# Columns equal to the prefix of a sibling JSON string column.
+DERIVED_PREFIX_COLUMNS: dict[str, dict[str, DerivedPrefixSpec]] = {
+    "nkjp1m": {"poses": DerivedPrefixSpec("tags", ":")},
+}
+
+# JSON booleans stored compactly as ``""`` (false) / ``"1"`` (true).
+COMPACT_BOOL_COLUMNS: dict[str, tuple[str, ...]] = {
+    "nkjp1m": ("nps",),
+}
+
+# JSON string scalar columns stored unquoted via TSV escaping.
+UNQUOTED_JSON_COLUMNS: dict[str, tuple[str, ...]] = {
+    "nkjp1m": ("tokens", "lemmas"),
 }
 
 # Columns whose nested JSON list/null shape mirrors a template column

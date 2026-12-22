@@ -164,7 +164,7 @@ def export_nkjp(tmp_path: Path) -> tuple[Path, dict[str, Any]]:
             "lemmas": ["kot", "spać"],
             "nps": [False, True],
             "poses": ["subst", "fin"],
-            "tags": ["a", "b"],
+            "tags": ["subst:sg:nom:m1", "fin:sg:ter:imperf"],
             "tokens": ["Kot", "śpi"],
             "split": "train",
             "dataset": "nkjp1m",
@@ -174,7 +174,7 @@ def export_nkjp(tmp_path: Path) -> tuple[Path, dict[str, Any]]:
             "lemmas": ["pies"],
             "nps": [False],
             "poses": ["subst"],
-            "tags": ["a"],
+            "tags": ["subst:sg:nom:m1"],
             "tokens": ["Pies"],
             "split": "test",
             "dataset": "nkjp1m",
@@ -201,7 +201,14 @@ def test_export_writes_a_row_for_each_nkjp1m_token(tmp_path: Path) -> None:
     directory, tables = export_nkjp(tmp_path)
     entry = tables["nkjp1m"]["records"]
     lines = (directory / entry["path"]).read_text("utf-8").splitlines()
-    assert lines[0].split("\t") == [RECORD, INDEX, *NKJP_COLUMNS, "dataset"]
+    assert lines[0].split("\t") == [
+        RECORD,
+        INDEX,
+        "lemmas",
+        "nps",
+        "tags",
+        "tokens",
+    ]
     assert [line.split("\t")[:2] for line in lines[1:]] == [
         ["1", "1"],
         ["1", "2"],
@@ -253,6 +260,41 @@ def test_words_of_nkjp1m_are_found_from_the_rows_of_tokens(
         ("Pies", "2", "1"),
     ]
     assert [r["lemmas"] for r in rows] == ['"kot"', '"spać"', '"pies"']
+    assert [r["nps"] for r in rows] == ["false", "true", "false"]
+
+
+def test_nkjp1m_unquoted_escaping_round_trip(tmp_path: Path) -> None:
+    """Quotes and backslashes round-trip cleanly in NKJP1M."""
+    sentences = [
+        {
+            "cposes": ["Punct", "X", "N"],
+            "lemmas": ['"', "\\", 'a"b\\c'],
+            "nps": [False, True, False],
+            "poses": ["interp", "xxx", "subst"],
+            "tags": ["interp", "xxx", "subst:sg:nom:m1"],
+            "tokens": ['"', "\\", 'a"b\\c'],
+            "split": "train",
+            "dataset": "nkjp1m",
+        }
+    ]
+    sources = tmp_path / "sources"
+    write_manifest(sources / "lexical" / "nkjp1m", ["a.jsonl"], "git")
+    write_nkjp(tmp_path / "raw", sentences)
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=tmp_path / "words",
+            sources=("nkjp1m",),
+        )
+    )
+    directory = result.summary_path.parent
+    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
+    rows = extract(directory, summary["tables"]["nkjp1m"], tmp_path)
+    assert [r["word"] for r in rows] == ['\\"', "\\\\", 'a\\"b\\\\c']
+    assert [r["lemmas"] for r in rows] == ['"\\""', '"\\\\"', '"a\\"b\\\\c"']
+    assert [r["poses"] for r in rows] == ['"interp"', '"xxx"', '"subst"']
+    assert [r["cposes"] for r in rows] == ['"Punct"', '"X"', '"N"']
     assert [r["nps"] for r in rows] == ["false", "true", "false"]
 
 

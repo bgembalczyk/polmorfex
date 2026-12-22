@@ -168,6 +168,14 @@ DICTIONARY_COLUMNS: dict[str, tuple[DictionaryColumnSpec, ...]] = {
             table_name="senses_topics_schemas",
         ),
     ),
+    "nkjp1m": (
+        DictionaryColumnSpec(
+            column="tags",
+            table_name="tags_schemas",
+            key_column="tag_id",
+            value_column="tags",
+        ),
+    ),
     "obserwatorium_uw": (
         DictionaryColumnSpec(
             column="tags.label",
