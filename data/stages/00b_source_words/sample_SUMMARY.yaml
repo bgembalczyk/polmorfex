@@ -814,37 +814,36 @@ tables:
     path: nkjp1m/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 7502
-    sha256: 69d695fa4906726c01be0e81ec7557d3eeaa4ec7807b18725c3b33840079f54a
+    bytes: 3944
+    sha256: 8437b7afba77568294c1ba1ab9ddc880c799489cad094077c1dfd61caea4a16a
     columns:
     - sentence
     - token_index
-    - cposes
     - lemmas
     - nps
-    - poses
     - tags
     - tokens
-    - dataset
+    - sources
+  nkjp1m/sample_tags_schemas.tsv:
+    path: nkjp1m/sample_tags_schemas.tsv
+    storage: git
+    rows: 489
+    bytes: 17030
+    sha256: db8b8e6de3d3360e013ba6c53e0829ad71e279bdc3d1099c377efa90085bcd48
+    columns:
+    - tag_id
+    - tags
+    - sources
   obserwatorium_uw/sample_html_fields.tsv:
     path: obserwatorium_uw/sample_html_fields.tsv
     storage: git
     rows: 0
-    bytes: 387
-    sha256: 3be073a70a742a15fd7c5f2caefd239a181de85dfc3a248b15b2b413e7c0c139
+    bytes: 30
+    sha256: 73900394fb0330258a0b6ed0e12413ff812e7d8c71f54754f16e849d89596812
     columns:
     - record_row
-    - headword
-    - fields.Odsyłacze.html
-    - fields.Informacje dodatkowe.html
-    - fields.Informacja o pochodzeniu jednostki.html
-    - fields.Informacje pozajęzykowe.html
-    - fields.Informacja o rodzimości/obcości jednostki.html
-    - fields.Informacja słowotwórcza.html
-    - senses.fields.Definicja.html
-    - senses.fields.Przykłady użycia.html
-    - senses.fields.Odsyłacze.html
-    - senses.fields.Warianty.html
+    - field
+    - html
     - sources
   obserwatorium_uw/sample_records.tsv:
     path: obserwatorium_uw/sample_records.tsv
@@ -866,6 +865,29 @@ tables:
     - senses.fields.Warianty.text
     - tags.label
     - sources
+  obserwatorium_uw/sample_redirects.tsv:
+    path: obserwatorium_uw/sample_redirects.tsv
+    storage: git
+    rows: 0
+    bytes: 84
+    sha256: 028b3f20c7665c91f43f4d68dfd61b521ef82b5323d93dd8ec189b8497275332
+    columns:
+    - headword
+    - fields.Odsyłacze.text
+    - fields.Informacje dodatkowe.text
+    - tags.label
+    - sources
+  obserwatorium_uw/sample_redirects_html_fields.tsv:
+    path: obserwatorium_uw/sample_redirects_html_fields.tsv
+    storage: git
+    rows: 0
+    bytes: 30
+    sha256: 73900394fb0330258a0b6ed0e12413ff812e7d8c71f54754f16e849d89596812
+    columns:
+    - record_row
+    - field
+    - html
+    - sources
   obserwatorium_uw/sample_tags_labels.tsv:
     path: obserwatorium_uw/sample_tags_labels.tsv
     storage: git
@@ -880,41 +902,91 @@ tables:
     path: plwordnet/sample_lexical_entries.tsv
     storage: git
     rows: 100
-    bytes: 57243
-    sha256: 071e568b011fdb2c6bb44fd7d61abc8d16e99599895785f1ce25c6f9e744c1eb
+    bytes: 3215
+    sha256: 14231394bbff99558f405254a18c6503207fa8c93ae20fca9afb3d217b94cba1
     columns:
     - position
-    - id
     - written_form
     - part_of_speech
-    - record.children.tag
-    - record.children.attributes.id
-    - record.children.attributes.synset
-    - record.children.children.tag
-    - record.children.children.attributes.target
-    - record.children.children.attributes.relType
-    - record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}description
-    - record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}type
-    - record.children.children.text
-    - dataset
+    - sources
+  plwordnet/sample_relation_types.tsv:
+    path: plwordnet/sample_relation_types.tsv
+    storage: git
+    rows: 48
+    bytes: 1828
+    sha256: 0ea969ee559a23b331ba2d319ab2d2e451dcc965af77c9c2d89aed4163c32c32
+    columns:
+    - dc_type
+    - dc_description
+    - sources
+  plwordnet/sample_sense_examples.tsv:
+    path: plwordnet/sample_sense_examples.tsv
+    storage: git
+    rows: 100
+    bytes: 12058
+    sha256: 26dd6fa55d8d1f92c51c61c2b330a0c74d4f44fcf7eddae84987ea8c5e67741c
+    columns:
+    - sense_row
+    - text
+    - sources
+  plwordnet/sample_sense_relations.tsv:
+    path: plwordnet/sample_sense_relations.tsv
+    storage: git
+    rows: 100
+    bytes: 6964
+    sha256: 68b4bd0d8e570e1e9dc5d3d77fb41f0d552623cb92fb99055094a3bc6554172c
+    columns:
+    - sense_row
+    - rel_type
+    - target_sense_id
+    - dc_type
+    - sources
+  plwordnet/sample_senses.tsv:
+    path: plwordnet/sample_senses.tsv
+    storage: git
+    rows: 100
+    bytes: 9078
+    sha256: 0f4d9daaceb9e024e0d83cad7a748acc3daba09fdf5a6adf6e312aa0462c31b0
+    columns:
+    - entry_row
+    - sense_id
+    - synset_id
+    - sources
+  plwordnet/sample_synset_examples.tsv:
+    path: plwordnet/sample_synset_examples.tsv
+    storage: git
+    rows: 26
+    bytes: 3300
+    sha256: 818ad2f7b3ff7f84425b387af2aea47a062474e252250cddb2ed093f32a484f5
+    columns:
+    - synset_row
+    - text
+    - sources
+  plwordnet/sample_synset_relations.tsv:
+    path: plwordnet/sample_synset_relations.tsv
+    storage: git
+    rows: 100
+    bytes: 6407
+    sha256: f94347f95186c820057ed75147a21ac826dad9b848ad6532d4f1ca7d02a8dbd5
+    columns:
+    - synset_row
+    - rel_type
+    - target_synset_id
+    - dc_type
+    - sources
   plwordnet/sample_synsets.tsv:
     path: plwordnet/sample_synsets.tsv
     storage: git
     rows: 100
-    bytes: 48724
-    sha256: 6e3f822ab6ece84eecd852b3c7692137f6e641ac7231ae60a11bd0d59a8bbdd2
+    bytes: 11665
+    sha256: b1cb4a1e15d14b3c73b4f6fbbe6bb2a62033cf9704b15645e8c7365f5c8f5c2c
     columns:
     - position
     - id
-    - record.attributes.ili
-    - record.attributes.partOfSpeech
-    - record.children.tag
-    - record.children.attributes.target
-    - record.children.attributes.relType
-    - record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}description
-    - record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}type
-    - record.children.text
-    - dataset
+    - ili
+    - part_of_speech
+    - definition
+    - sources
   polimorf/sample_records.tsv:
     path: polimorf/sample_records.tsv
     storage: git
@@ -987,8 +1059,8 @@ tables:
     path: wiktionary_prefixes/sample_records.tsv
     storage: git
     rows: 317
-    bytes: 51559
-    sha256: ebfe36be16f98a0c1f4e09d5fb584430740fa884d6edac45b1f71650236e98ac
+    bytes: 44260
+    sha256: 5d7d05d7444efb3d06b8948dac21957aa0fbf6a05352d9b2a9db8150a1c512b2
     columns:
     - prefix
     - variants
@@ -998,13 +1070,12 @@ tables:
     - etymology_pl
     - examples
     - sources
-    - dataset
   wiktionary_suffixes/sample_records.tsv:
     path: wiktionary_suffixes/sample_records.tsv
     storage: git
-    rows: 100
-    bytes: 9326
-    sha256: 1ba3ad22c23645a6db65cd0762600a2c200f2d93a2c105c9a0802e315c529d35
+    rows: 445
+    bytes: 67814
+    sha256: 2f7b8492f4ceac0c2bc5ea3c0a976ac14ade6d9829eb3bce0c21803c2b714e1a
     columns:
     - suffix
     - kind
@@ -1015,4 +1086,13 @@ tables:
     - etymology_pl
     - examples
     - sources
-    - dataset
+  wiktionary_suffixes/sample_suffix_forms.tsv:
+    path: wiktionary_suffixes/sample_suffix_forms.tsv
+    storage: git
+    rows: 100
+    bytes: 4869
+    sha256: e5c3ab033ac4627cb2aa047ca4d0750aff44d27851b65a6417fc0e9bce9b9a34
+    columns:
+    - suffix
+    - meaning_en
+    - sources
