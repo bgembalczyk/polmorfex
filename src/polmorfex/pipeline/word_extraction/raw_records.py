@@ -23,6 +23,11 @@ from polmorfex.pipeline.lifted_tables import (
     original_columns,
 )
 from polmorfex.pipeline.lifted_tables.constants import LISTS_KEY
+from polmorfex.pipeline.sense_id import (
+    SPLIT_ID_COLUMNS_KEY,
+    collapse_column_names,
+    restore_split_id_cells,
+)
 from polmorfex.pipeline.singleton_lists import (
     CONSTANT_COLUMNS_KEY,
     MAPPED_COLUMNS_KEY,
@@ -113,6 +118,7 @@ def _read_tsv_records(
 ) -> Iterator[Record]:
     """Read Stage 00b TSV rows via PyArrow streaming CSV."""
     header = read_tsv_header(path)
+    split_ids = cast("dict[str, Any]", summary.get(SPLIT_ID_COLUMNS_KEY, {}))
     names = native_columns(summary)
     dictionaries = load_column_dictionaries(path, summary)
     companions = CompanionMerger(path, summary)
@@ -128,6 +134,7 @@ def _read_tsv_records(
         or form_headers.active
         or etymology_nodes.active
         or head_restorer.active
+        or bool(split_ids)
         or bool(summary.get(UNIFORM_LISTS_KEY))
         or names != header
     )
@@ -142,6 +149,8 @@ def _read_tsv_records(
         for values in zip(*columns, strict=True):
             position += 1
             raw_cells = dict(zip(header, values, strict=True))
+            if split_ids:
+                restore_split_id_cells(raw_cells, split_ids)
             if companions.active:
                 companions.merge_into(position, raw_cells)
             cells = _restore_cells(
@@ -185,7 +194,9 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
         "columns", ()
     )
     columns = [
-        *summary["columns"],
+        *collapse_column_names(
+            summary["columns"], summary.get(SPLIT_ID_COLUMNS_KEY, {})
+        ),
         *summary.get(CONSTANT_COLUMNS_KEY, ()),
         *summary.get(MAPPED_COLUMNS_KEY, ()),
         *summary.get(SHAPE_CONSTANT_COLUMNS_KEY, ()),

@@ -467,33 +467,45 @@ tables:
     path: kaikki_enwiktionary/sample_inflected_forms.tsv
     storage: git
     rows: 100
-    bytes: 8701
-    sha256: dbc01f5d83ba769f7583753b99d9778d94ba157c0e0a867a9c96b96dd12fa428
+    bytes: 9568
+    sha256: 78eb8f7b02bc3f3068953670914c8c88b34dcfea23c1901fa1017a429677beb4
     columns:
     - word
     - pos
     - senses.form_of.word
     - senses.tags
-    - senses.id
+    - senses.id.edition
+    - senses.id.word
+    - senses.id.lang
+    - senses.id.pos
+    - senses.id.hash
     - sources
   kaikki_enwiktionary/sample_inflected_forms_categories.tsv:
     path: kaikki_enwiktionary/sample_inflected_forms_categories.tsv
     storage: git
     rows: 139
-    bytes: 10533
-    sha256: ceaf81f49178febbfdf0c5298636c6784e6f2c31ea0d79b404c149b0bf76c422
+    bytes: 11712
+    sha256: 41ac2fe0d34fc077a68c6836b2ec23de4af0a00a5b9d7f2c66d9f0df05d0bf62
     columns:
-    - senses.id
+    - senses.id.edition
+    - senses.id.word
+    - senses.id.lang
+    - senses.id.pos
+    - senses.id.hash
     - senses.categories.name
     - sources
   kaikki_enwiktionary/sample_inflected_forms_head_args2_exceptions.tsv:
     path: kaikki_enwiktionary/sample_inflected_forms_head_args2_exceptions.tsv
     storage: git
     rows: 255
-    bytes: 18747
-    sha256: 651ede6623658936e2e2c625b5f4d1153046db621a49e300d77518ae2b1d7623
+    bytes: 20854
+    sha256: 95f4c4efa995637971f0cd99d3986844b3a8ba6c391b713da5440a56218733f1
     columns:
-    - senses.id
+    - senses.id.edition
+    - senses.id.word
+    - senses.id.lang
+    - senses.id.pos
+    - senses.id.hash
     - head_templates.args.2
     - sources
   kaikki_enwiktionary/sample_inflected_forms_tags_schemas.tsv:
@@ -510,8 +522,8 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 45671
-    sha256: ce39da64946e1ff9583afaf2608b0d9cfe749516aecb178c6b667ca3e5935a88
+    bytes: 46538
+    sha256: 12c06413ead037c812a70483fc8e38f8d1989f166ab9e4d572e25693ccd3d829
     columns:
     - etymology_links
     - etymology_templates.name
@@ -527,7 +539,11 @@ tables:
     - inflection_templates.name
     - pos
     - senses.tags
-    - senses.id
+    - senses.id.edition
+    - senses.id.word
+    - senses.id.lang
+    - senses.id.pos
+    - senses.id.hash
     - senses.categories.name
     - senses.form_of.word
     - word

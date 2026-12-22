@@ -12,6 +12,11 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import read_tsv_batches_arrow
+from polmorfex.pipeline.sense_id import (
+    SPLIT_ID_COLUMNS_KEY,
+    key_read_columns,
+    key_values_from_batch,
+)
 from polmorfex.pipeline.singleton_lists import json_text
 
 if TYPE_CHECKING:
@@ -315,13 +320,16 @@ def _iter_companion_file(
 
 
 def _load_keyed_companion(
-    path: Path, key_col: str, val_cols: tuple[str, ...]
+    path: Path,
+    key_col: str,
+    val_cols: tuple[str, ...],
+    key_meta: Mapping[str, Any] | None = None,
 ) -> dict[str, dict[str, str]]:
     """Load a sparse key-indexed companion TSV into a lookup dict."""
-    names = [key_col, *val_cols]
+    names = [*key_read_columns(key_col, key_meta), *val_cols]
     lookup: dict[str, dict[str, str]] = {}
     for batch in read_tsv_batches_arrow(path, names):
-        keys = cast("list[str]", batch.column(key_col).to_pylist())
+        keys = key_values_from_batch(batch, key_col, key_meta)
         cols = [
             cast("list[str]", batch.column(col).to_pylist())
             for col in val_cols
@@ -375,8 +383,12 @@ class CompanionMerger:
                     comp_path = resolve_dictionary_path(
                         table_path, table_rel, str(rel_path)
                     )
+                    key_meta = cast(
+                        "Mapping[str, Any] | None",
+                        meta.get(SPLIT_ID_COLUMNS_KEY, {}).get(key_col),
+                    )
                     lookup = _load_keyed_companion(
-                        comp_path, key_col, val_cols
+                        comp_path, key_col, val_cols, key_meta
                     )
                 self._keyed.append((key_col, val_cols, default_val, lookup))
 

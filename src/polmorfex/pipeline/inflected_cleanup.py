@@ -17,6 +17,11 @@ from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import read_tsv_batches_arrow
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
+from polmorfex.pipeline.sense_id import (
+    SPLIT_ID_COLUMNS_KEY,
+    key_read_columns,
+    key_values_from_batch,
+)
 from polmorfex.pipeline.singleton_lists import json_text
 
 if TYPE_CHECKING:
@@ -213,11 +218,16 @@ class HeadTemplateRestorer:
             exc_path = resolve_dictionary_path(
                 table_path, str(summary["path"]), str(exc_meta["path"])
             )
-            cols = [self._key_column, "head_templates.args.2"]
+            key_meta = cast(
+                "Mapping[str, Any] | None",
+                exc_meta.get(SPLIT_ID_COLUMNS_KEY, {}).get(self._key_column),
+            )
+            cols = [
+                *key_read_columns(self._key_column, key_meta),
+                "head_templates.args.2",
+            ]
             for batch in read_tsv_batches_arrow(exc_path, cols):
-                keys = cast(
-                    "list[str]", batch.column(self._key_column).to_pylist()
-                )
+                keys = key_values_from_batch(batch, self._key_column, key_meta)
                 vals = cast(
                     "list[str]",
                     batch.column("head_templates.args.2").to_pylist(),

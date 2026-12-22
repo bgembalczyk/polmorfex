@@ -1842,19 +1842,6 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
     write_manifest(sources, "kaikki_enwiktionary")
     records: list[dict[str, Any]] = [
         {
-            "word": "kot",
-            "head_templates": [{"name": "pl-noun", "args": {"1": "m-anml"}}],
-            "senses": [
-                {
-                    "glosses": ["cat"],
-                    "tags": ["masculine"],
-                    "id": "en-kot-1",
-                    "categories": [{"name": "Pages with 1 entry"}],
-                }
-            ],
-            "dataset": "kaikki_enwiktionary",
-        },
-        {
             "word": "zamek",
             "head_templates": [{"name": "pl-noun", "args": {"1": "m-in"}}],
             "senses": [
@@ -1870,6 +1857,19 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
                     "id": "en-zamek-2",
                     "categories": [{"name": "Polish nouns"}],
                 },
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "kot",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-anml"}}],
+            "senses": [
+                {
+                    "glosses": ["cat"],
+                    "tags": ["masculine"],
+                    "id": "en-kot-pl-noun-AbCdEf12",
+                    "categories": [{"name": "Pages with 1 entry"}],
+                }
             ],
             "dataset": "kaikki_enwiktionary",
         },
@@ -1911,7 +1911,11 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
     )
     row = dict(zip(lines[0].split("\t"), lines[1].split("\t"), strict=True))
     assert row["senses.tags"] == '["masculine"]'
-    assert row["senses.id"] == '"en-kot-1"'
+    assert row["senses.id.edition"] == '"en"'
+    assert row["senses.id.word"] == '"kot"'
+    assert row["senses.id.lang"] == '"pl"'
+    assert row["senses.id.pos"] == '"noun"'
+    assert row["senses.id.hash"] == '"AbCdEf12"'
     assert row["senses.categories.name"] == "[]"
     assert row["senses.form_of.word"] == "null"
     d_lines = (
@@ -1935,7 +1939,7 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
     assert json.loads(read_back[0].cells["senses"]) == [
         {
             "tags": ["masculine"],
-            "id": "en-kot-1",
+            "id": "en-kot-pl-noun-AbCdEf12",
             "categories": [],
         }
     ]
@@ -1956,7 +1960,7 @@ def test_stage00b_kaikki_en_splits_inflected_forms(tmp_path: Path) -> None:
                 {
                     "glosses": ["genitive of kot"],
                     "tags": ["form-of", "genitive"],
-                    "id": "en-kota-1",
+                    "id": "en-kota-pl-noun-AbCdEf13",
                     "categories": [{"name": "Pages with 1 entry"}],
                     "form_of": [{"word": "kot"}],
                 }
@@ -1981,7 +1985,7 @@ def test_stage00b_kaikki_en_splits_inflected_forms(tmp_path: Path) -> None:
                 {
                     "glosses": ["plural of kot"],
                     "tags": ["form-of", "plural"],
-                    "id": "en-koty-1",
+                    "id": "en-koty-pl-noun-AbCdEf14",
                     "categories": [{"name": "Pages with 1 entry"}],
                     "form_of": [{"word": "kot"}],
                 }
@@ -1998,7 +2002,7 @@ def test_stage00b_kaikki_en_splits_inflected_forms(tmp_path: Path) -> None:
                 {
                     "glosses": ["cat"],
                     "tags": ["masculine"],
-                    "id": "en-kot-1",
+                    "id": "en-kot-pl-noun-AbCdEf15",
                     "categories": [{"name": "Polish nouns"}],
                 }
             ],
@@ -2123,7 +2127,7 @@ def test_stage00b_kaikki_en_collapses_uniform_forms_source(
     sense = {
         "glosses": ["word"],
         "tags": ["masculine"],
-        "id": "en-w-1",
+        "id": "en-w-pl-noun-AbCdEf16",
         "categories": [{"name": "Polish nouns"}],
     }
     records: list[dict[str, Any]] = [
@@ -2320,7 +2324,7 @@ def test_stage00b_kaikki_en_defers_error_forms_to_separate_table(
                 {
                     "glosses": ["drunk"],
                     "tags": ["participle"],
-                    "id": "en-pity-1",
+                    "id": "en-pity-pl-verb-AbCdEf17",
                     "categories": [{"name": "Polish participles"}],
                 }
             ],
@@ -2447,7 +2451,7 @@ def test_stage00b_kaikki_en_normalizes_forms_tags_dictionary(
     sense = {
         "glosses": ["word"],
         "tags": ["masculine"],
-        "id": "en-w-1",
+        "id": "en-w-pl-noun-AbCdEf16",
         "categories": [{"name": "Polish nouns"}],
     }
     records: list[dict[str, Any]] = [
@@ -3602,7 +3606,7 @@ def test_stage00b_kaikki_en_filters_and_deduplicates_etymology(
     write_manifest(sources, "kaikki_enwiktionary")
     sense = {
         "tags": ["masculine"],
-        "id": "en-w-1",
+        "id": "en-w-pl-noun-AbCdEf18",
         "categories": [{"name": "Polish nouns"}],
     }
     records: list[dict[str, Any]] = [
@@ -3703,7 +3707,7 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
     write_manifest(sources, "kaikki_enwiktionary")
     sense = {
         "tags": ["masculine"],
-        "id": "en-w-1",
+        "id": "en-w-pl-noun-AbCdEf18",
         "categories": [{"name": "Polish nouns"}],
     }
     records: list[dict[str, Any]] = [
@@ -3960,7 +3964,7 @@ def test_stage00b_kaikki_en_extracts_form_table_headers(
             "senses": [
                 {
                     "tags": ["inanimate"],
-                    "id": "en-dom-1",
+                    "id": "en-dom-pl-noun-AbCdEf19",
                     "categories": [{"name": "Polish nouns"}],
                 }
             ],
@@ -3974,7 +3978,7 @@ def test_stage00b_kaikki_en_extracts_form_table_headers(
             "senses": [
                 {
                     "tags": ["imperfective"],
-                    "id": "en-kleczec-1",
+                    "id": "en-kleczec-pl-verb-AbCdEf20",
                     "categories": [{"name": "Polish verbs"}],
                 }
             ],
@@ -3991,7 +3995,7 @@ def test_stage00b_kaikki_en_extracts_form_table_headers(
             "senses": [
                 {
                     "tags": ["animate"],
-                    "id": "en-kot-1",
+                    "id": "en-kot-pl-noun-AbCdEf21",
                     "categories": [{"name": "Polish nouns"}],
                 }
             ],
@@ -4069,7 +4073,7 @@ def test_stage00b_kaikki_en_self_links_and_inflected_categories(
             "senses": [
                 {
                     "tags": ["form-of", "genitive", "plural"],
-                    "id": "en-bak-self",
+                    "id": "en-bak-pl-noun-AbCdEf22",
                     "categories": [
                         {"name": "Forms linking to themselves"},
                         {"name": "Pages with 1 entry"},
@@ -4088,7 +4092,7 @@ def test_stage00b_kaikki_en_self_links_and_inflected_categories(
             "senses": [
                 {
                     "tags": ["form-of", "genitive", "singular"],
-                    "id": "en-kota-1",
+                    "id": "en-kota-pl-noun-AbCdEf23",
                     "categories": [{"name": "Pages with 1 entry"}],
                     "form_of": [{"word": "kot"}],
                 }
@@ -4104,7 +4108,7 @@ def test_stage00b_kaikki_en_self_links_and_inflected_categories(
             "senses": [
                 {
                     "tags": ["form-of", "singular", "vocative"],
-                    "id": "en-kocie-1",
+                    "id": "en-kocie-pl-noun-AbCdEf24",
                     "categories": [
                         {"name": "Pages with 2 entries"},
                         {"name": "Greater Poland Polish"},
@@ -4188,7 +4192,7 @@ def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
             "senses": [
                 {
                     "tags": ["form-of", "locative", "singular"],
-                    "id": "en-kocie-1",
+                    "id": "en-kocie-pl-noun--TTbWCRy",
                     "categories": [{"name": "Pages with 1 entry"}],
                     "form_of": [{"word": "kot"}],
                 }
@@ -4207,7 +4211,7 @@ def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
             "senses": [
                 {
                     "tags": ["accusative", "feminine", "form-of", "singular"],
-                    "id": "en-lepsza-1",
+                    "id": "en-lepsza-pl-adj-AbCdEf25",
                     "categories": [{"name": "Pages with 1 entry"}],
                     "form_of": [{"word": "lepszy"}],
                 }
@@ -4228,7 +4232,7 @@ def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
                         "form-of",
                         "participle",
                     ],
-                    "id": "en-piszac-1",
+                    "id": "en-piszac-pl-verb-AbCdEf26",
                     "categories": [{"name": "Pages with 1 entry"}],
                     "form_of": [{"word": "pisać"}],
                 }
@@ -4249,7 +4253,7 @@ def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
                         "form-of",
                         "participle",
                     ],
-                    "id": "en-napisawszy-1",
+                    "id": "en-napisawszy-pl-verb-AbCdEf27",
                     "categories": [{"name": "Pages with 1 entry"}],
                     "form_of": [{"word": "napisać"}],
                 }
@@ -4265,7 +4269,7 @@ def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
             "senses": [
                 {
                     "tags": ["active", "adjectival", "form-of", "participle"],
-                    "id": "en-piszacy-1",
+                    "id": "en-piszacy-pl-verb-AbCdEf28",
                     "categories": [{"name": "Pages with 1 entry"}],
                     "form_of": [{"word": "pisać"}],
                 }
@@ -4281,7 +4285,7 @@ def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
             "senses": [
                 {
                     "tags": ["adjectival", "form-of", "participle", "passive"],
-                    "id": "en-pisany-1",
+                    "id": "en-pisany-pl-verb-AbCdEf29",
                     "categories": [{"name": "Pages with 1 entry"}],
                     "form_of": [{"word": "pisać"}],
                 }
@@ -4302,7 +4306,7 @@ def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
                         "form-of",
                         "participle",
                     ],
-                    "id": "en-czytajac-1",
+                    "id": "en-czytajac-pl-verb-AbCdEf30",
                     "categories": [{"name": "Pages with 1 entry"}],
                     "form_of": [{"word": "czytać"}],
                 }
@@ -4336,7 +4340,11 @@ def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
         "pos",
         "senses.form_of.word",
         "senses.tags",
-        "senses.id",
+        "senses.id.edition",
+        "senses.id.word",
+        "senses.id.lang",
+        "senses.id.pos",
+        "senses.id.hash",
     ]
     assert inf_tbl[CONSTANT_COLUMNS_KEY] == {"dataset": "kaikki_enwiktionary"}
     tags_meta = inf_tbl[DICTIONARY_COLUMNS_KEY]["senses.tags"]

@@ -86,6 +86,13 @@ from polmorfex.pipeline.sample_words import (
     row_words,
     sample_key,
 )
+from polmorfex.pipeline.sense_id import (
+    SPLIT_ID_COLUMNS_KEY,
+    expand_column_names,
+    expand_row_values,
+    split_id_columns_for,
+    split_id_metadata,
+)
 from polmorfex.pipeline.singleton_lists import (
     AMBIGUOUS_MAPPED_REASON,
     CONSTANT_COLUMNS_KEY,
@@ -154,7 +161,7 @@ from polmorfex.pipeline.token_rows.constants import (
 from polmorfex.pipeline.word_extraction import RawSource
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Iterator, Mapping, Sequence
 
     from polmorfex.pipeline.source_words.reshape import Reshape
     from polmorfex.pipeline.types import Row
@@ -335,22 +342,27 @@ def companion_summary(
     writer: SampledTsvWriter | None,
     spec: CompanionTableSpec,
     value_columns: tuple[str, ...],
+    split_ids: Mapping[str, Sequence[str]] | None = None,
 ) -> dict[str, Any]:
     """Return the summary dictionary of a companion TSV table."""
     entry: dict[str, Any] = {}
+    splits = split_ids or {}
     if writer is not None:
         entry = writer.summary(root)
-        entry["columns"] = [
+        raw_cols = [
             spec.key_column,
             *spec.context_columns,
             *value_columns,
         ]
-        json_cols = [
+        raw_json = [
             *([spec.key_column] if spec.key_column != "record_row" else []),
             *spec.context_columns,
             *value_columns,
         ]
-        entry["json_columns"] = json_cols
+        entry["columns"] = expand_column_names(raw_cols, splits)
+        entry["json_columns"] = expand_column_names(raw_json, splits)
+        if comp_split := split_id_metadata(raw_cols, splits):
+            entry[SPLIT_ID_COLUMNS_KEY] = comp_split
     entry["key_column"] = spec.key_column
     entry["value_columns"] = list(value_columns)
     if spec.default_value:
@@ -421,6 +433,7 @@ class TableWriters:
     deduplicate_rows: bool
     companions: tuple[tuple[CompanionTableSpec, tuple[str, ...]], ...]
     dictionary_specs: tuple[DictionaryColumnSpec, ...]
+    split_ids: dict[str, tuple[str, ...]]
     split: TableSplit | None
     public: bool
     active: dict[str, SampledTsvWriter]
@@ -638,7 +651,9 @@ class TableWriters:
         part_cols = self._columns_for(active_part)
         if active_part not in self.active:
             self.active[active_part] = open_writer(
-                stack, active_target, part_cols
+                stack,
+                active_target,
+                expand_column_names(part_cols, self.split_ids),
             )
         writer = self.active[active_part]
         processed = self._transform_active_row(
@@ -654,7 +669,7 @@ class TableWriters:
                 (writer.rows + 1, processed.get("word", ""), ety_nodes),
                 (sampled, word),
             )
-        values = tuple(processed[column] for column in part_cols)
+        values = expand_row_values(part_cols, processed, self.split_ids)
         writer.write_public(
             values,
             self._public_row(writer, values),
@@ -772,6 +787,7 @@ class TableWriters:
             ):
                 continue
             wkey = (part, spec.table_name)
+            comp_cols = [spec.key_column, *spec.context_columns, *val_cols]
             if wkey not in self.companion_writers:
                 target = active_target.with_name(
                     f"{spec.table_name}{TSV_SUFFIX}"
@@ -779,7 +795,7 @@ class TableWriters:
                 self.companion_writers[wkey] = open_writer(
                     stack,
                     target,
-                    [spec.key_column, *spec.context_columns, *val_cols],
+                    expand_column_names(comp_cols, self.split_ids),
                 )
             writer = self.companion_writers[wkey]
             row_key = (
@@ -787,11 +803,12 @@ class TableWriters:
                 if spec.key_column == "record_row"
                 else processed.get(spec.key_column, "")
             )
-            values = (
-                row_key,
-                *(processed.get(c, "") for c in spec.context_columns),
-                *(processed.get(c, "") for c in val_cols),
-            )
+            comp_row = {
+                spec.key_column: row_key,
+                **{c: processed.get(c, "") for c in spec.context_columns},
+                **{c: processed.get(c, "") for c in val_cols},
+            }
+            values = expand_row_values(comp_cols, comp_row, self.split_ids)
             writer.write_public(
                 values,
                 self._public_row(writer, values),
@@ -811,7 +828,11 @@ class TableWriters:
         processed, reason, defer_cols = payload
         sampled, word = sampling
         if part not in self.active:
-            self.active[part] = open_writer(stack, target, self.active_columns)
+            self.active[part] = open_writer(
+                stack,
+                target,
+                expand_column_names(self.active_columns, self.split_ids),
+            )
         if part not in self.deferred:
             deferred_target = (
                 self.root / DEFERRED_DIRNAME / target.relative_to(self.root)
@@ -1037,16 +1058,21 @@ class TableWriters:
         if exc_cell is None:
             msg = "Missing args.2 value for head-template exception"
             raise ValueError(msg)
+        exc_cols = list(HEAD_ARGS2_EXCEPTION_COLUMNS)
         if part not in self.head_exc_writers:
             target = active_target.with_name(
                 f"{rule.exceptions_table}{TSV_SUFFIX}"
             )
             self.head_exc_writers[part] = open_writer(
-                stack, target, list(HEAD_ARGS2_EXCEPTION_COLUMNS)
+                stack, target, expand_column_names(exc_cols, self.split_ids)
             )
         writer = self.head_exc_writers[part]
         sampled, key = sampling
-        values = (row.get(rule.key_column, ""), exc_cell)
+        exc_row = {
+            rule.key_column: row.get(rule.key_column, ""),
+            "head_templates.args.2": exc_cell,
+        }
+        values = expand_row_values(exc_cols, exc_row, self.split_ids)
         writer.write_public(
             values,
             self._public_row(writer, values),
@@ -1237,8 +1263,12 @@ class TableWriters:
             or col in labelled_triples
         ]
         summary = self.active[part].summary(self.root)
-        summary["columns"] = part_cols
-        summary["json_columns"] = active_json
+        summary["columns"] = expand_column_names(part_cols, self.split_ids)
+        summary["json_columns"] = expand_column_names(
+            active_json, self.split_ids
+        )
+        if part_split_ids := split_id_metadata(part_cols, self.split_ids):
+            summary[SPLIT_ID_COLUMNS_KEY] = part_split_ids
         if part_unwrapped:
             summary[UNWRAPPED_LISTS_KEY] = part_unwrapped
         part_depths = {
@@ -1306,8 +1336,15 @@ class TableWriters:
             exc_entry: dict[str, Any] | None = None
             if exc_writer := self.head_exc_writers.get(part):
                 exc_entry = exc_writer.summary(self.root)
-                exc_entry["columns"] = list(HEAD_ARGS2_EXCEPTION_COLUMNS)
-                exc_entry["json_columns"] = list(HEAD_ARGS2_EXCEPTION_COLUMNS)
+                exc_cols = list(HEAD_ARGS2_EXCEPTION_COLUMNS)
+                exc_entry["columns"] = expand_column_names(
+                    exc_cols, self.split_ids
+                )
+                exc_entry["json_columns"] = expand_column_names(
+                    exc_cols, self.split_ids
+                )
+                if exc_split := split_id_metadata(exc_cols, self.split_ids):
+                    exc_entry[SPLIT_ID_COLUMNS_KEY] = exc_split
             summary[DERIVED_HEAD_TEMPLATES_KEY] = derived_head_summary(
                 self.derived_head_rule,
                 self.head_matched.get(part, 0),
@@ -1430,6 +1467,7 @@ class TableWriters:
                 self.companion_writers.get((part, spec.table_name)),
                 spec,
                 val_cols,
+                self.split_ids,
             )
             for spec, val_cols in self._companions_for(part)
             if (part, spec.table_name) in self.companion_writers
@@ -1493,6 +1531,7 @@ def export_table(
     template_filters = template_filters_for(source, active_columns)
     dedup_groups = deduplicated_lists_for(source, active_columns)
     dictionary_specs = dictionary_columns_for(source, active_columns)
+    split_ids = split_id_columns_for(source, active_columns)
     split = table_split_for(source, active_columns)
     merged = len(files) > 1
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
@@ -1528,6 +1567,7 @@ def export_table(
         deduplicate_rows=source in DEDUPLICATE_ROWS,
         companions=companions,
         dictionary_specs=dictionary_specs,
+        split_ids=split_ids,
         split=split,
         public=public,
         active={},
