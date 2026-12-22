@@ -8,10 +8,8 @@ second time on their own: only they reach the committed sample.
 
 from polmorfex.pipeline.bucket_spill import bucket_of, read_part_rows
 from polmorfex.pipeline.words.constants import (
-    BUCKETS,
     DICTIONARIES,
     FLUSH_WORDS,
-    PART_SEPARATOR,
     SET_COLUMNS,
     SOURCE_COLUMNS,
     WORD_COLUMNS,
@@ -38,10 +36,8 @@ from polmorfex.pipeline.words.functions import (
 )
 
 __all__ = [
-    "BUCKETS",
     "DICTIONARIES",
     "FLUSH_WORDS",
-    "PART_SEPARATOR",
     "SET_COLUMNS",
     "SOURCE_COLUMNS",
     "WORD_COLUMNS",

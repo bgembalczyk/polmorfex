@@ -33,7 +33,6 @@ if TYPE_CHECKING:
 
     from polmorfex.core.types import Pair
     from polmorfex.pipeline.relation_partition import (
-        DeferredRow,
         DerivMeta,
         PartitionedRelations,
     )
@@ -48,7 +47,6 @@ from polmorfex.pipeline.relation_tables.constants import (
     ACTIVE_INFLECTION_COLUMNS,
     DERIVATION_COLUMNS,
     INFLECTION_COLUMNS,
-    INFLECTION_FLAG_COLUMNS,
 )
 
 
@@ -101,96 +99,6 @@ def write_inflection_files(
                 values, sampled=in_canary_sample(pair[0], sampling.modulus)
             )
     return TableInfo.from_file(data_path, table.rows), table.summary(root)
-
-
-def write_active_inflections_table(
-    data_path: Path,
-    pairs: dict[Pair, int],
-    modulus: int,
-    annotations: PairAnnotations,
-    public_sources: int,
-) -> WrittenTable:
-    """Write the table of active inflections."""
-    info, summary = write_inflection_files(
-        data_path,
-        pairs,
-        TsvSampling(public_sources, modulus),
-        data_path.parent,
-        annotations,
-    )
-    summary["per_source"] = per_source(pairs.values())
-    return info, summary
-
-
-def write_queued_inflections_file(
-    queue_dir: Path,
-    name: str,
-    description: str,
-    pairs: dict[Pair, int],
-    sampling: TsvSampling,
-) -> WrittenTable:
-    """Write a queued inflection file and describe it."""
-    info, summary = write_inflection_files(
-        queue_dir / f"{name}.tsv",
-        pairs,
-        sampling,
-        queue_dir.parent,
-    )
-    count_key = "deferred_count" if queue_dir.name == "deferred" else "rows"
-    return info, {
-        **summary,
-        "name": name,
-        "description": description,
-        "file": summary["path"],
-        count_key: info.rows,
-        "unique_words": len({word for word, _ in pairs}),
-        "per_source": per_source(pairs.values()),
-    }
-
-
-def write_identity_forms_table(
-    output_dir: Path,
-    part: PartitionedRelations,
-    modulus: int,
-    annotations: PairAnnotations,
-    public_sources: int,
-) -> WrittenTable:
-    """Write the table of identity forms."""
-    path = output_dir / "identity_forms.tsv"
-    forms = part.identity_forms
-    columns = [
-        "word",
-        *INFLECTION_FLAG_COLUMNS,
-        "pos",
-        "nkjp1m_freq",
-        "tags",
-    ]
-    with ExitStack() as stack:
-        table = SampledTsvWriter(
-            stack,
-            (path, sample_path_of(path)),
-            columns,
-            public_sources=public_sources,
-            compact=("word",),
-        )
-        for word, mask in sorted(forms.items()):
-            table.write(
-                (
-                    word,
-                    *format_flags(mask, INFLECTION_SOURCES).split("\t"),
-                    part.identity_pos.get(word, ""),
-                    *annotations.cells_for((word, word)),
-                ),
-                sampled=in_canary_sample(word, modulus),
-            )
-    info = TableInfo.from_file(path, table.rows)
-    related = len(forms.keys() & part.related_words())
-    return info, {
-        **table.summary(output_dir),
-        "isolated_without_other_relations": info.rows - related,
-        "also_in_relations": related,
-        "per_source": per_source(forms.values()),
-    }
 
 
 def write_derivations_table(
@@ -252,62 +160,6 @@ def write_ambiguous_table(
     return TableInfo.from_file(path, len(rows)), summary
 
 
-def write_conflict_file(
-    queue_dir: Path,
-    name: str,
-    description: str,
-    conflict_rows: list[DeferredRow],
-    sampling: TsvSampling,
-) -> WrittenTable:
-    """Write a queue file of the deferred conflicting rows."""
-    queue_dir.mkdir(parents=True, exist_ok=True)
-    subdir = queue_dir.name
-    out_path = queue_dir / f"{name}.tsv"
-    columns = [
-        "word",
-        "base_lemma",
-        "origin_table",
-        "morpheme",
-        "affix_type",
-        "source_pos",
-        "target_pos",
-        "inflection_sources",
-        "derivation_sources",
-    ]
-    summary = write_tsv_summary(
-        queue_dir.parent,
-        out_path,
-        columns,
-        (
-            "\t".join(
-                (
-                    *row.pair,
-                    row.origin,
-                    format_deriv_meta(row.metas),
-                    format_sources(row.inflection_mask),
-                    format_sources(row.derivation_mask),
-                )
-            )
-            for row in sorted(conflict_rows, key=lambda row: row.pair)
-        ),
-        sampling,
-    )
-    by_origin = Counter(row.origin for row in conflict_rows)
-    info = TableInfo.from_file(out_path, len(conflict_rows))
-    count_key = "deferred_count" if subdir == "deferred" else "rows"
-    return info, {
-        "name": name,
-        "description": description,
-        **summary,
-        "file": summary["path"],
-        count_key: info.rows,
-        "by_origin_table": {
-            "derivations": by_origin["derivations"],
-            "ambiguous": by_origin["ambiguous"],
-        },
-    }
-
-
 def pair_sampling(public_sources: int, modulus: int) -> TsvSampling:
     """Sample a queue by its word and lemma."""
     return TsvSampling(public_sources, modulus)
@@ -316,116 +168,33 @@ def pair_sampling(public_sources: int, modulus: int) -> TsvSampling:
 def write_linguistic_queues(
     opts: WordRelationsOptions,
     part: PartitionedRelations,
+    annotations: PairAnnotations,
     public_sources: int,
 ) -> dict[str, WrittenTable]:
     """Write the queues that need linguistic knowledge to resolve."""
-    linguistic_dir = opts.output_dir / "linguistic"
-    derivation_sampling = pair_sampling(
-        public_sources, opts.derivation_sample_modulus
+    from polmorfex.pipeline.relation_tables.writer import (  # noqa: PLC0415
+        RelationTablesWriter,
     )
-    return {
-        "linguistic_morphemes": write_conflict_file(
-            linguistic_dir,
-            "conflicting_morphemes",
-            (
-                "Pairs with multiple conflicting morpheme or affix_type "
-                "annotations in derivational sources requiring linguistic "
-                "knowledge (alternations or suffix-boundary rules)."
-            ),
-            part.deferred_morph,
-            derivation_sampling,
-        ),
-        "linguistic_pos": write_conflict_file(
-            linguistic_dir,
-            "conflicting_pos",
-            (
-                "Pairs with matching morpheme and affix_type whose POS "
-                "remains genuinely multi-categorical in SGJP/PoliMorf, "
-                "requiring linguistic disambiguation."
-            ),
-            part.deferred_pos,
-            derivation_sampling,
-        ),
-        "linguistic_multi_lemma": write_queued_inflections_file(
-            linguistic_dir,
-            "multi_lemma_inflections",
-            (
-                "Remaining contemporary common-word non-identity inflectional "
-                "pairs whose word maps to more than one base_lemma "
-                "(homographs requiring linguistic context)."
-            ),
-            part.deferred_multi_lemma_infl,
-            pair_sampling(public_sources, opts.multi_lemma_sample_modulus),
-        ),
-    }
+
+    writer = RelationTablesWriter(opts, annotations, public_sources)
+    writer.write_linguistic_queues(part)
+    return writer.written
 
 
 def write_deferred_queues(
     opts: WordRelationsOptions,
     part: PartitionedRelations,
+    annotations: PairAnnotations,
     public_sources: int,
 ) -> dict[str, WrittenTable]:
     """Write the queues of clean categories set aside for later."""
-    deferred_dir = opts.output_dir / "deferred"
-    return {
-        "deferred_proper_names": write_queued_inflections_file(
-            deferred_dir,
-            "proper_name_inflections",
-            (
-                "Multi-lemma or common-word-colliding proper-name "
-                "inflectional pairs set aside from active proper-name "
-                "inflections."
-            ),
-            part.deferred_proper_name_infl,
-            pair_sampling(public_sources, opts.proper_name_sample_modulus),
-        ),
-        "deferred_archaic": write_queued_inflections_file(
-            deferred_dir,
-            "archaic_inflections",
-            (
-                "Historical KORBA-only pairs and multi-lemma inflectional "
-                "pairs marked exclusively with archaic/obsolete Morfeusz "
-                "qualifiers (daw., przest., arch., niezal.) conflicting "
-                "with a contemporary lemma."
-            ),
-            part.deferred_archaic_infl,
-            pair_sampling(public_sources, opts.archaic_sample_modulus),
-        ),
-        "deferred_dialect": write_queued_inflections_file(
-            deferred_dir,
-            "dialect_inflections",
-            (
-                "Multi-lemma inflectional pairs marked exclusively with "
-                "dialectal/regional Morfeusz qualifiers (gwar., indyw., "
-                "reg.) conflicting with a contemporary lemma."
-            ),
-            part.deferred_dialect_infl,
-            pair_sampling(public_sources, opts.dialect_sample_modulus),
-        ),
-        "deferred_rare": write_queued_inflections_file(
-            deferred_dir,
-            "rare_inflections",
-            (
-                "Multi-lemma inflectional pairs marked exclusively with "
-                "rare/historical Morfeusz qualifiers (rzad., hist.) "
-                "conflicting with a contemporary lemma."
-            ),
-            part.deferred_rare_infl,
-            pair_sampling(public_sources, opts.rare_sample_modulus),
-        ),
-        "deferred_polimorf_conflicts": write_queued_inflections_file(
-            deferred_dir,
-            "polimorf_only_conflict",
-            (
-                "PoliMorf-only inflectional pairs conflicting with SGJP on "
-                "the same word, set aside for later review."
-            ),
-            part.deferred_polimorf_conflicts,
-            pair_sampling(
-                public_sources, opts.polimorf_conflict_sample_modulus
-            ),
-        ),
-    }
+    from polmorfex.pipeline.relation_tables.writer import (  # noqa: PLC0415
+        RelationTablesWriter,
+    )
+
+    writer = RelationTablesWriter(opts, annotations, public_sources)
+    writer.write_deferred_queues(part)
+    return writer.written
 
 
 def write_active_tables(
@@ -435,39 +204,13 @@ def write_active_tables(
     public_sources: int,
 ) -> dict[str, WrittenTable]:
     """Write the disjoint tables of the active relations."""
-    out = opts.output_dir
-    return {
-        "inflections": write_active_inflections_table(
-            out / "inflections.tsv",
-            part.inflections,
-            opts.inflection_sample_modulus,
-            annotations,
-            public_sources,
-        ),
-        "proper_name_inflections": write_active_inflections_table(
-            out / "proper_name_inflections.tsv",
-            part.proper_name_inflections,
-            opts.proper_name_sample_modulus,
-            annotations,
-            public_sources,
-        ),
-        "identity_forms": write_identity_forms_table(
-            out,
-            part,
-            opts.identity_sample_modulus,
-            annotations,
-            public_sources,
-        ),
-        "derivations": write_derivations_table(
-            out,
-            part.derivations,
-            opts.derivation_sample_modulus,
-            public_sources,
-        ),
-        "ambiguous": write_ambiguous_table(
-            out, part.ambiguous, opts.ambiguous_sample_modulus, public_sources
-        ),
-    }
+    from polmorfex.pipeline.relation_tables.writer import (  # noqa: PLC0415
+        RelationTablesWriter,
+    )
+
+    writer = RelationTablesWriter(opts, annotations, public_sources)
+    writer.write_active_tables(part)
+    return writer.written
 
 
 def write_relations_summary(

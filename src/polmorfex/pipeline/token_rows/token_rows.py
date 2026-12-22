@@ -4,8 +4,12 @@ import json
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
+from polmorfex.pipeline.constants import (
+    TOKEN_INDEX_COLUMN,
+    TOKEN_RECORD_COLUMN,
+    TOKEN_ROWS_SUMMARY_KEY,
+)
 from polmorfex.pipeline.lifted_tables import json_text
-from polmorfex.pipeline.token_rows.constants import INDEX, RECORD, SUMMARY_KEY
 from polmorfex.pipeline.token_rows.functions import refuse
 
 if TYPE_CHECKING:
@@ -35,12 +39,16 @@ class TokenRows:
 
     def columns_of(self, columns: Sequence[str]) -> list[str]:
         """Return the columns of the rows of tokens."""
-        return [RECORD, INDEX, *columns] if self.numbered else list(columns)
+        return (
+            [TOKEN_RECORD_COLUMN, TOKEN_INDEX_COLUMN, *columns]
+            if self.numbered
+            else list(columns)
+        )
 
     def describe(self) -> dict[str, Any]:
         """Return what ``from_summary`` needs to read the rows."""
         return {
-            SUMMARY_KEY: {
+            TOKEN_ROWS_SUMMARY_KEY: {
                 "columns": list(self.columns),
                 "positions": list(self.positions),
                 "numbered": self.numbered,
@@ -50,7 +58,7 @@ class TokenRows:
     @classmethod
     def from_summary(cls, summary: Mapping[str, Any]) -> TokenRows | None:
         """Return the rows described by a table summary, if any."""
-        described = summary.get(SUMMARY_KEY)
+        described = summary.get(TOKEN_ROWS_SUMMARY_KEY)
         if described is None:
             return None
         return cls(
@@ -77,12 +85,16 @@ class TokenRows:
         }
         base = dict.fromkeys(cells, "")
         if self.numbered:
-            base = {RECORD: str(number), INDEX: "", **base}
+            base = {
+                TOKEN_RECORD_COLUMN: str(number),
+                TOKEN_INDEX_COLUMN: "",
+                **base,
+            }
         rows = []
         for position in range(size):
             row = {**base}
             if self.numbered:
-                row[INDEX] = str(position + 1)
+                row[TOKEN_INDEX_COLUMN] = str(position + 1)
             for name in self.shared:
                 row[name] = cells[name]
             for name, values in lists.items():

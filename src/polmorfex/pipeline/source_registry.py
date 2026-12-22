@@ -22,11 +22,11 @@ from polmorfex.pipeline.singleton_lists import (
     SINGLETON_LISTS,
     UNWRAPPED_OBJECTS,
 )
-from polmorfex.pipeline.word_extraction import SOURCE_READERS, Extractor
+from polmorfex.pipeline.word_extraction import SOURCE_READERS
 from polmorfex.readers import READERS_BY_ID
 
 if TYPE_CHECKING:
-    from polmorfex.pipeline.types import Adapter
+    from polmorfex.pipeline.types import Adapter, Extractor
     from polmorfex.readers.base import Reader
 
 

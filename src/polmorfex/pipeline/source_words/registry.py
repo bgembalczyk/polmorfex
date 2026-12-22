@@ -1,7 +1,7 @@
 """Registries of the ``source_words`` stage."""
 
 from polmorfex.pipeline import ccpl_table, lifted_tables
-from polmorfex.pipeline.source_words.constants import PARTITIONS
+from polmorfex.pipeline.constants import PARTITIONS
 from polmorfex.pipeline.source_words.reshape import Reshape
 from polmorfex.pipeline.token_rows import TokenRows
 

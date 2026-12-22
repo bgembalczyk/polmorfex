@@ -34,6 +34,15 @@ if TYPE_CHECKING:
 
 
 @dataclass(frozen=True, slots=True)
+class StageDefinition:
+    """Static declaration of a pipeline stage in the DAG."""
+
+    name: str
+    dirname: str
+    depends_on: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
 class PipelineOptions:
     """Top-level paths and concurrency for a full pipeline run."""
 
