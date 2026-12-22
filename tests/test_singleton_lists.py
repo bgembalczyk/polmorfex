@@ -45,6 +45,8 @@ from polmorfex.pipeline.singleton_lists import (
     DEDUPLICATED_ROWS_KEY,
     DEFER_COLUMNS_COLUMN,
     DEFER_REASON_COLUMN,
+    DEFERRED_SPLIT_COLUMN_REASON,
+    DEFERRED_SPLIT_VALUE_REASON,
     FILTERED_VALUE_PATTERNS_KEY,
     FILTERED_VALUES_KEY,
     MAPPED_COLUMNS_KEY,
@@ -5583,6 +5585,181 @@ def test_stage00b_kaikki_en_stage5_declinable_forms_split(
         assert json.loads(got.cells["senses"]) == orig["senses"]
     rec_back = list(raw.records("records"))
     assert [json.loads(r.cells["word"]) for r in rec_back] == ["dom"]
+
+
+def test_stage00b_kaikki_en_declinable_forms_deferral(
+    tmp_path: Path,
+) -> None:
+    """Defer kopiący and etymology rows inside declinable_forms only."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+    adecl_forms = [
+        {
+            "form": "no-table-tags",
+            "source": "declension",
+            "tags": ["table-tags"],
+        },
+        {
+            "form": "pl-adecl",
+            "source": "declension",
+            "tags": ["inflection-template"],
+        },
+        {
+            "form": "pisany",
+            "source": "declension",
+            "tags": ["masculine", "nominative", "singular"],
+        },
+    ]
+    records: list[dict[str, Any]] = [
+        {
+            "word": "pisany",
+            "pos": "verb",
+            "head_templates": [
+                {"name": "pl-participle", "args": {"1": "pass"}}
+            ],
+            "inflection_templates": [{"name": "pl-adecl", "args": {}}],
+            "forms": adecl_forms,
+            "senses": [
+                {
+                    "tags": ["adjectival", "form-of", "participle", "passive"],
+                    "id": "en-pisany-pl-verb-AbCdEf81",
+                    "categories": [{"name": "Polish participles"}],
+                    "form_of": [{"word": "pisać"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "kopiący",
+            "pos": "verb",
+            "head_templates": [
+                {"name": "pl-participle", "args": {"1": "act"}}
+            ],
+            "inflection_templates": [{"name": "pl-adecl", "args": {}}],
+            "forms": adecl_forms,
+            "senses": [
+                {
+                    "tags": ["adjectival", "form-of", "participle", "active"],
+                    "id": "en-kopiący-pl-verb-AbCdEf82",
+                    "categories": [{"name": "Polish participles"}],
+                    "form_of": [{"word": "kopać"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "słodszy",
+            "pos": "adj",
+            "head_templates": [
+                {"name": "head", "args": {"1": "pl", "2": "adjective form"}}
+            ],
+            "inflection_templates": [{"name": "pl-adecl", "args": {}}],
+            "etymology_templates": [
+                {
+                    "name": "ety",
+                    "args": {"1": "pl", "2": ":inh", "3": "zlw-opl:słodszy"},
+                }
+            ],
+            "etymology_links": [["słodszy", "słodszy#Old_Polish"]],
+            "forms": adecl_forms,
+            "senses": [
+                {
+                    "tags": ["comparative", "form-of"],
+                    "id": "en-słodszy-pl-adj-AbCdEf83",
+                    "categories": [{"name": "Polish adjectives"}],
+                    "form_of": [{"word": "słodki"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "wolej",
+            "pos": "noun",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-in"}}],
+            "etymology_templates": [
+                {
+                    "name": "ety",
+                    "args": {"1": "pl", "2": ":bor", "3": "en:volley"},
+                }
+            ],
+            "senses": [
+                {
+                    "tags": ["inanimate"],
+                    "id": "en-wolej-pl-noun-AbCdEf84",
+                    "categories": [{"name": "Polish nouns"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        records,
+        json_columns=[
+            "word",
+            "pos",
+            "head_templates",
+            "inflection_templates",
+            "etymology_templates",
+            "etymology_links",
+            "forms",
+            "senses",
+        ],
+    )
+    out = tmp_path / "00b"
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    assert (result.records, result.deferred) == (TWO, TWO)
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    ftables = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]
+    rec_tbl = ftables["records"]
+    dec_tbl = ftables["declinable_forms"]
+    assert rec_tbl["rows"] == 1
+    assert dec_tbl["rows"] == 1
+    assert rec_tbl["deferred_file"]["reasons"] == {
+        DEFERRED_SPLIT_COLUMN_REASON: 1,
+        DEFERRED_SPLIT_VALUE_REASON: 1,
+    }
+    assert rec_tbl["deferred_file"]["by_columns"] == {
+        "etymology_templates.name,etymology_templates.args.1,"
+        "etymology_templates.args.2,etymology_templates.args.3,"
+        "etymology_links": 1,
+        "word": 1,
+    }
+    for col in (
+        "etymology_templates.name",
+        "etymology_templates.args.1",
+        "etymology_templates.args.2",
+        "etymology_templates.args.3",
+    ):
+        assert col not in dec_tbl["columns"]
+        assert col not in dec_tbl["json_columns"]
+    assert FILTERED_TEMPLATES_KEY not in dec_tbl
+    assert "etymology_templates" not in dec_tbl.get(DEDUPLICATED_LISTS_KEY, {})
+    assert "etymology_links" not in dec_tbl.get(DEDUPLICATED_LISTS_KEY, {})
+    assert not (
+        out / "kaikki_enwiktionary" / "declinable_forms_etymology_nodes.tsv"
+    ).exists()
+    assert not (
+        out / "kaikki_enwiktionary" / "declinable_forms_etymology_links.tsv"
+    ).exists()
+    raw = RawSource(
+        out, "kaikki_enwiktionary", summary["tables"]["kaikki_enwiktionary"]
+    )
+    assert [
+        json.loads(r.cells["word"]) for r in raw.records("declinable_forms")
+    ] == ["pisany"]
+    assert [json.loads(r.cells["word"]) for r in raw.records("records")] == [
+        "wolej"
+    ]
 
 
 def test_stage00b_kaikki_pl_stage1_round_trip(tmp_path: Path) -> None:

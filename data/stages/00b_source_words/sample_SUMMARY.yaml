@@ -2,7 +2,7 @@ stage: 00b_source_words
 stats:
   per_source:
     ccpl: 542336
-    kaikki_enwiktionary: 51069
+    kaikki_enwiktionary: 51061
     kaikki_plwiktionary: 88989
     morphynet: 58711
     nkjp1m: 1215875
@@ -14,15 +14,15 @@ stats:
     unisegments_metamorphosis: 195
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 18615491
+  total_records: 18615483
   deferred_per_source:
     ccpl: 249641
-    kaikki_enwiktionary: 149107
+    kaikki_enwiktionary: 149115
     kaikki_plwiktionary: 37826
     obserwatorium_uw: 1002
     plwordnet: 2462
     unisegments_metamorphosis: 5
-  total_deferred: 440043
+  total_deferred: 440051
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -59,7 +59,7 @@ tables:
     storage: git
     rows: 100
     bytes: 21305
-    sha256: 2663b216ef1fd7d2fcbea7f9cd229ba9116a50e416de40792707687f33a43909
+    sha256: d1565beb90572c1d34146a2422f0ed9fe83797ff888ca6c03dd3c3bdf7b83e57
     columns:
     - record_row
     - word
@@ -421,8 +421,8 @@ tables:
     path: kaikki_enwiktionary/sample_declinable_forms.tsv
     storage: git
     rows: 100
-    bytes: 41279
-    sha256: 3e84ee51f3bbf4af36394416bfe516a7b539e0e973fb08b0a0a7174184497e0f
+    bytes: 40996
+    sha256: 77d0a0d938d936c50f905c279002cfa815a064e09178c7919875771fb6da6f87
     columns:
     - word
     - pos
@@ -431,51 +431,16 @@ tables:
     - senses.id.hash
     - forms.form
     - forms.tags
-    - etymology_templates.name
-    - etymology_templates.args.1
-    - etymology_templates.args.2
-    - etymology_templates.args.3
     - sources
   kaikki_enwiktionary/sample_declinable_forms_categories.tsv:
     path: kaikki_enwiktionary/sample_declinable_forms_categories.tsv
     storage: git
-    rows: 14
-    bytes: 619
-    sha256: 3d76a57878d782c8b22564b35cf99991a334269b2d93737859803a2c14c6e1e5
+    rows: 13
+    bytes: 579
+    sha256: 8247e6b37c64a91ae69f0097d63bf9cc0b590075994162d8017e25a86ffe9324
     columns:
     - record_row
     - category
-    - sources
-  kaikki_enwiktionary/sample_declinable_forms_etymology_links.tsv:
-    path: kaikki_enwiktionary/sample_declinable_forms_etymology_links.tsv
-    storage: git
-    rows: 6
-    bytes: 543
-    sha256: 67bad7dce9b7a0fcd49e87ae8dc74d330bd8cb8ee3df2c69d9018b1ae8c8473c
-    columns:
-    - record_row
-    - link_index
-    - display
-    - target_page
-    - anchor
-    - sources
-  kaikki_enwiktionary/sample_declinable_forms_etymology_nodes.tsv:
-    path: kaikki_enwiktionary/sample_declinable_forms_etymology_nodes.tsv
-    storage: git
-    rows: 6
-    bytes: 544
-    sha256: fc3345a783cc6ccd228d5adf025060417d6b3c36d3d14f6d6c4e209889453c17
-    columns:
-    - record_row
-    - template_index
-    - template_name
-    - arg_index
-    - node_id
-    - parent_node_id
-    - relation
-    - lang
-    - term
-    - uncertain
     - sources
   kaikki_enwiktionary/sample_declinable_forms_forms_tags_schemas.tsv:
     path: kaikki_enwiktionary/sample_declinable_forms_forms_tags_schemas.tsv
@@ -492,7 +457,7 @@ tables:
     storage: git
     rows: 10
     bytes: 481
-    sha256: 187ba8154d1a42856318ce5fbbc1d01b5b0da974c07d3490f47d908ca639b22f
+    sha256: 418c48983154be69a635d024167f1255110a0cfa9f2ebf75e26ff11c29632ebd
     columns:
     - record_row
     - head_templates.args.2

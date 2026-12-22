@@ -74,6 +74,8 @@ MULTI_ELEMENT_REASON = "multi_element_list"
 SPARSE_COLUMN_REASON = "sparse_column"
 MISSING_REQUIRED_REASON = "missing_required_column"
 NON_CONSTANT_REASON = "non_constant_column"
+DEFERRED_SPLIT_VALUE_REASON = "deferred_split_value"
+DEFERRED_SPLIT_COLUMN_REASON = "deferred_split_column"
 AMBIGUOUS_MAPPED_REASON = "ambiguous_mapped_column"
 SELF_FORM_OF_REASON = "self_referential_form_of"
 SINGLETON_THRESHOLD = 0.01
@@ -399,6 +401,8 @@ class TableSplit:
     exact_values: tuple[tuple[str, str], ...] = ()
     constant_columns: tuple[tuple[str, str], ...] = ()
     column_order: tuple[str, ...] = ()
+    defer_values: tuple[tuple[str, str], ...] = ()
+    defer_non_null_columns: tuple[str, ...] = ()
 
     def matches(self, row: Mapping[str, str]) -> bool:
         """Return whether ``row`` belongs to this sub-table."""
@@ -438,10 +442,14 @@ TABLE_SPLITS: dict[str, tuple[TableSplit, ...]] = {
                 "senses.id",
                 "forms.form",
                 "forms.tags",
+            ),
+            defer_values=(("word", '"kopiący"'),),
+            defer_non_null_columns=(
                 "etymology_templates.name",
                 "etymology_templates.args.1",
                 "etymology_templates.args.2",
                 "etymology_templates.args.3",
+                "etymology_links",
             ),
         ),
     ),
@@ -856,6 +864,12 @@ def table_splits_for(
         const_cols = tuple(
             (col, val) for col, val in spec.constant_columns if col in present
         )
+        defer_vals = tuple(
+            (col, val) for col, val in spec.defer_values if col in present
+        )
+        defer_cols = tuple(
+            c for c in spec.defer_non_null_columns if c in present
+        )
         result.append(
             TableSplit(
                 spec.table_name,
@@ -864,6 +878,8 @@ def table_splits_for(
                 spec.exact_values,
                 const_cols,
                 spec.column_order,
+                defer_vals,
+                defer_cols,
             )
         )
     return tuple(result)

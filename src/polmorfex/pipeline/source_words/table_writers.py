@@ -139,6 +139,8 @@ from polmorfex.pipeline.singleton_lists import (
     DEDUPLICATED_ROWS_KEY,
     DEFER_METADATA_COLUMNS,
     DEFERRED_DIRNAME,
+    DEFERRED_SPLIT_COLUMN_REASON,
+    DEFERRED_SPLIT_VALUE_REASON,
     DERIVED_PREFIX_COLUMNS_KEY,
     DERIVED_TEMPLATE_COLUMNS_KEY,
     EMPTY_LIST_COLUMNS,
@@ -167,6 +169,7 @@ from polmorfex.pipeline.singleton_lists import (
     DerivedTemplateSpec,
     ShapeConstantSpec,
     TableSplit,
+    cell_has_non_null,
     collapse_uniform_row,
     compact_sense_index_cell,
     drop_columns,
@@ -570,6 +573,28 @@ class TableWriters:
             return ccpl_deferral_hit(processed, ccpl_context)
         return "", ()
 
+    def _split_deferral(
+        self, processed: dict[str, str], split: TableSplit
+    ) -> tuple[str, tuple[str, ...]]:
+        """Check split-level constants, deferred values, and columns."""
+        if bad_const := non_constant_hits(
+            processed, dict(split.constant_columns)
+        ):
+            return NON_CONSTANT_REASON, bad_const
+        if val_hits := tuple(
+            col
+            for col, val in split.defer_values
+            if processed.get(col, "") == val
+        ):
+            return DEFERRED_SPLIT_VALUE_REASON, val_hits
+        if col_hits := tuple(
+            col
+            for col in split.defer_non_null_columns
+            if cell_has_non_null(processed.get(col, ""))
+        ):
+            return DEFERRED_SPLIT_COLUMN_REASON, col_hits
+        return "", ()
+
     def _prepare_row(
         self,
         row: dict[str, str],
@@ -594,14 +619,7 @@ class TableWriters:
             processed, _ = clear_placeholders(processed, self.text_cleanup)
         matched_split = None if defer_cols else self._matching_split(processed)
         if matched_split is not None:
-            split_consts = dict(matched_split.constant_columns)
-            bad_const = non_constant_hits(processed, split_consts)
-            if bad_const:
-                processed, reason, defer_cols = (
-                    row,
-                    NON_CONSTANT_REASON,
-                    bad_const,
-                )
+            reason, defer_cols = self._split_deferral(processed, matched_split)
         if defer_cols:
             return row, reason, defer_cols
         if self.filtered_values or self.filtered_patterns:
@@ -628,7 +646,10 @@ class TableWriters:
         if col not in self.active_columns:
             return False
         if split := self.splits.get(part):
-            return col not in split.empty_columns
+            return (
+                col not in split.empty_columns
+                and col not in split.defer_non_null_columns
+            )
         return True
 
     def _companions_for(
@@ -703,6 +724,7 @@ class TableWriters:
                 self.active_columns,
                 (
                     *split.empty_columns,
+                    *split.defer_non_null_columns,
                     *comp_cols,
                     *const_cols,
                     *derived_cols,
@@ -723,7 +745,11 @@ class TableWriters:
     def _omitted_for(self, part: str) -> tuple[str, ...]:
         """Return all omitted columns for ``part``."""
         if split := self.splits.get(part):
-            return (*self.sparse, *split.empty_columns)
+            return (
+                *self.sparse,
+                *split.empty_columns,
+                *split.defer_non_null_columns,
+            )
         return self.sparse
 
     def _plwn_columns(self) -> list[str]:
@@ -1400,7 +1426,9 @@ class TableWriters:
             col for _, cols in self._companions_for(part) for col in cols
         }
         available = part_cols | comp_cols
-        if self.clean_etymology and "etymology_links" in self.active_columns:
+        if self.clean_etymology and self._part_has_col(
+            part, "etymology_links"
+        ):
             available.add("etymology_links")
         if self.forms_sense_index_rule and self._part_has_col(
             part, self.forms_sense_index_rule.target_column
@@ -2445,7 +2473,9 @@ class TableWriters:
             col for _, cols in self._companions_for(part) for col in cols
         }
         part_all_cols = part_cols_set | part_comp_cols
-        if self.clean_etymology and "etymology_links" in self.active_columns:
+        if self.clean_etymology and self._part_has_col(
+            part, "etymology_links"
+        ):
             part_all_cols.add("etymology_links")
         if self.forms_sense_index_rule and self._part_has_col(
             part, self.forms_sense_index_rule.target_column
