@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from polmorfex.core.io import dump_yaml, load_yaml
+from polmorfex.core.io import load_yaml
 from polmorfex.pipeline.ccpl_table import (
     TOKEN_ROWS,
     split_record,
@@ -28,32 +28,19 @@ from polmorfex.pipeline.word_extraction import (
     read_raw_records,
 )
 from tests.test_base_lemmas_and_relations import write_manifest
+from tests.test_helpers import (
+    NKJP_COLUMNS,
+    ccpl_record,
+    error_record,
+    extract,
+    sentence,
+    token,
+    write_ccpl,
+    write_nkjp,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-NKJP_COLUMNS = ["cposes", "lemmas", "nps", "poses", "tags", "tokens"]
-
-
-def token(text: str) -> dict[str, Any]:
-    """Return a CCPL token with the form ``text``."""
-    return {
-        "tag": "tok",
-        "text": "\n ",
-        "tail": "\n",
-        "children": [{"tag": "orth", "text": text}],
-    }
-
-
-def ccpl_record(children: list[dict[str, Any]]) -> dict[str, str]:
-    """Return a Stage 00a CCPL row of a sentence with ``children``."""
-    record = {"tag": "chunk", "attributes": {"id": "s1"}, "children": children}
-    return {"id": "s1", "record": json.dumps(record), "dataset": "ccpl"}
-
-
-def sentence(children: list[dict[str, Any]]) -> dict[str, str]:
-    """Return the cells of the sentence of CCPL ``children``."""
-    return split_record(ccpl_record(children))
 
 
 def test_ccpl_tokens_have_a_row_each_with_their_space_flag() -> None:
@@ -84,15 +71,6 @@ def test_a_sentence_without_tokens_has_no_row() -> None:
     """It has no cell of its own either, so nothing is lost."""
     assert TOKEN_ROWS.explode(sentence([]), 3) == []
     assert TOKEN_ROWS.explode(split_record(error_record()), 3) != []
-
-
-def error_record() -> dict[str, str]:
-    """Return a Stage 00a CCPL row of a document that did not parse."""
-    record = {
-        "parse_error": "mismatched tag",
-        "raw_xml": "<tok><orth>a</orth></tok>",
-    }
-    return {"id": "", "record": json.dumps(record), "dataset": "ccpl"}
 
 
 @pytest.mark.parametrize(
@@ -144,26 +122,6 @@ def test_the_summary_describes_the_rows() -> None:
     )
     assert described["token_rows"]["numbered"] is False
     assert TokenRows.from_summary({}) is None
-
-
-def write_nkjp(root: Path, sentences: list[dict[str, Any]]) -> None:
-    """Write a Stage 00a export of NKJP1M, one file."""
-    path = root / "nkjp1m" / "nkjp1m" / "records.jsonl"
-    path.parent.mkdir(parents=True)
-    path.write_text(
-        "".join(json.dumps(row) + "\n" for row in sentences),
-        encoding="utf-8",
-    )
-    columns = [*NKJP_COLUMNS, "split", "dataset"]
-    table = {
-        "path": path.relative_to(root).as_posix(),
-        "columns": columns,
-        "json_columns": NKJP_COLUMNS,
-    }
-    (root / "SUMMARY.yaml").write_text(
-        dump_yaml({"tables": {"nkjp1m": {"nkjp1m": {"records": table}}}}),
-        encoding="utf-8",
-    )
 
 
 def export_nkjp(tmp_path: Path) -> tuple[Path, dict[str, Any]]:
@@ -246,18 +204,6 @@ def test_the_reader_gives_a_record_for_each_row_of_tokens(
     assert [r.cells["nps"] for r in records] == ["false", "true", "false"]
 
 
-def extract(directory: Path, tables: dict[str, Any], tmp: Path) -> list[Any]:
-    """Return the rows of the word table of the NKJP1M export."""
-    scratch = tmp / "scratch"
-    scratch.mkdir()
-    table = extract_words(RawSource(directory, "nkjp1m", tables), scratch)
-    header, *lines = table.read_text(encoding="utf-8").splitlines()
-    return [
-        dict(zip(header.split("\t"), line.split("\t"), strict=True))
-        for line in lines
-    ]
-
-
 def test_words_of_nkjp1m_are_found_from_the_rows_of_tokens(
     tmp_path: Path,
 ) -> None:
@@ -306,34 +252,6 @@ def test_nkjp1m_unquoted_escaping_round_trip(tmp_path: Path) -> None:
     assert [r["poses"] for r in rows] == ['"interp"', '"xxx"', '"subst"']
     assert [r["cposes"] for r in rows] == ['"Punct"', '"X"', '"N"']
     assert [r["nps"] for r in rows] == ["false", "true", "false"]
-
-
-def write_ccpl(root: Path, records: list[dict[str, Any]]) -> None:
-    """Write a Stage 00a export of CCPL, one file."""
-    name = "ccpl.zip"
-    path = root / "ccpl" / name / "records.jsonl"
-    path.parent.mkdir(parents=True)
-    path.write_text(
-        "".join(json.dumps(row) + "\n" for row in records), encoding="utf-8"
-    )
-    columns = [
-        "member",
-        "layer",
-        "node_path",
-        "tag",
-        "id",
-        "record",
-        "dataset",
-    ]
-    table = {
-        "path": path.relative_to(root).as_posix(),
-        "columns": columns,
-        "json_columns": ["record"],
-    }
-    (root / "SUMMARY.yaml").write_text(
-        dump_yaml({"tables": {"ccpl": {name: {"records": table}}}}),
-        encoding="utf-8",
-    )
 
 
 def test_ccpl_words_are_found_from_the_rows_of_tokens(
