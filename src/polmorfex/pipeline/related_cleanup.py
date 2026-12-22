@@ -32,9 +32,20 @@ RELATED_COLLOCATIONS_COLUMNS: tuple[str, ...] = (
     "record_row",
     "text",
     "sense_index",
-    "tags",
 )
-RELATED_COLLOCATIONS_JSON_COLUMNS: tuple[str, ...] = ("text", "tags")
+RELATED_COLLOCATIONS_JSON_COLUMNS: tuple[str, ...] = ("text",)
+DEFERRED_RELATED_COLLOCATIONS_COLUMNS: tuple[str, ...] = (
+    "record_row",
+    "text",
+    "sense_index",
+    "tags",
+    "defer_reason",
+    "defer_columns",
+)
+DEFERRED_RELATED_COLLOCATIONS_JSON_COLUMNS: tuple[str, ...] = ("text", "tags")
+COLLOCATION_SENSE_INDEX_REASON = "unexpected_collocation_sense_index"
+COLLOCATION_TAGS_REASON = "collocation_tags"
+DEFERRED_COLLOCATION_TAG = '["no-singulative"]'
 RELATED_EQUAL_SENSE_MARKER = "="
 COLLOCATION_BULLET = "•"
 
@@ -66,13 +77,47 @@ class RelatedCollocationRow:
     tags_json: str
 
     def to_cells(self, record_row: int) -> tuple[str, ...]:
-        """Format this collocation row as a TSV tuple."""
+        """Format this active collocation row as a TSV tuple."""
+        return (
+            str(record_row),
+            json_text(self.text),
+            self.sense_index,
+        )
+
+    def to_deferred_cells(
+        self, record_row: int, reason: str, cols: tuple[str, ...]
+    ) -> tuple[str, ...]:
+        """Format this deferred collocation row with metadata."""
         return (
             str(record_row),
             json_text(self.text),
             self.sense_index,
             self.tags_json,
+            reason,
+            ",".join(cols),
         )
+
+
+def collocation_deferral(
+    item: RelatedCollocationRow,
+) -> tuple[str, tuple[str, ...]]:
+    """Return ``(reason, columns)`` when a collocation must defer."""
+    cols: list[str] = []
+    if item.sense_index == "1":
+        cols.append("sense_index")
+    if item.tags_json == DEFERRED_COLLOCATION_TAG:
+        cols.append("tags")
+    elif item.tags_json:
+        msg = f"Unexpected non-empty collocation tags: {item.tags_json!r}"
+        raise ValueError(msg)
+    if not cols:
+        return "", ()
+    reason = (
+        COLLOCATION_SENSE_INDEX_REASON
+        if "sense_index" in cols
+        else COLLOCATION_TAGS_REASON
+    )
+    return reason, tuple(cols)
 
 
 @dataclass(slots=True)

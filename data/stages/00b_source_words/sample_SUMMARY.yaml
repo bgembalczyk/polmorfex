@@ -288,6 +288,20 @@ tables:
     - dataset
     - defer_reason
     - defer_columns
+  deferred/kaikki_plwiktionary/sample_related_collocations.tsv:
+    path: deferred/kaikki_plwiktionary/sample_related_collocations.tsv
+    storage: git
+    rows: 2
+    bytes: 1198
+    sha256: b0a935e94bcbe2df327cf78187d2a9909a4e3c8f16c74b0340d632a6d996aff5
+    columns:
+    - record_row
+    - text
+    - sense_index
+    - tags
+    - defer_reason
+    - defer_columns
+    - sources
   deferred/obserwatorium_uw/sample_records.tsv:
     path: deferred/obserwatorium_uw/sample_records.tsv
     storage: git
@@ -708,13 +722,12 @@ tables:
     path: kaikki_plwiktionary/sample_related_collocations.tsv
     storage: git
     rows: 100
-    bytes: 56770
-    sha256: d575593e5f09fd49d6b7a2d7a92c201022bbff9490c538987b12a473a3553214
+    bytes: 56665
+    sha256: d37046172d4167a502f7859e2b985016ae3e047e17da1ca5ca60b36e42124f0c
     columns:
     - record_row
     - text
     - sense_index
-    - tags
     - sources
   kaikki_plwiktionary/sample_related_tags_schemas.tsv:
     path: kaikki_plwiktionary/sample_related_tags_schemas.tsv

@@ -37,7 +37,15 @@ from polmorfex.pipeline.pl_cleanup import (
     PL_ETYMOLOGY_KEY,
     PL_FORMS_CLEANUP_KEY,
 )
-from polmorfex.pipeline.related_cleanup import RELATED_KEY
+from polmorfex.pipeline.related_cleanup import (
+    COLLOCATION_SENSE_INDEX_REASON,
+    COLLOCATION_TAGS_REASON,
+    DEFERRED_RELATED_COLLOCATIONS_COLUMNS,
+    RELATED_COLLOCATIONS_COLUMNS,
+    RELATED_KEY,
+    RelatedCollocationRow,
+    collocation_deferral,
+)
 from polmorfex.pipeline.singleton_lists import (
     AMBIGUOUS_MAPPED_REASON,
     COMPACT_SENSE_INDEX_KEY,
@@ -6204,6 +6212,35 @@ def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
             "senses": [{"glosses": ["imię męskie"], "sense_index": "1.1"}],
             "dataset": "kaikki_plwiktionary",
         },
+        {
+            "word": "Bielce",
+            "pos": "name",
+            "pos_title": "nazwa własna",
+            "related": [
+                {"word": "bielczanin"},
+                {
+                    "word": "Bielce • w Bielcach",
+                    "sense_index": "1.1",
+                    "tags": ["no-singulative"],
+                },
+            ],
+            "senses": [{"glosses": ["miasto"], "sense_index": "1.1"}],
+            "dataset": "kaikki_plwiktionary",
+        },
+        {
+            "word": "Felikula",
+            "pos": "name",
+            "pos_title": "nazwa własna",
+            "related": [
+                {"word": "Felikulanka"},
+                {
+                    "word": "święta Felikula • dzień Felikuli",
+                    "sense_index": "1",
+                },
+            ],
+            "senses": [{"glosses": ["imię żeńskie"], "sense_index": "1.1"}],
+            "dataset": "kaikki_plwiktionary",
+        },
     ]
     write_raw_jsonl(
         tmp_path / "raw",
@@ -6226,15 +6263,54 @@ def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
     for col in ("related.word", "related.sense_index", "related.tags"):
         assert col not in pl_tbl["columns"]
     rel_meta = pl_tbl[RELATED_KEY]
-    expected_clean = 5
+    expected_clean = 7
     assert rel_meta["rows"] == expected_clean
-    assert rel_meta["collocations_file"]["items"] == TWO
-    assert rel_meta["collocations_file"]["affected_rows"] == TWO
+    colloc_meta = rel_meta["collocations_file"]
+    assert colloc_meta["items"] == TWO
+    assert colloc_meta["affected_rows"] == TWO
+    assert colloc_meta["columns"] == list(RELATED_COLLOCATIONS_COLUMNS)
+    assert colloc_meta["json_columns"] == ["text"]
+    def_meta = colloc_meta["deferred_file"]
+    assert def_meta["path"] == (
+        "deferred/kaikki_plwiktionary/related_collocations.tsv"
+    )
+    assert def_meta["rows"] == TWO
+    assert def_meta["columns"] == list(DEFERRED_RELATED_COLLOCATIONS_COLUMNS)
+    assert def_meta["json_columns"] == ["text", "tags"]
+    assert def_meta["reasons"] == {
+        COLLOCATION_SENSE_INDEX_REASON: 1,
+        COLLOCATION_TAGS_REASON: 1,
+    }
+    assert def_meta["by_columns"] == {"sense_index": 1, "tags": 1}
     assert rel_meta["kept_notes"] == {
         "zob_prefix": 1,
         "por_prefix": 0,
         "self_references": 1,
     }
+    colloc_lines = (
+        (out / "kaikki_plwiktionary" / "related_collocations.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    assert colloc_lines[0].split("\t") == ["record_row", "text", "sense_index"]
+    assert len(colloc_lines) == 1 + TWO
+    def_lines = (
+        (out / "deferred" / "kaikki_plwiktionary" / "related_collocations.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    assert def_lines[0].split("\t") == list(
+        DEFERRED_RELATED_COLLOCATIONS_COLUMNS
+    )
+    assert len(def_lines) == 1 + TWO
+    assert def_lines[1].startswith('3\t"Bielce • w Bielcach"\t1.1\t')
+    assert def_lines[1].endswith(f"\t{COLLOCATION_TAGS_REASON}\ttags")
+    assert def_lines[2].startswith(
+        '4\t"święta Felikula • dzień Felikuli"\t1\t'
+    )
+    assert def_lines[2].endswith(
+        f"\t{COLLOCATION_SENSE_INDEX_REASON}\tsense_index"
+    )
     read_back = list(
         RawSource(
             out,
@@ -6250,6 +6326,18 @@ def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
         {"word": "Piotr"},
     ]
     assert read_back[1].cells["related"] == ""
+    assert json.loads(read_back[2].cells["related"]) == [
+        {"word": "bielczanin"}
+    ]
+    assert json.loads(read_back[3].cells["related"]) == [
+        {"word": "Felikulanka"}
+    ]
+    with pytest.raises(ValueError, match="Unexpected non-empty collocation"):
+        collocation_deferral(
+            RelatedCollocationRow(
+                text="x • y", sense_index="1.1", tags_json='["other"]'
+            )
+        )
 
 
 def test_stage00b_kaikki_pl_stage4_round_trip(tmp_path: Path) -> None:
