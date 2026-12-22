@@ -1181,7 +1181,13 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
         [
             {
                 "headword": "kot",
-                "fields": [{"label": "Odsyłacze", "text": "x", "html": "x"}],
+                "fields": [
+                    {
+                        "label": "Informacja o pochodzeniu jednostki",
+                        "text": "x",
+                        "html": "x",
+                    }
+                ],
                 "dataset": "obserwatorium_uw",
             },
             {
@@ -3265,7 +3271,13 @@ def test_stage00b_uw_deduplicates_rows_and_drops_constant_dataset(
     write_manifest(sources, "obserwatorium_uw")
     dup_rec: dict[str, Any] = {
         "headword": "uwu",
-        "fields": [{"label": "Odsyłacze", "text": "x", "html": "<p>x</p>"}],
+        "fields": [
+            {
+                "label": "Informacja o pochodzeniu jednostki",
+                "text": "x",
+                "html": "<p>x</p>",
+            }
+        ],
         "senses": [],
         "tags": [{"label": "Wykrzyknik"}],
         "dataset": "obserwatorium_uw",
@@ -3276,7 +3288,11 @@ def test_stage00b_uw_deduplicates_rows_and_drops_constant_dataset(
         {
             "headword": "szkiełkowiczka",
             "fields": [
-                {"label": "Odsyłacze", "text": "a", "html": "<p>a</p>"}
+                {
+                    "label": "Informacja o pochodzeniu jednostki",
+                    "text": "a",
+                    "html": "<p>a</p>",
+                }
             ],
             "senses": [],
             "tags": [{"label": "Rzeczownik"}],
@@ -3285,7 +3301,11 @@ def test_stage00b_uw_deduplicates_rows_and_drops_constant_dataset(
         {
             "headword": "szkiełkowiczka",
             "fields": [
-                {"label": "Odsyłacze", "text": "b", "html": "<p>b</p>"}
+                {
+                    "label": "Informacja o pochodzeniu jednostki",
+                    "text": "b",
+                    "html": "<p>b</p>",
+                }
             ],
             "senses": [],
             "tags": [{"label": "Rzeczownik"}],
@@ -3337,7 +3357,13 @@ def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
     """Unwrap UW senses, spread labels, defer multi-sense and <10%."""
     sources = tmp_path / "sources"
     write_manifest(sources, "obserwatorium_uw")
-    std_field = [{"label": "Odsyłacze", "text": "x", "html": "<p>x</p>"}]
+    std_field = [
+        {
+            "label": "Informacja o pochodzeniu jednostki",
+            "text": "x",
+            "html": "<p>x</p>",
+        }
+    ]
     records: list[dict[str, Any]] = [
         {
             "headword": "uwu",
@@ -3494,7 +3520,7 @@ def test_stage00b_uw_splits_html_into_companion_table(
             "headword": "szkiełkowiczka",
             "fields": [
                 {
-                    "label": "Odsyłacze",
+                    "label": "Informacja o pochodzeniu jednostki",
                     "text": "zob. ekran",
                     "html": '<p>zob. <a href="/h/ekran">ekran</a></p>',
                 }
@@ -3528,8 +3554,11 @@ def test_stage00b_uw_splits_html_into_companion_table(
 
     html_meta = table[COMPANION_TABLES_KEY]["html_fields"]
     assert html_meta["path"] == "obserwatorium_uw/html_fields.tsv"
-    assert html_meta["rows"] == TWO
+    expected_html_rows = 3
+    assert html_meta["rows"] == expected_html_rows
     assert html_meta["key_column"] == "record_row"
+    assert html_meta["long_field_column"] == "field"
+    assert html_meta["long_format_column"] == "html"
     assert "fields.Odsyłacze.html" in html_meta["value_columns"]
     assert "senses.fields.Definicja.html" in html_meta["value_columns"]
 
@@ -3539,15 +3568,19 @@ def test_stage00b_uw_splits_html_into_companion_table(
         .splitlines()
     )
     html_hdr = html_lines[0].split("\t")
+    assert html_hdr == ["record_row", "field", "html"]
     html_rows = [
         dict(zip(html_hdr, ln.split("\t"), strict=True))
         for ln in html_lines[1:]
     ]
-    assert [r["record_row"] for r in html_rows] == ["1", "2"]
-    assert "/h/szklo" in html_rows[0]["fields.Odsyłacze.html"]
-    assert "<em>pierwsze</em>" in html_rows[0]["senses.fields.Definicja.html"]
-    assert "/h/ekran" in html_rows[1]["fields.Odsyłacze.html"]
-    assert html_rows[1]["senses.fields.Definicja.html"] == ""
+    assert [(r["record_row"], r["field"]) for r in html_rows] == [
+        ("1", "fields.Odsyłacze.html"),
+        ("1", "senses.fields.Definicja.html"),
+        ("2", "fields.Informacja o pochodzeniu jednostki.html"),
+    ]
+    assert "/h/szklo" in html_rows[0]["html"]
+    assert "<em>pierwsze</em>" in html_rows[1]["html"]
+    assert "/h/ekran" in html_rows[2]["html"]
 
     # Stage 00c stream-joins HTML back onto both homograph records.
     read_back = list(
@@ -3569,7 +3602,13 @@ def test_stage00b_uw_normalizes_tags_label_dictionary(
     """Encode UW ``tags.label`` elements via ``tags_labels.tsv``."""
     sources = tmp_path / "sources"
     write_manifest(sources, "obserwatorium_uw")
-    std_field = [{"label": "Odsyłacze", "text": "x", "html": "<p>x</p>"}]
+    std_field = [
+        {
+            "label": "Informacja o pochodzeniu jednostki",
+            "text": "x",
+            "html": "<p>x</p>",
+        }
+    ]
     records: list[dict[str, Any]] = [
         {
             "headword": "kot",
@@ -3615,6 +3654,7 @@ def test_stage00b_uw_normalizes_tags_label_dictionary(
     assert dict_meta["key_column"] == "label_id"
     assert dict_meta["value_column"] == "label"
     assert dict_meta["element_wise"] is True
+    assert dict_meta["sorted"] is True
     assert "tags.label" in table["json_columns"]
 
     lines = (
@@ -3624,7 +3664,7 @@ def test_stage00b_uw_normalizes_tags_label_dictionary(
     )
     hdr = lines[0].split("\t")
     rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
-    assert [r["tags.label"] for r in rows] == ["[1,2]", "[2,1,3]"]
+    assert [r["tags.label"] for r in rows] == ["[1,2]", "[1,2,3]"]
 
     dict_lines = (
         (out / "obserwatorium_uw" / "tags_labels.tsv")
@@ -3638,7 +3678,7 @@ def test_stage00b_uw_normalizes_tags_label_dictionary(
         '3\t"Język potoczny"',
     ]
 
-    # Stage 00c restores exact label lists in original order.
+    # Stage 00c restores sorted label lists.
     read_back = list(
         RawSource(
             out,
@@ -3646,8 +3686,127 @@ def test_stage00b_uw_normalizes_tags_label_dictionary(
             summary["tables"]["obserwatorium_uw"],
         ).records("records")
     )
-    for rec, expected in zip(read_back, records, strict=True):
-        assert json.loads(rec.cells["tags"]) == expected["tags"]
+    expected_tags = [
+        [{"label": "Rzeczownik"}, {"label": "Derywat prosty"}],
+        [
+            {"label": "Rzeczownik"},
+            {"label": "Derywat prosty"},
+            {"label": "Język potoczny"},
+        ],
+    ]
+    for rec, expected in zip(read_back, expected_tags, strict=True):
+        assert json.loads(rec.cells["tags"]) == expected
+
+
+def test_stage00b_uw_redirects_and_noise_cleanup(tmp_path: Path) -> None:
+    """Split UW redirects, share tags dictionary, and strip noise."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "obserwatorium_uw")
+    records: list[dict[str, Any]] = [
+        {
+            "headword": "odsyłacz",
+            "fields": [
+                {
+                    "label": "Odsyłacze",
+                    "text": "zob. cel\u200b",
+                    "html": "<p>zob.\r\ncel\xad</p>",
+                }
+            ],
+            "senses": [],
+            "tags": [{"label": "Odsyłacz"}, {"label": "Rzeczownik"}],
+            "dataset": "obserwatorium_uw",
+        },
+        {
+            "headword": "prolifer",
+            "fields": [
+                {
+                    "label": "Hasło opublikowane",
+                    "text": "2026",
+                    "html": "",
+                }
+            ],
+            "senses": [],
+            "tags": [{"label": "Rzeczownik"}],
+            "dataset": "obserwatorium_uw",
+        },
+        {
+            "headword": "hasło",
+            "fields": [
+                {
+                    "label": "Hasło opublikowane",
+                    "text": "2026",
+                    "html": "",
+                }
+            ],
+            "senses": [
+                {
+                    "fields": [
+                        {
+                            "label": "Definicja",
+                            "text": "znaczenie\ufeff",
+                            "html": "<p>znaczenie\rkoniec</p>",
+                        }
+                    ],
+                    "tags": [],
+                }
+            ],
+            "tags": [{"label": "Rzeczownik"}, {"label": "Odsyłacz"}],
+            "dataset": "obserwatorium_uw",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "obserwatorium_uw",
+        "uw.jsonl",
+        records,
+        json_columns=["headword", "fields", "senses", "tags"],
+    )
+    out = tmp_path / "00b"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("obserwatorium_uw",),
+        )
+    )
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    tables = summary["tables"]["obserwatorium_uw"]["uw.jsonl"]
+    assert tables["records"]["rows"] == TWO
+    assert tables["redirects"]["rows"] == 1
+    assert tables["redirects"]["columns"] == [
+        "headword",
+        "fields.Odsyłacze.text",
+        "fields.Informacje dodatkowe.text",
+        "tags.label",
+    ]
+    raw = RawSource(
+        out, "obserwatorium_uw", summary["tables"]["obserwatorium_uw"]
+    )
+    rec_back = list(raw.records("records"))
+    red_back = list(raw.records("redirects"))
+    assert [json.loads(r.cells["headword"]) for r in rec_back] == [
+        "prolifer",
+        "hasło",
+    ]
+    assert rec_back[0].cells["fields"] == ""
+    assert json.loads(rec_back[1].cells["senses"])[0]["fields"][0] == {
+        "label": "Definicja",
+        "text": "znaczenie",
+        "html": "<p>znaczenie\nkoniec</p>",
+    }
+    assert json.loads(red_back[0].cells["fields"]) == [
+        {"label": "Odsyłacze", "text": "zob. cel", "html": "<p>zob.\ncel</p>"}
+    ]
+    assert json.loads(red_back[0].cells["senses"]) == []
+    assert json.loads(red_back[0].cells["tags"]) == [
+        {"label": "Odsyłacz"},
+        {"label": "Rzeczownik"},
+    ]
+    assert json.loads(rec_back[1].cells["tags"]) == [
+        {"label": "Odsyłacz"},
+        {"label": "Rzeczownik"},
+    ]
 
 
 def test_stage00b_wiktionary_affixes_cleanup_and_split(

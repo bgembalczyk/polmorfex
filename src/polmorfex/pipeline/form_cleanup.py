@@ -106,6 +106,8 @@ class DictionaryColumnSpec:
     key_column: str = "schema_id"
     value_column: str = ""
     element_wise: bool = False
+    sort_element_ids: bool = False
+    share_with_splits: bool = False
     table_part: str = ""
     implicit_tag: str = ""
     sorted_list: bool = False
@@ -173,6 +175,8 @@ DICTIONARY_COLUMNS: dict[str, tuple[DictionaryColumnSpec, ...]] = {
             key_column="label_id",
             value_column="label",
             element_wise=True,
+            sort_element_ids=True,
+            share_with_splits=True,
         ),
     ),
 }
@@ -312,6 +316,7 @@ class CompanionTableSpec:
     context_columns: tuple[str, ...] = ()
     default_value: str = ""
     always_record: bool = False
+    long_field_column: str = ""
     long_format_column: str = ""
 
 
@@ -358,7 +363,15 @@ COMPANION_TABLES: dict[str, tuple[CompanionTableSpec, ...]] = {
         CompanionTableSpec(
             table_name="html_fields",
             column_suffix=".html",
-            context_columns=("headword",),
+            long_field_column="field",
+            long_format_column="html",
+        ),
+        CompanionTableSpec(
+            table_name="redirects_html_fields",
+            column_suffix=".html",
+            table_part="redirects",
+            long_field_column="field",
+            long_format_column="html",
         ),
     ),
 }
@@ -427,6 +440,27 @@ def _iter_long_companion_file(
         yield current_row, {val_col: json_text(items)}
 
 
+def _iter_long_field_companion_file(
+    path: Path, key_col: str, field_col: str, val_col: str
+) -> Iterator[tuple[int, dict[str, str]]]:
+    """Stream grouped ``(row_num, {field_name: raw_val})`` entries."""
+    current_row: int | None = None
+    mapping: dict[str, str] = {}
+    for batch in read_tsv_batches_arrow(path, [key_col, field_col, val_col]):
+        keys = cast("list[str]", batch.column(key_col).to_pylist())
+        fields = cast("list[str]", batch.column(field_col).to_pylist())
+        vals = cast("list[str]", batch.column(val_col).to_pylist())
+        for key_s, field_s, val_s in zip(keys, fields, vals, strict=True):
+            row_num = int(key_s)
+            if current_row is not None and row_num != current_row:
+                yield current_row, mapping
+                mapping = {}
+            current_row = row_num
+            mapping[field_s] = val_s
+    if current_row is not None:
+        yield current_row, mapping
+
+
 def _load_keyed_companion(
     path: Path,
     key_col: str,
@@ -482,7 +516,12 @@ class CompanionMerger:
                         table_path, table_rel, str(rel_path)
                     )
                     long_col = str(meta.get("long_format_column", ""))
-                    if long_col and len(val_cols) == 1:
+                    field_col = str(meta.get("long_field_column", ""))
+                    if long_col and field_col:
+                        stream = _iter_long_field_companion_file(
+                            comp_path, key_col, field_col, long_col
+                        )
+                    elif long_col and len(val_cols) == 1:
                         stream = _iter_long_companion_file(
                             comp_path, key_col, long_col, val_cols[0]
                         )
@@ -522,6 +561,8 @@ class CompanionMerger:
         ):
             if head is not None and head[0] == row_num:
                 cells.update(head[1])
+                for col in val_cols:
+                    cells.setdefault(col, default_val)
                 self._streams[idx] = (
                     val_cols,
                     default_val,

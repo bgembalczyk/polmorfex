@@ -1,8 +1,11 @@
 """Reusable Stage 00b plain-text and placeholder cleanup rules."""
 
+import json
 import re
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
+
+from polmorfex.pipeline.singleton_lists import json_text
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -11,6 +14,7 @@ EMPTY_PLACEHOLDERS_KEY = "empty_placeholders"
 TEXT_CLEANUP_KEY = "text_cleanup"
 
 _LEADING_ELLIPSIS_RE = re.compile(r"^…\s*")
+_ZERO_WIDTH_RE = re.compile(r"[\u200b\ufeff\xad]")
 _WIKTIONARY_PLACEHOLDER_COLS: tuple[str, ...] = (
     "variants",
     "meaning_en",
@@ -28,10 +32,16 @@ class TextCleanupSpec:
     placeholder: str = ""
     placeholder_columns: tuple[str, ...] = ()
     leading_ellipsis_columns: tuple[str, ...] = ()
+    strip_zero_width: bool = False
+    normalize_newlines: bool = False
     noted_prefixes: tuple[tuple[str, str, str], ...] = ()
 
 
 TEXT_CLEANUP_SPECS: dict[str, TextCleanupSpec] = {
+    "obserwatorium_uw": TextCleanupSpec(
+        strip_zero_width=True,
+        normalize_newlines=True,
+    ),
     "wiktionary_prefixes": TextCleanupSpec(
         placeholder="-",
         placeholder_columns=_WIKTIONARY_PLACEHOLDER_COLS,
@@ -52,12 +62,16 @@ class TextCleanupStats:
 
     placeholders_cleared: int = 0
     leading_ellipsis_stripped: int = 0
+    zero_width_cleaned_cells: int = 0
+    newlines_normalized_cells: int = 0
     noted_prefixes: dict[str, int] = field(default_factory=dict)
 
     def merge(self, other: TextCleanupStats) -> None:
         """Add counters from ``other`` into ``self``."""
         self.placeholders_cleared += other.placeholders_cleared
         self.leading_ellipsis_stripped += other.leading_ellipsis_stripped
+        self.zero_width_cleaned_cells += other.zero_width_cleaned_cells
+        self.newlines_normalized_cells += other.newlines_normalized_cells
         for key, count in other.noted_prefixes.items():
             self.noted_prefixes[key] = self.noted_prefixes.get(key, 0) + count
 
@@ -78,6 +92,10 @@ class TextCleanupStats:
         entry: dict[str, Any] = {}
         if self.leading_ellipsis_stripped:
             entry["leading_ellipsis_stripped"] = self.leading_ellipsis_stripped
+        if self.zero_width_cleaned_cells:
+            entry["zero_width_cleaned_cells"] = self.zero_width_cleaned_cells
+        if self.newlines_normalized_cells:
+            entry["newlines_normalized_cells"] = self.newlines_normalized_cells
         if self.noted_prefixes:
             entry["kept_notes"] = dict(sorted(self.noted_prefixes.items()))
         if entry:
@@ -99,10 +117,81 @@ def clear_placeholders(
     return updated, cleared
 
 
+def _clean_json_strings(
+    value: object, *, strip_zw: bool, norm_nl: bool
+) -> tuple[object, bool, bool]:
+    """Recursively clean strings inside a decoded JSON value."""
+    if isinstance(value, str):
+        updated = value
+        zw_changed = False
+        nl_changed = False
+        if strip_zw:
+            cleaned = _ZERO_WIDTH_RE.sub("", updated)
+            if cleaned != updated:
+                updated = cleaned
+                zw_changed = True
+        if norm_nl and "\r" in updated:
+            updated = updated.replace("\r\n", "\n").replace("\r", "\n")
+            nl_changed = True
+        return updated, zw_changed, nl_changed
+    if isinstance(value, list):
+        items: list[object] = []
+        any_zw = False
+        any_nl = False
+        for item in value:
+            c_item, zw_c, nl_c = _clean_json_strings(
+                item, strip_zw=strip_zw, norm_nl=norm_nl
+            )
+            items.append(c_item)
+            any_zw |= zw_c
+            any_nl |= nl_c
+        return items, any_zw, any_nl
+    if isinstance(value, dict):
+        out: dict[str, object] = {}
+        any_zw = False
+        any_nl = False
+        for key, item in value.items():
+            c_item, zw_c, nl_c = _clean_json_strings(
+                item, strip_zw=strip_zw, norm_nl=norm_nl
+            )
+            out[key] = c_item
+            any_zw |= zw_c
+            any_nl |= nl_c
+        return out, any_zw, any_nl
+    return value, False, False
+
+
+def _apply_char_cleanup(
+    updated: dict[str, str],
+    spec: TextCleanupSpec,
+    part_cols: set[str],
+    jcols: set[str],
+    stats: TextCleanupStats,
+) -> None:
+    """Strip zero-width chars and normalize newlines in ``updated``."""
+    for col in part_cols:
+        val = updated.get(col, "")
+        if not val:
+            continue
+        is_json = col in jcols or val.startswith(('"', "[", "{"))
+        target: object = json.loads(val) if is_json else val
+        cleaned, zw_c, nl_c = _clean_json_strings(
+            target,
+            strip_zw=spec.strip_zero_width,
+            norm_nl=spec.normalize_newlines,
+        )
+        if zw_c or nl_c:
+            updated[col] = json_text(cleaned) if is_json else str(cleaned)
+            stats.zero_width_cleaned_cells += int(zw_c)
+            stats.newlines_normalized_cells += int(nl_c)
+
+
 def clean_text_row(
     row: Mapping[str, str],
     spec: TextCleanupSpec | None,
     part_cols: set[str],
+    *,
+    json_cols: set[str] | None = None,
 ) -> tuple[dict[str, str], TextCleanupStats]:
     """Apply plain-text normalization rules to active ``row`` cells."""
     stats = TextCleanupStats()
@@ -116,6 +205,10 @@ def clean_text_row(
         if val.startswith("…"):
             updated[col] = _LEADING_ELLIPSIS_RE.sub("", val, count=1)
             stats.leading_ellipsis_stripped += 1
+    if spec.strip_zero_width or spec.normalize_newlines:
+        _apply_char_cleanup(
+            updated, spec, part_cols, json_cols or set(), stats
+        )
     for col, prefix, note_key in spec.noted_prefixes:
         if col not in part_cols:
             continue

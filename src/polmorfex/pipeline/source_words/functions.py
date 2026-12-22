@@ -393,6 +393,8 @@ def dictionary_summary(
     entry["value_column"] = val_col
     if spec.element_wise:
         entry["element_wise"] = True
+    if spec.sort_element_ids:
+        entry["sorted"] = True
     if spec.implicit_tag:
         entry["implicit_tag"] = spec.implicit_tag
     if spec.sorted_list:
@@ -414,7 +416,14 @@ def companion_summary(
     splits = split_ids or {}
     if writer is not None:
         entry = writer.summary(root)
-        if spec.long_format_column:
+        if spec.long_field_column and spec.long_format_column:
+            raw_cols = [
+                spec.key_column,
+                spec.long_field_column,
+                spec.long_format_column,
+            ]
+            raw_json = [spec.long_format_column]
+        elif spec.long_format_column:
             raw_cols = [spec.key_column, spec.long_format_column]
             raw_json = [
                 *(
@@ -445,6 +454,8 @@ def companion_summary(
             entry[SPLIT_ID_COLUMNS_KEY] = comp_split
     entry["key_column"] = spec.key_column
     entry["value_columns"] = list(value_columns)
+    if spec.long_field_column:
+        entry["long_field_column"] = spec.long_field_column
     if spec.long_format_column:
         entry["long_format_column"] = spec.long_format_column
     if spec.default_value:
@@ -701,7 +712,9 @@ class TableWriters:
         """Return dictionary specs applicable to ``part``."""
         if part in self.splits:
             return tuple(
-                s for s in self.dictionary_specs if s.table_part == part
+                s
+                for s in self.dictionary_specs
+                if s.table_part == part or s.share_with_splits
             )
         return tuple(s for s in self.dictionary_specs if not s.table_part)
 
@@ -998,7 +1011,17 @@ class TableWriters:
         """Run configured text cleanup and accumulate stats."""
         if self.text_cleanup is None:
             return row
-        updated, text_stats = clean_text_row(row, self.text_cleanup, part_cols)
+        comp_cols = {
+            col
+            for _, cols in self._companions_for(active_part)
+            for col in cols
+        }
+        updated, text_stats = clean_text_row(
+            row,
+            self.text_cleanup,
+            part_cols | comp_cols,
+            json_cols=set(self.json_columns),
+        )
         self.text_cleanup_stats.setdefault(
             active_part, TextCleanupStats()
         ).merge(text_stats)
@@ -1050,6 +1073,14 @@ class TableWriters:
             ):
                 continue
             wkey = (part, spec.table_name)
+            if spec.long_field_column and spec.long_format_column:
+                self._write_long_field_companion(
+                    stack,
+                    (part, active_target, spec, val_cols),
+                    (record_row, processed),
+                    sampling,
+                )
+                continue
             if spec.long_format_column:
                 val_col = val_cols[0]
                 raw_items = processed.get(val_col, "")
@@ -1106,6 +1137,49 @@ class TableWriters:
             writer.write_public(
                 values,
                 self._public_row(writer, values),
+                sampled=sampled,
+                key=key,
+            )
+
+    def _write_long_field_companion(
+        self,
+        stack: ExitStack,
+        config: tuple[str, Path, CompanionTableSpec, tuple[str, ...]],
+        record: tuple[int, dict[str, str]],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Write non-empty cells as ``(key, field, value)`` rows."""
+        part, active_target, spec, val_cols = config
+        record_row, processed = record
+        sampled, key = sampling
+        wkey = (part, spec.table_name)
+        empty_vals = {"", spec.default_value}
+        row_key = (
+            str(record_row)
+            if spec.key_column in ROW_KEY_COLUMNS
+            else processed.get(spec.key_column, "")
+        )
+        comp_cols = [
+            spec.key_column,
+            spec.long_field_column,
+            spec.long_format_column,
+        ]
+        for col in val_cols:
+            cell = processed.get(col, "")
+            if cell in empty_vals:
+                continue
+            if wkey not in self.companion_writers:
+                target = active_target.with_name(
+                    f"{spec.table_name}{TSV_SUFFIX}"
+                )
+                self.companion_writers[wkey] = open_writer(
+                    stack, target, comp_cols
+                )
+            writer = self.companion_writers[wkey]
+            triple = (row_key, col, cell)
+            writer.write_public(
+                triple,
+                self._public_row(writer, triple),
                 sampled=sampled,
                 key=key,
             )
@@ -1315,6 +1389,14 @@ class TableWriters:
             self.dedup_affected[key] = self.dedup_affected.get(key, 0) + 1
         return updated
 
+    def _dict_key(
+        self, part: str, spec: DictionaryColumnSpec
+    ) -> tuple[str, str]:
+        """Return writer/ID map key for ``spec`` in ``part``."""
+        if spec.share_with_splits:
+            return ("", spec.column)
+        return (part, spec.column)
+
     def _intern_dict_value(
         self,
         stack: ExitStack,
@@ -1324,7 +1406,7 @@ class TableWriters:
     ) -> str:
         """Return or assign a deterministic ID for ``encoded_val``."""
         part, active_target = location
-        key = (part, spec.column)
+        key = self._dict_key(part, spec)
         mapping = self.dict_ids.setdefault(key, {})
         item_id = mapping.get(encoded_val)
         if item_id is not None:
@@ -1375,6 +1457,8 @@ class TableWriters:
                     )
                     for item in items
                 ]
+                if spec.sort_element_ids:
+                    ids.sort()
                 updated[spec.column] = json_text(ids)
             else:
                 encoded = val
@@ -1833,7 +1917,7 @@ class TableWriters:
             spec.column
             for spec in self._dict_specs_for(part)
             if not spec.element_wise
-            and (part, spec.column) in self.dict_writers
+            and self._dict_key(part, spec) in self.dict_writers
         )
         companion_cols = tuple(
             col for _, cols in self._companions_for(part) for col in cols
@@ -2298,10 +2382,12 @@ class TableWriters:
             summary[DEDUPLICATED_LISTS_KEY] = part_dedup
         part_dicts = {
             spec.column: dictionary_summary(
-                self.root, self.dict_writers[(part, spec.column)], spec
+                self.root,
+                self.dict_writers[self._dict_key(part, spec)],
+                spec,
             )
             for spec in self._dict_specs_for(part)
-            if (part, spec.column) in self.dict_writers
+            if self._dict_key(part, spec) in self.dict_writers
         }
         if part_dicts:
             summary[DICTIONARY_COLUMNS_KEY] = part_dicts

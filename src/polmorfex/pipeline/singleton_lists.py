@@ -400,6 +400,28 @@ TABLE_SPLITS: dict[str, tuple[TableSplit, ...]] = {
             ),
         ),
     ),
+    "obserwatorium_uw": (
+        TableSplit(
+            table_name="redirects",
+            required_column="fields.Odsyłacze.text",
+            empty_columns=(
+                "fields.Informacja o pochodzeniu jednostki.text",
+                "fields.Informacje pozajęzykowe.text",
+                "fields.Informacja o rodzimości/obcości jednostki.text",
+                "fields.Informacja słowotwórcza.text",
+                "senses.fields.Definicja.text",
+                "senses.fields.Przykłady użycia.text",
+                "senses.fields.Odsyłacze.text",
+                "senses.fields.Warianty.text",
+            ),
+            column_order=(
+                "headword",
+                "fields.Odsyłacze.text",
+                "fields.Informacje dodatkowe.text",
+                "tags.label",
+            ),
+        ),
+    ),
     "wiktionary_suffixes": (
         TableSplit(
             table_name="suffix_forms",
