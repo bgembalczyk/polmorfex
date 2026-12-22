@@ -211,6 +211,13 @@ from polmorfex.pipeline.source_words.dataclasses import (
     SourceWordsResult,
 )
 from polmorfex.pipeline.source_words.registry import RESHAPED
+from polmorfex.pipeline.text_cleanup import (
+    TEXT_CLEANUP_SPECS,
+    TextCleanupSpec,
+    TextCleanupStats,
+    clean_text_row,
+    clear_placeholders,
+)
 from polmorfex.pipeline.token_rows.constants import (
     SUMMARY_KEY as TOKEN_ROWS_KEY,
 )
@@ -529,6 +536,7 @@ class TableWriters:
     clean_related: bool
     clean_pl_forms: bool
     clean_pl_etymology: bool
+    text_cleanup: TextCleanupSpec | None
     dedup_groups: dict[str, tuple[str, ...]]
     deduplicate_rows: bool
     companions: tuple[tuple[CompanionTableSpec, tuple[str, ...]], ...]
@@ -575,6 +583,7 @@ class TableWriters:
     pl_ety_rows: dict[str, int]
     pl_ety_link_writers: dict[str, SampledTsvWriter]
     pl_ety_link_rows: dict[str, int]
+    text_cleanup_stats: dict[str, TextCleanupStats]
     seen_rows: dict[str, set[tuple[str, ...]]]
     dropped_dup_rows: dict[str, int]
     companion_writers: dict[tuple[str, str], SampledTsvWriter]
@@ -628,6 +637,8 @@ class TableWriters:
                 processed, self.unwrapped_labelled
             )
         reason, defer_cols = self._deferral_trigger(processed)
+        if not defer_cols and self.text_cleanup is not None:
+            processed, _ = clear_placeholders(processed, self.text_cleanup)
         matched_split = None if defer_cols else self._matching_split(processed)
         if matched_split is not None:
             split_consts = dict(matched_split.constant_columns)
@@ -821,6 +832,7 @@ class TableWriters:
                 expand_column_names(part_cols, self.split_ids),
             )
         writer = self.active[active_part]
+        self._count_placeholders(active_part, row, part_cols)
         processed = self._transform_active_row(
             stack,
             (part, active_part, active_target),
@@ -943,6 +955,9 @@ class TableWriters:
             sampling,
         )
         self._clear_null_cells(processed, part_cols_set)
+        processed = self._apply_text_cleanup(
+            active_part, processed, part_cols_set
+        )
         if self.dictionary_specs:
             processed = self._encode_dictionaries(
                 stack, active_part, active_target, processed, part_cols_set
@@ -960,6 +975,34 @@ class TableWriters:
             sampling,
         )
         return processed
+
+    def _count_placeholders(
+        self, active_part: str, row: Row, part_cols: list[str]
+    ) -> None:
+        """Count exact placeholder cells replaced in ``active_part``."""
+        spec = self.text_cleanup
+        if spec is None or not spec.placeholder:
+            return
+        ph_cols = set(spec.placeholder_columns) & set(part_cols)
+        ph_count = sum(
+            1 for col in ph_cols if row.get(col) == spec.placeholder
+        )
+        if ph_count:
+            self.text_cleanup_stats.setdefault(
+                active_part, TextCleanupStats()
+            ).placeholders_cleared += ph_count
+
+    def _apply_text_cleanup(
+        self, active_part: str, row: dict[str, str], part_cols: set[str]
+    ) -> dict[str, str]:
+        """Run configured text cleanup and accumulate stats."""
+        if self.text_cleanup is None:
+            return row
+        updated, text_stats = clean_text_row(row, self.text_cleanup, part_cols)
+        self.text_cleanup_stats.setdefault(
+            active_part, TextCleanupStats()
+        ).merge(text_stats)
+        return updated
 
     def _clear_null_cells(
         self, row: dict[str, str], part_cols: set[str]
@@ -2171,9 +2214,9 @@ class TableWriters:
         self._apply_collection_metadata(summary, part, part_cols_set)
 
     def _apply_empty_and_compact_metadata(
-        self, summary: dict[str, Any], part_cols_set: set[str]
+        self, summary: dict[str, Any], part: str, part_cols_set: set[str]
     ) -> None:
-        """Attach normalized empty-cell and compact sense_index meta."""
+        """Attach empty-cell, text-cleanup, and sense_index metadata."""
         part_empty_null = [
             c
             for c in EMPTY_NULL_COLUMNS.get(self.source, ())
@@ -2188,6 +2231,10 @@ class TableWriters:
         ]
         if part_empty_list:
             summary[EMPTY_LIST_COLUMNS_KEY] = part_empty_list
+        if self.text_cleanup is not None:
+            self.text_cleanup_stats.get(
+                part, TextCleanupStats()
+            ).apply_summary(summary, self.text_cleanup, part_cols_set)
         if (
             self.compact_sense_index
             and self.compact_sense_index.column in part_cols_set
@@ -2208,7 +2255,7 @@ class TableWriters:
         part_uniform = [c for c in self.uniform_lists if c in part_cols_set]
         if part_uniform:
             summary[UNIFORM_LISTS_KEY] = part_uniform
-        self._apply_empty_and_compact_metadata(summary, part_cols_set)
+        self._apply_empty_and_compact_metadata(summary, part, part_cols_set)
         part_tmpl_filt = {
             rule.group: {
                 "excluded_names": sorted(rule.excluded_names),
@@ -2383,6 +2430,7 @@ def export_table(
             source in PL_CLEANUP_SOURCES
             and {"etymology_texts", "etymology_links"} <= set(active_columns)
         ),
+        text_cleanup=TEXT_CLEANUP_SPECS.get(source),
         dedup_groups=dedup_groups,
         deduplicate_rows=source in DEDUPLICATE_ROWS,
         companions=companions,
@@ -2429,6 +2477,7 @@ def export_table(
         pl_ety_rows={},
         pl_ety_link_writers={},
         pl_ety_link_rows={},
+        text_cleanup_stats={},
         seen_rows={},
         dropped_dup_rows={},
         companion_writers={},

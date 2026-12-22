@@ -194,6 +194,8 @@ CONSTANT_COLUMNS: dict[str, dict[str, str]] = {
     "kaikki_enwiktionary": {"dataset": "kaikki_enwiktionary"},
     "kaikki_plwiktionary": KAIKKI_PL_CONSTANT_COLUMNS,
     "obserwatorium_uw": {"dataset": "obserwatorium_uw"},
+    "wiktionary_prefixes": {"dataset": "wiktionary_prefixes"},
+    "wiktionary_suffixes": {"dataset": "wiktionary_suffixes"},
 }
 
 # Sources whose exact duplicate lifted rows are skipped in Stage 00b,
@@ -396,6 +398,28 @@ TABLE_SPLITS: dict[str, tuple[TableSplit, ...]] = {
                 "etymology_templates.args.2",
                 "etymology_templates.args.3",
             ),
+        ),
+    ),
+    "wiktionary_suffixes": (
+        TableSplit(
+            table_name="suffix_forms",
+            required_column="suffix",
+            empty_columns=(
+                "variants",
+                "meaning_pl",
+                "source_languages",
+                "etymology_pl",
+                "examples",
+            ),
+            exact_values=(
+                ("kind", "suffix_form"),
+                ("sources", "en"),
+            ),
+            constant_columns=(
+                ("kind", "suffix_form"),
+                ("sources", "en"),
+            ),
+            column_order=("suffix", "meaning_en"),
         ),
     ),
 }

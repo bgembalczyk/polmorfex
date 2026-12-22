@@ -938,6 +938,11 @@ def test_00b_sample_does_not_duplicate_dataset_with_sources(
         .splitlines()
     )
     assert pref_lines == [
-        "prefix\tsources\tdataset",
-        "a\ten,pl\twiktionary_prefixes",
+        "prefix\tsources",
+        "a\ten,pl",
     ]
+    out_summary = load_yaml((out / "SUMMARY.yaml").read_text(encoding="utf-8"))
+    pref_meta = out_summary["tables"]["wiktionary_prefixes"]["prefixes.tsv"][
+        "records"
+    ]
+    assert pref_meta["constant_columns"] == {"dataset": "wiktionary_prefixes"}

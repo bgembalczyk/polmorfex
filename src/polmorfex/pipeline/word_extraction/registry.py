@@ -23,7 +23,7 @@ SOURCE_READERS: dict[str, Extractor] = {
     "8tags": partial(token_words, field="sentence", json_cells=True),
     "ban_pl": partial(token_words, field="Text", json_cells=False),
     "ban_pl_vulgarisms": partial(
-        native_words, fields=("text",), table="lines"
+        native_words, fields=("text",), tables=("lines",)
     ),
     "ccpl": ccpl,
     "it_english_borrowings": partial(
@@ -57,6 +57,7 @@ SOURCE_READERS: dict[str, Extractor] = {
     "wiktionary_suffixes": partial(
         native_words,
         fields=("suffix", "variants", "examples"),
+        tables=("records", "suffix_forms"),
         lists=("variants", "examples"),
     ),
     "zabawa_english_loans": partial(
