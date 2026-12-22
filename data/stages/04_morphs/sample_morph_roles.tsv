@@ -158,7 +158,7 @@ miesz	2	stem,ending	962	0	941	0	0	21	0	0	morphynet,nkjp1m,polimorf,sgjp
 mij	2	stem,ending	607	0	586	0	0	21	0	0	morphynet,nkjp1m,polimorf,sgjp
 mini	2	prefix,stem	165	65	100	0	0	0	0	1	morphynet,nkjp1m,polimorf,sgjp
 między	2	prefix,stem	86	85	1	0	0	0	0	1	morphynet,nkjp1m,polimorf,sgjp
-mm	2	stem,ending	3	0	1	0	0	2	0	1	nkjp1m
+mm	2	stem,ending	2	0	1	0	0	1	0	1	nkjp1m
 mu	2	stem,ending	17	0	9	0	0	8	0	1	morphynet,nkjp1m,polimorf,sgjp
 multi	2	prefix,stem	72	71	1	0	0	0	0	1	nkjp1m
 my	2	stem,ending	3851	0	9	0	0	3842	0	1	morphynet,nkjp1m,polimorf,sgjp

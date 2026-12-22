@@ -1,23 +1,23 @@
 stage: 02_word_relations
 stats:
-  words: 5590276
-  words_with_relation: 5569400
+  words: 5509297
+  words_with_relation: 5492957
   per_relation:
     antonym: 6889
-    derivation: 249354
-    family: 310856
+    derivation: 223310
+    family: 195983
     hypernym: 272975
-    inflection: 5463732
-    see_also: 4273
+    inflection: 5380194
+    see_also: 2267
     synonym: 55977
-    variant: 6889
+    variant: 46
   per_source:
-    ccpl: 28489
-    kaikki_enwiktionary: 1177810
-    kaikki_plwiktionary: 1101783
+    ccpl: 27283
+    kaikki_enwiktionary: 69455
+    kaikki_plwiktionary: 749165
     morphynet: 58004
-    nkjp1m: 96860
-    obserwatorium_uw: 4591
+    nkjp1m: 96859
+    obserwatorium_uw: 2313
     plwordnet: 377916
     polimorf: 5233758
     polish_wfn: 189106
@@ -160,9 +160,9 @@ tables:
   removed/sample_lemma_not_in_stage01.tsv:
     path: removed/sample_lemma_not_in_stage01.tsv
     storage: git
-    rows: 553
-    bytes: 16177
-    sha256: 9d65744adee2f36da45dc0dd9ea23389c02215fc8303897ca3e000935974fd18
+    rows: 559
+    bytes: 16263
+    sha256: 122a960fc0ad93d8aa613795e0003e12990ccbd493b88ffb39b3d5fca09da414
     columns:
     - word
     - base_lemma
@@ -191,8 +191,8 @@ tables:
     path: removed/sample_relation_outside_word_list.tsv
     storage: git
     rows: 100
-    bytes: 5971
-    sha256: ebe4e1b4c4700e1e945927e117d95fd0e65ac206e6914233008edc33a3e39451
+    bytes: 5647
+    sha256: ae853e3648606d2dc510cd63c18f668760af6149cf44ee5203202f0a80523be9
     columns:
     - word
     - other
@@ -280,9 +280,9 @@ tables:
   sample_relations.tsv:
     path: sample_relations.tsv
     storage: git
-    rows: 375
-    bytes: 22403
-    sha256: cb40bb65e4c64b114f47200dd2be59d3baef301a41f518851be1a6501737c95b
+    rows: 365
+    bytes: 19857
+    sha256: e0a8c7000bc06d3e562880fa1e19ecb84186e6300c0071b42a39921cdf1ea349
     columns:
     - word
     - other

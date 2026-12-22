@@ -95,7 +95,7 @@ tables:
     storage: git
     rows: 307
     bytes: 22394
-    sha256: 7f4c0cb0c5ce441c1877d8e014b1981e3294ab11378cc3f3ee6c5e7b51fd28a5
+    sha256: 7931b3a2da3a411e3ffd2c45ca18c9e09e80237d34a042d28f57917d4f9c8d9d
     columns:
     - morph
     - role_count

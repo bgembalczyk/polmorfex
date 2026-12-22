@@ -171,6 +171,7 @@ imo	in_my_opinion	nkjp1m,polimorf,sgjp
 itd	i_tak_dalej	nkjp1m,polimorf,sgjp
 itede	i_tym_podobne	nkjp1m
 itp	i_tym_podobne	nkjp1m,polimorf,sgjp
+iv	iv	nkjp1m
 ix	ix	nkjp1m
 iz	księga_izajasza	nkjp1m,polimorf,sgjp
 j	ewangelia_świętego_jana	nkjp1m,polimorf,sgjp
@@ -229,6 +230,7 @@ kt400	kt400	nkjp1m
 kw	krzyż_walecznych	nkjp1m
 l-4	l-4	nkjp1m
 l3	l3	nkjp1m
+l4	l4	nkjp1m
 l7	l7	nkjp1m
 lam	księga_lamentacje	polimorf,sgjp
 lb	księga_liczb	polimorf,sgjp
@@ -275,6 +277,8 @@ mig-21	mig-21	nkjp1m
 mk	ewangelia_świętego_marka	nkjp1m,polimorf,sgjp
 mkw	metr_kwadratowy	nkjp1m
 ml	księga_malachiasza	polimorf,sgjp
+mmm	mmm	nkjp1m
+mmmmm	mmm	nkjp1m
 mnp-20m	mnp-20m	nkjp1m
 modlich	modlić się	morphynet
 mp-40	mp-40	nkjp1m
@@ -514,12 +518,14 @@ xi	xi	nkjp1m
 xii	xii	nkjp1m
 xiii	xiii	nkjp1m
 xiv	xiv	nkjp1m
+xix	xix	nkjp1m
 xl	xl	nkjp1m
 xm1	xm1	nkjp1m
 xv	xv	nkjp1m
 xvi	xvi	nkjp1m
 xvii	xvii	nkjp1m
 xviii	xviii	nkjp1m
+xx	xx	nkjp1m
 xxi	xxi	nkjp1m
 xxi-szą	xxi	nkjp1m
 xxii	xxii	nkjp1m
