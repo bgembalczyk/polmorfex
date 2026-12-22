@@ -8,15 +8,13 @@ from typing import TYPE_CHECKING, Any
 
 from pyarrow import feather
 
-from polmorfex.pipeline.constants import PART_SEPARATOR
+from polmorfex.pipeline.constants import BUCKETS, PART_SEPARATOR
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
     from pathlib import Path
 
     import pyarrow as pa
-
-BUCKETS = 64
 
 
 def bucket_of(word: str) -> int:

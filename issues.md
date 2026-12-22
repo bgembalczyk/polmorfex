@@ -1471,10 +1471,20 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-217 — przenieść stałe z `sample_words.py` i `bucket_spill.py` do `pipeline/constants.py`
 
-- [ ] Przenieść stałe modułowe z `src/polmorfex/pipeline/sample_words.py`
+- [x] Przenieść stałe modułowe z `src/polmorfex/pipeline/sample_words.py`
   (`FIELDS`, `LISTED`, `TOKEN_COLUMNS`, `SEPARATORS`) oraz
   `src/polmorfex/pipeline/bucket_spill.py` (`BUCKETS`, `PART_SEPARATOR`) do
   `src/polmorfex/pipeline/constants.py`.
+
+Wykonano 2026-12-22: stałe przeniesione do `pipeline/constants.py`;
+`PART_SEPARATOR` już tam był (zakres `REF-134`), przeniesiono `BUCKETS`
+oraz cztery stałe z `sample_words.py` pod nazwami z analizy
+(`SAMPLE_FIELDS`, `SAMPLE_LISTED_FIELDS`, `SAMPLE_TOKEN_COLUMNS`,
+`SAMPLE_SEPARATORS`), żeby uniknąć kolizji z `LISTED`/`TOKEN_COLUMNS`
+pakiety `ccpl_table`. Zaktualizowano importy w `sample_words.py`,
+`bucket_spill.py`, `words/functions.py`, `relations/functions.py` i
+`tests/test_bucket_spill.py`. Bramki (ruff, mypy --strict, pytest:
+449 passed) bez błędów; zachowanie potoku bez zmian.
 
 Analiza (stan `HEAD` po `cb726d8`):
 
