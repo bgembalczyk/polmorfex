@@ -560,7 +560,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-191 — wydzielić `Written` (`NamedTuple`) z `parsed_parquet/functions.py`
 
-- [ ] Wydzielić `Written(NamedTuple)` z
+- [x] Wydzielić `Written(NamedTuple)` z
   `src/polmorfex/pipeline/parsed_parquet/functions.py` do nowego modułu
   `src/polmorfex/pipeline/parsed_parquet/named_tuples.py` (i sprawdzić
   ewentualne stałe/typy w tym pliku).
