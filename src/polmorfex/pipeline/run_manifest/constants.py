@@ -23,7 +23,7 @@ _GROUP_FILES: dict[str, tuple[str, ...]] = {
         "ccpl_table",
         "lifted_tables",
         "sample_words.py",
-        "singleton_lists.py",
+        "singleton_lists",
         "token_rows",
     ),
     "00c": (
@@ -34,7 +34,7 @@ _GROUP_FILES: dict[str, tuple[str, ...]] = {
         "normalized_words",
         "word_extraction",
         "lifted_tables",
-        "singleton_lists.py",
+        "singleton_lists",
         "token_rows",
     ),
     "01": (
