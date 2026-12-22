@@ -1,10 +1,10 @@
 """Stage 00a: singleton lists and unwrapped-object expansion.
 
 Re-exports the public API of the
-:mod:`polmorfex.pipeline.singleton_lists.functions` module.
+:mod:`polmorfex.pipeline.singleton_lists` package.
 """
 
-from polmorfex.pipeline.singleton_lists.functions import (
+from polmorfex.pipeline.singleton_lists.constants import (
     AMBIGUOUS_MAPPED_REASON,
     CONSTANT_COLUMNS,
     CONSTANT_COLUMNS_KEY,
@@ -27,7 +27,6 @@ from polmorfex.pipeline.singleton_lists.functions import (
     REQUIRED_COLUMNS_KEY,
     SELF_FORM_OF_CHECKS,
     SELF_FORM_OF_REASON,
-    SHAPE_CONSTANT_COLUMNS,
     SHAPE_CONSTANT_COLUMNS_KEY,
     SINGLETON_LIST_DEPTHS,
     SINGLETON_LISTS,
@@ -36,7 +35,6 @@ from polmorfex.pipeline.singleton_lists.functions import (
     SPARSE_COLUMNS,
     SPARSE_COLUMNS_KEY,
     SPARSE_NULL_THRESHOLD,
-    TABLE_SPLITS,
     UNIFORM_LISTS,
     UNIFORM_LISTS_KEY,
     UNISEGMENTS_SPARSE,
@@ -46,9 +44,15 @@ from polmorfex.pipeline.singleton_lists.functions import (
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS,
     UNWRAPPED_OBJECTS_KEY,
+)
+from polmorfex.pipeline.singleton_lists.dataclasses import (
     ListColumnStats,
     ShapeConstantSpec,
     TableSplit,
+)
+from polmorfex.pipeline.singleton_lists.functions import (
+    SHAPE_CONSTANT_COLUMNS,
+    TABLE_SPLITS,
     cell_has_non_null,
     cell_has_value,
     collapse_uniform_cell,
