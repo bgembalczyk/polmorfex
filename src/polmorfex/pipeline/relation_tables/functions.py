@@ -48,7 +48,6 @@ from polmorfex.pipeline.relation_tables.constants import (
     ACTIVE_INFLECTION_COLUMNS,
     DERIVATION_COLUMNS,
     INFLECTION_COLUMNS,
-    INFLECTION_FLAG_COLUMNS,
 )
 
 
@@ -103,25 +102,6 @@ def write_inflection_files(
     return TableInfo.from_file(data_path, table.rows), table.summary(root)
 
 
-def write_active_inflections_table(
-    data_path: Path,
-    pairs: dict[Pair, int],
-    modulus: int,
-    annotations: PairAnnotations,
-    public_sources: int,
-) -> WrittenTable:
-    """Write the table of active inflections."""
-    info, summary = write_inflection_files(
-        data_path,
-        pairs,
-        TsvSampling(public_sources, modulus),
-        data_path.parent,
-        annotations,
-    )
-    summary["per_source"] = per_source(pairs.values())
-    return info, summary
-
-
 def write_queued_inflections_file(
     queue_dir: Path,
     name: str,
@@ -145,51 +125,6 @@ def write_queued_inflections_file(
         count_key: info.rows,
         "unique_words": len({word for word, _ in pairs}),
         "per_source": per_source(pairs.values()),
-    }
-
-
-def write_identity_forms_table(
-    output_dir: Path,
-    part: PartitionedRelations,
-    modulus: int,
-    annotations: PairAnnotations,
-    public_sources: int,
-) -> WrittenTable:
-    """Write the table of identity forms."""
-    path = output_dir / "identity_forms.tsv"
-    forms = part.identity_forms
-    columns = [
-        "word",
-        *INFLECTION_FLAG_COLUMNS,
-        "pos",
-        "nkjp1m_freq",
-        "tags",
-    ]
-    with ExitStack() as stack:
-        table = SampledTsvWriter(
-            stack,
-            (path, sample_path_of(path)),
-            columns,
-            public_sources=public_sources,
-            compact=("word",),
-        )
-        for word, mask in sorted(forms.items()):
-            table.write(
-                (
-                    word,
-                    *format_flags(mask, INFLECTION_SOURCES).split("\t"),
-                    part.identity_pos.get(word, ""),
-                    *annotations.cells_for((word, word)),
-                ),
-                sampled=in_canary_sample(word, modulus),
-            )
-    info = TableInfo.from_file(path, table.rows)
-    related = len(forms.keys() & part.related_words())
-    return info, {
-        **table.summary(output_dir),
-        "isolated_without_other_relations": info.rows - related,
-        "also_in_relations": related,
-        "per_source": per_source(forms.values()),
     }
 
 
@@ -435,28 +370,26 @@ def write_active_tables(
     public_sources: int,
 ) -> dict[str, WrittenTable]:
     """Write the disjoint tables of the active relations."""
+    from polmorfex.pipeline.relation_tables.writer import (  # noqa: PLC0415
+        RelationTablesWriter,
+    )
+
     out = opts.output_dir
+    writer = RelationTablesWriter(opts, annotations, public_sources)
     return {
-        "inflections": write_active_inflections_table(
+        "inflections": writer.active_inflections(
             out / "inflections.tsv",
             part.inflections,
             opts.inflection_sample_modulus,
-            annotations,
-            public_sources,
         ),
-        "proper_name_inflections": write_active_inflections_table(
+        "proper_name_inflections": writer.active_inflections(
             out / "proper_name_inflections.tsv",
             part.proper_name_inflections,
             opts.proper_name_sample_modulus,
-            annotations,
-            public_sources,
         ),
-        "identity_forms": write_identity_forms_table(
-            out,
+        "identity_forms": writer.identity_forms(
             part,
             opts.identity_sample_modulus,
-            annotations,
-            public_sources,
         ),
         "derivations": write_derivations_table(
             out,
