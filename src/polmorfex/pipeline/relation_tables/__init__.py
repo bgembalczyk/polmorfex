@@ -16,12 +16,10 @@ from polmorfex.pipeline.relation_tables.functions import (
     per_source,
     write_active_tables,
     write_ambiguous_table,
-    write_conflict_file,
     write_deferred_queues,
     write_derivations_table,
     write_inflection_files,
     write_linguistic_queues,
-    write_queued_inflections_file,
     write_relations_summary,
 )
 
@@ -37,11 +35,9 @@ __all__ = [
     "per_source",
     "write_active_tables",
     "write_ambiguous_table",
-    "write_conflict_file",
     "write_deferred_queues",
     "write_derivations_table",
     "write_inflection_files",
     "write_linguistic_queues",
-    "write_queued_inflections_file",
     "write_relations_summary",
 ]

@@ -48,8 +48,8 @@ class WrittenRelationTables:
         )
 
         return cls(
-            **write_linguistic_queues(opts, part, public_sources),
-            **write_deferred_queues(opts, part, public_sources),
+            **write_linguistic_queues(opts, part, annotations, public_sources),
+            **write_deferred_queues(opts, part, annotations, public_sources),
             **write_active_tables(opts, part, annotations, public_sources),
         )
 

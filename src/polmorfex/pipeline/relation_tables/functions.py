@@ -33,7 +33,6 @@ if TYPE_CHECKING:
 
     from polmorfex.core.types import Pair
     from polmorfex.pipeline.relation_partition import (
-        DeferredRow,
         DerivMeta,
         PartitionedRelations,
     )
@@ -102,32 +101,6 @@ def write_inflection_files(
     return TableInfo.from_file(data_path, table.rows), table.summary(root)
 
 
-def write_queued_inflections_file(
-    queue_dir: Path,
-    name: str,
-    description: str,
-    pairs: dict[Pair, int],
-    sampling: TsvSampling,
-) -> WrittenTable:
-    """Write a queued inflection file and describe it."""
-    info, summary = write_inflection_files(
-        queue_dir / f"{name}.tsv",
-        pairs,
-        sampling,
-        queue_dir.parent,
-    )
-    count_key = "deferred_count" if queue_dir.name == "deferred" else "rows"
-    return info, {
-        **summary,
-        "name": name,
-        "description": description,
-        "file": summary["path"],
-        count_key: info.rows,
-        "unique_words": len({word for word, _ in pairs}),
-        "per_source": per_source(pairs.values()),
-    }
-
-
 def write_derivations_table(
     output_dir: Path,
     pairs: Derivations,
@@ -187,62 +160,6 @@ def write_ambiguous_table(
     return TableInfo.from_file(path, len(rows)), summary
 
 
-def write_conflict_file(
-    queue_dir: Path,
-    name: str,
-    description: str,
-    conflict_rows: list[DeferredRow],
-    sampling: TsvSampling,
-) -> WrittenTable:
-    """Write a queue file of the deferred conflicting rows."""
-    queue_dir.mkdir(parents=True, exist_ok=True)
-    subdir = queue_dir.name
-    out_path = queue_dir / f"{name}.tsv"
-    columns = [
-        "word",
-        "base_lemma",
-        "origin_table",
-        "morpheme",
-        "affix_type",
-        "source_pos",
-        "target_pos",
-        "inflection_sources",
-        "derivation_sources",
-    ]
-    summary = write_tsv_summary(
-        queue_dir.parent,
-        out_path,
-        columns,
-        (
-            "\t".join(
-                (
-                    *row.pair,
-                    row.origin,
-                    format_deriv_meta(row.metas),
-                    format_sources(row.inflection_mask),
-                    format_sources(row.derivation_mask),
-                )
-            )
-            for row in sorted(conflict_rows, key=lambda row: row.pair)
-        ),
-        sampling,
-    )
-    by_origin = Counter(row.origin for row in conflict_rows)
-    info = TableInfo.from_file(out_path, len(conflict_rows))
-    count_key = "deferred_count" if subdir == "deferred" else "rows"
-    return info, {
-        "name": name,
-        "description": description,
-        **summary,
-        "file": summary["path"],
-        count_key: info.rows,
-        "by_origin_table": {
-            "derivations": by_origin["derivations"],
-            "ambiguous": by_origin["ambiguous"],
-        },
-    }
-
-
 def pair_sampling(public_sources: int, modulus: int) -> TsvSampling:
     """Sample a queue by its word and lemma."""
     return TsvSampling(public_sources, modulus)
@@ -251,15 +168,21 @@ def pair_sampling(public_sources: int, modulus: int) -> TsvSampling:
 def write_linguistic_queues(
     opts: WordRelationsOptions,
     part: PartitionedRelations,
+    annotations: PairAnnotations,
     public_sources: int,
 ) -> dict[str, WrittenTable]:
     """Write the queues that need linguistic knowledge to resolve."""
+    from polmorfex.pipeline.relation_tables.writer import (  # noqa: PLC0415
+        RelationTablesWriter,
+    )
+
+    writer = RelationTablesWriter(opts, annotations, public_sources)
     linguistic_dir = opts.output_dir / "linguistic"
     derivation_sampling = pair_sampling(
         public_sources, opts.derivation_sample_modulus
     )
     return {
-        "linguistic_morphemes": write_conflict_file(
+        "linguistic_morphemes": writer.conflict_file(
             linguistic_dir,
             "conflicting_morphemes",
             (
@@ -270,7 +193,7 @@ def write_linguistic_queues(
             part.deferred_morph,
             derivation_sampling,
         ),
-        "linguistic_pos": write_conflict_file(
+        "linguistic_pos": writer.conflict_file(
             linguistic_dir,
             "conflicting_pos",
             (
@@ -281,7 +204,7 @@ def write_linguistic_queues(
             part.deferred_pos,
             derivation_sampling,
         ),
-        "linguistic_multi_lemma": write_queued_inflections_file(
+        "linguistic_multi_lemma": writer.queued_inflections(
             linguistic_dir,
             "multi_lemma_inflections",
             (
@@ -298,12 +221,18 @@ def write_linguistic_queues(
 def write_deferred_queues(
     opts: WordRelationsOptions,
     part: PartitionedRelations,
+    annotations: PairAnnotations,
     public_sources: int,
 ) -> dict[str, WrittenTable]:
     """Write the queues of clean categories set aside for later."""
+    from polmorfex.pipeline.relation_tables.writer import (  # noqa: PLC0415
+        RelationTablesWriter,
+    )
+
+    writer = RelationTablesWriter(opts, annotations, public_sources)
     deferred_dir = opts.output_dir / "deferred"
     return {
-        "deferred_proper_names": write_queued_inflections_file(
+        "deferred_proper_names": writer.queued_inflections(
             deferred_dir,
             "proper_name_inflections",
             (
@@ -314,7 +243,7 @@ def write_deferred_queues(
             part.deferred_proper_name_infl,
             pair_sampling(public_sources, opts.proper_name_sample_modulus),
         ),
-        "deferred_archaic": write_queued_inflections_file(
+        "deferred_archaic": writer.queued_inflections(
             deferred_dir,
             "archaic_inflections",
             (
@@ -326,7 +255,7 @@ def write_deferred_queues(
             part.deferred_archaic_infl,
             pair_sampling(public_sources, opts.archaic_sample_modulus),
         ),
-        "deferred_dialect": write_queued_inflections_file(
+        "deferred_dialect": writer.queued_inflections(
             deferred_dir,
             "dialect_inflections",
             (
@@ -337,7 +266,7 @@ def write_deferred_queues(
             part.deferred_dialect_infl,
             pair_sampling(public_sources, opts.dialect_sample_modulus),
         ),
-        "deferred_rare": write_queued_inflections_file(
+        "deferred_rare": writer.queued_inflections(
             deferred_dir,
             "rare_inflections",
             (
@@ -348,7 +277,7 @@ def write_deferred_queues(
             part.deferred_rare_infl,
             pair_sampling(public_sources, opts.rare_sample_modulus),
         ),
-        "deferred_polimorf_conflicts": write_queued_inflections_file(
+        "deferred_polimorf_conflicts": writer.queued_inflections(
             deferred_dir,
             "polimorf_only_conflict",
             (
