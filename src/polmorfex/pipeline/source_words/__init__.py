@@ -16,17 +16,19 @@ from polmorfex.pipeline.source_words.dataclasses import (
     SourceWordsResult,
 )
 from polmorfex.pipeline.source_words.functions import (
-    TableWriters,
-    deferred_summary,
     export_source,
     export_source_words,
     export_table,
-    open_writer,
     partition_name,
     table_rows,
 )
 from polmorfex.pipeline.source_words.registry import RESHAPED, TOKEN_ROWS
 from polmorfex.pipeline.source_words.reshape import Reshape
+from polmorfex.pipeline.source_words.table_writers import (
+    TableWriters,
+    deferred_summary,
+    open_writer,
+)
 
 __all__ = [
     "PARTITIONS",

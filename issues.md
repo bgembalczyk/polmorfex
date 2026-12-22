@@ -1024,9 +1024,22 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-204 — przenieść `TableWriters` z `source_words/functions.py` do `source_words/dataclasses.py`
 
-- [ ] Przenieść `@dataclass(slots=True) class TableWriters` z
+- [x] Przenieść `@dataclass(slots=True) class TableWriters` z
   `src/polmorfex/pipeline/source_words/functions.py` do
   `src/polmorfex/pipeline/source_words/dataclasses.py`.
+
+Wykonano 2026-12-22: zgodnie z dopuszczeniem z analizy `TableWriters`
+przeniesiono do nowego `source_words/table_writers.py` (nie do
+`dataclasses.py`, które ma zostać lekkie) — klasa urosła do ~1050 linii i
+w czasie wykonania zależy od `open_writer` oraz ośmiu pomocników
+podsumowań używanych tylko przez nią (`_prune_lifted_mappings`,
+`filter_sparse_metadata`, `deferred_summary`, `deferred_forms_summary`,
+`dictionary_summary`, `companion_summary`, `etymology_nodes_summary`,
+`form_headers_summary`), więc przeniesiono je razem z nią; w
+`functions.py` został tylko import `TableWriters`, a `__init__.py`
+re-eksportuje `TableWriters`, `deferred_summary` i `open_writer` z
+`.table_writers` (`__all__` bez zmian). Bramki (ruff, mypy --strict,
+pytest: 449 passed) bez błędów.
 
 Analiza (stan `HEAD` po `cb726d8`):
 
