@@ -1511,11 +1511,19 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-218 — przenieść `SCALARS` z `nested_columns.py` do `pipeline/types.py`
 
-- [ ] Przenieść mapę typów skalarnych `SCALARS: dict[type, pa.DataType]` z
+- [x] Przenieść mapę typów skalarnych `SCALARS: dict[type, pa.DataType]` z
   `src/polmorfex/pipeline/nested_columns.py` (`:20-24`) do
   `src/polmorfex/pipeline/types.py` (albo ocenić `pipeline/constants.py`,
   jeśli `pipeline/types.py` ma pozostać bez importu uruchomieniowego
   `pyarrow`).
+
+  Wykonano 2026-12-22: przeniesiono `SCALARS` do `pipeline/types.py`
+  (przy typach storage kolumnarnego) i zaimportowano ją w
+  `nested_columns.py`; wariantu z `pipeline/constants.py` nie wybrano,
+  bo `pipeline/types.py` ma już uruchomieniowy `import pyarrow as pa`,
+  więc przeniesienie nie dokłada kosztu importu. Bramki: ruff
+  check/format czysto, mypy --strict bez uwag (318 plików), pytest
+  449 passed.
 
 Analiza (stan `HEAD` po `cb726d8`):
 
