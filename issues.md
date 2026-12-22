@@ -1441,9 +1441,17 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-216 — podział `benchmark.py` na pakiet `benchmark/`
 
-- [ ] Zamienić `src/polmorfex/pipeline/benchmark.py` (225 linii) w pakiet
+- [x] Zamienić `src/polmorfex/pipeline/benchmark.py` (225 linii) w pakiet
   `src/polmorfex/pipeline/benchmark/` z podziałem na `dataclasses.py`,
   `functions.py`, `__main__.py` (dla uruchamiania przez `-m`) i `__init__.py`.
+
+Wykonano 2026-12-22: pakiet `benchmark/` z `dataclasses.py`
+(`BenchmarkOptions`, `StageMeasurement`, `BenchmarkReport`), `functions.py`
+(7 funkcji, bez zmian logicznych), `__main__.py` (`raise SystemExit(main())`)
+i `__init__.py` z re-eksportem i `__all__`. Import `Path` w `dataclasses.py`
+pod `TYPE_CHECKING` (tylko adnotacje, wzór jak inne `dataclasses.py`).
+Bramki (ruff, mypy --strict, pytest: 449 passed) bez błędów;
+`python -m polmorfex.pipeline.benchmark --help` działa.
 
 Analiza (stan `HEAD` po `cb726d8`):
 

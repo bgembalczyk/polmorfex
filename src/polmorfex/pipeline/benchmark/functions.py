@@ -1,4 +1,4 @@
-"""Reproducible stage benchmark runner for AUD-07 and AUD-23."""
+"""Functions for the reproducible stage benchmark runner."""
 
 import argparse
 import json
@@ -7,7 +7,7 @@ import resource
 import subprocess
 import sys
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -16,6 +16,11 @@ from polmorfex.core.paths import (
     DEFAULT_DOWNLOADS_DIR,
     DEFAULT_SOURCES_DIR,
     DEFAULT_STAGES_DIR,
+)
+from polmorfex.pipeline.benchmark.dataclasses import (
+    BenchmarkOptions,
+    BenchmarkReport,
+    StageMeasurement,
 )
 from polmorfex.pipeline.runner import (
     STAGE_BY_NAME,
@@ -26,48 +31,6 @@ from polmorfex.pipeline.runner import (
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
-
-
-@dataclass(frozen=True, slots=True)
-class BenchmarkOptions:
-    """Configuration for a reproducible pipeline benchmark run."""
-
-    sources_dir: Path = DEFAULT_SOURCES_DIR
-    downloads_dir: Path = DEFAULT_DOWNLOADS_DIR
-    stages_dir: Path = DEFAULT_STAGES_DIR
-    start: str = "00a"
-    end: str = "04"
-    workers: int | None = None
-    source_ids: frozenset[str] | None = None
-
-
-@dataclass(frozen=True, slots=True)
-class StageMeasurement:
-    """Measured runtime, memory, and artifact size for one stage."""
-
-    stage: str
-    dirname: str
-    wall_seconds: float
-    cpu_seconds: float
-    peak_rss_mb: float
-    output_bytes: int
-    file_count: int
-
-
-@dataclass(frozen=True, slots=True)
-class BenchmarkReport:
-    """Complete benchmark report with provenance and stage metrics."""
-
-    timestamp_utc: str
-    python_version: str
-    platform: str
-    git_rev: str
-    start: str
-    end: str
-    workers: int | None
-    sources: list[str] | None
-    total_wall_seconds: float
-    stages: list[StageMeasurement]
 
 
 def current_git_rev() -> str:
@@ -219,7 +182,3 @@ def main(argv: Sequence[str] | None = None) -> int:
             json.dumps(asdict(report), indent=2, ensure_ascii=False) + "\n"
         )
     return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
