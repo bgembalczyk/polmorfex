@@ -11,9 +11,11 @@ from polmorfex.pipeline.morph_inventory.dataclasses import (
     MorphInventoryResult,
     UpstreamContext,
 )
+from polmorfex.pipeline.morph_inventory.digests import (
+    upstream_digests,
+)
 from polmorfex.pipeline.morph_inventory.functions import (
     build_morph_inventory,
-    upstream_digests,
 )
 from polmorfex.pipeline.morph_inventory.loading import (
     clean_tags,

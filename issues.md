@@ -406,7 +406,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-187 — podział `morph_inventory/functions.py` na mniejsze pliki
 
-- [ ] Podzielić `src/polmorfex/pipeline/morph_inventory/functions.py` (1120
+- [x] Podzielić `src/polmorfex/pipeline/morph_inventory/functions.py` (1120
   linii, 29 funkcji) na mniejsze, spójne tematycznie moduły w pakiecie
   `src/polmorfex/pipeline/morph_inventory/`.
 
