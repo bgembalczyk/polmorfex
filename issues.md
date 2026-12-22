@@ -231,10 +231,28 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-183 — ocena i grupowanie pól `InflectionalSegmentationOptions` i `InflectionalSegmentationResult`
 
-- [ ] Ocenić liczbę pól w `InflectionalSegmentationOptions` (16 pól) oraz
+- [x] Ocenić liczbę pól w `InflectionalSegmentationOptions` (16 pól) oraz
   `InflectionalSegmentationResult` (28 pól) w
   `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py` i
   rozważyć ich pogrupowanie w spójne podobiekty.
+
+  Wykonano 2026-12-22: ocena wykonana — zdecydowano zachować płaską
+  strukturę obu klas (bez pogrupowania w podobiekty i bez usuwania pól).
+  Uzasadnienie: (1) wszystkie 16 pól opcji jest faktycznie czytanych —
+  5 ścieżek ustawiają obaj konstruenci (CLI `cmd_segment_inflections`,
+  runner `stage_tasks.py`), a 4 progi i 7 modułów czyta wnętrze etapu
+  03d (`functions.py`, `dataclasses.py`), więc nie ma zbędnych pól;
+  (2) pogrupowanie pól opcji w podobiekty złamałoby generyczną
+  serializację `stage_parameters` (`pipeline/run_manifest/functions.py`),
+  która zapisuje do `RUN_MANIFEST.yaml` płaskie pola-skalary —
+  pogrupowanie wymagałoby zmian w generycznym kodzie manifestu i zmieniło
+  format etapu 03d, tracąc porównywalność z ranami historycznymi;
+  (3) wszystkie 28 pól wyniku jest czytanych przez CLI i testy, a wynik
+  nie jest serializowany do manifestu — pogrupowanie dałoby wyłącznie
+  pośredni dostęp bez korzyści, a klasę i tak przenosi `REF-223`.
+  Decyzja jest wiążąca dla `REF-188` i innych zadań odwołujących się do
+  `REF-183`. Bramki: `ruff check --fix`, `ruff format`,
+  `mypy --strict src tests`, `pytest` — bez błędów (brak zmian w kodzie).
 
 Analiza (stan `HEAD` po `cb726d8`):
 
