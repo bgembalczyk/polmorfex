@@ -17,7 +17,10 @@ from polmorfex.pipeline.sense_id import (
     key_read_columns,
     key_values_from_batch,
 )
-from polmorfex.pipeline.singleton_lists import json_text
+from polmorfex.pipeline.singleton_lists import (
+    collapse_uniform_cell,
+    json_text,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping, Sequence
@@ -27,6 +30,13 @@ DICTIONARY_COLUMNS_KEY = "dictionary_columns"
 DEDUPLICATED_LISTS_KEY = "deduplicated_lists"
 FILTERED_TEMPLATES_KEY = "filtered_templates"
 COMPANION_TABLES_KEY = "companion_tables"
+DERIVED_FORMS_SOURCE_KEY = "derived_forms_source"
+FORMS_SOURCE_EXCEPTION_TABLE = "forms_source_exceptions"
+FORMS_SOURCE_EXCEPTION_COLUMNS: tuple[str, str] = (
+    "record_row",
+    "forms.source",
+)
+FORMS_SOURCE_NULL_TAGS = frozenset({"comparative", "superlative", "dialectal"})
 ROW_KEY_COLUMNS = frozenset({"record_row", "inflected_row"})
 ERROR_FORM_REASON = "error_unrecognized_form"
 ORPHANED_HEADER_REASON = "orphaned_table_header"
@@ -146,6 +156,7 @@ DEDUPLICATED_LISTS: dict[str, dict[str, tuple[str, ...]]] = {
             "etymology_templates.args.3",
         ),
         "etymology_links": ("etymology_links",),
+        "senses.categories": ("senses.categories.name",),
     },
     "kaikki_plwiktionary": {
         "forms": ("forms.form", "forms.tags", "forms.sense_index"),
@@ -268,10 +279,19 @@ class CompanionTableSpec:
     context_columns: tuple[str, ...] = ()
     default_value: str = ""
     always_record: bool = False
+    long_format_column: str = ""
 
 
 COMPANION_TABLES: dict[str, tuple[CompanionTableSpec, ...]] = {
     "kaikki_enwiktionary": (
+        CompanionTableSpec(
+            table_name="records_categories",
+            columns=("senses.categories.name",),
+            key_column="record_row",
+            default_value="[]",
+            always_record=True,
+            long_format_column="category",
+        ),
         CompanionTableSpec(
             table_name="inflected_forms_categories",
             columns=("senses.categories.name",),
@@ -279,6 +299,7 @@ COMPANION_TABLES: dict[str, tuple[CompanionTableSpec, ...]] = {
             key_column="inflected_row",
             default_value="[]",
             always_record=True,
+            long_format_column="category",
         ),
     ),
     "obserwatorium_uw": (
@@ -332,6 +353,26 @@ def _iter_companion_file(
                 int(key),
                 {col: cols[c_i][idx] for c_i, col in enumerate(val_cols)},
             )
+
+
+def _iter_long_companion_file(
+    path: Path, key_col: str, long_col: str, val_col: str
+) -> Iterator[tuple[int, dict[str, str]]]:
+    """Stream grouped ``(row_num, {val_col: json_list})`` entries."""
+    current_row: int | None = None
+    items: list[object] = []
+    for batch in read_tsv_batches_arrow(path, [key_col, long_col]):
+        keys = cast("list[str]", batch.column(key_col).to_pylist())
+        vals = cast("list[str]", batch.column(long_col).to_pylist())
+        for key_s, val_s in zip(keys, vals, strict=True):
+            row_num = int(key_s)
+            if current_row is not None and row_num != current_row:
+                yield current_row, {val_col: json_text(items)}
+                items = []
+            current_row = row_num
+            items.append(json.loads(val_s))
+    if current_row is not None:
+        yield current_row, {val_col: json_text(items)}
 
 
 def _load_keyed_companion(
@@ -388,7 +429,15 @@ class CompanionMerger:
                     comp_path = resolve_dictionary_path(
                         table_path, table_rel, str(rel_path)
                     )
-                    stream = _iter_companion_file(comp_path, key_col, val_cols)
+                    long_col = str(meta.get("long_format_column", ""))
+                    if long_col and len(val_cols) == 1:
+                        stream = _iter_long_companion_file(
+                            comp_path, key_col, long_col, val_cols[0]
+                        )
+                    else:
+                        stream = _iter_companion_file(
+                            comp_path, key_col, val_cols
+                        )
                     head = next(stream, None)
                 else:
                     stream = iter(())
@@ -862,3 +911,225 @@ def merge_deferred_forms(
             sources.append(src)
             tags.append(tgs)
     return forms, sources, tags
+
+
+@dataclass(frozen=True, slots=True)
+class FormsSourceRule:
+    """Rule deriving ``forms.source`` from tags, template and pos."""
+
+    exceptions_table: str = FORMS_SOURCE_EXCEPTION_TABLE
+    source_column: str = "forms.source"
+    tags_column: str = "forms.tags"
+    template_column: str = "inflection_templates.name"
+    pos_column: str = "pos"
+    null_if_contains: str = "alternative"
+    null_if_subset: frozenset[str] = FORMS_SOURCE_NULL_TAGS
+    declension_value: str = "declension"
+    conjugation_value: str = "conjugation"
+
+
+DERIVED_FORMS_SOURCE_RULES: dict[str, FormsSourceRule] = {
+    "kaikki_enwiktionary": FormsSourceRule(),
+}
+
+
+def forms_source_rule_for(
+    source: str, columns: Sequence[str]
+) -> FormsSourceRule | None:
+    """Return the derived ``forms.source`` rule if columns exist."""
+    rule = DERIVED_FORMS_SOURCE_RULES.get(source)
+    if rule is None:
+        return None
+    required = {
+        rule.source_column,
+        rule.tags_column,
+        rule.pos_column,
+    }
+    if not required <= set(columns):
+        return None
+    return rule
+
+
+def predict_forms_source(
+    tags_list: Sequence[object],
+    inflection_name: str,
+    pos: str,
+    rule: FormsSourceRule | None = None,
+) -> list[str | None]:
+    """Predict ``forms.source`` values for one row's ``forms.tags``."""
+    cfg = rule if rule is not None else FormsSourceRule()
+    default_src = (
+        cfg.declension_value
+        if (inflection_name or pos != "verb")
+        else cfg.conjugation_value
+    )
+    predicted: list[str | None] = []
+    for tags in tags_list:
+        tag_set = (
+            {str(t) for t in tags} if isinstance(tags, list) else set[str]()
+        )
+        if cfg.null_if_contains in tag_set or tag_set <= cfg.null_if_subset:
+            predicted.append(None)
+        else:
+            predicted.append(default_src)
+    return predicted
+
+
+def _decode_forms_source_list(cell: str, expected_len: int) -> list[object]:
+    """Decode raw or uniform-collapsed ``forms.source`` as a list."""
+    if not cell:
+        return [None] * expected_len
+    parsed = json.loads(cell)
+    if isinstance(parsed, list):
+        if len(parsed) != expected_len:
+            msg = (
+                f"Expected {expected_len} items in forms.source, "
+                f"got {len(parsed)}"
+            )
+            raise ValueError(msg)
+        return parsed
+    return [parsed] * expected_len
+
+
+def _decode_str_cell(cell: str) -> str:
+    """Decode a JSON string cell (or singleton string list) to str."""
+    if not cell:
+        return ""
+    parsed = json.loads(cell)
+    if isinstance(parsed, str):
+        return parsed
+    if (
+        isinstance(parsed, list)
+        and len(parsed) == 1
+        and isinstance(parsed[0], str)
+    ):
+        return parsed[0]
+    return ""
+
+
+def extract_forms_source_exception(
+    row: Mapping[str, str], rule: FormsSourceRule
+) -> tuple[str | None, bool]:
+    """Validate ``forms.source`` rule and return exception cell."""
+    tags_cell = row.get(rule.tags_column, "")
+    if not tags_cell:
+        return None, False
+    tags_list = cast("list[object]", json.loads(tags_cell))
+    actual = _decode_forms_source_list(
+        row.get(rule.source_column, ""), len(tags_list)
+    )
+    predicted = predict_forms_source(
+        tags_list,
+        _decode_str_cell(row.get(rule.template_column, "")),
+        _decode_str_cell(row.get(rule.pos_column, "")),
+        rule,
+    )
+    if actual == predicted:
+        return None, True
+    return collapse_uniform_cell(json_text(actual)), False
+
+
+def derived_forms_source_summary(
+    rule: FormsSourceRule,
+    matched_rows: int,
+    exceptions_entry: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Build ``derived_forms_source`` metadata dictionary."""
+    entry: dict[str, Any] = {
+        "column": rule.source_column,
+        "tags_column": rule.tags_column,
+        "template_column": rule.template_column,
+        "pos_column": rule.pos_column,
+        "null_if_contains": rule.null_if_contains,
+        "null_if_subset": sorted(rule.null_if_subset),
+        "declension_value": rule.declension_value,
+        "conjugation_value": rule.conjugation_value,
+        "matched_rows": matched_rows,
+    }
+    if exceptions_entry is not None:
+        entry["exceptions_file"] = exceptions_entry
+    return entry
+
+
+def _iter_forms_source_exceptions(
+    path: Path, source_col: str
+) -> Iterator[tuple[int, str]]:
+    """Stream ``(record_row, forms.source)`` exception pairs."""
+    for batch in read_tsv_batches_arrow(path, ["record_row", source_col]):
+        rows = cast("list[str]", batch.column("record_row").to_pylist())
+        vals = cast("list[str]", batch.column(source_col).to_pylist())
+        for row_s, val_s in zip(rows, vals, strict=True):
+            yield int(row_s), val_s
+
+
+class FormsSourceRestorer:
+    """Restore computable ``forms.source`` lists in Stage 00c."""
+
+    def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
+        """Load optional ``forms_source_exceptions`` stream and rule."""
+        meta: Mapping[str, Any] | None = summary.get(DERIVED_FORMS_SOURCE_KEY)
+        self._active = meta is not None
+        self._stream: Iterator[tuple[int, str]] | None = None
+        self._head: tuple[int, str] | None = None
+        self._rule = FormsSourceRule()
+        if meta is None:
+            return
+        self._rule = FormsSourceRule(
+            source_column=str(meta.get("column", "forms.source")),
+            tags_column=str(meta.get("tags_column", "forms.tags")),
+            template_column=str(
+                meta.get("template_column", "inflection_templates.name")
+            ),
+            pos_column=str(meta.get("pos_column", "pos")),
+            null_if_contains=str(meta.get("null_if_contains", "alternative")),
+            null_if_subset=frozenset(
+                str(t)
+                for t in meta.get("null_if_subset", FORMS_SOURCE_NULL_TAGS)
+            ),
+            declension_value=str(meta.get("declension_value", "declension")),
+            conjugation_value=str(
+                meta.get("conjugation_value", "conjugation")
+            ),
+        )
+        exc_meta: Mapping[str, Any] | None = meta.get("exceptions_file")
+        if exc_meta and exc_meta.get("path"):
+            exc_path = resolve_dictionary_path(
+                table_path, str(summary["path"]), str(exc_meta["path"])
+            )
+            self._stream = _iter_forms_source_exceptions(
+                exc_path, self._rule.source_column
+            )
+            self._head = next(self._stream, None)
+
+    @property
+    def active(self) -> bool:
+        """Return whether ``forms.source`` restoration applies."""
+        return self._active
+
+    def restore_into(self, row_num: int, cells: dict[str, str]) -> None:
+        """Reconstruct ``forms.source`` for 1-based ``row_num``."""
+        if not self._active:
+            return
+        exc_cell: str | None = None
+        if self._head is not None and self._head[0] == row_num:
+            _, exc_cell = self._head
+            self._head = (
+                next(self._stream, None) if self._stream is not None else None
+            )
+        rule = self._rule
+        tags_cell = cells.get(rule.tags_column, "")
+        if not tags_cell:
+            cells[rule.source_column] = exc_cell or ""
+            return
+        tags_list = cast("list[object]", json.loads(tags_cell))
+        if exc_cell is not None:
+            expanded = _decode_forms_source_list(exc_cell, len(tags_list))
+            cells[rule.source_column] = json_text(expanded)
+            return
+        predicted = predict_forms_source(
+            tags_list,
+            _decode_str_cell(cells.get(rule.template_column, "")),
+            _decode_str_cell(cells.get(rule.pos_column, "")),
+            rule,
+        )
+        cells[rule.source_column] = json_text(predicted)

@@ -36,20 +36,26 @@ from polmorfex.pipeline.form_cleanup import (
     DEFERRED_FORM_COLUMNS,
     DEFERRED_FORM_JSON_COLUMNS,
     DEFERRED_FORMS_KEY,
+    DERIVED_FORMS_SOURCE_KEY,
     DICTIONARY_COLUMNS_KEY,
     FILTERED_TEMPLATES_KEY,
+    FORMS_SOURCE_EXCEPTION_COLUMNS,
     ROW_KEY_COLUMNS,
     CompanionTableSpec,
     DeferredFormRow,
     DictionaryColumnSpec,
     FormDeferralRule,
+    FormsSourceRule,
     TemplateFilterRule,
     companion_tables_for,
     deduplicate_row_lists,
     deduplicated_lists_for,
+    derived_forms_source_summary,
     dictionary_columns_for,
+    extract_forms_source_exception,
     filter_template_group,
     form_deferral_rule_for,
+    forms_source_rule_for,
     split_deferred_forms,
     strip_implicit_tag,
     template_filters_for,
@@ -352,26 +358,39 @@ def companion_summary(
     splits = split_ids or {}
     if writer is not None:
         entry = writer.summary(root)
-        raw_cols = [
-            spec.key_column,
-            *spec.context_columns,
-            *value_columns,
-        ]
-        raw_json = [
-            *(
-                [spec.key_column]
-                if spec.key_column not in ROW_KEY_COLUMNS
-                else []
-            ),
-            *spec.context_columns,
-            *value_columns,
-        ]
+        if spec.long_format_column:
+            raw_cols = [spec.key_column, spec.long_format_column]
+            raw_json = [
+                *(
+                    [spec.key_column]
+                    if spec.key_column not in ROW_KEY_COLUMNS
+                    else []
+                ),
+                spec.long_format_column,
+            ]
+        else:
+            raw_cols = [
+                spec.key_column,
+                *spec.context_columns,
+                *value_columns,
+            ]
+            raw_json = [
+                *(
+                    [spec.key_column]
+                    if spec.key_column not in ROW_KEY_COLUMNS
+                    else []
+                ),
+                *spec.context_columns,
+                *value_columns,
+            ]
         entry["columns"] = expand_column_names(raw_cols, splits)
         entry["json_columns"] = expand_column_names(raw_json, splits)
         if comp_split := split_id_metadata(raw_cols, splits):
             entry[SPLIT_ID_COLUMNS_KEY] = comp_split
     entry["key_column"] = spec.key_column
     entry["value_columns"] = list(value_columns)
+    if spec.long_format_column:
+        entry["long_format_column"] = spec.long_format_column
     if spec.default_value:
         entry["default_value"] = spec.default_value
     return entry
@@ -433,6 +452,7 @@ class TableWriters:
     uniform_lists: tuple[str, ...]
     form_deferral: FormDeferralRule | None
     form_header_rule: FormHeaderRule | None
+    forms_source_rule: FormsSourceRule | None
     derived_head_rule: DerivedHeadRule | None
     template_filters: tuple[TemplateFilterRule, ...]
     clean_etymology: bool
@@ -453,6 +473,8 @@ class TableWriters:
     form_headers: dict[str, SampledTsvWriter]
     form_headers_rows: dict[str, int]
     form_headers_standard: dict[str, int]
+    forms_source_exc_writers: dict[str, SampledTsvWriter]
+    forms_source_matched: dict[str, int]
     head_exc_writers: dict[str, SampledTsvWriter]
     head_matched: dict[str, int]
     dedup_removed: dict[tuple[str, str], int]
@@ -593,6 +615,12 @@ class TableWriters:
                 ordered.extend(c for c in cols if c not in ordered_set)
                 return ordered
             return cols
+        if self.forms_source_rule and (
+            self.forms_source_rule.source_column in self.active_columns
+        ):
+            return drop_columns(
+                self.active_columns, (self.forms_source_rule.source_column,)
+            )
         return self.active_columns
 
     def _omitted_for(self, part: str) -> tuple[str, ...]:
@@ -743,6 +771,13 @@ class TableWriters:
             )
         if self.uniform_lists:
             processed = collapse_uniform_row(processed, self.uniform_lists)
+        if active_part == part:
+            self._extract_forms_source(
+                stack,
+                (active_part, active_target),
+                (record_row, processed),
+                sampling,
+            )
         self._extract_derived_heads(
             stack,
             (active_part, active_target),
@@ -754,13 +789,12 @@ class TableWriters:
                 stack, active_part, active_target, processed, part_cols_set
             )
         self._clear_null_cells(processed, part_cols_set)
-        if self.companions:
-            self._write_companions(
-                stack,
-                (active_part, active_target),
-                (record_row, processed),
-                sampling,
-            )
+        self._write_companions(
+            stack,
+            (active_part, active_target),
+            (record_row, processed),
+            sampling,
+        )
         return processed
 
     def _clear_null_cells(
@@ -806,6 +840,37 @@ class TableWriters:
             ):
                 continue
             wkey = (part, spec.table_name)
+            if spec.long_format_column:
+                val_col = val_cols[0]
+                raw_items = processed.get(val_col, "")
+                items = json.loads(raw_items) if raw_items else []
+                if not items:
+                    continue
+                comp_cols = [spec.key_column, spec.long_format_column]
+                if wkey not in self.companion_writers:
+                    target = active_target.with_name(
+                        f"{spec.table_name}{TSV_SUFFIX}"
+                    )
+                    self.companion_writers[wkey] = open_writer(
+                        stack,
+                        target,
+                        expand_column_names(comp_cols, self.split_ids),
+                    )
+                writer = self.companion_writers[wkey]
+                row_key = (
+                    str(record_row)
+                    if spec.key_column in ROW_KEY_COLUMNS
+                    else processed.get(spec.key_column, "")
+                )
+                for item in items:
+                    pair = (row_key, json_text(item))
+                    writer.write_public(
+                        pair,
+                        self._public_row(writer, pair),
+                        sampled=sampled,
+                        key=key,
+                    )
+                continue
             comp_cols = [spec.key_column, *spec.context_columns, *val_cols]
             if wkey not in self.companion_writers:
                 target = active_target.with_name(
@@ -850,7 +915,7 @@ class TableWriters:
             self.active[part] = open_writer(
                 stack,
                 target,
-                expand_column_names(self.active_columns, self.split_ids),
+                expand_column_names(self._columns_for(part), self.split_ids),
             )
         if part not in self.deferred:
             deferred_target = (
@@ -969,10 +1034,14 @@ class TableWriters:
         self, part: str, row: dict[str, str], part_cols: set[str]
     ) -> dict[str, str]:
         """Deduplicate configured list groups in ``part_cols``."""
+        comp_cols = {
+            col for _, cols in self._companions_for(part) for col in cols
+        }
+        available = part_cols | comp_cols
         active_groups = {
             group: cols
             for group, cols in self.dedup_groups.items()
-            if set(cols) <= part_cols
+            if set(cols) <= available
             and not (self.clean_etymology and group == "etymology_templates")
         }
         if not active_groups:
@@ -1057,6 +1126,44 @@ class TableWriters:
                     stack, location, spec, encoded
                 )
         return updated
+
+    def _extract_forms_source(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        record: tuple[int, dict[str, str]],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Validate ``forms.source`` rule and record exception rows."""
+        rule = self.forms_source_rule
+        if rule is None:
+            return
+        part, active_target = location
+        record_row, row = record
+        exc_cell, matched = extract_forms_source_exception(row, rule)
+        if matched:
+            self.forms_source_matched[part] = (
+                self.forms_source_matched.get(part, 0) + 1
+            )
+            return
+        if exc_cell is None:
+            return
+        if part not in self.forms_source_exc_writers:
+            target = active_target.with_name(
+                f"{rule.exceptions_table}{TSV_SUFFIX}"
+            )
+            self.forms_source_exc_writers[part] = open_writer(
+                stack, target, list(FORMS_SOURCE_EXCEPTION_COLUMNS)
+            )
+        writer = self.forms_source_exc_writers[part]
+        sampled, key = sampling
+        values = (str(record_row), exc_cell)
+        writer.write_public(
+            values,
+            self._public_row(writer, values),
+            sampled=sampled,
+            key=key,
+        )
 
     def _extract_derived_heads(
         self,
@@ -1250,6 +1357,12 @@ class TableWriters:
         part_consts = self._constants_for(part)
         part_derived_head = self._derived_head_cols_for(part)
         part_derived_set = set(part_derived_head)
+        is_main = not self.split or part != self.split.table_name
+        part_derived_src = (
+            (self.forms_source_rule.source_column,)
+            if is_main and self.forms_source_rule
+            else ()
+        )
         active_json = drop_columns(
             expand_labelled_columns(
                 expand_columns(self.json_columns, self.unwrapped_objs),
@@ -1262,6 +1375,7 @@ class TableWriters:
                 *self.shape_constants,
                 *companion_cols,
                 *part_derived_head,
+                *part_derived_src,
                 *part_dict_cols,
             ),
         )
@@ -1349,8 +1463,27 @@ class TableWriters:
                     self.form_headers_standard.get(part, 0),
                 ),
             )
+        self._apply_forms_source_metadata(summary, part)
         self._apply_head_metadata(summary, part)
         return summary
+
+    def _apply_forms_source_metadata(
+        self, summary: dict[str, Any], part: str
+    ) -> None:
+        """Attach ``forms.source`` derivation metadata."""
+        is_main = not self.split or part != self.split.table_name
+        if not (self.forms_source_rule and is_main):
+            return
+        exc_entry: dict[str, Any] | None = None
+        if exc_writer := self.forms_source_exc_writers.get(part):
+            exc_entry = exc_writer.summary(self.root)
+            exc_entry["columns"] = list(FORMS_SOURCE_EXCEPTION_COLUMNS)
+            exc_entry["json_columns"] = [self.forms_source_rule.source_column]
+        summary[DERIVED_FORMS_SOURCE_KEY] = derived_forms_source_summary(
+            self.forms_source_rule,
+            self.forms_source_matched.get(part, 0),
+            exc_entry,
+        )
 
     def _apply_head_metadata(self, summary: dict[str, Any], part: str) -> None:
         """Attach head-template reconstruction metadata."""
@@ -1386,7 +1519,11 @@ class TableWriters:
         """Attach column-level filtering and collapse metadata."""
         if self.sparse and (not self.split or part != self.split.table_name):
             summary[SPARSE_COLUMNS_KEY] = list(self.sparse)
-        part_required = [c for c in self.required if c in part_cols_set]
+        part_comp_cols = {
+            col for _, cols in self._companions_for(part) for col in cols
+        }
+        part_all_cols = part_cols_set | part_comp_cols
+        part_required = [c for c in self.required if c in part_all_cols]
         if part_required:
             summary[REQUIRED_COLUMNS_KEY] = part_required
         if part_consts := self._constants_for(part):
@@ -1467,6 +1604,10 @@ class TableWriters:
         }
         if part_tmpl_filt:
             summary[FILTERED_TEMPLATES_KEY] = part_tmpl_filt
+        part_comp_cols = {
+            col for _, cols in self._companions_for(part) for col in cols
+        }
+        part_all_cols = part_cols_set | part_comp_cols
         part_dedup = {
             group: {
                 "columns": list(cols),
@@ -1474,7 +1615,7 @@ class TableWriters:
                 "removed_items": self.dedup_removed.get((part, group), 0),
             }
             for group, cols in self.dedup_groups.items()
-            if set(cols) <= part_cols_set
+            if set(cols) <= part_all_cols
         }
         if part_dedup:
             summary[DEDUPLICATED_LISTS_KEY] = part_dedup
@@ -1546,16 +1687,17 @@ def export_table(
         col for spec, cols in companions if not spec.table_part for col in cols
     )
     active_columns = drop_columns(kept_columns, main_companion_cols)
-    required = required_columns_for(source, active_columns)
-    self_form_of = self_form_of_check_for(source, active_columns)
-    filtered_values = filtered_values_for(source, active_columns)
-    filtered_patterns = filtered_value_patterns_for(source, active_columns)
+    required = required_columns_for(source, kept_columns)
+    self_form_of = self_form_of_check_for(source, kept_columns)
+    filtered_values = filtered_values_for(source, kept_columns)
+    filtered_patterns = filtered_value_patterns_for(source, kept_columns)
     uniform_lists = uniform_list_columns_for(source, active_columns)
     form_deferral = form_deferral_rule_for(source, active_columns)
     form_header_rule = form_header_rule_for(source, active_columns)
+    forms_source_rule = forms_source_rule_for(source, active_columns)
     derived_head_rule = derived_head_rule_for(source, active_columns)
     template_filters = template_filters_for(source, active_columns)
-    dedup_groups = deduplicated_lists_for(source, active_columns)
+    dedup_groups = deduplicated_lists_for(source, kept_columns)
     dictionary_specs = dictionary_columns_for(source, active_columns)
     split_ids = split_id_columns_for(source, active_columns)
     split = table_split_for(source, active_columns)
@@ -1586,6 +1728,7 @@ def export_table(
         uniform_lists=uniform_lists,
         form_deferral=form_deferral,
         form_header_rule=form_header_rule,
+        forms_source_rule=forms_source_rule,
         derived_head_rule=derived_head_rule,
         template_filters=template_filters,
         clean_etymology=source in ETYMOLOGY_CLEANUP_SOURCES,
@@ -1606,6 +1749,8 @@ def export_table(
         form_headers={},
         form_headers_rows={},
         form_headers_standard={},
+        forms_source_exc_writers={},
+        forms_source_matched={},
         head_exc_writers={},
         head_matched={},
         dedup_removed={},

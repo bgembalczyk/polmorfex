@@ -7,7 +7,9 @@ from polmorfex.core.io import escape, read_tsv_batches_arrow, read_tsv_header
 from polmorfex.pipeline.etymology_cleanup import EtymologyNodeMerger
 from polmorfex.pipeline.form_cleanup import (
     COMPANION_TABLES_KEY,
+    DERIVED_FORMS_SOURCE_KEY,
     CompanionMerger,
+    FormsSourceRestorer,
     LoadedDictionary,
     expand_dictionary_cells,
     load_column_dictionaries,
@@ -123,6 +125,7 @@ def _read_tsv_records(
     names = native_columns(summary)
     dictionaries = load_column_dictionaries(path, summary)
     companions = CompanionMerger(path, summary)
+    forms_source = FormsSourceRestorer(path, summary)
     form_headers = FormHeaderMerger(path, summary)
     etymology_nodes = EtymologyNodeMerger(path, summary)
     head_restorer = HeadTemplateRestorer(path, summary)
@@ -132,6 +135,7 @@ def _read_tsv_records(
         or bool(summary.get(SHAPE_CONSTANT_COLUMNS_KEY))
         or bool(dictionaries)
         or companions.active
+        or forms_source.active
         or form_headers.active
         or etymology_nodes.active
         or head_restorer.active
@@ -161,6 +165,8 @@ def _read_tsv_records(
                 head_restorer,
                 row_num=position,
             )
+            if forms_source.active:
+                forms_source.restore_into(position, cells)
             if form_headers.active:
                 form_headers.merge_into(position, cells)
             if etymology_nodes.active:
@@ -198,6 +204,9 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
     derived_head_cols = summary.get(DERIVED_HEAD_TEMPLATES_KEY, {}).get(
         "columns", ()
     )
+    derived_source_col = summary.get(DERIVED_FORMS_SOURCE_KEY, {}).get(
+        "column", ""
+    )
     columns = [
         *collapse_column_names(
             summary["columns"], summary.get(SPLIT_ID_COLUMNS_KEY, {})
@@ -207,6 +216,7 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
         *summary.get(SHAPE_CONSTANT_COLUMNS_KEY, ()),
         *companion_cols,
         *derived_head_cols,
+        *([derived_source_col] if derived_source_col else []),
     ]
     if TokenRows.from_summary(summary):
         return columns

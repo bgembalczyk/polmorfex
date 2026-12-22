@@ -1552,8 +1552,16 @@ def test_stage00b_kaikki_en_defers_missing_required_columns(
         "senses.categories.name",
     ]
     assert table[REQUIRED_COLUMNS_KEY] == required
-    assert set(required) <= set(table["columns"])
-    assert (set(required) - {"senses.tags"}) <= set(table["json_columns"])
+    assert "senses.categories.name" not in table["columns"]
+    assert "senses.categories.name" not in table["json_columns"]
+    assert (
+        table[COMPANION_TABLES_KEY]["records_categories"]["long_format_column"]
+        == "category"
+    )
+    assert set(required) - {"senses.categories.name"} <= set(table["columns"])
+    assert set(required) - {"senses.tags", "senses.categories.name"} <= set(
+        table["json_columns"]
+    )
     assert "senses.tags" in table[DICTIONARY_COLUMNS_KEY]
     assert table["deferred_file"]["reasons"] == {MISSING_REQUIRED_REASON: TWO}
 
@@ -1807,12 +1815,18 @@ def test_stage00b_kaikki_en_strips_admin_categories(tmp_path: Path) -> None:
         .splitlines()
     )
     hdr = lines[0].split("\t")
-    rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
-    assert rows[0]["senses.categories.name"] == "[]"
-    assert (
-        rows[1]["senses.categories.name"]
-        == '["Polish nouns","Greater Poland Polish"]'
+    assert "senses.categories.name" not in hdr
+    cat_lines = (
+        (out / "kaikki_enwiktionary" / "records_categories.tsv")
+        .read_text("utf-8")
+        .splitlines()
     )
+    assert cat_lines[0] == "record_row\tcategory"
+    cat_rows = [ln.split("\t") for ln in cat_lines[1:]]
+    assert cat_rows == [
+        ["2", '"Polish nouns"'],
+        ["2", '"Greater Poland Polish"'],
+    ]
     d_lines = (
         (out / "deferred" / "kaikki_enwiktionary" / "records.tsv")
         .read_text("utf-8")
@@ -1920,7 +1934,8 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
     assert "senses.id.edition" not in row
     assert "senses.id.word" not in row
     assert "senses.id.lang" not in row
-    assert row["senses.categories.name"] == "[]"
+    assert "senses.id.pos" in row
+    assert "senses.categories.name" not in row
     assert row["senses.form_of.word"] == ""
     d_lines = (
         (out / "deferred" / "kaikki_enwiktionary" / "records.tsv")
@@ -2209,19 +2224,10 @@ def test_stage00b_kaikki_en_collapses_uniform_forms_source(
     )
     summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
-    assert table[UNIFORM_LISTS_KEY] == ["forms.source"]
-    lines = (
-        (out / "kaikki_enwiktionary" / "records.tsv")
-        .read_text("utf-8")
-        .splitlines()
-    )
-    hdr = lines[0].split("\t")
-    rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
-    assert [r["forms.source"] for r in rows] == [
-        '"declension"',
-        "null",
-        '["declension",null]',
-    ]
+    assert "forms.source" not in table["columns"]
+    assert UNIFORM_LISTS_KEY not in table
+    assert table["derived_forms_source"]["matched_rows"] == len(records)
+    assert "exceptions_file" not in table["derived_forms_source"]
     read_back = list(
         RawSource(
             out,
@@ -4577,3 +4583,131 @@ def test_stage00b_kaikki_en_conjugation_headers_and_stage2_cleanup(
         {"name": "inh", "args": {"1": "pl", "2": "zlw-opl"}}
     ]
     assert "form_of" not in json.loads(read_back[0].cells["senses"])[0]
+
+
+def test_stage00b_kaikki_en_stage3_categories_and_forms_source(
+    tmp_path: Path,
+) -> None:
+    """Dedup categories, write long format, derive forms.source."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+    records: list[dict[str, Any]] = [
+        {
+            "word": "foljować",
+            "pos": "verb",
+            "head_templates": [{"name": "pl-verb", "args": {"1": "impf"}}],
+            "forms": [
+                {
+                    "form": "foljuję",
+                    "source": "declension",
+                    "tags": ["first-person", "present", "singular"],
+                }
+            ],
+            "senses": [
+                {
+                    "tags": ["imperfective"],
+                    "id": "en-foljować-pl-verb-AbCdEf41",
+                    "categories": [
+                        {"name": "Polish verbs"},
+                        {"name": "Polish terms with collocations"},
+                        {"name": "Polish verbs"},
+                    ],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "kot",
+            "pos": "noun",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-anml"}}],
+            "inflection_templates": [
+                {"name": "pl-decl-noun-m-anml", "args": {}}
+            ],
+            "forms": [
+                {
+                    "form": "kota",
+                    "source": "declension",
+                    "tags": ["genitive", "singular"],
+                },
+                {
+                    "form": "koty",
+                    "tags": ["dialectal"],
+                },
+            ],
+            "senses": [
+                {
+                    "tags": ["animate"],
+                    "id": "en-kot-pl-noun-AbCdEf42",
+                    "categories": [
+                        {"name": "Polish nouns"},
+                        {"name": "Polish lemmas"},
+                    ],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        records,
+        json_columns=[
+            "word",
+            "pos",
+            "head_templates",
+            "inflection_templates",
+            "forms",
+            "senses",
+        ],
+    )
+    out = tmp_path / "00b"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    rec_tbl = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"][
+        "records"
+    ]
+    assert "forms.source" not in rec_tbl["columns"]
+    assert "senses.categories.name" not in rec_tbl["columns"]
+    assert rec_tbl["derived_forms_source"]["matched_rows"] == 1
+    assert rec_tbl["derived_forms_source"]["exceptions_file"]["rows"] == 1
+    exc_lines = (
+        (out / "kaikki_enwiktionary" / "forms_source_exceptions.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    assert exc_lines == ["record_row\tforms.source", '1\t"declension"']
+    cat_lines = (
+        (out / "kaikki_enwiktionary" / "records_categories.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    assert cat_lines == [
+        "record_row\tcategory",
+        '1\t"Polish verbs"',
+        '2\t"Polish nouns"',
+        '2\t"Polish lemmas"',
+    ]
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_enwiktionary",
+            summary["tables"]["kaikki_enwiktionary"],
+        ).records("records")
+    )
+    assert json.loads(read_back[0].cells["forms"]) == records[0]["forms"]
+    assert json.loads(read_back[1].cells["forms"]) == records[1]["forms"]
+    assert json.loads(read_back[0].cells["senses"])[0]["categories"] == [
+        {"name": "Polish verbs"}
+    ]
+    assert json.loads(read_back[1].cells["senses"])[0]["categories"] == [
+        {"name": "Polish nouns"},
+        {"name": "Polish lemmas"},
+    ]
