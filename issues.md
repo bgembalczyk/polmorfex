@@ -635,7 +635,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-194 — nazwany typ wyniku dla `export` w `raw_sources/functions.py`
 
-- [ ] Zastąpić złożoną, nienazwaną 5-elementową krotkę zwracaną przez
+- [x] Zastąpić złożoną, nienazwaną 5-elementową krotkę zwracaną przez
   `export` w `src/polmorfex/pipeline/raw_sources/functions.py` czytelnym
   nazwanym typem (`@dataclass(frozen=True, slots=True)` lub `NamedTuple`).
 

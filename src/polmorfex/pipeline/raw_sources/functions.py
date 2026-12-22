@@ -8,7 +8,7 @@ import zipfile
 from collections import Counter
 from contextlib import ExitStack
 from functools import partial
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from polmorfex.core.io import (
     atomic_stage,
@@ -28,6 +28,7 @@ from polmorfex.pipeline.raw_sources.dataclasses import (
     RawSourcesResult,
 )
 from polmorfex.pipeline.raw_sources.json_export import export_json
+from polmorfex.pipeline.raw_sources.named_tuples import ExportedJob
 from polmorfex.pipeline.raw_sources.parquet_export import export_parquet
 from polmorfex.pipeline.raw_sources.tables import Tables
 from polmorfex.pipeline.raw_sources.tabular import tabular
@@ -118,7 +119,7 @@ def export(
     public: frozenset[str],
     flat: frozenset[str],
     items: tuple[Input, ...],
-) -> tuple[str, str, dict[str, dict[str, object]], int, dict[str, Any]]:
+) -> ExportedJob:
     """Export the inputs of one job and return its summary.
 
     A job is one input, or all the inputs of a split source, which share
@@ -154,7 +155,7 @@ def export(
                 "bytes": path.stat().st_size,
                 "declared_sha256": item.declared_sha256,
             }
-    return (
+    return ExportedJob(
         first.source,
         first.source if split_source else first.declared_path,
         {name: table.summary(root) for name, table in tables.tables.items()},
@@ -202,7 +203,7 @@ def export_raw_sources(
     counts: Counter[str] = Counter()
     tables: dict[str, dict[str, dict[str, dict[str, object]]]] = {}
     input_files: dict[str, dict[str, dict[str, object]]] = {}
-    for source, file, exported, count, files in parallel_map(
+    for exported in parallel_map(
         partial(
             export,
             opts.output_dir,
@@ -212,9 +213,10 @@ def export_raw_sources(
         jobs,
         worker_count(opts.workers),
     ):
-        counts[source] += count
-        tables.setdefault(source, {})[file] = exported
-        input_files.setdefault(source, {}).update(files)
+        counts[exported.source] += exported.rows
+        source_tables = tables.setdefault(exported.source, {})
+        source_tables[exported.label] = exported.tables
+        input_files.setdefault(exported.source, {}).update(exported.inputs)
     write_summary_yaml(
         summary_path,
         {
