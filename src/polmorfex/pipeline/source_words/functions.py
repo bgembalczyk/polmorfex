@@ -155,6 +155,8 @@ from polmorfex.pipeline.singleton_lists import (
     DEFERRED_DIRNAME,
     DERIVED_PREFIX_COLUMNS,
     DERIVED_PREFIX_COLUMNS_KEY,
+    DERIVED_TEMPLATE_COLUMNS,
+    DERIVED_TEMPLATE_COLUMNS_KEY,
     EMPTY_LIST_COLUMNS,
     EMPTY_LIST_COLUMNS_KEY,
     EMPTY_NULL_COLUMNS,
@@ -179,6 +181,7 @@ from polmorfex.pipeline.singleton_lists import (
     UNWRAPPED_OBJECTS_KEY,
     CompactSenseIndexSpec,
     DerivedPrefixSpec,
+    DerivedTemplateSpec,
     ShapeConstantSpec,
     TableSplit,
     collapse_uniform_row,
@@ -541,6 +544,7 @@ class TableWriters:
     constants: dict[str, str]
     mapped: dict[str, str]
     derived_prefixes: dict[str, DerivedPrefixSpec]
+    derived_templates: dict[str, DerivedTemplateSpec]
     compact_bools: tuple[str, ...]
     unquoted_json: tuple[str, ...]
     shape_constants: dict[str, ShapeConstantSpec]
@@ -1279,6 +1283,16 @@ class TableWriters:
             if tgt_val != expected:
                 msg = (
                     f"Derived prefix invariant failed for {target_col!r}: "
+                    f"got {tgt_val!r}, expected {expected!r}"
+                )
+                raise ValueError(msg)
+        for target_col, tmpl in self.derived_templates.items():
+            src_val = processed.get(tmpl.source, "")
+            tgt_val = processed.get(target_col, "")
+            expected = f"{tmpl.prefix}{src_val}" if src_val else ""
+            if tgt_val != expected:
+                msg = (
+                    f"Derived template invariant failed for {target_col!r}: "
                     f"got {tgt_val!r}, expected {expected!r}"
                 )
                 raise ValueError(msg)
@@ -2342,6 +2356,11 @@ class TableWriters:
                 target: {"source": spec.source, "separator": spec.separator}
                 for target, spec in self.derived_prefixes.items()
             }
+        if self.derived_templates:
+            summary[DERIVED_TEMPLATE_COLUMNS_KEY] = {
+                target: {"source": spec.source, "prefix": spec.prefix}
+                for target, spec in self.derived_templates.items()
+            }
         part_compact_bools = [
             c for c in self.compact_bools if c in part_cols_set
         ]
@@ -2533,9 +2552,21 @@ def export_table(
         for target, spec in DERIVED_PREFIX_COLUMNS.get(source, {}).items()
         if target in after_const and spec.source in after_const
     }
+    derived_templates = (
+        {
+            target: spec
+            for target, spec in DERIVED_TEMPLATE_COLUMNS.get(
+                source, {}
+            ).items()
+            if target in after_const and spec.source in after_const
+        }
+        if table == "lexical_entries"
+        else {}
+    )
     shape_constants = shape_constant_columns_for(source, after_const)
     kept_columns = drop_columns(
-        after_const, (*mapped, *derived_prefixes, *shape_constants)
+        after_const,
+        (*mapped, *derived_prefixes, *derived_templates, *shape_constants),
     )
     companions = companion_tables_for(source, kept_columns)
     main_companion_cols = tuple(
@@ -2576,6 +2607,7 @@ def export_table(
         constants=constants,
         mapped=mapped,
         derived_prefixes=derived_prefixes,
+        derived_templates=derived_templates,
         compact_bools=tuple(
             c
             for c in COMPACT_BOOL_COLUMNS.get(source, ())

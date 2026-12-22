@@ -34,6 +34,8 @@ class TextCleanupSpec:
     leading_ellipsis_columns: tuple[str, ...] = ()
     strip_zero_width: bool = False
     normalize_newlines: bool = False
+    strip_plain_columns: tuple[str, ...] = ()
+    strip_nested_json_columns: tuple[str, ...] = ()
     noted_prefixes: tuple[tuple[str, str, str], ...] = ()
 
 
@@ -41,6 +43,14 @@ TEXT_CLEANUP_SPECS: dict[str, TextCleanupSpec] = {
     "obserwatorium_uw": TextCleanupSpec(
         strip_zero_width=True,
         normalize_newlines=True,
+    ),
+    "plwordnet": TextCleanupSpec(
+        normalize_newlines=True,
+        strip_plain_columns=("written_form",),
+        strip_nested_json_columns=(
+            "record.children.text",
+            "record.children.children.text",
+        ),
     ),
     "wiktionary_prefixes": TextCleanupSpec(
         placeholder="-",
@@ -64,6 +74,7 @@ class TextCleanupStats:
     leading_ellipsis_stripped: int = 0
     zero_width_cleaned_cells: int = 0
     newlines_normalized_cells: int = 0
+    stripped_values: dict[str, int] = field(default_factory=dict)
     noted_prefixes: dict[str, int] = field(default_factory=dict)
 
     def merge(self, other: TextCleanupStats) -> None:
@@ -72,6 +83,10 @@ class TextCleanupStats:
         self.leading_ellipsis_stripped += other.leading_ellipsis_stripped
         self.zero_width_cleaned_cells += other.zero_width_cleaned_cells
         self.newlines_normalized_cells += other.newlines_normalized_cells
+        for key, count in other.stripped_values.items():
+            self.stripped_values[key] = (
+                self.stripped_values.get(key, 0) + count
+            )
         for key, count in other.noted_prefixes.items():
             self.noted_prefixes[key] = self.noted_prefixes.get(key, 0) + count
 
@@ -96,6 +111,10 @@ class TextCleanupStats:
             entry["zero_width_cleaned_cells"] = self.zero_width_cleaned_cells
         if self.newlines_normalized_cells:
             entry["newlines_normalized_cells"] = self.newlines_normalized_cells
+        if self.stripped_values:
+            entry["stripped_values"] = dict(
+                sorted(self.stripped_values.items())
+            )
         if self.noted_prefixes:
             entry["kept_notes"] = dict(sorted(self.noted_prefixes.items()))
         if entry:
@@ -186,6 +205,51 @@ def _apply_char_cleanup(
             stats.newlines_normalized_cells += int(nl_c)
 
 
+def _strip_nested_strings(value: object) -> tuple[object, int]:
+    """Recursively ``.strip()`` strings inside nested JSON lists."""
+    if isinstance(value, str):
+        cleaned = value.strip()
+        return cleaned, int(cleaned != value)
+    if isinstance(value, list):
+        out: list[object] = []
+        total = 0
+        for item in value:
+            c_item, count = _strip_nested_strings(item)
+            out.append(c_item)
+            total += count
+        return out, total
+    return value, 0
+
+
+def _apply_strip_cleanup(
+    updated: dict[str, str],
+    spec: TextCleanupSpec,
+    part_cols: set[str],
+    stats: TextCleanupStats,
+) -> None:
+    """Trim leading/trailing whitespace in configured columns."""
+    for col in spec.strip_plain_columns:
+        if col not in part_cols:
+            continue
+        val = updated.get(col, "")
+        cleaned = val.strip()
+        if cleaned != val:
+            updated[col] = cleaned
+            stats.stripped_values[col] = stats.stripped_values.get(col, 0) + 1
+    for col in spec.strip_nested_json_columns:
+        if col not in part_cols:
+            continue
+        val = updated.get(col, "")
+        if not val:
+            continue
+        cleaned_obj, count = _strip_nested_strings(json.loads(val))
+        if count:
+            updated[col] = json_text(cleaned_obj)
+            stats.stripped_values[col] = (
+                stats.stripped_values.get(col, 0) + count
+            )
+
+
 def clean_text_row(
     row: Mapping[str, str],
     spec: TextCleanupSpec | None,
@@ -209,6 +273,8 @@ def clean_text_row(
         _apply_char_cleanup(
             updated, spec, part_cols, json_cols or set(), stats
         )
+    if spec.strip_plain_columns or spec.strip_nested_json_columns:
+        _apply_strip_cleanup(updated, spec, part_cols, stats)
     for col, prefix, note_key in spec.noted_prefixes:
         if col not in part_cols:
             continue

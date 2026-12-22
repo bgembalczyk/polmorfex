@@ -56,6 +56,7 @@ REQUIRED_COLUMNS_KEY = "required_columns"
 CONSTANT_COLUMNS_KEY = "constant_columns"
 MAPPED_COLUMNS_KEY = "mapped_columns"
 DERIVED_PREFIX_COLUMNS_KEY = "derived_prefix_columns"
+DERIVED_TEMPLATE_COLUMNS_KEY = "derived_template_columns"
 COMPACT_BOOL_COLUMNS_KEY = "compact_bool_columns"
 UNQUOTED_JSON_COLUMNS_KEY = "unquoted_json_columns"
 SHAPE_CONSTANT_COLUMNS_KEY = "shape_constant_columns"
@@ -198,6 +199,7 @@ CONSTANT_COLUMNS: dict[str, dict[str, str]] = {
     "kaikki_plwiktionary": KAIKKI_PL_CONSTANT_COLUMNS,
     "nkjp1m": {"dataset": "nkjp1m"},
     "obserwatorium_uw": {"dataset": "obserwatorium_uw"},
+    "plwordnet": {"dataset": "plwordnet"},
     "wiktionary_prefixes": {"dataset": "wiktionary_prefixes"},
     "wiktionary_suffixes": {"dataset": "wiktionary_suffixes"},
 }
@@ -240,6 +242,20 @@ class DerivedPrefixSpec:
 # Columns equal to the prefix of a sibling JSON string column.
 DERIVED_PREFIX_COLUMNS: dict[str, dict[str, DerivedPrefixSpec]] = {
     "nkjp1m": {"poses": DerivedPrefixSpec("tags", ":")},
+}
+
+
+@dataclass(frozen=True, slots=True)
+class DerivedTemplateSpec:
+    """Column equal to ``f"{prefix}{row[source]}"``."""
+
+    source: str
+    prefix: str
+
+
+# Per-source columns derived by prepending a constant prefix to a key.
+DERIVED_TEMPLATE_COLUMNS: dict[str, dict[str, DerivedTemplateSpec]] = {
+    "plwordnet": {"id": DerivedTemplateSpec("position", "plwn-ent-")},
 }
 
 # JSON booleans stored compactly as ``""`` (false) / ``"1"`` (true).
