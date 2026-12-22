@@ -785,7 +785,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-198 — obiektowy writer tabel relacji w `relation_tables` zamiast przekazywania stanu i słowników `WrittenTable`
 
-- [ ] Przepisać zestaw funkcji zapisu w
+- [x] Przepisać zestaw funkcji zapisu w
   `src/polmorfex/pipeline/relation_tables/functions.py`
   (`write_active_inflections_table`, `write_queued_inflections_file`,
   `write_identity_forms_table`, `write_conflict_file`,
