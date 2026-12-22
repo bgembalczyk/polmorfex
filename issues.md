@@ -534,9 +534,13 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-190 — upublicznić `_parquet_ranges` w `parsed_parquet/reading.py`
 
-- [ ] Zamienić prywatną funkcję `_parquet_ranges` w
+- [x] Zamienić prywatną funkcję `_parquet_ranges` w
   `src/polmorfex/pipeline/parsed_parquet/reading.py` na publiczną
   `parquet_ranges` i dopisać ją do re-eksportów pakietu.
+  (Wykonano 2026-12-22: przemianowana definicja i oba wywołania
+  (`parquet_readers`, `parquet_batch_readers`); `parquet_ranges` dopisana
+  do importu i `__all__` w `parsed_parquet/__init__.py`. Ruff, mypy
+  --strict (300 plików) i 449 testów czyste; zachowanie bez zmian.)
 
 Analiza (stan `HEAD` po `cb726d8`):
 
