@@ -1,72 +1,23 @@
 """Tests for merging the tokens of a verb form in the CCPL table."""
 
 import json
-from typing import Any
 
 import pytest
 
 from polmorfex.pipeline.ccpl_table import (
-    TOKEN_ROWS,
     build_token,
     split_record,
 )
 from polmorfex.pipeline.normalized_words.adapters import ccpl
-
-PRAET = "praet:sg:f:perf"
-AGLT = "aglt:sg:pri:imperf:nwok"
-Token = tuple[str, str, str]
-JSON_COLUMNS = {*TOKEN_ROWS.columns, *TOKEN_ROWS.positions}
-
-
-def token_node(form: str, base: str, ctag: str) -> dict[str, Any]:
-    """Return the JSON of a ``tok`` with one analysis."""
-    return {
-        "tag": "tok",
-        "children": [
-            {"tag": "orth", "text": form},
-            {
-                "tag": "lex",
-                "attributes": {"disamb": "1"},
-                "children": [
-                    {"tag": "base", "text": base},
-                    {"tag": "ctag", "text": ctag},
-                ],
-            },
-        ],
-    }
-
-
-def sentence(tokens: list[Token], joined: set[int]) -> dict[str, str]:
-    """Return a sentence with an ``ns`` after the tokens ``joined``."""
-    children: list[dict[str, Any]] = []
-    for number, (form, base, ctag) in enumerate(tokens):
-        children.append(token_node(form, base, ctag))
-        if number in joined:
-            children.append({"tag": "ns"})
-    record = {
-        "tag": "sentence",
-        "attributes": {"id": "s1"},
-        "children": children,
-    }
-    return {"id": "s1", "record": json.dumps(record), "dataset": "ccpl"}
-
-
-def merge(tokens: list[Token], joined: set[int]) -> list[dict[str, Any]]:
-    """Return the rows of tokens of the sentence, decoded."""
-    row = split_record(sentence(tokens, joined))
-    rows = TOKEN_ROWS.explode(row, 1)
-    return [
-        {
-            name: json.loads(value) if name in JSON_COLUMNS else value
-            for name, value in token.items()
-        }
-        for token in rows
-    ]
-
-
-def forms(rows: list[dict[str, Any]]) -> list[str]:
-    """Return the forms of the rows."""
-    return [row["orth"] for row in rows]
+from tests.test_helpers import (
+    AGLT,
+    PRAET,
+    UNCHANGED,
+    Token,
+    ccpl_merge_forms,
+    merge,
+    token_node,
+)
 
 
 def test_praet_and_agglutinant_make_one_form() -> None:
@@ -93,7 +44,7 @@ def test_praet_and_particle_make_a_conditional_in_third_person() -> None:
         ],
         joined={0},
     )
-    assert forms(rows) == ["chciałby"]
+    assert ccpl_merge_forms(rows) == ["chciałby"]
     assert rows[0]["lex.ctag"] == ["cond:sg:m1:ter:imperf"]
     assert rows[0]["lex.base"] == ["chcieć"]
     assert rows[0]["segments.orth"] == ["chciał", "by"]
@@ -110,7 +61,7 @@ def test_praet_particle_and_agglutinant_make_one_form() -> None:
         ],
         joined={0, 1},
     )
-    assert forms(rows) == ["chciałbym", "tego"]
+    assert ccpl_merge_forms(rows) == ["chciałbym", "tego"]
     assert rows[0]["lex.ctag"] == ["cond:sg:m1:pri:imperf"]
     assert rows[0]["segments.ns"] == [True, True, False]
     assert rows[1]["segments.orth"] == []
@@ -126,7 +77,7 @@ def test_ns_of_the_last_segment_is_kept() -> None:
         ("ale", "ale", "conj"),
     ]
     rows = merge(tokens, joined={1, 2})
-    assert forms(rows) == ["Wczoraj", "kupiłam", ",", "ale"]
+    assert ccpl_merge_forms(rows) == ["Wczoraj", "kupiłam", ",", "ale"]
     assert [row["ns"] for row in rows] == [False, True, False, False]
     assert rows[1]["segments.ns"][0] is True
 
@@ -163,7 +114,7 @@ def test_two_groups_next_to_each_other_are_both_merged() -> None:
         ("by", "by", "qub"),
     ]
     rows = merge(tokens, joined={0, 2})
-    assert forms(rows) == ["kupiłam", "chciałby"]
+    assert ccpl_merge_forms(rows) == ["kupiłam", "chciałby"]
 
 
 def test_marks_of_the_stem_are_ignored_in_the_new_tag() -> None:
@@ -189,7 +140,7 @@ def test_marks_of_the_stem_are_ignored_in_the_new_tag() -> None:
 def test_upper_case_agglutinant_is_merged() -> None:
     """The form of the agglutinant is compared without its case."""
     rows = merge([("KUPIŁA", "kupić", PRAET), ("M", "być", AGLT)], joined={0})
-    assert forms(rows) == ["KUPIŁAM"]
+    assert ccpl_merge_forms(rows) == ["KUPIŁAM"]
 
 
 def test_repeated_identical_analyses_count_as_one() -> None:
@@ -214,72 +165,6 @@ def test_repeated_identical_analyses_count_as_one() -> None:
     ]
 
 
-UNCHANGED: list[tuple[str, list[Token], set[int]]] = [
-    (
-        "the number of the verb and the agglutinant differ",
-        [("kupili", "kupić", "praet:pl:m1:perf"), ("m", "być", AGLT)],
-        {0},
-    ),
-    (
-        "a space follows the verb",
-        [("kupiła", "kupić", PRAET), ("m", "być", AGLT)],
-        set(),
-    ),
-    (
-        "by is a complementizer",
-        [("kupiła", "kupić", PRAET), ("by", "by", "comp")],
-        {0},
-    ),
-    (
-        "winien is not a praet",
-        [("winien", "winien", "winien:sg:m1:imperf"), ("em", "być", AGLT)],
-        {0},
-    ),
-    (
-        "the tag of the verb is bare",
-        [("kupiła", "kupić", "praet"), ("m", "być", AGLT)],
-        {0},
-    ),
-    (
-        "the agglutinant is not być",
-        [("kupiła", "kupić", PRAET), ("m", "mieć", AGLT)],
-        {0},
-    ),
-    (
-        "the form of the agglutinant does not fit its tag",
-        [
-            ("kupiła", "kupić", PRAET),
-            ("ś", "być", "aglt:sg:pri:imperf:nwok"),
-        ],
-        {0},
-    ),
-    (
-        "the form is not an agglutinant",
-        [("kupiła", "kupić", PRAET), ("x", "być", AGLT)],
-        {0},
-    ),
-    (
-        "the second token is not an agglutinant",
-        [("kupiła", "kupić", PRAET), ("dom", "dom", "subst:sg:nom:m3")],
-        {0},
-    ),
-    (
-        "the particle is followed by an agglutinant that disagrees",
-        [
-            ("chciał", "chcieć", "praet:sg:m1:imperf"),
-            ("by", "by", "qub"),
-            ("śmy", "być", "aglt:pl:pri:imperf:nwok"),
-        ],
-        {0, 1},
-    ),
-    (
-        "the verb is the last token",
-        [("m", "być", AGLT), ("kupiła", "kupić", PRAET)],
-        {1},
-    ),
-]
-
-
 @pytest.mark.parametrize(
     ("tokens", "joined"),
     [pytest.param(t, j, id=name) for name, t, j in UNCHANGED],
@@ -289,7 +174,7 @@ def test_tokens_that_do_not_fit_stay_as_they_were(
 ) -> None:
     """Every token keeps its row, and has no segments."""
     rows = merge(tokens, joined)
-    assert forms(rows) == [form for form, _, _ in tokens]
+    assert ccpl_merge_forms(rows) == [form for form, _, _ in tokens]
     assert [row["lex.ctag"] for row in rows] == [[c] for _, _, c in tokens]
     assert all(row["segments.orth"] == [] for row in rows)
 
@@ -304,7 +189,7 @@ def test_agglutinant_after_a_space_is_left_out_of_the_conditional() -> None:
         ],
         joined={0},
     )
-    assert forms(rows) == ["chciałby", "m"]
+    assert ccpl_merge_forms(rows) == ["chciałby", "m"]
 
 
 def test_ambiguous_analyses_are_not_merged() -> None:

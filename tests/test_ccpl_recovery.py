@@ -4,24 +4,10 @@ import json
 
 from polmorfex.pipeline.ccpl_table import (
     TOKEN_ROWS,
-    Found,
     recover_tokens,
     split_record,
 )
-
-
-def tok(form: str, base: str, ctag: str) -> str:
-    """Return the XML of an analysed token."""
-    return (
-        f"<tok>\n <orth>{form}</orth>\n"
-        f'<lex disamb="1"><base>{base}</base><ctag>{ctag}</ctag></lex>\n'
-        "</tok>\n"
-    )
-
-
-def forms(found: list[Found]) -> list[str]:
-    """Return the forms of the recovered tokens."""
-    return [item.token["orth"] for item in found]
+from tests.test_helpers import ccpl_recovery_forms, tok
 
 
 def test_each_token_is_read_on_its_own() -> None:
@@ -33,7 +19,7 @@ def test_each_token_is_read_on_its_own() -> None:
         + "</sentence>"
     )
     found = recover_tokens(xml)
-    assert forms(found) == ["a", "M", "b"]
+    assert ccpl_recovery_forms(found) == ["a", "M", "b"]
     assert [item.analysed for item in found] == [True, False, True]
     assert found[1].token["lex.base"] == found[1].token["lex.ctag"] == []
     assert found[0].token["lex.base"] == ["a"]
@@ -47,7 +33,7 @@ def test_a_token_that_lacks_only_its_end_tag_keeps_its_analysis() -> None:
         "<ns/>" + tok("b", "b", "qub") + "</sentence>"
     )
     found = recover_tokens(xml)
-    assert forms(found) == ["@www", "b"]
+    assert ccpl_recovery_forms(found) == ["@www", "b"]
     assert [item.analysed for item in found] == [True, True]
     assert [item.ns for item in found] == [True, False]
 
@@ -55,7 +41,7 @@ def test_a_token_that_lacks_only_its_end_tag_keeps_its_analysis() -> None:
 def test_entities_are_unescaped_and_no_form_is_repeated() -> None:
     """The form of a token that is only known by its ``orth``."""
     xml = "<sentence><tok><orth>a&amp;b</orth></sentence>"
-    assert forms(recover_tokens(xml)) == ["a&b"]
+    assert ccpl_recovery_forms(recover_tokens(xml)) == ["a&b"]
 
 
 def test_verb_forms_are_merged_inside_a_closed_sentence() -> None:
@@ -71,10 +57,13 @@ def test_verb_forms_are_merged_inside_a_closed_sentence() -> None:
         "{end}"
     )
     merged = recover_tokens(xml.format(end="</sentence>"))
-    assert forms(merged) == ["kupiłam"]
+    assert ccpl_recovery_forms(merged) == ["kupiłam"]
     assert merged[0].token["segments.orth"][0] == "kupiła"
     # A sentence without its end tag is not confirmed: no merge.
-    assert forms(recover_tokens(xml.format(end=""))) == ["kupiła", "m"]
+    assert ccpl_recovery_forms(recover_tokens(xml.format(end=""))) == [
+        "kupiła",
+        "m",
+    ]
 
 
 def test_verb_forms_are_not_merged_across_sentences() -> None:
@@ -87,7 +76,7 @@ def test_verb_forms_are_not_merged_across_sentences() -> None:
         '<lex disamb="1"><base>być</base>'
         "<ctag>aglt:sg:pri:imperf:nwok</ctag></lex></tok></sentence>"
     )
-    assert forms(recover_tokens(xml)) == ["kupiła", "m"]
+    assert ccpl_recovery_forms(recover_tokens(xml)) == ["kupiła", "m"]
 
 
 def test_a_broken_document_has_rows_like_any_other() -> None:

@@ -11,8 +11,16 @@ from pathlib import Path
 from tempfile import mkdtemp
 from typing import TYPE_CHECKING, Any, cast
 
-from polmorfex.core.constants import SAMPLE_MODULUS
-from polmorfex.core.io import RUN_MANIFEST_FILENAME, dump_yaml, load_yaml
+from polmorfex.core.constants import (
+    MAX_SAMPLE_ROWS,
+    SAMPLE_MODULUS,
+)
+from polmorfex.core.io import (
+    RUN_MANIFEST_FILENAME,
+    SampledTsvWriter,
+    dump_yaml,
+    load_yaml,
+)
 from polmorfex.core.io.functions import open_tsv
 from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.core.paths import (
@@ -22,11 +30,12 @@ from polmorfex.core.paths import (
 )
 from polmorfex.core.source_flags import (
     Capability,
+    SourceFlag,
     public_source_ids,
     spec_of,
 )
 from polmorfex.pipeline import MorphInventoryOptions, build_morph_inventory
-from polmorfex.pipeline.ccpl_table import split_record
+from polmorfex.pipeline.ccpl_table import TOKEN_ROWS, Found, split_record
 from polmorfex.pipeline.manual_segmentations import Annotation
 from polmorfex.pipeline.parsed_sources import (
     ParsedSourcesOptions,
@@ -1334,3 +1343,180 @@ def set_compression(downloads_dir: Path, *, compressed: bool) -> None:
                 gzip.decompress(path.read_bytes())
             )
         path.unlink()
+
+
+EXPECTED_LCP = 3
+EXPECTED_SAMPLE_ROWS = 1
+
+
+def sample_words(path: Path, order: list[int]) -> list[str]:
+    """Write ``order`` as sampled rows and return the sampled words."""
+    with ExitStack() as stack:
+        writer = SampledTsvWriter(
+            stack,
+            (path / "t.tsv", path / "sample_t.tsv"),
+            ["word"],
+            public_sources=SourceFlag.SGJP,
+        )
+        for i in order:
+            writer.write((f"w{i}",), sampled=True, sources=SourceFlag.SGJP)
+    assert writer.sample_rows <= MAX_SAMPLE_ROWS
+    lines = (path / "sample_t.tsv").read_text(encoding="utf-8").splitlines()
+    return [line.split("\t")[0] for line in lines[1:]]
+
+
+def sample_after(path: Path, order: list[int]) -> tuple[int, set[str]]:
+    """Write unsampled rows and return the topped-up sample."""
+    with ExitStack() as stack:
+        writer = SampledTsvWriter(
+            stack,
+            (path / "t.tsv", path / "sample_t.tsv"),
+            ["word"],
+            public_sources=SourceFlag.SGJP,
+        )
+        for i in order:
+            writer.write((f"w{i}",), sampled=False, sources=SourceFlag.SGJP)
+    lines = (path / "sample_t.tsv").read_text(encoding="utf-8").splitlines()
+    return writer.sample_rows, {line.split("\t")[0] for line in lines[1:]}
+
+
+USAGE_ERROR = 2
+
+
+def tok(form: str, base: str, ctag: str) -> str:
+    """Return the XML of an analysed token."""
+    return (
+        f"<tok>\n <orth>{form}</orth>\n"
+        f'<lex disamb="1"><base>{base}</base><ctag>{ctag}</ctag></lex>\n'
+        "</tok>\n"
+    )
+
+
+def ccpl_recovery_forms(found: list[Found]) -> list[str]:
+    """Return the forms of the recovered tokens."""
+    return [item.token["orth"] for item in found]
+
+
+PRAET = "praet:sg:f:perf"
+AGLT = "aglt:sg:pri:imperf:nwok"
+Token = tuple[str, str, str]
+JSON_COLUMNS = {*TOKEN_ROWS.columns, *TOKEN_ROWS.positions}
+
+
+def token_node(form: str, base: str, ctag: str) -> dict[str, Any]:
+    """Return the JSON of a ``tok`` with one analysis."""
+    return {
+        "tag": "tok",
+        "children": [
+            {"tag": "orth", "text": form},
+            {
+                "tag": "lex",
+                "attributes": {"disamb": "1"},
+                "children": [
+                    {"tag": "base", "text": base},
+                    {"tag": "ctag", "text": ctag},
+                ],
+            },
+        ],
+    }
+
+
+def ccpl_merge_sentence(
+    tokens: list[Token], joined: set[int]
+) -> dict[str, str]:
+    """Return a sentence with an ``ns`` after the tokens ``joined``."""
+    children: list[dict[str, Any]] = []
+    for number, (form, base, ctag) in enumerate(tokens):
+        children.append(token_node(form, base, ctag))
+        if number in joined:
+            children.append({"tag": "ns"})
+    record = {
+        "tag": "sentence",
+        "attributes": {"id": "s1"},
+        "children": children,
+    }
+    return {"id": "s1", "record": json.dumps(record), "dataset": "ccpl"}
+
+
+def merge(tokens: list[Token], joined: set[int]) -> list[dict[str, Any]]:
+    """Return the rows of tokens of the sentence, decoded."""
+    row = split_record(ccpl_merge_sentence(tokens, joined))
+    rows = TOKEN_ROWS.explode(row, 1)
+    return [
+        {
+            name: json.loads(value) if name in JSON_COLUMNS else value
+            for name, value in token.items()
+        }
+        for token in rows
+    ]
+
+
+def ccpl_merge_forms(rows: list[dict[str, Any]]) -> list[str]:
+    """Return the forms of the rows."""
+    return [row["orth"] for row in rows]
+
+
+UNCHANGED: list[tuple[str, list[Token], set[int]]] = [
+    (
+        "the number of the verb and the agglutinant differ",
+        [("kupili", "kupić", "praet:pl:m1:perf"), ("m", "być", AGLT)],
+        {0},
+    ),
+    (
+        "a space follows the verb",
+        [("kupiła", "kupić", PRAET), ("m", "być", AGLT)],
+        set(),
+    ),
+    (
+        "by is a complementizer",
+        [("kupiła", "kupić", PRAET), ("by", "by", "comp")],
+        {0},
+    ),
+    (
+        "winien is not a praet",
+        [("winien", "winien", "winien:sg:m1:imperf"), ("em", "być", AGLT)],
+        {0},
+    ),
+    (
+        "the tag of the verb is bare",
+        [("kupiła", "kupić", "praet"), ("m", "być", AGLT)],
+        {0},
+    ),
+    (
+        "the agglutinant is not być",
+        [("kupiła", "kupić", PRAET), ("m", "mieć", AGLT)],
+        {0},
+    ),
+    (
+        "the form of the agglutinant does not fit its tag",
+        [
+            ("kupiła", "kupić", PRAET),
+            ("ś", "być", "aglt:sg:pri:imperf:nwok"),
+        ],
+        {0},
+    ),
+    (
+        "the form is not an agglutinant",
+        [("kupiła", "kupić", PRAET), ("x", "być", AGLT)],
+        {0},
+    ),
+    (
+        "the second token is not an agglutinant",
+        [("kupiła", "kupić", PRAET), ("dom", "dom", "subst:sg:nom:m3")],
+        {0},
+    ),
+    (
+        "the particle is followed by an agglutinant that disagrees",
+        [
+            ("chciał", "chcieć", "praet:sg:m1:imperf"),
+            ("by", "by", "qub"),
+            ("śmy", "być", "aglt:pl:pri:imperf:nwok"),
+        ],
+        {0, 1},
+    ),
+    (
+        "the verb is the last token",
+        [("m", "być", AGLT), ("kupiła", "kupić", PRAET)],
+        {1},
+    ),
+]
