@@ -31,6 +31,7 @@ from polmorfex.pipeline.lifted_tables.kaikki_keys import (
     KAIKKI_EN_ADMIN_CATEGORIES,
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
 )
+from polmorfex.pipeline.related_cleanup import RELATED_KEY
 from polmorfex.pipeline.singleton_lists import (
     AMBIGUOUS_MAPPED_REASON,
     COMPACT_SENSE_INDEX_KEY,
@@ -5204,3 +5205,82 @@ def test_stage00b_kaikki_pl_stage2_round_trip(tmp_path: Path) -> None:
         assert json.loads(rec.cells["senses"]) == expected["senses"]
         if "forms" in expected:
             assert json.loads(rec.cells["forms"]) == expected["forms"]
+
+
+def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
+    """Verify PL related normalization and collocation splitting."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_plwiktionary")
+    records: list[dict[str, Any]] = [
+        {
+            "word": "Piotr",
+            "pos": "name",
+            "pos_title": "nazwa własna",
+            "related": [
+                {"word": "Piotrek", "sense_index": "1.1", "tags": ["noun"]},
+                {"word": "Piotrowy", "tags": ["adjective"]},
+                {"word": "Piotruś", "sense_index": "1-2", "tags": ["noun"]},
+                {
+                    "word": "pan Piotr • święty Piotr",
+                    "sense_index": "1.1",
+                },
+                {"word": "zob. Piotrusia"},
+                {"word": "Piotr"},
+            ],
+            "senses": [{"glosses": ["imię męskie"], "sense_index": "1.1"}],
+            "dataset": "kaikki_plwiktionary",
+        },
+        {
+            "word": "Jan",
+            "pos": "name",
+            "pos_title": "nazwa własna",
+            "related": [{"word": "pan Jan • święty Jan"}],
+            "senses": [{"glosses": ["imię męskie"], "sense_index": "1.1"}],
+            "dataset": "kaikki_plwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_plwiktionary",
+        "pl.jsonl.gz",
+        records,
+        json_columns=["word", "pos", "pos_title", "related", "senses"],
+    )
+    out = tmp_path / "00b"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_plwiktionary",),
+        )
+    )
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    pl_tbl = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
+    for col in ("related.word", "related.sense_index", "related.tags"):
+        assert col not in pl_tbl["columns"]
+    rel_meta = pl_tbl[RELATED_KEY]
+    expected_clean = 5
+    assert rel_meta["rows"] == expected_clean
+    assert rel_meta["collocations_file"]["items"] == TWO
+    assert rel_meta["collocations_file"]["affected_rows"] == TWO
+    assert rel_meta["kept_notes"] == {
+        "zob_prefix": 1,
+        "por_prefix": 0,
+        "self_references": 1,
+    }
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_plwiktionary",
+            summary["tables"]["kaikki_plwiktionary"],
+        ).records("records")
+    )
+    assert json.loads(read_back[0].cells["related"]) == [
+        {"word": "Piotrek", "sense_index": "1.1", "tags": ["noun"]},
+        {"word": "Piotrowy", "tags": ["adjective"]},
+        {"word": "Piotruś", "sense_index": "1-2", "tags": ["noun"]},
+        {"word": "zob. Piotrusia"},
+        {"word": "Piotr"},
+    ]
+    assert read_back[1].cells["related"] == ""

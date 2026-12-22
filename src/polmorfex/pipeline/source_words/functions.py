@@ -100,6 +100,20 @@ from polmorfex.pipeline.lifted_tables.constants import (
     SEPARATOR,
 )
 from polmorfex.pipeline.lifted_tables.functions import part as lifted_part
+from polmorfex.pipeline.related_cleanup import (
+    RELATED_CLEANUP_SOURCES,
+    RELATED_COLLOCATIONS_COLUMNS,
+    RELATED_COLLOCATIONS_JSON_COLUMNS,
+    RELATED_COLUMNS,
+    RELATED_EQUAL_SENSE_MARKER,
+    RELATED_JSON_COLUMNS,
+    RELATED_KEY,
+    RELATED_SOURCE_COLUMNS,
+    RELATED_TAGS_SCHEMA_COLUMNS,
+    RELATED_TAGS_SCHEMA_JSON_COLUMNS,
+    RelatedNotes,
+    extract_related_rows,
+)
 from polmorfex.pipeline.sample_words import (
     in_sample,
     row_words,
@@ -498,6 +512,7 @@ class TableWriters:
     derived_head_rules: dict[str, DerivedHeadRule]
     template_filters: tuple[TemplateFilterRule, ...]
     clean_etymology: bool
+    clean_related: bool
     dedup_groups: dict[str, tuple[str, ...]]
     deduplicate_rows: bool
     companions: tuple[tuple[CompanionTableSpec, tuple[str, ...]], ...]
@@ -531,6 +546,14 @@ class TableWriters:
     etymology_nodes_multi_tmpl: dict[str, bool]
     etymology_links: dict[str, SampledTsvWriter]
     etymology_links_rows: dict[str, int]
+    related_writers: dict[str, SampledTsvWriter]
+    related_rows_count: dict[str, int]
+    related_tags_writers: dict[str, SampledTsvWriter]
+    related_tags_ids: dict[str, dict[str, str]]
+    related_colloc_writers: dict[str, SampledTsvWriter]
+    related_colloc_affected: dict[str, int]
+    related_colloc_items: dict[str, int]
+    related_notes: dict[str, RelatedNotes]
     seen_rows: dict[str, set[tuple[str, ...]]]
     dropped_dup_rows: dict[str, int]
     companion_writers: dict[tuple[str, str], SampledTsvWriter]
@@ -671,6 +694,12 @@ class TableWriters:
             part, "etymology_links"
         ):
             dropped.append("etymology_links")
+        if self.clean_related:
+            dropped.extend(
+                col
+                for col in RELATED_SOURCE_COLUMNS
+                if self._part_has_col(part, col)
+            )
         if split := self.splits.get(part):
             comp_cols = tuple(
                 col for _, cols in self._companions_for(part) for col in cols
@@ -861,6 +890,12 @@ class TableWriters:
                 sampling,
             )
         self._extract_forms_sense_index(
+            stack,
+            (active_part, active_target),
+            (record_row, processed),
+            sampling,
+        )
+        self._write_related(
             stack,
             (active_part, active_target),
             (record_row, processed),
@@ -1184,6 +1219,8 @@ class TableWriters:
             part, self.forms_sense_index_rule.target_column
         ):
             available.add(self.forms_sense_index_rule.target_column)
+        if self.clean_related:
+            available.update(RELATED_SOURCE_COLUMNS)
         active_groups = {
             group: cols
             for group, cols in self.dedup_groups.items()
@@ -1313,6 +1350,110 @@ class TableWriters:
             sampled=sampled,
             key=key,
         )
+
+    def _write_related(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        record: tuple[int, dict[str, str]],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Split ``related.*`` into clean and collocation tables."""
+        if not self.clean_related:
+            return
+        part, active_target = location
+        record_row, row = record
+        related, collocations, notes = extract_related_rows(row)
+        if not related and not collocations:
+            return
+        sampled, key = sampling
+        acc = self.related_notes.setdefault(part, RelatedNotes())
+        acc.zob_prefix += notes.zob_prefix
+        acc.por_prefix += notes.por_prefix
+        acc.self_references += notes.self_references
+        if related:
+            if part not in self.related_writers:
+                target = active_target.with_name(
+                    self._sidecar_name(part, f"related{TSV_SUFFIX}")
+                )
+                self.related_writers[part] = open_writer(
+                    stack, target, list(RELATED_COLUMNS)
+                )
+            rel_writer = self.related_writers[part]
+            self.related_rows_count[part] = (
+                self.related_rows_count.get(part, 0) + 1
+            )
+            for item in related:
+                tags_id = (
+                    self._intern_related_tags(
+                        stack, part, active_target, item.tags_json
+                    )
+                    if item.tags_json
+                    else ""
+                )
+                values = item.to_cells(record_row, tags_id)
+                rel_writer.write_public(
+                    values,
+                    self._public_row(rel_writer, values),
+                    sampled=sampled,
+                    key=key,
+                )
+        if collocations:
+            if part not in self.related_colloc_writers:
+                target = active_target.with_name(
+                    self._sidecar_name(
+                        part, f"related_collocations{TSV_SUFFIX}"
+                    )
+                )
+                self.related_colloc_writers[part] = open_writer(
+                    stack, target, list(RELATED_COLLOCATIONS_COLUMNS)
+                )
+            col_writer = self.related_colloc_writers[part]
+            self.related_colloc_affected[part] = (
+                self.related_colloc_affected.get(part, 0) + 1
+            )
+            self.related_colloc_items[part] = self.related_colloc_items.get(
+                part, 0
+            ) + len(collocations)
+            for col_item in collocations:
+                values = col_item.to_cells(record_row)
+                col_writer.write_public(
+                    values,
+                    self._public_row(col_writer, values),
+                    sampled=sampled,
+                    key=key,
+                )
+
+    def _intern_related_tags(
+        self,
+        stack: ExitStack,
+        part: str,
+        active_target: Path,
+        tags_json: str,
+    ) -> str:
+        """Assign or return a schema ID for ``related.tags`` JSON."""
+        mapping = self.related_tags_ids.setdefault(part, {})
+        item_id = mapping.get(tags_json)
+        if item_id is not None:
+            return item_id
+        item_id = str(len(mapping) + 1)
+        mapping[tags_json] = item_id
+        if part not in self.related_tags_writers:
+            target = active_target.with_name(
+                self._sidecar_name(part, f"related_tags_schemas{TSV_SUFFIX}")
+            )
+            self.related_tags_writers[part] = open_writer(
+                stack, target, list(RELATED_TAGS_SCHEMA_COLUMNS)
+            )
+        writer = self.related_tags_writers[part]
+        pair = (item_id, tags_json)
+        writer.write_public(
+            pair,
+            self._public_row(writer, pair),
+            sampled=True,
+            key=item_id,
+        )
+        return item_id
 
     def _compact_sense_index_cell(
         self, row: dict[str, str], part_cols: set[str]
@@ -1600,6 +1741,7 @@ class TableWriters:
                 *part_derived_si,
                 *part_compact_si,
                 *part_extracted_links,
+                *(RELATED_SOURCE_COLUMNS if self.clean_related else ()),
                 *part_dict_cols,
             ),
         )
@@ -1679,6 +1821,7 @@ class TableWriters:
                 ),
             )
         self._apply_etymology_links_metadata(summary, part)
+        self._apply_related_metadata(summary, part)
         if self.form_header_rule and (
             part in self.form_headers
             or self.form_headers_standard.get(part, 0) > 0
@@ -1692,10 +1835,54 @@ class TableWriters:
                     self.form_headers_standard.get(part, 0),
                 ),
             )
+        self._apply_derived_row_metadata(summary, part)
+        return summary
+
+    def _apply_derived_row_metadata(
+        self, summary: dict[str, Any], part: str
+    ) -> None:
+        """Attach forms.source, forms.sense_index and head metadata."""
         self._apply_forms_source_metadata(summary, part)
         self._apply_forms_sense_index_metadata(summary, part)
         self._apply_head_metadata(summary, part)
-        return summary
+
+    def _apply_related_metadata(
+        self, summary: dict[str, Any], part: str
+    ) -> None:
+        """Attach normalized ``related.tsv`` summary metadata."""
+        if not self.clean_related:
+            return
+        entry: dict[str, Any] = {
+            "equal_sense_marker": RELATED_EQUAL_SENSE_MARKER,
+        }
+        if writer := self.related_writers.get(part):
+            entry.update(writer.summary(self.root))
+            entry["columns"] = list(RELATED_COLUMNS)
+            entry["json_columns"] = list(RELATED_JSON_COLUMNS)
+            entry["affected_rows"] = self.related_rows_count.get(part, 0)
+        if tags_writer := self.related_tags_writers.get(part):
+            tags_entry = tags_writer.summary(self.root)
+            tags_entry["columns"] = list(RELATED_TAGS_SCHEMA_COLUMNS)
+            tags_entry["json_columns"] = list(RELATED_TAGS_SCHEMA_JSON_COLUMNS)
+            entry["tags_schemas_file"] = tags_entry
+        if colloc_writer := self.related_colloc_writers.get(part):
+            colloc_entry = colloc_writer.summary(self.root)
+            colloc_entry["columns"] = list(RELATED_COLLOCATIONS_COLUMNS)
+            colloc_entry["json_columns"] = list(
+                RELATED_COLLOCATIONS_JSON_COLUMNS
+            )
+            colloc_entry["affected_rows"] = self.related_colloc_affected.get(
+                part, 0
+            )
+            colloc_entry["items"] = self.related_colloc_items.get(part, 0)
+            entry["collocations_file"] = colloc_entry
+        if notes := self.related_notes.get(part):
+            entry["kept_notes"] = {
+                "zob_prefix": notes.zob_prefix,
+                "por_prefix": notes.por_prefix,
+                "self_references": notes.self_references,
+            }
+        summary[RELATED_KEY] = entry
 
     def _apply_etymology_links_metadata(
         self, summary: dict[str, Any], part: str
@@ -1915,6 +2102,8 @@ class TableWriters:
             part, self.forms_sense_index_rule.target_column
         ):
             part_all_cols.add(self.forms_sense_index_rule.target_column)
+        if self.clean_related:
+            part_all_cols.update(RELATED_SOURCE_COLUMNS)
         part_dedup = {
             group: {
                 "columns": list(cols),
@@ -2049,6 +2238,10 @@ def export_table(
         derived_head_rules=derived_head_rules,
         template_filters=template_filters,
         clean_etymology=source in ETYMOLOGY_CLEANUP_SOURCES,
+        clean_related=(
+            source in RELATED_CLEANUP_SOURCES
+            and set(RELATED_SOURCE_COLUMNS) <= set(active_columns)
+        ),
         dedup_groups=dedup_groups,
         deduplicate_rows=source in DEDUPLICATE_ROWS,
         companions=companions,
@@ -2082,6 +2275,14 @@ def export_table(
         etymology_nodes_multi_tmpl={},
         etymology_links={},
         etymology_links_rows={},
+        related_writers={},
+        related_rows_count={},
+        related_tags_writers={},
+        related_tags_ids={},
+        related_colloc_writers={},
+        related_colloc_affected={},
+        related_colloc_items={},
+        related_notes={},
         seen_rows={},
         dropped_dup_rows={},
         companion_writers={},

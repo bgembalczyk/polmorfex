@@ -31,6 +31,11 @@ from polmorfex.pipeline.lifted_tables import (
     original_columns,
 )
 from polmorfex.pipeline.lifted_tables.constants import LISTS_KEY
+from polmorfex.pipeline.related_cleanup import (
+    RELATED_KEY,
+    RELATED_SOURCE_COLUMNS,
+    RelatedMerger,
+)
 from polmorfex.pipeline.sense_id import (
     SPLIT_ID_COLUMNS_KEY,
     collapse_column_names,
@@ -142,6 +147,7 @@ def _read_tsv_records(
     form_headers = FormHeaderMerger(path, summary)
     etymology_nodes = EtymologyNodeMerger(path, summary)
     etymology_links = EtymologyLinkMerger(path, summary)
+    related = RelatedMerger(path, summary)
     head_restorer = HeadTemplateRestorer(path, summary)
     joined = (
         bool(summary.get(CONSTANT_COLUMNS_KEY))
@@ -154,6 +160,7 @@ def _read_tsv_records(
         or form_headers.active
         or etymology_nodes.active
         or etymology_links.active
+        or related.active
         or head_restorer.active
         or bool(split_ids)
         or bool(summary.get(UNIFORM_LISTS_KEY))
@@ -193,6 +200,7 @@ def _read_tsv_records(
                 etymology_nodes.merge_into(position, cells)
             if etymology_links.active or ETYMOLOGY_LINKS_KEY in summary:
                 etymology_links.merge_into(position, cells)
+            related.merge_into(position, cells)
             yield Record(
                 file,
                 table,
@@ -233,6 +241,7 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
         "column", ""
     )
     has_ety_links = ETYMOLOGY_LINKS_KEY in summary
+    has_related = RELATED_KEY in summary
     columns = [
         *collapse_column_names(
             summary["columns"], summary.get(SPLIT_ID_COLUMNS_KEY, {})
@@ -245,6 +254,7 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
         *([derived_source_col] if derived_source_col else []),
         *([derived_si_col] if derived_si_col else []),
         *(["etymology_links"] if has_ety_links else []),
+        *(RELATED_SOURCE_COLUMNS if has_related else ()),
     ]
     if TokenRows.from_summary(summary):
         return columns
