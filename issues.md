@@ -703,9 +703,32 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-196 — ocena i grupowanie pól `PartitionedRelations`
 
-- [ ] Ocenić liczbę pól w `PartitionedRelations` (16 pól) w
+- [x] Ocenić liczbę pól w `PartitionedRelations` (16 pól) w
   `src/polmorfex/pipeline/relation_partition/dataclasses.py` i rozważyć ich
   pogrupowanie w spójne podobiekty (analogicznie do `REF-183` i `REF-188`).
+
+  Wykonano 2026-12-22: ocena wykonana — zdecydowano zachować płaską
+  strukturę klasy (bez pogrupowania w podobiekty i bez usuwania pól).
+  Uzasadnienie: (1) wszystkie 16 pól jest faktycznie czytanych —
+  `relation_tables/functions.py` czyta 14 pól bezpośrednio
+  (`identity_forms`/`identity_pos`, 8 kolejek `deferred_*`, `inflections`,
+  `proper_name_inflections`, `derivations`, `ambiguous`), a 2 pola
+  `removed_*` przez metodę `removed_rules()` w `word_relations/functions.py`;
+  testy (`tests/test_core.py`, `tests/test_base_lemmas_and_relations.py`)
+  czytają pola bezpośrednio w kilkunastu miejscach; (2) klasa ma dwie
+  spójne metody przekraczające grupy pól (`related_words()` łączy 12 pól,
+  `removed_rules()` buduje reguły usunięć), a jedynym miejscem budowy jest
+  `build` (`REF-37`) — pogrupowanie wymagałoby podziału tych metod i
+  przepisania ~20 miejsc dostępu bez zmiany zachowania; (3) obiekt nie jest
+  serializowany do `RUN_MANIFEST.yaml` (brak `asdict`), więc pogrupowanie
+  dałoby wyłącznie pośredni dostęp; zgodnie z wiążącą decyzją `REF-183`
+  (stosowaną w `REF-188`) zachowano płaską strukturę. Skoordynowano z
+  `REF-195` (nazwane wyniki funkcji partycjonujących — niezależne typy
+  używane wewnątrz `build`) i `REF-146` (`Derivations` jako typ pola
+  `derivations`); planowane usunięcie `dataclasses.py` (przeniesienie
+  `qualifier_bucket`) to reorganizacja plików, nie grupowanie pól. Bramki:
+  `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (449 passed) — bez błędów (brak zmian w kodzie).
 
 Analiza (stan `HEAD` po `cb726d8`):
 
