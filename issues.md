@@ -1133,7 +1133,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-207 — spłaszczenie zagnieżdżonych pętli i uproszczenie `kaikki` w `word_extraction/kaikki.py`
 
-- [ ] Uprościć i spłaszczyć funkcję `kaikki` w
+- [x] Uprościć i spłaszczyć funkcję `kaikki` w
   `src/polmorfex/pipeline/word_extraction/kaikki.py` (4 zagnieżdżone pętle
   `for`) przez wydzielenie generatora pomocniczego i przeniesienie stałych
   poza funkcję (czysty Python, bez nowych zależności).
