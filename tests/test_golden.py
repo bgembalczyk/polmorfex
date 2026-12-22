@@ -1,13 +1,10 @@
 """Byte-level regression test for Stage 01 and Stage 02 artifacts."""
 
-import gzip
-import hashlib
 import json
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.core.io import load_yaml
 from polmorfex.pipeline import (
     BaseLemmasOptions,
     CompoundDetectionOptions,
@@ -33,36 +30,10 @@ from polmorfex.pipeline.source_words import (
 from polmorfex.pipeline.words import WordsOptions, collect_words
 from polmorfex.readers.base import files as reader_files
 from tests.test_base_lemmas_and_relations import create_fixture_sources
+from tests.test_helpers import GOLDEN, digest, set_compression
 
-GOLDEN = Path(__file__).with_name("golden.json")
-
-
-def digest(path: Path) -> str:
-    """Return the SHA-256 of ``path``, ignoring absolute paths."""
-    data = path.read_bytes()
-    if path.name == "SUMMARY.yaml":
-        summary = load_yaml(data)
-        # The only absolute path in any artifact.
-        summary.get("upstream_stage", {}).pop("file", None)
-        data = json.dumps(summary, ensure_ascii=False).encode()
-    return hashlib.sha256(data).hexdigest()
-
-
-def set_compression(downloads_dir: Path, *, compressed: bool) -> None:
-    """Compress or decompress the downloads in place."""
-    for path in sorted(downloads_dir.rglob("*")):
-        if not path.is_file() or path.suffix == ".zip":
-            continue
-        if (path.suffix == ".gz") == compressed:
-            continue
-        if compressed:
-            target = path.with_name(f"{path.name}.gz")
-            target.write_bytes(gzip.compress(path.read_bytes()))
-        else:
-            path.with_suffix("").write_bytes(
-                gzip.decompress(path.read_bytes())
-            )
-        path.unlink()
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 @pytest.mark.parametrize(

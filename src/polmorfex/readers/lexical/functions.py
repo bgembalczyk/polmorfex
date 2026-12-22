@@ -98,22 +98,28 @@ def etymology(templates: list[dict[str, Any]]) -> tuple[str, str, str]:
     return joined(formations), joined(affixes), joined(origins)
 
 
+def _kaikki_holder_links(
+    holder: dict[str, Any], headword: str, lists: tuple[str, ...]
+) -> Iterator[RelationKey]:
+    """Yield the word-list relations of a single Kaikki holder."""
+    for name in lists:
+        relation, listed_first = KAIKKI_LISTS[name]
+        for item in holder.get(name, []):
+            if word := single_word(item.get("word", "")):
+                pair = (word, headword) if listed_first else (headword, word)
+                yield (*pair, relation)
+
+
 def kaikki_links(
     data: dict[str, Any], headword: str, lists: tuple[str, ...]
 ) -> tuple[RelationKey, ...]:
     """Collect word-list relations for a Kaikki headword."""
-    links = []
     # The English edition also lists words under each sense.
-    for holder in (data, *data.get("senses", [])):
-        for name in lists:
-            relation, listed_first = KAIKKI_LISTS[name]
-            for item in holder.get(name, []):
-                if word := single_word(item.get("word", "")):
-                    pair = (
-                        (word, headword) if listed_first else (headword, word)
-                    )
-                    links.append((*pair, relation))
-    return tuple(links)
+    return tuple(
+        link
+        for holder in (data, *data.get("senses", []))
+        for link in _kaikki_holder_links(holder, headword, lists)
+    )
 
 
 def kaikki_tags(data: dict[str, Any]) -> list[str]:
@@ -338,32 +344,36 @@ def uw_field(field: dict[str, Any]) -> str:
     return str(field.get("text") or field.get("html") or "")
 
 
-def uw_links(entry: dict[str, Any], word: str) -> Iterator[RelationKey]:
-    """Yield cross-reference and variant links from a UW entry."""
-    senses = entry.get("senses", [])
-    for holder in (entry, *senses):
-        for field in holder.get("fields", []):
-            if relation := UW_LINKS.get(field["label"]):
-                text = CROSS_REFERENCE.sub(" ", uw_field(field))
-                for other in variants(text, ",;"):
-                    yield word, other, relation
-
-
-def uw_relations(entry: dict[str, Any], word: str) -> Iterator[Relation]:
-    """Yield the links of a UW entry with their sense and label."""
+def uw_link_fields(
+    entry: dict[str, Any],
+) -> Iterator[tuple[int, str, str, str]]:
+    """Yield sense number, label, relation and text of link fields."""
     for number, holder in enumerate((entry, *entry.get("senses", []))):
         for field in holder.get("fields", []):
             if relation := UW_LINKS.get(field["label"]):
                 text = CROSS_REFERENCE.sub(" ", uw_field(field))
-                for other in variants(text, ",;"):
-                    yield Relation(
-                        word,
-                        other,
-                        relation,
-                        source=field["label"],
-                        direction="forward",
-                        sense=str(number) if number else "",
-                    )
+                yield number, field["label"], relation, text
+
+
+def uw_links(entry: dict[str, Any], word: str) -> Iterator[RelationKey]:
+    """Yield cross-reference and variant links from a UW entry."""
+    for _, _, relation, text in uw_link_fields(entry):
+        for other in variants(text, ",;"):
+            yield word, other, relation
+
+
+def uw_relations(entry: dict[str, Any], word: str) -> Iterator[Relation]:
+    """Yield the links of a UW entry with their sense and label."""
+    for number, label, relation, text in uw_link_fields(entry):
+        for other in variants(text, ",;"):
+            yield Relation(
+                word,
+                other,
+                relation,
+                source=label,
+                direction="forward",
+                sense=str(number) if number else "",
+            )
 
 
 def uw_sense(number: int, sense: dict[str, Any]) -> Sense:

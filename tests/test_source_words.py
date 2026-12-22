@@ -34,55 +34,23 @@ from polmorfex.pipeline.word_extraction import (
     read_raw_records,
 )
 from tests.test_base_lemmas_and_relations import write_manifest
+from tests.test_helpers import (
+    DC,
+    ENTRY,
+    FULL_TOKEN,
+    KORBA_RECORD,
+    SENTENCE,
+    SYNSET,
+    export,
+    export_files,
+    kaikki_cells,
+    korba_cells,
+    unisegments_cells,
+    uw_cells,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-SENTENCE = "Kot, @Konto Foo-bar."
-
-
-def write_raw(root: Path, rows: list[dict[str, Any]]) -> None:
-    """Write a Stage 00a export of the 8tags source."""
-    path = root / "8tags" / "records.jsonl"
-    path.parent.mkdir(parents=True)
-    path.write_text(
-        "".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8"
-    )
-    (root / "SUMMARY.yaml").write_text(
-        dump_yaml(
-            {
-                "tables": {
-                    "8tags": {
-                        "train.jsonl": {
-                            "records": {
-                                "path": path.relative_to(root).as_posix(),
-                                "columns": ["label", "sentence", "dataset"],
-                                "json_columns": ["label", "sentence"],
-                            }
-                        }
-                    }
-                }
-            }
-        ),
-        encoding="utf-8",
-    )
-
-
-def export(tmp_path: Path, rows: list[dict[str, Any]]) -> Path:
-    """Run Stage 00b over ``rows`` and return its output directory."""
-    sources = tmp_path / "sources"
-    write_manifest(sources / "texts" / "8tags", ["train.jsonl"], "git")
-    raw = tmp_path / "raw"
-    write_raw(raw, rows)
-    result = export_source_words(
-        SourceWordsOptions(
-            raw_dir=raw,
-            sources_dir=sources,
-            output_dir=tmp_path / "words",
-            sources=("8tags",),
-        )
-    )
-    return result.summary_path.parent
 
 
 def test_every_record_and_cell_is_kept(tmp_path: Path) -> None:
@@ -177,41 +145,6 @@ def test_jsonl_records_preserve_null_and_missing_cells(tmp_path: Path) -> None:
     }
 
 
-def write_files(root: Path, files: dict[str, list[str]]) -> None:
-    """Write a Stage 00a export of 8tags with several files."""
-    tables = {}
-    for name, columns in files.items():
-        path = root / "8tags" / name / "records.jsonl"
-        path.parent.mkdir(parents=True)
-        row = {column: f"{name}-{column}" for column in columns}
-        path.write_text(json.dumps(row) + "\n", encoding="utf-8")
-        tables[name] = {
-            "records": {
-                "path": path.relative_to(root).as_posix(),
-                "columns": columns,
-                "json_columns": [],
-            }
-        }
-    (root / "SUMMARY.yaml").write_text(
-        dump_yaml({"tables": {"8tags": tables}}), encoding="utf-8"
-    )
-
-
-def export_files(tmp_path: Path, files: dict[str, list[str]]) -> Path:
-    """Run Stage 00b over several files of 8tags."""
-    sources = tmp_path / "sources"
-    write_manifest(sources / "texts" / "8tags", list(files), "git")
-    write_files(tmp_path / "raw", files)
-    result = export_source_words(
-        SourceWordsOptions(
-            raw_dir=tmp_path / "raw",
-            sources_dir=sources,
-            output_dir=tmp_path / "words",
-        )
-    )
-    return result.summary_path.parent
-
-
 def test_files_with_the_same_columns_share_one_table(tmp_path: Path) -> None:
     """Rows of both files go to one table, one file after the other."""
     columns = ["sentence", "dataset"]
@@ -288,40 +221,6 @@ def test_ccpl_sentence_is_spread_over_columns_by_tag() -> None:
     assert "ann.chan" not in row
     assert json.loads(row["ns"]) == [0, 1]
     assert not {"chunk", "parse_error", "raw_xml"} & row.keys()
-
-
-FULL_TOKEN = {
-    "tag": "tok",
-    "text": "\n ",
-    "tail": "\n",
-    "children": [
-        {"tag": "orth", "text": "Ala", "tail": "\n "},
-        {
-            "tag": "lex",
-            "attributes": {"disamb": "1"},
-            "tail": "\n",
-            "children": [
-                {"tag": "base", "text": "Ala"},
-                {"tag": "ctag", "text": "subst:sg:nom:f"},
-            ],
-        },
-        {
-            "tag": "lex",
-            "attributes": {"disamb": "1"},
-            "children": [
-                {"tag": "base", "text": "ala"},
-                {"tag": "ctag", "text": "xxx"},
-            ],
-        },
-        {"tag": "ann", "attributes": {"chan": "chan_one"}, "text": "1"},
-        {
-            "tag": "ann",
-            "attributes": {"chan": "chan_two", "head": "1"},
-            "text": "2",
-            "tail": "\n",
-        },
-    ],
-}
 
 
 def test_ccpl_token_content_gets_columns_and_comes_back() -> None:
@@ -412,24 +311,6 @@ def test_ccpl_content_outside_the_columns_is_refused() -> None:
         )
 
 
-def kaikki_cells() -> dict[str, str]:
-    """Return the cells of a Stage 00a row of the English Wiktionary."""
-    forms = [
-        {"form": "kota", "tags": ["genitive"], "source": "declension"},
-        {"form": "kot"},
-    ]
-    return {
-        "forms": json.dumps(forms, separators=(",", ":")),
-        "lang": '"Polish"',
-        "lang_code": '"pl"',
-        "senses": "",
-        "sounds": "[]",
-        "word": '"kot"',
-        "wikipedia": '["Kot"]',
-        "dataset": "kaikki_enwiktionary",
-    }
-
-
 def test_kaikki_keys_become_columns_of_values() -> None:
     """Each key of a list of objects gets a column of its values."""
     cells = kaikki_cells()
@@ -468,29 +349,6 @@ def test_object_with_an_unknown_key_or_null_is_refused() -> None:
         cells = kaikki_cells() | {"forms": forms}
         with pytest.raises(ValueError, match="outside the columns"):
             splitter("kaikki_enwiktionary")(cells)
-
-
-KORBA_RECORD = (
-    '{"tag":"seg","attributes":{"{http://www.w3.org/XML/1998/namespace}id"'
-    ':"x","corresp":"t#a"},"text":"\\n","tail":"\\n","children":'
-    '[{"tag":"w","text":"kot","tail":"\\n"},{"tag":"w","attributes":'
-    '{"a":"b"}}]}'
-)
-
-
-def korba_cells(
-    member: str, layer: str, record: str = KORBA_RECORD
-) -> dict[str, str]:
-    """Return the cells of a Stage 00a KORBA row."""
-    return {
-        "member": member,
-        "layer": layer,
-        "node_path": "0/1",
-        "tag": "seg",
-        "id": "x",
-        "record": record,
-        "dataset": "korba",
-    }
 
 
 def test_korba_record_keys_become_columns_and_come_back() -> None:
@@ -555,23 +413,6 @@ def test_korba_record_with_other_keys_is_refused() -> None:
     record = '{"tag":"seg","attributes":{},"extra":1}'
     with pytest.raises(ValueError, match="outside the columns"):
         splitter("korba")(korba_cells("m/a", "text.xml", record))
-
-
-def unisegments_cells(feats: str) -> dict[str, str]:
-    """Return the cells of a Stage 00a UniSegments row."""
-    payload = json.dumps(
-        {
-            "PPM": "7.1",
-            "UD_feats": feats,
-            "annot_name": "x",
-            "segmentation": [{"span": [0, 1]}],
-        }
-    )
-    return {
-        "form": "ab",
-        "annotation_json": payload.replace('"', '\\"'),
-        "dataset": "unisegments_metamorphosis",
-    }
 
 
 def test_unisegments_annotation_keys_become_columns_and_come_back() -> None:
@@ -659,17 +500,6 @@ def test_dropped_columns_are_not_in_the_tables() -> None:
     assert len(columns) == 2 * 22 - 11 - 6 + 7
 
 
-def uw_cells(fields: str) -> dict[str, str]:
-    """Return the cells of a Stage 00a Observatory row."""
-    return {
-        "fields": fields,
-        "headword": '"a"',
-        "senses": "[]",
-        "tags": "[]",
-        "dataset": "obserwatorium_uw",
-    }
-
-
 def test_observatory_fields_get_columns_by_label() -> None:
     """The text and html of each label are columns of their own."""
     lift = LIFTS["obserwatorium_uw"]
@@ -737,44 +567,6 @@ def test_kaikki_keys_stage_00c_does_not_read_are_not_kept() -> None:
     unknown = cells | {"derived": '[{"word":"a","unknown":1}]'}
     with pytest.raises(ValueError, match="outside the columns"):
         lift.split_cells(unknown)
-
-
-DC = "{https://globalwordnet.github.io/schemas/dc/}"
-ENTRY: dict[str, Any] = {
-    "tag": "LexicalEntry",
-    "attributes": {"id": "e-1"},
-    "text": "\n",
-    "children": [
-        {"tag": "Lemma", "attributes": {"writtenForm": "kot"}, "tail": "\n"},
-        {
-            "tag": "Sense",
-            "attributes": {"id": "s-1", "synset": "y-1"},
-            "children": [
-                {
-                    "tag": "SenseRelation",
-                    "attributes": {
-                        "target": "s-2",
-                        "relType": "diminutive",
-                        f"{DC}type": "derivation",
-                    },
-                },
-                {"tag": "Example", "text": "Kot śpi."},
-            ],
-        },
-        {"tag": "Sense", "attributes": {"id": "s-3", "synset": "y-2"}},
-    ],
-}
-SYNSET: dict[str, Any] = {
-    "tag": "Synset",
-    "attributes": {"id": "y-1", "ili": "i1", "partOfSpeech": "n"},
-    "children": [
-        {"tag": "Definition", "text": "zwierzę. "},
-        {
-            "tag": "SynsetRelation",
-            "attributes": {"target": "y-2", "relType": "hypernym"},
-        },
-    ],
-}
 
 
 def test_plwordnet_entry_keys_become_columns_and_come_back() -> None:

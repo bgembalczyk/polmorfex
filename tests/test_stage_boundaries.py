@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.core.io import load_yaml, require_order
+from polmorfex.core.io import require_order
 from polmorfex.pipeline import build_morph_inventory
 from polmorfex.pipeline.runner import (
     DEPENDENCIES,
@@ -15,30 +15,16 @@ from polmorfex.pipeline.runner import (
     StageDefinition,
     validate_stage_specs,
 )
-from tests.test_morph_inventory import setup_fixture_stages
+from tests.test_helpers import (
+    INFLECTIONS,
+    RELATIONS,
+    edit,
+    integrity,
+    setup_fixture_stages,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-    from polmorfex.pipeline import MorphInventoryOptions
-
-INFLECTIONS = "inflection_segmentations.tsv"
-RELATIONS = "inflections.tsv"
-
-
-def integrity(opts: MorphInventoryOptions) -> dict[str, dict[str, object]]:
-    """Build Stage 04 and return the integrity part of its summary."""
-    result = build_morph_inventory(opts)
-    summary = load_yaml(result.summary_path.read_text("utf-8"))
-    found: dict[str, dict[str, object]] = summary["integrity"]
-    return found
-
-
-def edit(path: Path, change: object) -> None:
-    """Rewrite the rows of ``path`` (not its header) by ``change``."""
-    lines = path.read_text("utf-8").splitlines()
-    body = change(lines[1:])  # type: ignore[operator]
-    path.write_text("\n".join([lines[0], *body]) + "\n", encoding="utf-8")
 
 
 def test_the_plain_fixture_has_only_the_known_gaps(tmp_path: Path) -> None:

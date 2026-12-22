@@ -1,7 +1,7 @@
 """Tests for ``polmorfex.readers`` and its ``Reader`` base class."""
 
 import pickle
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -14,10 +14,10 @@ from polmorfex.readers import (
 )
 from polmorfex.sources import discover_manifests
 from tests.test_base_lemmas_and_relations import create_fixture_sources
-from tests.test_helpers import get_reader, reader_inputs
+from tests.test_helpers import SOURCES_DIR, get_reader, reader_inputs
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-SOURCES_DIR = REPO_ROOT / "data" / "sources"
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def test_every_manifest_has_a_reader_subclass() -> None:

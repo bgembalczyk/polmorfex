@@ -3,14 +3,13 @@
 import subprocess
 import sys
 from dataclasses import replace
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 
 import pytest
 
 from polmorfex.core.io import (
     RUN_MANIFEST_FILENAME,
     dump_yaml,
-    load_yaml,
     locked_roots,
 )
 from polmorfex.core.paths import (
@@ -29,7 +28,6 @@ from polmorfex.pipeline.run_manifest import (
 )
 from polmorfex.pipeline.run_manifest import dataclasses as manifest_dataclasses
 from polmorfex.pipeline.runner import (
-    PipelineOptions,
     run_pipeline,
 )
 from polmorfex.pipeline.source_words import (
@@ -37,7 +35,7 @@ from polmorfex.pipeline.source_words import (
     export_source_words,
 )
 from polmorfex.pipeline.words import WordsOptions
-from tests.test_base_lemmas_and_relations import create_fixture_sources
+from tests.test_helpers import manifest, morphynet, options
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -46,38 +44,6 @@ if TYPE_CHECKING:
     from _typeshed import DataclassInstance
 
     from polmorfex.pipeline.word_extraction import RawSource
-
-
-def options(tmp_path: Path) -> PipelineOptions:
-    """Create a tiny, two-source managed pipeline."""
-    sources, downloads = create_fixture_sources(tmp_path / "data")
-    return PipelineOptions(
-        sources_dir=sources,
-        downloads_dir=downloads,
-        stages_dir=tmp_path / "stages",
-        workers=1,
-        source_ids=frozenset({"morphynet", "sgjp"}),
-        to_stage="01",
-    )
-
-
-def manifest(opts: PipelineOptions, name: str) -> dict[str, Any]:
-    """Read the execution manifest of a completed stage."""
-    return cast(
-        "dict[str, Any]",
-        load_yaml(
-            (opts.stages_dir / name / RUN_MANIFEST_FILENAME).read_text(
-                encoding="utf-8"
-            )
-        ),
-    )
-
-
-def morphynet(opts: PipelineOptions) -> Path:
-    """Return the path to the small derivational source."""
-    return (
-        opts.sources_dir / "lexical" / "morphynet" / "pol.derivational.v1.tsv"
-    )
 
 
 def test_stage_manifest_records_dependencies_and_hashes(

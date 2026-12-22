@@ -2,6 +2,7 @@
 
 from polmorfex.pipeline.parsed_parquet.constants import (
     EMPTY_ENTRY,
+    ENTRY_COLUMNS,
     FIELD_TYPES,
     HINTS,
     INFLECTION,
@@ -42,6 +43,7 @@ from polmorfex.pipeline.parsed_parquet.reading import (
 __all__ = [
     "COMPUTE",
     "EMPTY_ENTRY",
+    "ENTRY_COLUMNS",
     "FIELD_TYPES",
     "HINTS",
     "INFLECTION",

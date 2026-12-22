@@ -2,15 +2,12 @@
 
 import argparse
 import ast
-import csv
 import gzip
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
 from polmorfex.cli import build_parser, chosen_sources, main
-from polmorfex.core.io import load_yaml
-from polmorfex.core.paths import WORD_RELATIONS_DIRNAME
 from polmorfex.core.source_flags import (
     DISABLED_BY_DEFAULT,
     INFLECTION_SOURCES,
@@ -45,10 +42,17 @@ from polmorfex.sources import (
     discover_manifests,
 )
 from tests.test_base_lemmas_and_relations import create_fixture_sources
-from tests.test_helpers import data_kinds
+from tests.test_helpers import (
+    REPO_ROOT,
+    SOURCES_DIR,
+    data_kinds,
+    read_table,
+    run_to_relations,
+    write_unsupported_source,
+)
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-SOURCES_DIR = REPO_ROOT / "data" / "sources"
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def test_registry_covers_every_reader_adapter_and_manifest() -> None:
@@ -124,17 +128,6 @@ def test_select_sources_checks_ids_before_any_work(tmp_path: Path) -> None:
         spec_of("mystery")
 
 
-def write_unsupported_source(sources_dir: Path) -> None:
-    """Declare a source the registry has never heard of."""
-    directory = sources_dir / "lexical" / "mystery"
-    directory.mkdir()
-    (directory / "SOURCE.yaml").write_text(
-        f"id: mystery\nname: X\nfiles:\n  - path: m.tsv\n"
-        f"    sha256: '{'0' * 64}'\n",
-        encoding="utf-8",
-    )
-
-
 def test_unsupported_source_stops_the_run_before_it_starts(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
@@ -156,38 +149,6 @@ def test_unsupported_source_stops_the_run_before_it_starts(
     with pytest.raises(SystemExit):
         main(["verify", *argv])
     assert "Unsupported source(s): mystery" in capsys.readouterr().err
-
-
-def read_table(path: Path) -> list[dict[str, str]]:
-    """Read a TSV table as rows keyed by column name."""
-    with path.open(encoding="utf-8", newline="") as handle:
-        return list(csv.DictReader(handle, delimiter="\t"))
-
-
-def run_to_relations(
-    tmp_path: Path, source_ids: frozenset[str]
-) -> tuple[Path, dict[str, int]]:
-    """Run the fixture pipeline up to Stage 02 for ``source_ids``."""
-    sources, downloads = create_fixture_sources(tmp_path / "data")
-    stages = tmp_path / "stages"
-    run_pipeline(
-        PipelineOptions(
-            sources_dir=sources,
-            downloads_dir=downloads,
-            stages_dir=stages,
-            workers=1,
-            source_ids=source_ids,
-            to_stage="02",
-        )
-    )
-    directory = stages / WORD_RELATIONS_DIRNAME
-    summary = load_yaml(
-        (directory / "SUMMARY.yaml").read_text(encoding="utf-8")
-    )
-    rows = {
-        name: int(info["rows"]) for name, info in summary["tables"].items()
-    }
-    return directory, rows
 
 
 @pytest.mark.parametrize(
