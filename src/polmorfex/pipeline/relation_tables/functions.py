@@ -177,45 +177,8 @@ def write_linguistic_queues(
     )
 
     writer = RelationTablesWriter(opts, annotations, public_sources)
-    linguistic_dir = opts.output_dir / "linguistic"
-    derivation_sampling = pair_sampling(
-        public_sources, opts.derivation_sample_modulus
-    )
-    return {
-        "linguistic_morphemes": writer.conflict_file(
-            linguistic_dir,
-            "conflicting_morphemes",
-            (
-                "Pairs with multiple conflicting morpheme or affix_type "
-                "annotations in derivational sources requiring linguistic "
-                "knowledge (alternations or suffix-boundary rules)."
-            ),
-            part.deferred_morph,
-            derivation_sampling,
-        ),
-        "linguistic_pos": writer.conflict_file(
-            linguistic_dir,
-            "conflicting_pos",
-            (
-                "Pairs with matching morpheme and affix_type whose POS "
-                "remains genuinely multi-categorical in SGJP/PoliMorf, "
-                "requiring linguistic disambiguation."
-            ),
-            part.deferred_pos,
-            derivation_sampling,
-        ),
-        "linguistic_multi_lemma": writer.queued_inflections(
-            linguistic_dir,
-            "multi_lemma_inflections",
-            (
-                "Remaining contemporary common-word non-identity inflectional "
-                "pairs whose word maps to more than one base_lemma "
-                "(homographs requiring linguistic context)."
-            ),
-            part.deferred_multi_lemma_infl,
-            pair_sampling(public_sources, opts.multi_lemma_sample_modulus),
-        ),
-    }
+    writer.write_linguistic_queues(part)
+    return writer.written
 
 
 def write_deferred_queues(
@@ -230,66 +193,8 @@ def write_deferred_queues(
     )
 
     writer = RelationTablesWriter(opts, annotations, public_sources)
-    deferred_dir = opts.output_dir / "deferred"
-    return {
-        "deferred_proper_names": writer.queued_inflections(
-            deferred_dir,
-            "proper_name_inflections",
-            (
-                "Multi-lemma or common-word-colliding proper-name "
-                "inflectional pairs set aside from active proper-name "
-                "inflections."
-            ),
-            part.deferred_proper_name_infl,
-            pair_sampling(public_sources, opts.proper_name_sample_modulus),
-        ),
-        "deferred_archaic": writer.queued_inflections(
-            deferred_dir,
-            "archaic_inflections",
-            (
-                "Historical KORBA-only pairs and multi-lemma inflectional "
-                "pairs marked exclusively with archaic/obsolete Morfeusz "
-                "qualifiers (daw., przest., arch., niezal.) conflicting "
-                "with a contemporary lemma."
-            ),
-            part.deferred_archaic_infl,
-            pair_sampling(public_sources, opts.archaic_sample_modulus),
-        ),
-        "deferred_dialect": writer.queued_inflections(
-            deferred_dir,
-            "dialect_inflections",
-            (
-                "Multi-lemma inflectional pairs marked exclusively with "
-                "dialectal/regional Morfeusz qualifiers (gwar., indyw., "
-                "reg.) conflicting with a contemporary lemma."
-            ),
-            part.deferred_dialect_infl,
-            pair_sampling(public_sources, opts.dialect_sample_modulus),
-        ),
-        "deferred_rare": writer.queued_inflections(
-            deferred_dir,
-            "rare_inflections",
-            (
-                "Multi-lemma inflectional pairs marked exclusively with "
-                "rare/historical Morfeusz qualifiers (rzad., hist.) "
-                "conflicting with a contemporary lemma."
-            ),
-            part.deferred_rare_infl,
-            pair_sampling(public_sources, opts.rare_sample_modulus),
-        ),
-        "deferred_polimorf_conflicts": writer.queued_inflections(
-            deferred_dir,
-            "polimorf_only_conflict",
-            (
-                "PoliMorf-only inflectional pairs conflicting with SGJP on "
-                "the same word, set aside for later review."
-            ),
-            part.deferred_polimorf_conflicts,
-            pair_sampling(
-                public_sources, opts.polimorf_conflict_sample_modulus
-            ),
-        ),
-    }
+    writer.write_deferred_queues(part)
+    return writer.written
 
 
 def write_active_tables(
@@ -303,33 +208,9 @@ def write_active_tables(
         RelationTablesWriter,
     )
 
-    out = opts.output_dir
     writer = RelationTablesWriter(opts, annotations, public_sources)
-    return {
-        "inflections": writer.active_inflections(
-            out / "inflections.tsv",
-            part.inflections,
-            opts.inflection_sample_modulus,
-        ),
-        "proper_name_inflections": writer.active_inflections(
-            out / "proper_name_inflections.tsv",
-            part.proper_name_inflections,
-            opts.proper_name_sample_modulus,
-        ),
-        "identity_forms": writer.identity_forms(
-            part,
-            opts.identity_sample_modulus,
-        ),
-        "derivations": write_derivations_table(
-            out,
-            part.derivations,
-            opts.derivation_sample_modulus,
-            public_sources,
-        ),
-        "ambiguous": write_ambiguous_table(
-            out, part.ambiguous, opts.ambiguous_sample_modulus, public_sources
-        ),
-    }
+    writer.write_active_tables(part)
+    return writer.written
 
 
 def write_relations_summary(
