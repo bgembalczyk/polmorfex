@@ -7,12 +7,10 @@ from polmorfex.pipeline.parsed_parquet import parquet_readers, write_parquet
 from polmorfex.readers.base.entry import Entry, Feature
 from polmorfex.readers.lexical import kaikki_entries
 from polmorfex.readers.lexical.constants import KAIKKI_LISTS, PL_LISTS
+from tests.test_helpers import TWO
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-TWO = 2
-THREE = 3
 
 
 def test_kaikki_preserves_affixes_with_forms_and_metadata() -> None:

@@ -2,57 +2,20 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.io import load_yaml
 from polmorfex.pipeline.inflectional_segmentation import (
     InflectionalSegmentationOptions,
     segment_inflections,
 )
-from tests.test_helpers import write_tsv
+from tests.test_helpers import (
+    EXPECTED_DEFAULT_OPTIONS,
+    read_single_table,
+    segmentation_read_table,
+    write_test_tsv,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-
-def write_test_tsv(path: Path, header: str, rows: list[str]) -> None:
-    """Write a TSV with a tab-separated ``header``."""
-    write_tsv(path, header.split("\t"), rows)
-
-
-def read_table(path: Path) -> dict[tuple[str, str], list[str]]:
-    """Read a table keyed by its first two columns."""
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return {
-        (cols[0], cols[1]): cols[2:]
-        for cols in (line.split("\t") for line in lines[1:])
-    }
-
-
-def read_single_table(path: Path) -> dict[str, list[str]]:
-    """Read a table keyed by its first column."""
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return {
-        cols[0]: cols[1:] for cols in (line.split("\t") for line in lines[1:])
-    }
-
-
-# Expected default thresholds of ``InflectionalSegmentationOptions``,
-# pinned after REF-32 moved the ``DEFAULT_*`` constants to
-# ``inflectional_segmentation/constants.py``; every sample modulus is
-# the one of all the stages.
-EXPECTED_DEFAULT_OPTIONS = {
-    "min_prefix_lemmas": 3,
-    "min_clitic_lemmas": 3,
-    "min_stem_length": 2,
-    "min_adverb_stem_length": 3,
-    "segmentation_sample_modulus": SAMPLE_MODULUS,
-    "proper_sample_modulus": SAMPLE_MODULUS,
-    "propagated_sample_modulus": SAMPLE_MODULUS,
-    "adverb_sample_modulus": SAMPLE_MODULUS,
-    "uninflected_sample_modulus": SAMPLE_MODULUS,
-    "alternation_sample_modulus": SAMPLE_MODULUS,
-    "non_alpha_sample_modulus": SAMPLE_MODULUS,
-}
 
 
 def test_options_defaults_unchanged() -> None:
@@ -171,12 +134,12 @@ def test_stage03d_segments_inflections_and_propagates_cuts(
         )
     )
 
-    seg = read_table(result.segmentations_path)
-    prop = read_table(result.propagated_path)
+    seg = segmentation_read_table(result.segmentations_path)
+    prop = segmentation_read_table(result.propagated_path)
     adv = read_single_table(result.adverbs_path)
     uninfl = read_single_table(result.uninflected_path)
-    alt = read_table(result.alternations_path)
-    non_alpha = read_table(result.non_alpha_path)
+    alt = segmentation_read_table(result.alternations_path)
+    non_alpha = segmentation_read_table(result.non_alpha_path)
 
     # Clean inflection & citation segmentations
     assert seg[("słownika", "słownik")] == [
@@ -314,7 +277,7 @@ def test_stage03d_handles_separators_and_removes_urls(
         )
     )
 
-    seg = read_table(result.segmentations_path)
+    seg = segmentation_read_table(result.segmentations_path)
     assert seg[("abs-em", "abs")] == ["", "abs", "-", "em", "", "abs+-+em"]
     assert seg[(f"allemande{apos}a", "allemande")] == [
         "",
@@ -327,7 +290,7 @@ def test_stage03d_handles_separators_and_removes_urls(
     assert seg[("dj'ami", "dj")] == ["", "dj", "'", "ami", "", "dj+'+ami"]
     assert seg[("fam-ach", "fama")] == ["", "fam", "-", "ach", "", "fam+-+ach"]
 
-    assert read_table(result.non_alpha_path) == {
+    assert segmentation_read_table(result.non_alpha_path) == {
         ("dwu-", "dwa"): ["", "dw", "u-"]
     }
     removed_urls = read_single_table(result.removed_urls_path)
@@ -409,10 +372,10 @@ def test_stage03d_peels_verb_clitics_and_segments_proper_names(
         )
     )
 
-    seg = read_table(result.segmentations_path)
-    prop = read_table(result.propagated_path)
-    proper = read_table(result.proper_segmentations_path)
-    alt = read_table(result.alternations_path)
+    seg = segmentation_read_table(result.segmentations_path)
+    prop = segmentation_read_table(result.propagated_path)
+    proper = segmentation_read_table(result.proper_segmentations_path)
+    alt = segmentation_read_table(result.alternations_path)
 
     assert seg[("czytałabym", "czytać")] == [
         "",

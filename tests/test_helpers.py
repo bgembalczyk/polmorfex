@@ -2,6 +2,7 @@
 
 import csv
 import gzip
+import hashlib
 import json
 import zipfile
 from collections import Counter
@@ -10,6 +11,7 @@ from pathlib import Path
 from tempfile import mkdtemp
 from typing import TYPE_CHECKING, Any, cast
 
+from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.io import RUN_MANIFEST_FILENAME, dump_yaml, load_yaml
 from polmorfex.core.io.functions import open_tsv
 from polmorfex.core.morphology import MORPH_SEPARATOR
@@ -1262,3 +1264,73 @@ ROWS = [
     row("a", "text", 1),
     row("b", "ann_morphosyntax", 3),
 ]
+
+
+THREE = 3
+
+
+def segmentation_read_table(path: Path) -> dict[tuple[str, str], list[str]]:
+    """Read a table keyed by its first two columns."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return {
+        (cols[0], cols[1]): cols[2:]
+        for cols in (line.split("\t") for line in lines[1:])
+    }
+
+
+def read_single_table(path: Path) -> dict[str, list[str]]:
+    """Read a table keyed by its first column."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return {
+        cols[0]: cols[1:] for cols in (line.split("\t") for line in lines[1:])
+    }
+
+
+# Expected default thresholds of ``InflectionalSegmentationOptions``,
+# pinned after REF-32 moved the ``DEFAULT_*`` constants to
+# ``inflectional_segmentation/constants.py``; every sample modulus is
+# the one of all the stages.
+EXPECTED_DEFAULT_OPTIONS = {
+    "min_prefix_lemmas": 3,
+    "min_clitic_lemmas": 3,
+    "min_stem_length": 2,
+    "min_adverb_stem_length": 3,
+    "segmentation_sample_modulus": SAMPLE_MODULUS,
+    "proper_sample_modulus": SAMPLE_MODULUS,
+    "propagated_sample_modulus": SAMPLE_MODULUS,
+    "adverb_sample_modulus": SAMPLE_MODULUS,
+    "uninflected_sample_modulus": SAMPLE_MODULUS,
+    "alternation_sample_modulus": SAMPLE_MODULUS,
+    "non_alpha_sample_modulus": SAMPLE_MODULUS,
+}
+
+
+GOLDEN = Path(__file__).with_name("golden.json")
+
+
+def digest(path: Path) -> str:
+    """Return the SHA-256 of ``path``, ignoring absolute paths."""
+    data = path.read_bytes()
+    if path.name == "SUMMARY.yaml":
+        summary = load_yaml(data)
+        # The only absolute path in any artifact.
+        summary.get("upstream_stage", {}).pop("file", None)
+        data = json.dumps(summary, ensure_ascii=False).encode()
+    return hashlib.sha256(data).hexdigest()
+
+
+def set_compression(downloads_dir: Path, *, compressed: bool) -> None:
+    """Compress or decompress the downloads in place."""
+    for path in sorted(downloads_dir.rglob("*")):
+        if not path.is_file() or path.suffix == ".zip":
+            continue
+        if (path.suffix == ".gz") == compressed:
+            continue
+        if compressed:
+            target = path.with_name(f"{path.name}.gz")
+            target.write_bytes(gzip.compress(path.read_bytes()))
+        else:
+            path.with_suffix("").write_bytes(
+                gzip.decompress(path.read_bytes())
+            )
+        path.unlink()
