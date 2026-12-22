@@ -51,8 +51,6 @@ from polmorfex.pipeline.singleton_lists.dataclasses import (
     TableSplit,
 )
 from polmorfex.pipeline.singleton_lists.functions import (
-    SHAPE_CONSTANT_COLUMNS,
-    TABLE_SPLITS,
     cell_has_non_null,
     cell_has_value,
     collapse_uniform_cell,
@@ -96,6 +94,10 @@ from polmorfex.pipeline.singleton_lists.functions import (
     unwrap_row,
     unwrapped_labelled_for,
     unwrapped_objects_for,
+)
+from polmorfex.pipeline.singleton_lists.registry import (
+    SHAPE_CONSTANT_COLUMNS,
+    TABLE_SPLITS,
 )
 
 __all__ = [

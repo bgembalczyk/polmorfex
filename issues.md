@@ -1411,7 +1411,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-215 — podział `singleton_lists.py` na pakiet `singleton_lists/`
 
-- [ ] Zamienić `src/polmorfex/pipeline/singleton_lists.py` (250 linii) w
+- [x] Zamienić `src/polmorfex/pipeline/singleton_lists.py` (250 linii) w
   pakiet `src/polmorfex/pipeline/singleton_lists/` z podziałem na
   `constants.py`, `dataclasses.py`, `functions.py` i `__init__.py`.
 
