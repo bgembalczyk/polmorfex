@@ -13,13 +13,13 @@ import pyarrow.parquet as pq
 from polmorfex.core.morphology import canonical_word
 from polmorfex.pipeline.nested_columns import to_arrow
 from polmorfex.pipeline.parsed_parquet.constants import (
+    ENTRY_COLUMNS,
     NESTED,
     REQUIRED,
     ROW_GROUP_SIZE,
     SCHEMA,
 )
 from polmorfex.pipeline.parsed_parquet.named_tuples import Written
-from polmorfex.readers import Entry
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
@@ -37,7 +37,7 @@ def parquet_row(item: Normalized, source: str) -> tuple[object, ...]:
     return (
         *(
             to_arrow(value) if name in NESTED else value
-            for name, value in zip(Entry._fields, entry, strict=True)
+            for name, value in zip(ENTRY_COLUMNS, entry, strict=True)
         ),
         canonical_word(entry.form),
         canonical_word(entry.lemma),

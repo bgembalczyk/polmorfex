@@ -1541,7 +1541,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-219 — ocena i uproszczenie struktury 28-polowej klasy `Entry` w `readers/base/entry.py`
 
-- [ ] Ocenić liczbę pól w `Entry(NamedTuple)` (28 pól) w
+- [x] Ocenić liczbę pól w `Entry(NamedTuple)` (28 pól) w
   `src/polmorfex/readers/base/entry.py` i rozważyć jej uproszczenie
   (pogrupowanie w spójne podobiekty i/lub wycofanie płaskich pól
   duplikujących bogate struktury).
@@ -1580,6 +1580,27 @@ Analiza (stan `HEAD` po `cb726d8`):
   `pytest` (`tests/test_nested_columns.py`, `tests/test_parsed_sources.py`,
   `tests/test_rich_sources.py`, `tests/test_kaikki_rich_00c.py`,
   `tests/test_word_readers.py`, `tests/test_golden.py`).
+  Wykonano 2026-12-22: ocena wykonana — zdecydowano NIE pogrupować pól
+  `Entry` i NIE wycofać płaskich pól (wymagałoby to przebudowy 00c i
+  aktualizacji golden testów, czego zabrania zakaz uruchamiania potoku).
+  Uzasadnienie: wszystkie 14 płaskich pól jest nadal czytanych po nazwie
+  przez etapy 01/02/04 (`words/functions.py`: `name_type`, `qualifiers`,
+  `segmentation`, `affix`, `formation`, `origin`, `homonym`, `analyses`;
+  `word_relations/functions.py`: `links`, `affix`, `affix_info`,
+  `base_pos`, `pos`; `relations/`, `manual_segmentations/`:
+  `segmentation`, `inflection`, `morphs`), więc pogrupowanie lub
+  wycofanie złamałoby odczyt kolumn 00c bez przebudowy tego etapu.
+  Zrealizowano zakres 2: sprzężenie modelu ze schematem 00c rozdzielono —
+  stała `ENTRY_COLUMNS` (28 nazw, aktualna kolejność) w
+  `pipeline/parsed_parquet/constants.py` zasila `NESTED`, `SCHEMA` i
+  `COLUMNS` (TSV) zamiast live-introspekcji `Entry._fields`; wszystkie
+  odwołania w `src/` przechodzą przez `ENTRY_COLUMNS` (testy celowo
+  nadal używają `Entry._fields` jako wzorca live). Nowy
+  `tests/test_entry_schema.py` pilnuje, że zmiana `Entry` jawnie psuje
+  test (dryf nazw/kolejności), a nie cicho przebudowuje schemat 00c.
+  Pozostałość: typy pól wciąż płyną z `get_type_hints(Entry)` oraz
+  `EMPTY_ENTRY` w `constants.py` (nazwy/kolejność spięte, typy nie).
+  Bramki: ruff, mypy --strict, pytest (451 passed).
 
 ### REF-220 — podział `readers/lexical/kaikki_rich.py` na pakiet `kaikki_rich/`
 

@@ -1,6 +1,5 @@
 """Constants of the ``parsed_sources`` stage."""
 
-from polmorfex.pipeline.parsed_parquet import KEY_COLUMNS
-from polmorfex.readers import Entry
+from polmorfex.pipeline.parsed_parquet import ENTRY_COLUMNS, KEY_COLUMNS
 
-COLUMNS = (*Entry._fields, *KEY_COLUMNS, "sources")
+COLUMNS = (*ENTRY_COLUMNS, *KEY_COLUMNS, "sources")

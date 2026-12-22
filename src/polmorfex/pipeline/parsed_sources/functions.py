@@ -34,6 +34,7 @@ from polmorfex.core.source_flags import (
 from polmorfex.pipeline.nested_columns import render_json
 from polmorfex.pipeline.normalized_words import normalize_words
 from polmorfex.pipeline.parsed_parquet import (
+    ENTRY_COLUMNS,
     NESTED,
     PARQUET_FILENAME,
     PROVENANCE,
@@ -47,16 +48,13 @@ from polmorfex.pipeline.parsed_sources.dataclasses import (
     ParsedSourcesResult,
 )
 from polmorfex.pipeline.word_extraction import RawSource, extract_words
-from polmorfex.readers import (
-    Entry,
-    EntryReader,
-)
 from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
     from collections.abc import Collection, Iterator, Sequence
 
     from polmorfex.pipeline.types import BatchReader, Normalized
+    from polmorfex.readers import Entry, EntryReader
 
 
 def encode_field(name: str, value: object) -> str:
@@ -75,7 +73,7 @@ def encode(entry: Entry, source: str) -> tuple[str, ...]:
     return (
         *(
             encode_field(name, value)
-            for name, value in zip(Entry._fields, entry, strict=True)
+            for name, value in zip(ENTRY_COLUMNS, entry, strict=True)
         ),
         escape(canonical_word(entry.form)),
         escape(canonical_word(entry.lemma)),
@@ -268,7 +266,7 @@ def parsed_word_inputs(
     directory: Path,
     workers: int,
     *,
-    columns: Sequence[str] = Entry._fields,
+    columns: Sequence[str] = ENTRY_COLUMNS,
     source_ids: Collection[str] | None = None,
 ) -> list[tuple[str, EntryReader]]:
     """Read selected columns of Stage 00c tables in ordered ranges."""

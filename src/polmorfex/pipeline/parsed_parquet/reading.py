@@ -11,6 +11,7 @@ import pyarrow.parquet as pq
 from polmorfex.pipeline.nested_columns import decoder_for
 from polmorfex.pipeline.parsed_parquet.constants import (
     EMPTY_ENTRY,
+    ENTRY_COLUMNS,
     HINTS,
     NESTED,
     READ_BATCH_SIZE,
@@ -101,7 +102,7 @@ def batch_entries(batch: pa.RecordBatch) -> Iterator[Entry]:
             data[name] = array.to_pylist()
     columns = (
         data.get(name, repeat(default, batch.num_rows))
-        for name, default in zip(Entry._fields, EMPTY_ENTRY, strict=True)
+        for name, default in zip(ENTRY_COLUMNS, EMPTY_ENTRY, strict=True)
     )
     yield from map(Entry._make, zip(*columns, strict=True))
 
