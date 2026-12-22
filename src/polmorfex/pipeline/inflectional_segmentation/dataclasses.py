@@ -690,99 +690,117 @@ class ProcessingContext:
                 min_adverb_stem_length=opts.min_adverb_stem_length,
             )
             if decision.kind == "adverb":
-                morphs = join_morphs(
-                    (decision.prefix, decision.stem, decision.suffix)
+                self._record_adverb(word, pos, decision, sources)
+            else:
+                self._record_uninflected(word, decision, sources)
+
+    def _record_adverb(
+        self,
+        word: str,
+        pos: str,
+        decision: IdentityClassification,
+        sources: int,
+    ) -> None:
+        """Write the adverb row and its typed segment row."""
+        morphs = join_morphs((decision.prefix, decision.stem, decision.suffix))
+        self.tables.adverbs.write(
+            (
+                word,
+                decision.base_adj,
+                decision.prefix,
+                decision.stem,
+                decision.suffix,
+                morphs,
+                decision.propagated,
+            ),
+            sources=sources,
+            sampled=in_canary_sample(word, self.opts.adverb_sample_modulus),
+        )
+        if self.tables.typed_segments is not None:
+            segments, analysis_source = self._adverb_segments(decision)
+            freq, tags = self.identity_rich.get(word, (0, ""))
+            self.tables.typed_segments.write(
+                TypedSegmentRow(
+                    word=word,
+                    base_lemma=decision.base_adj,
+                    analysis_source=analysis_source,
+                    is_citation=False,
+                    proper=False,
+                    pos=pos or "R",
+                    source_mask=sources,
+                    nkjp1m_freq=freq,
+                    tags=tags,
+                    zero_ending=False,
+                    has_infl_prefix=bool(decision.prefix),
+                    segments=segments,
                 )
-                self.tables.adverbs.write(
-                    (
-                        word,
-                        decision.base_adj,
-                        decision.prefix,
-                        decision.stem,
-                        decision.suffix,
-                        morphs,
-                        decision.propagated,
-                    ),
-                    sources=sources,
-                    sampled=in_canary_sample(word, opts.adverb_sample_modulus),
-                )
-                if self.tables.typed_segments is not None:
-                    adv_pieces: list[MorphPiece] = []
-                    if decision.prefix:
-                        adv_pieces.append(
-                            MorphPiece(
-                                morph=decision.prefix,
-                                role="prefix",
-                                origin="inflectional",
-                            )
-                        )
-                    spans = self.lemma_spans.get(decision.base_adj)
-                    if spans is not None:
-                        clipped = clip_spans(
-                            decision.stem, spans, propagated=True
-                        )
-                        adv_source = (
-                            "03d_adverb_propagated"
-                            if len(clipped) > 1
-                            else "03d_adverb"
-                        )
-                        adv_pieces.extend(clipped)
-                    else:
-                        adv_pieces.append(
-                            MorphPiece(morph=decision.stem, role="stem")
-                        )
-                        adv_source = "03d_adverb"
-                    adv_pieces.append(
-                        MorphPiece(
-                            morph=decision.suffix,
-                            role="suffix",
-                            origin="adverbial",
-                            canonical=decision.suffix,
-                        )
-                    )
-                    freq, tags = self.identity_rich.get(word, (0, ""))
-                    self.tables.typed_segments.write(
-                        TypedSegmentRow(
-                            word=word,
-                            base_lemma=decision.base_adj,
-                            analysis_source=adv_source,
-                            is_citation=False,
-                            proper=False,
-                            pos=pos or "R",
-                            source_mask=sources,
-                            nkjp1m_freq=freq,
-                            tags=tags,
-                            zero_ending=False,
-                            has_infl_prefix=bool(decision.prefix),
-                            segments=tuple(adv_pieces),
-                        )
-                    )
-                continue
-            self.tables.uninflected.write(
-                (word, decision.pos),
-                sources=sources,
-                sampled=in_canary_sample(
-                    word, opts.uninflected_sample_modulus
-                ),
             )
-            if self.tables.typed_segments is not None:
-                freq, tags = self.identity_rich.get(word, (0, ""))
-                self.tables.typed_segments.write(
-                    TypedSegmentRow(
-                        word=word,
-                        base_lemma=word,
-                        analysis_source="03d_uninflected",
-                        is_citation=True,
-                        proper=False,
-                        pos="" if decision.pos == EMPTY_CELL else decision.pos,
-                        source_mask=sources,
-                        nkjp1m_freq=freq,
-                        tags=tags,
-                        zero_ending=False,
-                        has_infl_prefix=False,
-                        segments=(MorphPiece(morph=word, role="stem"),),
-                    )
+
+    def _adverb_segments(
+        self, decision: IdentityClassification
+    ) -> tuple[tuple[MorphPiece, ...], str]:
+        """Build the morph pieces and analysis source of an adverb."""
+        pieces: list[MorphPiece] = []
+        if decision.prefix:
+            pieces.append(
+                MorphPiece(
+                    morph=decision.prefix,
+                    role="prefix",
+                    origin="inflectional",
                 )
+            )
+        spans = self.lemma_spans.get(decision.base_adj)
+        if spans is not None:
+            clipped = clip_spans(decision.stem, spans, propagated=True)
+            analysis_source = (
+                "03d_adverb_propagated" if len(clipped) > 1 else "03d_adverb"
+            )
+            pieces.extend(clipped)
+        else:
+            pieces.append(MorphPiece(morph=decision.stem, role="stem"))
+            analysis_source = "03d_adverb"
+        pieces.append(
+            MorphPiece(
+                morph=decision.suffix,
+                role="suffix",
+                origin="adverbial",
+                canonical=decision.suffix,
+            )
+        )
+        return tuple(pieces), analysis_source
+
+    def _record_uninflected(
+        self,
+        word: str,
+        decision: IdentityClassification,
+        sources: int,
+    ) -> None:
+        """Write the uninflected row and its typed segment row."""
+        self.tables.uninflected.write(
+            (word, decision.pos),
+            sources=sources,
+            sampled=in_canary_sample(
+                word, self.opts.uninflected_sample_modulus
+            ),
+        )
+        if self.tables.typed_segments is not None:
+            freq, tags = self.identity_rich.get(word, (0, ""))
+            self.tables.typed_segments.write(
+                TypedSegmentRow(
+                    word=word,
+                    base_lemma=word,
+                    analysis_source="03d_uninflected",
+                    is_citation=True,
+                    proper=False,
+                    pos="" if decision.pos == EMPTY_CELL else decision.pos,
+                    source_mask=sources,
+                    nkjp1m_freq=freq,
+                    tags=tags,
+                    zero_ending=False,
+                    has_infl_prefix=False,
+                    segments=(MorphPiece(morph=word, role="stem"),),
+                )
+            )
 
     def discovered_sections(self) -> dict[str, object]:
         """Return the discovered prefix and clitic sections."""

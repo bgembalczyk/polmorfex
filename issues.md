@@ -194,7 +194,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-182 — podział `ProcessingContext.process_uninflected_identities`
 
-- [ ] Podzielić metodę `ProcessingContext.process_uninflected_identities` w
+- [x] Podzielić metodę `ProcessingContext.process_uninflected_identities` w
   `src/polmorfex/pipeline/inflectional_segmentation/dataclasses.py` na
   mniejsze, prostsze metody pomocnicze.
 
