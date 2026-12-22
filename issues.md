@@ -36,7 +36,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-178 — `NamedTuple` i klasy z `ccpl_table/functions.py` do osobnych plików
 
-- [ ] Wydzielić klasy `NamedTuple` z
+- [x] Wydzielić klasy `NamedTuple` z
   `src/polmorfex/pipeline/ccpl_table/functions.py` do nowego modułu
   `src/polmorfex/pipeline/ccpl_table/named_tuples.py` (konwencja analogiczna
   do `src/polmorfex/pipeline/relation_partition/named_tuples.py`), a każdą ze
