@@ -10,32 +10,7 @@ from polmorfex.pipeline.sample_words import (
     row_words,
     sample_key,
 )
-
-
-def sentence(*tokens: tuple[str, str, str]) -> dict[str, object]:
-    """Return the 00a record of a CCPL sentence of ``tokens``."""
-    children: list[dict[str, object]] = []
-    for form, base, ctag in tokens:
-        children.append(
-            {
-                "tag": "tok",
-                "children": [
-                    {"tag": "orth", "text": form},
-                    {
-                        "tag": "lex",
-                        "attributes": {"disamb": "1"},
-                        "children": [
-                            {"tag": "base", "text": base},
-                            {"tag": "ctag", "text": ctag},
-                        ],
-                    },
-                ],
-            }
-        )
-        children.append({"tag": "ns"})
-    return {
-        "record": {"tag": "sentence", "children": children[:-1]},
-    }
+from tests.test_helpers import sample_words_sentence as sentence
 
 
 def test_the_word_of_a_record_is_the_one_of_its_field() -> None:

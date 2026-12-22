@@ -1,14 +1,16 @@
 """Helpers for building and checking test fixtures."""
 
 import csv
+import gzip
 import json
+import zipfile
 from collections import Counter
 from contextlib import ExitStack
 from pathlib import Path
 from tempfile import mkdtemp
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
-from polmorfex.core.io import dump_yaml, load_yaml
+from polmorfex.core.io import RUN_MANIFEST_FILENAME, dump_yaml, load_yaml
 from polmorfex.core.io.functions import open_tsv
 from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.core.paths import (
@@ -42,7 +44,16 @@ from polmorfex.pipeline.word_extraction import (
     RawSource,
     extract_words,
 )
-from polmorfex.readers import READERS, READERS_BY_ID
+from polmorfex.readers import READERS, READERS_BY_ID, Entry
+from polmorfex.readers.base.entry import (
+    Analysis,
+    Context,
+    Feature,
+    Morph,
+    Part,
+    Relation,
+    Sense,
+)
 from polmorfex.readers.lexical.parsers import parse_tab_rich
 from polmorfex.sources import find_manifest
 
@@ -641,3 +652,309 @@ def write_unsupported_source(sources_dir: Path) -> None:
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SOURCES_DIR = REPO_ROOT / "data" / "sources"
+
+
+TWO = 2
+
+
+def singleton_lists_write_manifest(sources_dir: Path, source_id: str) -> None:
+    """Write a minimal public ``SOURCE.yaml`` for ``source_id``."""
+    directory = sources_dir / source_id
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "SOURCE.yaml").write_text(
+        f"id: {source_id}\nname: {source_id}\nlicense: CC-BY-4.0\n"
+        f"files:\n  - path: data.tsv\n    sha256: {'0' * 64}\n",
+        encoding="utf-8",
+    )
+
+
+def write_raw_jsonl(
+    raw_dir: Path,
+    source: str,
+    file_name: str,
+    records: list[dict[str, Any]],
+    json_columns: list[str],
+) -> None:
+    """Write a minimal Stage 00a JSONL table and SUMMARY.yaml."""
+    table_path = raw_dir / source / "records.jsonl"
+    table_path.parent.mkdir(parents=True, exist_ok=True)
+    table_path.write_text(
+        "".join(
+            json.dumps(record, ensure_ascii=False) + "\n" for record in records
+        ),
+        encoding="utf-8",
+    )
+    columns = list(dict.fromkeys(k for r in records for k in r))
+    summary = {
+        "stage": "00a_raw_sources",
+        "tables": {
+            source: {
+                file_name: {
+                    "records": {
+                        "path": f"{source}/records.jsonl",
+                        "rows": len(records),
+                        "columns": columns,
+                        "json_columns": json_columns,
+                    }
+                }
+            }
+        },
+    }
+    (raw_dir / "SUMMARY.yaml").write_text(dump_yaml(summary), encoding="utf-8")
+
+
+def sample_words_sentence(*tokens: tuple[str, str, str]) -> dict[str, object]:
+    """Return the 00a record of a CCPL sentence of ``tokens``."""
+    children: list[dict[str, object]] = []
+    for form, base, ctag in tokens:
+        children.append(
+            {
+                "tag": "tok",
+                "children": [
+                    {"tag": "orth", "text": form},
+                    {
+                        "tag": "lex",
+                        "attributes": {"disamb": "1"},
+                        "children": [
+                            {"tag": "base", "text": base},
+                            {"tag": "ctag", "text": ctag},
+                        ],
+                    },
+                ],
+            }
+        )
+        children.append({"tag": "ns"})
+    return {
+        "record": {"tag": "sentence", "children": children[:-1]},
+    }
+
+
+def options(tmp_path: Path) -> PipelineOptions:
+    """Create a tiny, two-source managed pipeline."""
+    from tests.test_base_lemmas_and_relations import (  # noqa: PLC0415
+        create_fixture_sources,
+    )
+
+    sources, downloads = create_fixture_sources(tmp_path / "data")
+    return PipelineOptions(
+        sources_dir=sources,
+        downloads_dir=downloads,
+        stages_dir=tmp_path / "stages",
+        workers=1,
+        source_ids=frozenset({"morphynet", "sgjp"}),
+        to_stage="01",
+    )
+
+
+def manifest(opts: PipelineOptions, name: str) -> dict[str, Any]:
+    """Read the execution manifest of a completed stage."""
+    return cast(
+        "dict[str, Any]",
+        load_yaml(
+            (opts.stages_dir / name / RUN_MANIFEST_FILENAME).read_text(
+                encoding="utf-8"
+            )
+        ),
+    )
+
+
+def morphynet(opts: PipelineOptions) -> Path:
+    """Return the path to the small derivational source."""
+    return (
+        opts.sources_dir / "lexical" / "morphynet" / "pol.derivational.v1.tsv"
+    )
+
+
+def read_jsonl(path: Path) -> list[dict[str, Any]]:
+    """Read objects from a JSON Lines file."""
+    return [
+        json.loads(line)
+        for line in path.read_text(encoding="utf-8").splitlines()
+    ]
+
+
+def write_reference_source(tmp_path: Path) -> Path:
+    """Write a source with one data file and the reference files."""
+    from tests.test_base_lemmas_and_relations import (  # noqa: PLC0415
+        write_manifest,
+    )
+
+    sources = tmp_path / "sources"
+    sgjp = sources / "lexical" / "sgjp"
+    names = ["dict.tsv", "LICENSE.txt", "upstream-readme.txt", "paper.pdf"]
+    write_manifest(sgjp, names, "git")
+    for name in names:
+        (sgjp / name).write_text("kot\tkot\tsubst\n", encoding="utf-8")
+    return sources
+
+
+def export_wordnet_xml(tmp_path: Path, body: str) -> Path:
+    """Export a tiny plWordNet file and return its output directory."""
+    from tests.test_base_lemmas_and_relations import (  # noqa: PLC0415
+        write_manifest,
+    )
+
+    sources = tmp_path / "sources"
+    wordnet = sources / "lexical" / "plwordnet"
+    write_manifest(wordnet, ["wn.xml.gz"], "git")
+    xml = (
+        '<LexicalResource><Lexicon id="plwn" label="L" license="x">'
+        + body
+        + "</Lexicon></LexicalResource>"
+    )
+    with gzip.open(wordnet / "wn.xml.gz", "wt", encoding="utf-8") as handle:
+        handle.write(xml)
+    result = export_raw_sources(
+        RawSourcesOptions(
+            sources_dir=sources, output_dir=tmp_path / "raw", workers=1
+        )
+    )
+    return result.summary_path.parent / "plwordnet"
+
+
+CANARY_WORD = "kotek"
+CANARY_BASE = "kot"
+CANARY_CUT = f"{CANARY_BASE}+ek"
+
+
+def run_with_closed_link(root: Path, *, manual: bool = False) -> Path:
+    """Run the pipeline on a word whose cut only WFN knows."""
+    from tests.test_base_lemmas_and_relations import (  # noqa: PLC0415
+        create_fixture_sources,
+    )
+
+    sources, downloads = create_fixture_sources(root / "data")
+    sgjp = downloads / "lexical" / "sgjp" / "sgjp-20261115.tab"
+    sgjp.write_text(
+        sgjp.read_text(encoding="utf-8")
+        + f"{CANARY_WORD}\t{CANARY_WORD}\tsubst:sg:nom:m2\t\t\n"
+        + f"{CANARY_BASE}\t{CANARY_BASE}\tsubst:sg:nom:m2\t\t\n",
+        encoding="utf-8",
+    )
+    wfn = downloads / "lexical" / "polish_wfn" / "polish-wfn-0.5.zip"
+    with zipfile.ZipFile(wfn, "w") as archive:
+        archive.writestr(
+            "polish-wfn-0.5/polish-wfn.tsv",
+            "0\tdom\tdom\t\t\n1\tdomek\tdomek\t\t0\n2\tmama\tmama\t\t0\n"
+            f"3\t{CANARY_BASE}\t{CANARY_BASE}\t\t\n"
+            f"4\t{CANARY_WORD}\t{CANARY_WORD}\t\t3\n",
+        )
+    useg = (
+        sources
+        / "lexical"
+        / "unisegments_metamorphosis"
+        / "pol-Metamorphosis.useg"
+    )
+    useg.write_text(
+        useg.read_text(encoding="utf-8")
+        + (
+            ""
+            if not manual
+            else f"{CANARY_WORD}\t{CANARY_WORD}\tNOUN\tkot + ek\t"
+            '{"annot_name": "x", "segmentation": '
+            '[{"span": [0, 1, 2]}, {"span": [3, 4]}]}\n'
+        ),
+        encoding="utf-8",
+    )
+    stages = root / "stages"
+    run_pipeline(
+        PipelineOptions(
+            sources_dir=sources,
+            downloads_dir=downloads,
+            stages_dir=stages,
+            workers=1,
+        )
+    )
+    return stages
+
+
+def heuristic_of(path: Path) -> str:
+    """Return the heuristic cell of the canary row of a manual table."""
+    lines = path.read_text("utf-8").splitlines()
+    header = lines[0].split("\t")
+    (row,) = (
+        dict(zip(header, line.split("\t"), strict=True))
+        for line in lines[1:]
+        if line.startswith(f"{CANARY_WORD}\t")
+    )
+    return row["heuristic"]
+
+
+# (word, parent node) in node order; the node id is the list index.
+NODES = (
+    ("dom", ""),
+    ("Domek", "0"),
+    ("podomek", "1"),
+    ("niedomek", "1"),
+    ("domisko", "0"),
+    ("dam", "0"),
+    ("domik", "0"),
+    ("arcydom", "0"),
+    ("perdom", "0"),
+    ("domyszcze", "0"),
+    ("domasa", "0"),
+)
+
+
+def sources(root: Path) -> None:
+    """Create the fixture sources under ``root``."""
+    root /= "lexical"
+    suffixes = root / "wiktionary_suffixes"
+    suffixes.mkdir(parents=True)
+    (suffixes / "SOURCE.yaml").write_text(
+        "id: wiktionary_suffixes\nname: Suffixes\nfiles:\n"
+        f"  - path: suffixes.tsv\n    sha256: '{'0' * 64}'\n",
+        encoding="utf-8",
+    )
+    (suffixes / "suffixes.tsv").write_text(
+        "suffix\tsources\tkind\nyszcze\ten\tsuffix\nasa\ten\tsuffix_form\n",
+        encoding="utf-8",
+    )
+    prefixes = root / "wiktionary_prefixes"
+    prefixes.mkdir(parents=True)
+    (prefixes / "SOURCE.yaml").write_text(
+        "id: wiktionary_prefixes\nname: Prefixes\nfiles:\n"
+        f"  - path: prefixes.tsv\n    sha256: '{'0' * 64}'\n",
+        encoding="utf-8",
+    )
+    (prefixes / "prefixes.tsv").write_text(
+        "prefix\tsources\narcy\ten,pl\nper\tpl\n", encoding="utf-8"
+    )
+    source = root / "polish_wfn"
+    source.mkdir(parents=True)
+    (source / "SOURCE.yaml").write_text(
+        "id: polish_wfn\nname: WFN\nfiles:\n  - path: wfn.zip\n"
+        "    storage: external\n    url: https://example.test/wfn.zip\n"
+        f"    sha256: '{'0' * 64}'\n",
+        encoding="utf-8",
+    )
+    rows = "".join(
+        f"{node}\t{word}\t{word}\t\t{parent}\n"
+        for node, (word, parent) in enumerate(NODES)
+    )
+    with zipfile.ZipFile(source / "wfn.zip", "w") as archive:
+        archive.writestr("polish-wfn-0.5/polish-wfn.tsv", rows)
+
+
+ORIGIN = {"source_table": "records", "source_field": "form"}
+
+
+def full_entry() -> Entry:
+    """Return an entry with every kind of nested value."""
+    analysis = Analysis(
+        "kupić",
+        pos="praet",
+        tag="praet:sg:f:perf",
+        features=(Feature("Case", "Nom"),),
+    )
+    return Entry(
+        "kupiłam",
+        "kupić",
+        analyses=(analysis, Analysis("kupić", tag="x")),
+        parts=(Part("kupiła", 0, 6, analyses=(analysis,)), Part("m", 6, 7)),
+        context=Context(sentence=3, no_space_after=True),
+        morphs=(Morph("kup", 0, 3, (0, 1, 2)), Morph("iła", 3, 6, (3, 4, 5))),
+        senses=(Sense(id="1.1", glosses=("to buy",), form_of=("kupić",)),),
+        relations=(Relation("a", "b", "synonym", sense="1.1"),),
+        source_qualifiers="a,b|c",
+    )

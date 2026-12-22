@@ -92,22 +92,13 @@ from polmorfex.pipeline.word_extraction import (
     extract_words,
     read_raw_records,
 )
+from tests.test_helpers import TWO, write_raw_jsonl
+from tests.test_helpers import (
+    singleton_lists_write_manifest as write_manifest,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-TWO = 2
-
-
-def write_manifest(sources_dir: Path, source_id: str) -> None:
-    """Write a minimal public ``SOURCE.yaml`` for ``source_id``."""
-    directory = sources_dir / source_id
-    directory.mkdir(parents=True, exist_ok=True)
-    (directory / "SOURCE.yaml").write_text(
-        f"id: {source_id}\nname: {source_id}\nlicense: CC-BY-4.0\n"
-        f"files:\n  - path: data.tsv\n    sha256: {'0' * 64}\n",
-        encoding="utf-8",
-    )
 
 
 def test_list_column_stats_strict_one_percent_threshold() -> None:
@@ -201,41 +192,6 @@ def test_ccpl_build_token_accepts_unwrapped_lex_cells() -> None:
         {"tag": "base", "text": "kot"},
         {"tag": "ctag", "text": "subst:sg:nom:m2"},
     ]
-
-
-def write_raw_jsonl(
-    raw_dir: Path,
-    source: str,
-    file_name: str,
-    records: list[dict[str, Any]],
-    json_columns: list[str],
-) -> None:
-    """Write a minimal Stage 00a JSONL table and SUMMARY.yaml."""
-    table_path = raw_dir / source / "records.jsonl"
-    table_path.parent.mkdir(parents=True, exist_ok=True)
-    table_path.write_text(
-        "".join(
-            json.dumps(record, ensure_ascii=False) + "\n" for record in records
-        ),
-        encoding="utf-8",
-    )
-    columns = list(dict.fromkeys(k for r in records for k in r))
-    summary = {
-        "stage": "00a_raw_sources",
-        "tables": {
-            source: {
-                file_name: {
-                    "records": {
-                        "path": f"{source}/records.jsonl",
-                        "rows": len(records),
-                        "columns": columns,
-                        "json_columns": json_columns,
-                    }
-                }
-            }
-        },
-    }
-    (raw_dir / "SUMMARY.yaml").write_text(dump_yaml(summary), encoding="utf-8")
 
 
 def test_stage00b_ccpl_unwraps_and_defers_multi_lex(tmp_path: Path) -> None:

@@ -3,7 +3,7 @@
 import gzip
 import json
 import zipfile
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -16,17 +16,14 @@ from polmorfex.pipeline.run_manifest import source_fingerprints
 from polmorfex.readers.lexical import WFN_MEMBER
 from polmorfex.sources import discover_manifests
 from tests.test_base_lemmas_and_relations import write_manifest
+from tests.test_helpers import (
+    export_wordnet_xml,
+    read_jsonl,
+    write_reference_source,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-
-def read_jsonl(path: Path) -> list[dict[str, Any]]:
-    """Read objects from a JSON Lines file."""
-    return [
-        json.loads(line)
-        for line in path.read_text(encoding="utf-8").splitlines()
-    ]
 
 
 def test_raw_export_preserves_native_fields(tmp_path: Path) -> None:
@@ -107,17 +104,6 @@ def test_raw_xml_keeps_analyses_and_bad_documents(tmp_path: Path) -> None:
     assert bad["record"]["raw_xml"] == "<chunkList><broken>"
     assert bad["record"]["parse_error"]
     assert (empty["member"], empty["tag"]) == ("empty.xml", "chunkList")
-
-
-def write_reference_source(tmp_path: Path) -> Path:
-    """Write a source with one data file and the reference files."""
-    sources = tmp_path / "sources"
-    sgjp = sources / "lexical" / "sgjp"
-    names = ["dict.tsv", "LICENSE.txt", "upstream-readme.txt", "paper.pdf"]
-    write_manifest(sgjp, names, "git")
-    for name in names:
-        (sgjp / name).write_text("kot\tkot\tsubst\n", encoding="utf-8")
-    return sources
 
 
 def test_reference_files_are_not_exported(tmp_path: Path) -> None:
@@ -201,26 +187,6 @@ def test_korba_has_records_but_no_documents_table(tmp_path: Path) -> None:
         for row in read_jsonl(directory / "records.jsonl")
     ]
     assert layers == [("ann_segmentation.xml", "seg"), ("bad.xml", "")]
-
-
-def export_wordnet_xml(tmp_path: Path, body: str) -> Path:
-    """Export a tiny plWordNet file and return its output directory."""
-    sources = tmp_path / "sources"
-    wordnet = sources / "lexical" / "plwordnet"
-    write_manifest(wordnet, ["wn.xml.gz"], "git")
-    xml = (
-        '<LexicalResource><Lexicon id="plwn" label="L" license="x">'
-        + body
-        + "</Lexicon></LexicalResource>"
-    )
-    with gzip.open(wordnet / "wn.xml.gz", "wt", encoding="utf-8") as handle:
-        handle.write(xml)
-    result = export_raw_sources(
-        RawSourcesOptions(
-            sources_dir=sources, output_dir=tmp_path / "raw", workers=1
-        )
-    )
-    return result.summary_path.parent / "plwordnet"
 
 
 def test_wordnet_exports_entries_and_synsets_without_metadata(

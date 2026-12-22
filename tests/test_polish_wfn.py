@@ -1,6 +1,5 @@
 """Tests for the opt-in Polish WFN links."""
 
-import zipfile
 from typing import TYPE_CHECKING
 
 from polmorfex.core.source_flags import SourceFlag
@@ -10,64 +9,10 @@ from polmorfex.pipeline.derivational_segmentation import (
 )
 from polmorfex.pipeline.polish_wfn import merge_polish_wfn
 from polmorfex.pipeline.relation_partition import DerivMeta
+from tests.test_helpers import NODES, sources
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-# (word, parent node) in node order; the node id is the list index.
-NODES = (
-    ("dom", ""),
-    ("Domek", "0"),
-    ("podomek", "1"),
-    ("niedomek", "1"),
-    ("domisko", "0"),
-    ("dam", "0"),
-    ("domik", "0"),
-    ("arcydom", "0"),
-    ("perdom", "0"),
-    ("domyszcze", "0"),
-    ("domasa", "0"),
-)
-
-
-def sources(root: Path) -> None:
-    """Create the fixture sources under ``root``."""
-    root /= "lexical"
-    suffixes = root / "wiktionary_suffixes"
-    suffixes.mkdir(parents=True)
-    (suffixes / "SOURCE.yaml").write_text(
-        "id: wiktionary_suffixes\nname: Suffixes\nfiles:\n"
-        f"  - path: suffixes.tsv\n    sha256: '{'0' * 64}'\n",
-        encoding="utf-8",
-    )
-    (suffixes / "suffixes.tsv").write_text(
-        "suffix\tsources\tkind\nyszcze\ten\tsuffix\nasa\ten\tsuffix_form\n",
-        encoding="utf-8",
-    )
-    prefixes = root / "wiktionary_prefixes"
-    prefixes.mkdir(parents=True)
-    (prefixes / "SOURCE.yaml").write_text(
-        "id: wiktionary_prefixes\nname: Prefixes\nfiles:\n"
-        f"  - path: prefixes.tsv\n    sha256: '{'0' * 64}'\n",
-        encoding="utf-8",
-    )
-    (prefixes / "prefixes.tsv").write_text(
-        "prefix\tsources\narcy\ten,pl\nper\tpl\n", encoding="utf-8"
-    )
-    source = root / "polish_wfn"
-    source.mkdir(parents=True)
-    (source / "SOURCE.yaml").write_text(
-        "id: polish_wfn\nname: WFN\nfiles:\n  - path: wfn.zip\n"
-        "    storage: external\n    url: https://example.test/wfn.zip\n"
-        f"    sha256: '{'0' * 64}'\n",
-        encoding="utf-8",
-    )
-    rows = "".join(
-        f"{node}\t{word}\t{word}\t\t{parent}\n"
-        for node, (word, parent) in enumerate(NODES)
-    )
-    with zipfile.ZipFile(source / "wfn.zip", "w") as archive:
-        archive.writestr("polish-wfn-0.5/polish-wfn.tsv", rows)
 
 
 def test_only_known_affixes_are_added(tmp_path: Path) -> None:

@@ -22,7 +22,10 @@ from polmorfex.pipeline.source_words import (
     export_source_words,
 )
 from polmorfex.pipeline.word_extraction import RawSource, extract_words
-from tests.test_singleton_lists import write_manifest, write_raw_jsonl
+from tests.test_helpers import (
+    singleton_lists_write_manifest as write_manifest,
+)
+from tests.test_helpers import write_raw_jsonl
 
 if TYPE_CHECKING:
     from pathlib import Path

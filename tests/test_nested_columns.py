@@ -13,40 +13,13 @@ from polmorfex.pipeline.nested_columns import (
 from polmorfex.pipeline.parsed_parquet import parquet_readers, write_parquet
 from polmorfex.readers import Entry
 from polmorfex.readers.base.entry import (
-    Analysis,
     Context,
     Feature,
-    Morph,
-    Part,
-    Relation,
-    Sense,
 )
+from tests.test_helpers import ORIGIN, full_entry
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-ORIGIN = {"source_table": "records", "source_field": "form"}
-
-
-def full_entry() -> Entry:
-    """Return an entry with every kind of nested value."""
-    analysis = Analysis(
-        "kupić",
-        pos="praet",
-        tag="praet:sg:f:perf",
-        features=(Feature("Case", "Nom"),),
-    )
-    return Entry(
-        "kupiłam",
-        "kupić",
-        analyses=(analysis, Analysis("kupić", tag="x")),
-        parts=(Part("kupiła", 0, 6, analyses=(analysis,)), Part("m", 6, 7)),
-        context=Context(sentence=3, no_space_after=True),
-        morphs=(Morph("kup", 0, 3, (0, 1, 2)), Morph("iła", 3, 6, (3, 4, 5))),
-        senses=(Sense(id="1.1", glosses=("to buy",), form_of=("kupić",)),),
-        relations=(Relation("a", "b", "synonym", sense="1.1"),),
-        source_qualifiers="a,b|c",
-    )
 
 
 def test_types_follow_the_annotations() -> None:

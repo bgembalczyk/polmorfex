@@ -1,6 +1,5 @@
 """Tests that samples never show facts of a closed source."""
 
-import zipfile
 from pathlib import Path
 
 from polmorfex.core.source_flags import (
@@ -8,60 +7,14 @@ from polmorfex.core.source_flags import (
     public_source_ids,
     sources_with,
 )
-from polmorfex.pipeline.runner import PipelineOptions, run_pipeline
-from tests.test_base_lemmas_and_relations import create_fixture_sources
+from tests.test_helpers import (
+    CANARY_CUT,
+    CANARY_WORD,
+    heuristic_of,
+    run_with_closed_link,
+)
 
 # Open word, with a cut that only the closed Polish WFN supports.
-CANARY_WORD = "kotek"
-CANARY_BASE = "kot"
-CANARY_CUT = f"{CANARY_BASE}+ek"
-
-
-def run_with_closed_link(root: Path, *, manual: bool = False) -> Path:
-    """Run the pipeline on a word whose cut only WFN knows."""
-    sources, downloads = create_fixture_sources(root / "data")
-    sgjp = downloads / "lexical" / "sgjp" / "sgjp-20261115.tab"
-    sgjp.write_text(
-        sgjp.read_text(encoding="utf-8")
-        + f"{CANARY_WORD}\t{CANARY_WORD}\tsubst:sg:nom:m2\t\t\n"
-        + f"{CANARY_BASE}\t{CANARY_BASE}\tsubst:sg:nom:m2\t\t\n",
-        encoding="utf-8",
-    )
-    wfn = downloads / "lexical" / "polish_wfn" / "polish-wfn-0.5.zip"
-    with zipfile.ZipFile(wfn, "w") as archive:
-        archive.writestr(
-            "polish-wfn-0.5/polish-wfn.tsv",
-            "0\tdom\tdom\t\t\n1\tdomek\tdomek\t\t0\n2\tmama\tmama\t\t0\n"
-            f"3\t{CANARY_BASE}\t{CANARY_BASE}\t\t\n"
-            f"4\t{CANARY_WORD}\t{CANARY_WORD}\t\t3\n",
-        )
-    useg = (
-        sources
-        / "lexical"
-        / "unisegments_metamorphosis"
-        / "pol-Metamorphosis.useg"
-    )
-    useg.write_text(
-        useg.read_text(encoding="utf-8")
-        + (
-            ""
-            if not manual
-            else f"{CANARY_WORD}\t{CANARY_WORD}\tNOUN\tkot + ek\t"
-            '{"annot_name": "x", "segmentation": '
-            '[{"span": [0, 1, 2]}, {"span": [3, 4]}]}\n'
-        ),
-        encoding="utf-8",
-    )
-    stages = root / "stages"
-    run_pipeline(
-        PipelineOptions(
-            sources_dir=sources,
-            downloads_dir=downloads,
-            stages_dir=stages,
-            workers=1,
-        )
-    )
-    return stages
 
 
 def test_the_fixture_reaches_stage_04_with_the_closed_cut(
@@ -89,18 +42,6 @@ def test_samples_do_not_show_a_cut_only_a_closed_source_knows(
         if CANARY_CUT in line or (CANARY_WORD in line and "polish_wfn" in line)
     ]
     assert not leaks, leaks
-
-
-def heuristic_of(path: Path) -> str:
-    """Return the heuristic cell of the canary row of a manual table."""
-    lines = path.read_text("utf-8").splitlines()
-    header = lines[0].split("\t")
-    (row,) = (
-        dict(zip(header, line.split("\t"), strict=True))
-        for line in lines[1:]
-        if line.startswith(f"{CANARY_WORD}\t")
-    )
-    return row["heuristic"]
 
 
 def test_the_manual_sample_does_not_show_a_closed_heuristic(
