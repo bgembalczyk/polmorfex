@@ -1350,7 +1350,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-213 — podział `typed_segments.py` na pakiet i upublicznienie `_iter_row_groups`
 
-- [ ] Zamienić `src/polmorfex/pipeline/typed_segments.py` (224 linie) w
+- [x] Zamienić `src/polmorfex/pipeline/typed_segments.py` (224 linie) w
   pakiet `src/polmorfex/pipeline/typed_segments/` z podziałem na stałe,
   `NamedTuple`, główną klasę i funkcje pomocnicze, jednocześnie zamieniając
   `_iter_row_groups` na publiczną `iter_row_groups`.
@@ -1379,6 +1379,12 @@ Analiza (stan `HEAD` po `cb726d8`):
   `pytest` (`tests/test_morph_inventory.py`,
   `tests/test_inflectional_segmentation.py`, `tests/test_golden.py`).
   Zmiana nie dotyka zachowania potoku ani bajtów `typed_segments.parquet`.
+  Wykonano 2026-12-21 (commit w main repo): pakiet `typed_segments/` z
+  modułami `constants.py`, `named_tuples.py`, `typed_segments_writer.py`,
+  `functions.py` i `__init__.py` re-eksportującym API; `_iter_row_groups`
+  stało się publicznym `iter_row_groups` w `functions.py`. `CODE_GROUPS`
+  nie zawierało wpisu `typed_segments.py`, więc nie wymagało zmian.
+  Bramki: ruff, mypy --strict, pytest (449 passed).
 
 ### REF-214 — podział `source_registry.py` na pakiet `source_registry/`
 
