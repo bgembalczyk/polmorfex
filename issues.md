@@ -446,9 +446,27 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-188 — ocena i grupowanie pól `MorphInventoryResult`
 
-- [ ] Ocenić liczbę pól w `MorphInventoryResult` (22 pola) w
+- [x] Ocenić liczbę pól w `MorphInventoryResult` (22 pola) w
   `src/polmorfex/pipeline/morph_inventory/dataclasses.py` i rozważyć ich
   pogrupowanie w spójne podobiekty (analogicznie do `REF-183`).
+
+Wykonano 2026-12-22: ocena wykonana — zdecydowano zachować płaską
+strukturę klasy (bez pogrupowania w podobiekty i bez `TableInfo`).
+Uzasadnienie: (1) wszystkie 22 pola są faktycznie czytane — CLI
+(`cmd_morph_inventory` drukuje 14 pól, `cmd_run` czyta `elapsed_seconds`
+i `summary_path` każdego etapu) oraz `tests/test_morph_inventory.py`
+(9 ścieżek, `summary_path`, 3 liczniki słów), więc nie ma zbędnych pól;
+(2) wynik nie jest serializowany — SUMMARY.yaml powstaje z `collector`
+i `ctx.audit` (`functions.py`), a `asdict` obsługuje wyłącznie
+`BenchmarkReport` — pogrupowanie dałoby wyłącznie pośredni dostęp bez
+korzyści; (3) `TableInfo` nie pasuje: wynik nie niesie liczników
+wierszy ani skrótów sha256 per tabela, a ich doliczenie oznaczałoby
+hashowanie 9 tabel bez konsumenta; (4) `REF-88` jest wykonane —
+fabryka `from_run` składa wszystkie 22 płaskie pola, a pogrupowanie
+wymagałoby przepisać fabrykę i wszystkich konsumentów. Zgodnie z
+wiążącą decyzją `REF-183` zachowano płaską strukturę; brak zmian w
+kodzie. Bramki: `ruff check --fix`, `ruff format`,
+`mypy --strict src tests`, `pytest` (449 passed) — bez błędów.
 
 Analiza (stan `HEAD` po `cb726d8`):
 
