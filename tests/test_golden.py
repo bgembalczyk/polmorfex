@@ -29,8 +29,12 @@ from polmorfex.pipeline.source_words import (
 )
 from polmorfex.pipeline.words import WordsOptions, collect_words
 from polmorfex.readers.base import files as reader_files
-from tests.test_base_lemmas_and_relations import create_fixture_sources
-from tests.test_helpers import GOLDEN, digest, set_compression
+from tests.test_helpers import (
+    GOLDEN,
+    create_fixture_sources,
+    digest,
+    set_compression,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path

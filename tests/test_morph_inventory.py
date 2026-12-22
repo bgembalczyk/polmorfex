@@ -15,8 +15,11 @@ from polmorfex.pipeline.typed_segments import (
     TypedSegmentsWriter,
     iter_typed_segments,
 )
-from tests.test_base_lemmas_and_relations import create_fixture_sources
-from tests.test_helpers import read_by_key, setup_fixture_stages
+from tests.test_helpers import (
+    create_fixture_sources,
+    read_by_key,
+    setup_fixture_stages,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path

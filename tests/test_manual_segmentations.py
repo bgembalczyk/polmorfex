@@ -34,11 +34,11 @@ from polmorfex.pipeline.runner import (
     run_pipeline,
 )
 from polmorfex.readers.base.entry import Analysis, Feature
-from tests.test_base_lemmas_and_relations import create_fixture_sources
 from tests.test_helpers import (
     SOURCE,
     TOLERANCE,
     annotation,
+    create_fixture_sources,
     read_rows,
     record,
 )

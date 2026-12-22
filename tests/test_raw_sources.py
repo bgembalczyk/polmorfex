@@ -15,10 +15,10 @@ from polmorfex.pipeline.raw_sources import (
 from polmorfex.pipeline.run_manifest import source_fingerprints
 from polmorfex.readers.lexical import WFN_MEMBER
 from polmorfex.sources import discover_manifests
-from tests.test_base_lemmas_and_relations import write_manifest
 from tests.test_helpers import (
     export_wordnet_xml,
     read_jsonl,
+    write_manifest,
     write_reference_source,
 )
 

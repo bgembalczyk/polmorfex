@@ -1,13 +1,10 @@
 """Tests for Stage 01 (base lemmas) and Stage 02 (unique words)."""
 
-import gzip
-import json
-import zipfile
 from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.core.io import dump_yaml, load_yaml
+from polmorfex.core.io import load_yaml
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.pipeline.base_lemmas import (
@@ -25,226 +22,19 @@ from polmorfex.pipeline.word_relations import (
 )
 from polmorfex.pipeline.words import WordsOptions, collect_words
 from polmorfex.readers import InflectionMeta
-from tests.test_helpers import parse_tab_annotated, stage_fixture
+from tests.test_helpers import (
+    assert_deferred_rows,
+    assert_stage02_summary,
+    create_fixture_sources,
+    parse_tab_annotated,
+    read_pair_table,
+    read_single_table,
+    snapshot,
+    stage_fixture,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-
-def create_fixture_sources(root: Path) -> tuple[Path, Path]:
-    """Create the fixture sources and downloads directories."""
-    sources_dir = root / "sources"
-    downloads_dir = root / "downloads"
-
-    (sources_dir / "lexical" / "morphynet").mkdir(parents=True)
-    (
-        sources_dir / "lexical" / "morphynet" / "pol.derivational.v1.tsv"
-    ).write_text(
-        "słowo\tsłownik\tN\tN\tnik\tsuffix\n"
-        "Dom\tDomek\tN\tN\tek\tsuffix\n"
-        "pisać\tpisanie\tV\tN\tnie\tsuffix\n"
-        "bić\tbicie\tV\tN\tcie\tsuffix\n"
-        "bić\tbicie\tV\tN\tie\tsuffix\n"
-        "dołek\tdołeczek\tN\tN\teczek\tsuffix\n"
-        "dołek\tdołeczek\tN\tN\tek\tsuffix\n"
-        "badać\tbadany\tV\tU\tany\tsuffix\n"
-        "badać\tbadany\tV\tN\tany\tsuffix\n"
-        "bednarz\tbednarski\tN\tJ\tski\tsuffix\n"
-        "bednarz\tbednarski\tN\tN\tski\tsuffix\n"
-        "*kъrčь\t-anka\tN\tN\tka\tsuffix\n"
-        "слово\t#tag\tN\tN\tg\tsuffix\n"
-        "σκοπέω\t+że\tV\tN\tże\tsuffix\n",
-        encoding="utf-8",
-    )
-
-    (sources_dir / "lexical" / "unisegments_metamorphosis").mkdir(parents=True)
-    (
-        sources_dir
-        / "lexical"
-        / "unisegments_metamorphosis"
-        / "pol-Metamorphosis.useg"
-    ).write_text(
-        "chciałabym\tchcieć|by|być\tVERB|AUX|AUX\tchci + a\t{}\n"
-        "słowem\tsłowo\tNOUN\tsłow + em\t"
-        '{"annot_name": "fixture", "segmentation": '
-        '[{"span": [0, 1, 2, 3]}, {"span": [4, 5]}]}\n',
-        encoding="utf-8",
-    )
-
-    (downloads_dir / "lexical" / "sgjp").mkdir(parents=True)
-    (downloads_dir / "lexical" / "sgjp" / "sgjp-20261115.tab").write_text(
-        "#!DICT-ID test\n"
-        "#<COPYRIGHT>\n"
-        "Copyright notice line\n"
-        "#</COPYRIGHT>\n"
-        "słowa\tsłowo:s1\tsubst:pl:nom:n:ncol\t\t\n"
-        "słownika\tsłownik\tsubst:sg:gen:m3\t\t\n"
-        "pisanie\tpisać\tger:sg:nom:n:imperf:aff\t\t\n"
-        "bicie\tbić\tger:sg:nom:n:imperf:aff\t\t\n"
-        "badany\tbadać\tppas:sg:nom:m1:imperf:aff\t\t\n"
-        "mamy\tmama\tsubst:pl:nom:f\t\t\n"
-        "mamy\tmieć\tfin:pl:pri:imperf\t\t\n"
-        "Dom\tdom\tsubst:sg:nom:m3\t\t\n",
-        encoding="utf-8",
-    )
-
-    (downloads_dir / "lexical" / "polimorf").mkdir(parents=True)
-    with gzip.open(
-        downloads_dir / "lexical" / "polimorf" / "polimorf-20261115.tab.gz",
-        "wt",
-        encoding="utf-8",
-    ) as gz:
-        gz.write(
-            "#<COPYRIGHT>\nNotice\n#</COPYRIGHT>\n"
-            "słowa\tsłowo\tsubst:pl:nom:n:ncol\t\t\n"
-            "ekstry\tekstra\tadj\t\t\n"
-        )
-
-    (downloads_dir / "lexical" / "nkjp1m").mkdir(parents=True)
-    for split, tokens, lemmas in (
-        (
-            "train",
-            ["Dom", ",", "123", "słowa", "10-tą", "μm", "(c)maćka"],
-            ["dom", ",", "123", "słowo", "10", "dom", "(c)maciek"],
-        ),
-        ("dev", ["chciałabym", "że", "że"], ["chcieć", "+ż", "że"]),
-        ("test", ["tylkoforma"], ["tylkolemat"]),
-    ):
-        (
-            downloads_dir / "lexical" / "nkjp1m" / f"nkjp1m_{split}.jsonl"
-        ).write_text(
-            json.dumps({"tokens": tokens, "lemmas": lemmas}) + "\n",
-            encoding="utf-8",
-        )
-
-    (downloads_dir / "lexical" / "korba").mkdir(parents=True)
-    with zipfile.ZipFile(
-        downloads_dir / "lexical" / "korba" / "korba_xml.zip", "w"
-    ) as archive:
-        archive.writestr(
-            "TEI/TEI_korba1/Doc1/ann_morphosyntax.xml",
-            '<?xml version="1.0" encoding="UTF-8"?>'
-            '<teiCorpus xmlns="http://www.tei-c.org/ns/1.0">'
-            "<TEI><text><body><p><s>"
-            '<seg><fs type="morph">'
-            '<f name="orth"><string>słowa</string></f>'
-            '<f name="interps"><fs type="lex">'
-            '<f name="base"><string>słowo</string></f>'
-            '<f name="ctag"><symbol value="subst"/></f>'
-            '<f name="msd"><symbol xml:id="m1" value="pl:nom:n:ncol"/></f>'
-            "</fs></f>"
-            '<f name="disamb"><fs type="tool_report">'
-            '<f name="choice" fVal="#m1"/>'
-            "</fs></f>"
-            "</fs></seg>"
-            '<seg><fs type="morph">'
-            '<f name="orth"><string>bydź</string></f>'
-            '<f name="interps"><fs type="lex">'
-            '<f name="base"><string>być</string></f>'
-            '<f name="ctag"><symbol value="inf"/></f>'
-            '<f name="msd"><symbol xml:id="m2" value="imperf"/></f>'
-            "</fs></f>"
-            '<f name="disamb"><fs type="tool_report">'
-            '<f name="choice" fVal="#m2"/>'
-            "</fs></f>"
-            "</fs></seg>"
-            '<seg><fs type="morph">'
-            '<f name="orth"><string>pominięte</string></f>'
-            '<f name="interps"><fs type="lex">'
-            '<f name="base"><string>pominąć</string></f>'
-            '<f name="ctag"><symbol value="ppas"/></f>'
-            '<f name="msd"><symbol xml:id="m3" value="sg:nom:n"/></f>'
-            "</fs></f>"
-            "</fs></seg>"
-            "</s></p></body></text></TEI></teiCorpus>",
-        )
-        archive.writestr(
-            "TEI/TEI_korba2/Doc2/ann_morphosyntax.xml",
-            '<?xml version="1.0" encoding="UTF-8"?>'
-            '<teiCorpus xmlns="http://www.tei-c.org/ns/1.0">'
-            "<TEI><text><body><p><s>"
-            '<seg><fs type="morph">'
-            '<f name="orth"><string>azali</string></f>'
-            '<f name="interps"><fs type="lex">'
-            '<f name="base"><string>azali</string></f>'
-            '<f name="ctag"><symbol value="part"/></f>'
-            '<f name="msd"><symbol xml:id="m4" value=""/></f>'
-            "</fs></f>"
-            '<f name="disamb"><fs type="tool_report">'
-            '<f name="choice" fVal="#m4"/>'
-            "</fs></f>"
-            "</fs></seg>"
-            "</s></p></body></text></TEI></teiCorpus>",
-        )
-
-    (downloads_dir / "lexical" / "polish_wfn").mkdir(parents=True)
-    with zipfile.ZipFile(
-        downloads_dir / "lexical" / "polish_wfn" / "polish-wfn-0.5.zip", "w"
-    ) as archive:
-        archive.writestr(
-            "polish-wfn-0.5/polish-wfn.tsv",
-            "0\tdom\tdom\t\t\n1\tdomek\tdomek\t\t0\n2\tmama\tmama\t\t0\n",
-        )
-
-    (sources_dir / "lexical" / "wiktionary_prefixes").mkdir(parents=True)
-    (
-        sources_dir / "lexical" / "wiktionary_prefixes" / "prefixes.tsv"
-    ).write_text("prefix\tsources\texamples\narcy\ten\t-\n", encoding="utf-8")
-
-    (sources_dir / "lexical" / "wiktionary_suffixes").mkdir(parents=True)
-    (
-        sources_dir / "lexical" / "wiktionary_suffixes" / "suffixes.tsv"
-    ).write_text(
-        "suffix\tsources\tkind\texamples\nyszcze\ten\tsuffix\t-\n",
-        encoding="utf-8",
-    )
-
-    for source_id, names, storage in (
-        ("wiktionary_suffixes", ["suffixes.tsv"], "git"),
-        ("wiktionary_prefixes", ["prefixes.tsv"], "git"),
-        ("polish_wfn", ["polish-wfn-0.5.zip"], "external"),
-        ("morphynet", ["pol.derivational.v1.tsv"], "git"),
-        ("unisegments_metamorphosis", ["pol-Metamorphosis.useg"], "git"),
-        ("sgjp", ["sgjp-20261115.tab.gz"], "external"),
-        ("polimorf", ["polimorf-20261115.tab.gz"], "external"),
-        (
-            "nkjp1m",
-            [f"nkjp1m_{s}.jsonl.gz" for s in ("train", "dev", "test")],
-            "external",
-        ),
-        ("korba", ["korba_xml.zip"], "external"),
-    ):
-        directory = sources_dir / "lexical" / source_id
-        write_manifest(directory, names, storage)
-
-    return sources_dir, downloads_dir
-
-
-def write_manifest(directory: Path, names: list[str], storage: str) -> None:
-    """Write a ``SOURCE.yaml`` that declares ``names``."""
-    directory.mkdir(parents=True, exist_ok=True)
-    files = [
-        {
-            "path": name,
-            "storage": storage,
-            "url": f"https://example.test/{name}",
-            "sha256": "0" * 64,
-        }
-        for name in names
-    ]
-    manifest = {
-        "id": directory.name,
-        "name": directory.name,
-        "license": {
-            "spdx": "CC-BY-NC-SA-3.0"
-            if directory.name == "polish_wfn"
-            else "CC-BY-4.0"
-        },
-        "files": files,
-    }
-    (directory / "SOURCE.yaml").write_text(
-        dump_yaml(manifest), encoding="utf-8"
-    )
 
 
 def test_stage03a_collects_only_base_lemmas_of_the_word_list(
@@ -373,102 +163,6 @@ def test_canary_sample_is_case_and_context_invariant() -> None:
         "abba",
         modulus,
     )
-
-
-def read_single_table(path: Path) -> dict[str, list[str]]:
-    """Read a table keyed by its first column."""
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return {
-        cols[0]: cols[1:] for cols in (line.split("\t") for line in lines[1:])
-    }
-
-
-def read_pair_table(path: Path) -> dict[tuple[str, str], list[str]]:
-    """Read a table keyed by its first two columns."""
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return {
-        (cols[0], cols[1]): cols[2:]
-        for cols in (line.split("\t") for line in lines[1:])
-    }
-
-
-def assert_deferred_rows(
-    morph_rows: dict[tuple[str, str], list[str]],
-    pos_rows: dict[tuple[str, str], list[str]],
-    deriv_rows: dict[tuple[str, str], list[str]],
-    ambig_rows: dict[tuple[str, str], list[str]],
-) -> None:
-    """Assert the rows of the deferred and ambiguous tables."""
-    assert ("dołeczek", "dołek") not in deriv_rows
-    assert ("bednarski", "bednarz") not in deriv_rows
-    assert ambig_rows[("bicie", "bić")] == [
-        "cie",
-        "suffix",
-        "V",
-        "N",
-        "sgjp",
-        "morphynet",
-    ]
-    assert ambig_rows[("badany", "badać")] == [
-        "any",
-        "suffix",
-        "V",
-        "N",
-        "sgjp",
-        "morphynet",
-    ]
-    assert morph_rows[("dołeczek", "dołek")] == [
-        "derivations",
-        "eczek,ek",
-        "suffix",
-        "N",
-        "N",
-        "",
-        "morphynet",
-    ]
-    assert pos_rows[("bednarski", "bednarz")] == [
-        "derivations",
-        "ski",
-        "suffix",
-        "N",
-        "J,N",
-        "",
-        "morphynet",
-    ]
-
-
-def assert_stage02_summary(
-    summary_path: Path,
-    counts: dict[str, int],
-) -> None:
-    """Assert the counts in the Stage 02 summary."""
-    summary = load_yaml(summary_path.read_text(encoding="utf-8"))
-    assert summary["stage"] == "02_word_relations"
-    assert summary["upstream_stage"]["stage"] == "01_words"
-    assert summary["tables"]["inflections"]["rows"] == counts["infl"]
-    assert (
-        summary["tables"]["proper_name_inflections"]["rows"]
-        == counts["proper_active"]
-    )
-    assert summary["tables"]["identity_forms"]["rows"] == counts["ident"]
-    assert (
-        summary["tables"]["identity_forms"]["isolated_without_other_relations"]
-        == 1
-    )
-    assert summary["tables"]["identity_forms"]["also_in_relations"] == 1
-    assert summary["tables"]["derivations"]["rows"] == counts["deriv"]
-    assert summary["tables"]["ambiguous"]["rows"] == counts["ambig"]
-    deferred_rules = summary["deferred"]["rules"]
-    assert deferred_rules[0]["deferred_count"] == counts["proper"]
-    assert deferred_rules[1]["deferred_count"] == counts["archaic"]
-    assert deferred_rules[2]["deferred_count"] == counts["dialect"]
-    assert deferred_rules[3]["deferred_count"] == counts["rare"]
-    assert deferred_rules[4]["deferred_count"] == counts["polimorf"]
-    linguistic_rules = summary["linguistic"]["rules"]
-    assert linguistic_rules[0]["rows"] == counts["morph"]
-    assert linguistic_rules[1]["rows"] == counts["pos"]
-    assert linguistic_rules[2]["rows"] == counts["multi"]
-    assert linguistic_rules[2]["unique_words"] == counts["multi_words"]
 
 
 def test_stage02_splits_inflections_derivations_and_ambiguous(
@@ -657,15 +351,6 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
             "multi_words": len({word for word, _ in multi_rows}),
         },
     )
-
-
-def snapshot(directory: Path) -> dict[str, bytes]:
-    """Map every file under ``directory`` to its bytes."""
-    return {
-        path.relative_to(directory).as_posix(): path.read_bytes()
-        for path in sorted(directory.rglob("*"))
-        if path.is_file()
-    }
 
 
 def test_interrupted_build_keeps_previous_generation(

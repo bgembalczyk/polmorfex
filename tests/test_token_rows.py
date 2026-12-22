@@ -27,7 +27,6 @@ from polmorfex.pipeline.word_extraction import (
     extract_words,
     read_raw_records,
 )
-from tests.test_base_lemmas_and_relations import write_manifest
 from tests.test_helpers import (
     NKJP_COLUMNS,
     ccpl_record,
@@ -36,6 +35,7 @@ from tests.test_helpers import (
     sentence,
     token,
     write_ccpl,
+    write_manifest,
     write_nkjp,
 )
 

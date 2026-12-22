@@ -5,7 +5,7 @@ import gzip
 import hashlib
 import json
 import zipfile
-from collections import Counter
+from collections import Counter, defaultdict
 from contextlib import ExitStack
 from pathlib import Path
 from tempfile import mkdtemp
@@ -22,7 +22,7 @@ from polmorfex.core.io import (
     load_yaml,
 )
 from polmorfex.core.io.functions import open_tsv
-from polmorfex.core.morphology import MORPH_SEPARATOR
+from polmorfex.core.morphology import MORPH_SEPARATOR, canonical_word
 from polmorfex.core.paths import (
     MORPH_INVENTORY_DIRNAME,
     WORD_RELATIONS_DIRNAME,
@@ -46,7 +46,7 @@ from polmorfex.pipeline.raw_sources import (
     RawSourcesOptions,
     export_raw_sources,
 )
-from polmorfex.pipeline.relations import SYMMETRIC
+from polmorfex.pipeline.relations import SYMMETRIC, entry_relations
 from polmorfex.pipeline.runner import PipelineOptions, run_pipeline
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
@@ -56,7 +56,13 @@ from polmorfex.pipeline.word_extraction import (
     RawSource,
     extract_words,
 )
-from polmorfex.readers import READERS, READERS_BY_ID, Entry
+from polmorfex.pipeline.word_relations import (
+    WORKER_STATE,
+    collect_pairs,
+    load_morphynet_derivations,
+)
+from polmorfex.pipeline.words import record as words_record
+from polmorfex.readers import READERS, READERS_BY_ID, Entry, RichRecord
 from polmorfex.readers.base.entry import (
     Analysis,
     Context,
@@ -526,10 +532,6 @@ FULL_TOKEN = {
 
 def export_files(tmp_path: Path, files: dict[str, list[str]]) -> Path:
     """Run Stage 00b over several files of 8tags."""
-    from tests.test_base_lemmas_and_relations import (  # noqa: PLC0415
-        write_manifest,
-    )
-
     sources = tmp_path / "sources"
     write_manifest(sources / "texts" / "8tags", list(files), "git")
     write_files(tmp_path / "raw", files)
@@ -565,10 +567,6 @@ def write_files(root: Path, files: dict[str, list[str]]) -> None:
 
 def export(tmp_path: Path, rows: list[dict[str, Any]]) -> Path:
     """Run Stage 00b over ``rows`` and return its output directory."""
-    from tests.test_base_lemmas_and_relations import (  # noqa: PLC0415
-        write_manifest,
-    )
-
     sources = tmp_path / "sources"
     write_manifest(sources / "texts" / "8tags", ["train.jsonl"], "git")
     raw = tmp_path / "raw"
@@ -618,10 +616,6 @@ def run_to_relations(
     tmp_path: Path, source_ids: frozenset[str]
 ) -> tuple[Path, dict[str, int]]:
     """Run the fixture pipeline up to Stage 02 for ``source_ids``."""
-    from tests.test_base_lemmas_and_relations import (  # noqa: PLC0415
-        create_fixture_sources,
-    )
-
     sources, downloads = create_fixture_sources(tmp_path / "data")
     stages = tmp_path / "stages"
     run_pipeline(
@@ -742,10 +736,6 @@ def sample_words_sentence(*tokens: tuple[str, str, str]) -> dict[str, object]:
 
 def options(tmp_path: Path) -> PipelineOptions:
     """Create a tiny, two-source managed pipeline."""
-    from tests.test_base_lemmas_and_relations import (  # noqa: PLC0415
-        create_fixture_sources,
-    )
-
     sources, downloads = create_fixture_sources(tmp_path / "data")
     return PipelineOptions(
         sources_dir=sources,
@@ -786,10 +776,6 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
 
 def write_reference_source(tmp_path: Path) -> Path:
     """Write a source with one data file and the reference files."""
-    from tests.test_base_lemmas_and_relations import (  # noqa: PLC0415
-        write_manifest,
-    )
-
     sources = tmp_path / "sources"
     sgjp = sources / "lexical" / "sgjp"
     names = ["dict.tsv", "LICENSE.txt", "upstream-readme.txt", "paper.pdf"]
@@ -801,10 +787,6 @@ def write_reference_source(tmp_path: Path) -> Path:
 
 def export_wordnet_xml(tmp_path: Path, body: str) -> Path:
     """Export a tiny plWordNet file and return its output directory."""
-    from tests.test_base_lemmas_and_relations import (  # noqa: PLC0415
-        write_manifest,
-    )
-
     sources = tmp_path / "sources"
     wordnet = sources / "lexical" / "plwordnet"
     write_manifest(wordnet, ["wn.xml.gz"], "git")
@@ -830,10 +812,6 @@ CANARY_CUT = f"{CANARY_BASE}+ek"
 
 def run_with_closed_link(root: Path, *, manual: bool = False) -> Path:
     """Run the pipeline on a word whose cut only WFN knows."""
-    from tests.test_base_lemmas_and_relations import (  # noqa: PLC0415
-        create_fixture_sources,
-    )
-
     sources, downloads = create_fixture_sources(root / "data")
     sgjp = downloads / "lexical" / "sgjp" / "sgjp-20261115.tab"
     sgjp.write_text(
@@ -1520,3 +1498,381 @@ UNCHANGED: list[tuple[str, list[Token], set[int]]] = [
         {1},
     ),
 ]
+
+
+def create_fixture_sources(root: Path) -> tuple[Path, Path]:
+    """Create the fixture sources and downloads directories."""
+    sources_dir = root / "sources"
+    downloads_dir = root / "downloads"
+
+    (sources_dir / "lexical" / "morphynet").mkdir(parents=True)
+    (
+        sources_dir / "lexical" / "morphynet" / "pol.derivational.v1.tsv"
+    ).write_text(
+        "słowo\tsłownik\tN\tN\tnik\tsuffix\n"
+        "Dom\tDomek\tN\tN\tek\tsuffix\n"
+        "pisać\tpisanie\tV\tN\tnie\tsuffix\n"
+        "bić\tbicie\tV\tN\tcie\tsuffix\n"
+        "bić\tbicie\tV\tN\tie\tsuffix\n"
+        "dołek\tdołeczek\tN\tN\teczek\tsuffix\n"
+        "dołek\tdołeczek\tN\tN\tek\tsuffix\n"
+        "badać\tbadany\tV\tU\tany\tsuffix\n"
+        "badać\tbadany\tV\tN\tany\tsuffix\n"
+        "bednarz\tbednarski\tN\tJ\tski\tsuffix\n"
+        "bednarz\tbednarski\tN\tN\tski\tsuffix\n"
+        "*kъrčь\t-anka\tN\tN\tka\tsuffix\n"
+        "слово\t#tag\tN\tN\tg\tsuffix\n"
+        "σκοπέω\t+że\tV\tN\tże\tsuffix\n",
+        encoding="utf-8",
+    )
+
+    (sources_dir / "lexical" / "unisegments_metamorphosis").mkdir(parents=True)
+    (
+        sources_dir
+        / "lexical"
+        / "unisegments_metamorphosis"
+        / "pol-Metamorphosis.useg"
+    ).write_text(
+        "chciałabym\tchcieć|by|być\tVERB|AUX|AUX\tchci + a\t{}\n"
+        "słowem\tsłowo\tNOUN\tsłow + em\t"
+        '{"annot_name": "fixture", "segmentation": '
+        '[{"span": [0, 1, 2, 3]}, {"span": [4, 5]}]}\n',
+        encoding="utf-8",
+    )
+
+    (downloads_dir / "lexical" / "sgjp").mkdir(parents=True)
+    (downloads_dir / "lexical" / "sgjp" / "sgjp-20261115.tab").write_text(
+        "#!DICT-ID test\n"
+        "#<COPYRIGHT>\n"
+        "Copyright notice line\n"
+        "#</COPYRIGHT>\n"
+        "słowa\tsłowo:s1\tsubst:pl:nom:n:ncol\t\t\n"
+        "słownika\tsłownik\tsubst:sg:gen:m3\t\t\n"
+        "pisanie\tpisać\tger:sg:nom:n:imperf:aff\t\t\n"
+        "bicie\tbić\tger:sg:nom:n:imperf:aff\t\t\n"
+        "badany\tbadać\tppas:sg:nom:m1:imperf:aff\t\t\n"
+        "mamy\tmama\tsubst:pl:nom:f\t\t\n"
+        "mamy\tmieć\tfin:pl:pri:imperf\t\t\n"
+        "Dom\tdom\tsubst:sg:nom:m3\t\t\n",
+        encoding="utf-8",
+    )
+
+    (downloads_dir / "lexical" / "polimorf").mkdir(parents=True)
+    with gzip.open(
+        downloads_dir / "lexical" / "polimorf" / "polimorf-20261115.tab.gz",
+        "wt",
+        encoding="utf-8",
+    ) as gz:
+        gz.write(
+            "#<COPYRIGHT>\nNotice\n#</COPYRIGHT>\n"
+            "słowa\tsłowo\tsubst:pl:nom:n:ncol\t\t\n"
+            "ekstry\tekstra\tadj\t\t\n"
+        )
+
+    (downloads_dir / "lexical" / "nkjp1m").mkdir(parents=True)
+    for split, tokens, lemmas in (
+        (
+            "train",
+            ["Dom", ",", "123", "słowa", "10-tą", "μm", "(c)maćka"],
+            ["dom", ",", "123", "słowo", "10", "dom", "(c)maciek"],
+        ),
+        ("dev", ["chciałabym", "że", "że"], ["chcieć", "+ż", "że"]),
+        ("test", ["tylkoforma"], ["tylkolemat"]),
+    ):
+        (
+            downloads_dir / "lexical" / "nkjp1m" / f"nkjp1m_{split}.jsonl"
+        ).write_text(
+            json.dumps({"tokens": tokens, "lemmas": lemmas}) + "\n",
+            encoding="utf-8",
+        )
+
+    (downloads_dir / "lexical" / "korba").mkdir(parents=True)
+    with zipfile.ZipFile(
+        downloads_dir / "lexical" / "korba" / "korba_xml.zip", "w"
+    ) as archive:
+        archive.writestr(
+            "TEI/TEI_korba1/Doc1/ann_morphosyntax.xml",
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<teiCorpus xmlns="http://www.tei-c.org/ns/1.0">'
+            "<TEI><text><body><p><s>"
+            '<seg><fs type="morph">'
+            '<f name="orth"><string>słowa</string></f>'
+            '<f name="interps"><fs type="lex">'
+            '<f name="base"><string>słowo</string></f>'
+            '<f name="ctag"><symbol value="subst"/></f>'
+            '<f name="msd"><symbol xml:id="m1" value="pl:nom:n:ncol"/></f>'
+            "</fs></f>"
+            '<f name="disamb"><fs type="tool_report">'
+            '<f name="choice" fVal="#m1"/>'
+            "</fs></f>"
+            "</fs></seg>"
+            '<seg><fs type="morph">'
+            '<f name="orth"><string>bydź</string></f>'
+            '<f name="interps"><fs type="lex">'
+            '<f name="base"><string>być</string></f>'
+            '<f name="ctag"><symbol value="inf"/></f>'
+            '<f name="msd"><symbol xml:id="m2" value="imperf"/></f>'
+            "</fs></f>"
+            '<f name="disamb"><fs type="tool_report">'
+            '<f name="choice" fVal="#m2"/>'
+            "</fs></f>"
+            "</fs></seg>"
+            '<seg><fs type="morph">'
+            '<f name="orth"><string>pominięte</string></f>'
+            '<f name="interps"><fs type="lex">'
+            '<f name="base"><string>pominąć</string></f>'
+            '<f name="ctag"><symbol value="ppas"/></f>'
+            '<f name="msd"><symbol xml:id="m3" value="sg:nom:n"/></f>'
+            "</fs></f>"
+            "</fs></seg>"
+            "</s></p></body></text></TEI></teiCorpus>",
+        )
+        archive.writestr(
+            "TEI/TEI_korba2/Doc2/ann_morphosyntax.xml",
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<teiCorpus xmlns="http://www.tei-c.org/ns/1.0">'
+            "<TEI><text><body><p><s>"
+            '<seg><fs type="morph">'
+            '<f name="orth"><string>azali</string></f>'
+            '<f name="interps"><fs type="lex">'
+            '<f name="base"><string>azali</string></f>'
+            '<f name="ctag"><symbol value="part"/></f>'
+            '<f name="msd"><symbol xml:id="m4" value=""/></f>'
+            "</fs></f>"
+            '<f name="disamb"><fs type="tool_report">'
+            '<f name="choice" fVal="#m4"/>'
+            "</fs></f>"
+            "</fs></seg>"
+            "</s></p></body></text></TEI></teiCorpus>",
+        )
+
+    (downloads_dir / "lexical" / "polish_wfn").mkdir(parents=True)
+    with zipfile.ZipFile(
+        downloads_dir / "lexical" / "polish_wfn" / "polish-wfn-0.5.zip", "w"
+    ) as archive:
+        archive.writestr(
+            "polish-wfn-0.5/polish-wfn.tsv",
+            "0\tdom\tdom\t\t\n1\tdomek\tdomek\t\t0\n2\tmama\tmama\t\t0\n",
+        )
+
+    (sources_dir / "lexical" / "wiktionary_prefixes").mkdir(parents=True)
+    (
+        sources_dir / "lexical" / "wiktionary_prefixes" / "prefixes.tsv"
+    ).write_text("prefix\tsources\texamples\narcy\ten\t-\n", encoding="utf-8")
+
+    (sources_dir / "lexical" / "wiktionary_suffixes").mkdir(parents=True)
+    (
+        sources_dir / "lexical" / "wiktionary_suffixes" / "suffixes.tsv"
+    ).write_text(
+        "suffix\tsources\tkind\texamples\nyszcze\ten\tsuffix\t-\n",
+        encoding="utf-8",
+    )
+
+    for source_id, names, storage in (
+        ("wiktionary_suffixes", ["suffixes.tsv"], "git"),
+        ("wiktionary_prefixes", ["prefixes.tsv"], "git"),
+        ("polish_wfn", ["polish-wfn-0.5.zip"], "external"),
+        ("morphynet", ["pol.derivational.v1.tsv"], "git"),
+        ("unisegments_metamorphosis", ["pol-Metamorphosis.useg"], "git"),
+        ("sgjp", ["sgjp-20261115.tab.gz"], "external"),
+        ("polimorf", ["polimorf-20261115.tab.gz"], "external"),
+        (
+            "nkjp1m",
+            [f"nkjp1m_{s}.jsonl.gz" for s in ("train", "dev", "test")],
+            "external",
+        ),
+        ("korba", ["korba_xml.zip"], "external"),
+    ):
+        directory = sources_dir / "lexical" / source_id
+        write_manifest(directory, names, storage)
+
+    return sources_dir, downloads_dir
+
+
+def write_manifest(directory: Path, names: list[str], storage: str) -> None:
+    """Write a ``SOURCE.yaml`` that declares ``names``."""
+    directory.mkdir(parents=True, exist_ok=True)
+    files = [
+        {
+            "path": name,
+            "storage": storage,
+            "url": f"https://example.test/{name}",
+            "sha256": "0" * 64,
+        }
+        for name in names
+    ]
+    manifest = {
+        "id": directory.name,
+        "name": directory.name,
+        "license": {
+            "spdx": "CC-BY-NC-SA-3.0"
+            if directory.name == "polish_wfn"
+            else "CC-BY-4.0"
+        },
+        "files": files,
+    }
+    (directory / "SOURCE.yaml").write_text(
+        dump_yaml(manifest), encoding="utf-8"
+    )
+
+
+def read_pair_table(path: Path) -> dict[tuple[str, str], list[str]]:
+    """Read a table keyed by its first two columns."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return {
+        (cols[0], cols[1]): cols[2:]
+        for cols in (line.split("\t") for line in lines[1:])
+    }
+
+
+def assert_deferred_rows(
+    morph_rows: dict[tuple[str, str], list[str]],
+    pos_rows: dict[tuple[str, str], list[str]],
+    deriv_rows: dict[tuple[str, str], list[str]],
+    ambig_rows: dict[tuple[str, str], list[str]],
+) -> None:
+    """Assert the rows of the deferred and ambiguous tables."""
+    assert ("dołeczek", "dołek") not in deriv_rows
+    assert ("bednarski", "bednarz") not in deriv_rows
+    assert ambig_rows[("bicie", "bić")] == [
+        "cie",
+        "suffix",
+        "V",
+        "N",
+        "sgjp",
+        "morphynet",
+    ]
+    assert ambig_rows[("badany", "badać")] == [
+        "any",
+        "suffix",
+        "V",
+        "N",
+        "sgjp",
+        "morphynet",
+    ]
+    assert morph_rows[("dołeczek", "dołek")] == [
+        "derivations",
+        "eczek,ek",
+        "suffix",
+        "N",
+        "N",
+        "",
+        "morphynet",
+    ]
+    assert pos_rows[("bednarski", "bednarz")] == [
+        "derivations",
+        "ski",
+        "suffix",
+        "N",
+        "J,N",
+        "",
+        "morphynet",
+    ]
+
+
+def assert_stage02_summary(
+    summary_path: Path,
+    counts: dict[str, int],
+) -> None:
+    """Assert the counts in the Stage 02 summary."""
+    summary = load_yaml(summary_path.read_text(encoding="utf-8"))
+    assert summary["stage"] == "02_word_relations"
+    assert summary["upstream_stage"]["stage"] == "01_words"
+    assert summary["tables"]["inflections"]["rows"] == counts["infl"]
+    assert (
+        summary["tables"]["proper_name_inflections"]["rows"]
+        == counts["proper_active"]
+    )
+    assert summary["tables"]["identity_forms"]["rows"] == counts["ident"]
+    assert (
+        summary["tables"]["identity_forms"]["isolated_without_other_relations"]
+        == 1
+    )
+    assert summary["tables"]["identity_forms"]["also_in_relations"] == 1
+    assert summary["tables"]["derivations"]["rows"] == counts["deriv"]
+    assert summary["tables"]["ambiguous"]["rows"] == counts["ambig"]
+    deferred_rules = summary["deferred"]["rules"]
+    assert deferred_rules[0]["deferred_count"] == counts["proper"]
+    assert deferred_rules[1]["deferred_count"] == counts["archaic"]
+    assert deferred_rules[2]["deferred_count"] == counts["dialect"]
+    assert deferred_rules[3]["deferred_count"] == counts["rare"]
+    assert deferred_rules[4]["deferred_count"] == counts["polimorf"]
+    linguistic_rules = summary["linguistic"]["rules"]
+    assert linguistic_rules[0]["rows"] == counts["morph"]
+    assert linguistic_rules[1]["rows"] == counts["pos"]
+    assert linguistic_rules[2]["rows"] == counts["multi"]
+    assert linguistic_rules[2]["unique_words"] == counts["multi_words"]
+
+
+def snapshot(directory: Path) -> dict[str, bytes]:
+    """Map every file under ``directory`` to its bytes."""
+    return {
+        path.relative_to(directory).as_posix(): path.read_bytes()
+        for path in sorted(directory.rglob("*"))
+        if path.is_file()
+    }
+
+
+CASES = [
+    ("Dom", "dom"),
+    ("  dom  ", "dom"),
+    ("do­mu", "domu"),
+    ("do\u200bmu", "domu"),
+    ("do\tmu", "do mu"),
+    ("do\nmu", "do mu"),
+    ("dom?", "dom"),
+    ("dom{{ref}}", "dom"),
+    ("i/lub", "i/lub"),
+    ("lub/", "lub"),
+    ("c+a", "c+a"),
+    ("a|b", "a|b"),
+    ("", ""),
+    ("   ", ""),
+    ("123", ""),
+    ("-", ""),
+    ("ó", "ó"),
+    ("ó", "ó"),
+    ("Ó", "ó"),
+    ("İ", "i̇"),
+]
+
+
+def keys_of_entries(raw: str) -> dict[str, set[str]]:
+    """Return the keys each stage derives from one raw form."""
+    facts: defaultdict[str, set[tuple[str, str]]] = defaultdict(set)
+    words_record(Entry(raw, raw), "test", facts, Counter())
+    words = {
+        word for word, found in facts.items() if ("sources", "test") in found
+    }
+    relation = {word for word, _, _ in entry_relations(Entry(raw, "zzz"))}
+    WORKER_STATE["allowed"] = frozenset({"zzz"})
+
+    def reader() -> Iterator[RichRecord]:
+        yield raw, ["zzz"], 0, ""
+
+    _, kept, _, _, rejected = collect_pairs((SourceFlag.SGJP, reader))
+    pairs = {word for word, _ in (*kept, *rejected)}
+    derivations, rejected_derivations = load_morphynet_derivations(
+        [("zzz", raw, "N", "N", "x", "prefix")],
+        frozenset({"zzz", canonical_word(raw)}),
+    )
+    morphynet = {word for word, _ in (*derivations, *rejected_derivations)}
+    return {
+        "words": words,
+        "relations": relation,
+        "pairs": pairs,
+        "morphynet": morphynet,
+    }
+
+
+def pairs_of(
+    lemmas: list[str], allowed: set[str]
+) -> tuple[dict[tuple[str, str], int], set[tuple[str, str]]]:
+    """Collect the pairs of one form with ``lemmas``."""
+    WORKER_STATE["allowed"] = frozenset(allowed)
+
+    def reader() -> Iterator[RichRecord]:
+        yield "Chciałabym", lemmas, 1, ""
+
+    _, kept, _, _, rejected = collect_pairs((SourceFlag.SGJP, reader))
+    return kept, rejected

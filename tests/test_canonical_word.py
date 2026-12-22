@@ -1,61 +1,27 @@
 """Tests for the one key of a word used by every stage."""
 
 import unicodedata
-from collections import Counter, defaultdict
-from typing import TYPE_CHECKING
 
 import pytest
 
 from polmorfex.core.filters import has_reserved_character
 from polmorfex.core.morphology import canonical_word, clean_word
-from polmorfex.core.source_flags import SourceFlag
 from polmorfex.pipeline.parsed_sources import (
     COLUMNS,
     encode,
 )
-from polmorfex.pipeline.relations import entry_relations
 from polmorfex.pipeline.word_relations import (
-    WORKER_STATE,
-    collect_pairs,
-    load_morphynet_derivations,
     parsed_wfn_links,
 )
-from polmorfex.pipeline.words import record
 from polmorfex.readers import Entry
 from polmorfex.readers.lexical import (
     TabReader,
     UnisegmentsMetamorphosisReader,
     unisegments_pos,
 )
-
-if TYPE_CHECKING:
-    from collections.abc import Iterator
-
-    from polmorfex.readers import RichRecord
+from tests.test_helpers import CASES, keys_of_entries, pairs_of
 
 # Input and the key it must get; ``""`` means no key.
-CASES = [
-    ("Dom", "dom"),
-    ("  dom  ", "dom"),
-    ("do­mu", "domu"),
-    ("do\u200bmu", "domu"),
-    ("do\tmu", "do mu"),
-    ("do\nmu", "do mu"),
-    ("dom?", "dom"),
-    ("dom{{ref}}", "dom"),
-    ("i/lub", "i/lub"),
-    ("lub/", "lub"),
-    ("c+a", "c+a"),
-    ("a|b", "a|b"),
-    ("", ""),
-    ("   ", ""),
-    ("123", ""),
-    ("-", ""),
-    ("ó", "ó"),
-    ("ó", "ó"),
-    ("Ó", "ó"),
-    ("İ", "i̇"),
-]
 
 
 @pytest.mark.parametrize(("raw", "key"), CASES)
@@ -81,34 +47,6 @@ def test_joiners_stay_in_the_key_and_are_removed_by_name() -> None:
     assert not has_reserved_character(canonical_word("i/lub"))
 
 
-def keys_of_entries(raw: str) -> dict[str, set[str]]:
-    """Return the keys each stage derives from one raw form."""
-    facts: defaultdict[str, set[tuple[str, str]]] = defaultdict(set)
-    record(Entry(raw, raw), "test", facts, Counter())
-    words = {
-        word for word, found in facts.items() if ("sources", "test") in found
-    }
-    relation = {word for word, _, _ in entry_relations(Entry(raw, "zzz"))}
-    WORKER_STATE["allowed"] = frozenset({"zzz"})
-
-    def reader() -> Iterator[RichRecord]:
-        yield raw, ["zzz"], 0, ""
-
-    _, kept, _, _, rejected = collect_pairs((SourceFlag.SGJP, reader))
-    pairs = {word for word, _ in (*kept, *rejected)}
-    derivations, rejected_derivations = load_morphynet_derivations(
-        [("zzz", raw, "N", "N", "x", "prefix")],
-        frozenset({"zzz", canonical_word(raw)}),
-    )
-    morphynet = {word for word, _ in (*derivations, *rejected_derivations)}
-    return {
-        "words": words,
-        "relations": relation,
-        "pairs": pairs,
-        "morphynet": morphynet,
-    }
-
-
 @pytest.mark.parametrize(
     "raw",
     [raw for raw, key in CASES if key],
@@ -132,19 +70,6 @@ def test_wfn_links_use_the_same_key() -> None:
     """Links of Polish WFN are keyed like words and lemmas."""
     entry = Entry("Do­mu", links=(("Do­mu", "DOM", "derivation"),))
     assert list(parsed_wfn_links([lambda: iter([entry])])) == [("domu", "dom")]
-
-
-def pairs_of(
-    lemmas: list[str], allowed: set[str]
-) -> tuple[dict[tuple[str, str], int], set[tuple[str, str]]]:
-    """Collect the pairs of one form with ``lemmas``."""
-    WORKER_STATE["allowed"] = frozenset(allowed)
-
-    def reader() -> Iterator[RichRecord]:
-        yield "Chciałabym", lemmas, 1, ""
-
-    _, kept, _, _, rejected = collect_pairs((SourceFlag.SGJP, reader))
-    return kept, rejected
 
 
 def test_a_form_with_several_lemmas_needs_all_of_them() -> None:

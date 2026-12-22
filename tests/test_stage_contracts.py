@@ -9,11 +9,11 @@ from polmorfex.core.paths import (
     WORDS_FILENAME,
 )
 from polmorfex.pipeline.runner import PipelineOptions, run_pipeline
-from tests.test_base_lemmas_and_relations import create_fixture_sources
 from tests.test_helpers import (
     assert_morph_and_public_contract,
     assert_relations_contract,
     collect_00c_facts,
+    create_fixture_sources,
     read_tsv,
 )
 

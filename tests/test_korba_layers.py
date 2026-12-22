@@ -11,8 +11,7 @@ from polmorfex.pipeline.source_words import (
     export_source_words,
 )
 from polmorfex.pipeline.word_extraction import RawSource, korba_documents
-from tests.test_base_lemmas_and_relations import write_manifest
-from tests.test_helpers import FILE, LAYERS, ROWS, row
+from tests.test_helpers import FILE, LAYERS, ROWS, row, write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path

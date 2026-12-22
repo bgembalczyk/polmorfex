@@ -23,7 +23,7 @@ from polmorfex.pipeline.parsed_sources import (
 )
 from polmorfex.pipeline.word_extraction import SOURCE_READERS
 from polmorfex.readers import READERS_BY_ID, Entry
-from tests.test_base_lemmas_and_relations import write_manifest
+from tests.test_helpers import write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path
