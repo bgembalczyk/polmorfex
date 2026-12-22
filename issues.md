@@ -368,7 +368,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-186 — porządek w `manual_segmentations/functions.py`: publiczne nazwy, `AnnotationRow` i wydzielenie `find`/`pick`
 
-- [ ] W `src/polmorfex/pipeline/manual_segmentations/functions.py`:
+- [x] W `src/polmorfex/pipeline/manual_segmentations/functions.py`:
   1. zamienić prywatną klasę `_AnnotationRow` i prywatną funkcję
      `_batch_annotation_rows` na publiczne (`AnnotationRow`,
      `batch_annotation_rows`);

@@ -24,8 +24,8 @@ from polmorfex.pipeline.manual_segmentations.constants import (
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from polmorfex.pipeline.manual_segmentations.functions import (
-        _AnnotationRow,
+    from polmorfex.pipeline.manual_segmentations.named_tuples import (
+        AnnotationRow,
     )
     from polmorfex.readers import Entry
 
@@ -54,7 +54,7 @@ class Annotation:
     def from_row(
         cls,
         source: str,
-        rows: Sequence[Entry | _AnnotationRow],
+        rows: Sequence[Entry | AnnotationRow],
     ) -> Annotation:
         """Turn the Stage 00c record rows into one annotation.
 

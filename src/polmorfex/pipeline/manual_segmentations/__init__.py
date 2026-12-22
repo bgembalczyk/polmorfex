@@ -21,6 +21,7 @@ from polmorfex.pipeline.manual_segmentations.functions import (
     split_of,
     write_manual_segmentations,
 )
+from polmorfex.pipeline.manual_segmentations.named_tuples import AnnotationRow
 
 __all__ = [
     "AGREES",
@@ -34,6 +35,7 @@ __all__ = [
     "STATUSES",
     "TRAIN",
     "Annotation",
+    "AnnotationRow",
     "annotation_of",
     "boundary_tables",
     "lemma_families",
