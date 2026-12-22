@@ -198,6 +198,7 @@ from polmorfex.pipeline.text_cleanup import (
     clean_text_row,
     clear_placeholders,
 )
+from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
     import re
@@ -413,6 +414,17 @@ def etymology_nodes_summary(
     if drop_template_index:
         cols.remove("template_index")
         entry["default_template_index"] = 0
+        entry["bytes"] = writer.path.stat().st_size
+        entry["sha256"] = compute_sha256(writer.path)
+        sample_entry = entry["sample_file"]
+        if isinstance(sample_entry, dict):
+            sample_entry["columns"] = [
+                col
+                for col in sample_entry["columns"]
+                if col != "template_index"
+            ]
+            sample_entry["bytes"] = writer.sample_path.stat().st_size
+            sample_entry["sha256"] = compute_sha256(writer.sample_path)
     entry["columns"] = cols
     entry["json_columns"] = list(ETYMOLOGY_NODE_JSON_COLUMNS)
     entry["affected_rows"] = affected_rows

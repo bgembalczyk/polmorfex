@@ -503,11 +503,10 @@ tables:
     path: kaikki_enwiktionary/sample_etymology_nodes.tsv
     storage: git
     rows: 540
-    bytes: 36497
-    sha256: c51249b4f53e18788a024b013ec31e39a4bd823f4babb232c718f4358e753e4d
+    bytes: 35402
+    sha256: c814306ca3a51cd6b770589c002719571c5e9e92f24a1f1eed9218d9dcf8f331
     columns:
     - record_row
-    - template_index
     - template_name
     - arg_index
     - node_id

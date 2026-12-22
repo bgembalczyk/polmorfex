@@ -1,28 +1,28 @@
 stage: 02_word_relations
 stats:
-  words: 5509297
-  words_with_relation: 5492957
+  words: 5507225
+  words_with_relation: 5492475
   per_relation:
     antonym: 6889
     derivation: 223310
     family: 195983
     hypernym: 272975
-    inflection: 5380194
-    see_also: 2267
+    inflection: 5379733
+    see_also: 2266
     synonym: 55977
     variant: 46
   per_source:
-    ccpl: 27283
-    kaikki_enwiktionary: 69455
-    kaikki_plwiktionary: 749165
+    ccpl: 26098
+    kaikki_enwiktionary: 69234
+    kaikki_plwiktionary: 750064
     morphynet: 58004
     nkjp1m: 96859
-    obserwatorium_uw: 2313
+    obserwatorium_uw: 2312
     plwordnet: 377916
     polimorf: 5233758
     polish_wfn: 189106
     sgjp: 4838969
-    unisegments_metamorphosis: 123
+    unisegments_metamorphosis: 114
 tables:
   deferred/sample_archaic_inflections.tsv:
     path: deferred/sample_archaic_inflections.tsv
@@ -191,8 +191,8 @@ tables:
     path: removed/sample_relation_outside_word_list.tsv
     storage: git
     rows: 100
-    bytes: 5647
-    sha256: ae853e3648606d2dc510cd63c18f668760af6149cf44ee5203202f0a80523be9
+    bytes: 5996
+    sha256: 9970c2d96973f4801d0231f74c5045d27cba108b45d69d3a2f5b0d18127dbe5d
     columns:
     - word
     - other

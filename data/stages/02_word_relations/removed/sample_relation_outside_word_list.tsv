@@ -1,8 +1,10 @@
 word	other	relation	sources	detail
 -biontami	-biont	inflection	kaikki_plwiktionary	-
+-dram	dramat	family	kaikki_plwiktionary	kaikki_plwiktionary:related
 -fagio	-fagia	inflection	kaikki_plwiktionary	-
 -fagu	-fag	inflection	kaikki_plwiktionary	-
 -filom	-fil	inflection	kaikki_plwiktionary	-
+-fitach	-fit	inflection	kaikki_plwiktionary	-
 -fitami	-fit	inflection	kaikki_plwiktionary	-
 -fitu	-fit	inflection	kaikki_plwiktionary	-
 -foba	-fob	inflection	kaikki_plwiktionary	-
@@ -29,8 +31,6 @@ ag	księga_aggeusza	inflection	polimorf,sgjp	-
 aphelium	helio-	family	kaikki_plwiktionary	kaikki_plwiktionary:related
 apok	apokalipsa_świętego_jana	inflection	polimorf,sgjp	-
 blm	bez_liczby_mnogiej	inflection	polimorf,sgjp	-
-bz	bank zachodni	inflection	ccpl	-
-bz	bz wbk	inflection	ccpl	-
 d/s	do_spraw	inflection	nkjp1m	-
 drugo-	dwojaczki	family	kaikki_plwiktionary	kaikki_plwiktionary:related
 drugo-	podwajanie	family	kaikki_plwiktionary	kaikki_plwiktionary:related
@@ -49,10 +49,11 @@ homeo-	homeomorfizm	family	kaikki_plwiktionary	kaikki_plwiktionary:related
 homeo-	homeostaza	family	kaikki_plwiktionary	kaikki_plwiktionary:related
 homeo-	homeotermiczny	family	kaikki_plwiktionary	kaikki_plwiktionary:related
 homeo-	homo-	family	kaikki_plwiktionary	kaikki_plwiktionary:related
+http://www.ditkom.com.pl	http	inflection	nkjp1m	-
 http://www.radiomaryja.pl.eu.org	http	inflection	nkjp1m	-
-ips	in-plane switching	inflection	ccpl	-
 jasnogórski	jasna góra	derivation	morphynet	-
 jedno-	jeden	inflection	nkjp1m	-
+jl	księga_joela	inflection	nkjp1m,polimorf,sgjp	-
 judeo-	judeo-arabski	family	kaikki_plwiktionary	kaikki_plwiktionary:related
 judeo-	judeochrześcijanin	family	kaikki_plwiktionary	kaikki_plwiktionary:related
 judeo-	judeochrześcijanka	family	kaikki_plwiktionary	kaikki_plwiktionary:related
@@ -60,7 +61,6 @@ judeo-	judeochrześcijański	family	kaikki_plwiktionary	kaikki_plwiktionary:rela
 judeo-	judeoromański	family	kaikki_plwiktionary	kaikki_plwiktionary:related
 judeo-	judeosceptyk	family	kaikki_plwiktionary	kaikki_plwiktionary:related
 k.w	kodeks_wykroczeń	inflection	nkjp1m	-
-kk	karta kredytowa	inflection	ccpl	-
 kk	kodeks_karny	inflection	nkjp1m	-
 kk	kościół_katolicki	inflection	nkjp1m	-
 kocio-	kot	family	kaikki_plwiktionary	kaikki_plwiktionary:related
@@ -74,27 +74,27 @@ mało	mało-	family	kaikki_plwiktionary	kaikki_plwiktionary:related
 mcdonald'sa	mc donald's	inflection	nkjp1m	-
 mikron	μm	synonym	plwordnet	-
 ml	księga_malachiasza	inflection	polimorf,sgjp	-
-non	non stop	inflection	ccpl	-
 oksyetylany	oksyetylen-	family	kaikki_plwiktionary	kaikki_plwiktionary:related
 pierw	pierwszo-	family	kaikki_plwiktionary	kaikki_plwiktionary:related
 przechadzka	przechadzać się	derivation	morphynet	-
+przycupnąć	*cupnǫti	derivation	morphynet	-
 pseudo-	pseudo	inflection	nkjp1m	-
-rd430	ed430	inflection	ccpl	-
-romu	read-only memory	inflection	ccpl	-
 s.a.	spółka_akcyjna	inflection	nkjp1m	-
-sd	secure digital	inflection	ccpl	-
-spa	societa_per_azioni	inflection	ccpl	-
+sacharaza	β-fruktofuranozydaza	synonym	plwordnet	-
 tss	turbine_steam_ship	inflection	nkjp1m	-
 tt	list_do_tytusa	inflection	polimorf,sgjp	-
 turbina	turbo-	family	kaikki_plwiktionary	kaikki_plwiktionary:related
 ub.r.	ubiegły_rok	inflection	nkjp1m	-
 uprzątać	*prętati	derivation	morphynet	-
-vns	vns-l21	inflection	ccpl	-
-w	wyżej wymieniony	inflection	ccpl	-
-w	wyżej_wymieniony	inflection	ccpl	-
 w.c	wartości_chrześcijańskie	inflection	nkjp1m	-
 w.c	water_closet	inflection	nkjp1m	-
 w/w	wyżej_wymieniony	inflection	nkjp1m	-
+wielko-	wielkokalibrowy	family	kaikki_plwiktionary	kaikki_plwiktionary:related
+wielko-	wielkomiejski	family	kaikki_plwiktionary	kaikki_plwiktionary:related
+wielko-	wielkomiejskość	family	kaikki_plwiktionary	kaikki_plwiktionary:related
+wielko-	wielkorządca	family	kaikki_plwiktionary	kaikki_plwiktionary:related
+wielko-	wielkosobotni	family	kaikki_plwiktionary	kaikki_plwiktionary:related
+wielko-	wielo-	family	kaikki_plwiktionary	kaikki_plwiktionary:related
 zamykać	mykać się	derivation	morphynet	-
 zaprzątać	*prętati	derivation	morphynet	-
 złocisto-	złocisty	family	kaikki_plwiktionary	kaikki_plwiktionary:related
