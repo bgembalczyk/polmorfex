@@ -944,10 +944,16 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-202 — uproszczenie i rozbicie `stage_tasks` w `runner/stage_tasks.py`
 
-- [ ] Rozbić rozbudowaną funkcję `stage_tasks` w
+- [x] Rozbić rozbudowaną funkcję `stage_tasks` w
   `src/polmorfex/pipeline/runner/stage_tasks.py` (115 linii zwracających
   10-elementową pozycyjną krotkę `partial(...)` ze wszystkimi opcjami
   etapów naraz) na prostsze, powiązane po nazwie etapu budowanie zadań.
+
+Wykonano 2026-12-22: `stage_tasks` rozbite na prywatne fabryki `_build_*`
+(po jednej na etap) rejestrowane w mapie `_BUILDERS` kluczowanej
+identyfikatorem etapu; wspólne katalogi wyodrębnione do prywatnego
+`StagePaths`; `stage_tasks` buduje krotkę iterując po `STAGES`. Publiczne
+API bez zmian. Bramki (ruff, mypy --strict, pytest: 449 passed) bez błędów.
 
 Analiza (stan `HEAD` po `cb726d8`):
 
