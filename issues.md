@@ -1388,7 +1388,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-214 — podział `source_registry.py` na pakiet `source_registry/`
 
-- [ ] Zamienić `src/polmorfex/pipeline/source_registry.py` (125 linii) w
+- [x] Zamienić `src/polmorfex/pipeline/source_registry.py` (125 linii) w
   pakiet `src/polmorfex/pipeline/source_registry/` z podziałem na
   `dataclasses.py`, `functions.py`, `registry.py` i `__init__.py`.
 
