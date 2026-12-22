@@ -602,6 +602,40 @@ Analiza (stan `HEAD` `4d91466`):
 - Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
   `pytest` (`tests/test_cli.py`) oraz `uv run polmorfex --help`.
 
+### REF-226 — przenieść `YAML_DUMPER` z `core/io/functions.py` do `core/io/types.py`
+
+- [ ] Przenieść definicję `YAML_DUMPER` z
+  `src/polmorfex/core/io/functions.py` do nowego modułu
+  `src/polmorfex/core/io/types.py`.
+
+Analiza (stan `HEAD` `ed5d9d0`):
+
+- Definicja wskazuje typ `yaml.CSafeDumper`, jeśli jest dostępny,
+  w przeciwnym razie `yaml.SafeDumper`. Zachować adnotację i mechanizm
+  wyboru klasy.
+- Jedynym użytkownikiem jest `dump_yaml` w `core/io/functions.py`.
+  Przepiąć import na nowy moduł. Import `yaml` pozostaje potrzebny
+  w `functions.py` do ładowania i serializacji YAML.
+- Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `pytest`, w tym testy podsumowań i manifestów YAML.
+
+### REF-227 — przenieść `LEMMA_INDEX_SCHEMA` z `core/io/functions.py` do `core/io/constants.py`
+
+- [ ] Przenieść definicję `LEMMA_INDEX_SCHEMA` z
+  `src/polmorfex/core/io/functions.py` do
+  `src/polmorfex/core/io/constants.py`.
+
+Analiza (stan `HEAD` `ed5d9d0`):
+
+- Schemat PyArrow zawiera trzy niepuste pola: `lemma` (`string`),
+  `lemma_mask` (`int64`) i `homonyms` (`string`). Zachować ich typy,
+  kolejność i `nullable=False`.
+- Jedynym użytkownikiem jest `write_lemma_index` w
+  `core/io/functions.py`. Dodać import schematu z `core.io.constants`.
+  Import `pyarrow` pozostaje potrzebny w `functions.py`.
+- Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (w tym `tests/test_golden.py`).
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
