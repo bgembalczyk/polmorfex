@@ -117,7 +117,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-180 — wydzielić `pick_longer` z `compound_detection/dataclasses.py`
 
-- [ ] Przenieść funkcję `pick_longer` z
+- [x] Przenieść funkcję `pick_longer` z
   `src/polmorfex/pipeline/compound_detection/dataclasses.py` do osobnego
   modułu w pakiecie `compound_detection/` (poza `dataclasses.py`).
 

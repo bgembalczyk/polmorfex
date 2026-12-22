@@ -28,6 +28,7 @@ from polmorfex.core.paths import (
     NO_CUT_FILENAME,
     STEMS_FILENAME,
 )
+from polmorfex.pipeline.compound_detection.chains import pick_longer
 from polmorfex.pipeline.constants import (
     COMPOUND_COLUMNS,
     PREFIX_SUFFIX_TABLE,
@@ -150,13 +151,6 @@ class BoundaryAcc:
                     self.suf_at[cut_pos].add(morph)
                     next_states.append((base, off, off + len(base)))
         return next_states
-
-
-def pick_longer(best: Chain | None, candidate: Chain) -> Chain:
-    """Return the longer chain; ``best`` wins a tie."""
-    if best is None or candidate[1] - candidate[0] > best[1] - best[0]:
-        return candidate
-    return best
 
 
 @dataclass(frozen=True, slots=True)

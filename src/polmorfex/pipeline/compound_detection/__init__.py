@@ -15,6 +15,7 @@ the ``-o-`` interfix, including Stage 03b combining stems before ``-o``)
 and ``deferred/compounds_other.tsv`` (all remaining interfixes).
 """
 
+from polmorfex.pipeline.compound_detection.chains import pick_longer
 from polmorfex.pipeline.compound_detection.dataclasses import (
     Boundaries,
     BoundaryAcc,
@@ -25,7 +26,6 @@ from polmorfex.pipeline.compound_detection.dataclasses import (
     CompoundRows,
     MorphologyData,
     WordIndex,
-    pick_longer,
 )
 from polmorfex.pipeline.compound_detection.functions import (
     compound_detection_result,
