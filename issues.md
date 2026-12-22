@@ -885,7 +885,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-200 — upublicznić funkcje i przenieść stałą w `relations/functions.py`
 
-- [ ] W `src/polmorfex/pipeline/relations/functions.py`:
+- [x] W `src/polmorfex/pipeline/relations/functions.py`:
   1. zamienić prywatne funkcje (`_record_batch_formations`,
      `_record_batch_links`, `_record_batch_analyses`,
      `_record_batch_details`) na publiczne;

@@ -51,6 +51,7 @@ from polmorfex.pipeline.relations.constants import (
     PART_SEPARATOR,
     RELATION_COLUMNS,
     RELATION_SOURCES,
+    RELATION_SPILL_SCHEMA,
     RELATIONS_FILENAME,
     SYMMETRIC,
 )
@@ -104,7 +105,7 @@ def entry_details(entry: Entry) -> Iterator[Detail]:
             yield word, other, relation.relation, relation.source
 
 
-def _record_batch_formations(
+def record_batch_formations(
     batch: pa.RecordBatch, row_words: list[str | None], keys: set[Key]
 ) -> None:
     """Add derivation relations from ``formation`` to ``keys``."""
@@ -121,7 +122,7 @@ def _record_batch_formations(
                     keys.add((word, base, "derivation"))
 
 
-def _record_batch_links(
+def record_batch_links(
     batch: pa.RecordBatch, row_words: list[str | None], keys: set[Key]
 ) -> None:
     """Add explicit ``links`` relations from ``batch`` to ``keys``."""
@@ -138,7 +139,7 @@ def _record_batch_links(
                 keys.add((w, other, relation))
 
 
-def _record_batch_analyses(
+def record_batch_analyses(
     batch: pa.RecordBatch, row_words: list[str | None], keys: set[Key]
 ) -> None:
     """Add analysis inflection relations from ``batch`` to ``keys``."""
@@ -159,7 +160,7 @@ def _record_batch_analyses(
                     keys.add((word, lemma, "inflection"))
 
 
-def _record_batch_details(batch: pa.RecordBatch, details: set[Detail]) -> None:
+def record_batch_details(batch: pa.RecordBatch, details: set[Detail]) -> None:
     """Add source-named relation ``details`` from ``batch``."""
     rels_iter = cast(
         "Iterable[tuple[Relation, ...]]",
@@ -198,13 +199,13 @@ def record_batch_relations(
         if word and lemma and lemma != word:
             keys.add((word, lemma, "inflection"))
     if "analyses" in names:
-        _record_batch_analyses(batch, row_words, keys)
+        record_batch_analyses(batch, row_words, keys)
     if "formation" in names:
-        _record_batch_formations(batch, row_words, keys)
+        record_batch_formations(batch, row_words, keys)
     if "links" in names:
-        _record_batch_links(batch, row_words, keys)
+        record_batch_links(batch, row_words, keys)
     if "relations" in names:
-        _record_batch_details(batch, details)
+        record_batch_details(batch, details)
 
 
 def spill_batches(
@@ -228,17 +229,6 @@ def spill_batches(
                 flushed += 1
                 keys, details = set(), set()
         dump(directory, spill_name(number, flushed, source_id), keys, details)
-
-
-RELATION_SPILL_SCHEMA = pa.schema(
-    [
-        pa.field("word", pa.string(), nullable=False),
-        pa.field("other", pa.string(), nullable=False),
-        pa.field("relation", pa.string(), nullable=False),
-        pa.field("name", pa.string(), nullable=False),
-        pa.field("is_detail", pa.bool_(), nullable=False),
-    ]
-)
 
 
 def dump(
