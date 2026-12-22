@@ -62,6 +62,7 @@ FILTERED_VALUE_PATTERNS_KEY = "filtered_value_patterns"
 UNIFORM_LISTS_KEY = "collapsed_uniform_lists"
 EMPTY_NULL_COLUMNS_KEY = "empty_null_columns"
 EMPTY_LIST_COLUMNS_KEY = "empty_list_columns"
+COMPACT_SENSE_INDEX_KEY = "compact_sense_index"
 DEFER_REASON_COLUMN = "defer_reason"
 DEFER_COLUMNS_COLUMN = "defer_columns"
 DEFER_METADATA_COLUMNS = (DEFER_REASON_COLUMN, DEFER_COLUMNS_COLUMN)
@@ -277,6 +278,51 @@ EMPTY_NULL_COLUMNS: dict[str, tuple[str, ...]] = {
 EMPTY_LIST_COLUMNS: dict[str, tuple[str, ...]] = {
     "kaikki_plwiktionary": ("senses.categories.name",),
 }
+
+
+@dataclass(frozen=True, slots=True)
+class CompactSenseIndexSpec:
+    """Rule storing ``<N><suffix>`` sense indices as bare integers."""
+
+    column: str = "senses.sense_index"
+    default: str = "1.1"
+    suffix: str = ".1"
+
+
+COMPACT_SENSE_INDEX: dict[str, CompactSenseIndexSpec] = {
+    "kaikki_plwiktionary": CompactSenseIndexSpec(),
+}
+
+
+def compact_sense_index_cell(cell: str, spec: CompactSenseIndexSpec) -> str:
+    """Encode ``"1.1"`` as ``""`` and ``"<N>.1"`` as bare ``"<N>"``."""
+    if not cell:
+        return "-"
+    if cell == "null":
+        return cell
+    value = json.loads(cell)
+    if not isinstance(value, str) or not value.endswith(spec.suffix):
+        msg = f"Unexpected {spec.column} value: {value!r}"
+        raise ValueError(msg)
+    if value == spec.default:
+        return ""
+    stem = value.removesuffix(spec.suffix)
+    if not stem.isdigit():
+        msg = f"Expected numeric prefix in {spec.column}: {value!r}"
+        raise ValueError(msg)
+    return stem
+
+
+def expand_sense_index_cell(cell: str, spec: Mapping[str, Any]) -> str:
+    """Restore a compact sense index cell to its JSON string form."""
+    if not cell:
+        return json_text(str(spec["default"]))
+    if cell == "-":
+        return ""
+    if cell == "null":
+        return cell
+    return json_text(f"{cell}{spec['suffix']}")
+
 
 # Unwrapped singleton-list columns that become single JSON objects and
 # are lifted into per-key columns in active tables.

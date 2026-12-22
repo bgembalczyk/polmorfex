@@ -11,8 +11,10 @@ from polmorfex.pipeline.etymology_cleanup import (
 )
 from polmorfex.pipeline.form_cleanup import (
     COMPANION_TABLES_KEY,
+    DERIVED_FORMS_SENSE_INDEX_KEY,
     DERIVED_FORMS_SOURCE_KEY,
     CompanionMerger,
+    FormsSenseIndexRestorer,
     FormsSourceRestorer,
     LoadedDictionary,
     expand_dictionary_cells,
@@ -35,6 +37,7 @@ from polmorfex.pipeline.sense_id import (
     restore_split_id_cells,
 )
 from polmorfex.pipeline.singleton_lists import (
+    COMPACT_SENSE_INDEX_KEY,
     CONSTANT_COLUMNS_KEY,
     MAPPED_COLUMNS_KEY,
     SHAPE_CONSTANT_COLUMNS_KEY,
@@ -44,6 +47,7 @@ from polmorfex.pipeline.singleton_lists import (
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
     expand_mapped_cells,
+    expand_sense_index_cell,
     expand_shape_constants,
     expand_uniform_cells,
     join_unwrapped_labelled,
@@ -104,6 +108,12 @@ def _restore_cells(
         cells = join_unwrapped_objects(cells, unwrapped_objs, list_cols)
     if unwrapped_labelled := summary.get(UNWRAPPED_LABELLED_KEY):
         cells = join_unwrapped_labelled(cells, unwrapped_labelled)
+    if compact_si := summary.get(COMPACT_SENSE_INDEX_KEY):
+        si_col = str(compact_si["column"])
+        cells = dict(cells)
+        cells[si_col] = expand_sense_index_cell(
+            cells.get(si_col, ""), compact_si
+        )
     if unwrapped := summary.get(UNWRAPPED_LISTS_KEY):
         cells = rewrap_cells(
             cells,
@@ -128,6 +138,7 @@ def _read_tsv_records(
     dictionaries = load_column_dictionaries(path, summary)
     companions = CompanionMerger(path, summary)
     forms_source = FormsSourceRestorer(path, summary)
+    forms_sense_index = FormsSenseIndexRestorer(path, summary)
     form_headers = FormHeaderMerger(path, summary)
     etymology_nodes = EtymologyNodeMerger(path, summary)
     etymology_links = EtymologyLinkMerger(path, summary)
@@ -139,6 +150,7 @@ def _read_tsv_records(
         or bool(dictionaries)
         or companions.active
         or forms_source.active
+        or forms_sense_index.active
         or form_headers.active
         or etymology_nodes.active
         or etymology_links.active
@@ -174,6 +186,7 @@ def _read_tsv_records(
             )
             if forms_source.active:
                 forms_source.restore_into(position, cells)
+            forms_sense_index.restore_into(position, cells)
             if form_headers.active:
                 form_headers.merge_into(position, cells)
             if etymology_nodes.active:
@@ -216,6 +229,9 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
     derived_source_col = summary.get(DERIVED_FORMS_SOURCE_KEY, {}).get(
         "column", ""
     )
+    derived_si_col = summary.get(DERIVED_FORMS_SENSE_INDEX_KEY, {}).get(
+        "column", ""
+    )
     has_ety_links = ETYMOLOGY_LINKS_KEY in summary
     columns = [
         *collapse_column_names(
@@ -227,6 +243,7 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
         *companion_cols,
         *derived_head_cols,
         *([derived_source_col] if derived_source_col else []),
+        *([derived_si_col] if derived_si_col else []),
         *(["etymology_links"] if has_ety_links else []),
     ]
     if TokenRows.from_summary(summary):

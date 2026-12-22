@@ -15,6 +15,7 @@ from polmorfex.pipeline.form_cleanup import (
     COMPANION_TABLES_KEY,
     DEDUPLICATED_LISTS_KEY,
     DEFERRED_FORMS_KEY,
+    DERIVED_FORMS_SENSE_INDEX_KEY,
     DICTIONARY_COLUMNS_KEY,
     ERROR_FORM_REASON,
     FILTERED_TEMPLATES_KEY,
@@ -32,6 +33,7 @@ from polmorfex.pipeline.lifted_tables.kaikki_keys import (
 )
 from polmorfex.pipeline.singleton_lists import (
     AMBIGUOUS_MAPPED_REASON,
+    COMPACT_SENSE_INDEX_KEY,
     CONSTANT_COLUMNS_KEY,
     DEDUPLICATED_ROWS_KEY,
     DEFER_COLUMNS_COLUMN,
@@ -2820,13 +2822,13 @@ def test_stage00b_kaikki_pl_unwraps_senses_and_glosses(
     hdr = lines[0].split("\t")
     rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
     assert rows[0]["senses.glosses"] == '"zwierzę domowe"'
-    assert rows[0]["senses.sense_index"] == '"1.1"'
-    assert rows[0]["senses.categories.name"] == '["Ssaki"]'
+    assert rows[0]["senses.sense_index"] == ""
+    assert "senses.categories.name" not in rows[0]
     assert rows[0]["senses.id.hash"] == '"AbCdEf12"'
     assert rows[1]["senses.id.hash"] == '"ZyXwVu98"'
     assert rows[1]["senses.glosses"] == '"zwierzę"'
     assert rows[1]["senses.topics"] == ""
-    assert rows[1]["senses.categories.name"] == ""
+    assert "senses.categories.name" not in rows[1]
 
     d_lines = (
         (out / "deferred" / "kaikki_plwiktionary" / "records.tsv")
@@ -2911,20 +2913,18 @@ def test_stage00b_kaikki_pl_collapses_uniform_forms_sense_index(
     )
     summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
-    assert table[UNIFORM_LISTS_KEY] == ["forms.sense_index"]
+    assert table[DERIVED_FORMS_SENSE_INDEX_KEY]["matched_rows"] == 1
+    assert (
+        table[DERIVED_FORMS_SENSE_INDEX_KEY]["exceptions_file"]["rows"] == TWO
+    )
+    assert "forms.sense_index" not in table["columns"]
 
-    lines = (
-        (out / "kaikki_plwiktionary" / "records.tsv")
+    exc_lines = (
+        (out / "kaikki_plwiktionary" / "forms_sense_index_exceptions.tsv")
         .read_text("utf-8")
         .splitlines()
     )
-    hdr = lines[0].split("\t")
-    rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
-    assert [r["forms.sense_index"] for r in rows] == [
-        '"1.1"',
-        "",
-        '["1.1","1.2"]',
-    ]
+    assert exc_lines[1:] == ["2\t", '3\t["1.1","1.2"]']
 
     read_back = list(
         RawSource(
@@ -3141,15 +3141,14 @@ def test_stage00b_kaikki_pl_strips_technical_categories(
             "Zerwane miękkie przekierowania",
         ]
     }
-    lines = (
-        (out / "kaikki_plwiktionary" / "records.tsv")
+    assert table[COMPANION_TABLES_KEY]["records_categories"]["rows"] == 1
+    assert "senses.categories.name" not in table["columns"]
+    cat_lines = (
+        (out / "kaikki_plwiktionary" / "records_categories.tsv")
         .read_text("utf-8")
         .splitlines()
     )
-    hdr = lines[0].split("\t")
-    rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
-    assert rows[0]["senses.categories.name"] == '["Ssaki"]'
-    assert rows[1]["senses.categories.name"] == ""
+    assert cat_lines == ["record_row\tcategory", '1\t"Ssaki"']
 
     d_lines = (
         (out / "deferred" / "kaikki_plwiktionary" / "records.tsv")
@@ -5113,3 +5112,95 @@ def test_stage00b_kaikki_pl_stage1_round_trip(tmp_path: Path) -> None:
         "rare",
         "nominative",
     ]
+
+
+def test_stage00b_kaikki_pl_stage2_round_trip(tmp_path: Path) -> None:
+    """Verify PL dicts, records_categories, and compact sense_index."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_plwiktionary")
+    records: list[dict[str, Any]] = [
+        {
+            "word": "kot",
+            "pos": "noun",
+            "pos_title": "rzeczownik",
+            "tags": ["animate"],
+            "senses": [
+                {
+                    "glosses": ["zwierzę"],
+                    "sense_index": "1.1",
+                    "tags": ["colloquial"],
+                    "topics": ["zoology"],
+                    "categories": [
+                        {"name": "Ssaki", "kind": "other", "source": "w"},
+                        {"name": "Zwierzęta", "kind": "other", "source": "w"},
+                    ],
+                }
+            ],
+            "dataset": "kaikki_plwiktionary",
+        },
+        {
+            "word": "zamek",
+            "pos": "noun",
+            "pos_title": "rzeczownik",
+            "tags": ["animate"],
+            "forms": [
+                {"form": "zamku", "tags": ["genitive"], "sense_index": "2.1"}
+            ],
+            "senses": [
+                {
+                    "glosses": ["urządzenie"],
+                    "sense_index": "2.1",
+                }
+            ],
+            "dataset": "kaikki_plwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_plwiktionary",
+        "pl.jsonl.gz",
+        records,
+        json_columns=["word", "pos", "pos_title", "tags", "forms", "senses"],
+    )
+    out = tmp_path / "00b"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_plwiktionary",),
+        )
+    )
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    pl_tbl = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
+    assert set(pl_tbl[DICTIONARY_COLUMNS_KEY]) == {
+        "forms.tags",
+        "tags",
+        "senses.tags",
+        "senses.topics",
+    }
+    assert pl_tbl[COMPACT_SENSE_INDEX_KEY] == {
+        "column": "senses.sense_index",
+        "default": "1.1",
+        "suffix": ".1",
+    }
+    lines = (
+        (out / "kaikki_plwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    hdr = lines[0].split("\t")
+    rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
+    assert [r["senses.sense_index"] for r in rows] == ["", "2"]
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_plwiktionary",
+            summary["tables"]["kaikki_plwiktionary"],
+        ).records("records")
+    )
+    for rec, expected in zip(read_back, records, strict=True):
+        assert json.loads(rec.cells["tags"]) == expected["tags"]
+        assert json.loads(rec.cells["senses"]) == expected["senses"]
+        if "forms" in expected:
+            assert json.loads(rec.cells["forms"]) == expected["forms"]

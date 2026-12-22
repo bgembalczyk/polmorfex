@@ -42,26 +42,32 @@ from polmorfex.pipeline.form_cleanup import (
     DEFERRED_FORM_COLUMNS,
     DEFERRED_FORM_JSON_COLUMNS,
     DEFERRED_FORMS_KEY,
+    DERIVED_FORMS_SENSE_INDEX_KEY,
     DERIVED_FORMS_SOURCE_KEY,
     DICTIONARY_COLUMNS_KEY,
     FILTERED_TEMPLATES_KEY,
+    FORMS_SENSE_INDEX_EXCEPTION_COLUMNS,
     FORMS_SOURCE_EXCEPTION_COLUMNS,
     ROW_KEY_COLUMNS,
     CompanionTableSpec,
     DeferredFormRow,
     DictionaryColumnSpec,
     FormDeferralRule,
+    FormsSenseIndexRule,
     FormsSourceRule,
     TemplateFilterRule,
     companion_tables_for,
     deduplicate_row_lists,
     deduplicate_slot_tags,
     deduplicated_lists_for,
+    derived_forms_sense_index_summary,
     derived_forms_source_summary,
     dictionary_columns_for,
+    extract_forms_sense_index_exception,
     extract_forms_source_exception,
     filter_template_group,
     form_deferral_rule_for,
+    forms_sense_index_rule_for,
     forms_source_rule_for,
     split_deferred_forms,
     strip_implicit_tag,
@@ -109,6 +115,8 @@ from polmorfex.pipeline.sense_id import (
 )
 from polmorfex.pipeline.singleton_lists import (
     AMBIGUOUS_MAPPED_REASON,
+    COMPACT_SENSE_INDEX,
+    COMPACT_SENSE_INDEX_KEY,
     CONSTANT_COLUMNS_KEY,
     DEDUPLICATE_ROWS,
     DEDUPLICATED_ROWS_KEY,
@@ -134,9 +142,11 @@ from polmorfex.pipeline.singleton_lists import (
     UNWRAPPED_LIST_DEPTHS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
+    CompactSenseIndexSpec,
     ShapeConstantSpec,
     TableSplit,
     collapse_uniform_row,
+    compact_sense_index_cell,
     constant_columns_for,
     drop_columns,
     expand_columns,
@@ -483,6 +493,8 @@ class TableWriters:
     form_deferral: FormDeferralRule | None
     form_header_rule: FormHeaderRule | None
     forms_source_rule: FormsSourceRule | None
+    forms_sense_index_rule: FormsSenseIndexRule | None
+    compact_sense_index: CompactSenseIndexSpec | None
     derived_head_rules: dict[str, DerivedHeadRule]
     template_filters: tuple[TemplateFilterRule, ...]
     clean_etymology: bool
@@ -505,6 +517,8 @@ class TableWriters:
     form_headers_standard: dict[str, int]
     forms_source_exc_writers: dict[str, SampledTsvWriter]
     forms_source_matched: dict[str, int]
+    forms_si_exc_writers: dict[str, SampledTsvWriter]
+    forms_si_matched: dict[str, int]
     head_exc_writers: dict[str, SampledTsvWriter]
     head_matched: dict[str, int]
     dedup_removed: dict[tuple[str, str], int]
@@ -649,6 +663,10 @@ class TableWriters:
             part, self.forms_source_rule.source_column
         ):
             dropped.append(self.forms_source_rule.source_column)
+        if self.forms_sense_index_rule and self._part_has_col(
+            part, self.forms_sense_index_rule.target_column
+        ):
+            dropped.append(self.forms_sense_index_rule.target_column)
         if self.clean_etymology and self._part_has_col(
             part, "etymology_links"
         ):
@@ -842,6 +860,13 @@ class TableWriters:
                 (record_row, processed),
                 sampling,
             )
+        self._extract_forms_sense_index(
+            stack,
+            (active_part, active_target),
+            (record_row, processed),
+            sampling,
+        )
+        self._compact_sense_index_cell(processed, part_cols_set)
         self._extract_derived_heads(
             stack,
             (active_part, active_target),
@@ -1155,6 +1180,10 @@ class TableWriters:
         available = part_cols | comp_cols
         if self.clean_etymology and "etymology_links" in self.active_columns:
             available.add("etymology_links")
+        if self.forms_sense_index_rule and self._part_has_col(
+            part, self.forms_sense_index_rule.target_column
+        ):
+            available.add(self.forms_sense_index_rule.target_column)
         active_groups = {
             group: cols
             for group, cols in self.dedup_groups.items()
@@ -1276,6 +1305,58 @@ class TableWriters:
                 stack, target, list(FORMS_SOURCE_EXCEPTION_COLUMNS)
             )
         writer = self.forms_source_exc_writers[part]
+        sampled, key = sampling
+        values = (str(record_row), exc_cell)
+        writer.write_public(
+            values,
+            self._public_row(writer, values),
+            sampled=sampled,
+            key=key,
+        )
+
+    def _compact_sense_index_cell(
+        self, row: dict[str, str], part_cols: set[str]
+    ) -> None:
+        """Compact ``senses.sense_index`` when configured."""
+        if (
+            self.compact_sense_index
+            and self.compact_sense_index.column in part_cols
+        ):
+            col = self.compact_sense_index.column
+            row[col] = compact_sense_index_cell(
+                row.get(col, ""), self.compact_sense_index
+            )
+
+    def _extract_forms_sense_index(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        record: tuple[int, dict[str, str]],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Validate ``forms.sense_index`` rule and log exceptions."""
+        rule = self.forms_sense_index_rule
+        part, active_target = location
+        if rule is None or not self._part_has_col(part, rule.target_column):
+            return
+        record_row, row = record
+        exc_cell, matched = extract_forms_sense_index_exception(row, rule)
+        if matched:
+            self.forms_si_matched[part] = (
+                self.forms_si_matched.get(part, 0) + 1
+            )
+            return
+        if exc_cell is None:
+            return
+        if part not in self.forms_si_exc_writers:
+            fname = self._sidecar_name(
+                part, f"{rule.exceptions_table}{TSV_SUFFIX}"
+            )
+            target = active_target.with_name(fname)
+            self.forms_si_exc_writers[part] = open_writer(
+                stack, target, list(FORMS_SENSE_INDEX_EXCEPTION_COLUMNS)
+            )
+        writer = self.forms_si_exc_writers[part]
         sampled, key = sampling
         values = (str(record_row), exc_cell)
         writer.write_public(
@@ -1483,6 +1564,20 @@ class TableWriters:
             and self._part_has_col(part, self.forms_source_rule.source_column)
             else ()
         )
+        part_derived_si = (
+            (self.forms_sense_index_rule.target_column,)
+            if self.forms_sense_index_rule
+            and self._part_has_col(
+                part, self.forms_sense_index_rule.target_column
+            )
+            else ()
+        )
+        part_compact_si = (
+            (self.compact_sense_index.column,)
+            if self.compact_sense_index
+            and self.compact_sense_index.column in part_cols_set
+            else ()
+        )
         part_extracted_links = (
             ("etymology_links",)
             if self.clean_etymology
@@ -1502,6 +1597,8 @@ class TableWriters:
                 *companion_cols,
                 *part_derived_head,
                 *part_derived_src,
+                *part_derived_si,
+                *part_compact_si,
                 *part_extracted_links,
                 *part_dict_cols,
             ),
@@ -1596,6 +1693,7 @@ class TableWriters:
                 ),
             )
         self._apply_forms_source_metadata(summary, part)
+        self._apply_forms_sense_index_metadata(summary, part)
         self._apply_head_metadata(summary, part)
         return summary
 
@@ -1638,6 +1736,26 @@ class TableWriters:
             self.forms_source_rule,
             self.forms_source_matched.get(part, 0),
             exc_entry,
+        )
+
+    def _apply_forms_sense_index_metadata(
+        self, summary: dict[str, Any], part: str
+    ) -> None:
+        """Attach ``forms.sense_index`` derivation metadata."""
+        rule = self.forms_sense_index_rule
+        if not (rule and self._part_has_col(part, rule.target_column)):
+            return
+        exc_entry: dict[str, Any] | None = None
+        if exc_writer := self.forms_si_exc_writers.get(part):
+            exc_entry = exc_writer.summary(self.root)
+            exc_entry["columns"] = list(FORMS_SENSE_INDEX_EXCEPTION_COLUMNS)
+            exc_entry["json_columns"] = [rule.target_column]
+        summary[DERIVED_FORMS_SENSE_INDEX_KEY] = (
+            derived_forms_sense_index_summary(
+                rule,
+                self.forms_si_matched.get(part, 0),
+                exc_entry,
+            )
         )
 
     def _apply_head_metadata(self, summary: dict[str, Any], part: str) -> None:
@@ -1733,16 +1851,10 @@ class TableWriters:
             summary[FILTERED_VALUE_PATTERNS_KEY] = part_patterns
         self._apply_collection_metadata(summary, part, part_cols_set)
 
-    def _apply_collection_metadata(
-        self,
-        summary: dict[str, Any],
-        part: str,
-        part_cols_set: set[str],
+    def _apply_empty_and_compact_metadata(
+        self, summary: dict[str, Any], part_cols_set: set[str]
     ) -> None:
-        """Attach uniform, template, dedup, dict, and companion meta."""
-        part_uniform = [c for c in self.uniform_lists if c in part_cols_set]
-        if part_uniform:
-            summary[UNIFORM_LISTS_KEY] = part_uniform
+        """Attach normalized empty-cell and compact sense_index meta."""
         part_empty_null = [
             c
             for c in EMPTY_NULL_COLUMNS.get(self.source, ())
@@ -1757,6 +1869,27 @@ class TableWriters:
         ]
         if part_empty_list:
             summary[EMPTY_LIST_COLUMNS_KEY] = part_empty_list
+        if (
+            self.compact_sense_index
+            and self.compact_sense_index.column in part_cols_set
+        ):
+            summary[COMPACT_SENSE_INDEX_KEY] = {
+                "column": self.compact_sense_index.column,
+                "default": self.compact_sense_index.default,
+                "suffix": self.compact_sense_index.suffix,
+            }
+
+    def _apply_collection_metadata(
+        self,
+        summary: dict[str, Any],
+        part: str,
+        part_cols_set: set[str],
+    ) -> None:
+        """Attach uniform, template, dedup, dict, and companion meta."""
+        part_uniform = [c for c in self.uniform_lists if c in part_cols_set]
+        if part_uniform:
+            summary[UNIFORM_LISTS_KEY] = part_uniform
+        self._apply_empty_and_compact_metadata(summary, part_cols_set)
         part_tmpl_filt = {
             rule.group: {
                 "excluded_names": sorted(rule.excluded_names),
@@ -1778,6 +1911,10 @@ class TableWriters:
         part_all_cols = part_cols_set | part_comp_cols
         if self.clean_etymology and "etymology_links" in self.active_columns:
             part_all_cols.add("etymology_links")
+        if self.forms_sense_index_rule and self._part_has_col(
+            part, self.forms_sense_index_rule.target_column
+        ):
+            part_all_cols.add(self.forms_sense_index_rule.target_column)
         part_dedup = {
             group: {
                 "columns": list(cols),
@@ -1900,6 +2037,15 @@ def export_table(
         form_deferral=form_deferral,
         form_header_rule=form_header_rule,
         forms_source_rule=forms_source_rule,
+        forms_sense_index_rule=forms_sense_index_rule_for(
+            source, active_columns
+        ),
+        compact_sense_index=(
+            s
+            if (s := COMPACT_SENSE_INDEX.get(source))
+            and s.column in active_columns
+            else None
+        ),
         derived_head_rules=derived_head_rules,
         template_filters=template_filters,
         clean_etymology=source in ETYMOLOGY_CLEANUP_SOURCES,
@@ -1922,6 +2068,8 @@ def export_table(
         form_headers_standard={},
         forms_source_exc_writers={},
         forms_source_matched={},
+        forms_si_exc_writers={},
+        forms_si_matched={},
         head_exc_writers={},
         head_matched={},
         dedup_removed={},

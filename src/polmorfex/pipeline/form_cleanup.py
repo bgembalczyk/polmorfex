@@ -36,6 +36,12 @@ FORMS_SOURCE_EXCEPTION_COLUMNS: tuple[str, str] = (
     "record_row",
     "forms.source",
 )
+DERIVED_FORMS_SENSE_INDEX_KEY = "derived_forms_sense_index"
+FORMS_SENSE_INDEX_EXCEPTION_TABLE = "forms_sense_index_exceptions"
+FORMS_SENSE_INDEX_EXCEPTION_COLUMNS: tuple[str, str] = (
+    "record_row",
+    "forms.sense_index",
+)
 FORMS_SOURCE_NULL_TAGS = frozenset({"comparative", "superlative", "dialectal"})
 ROW_KEY_COLUMNS = frozenset({"record_row", "inflected_row"})
 ERROR_FORM_REASON = "error_unrecognized_form"
@@ -146,6 +152,18 @@ DICTIONARY_COLUMNS: dict[str, tuple[DictionaryColumnSpec, ...]] = {
             column="forms.tags",
             table_name="forms_tags_schemas",
             dedup_slot_tags=True,
+        ),
+        DictionaryColumnSpec(
+            column="tags",
+            table_name="tags_schemas",
+        ),
+        DictionaryColumnSpec(
+            column="senses.tags",
+            table_name="senses_tags_schemas",
+        ),
+        DictionaryColumnSpec(
+            column="senses.topics",
+            table_name="senses_topics_schemas",
         ),
     ),
     "obserwatorium_uw": (
@@ -322,6 +340,16 @@ COMPANION_TABLES: dict[str, tuple[CompanionTableSpec, ...]] = {
             table_part="declinable_forms",
             key_column="record_row",
             default_value="[]",
+            always_record=True,
+            long_format_column="category",
+        ),
+    ),
+    "kaikki_plwiktionary": (
+        CompanionTableSpec(
+            table_name="records_categories",
+            columns=("senses.categories.name",),
+            key_column="record_row",
+            default_value="",
             always_record=True,
             long_format_column="category",
         ),
@@ -1176,3 +1204,129 @@ class FormsSourceRestorer:
             rule,
         )
         cells[rule.source_column] = json_text(predicted)
+
+
+@dataclass(frozen=True, slots=True)
+class FormsSenseIndexRule:
+    """Derive ``forms.sense_index`` from ``senses.sense_index``."""
+
+    exceptions_table: str = FORMS_SENSE_INDEX_EXCEPTION_TABLE
+    target_column: str = "forms.sense_index"
+    source_column: str = "senses.sense_index"
+    forms_column: str = "forms.form"
+
+
+DERIVED_FORMS_SENSE_INDEX_RULES: dict[str, FormsSenseIndexRule] = {
+    "kaikki_plwiktionary": FormsSenseIndexRule(),
+}
+
+
+def forms_sense_index_rule_for(
+    source: str, columns: Sequence[str]
+) -> FormsSenseIndexRule | None:
+    """Return the derived ``forms.sense_index`` rule if present."""
+    rule = DERIVED_FORMS_SENSE_INDEX_RULES.get(source)
+    if rule is None:
+        return None
+    required = {rule.target_column, rule.source_column, rule.forms_column}
+    if not required <= set(columns):
+        return None
+    return rule
+
+
+def extract_forms_sense_index_exception(
+    row: Mapping[str, str], rule: FormsSenseIndexRule
+) -> tuple[str | None, bool]:
+    """Validate ``forms.sense_index`` rule and return exception cell."""
+    if not row.get(rule.forms_column, ""):
+        return None, False
+    target_cell = row.get(rule.target_column, "")
+    source_cell = row.get(rule.source_column, "")
+    if target_cell == "null":
+        target_cell = ""
+    if target_cell and target_cell == source_cell:
+        return None, True
+    if not target_cell:
+        return "", False
+    return collapse_uniform_cell(target_cell), False
+
+
+def derived_forms_sense_index_summary(
+    rule: FormsSenseIndexRule,
+    matched_rows: int,
+    exceptions_entry: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Build ``derived_forms_sense_index`` metadata dictionary."""
+    entry: dict[str, Any] = {
+        "column": rule.target_column,
+        "source_column": rule.source_column,
+        "forms_column": rule.forms_column,
+        "matched_rows": matched_rows,
+    }
+    if exceptions_entry is not None:
+        entry["exceptions_file"] = exceptions_entry
+    return entry
+
+
+class FormsSenseIndexRestorer:
+    """Restore derived ``forms.sense_index`` lists in Stage 00c."""
+
+    def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
+        """Load optional ``forms_sense_index_exceptions`` stream."""
+        meta: Mapping[str, Any] | None = summary.get(
+            DERIVED_FORMS_SENSE_INDEX_KEY
+        )
+        self._active = meta is not None
+        self._stream: Iterator[tuple[int, str]] | None = None
+        self._head: tuple[int, str] | None = None
+        self._rule = FormsSenseIndexRule()
+        if meta is None:
+            return
+        self._rule = FormsSenseIndexRule(
+            target_column=str(meta.get("column", "forms.sense_index")),
+            source_column=str(meta.get("source_column", "senses.sense_index")),
+            forms_column=str(meta.get("forms_column", "forms.form")),
+        )
+        exc_meta: Mapping[str, Any] | None = meta.get("exceptions_file")
+        if exc_meta and exc_meta.get("path"):
+            exc_path = resolve_dictionary_path(
+                table_path, str(summary["path"]), str(exc_meta["path"])
+            )
+            self._stream = _iter_forms_source_exceptions(
+                exc_path, self._rule.target_column
+            )
+            self._head = next(self._stream, None)
+
+    @property
+    def active(self) -> bool:
+        """Return whether ``forms.sense_index`` restoration applies."""
+        return self._active
+
+    def restore_into(self, row_num: int, cells: dict[str, str]) -> None:
+        """Reconstruct ``forms.sense_index`` for 1-based ``row_num``."""
+        if not self._active:
+            return
+        exc_cell: str | None = None
+        if self._head is not None and self._head[0] == row_num:
+            _, exc_cell = self._head
+            self._head = (
+                next(self._stream, None) if self._stream is not None else None
+            )
+        rule = self._rule
+        forms_cell = cells.get(rule.forms_column, "")
+        if not forms_cell:
+            cells[rule.target_column] = ""
+            return
+        length = len(cast("list[object]", json.loads(forms_cell)))
+        if exc_cell is not None:
+            if not exc_cell or exc_cell == "null":
+                cells[rule.target_column] = ""
+                return
+            expanded = _decode_forms_source_list(exc_cell, length)
+            cells[rule.target_column] = json_text(expanded)
+            return
+        default_val = _decode_str_cell(cells.get(rule.source_column, ""))
+        if not default_val:
+            cells[rule.target_column] = ""
+            return
+        cells[rule.target_column] = json_text([default_val] * length)
