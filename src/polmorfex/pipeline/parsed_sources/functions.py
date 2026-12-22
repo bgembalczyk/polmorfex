@@ -246,7 +246,7 @@ def parse_sources(
     )
 
 
-def _parsed_table_paths(
+def parsed_table_paths(
     directory: Path, source_ids: Collection[str] | None
 ) -> list[tuple[str, Path]]:
     """Resolve Stage 00c Parquet paths listed in ``SUMMARY.yaml``."""
@@ -273,7 +273,7 @@ def parsed_word_inputs(
 ) -> list[tuple[str, EntryReader]]:
     """Read selected columns of Stage 00c tables in ordered ranges."""
     inputs: list[tuple[str, EntryReader]] = []
-    for source, path in _parsed_table_paths(directory, source_ids):
+    for source, path in parsed_table_paths(directory, source_ids):
         readers = parquet_readers(path, workers, columns)
         inputs.extend((source, reader) for reader in readers)
     return inputs
@@ -288,7 +288,7 @@ def parsed_word_batch_inputs(
 ) -> list[tuple[str, BatchReader]]:
     """Read selected Stage 00c columns directly as Arrow batches."""
     inputs: list[tuple[str, BatchReader]] = []
-    for source, path in _parsed_table_paths(directory, source_ids):
+    for source, path in parsed_table_paths(directory, source_ids):
         readers = parquet_batch_readers(path, workers, columns)
         inputs.extend((source, reader) for reader in readers)
     return inputs

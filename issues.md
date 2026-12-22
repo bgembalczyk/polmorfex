@@ -587,7 +587,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-192 — upublicznić `_parsed_table_paths` w `parsed_sources/functions.py`
 
-- [ ] Zamienić prywatną funkcję `_parsed_table_paths` w
+- [x] Zamienić prywatną funkcję `_parsed_table_paths` w
   `src/polmorfex/pipeline/parsed_sources/functions.py` na publiczną
   `parsed_table_paths` i dopisać ją do re-eksportów pakietu.
 
