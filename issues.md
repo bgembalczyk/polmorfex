@@ -1316,9 +1316,15 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-212 — `words/__init__.py` bez importów spoza pakietu
 
-- [ ] Usunąć z `src/polmorfex/pipeline/words/__init__.py` importy
+- [x] Usunąć z `src/polmorfex/pipeline/words/__init__.py` importy
   (i odpowiadające im wpisy w `__all__`) pochodzące spoza
   `src/polmorfex/pipeline/words/`.
+
+Wykonano 2026-12-22: usunięto z `words/__init__.py` import
+`bucket_of`, `read_part_rows` z `polmorfex.pipeline.bucket_spill` oraz
+odpowiadające im wpisy w `__all__`; pośrednie re-eksporty
+`BUCKETS`/`PART_SEPARATOR` zniknęły już wraz z `REF-201`. Bramki (ruff,
+mypy --strict, pytest: 449 passed) bez błędów.
 
 Analiza (stan `HEAD` po `cb726d8`):
 
