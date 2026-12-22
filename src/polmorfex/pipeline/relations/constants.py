@@ -4,7 +4,6 @@ import pyarrow as pa
 
 from polmorfex.core.constants import SYMMETRIC_RELATIONS
 from polmorfex.core.source_flags import Capability, sources_with
-from polmorfex.pipeline.constants import PART_SEPARATOR
 
 RELATIONS_FILENAME = "relations.tsv"
 
@@ -32,14 +31,3 @@ RELATION_SPILL_SCHEMA = pa.schema(
         pa.field("is_detail", pa.bool_(), nullable=False),
     ]
 )
-
-
-__all__ = [
-    "FLUSH_PAIRS",
-    "PART_SEPARATOR",
-    "RELATIONS_FILENAME",
-    "RELATION_COLUMNS",
-    "RELATION_SOURCES",
-    "RELATION_SPILL_SCHEMA",
-    "SYMMETRIC",
-]

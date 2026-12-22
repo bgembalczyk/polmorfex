@@ -34,6 +34,7 @@ from polmorfex.core.source_flags import (
     public_source_ids,
 )
 from polmorfex.pipeline.bucket_spill import (
+    BUCKETS,
     bucket_of,
     gc_disabled,
     iter_bucket_payloads,
@@ -41,13 +42,12 @@ from polmorfex.pipeline.bucket_spill import (
     spill_name,
     write_bucket_payloads,
 )
+from polmorfex.pipeline.constants import PART_SEPARATOR
 from polmorfex.pipeline.parsed_parquet import HINTS, decode_nested
 from polmorfex.pipeline.parsed_sources import parsed_word_batch_inputs
 from polmorfex.pipeline.words.constants import (
-    BUCKETS,
     DICTIONARIES,
     FLUSH_WORDS,
-    PART_SEPARATOR,
     SET_COLUMNS,
     SOURCE_COLUMNS,
     WORD_COLUMNS,

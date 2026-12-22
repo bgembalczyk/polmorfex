@@ -912,8 +912,14 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-201 — usunąć `__all__` z `relations/constants.py` i `words/constants.py`
 
-- [ ] Usunąć `__all__` z `src/polmorfex/pipeline/relations/constants.py`
+- [x] Usunąć `__all__` z `src/polmorfex/pipeline/relations/constants.py`
   oraz `src/polmorfex/pipeline/words/constants.py`.
+
+Wykonano 2026-12-22: usunięto `__all__` z obu plików `constants.py`
+oraz re-eksporty `PART_SEPARATOR` i `BUCKETS`; importy w `relations/`
+i `words/` (funkcje oraz `__init__.py`) przepięto wprost na
+`polmorfex.pipeline.constants` i `polmorfex.pipeline.bucket_spill`.
+Bramki (ruff, mypy --strict, pytest: 449 passed) bez błędów.
 
 Analiza (stan `HEAD` po `cb726d8`):
 

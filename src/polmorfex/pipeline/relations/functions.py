@@ -26,6 +26,7 @@ from polmorfex.pipeline.bucket_spill import (
     spill_name,
     write_bucket_tables,
 )
+from polmorfex.pipeline.constants import PART_SEPARATOR
 from polmorfex.pipeline.parsed_parquet import (
     HINTS,
     decode_links,
@@ -48,7 +49,6 @@ if TYPE_CHECKING:
     from polmorfex.readers.base.entry import Analysis, Relation
 from polmorfex.pipeline.relations.constants import (
     FLUSH_PAIRS,
-    PART_SEPARATOR,
     RELATION_COLUMNS,
     RELATION_SOURCES,
     RELATION_SPILL_SCHEMA,

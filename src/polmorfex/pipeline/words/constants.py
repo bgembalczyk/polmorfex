@@ -1,8 +1,6 @@
 """Sizes, separators and column names of the word list."""
 
 from polmorfex.core.source_flags import Capability, sources_with
-from polmorfex.pipeline.bucket_spill import BUCKETS
-from polmorfex.pipeline.constants import PART_SEPARATOR
 
 # Words a worker holds before writing them out; bounds its memory, or
 # the workers together swap.
@@ -27,13 +25,3 @@ SET_COLUMNS = (
 )
 WORD_COLUMNS = ("word", *SET_COLUMNS, "freq")
 SOURCE_COLUMNS = ("sources", "lemma_in")
-
-__all__ = [
-    "BUCKETS",
-    "DICTIONARIES",
-    "FLUSH_WORDS",
-    "PART_SEPARATOR",
-    "SET_COLUMNS",
-    "SOURCE_COLUMNS",
-    "WORD_COLUMNS",
-]

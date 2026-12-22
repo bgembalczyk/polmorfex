@@ -7,7 +7,6 @@ tables that later stages read are built apart from this one.
 
 from polmorfex.pipeline.relations.constants import (
     FLUSH_PAIRS,
-    PART_SEPARATOR,
     RELATION_COLUMNS,
     RELATION_SOURCES,
     RELATION_SPILL_SCHEMA,
@@ -37,7 +36,6 @@ from polmorfex.pipeline.relations.relations import (
 
 __all__ = [
     "FLUSH_PAIRS",
-    "PART_SEPARATOR",
     "RELATIONS_FILENAME",
     "RELATION_COLUMNS",
     "RELATION_SOURCES",
