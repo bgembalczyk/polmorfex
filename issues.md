@@ -678,6 +678,21 @@ Analiza (stan `HEAD` `ddb7efc`):
 - Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
   `pytest` (`tests/test_compound_detection.py`, `tests/test_golden.py`).
 
+### REF-230 — `lifted_tables/__init__.py` bez importów spoza pakietu
+
+- [ ] Usunąć importy i odpowiadające im wpisy w `__all__` pochodzące
+  spoza `src/polmorfex/pipeline/lifted_tables/` z pliku
+  `src/polmorfex/pipeline/lifted_tables/__init__.py`.
+
+Analiza (stan `HEAD` `169bccc`):
+
+- Jedynym takim importem jest `from polmorfex.core.constants import XML_NS`.
+  Usunąć import oraz wpis `"XML_NS"` z `__all__`.
+- W `src/` i `tests/` nie ma użytkowników tego re-eksportu. Kanoniczna
+  definicja `XML_NS` pozostaje w `core/constants.py`.
+- Weryfikacja: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `pytest` (`tests/test_source_words.py`) i sprawdzenie importu pakietu.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
