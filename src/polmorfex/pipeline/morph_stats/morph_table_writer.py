@@ -33,8 +33,8 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping, Sequence
     from pathlib import Path
 
+    from polmorfex.pipeline.morph_stats.base_morph_stats import BaseMorphStats
     from polmorfex.pipeline.morph_stats.dataclasses import (
-        BaseMorphStats,
         DerivPosIndex,
         RoleStats,
     )

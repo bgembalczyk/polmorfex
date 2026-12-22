@@ -1,5 +1,7 @@
 """Morph typing, statistics, and table writers for morph inventory."""
 
+from polmorfex.pipeline.morph_stats.base_morph_stats import BaseMorphStats
+from polmorfex.pipeline.morph_stats.clitic_stats import CliticStats
 from polmorfex.pipeline.morph_stats.constants import (
     CLITIC_COLUMNS,
     DEFAULT_EXAMPLE_LIMIT,
@@ -25,28 +27,22 @@ from polmorfex.pipeline.morph_stats.counters import (
     format_examples,
 )
 from polmorfex.pipeline.morph_stats.dataclasses import (
-    BaseMorphStats,
-    CliticStats,
     CoverageCounters,
     DerivationalSplits,
     DerivPosIndex,
-    EndingStats,
-    InterfixStats,
     MorphPiece,
-    PrefixStats,
     RecordContext,
     RoleStats,
-    SeparatorStats,
-    StemStats,
-    SuffixStats,
     TypedSpan,
     WordRecord,
     WrittenMorphTables,
 )
+from polmorfex.pipeline.morph_stats.ending_stats import EndingStats
 from polmorfex.pipeline.morph_stats.functions import (
     clip_spans,
     other_roles,
 )
+from polmorfex.pipeline.morph_stats.interfix_stats import InterfixStats
 from polmorfex.pipeline.morph_stats.morph_collector import (
     MorphCollector,
 )
@@ -56,6 +52,10 @@ from polmorfex.pipeline.morph_stats.morph_recorder import (
 from polmorfex.pipeline.morph_stats.morph_table_writer import (
     MorphTableWriter,
 )
+from polmorfex.pipeline.morph_stats.prefix_stats import PrefixStats
+from polmorfex.pipeline.morph_stats.separator_stats import SeparatorStats
+from polmorfex.pipeline.morph_stats.stem_stats import StemStats
+from polmorfex.pipeline.morph_stats.suffix_stats import SuffixStats
 
 __all__ = [
     "CLITIC_COLUMNS",
