@@ -40,7 +40,6 @@ ETYMOLOGY_ARG_COLUMNS: tuple[str, ...] = (
 )
 ETYMOLOGY_NODE_COLUMNS: tuple[str, ...] = (
     "record_row",
-    "word",
     "template_index",
     "template_name",
     "arg_index",
@@ -55,7 +54,6 @@ ETYMOLOGY_NODE_COLUMNS: tuple[str, ...] = (
     "uncertain",
 )
 ETYMOLOGY_NODE_JSON_COLUMNS: tuple[str, ...] = (
-    "word",
     "template_name",
     "relation",
     "lang",
@@ -109,11 +107,10 @@ class EtymologyNode:
     gloss: str
     uncertain: bool
 
-    def to_cells(self, record_row: int, word: str) -> tuple[str, ...]:
+    def to_cells(self, record_row: int) -> tuple[str, ...]:
         """Format this node as a TSV row tuple."""
         return (
             str(record_row),
-            word,
             str(self.template_index),
             json_text(self.template_name),
             str(self.arg_index),

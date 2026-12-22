@@ -27,6 +27,7 @@ DICTIONARY_COLUMNS_KEY = "dictionary_columns"
 DEDUPLICATED_LISTS_KEY = "deduplicated_lists"
 FILTERED_TEMPLATES_KEY = "filtered_templates"
 COMPANION_TABLES_KEY = "companion_tables"
+ROW_KEY_COLUMNS = frozenset({"record_row", "inflected_row"})
 ERROR_FORM_REASON = "error_unrecognized_form"
 ORPHANED_HEADER_REASON = "orphaned_table_header"
 TABLE_HEADER_TAGS = frozenset({"table-tags", "inflection-template", "class"})
@@ -261,7 +262,7 @@ COMPANION_TABLES: dict[str, tuple[CompanionTableSpec, ...]] = {
             table_name="inflected_forms_categories",
             columns=("senses.categories.name",),
             table_part="inflected_forms",
-            key_column="senses.id",
+            key_column="inflected_row",
             default_value="[]",
             always_record=True,
         ),
@@ -295,7 +296,7 @@ def companion_tables_for(
         else:
             matched = ()
         if matched and (
-            spec.key_column == "record_row" or spec.key_column in present
+            spec.key_column in ROW_KEY_COLUMNS or spec.key_column in present
         ):
             result.append((spec, matched))
     return tuple(result)
@@ -368,14 +369,16 @@ class CompanionMerger:
             val_cols = tuple(str(c) for c in meta["value_columns"])
             default_val = str(meta.get("default_value", ""))
             rel_path = meta.get("path")
-            if key_col == "record_row":
-                if not rel_path:
-                    continue
-                comp_path = resolve_dictionary_path(
-                    table_path, table_rel, str(rel_path)
-                )
-                stream = _iter_companion_file(comp_path, key_col, val_cols)
-                head = next(stream, None)
+            if key_col in ROW_KEY_COLUMNS:
+                if rel_path:
+                    comp_path = resolve_dictionary_path(
+                        table_path, table_rel, str(rel_path)
+                    )
+                    stream = _iter_companion_file(comp_path, key_col, val_cols)
+                    head = next(stream, None)
+                else:
+                    stream = iter(())
+                    head = None
                 self._streams.append((val_cols, default_val, stream, head))
             else:
                 lookup: dict[str, dict[str, str]] = {}

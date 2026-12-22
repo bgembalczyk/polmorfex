@@ -38,6 +38,7 @@ from polmorfex.pipeline.form_cleanup import (
     DEFERRED_FORMS_KEY,
     DICTIONARY_COLUMNS_KEY,
     FILTERED_TEMPLATES_KEY,
+    ROW_KEY_COLUMNS,
     CompanionTableSpec,
     DeferredFormRow,
     DictionaryColumnSpec,
@@ -88,6 +89,7 @@ from polmorfex.pipeline.sample_words import (
 )
 from polmorfex.pipeline.sense_id import (
     SPLIT_ID_COLUMNS_KEY,
+    SplitIdSpec,
     expand_column_names,
     expand_row_values,
     split_id_columns_for,
@@ -161,7 +163,7 @@ from polmorfex.pipeline.token_rows.constants import (
 from polmorfex.pipeline.word_extraction import RawSource
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator, Mapping, Sequence
+    from collections.abc import Iterator
 
     from polmorfex.pipeline.source_words.reshape import Reshape
     from polmorfex.pipeline.types import Row
@@ -342,7 +344,7 @@ def companion_summary(
     writer: SampledTsvWriter | None,
     spec: CompanionTableSpec,
     value_columns: tuple[str, ...],
-    split_ids: Mapping[str, Sequence[str]] | None = None,
+    split_ids: dict[str, SplitIdSpec] | None = None,
 ) -> dict[str, Any]:
     """Return the summary dictionary of a companion TSV table."""
     entry: dict[str, Any] = {}
@@ -355,7 +357,11 @@ def companion_summary(
             *value_columns,
         ]
         raw_json = [
-            *([spec.key_column] if spec.key_column != "record_row" else []),
+            *(
+                [spec.key_column]
+                if spec.key_column not in ROW_KEY_COLUMNS
+                else []
+            ),
             *spec.context_columns,
             *value_columns,
         ]
@@ -433,7 +439,7 @@ class TableWriters:
     deduplicate_rows: bool
     companions: tuple[tuple[CompanionTableSpec, tuple[str, ...]], ...]
     dictionary_specs: tuple[DictionaryColumnSpec, ...]
-    split_ids: dict[str, tuple[str, ...]]
+    split_ids: dict[str, SplitIdSpec]
     split: TableSplit | None
     public: bool
     active: dict[str, SampledTsvWriter]
@@ -666,7 +672,7 @@ class TableWriters:
             self._write_etymology_nodes(
                 stack,
                 (active_part, active_target),
-                (writer.rows + 1, processed.get("word", ""), ety_nodes),
+                (writer.rows + 1, ety_nodes),
                 (sampled, word),
             )
         values = expand_row_values(part_cols, processed, self.split_ids)
@@ -737,7 +743,10 @@ class TableWriters:
         if self.uniform_lists:
             processed = collapse_uniform_row(processed, self.uniform_lists)
         self._extract_derived_heads(
-            stack, (active_part, active_target), processed, sampling
+            stack,
+            (active_part, active_target),
+            (record_row, processed),
+            sampling,
         )
         if self.dictionary_specs:
             processed = self._encode_dictionaries(
@@ -800,7 +809,7 @@ class TableWriters:
             writer = self.companion_writers[wkey]
             row_key = (
                 str(record_row)
-                if spec.key_column == "record_row"
+                if spec.key_column in ROW_KEY_COLUMNS
                 else processed.get(spec.key_column, "")
             )
             comp_row = {
@@ -902,12 +911,12 @@ class TableWriters:
         self,
         stack: ExitStack,
         location: tuple[str, Path],
-        payload: tuple[int, str, tuple[EtymologyNode, ...]],
+        payload: tuple[int, tuple[EtymologyNode, ...]],
         sampling: tuple[bool, str],
     ) -> None:
         """Stream structured etymology nodes to ``etymology_nodes``."""
         part, active_target = location
-        record_row, word_cell, nodes = payload
+        record_row, nodes = payload
         sampled, key = sampling
         if part not in self.etymology_nodes:
             target = active_target.with_name(f"etymology_nodes{TSV_SUFFIX}")
@@ -919,7 +928,7 @@ class TableWriters:
             self.etymology_nodes_rows.get(part, 0) + 1
         )
         for node in nodes:
-            values = node.to_cells(record_row, word_cell)
+            values = node.to_cells(record_row)
             writer.write_public(
                 values,
                 self._public_row(writer, values),
@@ -1043,7 +1052,7 @@ class TableWriters:
         self,
         stack: ExitStack,
         location: tuple[str, Path],
-        row: dict[str, str],
+        record: tuple[int, dict[str, str]],
         sampling: tuple[bool, str],
     ) -> None:
         """Validate head templates and record args.2 exceptions."""
@@ -1051,6 +1060,7 @@ class TableWriters:
         part, active_target = location
         if rule is None or part != rule.table_part:
             return
+        record_row, row = record
         exc_cell, matched = extract_inflected_head_templates(row)
         if matched:
             self.head_matched[part] = self.head_matched.get(part, 0) + 1
@@ -1068,8 +1078,13 @@ class TableWriters:
             )
         writer = self.head_exc_writers[part]
         sampled, key = sampling
+        row_key = (
+            str(record_row)
+            if rule.key_column in ROW_KEY_COLUMNS
+            else row.get(rule.key_column, "")
+        )
         exc_row = {
-            rule.key_column: row.get(rule.key_column, ""),
+            rule.key_column: row_key,
             "head_templates.args.2": exc_cell,
         }
         values = expand_row_values(exc_cols, exc_row, self.split_ids)
@@ -1148,7 +1163,7 @@ class TableWriters:
             self._write_form_headers(
                 stack,
                 (part, active_target),
-                (record_row, updated.get("word", ""), exceptions),
+                (record_row, exceptions),
                 sampling,
                 rule,
             )
@@ -1158,13 +1173,13 @@ class TableWriters:
         self,
         stack: ExitStack,
         location: tuple[str, Path],
-        payload: tuple[int, str, tuple[FormHeaderRow, ...]],
+        payload: tuple[int, tuple[FormHeaderRow, ...]],
         sampling: tuple[bool, str],
         rule: FormHeaderRule,
     ) -> None:
         """Stream non-standard headers to ``form_table_headers``."""
         part, active_target = location
-        record_row, word_cell, items = payload
+        record_row, items = payload
         sampled, key = sampling
         if part not in self.form_headers:
             target = active_target.with_name(f"{rule.table_name}{TSV_SUFFIX}")
@@ -1174,7 +1189,7 @@ class TableWriters:
         writer = self.form_headers[part]
         self.form_headers_rows[part] = self.form_headers_rows.get(part, 0) + 1
         for item in items:
-            values = item.to_cells(record_row, word_cell)
+            values = item.to_cells(record_row)
             writer.write_public(
                 values,
                 self._public_row(writer, values),
@@ -1337,11 +1352,12 @@ class TableWriters:
             if exc_writer := self.head_exc_writers.get(part):
                 exc_entry = exc_writer.summary(self.root)
                 exc_cols = list(HEAD_ARGS2_EXCEPTION_COLUMNS)
+                exc_json = [c for c in exc_cols if c not in ROW_KEY_COLUMNS]
                 exc_entry["columns"] = expand_column_names(
                     exc_cols, self.split_ids
                 )
                 exc_entry["json_columns"] = expand_column_names(
-                    exc_cols, self.split_ids
+                    exc_json, self.split_ids
                 )
                 if exc_split := split_id_metadata(exc_cols, self.split_ids):
                     exc_entry[SPLIT_ID_COLUMNS_KEY] = exc_split

@@ -28,14 +28,12 @@ if TYPE_CHECKING:
 FORM_HEADERS_KEY = "form_table_headers"
 FORM_HEADER_COLUMNS: tuple[str, ...] = (
     "record_row",
-    "word",
     "form_index",
     "form",
     "source",
     "tags",
 )
 FORM_HEADER_JSON_COLUMNS: tuple[str, ...] = (
-    "word",
     "form",
     "source",
     "tags",
@@ -88,12 +86,11 @@ class FormHeaderRow:
     source: object
     tags: object
 
-    def to_cells(self, record_row: int, word_cell: str) -> tuple[str, ...]:
+    def to_cells(self, record_row: int) -> tuple[str, ...]:
         """Format this header entry as a TSV row tuple."""
         if self.form_index == NO_HEADERS_SENTINEL:
             return (
                 str(record_row),
-                word_cell,
                 str(NO_HEADERS_SENTINEL),
                 "",
                 "",
@@ -101,7 +98,6 @@ class FormHeaderRow:
             )
         return (
             str(record_row),
-            word_cell,
             str(self.form_index),
             json_text(self.form),
             json_text(self.source),

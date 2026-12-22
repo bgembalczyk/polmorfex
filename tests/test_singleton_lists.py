@@ -1911,11 +1911,11 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
     )
     row = dict(zip(lines[0].split("\t"), lines[1].split("\t"), strict=True))
     assert row["senses.tags"] == '["masculine"]'
-    assert row["senses.id.edition"] == '"en"'
-    assert row["senses.id.word"] == '"kot"'
-    assert row["senses.id.lang"] == '"pl"'
-    assert row["senses.id.pos"] == '"noun"'
     assert row["senses.id.hash"] == '"AbCdEf12"'
+    assert row["senses.id.pos"] == '"noun"'
+    assert "senses.id.edition" not in row
+    assert "senses.id.word" not in row
+    assert "senses.id.lang" not in row
     assert row["senses.categories.name"] == "[]"
     assert row["senses.form_of.word"] == "null"
     d_lines = (
@@ -2124,10 +2124,22 @@ def test_stage00b_kaikki_en_collapses_uniform_forms_source(
     """Collapse uniform ``forms.source`` lists and keep mixed ones."""
     sources = tmp_path / "sources"
     write_manifest(sources, "kaikki_enwiktionary")
-    sense = {
+    sense_kot = {
         "glosses": ["word"],
         "tags": ["masculine"],
-        "id": "en-w-pl-noun-AbCdEf16",
+        "id": "en-kot-pl-noun-AbCdEf16",
+        "categories": [{"name": "Polish nouns"}],
+    }
+    sense_live = {
+        "glosses": ["word"],
+        "tags": ["masculine"],
+        "id": "en-live-pl-adv-AbCdEf16",
+        "categories": [{"name": "Polish nouns"}],
+    }
+    sense_kosmos = {
+        "glosses": ["word"],
+        "tags": ["masculine"],
+        "id": "en-kosmos-pl-noun-AbCdEf16",
         "categories": [{"name": "Polish nouns"}],
     }
     records: list[dict[str, Any]] = [
@@ -2139,7 +2151,7 @@ def test_stage00b_kaikki_en_collapses_uniform_forms_source(
                 {"form": "kota", "source": "declension", "tags": ["genitive"]},
                 {"form": "koty", "source": "declension", "tags": ["plural"]},
             ],
-            "senses": [sense],
+            "senses": [sense_kot],
             "dataset": "kaikki_enwiktionary",
         },
         {
@@ -2150,7 +2162,7 @@ def test_stage00b_kaikki_en_collapses_uniform_forms_source(
                 {"form": "lajw", "tags": ["alternative"]},
                 {"form": "lajf", "tags": ["alternative"]},
             ],
-            "senses": [sense],
+            "senses": [sense_live],
             "dataset": "kaikki_enwiktionary",
         },
         {
@@ -2165,7 +2177,7 @@ def test_stage00b_kaikki_en_collapses_uniform_forms_source(
                 },
                 {"form": "Kosmos", "tags": ["alternative"]},
             ],
-            "senses": [sense],
+            "senses": [sense_kosmos],
             "dataset": "kaikki_enwiktionary",
         },
     ]
@@ -2448,10 +2460,22 @@ def test_stage00b_kaikki_en_normalizes_forms_tags_dictionary(
     """Replace repeated ``forms.tags`` with schema IDs and restore."""
     sources = tmp_path / "sources"
     write_manifest(sources, "kaikki_enwiktionary")
-    sense = {
+    sense_kot = {
         "glosses": ["word"],
         "tags": ["masculine"],
-        "id": "en-w-pl-noun-AbCdEf16",
+        "id": "en-kot-pl-noun-AbCdEf16",
+        "categories": [{"name": "Polish nouns"}],
+    }
+    sense_pies = {
+        "glosses": ["word"],
+        "tags": ["masculine"],
+        "id": "en-pies-pl-noun-AbCdEf16",
+        "categories": [{"name": "Polish nouns"}],
+    }
+    sense_live = {
+        "glosses": ["word"],
+        "tags": ["masculine"],
+        "id": "en-live-pl-adv-AbCdEf16",
         "categories": [{"name": "Polish nouns"}],
     }
     records: list[dict[str, Any]] = [
@@ -2463,7 +2487,7 @@ def test_stage00b_kaikki_en_normalizes_forms_tags_dictionary(
                 {"form": "kota", "source": "declension", "tags": ["genitive"]},
                 {"form": "koty", "source": "declension", "tags": ["plural"]},
             ],
-            "senses": [sense],
+            "senses": [sense_kot],
             "dataset": "kaikki_enwiktionary",
         },
         {
@@ -2474,7 +2498,7 @@ def test_stage00b_kaikki_en_normalizes_forms_tags_dictionary(
                 {"form": "psa", "source": "declension", "tags": ["genitive"]},
                 {"form": "psy", "source": "declension", "tags": ["plural"]},
             ],
-            "senses": [sense],
+            "senses": [sense_pies],
             "dataset": "kaikki_enwiktionary",
         },
         {
@@ -2484,7 +2508,7 @@ def test_stage00b_kaikki_en_normalizes_forms_tags_dictionary(
             "forms": [
                 {"form": "lajw", "tags": ["alternative"]},
             ],
-            "senses": [sense],
+            "senses": [sense_live],
             "dataset": "kaikki_enwiktionary",
         },
     ]
@@ -3604,11 +3628,15 @@ def test_stage00b_kaikki_en_filters_and_deduplicates_etymology(
     """Drop helper etymology templates and deduplicate entries."""
     sources = tmp_path / "sources"
     write_manifest(sources, "kaikki_enwiktionary")
-    sense = {
-        "tags": ["masculine"],
-        "id": "en-w-pl-noun-AbCdEf18",
-        "categories": [{"name": "Polish nouns"}],
-    }
+
+    def make_sense(word: str, pos: str) -> dict[str, Any]:
+        slug = word.replace(" ", "_")
+        return {
+            "tags": ["masculine"],
+            "id": f"en-{slug}-pl-{pos}-AbCdEf18",
+            "categories": [{"name": "Polish nouns"}],
+        }
+
     records: list[dict[str, Any]] = [
         {
             "word": "remonta",
@@ -3627,7 +3655,7 @@ def test_stage00b_kaikki_en_filters_and_deduplicates_etymology(
                 ["remonter", "remonter#French"],
                 ["French", "French#English"],
             ],
-            "senses": [sense],
+            "senses": [make_sense("remonta", "noun")],
             "dataset": "kaikki_enwiktionary",
         },
         {
@@ -3639,7 +3667,7 @@ def test_stage00b_kaikki_en_filters_and_deduplicates_etymology(
                 {"name": "mdash", "args": {}},
                 {"name": "ref", "args": {"1": "a"}},
             ],
-            "senses": [sense],
+            "senses": [make_sense("only_helper", "noun")],
             "dataset": "kaikki_enwiktionary",
         },
     ]
@@ -3705,11 +3733,15 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
     """Clean HTML/refs/TEMPLATE, extract trees, defer unparsable."""
     sources = tmp_path / "sources"
     write_manifest(sources, "kaikki_enwiktionary")
-    sense = {
-        "tags": ["masculine"],
-        "id": "en-w-pl-noun-AbCdEf18",
-        "categories": [{"name": "Polish nouns"}],
-    }
+
+    def make_sense(word: str, pos: str) -> dict[str, Any]:
+        slug = word.replace(" ", "_")
+        return {
+            "tags": ["masculine"],
+            "id": f"en-{slug}-pl-{pos}-AbCdEf18",
+            "categories": [{"name": "Polish nouns"}],
+        }
+
     records: list[dict[str, Any]] = [
         {
             "word": "live",
@@ -3733,7 +3765,7 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
                     },
                 },
             ],
-            "senses": [sense],
+            "senses": [make_sense("live", "adv")],
             "dataset": "kaikki_enwiktionary",
         },
         {
@@ -3764,7 +3796,7 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
                     },
                 },
             ],
-            "senses": [sense],
+            "senses": [make_sense("wolej", "noun")],
             "dataset": "kaikki_enwiktionary",
         },
         {
@@ -3781,7 +3813,7 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
                     },
                 },
             ],
-            "senses": [sense],
+            "senses": [make_sense("na maksa", "adv")],
             "dataset": "kaikki_enwiktionary",
         },
         {
@@ -3794,7 +3826,7 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
                     "args": {"1": "pl", "2": ":bor", "3": "en:x<unknown:1>"},
                 },
             ],
-            "senses": [sense],
+            "senses": [make_sense("bad_ety", "noun")],
             "dataset": "kaikki_enwiktionary",
         },
     ]
@@ -3874,8 +3906,9 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
     n_rows = [
         dict(zip(n_hdr, ln.split("\t"), strict=True)) for ln in n_lines[1:]
     ]
+    assert "word" not in n_hdr
     live_arg3 = [
-        r for r in n_rows if r["word"] == '"live"' and r["arg_index"] == "3"
+        r for r in n_rows if r["record_row"] == "1" and r["arg_index"] == "3"
     ]
     assert len(live_arg3) == TWO
     assert (
@@ -3888,7 +3921,7 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
     assert live_arg3[1]["template_index"] == "1"
 
     wolej_arg3 = [
-        r for r in n_rows if r["word"] == '"wolej"' and r["arg_index"] == "3"
+        r for r in n_rows if r["record_row"] == "2" and r["arg_index"] == "3"
     ]
     assert len(wolej_arg3) == TWO
     assert wolej_arg3[0]["term"] == '"volley"'
@@ -3978,7 +4011,7 @@ def test_stage00b_kaikki_en_extracts_form_table_headers(
             "senses": [
                 {
                     "tags": ["imperfective"],
-                    "id": "en-kleczec-pl-verb-AbCdEf20",
+                    "id": "en-klęczeć-pl-verb-AbCdEf20",
                     "categories": [{"name": "Polish verbs"}],
                 }
             ],
@@ -4073,7 +4106,7 @@ def test_stage00b_kaikki_en_self_links_and_inflected_categories(
             "senses": [
                 {
                     "tags": ["form-of", "genitive", "plural"],
-                    "id": "en-bak-pl-noun-AbCdEf22",
+                    "id": "en-bąk-pl-noun-AbCdEf22",
                     "categories": [
                         {"name": "Forms linking to themselves"},
                         {"name": "Pages with 1 entry"},
@@ -4160,7 +4193,7 @@ def test_stage00b_kaikki_en_self_links_and_inflected_categories(
     expected_cat_path = "kaikki_enwiktionary/inflected_forms_categories.tsv"
     assert cat_meta["path"] == expected_cat_path
     assert cat_meta["rows"] == 1
-    assert cat_meta["key_column"] == "senses.id"
+    assert cat_meta["key_column"] == "inflected_row"
 
     # Stage 00c restores categories for both rows seamlessly.
     read_back = list(
@@ -4211,7 +4244,7 @@ def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
             "senses": [
                 {
                     "tags": ["accusative", "feminine", "form-of", "singular"],
-                    "id": "en-lepsza-pl-adj-AbCdEf25",
+                    "id": "en-lepszą-pl-adj-AbCdEf25",
                     "categories": [{"name": "Pages with 1 entry"}],
                     "form_of": [{"word": "lepszy"}],
                 }
@@ -4232,7 +4265,7 @@ def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
                         "form-of",
                         "participle",
                     ],
-                    "id": "en-piszac-pl-verb-AbCdEf26",
+                    "id": "en-pisząc-pl-verb-AbCdEf26",
                     "categories": [{"name": "Pages with 1 entry"}],
                     "form_of": [{"word": "pisać"}],
                 }
@@ -4269,7 +4302,7 @@ def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
             "senses": [
                 {
                     "tags": ["active", "adjectival", "form-of", "participle"],
-                    "id": "en-piszacy-pl-verb-AbCdEf28",
+                    "id": "en-piszący-pl-verb-AbCdEf28",
                     "categories": [{"name": "Pages with 1 entry"}],
                     "form_of": [{"word": "pisać"}],
                 }
@@ -4306,7 +4339,7 @@ def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
                         "form-of",
                         "participle",
                     ],
-                    "id": "en-czytajac-pl-verb-AbCdEf30",
+                    "id": "en-czytając-pl-verb-AbCdEf30",
                     "categories": [{"name": "Pages with 1 entry"}],
                     "form_of": [{"word": "czytać"}],
                 }
@@ -4340,10 +4373,6 @@ def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
         "pos",
         "senses.form_of.word",
         "senses.tags",
-        "senses.id.edition",
-        "senses.id.word",
-        "senses.id.lang",
-        "senses.id.pos",
         "senses.id.hash",
     ]
     assert inf_tbl[CONSTANT_COLUMNS_KEY] == {"dataset": "kaikki_enwiktionary"}

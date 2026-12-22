@@ -188,6 +188,7 @@ REQUIRED_COLUMNS: dict[str, tuple[str, ...]] = {
 # with any other value move to ``deferred/`` and the columns are
 # omitted from active TSVs (reconstructed in Stage 00c from metadata).
 CONSTANT_COLUMNS: dict[str, dict[str, str]] = {
+    "kaikki_enwiktionary": {"dataset": "kaikki_enwiktionary"},
     "kaikki_plwiktionary": KAIKKI_PL_CONSTANT_COLUMNS,
     "obserwatorium_uw": {"dataset": "obserwatorium_uw"},
 }

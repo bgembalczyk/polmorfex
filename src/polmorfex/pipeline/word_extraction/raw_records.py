@@ -84,6 +84,7 @@ def _restore_cells(
     summary: dict[str, Any],
     dictionaries: dict[str, LoadedDictionary],
     head_restorer: HeadTemplateRestorer,
+    row_num: int | None = None,
 ) -> dict[str, str]:
     """Apply Stage 00b metadata reversals to one row's cell mapping."""
     if constants := summary.get(CONSTANT_COLUMNS_KEY):
@@ -93,7 +94,7 @@ def _restore_cells(
     if dictionaries:
         cells = expand_dictionary_cells(cells, dictionaries)
     if head_restorer.active:
-        head_restorer.restore_into(cells)
+        head_restorer.restore_into(cells, row_num=row_num)
     list_cols = summary.get(LISTS_KEY, {})
     if unwrapped_objs := summary.get(UNWRAPPED_OBJECTS_KEY):
         cells = join_unwrapped_objects(cells, unwrapped_objs, list_cols)
@@ -154,7 +155,11 @@ def _read_tsv_records(
             if companions.active:
                 companions.merge_into(position, raw_cells)
             cells = _restore_cells(
-                raw_cells, summary, dictionaries, head_restorer
+                raw_cells,
+                summary,
+                dictionaries,
+                head_restorer,
+                row_num=position,
             )
             if form_headers.active:
                 form_headers.merge_into(position, cells)
