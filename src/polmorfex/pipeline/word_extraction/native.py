@@ -9,7 +9,10 @@ import json
 import re
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.token_rows import INDEX, RECORD
+from polmorfex.pipeline.constants import (
+    TOKEN_INDEX_COLUMN,
+    TOKEN_RECORD_COLUMN,
+)
 from polmorfex.pipeline.word_extraction.cells import cell_value
 from polmorfex.pipeline.word_extraction.constants import BASE_COLUMNS, TOKEN
 
@@ -95,14 +98,17 @@ def nkjp(source: RawSource, out: WordTable) -> None:
     columns = tuple(
         name
         for name in source.columns("records")
-        if name not in {"tokens", RECORD, INDEX}
+        if name not in {"tokens", TOKEN_RECORD_COLUMN, TOKEN_INDEX_COLUMN}
     )
-    out.start((INDEX, *native_names(columns)))
+    out.start((TOKEN_INDEX_COLUMN, *native_names(columns)))
     for record in source.records("records"):
-        if record.cells[INDEX]:
+        if record.cells[TOKEN_INDEX_COLUMN]:
             out.write(
                 json.loads(record.cells["tokens"]),
                 record,
                 "tokens",
-                (record.cells[INDEX], *record.values_for(columns)),
+                (
+                    record.cells[TOKEN_INDEX_COLUMN],
+                    *record.values_for(columns),
+                ),
             )

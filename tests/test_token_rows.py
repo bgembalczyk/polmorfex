@@ -10,6 +10,10 @@ from polmorfex.pipeline.ccpl_table import (
     TOKEN_ROWS,
     split_record,
 )
+from polmorfex.pipeline.constants import (
+    TOKEN_INDEX_COLUMN,
+    TOKEN_RECORD_COLUMN,
+)
 from polmorfex.pipeline.source_words import (
     TOKEN_ROWS as SOURCE_TOKEN_ROWS,
 )
@@ -17,7 +21,7 @@ from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
     export_source_words,
 )
-from polmorfex.pipeline.token_rows import INDEX, RECORD, TokenRows
+from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.pipeline.word_extraction import (
     RawSource,
     extract_words,
@@ -57,7 +61,10 @@ def test_ccpl_tokens_have_a_row_each_with_their_space_flag() -> None:
     cells = sentence([token("a"), {"tag": "ns"}, token("b")])
     rows = TOKEN_ROWS.explode(cells, 7)
     assert [r["ns"] for r in rows] == ["true", "false"]
-    assert all(RECORD not in r and INDEX not in r for r in rows)
+    assert all(
+        TOKEN_RECORD_COLUMN not in r and TOKEN_INDEX_COLUMN not in r
+        for r in rows
+    )
     assert [r["orth"] for r in rows] == ['"a"', '"b"']
     assert [r["lex.base"] for r in rows] == ["[]", "[]"]
     assert all("id" not in r for r in rows)
@@ -119,7 +126,10 @@ def test_nkjp1m_tokens_are_scalars_of_their_columns() -> None:
         "dataset": "nkjp1m",
     }
     rows = nkjp.explode(cells, 5)
-    assert nkjp.columns_of(list(cells))[:2] == [RECORD, INDEX]
+    assert nkjp.columns_of(list(cells))[:2] == [
+        TOKEN_RECORD_COLUMN,
+        TOKEN_INDEX_COLUMN,
+    ]
     assert [(r["tokens"], r["nps"], r["dataset"]) for r in rows] == [
         ('"Kot"', "false", "nkjp1m"),
         ('"śpi"', "true", "nkjp1m"),
@@ -202,8 +212,8 @@ def test_export_writes_a_row_for_each_nkjp1m_token(tmp_path: Path) -> None:
     entry = tables["nkjp1m"]["records"]
     lines = (directory / entry["path"]).read_text("utf-8").splitlines()
     assert lines[0].split("\t") == [
-        RECORD,
-        INDEX,
+        TOKEN_RECORD_COLUMN,
+        TOKEN_INDEX_COLUMN,
         "lemmas",
         "nps",
         "tags",

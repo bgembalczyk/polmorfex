@@ -1,15 +1,80 @@
 """Kaikki extractor of the ``word_extraction`` stage."""
 
 import json
-from typing import TYPE_CHECKING
+from itertools import chain
+from typing import TYPE_CHECKING, cast
 
 from polmorfex.core.io import escape
 from polmorfex.pipeline.word_extraction.cells import cell_value, json_text
 from polmorfex.pipeline.word_extraction.native import native_names
 
 if TYPE_CHECKING:
+    from collections.abc import Iterable, Iterator
+
+    from polmorfex.pipeline.word_extraction.dataclasses import Record
     from polmorfex.pipeline.word_extraction.raw_source import RawSource
     from polmorfex.pipeline.word_extraction.word_table import WordTable
+
+# Native list fields that explicitly name words. Other nested data
+# remains attached to the headword in its original columns.
+LINKS = (
+    "forms",
+    "derived",
+    "related",
+    "synonyms",
+    "antonyms",
+    "hypernyms",
+    "hyponyms",
+    "holonyms",
+    "meronyms",
+    "coordinate_terms",
+    "descendants",
+    "form_of",
+    "alt_of",
+)
+KEEP = frozenset({"word", "lang", "lang_code", "pos", "pos_title"})
+SENSE_FIELDS = {key: f"senses.{key}" for key in LINKS}
+
+
+def _named_items(items: object) -> Iterator[tuple[str, dict[str, object]]]:
+    """Yield ``(word, item)`` pairs of dict items that name a word."""
+    for item in cast("Iterable[object]", items or ()):
+        if not isinstance(item, dict):
+            continue
+        word = item.get("form") or item.get("word")
+        if isinstance(word, str) and word:
+            yield word, item
+
+
+def _holder_links(
+    holder: object,
+    link_columns: tuple[str, ...],
+) -> Iterator[tuple[str, str, dict[str, object]]]:
+    """Yield ``(key, word, item)`` named by one holder's link lists."""
+    for key in link_columns:
+        values = cast("dict[str, object]", holder).get(key)
+        for word, item in _named_items(values):
+            yield key, word, item
+
+
+def iter_kaikki_links(
+    record: Record,
+    link_columns: tuple[str, ...],
+) -> Iterator[tuple[str, str, str, dict[str, object]]]:
+    """Yield ``(word, position, field, item)`` of every linked word."""
+    for key in link_columns:
+        raw = record.cells.get(key)
+        if raw:
+            for word, item in _named_items(json.loads(raw)):
+                yield word, "", key, item
+    senses = cast(
+        "list[object]",
+        json.loads(record.cells.get("senses") or "[]") or [],
+    )
+    for position, holder in enumerate(senses, start=1):
+        # Sense holders may name any link field, not only dump columns.
+        for key, word, item in _holder_links(holder, LINKS):
+            yield word, str(position), SENSE_FIELDS[key], item
 
 
 def kaikki(source: RawSource, out: WordTable) -> None:
@@ -25,58 +90,31 @@ def kaikki(source: RawSource, out: WordTable) -> None:
         )
     )
     out.start(("headword", "sense_position", "item", *native_names(columns)))
-    # Native list fields that explicitly name words. Other nested data
-    # remains attached to the headword in its original columns.
-    links = (
-        "forms",
-        "derived",
-        "related",
-        "synonyms",
-        "antonyms",
-        "hypernyms",
-        "hyponyms",
-        "holonyms",
-        "meronyms",
-        "coordinate_terms",
-        "descendants",
-        "form_of",
-        "alt_of",
-    )
-    keep = {"word", "lang", "lang_code", "pos", "pos_title"}
-    for table in tables:
-        for record in source.records(table):
-            headword = cell_value(record.cells["word"], json_cell=True)
+    # Only link columns present in the dump can name linked words.
+    link_columns = tuple(key for key in LINKS if key in columns)
+    for record in chain.from_iterable(
+        source.records(table) for table in tables
+    ):
+        headword = cell_value(record.cells["word"], json_cell=True)
+        escaped = escape(headword)
+        out.write(
+            headword,
+            record,
+            "word",
+            (escaped, "", "", *record.values_for(columns)),
+        )
+        minimal: tuple[str, ...] | None = None
+        for word, position, field, item in iter_kaikki_links(
+            record, link_columns
+        ):
+            if minimal is None:
+                minimal = tuple(
+                    record.cells.get(k, "") if k in KEEP else ""
+                    for k in columns
+                )
             out.write(
-                headword,
+                word,
                 record,
-                "word",
-                (escape(headword), "", "", *record.values_for(columns)),
+                field,
+                (escaped, position, json_text(item), *minimal),
             )
-            minimal = tuple(
-                record.cells.get(k, "") if k in keep else "" for k in columns
-            )
-            top = {
-                key: json.loads(record.cells[key])
-                for key in links
-                if record.cells.get(key)
-            }
-            senses = json.loads(record.cells.get("senses") or "[]") or []
-            for position, holder in enumerate((top, *senses)):
-                for key in links:
-                    for item in holder.get(key) or []:
-                        if not isinstance(item, dict):
-                            continue
-                        word = item.get("form") or item.get("word")
-                        if isinstance(word, str) and word:
-                            field = f"senses.{key}" if position else key
-                            out.write(
-                                word,
-                                record,
-                                field,
-                                (
-                                    escape(headword),
-                                    str(position) if position else "",
-                                    json_text(item),
-                                    *minimal,
-                                ),
-                            )

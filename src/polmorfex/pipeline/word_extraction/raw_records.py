@@ -9,6 +9,7 @@ from polmorfex.core.io import (
     read_tsv_header,
     unescape,
 )
+from polmorfex.pipeline.constants import TOKEN_RECORD_COLUMN
 from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_LINKS_KEY,
     EtymologyLinkMerger,
@@ -75,7 +76,7 @@ from polmorfex.pipeline.singleton_lists import (
     join_unwrapped_objects,
     rewrap_cells,
 )
-from polmorfex.pipeline.token_rows import RECORD, TokenRows
+from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.pipeline.word_extraction.cells import json_text
 from polmorfex.pipeline.word_extraction.dataclasses import Record
 
@@ -84,7 +85,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
-def _read_jsonl_records(
+def read_jsonl_records(
     path: Path, file: str, table: str, summary: dict[str, Any]
 ) -> Iterator[Record]:
     """Read Stage 00a JSONL rows as ``Record``s."""
@@ -190,7 +191,7 @@ def _restore_cells(
     return cells
 
 
-def _read_tsv_records(
+def read_tsv_records(
     path: Path, file: str, table: str, summary: dict[str, Any]
 ) -> Iterator[Record]:
     """Read Stage 00b TSV rows via PyArrow streaming CSV."""
@@ -278,7 +279,7 @@ def _read_tsv_records(
             yield Record(
                 file,
                 table,
-                int(cells[RECORD]) if numbered else position,
+                int(cells[TOKEN_RECORD_COLUMN]) if numbered else position,
                 out_cells,
             )
 
@@ -288,9 +289,9 @@ def read_raw_records(
 ) -> Iterator[Record]:
     """Read the rows of a Stage 00a or 00b table as records."""
     if path.suffix == ".jsonl":
-        yield from _read_jsonl_records(path, file, table, summary)
+        yield from read_jsonl_records(path, file, table, summary)
     else:
-        yield from _read_tsv_records(path, file, table, summary)
+        yield from read_tsv_records(path, file, table, summary)
 
 
 def native_columns(summary: dict[str, Any]) -> list[str]:

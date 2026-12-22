@@ -1,7 +1,6 @@
 """Extract the words of the native tables, as Stage 00c needs them."""
 
 from polmorfex.core.constants import XML_ID
-from polmorfex.pipeline.types import Extractor
 from polmorfex.pipeline.word_extraction.ccpl import ccpl
 from polmorfex.pipeline.word_extraction.cells import (
     cell_value,
@@ -29,7 +28,9 @@ from polmorfex.pipeline.word_extraction.native import (
 )
 from polmorfex.pipeline.word_extraction.raw_records import (
     native_columns,
+    read_jsonl_records,
     read_raw_records,
+    read_tsv_records,
 )
 from polmorfex.pipeline.word_extraction.raw_source import RawSource
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
@@ -51,7 +52,6 @@ __all__ = [
     "SOURCE_READERS",
     "TOKEN",
     "XML_ID",
-    "Extractor",
     "RawSource",
     "Record",
     "WordTable",
@@ -71,7 +71,9 @@ __all__ = [
     "native_words",
     "nkjp",
     "psych",
+    "read_jsonl_records",
     "read_raw_records",
+    "read_tsv_records",
     "tag_name",
     "text",
     "token_words",

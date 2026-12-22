@@ -12,7 +12,7 @@ from polmorfex.pipeline.runner import (
     STAGE_DIRS,
     STAGE_SPECS,
     STAGES,
-    StageSpec,
+    StageDefinition,
     validate_stage_specs,
 )
 from tests.test_morph_inventory import setup_fixture_stages
@@ -156,9 +156,12 @@ def test_stage_specs_derive_tables_and_reject_invalid_dag() -> None:
 
     with pytest.raises(ValueError, match="Duplicate stage name"):
         validate_stage_specs(
-            (StageSpec("00a", "a", ()), StageSpec("00a", "b", ()))
+            (StageDefinition("00a", "a", ()), StageDefinition("00a", "b", ()))
         )
     with pytest.raises(ValueError, match="unknown or later stage"):
         validate_stage_specs(
-            (StageSpec("00a", "a", ("00b",)), StageSpec("00b", "b", ()))
+            (
+                StageDefinition("00a", "a", ("00b",)),
+                StageDefinition("00b", "b", ()),
+            )
         )

@@ -785,7 +785,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-198 — obiektowy writer tabel relacji w `relation_tables` zamiast przekazywania stanu i słowników `WrittenTable`
 
-- [ ] Przepisać zestaw funkcji zapisu w
+- [x] Przepisać zestaw funkcji zapisu w
   `src/polmorfex/pipeline/relation_tables/functions.py`
   (`write_active_inflections_table`, `write_queued_inflections_file`,
   `write_identity_forms_table`, `write_conflict_file`,
@@ -828,10 +828,37 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-199 — ocena i grupowanie pól `WrittenRelationTables`
 
-- [ ] Ocenić liczbę pól w `WrittenRelationTables` (13 pól) w
+- [x] Ocenić liczbę pól w `WrittenRelationTables` (13 pól) w
   `src/polmorfex/pipeline/relation_tables/data_classes.py` i rozważyć ich
   pogrupowanie w spójne podobiekty (analogicznie do `REF-183`, `REF-188` i
   `REF-196`).
+
+  Wykonano 2026-12-22: ocena wykonana — zdecydowano zachować płaską
+  strukturę klasy (bez pogrupowania w podobiekty i bez usuwania pól).
+  Uzasadnienie: (1) wszystkie 13 pól jest faktycznie czytanych —
+  `WordRelationsResult.from_run` czyta wszystkie 13 pól `[0]`
+  (`word_relations/dataclasses.py`), a trzy metody sekcji z `REF-71`
+  (`active_tables_section`, `deferred_queues_section`,
+  `linguistic_queues_section`) czytają w
+  `relation_tables/functions.py` wszystkie 13 pól `[1]`, więc nie ma
+  zbędnych pól; (2) obiekt nie jest serializowany — SUMMARY.yaml
+  powstaje ze słowników zwracanych przez metody sekcji (brak
+  `asdict`), a trzy grupy pól są już publicznym API klasy, więc
+  pogrupowanie dałoby wyłącznie pośredni dostęp (np.
+  `written.active.inflections[0]`) bez korzyści, przy płaskim
+  `WordRelationsResult` z `REF-73`; (3) jedynym miejscem budowy jest
+  `RelationTablesWriter.finish` z `REF-198` składające płaski słownik
+  `self.written` (13 kluczy wypełnianych przez trzy metody zapisu) do
+  dataclassy — pogrupowanie wymagałoby podziału słownika na trzy
+  podobiekty bez zmiany zachowania. Zgodnie z wiążącą decyzją
+  `REF-183` (stosowaną w `REF-188` i `REF-196`) zachowano płaską
+  strukturę. Skoordynowano z `REF-71`, `REF-72` i `REF-73` (fabryki
+  `write` i `from_run` — bez zmian), `REF-145` (pola jednolicie
+  `WrittenTable`) oraz `REF-198` (obiektowy writer — bez zmian);
+  planowane usunięcie `data_classes.py` to reorganizacja plików, nie
+  grupowanie pól. Bramki: `ruff check --fix`, `ruff format`,
+  `mypy --strict src tests`, `pytest` (449 passed) — bez błędów (brak
+  zmian w kodzie).
 
 Analiza (stan `HEAD` po `cb726d8`):
 
@@ -858,7 +885,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-200 — upublicznić funkcje i przenieść stałą w `relations/functions.py`
 
-- [ ] W `src/polmorfex/pipeline/relations/functions.py`:
+- [x] W `src/polmorfex/pipeline/relations/functions.py`:
   1. zamienić prywatne funkcje (`_record_batch_formations`,
      `_record_batch_links`, `_record_batch_analyses`,
      `_record_batch_details`) na publiczne;
@@ -885,8 +912,14 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-201 — usunąć `__all__` z `relations/constants.py` i `words/constants.py`
 
-- [ ] Usunąć `__all__` z `src/polmorfex/pipeline/relations/constants.py`
+- [x] Usunąć `__all__` z `src/polmorfex/pipeline/relations/constants.py`
   oraz `src/polmorfex/pipeline/words/constants.py`.
+
+Wykonano 2026-12-22: usunięto `__all__` z obu plików `constants.py`
+oraz re-eksporty `PART_SEPARATOR` i `BUCKETS`; importy w `relations/`
+i `words/` (funkcje oraz `__init__.py`) przepięto wprost na
+`polmorfex.pipeline.constants` i `polmorfex.pipeline.bucket_spill`.
+Bramki (ruff, mypy --strict, pytest: 449 passed) bez błędów.
 
 Analiza (stan `HEAD` po `cb726d8`):
 
@@ -911,10 +944,16 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-202 — uproszczenie i rozbicie `stage_tasks` w `runner/stage_tasks.py`
 
-- [ ] Rozbić rozbudowaną funkcję `stage_tasks` w
+- [x] Rozbić rozbudowaną funkcję `stage_tasks` w
   `src/polmorfex/pipeline/runner/stage_tasks.py` (115 linii zwracających
   10-elementową pozycyjną krotkę `partial(...)` ze wszystkimi opcjami
   etapów naraz) na prostsze, powiązane po nazwie etapu budowanie zadań.
+
+Wykonano 2026-12-22: `stage_tasks` rozbite na prywatne fabryki `_build_*`
+(po jednej na etap) rejestrowane w mapie `_BUILDERS` kluczowanej
+identyfikatorem etapu; wspólne katalogi wyodrębnione do prywatnego
+`StagePaths`; `stage_tasks` buduje krotkę iterując po `STAGES`. Publiczne
+API bez zmian. Bramki (ruff, mypy --strict, pytest: 449 passed) bez błędów.
 
 Analiza (stan `HEAD` po `cb726d8`):
 
@@ -940,11 +979,19 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-203 — oczyszczenie `runner/constants.py` z dataclass, funkcji, prywatnych stałych i wywołań przy imporcie
 
-- [ ] Usunąć z `src/polmorfex/pipeline/runner/constants.py` definicję
+- [x] Usunąć z `src/polmorfex/pipeline/runner/constants.py` definicję
   dataclass (`StageSpec`), funkcję (`validate_stage_specs`), prywatną stałą
   (`_STAGE_INDEX`) oraz wywołanie funkcji przy imporcie
   (`validate_stage_specs()`), przenosząc je do właściwych modułów pakietu
   `runner/`.
+  - Wykonane (2026-12-22): `StageSpec` → `StageDefinition` w
+    `runner/dataclasses.py` (rozróżnienie względem `StageSpec` z
+    `run_manifest/`), `validate_stage_specs` → `runner/functions.py`
+    (wywoływana przy starcie `run_pipeline`, nie przy imporcie),
+    `STAGE_SPECS`/`STAGE_BY_NAME`/`STAGE_DIRS`/`DEPENDENCIES` → nowy
+    `runner/registry.py` (`_STAGE_INDEX` usunięty — `DEPENDENCIES` wyliczane
+    przez `STAGES.index`); `constants.py` zawiera wyłącznie re-eksport
+    `STAGES`. Bramki: ruff, mypy --strict, pytest (449 passed).
 
 Analiza (stan `HEAD` po `cb726d8`):
 
@@ -977,9 +1024,22 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-204 — przenieść `TableWriters` z `source_words/functions.py` do `source_words/dataclasses.py`
 
-- [ ] Przenieść `@dataclass(slots=True) class TableWriters` z
+- [x] Przenieść `@dataclass(slots=True) class TableWriters` z
   `src/polmorfex/pipeline/source_words/functions.py` do
   `src/polmorfex/pipeline/source_words/dataclasses.py`.
+
+Wykonano 2026-12-22: zgodnie z dopuszczeniem z analizy `TableWriters`
+przeniesiono do nowego `source_words/table_writers.py` (nie do
+`dataclasses.py`, które ma zostać lekkie) — klasa urosła do ~1050 linii i
+w czasie wykonania zależy od `open_writer` oraz ośmiu pomocników
+podsumowań używanych tylko przez nią (`_prune_lifted_mappings`,
+`filter_sparse_metadata`, `deferred_summary`, `deferred_forms_summary`,
+`dictionary_summary`, `companion_summary`, `etymology_nodes_summary`,
+`form_headers_summary`), więc przeniesiono je razem z nią; w
+`functions.py` został tylko import `TableWriters`, a `__init__.py`
+re-eksportuje `TableWriters`, `deferred_summary` i `open_writer` z
+`.table_writers` (`__all__` bez zmian). Bramki (ruff, mypy --strict,
+pytest: 449 passed) bez błędów.
 
 Analiza (stan `HEAD` po `cb726d8`):
 
@@ -1006,11 +1066,20 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-205 — przenieść `source_words/constants.py` i `token_rows/constants.py` do `pipeline/constants.py`
 
-- [ ] Przenieść zawartość `src/polmorfex/pipeline/source_words/constants.py`
+- [x] Przenieść zawartość `src/polmorfex/pipeline/source_words/constants.py`
   (`TSV_SUFFIX`, `PARTITIONS`) oraz
   `src/polmorfex/pipeline/token_rows/constants.py` (`SUMMARY_KEY`,
   `RECORD`, `INDEX`) do `src/polmorfex/pipeline/constants.py` i usunąć oba
   pliki `constants.py`.
+
+Wykonano 2026-12-22: stałe przeniesione do `pipeline/constants.py`; dla
+ogólnych nazw z `token_rows` przyjęto opisowe nazwy z analizy
+(`TOKEN_ROWS_SUMMARY_KEY`, `TOKEN_RECORD_COLUMN`, `TOKEN_INDEX_COLUMN`).
+Importy przepięto nie tylko wg kroków, ale też w `table_writers.py`,
+`word_extraction/native.py`, `word_extraction/raw_records.py` i
+`tests/test_token_rows.py` (importowały stałe przez pakiet). Bramki:
+`ruff check`, `ruff format`, `mypy --strict` i `pytest` (449 passed) —
+bez błędów.
 
 Analiza (stan `HEAD` po `cb726d8`):
 
@@ -1041,7 +1110,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-206 — upublicznić funkcje w `word_extraction/raw_records.py`
 
-- [ ] Zamienić prywatne funkcje `_read_jsonl_records` i `_read_tsv_records`
+- [x] Zamienić prywatne funkcje `_read_jsonl_records` i `_read_tsv_records`
   w `src/polmorfex/pipeline/word_extraction/raw_records.py` na publiczne
   (`read_jsonl_records`, `read_tsv_records`) i dopisać je do re-eksportów
   pakietu.
@@ -1064,7 +1133,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-207 — spłaszczenie zagnieżdżonych pętli i uproszczenie `kaikki` w `word_extraction/kaikki.py`
 
-- [ ] Uprościć i spłaszczyć funkcję `kaikki` w
+- [x] Uprościć i spłaszczyć funkcję `kaikki` w
   `src/polmorfex/pipeline/word_extraction/kaikki.py` (4 zagnieżdżone pętle
   `for`) przez wydzielenie generatora pomocniczego i przeniesienie stałych
   poza funkcję (czysty Python, bez nowych zależności).
@@ -1097,7 +1166,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-208 — `word_extraction/__init__.py` bez importów spoza pakietu
 
-- [ ] Usunąć z `src/polmorfex/pipeline/word_extraction/__init__.py` import
+- [x] Usunąć z `src/polmorfex/pipeline/word_extraction/__init__.py` import
   (i odpowiadający mu wpis w `__all__`) pochodzący spoza
   `src/polmorfex/pipeline/word_extraction/`.
 

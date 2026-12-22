@@ -7,9 +7,9 @@ tables that later stages read are built apart from this one.
 
 from polmorfex.pipeline.relations.constants import (
     FLUSH_PAIRS,
-    PART_SEPARATOR,
     RELATION_COLUMNS,
     RELATION_SOURCES,
+    RELATION_SPILL_SCHEMA,
     RELATIONS_FILENAME,
     SYMMETRIC,
 )
@@ -20,6 +20,10 @@ from polmorfex.pipeline.relations.functions import (
     entry_relations,
     merge,
     merge_relation_buckets,
+    record_batch_analyses,
+    record_batch_details,
+    record_batch_formations,
+    record_batch_links,
     record_batch_relations,
     rows,
     spill,
@@ -32,10 +36,10 @@ from polmorfex.pipeline.relations.relations import (
 
 __all__ = [
     "FLUSH_PAIRS",
-    "PART_SEPARATOR",
     "RELATIONS_FILENAME",
     "RELATION_COLUMNS",
     "RELATION_SOURCES",
+    "RELATION_SPILL_SCHEMA",
     "SYMMETRIC",
     "Relations",
     "build_relations",
@@ -44,6 +48,10 @@ __all__ = [
     "entry_relations",
     "merge",
     "merge_relation_buckets",
+    "record_batch_analyses",
+    "record_batch_details",
+    "record_batch_formations",
+    "record_batch_links",
     "record_batch_relations",
     "rows",
     "spill",
