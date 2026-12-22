@@ -23,11 +23,25 @@ from polmorfex.pipeline.word_relations.functions import (
     rich_records,
     split_abbreviations,
 )
+from polmorfex.pipeline.word_relations.named_tuples import (
+    CollectedInflections,
+    FilteredInflections,
+    LoadedDerivations,
+    MorphyNetDerivations,
+    SplitAbbreviations,
+    UnifiedScanResult,
+)
 
 __all__ = [
     "WORKER_STATE",
+    "CollectedInflections",
+    "FilteredInflections",
+    "LoadedDerivations",
+    "MorphyNetDerivations",
     "PairAccumulator",
     "RunSummary",
+    "SplitAbbreviations",
+    "UnifiedScanResult",
     "WordRelationsOptions",
     "WordRelationsResult",
     "build_word_relations",

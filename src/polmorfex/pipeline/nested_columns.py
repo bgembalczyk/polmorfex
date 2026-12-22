@@ -14,14 +14,10 @@ from typing import (
 
 import pyarrow as pa
 
+from polmorfex.pipeline.types import SCALARS
+
 if TYPE_CHECKING:
     from collections.abc import Callable
-
-SCALARS: dict[type, pa.DataType] = {
-    str: pa.string(),
-    int: pa.int64(),
-    bool: pa.bool_(),
-}
 
 
 def is_record(kind: object) -> bool:

@@ -1,5 +1,7 @@
 """Constants of the pipeline stages."""
 
+import re
+
 from polmorfex.core.paths import (
     DERIV_SEGMENTATION_FILES,
 )
@@ -42,6 +44,9 @@ PREFIX_TABLE, SUFFIX_TABLE, PREFIX_SUFFIX_TABLE = DERIV_SEGMENTATION_FILES
 
 COMPOUND_COLUMNS = ["word", "before", "chain", "after", "stems"]
 
+# The number of buckets of the spill files of Stages 01 and 02.
+BUCKETS = 64
+
 # Separator between a table row and its public-source info in the
 # temporary spill files of Stages 01 and 02.
 PART_SEPARATOR = "\x1e"
@@ -71,3 +76,43 @@ PARTITIONS = {"korba": "layer"}
 TOKEN_ROWS_SUMMARY_KEY = "token_rows"  # noqa: S105
 TOKEN_RECORD_COLUMN = "sentence"  # noqa: S105
 TOKEN_INDEX_COLUMN = "token_index"  # noqa: S105
+
+# The words that put a record in the public samples, by source, in
+# sample_words.py. The names are prefixed to keep them apart from the
+# similarly named constants of other stages (e.g. ccpl_table).
+
+# The columns that name the words of a record, by source.
+SAMPLE_FIELDS: dict[str, tuple[str, ...]] = {
+    "it_english_borrowings": ("english", "polonized", "polish_equivalent"),
+    "kaikki_enwiktionary": ("word",),
+    "kaikki_plwiktionary": ("word",),
+    "klauze_dog_names": ("derivative", "gloss"),
+    "morphynet": ("source_word", "target_word"),
+    "obserwatorium_uw": ("headword",),
+    "ojikm_slownik": ("headword",),
+    "plwordnet": ("written_form",),
+    "polimorf": ("form",),
+    "polish_wfn": ("word",),
+    "sgjp": ("form",),
+    "slangu_pl": ("headword",),
+    "unisegments_metamorphosis": ("form",),
+    "wiktionary_prefixes": ("prefix", "variants", "examples"),
+    "wiktionary_suffixes": ("suffix", "variants", "examples"),
+    "zabawa_english_loans": ("loan", "english_model"),
+}
+# The columns with several words, which are separated by ``/,;``.
+SAMPLE_LISTED_FIELDS = frozenset(
+    {
+        "english",
+        "english_model",
+        "examples",
+        "loan",
+        "polish_equivalent",
+        "polonized",
+        "variants",
+    }
+)
+# Sources whose rows of Stage 00b are tokens, and the column of a token.
+SAMPLE_TOKEN_COLUMNS = {"ccpl": "orth", "nkjp1m": "tokens"}
+# The separator of the words listed in one cell.
+SAMPLE_SEPARATORS = re.compile(r"[/,;]")

@@ -73,7 +73,6 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
 
     from polmorfex.core.types import Inflection, Pair
-    from polmorfex.pipeline.relations import Relations
     from polmorfex.pipeline.types import (
         ArrowList,
         BatchReader,
@@ -84,6 +83,11 @@ if TYPE_CHECKING:
     )
     from polmorfex.readers import Entry, EntryReader, RichRecord
 from polmorfex.pipeline.word_relations.constants import (
+    AFFIX_SOURCE_IDS,
+    INFLECTION_FLAGS,
+    INFLECTION_SPILL_SCHEMA,
+    RELATION_SCAN_COLUMNS,
+    STAGE02_SOURCES,
     WORKER_STATE,
 )
 from polmorfex.pipeline.word_relations.dataclasses import (
@@ -93,26 +97,13 @@ from polmorfex.pipeline.word_relations.dataclasses import (
     WordRelationsOptions,
     WordRelationsResult,
 )
-
-INFLECTION_FLAGS = {source.source_id: source for source in INFLECTION_SOURCES}
-AFFIX_SOURCE_IDS = frozenset(source for source, _ in AFFIX_LISTS)
-STAGE02_SOURCES = frozenset(
-    (
-        *RELATION_SOURCES,
-        *INFLECTION_FLAGS,
-        "morphynet",
-        "polish_wfn",
-        *AFFIX_SOURCE_IDS,
-    )
-)
-RELATION_SCAN_COLUMNS = (
-    "form",
-    "lemma",
-    "pos",
-    "formation",
-    "links",
-    "analyses",
-    "relations",
+from polmorfex.pipeline.word_relations.named_tuples import (
+    CollectedInflections,
+    FilteredInflections,
+    LoadedDerivations,
+    MorphyNetDerivations,
+    SplitAbbreviations,
+    UnifiedScanResult,
 )
 
 
@@ -164,7 +155,7 @@ def parsed_wfn_links(readers: Iterable[EntryReader]) -> Iterator[Pair]:
 def load_morphynet_derivations(
     rows: Iterable[tuple[str, ...]],
     allowed: frozenset[str],
-) -> tuple[Derivations, dict[Pair, int]]:
+) -> MorphyNetDerivations:
     """Split MorphyNet rows into kept and rejected pairs."""
     kept: Derivations = {}
     rejected: dict[Pair, int] = {}
@@ -189,7 +180,7 @@ def load_morphynet_derivations(
                 kept[pair] = (mask | SourceFlag.MORPHYNET, metas)
         elif source_lemma != target_lemma:
             rejected[pair] = rejected.get(pair, 0) | SourceFlag.MORPHYNET
-    return kept, rejected
+    return MorphyNetDerivations(kept=kept, rejected=rejected)
 
 
 def merge_tag_strings(left: str, right: str) -> str:
@@ -205,12 +196,7 @@ def collect_inflections(
     opts: WordRelationsOptions,
     allowed: frozenset[str],
     workers: int,
-) -> tuple[
-    dict[Pair, int],
-    dict[Pair, int],
-    PairAnnotations,
-    dict[Pair, int],
-]:
+) -> CollectedInflections:
     """Collect the inflection pairs of all the sources."""
     inputs: list[tuple[SourceFlag, Callable[[], Iterator[RichRecord]]]]
     flags = {source.source_id: source for source in INFLECTION_SOURCES}
@@ -250,18 +236,18 @@ def collect_inflections(
             )
         for pair in rejected:
             rejected_pairs[pair] = rejected_pairs.get(pair, 0) | bit
-    return (
-        kept_pairs,
-        kept_meta,
-        PairAnnotations(kept_freq, kept_tags),
-        rejected_pairs,
+    return CollectedInflections(
+        kept=kept_pairs,
+        meta=kept_meta,
+        annotations=PairAnnotations(kept_freq, kept_tags),
+        rejected=rejected_pairs,
     )
 
 
 def split_abbreviations(
     kept: list[tuple[Pair, int]],
     infl_meta: dict[Pair, int],
-) -> tuple[dict[Pair, int], list[tuple[Pair, int]]]:
+) -> SplitAbbreviations:
     """Split ``kept`` pairs into regular and abbreviation-only ones."""
     non_abbrev: dict[Pair, int] = {}
     abbrevs: list[tuple[Pair, int]] = []
@@ -271,18 +257,14 @@ def split_abbreviations(
         else:
             non_abbrev[pair] = mask
     abbrevs.sort()
-    return non_abbrev, abbrevs
+    return SplitAbbreviations(regular=non_abbrev, abbreviations=abbrevs)
 
 
 def load_derivations(
     opts: WordRelationsOptions,
     allowed: frozenset[str],
     workers: int,
-) -> tuple[
-    Derivations,
-    dict[Pair, int],
-    list[tuple[Pair, str]],
-]:
+) -> LoadedDerivations:
     """Load the derivation pairs of MorphyNet and Polish WFN.
 
     Return the kept pairs, the rejected ones, and the WFN links that
@@ -308,9 +290,9 @@ def load_derivations(
     wfn_links = parsed_wfn_links(
         reader for source, reader in inputs if source == "polish_wfn"
     )
-    raw_deriv, rej_deriv = load_morphynet_derivations(morphynet_rows, allowed)
+    morphynet = load_morphynet_derivations(morphynet_rows, allowed)
     wfn_deferred = merge_polish_wfn(
-        raw_deriv,
+        morphynet.kept,
         opts.sources_dir,
         opts.downloads_dir,
         allowed,
@@ -318,14 +300,18 @@ def load_derivations(
         source_ids=source_ids,
         affixes=affixes,
     )
-    return raw_deriv, rej_deriv, wfn_deferred
+    return LoadedDerivations(
+        kept=morphynet.kept,
+        rejected=morphynet.rejected,
+        deferred_wfn_links=wfn_deferred,
+    )
 
 
 def filter_inflections(
     raw_infl: dict[Pair, int],
     infl_meta: dict[Pair, int],
     rejected: dict[Pair, int],
-) -> tuple[dict[Pair, int], list[RemovedRule[Pair]]]:
+) -> FilteredInflections:
     """Drop the pairs the standard filters and the rejections remove.
 
     Return the pairs that remain and the removed ones by rule.
@@ -343,15 +329,15 @@ def filter_inflections(
             sorted(rejected.items()),
         )
     )
-    clean_infl, abbrev_matches = split_abbreviations(kept, infl_meta)
+    split = split_abbreviations(kept, infl_meta)
     removed.append(
         RemovedRule(
             "abbreviation",
             "Exclude inflectional pairs whose POS tag is exclusively brev.",
-            abbrev_matches,
+            split.abbreviations,
         )
     )
-    return clean_infl, removed
+    return FilteredInflections(kept=split.regular, removed=removed)
 
 
 def partition_removed_rules(
@@ -439,18 +425,6 @@ def record_batch_derivations(
                 wfn_links.append((canonical_word(word), canonical_word(base)))
     elif source_id in AFFIX_SOURCE_IDS:
         affix_entries.extend(batch_entries(batch))
-
-
-INFLECTION_SPILL_SCHEMA = pa.schema(
-    [
-        pa.field("word", pa.string(), nullable=False),
-        pa.field("lemma", pa.string(), nullable=False),
-        pa.field("meta", pa.int64(), nullable=False),
-        pa.field("freq", pa.int64(), nullable=False),
-        pa.field("tag", pa.string(), nullable=False),
-        pa.field("is_rejected", pa.bool_(), nullable=False),
-    ]
-)
 
 
 def write_inflection_spill(
@@ -564,12 +538,7 @@ def scan_unified_chunk(
 
 def merge_inflection_chunks(
     paths: Iterable[Path],
-) -> tuple[
-    dict[Pair, int],
-    dict[Pair, int],
-    PairAnnotations,
-    dict[Pair, int],
-]:
+) -> CollectedInflections:
     """Merge spilled per-worker inflection payloads and unlink each."""
     kept_pairs: dict[Pair, int] = {}
     kept_meta: dict[Pair, int] = {}
@@ -604,11 +573,11 @@ def merge_inflection_chunks(
                     if prev is None
                     else merge_tag_strings(prev, tag_str)
                 )
-    return (
-        kept_pairs,
-        kept_meta,
-        PairAnnotations(kept_freq, kept_tags),
-        rejected_pairs,
+    return CollectedInflections(
+        kept=kept_pairs,
+        meta=kept_meta,
+        annotations=PairAnnotations(kept_freq, kept_tags),
+        rejected=rejected_pairs,
     )
 
 
@@ -635,15 +604,7 @@ def run_unified_scan(
     words: frozenset[str],
     allowed: frozenset[str],
     workers: int,
-) -> tuple[
-    Relations,
-    tuple[dict[Pair, int], dict[Pair, int], PairAnnotations, dict[Pair, int]],
-    tuple[
-        Derivations,
-        dict[Pair, int],
-        list[tuple[Pair, str]],
-    ],
-]:
+) -> UnifiedScanResult:
     """Scan Stage 00c once for all Stage 02 relation tables."""
     inputs = unified_stage02_inputs(opts, workers)
     public = public_source_ids(opts.sources_dir)
@@ -677,9 +638,9 @@ def run_unified_scan(
         entry for chunk in chunks for entry in chunk.affix_entries
     ]
     affixes = parsed_affixes(affix_entries)
-    raw_deriv, rej_deriv = load_morphynet_derivations(morphynet_rows, allowed)
+    morphynet = load_morphynet_derivations(morphynet_rows, allowed)
     wfn_deferred = merge_polish_wfn(
-        raw_deriv,
+        morphynet.kept,
         opts.sources_dir,
         opts.downloads_dir,
         allowed,
@@ -687,7 +648,15 @@ def run_unified_scan(
         source_ids=source_ids,
         affixes=affixes,
     )
-    return relations, inflections, (raw_deriv, rej_deriv, wfn_deferred)
+    return UnifiedScanResult(
+        relations=relations,
+        inflections=inflections,
+        derivations=LoadedDerivations(
+            kept=morphynet.kept,
+            rejected=morphynet.rejected,
+            deferred_wfn_links=wfn_deferred,
+        ),
+    )
 
 
 @atomic_stage(WordRelationsOptions)
@@ -702,15 +671,16 @@ def build_word_relations(
     words, lemma_masks = load_words_and_lemma_masks(words_path)
     allowed = frozenset(lemma_masks)
     summary_path = prepare_output_dir(opts.output_dir)
-    relations, inflections, derivations = run_unified_scan(
-        opts, words, allowed, count
+    scan = run_unified_scan(opts, words, allowed, count)
+    filtered = filter_inflections(
+        scan.inflections.kept,
+        scan.inflections.meta,
+        merge_rejected(scan.inflections.rejected, scan.derivations.rejected),
     )
-    raw_infl, infl_meta, annotations, rej_infl = inflections
-    raw_deriv, rej_deriv, wfn_deferred = derivations
-    clean_infl, removed = filter_inflections(
-        raw_infl, infl_meta, merge_rejected(rej_infl, rej_deriv)
+    part = PartitionedRelations.build(
+        filtered.kept, scan.derivations.kept, scan.inflections.meta
     )
-    part = PartitionedRelations.build(clean_infl, raw_deriv, infl_meta)
+    removed = filtered.removed
     removed.extend(part.removed_rules())
 
     public_sources = public_source_mask(opts.sources_dir)
@@ -722,27 +692,27 @@ def build_word_relations(
         sampling=TsvSampling(public_sources, opts.inflection_sample_modulus),
     )
     rule_summaries.append(
-        write_outside_log(opts.output_dir, relations.outside)
+        write_outside_log(opts.output_dir, scan.relations.outside)
     )
     written = WrittenRelationTables.write(
-        opts, part, annotations, public_sources
+        opts, part, scan.inflections.annotations, public_sources
     )
     wfn_summary = write_wfn_deferred(
-        opts.output_dir, wfn_deferred, public_sources
+        opts.output_dir, scan.derivations.deferred_wfn_links, public_sources
     )
     write_relations_summary(
         summary_path,
         (words_path, len(allowed)),
         written,
         rule_summaries,
-        (wfn_summary, relations),
+        (wfn_summary, scan.relations),
     )
     return WordRelationsResult.from_run(
         written,
         RunSummary.from_run(
             summary_path,
             removed_by_rule,
-            relations,
+            scan.relations,
             round(time.perf_counter() - t0, 2),
             count,
         ),

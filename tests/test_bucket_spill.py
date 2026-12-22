@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING
 import pytest
 
 from polmorfex.pipeline.bucket_spill import (
-    BUCKETS,
     bucket_of,
     gc_disabled,
     iter_bucket_payloads,
@@ -14,7 +13,7 @@ from polmorfex.pipeline.bucket_spill import (
     spill_name,
     write_bucket_payloads,
 )
-from polmorfex.pipeline.constants import PART_SEPARATOR
+from polmorfex.pipeline.constants import BUCKETS, PART_SEPARATOR
 
 if TYPE_CHECKING:
     from pathlib import Path
