@@ -13,9 +13,6 @@ from polmorfex.pipeline.morph_inventory.dataclasses import (
 )
 from polmorfex.pipeline.morph_inventory.functions import (
     build_morph_inventory,
-    iter_merged_word_records,
-    merge_word_streams,
-    stream_word_morphs,
     upstream_digests,
 )
 from polmorfex.pipeline.morph_inventory.loading import (
@@ -26,6 +23,11 @@ from polmorfex.pipeline.morph_inventory.loading import (
     load_deriv_meta,
     load_identity_meta,
     read_split_map,
+)
+from polmorfex.pipeline.morph_inventory.streaming import (
+    iter_merged_word_records,
+    merge_word_streams,
+    stream_word_morphs,
 )
 
 __all__ = [
