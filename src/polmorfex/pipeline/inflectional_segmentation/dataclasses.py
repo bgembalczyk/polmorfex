@@ -62,7 +62,7 @@ if TYPE_CHECKING:
 
     from polmorfex.core.types import Pair
     from polmorfex.pipeline.morph_stats import TypedSpan
-    from polmorfex.pipeline.types import VerbBuckets
+    from polmorfex.pipeline.types import MaskedPair, RichMeta, VerbBuckets
 
 
 @dataclass(slots=True)
@@ -187,19 +187,19 @@ class BuildCounters:
 class InflectionInputs:
     """Inputs loaded from Stage 02 for the segmentation."""
 
-    pairs: list[tuple[str, str, int]]
+    pairs: list[MaskedPair]
     tags_by_pair: dict[Pair, str]
-    proper_pairs: list[tuple[str, str, int]]
+    proper_pairs: list[MaskedPair]
     paradigms: dict[str, set[str]]
     proper_paradigms: dict[str, set[str]]
     active_words: set[str]
     identity_pos: dict[str, str]
     identity_sources: dict[tuple[str, ...], int]
-    citation_pairs: list[tuple[str, str, int]]
-    proper_citation_pairs: list[tuple[str, str, int]]
-    pair_meta: dict[Pair, tuple[int, str]] = field(default_factory=dict)
-    proper_pair_meta: dict[Pair, tuple[int, str]] = field(default_factory=dict)
-    identity_rich: dict[str, tuple[int, str]] = field(default_factory=dict)
+    citation_pairs: list[MaskedPair]
+    proper_citation_pairs: list[MaskedPair]
+    pair_meta: dict[Pair, RichMeta] = field(default_factory=dict)
+    proper_pair_meta: dict[Pair, RichMeta] = field(default_factory=dict)
+    identity_rich: dict[str, RichMeta] = field(default_factory=dict)
 
     @classmethod
     def load(
@@ -217,13 +217,16 @@ class InflectionInputs:
         )
 
         relations = opts.word_relations_dir
-        pairs, tags_by_pair, pair_meta = load_tagged_pairs_with_meta(
-            relations / INFLECTIONS_FILENAME
-        )
-        proper_pairs, _, proper_pair_meta = load_tagged_pairs_with_meta(
+        loaded = load_tagged_pairs_with_meta(relations / INFLECTIONS_FILENAME)
+        pairs = loaded.pairs
+        tags_by_pair = loaded.tags
+        pair_meta = loaded.meta
+        proper = load_tagged_pairs_with_meta(
             relations / PROPER_NAME_INFLECTIONS_FILENAME,
             include_tags=False,
         )
+        proper_pairs = proper.pairs
+        proper_pair_meta = proper.meta
 
         paradigms: defaultdict[str, set[str]] = defaultdict(set)
         active_words = load_active_deriv_words(relations)
@@ -235,17 +238,15 @@ class InflectionInputs:
             (w, lemma) for w, lemma, _ in proper_pairs
         )
 
-        identity_pos, identity_sources, identity_rich = load_identity_forms(
-            relations
-        )
+        identity = load_identity_forms(relations)
         citation_pairs = [
-            (word, word, identity_sources.get((word,), 0))
-            for word in sorted(identity_pos)
+            (word, word, identity.sources.get((word,), 0))
+            for word in sorted(identity.pos)
             if word in paradigms
         ]
         proper_citation_pairs = [
-            (word, word, identity_sources.get((word,), 0))
-            for word, pos in sorted(identity_pos.items())
+            (word, word, identity.sources.get((word,), 0))
+            for word, pos in sorted(identity.pos.items())
             if pos == "proper"
             and word in proper_paradigms
             and word not in paradigms
@@ -257,13 +258,13 @@ class InflectionInputs:
             paradigms=paradigms,
             proper_paradigms=proper_paradigms,
             active_words=active_words,
-            identity_pos=identity_pos,
-            identity_sources=identity_sources,
+            identity_pos=identity.pos,
+            identity_sources=identity.sources,
             citation_pairs=citation_pairs,
             proper_citation_pairs=proper_citation_pairs,
             pair_meta=pair_meta,
             proper_pair_meta=proper_pair_meta,
-            identity_rich=identity_rich,
+            identity_rich=identity.rich,
         )
 
     def upstream_summary(self, infl_path: Path) -> dict[str, object]:
@@ -410,8 +411,8 @@ class ProcessingContext:
     opts: InflectionalSegmentationOptions
     lemma_spans: dict[str, tuple[TypedSpan, ...]] = field(default_factory=dict)
     compounds: set[str] = field(default_factory=set)
-    pair_meta: dict[Pair, tuple[int, str]] = field(default_factory=dict)
-    identity_rich: dict[str, tuple[int, str]] = field(default_factory=dict)
+    pair_meta: dict[Pair, RichMeta] = field(default_factory=dict)
+    identity_rich: dict[str, RichMeta] = field(default_factory=dict)
     identity_pos: dict[str, str] = field(default_factory=dict)
 
     @classmethod

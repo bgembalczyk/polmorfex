@@ -150,7 +150,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-181 — nazwane typy wyników dla `load_identity_forms`, `load_tagged_pairs_with_meta` i `load_tagged_pairs`
 
-- [ ] Zastąpić złożone, nienazwane krotki zwracane przez `load_identity_forms`,
+- [x] Zastąpić złożone, nienazwane krotki zwracane przez `load_identity_forms`,
   `load_tagged_pairs_with_meta` i `load_tagged_pairs` w
   `src/polmorfex/pipeline/inflectional_segmentation/functions.py` czytelnymi
   nazwanymi typami (`NamedTuple` lub `@dataclass` oraz aliasami dla elementów).

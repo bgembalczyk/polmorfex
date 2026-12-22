@@ -57,6 +57,8 @@ if TYPE_CHECKING:
     from polmorfex.core.types import Pair
     from polmorfex.pipeline.types import (
         CompoundSplit,
+        MaskedPair,
+        RichMeta,
         SlotKey,
         VerbBuckets,
     )
@@ -77,6 +79,11 @@ from polmorfex.pipeline.inflectional_segmentation.dataclasses import (
     OutputTables,
     PairClassification,
     ProcessingContext,
+)
+from polmorfex.pipeline.inflectional_segmentation.named_tuples import (
+    IdentityForms,
+    TaggedPairs,
+    TaggedPairsWithMeta,
 )
 
 
@@ -103,17 +110,11 @@ def load_base_cuts(
     return dict(cuts_by_word)
 
 
-def load_identity_forms(
-    word_relations_dir: Path,
-) -> tuple[
-    dict[str, str],
-    dict[tuple[str, ...], int],
-    dict[str, tuple[int, str]],
-]:
+def load_identity_forms(word_relations_dir: Path) -> IdentityForms:
     """Load POS, source masks, and rich meta of identity forms once."""
     path = word_relations_dir / IDENTITY_FORMS_FILENAME
     if not path.is_file():
-        return {}, {}, {}
+        return IdentityForms({}, {}, {})
     header = read_tsv_header(path)
     header_set = set(header)
     has_rich = {"nkjp1m_freq", "tags"} <= header_set
@@ -128,7 +129,7 @@ def load_identity_forms(
     )
     identity_pos: dict[str, str] = {}
     identity_sources: dict[tuple[str, ...], int] = {}
-    identity_rich: dict[str, tuple[int, str]] = {}
+    identity_rich: dict[str, RichMeta] = {}
     rich_offset = len(rich_cols)
     csv_end = rich_offset + len(csv_cols)
     for word, pos, *values in read_columns(path, columns):
@@ -150,7 +151,7 @@ def load_identity_forms(
                 if value == "1":
                     mask |= bit
             identity_sources[key] = mask
-    return identity_pos, identity_sources, identity_rich
+    return IdentityForms(identity_pos, identity_sources, identity_rich)
 
 
 def load_identity_pos(word_relations_dir: Path) -> dict[str, str]:
@@ -178,14 +179,10 @@ def load_tagged_pairs_with_meta(
     path: Path,
     *,
     include_tags: bool = True,
-) -> tuple[
-    list[tuple[str, str, int]],
-    dict[Pair, str],
-    dict[Pair, tuple[int, str]],
-]:
+) -> TaggedPairsWithMeta:
     """Load inflection pairs with sources, tags, and frequency meta."""
     if not path.is_file():
-        return [], {}, {}
+        return TaggedPairsWithMeta([], {}, {})
     header = read_tsv_header(path)
     header_set = set(header)
     sources = tuple(
@@ -200,9 +197,9 @@ def load_tagged_pairs_with_meta(
     if has_freq:
         extra.append("nkjp1m_freq")
     columns = ("word", "base_lemma", *extra, *flags)
-    pairs: list[tuple[str, str, int]] = []
+    pairs: list[MaskedPair] = []
     tags_by_pair: dict[Pair, str] = {}
-    pair_meta: dict[Pair, tuple[int, str]] = {}
+    pair_meta: dict[Pair, RichMeta] = {}
     flag_offset = len(extra)
     for word, lemma, *tail in read_columns(path, columns):
         mask = mask_from_flags(tail[flag_offset:], sources)
@@ -215,19 +212,17 @@ def load_tagged_pairs_with_meta(
             tags_by_pair[word, lemma] = tag
         if freq or tag:
             pair_meta[word, lemma] = (freq, tag)
-    return pairs, tags_by_pair, pair_meta
+    return TaggedPairsWithMeta(pairs, tags_by_pair, pair_meta)
 
 
 def load_tagged_pairs(
     path: Path,
     *,
     include_tags: bool = True,
-) -> tuple[list[tuple[str, str, int]], dict[Pair, str]]:
+) -> TaggedPairs:
     """Load inflection pairs with their sources and optional tags."""
-    pairs, tags_by_pair, _ = load_tagged_pairs_with_meta(
-        path, include_tags=include_tags
-    )
-    return pairs, tags_by_pair
+    loaded = load_tagged_pairs_with_meta(path, include_tags=include_tags)
+    return TaggedPairs(loaded.pairs, loaded.tags)
 
 
 def collect_verb_buckets(

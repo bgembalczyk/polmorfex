@@ -29,6 +29,12 @@ type SlotKey = tuple[str, str, str, str]
 
 type VerbBuckets = dict[str, dict[SlotKey, set[str]]]
 
+# An inflection pair: word, lemma, and source mask.
+type MaskedPair = tuple[str, str, int]
+
+# Corpus evidence for a form or pair: frequency and tags.
+type RichMeta = tuple[int, str]
+
 
 # Manual segmentation types
 # A word to its morphs, the analysis that gave them, and whether a
