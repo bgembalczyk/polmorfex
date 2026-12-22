@@ -1,19 +1,6 @@
 """Build inflection, derivation, and ambiguous word-relation tables."""
 
-from polmorfex.pipeline.word_relations.constants import (
-    DEFAULT_AMBIGUOUS_MODULUS,
-    DEFAULT_ARCHAIC_MODULUS,
-    DEFAULT_DERIVATION_MODULUS,
-    DEFAULT_DIALECT_MODULUS,
-    DEFAULT_IDENTITY_MODULUS,
-    DEFAULT_INFLECTION_MODULUS,
-    DEFAULT_MULTI_LEMMA_MODULUS,
-    DEFAULT_POLIMORF_CONFLICT_MODULUS,
-    DEFAULT_PROPER_NAME_MODULUS,
-    DEFAULT_RARE_MODULUS,
-    DEFAULT_RELATION_MODULUS,
-    WORKER_STATE,
-)
+from polmorfex.pipeline.word_relations.constants import WORKER_STATE
 from polmorfex.pipeline.word_relations.dataclasses import (
     PairAccumulator,
     RunSummary,
@@ -38,17 +25,6 @@ from polmorfex.pipeline.word_relations.functions import (
 )
 
 __all__ = [
-    "DEFAULT_AMBIGUOUS_MODULUS",
-    "DEFAULT_ARCHAIC_MODULUS",
-    "DEFAULT_DERIVATION_MODULUS",
-    "DEFAULT_DIALECT_MODULUS",
-    "DEFAULT_IDENTITY_MODULUS",
-    "DEFAULT_INFLECTION_MODULUS",
-    "DEFAULT_MULTI_LEMMA_MODULUS",
-    "DEFAULT_POLIMORF_CONFLICT_MODULUS",
-    "DEFAULT_PROPER_NAME_MODULUS",
-    "DEFAULT_RARE_MODULUS",
-    "DEFAULT_RELATION_MODULUS",
     "WORKER_STATE",
     "PairAccumulator",
     "RunSummary",

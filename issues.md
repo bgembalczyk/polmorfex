@@ -292,7 +292,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-184 — usunięcie zbędnych aliasów `DEFAULT_*_MODULUS = SAMPLE_MODULUS`
 
-- [ ] Usunąć zbędne stałe-aliasy równe `SAMPLE_MODULUS` (m.in.
+- [x] Usunąć zbędne stałe-aliasy równe `SAMPLE_MODULUS` (m.in.
   `DEFAULT_SEGMENTATION_MODULUS`, `DEFAULT_PROPAGATED_MODULUS`,
   `DEFAULT_ADVERB_MODULUS`, `DEFAULT_UNINFLECTED_MODULUS`,
   `DEFAULT_ALTERNATION_MODULUS`, `DEFAULT_NON_ALPHA_MODULUS` oraz analogiczne

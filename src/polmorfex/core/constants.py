@@ -26,7 +26,6 @@ MAX_SAMPLE_BYTES = 300_000
 # the word lists of Stages 01 and 02, ten million rows each) still fit
 # in ``MAX_SAMPLE_ROWS`` rows without thinning.
 SAMPLE_MODULUS = 16384
-DEFAULT_SAMPLE_MODULUS = SAMPLE_MODULUS
 
 # Relation types that read the same from either word. The pipeline
 # stores such a relation once, in sorted word order, and the readers

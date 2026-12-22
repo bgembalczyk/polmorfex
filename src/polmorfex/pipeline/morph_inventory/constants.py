@@ -2,16 +2,8 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.core.constants import SAMPLE_MODULUS
-
 if TYPE_CHECKING:
     from polmorfex.pipeline.types import IdentityMeta, InflMeta
-
-DEFAULT_WORD_SAMPLE_MODULUS = SAMPLE_MODULUS
-
-
-DEFAULT_STEM_SAMPLE_MODULUS = SAMPLE_MODULUS
-
 
 # Number of examples ``StreamAudit`` keeps for each kind.
 EXAMPLE_LIMIT = 3

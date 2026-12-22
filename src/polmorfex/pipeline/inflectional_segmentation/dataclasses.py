@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Literal
 
-from polmorfex.core.constants import EMPTY_CELL
+from polmorfex.core.constants import EMPTY_CELL, SAMPLE_MODULUS
 from polmorfex.core.io import (
     SampledTsvWriter,
     TsvSampling,
@@ -36,15 +36,9 @@ from polmorfex.core.source_flags import format_sources
 from polmorfex.pipeline.inflectional_segmentation.constants import (
     ADV_COLUMNS,
     ALT_COLUMNS,
-    DEFAULT_ADVERB_MODULUS,
-    DEFAULT_ALTERNATION_MODULUS,
     DEFAULT_MIN_ADVERB_STEM_LENGTH,
     DEFAULT_MIN_PREFIX_LEMMAS,
     DEFAULT_MIN_STEM_LENGTH,
-    DEFAULT_NON_ALPHA_MODULUS,
-    DEFAULT_PROPAGATED_MODULUS,
-    DEFAULT_SEGMENTATION_MODULUS,
-    DEFAULT_UNINFLECTED_MODULUS,
     INFL_COLUMNS,
     NON_ALPHA_COLUMNS,
     PROP_COLUMNS,
@@ -862,13 +856,13 @@ class InflectionalSegmentationOptions:
     min_clitic_lemmas: int = DEFAULT_MIN_PREFIX_LEMMAS
     min_stem_length: int = DEFAULT_MIN_STEM_LENGTH
     min_adverb_stem_length: int = DEFAULT_MIN_ADVERB_STEM_LENGTH
-    segmentation_sample_modulus: int = DEFAULT_SEGMENTATION_MODULUS
-    proper_sample_modulus: int = DEFAULT_SEGMENTATION_MODULUS
-    propagated_sample_modulus: int = DEFAULT_PROPAGATED_MODULUS
-    adverb_sample_modulus: int = DEFAULT_ADVERB_MODULUS
-    uninflected_sample_modulus: int = DEFAULT_UNINFLECTED_MODULUS
-    alternation_sample_modulus: int = DEFAULT_ALTERNATION_MODULUS
-    non_alpha_sample_modulus: int = DEFAULT_NON_ALPHA_MODULUS
+    segmentation_sample_modulus: int = SAMPLE_MODULUS
+    proper_sample_modulus: int = SAMPLE_MODULUS
+    propagated_sample_modulus: int = SAMPLE_MODULUS
+    adverb_sample_modulus: int = SAMPLE_MODULUS
+    uninflected_sample_modulus: int = SAMPLE_MODULUS
+    alternation_sample_modulus: int = SAMPLE_MODULUS
+    non_alpha_sample_modulus: int = SAMPLE_MODULUS
 
 
 @dataclass(frozen=True, slots=True)

@@ -4,6 +4,7 @@ from contextlib import ExitStack
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.filters import WORD_LIST_FILTERS
 from polmorfex.core.io import SampledTsvWriter, sample_path_of
 from polmorfex.core.paths import (
@@ -14,7 +15,6 @@ from polmorfex.core.paths import (
     WORDS_DIRNAME,
 )
 from polmorfex.core.sampling import in_canary_sample
-from polmorfex.pipeline.words.constants import DEFAULT_WORD_LIST_MODULUS
 
 if TYPE_CHECKING:
     from collections import Counter
@@ -31,7 +31,7 @@ class WordsOptions:
     sources_dir: Path = DEFAULT_SOURCES_DIR
     downloads_dir: Path = DEFAULT_DOWNLOADS_DIR
     output_dir: Path = DEFAULT_WORDS_DIR
-    sample_modulus: int = DEFAULT_WORD_LIST_MODULUS
+    sample_modulus: int = SAMPLE_MODULUS
     workers: int | None = None
     parsed_sources_dir: Path = DEFAULT_PARSED_SOURCES_DIR
 

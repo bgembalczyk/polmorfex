@@ -1,8 +1,6 @@
 """Unified word-to-morph decompositions and morph inventories."""
 
 from polmorfex.pipeline.morph_inventory.constants import (
-    DEFAULT_STEM_SAMPLE_MODULUS,
-    DEFAULT_WORD_SAMPLE_MODULUS,
     EMPTY_ID,
     EMPTY_INFL,
     WORD_MORPHS_COLUMNS,
@@ -29,8 +27,6 @@ from polmorfex.pipeline.morph_inventory.functions import (
 )
 
 __all__ = [
-    "DEFAULT_STEM_SAMPLE_MODULUS",
-    "DEFAULT_WORD_SAMPLE_MODULUS",
     "EMPTY_ID",
     "EMPTY_INFL",
     "WORD_MORPHS_COLUMNS",

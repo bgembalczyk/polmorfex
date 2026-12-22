@@ -3,7 +3,7 @@
 from contextlib import ExitStack
 from typing import TYPE_CHECKING
 
-from polmorfex.core.constants import DEFAULT_SAMPLE_MODULUS, EMPTY_CELL
+from polmorfex.core.constants import EMPTY_CELL, SAMPLE_MODULUS
 from polmorfex.core.io import (
     SampledTsvWriter,
     TsvSampling,
@@ -90,7 +90,7 @@ class MorphTableWriter:
         columns: Sequence[str],
         rows: Iterable[str],
         stats: Mapping[str, BaseMorphStats],
-        modulus: int = DEFAULT_SAMPLE_MODULUS,
+        modulus: int = SAMPLE_MODULUS,
     ) -> dict[str, object]:
         with ExitStack() as stack:
             table = SampledTsvWriter(

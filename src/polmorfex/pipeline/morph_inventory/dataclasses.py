@@ -4,7 +4,7 @@ from collections import Counter, deque
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from polmorfex.core.constants import EMPTY_CELL
+from polmorfex.core.constants import EMPTY_CELL, SAMPLE_MODULUS
 from polmorfex.core.io import (
     read_columns,
     read_tsv_header,
@@ -41,8 +41,6 @@ from polmorfex.pipeline.constants import (
     ANALYSIS_SUFFIX,
 )
 from polmorfex.pipeline.morph_inventory.constants import (
-    DEFAULT_STEM_SAMPLE_MODULUS,
-    DEFAULT_WORD_SAMPLE_MODULUS,
     EMPTY_ID,
     EMPTY_INFL,
     EXAMPLE_LIMIT,
@@ -166,8 +164,8 @@ class MorphInventoryOptions:
     sources_dir: Path = DEFAULT_SOURCES_DIR
     # Stage 00c, where the manual boundaries are; ``None`` skips them.
     parsed_sources_dir: Path | None = None
-    word_sample_modulus: int = DEFAULT_WORD_SAMPLE_MODULUS
-    stem_sample_modulus: int = DEFAULT_STEM_SAMPLE_MODULUS
+    word_sample_modulus: int = SAMPLE_MODULUS
+    stem_sample_modulus: int = SAMPLE_MODULUS
 
 
 @dataclass(frozen=True, slots=True)
