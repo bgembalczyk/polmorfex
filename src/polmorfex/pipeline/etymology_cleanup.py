@@ -21,7 +21,7 @@ from html.parser import HTMLParser
 from itertools import groupby
 from typing import TYPE_CHECKING, Any, cast, override
 
-from polmorfex.core.io import read_tsv_batches_arrow
+from polmorfex.core.io import read_tsv_batches_arrow, read_tsv_header
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 from polmorfex.pipeline.singleton_lists import json_text
 
@@ -30,6 +30,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 ETYMOLOGY_NODES_KEY = "etymology_nodes_file"
+ETYMOLOGY_LINKS_KEY = "etymology_links_file"
 UNPARSABLE_ETYMOLOGY_REASON = "unparsable_etymology_arg"
 ETYMOLOGY_CLEANUP_SOURCES = frozenset({"kaikki_enwiktionary"})
 ETYMON_TEMPLATES = frozenset({"ety", "etymon"})
@@ -62,6 +63,20 @@ ETYMOLOGY_NODE_JSON_COLUMNS: tuple[str, ...] = (
     "alt",
     "gloss",
 )
+ETYMOLOGY_LINK_COLUMNS: tuple[str, ...] = (
+    "record_row",
+    "link_index",
+    "display",
+    "target_page",
+    "anchor",
+)
+ETYMOLOGY_LINK_JSON_COLUMNS: tuple[str, ...] = (
+    "display",
+    "target_page",
+    "anchor",
+)
+_MERGE_ARG2 = 2
+_MERGE_ARG3 = 3
 
 _LANG_PREFIX_RE = re.compile(r"^([A-Za-z][A-Za-z0-9-]*):(.+)$")
 _HTML_TAG_RE = re.compile(r"</?[A-Za-z][A-Za-z0-9]*(?:\s+[^>]*)?>")
@@ -435,11 +450,108 @@ def _dedup_cleaned_templates(
             )
     reindexed: list[EtymologyNode] = []
     for new_idx, old_idx in enumerate(kept_indices):
-        reindexed.extend(
+        tmpl_nodes = [
             replace(node, template_index=new_idx)
             for node in nodes_by_tmpl[old_idx]
-        )
+        ]
+        reindexed.extend(_merge_arg2_relation_into_arg3(tmpl_nodes))
     return updated, tuple(reindexed)
+
+
+def _merge_arg2_relation_into_arg3(
+    nodes: list[EtymologyNode],
+) -> list[EtymologyNode]:
+    """Fold a pure ``:relation`` arg-2 root into the arg-3 root node."""
+    arg2_roots = [
+        n
+        for n in nodes
+        if n.arg_index == _MERGE_ARG2 and n.parent_node_id is None
+    ]
+    arg3_roots = [
+        n
+        for n in nodes
+        if n.arg_index == _MERGE_ARG3 and n.parent_node_id is None
+    ]
+    if len(arg2_roots) != 1 or len(arg3_roots) != 1:
+        return nodes
+    rel_node = arg2_roots[0]
+    has_arg2_child = any(
+        n.arg_index == _MERGE_ARG2 and n.parent_node_id == rel_node.node_id
+        for n in nodes
+    )
+    if (
+        has_arg2_child
+        or not rel_node.relation
+        or rel_node.lang
+        or rel_node.term
+        or rel_node.sense_id
+        or rel_node.alt
+        or rel_node.gloss
+        or rel_node.uncertain
+    ):
+        return nodes
+    arg3_root = arg3_roots[0]
+    if arg3_root.relation:
+        return nodes
+    merged: list[EtymologyNode] = []
+    for node in nodes:
+        if node is rel_node:
+            continue
+        if node is arg3_root:
+            merged.append(replace(node, relation=rel_node.relation))
+        else:
+            merged.append(node)
+    return merged
+
+
+def strip_ety_template_args(row: Mapping[str, str]) -> dict[str, str]:
+    """Null out ``ety``/``etymon`` args.{2,3} stored in nodes TSV."""
+    name_cell = row.get("etymology_templates.name", "")
+    if not name_cell:
+        return dict(row)
+    names = json.loads(name_cell)
+    if not isinstance(names, list):
+        return dict(row)
+    ety_indices = {
+        idx for idx, name in enumerate(names) if name in ETYMON_TEMPLATES
+    }
+    if not ety_indices:
+        return dict(row)
+    updated = dict(row)
+    for col in ("etymology_templates.args.2", "etymology_templates.args.3"):
+        cell = updated.get(col, "")
+        if not cell:
+            continue
+        items = json.loads(cell)
+        if not isinstance(items, list):
+            continue
+        for idx in ety_indices:
+            if idx < len(items):
+                items[idx] = None
+        updated[col] = (
+            "" if all(item is None for item in items) else json_text(items)
+        )
+    return updated
+
+
+def strip_tsv_column(path: Path, column_name: str) -> None:
+    """Rewrite TSV ``path`` dropping ``column_name`` if present."""
+    if not path.is_file():
+        return
+    with path.open(encoding="utf-8") as handle:
+        lines = handle.readlines()
+    if not lines:
+        return
+    header = lines[0].rstrip("\n").split("\t")
+    if column_name not in header:
+        return
+    drop_idx = header.index(column_name)
+    out_lines: list[str] = []
+    for line in lines:
+        parts = line.rstrip("\n").split("\t")
+        del parts[drop_idx]
+        out_lines.append("\t".join(parts) + "\n")
+    path.write_text("".join(out_lines), encoding="utf-8")
 
 
 def _clean_single_template(
@@ -542,6 +654,26 @@ def _render_etymology_node(
     return head + "".join(modifiers)
 
 
+def _set_template_arg(
+    cells: dict[str, str],
+    arg_num: int,
+    template_idx: int,
+    value: str,
+) -> None:
+    """Set ``etymology_templates.args.<arg_num>[template_idx]``."""
+    column = f"etymology_templates.args.{arg_num}"
+    cell = cells.get(column, "")
+    if cell:
+        values = cast("list[object]", json.loads(cell))
+    else:
+        names = cast(
+            "list[object]", json.loads(cells["etymology_templates.name"])
+        )
+        values = [None] * len(names)
+    values[template_idx] = value
+    cells[column] = json_text(values)
+
+
 class EtymologyNodeMerger:
     """Restore structured etymology modifiers for downstream readers."""
 
@@ -553,9 +685,9 @@ class EtymologyNodeMerger:
         node_path = resolve_dictionary_path(
             path, str(summary["path"]), str(meta["path"])
         )
-        for batch in read_tsv_batches_arrow(
-            node_path, list(ETYMOLOGY_NODE_COLUMNS)
-        ):
+        default_tmpl_idx = str(meta.get("default_template_index", 0))
+        header = read_tsv_header(node_path)
+        for batch in read_tsv_batches_arrow(node_path, header):
             for raw in cast("list[dict[str, str]]", batch.to_pylist()):
                 row = {
                     key: json.loads(value)
@@ -563,6 +695,7 @@ class EtymologyNodeMerger:
                     else value
                     for key, value in raw.items()
                 }
+                row.setdefault("template_index", default_tmpl_idx)
                 self._rows.setdefault(int(row["record_row"]), []).append(row)
 
     @property
@@ -578,6 +711,7 @@ class EtymologyNodeMerger:
         ):
             parents: dict[str, list[dict[str, str]]] = {}
             root = ""
+            root_node: dict[str, str] | None = None
             for node in reversed(list(group)):
                 children = list(reversed(parents.get(node["node_id"], [])))
                 rendered = _render_etymology_node(node, children)
@@ -587,7 +721,107 @@ class EtymologyNodeMerger:
                     )
                 else:
                     root = rendered
-            column = f"etymology_templates.args.{arg}"
-            values = json.loads(cells[column])
-            values[int(template)] = root
-            cells[column] = json_text(values)
+                    root_node = node
+            tmpl_idx = int(template)
+            arg_num = int(arg)
+            if (
+                arg_num == _MERGE_ARG3
+                and root_node is not None
+                and root_node["relation"]
+                and (root_node["lang"] or root_node["term"])
+            ):
+                _set_template_arg(
+                    cells, _MERGE_ARG2, tmpl_idx, f":{root_node['relation']}"
+                )
+            _set_template_arg(cells, arg_num, tmpl_idx, root)
+
+
+@dataclass(frozen=True, slots=True)
+class EtymologyLinkRow:
+    """One relational row extracted from ``etymology_links``."""
+
+    link_index: int
+    display: str
+    target_page: str
+    anchor: str
+
+    def to_cells(self, record_row: int) -> tuple[str, ...]:
+        """Format this link entry as a TSV row tuple."""
+        return (
+            str(record_row),
+            str(self.link_index),
+            json_text(self.display),
+            json_text(self.target_page) if self.target_page else "",
+            json_text(self.anchor) if self.anchor else "",
+        )
+
+
+def extract_etymology_links(cell: str) -> tuple[EtymologyLinkRow, ...]:
+    """Parse JSON ``etymology_links`` cell into relational rows."""
+    if not cell or cell == "[]":
+        return ()
+    items = json.loads(cell)
+    if not isinstance(items, list):
+        msg = f"Expected JSON list for etymology_links, got {cell!r}"
+        raise TypeError(msg)
+    rows: list[EtymologyLinkRow] = []
+    for idx, item in enumerate(items):
+        if (
+            not isinstance(item, list)
+            or len(item) != _MERGE_ARG2
+            or not all(isinstance(x, str) for x in item)
+        ):
+            msg = f"Unexpected etymology_links item: {item!r}"
+            raise ValueError(msg)
+        display, target = item
+        page, sep, anchor = target.partition("#")
+        target_page = "" if (display and page == display) else page
+        rows.append(
+            EtymologyLinkRow(
+                link_index=idx,
+                display=display,
+                target_page=target_page,
+                anchor=anchor if sep else "",
+            )
+        )
+    return tuple(rows)
+
+
+class EtymologyLinkMerger:
+    """Restore ``etymology_links`` from ``etymology_links.tsv``."""
+
+    def __init__(self, path: Path, summary: Mapping[str, Any]) -> None:
+        """Load relational etymology links keyed by ``record_row``."""
+        self._rows: dict[int, list[list[str]]] = {}
+        if not (meta := summary.get(ETYMOLOGY_LINKS_KEY)):
+            return
+        links_path = resolve_dictionary_path(
+            path, str(summary["path"]), str(meta["path"])
+        )
+        for batch in read_tsv_batches_arrow(
+            links_path, list(ETYMOLOGY_LINK_COLUMNS)
+        ):
+            row_nums = cast(
+                "list[str]", batch.column("record_row").to_pylist()
+            )
+            displays = cast("list[str]", batch.column("display").to_pylist())
+            pages = cast("list[str]", batch.column("target_page").to_pylist())
+            anchors = cast("list[str]", batch.column("anchor").to_pylist())
+            for r_s, d_s, p_s, a_s in zip(
+                row_nums, displays, pages, anchors, strict=True
+            ):
+                display = str(json.loads(d_s))
+                page = str(json.loads(p_s)) if p_s else display
+                anchor = str(json.loads(a_s)) if a_s else ""
+                target = f"{page}#{anchor}" if anchor else page
+                self._rows.setdefault(int(r_s), []).append([display, target])
+
+    @property
+    def active(self) -> bool:
+        """Return whether relational etymology links are attached."""
+        return bool(self._rows)
+
+    def merge_into(self, position: int, cells: dict[str, str]) -> None:
+        """Restore ``etymology_links`` JSON cell at 1-based row."""
+        links = self._rows.get(position)
+        cells["etymology_links"] = json_text(links) if links else ""

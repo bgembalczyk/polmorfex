@@ -23,12 +23,18 @@ from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import public_source_ids, require_supported
 from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_CLEANUP_SOURCES,
+    ETYMOLOGY_LINK_COLUMNS,
+    ETYMOLOGY_LINK_JSON_COLUMNS,
+    ETYMOLOGY_LINKS_KEY,
     ETYMOLOGY_NODE_COLUMNS,
     ETYMOLOGY_NODE_JSON_COLUMNS,
     ETYMOLOGY_NODES_KEY,
     UNPARSABLE_ETYMOLOGY_REASON,
     EtymologyNode,
     clean_etymology_row,
+    extract_etymology_links,
+    strip_ety_template_args,
+    strip_tsv_column,
 )
 from polmorfex.pipeline.form_cleanup import (
     COMPANION_TABLES_KEY,
@@ -400,11 +406,30 @@ def etymology_nodes_summary(
     root: Path,
     writer: SampledTsvWriter,
     affected_rows: int,
+    *,
+    drop_template_index: bool = False,
 ) -> dict[str, Any]:
     """Return the summary dictionary of ``etymology_nodes.tsv``."""
     entry = writer.summary(root)
-    entry["columns"] = list(ETYMOLOGY_NODE_COLUMNS)
+    cols = list(ETYMOLOGY_NODE_COLUMNS)
+    if drop_template_index:
+        cols.remove("template_index")
+        entry["default_template_index"] = 0
+    entry["columns"] = cols
     entry["json_columns"] = list(ETYMOLOGY_NODE_JSON_COLUMNS)
+    entry["affected_rows"] = affected_rows
+    return entry
+
+
+def etymology_links_summary(
+    root: Path,
+    writer: SampledTsvWriter,
+    affected_rows: int,
+) -> dict[str, Any]:
+    """Return the summary dictionary of ``etymology_links.tsv``."""
+    entry = writer.summary(root)
+    entry["columns"] = list(ETYMOLOGY_LINK_COLUMNS)
+    entry["json_columns"] = list(ETYMOLOGY_LINK_JSON_COLUMNS)
     entry["affected_rows"] = affected_rows
     return entry
 
@@ -483,6 +508,10 @@ class TableWriters:
     tmpl_filtered_affected: dict[tuple[str, str], int]
     etymology_nodes: dict[str, SampledTsvWriter]
     etymology_nodes_rows: dict[str, int]
+    etymology_nodes_paths: dict[str, Path]
+    etymology_nodes_multi_tmpl: dict[str, bool]
+    etymology_links: dict[str, SampledTsvWriter]
+    etymology_links_rows: dict[str, int]
     seen_rows: dict[str, set[tuple[str, ...]]]
     dropped_dup_rows: dict[str, int]
     companion_writers: dict[tuple[str, str], SampledTsvWriter]
@@ -615,12 +644,15 @@ class TableWriters:
                 ordered.extend(c for c in cols if c not in ordered_set)
                 return ordered
             return cols
+        dropped: list[str] = []
         if self.forms_source_rule and (
             self.forms_source_rule.source_column in self.active_columns
         ):
-            return drop_columns(
-                self.active_columns, (self.forms_source_rule.source_column,)
-            )
+            dropped.append(self.forms_source_rule.source_column)
+        if self.clean_etymology and "etymology_links" in self.active_columns:
+            dropped.append("etymology_links")
+        if dropped:
+            return drop_columns(self.active_columns, tuple(dropped))
         return self.active_columns
 
     def _omitted_for(self, part: str) -> tuple[str, ...]:
@@ -789,6 +821,12 @@ class TableWriters:
                 stack, active_part, active_target, processed, part_cols_set
             )
         self._clear_null_cells(processed, part_cols_set)
+        self._write_etymology_links(
+            stack,
+            (part, active_part, active_target),
+            (record_row, processed.get("etymology_links", "")),
+            sampling,
+        )
         self._write_companions(
             stack,
             (active_part, active_target),
@@ -820,7 +858,7 @@ class TableWriters:
                 self.dedup_removed.get(dkey, 0) + removed_dups
             )
             self.dedup_affected[dkey] = self.dedup_affected.get(dkey, 0) + 1
-        return updated
+        return strip_ety_template_args(updated)
 
     def _write_companions(
         self,
@@ -998,12 +1036,49 @@ class TableWriters:
             self.etymology_nodes[part] = open_writer(
                 stack, target, list(ETYMOLOGY_NODE_COLUMNS)
             )
+            self.etymology_nodes_paths[part] = target
         writer = self.etymology_nodes[part]
         self.etymology_nodes_rows[part] = (
             self.etymology_nodes_rows.get(part, 0) + 1
         )
         for node in nodes:
+            if node.template_index != 0:
+                self.etymology_nodes_multi_tmpl[part] = True
             values = node.to_cells(record_row)
+            writer.write_public(
+                values,
+                self._public_row(writer, values),
+                sampled=sampled,
+                key=key,
+            )
+
+    def _write_etymology_links(
+        self,
+        stack: ExitStack,
+        location: tuple[str, str, Path],
+        payload: tuple[int, str],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Stream extracted ``etymology_links`` to relational TSV."""
+        main_part, part, active_target = location
+        if not (self.clean_etymology and part == main_part):
+            return
+        record_row, cell = payload
+        link_rows = extract_etymology_links(cell)
+        if not link_rows:
+            return
+        sampled, key = sampling
+        if part not in self.etymology_links:
+            target = active_target.with_name(f"etymology_links{TSV_SUFFIX}")
+            self.etymology_links[part] = open_writer(
+                stack, target, list(ETYMOLOGY_LINK_COLUMNS)
+            )
+        writer = self.etymology_links[part]
+        self.etymology_links_rows[part] = (
+            self.etymology_links_rows.get(part, 0) + 1
+        )
+        for link in link_rows:
+            values = link.to_cells(record_row)
             writer.write_public(
                 values,
                 self._public_row(writer, values),
@@ -1038,6 +1113,8 @@ class TableWriters:
             col for _, cols in self._companions_for(part) for col in cols
         }
         available = part_cols | comp_cols
+        if self.clean_etymology and "etymology_links" in self.active_columns:
+            available.add("etymology_links")
         active_groups = {
             group: cols
             for group, cols in self.dedup_groups.items()
@@ -1363,6 +1440,13 @@ class TableWriters:
             if is_main and self.forms_source_rule
             else ()
         )
+        part_extracted_links = (
+            ("etymology_links",)
+            if is_main
+            and self.clean_etymology
+            and "etymology_links" in self.active_columns
+            else ()
+        )
         active_json = drop_columns(
             expand_labelled_columns(
                 expand_columns(self.json_columns, self.unwrapped_objs),
@@ -1376,6 +1460,7 @@ class TableWriters:
                 *companion_cols,
                 *part_derived_head,
                 *part_derived_src,
+                *part_extracted_links,
                 *part_dict_cols,
             ),
         )
@@ -1449,7 +1534,11 @@ class TableWriters:
                 self.root,
                 self.etymology_nodes[part],
                 self.etymology_nodes_rows[part],
+                drop_template_index=not self.etymology_nodes_multi_tmpl.get(
+                    part, False
+                ),
             )
+        self._apply_etymology_links_metadata(summary, part)
         if self.form_header_rule and (
             part in self.form_headers
             or self.form_headers_standard.get(part, 0) > 0
@@ -1466,6 +1555,27 @@ class TableWriters:
         self._apply_forms_source_metadata(summary, part)
         self._apply_head_metadata(summary, part)
         return summary
+
+    def _apply_etymology_links_metadata(
+        self, summary: dict[str, Any], part: str
+    ) -> None:
+        """Attach ``etymology_links.tsv`` summary metadata."""
+        if part in self.etymology_links:
+            summary[ETYMOLOGY_LINKS_KEY] = etymology_links_summary(
+                self.root,
+                self.etymology_links[part],
+                self.etymology_links_rows[part],
+            )
+
+    def finalize_etymology_nodes(self) -> None:
+        """Strip constant ``template_index`` after writers close."""
+        for part, node_path in self.etymology_nodes_paths.items():
+            if not self.etymology_nodes_multi_tmpl.get(part, False):
+                strip_tsv_column(node_path, "template_index")
+                strip_tsv_column(
+                    node_path.with_name(f"sample_{node_path.name}"),
+                    "template_index",
+                )
 
     def _apply_forms_source_metadata(
         self, summary: dict[str, Any], part: str
@@ -1608,6 +1718,8 @@ class TableWriters:
             col for _, cols in self._companions_for(part) for col in cols
         }
         part_all_cols = part_cols_set | part_comp_cols
+        if self.clean_etymology and "etymology_links" in self.active_columns:
+            part_all_cols.add("etymology_links")
         part_dedup = {
             group: {
                 "columns": list(cols),
@@ -1701,9 +1813,8 @@ def export_table(
     dictionary_specs = dictionary_columns_for(source, active_columns)
     split_ids = split_id_columns_for(source, active_columns)
     split = table_split_for(source, active_columns)
-    merged = len(files) > 1
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
-    path = root / (Path(source) / name.name if merged else name)
+    path = root / (Path(source) / name.name if len(files) > 1 else name)
     writers = TableWriters(
         root=root,
         source=source,
@@ -1759,6 +1870,10 @@ def export_table(
         tmpl_filtered_affected={},
         etymology_nodes={},
         etymology_nodes_rows={},
+        etymology_nodes_paths={},
+        etymology_nodes_multi_tmpl={},
+        etymology_links={},
+        etymology_links_rows={},
         seen_rows={},
         dropped_dup_rows={},
         companion_writers={},
@@ -1773,6 +1888,7 @@ def export_table(
                 path.with_name(f"{part}{TSV_SUFFIX}") if partition else path
             )
             writers.write(stack, part, target, row, key)
+    writers.finalize_etymology_nodes()
     base_lifted = reshaped.describe(first) if reshaped else {}
     return {
         part: writers.active_summary(part, base_lifted)

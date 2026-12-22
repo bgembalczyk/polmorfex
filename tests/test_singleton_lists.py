@@ -4711,3 +4711,161 @@ def test_stage00b_kaikki_en_stage3_categories_and_forms_source(
         {"name": "Polish nouns"},
         {"name": "Polish lemmas"},
     ]
+
+
+def test_stage00b_kaikki_en_stage4_etymology_nodes_and_links(
+    tmp_path: Path,
+) -> None:
+    """Merge ety arg2+arg3, drop template_index, split links."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+    records: list[dict[str, Any]] = [
+        {
+            "word": "wolej",
+            "pos": "noun",
+            "head_templates": [{"name": "pl-noun", "args": {"1": "m-in"}}],
+            "etymology_templates": [
+                {
+                    "name": "ety",
+                    "args": {
+                        "1": "pl",
+                        "2": ":bor",
+                        "3": "en:volley",
+                    },
+                },
+            ],
+            "etymology_links": [
+                ["volley", "volley#English"],
+                ["English", "en#Language"],
+            ],
+            "senses": [
+                {
+                    "tags": ["inanimate"],
+                    "id": "en-wolej-pl-noun-AbCdEf51",
+                    "categories": [{"name": "Polish nouns"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "parę",
+            "pos": "num",
+            "head_templates": [{"name": "pl-num", "args": {"1": "num"}}],
+            "etymology_templates": [
+                {
+                    "name": "ety",
+                    "args": {
+                        "1": "pl",
+                        "2": "para<id:pair>",
+                    },
+                },
+            ],
+            "senses": [
+                {
+                    "tags": ["numeral"],
+                    "id": "en-parę-pl-num-AbCdEf52",
+                    "categories": [{"name": "Polish numerals"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        records,
+        json_columns=[
+            "word",
+            "pos",
+            "head_templates",
+            "etymology_templates",
+            "etymology_links",
+            "senses",
+        ],
+    )
+    out = tmp_path / "00b"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    rec_tbl = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"][
+        "records"
+    ]
+    assert "etymology_links" not in rec_tbl["columns"]
+    assert rec_tbl[ETYMOLOGY_NODES_KEY]["default_template_index"] == 0
+    assert "template_index" not in rec_tbl[ETYMOLOGY_NODES_KEY]["columns"]
+    node_lines = (
+        (out / "kaikki_enwiktionary" / "etymology_nodes.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    nhdr = node_lines[0].split("\t")
+    assert "template_index" not in nhdr
+    nrows = [
+        dict(zip(nhdr, ln.split("\t"), strict=True)) for ln in node_lines[1:]
+    ]
+    assert len(nrows) == TWO
+    assert (
+        nrows[0]["arg_index"],
+        nrows[0]["relation"],
+        nrows[0]["lang"],
+        nrows[0]["term"],
+    ) == ("3", '"bor"', '"en"', '"volley"')
+    assert (
+        nrows[1]["arg_index"],
+        nrows[1]["relation"],
+        nrows[1]["term"],
+        nrows[1]["sense_id"],
+    ) == ("2", "", '"para"', '"pair"')
+
+    # records.tsv does not duplicate ety args.2/3.
+    rec_lines = (
+        (out / "kaikki_enwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    rhdr = rec_lines[0].split("\t")
+    rrows = [
+        dict(zip(rhdr, ln.split("\t"), strict=True)) for ln in rec_lines[1:]
+    ]
+    assert rrows[0]["etymology_templates.args.2"] == ""
+    assert rrows[0]["etymology_templates.args.3"] == ""
+    assert rrows[1]["etymology_templates.args.2"] == ""
+
+    link_lines = (
+        (out / "kaikki_enwiktionary" / "etymology_links.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    assert link_lines == [
+        "record_row\tlink_index\tdisplay\ttarget_page\tanchor",
+        '1\t0\t"volley"\t\t"English"',
+        '1\t1\t"English"\t"en"\t"Language"',
+    ]
+
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_enwiktionary",
+            summary["tables"]["kaikki_enwiktionary"],
+        ).records("records")
+    )
+    assert (
+        json.loads(read_back[0].cells["etymology_templates"])
+        == records[0]["etymology_templates"]
+    )
+    assert (
+        json.loads(read_back[1].cells["etymology_templates"])
+        == records[1]["etymology_templates"]
+    )
+    assert (
+        json.loads(read_back[0].cells["etymology_links"])
+        == records[0]["etymology_links"]
+    )
+    assert read_back[1].cells["etymology_links"] == ""

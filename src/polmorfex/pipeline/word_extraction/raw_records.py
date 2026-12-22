@@ -4,7 +4,11 @@ import json
 from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import escape, read_tsv_batches_arrow, read_tsv_header
-from polmorfex.pipeline.etymology_cleanup import EtymologyNodeMerger
+from polmorfex.pipeline.etymology_cleanup import (
+    ETYMOLOGY_LINKS_KEY,
+    EtymologyLinkMerger,
+    EtymologyNodeMerger,
+)
 from polmorfex.pipeline.form_cleanup import (
     COMPANION_TABLES_KEY,
     DERIVED_FORMS_SOURCE_KEY,
@@ -128,6 +132,7 @@ def _read_tsv_records(
     forms_source = FormsSourceRestorer(path, summary)
     form_headers = FormHeaderMerger(path, summary)
     etymology_nodes = EtymologyNodeMerger(path, summary)
+    etymology_links = EtymologyLinkMerger(path, summary)
     head_restorer = HeadTemplateRestorer(path, summary)
     joined = (
         bool(summary.get(CONSTANT_COLUMNS_KEY))
@@ -138,6 +143,7 @@ def _read_tsv_records(
         or forms_source.active
         or form_headers.active
         or etymology_nodes.active
+        or etymology_links.active
         or head_restorer.active
         or bool(split_ids)
         or bool(summary.get(UNIFORM_LISTS_KEY))
@@ -171,6 +177,8 @@ def _read_tsv_records(
                 form_headers.merge_into(position, cells)
             if etymology_nodes.active:
                 etymology_nodes.merge_into(position, cells)
+            if etymology_links.active or ETYMOLOGY_LINKS_KEY in summary:
+                etymology_links.merge_into(position, cells)
             yield Record(
                 file,
                 table,
@@ -207,6 +215,7 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
     derived_source_col = summary.get(DERIVED_FORMS_SOURCE_KEY, {}).get(
         "column", ""
     )
+    has_ety_links = ETYMOLOGY_LINKS_KEY in summary
     columns = [
         *collapse_column_names(
             summary["columns"], summary.get(SPLIT_ID_COLUMNS_KEY, {})
@@ -217,6 +226,7 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
         *companion_cols,
         *derived_head_cols,
         *([derived_source_col] if derived_source_col else []),
+        *(["etymology_links"] if has_ety_links else []),
     ]
     if TokenRows.from_summary(summary):
         return columns

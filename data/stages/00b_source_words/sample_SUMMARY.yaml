@@ -417,12 +417,25 @@ tables:
     - dataset
     - defer_reason
     - defer_columns
+  kaikki_enwiktionary/sample_etymology_links.tsv:
+    path: kaikki_enwiktionary/sample_etymology_links.tsv
+    storage: git
+    rows: 100
+    bytes: 6946
+    sha256: 88ea601e18dd32031f553b4a1a3cd7fa9f82b9b3acda516478d3323845a38c43
+    columns:
+    - record_row
+    - link_index
+    - display
+    - target_page
+    - anchor
+    - sources
   kaikki_enwiktionary/sample_etymology_nodes.tsv:
     path: kaikki_enwiktionary/sample_etymology_nodes.tsv
     storage: git
-    rows: 100
-    bytes: 6245
-    sha256: 9c7b5a8d486facd31f8f1b08c4aeb4484f1a2287dc6390df20f262c8e6b7f7ac
+    rows: 579
+    bytes: 41180
+    sha256: 572f4095d844e5b010588acd020ff303dbf177fa9e50e8f761c06098f34469b0
     columns:
     - record_row
     - template_index
@@ -518,10 +531,9 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 35138
-    sha256: e786ec7ff04c3e2f23269d1d9ef9f6a900178acee571ddd40a8b5d56c6da1907
+    bytes: 30736
+    sha256: b9695c8510f79ba60872d5b511bdcd5f4fde9ec9000d3494b154e2b199838be7
     columns:
-    - etymology_links
     - etymology_templates.name
     - etymology_templates.args.1
     - etymology_templates.args.2
