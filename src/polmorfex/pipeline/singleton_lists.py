@@ -259,6 +259,12 @@ UNIFORM_LISTS: dict[str, tuple[str, ...]] = {
     "kaikki_plwiktionary": ("forms.sense_index",),
 }
 
+# Active columns where JSON ``"null"`` is stored as an empty cell ``""``
+# when Stage 00c reconstruction is identical.
+EMPTY_NULL_COLUMNS: dict[str, tuple[str, ...]] = {
+    "kaikki_enwiktionary": ("senses.form_of.word",),
+}
+
 # Unwrapped singleton-list columns that become single JSON objects and
 # are lifted into per-key columns in active tables.
 UNWRAPPED_OBJECTS: dict[str, dict[str, tuple[str, ...]]] = {

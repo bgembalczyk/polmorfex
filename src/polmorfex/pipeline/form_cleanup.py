@@ -108,6 +108,10 @@ DICTIONARY_COLUMNS: dict[str, tuple[DictionaryColumnSpec, ...]] = {
         ),
         DictionaryColumnSpec(
             column="senses.tags",
+            table_name="records_tags_schemas",
+        ),
+        DictionaryColumnSpec(
+            column="senses.tags",
             table_name="inflected_forms_tags_schemas",
             table_part="inflected_forms",
             implicit_tag="form-of",
@@ -165,7 +169,17 @@ class TemplateFilterRule:
 
 
 HELPER_ETYMOLOGY_TEMPLATES = frozenset(
-    {"etydate", "lit", "m-g", "mdash", "ref", "yesno"}
+    {
+        "etydate",
+        "glossary",
+        "lg",
+        "lit",
+        "m-g",
+        "mdash",
+        "nonlemma",
+        "ref",
+        "yesno",
+    }
 )
 TEMPLATE_FILTERS: dict[str, tuple[TemplateFilterRule, ...]] = {
     "kaikki_enwiktionary": (

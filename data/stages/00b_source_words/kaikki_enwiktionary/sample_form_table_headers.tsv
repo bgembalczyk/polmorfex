@@ -1,47 +1,16 @@
 record_row	form_index	form	source	tags	sources
-227	0	"imperfective"	"conjugation"	["table-tags"]	kaikki_enwiktionary
-227	1	"l"	"conjugation"	["inflection-template"]	kaikki_enwiktionary
-786	0	"imperfective"	"conjugation"	["table-tags"]	kaikki_enwiktionary
-786	1	"l"	"conjugation"	["inflection-template"]	kaikki_enwiktionary
-789	0	"imperfective"	"conjugation"	["table-tags"]	kaikki_enwiktionary
-789	1	"l"	"conjugation"	["inflection-template"]	kaikki_enwiktionary
-831	0	"perfective"	"conjugation"	["table-tags"]	kaikki_enwiktionary
-831	1	"l"	"conjugation"	["inflection-template"]	kaikki_enwiktionary
-1160	0	"no-table-tags"	"conjugation"	["table-tags"]	kaikki_enwiktionary
-1160	1	"l-self"	"conjugation"	["inflection-template"]	kaikki_enwiktionary
-1182	0	"imperfective"	"conjugation"	["table-tags"]	kaikki_enwiktionary
-1182	1	"l"	"conjugation"	["inflection-template"]	kaikki_enwiktionary
-1185	0	"imperfective"	"conjugation"	["table-tags"]	kaikki_enwiktionary
-1185	1	"l"	"conjugation"	["inflection-template"]	kaikki_enwiktionary
-2197	0	"imperfective"	"conjugation"	["table-tags"]	kaikki_enwiktionary
-2197	1	"l"	"conjugation"	["inflection-template"]	kaikki_enwiktionary
-2285	0	"imperfective"	"conjugation"	["table-tags"]	kaikki_enwiktionary
-2285	1	"l"	"conjugation"	["inflection-template"]	kaikki_enwiktionary
-2402	0	"imperfective"	"conjugation"	["table-tags"]	kaikki_enwiktionary
-2402	1	"l"	"conjugation"	["inflection-template"]	kaikki_enwiktionary
-2435	0	"imperfective"	"conjugation"	["table-tags"]	kaikki_enwiktionary
-2435	1	"l"	"conjugation"	["inflection-template"]	kaikki_enwiktionary
-2497	0	"perfective"	"conjugation"	["table-tags"]	kaikki_enwiktionary
-2497	1	"l"	"conjugation"	["inflection-template"]	kaikki_enwiktionary
-2698	0	"imperfective"	"conjugation"	["table-tags"]	kaikki_enwiktionary
-2698	1	"l"	"conjugation"	["inflection-template"]	kaikki_enwiktionary
-3057	0	"imperfective"	"conjugation"	["table-tags"]	kaikki_enwiktionary
-3057	1	"l"	"conjugation"	["inflection-template"]	kaikki_enwiktionary
-3058	0	"imperfective"	"conjugation"	["table-tags"]	kaikki_enwiktionary
-3058	1	"l"	"conjugation"	["inflection-template"]	kaikki_enwiktionary
-3108	0	"imperfective"	"conjugation"	["table-tags"]	kaikki_enwiktionary
-3108	1	"l"	"conjugation"	["inflection-template"]	kaikki_enwiktionary
-3109	0	"imperfective"	"conjugation"	["table-tags"]	kaikki_enwiktionary
-3109	1	"l"	"conjugation"	["inflection-template"]	kaikki_enwiktionary
-3125	0	"imperfective"	"declension"	["table-tags"]	kaikki_enwiktionary
-3125	1	"l"	"declension"	["inflection-template"]	kaikki_enwiktionary
-3254	0	"imperfective"	"conjugation"	["table-tags"]	kaikki_enwiktionary
-3254	1	"l"	"conjugation"	["inflection-template"]	kaikki_enwiktionary
-3612	0	"imperfective"	"conjugation"	["table-tags"]	kaikki_enwiktionary
-3612	1	"l"	"conjugation"	["inflection-template"]	kaikki_enwiktionary
-3640	0	"imperfective"	"conjugation"	["table-tags"]	kaikki_enwiktionary
-3640	1	"l"	"conjugation"	["inflection-template"]	kaikki_enwiktionary
-3756	0	"imperfective"	"conjugation"	["table-tags"]	kaikki_enwiktionary
-3756	1	"l"	"conjugation"	["inflection-template"]	kaikki_enwiktionary
-3766	0	"no-table-tags"	"declension"	["table-tags"]	kaikki_enwiktionary
-3779	0	"no-table-tags"	"declension"	["table-tags"]	kaikki_enwiktionary
+1160	0	"no-table-tags"	"conjugation"	"table-tags"	kaikki_enwiktionary
+1160	1	"l-self"	"conjugation"	"inflection-template"	kaikki_enwiktionary
+2932	-1				kaikki_enwiktionary
+2933	-1				kaikki_enwiktionary
+3125	0	"imperfective"	"declension"	"table-tags"	kaikki_enwiktionary
+3125	1	"l"	"declension"	"inflection-template"	kaikki_enwiktionary
+3198	-1				kaikki_enwiktionary
+3213	-1				kaikki_enwiktionary
+3216	-1				kaikki_enwiktionary
+3241	-1				kaikki_enwiktionary
+3516	-1				kaikki_enwiktionary
+3574	-1				kaikki_enwiktionary
+3656	-1				kaikki_enwiktionary
+3766	0	"no-table-tags"	"declension"	"table-tags"	kaikki_enwiktionary
+3779	0	"no-table-tags"	"declension"	"table-tags"	kaikki_enwiktionary

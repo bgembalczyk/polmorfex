@@ -102,6 +102,7 @@ from polmorfex.pipeline.singleton_lists import (
     DEDUPLICATED_ROWS_KEY,
     DEFER_METADATA_COLUMNS,
     DEFERRED_DIRNAME,
+    EMPTY_NULL_COLUMNS,
     FILTERED_VALUE_PATTERNS_KEY,
     FILTERED_VALUES_KEY,
     MAPPED_COLUMNS_KEY,
@@ -752,6 +753,7 @@ class TableWriters:
             processed = self._encode_dictionaries(
                 stack, active_part, active_target, processed, part_cols_set
             )
+        self._clear_null_cells(processed, part_cols_set)
         if self.companions:
             self._write_companions(
                 stack,
@@ -760,6 +762,14 @@ class TableWriters:
                 sampling,
             )
         return processed
+
+    def _clear_null_cells(
+        self, row: dict[str, str], part_cols: set[str]
+    ) -> None:
+        """Replace JSON ``"null"`` with ``""`` in configured columns."""
+        for col in EMPTY_NULL_COLUMNS.get(self.source, ()):
+            if col in part_cols and row.get(col) == "null":
+                row[col] = ""
 
     def _clean_etymology_active(
         self, part: str, row: dict[str, str]

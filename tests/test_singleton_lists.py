@@ -1553,7 +1553,8 @@ def test_stage00b_kaikki_en_defers_missing_required_columns(
     ]
     assert table[REQUIRED_COLUMNS_KEY] == required
     assert set(required) <= set(table["columns"])
-    assert set(required) <= set(table["json_columns"])
+    assert (set(required) - {"senses.tags"}) <= set(table["json_columns"])
+    assert "senses.tags" in table[DICTIONARY_COLUMNS_KEY]
     assert table["deferred_file"]["reasons"] == {MISSING_REQUIRED_REASON: TWO}
 
     d_lines = (
@@ -1910,14 +1911,17 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
         .splitlines()
     )
     row = dict(zip(lines[0].split("\t"), lines[1].split("\t"), strict=True))
-    assert row["senses.tags"] == '["masculine"]'
+    assert row["senses.tags"] == "1"
+    assert table[DICTIONARY_COLUMNS_KEY]["senses.tags"]["path"] == (
+        "kaikki_enwiktionary/records_tags_schemas.tsv"
+    )
     assert row["senses.id.hash"] == '"AbCdEf12"'
     assert row["senses.id.pos"] == '"noun"'
     assert "senses.id.edition" not in row
     assert "senses.id.word" not in row
     assert "senses.id.lang" not in row
     assert row["senses.categories.name"] == "[]"
-    assert row["senses.form_of.word"] == "null"
+    assert row["senses.form_of.word"] == ""
     d_lines = (
         (out / "deferred" / "kaikki_enwiktionary" / "records.tsv")
         .read_text("utf-8")
@@ -4415,3 +4419,161 @@ def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
         assert got_sense["form_of"] == orig["senses"][0]["form_of"]
         assert got_sense["id"] == orig["senses"][0]["id"]
         assert got_sense["categories"] == []
+
+
+def test_stage00b_kaikki_en_conjugation_headers_and_stage2_cleanup(
+    tmp_path: Path,
+) -> None:
+    """Verify conjugation default headers, scalar tags, helpers."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+    std_conj_forms = [
+        {
+            "form": "imperfective",
+            "source": "conjugation",
+            "tags": ["table-tags"],
+        },
+        {
+            "form": "l",
+            "source": "conjugation",
+            "tags": ["inflection-template"],
+        },
+        {
+            "form": "piszę",
+            "source": "conjugation",
+            "tags": ["first-person", "present", "singular"],
+        },
+    ]
+    exc_conj_forms = [
+        {
+            "form": "no-table-tags",
+            "source": "conjugation",
+            "tags": ["table-tags"],
+        },
+        {
+            "form": "l-self",
+            "source": "conjugation",
+            "tags": ["inflection-template"],
+        },
+        {
+            "form": "taje",
+            "source": "conjugation",
+            "tags": ["present", "singular", "third-person"],
+        },
+    ]
+    alt_only_forms = [
+        {
+            "form": "siedzieć",
+            "tags": ["alternative"],
+        },
+    ]
+    records: list[dict[str, Any]] = [
+        {
+            "word": "pisać",
+            "pos": "verb",
+            "head_templates": [{"name": "pl-verb", "args": {"1": "impf"}}],
+            "forms": std_conj_forms,
+            "etymology_templates": [
+                {"name": "lg", "args": {"1": "pl"}},
+                {"name": "glossary", "args": {"1": "x"}},
+                {"name": "nonlemma", "args": {"1": "y"}},
+                {"name": "inh", "args": {"1": "pl", "2": "zlw-opl"}},
+            ],
+            "senses": [
+                {
+                    "tags": ["imperfective"],
+                    "id": "en-pisać-pl-verb-AbCdEf31",
+                    "categories": [{"name": "Polish verbs"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "tajać",
+            "pos": "verb",
+            "head_templates": [{"name": "pl-verb", "args": {"1": "impf"}}],
+            "forms": exc_conj_forms,
+            "senses": [
+                {
+                    "tags": ["imperfective"],
+                    "id": "en-tajać-pl-verb-AbCdEf32",
+                    "categories": [{"name": "Polish verbs"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+        {
+            "word": "chodzić",
+            "pos": "verb",
+            "head_templates": [{"name": "pl-verb", "args": {"1": "impf"}}],
+            "forms": alt_only_forms,
+            "senses": [
+                {
+                    "tags": ["imperfective"],
+                    "id": "en-chodzić-pl-verb-AbCdEf33",
+                    "categories": [{"name": "Polish verbs"}],
+                }
+            ],
+            "dataset": "kaikki_enwiktionary",
+        },
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        records,
+        json_columns=[
+            "word",
+            "pos",
+            "head_templates",
+            "forms",
+            "etymology_templates",
+            "senses",
+        ],
+    )
+    out = tmp_path / "00b"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    rec_tbl = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"][
+        "records"
+    ]
+    hdr_meta = rec_tbl[FORM_HEADERS_KEY]
+    assert hdr_meta["standard_rows"] == 1
+    assert hdr_meta["affected_rows"] == TWO
+    hdr_lines = (
+        (out / "kaikki_enwiktionary" / "form_table_headers.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    hdr_cols = hdr_lines[0].split("\t")
+    assert hdr_cols == ["record_row", "form_index", "form", "source", "tags"]
+    hdr_rows = [
+        dict(zip(hdr_cols, ln.split("\t"), strict=True))
+        for ln in hdr_lines[1:]
+    ]
+    assert [r["tags"] for r in hdr_rows] == [
+        '"table-tags"',
+        '"inflection-template"',
+        "",
+    ]
+    read_back = list(
+        RawSource(
+            out,
+            "kaikki_enwiktionary",
+            summary["tables"]["kaikki_enwiktionary"],
+        ).records("records")
+    )
+    assert json.loads(read_back[0].cells["forms"]) == std_conj_forms
+    assert json.loads(read_back[1].cells["forms"]) == exc_conj_forms
+    assert json.loads(read_back[2].cells["forms"]) == alt_only_forms
+    assert json.loads(read_back[0].cells["etymology_templates"]) == [
+        {"name": "inh", "args": {"1": "pl", "2": "zlw-opl"}}
+    ]
+    assert "form_of" not in json.loads(read_back[0].cells["senses"])[0]

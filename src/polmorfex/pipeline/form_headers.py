@@ -41,6 +41,12 @@ FORM_HEADER_JSON_COLUMNS: tuple[str, ...] = (
 NO_HEADERS_SENTINEL = -1
 DEFAULT_TABLE_TAG = "no-table-tags"
 DEFAULT_HEADER_SOURCE = "declension"
+DEFAULT_CONJUGATION_SOURCE = "conjugation"
+DEFAULT_CONJUGATION_TEMPLATE = "l"
+VERB_ASPECT_TABLE_TAGS: dict[str, str] = {
+    "impf": "imperfective",
+    "pf": "perfective",
+}
 
 
 @dataclass(frozen=True, slots=True)
@@ -72,7 +78,12 @@ def form_header_rule_for(
     if rule is None:
         return None
     present = set(columns)
-    if not set(rule.columns) <= present or rule.template_column not in present:
+    if not set(rule.columns) <= present:
+        return None
+    if (
+        rule.template_column not in present
+        and not {"pos", "head_templates.args.1"} <= present
+    ):
         return None
     return rule
 
@@ -96,12 +107,17 @@ class FormHeaderRow:
                 "",
                 "",
             )
+        tags_val: object = (
+            self.tags[0]
+            if isinstance(self.tags, list) and len(self.tags) == 1
+            else self.tags
+        )
         return (
             str(record_row),
             str(self.form_index),
             json_text(self.form),
             json_text(self.source),
-            json_text(self.tags),
+            json_text(tags_val),
         )
 
 
@@ -133,6 +149,28 @@ def _default_headers(
     )
 
 
+def _conjugation_headers(
+    pos_cell: str,
+    aspect_cell: str,
+    aspect_tags: Mapping[str, str] = VERB_ASPECT_TABLE_TAGS,
+    source: str = DEFAULT_CONJUGATION_SOURCE,
+    template_form: str = DEFAULT_CONJUGATION_TEMPLATE,
+) -> tuple[FormHeaderRow, FormHeaderRow] | None:
+    """Return default verb-conjugation headers when applicable."""
+    if not pos_cell or not aspect_cell:
+        return None
+    if str(json.loads(pos_cell)) != "verb":
+        return None
+    aspect = str(json.loads(aspect_cell))
+    table_tag = aspect_tags.get(aspect)
+    if table_tag is None:
+        return None
+    return (
+        FormHeaderRow(0, table_tag, source, ["table-tags"]),
+        FormHeaderRow(1, template_form, source, ["inflection-template"]),
+    )
+
+
 def default_rule_summary(rule: FormHeaderRule) -> dict[str, Any]:
     """Return the ``default_rule`` metadata dictionary for ``rule``."""
     return {
@@ -140,6 +178,7 @@ def default_rule_summary(rule: FormHeaderRule) -> dict[str, Any]:
         "template_column": rule.template_column,
         "default_table_tag": rule.default_table_tag,
         "default_source": rule.default_source,
+        "tags_unwrapped": True,
         "headers": [
             {
                 "form_index": 0,
@@ -154,7 +193,32 @@ def default_rule_summary(rule: FormHeaderRule) -> dict[str, Any]:
                 "tags": ["inflection-template"],
             },
         ],
+        "conjugation_rule": {
+            "pos": "verb",
+            "aspect_column": "head_templates.args.1",
+            "aspect_table_tags": dict(VERB_ASPECT_TABLE_TAGS),
+            "source": DEFAULT_CONJUGATION_SOURCE,
+            "template_form": DEFAULT_CONJUGATION_TEMPLATE,
+        },
     }
+
+
+def _matches_default_headers(
+    row: Mapping[str, str],
+    rule: FormHeaderRule,
+    template_name: str | None,
+    headers: Sequence[FormHeaderRow],
+) -> bool:
+    """Return whether ``headers`` match a configured default rule."""
+    header_tuple = tuple(headers)
+    if template_name is not None:
+        return header_tuple == _default_headers(
+            template_name, rule.default_table_tag, rule.default_source
+        )
+    conj_expected = _conjugation_headers(
+        row.get("pos", ""), row.get("head_templates.args.1", "")
+    )
+    return conj_expected is not None and header_tuple == conj_expected
 
 
 def extract_form_headers(
@@ -196,7 +260,13 @@ def extract_form_headers(
 
     template_name = _decode_template_name(row.get(rule.template_column, ""))
     if not headers:
-        if template_name is not None:
+        if (
+            template_name is not None
+            or _conjugation_headers(
+                row.get("pos", ""), row.get("head_templates.args.1", "")
+            )
+            is not None
+        ):
             sentinel = FormHeaderRow(NO_HEADERS_SENTINEL, None, None, None)
             return dict(row), (sentinel,), False
         return dict(row), (), False
@@ -211,13 +281,8 @@ def extract_form_headers(
         updated[source_col] = ""
         updated[tags_col] = ""
 
-    if (
-        kept_indices
-        and template_name is not None
-        and tuple(headers)
-        == _default_headers(
-            template_name, rule.default_table_tag, rule.default_source
-        )
+    if kept_indices and _matches_default_headers(
+        row, rule, template_name, headers
     ):
         return updated, (), True
     return updated, tuple(headers), False
@@ -241,16 +306,18 @@ def _iter_header_groups(
         ):
             rec_num = int(r_s)
             idx = int(i_s)
-            item = (
-                FormHeaderRow(NO_HEADERS_SENTINEL, None, None, None)
-                if idx == NO_HEADERS_SENTINEL
-                else FormHeaderRow(
+            if idx == NO_HEADERS_SENTINEL:
+                item = FormHeaderRow(NO_HEADERS_SENTINEL, None, None, None)
+            else:
+                parsed_tags = json.loads(tg_s)
+                if not isinstance(parsed_tags, list):
+                    parsed_tags = [parsed_tags]
+                item = FormHeaderRow(
                     idx,
                     json.loads(fm_s),
                     json.loads(src_s),
-                    json.loads(tg_s),
+                    parsed_tags,
                 )
-            )
             if current_row is not None and rec_num != current_row:
                 yield current_row, group
                 group = []
@@ -312,6 +379,7 @@ class FormHeaderMerger:
         self._template_col = "inflection_templates.name"
         self._default_table_tag = DEFAULT_TABLE_TAG
         self._default_source = DEFAULT_HEADER_SOURCE
+        self._conj_rule: Mapping[str, Any] | None = None
         if meta is None:
             return
         rule_meta: Mapping[str, Any] = meta.get("default_rule", {})
@@ -323,6 +391,8 @@ class FormHeaderMerger:
             self._default_table_tag = str(tag)
         if src := rule_meta.get("default_source"):
             self._default_source = str(src)
+        if conj := rule_meta.get("conjugation_rule"):
+            self._conj_rule = conj
         if rel_path := meta.get("path"):
             hdr_path = resolve_dictionary_path(
                 table_path, str(summary["path"]), str(rel_path)
@@ -356,14 +426,37 @@ class FormHeaderMerger:
         template_name = _decode_template_name(
             cells.get(self._template_col, "")
         )
-        if template_name is None:
+        if template_name is not None:
+            _reinsert_headers(
+                cells,
+                self._columns,
+                _default_headers(
+                    template_name,
+                    self._default_table_tag,
+                    self._default_source,
+                ),
+            )
             return
-        _reinsert_headers(
-            cells,
-            self._columns,
-            _default_headers(
-                template_name,
-                self._default_table_tag,
-                self._default_source,
-            ),
-        )
+        if self._conj_rule is not None:
+            conj = _conjugation_headers(
+                cells.get("pos", ""),
+                cells.get(
+                    str(
+                        self._conj_rule.get(
+                            "aspect_column", "head_templates.args.1"
+                        )
+                    ),
+                    "",
+                ),
+                self._conj_rule.get(
+                    "aspect_table_tags", VERB_ASPECT_TABLE_TAGS
+                ),
+                str(self._conj_rule.get("source", DEFAULT_CONJUGATION_SOURCE)),
+                str(
+                    self._conj_rule.get(
+                        "template_form", DEFAULT_CONJUGATION_TEMPLATE
+                    )
+                ),
+            )
+            if conj is not None:
+                _reinsert_headers(cells, self._columns, conj)
