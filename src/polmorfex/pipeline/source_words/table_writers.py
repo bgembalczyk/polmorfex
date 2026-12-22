@@ -10,6 +10,11 @@ from polmorfex.core.io import (
     escape,
 )
 from polmorfex.core.sampling import in_canary_sample
+from polmorfex.pipeline.ccpl_cleanup import (
+    CCPL_SOURCE,
+    CcplTokenContext,
+    ccpl_deferral_hit,
+)
 from polmorfex.pipeline.constants import TOKEN_ROWS_SUMMARY_KEY, TSV_SUFFIX
 from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_LINK_COLUMNS,
@@ -529,9 +534,12 @@ class TableWriters:
     dict_writers: dict[tuple[str, str], SampledTsvWriter]
     dict_ids: dict[tuple[str, str], dict[str, str]]
     mapped_values: dict[tuple[str, str], dict[str, str]]
+    ccpl_context: CcplTokenContext | None = None
 
     def _deferral_trigger(
-        self, processed: dict[str, str]
+        self,
+        processed: dict[str, str],
+        ccpl_context: CcplTokenContext | None = None,
     ) -> tuple[str, tuple[str, ...]]:
         """Return ``(reason, columns)`` if ``processed`` must defer."""
         checks = (
@@ -556,10 +564,14 @@ class TableWriters:
         for reason, hits in checks:
             if hits:
                 return reason, hits
+        if self.source == CCPL_SOURCE:
+            return ccpl_deferral_hit(processed, ccpl_context)
         return "", ()
 
     def _prepare_row(
-        self, row: dict[str, str]
+        self,
+        row: dict[str, str],
+        ccpl_context: CcplTokenContext | None = None,
     ) -> tuple[dict[str, str], str, tuple[str, ...]]:
         """Unwrap, spread objects, and check for deferral triggers."""
         processed, multi_cols = unwrap_row(
@@ -575,7 +587,7 @@ class TableWriters:
             processed = spread_unwrapped_labelled(
                 processed, self.unwrapped_labelled
             )
-        reason, defer_cols = self._deferral_trigger(processed)
+        reason, defer_cols = self._deferral_trigger(processed, ccpl_context)
         if not defer_cols and self.text_cleanup is not None:
             processed, _ = clear_placeholders(processed, self.text_cleanup)
         matched_split = None if defer_cols else self._matching_split(processed)
@@ -736,7 +748,9 @@ class TableWriters:
             if words
             else in_canary_sample(word, SAMPLE_MODULUS)
         )
-        processed, reason, defer_cols = self._prepare_row(row)
+        processed, reason, defer_cols = self._prepare_row(
+            row, self.ccpl_context
+        )
         ety_nodes: tuple[EtymologyNode, ...] = ()
         if not defer_cols:
             ety_nodes, bad_ety = self._check_etymology(processed)

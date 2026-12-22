@@ -2,8 +2,10 @@ orth	lex.base	lex.ctag	ns	dataset
 "powolny"	"powolny"	"adj:sg:nom:m3:pos"	false	ccpl
 "zniszczy"	"zniszczyć"	"fin:sg:ter:perf"	false	ccpl
 "znajdującego"	"znajdować"	"pact:sg:gen:m3:imperf:aff"	false	ccpl
+"Rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	false	ccpl
 "wyglądali"	"wyglądać"	"praet:pl:m1:imperf"	true	ccpl
 "wartą"	"warta"	"subst:sg:inst:f"	false	ccpl
+"rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	false	ccpl
 "wycisnę"	"wycisnąć"	"fin:sg:pri:perf"	false	ccpl
 "calowy"	"calowy"	"adj:sg:nom:m3:pos"	false	ccpl
 "zgadzało"	"zgadzać"	"praet:sg:n:imperf"	false	ccpl
@@ -25,7 +27,6 @@ orth	lex.base	lex.ctag	ns	dataset
 "wciska"	"wciskać"	"fin:sg:ter:imperf"	false	ccpl
 "wciska"	"wciskać"	"fin:sg:ter:imperf"	true	ccpl
 "zniszczy"	"zniszczyć"	"fin:sg:ter:perf"	false	ccpl
-"1471589692960705"	"1471589692960705"	"num:pl:nom:m3:congr"	false	ccpl
 "Rysuj"	"rysować"	"impt:sg:sec:imperf"	false	ccpl
 "unikam"	"unikać"	"fin:sg:pri:imperf"	false	ccpl
 "dziadek"	"dziadek"	"subst:sg:nom:m1"	false	ccpl
@@ -75,6 +76,7 @@ orth	lex.base	lex.ctag	ns	dataset
 "calowy"	"calowy"	"adj:sg:nom:m3:pos"	false	ccpl
 "wartą"	"warta"	"subst:sg:inst:f"	false	ccpl
 "Rysuj"	"rysować"	"impt:sg:sec:imperf"	false	ccpl
+"ochów"	"ochy"	"subst:pl:gen:n"	false	ccpl
 "wciska"	"wciskać"	"fin:sg:ter:imperf"	false	ccpl
 "calowy"	"calowy"	"adj:sg:nom:m3:pos"	false	ccpl
 "spisała"	"spisać"	"praet:sg:f:perf"	false	ccpl
@@ -94,8 +96,6 @@ orth	lex.base	lex.ctag	ns	dataset
 "okradane"	"okradać"	"ppas:sg:nom:n:imperf:aff"	true	ccpl
 "Rysuj"	"rysować"	"impt:sg:sec:imperf"	false	ccpl
 "wartą"	"wart"	"adj:sg:inst:f:pos"	false	ccpl
-"bylo"	"bylo"	"ign"	false	ccpl
 "Rysuj"	"rysować"	"impt:sg:sec:imperf"	false	ccpl
 "wciska"	"wciskać"	"fin:sg:ter:imperf"	false	ccpl
-"1471589692960705"	"1471589692960705"	"num:pl:nom:m3:congr"	false	ccpl
 "calowy"	"calowy"	"adj:sg:acc:m3:pos"	false	ccpl

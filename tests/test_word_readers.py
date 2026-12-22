@@ -136,20 +136,22 @@ def test_ccpl_empty_document_gives_no_words(tmp_path: Path) -> None:
     with zipfile.ZipFile(paths[1], "w") as archive:
         archive.writestr(
             "old/1.ann.xml",
-            "<chunkList><tok><orth>kot</orth></tok></chunkList>",
+            "<chunkList><tok><orth>kot</orth>"
+            '<lex disamb="1"><base>kot</base>'
+            "<ctag>subst:sg:nom:m2</ctag></lex></tok></chunkList>",
         )
-    assert assert_staged(reader(paths), tmp_path) == [Entry("kot", token=True)]
+    assert assert_staged(reader(paths), tmp_path) == [
+        Entry("kot", "kot", "subst:sg:nom:m2", token=True)
+    ]
 
 
 def test_ccpl_keeps_the_words_of_a_broken_document(tmp_path: Path) -> None:
-    """Some documents are not well-formed XML."""
+    """Broken XML without ``<lex>`` defers in 00b."""
     reader = get_reader("ccpl")
     path = tmp_path / "a.zip"
     with zipfile.ZipFile(path, "w") as archive:
         archive.writestr("a/1.ann.xml", "<tok><orth>jest</orth><base>M/base>")
-    assert assert_staged(reader((path,)), tmp_path) == [
-        Entry("jest", token=True)
-    ]
+    assert list(reader((path,)).read()) == [Entry("jest", token=True)]
 
 
 def test_kaikki_skips_what_is_not_a_word(tmp_path: Path) -> None:

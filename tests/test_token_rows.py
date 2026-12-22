@@ -339,10 +339,35 @@ def write_ccpl(root: Path, records: list[dict[str, Any]]) -> None:
 def test_ccpl_words_are_found_from_the_rows_of_tokens(
     tmp_path: Path,
 ) -> None:
-    """The tokens of a broken document follow its tokens' order."""
+    """Valid CCPL tokens stay active; broken XML tokens defer."""
+
+    def analysed(text: str, base: str, ctag: str) -> dict[str, Any]:
+        return {
+            "tag": "tok",
+            "children": [
+                {"tag": "orth", "text": text},
+                {
+                    "tag": "lex",
+                    "attributes": {"disamb": "1"},
+                    "children": [
+                        {"tag": "base", "text": base},
+                        {"tag": "ctag", "text": ctag},
+                    ],
+                },
+            ],
+        }
+
     records = [
-        {**ccpl_record([token("a"), {"tag": "ns"}, token("b")])},
-        {**ccpl_record([token("e")]), "id": "s2"},
+        {
+            **ccpl_record(
+                [
+                    analysed("a", "a", "conj"),
+                    {"tag": "ns"},
+                    analysed("kot", "kot", "subst:sg:nom:m2"),
+                ]
+            )
+        },
+        {**ccpl_record([analysed("i", "i", "conj")]), "id": "s2"},
         {
             "id": "s3",
             "record": json.dumps(
@@ -388,8 +413,10 @@ def test_ccpl_words_are_found_from_the_rows_of_tokens(
         dict(zip(header.split("\t"), line.split("\t"), strict=True))
         for line in lines
     ]
-    assert [r["word"] for r in found] == ["a", "b", "e", "c", "d"]
+    assert [r["word"] for r in found] == ["a", "kot", "i"]
     assert "parse_error" not in found[-1]
+    expected_deferred = 2
+    assert result.deferred == expected_deferred
 
 
 def test_a_lex_under_the_sentence_is_accepted_and_not_kept() -> None:

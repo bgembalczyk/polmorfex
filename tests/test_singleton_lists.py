@@ -301,24 +301,24 @@ def test_stage00b_ccpl_unwraps_and_defers_multi_lex(tmp_path: Path) -> None:
             sources=("ccpl",),
         )
     )
-    assert result.records == TWO
-    assert result.deferred == 1
+    assert result.records == 1
+    assert result.deferred == TWO
     summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["ccpl"]["a.xml"]["records"]
     assert table[UNWRAPPED_LISTS_KEY] == ["lex.base", "lex.ctag"]
-    assert summary["stats"]["deferred_per_source"] == {"ccpl": 1}
-    assert summary["stats"]["total_deferred"] == 1
+    assert summary["stats"]["deferred_per_source"] == {"ccpl": TWO}
+    assert summary["stats"]["total_deferred"] == TWO
     assert table["deferred_file"]["path"] == "deferred/ccpl/records.tsv"
-    assert table["deferred_file"]["rows"] == 1
+    assert table["deferred_file"]["rows"] == TWO
 
-    # Active TSV has unwrapped scalar for single analysis and [].
+    # Active TSV keeps valid unwrapped single-analysis token.
     lines = (out / "ccpl" / "records.tsv").read_text("utf-8").splitlines()
     header = lines[0].split("\t")
     active = [
         dict(zip(header, ln.split("\t"), strict=True)) for ln in lines[1:]
     ]
-    assert [r["lex.base"] for r in active] == ['"kot"', "[]"]
-    assert [r["lex.ctag"] for r in active] == ['"subst:sg:nom:m2"', "[]"]
+    assert [r["lex.base"] for r in active] == ['"kot"']
+    assert [r["lex.ctag"] for r in active] == ['"subst:sg:nom:m2"']
 
     # Deferred TSV keeps original lists plus reason and column names.
     d_lines = (
@@ -330,22 +330,22 @@ def test_stage00b_ccpl_unwraps_and_defers_multi_lex(tmp_path: Path) -> None:
     deferred = [
         dict(zip(d_header, ln.split("\t"), strict=True)) for ln in d_lines[1:]
     ]
-    assert len(deferred) == 1
-    assert deferred[0]["orth"] == '"Ala"'
-    assert deferred[0]["lex.base"] == '["Ala","ala"]'
-    assert deferred[0]["lex.ctag"] == '["subst:sg:nom:f","xxx"]'
-    assert deferred[0][DEFER_REASON_COLUMN] == MULTI_ELEMENT_REASON
+    assert len(deferred) == TWO
+    assert deferred[0]["orth"] == '"x"'
+    assert deferred[0][DEFER_REASON_COLUMN] == "ccpl_broken_token"
     assert deferred[0][DEFER_COLUMNS_COLUMN] == "lex.base,lex.ctag"
+    assert deferred[1]["orth"] == '"Ala"'
+    assert deferred[1]["lex.base"] == '["Ala","ala"]'
+    assert deferred[1]["lex.ctag"] == '["subst:sg:nom:f","xxx"]'
+    assert deferred[1][DEFER_REASON_COLUMN] == MULTI_ELEMENT_REASON
+    assert deferred[1][DEFER_COLUMNS_COLUMN] == "lex.base,lex.ctag"
 
     # Stage 00c reader skips deferred and restores JSON lists.
     raw_00b = RawSource(out, "ccpl", summary["tables"]["ccpl"])
     read_back = list(raw_00b.records("records"))
-    assert len(read_back) == TWO
-    assert [r.cells["lex.base"] for r in read_back] == ['["kot"]', "[]"]
-    assert [r.cells["lex.ctag"] for r in read_back] == [
-        '["subst:sg:nom:m2"]',
-        "[]",
-    ]
+    assert len(read_back) == 1
+    assert [r.cells["lex.base"] for r in read_back] == ['["kot"]']
+    assert [r.cells["lex.ctag"] for r in read_back] == ['["subst:sg:nom:m2"]']
 
 
 def test_stage00b_ccpl_defers_merged_tokens(tmp_path: Path) -> None:

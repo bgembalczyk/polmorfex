@@ -1,7 +1,7 @@
 stage: 00b_source_words
 stats:
   per_source:
-    ccpl: 780715
+    ccpl: 542336
     kaikki_enwiktionary: 51101
     kaikki_plwiktionary: 88989
     morphynet: 58711
@@ -14,22 +14,22 @@ stats:
     unisegments_metamorphosis: 195
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 18853902
+  total_records: 18615523
   deferred_per_source:
-    ccpl: 11262
+    ccpl: 249641
     kaikki_enwiktionary: 149075
     kaikki_plwiktionary: 37826
     obserwatorium_uw: 1002
     plwordnet: 2462
     unisegments_metamorphosis: 5
-  total_deferred: 201632
+  total_deferred: 440011
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 5387
-    sha256: 23fe9effc54e83d902c2cb0f243f168f5b3d7aafc6b2d9f6e898bb9a28eebdaa
+    bytes: 5380
+    sha256: cab4436c180a5b6137abb9adf2623686d043d12bd903afe87f5037f542dd9e65
     columns:
     - orth
     - lex.base
@@ -40,8 +40,8 @@ tables:
     path: deferred/ccpl/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 24348
-    sha256: 2eaefd1e2e8cbf945e82ea84a95bfb87f8a881495e127f3009712f2ae4f82393
+    bytes: 13635
+    sha256: 9b1d2f17e67a36c501f36353d6fd179c97de7dc9c3a5cf2d7eca4829730dad87
     columns:
     - orth
     - lex.base

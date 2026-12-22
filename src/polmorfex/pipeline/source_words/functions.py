@@ -16,6 +16,11 @@ from polmorfex.core.io import (
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import SOURCE_WORDS_DIRNAME, SUMMARY_FILENAME
 from polmorfex.core.source_flags import public_source_ids, require_supported
+from polmorfex.pipeline.ccpl_cleanup import (
+    CCPL_SOURCE,
+    CcplTokenContext,
+    ccpl_sentence_contexts,
+)
 from polmorfex.pipeline.constants import TSV_SUFFIX
 from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_CLEANUP_SOURCES,
@@ -186,6 +191,49 @@ def _attach_plwn_relation_types(
             for key in (PLWN_SYNSETS_KEY, PLWN_ENTRIES_KEY):
                 if key in tbl_meta:
                     tbl_meta[key]["relation_types_file"] = rt_meta
+
+
+def _iter_ccpl_rows(
+    raw: RawSource,
+    table: str,
+    files: list[str],
+    reshaped: Reshape,
+) -> Iterator[tuple[str, Row, CcplTokenContext]]:
+    """Yield CCPL rows paired with sentence-level sequence context."""
+    first = raw.files[files[0]][table]
+    split = reshaped.splitter(first["path"])
+    columns = reshaped.columns(first)
+    for number, record in enumerate(raw.records_in(table, files), start=1):
+        key = f"{record.file}\t{record.number}"
+        sent_rows = list(reshaped.rows_for(record, number, split, columns))
+        contexts = ccpl_sentence_contexts(sent_rows)
+        for row, ctx in zip(sent_rows, contexts, strict=True):
+            yield key, row, ctx
+
+
+def _write_table_rows(
+    stack: ExitStack,
+    writers: TableWriters,
+    raw: RawSource,
+    location: tuple[str, list[str], Path],
+    layout: tuple[Reshape | None, str | None],
+) -> None:
+    """Stream rows of one table into ``writers``."""
+    table, files, path = location
+    reshaped, partition = layout
+    if raw.source == CCPL_SOURCE and reshaped is not None:
+        for key, row, ctx in _iter_ccpl_rows(raw, table, files, reshaped):
+            part = partition_name(row[partition]) if partition else table
+            target = (
+                path.with_name(f"{part}{TSV_SUFFIX}") if partition else path
+            )
+            writers.ccpl_context = ctx
+            writers.write(stack, part, target, row, key)
+        return
+    for key, row in table_rows(raw, table, files, reshaped):
+        part = partition_name(row[partition]) if partition else table
+        target = path.with_name(f"{part}{TSV_SUFFIX}") if partition else path
+        writers.write(stack, part, target, row, key)
 
 
 def export_table(
@@ -396,12 +444,9 @@ def export_table(
         mapped_values={},
     )
     with ExitStack() as stack:
-        for key, row in table_rows(raw, table, files, reshaped):
-            part = partition_name(row[partition]) if partition else table
-            target = (
-                path.with_name(f"{part}{TSV_SUFFIX}") if partition else path
-            )
-            writers.write(stack, part, target, row, key)
+        _write_table_rows(
+            stack, writers, raw, (table, files, path), (reshaped, partition)
+        )
     writers.finalize_etymology_nodes()
     base_lifted = reshaped.describe(first) if reshaped else {}
     return _collect_table_summaries(
