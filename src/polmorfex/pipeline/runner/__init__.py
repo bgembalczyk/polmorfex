@@ -3,7 +3,6 @@
 from polmorfex.pipeline.runner.constants import STAGES
 from polmorfex.pipeline.runner.dataclasses import (
     PipelineOptions,
-    PipelineResult,
     StageDefinition,
 )
 from polmorfex.pipeline.runner.functions import (
@@ -13,6 +12,7 @@ from polmorfex.pipeline.runner.functions import (
     stage_range,
     validate_stage_specs,
 )
+from polmorfex.pipeline.runner.pipeline_result import PipelineResult
 from polmorfex.pipeline.runner.protocols import StageResult, StageTask
 from polmorfex.pipeline.runner.registry import (
     DEPENDENCIES,

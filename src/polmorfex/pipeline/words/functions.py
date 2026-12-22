@@ -51,11 +51,8 @@ from polmorfex.pipeline.words.constants import (
     SOURCE_COLUMNS,
     WORD_COLUMNS,
 )
-from polmorfex.pipeline.words.dataclasses import (
-    MergedWords,
-    WordsOptions,
-    WordsResult,
-)
+from polmorfex.pipeline.words.dataclasses import WordsOptions, WordsResult
+from polmorfex.pipeline.words.merged_words import MergedWords
 from polmorfex.readers import coarse_pos
 
 if TYPE_CHECKING:

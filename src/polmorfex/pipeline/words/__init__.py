@@ -13,11 +13,7 @@ from polmorfex.pipeline.words.constants import (
     SOURCE_COLUMNS,
     WORD_COLUMNS,
 )
-from polmorfex.pipeline.words.dataclasses import (
-    MergedWords,
-    WordsOptions,
-    WordsResult,
-)
+from polmorfex.pipeline.words.dataclasses import WordsOptions, WordsResult
 from polmorfex.pipeline.words.functions import (
     casing,
     collect_words,
@@ -35,6 +31,7 @@ from polmorfex.pipeline.words.functions import (
     write_removed_tables,
     write_table,
 )
+from polmorfex.pipeline.words.merged_words import MergedWords
 
 __all__ = [
     "DICTIONARIES",
