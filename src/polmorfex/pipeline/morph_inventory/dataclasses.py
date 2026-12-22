@@ -277,9 +277,9 @@ class UpstreamContext:
     @classmethod
     def load(cls, opts: MorphInventoryOptions) -> UpstreamContext:
         """Load what the inventory needs from the earlier stages."""
-        # Local import: the stage functions import this module at
-        # module level, so a top-level import would be circular.
-        from polmorfex.pipeline.morph_inventory.functions import (  # noqa: PLC0415
+        # Local import: the stage's loading module imports this module
+        # at module level, so a top-level import would be circular.
+        from polmorfex.pipeline.morph_inventory.loading import (  # noqa: PLC0415
             load_base_lemma_masks,
             load_deriv_meta,
             load_derivations_compounds_and_masks,
@@ -354,9 +354,9 @@ class UpstreamContext:
         proper: bool,
     ) -> Iterator[WordRecord]:
         """Yield the word records of the inflection tables."""
-        # Local import: the stage functions import this module at
-        # module level, so a top-level import would be circular.
-        from polmorfex.pipeline.morph_inventory.functions import (  # noqa: PLC0415
+        # Local import: the stage's loading module imports this module
+        # at module level, so a top-level import would be circular.
+        from polmorfex.pipeline.morph_inventory.loading import (  # noqa: PLC0415
             iter_relation_infl_meta,
         )
 
