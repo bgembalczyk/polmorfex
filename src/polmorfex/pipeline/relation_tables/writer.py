@@ -22,6 +22,9 @@ from polmorfex.pipeline.relation_tables import functions
 from polmorfex.pipeline.relation_tables.constants import (
     INFLECTION_FLAG_COLUMNS,
 )
+from polmorfex.pipeline.relation_tables.data_classes import (
+    WrittenRelationTables,
+)
 from polmorfex.pipeline.relation_tables.functions import (
     format_deriv_meta,
     pair_sampling,
@@ -337,3 +340,12 @@ class RelationTablesWriter:
             self.opts.ambiguous_sample_modulus,
             self.public_sources,
         )
+
+    def finish(self, part: PartitionedRelations) -> WrittenRelationTables:
+        """Write every queue and table, then build the result."""
+        # Same order as the former write_relation_tables sequence:
+        # linguistic queues, deferred queues, then the active tables.
+        self.write_linguistic_queues(part)
+        self.write_deferred_queues(part)
+        self.write_active_tables(part)
+        return WrittenRelationTables(**self.written)

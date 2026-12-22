@@ -39,19 +39,14 @@ class WrittenRelationTables:
         public_sources: int,
     ) -> WrittenRelationTables:
         """Write every table, deferred queue, and linguistic queue."""
-        # Local import: the stage functions import this module at
-        # module level, so a top-level import would be circular.
-        from polmorfex.pipeline.relation_tables.functions import (  # noqa: PLC0415
-            write_active_tables,
-            write_deferred_queues,
-            write_linguistic_queues,
+        # Local import: writer.py imports this module at module
+        # level, so a top-level import would be circular.
+        from polmorfex.pipeline.relation_tables.writer import (  # noqa: PLC0415
+            RelationTablesWriter,
         )
 
-        return cls(
-            **write_linguistic_queues(opts, part, annotations, public_sources),
-            **write_deferred_queues(opts, part, annotations, public_sources),
-            **write_active_tables(opts, part, annotations, public_sources),
-        )
+        writer = RelationTablesWriter(opts, annotations, public_sources)
+        return writer.finish(part)
 
     def active_tables_section(self) -> dict[str, object]:
         """Return the active tables section of ``SUMMARY.yaml``."""
