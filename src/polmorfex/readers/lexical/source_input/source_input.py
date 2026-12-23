@@ -103,7 +103,9 @@ class SourceInput:
             raise ValueError(msg) from exc
 
     def _iter_korba_zip(self) -> Iterator[RichRecord]:
-        assert self.members is not None  # noqa: S101
+        if self.members is None:
+            msg = "KORBA zip members are not set"
+            raise RuntimeError(msg)
         with zipfile.ZipFile(self.path) as archive:
             for member in self.members:
                 try:

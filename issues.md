@@ -1170,7 +1170,7 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
 
 ### REF-255 — zastąpić `assert` w kodzie produkcyjnym (`S101`) jawnymi sprawdzeniami
 
-- [ ] Usunąć `# noqa: S101` z `src/polmorfex/pipeline/words/merged_words.py`,
+- [x] Usunąć `# noqa: S101` z `src/polmorfex/pipeline/words/merged_words.py`,
   `src/polmorfex/pipeline/word_extraction/word_table.py` i
   `src/polmorfex/readers/lexical/source_input/source_input.py`: zamienić
   `assert ...` używane do zawężania typu na jawne `if ... : raise
