@@ -2752,16 +2752,22 @@ reguły NKJP1M.
   - `ConflictRule(order, source, yields_to, name, removed_because)`
     i rejestr `CONFLICT_RULES`: para tylko ze źródła `source` przegrywa,
     gdy słowo ma parę ze źródła z maski `yields_to`,
-  - zbiór `ARCHAIC_SOURCES`: para wyłącznie z tych źródeł jest dawna.
+  - rejestr `ARCHAIC_SPLITS`: funkcja źródła dzieląca pary na
+    współczesne i dawne; reguły konfliktów pomijają bity źródeł
+    z tego rejestru.
 - [ ] Zarejestrować reguły w pakietach źródeł:
-  - `korba` w `ARCHAIC_SOURCES`,
+  - `korba` w `ARCHAIC_SPLITS`: `KorbaArchaicSplit.split`,
   - `nkjp1m`: `order=1`, ustępuje źródłom z `Capability.DICTIONARY`,
     z `removed_because`, czyli trafia do logu usuniętych,
   - `polimorf`: `order=2`, ustępuje SGJP, bez `removed_because`, czyli
     trafia do kolejki.
-- [ ] `resolve_source_conflicts` ma stosować reguły z rejestru,
-  a `split_korba_archaic` stać się `split_archaic`. Usunąć
-  `NON_DICT_SOURCES`; zastępuje je `Capability.DICTIONARY`.
+- [ ] Przenieść `KorbaArchaicSplit` z
+  `relation_partition/named_tuples.py` do
+  `source_modules/korba/archaic_split.py`, a `split_korba_archaic`
+  zamienić na jego metodę klasową `split` (polecenie użytkownika
+  2026-12-24).
+- [ ] `resolve_source_conflicts` ma stosować reguły z rejestru.
+  Usunąć `NON_DICT_SOURCES`; zastępuje je `Capability.DICTIONARY`.
 - [ ] W `PartitionedRelations` zastąpić oba pola przez
   `removed_conflicts` (lista `RemovedRule`) i `deferred_conflicts`
   (słownik według nazwy reguły).
@@ -2784,6 +2790,55 @@ reguły NKJP1M.
   wynik podziału był identyczny, razem z kolejnością. Czas (najlepszy
   z trzech): 1,10 → 1,07 s na parach prawdziwych i 0,92 → 1,00 s na
   przemieszanych.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_base_lemmas_and_relations.py`,
+  `test_core.py` i `test_golden.py`.
+
+### REF-360 — `relation_partition`: funkcje jako metody klas wyników
+
+Polecenie użytkownika 2026-12-24. Po REF-359, które przenosi
+`split_korba_archaic` do `KorbaArchaicSplit.split` w pakiecie `korba`.
+
+- [ ] Zamienić funkcje z `relation_partition/functions.py`:
+
+  | Funkcja | Metoda |
+  | --- | --- |
+  | `resolve_source_conflicts` | `SourceConflictResolution.resolve` |
+  | `partition_derivations` | `DerivationPartition.build` |
+  | `resolve_participle_gerund_chains` | `ParticipleChainResolution.resolve` |
+  | `split_contemporary_infl` | `ContemporaryInflSplit.split` |
+  | `split_by_lemma_count` | `LemmaCountSplit.split` |
+  | `promote_multi_lemma_infl` | `MultiLemmaPromotion.promote` |
+  | `split_proper_names` | `ProperNameSplit.split` |
+
+- [ ] Usunąć trzy delegacje do istniejących metod:
+  `resolve_qualified_multi_lemma` (`QualifiedSplit.resolve`),
+  `partition_word_relations` (`PartitionedRelations.build`)
+  i `collect_related_words` (`PartitionedRelations.related_words`).
+  Testy w `test_core.py` i `test_base_lemmas_and_relations.py` mają
+  wołać `PartitionedRelations.build`.
+- [ ] Każdą klasę z metodą przenieść z `named_tuples.py` do własnego
+  modułu, jak `QualifiedSplit`; w `named_tuples.py` zostają
+  `DeferredRow` i `DerivMeta`. Bez tego `named_tuples.py`
+  i `functions.py` importowałyby się nawzajem.
+- [ ] Usunąć lokalny import w `PartitionedRelations.build` razem z jego
+  `noqa: PLC0415` (REF-236); cykl znika.
+- [ ] W `functions.py` zostają funkcje pomocnicze (morfemy, części
+  mowy, maski `meta`, `participle_shortcuts_for_word`); polecenie ich
+  nie obejmuje.
+- Ciała funkcji przenieść bez zmian, z zachowaniem kolejności par.
+- Powiązane: REF-312 (wywołania `group_pairs_by_word` trafiają do
+  `SourceConflictResolution.resolve`
+  i `ParticipleChainResolution.resolve`), REF-351
+  (`partition_removed_rules`).
+- Prototyp REF-359 i REF-360 razem (kopia repozytorium, 2026-12-24):
+  Ruff, `mypy --strict src tests`, `lint-imports` i 557 testów
+  przeszły, 182 pliki z etapów 00b–04 były identyczne, a podział
+  339 401 par (prawdziwych i z przemieszanymi maskami) identyczny,
+  razem z kolejnością. Po usunięciu rejestracji `korba` pary tylko
+  z KORBA zostają wśród aktywnych, bez błędu. `functions.py` skrócił
+  się z 587 do 267 linii.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_base_lemmas_and_relations.py`,
