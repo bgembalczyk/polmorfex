@@ -1813,14 +1813,17 @@ a przycinanie pojedynczego przedziału jest już metodą
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   `test_morph_inventory.py` i `test_golden.py`.
 
-### REF-340 — `lift_of` jako metoda klasowa `Lift`
+### REF-340 — `lift_of` jako metoda klasowa `Lift`, bez `splitter`
 
 - [ ] Zamienić funkcję `lift_of` z
   `src/polmorfex/pipeline/lifted_tables/registry.py` na metodę klasową
   `Lift.of(source, path="")` w `lifted_tables/lift.py`. Decyzja
   użytkownika 2026-12-23.
-- [ ] Usunąć starą funkcję oraz jej import i wpis w `__all__`
-  w `lifted_tables/__init__.py`. Nie zostawiać aliasu.
+- [ ] Usunąć także funkcję `splitter` z `registry.py`. Byłaby tylko
+  skrótem do `Lift.of(source, path).split_cells`; wpisać to wyrażenie
+  w miejscach wywołań. Decyzja użytkownika 2026-12-23.
+- [ ] Usunąć importy obu funkcji i ich wpisy w `__all__`
+  w `lifted_tables/__init__.py`. Nie zostawiać aliasów.
 - Rejestr ma należeć do klasy, jak w REF-314, żeby `lift.py` nie
   importował `registry.py`:
 
@@ -1830,11 +1833,15 @@ a przycinanie pojedynczego przedziału jest już metodą
 
   W `registry.py` ustawić `LIFTS = Lift.registry`. Nazwa `LIFTS` i jej
   eksport zostają, bo używają jej moduły źródeł.
-- Zaktualizować wywołania: `splitter` w `registry.py`,
-  `source_words/reshape.py` i `tests/source_modules/test_plwordnet.py`.
+- Zaktualizować wywołania w `source_words/reshape.py` oraz
+  w `test_korba.py`, `test_kaikki_enwiktionary.py`
+  i `test_plwordnet.py` z `tests/source_modules/`.
+- Pole `Reshape.splitter` i typ `Splitter` zostają: pole wybiera funkcję
+  podziału dla tabeli i używa go `source_words/functions.py`.
 - Zachować wybór ustawień tabeli po nazwie pliku bez rozszerzenia
   i powrót do ustawień źródła, gdy tabela nie ma własnych.
-- Prototyp tej postaci (kopia repozytorium, 2026-12-23): Ruff,
+- Prototyp tej postaci, już bez `splitter` (kopia repozytorium,
+  2026-12-23): Ruff,
   `mypy --strict src tests`, `lint-imports` i `pytest` (557 testów)
   przeszły.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
@@ -1963,6 +1970,42 @@ a przycinanie pojedynczego przedziału jest już metodą
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `tests/source_modules/`,
   `test_source_words.py` i `test_golden.py`.
+
+### REF-345 — `ExampleKey` jako `NamedTuple`
+
+- [ ] Zamienić alias `ExampleKey` z `src/polmorfex/pipeline/types.py` na
+  klasę `NamedTuple` w nowym pliku `morph_stats/example_key.py`.
+  Używa go tylko `morph_stats`. Decyzja użytkownika 2026-12-23.
+
+  ```python
+  class ExampleKey(NamedTuple):
+      """An example word; the field order is the ranking order."""
+
+      outside_nkjp: bool
+      negated_freq: int
+      word_len: int
+      morphs: str
+      shown_mask: int
+  ```
+
+- Nie zmieniać kolejności pól: sortowanie i porównanie krotek wybiera
+  przykłady, najpierw z NKJP, potem częstsze i krótsze.
+- Zastąpić odczyty po numerach nazwami pól: `[3]` to `morphs`, a `[4]` to
+  `shown_mask`. Są w `counters.py` (`add_example`, `format_examples`),
+  `BaseMorphStats.record_common` i `MorphTableWriter._write_role_table`.
+- W `add_example` łączyć źródła powtórzonego przykładu przez `_replace`,
+  a w `RecordContext.from_record` tworzyć `ExampleKey` z
+  `outside_nkjp=not in_nkjp`.
+- Usunąć alias z `pipeline/types.py`. REF-339 zmienia te same funkcje na
+  metody; zadanie wykonane jako drugie ma uwzględnić pierwsze.
+- Prototyp (kopia repozytorium, razem z REF-340, 2026-12-23): Ruff,
+  `mypy --strict src tests`, `lint-imports` i `pytest` (557 testów)
+  przeszły. Utworzenie klucza trwa 121 ns zamiast 23 ns, a `_replace`
+  306 ns zamiast 69 ns; czas porównania się nie zmienia (29 ns).
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`
+  i `test_golden.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
