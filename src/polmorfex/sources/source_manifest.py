@@ -39,7 +39,8 @@ class SourceManifest:
     @classmethod
     def load(cls, manifest_path: Path) -> SourceManifest:
         """Load and validate a single ``SOURCE.yaml`` manifest."""
-        # Local import: manifest imports this module at module level.
+        # Local import breaks the cycle: polmorfex.sources.manifest
+        # imports SourceManifest from this module at module level.
         from polmorfex.sources.manifest import (  # noqa: PLC0415
             parse_file_entry,
             require_str,

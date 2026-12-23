@@ -1010,7 +1010,7 @@ tests`, `pytest` (534 testy) — bez błędów.
 
 ### REF-244 — usunąć `noqa: PLC0415` z `source_manifest.py`
 
-- [ ] Usunąć 1 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+- [x] Usunąć 1 komentarz(e) `# noqa: PLC0415` (import wewnątrz
   funkcji) z `src/polmorfex/sources/source_manifest.py`: przenieść te importy na poziom modułu (typy używane
   tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
 - Jeśli przeniesienie powoduje import cykliczny (sprawdzić
@@ -1019,6 +1019,16 @@ tests`, `pytest` (534 testy) — bez błędów.
   komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
   pozostawione importy.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+Wykonano 2026-12-23: przeniesienie importów na poziom modułu powoduje cykl
+(`manifest.py` importuje `SourceManifest` z `source_manifest` na poziomie
+modułu — każda kolejność bezpośredniego importu kończy się `ImportError:
+cannot import name 'parse_file_entry' from partially initialized module
+...`), więc zgodnie z punktem wyżej pozostawiono lokalny import
+`parse_file_entry, require_str` z `polmorfex.sources.manifest` z
+`# noqa: PLC0415` w `SourceManifest.load`, a komentarz nad nim wskazuje
+moduł tworzący cykl. Bramki: `ruff check`, `ruff format`, `mypy --strict
+src tests`, `pytest` (534 testy) — bez błędów.
 
 ### REF-245 — usunąć `noqa: PLC0415` z `source_file.py`
 
