@@ -1910,30 +1910,34 @@ def _build_full_fixture(tmp_path: Path) -> tuple[Path, Path]:
     return sources_dir, stages_dir
 
 
-def export_nkjp(tmp_path: Path) -> tuple[Path, dict[str, Any]]:
-    """Run Stage 00b over two NKJP1M sentences."""
-    sentences = [
-        {
-            "cposes": ["N", "V"],
-            "lemmas": ["kot", "spać"],
-            "nps": [False, True],
-            "poses": ["subst", "fin"],
-            "tags": ["subst:sg:nom:m1", "fin:sg:ter:imperf"],
-            "tokens": ["Kot", "śpi"],
-            "split": "train",
-            "dataset": "nkjp1m",
-        },
-        {
-            "cposes": ["N"],
-            "lemmas": ["pies"],
-            "nps": [False],
-            "poses": ["subst"],
-            "tags": ["subst:sg:nom:m1"],
-            "tokens": ["Pies"],
-            "split": "test",
-            "dataset": "nkjp1m",
-        },
-    ]
+def export_nkjp(
+    tmp_path: Path,
+    sentences: list[dict[str, Any]] | None = None,
+) -> tuple[Path, dict[str, Any]]:
+    """Run Stage 00b over NKJP1M ``sentences``."""
+    if sentences is None:
+        sentences = [
+            {
+                "cposes": ["N", "V"],
+                "lemmas": ["kot", "spać"],
+                "nps": [False, True],
+                "poses": ["subst", "fin"],
+                "tags": ["subst:sg:nom:m1", "fin:sg:ter:imperf"],
+                "tokens": ["Kot", "śpi"],
+                "split": "train",
+                "dataset": "nkjp1m",
+            },
+            {
+                "cposes": ["N"],
+                "lemmas": ["pies"],
+                "nps": [False],
+                "poses": ["subst"],
+                "tags": ["subst:sg:nom:m1"],
+                "tokens": ["Pies"],
+                "split": "test",
+                "dataset": "nkjp1m",
+            },
+        ]
     sources = tmp_path / "sources"
     write_manifest(sources / "lexical" / "nkjp1m", ["a.jsonl"], "git")
     write_nkjp(tmp_path / "raw", sentences)

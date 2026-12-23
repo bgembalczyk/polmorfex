@@ -38,7 +38,6 @@ from tests.test_helpers import (
     token_node,
     write_ccpl,
     write_manifest,
-    write_nkjp,
 )
 
 if TYPE_CHECKING:
@@ -195,22 +194,8 @@ def test_nkjp1m_unquoted_escaping_round_trip(tmp_path: Path) -> None:
             "dataset": "nkjp1m",
         }
     ]
-    sources = tmp_path / "sources"
-    write_manifest(sources / "lexical" / "nkjp1m", ["a.jsonl"], "git")
-    write_nkjp(tmp_path / "raw", sentences)
-    result = export_source_words(
-        SourceWordsOptions(
-            raw_dir=tmp_path / "raw",
-            sources_dir=sources,
-            output_dir=tmp_path / "words",
-            sources=("nkjp1m",),
-        )
-    )
-    directory = result.summary_path.parent
-    summary = load_yaml_mapping(
-        (directory / "SUMMARY.yaml").read_text("utf-8")
-    )
-    rows = extract(directory, summary["tables"]["nkjp1m"], tmp_path)
+    directory, table = export_nkjp(tmp_path, sentences)
+    rows = extract(directory, table, tmp_path)
     assert [r["word"] for r in rows] == ['\\"', "\\\\", 'a\\"b\\\\c']
     assert [r["lemmas"] for r in rows] == ['"\\""', '"\\\\"', '"a\\"b\\\\c"']
     assert [r["poses"] for r in rows] == ['"interp"', '"xxx"', '"subst"']
