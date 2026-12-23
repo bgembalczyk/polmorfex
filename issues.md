@@ -1841,6 +1841,31 @@ a przycinanie pojedynczego przedziału jest już metodą
   `uv run pytest -q`, zwłaszcza `test_plwordnet.py`
   i `test_source_words.py`.
 
+### REF-341 — przenieść `kaikki_keys.py` do pakietów źródeł Kaikki
+
+- [ ] Przenieść stałe z
+  `src/polmorfex/pipeline/lifted_tables/kaikki_keys.py` do
+  `src/polmorfex/source_modules/` i usunąć stary plik. Decyzja
+  użytkownika 2026-12-23. Plik zawiera 21 stałych i żadna nie jest
+  wspólna dla obu źródeł, więc rozdzielić go według przedrostka:
+  - `KAIKKI_EN_*` (13) → `kaikki_enwiktionary/constants.py`;
+  - `KAIKKI_PL_*` (8) → `kaikki_plwiktionary/constants.py`.
+- Nie tworzyć dla nich `_families/kaikki/`. Zmienia to ustalenie z SRC-07
+  i SRC-08, które zaliczały ten plik do kodu wspólnego.
+- Zaktualizować importy w `__init__.py` obu pakietów
+  i w `tests/test_singleton_lists.py`. Nie zostawiać reeksportu
+  w `lifted_tables`. Zachować nazwy, wartości, kolejność i komentarze.
+- Zmiana plików w `source_modules/` zmienia odcisk kodu wszystkich
+  etapów (`run_manifest.code_fingerprint`), więc następny przebieg uzna
+  je za nieaktualne. Dane się nie zmieniają.
+- Prototyp (kopia repozytorium, 2026-12-23): wartości wszystkich stałych
+  identyczne; Ruff, `mypy --strict src tests`, `lint-imports` i `pytest`
+  (557 testów) przeszły.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_kaikki_enwiktionary.py`,
+  `test_singleton_lists.py` i `test_source_modules.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
@@ -2460,7 +2485,7 @@ Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor
   - wpisy `Lift` w `src/polmorfex/pipeline/lifted_tables/registry.py` i klucze w `src/polmorfex/pipeline/lifted_tables/kaikki_keys.py`
   - wpisy EN w `src/polmorfex/pipeline/singleton_lists.py` (`head_templates`, `inflection_templates`, obiekty rozpakowywane)
   - kolumny próbki w `sample_words.py`
-- Kod wspólny (zostaje w rdzeniu lub rodzinie): czytnik, `kaikki_rich.py`, `kaikki_keys.py`, adapter — rodzina `_families/kaikki/` wspólna z `kaikki_plwiktionary`.
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): czytnik, `kaikki_rich.py`, adapter — rodzina `_families/kaikki/` wspólna z `kaikki_plwiktionary`. Klucze z `kaikki_keys.py` nie są wspólne; rozdziela je REF-341.
 - Testy do przeniesienia lub rozdzielenia: `tests/test_word_readers.py`, `tests/test_singleton_lists.py`, `tests/test_source_words.py`, `tests/test_kaikki_rich_00c.py`.
 - Dokumentacja: sekcje Kaikki EN w `docs/00b-kolumny.md` i `docs/00c-audyt.md`.
 - Manifest: `data/sources/lexical/kaikki_enwiktionary/SOURCE.yaml` (grupa `lexical`).
@@ -2478,7 +2503,7 @@ Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor
   - ekstraktor 00b `kaikki` i adapter 00c `adapters.kaikki(reader=KaikkiPlWiktionaryReader)`
   - wpisy `Lift` w `src/polmorfex/pipeline/lifted_tables/registry.py` i klucze w `lifted_tables/kaikki_keys.py`
   - kolumny próbki w `sample_words.py`
-- Kod wspólny (zostaje w rdzeniu lub rodzinie): jak w `kaikki_enwiktionary` — rodzina `_families/kaikki/`.
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): jak w `kaikki_enwiktionary` — rodzina `_families/kaikki/`. Klucze z `kaikki_keys.py` rozdziela REF-341.
 - Testy do przeniesienia lub rozdzielenia: `tests/test_word_readers.py`, `tests/test_singleton_lists.py`, `tests/test_kaikki_rich_00c.py`, `tests/test_sample_words.py`.
 - Dokumentacja: sekcje Kaikki PL w `docs/00b-kolumny.md` i `docs/00c-audyt.md`.
 - Manifest: `data/sources/lexical/kaikki_plwiktionary/SOURCE.yaml` (grupa `lexical`).
