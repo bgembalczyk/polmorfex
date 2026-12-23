@@ -696,6 +696,9 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   reeksport). Pozostałe 32 wymagają dodania listy. Uwzględnić m.in.
   `_GROUP_FILES` w `pipeline/run_manifest/constants.py` i wszystkie
   dziesięć stałych `core/io/constants.py`, w tym `LEMMA_INDEX_SCHEMA`.
+- REF-366 (polecenie z 2026-12-24) usuwa reeksport `STAGES`
+  z `runner/constants.py`; jego `__all__` ma po nim zawierać tylko
+  aliasy zakresu etapów.
 - [ ] Dodać `__all__` także do `src/polmorfex/core/paths.py`
   (polecenie użytkownika 2026-12-23): wszystkie 48 zdefiniowane tam
   stałe, bez importowanego `Path`.
@@ -3004,6 +3007,26 @@ Polecenie użytkownika 2026-12-24 dotyczące
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_run_manifest.py`
   i `test_morph_inventory.py`.
+
+### REF-366 — `runner/constants.py`: aliasy zakresu zamiast reeksportu
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Przenieść `_RANGE_START_ALIASES` i `_RANGE_END_ALIASES`
+  z `runner/dataclasses.py` do `runner/constants.py` jako
+  `RANGE_START_ALIASES` i `RANGE_END_ALIASES`, bo czyta je inny moduł.
+- [ ] Usunąć z `runner/constants.py` import i reeksport `STAGES`;
+  `__all__` ma zawierać obie nowe stałe.
+- [ ] Wszystkie moduły `runner/`, które brały stamtąd `STAGES`, mają
+  importować je z `pipeline/constants.py`. Pakiet `runner` nadal
+  eksportuje `STAGES`; polecenie tego nie obejmuje.
+- Zmienia stan opisany w REF-298 (nowsze polecenie ma pierwszeństwo).
+- Prototyp (kopia repozytorium z REF-364 i REF-365, 2026-12-24): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
+  a 182 pliki z etapów 00b–04 były identyczne.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_stage_boundaries.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
