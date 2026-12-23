@@ -1386,7 +1386,7 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
 
 ### REF-268 — A4-1: pomiar i spike — agregacje PyArrow zamiast `Counter` w etapie 04 (`morph_stats`)
 
-- [ ] Cel (bez nowej zależności): sprawdzić, czy `MorphCollector`
+- [x] Cel (bez nowej zależności): sprawdzić, czy `MorphCollector`
   (`pipeline/morph_stats/`) można zastąpić agregacją PyArrow
   (`list_flatten` + `Table.group_by`), co przy REF-156 dało 0,024 s
   wobec 1,158 s na 200 tys. słów.
@@ -1396,6 +1396,7 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
   Jeśli zgodne — dopisać zadanie wdrożeniowe do `issues.md` jako REF
   z numerem kolejnym.
 - Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać konfiguracji ruff/mypy/hooków i nie dodawać `noqa`.
+- Wykonanie (ręcznie, 2026-12-23): liczniki PyArrow zgodne z tabelami 04 (prefiksy 226/226, sufiksy 369/369), ale bez zysku w czasie (12,4 s wobec 10,4 s pętli Pythona) i z większą pamięcią; zadania wdrożeniowego nie dopisano. Szczegóły: `agents/wiki/audyt-gotowych-rozwiazan.md`.
 
 ### REF-269 — A4-2: `import-linter` zamiast własnego `tests/test_import_graph.py`
 
