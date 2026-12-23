@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
+from polmorfex.sources import download
 from polmorfex.sources.source_error import SourceError
 
 if TYPE_CHECKING:
@@ -49,7 +50,8 @@ class SourceFile:
     @classmethod
     def from_mapping(cls, raw: object, ctx: str) -> SourceFile:
         """Parse one file entry of a source manifest."""
-        # Local import: manifest imports this module at module level.
+        # Local import: polmorfex.sources.manifest imports this module
+        # at module level, so a top-level import would be circular.
         from polmorfex.sources.manifest import (  # noqa: PLC0415
             parse_checksums,
             require_str,
@@ -109,9 +111,6 @@ class SourceFile:
 
     def verify(self, file_path: Path, algorithm: str, digest: str) -> None:
         """Raise ``SourceError`` if ``file_path`` fails its checks."""
-        # Local import: keeps download helpers out of import cycles.
-        from polmorfex.sources.download import compute_digest  # noqa: PLC0415
-
         if not file_path.is_file():
             msg = f"Missing source file: {file_path}"
             raise SourceError(msg)
@@ -123,7 +122,7 @@ class SourceFile:
                     f"expected {self.expected_bytes}, got {actual_bytes}"
                 )
                 raise SourceError(msg)
-        actual = compute_digest(file_path, algorithm)
+        actual = download.compute_digest(file_path, algorithm)
         if actual != digest:
             msg = (
                 f"SHA-{algorithm[3:]} mismatch for {file_path}: "
@@ -143,12 +142,11 @@ class SourceFile:
         self, url: str, target: Path, algorithm: str, digest: str
     ) -> None:
         """Download ``url`` to ``target`` after the file checks."""
-        # Local import: tests patch ``download_file`` in its module.
-        from polmorfex.sources.download import download_file  # noqa: PLC0415
-
+        # Attribute access keeps ``download_file`` patchable in
+        # its module (tests patch it there).
         target.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=target.parent) as temporary:
             part_path = Path(temporary) / target.name
-            download_file(url, part_path)
+            download.download_file(url, part_path)
             self.verify(part_path, algorithm, digest)
             part_path.replace(target)

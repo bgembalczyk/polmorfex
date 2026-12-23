@@ -1032,7 +1032,7 @@ src tests`, `pytest` (534 testy) — bez błędów.
 
 ### REF-245 — usunąć `noqa: PLC0415` z `source_file.py`
 
-- [ ] Usunąć 3 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+- [x] Usunąć 3 komentarz(e) `# noqa: PLC0415` (import wewnątrz
   funkcji) z `src/polmorfex/sources/source_file.py`: przenieść te importy na poziom modułu (typy używane
   tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
 - Jeśli przeniesienie powoduje import cykliczny (sprawdzić
