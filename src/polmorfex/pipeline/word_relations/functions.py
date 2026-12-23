@@ -48,6 +48,7 @@ from polmorfex.pipeline.parsed_sources import (
 )
 from polmorfex.pipeline.polish_wfn import (
     AFFIX_LISTS,
+    MergeInputs,
     merge_polish_wfn,
     parsed_affixes,
     write_wfn_deferred,
@@ -295,13 +296,15 @@ def load_derivations(
     )
     morphynet = load_morphynet_derivations(morphynet_rows, allowed)
     wfn_deferred = merge_polish_wfn(
-        morphynet.kept,
-        opts.sources_dir,
-        opts.downloads_dir,
-        allowed,
-        links=wfn_links,
-        source_ids=source_ids,
-        affixes=affixes,
+        MergeInputs(
+            morphynet.kept,
+            opts.sources_dir,
+            opts.downloads_dir,
+            allowed,
+            links=wfn_links,
+            source_ids=source_ids,
+            affixes=affixes,
+        )
     )
     return LoadedDerivations(
         kept=morphynet.kept,
@@ -643,13 +646,15 @@ def run_unified_scan(
     affixes = parsed_affixes(affix_entries)
     morphynet = load_morphynet_derivations(morphynet_rows, allowed)
     wfn_deferred = merge_polish_wfn(
-        morphynet.kept,
-        opts.sources_dir,
-        opts.downloads_dir,
-        allowed,
-        links=wfn_links,
-        source_ids=source_ids,
-        affixes=affixes,
+        MergeInputs(
+            morphynet.kept,
+            opts.sources_dir,
+            opts.downloads_dir,
+            allowed,
+            links=wfn_links,
+            source_ids=source_ids,
+            affixes=affixes,
+        )
     )
     return UnifiedScanResult(
         relations=relations,

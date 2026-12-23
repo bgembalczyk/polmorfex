@@ -22,7 +22,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.core.types import Pair
-    from polmorfex.pipeline.types import Derivations
+    from polmorfex.pipeline.polish_wfn.merge_inputs import MergeInputs
     from polmorfex.readers import Entry
 from polmorfex.pipeline.polish_wfn.constants import (
     AFFIX_LISTS,
@@ -118,29 +118,25 @@ def affix_of(word: str, base: str) -> tuple[str, str] | None:
     return None
 
 
-def merge_polish_wfn(  # noqa: PLR0913
-    derivations: Derivations,
-    sources_dir: Path,
-    downloads_dir: Path,
-    allowed: frozenset[str],
-    *,
-    links: Iterable[Pair] | None = None,
-    source_ids: frozenset[str] | None = None,
-    affixes: tuple[set[tuple[str, str]], dict[tuple[str, str], str]]
-    | None = None,
-) -> list[tuple[Pair, str]]:
+def merge_polish_wfn(inputs: MergeInputs) -> list[tuple[Pair, str]]:
     """Add usable links to ``derivations``; return the deferred ones."""
+    links = inputs.links
     if links is None:
-        manifest = find_manifest(sources_dir, SourceFlag.POLISH_WFN.source_id)
-        (path,) = declared_files(manifest, downloads_dir, ".zip")
+        manifest = find_manifest(
+            inputs.sources_dir, SourceFlag.POLISH_WFN.source_id
+        )
+        (path,) = declared_files(manifest, inputs.downloads_dir, ".zip")
         links = read_links(path)
+    derivations = inputs.derivations
     known = {
         (meta.morpheme, meta.affix_type)
         for _, metas in derivations.values()
         for meta in metas
     }
     trusted, untrusted = (
-        read_affixes(sources_dir, source_ids) if affixes is None else affixes
+        read_affixes(inputs.sources_dir, inputs.source_ids)
+        if inputs.affixes is None
+        else inputs.affixes
     )
     known |= trusted
     # A second cut of the same type would spoil MorphyNet's one.
@@ -159,7 +155,7 @@ def merge_polish_wfn(  # noqa: PLR0913
         affix = affix_of(word, base)
         if not (is_word(word) and is_word(base)):
             reason = "not_a_word"
-        elif word not in allowed or base not in allowed:
+        elif word not in inputs.allowed or base not in inputs.allowed:
             reason = "lemma_not_in_stage01"
         elif affix is None:
             reason = "no_concatenation"

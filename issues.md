@@ -1149,12 +1149,16 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
 
 ### REF-253 — `PLR0913`: obiekt parametrów dla `merge_polish_wfn`
 
-- [ ] Usunąć `# noqa: PLR0913` z `merge_polish_wfn` w
+- [x] Usunąć `# noqa: PLR0913` z `merge_polish_wfn` w
   `src/polmorfex/pipeline/polish_wfn/functions.py`: pogrupować związane
   parametry w `@dataclass(frozen=True, slots=True)` (nowy moduł w pakiecie
   `polish_wfn`, np. `merge_inputs.py`, zgodnie z zasadą jedna klasa — jeden
   moduł) i poprawić wywołania w kodzie i testach.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+  Wykonane 2026-12-23: wszystkie parametry zebrane w `MergeInputs`
+  (nowy `merge_inputs.py`), poprawione dwa wywołania w
+  `word_relations/functions.py` i test; ruff, mypy i pytest (534 testy)
+  bez błędów.
 
 ### REF-254 — `PLR0913`/`PLR0917`: obiekt parametrów dla `collect_senses` (plWordNet)
 
