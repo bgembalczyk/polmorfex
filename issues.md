@@ -2886,6 +2886,47 @@ metoda `Derivations`, `pair_sampling` jako metoda `TsvSampling`.
   `uv run pytest -q`, zwłaszcza `test_base_lemmas_and_relations.py`,
   `test_polish_wfn.py` i `test_golden.py`.
 
+### REF-362 — `relations`: funkcje jako metody `Entry` i `Relations`
+
+Polecenie użytkownika 2026-12-24 dotyczące
+`pipeline/relations/functions.py`.
+
+- [ ] Przenieść do `Entry` (`readers/base/entry.py`):
+
+  | Funkcja | Metoda |
+  | --- | --- |
+  | `analysis_relations(entry, word)` | `Entry.analysis_relations(word)` |
+  | `entry_relations` | `Entry.relation_keys()` |
+  | `entry_details` | `Entry.relation_details()` |
+
+  Nazwa `relations` jest już polem `Entry`.
+- [ ] Przenieść typ `Detail` z `pipeline/types.py` do `core/types.py`,
+  bo `readers` nie może importować `pipeline`. Metody używają
+  `SYMMETRIC_RELATIONS` z `core/constants.py`.
+- [ ] Przenieść do `relations/relations.py`:
+  `merge_relation_buckets` jako `Relations.merge_buckets`,
+  `build_relations` jako `Relations.build`. `word_relations` ma wołać
+  `Relations.merge_buckets`.
+- [ ] Usunąć alias `rows = read_part_rows`; używać `read_part_rows`.
+- [ ] Zaktualizować eksporty i testy (`test_relations.py`,
+  `test_helpers.py`, `source_modules/test_obserwatorium_uw.py`).
+- Stan 2026-12-24: `build_relations` nie ma żadnych wywołań od AUD-11
+  (commit `4a6e70a`), a `spill_batches` woła tylko on. `spill` też nie
+  ma wywołań, a tylko on w produkcji woła funkcje z `Entry`; etap 02
+  liczy relacje funkcjami `record_batch_*` na tabelach Arrow. Po
+  zamianie metody `Entry` służą więc tylko `spill` i testom.
+- Powiązane: REF-354 dodaje do `Entry` `encode` i `sample_key`.
+- Prototyp (kopia repozytorium, 2026-12-24): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
+  a 182 pliki z etapów 00b–04 były identyczne. `build_relations`
+  i `Relations.build` na prawdziwych danych (5,5 mln słów) dały
+  identyczne `relations.tsv`, próbkę, statystyki i 2532 wiersze spoza
+  listy słów; czas 45,6 i 47,6 s (po jednym przebiegu).
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_relations.py`,
+  `source_modules/test_obserwatorium_uw.py` i `test_golden.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
