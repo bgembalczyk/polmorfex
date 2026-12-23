@@ -2007,7 +2007,7 @@ a przycinanie pojedynczego przedziału jest już metodą
   `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`
   i `test_golden.py`.
 
-### REF-346 — `manual_segmentations`: klasy wyników i metody `Annotation`
+### REF-346 — `manual_segmentations`: klasy zamiast krotek i metody klas
 
 Zmiany dotyczą funkcji z
 `src/polmorfex/pipeline/manual_segmentations/functions.py`. Decyzja
@@ -2018,13 +2018,20 @@ użytkownika 2026-12-23.
 
   | Funkcja | Zmiana | Pola klasy |
   | --- | --- | --- |
-  | `intervals` | zwraca `Intervals` | `runs: tuple[tuple[int, int], ...]` |
-  | `format_spans` | przyjmuje `SegmentSpans` | `segments: tuple[Intervals, ...] = ()` |
+  | `intervals` | wynikiem jest `Intervals` | `runs: tuple[tuple[int, int], ...]` |
+  | `format_spans` | argumentem jest `SegmentSpans` | `segments: tuple[Intervals, ...] = ()` |
   | `write_manual_segmentations` | zwraca `ManualSegmentations` | `table`, `coverage`: `dict[str, object]` |
 
 - [ ] Pole `Annotation.spans` opisać typem `SegmentSpans`
   z `field(default_factory=SegmentSpans)`; samo `SegmentSpans()` jako
   wartość domyślną odrzuca Ruff (RUF009).
+- [ ] Zamienić na metody nowych klas (decyzja użytkownika 2026-12-23):
+
+  | Funkcja | Metoda |
+  | --- | --- |
+  | `intervals(indexes)` | klasowa `Intervals.from_indexes(indexes)` |
+  | `format_spans(spans)` | `SegmentSpans.format()` |
+
 - [ ] Przenieść funkcje do klasy `Annotation`:
 
   | Funkcja | Metoda |
@@ -2037,8 +2044,8 @@ użytkownika 2026-12-23.
   Wyeksportować trzy nowe klasy.
 - `functions.py` nie będzie już tworzyć `Annotation`, więc ma importować
   ją tylko pod `TYPE_CHECKING`. Dzięki temu znika cykl: w `annotation.py`
-  przenieść oba lokalne importy na początek pliku i usunąć ich
-  `noqa: PLC0415`.
+  usunąć oba lokalne importy z `noqa: PLC0415`, a `partition`
+  importować na początku pliku.
 - Zaktualizować `morph_inventory/functions.py` (`Annotation.read` oraz
   `result.table` i `result.coverage` zamiast rozpakowania),
   `tests/test_manual_segmentations.py` i `annotation` w
