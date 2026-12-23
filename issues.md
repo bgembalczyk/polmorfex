@@ -2486,9 +2486,8 @@ użytkownika 2026-12-23). Wykonać po REF-351.
   `ParsedTables.paths` i `parquet_readers`.
 - Usunąć eksporty starych nazw, bez aliasów, a po REF-318 także
   `functions.py`.
-- Do potwierdzenia: po usunięciu `parsed_word_inputs` funkcje
-  `parquet_readers` i `read_parquet` z `parsed_parquet` będą używane
-  tylko w testach. Czy też je usunąć?
+- `parquet_readers` i `read_parquet`, używane potem tylko w testach,
+  usuwa REF-355.
 - Powiązane: REF-352 (`sample_line` bierze `Normalized`, a w
   `sample_items` zamiast `item[0]` będzie `item.entry`), REF-347 i
   REF-349 (`parsed_table_paths` to odtąd `ParsedTables.paths`). Zadanie
@@ -2503,52 +2502,74 @@ użytkownika 2026-12-23). Wykonać po REF-351.
   `uv run pytest -q`, zwłaszcza `test_parsed_sources.py`,
   `test_canonical_word.py` i `test_golden.py`.
 
-### REF-355 — klasa `ParquetRanges` jako wynik `parquet_ranges`
+### REF-355 — `parsed_parquet/reading.py`: klasy `ParsedBatch` i `ParquetRanges`
 
-- [ ] W `pipeline/parsed_parquet/` zastąpić wynik funkcji
-  `parquet_ranges` z `reading.py`, obecnie
-  `tuple[tuple[str, ...], list[range]]`, klasą (polecenie użytkownika
-  2026-12-23). Dodać ją do `named_tuples.py`, obok `Written` (REF-356
-  przenosi `Written` do własnego modułu):
+Polecenie użytkownika 2026-12-23 (klasa jako wynik `parquet_ranges`)
+i przegląd funkcji `parsed_parquet` z tego samego dnia. Wykonać po
+REF-354.
 
-  ```python
-  class ParquetRanges(NamedTuple):
-      """The columns to read, and the row groups of each reader."""
+| Funkcja | Werdykt |
+| --- | --- |
+| `decode_links` | `ParsedBatch.links()` |
+| `decode_inflection` | `ParsedBatch.inflections()` |
+| `decode_nested` | `analyses()`, `relations()`, `morphs()` i `_nested` |
+| `batch_entries` | `ParsedBatch.entries()` |
+| `grouped_values` | `ParsedBatch._grouped` |
+| `parquet_ranges` | klasowa `ParquetRanges.load(path, workers, columns)` |
+| `parquet_batch_readers` | `ParquetRanges.batch_readers()` |
+| `read_parquet_batches` | statyczna `ParquetRanges.read_batches` |
+| `check_schema` | `ParquetRanges._check_schema` |
+| `parquet_readers`, `read_parquet` | usunąć |
 
-      columns: tuple[str, ...]
-      groups: list[range]
-  ```
-
-- `parquet_readers` i `parquet_batch_readers`, jedyni wywołujący, mają
-  czytać pola `columns` i `groups`. Wyeksportować `ParquetRanges`
-  z `parsed_parquet`.
-- Zachować wybór kolumn i podział grup wierszy.
-- Prototyp (kopia repozytorium, razem z REF-354, 2026-12-23): Ruff,
-  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły.
+- [ ] Dodać `ParsedBatch` (`parsed_batch.py`, pole
+  `batch: pa.RecordBatch`). Wywołania w etapach 01 i 02 oraz
+  `manual_segmentations` to np. `ParsedBatch(batch).analyses()`. Znika
+  przy tym 10 `cast` w miejscach wywołań.
+- [ ] Dodać `ParquetRanges(NamedTuple)` (`parquet_ranges.py`) z polami
+  `path`, `columns` i `groups`. Zastępuje krotkę zwracaną przez
+  `parquet_ranges`.
+- `parquet_readers` i `read_parquet` po REF-354 są używane tylko
+  w testach. Testy dostają małą funkcję pomocniczą w `tests/`, która
+  buduje czytniki z `batch_readers()` i `ParsedBatch.entries()`.
+- Usunąć `reading.py` i eksporty starych nazw, bez aliasów.
+- Powiązane: REF-351 (`record_batch` używa `ParsedBatch`), REF-354
+  (`ParsedTables.batch_inputs` woła
+  `ParquetRanges.load(…).batch_readers()`).
+- Prototyp (kopia repozytorium z wykonanymi REF-351 i REF-354,
+  2026-12-23): Ruff, `mypy --strict src tests`, `lint-imports`
+  i 557 testów przeszły. Dla danych testowych i czterech procesów
+  182 pliki TSV, Parquet i logów z etapów 00b–04 były identyczne.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_parsed_sources.py`.
+  `uv run pytest -q`, zwłaszcza `test_parsed_sources.py`,
+  `test_nested_columns.py` i `test_golden.py`.
 
-### REF-356 — `parsed_parquet/functions.py`: metody i prostsze typy
+### REF-356 — `parsed_parquet/functions.py`: metody klas i prostsze typy
 
-Polecenie użytkownika 2026-12-23. Wykonać po REF-352, które tworzy
-klasę `Normalized`.
+Polecenia użytkownika 2026-12-23 i przegląd funkcji `parsed_parquet`
+z tego samego dnia. Wykonać po REF-352, które tworzy klasę
+`Normalized`.
 
-- [ ] `parquet_row(item, source)` zamienić na metodę
-  `Normalized.parquet_row(source)`.
-- [ ] `write_parquet` zamienić na metodę klasową
-  `Written.write_parquet(path, source, items, *, threaded)`. `Written`
-  przenieść z `named_tuples.py` do `parsed_parquet/written.py`.
-  `named_tuples.py` usunąć, chyba że jest w nim już `ParquetRanges`
-  (REF-355).
+| Funkcja | Werdykt |
+| --- | --- |
+| `parquet_row` | `Normalized.parquet_row(source)` |
+| `write_parquet` | klasowa `Written.write_parquet` |
+| `arrow_table` | statyczna `Written.arrow_table` |
+| `has_values` | `Written._has_values` |
+| `keep_columns` | `Written._keep_columns` |
+| `encode_batches` | usunąć; jedno `pool.map` w `write_parquet` |
+
+- [ ] `Written` przenieść z `named_tuples.py` do
+  `parsed_parquet/written.py` razem z metodami i stałą `COMPUTE`.
+  Potrzebne tylko tam. Usunąć `functions.py`, a po REF-355 także
+  `named_tuples.py`.
 - [ ] Uprościć typy argumentów. W `pipeline/types.py` dodać
   `type ParquetRow = tuple[object, ...]` i
-  `type ParquetBatch = Sequence[ParquetRow]`, a w sygnaturach użyć
-  `encode_batches(batches: Iterable[ParquetBatch], pool)` i
-  `arrow_table(batch: ParquetBatch)`.
-- `has_values`, `keep_columns`, `encode_batches` i `arrow_table`
-  zostają funkcjami; polecenie ich nie przenosi.
-- Usunąć eksporty `parquet_row` i `write_parquet`, bez aliasów.
+  `type ParquetBatch = Sequence[ParquetRow]`, a w sygnaturze użyć
+  `arrow_table(batch: ParquetBatch)`. `encode_batches` znika, więc jego
+  typu nie trzeba upraszczać.
+- `arrow_table` zostaje publiczna, bo test z REF-351 buduje nią partię.
+- Usunąć eksporty starych nazw, bez aliasów.
 - Testy wołają `Written.write_parquet`. `test_parsed_sources.py`
   podmienia `ROW_GROUP_SIZE` w module `functions`; po zmianie ma to
   robić w `written`, inaczej test się nie powiedzie.
@@ -2557,8 +2578,9 @@ klasę `Normalized`.
   uwzględnić wcześniejsze.
 - Prototyp (kopia repozytorium z wykonanym REF-352, 2026-12-23): Ruff,
   `mypy --strict src tests`, `lint-imports` i 557 testów przeszły, bez
-  cyklu importów. Dla danych testowych i czterech procesów 16 plików
-  00c było identycznych. Trzeba skrócić docstring `write_parquet`.
+  cyklu importów. Dla danych testowych i czterech procesów 182 pliki
+  TSV, Parquet i logów z etapów 00b–04 były identyczne. Trzeba skrócić
+  docstring `write_parquet`.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_parsed_sources.py`,
