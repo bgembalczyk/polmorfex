@@ -221,18 +221,6 @@ mają typ tekst i znaczą to samo co w przedrostkach. Prawie wszystkie
 pola z polskiego Wikisłownika są puste (`-`), bo tylko niewielka część
 wpisów pochodzi z tego źródła.
 
-### klauze_dog_names (`klauze_dog_names/records.tsv`, 110 wierszy)
-
-Nieoficjalne nazwy ras psów z artykułu o socjolekcie miłośników psów.
-
-| Kolumna | Typ | Zawartość |
-| --- | --- | --- |
-| `derivative` | tekst | Nazwa slangowa, np. `anatolek`, `bigielek`. |
-| `gloss` | tekst | Nazwa rasy, którą oznacza (często kilka słów), np. `owczarek anatolijski`. |
-| `type` | tekst | Sposób tworzenia: `sufiksacja` (61), `sufiksacja (suki)` (15), `neosemantyzm` (11), `skrótowiec` (9), `elipsa` (5), `derywacja paradygmatyczna` (5), `dezintegracja` (4). |
-| `affix` | tekst | Użyty formant, np. `-ek`, `-ka`, `-ik`. Puste (ok. 29%), gdy artykuł go nie podaje. |
-| `dataset` | tekst | `klauze_dog_names`. |
-
 ## Korpusy
 
 ### nkjp1m (`nkjp1m/records.tsv`, 1 215 875 wierszy)
