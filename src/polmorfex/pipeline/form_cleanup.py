@@ -771,7 +771,7 @@ def _starts_new_section(section: _SectionState, item_tags: set[str]) -> bool:
     return False
 
 
-def _load_form_lists(
+def load_form_lists(
     row: Mapping[str, str], columns: tuple[str, str, str]
 ) -> tuple[list[object], list[object], list[object]] | None:
     """Decode synchronized ``forms.{form,source,tags}`` lists."""
@@ -805,7 +805,7 @@ def split_deferred_forms(
     Headers whose forms were all deferred move with
     ``ORPHANED_HEADER_REASON``.
     """
-    loaded = _load_form_lists(row, rule.columns)
+    loaded = load_form_lists(row, rule.columns)
     if loaded is None:
         return dict(row), ()
     forms, sources, tags_list = loaded
