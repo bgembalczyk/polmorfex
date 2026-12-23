@@ -1639,6 +1639,87 @@ klasy, do której by należały.
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   `test_inflectional_segmentation.py` i `test_golden.py`.
 
+Zadania REF-334–336 to wynik przeglądu 17 funkcji z
+`src/polmorfex/pipeline/morph_inventory/` (polecenie użytkownika
+2026-12-23). Punkt wejścia `build_morph_inventory` obejmuje REF-324.
+Funkcjami zostają: `load_base_lemma_masks`, `load_identity_meta`,
+`read_splits_and_masks` i `iter_relation_infl_meta` (zwracają zwykłe
+słowniki lub iterator), `clean_tags` i `merge_word_streams` (czyste
+funkcje pomocnicze), `upstream_digests` oraz `stream_word_morphs` (łączy
+opcje, kontekst, kolektor i zapis, więc nie należy do jednej klasy).
+
+### REF-334 — usunąć nieużywane funkcje etapu 04
+
+- [ ] Usunąć z `morph_inventory/loading.py` funkcje `read_split_map`
+  i `find_seen_deriv_in_infl` oraz ich eksporty z `__init__.py`.
+  Nikt ich nie wywołuje w `src` ani `tests`. Podziały wczytuje
+  `read_splits_and_masks`, a słowa bez wpisu fleksyjnego wykrywa
+  `iter_with_deriv_fallback` podczas scalania strumieni.
+- Usunąć importy, które przestaną być potrzebne.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`,
+  `test_stage_boundaries.py`, `test_srp_boundaries.py`
+  i `test_golden.py`.
+
+### REF-335 — wczytywanie danych etapu 04 jako metody klas
+
+- [ ] Zamienić funkcje z `morph_inventory/loading.py` na metody:
+
+  | Funkcja | Metoda |
+  | --- | --- |
+  | `load_deriv_meta` | `DerivationMetadata.load` (klasowa) |
+  | `load_derivations_compounds_and_masks` | `LoadedSegmentations.load` (klasowa) |
+  | `put_once` | `StreamAudit.put_once(target, key, value, label)` |
+
+- `DerivationMetadata` i `LoadedSegmentations` przenieść
+  z `named_tuples.py` do osobnych modułów pakietu, a pusty plik usunąć.
+  Mogą importować funkcje pomocnicze z `loading.py`; `loading.py` nie
+  może wtedy importować tych klas, żeby nie powstał cykl.
+- `put_once` ma pozostać generyczna i nadal zapisywać ostatnią wartość
+  powtórzonego klucza oraz notować go jako `duplicate_key:<etykieta>`.
+- Zaktualizować `UpstreamContext.load` i eksporty, bez aliasów. Zachować
+  puste wyniki dla brakujących plików i obsługę tabel bez `sources`.
+- Wykonać po REF-334.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`,
+  `test_stage_boundaries.py`, `test_srp_boundaries.py`
+  i `test_golden.py`.
+
+### REF-336 — strumienie rekordów etapu 04 jako metody `UpstreamContext`
+
+- [ ] Zamienić funkcje z `morph_inventory/streaming.py`, które
+  przyjmują `ctx`, na metody `UpstreamContext`:
+
+  | Funkcja | Metoda |
+  | --- | --- |
+  | `iter_typed_segment_records` | `iter_typed_segments(typed_path)` |
+  | `iter_with_deriv_fallback` | `iter_with_deriv_fallback(primary)` |
+  | `iter_merged_word_records` | `iter_word_records(opts)` |
+
+- Klasa ma już pozostałe strumienie tego etapu:
+  `iter_inflection_stream`, `iter_adverbs`, `iter_uninflected`
+  i `iter_deriv_and_compound_only`.
+- Usunąć parametr `deriv_compound_only` ze `stream_word_morphs`
+  i dwóch pozostałych funkcji. Zawsze pochodzi z
+  `ctx.deriv_compound_words()`, a po drodze jest sortowany, zamieniany
+  na zbiór i sortowany ponownie. Metoda ma wywołać
+  `self.deriv_compound_words()` raz i raz posortować wynik.
+- Nazwa metody `iter_typed_segments` nie może przesłonić importowanej
+  funkcji o tej samej nazwie z `pipeline.typed_segments`; w metodzie
+  wywołać funkcję modułu, nie `self`.
+- `merge_word_streams` i `stream_word_morphs` zostają w `streaming.py`.
+  Moduł importuje `UpstreamContext` tylko pod `TYPE_CHECKING`, więc
+  import `merge_word_streams` w `upstream_context.py` nie tworzy cyklu.
+- Zachować leniwe przetwarzanie, kontrolę kolejności, notatki audytu
+  i kolejność rekordów. Nie zostawiać aliasów.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`,
+  `test_stage_boundaries.py`, `test_srp_boundaries.py`
+  i `test_golden.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
