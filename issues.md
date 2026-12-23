@@ -1628,6 +1628,33 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
   `test_source_modules.py`, `test_source_registry.py`,
   `test_run_manifest.py` i `test_golden.py`.
 
+### REF-283 — przenieść stałe specyficzne dla źródeł z `core/constants.py`
+
+- [ ] Przenieść stałe związane z konkretnymi źródłami danych z
+  `src/polmorfex/core/constants.py` do odpowiednich modułów w
+  `src/polmorfex/source_modules/`:
+  - `UNISEGMENTS_COLUMNS` → `unisegments_metamorphosis/constants.py`;
+  - `OBSERVATORIUM_SEE_ALSO_LABEL` i `OBSERVATORIUM_VARIANT_LABEL` →
+    `obserwatorium_uw/constants.py`;
+  - `MORFEUSZ_COLUMNS` → wspólny moduł `_families/morfeusz/constants.py`
+    dla SGJP i PoliMorf zgodnie z SRC-00, SRC-03 i SRC-12.
+- Zaktualizować konsumentów i eksporty, w tym rejestracje źródeł,
+  adapter UniSegments, czytniki i adapter Morfeusza oraz
+  `lifted_tables/constants.py`. Przenieść wraz z etykietami zależne
+  stałe konfiguracyjne `OBSERVATORIUM_*` używane tylko przez moduł
+  Obserwatorium UW, aby uniknąć importu pakietu źródła przez rdzeń.
+  Dostosować wspólny kod czytnika i adaptera Morfeusza zgodnie z SRC-03
+  i SRC-12, wykorzystując istniejące mechanizmy rejestracji.
+- W `core/constants.py` pozostawić wspólne stałe formatu tabel,
+  próbkowania, semantyki relacji i standardu XML (`XML_NS`, `XML_ID`).
+  Zachować wartości, kolejność kolumn, mapowanie relacji i kompatybilność
+  wyników etapów. Uwzględnić REF-280 (`__all__`).
+- Zadanie doprecyzowuje wspólny zakres SRC-02, SRC-03, SRC-10 i SRC-12.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
+  testy czytników, rejestru źródeł, `test_raw_sources.py`,
+  `test_source_words.py` i `test_golden.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
