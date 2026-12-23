@@ -10,6 +10,7 @@ from polmorfex.core.io import (
     escape,
     json_text,
     read_tsv_batches_arrow,
+    str_column,
     unescape,
 )
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
@@ -185,8 +186,8 @@ def load_relation_types(path: Path) -> dict[str, str]:
     """Load ``dc_type -> dc_description`` lookup dictionary."""
     lookup: dict[str, str] = {}
     for batch in read_tsv_batches_arrow(path, list(PLWN_REL_TYPE_COLUMNS)):
-        types = cast("list[str]", batch.column("dc_type").to_pylist())
-        descs = cast("list[str]", batch.column("dc_description").to_pylist())
+        types = str_column(batch, "dc_type")
+        descs = str_column(batch, "dc_description")
         for dc_type, dc_desc in zip(types, descs, strict=True):
             lookup[unescape(dc_type)] = unescape(dc_desc)
     return lookup
@@ -372,9 +373,9 @@ def _iter_senses(path: Path) -> Iterator[tuple[int, list[tuple[str, str]]]]:
     current: int | None = None
     items: list[tuple[str, str]] = []
     for batch in read_tsv_batches_arrow(path, list(PLWN_SENSE_COLUMNS)):
-        rows = cast("list[str]", batch.column("entry_row").to_pylist())
-        sids = cast("list[str]", batch.column("sense_id").to_pylist())
-        syns = cast("list[str]", batch.column("synset_id").to_pylist())
+        rows = str_column(batch, "entry_row")
+        sids = str_column(batch, "sense_id")
+        syns = str_column(batch, "synset_id")
         for r_s, sid, syn in zip(rows, sids, syns, strict=True):
             r_num = int(r_s)
             if current is not None and r_num != current:
@@ -394,10 +395,10 @@ def _iter_keyed_relations(
     current: int | None = None
     items: list[tuple[str, str, str]] = []
     for batch in read_tsv_batches_arrow(path, list(columns)):
-        rows = cast("list[str]", batch.column(key_col).to_pylist())
-        rtypes = cast("list[str]", batch.column(r_col).to_pylist())
-        tgts = cast("list[str]", batch.column(t_col).to_pylist())
-        dtypes = cast("list[str]", batch.column(d_col).to_pylist())
+        rows = str_column(batch, key_col)
+        rtypes = str_column(batch, r_col)
+        tgts = str_column(batch, t_col)
+        dtypes = str_column(batch, d_col)
         for r_s, rt, tg, dt in zip(rows, rtypes, tgts, dtypes, strict=True):
             r_num = int(r_s)
             if current is not None and r_num != current:
@@ -417,8 +418,8 @@ def _iter_keyed_examples(
     current: int | None = None
     items: list[str] = []
     for batch in read_tsv_batches_arrow(path, list(columns)):
-        rows = cast("list[str]", batch.column(key_col).to_pylist())
-        texts = cast("list[str]", batch.column(t_col).to_pylist())
+        rows = str_column(batch, key_col)
+        texts = str_column(batch, t_col)
         for r_s, tx in zip(rows, texts, strict=True):
             r_num = int(r_s)
             if current is not None and r_num != current:
