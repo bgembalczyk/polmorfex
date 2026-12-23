@@ -832,6 +832,9 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   `src/polmorfex/pipeline/inflectional_segmentation/functions.py`
   nazwanym typem (np. `DiscoveredClitics` z polami `conditional`
   i `personal`, zgodnie z konwencją istniejących named tuples).
+- Funkcję zamienić na metodę klasową tego typu, np.
+  `DiscoveredClitics.discover(verb_buckets, min_lemmas)`
+  (polecenie użytkownika 2026-12-23).
 - Zaktualizować `discover_inflection_rules`, który przekazuje obie
   kolekcje do `InflectionRules`, oraz publiczny eksport. Zachować
   zliczanie wystąpień raz na lemat, próg `min_lemmas`, niezmienność
@@ -847,6 +850,9 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   `src/polmorfex/pipeline/inflectional_segmentation/functions.py`
   nazwanym typem (np. `LemmaSpans` z polami `spans` i `compounds`).
   Wykorzystać istniejące `TypedSpan` i `DerivationalSplits`.
+- Funkcję zamienić na metodę klasową tego typu:
+  `LemmaSpans.load(derivations_seg_dir, compounds_dir)`
+  (polecenie użytkownika 2026-12-23).
 - Zaktualizować `ProcessingContext.build` oraz odpowiednie adnotacje
   i dostęp do danych w `ProcessingContext`. Zachować obsługę brakujących
   plików 03b/03c, komplet słów z różnych typów segmentacji, kolejność
@@ -1473,6 +1479,94 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_derivational_segmentation.py`
   i `test_golden.py`.
+
+Zadania REF-329–332 to wynik przeglądu 32 funkcji z
+`src/polmorfex/pipeline/inflectional_segmentation/functions.py`
+(polecenie użytkownika 2026-12-23). Wykonywać je po kolei, po REF-323,
+REF-305 i REF-306. Czyste funkcje działające na napisach i słownikach
+(m.in. `base_stem`, `split_inflection`, `peel_clitics`,
+`render_propagated`, `iter_sorted_pairs`) zostają funkcjami, bo nie mają
+klasy, do której by należały.
+
+### REF-329 — usunąć nieużywane funkcje etapu 03d
+
+- [ ] Usunąć z `inflectional_segmentation/functions.py` funkcje
+  `load_identity_pos` i `load_tagged_pairs` oraz ich eksporty.
+  Nikt ich nie wywołuje w `src` ani `tests`: mapę POS zwraca
+  `load_identity_forms`, a pary `load_tagged_pairs_with_meta`.
+- [ ] Usunąć klasę `TaggedPairs` z `named_tuples.py`, bo tworzy ją
+  tylko `load_tagged_pairs`.
+- [ ] Zamienić bezargumentową funkcję `description` na stałą
+  `STAGE_DESCRIPTION` w `constants.py`, tak jak w etapie 03b.
+  Zachować treść w `SUMMARY.yaml` znak w znak.
+- Nieużywaną `inflection_result` usuwa REF-323.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_inflectional_segmentation.py`,
+  `test_srp_boundaries.py` i `test_golden.py`.
+
+### REF-330 — wczytywanie danych 03d jako metody klas
+
+- [ ] Zamienić funkcje na metody klasowe typów, które zwracają:
+  - `load_identity_forms` → `IdentityForms.load(word_relations_dir)`;
+  - `load_tagged_pairs_with_meta` →
+    `TaggedPairsWithMeta.load(path, include_tags=...)`.
+- Zaktualizować `InflectionInputs.load` i eksporty, usunąć stare funkcje
+  bez aliasów. Klasy z metodami przenieść do osobnych modułów pakietu.
+- Zachować puste wyniki dla brakujących plików, obsługę starszych tabel
+  bez `tags` i `nkjp1m_freq` oraz maski źródeł. Odczyt masek
+  w `IdentityForms.load` uprościć przez `SourceColumns` (REF-296),
+  jeśli to zadanie jest już wykonane.
+- `load_base_cuts` i `load_active_deriv_words` zostają funkcjami, bo
+  zwracają zwykły słownik i zbiór.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_inflectional_segmentation.py`,
+  `test_srp_boundaries.py` i `test_golden.py`.
+
+### REF-331 — reguły i klasyfikacja 03d jako metody klas
+
+- [ ] Zamienić funkcje na metody klas:
+
+  | Funkcja | Metoda |
+  | --- | --- |
+  | `discover_inflection_rules` | `InflectionRules.discover` (klasowa) |
+  | `classify_pair` | `PairClassification.classify` (klasowa) |
+  | `classify_identity` | `IdentityClassification.classify` (klasowa) |
+  | `rules_from_context` | `ProcessingContext.rules` |
+  | `build_inflection_typed_row` | `ProcessingContext.inflection_typed_row` |
+
+- `InflectionRules.discover` nadal zwraca dwa zestawy reguł: dla słów
+  pospolitych i nazw własnych. Trzy klasy przenieść z `dataclasses.py`
+  do osobnych modułów; funkcje pomocnicze zostają w `functions.py`.
+- Dwie ostatnie funkcje przyjmują cały `ProcessingContext` i czytają
+  tylko jego pola oraz argumenty, więc stają się metodami instancji.
+- Klasyfikacja ma pozostać bez operacji wejścia i wyjścia, co sprawdza
+  `test_srp_boundaries.py`; dostosować w nim wywołania.
+- `process_pair` działa dla milionów par, więc nie tworzyć w nim reguł
+  od nowa, gdy zostały przekazane argumentem.
+- Zaktualizować wywołania w `ProcessingContext` i eksporty. Nie zostawiać
+  aliasów. Zachować wyniki etapu 03d.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_inflectional_segmentation.py`,
+  `test_srp_boundaries.py` i `test_golden.py`.
+
+### REF-332 — usunąć lokalne importy z klas etapu 03d
+
+- [ ] Przenieść na poziom modułu osiem importów z `functions.py`
+  oznaczonych `# noqa: PLC0415`: jeden w `inflection_inputs.py` i siedem
+  w `processing_context.py`. Usunąć też komentarze o cyklu.
+- Cykl powstawał, bo `functions.py` importował `InflectionInputs`,
+  `ProcessingContext`, `OutputTables`, `BuildCounters` i klasy reguł.
+  Po REF-323 i REF-329–331 plik zawiera tylko funkcje, które tych klas
+  nie potrzebują; usunąć z niego pozostałe takie importy.
+- Zadanie zamyka wyjątki opisane w REF-239. Jeśli któryś import nadal
+  tworzy cykl, zostawić go i opisać przyczynę we wpisie.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_inflectional_segmentation.py`,
+  `test_srp_boundaries.py` i `test_golden.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
