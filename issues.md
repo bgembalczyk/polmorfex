@@ -1418,8 +1418,8 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
 
 ### REF-270 — A4-3: `hypothesis` dla funkcji czystych
 
-- [ ] Zależność: użytkownik zezwolił na jej dodanie (cel zadania). ``uv add --dev hypothesis`` (zmiana `pyproject.toml` i `uv.lock` tylko w sekcjach zależności; nie ruszać `[tool.*]`).
-- [ ] Dodać testy własności: `unescape(escape(x)) == x` dla dowolnego
+- [x] Zależność: użytkownik zezwolił na jej dodanie (cel zadania). ``uv add --dev hypothesis`` (zmiana `pyproject.toml` i `uv.lock` tylko w sekcjach zależności; nie ruszać `[tool.*]`).
+- [x] Dodać testy własności: `unescape(escape(x)) == x` dla dowolnego
   tekstu (`core/io/escaping.py`), idempotencja `canonical_word`,
   `json_text` zwraca poprawny JSON dla wartości JSON (round-trip przez
   `json.loads`). Nowy plik `tests/test_properties.py`; testy muszą być

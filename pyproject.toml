@@ -22,6 +22,7 @@ dev = [
     "pyarrow-stubs>=26.0.1.20261216",
     "import-linter>=2.18",
     "grimp>=3.21",
+    "hypothesis>=6.177.3",
 ]
 
 [project.scripts]
