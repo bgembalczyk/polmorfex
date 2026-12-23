@@ -1253,7 +1253,7 @@ branchu, a na `master` nie ma go być.
 
 ### SRC-00 — wspólny mechanizm i reguły (P1, warunek wstępny SRC-01…26)
 
-- [ ] Zaprojektować pakiet źródła `src/polmorfex/source_modules/<id>/`
+- [x] Zaprojektować pakiet źródła `src/polmorfex/source_modules/<id>/`
   (nazwa robocza; `polmorfex.sources` zajmuje obsługa manifestów) i
   sposób rejestracji, tak aby rdzeń nie zawierał identyfikatorów źródeł.
 - Pakiet źródła zawiera: czytnik, ekstraktor 00b, adapter 00c, opcjonalną
@@ -1308,6 +1308,17 @@ branchu, a na `master` nie ma go być.
   tabel i `golden.json`; (3) WFN zależy od list afiksów Wiktionary
   (`polish_wfn/constants.py::AFFIX_LISTS`), więc zależność między
   modułami źródeł musi być jawna.
+
+Wykonanie (2026-12-23, `opencode`, commity SRC-00a…h): mechanizm jest
+gotowy — rejestry `SourceRegistry`/`SourceSet` w `core/source_registry.py`,
+pakiety `source_modules/<id>/` (`eight_tags` dla `8tags`) z rejestracjami
+26 źródeł, haczyki `raw_sources/hooks.py`, `RECORD_WORDS`,
+`EXTRA_SPLIT_IDS`, tolerancja braku pakietu. Pełny potok z tego kodu daje
+tabele bajt w bajt takie same jak `master`. Decyzje (wiki
+`moduly-zrodel.md`): siedem źródeł z bitem `SourceFlag` zachowuje flagę,
+kolumnę `in_<źródło>` i `SourceSpec` w rdzeniu; logika etapu 02 dla
+MorphyNet i WFN zostaje w `word_relations`. Fizyczne przeniesienie
+czytników, adapterów, ekstraktorów, testów i dokumentacji — w SRC-01…26.
 
 Kryterium ukończenia — jest jeden udokumentowany sposób dodania i
 usunięcia źródła bez edycji rdzenia, rdzeń nie zawiera identyfikatorów

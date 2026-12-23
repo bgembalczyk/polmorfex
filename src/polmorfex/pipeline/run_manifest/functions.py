@@ -42,7 +42,12 @@ def code_files(path: Path) -> Iterable[Path]:
 
 def code_fingerprint(stage: str) -> str:
     """Fingerprint stage code and shared working tree modules."""
-    paths = [PACKAGE / "core", PACKAGE / "readers", PACKAGE / "sources"]
+    paths = [
+        PACKAGE / "core",
+        PACKAGE / "readers",
+        PACKAGE / "sources",
+        PACKAGE / "source_modules",
+    ]
     paths.extend(PACKAGE / "pipeline" / name for name in CODE_GROUPS[stage])
     return value_digest(
         {
