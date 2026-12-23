@@ -2464,7 +2464,7 @@ i REF-352. Zastępuje wcześniejszą wersję z klasą `ParsedSampler`.
 | Funkcja | Werdykt |
 | --- | --- |
 | `parse_sources` | REF-318: `ParsedSources.parse` |
-| `export` | statyczna `ParsedSources.export_table` |
+| `export` | klasowa `ExportedTable.export` |
 | `encode` | `Entry.encode(source)` |
 | `encode_field` | `Entry._encode_field` |
 | `sample_key` | `Entry.sample_key()` |
@@ -2481,6 +2481,11 @@ i REF-352. Zastępuje wcześniejszą wersję z klasą `ParsedSampler`.
   i `sample_file` oraz metodą `summary()`. Metoda zwraca wpis do
   `SUMMARY.yaml` z tymi samymi kluczami co dziś (w tym `bytes`
   i `storage: local`).
+- `export` staje się metodą klasową
+  `ExportedTable.export(output, public, native, *, threaded)`, jak
+  `write_parquet` w `Written`. Zamiast `item: tuple[str, RawSource]`
+  bierze `native: RawSource`, bo nazwa źródła jest w `native.source`.
+  `parsed_sources.py` z REF-318 przekazuje ją do `parallel_map`.
 - [ ] Dodać `Entry.encode`, `Entry.sample_key` i prywatne
   `Entry._encode_field` w `readers/base/entry.py`. Funkcja
   `sample_words.sample_key(words, fallback)` to coś innego i zostaje.
@@ -2517,13 +2522,13 @@ i REF-352. Zastępuje wcześniejszą wersję z klasą `ParsedSampler`.
   `ParsedTables.paths`), REF-355 i REF-356 (`NESTED` i `to_arrow`
   z nowych miejsc), REF-290 (`to_arrow` zmienia moduł). Zadanie
   wykonane później ma uwzględnić wcześniejsze.
-- Prototyp przeniesień i `ExportedTable` (kopia repozytorium
-  z wykonanym REF-352, 2026-12-24): Ruff,
+- Prototyp (kopia repozytorium z wykonanym REF-352, 2026-12-24):
+  przeniesienia, `ExportedTable.export` i `ParsedTables` razem. Ruff,
   `mypy --strict src tests`, `lint-imports` i 557 testów przeszły, bez
   cyklu importów. Dla danych testowych i czterech procesów 182 pliki
-  TSV, Parquet i logów z etapów 00b–04 były identyczne. `ParsedTables`
-  i usunięcie `parsed_word_inputs` sprawdzono osobno (z REF-351,
-  2026-12-23).
+  TSV, Parquet i logów z etapów 00b–04 były identyczne. Usunięcie
+  `parsed_word_inputs` razem z jej martwymi użytkownikami sprawdzono
+  osobno (z REF-351, 2026-12-23).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_parsed_sources.py`,
@@ -2601,7 +2606,8 @@ z tego samego dnia. Wykonać po REF-352, które tworzy klasę
 - Testy wołają `Written.write_parquet`. `test_parsed_sources.py`
   podmienia `ROW_GROUP_SIZE` w module `functions`; po zmianie ma to
   robić w `written`, inaczej test się nie powiedzie.
-- Powiązane: REF-354 (`export_table` woła `write_parquet`) i REF-351
+- Powiązane: REF-354 (`ExportedTable.export` woła `write_parquet`)
+  i REF-351
   (test linków WFN używa `parquet_row`). Zadanie wykonane później ma
   uwzględnić wcześniejsze.
 - Prototyp (kopia repozytorium z wykonanym REF-352, 2026-12-23): Ruff,
