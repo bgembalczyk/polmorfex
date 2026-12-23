@@ -200,8 +200,8 @@ def export_raw_sources(
         public_keys=("stats",),
     )
     return RawSourcesResult(
-        summary_path,
-        len(tables),
-        counts.total(),
-        round(time.perf_counter() - t0, 2),
+        summary_path=summary_path,
+        sources=len(tables),
+        records=counts.total(),
+        elapsed_seconds=round(time.perf_counter() - t0, 2),
     )

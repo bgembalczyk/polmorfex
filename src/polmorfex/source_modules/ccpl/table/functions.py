@@ -5,6 +5,7 @@ import json
 import xml.etree.ElementTree as ET
 from typing import TYPE_CHECKING, Any
 
+from polmorfex.core.io import json_text
 from polmorfex.source_modules.ccpl.table.constants import (
     AGLT_FIELDS,
     AGLUTINANTS,
@@ -37,11 +38,6 @@ from polmorfex.source_modules.ccpl.table.scan import Scan
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.types import Row
-
-
-def json_text(value: object) -> str:
-    """Return ``value`` as compact JSON text."""
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 
 def check(*, valid: bool, record: dict[str, Any]) -> None:

@@ -8,6 +8,7 @@ from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.io import (
     SampledTsvWriter,
     escape,
+    json_text,
 )
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.pipeline.ccpl_cleanup import (
@@ -182,7 +183,6 @@ from polmorfex.pipeline.singleton_lists import (
     filter_row_values,
     filter_unwrapped_labelled,
     filter_unwrapped_objects,
-    json_text,
     missing_required_hits,
     non_constant_hits,
     self_form_of_hits,

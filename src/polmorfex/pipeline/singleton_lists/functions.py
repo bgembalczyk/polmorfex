@@ -16,6 +16,7 @@ For every qualifying column:
 import json
 from typing import TYPE_CHECKING, Any
 
+from polmorfex.core.io import json_text
 from polmorfex.pipeline.lifted_tables.constants import (
     LABEL_VALUES,
     SEPARATOR,
@@ -80,11 +81,6 @@ def expand_sense_index_cell(cell: str, spec: Mapping[str, Any]) -> str:
     if cell == "null":
         return cell
     return json_text(f"{cell}{spec['suffix']}")
-
-
-def json_text(value: object) -> str:
-    """Return ``value`` as compact JSON text."""
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 
 def singleton_columns_for(

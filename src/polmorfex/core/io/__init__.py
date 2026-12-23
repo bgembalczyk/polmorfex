@@ -43,6 +43,7 @@ from polmorfex.core.io.functions import (
     write_summary_yaml,
     write_yaml,
 )
+from polmorfex.core.io.json_text import json_text
 from polmorfex.core.io.sampled_tsv_writer import (
     SampledTsvWriter,
 )
@@ -70,6 +71,7 @@ __all__ = [
     "atomic_stage",
     "dump_yaml",
     "escape",
+    "json_text",
     "load_lemma_masks",
     "load_words_and_lemma_masks",
     "load_yaml",

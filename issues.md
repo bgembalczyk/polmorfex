@@ -1149,16 +1149,20 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
 
 ### REF-253 — `PLR0913`: obiekt parametrów dla `merge_polish_wfn`
 
-- [ ] Usunąć `# noqa: PLR0913` z `merge_polish_wfn` w
+- [x] Usunąć `# noqa: PLR0913` z `merge_polish_wfn` w
   `src/polmorfex/pipeline/polish_wfn/functions.py`: pogrupować związane
   parametry w `@dataclass(frozen=True, slots=True)` (nowy moduł w pakiecie
   `polish_wfn`, np. `merge_inputs.py`, zgodnie z zasadą jedna klasa — jeden
   moduł) i poprawić wywołania w kodzie i testach.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+  Wykonane 2026-12-23: wszystkie parametry zebrane w `MergeInputs`
+  (nowy `merge_inputs.py`), poprawione dwa wywołania w
+  `word_relations/functions.py` i test; ruff, mypy i pytest (534 testy)
+  bez błędów.
 
 ### REF-254 — `PLR0913`/`PLR0917`: obiekt parametrów dla `collect_senses` (plWordNet)
 
-- [ ] Usunąć `# noqa: PLR0913,PLR0917` z `collect_senses` w
+- [x] Usunąć `# noqa: PLR0913,PLR0917` z `collect_senses` w
   `src/polmorfex/source_modules/plwordnet/normalizer.py`: pogrupować
   parametry w `@dataclass(frozen=True, slots=True)` (osobny moduł w
   pakiecie `plwordnet`) i poprawić wywołania.
@@ -1166,7 +1170,7 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
 
 ### REF-255 — zastąpić `assert` w kodzie produkcyjnym (`S101`) jawnymi sprawdzeniami
 
-- [ ] Usunąć `# noqa: S101` z `src/polmorfex/pipeline/words/merged_words.py`,
+- [x] Usunąć `# noqa: S101` z `src/polmorfex/pipeline/words/merged_words.py`,
   `src/polmorfex/pipeline/word_extraction/word_table.py` i
   `src/polmorfex/readers/lexical/source_input/source_input.py`: zamienić
   `assert ...` używane do zawężania typu na jawne `if ... : raise
@@ -1176,7 +1180,7 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
 
 ### REF-256 — `TC001` w `readers/base/entry.py` i `type: ignore` w testach
 
-- [ ] Usunąć `# noqa: TC001` z `src/polmorfex/readers/base/entry.py`
+- [x] Usunąć `# noqa: TC001` z `src/polmorfex/readers/base/entry.py`
   (przenieść import do `if TYPE_CHECKING:` albo uzasadnić w komentarzu,
   jeśli typ jest potrzebny w czasie wykonania dla `dataclass`) oraz dwa
   `# type: ignore[operator]` w `tests/test_stage_boundaries.py` (linia ok.
@@ -1184,15 +1188,194 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
   teście (`assert isinstance(...)`/`cast`).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
 
+- Wykonanie: dwa `type: ignore[operator]` usunięte w testach (`Callable`, `isinstance`). `noqa: TC001` w `entry.py` **zostaje**: import `Inflection`/`RelationKey` musi być dostępny w czasie wykonania (`get_type_hints(Entry)`, `Entry.__annotations__` w `test_nested_columns.py`); przeniesienie pod `TYPE_CHECKING` psuje `from_arrow` (próba agenta, wycofana).
+
 ### REF-257 — zmienić prywatną nazwę `_WIKTIONARY_PLACEHOLDER_COLS` na publiczną
 
-- [ ] Stała `_WIKTIONARY_PLACEHOLDER_COLS` jest importowana między
+- [x] Stała `_WIKTIONARY_PLACEHOLDER_COLS` jest importowana między
   modułami (m.in. przez pakiety `wiktionary_prefixes` i
   `wiktionary_suffixes`). Zmienić nazwę na `WIKTIONARY_PLACEHOLDER_COLS`
   we wszystkich miejscach (definicja, importy, testy, dokumentacja).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
 
-### REF-258 — uprościć typ wyniku `apply_filters`
+Wykonano 2026-12-23: zmieniono nazwę na `WIKTIONARY_PLACEHOLDER_COLS`
+w definicji (`pipeline/text_cleanup.py`) oraz w importach i użyciach w
+pakietach `wiktionary_prefixes` i `wiktionary_suffixes` (ruff
+przeorganizował kolejność importów); brak innych wystąpień w testach
+i dokumentacji. Bramki: `ruff check`, `ruff format`, `mypy --strict src
+tests`, `pytest` (534 testy) — bez błędów.
+
+Zadania z audytu A2 (klasy i dziedziczenie, 2026-12-23). Audyt AST znalazł 239 klas; pary o dużym wspólnym zestawie pól bez wspólnej bazy to głównie `*Options`/`*Result` etapów i dwa writery plWordNet. Pozostałe pary (`RoleStats`/`MorphInventoryResult`, `Boundaries`/`BoundaryAcc`, `DeferredFormRow`/`FormHeaderRow`, `WordRecord`/`TypedSegmentRow`) mają podobne nazwy pól, ale inne znaczenie lub zmienność (frozen/mutable), więc dziedziczenie byłoby sztuczne.
+
+### REF-258 — klasa bazowa `StageResult` dla wyników etapów (`summary_path`, `elapsed_seconds`)
+
+- [x] Wyniki etapów powtarzają pola `summary_path: Path` i
+  `elapsed_seconds: float` (oraz `sources`, `records` w trzech z nich):
+  `RawSourcesResult`, `SourceWordsResult`, `ParsedSourcesResult`,
+  `WordsResult`, `BaseLemmasResult`, `WordRelationsResult`,
+  `DerivationalSegmentationResult`, `CompoundDetectionResult`
+  (`pipeline/*/dataclasses.py` i moduły jednoklasowe).
+- Wprowadzić `StageResult` (`@dataclass(frozen=True, slots=True)`) z polami
+  `summary_path` i `elapsed_seconds` w nowym module
+  `src/polmorfex/pipeline/stage_result.py` oraz pochodną `SourceTableResult`
+  z `sources` i `records` (dla `RawSourcesResult`, `SourceWordsResult`,
+  `ParsedSourcesResult`) w `source_table_result.py`.
+- Klasy mają dziedziczyć po bazie i zachować pozostałe pola. Uwaga: pola
+  bazowe zaczynają listę pól, więc sprawdzić wszystkie konstrukcje
+  (`grep -rn "Result(" src tests`) — mają być nazwane (słowami kluczowymi);
+  pozycyjne przerobić.
+- Kolejność pól w `dataclass` z domyślnymi wartościami: jeśli pochodna ma
+  pole z wartością domyślną (np. `deferred: int = 0`), pola bez wartości
+  domyślnej muszą być przed nim — ewentualnie `kw_only=True`.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Zachować nazwy pól i wartości domyślne; jedna klasa — jeden moduł.
+
+### REF-259 — klasa bazowa `StageOptions` dla opcji etapów (`sources_dir`, `workers`)
+
+- [x] Opcje etapów powtarzają `sources_dir: Path` i
+  `workers: int | None = None`, a część także `output_dir`: `RawSourcesOptions`,
+  `SourceWordsOptions`, `ParsedSourcesOptions`, `WordsOptions`,
+  `WordRelationsOptions`, `DerivationalSegmentationOptions`,
+  `InflectionalSegmentationOptions`, `CompoundDetectionOptions`.
+- Wprowadzić `StageOptions` (`@dataclass(frozen=True, slots=True,
+  kw_only=True)`) z polami `sources_dir` (domyślnie `DEFAULT_SOURCES_DIR`) i
+  `workers` w nowym module `src/polmorfex/pipeline/stage_options.py`; klasy
+  opcji dziedziczą po nim i usuwają zduplikowane pola. `output_dir` ma
+  różne wartości domyślne, więc zostaje w klasach.
+- Konstrukcje opcji muszą pozostać poprawne: sprawdzić
+  `grep -rn "Options(" src tests` (pozycyjne wywołania przerobić na nazwane).
+  `kw_only=True` na bazie nie zmienia kolejności pól klas pochodnych.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Zachować nazwy pól i wartości domyślne; jedna klasa — jeden moduł.
+
+### REF-260 — klasa bazowa `RunOptions` dla `PipelineOptions` i `BenchmarkOptions`
+
+- [x] `PipelineOptions` (`pipeline/runner/dataclasses.py`) i
+  `BenchmarkOptions` (`pipeline/benchmark/dataclasses.py`) mają te same pola
+  `sources_dir`, `downloads_dir`, `stages_dir`, `workers`, `source_ids`.
+  Wydzielić `RunOptions` (nowy moduł `src/polmorfex/pipeline/run_options.py`,
+  `@dataclass(frozen=True, slots=True, kw_only=True)`) i oprzeć na nim obie
+  klasy, zachowując ich pola specyficzne (`from_stage`/`to_stage`,
+  `start`/`end`) i wartości domyślne. Uwzględnić `StageOptions` z poprzedniego
+  zadania (REF-259): `RunOptions` może po nim dziedziczyć, jeśli to
+  wykonano; w przeciwnym razie zostawić niezależnie.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Zachować nazwy pól i wartości domyślne; jedna klasa — jeden moduł.
+
+### REF-261 — wspólna baza dla `PlWordNetSynsetWriter` i `PlWordNetEntryWriter`
+
+- [x] W `src/polmorfex/pipeline/plwordnet_cleanup.py` obie klasy
+  (`PlWordNetSynsetWriter`, `PlWordNetEntryWriter`) mają wspólne pola
+  `root`, `directory`, `rel_types`, `public`, `rel_writer`, `ex_writer`,
+  `_seen_types` i prawdopodobnie podobne metody zamykania/zapisu relacji i
+  przykładów. Wydzielić klasę bazową `PlWordNetWriterBase` (osobny moduł w
+  pakiecie, np. `src/polmorfex/pipeline/plwordnet_writer_base.py`) z polami
+  i wspólnymi metodami; klasy dziedziczą po niej. Pola z wartościami
+  domyślnymi muszą przejść w kolejności zgodnej z `dataclass` (użyć
+  `kw_only=True` w bazie, jeśli potrzeba). Nie zmieniać plików wynikowych —
+  `tests/test_golden.py` i testy plWordNet muszą przejść bez zmian.
+  - Wykonane (2026-12-23): `PlWordNetWriterBase` w nowym
+    `src/polmorfex/pipeline/plwordnet_writer_base.py` z polami `root`,
+    `directory`, `rel_types`, `public`, `rel_writer`, `ex_writer`,
+    `_seen_types` oraz methodą `_file_meta` (wspólna budowa metadanych
+    SUMMARY plików towarzyszących); obie klasy dziedziczą po bazie i
+    zachowują nazwy pól oraz wartości domyślne. `write_row`/`summary`
+    pozostały w podklasach (różnią się polami i nazwami tabeli
+    specyficznymi dla klasy). Bramki:
+    ruff, mypy --strict, pytest (534 passed).
+- Przed zmianą porównać metody obu klas (`grep -n "def " ...`) i do bazy
+  przenieść tylko te, które są identyczne lub różnią się nazwą tabeli.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Zachować nazwy pól i wartości domyślne; jedna klasa — jeden moduł.
+
+Zadania z audytu A3 (powtórzenia kodu, 2026-12-23). Dwa skrypty AST/okienkowe (hash znormalizowanych ciał funkcji od 3 linii, okna 6–8 linii w `src` i `tests`) wykazały niewiele powtórzeń po wcześniejszych refaktoryzacjach; poniżej wszystkie, które mają sens usunąć. Pominięte celowo: listy importów w `__init__.py` (fałszywe trafienia), trójwierszowe właściwości `active` w klasach czyszczących (różne dokumenty i stan, abstrakcja byłaby sztuczna), `__len__` w dwóch klasach rejestru, protokoły w `runner/protocols.py`.
+
+### REF-262 — jedna funkcja `json_text` zamiast czterech kopii
+
+- [x] Identyczne ciało `json.dumps(value, ensure_ascii=False,
+  separators=(",", ":"))` jest w czterech miejscach:
+  `pipeline/lifted_tables/functions.py`, `pipeline/singleton_lists/functions.py`,
+  `pipeline/word_extraction/cells.py`, `source_modules/ccpl/table/functions.py`
+  (piąta, `core/io/sampled_jsonl_writer.py`, ma dodatkowo `default=str` i
+  `allow_nan=False` — zostaje bez zmian).
+- Zostawić jedną definicję w `src/polmorfex/core/io/json_text.py` (nowy
+  moduł, jedna funkcja `json_text`), wyeksportować z `polmorfex.core.io`
+  (jeśli `__init__` tak eksportuje inne funkcje) i usunąć trzy pozostałe
+  kopie. Zaktualizować wszystkie importy (`grep -rn "json_text" src tests`),
+  w tym re-eksporty w `pipeline/lifted_tables/__init__.py` i
+  `pipeline/singleton_lists/__init__.py` (usunąć z `__all__`).
+- Uwaga na cykle importów: moduł w `core` nie może importować z `pipeline`.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Nie zmieniać zachowania: te same wyniki, te same nazwy publiczne tam, gdzie są importowane z zewnątrz (zaktualizować importy, nie dodawać aliasów „na zapas”).
+
+### REF-263 — jedno `escape`/`unescape` w `core/io/escaping.py`
+
+- [x] `pipeline/lifted_tables/functions.py` ma własne `escape` i `unescape`
+  powielające `core/io/escaping.py` (`unescape` identyczne, `escape` ma
+  inną implementację: `json.dumps(value, ensure_ascii=False)[1:-1]` kontra
+  wyrażenie z `ESCAPE.search`).
+- Najpierw dopisać test w `tests/test_escaping.py` (nowy plik), który dla
+  zestawu łańcuchów (puste, cudzysłów, backslash, tab, nowa linia,
+  znaki sterowne, polskie litery, emoji) sprawdza, że oba `escape` dają ten
+  sam wynik i `unescape(escape(x)) == x`. Jeśli wyniki się różnią — zostawić
+  oba, opisać różnicę w komentarzu i zakończyć na `unescape`.
+- Jeśli identyczne: usunąć `escape` i `unescape` z `lifted_tables/functions.py`
+  (i z `lifted_tables/__init__.py`, `__all__`), zaimportować z
+  `polmorfex.core.io` w `lifted_tables/join.py` i innych miejscach.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Nie zmieniać zachowania: te same wyniki, te same nazwy publiczne tam, gdzie są importowane z zewnątrz (zaktualizować importy, nie dodawać aliasów „na zapas”).
+
+### REF-264 — jedna funkcja `counts_with_prefix` zamiast `pick` i `counts_with_prefix`
+
+- [x] `pipeline/manual_segmentations/functions.py::pick` i
+  `pipeline/words/functions.py::counts_with_prefix` mają to samo ciało
+  (słownik liczników z kluczami obciętymi o prefiks, posortowany).
+  Zostawić jedną funkcję `counts_with_prefix` w nowym module
+  `src/polmorfex/pipeline/counts_with_prefix.py` i użyć jej w obu miejscach
+  (usunąć `pick` z `manual_segmentations/functions.py`, zaktualizować
+  importy i testy; nie mylić z `pick` w `lifted_tables/spread.py`).
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Nie zmieniać zachowania: te same wyniki, te same nazwy publiczne tam, gdzie są importowane z zewnątrz (zaktualizować importy, nie dodawać aliasów „na zapas”).
+
+### REF-265 — `decode_form_lists` współdzielone przez `form_cleanup` i `form_headers`
+
+- [ ] Dekodowanie `forms.{form,source,tags}` (parsowanie trzech list
+  JSON, kontrola typów `list` i równej długości, te same komunikaty błędów)
+  jest w `pipeline/form_cleanup.py::_load_form_lists` i skopiowane na
+  początku `pipeline/form_headers.py::extract_form_headers`.
+- Zmienić `_load_form_lists` na publiczne `load_form_lists` (zostaje w
+  `form_cleanup.py`, bo `form_headers.py` już stamtąd importuje) i użyć go
+  w `extract_form_headers`: gdy zwraca `None` — zwrócić
+  `dict(row), (), False` jak dotąd. Zaktualizować testy odwołujące się do
+  starej nazwy (`grep -rn "_load_form_lists" src tests`).
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Nie zmieniać zachowania: te same wyniki, te same nazwy publiczne tam, gdzie są importowane z zewnątrz (zaktualizować importy, nie dodawać aliasów „na zapas”).
+
+### REF-266 — jedna metoda `read` w `SourceInputReader` zamiast czterech kopii
+
+- [ ] Cztery czytniki mają identyczną metodę `read`
+  (`return self.source_input.parse_with(self.parse_entries)`):
+  `readers/lexical/tab_reader.py::TabReader`,
+  `source_modules/morphynet/reader.py`, `source_modules/nkjp1m/reader.py`,
+  `source_modules/unisegments_metamorphosis/reader.py`.
+- Sprawdzić klasę bazową `SourceInputReader` (`grep -rn "class
+  SourceInputReader" src`): jeśli deklaruje `parse_entries` (abstrakcyjnie
+  lub jako kontrakt), zaimplementować w niej `read` jak wyżej i usunąć
+  cztery kopie. Czytniki, które mają własne `read` (`KaikkiReader`,
+  `WiktionaryAffixReader`), nadal je nadpisują (`@override`). Jeśli baza
+  nie ma `parse_entries` — dodać jego deklarację jako metodę abstrakcyjną
+  (`@abstractmethod`) tylko wtedy, gdy każda podklasa, która dziedziczy
+  `read`, go implementuje; w przeciwnym razie zostawić zadanie z notatką.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Nie zmieniać zachowania: te same wyniki, te same nazwy publiczne tam, gdzie są importowane z zewnątrz (zaktualizować importy, nie dodawać aliasów „na zapas”).
+
+### REF-267 — testy: jedna kopia `token_node`/`analysed` i `read_pair_table`/`segmentation_read_table`
+
+- [ ] `tests/test_token_rows.py` (zagnieżdżona funkcja `analysed`, ok. l. 225)
+  powiela `token_node` z `tests/test_helpers.py` (l. ok. 1395): zastąpić
+  `analysed(...)` wywołaniem `token_node(...)` z `tests.test_helpers`
+  (sprawdzić, jak inne testy importują z `test_helpers`).
+- [ ] W `tests/test_helpers.py` `segmentation_read_table` (l. ok. 1270) i
+  `read_pair_table` (l. ok. 1730) są identyczne: zostawić `read_pair_table`,
+  zamienić wszystkie użycia `segmentation_read_table`
+  (`grep -rn "segmentation_read_table" tests`) i usunąć definicję.
+- [ ] W `tests/test_singleton_lists.py` dwie zagnieżdżone funkcje
+  `make_sense` (ok. l. 4103 i 4208) są identyczne: wynieść do jednej
+  funkcji na poziomie modułu.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Nie zmieniać zachowania: te same wyniki, te same nazwy publiczne tam, gdzie są importowane z zewnątrz (zaktualizować importy, nie dodawać aliasów „na zapas”).
+
+### REF-268 — uprościć typ wyniku `apply_filters`
 
 - [ ] Uprościć typ zwracany przez `apply_filters[K]` w
   `src/polmorfex/core/filters/functions.py`, obecnie
@@ -1209,12 +1392,12 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
   `uv run mypy --strict src tests`, `uv run pytest -q`, w szczególności
   testy relacji, projekcji publicznej i golden.
 
-### REF-259 — uprościć typ wyniku `write_removed_logs`
+### REF-269 — uprościć typ wyniku `write_removed_logs`
 
 - [ ] Uprościć typ zwracany przez `write_removed_logs[K]` w
   `src/polmorfex/core/io/table_writers.py`, obecnie
   `tuple[dict[str, int], list[dict[str, object]]]`.
-- Analogicznie do REF-258 rozważyć nazwany typ wyniku (np.
+- Analogicznie do REF-268 rozważyć nazwany typ wyniku (np.
   `RemovedLogsResult` z polami `counts` i `summaries`) w osobnym
   module pakietu `core/io/`. Zaktualizować publiczny eksport oraz
   `build_word_relations` w `pipeline/word_relations/functions.py`,
@@ -1227,7 +1410,7 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
   `uv run mypy --strict src tests`, `uv run pytest -q`, w szczególności
   testy relacji, projekcji publicznej i golden.
 
-### REF-260 — upublicznić prywatne funkcje w `core/io/functions.py`
+### REF-270 — upublicznić prywatne funkcje w `core/io/functions.py`
 
 - [ ] Zmienić nazwy prywatnych funkcji modułowych w
   `src/polmorfex/core/io/functions.py` na publiczne.
@@ -1240,7 +1423,7 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`.
 
-### REF-261 — uprościć typ wyniku `source_columns`
+### REF-271 — uprościć typ wyniku `source_columns`
 
 - [ ] Uprościć typ zwracany przez `source_columns` w
   `src/polmorfex/core/io/functions.py`, obecnie
@@ -1259,7 +1442,7 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
   `test_core.py`, `test_helpers.py`, `test_public_projection.py`,
   `test_inflectional_segmentation.py` i `test_golden.py`.
 
-### REF-262 — uprościć i poprawić typowanie dekoratora `atomic_stage`
+### REF-272 — uprościć i poprawić typowanie dekoratora `atomic_stage`
 
 - [ ] Uprościć typy zwracane przez `atomic_stage[O: StageOptions, R]`
   i jego wewnętrzną funkcję `decorate` w
@@ -1306,7 +1489,7 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   `test_run_manifest.py`, `test_stage_boundaries.py` i `test_golden.py`.
 
-### REF-263 — dodać `__all__` do wszystkich modułów `constants.py`
+### REF-273 — dodać `__all__` do wszystkich modułów `constants.py`
 
 - [ ] Dodać lub uzupełnić `__all__` we wszystkich modułach
   `src/**/constants.py` (rekurencyjnie, również dla `source_modules/`).
@@ -1323,7 +1506,7 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`.
 
-### REF-264 — przenieść `LicenseRef-plWordNet` do modułu `plwordnet`
+### REF-274 — przenieść `LicenseRef-plWordNet` do modułu `plwordnet`
 
 - [ ] Usunąć `LicenseRef-plWordNet` ze wspólnego `PUBLIC_LICENSES`
   w `src/polmorfex/core/source_flags/constants.py` i deklarować
@@ -2079,7 +2262,7 @@ Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor
   - adapter 00c `src/polmorfex/pipeline/normalized_words/plwn.py` (`plwn`, odtwarzanie znacznika korzenia)
   - eksport XML `.xml.gz` w `src/polmorfex/pipeline/raw_sources/functions.py` (ok. linii 101); kolumny próbki w `sample_words.py`
   - akceptacja niestandardowej licencji `LicenseRef-plWordNet` w
-    `PUBLIC_LICENSES` — osobne zadanie REF-264.
+    `PUBLIC_LICENSES` — osobne zadanie REF-274.
 - Kod wspólny (zostaje w rdzeniu lub rodzinie): ogólne mechanizmy `Lift` (`lifted_tables`) zostają w rdzeniu; wpis rejestru przechodzi do modułu.
 - Testy do przeniesienia lub rozdzielenia: `tests/test_source_words.py`, `tests/test_word_readers.py`, `tests/test_raw_sources.py`, `tests/test_sources.py`.
 - Dokumentacja: sekcje plWordNet w `docs/00b-kolumny.md` i `docs/00c-audyt.md`.

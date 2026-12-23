@@ -10,6 +10,7 @@ from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.core.paths import SUMMARY_FILENAME
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import Capability, sources_with, spec_of
+from polmorfex.pipeline.counts_with_prefix import counts_with_prefix
 from polmorfex.pipeline.manual_segmentations.annotation import Annotation
 from polmorfex.pipeline.manual_segmentations.constants import (
     DEFERRED,
@@ -282,21 +283,12 @@ def write_manual_segmentations(
     }
 
 
-def pick(counts: Counter[str], prefix: str) -> dict[str, int]:
-    """Return the counts starting with ``prefix``, names stripped."""
-    return {
-        key.removeprefix(prefix): value
-        for key, value in sorted(counts.items())
-        if key.startswith(prefix)
-    }
-
-
 def coverage_of(counts: Counter[str]) -> dict[str, object]:
     """Group the counters of one source by what they count."""
     return {
         "annotations": counts["annotations"],
         "carried": counts["annotations"] - counts[f"status:{DEFERRED}"],
-        "status": pick(counts, "status:"),
-        "deferred_reasons": pick(counts, "reason:"),
-        "split": pick(counts, "split:"),
+        "status": counts_with_prefix(counts, "status:"),
+        "deferred_reasons": counts_with_prefix(counts, "reason:"),
+        "split": counts_with_prefix(counts, "split:"),
     }

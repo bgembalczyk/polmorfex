@@ -38,7 +38,9 @@ class MergedWords:
     def total_words(self) -> int:
         """Return the number of accepted words written to the table."""
         rows = self.table["rows"]
-        assert isinstance(rows, int)  # noqa: S101
+        if not isinstance(rows, int):
+            msg = f"Table 'rows' is not an int: {rows!r}"
+            raise TypeError(msg)
         return rows
 
     @property

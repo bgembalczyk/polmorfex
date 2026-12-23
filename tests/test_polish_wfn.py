@@ -7,7 +7,7 @@ from polmorfex.pipeline.derivational_segmentation import (
     DerivationalSegmentationOptions,
     segment_derivations,
 )
-from polmorfex.pipeline.polish_wfn import merge_polish_wfn
+from polmorfex.pipeline.polish_wfn import MergeInputs, merge_polish_wfn
 from polmorfex.pipeline.relation_partition import DerivMeta
 from tests.test_helpers import NODES, sources
 
@@ -29,7 +29,9 @@ def test_only_known_affixes_are_added(tmp_path: Path) -> None:
     }
     allowed = frozenset(word.lower() for word, _ in NODES)
 
-    deferred = merge_polish_wfn(derivations, tmp_path, tmp_path, allowed)
+    deferred = merge_polish_wfn(
+        MergeInputs(derivations, tmp_path, tmp_path, allowed)
+    )
 
     wfn = SourceFlag.POLISH_WFN
     assert derivations["domek", "dom"] == (morphynet | wfn, {ek})
