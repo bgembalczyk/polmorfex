@@ -1093,6 +1093,37 @@ class TableWriters:
             self.dedup_affected[dkey] = self.dedup_affected.get(dkey, 0) + 1
         return strip_ety_template_args(updated)
 
+    def _companion_writer(
+        self,
+        stack: ExitStack,
+        wkey: tuple[str, str],
+        active_target: Path,
+        spec: CompanionTableSpec,
+        comp_cols: list[str],
+    ) -> SampledTsvWriter:
+        """Return the companion writer, opening the table once."""
+        if wkey not in self.companion_writers:
+            target = active_target.with_name(f"{spec.table_name}{TSV_SUFFIX}")
+            self.companion_writers[wkey] = open_writer(
+                stack,
+                target,
+                expand_column_names(comp_cols, self.split_ids),
+            )
+        return self.companion_writers[wkey]
+
+    def _companion_row_key(
+        self,
+        record_row: int,
+        processed: dict[str, str],
+        spec: CompanionTableSpec,
+    ) -> str:
+        """Return the companion key: row number or source cell."""
+        return (
+            str(record_row)
+            if spec.key_column in ROW_KEY_COLUMNS
+            else processed.get(spec.key_column, "")
+        )
+
     def _write_companions(
         self,
         stack: ExitStack,
@@ -1126,21 +1157,10 @@ class TableWriters:
                 if not items:
                     continue
                 comp_cols = [spec.key_column, spec.long_format_column]
-                if wkey not in self.companion_writers:
-                    target = active_target.with_name(
-                        f"{spec.table_name}{TSV_SUFFIX}"
-                    )
-                    self.companion_writers[wkey] = open_writer(
-                        stack,
-                        target,
-                        expand_column_names(comp_cols, self.split_ids),
-                    )
-                writer = self.companion_writers[wkey]
-                row_key = (
-                    str(record_row)
-                    if spec.key_column in ROW_KEY_COLUMNS
-                    else processed.get(spec.key_column, "")
+                writer = self._companion_writer(
+                    stack, wkey, active_target, spec, comp_cols
                 )
+                row_key = self._companion_row_key(record_row, processed, spec)
                 for item in items:
                     pair = (row_key, json_text(item))
                     writer.write_public(
@@ -1151,21 +1171,10 @@ class TableWriters:
                     )
                 continue
             comp_cols = [spec.key_column, *spec.context_columns, *val_cols]
-            if wkey not in self.companion_writers:
-                target = active_target.with_name(
-                    f"{spec.table_name}{TSV_SUFFIX}"
-                )
-                self.companion_writers[wkey] = open_writer(
-                    stack,
-                    target,
-                    expand_column_names(comp_cols, self.split_ids),
-                )
-            writer = self.companion_writers[wkey]
-            row_key = (
-                str(record_row)
-                if spec.key_column in ROW_KEY_COLUMNS
-                else processed.get(spec.key_column, "")
+            writer = self._companion_writer(
+                stack, wkey, active_target, spec, comp_cols
             )
+            row_key = self._companion_row_key(record_row, processed, spec)
             comp_row = {
                 spec.key_column: row_key,
                 **{c: processed.get(c, "") for c in spec.context_columns},
@@ -1437,10 +1446,10 @@ class TableWriters:
                 )
         return updated
 
-    def _deduplicate_lists(
-        self, part: str, row: dict[str, str], part_cols: set[str]
-    ) -> dict[str, str]:
-        """Deduplicate configured list groups in ``part_cols``."""
+    def _dedup_available_cols(
+        self, part: str, part_cols: set[str]
+    ) -> set[str]:
+        """Return columns visible to dedup filtering for ``part``."""
         comp_cols = {
             col for _, cols in self._companions_for(part) for col in cols
         }
@@ -1457,6 +1466,13 @@ class TableWriters:
             available.update(RELATED_SOURCE_COLUMNS)
         if self.clean_pl_etymology:
             available.add("etymology_links")
+        return available
+
+    def _deduplicate_lists(
+        self, part: str, row: dict[str, str], part_cols: set[str]
+    ) -> dict[str, str]:
+        """Deduplicate configured list groups in ``part_cols``."""
+        available = self._dedup_available_cols(part, part_cols)
         active_groups = {
             group: cols
             for group, cols in self.dedup_groups.items()
@@ -2575,22 +2591,7 @@ class TableWriters:
         }
         if part_tmpl_filt:
             summary[FILTERED_TEMPLATES_KEY] = part_tmpl_filt
-        part_comp_cols = {
-            col for _, cols in self._companions_for(part) for col in cols
-        }
-        part_all_cols = part_cols_set | part_comp_cols
-        if self.clean_etymology and self._part_has_col(
-            part, "etymology_links"
-        ):
-            part_all_cols.add("etymology_links")
-        if self.forms_sense_index_rule and self._part_has_col(
-            part, self.forms_sense_index_rule.target_column
-        ):
-            part_all_cols.add(self.forms_sense_index_rule.target_column)
-        if self.clean_related:
-            part_all_cols.update(RELATED_SOURCE_COLUMNS)
-        if self.clean_pl_etymology:
-            part_all_cols.add("etymology_links")
+        part_all_cols = self._dedup_available_cols(part, part_cols_set)
         part_dedup = {
             group: {
                 "columns": list(cols),

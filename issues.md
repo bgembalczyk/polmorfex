@@ -1513,9 +1513,18 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 ### REF-277 — A5-3: duplikaty w `source_words/table_writers.py` (część 1)
 
-- [ ] Plik `pipeline/source_words/table_writers.py` ma ok. 2600 linii. Pary: l. 1129–1143 ↔ 1154–1168 oraz l. 1444–1459 ↔ 2578–2593.
-- [ ] Wynieść wspólne metody do klasy bazowej lub funkcji modułu; nie zmieniać nazw publicznych klas ani kolejności kolumn wyjściowych (`tests/test_golden.py`).
+- [x] Plik `pipeline/source_words/table_writers.py` ma ok. 2600 linii. Pary: l. 1129–1143 ↔ 1154–1168 oraz l. 1444–1459 ↔ 2578–2593.
+- [x] Wynieść wspólne metody do klasy bazowej lub funkcji modułu; nie zmieniać nazw publicznych klas ani kolejności kolumn wyjściowych (`tests/test_golden.py`).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+> Wykonano 2026-12-23 (commit w tym repo): wspólne otwieranie/pobieranie
+> pisarza tabeli towarzyszącej i wyliczanie klucza wiersza wyniesiono do
+> `TableWriters._companion_writer` i `_companion_row_key` (dwa wywołania
+> w `_write_companions`); wyliczanie kolumn widocznych dla filtrowania
+> deduplikacji do `_dedup_available_cols` (wywołania z
+> `_deduplicate_lists` i `_apply_collection_metadata`). Bramki: ruff,
+> mypy --strict, lint-imports i `pytest` (557 testów) zielone; nazwy
+> klas i kolejność kolumn bez zmian.
 
 ### REF-278 — A5-4: duplikaty w `source_words/table_writers.py` (część 2)
 
