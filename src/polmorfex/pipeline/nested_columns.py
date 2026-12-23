@@ -5,8 +5,8 @@ from functools import cache
 from types import UnionType
 from typing import (
     TYPE_CHECKING,
-    Any,
     Union,
+    cast,
     get_args,
     get_origin,
     get_type_hints,
@@ -17,10 +17,29 @@ import pyarrow as pa
 from polmorfex.pipeline.types import SCALARS
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Iterable, Iterator
+    from typing import Protocol, TypeGuard
+
+    class RecordType(Protocol):
+        """A ``NamedTuple`` class that builds its values from fields."""
+
+        _fields: tuple[str, ...]
+
+        def __call__(self, **fields: object) -> object:
+            """Build a record from its field values."""
+            ...
+
+    class RecordValue(Protocol):
+        """A ``NamedTuple`` instance with named fields."""
+
+        _fields: tuple[str, ...]
+
+        def __iter__(self) -> Iterator[object]:
+            """Iterate over the field values in order."""
+            ...
 
 
-def is_record(kind: object) -> bool:
+def is_record(kind: object) -> TypeGuard[RecordType]:
     """Tell whether ``kind`` is a ``NamedTuple`` class."""
     return (
         isinstance(kind, type)
@@ -29,7 +48,7 @@ def is_record(kind: object) -> bool:
     )
 
 
-def unwrapped(kind: Any) -> tuple[Any, bool]:  # noqa: ANN401
+def unwrapped(kind: object) -> tuple[object, bool]:
     """Return ``kind`` without ``| None``, and whether it had it."""
     if get_origin(kind) in {UnionType, Union}:
         inner = [arg for arg in get_args(kind) if arg is not type(None)]
@@ -37,7 +56,7 @@ def unwrapped(kind: Any) -> tuple[Any, bool]:  # noqa: ANN401
     return kind, False
 
 
-def arrow_type(kind: Any) -> pa.DataType:  # noqa: ANN401
+def arrow_type(kind: object) -> pa.DataType:
     """Return the Arrow type that stores values of ``kind``."""
     kind, _ = unwrapped(kind)
     if get_origin(kind) is tuple:
@@ -47,7 +66,8 @@ def arrow_type(kind: Any) -> pa.DataType:  # noqa: ANN401
         return pa.struct(
             [pa.field(name, arrow_type(hints[name])) for name in kind._fields]
         )
-    return SCALARS[kind]
+    # After the checks above, any remaining key is a plain type.
+    return SCALARS[cast("type", kind)]
 
 
 def to_arrow(value: object) -> object:
@@ -55,19 +75,16 @@ def to_arrow(value: object) -> object:
     if value is None or isinstance(value, str | int | bool):
         return value
     if hasattr(value, "_fields"):
+        record = cast("RecordValue", value)
         return {
             name: to_arrow(item)
-            for name, item in zip(
-                value._fields,
-                value,  # type: ignore[call-overload]
-                strict=True,
-            )
+            for name, item in zip(record._fields, record, strict=True)
         }
-    return [to_arrow(item) for item in value]  # type: ignore[attr-defined]
+    return [to_arrow(item) for item in cast("Iterable[object]", value)]
 
 
 @cache
-def decoder_for(kind: Any) -> Callable[[object], object]:  # noqa: ANN401
+def decoder_for(kind: object) -> Callable[[object], object]:
     """Build a cached decoder that rebuilds values of ``kind``."""
     base, optional = unwrapped(kind)
     none_value: object = None if optional else ()
@@ -79,20 +96,24 @@ def decoder_for(kind: Any) -> Callable[[object], object]:  # noqa: ANN401
                 return none_value
             if not value:
                 return ()
-            return tuple(item_decoder(element) for element in value)  # type: ignore[attr-defined]
+            return tuple(
+                item_decoder(element)
+                for element in cast("Iterable[object]", value)
+            )
 
         return decode_tuple
     if is_record(base):
         hints = get_type_hints(base)
+        record = base
         fields = tuple(
-            (name, decoder_for(hints[name])) for name in base._fields
+            (name, decoder_for(hints[name])) for name in record._fields
         )
 
         def decode_record(value: object) -> object:
             if value is None:
                 return none_value
-            data: dict[str, Any] = value  # type: ignore[assignment]
-            return base(
+            data = cast("dict[str, object]", value)
+            return record(
                 **{
                     name: field_decoder(raw)
                     for name, field_decoder in fields
@@ -108,7 +129,7 @@ def decoder_for(kind: Any) -> Callable[[object], object]:  # noqa: ANN401
     return decode_scalar
 
 
-def from_arrow(kind: Any, value: object) -> object:  # noqa: ANN401
+def from_arrow(kind: object, value: object) -> object:
     """Rebuild a value of ``kind`` from what Arrow gives back."""
     return decoder_for(kind)(value)
 

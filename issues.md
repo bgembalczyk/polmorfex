@@ -1130,7 +1130,7 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
 
 ### REF-251 — `ANN401` w `nested_columns.py` i `type: ignore` w tym module
 
-- [ ] W `src/polmorfex/pipeline/nested_columns.py` zastąpić `Any` w
+- [x] W `src/polmorfex/pipeline/nested_columns.py` zastąpić `Any` w
   sygnaturach `unwrapped`, `arrow_type`, `decoder_for`, `from_arrow`
   dokładniejszym typem (`object`, `type | GenericAlias`, alias typu
   `TypeSpec`), usuwając 4 `# noqa: ANN401` oraz 4 `# type: ignore[...]` w
