@@ -721,6 +721,22 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   Obserwatorium UW, aby uniknąć importu pakietu źródła przez rdzeń.
   Dostosować wspólny kod czytnika i adaptera Morfeusza zgodnie z SRC-03
   i SRC-12, wykorzystując istniejące mechanizmy rejestracji.
+- Decyzja użytkownika 2026-12-23 potwierdza cele przeniesienia.
+  Pakiet `_families/morfeusz/` jeszcze nie istnieje i trzeba go utworzyć;
+  `source_modules/__init__.py` pomija pakiety z `_` na początku nazwy,
+  więc nie zostanie potraktowany jako źródło.
+- Uwaga na cykl: `MORFEUSZ_COLUMNS` importują dziś także
+  `readers/base/constants.py` (`TAB_TAG_COL`, `TAB_SEMANTIC_COL`,
+  `TAB_QUALIFIER_COL`), `pipeline/normalized_words/adapters.py`
+  i `pipeline/raw_sources/__init__.py` (reeksport). Import czegokolwiek
+  z `source_modules` uruchamia rejestrację wszystkich źródeł, a te
+  importują `readers` i `pipeline`. Razem ze stałą przenieść więc do
+  rodziny stałe `TAB_*`, czytający je kod z `readers/base/tags.py`
+  i `readers/lexical/parsers.py`, `TabReader` oraz adapter `morfeusz`,
+  a reeksport z `raw_sources` usunąć.
+- Podobnie `lifted_tables/constants.py` nie może importować etykiet
+  Obserwatorium z modułu źródła: stałe `OBSERVATORIUM_*` i ich eksport
+  z `lifted_tables/__init__.py` przechodzą tam w całości.
 - W `core/constants.py` pozostawić wspólne stałe formatu tabel,
   próbkowania, semantyki relacji i standardu XML (`XML_NS`, `XML_ID`).
   Zachować wartości, kolejność kolumn, mapowanie relacji i kompatybilność
