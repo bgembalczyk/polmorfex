@@ -1106,7 +1106,7 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
 
 ### REF-249 — zastąpić liczby magiczne stałymi (PLR2004) w czterech miejscach
 
-- [ ] Usunąć `# noqa: PLR2004` z: `src/polmorfex/core/filters/functions.py`
+- [x] Usunąć `# noqa: PLR2004` z: `src/polmorfex/core/filters/functions.py`
   (próg liczby liter), `src/polmorfex/readers/lexical/kaikki_rich/functions.py`
   (długość pary), `src/polmorfex/readers/lexical/functions.py` (minimalna
   liczba numerowanych części) i `tests/test_stage_boundaries.py`
@@ -1114,6 +1114,7 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
   (w module albo w najbliższym `constants.py`, a w teście — stałą w pliku
   testu).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+  Wykonane 2026-12-21: stałe `LEET_MIN_LETTERS` (`core/filters/constants.py`), `KAIKKI_LINK_PARTS` i `KAIKKI_MIN_ETY_PARTS` (`readers/lexical/constants.py`) oraz `EXPECTED_LEMMA_GAPS` (`tests/test_stage_boundaries.py`); ruff, mypy i pytest bez błędów.
 
 ### REF-250 — `FBT001`: parametry logiczne tylko nazwane
 

@@ -93,6 +93,10 @@ KAIKKI_TEMPLATES = {
     "etymology_templates": "etymology",
 }
 KAIKKI_INFLECTION = frozenset({"declension", "conjugation", "inflection"})
+# An etymology link is a ``[label, url]`` pair.
+KAIKKI_LINK_PARTS = 2
+# An etymology template needs its language code and at least one part.
+KAIKKI_MIN_ETY_PARTS = 2
 # Etymology templates naming the Polish base and formants of a word.
 KAIKKI_AFFIXED = frozenset({"af", "affix", "surf"})
 KAIKKI_BORROWED = frozenset({"bor", "bor+", "lbor", "ubor", "slbor"})
