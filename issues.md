@@ -489,14 +489,20 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 ### REF-293 — uprościć typ wyniku `apply_filters`
 
-- [ ] Uprościć typ zwracany przez `apply_filters[K]` w
+- [ ] Zastąpić wynik `apply_filters[K]` w
   `src/polmorfex/core/filters/functions.py`, obecnie
-  `tuple[list[tuple[K, int]], list[RemovedRule[K]]]`.
-- Rozważyć nazwany generyczny typ wyniku (np. `FilterResult[K]`
-  z polami `kept` i `removed`) w osobnym module pakietu `filters/`.
-  Wykorzystać istniejące `RemovedRule[K]` i zachować typowanie klucza
-  oraz maski źródeł. Zaktualizować publiczny eksport i konsumenta
-  `filter_inflections` w `pipeline/word_relations/functions.py`.
+  `tuple[list[tuple[K, int]], list[RemovedRule[K]]]`, klasą.
+- Decyzja użytkownika 2026-12-23: ma to być klasa, a nie krotka ani
+  sam alias typu. Dodać generyczną klasę danych `FilterResult[K]`
+  (`frozen=True, slots=True`) z polami `kept: list[tuple[K, int]]`
+  i `removed: list[RemovedRule[K]]` w nowym module
+  `core/filters/filter_result.py`. Wykorzystać istniejące
+  `RemovedRule[K]`, dodać klasę do eksportów `core/filters/__init__.py`.
+- Jedynym wywołującym jest `filter_inflections` w
+  `pipeline/word_relations/functions.py`: zamiast rozpakowania krotki
+  odczytywać `result.kept` i `result.removed`. Ocenić, czy
+  `FilteredInflections` (te same dwa pola, `word_relations/named_tuples.py`)
+  można zastąpić przez `FilterResult[Pair]`.
 - Zachować kolejność zaakceptowanych elementów i reguł, puste listy
   dopasowań oraz możliwość przypisania elementu do kilku reguł naraz.
   Konsument nadal musi móc sortować dopasowania i dopisywać reguły.
