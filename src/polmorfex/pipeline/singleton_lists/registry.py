@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.core.source_flags.registry import (
+from polmorfex.core.source_registry import (
     SourceRegistry,
 )
 

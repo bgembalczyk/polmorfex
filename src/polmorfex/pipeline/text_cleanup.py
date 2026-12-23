@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
-from polmorfex.core.source_flags.registry import (
+from polmorfex.core.source_registry import (
     SourceRegistry,
 )
 from polmorfex.pipeline.singleton_lists import json_text

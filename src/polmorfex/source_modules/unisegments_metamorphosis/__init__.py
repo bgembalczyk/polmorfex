@@ -18,6 +18,8 @@ from polmorfex.pipeline.singleton_lists.constants import (
 )
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.readers.lexical import UnisegmentsMetamorphosisReader
+from polmorfex.readers.registry import READERS_BY_ID
 
 SAMPLE_FIELDS.register(
     "unisegments_metamorphosis",
@@ -62,4 +64,9 @@ SPARSE_COLUMNS.register(
 SOURCE_READERS.register(
     "unisegments_metamorphosis",
     partial(native_words, fields=("form",)),
+)
+
+READERS_BY_ID.register(
+    "unisegments_metamorphosis",
+    UnisegmentsMetamorphosisReader,
 )

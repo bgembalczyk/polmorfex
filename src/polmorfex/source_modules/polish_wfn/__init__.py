@@ -10,6 +10,8 @@ from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.pipeline.word_extraction.wfn import wfn as wfn_
+from polmorfex.readers.lexical import PolishWfnReader
+from polmorfex.readers.registry import READERS_BY_ID
 
 SAMPLE_FIELDS.register(
     "polish_wfn",
@@ -29,4 +31,9 @@ ADAPTERS.register(
 SOURCE_READERS.register(
     "polish_wfn",
     wfn_,
+)
+
+READERS_BY_ID.register(
+    "polish_wfn",
+    PolishWfnReader,
 )

@@ -19,6 +19,8 @@ from polmorfex.pipeline.text_cleanup import (
 )
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.readers.lexical import WiktionaryPrefixesReader
+from polmorfex.readers.registry import READERS_BY_ID
 
 SPECS_BY_ID.register(
     "wiktionary_prefixes",
@@ -69,4 +71,9 @@ SOURCE_READERS.register(
         fields=("prefix", "variants", "examples"),
         lists=("variants", "examples"),
     ),
+)
+
+READERS_BY_ID.register(
+    "wiktionary_prefixes",
+    WiktionaryPrefixesReader,
 )

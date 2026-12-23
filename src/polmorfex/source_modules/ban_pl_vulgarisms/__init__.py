@@ -12,6 +12,8 @@ from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.readers.lexical import BanPlVulgarismsReader
+from polmorfex.readers.registry import READERS_BY_ID
 
 SPECS_BY_ID.register(
     "ban_pl_vulgarisms",
@@ -28,4 +30,9 @@ ADAPTERS.register(
 SOURCE_READERS.register(
     "ban_pl_vulgarisms",
     partial(native_words, fields=("text",), tables=("lines",)),
+)
+
+READERS_BY_ID.register(
+    "ban_pl_vulgarisms",
+    BanPlVulgarismsReader,
 )

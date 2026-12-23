@@ -12,6 +12,8 @@ from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.word_extraction.native import token_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.readers.texts import BanPlReader
 
 # Openly licensed, but its manifest forbids committing any of
 # its text: offensive posts, anonymised only partly.
@@ -30,4 +32,9 @@ ADAPTERS.register(
 SOURCE_READERS.register(
     "ban_pl",
     partial(token_words, field="Text", json_cells=False),
+)
+
+READERS_BY_ID.register(
+    "ban_pl",
+    BanPlReader,
 )

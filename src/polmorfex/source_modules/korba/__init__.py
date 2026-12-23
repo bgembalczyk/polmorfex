@@ -15,6 +15,8 @@ from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.word_extraction.korba import korba as korba_
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.readers.lexical import KorbaReader
+from polmorfex.readers.registry import READERS_BY_ID
 
 DISABLED_BY_DEFAULT.register("korba")
 
@@ -44,4 +46,9 @@ ADAPTERS.register(
 SOURCE_READERS.register(
     "korba",
     korba_,
+)
+
+READERS_BY_ID.register(
+    "korba",
+    KorbaReader,
 )

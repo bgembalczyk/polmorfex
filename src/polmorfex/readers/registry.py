@@ -2,70 +2,17 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.readers.lexical import (
-    BanPlVulgarismsReader,
-    CcplReader,
-    ItEnglishBorrowingsReader,
-    KaikkiEnWiktionaryReader,
-    KaikkiPlWiktionaryReader,
-    KlauzeDogNamesReader,
-    KorbaReader,
-    MorphyNetReader,
-    Nkjp1mReader,
-    ObserwatoriumUwReader,
-    OjikmSlownikReader,
-    PlWordNetReader,
-    PolimorfReader,
-    PolishWfnReader,
-    SgjpReader,
-    UnisegmentsMetamorphosisReader,
-    WiktionaryPrefixesReader,
-    WiktionarySuffixesReader,
-    ZabawaEnglishLoansReader,
-)
-from polmorfex.readers.texts import (
-    BanPlReader,
-    EightTagsReader,
-    MtgSociolectWojcikReader,
-    OjikmKorpusReader,
-    PolishYouthSlangReader,
-    PsychatogMtgSlangReader,
-    SlanguPlReader,
-)
+from polmorfex.core.source_registry import SourceRegistry
 
 if TYPE_CHECKING:
     from polmorfex.readers.base import Reader
 
-# Ordered with slow single-file sources first so workers stay balanced.
-READERS: tuple[type[Reader], ...] = (
-    KaikkiPlWiktionaryReader,
-    KaikkiEnWiktionaryReader,
-    PlWordNetReader,
-    ZabawaEnglishLoansReader,
-    ItEnglishBorrowingsReader,
-    WiktionaryPrefixesReader,
-    WiktionarySuffixesReader,
-    OjikmSlownikReader,
-    SlanguPlReader,
-    ObserwatoriumUwReader,
-    OjikmKorpusReader,
-    KlauzeDogNamesReader,
-    PsychatogMtgSlangReader,
-    MtgSociolectWojcikReader,
-    BanPlReader,
-    EightTagsReader,
-    PolishYouthSlangReader,
-    BanPlVulgarismsReader,
-    CcplReader,
-    MorphyNetReader,
-    UnisegmentsMetamorphosisReader,
-    SgjpReader,
-    PolimorfReader,
-    Nkjp1mReader,
-    KorbaReader,
-    PolishWfnReader,
+READERS_BY_ID: SourceRegistry[type[Reader]] = SourceRegistry(
+    "READERS_BY_ID",
+    {},
 )
 
-READERS_BY_ID: dict[str, type[Reader]] = {
-    reader_cls.source_id: reader_cls for reader_cls in READERS
-}
+
+def readers() -> tuple[type[Reader], ...]:
+    """Return the reader classes of every installed source."""
+    return tuple(READERS_BY_ID.values())

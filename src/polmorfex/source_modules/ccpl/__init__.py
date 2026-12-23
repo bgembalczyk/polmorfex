@@ -16,6 +16,8 @@ from polmorfex.pipeline.source_words.registry import RESHAPED
 from polmorfex.pipeline.source_words.reshape import Reshape
 from polmorfex.pipeline.word_extraction.ccpl import ccpl as ccpl_
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.readers.lexical import CcplReader
+from polmorfex.readers.registry import READERS_BY_ID
 
 SPECS_BY_ID.register(
     "ccpl",
@@ -56,4 +58,9 @@ RESHAPED.register(
         lambda _: {},
         ccpl_table.TOKEN_ROWS,
     ),
+)
+
+READERS_BY_ID.register(
+    "ccpl",
+    CcplReader,
 )

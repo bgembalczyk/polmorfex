@@ -16,7 +16,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import read_tsv_batches_arrow
-from polmorfex.core.source_flags.registry import (
+from polmorfex.core.source_registry import (
     SourceRegistry,
 )
 from polmorfex.pipeline.form_cleanup import (

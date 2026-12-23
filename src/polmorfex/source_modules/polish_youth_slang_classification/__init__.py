@@ -13,6 +13,8 @@ from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import SPLIT_SOURCES
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.pipeline.word_extraction.slang import youth as slang_youth
+from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.readers.texts import PolishYouthSlangReader
 
 SPECS_BY_ID.register(
     "polish_youth_slang_classification",
@@ -31,4 +33,9 @@ SPLIT_SOURCES.register("polish_youth_slang_classification")
 SOURCE_READERS.register(
     "polish_youth_slang_classification",
     slang_youth,
+)
+
+READERS_BY_ID.register(
+    "polish_youth_slang_classification",
+    PolishYouthSlangReader,
 )

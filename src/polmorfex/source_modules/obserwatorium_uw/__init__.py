@@ -2,6 +2,9 @@
 
 from functools import partial
 
+from polmorfex.core.source_flags.constants import SPECS_BY_ID
+from polmorfex.core.source_flags.enums import Capability
+from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.form_cleanup import (
     COMPANION_TABLES,
@@ -32,6 +35,13 @@ from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
 from polmorfex.pipeline.text_cleanup import TEXT_CLEANUP_SPECS, TextCleanupSpec
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.readers.lexical import ObserwatoriumUwReader
+from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.sources.local_fetchers.dataclasses import LocalFetcher
+from polmorfex.sources.local_fetchers.obserwatorium_uw import (
+    fetch_obserwatorium_uw,
+)
+from polmorfex.sources.local_fetchers.registry import LOCAL_FETCHERS
 
 SAMPLE_FIELDS.register(
     "obserwatorium_uw",
@@ -197,4 +207,23 @@ SOURCE_READERS.register(
         fields=("headword",),
         tables=("records", "redirects"),
     ),
+)
+
+SPECS_BY_ID.register(
+    "obserwatorium_uw",
+    SourceSpec.of("obserwatorium_uw", Capability.RELATIONS),
+)
+
+READERS_BY_ID.register(
+    "obserwatorium_uw",
+    ObserwatoriumUwReader,
+)
+
+LOCAL_FETCHERS.register(
+    "obserwatorium_uw",
+    {
+        "entries.jsonl": LocalFetcher(
+            build=fetch_obserwatorium_uw, ratchet=True
+        ),
+    },
 )

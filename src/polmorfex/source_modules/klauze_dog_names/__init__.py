@@ -14,6 +14,13 @@ from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.readers.lexical import KlauzeDogNamesReader
+from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.sources.local_fetchers.dataclasses import LocalFetcher
+from polmorfex.sources.local_fetchers.pdf_extractors import (
+    fetch_klauze_names_tsv,
+)
+from polmorfex.sources.local_fetchers.registry import LOCAL_FETCHERS
 
 SPECS_BY_ID.register(
     "klauze_dog_names",
@@ -35,4 +42,16 @@ ADAPTERS.register(
 SOURCE_READERS.register(
     "klauze_dog_names",
     partial(native_words, fields=("derivative", "gloss")),
+)
+
+READERS_BY_ID.register(
+    "klauze_dog_names",
+    KlauzeDogNamesReader,
+)
+
+LOCAL_FETCHERS.register(
+    "klauze_dog_names",
+    {
+        "names.tsv": LocalFetcher(build=fetch_klauze_names_tsv, ratchet=False),
+    },
 )

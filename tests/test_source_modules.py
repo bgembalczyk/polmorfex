@@ -2,7 +2,7 @@
 
 import pytest
 
-from polmorfex.core.source_flags.registry import SourceRegistry, SourceSet
+from polmorfex.core.source_registry import SourceRegistry, SourceSet
 
 
 def test_registry_registers_once() -> None:

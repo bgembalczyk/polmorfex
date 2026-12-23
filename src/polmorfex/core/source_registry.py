@@ -8,7 +8,7 @@ imports every installed source package, so a source whose package is
 absent (a disabled one kept on its own branch) is simply not there.
 """
 
-from collections.abc import Iterable, Iterator, Mapping
+from collections.abc import Iterable, Iterator, Mapping, MutableMapping
 from collections.abc import Set as AbstractSet
 from importlib import import_module
 from typing import Final, override
@@ -33,8 +33,8 @@ def ensure_loaded() -> None:
     _STATE["loaded"] = True
 
 
-class SourceRegistry[T](Mapping[str, T]):
-    """Read-only mapping ``source id -> T`` filled by source modules."""
+class SourceRegistry[T](MutableMapping[str, T]):
+    """Mapping ``source id -> T`` filled by source modules."""
 
     def __init__(
         self, name: str, initial: Mapping[str, T] | None = None
@@ -57,6 +57,17 @@ class SourceRegistry[T](Mapping[str, T]):
             return self._items[key]
         ensure_loaded()
         return self._items[key]
+
+    @override
+    def __setitem__(self, key: str, value: T) -> None:
+        """Replace the entry of ``key`` (tests swap entries)."""
+        self._items[key] = value
+
+    @override
+    def __delitem__(self, key: str) -> None:
+        """Remove the entry of ``key``."""
+        ensure_loaded()
+        del self._items[key]
 
     @override
     def __iter__(self) -> Iterator[str]:

@@ -13,6 +13,8 @@ from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.readers.lexical import ZabawaEnglishLoansReader
+from polmorfex.readers.registry import READERS_BY_ID
 
 SPECS_BY_ID.register(
     "zabawa_english_loans",
@@ -38,4 +40,9 @@ SOURCE_READERS.register(
         fields=("loan", "english_model"),
         lists=("loan", "english_model"),
     ),
+)
+
+READERS_BY_ID.register(
+    "zabawa_english_loans",
+    ZabawaEnglishLoansReader,
 )

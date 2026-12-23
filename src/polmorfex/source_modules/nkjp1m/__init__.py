@@ -25,6 +25,8 @@ from polmorfex.pipeline.source_words.registry import TOKEN_ROWS
 from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.pipeline.word_extraction.native import nkjp as native_nkjp
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.readers.lexical import Nkjp1mReader
+from polmorfex.readers.registry import READERS_BY_ID
 
 SAMPLE_TOKEN_COLUMNS.register(
     "nkjp1m",
@@ -93,4 +95,9 @@ TOKEN_ROWS.register(
 SOURCE_READERS.register(
     "nkjp1m",
     native_nkjp,
+)
+
+READERS_BY_ID.register(
+    "nkjp1m",
+    Nkjp1mReader,
 )

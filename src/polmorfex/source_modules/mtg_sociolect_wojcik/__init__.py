@@ -12,6 +12,13 @@ from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.pipeline.word_extraction.slang import mtg as slang_mtg
+from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.readers.texts import MtgSociolectWojcikReader
+from polmorfex.sources.local_fetchers.dataclasses import LocalFetcher
+from polmorfex.sources.local_fetchers.pdf_extractors import (
+    fetch_mtg_slownik_txt,
+)
+from polmorfex.sources.local_fetchers.registry import LOCAL_FETCHERS
 
 SPECS_BY_ID.register(
     "mtg_sociolect_wojcik",
@@ -28,4 +35,18 @@ ADAPTERS.register(
 SOURCE_READERS.register(
     "mtg_sociolect_wojcik",
     slang_mtg,
+)
+
+READERS_BY_ID.register(
+    "mtg_sociolect_wojcik",
+    MtgSociolectWojcikReader,
+)
+
+LOCAL_FETCHERS.register(
+    "mtg_sociolect_wojcik",
+    {
+        "slownik.txt": LocalFetcher(
+            build=fetch_mtg_slownik_txt, ratchet=False
+        ),
+    },
 )

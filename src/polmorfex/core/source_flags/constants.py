@@ -2,11 +2,11 @@
 
 from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.source_flags.enums import Capability, SourceFlag
-from polmorfex.core.source_flags.registry import (
+from polmorfex.core.source_flags.source_spec import SourceSpec
+from polmorfex.core.source_registry import (
     SourceRegistry,
     SourceSet,
 )
-from polmorfex.core.source_flags.source_spec import SourceSpec
 
 # Every source the pipeline can read, with what it uses it for. A
 # manifest without an entry here is refused before any stage runs.
@@ -61,9 +61,6 @@ SPECS_BY_ID: SourceRegistry[SourceSpec] = SourceRegistry(
             Capability.LEMMAS,
             Capability.INFLECTIONS,
             Capability.RELATIONS,
-        ),
-        "obserwatorium_uw": SourceSpec.of(
-            "obserwatorium_uw", Capability.RELATIONS
         ),
     },
 )

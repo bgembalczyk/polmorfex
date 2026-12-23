@@ -111,8 +111,8 @@ def test_ratchet_accepts_growth_and_updates_manifest(
 
     monkeypatch.setitem(
         LOCAL_FETCHERS,
-        ("live_demo", "entries.jsonl"),
-        LocalFetcher(build=build_grown, ratchet=True),
+        "live_demo",
+        {"entries.jsonl": LocalFetcher(build=build_grown, ratchet=True)},
     )
 
     first = list(sync_sources(sources_dir, downloads_dir))
@@ -170,8 +170,8 @@ def test_ratchet_blocks_shrink_until_explicitly_allowed(
 
     monkeypatch.setitem(
         LOCAL_FETCHERS,
-        ("shrink_demo", "entries.jsonl"),
-        LocalFetcher(build=build_shrunk, ratchet=True),
+        "shrink_demo",
+        {"entries.jsonl": LocalFetcher(build=build_shrunk, ratchet=True)},
     )
 
     with pytest.raises(SourceError, match="Ratchet check failed"):
@@ -216,8 +216,8 @@ def test_ratchet_always_rejects_empty_snapshot(
 
     monkeypatch.setitem(
         LOCAL_FETCHERS,
-        ("empty_demo", "entries.jsonl"),
-        LocalFetcher(build=build_empty, ratchet=True),
+        "empty_demo",
+        {"entries.jsonl": LocalFetcher(build=build_empty, ratchet=True)},
     )
 
     with pytest.raises(SourceError, match="empty"):
@@ -249,8 +249,8 @@ def test_deterministic_local_fetcher_verifies_exact_checksum(
 
     monkeypatch.setitem(
         LOCAL_FETCHERS,
-        ("pdf_demo", "entries.jsonl"),
-        LocalFetcher(build=build_exact, ratchet=False),
+        "pdf_demo",
+        {"entries.jsonl": LocalFetcher(build=build_exact, ratchet=False)},
     )
 
     first = list(sync_sources(sources_dir, downloads_dir))

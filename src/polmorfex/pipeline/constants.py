@@ -6,7 +6,7 @@ from polmorfex.core.paths import (
     DERIV_SEGMENTATION_FILES,
 )
 from polmorfex.core.source_flags import SourceFlag
-from polmorfex.core.source_flags.registry import (
+from polmorfex.core.source_registry import (
     SourceRegistry,
 )
 from polmorfex.readers import InflectionMeta

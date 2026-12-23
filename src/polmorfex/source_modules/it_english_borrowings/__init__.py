@@ -13,6 +13,8 @@ from polmorfex.pipeline.normalized_words.adapters import borrowings
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.readers.lexical import ItEnglishBorrowingsReader
+from polmorfex.readers.registry import READERS_BY_ID
 
 SPECS_BY_ID.register(
     "it_english_borrowings",
@@ -38,4 +40,9 @@ SOURCE_READERS.register(
         fields=("english", "polonized", "polish_equivalent"),
         lists=("english", "polonized", "polish_equivalent"),
     ),
+)
+
+READERS_BY_ID.register(
+    "it_english_borrowings",
+    ItEnglishBorrowingsReader,
 )

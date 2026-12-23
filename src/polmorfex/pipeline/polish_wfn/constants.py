@@ -1,6 +1,6 @@
 """Constants of the ``polish_wfn`` stage."""
 
-from polmorfex.core.source_flags.registry import SourceRegistry
+from polmorfex.core.source_registry import SourceRegistry
 
 # Stage 02 trusts the affixes these sources list; each source package
 # registers the kind of affix its list holds.

@@ -12,6 +12,8 @@ from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.pipeline.word_extraction.slang import psych as slang_psych
+from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.readers.texts import PsychatogMtgSlangReader
 
 SPECS_BY_ID.register(
     "psychatog_mtg_slang",
@@ -28,4 +30,9 @@ ADAPTERS.register(
 SOURCE_READERS.register(
     "psychatog_mtg_slang",
     slang_psych,
+)
+
+READERS_BY_ID.register(
+    "psychatog_mtg_slang",
+    PsychatogMtgSlangReader,
 )

@@ -52,7 +52,7 @@ from polmorfex.readers.lexical import (
     parse_tab,
     parse_tab_rich,
 )
-from polmorfex.readers.registry import READERS, READERS_BY_ID
+from polmorfex.readers.registry import READERS_BY_ID, readers
 from polmorfex.readers.texts import (
     MTG_ENTRY,
     BanPlReader,
@@ -66,7 +66,6 @@ from polmorfex.readers.texts import (
 
 __all__ = [
     "MTG_ENTRY",
-    "READERS",
     "READERS_BY_ID",
     "BanPlReader",
     "BanPlVulgarismsReader",
@@ -122,5 +121,6 @@ __all__ = [
     "parse_nkjp_rich",
     "parse_tab",
     "parse_tab_rich",
+    "readers",
     "split_byte_ranges",
 ]

@@ -13,6 +13,11 @@ from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.readers.texts import SlanguPlReader
+from polmorfex.sources.local_fetchers.dataclasses import LocalFetcher
+from polmorfex.sources.local_fetchers.registry import LOCAL_FETCHERS
+from polmorfex.sources.local_fetchers.slangu import fetch_slangu_pl
 
 SPECS_BY_ID.register(
     "slangu_pl",
@@ -34,4 +39,16 @@ ADAPTERS.register(
 SOURCE_READERS.register(
     "slangu_pl",
     partial(native_words, fields=("headword",)),
+)
+
+READERS_BY_ID.register(
+    "slangu_pl",
+    SlanguPlReader,
+)
+
+LOCAL_FETCHERS.register(
+    "slangu_pl",
+    {
+        "entries.jsonl": LocalFetcher(build=fetch_slangu_pl, ratchet=True),
+    },
 )

@@ -8,6 +8,8 @@ from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import HEADERLESS
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.readers.lexical import MorphyNetReader
+from polmorfex.readers.registry import READERS_BY_ID
 
 SAMPLE_FIELDS.register(
     "morphynet",
@@ -34,4 +36,9 @@ HEADERLESS.register(
 SOURCE_READERS.register(
     "morphynet",
     partial(native_words, fields=("source_word", "target_word")),
+)
+
+READERS_BY_ID.register(
+    "morphynet",
+    MorphyNetReader,
 )

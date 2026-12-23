@@ -1,6 +1,6 @@
 """Constants and data tables for Stage 00b singleton-list unwrapping."""
 
-from polmorfex.core.source_flags.registry import (
+from polmorfex.core.source_registry import (
     SourceRegistry,
     SourceSet,
 )

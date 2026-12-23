@@ -6,11 +6,11 @@ from typing import TYPE_CHECKING
 import pytest
 
 from polmorfex.readers import (
-    READERS,
     READERS_BY_ID,
     BanPlVulgarismsReader,
     Entry,
     Reader,
+    readers,
 )
 from polmorfex.sources import discover_manifests
 from tests.test_helpers import (
@@ -28,8 +28,8 @@ def test_every_manifest_has_a_reader_subclass() -> None:
     """Every source in ``data/sources/`` has a registered ``Reader``."""
     manifest_ids = {m.source_id for m in discover_manifests(SOURCES_DIR)}
     assert manifest_ids == set(READERS_BY_ID)
-    assert len(READERS) == len(READERS_BY_ID)
-    for reader_cls in READERS:
+    assert len(readers()) == len(READERS_BY_ID)
+    for reader_cls in readers():
         assert issubclass(reader_cls, Reader)
         assert get_reader(reader_cls.source_id) is reader_cls
 

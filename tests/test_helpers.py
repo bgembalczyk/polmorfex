@@ -62,7 +62,7 @@ from polmorfex.pipeline.word_relations import (
     load_morphynet_derivations,
 )
 from polmorfex.pipeline.words import record as words_record
-from polmorfex.readers import READERS, READERS_BY_ID, Entry, RichRecord
+from polmorfex.readers import READERS_BY_ID, Entry, RichRecord, readers
 from polmorfex.readers.base.entry import (
     Analysis,
     Context,
@@ -161,7 +161,7 @@ def reader_inputs(
 ) -> list[tuple[str, Reader]]:
     """Build ``(source_id, reader)`` pairs for all present manifests."""
     inputs: list[tuple[str, Reader]] = []
-    for reader_cls in READERS:
+    for reader_cls in readers():
         if source_ids is not None and reader_cls.source_id not in source_ids:
             continue
         if not any(sources_dir.glob(f"*/{reader_cls.source_id}/SOURCE.yaml")):

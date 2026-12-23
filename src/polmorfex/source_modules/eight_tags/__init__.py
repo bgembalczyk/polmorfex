@@ -12,6 +12,8 @@ from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.word_extraction.native import token_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.readers.texts import EightTagsReader
 
 SPECS_BY_ID.register(
     "8tags",
@@ -28,4 +30,9 @@ ADAPTERS.register(
 SOURCE_READERS.register(
     "8tags",
     partial(token_words, field="sentence", json_cells=True),
+)
+
+READERS_BY_ID.register(
+    "8tags",
+    EightTagsReader,
 )
