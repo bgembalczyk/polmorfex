@@ -30,19 +30,3 @@ class WiktionaryAffixReader(Reader):
                 row_cells[examples],
                 self.affix_kind_name,
             )
-
-
-class WiktionaryPrefixesReader(WiktionaryAffixReader):
-    """Reader for the Wiktionary Polish prefixes table."""
-
-    source_id = "wiktionary_prefixes"
-    files: ClassVar[tuple[str, ...]] = ("prefixes.tsv",)
-    affix_kind_name = "prefix"
-
-
-class WiktionarySuffixesReader(WiktionaryAffixReader):
-    """Reader for the Wiktionary Polish suffixes table."""
-
-    source_id = "wiktionary_suffixes"
-    files: ClassVar[tuple[str, ...]] = ("suffixes.tsv",)
-    affix_kind_name = "suffix"

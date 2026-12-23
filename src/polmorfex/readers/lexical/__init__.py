@@ -25,11 +25,7 @@ from polmorfex.readers.lexical.functions import (
     qualifiers,
     wiktionary_affix_entries,
 )
-from polmorfex.readers.lexical.kaikki_reader import (
-    KaikkiEnWiktionaryReader,
-    KaikkiPlWiktionaryReader,
-    KaikkiReader,
-)
+from polmorfex.readers.lexical.kaikki_reader import KaikkiReader
 from polmorfex.readers.lexical.parsers import (
     RICH_PARSERS,
     parse_tab,
@@ -41,15 +37,9 @@ from polmorfex.readers.lexical.source_input import (
     split_zip_members,
 )
 from polmorfex.readers.lexical.source_input_reader import SourceInputReader
-from polmorfex.readers.lexical.tab_reader import (
-    PolimorfReader,
-    SgjpReader,
-    TabReader,
-)
+from polmorfex.readers.lexical.tab_reader import TabReader
 from polmorfex.readers.lexical.wiktionary_affix_reader import (
     WiktionaryAffixReader,
-    WiktionaryPrefixesReader,
-    WiktionarySuffixesReader,
 )
 
 __all__ = [
@@ -68,17 +58,11 @@ __all__ = [
     "RICH_PARSERS",
     "TEI_NS",
     "UPOS",
-    "KaikkiEnWiktionaryReader",
-    "KaikkiPlWiktionaryReader",
     "KaikkiReader",
-    "PolimorfReader",
-    "SgjpReader",
     "SourceInput",
     "SourceInputReader",
     "TabReader",
     "WiktionaryAffixReader",
-    "WiktionaryPrefixesReader",
-    "WiktionarySuffixesReader",
     "affix_kind",
     "etymology",
     "kaikki_entries",

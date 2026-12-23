@@ -73,8 +73,10 @@ from polmorfex.pipeline.singleton_lists.dataclasses import TableSplit
 from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
 from polmorfex.pipeline.word_extraction.kaikki import kaikki as kaikki_
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.lexical import KaikkiEnWiktionaryReader
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules.kaikki_enwiktionary.reader import (
+    KaikkiEnWiktionaryReader,
+)
 
 SPECS_BY_ID.register(
     "kaikki_enwiktionary",

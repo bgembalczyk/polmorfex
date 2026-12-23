@@ -24,8 +24,10 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
     from polmorfex.pipeline.types import Normalized, Row
-    from polmorfex.readers.lexical import (
+    from polmorfex.source_modules.kaikki_enwiktionary.reader import (
         KaikkiEnWiktionaryReader,
+    )
+    from polmorfex.source_modules.kaikki_plwiktionary.reader import (
         KaikkiPlWiktionaryReader,
     )
 

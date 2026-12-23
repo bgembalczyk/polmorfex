@@ -11,8 +11,8 @@ from polmorfex.pipeline.raw_sources.constants import HEADERLESS
 from polmorfex.pipeline.raw_sources.hooks import TABULAR_RULES, TabularRules
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.lexical import PolimorfReader
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules.polimorf.reader import PolimorfReader
 
 SAMPLE_FIELDS.register(
     "polimorf",

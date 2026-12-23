@@ -2,7 +2,6 @@
 
 from typing import TYPE_CHECKING, override
 
-from polmorfex.core.source_flags import SourceFlag
 from polmorfex.readers.base import (
     COMMON_NAME,
     Entry,
@@ -64,17 +63,3 @@ class TabReader(SourceInputReader):
     def read(self) -> Iterator[Entry]:
         """Yield Morfeusz entries from ``self.source_input``."""
         return self.source_input.parse_with(self.parse_entries)
-
-
-class SgjpReader(TabReader):
-    """Reader for the SGJP inflectional dictionary."""
-
-    source_id = "sgjp"
-    source_flag = SourceFlag.SGJP
-
-
-class PolimorfReader(TabReader):
-    """Reader for the PoliMorf inflectional dictionary."""
-
-    source_id = "polimorf"
-    source_flag = SourceFlag.POLIMORF

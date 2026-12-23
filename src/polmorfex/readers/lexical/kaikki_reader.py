@@ -5,7 +5,6 @@ import json
 from typing import TYPE_CHECKING, ClassVar, override
 
 from polmorfex.readers.base import Reader
-from polmorfex.readers.lexical.constants import PL_LISTS
 from polmorfex.readers.lexical.functions import kaikki_entry
 
 if TYPE_CHECKING:
@@ -28,20 +27,3 @@ class KaikkiReader(Reader):
                 yield from kaikki_entry(
                     json.loads(line), self.form_source, self.lists
                 )
-
-
-class KaikkiPlWiktionaryReader(KaikkiReader):
-    """Reader for Polish Wiktionary (Kaikki extract)."""
-
-    source_id = "kaikki_plwiktionary"
-    files: ClassVar[tuple[str, ...]] = ("plwiktionary-pl.jsonl.gz",)
-    form_source: ClassVar[str | None] = "declension"
-    lists: ClassVar[tuple[str, ...]] = PL_LISTS
-
-
-class KaikkiEnWiktionaryReader(KaikkiReader):
-    """Reader for Polish entries in English Wiktionary (Kaikki)."""
-
-    source_id = "kaikki_enwiktionary"
-    files: ClassVar[tuple[str, ...]] = ("enwiktionary-pl.jsonl.gz",)
-    lists: ClassVar[tuple[str, ...]] = (*PL_LISTS, "derived", "alt_of")

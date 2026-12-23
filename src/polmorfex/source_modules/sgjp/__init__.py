@@ -20,8 +20,8 @@ from polmorfex.pipeline.sense_id import (
 )
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.lexical import SgjpReader
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules.sgjp.reader import SgjpReader
 
 SAMPLE_FIELDS.register(
     "sgjp",

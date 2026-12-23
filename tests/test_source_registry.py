@@ -31,7 +31,8 @@ from polmorfex.pipeline.source_registry import (
 )
 from polmorfex.pipeline.word_extraction import SOURCE_READERS
 from polmorfex.readers import READERS_BY_ID
-from polmorfex.readers.lexical import SgjpReader, SourceInput
+from polmorfex.readers.lexical import SourceInput
+from polmorfex.source_modules.sgjp.reader import SgjpReader
 from polmorfex.sources import (
     SourceError,
     SourceFile,
