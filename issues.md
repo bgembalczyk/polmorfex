@@ -861,7 +861,7 @@ tests`, `pytest` (534 testy) — bez błędów.
 
 ### REF-237 — usunąć `noqa: PLC0415` z `morphology_data.py`
 
-- [ ] Usunąć 3 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+- [x] Usunąć 3 komentarz(e) `# noqa: PLC0415` (import wewnątrz
   funkcji) z `src/polmorfex/pipeline/compound_detection/morphology_data.py`: przenieść te importy na poziom modułu (typy używane
   tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
 - Jeśli przeniesienie powoduje import cykliczny (sprawdzić
@@ -870,6 +870,19 @@ tests`, `pytest` (534 testy) — bez błędów.
   komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
   pozostawione importy.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+Wykonano 2026-12-23: przeniesienie importów na poziom modułu powoduje cykl
+(`functions.py` importuje `MorphologyData` z `morphology_data` na poziomie
+modułu — bezpośredni import kończy się `ImportError: cannot import name
+'load_relation_parents' from partially initialized module ...`), więc
+zgodnie z punktem wyżej pozostawiono 3 lokalne importy
+`from polmorfex.pipeline.compound_detection.functions import ...`
+(`load_relation_parents`, `o_combining_stems`, `read_prefix_suffix_splits`,
+`read_splits`, `process_word_for_compounds`) z `# noqa: PLC0415` w
+`MorphologyData.load`, `_load_splits` i `scan_words`, a komentarze nad nimi
+wskazują teraz `polmorfex.pipeline.compound_detection.functions` jako moduł
+tworzący cykl. Bramki: `ruff check`, `ruff format`, `mypy --strict src
+tests`, `pytest` (534 testy) — bez błędów.
 
 ### REF-238 — usunąć `noqa: PLC0415` z `inflection_inputs.py`
 
