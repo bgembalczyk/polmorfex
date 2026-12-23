@@ -44,27 +44,7 @@ class TextCleanupSpec:
 
 TEXT_CLEANUP_SPECS: SourceRegistry[TextCleanupSpec] = SourceRegistry(
     "TEXT_CLEANUP_SPECS",
-    {
-        "plwordnet": TextCleanupSpec(
-            normalize_newlines=True,
-            strip_plain_columns=("written_form",),
-            strip_nested_json_columns=(
-                "record.children.text",
-                "record.children.children.text",
-            ),
-        ),
-        "wiktionary_prefixes": TextCleanupSpec(
-            placeholder="-",
-            placeholder_columns=_WIKTIONARY_PLACEHOLDER_COLS,
-            leading_ellipsis_columns=("meaning_pl",),
-        ),
-        "wiktionary_suffixes": TextCleanupSpec(
-            placeholder="-",
-            placeholder_columns=_WIKTIONARY_PLACEHOLDER_COLS,
-            leading_ellipsis_columns=("meaning_pl",),
-            noted_prefixes=(("etymology_pl", "< (1.2) ", "broken_ety_1_2"),),
-        ),
-    },
+    {},
 )
 
 

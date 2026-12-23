@@ -1,0 +1,33 @@
+"""Registrations of ``ban_pl``."""
+
+from functools import partial
+
+from polmorfex.core.source_flags.constants import (
+    DISABLED_BY_DEFAULT,
+    SPECS_BY_ID,
+)
+from polmorfex.core.source_flags.source_spec import SourceSpec
+from polmorfex.pipeline.normalized_words.adapters import token
+from polmorfex.pipeline.normalized_words.functions import adapt
+from polmorfex.pipeline.normalized_words.registry import ADAPTERS
+from polmorfex.pipeline.word_extraction.native import token_words
+from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+
+# Openly licensed, but its manifest forbids committing any of
+# its text: offensive posts, anonymised only partly.
+SPECS_BY_ID.register(
+    "ban_pl",
+    SourceSpec.of("ban_pl", sampled=False),
+)
+
+DISABLED_BY_DEFAULT.register("ban_pl")
+
+ADAPTERS.register(
+    "ban_pl",
+    partial(adapt, adapter=token, once=False),
+)
+
+SOURCE_READERS.register(
+    "ban_pl",
+    partial(token_words, field="Text", json_cells=False),
+)

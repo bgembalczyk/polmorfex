@@ -1,37 +1,10 @@
 """Registry of the Stage 00c word adapters."""
 
-from functools import partial
 from typing import TYPE_CHECKING
 
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.source_flags.registry import (
     SourceRegistry,
-)
-from polmorfex.pipeline.normalized_words.adapters import (
-    affixes,
-    borrowings,
-    ccpl,
-    dog,
-    kaikki,
-    korba,
-    morfeusz,
-    morphynet,
-    mtg,
-    nkjp,
-    psych,
-    slang,
-    token,
-    unisegments,
-    vulgar,
-    wfn,
-    youth,
-    zabawa,
-)
-from polmorfex.pipeline.normalized_words.functions import adapt
-from polmorfex.pipeline.normalized_words.plwn import plwn
-from polmorfex.readers.lexical import (
-    KaikkiEnWiktionaryReader,
-    KaikkiPlWiktionaryReader,
 )
 
 if TYPE_CHECKING:
@@ -42,39 +15,7 @@ if TYPE_CHECKING:
 
 ADAPTERS: SourceRegistry[Adapter] = SourceRegistry(
     "ADAPTERS",
-    {
-        "morphynet": morphynet,
-        "sgjp": partial(adapt, adapter=morfeusz, once=False),
-        "polimorf": partial(adapt, adapter=morfeusz, once=False),
-        "unisegments_metamorphosis": partial(adapt, adapter=unisegments),
-        "nkjp1m": partial(adapt, adapter=nkjp, once=False),
-        "korba": partial(adapt, adapter=korba, once=False),
-        "polish_wfn": partial(adapt, adapter=wfn),
-        "wiktionary_prefixes": partial(affixes, kind="prefix"),
-        "wiktionary_suffixes": partial(affixes, kind="suffix"),
-        "kaikki_plwiktionary": partial(
-            kaikki, reader=KaikkiPlWiktionaryReader
-        ),
-        "kaikki_enwiktionary": partial(
-            kaikki, reader=KaikkiEnWiktionaryReader
-        ),
-        "plwordnet": plwn,
-        "zabawa_english_loans": partial(adapt, adapter=zabawa),
-        "it_english_borrowings": borrowings,
-        "klauze_dog_names": partial(adapt, adapter=dog),
-        "ojikm_slownik": partial(adapt, adapter=slang),
-        "slangu_pl": partial(adapt, adapter=slang),
-        "ban_pl_vulgarisms": partial(adapt, adapter=vulgar),
-        "8tags": partial(adapt, adapter=token, once=False),
-        "ban_pl": partial(adapt, adapter=token, once=False),
-        "ojikm_korpus": partial(adapt, adapter=token, once=False),
-        "polish_youth_slang_classification": partial(
-            adapt, adapter=youth, once=False
-        ),
-        "mtg_sociolect_wojcik": partial(adapt, adapter=mtg),
-        "psychatog_mtg_slang": partial(adapt, adapter=psych, once=False),
-        "ccpl": ccpl,
-    },
+    {},
 )
 
 

@@ -1,0 +1,32 @@
+"""Registrations of ``sgjp``."""
+
+from functools import partial
+
+from polmorfex.core.constants import MORFEUSZ_COLUMNS
+from polmorfex.pipeline.constants import SAMPLE_FIELDS
+from polmorfex.pipeline.normalized_words.adapters import morfeusz
+from polmorfex.pipeline.normalized_words.functions import adapt
+from polmorfex.pipeline.normalized_words.registry import ADAPTERS
+from polmorfex.pipeline.raw_sources.constants import HEADERLESS
+from polmorfex.pipeline.word_extraction.native import native_words
+from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+
+SAMPLE_FIELDS.register(
+    "sgjp",
+    ("form",),
+)
+
+ADAPTERS.register(
+    "sgjp",
+    partial(adapt, adapter=morfeusz, once=False),
+)
+
+HEADERLESS.register(
+    "sgjp",
+    MORFEUSZ_COLUMNS,
+)
+
+SOURCE_READERS.register(
+    "sgjp",
+    partial(native_words, fields=("form",)),
+)

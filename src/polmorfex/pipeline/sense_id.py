@@ -34,16 +34,7 @@ SENSE_ID_COLUMNS: tuple[str, ...] = (
 )
 SENSE_ID_CONSTANTS: SourceRegistry[dict[str, str]] = SourceRegistry(
     "SENSE_ID_CONSTANTS",
-    {
-        "kaikki_enwiktionary": {
-            "senses.id.edition": "en",
-            "senses.id.lang": "pl",
-        },
-        "kaikki_plwiktionary": {
-            "senses.id.edition": "pl",
-            "senses.id.lang": "pl",
-        },
-    },
+    {},
 )
 SPLIT_ID_SOURCES = SENSE_ID_CONSTANTS.keys()
 INFLECTION_TEMPLATE_NAME_PARTS: tuple[str, ...] = (

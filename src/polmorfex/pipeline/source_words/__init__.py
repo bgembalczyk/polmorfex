@@ -21,7 +21,11 @@ from polmorfex.pipeline.source_words.functions import (
     partition_name,
     table_rows,
 )
-from polmorfex.pipeline.source_words.registry import RESHAPED, TOKEN_ROWS
+from polmorfex.pipeline.source_words.registry import (
+    RESHAPED,
+    TOKEN_ROWS,
+    reshape_of,
+)
 from polmorfex.pipeline.source_words.reshape import Reshape
 from polmorfex.pipeline.source_words.table_writers import (
     TableWriters,
@@ -42,5 +46,6 @@ __all__ = [
     "export_table",
     "open_writer",
     "partition_name",
+    "reshape_of",
     "table_rows",
 ]

@@ -42,7 +42,7 @@ ETYMOLOGY_NODE_MODIFIER_COLUMNS: tuple[str, ...] = (
     "gloss",
 )
 ETYMOLOGY_CLEANUP_SOURCES: SourceSet = SourceSet(
-    "ETYMOLOGY_CLEANUP_SOURCES", {"kaikki_enwiktionary"}
+    "ETYMOLOGY_CLEANUP_SOURCES", set()
 )
 ETYMON_TEMPLATES = frozenset({"ety", "etymon"})
 ETYMOLOGY_ARG_COLUMNS: tuple[str, ...] = (

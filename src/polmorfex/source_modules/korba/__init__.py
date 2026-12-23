@@ -1,0 +1,47 @@
+"""Registrations of ``korba``."""
+
+from functools import partial
+
+from polmorfex.core.source_flags.constants import DISABLED_BY_DEFAULT
+from polmorfex.pipeline.constants import PARTITIONS
+from polmorfex.pipeline.lifted_tables.constants import (
+    KORBA_ATTRIBUTES,
+    KORBA_CHILDREN,
+)
+from polmorfex.pipeline.lifted_tables.lift import Lift
+from polmorfex.pipeline.lifted_tables.registry import LIFTS
+from polmorfex.pipeline.normalized_words.adapters import korba
+from polmorfex.pipeline.normalized_words.functions import adapt
+from polmorfex.pipeline.normalized_words.registry import ADAPTERS
+from polmorfex.pipeline.word_extraction.korba import korba as korba_
+from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+
+DISABLED_BY_DEFAULT.register("korba")
+
+PARTITIONS.register(
+    "korba",
+    "layer",
+)
+
+LIFTS.register(
+    "korba",
+    Lift(
+        frozenset({"node_path", "tag"}),
+        lists={"record.children": KORBA_CHILDREN},
+        objects={
+            "record": ("attributes", "children"),
+            "record.attributes": KORBA_ATTRIBUTES,
+        },
+        skip={"record": ("tag", "text", "tail")},
+    ),
+)
+
+ADAPTERS.register(
+    "korba",
+    partial(adapt, adapter=korba, once=False),
+)
+
+SOURCE_READERS.register(
+    "korba",
+    korba_,
+)

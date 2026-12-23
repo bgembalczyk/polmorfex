@@ -6,7 +6,7 @@ from polmorfex.core.source_flags.registry import SourceRegistry
 # registers the kind of affix its list holds.
 AFFIX_LISTS: SourceRegistry[str] = SourceRegistry(
     "AFFIX_LISTS",
-    {"wiktionary_prefixes": "prefix", "wiktionary_suffixes": "suffix"},
+    {},
 )
 
 

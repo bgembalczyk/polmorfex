@@ -90,7 +90,7 @@ from polmorfex.pipeline.source_words.dataclasses import (
     SourceWordsOptions,
     SourceWordsResult,
 )
-from polmorfex.pipeline.source_words.registry import RESHAPED
+from polmorfex.pipeline.source_words.registry import reshape_of
 from polmorfex.pipeline.source_words.table_writers import TableWriters
 from polmorfex.pipeline.text_cleanup import (
     TEXT_CLEANUP_SPECS,
@@ -252,7 +252,7 @@ def export_table(
     public, plwn_rel_types = options
     source = raw.source
     first = raw.files[files[0]][table]
-    reshaped = RESHAPED.get(source)
+    reshaped = reshape_of(source)
     if reshaped is None:
         columns, json_list, partition = (
             list(first["columns"]),

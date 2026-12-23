@@ -16,9 +16,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
     from pathlib import Path
 
-PL_CLEANUP_SOURCES: SourceSet = SourceSet(
-    "PL_CLEANUP_SOURCES", {"kaikki_plwiktionary"}
-)
+PL_CLEANUP_SOURCES: SourceSet = SourceSet("PL_CLEANUP_SOURCES", set())
 PL_FORMS_CLEANUP_KEY = "cleaned_forms"
 PL_ETYMOLOGY_KEY = "etymology_tables"
 PL_ETYMOLOGY_COLUMNS: tuple[str, str] = ("record_row", "text")

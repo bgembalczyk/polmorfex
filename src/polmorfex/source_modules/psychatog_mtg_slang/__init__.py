@@ -1,0 +1,31 @@
+"""Registrations of ``psychatog_mtg_slang``."""
+
+from functools import partial
+
+from polmorfex.core.source_flags.constants import (
+    DISABLED_BY_DEFAULT,
+    SPECS_BY_ID,
+)
+from polmorfex.core.source_flags.source_spec import SourceSpec
+from polmorfex.pipeline.normalized_words.adapters import psych
+from polmorfex.pipeline.normalized_words.functions import adapt
+from polmorfex.pipeline.normalized_words.registry import ADAPTERS
+from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.pipeline.word_extraction.slang import psych as slang_psych
+
+SPECS_BY_ID.register(
+    "psychatog_mtg_slang",
+    SourceSpec.of("psychatog_mtg_slang"),
+)
+
+DISABLED_BY_DEFAULT.register("psychatog_mtg_slang")
+
+ADAPTERS.register(
+    "psychatog_mtg_slang",
+    partial(adapt, adapter=psych, once=False),
+)
+
+SOURCE_READERS.register(
+    "psychatog_mtg_slang",
+    slang_psych,
+)

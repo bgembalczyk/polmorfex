@@ -70,7 +70,7 @@ NON_DICT_SOURCES = SourceFlag.NKJP1M | SourceFlag.KORBA
 TSV_SUFFIX = ".tsv"
 
 # A table of these sources has a table for each value of the column.
-PARTITIONS = SourceRegistry("PARTITIONS", {"korba": "layer"})
+PARTITIONS: SourceRegistry[str] = SourceRegistry("PARTITIONS", {})
 
 # Stage 00b token rows: key of the token summary within a record,
 # column with the position of the record, and column with the
@@ -87,23 +87,7 @@ TOKEN_INDEX_COLUMN = "token_index"  # noqa: S105
 # The columns that name the words of a record, by source.
 SAMPLE_FIELDS: SourceRegistry[tuple[str, ...]] = SourceRegistry(
     "SAMPLE_FIELDS",
-    {
-        "it_english_borrowings": ("english", "polonized", "polish_equivalent"),
-        "kaikki_enwiktionary": ("word",),
-        "kaikki_plwiktionary": ("word",),
-        "klauze_dog_names": ("derivative", "gloss"),
-        "morphynet": ("source_word", "target_word"),
-        "ojikm_slownik": ("headword",),
-        "plwordnet": ("written_form",),
-        "polimorf": ("form",),
-        "polish_wfn": ("word",),
-        "sgjp": ("form",),
-        "slangu_pl": ("headword",),
-        "unisegments_metamorphosis": ("form",),
-        "wiktionary_prefixes": ("prefix", "variants", "examples"),
-        "wiktionary_suffixes": ("suffix", "variants", "examples"),
-        "zabawa_english_loans": ("loan", "english_model"),
-    },
+    {},
 )
 # The columns with several words, which are separated by ``/,;``.
 SAMPLE_LISTED_FIELDS = frozenset(
@@ -118,8 +102,8 @@ SAMPLE_LISTED_FIELDS = frozenset(
     }
 )
 # Sources whose rows of Stage 00b are tokens, and the column of a token.
-SAMPLE_TOKEN_COLUMNS = SourceRegistry(
-    "SAMPLE_TOKEN_COLUMNS", {"ccpl": "orth", "nkjp1m": "tokens"}
+SAMPLE_TOKEN_COLUMNS: SourceRegistry[str] = SourceRegistry(
+    "SAMPLE_TOKEN_COLUMNS", {}
 )
 # The separator of the words listed in one cell.
 SAMPLE_SEPARATORS = re.compile(r"[/,;]")

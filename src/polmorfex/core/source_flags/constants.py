@@ -62,53 +62,9 @@ SPECS_BY_ID: SourceRegistry[SourceSpec] = SourceRegistry(
             Capability.INFLECTIONS,
             Capability.RELATIONS,
         ),
-        "kaikki_plwiktionary": SourceSpec.of(
-            "kaikki_plwiktionary",
-            Capability.DICTIONARY,
-            Capability.RELATIONS,
-        ),
-        "kaikki_enwiktionary": SourceSpec.of(
-            "kaikki_enwiktionary",
-            Capability.DICTIONARY,
-            Capability.RELATIONS,
-        ),
-        "plwordnet": SourceSpec.of(
-            "plwordnet",
-            Capability.DICTIONARY,
-            Capability.RELATIONS,
-        ),
-        "ccpl": SourceSpec.of("ccpl", Capability.RELATIONS),
         "obserwatorium_uw": SourceSpec.of(
             "obserwatorium_uw", Capability.RELATIONS
         ),
-        "klauze_dog_names": SourceSpec.of(
-            "klauze_dog_names", Capability.RELATIONS
-        ),
-        "it_english_borrowings": SourceSpec.of(
-            "it_english_borrowings", Capability.RELATIONS
-        ),
-        "wiktionary_prefixes": SourceSpec.of(
-            "wiktionary_prefixes",
-            Capability.AFFIX_LISTS,
-        ),
-        "wiktionary_suffixes": SourceSpec.of(
-            "wiktionary_suffixes",
-            Capability.AFFIX_LISTS,
-        ),
-        "ojikm_slownik": SourceSpec.of("ojikm_slownik"),
-        "zabawa_english_loans": SourceSpec.of("zabawa_english_loans"),
-        "ban_pl_vulgarisms": SourceSpec.of("ban_pl_vulgarisms"),
-        "8tags": SourceSpec.of("8tags"),
-        # Openly licensed, but its manifest forbids committing any of
-        # its text: offensive posts, anonymised only partly.
-        "ban_pl": SourceSpec.of("ban_pl", sampled=False),
-        "mtg_sociolect_wojcik": SourceSpec.of("mtg_sociolect_wojcik"),
-        "ojikm_korpus": SourceSpec.of("ojikm_korpus"),
-        "polish_youth_slang_classification": SourceSpec.of(
-            "polish_youth_slang_classification"
-        ),
-        "psychatog_mtg_slang": SourceSpec.of("psychatog_mtg_slang"),
-        "slangu_pl": SourceSpec.of("slangu_pl"),
     },
 )
 SOURCES = SPECS_BY_ID.values()
@@ -162,19 +118,5 @@ PUBLIC_LICENSES = frozenset(
 # selects it.
 DISABLED_BY_DEFAULT: SourceSet = SourceSet(
     "DISABLED_BY_DEFAULT",
-    {
-        "8tags",
-        "ban_pl",
-        "ban_pl_vulgarisms",
-        "it_english_borrowings",
-        "klauze_dog_names",
-        "korba",
-        "mtg_sociolect_wojcik",
-        "ojikm_korpus",
-        "ojikm_slownik",
-        "polish_youth_slang_classification",
-        "psychatog_mtg_slang",
-        "slangu_pl",
-        "zabawa_english_loans",
-    },
+    set(),
 )

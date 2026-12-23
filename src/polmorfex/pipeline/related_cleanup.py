@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
 RELATED_KEY = "related_table"
 RELATED_CLEANUP_SOURCES: SourceSet = SourceSet(
-    "RELATED_CLEANUP_SOURCES", {"kaikki_plwiktionary"}
+    "RELATED_CLEANUP_SOURCES", set()
 )
 RELATED_SOURCE_COLUMNS: tuple[str, str, str] = (
     "related.word",

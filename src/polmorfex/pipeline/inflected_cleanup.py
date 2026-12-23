@@ -91,20 +91,7 @@ class DerivedHeadRule:
 DERIVED_HEAD_RULES: SourceRegistry[tuple[DerivedHeadRule, ...]] = (
     SourceRegistry(
         "DERIVED_HEAD_RULES",
-        {
-            "kaikki_enwiktionary": (
-                DerivedHeadRule(
-                    table_part="inflected_forms",
-                    exceptions_table=HEAD_ARGS2_EXCEPTION_TABLE,
-                    key_column="inflected_row",
-                ),
-                DerivedHeadRule(
-                    table_part="declinable_forms",
-                    exceptions_table="declinable_forms_head_args2_exceptions",
-                    key_column="record_row",
-                ),
-            ),
-        },
+        {},
     )
 )
 

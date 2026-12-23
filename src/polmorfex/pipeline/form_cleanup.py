@@ -94,12 +94,7 @@ class FormDeferralRule:
 
 FORM_DEFERRAL_RULES: SourceRegistry[FormDeferralRule] = SourceRegistry(
     "FORM_DEFERRAL_RULES",
-    {
-        "kaikki_enwiktionary": FormDeferralRule(
-            table_name="forms",
-            defer_tag="error-unrecognized-form",
-        ),
-    },
+    {},
 )
 
 
@@ -128,64 +123,7 @@ class DictionaryColumnSpec:
 DICTIONARY_COLUMNS: SourceRegistry[tuple[DictionaryColumnSpec, ...]] = (
     SourceRegistry(
         "DICTIONARY_COLUMNS",
-        {
-            "kaikki_enwiktionary": (
-                DictionaryColumnSpec(
-                    column="forms.tags",
-                    table_name="forms_tags_schemas",
-                ),
-                DictionaryColumnSpec(
-                    column="senses.tags",
-                    table_name="records_tags_schemas",
-                ),
-                DictionaryColumnSpec(
-                    column="senses.tags",
-                    table_name="inflected_forms_tags_schemas",
-                    table_part="inflected_forms",
-                    implicit_tag="form-of",
-                    sorted_list=True,
-                ),
-                DictionaryColumnSpec(
-                    column="forms.tags",
-                    table_name="declinable_forms_forms_tags_schemas",
-                    table_part="declinable_forms",
-                ),
-                DictionaryColumnSpec(
-                    column="senses.tags",
-                    table_name="declinable_forms_tags_schemas",
-                    table_part="declinable_forms",
-                    implicit_tag="form-of",
-                    sorted_list=True,
-                ),
-            ),
-            "kaikki_plwiktionary": (
-                DictionaryColumnSpec(
-                    column="forms.tags",
-                    table_name="forms_tags_schemas",
-                    dedup_slot_tags=True,
-                ),
-                DictionaryColumnSpec(
-                    column="tags",
-                    table_name="tags_schemas",
-                ),
-                DictionaryColumnSpec(
-                    column="senses.tags",
-                    table_name="senses_tags_schemas",
-                ),
-                DictionaryColumnSpec(
-                    column="senses.topics",
-                    table_name="senses_topics_schemas",
-                ),
-            ),
-            "nkjp1m": (
-                DictionaryColumnSpec(
-                    column="tags",
-                    table_name="tags_schemas",
-                    key_column="tag_id",
-                    value_column="tags",
-                ),
-            ),
-        },
+        {},
     )
 )
 
@@ -194,27 +132,7 @@ DICTIONARY_COLUMNS: SourceRegistry[tuple[DictionaryColumnSpec, ...]] = (
 DEDUPLICATED_LISTS: SourceRegistry[dict[str, tuple[str, ...]]] = (
     SourceRegistry(
         "DEDUPLICATED_LISTS",
-        {
-            "kaikki_enwiktionary": {
-                "etymology_templates": (
-                    "etymology_templates.name",
-                    "etymology_templates.args.1",
-                    "etymology_templates.args.2",
-                    "etymology_templates.args.3",
-                ),
-                "etymology_links": ("etymology_links",),
-                "senses.categories": ("senses.categories.name",),
-            },
-            "kaikki_plwiktionary": {
-                "etymology_links": ("etymology_links",),
-                "forms": ("forms.form", "forms.tags", "forms.sense_index"),
-                "related": (
-                    "related.word",
-                    "related.sense_index",
-                    "related.tags",
-                ),
-            },
-        },
+        {},
     )
 )
 
@@ -245,21 +163,7 @@ HELPER_ETYMOLOGY_TEMPLATES = frozenset(
 TEMPLATE_FILTERS: SourceRegistry[tuple[TemplateFilterRule, ...]] = (
     SourceRegistry(
         "TEMPLATE_FILTERS",
-        {
-            "kaikki_enwiktionary": (
-                TemplateFilterRule(
-                    group="etymology_templates",
-                    name_column="etymology_templates.name",
-                    columns=(
-                        "etymology_templates.name",
-                        "etymology_templates.args.1",
-                        "etymology_templates.args.2",
-                        "etymology_templates.args.3",
-                    ),
-                    excluded_names=HELPER_ETYMOLOGY_TEMPLATES,
-                ),
-            ),
-        },
+        {},
     )
 )
 
@@ -341,46 +245,7 @@ class CompanionTableSpec:
 COMPANION_TABLES: SourceRegistry[tuple[CompanionTableSpec, ...]] = (
     SourceRegistry(
         "COMPANION_TABLES",
-        {
-            "kaikki_enwiktionary": (
-                CompanionTableSpec(
-                    table_name="records_categories",
-                    columns=("senses.categories.name",),
-                    key_column="record_row",
-                    default_value="[]",
-                    always_record=True,
-                    long_format_column="category",
-                ),
-                CompanionTableSpec(
-                    table_name="inflected_forms_categories",
-                    columns=("senses.categories.name",),
-                    table_part="inflected_forms",
-                    key_column="inflected_row",
-                    default_value="[]",
-                    always_record=True,
-                    long_format_column="category",
-                ),
-                CompanionTableSpec(
-                    table_name="declinable_forms_categories",
-                    columns=("senses.categories.name",),
-                    table_part="declinable_forms",
-                    key_column="record_row",
-                    default_value="[]",
-                    always_record=True,
-                    long_format_column="category",
-                ),
-            ),
-            "kaikki_plwiktionary": (
-                CompanionTableSpec(
-                    table_name="records_categories",
-                    columns=("senses.categories.name",),
-                    key_column="record_row",
-                    default_value="",
-                    always_record=True,
-                    long_format_column="category",
-                ),
-            ),
-        },
+        {},
     )
 )
 
@@ -1050,9 +915,7 @@ class FormsSourceRule:
 
 DERIVED_FORMS_SOURCE_RULES: SourceRegistry[FormsSourceRule] = SourceRegistry(
     "DERIVED_FORMS_SOURCE_RULES",
-    {
-        "kaikki_enwiktionary": FormsSourceRule(),
-    },
+    {},
 )
 
 
@@ -1271,9 +1134,7 @@ class FormsSenseIndexRule:
 DERIVED_FORMS_SENSE_INDEX_RULES: SourceRegistry[FormsSenseIndexRule] = (
     SourceRegistry(
         "DERIVED_FORMS_SENSE_INDEX_RULES",
-        {
-            "kaikki_plwiktionary": FormsSenseIndexRule(),
-        },
+        {},
     )
 )
 

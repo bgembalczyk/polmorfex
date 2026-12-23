@@ -70,9 +70,7 @@ class FormHeaderRule:
 
 FORM_HEADER_RULES: SourceRegistry[FormHeaderRule] = SourceRegistry(
     "FORM_HEADER_RULES",
-    {
-        "kaikki_enwiktionary": FormHeaderRule(),
-    },
+    {},
 )
 
 

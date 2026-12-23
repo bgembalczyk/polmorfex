@@ -1,0 +1,59 @@
+"""Registrations of ``ccpl``."""
+
+from polmorfex.core.source_flags.constants import SPECS_BY_ID
+from polmorfex.core.source_flags.enums import Capability
+from polmorfex.core.source_flags.source_spec import SourceSpec
+from polmorfex.pipeline import ccpl_table
+from polmorfex.pipeline.ccpl_table.constants import SEGMENT_COLUMNS
+from polmorfex.pipeline.constants import SAMPLE_TOKEN_COLUMNS
+from polmorfex.pipeline.normalized_words.adapters import ccpl
+from polmorfex.pipeline.normalized_words.registry import ADAPTERS
+from polmorfex.pipeline.singleton_lists.constants import (
+    SINGLETON_LISTS,
+    SPARSE_COLUMNS,
+)
+from polmorfex.pipeline.source_words.registry import RESHAPED
+from polmorfex.pipeline.source_words.reshape import Reshape
+from polmorfex.pipeline.word_extraction.ccpl import ccpl as ccpl_
+from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+
+SPECS_BY_ID.register(
+    "ccpl",
+    SourceSpec.of("ccpl", Capability.RELATIONS),
+)
+
+SAMPLE_TOKEN_COLUMNS.register(
+    "ccpl",
+    "orth",
+)
+
+ADAPTERS.register(
+    "ccpl",
+    ccpl,
+)
+
+SINGLETON_LISTS.register(
+    "ccpl",
+    ("lex.base", "lex.ctag"),
+)
+
+SPARSE_COLUMNS.register(
+    "ccpl",
+    SEGMENT_COLUMNS,
+)
+
+SOURCE_READERS.register(
+    "ccpl",
+    ccpl_,
+)
+
+RESHAPED.register(
+    "ccpl",
+    Reshape(
+        lambda _: list(ccpl_table.COLUMNS),
+        lambda _: list(ccpl_table.JSON_COLUMNS),
+        lambda _: ccpl_table.split_record,
+        lambda _: {},
+        ccpl_table.TOKEN_ROWS,
+    ),
+)
