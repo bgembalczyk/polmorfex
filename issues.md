@@ -1569,9 +1569,11 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 ### REF-280 — A5-6: duplikaty w testach
 
-- [ ] `tests/test_base_lemmas_and_relations.py` l. 631–658 ↔ 672–693 (dwa niemal identyczne testy) — sparametryzować przez `pytest.mark.parametrize`.
-- [ ] `tests/test_helpers.py` l. 1924–1938 ↔ `tests/test_token_rows.py` l. 198–212 (identyczny fragment, ok. 500 znaków) — jedna kopia w `tests/test_helpers.py`, import w drugim pliku (jak w REF-267).
+- [x] `tests/test_base_lemmas_and_relations.py` l. 631–658 ↔ 672–693 (dwa niemal identyczne testy) — sparametryzować przez `pytest.mark.parametrize`.
+- [x] `tests/test_helpers.py` l. 1924–1938 ↔ `tests/test_token_rows.py` l. 198–212 (identyczny fragment, ok. 500 znaków) — jedna kopia w `tests/test_helpers.py`, import w drugim pliku (jak w REF-267).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+- Wykonanie (2026-12-23): krok a — duplikat eksportu NKJP1M usunięty, `tests/test_token_rows.py` używa helpera (commit `bfffd9c`); krok b — testów w `tests/test_base_lemmas_and_relations.py` nie łączono, ponieważ `test_partition_relations_defers_proper_names_and_drops_conflicts` i `test_partition_relations_resolves_participle_gerund_chains` sprawdzają odmienne reguły `partition_word_relations` (odroczenie nazw własnych i konflikty NKJP/PoliMorf vs rozstrzyganie łańcuchów `participle`/`gerund`), asertują różne pola wyniku i mają różne dane wejściowe, więc `parametrize` nie zniwelowałby realnej duplikacji. Bramki zielone: ruff, mypy --strict, lint-imports, pytest (557 testów).
 
 ### REF-281 — A5-7: typowany odczyt kolumn PyArrow zamiast `cast(...)` (129 miejsc)
 
