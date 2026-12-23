@@ -932,9 +932,19 @@ tests`, `pytest` (534 testy) — bez błędów.
 
 ### REF-240 — usunąć `noqa: PLC0415` z `annotation.py`
 
-- [ ] Usunąć 2 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+- [x] Usunąć 2 komentarz(e) `# noqa: PLC0415` (import wewnątrz
   funkcji) z `src/polmorfex/pipeline/manual_segmentations/annotation.py`: przenieść te importy na poziom modułu (typy używane
   tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
+  - Wykonane (2026-12-23): przeniesienie importów na poziom modułu
+    powoduje import cykliczny (`functions.py` importuje `Annotation`
+    z tego modułu na poziomie modułu, linia 13; import kończy się
+    `ImportError` z częściowo zainicjalizowanego modułu), więc zgodnie
+    z regułami zadania cykl nie jest obchodzony: pozostawiono 2 lokalne
+    importy z `noqa: PLC0415` (w `from_row`: `intervals`, `partition`;
+    w `as_row`: `format_spans`, wszystkie z
+    `polmorfex.pipeline.manual_segmentations.functions`) i
+    doprecyzowano komentarz nad każdym, że cykl tworzy `functions.py`.
+    Bramki: ruff, mypy --strict, pytest (534 passed).
 - Jeśli przeniesienie powoduje import cykliczny (sprawdzić
   `uv run python -c "import polmorfex"` i `pytest`), NIE obchodzić cyklu
   hackami: zostawić ten jeden import lokalny z `noqa` i dopisać w
