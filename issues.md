@@ -794,7 +794,7 @@ Zadania z audytu A1 (wyjątki `noqa`/`type: ignore`, 2026-12-23).
 
 ### REF-234 — usunąć `noqa: PLC0415` z `functions.py`
 
-- [ ] Usunąć 3 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+- [x] Usunąć 3 komentarz(e) `# noqa: PLC0415` (import wewnątrz
   funkcji) z `src/polmorfex/pipeline/relation_tables/functions.py`: przenieść te importy na poziom modułu (typy używane
   tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
 - Jeśli przeniesienie powoduje import cykliczny (sprawdzić
@@ -803,6 +803,14 @@ Zadania z audytu A1 (wyjątki `noqa`/`type: ignore`, 2026-12-23).
   komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
   pozostawione importy.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+Wykonano 2026-12-23: import na poziom modułu tworzy cykl (`writer.py`
+importuje `functions` na poziomie modułu — `ImportError: cannot import
+name 'format_deriv_meta'` przy bezpośrednim imporcie pakietu), więc
+zgodnie z punktem wyżej pozostawiono lokalny import
+`RelationTablesWriter` z `# noqa: PLC0415` (3 wystąpienia) z komentarzem
+wskazującym moduł tworzący cykl. Bramki: `ruff check`, `ruff format`,
+`mypy --strict src tests`, `pytest` (534 testy) — bez błędów.
 
 ### REF-235 — usunąć `noqa: PLC0415` z `written_relation_tables.py`
 
