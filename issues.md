@@ -448,6 +448,8 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 - [ ] `pipeline/inflectional_segmentation/dataclasses.py` l. 71–87 ↔ `pipeline/word_relations/dataclasses.py` l. 24–40 (ok. 850 znaków): wspólna klasa bazowa lub mixin (patrz REF-258..260, tam już wspólne bazy opcji/wyników).
 - [ ] `pipeline/morph_stats/morph_recorder.py` l. 100–107 ↔ 115–122; `pipeline/sense_id.py` l. 359–362 ↔ 421–424; `pipeline/word_relations/functions.py` l. 223–227 ↔ 549–553.
+  Ostatnia z tych par znika po REF-351 (usuwa martwe
+  `collect_inflections`).
 - [ ] Wynieść wspólną funkcję albo uzasadnić pozostawienie (fragmenty ≤ 5 linii mogą zostać, jeśli wyniesienie pogorszy czytelność).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
 
@@ -551,6 +553,7 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   odczytywać `result.kept` i `result.removed`. Klasa
   `FilteredInflections` (`word_relations/named_tuples.py`) zostaje bez
   zmian: jej `kept` to słownik po odjęciu skrótów, a nie lista.
+  Po REF-351 wywołującym jest `FilteredInflections.filter`.
 - Zachować kolejność zaakceptowanych elementów i reguł, puste listy
   dopasowań oraz możliwość przypisania elementu do kilku reguł naraz.
   Konsument nadal musi móc sortować dopasowania i dopisywać reguły.
@@ -1250,6 +1253,8 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
   `word_relations/word_relations.py` (zmiana nazwy pliku).
   `WordRelationsOptions` zostaje w `dataclasses.py`, a funkcje
   pomocnicze w `functions.py`.
+  REF-351 przenosi te funkcje do klas; po obu zadaniach
+  `functions.py` znika.
 - Metoda ma być statyczna (`@staticmethod` nad `@atomic_stage(...)`),
   bo dekorator obsługuje tylko argument `options`, bez `cls`.
 - Zaktualizować eksporty `word_relations/__init__.py` i
@@ -1826,26 +1831,21 @@ a przycinanie pojedynczego przedziału jest już metodą
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   `test_morph_inventory.py` i `test_golden.py`.
 
-### REF-339 — przykłady morfów jako metody `BaseMorphStats`
+### REF-339 — `format_examples` jako metoda `BaseMorphStats`
 
-- [ ] Zamienić funkcje z `morph_stats/counters.py`, które działają
-  tylko na polu `examples`, na metody `BaseMorphStats`:
-
-  | Funkcja | Metoda |
-  | --- | --- |
-  | `add_example(examples, candidate, limit)` | `add_example(candidate, limit)` |
-  | `format_examples(examples)` | `format_examples(public_sources=None)` |
-
-- `add_example` wywołuje tylko `record_common`. `format_examples`
-  wywołuje osiem razy `MorphTableWriter`: siedem razy dla wszystkich
-  przykładów i raz, w `_write_role_table`, dla próbki. Podana maska
-  `public_sources` ma zostawiać tylko przykłady z publicznych źródeł, co
-  zastąpi filtr w `_write_role_table`.
+- [ ] Zamienić `format_examples(examples)` z `morph_stats/counters.py`
+  na metodę `BaseMorphStats.format_examples(public_sources=None)`.
+  `add_example`, wcześniej też tutaj, przechodzi do `ExampleKey`
+  (REF-345, polecenie użytkownika 2026-12-23).
+- `format_examples` wywołuje osiem razy `MorphTableWriter`: siedem razy
+  dla wszystkich przykładów i raz, w `_write_role_table`, dla próbki.
+  Podana maska `public_sources` ma zostawiać tylko przykłady
+  z publicznych źródeł, co zastąpi filtr w `_write_role_table`.
 - Próbka nie może ujawnić przykładu z zamkniętego źródła. Maska `0` to
   brak publicznych źródeł, a nie brak filtra, więc sprawdzać
   `is None`, nie prawdziwość.
-- Zachować limit, kolejność i łączenie źródeł powtórzonego przykładu.
-  Zaktualizować eksporty, nie zostawiać aliasów.
+- Zachować kolejność przykładów. Zaktualizować eksporty, nie zostawiać
+  aliasów.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   `test_morph_inventory.py` i `test_golden.py`.
@@ -2008,11 +2008,13 @@ a przycinanie pojedynczego przedziału jest już metodą
   `uv run pytest -q`, zwłaszcza `tests/source_modules/`,
   `test_source_words.py` i `test_golden.py`.
 
-### REF-345 — `ExampleKey` jako `NamedTuple`
+### REF-345 — `ExampleKey` jako klasa z metodą `add_to`
 
 - [ ] Zamienić alias `ExampleKey` z `src/polmorfex/pipeline/types.py` na
-  klasę `NamedTuple` w nowym pliku `morph_stats/example_key.py`.
-  Używa go tylko `morph_stats`. Decyzja użytkownika 2026-12-23.
+  klasę w nowym pliku `morph_stats/example_key.py`, a funkcję
+  `add_example` z `morph_stats/counters.py` na jej metodę (polecenia
+  użytkownika 2026-12-23). Klasa jest `NamedTuple`, bo kolejność pól
+  wyznacza ranking. Używa jej tylko `morph_stats`.
 
   ```python
   class ExampleKey(NamedTuple):
@@ -2023,22 +2025,32 @@ a przycinanie pojedynczego przedziału jest już metodą
       word_len: int
       morphs: str
       shown_mask: int
+
+      def add_to(self, examples: list[ExampleKey], limit: int) -> None:
+          """Add this example to ``examples``, up to ``limit``."""
   ```
 
+- Metoda `candidate.add_to(examples, limit)` zastępuje
+  `add_example(examples, candidate, limit)`. Nazwa `add_to`, bo
+  `example.add_example(examples)` czyta się na odwrót. Jedynym
+  wywołującym jest `BaseMorphStats.record_common`.
 - Nie zmieniać kolejności pól: sortowanie i porównanie krotek wybiera
   przykłady, najpierw z NKJP, potem częstsze i krótsze.
 - Zastąpić odczyty po numerach nazwami pól: `[3]` to `morphs`, a `[4]` to
-  `shown_mask`. Są w `counters.py` (`add_example`, `format_examples`),
+  `shown_mask`. Są w `add_example`, `format_examples`,
   `BaseMorphStats.record_common` i `MorphTableWriter._write_role_table`.
-- W `add_example` łączyć źródła powtórzonego przykładu przez `_replace`,
+- W `add_to` łączyć źródła powtórzonego przykładu przez `_replace`,
   a w `RecordContext.from_record` tworzyć `ExampleKey` z
   `outside_nkjp=not in_nkjp`.
-- Usunąć alias z `pipeline/types.py`. REF-339 zmienia te same funkcje na
-  metody; zadanie wykonane jako drugie ma uwzględnić pierwsze.
-- Prototyp (kopia repozytorium, razem z REF-340, 2026-12-23): Ruff,
+- Usunąć alias z `pipeline/types.py` i eksport `add_example`,
+  a wyeksportować `ExampleKey` z `morph_stats`. REF-339 przenosi
+  `format_examples`; zadanie wykonane jako drugie ma uwzględnić
+  pierwsze.
+- Prototyp (kopia repozytorium, 2026-12-23): Ruff,
   `mypy --strict src tests`, `lint-imports` i `pytest` (557 testów)
-  przeszły. Utworzenie klucza trwa 121 ns zamiast 23 ns, a `_replace`
-  306 ns zamiast 69 ns; czas porównania się nie zmienia (29 ns).
+  przeszły, a dla 20 000 sztucznych kandydatów lista przykładów była
+  taka sama. Jedno wywołanie trwa 234 ns zamiast 179 ns (odczyt po
+  nazwach i `_replace`); utworzenie klucza 121 ns zamiast 23 ns.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`
@@ -2254,6 +2266,74 @@ pięć metod jest używanych i zostaje.
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`
   i `test_inflectional_segmentation.py`.
+
+### REF-351 — `word_relations`: usunąć martwy kod i przenieść funkcje do klas
+
+Wynik przeglądu funkcji z `src/polmorfex/pipeline/word_relations/`
+(polecenie użytkownika 2026-12-23). AUD-11 (commit `4a6e70a`) zastąpił
+osobne skany jednym, ale nie usunął starych funkcji.
+
+- [ ] Usunąć siedem funkcji, których produkcja nie wywołuje:
+
+  | Funkcja | Kto ją jeszcze woła |
+  | --- | --- |
+  | `collect_inflections` | nikt |
+  | `load_derivations` | nikt |
+  | `partition_removed_rules` | nikt; tylko deleguje |
+  | `rich_records` | `collect_inflections` |
+  | `collect_pairs` | `collect_inflections`, dwie pomoce testowe |
+  | `parsed_morphynet_rows` | `load_derivations` |
+  | `parsed_wfn_links` | `load_derivations`, jeden test |
+
+  Razem z nimi usunąć `PairAccumulator.collect` i `worker_output`, typ
+  `WorkerOutput` z `pipeline/types.py`, `WORKER_STATE` i eksporty.
+- [ ] Pozostałe funkcje zamienić na metody:
+
+  | Funkcja | Metoda |
+  | --- | --- |
+  | `record_inflection_row` | `PairAccumulator.record_inflection_row` |
+  | `write_inflection_spill` | `PairAccumulator.write_spill(path, flag)` |
+  | `init_allowed_lemmas` | `UnifiedWorkerChunk.init_worker` |
+  | `columns_for_source` | `UnifiedWorkerChunk.columns_for_source` |
+  | `unified_stage02_inputs` | `UnifiedWorkerChunk.inputs` |
+  | `scan_unified_chunk` | `UnifiedWorkerChunk.scan` |
+  | `record_batch_derivations` | `UnifiedWorkerChunk.record_batch` |
+  | `merge_inflection_chunks` | `CollectedInflections.from_spills` |
+  | `merge_tag_strings` | `CollectedInflections._merge_tags` |
+  | `load_morphynet_derivations` | `MorphyNetDerivations.load` |
+  | `split_abbreviations` | `SplitAbbreviations.split` |
+  | `filter_inflections` | `FilteredInflections.filter` |
+  | `run_unified_scan` | `UnifiedScanResult.run` |
+  | `merge_rejected` | `UnifiedScanResult.merged_rejected` |
+
+- `stage02_sources` z `constants.py` wstawić do
+  `UnifiedWorkerChunk.inputs`. Ma jedno wywołanie na przebieg, więc
+  `@cache` nie jest potrzebny.
+- `PairAccumulator.record` zostaje jako prywatne `_record`.
+- `UnifiedWorkerChunk.allowed` (`ClassVar`) zastępuje słownik
+  `WORKER_STATE`.
+- Klasy z metodami przenieść do własnych modułów:
+  `unified_worker_chunk.py`, `unified_scan_result.py`,
+  `collected_inflections.py`, `filtered_inflections.py`,
+  `morphynet_derivations.py` i `split_abbreviations.py`.
+  W `named_tuples.py` zostaje `LoadedDerivations`.
+- `build_word_relations` obejmuje REF-320. Po obu zadaniach usunąć
+  `functions.py`.
+- Testy: `keys_of_entries` i `pairs_of` w `test_helpers.py` mają używać
+  `PairAccumulator.record_inflection_row`, a test linków WFN w
+  `test_canonical_word.py` — `UnifiedWorkerChunk.record_batch` na
+  partii z `parquet_row` i `arrow_table`.
+- SRC-01 i SRC-02 wskazują linie `word_relations/functions.py`; po tym
+  zadaniu ten kod jest w `unified_worker_chunk.py`.
+- Prototyp (kopia repozytorium, 2026-12-23): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły.
+  Dla danych testowych i dwóch procesów 48 plików TSV i logów etapu 02
+  było identycznych. Pakiet skrócił się z 1140 do 948 linii. Trzeba
+  zawinąć opis reguły `abbreviation` i skrócić dwa docstringi.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_base_lemmas_and_relations.py`,
+  `test_relations.py`, `test_canonical_word.py` i `test_golden.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
@@ -2546,6 +2626,8 @@ Weryfikacja — `test_base_lemmas_and_relations.py`, `test_core.py`, `test_relat
 Zależności — REF-38, REF-69.
 
 - Kandydat na nową klasę (nazwa robocza).
+  Klasa już istnieje; fabrykę scalającą dodaje REF-351
+  (`CollectedInflections.from_spills`).
   `collect_inflections` (`word_relations/functions.py:185`)
   scala wyniki workerów, buduje `PairAnnotations` i zwraca
   krotkę z czterech wartości.
