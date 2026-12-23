@@ -1192,6 +1192,23 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
   we wszystkich miejscach (definicja, importy, testy, dokumentacja).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
 
+### REF-258 — uprościć typ wyniku `apply_filters`
+
+- [ ] Uprościć typ zwracany przez `apply_filters[K]` w
+  `src/polmorfex/core/filters/functions.py`, obecnie
+  `tuple[list[tuple[K, int]], list[RemovedRule[K]]]`.
+- Rozważyć nazwany generyczny typ wyniku (np. `FilterResult[K]`
+  z polami `kept` i `removed`) w osobnym module pakietu `filters/`.
+  Wykorzystać istniejące `RemovedRule[K]` i zachować typowanie klucza
+  oraz maski źródeł. Zaktualizować publiczny eksport i konsumenta
+  `filter_inflections` w `pipeline/word_relations/functions.py`.
+- Zachować kolejność zaakceptowanych elementów i reguł, puste listy
+  dopasowań oraz możliwość przypisania elementu do kilku reguł naraz.
+  Konsument nadal musi móc sortować dopasowania i dopisywać reguły.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`, w szczególności
+  testy relacji, projekcji publicznej i golden.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
