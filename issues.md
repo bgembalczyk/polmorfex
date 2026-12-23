@@ -1488,9 +1488,11 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 ### REF-275 — A5-1: duplikaty `form_cleanup.py` ↔ `form_headers.py` i wewnątrz `form_cleanup.py`
 
-- [ ] Inspekcja `DuplicatedCode` (rozpoznaje powielenia mimo zmiany nazw) wskazała pary: `pipeline/form_cleanup.py` l. 858–865 ↔ `pipeline/form_headers.py` l. 267–274; `form_cleanup.py` l. 884–894 ↔ `form_headers.py` l. 341–351; `form_cleanup.py` l. 1094–1103 ↔ `form_cleanup.py` l. 1222–1231.
-- [ ] Dla każdej pary: porównać oba fragmenty, wynieść wspólną funkcję (do istniejącego modułu `functions`/`constants` właściwego pakietu, bez cyklu importów — sprawdzić `uv run lint-imports`) i wywołać ją z obu miejsc. Jeśli fragmenty różnią się istotnie (inna reguła, tylko podobny kształt), zostawić i dopisać w `issues.md` jednozdaniowe uzasadnienie.
+- [x] Inspekcja `DuplicatedCode` (rozpoznaje powielenia mimo zmiany nazw) wskazała pary: `pipeline/form_cleanup.py` l. 858–865 ↔ `pipeline/form_headers.py` l. 267–274; `form_cleanup.py` l. 884–894 ↔ `form_headers.py` l. 341–351; `form_cleanup.py` l. 1094–1103 ↔ `form_cleanup.py` l. 1222–1231.
+- [x] Dla każdej pary: porównać oba fragmenty, wynieść wspólną funkcję (do istniejącego modułu `functions`/`constants` właściwego pakietu, bez cyklu importów — sprawdzić `uv run lint-imports`) i wywołać ją z obu miejsc. Jeśli fragmenty różnią się istotnie (inna reguła, tylko podobny kształt), zostawić i dopisać w `issues.md` jednozdaniowe uzasadnienie.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+- Wykonanie (ręcznie, orkiestrator; Qwen czytał kod 28 min bez edycji): `write_kept_forms` (para 1) i `merge_deferred_forms` z protokołem `FormItem` (para 2) w `form_cleanup.py`, używane także przez `form_headers.py`; para 3 — klasa bazowa `_ExceptionStreamRestorer` (`active`, `_take_exception`) dla obu restorerów. 543 testy, ruff, mypy, lint-imports zielone.
 
 ### REF-276 — A5-2: duplikaty w `plwordnet_cleanup.py`
 

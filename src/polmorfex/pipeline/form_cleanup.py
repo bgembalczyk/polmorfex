@@ -9,7 +9,7 @@ lists and preserving inflection-table header context.
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any, Protocol, cast
 
 from polmorfex.core.io import json_text, read_tsv_batches_arrow
 from polmorfex.core.source_registry import (
@@ -854,25 +854,52 @@ def split_deferred_forms(
     kept_indices = sorted(kept_set)
 
     updated = dict(row)
-    form_col, source_col, tags_col = rule.columns
-    if kept_indices:
-        updated[form_col] = json_text([forms[i] for i in kept_indices])
-        updated[source_col] = json_text([sources[i] for i in kept_indices])
-        updated[tags_col] = json_text([tags_list[i] for i in kept_indices])
-    else:
-        updated[form_col] = ""
-        updated[source_col] = ""
-        updated[tags_col] = ""
+    write_kept_forms(updated, rule.columns, loaded, kept_indices)
     return updated, tuple(deferred)
+
+
+def write_kept_forms(
+    cells: dict[str, str],
+    columns: tuple[str, str, str],
+    loaded: tuple[list[object], list[object], list[object]],
+    kept_indices: Sequence[int],
+) -> None:
+    """Write the ``kept_indices`` items of ``loaded`` into ``cells``."""
+    for column, values in zip(columns, loaded, strict=True):
+        cells[column] = (
+            json_text([values[i] for i in kept_indices])
+            if kept_indices
+            else ""
+        )
+
+
+class FormItem(Protocol):
+    """Form item moved out of ``forms.*`` at ``form_index``."""
+
+    @property
+    def form_index(self) -> int:
+        """Return the original index in ``forms.*``."""
+
+    @property
+    def form(self) -> object:
+        """Return the moved ``forms.form`` value."""
+
+    @property
+    def source(self) -> object:
+        """Return the moved ``forms.source`` value."""
+
+    @property
+    def tags(self) -> object:
+        """Return the moved ``forms.tags`` value."""
 
 
 def merge_deferred_forms(
     active_forms: Sequence[object],
     active_sources: Sequence[object],
     active_tags: Sequence[object],
-    deferred_rows: Sequence[DeferredFormRow],
+    deferred_rows: Sequence[FormItem],
 ) -> tuple[list[object], list[object], list[object]]:
-    """Rebuild original ``forms.*`` lists from active and deferred."""
+    """Rebuild original ``forms.*`` lists from active and moved."""
     total = len(active_forms) + len(deferred_rows)
     by_index = {item.form_index: item for item in deferred_rows}
     forms: list[object] = []
@@ -1045,7 +1072,30 @@ def _iter_forms_source_exceptions(
             yield int(row_s), val_s
 
 
-class FormsSourceRestorer:
+class _ExceptionStreamRestorer:
+    """Share the exception stream handling of Stage 00c restorers."""
+
+    _active: bool
+    _stream: Iterator[tuple[int, str]] | None
+    _head: tuple[int, str] | None
+
+    @property
+    def active(self) -> bool:
+        """Return whether the restoration applies."""
+        return self._active
+
+    def _take_exception(self, row_num: int) -> str | None:
+        """Pop the exception cell recorded for 1-based ``row_num``."""
+        if self._head is None or self._head[0] != row_num:
+            return None
+        _, exc_cell = self._head
+        self._head = (
+            next(self._stream, None) if self._stream is not None else None
+        )
+        return exc_cell
+
+
+class FormsSourceRestorer(_ExceptionStreamRestorer):
     """Restore computable ``forms.source`` lists in Stage 00c."""
 
     def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
@@ -1084,21 +1134,11 @@ class FormsSourceRestorer:
             )
             self._head = next(self._stream, None)
 
-    @property
-    def active(self) -> bool:
-        """Return whether ``forms.source`` restoration applies."""
-        return self._active
-
     def restore_into(self, row_num: int, cells: dict[str, str]) -> None:
         """Reconstruct ``forms.source`` for 1-based ``row_num``."""
         if not self._active:
             return
-        exc_cell: str | None = None
-        if self._head is not None and self._head[0] == row_num:
-            _, exc_cell = self._head
-            self._head = (
-                next(self._stream, None) if self._stream is not None else None
-            )
+        exc_cell = self._take_exception(row_num)
         rule = self._rule
         tags_cell = cells.get(rule.tags_column, "")
         if not tags_cell:
@@ -1183,7 +1223,7 @@ def derived_forms_sense_index_summary(
     return entry
 
 
-class FormsSenseIndexRestorer:
+class FormsSenseIndexRestorer(_ExceptionStreamRestorer):
     """Restore derived ``forms.sense_index`` lists in Stage 00c."""
 
     def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
@@ -1212,21 +1252,11 @@ class FormsSenseIndexRestorer:
             )
             self._head = next(self._stream, None)
 
-    @property
-    def active(self) -> bool:
-        """Return whether ``forms.sense_index`` restoration applies."""
-        return self._active
-
     def restore_into(self, row_num: int, cells: dict[str, str]) -> None:
         """Reconstruct ``forms.sense_index`` for 1-based ``row_num``."""
         if not self._active:
             return
-        exc_cell: str | None = None
-        if self._head is not None and self._head[0] == row_num:
-            _, exc_cell = self._head
-            self._head = (
-                next(self._stream, None) if self._stream is not None else None
-            )
+        exc_cell = self._take_exception(row_num)
         rule = self._rule
         forms_cell = cells.get(rule.forms_column, "")
         if not forms_cell:
