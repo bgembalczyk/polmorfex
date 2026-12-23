@@ -1352,6 +1352,8 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
 - [ ] W `src/polmorfex/pipeline/morph_inventory/` zmienić nazwę klasy
   `MorphInventoryResult` na `MorphInventory` i zamienić funkcję
   `build_morph_inventory` na jej metodę `MorphInventory.build`.
+  Zmianę nazwy klasy użytkownik potwierdził osobnym poleceniem
+  2026-12-23.
 - [ ] Przenieść klasę z `morph_inventory_result.py` do
   `morph_inventory/morph_inventory.py` (zmiana nazwy pliku).
   `MorphInventoryOptions` zostaje w `dataclasses.py`.
@@ -1646,8 +1648,8 @@ Zadania REF-334–336 to wynik przeglądu 17 funkcji z
 2026-12-23). Punkt wejścia `build_morph_inventory` obejmuje REF-324.
 Funkcjami zostają: `load_base_lemma_masks`, `load_identity_meta`,
 `read_splits_and_masks` i `iter_relation_infl_meta` (zwracają zwykłe
-słowniki lub iterator), `clean_tags` i `merge_word_streams` (czyste
-funkcje pomocnicze), `upstream_digests` oraz `stream_word_morphs` (łączy
+słowniki lub iterator), `clean_tags` (czysta funkcja pomocnicza),
+`upstream_digests` oraz `stream_word_morphs` (łączy
 opcje, kontekst, kolektor i zapis, więc nie należy do jednej klasy).
 
 ### REF-334 — usunąć nieużywane funkcje etapu 04
@@ -1689,33 +1691,44 @@ opcje, kontekst, kolektor i zapis, więc nie należy do jednej klasy).
   `test_stage_boundaries.py`, `test_srp_boundaries.py`
   i `test_golden.py`.
 
-### REF-336 — strumienie rekordów etapu 04 jako metody `UpstreamContext`
+### REF-336 — strumienie rekordów etapu 04 jako metody `WordRecord`
 
-- [ ] Zamienić funkcje z `morph_inventory/streaming.py`, które
-  przyjmują `ctx`, na metody `UpstreamContext`:
+- [ ] Zamienić funkcje z `morph_inventory/streaming.py` na metody
+  `WordRecord` (`pipeline/morph_stats/word_record.py`). Decyzja
+  użytkownika 2026-12-23. Zastępuje wcześniejszą wersję zadania, która
+  przenosiła trzy z nich do `UpstreamContext`, a `merge_word_streams`
+  zostawiała jako funkcję.
 
   | Funkcja | Metoda |
   | --- | --- |
-  | `iter_typed_segment_records` | `iter_typed_segments(typed_path)` |
-  | `iter_with_deriv_fallback` | `iter_with_deriv_fallback(primary)` |
-  | `iter_merged_word_records` | `iter_word_records(opts)` |
+  | `merge_word_streams` | `merge(streams)` (klasowa) |
+  | `iter_typed_segment_records` | `iter_typed(typed_path, ctx)` (klasowa) |
+  | `iter_with_deriv_fallback` | `iter_with_deriv_fallback(primary, ctx)` (statyczna) |
+  | `iter_merged_word_records` | `iter_merged(opts, ctx)` (klasowa) |
 
-- Klasa ma już pozostałe strumienie tego etapu:
-  `iter_inflection_stream`, `iter_adverbs`, `iter_uninflected`
-  i `iter_deriv_and_compound_only`.
+- Metody klasowe tworzą rekordy przez `cls(...)`.
+- Dodać metodę `sort_key()` zwracającą `(word, base_lemma,
+  analysis_source)`. Zastępuje trzy takie same wyrażenia `lambda`.
 - Usunąć parametr `deriv_compound_only` ze `stream_word_morphs`
-  i dwóch pozostałych funkcji. Zawsze pochodzi z
-  `ctx.deriv_compound_words()`, a po drodze jest sortowany, zamieniany
-  na zbiór i sortowany ponownie. Metoda ma wywołać
-  `self.deriv_compound_words()` raz i raz posortować wynik.
-- Nazwa metody `iter_typed_segments` nie może przesłonić importowanej
-  funkcji o tej samej nazwie z `pipeline.typed_segments`; w metodzie
-  wywołać funkcję modułu, nie `self`.
-- `merge_word_streams` i `stream_word_morphs` zostają w `streaming.py`.
-  Moduł importuje `UpstreamContext` tylko pod `TYPE_CHECKING`, więc
-  import `merge_word_streams` w `upstream_context.py` nie tworzy cyklu.
+  i przenoszonych funkcji oraz zmienną o tej nazwie
+  z `build_morph_inventory`. Wartość zawsze pochodzi
+  z `ctx.deriv_compound_words()`, a po drodze jest sortowana, zamieniana
+  na zbiór i sortowana ponownie. `iter_with_deriv_fallback` ma wywołać
+  tę metodę raz i raz posortować wynik.
+- `stream_word_morphs` zostaje w `streaming.py`. Usunąć eksporty
+  `iter_merged_word_records` i `merge_word_streams`, bez aliasów;
+  w `test_srp_boundaries.py` użyć `WordRecord.merge`.
+- Klasa zostaje w `morph_stats`. `UpstreamContext`
+  i `MorphInventoryOptions` importować tylko pod `TYPE_CHECKING`.
+  Moduł importuje w czasie działania `iter_typed_segments`,
+  a `typed_segments` importuje `MorphPiece` z `morph_stats`. Działa to,
+  bo `morph_stats/__init__.py` ładuje `dataclasses` przed
+  `word_record`; tej kolejności nie zmieniać.
+- Prototyp 2026-12-23 (bez zmiany innych zadań) przeszedł `ruff check`,
+  `mypy --strict`, `lint-imports` i 557 testów. Docstringi po wcięciu
+  trzeba było skrócić do 72 znaków.
 - Zachować leniwe przetwarzanie, kontrolę kolejności, notatki audytu
-  i kolejność rekordów. Nie zostawiać aliasów.
+  i kolejność rekordów.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`,
@@ -1742,7 +1755,8 @@ opcje, kontekst, kolektor i zapis, więc nie należy do jednej klasy).
   `MORPH_SEPARATOR` i pominąć puste przed przekazaniem.
 - Zamiast napisów używać stałych `ANALYSIS_*` z `pipeline/constants.py`.
   Dodać brakujące `ANALYSIS_ADVERB`, `ANALYSIS_ADVERB_PROPAGATED`
-  i `ANALYSIS_UNINFLECTED` oraz użyć ich także w `streaming.py`,
+  i `ANALYSIS_UNINFLECTED` oraz użyć ich także w `streaming.py` (po
+  REF-336 `morph_stats/word_record.py`),
   `upstream_context.py`, `processing_context.py`
   i `morph_stats/record_context.py`. Wartości się nie zmieniają.
 - Usunąć zastąpione funkcje i metody bez aliasów. Jeśli któraś metoda
