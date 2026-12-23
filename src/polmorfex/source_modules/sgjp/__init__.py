@@ -9,6 +9,15 @@ from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import HEADERLESS
 from polmorfex.pipeline.raw_sources.hooks import TABULAR_RULES, TabularRules
+from polmorfex.pipeline.sense_id import (
+    EXTRA_SPLIT_IDS,
+    SGJP_LEMMA_COLUMN,
+    SGJP_LEMMA_OPTIONAL,
+    SGJP_LEMMA_PARTS,
+    SGJP_LEMMA_RE,
+    SGJP_LEMMA_SEPARATOR,
+    SplitIdSpec,
+)
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.lexical import SgjpReader
@@ -40,3 +49,19 @@ READERS_BY_ID.register(
 )
 
 TABULAR_RULES.register("sgjp", TabularRules(morfeusz=True))
+
+EXTRA_SPLIT_IDS.register(
+    "sgjp",
+    {
+        SGJP_LEMMA_COLUMN: SplitIdSpec(
+            all_parts=SGJP_LEMMA_PARTS,
+            stored_parts=SGJP_LEMMA_PARTS,
+            constants={},
+            derived={},
+            separator=SGJP_LEMMA_SEPARATOR,
+            pattern=SGJP_LEMMA_RE,
+            optional_parts=SGJP_LEMMA_OPTIONAL,
+            json_encoded=False,
+        ),
+    },
+)

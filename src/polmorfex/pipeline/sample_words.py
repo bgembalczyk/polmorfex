@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.sampling import in_canary_sample
-from polmorfex.pipeline.ccpl_table import split_record
+from polmorfex.core.source_registry import SourceRegistry
 from polmorfex.pipeline.constants import (
     SAMPLE_FIELDS,
     SAMPLE_LISTED_FIELDS,
@@ -25,7 +25,7 @@ from polmorfex.pipeline.constants import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Collection, Iterable, Mapping
+    from collections.abc import Callable, Collection, Iterable, Mapping
 
 
 def listed_words(value: object, *, listed: bool) -> list[str]:
@@ -44,46 +44,15 @@ def listed_words(value: object, *, listed: bool) -> list[str]:
     ]
 
 
-def orth_texts(node: object) -> Iterable[str]:
-    """Yield the text of the ``orth`` elements of a CCL tree."""
-    stack = [node]
-    while stack:
-        item = stack.pop()
-        if isinstance(item, dict):
-            if item.get("tag") == "orth" and isinstance(item.get("text"), str):
-                yield item["text"]
-            stack.extend(reversed(item.get("children") or []))
-
-
-def ccpl_words(record: Mapping[str, Any]) -> list[str]:
-    """Return the forms of the tokens of a CCPL sentence.
-
-    The tokens of one verb form are the form that Stage 00b merges them
-    into, as the table of Stage 00b has a row of the merged token. The
-    tokens of a document that is not XML are the ones it recovers.
-    """
-    tree = record.get("record")
-    cells = {
-        "id": "",
-        "record": json.dumps(tree, ensure_ascii=False),
-        "dataset": "",
-    }
-    try:
-        row = split_record(cells)
-    except ValueError:
-        # Stage 00b refuses such a sentence; here it only has to be
-        # sampled, so it keeps the forms of its tokens as they are.
-        return list(orth_texts(tree))
-    return [orth for orth in json.loads(row["orth"] or "[]") if orth]
+type RecordWords = Callable[[Mapping[str, Any]], list[str]]
+# Sources whose words are not in the plain fields of their records.
+RECORD_WORDS: SourceRegistry[RecordWords] = SourceRegistry("RECORD_WORDS")
 
 
 def record_words(source: str, record: Mapping[str, Any]) -> list[str]:
     """Return the words of a record of Stage 00a, or ``[]``."""
-    if source == "ccpl":
-        return ccpl_words(record)
-    if source == "nkjp1m":
-        tokens = record.get("tokens")
-        return [t for t in tokens if t] if isinstance(tokens, list) else []
+    if (custom := RECORD_WORDS.get(source)) is not None:
+        return custom(record)
     words: list[str] = []
     for field in SAMPLE_FIELDS.get(source, ()):
         words += listed_words(

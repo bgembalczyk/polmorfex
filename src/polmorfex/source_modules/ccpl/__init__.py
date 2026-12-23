@@ -14,6 +14,7 @@ from polmorfex.pipeline.raw_sources.hooks import (
     XmlArchiveRules,
 )
 from polmorfex.pipeline.raw_sources.xml_export import export_xml_zip
+from polmorfex.pipeline.sample_words import RECORD_WORDS
 from polmorfex.pipeline.singleton_lists.constants import (
     SINGLETON_LISTS,
     SPARSE_COLUMNS,
@@ -24,6 +25,7 @@ from polmorfex.pipeline.word_extraction.ccpl import ccpl as ccpl_
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.lexical import CcplReader
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules.ccpl.sample_words import ccpl_words
 
 SPECS_BY_ID.register(
     "ccpl",
@@ -73,3 +75,5 @@ READERS_BY_ID.register(
 
 ZIP_EXPORTERS.register("ccpl", export_xml_zip)
 XML_ARCHIVE_RULES.register("ccpl", XmlArchiveRules(root_row_when_empty=True))
+
+RECORD_WORDS.register("ccpl", ccpl_words)

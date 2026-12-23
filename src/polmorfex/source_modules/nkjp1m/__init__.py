@@ -13,6 +13,7 @@ from polmorfex.pipeline.normalized_words.adapters import nkjp
 from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import SPLIT_SOURCES
+from polmorfex.pipeline.sample_words import RECORD_WORDS
 from polmorfex.pipeline.singleton_lists.constants import (
     COMPACT_BOOL_COLUMNS,
     CONSTANT_COLUMNS,
@@ -27,6 +28,7 @@ from polmorfex.pipeline.word_extraction.native import nkjp as native_nkjp
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.lexical import Nkjp1mReader
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules.nkjp1m.sample_words import nkjp_words
 
 SAMPLE_TOKEN_COLUMNS.register(
     "nkjp1m",
@@ -101,3 +103,5 @@ READERS_BY_ID.register(
     "nkjp1m",
     Nkjp1mReader,
 )
+
+RECORD_WORDS.register("nkjp1m", nkjp_words)

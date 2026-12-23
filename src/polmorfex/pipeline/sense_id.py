@@ -64,11 +64,11 @@ _SENSE_ID_RE = re.compile(
     r"^([a-z]+)-(.+)-([a-z]+)-([a-z_]+)-([A-Za-z0-9~-]{8,})$"
 )
 # Kaikki EN noun inflection template names have 4 or 5 hyphen parts.
-_INFLECTION_TEMPLATE_NAME_RE = re.compile(
+INFLECTION_TEMPLATE_NAME_RE = re.compile(
     r"^([a-z]+)-([a-z]+)-([a-z]+)-([a-z]+)(?:-([a-z]+))?$"
 )
 # SGJP lemmas have an optional single-colon homonym suffix.
-_SGJP_LEMMA_RE = re.compile(r"^([^:]+)(?::([^:]+))?$")
+SGJP_LEMMA_RE = re.compile(r"^([^:]+)(?::([^:]+))?$")
 
 
 @dataclass(frozen=True, slots=True)
@@ -128,6 +128,12 @@ class SplitIdSpec:
         return meta
 
 
+# Further split columns of a source, by column name.
+EXTRA_SPLIT_IDS: SourceRegistry[dict[str, SplitIdSpec]] = SourceRegistry(
+    "EXTRA_SPLIT_IDS"
+)
+
+
 def split_id_columns_for(
     source: str,
     columns: Sequence[str],
@@ -155,29 +161,13 @@ def split_id_columns_for(
             constants=dict(constants),
             derived=derived,
         )
-    if (
-        source == "kaikki_enwiktionary"
-        and INFLECTION_TEMPLATE_NAME_COLUMN in present
-    ):
-        specs[INFLECTION_TEMPLATE_NAME_COLUMN] = SplitIdSpec(
-            all_parts=INFLECTION_TEMPLATE_NAME_PARTS,
-            stored_parts=INFLECTION_TEMPLATE_NAME_STORED,
-            constants=dict(INFLECTION_TEMPLATE_NAME_CONSTANTS),
-            derived={},
-            pattern=_INFLECTION_TEMPLATE_NAME_RE,
-            optional_parts=INFLECTION_TEMPLATE_NAME_OPTIONAL,
-        )
-    if source == "sgjp" and SGJP_LEMMA_COLUMN in present:
-        specs[SGJP_LEMMA_COLUMN] = SplitIdSpec(
-            all_parts=SGJP_LEMMA_PARTS,
-            stored_parts=SGJP_LEMMA_PARTS,
-            constants={},
-            derived={},
-            separator=SGJP_LEMMA_SEPARATOR,
-            pattern=_SGJP_LEMMA_RE,
-            optional_parts=SGJP_LEMMA_OPTIONAL,
-            json_encoded=False,
-        )
+    specs.update(
+        {
+            column: spec
+            for column, spec in EXTRA_SPLIT_IDS.get(source, {}).items()
+            if column in present
+        }
+    )
     return specs
 
 

@@ -45,7 +45,17 @@ from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.normalized_words.adapters import kaikki
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
-from polmorfex.pipeline.sense_id import SENSE_ID_CONSTANTS
+from polmorfex.pipeline.sense_id import (
+    EXTRA_SPLIT_IDS,
+    INFLECTION_TEMPLATE_NAME_COLUMN,
+    INFLECTION_TEMPLATE_NAME_CONSTANTS,
+    INFLECTION_TEMPLATE_NAME_OPTIONAL,
+    INFLECTION_TEMPLATE_NAME_PARTS,
+    INFLECTION_TEMPLATE_NAME_RE,
+    INFLECTION_TEMPLATE_NAME_STORED,
+    SENSE_ID_CONSTANTS,
+    SplitIdSpec,
+)
 from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
     EMPTY_NULL_COLUMNS,
@@ -358,4 +368,18 @@ SOURCE_READERS.register(
 READERS_BY_ID.register(
     "kaikki_enwiktionary",
     KaikkiEnWiktionaryReader,
+)
+
+EXTRA_SPLIT_IDS.register(
+    "kaikki_enwiktionary",
+    {
+        INFLECTION_TEMPLATE_NAME_COLUMN: SplitIdSpec(
+            all_parts=INFLECTION_TEMPLATE_NAME_PARTS,
+            stored_parts=INFLECTION_TEMPLATE_NAME_STORED,
+            constants=dict(INFLECTION_TEMPLATE_NAME_CONSTANTS),
+            derived={},
+            pattern=INFLECTION_TEMPLATE_NAME_RE,
+            optional_parts=INFLECTION_TEMPLATE_NAME_OPTIONAL,
+        ),
+    },
 )
