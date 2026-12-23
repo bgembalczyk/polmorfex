@@ -1227,6 +1227,19 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
   `uv run mypy --strict src tests`, `uv run pytest -q`, w szczególności
   testy relacji, projekcji publicznej i golden.
 
+### REF-260 — upublicznić prywatne funkcje w `core/io/functions.py`
+
+- [ ] Zmienić nazwy prywatnych funkcji modułowych w
+  `src/polmorfex/core/io/functions.py` na publiczne.
+- Obecnie jedyną taką funkcją jest `_arrow_tsv_options`. Zmienić jej
+  nazwę na `arrow_tsv_options` i zaktualizować oba wywołania w
+  `read_tsv_batches_arrow` oraz `read_tsv_columns_arrow`, a także
+  eksport w `core/io/__init__.py` i `__all__`.
+- Zachować walidację nagłówka TSV, deduplikację nazw kolumn, ustawienia
+  parsowania PyArrow i dotychczasowe komunikaty błędów.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
