@@ -2620,23 +2620,26 @@ z tego samego dnia. Wykonać po REF-352, które tworzy klasę
   `uv run pytest -q`, zwłaszcza `test_parsed_sources.py`,
   `test_nested_columns.py` i `test_golden.py`.
 
-### REF-357 — `polish_wfn`: klasa `Affixes` i kod do pakietu źródła
+### REF-357 — `polish_wfn`: usunąć ścieżki zapasowe, kod do źródła
 
-Polecenie użytkownika 2026-12-24 dla
-`pipeline/polish_wfn/functions.py`. Dla dwóch przenoszonych funkcji
-zastępuje decyzję z SRC-00, że logika WFN w etapie 02 zostaje
-w rdzeniu.
+Polecenia użytkownika 2026-12-24 dla `pipeline/polish_wfn/`. Dla
+przenoszonych funkcji zastępują decyzję z SRC-00, że logika WFN
+w etapie 02 zostaje w rdzeniu.
 
-- [ ] `read_affixes` i `parsed_affixes` mają zwracać
-  `Affixes(NamedTuple)` z polami `trusted` i `untrusted`
-  (`pipeline/polish_wfn/affixes.py`), a `MergeInputs.affixes` ma typ
-  `Affixes | None`. Obie funkcje zostają w `pipeline/polish_wfn`.
+- [ ] Usunąć `read_affixes`, `read_links` i obie ścieżki zapasowe
+  w `merge_polish_wfn`. Produkcja zawsze podaje `links` i `affixes`.
+- [ ] W `MergeInputs` zostawić cztery wymagane pola: `derivations`,
+  `allowed`, `links` i `affixes`. Usunąć `sources_dir`,
+  `downloads_dir`, `source_ids`, dwie zmienne lokalne `source_ids`
+  w `word_relations` oraz nieużywaną odtąd stałą `COLUMNS`.
+- [ ] `parsed_affixes` ma zwracać `Affixes(NamedTuple)` z polami
+  `trusted` i `untrusted` (`pipeline/polish_wfn/affixes.py`).
 - [ ] Przenieść do `source_modules/polish_wfn/`:
-  - `merge_polish_wfn` do `links.py`, razem z `read_links`
-    i `affix_of`, których używa tylko ona,
+  - `merge_polish_wfn` do `links.py`, razem z `affix_of`,
   - `write_wfn_deferred` do `deferred.py`,
-  - `COLUMNS`, `NEGATION`, `UNKNOWN_POS`, `WFN_MEMBER` i `WFN_PARENT`
-    do `constants.py`. `AFFIX_LISTS` i `MIN_PL_ONLY_LENGTH` zostają.
+  - `WFN_MEMBER`, `WFN_PARENT` (polecone osobno), `NEGATION`
+    i `UNKNOWN_POS` do `constants.py`. `AFFIX_LISTS`
+    i `MIN_PL_ONLY_LENGTH` zostają.
 - [ ] `pipeline` nie importuje pakietów źródeł, więc dodać rejestr
   `LINK_HOOKS` w `pipeline/polish_wfn/hooks.py` z wpisem
   `LinkHooks(merge, write_deferred)`. Rejestruje go pakiet
@@ -2645,29 +2648,76 @@ w rdzeniu.
 - Bez pakietu `polish_wfn` nie ma odłożonych linków, pliku
   `deferred/polish_wfn.tsv` ani wpisu w `SUMMARY.yaml`, więc
   `deferred_queues_section` musi przyjmować `None`.
-- Testy: `test_polish_wfn.py` importuje `merge_polish_wfn`,
-  a `source_modules/test_polish_wfn.py` stałą `WFN_MEMBER` z nowych
-  miejsc. Bez aliasów i reeksportów.
-- Po wykonaniu poprawić w `agents/wiki/moduly-zrodel.md` zdanie
-  o logice WFN.
-- Do potwierdzenia: czy zamiast tego usunąć `read_affixes`
-  i `read_links`? W produkcji się nie wykonują, bo `merge_polish_wfn`
-  zawsze dostaje `links` i `affixes`. Uruchamiają je tylko
-  `test_polish_wfn.py` i `test_source_registry.py`. Razem z nimi
-  zniknęłyby pola `sources_dir`, `downloads_dir` i `source_ids`
-  z `MergeInputs`. Bez odpowiedzi wykonać jak wyżej.
+- Testy:
+  - `test_polish_wfn.py` buduje `links` z `NODES`, a afiksy przez
+    `parsed_affixes` z czterech wierszy `AffixInfo`. Dziś
+    `parsed_affixes` nie ma bezpośredniego testu.
+  - Usunąć pomoc `sources` z `test_helpers.py` i test
+    `test_affix_lists_are_read_only_from_chosen_sources`; wybór źródeł
+    wynika teraz z tego, co jest w 00c.
+  - `source_modules/test_polish_wfn.py` importuje `WFN_MEMBER`
+    z nowego miejsca.
+- Bez aliasów i reeksportów. Po wykonaniu poprawić
+  w `agents/wiki/moduly-zrodel.md` zdanie o logice WFN.
+- Do potwierdzenia: po usunięciu ścieżek zapasowych
+  `WordRelationsOptions.downloads_dir` nie ma czytelnika w etapie 02,
+  więc opcja `--downloads-dir` polecenia `word-relations` nic nie robi.
+  Usunąć pole i opcję? Bez odpowiedzi zostają.
 - Powiązane: REF-351 (`UnifiedScanResult.run` woła `merge`), REF-320
   (`build_word_relations` woła `write_deferred`), SRC-13 (reszta kodu
   WFN). Zadanie wykonane później ma uwzględnić wcześniejsze.
 - Prototyp (kopia repozytorium, 2026-12-24): Ruff,
-  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły. Dla
-  danych testowych i czterech procesów 182 pliki TSV, Parquet i logów
-  z etapów 00b–04 były identyczne. Po wyrejestrowaniu pakietu etap 02
-  przeszedł bez kolejki WFN.
+  `mypy --strict src tests`, `lint-imports` i 556 testów przeszły (o
+  jeden mniej przez usunięty test). Dla danych testowych i czterech
+  procesów 182 pliki TSV, Parquet i logów z etapów 00b–04 były
+  identyczne. Po wyrejestrowaniu pakietu etap 02 przechodzi bez
+  kolejki WFN (sprawdzone na wersji przed usunięciem ścieżek).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_polish_wfn.py`,
   `test_source_registry.py` i `test_golden.py`.
+
+### REF-358 — eksportery XML i tekstu jako metody `Tables` (etap 00a)
+
+Polecenie użytkownika 2026-12-24 dla `raw_sources/xml_export.py`
+i `raw_sources/text_export.py`.
+
+| Funkcja | Metoda |
+| --- | --- |
+| `export_xml_archive` | `Tables.export_xml_archive(archive)` |
+| `export_wordnet` | `Tables.export_wordnet(path)` |
+| `export_xml_zip` | `Tables.export_xml_zip(path, archive)` |
+| `text_lines` | `Tables.text_lines(lines)` |
+| `export_text` | `Tables.export_text(path)` |
+
+- [ ] Przenieść pięć funkcji do `tables.py`. W `xml_export.py` zostają
+  `xml_name`, `tag_name` i `xml_data`; `text_export.py` usunąć.
+- [ ] Pakiety `ccpl`, `korba` i `plwordnet` rejestrują
+  `Tables.export_xml_zip` i `Tables.export_wordnet`.
+- `tables.py` zacznie importować `hooks.py`, więc `hooks.py` ma
+  importować `Tables` tylko pod `TYPE_CHECKING`, inaczej powstanie
+  cykl.
+- `export_xml_zip` tylko pomija `path`, ale zgodnie z poleceniem
+  zostaje osobną metodą.
+- [ ] Dodać test `export_text` z zarejestrowanym eksporterem. Na
+  `master` nic nie jest w `TEXT_EXPORTERS` (używa go gałąź
+  `source/mtg_sociolect_wojcik`), więc błąd w tej ścieżce przeszedł
+  w prototypie przez wszystkie testy.
+- Usunąć eksporty starych nazw, bez aliasów.
+- Zmienia plan SRC-00, SRC-06, SRC-11 i SRC-19: eksport XML, także
+  właściwy tylko dla plWordNet, zostaje w rdzeniu jako metody
+  `Tables`, a nie przechodzi do `_families/xml/` ani do pakietów
+  źródeł.
+- Powiązane: REF-289 (alias `ET` będzie też w `tables.py`).
+- Prototyp (kopia repozytorium, 2026-12-24): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły.
+  31 plików JSONL z testów `ccpl`, `korba`, `plwordnet`
+  i `raw_sources` oraz obie ścieżki eksportu tekstu dały wyniki
+  identyczne jak przed zmianą.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_raw_sources.py`
+  i `tests/source_modules/`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
@@ -3272,6 +3322,8 @@ Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor
   - adapter 00c `adapters.ccpl`, `ccpl_analyses`, `ccpl_parts`, `element` (src/polmorfex/pipeline/normalized_words/adapters.py)
   - wpis `ccpl_table` w `CODE_GROUPS` (`run_manifest/constants.py`)
 - Kod wspólny (zostaje w rdzeniu lub rodzinie): eksport XML (`xml_export.py`) wspólny z KORBA — rodzina `_families/xml/`; `token_rows` jest ogólny i zostaje w rdzeniu.
+- REF-358: eksport XML zostaje w rdzeniu jako metody `Tables`, bez
+  rodziny `_families/xml/`.
 - Testy do przeniesienia lub rozdzielenia: `tests/test_ccpl_merge.py`, `tests/test_ccpl_recovery.py`, `tests/test_token_rows.py`, `tests/test_rich_sources.py`, `tests/test_singleton_lists.py`, `tests/test_raw_sources.py`.
 - Dokumentacja: sekcja CCPL w `docs/00b-kolumny.md` i w `docs/00c-audyt.md`.
 - Manifest: `data/sources/lexical/ccpl/SOURCE.yaml` (grupa `lexical`).
