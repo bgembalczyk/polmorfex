@@ -628,7 +628,7 @@ Analiza (stan `HEAD` `ed5d9d0`):
 
 ### REF-227 — przenieść `LEMMA_INDEX_SCHEMA` z `core/io/functions.py` do `core/io/constants.py`
 
-- [ ] Przenieść definicję `LEMMA_INDEX_SCHEMA` z
+- [x] Przenieść definicję `LEMMA_INDEX_SCHEMA` z
   `src/polmorfex/core/io/functions.py` do
   `src/polmorfex/core/io/constants.py`.
 

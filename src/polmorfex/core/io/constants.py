@@ -4,6 +4,8 @@ import re
 from contextvars import ContextVar
 from typing import TYPE_CHECKING
 
+import pyarrow as pa
+
 if TYPE_CHECKING:
     from collections.abc import Callable
     from pathlib import Path
@@ -27,4 +29,13 @@ HELD_ROOTS: ContextVar[frozenset[Path]] = ContextVar(
 )
 FINALIZER: ContextVar[Callable[[Path], None] | None] = ContextVar(
     "stage_finalizer", default=None
+)
+
+# Schema of the accepted lemma index written by ``write_lemma_index``.
+LEMMA_INDEX_SCHEMA = pa.schema(
+    [
+        pa.field("lemma", pa.string(), nullable=False),
+        pa.field("lemma_mask", pa.int64(), nullable=False),
+        pa.field("homonyms", pa.string(), nullable=False),
+    ]
 )
