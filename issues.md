@@ -781,16 +781,16 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 ### REF-303 — uprościć typ wyniku `write_morph_tables` etapu 03b
 
-- [ ] Uprościć typ zwracany przez `write_morph_tables` w
-  `src/polmorfex/pipeline/derivational_segmentation/functions.py`,
-  obecnie `dict[str, dict[str, object]]`. Funkcja deleguje zapis do
-  `SortContext.write_morph_tables`, który ma ten sam typ wyniku.
+- [ ] Uprościć typ zwracany przez metodę `SortContext.write_morph_tables`
+  w `src/polmorfex/pipeline/derivational_segmentation/sort_context.py`,
+  obecnie `dict[str, dict[str, object]]`. Nieużywaną funkcję
+  delegującą o tej samej nazwie w `functions.py` usuwa REF-328,
+  dlatego wykonać to zadanie po nim.
 - Rozważyć nazwany typ podsumowań (np. `MorphTableSummaries`) zgodny
   z `DeferredSummaries` z tego samego pakietu. Standardowy przebieg
   zapisuje trzy tabele z `MORPH_LISTS`: `prefixes`, `suffixes`, `stems`.
-  Ocenić nazwane pola dla tych tabel lub alias mapowania, jeśli trzeba
-  zachować obsługę dowolnych kluczy `morph_counts` w funkcji delegującej.
-- Zaktualizować oba writery, `segment_derivations` oraz pole
+  Ocenić nazwane pola dla tych tabel lub alias mapowania.
+- Zaktualizować metodę, `segment_derivations` oraz pole
   `SegmentationContext.morph_summaries` i jego użycie w `summary()`.
   Zachować `write_count_table`, kolejność zapisu tabel, liczniki,
   maski źródeł, metadane pełnych tabel i próbek, a także dotychczasową
@@ -1443,8 +1443,8 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
 ### REF-328 — funkcje etapu 03b na rzecz istniejących metod klas
 
 - [ ] Usunąć z `src/polmorfex/pipeline/derivational_segmentation/functions.py`
-  funkcje, które użytkownik polecił 2026-12-23 zamienić w metody klas.
-  Każda z nich tylko deleguje do metody, która już istnieje:
+  osiem funkcji, które tylko delegują do istniejących metod klas
+  (polecenie użytkownika 2026-12-23):
 
   | Funkcja | Istniejąca metoda |
   | --- | --- |
@@ -1452,6 +1452,10 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
   | `write_deferred_tables` | `DeferredSummaries.write` |
   | `sort_words` | `SortContext.sort_words` (zwraca `SortedOutputs`) |
   | `segmentation_summary` | `SegmentationContext.summary` |
+  | `classify_direct_word` | `SortContext.classify_direct_word` |
+  | `write_morph_tables` | `SortContext.write_morph_tables` |
+  | `record_cuts` | `CutSets.record` |
+  | `collect_cuts` | `CutSets.collect` |
 
 - Stan 2026-12-23: żadna z tych funkcji nie jest wywoływana w `src` ani
   `tests`, a `segment_derivations` korzysta wprost z metod. Nie dodawać
@@ -1462,7 +1466,9 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
   więc odwrotna zależność utworzyłaby cykl.
 - Usunąć eksporty z `derivational_segmentation/__init__.py` i importy,
   które staną się zbędne w `functions.py`. Nie zostawiać aliasów.
-- `segmentation_result` i `segment_derivations` obejmuje REF-321.
+- W `functions.py` zostają `open_segmentation_tables`
+  i `write_interfix_table`, używane przez punkt wejścia etapu.
+  `segmentation_result` i `segment_derivations` obejmuje REF-321.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_derivational_segmentation.py`
