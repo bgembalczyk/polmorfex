@@ -1231,7 +1231,7 @@ Zadania z audytu A2 (klasy i dziedziczenie, 2026-12-23). Audyt AST znalazł 239 
 
 ### REF-259 — klasa bazowa `StageOptions` dla opcji etapów (`sources_dir`, `workers`)
 
-- [ ] Opcje etapów powtarzają `sources_dir: Path` i
+- [x] Opcje etapów powtarzają `sources_dir: Path` i
   `workers: int | None = None`, a część także `output_dir`: `RawSourcesOptions`,
   `SourceWordsOptions`, `ParsedSourcesOptions`, `WordsOptions`,
   `WordRelationsOptions`, `DerivationalSegmentationOptions`,
