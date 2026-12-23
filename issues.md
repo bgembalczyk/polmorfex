@@ -1604,6 +1604,30 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
   `test_sources.py`, `test_source_registry.py`,
   `test_public_projection.py` i `test_golden.py`.
 
+### REF-282 — podzielić `core/source_registry.py` na pakiet
+
+- [ ] Zastąpić `src/polmorfex/core/source_registry.py` pakietem
+  `src/polmorfex/core/source_registry/` o strukturze:
+  - `constants.py` — `SOURCE_MODULES_PACKAGE` (z `Final` i `__all__`,
+    zgodnie z REF-280),
+  - `functions.py` — `ensure_loaded` i współdzielony stan `_STATE`,
+  - `source_registry.py` — klasa `SourceRegistry[T]`,
+  - `source_set.py` — klasa `SourceSet`,
+  - `__init__.py` — publiczne eksporty z powyższych modułów.
+- Zachować dotychczasowe ścieżki importów `SourceRegistry`, `SourceSet`
+  i `ensure_loaded`. Obie klasy mają korzystać z jednej funkcji
+  `ensure_loaded` oraz jednego stanu ładowania. Uniknąć cykli importów
+  podczas rejestrowania pakietów źródłowych.
+- Zachować leniwe ładowanie, obsługę odczytów podczas importu, reset
+  flagi `loading` po błędzie, walidację podwójnej rejestracji, kolejność
+  iteracji i zachowanie operacji na zbiorach oraz mapowaniu.
+- Sprawdzić odcisk kodu etapów w `run_manifest` i zaktualizować
+  odnośniki do modułu w dokumentacji. Zadanie uzupełnia SRC-00.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
+  `test_source_modules.py`, `test_source_registry.py`,
+  `test_run_manifest.py` i `test_golden.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
